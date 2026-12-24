@@ -10,17 +10,20 @@ public import Mathlib.MeasureTheory.Function.Holder
 import Mathlib.Basic.Real.ConjExponents
 import TauCeti.Analysis.Sobolev.GraphStep.Coordinates
 import TauCeti.Data.ENNReal.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Interior mixed Sobolev multiplication
 
-The local gain of integrability of a scalar `W^{1,q}` function supplies mixed products with an
-`L^p` factor when `p` exceeds the dimension. The two input exponents may differ, including the
+The local gain of integrability of a scalar $`W^{1,q}` function supplies mixed products with an
+$`L^p` factor when $`p` exceeds the dimension. The two input exponents may differ, including the
 critical Sobolev exponent. The output is an actual bounded bilinear operator on native spaces.
 
-The first factor and the output may be arbitrary real normed spaces; the Sobolev factor is
-scalar. Every finite `p > dim E` and `1 ≤ q ≤ p` is covered, including `q = dim E` and `q = p`.
-Infinite `p` is a separate part of the mixed-product theory.
+The first factor and the output may be arbitrary real normed spaces; the Sobolev factor is scalar.
+Every finite $`p > \dim E` and $`1 \le q \le p` is covered, including $`q = \dim E` and $`q = p`.
+Infinite $`p` is a separate part of the mixed-product theory.
 
 For weakly differentiable functions with finite-dimensional values, applying the scalar
 embedding coordinatewise gives local bounds for the products, uniform in the bilinear map, at
@@ -28,19 +31,27 @@ order zero and, with a bounded first factor, at order one.
 
 ## Main declarations
 
-* `W1p.exists_mixed_valueEmbedding`: automatically choose the Hölder exponent for the value.
-* `W1p.mixedBilinL` and `W1p.coeFn_mixedBilinL`: the bounded bilinear product and its value.
-* `W1p.exists_eLpNorm_mixed_le`: a local estimate uniform in the bilinear coefficient map.
-* `W1p.memLp_mixed`: membership for actual functions, without choosing `Lp` representatives.
-* `W1p.mixedBilinL_unique`: the product formula determines the operator.
-* `W1p.exists_eLpNorm_le_of_holderTriple`: the local gain of integrability for weakly
-  differentiable functions with finite-dimensional values.
-* `W1p.exists_eLpNorm_bilin_le` and `W1p.exists_eLpNorm_bilin_add_eLpNorm_deriv_le`: local
-  order-zero and order-one product bounds with a finite-dimensional Sobolev factor.
+* {forward (full := TauCeti.W1p.exists_mixed_valueEmbedding)}`W1p.exists_mixed_valueEmbedding`:
+  automatically choose the Hölder exponent for the value.
+* {forward (full := TauCeti.W1p.mixedBilinL)}`W1p.mixedBilinL` and
+  {forward (full := TauCeti.W1p.coeFn_mixedBilinL)}`W1p.coeFn_mixedBilinL`: the bounded bilinear
+  product and its value.
+* {forward (full := TauCeti.W1p.exists_eLpNorm_mixed_le)}`W1p.exists_eLpNorm_mixed_le`: a local
+  estimate uniform in the bilinear coefficient map.
+* {forward (full := TauCeti.W1p.memLp_mixed)}`W1p.memLp_mixed`: membership for actual functions,
+  without choosing {name}`MeasureTheory.Lp` representatives.
+* {forward (full := TauCeti.W1p.mixedBilinL_unique)}`W1p.mixedBilinL_unique`: the product formula
+  determines the operator.
+* {forward (full := TauCeti.W1p.exists_eLpNorm_le_of_holderTriple)}`W1p.exists_eLpNorm_le_of_holderTriple`:
+  the local gain of integrability for weakly differentiable functions with finite-dimensional
+  values.
+* {forward (full := TauCeti.W1p.exists_eLpNorm_bilin_le)}`W1p.exists_eLpNorm_bilin_le` and
+  {forward (full := TauCeti.W1p.exists_eLpNorm_bilin_add_eLpNorm_deriv_le)}`W1p.exists_eLpNorm_bilin_add_eLpNorm_deriv_le`:
+  local order-zero and order-one product bounds with a finite-dimensional Sobolev factor.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Proposition B.1.19.
 -/
 
@@ -56,9 +67,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {μ : Measure E} [μ.IsAddHaarMeasure] {Ω : Opens E}
   {q : ℝ≥0} [Fact (1 ≤ (q : ℝ≥0∞))]
 
-/-- The interior value embedding at a Hölder exponent for multiplication with `L^p`.
-The strict excess of `p` over the dimension includes the critical Sobolev exponent `q = dim E`.
-When `q = p`, the target exponent is infinity. -/
+/-- The interior value embedding at a Hölder exponent for multiplication with $`L^p`. The strict
+excess of {lean}`p` over the dimension includes the critical Sobolev exponent $`q = \dim E`. When
+$`q = p`, the target exponent is infinity. -/
 theorem W1p.exists_mixed_valueEmbedding {p : ℝ≥0}
     (hp : (finrank ℝ E : ℝ≥0) < p) (hqp : q ≤ p)
     {V : Set E} (hVc : IsCompact (closure V)) (hVΩ : closure V ⊆ Ω) :
@@ -184,7 +195,8 @@ theorem W1p.exists_eLpNorm_mixed_le (hp : (finrank ℝ E : ℝ≥0) < p) (hqp : 
   rw [← eLpNorm_congr_ae (hT.1 f g), ← Lp.eNorm_def]
   simpa only [eNorm_eq_nnNorm] using hT.2 f g
 
-/-- The actual mixed product lies in `L^q(V)` for every `V` with compact closure in `Ω`. -/
+/-- The actual mixed product lies in $`L^q(V)` for every {lean}`V` with compact closure in
+{lean}`Ω`. -/
 theorem W1p.memLp_mixed (hp : (finrank ℝ E : ℝ≥0) < p) (hqp : q ≤ p)
     {V : Set E} (hVc : IsCompact (closure V)) (hVΩ : closure V ⊆ Ω)
     (B : F →L[ℝ] ℝ →L[ℝ] H) {f : E → F} (hf : MemLp f p (μ.restrict V))
@@ -215,9 +227,10 @@ variable {F G H : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   [NormedAddCommGroup G] [NormedSpace ℝ G] [FiniteDimensional ℝ G]
   [NormedAddCommGroup H] [NormedSpace ℝ H] {p : ℝ≥0}
 
-/-- **Local gain of integrability, quantitatively.** For `dim E < p` and `1 ≤ q ≤ p`, on a
-compact `K ⊆ Ω` one constant bounds `‖g‖_{Lʳ(K)}` by `‖g‖_{L^q(Ω)} + ‖Dg‖_{L^q(Ω)}` for every
-weakly differentiable `g` with finite-dimensional values, where `1/p + 1/r = 1/q`. -/
+/-- *Local gain of integrability, quantitatively.* For $`\dim E < p` and $`1 \le q \le p`, on a
+compact $`K \subseteq \Omega` one constant bounds $`\|g\|_{L^r(K)}` by
+$`\|g\|_{L^q(\Omega)} + \|Dg\|_{L^q(\Omega)}` for every weakly differentiable $`g` with
+finite-dimensional values, where $`1/p + 1/r = 1/q`. -/
 theorem W1p.exists_eLpNorm_le_of_holderTriple (hp : (finrank ℝ E : ℝ≥0) < p) (hqp : q ≤ p)
     {r : ℝ≥0∞} [ENNReal.HolderTriple p r q] {K : Set E} (hK : IsCompact K) (hKΩ : K ⊆ Ω) :
     ∃ C : ℝ≥0, ∀ (g : E → G) (Dg : E → E →L[ℝ] G), HasWeakFDerivOn μ Ω g Dg →
@@ -281,10 +294,11 @@ theorem W1p.exists_eLpNorm_le_of_holderTriple (hp : (finrank ℝ E : ℝ≥0) < 
       push_cast
       simp only [eNorm_eq_nnNorm, Finset.sum_mul, mul_assoc]
 
-/-- **Local bound for order-zero mixed products.** For `dim E < p`, `1 ≤ q ≤ p` and a compact
-`K ⊆ Ω`, one constant bounds `‖B(f, g)‖_{L^q(K)}` by
-`‖B‖ ‖f‖_{Lᵖ(K)} (‖g‖_{L^q(Ω)} + ‖Dg‖_{L^q(Ω)})` for every bilinear map `B`, every `f` and
-every weakly differentiable `g` on `Ω` with finite-dimensional values. -/
+/-- *Local bound for order-zero mixed products.* For $`\dim E < p`, $`1 \le q \le p` and a compact
+$`K \subseteq \Omega`, one constant bounds $`\|B(f, g)\|_{L^q(K)}` by
+$`\|B\| \, \|f\|_{L^p(K)} \left(\|g\|_{L^q(\Omega)} + \|Dg\|_{L^q(\Omega)}\right)` for every
+bilinear map $`B`, every $`f` and every weakly differentiable $`g` on {lean}`Ω` with
+finite-dimensional values. -/
 theorem W1p.exists_eLpNorm_bilin_le (hp : (finrank ℝ E : ℝ≥0) < p) (hqp : q ≤ p)
     {K : Set E} (hK : IsCompact K) (hKΩ : K ⊆ Ω) :
     ∃ C : ℝ≥0, ∀ (B : F →L[ℝ] G →L[ℝ] H) (f : E → F) (g : E → G) (Dg : E → E →L[ℝ] G),
@@ -307,10 +321,11 @@ theorem W1p.exists_eLpNorm_bilin_le (hp : (finrank ℝ E : ℝ≥0) < p) (hqp : 
       mul_le_mul_right (hC g Dg hg hgq hDq) _
     _ = _ := by ring
 
-/-- **Local bound for order-one mixed products.** For `dim E < p`, `1 ≤ q ≤ p` and a compact
-`K ⊆ Ω`, one constant bounds the `L^q(K)` norms of `B(f, g)` and of `B(Df, g) + B(f, Dg)` by
-`‖B‖ (‖f‖_{L^∞(K)} + ‖Df‖_{Lᵖ(K)}) (‖g‖_{L^q(Ω)} + ‖Dg‖_{L^q(Ω)})`. At `q = p` this is the local
-bound for the algebra property of `W^{1,p}`. -/
+/-- *Local bound for order-one mixed products.* For $`\dim E < p`, $`1 \le q \le p` and a compact
+$`K \subseteq \Omega`, one constant bounds the $`L^q(K)` norms of $`B(f, g)` and of
+$`B(Df, g) + B(f, Dg)` by
+$`\|B\| \left(\|f\|_{L^\infty(K)} + \|Df\|_{L^p(K)}\right) \left(\|g\|_{L^q(\Omega)} + \|Dg\|_{L^q(\Omega)}\right)`.
+At $`q = p` this is the local bound for the algebra property of $`W^{1,p}`. -/
 theorem W1p.exists_eLpNorm_bilin_add_eLpNorm_deriv_le (hp : (finrank ℝ E : ℝ≥0) < p)
     (hqp : q ≤ p) {K : Set E} (hK : IsCompact K) (hKΩ : K ⊆ Ω) :
     ∃ C : ℝ≥0, ∀ (B : F →L[ℝ] G →L[ℝ] H) (f : E → F) (Df : E → E →L[ℝ] F) (g : E → G)

@@ -10,92 +10,102 @@ import TauCeti.Analysis.Sobolev.Strip.Glued.Kernel
 import TauCeti.Analysis.Sobolev.Strip.Stabilizer
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Basic
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Coprod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear gluing over the strip with exact stabilizers
 
-Let `D₁` and `D₂` be first-order operators over the strip `ℝ × [0, 1]`, from a Sobolev space
-`jetClosure p S` to `Lᵖ`, with coefficient fields `M₁` and `M₂`, and let `D_R` be the operator of
-the glued coefficient field along a neck of length `2 R`. Stabilizing the pieces by
-`ιᵢ : Sᵢ → Lᵖ` and the glued operator by the translated stabilizers `j_R`, the obstruction map
-`b_R` of `TauCeti.StripSobolev.gluingObstruction` fits into the exact sequence
-`0 → ker D_R → E₁ × E₂ → S₁ × S₂ → coker D_R → 0`, where `Eᵢ` is the kernel of the stabilized
-piece `(ξ, σ) ↦ Dᵢ ξ + ιᵢ σ`.
+Let $`D_1` and $`D_2` be first-order operators over the strip $`\mathbb{R} \times [0, 1]`, from a
+Sobolev space $`\operatorname{jetClosure}(p, S)` to $`L^p`, with coefficient fields $`M_1` and
+$`M_2`, and let $`D_R` be the operator of the glued coefficient field along a neck of length $`2R`.
+Stabilizing the pieces by $`\iota_i : S_i \to L^p` and the glued operator by the translated
+stabilizers $`j_R`, the obstruction map $`b_R` of {name}`TauCeti.StripSobolev.gluingObstruction`
+fits into the exact sequence
+$`0 \to \ker D_R \to E_1 \times E_2 \to S_1 \times S_2 \to \operatorname{coker}(D_R) \to 0`, where
+$`E_i` is the kernel of the stabilized piece $`(\xi, \sigma) \mapsto D_i \xi + \iota_i \sigma`.
 
 This file reads that sequence through the kernels and cokernels of the pieces themselves. Call a
-stabilizer `ι : S → Lᵖ` of `D` **exact** if `ι` is injective and its range meets the range of `D`
-only in `0`. Exactly then `ξ ↦ (ξ, 0)` identifies `ker D` with the stabilized kernel
-(`ContinuousLinearMap.kerCoprodHom_bijective_iff`). If moreover the range of `ι` is a complement
-of the range of `D`, as for the stabilizers of a Fredholm operator built in
-`ContinuousLinearMap.IsFredholm.exists_isTopCompl_forall_ae_eq_zero`, the stabilizer `S` maps
-isomorphically onto the cokernel `Lᵖ ⧸ range D`
-(`ContinuousLinearMap.parameterToCoker_bijective_iff`).
+stabilizer $`\iota : S \to L^p` of $`D` *exact* if $`\iota` is injective and its range meets the
+range of $`D` only in $`0`. Exactly then $`\xi \mapsto (\xi, 0)` identifies $`\ker D` with the
+stabilized kernel ({name}`ContinuousLinearMap.kerCoprodHom_bijective_iff`). If moreover the range of
+$`\iota` is a complement of the range of $`D`, as for the stabilizers of a Fredholm operator built
+in {name}`ContinuousLinearMap.IsFredholm.exists_isTopCompl_forall_ae_eq_zero`, the stabilizer $`S`
+maps isomorphically onto the cokernel $`L^p / \operatorname{range}(D)`
+({name}`ContinuousLinearMap.parameterToCoker_bijective_iff`).
 
-* **The gluing map on the kernels of the pieces.** For a right inverse `Q` of the stabilized glued
-  operator `A_R`, `TauCeti.StripSobolev.gluingPieceKerMap` sends `(ξ₁, ξ₂) ∈ ker D₁ × ker D₂` to
-  the pregluing of `((ξ₁, 0), (ξ₂, 0))` corrected along the range of `Q`. With exact stabilizers it
-  is bijective exactly when the gluing map `E₁ × E₂ → E_R` of
-  `TauCeti.StripSobolev.gluingKerMap` is (`TauCeti.StripSobolev.gluingPieceKerMap_bijective_iff`),
-  and so for every sufficiently long neck
-  (`TauCeti.StripSobolev.exists_forall_ge_forall_gluingPieceKerMap_bijective`).
-* **The exact sequence.** Through a bijective gluing map on the kernels of the pieces, the
+* *The gluing map on the kernels of the pieces.* For a right inverse $`Q` of the stabilized glued
+  operator $`A_R`, {forward}`TauCeti.StripSobolev.gluingPieceKerMap` sends
+  $`(\xi_1, \xi_2) \in \ker D_1 \times \ker D_2` to the pregluing of $`((\xi_1, 0), (\xi_2, 0))`
+  corrected along the range of $`Q`. With exact stabilizers it is bijective exactly when the gluing
+  map $`E_1 \times E_2 \to E_R` of {name}`TauCeti.StripSobolev.gluingKerMap` is
+  ({forward}`TauCeti.StripSobolev.gluingPieceKerMap_bijective_iff`), and so for every sufficiently
+  long neck ({forward}`TauCeti.StripSobolev.exists_forall_ge_forall_gluingPieceKerMap_bijective`).
+* *The exact sequence.* Through a bijective gluing map on the kernels of the pieces, the
   sequence
 
-  `0 → ker D_R → ker D₁ × ker D₂ → S₁ × S₂ → coker D_R → 0`
+  $`0 \to \ker D_R \to \ker D_1 \times \ker D_2 \to S_1 \times S_2 \to \operatorname{coker}(D_R) \to 0`
 
-  is exact (`TauCeti.StripSobolev.gluingPieceKerInclusion_injective`,
-  `TauCeti.StripSobolev.exact_gluingPieceKerInclusion_gluingPieceObstruction`,
-  `TauCeti.StripSobolev.exact_gluingPieceObstruction_parameterToCoker`, and
-  `ContinuousLinearMap.parameterToCoker_surjective_iff_coprod_surjective` for the last map, onto
-  because `A_R` has the right inverse `Q`). Its middle map `b_R`
-  (`TauCeti.StripSobolev.gluingPieceObstruction`) is minus the stabilizer component of the
-  correction of the pregluing (`TauCeti.StripSobolev.gluingPieceObstruction_apply`). Two
+  is exact ({forward}`TauCeti.StripSobolev.gluingPieceKerInclusion_injective`,
+  {forward}`TauCeti.StripSobolev.exact_gluingPieceKerInclusion_gluingPieceObstruction`,
+  {forward}`TauCeti.StripSobolev.exact_gluingPieceObstruction_parameterToCoker`, and
+  {name}`ContinuousLinearMap.parameterToCoker_surjective_iff_coprod_surjective` for the last map,
+  onto because $`A_R` has the right inverse $`Q`). Its middle map $`b_R`
+  ({forward}`TauCeti.StripSobolev.gluingPieceObstruction`) is minus the stabilizer component of the
+  correction of the pregluing ({forward}`TauCeti.StripSobolev.gluingPieceObstruction_apply`). Two
   Fredholm pieces admit finite-dimensional stabilizers complementing their ranges, so that
-  `Sᵢ ≃ coker Dᵢ`, for which the sequence is exact for every sufficiently long neck
-  (`exists_forall_ge_exists_gluingPieceKerMap_bijective_of_isFredholm`).
-* **Splitting.** Through these maps, the kernel of `D_R` is `ker D₁ × ker D₂` exactly when `b_R`
-  vanishes (`TauCeti.StripSobolev.gluingPieceKerInclusion_surjective_iff`). Likewise
-  `S₁ × S₂ → coker D_R` is injective, hence an isomorphism, exactly when `b_R` vanishes
-  (`TauCeti.StripSobolev.parameterToCoker_injective_iff_gluingPieceObstruction_eq_zero`). When
-  moreover the ranges of the stabilizers complement the ranges of the pieces, so that
-  `Sᵢ ≃ coker Dᵢ`, a vanishing `b_R` gives `coker D₁ × coker D₂ ≃ coker D_R`
-  (`TauCeti.StripSobolev.gluingCokerEquiv`). In general `b_R` does not vanish. On the line, the
-  pieces `d/ds + tanh s` and `d/ds - tanh s` have kernel and cokernel of dimensions `(1, 0)` and
-  `(0, 1)`, while their glued operators are invertible
-  (`TauCeti.Analysis.ODE.TrajectoryOperator.Neck`); in the exact sequence of such a gluing, `b_R`
-  is then an isomorphism `ℝ ≃ ℝ` cancelling the kernel of the first piece against the cokernel of
-  the second. When both pieces are onto there
-  are no obstruction spaces at all: the glued operator is onto and its kernel is
-  `ker D₁ × ker D₂` for every sufficiently long neck
-  (`exists_forall_ge_surjective_and_nonempty_linearEquiv_ker_jetOperator_gluedCoeff`).
+  $`S_i \simeq \operatorname{coker}(D_i)`, for which the sequence is exact for every sufficiently
+  long neck
+  ({forward (full := TauCeti.StripSobolev.exists_forall_ge_exists_gluingPieceKerMap_bijective_of_isFredholm)}`exists_forall_ge_exists_gluingPieceKerMap_bijective_of_isFredholm`).
+* *Splitting.* Through these maps, the kernel of $`D_R` is $`\ker D_1 \times \ker D_2` exactly when
+  $`b_R` vanishes ({forward}`TauCeti.StripSobolev.gluingPieceKerInclusion_surjective_iff`). Likewise
+  $`S_1 \times S_2 \to \operatorname{coker}(D_R)` is injective, hence an isomorphism, exactly when
+  $`b_R` vanishes
+  ({forward}`TauCeti.StripSobolev.parameterToCoker_injective_iff_gluingPieceObstruction_eq_zero`).
+  When moreover the ranges of the stabilizers complement the ranges of the pieces, so that
+  $`S_i \simeq \operatorname{coker}(D_i)`, a vanishing $`b_R` gives
+  $`\operatorname{coker}(D_1) \times \operatorname{coker}(D_2) \simeq \operatorname{coker}(D_R)`
+  ({forward}`TauCeti.StripSobolev.gluingCokerEquiv`). In general $`b_R` does not vanish. On the
+  line, the pieces $`d/ds + \tanh s` and $`d/ds - \tanh s` have kernel and cokernel of dimensions
+  $`(1, 0)` and $`(0, 1)`, while their glued operators are invertible
+  ({module -checked}`TauCeti.Analysis.ODE.TrajectoryOperator.Neck`); in the exact sequence of such a
+  gluing, $`b_R` is then an isomorphism $`\mathbb{R} \simeq \mathbb{R}` cancelling the kernel of the
+  first piece against the cokernel of the second. When both pieces are onto there are no obstruction
+  spaces at all: the glued operator is onto and its kernel is $`\ker D_1 \times \ker D_2` for every
+  sufficiently long neck
+  ({forward (full := TauCeti.StripSobolev.exists_forall_ge_surjective_and_nonempty_linearEquiv_ker_jetOperator_gluedCoeff)}`exists_forall_ge_surjective_and_nonempty_linearEquiv_ker_jetOperator_gluedCoeff`).
 
 ## Main definitions
 
-* `TauCeti.StripSobolev.gluingPieceKerMap`: the gluing map `ker D₁ × ker D₂ → E_R`.
-* `TauCeti.StripSobolev.gluingPieceObstruction`: the obstruction map
-  `b_R : ker D₁ × ker D₂ → S₁ × S₂`.
-* `TauCeti.StripSobolev.gluingPieceKerInclusion`: the map `ker D_R → ker D₁ × ker D₂`.
-* `TauCeti.StripSobolev.gluingCokerEquiv`: the isomorphism
-  `coker D₁ × coker D₂ ≃ coker D_R` when `b_R` vanishes and the ranges of the stabilizers
-  complement the ranges of the pieces.
+* {forward}`TauCeti.StripSobolev.gluingPieceKerMap`: the gluing map
+  $`\ker D_1 \times \ker D_2 \to E_R`.
+* {forward}`TauCeti.StripSobolev.gluingPieceObstruction`: the obstruction map
+  $`b_R : \ker D_1 \times \ker D_2 \to S_1 \times S_2`.
+* {forward}`TauCeti.StripSobolev.gluingPieceKerInclusion`: the map
+  $`\ker D_R \to \ker D_1 \times \ker D_2`.
+* {forward}`TauCeti.StripSobolev.gluingCokerEquiv`: the isomorphism
+  $`\operatorname{coker}(D_1) \times \operatorname{coker}(D_2) \simeq \operatorname{coker}(D_R)`
+  when $`b_R` vanishes and the ranges of the stabilizers complement the ranges of the pieces.
 
 ## Main results
 
-* `TauCeti.StripSobolev.exact_gluingPieceKerInclusion_gluingPieceObstruction`,
-  `TauCeti.StripSobolev.exact_gluingPieceObstruction_parameterToCoker`: the exact sequence of
-  linear gluing through the kernels of the pieces.
-* `TauCeti.StripSobolev.exists_forall_ge_forall_gluingPieceKerMap_bijective`: with exact
+* {forward}`TauCeti.StripSobolev.exact_gluingPieceKerInclusion_gluingPieceObstruction`,
+  {forward}`TauCeti.StripSobolev.exact_gluingPieceObstruction_parameterToCoker`: the exact sequence
+  of linear gluing through the kernels of the pieces.
+* {forward}`TauCeti.StripSobolev.exists_forall_ge_forall_gluingPieceKerMap_bijective`: with exact
   stabilizers, the gluing map on the kernels of the pieces is bijective for long necks.
-* `exists_forall_ge_exists_gluingPieceKerMap_bijective_of_isFredholm`: Fredholm pieces have
-  stabilizers complementing their ranges for which this holds.
-* `exists_forall_ge_surjective_and_nonempty_linearEquiv_ker_jetOperator_gluedCoeff`: gluing onto
-  pieces gives an onto operator whose kernel is the product of the kernels of the pieces.
+* {forward (full := TauCeti.StripSobolev.exists_forall_ge_exists_gluingPieceKerMap_bijective_of_isFredholm)}`exists_forall_ge_exists_gluingPieceKerMap_bijective_of_isFredholm`:
+  Fredholm pieces have stabilizers complementing their ranges for which this holds.
+* {forward (full := TauCeti.StripSobolev.exists_forall_ge_surjective_and_nonempty_linearEquiv_ker_jetOperator_gluedCoeff)}`exists_forall_ge_surjective_and_nonempty_linearEquiv_ker_jetOperator_gluedCoeff`:
+  gluing onto pieces gives an onto operator whose kernel is the product of the kernels of the
+  pieces.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 3.1
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 3.1
   (stabilizing a Fredholm operator) and Chapter 10 (linear gluing).
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lectures 2 and 3 (the Fredholm index of the linearized Floer operator and
   its behaviour under gluing).
 -/
@@ -126,12 +136,13 @@ variable {S₁ S₂ : Type*} [NormedAddCommGroup S₁] [NormedSpace ℝ S₁]
     (Function.uncurry (gluedCoeff (Function.curry M₁) (Function.curry M₂) R))).comp
       (jetClosure p S).subtypeL).coprod (gluedStabilizer ι₁ ι₂ R)))
 
-/-- **The gluing map on the kernels of the pieces.** For a right inverse `Q` of the stabilized
-glued operator `A_R`, the map `ker D₁ × ker D₂ → E_R` sending `(ξ₁, ξ₂)` to `p - Q (A_R p)` for the
-pregluing `p` of `((ξ₁, 0), (ξ₂, 0))` (`TauCeti.StripSobolev.coe_gluingPieceKerMap_apply`): the
-gluing map `TauCeti.StripSobolev.gluingKerMap` on the elements `(ξᵢ, 0)` of the stabilized
-kernels. With exact stabilizers it is bijective exactly when that gluing map is
-(`TauCeti.StripSobolev.gluingPieceKerMap_bijective_iff`). -/
+/-- *The gluing map on the kernels of the pieces.* For a right inverse {lean}`Q` of the stabilized
+glued operator $`A_R`, the map $`\ker D_1 \times \ker D_2 \to E_R` sending $`(\xi_1, \xi_2)` to
+$`p - Q(A_R(p))` for the pregluing {lean}`p` of $`((\xi_1, 0), (\xi_2, 0))`
+({forward}`TauCeti.StripSobolev.coe_gluingPieceKerMap_apply`): the gluing map
+{name}`TauCeti.StripSobolev.gluingKerMap` on the elements $`(\xi_i, 0)` of the stabilized kernels.
+With exact stabilizers it is bijective exactly when that gluing map is
+({forward}`TauCeti.StripSobolev.gluingPieceKerMap_bijective_iff`). -/
 def gluingPieceKerMap :
     ((jetOperator p stripMeasure M₁).comp (jetClosure p S).subtypeL).ker ×
         ((jetOperator p stripMeasure M₂).comp (jetClosure p S).subtypeL).ker →L[ℝ]
@@ -140,8 +151,8 @@ def gluingPieceKerMap :
           (jetClosure p S).subtypeL).coprod (gluedStabilizer ι₁ ι₂ R)).ker :=
   (gluingKerMap hQ).comp ((kerCoprodHom _ ι₁).prodMap (kerCoprodHom _ ι₂))
 
-/-- The gluing map on the kernels of the pieces sends `(ξ₁, ξ₂)` to `p - Q (A_R p)`, for the
-pregluing `p` of `((ξ₁, 0), (ξ₂, 0))`. -/
+/-- The gluing map on the kernels of the pieces sends $`(\xi_1, \xi_2)` to $`p - Q(A_R(p))`, for the
+pregluing {lean}`p` of $`((\xi_1, 0), (\xi_2, 0))`. -/
 theorem coe_gluingPieceKerMap_apply
     (k : ((jetOperator p stripMeasure M₁).comp (jetClosure p S).subtypeL).ker ×
       ((jetOperator p stripMeasure M₂).comp (jetClosure p S).subtypeL).ker) :
@@ -155,9 +166,9 @@ theorem coe_gluingPieceKerMap_apply
   simp only [gluingPieceKerMap, comp_apply, coe_gluingKerMap_apply, coe_prodMap', Prod.map_fst,
     Prod.map_snd, kerCoprodHom_apply]
 
-/-- **Bijectivity through exact stabilizers.** If each stabilizer `ιᵢ` is injective with range
-meeting the range of `Dᵢ` only in `0`, the gluing map on the kernels of the pieces is bijective
-exactly when the gluing map `E₁ × E₂ → E_R` of the stabilized kernels is. -/
+/-- *Bijectivity through exact stabilizers.* If each stabilizer $`\iota_i` is injective with range
+meeting the range of $`D_i` only in $`0`, the gluing map on the kernels of the pieces is bijective
+exactly when the gluing map $`E_1 \times E_2 \to E_R` of the stabilized kernels is. -/
 theorem gluingPieceKerMap_bijective_iff
     (hd₁ : Disjoint ((jetOperator p stripMeasure M₁).comp (jetClosure p S).subtypeL).range
       ι₁.range) (hι₁ : Function.Injective ι₁)
@@ -169,12 +180,14 @@ theorem gluingPieceKerMap_bijective_iff
     (((kerCoprodHom_bijective_iff _ _).2 ⟨hd₁, hι₁⟩).prodMap
       ((kerCoprodHom_bijective_iff _ _).2 ⟨hd₂, hι₂⟩))
 
-/-- **The obstruction map on the kernels of the pieces.** The map
-`b_R : ker D₁ × ker D₂ → S₁ × S₂` reading off the stabilizer components of the gluing map on the
-kernels of the pieces; it is the obstruction map `TauCeti.StripSobolev.gluingObstruction` on the
-elements `(ξᵢ, 0)` of the stabilized kernels
-(`TauCeti.StripSobolev.gluingObstruction_comp_prodMap_kerCoprodHom`), and the middle map of the
-exact sequence `0 → ker D_R → ker D₁ × ker D₂ → S₁ × S₂ → coker D_R → 0`. -/
+/-- *The obstruction map on the kernels of the pieces.* The map
+$`b_R : \ker D_1 \times \ker D_2 \to S_1 \times S_2` reading off the stabilizer components of the
+gluing map on the kernels of the pieces; it is the obstruction map
+{name}`TauCeti.StripSobolev.gluingObstruction` on the elements $`(\xi_i, 0)` of the stabilized
+kernels ({forward}`TauCeti.StripSobolev.gluingObstruction_comp_prodMap_kerCoprodHom`), and the
+middle map of the exact sequence
+$`0 \to \ker D_R \to \ker D_1 \times \ker D_2 \to S_1 \times S_2 \to \operatorname{coker}(D_R) \to 0`.
+-/
 def gluingPieceObstruction :
     ((jetOperator p stripMeasure M₁).comp (jetClosure p S).subtypeL).ker ×
         ((jetOperator p stripMeasure M₂).comp (jetClosure p S).subtypeL).ker →L[ℝ] S₁ × S₂ :=
@@ -182,8 +195,8 @@ def gluingPieceObstruction :
     (Function.uncurry (gluedCoeff (Function.curry M₁) (Function.curry M₂) R))).comp
       (jetClosure p S).subtypeL) (gluedStabilizer ι₁ ι₂ R)).comp (gluingPieceKerMap hQ)
 
-/-- The obstruction map is minus the stabilizer component of `Q (A_R p)`, for the pregluing `p` of
-`((ξ₁, 0), (ξ₂, 0))`. -/
+/-- The obstruction map is minus the stabilizer component of $`Q(A_R(p))`, for the pregluing
+{lean}`p` of $`((\xi_1, 0), (\xi_2, 0))`. -/
 theorem gluingPieceObstruction_apply
     (k : ((jetOperator p stripMeasure M₁).comp (jetClosure p S).subtypeL).ker ×
       ((jetOperator p stripMeasure M₂).comp (jetClosure p S).subtypeL).ker) :
@@ -196,7 +209,7 @@ theorem gluingPieceObstruction_apply
     Prod.snd_sub, neckPreglue_apply_snd, Prod.mk_zero_zero, zero_sub]
 
 /-- The obstruction map on the kernels of the pieces is the obstruction map of the stabilized
-kernels on the elements `(ξᵢ, 0)`. -/
+kernels on the elements $`(\xi_i, 0)`. -/
 theorem gluingObstruction_comp_prodMap_kerCoprodHom :
     (gluingObstruction hQ).comp ((kerCoprodHom _ ι₁).prodMap (kerCoprodHom _ ι₂)) =
       gluingPieceObstruction hQ := by
@@ -204,11 +217,11 @@ theorem gluingObstruction_comp_prodMap_kerCoprodHom :
   simp only [comp_apply, gluingObstruction_apply, gluingPieceObstruction_apply, coe_prodMap',
     Prod.map_fst, Prod.map_snd, kerCoprodHom_apply, Prod.mk_zero_zero, zero_sub]
 
-/-- **The kernel of the glued operator in the kernels of the pieces.** When the gluing map on the
-kernels of the pieces is bijective, the map `ker D_R → ker D₁ × ker D₂` sending `ξ` to the preimage
-of `(ξ, 0) ∈ E_R` under that gluing map
-(`TauCeti.StripSobolev.gluingPieceKerMap_gluingPieceKerInclusion`). It is the first map of the
-exact sequence of linear gluing. -/
+/-- *The kernel of the glued operator in the kernels of the pieces.* When the gluing map on the
+kernels of the pieces is bijective, the map $`\ker D_R \to \ker D_1 \times \ker D_2` sending $`\xi`
+to the preimage of $`(\xi, 0) \in E_R` under that gluing map
+({forward}`TauCeti.StripSobolev.gluingPieceKerMap_gluingPieceKerInclusion`). It is the first map of
+the exact sequence of linear gluing. -/
 noncomputable def gluingPieceKerInclusion (h : Function.Bijective (gluingPieceKerMap hQ)) :
     ((jetOperator p stripMeasure
       (Function.uncurry (gluedCoeff (Function.curry M₁) (Function.curry M₂) R))).comp
@@ -220,8 +233,8 @@ noncomputable def gluingPieceKerInclusion (h : Function.Bijective (gluingPieceKe
       (Function.uncurry (gluedCoeff (Function.curry M₁) (Function.curry M₂) R))).comp
         (jetClosure p S).subtypeL) (gluedStabilizer ι₁ ι₂ R)).toLinearMap
 
-/-- The gluing map on the kernels of the pieces sends the image of `ξ ∈ ker D_R` to
-`(ξ, 0) ∈ E_R`. -/
+/-- The gluing map on the kernels of the pieces sends the image of $`\xi \in \ker D_R` to
+$`(\xi, 0) \in E_R`. -/
 theorem gluingPieceKerMap_gluingPieceKerInclusion (h : Function.Bijective (gluingPieceKerMap hQ))
     (ξ : ((jetOperator p stripMeasure
       (Function.uncurry (gluedCoeff (Function.curry M₁) (Function.curry M₂) R))).comp
@@ -232,24 +245,25 @@ theorem gluingPieceKerMap_gluingPieceKerInclusion (h : Function.Bijective (gluin
           (jetClosure p S).subtypeL) (gluedStabilizer ι₁ ι₂ R) ξ :=
   (LinearEquiv.ofBijective (gluingPieceKerMap hQ).toLinearMap h).apply_symm_apply _
 
-/-- **Exactness at `ker D_R`.** The map `ker D_R → ker D₁ × ker D₂` is injective. -/
+/-- *Exactness at $`\ker D_R`.* The map $`\ker D_R \to \ker D_1 \times \ker D_2` is injective. -/
 theorem gluingPieceKerInclusion_injective (h : Function.Bijective (gluingPieceKerMap hQ)) :
     Function.Injective (gluingPieceKerInclusion hQ h) :=
   injective_symm_comp_kerCoprodHom _ _ _
 
-/-- **Exactness at `ker D₁ × ker D₂`.** When the gluing map on the kernels of the pieces is
+/-- *Exactness at $`\ker D_1 \times \ker D_2`.* When the gluing map on the kernels of the pieces is
 bijective, the pairs of kernel elements with vanishing obstruction are exactly the images of
-`ker D_R`. -/
+$`\ker D_R`. -/
 theorem exact_gluingPieceKerInclusion_gluingPieceObstruction
     (h : Function.Bijective (gluingPieceKerMap hQ)) :
     Function.Exact (gluingPieceKerInclusion hQ h) (gluingPieceObstruction hQ) :=
   exact_symm_comp_kerCoprodHom_parameterProj_comp _ _
     (LinearEquiv.ofBijective (gluingPieceKerMap hQ).toLinearMap h)
 
-/-- **Exactness at `S₁ × S₂`.** When the gluing map on the kernels of the pieces is onto, the
+/-- *Exactness at $`S_1 \times S_2`.* When the gluing map on the kernels of the pieces is onto, the
 obstructions are exactly the stabilizer directions whose images vanish in the cokernel
-`Lᵖ / range D_R`. The map `S₁ × S₂ → coker D_R` is itself onto, as `A_R` has the right inverse `Q`
-(`ContinuousLinearMap.parameterToCoker_surjective_iff_coprod_surjective`). -/
+$`L^p / \operatorname{range}(D_R)`. The map $`S_1 \times S_2 \to \operatorname{coker}(D_R)` is
+itself onto, as $`A_R` has the right inverse {lean}`Q`
+({name}`ContinuousLinearMap.parameterToCoker_surjective_iff_coprod_surjective`). -/
 theorem exact_gluingPieceObstruction_parameterToCoker
     (h : Function.Surjective (gluingPieceKerMap hQ)) :
     Function.Exact (gluingPieceObstruction hQ) (parameterToCoker ((jetOperator p stripMeasure
@@ -257,18 +271,18 @@ theorem exact_gluingPieceObstruction_parameterToCoker
         (jetClosure p S).subtypeL) (gluedStabilizer ι₁ ι₂ R)) :=
   exact_parameterProj_comp_parameterToCoker _ _ (g := (gluingPieceKerMap hQ).toLinearMap) h
 
-/-- **Splitting of the kernel.** When the gluing map on the kernels of the pieces is bijective,
-`ker D_R → ker D₁ × ker D₂` is onto, so that `ker D_R ≃ ker D₁ × ker D₂`, exactly when the
-obstruction map vanishes. -/
+/-- *Splitting of the kernel.* When the gluing map on the kernels of the pieces is bijective,
+$`\ker D_R \to \ker D_1 \times \ker D_2` is onto, so that
+$`\ker D_R \simeq \ker D_1 \times \ker D_2`, exactly when the obstruction map vanishes. -/
 theorem gluingPieceKerInclusion_surjective_iff (h : Function.Bijective (gluingPieceKerMap hQ)) :
     Function.Surjective (gluingPieceKerInclusion hQ h) ↔ gluingPieceObstruction hQ = 0 :=
   (surjective_symm_comp_kerCoprodHom_iff _ _
     (LinearEquiv.ofBijective (gluingPieceKerMap hQ).toLinearMap h)).trans
       (toLinearMap_eq_zero (f := gluingPieceObstruction hQ))
 
-/-- **Splitting of the stabilizers.** When the gluing map on the kernels of the pieces is onto,
-`S₁ × S₂ → coker D_R` is injective, so that `S₁ × S₂ ≃ coker D_R`, exactly when the obstruction map
-vanishes. -/
+/-- *Splitting of the stabilizers.* When the gluing map on the kernels of the pieces is onto,
+$`S_1 \times S_2 \to \operatorname{coker}(D_R)` is injective, so that
+$`S_1 \times S_2 \simeq \operatorname{coker}(D_R)`, exactly when the obstruction map vanishes. -/
 theorem parameterToCoker_injective_iff_gluingPieceObstruction_eq_zero
     (h : Function.Surjective (gluingPieceKerMap hQ)) :
     Function.Injective (parameterToCoker ((jetOperator p stripMeasure
@@ -277,11 +291,12 @@ theorem parameterToCoker_injective_iff_gluingPieceObstruction_eq_zero
   (parameterToCoker_injective_iff _ _ (g := (gluingPieceKerMap hQ).toLinearMap) h).trans
     (toLinearMap_eq_zero (f := gluingPieceObstruction hQ))
 
-/-- **Splitting of the cokernel.** Let the stabilizers `ιᵢ` be injective with ranges complementing
-the ranges of `Dᵢ`, so that `Sᵢ ≃ coker Dᵢ`, and let the gluing map on the kernels of the pieces be
-onto with vanishing obstruction map. Then the cokernel of the glued operator is the product of the
-cokernels of the pieces: the class of `ι₁ σ₁` and that of `ι₂ σ₂` go to the class of
-`j_R (σ₁, σ₂)` (`TauCeti.StripSobolev.gluingCokerEquiv_mk`). -/
+/-- *Splitting of the cokernel.* Let the stabilizers $`\iota_i` be injective with ranges
+complementing the ranges of $`D_i`, so that $`S_i \simeq \operatorname{coker}(D_i)`, and let the
+gluing map on the kernels of the pieces be onto with vanishing obstruction map. Then the cokernel of
+the glued operator is the product of the cokernels of the pieces: the class of $`\iota_1 \sigma_1`
+and that of $`\iota_2 \sigma_2` go to the class of $`j_R (\sigma_1, \sigma_2)`
+({forward}`TauCeti.StripSobolev.gluingCokerEquiv_mk`). -/
 noncomputable def gluingCokerEquiv (h : Function.Surjective (gluingPieceKerMap hQ))
     (hb : gluingPieceObstruction hQ = 0)
     (hc₁ : IsCompl ((jetOperator p stripMeasure M₁).comp (jetClosure p S).subtypeL).range
@@ -300,8 +315,11 @@ noncomputable def gluingCokerEquiv (h : Function.Surjective (gluingPieceKerMap h
       ⟨(parameterToCoker_injective_iff_gluingPieceObstruction_eq_zero hQ h).2 hb,
         (parameterToCoker_surjective_iff_coprod_surjective _ _).2 hQ.surjective⟩)
 
-/-- The isomorphism `coker D₁ × coker D₂ ≃ coker D_R` sends the classes of `ι₁ σ₁` and `ι₂ σ₂` to
-the class of `j_R (σ₁, σ₂) = (ι₁ σ₁)(· + R, ·) + (ι₂ σ₂)(· - R, ·)`. -/
+/-- The isomorphism
+$`\operatorname{coker}(D_1) \times \operatorname{coker}(D_2) \simeq \operatorname{coker}(D_R)` sends
+the classes of {lean}`ι₁ σ₁` and {lean}`ι₂ σ₂` to the class of
+$`j_R (\sigma_1, \sigma_2) = (\iota_1 \sigma_1)(\cdot + R, \cdot) + (\iota_2 \sigma_2)(\cdot - R, \cdot)`.
+-/
 theorem gluingCokerEquiv_mk (h : Function.Surjective (gluingPieceKerMap hQ))
     (hb : gluingPieceObstruction hQ = 0)
     (hc₁ : IsCompl ((jetOperator p stripMeasure M₁).comp (jetClosure p S).subtypeL).range
@@ -323,17 +341,20 @@ section LongNeck
 variable [CompleteSpace W] {S₁ S₂ : Type*} [NormedAddCommGroup S₁] [NormedSpace ℝ S₁]
   [NormedAddCommGroup S₂] [NormedSpace ℝ S₂]
 
-/-- **The gluing isomorphism of the kernels of the pieces.** Let `D₁` and `D₂` be first-order
-operators over the strip with essentially bounded coefficient fields `M₁` and `M₂` whose ends
-match, `M₁(s, t) → M(t)` as `s → +∞` and `M₂(s, t) → M(t)` as `s → -∞` uniformly in `t`, with
-finite-dimensional kernels. Let `ιᵢ : Sᵢ → Lᵖ` be exact stabilizers (injective, with ranges meeting
-the ranges of `Dᵢ` only in `0`), the sections `ι₁ σ₁` vanishing for `s > T` and `ι₂ σ₂` for
-`s < -T`, such that the stabilized operators `(ξ, σ) ↦ Dᵢ ξ + ιᵢ σ` have bounded linear right
-inverses `Qᵢ`. Then for every sufficiently long neck the stabilized glued operator has right
-inverses `Q` with `‖Q‖ ≤ 4 (‖Q₁‖ + ‖Q₂‖)`, and, for any given bound `C`, for every right inverse
-`Q` with `‖Q‖ ≤ C` the gluing map on the kernels of the pieces
-(`TauCeti.StripSobolev.gluingPieceKerMap`) is a linear isomorphism `ker D₁ × ker D₂ ≃ E_R`, so
-that the exact sequence `0 → ker D_R → ker D₁ × ker D₂ → S₁ × S₂ → coker D_R → 0` holds. -/
+/-- *The gluing isomorphism of the kernels of the pieces.* Let $`D_1` and $`D_2` be first-order
+operators over the strip with essentially bounded coefficient fields {lean}`M₁` and {lean}`M₂` whose
+ends match, $`M_1(s, t) \to M(t)` as $`s \to +\infty` and $`M_2(s, t) \to M(t)` as $`s \to -\infty`
+uniformly in $`t`, with finite-dimensional kernels. Let $`\iota_i : S_i \to L^p` be exact
+stabilizers (injective, with ranges meeting the ranges of $`D_i` only in $`0`), the sections
+$`\iota_1 \sigma_1` vanishing for $`s > T` and $`\iota_2 \sigma_2` for $`s < -T`, such that the
+stabilized operators $`(\xi, \sigma) \mapsto D_i \xi + \iota_i \sigma` have bounded linear right
+inverses $`Q_i`. Then for every sufficiently long neck the stabilized glued operator has right
+inverses $`Q` with $`\|Q\| \le 4 (\|Q_1\| + \|Q_2\|)`, and, for any given bound {lean}`C`, for every
+right inverse $`Q` with $`\|Q\| \le C` the gluing map on the kernels of the pieces
+({name}`TauCeti.StripSobolev.gluingPieceKerMap`) is a linear isomorphism
+$`\ker D_1 \times \ker D_2 \simeq E_R`, so that the exact sequence
+$`0 \to \ker D_R \to \ker D_1 \times \ker D_2 \to S_1 \times S_2 \to \operatorname{coker}(D_R) \to 0`
+holds. -/
 theorem exists_forall_ge_forall_gluingPieceKerMap_bijective
     (hp : p ≠ ∞) {M₁ M₂ : ℝ × ℝ → V × V × V →L[ℝ] W}
     {M : ℝ → V × V × V →L[ℝ] W} (hM₁ : MemLp M₁ ∞ stripMeasure) (hM₂ : MemLp M₂ ∞ stripMeasure)
@@ -375,18 +396,19 @@ theorem exists_forall_ge_forall_gluingPieceKerMap_bijective
     (gluingPieceKerMap_bijective_iff hQ hd₁ hι₁ hd₂ hι₂).2 ((hR₀ R hR).2 Q hQ hQn)⟩⟩
 
 variable [CompleteSpace V] in
-/-- **Linear gluing of Fredholm pieces through their kernels and cokernels.** Let `D₁` and `D₂` be
-first-order operators over the strip, from `jetClosure p S` to `Lᵖ`, `p ≠ ∞`, with essentially
-bounded coefficient fields `M₁` and `M₂` whose ends match, and suppose that `D₁` and `D₂` are
-Fredholm. There are finite-dimensional stabilizers `S₁` and `S₂`, topological complements of the
-ranges of `D₁` and `D₂` (so that `Sᵢ ≃ coker Dᵢ` by
-`ContinuousLinearMap.parameterToCoker_bijective_iff`), such that for every sufficiently long neck
-the glued operator `D_R` stabilized by the translates of `S₁` and `S₂` to the ends of the neck has a
-right inverse `Q` whose gluing map on the kernels of the pieces is a linear isomorphism
-`ker D₁ × ker D₂ ≃ E_R`. Through it the sequence
-`0 → ker D_R → ker D₁ × ker D₂ → S₁ × S₂ → coker D_R → 0` is exact
-(`TauCeti.StripSobolev.exact_gluingPieceKerInclusion_gluingPieceObstruction`,
-`TauCeti.StripSobolev.exact_gluingPieceObstruction_parameterToCoker`). -/
+/-- *Linear gluing of Fredholm pieces through their kernels and cokernels.* Let $`D_1` and $`D_2` be
+first-order operators over the strip, from {lean}`jetClosure p S` to $`L^p`, $`p \ne \infty`, with
+essentially bounded coefficient fields {lean}`M₁` and {lean}`M₂` whose ends match, and suppose that
+$`D_1` and $`D_2` are Fredholm. There are finite-dimensional stabilizers $`S_1` and $`S_2`,
+topological complements of the ranges of $`D_1` and $`D_2` (so that
+$`S_i \simeq \operatorname{coker}(D_i)` by
+{name}`ContinuousLinearMap.parameterToCoker_bijective_iff`), such that for every sufficiently long
+neck the glued operator $`D_R` stabilized by the translates of $`S_1` and $`S_2` to the ends of the
+neck has a right inverse $`Q` whose gluing map on the kernels of the pieces is a linear isomorphism
+$`\ker D_1 \times \ker D_2 \simeq E_R`. Through it the sequence
+$`0 \to \ker D_R \to \ker D_1 \times \ker D_2 \to S_1 \times S_2 \to \operatorname{coker}(D_R) \to 0`
+is exact ({name}`TauCeti.StripSobolev.exact_gluingPieceKerInclusion_gluingPieceObstruction`,
+{name}`TauCeti.StripSobolev.exact_gluingPieceObstruction_parameterToCoker`). -/
 theorem exists_forall_ge_exists_gluingPieceKerMap_bijective_of_isFredholm
     (hp : p ≠ ∞) {M₁ M₂ : ℝ × ℝ → V × V × V →L[ℝ] W}
     {M : ℝ → V × V × V →L[ℝ] W} (hM₁ : MemLp M₁ ∞ stripMeasure) (hM₂ : MemLp M₂ ∞ stripMeasure)
@@ -415,11 +437,11 @@ theorem exists_forall_ge_exists_gluingPieceKerMap_bijective_of_isFredholm
   obtain ⟨Q, hQ, hQn⟩ := (hR₀ R hR).1
   exact ⟨Q, hQ, (hR₀ R hR).2 Q hQ hQn⟩
 
-/-- **Gluing onto pieces.** Let `D₁` and `D₂` be first-order operators over the strip, from
-`jetClosure p S` to `Lᵖ`, `p ≠ ∞`, with essentially bounded coefficient fields `M₁` and `M₂` whose
-ends match, and suppose that `D₁` and `D₂` have bounded linear right inverses and
-finite-dimensional kernels. Then for every sufficiently long neck the glued operator `D_R` is onto
-and its kernel is isomorphic to `ker D₁ × ker D₂`. -/
+/-- *Gluing onto pieces.* Let $`D_1` and $`D_2` be first-order operators over the strip, from
+{lean}`jetClosure p S` to $`L^p`, $`p \ne \infty`, with essentially bounded coefficient fields
+{lean}`M₁` and {lean}`M₂` whose ends match, and suppose that $`D_1` and $`D_2` have bounded linear
+right inverses and finite-dimensional kernels. Then for every sufficiently long neck the glued
+operator $`D_R` is onto and its kernel is isomorphic to $`\ker D_1 \times \ker D_2`. -/
 theorem exists_forall_ge_surjective_and_nonempty_linearEquiv_ker_jetOperator_gluedCoeff
     (hp : p ≠ ∞) {M₁ M₂ : ℝ × ℝ → V × V × V →L[ℝ] W}
     {M : ℝ → V × V × V →L[ℝ] W} (hM₁ : MemLp M₁ ∞ stripMeasure) (hM₂ : MemLp M₂ ∞ stripMeasure)

@@ -16,61 +16,74 @@ import TauCeti.Analysis.Sobolev.Wkp.Leibniz
 import TauCeti.Analysis.Sobolev.Wkp.MeyersSerrin
 import TauCeti.Analysis.Sobolev.Wkp.Restriction
 import TauCeti.MeasureTheory.Function.Lp.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The interpolation inequality for the gradient
 
-The `Lᵖ` norm of the gradient of a function is controlled by the `Lᵖ` norms of the function and
-of its Hessian: for every `ε > 0`,
+The $`L^p` norm of the gradient of a function is controlled by the $`L^p` norms of the function and
+of its Hessian: for every $`\varepsilon > 0`,
 
-`‖∇u‖_p ≤ ε ‖D²u‖_p + (n² / ε) ‖u‖_p`, `1 ≤ p ≤ ∞`, `n = dim E`.
+$`\|\nabla u\|_p \le \varepsilon \|D^2u\|_p + (n^2 / \varepsilon) \|u\|_p`, $`1 \le p \le \infty`,
+$`n = \dim E`.
 
-The smooth and zero-boundary estimates include `p = ∞`. The statements for arbitrary
-whole-space Sobolev functions and between balls retain `p < ∞` for the density and cutoff steps.
+The smooth and zero-boundary estimates include $`p = \infty`. The statements for arbitrary
+whole-space Sobolev functions and between balls retain $`p < \infty` for the density and cutoff
+steps.
 
 This is how a first-order term is absorbed into the left-hand side of a second-order estimate. In
-the `W^{2,p}` theory of non-divergence-form operators with continuous coefficients, the
-Calderón–Zygmund estimate is applied to `ζ u` for cutoffs `ζ` supported on small balls, and the
-derivatives falling on `ζ` produce the terms `‖∇u‖_p` that this inequality absorbs.
+the $`W^{2,p}` theory of non-divergence-form operators with continuous coefficients, the
+Calderón–Zygmund estimate is applied to $`\zeta u` for cutoffs $`\zeta` supported on small balls,
+and the derivatives falling on $`\zeta` produce the terms $`\|\nabla u\|_p` that this inequality
+absorbs.
 
-* `ContDiff.eLpNorm_inv_smul_comp_add_smul_sub_half_le`: halving the step of a difference
-  quotient `δ_s u = s⁻¹ (u(· + s h) - u)` costs at most `(|s| / 4) ‖h‖² ‖D²u‖_p`.
-* `ContDiff.eLpNorm_fderiv_apply_le_eLpNorm_inv_smul_comp_add_smul_sub_add`: for `s ≠ 0`,
-  `‖Du · h‖_p ≤ ‖δ_s u‖_p + (|s| / 2) ‖h‖² ‖D²u‖_p`.
-* `ContDiff.eLpNorm_fderiv_apply_le`: for a `C²` function `u` and a direction `h`,
-  `‖Du · h‖_p ≤ ε ‖h‖² ‖D²u‖_p + ε⁻¹ ‖u‖_p`.
-* `ContDiff.eLpNorm_fderiv_le`: the same for the full derivative on a finite-dimensional inner
-  product space, with constants `ε` and `n² / ε`.
-* `TauCeti.Wkp.norm_iteratedGradient_lowerOrder_le_of_mem_wkp0Submodule`: the inequality for
-  `u ∈ W^{2,p}_0(Ω)`, on any open `Ω`, with the weak gradient and the weak Hessian.
-* `TauCeti.Wkp.norm_iteratedGradient_lowerOrder_le`: the inequality on all of `W^{2,p}(E)`.
-* `TauCeti.Wkp.exists_lpNorm_gradient_ball_le`: the local form between concentric balls
-  `B_s ⊆ B_t ⊆ Ω` for `u ∈ W^{2,p}(Ω)`, with the extra terms `(t - s)⁻¹ ‖∇u‖` and
-  `(t - s)⁻² ‖u‖` on `B_t` produced by a cutoff.
-* `TauCeti.Wkp.lpNorm_gradient_le_of_cutoff`: the interpolation on an open set `S` for an
-  arbitrary smooth cutoff `η` that is one on `S` and supported in a general open `Ω`, with the
-  cutoff's gradient and Hessian bounds `c₁, c₂` as parameters; the Hessian of the product is
-  estimated by `TauCeti.Wkp.norm_iteratedGradient_one_le_of_value_ae_eq_mul`.
+* {forward}`ContDiff.eLpNorm_inv_smul_comp_add_smul_sub_half_le`: halving the step of a difference
+  quotient $`\delta_s u = s^{-1} (u(\cdot + s h) - u)` costs at most
+  $`(|s| / 4) \|h\|^2 \|D^2 u\|_p`.
+* {forward}`ContDiff.eLpNorm_fderiv_apply_le_eLpNorm_inv_smul_comp_add_smul_sub_add`: for
+  $`s \ne 0`, $`\|Du \cdot h\|_p \le \|\delta_s u\|_p + (|s| / 2) \|h\|^2 \|D^2 u\|_p`.
+* {forward}`ContDiff.eLpNorm_fderiv_apply_le`: for a $`C^2` function $`u` and a direction $`h`,
+  $`\|Du \cdot h\|_p \le \varepsilon \|h\|^2 \|D^2 u\|_p + \varepsilon^{-1} \|u\|_p`.
+* {forward}`ContDiff.eLpNorm_fderiv_le`: the same for the full derivative on a finite-dimensional
+  inner product space, with constants $`\varepsilon` and $`n^2 / \varepsilon`.
+* {forward}`TauCeti.Wkp.norm_iteratedGradient_lowerOrder_le_of_mem_wkp0Submodule`: the inequality
+  for $`u \in W^{2,p}_0(\Omega)`, on any open $`\Omega`, with the weak gradient and the weak
+  Hessian.
+* {forward}`TauCeti.Wkp.norm_iteratedGradient_lowerOrder_le`: the inequality on all of
+  $`W^{2,p}(E)`.
+* {forward}`TauCeti.Wkp.exists_lpNorm_gradient_ball_le`: the local form between concentric balls
+  $`B_s \subseteq B_t \subseteq \Omega` for $`u \in W^{2,p}(\Omega)`, with the extra terms
+  $`(t - s)^{-1} \|\nabla u\|` and $`(t - s)^{-2} \|u\|` on $`B_t` produced by a cutoff.
+* {forward}`TauCeti.Wkp.lpNorm_gradient_le_of_cutoff`: the interpolation on an open set $`S` for an
+  arbitrary smooth cutoff $`\eta` that is one on $`S` and supported in a general open $`\Omega`,
+  with the cutoff's gradient and Hessian bounds $`c_1, c_2` as parameters; the Hessian of the
+  product is estimated by {name}`TauCeti.Wkp.norm_iteratedGradient_one_le_of_value_ae_eq_mul`.
 
 ## The argument
 
-Write `δ_t u = t⁻¹ (u(· + t h) - u)` for the difference quotient. Halving the step changes it by a
-second difference, `δ_{t/2} u - δ_t u = -t⁻¹ (u(· + t h) - 2 u(· + t h / 2) + u)`, whose `Lᵖ` norm
-is at most `(t / 4) ‖h‖² ‖D²u‖_p` by the second-order translation estimate
-`ContDiff.eLpNorm_comp_add_add_sub_sub_le_mul_eLpNorm_fderiv_fderiv`. Starting from
-`‖δ_{2ε} u‖_p ≤ ε⁻¹ ‖u‖_p` (`MeasureTheory.eLpNorm_comp_add_sub_le_two_mul`) and summing over
-the dyadic steps `2ε / 2ᵏ` gives `‖δ_{2ε/2ᵏ} u‖_p ≤ ε ‖h‖² ‖D²u‖_p + ε⁻¹ ‖u‖_p` for every `k`.
-The difference quotients converge pointwise to `Du · h`, so Fatou's lemma bounds `‖Du · h‖_p` in
-the same way. Summing over an orthonormal basis, `‖Du‖ ≤ ∑ᵢ |Du · eᵢ|` gives the gradient bound.
-For `W^{2,p}_0(Ω)` both sides are continuous in the Sobolev norm, and the test functions are
-dense. Between concentric balls, the `W^{2,p}_0` inequality is applied to the product of `u` with a
-cutoff that is one on `B_s` and supported in `B_t`.
+Write $`\delta_t u = t^{-1} (u(\cdot + t h) - u)` for the difference quotient. Halving the step
+changes it by a second difference,
+$`\delta_{t/2} u - \delta_t u = -t^{-1} (u(\cdot + t h) - 2 u(\cdot + t h / 2) + u)`, whose $`L^p`
+norm is at most $`(t / 4) \|h\|^2 \|D^2 u\|_p` by the second-order translation estimate
+{name}`ContDiff.eLpNorm_comp_add_add_sub_sub_le_mul_eLpNorm_fderiv_fderiv`. Starting from
+$`\|\delta_{2\varepsilon} u\|_p \le \varepsilon^{-1} \|u\|_p`
+({name}`MeasureTheory.eLpNorm_comp_add_sub_le_two_mul`) and summing over the dyadic steps
+$`2\varepsilon / 2^k` gives
+$`\|\delta_{2\varepsilon/2^k} u\|_p \le \varepsilon \|h\|^2 \|D^2 u\|_p + \varepsilon^{-1} \|u\|_p`
+for every $`k`. The difference quotients converge pointwise to $`Du \cdot h`, so Fatou's lemma
+bounds $`\|Du \cdot h\|_p` in the same way. Summing over an orthonormal basis,
+$`\|Du\| \le \sum_i |Du \cdot e_i|` gives the gradient bound. For $`W^{2,p}_0(\Omega)` both sides
+are continuous in the Sobolev norm, and the test functions are dense. Between concentric balls, the
+$`W^{2,p}_0` inequality is applied to the product of $`u` with a cutoff that is one on $`B_s` and
+supported in $`B_t`.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 7.28.
-* R. A. Adams, J. J. F. Fournier, *Sobolev Spaces*, 2nd ed., Theorem 5.2.
+* R. A. Adams, J. J. F. Fournier, _Sobolev Spaces_, 2nd ed., Theorem 5.2.
 -/
 
 public section
@@ -86,10 +99,12 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpa
   [SecondCountableTopology E] [NormedAddCommGroup F] [NormedSpace ℝ F] {mu : Measure E}
   [SFinite mu] [mu.IsAddRightInvariant] {u : E → F} {p : ℝ≥0∞}
 
-/-- **Halving the step of a difference quotient.** For a `C²` function `u`, a direction `h` and a
-step `s`, the difference quotients `δ_s u = s⁻¹ (u(· + s h) - u)` satisfy
+/-- *Halving the step of a difference quotient.* For a $`C^2` function {lean}`u`, a direction
+{lean}`h` and a step {lean}`s`, the difference quotients $`\delta_s u = s^{-1} (u(\cdot + s h) - u)`
+satisfy
 
-`‖δ_{s/2} u‖_p ≤ ‖δ_s u‖_p + (|s| / 4) ‖h‖² ‖D²u‖_p`, `1 ≤ p ≤ ∞`. -/
+$`\|\delta_{s/2} u\|_p \le \|\delta_s u\|_p + (|s| / 4) \|h\|^2 \|D^2 u\|_p`, $`1 \le p \le \infty`.
+-/
 theorem ContDiff.eLpNorm_inv_smul_comp_add_smul_sub_half_le (hu : ContDiff ℝ 2 u) (hp : 1 ≤ p)
     (h : E) (s : ℝ) :
     eLpNorm (fun x => (s / 2)⁻¹ • (u (x + (s / 2) • h) - u x)) p mu ≤
@@ -126,12 +141,12 @@ theorem ContDiff.eLpNorm_inv_smul_comp_add_smul_sub_half_le (hu : ContDiff ℝ 2
         exact hu.eLpNorm_comp_add_add_sub_sub_le_mul_eLpNorm_fderiv_fderiv hp r r
     _ = _ := by rw [← mul_assoc, hcoef]
 
-/-- **A directional derivative is controlled by a single difference quotient.** For a `C²`
-function `u`, a direction `h` and a step `s ≠ 0`,
+/-- *A directional derivative is controlled by a single difference quotient.* For a $`C^2`
+function {lean}`u`, a direction {lean}`h` and a step $`s \ne 0`,
 
-`‖Du · h‖_p ≤ ‖δ_s u‖_p + (|s| / 2) ‖h‖² ‖D²u‖_p`, `1 ≤ p ≤ ∞`,
+$`\|Du \cdot h\|_p \le \|\delta_s u\|_p + (|s| / 2) \|h\|^2 \|D^2 u\|_p`, $`1 \le p \le \infty`,
 
-where `δ_s u = s⁻¹ (u(· + s h) - u)`. -/
+where $`\delta_s u = s^{-1} (u(\cdot + s h) - u)`. -/
 theorem ContDiff.eLpNorm_fderiv_apply_le_eLpNorm_inv_smul_comp_add_smul_sub_add
     (hu : ContDiff ℝ 2 u) (hp : 1 ≤ p) (h : E) {s : ℝ} (hs : s ≠ 0) :
     eLpNorm (fun x => fderiv ℝ u x h) p mu ≤
@@ -182,10 +197,11 @@ theorem ContDiff.eLpNorm_fderiv_apply_le_eLpNorm_inv_smul_comp_add_smul_sub_add
         liminf_le_of_frequently_le' (Frequently.of_forall fun k => le_self_add.trans (hQ k))
     _ = _ := by simp [hQ_def, ht_def, C, mul_assoc]
 
-/-- **The interpolation inequality for a directional derivative.** For a `C²` function `u`, a
-direction `h` and `ε > 0`,
+/-- *The interpolation inequality for a directional derivative.* For a $`C^2` function {lean}`u`, a
+direction {lean}`h` and $`\varepsilon > 0`,
 
-`‖Du · h‖_p ≤ ε ‖h‖² ‖D²u‖_p + ε⁻¹ ‖u‖_p`, `1 ≤ p ≤ ∞`.
+$`\|Du \cdot h\|_p \le \varepsilon \|h\|^2 \|D^2 u\|_p + \varepsilon^{-1} \|u\|_p`,
+$`1 \le p \le \infty`.
 
 No support, integrability or boundedness hypothesis is needed. -/
 theorem ContDiff.eLpNorm_fderiv_apply_le (hu : ContDiff ℝ 2 u) (hp : 1 ≤ p)
@@ -220,10 +236,10 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup F] [NormedSpace ℝ F] {mu : Measure E}
   [SFinite mu] [mu.IsAddRightInvariant] {u : E → F} {p : ℝ≥0∞}
 
-/-- **The interpolation inequality for the derivative.** For a `C²` function `u` on a real inner
-product space `E` of dimension `n` and `ε > 0`,
+/-- *The interpolation inequality for the derivative.* For a $`C^2` function {lean}`u` on a real
+inner product space {lean}`E` of dimension $`n` and $`\varepsilon > 0`,
 
-`‖Du‖_p ≤ ε ‖D²u‖_p + (n² / ε) ‖u‖_p`, `1 ≤ p ≤ ∞`.
+$`\|Du\|_p \le \varepsilon \|D^2 u\|_p + (n^2 / \varepsilon) \|u\|_p`, $`1 \le p \le \infty`.
 
 No support, integrability or boundedness hypothesis is needed. -/
 theorem ContDiff.eLpNorm_fderiv_le (hu : ContDiff ℝ 2 u) (hp : 1 ≤ p) {ε : ℝ}
@@ -274,14 +290,15 @@ variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpa
   [FiniteDimensional ℝ E] [BorelSpace E] {mu : Measure E} [mu.IsAddHaarMeasure]
   {Omega : Opens E} {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **The interpolation inequality in `W^{2,p}_0(Ω)`.** Let `Ω ⊆ E` be open, `1 ≤ p ≤ ∞` and
-`ε > 0`. Every `u ∈ W^{2,p}_0(Ω)` satisfies
+/-- *The interpolation inequality in $`W^{2,p}_0(\Omega)`.* Let $`\Omega \subseteq E` be open,
+$`1 \le p \le \infty` and $`\varepsilon > 0`. Every $`u \in W^{2,p}_0(\Omega)` satisfies
 
-`‖∇u‖_p ≤ ε ‖D²u‖_p + (n² / ε) ‖u‖_p`, `n = dim E`,
+$`\|\nabla u\|_p \le \varepsilon \|D^2u\|_p + (n^2 / \varepsilon) \|u\|_p`, $`n = \dim E`,
 
-where `∇u` is the weak gradient `TauCeti.Wkp.iteratedGradient 0 (TauCeti.Wkp.lowerOrder 1 u)` and
-`D²u` is the weak Hessian `TauCeti.Wkp.iteratedGradient 1 u`. No boundedness or boundary
-regularity of `Ω` is needed. -/
+where $`\nabla u` is the weak gradient
+{lean}`TauCeti.Wkp.iteratedGradient 0 (TauCeti.Wkp.lowerOrder 1 u)` and $`D^2u` is the weak Hessian
+{lean}`TauCeti.Wkp.iteratedGradient 1 u`. No boundedness or boundary regularity of $`\Omega` is
+needed. -/
 theorem Wkp.norm_iteratedGradient_lowerOrder_le_of_mem_wkp0Submodule
     {u : Wkp mu Omega p 2} (hu : u ∈ wkp0Submodule mu Omega p 2) {ε : ℝ} (hε : 0 < ε) :
     ‖Wkp.iteratedGradient 0 (Wkp.lowerOrder 1 u)‖ ≤
@@ -329,13 +346,14 @@ theorem Wkp.norm_iteratedGradient_lowerOrder_le_of_mem_wkp0Submodule
         rw [ENNReal.toReal_add (by finiteness) (by finiteness), ENNReal.toReal_mul,
           ENNReal.toReal_mul, ENNReal.toReal_ofReal hε.le, ENNReal.toReal_ofReal (by positivity)]
 
-/-- **The interpolation inequality in `W^{2,p}(E)`.** Let `1 ≤ p < ∞` and `ε > 0`. Every
-`u ∈ W^{2,p}(E)` satisfies
+/-- *The interpolation inequality in $`W^{2,p}(E)`.* Let $`1 \le p < \infty` and $`\varepsilon > 0`.
+Every $`u \in W^{2,p}(E)` satisfies
 
-`‖∇u‖_p ≤ ε ‖D²u‖_p + (n² / ε) ‖u‖_p`, `n = dim E`,
+$`\|\nabla u\|_p \le \varepsilon \|D^2u\|_p + (n^2 / \varepsilon) \|u\|_p`, $`n = \dim E`,
 
-where `∇u` is the weak gradient `TauCeti.Wkp.iteratedGradient 0 (TauCeti.Wkp.lowerOrder 1 u)` and
-`D²u` is the weak Hessian `TauCeti.Wkp.iteratedGradient 1 u`. -/
+where $`\nabla u` is the weak gradient
+{lean}`TauCeti.Wkp.iteratedGradient 0 (TauCeti.Wkp.lowerOrder 1 u)` and $`D^2u` is the weak Hessian
+{lean}`TauCeti.Wkp.iteratedGradient 1 u`. -/
 theorem Wkp.norm_iteratedGradient_lowerOrder_le (hp : p ≠ ∞) (u : Wkp mu ⊤ p 2) {ε : ℝ}
     (hε : 0 < ε) :
     ‖Wkp.iteratedGradient 0 (Wkp.lowerOrder 1 u)‖ ≤
@@ -344,12 +362,13 @@ theorem Wkp.norm_iteratedGradient_lowerOrder_le (hp : p ≠ ∞) (u : Wkp mu ⊤
     (by rw [wkp0Submodule_top_eq_top hp]; trivial) hε
 
 open scoped ContDiff in
-/-- **Interpolation on an open set, in terms of a cutoff.** Let `S` be open and `η` a smooth
-compactly supported function with `tsupport η ⊆ Ω`, `|η| ≤ 1`, equal to `1` on `S`, `‖∇η‖ ≤ c₁`
-and `‖D²η‖ ≤ c₂`. Then for `1 ≤ p < ∞`, `u ∈ W^{2,p}(Ω)` and `ε > 0`,
+/-- *Interpolation on an open set, in terms of a cutoff.* Let {lean}`S` be open and {lean}`η` a
+smooth compactly supported function with $`\operatorname{tsupport}(\eta) \subseteq \Omega`,
+$`|\eta| \le 1`, equal to $`1` on {lean}`S`, $`\|\nabla\eta\| \le c_1` and $`\|D^2\eta\| \le c_2`.
+Then for $`1 \le p < \infty`, $`u \in W^{2,p}(\Omega)` and $`\varepsilon > 0`,
 
-`‖∇u‖_{Lᵖ(S)} ≤ ε (‖D²u‖_{Lᵖ(Ω)} + 2 c₁ ‖∇u‖_{Lᵖ(Ω)} + c₂ ‖u‖_{Lᵖ(Ω)})
-  + (n² / ε) ‖u‖_{Lᵖ(Ω)}`, `n = dim E`. -/
+$`\|\nabla u\|_{L^p(S)} \le \varepsilon (\|D^2 u\|_{L^p(\Omega)} + 2 c_1 \|\nabla u\|_{L^p(\Omega)} + c_2 \|u\|_{L^p(\Omega)}) + (n^2 / \varepsilon) \|u\|_{L^p(\Omega)}`,
+$`n = \dim E`. -/
 theorem Wkp.lpNorm_gradient_le_of_cutoff (hp_top : p ≠ ⊤) {u : Wkp mu Omega p 2}
     {η : E → ℝ} {c₁ c₂ ε : ℝ} {S : Set E} (hS : IsOpen S) (hη : ContDiff ℝ ∞ η)
     (hcpt : HasCompactSupport η)
@@ -387,15 +406,15 @@ theorem Wkp.lpNorm_gradient_le_of_cutoff (hp_top : p ≠ ⊤) {u : Wkp mu Omega 
     _ ≤ _ := by gcongr
 
 open Metric in
-/-- **Interpolation between concentric balls.** There is a universal constant `c` such that, for
-`1 ≤ p < ∞`, every `u ∈ W^{2,p}(Ω)`, every pair of radii `0 < s < t` with `B(x₀, t) ⊆ Ω`, and every
-`ε > 0`,
+/-- *Interpolation between concentric balls.* There is a universal constant $`c` such that, for
+$`1 \le p < \infty`, every $`u \in W^{2,p}(\Omega)`, every pair of radii $`0 < s < t` with
+$`B(x_0, t) \subseteq \Omega`, and every $`\varepsilon > 0`,
 
-`‖∇u‖_{Lᵖ(B_s)} ≤ ε (‖D²u‖_{Lᵖ(B_t)} + c (t - s)⁻¹ ‖∇u‖_{Lᵖ(B_t)} + c (t - s)⁻² ‖u‖_{Lᵖ(B_t)})
-  + (n² / ε) ‖u‖_{Lᵖ(B_t)}`, `n = dim E`.
+$`\|\nabla u\|_{L^p(B_s)} \le \varepsilon (\|D^2 u\|_{L^p(B_t)} + c (t - s)^{-1} \|\nabla u\|_{L^p(B_t)} + c (t - s)^{-2} \|u\|_{L^p(B_t)}) + (n^2 / \varepsilon) \|u\|_{L^p(B_t)}`,
+$`n = \dim E`.
 
-Here `B_t` carries the `Lᵖ(B_t)` norms and the terms with `c` come from the derivatives of a cutoff
-between the two balls; see `TauCeti.Wkp.lpNorm_gradient_le_of_cutoff`. -/
+Here $`B_t` carries the $`L^p(B_t)` norms and the terms with $`c` come from the derivatives of a
+cutoff between the two balls; see {name}`TauCeti.Wkp.lpNorm_gradient_le_of_cutoff`. -/
 theorem Wkp.exists_lpNorm_gradient_ball_le (hp_top : p ≠ ⊤) :
     ∃ c : ℝ, 0 ≤ c ∧ ∀ {Omega : Opens E} (u : Wkp mu Omega p 2) {x₀ : E} {s t : ℝ}, 0 < s →
       s < t → ball x₀ t ⊆ Omega → ∀ {ε : ℝ}, 0 < ε →

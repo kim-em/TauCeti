@@ -17,21 +17,23 @@ import TauCeti.Analysis.Calculus.LineDeriv.Bilinear
 import TauCeti.Analysis.Calculus.BumpFunction.Convolution
 import Mathlib.Analysis.Calculus.BumpFunction.Normed
 
+set_option doc.verso true
+
 /-!
 # Weak bilinear product rules at Hölder exponents
 
-The product of two weakly differentiable Banach-valued functions satisfies the Leibniz rule
-under Hölder integrability hypotheses on every compact subset of the domain. Both factors may be
-rough, and their weak derivatives supply completeness of their coefficient spaces. The proof
-mollifies
-both factors, applies the classical rule, and passes to the limit on relatively compact open
-subdomains. This follows the local mollification proof of the symmetric energy identity in
-`TauCeti.Analysis.Sobolev.WeakDeriv.Bilinear.Basic`, using the existing general approximation
-and weak-limit APIs. No boundary regularity or boundedness of the original domain is required.
+The product of two weakly differentiable Banach-valued functions satisfies the Leibniz rule under
+Hölder integrability hypotheses on every compact subset of the domain. Both factors may be rough,
+and their weak derivatives supply completeness of their coefficient spaces. The proof mollifies both
+factors, applies the classical rule, and passes to the limit on relatively compact open subdomains.
+This follows the local mollification proof of the symmetric energy identity in
+{module -checked}`TauCeti.Analysis.Sobolev.WeakDeriv.Bilinear.Basic`, using the existing general
+approximation and weak-limit APIs. No boundary regularity or boundedness of the original domain is
+required.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §5.2.3 (weak product rules)
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §5.2.3 (weak product rules)
   and §5.3.1 (local approximation by mollification).
 -/
 
@@ -89,7 +91,7 @@ private theorem hasWeakLineDerivOn_bilin_convolution (B : F →L[ℝ] G →L[ℝ
 
 /-- The bilinear weak Leibniz rule at finite Hölder exponents. Neither factor is assumed
 classically differentiable. Each factor and its derivative may carry their own exponents; only
-the three products in the identity need Hölder triples. The targets include `1`. -/
+the three products in the identity need Hölder triples. The targets include $`1`. -/
 private theorem hasWeakLineDerivOn_bilin_of_memLp (B : F →L[ℝ] G →L[ℝ] H)
     {p p' q q' r r₁ r₂ : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ p')] [Fact (1 ≤ q)] [Fact (1 ≤ q')]
     [Fact (1 ≤ r)] [Fact (1 ≤ r₁)] [Fact (1 ≤ r₂)]
@@ -185,7 +187,7 @@ theorem HasWeakLineDerivOn.bilin_of_memLp (B : F →L[ℝ] G →L[ℝ] H)
     ((hgq _ hWc hWΩ).mono_measure hμ) ((hg'q _ hWc hWΩ).mono_measure hμ)
 
 /-- The Fréchet form of the bilinear weak Leibniz rule with separate finite exponents for each
-factor and its derivative, as in `TauCeti.HasWeakLineDerivOn.bilin_of_memLp`. -/
+factor and its derivative, as in {name}`TauCeti.HasWeakLineDerivOn.bilin_of_memLp`. -/
 theorem HasWeakFDerivOn.bilin_of_memLp (B : F →L[ℝ] G →L[ℝ] H)
     {p p' q q' : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ p')] [Fact (1 ≤ q)] [Fact (1 ≤ q')]
     (hp : p ≠ ⊤) (hp' : p' ≠ ⊤) (hq : q ≠ ⊤) (hq' : q' ≠ ⊤)
@@ -210,9 +212,10 @@ theorem HasWeakFDerivOn.bilin_of_memLp (B : F →L[ℝ] G →L[ℝ] H)
       hgq (fun K hK hKΩ => (hDgq K hK hKΩ).continuousLinearMap_comp
         (ContinuousLinearMap.apply ℝ G v))
 
-/-- **The bilinear weak Leibniz rule for locally bounded factors.** If `f` and `g` are essentially
-bounded on every compact subset of `Ω`, and their weak derivatives `Df` and `Dg` lie in `Lʳ` there
-for some `1 < r ≤ ∞`, then `B(f, g)` has weak derivative `B(Df, g) + B(f, Dg)` on `Ω`. -/
+/-- *The bilinear weak Leibniz rule for locally bounded factors.* If {lean}`f` and {lean}`g` are
+essentially bounded on every compact subset of {lean}`Ω`, and their weak derivatives {lean}`Df` and
+{lean}`Dg` lie in $`L^r` there for some $`1 < r \le \infty`, then $`B(f, g)` has weak derivative
+$`B(Df, g) + B(f, Dg)` on {lean}`Ω`. -/
 theorem HasWeakFDerivOn.bilin_of_memLp_top (B : F →L[ℝ] G →L[ℝ] H) {r : ℝ≥0∞} (hr : 1 < r)
     {f : E → F} {Df : E → E →L[ℝ] F} {g : E → G} {Dg : E → E →L[ℝ] G}
     (hf : HasWeakFDerivOn μ Ω f Df) (hg : HasWeakFDerivOn μ Ω g Dg)

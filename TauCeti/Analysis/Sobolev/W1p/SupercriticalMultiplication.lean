@@ -12,39 +12,42 @@ import TauCeti.Analysis.Sobolev.W1p.Restriction
 import TauCeti.Analysis.Sobolev.WeakDeriv.Limit
 import TauCeti.Analysis.Sobolev.WeakDeriv.Local
 import TauCeti.MeasureTheory.Function.Lp.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplication in supercritical first-order Sobolev spaces
 
-Let `E` have real dimension `n` and let `p > n`. Morrey's embedding gives every element of
-`W^{1,p}(ℝⁿ)` a canonical bounded continuous representative. Consequently the pointwise
+Let $`E` have real dimension $`n` and let $`p > n`. Morrey's embedding gives every element of
+$`W^{1,p}(\mathbb{R}^n)` a canonical bounded continuous representative. Consequently the pointwise
 product of two Sobolev functions is again Sobolev, with the weak Leibniz rule
 
-`grad (u * v) = u * grad v + v * grad u`.
+$`\operatorname{grad}(u \cdot v) = u \cdot \operatorname{grad}(v) + v \cdot \operatorname{grad}(u)`.
 
 This file packages that product on the whole-space Sobolev type, together with its representative-
 and gradient-level characterizations and its basic algebraic laws.
 
 In dimension two this is the Sobolev multiplication input used for nonlinear Cauchy--Riemann
 operators on strips and surfaces. The dimension restriction is load-bearing: without an
-`L^∞` bound on either factor, two `L^p` gradients cannot in general be multiplied by the other
-factor and remain in `L^p`.
+$`L^{\infty}` bound on either factor, two $`L^p` gradients cannot in general be multiplied by the
+other factor and remain in $`L^p`.
 
 ## Main declarations
 
-* `TauCeti.W1p.hasWeakFDerivOn_mul_morreyRepresentative`: the weak Leibniz rule for the canonical
-  Morrey representatives.
-* `TauCeti.W1p.mul`: multiplication in `W^{1,p}(ℝⁿ)` for `p > n`.
-* `TauCeti.W1p.value_mul_ae` and `TauCeti.W1p.gradient_mul_ae`: the characteristic formulas for
-  the product.
-* `TauCeti.W1p.norm_mul_le`: the multiplication estimate `‖u v‖ ≤ C ‖u‖ ‖v‖`, with `C` three times
-  the operator norm of Morrey's embedding.
-* `TauCeti.W1p.mulL`: the product as a bounded bilinear map on `W^{1,p}(ℝⁿ)`.
+* {forward}`TauCeti.W1p.hasWeakFDerivOn_mul_morreyRepresentative`: the weak Leibniz rule for the
+  canonical Morrey representatives.
+* {forward}`TauCeti.W1p.mul`: multiplication in $`W^{1,p}(\mathbb{R}^n)` for $`p > n`.
+* {forward}`TauCeti.W1p.value_mul_ae` and {forward}`TauCeti.W1p.gradient_mul_ae`: the characteristic
+  formulas for the product.
+* {forward}`TauCeti.W1p.norm_mul_le`: the multiplication estimate $`\|u v\| \le C \|u\| \|v\|`, with
+  $`C` three times the operator norm of Morrey's embedding.
+* {forward}`TauCeti.W1p.mulL`: the product as a bounded bilinear map on $`W^{1,p}(\mathbb{R}^n)`.
 
 ## References
 
-* R. A. Adams, J. J. F. Fournier, *Sobolev Spaces*, 2nd ed., Theorem 4.39.
-* L. C. Evans, *Partial Differential Equations*, §5.6.3.
+* R. A. Adams, J. J. F. Fournier, _Sobolev Spaces_, 2nd ed., Theorem 4.39.
+* L. C. Evans, _Partial Differential Equations_, §5.6.3.
 -/
 
 public section
@@ -115,8 +118,8 @@ private theorem W1p.enorm_testFunction_sub_morreyRepresentative_le
   rw [← W1p.morreyRepresentative_ofTestFunctionₗ (mu := mu) hp phi, hphi]
   exact W1p.enorm_morreyRepresentative_sub_le_enorm_morreyEmbedding_sub hp a u x
 
-/-- The error of approximating the product `u v` by `phi * v` is bounded by the uniform error of
-`phi` times the `L¹` norm of `v`. -/
+/-- The error of approximating the product $`u v` by $`\phi \cdot v` is bounded by the uniform error
+of {lean}`phi` times the $`L^1` norm of {lean}`v`. -/
 private theorem W1p.lintegral_mul_value_sub_le (hp : (finrank ℝ E : ℝ≥0) < p) (V : Opens E)
     (phi : TestFunction (⊤ : Opens E) ℝ ⊤) (a u v : W1p mu ⊤ (p : ℝ≥0∞))
     (hphi : W1p.ofTestFunctionₗ mu ⊤ (p : ℝ≥0∞) phi = a) :
@@ -132,9 +135,9 @@ private theorem W1p.lintegral_mul_value_sub_le (hp : (finrank ℝ E : ℝ≥0) <
   gcongr
   exact W1p.enorm_testFunction_sub_morreyRepresentative_le hp phi a u hphi x
 
-/-- The error of approximating the gradient of `u v` by `∇ (phi * v)` is bounded by the uniform
-error of `phi` times the `L¹` norm of `∇ v`, plus the sup norm of `v` times the `L¹` error of
-the gradients. -/
+/-- The error of approximating the gradient of $`u v` by $`\nabla (\phi \cdot v)` is bounded by the
+uniform error of {lean}`phi` times the $`L^1` norm of $`\nabla v`, plus the sup norm of {lean}`v`
+times the $`L^1` error of the gradients. -/
 private theorem W1p.lintegral_mulGradient_sub_le (hp : (finrank ℝ E : ℝ≥0) < p) (V : Opens E)
     (phi : TestFunction (⊤ : Opens E) ℝ ⊤)
     (a u v : W1p mu ⊤ (p : ℝ≥0∞)) (hphi : W1p.ofTestFunctionₗ mu ⊤ (p : ℝ≥0∞) phi = a) :
@@ -201,12 +204,12 @@ private theorem W1p.locallyIntegrableOn_inner_mulGradient_morreyRepresentative
   filter_upwards with x
   simp only [innerSL_apply_apply, real_inner_comm]
 
-/-- **Weak Leibniz rule in the supercritical range.** If `p > dim E`, the product of the
-canonical Morrey representatives of `u` and `v` has weak gradient
-`u • ∇v + v • ∇u`.
+/-- *Weak Leibniz rule in the supercritical range.* If $`p > \dim E`, the product of the
+canonical Morrey representatives of {lean}`u` and {lean}`v` has weak gradient
+$`u \cdot \nabla v + v \cdot \nabla u`.
 
 The statement uses the canonical continuous representatives because multiplication is not
-well-defined on arbitrary pointwise representatives of `L^p` classes. -/
+well-defined on arbitrary pointwise representatives of $`L^p` classes. -/
 theorem W1p.hasWeakFDerivOn_mul_morreyRepresentative
     (hp : (finrank ℝ E : ℝ≥0) < p) (u v : W1p mu ⊤ (p : ℝ≥0∞)) :
     HasWeakFDerivOn mu ⊤
@@ -280,7 +283,7 @@ theorem W1p.hasWeakFDerivOn_mul_morreyRepresentative
     (fun w => (W1p.locallyIntegrableOn_inner_mulGradient_morreyRepresentative hp u v w).mono_set
       hVle) hchain hvalueConv hgradientConv
 
-/-- Multiplication of two whole-space `W^{1,p}` functions in the supercritical range `p > dim E`.
+/-- Multiplication of two whole-space $`W^{1,p}` functions in the supercritical range $`p > \dim E`.
 The value is the pointwise product of their canonical Morrey representatives. -/
 def W1p.mul (hp : (finrank ℝ E : ℝ≥0) < p) (u v : W1p mu ⊤ (p : ℝ≥0∞)) :
     W1p mu ⊤ (p : ℝ≥0∞) :=
@@ -457,9 +460,9 @@ private theorem W1p.norm_coe_mul_le_ae (hp : (finrank ℝ E : ℝ≥0) < p)
         exact mul_le_mul hv0 hugrad (norm_nonneg _) (norm_nonneg _)
     _ = _ := by ring
 
-/-- **The supercritical Sobolev multiplication estimate.** The `W^{1,p}` norm of a product is at
+/-- *The supercritical Sobolev multiplication estimate.* The $`W^{1,p}` norm of a product is at
 most three times the operator norm of Morrey's embedding times the product of the norms of the
-factors. The embedding norm is what enters because the only control on a factor outside `L^p` is
+factors. The embedding norm is what enters because the only control on a factor outside $`L^p` is
 the supremum norm of its Morrey representative. -/
 theorem W1p.norm_mul_le (hp : (finrank ℝ E : ℝ≥0) < p) (u v : W1p mu ⊤ (p : ℝ≥0∞)) :
     ‖W1p.mul hp u v‖ ≤ 3 * ‖W1p.morreyEmbedding (mu := mu) hp‖ * ‖u‖ * ‖v‖ := by
@@ -472,10 +475,10 @@ theorem W1p.norm_mul_le (hp : (finrank ℝ E : ℝ≥0) < p) (u v : W1p mu ⊤ (
       gcongr <;> exact (W1p.morreyEmbedding hp).le_opNorm _
     _ = 3 * ‖W1p.morreyEmbedding (mu := mu) hp‖ * ‖u‖ * ‖v‖ := by ring
 
-/-- **Supercritical Sobolev multiplication as a bounded bilinear map** on `W^{1,p}(ℝⁿ)`. Its
-bound is `TauCeti.W1p.norm_mul_le`, and multiplication by a fixed factor is a bounded operator by
-`TauCeti.W1p.norm_mulL_apply_le`. This is the form the nonlinear estimates use, where a product
-must be differentiated and estimated in the Sobolev norm at once. -/
+/-- *Supercritical Sobolev multiplication as a bounded bilinear map* on $`W^{1,p}(\mathbb{R}^n)`.
+Its bound is {name}`TauCeti.W1p.norm_mul_le`, and multiplication by a fixed factor is a bounded
+operator by {forward}`TauCeti.W1p.norm_mulL_apply_le`. This is the form the nonlinear estimates use,
+where a product must be differentiated and estimated in the Sobolev norm at once. -/
 def W1p.mulL (hp : (finrank ℝ E : ℝ≥0) < p) :
     W1p mu ⊤ (p : ℝ≥0∞) →L[ℝ] W1p mu ⊤ (p : ℝ≥0∞) →L[ℝ] W1p mu ⊤ (p : ℝ≥0∞) :=
   let f := LinearMap.mkContinuous₂
@@ -493,8 +496,8 @@ theorem W1p.mulL_apply (hp : (finrank ℝ E : ℝ≥0) < p) (u v : W1p mu ⊤ (p
     W1p.mulL hp u v = W1p.mul hp u v :=
   (rfl)
 
-/-- Multiplication by a fixed `u` is a bounded operator on `W^{1,p}(ℝⁿ)`, of norm at most three
-times the operator norm of Morrey's embedding times `‖u‖`. -/
+/-- Multiplication by a fixed {lean}`u` is a bounded operator on $`W^{1,p}(\mathbb{R}^n)`, of norm
+at most three times the operator norm of Morrey's embedding times $`\|u\|`. -/
 theorem W1p.norm_mulL_apply_le (hp : (finrank ℝ E : ℝ≥0) < p) (u : W1p mu ⊤ (p : ℝ≥0∞)) :
     ‖W1p.mulL hp u‖ ≤ 3 * ‖W1p.morreyEmbedding (mu := mu) hp‖ * ‖u‖ :=
   ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun v => by

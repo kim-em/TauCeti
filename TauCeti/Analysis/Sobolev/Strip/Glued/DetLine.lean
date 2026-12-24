@@ -9,94 +9,104 @@ public import TauCeti.Analysis.Fredholm.DeterminantLine.Gluing
 public import TauCeti.Analysis.Sobolev.Strip.Glued.GluingMap
 import TauCeti.Analysis.Normed.Module.Basic
 import TauCeti.Analysis.Sobolev.Strip.Glued.Kernel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The determinant line of glued operators over the strip
 
-Let `D₁` and `D₂` be first-order operators over the strip `ℝ × [0, 1]`, from a Sobolev space
-`jetClosure p S` (`1 ≤ p < ∞`) to `Lᵖ`, such as `W^{1,p}_F` with boundary values in two subspaces
-`F₀` and `F₁`, or `W^{1,p}` of the cylinder `ℝ × S¹`, with essentially bounded coefficient
-fields `M₁` and `M₂` whose ends match, and let `D_R` be the operator of the glued coefficient field
-along a neck of length `2 R`. Stabilize the pieces by
-`ιᵢ : Sᵢ → Lᵖ`, so that `Aᵢ (ξ, σ) = Dᵢ ξ + ιᵢ σ` is onto with kernel `Eᵢ`, and the glued operator
-by the translated stabilizers `j_R`, so that `A_R (ξ, σ₁, σ₂) = D_R ξ + j_R (σ₁, σ₂)` has kernel
-`E_R`. For a right inverse `Q` of `A_R`, the corrected pregluing
-`TauCeti.StripSobolev.gluingKerMap` is a linear isomorphism `E₁ × E₂ ≃ E_R` for long necks
-(`TauCeti.StripSobolev.exists_forall_ge_forall_gluingKerMap_bijective`). This file turns it
+Let $`D_1` and $`D_2` be first-order operators over the strip $`\mathbb{R} \times [0, 1]`, from a
+Sobolev space $`\operatorname{jetClosure}(p, S)` ($`1 \le p < \infty`) to $`L^p`, such as
+$`W^{1,p}_F` with boundary values in two subspaces $`F_0` and $`F_1`, or $`W^{1,p}` of the cylinder
+$`\mathbb{R} \times S^1`, with essentially bounded coefficient fields $`M_1` and $`M_2` whose ends
+match, and let $`D_R` be the operator of the glued coefficient field along a neck of length $`2 R`.
+Stabilize the pieces by $`\iota_i : S_i \to L^p`, so that
+$`A_i (\xi, \sigma) = D_i \xi + \iota_i \sigma` is onto with kernel $`E_i`, and the glued operator
+by the translated stabilizers $`j_R`, so that
+$`A_R (\xi, \sigma_1, \sigma_2) = D_R \xi + j_R (\sigma_1, \sigma_2)` has kernel $`E_R`. For a right
+inverse $`Q` of $`A_R`, the corrected pregluing {name}`TauCeti.StripSobolev.gluingKerMap` is a
+linear isomorphism $`E_1 \times E_2 \simeq E_R` for long necks
+({name}`TauCeti.StripSobolev.exists_forall_ge_forall_gluingKerMap_bijective`). This file turns it
 into the ordered isomorphism of determinant lines
 
-`det D₁ ⊗ det D₂ ≃ det D_R`
+$`\det D_1 \otimes \det D_2 \simeq \det D_R`
 
-(`TauCeti.StripSobolev.gluingDetLineEquiv`), an instance of the general stabilized gluing
-isomorphism `ContinuousLinearMap.detLineGluingEquiv`. Over `ℝ` it carries orientations of the
-determinant lines of the pieces to an orientation of that of the glued operator, which is how
-coherent orientations of moduli spaces of Floer trajectories and of holomorphic strips are glued.
+({forward}`TauCeti.StripSobolev.gluingDetLineEquiv`), an instance of the general stabilized gluing
+isomorphism {name}`ContinuousLinearMap.detLineGluingEquiv`. Over $`\mathbb{R}` it carries
+orientations of the determinant lines of the pieces to an orientation of that of the glued operator,
+which is how coherent orientations of moduli spaces of Floer trajectories and of holomorphic strips
+are glued.
 
-**The exact sequence of linear gluing.** The obstruction map `b_R : E₁ × E₂ → S₁ × S₂` is the
-middle map of the exact sequence
+*The exact sequence of linear gluing.* The obstruction map
+$`b_R : E_1 \times E_2 \to S_1 \times S_2` is the middle map of the exact sequence
 
-`0 → ker D_R → E₁ × E₂ → S₁ × S₂ → coker D_R → 0`
+$`0 \to \ker D_R \to E_1 \times E_2 \to S_1 \times S_2 \to \operatorname{coker}(D_R) \to 0`
 
-(`TauCeti.StripSobolev.exact_gluingKerInclusion_gluingObstruction`). Its four-term isomorphism
-`det (E₁ × E₂) ⊗ (det (S₁ × S₂))^* ≃ det D_R` (`TauCeti.detLineFourTermEquiv`) is the gluing
-isomorphism read through the stabilizations of the pieces, up to an explicit sign
-(`gluingDetLineEquiv_detLineStabilizationEquiv_tmul_eq_detLineFourTermEquiv`). So up to sign the
-gluing isomorphism is the four-term isomorphism of this sequence, whose middle map is the
-obstruction map `b_R` and whose first map sends `ξ ∈ ker D_R` to the preimage of `(ξ, 0)` under
-the gluing map.
+({name}`TauCeti.StripSobolev.exact_gluingKerInclusion_gluingObstruction`). Its four-term isomorphism
+$`\det(E_1 \times E_2) \otimes (\det(S_1 \times S_2))^* \simeq \det D_R`
+({name}`TauCeti.detLineFourTermEquiv`) is the gluing isomorphism read through the stabilizations of
+the pieces, up to an explicit sign
+({forward (full := TauCeti.StripSobolev.gluingDetLineEquiv_detLineStabilizationEquiv_tmul_eq_detLineFourTermEquiv)}`gluingDetLineEquiv_detLineStabilizationEquiv_tmul_eq_detLineFourTermEquiv`).
+So up to sign the gluing isomorphism is the four-term isomorphism of this sequence, whose middle map
+is the obstruction map $`b_R` and whose first map sends $`\xi \in \ker D_R` to the preimage of
+$`(\xi, 0)` under the gluing map.
 
-**Independence of the right inverse.** The gluing map depends on the right inverse `Q`. If for a
-bound `C` every right inverse of norm at most `C` gives a bijective gluing map, as it does for long
-necks, then any two such right inverses `Q` and `Q'` give gluing isomorphisms differing by a
-positive factor (`TauCeti.StripSobolev.exists_pos_gluingDetLineEquiv_apply_eq_smul`), so they
-induce the same orientation transport. The right inverses `Q + s (Q' - Q)`, `s ∈ [0, 1]`, all
-have norm at most `C`, the gluing maps along them are invertible and affine in `s`, and so the
+*Independence of the right inverse.* The gluing map depends on the right inverse $`Q`. If for a
+bound $`C` every right inverse of norm at most $`C` gives a bijective gluing map, as it does for
+long necks, then any two such right inverses $`Q` and $`Q'` give gluing isomorphisms differing by a
+positive factor ({forward}`TauCeti.StripSobolev.exists_pos_gluingDetLineEquiv_apply_eq_smul`), so
+they induce the same orientation transport. The right inverses $`Q + s(Q' - Q)`, $`s \in [0, 1]`,
+all have norm at most $`C`, the gluing maps along them are invertible and affine in $`s`, and so the
 determinant of the change between the two gluing maps cannot change sign. Hence for fixed
-stabilizers, a bound `C` and every sufficiently long neck, the orientation of `det D_R` glued
-from orientations of `det D₁` and `det D₂` does not depend on the choice of right inverse of norm
-at most `C`
-(`TauCeti.StripSobolev.exists_forall_ge_exists_pos_gluingDetLineEquiv_apply_eq_smul`).
+stabilizers, a bound $`C` and every sufficiently long neck, the orientation of $`\det D_R` glued
+from orientations of $`\det D_1` and $`\det D_2` does not depend on the choice of right inverse of
+norm at most $`C`
+({forward}`TauCeti.StripSobolev.exists_forall_ge_exists_pos_gluingDetLineEquiv_apply_eq_smul`).
 
-**Independence of the stabilizers.** If the stabilizers factor as `ιᵢ = ιᵢ' ∘ κᵢ` through
-injective maps `κᵢ : Sᵢ → Sᵢ'`, a right inverse `Q` of `A_R` gives the right inverse
-`(id × (κ₁ × κ₂)) ∘ Q` of the glued operator stabilized by `ι₁'` and `ι₂'`, whose gluing map
-extends that of `Q` (`TauCeti.StripSobolev.gluingKerMap_kerCoprodMap`). By the stabilizer
-independence of the general gluing isomorphism
-(`ContinuousLinearMap.detLineGluingEquiv_eq_of_kerCoprodMap`), both right inverses induce the
-same gluing isomorphism (`TauCeti.StripSobolev.gluingDetLineEquiv_rightInverse_prodMap_comp`).
-Comparing two choices of stabilizers with a common enlargement, and using the independence of
-the right inverse there, for long necks the gluing isomorphisms of the two choices differ by a
-positive factor (`exists_forall_ge_exists_pos_gluingDetLineEquiv_apply_eq_smul_of_enlargement`,
-in the namespace `TauCeti.StripSobolev`). Any two choices `(ι₁, ι₂)` and `(ι₁', ι₂')` have the
-common enlargement `(ι₁ + ι₁', ι₂ + ι₂')` on `(S₁ × S₁', S₂ × S₂')`, so this holds for all of them
-(`exists_forall_ge_exists_pos_gluingDetLineEquiv_apply_eq_smul_of_stabilizers`). So the glued
-orientation of `det D_R` depends neither on the right inverse nor on the stabilizers.
+*Independence of the stabilizers.* If the stabilizers factor as $`\iota_i = \iota_i' \circ \kappa_i`
+through injective maps $`\kappa_i : S_i \to S_i'`, a right inverse $`Q` of $`A_R` gives the right
+inverse $`(id \times (\kappa_1 \times \kappa_2)) \circ Q` of the glued operator stabilized by
+$`\iota_1'` and $`\iota_2'`, whose gluing map extends that of $`Q`
+({name}`TauCeti.StripSobolev.gluingKerMap_kerCoprodMap`). By the stabilizer independence of the
+general gluing isomorphism ({name}`ContinuousLinearMap.detLineGluingEquiv_eq_of_kerCoprodMap`), both
+right inverses induce the same gluing isomorphism
+({forward}`TauCeti.StripSobolev.gluingDetLineEquiv_rightInverse_prodMap_comp`). Comparing two
+choices of stabilizers with a common enlargement, and using the independence of the right inverse
+there, for long necks the gluing isomorphisms of the two choices differ by a positive factor
+({forward (full := TauCeti.StripSobolev.exists_forall_ge_exists_pos_gluingDetLineEquiv_apply_eq_smul_of_enlargement)}`exists_forall_ge_exists_pos_gluingDetLineEquiv_apply_eq_smul_of_enlargement`,
+in the namespace TauCeti.StripSobolev). Any two choices $`(\iota_1, \iota_2)` and
+$`(\iota_1', \iota_2')` have the common enlargement $`(\iota_1 + \iota_1', \iota_2 + \iota_2')` on
+$`(S_1 \times S_1', S_2 \times S_2')`, so this holds for all of them
+({forward (full := TauCeti.StripSobolev.exists_forall_ge_exists_pos_gluingDetLineEquiv_apply_eq_smul_of_stabilizers)}`exists_forall_ge_exists_pos_gluingDetLineEquiv_apply_eq_smul_of_stabilizers`).
+So the glued orientation of $`\det D_R` depends neither on the right inverse nor on the stabilizers.
 
 ## Main definitions
 
-* `TauCeti.StripSobolev.gluingDetLineEquiv`: the ordered isomorphism `det D₁ ⊗ det D₂ ≃ det D_R`
-  induced by a bijective gluing map.
+* {forward}`TauCeti.StripSobolev.gluingDetLineEquiv`: the ordered isomorphism
+  $`\det D_1 \otimes \det D_2 \simeq \det D_R` induced by a bijective gluing map.
 
 ## Main results
 
-* `gluingDetLineEquiv_detLineStabilizationEquiv_tmul_eq_detLineFourTermEquiv`: the gluing
-  isomorphism is the four-term isomorphism of the exact sequence of linear gluing, up to sign.
-* `TauCeti.StripSobolev.exists_pos_gluingDetLineEquiv_apply_eq_smul`: right inverses of
+* {forward (full := TauCeti.StripSobolev.gluingDetLineEquiv_detLineStabilizationEquiv_tmul_eq_detLineFourTermEquiv)}`gluingDetLineEquiv_detLineStabilizationEquiv_tmul_eq_detLineFourTermEquiv`:
+  the gluing isomorphism is the four-term isomorphism of the exact sequence of linear gluing, up to
+  sign.
+* {forward}`TauCeti.StripSobolev.exists_pos_gluingDetLineEquiv_apply_eq_smul`: right inverses of
   bounded norm give gluing isomorphisms differing by positive factors.
-* `TauCeti.StripSobolev.exists_forall_ge_exists_pos_gluingDetLineEquiv_apply_eq_smul`: for long
-  necks, this holds for any two right inverses of norm at most a given bound.
-* `TauCeti.StripSobolev.gluingDetLineEquiv_rightInverse_prodMap_comp`: enlarging the
+* {forward}`TauCeti.StripSobolev.exists_forall_ge_exists_pos_gluingDetLineEquiv_apply_eq_smul`: for
+  long necks, this holds for any two right inverses of norm at most a given bound.
+* {forward}`TauCeti.StripSobolev.gluingDetLineEquiv_rightInverse_prodMap_comp`: enlarging the
   stabilizers, together with the right inverse, does not change the gluing isomorphism.
-* `exists_forall_ge_exists_pos_gluingDetLineEquiv_apply_eq_smul_of_enlargement`,
-  `exists_forall_ge_exists_pos_gluingDetLineEquiv_apply_eq_smul_of_stabilizers`: for long necks,
-  the gluing isomorphisms of two choices of stabilizers differ by a positive factor.
+* {forward (full := TauCeti.StripSobolev.exists_forall_ge_exists_pos_gluingDetLineEquiv_apply_eq_smul_of_enlargement)}`exists_forall_ge_exists_pos_gluingDetLineEquiv_apply_eq_smul_of_enlargement`,
+  {forward (full := TauCeti.StripSobolev.exists_forall_ge_exists_pos_gluingDetLineEquiv_apply_eq_smul_of_stabilizers)}`exists_forall_ge_exists_pos_gluingDetLineEquiv_apply_eq_smul_of_stabilizers`:
+  for long necks, the gluing isomorphisms of two choices of stabilizers differ by a positive factor.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   AMS Colloquium Publications 52, 2012, Sections 3.3 and A.2 (linear gluing, stabilization and
   determinant line bundles).
-* A. Floer, H. Hofer, *Coherent orientations for periodic orbit problems in symplectic geometry*,
+* A. Floer, H. Hofer, _Coherent orientations for periodic orbit problems in symplectic geometry_,
   Math. Z. 212 (1993), 13–38 (gluing of determinant lines along necks).
 -/
 
@@ -129,15 +139,16 @@ variable {Q : Lp W p stripMeasure →L[ℝ] jetClosure p S × (S₁ × S₂)}
     (Function.uncurry (gluedCoeff (Function.curry M₁) (Function.curry M₂) R))).comp
       (jetClosure p S).subtypeL).coprod (gluedStabilizer ι₁ ι₂ R)))
 
-/-- **The determinant-line isomorphism of gluing over the strip.** Let the stabilized pieces
-`Aᵢ (ξ, σ) = Dᵢ ξ + ιᵢ σ` be onto, and let the gluing map `E₁ × E₂ → E_R` along the right inverse
-`Q` of the stabilized glued operator `A_R` be bijective
-(`TauCeti.StripSobolev.gluingKerMap`), as it is for long necks. The ordered isomorphism
+/-- *The determinant-line isomorphism of gluing over the strip.* Let the stabilized pieces
+$`A_i (\xi, \sigma) = D_i \xi + \iota_i \sigma` be onto, and let the gluing map
+$`E_1 \times E_2 \to E_R` along the right inverse {lean}`Q` of the stabilized glued operator $`A_R`
+be bijective ({name}`TauCeti.StripSobolev.gluingKerMap`), as it is for long necks. The ordered
+isomorphism
 
-`det D₁ ⊗ det D₂ ≃ det D_R`
+$`\det D_1 \otimes \det D_2 \simeq \det D_R`
 
 of determinant lines induced by the gluing map through the stabilizations
-(`ContinuousLinearMap.detLineGluingEquiv`, which carries the Koszul sign of its ordering). -/
+({name}`ContinuousLinearMap.detLineGluingEquiv`, which carries the Koszul sign of its ordering). -/
 noncomputable def gluingDetLineEquiv
     (h₁ : Function.Surjective
       (((jetOperator p stripMeasure M₁).comp (jetClosure p S).subtypeL).coprod ι₁))
@@ -156,8 +167,8 @@ noncomputable def gluingDetLineEquiv
             jetClosure p S →ₗ[ℝ] Lp W p stripMeasure).detLine :=
   detLineGluingEquiv h₁ h₂ hQ.surjective (LinearEquiv.ofBijective (gluingKerMap hQ).toLinearMap h)
 
-/-- `TauCeti.StripSobolev.gluingDetLineEquiv` is the general stabilized gluing isomorphism
-`ContinuousLinearMap.detLineGluingEquiv` of the gluing map. -/
+/-- {name}`TauCeti.StripSobolev.gluingDetLineEquiv` is the general stabilized gluing isomorphism
+{name}`ContinuousLinearMap.detLineGluingEquiv` of the gluing map. -/
 theorem gluingDetLineEquiv_def
     (h₁ : Function.Surjective
       (((jetOperator p stripMeasure M₁).comp (jetClosure p S).subtypeL).coprod ι₁))
@@ -168,16 +179,18 @@ theorem gluingDetLineEquiv_def
       (LinearEquiv.ofBijective (gluingKerMap hQ).toLinearMap h) :=
   (rfl)
 
-/-- **The gluing isomorphism and the exact sequence of linear gluing.** For `x₁` in
-`det E₁ ⊗ (det S₁)^*` and `x₂` in `det E₂ ⊗ (det S₂)^*`, the gluing isomorphism sends the tensor
-product of their images in `det D₁` and `det D₂` to the image of their product in
-`det (E₁ × E₂) ⊗ (det (S₁ × S₂))^*` (`TauCeti.detLineTensorDualProdEquiv`) under the four-term
-isomorphism (`TauCeti.detLineFourTermEquiv`) of the exact sequence of linear gluing
+/-- *The gluing isomorphism and the exact sequence of linear gluing.* For {lean}`x₁` in
+$`\det E_1 \otimes (\det S_1)^*` and {lean}`x₂` in $`\det E_2 \otimes (\det S_2)^*`, the gluing
+isomorphism sends the tensor product of their images in $`\det D_1` and $`\det D_2` to the image of
+their product in $`\det(E_1 \times E_2) \otimes (\det(S_1 \times S_2))^*`
+({name}`TauCeti.detLineTensorDualProdEquiv`) under the four-term isomorphism
+({name}`TauCeti.detLineFourTermEquiv`) of the exact sequence of linear gluing
 
-`0 → ker D_R → E₁ × E₂ → S₁ × S₂ → coker D_R → 0`,
+$`0 \to \ker D_R \to E_1 \times E_2 \to S_1 \times S_2 \to \operatorname{coker}(D_R) \to 0`,
 
-whose middle map is the obstruction map `b_R`, times the sign
-`(-1) ^ (dim S₁ * (dim E₂ + dim S₂) + dim coker D_R * dim (S₁ × S₂))`. -/
+whose middle map is the obstruction map $`b_R`, times the sign
+$`(-1)^{\dim S_1 \cdot (\dim E_2 + \dim S_2) + \dim \operatorname{coker} D_R \cdot \dim (S_1 \times S_2)}`.
+-/
 theorem gluingDetLineEquiv_detLineStabilizationEquiv_tmul_eq_detLineFourTermEquiv
     [FiniteDimensional ℝ ((jetOperator p stripMeasure
       (Function.uncurry (gluedCoeff (Function.curry M₁) (Function.curry M₂) R))).comp
@@ -219,13 +232,13 @@ end Definition
 
 section RightInverse
 
-/-- **The gluing isomorphism does not depend on the right inverse, up to a positive factor.**
-Suppose that for some bound `C` the gluing map along every right inverse of `A_R` of norm at most
-`C` is bijective; for long necks this holds for every `C`
-(`TauCeti.StripSobolev.exists_forall_ge_forall_gluingKerMap_bijective`). Then the gluing
-isomorphisms along two right inverses `Q` and `Q'` of norm at most `C` differ by a positive
-factor, so over `ℝ` they transport orientations of `det D₁ ⊗ det D₂` to the same orientation of
-`det D_R`. -/
+/-- *The gluing isomorphism does not depend on the right inverse, up to a positive factor.* Suppose
+that for some bound {lean}`C` the gluing map along every right inverse of $`A_R` of norm at most
+{lean}`C` is bijective; for long necks this holds for every {lean}`C`
+({name}`TauCeti.StripSobolev.exists_forall_ge_forall_gluingKerMap_bijective`). Then the gluing
+isomorphisms along two right inverses {lean}`Q` and {lean}`Q'` of norm at most {lean}`C` differ by a
+positive factor, so over $`\mathbb{R}` they transport orientations of $`\det D_1 \otimes \det D_2`
+to the same orientation of $`\det D_R`. -/
 theorem exists_pos_gluingDetLineEquiv_apply_eq_smul
     (h₁ : Function.Surjective
       (((jetOperator p stripMeasure M₁).comp (jetClosure p S).subtypeL).coprod ι₁))
@@ -253,14 +266,15 @@ theorem exists_pos_gluingDetLineEquiv_apply_eq_smul
       hC _ _ (norm_one_sub_smul_add_smul_le (x := Q) (y := Q') hQC hQ'C hs)
 
 variable [CompleteSpace W] in
-/-- **For long necks the glued orientation does not depend on the right inverse.** Let `D₁` and
-`D₂` be first-order operators over the strip whose coefficient fields are essentially bounded with
-matching ends, and let `ιᵢ : Sᵢ → Lᵖ` be finite-dimensional stabilizers supported away from the
-glued ends, such that the stabilized operators `Aᵢ (ξ, σ) = Dᵢ ξ + ιᵢ σ` have bounded right
-inverses `Qᵢ`. Fix a bound `C`. Then for every sufficiently long neck and any two right inverses
-`Q`, `Q'` of the stabilized glued operator `A_R` of norm at most `C`, the gluing maps along `Q` and
-`Q'` are isomorphisms `E₁ × E₂ ≃ E_R`, and the gluing isomorphisms
-`det D₁ ⊗ det D₂ ≃ det D_R` that they induce differ by a positive factor. -/
+/-- *For long necks the glued orientation does not depend on the right inverse.* Let $`D_1` and
+$`D_2` be first-order operators over the strip whose coefficient fields are essentially bounded with
+matching ends, and let $`\iota_i : S_i \to L^p` be finite-dimensional stabilizers supported away
+from the glued ends, such that the stabilized operators
+$`A_i (\xi, \sigma) = D_i \xi + \iota_i \sigma` have bounded right inverses $`Q_i`. Fix a bound
+{lean}`C`. Then for every sufficiently long neck and any two right inverses $`Q`, $`Q'` of the
+stabilized glued operator $`A_R` of norm at most {lean}`C`, the gluing maps along $`Q` and $`Q'` are
+isomorphisms $`E_1 \times E_2 \simeq E_R`, and the gluing isomorphisms
+$`\det D_1 \otimes \det D_2 \simeq \det D_R` that they induce differ by a positive factor. -/
 theorem exists_forall_ge_exists_pos_gluingDetLineEquiv_apply_eq_smul
     (hp : p ≠ ∞) {M : ℝ → V × V × V →L[ℝ] W} (hM₁ : MemLp M₁ ∞ stripMeasure)
     (hM₂ : MemLp M₂ ∞ stripMeasure)
@@ -311,12 +325,13 @@ variable {S₁' S₂' : Type*} [NormedAddCommGroup S₁'] [NormedSpace ℝ S₁'
   [NormedAddCommGroup S₂'] [NormedSpace ℝ S₂'] [FiniteDimensional ℝ S₁'] [FiniteDimensional ℝ S₂']
   {ι₁' : S₁' →L[ℝ] Lp W p stripMeasure} {ι₂' : S₂' →L[ℝ] Lp W p stripMeasure}
 
-/-- **The gluing isomorphism does not change when the stabilizers are enlarged.** Let the
-stabilizers factor as `ιᵢ = ιᵢ' ∘ κᵢ` through injective maps `κᵢ : Sᵢ → Sᵢ'`, and let `Q` be a
-right inverse of the stabilized glued operator `A_R`, so that `(id × (κ₁ × κ₂)) ∘ Q` is a right
-inverse of the glued operator stabilized by `ι₁'` and `ι₂'`
-(`TauCeti.StripSobolev.rightInverse_prodMap_comp`). If the gluing maps along both right
-inverses are bijective, they induce the same isomorphism `det D₁ ⊗ det D₂ ≃ det D_R`. -/
+/-- *The gluing isomorphism does not change when the stabilizers are enlarged.* Let the stabilizers
+factor as $`\iota_i = \iota_i' \circ \kappa_i` through injective maps $`\kappa_i : S_i \to S_i'`,
+and let {lean}`Q` be a right inverse of the stabilized glued operator $`A_R`, so that
+$`(id \times (\kappa_1 \times \kappa_2)) \circ Q` is a right inverse of the glued operator
+stabilized by {lean}`ι₁'` and {lean}`ι₂'` ({name}`TauCeti.StripSobolev.rightInverse_prodMap_comp`).
+If the gluing maps along both right inverses are bijective, they induce the same isomorphism
+$`\det D_1 \otimes \det D_2 \simeq \det D_R`. -/
 theorem gluingDetLineEquiv_rightInverse_prodMap_comp {κ₁ : S₁ →L[ℝ] S₁'} {κ₂ : S₂ →L[ℝ] S₂'}
     (hκ₁ : ∀ l, ι₁' (κ₁ l) = ι₁ l) (hκ₂ : ∀ l, ι₂' (κ₂ l) = ι₂ l)
     (hκ₁' : Function.Injective κ₁) (hκ₂' : Function.Injective κ₂)
@@ -341,16 +356,17 @@ theorem gluingDetLineEquiv_rightInverse_prodMap_comp {κ₁ : S₁ →L[ℝ] S�
     (fun k ↦ by simpa using (gluingKerMap_snd_sub_mem_range hκ₁ hκ₂ hQ k).2)
 
 variable [CompleteSpace W] in
-/-- **Comparing two stabilizations through a common enlargement.** Let `D₁` and `D₂` be
-first-order operators over the strip whose coefficient fields are essentially bounded with
-matching ends, and let `(ι₁, ι₂)` and `(ι₁', ι₂')` be two choices of finite-dimensional stabilizers
-which both factor through a third choice `(ι₁'', ι₂'')`, as `ιᵢ = ιᵢ'' ∘ κᵢ` and `ιᵢ' = ιᵢ'' ∘ κᵢ'`
-for injective `κᵢ` and `κᵢ'`. Suppose that all three are supported away from the glued ends and
-that the first two make the stabilized pieces onto with bounded right inverses. Fix a bound `C`.
-Then for every sufficiently long neck, and any right inverses `Q` and `Q'` of norm at most `C` of
-the glued operator stabilized by the first and by the second choice, the gluing maps along `Q` and
-`Q'` are isomorphisms, and the gluing isomorphisms `det D₁ ⊗ det D₂ ≃ det D_R` that they induce
-differ by a positive factor. -/
+/-- *Comparing two stabilizations through a common enlargement.* Let $`D_1` and $`D_2` be
+first-order operators over the strip whose coefficient fields are essentially bounded with matching
+ends, and let $`(\iota_1, \iota_2)` and $`(\iota_1', \iota_2')` be two choices of finite-dimensional
+stabilizers which both factor through a third choice $`(\iota_1'', \iota_2'')`, as
+$`\iota_i = \iota_i'' \circ \kappa_i` and $`\iota_i' = \iota_i'' \circ \kappa_i'` for injective
+$`\kappa_i` and $`\kappa_i'`. Suppose that all three are supported away from the glued ends and that
+the first two make the stabilized pieces onto with bounded right inverses. Fix a bound {lean}`C`.
+Then for every sufficiently long neck, and any right inverses $`Q` and $`Q'` of norm at most
+{lean}`C` of the glued operator stabilized by the first and by the second choice, the gluing maps
+along $`Q` and $`Q'` are isomorphisms, and the gluing isomorphisms
+$`\det D_1 \otimes \det D_2 \simeq \det D_R` that they induce differ by a positive factor. -/
 theorem exists_forall_ge_exists_pos_gluingDetLineEquiv_apply_eq_smul_of_enlargement
     {S₁'' S₂'' : Type*} [NormedAddCommGroup S₁''] [NormedSpace ℝ S₁''] [NormedAddCommGroup S₂'']
     [NormedSpace ℝ S₂''] [FiniteDimensional ℝ S₁''] [FiniteDimensional ℝ S₂'']
@@ -452,16 +468,16 @@ theorem exists_forall_ge_exists_pos_gluingDetLineEquiv_apply_eq_smul_of_enlargem
   exact hct t
 
 variable [CompleteSpace W] in
-/-- **For long necks the glued orientation does not depend on the stabilizers.** Let `D₁` and
-`D₂` be first-order operators over the strip whose coefficient fields are essentially bounded with
-matching ends, and let `(ι₁, ι₂)` and `(ι₁', ι₂')` be two choices of finite-dimensional stabilizers
-supported away from the glued ends, each making the stabilized pieces onto with bounded right
-inverses. Fix a bound `C`. Then for every sufficiently long neck, and any right inverses `Q` and
-`Q'` of norm at most `C` of the glued operator stabilized by the first and by the second choice,
-the gluing maps along `Q` and `Q'` are isomorphisms, and the gluing isomorphisms
-`det D₁ ⊗ det D₂ ≃ det D_R` that they induce differ by a positive factor. So the orientation of
-`det D_R` glued from orientations of `det D₁` and `det D₂` depends neither on the stabilizers nor
-on the right inverses. -/
+/-- *For long necks the glued orientation does not depend on the stabilizers.* Let $`D_1` and $`D_2`
+be first-order operators over the strip whose coefficient fields are essentially bounded with
+matching ends, and let $`(\iota_1, \iota_2)` and $`(\iota_1', \iota_2')` be two choices of
+finite-dimensional stabilizers supported away from the glued ends, each making the stabilized pieces
+onto with bounded right inverses. Fix a bound {lean}`C`. Then for every sufficiently long neck, and
+any right inverses $`Q` and $`Q'` of norm at most {lean}`C` of the glued operator stabilized by the
+first and by the second choice, the gluing maps along $`Q` and $`Q'` are isomorphisms, and the
+gluing isomorphisms $`\det D_1 \otimes \det D_2 \simeq \det D_R` that they induce differ by a
+positive factor. So the orientation of $`\det D_R` glued from orientations of $`\det D_1` and
+$`\det D_2` depends neither on the stabilizers nor on the right inverses. -/
 theorem exists_forall_ge_exists_pos_gluingDetLineEquiv_apply_eq_smul_of_stabilizers
     (hp : p ≠ ∞) {M : ℝ → V × V × V →L[ℝ] W} (hM₁ : MemLp M₁ ∞ stripMeasure)
     (hM₂ : MemLp M₂ ∞ stripMeasure)

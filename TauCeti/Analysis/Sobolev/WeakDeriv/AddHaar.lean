@@ -9,29 +9,36 @@ public import TauCeti.Analysis.Sobolev.WeakDeriv.Basic
 public import Mathlib.MeasureTheory.Measure.Haar.Basic
 import Mathlib.MeasureTheory.Measure.Haar.Unique
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak derivatives and the choice of Haar measure
 
-The defining identity `∫ ∂_v φ • u ∂μ = -∫ φ • u' ∂μ` of a weak derivative is linear in the
-measure `μ`, and local integrability is unchanged when `μ` is multiplied by a finite constant.
-Hence a weak derivative relative to `μ` is one relative to `c • μ` for every finite `c`
-(`TauCeti.HasWeakLineDerivOn.smul_measure`, `TauCeti.HasWeakFDerivOn.smul_measure`). Two
-additive Haar measures on a finite-dimensional real normed space differ by such a factor
-(`MeasureTheory.Measure.isAddLeftInvariant_eq_smul`), so all of them define the same weak
-derivatives (`TauCeti.HasWeakFDerivOn.of_isAddHaarMeasure`). This is what allows a Sobolev space
-built on one Haar measure, typically `volume`, to be compared with the one built on another.
+The defining identity $`\int \partial_v \varphi \cdot u \, d\mu = -\int \varphi \cdot u' \, d\mu` of
+a weak derivative is linear in the measure $`\mu`, and local integrability is unchanged when $`\mu`
+is multiplied by a finite constant. Hence a weak derivative relative to $`\mu` is one relative to
+$`c \cdot \mu` for every finite $`c` ({forward}`TauCeti.HasWeakLineDerivOn.smul_measure`,
+{forward}`TauCeti.HasWeakFDerivOn.smul_measure`). Two additive Haar measures on a finite-dimensional
+real normed space differ by such a factor
+({name}`MeasureTheory.Measure.isAddLeftInvariant_eq_smul`), so all of them define the same weak
+derivatives ({forward}`TauCeti.HasWeakFDerivOn.of_isAddHaarMeasure`). This is what allows a Sobolev
+space built on one Haar measure, typically {name}`MeasureTheory.MeasureSpace.volume`, to be compared
+with the one built on another.
 
 ## Main declarations
 
-* `TauCeti.HasWeakLineDerivOn.smul_measure`, `TauCeti.HasWeakFDerivOn.smul_measure`,
-  `TauCeti.hasWeakLineDerivOn_smul_measure_iff`, and `TauCeti.hasWeakFDerivOn_smul_measure_iff`:
-  weak derivatives are preserved by multiplying the measure by a finite constant, and reflected when
-  the constant is also nonzero.
-* `TauCeti.HasWeakLineDerivOn.of_isAddHaarMeasure`, `TauCeti.HasWeakFDerivOn.of_isAddHaarMeasure`,
-  `TauCeti.hasWeakLineDerivOn_iff_of_isAddHaarMeasure`, and
-  `TauCeti.hasWeakFDerivOn_iff_of_isAddHaarMeasure`: weak derivatives do not depend on the choice of
-  additive Haar measure.
+* {forward}`TauCeti.HasWeakLineDerivOn.smul_measure`,
+  {forward}`TauCeti.HasWeakFDerivOn.smul_measure`,
+  {forward}`TauCeti.hasWeakLineDerivOn_smul_measure_iff`, and
+  {forward}`TauCeti.hasWeakFDerivOn_smul_measure_iff`: weak derivatives are preserved by multiplying
+  the measure by a finite constant, and reflected when the constant is also nonzero.
+* {forward}`TauCeti.HasWeakLineDerivOn.of_isAddHaarMeasure`,
+  {forward}`TauCeti.HasWeakFDerivOn.of_isAddHaarMeasure`,
+  {forward}`TauCeti.hasWeakLineDerivOn_iff_of_isAddHaarMeasure`, and
+  {forward}`TauCeti.hasWeakFDerivOn_iff_of_isAddHaarMeasure`: weak derivatives do not depend on the
+  choice of additive Haar measure.
 -/
 
 public section
@@ -94,7 +101,7 @@ theorem hasWeakLineDerivOn_iff_of_isAddHaarMeasure [FiniteDimensional ℝ E] [Bo
     HasWeakLineDerivOn μ Ω u u' v ↔ HasWeakLineDerivOn ν Ω u u' v :=
   ⟨fun h => h.of_isAddHaarMeasure ν, fun h => h.of_isAddHaarMeasure μ⟩
 
-/-- **Weak derivatives do not depend on the choice of Haar measure.** On a finite-dimensional real
+/-- *Weak derivatives do not depend on the choice of Haar measure.* On a finite-dimensional real
 normed space with its Borel σ-algebra, a weak Fréchet derivative relative to one additive Haar
 measure is one relative to every other. -/
 theorem HasWeakFDerivOn.of_isAddHaarMeasure [FiniteDimensional ℝ E] [BorelSpace E]

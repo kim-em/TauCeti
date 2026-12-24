@@ -8,45 +8,51 @@ module
 public import TauCeti.Analysis.Sobolev.Strip.W1p
 import Mathlib.Analysis.Calculus.Deriv.Shift
 import TauCeti.MeasureTheory.Function.Lp.Translation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Differentiating the translation action on `W^{1,p}` of the strip
+# Differentiating the translation action on $`W^{1,p}` of the strip
 
-Translation in the `s` direction, `ξ ↦ ξ (· + a, ·)`, acts on the Sobolev spaces `W^{1,p}` of the
-strip `ℝ × [0, 1]` and of the cylinder by linear isometries (`TauCeti.StripSobolev.translate`).
-This file differentiates the orbit maps of this action. Reparametrization loses a derivative: the
-orbit map `a ↦ ξ (· + a, ·)` of a `W^{1,p}` section is differentiable as a map into `Lᵖ`, with
-derivative the `s`-derivative `ξ_s (· + a, ·)`, which is in general only an `Lᵖ` section, not a
-`W^{1,p}` one.
+Translation in the $`s` direction, $`\xi \mapsto \xi (\cdot + a, \cdot)`, acts on the Sobolev spaces
+$`W^{1,p}` of the strip $`\mathbb{R} \times [0, 1]` and of the cylinder by linear isometries
+({name}`TauCeti.StripSobolev.translate`). This file differentiates the orbit maps of this action.
+Reparametrization loses a derivative: the orbit map $`a \mapsto \xi (\cdot + a, \cdot)` of a
+$`W^{1,p}` section is differentiable as a map into $`L^p`, with derivative the $`s`-derivative
+$`\xi_s (\cdot + a, \cdot)`, which is in general only an $`L^p` section, not a $`W^{1,p}` one.
 
-The results are stated for the closure `TauCeti.StripSobolev.jetClosure p S` of the `Lᵖ` jets
-`(ξ, ξ_s, ξ_t)` of a space `S` of sections which are `C¹` and vanish for `|s|` large, as are the
-test sections of the strip with boundary conditions and those of the cylinder. For an `Lᵖ` jet `x`
-write `x.1` for its value and `x.2.1` for its `s`-derivative, the components picked out by
-`ContinuousLinearMap.compLpL`.
+The results are stated for the closure {name}`TauCeti.StripSobolev.jetClosure` $`(p, S)` of the
+$`L^p` jets $`(\xi, \xi_s, \xi_t)` of a space $`S` of sections which are $`C^1` and vanish for
+$`|s|` large, as are the test sections of the strip with boundary conditions and those of the
+cylinder. For an $`L^p` jet $`x` write $`x_1` for its value and $`x_{2,1}` for its $`s`-derivative,
+the components picked out by {name}`ContinuousLinearMap.compLpL`.
 
-* **The translation estimate** (`TauCeti.StripSobolev.norm_fst_translateLp_sub_le`): for every `x`
-  in `jetClosure p S` and every `1 ≤ p ≤ ∞`,
-  `‖x.1 (· + a, ·) - x.1‖_p ≤ |a| ‖x.2.1‖_p`.
-* **The derivative of the orbit map** (`TauCeti.StripSobolev.hasDerivAt_fst_translateLp`): for
-  every `1 ≤ p ≤ ∞`, when `S` is translation invariant, the map `b ↦ x.1 (· + b, ·)` into `Lᵖ` has
-  derivative `x.2.1 (· + a, ·)` at every `a`.
-* **The orbit map is `C¹`** (`TauCeti.StripSobolev.contDiff_fst_translateLp`) when `p < ∞`, since
-  translation is then strongly continuous (`TauCeti.StripSobolev.continuous_translateLp`).
+* *The translation estimate* ({forward}`TauCeti.StripSobolev.norm_fst_translateLp_sub_le`): for
+  every $`x` in $`\operatorname{jetClosure}(p, S)` and every $`1 \le p \le \infty`,
+  $`\|x_1(\cdot + a, \cdot) - x_1\|_p \le |a| \, \|x_{2,1}\|_p`.
+* *The derivative of the orbit map* ({forward}`TauCeti.StripSobolev.hasDerivAt_fst_translateLp`):
+  for every $`1 \le p \le \infty`, when $`S` is translation invariant, the map
+  $`b \mapsto x_1(\cdot + b, \cdot)` into $`L^p` has derivative $`x_{2,1}(\cdot + a, \cdot)` at
+  every $`a`.
+* *The orbit map is $`C^1`* ({forward}`TauCeti.StripSobolev.contDiff_fst_translateLp`) when
+  $`p < \infty`, since translation is then strongly continuous
+  ({name}`TauCeti.StripSobolev.continuous_translateLp`).
 
-The results specialize to the Sobolev spaces `W^{1,p}_F(ℝ × [0, 1], V)` of the strip with boundary
-values in subspaces `F₀`, `F₁` (`TauCeti.StripSobolev.hasDerivAt_valueL_translate`,
-`TauCeti.StripSobolev.contDiff_valueL_translate`), and in
-`TauCeti.Analysis.Sobolev.Cylinder.Translation` to the cylinder. For `p = ∞` these spaces are only
-the closures of the test sections, not `W^{1,∞}`.
+The results specialize to the Sobolev spaces $`W^{1,p}_F(\mathbb{R} \times [0, 1], V)` of the strip
+with boundary values in subspaces $`F_0`, $`F_1`
+({forward}`TauCeti.StripSobolev.hasDerivAt_valueL_translate`,
+{forward}`TauCeti.StripSobolev.contDiff_valueL_translate`), and in
+{module -checked}`TauCeti.Analysis.Sobolev.Cylinder.Translation` to the cylinder. For $`p = \infty`
+these spaces are only the closures of the test sections, not $`W^{1,\infty}`.
 
-The `s`-derivative of a section `u` of the strip is the derivative of the `ℝ`-action at `u`; along
-a solution of a translation-invariant equation, such as a Floer strip, it is the tangent vector to
-the orbit of reparametrizations.
+The $`s`-derivative of a section $`u` of the strip is the derivative of the $`\mathbb{R}`-action at
+$`u`; along a solution of a translation-invariant equation, such as a Floer strip, it is the tangent
+vector to the orbit of reparametrizations.
 
 ## References
 
-* H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*,
+* H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_,
   Proposition 9.3, on the translation estimate.
 -/
 
@@ -61,12 +67,12 @@ namespace TauCeti.StripSobolev
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-! ### Difference quotients of `C¹` sections vanishing for `|s|` large -/
+/-! ### Difference quotients of $`C^1` sections vanishing for $`|s|` large -/
 
 section DifferenceQuotient
 
-/-- **Difference quotients in the `s` direction converge in `Lᵖ` of the strip** for a `C¹` section
-vanishing for `|s|` large, for every exponent `p`. -/
+/-- *Difference quotients in the $`s` direction converge in $`L^p` of the strip* for a $`C^1`
+section vanishing for $`|s|` large, for every exponent {lean}`p`. -/
 private theorem tendsto_eLpNorm_slope_sub_fderiv {ξ : ℝ × ℝ → V} (hξ : ContDiff ℝ 1 ξ) {R : ℝ}
     (hR : ∀ s t, R ≤ |s| → ξ (s, t) = 0) (p : ℝ≥0∞) :
     Tendsto (fun h : ℝ ↦ eLpNorm (fun z ↦ h⁻¹ • (ξ (z + (h, 0)) - ξ z) - fderiv ℝ ξ z (1, 0)) p
@@ -86,7 +92,7 @@ private theorem tendsto_eLpNorm_slope_sub_fderiv {ξ : ℝ × ℝ → V} (hξ : 
 
 end DifferenceQuotient
 
-/-! ### Translation on the closure of the `Lᵖ` jets -/
+/-! ### Translation on the closure of the $`L^p` jets -/
 
 section JetClosure
 
@@ -101,7 +107,7 @@ local notation "sDerLp" =>
   ContinuousLinearMap.compLpL (p := p) (μ := stripMeasure)
     (ContinuousLinearMap.comp (ContinuousLinearMap.fst ℝ V V) (ContinuousLinearMap.snd ℝ V (V × V)))
 
-/-- The value of the translate of the `Lᵖ` jet of an element of `S` is represented by the
+/-- The value of the translate of the $`L^p` jet of an element of {lean}`S` is represented by the
 translate of the element. -/
 private theorem fst_translateLp_jetLp_ae_eq (ξ : S) (a : ℝ) :
     valLp (translateLp a (jetLp p S ξ)) =ᵐ[stripMeasure] fun z ↦ (ξ : ℝ × ℝ → V) (z + (a, 0)) := by
@@ -113,15 +119,15 @@ private theorem fst_translateLp_jetLp_ae_eq (ξ : S) (a : ℝ) :
   simp only [Function.comp_apply] at h₃
   simp [h₃, jet_apply]
 
-/-- The value of the `Lᵖ` jet of an element of `S` is represented by the element. -/
+/-- The value of the $`L^p` jet of an element of {lean}`S` is represented by the element. -/
 private theorem fst_jetLp_ae_eq (ξ : S) :
     valLp (jetLp p S ξ) =ᵐ[stripMeasure] (ξ : ℝ × ℝ → V) := by
   have h := fst_translateLp_jetLp_ae_eq (p := p) ξ 0
   simp only [translateLp_zero, Prod.mk_zero_zero, add_zero] at h
   exact h
 
-/-- The change of the value of the `Lᵖ` jet of an element of `S` under translation is represented
-by the change of the element. -/
+/-- The change of the value of the $`L^p` jet of an element of {lean}`S` under translation is
+represented by the change of the element. -/
 private theorem fst_translateLp_sub_jetLp_ae_eq (ξ : S) (a : ℝ) :
     ⇑(valLp (translateLp a (jetLp p S ξ)) - valLp (jetLp p S ξ)) =ᵐ[stripMeasure]
       fun z ↦ (ξ : ℝ × ℝ → V) (z + (a, 0)) - (ξ : ℝ × ℝ → V) z := by
@@ -129,8 +135,8 @@ private theorem fst_translateLp_sub_jetLp_ae_eq (ξ : S) (a : ℝ) :
     fst_translateLp_jetLp_ae_eq (p := p) ξ a, fst_jetLp_ae_eq (p := p) ξ] with z h₁ h₂ h₃
   rw [h₁, Pi.sub_apply, h₂, h₃]
 
-/-- The `s`-derivative of the `Lᵖ` jet of an element of `S` is represented by its classical
-`s`-derivative. -/
+/-- The $`s`-derivative of the $`L^p` jet of an element of {lean}`S` is represented by its classical
+$`s`-derivative. -/
 private theorem sDeriv_jetLp_ae_eq (ξ : S) :
     sDerLp (jetLp p S ξ) =ᵐ[stripMeasure] fun z ↦ fderiv ℝ (ξ : ℝ × ℝ → V) z (1, 0) := by
   filter_upwards [((ContinuousLinearMap.fst ℝ V V).comp
@@ -139,11 +145,12 @@ private theorem sDeriv_jetLp_ae_eq (ξ : S) :
   rw [h₁, h₂]
   simp [jet_apply]
 
-/-- **The translation estimate on `W^{1,p}` of the strip.** If the elements of `S` are `C¹`, then
-for every `x` in `jetClosure p S` and every translation `a` in the `s` direction, the value `x.1`
-of `x` moves in `Lᵖ` by at most `|a|` times the `Lᵖ` norm of its `s`-derivative `x.2.1`:
+/-- *The translation estimate on $`W^{1,p}` of the strip.* If the elements of {lean}`S` are $`C^1`,
+then for every {lean}`x` in {lean}`jetClosure p S` and every translation {lean}`a` in the $`s`
+direction, the value {lean}`x.1` of {lean}`x` moves in $`L^p` by at most $`|a|` times the $`L^p`
+norm of its $`s`-derivative $`x_{2,1}`:
 
-`‖x.1 (· + a, ·) - x.1‖_p ≤ |a| ‖x.2.1‖_p`. -/
+$`\|x_1(\cdot + a, \cdot) - x_1\|_p \le |a| \, \|x_{2,1}\|_p`. -/
 theorem norm_fst_translateLp_sub_le (hS : ∀ ξ ∈ S, ContDiff ℝ 1 ξ)
     {x : Lp (V × V × V) p stripMeasure} (hx : x ∈ jetClosure p S) (a : ℝ) :
     ‖valLp (translateLp a x) - valLp x‖ ≤ |a| * ‖sDerLp x‖ := by
@@ -171,7 +178,7 @@ theorem norm_fst_translateLp_sub_le (hS : ∀ ξ ∈ S, ContDiff ℝ 1 ξ)
     ← Real.norm_eq_abs, ← toReal_eNorm, ← ENNReal.toReal_mul]
   exact ENNReal.toReal_mono (ENNReal.mul_ne_top eNorm_ne_top (Lp.eLpNorm_ne_top _)) hseg
 
-/-- The error of the difference quotient of the translation orbit of `x` at `0`. -/
+/-- The error of the difference quotient of the translation orbit of {lean}`x` at $`0`. -/
 private def slopeError (h : ℝ) (x : Lp (V × V × V) p stripMeasure) : Lp V p stripMeasure :=
   h⁻¹ • (valLp (translateLp h x) - valLp x) - sDerLp x
 
@@ -180,7 +187,7 @@ private theorem slopeError_sub (h : ℝ) (x y : Lp (V × V × V) p stripMeasure)
   simp only [slopeError, map_sub]
   module
 
-/-- On `jetClosure p S` the difference quotients are bounded by twice the `s`-derivative. -/
+/-- On {lean}`jetClosure p S` the difference quotients are bounded by twice the $`s`-derivative. -/
 private theorem norm_slopeError_le (hS : ∀ ξ ∈ S, ContDiff ℝ 1 ξ) {h : ℝ} (hh : h ≠ 0)
     {x : Lp (V × V × V) p stripMeasure} (hx : x ∈ jetClosure p S) :
     ‖slopeError h x‖ ≤ 2 * ‖sDerLp x‖ := by
@@ -193,8 +200,8 @@ private theorem norm_slopeError_le (hS : ∀ ξ ∈ S, ContDiff ℝ 1 ξ) {h : �
         exact norm_fst_translateLp_sub_le hS hx h
     _ = _ := by rw [← mul_assoc, inv_mul_cancel₀ (abs_ne_zero.2 hh), one_mul]
 
-/-- The error of the difference quotient on the `Lᵖ` jet of an element of `S` is represented by
-the error of the classical difference quotient. -/
+/-- The error of the difference quotient on the $`L^p` jet of an element of {lean}`S` is represented
+by the error of the classical difference quotient. -/
 private theorem coeFn_slopeError_jetLp (h : ℝ) (ξ : S) :
     slopeError h (jetLp p S ξ) =ᵐ[stripMeasure] fun z ↦
       h⁻¹ • ((ξ : ℝ × ℝ → V) (z + (h, 0)) - (ξ : ℝ × ℝ → V) z) -
@@ -206,7 +213,7 @@ private theorem coeFn_slopeError_jetLp (h : ℝ) (ξ : S) :
     with z h₁ h₂ h₃ h₄
   rw [slopeError, h₁, Pi.sub_apply, h₂, Pi.smul_apply, h₃, h₄]
 
-/-- On the jets of the elements of `S` the difference quotients converge. -/
+/-- On the jets of the elements of {lean}`S` the difference quotients converge. -/
 private theorem tendsto_norm_slopeError_jetLp
     (hS : ∀ ξ ∈ S, ContDiff ℝ 1 ξ ∧ ∃ R, ∀ s t, R ≤ |s| → ξ (s, t) = 0) (ξ : S) :
     Tendsto (fun h : ℝ ↦ ‖slopeError h (jetLp p S ξ)‖) (𝓝[≠] 0) (𝓝 0) := by
@@ -217,7 +224,7 @@ private theorem tendsto_norm_slopeError_jetLp
   exact h₀.congr fun h ↦ by
     rw [Function.comp_apply, Lp.norm_def, eLpNorm_congr_ae (coeFn_slopeError_jetLp h ξ)]
 
-/-- The derivative of the translation orbit at `0`. -/
+/-- The derivative of the translation orbit at $`0`. -/
 private theorem hasDerivAt_fst_translateLp_zero
     (hS : ∀ ξ ∈ S, ContDiff ℝ 1 ξ ∧ ∃ R, ∀ s t, R ≤ |s| → ξ (s, t) = 0)
     {x : Lp (V × V × V) p stripMeasure} (hx : x ∈ jetClosure p S) :
@@ -246,11 +253,12 @@ private theorem hasDerivAt_fst_translateLp_zero
     _ < 2 * (ε / 4) + ε / 2 := by gcongr; exact hy
     _ = ε := by ring
 
-/-- **The derivative of the translation orbit.** Let the elements of `S` be `C¹` and vanish for
-`|s|` large, and let `S` be invariant under translation in `s`. Then for every `x` in
-`jetClosure p S` and every `1 ≤ p ≤ ∞`, the orbit map `b ↦ x.1 (· + b, ·)` of the value of `x`,
-a map into `Lᵖ` of the strip, has derivative the translate `x.2.1 (· + a, ·)` of the
-`s`-derivative of `x` at every `a`. -/
+/-- *The derivative of the translation orbit.* Let the elements of {lean}`S` be $`C^1` and vanish
+for $`|s|` large, and let {lean}`S` be invariant under translation in $`s`. Then for every {lean}`x`
+in {lean}`jetClosure p S` and every $`1 \le p \le \infty`, the orbit map
+$`b \mapsto x_1(\cdot + b, \cdot)` of the value of {lean}`x`, a map into $`L^p` of the strip, has
+derivative the translate $`x_{2,1}(\cdot + a, \cdot)` of the $`s`-derivative of {lean}`x` at every
+{lean}`a`. -/
 theorem hasDerivAt_fst_translateLp [IsTranslationInvariant S]
     (hS : ∀ ξ ∈ S, ContDiff ℝ 1 ξ ∧ ∃ R, ∀ s t, R ≤ |s| → ξ (s, t) = 0)
     {x : Lp (V × V × V) p stripMeasure} (hx : x ∈ jetClosure p S) (a : ℝ) :
@@ -261,10 +269,11 @@ theorem hasDerivAt_fst_translateLp [IsTranslationInvariant S]
   refine h.congr_of_eventuallyEq (Eventually.of_forall fun b ↦ ?_)
   simp
 
-/-- **The translation orbit is `C¹`.** Under the hypotheses of
-`TauCeti.StripSobolev.hasDerivAt_fst_translateLp`, for `p < ∞` the orbit map `b ↦ x.1 (· + b, ·)`
-into `Lᵖ` of the strip is continuously differentiable: its derivative `b ↦ x.2.1 (· + b, ·)` is
-continuous since translation is strongly continuous. -/
+/-- *The translation orbit is $`C^1`.* Under the hypotheses of
+{name}`TauCeti.StripSobolev.hasDerivAt_fst_translateLp`, for $`p < \infty` the orbit map
+$`b \mapsto x_1(\cdot + b, \cdot)` into $`L^p` of the strip is continuously differentiable: its
+derivative $`b \mapsto x_{2,1}(\cdot + b, \cdot)` is continuous since translation is strongly
+continuous. -/
 theorem contDiff_fst_translateLp [IsTranslationInvariant S] (hp : p ≠ ∞)
     (hS : ∀ ξ ∈ S, ContDiff ℝ 1 ξ ∧ ∃ R, ∀ s t, R ≤ |s| → ξ (s, t) = 0)
     {x : Lp (V × V × V) p stripMeasure} (hx : x ∈ jetClosure p S) :
@@ -276,30 +285,32 @@ theorem contDiff_fst_translateLp [IsTranslationInvariant S] (hp : p ≠ ∞)
 
 end JetClosure
 
-/-! ### The Sobolev spaces `W^{1,p}` of the strip with boundary conditions -/
+/-! ### The Sobolev spaces $`W^{1,p}` of the strip with boundary conditions -/
 
 section W1p
 
 variable {F₀ F₁ : Submodule ℝ V} {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- The test sections of the strip are `C¹` and vanish for `|s|` large. -/
+/-- The test sections of the strip are $`C^1` and vanish for $`|s|` large. -/
 private theorem contDiff_and_exists_of_mem_testSection {ξ : ℝ × ℝ → V}
     (hξ : ξ ∈ testSection F₀ F₁) :
     ContDiff ℝ 1 ξ ∧ ∃ R, ∀ s t, R ≤ |s| → ξ (s, t) = 0 :=
   ⟨contDiff_one_of_mem_testSection hξ, (mem_testSection_iff.1 hξ).2.2.2⟩
 
-/-- **The derivative of the translation orbit in `W^{1,p}_F(ℝ × [0, 1], V)`.** For every
-`1 ≤ p ≤ ∞`, the value `b ↦ ξ (· + b, ·)` of the translates of an element `ξ` of
-`TauCeti.StripSobolev.W1p F₀ F₁ p` has derivative `ξ_s (· + a, ·)` in `Lᵖ(ℝ × [0, 1], V)` at every
-`a`. For `p < ∞` this is the Sobolev space of the strip with boundary values in `F₀`, `F₁`; for
-`p = ∞` it is only the closure of the test sections, not `W^{1,∞}`. -/
+/-- *The derivative of the translation orbit in $`W^{1,p}_F(\mathbb{R} \times [0, 1], V)`.* For
+every $`1 \le p \le \infty`, the value $`b \mapsto \xi (\cdot + b, \cdot)` of the translates of an
+element $`\xi` of {lean}`TauCeti.StripSobolev.W1p F₀ F₁ p` has derivative
+$`\xi_s (\cdot + a, \cdot)` in $`L^p(\mathbb{R} \times [0, 1], V)` at every {lean}`a`. For
+$`p < \infty` this is the Sobolev space of the strip with boundary values in {lean}`F₀`, {lean}`F₁`;
+for $`p = \infty` it is only the closure of the test sections, not $`W^{1,\infty}`. -/
 theorem hasDerivAt_valueL_translate (x : W1p F₀ F₁ p) (a : ℝ) :
     HasDerivAt (fun b : ℝ ↦ valueL F₀ F₁ p (translate p (testSection F₀ F₁) b x))
       (derivSL F₀ F₁ p (translate p (testSection F₀ F₁) a x)) a := by
   simp only [valueL_eq_compLpL, derivSL_eq_compLpL, coe_translate]
   exact hasDerivAt_fst_translateLp (fun _ ↦ contDiff_and_exists_of_mem_testSection) x.property a
 
-/-- **The translation orbit in `W^{1,p}_F(ℝ × [0, 1], V)` is `C¹` into `Lᵖ`** for `p < ∞`. -/
+/-- *The translation orbit in $`W^{1,p}_F(\mathbb{R} \times [0, 1], V)` is $`C^1` into $`L^p`* for
+$`p < \infty`. -/
 theorem contDiff_valueL_translate (hp : p ≠ ∞) (x : W1p F₀ F₁ p) :
     ContDiff ℝ 1 fun b : ℝ ↦ valueL F₀ F₁ p (translate p (testSection F₀ F₁) b x) := by
   simp only [valueL_eq_compLpL, coe_translate]

@@ -10,18 +10,20 @@ public import TauCeti.Analysis.Sobolev.WeakDeriv.Iterated.Basic
 import TauCeti.Analysis.Sobolev.WeakDeriv.Translation.Basic
 import TauCeti.Analysis.Sobolev.WeakDeriv.Translation.DifferenceQuotient
 
+set_option doc.verso true
+
 /-!
 # Forward differences along a weakly differentiable direction
 
-An order `r` difference along `v` is controlled by the weak derivative of order `r` along
+An order $`r` difference along $`v` is controlled by the weak derivative of order $`r` along
 that same direction. This directional form of the Sobolev estimate for moduli of smoothness
 needs no control of transverse derivatives. The intermediate weak derivatives need only be
 locally integrable, since the first-order translation estimate
-`TauCeti.HasWeakLineDerivOn.eLpNorm_comp_add_smul_sub_le` applies to differences themselves.
+{name}`TauCeti.HasWeakLineDerivOn.eLpNorm_comp_add_smul_sub_le` applies to differences themselves.
 
 ## References
 
-* R. A. DeVore and G. G. Lorentz, *Constructive Approximation*, Chapter 2 (moduli of smoothness).
+* R. A. DeVore and G. G. Lorentz, _Constructive Approximation_, Chapter 2 (moduli of smoothness).
 -/
 
 public section
@@ -47,9 +49,9 @@ theorem HasWeakLineDerivOn.fwdDiff_iter (hfg : HasWeakLineDerivOn μ ⊤ f g v) 
 
 variable [FiniteDimensional ℝ E] {r : ℕ} {p : ℝ≥0∞}
 
-/-- If `g` is the `r`-th weak derivative along `v` and the lower directional derivatives
-exist, then `‖Δ_{t v}^r f‖ₚ ≤ |t|^r ‖g‖ₚ` for `1 ≤ p ≤ ∞`. No global integrability of `f` or
-of the intermediate derivatives is required. -/
+/-- If {lean}`g` is the {lean}`r`-th weak derivative along {lean}`v` and the lower directional
+derivatives exist, then $`\|\Delta_{t v}^r f\|_p \le |t|^r \|g\|_p` for $`1 \le p \le \infty`. No
+global integrability of {lean}`f` or of the intermediate derivatives is required. -/
 theorem HasWeakIteratedLineDerivOn.eLpNorm_fwdDiff_iter_smul_le
     (hfg : HasWeakIteratedLineDerivOn μ ⊤ f g (fun _ : Fin r => v))
     (hlower : ∀ j : ℕ, 0 < j → j < r → ∃ d, HasWeakIteratedLineDerivOn μ ⊤ f d

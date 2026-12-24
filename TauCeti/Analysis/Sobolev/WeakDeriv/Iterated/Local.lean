@@ -12,45 +12,50 @@ import TauCeti.Analysis.Distribution.TestFunction.PartitionOfUnity
 import TauCeti.MeasureTheory.Function.Gluing
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.Topology.Sets.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Locality of iterated weak derivatives
 
-An iterated weak derivative `TauCeti.HasWeakIteratedLineDerivOn` is a local notion. A fixed
-candidate is a weak derivative on `Ω` along `v` as soon as it is one near every point of `Ω`
-(`TauCeti.hasWeakIteratedLineDerivOn_iff_locally`), and in particular weak derivatives on the
-members of an open cover are weak derivatives on its union
-(`TauCeti.hasWeakIteratedLineDerivOn_iSup_iff`). On a finite-dimensional domain the local
+An iterated weak derivative {name}`TauCeti.HasWeakIteratedLineDerivOn` is a local notion. A fixed
+candidate is a weak derivative on $`\Omega` along $`v` as soon as it is one near every point of
+$`\Omega` ({forward}`TauCeti.hasWeakIteratedLineDerivOn_iff_locally`), and in particular weak
+derivatives on the members of an open cover are weak derivatives on its union
+({forward}`TauCeti.hasWeakIteratedLineDerivOn_iSup_iff`). On a finite-dimensional domain the local
 derivatives need not be given by one candidate in advance: by uniqueness they agree almost
 everywhere on overlaps and glue to a weak derivative on the union
-(`TauCeti.exists_hasWeakIteratedLineDerivOn_iSup`). Consequently a single ambient-space
-representative that is a weak derivative on `Ω` and is locally `Lᵖ` on `Ω` exists exactly when an
-`Lᵖ` derivative exists on each relatively compact open subdomain
-(`TauCeti.exists_memLpLoc_hasWeakIteratedLineDerivOn_iff`).
+({forward}`TauCeti.exists_hasWeakIteratedLineDerivOn_iSup`). Consequently a single ambient-space
+representative that is a weak derivative on $`\Omega` and is locally $`L^p` on $`\Omega` exists
+exactly when an $`L^p` derivative exists on each relatively compact open subdomain
+({forward}`TauCeti.exists_memLpLoc_hasWeakIteratedLineDerivOn_iff`).
 
 These are the iterated counterparts of the first-order results of
-`TauCeti.Analysis.Sobolev.WeakDeriv.Local`, which are derived from them at order one, and they make
-membership in the Sobolev classes `TauCeti.MemWkp` local.
+{module -checked}`TauCeti.Analysis.Sobolev.WeakDeriv.Local`, which are derived from them at order
+one, and they make membership in the Sobolev classes
+{name (scope := "TauCeti.Analysis.Sobolev.GraphStep.Iterated")}`TauCeti.MemWkp` local.
 
 ## Main results
 
-* `TauCeti.hasWeakIteratedLineDerivOn_iff_locally`: neighbourhood locality of a fixed candidate.
-* `TauCeti.hasWeakIteratedLineDerivOn_iSup_iff`: open-cover locality.
-* `TauCeti.exists_hasWeakIteratedLineDerivOn_iSup`: gluing local iterated weak derivatives up to
-  almost-everywhere equality.
-* `TauCeti.exists_memLpLoc_hasWeakIteratedLineDerivOn_iff`: a locally `Lᵖ` iterated weak
-  derivative exists exactly when `Lᵖ` derivatives exist on relatively compact subdomains.
+* {forward}`TauCeti.hasWeakIteratedLineDerivOn_iff_locally`: neighbourhood locality of a fixed
+  candidate.
+* {forward}`TauCeti.hasWeakIteratedLineDerivOn_iSup_iff`: open-cover locality.
+* {forward}`TauCeti.exists_hasWeakIteratedLineDerivOn_iSup`: gluing local iterated weak derivatives
+  up to almost-everywhere equality.
+* {forward}`TauCeti.exists_memLpLoc_hasWeakIteratedLineDerivOn_iff`: a locally $`L^p` iterated weak
+  derivative exists exactly when $`L^p` derivatives exist on relatively compact subdomains.
 
 ## Attribution
 
 As for first-order weak derivatives, open-cover locality uses the partition-of-unity localization
-`AddMonoidHom.eq_zero_of_locally_vanishing` for test functions, and the gluing of derivative fields
-uses `TauCeti.exists_ae_eq_restrict_iSup_of_local`.
+{name}`AddMonoidHom.eq_zero_of_locally_vanishing` for test functions, and the gluing of derivative
+fields uses {name}`TauCeti.exists_ae_eq_restrict_iSup_of_local`.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, §5.2.1 (weak derivatives).
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*, §2.5.
+* L. C. Evans, _Partial Differential Equations_, §5.2.1 (weak derivatives).
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_, §2.5.
 -/
 
 public section
@@ -128,7 +133,7 @@ section Gluing
 
 variable [FiniteDimensional ℝ E] [BorelSpace E] [CompleteSpace F]
 
-/-- **Local iterated weak derivatives glue** along any open cover. The glued derivative agrees
+/-- *Local iterated weak derivatives glue* along any open cover. The glued derivative agrees
 almost everywhere with each local one; overlap compatibility follows from uniqueness of weak
 derivatives. The cover may be uncountable or empty. -/
 theorem exists_hasWeakIteratedLineDerivOn_iSup {ι : Type*} (V : ι → Opens E) (w : ι → E → F)
@@ -141,8 +146,8 @@ theorem exists_hasWeakIteratedLineDerivOn_iSup {ι : Type*} (V : ι → Opens E)
 
 end Gluing
 
-/-- One ambient-space representative that is an iterated weak derivative on `Ω` and is locally
-`Lᵖ` on `Ω` exists exactly when an `Lᵖ` derivative exists on every relatively compact open
+/-- One ambient-space representative that is an iterated weak derivative on {lean}`Ω` and is locally
+$`L^p` on {lean}`Ω` exists exactly when an $`L^p` derivative exists on every relatively compact open
 subdomain. No intermediate derivatives are required, and the local candidates need not be
 specified compatibly. -/
 theorem exists_memLpLoc_hasWeakIteratedLineDerivOn_iff [FiniteDimensional ℝ E] [BorelSpace E]

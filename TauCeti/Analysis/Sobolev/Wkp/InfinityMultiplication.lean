@@ -13,80 +13,90 @@ import TauCeti.Analysis.Sobolev.Wkp.LineDeriv.Assembly
 import TauCeti.Analysis.Sobolev.Leibniz
 import TauCeti.Analysis.Sobolev.W1p.Convex
 import TauCeti.MeasureTheory.Function.Lp.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Multiplication in `W^{k,∞}(Ω)`
+# Multiplication in $`W^{k,\infty}(\Omega)`
 
-For every open set `Ω` of a finite-dimensional real inner product space and every order `k`, the
-Sobolev space `W^{k,∞}(Ω)` is closed under pointwise multiplication, and multiplication is a
-bounded bilinear map `W^{k,∞}(Ω) × W^{k,∞}(Ω) → W^{k,∞}(Ω)`
-(`TauCeti.Wkp.mulTopL`). This is the endpoint `p = ∞` of the algebra property of `W^{k,p}` for
-`k > n / p`: at `p = ∞` the condition holds at every order, including `k = 0`, where the space is
-`L^∞(Ω)`. Neither boundedness nor boundary regularity of `Ω` is assumed.
+For every open set $`\Omega` of a finite-dimensional real inner product space and every order $`k`,
+the Sobolev space $`W^{k,\infty}(\Omega)` is closed under pointwise multiplication, and
+multiplication is a bounded bilinear map
+$`W^{k,\infty}(\Omega) \times W^{k,\infty}(\Omega) \to W^{k,\infty}(\Omega)`
+({forward}`TauCeti.Wkp.mulTopL`). This is the endpoint $`p = \infty` of the algebra property of
+$`W^{k,p}` for $`k > n / p`: at $`p = \infty` the condition holds at every order, including
+$`k = 0`, where the space is $`L^{\infty}(\Omega)`. Neither boundedness nor boundary regularity of
+$`\Omega` is assumed.
 
-More generally, multiplication by an element of `W^{k,∞}(Ω)` preserves `W^{k,p}(Ω)` for every
-`1 ≤ p ≤ ∞` (`TauCeti.Wkp.exists_value_ae_eq_mul_top`). This is how coefficients with `k` bounded
-weak derivatives act on Sobolev functions of order `k`, as the lower-order coefficients of an
-elliptic equation do in the interior regularity bootstrap.
+More generally, multiplication by an element of $`W^{k,\infty}(\Omega)` preserves $`W^{k,p}(\Omega)`
+for every $`1 \le p \le \infty` ({forward}`TauCeti.Wkp.exists_value_ae_eq_mul_top`). This is how
+coefficients with $`k` bounded weak derivatives act on Sobolev functions of order $`k`, as the
+lower-order coefficients of an elliptic equation do in the interior regularity bootstrap.
 
-A positive-order element of `W^{k,∞}(Ω)` has a representative that is locally Lipschitz on `Ω`,
-the precise representative of its first-order part
-(`TauCeti.W1p.locallyLipschitzOn_preciseRepresentative`), whose classical directional derivatives
-are almost everywhere its weak ones (`TauCeti.W1p.lineDeriv_preciseRepresentative_ae_eq`). The
-Leibniz rule with a locally Lipschitz factor (`TauCeti.HasWeakLineDerivOn.locallyLipschitzOn_smul`)
-then gives the weak Leibniz rule `∂ᵥ(u w) = (∂ᵥu) w + u (∂ᵥw)`
-(`TauCeti.Wkp.hasWeakLineDerivOn_value_mul_top`), where the other factor `u` may lie in any
-`W^{k+1,p}(Ω)`. Higher orders follow by induction, describing `W^{k+1,p}` by first derivatives
-(`TauCeti.Wkp.exists_value_ae_eq_of_forall_hasWeakLineDerivOn`): both terms of the Leibniz rule
-are products of an element of `W^{k,p}` and an element of `W^{k,∞}`. The factor in `W^{k,∞}` is
-bounded, so Hölder's inequality with the exponents `p` and `∞` keeps every product in `Lᵖ`, and no
-interpolation inequality is needed. Boundedness of the bilinear map comes from the
-closed graph theorem, through the shared construction `TauCeti.Wkp.bilinOfAeMul`.
+A positive-order element of $`W^{k,\infty}(\Omega)` has a representative that is locally Lipschitz
+on $`\Omega`, the precise representative of its first-order part
+({name}`TauCeti.W1p.locallyLipschitzOn_preciseRepresentative`), whose classical directional
+derivatives are almost everywhere its weak ones
+({name}`TauCeti.W1p.lineDeriv_preciseRepresentative_ae_eq`). The Leibniz rule with a locally
+Lipschitz factor ({name}`TauCeti.HasWeakLineDerivOn.locallyLipschitzOn_smul`) then gives the weak
+Leibniz rule $`\partial_v(u w) = (\partial_v u) w + u (\partial_v w)`
+({forward}`TauCeti.Wkp.hasWeakLineDerivOn_value_mul_top`), where the other factor $`u` may lie in
+any $`W^{k+1,p}(\Omega)`. Higher orders follow by induction, describing $`W^{k+1,p}` by first
+derivatives ({name}`TauCeti.Wkp.exists_value_ae_eq_of_forall_hasWeakLineDerivOn`): both terms of the
+Leibniz rule are products of an element of $`W^{k,p}` and an element of $`W^{k,\infty}`. The factor
+in $`W^{k,\infty}` is bounded, so Hölder's inequality with the exponents $`p` and $`\infty` keeps
+every product in $`L^p`, and no interpolation inequality is needed. Boundedness of the bilinear map
+comes from the closed graph theorem, through the shared construction
+{name}`TauCeti.Wkp.bilinOfAeMul`.
 
 The closed graph theorem gives no control of the constant. The same induction does: in dimension
-`n`, the Sobolev seminorms of the product satisfy the **Leibniz estimate**
+$`n`, the Sobolev seminorms of the product satisfy the *Leibniz estimate*
 
-`|u w|_{j,p} ≤ n ^ j ∑_{i ≤ j} (j choose i) |w|_{i,∞} |u|_{j-i,p}`
+$`|u w|_{j,p} \le n^j \sum_{i \le j} \binom{j}{i} |w|_{i,\infty} |u|_{j-i,p}`
 
-(`TauCeti.Wkp.seminorm_le_pow_mul_sum_choose_mul_of_value_ae_eq_mul`), with a constant independent
-of `Ω` and every term of total order `j`. This is the form in which a coefficient with bounded
-derivatives multiplies a Sobolev function in estimates that must be invariant under dilations, such
-as interior regularity estimates on balls whose constants depend only on dimensionless combinations
-of the coefficient bounds and the radius.
+({forward}`TauCeti.Wkp.seminorm_le_pow_mul_sum_choose_mul_of_value_ae_eq_mul`), with a constant
+independent of $`\Omega` and every term of total order $`j`. This is the form in which a coefficient
+with bounded derivatives multiplies a Sobolev function in estimates that must be invariant under
+dilations, such as interior regularity estimates on balls whose constants depend only on
+dimensionless combinations of the coefficient bounds and the radius.
 
-The same induction controls division by a factor bounded below: if `w ≥ λ > 0` and `z = v w`, then
-the seminorms of `v` are bounded by those of `z` divided by `λ`, with a constant depending only on
-the dimension, the order and a bound for `|w|_{i,∞} / λ`
-(`TauCeti.Wkp.exists_forall_seminorm_le_of_value_ae_eq_mul_of_le`). Each derivative `∂ᵢv` is the
-quotient of `∂ᵢz - v ∂ᵢw` by `w`, one order lower.
+The same induction controls division by a factor bounded below: if $`w \ge \lambda > 0` and
+$`z = v w`, then the seminorms of $`v` are bounded by those of $`z` divided by $`\lambda`, with a
+constant depending only on the dimension, the order and a bound for $`|w|_{i,\infty} / \lambda`
+({forward}`TauCeti.Wkp.exists_forall_seminorm_le_of_value_ae_eq_mul_of_le`). Each derivative
+$`\partial_i v` is the quotient of $`\partial_i z - v \partial_i w` by $`w`, one order lower.
 
 ## Main declarations
 
-* `TauCeti.Wkp.hasWeakLineDerivOn_value_mul_top`: the weak Leibniz rule for the product of a
-  positive-order element of `W^{k,p}(Ω)` and one of `W^{k,∞}(Ω)`, possibly of different orders.
-* `TauCeti.Wkp.exists_value_ae_eq_mul_top`: the product of an element of `W^{k,p}(Ω)` and one of
-  `W^{k,∞}(Ω)` lies in `W^{k,p}(Ω)`; for `p = ∞`, `W^{k,∞}(Ω)` is closed under multiplication.
-* `TauCeti.Wkp.seminorm_le_pow_mul_sum_choose_mul_of_value_ae_eq_mul`: the Leibniz estimate for
-  the seminorms of such a product, and `TauCeti.Wkp.seminorm_le_of_value_ae_eq_mul`, its form for
-  constant bounds.
-* `TauCeti.Wkp.exists_forall_seminorm_le_of_value_ae_eq_mul_of_le`: the seminorm estimate for
-  division by a factor bounded below.
-* `TauCeti.Wkp.mulTopL`: multiplication on `W^{k,∞}(Ω)` as a bounded bilinear map, characterized
-  by `TauCeti.Wkp.value_mulTopL_ae` and `TauCeti.Wkp.eq_mulTopL_iff`.
-* `TauCeti.Wkp.mulTopL_comm`, `TauCeti.Wkp.mulTopL_assoc`: the product is commutative and
-  associative.
-* `TauCeti.Wkp.lowerOrder_mulTopL`: it commutes with forgetting the highest derivative.
-* `TauCeti.Wkp.lineDerivL_mulTopL`: the Leibniz rule for the bundled product.
+* {forward}`TauCeti.Wkp.hasWeakLineDerivOn_value_mul_top`: the weak Leibniz rule for the product of
+  a positive-order element of $`W^{k,p}(\Omega)` and one of $`W^{k,\infty}(\Omega)`, possibly of
+  different orders.
+* {forward}`TauCeti.Wkp.exists_value_ae_eq_mul_top`: the product of an element of $`W^{k,p}(\Omega)`
+  and one of $`W^{k,\infty}(\Omega)` lies in $`W^{k,p}(\Omega)`; for $`p = \infty`,
+  $`W^{k,\infty}(\Omega)` is closed under multiplication.
+* {forward}`TauCeti.Wkp.seminorm_le_pow_mul_sum_choose_mul_of_value_ae_eq_mul`: the Leibniz estimate
+  for the seminorms of such a product, and {forward}`TauCeti.Wkp.seminorm_le_of_value_ae_eq_mul`,
+  its form for constant bounds.
+* {forward}`TauCeti.Wkp.exists_forall_seminorm_le_of_value_ae_eq_mul_of_le`: the seminorm estimate
+  for division by a factor bounded below.
+* {forward}`TauCeti.Wkp.mulTopL`: multiplication on $`W^{k,\infty}(\Omega)` as a bounded bilinear
+  map, characterized by {forward}`TauCeti.Wkp.value_mulTopL_ae` and
+  {forward}`TauCeti.Wkp.eq_mulTopL_iff`.
+* {forward}`TauCeti.Wkp.mulTopL_comm`, {forward}`TauCeti.Wkp.mulTopL_assoc`: the product is
+  commutative and associative.
+* {forward}`TauCeti.Wkp.lowerOrder_mulTopL`: it commutes with forgetting the highest derivative.
+* {forward}`TauCeti.Wkp.lineDerivL_mulTopL`: the Leibniz rule for the bundled product.
 
 ## References
 
-* R. A. Adams, J. J. F. Fournier, *Sobolev Spaces*, 2nd ed., Theorem 4.39.
-* L. C. Evans, R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, revised ed.,
-  §4.2.3 (Lipschitz functions and `W^{1,∞}`).
+* R. A. Adams, J. J. F. Fournier, _Sobolev Spaces_, 2nd ed., Theorem 4.39.
+* L. C. Evans, R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, revised ed.,
+  §4.2.3 (Lipschitz functions and $`W^{1,\infty}`).
 
 The induction on the order is adapted from Tau Ceti contribution
 [#1135](https://git.taucetiproject.org/TauCetiProject/TauCeti/pulls/1135),
-*multiplication in `W^{k,p}(ℝⁿ)` for `p > n` at every order*.
+_multiplication in $`W^{k,p}(\mathbb{R}^n)` for $`p > n` at every order_.
 -/
 
 public section
@@ -98,8 +108,8 @@ open scoped ENNReal Topology InnerProductSpace
 
 namespace TauCeti
 
-/-- The sums of the Leibniz estimate with constant bounds: for `l ≤ k`, `n, Y ≥ 0` and any `j`,
-`n ^ (l + j) ∑_{s ≤ l} (l choose s) X Y ≤ (n + 1) ^ (k + j) 2 ^ k |X| Y`. -/
+/-- The sums of the Leibniz estimate with constant bounds: for $`l \le k`, $`n, Y \ge 0` and any
+{lean}`j`, $`n^{l+j} \sum_{s \le l} \binom{l}{s} X Y \le (n+1)^{k+j} 2^k |X| Y`. -/
 theorem pow_mul_sum_choose_mul_le {n X Y : ℝ} (hn : 0 ≤ n) (hY : 0 ≤ Y) {j l k : ℕ}
     (hl : l ≤ k) :
     n ^ (l + j) * ∑ s ∈ Finset.range (l + 1), (l.choose s : ℝ) * X * Y ≤
@@ -123,8 +133,9 @@ variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpa
 
 /-! ### The weak Leibniz rule -/
 
-/-- **The weak Leibniz rule with a factor in `W^{k,∞}(Ω)`.** The product of `u ∈ W^{i+1,p}(Ω)`
-and `w ∈ W^{m+1,∞}(Ω)` has, in every direction `v`, the weak derivative `(∂ᵥu) w + u (∂ᵥw)`. -/
+/-- *The weak Leibniz rule with a factor in $`W^{k,\infty}(\Omega)`.* The product of
+$`u \in W^{i+1,p}(\Omega)` and $`w \in W^{m+1,\infty}(\Omega)` has, in every direction {lean}`v`,
+the weak derivative $`(\partial_v u) w + u (\partial_v w)`. -/
 theorem hasWeakLineDerivOn_value_mul_top {i m : ℕ} (u : Wkp mu Omega p (i + 1))
     (w : Wkp mu Omega ∞ (m + 1)) (v : E) :
     HasWeakLineDerivOn mu Omega (fun x => value (i + 1) u x * value (m + 1) w x)
@@ -146,8 +157,8 @@ theorem hasWeakLineDerivOn_value_mul_top {i m : ℕ} (u : Wkp mu Omega p (i + 1)
     rw [smul_eq_mul, smul_eq_mul, ← hx, hdx, ← innerSL_apply_apply ℝ, hgx]
     ring
 
-/-- The weak Leibniz rule with the two products on the right represented by elements `z₁` and
-`z₂` of `W^{k,p}(Ω)`. -/
+/-- The weak Leibniz rule with the two products on the right represented by elements {lean}`z₁` and
+{lean}`z₂` of $`W^{k,p}(\Omega)`. -/
 private theorem hasWeakLineDerivOn_value_mul_top_of_value_ae_eq {k : ℕ}
     (u : Wkp mu Omega p (k + 1)) (w : Wkp mu Omega ∞ (k + 1)) (v : E) {z₁ z₂ : Wkp mu Omega p k}
     (hz₁ : (value k z₁ : E → ℝ) =ᵐ[mu.restrict Omega]
@@ -162,14 +173,15 @@ private theorem hasWeakLineDerivOn_value_mul_top_of_value_ae_eq {k : ℕ}
 
 /-! ### Products of every order -/
 
-/-- The pointwise product of an `Lᵖ` value and an `L^∞` value is in `Lᵖ`. -/
+/-- The pointwise product of an $`L^p` value and an $`L^{\infty}` value is in $`L^p`. -/
 private theorem memLp_value_mul_top {i m : ℕ} (u : Wkp mu Omega p i) (w : Wkp mu Omega ∞ m) :
     MemLp (fun x => value i u x * value m w x) p (mu.restrict Omega) :=
   (Lp.memLp (value i u)).mul (Lp.memLp (value m w))
 
-/-- **Multiplication by `W^{k,∞}(Ω)` preserves `W^{k,p}(Ω)`.** For `u ∈ W^{k,p}(Ω)` and
-`w ∈ W^{k,∞}(Ω)` some element of `W^{k,p}(Ω)` has value `u w` almost everywhere on `Ω`. For
-`p = ∞` this says that `W^{k,∞}(Ω)` is closed under multiplication. -/
+/-- *Multiplication by $`W^{k,\infty}(\Omega)` preserves $`W^{k,p}(\Omega)`.* For
+$`u \in W^{k,p}(\Omega)` and $`w \in W^{k,\infty}(\Omega)` some element of $`W^{k,p}(\Omega)` has
+value $`u w` almost everywhere on $`\Omega`. For $`p = \infty` this says that
+$`W^{k,\infty}(\Omega)` is closed under multiplication. -/
 theorem exists_value_ae_eq_mul_top : ∀ (k : ℕ) (u : Wkp mu Omega p k) (w : Wkp mu Omega ∞ k),
     ∃ z : Wkp mu Omega p k,
       (value k z : E → ℝ) =ᵐ[mu.restrict Omega] fun x => value k u x * value k w x
@@ -190,7 +202,7 @@ theorem exists_value_ae_eq_mul_top : ∀ (k : ℕ) (u : Wkp mu Omega p k) (w : W
 
 /-! ### The Leibniz estimate -/
 
-/-- Hölder's inequality with the exponents `∞` and `p` for the values of a product. -/
+/-- Hölder's inequality with the exponents $`\infty` and {lean}`p` for the values of a product. -/
 private theorem norm_value_le_of_value_ae_eq_mul {i m l : ℕ} {u : Wkp mu Omega p i}
     {w : Wkp mu Omega ∞ m} {z : Wkp mu Omega p l}
     (hz : (value l z : E → ℝ) =ᵐ[mu.restrict Omega] fun x => value i u x * value m w x) :
@@ -261,19 +273,19 @@ private theorem seminorm_self_le_of_value_ae_eq_mul : ∀ (k : ℕ) {u : Wkp mu 
       rw [hpascal, pow_succ]
       ring
 
-/-- **The Leibniz estimate with a factor in `W^{k,∞}(Ω)`.** Let `u ∈ W^{k,p}(Ω)`,
-`w ∈ W^{k,∞}(Ω)`, and let `z ∈ W^{k,p}(Ω)` be their product, that is, have value `u w` almost
-everywhere on `Ω` (`TauCeti.Wkp.exists_value_ae_eq_mul_top`). For `j ≤ k`, if the Sobolev
-seminorms of `w` and `u` of every order `i ≤ j` are bounded by `A i` and `B i`, then in dimension
-`n`,
+/-- *The Leibniz estimate with a factor in $`W^{k,\infty}(\Omega)`.* Let $`u \in W^{k,p}(\Omega)`,
+$`w \in W^{k,\infty}(\Omega)`, and let $`z \in W^{k,p}(\Omega)` be their product, that is, have
+value $`u w` almost everywhere on $`\Omega` ({name}`TauCeti.Wkp.exists_value_ae_eq_mul_top`). For
+$`j \le k`, if the Sobolev seminorms of {lean}`w` and {lean}`u` of every order $`i \le j` are
+bounded by $`A(i)` and $`B(i)`, then in dimension $`n`,
 
-`|u w|_{j,p} ≤ n ^ j ∑_{i ≤ j} (j choose i) A i B (j - i)`.
+$`|u w|_{j,p} \le n^j \sum_{i \le j} \binom{j}{i} A(i) B(j-i)`.
 
-Taking for `A i` and `B i` the seminorms themselves gives
-`|u w|_{j,p} ≤ n ^ j ∑_{i ≤ j} (j choose i) |w|_{i,∞} |u|_{j-i,p}`. The constant depends only on `n`
-and `j`, not on `Ω`, and each term of the sum has total order `j`, so the estimate is invariant
-under dilations of `Ω`. The factor `n ^ j` comes from assembling a derivative from its directional
-derivatives along an orthonormal basis, one order at a time. -/
+Taking for $`A(i)` and $`B(i)` the seminorms themselves gives
+$`|u w|_{j,p} \le n^j \sum_{i \le j} \binom{j}{i} |w|_{i,\infty} |u|_{j-i,p}`. The constant depends
+only on $`n` and {lean}`j`, not on $`\Omega`, and each term of the sum has total order {lean}`j`, so
+the estimate is invariant under dilations of $`\Omega`. The factor $`n^j` comes from assembling a
+derivative from its directional derivatives along an orthonormal basis, one order at a time. -/
 theorem seminorm_le_pow_mul_sum_choose_mul_of_value_ae_eq_mul {k j : ℕ} (hj : j ≤ k)
     {u : Wkp mu Omega p k} {w : Wkp mu Omega ∞ k} {z : Wkp mu Omega p k} {A B : ℕ → ℝ}
     (hz : (value k z : E → ℝ) =ᵐ[mu.restrict Omega] fun x => value k u x * value k w x)
@@ -290,10 +302,10 @@ theorem seminorm_le_pow_mul_sum_choose_mul_of_value_ae_eq_mul {k j : ℕ} (hj : 
   · rw [seminorm_toOrderL]
     exact hB i hi
 
-/-- **The Leibniz estimate with constant bounds.** Let `z ∈ W^{k,p}(Ω)` be the product of
-`u ∈ W^{k,p}(Ω)` and `w ∈ W^{k,∞}(Ω)`. For `j ≤ k`, if the seminorms of `w` and `u` of every order
-`i ≤ j` are at most `X` and `Y ≥ 0`, then in dimension `n`,
-`|z|_{j,p} ≤ (n + 1) ^ k 2 ^ k |X| Y`. -/
+/-- *The Leibniz estimate with constant bounds.* Let $`z \in W^{k,p}(\Omega)` be the product of
+$`u \in W^{k,p}(\Omega)` and $`w \in W^{k,\infty}(\Omega)`. For $`j \le k`, if the seminorms of
+{lean}`w` and {lean}`u` of every order $`i \le j` are at most {lean}`X` and $`Y \ge 0`, then in
+dimension $`n`, $`|z|_{j,p} \le (n + 1)^k 2^k |X| Y`. -/
 theorem seminorm_le_of_value_ae_eq_mul {k j : ℕ} (hj : j ≤ k) {u : Wkp mu Omega p k}
     {w : Wkp mu Omega ∞ k} {z : Wkp mu Omega p k} {X Y : ℝ}
     (hz : (value k z : E → ℝ) =ᵐ[mu.restrict Omega] fun x => value k u x * value k w x)
@@ -305,8 +317,8 @@ theorem seminorm_le_of_value_ae_eq_mul {k j : ℕ} (hj : j ≤ k) {u : Wkp mu Om
 
 /-! ### Dividing by a factor bounded below -/
 
-/-- At the level of values, dividing by a factor at least `λ > 0` divides the `Lᵖ` norm by at
-most `λ`. -/
+/-- At the level of values, dividing by a factor at least $`\lambda > 0` divides the $`L^p` norm by
+at most $`\lambda`. -/
 private theorem norm_value_le_inv_mul_of_value_ae_eq_mul {i m l : ℕ} {v : Wkp mu Omega p i}
     {w : Wkp mu Omega ∞ m} {z : Wkp mu Omega p l} {lam : ℝ} (hlam : 0 < lam)
     (hz : (value l z : E → ℝ) =ᵐ[mu.restrict Omega] fun x => value i v x * value m w x)
@@ -317,11 +329,13 @@ private theorem norm_value_le_inv_mul_of_value_ae_eq_mul {i m l : ℕ} {v : Wkp 
   rw [hzx, norm_mul, Real.norm_of_nonneg (hlam.le.trans hwx), le_inv_mul_iff₀ hlam, mul_comm lam]
   exact mul_le_mul_of_nonneg_left hwx (norm_nonneg (value i v x))
 
-/-- The step of the division estimate: let `z = v w` at order `k + 1`, with the bounds of
-`TauCeti.Wkp.exists_forall_seminorm_le_of_value_ae_eq_mul_of_le`, let the seminorms of `v` of
-order at most `k` be at most `C B` with `C ≥ 0`, and let division by `w` be controlled at order
-`k` with constant `C`. Then for `‖d‖ ≤ 1`, `∂_d v` is the quotient of `∂_d z - v ∂_d w` by `w`,
-and `|∂_d v|_{k,p} ≤ C B (1 + (n + 1) ^ k 2 ^ k |M| C)`. -/
+/-- The step of the division estimate: let $`z = v w` at order $`k + 1`, with the bounds of
+{forward}`TauCeti.Wkp.exists_forall_seminorm_le_of_value_ae_eq_mul_of_le`, let the seminorms of
+{lean}`v` of order at most {lean}`k` be at most $`C B` with $`C \ge 0`, and let division by
+{lean}`w` be controlled at order {lean}`k` with constant {lean}`C`. Then for $`\|d\| \le 1`,
+$`\partial_d v` is the quotient of $`\partial_d z - v \partial_d w` by {lean}`w`, and
+$`|\partial_d v|_{k,p} \le C B (1 + (n + 1)^k 2^k |M| C)`.
+-/
 private theorem seminorm_lineDerivL_le_of_value_ae_eq_mul {k : ℕ} {M C lam B : ℝ} (hC : 0 ≤ C)
     (hB : 0 ≤ B) (hlam : 0 < lam) {v z : Wkp mu Omega p (k + 1)} {w : Wkp mu Omega ∞ (k + 1)}
     (hz : (value (k + 1) z : E → ℝ) =ᵐ[mu.restrict Omega]
@@ -355,19 +369,23 @@ private theorem seminorm_lineDerivL_le_of_value_ae_eq_mul {k : ℕ} {M C lam B :
         hz₁l.trans (add_le_add hdz hz₂l)
     _ = B * (1 + ((Module.finrank ℝ E : ℝ) + 1) ^ k * 2 ^ k * |M| * C) * lam := by ring
 
-/-- **Dividing by a factor bounded below, with the Sobolev seminorms.** Fix the order `k` and a
-bound `M`. There is a constant `C`, depending only on the dimension `n`, on `k` and on `M`, with
-the following property. Let `v ∈ W^{k,p}(Ω)`, let `w ∈ W^{k,∞}(Ω)` with `λ ≤ w` almost everywhere
-on `Ω` for some `λ > 0`, and let `z ∈ W^{k,p}(Ω)` be their product, with value `v w`. If
-`|w|_{i,∞} ≤ M λ` for `1 ≤ i ≤ k` and `|z|_{i,p} ≤ B λ` for `i ≤ k`, then
+/-- *Dividing by a factor bounded below, with the Sobolev seminorms.* Fix the order {lean}`k` and a
+bound {lean}`M`. There is a constant $`C`, depending only on the dimension $`n`, on {lean}`k` and on
+{lean}`M`, with the following property. Let $`v \in W^{k,p}(\Omega)`, let
+$`w \in W^{k,\infty}(\Omega)` with $`\lambda \le w` almost everywhere on $`\Omega` for some
+$`\lambda > 0`, and let $`z \in W^{k,p}(\Omega)` be their product, with value $`v w`. If
+$`|w|_{i,\infty} \le M \lambda` for $`1 \le i \le k` and $`|z|_{i,p} \le B \lambda` for $`i \le k`,
+then
 
-`|v|_{j,p} ≤ C B` for every `j ≤ k`.
+$`|v|_{j,p} \le C B` for every $`j \le k`.
 
-The constant does not depend on `Ω`, on `p`, on `λ` or on `w` beyond these bounds, and every
-quantity has the scaling of `(w, z) ↦ (w, z) / λ`. This is the quantitative form of the
-membership `v ∈ W^{k,p}(Ω)` given by `TauCeti.Wkp.exists_value_eq_of_value_ae_eq_mul`; here that
-membership is assumed. The proof is an induction on `k`: by the Leibniz rule, each derivative
-`∂ᵢv` is again a quotient, of `∂ᵢz - v ∂ᵢw` by `w`, one order lower. -/
+The constant does not depend on $`\Omega`, on $`p`, on $`\lambda` or on $`w` beyond these bounds,
+and every quantity has the scaling of $`(w, z) \mapsto (w, z) / \lambda`. This is the quantitative
+form of the membership $`v \in W^{k,p}(\Omega)` given by
+{name (scope := "TauCeti.Analysis.Sobolev.Wkp.BoundedMultiplication")}`TauCeti.Wkp.exists_value_eq_of_value_ae_eq_mul`;
+here that membership is assumed. The proof is an induction on {lean}`k`: by the Leibniz rule, each
+derivative $`\partial_i v` is again a quotient, of $`\partial_i z - v \partial_i w` by $`w`, one
+order lower. -/
 theorem exists_forall_seminorm_le_of_value_ae_eq_mul_of_le (k : ℕ) (M : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (mu : Measure E) [mu.IsAddHaarMeasure] (Omega : Opens E) (p : ℝ≥0∞)
       [Fact (1 ≤ p)] ⦃v z : Wkp mu Omega p k⦄ ⦃w : Wkp mu Omega ∞ k⦄ ⦃lam B : ℝ⦄, 0 < lam →
@@ -424,31 +442,33 @@ theorem exists_forall_seminorm_le_of_value_ae_eq_mul_of_le (k : ℕ) (M : ℝ) :
 
 /-! ### Multiplication as a bounded bilinear map -/
 
-/-- **Multiplication in `W^{k,∞}(Ω)`**, as a bounded bilinear map: there is a constant `C`, the
-norm of `mulTopL k`, with `‖u w‖ ≤ C ‖u‖ ‖w‖` (`ContinuousLinearMap.le_opNorm₂`). The value of
-`mulTopL k u w` is the pointwise product of the values of `u` and `w`
-(`TauCeti.Wkp.value_mulTopL_ae`), and this determines it (`TauCeti.Wkp.eq_mulTopL_iff`). -/
+/-- *Multiplication in $`W^{k,\infty}(\Omega)`*, as a bounded bilinear map: there is a constant
+$`C`, the norm of {name}`mulTopL` at order {lean}`k`, with $`\|u w\| \le C \|u\| \|w\|`
+({name}`ContinuousLinearMap.le_opNorm₂`). The value of {name}`mulTopL` at order {lean}`k` applied to
+$`u` and $`w` is the pointwise product of the values of $`u` and $`w`
+({forward}`TauCeti.Wkp.value_mulTopL_ae`), and this determines it
+({forward}`TauCeti.Wkp.eq_mulTopL_iff`). -/
 def mulTopL (k : ℕ) : Wkp mu Omega ∞ k →L[ℝ] Wkp mu Omega ∞ k →L[ℝ] Wkp mu Omega ∞ k :=
   bilinOfAeMul k (exists_value_ae_eq_mul_top (p := ∞) k)
 
-/-- The value of the product `mulTopL k u w` is the pointwise product of the values. -/
+/-- The value of the product {lean}`mulTopL k u w` is the pointwise product of the values. -/
 theorem value_mulTopL_ae (k : ℕ) (u w : Wkp mu Omega ∞ k) :
     (value k (mulTopL k u w) : E → ℝ) =ᵐ[mu.restrict Omega]
       fun x => value k u x * value k w x :=
   value_bilinOfAeMul_ae u w
 
-/-- The product `mulTopL k u w` is the unique element of `W^{k,∞}(Ω)` whose value is the pointwise
-product of the values of `u` and `w`. -/
+/-- The product {lean}`mulTopL k u w` is the unique element of $`W^{k,\infty}(\Omega)` whose value
+is the pointwise product of the values of {lean}`u` and {lean}`w`. -/
 theorem eq_mulTopL_iff {k : ℕ} {u w z : Wkp mu Omega ∞ k} :
     z = mulTopL k u w ↔
       (value k z : E → ℝ) =ᵐ[mu.restrict Omega] fun x => value k u x * value k w x :=
   eq_bilinOfAeMul_iff
 
-/-- Multiplication in `W^{k,∞}(Ω)` is commutative. -/
+/-- Multiplication in $`W^{k,\infty}(\Omega)` is commutative. -/
 theorem mulTopL_comm (k : ℕ) (u w : Wkp mu Omega ∞ k) : mulTopL k u w = mulTopL k w u :=
   bilinOfAeMul_comm u w
 
-/-- Multiplication in `W^{k,∞}(Ω)` is associative. -/
+/-- Multiplication in $`W^{k,\infty}(\Omega)` is associative. -/
 theorem mulTopL_assoc (k : ℕ) (u w z : Wkp mu Omega ∞ k) :
     mulTopL k (mulTopL k u w) z = mulTopL k u (mulTopL k w z) :=
   bilinOfAeMul_assoc u w z
@@ -459,8 +479,9 @@ theorem lowerOrder_mulTopL (k : ℕ) (u w : Wkp mu Omega ∞ (k + 1)) :
   refine eq_mulTopL_iff.2 ?_
   simpa only [← value_succ] using value_mulTopL_ae (k + 1) u w
 
-/-- **The Leibniz rule for `mulTopL`.** The directional derivative of a product in
-`W^{k+1,∞}(Ω)` is `∂ᵥ(u w) = (∂ᵥu) w + u (∂ᵥw)`, computed in `W^{k,∞}(Ω)`. -/
+/-- *The Leibniz rule for {name}`mulTopL`.* The directional derivative of a product in
+$`W^{k+1,\infty}(\Omega)` is $`\partial_v(u w) = (\partial_v u) w + u (\partial_v w)`, computed in
+$`W^{k,\infty}(\Omega)`. -/
 theorem lineDerivL_mulTopL (v : E) (k : ℕ) (u w : Wkp mu Omega ∞ (k + 1)) :
     lineDerivL v k (mulTopL (k + 1) u w) =
       mulTopL k (lineDerivL v k u) (lowerOrder k w) +

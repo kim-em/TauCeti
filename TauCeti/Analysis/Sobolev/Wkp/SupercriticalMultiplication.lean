@@ -9,52 +9,59 @@ public import TauCeti.Analysis.Sobolev.W1p.SupercriticalMultiplication
 public import TauCeti.Analysis.Sobolev.Wkp.LineDeriv.Basic
 import TauCeti.Analysis.Sobolev.Wkp.BilinOfAeMul
 import TauCeti.MeasureTheory.Measure.Restrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplication in supercritical Sobolev spaces of every order
 
-Let `E` have real dimension `n` and let `n < p < ∞`. Then `W^{k,p}(ℝⁿ)` is an algebra under
-pointwise multiplication for every order `k ≥ 1`: the product of two of its elements is again in
-`W^{k,p}(ℝⁿ)`, and multiplication is a bounded bilinear map (`TauCeti.Wkp.mulL`). More generally,
-for `j ≤ i` and `j ≤ m + 1`, the product of `u ∈ W^{i,p}(ℝⁿ)` and `v ∈ W^{m+1,p}(ℝⁿ)` lies in
-`W^{j,p}(ℝⁿ)` (`TauCeti.Wkp.exists_value_ae_eq_mul`); in particular
-`W^{j,p}(ℝⁿ)` is a module over `W^{k,p}(ℝⁿ)` for `j ≤ k`.
+Let $`E` have real dimension $`n` and let $`n < p < \infty`. Then $`W^{k,p}(\mathbb{R}^n)` is an
+algebra under pointwise multiplication for every order $`k \ge 1`: the product of two of its
+elements is again in $`W^{k,p}(\mathbb{R}^n)`, and multiplication is a bounded bilinear map
+({forward}`TauCeti.Wkp.mulL`). More generally, for $`j \le i` and $`j \le m + 1`, the product of
+$`u \in W^{i,p}(\mathbb{R}^n)` and $`v \in W^{m+1,p}(\mathbb{R}^n)` lies in $`W^{j,p}(\mathbb{R}^n)`
+({forward}`TauCeti.Wkp.exists_value_ae_eq_mul`); in particular $`W^{j,p}(\mathbb{R}^n)` is a module
+over $`W^{k,p}(\mathbb{R}^n)` for $`j \le k`.
 
-The input is the first-order case `TauCeti.W1p.mul`: by Morrey's embedding every element of
-`W^{1,p}(ℝⁿ)` has a bounded continuous representative, and the product of two `W^{1,p}`
+The input is the first-order case {name}`TauCeti.W1p.mul`: by Morrey's embedding every element of
+$`W^{1,p}(\mathbb{R}^n)` has a bounded continuous representative, and the product of two $`W^{1,p}`
 functions satisfies the weak Leibniz rule `∂ₑ(u v) = (∂ₑu) v + u (∂ₑv)`
-(`TauCeti.Wkp.hasWeakLineDerivOn_value_mul`). The higher orders follow by induction on the order
-of the product, describing `W^{j+1,p}` by first derivatives
-(`TauCeti.Wkp.exists_value_ae_eq_of_forall_hasWeakLineDerivOn`): both terms of the Leibniz rule
-are products of an element of `W^{j,p}` with an element of a space of order at least `j + 1`, so
-they lie in `W^{j,p}` by the induction hypothesis. No Gagliardo–Nirenberg interpolation is needed
-in this range, since every factor of positive order is bounded. Boundedness of the bilinear map
-comes from the closed graph theorem, through the shared construction `TauCeti.Wkp.bilinOfAeMul`.
+({forward}`TauCeti.Wkp.hasWeakLineDerivOn_value_mul`). The higher orders follow by induction on the
+order of the product, describing $`W^{j+1,p}` by first derivatives
+({name}`TauCeti.Wkp.exists_value_ae_eq_of_forall_hasWeakLineDerivOn`): both terms of the Leibniz
+rule are products of an element of $`W^{j,p}` with an element of a space of order at least $`j + 1`,
+so they lie in $`W^{j,p}` by the induction hypothesis. No Gagliardo–Nirenberg interpolation is
+needed in this range, since every factor of positive order is bounded. Boundedness of the bilinear
+map comes from the closed graph theorem, through the shared construction
+{name}`TauCeti.Wkp.bilinOfAeMul`.
 
-This is the global counterpart, on the Banach spaces `TauCeti.Wkp` over `ℝⁿ` in every dimension,
-of the algebra property `TauCeti.MemWkpLoc.bilin_succ` of the local Sobolev classes on planar
-domains.
+This is the global counterpart, on the Banach spaces {name}`TauCeti.Wkp` over $`\mathbb{R}^n` in
+every dimension, of the algebra property `TauCeti.MemWkpLoc.bilin_succ` of the local Sobolev classes
+on planar domains.
 
-The assumption `p > n` is what makes every positive-order factor bounded. For `n / k < p ≤ n` the
-space `W^{k,p}(ℝⁿ)` is still an algebra, but the intermediate derivatives must be estimated by
-Sobolev embeddings, which this file does not do.
+The assumption $`p > n` is what makes every positive-order factor bounded. For $`n / k < p \le n`
+the space $`W^{k,p}(\mathbb{R}^n)` is still an algebra, but the intermediate derivatives must be
+estimated by Sobolev embeddings, which this file does not do.
 
 ## Main declarations
 
-* `TauCeti.Wkp.hasWeakLineDerivOn_value_mul`: the weak Leibniz rule for products of
-  positive-order Sobolev functions when `p > n`.
-* `TauCeti.Wkp.exists_value_ae_eq_mul`: the product of `u ∈ W^{i,p}(ℝⁿ)` and
-  `v ∈ W^{m+1,p}(ℝⁿ)` lies in `W^{j,p}(ℝⁿ)` for `j ≤ i` and `j ≤ m + 1`.
-* `TauCeti.Wkp.mulL`: multiplication on `W^{k+1,p}(ℝⁿ)` as a bounded bilinear map, characterized
-  by `TauCeti.Wkp.value_mulL_ae` and `TauCeti.Wkp.eq_mulL_iff`.
-* `TauCeti.Wkp.mulL_comm`, `TauCeti.Wkp.mulL_assoc`: the product is commutative and associative.
-* `TauCeti.Wkp.lowerOrder_mulL`, `TauCeti.Wkp.firstOrder_mulL`: it commutes with forgetting
-  derivatives, and its first-order part is the product `TauCeti.W1p.mul` of the first-order
-  parts.
+* {forward}`TauCeti.Wkp.hasWeakLineDerivOn_value_mul`: the weak Leibniz rule for products of
+  positive-order Sobolev functions when $`p > n`.
+* {forward}`TauCeti.Wkp.exists_value_ae_eq_mul`: the product of $`u \in W^{i,p}(\mathbb{R}^n)` and
+  $`v \in W^{m+1,p}(\mathbb{R}^n)` lies in $`W^{j,p}(\mathbb{R}^n)` for $`j \le i` and
+  $`j \le m + 1`.
+* {forward}`TauCeti.Wkp.mulL`: multiplication on $`W^{k+1,p}(\mathbb{R}^n)` as a bounded bilinear
+  map, characterized by {forward}`TauCeti.Wkp.value_mulL_ae` and {forward}`TauCeti.Wkp.eq_mulL_iff`.
+* {forward}`TauCeti.Wkp.mulL_comm`, {forward}`TauCeti.Wkp.mulL_assoc`: the product is commutative
+  and associative.
+* {forward}`TauCeti.Wkp.lowerOrder_mulL`, {forward}`TauCeti.Wkp.firstOrder_mulL`: it commutes with
+  forgetting derivatives, and its first-order part is the product {name}`TauCeti.W1p.mul` of the
+  first-order parts.
 
 ## References
 
-* R. A. Adams, J. J. F. Fournier, *Sobolev Spaces*, 2nd ed., Theorem 4.39.
+* R. A. Adams, J. J. F. Fournier, _Sobolev Spaces_, 2nd ed., Theorem 4.39.
 -/
 
 public section
@@ -74,14 +81,14 @@ variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpa
 
 /-! ### Bounded representatives -/
 
-/-- A positive-order Sobolev function on `ℝⁿ`, `n < p`, is represented by the Morrey
+/-- A positive-order Sobolev function on $`\mathbb{R}^n`, $`n < p`, is represented by the Morrey
 representative of its first-order part. -/
 private theorem value_ae_eq_morreyRepresentative (hp : (finrank ℝ E : ℝ≥0) < p) {k : ℕ}
     (u : Wkp mu ⊤ (p : ℝ≥0∞) (k + 1)) :
     (value (k + 1) u : E → ℝ) =ᵐ[mu] W1p.morreyRepresentative (firstOrder k u) hp := by
   simpa only [value_firstOrder] using W1p.value_ae_eq_morreyRepresentative (firstOrder k u) hp
 
-/-- The product of an `Lᵖ` value with the value of a positive-order Sobolev function is in `Lᵖ`,
+/-- The product of an $`L^p` value with the value of a positive-order Sobolev function is in $`L^p`,
 since the latter is bounded. -/
 private theorem memLp_value_mul (hp : (finrank ℝ E : ℝ≥0) < p) {i m : ℕ}
     (u : Wkp mu ⊤ (p : ℝ≥0∞) i) (v : Wkp mu ⊤ (p : ℝ≥0∞) (m + 1)) :
@@ -94,9 +101,9 @@ private theorem memLp_value_mul (hp : (finrank ℝ E : ℝ≥0) < p) {i m : ℕ}
 
 /-! ### The weak Leibniz rule and products of every order -/
 
-/-- **The weak Leibniz rule in the supercritical range.** If `p > n`, the product of
-`u ∈ W^{i+1,p}(ℝⁿ)` and `v ∈ W^{m+1,p}(ℝⁿ)` has, in every direction `e`, the weak derivative
-`(∂ₑu) v + u (∂ₑv)`. -/
+/-- *The weak Leibniz rule in the supercritical range.* If $`p > n`, the product of
+$`u \in W^{i+1,p}(\mathbb{R}^n)` and $`v \in W^{m+1,p}(\mathbb{R}^n)` has, in every direction
+{lean}`e`, the weak derivative `(∂ₑu) v + u (∂ₑv)`. -/
 theorem hasWeakLineDerivOn_value_mul (hp : (finrank ℝ E : ℝ≥0) < p) {i m : ℕ}
     (u : Wkp mu ⊤ (p : ℝ≥0∞) (i + 1)) (v : Wkp mu ⊤ (p : ℝ≥0∞) (m + 1)) (e : E) :
     HasWeakLineDerivOn mu ⊤ (fun x => value (i + 1) u x * value (m + 1) v x)
@@ -127,10 +134,10 @@ theorem hasWeakLineDerivOn_value_mul (hp : (finrank ℝ E : ℝ≥0) < p) {i m :
     rw [inner_add_left, real_inner_smul_left, real_inner_smul_left, h₁, h₂, h₃, h₄]
     ring
 
-/-- **Products in supercritical Sobolev spaces.** Let `p > n`. If `u ∈ W^{i,p}(ℝⁿ)` and
-`v ∈ W^{m+1,p}(ℝⁿ)`, then `u v ∈ W^{j,p}(ℝⁿ)` for every `j ≤ i` with `j ≤ m + 1`: some element of
-`W^{j,p}(ℝⁿ)` has value `u v` almost everywhere. For `i = j = m + 1` this says that
-`W^{m+1,p}(ℝⁿ)` is closed under multiplication. -/
+/-- *Products in supercritical Sobolev spaces.* Let $`p > n`. If $`u \in W^{i,p}(\mathbb{R}^n)` and
+$`v \in W^{m+1,p}(\mathbb{R}^n)`, then $`u v \in W^{j,p}(\mathbb{R}^n)` for every $`j \le i` with
+$`j \le m + 1`: some element of $`W^{j,p}(\mathbb{R}^n)` has value `u v` almost everywhere. For
+$`i = j = m + 1` this says that $`W^{m+1,p}(\mathbb{R}^n)` is closed under multiplication. -/
 theorem exists_value_ae_eq_mul (hp : (finrank ℝ E : ℝ≥0) < p) {i j m : ℕ} (hi : j ≤ i)
     (hm : j ≤ m + 1) (u : Wkp mu ⊤ (p : ℝ≥0∞) i) (v : Wkp mu ⊤ (p : ℝ≥0∞) (m + 1)) :
     ∃ w : Wkp mu ⊤ (p : ℝ≥0∞) j,
@@ -160,16 +167,17 @@ theorem exists_value_ae_eq_mul (hp : (finrank ℝ E : ℝ≥0) < p) {i j m : ℕ
 
 /-! ### Multiplication as a bounded bilinear map -/
 
-/-- **Multiplication in `W^{k+1,p}(ℝⁿ)` for `p > n`**, as a bounded bilinear map. The value of
-`mulL hp k u v` is the pointwise product of the values of `u` and `v`
-(`TauCeti.Wkp.value_mulL_ae`), and this determines it (`TauCeti.Wkp.eq_mulL_iff`). -/
+/-- *Multiplication in $`W^{k+1,p}(\mathbb{R}^n)` for $`p > n`*, as a bounded bilinear map. The
+value of `mulL hp k u v` is the pointwise product of the values of $`u` and $`v`
+({forward}`TauCeti.Wkp.value_mulL_ae`), and this determines it ({forward}`TauCeti.Wkp.eq_mulL_iff`).
+-/
 def mulL (hp : (finrank ℝ E : ℝ≥0) < p) (k : ℕ) :
     Wkp mu ⊤ (p : ℝ≥0∞) (k + 1) →L[ℝ]
       Wkp mu ⊤ (p : ℝ≥0∞) (k + 1) →L[ℝ] Wkp mu ⊤ (p : ℝ≥0∞) (k + 1) :=
   bilinOfAeMul (k + 1)
     fun u v => (exists_value_ae_eq_mul hp le_rfl le_rfl u v).imp fun _ => ae_restrict_of_ae
 
-/-- The value of the product `mulL hp k u v` is the pointwise product of the values. -/
+/-- The value of the product {lean}`mulL hp k u v` is the pointwise product of the values. -/
 theorem value_mulL_ae (hp : (finrank ℝ E : ℝ≥0) < p) (k : ℕ)
     (u v : Wkp mu ⊤ (p : ℝ≥0∞) (k + 1)) :
     (value (k + 1) (mulL hp k u v) : E → ℝ) =ᵐ[mu]
@@ -177,8 +185,8 @@ theorem value_mulL_ae (hp : (finrank ℝ E : ℝ≥0) < p) (k : ℕ)
   rw [EventuallyEq, ← Measure.ae_restrict_coe_opens_top]
   exact value_bilinOfAeMul_ae u v
 
-/-- The product `mulL hp k u v` is the unique element of `W^{k+1,p}(ℝⁿ)` whose value is the
-pointwise product of the values of `u` and `v`. -/
+/-- The product {lean}`mulL hp k u v` is the unique element of $`W^{k+1,p}(\mathbb{R}^n)` whose
+value is the pointwise product of the values of {lean}`u` and {lean}`v`. -/
 theorem eq_mulL_iff (hp : (finrank ℝ E : ℝ≥0) < p) {k : ℕ}
     {u v w : Wkp mu ⊤ (p : ℝ≥0∞) (k + 1)} :
     w = mulL hp k u v ↔
@@ -186,12 +194,12 @@ theorem eq_mulL_iff (hp : (finrank ℝ E : ℝ≥0) < p) {k : ℕ}
   rw [EventuallyEq, ← Measure.ae_restrict_coe_opens_top]
   exact eq_bilinOfAeMul_iff
 
-/-- Multiplication in `W^{k+1,p}(ℝⁿ)` is commutative. -/
+/-- Multiplication in $`W^{k+1,p}(\mathbb{R}^n)` is commutative. -/
 theorem mulL_comm (hp : (finrank ℝ E : ℝ≥0) < p) (k : ℕ) (u v : Wkp mu ⊤ (p : ℝ≥0∞) (k + 1)) :
     mulL hp k u v = mulL hp k v u :=
   bilinOfAeMul_comm u v
 
-/-- Multiplication in `W^{k+1,p}(ℝⁿ)` is associative. -/
+/-- Multiplication in $`W^{k+1,p}(\mathbb{R}^n)` is associative. -/
 theorem mulL_assoc (hp : (finrank ℝ E : ℝ≥0) < p) (k : ℕ)
     (u v w : Wkp mu ⊤ (p : ℝ≥0∞) (k + 1)) :
     mulL hp k (mulL hp k u v) w = mulL hp k u (mulL hp k v w) :=
@@ -205,8 +213,8 @@ theorem lowerOrder_mulL (hp : (finrank ℝ E : ℝ≥0) < p) (k : ℕ)
   refine (eq_mulL_iff hp).2 ?_
   simpa only [← value_succ] using value_mulL_ae hp (k + 1) u v
 
-/-- The first-order part of a product in `W^{k+1,p}(ℝⁿ)` is the product `TauCeti.W1p.mul` of the
-first-order parts. -/
+/-- The first-order part of a product in $`W^{k+1,p}(\mathbb{R}^n)` is the product
+{name}`TauCeti.W1p.mul` of the first-order parts. -/
 theorem firstOrder_mulL (hp : (finrank ℝ E : ℝ≥0) < p) (k : ℕ)
     (u v : Wkp mu ⊤ (p : ℝ≥0∞) (k + 1)) :
     firstOrder k (mulL hp k u v) = W1p.mul hp (firstOrder k u) (firstOrder k v) := by

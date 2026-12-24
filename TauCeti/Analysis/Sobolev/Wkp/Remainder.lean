@@ -11,20 +11,22 @@ import TauCeti.Analysis.Sobolev.Wkp.Classical
 import TauCeti.Analysis.Sobolev.Wkp.MeyersSerrin
 import TauCeti.MeasureTheory.Function.Lp.TendstoExponentTop
 
+set_option doc.verso true
+
 /-!
 # The order-zero Sobolev estimate for the averaged Taylor remainder
 
-On a bounded open subset of a positive-dimensional Euclidean space, star-convex about every point
-of a ball, the error of the averaged Taylor polynomial in the value seminorm is bounded by a
-diameter power times the top-order derivative seminorm, for every exponent `1 ≤ p ≤ ∞`. For
-finite exponents, Meyers–Serrin density extends the classical bound to every Sobolev class. At
-`p = ∞`, where smooth functions are not dense, the bound follows from the finite exponents `r`
-in the limit `r → ∞`, since lowering the exponent on the bounded domain costs a factor
-`μ(Ω)^{1/r}`, which tends to `1`.
+On a bounded open subset of a positive-dimensional Euclidean space, star-convex about every point of
+a ball, the error of the averaged Taylor polynomial in the value seminorm is bounded by a diameter
+power times the top-order derivative seminorm, for every exponent $`1 \le p \le \infty`. For finite
+exponents, Meyers–Serrin density extends the classical bound to every Sobolev class. At
+$`p = \infty`, where smooth functions are not dense, the bound follows from the finite exponents
+$`r` in the limit $`r \to \infty`, since lowering the exponent on the bounded domain costs a factor
+$`\mu(\Omega)^{1/r}`, which tends to $`1`.
 
 ## References
 
-* S. C. Brenner and L. R. Scott, *The Mathematical Theory of Finite Element Methods*, 3rd ed.,
+* S. C. Brenner and L. R. Scott, _The Mathematical Theory of Finite Element Methods_, 3rd ed.,
   Springer (2008), Lemma 4.3.8 (order-zero estimate).
 -/
 
@@ -42,11 +44,11 @@ variable {ι : Type*} [Fintype ι] [Nonempty ι]
   {Ω : Opens (EuclideanSpace ℝ ι)} {p : ℝ≥0∞} [Fact (1 ≤ p)]
   {m : ℕ} {x₀ : EuclideanSpace ℝ ι} {ρ γ : ℝ}
 
-/-- The order-zero estimate for the averaged Taylor polynomial of degree `m` of a Sobolev class
-admitting a `C^(m+1)` representative. For positive dimension `n`, a bounded domain
-star-convex about every point of a ball of radius `ρ > 0` with diameter at most `γ ρ`, and
-`1 ≤ p ≤ ∞`, the value norm of the error is bounded by `(4γ)^n / (m+1)!` times the
-diameter to the power `m+1` times the top seminorm. -/
+/-- The order-zero estimate for the averaged Taylor polynomial of degree {lean}`m` of a Sobolev
+class admitting a $`C^{m+1}` representative. For positive dimension $`n`, a bounded domain
+star-convex about every point of a ball of radius $`\rho > 0` with diameter at most $`\gamma \rho`,
+and $`1 \le p \le \infty`, the value norm of the error is bounded by $`(4\gamma)^n / (m+1)!` times
+the diameter to the power $`m+1` times the top seminorm. -/
 theorem norm_value_sub_averagedTaylorPolynomialL_ballBump_le_of_contDiffOn
     (hb : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ ι))) (hρ : 0 < ρ)
     (hstar : ∀ y ∈ ball x₀ ρ, StarConvex ℝ y (Ω : Set (EuclideanSpace ℝ ι)))
@@ -112,12 +114,12 @@ private theorem norm_value_sub_averagedTaylorPolynomialL_ballBump_le_of_ne_top
     (hf.of_le (by simp)) hv
 
 
-/-- **The order-zero estimate for the averaged Taylor remainder** (Brenner–Scott, Lemma 4.3.8,
-case of order zero). For the averaged Taylor polynomial of degree `m` and every
-`u ∈ W^{m+1,p}(Ω)` with `1 ≤ p ≤ ∞`: in positive dimension `n`, on a bounded domain star-convex
-about every point of a ball of radius `ρ > 0` with diameter at most `γ ρ`, the value norm of the
-error is bounded by `(4γ)^n / (m+1)!` times the diameter to the power `m+1` times the top
-seminorm. -/
+/-- *The order-zero estimate for the averaged Taylor remainder* (Brenner–Scott, Lemma 4.3.8, case of
+order zero). For the averaged Taylor polynomial of degree {lean}`m` and every
+$`u \in W^{m+1,p}(\Omega)` with $`1 \le p \le \infty`: in positive dimension $`n`, on a bounded
+domain star-convex about every point of a ball of radius $`\rho > 0` with diameter at most
+$`\gamma \rho`, the value norm of the error is bounded by $`(4\gamma)^n / (m+1)!` times the diameter
+to the power $`m+1` times the top seminorm. -/
 theorem norm_value_sub_averagedTaylorPolynomialL_ballBump_le
     (hb : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ ι))) (hρ : 0 < ρ)
     (hstar : ∀ y ∈ ball x₀ ρ, StarConvex ℝ y (Ω : Set (EuclideanSpace ℝ ι)))

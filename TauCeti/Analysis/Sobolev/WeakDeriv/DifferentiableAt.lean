@@ -13,6 +13,8 @@ import Mathlib.MeasureTheory.Function.Jacobian
 import Mathlib.MeasureTheory.Function.AEEqOfIntegral
 import Mathlib.Tactic.TypeStar
 
+set_option doc.verso true
+
 /-!
 # Weak derivatives at classical differentiability points
 

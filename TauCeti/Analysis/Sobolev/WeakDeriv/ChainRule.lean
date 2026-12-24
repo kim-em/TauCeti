@@ -18,56 +18,62 @@ import TauCeti.MeasureTheory.Integral.Lebesgue.DominatedConvergence
 import TauCeti.MeasureTheory.Integral.Lebesgue.UniformConvergence
 import TauCeti.Topology.UniformSpace.UniformConvergence.Comp
 import TauCeti.MeasureTheory.Integral.Bochner.Convergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The weak chain rule
 
-Let `u` be continuous on an open set `Ω` of a finite-dimensional space, with weak derivative `Du`
-and values in a Banach space, and let `g` be `C¹` on an open set containing the image of `u`.
-Then `g ∘ u` has weak derivative `x ↦ Dg(u x) ∘ Du x` on `Ω`. No integrability exponent enters:
-`Du` is only locally integrable, and continuity of `u` makes `Dg ∘ u` locally bounded. The
-domain-dependent form `x ↦ g(x, u x)` follows by composing with the graph map `x ↦ (x, u x)`.
-The same formula holds with no continuity of `u` when `g` is `C¹` and globally Lipschitz.
+Let $`u` be continuous on an open set $`\Omega` of a finite-dimensional space, with weak derivative
+$`Du` and values in a Banach space, and let $`g` be $`C^1` on an open set containing the image of
+$`u`. Then $`g \circ u` has weak derivative $`x \mapsto Dg(u(x)) \circ Du(x)` on $`\Omega`. No
+integrability exponent enters: $`Du` is only locally integrable, and continuity of $`u` makes
+$`Dg \circ u` locally bounded. The domain-dependent form $`x \mapsto g(x, u x)` follows by composing
+with the graph map $`x \mapsto (x, u x)`. The same formula holds with no continuity of $`u` when
+$`g` is $`C^1` and globally Lipschitz.
 
-One of the two hypotheses, continuity of `u` or a global Lipschitz bound on `g`, is needed. When
-neither holds the statement fails in general: in the plane, the function `u = -log |z|` has the
-locally integrable weak derivative `-z / |z|²` near `0`, but for `g = exp (2 ·)` the composition
-`g ∘ u = |z|⁻²` is not even locally integrable there. Continuity also matters for the `W^{1,p}`
-form: for `p = 4/3` the function `u = |z|^{-2/5}` lies in `W^{1,4/3}` near `0`, but `u²` does
-not, since its derivative has size `|z|^{-9/5}` and `(9/5)(4/3) > 2`.
+One of the two hypotheses, continuity of $`u` or a global Lipschitz bound on $`g`, is needed. When
+neither holds the statement fails in general: in the plane, the function $`u = -\log |z|` has the
+locally integrable weak derivative $`-z / |z|^2` near $`0`, but for $`g = \exp (2 \cdot)` the
+composition $`g \circ u = |z|^{-2}` is not even locally integrable there. Continuity also matters
+for the $`W^{1,p}` form: for $`p = 4/3` the function $`u = |z|^{-2/5}` lies in $`W^{1,4/3}` near
+$`0`, but $`u^2` does not, since its derivative has size $`|z|^{-9/5}` and $`(9/5)(4/3) > 2`.
 
 ## Proof
 
-On an open set `V` with compact closure in `Ω`, mollify the zero extension of `u` from a slightly
-larger open set. The mollifications converge to `u` uniformly on `closure V`
-(`ContDiffBump.tendstoUniformlyOn_normed_convolution`), and their derivatives, the mollifications
-of `Du`, converge to `Du` in `L¹(V)`. The classical chain rule applies to each mollification.
-Since `u '' closure V` is compact, uniform convergence carries `g` and `Dg` along
-(`IsCompact.comp_tendstoUniformlyOn`), and the compositions converge in `L¹(V)`
-(`TendstoUniformlyOn.tendsto_setLIntegral_enorm_clm_comp_sub`). The weak derivatives pass to that
-limit, and locality of weak derivatives returns the statement to `Ω`.
+On an open set $`V` with compact closure in $`\Omega`, mollify the zero extension of $`u` from a
+slightly larger open set. The mollifications converge to $`u` uniformly on
+$`\operatorname{closure}(V)` ({name}`ContDiffBump.tendstoUniformlyOn_normed_convolution`), and their
+derivatives, the mollifications of $`Du`, converge to $`Du` in $`L^1(V)`. The classical chain rule
+applies to each mollification. Since $`u '' \operatorname{closure}(V)` is compact, uniform
+convergence carries $`g` and $`Dg` along ({name}`IsCompact.comp_tendstoUniformlyOn`), and the
+compositions converge in $`L^1(V)`
+({name}`TendstoUniformlyOn.tendsto_setLIntegral_enorm_clm_comp_sub`). The weak derivatives pass to
+that limit, and locality of weak derivatives returns the statement to $`\Omega`.
 
-For a discontinuous `u` and a Lipschitz `g`, the mollifications converge to `u` only in `L¹(V)`,
-and almost everywhere along a subsequence. The values `g(uₙ)` still converge in `L¹(V)` by the
-Lipschitz bound, and the derivatives `Dg(uₙ) ∘ Duₙ` by dominated convergence, with `Dg` bounded
-and continuous.
+For a discontinuous $`u` and a Lipschitz $`g`, the mollifications converge to $`u` only in
+$`L^1(V)`, and almost everywhere along a subsequence. The values $`g(u_n)` still converge in
+$`L^1(V)` by the Lipschitz bound, and the derivatives $`Dg(u_n) \circ Du_n` by dominated
+convergence, with $`Dg` bounded and continuous.
 
 ## Main declarations
 
-* `TauCeti.HasWeakFDerivOn.contDiffOn_comp`: the weak chain rule for continuous `u`.
-* `TauCeti.HasWeakFDerivOn.contDiff_comp`: the same for globally `C¹` maps `g`.
-* `TauCeti.HasWeakFDerivOn.contDiff_comp_of_lipschitzWith`: the weak chain rule for a `C¹`,
-  globally Lipschitz `g` and an arbitrary weakly differentiable `u`.
-* `TauCeti.HasWeakFDerivOn.contDiffOn_comp_graph`: the weak chain rule for `x ↦ g(x, u x)`.
-* `TauCeti.HasWeakFDerivOn.sq`: the check `D(u²) = 2u Du` for continuous real `u`.
+* {forward}`TauCeti.HasWeakFDerivOn.contDiffOn_comp`: the weak chain rule for continuous $`u`.
+* {forward}`TauCeti.HasWeakFDerivOn.contDiff_comp`: the same for globally $`C^1` maps $`g`.
+* {forward}`TauCeti.HasWeakFDerivOn.contDiff_comp_of_lipschitzWith`: the weak chain rule for a
+  $`C^1`, globally Lipschitz $`g` and an arbitrary weakly differentiable $`u`.
+* {forward}`TauCeti.HasWeakFDerivOn.contDiffOn_comp_graph`: the weak chain rule for
+  $`x \mapsto g(x, u x)`.
+* {forward}`TauCeti.HasWeakFDerivOn.sq`: the check $`D(u^2) = 2u\,Du` for continuous real $`u`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.1 (composition in local Sobolev spaces).
-* L. C. Evans, *Partial Differential Equations*, Chapter 5, §5.3.1.
-* D. Gilbarg and N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
-  Lemma 7.5 (the chain rule for `C¹` maps with bounded derivative).
+* L. C. Evans, _Partial Differential Equations_, Chapter 5, §5.3.1.
+* D. Gilbarg and N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
+  Lemma 7.5 (the chain rule for $`C^1` maps with bounded derivative).
 -/
 
 public section
@@ -86,11 +92,12 @@ variable {E F G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup G] [NormedSpace ℝ G]
   {Ω : Opens E} {u : E → F} {Du : E → E →L[ℝ] F} {g : F → G} {W : Set F}
 
-/-- **Smooth approximation on a relatively compact subset.** On an open set `V` with compact
-closure in `Ω`, a map `u` with weak derivative `Du` is the limit in `L¹(V)` of continuous maps `uₙ`
-that are differentiable on `V` with continuous derivatives `Duₙ` converging to `Du` in `L¹(V)`.
-If `u` is continuous on `Ω`, the convergence `uₙ → u` is uniform on `closure V`. The maps are
-mollifications of the zero extension of `u` from a neighbourhood of `closure V`. -/
+/-- *Smooth approximation on a relatively compact subset.* On an open set {lean}`V` with compact
+closure in {lean}`Ω`, a map {lean}`u` with weak derivative {lean}`Du` is the limit in $`L^1(V)` of
+continuous maps $`u_n` that are differentiable on {lean}`V` with continuous derivatives $`Du_n`
+converging to {lean}`Du` in $`L^1(V)`. If {lean}`u` is continuous on {lean}`Ω`, the convergence
+$`u_n \to u` is uniform on $`\operatorname{closure}(V)`. The maps are mollifications of the zero
+extension of {lean}`u` from a neighbourhood of $`\operatorname{closure}(V)`. -/
 private theorem exists_smooth_approx_of_isCompact_closure (hu : HasWeakFDerivOn μ Ω u Du)
     (V : Opens E) (hVc : IsCompact (closure (V : Set E))) (hVΩ : closure (V : Set E) ⊆ Ω) :
     ∃ (un : ℕ → E → F) (Dn : ℕ → E → E →L[ℝ] F), (∀ n, Continuous (un n)) ∧
@@ -148,8 +155,8 @@ private theorem exists_smooth_approx_of_isCompact_closure (hu : HasWeakFDerivOn 
 
 variable [CompleteSpace G]
 
-/-- The classical chain rule for a continuous map `v` that is differentiable on `V` with
-continuous derivative and values in `W`, read as a weak derivative on `V`. -/
+/-- The classical chain rule for a continuous map {lean}`v` that is differentiable on {lean}`V` with
+continuous derivative and values in {lean}`W`, read as a weak derivative on {lean}`V`. -/
 private theorem hasWeakFDerivOn_comp_of_hasFDerivAt {V : Opens E} {v : E → F}
     {Dv : E → E →L[ℝ] F} (hv : Continuous v) (hDv : Continuous Dv)
     (hderiv : ∀ x ∈ (V : Set E), HasFDerivAt v (Dv x) x) (hW : IsOpen W)
@@ -213,24 +220,25 @@ private theorem hasWeakFDerivOn_comp_of_isCompact_closure
     rw [← NNReal.coe_le_coe, coe_nnNorm]
     exact (hC x (hVS hx)).trans (Real.le_coe_toNNReal C)
 
-/-- **The weak chain rule for continuous maps.** If `u` is continuous on `Ω` with weak derivative
-`Du`, and `g` is `C¹` on an open set `W` containing `u '' Ω`, then `g ∘ u` has weak derivative
-`x ↦ Dg(u x) ∘ Du x` on `Ω`. No integrability exponent enters: `Du` is only locally integrable.
-Continuity of `u` cannot simply be dropped, since `g ∘ u` and `Dg(u) ∘ Du` need not be locally
-integrable otherwise. -/
+/-- *The weak chain rule for continuous maps.* If {lean}`u` is continuous on {lean}`Ω` with weak
+derivative {lean}`Du`, and {lean}`g` is $`C^1` on an open set {lean}`W` containing $`u '' \Omega`,
+then $`g \circ u` has weak derivative $`x \mapsto Dg(u(x)) \circ Du(x)` on {lean}`Ω`. No
+integrability exponent enters: {lean}`Du` is only locally integrable. Continuity of {lean}`u` cannot
+simply be dropped, since $`g \circ u` and $`Dg(u) \circ Du` need not be locally integrable
+otherwise. -/
 theorem HasWeakFDerivOn.contDiffOn_comp (hu : HasWeakFDerivOn μ Ω u Du)
     (huc : ContinuousOn u Ω) (hW : IsOpen W) (hg : ContDiffOn ℝ 1 g W) (huW : MapsTo u Ω W) :
     HasWeakFDerivOn μ Ω (fun x => g (u x)) fun x => (fderiv ℝ g (u x)).comp (Du x) :=
   hasWeakFDerivOn_iff_forall_isCompact_closure.2 fun V hVc hVΩ =>
     hasWeakFDerivOn_comp_of_isCompact_closure hu huc hW hg huW V hVc hVΩ
 
-/-- **The weak chain rule for continuous maps and globally `C¹` functions.** -/
+/-- *The weak chain rule for continuous maps and globally $`C^1` functions.* -/
 theorem HasWeakFDerivOn.contDiff_comp (hu : HasWeakFDerivOn μ Ω u Du)
     (huc : ContinuousOn u Ω) (hg : ContDiff ℝ 1 g) :
     HasWeakFDerivOn μ Ω (fun x => g (u x)) fun x => (fderiv ℝ g (u x)).comp (Du x) :=
   hu.contDiffOn_comp huc isOpen_univ hg.contDiffOn (mapsTo_univ _ _)
 
-/-- The weak chain rule for globally Lipschitz `C¹` maps on an open set with compact closure
+/-- The weak chain rule for globally Lipschitz $`C^1` maps on an open set with compact closure
 inside the domain. -/
 private theorem hasWeakFDerivOn_comp_of_lipschitzWith_of_isCompact_closure
     (hu : HasWeakFDerivOn μ Ω u Du) (hg : ContDiff ℝ 1 g) {K : ℝ≥0} (hgK : LipschitzWith K g)
@@ -275,10 +283,10 @@ private theorem hasWeakFDerivOn_comp_of_lipschitzWith_of_isCompact_closure
     rw [← NNReal.coe_le_coe, coe_nnNorm]
     exact norm_fderiv_le_of_lipschitz ℝ hgK
 
-/-- **The weak chain rule for Lipschitz `C¹` maps.** If `u` has weak derivative `Du` on `Ω` and
-`g` is `C¹` and globally Lipschitz, then `g ∘ u` has weak derivative `x ↦ Dg(u x) ∘ Du x` on `Ω`.
-No continuity or integrability exponent is assumed of `u`: the Lipschitz bound makes `g ∘ u`
-and `Dg(u) ∘ Du` locally integrable. -/
+/-- *The weak chain rule for Lipschitz $`C^1` maps.* If {lean}`u` has weak derivative {lean}`Du` on
+{lean}`Ω` and {lean}`g` is $`C^1` and globally Lipschitz, then $`g \circ u` has weak derivative
+$`x \mapsto Dg(u(x)) \circ Du(x)` on {lean}`Ω`. No continuity or integrability exponent is assumed
+of {lean}`u`: the Lipschitz bound makes $`g \circ u` and $`Dg(u) \circ Du` locally integrable. -/
 theorem HasWeakFDerivOn.contDiff_comp_of_lipschitzWith (hu : HasWeakFDerivOn μ Ω u Du)
     (hg : ContDiff ℝ 1 g) {K : ℝ≥0} (hgK : LipschitzWith K g) :
     HasWeakFDerivOn μ Ω (fun x => g (u x)) fun x => (fderiv ℝ g (u x)).comp (Du x) :=
@@ -296,9 +304,10 @@ variable {E F G H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Measurabl
 
 variable [FiniteDimensional ℝ E] [BorelSpace E] [μ.IsAddHaarMeasure] [CompleteSpace H]
 
-/-- **The weak chain rule with domain dependence.** If `u` is continuous on `Ω` with weak
-derivative `Du`, and `g` is `C¹` on an open set `W` containing the graph of `u` over `Ω`, then
-`x ↦ g (x, u x)` has weak derivative `x ↦ Dg(x, u x) ∘ (id, Du x)` on `Ω`. -/
+/-- *The weak chain rule with domain dependence.* If {lean}`u` is continuous on {lean}`Ω` with weak
+derivative {lean}`Du`, and {lean}`g` is $`C^1` on an open set {lean}`W` containing the graph of
+{lean}`u` over {lean}`Ω`, then {lean}`fun x ↦ g (x, u x)` has weak derivative
+$`x \mapsto Dg(x, u(x)) \circ (\operatorname{id}, Du(x))` on {lean}`Ω`. -/
 theorem HasWeakFDerivOn.contDiffOn_comp_graph {u : E → F}
     {Du : E → E →L[ℝ] F} {g : E × F → H} {W : Set (E × F)} (hu : HasWeakFDerivOn μ Ω u Du)
     (huc : ContinuousOn u Ω) (hW : IsOpen W) (hg : ContDiffOn ℝ 1 g W)
@@ -324,9 +333,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure] {Ω : Opens E}
   {u : E → ℝ} {Du : E → E →L[ℝ] ℝ}
 
-/-- **The square of a continuous weakly differentiable function.** For continuous `u` with weak
-derivative `Du`, the square `u²` has weak derivative `2u Du`. Continuity makes `2u Du` locally
-integrable; for `u = |z|^{-2/5}` and `p = 4/3` the analogous statement in `W^{1,p}` fails. -/
+/-- *The square of a continuous weakly differentiable function.* For continuous {lean}`u` with weak
+derivative {lean}`Du`, the square $`u^2` has weak derivative $`2u\,Du`. Continuity makes $`2u\,Du`
+locally integrable; for $`u = |z|^{-2/5}` and $`p = 4/3` the analogous statement in $`W^{1,p}`
+fails. -/
 theorem HasWeakFDerivOn.sq (hu : HasWeakFDerivOn μ Ω u Du) (huc : ContinuousOn u Ω) :
     HasWeakFDerivOn μ Ω (fun x => u x ^ 2) fun x => (2 * u x) • Du x := by
   have h := hu.contDiff_comp huc (g := fun t : ℝ => t ^ 2) (contDiff_id.pow 2)

@@ -13,6 +13,8 @@ import TauCeti.Analysis.Sobolev.W1p.LevelSet
 import TauCeti.Analysis.Sobolev.WeakDeriv.MeasurePreserving
 import TauCeti.Topology.Compactness.SigmaCompact
 
+set_option doc.verso true
+
 /-!
 # Locality of weak Fréchet derivatives on equality sets
 
@@ -21,11 +23,11 @@ differentiable functions have the same derivative almost everywhere where their 
 In particular the derivative vanishes almost everywhere on the preimage of a countable set.
 Both statements apply directly to the given representatives, for any additive Haar measure.
 
-In Euclidean coordinates we project onto scalar Sobolev functions on relatively compact opens
-and apply `TauCeti.W1p.gradient_ae_eq_zero_on_level_set`. Strong measurability of the derivative
+In Euclidean coordinates we project onto scalar Sobolev functions on relatively compact opens and
+apply {name}`TauCeti.W1p.gradient_ae_eq_zero_on_level_set`. Strong measurability of the derivative
 gives an essentially separable range in each direction. Mathlib's
-`ae_eq_zero_of_forall_dual_of_isSeparable` then recovers vector equality without requiring a
-separable target.
+{name (full := MeasureTheory.ae_eq_zero_of_forall_dual_of_isSeparable)}`ae_eq_zero_of_forall_dual_of_isSeparable`
+then recovers vector equality without requiring a separable target.
 
 ## References
 

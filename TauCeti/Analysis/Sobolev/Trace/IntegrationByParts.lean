@@ -11,46 +11,52 @@ import TauCeti.MeasureTheory.Integral.DivergenceTheorem.ProdHalfSpace
 import TauCeti.Analysis.Normed.Lp.ProdLp
 import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
 import TauCeti.MeasureTheory.Function.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integration by parts on a half-space, and functions of zero trace
 
-Let `H = TauCeti.normalHalfSpace a = {x | a < x.fst}` in the Euclidean product `ℝ × E`, with
-boundary hyperplane `{a} × E` and outward unit normal `-e₁`. This file proves the Gauss–Green
-formula on `H` for Sobolev functions, with the trace `TauCeti.W1p.halfSpaceTrace` as the boundary
-term: for `u ∈ W^{1,p}(H)` with `1 ≤ p < ∞`, a compactly supported `C¹` function `χ` on `ℝ × E`,
-and a direction `v`,
+Let $`H` = {name}`TauCeti.normalHalfSpace` $`a` $`= \{x \mid a < x_1\}` in the Euclidean product
+$`\mathbb{R} \times E`, with boundary hyperplane $`\{a\} \times E` and outward unit normal $`-e_1`.
+This file proves the Gauss–Green formula on $`H` for Sobolev functions, with the trace
+{name}`TauCeti.W1p.halfSpaceTrace` as the boundary term: for $`u \in W^{1,p}(H)` with
+$`1 \le p < \infty`, a compactly supported $`C^1` function $`\chi` on $`\mathbb{R} \times E`, and a
+direction $`v`,
 
-`∫_H (∂_v χ · u + χ · ⟪v, ∇u⟫) = -v.fst ∫_E (Tr u)(y) χ(a, y) dy`.
+$`\int_H (\partial_v \chi \cdot u + \chi \cdot \langle v, \nabla u \rangle) = -v_1 \int_E (\operatorname{Tr} u)(y)\, \chi(a, y)\, dy`.
 
-For `u` the restriction of a test function this is the classical divergence theorem on `H`, and
-the trace is the boundary value that makes the formula persist on all of `W^{1,p}(H)`. Both sides
-are continuous in `u`: the fixed factors built from `χ` lie in `Lᵠ` for the conjugate exponent
-`q = ENNReal.conjExponent p`, so the integrals are `Lᵖ`–`Lᵠ` pairings. No finite-volume
-assumption is needed, and at `p = 1` the conjugate exponent is `∞`.
+For $`u` the restriction of a test function this is the classical divergence theorem on $`H`, and
+the trace is the boundary value that makes the formula persist on all of $`W^{1,p}(H)`. Both sides
+are continuous in $`u`: the fixed factors built from $`\chi` lie in $`L^q` for the conjugate
+exponent {forward_lean}`q = ENNReal.conjExponent p`, so the integrals are $`L^p`–$`L^q` pairings. No
+finite-volume assumption is needed, and at $`p = 1` the conjugate exponent is $`\infty`.
 
-The boundary term is exactly what obstructs extending `u` by zero. Extending `u` and `∇u` by zero
-to `ℝ × E`, the left-hand side is the pairing that tests whether the extended gradient is the weak
-gradient of the extended function; the right-hand side is the defect, a distribution supported on
-the boundary `{a} × E`. So the extension by zero of `u` lies in `W^{1,p}(ℝ × E)` if and only if
-`Tr u = 0`. This is the analytic half of the identification of the kernel of the trace with
-`W^{1,p}_0(H)`: membership of the zero extension in `W^{1,p}(ℝ × E)` is the characterisation of
-`W^{1,p}_0` used for domains with regular boundary.
+The boundary term is exactly what obstructs extending $`u` by zero. Extending $`u` and $`\nabla u`
+by zero to $`\mathbb{R} \times E`, the left-hand side is the pairing that tests whether the extended
+gradient is the weak gradient of the extended function; the right-hand side is the defect, a
+distribution supported on the boundary $`\{a\} \times E`. So the extension by zero of $`u` lies in
+$`W^{1,p}(\mathbb{R} \times E)` if and only if $`\operatorname{Tr} u = 0`. This is the analytic half
+of the identification of the kernel of the trace with $`W^{1,p}_0(H)`: membership of the zero
+extension in $`W^{1,p}(\mathbb{R} \times E)` is the characterisation of $`W^{1,p}_0` used for
+domains with regular boundary.
 
 ## Main declarations
 
-* `TauCeti.setIntegral_normalHalfSpace_fderiv_apply`: the divergence theorem on `H` for
-  compactly supported `C¹` functions.
-* `TauCeti.W1p.setIntegral_fderiv_mul_value_add_mul_inner_gradient`: the Gauss–Green formula on
-  `H` for `u ∈ W^{1,p}(H)`, with the trace as boundary term.
-* `TauCeti.W1p.extendByZeroₗᵢ_mem_w1pSubmodule_iff_halfSpaceTrace_eq_zero`: the extension by zero
-  of `u ∈ W^{1,p}(H)` is a Sobolev function on `ℝ × E` if and only if the trace of `u` vanishes.
+* {forward}`TauCeti.setIntegral_normalHalfSpace_fderiv_apply`: the divergence theorem on $`H` for
+  compactly supported $`C^1` functions.
+* {forward}`TauCeti.W1p.setIntegral_fderiv_mul_value_add_mul_inner_gradient`: the Gauss–Green
+  formula on $`H` for $`u \in W^{1,p}(H)`, with the trace as boundary term.
+* {forward}`TauCeti.W1p.extendByZeroₗᵢ_mem_w1pSubmodule_iff_halfSpaceTrace_eq_zero`: the extension
+  by zero of $`u \in W^{1,p}(H)` is a Sobolev function on $`\mathbb{R} \times E` if and only if the
+  trace of $`u` vanishes.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, §5.5 (traces) and Appendix C.2 (the
+* L. C. Evans, _Partial Differential Equations_, §5.5 (traces) and Appendix C.2 (the
   Gauss–Green theorem).
-* H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*,
+* H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_,
   Proposition 9.18.
 -/
 
@@ -68,10 +74,11 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 /-! ### The smooth divergence theorem on a half-space -/
 
-/-- **The divergence theorem on a half-space.** For a compactly supported `C¹` function `g` on
-`ℝ × E` and a direction `v`, the integral of the directional derivative `∂_v g` over the half-space
-`{x | a < x.fst}` is the boundary integral of `g` over `{a} × E`, weighted by `⟪v, -e₁⟫ = -v.fst`,
-the normal component of `v` along the outward unit normal. -/
+/-- *The divergence theorem on a half-space.* For a compactly supported $`C^1` function {lean}`g` on
+$`\mathbb{R} \times E` and a direction {lean}`v`, the integral of the directional derivative
+$`\partial_v g` over the half-space {lean}`{x : WithLp 2 (ℝ × E) | a < x.fst}` is the boundary
+integral of {lean}`g` over $`\{a\} \times E`, weighted by $`\langle v, -e_1 \rangle` $`=`
+{lean}`-v.fst`, the normal component of {lean}`v` along the outward unit normal. -/
 theorem setIntegral_normalHalfSpace_fderiv_apply {g : WithLp 2 (ℝ × E) → ℝ}
     (hg : ContDiff ℝ 1 g) (hgc : HasCompactSupport g) (a : ℝ) (v : WithLp 2 (ℝ × E)) :
     ∫ x in normalHalfSpace (E := E) a, fderiv ℝ g x v =
@@ -106,9 +113,9 @@ section GaussGreen
 
 variable {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- The Gauss–Green formula for the restriction to `H` of a whole-space Sobolev function, with the
-hyperplane trace as boundary term. Both sides are continuous in `u`, and on test functions it is
-the smooth divergence theorem. -/
+/-- The Gauss–Green formula for the restriction to $`H` of a whole-space Sobolev function, with the
+hyperplane trace as boundary term. Both sides are continuous in {lean}`u`, and on test functions it
+is the smooth divergence theorem. -/
 private theorem setIntegral_restrictL_fderiv_mul_value_add_mul_inner_gradient
     (hp : p ≠ (∞ : ℝ≥0∞)) (a : ℝ) (u : W1p (volume : Measure (WithLp 2 (ℝ × E))) ⊤ p)
     {χ : WithLp 2 (ℝ × E) → ℝ} (hχ : ContDiff ℝ 1 χ) (hχc : HasCompactSupport χ)
@@ -157,15 +164,17 @@ private theorem setIntegral_restrictL_fderiv_mul_value_add_mul_inner_gradient
       filter_upwards [W1p.hyperplaneTrace_ofTestFunction_apply_ae hp a ψ] with y hy
       rw [hy, mul_comm]
 
-/-- **Integration by parts on a half-space, with the trace as boundary term.** Let
-`H = {x | a < x.fst}`, let `1 ≤ p < ∞` and let `u ∈ W^{1,p}(H)`. For every compactly supported
-`C¹` function `χ` on the whole space `ℝ × E` and every direction `v`,
+/-- *Integration by parts on a half-space, with the trace as boundary term.* Let $`H` =
+{lean}`{x : WithLp 2 (ℝ × E) | a < x.fst}`, let $`1 \le p < \infty` and let $`u \in W^{1,p}(H)`. For
+every compactly supported $`C^1` function {lean}`χ` on the whole space $`\mathbb{R} \times E` and
+every direction {lean}`v`,
 
-`∫_H (∂_v χ · u + χ · ⟪v, ∇u⟫) = -v₁ ∫_E (Tr u)(y) χ(a, y) dy`,
+$`\int_H (\partial_v \chi \cdot u + \chi \cdot \langle v, \nabla u \rangle) = -v_1 \int_E (\operatorname{Tr} u)(y)\, \chi(a, y)\, dy`,
 
-where `Tr u = TauCeti.W1p.halfSpaceTrace hp a u` and `v₁ = v.fst` is the normal component of `v`.
-The outward unit normal of `H` is `-e₁`, so this is the Gauss–Green formula `∫_H ∂_v(χ u) =
-∫_{∂H} χ u ⟪v, ν⟫` for Sobolev functions. Tangential directions produce no boundary term. -/
+where $`\operatorname{Tr} u` = {lean}`TauCeti.W1p.halfSpaceTrace hp a u` and $`v_1` = {lean}`v.fst`
+is the normal component of {lean}`v`. The outward unit normal of $`H` is $`-e_1`, so this is the
+Gauss–Green formula $`\int_H \partial_v(\chi u) = \int_{\partial H} \chi u \langle v, \nu \rangle`
+for Sobolev functions. Tangential directions produce no boundary term. -/
 theorem W1p.setIntegral_fderiv_mul_value_add_mul_inner_gradient (hp : p ≠ (∞ : ℝ≥0∞)) (a : ℝ)
     (u : W1p (volume : Measure (WithLp 2 (ℝ × E))) (normalHalfSpace (E := E) a) p)
     {χ : WithLp 2 (ℝ × E) → ℝ} (hχ : ContDiff ℝ 1 χ) (hχc : HasCompactSupport χ)
@@ -218,7 +227,7 @@ private theorem setIntegral_extendByZeroₗᵢ_eq {p : ENNReal} [Fact (1 ≤ p)]
   · simp only [indicator_of_mem hx]
   · simp only [indicator_of_notMem hx, mul_zero, inner_zero_right, add_zero]
 
-/-- Given a Gauss–Green identity with an `Lᵖ` boundary value, zero extension is Sobolev
+/-- Given a Gauss–Green identity with an $`L^p` boundary value, zero extension is Sobolev
 exactly when that boundary value vanishes. Product test functions detect its normal pairing. -/
 private theorem extendByZeroₗᵢ_mem_w1pSubmodule_iff_boundary_eq_zero
     {p : ENNReal} [Fact (1 ≤ p)] (a : ℝ)
@@ -278,10 +287,11 @@ private theorem extendByZeroₗᵢ_mem_w1pSubmodule_iff_boundary_eq_zero
     filter_upwards [Lp.coeFn_zero ℝ p (volume : Measure E)] with y hy
     rw [hy, Pi.zero_apply, zero_mul]
 
-/-- **The functions of zero trace on a half-space are those that extend by zero.** Let
-`1 ≤ p < ∞` and `u ∈ W^{1,p}(H)` on the half-space `H = {x | a < x.fst}`. Its extension by zero is
-weakly differentiable on the whole space, that is, lies in `W^{1,p}(ℝ × E)` with weak gradient the
-extension by zero of `∇u`, if and only if the trace of `u` on `{a} × E` vanishes. -/
+/-- *The functions of zero trace on a half-space are those that extend by zero.* Let
+$`1 \le p < \infty` and $`u \in W^{1,p}(H)` on the half-space $`H` =
+{lean}`{x : WithLp 2 (ℝ × E) | a < x.fst}`. Its extension by zero is weakly differentiable on the
+whole space, that is, lies in $`W^{1,p}(\mathbb{R} \times E)` with weak gradient the extension by
+zero of $`\nabla u`, if and only if the trace of {lean}`u` on $`\{a\} \times E` vanishes. -/
 theorem W1p.extendByZeroₗᵢ_mem_w1pSubmodule_iff_halfSpaceTrace_eq_zero {p : ℝ≥0∞} [Fact (1 ≤ p)]
     (hp : p ≠ (∞ : ℝ≥0∞)) (a : ℝ)
     (u : W1p (volume : Measure (WithLp 2 (ℝ × E))) (normalHalfSpace (E := E) a) p) :

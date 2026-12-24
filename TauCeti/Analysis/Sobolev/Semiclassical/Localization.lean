@@ -11,81 +11,90 @@ import TauCeti.Analysis.Calculus.BumpFunction.Translates
 import TauCeti.Analysis.Calculus.ContDiff.Bounds
 import TauCeti.Analysis.Calculus.ContDiff.Scaling
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Lp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Localizing semiclassical Sobolev norms over covers by `h`-balls
+# Localizing semiclassical Sobolev norms over covers by $`h`-balls
 
-Let `E` be a finite-dimensional real inner product space of dimension `n` and `h > 0` a length
-scale. This file compares the semiclassical Sobolev norm `‖f‖_{k,h}`
-(`TauCeti.semiclassicalSobolevNorm`) of a function `f` on `E` with the norms of its localizations
-`χ a • f` by a finite family of real cutoffs `χ a`, `a ∈ s`, varying on the scale `h`, when the
-cutoffs have **bounded overlap**: every point `y` lies in the support of at most `K` of them,
-`#{a ∈ s | y ∈ tsupport (χ a)} ≤ K`. All constants depend only on `k`, `K` and a bound `B` for the
-semiclassical derivatives `hⁱ ‖Dⁱ ·‖`, `i ≤ k`, of the cutoffs that multiply: the `χ a` in the
-upper bound and the second cutoffs `ψ a` in the lower bound. They are independent of `h`, of the
-number of cutoffs, and of `f`.
+Let $`E` be a finite-dimensional real inner product space of dimension $`n` and $`h > 0` a length
+scale. This file compares the semiclassical Sobolev norm $`\|f\|_{k,h}`
+({name}`TauCeti.semiclassicalSobolevNorm`) of a function $`f` on $`E` with the norms of its
+localizations $`\chi a \cdot f` by a finite family of real cutoffs $`\chi a`, $`a \in s`, varying on
+the scale $`h`, when the cutoffs have *bounded overlap*: every point $`y` lies in the support of at
+most $`K` of them, $`\#\{a \in s \mid y \in \operatorname{tsupport}(\chi a)\} \le K`. All constants
+depend only on $`k`, $`K` and a bound $`B` for the semiclassical derivatives $`h^i \|D^i \cdot\|`,
+$`i \le k`, of the cutoffs that multiply: the $`\chi a` in the upper bound and the second cutoffs
+$`\psi a` in the lower bound. They are independent of $`h`, of the number of cutoffs, and of $`f`.
 
-* **Upper bound.** If `hⁱ ‖Dⁱ χ a‖ ≤ B` for `i ≤ k`, then
-  `∑_{a ∈ s} ‖χ a • f‖²_{k,h} ≤ (k + 1)⁴ 4ᵏ B² K ‖f‖²_{k,h}`
-  (`TauCeti.sum_sq_semiclassicalSobolevNorm_smul_le`).
-* **Lower bound.** If the `χ a` are compactly supported, `ψ a` are second cutoffs with
-  `hⁱ ‖Dⁱ ψ a‖ ≤ B` for `i ≤ k`, and `∑_{a ∈ s} ψ a y χ a y = 1` wherever `f y ≠ 0`, then
-  `‖f‖²_{k,h} ≤ (k + 1)⁴ 4ᵏ B² K ∑_{a ∈ s} ‖χ a • f‖²_{k,h}`
-  (`TauCeti.sq_semiclassicalSobolevNorm_le_sum_sq_smul`).
+* *Upper bound.* If $`h^i \|D^i \chi a\| \le B` for $`i \le k`, then
+  $`\sum_{a \in s} \|\chi a \cdot f\|^2_{k,h} \le (k + 1)^4 4^k B^2 K \|f\|^2_{k,h}`
+  ({forward}`TauCeti.sum_sq_semiclassicalSobolevNorm_smul_le`).
+* *Lower bound.* If the $`\chi a` are compactly supported, $`\psi a` are second cutoffs with
+  $`h^i \|D^i \psi a\| \le B` for $`i \le k`, and $`\sum_{a \in s} \psi a y \chi a y = 1` wherever
+  $`f y \ne 0`, then
+  $`\|f\|^2_{k,h} \le (k + 1)^4 4^k B^2 K \sum_{a \in s} \|\chi a \cdot f\|^2_{k,h}`
+  ({forward}`TauCeti.sq_semiclassicalSobolevNorm_le_sum_sq_smul`).
 
-The cutoffs may differ from ball to ball, as they do for cutoffs adapted to local charts. The
-basic case is a cover by `h`-balls with centres `x a ∈ E` and translates of one rescaled cutoff,
-`χ a = η (h⁻¹ • (· - x a))`, where semiclassical derivative bounds become unscaled ones. The
-upper bound then assumes `‖Dⁱ η‖ ≤ B` (`TauCeti.sum_sq_semiclassicalSobolevNorm_localization_le`).
-The lower bound instead uses the translates `ψ (h⁻¹ • (· - x a))` of a second cutoff `ψ` with
-`‖Dⁱ ψ‖ ≤ B` and `∑_{a ∈ s} ψ (h⁻¹ • (y - x a)) η (h⁻¹ • (y - x a)) = 1` wherever `f y ≠ 0`, and
-assumes no derivative bound on `η` (`TauCeti.sq_semiclassicalSobolevNorm_le_sum_sq_localization`).
+The cutoffs may differ from ball to ball, as they do for cutoffs adapted to local charts. The basic
+case is a cover by $`h`-balls with centres $`x a \in E` and translates of one rescaled cutoff,
+$`\chi a = \eta (h^{-1} \cdot (\cdot - x a))`, where semiclassical derivative bounds become unscaled
+ones. The upper bound then assumes $`\|D^i \eta\| \le B`
+({forward}`TauCeti.sum_sq_semiclassicalSobolevNorm_localization_le`). The lower bound instead uses
+the translates $`\psi (h^{-1} \cdot (\cdot - x a))` of a second cutoff $`\psi` with
+$`\|D^i \psi\| \le B` and
+$`\sum_{a \in s} \psi (h^{-1} \cdot (y - x a)) \eta (h^{-1} \cdot (y - x a)) = 1` wherever
+$`f y \ne 0`, and assumes no derivative bound on $`\eta`
+({forward}`TauCeti.sq_semiclassicalSobolevNorm_le_sum_sq_localization`).
 
-So the squared norm of a function is comparable, uniformly in `h`, to the sum of the squared norms
+So the squared norm of a function is comparable, uniformly in $`h`, to the sum of the squared norms
 of its localizations over a bounded-overlap cover of its support by balls of radius comparable to
-`h`. The uniformly local norm `‖f‖_{k,h,η} = sup_x ‖η (h⁻¹ • (· - x)) f‖_{k,h}`
-(`TauCeti.uniformlyLocalSemiclassicalSobolevNorm`) keeps only the largest of these localizations.
-If `‖Dⁱ η‖ ≤ B`, it is bounded by the global norm, `‖f‖_{k,h,η} ≤ (k + 1) 2ᵏ B ‖f‖_{k,h}`
-(`TauCeti.uniformlyLocalSemiclassicalSobolevNorm_le_mul_semiclassicalSobolevNorm`). Conversely,
-under the hypotheses of the lower bound, where `B` bounds the derivatives of the second cutoff
-`ψ`, it recovers the global norm up to the number of balls,
-`‖f‖²_{k,h} ≤ (k + 1)⁴ 4ᵏ B² K #s ‖f‖²_{k,h,η}`
-(`TauCeti.sq_semiclassicalSobolevNorm_le_mul_card_mul_sq_uniformlyLocalSemiclassicalSobolevNorm`).
-This is the total mass that the supremum alone does not see. In Taubes's large-parameter analysis
-of the Seiberg–Witten equations near a pseudoholomorphic curve, at the scale `h = (2r)^(-1/2)`, the
-recovery norms combine the supremum over `h`-balls with a global norm for this reason.
+$`h`. The uniformly local norm
+$`\|f\|_{k,h,\eta} = \sup_x \|\eta (h^{-1} \cdot (\cdot - x)) f\|_{k,h}`
+({name}`TauCeti.uniformlyLocalSemiclassicalSobolevNorm`) keeps only the largest of these
+localizations. If $`\|D^i \eta\| \le B`, it is bounded by the global norm,
+$`\|f\|_{k,h,\eta} \le (k + 1) 2^k B \|f\|_{k,h}`
+({forward}`TauCeti.uniformlyLocalSemiclassicalSobolevNorm_le_mul_semiclassicalSobolevNorm`).
+Conversely, under the hypotheses of the lower bound, where $`B` bounds the derivatives of the second
+cutoff $`\psi`, it recovers the global norm up to the number of balls,
+$`\|f\|^2_{k,h} \le (k + 1)^4 4^k B^2 K \#s \|f\|^2_{k,h,\eta}`
+({forward}`TauCeti.sq_semiclassicalSobolevNorm_le_mul_card_mul_sq_uniformlyLocalSemiclassicalSobolevNorm`).
+This is the total mass that the supremum alone does not see. In Taubes's large-parameter analysis of
+the Seiberg–Witten equations near a pseudoholomorphic curve, at the scale $`h = (2r)^{-1/2}`, the
+recovery norms combine the supremum over $`h`-balls with a global norm for this reason.
 
-Both bounds are pointwise estimates of the scaled jet `∑_{i ≤ k} hⁱ ‖Dⁱ g (y)‖`, integrated: `h⁻ⁿ`
-times the integral of its square is comparable to `‖g‖²_{k,h}` with constant `k + 1` in both
-directions (`TauCeti.sq_semiclassicalSobolevNorm_le_integral`,
-`TauCeti.integral_le_sq_semiclassicalSobolevNorm`). By the Leibniz rule in scaled units
-(`ContDiff.pow_mul_norm_iteratedFDeriv_smul_le_of_le_left`), the scaled jet of a localization
-`χ a • f` is at most `(k + 1) 2ᵏ B` times that of `f`, and it vanishes off the support of `χ a`.
-For the upper bound, summing the squares over `a` counts each point at most `K` times. For the
-lower bound, `f = ∑_{a ∈ s} ψ a • (χ a • f)`, and at each point at most `K` of the terms are
-nonzero, so the square of the sum is at most `K` times the sum of the squares
-(`sq_sum_le_card_filter_ne_zero_mul_sum_sq`).
+Both bounds are pointwise estimates of the scaled jet $`\sum_{i \le k} h^i \|D^i g (y)\|`,
+integrated: $`h^{-n}` times the integral of its square is comparable to $`\|g\|^2_{k,h}` with
+constant $`k + 1` in both directions ({name}`TauCeti.sq_semiclassicalSobolevNorm_le_integral`,
+{name}`TauCeti.integral_le_sq_semiclassicalSobolevNorm`). By the Leibniz rule in scaled units
+({name}`ContDiff.pow_mul_norm_iteratedFDeriv_smul_le_of_le_left`), the scaled jet of a localization
+$`\chi a \cdot f` is at most $`(k + 1) 2^k B` times that of $`f`, and it vanishes off the support of
+$`\chi a`. For the upper bound, summing the squares over $`a` counts each point at most $`K` times.
+For the lower bound, $`f = \sum_{a \in s} \psi a \cdot (\chi a \cdot f)`, and at each point at most
+$`K` of the terms are nonzero, so the square of the sum is at most $`K` times the sum of the squares
+({name (full := TauCeti.sq_sum_le_card_filter_ne_zero_mul_sum_sq)}`sq_sum_le_card_filter_ne_zero_mul_sum_sq`).
 
 ## Main results
 
-* `TauCeti.sum_sq_semiclassicalSobolevNorm_smul_le`: the localizations over a bounded-overlap
-  family of cutoffs are square-summable, with the bound above.
-* `TauCeti.sq_semiclassicalSobolevNorm_le_sum_sq_smul`: conversely, the localizations over a
-  bounded-overlap partition of unity control the global norm.
-* `TauCeti.sum_sq_semiclassicalSobolevNorm_localization_le`,
-  `TauCeti.sq_semiclassicalSobolevNorm_le_sum_sq_localization`: the same bounds for the
-  translates of one rescaled cutoff over a cover by `h`-balls.
-* `TauCeti.uniformlyLocalSemiclassicalSobolevNorm_le_mul_semiclassicalSobolevNorm`: the uniformly
-  local norm is bounded by the global norm.
-* `TauCeti.sq_semiclassicalSobolevNorm_le_mul_card_mul_sq_uniformlyLocalSemiclassicalSobolevNorm`:
-  the global norm is bounded by `(k + 1)² 2ᵏ B √(K #s)` times the uniformly local norm, where `#s`
-  is the number of balls and `B` bounds the derivatives of the second cutoff `ψ`.
+* {forward}`TauCeti.sum_sq_semiclassicalSobolevNorm_smul_le`: the localizations over a
+  bounded-overlap family of cutoffs are square-summable, with the bound above.
+* {forward}`TauCeti.sq_semiclassicalSobolevNorm_le_sum_sq_smul`: conversely, the localizations over
+  a bounded-overlap partition of unity control the global norm.
+* {forward}`TauCeti.sum_sq_semiclassicalSobolevNorm_localization_le`,
+  {forward}`TauCeti.sq_semiclassicalSobolevNorm_le_sum_sq_localization`: the same bounds for the
+  translates of one rescaled cutoff over a cover by $`h`-balls.
+* {forward}`TauCeti.uniformlyLocalSemiclassicalSobolevNorm_le_mul_semiclassicalSobolevNorm`: the
+  uniformly local norm is bounded by the global norm.
+* {forward}`TauCeti.sq_semiclassicalSobolevNorm_le_mul_card_mul_sq_uniformlyLocalSemiclassicalSobolevNorm`:
+  the global norm is bounded by $`(k + 1)^2 2^k B \sqrt{K \#s}` times the uniformly local norm,
+  where $`\#s` is the number of balls and $`B` bounds the derivatives of the second cutoff $`\psi`.
 
 ## References
 
-* T. Kato, *The Cauchy problem for quasi-linear symmetric hyperbolic systems*, Arch. Rational
+* T. Kato, _The Cauchy problem for quasi-linear symmetric hyperbolic systems_, Arch. Rational
   Mech. Anal. 58 (1975), 181–205 (uniformly local Sobolev spaces).
-* C. H. Taubes, *Gr ⇒ SW: from pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: from pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
 -/
 
@@ -106,8 +115,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
 open Classical in
-/-- The rescaled cutoffs `η (h⁻¹ • (· - x a))` containing a point `y` in their supports are among
-those with `h⁻¹ • (y - x a) ∈ tsupport η`. -/
+/-- The rescaled cutoffs $`\eta (h^{-1} \cdot (\cdot - x a))` containing a point {lean}`y` in their
+supports are among those with $`h^{-1} \cdot (y - x(a)) \in \operatorname{tsupport}(\eta)`. -/
 private theorem card_filter_mem_tsupport_le {ι : Type*} {s : Finset ι} {x : ι → E} {K : ℕ}
     (hK : ∀ y, #{a ∈ s | h⁻¹ • (y - x a) ∈ tsupport η} ≤ K) (y : E) :
     #{a ∈ s | y ∈ tsupport fun z ↦ η (h⁻¹ • (z - x a))} ≤ K :=
@@ -115,8 +124,8 @@ private theorem card_filter_mem_tsupport_le {ι : Type*} {s : Finset ι} {x : ι
     tsupport_comp_subset_preimage η (f := fun z ↦ h⁻¹ • (z - x a)) (by fun_prop) hy)).trans (hK y)
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- If `χ` has the semiclassical bounds `hⁱ ‖Dⁱ χ‖ ≤ B` for `i ≤ k`, the scaled jet of `χ • g` is
-at most `(k + 1) 2ᵏ B` times the scaled jet of `g`. -/
+/-- If {lean}`χ` has the semiclassical bounds $`h^i \|D^i \chi\| \le B` for $`i \le k`, the scaled
+jet of $`\chi \cdot g` is at most $`(k + 1) 2^k B` times the scaled jet of {lean}`g`. -/
 private theorem sum_pow_mul_norm_iteratedFDeriv_smul_le {χ : E → ℝ} {g : E → F}
     (hχ : ContDiff ℝ k χ) {B : ℝ} (hB : ∀ i ≤ k, ∀ y, h ^ i * ‖iteratedFDeriv ℝ i χ y‖ ≤ B)
     (hg : ContDiff ℝ k g) (hh : 0 ≤ h) (y : E) :
@@ -132,7 +141,7 @@ private theorem sum_pow_mul_norm_iteratedFDeriv_smul_le {χ : E → ℝ} {g : E 
         ring
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- The scaled jet of `χ • g` vanishes off the support of `χ`. -/
+/-- The scaled jet of $`\chi \cdot g` vanishes off the support of {lean}`χ`. -/
 private theorem sum_pow_mul_norm_iteratedFDeriv_smul_eq_zero {χ : E → ℝ} {g : E → F} {y : E}
     (hy : y ∉ tsupport χ) :
     ∑ i ∈ Finset.range (k + 1), h ^ i * ‖iteratedFDeriv ℝ i (fun z ↦ χ z • g z) y‖ = 0 := by
@@ -144,7 +153,7 @@ private theorem sum_pow_mul_norm_iteratedFDeriv_smul_eq_zero {χ : E → ℝ} {g
 omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
 open Classical in
 /-- With bounded overlap, a sum over the cutoffs of a nonnegative quantity vanishing off their
-supports is a sum over at most `K` cutoffs. -/
+supports is a sum over at most {lean}`K` cutoffs. -/
 private theorem sum_le_mul_of_card_le {ι : Type*} {s : Finset ι} {χ : ι → E → ℝ} {K : ℕ}
     (hK : ∀ y, #{a ∈ s | y ∈ tsupport (χ a)} ≤ K) (y : E) {u : ι → ℝ} {M : ℝ}
     (hu : ∀ a ∈ s, y ∉ tsupport (χ a) → u a = 0) (huM : ∀ a ∈ s, u a ≤ M) (hM : 0 ≤ M) :
@@ -159,7 +168,7 @@ private theorem sum_le_mul_of_card_le {ι : Type*} {s : Finset ι} {χ : ι → 
 omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
 open Classical in
 /-- With bounded overlap, the square of a sum over the cutoffs of a quantity vanishing off their
-supports is at most `K` times the sum of the squares. -/
+supports is at most {lean}`K` times the sum of the squares. -/
 private theorem sq_sum_le_mul_sum_sq_of_card_le {ι : Type*} {s : Finset ι} {χ : ι → E → ℝ}
     {K : ℕ} (hK : ∀ y, #{a ∈ s | y ∈ tsupport (χ a)} ≤ K) (y : E) {u : ι → ℝ}
     (hu : ∀ a ∈ s, y ∉ tsupport (χ a) → u a = 0) :
@@ -173,14 +182,14 @@ private theorem sq_sum_le_mul_sum_sq_of_card_le {ι : Type*} {s : Finset ι} {χ
 /-! ### Square-summability of the localizations -/
 
 open Classical in
-/-- **The localizations over a bounded-overlap family of cutoffs are square-summable.** Let
-`χ a`, `a ∈ s`, be cutoffs of class `Cᵏ` with the semiclassical bounds `hⁱ ‖Dⁱ χ a‖ ≤ B` for
-`i ≤ k`, such that every point lies in the support of at most `K` of them. For `h > 0` and `f` of
-class `Cᵏ` with square-integrable derivatives through order `k`,
+/-- *The localizations over a bounded-overlap family of cutoffs are square-summable.* Let $`\chi a`,
+$`a \in s`, be cutoffs of class $`C^k` with the semiclassical bounds $`h^i \|D^i \chi a\| \le B` for
+$`i \le k`, such that every point lies in the support of at most {lean}`K` of them. For $`h > 0` and
+{lean}`f` of class $`C^k` with square-integrable derivatives through order {lean}`k`,
 
-`∑_{a ∈ s} ‖χ a • f‖²_{k,h} ≤ (k + 1)⁴ 4ᵏ B² K ‖f‖²_{k,h}`.
+$`\sum_{a \in s} \|\chi a \cdot f\|^2_{k,h} \le (k + 1)^4 4^k B^2 K \|f\|^2_{k,h}`.
 
-The constant is independent of `h`, of the cutoffs and of their number. -/
+The constant is independent of {lean}`h`, of the cutoffs and of their number. -/
 theorem sum_sq_semiclassicalSobolevNorm_smul_le {ι : Type*} (s : Finset ι) {χ : ι → E → ℝ}
     {K : ℕ} (hK : ∀ y, #{a ∈ s | y ∈ tsupport (χ a)} ≤ K) (hχ : ∀ a ∈ s, ContDiff ℝ k (χ a))
     {B : ℝ} (hB : ∀ a ∈ s, ∀ i ≤ k, ∀ y, h ^ i * ‖iteratedFDeriv ℝ i (χ a) y‖ ≤ B)
@@ -227,16 +236,17 @@ theorem sum_sq_semiclassicalSobolevNorm_smul_le {ι : Type*} (s : Finset ι) {χ
         ring
 
 open Classical in
-/-- **The localizations over a bounded-overlap family of `h`-balls are square-summable.** Let
-`η` be a cutoff of class `Cᵏ` with `‖Dⁱ η‖ ≤ B` for `i ≤ k`, and let `x a`, `a ∈ s`, be centres
-such that every point lies in the support of at most `K` of the rescaled cutoffs
-`η (h⁻¹ • (· - x a))`. For `h > 0` and `f` of class `Cᵏ` with square-integrable derivatives
-through order `k`,
+/-- *The localizations over a bounded-overlap family of {lean}`h`-balls are square-summable.* Let
+{lean}`η` be a cutoff of class $`C^k` with $`\|D^i \eta\| \le B` for $`i \le k`, and let $`x a`,
+$`a \in s`, be centres such that every point lies in the support of at most {lean}`K` of the
+rescaled cutoffs $`\eta (h^{-1} \cdot (\cdot - x a))`. For $`h > 0` and {lean}`f` of class $`C^k`
+with square-integrable derivatives through order {lean}`k`,
 
-`∑_{a ∈ s} ‖η (h⁻¹ • (· - x a)) f‖²_{k,h} ≤ (k + 1)⁴ 4ᵏ B² K ‖f‖²_{k,h}`.
+$`\sum_{a \in s} \|\eta (h^{-1} \cdot (\cdot - x a)) f\|^2_{k,h} \le (k + 1)^4 4^k B^2 K \|f\|^2_{k,h}`.
 
-The constant is independent of `h`, of the centres and of their number. This is
-`TauCeti.sum_sq_semiclassicalSobolevNorm_smul_le` for the translates of one rescaled cutoff. -/
+The constant is independent of {lean}`h`, of the centres and of their number. This is
+{name}`TauCeti.sum_sq_semiclassicalSobolevNorm_smul_le` for the translates of one rescaled cutoff.
+-/
 theorem sum_sq_semiclassicalSobolevNorm_localization_le {ι : Type*} (s : Finset ι) (x : ι → E)
     {K : ℕ} (hK : ∀ y, #{a ∈ s | h⁻¹ • (y - x a) ∈ tsupport η} ≤ K) (hη : ContDiff ℝ k η)
     {B : ℝ} (hB : ∀ i ≤ k, ∀ z, ‖iteratedFDeriv ℝ i η z‖ ≤ B) (hf : ContDiff ℝ k f)
@@ -275,8 +285,9 @@ private theorem localization_decomposition {ι : Type*} (s : Finset ι) {χ ψ :
   exact hf.memLp_iteratedFDeriv_of_hasCompactSupport (by exact_mod_cast hi) hfc
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- If `f = ∑_{a ∈ s} ψ a • g a` with `hⁱ ‖Dⁱ ψ a‖ ≤ B` for `i ≤ k`, the scaled jet of `f` is at
-most `(k + 1) 2ᵏ B` times the sum of the scaled jets of the `g a`. -/
+/-- If $`f = \sum_{a \in s} \psi a \cdot g a` with $`h^i \|D^i \psi a\| \le B` for $`i \le k`, the
+scaled jet of {lean}`f` is at most $`(k + 1) 2^k B` times the sum of the scaled jets of the $`g a`.
+-/
 private theorem sum_pow_mul_norm_iteratedFDeriv_le_sum {ι : Type*} (s : Finset ι)
     {ψ : ι → E → ℝ} {g : ι → E → F} (hψ : ∀ a ∈ s, ContDiff ℝ k (ψ a)) {B : ℝ}
     (hB : ∀ a ∈ s, ∀ i ≤ k, ∀ y, h ^ i * ‖iteratedFDeriv ℝ i (ψ a) y‖ ≤ B)
@@ -304,15 +315,15 @@ private theorem sum_pow_mul_norm_iteratedFDeriv_le_sum {ι : Type*} (s : Finset 
     _ = _ := (Finset.mul_sum ..).symm
 
 open Classical in
-/-- **The localizations over a bounded-overlap partition of unity control the norm.** Let `χ a`,
-`a ∈ s`, be compactly supported cutoffs of class `Cᵏ` such that every point lies in the support of
-at most `K` of them, and let `ψ a` be cutoffs of class `Cᵏ` with the semiclassical bounds
-`hⁱ ‖Dⁱ ψ a‖ ≤ B` for `i ≤ k`. Let `f` be of class `Cᵏ` with `∑_{a ∈ s} ψ a y χ a y = 1` wherever
-`f y ≠ 0`. Then for `h ≥ 0`
+/-- *The localizations over a bounded-overlap partition of unity control the norm.* Let $`\chi a`,
+$`a \in s`, be compactly supported cutoffs of class $`C^k` such that every point lies in the support
+of at most {lean}`K` of them, and let $`\psi a` be cutoffs of class $`C^k` with the semiclassical
+bounds $`h^i \|D^i \psi a\| \le B` for $`i \le k`. Let {lean}`f` be of class $`C^k` with
+$`\sum_{a \in s} \psi a y \chi a y = 1` wherever $`f y \ne 0`. Then for $`h \ge 0`
 
-`‖f‖²_{k,h} ≤ (k + 1)⁴ 4ᵏ B² K ∑_{a ∈ s} ‖χ a • f‖²_{k,h}`.
+$`\|f\|^2_{k,h} \le (k + 1)^4 4^k B^2 K \sum_{a \in s} \|\chi a \cdot f\|^2_{k,h}`.
 
-The constant is independent of `h`, of the cutoffs and of their number. -/
+The constant is independent of {lean}`h`, of the cutoffs and of their number. -/
 theorem sq_semiclassicalSobolevNorm_le_sum_sq_smul {ι : Type*} (s : Finset ι)
     {χ ψ : ι → E → ℝ} {K : ℕ} (hK : ∀ y, #{a ∈ s | y ∈ tsupport (χ a)} ≤ K)
     (hχ : ∀ a ∈ s, ContDiff ℝ k (χ a)) (hχc : ∀ a ∈ s, HasCompactSupport (χ a))
@@ -363,16 +374,18 @@ theorem sq_semiclassicalSobolevNorm_le_sum_sq_smul {ι : Type*} (s : Finset ι)
         ring
 
 open Classical in
-/-- **The localizations over a bounded-overlap partition of unity by `h`-balls control the norm.**
-Let `η` be a compactly supported cutoff of class `Cᵏ` and `ψ` a cutoff of class `Cᵏ` with
-`‖Dⁱ ψ‖ ≤ B` for `i ≤ k`. Let `x a`, `a ∈ s`, be centres such that every point lies in the support
-of at most `K` of the rescaled cutoffs `η (h⁻¹ • (· - x a))`, and let `f` be of class `Cᵏ` with
-`∑_{a ∈ s} ψ (h⁻¹ • (y - x a)) η (h⁻¹ • (y - x a)) = 1` wherever `f y ≠ 0`. Then for `h > 0`
+/-- *The localizations over a bounded-overlap partition of unity by {lean}`h`-balls control the
+norm.* Let {lean}`η` be a compactly supported cutoff of class $`C^k` and {lean}`ψ` a cutoff of class
+$`C^k` with $`\|D^i \psi\| \le B` for $`i \le k`. Let $`x a`, $`a \in s`, be centres such that every
+point lies in the support of at most {lean}`K` of the rescaled cutoffs
+$`\eta (h^{-1} \cdot (\cdot - x a))`, and let {lean}`f` be of class $`C^k` with
+$`\sum_{a \in s} \psi (h^{-1} \cdot (y - x a)) \eta (h^{-1} \cdot (y - x a)) = 1` wherever
+$`f y \ne 0`. Then for $`h > 0`
 
-`‖f‖²_{k,h} ≤ (k + 1)⁴ 4ᵏ B² K ∑_{a ∈ s} ‖η (h⁻¹ • (· - x a)) f‖²_{k,h}`.
+$`\|f\|^2_{k,h} \le (k + 1)^4 4^k B^2 K \sum_{a \in s} \|\eta (h^{-1} \cdot (\cdot - x a)) f\|^2_{k,h}`.
 
-The constant is independent of `h`, of the centres and of their number. This is
-`TauCeti.sq_semiclassicalSobolevNorm_le_sum_sq_smul` for the translates of two rescaled
+The constant is independent of {lean}`h`, of the centres and of their number. This is
+{name}`TauCeti.sq_semiclassicalSobolevNorm_le_sum_sq_smul` for the translates of two rescaled
 cutoffs. -/
 theorem sq_semiclassicalSobolevNorm_le_sum_sq_localization {ι : Type*} (s : Finset ι) (x : ι → E)
     {K : ℕ} (hK : ∀ y, #{a ∈ s | h⁻¹ • (y - x a) ∈ tsupport η} ≤ K) (hη : ContDiff ℝ k η)
@@ -391,11 +404,12 @@ theorem sq_semiclassicalSobolevNorm_le_sum_sq_localization {ι : Type*} (s : Fin
 
 /-! ### Comparison with the uniformly local norm -/
 
-/-- **The uniformly local norm is bounded by the global norm.** Let `η` be a cutoff of class `Cᵏ`
-with `‖Dⁱ η‖ ≤ B` for `i ≤ k`. For `h > 0` and `f` of class `Cᵏ` with square-integrable
-derivatives through order `k`, the localizations of `f` are bounded above and
+/-- *The uniformly local norm is bounded by the global norm.* Let {lean}`η` be a cutoff of class
+$`C^k` with $`\|D^i \eta\| \le B` for $`i \le k`. For $`h > 0` and {lean}`f` of class $`C^k` with
+square-integrable derivatives through order {lean}`k`, the localizations of {lean}`f` are bounded
+above and
 
-`‖f‖_{k,h,η} ≤ (k + 1) 2ᵏ B ‖f‖_{k,h}`. -/
+$`\|f\|_{k,h,\eta} \le (k + 1) 2^k B \|f\|_{k,h}`. -/
 theorem uniformlyLocalSemiclassicalSobolevNorm_le_mul_semiclassicalSobolevNorm
     (hη : ContDiff ℝ k η) {B : ℝ} (hB : ∀ i ≤ k, ∀ z, ‖iteratedFDeriv ℝ i η z‖ ≤ B)
     (hf : ContDiff ℝ k f) (hfm : ∀ i ≤ k, MemLp (iteratedFDeriv ℝ i f) 2) (hh : 0 < h) :
@@ -410,13 +424,13 @@ theorem uniformlyLocalSemiclassicalSobolevNorm_le_mul_semiclassicalSobolevNorm
   exact ⟨⟨_, forall_mem_range.2 hle⟩, uniformlyLocalSemiclassicalSobolevNorm_le hle⟩
 
 open Classical in
-/-- **The global norm from the uniformly local norm and the number of balls.** Under the
-hypotheses of `TauCeti.sq_semiclassicalSobolevNorm_le_sum_sq_localization`, with `#s` centres,
+/-- *The global norm from the uniformly local norm and the number of balls.* Under the hypotheses of
+{name}`TauCeti.sq_semiclassicalSobolevNorm_le_sum_sq_localization`, with {lean}`#s` centres,
 
-`‖f‖²_{k,h} ≤ (k + 1)⁴ 4ᵏ B² K #s ‖f‖²_{k,h,η}`.
+$`\|f\|^2_{k,h} \le (k + 1)^4 4^k B^2 K \#s \|f\|^2_{k,h,\eta}`.
 
-The uniformly local norm sees each ball separately; the factor `#s` accounts for the total mass
-spread over the balls. -/
+The uniformly local norm sees each ball separately; the factor {lean}`#s` accounts for the total
+mass spread over the balls. -/
 theorem sq_semiclassicalSobolevNorm_le_mul_card_mul_sq_uniformlyLocalSemiclassicalSobolevNorm
     {ι : Type*} (s : Finset ι) (x : ι → E) {K : ℕ}
     (hK : ∀ y, #{a ∈ s | h⁻¹ • (y - x a) ∈ tsupport η} ≤ K) (hη : ContDiff ℝ k η)

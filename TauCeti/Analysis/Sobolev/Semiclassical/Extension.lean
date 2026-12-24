@@ -10,70 +10,75 @@ public import TauCeti.Analysis.Sobolev.Semiclassical.Basic
 import TauCeti.Analysis.Calculus.BumpFunction.Basic
 import TauCeti.Analysis.Calculus.ContDiff.Scaling
 import TauCeti.Analysis.Normed.Module.Ball
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exterior extensions in the semiclassical Sobolev norms
 
 A field that is only controlled on a ball, such as the restriction of a field on a tube around a
 curve to one normal disc, can be compared with fields on the whole space by extending it from the
-ball by a fixed *exterior* field `v`, such as the vacuum. With a smooth bump function `φ` centred at
-`0`, equal to one on the ball of radius `φ.rIn` and supported in the ball of radius `φ.rOut`, the
-**exterior extension** of `u` by `v` about `x₀` at radius `ρ`
-(`ContDiffBump.exteriorExtension`) is
+ball by a fixed _exterior_ field $`v`, such as the vacuum. With a smooth bump function $`\varphi`
+centred at $`0`, equal to one on the ball of radius $`\operatorname{rIn}(\varphi)` and supported in
+the ball of radius $`\operatorname{rOut}(\varphi)`, the *exterior extension* of $`u` by $`v` about
+$`x_0` at radius $`\rho` ({forward}`ContDiffBump.exteriorExtension`) is
 
-`E u = v + φ (ρ⁻¹ • (· - x₀)) • (u - v)`.
+$`E u = v + \varphi (\rho^{-1} \cdot (\cdot - x_0)) \cdot (u - v)`.
 
-It agrees with `u` on the closed ball `B[x₀, ρ φ.rIn]`
-(`ContDiffBump.eqOn_exteriorExtension_closedBall`) and with `v` off the open ball `B(x₀, ρ φ.rOut)`
-(`ContDiffBump.eqOn_exteriorExtension_compl_ball`), and it is as smooth as `u` and `v`
-(`ContDiffBump.contDiff_exteriorExtension`); its difference with `v` is as smooth as `u - v`
-(`ContDiffBump.contDiff_exteriorExtension_sub`).
+It agrees with $`u` on the closed ball $`B[x_0, \rho \operatorname{rIn}(\varphi)]`
+({forward}`ContDiffBump.eqOn_exteriorExtension_closedBall`) and with $`v` off the open ball
+$`B(x_0, \rho \operatorname{rOut}(\varphi))`
+({forward}`ContDiffBump.eqOn_exteriorExtension_compl_ball`), and it is as smooth as $`u` and $`v`
+({forward}`ContDiffBump.contDiff_exteriorExtension`); its difference with $`v` is as smooth as
+$`u - v` ({forward}`ContDiffBump.contDiff_exteriorExtension_sub`).
 
-**The extension estimate.** In the semiclassical Sobolev norms `‖·‖_{k,h}`
-(`TauCeti.semiclassicalSobolevNorm`), the extension costs a constant independent of the scale and
-of the radius, as long as the radius is at least the scale: for `0 < h ≤ ρ`,
+*The extension estimate.* In the semiclassical Sobolev norms $`\|\cdot\|_{k,h}`
+({name}`TauCeti.semiclassicalSobolevNorm`), the extension costs a constant independent of the scale
+and of the radius, as long as the radius is at least the scale: for $`0 < h \le \rho`,
 
-`‖E u - v‖_{k,h} ≤ (k + 1) 2ᵏ B ‖u - v‖_{k,h,B[x₀, ρ φ.rOut]}`
+$`\|E(u) - v\|_{k,h} \le (k + 1) 2^k B \|u - v\|_{k,h,B[x_0, \rho \operatorname{rOut}(\varphi)]}`
 
-(`ContDiffBump.semiclassicalSobolevNorm_exteriorExtension_sub_le`), where `B` bounds the
-derivatives of `φ` through order `k` and `‖·‖_{k,h,s}` is the semiclassical norm over a set
-(`TauCeti.semiclassicalSobolevNormOn`). Only the values of `u` near the ball enter. The cutoff
-varies on the scale `ρ ≥ h`, so it obeys the semiclassical bounds of `φ` at scale `h`
-(`TauCeti.pow_mul_norm_iteratedFDeriv_comp_inv_smul_sub_le`), and the estimate is the bound for
-multipliers supported in a set
-(`TauCeti.semiclassicalSobolevNorm_smul_le_of_le_left_of_tsupport_subset`).
+({forward}`ContDiffBump.semiclassicalSobolevNorm_exteriorExtension_sub_le`), where $`B` bounds the
+derivatives of $`\varphi` through order $`k` and $`\|\cdot\|_{k,h,s}` is the semiclassical norm over
+a set ({name}`TauCeti.semiclassicalSobolevNormOn`). Only the values of $`u` near the ball enter. The
+cutoff varies on the scale $`\rho \ge h`, so it obeys the semiclassical bounds of $`\varphi` at
+scale $`h` ({name}`TauCeti.pow_mul_norm_iteratedFDeriv_comp_inv_smul_sub_le`), and the estimate is
+the bound for multipliers supported in a set
+({name}`TauCeti.semiclassicalSobolevNorm_smul_le_of_le_left_of_tsupport_subset`).
 
-**Closeness to a field on the whole space.** For a third field `w`, write `E u - w` as the
-cutoff times `u - w` plus the complementary cutoff times `v - w`. This bounds the distance of the
-extension to `w` by the distance of `u` to `w` on the ball plus that of `v` to `w` outside the
-smaller ball (`ContDiffBump.semiclassicalSobolevNorm_exteriorExtension_sub_le_add`). If `v - w`
-has square-integrable derivatives through order `k`, its norm outside large balls tends to zero
-(`TauCeti.tendsto_semiclassicalSobolevNormOn_compl_ball`). Hence for every `ε > 0`, once `ρ` is
-large, the extension of every field `u` is within
-`(k + 1) 2ᵏ B ‖u - w‖_{k,h,B[x₀, ρ φ.rOut]} + ε` of `w`
-(`ContDiffBump.eventually_semiclassicalSobolevNorm_exteriorExtension_sub_le`). For a plane vortex
-`w` whose difference with the vacuum `v` decays, this says that a field close to `w` on a large disc
-extends to a field close to `w` on the whole plane, in a norm which only sees the disc.
+*Closeness to a field on the whole space.* For a third field $`w`, write $`E(u) - w` as the cutoff
+times $`u - w` plus the complementary cutoff times $`v - w`. This bounds the distance of the
+extension to $`w` by the distance of $`u` to $`w` on the ball plus that of $`v` to $`w` outside the
+smaller ball ({forward}`ContDiffBump.semiclassicalSobolevNorm_exteriorExtension_sub_le_add`). If
+$`v - w` has square-integrable derivatives through order $`k`, its norm outside large balls tends to
+zero ({name}`TauCeti.tendsto_semiclassicalSobolevNormOn_compl_ball`). Hence for every
+$`\varepsilon > 0`, once $`\rho` is large, the extension of every field $`u` is within
+$`(k + 1) 2^k B \|u - w\|_{k,h,B[x_0, \rho \operatorname{rOut}(\varphi)]} + \varepsilon` of $`w`
+({forward}`ContDiffBump.eventually_semiclassicalSobolevNorm_exteriorExtension_sub_le`). For a plane
+vortex $`w` whose difference with the vacuum $`v` decays, this says that a field close to $`w` on a
+large disc extends to a field close to $`w` on the whole plane, in a norm which only sees the disc.
 
 ## Main definitions
 
-* `ContDiffBump.exteriorExtension φ x₀ ρ v u`: the extension of `u` from the ball about `x₀` of
-  radius `ρ φ.rIn` by `v` outside the ball of radius `ρ φ.rOut`.
+* {forward_lean}`ContDiffBump.exteriorExtension φ x₀ ρ v u`: the extension of $`u` from the ball
+  about $`x_0` of radius $`\rho \operatorname{rIn}(\varphi)` by $`v` outside the ball of radius
+  $`\rho \operatorname{rOut}(\varphi)`.
 
 ## Main results
 
-* `ContDiffBump.semiclassicalSobolevNorm_exteriorExtension_sub_le`: the extension estimate,
-  uniformly in `h ≤ ρ`.
-* `ContDiffBump.semiclassicalSobolevNorm_exteriorExtension_sub_le_add`: the distance of the
+* {forward}`ContDiffBump.semiclassicalSobolevNorm_exteriorExtension_sub_le`: the extension estimate,
+  uniformly in $`h \le \rho`.
+* {forward}`ContDiffBump.semiclassicalSobolevNorm_exteriorExtension_sub_le_add`: the distance of the
   extension to a third field.
-* `ContDiffBump.eventually_semiclassicalSobolevNorm_exteriorExtension_sub_le`: at large radii, the
-  extension of a field close to `w` on the ball is close to `w`.
+* {forward}`ContDiffBump.eventually_semiclassicalSobolevNorm_exteriorExtension_sub_le`: at large
+  radii, the extension of a field close to $`w` on the ball is close to $`w`.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., Graduate Studies in Mathematics 19,
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., Graduate Studies in Mathematics 19,
   American Mathematical Society, 2010, §5.4 (extensions).
-* C. H. Taubes, *Gr ⇒ SW: from pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: from pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
 -/
 
@@ -90,11 +95,13 @@ section Extension
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [HasContDiffBump E]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- The **exterior extension** of a field `u` by an exterior field `v`, about a centre `x₀` at
-radius `ρ`, with the bump function `φ`: the field `v + φ (ρ⁻¹ • (· - x₀)) • (u - v)`. For `ρ > 0`
-it agrees with `u` on the closed ball of radius `ρ φ.rIn` about `x₀`
-(`ContDiffBump.eqOn_exteriorExtension_closedBall`) and with `v` off the open ball of radius
-`ρ φ.rOut` (`ContDiffBump.eqOn_exteriorExtension_compl_ball`). -/
+/-- The *exterior extension* of a field {lean}`u` by an exterior field {lean}`v`, about a centre
+{lean}`x₀` at radius {lean}`ρ`, with the bump function {lean}`φ`: the field
+$`v + \varphi (\rho^{-1} \cdot (\cdot - x_0)) \cdot (u - v)`. For $`\rho > 0` it agrees with
+{lean}`u` on the closed ball of radius $`\rho \operatorname{rIn}(\varphi)` about {lean}`x₀`
+({forward}`ContDiffBump.eqOn_exteriorExtension_closedBall`) and with {lean}`v` off the open ball of
+radius $`\rho \operatorname{rOut}(\varphi)`
+({forward}`ContDiffBump.eqOn_exteriorExtension_compl_ball`). -/
 def exteriorExtension (φ : ContDiffBump (0 : E)) (x₀ : E) (ρ : ℝ) (v u : E → F) : E → F :=
   fun y ↦ v y + φ (ρ⁻¹ • (y - x₀)) • (u y - v y)
 
@@ -106,35 +113,37 @@ theorem exteriorExtension_apply (x₀ : E) (ρ : ℝ) (v u : E → F) (y : E) :
   (rfl)
 
 /-- The exterior extension differs from the exterior field by the cut-off difference
-`φ (ρ⁻¹ • (· - x₀)) • (u - v)`. -/
+$`\varphi (\rho^{-1} \cdot (\cdot - x_0)) \cdot (u - v)`. -/
 theorem exteriorExtension_sub (x₀ : E) (ρ : ℝ) (v u : E → F) :
     exteriorExtension φ x₀ ρ v u - v = fun y ↦ φ (ρ⁻¹ • (y - x₀)) • (u - v) y := by
   ext y
   simp
 
-/-- On the closed ball of radius `ρ φ.rIn` about `x₀`, the exterior extension of `u` is `u`. -/
+/-- On the closed ball of radius $`\rho \operatorname{rIn}(\varphi)` about {lean}`x₀`, the exterior
+extension of {lean}`u` is {lean}`u`. -/
 theorem eqOn_exteriorExtension_closedBall (hρ : 0 < ρ) :
     EqOn (exteriorExtension φ x₀ ρ v u) u (closedBall x₀ (ρ * φ.rIn)) := fun y hy ↦ by
   simp [φ.one_of_mem_closedBall ((inv_smul_sub_mem_closedBall_zero_iff hρ).2 hy)]
 
-/-- Off the open ball of radius `ρ φ.rOut` about `x₀`, the exterior extension of `u` by `v` is
-`v`. -/
+/-- Off the open ball of radius $`\rho \operatorname{rOut}(\varphi)` about {lean}`x₀`, the exterior
+extension of {lean}`u` by {lean}`v` is {lean}`v`. -/
 theorem eqOn_exteriorExtension_compl_ball (hρ : 0 < ρ) :
     EqOn (exteriorExtension φ x₀ ρ v u) v (ball x₀ (ρ * φ.rOut))ᶜ := fun y hy ↦ by
   simp [φ.apply_inv_smul_eq_zero_of_le_norm hρ (by simpa [dist_eq_norm] using hy)]
 
-/-- The cutoff `y ↦ φ (ρ⁻¹ • (y - x₀))` of the exterior extension is smooth. -/
+/-- The cutoff $`y \mapsto \varphi (\rho^{-1} \cdot (y - x_0))` of the exterior extension is smooth.
+-/
 private theorem contDiff_cutoff {n : ℕ∞} (x₀ : E) (ρ : ℝ) :
     ContDiff ℝ n fun y ↦ φ (ρ⁻¹ • (y - x₀)) :=
   φ.contDiff.comp ((contDiff_id.sub contDiff_const).const_smul ρ⁻¹)
 
-/-- The exterior extension of a `Cⁿ` field by a `Cⁿ` field is `Cⁿ`. -/
+/-- The exterior extension of a $`C^n` field by a $`C^n` field is $`C^n`. -/
 theorem contDiff_exteriorExtension {n : ℕ∞} (hv : ContDiff ℝ n v) (hu : ContDiff ℝ n u) :
     ContDiff ℝ n (exteriorExtension φ x₀ ρ v u) :=
   hv.add ((contDiff_cutoff φ x₀ ρ).smul (hu.sub hv))
 
-/-- The difference of the exterior extension of `u` by `v` with `v` is `Cⁿ` when `u - v` is, with
-no regularity of `v` itself. -/
+/-- The difference of the exterior extension of {lean}`u` by {lean}`v` with {lean}`v` is $`C^n` when
+$`u - v` is, with no regularity of {lean}`v` itself. -/
 theorem contDiff_exteriorExtension_sub {n : ℕ∞} (huv : ContDiff ℝ n (u - v)) :
     ContDiff ℝ n (exteriorExtension φ x₀ ρ v u - v) := by
   rw [exteriorExtension_sub]
@@ -151,16 +160,17 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   (φ : ContDiffBump (0 : E)) (x₀ : E) {k : ℕ} {h ρ B : ℝ} {u v w : E → F}
 
-/-- **The exterior extension estimate.** Let `B` bound the derivatives of the bump function `φ`
-through order `k`. For `0 < h ≤ ρ` and fields `u`, `v` such that `u - v` is of class `Cᵏ` with
-`Dⁱ (u - v)` square integrable on the closed ball `B[x₀, ρ φ.rOut]` for `i ≤ k`, the difference of
-the exterior
-extension of `u` by `v` with `v` has square-integrable derivatives through order `k`, and
+/-- *The exterior extension estimate.* Let {lean}`B` bound the derivatives of the bump function
+{lean}`φ` through order {lean}`k`. For $`0 < h \le \rho` and fields {lean}`u`, {lean}`v` such that
+$`u - v` is of class $`C^k` with $`D^i (u - v)` square integrable on the closed ball
+$`B[x_0, \rho \operatorname{rOut}(\varphi)]` for $`i \le k`, the difference of the exterior
+extension of {lean}`u` by {lean}`v` with {lean}`v` has square-integrable derivatives through order
+{lean}`k`, and
 
-`‖E u - v‖_{k,h} ≤ (k + 1) 2ᵏ B ‖u - v‖_{k,h,B[x₀, ρ φ.rOut]}`.
+$`\|E(u) - v\|_{k,h} \le (k + 1) 2^k B \|u - v\|_{k,h,B[x_0, \rho \operatorname{rOut}(\varphi)]}`.
 
-The constant depends neither on the scale `h` nor on the radius `ρ ≥ h`, and only the derivatives
-of `u - v` on the ball enter. -/
+The constant depends neither on the scale {lean}`h` nor on the radius $`\rho \ge h`, and only the
+derivatives of $`u - v` on the ball enter. -/
 theorem semiclassicalSobolevNorm_exteriorExtension_sub_le (hh : 0 < h) (hρ : h ≤ ρ)
     (huv : ContDiff ℝ k (u - v))
     (hm : ∀ i ≤ k, MemLp (iteratedFDeriv ℝ i (u - v)) 2
@@ -177,14 +187,15 @@ theorem semiclassicalSobolevNorm_exteriorExtension_sub_le (hh : 0 < h) (hρ : h 
     (contDiff_cutoff φ x₀ ρ) huv hm hh fun i hi ↦
       pow_mul_norm_iteratedFDeriv_comp_inv_smul_sub_le _ hh hρ x₀ (hB i hi)
 
-/-- **The distance of the exterior extension to a third field.** Let `B` bound the derivatives of
-the bump function `φ` through order `k`, let `0 < h ≤ ρ`, and let `w` be a third field such that
-`u - w` and `v - w` are of class `Cᵏ`, `Dⁱ (u - w)` is square integrable on the closed ball
-`B[x₀, ρ φ.rOut]` and `Dⁱ (v - w)` off the open ball `B(x₀, ρ φ.rIn)`, for `i ≤ k`. Then the
-difference of the exterior extension of `u` by `v` with `w` has square-integrable derivatives
-through order `k`, and
+/-- *The distance of the exterior extension to a third field.* Let {lean}`B` bound the derivatives
+of the bump function {lean}`φ` through order {lean}`k`, let $`0 < h \le \rho`, and let {lean}`w` be
+a third field such that $`u - w` and $`v - w` are of class $`C^k`, $`D^i (u - w)` is square
+integrable on the closed ball $`B[x_0, \rho \operatorname{rOut}(\varphi)]` and $`D^i (v - w)` off
+the open ball $`B(x_0, \rho \operatorname{rIn}(\varphi))`, for $`i \le k`. Then the difference of
+the exterior extension of {lean}`u` by {lean}`v` with {lean}`w` has square-integrable derivatives
+through order {lean}`k`, and
 
-`‖E u - w‖_{k,h} ≤ (k + 1) 2ᵏ B (‖u - w‖_{k,h,B[x₀, ρ φ.rOut]} + ‖v - w‖_{k,h,B(x₀, ρ φ.rIn)ᶜ})`.
+$`\|E(u) - w\|_{k,h} \le (k + 1) 2^k B \left(\|u - w\|_{k,h,B[x_0, \rho \operatorname{rOut}(\varphi)]} + \|v - w\|_{k,h,B(x_0, \rho \operatorname{rIn}(\varphi))^c}\right)`.
 -/
 theorem semiclassicalSobolevNorm_exteriorExtension_sub_le_add (hh : 0 < h) (hρ : h ≤ ρ)
     (huw : ContDiff ℝ k (u - w)) (hvw : ContDiff ℝ k (v - w))
@@ -221,15 +232,16 @@ theorem semiclassicalSobolevNorm_exteriorExtension_sub_le_add (hh : 0 < h) (hρ 
     (hcut'.smul hvw) hm₂ hle₂
   exact ⟨hm, hle⟩
 
-/-- **At large radii, the extension of a field close to `w` on the ball is close to `w`.** Let
-`B` bound the derivatives of `φ` through order `k`, let `h > 0`, and let `v`, `w` be fields such
-that `v - w` is of class `Cᵏ` with `Dⁱ (v - w)` square integrable for `i ≤ k`. Then for every
-`ε > 0` and all large radii `ρ`, every field `u` such that `u - w` is of class `Cᵏ` with
-`Dⁱ (u - w)` square integrable on the closed ball `B[x₀, ρ φ.rOut]` for `i ≤ k` satisfies
+/-- *At large radii, the extension of a field close to {lean}`w` on the ball is close to {lean}`w`.*
+Let {lean}`B` bound the derivatives of {lean}`φ` through order {lean}`k`, let $`h > 0`, and let
+{lean}`v`, {lean}`w` be fields such that $`v - w` is of class $`C^k` with $`D^i (v - w)` square
+integrable for $`i \le k`. Then for every $`\varepsilon > 0` and all large radii $`\rho`, every
+field $`u` such that $`u - w` is of class $`C^k` with $`D^i (u - w)` square integrable on the closed
+ball $`B[x_0, \rho \operatorname{rOut}(\varphi)]` for $`i \le k` satisfies
 
-`‖E u - w‖_{k,h} ≤ (k + 1) 2ᵏ B ‖u - w‖_{k,h,B[x₀, ρ φ.rOut]} + ε`
+$`\|E(u) - w\|_{k,h} \le (k + 1) 2^k B \|u - w\|_{k,h,B[x_0, \rho \operatorname{rOut}(\varphi)]} + \varepsilon`
 
-for its exterior extension `E u` by `v`. -/
+for its exterior extension $`E(u)` by {lean}`v`. -/
 theorem eventually_semiclassicalSobolevNorm_exteriorExtension_sub_le {ε : ℝ} (hh : 0 < h)
     (hvw : ContDiff ℝ k (v - w)) (hmvw : ∀ i ≤ k, MemLp (iteratedFDeriv ℝ i (v - w)) 2)
     (hB : ∀ i ≤ k, ∀ z, ‖iteratedFDeriv ℝ i φ z‖ ≤ B) (hε : 0 < ε) :

@@ -8,51 +8,57 @@ module
 public import TauCeti.Analysis.Sobolev.Wkp.LineDeriv.Seminorm
 public import TauCeti.Analysis.Sobolev.Wkp.Remainder
 import TauCeti.Analysis.Convex.Star
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Bramble–Hilbert lemma
 
-Let `Ω ⊆ ℝⁿ` be a bounded open set that is star-convex about every point of a ball of radius
-`ρ > 0`, with `diam Ω ≤ γ ρ`, and let `Q^m u` be the averaged Taylor polynomial of degree `m` of
-`u ∈ W^{m+1,p}(Ω)`, taken against the normalized bump of that ball. For `1 ≤ p ≤ ∞` and every
-`j ≤ m`, the **Bramble–Hilbert lemma** bounds the Sobolev seminorms of the error,
+Let $`\Omega \subseteq \mathbb{R}^n` be a bounded open set that is star-convex about every point of
+a ball of radius $`\rho > 0`, with $`\operatorname{diam} \Omega \le \gamma \rho`, and let $`Q^m u`
+be the averaged Taylor polynomial of degree $`m` of $`u \in W^{m+1,p}(\Omega)`, taken against the
+normalized bump of that ball. For $`1 \le p \le \infty` and every $`j \le m`, the *Bramble–Hilbert
+lemma* bounds the Sobolev seminorms of the error,
 
-`|u - Q^m u|_{j,p} ≤ n^j (4γ)^n / (m+1-j)! · (diam Ω)^{m+1-j} · |u|_{m+1,p}`,
+$`|u - Q^m u|_{j,p} \le n^j (4\gamma)^n / (m+1-j)! \cdot (\operatorname{diam} \Omega)^{m+1-j} \cdot |u|_{m+1,p}`,
 
-while `|u - Q^m u|_{m+1,p} = |u|_{m+1,p}`
-(`TauCeti.Wkp.seminorm_sub_averagedTaylorPolynomialL`). The constant depends only on `n`, `j`,
-`m` and the chunkiness bound `γ`, not on `p` or on the size of `Ω`. Summing the seminorms
-bounds the full `W^{m+1,p}` norm of the error by a multiple of `|u|_{m+1,p}`.
+while $`|u - Q^m u|_{m+1,p} = |u|_{m+1,p}`
+({name}`TauCeti.Wkp.seminorm_sub_averagedTaylorPolynomialL`). The constant depends only on $`n`,
+$`j`, $`m` and the chunkiness bound $`\gamma`, not on $`p` or on the size of $`\Omega`. Summing the
+seminorms bounds the full $`W^{m+1,p}` norm of the error by a multiple of $`|u|_{m+1,p}`.
 
-Each scalar component of the order-`j` weak derivative of `u - Q^m u` along an orthonormal
-basis is the order-zero error, for the averaged Taylor polynomial of degree `m - j`, of the
-corresponding iterated directional derivative of `u`, because directional derivatives commute
+Each scalar component of the order-$`j` weak derivative of $`u - Q^m u` along an orthonormal
+basis is the order-zero error, for the averaged Taylor polynomial of degree $`m - j`, of the
+corresponding iterated directional derivative of $`u`, because directional derivatives commute
 with averaged Taylor polynomials. The order-zero estimate
-`TauCeti.Wkp.norm_value_sub_averagedTaylorPolynomialL_ballBump_le` then bounds each component.
+{name}`TauCeti.Wkp.norm_value_sub_averagedTaylorPolynomialL_ballBump_le` then bounds each component.
 
 ## Main results
 
-* `TauCeti.Wkp.seminorm_sub_averagedTaylorPolynomialL_ballBump_le`: the estimate above.
-* `TauCeti.Wkp.norm_sub_averagedTaylorPolynomialL_ballBump_le`: the corresponding bound for the
-  `W^{m+1,p}` norm of `u - Q^m u`.
-* `TauCeti.Wkp.exists_bramble_hilbert`: for a fixed measure and exponent `1 ≤ p ≤ ∞`, a
-  polynomial of degree at most `m` approximates `u` in every seminorm of order `j ≤ m + 1`, with
-  a constant that, given `m` and `γ`, is the same for every domain, ball and `u`.
-* `TauCeti.Wkp.le_mul_seminorm_of_le_mul_norm_of_add_eq`,
-  `TauCeti.Wkp.le_opNorm_mul_seminorm`, `TauCeti.Wkp.le_opNorm₂_mul_seminorm_mul_seminorm`: the
-  functional forms. A function bounded by a multiple of the norm and invariant under adding
-  polynomials of degree at most `m`, in particular the norm of a bounded linear map vanishing on
-  those polynomials, is bounded by a multiple of `|u|_{m+1,p}`; a bounded bilinear map vanishing
-  on polynomials in each argument is bounded by a multiple of the product of the top seminorms.
+* {forward}`TauCeti.Wkp.seminorm_sub_averagedTaylorPolynomialL_ballBump_le`: the estimate above.
+* {forward}`TauCeti.Wkp.norm_sub_averagedTaylorPolynomialL_ballBump_le`: the corresponding bound for
+  the $`W^{m+1,p}` norm of $`u - Q^m u`.
+* {forward}`TauCeti.Wkp.exists_bramble_hilbert`: for a fixed measure and exponent
+  $`1 \le p \le \infty`, a polynomial of degree at most $`m` approximates $`u` in every seminorm of
+  order $`j \le m + 1`, with a constant that, given $`m` and $`\gamma`, is the same for every
+  domain, ball and $`u`.
+* {forward}`TauCeti.Wkp.le_mul_seminorm_of_le_mul_norm_of_add_eq`,
+  {forward}`TauCeti.Wkp.le_opNorm_mul_seminorm`,
+  {forward}`TauCeti.Wkp.le_opNorm₂_mul_seminorm_mul_seminorm`: the functional forms. A function
+  bounded by a multiple of the norm and invariant under adding polynomials of degree at most $`m`,
+  in particular the norm of a bounded linear map vanishing on those polynomials, is bounded by a
+  multiple of $`|u|_{m+1,p}`; a bounded bilinear map vanishing on polynomials in each argument is
+  bounded by a multiple of the product of the top seminorms.
 
 ## References
 
 * J. H. Bramble and S. R. Hilbert, *Estimation of linear functionals on Sobolev spaces with
   application to Fourier transforms and spline interpolation*, SIAM J. Numer. Anal. 7 (1970),
   112–124.
-* S. C. Brenner and L. R. Scott, *The Mathematical Theory of Finite Element Methods*, 3rd ed.,
+* S. C. Brenner and L. R. Scott, _The Mathematical Theory of Finite Element Methods_, 3rd ed.,
   Springer (2008), Lemma 4.3.8.
-* P. G. Ciarlet, *The Finite Element Method for Elliptic Problems*, North-Holland (1978),
+* P. G. Ciarlet, _The Finite Element Method for Elliptic Problems_, North-Holland (1978),
   Theorem 4.1.3.
 -/
 
@@ -79,9 +85,10 @@ private theorem tsupport_normed_ballBump_subset (hρ : 0 < ρ)
   (tsupport_normed_ballBump_subset_ball μ x₀ hρ).trans
     (Set.Nonempty.subset_of_forall_starConvex hne hstar)
 
-/-- Differentiating the error of the averaged Taylor polynomial of degree `d + j` along `j`
-directions gives the order-zero error of degree `d` of the differentiated function, which the
-order-zero estimate bounds by the top seminorm of `u` times the product of the direction norms. -/
+/-- Differentiating the error of the averaged Taylor polynomial of degree $`d + j` along {lean}`j`
+directions gives the order-zero error of degree {lean}`d` of the differentiated function, which the
+order-zero estimate bounds by the top seminorm of {lean}`u` times the product of the direction
+norms. -/
 private theorem norm_value_iteratedLineDerivL_sub_averagedTaylorPolynomialL_ballBump_le
     [Nonempty ι] (hb : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ ι)))
     (hne : (Ω : Set (EuclideanSpace ℝ ι)).Nonempty) (hρ : 0 < ρ)
@@ -102,7 +109,7 @@ private theorem norm_value_iteratedLineDerivL_sub_averagedTaylorPolynomialL_ball
   rw [← seminorm_succ_self_apply d le_rfl]
   exact seminorm_iteratedLineDerivL_le le_rfl j h u
 
-/-- The Bramble–Hilbert estimate with the degree written as `d + j`. -/
+/-- The Bramble–Hilbert estimate with the degree written as $`d + j`. -/
 private theorem seminorm_sub_averagedTaylorPolynomialL_ballBump_le_aux [Nonempty ι]
     (hb : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ ι)))
     (hne : (Ω : Set (EuclideanSpace ℝ ι)).Nonempty) (hρ : 0 < ρ)
@@ -165,11 +172,13 @@ private theorem averagedTaylorPolynomialL_ballBump_eq_self_of_isEmpty [IsEmpty �
   exact ⟨fun _ ↦ value k u x, const_mem_polynomialsDegLE ι m _,
     ae_of_all _ fun y ↦ congrArg (value k u) (Subsingleton.elim y x)⟩
 
-/-- **The Bramble–Hilbert lemma** (Brenner–Scott, Lemma 4.3.8). Let `Ω ⊆ ℝⁿ` be bounded and
-star-convex about every point of a ball of radius `ρ > 0`, with `diam Ω ≤ γ ρ`, and let `Q^m u`
-be the averaged Taylor polynomial of degree `m` of `u ∈ W^{m+1,p}(Ω)` against the normalized bump
-of that ball, for `1 ≤ p ≤ ∞`. Then for every `j ≤ m`,
-`|u - Q^m u|_{j,p} ≤ n^j (4γ)^n / (m+1-j)! · (diam Ω)^{m+1-j} · |u|_{m+1,p}`. -/
+/-- *The Bramble–Hilbert lemma* (Brenner–Scott, Lemma 4.3.8). Let $`\Omega \subseteq \mathbb{R}^n`
+be bounded and star-convex about every point of a ball of radius $`\rho > 0`, with
+$`\operatorname{diam} \Omega \le \gamma \rho`, and let $`Q^m u` be the averaged Taylor polynomial of
+degree {lean}`m` of $`u \in W^{m+1,p}(\Omega)` against the normalized bump of that ball, for
+$`1 \le p \le \infty`. Then for every $`j \le m`,
+$`|u - Q^m u|_{j,p} \le n^j (4\gamma)^n / (m+1-j)! \cdot (\operatorname{diam} \Omega)^{m+1-j} \cdot |u|_{m+1,p}`.
+-/
 theorem seminorm_sub_averagedTaylorPolynomialL_ballBump_le
     (hb : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ ι))) (hρ : 0 < ρ)
     (hstar : ∀ y ∈ ball x₀ ρ, StarConvex ℝ y (Ω : Set (EuclideanSpace ℝ ι)))
@@ -202,10 +211,10 @@ theorem seminorm_sub_averagedTaylorPolynomialL_ballBump_le
   rw [htop]
   ring
 
-/-- **The Bramble–Hilbert lemma for the full norm.** Under the hypotheses of
-`TauCeti.Wkp.seminorm_sub_averagedTaylorPolynomialL_ballBump_le`, the `W^{m+1,p}` norm of
-`u - Q^m u` is at most `√2 · (1 + ∑_{j ≤ m} c_j²)^{1/2} · |u|_{m+1,p}`, where
-`c_j = n^j (4γ)^n / (m+1-j)! · (diam Ω)^{m+1-j}`. -/
+/-- *The Bramble–Hilbert lemma for the full norm.* Under the hypotheses of
+{name}`TauCeti.Wkp.seminorm_sub_averagedTaylorPolynomialL_ballBump_le`, the $`W^{m+1,p}` norm of
+$`u - Q^m u` is at most $`\sqrt{2} \cdot (1 + \sum_{j \le m} c_j^2)^{1/2} \cdot |u|_{m+1,p}`, where
+$`c_j = n^j (4\gamma)^n / (m+1-j)! \cdot (\operatorname{diam} \Omega)^{m+1-j}`. -/
 theorem norm_sub_averagedTaylorPolynomialL_ballBump_le
     (hb : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ ι))) (hρ : 0 < ρ)
     (hstar : ∀ y ∈ ball x₀ ρ, StarConvex ℝ y (Ω : Set (EuclideanSpace ℝ ι)))
@@ -237,11 +246,11 @@ theorem norm_sub_averagedTaylorPolynomialL_ballBump_le
       grw [hsum]
       rw [Real.sqrt_mul (by positivity), Real.sqrt_sq (apply_nonneg _ _), mul_assoc]
 
-/-- **Polynomial approximation in `W^{m+1,p}`.** Under the hypotheses of
-`TauCeti.Wkp.seminorm_sub_averagedTaylorPolynomialL_ballBump_le`, the distance from `u` to the
-polynomial classes of degree at most `m` is at most
-`√2 · (1 + ∑_{j ≤ m} c_j²)^{1/2} · |u|_{m+1,p}`, where
-`c_j = n^j (4γ)^n / (m+1-j)! · (diam Ω)^{m+1-j}`. -/
+/-- *Polynomial approximation in $`W^{m+1,p}`.* Under the hypotheses of
+{name}`TauCeti.Wkp.seminorm_sub_averagedTaylorPolynomialL_ballBump_le`, the distance from {lean}`u`
+to the polynomial classes of degree at most {lean}`m` is at most
+$`\sqrt{2} \cdot (1 + \sum_{j \le m} c_j^2)^{1/2} \cdot |u|_{m+1,p}`, where
+$`c_j = n^j (4\gamma)^n / (m+1-j)! \cdot (\operatorname{diam} \Omega)^{m+1-j}`. -/
 theorem infDist_polynomialClasses_le
     (hb : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ ι))) (hρ : 0 < ρ)
     (hstar : ∀ y ∈ ball x₀ ρ, StarConvex ℝ y (Ω : Set (EuclideanSpace ℝ ι)))
@@ -255,14 +264,17 @@ theorem infDist_polynomialClasses_le
     ((dist_eq_norm _ _).trans_le
       (norm_sub_averagedTaylorPolynomialL_ballBump_le hb hρ hstar hdiam u))
 
-/-- **The Bramble–Hilbert lemma, uniform form.** Fix an additive Haar measure `μ` and an exponent
-`1 ≤ p ≤ ∞`. For a degree `m` and a chunkiness bound `γ` there is a constant `C ≥ 0` such that, on
-every bounded domain `Ω ⊆ ℝⁿ` star-convex about every point of some ball of radius `ρ > 0` with
-`diam Ω ≤ γ ρ`, every `u ∈ W^{m+1,p}(Ω)` has a polynomial `q` of degree at most `m` with
-`|u - q|_{j,p} ≤ C (diam Ω)^{m+1-j} |u|_{m+1,p}` for every `j ≤ m + 1`; `C` does not depend on
-`Ω`, the ball or `u`. The explicit constants of
-`TauCeti.Wkp.seminorm_sub_averagedTaylorPolynomialL_ballBump_le` depend only on `n`, `m`, `j`
-and `γ`; at the top order `j = m + 1`, subtracting `q` leaves the seminorm unchanged. -/
+/-- *The Bramble–Hilbert lemma, uniform form.* Fix an additive Haar measure {lean}`μ` and an
+exponent $`1 \le p \le \infty`. For a degree {lean}`m` and a chunkiness bound {lean}`γ` there is a
+constant $`C \ge 0` such that, on every bounded domain $`\Omega \subseteq \mathbb{R}^n` star-convex
+about every point of some ball of radius $`\rho > 0` with
+$`\operatorname{diam} \Omega \le \gamma \rho`, every $`u \in W^{m+1,p}(\Omega)` has a polynomial
+$`q` of degree at most {lean}`m` with
+$`|u - q|_{j,p} \le C (\operatorname{diam} \Omega)^{m+1-j} |u|_{m+1,p}` for every $`j \le m + 1`;
+$`C` does not depend on $`\Omega`, the ball or $`u`. The explicit constants of
+{name}`TauCeti.Wkp.seminorm_sub_averagedTaylorPolynomialL_ballBump_le` depend only on $`n`,
+{lean}`m`, $`j` and {lean}`γ`; at the top order $`j = m + 1`, subtracting $`q` leaves the seminorm
+unchanged. -/
 theorem exists_bramble_hilbert (m : ℕ) (γ : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (Ω : Opens (EuclideanSpace ℝ ι)) (x₀ : EuclideanSpace ℝ ι) (ρ : ℝ),
       Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ ι)) → 0 < ρ →
@@ -301,14 +313,16 @@ theorem exists_bramble_hilbert (m : ℕ) (γ : ℝ) :
 
 /-! ### Functional forms -/
 
-/-- **The Bramble–Hilbert lemma for invariant functions.** Under the hypotheses of
-`TauCeti.Wkp.seminorm_sub_averagedTaylorPolynomialL_ballBump_le`, let `ℓ` be a real function on
-`W^{m+1,p}(Ω)` with `ℓ v ≤ M ‖v‖` for every `v`, where `0 ≤ M`, that is unchanged by adding a
-polynomial class of degree at most `m`. Then `ℓ u ≤ M · C_BH · |u|_{m+1,p}`, where
-`C_BH = √2 · (1 + ∑_{j ≤ m} c_j²)^{1/2}` and `c_j = n^j (4γ)^n / (m+1-j)! · (diam Ω)^{m+1-j}`.
-Neither subadditivity nor homogeneity of `ℓ` is needed; a sublinear functional such as `‖f ·‖`
-for a bounded linear map `f` vanishing on the polynomial classes
-(`TauCeti.Wkp.le_opNorm_mul_seminorm`, Bramble–Hilbert's Theorem 2) is a special case. -/
+/-- *The Bramble–Hilbert lemma for invariant functions.* Under the hypotheses of
+{name}`TauCeti.Wkp.seminorm_sub_averagedTaylorPolynomialL_ballBump_le`, let {lean}`ℓ` be a real
+function on $`W^{m+1,p}(\Omega)` with $`\mathcal{l} v \le M \|v\|` for every $`v`, where $`0 \le M`,
+that is unchanged by adding a polynomial class of degree at most {lean}`m`. Then
+$`\ell(u) \le M \cdot C_{\mathrm{BH}} \cdot |u|_{m+1,p}`, where
+$`C_{\mathrm{BH}} = \sqrt{2} \cdot (1 + \sum_{j \le m} c_j^2)^{1/2}` and
+$`c_j = n^j (4\gamma)^n / (m+1-j)! \cdot (\operatorname{diam} \Omega)^{m+1-j}`. Neither
+subadditivity nor homogeneity of {lean}`ℓ` is needed; a sublinear functional such as $`\|f \cdot\|`
+for a bounded linear map $`f` vanishing on the polynomial classes
+({forward}`TauCeti.Wkp.le_opNorm_mul_seminorm`, Bramble–Hilbert's Theorem 2) is a special case. -/
 theorem le_mul_seminorm_of_le_mul_norm_of_add_eq
     (hb : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ ι))) (hρ : 0 < ρ)
     (hstar : ∀ y ∈ ball x₀ ρ, StarConvex ℝ y (Ω : Set (EuclideanSpace ℝ ι)))
@@ -331,11 +345,12 @@ theorem le_mul_seminorm_of_le_mul_norm_of_add_eq
       exact mul_le_mul_of_nonneg_left (norm_sub_averagedTaylorPolynomialL_ballBump_le hb hρ hstar
         hdiam u) hM
 
-/-- **The Bramble–Hilbert lemma for bounded linear maps** (Bramble–Hilbert, Theorem 2). Under the
-hypotheses of `TauCeti.Wkp.seminorm_sub_averagedTaylorPolynomialL_ballBump_le`, a bounded linear
-map `f` on `W^{m+1,p}(Ω)` that vanishes on the polynomial classes of degree at most `m` satisfies
-`‖f u‖ ≤ ‖f‖ · C_BH · |u|_{m+1,p}`, where `C_BH = √2 · (1 + ∑_{j ≤ m} c_j²)^{1/2}` and
-`c_j = n^j (4γ)^n / (m+1-j)! · (diam Ω)^{m+1-j}`. -/
+/-- *The Bramble–Hilbert lemma for bounded linear maps* (Bramble–Hilbert, Theorem 2). Under the
+hypotheses of {name}`TauCeti.Wkp.seminorm_sub_averagedTaylorPolynomialL_ballBump_le`, a bounded
+linear map {lean}`f` on $`W^{m+1,p}(\Omega)` that vanishes on the polynomial classes of degree at
+most {lean}`m` satisfies $`\|f(u)\| \le \|f\| \cdot C_{\mathrm{BH}} \cdot |u|_{m+1,p}`, where
+$`C_{\mathrm{BH}} = \sqrt{2} \cdot (1 + \sum_{j \le m} c_j^2)^{1/2}` and
+$`c_j = n^j (4\gamma)^n / (m+1-j)! \cdot (\operatorname{diam} \Omega)^{m+1-j}`. -/
 theorem le_opNorm_mul_seminorm {F : Type*} [SeminormedAddCommGroup F] [NormedSpace ℝ F]
     (hb : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ ι))) (hρ : 0 < ρ)
     (hstar : ∀ y ∈ ball x₀ ρ, StarConvex ℝ y (Ω : Set (EuclideanSpace ℝ ι)))
@@ -349,12 +364,13 @@ theorem le_opNorm_mul_seminorm {F : Type*} [SeminormedAddCommGroup F] [NormedSpa
   le_mul_seminorm_of_le_mul_norm_of_add_eq (ℓ := fun v ↦ ‖f v‖) hb hρ hstar hdiam
     (norm_nonneg f) f.le_opNorm (fun v r hr ↦ by rw [map_add, hf r hr, add_zero]) u
 
-/-- **The Bramble–Hilbert lemma for bounded bilinear maps** (Ciarlet, Theorem 4.1.3). Under the
-hypotheses of `TauCeti.Wkp.seminorm_sub_averagedTaylorPolynomialL_ballBump_le`, let `B` be a
-bounded bilinear map on `W^{m+1,p}(Ω) × W^{l+1,q}(Ω)` with `B r = 0` for every polynomial class
-`r` of degree at most `m` and `B u s = 0` for every polynomial class `s` of degree at most `l`.
-Then `‖B u v‖ ≤ ‖B‖ · C_BH(m) · C_BH(l) · |u|_{m+1,p} · |v|_{l+1,q}`, with `C_BH(m)` the
-constant of `TauCeti.Wkp.le_opNorm_mul_seminorm`. -/
+/-- *The Bramble–Hilbert lemma for bounded bilinear maps* (Ciarlet, Theorem 4.1.3). Under the
+hypotheses of {name}`TauCeti.Wkp.seminorm_sub_averagedTaylorPolynomialL_ballBump_le`, let {lean}`B`
+be a bounded bilinear map on $`W^{m+1,p}(\Omega) \times W^{l+1,q}(\Omega)` with $`B(r) = 0` for
+every polynomial class $`r` of degree at most {lean}`m` and $`B(u, s) = 0` for every polynomial
+class $`s` of degree at most {lean}`l`. Then
+$`\|B(u, v)\| \le \|B\| \cdot C_{\mathrm{BH}}(m) \cdot C_{\mathrm{BH}}(l) \cdot |u|_{m+1,p} \cdot |v|_{l+1,q}`,
+with $`C_{\mathrm{BH}}(m)` the constant of {name}`TauCeti.Wkp.le_opNorm_mul_seminorm`. -/
 theorem le_opNorm₂_mul_seminorm_mul_seminorm {F : Type*} [SeminormedAddCommGroup F]
     [NormedSpace ℝ F] {q : ℝ≥0∞} [Fact (1 ≤ q)]
     (hb : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ ι))) (hρ : 0 < ρ)

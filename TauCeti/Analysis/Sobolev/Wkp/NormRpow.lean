@@ -12,26 +12,30 @@ import TauCeti.Analysis.InnerProductSpace.Trace.OpNorm
 import TauCeti.Analysis.Sobolev.Wkp.LineDeriv.Basic
 import TauCeti.Analysis.Sobolev.WeakDeriv.NormRpow
 import TauCeti.MeasureTheory.Integral.NormRpow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Second-order Sobolev regularity of norm powers
 
-Let `E` be a real inner product space of finite dimension `d` with an additive Haar measure, and
-let `s` be real. Away from the origin the power `u(x) = ‖x‖ ^ s` has the Hessian
+Let $`E` be a real inner product space of finite dimension $`d` with an additive Haar measure, and
+let $`s` be real. Away from the origin the power $`u(x) = \|x\|^s` has the Hessian
 
-`D²u(x) w = s ‖x‖ ^ (s - 2) w + s (s - 2) ‖x‖ ^ (s - 4) ⟪x, w⟫ x`,
+$`D^2u(x)\, w = s \|x\|^{s - 2} w + s (s - 2) \|x\|^{s - 4} \langle x, w \rangle x`,
 
-of size comparable to `‖x‖ ^ (s - 2)`: its trace is `s (d + s - 2) ‖x‖ ^ (s - 2)`. This file
-shows that for `s > 2 - d` the classical Hessian is the weak Hessian across the origin
-(`TauCeti.Wkp.iteratedGradient_one_ae_eq_of_value_ae_eq_norm_rpow`), and that for `s ≠ 0` with
-`s > 2 - d`, on a bounded open set `Ω` containing the origin, `u` lies in `W^{2,p}(Ω)`,
-`1 ≤ p < ∞`, exactly when `(s - 2) p > -d` (`TauCeti.exists_wkp_two_value_ae_eq_norm_rpow_iff`).
-For `s < 2` this is the range `p < d / (2 - s)`.
+of size comparable to $`\|x\|^{s - 2}`: its trace is $`s (d + s - 2) \|x\|^{s - 2}`. This file shows
+that for $`s > 2 - d` the classical Hessian is the weak Hessian across the origin
+({forward}`TauCeti.Wkp.iteratedGradient_one_ae_eq_of_value_ae_eq_norm_rpow`), and that for
+$`s \ne 0` with $`s > 2 - d`, on a bounded open set $`\Omega` containing the origin, $`u` lies in
+$`W^{2,p}(\Omega)`, $`1 \le p < \infty`, exactly when $`(s - 2) p > -d`
+({forward}`TauCeti.exists_wkp_two_value_ae_eq_norm_rpow_iff`). For $`s < 2` this is the range
+$`p < d / (2 - s)`.
 
-The weak first derivatives are the classical ones by `TauCeti.hasWeakFDerivOn_norm_rpow`. The
-coordinates `s ‖x‖ ^ (s - 2) ⟪x, v⟫` of the gradient are weakly differentiable with their
-classical derivatives by `TauCeti.hasWeakFDerivOn_norm_rpow_mul_inner`, which needs
-`s - 2 > -d`, and uniqueness of weak derivatives identifies the weak Hessian.
+The weak first derivatives are the classical ones by {name}`TauCeti.hasWeakFDerivOn_norm_rpow`. The
+coordinates $`s \|x\|^{s - 2} \langle x, v \rangle` of the gradient are weakly differentiable with
+their classical derivatives by {name}`TauCeti.hasWeakFDerivOn_norm_rpow_mul_inner`, which needs
+$`s - 2 > -d`, and uniqueness of weak derivatives identifies the weak Hessian.
 -/
 
 public section
@@ -45,8 +49,9 @@ open scoped RealInnerProductSpace ENNReal
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {s : ℝ}
 
-/-- Away from the origin, the entries of the Hessian of `‖x‖ ^ s`:
-`⟪D²u(x) w, v⟫ = s ‖x‖ ^ (s - 2) ⟪w, v⟫ + s (s - 2) ‖x‖ ^ (s - 4) ⟪x, w⟫ ⟪x, v⟫`. -/
+/-- Away from the origin, the entries of the Hessian of $`\|x\|^s`:
+$`\langle D^2u(x)\, w, v \rangle = s \|x\|^{s - 2} \langle w, v \rangle + s (s - 2) \|x\|^{s - 4} \langle x, w \rangle \langle x, v \rangle`.
+-/
 private theorem inner_normRpowHessian_apply (x v w : E) :
     ⟪((s * ‖x‖ ^ (s - 2)) • ContinuousLinearMap.id ℝ E +
         (s * (s - 2) * ‖x‖ ^ (s - 4)) • (innerSL ℝ x).smulRight x) w, v⟫ =
@@ -62,10 +67,11 @@ private theorem inner_normRpowHessian_apply (x v w : E) :
 variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] {μ : Measure E}
   [μ.IsAddHaarMeasure] {Ω : Opens E} {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **The weak Hessian of a norm power.** For `s > 2 - dim E`, the weak Hessian of an element of
-`W^{2,p}(Ω)` equal to `‖x‖ ^ s` is, almost everywhere on `Ω`, its classical Hessian
-`w ↦ s ‖x‖ ^ (s - 2) w + s (s - 2) ‖x‖ ^ (s - 4) ⟪x, w⟫ x`, although that Hessian is only defined
-away from the origin and, for `s < 2` with `s ≠ 0`, is unbounded there. -/
+/-- *The weak Hessian of a norm power.* For $`s > 2 - \dim E`, the weak Hessian of an element of
+$`W^{2,p}(\Omega)` equal to $`\|x\|^s` is, almost everywhere on {lean}`Ω`, its classical Hessian
+$`w \mapsto s \|x\|^{s - 2} w + s (s - 2) \|x\|^{s - 4} \langle x, w \rangle x`, although that
+Hessian is only defined away from the origin and, for $`s < 2` with $`s \ne 0`, is unbounded there.
+-/
 theorem Wkp.iteratedGradient_one_ae_eq_of_value_ae_eq_norm_rpow
     (hs : 2 - (Module.finrank ℝ E : ℝ) < s) (W : Wkp μ Ω p 2)
     (hW : Wkp.value 2 W =ᵐ[μ.restrict Ω] fun x => ‖x‖ ^ s) :
@@ -102,9 +108,9 @@ theorem Wkp.iteratedGradient_one_ae_eq_of_value_ae_eq_norm_rpow
   simpa only [OrthonormalBasis.coe_toBasis, ContinuousLinearMap.coe_coe] using hx i j
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- The classical Hessian of `‖x‖ ^ s` has operator norm at least
-`|s| (dim E + s - 2) / dim E ‖x‖ ^ (s - 2)` away from the origin, since its trace is
-`s (dim E + s - 2) ‖x‖ ^ (s - 2)`. -/
+/-- The classical Hessian of $`\|x\|^s` has operator norm at least
+$`|s| (\dim E + s - 2) / \dim E \|x\|^{s - 2}` away from the origin, since its trace is
+$`s (\dim E + s - 2) \|x\|^{s - 2}`. -/
 private theorem le_norm_normRpowHessian (hs : 2 - (Module.finrank ℝ E : ℝ) < s) {x : E}
     (hx : x ≠ 0) :
     |s| * (Module.finrank ℝ E + s - 2) / Module.finrank ℝ E * ‖x‖ ^ (s - 2) ≤
@@ -139,9 +145,10 @@ private theorem le_norm_normRpowHessian (hs : 2 - (Module.finrank ℝ E : ℝ) <
   rw [div_mul_eq_mul_div, div_le_iff₀ hd]
   linarith
 
-/-- **Norm powers in `W^{2,p}`.** Let `Ω` be a bounded open set and `1 ≤ p < ∞`. If
-`(s - 2) p > -dim E`, then `x ↦ ‖x‖ ^ s` lies in `W^{2,p}(Ω)`: its derivatives of orders `0`, `1`
-and `2` are bounded by multiples of `‖x‖ ^ s`, `‖x‖ ^ (s - 1)` and `‖x‖ ^ (s - 2)`. -/
+/-- *Norm powers in $`W^{2,p}`.* Let {lean}`Ω` be a bounded open set and $`1 \le p < \infty`. If
+$`(s - 2) p > -\dim E`, then $`x \mapsto \|x\|^s` lies in $`W^{2,p}(\Omega)`: its derivatives of
+orders $`0`, $`1` and $`2` are bounded by multiples of $`\|x\|^s`, $`\|x\|^{s - 1}` and
+$`\|x\|^{s - 2}`. -/
 theorem exists_wkp_two_value_ae_eq_norm_rpow (hb : Bornology.IsBounded (Ω : Set E))
     (hp : p ≠ ∞) (h : -(Module.finrank ℝ E : ℝ) < (s - 2) * p.toReal) :
     ∃ W : Wkp μ Ω p 2, Wkp.value 2 W =ᵐ[μ.restrict Ω] fun x => ‖x‖ ^ s := by
@@ -181,10 +188,11 @@ theorem exists_wkp_two_value_ae_eq_norm_rpow (hb : Bornology.IsBounded (Ω : Set
   simp only [smul_apply, innerSL_apply_apply, smul_eq_mul, Pi.smul_apply]
   ring
 
-/-- **Norm powers in `W^{2,p}` near the origin.** Let `Ω` be a bounded open set containing the
-origin, `1 ≤ p < ∞`, and `s ≠ 0` with `s > 2 - dim E`. Then `x ↦ ‖x‖ ^ s` lies in `W^{2,p}(Ω)`
-exactly when `(s - 2) p > -dim E`, that is when `p < dim E / (2 - s)` for `s < 2`, and for every
-`p` when `s ≥ 2`. Its weak Hessian has size comparable to `‖x‖ ^ (s - 2)`. -/
+/-- *Norm powers in $`W^{2,p}` near the origin.* Let {lean}`Ω` be a bounded open set containing the
+origin, $`1 \le p < \infty`, and $`s \ne 0` with $`s > 2 - \dim E`. Then $`x \mapsto \|x\|^s` lies
+in $`W^{2,p}(\Omega)` exactly when $`(s - 2) p > -\dim E`, that is when $`p < \dim E / (2 - s)` for
+$`s < 2`, and for every {lean}`p` when $`s \ge 2`. Its weak Hessian has size comparable to
+$`\|x\|^{s - 2}`. -/
 theorem exists_wkp_two_value_ae_eq_norm_rpow_iff (hb : Bornology.IsBounded (Ω : Set E))
     (hp : p ≠ ∞) (h0 : (0 : E) ∈ Ω) (hs0 : s ≠ 0) (hs : 2 - (Module.finrank ℝ E : ℝ) < s) :
     (∃ W : Wkp μ Ω p 2, Wkp.value 2 W =ᵐ[μ.restrict Ω] fun x => ‖x‖ ^ s) ↔

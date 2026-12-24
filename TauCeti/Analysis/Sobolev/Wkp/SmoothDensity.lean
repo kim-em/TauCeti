@@ -8,37 +8,41 @@ module
 public import TauCeti.Analysis.Sobolev.Wkp.ApproximateIdentity
 
 import TauCeti.Analysis.Calculus.BumpFunction.Convolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth density in whole-space Sobolev spaces
 
-For `1 ≤ p < ∞`, the elements of `W^{k,p}(ℝⁿ)` with a smooth representative are dense in
-the full Sobolev norm, at every natural order `k`. The ambient space can be any finite-dimensional
-real inner product space with an additive Haar measure.
+For $`1 \le p < \infty`, the elements of $`W^{k,p}(\mathbb{R}^n)` with a smooth representative are
+dense in the full Sobolev norm, at every natural order $`k`. The ambient space can be any
+finite-dimensional real inner product space with an additive Haar measure.
 
 The Sobolev mollifier averages translations of the entire weak-derivative graph. Its value is
 represented by the classical convolution with a smooth compactly supported kernel, even when
 the original function has no compact support. Thus its smoothness and its convergence hold
 simultaneously: the approximation controls every recorded weak derivative, rather than only
-the value in `Lᵖ`.
+the value in $`L^p`.
 
 The approximating smooth functions need not have compact support. Density of test functions
 in the higher-order spaces and smooth density on arbitrary open domains are separate results.
 
 ## Main declarations
 
-* `TauCeti.Wkp.exists_contDiff_ae_eq_value_normedBumpL_norm_le`: a smooth representative of
+* {forward}`TauCeti.Wkp.exists_contDiff_ae_eq_value_normedBumpL_norm_le`: a smooth representative of
   each whole-space Sobolev mollification, preserving uniform bounds of the original value.
-* `TauCeti.Wkp.exists_contDiff_approximation_norm_le`: a sequence of smooth representatives whose
-  Sobolev classes converge in the full graph norm, preserving uniform bounds.
-* `TauCeti.Wkp.dense_contDiff_representatives`: smooth density in the whole-space Sobolev norm.
+* {forward}`TauCeti.Wkp.exists_contDiff_approximation_norm_le`: a sequence of smooth representatives
+  whose Sobolev classes converge in the full graph norm, preserving uniform bounds.
+* {forward}`TauCeti.Wkp.dense_contDiff_representatives`: smooth density in the whole-space Sobolev
+  norm.
 
 ## References
 
-L. C. Evans, *Partial Differential Equations*, §5.3.1. The formal construction uses
-`TauCeti.Wkp.normedBumpL`, `TauCeti.normedBumpLp_ae_eq_convolution` and
-`ContDiffBump.norm_normed_convolution_le`, together with Mathlib's
-`HasCompactSupport.contDiff_convolution_left`.
+L. C. Evans, _Partial Differential Equations_, §5.3.1. The formal construction uses
+{name}`TauCeti.Wkp.normedBumpL`, {name}`TauCeti.normedBumpLp_ae_eq_convolution` and
+{name}`ContDiffBump.norm_normed_convolution_le`, together with Mathlib's
+{name}`HasCompactSupport.contDiff_convolution_left`.
 -/
 
 public section
@@ -95,8 +99,8 @@ theorem exists_contDiff_approximation_norm_le (hp : p ≠ ∞) (k : ℕ) (u : Wk
   exact ⟨fun j ↦ normedBumpL hp (phi j) k u, f, hf, hae,
     fun R hR j ↦ hnorm j R hR, tendsto_normedBumpL hp hphi k u⟩
 
-/-- Smooth representatives are dense in `W^{k,p}(ℝⁿ)` for `1 ≤ p < ∞`, with density measured
-in the full Sobolev norm, including every recorded weak derivative. -/
+/-- Smooth representatives are dense in $`W^{k,p}(\mathbb{R}^n)` for $`1 \le p < \infty`, with
+density measured in the full Sobolev norm, including every recorded weak derivative. -/
 theorem dense_contDiff_representatives (hp : p ≠ ∞) (k : ℕ) :
     Dense {u : Wkp mu ⊤ p k | ∃ f : E → ℝ, ContDiff ℝ (⊤ : ℕ∞) f ∧
       (value k u : E → ℝ) =ᵐ[mu.restrict (⊤ : Opens E)] f} := by

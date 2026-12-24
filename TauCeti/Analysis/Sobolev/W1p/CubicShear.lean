@@ -10,35 +10,44 @@ public import TauCeti.Analysis.Sobolev.W1p.Basic
 import TauCeti.Analysis.Sobolev.W1p.ContDiff
 import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 import TauCeti.Analysis.Matrix.Contraction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The cubic shear: an `Lᵖ` isometry that is unbounded on `W^{1,p}`
+# The cubic shear: an $`L^p` isometry that is unbounded on $`W^{1,p}`
 
-The cubic shear `φ(x, y) = (x, y + x³)` of the plane `ℝ²`, the shear `TauCeti.planeShear (· ^ 3)`,
-is a smooth diffeomorphism with Jacobian determinant `1`, so it preserves Lebesgue measure
-(`TauCeti.measurePreserving_planeShear`) and pullback `f ↦ f ∘ φ` is a linear isometry of every
-`Lᵖ(ℝ²)`, `1 ≤ p ≤ ∞` (Mathlib's `MeasureTheory.Lp.compMeasurePreservingₗᵢ`).
+The cubic shear $`\varphi(x, y) = (x, y + x^3)` of the plane $`\mathbb{R}^2`, the shear
+{lean}`TauCeti.planeShear (· ^ 3)`, is a smooth diffeomorphism with Jacobian determinant $`1`, so it
+preserves Lebesgue measure ({name}`TauCeti.measurePreserving_planeShear`) and pullback
+$`f \mapsto f \circ \varphi` is a linear isometry of every $`L^p(\mathbb{R}^2)`,
+$`1 \le p \le \infty` (Mathlib's {name}`MeasureTheory.Lp.compMeasurePreservingₗᵢ`).
 
 Its derivative is not bounded, and pullback is not bounded on the first-order Sobolev space
-`W^{1,p}(ℝ²)` for any `1 ≤ p ≤ ∞` (`TauCeti.W1p.not_exists_bound_comp_planeShear_cube`); in
-particular no bounded operator on `W^{1,p}(ℝ²)` acts by `u ↦ u ∘ φ`
-(`TauCeti.W1p.not_exists_continuousLinearMap_comp_planeShear_cube`). The reason is the chain rule
-`∂ₓ(f ∘ φ) = (∂ₓf) ∘ φ + 3x² (∂_y f) ∘ φ` (`TauCeti.fderiv_comp_planeShear_apply`):
-translating a fixed smooth compactly supported `f` with `∂_y f ≠ 0` to `x ≈ k` leaves its
-`W^{1,p}` norm unchanged, while the `Lᵖ` norm of `∂ₓ(f ∘ φ)` grows like `3k²`.
+$`W^{1,p}(\mathbb{R}^2)` for any $`1 \le p \le \infty`
+({forward}`TauCeti.W1p.not_exists_bound_comp_planeShear_cube`); in particular no bounded operator on
+$`W^{1,p}(\mathbb{R}^2)` acts by $`u \mapsto u \circ \varphi`
+({forward}`TauCeti.W1p.not_exists_continuousLinearMap_comp_planeShear_cube`). The reason is the
+chain rule
+$`\partial_x(f \circ \varphi) = (\partial_x f) \circ \varphi + 3x^2 (\partial_y f) \circ \varphi`
+({name}`TauCeti.fderiv_comp_planeShear_apply`): translating a fixed smooth compactly supported $`f`
+with $`\partial_y f \ne 0` to $`x \approx k` leaves its $`W^{1,p}` norm unchanged, while the $`L^p`
+norm of $`\partial_x(f \circ \varphi)` grows like $`3k^2`.
 
-So a bound on the Jacobian determinant alone controls `Lᵖ` norms but not Sobolev norms: the
-coordinate-change estimates for Sobolev, Bessel-potential and Besov spaces on `ℝⁿ` need
-uniform bounds on the derivatives of the diffeomorphism. The derivative of `φ` is bounded on
-bounded sets, so for a bounded open `V` pullback is bounded from `W^{1,p}(V)` to `W^{1,p}(φ⁻¹V)`
-(`TauCeti.W1p.compMeasurePreservingL`); the failure is a phenomenon at infinity.
+So a bound on the Jacobian determinant alone controls $`L^p` norms but not Sobolev norms: the
+coordinate-change estimates for Sobolev, Bessel-potential and Besov spaces on $`\mathbb{R}^n` need
+uniform bounds on the derivatives of the diffeomorphism. The derivative of $`\varphi` is bounded on
+bounded sets, so for a bounded open $`V` pullback is bounded from $`W^{1,p}(V)` to
+$`W^{1,p}(\varphi^{-1}V)`
+({name (scope := "TauCeti.Analysis.Sobolev.W1p.MeasurePreserving")}`TauCeti.W1p.compMeasurePreservingL`);
+the failure is a phenomenon at infinity.
 
 ## Main declarations
 
-* `TauCeti.W1p.not_exists_bound_comp_planeShear_cube`: no inequality `‖u ∘ φ‖ ≤ C ‖u‖` holds on
-  `W^{1,p}(ℝ²)`.
-* `TauCeti.W1p.not_exists_continuousLinearMap_comp_planeShear_cube`: pullback by `φ` is not a
-  bounded operator on `W^{1,p}(ℝ²)`.
+* {forward}`TauCeti.W1p.not_exists_bound_comp_planeShear_cube`: no inequality
+  $`\|u \circ \varphi\| \le C \|u\|` holds on $`W^{1,p}(\mathbb{R}^2)`.
+* {forward}`TauCeti.W1p.not_exists_continuousLinearMap_comp_planeShear_cube`: pullback by $`\varphi`
+  is not a bounded operator on $`W^{1,p}(\mathbb{R}^2)`.
 -/
 
 public section
@@ -50,12 +59,13 @@ namespace TauCeti
 open MeasureTheory Set Filter TopologicalSpace
 open scoped ENNReal Gradient ContDiff Topology
 
-/-! ### Unboundedness on `W^{1,p}` -/
+/-! ### Unboundedness on $`W^{1,p}` -/
 
-/-- The pointwise form of the growth estimate: for `f` supported in the ball of radius `R` and
-`R ≤ k`, translating by `k` in the first coordinate and pulling back by the cubic shear gives
-`3 (k - R)² |∂_y f| ≤ ‖∇g‖ + ‖∇f‖` at the shifted point, where `g(w) = f (φ w - k e₀)`.
-Only differentiability of `f` at the shifted point is needed. -/
+/-- The pointwise form of the growth estimate: for {lean}`f` supported in the ball of radius
+{lean}`R` and $`R \le k`, translating by {lean}`k` in the first coordinate and pulling back by the
+cubic shear gives $`3 (k - R)^2 |\partial_y f| \le \|\nabla g\| + \|\nabla f\|` at the shifted
+point, where $`g(w) = f(\varphi(w) - k e_0)`. Only differentiability of {lean}`f` at the shifted
+point is needed. -/
 private theorem norm_smul_fderiv_single_le {f : EuclideanSpace ℝ (Fin 2) → ℝ}
     {R k : ℝ} (hR : tsupport f ⊆ Metric.closedBall 0 R) (hk : R ≤ k)
     (w : EuclideanSpace ℝ (Fin 2))
@@ -99,9 +109,10 @@ section Sobolev
 
 variable {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **The growth estimate.** Translate a `C¹` function `f` supported in the ball of radius `R` by
-`k ≥ R` in the first coordinate and pull it back by the cubic shear. The `Lᵖ` norm of the gradient
-of the result, plus that of `∇f`, is at least `3 (k - R)²` times the `Lᵖ` norm of `∂_y f`. -/
+/-- *The growth estimate.* Translate a $`C^1` function {lean}`f` supported in the ball of radius
+{lean}`R` by $`k \ge R` in the first coordinate and pull it back by the cubic shear. The $`L^p` norm
+of the gradient of the result, plus that of $`\nabla f`, is at least $`3 (k - R)^2` times the $`L^p`
+norm of $`\partial_y f`. -/
 private theorem ofReal_mul_eLpNorm_fderiv_le {f : EuclideanSpace ℝ (Fin 2) → ℝ}
     (hf : ContDiff ℝ 1 f) {R k : ℝ} (hR : tsupport f ⊆ Metric.closedBall 0 R) (hk : R ≤ k) :
     ENNReal.ofReal (3 * (k - R) ^ 2) *
@@ -139,7 +150,7 @@ private theorem ofReal_mul_eLpNorm_fderiv_le {f : EuclideanSpace ℝ (Fin 2) →
           eLpNorm_norm _ (measurable_gradient f).aestronglyMeasurable]
 
 /-- A smooth compactly supported function on the plane, supported in the closed ball of radius
-`2`, whose derivative in the second coordinate direction is `1` at the origin. -/
+$`2`, whose derivative in the second coordinate direction is $`1` at the origin. -/
 private theorem exists_testFunction : ∃ f : EuclideanSpace ℝ (Fin 2) → ℝ, ContDiff ℝ ∞ f ∧
     HasCompactSupport f ∧ tsupport f ⊆ Metric.closedBall 0 2 ∧
     fderiv ℝ f 0 (EuclideanSpace.single 1 1) = 1 := by
@@ -153,9 +164,10 @@ private theorem exists_testFunction : ∃ f : EuclideanSpace ℝ (Fin 2) → ℝ
   rw [hev.fderiv_eq, y.fderiv]
   simp [y]
 
-/-- **The lower bound from a putative pullback estimate.** If `‖u ∘ φ‖ ≤ C ‖u‖` on `W^{1,p}(ℝ²)`,
-then testing it on the translate by `k e₀` of a smooth function `f` supported in the ball of
-radius `R ≤ k` bounds `3 (k - R)²` times the `Lᵖ` norm of `∂_y f` independently of `k`. -/
+/-- *The lower bound from a putative pullback estimate.* If $`\|u \circ \varphi\| \le C \|u\|` on
+$`W^{1,p}(\mathbb{R}^2)`, then testing it on the translate by $`k e_0` of a smooth function
+{lean}`f` supported in the ball of radius $`R \le k` bounds $`3 (k - R)^2` times the $`L^p` norm of
+$`\partial_y f` independently of {lean}`k`. -/
 private theorem mul_toReal_eLpNorm_fderiv_le_of_bound {C : ℝ}
     (hC : ∀ u v : W1p (volume : Measure (EuclideanSpace ℝ (Fin 2))) ⊤ p,
       W1p.value v =ᵐ[volume] W1p.value u ∘ planeShear (· ^ 3) → ‖v‖ ≤ C * ‖u‖)
@@ -218,9 +230,10 @@ private theorem mul_toReal_eLpNorm_fderiv_le_of_bound {C : ℝ}
     ENNReal.toReal_add hgtop hF₁top, ← hv1] at hkey
   linarith
 
-/-- **Pullback by the cubic shear is unbounded on `W^{1,p}(ℝ²)`.** For every `1 ≤ p ≤ ∞` there is
-no constant `C` with `‖u ∘ φ‖ ≤ C ‖u‖` for all `u` in `W^{1,p}(ℝ²)` such that `u ∘ φ` is again in
-`W^{1,p}(ℝ²)`, although `φ` preserves Lebesgue measure. -/
+/-- *Pullback by the cubic shear is unbounded on $`W^{1,p}(\mathbb{R}^2)`.* For every
+$`1 \le p \le \infty` there is no constant $`C` with $`\|u \circ \varphi\| \le C \|u\|` for all $`u`
+in $`W^{1,p}(\mathbb{R}^2)` such that $`u \circ \varphi` is again in $`W^{1,p}(\mathbb{R}^2)`,
+although $`\varphi` preserves Lebesgue measure. -/
 theorem W1p.not_exists_bound_comp_planeShear_cube :
     ¬ ∃ C : ℝ, ∀ u v : W1p (volume : Measure (EuclideanSpace ℝ (Fin 2))) ⊤ p,
       W1p.value v =ᵐ[volume] W1p.value u ∘ planeShear (· ^ 3) → ‖v‖ ≤ C * ‖u‖ := by
@@ -255,8 +268,9 @@ theorem W1p.not_exists_bound_comp_planeShear_cube :
     mul_le_mul_of_nonneg_left (le_self_pow₀ hM two_ne_zero) (by positivity)
   linarith
 
-/-- **Pullback by the cubic shear is not a bounded operator on `W^{1,p}(ℝ²)`**, for any
-`1 ≤ p ≤ ∞`: no continuous linear map `T` on `W^{1,p}(ℝ²)` satisfies `T u = u ∘ φ`. -/
+/-- *Pullback by the cubic shear is not a bounded operator on $`W^{1,p}(\mathbb{R}^2)`*, for any
+$`1 \le p \le \infty`: no continuous linear map $`T` on $`W^{1,p}(\mathbb{R}^2)` satisfies
+$`T u = u \circ \varphi`. -/
 theorem W1p.not_exists_continuousLinearMap_comp_planeShear_cube :
     ¬ ∃ T : W1p (volume : Measure (EuclideanSpace ℝ (Fin 2))) ⊤ p →L[ℝ]
         W1p (volume : Measure (EuclideanSpace ℝ (Fin 2))) ⊤ p,

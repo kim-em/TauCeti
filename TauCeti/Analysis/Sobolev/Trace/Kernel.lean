@@ -11,51 +11,59 @@ import TauCeti.Analysis.Sobolev.W1p.HyperplaneReflection
 import TauCeti.Analysis.Sobolev.W1p.MeasurePreserving
 import TauCeti.Analysis.Sobolev.Wkp.Translation
 import TauCeti.Analysis.SpecialFunctions.SmoothTransition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The kernel of the half-space trace
 
-Let `H = TauCeti.normalHalfSpace a = {x | a < x.fst}` in the Euclidean product `ℝ × E`. This file
-identifies the functions of zero trace on `H` with the closure of the test functions:
+Let $`H` = {forward_lean (ns := TauCeti)}`TauCeti.normalHalfSpace a`
+$`= \{x \mid a < \operatorname{fst}(x)\}` in the Euclidean product $`\mathbb{R} \times E`. This file
+identifies the functions of zero trace on $`H` with the closure of the test functions:
 
-`ker (Tr : W^{1,p}(H) → Lᵖ(E)) = W^{1,p}_0(H)` for every `1 ≤ p < ∞`.
+$`\ker (\operatorname{Tr} : W^{1,p}(H) \to L^p(E)) = W^{1,p}_0(H)` for every $`1 \le p < \infty`.
 
-The inclusion `W^{1,p}_0(H) ⊆ ker Tr` is `TauCeti.W1p.halfSpaceTrace_eq_zero_of_w1p0`, and
-`TauCeti.W1p.extendByZeroₗᵢ_mem_w1pSubmodule_iff_halfSpaceTrace_eq_zero` says that `Tr u = 0`
-exactly when the extension of `u` by zero is a Sobolev function on `ℝ × E`. The remaining step,
-proved here for every `1 ≤ p < ∞`, is that a function on `H` whose extension by zero lies in
-`W^{1,p}(ℝ × E)` belongs to `W^{1,p}_0(H)`.
+The inclusion $`W^{1,p}_0(H) \subseteq \ker \operatorname{Tr}` is
+{name}`TauCeti.W1p.halfSpaceTrace_eq_zero_of_w1p0`, and
+{name}`TauCeti.W1p.extendByZeroₗᵢ_mem_w1pSubmodule_iff_halfSpaceTrace_eq_zero` says that
+$`\operatorname{Tr} u = 0` exactly when the extension of $`u` by zero is a Sobolev function on
+$`\mathbb{R} \times E`. The remaining step, proved here for every $`1 \le p < \infty`, is that a
+function on $`H` whose extension by zero lies in $`W^{1,p}(\mathbb{R} \times E)` belongs to
+$`W^{1,p}_0(H)`.
 
 ## The argument
 
-Let `w ∈ W^{1,p}(ℝ × E)` vanish off `H`. For `s > 0`, translating `w` by `s` in the normal
-direction gives a function vanishing on the layer `{x.fst < a + s}`. There it is unchanged by the
-smooth cutoff `TauCeti.normalCutoff a (2 / s)` of the normal coordinate, which vanishes for
-`x.fst ≤ a + s / 2` and is one for `x.fst ≥ a + s`. So the translate is a whole-space Sobolev
-function times a bounded cutoff supported in `H`, and such functions lie in `W^{1,p}_0(H)`
-(`TauCeti.W1p.restrictL_contDiffSMul_mem_w1p0Submodule`). As `s → 0` the translates converge to
-`w` in `W^{1,p}(ℝ × E)` (`TauCeti.Wkp.continuous_translate`), so the restriction of `w` to `H`
-lies in the closed subspace `W^{1,p}_0(H)`.
+Let $`w \in W^{1,p}(\mathbb{R} \times E)` vanish off $`H`. For $`s > 0`, translating $`w` by $`s` in
+the normal direction gives a function vanishing on the layer
+$`\{x \mid \operatorname{fst}(x) < a + s\}`. There it is unchanged by the smooth cutoff
+{forward_lean}`TauCeti.normalCutoff a (2 / s)` of the normal coordinate, which vanishes for
+$`\operatorname{fst}(x) \le a + s / 2` and is one for $`\operatorname{fst}(x) \ge a + s`. So the
+translate is a whole-space Sobolev function times a bounded cutoff supported in $`H`, and such
+functions lie in $`W^{1,p}_0(H)` ({name}`TauCeti.W1p.restrictL_contDiffSMul_mem_w1p0Submodule`). As
+$`s \to 0` the translates converge to $`w` in $`W^{1,p}(\mathbb{R} \times E)`
+({name}`TauCeti.Wkp.continuous_translate`), so the restriction of $`w` to $`H` lies in the closed
+subspace $`W^{1,p}_0(H)`.
 
 ## Main declarations
 
-* `TauCeti.W1p.restrictL_mem_w1p0Submodule_normalHalfSpace`: a function in `W^{1,p}(ℝ × E)`
-  vanishing off `H` restricts to a function in `W^{1,p}_0(H)`.
-* `TauCeti.W1p.normalReflectionOddPart`: the odd part of a whole-space Sobolev function
+* {forward}`TauCeti.W1p.restrictL_mem_w1p0Submodule_normalHalfSpace`: a function in
+  $`W^{1,p}(\mathbb{R} \times E)` vanishing off $`H` restricts to a function in $`W^{1,p}_0(H)`.
+* {forward}`TauCeti.W1p.normalReflectionOddPart`: the odd part of a whole-space Sobolev function
   with respect to reflection at the boundary hyperplane.
-* `TauCeti.W1p.restrictL_mem_w1p0Submodule_normalHalfSpace_of_odd`: a function in
-  `W^{1,p}(ℝ × E)` that is odd with respect to the reflection in the boundary hyperplane restricts
-  to a function in `W^{1,p}_0(H)`, the case of the normal `(1, 0)` of
-  `TauCeti.W1p.restrictL_mem_w1p0Submodule_of_odd`.
-* `TauCeti.W1p.mem_w1p0Submodule_normalHalfSpace_iff`: `u ∈ W^{1,p}_0(H)` if and only if its
-  extension by zero lies in `W^{1,p}(ℝ × E)`.
-* `TauCeti.W1p.mem_w1p0Submodule_iff_halfSpaceTrace_eq_zero` and
-  `TauCeti.W1p.ker_halfSpaceTrace`: the kernel of the half-space trace is `W^{1,p}_0(H)`.
+* {forward}`TauCeti.W1p.restrictL_mem_w1p0Submodule_normalHalfSpace_of_odd`: a function in
+  $`W^{1,p}(\mathbb{R} \times E)` that is odd with respect to the reflection in the boundary
+  hyperplane restricts to a function in $`W^{1,p}_0(H)`, the case of the normal $`(1, 0)` of
+  {name}`TauCeti.W1p.restrictL_mem_w1p0Submodule_of_odd`.
+* {forward}`TauCeti.W1p.mem_w1p0Submodule_normalHalfSpace_iff`: $`u \in W^{1,p}_0(H)` if and only if
+  its extension by zero lies in $`W^{1,p}(\mathbb{R} \times E)`.
+* {forward}`TauCeti.W1p.mem_w1p0Submodule_iff_halfSpaceTrace_eq_zero` and
+  {forward}`TauCeti.W1p.ker_halfSpaceTrace`: the kernel of the half-space trace is $`W^{1,p}_0(H)`.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, §5.5, Theorem 2 (functions of zero trace).
-* H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*,
+* L. C. Evans, _Partial Differential Equations_, §5.5, Theorem 2 (functions of zero trace).
+* H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_,
   Proposition 9.18 and its proof.
 -/
 
@@ -73,8 +81,8 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {p : ENNReal} [Fact (1 ≤ p)]
 
-/-- The translate `x ↦ w (x - (s, 0))` of a whole-space Sobolev function by `s` in the normal
-direction. -/
+/-- The translate $`x \mapsto w (x - (s, 0))` of a whole-space Sobolev function by {lean}`s` in the
+normal direction. -/
 private def normalTranslate (s : ℝ) (w : W1p (volume : Measure (WithLp 2 (ℝ × E))) ⊤ p) :
     W1p (volume : Measure (WithLp 2 (ℝ × E))) ⊤ p :=
   W1p.translate (Omega := ⊤) (V := ⊤) (h := WithLp.toLp 2 (-s, (0 : E))) (fun _ _ => by simp) w
@@ -88,9 +96,10 @@ private theorem value_normalTranslate_ae (s : ℝ)
     W1p.value_translate_ae (Omega := ⊤) (V := ⊤) (h := WithLp.toLp 2 (-s, (0 : E)))
       (fun _ _ => by simp) w
 
-/-- Translating a function that vanishes off the half-space by `s > 0` into it makes it vanish on
-the layer `{x.fst < a + s}`. The boundary-layer cutoff of slope `2 / s` is one on
-`{a + s ≤ x.fst}`, so multiplying the translate by it leaves the translate unchanged. -/
+/-- Translating a function that vanishes off the half-space by $`s > 0` into it makes it vanish on
+the layer $`\{x \mid \operatorname{fst}(x) < a + s\}`. The boundary-layer cutoff of slope $`2 / s`
+is one on $`\{a + s \le \operatorname{fst}(x)\}`, so multiplying the translate by it leaves the
+translate unchanged. -/
 private theorem contDiffSMul_normalCutoff_normalTranslate {a s : ℝ} (hs : 0 < s) {M : ℝ}
     (hM : 0 ≤ M) (hθM : ∀ x ∈ (⊤ : Opens (WithLp 2 (ℝ × E))), |normalCutoff a (2 / s) x| ≤ M)
     (hθgradM : ∀ x ∈ (⊤ : Opens (WithLp 2 (ℝ × E))), ‖∇ (normalCutoff a (2 / s)) x‖ ≤ M)
@@ -114,8 +123,8 @@ private theorem contDiffSMul_normalCutoff_normalTranslate {a s : ℝ} (hs : 0 < 
       linarith
     rw [hx3 hnot, mul_zero]
 
-/-- The translate by `s > 0` into the half-space of a function vanishing off it has zero boundary
-values: it is its own product with the boundary-layer cutoff, which is supported in `H`. -/
+/-- The translate by $`s > 0` into the half-space of a function vanishing off it has zero boundary
+values: it is its own product with the boundary-layer cutoff, which is supported in $`H`. -/
 private theorem restrictL_normalTranslate_mem_w1p0Submodule (hp : p ≠ (∞ : ℝ≥0∞)) {a s : ℝ}
     (hs : 0 < s) (w : W1p (volume : Measure (WithLp 2 (ℝ × E))) ⊤ p)
     (hw : ∀ᵐ x ∂volume, x ∉ normalHalfSpace (E := E) a → W1p.value w x = 0) :
@@ -127,9 +136,10 @@ private theorem restrictL_normalTranslate_mem_w1p0Submodule (hp : p ≠ (∞ : �
     (normalTranslate s w)
   rwa [contDiffSMul_normalCutoff_normalTranslate hs hM _ _ w hw] at h
 
-/-- **A whole-space Sobolev function vanishing off a half-space has zero boundary values there.**
-If `w ∈ W^{1,p}(ℝ × E)`, `1 ≤ p < ∞`, vanishes almost everywhere outside `H = {x | a < x.fst}`,
-then its restriction to `H` lies in `W^{1,p}_0(H)`. -/
+/-- *A whole-space Sobolev function vanishing off a half-space has zero boundary values there.* If
+$`w \in W^{1,p}(\mathbb{R} \times E)`, $`1 \le p < \infty`, vanishes almost everywhere outside $`H`
+= {lean}`normalHalfSpace (E := E) a` $`= \{x \mid a < \operatorname{fst}(x)\}`, then its restriction
+to $`H` lies in $`W^{1,p}_0(H)`. -/
 theorem W1p.restrictL_mem_w1p0Submodule_normalHalfSpace (hp : p ≠ (∞ : ℝ≥0∞)) (a : ℝ)
     (w : W1p (volume : Measure (WithLp 2 (ℝ × E))) ⊤ p)
     (hw : ∀ᵐ x ∂volume, x ∉ normalHalfSpace (E := E) a → W1p.value w x = 0) :
@@ -148,7 +158,7 @@ theorem W1p.restrictL_mem_w1p0Submodule_normalHalfSpace (hp : p ≠ (∞ : ℝ�
     (eventually_nhdsWithin_of_forall fun s hs =>
       restrictL_normalTranslate_mem_w1p0Submodule hp hs w hw)
 
-/-- The odd part of a whole-space Sobolev function under reflection in `{a} × E`. -/
+/-- The odd part of a whole-space Sobolev function under reflection in $`\{a\} \times E`. -/
 def W1p.normalReflectionOddPart (a : ℝ) (u : W1p (volume : Measure (WithLp 2 (ℝ × E))) ⊤ p) :
     W1p (volume : Measure (WithLp 2 (ℝ × E))) ⊤ p :=
   (2⁻¹ : ℝ) • (u - W1p.compAffineIsometryEquivL (normalReflection E a) (by simp) u)
@@ -183,11 +193,12 @@ theorem W1p.value_normalReflectionOddPart_normalReflection_ae (a : ℝ)
   rw [hx, hρx]
   ring
 
-/-- **An odd whole-space Sobolev function has zero boundary values on the half-space.** Let
-`ρ` be the reflection in the boundary hyperplane `{a} × E` of `H = {x | a < x.fst}`. If
-`w ∈ W^{1,p}(ℝ × E)`, `1 ≤ p < ∞`, is odd with respect to `ρ`, that is `w (ρ x) = -w x` almost
-everywhere, then its restriction to `H` lies in `W^{1,p}_0(H)`. This is
-`TauCeti.W1p.restrictL_mem_w1p0Submodule_of_odd` for the normal `(1, 0)`. -/
+/-- *An odd whole-space Sobolev function has zero boundary values on the half-space.* Let $`\rho` be
+the reflection in the boundary hyperplane $`\{a\} \times E` of $`H` =
+{lean}`normalHalfSpace (E := E) a` $`= \{x \mid a < \operatorname{fst}(x)\}`. If
+$`w \in W^{1,p}(\mathbb{R} \times E)`, $`1 \le p < \infty`, is odd with respect to $`\rho`, that is
+$`w(\rho(x)) = -w(x)` almost everywhere, then its restriction to $`H` lies in $`W^{1,p}_0(H)`. This
+is {name}`TauCeti.W1p.restrictL_mem_w1p0Submodule_of_odd` for the normal $`(1, 0)`. -/
 theorem W1p.restrictL_mem_w1p0Submodule_normalHalfSpace_of_odd (hp : p ≠ (∞ : ℝ≥0∞)) (a : ℝ)
     (w : W1p (volume : Measure (WithLp 2 (ℝ × E))) ⊤ p)
     (hw : ∀ᵐ x ∂volume, W1p.value w (normalReflection E a x) = -W1p.value w x) :
@@ -197,9 +208,10 @@ theorem W1p.restrictL_mem_w1p0Submodule_normalHalfSpace_of_odd (hp : p ≠ (∞ 
   exact W1p.restrictL_mem_w1p0Submodule_of_odd hp
     (fun x => by simp [WithLp.prod_inner_apply]) w hw
 
-/-- **`W^{1,p}_0` of a half-space consists of the functions that extend by zero.** For
-`1 ≤ p < ∞`, a function `u ∈ W^{1,p}(H)` on `H = {x | a < x.fst}` lies in `W^{1,p}_0(H)` if and only
-if its extension by zero, in value and weak gradient, is a Sobolev function on `ℝ × E`. -/
+/-- *$`W^{1,p}_0` of a half-space consists of the functions that extend by zero.* For
+$`1 \le p < \infty`, a function $`u \in W^{1,p}(H)` on $`H` = {lean}`normalHalfSpace (E := E) a`
+$`= \{x \mid a < \operatorname{fst}(x)\}` lies in $`W^{1,p}_0(H)` if and only if its extension by
+zero, in value and weak gradient, is a Sobolev function on $`\mathbb{R} \times E`. -/
 theorem W1p.mem_w1p0Submodule_normalHalfSpace_iff (hp : p ≠ (∞ : ℝ≥0∞)) (a : ℝ)
     (u : W1p (volume : Measure (WithLp 2 (ℝ × E))) (normalHalfSpace a) p) :
     u ∈ w1p0Submodule volume (normalHalfSpace (E := E) a) p ↔
@@ -227,9 +239,10 @@ theorem W1p.mem_w1p0Submodule_normalHalfSpace_iff (hp : p ≠ (∞ : ℝ≥0∞)
   exact W1p.restrictL_mem_w1p0Submodule_normalHalfSpace hp a w
     (hw.mono fun x hx hxH => by rw [hx, indicator_of_notMem hxH])
 
-/-- **The functions of zero trace on a half-space are those of `W^{1,p}_0`.** For
-`1 ≤ p < ∞`, a function `u ∈ W^{1,p}(H)` on `H = {x | a < x.fst}` lies in `W^{1,p}_0(H)` if and
-only if its trace on the boundary hyperplane `{a} × E` vanishes. -/
+/-- *The functions of zero trace on a half-space are those of $`W^{1,p}_0`.* For
+$`1 \le p < \infty`, a function $`u \in W^{1,p}(H)` on $`H` = {lean}`normalHalfSpace (E := E) a`
+$`= \{x \mid a < \operatorname{fst}(x)\}` lies in $`W^{1,p}_0(H)` if and only if its trace on the
+boundary hyperplane $`\{a\} \times E` vanishes. -/
 @[simp]
 theorem W1p.mem_w1p0Submodule_iff_halfSpaceTrace_eq_zero (hp : p ≠ (∞ : ℝ≥0∞)) (a : ℝ)
     (u : W1p (volume : Measure (WithLp 2 (ℝ × E))) (normalHalfSpace a) p) :
@@ -237,9 +250,10 @@ theorem W1p.mem_w1p0Submodule_iff_halfSpaceTrace_eq_zero (hp : p ≠ (∞ : ℝ�
   rw [W1p.mem_w1p0Submodule_normalHalfSpace_iff hp a u,
     W1p.extendByZeroₗᵢ_mem_w1pSubmodule_iff_halfSpaceTrace_eq_zero]
 
-/-- **The kernel of the half-space trace is `W^{1,p}_0`.** On `H = {x | a < x.fst}` and for
-`1 ≤ p < ∞`, the trace `W^{1,p}(H) → Lᵖ(E)` on the boundary hyperplane `{a} × E` has kernel
-exactly `W^{1,p}_0(H)`, the closure of the test functions on `H`. -/
+/-- *The kernel of the half-space trace is $`W^{1,p}_0`.* On $`H` =
+{lean}`normalHalfSpace (E := E) a` $`= \{x \mid a < \operatorname{fst}(x)\}` and for
+$`1 \le p < \infty`, the trace $`W^{1,p}(H) \to L^p(E)` on the boundary hyperplane $`\{a\} \times E`
+has kernel exactly $`W^{1,p}_0(H)`, the closure of the test functions on $`H`. -/
 theorem W1p.ker_halfSpaceTrace (hp : p ≠ (∞ : ℝ≥0∞)) (a : ℝ) :
     LinearMap.ker (W1p.halfSpaceTrace (E := E) hp a).toLinearMap =
       (w1p0Submodule volume (normalHalfSpace (E := E) a) p).toSubmodule := by

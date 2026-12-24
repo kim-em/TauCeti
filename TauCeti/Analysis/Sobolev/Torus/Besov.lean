@@ -8,91 +8,112 @@ module
 public import TauCeti.Analysis.FunctionalSpaces.BesovSpace.Torus
 public import TauCeti.Analysis.Sobolev.Torus.Basic
 import TauCeti.Analysis.Distribution.TemperedDistribution.DyadicSymbol
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Periodic Bessel-potential spaces between periodic Besov spaces
 
-On the torus `𝕋ᵈ = UnitAddTorus d` the Bessel potential `J^s` of order `s : ℝ` multiplies the
-Fourier coefficients by `⟨n⟩^s = (1 + ‖n‖²)^{s/2}`. For `1 ≤ p ≤ ∞`, a formal Fourier series
-`c : ℤᵈ → ℂ` lies in the **periodic Bessel-potential space** `H^{s,p}(𝕋ᵈ)`
-(`TauCeti.UnitAddTorus.MemSobolev s p c`) when `J^s c` is the Fourier series of a function in
-`Lᵖ(𝕋ᵈ)`: some `f ∈ Lᵖ(𝕋ᵈ)` has `f̂(n) = ⟨n⟩^s c(n)` for every `n`. At `s = 0` these are the
-coefficient sequences of the functions in `Lᵖ(𝕋ᵈ)` (`TauCeti.UnitAddTorus.memSobolev_zero_iff`).
-The predicate and its linear structure are in `TauCeti.Analysis.Sobolev.Torus.Basic`.
+On the torus $`\mathbb{T}^d` ({forward_lean}`UnitAddTorus d`) the Bessel potential $`J^s` of order
+$`s : \mathbb{R}` multiplies the Fourier coefficients by
+$`\langle n\rangle^s = (1 + \|n\|^2)^{s/2}`. For $`1 \le p \le \infty`, a formal Fourier series
+$`c : \mathbb{Z}^d \to \mathbb{C}` lies in the *periodic Bessel-potential space*
+$`H^{s,p}(\mathbb{T}^d)` ({name}`TauCeti.UnitAddTorus.MemSobolev` $`s` $`p` $`c`) when $`J^s c` is
+the Fourier series of a function in $`L^p(\mathbb{T}^d)`: some $`f \in L^p(\mathbb{T}^d)` has
+$`\hat{f}(n) = \langle n\rangle^s c(n)` for every $`n`. At $`s = 0` these are the coefficient
+sequences of the functions in $`L^p(\mathbb{T}^d)`
+({name}`TauCeti.UnitAddTorus.memSobolev_zero_iff`). The predicate and its linear structure are in
+{module}`TauCeti.Analysis.Sobolev.Torus.Basic`.
 
-This file proves that `H^{s,p}(𝕋ᵈ)` lies between two periodic Besov spaces with the same
+This file proves that $`H^{s,p}(\mathbb{T}^d)` lies between two periodic Besov spaces with the same
 smoothness and integrability,
 
-`B^s_{p,1}(𝕋ᵈ) ⊆ H^{s,p}(𝕋ᵈ) ⊆ B^s_{p,∞}(𝕋ᵈ)`,
+$`B^s_{p,1}(\mathbb{T}^d) \subseteq H^{s,p}(\mathbb{T}^d) \subseteq B^s_{p,\infty}(\mathbb{T}^d)`,
 
-for every bump function `φ` defining the blocks `Δⱼ` of `TauCeti.UnitAddTorus.MemBesov`, every
-`s : ℝ` and every `1 ≤ p ≤ ∞`, with norm bounds. This is the periodic counterpart of
-`TemperedDistribution.MemBesov.memSobolev` and `TemperedDistribution.MemSobolev.memBesov` on `ℝᵈ`.
+for every bump function $`\varphi` defining the blocks $`\Delta_j` of
+{name}`TauCeti.UnitAddTorus.MemBesov`, every $`s : \mathbb{R}` and every $`1 \le p \le \infty`, with
+norm bounds. This is the periodic counterpart of
+{name (scope := "TauCeti.Analysis.Sobolev.BesselPotential.Besov")}`TemperedDistribution.MemBesov.memSobolev`
+and
+{name (scope := "TauCeti.Analysis.Sobolev.BesselPotential.Besov")}`TemperedDistribution.MemSobolev.memBesov`
+on $`\mathbb{R}^d`.
 
 ## The argument
 
-Both inclusions rest on the localized estimate `‖J^s Δⱼ c‖_p ≤ C 2^{js} ‖Δⱼ c‖_p`, with `C`
-independent of `j`, `p` and `c`. On the support of the piece `ψⱼ` the symbol `⟨ξ⟩^s` agrees with a
-Schwartz function `σⱼ` whose kernel has `‖𝓕⁻ σⱼ‖_{L¹(ℝᵈ)} ≤ C 2^{js}`
-(`ContDiffBump.exists_mul_inhomogeneousLittlewoodPaley_eq_one_add_norm_sq_rpow_mul`), and the
-Fourier multiplier on `𝕋ᵈ` with the symbol `σⱼ` sampled on `ℤᵈ` is bounded on `Lᵖ(𝕋ᵈ)` by
-`‖𝓕⁻ σⱼ‖_{L¹(ℝᵈ)}` (`TauCeti.UnitAddTorus.eLpNorm_tsum_mul_mFourierCoeff_mul_mFourier_le`).
+Both inclusions rest on the localized estimate
+$`\|J^s \Delta_j c\|_p \le C 2^{js} \|\Delta_j c\|_p`, with $`C` independent of $`j`, $`p` and $`c`.
+On the support of the piece $`\psi_j` the symbol $`\langle\xi\rangle^s` agrees with a Schwartz
+function $`\sigma_j` whose kernel has $`\|\mathcal{F}^- \sigma_j\|_{L^1(\mathbb{R}^d)} \le C 2^{js}`
+({name}`ContDiffBump.exists_mul_inhomogeneousLittlewoodPaley_eq_one_add_norm_sq_rpow_mul`), and the
+Fourier multiplier on $`\mathbb{T}^d` with the symbol $`\sigma_j` sampled on $`\mathbb{Z}^d` is
+bounded on $`L^p(\mathbb{T}^d)` by $`\|\mathcal{F}^- \sigma_j\|_{L^1(\mathbb{R}^d)}`
+({name}`TauCeti.UnitAddTorus.eLpNorm_tsum_mul_mFourierCoeff_mul_mFourier_le`).
 
-* If `f̂ = ⟨·⟩^s c` with `f ∈ Lᵖ(𝕋ᵈ)`, then `Δⱼ c` is the multiplier with the symbol `⟨·⟩^{-s}`,
-  localized to the piece `ψⱼ`, applied to the block `Δⱼ f̂`. The blocks are bounded on `Lᵖ(𝕋ᵈ)`
-  uniformly in `j` (`TauCeti.UnitAddTorus.exists_norm_littlewoodPaleyBlockLp_mFourierCoeff_le`),
-  so `2^{js} ‖Δⱼ c‖_p ≤ C ‖f‖_p` for every `j`: this is `c ∈ B^s_{p,∞}(𝕋ᵈ)`.
-* If the weighted block norms `2^{js} ‖Δⱼ c‖_p` are summable, then by the localized estimate the
-  trigonometric polynomials `gⱼ = J^s Δⱼ c` are summable in `Lᵖ(𝕋ᵈ)`, which is complete. Every
-  Fourier coefficient is a continuous functional on `Lᵖ(𝕋ᵈ)`, so the sum `f = ∑ⱼ gⱼ` has
-  `f̂(n) = ∑ⱼ ψⱼ(n) ⟨n⟩^s c(n) = ⟨n⟩^s c(n)`, since the pieces `ψⱼ` sum to one: this is
-  `c ∈ H^{s,p}(𝕋ᵈ)`.
+* If $`\hat{f} = \langle\cdot\rangle^s c` with $`f \in L^p(\mathbb{T}^d)`, then $`\Delta_j c` is the
+  multiplier with the symbol $`\langle\cdot\rangle^{-s}`, localized to the piece $`\psi_j`, applied
+  to the block $`\Delta_j \hat{f}`. The blocks are bounded on $`L^p(\mathbb{T}^d)` uniformly in $`j`
+  ({name}`TauCeti.UnitAddTorus.exists_norm_littlewoodPaleyBlockLp_mFourierCoeff_le`), so
+  $`2^{js} \|\Delta_j c\|_p \le C \|f\|_p` for every $`j`: this is
+  $`c \in B^s_{p,\infty}(\mathbb{T}^d)`.
+* If the weighted block norms $`2^{js} \|\Delta_j c\|_p` are summable, then by the localized
+  estimate the trigonometric polynomials $`g_j = J^s \Delta_j c` are summable in
+  $`L^p(\mathbb{T}^d)`, which is complete. Every Fourier coefficient is a continuous functional on
+  $`L^p(\mathbb{T}^d)`, so the sum $`f = \sum_j g_j` has
+  $`\hat{f}(n) = \sum_j \psi_j(n) \langle n\rangle^s c(n) = \langle n\rangle^s c(n)`, since the
+  pieces $`\psi_j` sum to one: this is $`c \in H^{s,p}(\mathbb{T}^d)`.
 
 Composing the two inclusions with the strict monotonicity of the Besov scale shows that
-`H^{s,p}(𝕋ᵈ)` decreases in `s` (`TauCeti.UnitAddTorus.MemSobolev.of_le`).
+$`H^{s,p}(\mathbb{T}^d)` decreases in $`s` ({forward}`TauCeti.UnitAddTorus.MemSobolev.of_le`).
 
-At `p = q = 2` the two inclusions close up: `B^s_{2,2}(𝕋ᵈ) = H^{s,2}(𝕋ᵈ)`, with equivalent
-norms. By Parseval's identity for each block, the squared Besov norm is the frequency series
+At $`p = q = 2` the two inclusions close up: $`B^s_{2,2}(\mathbb{T}^d) = H^{s,2}(\mathbb{T}^d)`,
+with equivalent norms. By Parseval's identity for each block, the squared Besov norm is the
+frequency series
 
-`∑ⱼ (2^{js} ‖Δⱼ c‖₂)² = ∑ₙ (∑ⱼ (2^{js} ψⱼ(n))²) ‖c(n)‖²`,
+$`\sum_j (2^{js} \|\Delta_j c\|_2)^2 = \sum_n \left(\sum_j (2^{js} \psi_j(n))^2\right) \|c(n)\|^2`,
 
-and on the support of `ψⱼ` the dyadic weight `2^{js}` is comparable to the Bessel weight
-`(1 + ‖n‖²)^{s/2}`, while the squares `ψⱼ(n)²` sum to a quantity bounded above and below. So the
-weight `∑ⱼ (2^{js} ψⱼ(n))²` is comparable to `((1 + ‖n‖²)^{s/2})²`
-(`ContDiffBump.exists_tsum_rpow_mul_inhomogeneousLittlewoodPaley_sq_le`,
-`ContDiffBump.exists_one_add_norm_sq_rpow_sq_le_mul_tsum_rpow_mul_inhomogeneousLittlewoodPaley_sq`),
-and the frequency series is comparable to `∑ₙ ((1 + ‖n‖²)^{s/2})² ‖c(n)‖²`, which is
-`‖J^s c‖₂²` by Parseval's identity in `H^{s,2}(𝕋ᵈ)`
-(`TauCeti.UnitAddTorus.hasSum_sq_mul_norm_sq_of_mFourierCoeff_eq`). This is the periodic
-counterpart of `TemperedDistribution.memBesov_two_two_iff_memSobolev` on `ℝᵈ`.
+and on the support of $`\psi_j` the dyadic weight $`2^{js}` is comparable to the Bessel weight
+$`(1 + \|n\|^2)^{s/2}`, while the squares $`\psi_j(n)^2` sum to a quantity bounded above and below.
+So the weight $`\sum_j (2^{js} \psi_j(n))^2` is comparable to $`((1 + \|n\|^2)^{s/2})^2`
+({name}`ContDiffBump.exists_tsum_rpow_mul_inhomogeneousLittlewoodPaley_sq_le`,
+{name}`ContDiffBump.exists_one_add_norm_sq_rpow_sq_le_mul_tsum_rpow_mul_inhomogeneousLittlewoodPaley_sq`),
+and the frequency series is comparable to $`\sum_n ((1 + \|n\|^2)^{s/2})^2 \|c(n)\|^2`, which is
+$`\|J^s c\|_2^2` by Parseval's identity in $`H^{s,2}(\mathbb{T}^d)`
+({name}`TauCeti.UnitAddTorus.hasSum_sq_mul_norm_sq_of_mFourierCoeff_eq`). This is the periodic
+counterpart of
+{name (scope := "TauCeti.Analysis.Sobolev.BesselPotential.Besov")}`TemperedDistribution.memBesov_two_two_iff_memSobolev`
+on $`\mathbb{R}^d`.
 
-As in `TauCeti.UnitAddTorus.MemBesov`, `Lᵖ(𝕋ᵈ)` is taken for the product of the Haar probability
-measures on the circle factors.
+As in {name}`TauCeti.UnitAddTorus.MemBesov`, $`L^p(\mathbb{T}^d)` is taken for the product of the
+Haar probability measures on the circle factors.
 
 ## Main declarations
 
-* `TauCeti.UnitAddTorus.memSobolev_of_finite_support`: the trigonometric polynomials lie in
-  `H^{s,p}(𝕋ᵈ)`.
-* `TauCeti.UnitAddTorus.exists_rpow_mul_norm_littlewoodPaleyBlockLp_le_of_mFourierCoeff_eq` and
-  `TauCeti.UnitAddTorus.MemSobolev.memBesov`: `H^{s,p}(𝕋ᵈ) ⊆ B^s_{p,∞}(𝕋ᵈ)`.
-* `TauCeti.UnitAddTorus.exists_mFourierCoeff_eq_and_norm_le_tsum_of_memBesov` and
-  `TauCeti.UnitAddTorus.MemBesov.memSobolev`: `B^s_{p,1}(𝕋ᵈ) ⊆ H^{s,p}(𝕋ᵈ)`.
-* `TauCeti.UnitAddTorus.MemSobolev.of_le`: `H^{s,p}(𝕋ᵈ) ⊆ H^{s',p}(𝕋ᵈ)` for `s' ≤ s`.
-* `TauCeti.UnitAddTorus.tsum_sq_rpow_mul_norm_littlewoodPaleyBlockLp` and
-  `TauCeti.UnitAddTorus.summable_sq_rpow_mul_norm_littlewoodPaleyBlockLp_iff`: the weighted `L²`
-  square function as a frequency series.
-* `TauCeti.UnitAddTorus.memBesov_two_two_iff_memSobolev`: `B^s_{2,2}(𝕋ᵈ) = H^{s,2}(𝕋ᵈ)`, with the
-  norm bounds
-  `TauCeti.UnitAddTorus.exists_tsum_sq_rpow_mul_norm_littlewoodPaleyBlockLp_le_of_mFourierCoeff_eq`
+* {forward}`TauCeti.UnitAddTorus.memSobolev_of_finite_support`: the trigonometric polynomials lie in
+  $`H^{s,p}(\mathbb{T}^d)`.
+* {forward}`TauCeti.UnitAddTorus.exists_rpow_mul_norm_littlewoodPaleyBlockLp_le_of_mFourierCoeff_eq`
+  and {forward}`TauCeti.UnitAddTorus.MemSobolev.memBesov`:
+  $`H^{s,p}(\mathbb{T}^d) \subseteq B^s_{p,\infty}(\mathbb{T}^d)`.
+* {forward}`TauCeti.UnitAddTorus.exists_mFourierCoeff_eq_and_norm_le_tsum_of_memBesov` and
+  {forward}`TauCeti.UnitAddTorus.MemBesov.memSobolev`:
+  $`B^s_{p,1}(\mathbb{T}^d) \subseteq H^{s,p}(\mathbb{T}^d)`.
+* {forward}`TauCeti.UnitAddTorus.MemSobolev.of_le`:
+  $`H^{s,p}(\mathbb{T}^d) \subseteq H^{s',p}(\mathbb{T}^d)` for $`s' \le s`.
+* {forward}`TauCeti.UnitAddTorus.tsum_sq_rpow_mul_norm_littlewoodPaleyBlockLp` and
+  {forward}`TauCeti.UnitAddTorus.summable_sq_rpow_mul_norm_littlewoodPaleyBlockLp_iff`: the weighted
+  $`L^2` square function as a frequency series.
+* {forward}`TauCeti.UnitAddTorus.memBesov_two_two_iff_memSobolev`:
+  $`B^s_{2,2}(\mathbb{T}^d) = H^{s,2}(\mathbb{T}^d)`, with the norm bounds
+  {forward}`TauCeti.UnitAddTorus.exists_tsum_sq_rpow_mul_norm_littlewoodPaleyBlockLp_le_of_mFourierCoeff_eq`
   and
-  `exists_norm_sq_le_mul_tsum_sq_rpow_mul_norm_littlewoodPaleyBlockLp_of_mFourierCoeff_eq`.
+  {forward (full := TauCeti.UnitAddTorus.exists_norm_sq_le_mul_tsum_sq_rpow_mul_norm_littlewoodPaleyBlockLp_of_mFourierCoeff_eq)}`exists_norm_sq_le_mul_tsum_sq_rpow_mul_norm_littlewoodPaleyBlockLp_of_mFourierCoeff_eq`.
 
 ## References
 
-* H.-J. Schmeisser and H. Triebel, *Topics in Fourier Analysis and Function Spaces*, Wiley, 1987,
+* H.-J. Schmeisser and H. Triebel, _Topics in Fourier Analysis and Function Spaces_, Wiley, 1987,
   Chapter 3 (the periodic Besov and Bessel-potential spaces).
-* J. Bergh and J. Löfström, *Interpolation Spaces: An Introduction*, Theorem 6.2.4 (the inclusions
-  on `ℝᵈ`, whose proof is followed here).
+* J. Bergh and J. Löfström, _Interpolation Spaces: An Introduction_, Theorem 6.2.4 (the inclusions
+  on $`\mathbb{R}^d`, whose proof is followed here).
 -/
 
 public section
@@ -114,12 +135,13 @@ attribute [local instance 2000] instMeasureSpaceUnitAddCircle
 
 variable {s : ℝ} {p : ℝ≥0∞} {c : (d → ℤ) → ℂ} {φ : ContDiffBump (0 : EuclideanSpace ℝ d)}
 
-/-! ### `H^{s,p}(𝕋ᵈ) ⊆ B^s_{p,∞}(𝕋ᵈ)` -/
+/-! ### $`H^{s,p}(\mathbb{T}^d) \subseteq B^s_{p,\infty}(\mathbb{T}^d)` -/
 
 variable (φ) in
-/-- **`H^{s,p}(𝕋ᵈ) ⊆ B^s_{p,∞}(𝕋ᵈ)`, quantitatively.** There is `C ≥ 0`, depending only on `φ` and
-`s`, such that for every `1 ≤ p ≤ ∞`: if the Fourier coefficients of `f ∈ Lᵖ(𝕋ᵈ)` are
-`f̂(n) = (1 + ‖n‖²)^{s/2} c(n)`, then `2^{js} ‖Δⱼ c‖_p ≤ C ‖f‖_p` for every `j`. -/
+/-- *$`H^{s,p}(\mathbb{T}^d) \subseteq B^s_{p,\infty}(\mathbb{T}^d)`, quantitatively.* There is
+$`C \ge 0`, depending only on {lean}`φ` and {lean}`s`, such that for every $`1 \le p \le \infty`: if
+the Fourier coefficients of $`f \in L^p(\mathbb{T}^d)` are $`\hat{f}(n) = (1 + \|n\|^2)^{s/2} c(n)`,
+then $`2^{js} \|\Delta_j c\|_p \le C \|f\|_p` for every $`j`. -/
 theorem exists_rpow_mul_norm_littlewoodPaleyBlockLp_le_of_mFourierCoeff_eq (s : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (p : ℝ≥0∞) [Fact (1 ≤ p)] (c : (d → ℤ) → ℂ)
       (f : Lp ℂ p (volume : Measure (UnitAddTorus d))),
@@ -154,7 +176,7 @@ theorem exists_rpow_mul_norm_littlewoodPaleyBlockLp_le_of_mFourierCoeff_eq (s : 
     _ = max C₂ 0 * C₁ * ‖f‖ := by
         linear_combination (max C₂ 0 * C₁ * ‖f‖) * h2
 
-/-- **`H^{s,p}(𝕋ᵈ) ⊆ B^s_{p,∞}(𝕋ᵈ)`.** -/
+/-- *$`H^{s,p}(\mathbb{T}^d) \subseteq B^s_{p,\infty}(\mathbb{T}^d)`.* -/
 theorem MemSobolev.memBesov [Fact (1 ≤ p)] (hc : MemSobolev s p c)
     (φ : ContDiffBump (0 : EuclideanSpace ℝ d)) : MemBesov φ s p ∞ c := by
   obtain ⟨C, -, hC⟩ := exists_rpow_mul_norm_littlewoodPaleyBlockLp_le_of_mFourierCoeff_eq φ s
@@ -165,14 +187,15 @@ theorem MemSobolev.memBesov [Fact (1 ≤ p)] (hc : MemSobolev s p c)
   rw [Real.norm_of_nonneg (by positivity)]
   exact hC p c f hf j
 
-/-! ### `B^s_{p,1}(𝕋ᵈ) ⊆ H^{s,p}(𝕋ᵈ)` -/
+/-! ### $`B^s_{p,1}(\mathbb{T}^d) \subseteq H^{s,p}(\mathbb{T}^d)` -/
 
 variable (φ) in
-/-- **`B^s_{p,1}(𝕋ᵈ) ⊆ H^{s,p}(𝕋ᵈ)`, quantitatively.** There is `C ≥ 0`, depending only on `φ` and
-`s`, such that for every `1 ≤ p ≤ ∞` and every `c ∈ B^s_{p,1}(𝕋ᵈ)` some `f ∈ Lᵖ(𝕋ᵈ)` has the
-Fourier coefficients `f̂(n) = (1 + ‖n‖²)^{s/2} c(n)` and
+/-- *$`B^s_{p,1}(\mathbb{T}^d) \subseteq H^{s,p}(\mathbb{T}^d)`, quantitatively.* There is
+$`C \ge 0`, depending only on {lean}`φ` and {lean}`s`, such that for every $`1 \le p \le \infty` and
+every $`c \in B^s_{p,1}(\mathbb{T}^d)` some $`f \in L^p(\mathbb{T}^d)` has the Fourier coefficients
+$`\hat{f}(n) = (1 + \|n\|^2)^{s/2} c(n)` and
 
-`‖f‖_p ≤ C ∑ⱼ 2^{js} ‖Δⱼ c‖_p`. -/
+$`\|f\|_p \le C \sum_j 2^{js} \|\Delta_j c\|_p`. -/
 theorem exists_mFourierCoeff_eq_and_norm_le_tsum_of_memBesov (s : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (p : ℝ≥0∞) [Fact (1 ≤ p)] (c : (d → ℤ) → ℂ), MemBesov φ s p 1 c →
       ∃ f : Lp ℂ p (volume : Measure (UnitAddTorus d)),
@@ -208,7 +231,7 @@ theorem exists_mFourierCoeff_eq_and_norm_le_tsum_of_memBesov (s : ℝ) :
   simp only [g, mFourierCoeffCLM_apply, mFourierCoeff_littlewoodPaleyBlockLp]
   linear_combination (c n) * hσ j (latticePoint n)
 
-/-- **`B^s_{p,1}(𝕋ᵈ) ⊆ H^{s,p}(𝕋ᵈ)`.** -/
+/-- *$`B^s_{p,1}(\mathbb{T}^d) \subseteq H^{s,p}(\mathbb{T}^d)`.* -/
 theorem MemBesov.memSobolev [Fact (1 ≤ p)] (hc : MemBesov φ s p 1 c) : MemSobolev s p c := by
   obtain ⟨C, -, hC⟩ := exists_mFourierCoeff_eq_and_norm_le_tsum_of_memBesov φ s
   obtain ⟨f, hf, -⟩ := hC p c hc
@@ -216,28 +239,29 @@ theorem MemBesov.memSobolev [Fact (1 ≤ p)] (hc : MemBesov φ s p 1 c) : MemSob
 
 /-! ### Consequences -/
 
-/-- **Trigonometric polynomials lie in every periodic Bessel-potential space.** -/
+/-- *Trigonometric polynomials lie in every periodic Bessel-potential space.* -/
 theorem memSobolev_of_finite_support [Fact (1 ≤ p)] (hc : (Function.support c).Finite) :
     MemSobolev s p c :=
   (memBesov_of_finite_support (φ := (default : ContDiffBump (0 : EuclideanSpace ℝ d)))
     (q := 1) hc).memSobolev
 
-/-- **Monotonicity of the periodic Bessel-potential scale.** `H^{s,p}(𝕋ᵈ) ⊆ H^{s',p}(𝕋ᵈ)` for
-`s' ≤ s`: for `s' < s` this is `H^{s,p} ⊆ B^s_{p,∞} ⊆ B^{s'}_{p,1} ⊆ H^{s',p}`. -/
+/-- *Monotonicity of the periodic Bessel-potential scale.*
+$`H^{s,p}(\mathbb{T}^d) \subseteq H^{s',p}(\mathbb{T}^d)` for $`s' \le s`: for $`s' < s` this is
+$`H^{s,p} \subseteq B^s_{p,\infty} \subseteq B^{s'}_{p,1} \subseteq H^{s',p}`. -/
 theorem MemSobolev.of_le [Fact (1 ≤ p)] (hc : MemSobolev s p c) {s' : ℝ} (hs : s' ≤ s) :
     MemSobolev s' p c := by
   rcases hs.eq_or_lt with rfl | hs
   · exact hc
   · exact ((hc.memBesov default).of_lt hs one_ne_zero).memSobolev
 
-/-! ### `B^s_{2,2}(𝕋ᵈ) = H^{s,2}(𝕋ᵈ)` -/
+/-! ### $`B^s_{2,2}(\mathbb{T}^d) = H^{s,2}(\mathbb{T}^d)` -/
 
-/-- `(2^j)^s = 2^{sj}`, converting the dyadic weights of the bump-function lemmas into those of the
+/-- $`(2^j)^s = 2^{sj}`, converting the dyadic weights of the bump-function lemmas into those of the
 periodic Besov spaces. -/
 private theorem two_pow_rpow_eq (s : ℝ) (j : ℕ) : ((2 : ℝ) ^ j) ^ s = 2 ^ (s * j) := by
   rw [mul_comm, Real.rpow_natCast_mul zero_le_two]
 
-/-- Both forms of the weighted `L²` square function: the series converge together, and their sums
+/-- Both forms of the weighted $`L^2` square function: the series converge together, and their sums
 agree. -/
 private theorem summable_iff_and_tsum_eq :
     ((Summable fun j : ℕ ↦ (2 ^ (s * j) * ‖littlewoodPaleyBlockLp φ 2 j c‖) ^ 2) ↔
@@ -283,28 +307,29 @@ private theorem summable_iff_and_tsum_eq :
   · rw [tsum_eq_zero_of_not_summable (hrows.not.1 hb),
       tsum_eq_zero_of_not_summable (hcols.not.1 hb)]
 
-/-- **The weighted `L²` square function, summability.** The squared weighted block norms
-`(2^{js} ‖Δⱼ c‖₂)²` are summable exactly when the frequency series
-`∑ₙ (∑ⱼ (2^{js} ψⱼ(n))²) ‖c(n)‖²` converges. -/
+/-- *The weighted $`L^2` square function, summability.* The squared weighted block norms
+$`(2^{js} \|\Delta_j c\|_2)^2` are summable exactly when the frequency series
+$`\sum_n \left(\sum_j (2^{js} \psi_j(n))^2\right) \|c(n)\|^2` converges. -/
 theorem summable_sq_rpow_mul_norm_littlewoodPaleyBlockLp_iff :
     (Summable fun j : ℕ ↦ (2 ^ (s * j) * ‖littlewoodPaleyBlockLp φ 2 j c‖) ^ 2) ↔
       Summable fun n ↦ (∑' j : ℕ, (2 ^ (s * j) * φ.inhomogeneousLittlewoodPaley j
         (latticePoint n)) ^ 2) * ‖c n‖ ^ 2 :=
   summable_iff_and_tsum_eq.1
 
-/-- **The weighted `L²` square function.** By Parseval's identity for each block,
-`∑ⱼ (2^{js} ‖Δⱼ c‖₂)² = ∑ₙ (∑ⱼ (2^{js} ψⱼ(n))²) ‖c(n)‖²`. Both series converge together
-(`TauCeti.UnitAddTorus.summable_sq_rpow_mul_norm_littlewoodPaleyBlockLp_iff`), so the identity holds
-for every formal Fourier series `c`. -/
+/-- *The weighted $`L^2` square function.* By Parseval's identity for each block,
+$`\sum_j (2^{js} \|\Delta_j c\|_2)^2 = \sum_n \left(\sum_j (2^{js} \psi_j(n))^2\right) \|c(n)\|^2`.
+Both series converge together
+({name}`TauCeti.UnitAddTorus.summable_sq_rpow_mul_norm_littlewoodPaleyBlockLp_iff`), so the identity
+holds for every formal Fourier series {lean}`c`. -/
 theorem tsum_sq_rpow_mul_norm_littlewoodPaleyBlockLp :
     ∑' j : ℕ, (2 ^ (s * j) * ‖littlewoodPaleyBlockLp φ 2 j c‖) ^ 2 =
       ∑' n, (∑' j : ℕ, (2 ^ (s * j) * φ.inhomogeneousLittlewoodPaley j
         (latticePoint n)) ^ 2) * ‖c n‖ ^ 2 :=
   summable_iff_and_tsum_eq.2
 
-/-- The terms `(∑ⱼ (2^{js} ψⱼ(n))²) ‖c(n)‖²` of the weighted `L²` square function are comparable to
-the terms `((1 + ‖n‖²)^{s/2})² ‖c(n)‖²` of the squared `H^{s,2}(𝕋ᵈ)` norm, with constants depending
-only on `φ` and `s`. -/
+/-- The terms $`\left(\sum_j (2^{js} \psi_j(n))^2\right) \|c(n)\|^2` of the weighted $`L^2` square
+function are comparable to the terms $`((1 + \|n\|^2)^{s/2})^2 \|c(n)\|^2` of the squared
+$`H^{s,2}(\mathbb{T}^d)` norm, with constants depending only on {lean}`φ` and {lean}`s`. -/
 private theorem exists_tsum_sq_rpow_mul_le_and_sq_le :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (c : (d → ℤ) → ℂ) (n : d → ℤ),
       (∑' j : ℕ, (2 ^ (s * j) * φ.inhomogeneousLittlewoodPaley j (latticePoint n)) ^ 2) *
@@ -322,9 +347,9 @@ private theorem exists_tsum_sq_rpow_mul_le_and_sq_le :
   · exact (h₂ _).trans
       (mul_le_mul_of_nonneg_right (le_max_right _ _) (tsum_nonneg fun _ ↦ sq_nonneg _))
 
-/-- **`B^s_{2,2}(𝕋ᵈ) = H^{s,2}(𝕋ᵈ)`.** A formal Fourier series lies in the periodic Besov space
-`B^s_{2,2}(𝕋ᵈ)` built from any bump function `φ` exactly when it lies in the periodic
-Bessel-potential space `H^{s,2}(𝕋ᵈ)`. -/
+/-- *$`B^s_{2,2}(\mathbb{T}^d) = H^{s,2}(\mathbb{T}^d)`.* A formal Fourier series lies in the
+periodic Besov space $`B^s_{2,2}(\mathbb{T}^d)` built from any bump function {lean}`φ` exactly when
+it lies in the periodic Bessel-potential space $`H^{s,2}(\mathbb{T}^d)`. -/
 theorem memBesov_two_two_iff_memSobolev : MemBesov φ s 2 2 c ↔ MemSobolev s 2 c := by
   obtain ⟨C, -, hC⟩ := exists_tsum_sq_rpow_mul_le_and_sq_le (φ := φ) (s := s)
   rw [memBesov_def, memℓp_gen_iff (by simp), memSobolev_two_iff]
@@ -333,8 +358,10 @@ theorem memBesov_two_two_iff_memSobolev : MemBesov φ s 2 2 c ↔ MemSobolev s 2
   exact ⟨fun h ↦ (h.mul_left C).of_nonneg_of_le (fun n ↦ by positivity) fun n ↦ (hC c n).2,
     fun h ↦ (h.mul_left C).of_nonneg_of_le (fun n ↦ by positivity) fun n ↦ (hC c n).1⟩
 
-/-- If `f ∈ L²(𝕋ᵈ)` has the Fourier coefficients `f̂(n) = (1 + ‖n‖²)^{s/2} c(n)`, then the frequency
-series `∑ₙ (∑ⱼ (2^{js} ψⱼ(n))²) ‖c(n)‖²` of the weighted `L²` square function converges. -/
+/-- If $`f \in L^2(\mathbb{T}^d)` has the Fourier coefficients
+$`\hat{f}(n) = (1 + \|n\|^2)^{s/2} c(n)`, then the frequency series
+$`\sum_n \left(\sum_j (2^{js} \psi_j(n))^2\right) \|c(n)\|^2` of the weighted $`L^2` square function
+converges. -/
 private theorem summable_tsum_sq_rpow_mul_of_mFourierCoeff_eq
     {f : Lp ℂ 2 (volume : Measure (UnitAddTorus d))}
     (hf : ∀ n, mFourierCoeff f n = (((1 + ‖latticePoint n‖ ^ 2) ^ (s / 2) : ℝ) : ℂ) * c n) :
@@ -345,9 +372,10 @@ private theorem summable_tsum_sq_rpow_mul_of_mFourierCoeff_eq
     (fun n ↦ by positivity) fun n ↦ (hC c n).1
 
 variable (φ) in
-/-- **`H^{s,2}(𝕋ᵈ) ⊆ B^s_{2,2}(𝕋ᵈ)`, quantitatively.** There is `C ≥ 0`, depending only on `φ` and
-`s`, such that if `f ∈ L²(𝕋ᵈ)` has the Fourier coefficients `f̂(n) = (1 + ‖n‖²)^{s/2} c(n)`, then
-`∑ⱼ (2^{js} ‖Δⱼ c‖₂)² ≤ C ‖f‖₂²`. -/
+/-- *$`H^{s,2}(\mathbb{T}^d) \subseteq B^s_{2,2}(\mathbb{T}^d)`, quantitatively.* There is
+$`C \ge 0`, depending only on {lean}`φ` and {lean}`s`, such that if $`f \in L^2(\mathbb{T}^d)` has
+the Fourier coefficients $`\hat{f}(n) = (1 + \|n\|^2)^{s/2} c(n)`, then
+$`\sum_j (2^{js} \|\Delta_j c\|_2)^2 \le C \|f\|_2^2`. -/
 theorem exists_tsum_sq_rpow_mul_norm_littlewoodPaleyBlockLp_le_of_mFourierCoeff_eq (s : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (c : (d → ℤ) → ℂ) (f : Lp ℂ 2 (volume : Measure (UnitAddTorus d))),
       (∀ n, mFourierCoeff f n = (((1 + ‖latticePoint n‖ ^ 2) ^ (s / 2) : ℝ) : ℂ) * c n) →
@@ -360,9 +388,10 @@ theorem exists_tsum_sq_rpow_mul_norm_littlewoodPaleyBlockLp_le_of_mFourierCoeff_
     (summable_tsum_sq_rpow_mul_of_mFourierCoeff_eq (φ := φ) hf) (hf'.summable.mul_left C)
 
 variable (φ) in
-/-- **`B^s_{2,2}(𝕋ᵈ) ⊆ H^{s,2}(𝕋ᵈ)`, quantitatively.** There is `C ≥ 0`, depending only on `φ` and
-`s`, such that if `f ∈ L²(𝕋ᵈ)` has the Fourier coefficients `f̂(n) = (1 + ‖n‖²)^{s/2} c(n)`, then
-`‖f‖₂² ≤ C ∑ⱼ (2^{js} ‖Δⱼ c‖₂)²`. -/
+/-- *$`B^s_{2,2}(\mathbb{T}^d) \subseteq H^{s,2}(\mathbb{T}^d)`, quantitatively.* There is
+$`C \ge 0`, depending only on {lean}`φ` and {lean}`s`, such that if $`f \in L^2(\mathbb{T}^d)` has
+the Fourier coefficients $`\hat{f}(n) = (1 + \|n\|^2)^{s/2} c(n)`, then
+$`\|f\|_2^2 \le C \sum_j (2^{js} \|\Delta_j c\|_2)^2`. -/
 theorem exists_norm_sq_le_mul_tsum_sq_rpow_mul_norm_littlewoodPaleyBlockLp_of_mFourierCoeff_eq
     (s : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (c : (d → ℤ) → ℂ) (f : Lp ℂ 2 (volume : Measure (UnitAddTorus d))),

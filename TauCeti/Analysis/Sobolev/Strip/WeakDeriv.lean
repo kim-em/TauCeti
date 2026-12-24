@@ -7,39 +7,48 @@ module
 
 public import TauCeti.Analysis.Sobolev.Local.FirstOrder
 public import TauCeti.Analysis.Sobolev.Strip.W1p
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Weak derivatives of the elements of `W^{1,p}` of the strip
+# Weak derivatives of the elements of $`W^{1,p}` of the strip
 
-The Sobolev space `W^{1,p}_F(ℝ × [0, 1], V)` of the strip with boundary values in subspaces `F₀`
-and `F₁` (`TauCeti.StripSobolev.W1p F₀ F₁ p`) is the closure of the jets `(ξ, ∂s ξ, ∂t ξ)` of test
-sections in `Lᵖ(ℝ × [0, 1], V × V × V)`, so its elements are `Lᵖ` jets `(ξ, ξ_s, ξ_t)`. This file
-shows that `ξ_s` and `ξ_t` are the weak partial derivatives of `ξ` on the open strip
-`ℝ × (0, 1)`, for Lebesgue measure, in the sense of `TauCeti.HasWeakFDerivOn` used by the local
-Sobolev classes and by interior elliptic regularity.
+The Sobolev space $`W^{1,p}_F(\mathbb{R} \times [0, 1], V)` of the strip with boundary values in
+subspaces $`F_0` and $`F_1` ({name}`TauCeti.StripSobolev.W1p` applied to F₀, F₁ and p) is the
+closure of the jets $`(\xi, \partial s \xi, \partial t \xi)` of test sections in
+$`L^p(\mathbb{R} \times [0, 1], V \times V \times V)`, so its elements are $`L^p` jets
+$`(\xi, \xi_s, \xi_t)`. This file shows that $`\xi_s` and $`\xi_t` are the weak partial derivatives
+of $`\xi` on the open strip $`\mathbb{R} \times (0, 1)`, for Lebesgue measure, in the sense of
+{name}`TauCeti.HasWeakFDerivOn` used by the local Sobolev classes and by interior elliptic
+regularity.
 
-* **Weak derivatives of the value.** For every `1 ≤ p`, `z ↦ ds ⊗ ξ_s z + dt ⊗ ξ_t z` is the weak
-  derivative of `ξ` on the open strip (`TauCeti.StripSobolev.hasWeakFDerivOn_of_mem_W1p`). The
-  identity for test functions supported in the open strip is integration by parts on the strip,
-  with no boundary terms, and passes from test sections to their closure
-  (`TauCeti.StripSobolev.hasWeakLineDerivOn_of_mem_jetClosure`). Hence `ξ` lies in the first-order
-  local Sobolev class `W^{1,p}_loc` of the open strip
-  (`TauCeti.StripSobolev.memW1pLoc_of_mem_W1p`): the restriction of an element of `W^{1,p}` to
-  the open strip is a local Sobolev function in the sense of `TauCeti.MemW1pLoc`.
-* **The continuous representative.** For `2 < p < ∞` the value has a continuous representative,
-  `TauCeti.StripSobolev.continuousValueIccExtend F₀ F₁ p x`, the Sobolev embedding of the strip
-  read on the plane. It has the same weak derivative on the open strip
-  (`TauCeti.StripSobolev.hasWeakFDerivOn_continuousValueIccExtend`) and lies in `W^{1,p}_loc` of
-  the open strip (`TauCeti.StripSobolev.memW1pLoc_continuousValueIccExtend`).
+* *Weak derivatives of the value.* For every $`1 \le p`,
+  $`z \mapsto ds \otimes \xi_s z + dt \otimes \xi_t z` is the weak derivative of $`\xi` on the open
+  strip ({forward}`TauCeti.StripSobolev.hasWeakFDerivOn_of_mem_W1p`). The identity for test
+  functions supported in the open strip is integration by parts on the strip, with no boundary
+  terms, and passes from test sections to their closure
+  ({name}`TauCeti.StripSobolev.hasWeakLineDerivOn_of_mem_jetClosure`). Hence $`\xi` lies in the
+  first-order local Sobolev class $`W^{1,p}_{\mathrm{loc}}` of the open strip
+  ({forward}`TauCeti.StripSobolev.memW1pLoc_of_mem_W1p`): the restriction of an element of
+  $`W^{1,p}` to the open strip is a local Sobolev function in the sense of
+  {name}`TauCeti.MemW1pLoc`.
+* *The continuous representative.* For $`2 < p < \infty` the value has a continuous representative,
+  {forward}`TauCeti.StripSobolev.continuousValueIccExtend` applied to F₀, F₁, p and x, the Sobolev
+  embedding of the strip read on the plane. It has the same weak derivative on the open strip
+  ({forward}`TauCeti.StripSobolev.hasWeakFDerivOn_continuousValueIccExtend`) and lies in
+  $`W^{1,p}_{\mathrm{loc}}` of the open strip
+  ({forward}`TauCeti.StripSobolev.memW1pLoc_continuousValueIccExtend`).
 
-The boundary conditions play no role in these interior statements. The nonlinear Floer section of
-a strip is formed on increments in `W^{1,p}`, `p > 2`; these weak derivatives are the passage from
+The boundary conditions play no role in these interior statements. The nonlinear Floer section of a
+strip is formed on increments in $`W^{1,p}`, $`p > 2`; these weak derivatives are the passage from
 such increments to the weak solutions of Cauchy–Riemann equations on the open strip, to which
-interior elliptic bootstrapping applies (`TauCeti.Analysis.Sobolev.Strip.CauchyRiemann`).
+interior elliptic bootstrapping applies
+({module -checked}`TauCeti.Analysis.Sobolev.Strip.CauchyRiemann`).
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Appendix B.1,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Appendix B.1,
   on weak derivatives and Sobolev spaces on surfaces.
 -/
 
@@ -52,20 +61,21 @@ namespace TauCeti.StripSobolev
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {F₀ F₁ : Submodule ℝ V} {p : ℝ≥0∞}
 
-/-- The open strip `ℝ × (0, 1)` lies in the closed strip `ℝ × [0, 1]` carrying the strip
-measure. -/
+/-- The open strip $`\mathbb{R} \times (0, 1)` lies in the closed strip $`\mathbb{R} \times [0, 1]`
+carrying the strip measure. -/
 private lemma openStrip_subset : (univ : Set ℝ) ×ˢ Ioo (0 : ℝ) 1 ⊆ univ ×ˢ Icc 0 1 :=
   prod_mono subset_rfl Ioo_subset_Icc_self
 
-/-- A function in `Lᵖ` of the strip is locally `Lᵖ` on the open strip for Lebesgue measure. -/
+/-- A function in $`L^p` of the strip is locally $`L^p` on the open strip for Lebesgue measure. -/
 private lemma memLpLoc_openStrip {E : Type*} [NormedAddCommGroup E] {f : ℝ × ℝ → E}
     (hf : MemLp f p stripMeasure) : MemLpLoc p (univ ×ˢ Ioo 0 1) f :=
   (MemLp.memLpLoc hf).mono_set openStrip_subset
 
 variable [Fact (1 ≤ p)]
 
-/-- The derivative `z ↦ ds ⊗ ξ_s z + dt ⊗ ξ_t z` read off the jet of an element of `W^{1,p}` of the
-strip is locally `Lᵖ` on the closed strip `ℝ × [0, 1]`, up to its two edges. -/
+/-- The derivative $`z \mapsto ds \otimes \xi_s z + dt \otimes \xi_t z` read off the jet of an
+element of $`W^{1,p}` of the strip is locally $`L^p` on the closed strip
+$`\mathbb{R} \times [0, 1]`, up to its two edges. -/
 theorem memLpLoc_fst_smulRight_add_snd_smulRight (x : W1p F₀ F₁ p) :
     MemLpLoc p (univ ×ˢ Icc 0 1) (fun z ↦
       (ContinuousLinearMap.fst ℝ ℝ ℝ).smulRight ((x : Lp (V × V × V) p stripMeasure) z).2.1 +
@@ -84,9 +94,10 @@ variable [CompleteSpace V]
 
 /-! ### Weak derivatives of the value -/
 
-/-- **The weak derivative of an element of `W^{1,p}` of the strip.** For `1 ≤ p` and
-`x = (ξ, ξ_s, ξ_t) ∈ W^{1,p}_F(ℝ × [0, 1], V)`, the map `z ↦ ds ⊗ ξ_s z + dt ⊗ ξ_t z` is the weak
-derivative of `ξ` on the open strip `ℝ × (0, 1)`, for Lebesgue measure. -/
+/-- *The weak derivative of an element of $`W^{1,p}` of the strip.* For $`1 \le p` and
+$`x = (\xi, \xi_s, \xi_t) \in W^{1,p}_F(\mathbb{R} \times [0, 1], V)`, the map
+$`z \mapsto ds \otimes \xi_s z + dt \otimes \xi_t z` is the weak derivative of $`\xi` on the open
+strip $`\mathbb{R} \times (0, 1)`, for Lebesgue measure. -/
 theorem hasWeakFDerivOn_of_mem_W1p (x : W1p F₀ F₁ p) :
     HasWeakFDerivOn volume ⟨univ ×ˢ Ioo 0 1, isOpen_univ.prod isOpen_Ioo⟩
       (fun z ↦ ((x : Lp (V × V × V) p stripMeasure) z).1) (fun z ↦
@@ -104,10 +115,12 @@ theorem hasWeakFDerivOn_of_mem_W1p (x : W1p F₀ F₁ p) :
   · simpa using hs
   · simpa using ht
 
-/-- **`W^{1,p}` of the strip lies in `W^{1,p}_loc` of the open strip.** For `1 ≤ p`, the value
-`ξ` of an element `x = (ξ, ξ_s, ξ_t)` of `W^{1,p}_F(ℝ × [0, 1], V)` belongs to the first-order local
-Sobolev class of the open strip `ℝ × (0, 1)`, with weak derivative `z ↦ ds ⊗ ξ_s z + dt ⊗ ξ_t z`
-(`TauCeti.StripSobolev.hasWeakFDerivOn_of_mem_W1p`). -/
+/-- *$`W^{1,p}` of the strip lies in $`W^{1,p}_{\mathrm{loc}}` of the open strip.* For $`1 \le p`,
+the value $`\xi` of an element $`x = (\xi, \xi_s, \xi_t)` of
+$`W^{1,p}_F(\mathbb{R} \times [0, 1], V)` belongs to the first-order local Sobolev class of the open
+strip $`\mathbb{R} \times (0, 1)`, with weak derivative
+$`z \mapsto ds \otimes \xi_s z + dt \otimes \xi_t z`
+({name}`TauCeti.StripSobolev.hasWeakFDerivOn_of_mem_W1p`). -/
 theorem memW1pLoc_of_mem_W1p (x : W1p F₀ F₁ p) :
     MemW1pLoc p ⟨univ ×ˢ Ioo 0 1, isOpen_univ.prod isOpen_Ioo⟩
       (fun z ↦ ((x : Lp (V × V × V) p stripMeasure) z).1) :=
@@ -119,10 +132,11 @@ theorem memW1pLoc_of_mem_W1p (x : W1p F₀ F₁ p) :
 
 /-! ### The continuous representative -/
 
-/-- **The weak derivative of the continuous representative.** For `2 < p < ∞` and
-`x = (ξ, ξ_s, ξ_t) ∈ W^{1,p}_F(ℝ × [0, 1], V)`, the map `z ↦ ds ⊗ ξ_s z + dt ⊗ ξ_t z` is the weak
-derivative on the open strip `ℝ × (0, 1)` of the continuous representative
-`TauCeti.StripSobolev.continuousValueIccExtend F₀ F₁ p x` of `ξ`. -/
+/-- *The weak derivative of the continuous representative.* For $`2 < p < \infty` and
+$`x = (\xi, \xi_s, \xi_t) \in W^{1,p}_F(\mathbb{R} \times [0, 1], V)`, the map
+$`z \mapsto ds \otimes \xi_s z + dt \otimes \xi_t z` is the weak derivative on the open strip
+$`\mathbb{R} \times (0, 1)` of the continuous representative
+{lean}`TauCeti.StripSobolev.continuousValueIccExtend F₀ F₁ p x` of $`\xi`. -/
 theorem hasWeakFDerivOn_continuousValueIccExtend (hp : 2 < p) (hpt : p ≠ ∞) (x : W1p F₀ F₁ p) :
     HasWeakFDerivOn volume ⟨univ ×ˢ Ioo 0 1, isOpen_univ.prod isOpen_Ioo⟩
       (continuousValueIccExtend F₀ F₁ p x) (fun z ↦
@@ -132,10 +146,11 @@ theorem hasWeakFDerivOn_continuousValueIccExtend (hp : 2 < p) (hpt : p ≠ ∞) 
   (hasWeakFDerivOn_of_mem_W1p x).congr_ae <|
     ae_restrict_openStrip_of_ae_stripMeasure (fst_ae_eq_continuousValueIccExtend hp hpt x)
 
-/-- **The continuous representative lies in `W^{1,p}_loc` of the open strip.** For `2 < p < ∞`,
-the continuous representative `TauCeti.StripSobolev.continuousValueIccExtend F₀ F₁ p x` of the
-value of an element of `W^{1,p}_F(ℝ × [0, 1], V)` belongs to the first-order local Sobolev class of
-the open strip `ℝ × (0, 1)`. -/
+/-- *The continuous representative lies in $`W^{1,p}_{\mathrm{loc}}` of the open strip.* For
+$`2 < p < \infty`, the continuous representative
+{lean}`TauCeti.StripSobolev.continuousValueIccExtend F₀ F₁ p x` of the value of an element of
+$`W^{1,p}_F(\mathbb{R} \times [0, 1], V)` belongs to the first-order local Sobolev class of the open
+strip $`\mathbb{R} \times (0, 1)`. -/
 theorem memW1pLoc_continuousValueIccExtend (hp : 2 < p) (hpt : p ≠ ∞) (x : W1p F₀ F₁ p) :
     MemW1pLoc p ⟨univ ×ˢ Ioo 0 1, isOpen_univ.prod isOpen_Ioo⟩
       (continuousValueIccExtend F₀ F₁ p x) :=

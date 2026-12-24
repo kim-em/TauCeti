@@ -13,32 +13,38 @@ import TauCeti.Data.ENNReal.Mul
 import TauCeti.Data.Finset.Update
 import TauCeti.MeasureTheory.Integral.Lebesgue.Add
 import TauCeti.MeasureTheory.Integral.Lebesgue.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Parameterized and cube pointwise `L²` Sobolev inequalities
+# Parameterized and cube pointwise $`L^2` Sobolev inequalities
 
 Building on the one-dimensional interval inequality
-`TauCeti.eNorm_sq_le_setLIntegral_Icc_norm_sq_add_mul_sq` in
-`TauCeti.Analysis.Sobolev.Trace.Interval`, this file proves the parameterized one-dimensional
-inequality over an arbitrary `SFinite` measure space `(Ω, σ)` via Tonelli's theorem
-(`TauCeti.lintegral_eNorm_sq_le_setLIntegral_mul_lintegral_eNorm_sq_add_lintegral`), and iterates
-it over the coordinates of an axis-aligned cube `Icc x₀ (fun d ↦ x₀ d + ε)` via Cauchy–Schwarz and
-marginal Lebesgue integrals (`lmarginal`) to obtain the pointwise cube bound
-(`TauCeti.lintegral_eNorm_sq_le_ofReal_pow_mul_of_mem_Icc`).
+{name}`TauCeti.eNorm_sq_le_setLIntegral_Icc_norm_sq_add_mul_sq` in
+{module}`TauCeti.Analysis.Sobolev.Trace.Interval`, this file proves the parameterized
+one-dimensional inequality over an arbitrary {name (full := MeasureTheory.SFinite)}`SFinite` measure
+space $`(\Omega, \sigma)` via Tonelli's theorem
+({forward}`TauCeti.lintegral_eNorm_sq_le_setLIntegral_mul_lintegral_eNorm_sq_add_lintegral`), and
+iterates it over the coordinates of an axis-aligned cube
+$`\operatorname{Icc}(x_0, d \mapsto x_0(d) + \varepsilon)` via Cauchy–Schwarz and marginal Lebesgue
+integrals ({name (full := MeasureTheory.lmarginal)}`lmarginal`) to obtain the pointwise cube bound
+({forward}`TauCeti.lintegral_eNorm_sq_le_ofReal_pow_mul_of_mem_Icc`).
 
 ## Main results
 
-* `TauCeti.lintegral_eNorm_sq_le_setLIntegral_mul_lintegral_eNorm_sq_add_lintegral`: parameterized
-  1D pointwise `L²` inequality integrated over an `SFinite` measure space `(Ω, σ)`.
-* `TauCeti.lintegral_eNorm_sq_le_ofReal_pow_mul_of_mem_Icc`: iterated pointwise `L²` inequality at
-  any point `x` of a cube `Icc x₀ (fun d ↦ x₀ d + ε)` (`0 < ε`) for a word-indexed family of
-  measurable functions.
+* {forward}`TauCeti.lintegral_eNorm_sq_le_setLIntegral_mul_lintegral_eNorm_sq_add_lintegral`:
+  parameterized 1D pointwise $`L^2` inequality integrated over an
+  {name (full := MeasureTheory.SFinite)}`SFinite` measure space $`(\Omega, \sigma)`.
+* {forward}`TauCeti.lintegral_eNorm_sq_le_ofReal_pow_mul_of_mem_Icc`: iterated pointwise $`L^2`
+  inequality at any point $`x` of a cube $`\operatorname{Icc}(x_0, d \mapsto x_0(d) + \varepsilon)`
+  ($`0 < \varepsilon`) for a word-indexed family of measurable functions.
 
 ## Provenance
 
-Adapted from `New.lintegral_sobolev_trace` and `New.sobolev_trace_cube` in
-`src/Lib/General/Analysis/PackingAndSobolev.lean` of `grh-lean`
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC).
+Adapted from the source's one-dimensional Sobolev trace lemma and the source's Sobolev trace lemma
+on a cube in the file src/Lib/General/Analysis/PackingAndSobolev.lean of
+[grh-lean](https://github.com/lsernau/grh-lean) (Apache 2.0, Copyright 2026 Anthropic, PBC).
 -/
 
 public section
@@ -47,15 +53,17 @@ open MeasureTheory Function Set ENNReal Fintype Measure
 
 namespace TauCeti
 
-/-! ### Parameterized 1D pointwise `L²` inequality -/
+/-! ### Parameterized 1D pointwise $`L^2` inequality -/
 
-/-- **Parameterized 1D pointwise `L²` Sobolev inequality.** Let `(Ω, σ)` be an `SFinite` measure
-space, `E` a real seminormed space with `[OpensMeasurableSpace E]`, `a < b`, and `t ∈ [a, b]`.
-Assume that `↿g` and `↿B` are measurable, and that for `σ`-almost all `ω`, `s ↦ g s ω` is
-continuous on `[a, b]` and has a derivative at every `s ∈ (a, b)` of norm at most `B s ω`. Then
-`∫⁻ ω, ‖g t ω‖ₑ ^ 2 ∂σ` is at most
-`∫⁻ s in Icc a b, ENNReal.ofReal (2 / (b - a)) * (∫⁻ ω, ‖g s ω‖ₑ ^ 2 ∂σ +`
-`ENNReal.ofReal ((b - a) ^ 2) * ∫⁻ ω, ENNReal.ofReal (B s ω ^ 2) ∂σ)`. -/
+/-- *Parameterized 1D pointwise $`L^2` Sobolev inequality.* Let $`(\Omega, \sigma)` be an
+{name}`SFinite` measure space, {lean}`E` a real seminormed space with
+{lean}`[OpensMeasurableSpace E]`, $`a < b`, and $`t \in [a, b]`. Assume that {lean}`↿g` and
+{lean}`↿B` are measurable, and that for {lean}`σ`-almost all $`\omega`, $`s \mapsto g s \omega` is
+continuous on $`[a, b]` and has a derivative at every $`s \in (a, b)` of norm at most $`B s \omega`.
+Then {lean}`∫⁻ ω, ‖g t ω‖ₑ ^ 2 ∂σ` is at most
+$`\int^-_{s \in [a, b]} \operatorname{ofReal}(2 / (b - a)) \cdot \Big(\int^- \|g(s, \omega)\|_e^2 \, d\sigma(\omega) +`
+$`\operatorname{ofReal}((b - a)^2) \cdot \int^- \operatorname{ofReal}(B(s, \omega)^2) \, d\sigma(\omega)\Big)`.
+-/
 theorem lintegral_eNorm_sq_le_setLIntegral_mul_lintegral_eNorm_sq_add_lintegral {Ω E : Type*}
     [MeasurableSpace Ω] {σ : Measure Ω} [SFinite σ] [SeminormedAddCommGroup E] [NormedSpace ℝ E]
     [MeasurableSpace E] [OpensMeasurableSpace E]
@@ -96,7 +104,7 @@ theorem lintegral_eNorm_sq_le_setLIntegral_mul_lintegral_eNorm_sq_add_lintegral 
         rw [lintegral_const_mul' _ _ ofReal_ne_top, lintegral_add_left' hg_s.aemeasurable,
           lintegral_const_mul' _ _ ofReal_ne_top]
 
-/-! ### Iterated pointwise `L²` inequality on a cube -/
+/-! ### Iterated pointwise $`L^2` inequality on a cube -/
 
 private theorem lmarginal_eNorm_sq_step {L D : Type*} [Fintype L] [DecidableEq D]
     {μ : D → Measure ℝ} {normSq : List L → (D → ℝ) → ℝ≥0∞}
@@ -214,18 +222,20 @@ private theorem lintegral_eNorm_sq_le_lmarginal_ofReal_pow_mul {Ω E L D : Type*
         ((continuous_eNorm.measurable.comp ((hslice_meas (l :: i) (Nat.succ_le_succ hi)).comp
           measurable_prodMk_left)).pow_const 2).aemeasurable) Λ
 
-/-- **Pointwise `L²` Sobolev inequality on a cube.** Let `D` and `L` be finite types, `σ` an
-`SFinite` measure on `Ω`, and `E` a real seminormed space with `[OpensMeasurableSpace E]`. For
-every word `i : List L` of length at most `Fintype.card D`, let `f i z ω` be measurable in
-`(z, ω)`. Let `x₀ : D → ℝ`, `0 < ε`, and
-`x ∈ Icc x₀ (fun j ↦ x₀ j + ε)`. Assume that for `σ`-almost all `ω`, every word `i` of length
-`< Fintype.card D`, every coordinate `d : D`, and every `z` in the cube
-`Icc x₀ (fun j ↦ x₀ j + ε)`, the slice `r ↦ f i (update z d r) ω` is continuous on
-`[x₀ d, x₀ d + ε]` and has a derivative on `(x₀ d, x₀ d + ε)` of norm at most
-`∑ l, Λ * ‖f (l :: i) (update z d t) ω‖`, and that the `L²` integral of `f i` over the cube and `Ω`
-is at most `K` for all words `i` of length at most `Fintype.card D`. Then for the empty word `[]`,
-`∫⁻ ω, ‖f [] x ω‖ₑ ^ 2 ∂σ` is at most
-`ENNReal.ofReal ((2 / ε * (1 + (ε * Fintype.card L * Λ) ^ 2)) ^ Fintype.card D) * K`. -/
+/-- *Pointwise $`L^2` Sobolev inequality on a cube.* Let {lean}`D` and {lean}`L` be finite types,
+{lean}`σ` an {name}`SFinite` measure on {lean}`Ω`, and {lean}`E` a real seminormed space with
+{lean}`[OpensMeasurableSpace E]`. For every word $`i : \operatorname{List}(L)` of length at most
+{lean}`Fintype.card D`, let $`f i z \omega` be measurable in $`(z, \omega)`. Let
+$`x_0 : D \to \mathbb{R}`, $`0 < \varepsilon`, and {lean}`x ∈ Icc x₀ (fun j ↦ x₀ j + ε)`. Assume
+that for {lean}`σ`-almost all $`\omega`, every word $`i` of length less than {lean}`Fintype.card D`,
+every coordinate $`d : D`, and every $`z` in the cube {lean}`Icc x₀ (fun j ↦ x₀ j + ε)`, the slice
+$`r \mapsto f(i, \operatorname{update}(z, d, r), \omega)` is continuous on
+$`[x_0 d, x_0 d + \varepsilon]` and has a derivative on $`(x_0 d, x_0 d + \varepsilon)` of norm at
+most $`\sum_{l} \Lambda \cdot \|f(l :: i, \operatorname{update}(z, d, t), \omega)\|`, and that the
+$`L^2` integral of $`f(i)` over the cube and {lean}`Ω` is at most {lean}`K` for all words $`i` of
+length at most {lean}`Fintype.card D`. Then for the empty word {lean}`[]`,
+{lean}`∫⁻ ω, ‖f [] x ω‖ₑ ^ 2 ∂σ` is at most
+{lean}`ENNReal.ofReal ((2 / ε * (1 + (ε * Fintype.card L * Λ) ^ 2)) ^ Fintype.card D) * K`. -/
 theorem lintegral_eNorm_sq_le_ofReal_pow_mul_of_mem_Icc {Ω E L D : Type*} [MeasurableSpace Ω]
     {σ : Measure Ω} [SFinite σ] [SeminormedAddCommGroup E] [NormedSpace ℝ E]
     [MeasurableSpace E] [OpensMeasurableSpace E] [Fintype L] [Fintype D] [DecidableEq D]

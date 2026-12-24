@@ -10,33 +10,38 @@ public import TauCeti.Analysis.Sobolev.PolynomialApproximation.AveragedTaylor
 import TauCeti.Analysis.Convex.Star
 import TauCeti.Analysis.Sobolev.Poincare.Potential
 import TauCeti.MeasureTheory.Measure.OpenPos
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Potential estimates for Taylor remainders
 
 On an open set, integrating the Taylor remainder over a set of centres visible from a fixed
-evaluation point is bounded by the Riesz potential of the highest derivative. The order of
-the potential is the order of the derivative, not the order of the Taylor polynomial.
-This gives an estimate for the error of the averaged Taylor polynomial in positive Euclidean
-dimension `n`. For a bounded open domain `Ω` star-convex about each point in the topological
-support of a compactly supported `C^m` cutoff of integral one and absolute bound `M`, the `Lᵖ`
-error for a `C^(m+1)` representative is bounded by
-`M μ(ball 0 1) (diam Ω)^(n+m+1) / (m+1)!` times the `Lᵖ` norm of the top derivative.
-For the normalized ball bump of radius `ρ > 0`, if `Ω` is star-convex about each point of
-that ball and `diam Ω ≤ γ ρ`, the coefficient is bounded by
-`(4γ)^n (diam Ω)^(m+1) / (m+1)!`. Both estimates cover `1 ≤ p ≤ ∞`.
+evaluation point is bounded by the Riesz potential of the highest derivative. The order of the
+potential is the order of the derivative, not the order of the Taylor polynomial. This gives an
+estimate for the error of the averaged Taylor polynomial in positive Euclidean dimension $`n`. For a
+bounded open domain $`\Omega` star-convex about each point in the topological support of a compactly
+supported $`C^m` cutoff of integral one and absolute bound $`M`, the $`L^p` error for a $`C^{m+1}`
+representative is bounded by
+$`M \mu(\operatorname{ball}(0, 1)) (\operatorname{diam} \Omega)^{n+m+1} / (m+1)!` times the $`L^p`
+norm of the top derivative. For the normalized ball bump of radius $`\rho > 0`, if $`\Omega` is
+star-convex about each point of that ball and $`\operatorname{diam} \Omega \le \gamma \rho`, the
+coefficient is bounded by $`(4\gamma)^n (\operatorname{diam} \Omega)^{m+1} / (m+1)!`. Both estimates
+cover $`1 \le p \le \infty`.
 
 ## Main declarations
 
-* `TauCeti.eNorm_sub_averagedTaylorPolynomialLp_le_rieszPotential`: pointwise domination of the
-  averaged Taylor remainder by a Riesz potential.
-* `TauCeti.eLpNorm_sub_averagedTaylorPolynomialLp_le`: the `Lᵖ` error bound for a general cutoff.
-* `TauCeti.eLpNorm_sub_averagedTaylorPolynomialLp_ballBump_le`: the diameter estimate for the
-  normalized ball bump.
+* {forward}`TauCeti.eNorm_sub_averagedTaylorPolynomialLp_le_rieszPotential`: pointwise domination of
+  the averaged Taylor remainder by a Riesz potential.
+* {forward}`TauCeti.eLpNorm_sub_averagedTaylorPolynomialLp_le`: the $`L^p` error bound for a general
+  cutoff.
+* {forward}`TauCeti.eLpNorm_sub_averagedTaylorPolynomialLp_ballBump_le`: the diameter estimate for
+  the normalized ball bump.
 
 ## References
 
-* S. C. Brenner and L. R. Scott, *The Mathematical Theory of Finite Element Methods*, 3rd ed.,
+* S. C. Brenner and L. R. Scott, _The Mathematical Theory of Finite Element Methods_, 3rd ed.,
   Springer (2008), Proposition 4.2.8 and Lemma 4.3.8.
 -/
 
@@ -55,10 +60,10 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
   {μ : Measure E} [μ.IsAddHaarMeasure] {Ω S : Set E} {u : E → F} {x : E} {D : ℝ}
 
-/-- On an open domain where `u` is `C^(m+1)`, the integral of the Taylor remainder over
-a measurable set of centres whose segments to `x` lie in the domain and whose distance from
-`x` is at most `D` is bounded by `D^n / (n m!)` times the Riesz potential of order `m+1` of
-the highest derivative, where `n` is the positive dimension of the ambient space. -/
+/-- On an open domain where {lean}`u` is $`C^{m+1}`, the integral of the Taylor remainder over a
+measurable set of centres whose segments to {lean}`x` lie in the domain and whose distance from
+{lean}`x` is at most {lean}`D` is bounded by $`D^n / (n m!)` times the Riesz potential of order
+$`m+1` of the highest derivative, where $`n` is the positive dimension of the ambient space. -/
 theorem setLIntegral_eNorm_sub_taylorPolynomial_le [Nontrivial E] {m : ℕ}
     (hΩ : IsOpen Ω) (hu : ContDiffOn ℝ (m + 1) u Ω)
     (hS : MeasurableSet S) (hseg : ∀ y ∈ S, ∀ t ∈ Icc (0 : ℝ) 1, x + t • (y - x) ∈ Ω)
@@ -114,11 +119,11 @@ theorem setLIntegral_eNorm_sub_taylorPolynomial_le [Nontrivial E] {m : ℕ}
       exact setLIntegral_closedBall_lintegral_segment_le hg x D
     _ = _ := by rw [hkernel, ← mul_assoc, ← ENNReal.ofReal_mul (by positivity)]
 
-/-- For a compact set of centres contained in an open domain, with every segment to the
-evaluation point `x` lying in the domain and of length at most `D`, averaging the degree-`m`
-Taylor polynomial of a `C^(m+1)` function against a continuous weight of integral one bounded
-in absolute value by `M` gives an error bounded by `M D^n / (n m!)` times the order-`(m+1)` Riesz
-potential of the top derivative. The ambient dimension `n` is positive. -/
+/-- For a compact set of centres contained in an open domain, with every segment to the evaluation
+point {lean}`x` lying in the domain and of length at most {lean}`D`, averaging the degree-{lean}`m`
+Taylor polynomial of a $`C^{m+1}` function against a continuous weight of integral one bounded in
+absolute value by {lean}`M` gives an error bounded by $`M D^n / (n m!)` times the order-$`(m+1)`
+Riesz potential of the top derivative. The ambient dimension $`n` is positive. -/
 theorem eNorm_sub_integral_smul_taylorPolynomial_le [Nontrivial E] {m : ℕ} {ψ : E → ℝ} {M : ℝ}
     (hΩ : IsOpen Ω) (hu : ContDiffOn ℝ (m + 1) u Ω)
     (hS : IsCompact S)
@@ -154,12 +159,11 @@ variable {ι : Type*} [Fintype ι] [Nonempty ι]
   {Ω : Set (EuclideanSpace ℝ ι)} {u ψ : EuclideanSpace ℝ ι → ℝ}
   {p : ℝ≥0∞} [Fact (1 ≤ p)] {m : ℕ} {M : ℝ}
 
-/-- The error of the degree-`m` averaged Taylor polynomial of an `Lᵖ` class admitting a
-`C^(m+1)` representative on a bounded open domain, star-convex about each point in the topological
-support of
-a compactly supported `C^m` cutoff of integral one and absolute bound `M`, is pointwise bounded
-by the order-`(m+1)` Riesz potential of the top derivative times `M (diam Ω)^n / (n m!)`.
-The Euclidean dimension `n` is positive. -/
+/-- The error of the degree-{lean}`m` averaged Taylor polynomial of an $`L^p` class admitting a
+$`C^{m+1}` representative on a bounded open domain, star-convex about each point in the topological
+support of a compactly supported $`C^m` cutoff of integral one and absolute bound {lean}`M`, is
+pointwise bounded by the order-$`(m+1)` Riesz potential of the top derivative times
+$`M (\operatorname{diam} \Omega)^n / (n m!)`. The Euclidean dimension $`n` is positive. -/
 theorem eNorm_sub_averagedTaylorPolynomialLp_le_rieszPotential
     (hΩ : IsOpen Ω) (hb : Bornology.IsBounded Ω) (hu : ContDiffOn ℝ (m + 1) u Ω)
     (hψ : ContDiff ℝ m ψ) (hc : HasCompactSupport ψ)
@@ -191,12 +195,12 @@ theorem eNorm_sub_averagedTaylorPolynomialLp_le_rieszPotential
       hψ.continuous.continuousOn hψS hM :
       ‖u x - (∫ y in tsupport ψ, ψ y • taylorPolynomial m u y x ∂μ)‖ₑ ≤ _)
 
-/-- The `Lᵖ` error of the averaged Taylor polynomial of degree `m` for a class admitting a
-`C^(m+1)` representative on a bounded open domain, star-convex about each point of the topological
-support
-of a compactly supported `C^m` cutoff of integral one and absolute bound `M`.
-For positive dimension `n` and `1 ≤ p ≤ ∞`, the error is at most
-`M μ(ball 0 1) (diam Ω)^(n+m+1) / (m+1)!` times the `Lᵖ` norm of the top derivative. -/
+/-- The $`L^p` error of the averaged Taylor polynomial of degree {lean}`m` for a class admitting a
+$`C^{m+1}` representative on a bounded open domain, star-convex about each point of the topological
+support of a compactly supported $`C^m` cutoff of integral one and absolute bound {lean}`M`. For
+positive dimension $`n` and $`1 \le p \le \infty`, the error is at most
+$`M \mu(\operatorname{ball}(0, 1)) (\operatorname{diam} \Omega)^{n+m+1} / (m+1)!` times the $`L^p`
+norm of the top derivative. -/
 theorem eLpNorm_sub_averagedTaylorPolynomialLp_le
     (hΩ : IsOpen Ω) (hb : Bornology.IsBounded Ω) (hu : ContDiffOn ℝ (m + 1) u Ω)
     (hψ : ContDiff ℝ m ψ) (hc : HasCompactSupport ψ)
@@ -242,12 +246,12 @@ theorem eLpNorm_sub_averagedTaylorPolynomialLp_le
       have hn : (Fintype.card ι : ℝ) ≠ 0 := by exact_mod_cast Fintype.card_ne_zero
       field_simp
 
-/-- **Diameter estimate for the smooth averaged Taylor remainder.** On a bounded open domain
-star-convex about every point of a ball of radius `ρ > 0`, with diameter at most `γ ρ`,
-the `Lᵖ` error of averaging the degree-`m` Taylor polynomial using the normalized ball bump is
-bounded by `(4γ)^n / (m+1)!` times the `(m+1)`st power of the diameter and the `Lᵖ` norm of the
-top derivative. Here the representative is `C^(m+1)` on the domain, `n > 0`, and
-`1 ≤ p ≤ ∞`. -/
+/-- *Diameter estimate for the smooth averaged Taylor remainder.* On a bounded open domain
+star-convex about every point of a ball of radius $`\rho > 0`, with diameter at most $`\gamma \rho`,
+the $`L^p` error of averaging the degree-{lean}`m` Taylor polynomial using the normalized ball bump
+is bounded by $`(4\gamma)^n / (m+1)!` times the $`(m+1)`st power of the diameter and the $`L^p` norm
+of the top derivative. Here the representative is $`C^{m+1}` on the domain, $`n > 0`, and
+$`1 \le p \le \infty`. -/
 theorem eLpNorm_sub_averagedTaylorPolynomialLp_ballBump_le
     (hΩ : IsOpen Ω) (hb : Bornology.IsBounded Ω) (hu : ContDiffOn ℝ (m + 1) u Ω)
     {x₀ : EuclideanSpace ℝ ι} {ρ γ : ℝ} (hρ : 0 < ρ)

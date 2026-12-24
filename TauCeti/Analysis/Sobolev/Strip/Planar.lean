@@ -16,80 +16,94 @@ import TauCeti.MeasureTheory.Measure.Haar.Prod.Basic
 import TauCeti.Analysis.Calculus.Gradient
 import TauCeti.Dynamics.Ergodic.MeasurePreserving
 import TauCeti.MeasureTheory.Measure.Lebesgue.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The strip `W^{1,p}` in planar coordinates and half-disc charts
+# The strip $`W^{1,p}` in planar coordinates and half-disc charts
 
-The Sobolev space `W^{1,p}_F(ℝ × [0, 1], V)` of the strip with boundary values in subspaces `F₀`
-and `F₁` (`TauCeti.StripSobolev.W1p F₀ F₁ p`) carries a translation-invariant norm: its elements are
-`Lᵖ` jets `(ξ, ξ_s, ξ_t)` on the whole strip. The planar and bordered Cauchy–Riemann theory works
-instead with the real-valued Sobolev spaces `W^{1,p}(Ω)` of open subsets `Ω` of `ℂ` or of the model
-half-disc `TauCeti.halfDisc r`, reading a vector-valued map one continuous linear functional at a
-time, and with totally real boundary conditions stated through the trace on the flat segment
-(`TauCeti.W1p.halfDiscFlatTraceZeroSubmodule`, `TauCeti.HasRealAxisTraceIn`). This file compares the
-two settings in the coordinate `z = s + i t`.
+The Sobolev space $`W^{1,p}_F(\mathbb{R} \times [0, 1], V)` of the strip with boundary values in
+subspaces $`F_0` and $`F_1` ({forward_lean}`TauCeti.StripSobolev.W1p F₀ F₁ p`) carries a
+translation-invariant norm: its elements are $`L^p` jets $`(\xi, \xi_s, \xi_t)` on the whole
+strip. The planar and bordered Cauchy–Riemann theory works instead with the real-valued Sobolev
+spaces $`W^{1,p}(\Omega)` of open subsets $`\Omega` of $`\mathbb{C}` or of the model half-disc
+{forward_lean}`TauCeti.halfDisc r`, reading a vector-valued map one continuous linear functional at
+a time, and with totally real boundary conditions stated through the trace on the flat segment
+({name}`TauCeti.W1p.halfDiscFlatTraceZeroSubmodule`, {name}`TauCeti.HasRealAxisTraceIn`). This file
+compares the two settings in the coordinate $`z = s + i t`.
 
-* **Planar readings and norm equivalence.** For a functional `ℓ` on `V`, the reading
-  `z ↦ ℓ (ξ (Re z, Im z))` of `x = (ξ, ξ_s, ξ_t)` is an element
-  `TauCeti.StripSobolev.planarW1pL F₀ F₁ p ℓ x` of `W^{1,p}` of the open strip
-  `TauCeti.StripSobolev.complexOpenStrip = {0 < Im z < 1}`, with weak gradient
-  `ℓ ξ_s + i ℓ ξ_t` (`TauCeti.StripSobolev.value_planarW1pL_ae`,
-  `TauCeti.StripSobolev.gradient_planarW1pL_ae`), and norm at most `3 ‖ℓ‖ ‖x‖`
-  (`TauCeti.StripSobolev.norm_planarW1pL_apply_le`). Conversely, if finitely many functionals
-  `ℓ i` control the norm of `V`, `‖v‖ ≤ C ∑ i |ℓ i v|`, then
-  `‖x‖ ≤ C ∑ i ‖planarW1pL (ℓ i) x‖` (`TauCeti.StripSobolev.norm_le_mul_sum_norm_planarW1pL`).
-  So the translation-invariant norm of the strip is equivalent to the planar norm of its readings.
-* **Half-disc charts at the edges.** For a real point `c` and `0 < r ≤ 1`, the readings
-  `w ↦ ℓ (ξ (c + w₂, w₁))` and `w ↦ ℓ (ξ (c + w₂, 1 - w₁))` on the model half-disc, whose first
-  coordinate is the normal one, are bounded linear maps
-  `TauCeti.StripSobolev.halfDiscReadingAtZeroL` and `TauCeti.StripSobolev.halfDiscReadingAtOneL`
-  into `W^{1,p}(halfDisc r)`, with the same bound `3 ‖ℓ‖` for every centre `c`. They are the planar
-  reading restricted to the upper half-disc of radius `r` about `c`, respectively about `c + i`
-  after the reflection `z ↦ conj z + i` exchanging the edges, followed by the chart
-  `TauCeti.halfDiscChart c`. A norm built from one fixed compact chart would not be uniform in `c`.
-* **Boundary conditions.** For `p < ∞`, if `ℓ` vanishes on `F₀` the readings at the edge `t = 0`
-  have zero trace on the flat segment
-  (`TauCeti.StripSobolev.halfDiscReadingAtZeroL_mem_halfDiscFlatTraceZeroSubmodule`), and likewise
-  for `F₁` and the readings at the edge `t = 1`. This holds for test sections, whose values on the
-  edges lie in `F₀` and `F₁`, and passes to their closure since the readings are continuous and
-  the zero-trace subspace is closed. In the language of `TauCeti.HasRealAxisTraceIn`, the planar
-  reading `z ↦ ξ (Re z, Im z)` has real-axis trace in every closed `L ⊇ F₀`
-  (`TauCeti.StripSobolev.hasRealAxisTraceIn_of_mem_W1p`), and `z ↦ ξ (Re z, 1 - Im z)` has
-  real-axis trace in every closed `L ⊇ F₁`
-  (`TauCeti.StripSobolev.hasRealAxisTraceIn_one_sub_of_mem_W1p`).
+* *Planar readings and norm equivalence.* For a functional $`\mathcal{l}` on $`V`, the reading
+  $`z \mapsto \ell(\xi(\operatorname{Re} z, \operatorname{Im} z))` of $`x = (\xi, \xi_s, \xi_t)` is
+  an element {forward_lean}`TauCeti.StripSobolev.planarW1pL F₀ F₁ p ℓ x` of $`W^{1,p}` of the open
+  strip {forward}`TauCeti.StripSobolev.complexOpenStrip` $`= \{0 < \operatorname{Im} z < 1\}`, with
+  weak gradient $`\mathcal{l} \xi_s + i \mathcal{l} \xi_t`
+  ({forward}`TauCeti.StripSobolev.value_planarW1pL_ae`,
+  {forward}`TauCeti.StripSobolev.gradient_planarW1pL_ae`), and norm at most
+  $`3 \|\mathcal{l}\| \|x\|` ({forward}`TauCeti.StripSobolev.norm_planarW1pL_apply_le`). Conversely,
+  if finitely many functionals $`\mathcal{l} i` control the norm of $`V`,
+  $`\|v\| \le C \sum_i |\ell(i)(v)|`, then
+  $`\|x\| \le C \sum_i \|\operatorname{planarW1pL}(\ell(i), x)\|`
+  ({forward}`TauCeti.StripSobolev.norm_le_mul_sum_norm_planarW1pL`). So the translation-invariant
+  norm of the strip is equivalent to the planar norm of its readings.
+* *Half-disc charts at the edges.* For a real point $`c` and $`0 < r \le 1`, the readings
+  $`w \mapsto \mathcal{l} (\xi (c + w_2, w_1))` and
+  $`w \mapsto \mathcal{l} (\xi (c + w_2, 1 - w_1))` on the model half-disc, whose first coordinate
+  is the normal one, are bounded linear maps {forward}`TauCeti.StripSobolev.halfDiscReadingAtZeroL`
+  and {forward}`TauCeti.StripSobolev.halfDiscReadingAtOneL` into
+  $`W^{1,p}(\operatorname{halfDisc}(r))`, with the same bound $`3 \|\mathcal{l}\|` for every centre
+  $`c`. They are the planar reading restricted to the upper half-disc of radius $`r` about $`c`,
+  respectively about $`c + i` after the reflection $`z \mapsto \operatorname{conj}(z) + i`
+  exchanging the edges, followed by the chart {forward_lean}`TauCeti.halfDiscChart c`. A norm built
+  from one fixed compact chart would not be uniform in $`c`.
+* *Boundary conditions.* For $`p < \infty`, if $`\mathcal{l}` vanishes on $`F_0` the readings at the
+  edge $`t = 0` have zero trace on the flat segment
+  ({forward}`TauCeti.StripSobolev.halfDiscReadingAtZeroL_mem_halfDiscFlatTraceZeroSubmodule`), and
+  likewise for $`F_1` and the readings at the edge $`t = 1`. This holds for test sections, whose
+  values on the edges lie in $`F_0` and $`F_1`, and passes to their closure since the readings are
+  continuous and the zero-trace subspace is closed. In the language of
+  {name}`TauCeti.HasRealAxisTraceIn`, the planar reading
+  $`z \mapsto \xi(\operatorname{Re} z, \operatorname{Im} z)` has real-axis trace in every closed
+  $`L \supseteq F_0` ({forward}`TauCeti.StripSobolev.hasRealAxisTraceIn_of_mem_W1p`), and
+  $`z \mapsto \xi(\operatorname{Re} z, 1 - \operatorname{Im} z)` has real-axis trace in every closed
+  $`L \supseteq F_1` ({forward}`TauCeti.StripSobolev.hasRealAxisTraceIn_one_sub_of_mem_W1p`).
 
-* **Sections from functions of zero boundary values.** Conversely, for `e ∈ V` and `u` in
-  `W^{1,p}_0` of the open strip of `ℂ`, the section `(s, t) ↦ u (s + i t) e`, with jet
-  `(u e, (∂ₛ u) e, (∂ₜ u) e)`, lies in `W^{1,p}_F(ℝ × [0, 1], V)` for all boundary conditions
-  (`TauCeti.StripSobolev.ofPlanarW1p0L`). Its planar reading by `ℓ` is `ℓ e • u`
-  (`TauCeti.StripSobolev.planarW1pL_ofPlanarW1p0L`) and its norm is at most `‖e‖ ‖u‖`.
-  Membership is checked on test functions `φ`, whose sections `(s, t) ↦ φ (s + i t) e` are test
-  sections of the strip vanishing on both edges, and passes to `W^{1,p}_0`, their closure.
-* **Half-disc functions of zero boundary values come from the strip.** Extending by zero from the
-  upper half-disc about `c` (or about `c + i`, after the reflection) to the open strip, every
-  `u ∈ W^{1,p}_0(halfDisc r)` is, for each `e ∈ V`, the half-disc reading `ℓ e • u` at either edge
-  of a strip section of norm at most `‖e‖ ‖u‖`
-  (`TauCeti.StripSobolev.exists_halfDiscReadingAtZeroL_eq_smul_of_mem_w1p0Submodule`,
-  `TauCeti.StripSobolev.exists_halfDiscReadingAtOneL_eq_smul_of_mem_w1p0Submodule`). By
-  `TauCeti.W1p.mem_w1p0Submodule_of_mem_halfDiscFlatTraceZeroSubmodule` this applies to every
-  `u ∈ W^{1,p}(halfDisc r)`, `p < ∞`, with zero trace on the flat segment that vanishes outside a
-  smaller closed disc `closedBall 0 ρ`, `ρ < r`
-  (`TauCeti.StripSobolev.exists_halfDiscReadingAtZeroL_eq_smul`,
-  `TauCeti.StripSobolev.exists_halfDiscReadingAtOneL_eq_smul`). These are the converses of the
-  boundary conditions above.
+* *Sections from functions of zero boundary values.* Conversely, for $`e \in V` and $`u` in
+  $`W^{1,p}_0` of the open strip of $`\mathbb{C}`, the section $`(s, t) \mapsto u(s + i t)\, e`,
+  with jet $`(u e, (\partial_s u) e, (\partial_t u) e)`, lies in
+  $`W^{1,p}_F(\mathbb{R} \times [0, 1], V)` for all boundary conditions
+  ({forward}`TauCeti.StripSobolev.ofPlanarW1p0L`). Its planar reading by $`\mathcal{l}` is
+  $`\mathcal{l} e \cdot u` ({forward}`TauCeti.StripSobolev.planarW1pL_ofPlanarW1p0L`) and its norm
+  is at most $`\|e\| \|u\|`. Membership is checked on test functions $`\varphi`, whose sections
+  $`(s, t) \mapsto \varphi(s + i t)\, e` are test sections of the strip vanishing on both edges, and
+  passes to $`W^{1,p}_0`, their closure.
+* *Half-disc functions of zero boundary values come from the strip.* Extending by zero from the
+  upper half-disc about $`c` (or about $`c + i`, after the reflection) to the open strip, every
+  $`u \in W^{1,p}_0(\operatorname{halfDisc}(r))` is, for each $`e \in V`, the half-disc reading
+  $`\mathcal{l} e \cdot u` at either edge of a strip section of norm at most $`\|e\| \|u\|`
+  ({forward}`TauCeti.StripSobolev.exists_halfDiscReadingAtZeroL_eq_smul_of_mem_w1p0Submodule`,
+  {forward}`TauCeti.StripSobolev.exists_halfDiscReadingAtOneL_eq_smul_of_mem_w1p0Submodule`). By
+  {name}`TauCeti.W1p.mem_w1p0Submodule_of_mem_halfDiscFlatTraceZeroSubmodule` this applies to every
+  $`u \in W^{1,p}(\operatorname{halfDisc}(r))`, $`p < \infty`, with zero trace on the flat segment
+  that vanishes outside a smaller closed disc $`\operatorname{closedBall}(0, \rho)`, $`\rho < r`
+  ({forward}`TauCeti.StripSobolev.exists_halfDiscReadingAtZeroL_eq_smul`,
+  {forward}`TauCeti.StripSobolev.exists_halfDiscReadingAtOneL_eq_smul`). These are the converses of
+  the boundary conditions above.
 
 ## Main definitions
 
-* `TauCeti.StripSobolev.complexOpenStrip`: the open strip `{0 < Im z < 1}` of `ℂ`.
-* `TauCeti.StripSobolev.planarW1pL`: the planar reading of a strip section by a functional.
-* `TauCeti.StripSobolev.halfDiscReadingAtZeroL`, `TauCeti.StripSobolev.halfDiscReadingAtOneL`: the
-  readings in half-disc charts at the two edges.
-* `TauCeti.StripSobolev.ofPlanarW1p0L`: the strip section `(s, t) ↦ u (s + i t) e` of a planar
-  function of zero boundary values.
+* {forward}`TauCeti.StripSobolev.complexOpenStrip`: the open strip
+  $`\{0 < \operatorname{Im} z < 1\}` of $`\mathbb{C}`.
+* {forward}`TauCeti.StripSobolev.planarW1pL`: the planar reading of a strip section by a functional.
+* {forward}`TauCeti.StripSobolev.halfDiscReadingAtZeroL`,
+  {forward}`TauCeti.StripSobolev.halfDiscReadingAtOneL`: the readings in half-disc charts at the two
+  edges.
+* {forward}`TauCeti.StripSobolev.ofPlanarW1p0L`: the strip section $`(s, t) \mapsto u(s + i t)\, e`
+  of a planar function of zero boundary values.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Appendix B.1
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Appendix B.1
   (Sobolev spaces on surfaces) and Appendix B.4 (totally real boundary conditions on the
   half-disc).
 -/
@@ -101,8 +115,8 @@ open scoped ENNReal NNReal Distributions Gradient
 
 namespace TauCeti.StripSobolev
 
-/-- The open strip `{z | 0 < Im z < 1}` of the complex plane, the interior of the strip
-`ℝ × [0, 1]` in the coordinate `z = s + i t`. -/
+/-- The open strip $`\{z \mid 0 < \operatorname{Im} z < 1\}` of the complex plane, the interior of
+the strip $`\mathbb{R} \times [0, 1]` in the coordinate $`z = s + i t`. -/
 def complexOpenStrip : Opens ℂ :=
   ⟨im ⁻¹' Ioo 0 1, isOpen_Ioo.preimage continuous_im⟩
 
@@ -110,8 +124,8 @@ def complexOpenStrip : Opens ℂ :=
 theorem mem_complexOpenStrip {z : ℂ} : z ∈ complexOpenStrip ↔ 0 < z.im ∧ z.im < 1 :=
   Iff.rfl
 
-/-- The coordinates `z ↦ (Re z, Im z)` carry Lebesgue measure on the open strip of `ℂ` to the strip
-measure. -/
+/-- The coordinates $`z \mapsto (\operatorname{Re} z, \operatorname{Im} z)` carry Lebesgue measure
+on the open strip of $`\mathbb{C}` to the strip measure. -/
 theorem measurePreserving_equivRealProdCLM_complexOpenStrip :
     MeasurePreserving equivRealProdCLM (volume.restrict (complexOpenStrip : Set ℂ))
       stripMeasure := by
@@ -127,7 +141,8 @@ theorem measurePreserving_equivRealProdCLM_complexOpenStrip :
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {F₀ F₁ : Submodule ℝ V}
   {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- The planar gradient `ℓ ξ_s + i ℓ ξ_t` of a jet `(ξ, ξ_s, ξ_t)` read by a functional `ℓ`. -/
+/-- The planar gradient $`\mathcal{l} \xi_s + i \mathcal{l} \xi_t` of a jet $`(\xi, \xi_s, \xi_t)`
+read by a functional {lean}`ℓ`. -/
 private noncomputable def gradientCoeff (ℓ : V →L[ℝ] ℝ) : V × V × V →L[ℝ] ℂ :=
   equivRealProdCLM.symm.toContinuousLinearMap.comp
     ((ℓ.comp ((ContinuousLinearMap.fst ℝ V V).comp (ContinuousLinearMap.snd ℝ V (V × V)))).prod
@@ -152,7 +167,8 @@ private theorem norm_gradientCoeff_le (ℓ : V →L[ℝ] ℝ) : ‖gradientCoeff
   ContinuousLinearMap.opNorm_le_bound _ (by positivity) (norm_gradientCoeff_apply_le ℓ)
 
 variable (F₀ F₁ p) in
-/-- The value `ℓ ξ` of the planar reading, in `Lᵖ` of the open strip of `ℂ`. -/
+/-- The value $`\mathcal{l} \xi` of the planar reading, in $`L^p` of the open strip of
+$`\mathbb{C}`. -/
 private noncomputable def planarValueL (ℓ : V →L[ℝ] ℝ) :
     W1p F₀ F₁ p →L[ℝ] Lp ℝ p (volume.restrict (complexOpenStrip : Set ℂ)) :=
   (Lp.compMeasurePreservingₗᵢ ℝ _ measurePreserving_equivRealProdCLM_complexOpenStrip
@@ -161,7 +177,8 @@ private noncomputable def planarValueL (ℓ : V →L[ℝ] ℝ) :
       (W1p F₀ F₁ p).subtypeL)
 
 variable (F₀ F₁ p) in
-/-- The gradient `ℓ ξ_s + i ℓ ξ_t` of the planar reading, in `Lᵖ` of the open strip of `ℂ`. -/
+/-- The gradient $`\mathcal{l} \xi_s + i \mathcal{l} \xi_t` of the planar reading, in $`L^p` of the
+open strip of $`\mathbb{C}`. -/
 private noncomputable def planarGradientL (ℓ : V →L[ℝ] ℝ) :
     W1p F₀ F₁ p →L[ℝ] Lp ℂ p (volume.restrict (complexOpenStrip : Set ℂ)) :=
   (Lp.compMeasurePreservingₗᵢ ℝ _ measurePreserving_equivRealProdCLM_complexOpenStrip
@@ -213,16 +230,16 @@ private theorem norm_planarGradientL_le (ℓ : V →L[ℝ] ℝ) (x : W1p F₀ F�
 
 /-! ### Strip sections from planar functions of zero boundary values -/
 
-/-- The coordinates `(s, t) ↦ s + i t` carry the strip measure to Lebesgue measure on the open strip
-of `ℂ`. -/
+/-- The coordinates $`(s, t) \mapsto s + i t` carry the strip measure to Lebesgue measure on the
+open strip of $`\mathbb{C}`. -/
 theorem measurePreserving_equivRealProdCLM_symm_complexOpenStrip :
     MeasurePreserving equivRealProdCLM.symm stripMeasure
       (volume.restrict (complexOpenStrip : Set ℂ)) :=
   MeasurePreserving.symm equivRealProdCLM.toHomeomorph.toMeasurableEquiv
     measurePreserving_equivRealProdCLM_complexOpenStrip
 
-/-- A planar value-gradient jet `(a, g)` tensored with `e`: the strip jet
-`(a e, (Re g) e, (Im g) e)`. -/
+/-- A planar value-gradient jet $`(a, g)` tensored with {lean}`e`: the strip jet
+$`(a e, (\operatorname{Re} g) e, (\operatorname{Im} g) e)`. -/
 private noncomputable def jetSMulRight (e : V) : Sobolev1Jet ℂ →L[ℝ] V × V × V :=
   ((WithLp.fstL 2 ℝ ℝ ℂ).smulRight e).prod
     (((reCLM.comp (WithLp.sndL 2 ℝ ℝ ℂ)).smulRight e).prod
@@ -242,8 +259,8 @@ private theorem norm_jetSMulRight_le (e : V) : ‖jetSMulRight e‖ ≤ ‖e‖ 
     exact max_le (by gcongr) (max_le (by gcongr) (by gcongr))
 
 variable (p) in
-/-- The planar jets on the open strip of `ℂ`, tensored with `e` and read in the coordinates
-`(s, t)` of the strip. -/
+/-- The planar jets on the open strip of $`\mathbb{C}`, tensored with {lean}`e` and read in the
+coordinates $`(s, t)` of the strip. -/
 private noncomputable def planarToStripL (e : V) :
     Sobolev1JetLp volume complexOpenStrip p →L[ℝ] Lp (V × V × V) p stripMeasure :=
   (Lp.compMeasurePreservingₗᵢ ℝ _ measurePreserving_equivRealProdCLM_symm_complexOpenStrip
@@ -267,8 +284,10 @@ private theorem norm_planarToStripL_apply_le (e : V) (J : Sobolev1JetLp volume c
   gcongr
   exact norm_jetSMulRight_le e
 
-/-- The section `(s, t) ↦ φ (s + i t) e` of a test function `φ` on the open strip of `ℂ` is a test
-section of the strip for all boundary conditions: it vanishes on both edges. -/
+/-- The section $`(s, t) \mapsto \varphi(s + i t)\, e` of a test function {lean}`φ` on the open
+strip of $`\mathbb{C}` is a test section of the strip for all boundary conditions: it vanishes on
+both edges.
+-/
 private theorem smul_mem_testSection (φ : 𝓓(complexOpenStrip, ℝ)) (e : V) :
     (fun z : ℝ × ℝ ↦ φ (equivRealProdCLM.symm z) • e) ∈ testSection F₀ F₁ := by
   have hφ : HasCompactSupport (φ ∘ equivRealProdCLM.symm) :=
@@ -279,7 +298,7 @@ private theorem smul_mem_testSection (φ : 𝓓(complexOpenStrip, ℝ)) (e : V) 
     (tsupport_smul_subset_left _ _ hz))
   simpa [equivRealProdCLM_symm_apply] using hz'
 
-/-- The planar jet of a test function, tensored with `e`, is the jet of the corresponding test
+/-- The planar jet of a test function, tensored with {lean}`e`, is the jet of the corresponding test
 section of the strip. -/
 private theorem planarToStripL_ofTestFunctionₗ (e : V) (φ : 𝓓(complexOpenStrip, ℝ)) :
     planarToStripL p e (TauCeti.W1p.ofTestFunctionₗ volume complexOpenStrip p φ :
@@ -307,8 +326,9 @@ private theorem planarToStripL_ofTestFunctionₗ (e : V) (φ : 𝓓(complexOpenS
   simp [equivRealProdCLM_symm_apply, re_gradient_eq_fderiv_apply_one,
     im_gradient_eq_fderiv_apply_I]
 
-/-- The planar jets of functions of zero boundary values on the open strip of `ℂ`, tensored with
-`e`, are elements of the Sobolev space of the strip, for all boundary conditions. -/
+/-- The planar jets of functions of zero boundary values on the open strip of $`\mathbb{C}`,
+tensored with {lean}`e`, are elements of the Sobolev space of the strip, for all boundary
+conditions. -/
 private theorem planarToStripL_mem_W1p (e : V) (u : W1p0 volume complexOpenStrip p) :
     planarToStripL p e ((u : TauCeti.W1p volume complexOpenStrip p) :
       Sobolev1JetLp volume complexOpenStrip p) ∈ W1p F₀ F₁ p := by
@@ -321,27 +341,31 @@ private theorem planarToStripL_mem_W1p (e : V) (u : W1p0 volume complexOpenStrip
   exact jetLp_mem_jetClosure _
 
 variable (F₀ F₁ p) in
-/-- **Strip sections from planar functions of zero boundary values.** For `e ∈ V`, the map sending
-`u ∈ W^{1,p}_0` of the open strip `{0 < Im z < 1}` of `ℂ` to the section `(s, t) ↦ u (s + i t) e`
-of the strip, an element of `W^{1,p}_F(ℝ × [0, 1], V)` for all boundary conditions `F₀` and `F₁`,
-with jet `(u e, (∂ₛ u) e, (∂ₜ u) e)` (`TauCeti.StripSobolev.coe_ofPlanarW1p0L_ae`). Its planar
-reading by `ℓ` is `ℓ e • u` (`TauCeti.StripSobolev.planarW1pL_ofPlanarW1p0L`), and its operator
-norm is at most `‖e‖` (`TauCeti.StripSobolev.norm_ofPlanarW1p0L_apply_le`). -/
+/-- *Strip sections from planar functions of zero boundary values.* For $`e \in V`, the map sending
+$`u \in W^{1,p}_0` of the open strip $`\{0 < \operatorname{Im} z < 1\}` of $`\mathbb{C}` to the
+section $`(s, t) \mapsto u(s + i t)\, e` of the strip, an element of
+$`W^{1,p}_F(\mathbb{R} \times [0, 1], V)` for all boundary conditions {lean}`F₀` and {lean}`F₁`,
+with jet $`(u e, (\partial_s u) e, (\partial_t u) e)`
+({forward}`TauCeti.StripSobolev.coe_ofPlanarW1p0L_ae`). Its planar reading by $`\mathcal{l}` is
+$`\mathcal{l} e \cdot u` ({forward}`TauCeti.StripSobolev.planarW1pL_ofPlanarW1p0L`), and its
+operator norm is at most $`\|e\|` ({forward}`TauCeti.StripSobolev.norm_ofPlanarW1p0L_apply_le`). -/
 noncomputable def ofPlanarW1p0L (e : V) : W1p0 volume complexOpenStrip p →L[ℝ] W1p F₀ F₁ p :=
   ((planarToStripL p e).comp ((w1pSubmodule volume complexOpenStrip p).toSubmodule.subtypeL.comp
     (w1p0Submodule volume complexOpenStrip p).toSubmodule.subtypeL)).codRestrict
     (W1p F₀ F₁ p) fun u ↦ by simpa using planarToStripL_mem_W1p e u
 
-/-- The jet of `TauCeti.StripSobolev.ofPlanarW1p0L F₀ F₁ p e u` is that of `u` tensored with `e`,
-in the coordinates of the strip. -/
+/-- The jet of {lean}`TauCeti.StripSobolev.ofPlanarW1p0L F₀ F₁ p e u` is that of {lean}`u` tensored
+with {lean}`e`, in the coordinates of the strip. -/
 private theorem coe_ofPlanarW1p0L (e : V) (u : W1p0 volume complexOpenStrip p) :
     ((ofPlanarW1p0L F₀ F₁ p e u : W1p F₀ F₁ p) : Lp (V × V × V) p stripMeasure) =
       planarToStripL p e ((u : TauCeti.W1p volume complexOpenStrip p) :
         Sobolev1JetLp volume complexOpenStrip p) :=
   (rfl)
 
-/-- The jet of `TauCeti.StripSobolev.ofPlanarW1p0L F₀ F₁ p e u` is `(u e, (∂ₛ u) e, (∂ₜ u) e)` at
-`s + i t`, the derivatives being the real and imaginary parts of the weak gradient of `u`. -/
+/-- The jet of {lean}`TauCeti.StripSobolev.ofPlanarW1p0L F₀ F₁ p e u` is
+$`(u e, (\partial_s u) e, (\partial_t u) e)` at $`s + i t`, the derivatives being the real and
+imaginary parts of the weak gradient of {lean}`u`.
+-/
 theorem coe_ofPlanarW1p0L_ae (e : V) (u : W1p0 volume complexOpenStrip p) :
     ((ofPlanarW1p0L F₀ F₁ p e u : W1p F₀ F₁ p) : Lp (V × V × V) p stripMeasure) =ᵐ[stripMeasure]
       fun z ↦
@@ -358,7 +382,8 @@ theorem coe_ofPlanarW1p0L_ae (e : V) (u : W1p0 volume complexOpenStrip p) :
     with z hz hu
   rw [coe_ofPlanarW1p0L, hz, hu, jetSMulRight_apply, WithLp.toLp_fst, WithLp.toLp_snd]
 
-/-- The section `TauCeti.StripSobolev.ofPlanarW1p0L F₀ F₁ p e u` has norm at most `‖e‖ ‖u‖`. -/
+/-- The section {lean}`TauCeti.StripSobolev.ofPlanarW1p0L F₀ F₁ p e u` has norm at most
+$`\|e\| \|u\|`. -/
 theorem norm_ofPlanarW1p0L_apply_le (e : V) (u : W1p0 volume complexOpenStrip p) :
     ‖ofPlanarW1p0L F₀ F₁ p e u‖ ≤ ‖e‖ * ‖u‖ :=
   norm_planarToStripL_apply_le e _
@@ -385,12 +410,14 @@ private theorem hasWeakFDerivOn_planar (ℓ : V →L[ℝ] ℝ) (x : W1p F₀ F�
     simp [Complex.inner]
 
 variable (F₀ F₁ p) in
-/-- **The planar reading of a strip section.** For a continuous linear functional `ℓ` on `V`, the
-map sending `x = (ξ, ξ_s, ξ_t) ∈ W^{1,p}_F(ℝ × [0, 1], V)` to `z ↦ ℓ (ξ (Re z, Im z))` on the open
-strip `{0 < Im z < 1}` of `ℂ`, an element of the Sobolev space `W^{1,p}` of that planar domain with
-weak gradient `ℓ ξ_s + i ℓ ξ_t` (`TauCeti.StripSobolev.value_planarW1pL_ae`,
-`TauCeti.StripSobolev.gradient_planarW1pL_ae`). Its norm is at most `3 ‖ℓ‖`
-(`TauCeti.StripSobolev.norm_planarW1pL_apply_le`). -/
+/-- *The planar reading of a strip section.* For a continuous linear functional {lean}`ℓ` on
+{lean}`V`, the map sending $`x = (\xi, \xi_s, \xi_t) \in W^{1,p}_F(\mathbb{R} \times [0, 1], V)` to
+$`z \mapsto \ell(\xi(\operatorname{Re} z, \operatorname{Im} z))` on the open strip
+$`\{0 < \operatorname{Im} z < 1\}` of $`\mathbb{C}`, an element of the Sobolev space $`W^{1,p}` of
+that planar domain with weak gradient $`\mathcal{l} \xi_s + i \mathcal{l} \xi_t`
+({forward}`TauCeti.StripSobolev.value_planarW1pL_ae`,
+{forward}`TauCeti.StripSobolev.gradient_planarW1pL_ae`). Its norm is at most $`3 \|\mathcal{l}\|`
+({forward}`TauCeti.StripSobolev.norm_planarW1pL_apply_le`). -/
 noncomputable def planarW1pL (ℓ : V →L[ℝ] ℝ) :
     W1p F₀ F₁ p →L[ℝ] TauCeti.W1p volume complexOpenStrip p :=
   LinearMap.mkContinuous
@@ -407,29 +434,31 @@ noncomputable def planarW1pL (ℓ : V →L[ℝ] ℝ) :
       simp only [LinearMap.coe_mk, AddHom.coe_mk, TauCeti.W1p.value_mk, TauCeti.W1p.gradient_mk]
       linarith [norm_planarValueL_le ℓ x, norm_planarGradientL_le ℓ x]
 
-/-- The value of the planar reading `TauCeti.StripSobolev.planarW1pL` of
-`x = (ξ, ξ_s, ξ_t)` is `z ↦ ℓ (ξ (Re z, Im z))`. -/
+/-- The value of the planar reading {name}`TauCeti.StripSobolev.planarW1pL` of
+$`x = (\xi, \xi_s, \xi_t)` is $`z \mapsto \ell(\xi(\operatorname{Re} z, \operatorname{Im} z))`. -/
 theorem value_planarW1pL_ae (ℓ : V →L[ℝ] ℝ) (x : W1p F₀ F₁ p) :
     TauCeti.W1p.value (planarW1pL F₀ F₁ p ℓ x) =ᵐ[volume.restrict (complexOpenStrip : Set ℂ)]
       fun z ↦ ℓ ((x : Lp (V × V × V) p stripMeasure) (z.re, z.im)).1 := by
   simpa [planarW1pL] using planarValueL_ae ℓ x
 
-/-- The weak gradient of the planar reading `TauCeti.StripSobolev.planarW1pL` of
-`x = (ξ, ξ_s, ξ_t)` is `z ↦ ℓ ξ_s + i ℓ ξ_t` at `(Re z, Im z)`. -/
+/-- The weak gradient of the planar reading {name}`TauCeti.StripSobolev.planarW1pL` of
+$`x = (\xi, \xi_s, \xi_t)` is $`z \mapsto \mathcal{l} \xi_s + i \mathcal{l} \xi_t` at
+$`(\operatorname{Re} z, \operatorname{Im} z)`. -/
 theorem gradient_planarW1pL_ae (ℓ : V →L[ℝ] ℝ) (x : W1p F₀ F₁ p) :
     TauCeti.W1p.gradient (planarW1pL F₀ F₁ p ℓ x) =ᵐ[volume.restrict (complexOpenStrip : Set ℂ)]
       fun z ↦ ⟨ℓ ((x : Lp (V × V × V) p stripMeasure) (z.re, z.im)).2.1,
         ℓ ((x : Lp (V × V × V) p stripMeasure) (z.re, z.im)).2.2⟩ := by
   simpa [planarW1pL] using planarGradientL_ae ℓ x
 
-/-- The planar reading by `ℓ` is bounded by `3 ‖ℓ‖`, uniformly along the strip. -/
+/-- The planar reading by {lean}`ℓ` is bounded by $`3 \|\mathcal{l}\|`, uniformly along the strip.
+-/
 theorem norm_planarW1pL_apply_le (ℓ : V →L[ℝ] ℝ) (x : W1p F₀ F₁ p) :
     ‖planarW1pL F₀ F₁ p ℓ x‖ ≤ 3 * ‖ℓ‖ * ‖x‖ :=
   (planarW1pL F₀ F₁ p ℓ).le_of_opNorm_le
     (LinearMap.mkContinuous_norm_le _ (by positivity) _) x
 
 /-- Pointwise, the jet of a strip section is controlled by the jets of its planar readings by
-functionals controlling the norm of `V`. -/
+functionals controlling the norm of {lean}`V`. -/
 private theorem ae_norm_le_sum_planarW1pL {ι : Type*} [Fintype ι] (ℓ : ι → V →L[ℝ] ℝ) {C : ℝ≥0}
     (hC : ∀ v, ‖v‖ ≤ C * ∑ i, |ℓ i v|) (x : W1p F₀ F₁ p) :
     ∀ᵐ z ∂volume.restrict (complexOpenStrip : Set ℂ),
@@ -465,12 +494,13 @@ private theorem ae_norm_le_sum_planarW1pL {ι : Type*} [Fintype ι] (ℓ : ι �
   exact max_le (hsum _ fun i ↦ (hJ i).1)
     (max_le (hsum _ fun i ↦ (hJ i).2.1) (hsum _ fun i ↦ (hJ i).2.2))
 
-/-- **The strip norm is controlled by planar readings.** If finitely many functionals `ℓ i`
-control the norm of `V`, `‖v‖ ≤ C ∑ i |ℓ i v|` (as the real and imaginary parts of the coordinates
-do on `ℂⁿ`), then `‖x‖ ≤ C ∑ i ‖planarW1pL (ℓ i) x‖`. Together with
-`TauCeti.StripSobolev.norm_planarW1pL_apply_le` this says that the translation-invariant
-`W^{1,p}` norm of the strip is equivalent to the planar `W^{1,p}` norm of the readings on the open
-strip of `ℂ`. -/
+/-- *The strip norm is controlled by planar readings.* If finitely many functionals $`\mathcal{l} i`
+control the norm of {lean}`V`, $`\|v\| \le C \sum_i |\ell(i)(v)|` (as the real and imaginary parts
+of the coordinates do on $`\mathbb{C}^n`), then
+$`\|x\| \le C \sum_i \|\operatorname{planarW1pL}(\ell(i), x)\|`. Together with
+{name}`TauCeti.StripSobolev.norm_planarW1pL_apply_le` this says that the translation-invariant
+$`W^{1,p}` norm of the strip is equivalent to the planar $`W^{1,p}` norm of the readings on the open
+strip of $`\mathbb{C}`. -/
 theorem norm_le_mul_sum_norm_planarW1pL {ι : Type*} [Fintype ι] (ℓ : ι → V →L[ℝ] ℝ)
     {C : ℝ≥0} (hC : ∀ v, ‖v‖ ≤ C * ∑ i, |ℓ i v|) (x : W1p F₀ F₁ p) :
     ‖x‖ ≤ C * ∑ i, ‖planarW1pL F₀ F₁ p (ℓ i) x‖ := by
@@ -499,8 +529,8 @@ theorem norm_le_mul_sum_norm_planarW1pL {ι : Type*} [Fintype ι] (ℓ : ι → 
 
 /-! ### Readings in half-disc charts -/
 
-/-- The reflection `z ↦ conj z + i` of `ℂ`, which exchanges the two edges of the strip
-`0 ≤ Im z ≤ 1`. -/
+/-- The reflection $`z \mapsto \operatorname{conj}(z) + i` of $`\mathbb{C}`, which exchanges the two
+edges of the strip $`0 \le \operatorname{Im} z \le 1`. -/
 private noncomputable def stripReflection : ℂ ≃ᵃⁱ[ℝ] ℂ :=
   conjLIE.toAffineIsometryEquiv.trans (AffineIsometryEquiv.constVAdd ℝ ℂ I)
 
@@ -520,8 +550,8 @@ private theorem stripReflection_stripReflection (z : ℂ) :
 
 variable {r : ℝ}
 
-/-- The reading of a strip section by `ℓ` along an affine isometry `g` carrying the half-disc of
-radius `r` onto an open subset `Y` of the open strip of `ℂ`. -/
+/-- The reading of a strip section by {lean}`ℓ` along an affine isometry {lean}`g` carrying the
+half-disc of radius {lean}`r` onto an open subset {lean}`Y` of the open strip of $`\mathbb{C}`. -/
 private noncomputable def halfDiscReadingL (ℓ : V →L[ℝ] ℝ) (g : WithLp 2 (ℝ × ℝ) ≃ᵃⁱ[ℝ] ℂ)
     {Y : Opens ℂ} (hY : Y ≤ complexOpenStrip)
     (hU : (halfDisc r : Set (WithLp 2 (ℝ × ℝ))) = g ⁻¹' Y) :
@@ -584,7 +614,8 @@ private theorem halfDiscReadingL_mem (hp : p ≠ ∞) (hr : 0 < r) (ℓ : V →L
     intro w hw
     simpa only [jet_apply] using hvan ξ ξ.property w hw
 
-/-- The upper half-disc of radius `r ≤ 1` about a real point lies in the open strip of `ℂ`. -/
+/-- The upper half-disc of radius $`r \le 1` about a real point lies in the open strip of
+$`\mathbb{C}`. -/
 private theorem upperHalfDisc_le_complexOpenStrip (c : ℝ) (hr : r ≤ 1) :
     upperHalfDisc c r ≤ complexOpenStrip := fun z hz ↦ by
   obtain ⟨hz, him⟩ : z ∈ ball (c : ℂ) r ∧ 0 < z.im := by
@@ -595,19 +626,21 @@ private theorem upperHalfDisc_le_complexOpenStrip (c : ℝ) (hr : r ≤ 1) :
   exact (le_abs_self _).trans_lt (this.trans_le hr)
 
 variable (F₀ F₁ p) in
-/-- **The reading of a strip section in a half-disc chart at the edge `t = 0`.** For
-`x = (ξ, ξ_s, ξ_t) ∈ W^{1,p}_F(ℝ × [0, 1], V)`, a functional `ℓ` on `V`, a real point `c` and
-`0 < r ≤ 1`, the function `w ↦ ℓ (ξ (c + w₂, w₁))` on the model half-disc `TauCeti.halfDisc r`,
-whose first coordinate is the normal one. This is `ℓ ∘ ξ` read in the chart
-`TauCeti.halfDiscChart c` of the upper half-disc of radius `r` about `c`, and it lies in
-`W^{1,p}(halfDisc r)` with norm at most `3 ‖ℓ‖ ‖x‖`, uniformly in `c`
-(`TauCeti.StripSobolev.norm_halfDiscReadingAtZeroL_apply_le`). -/
+/-- *The reading of a strip section in a half-disc chart at the edge $`t = 0`.* For
+$`x = (\xi, \xi_s, \xi_t) \in W^{1,p}_F(\mathbb{R} \times [0, 1], V)`, a functional {lean}`ℓ` on
+{lean}`V`, a real point {lean}`c` and $`0 < r \le 1`, the function
+$`w \mapsto \mathcal{l} (\xi (c + w_2, w_1))` on the model half-disc {lean}`TauCeti.halfDisc r`,
+whose first coordinate is the normal one. This is $`\mathcal{l} \circ \xi` read in the chart
+{lean}`TauCeti.halfDiscChart c` of the upper half-disc of radius {lean}`r` about {lean}`c`, and it
+lies in $`W^{1,p}(\operatorname{halfDisc}(r))` with norm at most $`3 \|\mathcal{l}\| \|x\|`,
+uniformly in {lean}`c` ({forward}`TauCeti.StripSobolev.norm_halfDiscReadingAtZeroL_apply_le`). -/
 noncomputable def halfDiscReadingAtZeroL (ℓ : V →L[ℝ] ℝ) (c : ℝ) (hr : r ≤ 1) :
     W1p F₀ F₁ p →L[ℝ] TauCeti.W1p volume (halfDisc r) p :=
   halfDiscReadingL ℓ (halfDiscChart c).symm (upperHalfDisc_le_complexOpenStrip c hr)
     (halfDiscChart_symm_preimage (by simp) r)
 
-/-- The value of `TauCeti.StripSobolev.halfDiscReadingAtZeroL` is `w ↦ ℓ (ξ (c + w₂, w₁))`. -/
+/-- The value of {name}`TauCeti.StripSobolev.halfDiscReadingAtZeroL` is
+$`w \mapsto \mathcal{l} (\xi (c + w_2, w_1))`. -/
 theorem value_halfDiscReadingAtZeroL_ae (ℓ : V →L[ℝ] ℝ) (c : ℝ) (hr : r ≤ 1) (x : W1p F₀ F₁ p) :
     TauCeti.W1p.value (halfDiscReadingAtZeroL F₀ F₁ p ℓ c hr x)
       =ᵐ[volume.restrict (halfDisc r : Set (WithLp 2 (ℝ × ℝ)))]
@@ -616,15 +649,16 @@ theorem value_halfDiscReadingAtZeroL_ae (ℓ : V →L[ℝ] ℝ) (c : ℝ) (hr : 
   rw [halfDiscReadingAtZeroL, hw]
   simp [add_comm]
 
-/-- The half-disc reading at the edge `t = 0` is bounded by `3 ‖ℓ‖`, uniformly in the centre. -/
+/-- The half-disc reading at the edge $`t = 0` is bounded by $`3 \|\mathcal{l}\|`, uniformly in the
+centre. -/
 theorem norm_halfDiscReadingAtZeroL_apply_le (ℓ : V →L[ℝ] ℝ) (c : ℝ) (hr : r ≤ 1)
     (x : W1p F₀ F₁ p) :
     ‖halfDiscReadingAtZeroL F₀ F₁ p ℓ c hr x‖ ≤ 3 * ‖ℓ‖ * ‖x‖ :=
   norm_halfDiscReadingL_apply_le ℓ _ _ _ x
 
-/-- **The boundary condition at `t = 0` in a half-disc chart.** If `ℓ` vanishes on `F₀`, the
-half-disc reading at the edge `t = 0` of every element of `W^{1,p}_F(ℝ × [0, 1], V)`, `p < ∞`,
-has zero trace on the flat segment. -/
+/-- *The boundary condition at $`t = 0` in a half-disc chart.* If {lean}`ℓ` vanishes on {lean}`F₀`,
+the half-disc reading at the edge $`t = 0` of every element of
+$`W^{1,p}_F(\mathbb{R} \times [0, 1], V)`, $`p < \infty`, has zero trace on the flat segment. -/
 theorem halfDiscReadingAtZeroL_mem_halfDiscFlatTraceZeroSubmodule (hp : p ≠ ∞) (hr₀ : 0 < r)
     {ℓ : V →L[ℝ] ℝ} (hℓ : ∀ v ∈ F₀, ℓ v = 0) (c : ℝ) (hr : r ≤ 1) (x : W1p F₀ F₁ p) :
     halfDiscReadingAtZeroL F₀ F₁ p ℓ c hr x ∈ TauCeti.W1p.halfDiscFlatTraceZeroSubmodule hp r := by
@@ -635,12 +669,13 @@ theorem halfDiscReadingAtZeroL_mem_halfDiscFlatTraceZeroSubmodule (hp : p ≠ �
   rw [him]
   exact (mem_testSection_iff.1 hξ).2.1 _
 
-/-- The affine isometry of the half-disc reading at the edge `t = 1`: the chart at `c` followed by
-the reflection exchanging the edges of the strip. -/
+/-- The affine isometry of the half-disc reading at the edge $`t = 1`: the chart at {lean}`c`
+followed by the reflection exchanging the edges of the strip. -/
 private noncomputable def halfDiscChartAtOne (c : ℝ) : WithLp 2 (ℝ × ℝ) ≃ᵃⁱ[ℝ] ℂ :=
   (halfDiscChart c).symm.trans stripReflection
 
-/-- The image of the upper half-disc of radius `r` about `c` under the reflection of the strip. -/
+/-- The image of the upper half-disc of radius {lean}`r` about {lean}`c` under the reflection of the
+strip. -/
 private noncomputable def reflectedHalfDisc (c r : ℝ) : Opens ℂ :=
   ⟨stripReflection ⁻¹' upperHalfDisc c r,
     (upperHalfDisc c r).isOpen.preimage stripReflection.continuous⟩
@@ -658,18 +693,21 @@ private theorem halfDiscChartAtOne_preimage (c r : ℝ) :
   simp [halfDiscChartAtOne, reflectedHalfDisc]
 
 variable (F₀ F₁ p) in
-/-- **The reading of a strip section in a half-disc chart at the edge `t = 1`.** For
-`x = (ξ, ξ_s, ξ_t) ∈ W^{1,p}_F(ℝ × [0, 1], V)`, a functional `ℓ` on `V`, a real point `c` and
-`0 < r ≤ 1`, the function `w ↦ ℓ (ξ (c + w₂, 1 - w₁))` on the model half-disc
-`TauCeti.halfDisc r`. This is `ℓ ∘ ξ` read in the chart at `c + i` of the reflected strip
-`z ↦ conj z + i`, and it lies in `W^{1,p}(halfDisc r)` with norm at most `3 ‖ℓ‖ ‖x‖`, uniformly
-in `c` (`TauCeti.StripSobolev.norm_halfDiscReadingAtOneL_apply_le`). -/
+/-- *The reading of a strip section in a half-disc chart at the edge $`t = 1`.* For
+$`x = (\xi, \xi_s, \xi_t) \in W^{1,p}_F(\mathbb{R} \times [0, 1], V)`, a functional {lean}`ℓ` on
+{lean}`V`, a real point {lean}`c` and $`0 < r \le 1`, the function
+$`w \mapsto \mathcal{l} (\xi (c + w_2, 1 - w_1))` on the model half-disc {lean}`TauCeti.halfDisc r`.
+This is $`\mathcal{l} \circ \xi` read in the chart at $`c + i` of the reflected strip
+$`z \mapsto \operatorname{conj}(z) + i`, and it lies in $`W^{1,p}(\operatorname{halfDisc}(r))` with
+norm at most $`3 \|\mathcal{l}\| \|x\|`, uniformly in {lean}`c`
+({forward}`TauCeti.StripSobolev.norm_halfDiscReadingAtOneL_apply_le`). -/
 noncomputable def halfDiscReadingAtOneL (ℓ : V →L[ℝ] ℝ) (c : ℝ) (hr : r ≤ 1) :
     W1p F₀ F₁ p →L[ℝ] TauCeti.W1p volume (halfDisc r) p :=
   halfDiscReadingL ℓ (halfDiscChartAtOne c) (reflectedHalfDisc_le c hr)
     (halfDiscChartAtOne_preimage c r)
 
-/-- The value of `TauCeti.StripSobolev.halfDiscReadingAtOneL` is `w ↦ ℓ (ξ (c + w₂, 1 - w₁))`. -/
+/-- The value of {name}`TauCeti.StripSobolev.halfDiscReadingAtOneL` is
+$`w \mapsto \mathcal{l} (\xi (c + w_2, 1 - w_1))`. -/
 theorem value_halfDiscReadingAtOneL_ae (ℓ : V →L[ℝ] ℝ) (c : ℝ) (hr : r ≤ 1) (x : W1p F₀ F₁ p) :
     TauCeti.W1p.value (halfDiscReadingAtOneL F₀ F₁ p ℓ c hr x)
       =ᵐ[volume.restrict (halfDisc r : Set (WithLp 2 (ℝ × ℝ)))]
@@ -678,15 +716,16 @@ theorem value_halfDiscReadingAtOneL_ae (ℓ : V →L[ℝ] ℝ) (c : ℝ) (hr : r
   rw [halfDiscReadingAtOneL, hw]
   simp [halfDiscChartAtOne, add_comm]
 
-/-- The half-disc reading at the edge `t = 1` is bounded by `3 ‖ℓ‖`, uniformly in the centre. -/
+/-- The half-disc reading at the edge $`t = 1` is bounded by $`3 \|\mathcal{l}\|`, uniformly in the
+centre. -/
 theorem norm_halfDiscReadingAtOneL_apply_le (ℓ : V →L[ℝ] ℝ) (c : ℝ) (hr : r ≤ 1)
     (x : W1p F₀ F₁ p) :
     ‖halfDiscReadingAtOneL F₀ F₁ p ℓ c hr x‖ ≤ 3 * ‖ℓ‖ * ‖x‖ :=
   norm_halfDiscReadingL_apply_le ℓ _ _ _ x
 
-/-- **The boundary condition at `t = 1` in a half-disc chart.** If `ℓ` vanishes on `F₁`, the
-half-disc reading at the edge `t = 1` of every element of `W^{1,p}_F(ℝ × [0, 1], V)`, `p < ∞`,
-has zero trace on the flat segment. -/
+/-- *The boundary condition at $`t = 1` in a half-disc chart.* If {lean}`ℓ` vanishes on {lean}`F₁`,
+the half-disc reading at the edge $`t = 1` of every element of
+$`W^{1,p}_F(\mathbb{R} \times [0, 1], V)`, $`p < \infty`, has zero trace on the flat segment. -/
 theorem halfDiscReadingAtOneL_mem_halfDiscFlatTraceZeroSubmodule (hp : p ≠ ∞) (hr₀ : 0 < r)
     {ℓ : V →L[ℝ] ℝ} (hℓ : ∀ v ∈ F₁, ℓ v = 0) (c : ℝ) (hr : r ≤ 1) (x : W1p F₀ F₁ p) :
     halfDiscReadingAtOneL F₀ F₁ p ℓ c hr x ∈ TauCeti.W1p.halfDiscFlatTraceZeroSubmodule hp r := by
@@ -698,7 +737,8 @@ theorem halfDiscReadingAtOneL_mem_halfDiscFlatTraceZeroSubmodule (hp : p ≠ ∞
 
 /-! ### The boundary conditions in the planar sense -/
 
-/-- A half-disc about a real point inside the strip `0 ≤ Im z < 1` has radius less than `1`. -/
+/-- A half-disc about a real point inside the strip $`0 \le \operatorname{Im} z < 1` has radius less
+than $`1`. -/
 private theorem lt_one_of_closedBall_inter_subset {c : ℂ} (hc : c.im = 0) (hr : 0 < r)
     (hsub : closedBall c r ∩ {z | 0 ≤ z.im} ⊆ im ⁻¹' Ico 0 1) : r < 1 := by
   have hmem : c + r * I ∈ closedBall c r ∩ {z | 0 ≤ z.im} := by
@@ -707,12 +747,13 @@ private theorem lt_one_of_closedBall_inter_subset {c : ℂ} (hc : c.im = 0) (hr 
     · simp [hc, hr.le]
   simpa [hc] using (hsub hmem).2
 
-/-- **The lower boundary condition of the strip, in the planar sense.** For `p < ∞` and a closed
-subspace `L ⊇ F₀`, the planar reading `z ↦ ξ (Re z, Im z)` of every
-`x = (ξ, ξ_s, ξ_t) ∈ W^{1,p}_F(ℝ × [0, 1], V)` has trace on the real axis in `L`, in the sense of
-`TauCeti.HasRealAxisTraceIn` on the relatively open part `0 ≤ Im z < 1` of the closed upper
-half-plane. The witnesses are the half-disc readings
-`TauCeti.StripSobolev.halfDiscReadingAtZeroL`. -/
+/-- *The lower boundary condition of the strip, in the planar sense.* For $`p < \infty` and a closed
+subspace $`L \supseteq F_0`, the planar reading
+$`z \mapsto \xi(\operatorname{Re} z, \operatorname{Im} z)` of every
+$`x = (\xi, \xi_s, \xi_t) \in W^{1,p}_F(\mathbb{R} \times [0, 1], V)` has trace on the real axis in
+{lean}`L`, in the sense of {name}`TauCeti.HasRealAxisTraceIn` on the relatively open part
+$`0 \le \operatorname{Im} z < 1` of the closed upper half-plane. The witnesses are the half-disc
+readings {name}`TauCeti.StripSobolev.halfDiscReadingAtZeroL`. -/
 theorem hasRealAxisTraceIn_of_mem_W1p (hp : p ≠ ∞) {L : ClosedSubmodule ℝ V}
     (hL : ∀ v ∈ F₀, v ∈ L) (x : W1p F₀ F₁ p) :
     HasRealAxisTraceIn hp (im ⁻¹' Ico 0 1) L
@@ -727,11 +768,12 @@ theorem hasRealAxisTraceIn_of_mem_W1p (hp : p ≠ ∞) {L : ClosedSubmodule ℝ 
   rw [hw]
   simp [hc, add_comm]
 
-/-- **The upper boundary condition of the strip, in the planar sense.** For `p < ∞` and a closed
-subspace `L ⊇ F₁`, the reflected planar reading `z ↦ ξ (Re z, 1 - Im z)` of every
-`x = (ξ, ξ_s, ξ_t) ∈ W^{1,p}_F(ℝ × [0, 1], V)` has trace on the real axis in `L`, in the sense of
-`TauCeti.HasRealAxisTraceIn` on `0 ≤ Im z < 1`. The witnesses are the half-disc readings
-`TauCeti.StripSobolev.halfDiscReadingAtOneL`. -/
+/-- *The upper boundary condition of the strip, in the planar sense.* For $`p < \infty` and a closed
+subspace $`L \supseteq F_1`, the reflected planar reading
+$`z \mapsto \xi(\operatorname{Re} z, 1 - \operatorname{Im} z)` of every
+$`x = (\xi, \xi_s, \xi_t) \in W^{1,p}_F(\mathbb{R} \times [0, 1], V)` has trace on the real axis in
+{lean}`L`, in the sense of {name}`TauCeti.HasRealAxisTraceIn` on $`0 \le \operatorname{Im} z < 1`.
+The witnesses are the half-disc readings {name}`TauCeti.StripSobolev.halfDiscReadingAtOneL`. -/
 theorem hasRealAxisTraceIn_one_sub_of_mem_W1p (hp : p ≠ ∞) {L : ClosedSubmodule ℝ V}
     (hL : ∀ v ∈ F₁, v ∈ L) (x : W1p F₀ F₁ p) :
     HasRealAxisTraceIn hp (im ⁻¹' Ico 0 1) L
@@ -746,9 +788,9 @@ theorem hasRealAxisTraceIn_one_sub_of_mem_W1p (hp : p ≠ ∞) {L : ClosedSubmod
   rw [hw]
   simp [hc, add_comm]
 
-/-- **The planar reading of `TauCeti.StripSobolev.ofPlanarW1p0L`.** The planar reading by `ℓ` of
-the strip section `(s, t) ↦ u (s + i t) e` of `u ∈ W^{1,p}_0` of the open strip of `ℂ` is
-`ℓ e • u`. -/
+/-- *The planar reading of {name}`TauCeti.StripSobolev.ofPlanarW1p0L`.* The planar reading by
+{lean}`ℓ` of the strip section $`(s, t) \mapsto u(s + i t)\, e` of $`u \in W^{1,p}_0` of the open
+strip of $`\mathbb{C}` is {lean}`ℓ e • u`. -/
 @[simp]
 theorem planarW1pL_ofPlanarW1p0L (ℓ : V →L[ℝ] ℝ) (e : V) (u : W1p0 volume complexOpenStrip p) :
     planarW1pL F₀ F₁ p ℓ (ofPlanarW1p0L F₀ F₁ p e u) =
@@ -762,8 +804,9 @@ theorem planarW1pL_ofPlanarW1p0L (ℓ : V →L[ℝ] ℝ) (e : V) (u : W1p0 volum
   rw [hw, hs, hu]
   simp [mul_comm]
 
-/-- A function of `W^{1,p}_0(halfDisc r)`, read through an affine isometry `g` onto an open subset
-of the open strip of `ℂ`, is the reading of a strip section `(s, t) ↦ u (g⁻¹ (s + i t)) e`. -/
+/-- A function of $`W^{1,p}_0(\operatorname{halfDisc}(r))`, read through an affine isometry
+{lean}`g` onto an open subset of the open strip of $`\mathbb{C}`, is the reading of a strip section
+$`(s, t) \mapsto u(g^{-1}(s + i t))\, e`. -/
 private theorem exists_halfDiscReadingL_eq_smul (g : WithLp 2 (ℝ × ℝ) ≃ᵃⁱ[ℝ] ℂ) {Y : Opens ℂ}
     (hY : Y ≤ complexOpenStrip) (hU : (halfDisc r : Set (WithLp 2 (ℝ × ℝ))) = g ⁻¹' Y)
     {u : TauCeti.W1p volume (halfDisc r) p} (hu : u ∈ w1p0Submodule volume (halfDisc r) p)
@@ -787,11 +830,11 @@ private theorem exists_halfDiscReadingL_eq_smul (g : WithLp 2 (ℝ × ℝ) ≃�
     gcongr
     exact TauCeti.W1p.norm_compAffineIsometryEquivL_le _ _ u
 
-/-- **Functions of zero boundary values on a half-disc come from the strip, at the edge `t = 0`.**
-For `u ∈ W^{1,p}_0(halfDisc r)`, `r ≤ 1`, a real point `c` and `e ∈ V`, there is a strip
-section `x ∈ W^{1,p}_F(ℝ × [0, 1], V)`, for any boundary conditions, whose half-disc readings at
-the edge `t = 0` are `ℓ e • u`, with `‖x‖ ≤ ‖e‖ ‖u‖`. It is `(s, t) ↦ u (t, s - c) e`, extended by
-zero. -/
+/-- *Functions of zero boundary values on a half-disc come from the strip, at the edge $`t = 0`.*
+For $`u \in W^{1,p}_0(\operatorname{halfDisc}(r))`, $`r \le 1`, a real point {lean}`c` and
+$`e \in V`, there is a strip section $`x \in W^{1,p}_F(\mathbb{R} \times [0, 1], V)`, for any
+boundary conditions, whose half-disc readings at the edge $`t = 0` are $`\mathcal{l} e \cdot u`,
+with $`\|x\| \le \|e\| \|u\|`. It is $`(s, t) \mapsto u (t, s - c) e`, extended by zero. -/
 theorem exists_halfDiscReadingAtZeroL_eq_smul_of_mem_w1p0Submodule (c : ℝ) (hr : r ≤ 1)
     {u : TauCeti.W1p volume (halfDisc r) p} (hu : u ∈ w1p0Submodule volume (halfDisc r) p)
     (e : V) :
@@ -799,11 +842,11 @@ theorem exists_halfDiscReadingAtZeroL_eq_smul_of_mem_w1p0Submodule (c : ℝ) (hr
       ‖x‖ ≤ ‖e‖ * ‖u‖ :=
   exists_halfDiscReadingL_eq_smul _ _ _ hu e
 
-/-- **Functions of zero boundary values on a half-disc come from the strip, at the edge `t = 1`.**
-For `u ∈ W^{1,p}_0(halfDisc r)`, `r ≤ 1`, a real point `c` and `e ∈ V`, there is a strip
-section `x ∈ W^{1,p}_F(ℝ × [0, 1], V)`, for any boundary conditions, whose half-disc readings at
-the edge `t = 1` are `ℓ e • u`, with `‖x‖ ≤ ‖e‖ ‖u‖`. It is `(s, t) ↦ u (1 - t, s - c) e`, extended
-by zero. -/
+/-- *Functions of zero boundary values on a half-disc come from the strip, at the edge $`t = 1`.*
+For $`u \in W^{1,p}_0(\operatorname{halfDisc}(r))`, $`r \le 1`, a real point {lean}`c` and
+$`e \in V`, there is a strip section $`x \in W^{1,p}_F(\mathbb{R} \times [0, 1], V)`, for any
+boundary conditions, whose half-disc readings at the edge $`t = 1` are $`\mathcal{l} e \cdot u`,
+with $`\|x\| \le \|e\| \|u\|`. It is $`(s, t) \mapsto u (1 - t, s - c) e`, extended by zero. -/
 theorem exists_halfDiscReadingAtOneL_eq_smul_of_mem_w1p0Submodule (c : ℝ) (hr : r ≤ 1)
     {u : TauCeti.W1p volume (halfDisc r) p} (hu : u ∈ w1p0Submodule volume (halfDisc r) p)
     (e : V) :
@@ -811,13 +854,14 @@ theorem exists_halfDiscReadingAtOneL_eq_smul_of_mem_w1p0Submodule (c : ℝ) (hr 
       ‖x‖ ≤ ‖e‖ * ‖u‖ :=
   exists_halfDiscReadingL_eq_smul _ _ _ hu e
 
-/-- **Compactly supported half-disc functions of zero trace come from the strip, at the edge
-`t = 0`.** Let `p < ∞`, `r ≤ 1` and `ρ < r`. A function `u ∈ W^{1,p}(halfDisc r)` with zero
-trace on the flat segment that vanishes outside `closedBall 0 ρ` is, for every `e ∈ V`, the
-reading at the edge `t = 0` of a strip section: there is `x ∈ W^{1,p}_F(ℝ × [0, 1], V)`, for any
-boundary conditions, with `halfDiscReadingAtZeroL F₀ F₁ p ℓ c hr x = ℓ e • u` for every `ℓ` and
-`‖x‖ ≤ ‖e‖ ‖u‖`. This is a converse of
-`TauCeti.StripSobolev.halfDiscReadingAtZeroL_mem_halfDiscFlatTraceZeroSubmodule`. -/
+/-- *Compactly supported half-disc functions of zero trace come from the strip, at the edge
+$`t = 0`.* Let $`p < \infty`, $`r \le 1` and $`\rho < r`. A function
+$`u \in W^{1,p}(\operatorname{halfDisc}(r))` with zero trace on the flat segment that vanishes
+outside {lean}`closedBall 0 ρ` is, for every $`e \in V`, the reading at the edge $`t = 0` of a strip
+section: there is $`x \in W^{1,p}_F(\mathbb{R} \times [0, 1], V)`, for any boundary conditions, with
+$`\operatorname{halfDiscReadingAtZeroL}(F_0, F_1, p, \ell, c, hr, x) = \ell(e) \cdot u` for every
+$`\mathcal{l}` and $`\|x\| \le \|e\| \|u\|`. This is a converse of
+{name}`TauCeti.StripSobolev.halfDiscReadingAtZeroL_mem_halfDiscFlatTraceZeroSubmodule`. -/
 theorem exists_halfDiscReadingAtZeroL_eq_smul (hp : p ≠ ∞) {ρ : ℝ} (hρr : ρ < r) (c : ℝ)
     (hr : r ≤ 1) {u : TauCeti.W1p volume (halfDisc r) p}
     (hu : u ∈ TauCeti.W1p.halfDiscFlatTraceZeroSubmodule hp r)
@@ -828,13 +872,14 @@ theorem exists_halfDiscReadingAtZeroL_eq_smul (hp : p ≠ ∞) {ρ : ℝ} (hρr 
   exists_halfDiscReadingAtZeroL_eq_smul_of_mem_w1p0Submodule c hr
     (TauCeti.W1p.mem_w1p0Submodule_of_mem_halfDiscFlatTraceZeroSubmodule hp hρr hu hρ) e
 
-/-- **Compactly supported half-disc functions of zero trace come from the strip, at the edge
-`t = 1`.** Let `p < ∞`, `r ≤ 1` and `ρ < r`. A function `u ∈ W^{1,p}(halfDisc r)` with zero
-trace on the flat segment that vanishes outside `closedBall 0 ρ` is, for every `e ∈ V`, the
-reading at the edge `t = 1` of a strip section: there is `x ∈ W^{1,p}_F(ℝ × [0, 1], V)`, for any
-boundary conditions, with `halfDiscReadingAtOneL F₀ F₁ p ℓ c hr x = ℓ e • u` for every `ℓ` and
-`‖x‖ ≤ ‖e‖ ‖u‖`. This is a converse of
-`TauCeti.StripSobolev.halfDiscReadingAtOneL_mem_halfDiscFlatTraceZeroSubmodule`. -/
+/-- *Compactly supported half-disc functions of zero trace come from the strip, at the edge
+$`t = 1`.* Let $`p < \infty`, $`r \le 1` and $`\rho < r`. A function
+$`u \in W^{1,p}(\operatorname{halfDisc}(r))` with zero trace on the flat segment that vanishes
+outside {lean}`closedBall 0 ρ` is, for every $`e \in V`, the reading at the edge $`t = 1` of a strip
+section: there is $`x \in W^{1,p}_F(\mathbb{R} \times [0, 1], V)`, for any boundary conditions, with
+$`\operatorname{halfDiscReadingAtOneL}(F_0, F_1, p, \ell, c, hr, x) = \ell(e) \cdot u` for every
+$`\mathcal{l}` and $`\|x\| \le \|e\| \|u\|`. This is a converse of
+{name}`TauCeti.StripSobolev.halfDiscReadingAtOneL_mem_halfDiscFlatTraceZeroSubmodule`. -/
 theorem exists_halfDiscReadingAtOneL_eq_smul (hp : p ≠ ∞) {ρ : ℝ} (hρr : ρ < r) (c : ℝ)
     (hr : r ≤ 1) {u : TauCeti.W1p volume (halfDisc r) p}
     (hu : u ∈ TauCeti.W1p.halfDiscFlatTraceZeroSubmodule hp r)

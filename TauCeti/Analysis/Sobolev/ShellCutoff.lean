@@ -13,25 +13,29 @@ import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import TauCeti.Analysis.Calculus.Gradient
 import TauCeti.Analysis.Sobolev.Embedding
 import TauCeti.MeasureTheory.Function.Lp.DominatedConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cutoff error at the critical Sobolev exponent
 
-Let `E` have dimension `n`, and let `1/p⋆ + 1/n = 1/p`. A cutoff `χ` at scale `r`, whose derivative
-has size at most `K / r` and is supported on the shell `r ≤ ‖x‖ ≤ 2r`, satisfies the
-scale-invariant bound
+Let $`E` have dimension $`n`, and let $`1/p^\star + 1/n = 1/p`. A cutoff $`\chi` at scale $`r`,
+whose derivative has size at most $`K / r` and is supported on the shell $`r \le \|x\| \le 2r`,
+satisfies the scale-invariant bound
 
-`‖f ∇χ‖_p ≤ 2K |B₁|^{1/n} ‖f‖_{L^{p⋆}(‖x‖ ≥ r)}`
+$`\|f \nabla\chi\|_p \le 2K |B_1|^{1/n} \|f\|_{L^{p^\star}(\|x\| \ge r)}`
 
 for every additive Haar measure
-(`TauCeti.eLpNorm_smul_gradient_le_mul_eLpNorm_restrict_compl_ball`). It follows from Hölder's
-inequality on the shell, whose measure is at most `(2r)ⁿ |B₁|`. Since the right side tends to zero
-as `r → ∞` for `f ∈ L^{p⋆}`, this is the estimate that makes cutoff arguments work at the critical
-exponent, where `f` itself need not lie in `Lᵖ`.
+({forward}`TauCeti.eLpNorm_smul_gradient_le_mul_eLpNorm_restrict_compl_ball`). It follows from
+Hölder's inequality on the shell, whose measure is at most $`(2r)^n |B_1|`. Since the right side
+tends to zero as $`r \to \infty` for $`f \in L^{p^\star}`, this is the estimate that makes cutoff
+arguments work at the critical exponent, where $`f` itself need not lie in $`L^p`.
 
-Consequently, for `1 ≤ p`, `f ∈ L^{p⋆}` and `g ∈ Lᵖ`, and cutoffs `χᵢ` at scales `rᵢ → ∞` along
-a countably generated filter, the fields `χᵢ g + f ∇χᵢ` (the gradients of `χᵢ f` when `g` is the
-gradient of `f`) converge to `g` in `Lᵖ` (`TauCeti.tendsto_eLpNorm_smul_add_smul_gradient_sub`).
+Consequently, for $`1 \le p`, $`f \in L^{p^\star}` and $`g \in L^p`, and cutoffs $`\chi_i` at scales
+$`r_i \to \infty` along a countably generated filter, the fields $`\chi_i g + f \nabla\chi_i` (the
+gradients of $`\chi_i f` when $`g` is the gradient of $`f`) converge to $`g` in $`L^p`
+({forward}`TauCeti.tendsto_eLpNorm_smul_add_smul_gradient_sub`).
 -/
 
 public section
@@ -46,8 +50,9 @@ variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpa
   {p pstar : ℝ≥0∞}
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- Pointwise, `f ∇χ` is dominated by `(K / r) f` on the shell `r ≤ ‖x‖ ≤ 2r` and vanishes off it,
-when the derivative of `χ` has norm at most `K / r` and vanishes off that shell. -/
+/-- Pointwise, $`f \nabla\chi` is dominated by $`(K / r) f` on the shell $`r \le \|x\| \le 2r` and
+vanishes off it, when the derivative of {lean}`χ` has norm at most $`K / r` and vanishes off that
+shell. -/
 private theorem norm_smul_gradient_le_indicator {f χ : E → ℝ} {r K : ℝ} (hK : 0 ≤ K) (hr : 0 < r)
     (hin : ∀ x, ‖x‖ < r → fderiv ℝ χ x = 0) (hout : ∀ x, 2 * r < ‖x‖ → fderiv ℝ χ x = 0)
     (hbound : ∀ x, ‖fderiv ℝ χ x‖ ≤ K / r) (x : E) :
@@ -65,11 +70,12 @@ private theorem norm_smul_gradient_le_indicator {f χ : E → ℝ} {r K : ℝ} (
     rw [hzero, norm_zero, mul_zero]
     positivity
 
-/-- **The cutoff error at the critical exponent.** Let `1/p⋆ + 1/n = 1/p`, where
-`n` is the dimension of `E`, and let `χ` be a function whose derivative has norm at most `K / r`
-and vanishes where `‖x‖ < r` and where `2 r < ‖x‖`. Then for every almost everywhere strongly
-measurable `f`, `‖f ∇χ‖_p ≤ 2K |B₁|^{1/n} ‖f‖_{L^{p⋆}(‖x‖ ≥ r)}`, where `|B₁|` is the measure of
-the unit ball. The constant does not depend on the scale `r`. -/
+/-- *The cutoff error at the critical exponent.* Let $`1/p^\star + 1/n = 1/p`, where $`n` is the
+dimension of {lean}`E`, and let {lean}`χ` be a function whose derivative has norm at most $`K / r`
+and vanishes where $`\|x\| < r` and where $`2 r < \|x\|`. Then for every almost everywhere strongly
+measurable {lean}`f`, $`\|f \nabla\chi\|_p \le 2K |B_1|^{1/n} \|f\|_{L^{p^\star}(\|x\| \ge r)}`,
+where $`|B_1|` is the measure of the unit ball. The constant does not depend on the scale {lean}`r`.
+-/
 theorem eLpNorm_smul_gradient_le_mul_eLpNorm_restrict_compl_ball
     (hexp : pstar⁻¹ + (finrank ℝ E : ℝ≥0∞)⁻¹ = p⁻¹) {f : E → ℝ}
     (hf : AEStronglyMeasurable f mu) {χ : E → ℝ} {r K : ℝ} (hr : 0 < r) (hK : 0 ≤ K)
@@ -126,14 +132,16 @@ theorem eLpNorm_smul_gradient_le_mul_eLpNorm_restrict_compl_ball
         rw [← h2K]
         ring
 
-/-- **Cutoff convergence at the critical exponent.** Let `1 ≤ p` and `1/p⋆ + 1/n = 1/p` with
-`p⋆ ≠ ∞`, where `n` is the dimension of `E`, and let `f ∈ L^{p⋆}` and `g ∈ Lᵖ`. Let `rᵢ > 0` be
-scales tending to infinity along a countably generated filter `l`, and let `χᵢ` be continuous
-cutoffs with values in `[0, 1]`, equal to one where `‖x‖ ≤ rᵢ`, whose derivative has norm at most
-`K / rᵢ` and vanishes where `‖x‖ < rᵢ` and where `2 rᵢ < ‖x‖`. Then `χᵢ g + f ∇χᵢ → g` in `Lᵖ`
-along `l`: the term `χᵢ g` by dominated convergence, and the critical term `f ∇χᵢ` by
-`TauCeti.eLpNorm_smul_gradient_le_mul_eLpNorm_restrict_compl_ball`. When `g` is the weak gradient
-of `f`, `χᵢ g + f ∇χᵢ` is the weak gradient of the truncation `χᵢ f`. -/
+/-- *Cutoff convergence at the critical exponent.* Let $`1 \le p` and $`1/p^\star + 1/n = 1/p` with
+$`p^\star \ne \infty`, where $`n` is the dimension of {lean}`E`, and let $`f \in L^{p^\star}` and
+$`g \in L^p`. Let $`r_i > 0` be scales tending to infinity along a countably generated filter
+{lean}`l`, and let $`\chi_i` be continuous cutoffs with values in $`[0, 1]`, equal to one where
+$`\|x\| \le r_i`, whose derivative has norm at most $`K / r_i` and vanishes where $`\|x\| < r_i` and
+where $`2 r_i < \|x\|`. Then $`\chi_i g + f \nabla\chi_i \to g` in $`L^p` along {lean}`l`: the term
+$`\chi_i g` by dominated convergence, and the critical term $`f \nabla\chi_i` by
+{name}`TauCeti.eLpNorm_smul_gradient_le_mul_eLpNorm_restrict_compl_ball`. When {lean}`g` is the weak
+gradient of {lean}`f`, $`\chi_i g + f \nabla\chi_i` is the weak gradient of the truncation
+$`\chi_i f`. -/
 theorem tendsto_eLpNorm_smul_add_smul_gradient_sub (hp1 : 1 ≤ p) (hpstar : pstar ≠ ∞)
     (hexp : pstar⁻¹ + (finrank ℝ E : ℝ≥0∞)⁻¹ = p⁻¹) {f : E → ℝ} {g : E → E}
     (hf : MemLp f pstar mu) (hg : MemLp g p mu) {ι : Type*} {l : Filter ι}

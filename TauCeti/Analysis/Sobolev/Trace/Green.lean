@@ -7,23 +7,27 @@ module
 
 public import TauCeti.Analysis.Sobolev.Trace.IntegrationByParts
 import TauCeti.MeasureTheory.Function.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gauss–Green for conjugate Sobolev exponents on a half-space
 
-The directional product-rule integrand `⟪v, ∇w⟫ u + w ⟪v, ∇u⟫` of two Sobolev factors on any
-open set, `TauCeti.W1p.directionalProductIntegrand`, is integrable at Hölder-conjugate exponents
-and its integral is the sum of two `Lᵖ`-`L^q` pairings. On a half-space at finite exponents,
-`TauCeti.W1p.setIntegral_directionalProductIntegrand_normalHalfSpace` computes this integral as
-the boundary flux: the product of the two traces times the outward normal component.
-The proof extends the test-function formula
-`TauCeti.W1p.setIntegral_fderiv_mul_value_add_mul_inner_gradient` (in
-`TauCeti.Analysis.Sobolev.Trace.IntegrationByParts`) by continuity of the bulk and boundary
+The directional product-rule integrand
+$`\langle v, \nabla w\rangle\, u + w\, \langle v, \nabla u\rangle` of two Sobolev factors on any
+open set, {forward}`TauCeti.W1p.directionalProductIntegrand`, is integrable at Hölder-conjugate
+exponents and its integral is the sum of two $`L^p`-$`L^q` pairings. On a half-space at finite
+exponents, {forward}`TauCeti.W1p.setIntegral_directionalProductIntegrand_normalHalfSpace` computes
+this integral as the boundary flux: the product of the two traces times the outward normal
+component. The proof extends the test-function formula
+{name}`TauCeti.W1p.setIntegral_fderiv_mul_value_add_mul_inner_gradient` (in
+{module}`TauCeti.Analysis.Sobolev.Trace.IntegrationByParts`) by continuity of the bulk and boundary
 pairings.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §5.5 (traces) and Appendix C.2 (the
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §5.5 (traces) and Appendix C.2 (the
   Gauss–Green theorem).
 -/
 
@@ -40,8 +44,9 @@ variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [Measurabl
   [OpensMeasurableSpace F] {mu : Measure F} [mu.IsAddHaarMeasure] {Omega : Opens F}
   {p q : ENNReal} [Fact (1 ≤ p)] [Fact (1 ≤ q)]
 
-/-- The directional product-rule integrand `⟪v, ∇w⟫ u + w ⟪v, ∇u⟫` for two Sobolev functions,
-the bulk term of the Gauss–Green formula. -/
+/-- The directional product-rule integrand
+$`\langle v, \nabla w\rangle\, u + w\, \langle v, \nabla u\rangle` for two Sobolev functions, the
+bulk term of the Gauss–Green formula. -/
 def directionalProductIntegrand (v : F) (u : W1p mu Omega p) (w : W1p mu Omega q) (x : F) : ℝ :=
   ⟪v, W1p.gradient w x⟫_ℝ * W1p.value u x + W1p.value w x * ⟪v, W1p.gradient u x⟫_ℝ
 
@@ -63,7 +68,7 @@ theorem integrable_directionalProductIntegrand (v : F) [p.HolderConjugate q]
   simp only [directionalProductIntegrand, Pi.add_apply, Pi.mul_apply, hu, hw]
   ring
 
-/-- The integral of the directional product-rule integrand is the sum of the two `Lᵖ`-`L^q`
+/-- The integral of the directional product-rule integrand is the sum of the two $`L^p`-$`L^q`
 pairings of values against directional derivatives. -/
 theorem lpPairing_add_lpPairing_eq_integral_directionalProductIntegrand (v : F)
     [p.HolderConjugate q] (u : W1p mu Omega p) (w : W1p mu Omega q) :
@@ -93,7 +98,7 @@ local notation "𝓦[" a "]" => W1p (volume : Measure 𝓧) (𝓗 a)
 local notation "μ[" a "]" => Measure.restrict (volume : Measure 𝓧) (𝓗 a)
 
 /-- Gauss–Green on a half-space for two Sobolev factors at finite Hölder-conjugate
-exponents, with outward normal `-e₁`. -/
+exponents, with outward normal $`-e_1`. -/
 theorem setIntegral_directionalProductIntegrand_normalHalfSpace (a : ℝ) (hp : p ≠ ⊤) (hq : q ≠ ⊤)
     [p.HolderConjugate q] (u : 𝓦[a] p) (w : 𝓦[a] q) (v : 𝓧) :
     (∫ x in 𝓗 a, directionalProductIntegrand v u w x) =

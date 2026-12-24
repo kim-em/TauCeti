@@ -14,82 +14,97 @@ import TauCeti.Analysis.Normed.Affine.Isometry.Basic
 import TauCeti.Dynamics.Ergodic.MeasurePreserving
 import TauCeti.MeasureTheory.Function.Lp.Dilation
 import TauCeti.MeasureTheory.Measure.Haar.InnerProductSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Changes of variables in the spaces `W^{1,p}_Γ(Ω)`
+# Changes of variables in the spaces $`W^{1,p}_{\Gamma}(\Omega)`
 
-The space `W^{1,p}_Γ(Ω)` of Sobolev functions vanishing on `Γ`
-(`TauCeti.w1pVanishingOnSubmodule`) is transported by changes of variables: if `p < ∞`, `Φ` is
-smooth and proper, maps `U` injectively into `V`, has derivative bounded on `U` and Jacobian
-determinant bounded away from zero on `U`, and `u ∈ W^{1,p}_Γ(V)`, then
-`u ∘ Φ ∈ W^{1,p}_{Φ⁻¹(Γ)}(U)` (`TauCeti.W1p.compL_mem_w1pVanishingOnSubmodule`). The composite
-`φ ∘ Φ` of a generator `φ` is again a generator, since `tsupport (φ ∘ Φ) ⊆ Φ⁻¹(tsupport φ)` misses
-`Φ⁻¹(closure Γ) ⊇ closure (Φ⁻¹(Γ))`, and the composition operator is continuous.
+The space $`W^{1,p}_{\Gamma}(\Omega)` of Sobolev functions vanishing on $`\Gamma`
+({name}`TauCeti.w1pVanishingOnSubmodule`) is transported by changes of variables: if $`p < \infty`,
+$`\Phi` is smooth and proper, maps $`U` injectively into $`V`, has derivative bounded on $`U` and
+Jacobian determinant bounded away from zero on $`U`, and $`u \in W^{1,p}_{\Gamma}(V)`, then
+$`u \circ \Phi \in W^{1,p}_{\Phi^{-1}(\Gamma)}(U)`
+({forward}`TauCeti.W1p.compL_mem_w1pVanishingOnSubmodule`). The composite $`\varphi \circ \Phi` of a
+generator $`\varphi` is again a generator, since
+$`\operatorname{tsupport}(\varphi \circ \Phi) \subseteq \Phi^{-1}(\operatorname{tsupport}(\varphi))`
+misses
+$`\Phi^{-1}(\operatorname{closure}(\Gamma)) \supseteq \operatorname{closure}(\Phi^{-1}(\Gamma))`,
+and the composition operator is continuous.
 
 With an inverse change of variables this is an equivalence. For an affine change of variables
-`x ↦ A x + b`, with `A` a continuous linear equivalence, it gives the invariance of `W^{1,p}_Γ`
-under the rigid motions and the dilations of the pair `(Ω, Γ)`, for finite `p`
-(`TauCeti.W1p.compL_affine_mem_w1pVanishingOnSubmodule_iff`). Precomposition with a linear
-automorphism needs no density argument, so it preserves `W^{1,p}_Γ` for every exponent
-(`TauCeti.W1p.compContinuousLinearEquivL_mem_w1pVanishingOnSubmodule`), dilations at `p = ∞`
-included. For smooth proper measure-preserving
-changes of variables, in particular rigid motions, the transport also holds at `p = ∞`
-(`TauCeti.W1p.compMeasurePreservingL_mem_w1pVanishingOnSubmodule`), and for rigid motions it is an
-equivalence (`TauCeti.W1p.compAffineIsometryEquivL_mem_w1pVanishingOnSubmodule_iff`).
+$`x \mapsto A x + b`, with $`A` a continuous linear equivalence, it gives the invariance of
+$`W^{1,p}_{\Gamma}` under the rigid motions and the dilations of the pair $`(\Omega, \Gamma)`, for
+finite $`p` ({forward}`TauCeti.W1p.compL_affine_mem_w1pVanishingOnSubmodule_iff`). Precomposition
+with a linear automorphism needs no density argument, so it preserves $`W^{1,p}_{\Gamma}` for every
+exponent ({forward}`TauCeti.W1p.compContinuousLinearEquivL_mem_w1pVanishingOnSubmodule`), dilations
+at $`p = \infty` included. For smooth proper measure-preserving changes of variables, in particular
+rigid motions, the transport also holds at $`p = \infty`
+({forward}`TauCeti.W1p.compMeasurePreservingL_mem_w1pVanishingOnSubmodule`), and for rigid motions
+it is an equivalence
+({forward}`TauCeti.W1p.compAffineIsometryEquivL_mem_w1pVanishingOnSubmodule_iff`).
 
-For finite `p`, smoothness of a proper measure-preserving `Φ` can be replaced by a local Lipschitz
-bound (`TauCeti.W1p.compMeasurePreservingL_mem_w1pVanishingOnSubmodule_of_locallyLipschitz`). The
-composite `φ ∘ Φ` of a generator is then only locally Lipschitz, with compact support missing
-`closure (Φ⁻¹(Γ))`, which suffices for membership in `W^{1,p}_{Φ⁻¹(Γ)}(U)`
-(`TauCeti.W1p.mem_w1pVanishingOnSubmodule_of_locallyLipschitz`). For a homeomorphism whose inverse
-is locally Lipschitz too, this is an equivalence. Its main instance is the shear
-`(t, y) ↦ (t - γ y, y)` of `ℝ × F` by a Lipschitz `γ` (`TauCeti.graphFlattening`), which carries the
-region above the graph of `γ` onto a half-space and is not differentiable where `γ` is not: Sobolev
-functions vanishing on a part of a Lipschitz graph correspond to Sobolev functions vanishing on the
-matching part of the flat boundary. At `p = ∞` the transport fails for such shears: for
-`γ y = |y|` on `ℝ × ℝ` and `Γ = ∅`, composing a test function whose `t`-derivative does not vanish
-on the line `y = 0` with the shear creates a jump of the gradient across that line, which no
-`W^{1,∞}`-limit of smooth functions has.
+For finite $`p`, smoothness of a proper measure-preserving $`\Phi` can be replaced by a local
+Lipschitz bound
+({forward}`TauCeti.W1p.compMeasurePreservingL_mem_w1pVanishingOnSubmodule_of_locallyLipschitz`). The
+composite $`\varphi \circ \Phi` of a generator is then only locally Lipschitz, with compact support
+missing $`\operatorname{closure}(\Phi^{-1}(\Gamma))`, which suffices for membership in
+$`W^{1,p}_{\Phi^{-1}(\Gamma)}(U)`
+({name}`TauCeti.W1p.mem_w1pVanishingOnSubmodule_of_locallyLipschitz`). For a homeomorphism whose
+inverse is locally Lipschitz too, this is an equivalence. Its main instance is the shear
+$`(t, y) \mapsto (t - \gamma y, y)` of $`\mathbb{R} \times F` by a Lipschitz $`\gamma`
+({name}`TauCeti.graphFlattening`), which carries the region above the graph of $`\gamma` onto a
+half-space and is not differentiable where $`\gamma` is not: Sobolev functions vanishing on a part
+of a Lipschitz graph correspond to Sobolev functions vanishing on the matching part of the flat
+boundary. At $`p = \infty` the transport fails for such shears: for $`\gamma y = |y|` on
+$`\mathbb{R} \times \mathbb{R}` and $`\Gamma = \emptyset`, composing a test function whose
+$`t`-derivative does not vanish on the line $`y = 0` with the shear creates a jump of the gradient
+across that line, which no $`W^{1,\infty}`-limit of smooth functions has.
 
-The same transport carries Poincaré–Friedrichs inequalities `‖u‖_{Lᵖ(Ω)} ≤ C ‖∇u‖_{Lᵖ(Ω)}` on
-`W^{1,p}_Γ(Ω)`. Precomposition with a linear automorphism `e` multiplies both `Lᵖ` norms by the same
-power of `|det e|`, and multiplies the gradient by `e*` inside, so a constant `C` for
-`(e⁻¹(Ω), e⁻¹(Γ))` gives the constant `‖e‖ C` for `(Ω, Γ)`.
+The same transport carries Poincaré–Friedrichs inequalities
+$`\|u\|_{L^p(\Omega)} \le C \|\nabla u\|_{L^p(\Omega)}` on $`W^{1,p}_{\Gamma}(\Omega)`.
+Precomposition with a linear automorphism $`e` multiplies both $`L^p` norms by the same power of
+$`|\det e|`, and multiplies the gradient by $`e^*` inside, so a constant $`C` for
+$`(e^{-1}(\Omega), e^{-1}(\Gamma))` gives the constant $`\|e\| C` for $`(\Omega, \Gamma)`.
 
-Under the dilation by `r ≠ 0`, the dilate `u (r • ·)` of `u ∈ W^{1,p}_{r Γ}(r V)` lies in
-`W^{1,p}_Γ(V)`, its `Lᵖ` norm is `|r|^{-n/p} ‖u‖_p` and that of its gradient is
-`|r|^{1 - n/p} ‖∇u‖_p`, where `n` is the dimension. So a Poincaré–Friedrichs inequality
-`‖v‖_p ≤ C ‖∇v‖_p` on `W^{1,p}_Γ(V)` is equivalent to `‖u‖_p ≤ |r| C ‖∇u‖_p` on
-`W^{1,p}_{r Γ}(r V)`: the Poincaré–Friedrichs constant scales linearly under dilation
-(`TauCeti.W1p.forall_norm_value_le_mul_norm_gradient_iff_of_eq_smul`).
+Under the dilation by $`r \ne 0`, the dilate $`u (r \cdot \cdot)` of
+$`u \in W^{1,p}_{r \Gamma}(r V)` lies in $`W^{1,p}_{\Gamma}(V)`, its $`L^p` norm is
+$`|r|^{-n/p} \|u\|_p` and that of its gradient is $`|r|^{1 - n/p} \|\nabla u\|_p`, where $`n` is the
+dimension. So a Poincaré–Friedrichs inequality $`\|v\|_p \le C \|\nabla v\|_p` on
+$`W^{1,p}_{\Gamma}(V)` is equivalent to $`\|u\|_p \le |r| C \|\nabla u\|_p` on
+$`W^{1,p}_{r \Gamma}(r V)`: the Poincaré–Friedrichs constant scales linearly under dilation
+({forward}`TauCeti.W1p.forall_norm_value_le_mul_norm_gradient_iff_of_eq_smul`).
 
 ## Main results
 
-* `TauCeti.W1p.compL_mem_w1pVanishingOnSubmodule`: for `p < ∞`, precomposition with a smooth
-  proper change of variables admissible for `W1p.compL` maps `W^{1,p}_Γ(V)` into
-  `W^{1,p}_{Φ⁻¹(Γ)}(U)`.
-* `TauCeti.W1p.compL_mem_w1pVanishingOnSubmodule_iff`: the equivalence for a change of variables
-  with a smooth proper inverse.
-* `TauCeti.W1p.compL_affine_mem_w1pVanishingOnSubmodule_iff`: the affine case, which contains the
-  rigid motions and the dilations.
-* `TauCeti.W1p.compMeasurePreservingL_mem_w1pVanishingOnSubmodule`: smooth proper measure-preserving
-  changes of variables, for every exponent `1 ≤ p ≤ ∞`.
-* `TauCeti.W1p.compAffineIsometryEquivL_mem_w1pVanishingOnSubmodule_iff`: rigid motions for every
-  exponent `1 ≤ p ≤ ∞`.
-* `TauCeti.W1p.compMeasurePreservingL_mem_w1pVanishingOnSubmodule_of_locallyLipschitz`: for
-  `p < ∞`, locally Lipschitz proper measure-preserving changes of variables, with the equivalence
-  `TauCeti.W1p.compMeasurePreservingL_mem_w1pVanishingOnSubmodule_iff` for homeomorphisms.
-* `TauCeti.W1p.compMeasurePreservingL_graphFlattening_mem_w1pVanishingOnSubmodule_iff`: for
-  `p < ∞`, invariance of `W^{1,p}_Γ` under the shears flattening Lipschitz graphs.
-* `TauCeti.W1p.compContinuousLinearEquivL_mem_w1pVanishingOnSubmodule`: precomposition with a
-  linear automorphism `e` maps `W^{1,p}_Γ(V)` into `W^{1,p}_{e⁻¹(Γ)}(e⁻¹(V))`, for every exponent
-  `1 ≤ p ≤ ∞`.
-* `W1p.norm_value_le_mul_norm_gradient_of_mem_w1pVanishingOnSubmodule_of_continuousLinearEquiv`,
-  in the namespace `TauCeti`: a Poincaré–Friedrichs inequality `‖u‖_p ≤ C ‖∇u‖_p` on
-  `W^{1,p}_{e⁻¹(Γ)}(e⁻¹(V))` gives one with constant `‖e‖ C` on `W^{1,p}_Γ(V)`, for a linear
-  automorphism `e`.
-* `TauCeti.W1p.forall_norm_value_le_mul_norm_gradient_iff_of_eq_smul`: the Poincaré–Friedrichs
-  constant of `(r V, r Γ)` is `|r|` times that of `(V, Γ)`, for every exponent `1 ≤ p ≤ ∞`.
+* {forward}`TauCeti.W1p.compL_mem_w1pVanishingOnSubmodule`: for $`p < \infty`, precomposition with a
+  smooth proper change of variables admissible for {name (full := TauCeti.W1p.compL)}`W1p.compL`
+  maps $`W^{1,p}_{\Gamma}(V)` into $`W^{1,p}_{\Phi^{-1}(\Gamma)}(U)`.
+* {forward}`TauCeti.W1p.compL_mem_w1pVanishingOnSubmodule_iff`: the equivalence for a change of
+  variables with a smooth proper inverse.
+* {forward}`TauCeti.W1p.compL_affine_mem_w1pVanishingOnSubmodule_iff`: the affine case, which
+  contains the rigid motions and the dilations.
+* {forward}`TauCeti.W1p.compMeasurePreservingL_mem_w1pVanishingOnSubmodule`: smooth proper
+  measure-preserving changes of variables, for every exponent $`1 \le p \le \infty`.
+* {forward}`TauCeti.W1p.compAffineIsometryEquivL_mem_w1pVanishingOnSubmodule_iff`: rigid motions for
+  every exponent $`1 \le p \le \infty`.
+* {forward}`TauCeti.W1p.compMeasurePreservingL_mem_w1pVanishingOnSubmodule_of_locallyLipschitz`: for
+  $`p < \infty`, locally Lipschitz proper measure-preserving changes of variables, with the
+  equivalence {forward}`TauCeti.W1p.compMeasurePreservingL_mem_w1pVanishingOnSubmodule_iff` for
+  homeomorphisms.
+* {forward}`TauCeti.W1p.compMeasurePreservingL_graphFlattening_mem_w1pVanishingOnSubmodule_iff`: for
+  $`p < \infty`, invariance of $`W^{1,p}_{\Gamma}` under the shears flattening Lipschitz graphs.
+* {forward}`TauCeti.W1p.compContinuousLinearEquivL_mem_w1pVanishingOnSubmodule`: precomposition with
+  a linear automorphism $`e` maps $`W^{1,p}_{\Gamma}(V)` into
+  $`W^{1,p}_{e^{-1}(\Gamma)}(e^{-1}(V))`, for every exponent $`1 \le p \le \infty`.
+* {forward (full := TauCeti.W1p.norm_value_le_mul_norm_gradient_of_mem_w1pVanishingOnSubmodule_of_continuousLinearEquiv)}`W1p.norm_value_le_mul_norm_gradient_of_mem_w1pVanishingOnSubmodule_of_continuousLinearEquiv`,
+  in the namespace TauCeti: a Poincaré–Friedrichs inequality $`\|u\|_p \le C \|\nabla u\|_p` on
+  $`W^{1,p}_{e^{-1}(\Gamma)}(e^{-1}(V))` gives one with constant $`\|e\| C` on
+  $`W^{1,p}_{\Gamma}(V)`, for a linear automorphism $`e`.
+* {forward}`TauCeti.W1p.forall_norm_value_le_mul_norm_gradient_iff_of_eq_smul`: the
+  Poincaré–Friedrichs constant of $`(r V, r \Gamma)` is $`|r|` times that of $`(V, \Gamma)`, for
+  every exponent $`1 \le p \le \infty`.
 
 ## References
 
@@ -107,10 +122,12 @@ open scoped Distributions ENNReal Topology ContDiff Pointwise
 
 namespace TauCeti
 
-/-- **The generator argument.** A continuous linear operator `T : W^{1,p}(V) → W^{1,p}(U)` that
-sends the restriction of each test function `φ` to the restriction of `φ ∘ Φ`, for a smooth proper
-`Φ`, maps `W^{1,p}_Γ(V)` into `W^{1,p}_{Φ⁻¹(Γ)}(U)`: the support of `φ ∘ Φ` lies in
-`Φ⁻¹(tsupport φ)`, which misses `Φ⁻¹(closure Γ) ⊇ closure (Φ⁻¹(Γ))`. -/
+/-- *The generator argument.* A continuous linear operator $`T : W^{1,p}(V) \to W^{1,p}(U)` that
+sends the restriction of each test function $`\varphi` to the restriction of $`\varphi \circ \Phi`,
+for a smooth proper {lean}`Φ`, maps $`W^{1,p}_{\Gamma}(V)` into $`W^{1,p}_{\Phi^{-1}(\Gamma)}(U)`:
+the support of $`\varphi \circ \Phi` lies in $`\Phi^{-1}(\operatorname{tsupport}(\varphi))`, which
+misses
+$`\Phi^{-1}(\operatorname{closure}(\Gamma)) \supseteq \operatorname{closure}(\Phi^{-1}(\Gamma))`. -/
 private theorem map_mem_w1pVanishingOnSubmodule_of_compOfIsProperMap {D D' : Type*}
     [MeasurableSpace D] [NormedAddCommGroup D] [InnerProductSpace ℝ D] [FiniteDimensional ℝ D]
     [BorelSpace D] {mu : Measure D} [mu.IsAddHaarMeasure] [MeasurableSpace D']
@@ -143,10 +160,12 @@ variable {L c : ℝ} (Φ : E → E) (hp : p ≠ ⊤) (hΦ : DifferentiableOn ℝ
   (hmaps : MapsTo Φ U V) (hL : ∀ x ∈ (U : Set E), ‖fderiv ℝ Φ x‖ ≤ L) (hc : 0 < c)
   (hdet : ∀ x ∈ (U : Set E), c ≤ |(fderiv ℝ Φ x).det|)
 
-/-- **Changes of variables preserve vanishing on a boundary part.** Let `p < ∞`, and let `Φ` be
-a change of variables admissible for `W1p.compL`: it maps `U` injectively into `V`, with
-`‖fderiv Φ‖ ≤ L` and `0 < c ≤ |det fderiv Φ|` on `U`. If `Φ` is moreover smooth and proper,
-precomposition with `Φ` maps `W^{1,p}_Γ(V)` into `W^{1,p}_{Φ⁻¹(Γ)}(U)`. -/
+/-- *Changes of variables preserve vanishing on a boundary part.* Let $`p < \infty`, and let
+{lean}`Φ` be a change of variables admissible for {name}`W1p.compL`: it maps {lean}`U` injectively
+into {lean}`V`, with $`\|\operatorname{fderiv} \Phi\| \le L` and
+$`0 < c \le |\det \operatorname{fderiv} \Phi|` on {lean}`U`. If {lean}`Φ` is moreover smooth and
+proper, precomposition with {lean}`Φ` maps $`W^{1,p}_{\Gamma}(V)` into
+$`W^{1,p}_{\Phi^{-1}(\Gamma)}(U)`. -/
 theorem W1p.compL_mem_w1pVanishingOnSubmodule (hΦc : ContDiff ℝ ∞ Φ) (hΦp : IsProperMap Φ)
     {u : W1p mu V p} (hu : u ∈ w1pVanishingOnSubmodule mu V p Γ) :
     W1p.compL Φ hp hΦ hinj hmaps hL hc hdet u ∈ w1pVanishingOnSubmodule mu U p (Φ ⁻¹' Γ) := by
@@ -161,10 +180,11 @@ theorem W1p.compL_mem_w1pVanishingOnSubmodule (hΦc : ContDiff ℝ ∞ Φ) (hΦp
     with x h1 h2 h3
   rw [h1, h2, h3, TestFunction.compOfIsProperMap_apply, Function.comp_apply]
 
-/-- **Invariance of `W^{1,p}_Γ` under changes of variables.** Let `p < ∞`. If `Φ` and `Ψ` are
-smooth and proper, `Φ` maps `U` injectively into `V`, `Ψ` maps `V` into `U`, both have bounded
-derivative and Jacobian determinant bounded away from zero on their domains, and `Φ ∘ Ψ = id`,
-then `u ∘ Φ` lies in `W^{1,p}_{Φ⁻¹(Γ)}(U)` exactly when `u` lies in `W^{1,p}_Γ(V)`. -/
+/-- *Invariance of $`W^{1,p}_{\Gamma}` under changes of variables.* Let $`p < \infty`. If {lean}`Φ`
+and {lean}`Ψ` are smooth and proper, {lean}`Φ` maps {lean}`U` injectively into {lean}`V`, {lean}`Ψ`
+maps {lean}`V` into {lean}`U`, both have bounded derivative and Jacobian determinant bounded away
+from zero on their domains, and $`\Phi \circ \Psi = id`, then $`u \circ \Phi` lies in
+$`W^{1,p}_{\Phi^{-1}(\Gamma)}(U)` exactly when {lean}`u` lies in $`W^{1,p}_{\Gamma}(V)`. -/
 theorem W1p.compL_mem_w1pVanishingOnSubmodule_iff {Ψ : E → E} {L' c' : ℝ}
     (hΦc : ContDiff ℝ ∞ Φ) (hΦp : IsProperMap Φ) (hΨc : ContDiff ℝ ∞ Ψ) (hΨp : IsProperMap Ψ)
     (hΨmaps : MapsTo Ψ V U) (hΨL : ∀ y ∈ (V : Set E), ‖fderiv ℝ Ψ y‖ ≤ L') (hc' : 0 < c')
@@ -185,11 +205,12 @@ end ChangeOfVariables
 
 /-! ### Affine changes of variables: rigid motions and dilations -/
 
-/-- **Invariance of `W^{1,p}_Γ` under affine changes of variables**, among them the rigid motions
-and the dilations: for a continuous linear equivalence `A`, `b ∈ E`, `Φ x = A x + b` and
-`U = Φ⁻¹(V)`, the function `u ∘ Φ` lies in `W^{1,p}_{Φ⁻¹(Γ)}(U)` exactly when `u` lies in
-`W^{1,p}_Γ(V)`, for `1 ≤ p < ∞`. The regularity hypotheses of `TauCeti.W1p.compL` are arguments,
-since they appear in the statement; each holds for every such `Φ`. -/
+/-- *Invariance of $`W^{1,p}_{\Gamma}` under affine changes of variables*, among them the rigid
+motions and the dilations: for a continuous linear equivalence {lean}`A`, $`b \in E`,
+$`\Phi x = A x + b` and $`U = \Phi^{-1}(V)`, the function $`u \circ \Phi` lies in
+$`W^{1,p}_{\Phi^{-1}(\Gamma)}(U)` exactly when {lean}`u` lies in $`W^{1,p}_{\Gamma}(V)`, for
+$`1 \le p < \infty`. The regularity hypotheses of {name}`TauCeti.W1p.compL` are arguments, since
+they appear in the statement; each holds for every such $`\Phi`. -/
 theorem W1p.compL_affine_mem_w1pVanishingOnSubmodule_iff {L c : ℝ} (hp : p ≠ ⊤) (A : E ≃L[ℝ] E)
     (b : E) (hUV : (U : Set E) = (fun x => A x + b) ⁻¹' V)
     (hΦ : DifferentiableOn ℝ (fun x => A x + b) U) (hinj : InjOn (fun x => A x + b) U)
@@ -216,9 +237,9 @@ theorem W1p.compL_affine_mem_w1pVanishingOnSubmodule_iff {L c : ℝ} (hp : p ≠
 
 /-! ### Poincaré–Friedrichs constants under linear changes of variables -/
 
-/-- **Linear changes of variables preserve vanishing on a boundary part.** For every exponent
-`1 ≤ p ≤ ∞`, a linear automorphism `e` of `E` and `U = e⁻¹(V)`, precomposition with `e` maps
-`W^{1,p}_Γ(V)` into `W^{1,p}_{e⁻¹(Γ)}(U)`. -/
+/-- *Linear changes of variables preserve vanishing on a boundary part.* For every exponent
+$`1 \le p \le \infty`, a linear automorphism {lean}`e` of {lean}`E` and $`U = e^{-1}(V)`,
+precomposition with {lean}`e` maps $`W^{1,p}_{\Gamma}(V)` into $`W^{1,p}_{e^{-1}(\Gamma)}(U)`. -/
 theorem W1p.compContinuousLinearEquivL_mem_w1pVanishingOnSubmodule (e : E ≃L[ℝ] E)
     (hUV : (U : Set E) = e ⁻¹' V) {u : W1p mu V p} (hu : u ∈ w1pVanishingOnSubmodule mu V p Γ) :
     W1p.compContinuousLinearEquivL e hUV u ∈ w1pVanishingOnSubmodule mu U p (e ⁻¹' Γ) := by
@@ -233,7 +254,7 @@ theorem W1p.compContinuousLinearEquivL_mem_w1pVanishingOnSubmodule (e : E ≃L[�
   rw [h1, h2, h3]
   exact (congrFun (TestFunction.compOfIsProperMap_apply _ _ _ _) x).symm
 
-/-- A bound `‖u‖_p ≤ b` with `b ≤ 0` forces `u = 0`, so `u` satisfies every bound of
+/-- A bound $`\|u\|_p \le b` with $`b \le 0` forces $`u = 0`, so {lean}`u` satisfies every bound of
 Poincaré type. -/
 private theorem W1p.norm_value_le_mul_norm_gradient_of_norm_value_le_of_nonpos {u : W1p mu V p}
     {b : ℝ} (h : ‖W1p.value u‖ ≤ b) (hb : b ≤ 0) (a : ℝ) :
@@ -242,10 +263,11 @@ private theorem W1p.norm_value_le_mul_norm_gradient_of_norm_value_le_of_nonpos {
     W1p.ext_value (by rw [map_zero]; exact norm_le_zero_iff.1 (h.trans hb))
   simp
 
-/-- **Poincaré–Friedrichs constants under linear changes of variables.** Let `1 ≤ p ≤ ∞`, let
-`e` be a linear automorphism of `E`, and let `U = e⁻¹(V)`. If `‖w‖_{Lᵖ(U)} ≤ C ‖∇w‖_{Lᵖ(U)}` for
-every `w ∈ W^{1,p}_{e⁻¹(Γ)}(U)`, then `‖u‖_{Lᵖ(V)} ≤ ‖e‖ C ‖∇u‖_{Lᵖ(V)}` for every
-`u ∈ W^{1,p}_Γ(V)`. For a linear isometry the constant is unchanged. -/
+/-- *Poincaré–Friedrichs constants under linear changes of variables.* Let $`1 \le p \le \infty`,
+let {lean}`e` be a linear automorphism of {lean}`E`, and let $`U = e^{-1}(V)`. If
+$`\|w\|_{L^p(U)} \le C \|\nabla w\|_{L^p(U)}` for every $`w \in W^{1,p}_{e^{-1}(\Gamma)}(U)`, then
+$`\|u\|_{L^p(V)} \le \|e\| C \|\nabla u\|_{L^p(V)}` for every $`u \in W^{1,p}_{\Gamma}(V)`. For a
+linear isometry the constant is unchanged. -/
 theorem W1p.norm_value_le_mul_norm_gradient_of_mem_w1pVanishingOnSubmodule_of_continuousLinearEquiv
     (e : E ≃L[ℝ] E) (hUV : (U : Set E) = e ⁻¹' V) {C : ℝ}
     (hC : ∀ w ∈ w1pVanishingOnSubmodule mu U p (e ⁻¹' Γ),
@@ -277,9 +299,9 @@ variable {E' : Type*} [NormedAddCommGroup E'] [InnerProductSpace ℝ E'] [Finite
   [MeasurableSpace E'] [BorelSpace E'] {nu : Measure E'} [nu.IsAddHaarMeasure] {V : Opens E'}
   {Φ : E → E'} {M : ℝ}
 
-/-- **Measure-preserving changes of variables preserve vanishing on a boundary part**, for every
-exponent: if `Φ` is smooth, proper and measure-preserving and `U = Φ⁻¹(V)`, precomposition with
-`Φ` maps `W^{1,p}_Γ(V)` into `W^{1,p}_{Φ⁻¹(Γ)}(U)`. -/
+/-- *Measure-preserving changes of variables preserve vanishing on a boundary part*, for every
+exponent: if {lean}`Φ` is smooth, proper and measure-preserving and $`U = \Phi^{-1}(V)`,
+precomposition with {lean}`Φ` maps $`W^{1,p}_{\Gamma}(V)` into $`W^{1,p}_{\Phi^{-1}(\Gamma)}(U)`. -/
 theorem W1p.compMeasurePreservingL_mem_w1pVanishingOnSubmodule (hΦc : ContDiff ℝ ∞ Φ)
     (hΦp : IsProperMap Φ) (hΦ : MeasurePreserving Φ mu nu) (hUV : (U : Set E) = Φ ⁻¹' V)
     (hΦl : LocallyLipschitzOn U Φ) (hM : ∀ x ∈ (U : Set E), ‖fderiv ℝ Φ x‖ ≤ M) {Γ : Set E'}
@@ -294,11 +316,12 @@ theorem W1p.compMeasurePreservingL_mem_w1pVanishingOnSubmodule (hΦc : ContDiff 
     with x h1 h2 h3
   rw [h1, h2, h3, TestFunction.compOfIsProperMap_apply, Function.comp_apply]
 
-/-- **Lipschitz measure-preserving changes of variables preserve vanishing on a boundary part.**
-Let `1 ≤ p < ∞`, let `Φ` be locally Lipschitz, proper and measure-preserving, and let
-`U = Φ⁻¹(V)`. Then precomposition with `Φ` maps `W^{1,p}_Γ(V)` into `W^{1,p}_{Φ⁻¹(Γ)}(U)`. Unlike
-in `TauCeti.W1p.compMeasurePreservingL_mem_w1pVanishingOnSubmodule`, `Φ` need not be smooth, as
-for the shear flattening the region above a Lipschitz graph. -/
+/-- *Lipschitz measure-preserving changes of variables preserve vanishing on a boundary part.* Let
+$`1 \le p < \infty`, let {lean}`Φ` be locally Lipschitz, proper and measure-preserving, and let
+$`U = \Phi^{-1}(V)`. Then precomposition with {lean}`Φ` maps $`W^{1,p}_{\Gamma}(V)` into
+$`W^{1,p}_{\Phi^{-1}(\Gamma)}(U)`. Unlike in
+{name}`TauCeti.W1p.compMeasurePreservingL_mem_w1pVanishingOnSubmodule`, {lean}`Φ` need not be
+smooth, as for the shear flattening the region above a Lipschitz graph. -/
 theorem W1p.compMeasurePreservingL_mem_w1pVanishingOnSubmodule_of_locallyLipschitz
     (hp : p ≠ ⊤) (hΦlip : LocallyLipschitz Φ) (hΦp : IsProperMap Φ)
     (hΦ : MeasurePreserving Φ mu nu) (hUV : (U : Set E) = Φ ⁻¹' V) (hΦl : LocallyLipschitzOn U Φ)
@@ -322,10 +345,11 @@ theorem W1p.compMeasurePreservingL_mem_w1pVanishingOnSubmodule_of_locallyLipschi
     with x h1 h2
   rw [h1, h2, Function.comp_apply]
 
-/-- **Invariance of `W^{1,p}_Γ` under Lipschitz measure-preserving homeomorphisms.** Let
-`1 ≤ p < ∞`, let `Φ` be a measure-preserving homeomorphism such that `Φ` and `Φ⁻¹` are locally
-Lipschitz, and let `U = Φ⁻¹(V)`. If the derivative of `Φ⁻¹` is bounded on `V`, then `u ∘ Φ` lies
-in `W^{1,p}_{Φ⁻¹(Γ)}(U)` exactly when `u` lies in `W^{1,p}_Γ(V)`. -/
+/-- *Invariance of $`W^{1,p}_{\Gamma}` under Lipschitz measure-preserving homeomorphisms.* Let
+$`1 \le p < \infty`, let {lean}`Φ` be a measure-preserving homeomorphism such that {lean}`Φ` and
+$`\Phi^{-1}` are locally Lipschitz, and let $`U = \Phi^{-1}(V)`. If the derivative of $`\Phi^{-1}`
+is bounded on {lean}`V`, then $`u \circ \Phi` lies in $`W^{1,p}_{\Phi^{-1}(\Gamma)}(U)` exactly when
+{lean}`u` lies in $`W^{1,p}_{\Gamma}(V)`. -/
 theorem W1p.compMeasurePreservingL_mem_w1pVanishingOnSubmodule_iff (hp : p ≠ ⊤) (Φ : E ≃ₜ E')
     (hΦlip : LocallyLipschitz Φ) (hΨlip : LocallyLipschitz Φ.symm)
     (hΦ : MeasurePreserving Φ mu nu) (hUV : (U : Set E) = Φ ⁻¹' V) (hΦl : LocallyLipschitzOn U Φ)
@@ -355,12 +379,13 @@ variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDim
   [MeasurableSpace F] [BorelSpace F] {U V : Opens (WithLp 2 (ℝ × F))} {M : ℝ}
 
 open scoped NNReal in
-/-- **Invariance of `W^{1,p}_Γ` under Lipschitz shears.** Let `1 ≤ p < ∞`, let `γ` be Lipschitz,
-and let `U = Φ⁻¹(V)` for the shear `Φ(t, y) = (t - γ y, y)` of `ℝ × F`
-(`TauCeti.graphFlattening`), which flattens the region above the graph of `γ`. Then `u ∘ Φ` lies in
-`W^{1,p}_{Φ⁻¹(Γ)}(U)` exactly when `u` lies in `W^{1,p}_Γ(V)`. The regularity hypotheses of
-`TauCeti.W1p.compMeasurePreservingL` are arguments, since they appear in the statement; each holds
-for every such `Φ` (`TauCeti.lipschitzWith_graphFlattening`). -/
+/-- *Invariance of $`W^{1,p}_{\Gamma}` under Lipschitz shears.* Let $`1 \le p < \infty`, let
+{lean}`γ` be Lipschitz, and let $`U = \Phi^{-1}(V)` for the shear $`\Phi(t, y) = (t - \gamma y, y)`
+of $`\mathbb{R} \times F` ({name}`TauCeti.graphFlattening`), which flattens the region above the
+graph of {lean}`γ`. Then $`u \circ \Phi` lies in $`W^{1,p}_{\Phi^{-1}(\Gamma)}(U)` exactly when
+{lean}`u` lies in $`W^{1,p}_{\Gamma}(V)`. The regularity hypotheses of
+{name}`TauCeti.W1p.compMeasurePreservingL` are arguments, since they appear in the statement; each
+holds for every such $`\Phi` ({name}`TauCeti.lipschitzWith_graphFlattening`). -/
 theorem W1p.compMeasurePreservingL_graphFlattening_mem_w1pVanishingOnSubmodule_iff (hp : p ≠ ⊤)
     {γ : F → ℝ} {K : ℝ≥0} (hγ : LipschitzWith K γ)
     (hUV : (U : Set (WithLp 2 (ℝ × F))) = graphFlattening γ hγ.continuous ⁻¹' V)
@@ -383,9 +408,9 @@ variable {F F' : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [Finite
   [MeasurableSpace F] [BorelSpace F] [NormedAddCommGroup F'] [InnerProductSpace ℝ F']
   [FiniteDimensional ℝ F'] [MeasurableSpace F'] [BorelSpace F'] {U : Opens F} {V : Opens F'}
 
-/-- **Rigid motions preserve vanishing on a boundary part**, for every exponent: for an affine
-isometry `g` and `U = g⁻¹(V)`, precomposition with `g` maps `W^{1,p}_Γ(V)` into
-`W^{1,p}_{g⁻¹(Γ)}(U)`. -/
+/-- *Rigid motions preserve vanishing on a boundary part*, for every exponent: for an affine
+isometry {lean}`g` and $`U = g^{-1}(V)`, precomposition with {lean}`g` maps $`W^{1,p}_{\Gamma}(V)`
+into $`W^{1,p}_{g^{-1}(\Gamma)}(U)`. -/
 theorem W1p.compAffineIsometryEquivL_mem_w1pVanishingOnSubmodule (g : F ≃ᵃⁱ[ℝ] F')
     (hUV : (U : Set F) = g ⁻¹' V) {Γ : Set F'} {u : W1p volume V p}
     (hu : u ∈ w1pVanishingOnSubmodule volume V p Γ) :
@@ -401,9 +426,9 @@ theorem W1p.compAffineIsometryEquivL_mem_w1pVanishingOnSubmodule (g : F ≃ᵃ�
   exact W1p.compMeasurePreservingL_mem_w1pVanishingOnSubmodule
     g.toAffineIsometry.toContinuousAffineMap.contDiff g.toHomeomorph.isProperMap _ _ _ _ hu
 
-/-- **Invariance of `W^{1,p}_Γ` under rigid motions**, for every exponent: for an affine isometry
-`g` and `U = g⁻¹(V)`, the function `u ∘ g` lies in `W^{1,p}_{g⁻¹(Γ)}(U)` exactly when `u` lies in
-`W^{1,p}_Γ(V)`. -/
+/-- *Invariance of $`W^{1,p}_{\Gamma}` under rigid motions*, for every exponent: for an affine
+isometry {lean}`g` and $`U = g^{-1}(V)`, the function $`u \circ g` lies in
+$`W^{1,p}_{g^{-1}(\Gamma)}(U)` exactly when {lean}`u` lies in $`W^{1,p}_{\Gamma}(V)`. -/
 @[simp]
 theorem W1p.compAffineIsometryEquivL_mem_w1pVanishingOnSubmodule_iff (g : F ≃ᵃⁱ[ℝ] F')
     (hUV : (U : Set F) = g ⁻¹' V) {Γ : Set F'} {u : W1p volume V p} :
@@ -426,9 +451,11 @@ section Dilation
 
 open scoped Pointwise
 
-/-- **The dilate of a Sobolev function.** Let `1 ≤ p ≤ ∞`, `r ≠ 0` and `U = r V`. For
-`u ∈ W^{1,p}(U)`, the dilate `v = u (r • ·) ∈ W^{1,p}(V)` lies in `W^{1,p}_Γ(V)` when `u` lies in
-`W^{1,p}_{r Γ}(U)`, and `‖v‖_p = d ‖u‖_p`, `‖∇v‖_p = |r| d ‖∇u‖_p` for `d = |r|^{-n/p} > 0`. -/
+/-- *The dilate of a Sobolev function.* Let $`1 \le p \le \infty`, $`r \ne 0` and
+{lean}`(U : Set E) = r • (V : Set E)`. For $`u \in W^{1,p}(U)`, the dilate
+$`v = u (r \cdot \cdot) \in W^{1,p}(V)` lies in $`W^{1,p}_{\Gamma}(V)` when {lean}`u` lies in
+$`W^{1,p}_{r \Gamma}(U)`, and $`\|v\|_p = d \|u\|_p`, $`\|\nabla v\|_p = |r| d \|\nabla u\|_p` for
+$`d = |r|^{-n/p} > 0`. -/
 private theorem exists_pos_dilate {r : ℝ} (hr : r ≠ 0)
     (hUV : (U : Set E) = r • (V : Set E)) (Γ : Set E) (u : W1p mu U p) :
     ∃ d > 0, ∃ v : W1p mu V p,
@@ -461,9 +488,9 @@ private theorem exists_pos_dilate {r : ℝ} (hr : r ≠ 0)
       ENNReal.toReal_mul, toReal_eNorm, Real.norm_eq_abs, ← ENNReal.toReal_rpow,
       ENNReal.toReal_ofReal (abs_nonneg _)]
 
-/-- One direction of `TauCeti.W1p.forall_norm_value_le_mul_norm_gradient_iff_of_eq_smul`: a
-Poincaré–Friedrichs inequality with constant `C` on `W^{1,p}_Γ(V)` gives one with constant `|r| C`
-on `W^{1,p}_{r Γ}(r V)`, by testing it on dilates. -/
+/-- One direction of {forward}`TauCeti.W1p.forall_norm_value_le_mul_norm_gradient_iff_of_eq_smul`: a
+Poincaré–Friedrichs inequality with constant {lean}`C` on $`W^{1,p}_{\Gamma}(V)` gives one with
+constant $`|r| C` on $`W^{1,p}_{r \Gamma}(r V)`, by testing it on dilates. -/
 private theorem norm_value_le_mul_norm_gradient_of_eq_smul {r C : ℝ} (hr : r ≠ 0)
     (hUV : (U : Set E) = r • (V : Set E))
     (h : ∀ v ∈ w1pVanishingOnSubmodule mu V p Γ, ‖W1p.value v‖ ≤ C * ‖W1p.gradient v‖)
@@ -475,10 +502,11 @@ private theorem norm_value_le_mul_norm_gradient_of_eq_smul {r C : ℝ} (hr : r �
   refine le_of_mul_le_mul_left ?_ hd
   linarith
 
-/-- **The Poincaré–Friedrichs constant scales linearly under dilation.** Let `1 ≤ p ≤ ∞`, `r ≠ 0`
-and `U = r V`. Then `‖u‖_{Lᵖ} ≤ |r| C ‖∇u‖_{Lᵖ}` for every `u ∈ W^{1,p}_{r Γ}(U)` exactly when
-`‖v‖_{Lᵖ} ≤ C ‖∇v‖_{Lᵖ}` for every `v ∈ W^{1,p}_Γ(V)`: the best constant for the pair
-`(r V, r Γ)` is `|r|` times the best constant for `(V, Γ)`. -/
+/-- *The Poincaré–Friedrichs constant scales linearly under dilation.* Let $`1 \le p \le \infty`,
+$`r \ne 0` and {lean}`(U : Set E) = r • (V : Set E)`. Then
+$`\|u\|_{L^p} \le |r| C \|\nabla u\|_{L^p}` for every $`u \in W^{1,p}_{r \Gamma}(U)` exactly when
+$`\|v\|_{L^p} \le C \|\nabla v\|_{L^p}` for every $`v \in W^{1,p}_{\Gamma}(V)`: the best constant
+for the pair $`(r V, r \Gamma)` is $`|r|` times the best constant for $`(V, \Gamma)`. -/
 theorem W1p.forall_norm_value_le_mul_norm_gradient_iff_of_eq_smul {r C : ℝ} (hr : r ≠ 0)
     (hUV : (U : Set E) = r • (V : Set E)) :
     (∀ u ∈ w1pVanishingOnSubmodule mu U p (r • Γ), ‖W1p.value u‖ ≤ |r| * C * ‖W1p.gradient u‖) ↔

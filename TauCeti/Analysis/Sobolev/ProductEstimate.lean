@@ -17,55 +17,61 @@ import TauCeti.Analysis.Sobolev.Morrey.Basic
 import TauCeti.Data.ENNReal.Holder
 import TauCeti.MeasureTheory.Function.Lp.IntermediateExponent
 import TauCeti.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The product estimate for `kp > n` by Sobolev embeddings
+# The product estimate for $`kp > n` by Sobolev embeddings
 
-Let `E` be a finite-dimensional real normed space of dimension `n` with an additive Haar measure,
-let `1 ≤ p < ∞` and let `k p > n`. This file proves that for a continuous bilinear map `B` and
-compactly supported `C^k` functions `u` and `v` with values in finite-dimensional spaces, every
-derivative of order `i ≤ k` of `x ↦ B (u x) (v x)` satisfies
+Let $`E` be a finite-dimensional real normed space of dimension $`n` with an additive Haar measure,
+let $`1 \le p < \infty` and let $`k p > n`. This file proves that for a continuous bilinear map $`B`
+and compactly supported $`C^k` functions $`u` and $`v` with values in finite-dimensional spaces,
+every derivative of order $`i \le k` of $`x \mapsto B(u(x), v(x))` satisfies
 
-`‖Dⁱ (B (u, v))‖_{Lᵖ} ≤ C ‖B‖ (‖u‖_∞ + ∑_{l ≤ k} ‖Dˡ u‖_{Lᵖ}) (‖v‖_∞ + ∑_{l ≤ k} ‖Dˡ v‖_{Lᵖ})`,
+$`\|D^i (B (u, v))\|_{L^p} \le C \|B\| (\|u\|_{\infty} + \sum_{l \le k} \|D^l u\|_{L^p}) (\|v\|_{\infty} + \sum_{l \le k} \|D^l v\|_{L^p})`,
 
-provided `p ≠ n` or `n = 1` (`TauCeti.exists_eLpNorm_iteratedFDeriv_bilinear_le_of_ne_finrank`).
-This is the estimate behind the algebra property of `W^{k,p}` for `k p > n`. Unlike the Moser
-product estimate `TauCeti.exists_eLpNorm_iteratedFDeriv_bilinear_le`, which rests on the
-Gagliardo–Nirenberg inequality and needs `p > 1`, it holds for every `p ≥ 1` except `p = n ≥ 2`;
-the price is the full `W^{k,p}` norm of both factors on the right.
+provided $`p \ne n` or $`n = 1`
+({forward}`TauCeti.exists_eLpNorm_iteratedFDeriv_bilinear_le_of_ne_finrank`). This is the estimate
+behind the algebra property of $`W^{k,p}` for $`k p > n`. Unlike the Moser product estimate
+{name}`TauCeti.exists_eLpNorm_iteratedFDeriv_bilinear_le`, which rests on the Gagliardo–Nirenberg
+inequality and needs $`p > 1`, it holds for every $`p \ge 1` except $`p = n \ge 2`; the price is the
+full $`W^{k,p}` norm of both factors on the right.
 
 ## The argument
 
 By the Leibniz rule and Hölder's inequality
-(`ContinuousLinearMap.eLpNorm_iteratedFDeriv_le_of_bilinear`), `‖Dⁱ (B (u, v))‖_p` is at most a sum
-of the products `‖Dʲ u‖_{q_j} ‖D^{i - j} v‖_{r_j}`, `j ≤ i`, with `1 / q_j = j / (i p)` and
-`1 / r_j = (i - j) / (i p)`. It remains to bound `‖Dʲ u‖_{i p / j}` by the `W^{k,p}` norm of `u`
-and `‖u‖_∞`. For `j = 0` this is `‖u‖_∞` and for `j = i` it is `‖Dⁱ u‖_p`. For `0 < j < i`:
+({name}`ContinuousLinearMap.eLpNorm_iteratedFDeriv_le_of_bilinear`), $`\|D^i (B (u, v))\|_p` is at
+most a sum of the products $`\|D^j u\|_{q_j} \|D^{i - j} v\|_{r_j}`, $`j \le i`, with
+$`1 / q_j = j / (i p)` and $`1 / r_j = (i - j) / (i p)`. It remains to bound $`\|D^j u\|_{i p / j}`
+by the $`W^{k,p}` norm of $`u` and $`\|u\|_{\infty}`. For $`j = 0` this is $`\|u\|_{\infty}` and for
+$`j = i` it is $`\|D^i u\|_p`. For $`0 < j < i`:
 
-* if `p < n`, `Dʲ u` has `k - j` derivatives in `Lᵖ` and
-  `1 / p - (k - j) / n ≤ j / (i p)`, because `n (i - j) < k p (i - j) ≤ i p (k - j)`; the Sobolev
-  inequality of order `k - j` (`TauCeti.exists_eLpNorm_iteratedFDeriv_le_sum_of_lt_finrank`)
-  applies;
-* if `p > n`, Morrey's inequality bounds `‖Dʲ u‖_∞` by `‖Dʲ u‖_p + ‖D^{j + 1} u‖_p`
-  (`TauCeti.exists_eLpNorm_top_le_mul_eLpNorm_add_eLpNorm_fderiv`), since `j < k`, and
-  `‖Dʲ u‖_{i p / j}` lies between `‖Dʲ u‖_p` and `‖Dʲ u‖_∞`;
-* if `p = n = 1`, the critical Sobolev inequality `‖Dʲ u‖_∞ ≤ C ‖D^{j + 1} u‖_1`
-  (`TauCeti.exists_eLpNorm_top_le_mul_eLpNorm_iteratedFDeriv_finrank`) replaces Morrey's.
+* if $`p < n`, $`D^j u` has $`k - j` derivatives in $`L^p` and $`1 / p - (k - j) / n \le j / (i p)`,
+  because $`n (i - j) < k p (i - j) \le i p (k - j)`; the Sobolev inequality of order $`k - j`
+  ({name}`TauCeti.exists_eLpNorm_iteratedFDeriv_le_sum_of_lt_finrank`) applies;
+* if $`p > n`, Morrey's inequality bounds $`\|D^j u\|_{\infty}` by
+  $`\|D^j u\|_p + \|D^{j + 1} u\|_p`
+  ({name}`TauCeti.exists_eLpNorm_top_le_mul_eLpNorm_add_eLpNorm_fderiv`), since $`j < k`, and
+  $`\|D^j u\|_{i p / j}` lies between $`\|D^j u\|_p` and $`\|D^j u\|_{\infty}`;
+* if $`p = n = 1`, the critical Sobolev inequality $`\|D^j u\|_{\infty} \le C \|D^{j + 1} u\|_1`
+  ({name}`TauCeti.exists_eLpNorm_top_le_mul_eLpNorm_iteratedFDeriv_finrank`) replaces Morrey's.
 
-At `p = n ≥ 2` none of these applies: `W^{1,n}` does not embed in `L^∞`. The Moser product
-estimate covers this case, so for `1 ≤ p < ∞` the estimate holds without exception
-(`TauCeti.exists_eLpNorm_iteratedFDeriv_bilinear_le_of_finrank_lt_mul`).
+At $`p = n \ge 2` none of these applies: $`W^{1,n}` does not embed in $`L^{\infty}`. The Moser
+product estimate covers this case, so for $`1 \le p < \infty` the estimate holds without exception
+({forward}`TauCeti.exists_eLpNorm_iteratedFDeriv_bilinear_le_of_finrank_lt_mul`).
 
 ## Main results
 
-* `TauCeti.exists_eLpNorm_iteratedFDeriv_bilinear_le_of_ne_finrank`: the product estimate for
-  `1 ≤ p < ∞`, `k p > n` and `p ≠ n` or `n = 1`, with values in finite-dimensional spaces.
-* `TauCeti.exists_eLpNorm_iteratedFDeriv_bilinear_le_of_finrank_lt_mul`: the product estimate for
-  `1 ≤ p < ∞` and `k p > n`, with values in finite-dimensional spaces.
+* {forward}`TauCeti.exists_eLpNorm_iteratedFDeriv_bilinear_le_of_ne_finrank`: the product estimate
+  for $`1 \le p < \infty`, $`k p > n` and $`p \ne n` or $`n = 1`, with values in finite-dimensional
+  spaces.
+* {forward}`TauCeti.exists_eLpNorm_iteratedFDeriv_bilinear_le_of_finrank_lt_mul`: the product
+  estimate for $`1 \le p < \infty` and $`k p > n`, with values in finite-dimensional spaces.
 
 ## References
 
-* R. A. Adams and J. J. F. Fournier, *Sobolev Spaces*, 2nd ed., Pure and Applied Mathematics 140,
+* R. A. Adams and J. J. F. Fournier, _Sobolev Spaces_, 2nd ed., Pure and Applied Mathematics 140,
   Academic Press, 2003, Theorem 4.39.
 -/
 
@@ -84,17 +90,17 @@ section NormedSpace
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
 
 omit [FiniteDimensional ℝ E] [BorelSpace E] [μ.IsAddHaarMeasure] [FiniteDimensional ℝ F] in
-/-- Each `Lᵖ` norm of a derivative of order at most `k` is at most
-`‖u‖_∞ + ∑_{l ≤ k} ‖Dˡ u‖_{Lᵖ}`. -/
+/-- Each $`L^p` norm of a derivative of order at most {lean}`k` is at most
+$`\|u\|_{\infty} + \sum_{l \le k} \|D^l u\|_{L^p}`. -/
 private theorem eLpNorm_iteratedFDeriv_le_eLpNorm_top_add_sum (u : E → F) (p : ℝ≥0∞) {k l : ℕ}
     (hl : l ≤ k) : eLpNorm (iteratedFDeriv ℝ l u) p μ ≤
       eLpNorm u ∞ μ + ∑ l ∈ Finset.range (k + 1), eLpNorm (iteratedFDeriv ℝ l u) p μ :=
   (Finset.single_le_sum (f := fun l ↦ eLpNorm (iteratedFDeriv ℝ l u) p μ)
     (fun _ _ ↦ zero_le) (Finset.mem_range.2 (Nat.lt_succ_of_le hl))).trans le_add_self
 
-/-- The exponent `i p / j` lies within `k - j` Sobolev steps of `p` when `k p > n`:
-`1 / p - (k - j) / n ≤ j / (i p)` for `0 < j ≤ i ≤ k`, since
-`n (i - j) ≤ k p (i - j) ≤ i p (k - j)`. -/
+/-- The exponent $`i p / j` lies within $`k - j` Sobolev steps of {lean}`p` when $`k p > n`:
+$`1 / p - (k - j) / n \le j / (i p)` for $`0 < j \le i \le k`, since
+$`n (i - j) \le k p (i - j) \le i p (k - j)`. -/
 private theorem inv_sub_div_le_div_mul {n p i j k : ℝ} (hn : 0 < n) (hp : 0 < p) (hj : 0 < j)
     (hji : j ≤ i) (hik : i ≤ k) (hk : n < k * p) : p⁻¹ - (k - j) / n ≤ j / (i * p) := by
   have hip : 0 < i * p := mul_pos (hj.trans_le hji) hp
@@ -103,9 +109,9 @@ private theorem inv_sub_div_le_div_mul {n p i j k : ℝ} (hn : 0 < n) (hp : 0 < 
   nlinarith [mul_le_mul_of_nonneg_left hk.le (sub_nonneg.2 hji),
     mul_nonneg (mul_nonneg hj.le hp.le) (sub_nonneg.2 hik)]
 
-/-- For `p < n`, the derivative `Dʲ u`, `j ≤ k`, of a compactly supported `C^k` function lies in
-`L^q` whenever `p ≤ q < ∞` and `1 / q ≥ 1 / p - (k - j) / n`, with norm controlled by the `Lᵖ`
-norms of the derivatives of `u` through order `k`. -/
+/-- For $`p < n`, the derivative $`D^j u`, $`j \le k`, of a compactly supported $`C^k` function lies
+in $`L^q` whenever $`p \le q < \infty` and $`1 / q \ge 1 / p - (k - j) / n`, with norm controlled by
+the $`L^p` norms of the derivatives of $`u` through order {lean}`k`. -/
 private theorem exists_eLpNorm_iteratedFDeriv_le_add_sum_of_lt_finrank {p : ℝ≥0} (hp : 1 ≤ p)
     (hpn : (p : ℝ) < finrank ℝ E) {j k : ℕ} (hjk : j ≤ k) {q : ℝ≥0} (hpq : p ≤ q)
     (hq : (p : ℝ)⁻¹ - ((k - j : ℕ) : ℝ) / finrank ℝ E ≤ (q : ℝ)⁻¹) :
@@ -124,9 +130,9 @@ private theorem exists_eLpNorm_iteratedFDeriv_le_add_sum_of_lt_finrank {p : ℝ�
   exact (hc u (hu.of_le (by exact_mod_cast (Nat.add_sub_cancel' hjk).le)) hcu).trans
     (mul_le_mul_of_nonneg_left (hsum.trans le_add_self) zero_le)
 
-/-- For `p > n`, and for `p = n = 1`, the sup norm of a compactly supported `C¹` function is
-bounded by its `W^{1,p}` norm: Morrey's inequality for `p > n` and the critical Sobolev inequality
-`‖w‖_∞ ≤ C ‖Dw‖_{L¹}` in dimension one. -/
+/-- For $`p > n`, and for $`p = n = 1`, the sup norm of a compactly supported $`C^1` function is
+bounded by its $`W^{1,p}` norm: Morrey's inequality for $`p > n` and the critical Sobolev inequality
+$`\|w\|_\infty \le C \|Dw\|_{L^1}` in dimension one. -/
 private theorem exists_eLpNorm_top_le_mul_eLpNorm_add_eLpNorm_fderiv_of_finrank_lt_or_eq_one
     {p : ℝ≥0} (hp : 1 ≤ p) (hpn : (finrank ℝ E : ℝ) < p ∨ finrank ℝ E = 1) :
     ∃ c : ℝ≥0, ∀ w : E → F, ContDiff ℝ 1 w → HasCompactSupport w →
@@ -146,11 +152,11 @@ private theorem exists_eLpNorm_top_le_mul_eLpNorm_add_eLpNorm_fderiv_of_finrank_
   rw [ENNReal.coe_one]
   exact h.trans (mul_le_mul_of_nonneg_left le_add_self zero_le)
 
-/-- For `p > n`, and for `p = n = 1`, the derivative `Dʲ u`, `j < k`, of a compactly supported
-`C^k` function lies in every `L^q`, `q ≥ p`, with norm controlled by the `Lᵖ` norms of the
-derivatives of `u` through order `k`: `‖Dʲ u‖_q` lies between `‖Dʲ u‖_p` and `‖Dʲ u‖_∞`, which
-Morrey's inequality, or for `p = n = 1` the critical Sobolev inequality, bounds by
-`‖Dʲ u‖_p + ‖D^{j + 1} u‖_p`. -/
+/-- For $`p > n`, and for $`p = n = 1`, the derivative $`D^j u`, $`j < k`, of a compactly supported
+$`C^k` function lies in every $`L^q`, $`q \ge p`, with norm controlled by the $`L^p` norms of the
+derivatives of $`u` through order {lean}`k`: $`\|D^j u\|_q` lies between $`\|D^j u\|_p` and
+$`\|D^j u\|_{\infty}`, which Morrey's inequality, or for $`p = n = 1` the critical Sobolev
+inequality, bounds by $`\|D^j u\|_p + \|D^{j + 1} u\|_p`. -/
 private theorem exists_eLpNorm_iteratedFDeriv_le_add_sum_of_finrank_lt_or_eq_one {p : ℝ≥0}
     (hp : 1 ≤ p) (hpn : (finrank ℝ E : ℝ) < p ∨ finrank ℝ E = 1) {j k : ℕ} (hjk : j < k)
     {q : ℝ≥0} (hpq : p ≤ q) :
@@ -178,10 +184,11 @@ private theorem exists_eLpNorm_iteratedFDeriv_le_add_sum_of_finrank_lt_or_eq_one
         push_cast
         ring
 
-/-- For `k p > n`, and `p ≠ n` or `n = 1`, the intermediate derivative `Dʲ u` of a compactly
-supported `C^k` function `u` lies in `L^{i p / j}` for `j ≤ i ≤ k`, `i ≠ 0`, with norm controlled by
-`‖u‖_∞` and the `Lᵖ` norms of the derivatives of `u` through order `k`; the exponent is written
-`(j p⁻¹ / i)⁻¹`, as in `ENNReal.HolderTriple.natCast_mul_inv_div`. -/
+/-- For $`k p > n`, and $`p \ne n` or $`n = 1`, the intermediate derivative $`D^j u` of a compactly
+supported $`C^k` function $`u` lies in $`L^{i p / j}` for $`j \le i \le k`, $`i \ne 0`, with norm
+controlled by $`\|u\|_{\infty}` and the $`L^p` norms of the derivatives of $`u` through order
+{lean}`k`; the exponent is written $`(j p^{-1} / i)^{-1}`, as in
+{name}`ENNReal.HolderTriple.natCast_mul_inv_div`. -/
 private theorem exists_eLpNorm_iteratedFDeriv_le_of_ne_finrank {p : ℝ≥0} (hp : 1 ≤ p)
     (hpn : (p : ℝ) ≠ finrank ℝ E ∨ finrank ℝ E = 1) {k : ℕ} (hk : (finrank ℝ E : ℝ) < k * p) {i : ℕ}
     (hi : i ≠ 0) (hik : i ≤ k) :
@@ -229,12 +236,12 @@ private theorem exists_eLpNorm_iteratedFDeriv_le_of_ne_finrank {p : ℝ≥0} (hp
 variable {G H : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] [FiniteDimensional ℝ G]
   [NormedAddCommGroup H] [NormedSpace ℝ H]
 
-/-- **The product estimate for `k p > n`, `p ≠ n`.** Let `1 ≤ p < ∞` with `k p > n`, where `n` is
-the dimension of `E`, assume `p ≠ n` or `n = 1`, and let `i ≤ k`. There is a constant `C` such that
-for every continuous bilinear map `B` and all compactly supported `C^k` functions `u` and `v` with
-values in finite-dimensional spaces,
+/-- *The product estimate for $`k p > n`, $`p \ne n`.* Let $`1 \le p < \infty` with $`k p > n`,
+where $`n` is the dimension of {lean}`E`, assume $`p \ne n` or $`n = 1`, and let $`i \le k`. There
+is a constant $`C` such that for every continuous bilinear map $`B` and all compactly supported
+$`C^k` functions $`u` and $`v` with values in finite-dimensional spaces,
 
-`‖Dⁱ (B (u, v))‖_{Lᵖ} ≤ C ‖B‖ (‖u‖_∞ + ∑_{l ≤ k} ‖Dˡ u‖_{Lᵖ}) (‖v‖_∞ + ∑_{l ≤ k} ‖Dˡ v‖_{Lᵖ})`.
+$`\|D^i (B (u, v))\|_{L^p} \le C \|B\| (\|u\|_{\infty} + \sum_{l \le k} \|D^l u\|_{L^p}) (\|v\|_{\infty} + \sum_{l \le k} \|D^l v\|_{L^p})`.
 
 The intermediate terms of the Leibniz expansion are estimated by Hölder's inequality and the
 Sobolev inequalities for compactly supported functions. -/
@@ -285,16 +292,17 @@ theorem exists_eLpNorm_iteratedFDeriv_bilinear_le_of_ne_finrank {p : ℝ≥0} (h
         rw [Finset.sum_mul, Finset.sum_mul, Finset.sum_mul]
         exact Finset.sum_congr rfl fun j _ ↦ by ring
 
-/-- **The product estimate for `k p > n`.** Let `1 ≤ p < ∞` with `k p > n`, where `n` is the
-dimension of `E`, and let `i ≤ k`. There is a constant `C` such that for every continuous bilinear
-map `B` and all compactly supported `C^k` functions `u` and `v` with values in finite-dimensional
-real normed spaces,
+/-- *The product estimate for $`k p > n`.* Let $`1 \le p < \infty` with $`k p > n`, where $`n` is
+the dimension of {lean}`E`, and let $`i \le k`. There is a constant $`C` such that for every
+continuous bilinear map $`B` and all compactly supported $`C^k` functions $`u` and $`v` with values
+in finite-dimensional real normed spaces,
 
-`‖Dⁱ (B (u, v))‖_{Lᵖ} ≤ C ‖B‖ (‖u‖_∞ + ∑_{l ≤ k} ‖Dˡ u‖_{Lᵖ}) (‖v‖_∞ + ∑_{l ≤ k} ‖Dˡ v‖_{Lᵖ})`.
+$`\|D^i (B (u, v))\|_{L^p} \le C \|B\| (\|u\|_{\infty} + \sum_{l \le k} \|D^l u\|_{L^p}) (\|v\|_{\infty} + \sum_{l \le k} \|D^l v\|_{L^p})`.
 
-For `p ≠ n` or `n = 1` this is `TauCeti.exists_eLpNorm_iteratedFDeriv_bilinear_le_of_ne_finrank`;
-for `p = n ≥ 2` it follows from the Moser product estimate
-`TauCeti.exists_eLpNorm_iteratedFDeriv_bilinear_le`. -/
+For $`p \ne n` or $`n = 1` this is
+{name}`TauCeti.exists_eLpNorm_iteratedFDeriv_bilinear_le_of_ne_finrank`; for $`p = n \ge 2` it
+follows from the Moser product estimate {name}`TauCeti.exists_eLpNorm_iteratedFDeriv_bilinear_le`.
+-/
 theorem exists_eLpNorm_iteratedFDeriv_bilinear_le_of_finrank_lt_mul {p : ℝ≥0} (hp : 1 ≤ p)
     {k : ℕ} (hk : (finrank ℝ E : ℝ) < k * p) {i : ℕ} (hik : i ≤ k) :
     ∃ C : ℝ≥0, ∀ (B : F →L[ℝ] G →L[ℝ] H) (u : E → F) (v : E → G), ContDiff ℝ k u →

@@ -11,32 +11,38 @@ public import TauCeti.Analysis.Calculus.ContDiff.BoundedDerivatives
 import TauCeti.Analysis.Sobolev.Leibniz
 import TauCeti.Analysis.Sobolev.Wkp.Classical
 import TauCeti.Analysis.Sobolev.Wkp.InfinityMultiplication
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Multiplication and division by functions with bounded derivatives in `W^{k,p}(Ω)`
+# Multiplication and division by functions with bounded derivatives in $`W^{k,p}(\Omega)`
 
-Let `Ω` be an open set, possibly unbounded, and let `ψ` be `Cᵏ` on `Ω` with derivatives of order
-at most `k` bounded on `Ω`. Multiplication by `ψ` preserves `W^{k,p}(Ω)`
-(`TauCeti.Wkp.exists_value_ae_eq_mul_of_bddDerivOn`): `ψ` represents an element of `W^{k,∞}(Ω)`
-(`TauCeti.Wkp.exists_value_ae_eq_of_contDiffOn`), and multiplication by `W^{k,∞}(Ω)` preserves
-`W^{k,p}(Ω)` (`TauCeti.Wkp.exists_value_ae_eq_mul_top`). This is the form in which variable
-coefficients act on Sobolev functions on a half-space or on the whole space, where `closure Ω` is
-not compact and `TauCeti.Wkp.exists_value_ae_eq_mul_of_contDiffOn` does not apply.
+Let $`\Omega` be an open set, possibly unbounded, and let $`\psi` be $`C^k` on $`\Omega` with
+derivatives of order at most $`k` bounded on $`\Omega`. Multiplication by $`\psi` preserves
+$`W^{k,p}(\Omega)` ({forward}`TauCeti.Wkp.exists_value_ae_eq_mul_of_bddDerivOn`): $`\psi` represents
+an element of $`W^{k,\infty}(\Omega)` ({name}`TauCeti.Wkp.exists_value_ae_eq_of_contDiffOn`), and
+multiplication by $`W^{k,\infty}(\Omega)` preserves $`W^{k,p}(\Omega)`
+({name}`TauCeti.Wkp.exists_value_ae_eq_mul_top`). This is the form in which variable coefficients
+act on Sobolev functions on a half-space or on the whole space, where
+$`\operatorname{closure}(\Omega)` is not compact and
+{name (scope := "TauCeti.Analysis.Sobolev.Wkp.Leibniz")}`TauCeti.Wkp.exists_value_ae_eq_mul_of_contDiffOn`
+does not apply.
 
-Conversely, a function `ρ` of this kind bounded below by `λ > 0` can be divided out: if
-`v ∈ Lᵖ(Ω)` and `ρ v ∈ W^{k,p}(Ω)`, then `v ∈ W^{k,p}(Ω)`
-(`TauCeti.Wkp.exists_value_eq_of_value_ae_eq_mul`). The derivatives of `v` are found one at a
-time: `ρ ∂ᵥv = ∂ᵥ(ρ v) - (∂ᵥρ) v`, so a gain of regularity for `v` passes to its derivatives.
-Only `ρ⁻¹` itself, never a derivative of `ρ⁻¹` of order above one, enters the argument. This is
-how an elliptic equation, solved for one second derivative of the solution, yields the regularity
-of that derivative.
+Conversely, a function $`\rho` of this kind bounded below by $`\lambda > 0` can be divided out: if
+$`v \in L^p(\Omega)` and $`\rho v \in W^{k,p}(\Omega)`, then $`v \in W^{k,p}(\Omega)`
+({forward}`TauCeti.Wkp.exists_value_eq_of_value_ae_eq_mul`). The derivatives of $`v` are found one
+at a time: $`\rho\, \partial_v v = \partial_v(\rho v) - (\partial_v \rho) v`, so a gain of
+regularity for $`v` passes to its derivatives. Only $`\rho^{-1}` itself, never a derivative of
+$`\rho^{-1}` of order above one, enters the argument. This is how an elliptic equation, solved for
+one second derivative of the solution, yields the regularity of that derivative.
 
 ## Main declarations
 
-* `TauCeti.Wkp.exists_value_ae_eq_mul_of_bddDerivOn`: multiplication by a `Cᵏ`
-  function with bounded derivatives preserves `W^{k,p}(Ω)`.
-* `TauCeti.Wkp.exists_value_eq_of_value_ae_eq_mul`: division by such a function bounded below by
-  a positive constant preserves `W^{k,p}(Ω)`.
+* {forward}`TauCeti.Wkp.exists_value_ae_eq_mul_of_bddDerivOn`: multiplication by a $`C^k`
+  function with bounded derivatives preserves $`W^{k,p}(\Omega)`.
+* {forward}`TauCeti.Wkp.exists_value_eq_of_value_ae_eq_mul`: division by such a function bounded
+  below by a positive constant preserves $`W^{k,p}(\Omega)`.
 -/
 
 public section
@@ -53,7 +59,7 @@ variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpa
   {Omega : Opens E} {p : ENNReal} [Fact (1 ≤ p)]
 
 omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [mu.IsAddHaarMeasure] [Fact (1 ≤ p)] in
-/-- Multiplication by a function continuous and bounded on `Ω` preserves `Lᵖ(Ω)`. -/
+/-- Multiplication by a function continuous and bounded on $`\Omega` preserves $`L^p(\Omega)`. -/
 private theorem exists_coeFn_ae_eq_mul_of_continuousOn {phi : E → ℝ} {M : ℝ}
     (hphi : ContinuousOn phi Omega) (hM : ∀ x ∈ (Omega : Set E), ‖phi x‖ ≤ M)
     (f : Lp ℝ p (mu.restrict Omega)) :
@@ -64,14 +70,14 @@ private theorem exists_coeFn_ae_eq_mul_of_continuousOn {phi : E → ℝ} {M : �
       ((ae_restrict_mem Omega.isOpen.measurableSet).mono hM)).fun_mul (Lp.memLp f)
   exact ⟨h.toLp _, h.coeFn_toLp⟩
 
-/-- **Multiplication by a function with bounded derivatives in `W^{k,p}`.** Let `ψ` be `Cᵏ` on
-the open set `Ω`, with every derivative of order at most `k` bounded on `Ω`. If
-`u ∈ W^{k,p}(Ω)`, then `ψ u` lies in `W^{k,p}(Ω)`: some element of `W^{k,p}(Ω)` has value `ψ u`
-almost everywhere on `Ω`.
+/-- *Multiplication by a function with bounded derivatives in $`W^{k,p}`.* Let $`\psi` be $`C^k` on
+the open set $`\Omega`, with every derivative of order at most {lean}`k` bounded on $`\Omega`. If
+$`u \in W^{k,p}(\Omega)`, then $`\psi u` lies in $`W^{k,p}(\Omega)`: some element of
+$`W^{k,p}(\Omega)` has value $`\psi u` almost everywhere on $`\Omega`.
 
-Neither `Ω` nor `closure Ω` need be bounded, unlike in
-`TauCeti.Wkp.exists_value_ae_eq_mul_of_contDiffOn`, where compactness of `closure Ω` bounds the
-derivatives of `ψ`. -/
+Neither $`\Omega` nor $`\operatorname{closure}(\Omega)` need be bounded, unlike in
+{name (scope := "TauCeti.Analysis.Sobolev.Wkp.Leibniz")}`TauCeti.Wkp.exists_value_ae_eq_mul_of_contDiffOn`,
+where compactness of $`\operatorname{closure}(\Omega)` bounds the derivatives of $`\psi`. -/
 theorem exists_value_ae_eq_mul_of_bddDerivOn {k : ℕ} {psi : E → ℝ}
     (hpsi : BddDerivOn ℝ k psi Omega) (u : Wkp mu Omega p k) :
     ∃ w : Wkp mu Omega p k, (value k w : E → ℝ) =ᵐ[mu.restrict Omega]
@@ -88,9 +94,10 @@ theorem exists_value_ae_eq_mul_of_bddDerivOn {k : ℕ} {psi : E → ℝ}
   filter_upwards [hw, hP] with x hx hPx
   rw [hx, hPx, mul_comm]
 
-/-- **Dividing out a function bounded below in `W^{k,p}`.** Let `ρ` be `Cᵏ` on the open set `Ω`,
-with every derivative of order at most `k` bounded on `Ω`, and with `λ ≤ ρ` on `Ω` for some
-`λ > 0`. If `v ∈ Lᵖ(Ω)` and `ρ v` is the value of an element of `W^{k,p}(Ω)`, then so is `v`. -/
+/-- *Dividing out a function bounded below in $`W^{k,p}`.* Let $`\rho` be $`C^k` on the open set
+$`\Omega`, with every derivative of order at most {lean}`k` bounded on $`\Omega`, and with
+$`\lambda \le \rho` on $`\Omega` for some $`\lambda > 0`. If $`v \in L^p(\Omega)` and $`\rho v` is
+the value of an element of $`W^{k,p}(\Omega)`, then so is {lean}`v`. -/
 theorem exists_value_eq_of_value_ae_eq_mul {k : ℕ} {rho : E → ℝ}
     (hrho : BddDerivOn ℝ k rho Omega) {lam : ℝ} (hlam : 0 < lam)
     (hrl : ∀ x ∈ (Omega : Set E), lam ≤ rho x) (v : Lp ℝ p (mu.restrict Omega))

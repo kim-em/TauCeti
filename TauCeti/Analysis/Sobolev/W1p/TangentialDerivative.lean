@@ -12,41 +12,46 @@ import TauCeti.Analysis.Sobolev.Wkp.LineDeriv.Basic
 import TauCeti.Analysis.Sobolev.Wkp.StarConvex
 import TauCeti.MeasureTheory.Function.Lp.FiniteDimensional
 import TauCeti.MeasureTheory.Function.LpSeminorm.CompactExhaustion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tangential derivatives of Sobolev functions
 
-Let `Ω` be an open set that every translation along a direction `τ` maps into itself, such as a
-half-space `{x | c < ⟪x, ν⟫}` or a slab with `⟪τ, ν⟫ = 0`. Then the difference quotients
-`t⁻¹ (u(· + t τ) - u)` of a Sobolev function `u` are again Sobolev functions on `Ω`, and those of a
-function with zero boundary values have zero boundary values. This file shows that when `Ω` is
-also convex they converge to the derivative `∂_τ u`, and deduces that the derivative of
-`u ∈ W^{1,p}_0(Ω)` along `τ` has zero boundary values as soon as `u ∈ W^{2,p}(Ω)`. This is the step
-that lets a regularity bootstrap for the Dirichlet problem on a half-space differentiate the
-equation in the tangential directions: the derivative is again a solution with zero boundary
-values.
+Let $`\Omega` be an open set that every translation along a direction $`\tau` maps into itself, such
+as a half-space $`\{x \mid c < \langle x, \nu \rangle\}` or a slab with
+$`\langle \tau, \nu \rangle = 0`. Then the difference quotients $`t^{-1} (u(\cdot + t \tau) - u)` of
+a Sobolev function $`u` are again Sobolev functions on $`\Omega`, and those of a function with zero
+boundary values have zero boundary values. This file shows that when $`\Omega` is also convex they
+converge to the derivative $`\partial_\tau u`, and deduces that the derivative of
+$`u \in W^{1,p}_0(\Omega)` along $`\tau` has zero boundary values as soon as
+$`u \in W^{2,p}(\Omega)`. This is the step that lets a regularity bootstrap for the Dirichlet
+problem on a half-space differentiate the equation in the tangential directions: the derivative is
+again a solution with zero boundary values.
 
-* The difference quotients are bounded by the directional derivative on all of `Ω`:
-  `‖t⁻¹ (u(· + t τ) - u)‖_{Lᵖ(Ω)} ≤ ‖⟪τ, ∇u⟫‖_{Lᵖ(Ω)}`
-  (`TauCeti.W1p.eLpNorm_inv_mul_value_comp_add_smul_sub_le_of_mapsTo`), from the local estimate on
-  compact sets.
-* They converge to `⟪τ, ∇u⟫` in `Lᵖ(Ω)` for `1 ≤ p < ∞`
-  (`TauCeti.W1p.tendsto_eLpNorm_inv_mul_value_comp_add_smul_sub_sub_inner_gradient`). For
+* The difference quotients are bounded by the directional derivative on all of $`\Omega`:
+  $`\|t^{-1} (u(\cdot + t \tau) - u)\|_{L^p(\Omega)} \le \|\langle \tau, \nabla u \rangle\|_{L^p(\Omega)}`
+  ({forward}`TauCeti.W1p.eLpNorm_inv_mul_value_comp_add_smul_sub_le_of_mapsTo`), from the local
+  estimate on compact sets.
+* They converge to $`\langle \tau, \nabla u \rangle` in $`L^p(\Omega)` for $`1 \le p < \infty`
+  ({forward}`TauCeti.W1p.tendsto_eLpNorm_inv_mul_value_comp_add_smul_sub_sub_inner_gradient`). For
   restrictions of test functions on the whole space this is the Taylor estimate
-  `HasCompactSupport.tendsto_eLpNorm_inv_smul_comp_add_smul_sub_sub_fderiv`; these restrictions are
-  dense in `W^{1,p}(Ω)` on a convex domain
-  (`TauCeti.Wkp.denseRange_restrictL_ofTestFunctionₗ_top_of_convex`), and the uniform bound above
-  passes the convergence to every `u`.
-* If `u ∈ W^{1,p}_0(Ω)` and its first derivatives lie in `W^{1,p}(Ω)`, the difference quotients
-  of `u` converge to `∂_τ u` in `W^{1,p}(Ω)`, coordinate by coordinate for the gradient. They lie
-  in the closed subspace `W^{1,p}_0(Ω)`, and so does `∂_τ u`
-  (`TauCeti.W1p.mem_w1p0Submodule_of_hasWeakLineDerivOn`). In particular every tangential
-  derivative of `u ∈ W^{2,p}(Ω)` with zero boundary values has zero boundary values
-  (`TauCeti.Wkp.exists_hasWeakLineDerivOn_value_of_firstOrder_mem_w1p0Submodule`).
+  {name}`HasCompactSupport.tendsto_eLpNorm_inv_smul_comp_add_smul_sub_sub_fderiv`; these
+  restrictions are dense in $`W^{1,p}(\Omega)` on a convex domain
+  ({name}`TauCeti.Wkp.denseRange_restrictL_ofTestFunctionₗ_top_of_convex`), and the uniform bound
+  above passes the convergence to every $`u`.
+* If $`u \in W^{1,p}_0(\Omega)` and its first derivatives lie in $`W^{1,p}(\Omega)`, the difference
+  quotients of $`u` converge to $`\partial_\tau u` in $`W^{1,p}(\Omega)`, coordinate by coordinate
+  for the gradient. They lie in the closed subspace $`W^{1,p}_0(\Omega)`, and so does
+  $`\partial_\tau u` ({forward}`TauCeti.W1p.mem_w1p0Submodule_of_hasWeakLineDerivOn`). In particular
+  every tangential derivative of $`u \in W^{2,p}(\Omega)` with zero boundary values has zero
+  boundary values
+  ({forward}`TauCeti.Wkp.exists_hasWeakLineDerivOn_value_of_firstOrder_mem_w1p0Submodule`).
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §5.8.2 (difference quotients) and
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §5.8.2 (difference quotients) and
   §6.3.2, proof of Theorem 5 (tangential derivatives of the solution at a flat boundary).
 -/
 
@@ -63,12 +68,13 @@ variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpa
   [FiniteDimensional ℝ E] [BorelSpace E] {mu : Measure E} [mu.IsAddHaarMeasure]
   {Omega : Opens E} {p : ENNReal} [Fact (1 ≤ p)] {τ : E}
 
-/-- **Difference quotients on a translation-invariant domain.** If every translation along `τ` maps
-`Ω` into itself, then for `u ∈ W^{1,p}(Ω)`, `1 ≤ p < ∞`, and every step `t`
+/-- *Difference quotients on a translation-invariant domain.* If every translation along {lean}`τ`
+maps $`\Omega` into itself, then for $`u \in W^{1,p}(\Omega)`, $`1 \le p < \infty`, and every step
+{lean}`t`
 
-`‖t⁻¹ (u(· + t τ) - u)‖_{Lᵖ(Ω)} ≤ ‖⟪τ, ∇u⟫‖_{Lᵖ(Ω)}`.
+$`\|t^{-1} (u(\cdot + t \tau) - u)\|_{L^p(\Omega)} \le \|\langle \tau, \nabla u \rangle\|_{L^p(\Omega)}`.
 
-No boundary condition on `u` and no regularity of `∂Ω` are needed. -/
+No boundary condition on {lean}`u` and no regularity of $`\partial\Omega` are needed. -/
 theorem W1p.eLpNorm_inv_mul_value_comp_add_smul_sub_le_of_mapsTo (hp : p ≠ ∞)
     (hΩ : ∀ s : ℝ, MapsTo (· + s • τ) Omega Omega) (u : W1p mu Omega p) (t : ℝ) :
     eLpNorm (fun x ↦ t⁻¹ * (W1p.value u (x + t • τ) - W1p.value u x)) p (mu.restrict Omega)
@@ -80,8 +86,8 @@ theorem W1p.eLpNorm_inv_mul_value_comp_add_smul_sub_le_of_mapsTo (hp : p ≠ ∞
   rw [smul_smul]
   exact hΩ (s * t) (hKΩ hx)
 
-/-- The convergence of difference quotients for the restriction to `Ω` of a test function on the
-whole space, from the Taylor estimate. -/
+/-- The convergence of difference quotients for the restriction to $`\Omega` of a test function on
+the whole space, from the Taylor estimate. -/
 private theorem W1p.tendsto_eLpNorm_inv_mul_value_restrictL_ofTestFunctionₗ_sub
     (hΩ : ∀ s : ℝ, MapsTo (· + s • τ) Omega Omega) (ψ : 𝓓((⊤ : Opens E), ℝ)) :
     Tendsto (fun t : ℝ ↦ eLpNorm (fun x ↦
@@ -106,9 +112,10 @@ private theorem W1p.tendsto_eLpNorm_inv_mul_value_restrictL_ofTestFunctionₗ_su
   simp only [h0, h1, h2, smul_eq_mul]
   rw [real_inner_comm, inner_gradient_left]
 
-/-- **Difference quotients converge to the directional derivative.** Let `Ω` be convex and mapped
-into itself by every translation along `τ`. For `u ∈ W^{1,p}(Ω)`, `1 ≤ p < ∞`, the difference
-quotients `t⁻¹ (u(· + t τ) - u)` converge to `⟪τ, ∇u⟫` in `Lᵖ(Ω)` as `t → 0`. -/
+/-- *Difference quotients converge to the directional derivative.* Let $`\Omega` be convex and
+mapped into itself by every translation along {lean}`τ`. For $`u \in W^{1,p}(\Omega)`,
+$`1 \le p < \infty`, the difference quotients $`t^{-1} (u(\cdot + t \tau) - u)` converge to
+$`\langle \tau, \nabla u \rangle` in $`L^p(\Omega)` as $`t \to 0`. -/
 theorem W1p.tendsto_eLpNorm_inv_mul_value_comp_add_smul_sub_sub_inner_gradient (hp : p ≠ ∞)
     (hΩc : Convex ℝ (Omega : Set E)) (hΩ : ∀ s : ℝ, MapsTo (· + s • τ) Omega Omega)
     (u : W1p mu Omega p) :
@@ -165,11 +172,12 @@ theorem W1p.tendsto_eLpNorm_inv_mul_value_comp_add_smul_sub_sub_inner_gradient (
         ((by gcongr : 2 * (‖τ‖ₑ * ‖u - w‖ₑ) ≤ 2 * (‖τ‖ₑ * ENNReal.ofReal η)).trans hηε)) ht
     _ = ε := ENNReal.add_halves ε
 
-/-- **Difference quotients converge in `W^{1,p}(Ω)`.** Let `Ω` be convex and mapped into itself by
-every translation along `τ`, and let `1 ≤ p < ∞`. If the first weak derivatives `∂ⱼu` of
-`u ∈ W^{1,p}(Ω)` along an orthonormal basis lie in `W^{1,p}(Ω)`, given as `D j`, and `d` is the
-weak derivative of `u` along `τ`, then the difference quotients `t⁻¹ (u(· + t τ) - u)` converge to
-`d` in `W^{1,p}(Ω)` as `t → 0`. -/
+/-- *Difference quotients converge in $`W^{1,p}(\Omega)`.* Let $`\Omega` be convex and mapped into
+itself by every translation along {lean}`τ`, and let $`1 \le p < \infty`. If the first weak
+derivatives $`\partial_j u` of $`u \in W^{1,p}(\Omega)` along an orthonormal basis lie in
+$`W^{1,p}(\Omega)`, given as {lean}`D` at each index $`j`, and {lean}`d` is the weak derivative of
+{lean}`u` along {lean}`τ`, then the difference quotients $`t^{-1} (u(\cdot + t \tau) - u)` converge
+to {lean}`d` in $`W^{1,p}(\Omega)` as $`t \to 0`. -/
 theorem W1p.tendsto_differenceQuotient {ι : Type*} [Fintype ι] (hp : p ≠ ∞)
     (hΩc : Convex ℝ (Omega : Set E)) (hΩ : ∀ s : ℝ, MapsTo (· + s • τ) Omega Omega)
     (b : OrthonormalBasis ι ℝ E) {u d : W1p mu Omega p} {D : ι → W1p mu Omega p}
@@ -217,10 +225,11 @@ theorem W1p.tendsto_differenceQuotient {ι : Type*} [Fintype ι] (hp : p ≠ ∞
   simp only [Module.Basis.coord_apply, OrthonormalBasis.coe_toBasis_repr_apply,
     OrthonormalBasis.repr_apply_apply, Pi.sub_apply]
 
-/-- **Tangential derivatives keep zero boundary values.** Let `Ω` be convex and mapped into itself
-by every translation along `τ`, and let `1 ≤ p < ∞`. If `u ∈ W^{1,p}_0(Ω)` has its first weak
-derivatives `∂ⱼu` along an orthonormal basis in `W^{1,p}(Ω)`, given as `D j`, then its weak
-derivative `∂_τ u ∈ W^{1,p}(Ω)` lies in `W^{1,p}_0(Ω)` as well. -/
+/-- *Tangential derivatives keep zero boundary values.* Let $`\Omega` be convex and mapped into
+itself by every translation along {lean}`τ`, and let $`1 \le p < \infty`. If
+$`u \in W^{1,p}_0(\Omega)` has its first weak derivatives $`\partial_j u` along an orthonormal basis
+in $`W^{1,p}(\Omega)`, given as {lean}`D` at each index $`j`, then its weak derivative
+$`\partial_\tau u \in W^{1,p}(\Omega)` lies in $`W^{1,p}_0(\Omega)` as well. -/
 theorem W1p.mem_w1p0Submodule_of_hasWeakLineDerivOn {ι : Type*} [Fintype ι] (hp : p ≠ ∞)
     (hΩc : Convex ℝ (Omega : Set E)) (hΩ : ∀ s : ℝ, MapsTo (· + s • τ) Omega Omega)
     (b : OrthonormalBasis ι ℝ E) {u d : W1p mu Omega p} {D : ι → W1p mu Omega p}
@@ -234,11 +243,12 @@ theorem W1p.mem_w1p0Submodule_of_hasWeakLineDerivOn {ι : Type*} [Fintype ι] (h
       W1p.differenceQuotient_mem_w1p0Submodule (hΩ t)
         (fun x hx ↦ by simpa [neg_smul] using hΩ (-t) hx) hu)
 
-/-- **Tangential derivatives of `W^{2,p}` functions with zero boundary values.** Let `Ω` be convex
-and mapped into itself by every translation along `τ`, and let `1 ≤ p < ∞`. If `u ∈ W^{2,p}(Ω)`
-has zero boundary values, in the sense that its first-order part lies in `W^{1,p}_0(Ω)`, then its
-weak derivative `∂_τ u` is the value of an element of `W^{1,p}_0(Ω)`. On a half-space
-`{x | c < ⟪x, ν⟫}` every `τ` with `⟪τ, ν⟫ = 0` qualifies. -/
+/-- *Tangential derivatives of $`W^{2,p}` functions with zero boundary values.* Let $`\Omega` be
+convex and mapped into itself by every translation along {lean}`τ`, and let $`1 \le p < \infty`. If
+$`u \in W^{2,p}(\Omega)` has zero boundary values, in the sense that its first-order part lies in
+$`W^{1,p}_0(\Omega)`, then its weak derivative $`\partial_\tau u` is the value of an element of
+$`W^{1,p}_0(\Omega)`. On a half-space $`\{x \mid c < \langle x, \nu \rangle\}` every {lean}`τ` with
+$`\langle \tau, \nu \rangle = 0` qualifies. -/
 theorem Wkp.exists_hasWeakLineDerivOn_value_of_firstOrder_mem_w1p0Submodule (hp : p ≠ ∞)
     (hΩc : Convex ℝ (Omega : Set E)) (hΩ : ∀ s : ℝ, MapsTo (· + s • τ) Omega Omega)
     {u : Wkp mu Omega p 2} (hu : Wkp.firstOrder 1 u ∈ w1p0Submodule mu Omega p) :

@@ -15,52 +15,62 @@ import TauCeti.Analysis.Sobolev.Wkp.LineDeriv.Classical
 import TauCeti.Analysis.Sobolev.Wkp.SmoothMultiplication
 import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.MeasureTheory.Measure.Haar.InnerProductSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `W^{k,∞}(Ω)` is not separable, and smooth functions are not dense in it
+# $`W^{k,\infty}(\Omega)` is not separable, and smooth functions are not dense in it
 
-Let `Ω` be a nonempty open subset of a finite-dimensional real inner product space `E` of positive
-dimension. For finite `p` the Sobolev space `W^{k,p}(Ω)` is separable
-(`TauCeti.Wkp.instSecondCountableTopology`), and the functions smooth on `Ω` are dense in it
-(Meyers–Serrin, `TauCeti.Wkp.dense_contDiffOn_representatives`). At the infinite exponent both
-fail, at every order `k` and on every such `Ω`:
+Let $`\Omega` be a nonempty open subset of a finite-dimensional real inner product space $`E` of
+positive dimension. For finite $`p` the Sobolev space $`W^{k,p}(\Omega)` is separable
+({name}`TauCeti.Wkp.instSecondCountableTopology`), and the functions smooth on $`\Omega` are dense
+in it (Meyers–Serrin,
+{name (scope := "TauCeti.Analysis.Sobolev.Wkp.MeyersSerrin")}`TauCeti.Wkp.dense_contDiffOn_representatives`).
+At the infinite exponent both fail, at every order $`k` and on every such $`\Omega`:
 
-* `W^{k,∞}(Ω)` is not separable (`TauCeti.Wkp.not_separableSpace_top`);
-* the elements of `W^{k,∞}(Ω)` with a representative of class `Cᵏ` on `Ω`, in particular those
-  with a representative smooth on `Ω`, are not dense in it
-  (`TauCeti.Wkp.not_dense_contDiffOn_representatives_top`).
+* $`W^{k,\infty}(\Omega)` is not separable ({forward}`TauCeti.Wkp.not_separableSpace_top`);
+* the elements of $`W^{k,\infty}(\Omega)` with a representative of class $`C^k` on $`\Omega`, in
+  particular those with a representative smooth on $`\Omega`, are not dense in it
+  ({forward}`TauCeti.Wkp.not_dense_contDiffOn_representatives_top`).
 
-At `k = 0` these are the statements for `L^∞(Ω)`. On a bounded interval, the case `k = 1` of the
-first is `TauCeti.W1p.not_separableSpace_Ioo_top`, and the second gives
-`TauCeti.Wkp.not_dense_contDiff_representatives_Ioo_top` for globally smooth representatives.
+At $`k = 0` these are the statements for $`L^{\infty}(\Omega)`. On a bounded interval, the case
+$`k = 1` of the first is
+{name (scope := "TauCeti.Analysis.Sobolev.W1p.Interval.Nonseparable")}`TauCeti.W1p.not_separableSpace_Ioo_top`,
+and the second gives
+{name (scope := "TauCeti.Analysis.Sobolev.Wkp.Interval")}`TauCeti.Wkp.not_dense_contDiff_representatives_Ioo_top`
+for globally smooth representatives.
 
 ## The argument
 
-Fix a ball `B = B(x₀, r) ⊆ Ω` and a unit vector `e`. For `t ∈ ℝ` and `k ≥ 1` the truncated power
-`x ↦ (⟪e, x⟫ - t)₊ᵏ` is locally Lipschitz, with derivative `k (⟪e, x⟫ - t)₊ᵏ⁻¹ e` off the
-hyperplane `⟪e, x⟫ = t`, which is a null set; for `k = 0` it is the Heaviside function of
-`⟪e, x⟫ - t`. So its weak directional derivatives are again truncated powers, and by the
-description of the Sobolev scale through first derivatives
-(`TauCeti.Wkp.exists_value_ae_eq_of_forall_hasWeakLineDerivOn`) it lies in `W^{k,∞}(B)`, with
-`k`-th weak derivative in the direction `e` equal to `k!` times the Heaviside function of
-`⟪e, x⟫ - t`. Multiplying by a smooth bump equal to one on `B(x₀, r / 2)` and supported in
-`B(x₀, 3r / 4)`, and gluing with zero outside (`TauCeti.Wkp.exists_glue`), gives an element `v_t`
-of `W^{k,∞}(Ω)` with the same `k`-th derivative on `B(x₀, r / 2)`.
+Fix a ball $`B = B(x_0, r) \subseteq \Omega` and a unit vector $`e`. For $`t \in \mathbb{R}` and
+$`k \ge 1` the truncated power $`x \mapsto (\langle e, x \rangle - t)_+^k` is locally Lipschitz,
+with derivative $`k (\langle e, x \rangle - t)_+^{k-1} e` off the hyperplane
+$`\langle e, x \rangle = t`, which is a null set; for $`k = 0` it is the Heaviside function of
+$`\langle e, x \rangle - t`. So its weak directional derivatives are again truncated powers, and by
+the description of the Sobolev scale through first derivatives
+({name}`TauCeti.Wkp.exists_value_ae_eq_of_forall_hasWeakLineDerivOn`) it lies in $`W^{k,\infty}(B)`,
+with $`k`-th weak derivative in the direction $`e` equal to $`k!` times the Heaviside function of
+$`\langle e, x \rangle - t`. Multiplying by a smooth bump equal to one on $`B(x_0, r / 2)` and
+supported in $`B(x_0, 3r / 4)`, and gluing with zero outside ({name}`TauCeti.Wkp.exists_glue`),
+gives an element $`v_t` of $`W^{k,\infty}(\Omega)` with the same $`k`-th derivative on
+$`B(x_0, r / 2)`.
 
-The `k`-th directional derivative on `B(x₀, r / 2)`, composed with restriction, is a bounded
-operator `T : W^{k,∞}(Ω) → L^∞(B(x₀, r / 2))`.
+The $`k`-th directional derivative on $`B(x_0, r / 2)`, composed with restriction, is a bounded
+operator $`T : W^{k,\infty}(\Omega) \to L^{\infty}(B(x_0, r / 2))`.
 
-* For `s < t` near `⟪e, x₀⟫`, the functions `T v_s` and `T v_t` differ by `k!` on the slab
-  `s < ⟪e, x⟫ < t`, which meets `B(x₀, r / 2)` in a set of positive measure. So the uncountable
-  family `v_t` is uniformly separated, and `W^{k,∞}(Ω)` is not separable.
-* If `w` has a representative `f` of class `Cᵏ` on `Ω`, then `T w` is represented by the continuous
-  function `x ↦ D^k f(x)(e, …, e)`. A continuous function cannot be uniformly within less than
-  `k! / 2` of `k!` times a jump across a hyperplane through `x₀`, so `w` stays at distance at least
-  `k! / (2 ‖T‖)` from the element `v_t` with `t = ⟪e, x₀⟫`.
+* For $`s < t` near $`\langle e, x_0 \rangle`, the functions $`T v_s` and $`T v_t` differ by $`k!`
+  on the slab $`s < \langle e, x \rangle < t`, which meets $`B(x_0, r / 2)` in a set of positive
+  measure. So the uncountable family $`v_t` is uniformly separated, and $`W^{k,\infty}(\Omega)` is
+  not separable.
+* If $`w` has a representative $`f` of class $`C^k` on $`\Omega`, then $`T w` is represented by the
+  continuous function $`x \mapsto D^k f(x)(e, \ldots, e)`. A continuous function cannot be uniformly
+  within less than $`k! / 2` of $`k!` times a jump across a hyperplane through $`x_0`, so $`w` stays
+  at distance at least $`k! / (2 \|T\|)` from the element $`v_t` with $`t = \langle e, x_0 \rangle`.
 
 ## References
 
-* R. A. Adams, J. J. F. Fournier, *Sobolev Spaces*, 2nd ed., §3, for the distinction between
+* R. A. Adams, J. J. F. Fournier, _Sobolev Spaces_, 2nd ed., §3, for the distinction between
   finite and infinite exponents in separability and smooth approximation.
 -/
 
@@ -75,8 +85,8 @@ namespace TauCeti.Wkp
 
 /-! ### Truncated powers -/
 
-/-- The truncated power `s₊ʲ`, equal to `sʲ` for `s > 0` and to `0` otherwise. At `j = 0` it is the
-Heaviside function. -/
+/-- The truncated power $`s_+^j`, equal to $`s^j` for $`s > 0` and to $`0` otherwise. At $`j = 0` it
+is the Heaviside function. -/
 private def truncPow (j : ℕ) (s : ℝ) : ℝ := if 0 < s then s ^ j else 0
 
 private theorem truncPow_of_pos {j : ℕ} {s : ℝ} (hs : 0 < s) : truncPow j s = s ^ j := by
@@ -104,7 +114,7 @@ private theorem locallyLipschitz_truncPow_succ (j : ℕ) : LocallyLipschitz (tru
   rw [h]
   exact hpow.locallyLipschitz.comp (LipschitzWith.id.max_const 0).locallyLipschitz
 
-/-- Away from the origin, `s₊ʲ⁺¹` has derivative `(j + 1) s₊ʲ`. -/
+/-- Away from the origin, $`s_+^{j+1}` has derivative $`(j + 1) s_+^j`. -/
 private theorem hasDerivAt_truncPow_succ (j : ℕ) {s : ℝ} (hs : s ≠ 0) :
     HasDerivAt (truncPow (j + 1)) ((j + 1) * truncPow j s) s := by
   rcases hs.lt_or_gt with hs | hs
@@ -122,8 +132,8 @@ variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpa
   [FiniteDimensional ℝ E] [BorelSpace E] {mu : Measure E} [mu.IsAddHaarMeasure]
   {Omega : Opens E}
 
-/-- The weak directional derivatives of `x ↦ (⟪e, x⟫ - t)₊ʲ⁺¹` are
-`(j + 1) ⟪v, e⟫ (⟪e, x⟫ - t)₊ʲ`. -/
+/-- The weak directional derivatives of $`x \mapsto (\langle e, x \rangle - t)_+^{j+1}` are
+$`(j + 1) \langle v, e \rangle (\langle e, x \rangle - t)_+^j`. -/
 private theorem hasWeakLineDerivOn_truncPow_succ {e : E} (he : e ≠ 0) (U : Opens E) (t : ℝ)
     (j : ℕ) (v : E) :
     HasWeakLineDerivOn mu U (fun x => truncPow (j + 1) (⟪e, x⟫ - t))
@@ -144,7 +154,7 @@ private theorem hasWeakLineDerivOn_truncPow_succ {e : E} (he : e ≠ 0) (U : Ope
   ring
 
 omit [FiniteDimensional ℝ E] [mu.IsAddHaarMeasure] in
-/-- On a ball, `x ↦ (⟪e, x⟫ - t)₊ʲ` is essentially bounded. -/
+/-- On a ball, $`x \mapsto (\langle e, x \rangle - t)_+^j` is essentially bounded. -/
 private theorem memLp_truncPow_ball {e : E} (he : ‖e‖ = 1) (x₀ : E) (r t : ℝ) (j : ℕ) :
     MemLp (fun x : E => truncPow j (⟪e, x⟫ - t)) ∞ (mu.restrict (ball x₀ r)) := by
   refine memLp_top_of_bound ((measurable_truncPow j).comp
@@ -161,8 +171,9 @@ private theorem memLp_truncPow_ball {e : E} (he : ‖e‖ = 1) (x₀ : E) (r t :
     _ ≤ ‖e‖ * ‖x‖ + |t| := by gcongr; exact abs_real_inner_le_norm e x
     _ ≤ ‖x₀‖ + r + |t| := by rw [he, one_mul]; linarith
 
-/-- On a ball, `x ↦ (⟪e, x⟫ - t)₊ᵏ` lies in `W^{k,∞}`, and for a unit vector `e` its `k`-th weak
-derivative in the direction `e` is `k!` times the Heaviside function of `⟪e, x⟫ - t`. -/
+/-- On a ball, $`x \mapsto (\langle e, x \rangle - t)_+^k` lies in $`W^{k,\infty}`, and for a unit
+vector {lean}`e` its {lean}`k`-th weak derivative in the direction {lean}`e` is $`k!` times the
+Heaviside function of $`\langle e, x \rangle - t`. -/
 private theorem exists_value_truncPow_ball {e : E} (he : ‖e‖ = 1) (x₀ : E) (r t : ℝ) :
     ∀ k : ℕ, ∃ u : Wkp mu ⟨ball x₀ r, isOpen_ball⟩ ∞ k,
       (value k u : E → ℝ) =ᵐ[mu.restrict (ball x₀ r)] (fun x => truncPow k (⟪e, x⟫ - t)) ∧
@@ -201,9 +212,9 @@ private theorem exists_value_truncPow_ball {e : E} (he : ‖e‖ = 1) (x₀ : E)
     push_cast
     ring
 
-/-- For a ball `B(x₀, r) ⊆ Ω` and every `t`, some `v ∈ W^{k,∞}(Ω)` has, on `B(x₀, r / 2)`, `k`-th
-weak derivative in the unit direction `e` equal to `k!` times the Heaviside function of
-`⟪e, x⟫ - t`. -/
+/-- For a ball $`B(x_0, r) \subseteq \Omega` and every {lean}`t`, some $`v \in W^{k,\infty}(\Omega)`
+has, on $`B(x_0, r / 2)`, {lean}`k`-th weak derivative in the unit direction {lean}`e` equal to
+$`k!` times the Heaviside function of $`\langle e, x \rangle - t`. -/
 private theorem exists_iteratedLineDerivZeroL_restrictL_ae_eq {x₀ : E} {r : ℝ} (hr : 0 < r)
     (hsub : ball x₀ r ⊆ Omega) (hB : (⟨ball x₀ (r / 2), isOpen_ball⟩ : Opens E) ≤ Omega) {e : E}
     (he : ‖e‖ = 1) (k : ℕ) (t : ℝ) :
@@ -257,11 +268,12 @@ private theorem exists_iteratedLineDerivZeroL_restrictL_ae_eq {x₀ : E} {r : �
   rw [hres]
   exact hD'
 
-/-- The setting shared by both theorems: a ball `B(x₀, ρ) ⊆ Ω`, a unit vector `e`, and the bounded
-operator `T : W^{k,∞}(Ω) → L^∞(B(x₀, ρ))` taking the `k`-th weak derivative in the direction `e` on
-the ball. For every `t`, some `v` has `T v` equal to `k!` times the Heaviside function of
-`⟪e, x⟫ - t`; and if `w` has a representative `f` of class `Cᵏ` on `Ω`, then `T w` is represented
-by `x ↦ D^k f(x)(e, …, e)`. -/
+/-- The setting shared by both theorems: a ball $`B(x_0, \rho) \subseteq \Omega`, a unit vector
+$`e`, and the bounded operator $`T : W^{k,\infty}(\Omega) \to L^{\infty}(B(x_0, \rho))` taking the
+{lean}`k`-th weak derivative in the direction $`e` on the ball. For every $`t`, some $`v` has $`T v`
+equal to $`k!` times the Heaviside function of $`\langle e, x \rangle - t`; and if $`w` has a
+representative $`f` of class $`C^k` on $`\Omega`, then $`T w` is represented by
+$`x \mapsto D^k f(x)(e, \ldots, e)`. -/
 private theorem exists_ball_clm_ae_eq [Nontrivial E] (hΩ : (Omega : Set E).Nonempty) (k : ℕ) :
     ∃ (x₀ : E) (ρ : ℝ) (e : E) (T : Wkp mu Omega ∞ k →L[ℝ] Lp ℝ ∞ (mu.restrict (ball x₀ ρ))),
       0 < ρ ∧ ball x₀ ρ ⊆ Omega ∧ ‖e‖ = 1 ∧
@@ -281,8 +293,8 @@ private theorem exists_ball_clm_ae_eq [Nontrivial E] (hΩ : (Omega : Set E).None
     ((value_restrictL_ae hB k w).trans (ae_restrict_of_ae_restrict_of_subset hB hwf))
 
 omit [MeasurableSpace E] [FiniteDimensional ℝ E] [BorelSpace E] in
-/-- The point `x₀ + s e`, for a unit vector `e` and `|s| < ρ`, lies in `B(x₀, ρ)` and has
-`⟪e, x₀ + s e⟫ = ⟪e, x₀⟫ + s`. -/
+/-- The point $`x_0 + s e`, for a unit vector {lean}`e` and $`|s| < \rho`, lies in $`B(x_0, \rho)`
+and has {lean}`⟪e, x₀ + s • e⟫ = ⟪e, x₀⟫ + s`. -/
 private theorem add_smul_mem_ball_and_inner_eq {e : E} (he : ‖e‖ = 1) (x₀ : E) {s ρ : ℝ}
     (hs : |s| < ρ) : x₀ + s • e ∈ ball x₀ ρ ∧ ⟪e, x₀ + s • e⟫ = ⟪e, x₀⟫ + s := by
   refine ⟨?_, ?_⟩
@@ -290,8 +302,9 @@ private theorem add_smul_mem_ball_and_inner_eq {e : E} (he : ‖e‖ = 1) (x₀ 
   · rw [inner_add_right, inner_smul_right, real_inner_self_eq_norm_sq, he, one_pow, mul_one]
 
 omit [FiniteDimensional ℝ E] [BorelSpace E] in
-/-- If a property holds almost everywhere on `B(x₀, ρ)` and some point of the ball lies in the open
-slab `s < ⟪e, x⟫ < t`, then some point of the ball in that slab has the property. -/
+/-- If a property holds almost everywhere on $`B(x_0, \rho)` and some point of the ball lies in the
+open slab $`s < \langle e, x \rangle < t`, then some point of the ball in that slab has the
+property. -/
 private theorem exists_mem_ball_inner_mem_Ioo_of_ae {x₀ y e : E} {ρ s t : ℝ} {P : E → Prop}
     (h : ∀ᵐ x ∂mu.restrict (ball x₀ ρ), P x) (hy : y ∈ ball x₀ ρ) (hys : ⟪e, y⟫ ∈ Ioo s t) :
     ∃ x ∈ ball x₀ ρ, ⟪e, x⟫ ∈ Ioo s t ∧ P x := by
@@ -302,9 +315,11 @@ private theorem exists_mem_ball_inner_mem_Ioo_of_ae {x₀ y e : E} {ρ s t : ℝ
   exact ⟨x, hx, hxs, hPx⟩
 
 omit [FiniteDimensional ℝ E] [BorelSpace E] in
-/-- A function continuous at a point `x₀` of the hyperplane `⟪e, x⟫ = ⟪e, x₀⟫` is not, almost
-everywhere near `x₀`, within `β < a / 2` of `a` times the Heaviside function of `⟪e, x⟫ - ⟪e, x₀⟫`:
-it would have to be close to `a` on one side of the hyperplane and to `0` on the other. -/
+/-- A function continuous at a point {lean}`x₀` of the hyperplane
+$`\langle e, x \rangle = \langle e, x_0 \rangle` is not, almost everywhere near {lean}`x₀`, within
+$`\beta < a / 2` of {lean}`a` times the Heaviside function of
+$`\langle e, x \rangle - \langle e, x_0 \rangle`: it would have to be close to {lean}`a` on one side
+of the hyperplane and to $`0` on the other. -/
 private theorem not_ae_abs_mul_truncPow_sub_le {e x₀ : E} (he : ‖e‖ = 1) {ρ a β : ℝ}
     (hρ : 0 < ρ) {g : E → ℝ} (hg : ContinuousAt g x₀) (hβ : β < a / 2) :
     ¬ ∀ᵐ x ∂mu.restrict (ball x₀ ρ), |a * truncPow 0 (⟪e, x⟫ - ⟪e, x₀⟫) - g x| ≤ β := by
@@ -338,9 +353,9 @@ private theorem not_ae_abs_mul_truncPow_sub_le {e x₀ : E} (he : ‖e‖ = 1) {
 
 variable [Nontrivial E]
 
-/-- **`W^{k,∞}(Ω)` is not separable.** On every nonempty open subset `Ω` of a space of positive
-dimension and at every order `k`, the Sobolev space `W^{k,∞}(Ω)` is not separable, unlike
-`W^{k,p}(Ω)` for finite `p`. -/
+/-- *$`W^{k,\infty}(\Omega)` is not separable.* On every nonempty open subset $`\Omega` of a space
+of positive dimension and at every order {lean}`k`, the Sobolev space $`W^{k,\infty}(\Omega)` is not
+separable, unlike $`W^{k,p}(\Omega)` for finite $`p`. -/
 theorem not_separableSpace_top (hΩ : (Omega : Set E).Nonempty) (k : ℕ) :
     ¬ SeparableSpace (Wkp mu Omega ∞ k) := by
   intro hsep
@@ -375,11 +390,13 @@ theorem not_separableSpace_top (hΩ : (Omega : Set E).Nonempty) (k : ℕ) :
   have := Cardinal.Real.Ioo_countable_iff.1 (countable_coe_iff.1 hcount)
   linarith
 
-/-- **Smooth functions are not dense in `W^{k,∞}(Ω)`.** On every nonempty open subset `Ω` of a
-space of positive dimension and at every order `k`, the elements of `W^{k,∞}(Ω)` represented by a
-function of class `Cᵏ` on `Ω` are not dense; in particular neither are those represented by a
-function smooth on `Ω`, unlike for finite exponents
-(`TauCeti.Wkp.dense_contDiffOn_representatives`). -/
+/-- *Smooth functions are not dense in $`W^{k,\infty}(\Omega)`.* On every nonempty open subset
+$`\Omega` of a space of positive dimension and at every order {lean}`k`, the elements of
+$`W^{k,\infty}(\Omega)` represented by a function of class $`C^k` on $`\Omega` are not dense; in
+particular neither are those represented by a function smooth on $`\Omega`, unlike for finite
+exponents
+({name (scope := "TauCeti.Analysis.Sobolev.Wkp.MeyersSerrin")}`TauCeti.Wkp.dense_contDiffOn_representatives`).
+-/
 theorem not_dense_contDiffOn_representatives_top (hΩ : (Omega : Set E).Nonempty) (k : ℕ) :
     ¬ Dense {u : Wkp mu Omega ∞ k | ∃ f : E → ℝ, ContDiffOn ℝ k f Omega ∧
       (value k u : E → ℝ) =ᵐ[mu.restrict Omega] f} := by

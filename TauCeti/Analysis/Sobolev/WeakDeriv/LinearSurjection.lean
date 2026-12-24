@@ -15,16 +15,19 @@ import TauCeti.Analysis.Distribution.TestFunction.Prod
 import TauCeti.Analysis.Sobolev.WeakDeriv.MeasurePreserving
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.Topology.Algebra.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak derivatives along surjective linear maps
 
-Let `A : E → E'` be a surjective linear map between finite-dimensional real normed spaces with
-additive Haar measures `μ` and `ν`, and let `V ⊆ E'` be open. A function `u` with weak derivative
-`U` on `V` pulls back to `u ∘ A`, which is constant along the fibres of `A`, and the chain rule
-holds weakly: `u ∘ A` has weak derivative `x ↦ U (A x) ∘L A` on `A⁻¹ V`
-(`TauCeti.HasWeakFDerivOn.comp_surjective`). The matching transfers of local integrability are
-in `TauCeti.MeasureTheory.Measure.Haar.Disintegration`.
+Let $`A : E \to E'` be a surjective linear map between finite-dimensional real normed spaces with
+additive Haar measures $`\mu` and $`\nu`, and let $`V \subseteq E'` be open. A function $`u` with
+weak derivative $`U` on $`V` pulls back to $`u \circ A`, which is constant along the fibres of $`A`,
+and the chain rule holds weakly: $`u \circ A` has weak derivative $`x \mapsto U(A(x)) \circ A` on
+$`A^{-1} V` ({forward}`TauCeti.HasWeakFDerivOn.comp_surjective`). The matching transfers of local
+integrability are in {module}`TauCeti.MeasureTheory.Measure.Haar.Disintegration`.
 
 These are the tools for lifting a function of fewer variables, such as a function on the plane,
 to a function on a higher-dimensional space that is constant in the remaining variables, keeping
@@ -32,23 +35,27 @@ track of its Sobolev regularity in both directions.
 
 ## The argument
 
-For the projection `Prod.fst : E₁ × E₂ → E₁` and a product of Haar measures this is Fubini's
-theorem. Write the derivative of a test function `φ` in the direction `(w₁, w₂)` as the sum of its
-partial derivatives. The partial derivative in `w₁` is handled on each slice `x₂ = const`, where
-`x₁ ↦ φ (x₁, x₂)` is a test function on `V`, by the weak derivative identity of `u`; the partial
-derivative in `w₂` integrates to zero over each slice `x₁ = const`
-(`TauCeti.integral_apply_eq_zero_of_hasFDerivAt_off_countable`). A general surjection `A` is the
-first coordinate of the linear equivalence `ContinuousLinearMap.linearCoord : E ≃ E' × ker A`, and
-weak derivatives are transported along linear equivalences
-(`TauCeti.HasWeakFDerivOn.comp_continuousLinearEquiv_of_isAddHaarMeasure`).
+For the projection {name}`Prod.fst` $`: E_1 \times E_2 \to E_1` and a product of Haar measures
+this is Fubini's theorem. Write the derivative of a test function $`\varphi` in the direction
+$`(w_1, w_2)` as the sum of its partial derivatives. The partial derivative in $`w_1` is handled
+on each slice
+$`x_2 = \mathrm{const}`, where $`x_1 \mapsto \varphi (x_1, x_2)` is a test function on $`V`, by the
+weak derivative identity of $`u`; the partial derivative in $`w_2` integrates to zero over each
+slice $`x_1 = \mathrm{const}` ({name}`TauCeti.integral_apply_eq_zero_of_hasFDerivAt_off_countable`).
+A general surjection $`A` is the first coordinate of the linear equivalence
+{name}`ContinuousLinearMap.linearCoord` $`: E \simeq E' \times \ker A`, and weak derivatives are
+transported along linear equivalences
+({name}`TauCeti.HasWeakFDerivOn.comp_continuousLinearEquiv_of_isAddHaarMeasure`).
 
 ## Main results
 
-* `TauCeti.HasWeakFDerivOn.comp_fst`: the weak chain rule for `u ∘ Prod.fst` on `V × E₂`.
-* `TauCeti.HasWeakLineDerivOn.integral_smul_prod_left`: averaging over the second factor against
-  a smooth compactly supported weight commutes with weak derivatives in the first factor, which
-  recovers weak derivatives of `u` from those of `(x₁, x₂) ↦ β x₂ • u x₁`.
-* `TauCeti.HasWeakFDerivOn.comp_surjective`: the weak chain rule for `u ∘ A` on `A⁻¹ V`.
+* {forward}`TauCeti.HasWeakFDerivOn.comp_fst`: the weak chain rule for {forward_lean}`u ∘ Prod.fst`
+  on $`V \times E_2`.
+* {forward}`TauCeti.HasWeakLineDerivOn.integral_smul_prod_left`: averaging over the second factor
+  against a smooth compactly supported weight commutes with weak derivatives in the first factor,
+  which recovers weak derivatives of $`u` from those of $`(x_1, x_2) \mapsto \beta x_2 \cdot u x_1`.
+* {forward}`TauCeti.HasWeakFDerivOn.comp_surjective`: the weak chain rule for $`u \circ A` on
+  $`A^{-1} V`.
 -/
 
 public section
@@ -70,9 +77,9 @@ variable {E₁ E₂ F : Type*} [NormedAddCommGroup E₁] [NormedSpace ℝ E₁] 
   {μ₁ : Measure E₁} [SFinite μ₁] {μ₂ : Measure E₂} [μ₂.IsAddHaarMeasure]
 
 omit [FiniteDimensional ℝ E₁] [BorelSpace E₁] in
-/-- The partial derivative of a compactly supported differentiable `φ` on `E₁ × E₂` in a direction
-`(0, w₂)` of the second factor, times a function of the first variable, integrates to zero: it does
-so on every slice `x₁ = const`. -/
+/-- The partial derivative of a compactly supported differentiable {lean}`φ` on $`E_1 \times E_2` in
+a direction $`(0, w_2)` of the second factor, times a function of the first variable, integrates to
+zero: it does so on every slice $`x_1 = \mathrm{const}`. -/
 private theorem integral_fderiv_inr_smul_eq_zero {φ : E₁ × E₂ → ℝ} (hφd : Differentiable ℝ φ)
     (hφ : Continuous φ) (hφc : HasCompactSupport φ) [CompleteSpace F] {u : E₁ → F} {w₂ : E₂}
     (hint : Integrable (fun x : E₁ × E₂ => fderiv ℝ φ x (0, w₂) • u x.1) (μ₁.prod μ₂)) :
@@ -88,9 +95,10 @@ private theorem integral_fderiv_inr_smul_eq_zero {φ : E₁ × E₂ → ℝ} (h�
     ContinuousLinearMap.inr_apply] at h0
   simp [h0]
 
-/-- **The weak chain rule along the first projection.** If `u` has weak derivative `U` on an open
-set `V ⊆ E₁`, then `(x₁, x₂) ↦ u x₁` has weak derivative `(x₁, x₂) ↦ U x₁ ∘L fst` on `V × E₂`, for
-the product of the measure on `E₁` with an additive Haar measure on `E₂`. -/
+/-- *The weak chain rule along the first projection.* If {lean}`u` has weak derivative {lean}`U` on
+an open set $`V \subseteq E_1`, then $`(x_1, x_2) \mapsto u x_1` has weak derivative
+$`(x_1, x_2) \mapsto U(x_1) \circ \operatorname{fst}` on $`V \times E_2`, for the product of the
+measure on {lean}`E₁` with an additive Haar measure on {lean}`E₂`. -/
 theorem HasWeakFDerivOn.comp_fst {V : Opens E₁} {u : E₁ → F} {U : E₁ → E₁ →L[ℝ] F}
     (h : HasWeakFDerivOn μ₁ V u U) :
     HasWeakFDerivOn (μ₁.prod μ₂) (Opens.comap (ContinuousMap.fst : C(E₁ × E₂, E₁)) V)
@@ -138,12 +146,12 @@ theorem HasWeakFDerivOn.comp_fst {V : Opens E₁} {u : E₁ → F} {U : E₁ →
   simp
 
 omit [μ₂.IsAddHaarMeasure] in
-/-- **Averaging a weak derivative over the second factor.** If `w` has weak derivative `g` on
-`V × E₂` in a direction `(v, 0)` of the first factor, then for every smooth compactly supported
-weight `χ` on `E₂`, the average `x ↦ ∫ y, χ y • w (x, y)` has weak derivative
-`x ↦ ∫ y, χ y • g (x, y)` on `V` in the direction `v`. For `w (x, y) = β y • u x` with
-`∫ χ β = 1` this recovers a weak derivative of `u` from one of `w`, a converse of
-`TauCeti.HasWeakFDerivOn.comp_fst`. -/
+/-- *Averaging a weak derivative over the second factor.* If {lean}`w` has weak derivative {lean}`g`
+on $`V \times E_2` in a direction $`(v, 0)` of the first factor, then for every smooth compactly
+supported weight {lean}`χ` on {lean}`E₂`, the average {lean}`fun x => ∫ y, χ y • w (x, y) ∂μ₂` has
+weak derivative {lean}`fun x => ∫ y, χ y • g (x, y) ∂μ₂` on {lean}`V` in the direction {lean}`v`.
+For $`w (x, y) = \beta y \cdot u x` with $`\int \chi \beta = 1` this recovers a weak derivative of
+$`u` from one of {lean}`w`, a converse of {name}`TauCeti.HasWeakFDerivOn.comp_fst`. -/
 theorem HasWeakLineDerivOn.integral_smul_prod_left [SFinite μ₂] {V : Opens E₁}
     {w g : E₁ × E₂ → F} {v : E₁}
     (h : HasWeakLineDerivOn (μ₁.prod μ₂) (Opens.comap (ContinuousMap.fst : C(E₁ × E₂, E₁)) V)
@@ -186,9 +194,9 @@ variable {E E' F G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDi
   {μ : Measure E} [μ.IsAddHaarMeasure] {ν : Measure E'} [ν.IsAddHaarMeasure]
   {A : E →L[ℝ] E'}
 
-/-- **The weak chain rule along a surjective linear map.** If `u` has weak derivative `U` on an
-open set `V ⊆ E'` and `A : E → E'` is a surjective linear map, then `u ∘ A` has weak derivative
-`x ↦ U (A x) ∘L A` on `A⁻¹ V`. -/
+/-- *The weak chain rule along a surjective linear map.* If {lean}`u` has weak derivative {lean}`U`
+on an open set $`V \subseteq E'` and $`A : E \to E'` is a surjective linear map, then $`u \circ A`
+has weak derivative $`x \mapsto U(A(x)) \circ A` on $`A^{-1} V`. -/
 theorem HasWeakFDerivOn.comp_surjective {V : Opens E'} {u : E' → F} {U : E' → E' →L[ℝ] F}
     (h : HasWeakFDerivOn ν V u U) (hA : Function.Surjective A) :
     HasWeakFDerivOn μ (Opens.comap (ContinuousMap.ofClass A) V) (u ∘ A)

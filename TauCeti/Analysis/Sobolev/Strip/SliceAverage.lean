@@ -9,27 +9,31 @@ public import TauCeti.Analysis.Sobolev.JetOperator
 public import TauCeti.Analysis.Sobolev.Strip.Basic
 import Mathlib.MeasureTheory.Integral.Prod
 import TauCeti.MeasureTheory.Measure.Lebesgue.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The slice average on `L²` of the strip
+# The slice average on $`L^2` of the strip
 
-The zero Fourier mode of a section `f : ℝ × ℝ → E` over the strip `ℝ × [0, 1]` is its slice
-average `s ↦ ∫₀¹ f(s, t) dt` (`TauCeti.StripSobolev.sliceAverage`), read as a section that does not
-depend on `t`. By Jensen's inequality on the slices `{s} × [0, 1]`, the slice average does not
-increase the `L²` norm on the strip (`TauCeti.StripSobolev.eLpNorm_sliceAverage_le`). It therefore
-induces a bounded operator of norm at most `1`, `TauCeti.StripSobolev.sliceAverageLp`, which is
-idempotent (`TauCeti.StripSobolev.sliceAverageLp_sliceAverageLp`). It commutes with every
-first-order operator `TauCeti.jetOperator` whose coefficient field does not depend on `t`
-(`TauCeti.StripSobolev.sliceAverageLp_jetOperator`), and with every constant operator
-(`TauCeti.StripSobolev.sliceAverageLp_compLpL`).
+The zero Fourier mode of a section $`f : \mathbb{R} \times \mathbb{R} \to E` over the strip
+$`\mathbb{R} \times [0, 1]` is its slice average $`s \mapsto \int_0^1 f(s, t)\, dt`
+({forward}`TauCeti.StripSobolev.sliceAverage`), read as a section that does not depend on $`t`. By
+Jensen's inequality on the slices $`\{s\} \times [0, 1]`, the slice average does not increase the
+$`L^2` norm on the strip ({forward}`TauCeti.StripSobolev.eLpNorm_sliceAverage_le`). It therefore
+induces a bounded operator of norm at most $`1`, {forward}`TauCeti.StripSobolev.sliceAverageLp`,
+which is idempotent ({forward}`TauCeti.StripSobolev.sliceAverageLp_sliceAverageLp`). It commutes
+with every first-order operator {name}`TauCeti.jetOperator` whose coefficient field does not depend
+on $`t` ({forward}`TauCeti.StripSobolev.sliceAverageLp_jetOperator`), and with every constant
+operator ({forward}`TauCeti.StripSobolev.sliceAverageLp_compLpL`).
 
-The restriction of the slice average to the Sobolev space `W^{1,2}(ℝ × S¹, V)` of the cylinder is
-in `TauCeti.Analysis.Sobolev.Cylinder.Slice.Average`.
+The restriction of the slice average to the Sobolev space $`W^{1,2}(\mathbb{R} \times S^1, V)` of
+the cylinder is in {module -checked}`TauCeti.Analysis.Sobolev.Cylinder.Slice.Average`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Chapter 10, on the Fourier decomposition of operators on
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Chapter 10, on the Fourier decomposition of operators on
   cylindrical ends.
 -/
 
@@ -45,28 +49,29 @@ namespace TauCeti.StripSobolev
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
   [NormedSpace ℝ F] {f g : ℝ × ℝ → E}
 
-/-- The slice average `∫₀¹ f(s, t) dt` of `f : ℝ × ℝ → E` over the slice `{s} × [0, 1]` through
-`z = (s, t)`: the zero Fourier mode of `f`, as a section that does not depend on `t`. -/
+/-- The slice average $`\int_0^1 f(s, t)\, dt` of $`f : \mathbb{R} \times \mathbb{R} \to E` over the
+slice $`\{s\} \times [0, 1]` through $`z = (s, t)`: the zero Fourier mode of {lean}`f`, as a section
+that does not depend on $`t`. -/
 def sliceAverage (f : ℝ × ℝ → E) (z : ℝ × ℝ) : E :=
   ∫ t in (0 : ℝ)..1, f (z.1, t)
 
-/-- The slice average at `z = (s, t)` is the integral of `f(s, ·)` over `[0, 1]`. -/
+/-- The slice average at $`z = (s, t)` is the integral of $`f(s, \cdot)` over $`[0, 1]`. -/
 theorem sliceAverage_apply (f : ℝ × ℝ → E) (z : ℝ × ℝ) :
     sliceAverage f z = ∫ t in (0 : ℝ)..1, f (z.1, t) :=
   (rfl)
 
-/-- The slice average does not depend on `t`. -/
+/-- The slice average does not depend on {lean}`t`. -/
 theorem sliceAverage_mk (f : ℝ × ℝ → E) (s t : ℝ) : sliceAverage f (s, t) = sliceAverage f (s, 0) :=
   (rfl)
 
-/-- The slice average is the integral over the slice for the measure `volume.restrict (Icc 0 1)`,
-the second factor of the strip measure. -/
+/-- The slice average is the integral over the slice for the measure
+{lean}`volume.restrict (Icc (0 : ℝ) 1)`, the second factor of the strip measure. -/
 theorem sliceAverage_eq_integral (f : ℝ × ℝ → E) (z : ℝ × ℝ) :
     sliceAverage f z = ∫ t, f (z.1, t) ∂(volume.restrict (Icc (0 : ℝ) 1)) := by
   rw [sliceAverage_apply, intervalIntegral.integral_of_le zero_le_one,
     integral_Icc_eq_integral_Ioc]
 
-/-- The slice average of a slice average is itself: a section that does not depend on `t` is its
+/-- The slice average of a slice average is itself: a section that does not depend on $`t` is its
 own average. -/
 @[simp]
 theorem sliceAverage_sliceAverage [CompleteSpace E] (f : ℝ × ℝ → E) :
@@ -76,8 +81,8 @@ theorem sliceAverage_sliceAverage [CompleteSpace E] (f : ℝ × ℝ → E) :
   rw [intervalIntegral.integral_const, sub_zero, one_smul]
 
 /-- Removing the slice average leaves a section with mean zero on each slice whose restriction of
-`f` is interval integrable: the nonzero-mode part `f - sliceAverage f` has vanishing slice
-average. -/
+{lean}`f` is interval integrable: the nonzero-mode part {lean}`f - sliceAverage f` has vanishing
+slice average. -/
 theorem sliceAverage_sub_sliceAverage [CompleteSpace E] {z : ℝ × ℝ}
     (hf : IntervalIntegrable (fun t ↦ f (z.1, t)) volume 0 1) :
     sliceAverage (f - sliceAverage f) z = 0 := by
@@ -85,7 +90,7 @@ theorem sliceAverage_sub_sliceAverage [CompleteSpace E] {z : ℝ × ℝ}
   rw [intervalIntegral.integral_sub hf intervalIntegrable_const, intervalIntegral.integral_const,
     sub_zero, one_smul, sub_self]
 
-/-- **Jensen's inequality on a slice.** The squared norm of the slice average is at most the
+/-- *Jensen's inequality on a slice.* The squared norm of the slice average is at most the
 integral of the squared norm over the slice. -/
 private theorem enorm_sliceAverage_rpow_le {s : ℝ}
     (hf : AEStronglyMeasurable (fun t ↦ f (s, t)) (volume.restrict (Icc (0 : ℝ) 1))) (t : ℝ) :
@@ -109,8 +114,8 @@ theorem aestronglyMeasurable_sliceAverage (hf : AEStronglyMeasurable f stripMeas
   have h := hf.integral_prod_right'.comp_fst (ν := volume.restrict (Icc (0 : ℝ) 1))
   exact h.congr (.of_forall fun z ↦ (sliceAverage_eq_integral f z).symm)
 
-/-- **The slice average is an `L²` contraction.** On the strip, the `L²` norm of the slice average
-of `f` is at most that of `f`. -/
+/-- *The slice average is an $`L^2` contraction.* On the strip, the $`L^2` norm of the slice average
+of {lean}`f` is at most that of {lean}`f`. -/
 theorem eLpNorm_sliceAverage_le (hf : AEStronglyMeasurable f stripMeasure) :
     eLpNorm (sliceAverage f) 2 stripMeasure ≤ eLpNorm f 2 stripMeasure := by
   have hf' := hf
@@ -166,9 +171,9 @@ theorem sliceAverage_smul (c : ℝ) (f : ℝ × ℝ → E) : sliceAverage (c •
   funext z
   exact intervalIntegral.integral_smul c _
 
-/-- The slice average as a bounded operator on `L²` of the strip, of norm at most `1`
-(`TauCeti.StripSobolev.opNorm_sliceAverageLp_le`): the projection onto the sections that do not
-depend on `t`, the zero Fourier mode. -/
+/-- The slice average as a bounded operator on $`L^2` of the strip, of norm at most $`1`
+({forward}`TauCeti.StripSobolev.opNorm_sliceAverageLp_le`): the projection onto the sections that do
+not depend on $`t`, the zero Fourier mode. -/
 def sliceAverageLp : Lp E 2 stripMeasure →L[ℝ] Lp E 2 stripMeasure :=
   LinearMap.mkContinuous
     { toFun x := (memLp_sliceAverage (Lp.memLp x)).toLp _
@@ -188,34 +193,35 @@ def sliceAverageLp : Lp E 2 stripMeasure →L[ℝ] Lp E 2 stripMeasure :=
       exact ENNReal.toReal_mono (Lp.eLpNorm_ne_top x)
         (eLpNorm_sliceAverage_le (Lp.memLp x).aestronglyMeasurable)
 
-/-- The `L²` slice average of `x` is the class of the slice average of a representative of `x`. -/
+/-- The $`L^2` slice average of {lean}`x` is the class of the slice average of a representative of
+{lean}`x`. -/
 theorem sliceAverageLp_apply (x : Lp E 2 stripMeasure) :
     sliceAverageLp x = (memLp_sliceAverage (Lp.memLp x)).toLp _ := by
   rw [sliceAverageLp, LinearMap.mkContinuous_apply, LinearMap.coe_mk, AddHom.coe_mk]
 
-/-- The `L²` slice average is represented by the slice average of a representative. -/
+/-- The $`L^2` slice average is represented by the slice average of a representative. -/
 theorem coeFn_sliceAverageLp (x : Lp E 2 stripMeasure) :
     sliceAverageLp x =ᵐ[stripMeasure] sliceAverage x := by
   rw [sliceAverageLp_apply]
   exact MemLp.coeFn_toLp _
 
-/-- The `L²` slice average of the class of a square integrable section is the class of its slice
+/-- The $`L^2` slice average of the class of a square integrable section is the class of its slice
 average. -/
 theorem sliceAverageLp_toLp (hf : MemLp f 2 stripMeasure) :
     sliceAverageLp (hf.toLp f) = (memLp_sliceAverage hf).toLp _ := by
   rw [sliceAverageLp_apply]
   exact MemLp.toLp_congr _ _ (sliceAverage_congr_ae hf.coeFn_toLp)
 
-/-- The `L²` slice average has operator norm at most `1`. -/
+/-- The $`L^2` slice average has operator norm at most $`1`. -/
 theorem opNorm_sliceAverageLp_le : ‖(sliceAverageLp : Lp E 2 stripMeasure →L[ℝ] _)‖ ≤ 1 := by
   unfold sliceAverageLp
   exact LinearMap.mkContinuous_norm_le _ zero_le_one _
 
-/-- The slice average does not increase the `L²` norm. -/
+/-- The slice average does not increase the $`L^2` norm. -/
 theorem norm_sliceAverageLp_le (x : Lp E 2 stripMeasure) : ‖sliceAverageLp x‖ ≤ ‖x‖ :=
   ((sliceAverageLp (E := E)).le_of_opNorm_le opNorm_sliceAverageLp_le x).trans_eq (one_mul _)
 
-/-- The `L²` slice average is idempotent. -/
+/-- The $`L^2` slice average is idempotent. -/
 @[simp]
 theorem sliceAverageLp_sliceAverageLp [CompleteSpace E] (x : Lp E 2 stripMeasure) :
     sliceAverageLp (sliceAverageLp x) = sliceAverageLp x := by
@@ -224,7 +230,7 @@ theorem sliceAverageLp_sliceAverageLp [CompleteSpace E] (x : Lp E 2 stripMeasure
     sliceAverage_congr_ae (coeFn_sliceAverageLp x), coeFn_sliceAverageLp x] with z h₁ h₂ h₃
   rw [h₁, h₂, sliceAverage_sliceAverage, h₃]
 
-/-- The slice average of a pointwise operator field that does not depend on `t` is the operator
+/-- The slice average of a pointwise operator field that does not depend on $`t` is the operator
 applied to the slice average, on the slices where the section is integrable. -/
 private theorem sliceAverage_apply_apply [CompleteSpace E] [CompleteSpace F]
     {M : ℝ × ℝ → E →L[ℝ] F}
@@ -236,7 +242,7 @@ private theorem sliceAverage_apply_apply [CompleteSpace E] [CompleteSpace F]
   exact (M (z.1, 0)).intervalIntegral_comp_comm hf
 
 /-- The slice average commutes with a first-order operator whose coefficient field does not depend
-on `t`. -/
+on $`t`. -/
 theorem sliceAverageLp_jetOperator {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     [NormedAddCommGroup W] [NormedSpace ℝ W] [CompleteSpace V] [CompleteSpace W]
     {M : ℝ × ℝ → V × V × V →L[ℝ] W}

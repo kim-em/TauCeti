@@ -10,66 +10,80 @@ import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.SpecialFunctions.JapaneseBracket
 import TauCeti.Analysis.SpecialFunctions.Sqrt
 import TauCeti.MeasureTheory.Function.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponential decay for invertible first-order operators on the strip and the cylinder
 
-Let `1 ≤ p ≤ ∞` and let `S` be a space of sections `ξ : ℝ × ℝ → V` over the strip `ℝ × [0, 1]`
-with jets in `Lᵖ`, invariant under multiplication by `C²` functions of `s`
-(`TauCeti.StripSobolev.IsCutoffInvariant`), and let `jetClosure p S` be the closure of its jets,
-a Sobolev space `W^{1,p}`. The two examples are the strip with boundary values in two subspaces
-`F₀` and `F₁`, such as totally real or Lagrangian subspaces
-(`TauCeti.StripSobolev.W1p F₀ F₁ p`), and the cylinder `ℝ × S¹`
-(`TauCeti.CylinderSobolev.W1p V p`). Let `D ξ = G (ξ, ∂s ξ, ∂t ξ)` be a first-order operator with
-an essentially bounded coefficient field `G`, realized from `jetClosure p S` to
-`Lᵖ(ℝ × [0, 1], W)` by `TauCeti.jetOperator p stripMeasure G`. This file proves that if `D` is
-an isomorphism of Banach spaces, it is also bounded below on the spaces with exponential weights
-`e^{κ(s)}` of small slope: there are `δ > 0` and `C` such that
+Let $`1 \le p \le \infty` and let $`S` be a space of sections
+$`\xi : \mathbb{R} \times \mathbb{R} \to V` over the strip $`\mathbb{R} \times [0, 1]` with jets in
+$`L^p`, invariant under multiplication by $`C^2` functions of $`s`
+({name}`TauCeti.StripSobolev.IsCutoffInvariant`), and let $`\operatorname{jetClosure}(p, S)` be the
+closure of its jets, a Sobolev space $`W^{1,p}`. The two examples are the strip with boundary values
+in two subspaces $`F_0` and $`F_1`, such as totally real or Lagrangian subspaces
+({name (scope := "TauCeti.Analysis.Sobolev.Strip.W1p")}`TauCeti.StripSobolev.W1p`), and the
+cylinder $`\mathbb{R} \times S^1`
+({name (scope := "TauCeti.Analysis.Sobolev.Cylinder")}`TauCeti.CylinderSobolev.W1p`). Let
+$`D \xi = G(\xi, \partial s \xi, \partial t \xi)` be a first-order operator with an essentially
+bounded coefficient field $`G`, realized from
+$`\operatorname{jetClosure}(p, S)` to $`L^p(\mathbb{R} \times [0, 1], W)` by the operator
+{name}`TauCeti.jetOperator` of $`p`, the strip measure and $`G`. This file proves that if $`D` is an
+isomorphism of Banach spaces, it is also bounded below on the spaces with exponential weights
+$`e^{\kappa(s)}` of small slope: there are $`\delta > 0` and $`C` such that
 
-`‖e^{κ} ξ‖_{Lᵖ} ≤ C ‖e^{κ} D ξ‖_{Lᵖ}`
+$`\|e^{\kappa} \xi\|_{L^p} \le C \|e^{\kappa} D \xi\|_{L^p}`
 
-for every `ξ ∈ W^{1,p}` and every `C²` function `κ` bounded below with `|κ'| ≤ δ`, where on the
-left `ξ` stands for its whole jet `(ξ, ∂s ξ, ∂t ξ)`
-(`TauCeti.StripSobolev.exists_pos_forall_eLpNorm_exp_smul_le`). Both sides are taken in
-`ℝ≥0∞` and may be infinite.
+for every $`\xi \in W^{1,p}` and every $`C^2` function $`\kappa` bounded below with
+$`|\kappa'| \le \delta`, where on the left $`\xi` stands for its whole jet
+$`(\xi, \partial s \xi, \partial t \xi)`
+({forward}`TauCeti.StripSobolev.exists_pos_forall_eLpNorm_exp_smul_le`). Both sides are taken in
+$`\mathbb{R}\ge0\infty` and may be infinite.
 
-Taking `κ(s) = δ √(1 + (s - a)²)` gives the **exponential decay of the inverse**: if `D ξ`
-vanishes for `|s - a| > r`, then `‖e^{δ |s - a|} ξ‖_{Lᵖ} ≤ C e^{δ r} ‖D ξ‖_{Lᵖ}`
-(`TauCeti.StripSobolev.exists_pos_forall_eLpNorm_exp_mul_abs_smul_le`). Since
-`|s - a| ≥ |b - a| - 1` on `[b - 1, b + 1] × [0, 1]`, the jet of `ξ` has `Lᵖ` norm at most
-`C e^{δ} e^{-δ (|b - a| - r)} ‖D ξ‖_{Lᵖ}` there: the inverse of `D` has an exponentially decaying
-kernel. Typical operators `D` are the Cauchy–Riemann operator `∂s + J ∂t` of the strip with
-boundary values in two transverse Lagrangian subspaces, invertible on `W^{1,2}`
-(`TauCeti.StripSobolev.isInvertible_cauchyRiemann`), and on the cylinder the
-translation-invariant operator `∂s + J_t (∂t - S_t)` at a nondegenerate orbit, which is invertible
-on `W^{1,2}` for every `C²` loop of compatible structures
-(`TauCeti.SymplecticForm.isInvertible_stationarySobolevOperator_of_compatible`).
+Taking $`\kappa(s) = \delta \sqrt{1 + (s - a)^2}` gives the *exponential decay of the inverse*: if
+$`D \xi` vanishes for $`|s - a| > r`, then
+$`\|e^{\delta |s - a|} \xi\|_{L^p} \le C e^{\delta r} \|D \xi\|_{L^p}`
+({forward}`TauCeti.StripSobolev.exists_pos_forall_eLpNorm_exp_mul_abs_smul_le`). Since
+$`|s - a| \ge |b - a| - 1` on $`[b - 1, b + 1] \times [0, 1]`, the jet of $`\xi` has $`L^p` norm at
+most $`C e^{\delta} e^{-\delta (|b - a| - r)} \|D \xi\|_{L^p}` there: the inverse of $`D` has an
+exponentially decaying kernel. Typical operators $`D` are the Cauchy–Riemann operator
+$`\partial s + J \partial t` of the strip with boundary values in two transverse Lagrangian
+subspaces, invertible on $`W^{1,2}`
+({name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.StripSobolev")}`TauCeti.StripSobolev.isInvertible_cauchyRiemann`),
+and on the cylinder the translation-invariant operator $`\partial s + J_t (\partial t - S_t)` at a
+nondegenerate orbit, which is invertible on $`W^{1,2}` for every $`C^2` loop of compatible
+structures
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Sobolev.UnitaryFrame")}`TauCeti.SymplecticForm.isInvertible_stationarySobolevOperator_of_compatible`).
 
-The argument conjugates `D` by the weight. Multiplication by `β = e^{-κ(s)}` preserves `W^{1,p}`
-(`TauCeti.StripSobolev.cutoffL`), and since `∂s (β ζ) = β (∂s ζ - κ' ζ)`, the operator `D`
-applied to `β ζ` is `β` times the operator of the coefficient field `G - κ'(s) G ∘ sSlot`, which
-differs from `G` by at most `δ ‖G‖_∞` in essential supremum. For `δ` small this perturbed
-operator is invertible with inverse at most twice that of `D`, uniformly in `κ`
-(`TauCeti.isInvertible_jetOperator_add_comp_subtypeL_and_norm_inverse_le`).
-Given `ξ` with `e^{κ} D ξ ∈ Lᵖ`, let `ζ` be the preimage of `e^{κ} D ξ` under the perturbed
-operator; then `D (β ζ) = D ξ`, so `ξ = β ζ` by injectivity of `D`, and `e^{κ} ξ` is `ζ` corrected
-by `κ' ζ` in the `s` slot.
+The argument conjugates $`D` by the weight. Multiplication by $`\beta = e^{-\kappa(s)}` preserves
+$`W^{1,p}` ({name}`TauCeti.StripSobolev.cutoffL`), and since
+$`\partial s (\beta \zeta) = \beta (\partial s \zeta - \kappa' \zeta)`, the operator $`D` applied to
+$`\beta \zeta` is $`\beta` times the operator of the coefficient field
+$`G - \kappa'(s)\, G \circ \operatorname{sSlot}`, which differs from $`G` by at most
+$`\delta \|G\|_{\infty}` in essential supremum. For $`\delta` small this perturbed operator is
+invertible with inverse at most twice that of $`D`, uniformly in $`\kappa`
+({name}`TauCeti.isInvertible_jetOperator_add_comp_subtypeL_and_norm_inverse_le`). Given $`\xi` with
+$`e^{\kappa} D \xi \in L^p`, let $`\zeta` be the preimage of $`e^{\kappa} D \xi` under the perturbed
+operator; then $`D(\beta \zeta) = D \xi`, so $`\xi = \beta \zeta` by injectivity of $`D`, and
+$`e^{\kappa} \xi` is $`\zeta` corrected by $`\kappa' \zeta` in the $`s` slot.
 
 ## Main results
 
-* `TauCeti.StripSobolev.exists_pos_forall_eLpNorm_exp_smul_le`: an invertible first-order
-  operator on `jetClosure p S` is bounded below on the spaces with exponential weights of small
-  slope, uniformly in the weight.
-* `TauCeti.StripSobolev.exists_pos_forall_eLpNorm_exp_mul_abs_smul_le`: exponential decay of
-  the solution away from the support of the data.
+* {forward}`TauCeti.StripSobolev.exists_pos_forall_eLpNorm_exp_smul_le`: an invertible first-order
+  operator on $`\operatorname{jetClosure}(p, S)` is bounded below on the spaces with exponential
+  weights of small slope, uniformly in the weight.
+* {forward}`TauCeti.StripSobolev.exists_pos_forall_eLpNorm_exp_mul_abs_smul_le`: exponential decay
+  of the solution away from the support of the data.
 
 ## References
 
-* R. B. Lockhart and R. C. McOwen, *Elliptic differential operators on noncompact manifolds*,
+* R. B. Lockhart and R. C. McOwen, _Elliptic differential operators on noncompact manifolds_,
   Ann. Scuola Norm. Sup. Pisa Cl. Sci. (4) 12 (1985), 409–447, on operators on exponentially
   weighted spaces of cylindrical ends.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
-  Math. Ser. 7 (1999), Lecture 2, on the operators `∂s + J₀ (∂t - S(t))` on the cylinder.
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
+  Math. Ser. 7 (1999), Lecture 2, on the operators $`\partial s + J_0 (\partial t - S(t))` on the
+  cylinder.
 -/
 
 public section
@@ -89,9 +103,11 @@ variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
 section Conjugation
 
-/-- **Conjugating a jet map by an exponential weight.** Applying `L` to the jet of `e^{-κ(s)} ζ` is
-applying `L - κ'(s) L ∘ sSlot` to the jet of `ζ` and multiplying by `e^{-κ(s)}`: in
-`∂s (e^{-κ} ζ) = e^{-κ} (∂s ζ - κ' ζ)` the derivative of the weight moves into the `s` slot. -/
+/-- *Conjugating a jet map by an exponential weight.* Applying {lean}`L` to the jet of
+$`e^{-\kappa(s)} \zeta` is applying $`L - \kappa'(s)\, L \circ \operatorname{sSlot}` to the jet of
+$`\zeta` and multiplying by $`e^{-\kappa(s)}`: in
+$`\partial s (e^{-\kappa} \zeta) = e^{-\kappa} (\partial s \zeta - \kappa' \zeta)` the derivative of
+the weight moves into the $`s` slot. -/
 private theorem apply_cutoffCoeff_exp_neg (L : V × V × V →L[ℝ] W) {κ : ℝ → ℝ} {z : ℝ × ℝ}
     (hκ : DifferentiableAt ℝ κ z.1) (v : V × V × V) :
     L (cutoffCoeff V (fun s ↦ Real.exp (-κ s)) z v) =
@@ -100,8 +116,9 @@ private theorem apply_cutoffCoeff_exp_neg (L : V × V × V →L[ℝ] W) {κ : �
   simp only [add_apply, smul_apply, ContinuousLinearMap.id_apply, ContinuousLinearMap.comp_apply,
     map_add, map_smul, smul_add, smul_smul]
 
-/-- Undoing the weight on the jet of `e^{-κ(s)} ζ` gives back the jet of `ζ` with `κ' ζ` subtracted
-in the `s` slot; its norm is at most `(1 + |κ'(s)|) ‖ζ‖`. -/
+/-- Undoing the weight on the jet of $`e^{-\kappa(s)} \zeta` gives back the jet of $`\zeta` with
+$`\kappa' \zeta` subtracted in the $`s` slot; its norm is at most $`(1 + |\kappa'(s)|) \|\zeta\|`.
+-/
 private theorem norm_exp_smul_cutoffCoeff_exp_neg_le {κ : ℝ → ℝ} {z : ℝ × ℝ}
     (hκ : DifferentiableAt ℝ κ z.1) (v : V × V × V) :
     ‖Real.exp (κ z.1) • cutoffCoeff V (fun s ↦ Real.exp (-κ s)) z v‖ ≤
@@ -114,8 +131,10 @@ private theorem norm_exp_smul_cutoffCoeff_exp_neg_le {κ : ℝ → ℝ} {z : ℝ
   rw [norm_smul, Real.norm_eq_abs, abs_neg]
   exact mul_le_mul_of_nonneg_left (norm_sSlot_apply_le v) (abs_nonneg _)
 
-/-- The jet operator of `G` applied to multiplication by `e^{-κ(s)}` is `e^{-κ(s)}` times the jet
-operator of the conjugated coefficient field `G - κ'(s) G ∘ sSlot`. -/
+/-- The jet operator of {lean}`G` applied to multiplication by $`e^{-\kappa(s)}` is
+$`e^{-\kappa(s)}` times the jet operator of the conjugated coefficient field
+$`G - \kappa'(s)\, G \circ \operatorname{sSlot}`.
+-/
 private theorem jetOperator_jetOperator_cutoffCoeff_exp_neg_ae_eq
     {G : ℝ × ℝ → V × V × V →L[ℝ] W} (hG : MemLp G ∞ stripMeasure) {κ : ℝ → ℝ}
     (hκ : Differentiable ℝ κ) (hβ : MemLp (cutoffCoeff V fun s ↦ Real.exp (-κ s)) ∞
@@ -135,8 +154,9 @@ end Conjugation
 
 /-! ### The weighted estimate -/
 
-/-- The correction `-κ'(s) G ∘ sSlot` of the coefficient field under conjugation by `e^{κ(s)}` is
-essentially bounded, by `d ‖G‖_∞` when `|κ'| ≤ d`. -/
+/-- The correction $`-\kappa'(s)\, G \circ \operatorname{sSlot}` of the coefficient field under
+conjugation by $`e^{\kappa(s)}` is essentially bounded, by $`d \|G\|_{\infty}` when
+$`|\kappa'| \le d`. -/
 private theorem memLp_and_ae_norm_le {G : ℝ × ℝ → V × V × V →L[ℝ] W}
     (hG : MemLp G ∞ stripMeasure) {κ : ℝ → ℝ} (hκ : ContDiff ℝ 1 κ) {d : ℝ} (hd : 0 ≤ d)
     (hκ' : ∀ s, |deriv κ s| ≤ d) :
@@ -155,9 +175,11 @@ private theorem memLp_and_ae_norm_le {G : ℝ × ℝ → V × V × V →L[ℝ] W
     |>.aestronglyMeasurable).smul
       (hG.clm_comp ∞ (memLp_top_const (sSlot V))).aestronglyMeasurable) _ hb, hb⟩
 
-/-- **Solving through the conjugated operator.** If `D` is injective on `W^{1,p}` and
-`ζ ∈ W^{1,p}` solves the conjugated equation `(G - κ' G ∘ sSlot) ζ = e^{κ} D ξ`, then `ξ` is
-`e^{-κ(s)} ζ`, for a `C²` function `κ` bounded below with `κ'` bounded. -/
+/-- *Solving through the conjugated operator.* If $`D` is injective on $`W^{1,p}` and
+$`\zeta \in W^{1,p}` solves the conjugated equation
+$`(G - \kappa' G \circ \operatorname{sSlot}) \zeta = e^{\kappa} D \xi`, then $`\xi` is
+$`e^{-\kappa(s)} \zeta`, for a $`C^2` function {lean}`κ` bounded below with $`\kappa'` bounded.
+-/
 private theorem coe_ae_eq_cutoffCoeff_exp_neg {G : ℝ × ℝ → V × V × V →L[ℝ] W}
     (hG : MemLp G ∞ stripMeasure)
     (hD : Function.Injective ((jetOperator p stripMeasure G).comp (jetClosure p S).subtypeL))
@@ -196,8 +218,9 @@ private theorem coe_ae_eq_cutoffCoeff_exp_neg {G : ℝ × ℝ → V × V × V �
   exact coeFn_jetOperator hβm _
 
 omit [Fact (1 ≤ p)] in
-/-- **Undoing the weight.** If `ξ = e^{-κ(s)} ζ` for a `C¹` function `κ` with `|κ'| ≤ d`, then
-`‖e^{κ} ξ‖_{Lᵖ} ≤ (1 + d) ‖ζ‖_{Lᵖ}`, for the whole jets of `ξ` and `ζ`. -/
+/-- *Undoing the weight.* If $`\xi = e^{-\kappa(s)} \zeta` for a $`C^1` function {lean}`κ` with
+$`|\kappa'| \le d`, then $`\|e^{\kappa} \xi\|_{L^p} \le (1 + d) \|\zeta\|_{L^p}`, for the whole jets
+of $`\xi` and {lean}`ζ`. -/
 private theorem eLpNorm_exp_smul_le_of_ae_eq {κ : ℝ → ℝ} (hκ : ContDiff ℝ 1 κ) {d : ℝ}
     (hκ' : ∀ s, |deriv κ s| ≤ d) {x ζ : Lp (V × V × V) p stripMeasure}
     (hx : x =ᵐ[stripMeasure] fun z ↦ cutoffCoeff V (fun s ↦ Real.exp (-κ s)) z (ζ z)) :
@@ -211,12 +234,14 @@ private theorem eLpNorm_exp_smul_le_of_ae_eq {κ : ℝ → ℝ} (hκ : ContDiff 
   exact (norm_exp_smul_cutoffCoeff_exp_neg_le ((hκ.differentiable one_ne_zero) z.1) _).trans
     (by gcongr; exact hκ' _)
 
-/-- **Invertible first-order operators are bounded below on exponentially weighted spaces.** Let
-`G` be an essentially bounded coefficient field whose operator
-`D : W^{1,p} = jetClosure p S → Lᵖ(ℝ × [0, 1], W)` is an isomorphism of Banach spaces. There are
-`δ > 0` and `C` such that for every `C²` function `κ` bounded below with `|κ'| ≤ δ` and every
-`ξ ∈ W^{1,p}`, `‖e^{κ(s)} ξ‖_{Lᵖ} ≤ C ‖e^{κ(s)} D ξ‖_{Lᵖ}`, where on the left `ξ` is the whole
-jet `(ξ, ∂s ξ, ∂t ξ)`. Both sides are taken in `ℝ≥0∞` and may be infinite. -/
+/-- *Invertible first-order operators are bounded below on exponentially weighted spaces.* Let
+{lean}`G` be an essentially bounded coefficient field whose operator
+$`D : W^{1,p} = \operatorname{jetClosure}(p, S) \to L^p(\mathbb{R} \times [0, 1], W)` is an
+isomorphism of Banach spaces. There are $`\delta > 0` and $`C` such that for every $`C^2` function
+$`\kappa` bounded below with $`|\kappa'| \le \delta` and every $`\xi \in W^{1,p}`,
+$`\|e^{\kappa(s)} \xi\|_{L^p} \le C \|e^{\kappa(s)} D \xi\|_{L^p}`, where on the left $`\xi` is the
+whole jet $`(\xi, \partial s \xi, \partial t \xi)`. Both sides are taken in $`\mathbb{R}\ge0\infty`
+and may be infinite. -/
 theorem exists_pos_forall_eLpNorm_exp_smul_le [CompleteSpace V]
     {G : ℝ × ℝ → V × V × V →L[ℝ] W} (hG : MemLp G ∞ stripMeasure)
     (hD : ((jetOperator p stripMeasure G).comp (jetClosure p S).subtypeL).IsInvertible) :
@@ -276,12 +301,14 @@ theorem exists_pos_forall_eLpNorm_exp_smul_le [CompleteSpace V]
 
 /-! ### Exponential decay away from the support of the data -/
 
-/-- **Exponential decay for invertible first-order operators.** Let `G` be an essentially bounded
-coefficient field whose operator `D : W^{1,p} = jetClosure p S → Lᵖ(ℝ × [0, 1], W)` is an
-isomorphism of Banach spaces. There are `δ > 0` and `C` such that, whenever `D ξ` vanishes
-for `|s - a| > r`, `‖e^{δ |s - a|} ξ‖_{Lᵖ} ≤ C e^{δ r} ‖D ξ‖_{Lᵖ}`, where on the left `ξ` is the
-whole jet `(ξ, ∂s ξ, ∂t ξ)`. In particular the jet of `ξ` over `[b - 1, b + 1] × [0, 1]` has `Lᵖ`
-norm at most `C e^{δ} e^{-δ (|b - a| - r)} ‖D ξ‖_{Lᵖ}`. -/
+/-- *Exponential decay for invertible first-order operators.* Let {lean}`G` be an essentially
+bounded coefficient field whose operator
+$`D : W^{1,p} = \operatorname{jetClosure}(p, S) \to L^p(\mathbb{R} \times [0, 1], W)` is an
+isomorphism of Banach spaces. There are $`\delta > 0` and $`C` such that, whenever $`D \xi` vanishes
+for $`|s - a| > r`, $`\|e^{\delta |s - a|} \xi\|_{L^p} \le C e^{\delta r} \|D \xi\|_{L^p}`, where on
+the left $`\xi` is the whole jet $`(\xi, \partial s \xi, \partial t \xi)`. In particular the jet of
+$`\xi` over $`[b - 1, b + 1] \times [0, 1]` has $`L^p` norm at most
+$`C e^{\delta} e^{-\delta (|b - a| - r)} \|D \xi\|_{L^p}`. -/
 theorem exists_pos_forall_eLpNorm_exp_mul_abs_smul_le [CompleteSpace V]
     {G : ℝ × ℝ → V × V × V →L[ℝ] W} (hG : MemLp G ∞ stripMeasure)
     (hD : ((jetOperator p stripMeasure G).comp (jetClosure p S).subtypeL).IsInvertible) :

@@ -22,55 +22,61 @@ import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.Topology.Algebra.Support
 import TauCeti.Analysis.Sobolev.WeakDeriv.Divergence.Trace
 import TauCeti.MeasureTheory.Measure.OpenPos
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak derivatives of radial functions
 
-Let `E` be a nontrivial finite-dimensional real inner product space of dimension `n`, and let
-`w x = V ‖x‖` be a radial function on `E` with a weak derivative `G` on the whole space. This file
-proves that the profile `V` is weakly differentiable on the half-line `(0, ∞)`, with weak
-derivative the spherical mean of the radial derivative of `w`:
+Let $`E` be a nontrivial finite-dimensional real inner product space of dimension $`n`, and let
+$`w x = V \|x\|` be a radial function on $`E` with a weak derivative $`G` on the whole space. This
+file proves that the profile $`V` is weakly differentiable on the half-line $`(0, \infty)`, with
+weak derivative the spherical mean of the radial derivative of $`w`:
 
-`V' r = ⨍ y in sphere 0 r, G y (‖y‖⁻¹ • y) ∂Hⁿ⁻¹`
+$`V'(r) = \frac{1}{H^{n-1}(\operatorname{sphere}(0, r))} \int_{\operatorname{sphere}(0, r)} G(y)(\|y\|^{-1} y) \, dH^{n-1}(y)`
 
-(`TauCeti.HasWeakFDerivOn.hasWeakLineDerivOn_Ioi_of_comp_norm`), where `Hⁿ⁻¹ = μHE[n - 1]` is the
-normalized Hausdorff measure. The profile and this weak derivative are locally integrable on
-`(0, ∞)` but need not be integrable near `0`: radial functions such as `‖x‖ ^ (-α)` with
-`0 < α < n - 1` are weakly differentiable on the whole space with an unbounded profile.
+({forward}`TauCeti.HasWeakFDerivOn.hasWeakLineDerivOn_Ioi_of_comp_norm`), where
+$`H^{n-1} = \mu_{HE}[n - 1]` is the normalized Hausdorff measure. The profile and this weak
+derivative are locally integrable on $`(0, \infty)` but need not be integrable near $`0`: radial
+functions such as $`\|x\|^{-\alpha}` with $`0 < \alpha < n - 1` are weakly differentiable on the
+whole space with an unbounded profile.
 
-Conversely, if `V` has weak derivative `V'` on `(0, ∞)`, then `x ↦ V ‖x‖` has weak gradient
-`x ↦ V' ‖x‖ ‖x‖⁻¹ x` on `E \ {0}` (`TauCeti.HasWeakLineDerivOn.hasWeakFDerivOn_comp_norm`). So the
-weak gradient of a radial function is radial: its tangential components vanish, and its radial
-component at almost every point is the weak derivative of the profile, not only its mean over
-spheres. On an annulus `a < ‖x‖ < b` the profile is a constant plus the primitive of `V'`; replacing
-`V'` by continuous approximations in `L¹(a, b)` gives classically differentiable radial functions,
-whose classical gradients converge in `L¹` of the annulus by polar integration, and the weak
-gradient passes to the limit.
+Conversely, if $`V` has weak derivative $`V'` on $`(0, \infty)`, then $`x \mapsto V \|x\|` has weak
+gradient $`x \mapsto V' \|x\| \, \|x\|^{-1} x` on $`E \setminus \{0\}`
+({forward}`TauCeti.HasWeakLineDerivOn.hasWeakFDerivOn_comp_norm`). So the weak gradient of a radial
+function is radial: its tangential components vanish, and its radial component at almost every point
+is the weak derivative of the profile, not only its mean over spheres. On an annulus
+$`a < \|x\| < b` the profile is a constant plus the primitive of $`V'`; replacing $`V'` by
+continuous approximations in $`L^1(a, b)` gives classically differentiable radial functions, whose
+classical gradients converge in $`L^1` of the annulus by polar integration, and the weak gradient
+passes to the limit.
 
 By the fundamental theorem of calculus for weak derivatives on an interval
-(`TauCeti.HasWeakLineDerivOn.exists_ae_eq_add_intervalIntegral`), the profile then agrees almost
-everywhere on every compact subinterval of `(0, ∞)` with an absolutely continuous function. For the
-Schwarz rearrangement of a `W^{1,1}` function this is used in
-`TauCeti.Analysis.Sobolev.W1p.SchwarzProfile` to show that the radial profile is absolutely
-continuous away from the origin.
+({name}`TauCeti.HasWeakLineDerivOn.exists_ae_eq_add_intervalIntegral`), the profile then agrees
+almost everywhere on every compact subinterval of $`(0, \infty)` with an absolutely continuous
+function. For the Schwarz rearrangement of a $`W^{1,1}` function this is used in
+{module -checked}`TauCeti.Analysis.Sobolev.W1p.SchwarzProfile` to show that the radial profile is
+absolutely continuous away from the origin.
 
 ## Proof
 
-For a test function `χ` on `(0, ∞)` let `k r = χ r / rⁿ` and consider the test vector field
-`Φ x = k ‖x‖ • x` on `E` (`TauCeti.radialTestField`), which vanishes near the origin. Its
-divergence is `n k ‖x‖ + ‖x‖ k' ‖x‖ = χ' ‖x‖ / ‖x‖ⁿ⁻¹`
-(`TauCeti.divergenceCLM_radialTestField`), so integrating the identity `∫ div Φ • w = -∫ G Φ`
-in polar coordinates gives, on the left, `n ω_n ∫ χ' V` by Mathlib's
-`MeasureTheory.integral_fun_norm_addHaar`, and on the right, by
-`TauCeti.integral_eq_integral_Ioi_setIntegral_sphere`, the integral over `r > 0` of `χ r / rⁿ⁻¹`
-times the integral over `sphere 0 r` of the radial derivative. The area `n ω_n rⁿ⁻¹` of
-`sphere 0 r` turns the latter into the spherical mean.
+For a test function $`\chi` on $`(0, \infty)` let $`k r = \chi r / r^n` and consider the test vector
+field $`\Phi x = k \|x\| \cdot x` on $`E` ({name}`TauCeti.radialTestField`), which vanishes near the
+origin. Its divergence is $`n k \|x\| + \|x\| k' \|x\| = \chi' \|x\| / \|x\|^{n-1}`
+({name}`TauCeti.divergenceCLM_radialTestField`), so integrating the identity
+$`\int \operatorname{div} \Phi \cdot w = -\int G \Phi` in polar coordinates gives, on the left,
+$`n \omega_n \int \chi' V` by Mathlib's {name}`MeasureTheory.integral_fun_norm_addHaar`, and on the
+right, by {name}`TauCeti.integral_eq_integral_Ioi_setIntegral_sphere`, the integral over $`r > 0` of
+$`\chi r / r^{n-1}` times the integral over $`\operatorname{sphere}(0, r)` of the radial derivative.
+The area $`n \omega_n r^{n-1}` of $`\operatorname{sphere}(0, r)` turns the latter into the spherical
+mean.
 
 ## References
 
-* E. H. Lieb, M. Loss, *Analysis*, 2nd ed., AMS, 2001, Chapter 6, for distributional
+* E. H. Lieb, M. Loss, _Analysis_, 2nd ed., AMS, 2001, Chapter 6, for distributional
   derivatives.
-* L. C. Evans, R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, revised edition,
+* L. C. Evans, R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, revised edition,
   §3.4, for integration in polar coordinates.
 -/
 
@@ -90,7 +96,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 variable [Nontrivial E]
 
-/-- The test function `χ r / rⁿ` attached to a test function `χ` on `(0, ∞)`. -/
+/-- The test function $`\chi r / r^n` attached to a test function {lean}`χ` on $`(0, \infty)`. -/
 private theorem contDiff_div_pow {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ) (hχs : tsupport χ ⊆ Ioi 0)
     (n : ℕ) : ContDiff ℝ ∞ fun r ↦ χ r * (r ^ n)⁻¹ := by
   refine contDiff_iff_contDiffAt.2 fun r ↦ ?_
@@ -100,8 +106,8 @@ private theorem contDiff_div_pow {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ) 
     simp [hs]
   · exact hχ.contDiffAt.mul ((contDiffAt_id.pow n).inv (pow_ne_zero n hr.ne'))
 
-/-- Away from the origin, `r ^ (n - 1)` times the divergence profile `n k + r k'` of
-`k r = χ r / rⁿ` is `χ'`, for `n ≥ 1`. -/
+/-- Away from the origin, $`r^{n - 1}` times the divergence profile $`n k + r k'` of
+$`k r = \chi r / r^n` is $`\chi'`, for $`n \ge 1`. -/
 private theorem pow_mul_divergence_eq_deriv {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ) {n : ℕ}
     (hn : n ≠ 0) {r : ℝ} (hr : 0 < r) :
     r ^ (n - 1) * (n * (χ r * (r ^ n)⁻¹) + r * deriv (fun s ↦ χ s * (s ^ n)⁻¹) r) =
@@ -117,8 +123,9 @@ private theorem pow_mul_divergence_eq_deriv {χ : ℝ → ℝ} (hχ : ContDiff �
   push_cast
   ring
 
-/-- **Polar form of the divergence side.** For a test function `χ` on `(0, ∞)` and the radial
-field `Φ x = (χ ‖x‖ / ‖x‖ⁿ) • x`, `∫ div Φ • V ‖x‖ = n ω_n ∫ χ' V` over `(0, ∞)`. -/
+/-- *Polar form of the divergence side.* For a test function {lean}`χ` on $`(0, \infty)` and the
+radial field $`\Phi x = (\chi \|x\| / \|x\|^n) \cdot x`,
+$`\int \operatorname{div} \Phi \cdot V \|x\| = n \omega_n \int \chi' V` over $`(0, \infty)`. -/
 private theorem integral_divergenceCLM_radialTestField_smul {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ)
     {hk hkc hks} (V : ℝ → ℝ) :
     ∫ x, divergenceCLM
@@ -133,9 +140,10 @@ private theorem integral_divergenceCLM_radialTestField_smul {χ : ℝ → ℝ} (
   refine setIntegral_congr_fun measurableSet_Ioi fun r hr ↦ ?_
   rw [smul_eq_mul, ← mul_assoc, pow_mul_divergence_eq_deriv hχ finrank_pos.ne' hr]
 
-/-- **Polar form of the derivative side.** For a locally integrable `G`, a smooth `k` with
-compact support in `(0, ∞)`, `∫ G x (k ‖x‖ • x)` is the integral over `r > 0` of `k r * r` times
-the integral of the radial component of `G` over `sphere 0 r`. -/
+/-- *Polar form of the derivative side.* For a locally integrable {lean}`G`, a smooth {lean}`k` with
+compact support in $`(0, \infty)`, {lean}`∫ x, G x (k ‖x‖ • x)` is the integral over $`r > 0` of
+$`k(r) \cdot r` times the integral of the radial component of {lean}`G` over
+{forward_lean}`sphere 0 r`. -/
 private theorem integral_apply_radialTestField {G : E → E →L[ℝ] ℝ}
     (hG : LocallyIntegrable G volume) {k : ℝ → ℝ} (hk : ContDiff ℝ ∞ k)
     (hkc : HasCompactSupport k) :
@@ -159,10 +167,12 @@ private theorem integral_apply_radialTestField {G : E → E →L[ℝ] ℝ}
   refine setIntegral_congr_fun isClosed_sphere.measurableSet fun y hy ↦ ?_
   rw [mem_sphere_zero_iff_norm.1 hy, smul_eq_mul]
 
-/-- **Weak derivative of the profile of a radial function.** In a nontrivial finite-dimensional
-real inner product space `E` of dimension `n`, if the radial function `x ↦ V ‖x‖` has weak
-derivative `G` on `E`, then its profile `V` has weak derivative on `(0, ∞)` the spherical mean
-`r ↦ ⨍ y in sphere 0 r, G y (‖y‖⁻¹ • y) ∂Hⁿ⁻¹` of the radial derivative. -/
+/-- *Weak derivative of the profile of a radial function.* In a nontrivial finite-dimensional real
+inner product space {lean}`E` of dimension $`n`, if the radial function $`x \mapsto V \|x\|` has
+weak derivative {lean}`G` on {lean}`E`, then its profile {lean}`V` has weak derivative on
+$`(0, \infty)` the spherical mean
+$`r \mapsto \frac{1}{H^{n-1}(\operatorname{sphere}(0, r))} \int_{\operatorname{sphere}(0, r)} G(y)(\|y\|^{-1} y) \, dH^{n-1}(y)`
+of the radial derivative. -/
 theorem HasWeakFDerivOn.hasWeakLineDerivOn_Ioi_of_comp_norm {V : ℝ → ℝ} {G : E → E →L[ℝ] ℝ}
     (h : HasWeakFDerivOn volume ⊤ (fun x ↦ V ‖x‖) G) :
     HasWeakLineDerivOn volume ⟨Ioi 0, isOpen_Ioi⟩ V
@@ -216,9 +226,10 @@ theorem HasWeakFDerivOn.hasWeakLineDerivOn_Ioi_of_comp_norm {V : ℝ → ℝ} {G
 /-! ### Radial functions with a weakly differentiable profile -/
 
 omit [Nontrivial E] in
-/-- **Weak gradient of a radial primitive, continuous case.** For continuous `g`, the radial
-function `x ↦ c + ∫ s in a..‖x‖, g s` is classically differentiable off the origin, with gradient
-`x ↦ g ‖x‖ ‖x‖⁻¹ x`, which is therefore its weak gradient on `E \ {0}`. -/
+/-- *Weak gradient of a radial primitive, continuous case.* For continuous {lean}`g`, the radial
+function {lean}`fun x : E ↦ c + ∫ s in a..‖x‖, g s` is classically differentiable off the origin,
+with gradient {lean}`fun x : E ↦ g ‖x‖ • ‖x‖⁻¹ • x`, which is therefore its weak gradient on
+$`E \setminus \{0\}`. -/
 private theorem hasWeakFDerivOn_const_add_intervalIntegral_comp_norm_of_continuous (a c : ℝ)
     {g : ℝ → ℝ} (hg : Continuous g) :
     HasWeakFDerivOn volume ⟨{0}ᶜ, isOpen_compl_singleton⟩
@@ -234,9 +245,10 @@ private theorem hasWeakFDerivOn_const_add_intervalIntegral_comp_norm_of_continuo
   · have := (hd ‖x‖).comp_hasFDerivAt x (hasFDerivAt_norm_of_ne hx.1)
     rwa [map_smul, map_smul]
 
-/-- On the annulus `a < ‖x‖ < b`, the radial field `x ↦ g ‖x‖ ‖x‖⁻¹ x` is integrable in every
-direction when `g` is measurable and integrable on `(a, b)`: it is `g ‖x‖` times a factor bounded
-by `‖v‖`, and `g ∘ ‖·‖` is integrable on the annulus by polar integration. -/
+/-- On the annulus $`a < \|x\| < b`, the radial field {lean}`fun x : E ↦ g ‖x‖ • ‖x‖⁻¹ • x` is
+integrable in every direction when {lean}`g` is measurable and integrable on $`(a, b)`: it is
+$`g \|x\|` times a factor bounded by $`\|v\|`, and $`g \circ \|\cdot\|` is integrable on the annulus
+by polar integration. -/
 private theorem integrableOn_innerSL_smul_comp_norm {a b : ℝ} {g : ℝ → ℝ} (hgm : Measurable g)
     (hg : IntegrableOn g (Ioo a b)) (v : E) :
     IntegrableOn (fun x ↦ innerSL ℝ (g ‖x‖ • ‖x‖⁻¹ • x) v) ((fun x : E ↦ ‖x‖) ⁻¹' Ioo a b) := by
@@ -250,10 +262,10 @@ private theorem integrableOn_innerSL_smul_comp_norm {a b : ℝ} {g : ℝ → ℝ
       (mul_le_of_le_one_left (norm_nonneg _) (norm_inv_norm_smul_le_one x))
   · simp [innerSL_apply_apply, real_inner_smul_left]
 
-/-- **Weak gradient of a radial primitive on an annulus.** For `0 ≤ a ≤ b` and `g` measurable and
-integrable on `(a, b)`, the function `x ↦ c + ∫ s in a..‖x‖, g s` has weak gradient
-`x ↦ g ‖x‖ ‖x‖⁻¹ x` on the annulus `a < ‖x‖ < b`. It is the `L¹` limit of the same construction
-for continuous approximations of `g`. -/
+/-- *Weak gradient of a radial primitive on an annulus.* For $`0 \le a \le b` and {lean}`g`
+measurable and integrable on $`(a, b)`, the function {lean}`fun x : E ↦ c + ∫ s in a..‖x‖, g s` has
+weak gradient {lean}`fun x : E ↦ g ‖x‖ • ‖x‖⁻¹ • x` on the annulus $`a < \|x\| < b`. It is the
+$`L^1` limit of the same construction for continuous approximations of {lean}`g`. -/
 private theorem hasWeakFDerivOn_const_add_intervalIntegral_comp_norm {a b : ℝ} (c : ℝ)
     {g : ℝ → ℝ} (ha : 0 ≤ a) (hab : a ≤ b) (hgm : Measurable g) (hg : IntegrableOn g (Ioo a b)) :
     HasWeakFDerivOn volume ⟨(fun x : E ↦ ‖x‖) ⁻¹' Ioo a b, isOpen_Ioo.preimage continuous_norm⟩
@@ -309,12 +321,12 @@ private theorem hasWeakFDerivOn_const_add_intervalIntegral_comp_norm {a b : ℝ}
     exact ENNReal.ofReal_le_ofReal
       (mul_le_of_le_one_right (norm_nonneg _) (norm_inv_norm_smul_le_one x))
 
-/-- **The weak gradient of a radial function with a weakly differentiable profile.** In a
-nontrivial finite-dimensional real inner product space `E`, if `V` has weak derivative `V'` on
-`(0, ∞)`, then the radial function `x ↦ V ‖x‖` has weak gradient `x ↦ V' ‖x‖ ‖x‖⁻¹ x` on
-`E \ {0}`. This is the converse of `TauCeti.HasWeakFDerivOn.hasWeakLineDerivOn_Ioi_of_comp_norm`:
-the weak gradient of a radial function is radial, and its radial component is the weak
-derivative of the profile. -/
+/-- *The weak gradient of a radial function with a weakly differentiable profile.* In a nontrivial
+finite-dimensional real inner product space {lean}`E`, if {lean}`V` has weak derivative {lean}`V'`
+on $`(0, \infty)`, then the radial function $`x \mapsto V \|x\|` has weak gradient
+$`x \mapsto V' \|x\| \, \|x\|^{-1} x` on $`E \setminus \{0\}`. This is the converse of
+{name}`TauCeti.HasWeakFDerivOn.hasWeakLineDerivOn_Ioi_of_comp_norm`: the weak gradient of a radial
+function is radial, and its radial component is the weak derivative of the profile. -/
 theorem HasWeakLineDerivOn.hasWeakFDerivOn_comp_norm {V V' : ℝ → ℝ}
     (h : HasWeakLineDerivOn volume ⟨Ioi 0, isOpen_Ioi⟩ V V' 1) :
     HasWeakFDerivOn volume ⟨{0}ᶜ, isOpen_compl_singleton⟩ (fun x : E ↦ V ‖x‖)

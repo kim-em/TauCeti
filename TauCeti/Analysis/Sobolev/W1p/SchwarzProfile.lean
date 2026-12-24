@@ -11,49 +11,55 @@ public import TauCeti.Analysis.Sobolev.WeakDeriv.Radial
 import TauCeti.Analysis.Normed.Module.Basic
 import TauCeti.Analysis.Sobolev.WeakDeriv.Interval
 import TauCeti.MeasureTheory.Integral.Average
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The radial profile of the Schwarz rearrangement of a `W^{1,1}` function
+# The radial profile of the Schwarz rearrangement of a $`W^{1,1}` function
 
-Let `E` be a nontrivial finite-dimensional real inner product space of dimension `n`, and let
-`u : W1p volume ⊤ 1` be a `W^{1,1}` function on `E`. The Schwarz rearrangement of its positive part
-is `u* x = v ‖x‖` for the radial profile `v = schwarzProfile volume (ENNReal.ofReal ∘ u)`, which is
-nonincreasing and finite at every positive radius. Since `u*` lies in `W^{1,1}` with weak gradient
-`G = W1p.gradient (W1p.schwarzRearrangement u)` (the `W^{1,1}` Pólya–Szegő theorem), the real
-profile `V r = (v r).toReal` is weakly differentiable on `(0, ∞)`, with weak derivative the
-spherical mean
+Let $`E` be a nontrivial finite-dimensional real inner product space of dimension $`n`, and let $`u`
+in {name}`TauCeti.W1p` (for the measure {name}`MeasureTheory.volume` and exponents $`\top` and $`1`)
+be a $`W^{1,1}` function on $`E`. The Schwarz rearrangement of its positive part is
+$`u^* x = v \|x\|` for the radial profile
+$`v = \operatorname{schwarzProfile}(\mathrm{volume}, \operatorname{ofReal} \circ u)`, which is
+nonincreasing and finite at every positive radius. Since $`u^*` lies in $`W^{1,1}` with weak
+gradient $`G = \operatorname{gradient}(\operatorname{schwarzRearrangement}(u))` (the $`W^{1,1}`
+Pólya–Szegő theorem), the real profile $`V(r) = \operatorname{toReal}(v(r))` is weakly
+differentiable on $`(0, \infty)`, with weak derivative the spherical mean
 
-`V' r = ⨍ y in sphere 0 r, ⟪G y, ‖y‖⁻¹ • y⟫ ∂Hⁿ⁻¹`
+$`V'(r) = \mathop{\rlap{\,-}\!\int}_{\operatorname{sphere}(0, r)} \langle G(y), \|y\|^{-1} \cdot y \rangle \, dH^{n-1}(y)`
 
-(`TauCeti.W1p.hasWeakLineDerivOn_Ioi_toReal_schwarzProfile`). Consequently `V` is absolutely
-continuous on every compact subinterval of `(0, ∞)`
-(`TauCeti.W1p.absolutelyContinuousOnInterval_toReal_schwarzProfile`) and its classical derivative
-is this spherical mean at almost every positive radius
-(`TauCeti.W1p.ae_hasDerivAt_toReal_schwarzProfile`). Polar integration then bounds the weighted
-integral `n ω_n ∫₀^∞ |V' r| rⁿ⁻¹ dr` by `∫ ‖∇u‖`
-(`TauCeti.W1p.lintegral_enorm_deriv_toReal_schwarzProfile_le`).
+({forward}`TauCeti.W1p.hasWeakLineDerivOn_Ioi_toReal_schwarzProfile`). Consequently $`V` is
+absolutely continuous on every compact subinterval of $`(0, \infty)`
+({forward}`TauCeti.W1p.absolutelyContinuousOnInterval_toReal_schwarzProfile`) and its classical
+derivative is this spherical mean at almost every positive radius
+({forward}`TauCeti.W1p.ae_hasDerivAt_toReal_schwarzProfile`). Polar integration then bounds the
+weighted integral $`n \omega_n \int_0^\infty |V'(r)| \, r^{n-1} \, dr` by $`\int \|\nabla u\|`
+({forward}`TauCeti.W1p.lintegral_enorm_deriv_toReal_schwarzProfile_le`).
 
-The weak gradient of the rearrangement is radial: `G x = V' ‖x‖ • ‖x‖⁻¹ • x` at almost every `x`,
-with `V'` the classical derivative of the profile
-(`TauCeti.W1p.ae_gradient_schwarzRearrangement_eq`), because a radial function with a weakly
-differentiable profile has this weak gradient off the origin
-(`TauCeti.HasWeakLineDerivOn.hasWeakFDerivOn_comp_norm`) and weak gradients are unique. In dimension
-`n ≥ 2`, the weighted bound and the fundamental theorem of calculus on `[r, δ]` give
-`rⁿ⁻¹ V r → 0` as `r → 0⁺` (`TauCeti.W1p.tendsto_pow_mul_toReal_schwarzProfile`), although `V`
-may be unbounded near `0`: for `0 < α < n - 1`, the rearrangement of `(‖x‖^(-α) - 1)⁺` is itself,
-with profile `r^(-α) - 1` on `(0, 1)`.
+The weak gradient of the rearrangement is radial: $`G(x) = V'(\|x\|) \cdot \|x\|^{-1} \cdot x` at
+almost every $`x`, with $`V'` the classical derivative of the profile
+({forward}`TauCeti.W1p.ae_gradient_schwarzRearrangement_eq`), because a radial function with a
+weakly differentiable profile has this weak gradient off the origin
+({name}`TauCeti.HasWeakLineDerivOn.hasWeakFDerivOn_comp_norm`) and weak gradients are unique. In
+dimension $`n \ge 2`, the weighted bound and the fundamental theorem of calculus on $`[r, \delta]`
+give $`r^{n-1} V r \to 0` as $`r \to 0^+`
+({forward}`TauCeti.W1p.tendsto_pow_mul_toReal_schwarzProfile`), although $`V` may be unbounded near
+$`0`: for $`0 < \alpha < n - 1`, the rearrangement of $`(\|x\|^{-\alpha} - 1)^+` is itself, with
+profile $`r^{-\alpha} - 1` on $`(0, 1)`.
 
-The weak derivative alone determines `V` only almost everywhere; it is monotonicity that makes the
-absolutely continuous representative equal to `V` at every positive radius, since a monotone
+The weak derivative alone determines $`V` only almost everywhere; it is monotonicity that makes the
+absolutely continuous representative equal to $`V` at every positive radius, since a monotone
 function with a weak derivative on an open interval is continuous there
-(`TauCeti.HasWeakLineDerivOn.continuousOn_of_antitoneOn`).
+({name}`TauCeti.HasWeakLineDerivOn.continuousOn_of_antitoneOn`).
 
 ## References
 
 * G. Bianchi, R. J. Gardner, P. Gronchi, M. Kiderlen, *The Pólya–Szegő inequality for smoothing
-  rearrangements*, J. Funct. Anal. **287** (2024), Theorem 6.3.
-* J. Brothers, W. P. Ziemer, *Minimal rearrangements of Sobolev functions*, J. Reine Angew. Math.
-  **384** (1988), 153–179.
+  rearrangements*, J. Funct. Anal. *287* (2024), Theorem 6.3.
+* J. Brothers, W. P. Ziemer, _Minimal rearrangements of Sobolev functions_, J. Reine Angew. Math.
+  *384* (1988), 153–179.
 -/
 
 public section
@@ -68,10 +74,11 @@ namespace TauCeti.W1p
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] [Nontrivial E]
 
-/-- **The weak derivative of the radial profile.** For `u ∈ W^{1,1}(E)`, the real radial profile
-`r ↦ (schwarzProfile volume (ENNReal.ofReal ∘ u) r).toReal` of the Schwarz rearrangement of the
-positive part of `u` has weak derivative on `(0, ∞)` the spherical mean over `sphere 0 r` of the
-radial component `⟪G y, ‖y‖⁻¹ • y⟫` of the weak gradient `G` of the rearrangement. -/
+/-- *The weak derivative of the radial profile.* For $`u \in W^{1,1}(E)`, the real radial profile
+{lean}`fun r ↦ (schwarzProfile volume (ENNReal.ofReal ∘ W1p.value u) r).toReal`
+of the Schwarz rearrangement of the positive part of {lean}`u` has weak derivative on
+$`(0, \infty)` the spherical mean over {forward_lean}`sphere 0 r` of the radial component
+$`\langle G(y), \|y\|^{-1} \cdot y \rangle` of the weak gradient $`G` of the rearrangement. -/
 theorem hasWeakLineDerivOn_Ioi_toReal_schwarzProfile (u : W1p (volume : Measure E) ⊤ 1) :
     HasWeakLineDerivOn volume ⟨Ioi 0, isOpen_Ioi⟩
       (fun r ↦ (schwarzProfile volume (fun y ↦ ENNReal.ofReal (W1p.value u y)) r).toReal)
@@ -82,8 +89,8 @@ theorem hasWeakLineDerivOn_Ioi_toReal_schwarzProfile (u : W1p (volume : Measure 
   simpa only [innerSL_apply_apply] using HasWeakFDerivOn.hasWeakLineDerivOn_Ioi_of_comp_norm
     (V := fun r ↦ (schwarzProfile volume (fun y ↦ ENNReal.ofReal (W1p.value u y)) r).toReal) h
 
-/-- The real radial profile of the Schwarz rearrangement of `u ∈ W^{1,1}(E)` is continuous on
-`(0, ∞)`. -/
+/-- The real radial profile of the Schwarz rearrangement of $`u \in W^{1,1}(E)` is continuous on
+$`(0, \infty)`. -/
 private theorem continuousOn_toReal_schwarzProfile (u : W1p (volume : Measure E) ⊤ 1) :
     ContinuousOn
       (fun r ↦ (schwarzProfile volume (fun y ↦ ENNReal.ofReal (W1p.value u y)) r).toReal)
@@ -98,9 +105,10 @@ private theorem continuousOn_toReal_schwarzProfile (u : W1p (volume : Measure E)
       (antitone_schwarzProfile _ _ hst)).continuousAt
     (Ioo_mem_nhds hr (lt_add_one r))).continuousWithinAt
 
-/-- **Absolute continuity of the radial profile.** For `u ∈ W^{1,1}(E)`, the real radial profile
-`r ↦ (schwarzProfile volume (ENNReal.ofReal ∘ u) r).toReal` of the Schwarz rearrangement of the
-positive part of `u` is absolutely continuous on every compact interval of positive radii. -/
+/-- *Absolute continuity of the radial profile.* For $`u \in W^{1,1}(E)`, the real radial profile
+{lean}`fun r ↦ (schwarzProfile volume (ENNReal.ofReal ∘ W1p.value u) r).toReal`
+of the Schwarz rearrangement of the positive part of {lean}`u` is absolutely continuous on every
+compact interval of positive radii. -/
 theorem absolutelyContinuousOnInterval_toReal_schwarzProfile (u : W1p (volume : Measure E) ⊤ 1)
     {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
     AbsolutelyContinuousOnInterval
@@ -123,11 +131,12 @@ theorem absolutelyContinuousOnInterval_toReal_schwarzProfile (u : W1p (volume : 
   rw [uIcc_of_le hab']
   exact hsub.trans Ioo_subset_Icc_self
 
-/-- **The derivative of the radial profile.** For `u ∈ W^{1,1}(E)`, at almost every positive
-radius `r` the real radial profile `r ↦ (schwarzProfile volume (ENNReal.ofReal ∘ u) r).toReal` of
-the Schwarz rearrangement of the positive part of `u` is differentiable, with derivative the
-spherical mean over `sphere 0 r` of the radial component `⟪G y, ‖y‖⁻¹ • y⟫` of the weak gradient
-`G` of the rearrangement. -/
+/-- *The derivative of the radial profile.* For $`u \in W^{1,1}(E)`, at almost every positive radius
+$`r` the real radial profile
+{lean}`fun r ↦ (schwarzProfile volume (ENNReal.ofReal ∘ W1p.value u) r).toReal` of the
+Schwarz rearrangement of the positive part of {lean}`u` is differentiable, with derivative the
+spherical mean over {forward_lean}`sphere 0 r` of the radial component
+$`\langle G(y), \|y\|^{-1} \cdot y \rangle` of the weak gradient $`G` of the rearrangement. -/
 theorem ae_hasDerivAt_toReal_schwarzProfile (u : W1p (volume : Measure E) ⊤ 1) :
     ∀ᵐ r, 0 < r → HasDerivAt
       (fun r ↦ (schwarzProfile volume (fun y ↦ ENNReal.ofReal (W1p.value u y)) r).toReal)
@@ -142,9 +151,9 @@ theorem ae_hasDerivAt_toReal_schwarzProfile (u : W1p (volume : Measure E) ⊤ 1)
   obtain ⟨n, hn⟩ := exists_nat_ge r
   exact hr n (by rw [uIoc_of_le n.cast_nonneg]; exact ⟨hr0, hn⟩)
 
-/-- The derivative of the radial profile at almost every radius `r > 0`, weighted by the area of
-`sphere 0 r`, is controlled by the integral of the weak gradient of the rearrangement over that
-sphere. -/
+/-- The derivative of the radial profile at almost every radius $`r > 0`, weighted by the area of
+{forward_lean}`sphere 0 r`, is controlled by the integral of the weak gradient of the rearrangement
+over that sphere. -/
 private theorem ae_enorm_deriv_toReal_schwarzProfile_mul_le (u : W1p (volume : Measure E) ⊤ 1) :
     ∀ᵐ r, r ∈ Ioi 0 →
       ‖deriv (fun r ↦ (schwarzProfile volume
@@ -160,10 +169,11 @@ private theorem ae_enorm_deriv_toReal_schwarzProfile_mul_le (u : W1p (volume : M
   exact eNorm_le_iff_norm_le.2 ((abs_real_inner_le_norm _ _).trans
     (mul_le_of_le_one_right (norm_nonneg _) (norm_inv_norm_smul_le_one y)))
 
-/-- **The weighted bound for the derivative of the radial profile.** For `u ∈ W^{1,1}(E)` with
-`E` of dimension `n`, the derivative of the real radial profile `v` of the Schwarz rearrangement of
-the positive part of `u` satisfies `n ω_n ∫₀^∞ |v' r| rⁿ⁻¹ dr ≤ ∫ ‖∇u‖`, where
-`ω_n = volume (ball 0 1)`. -/
+/-- *The weighted bound for the derivative of the radial profile.* For $`u \in W^{1,1}(E)` with
+{lean}`E` of dimension $`n`, the derivative of the real radial profile $`v` of the Schwarz
+rearrangement of the positive part of {lean}`u` satisfies
+$`n \omega_n \int_0^\infty |v'(r)| \, r^{n-1} \, dr \le \int \|\nabla u\|`, where
+$`\omega_n = \operatorname{volume}(\operatorname{ball}(0, 1))`. -/
 theorem lintegral_enorm_deriv_toReal_schwarzProfile_le (u : W1p (volume : Measure E) ⊤ 1) :
     finrank ℝ E * volume (ball (0 : E) 1) *
         ∫⁻ r in Ioi 0, ‖deriv (fun r ↦ (schwarzProfile volume
@@ -189,11 +199,12 @@ theorem lintegral_enorm_deriv_toReal_schwarzProfile_le (u : W1p (volume : Measur
           ← ofReal_integral_norm_eq_lintegral_eNorm (W1p.integrable_gradient _)]
         exact ENNReal.ofReal_le_ofReal (integral_norm_gradient_schwarzRearrangement_le u)
 
-/-- **The weak gradient of the Schwarz rearrangement is radial.** For `u ∈ W^{1,1}(E)`, the weak
-gradient `G` of the Schwarz rearrangement of the positive part of `u` is, at almost every point,
-`G x = v' ‖x‖ • ‖x‖⁻¹ • x`, where `v'` is the derivative of the real radial profile
-`v r = (schwarzProfile volume (ENNReal.ofReal ∘ u) r).toReal`: the gradient has no tangential
-component, and its radial component is the derivative of the profile. -/
+/-- *The weak gradient of the Schwarz rearrangement is radial.* For $`u \in W^{1,1}(E)`, the weak
+gradient $`G` of the Schwarz rearrangement of the positive part of {lean}`u` is, at almost every
+point, $`G(x) = v'(\|x\|) \cdot \|x\|^{-1} \cdot x`, where $`v'` is the derivative of the real
+radial profile $`v`, given by
+{lean}`fun r ↦ (schwarzProfile volume (ENNReal.ofReal ∘ W1p.value u) r).toReal`: the
+gradient has no tangential component, and its radial component is the derivative of the profile. -/
 theorem ae_gradient_schwarzRearrangement_eq (u : W1p (volume : Measure E) ⊤ 1) :
     ∀ᵐ x, W1p.gradient (W1p.schwarzRearrangement u) x =
       deriv (fun r ↦ (schwarzProfile volume
@@ -219,9 +230,10 @@ theorem ae_gradient_schwarzRearrangement_eq (u : W1p (volume : Measure E) ⊤ 1)
   exact ext_inner_right ℝ fun y ↦ by
     simpa only [innerSL_apply_apply] using congrArg (fun L : E →L[ℝ] ℝ ↦ L y) (hx3 hx0)
 
-/-- For `0 < r ≤ δ`, the real radial profile `v` of the Schwarz rearrangement of the positive part
-of `u ∈ W^{1,1}(E)` satisfies `rⁿ⁻¹ v r ≤ rⁿ⁻¹ v δ + ∫_(0, δ] |v'| sⁿ⁻¹`, by the fundamental
-theorem of calculus on `[r, δ]` and `rⁿ⁻¹ ≤ sⁿ⁻¹` there. -/
+/-- For $`0 < r \le \delta`, the real radial profile $`v` of the Schwarz rearrangement of the
+positive part of $`u \in W^{1,1}(E)` satisfies
+$`r^{n-1} v r \le r^{n-1} v \delta + \int_{0, \delta] |v'| s^{n-}}`, by the fundamental theorem of
+calculus on $`[r, \delta]` and $`r^{n-1} \le s^{n-1}` there. -/
 private theorem ofReal_pow_mul_toReal_schwarzProfile_le (u : W1p (volume : Measure E) ⊤ 1)
     {r δ : ℝ} (hr : 0 < r) (hrδ : r ≤ δ) :
     ENNReal.ofReal (r ^ (finrank ℝ E - 1) *
@@ -256,10 +268,11 @@ private theorem ofReal_pow_mul_toReal_schwarzProfile_le (u : W1p (volume : Measu
     _ ≤ ∫⁻ s in Ioc 0 δ, ‖deriv V s‖ₑ * ENNReal.ofReal s ^ d :=
         lintegral_mono_set (Ioc_subset_Ioc_left hr.le)
 
-/-- **The radial profile at the origin.** If `E` has dimension `n ≥ 2` and `u ∈ W^{1,1}(E)`, the
-real radial profile `v r = (schwarzProfile volume (ENNReal.ofReal ∘ u) r).toReal` of the Schwarz
-rearrangement of the positive part of `u` satisfies `rⁿ⁻¹ v r → 0` as `r → 0⁺`, although `v` itself
-may be unbounded near `0`. -/
+/-- *The radial profile at the origin.* If {lean}`E` has dimension $`n \ge 2` and
+$`u \in W^{1,1}(E)`, the real radial profile $`v`, given by
+{lean}`fun r ↦ (schwarzProfile volume (ENNReal.ofReal ∘ W1p.value u) r).toReal`, of the
+Schwarz rearrangement of the positive part of {lean}`u` satisfies $`r^{n-1} v r \to 0` as
+$`r \to 0^+`, although $`v` itself may be unbounded near $`0`. -/
 theorem tendsto_pow_mul_toReal_schwarzProfile (hn : 2 ≤ finrank ℝ E)
     (u : W1p (volume : Measure E) ⊤ 1) :
     Tendsto (fun r ↦ r ^ (finrank ℝ E - 1) *

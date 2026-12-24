@@ -7,21 +7,25 @@ module
 
 public import TauCeti.Analysis.Sobolev.Wkp.Basic
 import TauCeti.Analysis.Normed.Operator.Banach
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regularity estimates from qualitative regularity
 
-Let `T : X → Lᵖ(U)` be a continuous linear map from a Banach space. If every `T x` is, on `U`, the
-value of a `W^{k,p}(U)` function, then this representation is bounded: there is a constant `C`
-with `‖v‖_{W^{k,p}(U)} ≤ C ‖x‖` for the representative `v` of `T x`
-(`TauCeti.Wkp.exists_norm_le_of_forall_exists_value_ae_eq`). It is the closed graph theorem in the
-form `ContinuousLinearMap.exists_norm_le_of_range_le_range`, applied to the injective value map
-`TauCeti.Wkp.valueL`. This turns qualitative interior regularity of the solutions of a linear
-equation into an a priori estimate, without tracking constants through the regularity proof.
+Let $`T : X \to L^p(U)` be a continuous linear map from a Banach space. If every $`T(x)` is, on
+$`U`, the value of a $`W^{k,p}(U)` function, then this representation is bounded: there is a
+constant $`C` with $`\|v\|_{W^{k,p}(U)} \le C \|x\|` for the representative $`v` of $`T(x)`
+({forward}`TauCeti.Wkp.exists_norm_le_of_forall_exists_value_ae_eq`). It is the closed graph theorem
+in the form {name}`ContinuousLinearMap.exists_norm_le_of_range_le_range`, applied to the injective
+value map {name}`TauCeti.Wkp.valueL`. This turns qualitative interior regularity of the solutions of
+a linear equation into an a priori estimate, without tracking constants through the regularity
+proof.
 
 ## Main results
 
-* `TauCeti.Wkp.exists_norm_le_of_forall_exists_value_ae_eq`: the closed graph estimate.
+* {forward}`TauCeti.Wkp.exists_norm_le_of_forall_exists_value_ae_eq`: the closed graph estimate.
 -/
 
 public section
@@ -36,10 +40,10 @@ variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpa
   [FiniteDimensional ℝ E] [BorelSpace E] {mu : Measure E} [mu.IsAddHaarMeasure]
   {U : Opens E} {p : ENNReal} [Fact (1 ≤ p)] {k : ℕ}
 
-/-- **The closed graph estimate.** Let `T : X → Lᵖ(U)` be a continuous linear map from a Banach
-space such that every `T x` agrees almost everywhere on `U` with the value of an element of
-`W^{k,p}(U)`. Then there is a constant `C` such that every `T x` is represented on `U` by an
-element `v` with `‖v‖ ≤ C ‖x‖`. -/
+/-- *The closed graph estimate.* Let $`T : X \to L^p(U)` be a continuous linear map from a Banach
+space such that every $`T(x)` agrees almost everywhere on {lean}`U` with the value of an element of
+$`W^{k,p}(U)`. Then there is a constant $`C` such that every $`T(x)` is represented on {lean}`U` by
+an element $`v` with $`\|v\| \le C \|x\|`. -/
 theorem exists_norm_le_of_forall_exists_value_ae_eq {X : Type*} [NormedAddCommGroup X]
     [NormedSpace ℝ X] [CompleteSpace X] (T : X →L[ℝ] Lp ℝ p (mu.restrict (U : Set E)))
     (h : ∀ x, ∃ v : Wkp mu U p k, (value k v : E → ℝ) =ᵐ[mu.restrict (U : Set E)] T x) :

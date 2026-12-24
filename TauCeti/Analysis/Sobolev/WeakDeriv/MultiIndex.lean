@@ -7,14 +7,18 @@ module
 
 public import TauCeti.Analysis.Sobolev.WeakDeriv.Basic
 public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Families of iterated weak partial derivatives
 
-A family indexed by multi-indices `α : Fin n → ℕ` lists the iterated weak partial derivatives of
-a function on `EuclideanSpace ℝ (Fin n)` through a prescribed total order `k`. Its entries of
-total order at most `k` are unique almost everywhere; entries of higher order are unconstrained.
-Such families are compatible with lowering the order and with multiplication by a constant.
+A family indexed by multi-indices {forward_lean}`(α : Fin n → ℕ)` lists the iterated weak partial
+derivatives of a function on {forward_lean}`EuclideanSpace ℝ (Fin n)` through a prescribed total
+order $`k`. Its entries of total order at most $`k` are unique almost everywhere; entries of higher
+order are unconstrained. Such families are compatible with lowering the order and with
+multiplication by a constant.
 -/
 
 public section
@@ -25,10 +29,10 @@ namespace TauCeti
 
 variable {n : ℕ}
 
-/-- Iterated weak partial derivatives on the whole space, indexed by multi-indices.
-Only the entries with `∑ j, α j ≤ k` are constrained: `g 0 = u`, and for `∑ j, α j < k` each
-`g (α + Pi.single i 1)` is the weak `i`-th partial derivative of `g α`. Entries of higher order
-are free. -/
+/-- Iterated weak partial derivatives on the whole space, indexed by multi-indices. Only the entries
+with $`\sum_j \alpha(j) \le k` are constrained: {lean}`g 0 = u`, and for $`\sum_j \alpha(j) < k`
+each {lean}`fun (α : Fin n → ℕ) (i : Fin n) => g (α + Pi.single i 1)` is the weak $`i`-th partial
+derivative of $`g \alpha`. Entries of higher order are free. -/
 def IsWeakDerivFamily (k : ℕ) (u : EuclideanSpace ℝ (Fin n) → ℝ)
     (g : (Fin n → ℕ) → EuclideanSpace ℝ (Fin n) → ℝ) : Prop :=
   g 0 = u ∧ ∀ (α : Fin n → ℕ) (i : Fin n), ∑ j, α j < k →
@@ -37,13 +41,14 @@ def IsWeakDerivFamily (k : ℕ) (u : EuclideanSpace ℝ (Fin n) → ℝ)
 variable {k : ℕ} {u : EuclideanSpace ℝ (Fin n) → ℝ}
   {g : (Fin n → ℕ) → EuclideanSpace ℝ (Fin n) → ℝ}
 
-/-- Unfolds `TauCeti.IsWeakDerivFamily` into its value at `0` and its derivative relations. -/
+/-- Unfolds {name}`TauCeti.IsWeakDerivFamily` into its value at $`0` and its derivative relations.
+-/
 theorem isWeakDerivFamily_iff :
     IsWeakDerivFamily k u g ↔ g 0 = u ∧ ∀ (α : Fin n → ℕ) (i : Fin n), ∑ j, α j < k →
       HasWeakLineDerivOn volume ⊤ (g α) (g (α + Pi.single i 1)) (EuclideanSpace.single i 1) :=
   Iff.rfl
 
-/-- Build a weak derivative family from its value at `0` and its derivative relations. -/
+/-- Build a weak derivative family from its value at $`0` and its derivative relations. -/
 theorem IsWeakDerivFamily.intro (h0 : g 0 = u)
     (hd : ∀ (α : Fin n → ℕ) (i : Fin n), ∑ j, α j < k →
       HasWeakLineDerivOn volume ⊤ (g α) (g (α + Pi.single i 1)) (EuclideanSpace.single i 1)) :
@@ -54,7 +59,7 @@ theorem IsWeakDerivFamily.intro (h0 : g 0 = u)
 theorem IsWeakDerivFamily.zero_eq (hg : IsWeakDerivFamily k u g) : g 0 = u :=
   hg.1
 
-/-- Below the prescribed order, raising the `i`-th index takes a weak `i`-th partial
+/-- Below the prescribed order, raising the {lean}`i`-th index takes a weak {lean}`i`-th partial
 derivative. -/
 theorem IsWeakDerivFamily.hasWeakLineDerivOn (hg : IsWeakDerivFamily k u g)
     (α : Fin n → ℕ) (i : Fin n) (hα : ∑ j, α j < k) :
@@ -65,7 +70,7 @@ theorem IsWeakDerivFamily.hasWeakLineDerivOn (hg : IsWeakDerivFamily k u g)
 theorem isWeakDerivFamily_zero : IsWeakDerivFamily k (0 : EuclideanSpace ℝ (Fin n) → ℝ) 0 :=
   ⟨rfl, fun _ _ _ ↦ hasWeakLineDerivOn_zero⟩
 
-/-- A weak derivative family at order `k` is also a family at every smaller order. -/
+/-- A weak derivative family at order {lean}`k` is also a family at every smaller order. -/
 theorem IsWeakDerivFamily.mono {l : ℕ} (hg : IsWeakDerivFamily k u g) (hl : l ≤ k) :
     IsWeakDerivFamily l u g :=
   ⟨hg.1, fun α i hα ↦ hg.2 α i (hα.trans_le hl)⟩

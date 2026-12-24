@@ -13,25 +13,28 @@ import TauCeti.Analysis.Sobolev.Wkp.Convex.Embedding
 import TauCeti.Analysis.Sobolev.Wkp.ContDiffRepresentative
 import TauCeti.Analysis.Sobolev.Wkp.LipschitzRepresentative
 import TauCeti.Analysis.Sobolev.Wkp.Restriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth Sobolev representatives on convex domain closures
 
-A scalar function that belongs to every `L²` Sobolev order on a convex open set agrees almost
+A scalar function that belongs to every $`L^2` Sobolev order on a convex open set agrees almost
 everywhere with a single function smooth on its closure. On each bounded convex patch,
-Sobolev–Poincaré (`TauCeti.W1p.eLpNorm_value_sub_setAverage_le_mul_measure_rpow_of_convex`)
-and Morrey (`TauCeti.W1p.exists_holderOnWith_closure_ae_eq_of_convex`) improve integrability.
-`TauCeti.exists_contDiffOn_ae_eq_of_forall_wkp` gives a common interior representative, and
-`TauCeti.Wkp.exists_contDiffOn_lipschitzOnWith_iteratedFDeriv_of_convex` gives uniformly
+Sobolev–Poincaré ({name}`TauCeti.W1p.eLpNorm_value_sub_setAverage_le_mul_measure_rpow_of_convex`)
+and Morrey ({name}`TauCeti.W1p.exists_holderOnWith_closure_ae_eq_of_convex`) improve integrability.
+{name}`TauCeti.exists_contDiffOn_ae_eq_of_forall_wkp` gives a common interior representative, and
+{name}`TauCeti.Wkp.exists_contDiffOn_lipschitzOnWith_iteratedFDeriv_of_convex` gives uniformly
 continuous derivatives. Their continuous extensions form a Taylor series on the closure by
-`IsOpen.exists_contDiffOn_closure_eqOn_of_uniformContinuousOn_iteratedFDeriv`.
+{name}`IsOpen.exists_contDiffOn_closure_eqOn_of_uniformContinuousOn_iteratedFDeriv`.
 This supplies the Sobolev-to-smooth boundary step on straightened half-balls for harmonic
 Dirichlet problems, without requiring a smooth boundary for the convex patch.
 
 ## Main result
 
-* `Convex.exists_contDiffOn_closure_ae_eq_of_forall_wkp` is the smooth representative on the
-  closure of a convex domain.
+* {forward}`Convex.exists_contDiffOn_closure_ae_eq_of_forall_wkp` is the smooth representative on
+  the closure of a convex domain.
 -/
 
 public section
@@ -95,8 +98,8 @@ private theorem exists_contDiffOn_closure_ae_eq_of_forall_wkp_bounded
 
 end PositiveDimension
 
-/-- A real-valued function in all Sobolev orders `W^{m,2}(Ω)` on a convex open set agrees
-almost everywhere on `Ω` with a single function smooth on its closure. -/
+/-- A real-valued function in all Sobolev orders $`W^{m,2}(\Omega)` on a convex open set agrees
+almost everywhere on {lean}`Ω` with a single function smooth on its closure. -/
 theorem _root_.Convex.exists_contDiffOn_closure_ae_eq_of_forall_wkp
     (hc : Convex ℝ (Ω : Set E)) {u : E → ℝ}
     (hu : ∀ m, ∃ w : Wkp volume Ω 2 m, Wkp.value m w =ᵐ[volume.restrict (Ω : Set E)] u) :

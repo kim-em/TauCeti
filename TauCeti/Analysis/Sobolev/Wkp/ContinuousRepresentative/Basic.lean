@@ -7,44 +7,50 @@ module
 
 public import TauCeti.Analysis.Sobolev.Wkp.MeyersSerrin
 import TauCeti.Topology.UniformSpace.UniformConvergence.Complete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous representatives from a uniform bound on smooth functions
 
-Let `Ω` be an open subset of a finite-dimensional real inner product space, and let `N` be a
-continuous function on `W^{k,p}(Ω)`, for instance a nonnegative combination of the seminorms
-`|u|_{j,p}`. Suppose that every `w ∈ W^{k,p}(Ω)` whose value has a representative `f`
-smooth on `Ω` satisfies the sup bound `|f x| ≤ N w` at every `x ∈ Ω`. This file shows that the
-bound then passes to all of `W^{k,p}(Ω)` when `p < ∞`: every `u` agrees almost everywhere on `Ω`
-with a function `g` continuous on `Ω` with `|g x| ≤ N u` on `Ω`.
+Let $`\Omega` be an open subset of a finite-dimensional real inner product space, and let $`N` be a
+continuous function on $`W^{k,p}(\Omega)`, for instance a nonnegative combination of the seminorms
+$`|u|_{j,p}`. Suppose that every $`w \in W^{k,p}(\Omega)` whose value has a representative $`f`
+smooth on $`\Omega` satisfies the sup bound $`|f x| \le N w` at every $`x \in \Omega`. This file
+shows that the bound then passes to all of $`W^{k,p}(\Omega)` when $`p < \infty`: every $`u` agrees
+almost everywhere on $`\Omega` with a function $`g` continuous on $`\Omega` with $`|g x| \le N u` on
+$`\Omega`.
 
-The argument is the density step of the embedding of `W^{k,p}(Ω)` into the bounded continuous
-functions (Brenner–Scott, Lemma 4.3.4). If smooth representatives `f n` of `v n → u` are given, the
-bound applied to `t • (v n - v m)`, which `t • (f n - f m)` represents, for `t` large and then
-`n, m` large makes `(f n)` uniformly Cauchy on `Ω`
-(`TauCeti.Wkp.exists_tendstoUniformlyOn_of_forall_contDiffOn_abs_le`). The uniform limit `g` is
-continuous on `Ω`, represents `u` because a subsequence of the values converges almost everywhere,
-and inherits the bound since `N` is continuous. Meyers–Serrin density
-(`TauCeti.Wkp.exists_contDiffOn_approximation`) supplies the approximants for every `u`
-(`TauCeti.Wkp.exists_continuousOn_ae_eq_of_forall_contDiffOn_abs_le`).
+The argument is the density step of the embedding of $`W^{k,p}(\Omega)` into the bounded continuous
+functions (Brenner–Scott, Lemma 4.3.4). If smooth representatives $`f n` of $`v n \to u` are given,
+the bound applied to $`t \cdot (v n - v m)`, which $`t \cdot (f n - f m)` represents, for $`t` large
+and then $`n, m` large makes $`(f n)` uniformly Cauchy on $`\Omega`
+({forward}`TauCeti.Wkp.exists_tendstoUniformlyOn_of_forall_contDiffOn_abs_le`). The uniform limit
+$`g` is continuous on $`\Omega`, represents $`u` because a subsequence of the values converges
+almost everywhere, and inherits the bound since $`N` is continuous. Meyers–Serrin density
+({name}`TauCeti.Wkp.exists_contDiffOn_approximation`) supplies the approximants for every $`u`
+({forward}`TauCeti.Wkp.exists_continuousOn_ae_eq_of_forall_contDiffOn_abs_le`).
 
-No boundedness or regularity of `Ω` is assumed here: the geometry enters only through the bound
-on smooth functions. At `p = ∞` smooth functions are not dense in `W^{k,∞}(Ω)`, so the second
-statement needs `p < ∞`. On a bounded domain an element of `W^{k,∞}(Ω)` is reduced to a finite
-exponent by the inclusion `TauCeti.Wkp.ofExponentLEL`, whose effect on the diameter-weighted
-seminorms is `TauCeti.Wkp.diam_rpow_mul_seminorm_ofExponentLEL_le`.
+No boundedness or regularity of $`\Omega` is assumed here: the geometry enters only through the
+bound on smooth functions. At $`p = \infty` smooth functions are not dense in
+$`W^{k,\infty}(\Omega)`, so the second statement needs $`p < \infty`. On a bounded domain an element
+of $`W^{k,\infty}(\Omega)` is reduced to a finite exponent by the inclusion
+{name}`TauCeti.Wkp.ofExponentLEL`, whose effect on the diameter-weighted seminorms is
+{name (scope := "TauCeti.Analysis.Sobolev.Wkp.Seminorm")}`TauCeti.Wkp.diam_rpow_mul_seminorm_ofExponentLEL_le`.
 
 ## Main declarations
 
-* `TauCeti.Wkp.exists_tendstoUniformlyOn_of_forall_contDiffOn_abs_le`: smooth representatives of
-  a convergent sequence converge uniformly on `Ω` to a bounded continuous representative of the
-  limit.
-* `TauCeti.Wkp.exists_continuousOn_ae_eq_of_forall_contDiffOn_abs_le`: for `p < ∞`, every element
-  of `W^{k,p}(Ω)` has a representative continuous on `Ω` and satisfying the same bound.
+* {forward}`TauCeti.Wkp.exists_tendstoUniformlyOn_of_forall_contDiffOn_abs_le`: smooth
+  representatives of a convergent sequence converge uniformly on $`\Omega` to a bounded continuous
+  representative of the limit.
+* {forward}`TauCeti.Wkp.exists_continuousOn_ae_eq_of_forall_contDiffOn_abs_le`: for $`p < \infty`,
+  every element of $`W^{k,p}(\Omega)` has a representative continuous on $`\Omega` and satisfying
+  the same bound.
 
 ## References
 
-* S. C. Brenner and L. R. Scott, *The Mathematical Theory of Finite Element Methods*, 3rd ed.,
+* S. C. Brenner and L. R. Scott, _The Mathematical Theory of Finite Element Methods_, 3rd ed.,
   Springer (2008), Lemma 4.3.4.
 -/
 
@@ -61,11 +67,12 @@ variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpa
   [FiniteDimensional ℝ E] [BorelSpace E] {mu : Measure E} [mu.IsAddHaarMeasure]
   {Omega : Opens E} {p : ℝ≥0∞} [Fact (1 ≤ p)] {k : ℕ} {N : Wkp mu Omega p k → ℝ}
 
-/-- **Uniform convergence of smooth representatives.** Let `N` be continuous on `W^{k,p}(Ω)`, and
-suppose every `w ∈ W^{k,p}(Ω)` with a representative `f` smooth on `Ω` satisfies `|f x| ≤ N w` for
-`x ∈ Ω`. If `v n → u` in `W^{k,p}(Ω)` and `f n` is a representative of `v n`
-smooth on `Ω`, then the `f n` converge uniformly on `Ω` to a function `g` that is continuous on
-`Ω`, represents `u` almost everywhere on `Ω`, and satisfies `|g x| ≤ N u` for `x ∈ Ω`. -/
+/-- *Uniform convergence of smooth representatives.* Let {lean}`N` be continuous on
+$`W^{k,p}(\Omega)`, and suppose every $`w \in W^{k,p}(\Omega)` with a representative {lean}`f`
+smooth on $`\Omega` satisfies $`|f x| \le N w` for $`x \in \Omega`. If $`v n \to u` in
+$`W^{k,p}(\Omega)` and $`f n` is a representative of $`v n` smooth on $`\Omega`, then the $`f n`
+converge uniformly on $`\Omega` to a function $`g` that is continuous on $`\Omega`, represents
+{lean}`u` almost everywhere on $`\Omega`, and satisfies $`|g x| \le N u` for $`x \in \Omega`. -/
 theorem exists_tendstoUniformlyOn_of_forall_contDiffOn_abs_le (hN : Continuous N)
     (h : ∀ (w : Wkp mu Omega p k) (f : E → ℝ), ContDiffOn ℝ ∞ f Omega →
       (value k w : E → ℝ) =ᵐ[mu.restrict Omega] f → ∀ x ∈ Omega, |f x| ≤ N w)
@@ -108,10 +115,11 @@ theorem exists_tendstoUniformlyOn_of_forall_contDiffOn_abs_le (hN : Continuous N
     ae_restrict_mem Omega.isOpen.measurableSet] with x hx hxf hxΩ
   exact tendsto_nhds_unique (hx.congr hxf) ((hg.tendsto_at hxΩ).comp hns_mono.tendsto_atTop)
 
-/-- **Continuous representatives from a bound on smooth functions.** For `1 ≤ p < ∞`, let `N` be
-continuous on `W^{k,p}(Ω)`, and suppose every `w ∈ W^{k,p}(Ω)` with a representative `f` smooth on
-`Ω` satisfies `|f x| ≤ N w` for `x ∈ Ω`. Then every `u ∈ W^{k,p}(Ω)` agrees almost
-everywhere on `Ω` with a function `g` continuous on `Ω` such that `|g x| ≤ N u` for `x ∈ Ω`. -/
+/-- *Continuous representatives from a bound on smooth functions.* For $`1 \le p < \infty`, let
+{lean}`N` be continuous on $`W^{k,p}(\Omega)`, and suppose every $`w \in W^{k,p}(\Omega)` with a
+representative $`f` smooth on $`\Omega` satisfies $`|f x| \le N w` for $`x \in \Omega`. Then every
+$`u \in W^{k,p}(\Omega)` agrees almost everywhere on $`\Omega` with a function $`g` continuous on
+$`\Omega` such that $`|g x| \le N u` for $`x \in \Omega`. -/
 theorem exists_continuousOn_ae_eq_of_forall_contDiffOn_abs_le (hp : p ≠ ⊤) (hN : Continuous N)
     (h : ∀ (w : Wkp mu Omega p k) (f : E → ℝ), ContDiffOn ℝ ∞ f Omega →
       (value k w : E → ℝ) =ᵐ[mu.restrict Omega] f → ∀ x ∈ Omega, |f x| ≤ N w)

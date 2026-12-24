@@ -9,51 +9,58 @@ public import TauCeti.Analysis.Sobolev.W1p.Zero
 public import Mathlib.Analysis.Normed.Operator.Compact.Basic
 import TauCeti.Analysis.Distribution.TestFunction.PartitionOfUnity
 import TauCeti.Analysis.Normed.Operator.Compact.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rellich compactness fails on open sets containing infinitely many disjoint balls
 
-Let `Ω` be an open subset of a finite-dimensional real inner product space, with an additive Haar
-measure, and suppose that `Ω` contains pairwise disjoint balls `B(cₖ, r)`, `k ∈ ℕ`, all of the same
-radius `r > 0`. Translating one fixed bump `φ` supported in `B(0, r)` to the centres gives test
-functions `φ(· - cₖ)` with the same `W^{1,p}` norm and pairwise disjoint supports, so they are
-pairwise a fixed distance apart in every `L^q(Ω)` (in the `TauCeti` namespace,
-`W1p.exists_seq_norm_ofTestFunctionₗ_le_and_le_norm_testFunctionLp_sub_of_pairwise_disjoint`).
-Consequently, for every `1 ≤ p ≤ ∞` and `1 ≤ q ≤ ∞`, no continuous linear map from `W^{1,p}_0(Ω)`
-to `L^q(Ω)` that is the identity on test functions is compact
-(`TauCeti.W1p0.not_isCompactOperator_of_apply_eq_of_pairwise_disjoint`), and hence neither is
-such a map from `W^{1,p}(Ω)`
-(`TauCeti.W1p.not_isCompactOperator_of_apply_ofTestFunctionₗ_eq_of_pairwise_disjoint`). In
-particular neither the value map `W^{1,p}(Ω) → Lᵖ(Ω)`
-(`TauCeti.W1p.not_isCompactOperator_value_of_pairwise_disjoint`) nor the value map
-`W^{1,p}_0(Ω) → Lᵖ(Ω)` (`TauCeti.W1p0.not_isCompactOperator_valueL_of_pairwise_disjoint`) is
-compact.
+Let $`\Omega` be an open subset of a finite-dimensional real inner product space, with an additive
+Haar measure, and suppose that $`\Omega` contains pairwise disjoint balls $`B(c_k, r)`,
+$`k \in \mathbb{N}`, all of the same radius $`r > 0`. Translating one fixed bump $`\varphi`
+supported in $`B(0, r)` to the centres gives test functions $`\varphi(\cdot - c_k)` with the same
+$`W^{1,p}` norm and pairwise disjoint supports, so they are pairwise a fixed distance apart in every
+$`L^q(\Omega)` (in the TauCeti namespace,
+{forward (full := TauCeti.W1p.exists_seq_norm_ofTestFunctionₗ_le_and_le_norm_testFunctionLp_sub_of_pairwise_disjoint)}`W1p.exists_seq_norm_ofTestFunctionₗ_le_and_le_norm_testFunctionLp_sub_of_pairwise_disjoint`).
+Consequently, for every $`1 \le p \le \infty` and $`1 \le q \le \infty`, no continuous linear map
+from $`W^{1,p}_0(\Omega)` to $`L^q(\Omega)` that is the identity on test functions is compact
+({forward}`TauCeti.W1p0.not_isCompactOperator_of_apply_eq_of_pairwise_disjoint`), and hence neither
+is such a map from $`W^{1,p}(\Omega)`
+({forward}`TauCeti.W1p.not_isCompactOperator_of_apply_ofTestFunctionₗ_eq_of_pairwise_disjoint`). In
+particular neither the value map $`W^{1,p}(\Omega) \to L^p(\Omega)`
+({forward}`TauCeti.W1p.not_isCompactOperator_value_of_pairwise_disjoint`) nor the value map
+$`W^{1,p}_0(\Omega) \to L^p(\Omega)`
+({forward}`TauCeti.W1p0.not_isCompactOperator_valueL_of_pairwise_disjoint`) is compact.
 
-Such an `Ω` is unbounded, and these statements show that the boundedness hypotheses of the
-Rellich–Kondrachov theorems, `TauCeti.W1p0.isCompactOperator_valueL` for `W^{1,p}_0(Ω)` and
-`TauCeti.W1p.isCompactOperator_value_of_isLipschitzDomainWith` for `W^{1,p}(Ω)` on Lipschitz
-domains, cannot be dropped. Unlike the loss of compactness at the critical Sobolev exponent
-(`TauCeti.W1p.not_isCompactOperator_of_apply_ofTestFunctionₗ_eq`), which comes from concentration
-at one point, the loss here comes from translation to infinity: the bumps keep their shape, so
-the argument works at every exponent, including `p = ∞`.
+Such an $`\Omega` is unbounded, and these statements show that the boundedness hypotheses of the
+Rellich–Kondrachov theorems,
+{name (scope := "TauCeti.Analysis.Sobolev.RellichKondrachov")}`TauCeti.W1p0.isCompactOperator_valueL`
+for $`W^{1,p}_0(\Omega)` and
+{name (scope := "TauCeti.Analysis.Sobolev.LipschitzDomain.RellichKondrachov")}`TauCeti.W1p.isCompactOperator_value_of_isLipschitzDomainWith`
+for $`W^{1,p}(\Omega)` on Lipschitz domains, cannot be dropped. Unlike the loss of compactness at
+the critical Sobolev exponent
+({name (scope := "TauCeti.Analysis.Sobolev.Wkp.Concentration")}`TauCeti.W1p.not_isCompactOperator_of_apply_ofTestFunctionₗ_eq`),
+which comes from concentration at one point, the loss here comes from translation to infinity: the
+bumps keep their shape, so the argument works at every exponent, including $`p = \infty`.
 
 ## Main declarations
 
-* `W1p.exists_seq_norm_ofTestFunctionₗ_le_and_le_norm_testFunctionLp_sub_of_pairwise_disjoint`:
-  in the `TauCeti` namespace, translated bumps in the unit ball of `W^{1,p}(Ω)`, pairwise
-  separated in `L^q(Ω)`.
-* `TauCeti.W1p0.not_isCompactOperator_of_apply_eq_of_pairwise_disjoint`: no map
-  `W^{1,p}_0(Ω) → L^q(Ω)` extending the inclusion of test functions is compact.
-* `TauCeti.W1p.not_isCompactOperator_of_apply_ofTestFunctionₗ_eq_of_pairwise_disjoint`: no
-  map `W^{1,p}(Ω) → L^q(Ω)` extending the inclusion of test functions is compact.
-* `TauCeti.W1p.not_isCompactOperator_value_of_pairwise_disjoint`: the value map
-  `W^{1,p}(Ω) → Lᵖ(Ω)` is not compact.
-* `TauCeti.W1p0.not_isCompactOperator_valueL_of_pairwise_disjoint`: the value map
-  `W^{1,p}_0(Ω) → Lᵖ(Ω)` is not compact.
+* {forward (full := TauCeti.W1p.exists_seq_norm_ofTestFunctionₗ_le_and_le_norm_testFunctionLp_sub_of_pairwise_disjoint)}`W1p.exists_seq_norm_ofTestFunctionₗ_le_and_le_norm_testFunctionLp_sub_of_pairwise_disjoint`:
+  in the TauCeti namespace, translated bumps in the unit ball of $`W^{1,p}(\Omega)`, pairwise
+  separated in $`L^q(\Omega)`.
+* {forward}`TauCeti.W1p0.not_isCompactOperator_of_apply_eq_of_pairwise_disjoint`: no map
+  $`W^{1,p}_0(\Omega) \to L^q(\Omega)` extending the inclusion of test functions is compact.
+* {forward}`TauCeti.W1p.not_isCompactOperator_of_apply_ofTestFunctionₗ_eq_of_pairwise_disjoint`: no
+  map $`W^{1,p}(\Omega) \to L^q(\Omega)` extending the inclusion of test functions is compact.
+* {forward}`TauCeti.W1p.not_isCompactOperator_value_of_pairwise_disjoint`: the value map
+  $`W^{1,p}(\Omega) \to L^p(\Omega)` is not compact.
+* {forward}`TauCeti.W1p0.not_isCompactOperator_valueL_of_pairwise_disjoint`: the value map
+  $`W^{1,p}_0(\Omega) \to L^p(\Omega)` is not compact.
 
 ## References
 
-* R. A. Adams and J. J. F. Fournier, *Sobolev Spaces*, 2nd ed., Academic Press, 2003,
+* R. A. Adams and J. J. F. Fournier, _Sobolev Spaces_, 2nd ed., Academic Press, 2003,
   Chapter 6 (compact embeddings, and their failure on unbounded domains containing infinitely
   many disjoint congruent balls).
 -/
@@ -71,8 +78,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E] {mu : Measure E} [mu.IsAddHaarMeasure]
   {p : ℝ≥0∞} [Fact (1 ≤ p)] {Omega : Opens E} {c : ℕ → E} {r : ℝ}
 
-/-- The `W^{1,p}` norm of a translated test function `φ(· - h)` is at most `‖φ‖_p + ‖Dφ‖_p`, the
-bound for `φ` itself: translation preserves both norms for the Haar measure `μ`. -/
+/-- The $`W^{1,p}` norm of a translated test function $`\varphi(\cdot - h)` is at most
+$`\|\varphi\|_p + \|D\varphi\|_p`, the bound for {lean}`φ` itself: translation preserves both norms
+for the Haar measure $`\mu`. -/
 private theorem enorm_ofTestFunctionₗ_translateTestFunction_le {V : Opens E} {h : E}
     (hVO : MapsTo (· + h) V Omega) (φ : 𝓓(V, ℝ)) :
     ‖W1p.ofTestFunctionₗ mu Omega p (translateTestFunction hVO φ)‖ₑ ≤
@@ -83,10 +91,11 @@ private theorem enorm_ofTestFunctionₗ_translateTestFunction_le {V : Opens E} {
     funext (fderiv_translateTestFunction hVO φ), funext (translateTestFunction_apply hVO φ),
     eLpNorm_comp_sub_right, eLpNorm_comp_sub_right]
 
-/-- **Translated bumps in `W^{1,p}`.** If an open set `Ω` contains pairwise disjoint balls
-`B(cₖ, r)`, `k ∈ ℕ`, of a common radius `r > 0`, then for every `q ≠ 0` there is a sequence of test
-functions in the closed unit ball of `W^{1,p}(Ω)` that are pairwise separated by a fixed positive
-distance in `L^q(Ω)`. The test functions are the translates of one bump to the centres `cₖ`. -/
+/-- *Translated bumps in $`W^{1,p}`.* If an open set $`\Omega` contains pairwise disjoint balls
+$`B(c_k, r)`, $`k \in \mathbb{N}`, of a common radius $`r > 0`, then for every $`q \ne 0` there is a
+sequence of test functions in the closed unit ball of $`W^{1,p}(\Omega)` that are pairwise separated
+by a fixed positive distance in $`L^q(\Omega)`. The test functions are the translates of one bump to
+the centres $`c_k`. -/
 theorem W1p.exists_seq_norm_ofTestFunctionₗ_le_and_le_norm_testFunctionLp_sub_of_pairwise_disjoint
     (hr : 0 < r) (hsub : ∀ k, ball (c k) r ⊆ Omega)
     (hdisj : Pairwise (Disjoint on fun k => ball (c k) r)) {q : ℝ≥0∞} (hq : q ≠ 0) :
@@ -129,10 +138,11 @@ theorem W1p.exists_seq_norm_ofTestFunctionₗ_le_and_le_norm_testFunctionLp_sub_
         exact (hdisj hij).ne_of_mem (hball h.1) (hball h.2) rfl
     rwa [hv, eLpNorm_comp_sub_right] at hle
 
-/-- **No compact inclusion of `W^{1,p}_0` on an open set with infinitely many disjoint balls.**
-If an open set `Ω` contains pairwise disjoint balls `B(cₖ, r)`, `k ∈ ℕ`, of a common radius `r > 0`,
-then for every `1 ≤ p ≤ ∞` and `1 ≤ q ≤ ∞` no continuous linear map from `W^{1,p}_0(Ω)` to
-`L^q(Ω)` that is the identity on test functions is a compact operator. -/
+/-- *No compact inclusion of $`W^{1,p}_0` on an open set with infinitely many disjoint balls.* If an
+open set $`\Omega` contains pairwise disjoint balls $`B(c_k, r)`, $`k \in \mathbb{N}`, of a common
+radius $`r > 0`, then for every $`1 \le p \le \infty` and $`1 \le q \le \infty` no continuous linear
+map from $`W^{1,p}_0(\Omega)` to $`L^q(\Omega)` that is the identity on test functions is a compact
+operator. -/
 theorem W1p0.not_isCompactOperator_of_apply_eq_of_pairwise_disjoint
     (hr : 0 < r) (hsub : ∀ k, ball (c k) r ⊆ Omega)
     (hdisj : Pairwise (Disjoint on fun k => ball (c k) r)) {q : ℝ≥0∞} [Fact (1 ≤ q)]
@@ -154,11 +164,12 @@ theorem W1p0.not_isCompactOperator_of_apply_eq_of_pairwise_disjoint
   rw [dist_eq_norm, ContinuousLinearMap.coe_coe, hT, hT] at hlt
   exact (hsep i j hij.ne).not_gt hlt
 
-/-- **No compact Sobolev inclusion on an open set with infinitely many disjoint balls.** If an
-open set `Ω` contains pairwise disjoint balls `B(cₖ, r)`, `k ∈ ℕ`, of a common radius `r > 0`, then
-for every `1 ≤ p ≤ ∞` and `1 ≤ q ≤ ∞` no continuous linear map from `W^{1,p}(Ω)` to `L^q(Ω)` that is
-the identity on test functions is a compact operator. This follows from the `W^{1,p}_0` statement
-`TauCeti.W1p0.not_isCompactOperator_of_apply_eq_of_pairwise_disjoint`. -/
+/-- *No compact Sobolev inclusion on an open set with infinitely many disjoint balls.* If an open
+set $`\Omega` contains pairwise disjoint balls $`B(c_k, r)`, $`k \in \mathbb{N}`, of a common radius
+$`r > 0`, then for every $`1 \le p \le \infty` and $`1 \le q \le \infty` no continuous linear map
+from $`W^{1,p}(\Omega)` to $`L^q(\Omega)` that is the identity on test functions is a compact
+operator. This follows from the $`W^{1,p}_0` statement
+{name}`TauCeti.W1p0.not_isCompactOperator_of_apply_eq_of_pairwise_disjoint`. -/
 theorem W1p.not_isCompactOperator_of_apply_ofTestFunctionₗ_eq_of_pairwise_disjoint
     (hr : 0 < r) (hsub : ∀ k, ball (c k) r ⊆ Omega)
     (hdisj : Pairwise (Disjoint on fun k => ball (c k) r)) {q : ℝ≥0∞} [Fact (1 ≤ q)]
@@ -169,19 +180,23 @@ theorem W1p.not_isCompactOperator_of_apply_ofTestFunctionₗ_eq_of_pairwise_disj
     (T.comp (w1p0Submodule mu Omega p).toSubmodule.subtypeL) hT
     (hK.comp_clm (w1p0Submodule mu Omega p).toSubmodule.subtypeL)
 
-/-- **Rellich compactness fails on an open set with infinitely many disjoint balls.** If an open
-set `Ω` contains pairwise disjoint balls `B(cₖ, r)`, `k ∈ ℕ`, of a common radius `r > 0`, then for
-every `1 ≤ p ≤ ∞` the value map `W^{1,p}(Ω) → Lᵖ(Ω)` is not a compact operator. -/
+/-- *Rellich compactness fails on an open set with infinitely many disjoint balls.* If an open set
+$`\Omega` contains pairwise disjoint balls $`B(c_k, r)`, $`k \in \mathbb{N}`, of a common radius
+$`r > 0`, then for every $`1 \le p \le \infty` the value map $`W^{1,p}(\Omega) \to L^p(\Omega)` is
+not a compact operator. -/
 theorem W1p.not_isCompactOperator_value_of_pairwise_disjoint (hr : 0 < r)
     (hsub : ∀ k, ball (c k) r ⊆ Omega) (hdisj : Pairwise (Disjoint on fun k => ball (c k) r)) :
     ¬ IsCompactOperator (W1p.value (mu := mu) (Omega := Omega) (p := p)) :=
   W1p.not_isCompactOperator_of_apply_ofTestFunctionₗ_eq_of_pairwise_disjoint hr hsub hdisj _
     W1p.value_ofTestFunctionₗ
 
-/-- **Rellich compactness fails for `W^{1,p}_0` on an open set with infinitely many disjoint
-balls.** If an open set `Ω` contains pairwise disjoint balls `B(cₖ, r)`, `k ∈ ℕ`, of a common
-radius `r > 0`, then for every `1 ≤ p ≤ ∞` the value map `W^{1,p}_0(Ω) → Lᵖ(Ω)` is not a compact
-operator. For bounded `Ω` and finite `p` it is compact (`TauCeti.W1p0.isCompactOperator_valueL`). -/
+/-- *Rellich compactness fails for $`W^{1,p}_0` on an open set with infinitely many disjoint balls.*
+If an open set $`\Omega` contains pairwise disjoint balls $`B(c_k, r)`, $`k \in \mathbb{N}`, of a
+common radius $`r > 0`, then for every $`1 \le p \le \infty` the value map
+$`W^{1,p}_0(\Omega) \to L^p(\Omega)` is not a compact operator. For bounded $`\Omega` and finite
+{lean}`p` it is compact
+({name (scope := "TauCeti.Analysis.Sobolev.RellichKondrachov")}`TauCeti.W1p0.isCompactOperator_valueL`).
+-/
 theorem W1p0.not_isCompactOperator_valueL_of_pairwise_disjoint (hr : 0 < r)
     (hsub : ∀ k, ball (c k) r ⊆ Omega) (hdisj : Pairwise (Disjoint on fun k => ball (c k) r)) :
     ¬ IsCompactOperator (W1p0.valueL (mu := mu) (Omega := Omega) (p := p)) :=

@@ -7,27 +7,31 @@ module
 
 public import TauCeti.Analysis.Sobolev.Wkp.ChangeOfVariables
 import TauCeti.Analysis.Normed.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sobolev precomposition by a map with a differentiable left inverse
 
-Let `Φ` be a `Cᵏ` map from `U` into `V` with derivatives through order `k` bounded by `L`.
-Suppose `Ψ` is differentiable on `V`, with `Ψ (Φ x) = x` and `‖DΨ (Φ x)‖ ≤ L'` for `x ∈ U`.
-At positive order, differentiating the left inverse identity bounds the Jacobian of `Φ` from
-below by `(max 1 L' ^ finrank ℝ E)⁻¹`. At order zero the pushforward estimate gives a bounded
-pullback on `Lᵖ` even when `Φ` is only continuous.
+Let $`\Phi` be a $`C^k` map from $`U` into $`V` with derivatives through order $`k` bounded by $`L`.
+Suppose $`\Psi` is differentiable on $`V`, with $`\Psi(\Phi(x)) = x` and
+$`\|D\Psi(\Phi(x))\| \le L'` for $`x \in U`. At positive order, differentiating the left inverse
+identity bounds the Jacobian of $`\Phi` from below by
+$`(\max(1, L')^{\operatorname{finrank}_{\mathbb{R}} E})^{-1}`. At order zero the pushforward
+estimate gives a bounded pullback on $`L^p` even when $`\Phi` is only continuous.
 
-`TauCeti.Wkp.compOfLeftInvOnL` is the resulting precomposition operator on `W^{k,p}`.
-`TauCeti.Wkp.exists_norm_comp_le` gives a bound uniform in the exponent `1 ≤ p ≤ ∞`, the
-domains and the maps with the given derivative bounds.
+{forward}`TauCeti.Wkp.compOfLeftInvOnL` is the resulting precomposition operator on $`W^{k,p}`.
+{forward}`TauCeti.Wkp.exists_norm_comp_le` gives a bound uniform in the exponent
+$`1 \le p \le \infty`, the domains and the maps with the given derivative bounds.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §5.2–§5.4.
-* R. A. Adams and J. J. F. Fournier, *Sobolev Spaces*, 2nd ed., Theorem 3.41.
-* S. C. Brenner and L. R. Scott, *The Mathematical Theory of Finite Element Methods*, 3rd ed.,
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §5.2–§5.4.
+* R. A. Adams and J. J. F. Fournier, _Sobolev Spaces_, 2nd ed., Theorem 3.41.
+* S. C. Brenner and L. R. Scott, _The Mathematical Theory of Finite Element Methods_, 3rd ed.,
   Chapter 4.
-* H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*,
+* H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_,
   Proposition 9.6.
 -/
 
@@ -45,11 +49,13 @@ section Hypotheses
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {U V : Opens E} {Φ : E → E} {k : ℕ} {L : ℝ}
 
-/-- **A `Cᵏ` map with a differentiable left inverse is a change of variables.** If `k ≥ 1`, `Φ` is
-`Cᵏ` on `U` with derivatives of orders `1` through `k` bounded by `L` and maps `U` into `V`, and
-for every `x ∈ U` the map `Ψ` is differentiable at `Φ x` with `Ψ (Φ x) = x` and
-`‖fderiv ℝ Ψ (Φ x)‖ ≤ L'`, then `Φ` is a change of variables of order `k` with Jacobian lower bound
-`(max 1 L' ^ finrank ℝ E)⁻¹`. -/
+/-- *A $`C^k` map with a differentiable left inverse is a change of variables.* If $`k \ge 1`,
+{lean}`Φ` is $`C^k` on {lean}`U` with derivatives of orders $`1` through {lean}`k` bounded by
+{lean}`L` and maps {lean}`U` into {lean}`V`, and for every $`x \in U` the map {lean}`Ψ` is
+differentiable at $`\Phi x` with $`\Psi(\Phi(x)) = x` and
+$`\|\operatorname{fderiv}(\mathbb{R}, \Psi, \Phi(x))\| \le L'`, then {lean}`Φ` is a change of
+variables of order {lean}`k` with Jacobian lower bound
+$`(\max(1, L')^{\operatorname{finrank}_{\mathbb{R}} E})^{-1}`. -/
 theorem IsChangeOfVariables.of_leftInvOn {Ψ : E → E} {L' : ℝ} (hk : 1 ≤ k)
     (hΦ : ContDiffOn ℝ k Φ U) (hΨ : ∀ x ∈ (U : Set E), DifferentiableAt ℝ Ψ (Φ x))
     (hmaps : MapsTo Φ U V) (hΨΦ : LeftInvOn Ψ Φ U)
@@ -80,12 +86,14 @@ variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpa
   [FiniteDimensional ℝ E] [BorelSpace E] {mu : Measure E} [mu.IsAddHaarMeasure]
   {U V : Opens E} {p : ENNReal} [Fact (1 ≤ p)] {Φ Ψ : E → E} {k : ℕ} {L L' : ℝ}
 
-/-- **Precomposition with a left-invertible `Cᵏ` map.** For any order `k : ℕ` and exponent
-`1 ≤ p ≤ ∞`, if `Φ` is `Cᵏ` on `U` mapping `U` into `V` with derivatives of orders `1` through
-`k` bounded by `L` on `U`, and `Ψ` is differentiable on `V` with `Ψ (Φ x) = x` and
-`‖fderiv ℝ Ψ (Φ x)‖ ≤ L'` on `U`, then precomposition with `Φ` is a bounded linear operator
-`W^{k,p}(V) →L[ℝ] W^{k,p}(U)`. At `k = 0` no differentiability of `Φ` is assumed (`C⁰` is
-continuity on `U`), while for `k ≥ 1` it agrees with `compL` (`compOfLeftInvOnL_eq_compL`). -/
+/-- *Precomposition with a left-invertible $`C^k` map.* For any order $`k : \mathbb{N}` and exponent
+$`1 \le p \le \infty`, if {lean}`Φ` is $`C^k` on {lean}`U` mapping {lean}`U` into {lean}`V` with
+derivatives of orders $`1` through {lean}`k` bounded by {lean}`L` on {lean}`U`, and {lean}`Ψ` is
+differentiable on {lean}`V` with $`\Psi(\Phi(x)) = x` and
+$`\|\operatorname{fderiv}(\mathbb{R}, \Psi, \Phi(x))\| \le L'` on {lean}`U`, then precomposition
+with {lean}`Φ` is a bounded linear operator from $`W^{k,p}(V)` to $`W^{k,p}(U)`. At $`k = 0` no
+differentiability of {lean}`Φ` is assumed ($`C^0` is continuity on {lean}`U`), while for $`k \ge 1`
+it agrees with {name}`compL` ({forward}`compOfLeftInvOnL_eq_compL`). -/
 def compOfLeftInvOnL : ∀ {k : ℕ}, ContDiffOn ℝ k Φ U → DifferentiableOn ℝ Ψ V →
     MapsTo Φ U V → LeftInvOn Ψ Φ U →
     (∀ i, 1 ≤ i → i ≤ k → ∀ x ∈ (U : Set E), ‖iteratedFDeriv ℝ i Φ x‖ ≤ L) →
@@ -99,8 +107,8 @@ def compOfLeftInvOnL : ∀ {k : ℕ}, ContDiffOn ℝ k Φ U → DifferentiableOn
       compL (IsChangeOfVariables.of_leftInvOn k.succ_pos hΦ
         (fun _ hx => hΨ.differentiableAt (V.isOpen.mem_nhds (hmaps hx))) hmaps hΨΦ hL hL')
 
-/-- For `k ≥ 1`, `compOfLeftInvOnL` agrees with `compL` applied to
-`IsChangeOfVariables.of_leftInvOn`. -/
+/-- For $`k \ge 1`, {name}`compOfLeftInvOnL` agrees with {name}`compL` applied to
+{name}`IsChangeOfVariables.of_leftInvOn`. -/
 theorem compOfLeftInvOnL_eq_compL (hk : 1 ≤ k) (hΦ : ContDiffOn ℝ k Φ U)
     (hΨ : DifferentiableOn ℝ Ψ V) (hmaps : MapsTo Φ U V) (hΨΦ : LeftInvOn Ψ Φ U)
     (hL : ∀ i, 1 ≤ i → i ≤ k → ∀ x ∈ (U : Set E), ‖iteratedFDeriv ℝ i Φ x‖ ≤ L)
@@ -110,7 +118,7 @@ theorem compOfLeftInvOnL_eq_compL (hk : 1 ≤ k) (hΦ : ContDiffOn ℝ k Φ U)
         (fun _ hx => hΨ.differentiableAt (V.isOpen.mem_nhds (hmaps hx))) hmaps hΨΦ hL hL') := by
   obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le' hk; rfl
 
-/-- The value of `compOfLeftInvOnL` is `u ∘ Φ` almost everywhere on `U`. -/
+/-- The value of {name}`compOfLeftInvOnL` is $`u \circ \Phi` almost everywhere on {lean}`U`. -/
 theorem value_compOfLeftInvOnL_ae (hΦ : ContDiffOn ℝ k Φ U) (hΨ : DifferentiableOn ℝ Ψ V)
     (hmaps : MapsTo Φ U V) (hΨΦ : LeftInvOn Ψ Φ U)
     (hL : ∀ i, 1 ≤ i → i ≤ k → ∀ x ∈ (U : Set E), ‖iteratedFDeriv ℝ i Φ x‖ ≤ L)
@@ -125,8 +133,8 @@ theorem value_compOfLeftInvOnL_ae (hΦ : ContDiffOn ℝ k Φ U) (hΨ : Different
       rw [compOfLeftInvOnL_eq_compL m.succ_pos]
       exact value_compL_ae _ u
 
-/-- An element of `W^{k,p}(U)` is `compOfLeftInvOnL ... u` if and only if its value agrees with
-`u ∘ Φ` almost everywhere on `U`. -/
+/-- An element of $`W^{k,p}(U)` is {lean}`compOfLeftInvOnL hΦ hΨ hmaps hΨΦ hL hL' u` if and only if
+its value agrees with $`u \circ \Phi` almost everywhere on {lean}`U`. -/
 theorem compOfLeftInvOnL_eq_iff (hΦ : ContDiffOn ℝ k Φ U) (hΨ : DifferentiableOn ℝ Ψ V)
     (hmaps : MapsTo Φ U V) (hΨΦ : LeftInvOn Ψ Φ U)
     (hL : ∀ i, 1 ≤ i → i ≤ k → ∀ x ∈ (U : Set E), ‖iteratedFDeriv ℝ i Φ x‖ ≤ L)
@@ -136,8 +144,8 @@ theorem compOfLeftInvOnL_eq_iff (hΦ : ContDiffOn ℝ k Φ U) (hΨ : Differentia
   ⟨fun hw => hw ▸ value_compOfLeftInvOnL_ae hΦ hΨ hmaps hΨΦ hL hL' u,
     fun hw => ext k (Lp.ext ((value_compOfLeftInvOnL_ae hΦ hΨ hmaps hΨΦ hL hL' u).trans hw.symm))⟩
 
-/-- `compOfLeftInvOnL` increases norms by at most
-`compLBound p k L (max 1 L' ^ finrank ℝ E)⁻¹`. -/
+/-- {name}`compOfLeftInvOnL` increases norms by at most
+{lean}`compLBound p k L (max 1 L' ^ Module.finrank ℝ E)⁻¹`. -/
 theorem norm_compOfLeftInvOnL_le (hΦ : ContDiffOn ℝ k Φ U) (hΨ : DifferentiableOn ℝ Ψ V)
     (hmaps : MapsTo Φ U V) (hΨΦ : LeftInvOn Ψ Φ U)
     (hL : ∀ i, 1 ≤ i → i ≤ k → ∀ x ∈ (U : Set E), ‖iteratedFDeriv ℝ i Φ x‖ ≤ L)
@@ -158,8 +166,8 @@ theorem norm_compOfLeftInvOnL_le (hΦ : ContDiffOn ℝ k Φ U) (hΨ : Differenti
       rw [compOfLeftInvOnL_eq_compL m.succ_pos]
       exact norm_compL_le _ u
 
-/-- The operator norm of `compOfLeftInvOnL` is bounded by
-`compLBound p k L (max 1 L' ^ finrank ℝ E)⁻¹`. -/
+/-- The operator norm of {name}`compOfLeftInvOnL` is bounded by
+{lean}`compLBound p k L (max 1 L' ^ Module.finrank ℝ E)⁻¹`. -/
 theorem opNorm_compOfLeftInvOnL_le (hΦ : ContDiffOn ℝ k Φ U) (hΨ : DifferentiableOn ℝ Ψ V)
     (hmaps : MapsTo Φ U V) (hΨΦ : LeftInvOn Ψ Φ U)
     (hL : ∀ i, 1 ≤ i → i ≤ k → ∀ x ∈ (U : Set E), ‖iteratedFDeriv ℝ i Φ x‖ ≤ L)
@@ -172,17 +180,19 @@ theorem opNorm_compOfLeftInvOnL_le (hΦ : ContDiffOn ℝ k Φ U) (hΨ : Differen
 
 end LeftInvOn
 
-/-- **Uniform `W^{k,p}` precomposition bound for left-invertible `Cᵏ` maps.** For a
-finite-dimensional real inner product space `E`, order `k`, and derivative bounds `L` and `L'`,
-there is a constant `C > 0` (depending only on `E`, `k`, `L`, and `L'`; see
-`TauCeti.Wkp.norm_compOfLeftInvOnL_le` and `TauCeti.Wkp.compLBound_le_compLBound_one` for the
-explicit bound `compLBound 1 k L (max 1 L' ^ finrank ℝ E)⁻¹` depending on `E` only through
-`Module.finrank ℝ E`) such that for every additive Haar measure `mu`, every exponent `1 ≤ p ≤ ∞`,
-open sets `U, V ⊆ E`, `Cᵏ` map `Φ : E → E` on `U` mapping `U` into `V` with derivatives of orders
-`1` through `k` bounded by `L` on `U`, and differentiable left inverse `Ψ` on `V` satisfying
-`‖fderiv ℝ Ψ (Φ x)‖ ≤ L'` on `U`, precomposition with `Φ` carries each `u ∈ W^{k,p}(V)` to an
-element `w ∈ W^{k,p}(U)` of norm at most `C * ‖u‖` whose value agrees with `u ∘ Φ` almost
-everywhere on `U`. -/
+/-- *Uniform $`W^{k,p}` precomposition bound for left-invertible $`C^k` maps.* For a
+finite-dimensional real inner product space {lean}`E`, order {lean}`k`, and derivative bounds
+{lean}`L` and {lean}`L'`, there is a constant $`C > 0` (depending only on {lean}`E`, {lean}`k`,
+{lean}`L`, and {lean}`L'`; see {name}`TauCeti.Wkp.norm_compOfLeftInvOnL_le` and
+{name}`TauCeti.Wkp.compLBound_le_compLBound_one` for the explicit bound
+{lean}`compLBound 1 k L (max 1 L' ^ Module.finrank ℝ E)⁻¹` depending on {lean}`E` only through
+{lean}`Module.finrank ℝ E`) such that for every additive Haar measure $`\mu`, every exponent
+$`1 \le p \le \infty`, open sets $`U, V \subseteq E`, $`C^k` map $`\Phi : E \to E` on $`U` mapping
+$`U` into $`V` with derivatives of orders $`1` through {lean}`k` bounded by {lean}`L` on $`U`, and
+differentiable left inverse $`\Psi` on $`V` satisfying
+$`\|\operatorname{fderiv}(\mathbb{R}, \Psi, \Phi(x))\| \le L'` on $`U`, precomposition with $`\Phi`
+carries each $`u \in W^{k,p}(V)` to an element $`w \in W^{k,p}(U)` of norm at most $`C \cdot \|u\|`
+whose value agrees with $`u \circ \Phi` almost everywhere on $`U`. -/
 theorem exists_norm_comp_le (E : Type*) [MeasurableSpace E] [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [BorelSpace E] (k : ℕ) (L L' : ℝ) :
     ∃ C > 0, ∀ (mu : Measure E) [mu.IsAddHaarMeasure] (p : ℝ≥0∞) [Fact (1 ≤ p)]

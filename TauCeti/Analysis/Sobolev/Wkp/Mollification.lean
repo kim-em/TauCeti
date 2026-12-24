@@ -11,34 +11,38 @@ public import TauCeti.Analysis.Sobolev.Mollification.Interior
 import Mathlib.Analysis.Calculus.BumpFunction.Convolution
 import Mathlib.MeasureTheory.Measure.Haar.Unique
 import TauCeti.Analysis.Convolution.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Interior mollification of higher weak derivatives
 
-For a function in `W^{k+2,p}(Ω)`, the Fréchet derivative of the mollification of its
-order-`k+1` weak derivative is the mollification of its order-`k+2` weak derivative.
+For a function in $`W^{k+2,p}(\Omega)`, the Fréchet derivative of the mollification of its
+order-$`k+1` weak derivative is the mollification of its order-$`k+2` weak derivative.
 The convolution uses zero extensions, but the identity is guaranteed wherever the translated
-kernel support is contained in `Ω`; no regularity of the boundary is assumed.
+kernel support is contained in $`\Omega`; no regularity of the boundary is assumed.
 
 The result supplies the successive derivative identities needed to construct smooth
 local approximations in the iterated weak Sobolev spaces. It uses the weak-derivative
 identity recorded at each graph step and the interior convolution theorem.
 
-The interior mollification is packaged as `TauCeti.Wkp.smoothField`, the convolution of a
-normalized bump with the zero extension of a field in `Lᵖ(Ω)`. It is smooth on the whole space
-(`TauCeti.Wkp.contDiff_smoothField`); where the bump stays in `Ω`, its gradient and Hessian are the
-mollified weak gradient and weak Hessian (`TauCeti.Wkp.gradient_smoothField`,
-`TauCeti.Wkp.fderiv_gradient_smoothField_value`). At arbitrary order, the same identification is
-`TauCeti.Wkp.iteratedGradientChain_smoothField_value`. The mollification of a function agreeing
-with a continuous `v` stays close to `v` where `v` varies little
-(`TauCeti.Wkp.dist_smoothField_le`), so on a bounded `Ω` the mollifications of a function with a
-representative continuous on `closure Ω` converge to it uniformly away from the boundary
-(`TauCeti.Wkp.eventually_dist_smoothField_le`).
-`TauCeti.Wkp.smoothField_eq_zero_of_notMem_add_closedBall` locates its support near the set off
-which the field vanishes.
-These are the inputs for passing estimates from smooth functions to strong `W^{2,p}` solutions.
+The interior mollification is packaged as {forward}`TauCeti.Wkp.smoothField`, the convolution of a
+normalized bump with the zero extension of a field in $`L^p(\Omega)`. It is smooth on the whole
+space ({forward}`TauCeti.Wkp.contDiff_smoothField`); where the bump stays in $`\Omega`, its gradient
+and Hessian are the mollified weak gradient and weak Hessian
+({forward}`TauCeti.Wkp.gradient_smoothField`,
+{forward}`TauCeti.Wkp.fderiv_gradient_smoothField_value`). At arbitrary order, the same
+identification is {forward}`TauCeti.Wkp.iteratedGradientChain_smoothField_value`. The mollification
+of a function agreeing with a continuous $`v` stays close to $`v` where $`v` varies little
+({forward}`TauCeti.Wkp.dist_smoothField_le`), so on a bounded $`\Omega` the mollifications of a
+function with a representative continuous on $`\operatorname{closure}(\Omega)` converge to it
+uniformly away from the boundary ({forward}`TauCeti.Wkp.eventually_dist_smoothField_le`).
+{forward}`TauCeti.Wkp.smoothField_eq_zero_of_notMem_add_closedBall` locates its support near the set
+off which the field vanishes. These are the inputs for passing estimates from smooth functions to
+strong $`W^{2,p}` solutions.
 
-The classical argument is in L. C. Evans, *Partial Differential Equations*, §5.3.1.
+The classical argument is in L. C. Evans, _Partial Differential Equations_, §5.3.1.
 -/
 
 public section
@@ -55,7 +59,7 @@ variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpa
   {Omega : Opens E} {p : ENNReal} [Fact (1 ≤ p)]
 
 /-- The first derivative identity for the mollified Sobolev jet. The gradient stored by
-`Wkp` is converted to a linear functional using the real inner product. -/
+{name}`Wkp` is converted to a linear functional using the real inner product. -/
 theorem hasFDerivAt_indicator_convolution_value (u : Wkp mu Omega p 1)
     (rho : E → ℝ) (hrho : ContDiff ℝ ∞ rho)
     (hrho_cpt : HasCompactSupport rho) (x : E)
@@ -74,7 +78,7 @@ theorem hasFDerivAt_indicator_convolution_value (u : Wkp mu Omega p 1)
   exact (hasWeakFDerivOn_value u).hasFDerivAt_indicator_convolution_right
     (Lp.memLp _) hgrad Fact.out Fact.out rho hrho hrho_cpt x hx
 
-/-- Pointwise derivative form of `hasFDerivAt_indicator_convolution_value`. -/
+/-- Pointwise derivative form of {name}`hasFDerivAt_indicator_convolution_value`. -/
 -- Compute the Wkp derivative before converting its value field to W1p.
 @[simp↓] theorem fderiv_indicator_convolution_value (u : Wkp mu Omega p 1)
     (rho : E → ℝ) (hrho : ContDiff ℝ ∞ rho)
@@ -89,8 +93,8 @@ theorem hasFDerivAt_indicator_convolution_value (u : Wkp mu Omega p 1)
             ℝ →L[ℝ] (E →L[ℝ] ℝ) →L[ℝ] E →L[ℝ] ℝ).flip, mu] rho) x :=
   (hasFDerivAt_indicator_convolution_value u rho hrho hrho_cpt x hx).fderiv
 
-/-- The classical derivative of the mollified `k`th iterated weak-gradient field
-is the mollified `(k+1)`st field in the interior of the domain. -/
+/-- The classical derivative of the mollified {lean}`k`th iterated weak-gradient field
+is the mollified $`(k+1)`st field in the interior of the domain. -/
 theorem hasFDerivAt_indicator_convolution_iteratedGradient (k : ℕ)
     (u : Wkp mu Omega p (k + 2)) (rho : E → ℝ) (hrho : ContDiff ℝ ∞ rho)
     (hrho_cpt : HasCompactSupport rho) (x : E)
@@ -108,7 +112,7 @@ theorem hasFDerivAt_indicator_convolution_iteratedGradient (k : ℕ)
   exact (hasWeakFDerivOn_iteratedGradient k u).hasFDerivAt_indicator_convolution_right
     (Lp.memLp _) (Lp.memLp _) Fact.out Fact.out rho hrho hrho_cpt x hx
 
-/-- Pointwise derivative form of `hasFDerivAt_indicator_convolution_iteratedGradient`. -/
+/-- Pointwise derivative form of {name}`hasFDerivAt_indicator_convolution_iteratedGradient`. -/
 @[simp] theorem fderiv_indicator_convolution_iteratedGradient (k : ℕ)
     (u : Wkp mu Omega p (k + 2)) (rho : E → ℝ) (hrho : ContDiff ℝ ∞ rho)
     (hrho_cpt : HasCompactSupport rho) (x : E)
@@ -166,7 +170,7 @@ theorem hasFDerivAt_indicator_convolution_normed_value [HasContDiffBump E]
   exact (hasWeakFDerivOn_value u).hasFDerivAt_indicator_convolution_normed
     (Lp.memLp _) hgrad Fact.out Fact.out phi x hx
 
-/-- Pointwise derivative form of `hasFDerivAt_indicator_convolution_normed_value`. -/
+/-- Pointwise derivative form of {name}`hasFDerivAt_indicator_convolution_normed_value`. -/
 -- Compute the Wkp derivative before converting its value field to W1p.
 @[simp↓] theorem fderiv_indicator_convolution_normed_value [HasContDiffBump E]
     (u : Wkp mu Omega p 1) (phi : ContDiffBump (0 : E)) (x : E)
@@ -183,7 +187,7 @@ theorem hasFDerivAt_indicator_convolution_normed_value [HasContDiffBump E]
   (hasFDerivAt_indicator_convolution_normed_value u phi x hx).fderiv
 
 /-- Pointwise derivative form of
-`hasFDerivAt_indicator_convolution_normed_iteratedGradient`. -/
+{name}`hasFDerivAt_indicator_convolution_normed_iteratedGradient`. -/
 @[simp] theorem fderiv_indicator_convolution_normed_iteratedGradient
     [HasContDiffBump E] (k : ℕ) (u : Wkp mu Omega p (k + 2))
     (phi : ContDiffBump (0 : E)) (x : E)
@@ -202,15 +206,16 @@ theorem hasFDerivAt_indicator_convolution_normed_value [HasContDiffBump E]
   (hasFDerivAt_indicator_convolution_normed_iteratedGradient k u phi x hx).fderiv
 
 /-- The smooth convolution representative of a zero-extended field: the convolution of the
-normalized bump `phi` with the extension by zero of `f ∈ Lᵖ(Ω)`. Applied to the value and the weak
-derivatives of a Sobolev function, it gives the interior mollification of that function together
-with its classical derivatives. -/
+normalized bump {lean}`phi` with the extension by zero of $`f \in L^p(\Omega)`. Applied to the value
+and the weak derivatives of a Sobolev function, it gives the interior mollification of that function
+together with its classical derivatives. -/
 def smoothField {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (phi : ContDiffBump (0 : E)) (f : Lp F p (mu.restrict Omega)) : E → F :=
   phi.normed mu ⋆[ContinuousLinearMap.lsmul ℝ ℝ, mu] (Omega : Set E).indicator (f : E → F)
 
 omit [BorelSpace E] [mu.IsAddHaarMeasure] [Fact (1 ≤ p)] in
-/-- `smoothField phi f` is the convolution of the normalized bump with the zero extension of `f`. -/
+/-- {lean}`smoothField phi f` is the convolution of the normalized bump with the zero extension of
+{lean}`f`. -/
 theorem smoothField_def {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (phi : ContDiffBump (0 : E)) (f : Lp F p (mu.restrict Omega)) :
     smoothField phi f =
@@ -219,7 +224,7 @@ theorem smoothField_def {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
 /-- Mollifying a bounded field after zero extension preserves its essential supremum bound
 at every point of the ambient space. This is a bound on the field mollification, not on
-classical derivatives across the boundary of `Ω`. -/
+classical derivatives across the boundary of $`\Omega`. -/
 theorem norm_smoothField_top_le {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (phi : ContDiffBump (0 : E)) (f : Lp F ∞ (mu.restrict Omega)) (x : E) :
     ‖smoothField phi f x‖ ≤ ‖f‖ := by
@@ -233,7 +238,8 @@ theorem norm_smoothField_top_le {F : Type*} [NormedAddCommGroup F] [NormedSpace 
     one_mul, Lp.norm_toLp, eLpNorm_indicator_eq_eLpNorm_restrict
       Omega.isOpen.measurableSet.nullMeasurableSet, ← Lp.norm_def] using h
 
-/-- The smooth convolution representative of a field in `Lᵖ(Ω)` is smooth on the whole space. -/
+/-- The smooth convolution representative of a field in $`L^p(\Omega)` is smooth on the whole space.
+-/
 theorem contDiff_smoothField {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (phi : ContDiffBump (0 : E)) (f : Lp F p (mu.restrict Omega)) :
     ContDiff ℝ (⊤ : ℕ∞) (smoothField phi f) := by
@@ -267,8 +273,8 @@ theorem smoothField_eq_zero_of_notMem_add_closedBall {F : Type*} [NormedAddCommG
   have hbK : b ∈ K := support_indicator_subset hb
   exact ⟨b, hbK, a, Metric.ball_subset_closedBall ha, add_comm b a⟩
 
-/-- Where the bump stays in `Ω`, the derivative of the mollified order-`k+1` weak derivative of
-`u ∈ W^{k+2,p}(Ω)` is the mollified order-`k+2` weak derivative. -/
+/-- Where the bump stays in $`\Omega`, the derivative of the mollified order-$`k+1` weak derivative
+of $`u \in W^{k+2,p}(\Omega)` is the mollified order-$`k+2` weak derivative. -/
 theorem fderiv_smoothField (k : ℕ) (u : Wkp mu Omega p (k + 2))
     (phi : ContDiffBump (0 : E)) (x : E)
     (hx : Metric.closedBall x phi.rOut ⊆ Omega) :
@@ -277,8 +283,8 @@ theorem fderiv_smoothField (k : ℕ) (u : Wkp mu Omega p (k + 2))
   simpa only [smoothField, convolution_flip] using
     fderiv_indicator_convolution_normed_iteratedGradient k u phi x hx
 
-/-- Where the bump stays in `Ω`, the gradient of the mollified value of `u ∈ W^{1,p}(Ω)` is the
-mollified weak gradient. -/
+/-- Where the bump stays in $`\Omega`, the gradient of the mollified value of
+$`u \in W^{1,p}(\Omega)` is the mollified weak gradient. -/
 theorem gradient_smoothField (u : Wkp mu Omega p 1)
     (phi : ContDiffBump (0 : E)) (x : E)
     (hx : Metric.closedBall x phi.rOut ⊆ Omega) :
@@ -302,9 +308,10 @@ theorem gradient_smoothField (u : Wkp mu Omega p 1)
   filter_upwards with y
   by_cases hy : x - y ∈ Omega <;> simp [hy, ContinuousLinearMap.lsmul_apply]
 
-/-- For `u ∈ W^{k+1,p}(Ω)`, the classical order-`k+1` iterated gradient of
-`smoothField phi (value (k + 1) u)` equals the mollification of its highest weak derivative
-`iteratedGradient k u` wherever the closed bump ball lies in `Ω`, for `1 ≤ p ≤ ∞`. -/
+/-- For $`u \in W^{k+1,p}(\Omega)`, the classical order-$`k+1` iterated gradient of
+{lean}`smoothField phi (value (k + 1) u)` equals the mollification of its highest weak derivative
+{lean}`iteratedGradient k u` wherever the closed bump ball lies in $`\Omega`, for
+$`1 \le p \le \infty`. -/
 theorem iteratedGradientChain_smoothField_value (k : ℕ) (u : Wkp mu Omega p (k + 1))
     (phi : ContDiffBump (0 : E)) (x : E)
     (hx : Metric.closedBall x phi.rOut ⊆ Omega) :
@@ -330,8 +337,9 @@ theorem iteratedGradientChain_smoothField_value (k : ℕ) (u : Wkp mu Omega p (k
     rw [iteratedGradientChain_succ, heq.fderiv_eq]
     exact fderiv_smoothField k u phi x hx
 
-/-- Where the closed bump ball stays in `Ω`, the derivative at `x` of the gradient of the
-mollified value of `u ∈ W^{2,p}(Ω)`, its Hessian operator, is the mollified weak Hessian. -/
+/-- Where the closed bump ball stays in $`\Omega`, the derivative at {lean}`x` of the gradient of
+the mollified value of $`u \in W^{2,p}(\Omega)`, its Hessian operator, is the mollified weak
+Hessian. -/
 theorem fderiv_gradient_smoothField_value (u : Wkp mu Omega p 2) (phi : ContDiffBump (0 : E))
     {x : E} (hx : Metric.closedBall x phi.rOut ⊆ Omega) :
     fderiv ℝ (∇ (smoothField phi (value 2 u))) x = smoothField phi (iteratedGradient 1 u) x := by
@@ -339,8 +347,8 @@ theorem fderiv_gradient_smoothField_value (u : Wkp mu Omega p 2) (phi : ContDiff
     iteratedGradientChain_smoothField_value 1 u phi x hx
 
 omit [Fact (1 ≤ p)] in
-/-- The classical order-`k+1` derivative of a mollified Sobolev function is bounded by the
-essential supremum of its weak derivative wherever the closed bump ball stays in `Ω`. -/
+/-- The classical order-$`k+1` derivative of a mollified Sobolev function is bounded by the
+essential supremum of its weak derivative wherever the closed bump ball stays in $`\Omega`. -/
 theorem norm_iteratedGradientChain_smoothField_value_top_le (k : ℕ)
     (u : Wkp mu Omega ∞ (k + 1)) (phi : ContDiffBump (0 : E)) (x : E)
     (hx : Metric.closedBall x phi.rOut ⊆ Omega) :
@@ -349,9 +357,10 @@ theorem norm_iteratedGradientChain_smoothField_value_top_le (k : ℕ)
   rw [iteratedGradientChain_smoothField_value k u phi x hx]
   exact norm_smoothField_top_le phi _ x
 
-/-- On any set `s` with a positive thickening contained in `Ω`, the classical order-`k+1`
-iterated gradient of `smoothField (phi i) (value (k + 1) u)` eventually agrees on `s` with
-`smoothField (phi i) (iteratedGradient k u)`, for `u ∈ W^{k+1,p}(Ω)`. -/
+/-- On any set {lean}`s` with a positive thickening contained in $`\Omega`, the classical
+order-$`k+1` iterated gradient of {lean}`fun i ↦ smoothField (phi i) (value (k + 1) u)` eventually
+agrees on {lean}`s` with {lean}`fun i ↦ smoothField (phi i) (iteratedGradient k u)`, for
+$`u \in W^{k+1,p}(\Omega)`. -/
 theorem eventually_eqOn_iteratedGradientChain_smoothField_value
     (k : ℕ) (u : Wkp mu Omega p (k + 1))
     {I : Type*} {l : Filter I} {phi : I → ContDiffBump (0 : E)}
@@ -366,9 +375,10 @@ theorem eventually_eqOn_iteratedGradientChain_smoothField_value
     ⟨x, hx, (Metric.mem_closedBall.mp hy).trans_lt hi⟩)
 
 omit [Fact (1 ≤ p)] in
-/-- **Mollification of a continuous representative.** If `f ∈ Lᵖ(Ω)` agrees almost everywhere on
-`Ω` with `v`, the ball of radius `phi.rOut` about `x` lies in `Ω`, and `v` stays within `ε` of
-`v x` on that ball, then the mollification `smoothField phi f` stays within `ε` of `v x` at `x`. -/
+/-- *Mollification of a continuous representative.* If $`f \in L^p(\Omega)` agrees almost everywhere
+on $`\Omega` with {lean}`v`, the ball of radius {lean}`phi.rOut` about {lean}`x` lies in $`\Omega`,
+and {lean}`v` stays within {lean}`ε` of {lean}`v x` on that ball, then the mollification
+{lean}`smoothField phi f` stays within {lean}`ε` of {lean}`v x` at {lean}`x`. -/
 theorem dist_smoothField_le {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     [CompleteSpace F] (phi : ContDiffBump (0 : E)) {f : Lp F p (mu.restrict Omega)} {v : E → F}
     (hfv : f =ᵐ[mu.restrict Omega] v) {x : E} {ε : ℝ}
@@ -391,10 +401,10 @@ theorem dist_smoothField_le {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ 
     exact hv y hy
 
 omit [Fact (1 ≤ p)] in
-/-- **Uniform convergence of mollifications.** If `Ω` is bounded and `f ∈ Lᵖ(Ω)` agrees almost
-everywhere on `Ω` with `v` continuous on `closure Ω`, then as the bump radii tend to zero the
-mollifications `smoothField (phi i) f` converge to `v` uniformly on the points whose closed bump
-ball lies in `Ω`. -/
+/-- *Uniform convergence of mollifications.* If $`\Omega` is bounded and $`f \in L^p(\Omega)` agrees
+almost everywhere on $`\Omega` with {lean}`v` continuous on $`\operatorname{closure}(\Omega)`, then
+as the bump radii tend to zero the mollifications {lean}`fun i ↦ smoothField (phi i) f` converge to
+{lean}`v` uniformly on the points whose closed bump ball lies in $`\Omega`. -/
 theorem eventually_dist_smoothField_le {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] [CompleteSpace F] (hΩb : Bornology.IsBounded (Omega : Set E))
     {f : Lp F p (mu.restrict Omega)} {v : E → F} (hfv : f =ᵐ[mu.restrict Omega] v)

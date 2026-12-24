@@ -16,79 +16,88 @@ import TauCeti.Analysis.Sobolev.Wkp.ChangeOfVariables
 import TauCeti.Analysis.Sobolev.Wkp.Interpolation
 import TauCeti.Analysis.Sobolev.WeakDeriv.Symmetry
 import TauCeti.MeasureTheory.Function.Lp.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Odd reflection of second-order Sobolev functions across a hyperplane
 
-Let `H = {x | a < x.fst}` be a half-space of the Euclidean product `ℝ × E`, let
-`ρ (t, y) = (2a - t, y)` be the reflection in its boundary hyperplane `{a} × E`, and let
-`R (s, z) = (-s, z)` be the linear part of `ρ`. For every `1 ≤ p ≤ ∞`, this file proves that the
-odd reflection of a function `u ∈ W^{2,p}(H)` whose first-order part lies in `W^{1,p}_0(H)`,
+Let $`H = \{(t, y) \mid a < t\}` be a half-space of the Euclidean product $`\mathbb{R} \times E`,
+let $`\rho (t, y) = (2a - t, y)` be the reflection in its boundary hyperplane $`\{a\} \times E`, and
+let $`R(s, z) = (-s, z)` be the linear part of $`\rho`. For every $`1 \le p \le \infty`, this file
+proves that the odd reflection of a function $`u \in W^{2,p}(H)` whose first-order part lies in
+$`W^{1,p}_0(H)`,
 
-`v = u` on `H`, `v = -u ∘ ρ` on the other side,
+$`v = u` on $`H`, $`v = -u \circ \rho` on the other side,
 
-lies in `W^{2,p}(ℝ × E)`, with weak Hessian `D²u` on `H` and `-R ∘ D²u (ρ x) ∘ R` on the other
-side (`TauCeti.Wkp.exists_value_ae_eq_sub_comp_normalReflection`). The zero boundary condition
-cannot be dropped: the odd reflection of a function with nonzero trace jumps across the
-hyperplane.
+lies in $`W^{2,p}(\mathbb{R} \times E)`, with weak Hessian $`D^2u` on $`H` and
+$`-R \circ D^2u(\rho(x)) \circ R` on the other side
+({forward}`TauCeti.Wkp.exists_value_ae_eq_sub_comp_normalReflection`). The zero boundary condition
+cannot be dropped: the odd reflection of a function with nonzero trace jumps across the hyperplane.
 
-Since `R` is an orthogonal involution, the Laplacian of `v` is the odd reflection of the
-Laplacian of `u`, and `D²v` has the same `Lᵖ` norm on `H` as `D²u`. This is how whole-space
-estimates for strong solutions of `Δu = f` transfer to solutions on a half-space vanishing on the
+Since $`R` is an orthogonal involution, the Laplacian of $`v` is the odd reflection of the Laplacian
+of $`u`, and $`D^2v` has the same $`L^p` norm on $`H` as $`D^2u`. This is how whole-space estimates
+for strong solutions of $`\Delta u = f` transfer to solutions on a half-space vanishing on the
 boundary hyperplane.
 
-The same holds for a half-space `{x | c < ⟪x, ν⟫}`, `ν ≠ 0`, of any finite-dimensional real inner
-product space, with `ρ` the reflection in its boundary hyperplane (`TauCeti.hyperplaneReflection`)
-and `R = (ℝ ∙ ν)ᗮ.reflection` its linear part
-(`TauCeti.Wkp.exists_value_ae_eq_sub_comp_hyperplaneReflection`): linear isometric coordinates
-`x ↦ (⟪x, ν / ‖ν‖⟫, x - ⟪x, ν / ‖ν‖⟫ ν / ‖ν‖)` (`TauCeti.lineOrthogonalIsometry`) carry the
-half-space and its reflection to the model ones
-(`TauCeti.lineOrthogonalIsometry_symm_hyperplaneReflection`), and `W^{2,p}` is transported along
-them (`TauCeti.Wkp.compLinearIsometryEquiv`).
+The same holds for a half-space $`\{x \mid c < \langle x, \nu \rangle\}`, $`\nu \ne 0`, of any
+finite-dimensional real inner product space, with $`\rho` the reflection in its boundary hyperplane
+({name}`TauCeti.hyperplaneReflection`) and $`R`, the reflection {name}`Submodule.reflection` in
+$`(\mathbb{R} \nu)^\perp`, its linear part
+({forward}`TauCeti.Wkp.exists_value_ae_eq_sub_comp_hyperplaneReflection`): linear isometric
+coordinates
+$`x \mapsto (\langle x, \nu / \|\nu\| \rangle, x - \langle x, \nu / \|\nu\| \rangle \nu / \|\nu\|)`
+({name}`TauCeti.lineOrthogonalIsometry`) carry the half-space and its reflection to the model ones
+({name}`TauCeti.lineOrthogonalIsometry_symm_hyperplaneReflection`), and $`W^{2,p}` is transported
+along them ({name}`TauCeti.Wkp.compLinearIsometryEquiv`).
 
 ## The argument
 
-The zero extension of the first-order part of `u` is a Sobolev function on the whole space
-(`TauCeti.W1p0.extendByZeroL`), and so is its composition with `ρ`
-(`TauCeti.HasWeakFDerivOn.comp_normalReflection`); their difference is `v`. Its derivative in the
-normal direction `ν = (1, 0)` is the even reflection of `∂_ν u`, a Sobolev function by
-`TauCeti.HasWeakFDerivOn.add_comp_normalReflection`. Its derivative in a tangential direction
-`τ` is the odd reflection of `∂_τ u`. Tangential derivatives of an odd reflection need no
-boundary condition (`TauCeti.HasWeakFDerivOn.hasWeakLineDerivOn_sub_comp_normalReflection`), and
-the normal derivative of `∂_τ v` is `∂_τ ∂_ν v` because weak derivatives commute
-(`TauCeti.HasWeakLineDerivOn.comm`). So every first derivative of `v` lies in `W^{1,p}`, and
-`v ∈ W^{2,p}` (`TauCeti.Wkp.exists_value_eq_iff_forall_exists_hasWeakLineDerivOn`). Uniqueness of
-weak derivatives identifies the entries of `D²v` along an orthonormal basis adapted to the
-hyperplane, using the symmetry of the weak Hessian of `u`
-(`TauCeti.Wkp.inner_iteratedGradient_one_apply_ae_eq`).
+The zero extension of the first-order part of $`u` is a Sobolev function on the whole space
+({name}`TauCeti.W1p0.extendByZeroL`), and so is its composition with $`\rho`
+({name}`TauCeti.HasWeakFDerivOn.comp_normalReflection`); their difference is $`v`. Its derivative in
+the normal direction $`\nu = (1, 0)` is the even reflection of $`\partial_\nu u`, a Sobolev function
+by {name}`TauCeti.HasWeakFDerivOn.add_comp_normalReflection`. Its derivative in a tangential
+direction $`\tau` is the odd reflection of $`\partial_\tau u`. Tangential derivatives of an odd
+reflection need no boundary condition
+({name}`TauCeti.HasWeakFDerivOn.hasWeakLineDerivOn_sub_comp_normalReflection`), and the normal
+derivative of $`\partial_\tau v` is $`\partial_\tau \partial_\nu v` because weak derivatives commute
+({name}`TauCeti.HasWeakLineDerivOn.comm`). So every first derivative of $`v` lies in $`W^{1,p}`, and
+$`v \in W^{2,p}` ({name}`TauCeti.Wkp.exists_value_eq_iff_forall_exists_hasWeakLineDerivOn`).
+Uniqueness of weak derivatives identifies the entries of $`D^2v` along an orthonormal basis adapted
+to the hyperplane, using the symmetry of the weak Hessian of $`u`
+({name}`TauCeti.Wkp.inner_iteratedGradient_one_apply_ae_eq`).
 
 ## Main declarations
 
-* `TauCeti.Wkp.exists_value_ae_eq_sub_comp_normalReflection`: the odd reflection of a function
-  in `W^{2,p}(H)` with first-order part in `W^{1,p}_0(H)` lies in `W^{2,p}(ℝ × E)`.
-* `TauCeti.Wkp.exists_value_ae_eq_sub_comp_hyperplaneReflection`: the same across an arbitrary
-  hyperplane of a finite-dimensional real inner product space.
-* `TauCeti.Wkp.restrictSubCompHyperplaneReflectionL`: the bounded odd-part operator
-  `w ↦ (w - w ∘ ρ)|_H` from `W^{k,p}` of the whole space to `W^{k,p}(H)`, with its value
-  `TauCeti.Wkp.value_restrictSubCompHyperplaneReflectionL_ae`. Every `u ∈ W^{2,p}(H)` vanishing on
-  the boundary hyperplane is in its range
-  (`TauCeti.Wkp.exists_restrictSubCompHyperplaneReflectionL_eq`).
-* `TauCeti.Wkp.exists_restrictL_eq_and_norm_value_le_and_norm_iteratedGradient_le`: the odd
-  reflection restricts to `u` on the half-space, and its value and weak Hessian have at most twice
-  the `Lᵖ` norms of those of `u`.
-* `TauCeti.Wkp.norm_iteratedGradient_lowerOrder_le_of_inner_lt`: the interpolation inequality
-  `‖∇u‖_p ≤ ε ‖D²u‖_p + (4 n² / ε) ‖u‖_p` on a half-space `H = {x | c < ⟪x, ν⟫}` for
-  `u ∈ W^{2,p}(H)` vanishing on the boundary hyperplane. The whole-space inequality
-  `TauCeti.Wkp.norm_iteratedGradient_lowerOrder_le` is applied to the odd reflection of `u`, whose
-  value and Hessian have at most twice the norms of those of `u` on `H`, and whose gradient agrees
-  with that of `u` on `H`.
+* {forward}`TauCeti.Wkp.exists_value_ae_eq_sub_comp_normalReflection`: the odd reflection of a
+  function in $`W^{2,p}(H)` with first-order part in $`W^{1,p}_0(H)` lies in
+  $`W^{2,p}(\mathbb{R} \times E)`.
+* {forward}`TauCeti.Wkp.exists_value_ae_eq_sub_comp_hyperplaneReflection`: the same across an
+  arbitrary hyperplane of a finite-dimensional real inner product space.
+* {forward}`TauCeti.Wkp.restrictSubCompHyperplaneReflectionL`: the bounded odd-part operator
+  $`w \mapsto (w - w \circ \rho)|_H` from $`W^{k,p}` of the whole space to $`W^{k,p}(H)`, with its
+  value {forward}`TauCeti.Wkp.value_restrictSubCompHyperplaneReflectionL_ae`. Every
+  $`u \in W^{2,p}(H)` vanishing on the boundary hyperplane is in its range
+  ({forward}`TauCeti.Wkp.exists_restrictSubCompHyperplaneReflectionL_eq`).
+* {forward}`TauCeti.Wkp.exists_restrictL_eq_and_norm_value_le_and_norm_iteratedGradient_le`: the odd
+  reflection restricts to $`u` on the half-space, and its value and weak Hessian have at most twice
+  the $`L^p` norms of those of $`u`.
+* {forward}`TauCeti.Wkp.norm_iteratedGradient_lowerOrder_le_of_inner_lt`: the interpolation
+  inequality $`\|\nabla u\|_p \le \varepsilon \|D^2u\|_p + (4 n^2 / \varepsilon) \|u\|_p` on a
+  half-space $`H = \{x \mid c < \langle x, \nu \rangle\}` for $`u \in W^{2,p}(H)` vanishing on the
+  boundary hyperplane. The whole-space inequality
+  {name}`TauCeti.Wkp.norm_iteratedGradient_lowerOrder_le` is applied to the odd reflection of $`u`,
+  whose value and Hessian have at most twice the norms of those of $`u` on $`H`, and whose gradient
+  agrees with that of $`u` on $`H`.
 
 ## References
 
-* H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*,
+* H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_,
   Lemma 9.2 (extension by reflection across a hyperplane).
-* L. C. Evans, *Partial Differential Equations*, §5.4 (extension by reflection).
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* L. C. Evans, _Partial Differential Equations_, §5.4 (extension by reflection).
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 7.28 (interpolation inequalities).
 -/
 
@@ -109,9 +118,10 @@ section Construction
 variable {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- Splitting a direction `v` into its normal and tangential parts, the pairing of `w - R w'`
-with `v` is `v.fst (⟪w, ν⟫ + ⟪w', ν⟫) + (⟪w, τ⟫ - ⟪w', τ⟫)`, where `ν = (1, 0)` and
-`τ = (0, v.snd)`. -/
+/-- Splitting a direction {lean}`v` into its normal and tangential parts, the pairing of
+$`w - R(w')` with {lean}`v` is
+$`\operatorname{fst}(v) (\langle w, \nu \rangle + \langle w', \nu \rangle) + (\langle w, \tau \rangle - \langle w', \tau \rangle)`,
+where $`\nu = (1, 0)` and $`\tau = (0, \operatorname{snd}(v))`. -/
 private theorem inner_sub_normalLinearReflection_eq (w w' v : WithLp 2 (ℝ × E)) :
     ⟪w - normalLinearReflection E w', v⟫_ℝ =
       v.fst * (⟪w, WithLp.toLp 2 ((1 : ℝ), (0 : E))⟫_ℝ +
@@ -122,8 +132,8 @@ private theorem inner_sub_normalLinearReflection_eq (w w' v : WithLp 2 (ℝ × E
   obtain ⟨⟨t, z⟩⟩ := v
   simp [WithLp.prod_inner_apply, inner_sub_left, ← WithLp.toLp_sub]
 
-/-- The odd reflection `f - f ∘ ρ` of a function `f` with weak gradient `G` has weak gradient
-`G - R (G ∘ ρ)`. -/
+/-- The odd reflection $`f - f \circ \rho` of a function {lean}`f` with weak gradient {lean}`G` has
+weak gradient $`G - R (G \circ \rho)`. -/
 private theorem hasWeakFDerivOn_sub_comp_normalReflection_innerSL {a : ℝ}
     {f : WithLp 2 (ℝ × E) → ℝ} {G : WithLp 2 (ℝ × E) → WithLp 2 (ℝ × E)}
     (hfG : HasWeakFDerivOn volume ⊤ f fun x => innerSL ℝ (G x)) :
@@ -132,8 +142,8 @@ private theorem hasWeakFDerivOn_sub_comp_normalReflection_innerSL {a : ℝ}
   (hfG.sub hfG.comp_normalReflection).congr_ae_deriv
     (Eventually.of_forall fun x => by simp only [Pi.sub_apply, map_sub])
 
-/-- The normal component of the gradient of an odd reflection: the sum of `⟪G, ν⟫` and its
-reflection has weak gradient given by the even reflection of `D ν`. -/
+/-- The normal component of the gradient of an odd reflection: the sum of $`\langle G, \nu \rangle`
+and its reflection has weak gradient given by the even reflection of $`D \nu`. -/
 private theorem hasWeakFDerivOn_inner_normal_add_comp_normalReflection {a : ℝ}
     {G : WithLp 2 (ℝ × E) → WithLp 2 (ℝ × E)}
     {D : WithLp 2 (ℝ × E) → WithLp 2 (ℝ × E) →L[ℝ] WithLp 2 (ℝ × E)}
@@ -152,7 +162,7 @@ private theorem hasWeakFDerivOn_inner_normal_add_comp_normalReflection {a : ℝ}
     (fun x hx => by simp [hD0 x hx])
 
 /-- A tangential component of the gradient of an odd reflection is itself an odd reflection, and
-its tangential derivatives are odd reflections of those of `D`. -/
+its tangential derivatives are odd reflections of those of {lean}`D`. -/
 private theorem hasWeakLineDerivOn_inner_tangent_sub_comp_normalReflection {a : ℝ}
     {G : WithLp 2 (ℝ × E) → WithLp 2 (ℝ × E)}
     {D : WithLp 2 (ℝ × E) → WithLp 2 (ℝ × E) →L[ℝ] WithLp 2 (ℝ × E)}
@@ -172,7 +182,7 @@ private theorem hasWeakLineDerivOn_inner_tangent_sub_comp_normalReflection {a : 
     (fun x hx => by simp [hG0 x hx]) (fun x hx => by simp [hD0 x hx]) rfl
 
 /-- The normal derivative of a tangential component of the gradient of an odd reflection is the
-even reflection of `D ν` paired with the tangential direction: weak derivatives commute. -/
+even reflection of $`D \nu` paired with the tangential direction: weak derivatives commute. -/
 private theorem hasWeakLineDerivOn_inner_tangent_sub_comp_normalReflection_normal {a : ℝ}
     {f : WithLp 2 (ℝ × E) → ℝ} {G : WithLp 2 (ℝ × E) → WithLp 2 (ℝ × E)}
     {D : WithLp 2 (ℝ × E) → WithLp 2 (ℝ × E) →L[ℝ] WithLp 2 (ℝ × E)}
@@ -200,7 +210,7 @@ private theorem hasWeakLineDerivOn_inner_tangent_sub_comp_normalReflection_norma
     h₁.comm (h4.hasWeakLineDerivOn (WithLp.toLp 2 ((0 : ℝ), y))) h₂
 
 /-- The normal derivative of the odd reflection's gradient pairing: the even reflection of
-`⟪G, ν⟫` is a first-order Sobolev function. -/
+$`\langle G, \nu \rangle` is a first-order Sobolev function. -/
 private theorem exists_wkp_one_value_ae_eq_inner_normal_add_comp_normalReflection {a : ℝ}
     {G : WithLp 2 (ℝ × E) → WithLp 2 (ℝ × E)}
     {D : WithLp 2 (ℝ × E) → WithLp 2 (ℝ × E) →L[ℝ] WithLp 2 (ℝ × E)}
@@ -277,10 +287,10 @@ private theorem exists_wkp_one_value_ae_eq_inner_tangent_sub_comp_normalReflecti
   rw [Measure.ae_restrict_coe_opens_top] at h
   exact h
 
-/-- The odd reflection `f - f ∘ ρ` is the value of an element `W` of `W^{2,p}` whenever the
-components of its gradient `G - R (G ∘ ρ)` are the values of first-order Sobolev functions, namely
-`N` in the normal direction and `T y` in the tangential directions. Its weak gradient is then
-`G - R (G ∘ ρ)`. -/
+/-- The odd reflection $`f - f \circ \rho` is the value of an element $`W` of $`W^{2,p}` whenever
+the components of its gradient $`G - R (G \circ \rho)` are the values of first-order Sobolev
+functions, namely {lean}`N` in the normal direction and $`T(y)` in the tangential directions. Its
+weak gradient is then $`G - R (G \circ \rho)`. -/
 private theorem exists_wkp_two_value_ae_eq_sub_comp_normalReflection {a : ℝ}
     {f : WithLp 2 (ℝ × E) → ℝ} {G : WithLp 2 (ℝ × E) → WithLp 2 (ℝ × E)}
     (hf : MemLp f p volume)
@@ -321,8 +331,8 @@ private theorem exists_wkp_two_value_ae_eq_sub_comp_normalReflection {a : ℝ}
   exact ext_inner_right ℝ fun v => by
     simpa only [innerSL_apply_apply] using DFunLike.congr_fun hx v
 
-/-- Each entry of the weak Hessian of `W` is a weak derivative of a component of its weak
-gradient `G - R (G ∘ ρ)`. -/
+/-- Each entry of the weak Hessian of {lean}`W` is a weak derivative of a component of its weak
+gradient $`G - R (G \circ \rho)`. -/
 private theorem hasWeakLineDerivOn_inner_iteratedGradient_one {a : ℝ}
     {G : WithLp 2 (ℝ × E) → WithLp 2 (ℝ × E)}
     (W : Wkp (volume : Measure (WithLp 2 (ℝ × E))) ⊤ p 2)
@@ -446,11 +456,13 @@ private theorem ae_inner_iteratedGradient_tangent_eq {a : ℝ}
     inner_sub_left, inner_normalLinearReflection_left_eq_right]
   rw [h2, h3]
 
-/-- **The odd reflection of second-order data.** Let `f`, `G` and `D` vanish off the half-space
-`{x | a < x.fst}` and lie in `Lᵖ`, let `G` be the weak gradient of `f` on the whole space, let
-`x ↦ D x c` be the weak gradient of the component `⟪G, c⟫` on the half-space for every `c`, and
-let `D` be symmetric. Then the odd reflection `x ↦ f x - f (ρ x)` is the value of a function in
-`W^{2,p}(ℝ × E)` whose weak Hessian is `x ↦ D x - R ∘ D (ρ x) ∘ R`. -/
+/-- *The odd reflection of second-order data.* Let {lean}`f`, {lean}`G` and {lean}`D` vanish off the
+half-space {lean}`{x : WithLp 2 (ℝ × E) | a < x.fst}` and lie in $`L^p`, let {lean}`G` be the weak
+gradient of {lean}`f` on the whole space, let $`x \mapsto D x c` be the weak gradient of the
+component $`\langle G, c \rangle` on the half-space for every $`c`, and let {lean}`D` be symmetric.
+Then the odd reflection $`x \mapsto f(x) - f(\rho(x))` is the value of a function in
+$`W^{2,p}(\mathbb{R} \times E)` whose weak Hessian is
+$`x \mapsto D(x) - R \circ D(\rho(x)) \circ R`. -/
 private theorem exists_wkp_two_sub_comp_normalReflection {a : ℝ}
     {f : WithLp 2 (ℝ × E) → ℝ} {G : WithLp 2 (ℝ × E) → WithLp 2 (ℝ × E)}
     {D : WithLp 2 (ℝ × E) → WithLp 2 (ℝ × E) →L[ℝ] WithLp 2 (ℝ × E)}
@@ -487,12 +499,13 @@ private theorem exists_wkp_two_sub_comp_normalReflection {a : ℝ}
     (fun y => ae_inner_iteratedGradient_normal_tangent_eq (h6 y) (hcomp _ _))
     fun y z => ae_inner_iteratedGradient_tangent_eq (h5 y z) hsymm (hcomp _ _)
 
-/-- **Odd reflection of a second-order Sobolev function with zero boundary values.** Let
-`u ∈ W^{2,p}(H)` on the half-space `H = {x | a < x.fst}` of `ℝ × E` have first-order part in
-`W^{1,p}_0(H)`. Then the odd reflection of `u` across the boundary hyperplane, equal to `u` on `H`
-and to `-u ∘ ρ` on the other side, lies in `W^{2,p}(ℝ × E)`, and its weak Hessian is `D²u` on `H`
-and `-R ∘ D²u (ρ x) ∘ R` on the other side. Here `ρ (t, y) = (2a - t, y)` is the reflection in
-`{a} × E` and `R (s, z) = (-s, z)` its linear part. -/
+/-- *Odd reflection of a second-order Sobolev function with zero boundary values.* Let
+$`u \in W^{2,p}(H)` on the half-space $`H = \{(t, y) \mid a < t\}` of $`\mathbb{R} \times E` have
+first-order part in $`W^{1,p}_0(H)`. Then the odd reflection of {lean}`u` across the boundary
+hyperplane, equal to {lean}`u` on $`H` and to $`-u \circ \rho` on the other side, lies in
+$`W^{2,p}(\mathbb{R} \times E)`, and its weak Hessian is $`D^2u` on $`H` and
+$`-R \circ D^2u(\rho(x)) \circ R` on the other side. Here $`\rho (t, y) = (2a - t, y)` is the
+reflection in $`\{a\} \times E` and $`R(s, z) = (-s, z)` its linear part. -/
 theorem Wkp.exists_value_ae_eq_sub_comp_normalReflection {a : ℝ}
     (u : Wkp (volume : Measure (WithLp 2 (ℝ × E))) (normalHalfSpace a) p 2)
     (hu : Wkp.firstOrder 1 u ∈ w1p0Submodule volume (normalHalfSpace a) p) :
@@ -567,9 +580,9 @@ variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDim
 
 variable [MeasurableSpace F] [BorelSpace F] {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- The transport `u' = u ∘ e⁻¹` of `u ∈ W^{2,p}(H)` along a linear isometry `e` carrying `H` to
-`W`, extended by zero off `W` and read at `e x`, is `u` extended by zero off `H`, and similarly for
-its Hessian, conjugated by `e`. -/
+/-- The transport $`u' = u \circ e^{-1}` of $`u \in W^{2,p}(H)` along a linear isometry {lean}`e`
+carrying {lean}`H` to {lean}`W`, extended by zero off {lean}`W` and read at $`e(x)`, is {lean}`u`
+extended by zero off {lean}`H`, and similarly for its Hessian, conjugated by {lean}`e`. -/
 private theorem ae_indicator_compLinearIsometryEquiv {G : Type*}
     [NormedAddCommGroup G] [InnerProductSpace ℝ G] [FiniteDimensional ℝ G] [MeasurableSpace G]
     [BorelSpace G] {e : F ≃ₗᵢ[ℝ] G} (he : MeasurePreserving e volume volume)
@@ -600,11 +613,13 @@ private theorem ae_indicator_compLinearIsometryEquiv {G : Type*}
       ext v
       simp
 
-/-- **Odd reflection across an arbitrary hyperplane.** Let `H = {x | c < ⟪x, ν⟫}` with
-`ν ≠ 0`, let `ρ` be the reflection in its boundary hyperplane and `R = (ℝ ∙ ν)ᗮ.reflection`
-its linear part. If `u ∈ W^{2,p}(H)` has first-order part in `W^{1,p}_0(H)`, its odd
-reflection, equal to `u` on `H` and to `-u ∘ ρ` on the other side, lies in `W^{2,p}` of the
-whole space, with weak Hessian `D²u` on `H` and `-R ∘ D²u (ρ x) ∘ R` on the other side. -/
+/-- *Odd reflection across an arbitrary hyperplane.* Let
+$`H = \{x \mid c < \langle x, \nu \rangle\}` with $`\nu \ne 0`, let $`\rho` be the reflection in its
+boundary hyperplane and $`R`, the reflection {name}`Submodule.reflection` in
+$`(\mathbb{R} \nu)^\perp`, its linear part. If $`u \in W^{2,p}(H)` has first-order part in
+$`W^{1,p}_0(H)`, its odd reflection, equal to {lean}`u` on {lean}`H` and to $`-u \circ \rho` on the
+other side, lies in $`W^{2,p}` of the whole space, with weak Hessian $`D^2u` on {lean}`H` and
+$`-R \circ D^2u(\rho(x)) \circ R` on the other side. -/
 theorem Wkp.exists_value_ae_eq_sub_comp_hyperplaneReflection {ν : F} (hν : ν ≠ 0) {c : ℝ}
     {H : Opens F} (hH : ∀ x, x ∈ H ↔ c < ⟪x, ν⟫_ℝ) (u : Wkp (volume : Measure F) H p 2)
     (hu : Wkp.firstOrder 1 u ∈ w1p0Submodule volume H p) :
@@ -675,16 +690,17 @@ private theorem isChangeOfVariables_hyperplaneReflection (k : ℕ) (ν : F) (c :
     Wkp.IsChangeOfVariables k ⊤ ⊤ (hyperplaneReflection ν c ∘ id) 1 1 :=
   (Wkp.IsChangeOfVariables.id k ⊤).affineIsometryEquiv_comp _ fun _ _ => trivial
 
-/-- **The odd part across a hyperplane**, restricted to a half-space: the bounded operator
-`w ↦ (w - w ∘ ρ)|_H` from `W^{k,p}` of the whole space to `W^{k,p}(H)`, where `ρ` is the
-reflection in the hyperplane `{x | ⟪x, ν⟫ = c}`. Its value is
-`TauCeti.Wkp.value_restrictSubCompHyperplaneReflectionL_ae`. -/
+/-- *The odd part across a hyperplane*, restricted to a half-space: the bounded operator
+$`w \mapsto (w - w \circ \rho)|_H` from $`W^{k,p}` of the whole space to $`W^{k,p}(H)`, where
+$`\rho` is the reflection in the hyperplane $`\{x \mid \langle x, \nu \rangle = c\}`. Its value is
+{forward}`TauCeti.Wkp.value_restrictSubCompHyperplaneReflectionL_ae`. -/
 def Wkp.restrictSubCompHyperplaneReflectionL (k : ℕ) (ν : F) (c : ℝ) (H : Opens F) :
     Wkp (volume : Measure F) ⊤ p k →L[ℝ] Wkp (volume : Measure F) H p k :=
   (Wkp.restrictL (le_top : H ≤ ⊤) k).comp
     (ContinuousLinearMap.id ℝ _ - Wkp.compL (isChangeOfVariables_hyperplaneReflection k ν c))
 
-/-- The value of `Wkp.restrictSubCompHyperplaneReflectionL k ν c H w` is `w - w ∘ ρ` on `H`. -/
+/-- The value of {lean}`Wkp.restrictSubCompHyperplaneReflectionL k ν c H w` is $`w - w \circ \rho`
+on {lean}`H`. -/
 theorem Wkp.value_restrictSubCompHyperplaneReflectionL_ae (k : ℕ) (ν : F) (c : ℝ) (H : Opens F)
     (w : Wkp (volume : Measure F) ⊤ p k) :
     (Wkp.value k (Wkp.restrictSubCompHyperplaneReflectionL k ν c H w) : F → ℝ)
@@ -699,9 +715,10 @@ theorem Wkp.value_restrictSubCompHyperplaneReflectionL_ae (k : ℕ) (ν : F) (c 
   simp only [Wkp.restrictSubCompHyperplaneReflectionL, ContinuousLinearMap.comp_apply, sub_apply,
     ContinuousLinearMap.id_apply, h1, h2, Pi.sub_apply, h3, Function.comp_id]
 
-/-- Every `u ∈ W^{2,p}(H)` vanishing on the boundary of `H = {x | c < ⟪x, ν⟫}`, `ν ≠ 0`, is the
-odd part `(w - w ∘ ρ)|_H` of a whole-space function `w`, namely half of its odd reflection
-(`TauCeti.Wkp.exists_value_ae_eq_sub_comp_hyperplaneReflection`). -/
+/-- Every $`u \in W^{2,p}(H)` vanishing on the boundary of
+$`H = \{x \mid c < \langle x, \nu \rangle\}`, $`\nu \ne 0`, is the odd part $`(w - w \circ \rho)|_H`
+of a whole-space function $`w`, namely half of its odd reflection
+({name}`TauCeti.Wkp.exists_value_ae_eq_sub_comp_hyperplaneReflection`). -/
 theorem Wkp.exists_restrictSubCompHyperplaneReflectionL_eq {ν : F} (hν : ν ≠ 0) {c : ℝ}
     {H : Opens F} (hH : ∀ x, x ∈ H ↔ c < ⟪x, ν⟫_ℝ) (u : Wkp (volume : Measure F) H p 2)
     (hu : Wkp.firstOrder 1 u ∈ w1p0Submodule volume H p) :
@@ -724,8 +741,8 @@ theorem Wkp.exists_restrictSubCompHyperplaneReflectionL_eq {ν : F} (hν : ν �
   ring
 
 omit [Fact (1 ≤ p)] in
-/-- An `Lᵖ` class on the whole space, represented by `f'`, whose `eLpNorm` is at most twice that of
-an `Lᵖ` class `g` on `H` has at most twice the norm of `g`. -/
+/-- An $`L^p` class on the whole space, represented by {lean}`f'`, whose {name}`eLpNorm` is at most
+twice that of an $`L^p` class {lean}`g` on {lean}`H` has at most twice the norm of {lean}`g`. -/
 private theorem norm_le_two_mul_of_eLpNorm_le {G : Type*} [NormedAddCommGroup G] {H : Opens F}
     {f : Lp G p (volume.restrict ((⊤ : Opens F) : Set F))}
     {g : Lp G p (volume.restrict (H : Set F))}
@@ -737,8 +754,9 @@ private theorem norm_le_two_mul_of_eLpNorm_le {G : Type*} [NormedAddCommGroup G]
     (Lp.eLpNorm_ne_top _)) h).trans_eq ?_
   rw [ENNReal.toReal_mul, ENNReal.toReal_ofNat]
 
-/-- If the weak Hessian of `w` is the odd reflection `1_H D²u - R ∘ (1_H D²u) ∘ ρ ∘ R` of that of
-`u`, its `Lᵖ` norm is at most twice that of `D²u` on `H`. -/
+/-- If the weak Hessian of {lean}`w` is the odd reflection
+$`1_H D^2u - R \circ (1_H D^2u) \circ \rho \circ R` of that of {lean}`u`, its $`L^p` norm is at most
+twice that of $`D^2u` on {lean}`H`. -/
 private theorem norm_iteratedGradient_le_of_ae_eq_sub_comp_hyperplaneReflection {ν : F} {c : ℝ}
     {H : Opens F} (u : Wkp (volume : Measure F) H p 2)
     {w : Wkp (volume : Measure F) ⊤ p 2}
@@ -776,10 +794,10 @@ private theorem norm_iteratedGradient_le_of_ae_eq_sub_comp_hyperplaneReflection 
   exact norm_le_two_mul_of_eLpNorm_le hwD'
     ((h.trans (add_le_add_right hRD _)).trans_eq (two_mul _).symm)
 
-/-- **The odd reflection and its norms.** Let `H = {x | c < ⟪x, ν⟫}` with `ν ≠ 0`. Every
-`u ∈ W^{2,p}(H)` whose first-order part lies in `W^{1,p}_0(H)` is the restriction to `H` of some
-`w ∈ W^{2,p}` of the whole space, its odd reflection, whose value and weak Hessian have at most
-twice the `Lᵖ` norms of those of `u`. -/
+/-- *The odd reflection and its norms.* Let $`H = \{x \mid c < \langle x, \nu \rangle\}` with
+$`\nu \ne 0`. Every $`u \in W^{2,p}(H)` whose first-order part lies in $`W^{1,p}_0(H)` is the
+restriction to {lean}`H` of some $`w \in W^{2,p}` of the whole space, its odd reflection, whose
+value and weak Hessian have at most twice the $`L^p` norms of those of {lean}`u`. -/
 theorem Wkp.exists_restrictL_eq_and_norm_value_le_and_norm_iteratedGradient_le {ν : F}
     (hν : ν ≠ 0) {c : ℝ} {H : Opens F} (hH : ∀ x, x ∈ H ↔ c < ⟪x, ν⟫_ℝ)
     (u : Wkp (volume : Measure F) H p 2) (hu : Wkp.firstOrder 1 u ∈ w1p0Submodule volume H p) :
@@ -801,14 +819,16 @@ theorem Wkp.exists_restrictL_eq_and_norm_value_le_and_norm_iteratedGradient_le {
     exact norm_le_two_mul_of_eLpNorm_le hwv h
   · exact norm_iteratedGradient_le_of_ae_eq_sub_comp_hyperplaneReflection u hwD
 
-/-- **The interpolation inequality on a half-space.** Let `H = {x | c < ⟪x, ν⟫}` with `ν ≠ 0`, let
-`1 ≤ p < ∞` and `ε > 0`. Every `u ∈ W^{2,p}(H)` vanishing on the boundary hyperplane, in the sense
-that its first-order part lies in `W^{1,p}_0(H)`, satisfies
+/-- *The interpolation inequality on a half-space.* Let $`H = \{x \mid c < \langle x, \nu \rangle\}`
+with $`\nu \ne 0`, let $`1 \le p < \infty` and $`\varepsilon > 0`. Every $`u \in W^{2,p}(H)`
+vanishing on the boundary hyperplane, in the sense that its first-order part lies in
+$`W^{1,p}_0(H)`, satisfies
 
-`‖∇u‖_p ≤ ε ‖D²u‖_p + (4 n² / ε) ‖u‖_p`, `n = dim F`,
+$`\|\nabla u\|_p \le \varepsilon \|D^2u\|_p + (4 n^2 / \varepsilon) \|u\|_p`, $`n = \dim F`,
 
-where `∇u` is the weak gradient `TauCeti.Wkp.iteratedGradient 0 (TauCeti.Wkp.lowerOrder 1 u)`,
-`D²u` is the weak Hessian `TauCeti.Wkp.iteratedGradient 1 u`, and all norms are taken on `H`. -/
+where $`\nabla u` is the weak gradient
+{lean}`TauCeti.Wkp.iteratedGradient 0 (TauCeti.Wkp.lowerOrder 1 u)`, $`D^2u` is the weak Hessian
+{lean}`TauCeti.Wkp.iteratedGradient 1 u`, and all norms are taken on {lean}`H`. -/
 theorem Wkp.norm_iteratedGradient_lowerOrder_le_of_inner_lt (hp : p ≠ ∞) {ν : F} (hν : ν ≠ 0)
     {c : ℝ} {H : Opens F} (hH : ∀ x, x ∈ H ↔ c < ⟪x, ν⟫_ℝ) {u : Wkp (volume : Measure F) H p 2}
     (hu : Wkp.firstOrder 1 u ∈ w1p0Submodule volume H p) {ε : ℝ} (hε : 0 < ε) :

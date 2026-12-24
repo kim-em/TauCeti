@@ -10,45 +10,53 @@ import TauCeti.Analysis.Sobolev.W1p.ChainRule
 import TauCeti.Analysis.Sobolev.Wkp.LineDeriv.Basic
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.Function.LpSeminorm.ContinuousOn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Composition with a smooth function in `W^{k+1,p}`
+# Composition with a smooth function in $`W^{k+1,p}`
 
-Let `Ω` have compact closure inside an open set `U`, let `Φ : ℝ → ℝ` be `Cᵏ⁺¹` and let `w` be `Cᵏ`
-on `U`. If `w` also lies in `W^{k+1,p}(Ω)`, `1 ≤ p < ∞`, then so does `Φ ∘ w`
-(`TauCeti.Wkp.exists_value_ae_eq_comp_of_contDiffOn`): Sobolev regularity one order above the
-classical regularity of `w` passes to `Φ ∘ w`.
+Let $`\Omega` have compact closure inside an open set $`U`, let $`\Phi : \mathbb{R} \to \mathbb{R}`
+be $`C^{k+1}` and let $`w` be $`C^k` on $`U`. If $`w` also lies in $`W^{k+1,p}(\Omega)`,
+$`1 \le p < \infty`, then so does $`\Phi \circ w`
+({forward}`TauCeti.Wkp.exists_value_ae_eq_comp_of_contDiffOn`): Sobolev regularity one order above
+the classical regularity of $`w` passes to $`\Phi \circ w`.
 
 This is the composition step of a regularity bootstrap for a semilinear elliptic equation
-`-∂ᵢ(aⁱʲ ∂ⱼu) = A(x) Φ(u) + C(x)`, where interior regularity gains two Sobolev orders and the
-Sobolev embedding converts them back into classical derivatives.
+$`-\partial_i(a^{ij} \partial_j u) = A(x) \Phi(u) + C(x)`, where interior regularity gains two
+Sobolev orders and the Sobolev embedding converts them back into classical derivatives.
 
 ## The argument
 
-The first-order input is the chain rule for an essentially bounded `u ∈ W^{1,p}(Ω)` and a `C¹`
-function `Φ` with no bound on `Φ'` (`TauCeti.W1p.hasWeakFDerivOn_comp_of_ae_abs_le`): on the
-essential range of `u`, `Φ` agrees with a compactly supported `C¹` function, to which the chain rule
-`TauCeti.W1p.hasWeakFDerivOn_comp` applies. Since `w` is bounded on `closure Ω`, this gives the weak
-derivative `∂ᵥ(Φ ∘ w) = Φ'(w) ∂ᵥw` in every direction `v`.
+The first-order input is the chain rule for an essentially bounded $`u \in W^{1,p}(\Omega)` and a
+$`C^1` function $`\Phi` with no bound on $`\Phi'`
+({name}`TauCeti.W1p.hasWeakFDerivOn_comp_of_ae_abs_le`): on the essential range of $`u`, $`\Phi`
+agrees with a compactly supported $`C^1` function, to which the chain rule
+{name}`TauCeti.W1p.hasWeakFDerivOn_comp` applies. Since $`w` is bounded on
+$`\operatorname{closure}(\Omega)`, this gives the weak derivative
+$`\partial_v(\Phi \circ w) = \Phi'(w) \partial_v w` in every direction $`v`.
 
-The composition theorem is then proved by induction on `k`. By the description of the Sobolev
-scale through first derivatives (`TauCeti.Wkp.exists_value_ae_eq_of_forall_hasWeakLineDerivOn`), it
-remains to show `Φ'(w) ∂ᵥw ∈ W^{k,p}(Ω)`. For `k = 0` this holds because `Φ'(w)` is bounded on `Ω`.
-For the induction step both factors lie in `W^{k,p}(Ω)` and have `Cᵏ⁻¹` representatives on `U`:
-`Φ'(w)` by the induction hypothesis, and `∂ᵥw` because the weak derivative of the `C¹` function
-`w` is its classical one. The polarization identity `4 a b = (a + b)² - (a - b)²` and the induction
-hypothesis for the square then put the product in `W^{k,p}(Ω)`. Thus the only product rule used is
-the one hidden in the chain rule for the square.
+The composition theorem is then proved by induction on $`k`. By the description of the Sobolev scale
+through first derivatives ({name}`TauCeti.Wkp.exists_value_ae_eq_of_forall_hasWeakLineDerivOn`), it
+remains to show $`\Phi'(w) \partial_v w \in W^{k,p}(\Omega)`. For $`k = 0` this holds because
+$`\Phi'(w)` is bounded on $`\Omega`. For the induction step both factors lie in $`W^{k,p}(\Omega)`
+and have $`C^{k-1}` representatives on $`U`: $`\Phi'(w)` by the induction hypothesis, and
+$`\partial_v w` because the weak derivative of the $`C^1` function $`w` is its classical one. The
+polarization identity $`4 a b = (a + b)^2 - (a - b)^2` and the induction hypothesis for the square
+then put the product in $`W^{k,p}(\Omega)`. Thus the only product rule used is the one hidden in the
+chain rule for the square.
 
 ## Main results
 
-* `TauCeti.Wkp.exists_value_ae_eq_comp_of_contDiffOn`: `Φ ∘ w ∈ W^{k+1,p}(Ω)` for `Φ ∈ Cᵏ⁺¹` and
-  `w ∈ Cᵏ(U) ∩ W^{k+1,p}(Ω)`.
+* {forward}`TauCeti.Wkp.exists_value_ae_eq_comp_of_contDiffOn`:
+  $`\Phi \circ w \in W^{k+1,p}(\Omega)` for $`\Phi \in C^{k+1}` and
+  $`w \in C^k(U) \cap W^{k+1,p}(\Omega)`.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §5.2.3 and §6.3.1.
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §5.2.3 and §6.3.1.
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Lemma 7.5.
 -/
 
@@ -65,10 +73,11 @@ variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpa
 
 namespace Wkp
 
-/-- **The chain rule on a domain with compact closure.** If `w` is continuous on an open set
-containing the compact set `closure Ω` and agrees on `Ω` with an element of `W^{k+1,p}(Ω)`, whose
-weak derivative in the direction `v` is `d`, then `Φ ∘ w` has weak derivative `Φ'(w) d` in the
-direction `v`, for every `C¹` function `Φ`. -/
+/-- *The chain rule on a domain with compact closure.* If {lean}`w` is continuous on an open set
+containing the compact set $`\operatorname{closure}(\Omega)` and agrees on $`\Omega` with an element
+of $`W^{k+1,p}(\Omega)`, whose weak derivative in the direction {lean}`v` is {lean}`d`, then
+$`\Phi \circ w` has weak derivative $`\Phi'(w) d` in the direction {lean}`v`, for every $`C^1`
+function {lean}`Φ`. -/
 private theorem hasWeakLineDerivOn_comp (hp : p ≠ ⊤) {U : Set E}
     (hΩ : IsCompact (closure (Omega : Set E))) (hΩU : closure (Omega : Set E) ⊆ U) {k : ℕ}
     {Φ : ℝ → ℝ} (hΦ : ContDiff ℝ 1 Φ) {w : E → ℝ} (hw : ContinuousOn w U)
@@ -94,8 +103,8 @@ private theorem hasWeakLineDerivOn_comp (hp : p ≠ ⊤) {U : Set E}
     rw [hval, hx, hdx]
     simp
 
-/-- The assembly step: if, in every direction, `Φ'(w)` times the weak derivative of `w` lies in
-`W^{k,p}(Ω)`, then `Φ ∘ w` lies in `W^{k+1,p}(Ω)`. -/
+/-- The assembly step: if, in every direction, $`\Phi'(w)` times the weak derivative of {lean}`w`
+lies in $`W^{k,p}(\Omega)`, then $`\Phi \circ w` lies in $`W^{k+1,p}(\Omega)`. -/
 private theorem exists_value_ae_eq_comp_of_forall_exists (hp : p ≠ ⊤) {U : Set E}
     (hΩ : IsCompact (closure (Omega : Set E))) (hΩU : closure (Omega : Set E) ⊆ U) {k : ℕ}
     {Φ : ℝ → ℝ} (hΦ : ContDiff ℝ 1 Φ) {w : E → ℝ} (hw : ContinuousOn w U)
@@ -113,9 +122,10 @@ private theorem exists_value_ae_eq_comp_of_forall_exists (hp : p ≠ ⊤) {U : S
       Omega.isOpen.measurableSet subset_closure p) D
     fun v => (hasWeakLineDerivOn_comp hp hΩ hΩU hΦ hw u hu (hd v)).congr_ae_deriv (hD v).symm
 
-/-- **Composition with a smooth function in `W^{k+1,p}`.** Let `Ω` have compact closure inside an
-open set `U`, let `1 ≤ p < ∞`, let `Φ : ℝ → ℝ` be `Cᵏ⁺¹` and let `w` be `Cᵏ` on `U`. If `w`
-agrees almost everywhere on `Ω` with an element of `W^{k+1,p}(Ω)`, then so does `Φ ∘ w`. -/
+/-- *Composition with a smooth function in $`W^{k+1,p}`.* Let $`\Omega` have compact closure inside
+an open set {lean}`U`, let $`1 \le p < \infty`, let $`\Phi : \mathbb{R} \to \mathbb{R}` be
+$`C^{k+1}` and let {lean}`w` be $`C^k` on {lean}`U`. If {lean}`w` agrees almost everywhere on
+$`\Omega` with an element of $`W^{k+1,p}(\Omega)`, then so does $`\Phi \circ w`. -/
 theorem exists_value_ae_eq_comp_of_contDiffOn (hp : p ≠ ⊤) {U : Set E} (hU : IsOpen U)
     (hΩ : IsCompact (closure (Omega : Set E))) (hΩU : closure (Omega : Set E) ⊆ U) (k : ℕ)
     {Φ : ℝ → ℝ} (hΦ : ContDiff ℝ (k + 1) Φ) {w : E → ℝ} (hw : ContDiffOn ℝ k w U)

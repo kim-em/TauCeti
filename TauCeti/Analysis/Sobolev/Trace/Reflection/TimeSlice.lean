@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Analysis.Sobolev.Trace.Reflection.HalfSpace
 import Mathlib.Analysis.Calculus.Deriv.Abs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite reflection across an initial time slice
@@ -15,18 +18,18 @@ A relatively open subset of the future half-space need not contain a uniform sla
 its initial data. Below the initial time we can nevertheless extend a function wherever
 all the samples in the reflection formula belong to its domain.
 
-* `TauCeti.HalfSpaceExtension.timeReflection` translates Hestenes' finite reflection
-  `TauCeti.HalfSpaceExtension.halfSpaceReflection` to the slice at time `t₀`. The order `k`
-  uses `k + 1` samples, so even the continuous extension uses one sample.
-* `TauCeti.HalfSpaceExtension.timeReflectionDomain` records exactly the points where those
+* {forward}`TauCeti.HalfSpaceExtension.timeReflection` translates Hestenes' finite reflection
+  {name}`TauCeti.HalfSpaceExtension.halfSpaceReflection` to the slice at time $`t_0`. The order $`k`
+  uses $`k + 1` samples, so even the continuous extension uses one sample.
+* {forward}`TauCeti.HalfSpaceExtension.timeReflectionDomain` records exactly the points where those
   samples are available. It is open for relatively open data, and the reflection on it
   is independent of the input outside the data.
-* `ContDiffOn.timeReflection` gives joint regularity in time and space up to order `k`
+* {forward}`ContDiffOn.timeReflection` gives joint regularity in time and space up to order $`k`
   throughout this open set, including across the initial slice.
 
 ## References
 
-* M. R. Hestenes, *Extension of the range of a differentiable function*,
+* M. R. Hestenes, _Extension of the range of a differentiable function_,
   Duke Math. J. 8 (1941), 183–192.
 -/
 
@@ -42,9 +45,9 @@ variable {E F : Type*} {t₀ : ℝ} {k : ℕ} {D W : Set (ℝ × E)} {p : ℝ ×
 
 /-! ### Domain of the reflection -/
 
-/-- The domain sampled by order-`k` reflection from `D` across time `t₀`. Each sampling map
-folds time about `t₀`, leaving it fixed above the slice and sending `t₀ - s` to
-`t₀ + s / (j + 1)` below the slice. -/
+/-- The domain sampled by order-{lean}`k` reflection from {lean}`D` across time {lean}`t₀`. Each
+sampling map folds time about {lean}`t₀`, leaving it fixed above the slice and sending $`t_0 - s` to
+$`t_0 + s / (j + 1)` below the slice. -/
 def timeReflectionDomain (t₀ : ℝ) (k : ℕ) (D : Set (ℝ × E)) : Set (ℝ × E) :=
   {p | ∀ j : Fin (k + 1), (max p.1 (t₀ + higherReflectionNode j * (p.1 - t₀)), p.2) ∈ D}
 
@@ -106,8 +109,8 @@ theorem isOpen_timeReflectionDomain [TopologicalSpace E] (t₀ : ℝ) (k : ℕ) 
 
 variable [NormedAddCommGroup F] [NormedSpace ℝ F] {f g : ℝ × E → F}
 
-/-- The order-`k` reflection of `f` across time `t₀`, using the `k + 1` Vandermonde weights
-that match derivatives of orders zero through `k`. -/
+/-- The order-{lean}`k` reflection of {lean}`f` across time {lean}`t₀`, using the $`k + 1`
+Vandermonde weights that match derivatives of orders zero through {lean}`k`. -/
 def timeReflection (t₀ : ℝ) (k : ℕ) (f : ℝ × E → F) (p : ℝ × E) : F :=
   halfSpaceReflection (k + 1) (fun q ↦ f (t₀ + q.1, q.2)) (p.1 - t₀, p.2)
 
@@ -176,7 +179,7 @@ theorem timeReflection_zero (t₀ : ℝ) (f : ℝ × E → F) (p : ℝ × E) :
     timeReflection t₀ 0 f p = f (t₀ + |p.1 - t₀|, p.2) := by
   rw [timeReflection_apply, higherReflection_one]
 
-/-- The two samples in the first-order extension have weights `-3` and `4`. -/
+/-- The two samples in the first-order extension have weights $`-3` and $`4`. -/
 theorem timeReflection_one_of_lt (f : ℝ × E → F) (hp : p.1 < t₀) :
     timeReflection t₀ 1 f p = (-3 : ℝ) • f (t₀ + (t₀ - p.1), p.2) +
       (4 : ℝ) • f (t₀ + (t₀ - p.1) / 2, p.2) := by
@@ -214,8 +217,8 @@ private theorem contDiffAt_timeReflection_boundary {n : ℕ} (hn : n ≤ k) (hW 
   rw [timeReflection_eq_halfSpaceReflection, ← contDiffWithinAt_univ]
   exact hb.comp_contDiffWithinAt_of_eq _ ht.contDiffWithinAt (by simp)
 
-/-- A function of class `Cⁿ` on a relatively open part of the future half-space extends
-by order-`k` reflection, for `n ≤ k`, to a `Cⁿ` function on the entire sampling domain. -/
+/-- A function of class $`C^n` on a relatively open part of the future half-space extends by
+order-{lean}`k` reflection, for $`n \le k`, to a $`C^n` function on the entire sampling domain. -/
 theorem _root_.ContDiffOn.timeReflection {n : ℕ}
     (hf : ContDiffOn ℝ n f ((Ici t₀ ×ˢ univ) ∩ W)) (hW : IsOpen W) (hn : n ≤ k) :
     ContDiffOn ℝ n (timeReflection t₀ k f)
@@ -243,7 +246,7 @@ theorem _root_.ContDiffOn.timeReflection {n : ℕ}
     filter_upwards [(isOpen_lt continuous_const continuous_fst).mem_nhds ht] with q hq
     exact timeReflection_of_le _ _ hq.le
 
-/-- If the first component of a `Cᵏ` field is positive on the original domain, it remains
+/-- If the first component of a $`C^k` field is positive on the original domain, it remains
 positive after reflection on an open set with exactly the same future part. -/
 theorem _root_.IsOpen.exists_open_timeReflection (hW : IsOpen W) {κ : ℝ × E → ℝ × F}
     (hκ : ContDiffOn ℝ k κ ((Ici t₀ ×ˢ univ) ∩ W))

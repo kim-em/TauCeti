@@ -6,20 +6,24 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Sobolev.W1p.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sharp Poincaré constants from extremal functions
 
-Let `S` be a set of Sobolev classes on which the Poincaré inequality `k² ‖u‖² ≤ ‖∇u‖²` holds. If
-some `u ∈ S` with `‖u‖ ≠ 0` attains it, `‖∇u‖² = k² ‖u‖²`, then the constant is sharp in both of
-its usual forms: `k²` is the greatest `C` with `C ‖u‖² ≤ ‖∇u‖²` on `S`
-(`TauCeti.W1p.isGreatest_mul_norm_value_sq_le_norm_gradient_sq_of_eq`), and for `k > 0`, `k⁻¹` is
-the least `C ≥ 0` with `‖u‖ ≤ C ‖∇u‖` on `S`
-(`TauCeti.W1p.isLeast_norm_value_le_mul_norm_gradient_of_eq`).
+Let $`S` be a set of Sobolev classes on which the Poincaré inequality
+$`k^2 \|u\|^2 \le \|\nabla u\|^2` holds. If some $`u \in S` with $`\|u\| \ne 0` attains it,
+$`\|\nabla u\|^2 = k^2 \|u\|^2`, then the constant is sharp in both of its usual forms: $`k^2` is
+the greatest $`C` with $`C \|u\|^2 \le \|\nabla u\|^2` on $`S`
+({forward}`TauCeti.W1p.isGreatest_mul_norm_value_sq_le_norm_gradient_sq_of_eq`), and for $`k > 0`,
+$`k^{-1}` is the least $`C \ge 0` with $`\|u\| \le C \|\nabla u\|` on $`S`
+({forward}`TauCeti.W1p.isLeast_norm_value_le_mul_norm_gradient_of_eq`).
 
-These turn an inequality together with an explicit extremal function into an optimality
-statement, for instance for the one-endpoint Poincaré–Friedrichs constant of an interval
-(`TauCeti.W1p.isLeast_norm_value_le_mul_norm_gradient_singleton_left`).
+These turn an inequality together with an explicit extremal function into an optimality statement,
+for instance for the one-endpoint Poincaré–Friedrichs constant of an interval
+({name (scope := "TauCeti.Analysis.Sobolev.W1p.Interval.PoincareFriedrichs")}`TauCeti.W1p.isLeast_norm_value_le_mul_norm_gradient_singleton_left`).
 -/
 
 public section
@@ -34,8 +38,9 @@ variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpa
   [OpensMeasurableSpace E] {mu : Measure E} [mu.IsAddHaarMeasure] {Omega : Opens E}
   {p : ENNReal} [Fact (1 ≤ p)]
 
-/-- If `k² ‖u‖² ≤ ‖∇u‖²` on a set `S` of Sobolev classes and some `u ∈ S` with `‖u‖ ≠ 0` has
-`‖∇u‖² = k² ‖u‖²`, then `k²` is the best constant `C` in `C ‖u‖² ≤ ‖∇u‖²` on `S`. -/
+/-- If $`k^2 \|u\|^2 \le \|\nabla u\|^2` on a set {lean}`S` of Sobolev classes and some $`u \in S`
+with $`\|u\| \ne 0` has $`\|\nabla u\|^2 = k^2 \|u\|^2`, then $`k^2` is the best constant $`C` in
+$`C \|u\|^2 \le \|\nabla u\|^2` on {lean}`S`. -/
 theorem isGreatest_mul_norm_value_sq_le_norm_gradient_sq_of_eq {S : Set (W1p mu Omega p)}
     {k : ℝ} (hS : ∀ u ∈ S, k ^ 2 * ‖value u‖ ^ 2 ≤ ‖gradient u‖ ^ 2)
     {u : W1p mu Omega p} (hu : u ∈ S) (hu0 : 0 < ‖value u‖ ^ 2)
@@ -43,9 +48,9 @@ theorem isGreatest_mul_norm_value_sq_le_norm_gradient_sq_of_eq {S : Set (W1p mu 
     IsGreatest {C : ℝ | ∀ u ∈ S, C * ‖value u‖ ^ 2 ≤ ‖gradient u‖ ^ 2} (k ^ 2) :=
   ⟨hS, fun _ hC ↦ le_of_mul_le_mul_right ((hC u hu).trans hgu.le) hu0⟩
 
-/-- If `k² ‖u‖² ≤ ‖∇u‖²` on a set `S` of Sobolev classes, `k > 0`, and some `u ∈ S` with
-`‖u‖ ≠ 0` has `‖∇u‖² = k² ‖u‖²`, then `k⁻¹` is the least constant `C ≥ 0` with `‖u‖ ≤ C ‖∇u‖`
-on `S`. -/
+/-- If $`k^2 \|u\|^2 \le \|\nabla u\|^2` on a set {lean}`S` of Sobolev classes, $`k > 0`, and some
+$`u \in S` with $`\|u\| \ne 0` has $`\|\nabla u\|^2 = k^2 \|u\|^2`, then $`k^{-1}` is the least
+constant $`C \ge 0` with $`\|u\| \le C \|\nabla u\|` on {lean}`S`. -/
 theorem isLeast_norm_value_le_mul_norm_gradient_of_eq {S : Set (W1p mu Omega p)} {k : ℝ}
     (hk : 0 < k) (hS : ∀ u ∈ S, k ^ 2 * ‖value u‖ ^ 2 ≤ ‖gradient u‖ ^ 2)
     {u : W1p mu Omega p} (hu : u ∈ S) (hu0 : 0 < ‖value u‖ ^ 2)

@@ -10,42 +10,45 @@ public import Mathlib.Analysis.Normed.Operator.Compact.Basic
 import TauCeti.Analysis.Normed.Operator.Compact.Estimate
 import TauCeti.MeasureTheory.Function.Lp.Const
 import TauCeti.MeasureTheory.Function.Lp.Restriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Poincaré–Wirtinger inequality from Rellich compactness
 
-Let `Ω` be a preconnected open set of finite measure in a finite-dimensional real inner product
-space, and suppose that the value map `W^{1,p}(Ω) → Lᵖ(Ω)` is a compact operator, as the
-Rellich–Kondrachov theorem provides on bounded Lipschitz domains. This file proves that for every
-`S ⊆ Ω` of positive measure there is a constant `C` with
+Let $`\Omega` be a preconnected open set of finite measure in a finite-dimensional real inner
+product space, and suppose that the value map $`W^{1,p}(\Omega) \to L^p(\Omega)` is a compact
+operator, as the Rellich–Kondrachov theorem provides on bounded Lipschitz domains. This file proves
+that for every $`S \subseteq \Omega` of positive measure there is a constant $`C` with
 
-`‖u - ⨍_S u‖_{Lᵖ(Ω)} ≤ C * ‖∇u‖_{Lᵖ(Ω)}` for all `u ∈ W^{1,p}(Ω)`.
+$`\|u - ⨍_S u\|_{L^p(\Omega)} \le C \|\nabla u\|_{L^p(\Omega)}` for all $`u \in W^{1,p}(\Omega)`.
 
 The constant is not explicit; for convex domains,
-`TauCeti.W1p.eLpNorm_value_sub_setAverage_le_of_convex` gives one in terms of the diameter.
+{name}`TauCeti.W1p.eLpNorm_value_sub_setAverage_le_of_convex` gives one in terms of the diameter.
 
 The argument is the classical one by contradiction, packaged as Peetre's compact-error estimate
-`ContinuousLinearMap.exists_pos_mul_norm_le_of_compact_estimate`: the Sobolev norm is at most the
-`Lᵖ` norm of the gradient plus the norm of the compact value map, so the gradient is bounded below
-on every closed subspace that meets its kernel only in `0`. On a preconnected domain this kernel
-consists of the constants (`TauCeti.W1p.exists_value_ae_eq_const_of_gradient_eq_zero`), and the
-functions with vanishing integral over `S` form such a subspace.
+{name}`ContinuousLinearMap.exists_pos_mul_norm_le_of_compact_estimate`: the Sobolev norm is at most
+the $`L^p` norm of the gradient plus the norm of the compact value map, so the gradient is bounded
+below on every closed subspace that meets its kernel only in $`0`. On a preconnected domain this
+kernel consists of the constants ({name}`TauCeti.W1p.exists_value_ae_eq_const_of_gradient_eq_zero`),
+and the functions with vanishing integral over $`S` form such a subspace.
 
-Connectedness cannot be dropped: on a disjoint union of two balls with `S` inside the first, the
-function equal to `0` on the first ball and to `1` on the second has vanishing gradient and mean
-zero over `S`, but does not vanish.
+Connectedness cannot be dropped: on a disjoint union of two balls with $`S` inside the first, the
+function equal to $`0` on the first ball and to $`1` on the second has vanishing gradient and mean
+zero over $`S`, but does not vanish.
 
 ## Main declarations
 
-* `TauCeti.W1p.exists_norm_value_le_mul_norm_gradient_of_isCompactOperator`: with compact value
-  map, `‖u‖_{Lᵖ(Ω)} ≤ C ‖∇u‖_{Lᵖ(Ω)}` on every closed subspace meeting the kernel of the gradient
-  only in `0`.
-* `TauCeti.W1p.exists_eLpNorm_value_sub_setAverage_le_of_isCompactOperator`: the inequality on a
-  preconnected domain of finite measure with compact value map.
+* {forward}`TauCeti.W1p.exists_norm_value_le_mul_norm_gradient_of_isCompactOperator`: with compact
+  value map, $`\|u\|_{L^p(\Omega)} \le C \|\nabla u\|_{L^p(\Omega)}` on every closed subspace
+  meeting the kernel of the gradient only in $`0`.
+* {forward}`TauCeti.W1p.exists_eLpNorm_value_sub_setAverage_le_of_isCompactOperator`: the inequality
+  on a preconnected domain of finite measure with compact value map.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §5.8.1, Theorem 1.
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §5.8.1, Theorem 1.
 -/
 
 public section
@@ -61,11 +64,12 @@ variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpa
   [FiniteDimensional ℝ E] [BorelSpace E] {mu : Measure E} [mu.IsAddHaarMeasure]
   {Omega : Opens E} {p : ENNReal} [Fact (1 ≤ p)] {S : Set E}
 
-/-- **A Poincaré inequality on a closed subspace, from compactness.** If the value map
-`W^{1,p}(Ω) → Lᵖ(Ω)` is compact and `V` is a closed subspace of `W^{1,p}(Ω)` whose only element
-with vanishing gradient is `0`, then there is a constant `C` with
-`‖u‖_{Lᵖ(Ω)} ≤ C * ‖∇u‖_{Lᵖ(Ω)}` for every `u ∈ V`. This is Peetre's compact-error estimate,
-since the Sobolev norm is at most the norm of the gradient plus the norm of the value. -/
+/-- *A Poincaré inequality on a closed subspace, from compactness.* If the value map
+$`W^{1,p}(\Omega) \to L^p(\Omega)` is compact and {lean}`V` is a closed subspace of
+$`W^{1,p}(\Omega)` whose only element with vanishing gradient is $`0`, then there is a constant $`C`
+with $`\|u\|_{L^p(\Omega)} \le C \cdot \|\nabla u\|_{L^p(\Omega)}` for every $`u \in V`. This is
+Peetre's compact-error estimate, since the Sobolev norm is at most the norm of the gradient plus the
+norm of the value. -/
 theorem W1p.exists_norm_value_le_mul_norm_gradient_of_isCompactOperator
     (hK : IsCompactOperator (W1p.value (mu := mu) (Omega := Omega) (p := p)))
     {V : Submodule ℝ (W1p mu Omega p)} (hV : IsClosed (V : Set (W1p mu Omega p)))
@@ -81,11 +85,11 @@ theorem W1p.exists_norm_value_le_mul_norm_gradient_of_isCompactOperator
   rw [le_inv_mul_iff₀ hc]
   exact (mul_le_mul_of_nonneg_left (W1p.norm_value_le u) hc.le).trans (hcM u hu)
 
-/-- **The Poincaré–Wirtinger inequality from compactness.** Let `Ω` be preconnected and of finite
-measure, let `S ⊆ Ω` have positive measure, and let `1 ≤ p`. If the value map
-`W^{1,p}(Ω) → Lᵖ(Ω)` is compact, then the deviation of every `u ∈ W^{1,p}(Ω)` from its mean over
-`S` is bounded in `Lᵖ(Ω)` by a constant, independent of `u`, times the `Lᵖ` norm of its weak
-gradient. -/
+/-- *The Poincaré–Wirtinger inequality from compactness.* Let $`\Omega` be preconnected and of
+finite measure, let $`S \subseteq \Omega` have positive measure, and let $`1 \le p`. If the value
+map $`W^{1,p}(\Omega) \to L^p(\Omega)` is compact, then the deviation of every
+$`u \in W^{1,p}(\Omega)` from its mean over {lean}`S` is bounded in $`L^p(\Omega)` by a constant,
+independent of $`u`, times the $`L^p` norm of its weak gradient. -/
 theorem W1p.exists_eLpNorm_value_sub_setAverage_le_of_isCompactOperator
     (hK : IsCompactOperator (W1p.value (mu := mu) (Omega := Omega) (p := p)))
     (hconn : IsPreconnected (Omega : Set E)) (hfin : mu Omega ≠ ∞)

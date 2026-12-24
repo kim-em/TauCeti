@@ -29,69 +29,74 @@ import TauCeti.MeasureTheory.Function.Lp.Dilation
 import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.MeasureTheory.Function.Lp.TendstoExponentTop
 import TauCeti.Topology.Algebra.Module.Determinant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Changes of variables in higher-order Sobolev spaces `W^{k,p}`
+# Changes of variables in higher-order Sobolev spaces $`W^{k,p}`
 
-This file develops changes of variables in the weak Sobolev spaces `TauCeti.Wkp` on open subsets
-of a finite-dimensional real inner product space `E`. Linear changes of variables in `W^{2,p}` are
-in `TauCeti.Analysis.Sobolev.Wkp.ChangeOfVariables.Linear`.
+This file develops changes of variables in the weak Sobolev spaces {name}`TauCeti.Wkp` on open
+subsets of a finite-dimensional real inner product space $`E`. Linear changes of variables in
+$`W^{2,p}` are in {module}`TauCeti.Analysis.Sobolev.Wkp.ChangeOfVariables.Linear`.
 
-For `1 ≤ p ≤ ∞`, if `Φ` is a change of variables of order `k` from `U` into `V`
-(`TauCeti.Wkp.IsChangeOfVariables`) — `Cᵏ`,
-differentiable and injective on `U`, mapping `U` into `V`, with derivatives of orders `1`
-through `k` bounded by `L` and `|det DΦ| ≥ c > 0` on `U` — then precomposition with `Φ` is a
-bounded linear operator `TauCeti.Wkp.compL : Wkp mu V p k →L[ℝ] Wkp mu U p k` of norm at most
-`TauCeti.Wkp.compLBound p k L c`. For a `Cᵏ` diffeomorphism with bounded derivatives in both
-directions this gives a Banach-space isomorphism `TauCeti.Wkp.compLEquiv`. The chain rule for
-the weak Hessian of `u ∘ Φ` is in `TauCeti.Analysis.Sobolev.Wkp.ChangeOfVariables.Hessian`.
+For $`1 \le p \le \infty`, if $`\Phi` is a change of variables of order $`k` from $`U` into $`V`
+({forward}`TauCeti.Wkp.IsChangeOfVariables`) — $`C^k`, differentiable and injective on $`U`, mapping
+$`U` into $`V`, with derivatives of orders $`1` through $`k` bounded by $`L` and
+$`|\det D\Phi| \ge c > 0` on $`U` — then precomposition with $`\Phi` is a bounded linear operator
+{forward}`TauCeti.Wkp.compL` from $`W^{k,p}(V)` to $`W^{k,p}(U)` of norm at most
+{forward_lean}`TauCeti.Wkp.compLBound p k L c`. For a $`C^k` diffeomorphism with bounded derivatives
+in both directions this gives a Banach-space isomorphism {forward}`TauCeti.Wkp.compLEquiv`. The
+chain rule for the weak Hessian of $`u \circ \Phi` is in
+{module -checked}`TauCeti.Analysis.Sobolev.Wkp.ChangeOfVariables.Hessian`.
 
-Precomposition by a `Cᵏ` map with a differentiable left inverse and the uniform norm bound
-are in `TauCeti.Analysis.Sobolev.Wkp.ChangeOfVariables.LeftInverse`.
+Precomposition by a $`C^k` map with a differentiable left inverse and the uniform norm bound
+are in {module -checked}`TauCeti.Analysis.Sobolev.Wkp.ChangeOfVariables.LeftInverse`.
 
 ## The argument
 
-For `TauCeti.Wkp.compL`, the Faà di Bruno bound `ContDiffAt.norm_iteratedFDeriv_comp_le_sum`
-controls the `Lᵖ(U)` seminorms of all derivatives through order `k` on elements with `Cᵏ`
-representatives. When `p < ∞`, `Cᵏ` representatives are dense
-(`TauCeti.Wkp.dense_contDiffOn_representatives`), so continuous extension gives the operator and
-the top-derivative bound. At `p = ∞`, smooth functions are no longer dense in `W^{k,∞}`, so
-precomposition is constructed inductively on `k`: at order `0` by
-`MeasureTheory.Lp.compOfMapLeSmul`, at order `1` by the weak chain rule
-`TauCeti.HasWeakFDerivOn.comp_contDiffOn_diffeo`, and at order `m + 2` by restricting to small
-balls with relatively compact target neighbourhoods, pulling back in `W^{m+2,q}` for `1 ≤ q < ∞`
-via `TauCeti.Wkp.ofExponentLEL`, passing `q → ∞` with
-`TauCeti.ae_norm_le_of_eventually_nnreal_eLpNorm_le`, and gluing the local weak derivatives via
-`TauCeti.exists_hasWeakFDerivOn_iSup`.
+For {forward}`TauCeti.Wkp.compL`, the Faà di Bruno bound
+{name}`ContDiffAt.norm_iteratedFDeriv_comp_le_sum` controls the $`L^p(U)` seminorms of all
+derivatives through order $`k` on elements with $`C^k` representatives. When $`p < \infty`, $`C^k`
+representatives are dense ({name}`TauCeti.Wkp.dense_contDiffOn_representatives`), so continuous
+extension gives the operator and the top-derivative bound. At $`p = \infty`, smooth functions are no
+longer dense in $`W^{k,\infty}`, so precomposition is constructed inductively on $`k`: at order $`0`
+by {name}`MeasureTheory.Lp.compOfMapLeSmul`, at order $`1` by the weak chain rule
+{name}`TauCeti.HasWeakFDerivOn.comp_contDiffOn_diffeo`, and at order $`m + 2` by restricting to
+small balls with relatively compact target neighbourhoods, pulling back in $`W^{m+2,q}` for
+$`1 \le q < \infty` via {name}`TauCeti.Wkp.ofExponentLEL`, passing $`q \to \infty` with
+{name}`TauCeti.ae_norm_le_of_eventually_nnreal_eLpNorm_le`, and gluing the local weak derivatives
+via {name}`TauCeti.exists_hasWeakFDerivOn_iSup`.
 
 ## Main declarations
 
-* `TauCeti.Wkp.IsChangeOfVariables`: bundled `Cᵏ` change-of-variables hypotheses.
-* `TauCeti.Wkp.compL`, `TauCeti.Wkp.compLEquiv`: bounded precomposition and diffeomorphism
-  invariance on `W^{k,p}` for `1 ≤ p ≤ ∞`.
-* `TauCeti.Wkp.exists_value_ae_eq_comp_of_isCompact_closure`: a Sobolev representative pulls
-  back along a sufficiently smooth change of variables on a relatively compact patch.
-* `TauCeti.Wkp.IsChangeOfVariables.ofReal_pow_mul_eLpNorm_iteratedFDeriv_comp_le`: the Faà di
-  Bruno bound in `Lᵖ` for derivatives of `f ∘ Φ` measured in units of a length scale `h`.
-* `TauCeti.Wkp.IsChangeOfVariables.w1pCompL`: the first-order change of variables
-  `TauCeti.W1p.compL` along a change of variables of order at least one.
-* `TauCeti.Wkp.IsChangeOfVariables.w1pCompL_restrictL_eq_restrictL_w1pCompL`: the first-order
-  change of variables commutes with restriction to open subdomains.
-* `TauCeti.Wkp.IsChangeOfVariables.abs_det_fderiv_eq_one`: mutually inverse changes of variables
-  with Jacobian determinants at least one in absolute value have Jacobian determinants of absolute
-  value one.
-* `TauCeti.Wkp.IsChangeOfVariables.exists_w1p0_value_ae_eq_mul_value_w1pCompL`: local zero
+* {forward}`TauCeti.Wkp.IsChangeOfVariables`: bundled $`C^k` change-of-variables hypotheses.
+* {forward}`TauCeti.Wkp.compL`, {forward}`TauCeti.Wkp.compLEquiv`: bounded precomposition and
+  diffeomorphism invariance on $`W^{k,p}` for $`1 \le p \le \infty`.
+* {forward}`TauCeti.Wkp.exists_value_ae_eq_comp_of_isCompact_closure`: a Sobolev representative
+  pulls back along a sufficiently smooth change of variables on a relatively compact patch.
+* {forward}`TauCeti.Wkp.IsChangeOfVariables.ofReal_pow_mul_eLpNorm_iteratedFDeriv_comp_le`: the Faà
+  di Bruno bound in $`L^p` for derivatives of $`f \circ \Phi` measured in units of a length scale
+  $`h`.
+* {forward}`TauCeti.Wkp.IsChangeOfVariables.w1pCompL`: the first-order change of variables
+  {name}`TauCeti.W1p.compL` along a change of variables of order at least one.
+* {forward}`TauCeti.Wkp.IsChangeOfVariables.w1pCompL_restrictL_eq_restrictL_w1pCompL`: the
+  first-order change of variables commutes with restriction to open subdomains.
+* {forward}`TauCeti.Wkp.IsChangeOfVariables.abs_det_fderiv_eq_one`: mutually inverse changes of
+  variables with Jacobian determinants at least one in absolute value have Jacobian determinants of
+  absolute value one.
+* {forward}`TauCeti.Wkp.IsChangeOfVariables.exists_w1p0_value_ae_eq_mul_value_w1pCompL`: local zero
   boundary values move forward along a change of variables.
-* `TauCeti.Wkp.gradient_firstOrder_compL_ae`: the chain rule `∇(u ∘ Φ) = DΦ† ∇u(Φ ·)` for the
-  weak gradient.
+* {forward}`TauCeti.Wkp.gradient_firstOrder_compL_ae`: the chain rule
+  $`\nabla(u \circ \Phi) = D\Phi^\dagger \nabla u(\Phi\, \cdot)` for the weak gradient.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §5.2–§5.4.
-* R. A. Adams and J. J. F. Fournier, *Sobolev Spaces*, 2nd ed., Theorem 3.41.
-* S. C. Brenner and L. R. Scott, *The Mathematical Theory of Finite Element Methods*, 3rd ed.,
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §5.2–§5.4.
+* R. A. Adams and J. J. F. Fournier, _Sobolev Spaces_, 2nd ed., Theorem 3.41.
+* S. C. Brenner and L. R. Scott, _The Mathematical Theory of Finite Element Methods_, 3rd ed.,
   Chapter 4.
-* H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*,
+* H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_,
   Proposition 9.6.
 -/
 
@@ -118,29 +123,32 @@ section Hypotheses
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {U V : Opens E} {Φ : E → E} {k : ℕ} {L c : ℝ}
 
-/-- `Φ` is a change of variables of order `k` from `U` into `V`, with constants `L` and `c`: it is
-`Cᵏ`, differentiable and injective on `U`, maps `U` into `V`, its derivatives of orders `1`
-through `k` are bounded by `L` on `U`, and the absolute value of its Jacobian determinant is at
-least `c > 0` on `U`. Differentiability is part of `Cᵏ` once `k ≥ 1`. -/
+/-- {lean}`Φ` is a change of variables of order {lean}`k` from {lean}`U` into {lean}`V`, with
+constants {lean}`L` and {lean}`c`: it is $`C^k`, differentiable and injective on {lean}`U`, maps
+{lean}`U` into {lean}`V`, its derivatives of orders $`1` through {lean}`k` are bounded by {lean}`L`
+on {lean}`U`, and the absolute value of its Jacobian determinant is at least $`c > 0` on {lean}`U`.
+Differentiability is part of $`C^k` once $`k \ge 1`. -/
 structure IsChangeOfVariables (k : ℕ) (U V : Opens E) (Φ : E → E) (L c : ℝ) : Prop where
-  /-- `Φ` is `Cᵏ` on `U`. -/
+  /-- {lean}`Φ` is $`C^k` on {lean}`U`. -/
   contDiffOn : ContDiffOn ℝ k Φ U
-  /-- `Φ` is differentiable on `U`. -/
+  /-- {lean}`Φ` is differentiable on {lean}`U`. -/
   differentiableOn : DifferentiableOn ℝ Φ U
-  /-- `Φ` is injective on `U`. -/
+  /-- {lean}`Φ` is injective on {lean}`U`. -/
   injOn : InjOn Φ U
-  /-- `Φ` maps `U` into `V`. -/
+  /-- {lean}`Φ` maps {lean}`U` into {lean}`V`. -/
   mapsTo : MapsTo Φ U V
-  /-- The derivatives of `Φ` of orders `1` through `k` are bounded by `L` on `U`. -/
+  /-- The derivatives of {lean}`Φ` of orders $`1` through {lean}`k` are bounded by {lean}`L` on
+  {lean}`U`. -/
   norm_iteratedFDeriv_le : ∀ i, 1 ≤ i → i ≤ k → ∀ x ∈ (U : Set E), ‖iteratedFDeriv ℝ i Φ x‖ ≤ L
   /-- The lower bound for the Jacobian is positive. -/
   pos : 0 < c
-  /-- The absolute value of the Jacobian determinant of `Φ` is at least `c` on `U`. -/
+  /-- The absolute value of the Jacobian determinant of {lean}`Φ` is at least {lean}`c` on
+  {lean}`U`. -/
   le_abs_det : ∀ x ∈ (U : Set E), c ≤ |(fderiv ℝ Φ x).det|
 
 namespace IsChangeOfVariables
 
-/-- A change of variables of order `k` is one of every lower order. -/
+/-- A change of variables of order {lean}`k` is one of every lower order. -/
 theorem mono {j : ℕ} (h : IsChangeOfVariables k U V Φ L c) (hj : j ≤ k) :
     IsChangeOfVariables j U V Φ L c where
   contDiffOn := h.contDiffOn.of_le (by exact_mod_cast hj)
@@ -151,8 +159,9 @@ theorem mono {j : ℕ} (h : IsChangeOfVariables k U V Φ L c) (hj : j ≤ k) :
   pos := h.pos
   le_abs_det := h.le_abs_det
 
-/-- A change of variables from `U` into `V` restricts to one from any open `U₁ ⊆ U` into any open
-set `V₁` into which it maps `U₁`, with the same constants. -/
+/-- A change of variables from {lean}`U` into {lean}`V` restricts to one from any open
+$`U_1 \subseteq U` into any open set {lean}`V₁` into which it maps {lean}`U₁`, with the same
+constants. -/
 theorem mono_set {U₁ V₁ : Opens E} (h : IsChangeOfVariables k U V Φ L c) (hU : U₁ ≤ U)
     (hmaps : MapsTo Φ U₁ V₁) : IsChangeOfVariables k U₁ V₁ Φ L c where
   contDiffOn := h.contDiffOn.mono hU
@@ -163,23 +172,23 @@ theorem mono_set {U₁ V₁ : Opens E} (h : IsChangeOfVariables k U V Φ L c) (h
   pos := h.pos
   le_abs_det x hx := h.le_abs_det x (hU hx)
 
-/-- The derivative of a change of variables of order at least one is bounded by `L`. -/
+/-- The derivative of a change of variables of order at least one is bounded by {lean}`L`. -/
 theorem norm_fderiv_le (h : IsChangeOfVariables (k + 1) U V Φ L c) :
     ∀ x ∈ (U : Set E), ‖fderiv ℝ Φ x‖ ≤ L := fun x hx => by
   simpa only [norm_iteratedFDeriv_one] using h.norm_iteratedFDeriv_le 1 le_rfl (by omega) x hx
 
-/-- A change of variables has invertible derivative on `U`. -/
+/-- A change of variables has invertible derivative on {lean}`U`. -/
 theorem det_fderiv_ne_zero (h : IsChangeOfVariables k U V Φ L c) {x : E}
     (hx : x ∈ (U : Set E)) : (fderiv ℝ Φ x).det ≠ 0 := fun h0 =>
   (h.pos.trans_le (h.le_abs_det x hx)).ne' (by rw [h0, abs_zero])
 
-/-- The derivative of a change of variables of order `k + 1` is `Cᵏ` on `U`. -/
+/-- The derivative of a change of variables of order $`k + 1` is $`C^k` on {lean}`U`. -/
 theorem contDiffOn_fderiv (h : IsChangeOfVariables (k + 1) U V Φ L c) :
     ContDiffOn ℝ k (fderiv ℝ Φ) U :=
   h.contDiffOn.fderiv_of_isOpen U.isOpen (by push_cast; exact le_rfl)
 
-/-- For mutually inverse changes of variables `Φ` and `Ψ`, `DΨ(Φ x)` is a left inverse of
-`DΦ(x)`. -/
+/-- For mutually inverse changes of variables {lean}`Φ` and {lean}`Ψ`, $`D\Psi(\Phi(x))` is a left
+inverse of $`D\Phi(x)`. -/
 theorem fderiv_comp_fderiv_eq_id {U' : Opens E} {Ψ : E → E} {k' : ℕ} {L' c' : ℝ}
     (hΦ : IsChangeOfVariables k U' U Φ L c) (hΨ : IsChangeOfVariables k' U U' Ψ L' c')
     (hΨΦ : LeftInvOn Ψ Φ U') (hΦΨ : RightInvOn Ψ Φ U) {x : E} (hx : x ∈ (U' : Set E)) :
@@ -202,8 +211,8 @@ theorem abs_det_fderiv_eq_one {U' : Opens E} {Ψ : E → E} {k' : ℕ} {L' : ℝ
   have h3 : |(fderiv ℝ Ψ (Φ x)).det| * |(fderiv ℝ Φ x).det| = 1 := by rw [← abs_mul, h, abs_one]
   nlinarith
 
-/-- An invertible continuous linear map `A` mapping `U` into `V` is a change of variables of every
-order, with constants `‖A‖` and `|det A|`. -/
+/-- An invertible continuous linear map {lean}`A` mapping {lean}`U` into {lean}`V` is a change of
+variables of every order, with constants $`\|A\|` and $`|\det A|`. -/
 theorem continuousLinearEquiv (A : E ≃L[ℝ] E) (hA : MapsTo A U V) :
     IsChangeOfVariables k U V A ‖(A : E →L[ℝ] E)‖ |(A : E →L[ℝ] E).det| where
   contDiffOn := A.contDiff.contDiffOn
@@ -221,8 +230,8 @@ theorem continuousLinearEquiv (A : E ≃L[ℝ] E) (hA : MapsTo A U V) :
   pos := abs_pos.2 (LinearEquiv.isUnit_det' A.toLinearEquiv).ne_zero
   le_abs_det x _ := by rw [A.fderiv]
 
-/-- A translation `x ↦ x + a` mapping `U` into `V` is a change of variables of every order, with
-constants `1` and `1`. -/
+/-- A translation $`x \mapsto x + a` mapping {lean}`U` into {lean}`V` is a change of variables of
+every order, with constants $`1` and $`1`. -/
 theorem add_const (a : E) (hA : MapsTo (· + a) U V) :
     IsChangeOfVariables k U V (· + a) 1 1 := by
   have hd : fderiv ℝ (· + a) = fun _ : E ↦ ContinuousLinearMap.id ℝ E :=
@@ -242,11 +251,11 @@ theorem add_const (a : E) (hA : MapsTo (· + a) U V) :
       pos := one_pos
       le_abs_det := fun x _ ↦ by simp [ContinuousLinearMap.det] }
 
-/-- Composing a change of variables `Φ` on the right with an affine isometry equivalence
-`e₁ : F ≃ᵃⁱ E` and on the left with another, `e₂ : E ≃ᵃⁱ F`, gives a change of variables
-`e₂ ∘ Φ ∘ e₁` with the same constants: its iterated derivatives have the same norms, and its
-Jacobian determinant is that of `Φ` times that of the linear isometry `e₁ ∘ e₂`, of absolute value
-one. -/
+/-- Composing a change of variables {lean}`Φ` on the right with an affine isometry equivalence
+{lean}`(e₁ : F ≃ᵃⁱ[ℝ] E)` and on the left with another, {lean}`(e₂ : E ≃ᵃⁱ[ℝ] F)`, gives a change of
+variables $`e_2 \circ \Phi \circ e_1` with the same constants: its iterated derivatives have the
+same norms, and its Jacobian determinant is that of {lean}`Φ` times that of the linear isometry
+$`e_1 \circ e_2`, of absolute value one. -/
 theorem affineIsometryEquiv_comp_comp {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
     {U' V' : Opens F} (h : IsChangeOfVariables k U V Φ L c) (e₁ : F ≃ᵃⁱ[ℝ] E) (e₂ : E ≃ᵃⁱ[ℝ] F)
     (hU : MapsTo e₁ U' U) (hV : MapsTo e₂ V V') :
@@ -290,23 +299,23 @@ theorem affineIsometryEquiv_comp_comp {F : Type*} [NormedAddCommGroup F] [InnerP
       hw, one_mul]
     exact h.le_abs_det (e₁ x) (hU hx)
 
-/-- Conjugating a change of variables `Φ` by an affine isometry equivalence `e` gives a change of
-variables `e⁻¹ ∘ Φ ∘ e` with the same constants. -/
+/-- Conjugating a change of variables {lean}`Φ` by an affine isometry equivalence {lean}`e` gives a
+change of variables $`e^{-1} \circ \Phi \circ e` with the same constants. -/
 theorem conj {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] {U' V' : Opens F}
     (h : IsChangeOfVariables k U V Φ L c) (e : F ≃ᵃⁱ[ℝ] E) (hU : MapsTo e U' U)
     (hV : MapsTo e.symm V V') : IsChangeOfVariables k U' V' (e.symm ∘ Φ ∘ e) L c :=
   h.affineIsometryEquiv_comp_comp e e.symm hU hV
 
-/-- Composing a change of variables `Φ` on the left with an affine isometry equivalence `e` gives a
-change of variables `e ∘ Φ` with the same constants. -/
+/-- Composing a change of variables {lean}`Φ` on the left with an affine isometry equivalence
+{lean}`e` gives a change of variables $`e \circ \Phi` with the same constants. -/
 theorem affineIsometryEquiv_comp {V' : Opens E} (h : IsChangeOfVariables k U V Φ L c)
     (e : E ≃ᵃⁱ[ℝ] E) (hV : MapsTo e V V') : IsChangeOfVariables k U V' (e ∘ Φ) L c :=
   h.affineIsometryEquiv_comp_comp (AffineIsometryEquiv.refl ℝ E) e (fun _ hx => hx) hV
 
-/-- **Changes of variables on relatively compact sets.** A map that is `Cⁿ` on an open set `Ω`,
-with `k ≤ n` and `1 ≤ n`, injective on `U` and mapping `U` into `V`, whose Jacobian determinant
-does not vanish on the compact set `closure U ⊆ Ω`, is a change of variables of order `k` from
-`U` into `V`. -/
+/-- *Changes of variables on relatively compact sets.* A map that is $`C^n` on an open set
+{lean}`Ω`, with $`k \le n` and $`1 \le n`, injective on {lean}`U` and mapping {lean}`U` into
+{lean}`V`, whose Jacobian determinant does not vanish on the compact set {lean}`closure U ⊆ Ω`, is a
+change of variables of order {lean}`k` from {lean}`U` into {lean}`V`. -/
 theorem exists_of_isCompact_closure {n : WithTop ℕ∞} {Ω : Set E}
     (hΩ : IsOpen Ω) (hΦ : ContDiffOn ℝ n Φ Ω) (hk : k ≤ n) (hn : 1 ≤ n) (hinj : InjOn Φ U)
     (hdet : ∀ x ∈ closure (U : Set E), (fderiv ℝ Φ x).det ≠ 0)
@@ -324,8 +333,8 @@ theorem exists_of_isCompact_closure {n : WithTop ℕ∞} {Ω : Set E}
       pos := hc
       le_abs_det := fun x hx ↦ hcdet x (subset_closure hx) }⟩
 
-/-- A homeomorphism of class `Cⁿ` with differentiable inverse is a change of variables
-of every order `k ≤ n` on any patch with compact closure, provided `1 ≤ n`. -/
+/-- A homeomorphism of class $`C^n` with differentiable inverse is a change of variables
+of every order $`k \le n` on any patch with compact closure, provided $`1 \le n`. -/
 theorem exists_of_contDiff_homeomorph {e : E ≃ₜ E} {n : WithTop ℕ∞}
     (he : ContDiff ℝ n e) (he' : Differentiable ℝ e.symm) (hk : k ≤ n) (hn : 1 ≤ n)
     (hUc : IsCompact (closure (U : Set E))) (hUV : MapsTo e U V) :
@@ -335,8 +344,8 @@ theorem exists_of_contDiff_homeomorph {e : E ≃ₜ E} {n : WithTop ℕ∞}
       (he.differentiable (ne_of_gt (zero_lt_one.trans_le hn))).differentiableAt)
     hUc (subset_univ _) hUV
 
-/-- The identity map is a change of variables of every order from `U` to itself, with constants
-`1` and `1`. -/
+/-- The identity map is a change of variables of every order from {lean}`U` to itself, with
+constants $`1` and $`1`. -/
 theorem id (k : ℕ) (U : Opens E) : IsChangeOfVariables k U U _root_.id 1 1 := by
   convert add_const (k := k) (U := U) (V := U) (0 : E) (fun _ hx => by simpa using hx) using 1
   ext x
@@ -344,22 +353,22 @@ theorem id (k : ℕ) (U : Opens E) : IsChangeOfVariables k U U _root_.id 1 1 := 
 
 variable [MeasurableSpace E] [BorelSpace E] {mu : Measure E}
 
-/-- A change of variables is almost everywhere measurable on `U`. -/
+/-- A change of variables is almost everywhere measurable on {lean}`U`. -/
 theorem aemeasurable (h : IsChangeOfVariables k U V Φ L c) : AEMeasurable Φ (mu.restrict U) :=
   h.differentiableOn.continuousOn.aemeasurable U.isOpen.measurableSet
 
 variable [FiniteDimensional ℝ E]
 
-/-- Precomposition with a change of variables is bounded on `Lᵖ`: the pushforward of the
-restriction of `μ` to `U` is at most `c⁻¹` times its restriction to `V`. -/
+/-- Precomposition with a change of variables is bounded on $`L^p`: the pushforward of the
+restriction of $`\mu` to {lean}`U` is at most $`c^{-1}` times its restriction to {lean}`V`. -/
 theorem map_restrict_le (mu : Measure E) [mu.IsAddHaarMeasure]
     (h : IsChangeOfVariables k U V Φ L c) :
     (mu.restrict U).map Φ ≤ (ENNReal.ofReal c)⁻¹ • mu.restrict V :=
   map_restrict_le_smul_restrict_of_differentiableOn mu U.isOpen h.differentiableOn h.injOn
     h.mapsTo h.pos h.le_abs_det
 
-/-- Almost-everywhere statements on `V` pull back along a change of variables to
-almost-everywhere statements on `U`. -/
+/-- Almost-everywhere statements on {lean}`V` pull back along a change of variables to
+almost-everywhere statements on {lean}`U`. -/
 theorem ae_comp [mu.IsAddHaarMeasure] (h : IsChangeOfVariables k U V Φ L c) {P : E → Prop}
     (hP : ∀ᵐ y ∂mu.restrict V, P y) : ∀ᵐ x ∂mu.restrict U, P (Φ x) :=
   ae_comp_of_map_absolutelyContinuous h.aemeasurable
@@ -369,32 +378,33 @@ end IsChangeOfVariables
 
 end Hypotheses
 
-/-- The constant `c^(-1/p) ∑_{i ≤ k} max 1 L ^ i · #{ordered partitions of i}` bounding the norm
-of precomposition with a change of variables of order `k` and constants `L`, `c` on `W^{k,p}`. -/
+/-- The constant $`c^{-1/p} \sum_{i \le k} \max(1, L)^i \cdot \#\{\text{ordered partitions of } i\}`
+bounding the norm of precomposition with a change of variables of order {lean}`k` and constants
+{lean}`L`, {lean}`c` on $`W^{k,p}`. -/
 def compLBound (p : ℝ≥0∞) (k : ℕ) (L c : ℝ) : ℝ :=
   c⁻¹ ^ (1 / p).toReal *
     ∑ i ∈ Finset.range (k + 1), max 1 L ^ i * (Fintype.card (OrderedFinpartition i) : ℝ)
 
-/-- Defining formula for `compLBound`. -/
+/-- Defining formula for {name}`compLBound`. -/
 theorem compLBound_def (p : ℝ≥0∞) (k : ℕ) (L c : ℝ) :
     compLBound p k L c = c⁻¹ ^ (1 / p).toReal *
       ∑ i ∈ Finset.range (k + 1), max 1 L ^ i * (Fintype.card (OrderedFinpartition i) : ℝ) :=
   (rfl)
 
-/-- At order `0`, `compLBound p 0 L c` reduces to the `Lᵖ` Jacobian factor
-`c⁻¹ ^ (1 / p).toReal`. -/
+/-- At order $`0`, {lean}`compLBound p 0 L c` reduces to the $`L^p` Jacobian factor
+{lean}`c⁻¹ ^ (1 / p).toReal`. -/
 @[simp]
 theorem compLBound_zero (p : ℝ≥0∞) (L c : ℝ) : compLBound p 0 L c = c⁻¹ ^ (1 / p).toReal := by
   simp [compLBound_def, Fintype.card_unique]
 
-/-- Advancing `compLBound` from order `k` to `k + 1` adds
-`c⁻¹ ^ (1 / p).toReal * (max 1 L ^ (k + 1) * #{ordered partitions of k + 1})`. -/
+/-- Advancing {name}`compLBound` from order {lean}`k` to $`k + 1` adds
+$`c^{-1/p} \cdot (\max(1, L)^{k+1} \cdot \#\{\text{ordered partitions of } k + 1\})`. -/
 theorem compLBound_succ (p : ℝ≥0∞) (k : ℕ) (L c : ℝ) :
     compLBound p (k + 1) L c = compLBound p k L c + c⁻¹ ^ (1 / p).toReal *
       (max 1 L ^ (k + 1) * (Fintype.card (OrderedFinpartition (k + 1)) : ℝ)) := by
   rw [compLBound_def, compLBound_def, Finset.sum_range_succ, mul_add]
 
-/-- The constant `compLBound p k L c` is positive when `0 < c`. -/
+/-- The constant {lean}`compLBound p k L c` is positive when $`0 < c`. -/
 theorem compLBound_pos (p : ℝ≥0∞) (k : ℕ) (L : ℝ) {c : ℝ} (hc : 0 < c) :
     0 < compLBound p k L c := by
   rw [compLBound_def]
@@ -402,11 +412,11 @@ theorem compLBound_pos (p : ℝ≥0∞) (k : ℕ) (L : ℝ) {c : ℝ} (hc : 0 < 
     (Finset.sum_pos' (fun i _ => max_one_pow_mul_card_nonneg L i)
       ⟨0, Finset.mem_range.2 k.succ_pos, by simp [Fintype.card_unique]⟩)
 
-/-- The constant `compLBound p k L c` is nonnegative. -/
+/-- The constant {lean}`compLBound p k L c` is nonnegative. -/
 theorem compLBound_nonneg (p : ℝ≥0∞) (k : ℕ) (L : ℝ) {c : ℝ} (hc : 0 < c) :
     0 ≤ compLBound p k L c := (compLBound_pos p k L hc).le
 
-/-- For `0 < c ≤ 1`, `compLBound p k L c` is antitone in nonzero exponents `p`. -/
+/-- For $`0 < c \le 1`, {lean}`compLBound p k L c` is antitone in nonzero exponents {lean}`p`. -/
 theorem compLBound_anti_left {p q : ℝ≥0∞} (hp0 : p ≠ 0) (hpq : p ≤ q) (k : ℕ) (L : ℝ) {c : ℝ}
     (hc0 : 0 < c) (hc1 : c ≤ 1) : compLBound q k L c ≤ compLBound p k L c := by
   rw [compLBound_def, compLBound_def]
@@ -415,14 +425,14 @@ theorem compLBound_anti_left {p q : ℝ≥0∞} (hp0 : p ≠ 0) (hpq : p ≤ q) 
   exact Real.rpow_le_rpow_of_exponent_le (one_le_inv₀ hc0 |>.2 hc1)
     (ENNReal.toReal_mono (by simp [hp0]) (ENNReal.div_le_div_left hpq 1))
 
-/-- For `0 < c ≤ 1` and `1 ≤ p`, `compLBound p k L c` is bounded above by its `L¹` value
-`compLBound 1 k L c`. -/
+/-- For $`0 < c \le 1` and $`1 \le p`, {lean}`compLBound p k L c` is bounded above by its $`L^1`
+value {lean}`compLBound 1 k L c`. -/
 theorem compLBound_le_compLBound_one {p : ℝ≥0∞} (hp : 1 ≤ p) (k : ℕ) (L : ℝ) {c : ℝ}
     (hc0 : 0 < c) (hc1 : c ≤ 1) : compLBound p k L c ≤ compLBound 1 k L c :=
   compLBound_anti_left one_ne_zero hp k L hc0 hc1
 
-/-- The constant `compLBound ∞ k L c` is at least one: the exponent of `c` vanishes, and the
-summand for `i = 0` is one. -/
+/-- The constant {lean}`compLBound ∞ k L c` is at least one: the exponent of {lean}`c` vanishes, and
+the summand for $`i = 0` is one. -/
 theorem one_le_compLBound_top (k : ℕ) (L c : ℝ) : 1 ≤ compLBound ⊤ k L c := by
   rw [compLBound_def, ENNReal.div_top, ENNReal.toReal_zero, Real.rpow_zero, one_mul]
   calc (1 : ℝ) = max 1 L ^ 0 * (Fintype.card (OrderedFinpartition 0) : ℝ) := by simp
@@ -431,8 +441,8 @@ theorem one_le_compLBound_top (k : ℕ) (L c : ℝ) : 1 ≤ compLBound ⊤ k L c
         (Finset.mem_range.2 k.succ_pos)
 
 open scoped NNReal in
-/-- As the finite exponent `q` tends to `∞`, the constant `compLBound q k L c` tends to
-`compLBound ∞ k L c`. -/
+/-- As the finite exponent $`q` tends to $`\infty`, the constant {forward_lean}`compLBound q k L c`
+tends to {lean}`compLBound ∞ k L c`. -/
 theorem tendsto_compLBound_coe_atTop (k : ℕ) (L : ℝ) {c : ℝ} (hc : c ≠ 0) :
     Tendsto (fun q : ℝ≥0 => compLBound q k L c) atTop (𝓝 (compLBound ⊤ k L c)) := by
   simp only [compLBound_def]
@@ -451,12 +461,13 @@ variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpa
 
 section Smooth
 
-/-- **The weighted Faà di Bruno estimate in `Lᵖ`.** Let `Φ` be a change of variables of order `0`
-from `U` into `V` that is `Cᵏ` on `U`, and let `h ≥ 0` be a length scale such that
-`h ^ (j - 1) * ‖Dʲ Φ‖ ≤ B` on `U` for `1 ≤ j ≤ k`. For `f` of class `Cᵏ` on `V` and `i ≤ k`, the
-`Lᵖ(U)` seminorm of `hⁱ Dⁱ (f ∘ Φ)` is at most `max 1 B ^ i` times the sum, over the ordered
-partitions `π` of `i`, of `c^(-1/p)` times the `Lᵖ(V)` seminorm of `h^|π| D^|π| f`. At `h = 1`
-this is the unweighted estimate used to construct `TauCeti.Wkp.compL`. -/
+/-- *The weighted Faà di Bruno estimate in $`L^p`.* Let {lean}`Φ` be a change of variables of order
+$`0` from {lean}`U` into {lean}`V` that is $`C^k` on {lean}`U`, and let $`h \ge 0` be a length scale
+such that $`h^{j-1} \|D^j \Phi\| \le B` on {lean}`U` for $`1 \le j \le k`. For {lean}`f` of class
+$`C^k` on {lean}`V` and $`i \le k`, the $`L^p(U)` seminorm of $`h^i D^i (f \circ \Phi)` is at most
+{lean}`max 1 B ^ i` times the sum, over the ordered partitions $`\pi` of {lean}`i`, of $`c^{-1/p}`
+times the $`L^p(V)` seminorm of $`h^{|\pi|} D^{|\pi|} f`. At $`h = 1` this is the unweighted
+estimate used to construct {forward}`TauCeti.Wkp.compL`. -/
 theorem IsChangeOfVariables.ofReal_pow_mul_eLpNorm_iteratedFDeriv_comp_le
     (hcv : IsChangeOfVariables 0 U V Φ L c) (hΦ : ContDiffOn ℝ k Φ U) {h B : ℝ} (hh : 0 ≤ h)
     (hB : ∀ j, 1 ≤ j → j ≤ k → ∀ x ∈ (U : Set E), h ^ (j - 1) * ‖iteratedFDeriv ℝ j Φ x‖ ≤ B)
@@ -495,10 +506,12 @@ theorem IsChangeOfVariables.ofReal_pow_mul_eLpNorm_iteratedFDeriv_comp_le
         rw [eLpNorm_norm _ ((ContinuousOn.continuousOn_iteratedFDeriv hf V.isOpen
           (by exact_mod_cast π.length_le.trans hi)).aestronglyMeasurable V.isOpen.measurableSet)]
 
-/-- **The weighted Faà di Bruno estimate in `Lᵖ`, summed.** In the setting of
-`TauCeti.Wkp.IsChangeOfVariables.ofReal_pow_mul_eLpNorm_iteratedFDeriv_comp_le`, suppose that the
-derivatives of `f` of order `j ≤ i` lie in `Lᵖ(V)` with `hʲ ‖Dʲ f‖_{Lᵖ(V)} ≤ M`. Then
-`hⁱ ‖Dⁱ (f ∘ Φ)‖_{Lᵖ(U)} ≤ max 1 B ^ i · #{ordered partitions of i} · c^(-1/p) · M`. -/
+/-- *The weighted Faà di Bruno estimate in $`L^p`, summed.* In the setting of
+{name}`TauCeti.Wkp.IsChangeOfVariables.ofReal_pow_mul_eLpNorm_iteratedFDeriv_comp_le`, suppose that
+the derivatives of {lean}`f` of order $`j \le i` lie in $`L^p(V)` with
+$`h^j \|D^j f\|_{L^p(V)} \le M`. Then
+$`h^i \|D^i (f \circ \Phi)\|_{L^p(U)} \le \max(1, B)^i \cdot \#\{\text{ordered partitions of } i\} \cdot c^{-1/p} \cdot M`.
+-/
 theorem IsChangeOfVariables.ofReal_pow_mul_eLpNorm_iteratedFDeriv_comp_le_of_le
     (hcv : IsChangeOfVariables 0 U V Φ L c) (hΦ : ContDiffOn ℝ k Φ U) {h B M : ℝ} (hh : 0 ≤ h)
     (hB : ∀ j, 1 ≤ j → j ≤ k → ∀ x ∈ (U : Set E), h ^ (j - 1) * ‖iteratedFDeriv ℝ j Φ x‖ ≤ B)
@@ -523,8 +536,9 @@ theorem IsChangeOfVariables.ofReal_pow_mul_eLpNorm_iteratedFDeriv_comp_le_of_le
         congr 1
         ring
 
-/-- If `u ∈ W^{k,p}(V)` has a `Cᵏ` representative `f`, every derivative of `f ∘ Φ` through order
-`k` has `Lᵖ(U)` seminorm at most `max 1 L ^ i · #{ordered partitions of i} · c^(-1/p) · ‖u‖`. -/
+/-- If $`u \in W^{k,p}(V)` has a $`C^k` representative {lean}`f`, every derivative of
+$`f \circ \Phi` through order {lean}`k` has $`L^p(U)` seminorm at most
+$`\max(1, L)^i \cdot \#\{\text{ordered partitions of } i\} \cdot c^{-1/p} \cdot \|u\|`. -/
 private theorem eLpNorm_iteratedFDeriv_comp_le_norm (h : IsChangeOfVariables k U V Φ L c)
     (u : Wkp mu V p k) {f : E → ℝ} (hf : ContDiffOn ℝ k f V)
     (hu : (value k u : E → ℝ) =ᵐ[mu.restrict V] f) {i : ℕ} (hi : i ≤ k) :
@@ -537,8 +551,9 @@ private theorem eLpNorm_iteratedFDeriv_comp_le_norm (h : IsChangeOfVariables k U
       (fun j hj => memLp_iteratedFDeriv_of_contDiffOn k u hf hu j (hj.trans hi))
       (fun j hj => by simpa using lpNorm_iteratedFDeriv_le_of_contDiffOn k u hf hu j (hj.trans hi))
 
-/-- **The smooth case.** If `u ∈ W^{k,p}(V)` has a `Cᵏ` representative `f`, then `f ∘ Φ`
-represents an element of `W^{k,p}(U)` of norm at most `compLBound p k L c * ‖u‖`. -/
+/-- *The smooth case.* If $`u \in W^{k,p}(V)` has a $`C^k` representative {lean}`f`, then
+$`f \circ \Phi` represents an element of $`W^{k,p}(U)` of norm at most
+{lean}`compLBound p k L c * ‖u‖`. -/
 private theorem exists_comp_of_contDiffOn (h : IsChangeOfVariables k U V Φ L c)
     (u : Wkp mu V p k) {f : E → ℝ} (hf : ContDiffOn ℝ k f V)
     (hu : (value k u : E → ℝ) =ᵐ[mu.restrict V] f) :
@@ -568,11 +583,11 @@ private theorem exists_comp_of_contDiffOn (h : IsChangeOfVariables k U V Φ L c)
 
 end Smooth
 
-/-! ### Extension to all of `W^{k,p}` -/
+/-! ### Extension to all of $`W^{k,p}` -/
 
 section Extension
 
-/-- The elements of `W^{k,p}(V)` with a representative that is `Cᵏ` on `V`. -/
+/-- The elements of $`W^{k,p}(V)` with a representative that is $`C^k` on {lean}`V`. -/
 private def smoothSubmodule (mu : Measure E) [mu.IsAddHaarMeasure] (V : Opens E) (p : ℝ≥0∞)
     [Fact (1 ≤ p)] (k : ℕ) : Submodule ℝ (Wkp mu V p k) where
   carrier := {u | ∃ f : E → ℝ, ContDiffOn ℝ k f V ∧ (value k u : E → ℝ) =ᵐ[mu.restrict V] f}
@@ -598,7 +613,7 @@ private theorem denseRange_smoothSubmodule_subtype (hp : p ≠ ⊤) :
   rintro u ⟨f, hf, hu⟩
   exact ⟨⟨u, f, hf.of_le (by exact_mod_cast le_top), hu⟩, rfl⟩
 
-/-- Precomposition with `Φ` on the elements with a `Cᵏ` representative. -/
+/-- Precomposition with {lean}`Φ` on the elements with a $`C^k` representative. -/
 private def compSmooth (h : IsChangeOfVariables k U V Φ L c) (u : smoothSubmodule mu V p k) :
     Wkp mu U p k :=
   (exists_comp_of_contDiffOn h (u : Wkp mu V p k) u.property.choose_spec.1
@@ -634,7 +649,7 @@ private theorem norm_iteratedGradient_compSmooth_le (h : IsChangeOfVariables (k 
   have := max_one_pow_mul_card_nonneg L (k + 1)
   positivity
 
-/-- Precomposition with `Φ` on the elements with a `Cᵏ` representative, as a linear map. -/
+/-- Precomposition with {lean}`Φ` on the elements with a $`C^k` representative, as a linear map. -/
 private def compSmoothₗ (h : IsChangeOfVariables k U V Φ L c) :
     smoothSubmodule mu V p k →ₗ[ℝ] Wkp mu U p k where
   toFun := compSmooth h
@@ -658,8 +673,8 @@ private theorem IsChangeOfVariables.map_restrict_le' (h : IsChangeOfVariables k 
     (mu.restrict U).map Φ ≤ ENNReal.ofReal c⁻¹ • mu.restrict V :=
   ENNReal.ofReal_inv_of_pos h.pos ▸ h.map_restrict_le mu
 
-/-- Precomposition in `W^{k,p}` for finite exponent `p < ∞`, defined by continuous extension from
-`Cᵏ` representatives. -/
+/-- Precomposition in $`W^{k,p}` for finite exponent $`p < \infty`, defined by continuous extension
+from $`C^k` representatives. -/
 private def compLFinite (h : IsChangeOfVariables k U V Φ L c) (_hp : p ≠ ⊤) :
     Wkp mu V p k →L[ℝ] Wkp mu U p k :=
   (compSmoothₗ h).extendOfNorm (smoothSubmodule mu V p k).subtype
@@ -716,10 +731,10 @@ private theorem norm_iteratedGradient_compLFinite_le
   rw [iteratedGradientL_apply]
   exact norm_iteratedGradient_compSmooth_le h v
 
-/-! ### The endpoint `p = ∞` -/
+/-! ### The endpoint $`p = \infty` -/
 
-/-- First-order precomposition at `p = ∞`, built directly from the weak chain rule
-`TauCeti.HasWeakFDerivOn.comp_contDiffOn_diffeo`. -/
+/-- First-order precomposition at $`p = \infty`, built directly from the weak chain rule
+{name}`TauCeti.HasWeakFDerivOn.comp_contDiffOn_diffeo`. -/
 private theorem exists_comp_top_one (h : IsChangeOfVariables 1 U V Φ L c) (u : Wkp mu V ⊤ 1) :
     ∃ w : Wkp mu U ⊤ 1,
       (value 1 w : E → ℝ) =ᵐ[mu.restrict U] (fun x => value 1 u (Φ x)) ∧
@@ -769,9 +784,10 @@ private theorem exists_comp_top_one (h : IsChangeOfVariables 1 U V Φ L c) (u : 
   rw [hsum, add_mul, one_mul]
   linarith
 
-/-- On finite-measure open sets `B` and `V'`, pulling back `u ∈ W^{m+2,∞}(V')` in `W^{m+2,q}` for
-`1 ≤ q < ∞` produces a weak derivative of `iteratedGradient m w_B` bounded almost everywhere by
-`max 1 L ^ (m + 2) · #{ordered partitions of m + 2} · ‖u‖`. -/
+/-- On finite-measure open sets {lean}`B` and {lean}`V'`, pulling back $`u \in W^{m+2,\infty}(V')`
+in $`W^{m+2,q}` for $`1 \le q < \infty` produces a weak derivative of {lean}`iteratedGradient m w_B`
+bounded almost everywhere by
+$`\max(1, L)^{m+2} \cdot \#\{\text{ordered partitions of } m + 2\} \cdot \|u\|`. -/
 private theorem exists_local_deriv_comp_top {m : ℕ} {B V' : Opens E}
     [IsFiniteMeasure (mu.restrict (B : Set E))] [IsFiniteMeasure (mu.restrict (V' : Set E))]
     (h : IsChangeOfVariables (m + 2) B V' Φ L c) (u : Wkp mu V' ⊤ (m + 2))
@@ -863,8 +879,8 @@ private theorem exists_ball_deriv_comp_top {m : ℕ} (h : IsChangeOfVariables (m
   exact hy.trans (mul_le_mul_of_nonneg_left (norm_restrictL_le hV'V (m + 2) u)
     (max_one_pow_mul_card_nonneg L (m + 2)))
 
-/-- Inductive step at order `m + 2` and exponent `p = ∞`, gluing the local weak derivatives
-produced by `exists_ball_deriv_comp_top` across an open cover by balls. -/
+/-- Inductive step at order $`m + 2` and exponent $`p = \infty`, gluing the local weak derivatives
+produced by {name}`exists_ball_deriv_comp_top` across an open cover by balls. -/
 private theorem exists_comp_top_succ_succ {m : ℕ} (h : IsChangeOfVariables (m + 2) U V Φ L c)
     (u : Wkp mu V ⊤ (m + 2)) (w₀ : Wkp mu U ⊤ (m + 1))
     (hw₀ : (value (m + 1) w₀ : E → ℝ) =ᵐ[mu.restrict U]
@@ -959,10 +975,12 @@ private theorem norm_compFun_le (h : IsChangeOfVariables k U V Φ L c) (u : Wkp 
     ‖compFun h u‖ ≤ compLBound p k L c * ‖u‖ :=
   (exists_comp h u).choose_spec.2
 
-/-- **Change of variables in `W^{k,p}`.** If `Φ` is a change of variables of order `k` from `U`
-into `V` (`TauCeti.Wkp.IsChangeOfVariables`) and `1 ≤ p ≤ ∞`, then precomposition with `Φ` is a
-bounded linear operator `W^{k,p}(V) →L[ℝ] W^{k,p}(U)`. Its value is `u ∘ Φ`
-(`TauCeti.Wkp.value_compL_ae`), which characterizes it (`TauCeti.Wkp.compL_eq_iff`). -/
+/-- *Change of variables in $`W^{k,p}`.* If {lean}`Φ` is a change of variables of order {lean}`k`
+from {lean}`U` into {lean}`V` ({name}`TauCeti.Wkp.IsChangeOfVariables`) and $`1 \le p \le \infty`,
+then precomposition with {lean}`Φ` is a bounded linear operator from $`W^{k,p}(V)` to $`W^{k,p}(U)`,
+continuous and $`\mathbb{R}`-linear. Its value is $`u \circ \Phi`
+({forward}`TauCeti.Wkp.value_compL_ae`), which characterizes it
+({forward}`TauCeti.Wkp.compL_eq_iff`). -/
 def compL (h : IsChangeOfVariables k U V Φ L c) :
     Wkp mu V p k →L[ℝ] Wkp mu U p k :=
   LinearMap.mkContinuous
@@ -972,22 +990,22 @@ def compL (h : IsChangeOfVariables k U V Φ L c) :
         simp only [value_smul, value_compFun, map_smul, RingHom.id_apply]) }
     (compLBound p k L c) (norm_compFun_le h)
 
-/-- The value of `compL h u` is `u ∘ Φ`, almost everywhere on `U`. -/
+/-- The value of {lean}`compL h u` is $`u \circ \Phi`, almost everywhere on {lean}`U`. -/
 theorem value_compL_ae (h : IsChangeOfVariables k U V Φ L c) (u : Wkp mu V p k) :
     (value k (compL h u) : E → ℝ) =ᵐ[mu.restrict U] fun x => value k u (Φ x) :=
   value_compFun_ae h u
 
-/-- An element of `W^{k,p}(U)` is `compL h u` exactly when its value is `u ∘ Φ` almost everywhere
-on `U`. -/
+/-- An element of $`W^{k,p}(U)` is {lean}`compL h u` exactly when its value is $`u \circ \Phi`
+almost everywhere on {lean}`U`. -/
 theorem compL_eq_iff (h : IsChangeOfVariables k U V Φ L c) (u : Wkp mu V p k)
     (w : Wkp mu U p k) :
     compL h u = w ↔ (value k w : E → ℝ) =ᵐ[mu.restrict U] fun x => value k u (Φ x) :=
   ⟨fun hw => hw ▸ value_compL_ae h u,
     fun hw => ext k (Lp.ext ((value_compL_ae h u).trans hw.symm))⟩
 
-/-- Pulling a Sobolev representative back along an injective `Cⁿ` map preserves its order `k`
-on a relatively compact patch, provided `k ≤ n`, `1 ≤ n` and the Jacobian determinant does not
-vanish on the patch closure. -/
+/-- Pulling a Sobolev representative back along an injective $`C^n` map preserves its order
+{lean}`k` on a relatively compact patch, provided $`k \le n`, $`1 \le n` and the Jacobian
+determinant does not vanish on the patch closure. -/
 theorem exists_value_ae_eq_comp_of_isCompact_closure {n : WithTop ℕ∞} {S : Set E}
     (hS : IsOpen S) (hΦ : ContDiffOn ℝ n Φ S) (hk : k ≤ n) (hn : 1 ≤ n) (hinj : InjOn Φ U)
     (hdet : ∀ x ∈ closure (U : Set E), (fderiv ℝ Φ x).det ≠ 0)
@@ -999,18 +1017,21 @@ theorem exists_value_ae_eq_comp_of_isCompact_closure {n : WithTop ℕ∞} {S : S
     hS hΦ hk hn hinj hdet hUc hUS hUV
   exact ⟨compL h w, (value_compL_ae h w).trans (h.ae_comp hw)⟩
 
-/-- `compL h` increases norms by at most the factor `compLBound p k L c`. -/
+/-- {lean}`(compL h : Wkp mu V p k →L[ℝ] Wkp mu U p k)` increases norms by at most the factor
+{lean}`compLBound p k L c`. -/
 theorem norm_compL_le (h : IsChangeOfVariables k U V Φ L c) (u : Wkp mu V p k) :
     ‖compL h u‖ ≤ compLBound p k L c * ‖u‖ :=
   norm_compFun_le h u
 
-/-- `compL h` has operator norm at most `compLBound p k L c`. -/
+/-- {lean}`(compL h : Wkp mu V p k →L[ℝ] Wkp mu U p k)` has operator norm at most
+{lean}`compLBound p k L c`. -/
 theorem opNorm_compL_le (h : IsChangeOfVariables k U V Φ L c) :
     ‖(compL h : Wkp mu V p k →L[ℝ] Wkp mu U p k)‖ ≤ compLBound p k L c :=
   LinearMap.mkContinuous_norm_le _ (compLBound_nonneg p k L h.pos) (norm_compFun_le h)
 
-/-- The `Lᵖ(U)` norm of the highest weak derivative of `compL h u` is bounded by
-`max 1 L ^ (k + 1) · #{ordered partitions of k + 1} · c ^ (-1/p) · ‖u‖`, for every `1 ≤ p ≤ ∞`. -/
+/-- The $`L^p(U)` norm of the highest weak derivative of {lean}`compL h u` is bounded by
+$`\max(1, L)^{k+1} \cdot \#\{\text{ordered partitions of } k + 1\} \cdot c^{-1/p} \cdot \|u\|`, for
+every $`1 \le p \le \infty`. -/
 theorem norm_iteratedGradient_compL_le (h : IsChangeOfVariables (k + 1) U V Φ L c)
     (u : Wkp mu V p (k + 1)) :
     ‖iteratedGradient k (compL h u)‖ ≤
@@ -1030,14 +1051,14 @@ end Extension
 
 section Compatibility
 
-/-- Precomposition with the identity is the identity of `W^{k,p}(U)`. -/
+/-- Precomposition with the identity is the identity of $`W^{k,p}(U)`. -/
 @[simp]
 theorem compL_id (h : IsChangeOfVariables k U U _root_.id L c) (u : Wkp mu U p k) :
     compL h u = u :=
   (compL_eq_iff h u u).2 Filter.EventuallyEq.rfl
 
-/-- Precomposition commutes with forgetting the highest weak derivative.
-Use `rw` with this lemma: `simp` does not match its dependently indexed left-hand side. -/
+/-- Precomposition commutes with forgetting the highest weak derivative. Use {tactic}`rw` with this
+lemma: {tactic}`simp` does not match its dependently indexed left-hand side. -/
 theorem lowerOrder_compL (h : IsChangeOfVariables (k + 1) U V Φ L c)
     (u : Wkp mu V p (k + 1)) :
     lowerOrder k (compL h u) = compL (h.mono k.le_succ) (lowerOrder k u) := by
@@ -1055,21 +1076,24 @@ theorem toOrderL_compL (h : IsChangeOfVariables k U V Φ L c)
   filter_upwards [value_compL_ae h u, value_compL_ae (h.mono hj) (toOrderL hj u)] with x hx hy
   rw [hx, hy, value_toOrderL]
 
-/-- The first-order change of variables `TauCeti.W1p.compL` along a change of variables `Φ` of
-order at least one: precomposition with `Φ` as a bounded operator `W^{1,p}(V) →L[ℝ] W^{1,p}(U)`. -/
+/-- The first-order change of variables {name}`TauCeti.W1p.compL` along a change of variables
+{lean}`Φ` of order at least one: precomposition with {lean}`Φ` as a bounded operator
+from $`W^{1,p}(V)` to $`W^{1,p}(U)`, continuous and $`\mathbb{R}`-linear. -/
 abbrev IsChangeOfVariables.w1pCompL (h : IsChangeOfVariables (k + 1) U V Φ L c) (hp : p ≠ ⊤) :
     W1p mu V p →L[ℝ] W1p mu U p :=
   W1p.compL Φ hp h.differentiableOn h.injOn h.mapsTo h.norm_fderiv_le h.pos h.le_abs_det
 
-/-- The value of `h.w1pCompL hp u` is `u ∘ Φ`, almost everywhere on `U`. -/
+/-- The value of {lean}`h.w1pCompL hp u` is $`u \circ \Phi`, almost everywhere on {lean}`U`. -/
 theorem IsChangeOfVariables.value_w1pCompL_ae (h : IsChangeOfVariables (k + 1) U V Φ L c)
     (hp : p ≠ ⊤) (u : W1p mu V p) :
     W1p.value (h.w1pCompL hp u) =ᵐ[mu.restrict U] fun x => W1p.value u (Φ x) :=
   W1p.value_compL_ae Φ hp h.differentiableOn h.injOn h.mapsTo h.norm_fderiv_le h.pos
     h.le_abs_det u
 
-/-- If a map `Ψ`, continuous on `V` and mapping `V` into `U`, is a left inverse of `Φ` on `U`,
-then `h.w1pCompL hp` maps `W^{1,p}_0(V)` into `W^{1,p}_0(U)`. -/
+/-- If a map {lean}`Ψ`, continuous on {lean}`V` and mapping {lean}`V` into {lean}`U`, is a left
+inverse of {lean}`Φ` on {lean}`U`, then {lean}`(h.w1pCompL hp : W1p mu V p →L[ℝ] W1p mu U p)` maps
+$`W^{1,p}_0(V)` into $`W^{1,p}_0(U)`.
+-/
 theorem IsChangeOfVariables.w1pCompL_mem_w1p0Submodule_of_leftInvOn
     (h : IsChangeOfVariables (k + 1) U V Φ L c) (hp : p ≠ ⊤) (hΨ : ContinuousOn Ψ V)
     (hΨmaps : MapsTo Ψ V U) (hΨΦ : LeftInvOn Ψ Φ U) {u : W1p mu V p}
@@ -1078,9 +1102,10 @@ theorem IsChangeOfVariables.w1pCompL_mem_w1p0Submodule_of_leftInvOn
   W1p.compL_mem_w1p0Submodule_of_leftInvOn Φ hp h.differentiableOn h.injOn h.mapsTo
     h.norm_fderiv_le h.pos h.le_abs_det hΨ hΨmaps hΨΦ hu
 
-/-- The first-order change of variables commutes with restriction: for `u ∈ W^{1,p}(W)`, flattening
-the restriction of `u` to `V₁` along `Φ : U₁ → V₁` agrees with flattening its restriction to `V`
-along `Φ : U → V` and then restricting to the open subset `U₁ ⊆ U`. -/
+/-- The first-order change of variables commutes with restriction: for $`u \in W^{1,p}(W)`,
+flattening the restriction of {lean}`u` to {lean}`V₁` along $`\Phi : U_1 \to V_1` agrees with
+flattening its restriction to {lean}`V` along $`\Phi : U \to V` and then restricting to the open
+subset $`U_1 \subseteq U`. -/
 theorem IsChangeOfVariables.w1pCompL_restrictL_eq_restrictL_w1pCompL {U₁ V₁ : Opens E} {m : ℕ}
     (h : IsChangeOfVariables (k + 1) U V Φ L c) (h₁ : IsChangeOfVariables (m + 1) U₁ V₁ Φ L' c')
     (hU₁ : U₁ ≤ U) (hp : p ≠ ⊤) (hVW : V ≤ W) (hV₁W : V₁ ≤ W) (u : W1p mu W p) :
@@ -1116,8 +1141,9 @@ theorem ofExponentLEL_compL {q : ℝ≥0∞} [Fact (1 ≤ q)]
     h.ae_comp (value_ofExponentLEL_ae hpq k u)] with x h1 h2 h3
   rw [h1, h2, h3]
 
-/-- **First-order chain rule in `W^{k+1,p}` for `1 ≤ p ≤ ∞`.** The weak gradient of the
-first-order part of `compL h u` is `DΦ(x)* (∇u(Φ x))` almost everywhere on `U`. -/
+/-- *First-order chain rule in $`W^{k+1,p}` for $`1 \le p \le \infty`.* The weak gradient of the
+first-order part of {lean}`compL h u` is $`D\Phi(x)^* (\nabla u(\Phi(x)))` almost everywhere on
+{lean}`U`. -/
 theorem gradient_firstOrder_compL_ae (h : IsChangeOfVariables (k + 1) U V Φ L c)
     (u : Wkp mu V p (k + 1)) :
     W1p.gradient (firstOrder k (compL h u)) =ᵐ[mu.restrict U]
@@ -1136,10 +1162,11 @@ theorem gradient_firstOrder_compL_ae (h : IsChangeOfVariables (k + 1) U V Φ L c
   simpa only [innerSL_apply_apply, ContinuousLinearMap.comp_apply,
     ContinuousLinearMap.adjoint_inner_left] using hxv
 
-/-- **The chain rule.** The first-order part of `compL h u` is the first-order change of
-variables `TauCeti.W1p.compL` of the first-order part of `u`. In particular its weak gradient is
-`DΦ(x)* (∇u)(Φ x)` (`TauCeti.Wkp.gradient_firstOrder_compL_ae`).
-Use `rw` with this lemma: `simp` does not match its dependently indexed left-hand side. -/
+/-- *The chain rule.* The first-order part of {lean}`compL h u` is the first-order change of
+variables {name}`TauCeti.W1p.compL` of the first-order part of {lean}`u`. In particular its weak
+gradient is $`D\Phi(x)^* (\nabla u)(\Phi(x))` ({name}`TauCeti.Wkp.gradient_firstOrder_compL_ae`).
+Use {tactic}`rw` with this lemma: {tactic}`simp` does not match its dependently indexed left-hand
+side. -/
 theorem firstOrder_compL (h : IsChangeOfVariables (k + 1) U V Φ L c) (hp : p ≠ ⊤)
     (u : Wkp mu V p (k + 1)) :
     firstOrder k (compL h u) = h.w1pCompL hp (firstOrder k u) := by
@@ -1147,7 +1174,8 @@ theorem firstOrder_compL (h : IsChangeOfVariables (k + 1) U V Φ L c) (hp : p �
   filter_upwards [value_compL_ae h u, h.value_w1pCompL_ae hp (firstOrder k u)] with x h1 h2
   rw [h2, value_firstOrder, value_firstOrder, h1]
 
-/-- **Functoriality.** Precomposing with `Φ` and then with `Ψ` is precomposing with `Φ ∘ Ψ`. -/
+/-- *Functoriality.* Precomposing with {lean}`Φ` and then with {lean}`Ψ` is precomposing with
+$`\Phi \circ \Psi`. -/
 theorem compL_comp (hΦ : IsChangeOfVariables k V W Φ L c)
     (hΨ : IsChangeOfVariables k U V Ψ L' c') {L'' c'' : ℝ}
     (hΦΨ : IsChangeOfVariables k U W (Φ ∘ Ψ) L'' c'') (u : Wkp mu W p k) :
@@ -1162,8 +1190,8 @@ end Compatibility
 
 section Equiv
 
-/-- If `Ψ` maps `V` back to `U` inverse to `Φ`, precomposing with `Φ` and then with `Ψ` is the
-identity of `W^{k,p}(V)`. -/
+/-- If {lean}`Ψ` maps {lean}`V` back to {lean}`U` inverse to {lean}`Φ`, precomposing with {lean}`Φ`
+and then with {lean}`Ψ` is the identity of $`W^{k,p}(V)`. -/
 theorem compL_compL_of_rightInvOn (hΦ : IsChangeOfVariables k U V Φ L c)
     (hΨ : IsChangeOfVariables k V U Ψ L' c') (hΦΨ : RightInvOn Ψ Φ V)
     (u : Wkp mu V p k) :
@@ -1173,10 +1201,12 @@ theorem compL_compL_of_rightInvOn (hΦ : IsChangeOfVariables k U V Φ L c)
     with y hy hyV
   rw [hy, hΦΨ hyV]
 
-/-- **Diffeomorphism invariance of `W^{k,p}`.** If `Φ` is a change of variables of order `k` from
-`U` into `V` and `Ψ` one from `V` into `U` with `Φ ∘ Ψ = id` on `V` and `Ψ ∘ Φ = id` on `U`, then
-for `1 ≤ p ≤ ∞` precomposition with `Φ` is an isomorphism of Banach spaces
-`W^{k,p}(V) ≃L[ℝ] W^{k,p}(U)`, with inverse precomposition with `Ψ`. -/
+/-- *Diffeomorphism invariance of $`W^{k,p}`.* If {lean}`Φ` is a change of variables of order
+{lean}`k` from {lean}`U` into {lean}`V` and {lean}`Ψ` one from {lean}`V` into {lean}`U` with
+$`\Phi \circ \Psi = id` on {lean}`V` and $`\Psi \circ \Phi = id` on {lean}`U`, then for
+$`1 \le p \le \infty` precomposition with {lean}`Φ` is an isomorphism of Banach spaces from
+$`W^{k,p}(V)` to $`W^{k,p}(U)` (a continuous $`\mathbb{R}`-linear equivalence), with inverse
+precomposition with {lean}`Ψ`. -/
 def compLEquiv (hΦ : IsChangeOfVariables k U V Φ L c) (hΨ : IsChangeOfVariables k V U Ψ L' c')
     (hΦΨ : RightInvOn Ψ Φ V) (hΨΦ : LeftInvOn Ψ Φ U) :
     Wkp mu V p k ≃L[ℝ] Wkp mu U p k :=
@@ -1204,10 +1234,11 @@ end Equiv
 
 section Local
 
-/-- **Local zero boundary values along a change of variables.** Let `Φ` be a change of variables
-from `Ω'` into `Ω ∩ O` with a continuous inverse `Ψ`. If `χ u ∈ W₀^{1,p}(Ω)` for every smooth `χ`
-compactly supported in `O`, then `ψ (u ∘ Φ) ∈ W₀^{1,p}(Ω')` for every smooth `ψ` compactly
-supported in an open `U''` that `Φ` maps into `O`. -/
+/-- *Local zero boundary values along a change of variables.* Let {lean}`Φ` be a change of variables
+from {lean}`Ω'` into $`\Omega \cap O` with a continuous inverse {lean}`Ψ`. If
+$`\chi u \in W_0^{1,p}(\Omega)` for every smooth $`\chi` compactly supported in {lean}`O`, then
+$`\psi (u \circ \Phi) \in W_0^{1,p}(\Omega')` for every smooth {lean}`ψ` compactly supported in an
+open {lean}`U''` that {lean}`Φ` maps into {lean}`O`. -/
 theorem IsChangeOfVariables.exists_w1p0_value_ae_eq_mul_value_w1pCompL {Omega O Ω' U'' : Opens E}
     (hΦ : IsChangeOfVariables 1 Ω' (Omega ⊓ O) Φ L c) (hp : p ≠ ⊤) (hΦc : ContinuousOn Φ U'')
     (hΨ : ContinuousOn Ψ (Omega ⊓ O : Opens E)) (hΨmaps : MapsTo Ψ (Omega ⊓ O : Opens E) Ω')

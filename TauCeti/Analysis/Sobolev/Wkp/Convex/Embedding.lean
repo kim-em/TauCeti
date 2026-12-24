@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Sobolev.Wkp.Embedding
 public import TauCeti.Analysis.Sobolev.Poincare.Wirtinger.Sobolev
 import TauCeti.Analysis.Sobolev.Embedding
 
+set_option doc.verso true
+
 /-!
 # Higher-order subcritical embeddings on bounded convex domains
 
@@ -27,8 +29,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E] [Nontrivial E] {Ω : Opens E}
   {μ : Measure E} [μ.IsAddHaarMeasure]
 
-/-- On a bounded convex open set, `k` subcritical reciprocal-exponent gains of size `t`
-embed order `j + k` into order `j` at the improved exponent, preserving the value almost
+/-- On a bounded convex open set, {lean}`k` subcritical reciprocal-exponent gains of size {lean}`t`
+embed order $`j + k` into order {lean}`j` at the improved exponent, preserving the value almost
 everywhere. -/
 -- Adapted from the exponent induction in `exists_lipschitzWkpW1pEmbedding` in
 -- TauCeti/Analysis/Sobolev/LipschitzDomain/Wkp/Embedding.lean, retaining target order `j`.

@@ -11,31 +11,35 @@ import Mathlib.MeasureTheory.Covering.DensityTheorem
 import TauCeti.Analysis.Sobolev.Poincare.Wirtinger.W1p
 import TauCeti.MeasureTheory.Integral.Average
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The pointwise Poincaré inequality
 
-Let `Ω` be an open subset of a finite-dimensional real inner product space of dimension `n`, with
-an additive Haar measure, and write `M` for the Hardy–Littlewood maximal function
-(`TauCeti.maximalFunction`).
+Let $`\Omega` be an open subset of a finite-dimensional real inner product space of dimension $`n`,
+with an additive Haar measure, and write $`M` for the Hardy–Littlewood maximal function
+({name}`TauCeti.maximalFunction`).
 
-For `u ∈ W^{1,p}(Ω)` and almost every `x ∈ Ω`, the value of `u` at `x` differs from its average
-over any ball `B(x, R) ⊆ Ω` by at most `2 ^ (2n + 2) R` times `M(1_Ω ‖∇u‖)(x)`
-(`TauCeti.W1p.ae_enorm_value_sub_setAverage_ball_le`). The averages over the balls `B(x, R / 2ᵏ)`
-tend to `u(x)` at the Lebesgue points of `u`, and consecutive averages differ by at most
-`2 ^ (2n + 1) (R / 2ᵏ) M(1_Ω ‖∇u‖)(x)`, by the Poincaré–Wirtinger inequality on balls
-(`TauCeti.W1p.enorm_setAverage_ball_half_sub_le`); the estimates sum to a geometric series.
-If `u` moreover vanishes on a set `S ⊆ B(x, R)` with `θ |B(x, R)| ≤ |S|`, its average over the
-ball is controlled by its mean oscillation, and
+For $`u \in W^{1,p}(\Omega)` and almost every $`x \in \Omega`, the value of $`u` at $`x` differs
+from its average over any ball $`B(x, R) \subseteq \Omega` by at most $`2^{2n + 2} R` times
+$`M(1_{\Omega} \|\nabla u\|)(x)` ({forward}`TauCeti.W1p.ae_enorm_value_sub_setAverage_ball_le`). The
+averages over the balls $`B(x, R / 2^k)` tend to $`u(x)` at the Lebesgue points of $`u`, and
+consecutive averages differ by at most $`2^{2n + 1} (R / 2^k) M(1_{\Omega} \|\nabla u\|)(x)`, by the
+Poincaré–Wirtinger inequality on balls ({forward}`TauCeti.W1p.enorm_setAverage_ball_half_sub_le`);
+the estimates sum to a geometric series. If $`u` moreover vanishes on a set $`S \subseteq B(x, R)`
+with $`\theta |B(x, R)| \le |S|`, its average over the ball is controlled by its mean oscillation,
+and
 
-`|u(x)| ≤ (2 ^ (2n + 2) + 2 ^ (n + 1) / θ) R M(1_Ω ‖∇u‖)(x)`
+$`|u(x)| \le (2^{2n + 2} + 2^{n + 1} / \theta) R M(1_{\Omega} \|\nabla u\|)(x)`
 
-(`TauCeti.W1p.ae_enorm_value_le_of_ae_eq_zero`). This is the starting point of the pointwise
-Hardy inequality in `TauCeti.Analysis.Sobolev.W1p.Hardy`.
+({forward}`TauCeti.W1p.ae_enorm_value_le_of_ae_eq_zero`). This is the starting point of the
+pointwise Hardy inequality in {module -checked}`TauCeti.Analysis.Sobolev.W1p.Hardy`.
 
 ## References
 
-* P. Hajłasz, *Pointwise Hardy inequalities*, Proc. Amer. Math. Soc. **127** (1999), 417–423.
+* P. Hajłasz, _Pointwise Hardy inequalities_, Proc. Amer. Math. Soc. *127* (1999), 417–423.
 -/
 
 public section
@@ -51,9 +55,10 @@ variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpa
   [FiniteDimensional ℝ E] [BorelSpace E] {mu : Measure E} [mu.IsAddHaarMeasure]
   {Omega : Opens E} {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- The Poincaré–Wirtinger inequality on a ball `B(x, r) ⊆ Ω`, in `L¹` and in terms of the maximal
-function at the centre: `∫_{B(x, r)} |u - ⨍_{B(x, r)} u|` is at most `2 ^ (n + 1) r |B(x, r)|`
-times the maximal function of the zero extension of `‖∇u‖` at `x`, in dimension `n`. -/
+/-- The Poincaré–Wirtinger inequality on a ball $`B(x, r) \subseteq \Omega`, in $`L^1` and in terms
+of the maximal function at the centre: $`\int_{B(x, r)} |u - ⨍_{B(x, r)} u|` is at most
+$`2^{n + 1} r |B(x, r)|` times the maximal function of the zero extension of $`\|\nabla u\|` at
+{lean}`x`, in dimension $`n`. -/
 private theorem W1p.lintegral_enorm_value_sub_setAverage_ball_le {x : E} {r : ℝ}
     (hball : ball x r ⊆ (Omega : Set E)) (u : W1p mu Omega p) :
     ∫⁻ y in ball x r, ‖W1p.value u y - ⨍ z in ball x r, W1p.value u z ∂mu‖ₑ ∂mu ≤
@@ -84,9 +89,10 @@ private theorem W1p.lintegral_enorm_value_sub_setAverage_ball_le {x : E} {r : �
     (setLIntegral_ball_le_measure_mul_maximalFunction measure_ball_lt_top.ne)) _)
   rw [indicator_of_mem (hball hy)]
 
-/-- **One step of the telescoping estimate.** If `B(x, r) ⊆ Ω`, then the averages of
-`u ∈ W^{1,p}(Ω)` over `B(x, r / 2)` and over `B(x, r)` differ by at most `2 ^ (2n + 1) r` times the
-maximal function of the zero extension of `‖∇u‖` at `x`, in dimension `n`. -/
+/-- *One step of the telescoping estimate.* If $`B(x, r) \subseteq \Omega`, then the averages of
+$`u \in W^{1,p}(\Omega)` over $`B(x, r / 2)` and over $`B(x, r)` differ by at most $`2^{2n + 1} r`
+times the maximal function of the zero extension of $`\|\nabla u\|` at {lean}`x`, in dimension $`n`.
+-/
 theorem W1p.enorm_setAverage_ball_half_sub_le {x : E} {r : ℝ} (hr : 0 < r)
     (hball : ball x r ⊆ (Omega : Set E)) (u : W1p mu Omega p) :
     ‖(⨍ y in ball x (r / 2), W1p.value u y ∂mu) - ⨍ y in ball x r, W1p.value u y ∂mu‖ₑ ≤
@@ -122,10 +128,11 @@ theorem W1p.enorm_setAverage_ball_half_sub_le {x : E} {r : ℝ} (hr : 0 < r)
           (measure_ball_pos mu x hr).ne' measure_ball_lt_top.ne]
         ring
 
-/-- **The pointwise Poincaré inequality.** For `u ∈ W^{1,p}(Ω)` and almost every `x ∈ Ω`, the value
-of `u` at `x` differs from its average over every ball `B(x, R) ⊆ Ω` by at most `2 ^ (2n + 2) R`
-times the maximal function of the zero extension of `‖∇u‖` at `x`, in dimension `n`. The exceptional
-set does not depend on `R`: it is the set of non-Lebesgue points of `u`. -/
+/-- *The pointwise Poincaré inequality.* For $`u \in W^{1,p}(\Omega)` and almost every
+$`x \in \Omega`, the value of {lean}`u` at $`x` differs from its average over every ball
+$`B(x, R) \subseteq \Omega` by at most $`2^{2n + 2} R` times the maximal function of the zero
+extension of $`\|\nabla u\|` at $`x`, in dimension $`n`. The exceptional set does not depend on
+$`R`: it is the set of non-Lebesgue points of {lean}`u`. -/
 theorem W1p.ae_enorm_value_sub_setAverage_ball_le (u : W1p mu Omega p) :
     ∀ᵐ x ∂mu.restrict Omega, ∀ R : ℝ, 0 < R → ball x R ⊆ (Omega : Set E) →
       ‖W1p.value u x - ⨍ y in ball x R, W1p.value u y ∂mu‖ₑ ≤
@@ -172,16 +179,17 @@ theorem W1p.ae_enorm_value_sub_setAverage_ball_le (u : W1p mu Omega p) :
   refine (edist_le_of_edist_le_geometric_two_of_tendsto₀ _ hstep hlim).trans_eq ?_
   ring
 
-/-- **A pointwise bound for functions vanishing on a large part of a ball.** Let
-`u ∈ W^{1,p}(Ω)` and `θ ≠ 0`. For almost every `x ∈ Ω`, if `u` vanishes almost everywhere on a set
-`S ⊆ B(x, R) ⊆ Ω` with `θ |B(x, R)| ≤ |S|`, then
+/-- *A pointwise bound for functions vanishing on a large part of a ball.* Let
+$`u \in W^{1,p}(\Omega)` and $`\theta \ne 0`. For almost every $`x \in \Omega`, if {lean}`u`
+vanishes almost everywhere on a set $`S \subseteq B(x, R) \subseteq \Omega` with
+$`\theta |B(x, R)| \le |S|`, then
 
-`|u(x)| ≤ (2 ^ (2n + 2) + 2 ^ (n + 1) / θ) R M(1_Ω ‖∇u‖)(x)`,
+$`|u(x)| \le (2^{2n + 2} + 2^{n + 1} / \theta) R M(1_{\Omega} \|\nabla u\|)(x)`,
 
-in dimension `n`, where `M` is the maximal function. The average of `u` over the ball is controlled
-by its mean oscillation, since `u` vanishes on a fixed proportion of the ball, and the pointwise
-Poincaré inequality (`TauCeti.W1p.ae_enorm_value_sub_setAverage_ball_le`) compares `u(x)` with that
-average. -/
+in dimension $`n`, where $`M` is the maximal function. The average of {lean}`u` over the ball is
+controlled by its mean oscillation, since {lean}`u` vanishes on a fixed proportion of the ball, and
+the pointwise Poincaré inequality ({name}`TauCeti.W1p.ae_enorm_value_sub_setAverage_ball_le`)
+compares $`u(x)` with that average. -/
 theorem W1p.ae_enorm_value_le_of_ae_eq_zero (u : W1p mu Omega p) {θ : ℝ≥0∞} (hθ : θ ≠ 0) :
     ∀ᵐ x ∂mu.restrict Omega, ∀ R : ℝ, 0 < R → ball x R ⊆ (Omega : Set E) → ∀ S ⊆ ball x R,
       θ * mu (ball x R) ≤ mu S → (∀ᵐ y ∂mu.restrict S, W1p.value u y = 0) →

@@ -15,62 +15,68 @@ import TauCeti.MeasureTheory.Function.Lp.Restriction
 import TauCeti.MeasureTheory.Function.LpSeminorm.Const
 import TauCeti.MeasureTheory.Measure.OpenPos
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Morrey's embedding for `W^{1,p}(Ω)` in the interior of a domain
+# Morrey's embedding for $`W^{1,p}(\Omega)` in the interior of a domain
 
-Let `Ω` be an open subset of a finite-dimensional real inner product space of dimension `n`, with
-an additive Haar measure `μ`, and let `n < p ≤ ∞`. This file proves that every `u ∈ W^{1,p}(Ω)` is
-locally Hölder continuous in `Ω` with exponent `α = 1 - n / p`, in the form of the local Morrey
-inequality
+Let $`\Omega` be an open subset of a finite-dimensional real inner product space of dimension $`n`,
+with an additive Haar measure $`\mu`, and let $`n < p \le \infty`. This file proves that every
+$`u \in W^{1,p}(\Omega)` is locally Hölder continuous in $`\Omega` with exponent
+$`\alpha = 1 - n / p`, in the form of the local Morrey inequality
 
-`|u*(x) - u*(y)| ≤ C ‖∇u‖_{Lᵖ(B(x, 2|x - y|))} |x - y|^α` whenever `closedBall x (2|x - y|) ⊆ Ω`,
+$`|u^*(x) - u^*(y)| \le C \|\nabla u\|_{L^p(B(x, 2|x - y|))} |x - y|^\alpha` whenever
+$`\operatorname{closedBall}(x, 2|x - y|) \subseteq \Omega`,
 
-where `u*` is the precise representative of `u` (the limit of its averages over shrinking balls,
-which agrees with `u` almost everywhere on `Ω` by `TauCeti.W1p.ae_eq_preciseRepresentative`) and
-`C` depends only on `n`, `p` and `μ`. No regularity of `∂Ω` is needed, and the endpoint `p = ∞`
-is included: there `α = 1`, so a function of `W^{1,∞}(Ω)` is locally Lipschitz in `Ω`.
+where $`u^*` is the precise representative of $`u` (the limit of its averages over shrinking balls,
+which agrees with $`u` almost everywhere on $`\Omega` by
+{name}`TauCeti.W1p.ae_eq_preciseRepresentative`) and $`C` depends only on $`n`, $`p` and $`\mu`. No
+regularity of $`\partial\Omega` is needed, and the endpoint $`p = \infty` is included: there
+$`\alpha = 1`, so a function of $`W^{1,\infty}(\Omega)` is locally Lipschitz in $`\Omega`.
 
-Morrey's embedding on the whole space, `TauCeti.W1p.exists_holderWith_ae_eq_value`, is proved by
-approximation with test functions, which are dense in `W^{1,p}(ℝⁿ)` but not in `W^{1,p}(Ω)`. Here
-the estimate is instead a consequence of Morrey's Dirichlet growth theorem
-(`TauCeti.W1p.dist_preciseRepresentative_le_of_setIntegral_norm_gradient_le`): by Hölder's
-inequality on a ball `B(z, r)`,
+Morrey's embedding on the whole space, {name}`TauCeti.W1p.exists_holderWith_ae_eq_value`, is proved
+by approximation with test functions, which are dense in $`W^{1,p}(\mathbb{R}^n)` but not in
+$`W^{1,p}(\Omega)`. Here the estimate is instead a consequence of Morrey's Dirichlet growth theorem
+({name}`TauCeti.W1p.dist_preciseRepresentative_le_of_setIntegral_norm_gradient_le`): by Hölder's
+inequality on a ball $`B(z, r)`,
 
-`∫_{B(z, r)} ‖∇u‖ ≤ μ(B(z, r))^(1 - 1/p) ‖∇u‖_{Lᵖ(B(z, r))} = ω^(1 - 1/p) r^(n - 1 + α) ‖∇u‖_{Lᵖ}`,
+$`\int_{B(z, r)} \|\nabla u\| \le \mu(B(z, r))^{1 - 1/p} \|\nabla u\|_{L^p(B(z, r))} = \omega^{1 - 1/p} r^{n - 1 + \alpha} \|\nabla u\|_{L^p}`,
 
-with `ω = μ(B(0, 1))`, which is exactly the growth condition of that theorem.
+with $`\omega = \mu(B(0, 1))`, which is exactly the growth condition of that theorem.
 
 ## Main declarations
 
-* `TauCeti.W1p.setIntegral_ball_norm_gradient_le`: Hölder's inequality on a ball, which gives
-  the growth condition.
-* `TauCeti.W1p.exists_dist_preciseRepresentative_le`: the local Morrey inequality.
-* `TauCeti.W1p.exists_holderOnWith_preciseRepresentative`: the precise representative is
-  `α`-Hölder continuous, with constant `C ‖∇u‖_{Lᵖ(Ω)}`, on every set of diameter at most `R` whose
-  closed `2R`-thickening lies in `Ω`.
-* `TauCeti.W1p.continuousOn_preciseRepresentative`: the precise representative is continuous
-  on `Ω`.
-* `TauCeti.W1p.exists_norm_preciseRepresentative_le`: the local sup bound, obtained by averaging
-  the local Morrey inequality over a ball.
-* `TauCeti.W1p.exists_forall_norm_preciseRepresentative_le_of_isCompact` and
-  `TauCeti.W1p.exists_forall_holderOnWith_preciseRepresentative_of_isCompact`: on a compact subset
-  `K` of `Ω` the precise representative is bounded by `C ‖u‖_{W^{1,p}(Ω)}` and `α`-Hölder with
-  constant `C ‖u‖_{W^{1,p}(Ω)}`, for a constant `C` depending on `K` but not on `u`.
-* `TauCeti.W1p.exists_holderOnWith_preciseRepresentative_of_isCompact`: it is `α`-Hölder
-  continuous on every compact subset of `Ω`.
-* `TauCeti.W1p.exists_lipschitzOnWith_preciseRepresentative_of_isCompact`: a function of
-  `W^{1,∞}(Ω)` is Lipschitz on every compact subset of `Ω`.
-* `TauCeti.W1p.preciseRepresentative_eq_morreyRepresentative`: on the whole space, for finite
-  `p > n`, the precise representative is the canonical representative
-  `TauCeti.W1p.morreyRepresentative` of the whole-space embedding.
+* {forward}`TauCeti.W1p.setIntegral_ball_norm_gradient_le`: Hölder's inequality on a ball, which
+  gives the growth condition.
+* {forward}`TauCeti.W1p.exists_dist_preciseRepresentative_le`: the local Morrey inequality.
+* {forward}`TauCeti.W1p.exists_holderOnWith_preciseRepresentative`: the precise representative is
+  $`\alpha`-Hölder continuous, with constant $`C \|\nabla u\|_{L^p(\Omega)}`, on every set of
+  diameter at most $`R` whose closed $`2R`-thickening lies in $`\Omega`.
+* {forward}`TauCeti.W1p.continuousOn_preciseRepresentative`: the precise representative is
+  continuous on $`\Omega`.
+* {forward}`TauCeti.W1p.exists_norm_preciseRepresentative_le`: the local sup bound, obtained by
+  averaging the local Morrey inequality over a ball.
+* {forward}`TauCeti.W1p.exists_forall_norm_preciseRepresentative_le_of_isCompact` and
+  {forward}`TauCeti.W1p.exists_forall_holderOnWith_preciseRepresentative_of_isCompact`: on a compact
+  subset $`K` of $`\Omega` the precise representative is bounded by $`C \|u\|_{W^{1,p}(\Omega)}` and
+  $`\alpha`-Hölder with constant $`C \|u\|_{W^{1,p}(\Omega)}`, for a constant $`C` depending on $`K`
+  but not on $`u`.
+* {forward}`TauCeti.W1p.exists_holderOnWith_preciseRepresentative_of_isCompact`: it is
+  $`\alpha`-Hölder continuous on every compact subset of $`\Omega`.
+* {forward}`TauCeti.W1p.exists_lipschitzOnWith_preciseRepresentative_of_isCompact`: a function of
+  $`W^{1,\infty}(\Omega)` is Lipschitz on every compact subset of $`\Omega`.
+* {forward}`TauCeti.W1p.preciseRepresentative_eq_morreyRepresentative`: on the whole space, for
+  finite $`p > n`, the precise representative is the canonical representative
+  {name}`TauCeti.W1p.morreyRepresentative` of the whole-space embedding.
 
 ## References
 
-* C. B. Morrey, *Multiple Integrals in the Calculus of Variations*, Theorem 3.5.2.
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* C. B. Morrey, _Multiple Integrals in the Calculus of Variations_, Theorem 3.5.2.
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorems 7.17 and 7.19.
-* L. C. Evans, *Partial Differential Equations*, §5.6.2, Theorem 4, and §5.8.2, Theorem 4.
+* L. C. Evans, _Partial Differential Equations_, §5.6.2, Theorem 4, and §5.8.2, Theorem 4.
 -/
 
 public section
@@ -86,14 +92,14 @@ variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpa
   [FiniteDimensional ℝ E] [BorelSpace E] {mu : Measure E} [mu.IsAddHaarMeasure]
   {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **The gradient of a `W^{1,p}` function grows like a power of the radius.** If `B(z, r) ⊆ Ω`,
-then by Hölder's inequality
+/-- *The gradient of a $`W^{1,p}` function grows like a power of the radius.* If
+$`B(z, r) \subseteq \Omega`, then by Hölder's inequality
 
-`∫_{B(z, r)} ‖∇u‖ ≤ ω^(1 - 1/p) r^(n (1 - 1/p)) ‖∇u‖_{Lᵖ(B(z, r))}`,
+$`\int_{B(z, r)} \|\nabla u\| \le \omega^{1 - 1/p} r^{n (1 - 1/p)} \|\nabla u\|_{L^p(B(z, r))}`,
 
-where `n` is the dimension and `ω` is the measure of the unit ball. For `p > n` the exponent
-`n (1 - 1/p)` is `n - 1 + α` with `α = 1 - n / p`, which is the growth condition of Morrey's
-Dirichlet growth theorem. -/
+where $`n` is the dimension and $`\omega` is the measure of the unit ball. For $`p > n` the exponent
+$`n(1 - 1/p)` is $`n - 1 + \alpha` with $`\alpha = 1 - n / p`, which is the growth condition of
+Morrey's Dirichlet growth theorem. -/
 theorem W1p.setIntegral_ball_norm_gradient_le {Omega : Opens E} (u : W1p mu Omega p) {z : E}
     {r : ℝ} (hball : ball z r ⊆ (Omega : Set E)) :
     ∫ w in ball z r, ‖W1p.gradient u w‖ ∂mu ≤
@@ -129,12 +135,13 @@ theorem W1p.setIntegral_ball_norm_gradient_le {Omega : Opens E} (u : W1p mu Omeg
           ← Real.rpow_mul hr.le]
         ring
 
-/-- **The local Morrey inequality.** Let `n < p ≤ ∞`, where `n` is the dimension, and let
-`α = 1 - n / p`. There is a constant `C > 0`, depending only on `n`, `p` and the Haar measure `μ`,
-such that the following holds. Let `u ∈ W^{1,p}(Ω)` and let `x, y` be points with
-`closedBall x (2 |x - y|) ⊆ Ω`. Then the precise representative `u*` of `u` satisfies
+/-- *The local Morrey inequality.* Let $`n < p \le \infty`, where $`n` is the dimension, and let
+$`\alpha = 1 - n / p`. There is a constant $`C > 0`, depending only on $`n`, {lean}`p` and the Haar
+measure $`\mu`, such that the following holds. Let $`u \in W^{1,p}(\Omega)` and let $`x, y` be
+points with $`\operatorname{closedBall}(x, 2 |x - y|) \subseteq \Omega`. Then the precise
+representative $`u^*` of $`u` satisfies
 
-`|u*(x) - u*(y)| ≤ C ‖∇u‖_{Lᵖ(B(x, 2 |x - y|))} |x - y|^α`. -/
+$`|u^*(x) - u^*(y)| \le C \|\nabla u\|_{L^p(B(x, 2 |x - y|))} |x - y|^\alpha`. -/
 theorem W1p.exists_dist_preciseRepresentative_le (hp : (finrank ℝ E : ℝ≥0∞) < p) :
     ∃ C : ℝ, 0 < C ∧ ∀ {Omega : Opens E} (u : W1p mu Omega p) {x y : E},
       closedBall x (2 * dist x y) ⊆ (Omega : Set E) →
@@ -185,11 +192,12 @@ theorem W1p.exists_dist_preciseRepresentative_le (hp : (finrank ℝ E : ℝ≥0�
     (NNReal.coe_pos.2 hα) u hxy hx hy).trans_eq ?_
   ring
 
-/-- **Morrey's embedding in the interior of a domain.** Let `n < p ≤ ∞`, where `n` is the
-dimension, and let `α = 1 - n / p`. There is a constant `C > 0`, depending only on `n`, `p` and the
-Haar measure `μ`, such that the following holds. Let `u ∈ W^{1,p}(Ω)`, and let `K` be a set of
-diameter at most `R` whose closed `2R`-thickening lies in `Ω`. Then the precise representative of
-`u` is `α`-Hölder continuous on `K` with constant `C ‖∇u‖_{Lᵖ(Ω)}`. -/
+/-- *Morrey's embedding in the interior of a domain.* Let $`n < p \le \infty`, where $`n` is the
+dimension, and let $`\alpha = 1 - n / p`. There is a constant $`C > 0`, depending only on $`n`,
+{lean}`p` and the Haar measure $`\mu`, such that the following holds. Let $`u \in W^{1,p}(\Omega)`,
+and let $`K` be a set of diameter at most $`R` whose closed $`2R`-thickening lies in $`\Omega`. Then
+the precise representative of $`u` is $`\alpha`-Hölder continuous on $`K` with constant
+$`C \|\nabla u\|_{L^p(\Omega)}`. -/
 theorem W1p.exists_holderOnWith_preciseRepresentative (hp : (finrank ℝ E : ℝ≥0∞) < p) :
     ∃ C : ℝ, 0 < C ∧ ∀ {Omega : Opens E} (u : W1p mu Omega p) {K : Set E} {R : ℝ},
       (∀ x ∈ K, ∀ y ∈ K, dist x y ≤ R) → cthickening (2 * R) K ⊆ (Omega : Set E) →
@@ -205,9 +213,9 @@ theorem W1p.exists_holderOnWith_preciseRepresentative (hp : (finrank ℝ E : ℝ
   gcongr
   exact W1p.toReal_eLpNorm_gradient_le_norm u (ball_subset_closedBall.trans hxy)
 
-/-- **Continuity of `W^{1,p}` functions for `p` above the dimension.** If `n < p ≤ ∞`, where `n`
-is the dimension, the precise representative of any `u ∈ W^{1,p}(Ω)`, which agrees with `u` almost
-everywhere on `Ω`, is continuous on `Ω`. -/
+/-- *Continuity of $`W^{1,p}` functions for {lean}`p` above the dimension.* If $`n < p \le \infty`,
+where $`n` is the dimension, the precise representative of any $`u \in W^{1,p}(\Omega)`, which
+agrees with {lean}`u` almost everywhere on $`\Omega`, is continuous on $`\Omega`. -/
 theorem W1p.continuousOn_preciseRepresentative (hp : (finrank ℝ E : ℝ≥0∞) < p)
     {Omega : Opens E} (u : W1p mu Omega p) :
     ContinuousOn (preciseRepresentative mu (W1p.value u)) Omega := by
@@ -227,8 +235,8 @@ theorem W1p.continuousOn_preciseRepresentative (hp : (finrank ℝ E : ℝ≥0∞
   exact ((hK.continuousOn (ENNReal.toNNReal_one_sub_div_pos hp)).continuousAt
     (closedBall_mem_nhds x hε5)).continuousWithinAt
 
-/-- The continuous precise representative of a `W^{1,∞}(Ω)` function is bounded
-pointwise on `Ω` by the essential supremum of its value. -/
+/-- The continuous precise representative of a $`W^{1,\infty}(\Omega)` function is bounded
+pointwise on $`\Omega` by the essential supremum of its value. -/
 theorem W1p.norm_preciseRepresentative_le {Omega : Opens E} (u : W1p mu Omega ∞)
     {x : E} (hx : x ∈ Omega) :
     ‖preciseRepresentative mu (W1p.value u) x‖ ≤ ‖W1p.value u‖ := by
@@ -245,10 +253,10 @@ theorem W1p.norm_preciseRepresentative_le {Omega : Opens E} (u : W1p mu Omega �
   exact ((Continuous.ae_le_iff_le ν hc.norm continuous_const).1
     ((ae_restrict_iff_subtype Omega.isOpen.measurableSet).1 hae)) ⟨x, hx⟩
 
-/-- **The endpoint local Morrey estimate.** A `W^{1,∞}(Ω)` precise representative satisfies
-an interior Lipschitz estimate with constant `C ‖∇u‖`, where `C > 0` depends only on the
+/-- *The endpoint local Morrey estimate.* A $`W^{1,\infty}(\Omega)` precise representative satisfies
+an interior Lipschitz estimate with constant $`C \|\nabla u\|`, where $`C > 0` depends only on the
 space and Haar measure. The estimate applies whenever the closed ball of radius twice the
-distance of the two points lies in `Ω`. -/
+distance of the two points lies in $`\Omega`. -/
 theorem W1p.exists_dist_preciseRepresentative_le_top :
     ∃ C : ℝ, 0 < C ∧ ∀ {Omega : Opens E} (u : W1p mu Omega ∞) {x y : E},
       closedBall x (2 * dist x y) ⊆ (Omega : Set E) →
@@ -265,12 +273,14 @@ theorem W1p.exists_dist_preciseRepresentative_le_top :
   gcongr
   exact W1p.toReal_eLpNorm_gradient_le_norm u (ball_subset_closedBall.trans hxy)
 
-/-- **The local Morrey sup bound.** Let `n < p ≤ ∞`, where `n` is the dimension, and let
-`α = 1 - n / p`. There is a constant `C > 0`, depending only on `n`, `p` and the Haar measure `μ`,
-such that the following holds. Let `u ∈ W^{1,p}(Ω)`, let `r > 0` and let `x` be a point with
-`closedBall x (2 r) ⊆ Ω`. Then the precise representative `u*` of `u` satisfies
+/-- *The local Morrey sup bound.* Let $`n < p \le \infty`, where $`n` is the dimension, and let
+$`\alpha = 1 - n / p`. There is a constant $`C > 0`, depending only on $`n`, {lean}`p` and the Haar
+measure $`\mu`, such that the following holds. Let $`u \in W^{1,p}(\Omega)`, let $`r > 0` and let
+$`x` be a point with $`\operatorname{closedBall}(x, 2 r) \subseteq \Omega`. Then the precise
+representative $`u^*` of $`u` satisfies
 
-`|u*(x)| ≤ ‖u‖_{Lᵖ(B(x, r))} / μ(B(x, r))^(1/p) + C ‖∇u‖_{Lᵖ(B(x, 2r))} r^α`. -/
+$`|u^*(x)| \le \|u\|_{L^p(B(x, r))} / \mu(B(x, r))^{1/p} + C \|\nabla u\|_{L^p(B(x, 2r))} r^\alpha`.
+-/
 theorem W1p.exists_norm_preciseRepresentative_le (hp : (finrank ℝ E : ℝ≥0∞) < p) :
     ∃ C : ℝ, 0 < C ∧ ∀ {Omega : Opens E} (u : W1p mu Omega p) {x : E} {r : ℝ}, 0 < r →
       closedBall x (2 * r) ⊆ (Omega : Set E) →
@@ -309,9 +319,10 @@ theorem W1p.exists_norm_preciseRepresentative_le (hp : (finrank ℝ E : ℝ≥0�
   rw [Measure.restrict_apply_univ, ← measureReal_def] at havg
   linarith
 
-/-- **Morrey's sup bound on compact subsets.** If `n < p ≤ ∞`, where `n` is the dimension, there
-is a constant `C`, depending on the compact set `K ⊆ Ω` but not on `u`, such that the precise
-representative of every `u ∈ W^{1,p}(Ω)` is bounded by `C ‖u‖_{W^{1,p}(Ω)}` on `K`. -/
+/-- *Morrey's sup bound on compact subsets.* If $`n < p \le \infty`, where $`n` is the dimension,
+there is a constant $`C`, depending on the compact set $`K \subseteq \Omega` but not on $`u`, such
+that the precise representative of every $`u \in W^{1,p}(\Omega)` is bounded by
+$`C \|u\|_{W^{1,p}(\Omega)}` on {lean}`K`. -/
 theorem W1p.exists_forall_norm_preciseRepresentative_le_of_isCompact
     (hp : (finrank ℝ E : ℝ≥0∞) < p) {Omega : Opens E} {K : Set E} (hK : IsCompact K)
     (hKΩ : K ⊆ (Omega : Set E)) :
@@ -343,10 +354,10 @@ theorem W1p.exists_forall_norm_preciseRepresentative_le_of_isCompact
     _ = (m⁻¹ + C * (R / 2) ^ α) * ‖u‖ := by
         field_simp
 
-/-- **Morrey's embedding on compact subsets, with a uniform constant.** If `n < p ≤ ∞`, where `n`
-is the dimension, there is a constant `C`, depending on the compact set `K ⊆ Ω` but not on `u`,
-such that the precise representative of every `u ∈ W^{1,p}(Ω)` is Hölder continuous on `K` with
-exponent `1 - n / p` and constant `C ‖u‖_{W^{1,p}(Ω)}`. -/
+/-- *Morrey's embedding on compact subsets, with a uniform constant.* If $`n < p \le \infty`, where
+$`n` is the dimension, there is a constant $`C`, depending on the compact set $`K \subseteq \Omega`
+but not on $`u`, such that the precise representative of every $`u \in W^{1,p}(\Omega)` is Hölder
+continuous on {lean}`K` with exponent $`1 - n / p` and constant $`C \|u\|_{W^{1,p}(\Omega)}`. -/
 theorem W1p.exists_forall_holderOnWith_preciseRepresentative_of_isCompact
     (hp : (finrank ℝ E : ℝ≥0∞) < p) {Omega : Opens E} {K : Set E} (hK : IsCompact K)
     (hKΩ : K ⊆ (Omega : Set E)) :
@@ -383,9 +394,9 @@ theorem W1p.exists_forall_holderOnWith_preciseRepresentative_of_isCompact
           ring
       _ ≤ L * ‖u‖ * dist x y ^ (α : ℝ) := by gcongr; exact le_max_right _ _
 
-/-- **Morrey's embedding on compact subsets.** If `n < p ≤ ∞`, where `n` is the dimension, the
-precise representative of any `u ∈ W^{1,p}(Ω)` is Hölder continuous with exponent `1 - n / p` on
-every compact subset of `Ω`. -/
+/-- *Morrey's embedding on compact subsets.* If $`n < p \le \infty`, where $`n` is the dimension,
+the precise representative of any $`u \in W^{1,p}(\Omega)` is Hölder continuous with exponent
+$`1 - n / p` on every compact subset of $`\Omega`. -/
 theorem W1p.exists_holderOnWith_preciseRepresentative_of_isCompact
     (hp : (finrank ℝ E : ℝ≥0∞) < p) {Omega : Opens E} (u : W1p mu Omega p) {K : Set E}
     (hK : IsCompact K) (hKΩ : K ⊆ (Omega : Set E)) :
@@ -395,8 +406,8 @@ theorem W1p.exists_holderOnWith_preciseRepresentative_of_isCompact
     (mu := mu) hp hK hKΩ
   ⟨C * ‖u‖₊, hC u⟩
 
-/-- **`W^{1,∞}` functions are locally Lipschitz.** The precise representative of any
-`u ∈ W^{1,∞}(Ω)` is Lipschitz on every compact subset of `Ω`. -/
+/-- *$`W^{1,\infty}` functions are locally Lipschitz.* The precise representative of any
+$`u \in W^{1,\infty}(\Omega)` is Lipschitz on every compact subset of $`\Omega`. -/
 theorem W1p.exists_lipschitzOnWith_preciseRepresentative_of_isCompact {Omega : Opens E}
     (u : W1p mu Omega ∞) {K : Set E} (hK : IsCompact K) (hKΩ : K ⊆ (Omega : Set E)) :
     ∃ C : ℝ≥0, LipschitzOnWith C (preciseRepresentative mu (W1p.value u)) K := by
@@ -405,9 +416,10 @@ theorem W1p.exists_lipschitzOnWith_preciseRepresentative_of_isCompact {Omega : O
   simp only [ENNReal.div_top, tsub_zero, ENNReal.toNNReal_one] at hC
   exact ⟨C, holderOnWith_one.1 hC⟩
 
-/-- On the whole space, for finite `p` above the dimension, the precise representative of
-`u ∈ W^{1,p}(ℝⁿ)` is the canonical Morrey representative `TauCeti.W1p.morreyRepresentative`: both
-are continuous and agree with `u` almost everywhere. -/
+/-- On the whole space, for finite {lean}`p` above the dimension, the precise representative of
+$`u \in W^{1,p}(\mathbb{R}^n)` is the canonical Morrey representative
+{name}`TauCeti.W1p.morreyRepresentative`: both are continuous and agree with {lean}`u` almost
+everywhere. -/
 theorem W1p.preciseRepresentative_eq_morreyRepresentative {p : ℝ≥0} [Fact (1 ≤ (p : ℝ≥0∞))]
     (u : W1p mu ⊤ (p : ℝ≥0∞)) (hp : (finrank ℝ E : ℝ≥0) < p) :
     preciseRepresentative mu (W1p.value u) = W1p.morreyRepresentative u hp := by

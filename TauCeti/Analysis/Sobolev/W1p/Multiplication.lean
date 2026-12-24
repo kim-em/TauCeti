@@ -13,61 +13,68 @@ import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
 import TauCeti.Analysis.Distribution.TestFunction.Basic
 import TauCeti.Analysis.Distribution.TestFunction.LineDeriv
 import TauCeti.Analysis.Sobolev.W1p.ChainRule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Multiplication by a smooth cutoff on `W^{1,p}(Ω)`
+# Multiplication by a smooth cutoff on $`W^{1,p}(\Omega)`
 
-The Leibniz rule of `TauCeti/Analysis/Sobolev/Leibniz.lean` says that `ψ u` is weakly
-differentiable whenever `u` is and `ψ` is smooth.  This file upgrades that from a statement about
-weak derivatives to a statement about the Sobolev space itself: if `ψ` and `∇ψ` are bounded by a
-constant `M`, then
+The Leibniz rule of {module}`TauCeti.Analysis.Sobolev.Leibniz` says that $`\psi u` is weakly
+differentiable whenever $`u` is and $`\psi` is smooth. This file upgrades that from a statement
+about weak derivatives to a statement about the Sobolev space itself: if $`\psi` and $`\nabla\psi`
+are bounded by a constant $`M`, then
 
-`u ↦ ψ u`
+$`u \mapsto \psi u`
 
-is a continuous linear operator on `W^{1,p}(Ω)` of norm at most `2 M`, with value component `ψ u`
-and gradient component `ψ ∇u + u ∇ψ`.
+is a continuous linear operator on $`W^{1,p}(\Omega)` of norm at most $`2 M`, with value component
+$`\psi u` and gradient component $`\psi \nabla u + u \nabla\psi`.
 
-Boundedness of `ψ` *and* of `∇ψ` on `Ω` is what the statement needs, and neither is automatic: for
-`ψ x = exp ‖x‖²` on `Ω = ℝⁿ`, multiplication by `ψ` need not preserve `Lᵖ`.  Both bounds are
-therefore carried explicitly, through a single constant `M`, so that the operator norm is visible
-rather than hidden behind an unquantified `∃ C`.  A cutoff built from `ContDiffBump` satisfies
-them, which is the intended use.
+Boundedness of $`\psi` _and_ of $`\nabla\psi` on $`\Omega` is what the statement needs, and neither
+is automatic: for $`\psi(x) = \exp \|x\|^2` on $`\Omega = \mathbb{R}^n`, multiplication by $`\psi`
+need not preserve $`L^p`. Both bounds are therefore carried explicitly, through a single constant
+$`M`, so that the operator norm is visible rather than hidden behind an unquantified $`\exists C`. A
+cutoff built from {name}`ContDiffBump` satisfies them, which is the intended use.
 
 ## Multiplication as localization
 
 Multiplication by a cutoff is the standard localization device for Sobolev spaces: it is the first
-step of the Meyers--Serrin `H = W` density theorem and of the extension operator, and it is what
+step of the Meyers--Serrin $`H = W` density theorem and of the extension operator, and it is what
 converts an interior estimate into an estimate on a compactly contained subdomain.  Having it as a
-*bounded operator*, rather than as a pointwise membership statement, is what lets those arguments
+_bounded operator_, rather than as a pointwise membership statement, is what lets those arguments
 range over a family of cutoffs while keeping uniform control of the resulting Sobolev norms.
 
-The factor `2` in `‖ψ u‖ ≤ 2 M ‖u‖` is explicit, and it is the only shape the downstream
+The factor $`2` in $`\|\psi u\| \le 2 M \|u\|` is explicit, and it is the only shape the downstream
 localization arguments need.
 
 ## Main declarations
 
-* `TauCeti.W1p.contDiffSMul`: the product `ψ u`, as an element of `W^{1,p}(Ω)`.
-* `TauCeti.W1p.value_contDiffSMul_ae` and `TauCeti.W1p.gradient_contDiffSMul_ae`: its two
-  components, `ψ u` and `ψ ∇u + u ∇ψ`.
-* `TauCeti.W1p.restrictL_contDiffSMul`: restriction to a smaller open set commutes with the product.
-* `TauCeti.W1p.eLpNorm_le_eLpNorm_value_contDiffSMul`: if `ψ = 1` on `s ⊆ Ω`, the `L^q(s)` norm
-  of `u` is at most the `L^q(Ω)` norm of `ψ u`.
-* `TauCeti.W1p.norm_contDiffSMul_le`: the bound `‖ψ u‖ ≤ 2 M ‖u‖`.
-* `TauCeti.W1p.contDiffSMulL`: the same map, bundled as a continuous linear operator.
-* `TauCeti.W1p.norm_gradient_contDiffSMul_sq_le`: at exponent two, the weighted bound
-  `‖∇(ψ u)‖₂² ≤ 2 ∫ ψ² ‖∇u‖² + 2 ∫ ‖∇ψ‖² u²`.
-* `TauCeti.W1p.eLpNorm_smul_gradient_add_smul_le`: the bound
-  `‖ψ ∇u + u ∇ψ‖_p ≤ P ‖∇u‖_p + N ‖u‖_p` with separate bounds `|ψ| ≤ P` and `‖∇ψ‖ ≤ N`.
-* `TauCeti.W1p.contDiffSMul_mem_w1p0Submodule`: it preserves `W^{1,p}_0(Ω)`, the closure of
-  `C_c^∞(Ω)`; `TauCeti.W1p.exists_w1p0_value_ae_eq_mul_of_mem_w1p0Submodule` is the form for a
+* {forward}`TauCeti.W1p.contDiffSMul`: the product $`\psi u`, as an element of $`W^{1,p}(\Omega)`.
+* {forward}`TauCeti.W1p.value_contDiffSMul_ae` and {forward}`TauCeti.W1p.gradient_contDiffSMul_ae`:
+  its two components, $`\psi u` and $`\psi \nabla u + u \nabla\psi`.
+* {forward}`TauCeti.W1p.restrictL_contDiffSMul`: restriction to a smaller open set commutes with the
+  product.
+* {forward}`TauCeti.W1p.eLpNorm_le_eLpNorm_value_contDiffSMul`: if $`\psi = 1` on
+  $`s \subseteq \Omega`, the $`L^q(s)` norm of $`u` is at most the $`L^q(\Omega)` norm of $`\psi u`.
+* {forward}`TauCeti.W1p.norm_contDiffSMul_le`: the bound $`\|\psi u\| \le 2 M \|u\|`.
+* {forward}`TauCeti.W1p.contDiffSMulL`: the same map, bundled as a continuous linear operator.
+* {forward}`TauCeti.W1p.norm_gradient_contDiffSMul_sq_le`: at exponent two, the weighted bound
+  $`\|\nabla(\psi u)\|_2^2 \le 2 \int \psi^2 \|\nabla u\|^2 + 2 \int \|\nabla\psi\|^2 u^2`.
+* {forward}`TauCeti.W1p.eLpNorm_smul_gradient_add_smul_le`: the bound
+  $`\|\psi \nabla u + u \nabla\psi\|_p \le P \|\nabla u\|_p + N \|u\|_p` with separate bounds
+  $`|\psi| \le P` and $`\|\nabla\psi\| \le N`.
+* {forward}`TauCeti.W1p.contDiffSMul_mem_w1p0Submodule`: it preserves $`W^{1,p}_0(\Omega)`, the
+  closure of $`C_c^{\infty}(\Omega)`;
+  {forward}`TauCeti.W1p.exists_w1p0_value_ae_eq_mul_of_mem_w1p0Submodule` is the form for a
   compactly supported cutoff, with no bounds to supply.
-* `TauCeti.W1p.testFunctionSMulComp`: for `p < ∞`, a test function `φ` and a `C¹` function `G`
-  with bounded derivative, the product `φ G(u)`, with weak gradient `φ G'(u) ∇u + G(u) ∇φ`.
-  Unlike `TauCeti.W1p.contDiffComp`, it does not require `G(0) = 0`.
+* {forward}`TauCeti.W1p.testFunctionSMulComp`: for $`p < \infty`, a test function $`\varphi` and a
+  $`C^1` function $`G` with bounded derivative, the product $`\varphi G(u)`, with weak gradient
+  $`\varphi G'(u) \nabla u + G(u) \nabla\varphi`. Unlike {name}`TauCeti.W1p.contDiffComp`, it does
+  not require $`G(0) = 0`.
 
 ## References
 
-L. C. Evans, *Partial Differential Equations*, §5.2.3, Theorem 1(iv) and §5.3.3.
+L. C. Evans, _Partial Differential Equations_, §5.2.3, Theorem 1(iv) and §5.3.3.
 -/
 
 public section
@@ -83,10 +90,10 @@ variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpa
   [FiniteDimensional ℝ E] [BorelSpace E] {mu : Measure E} [mu.IsAddHaarMeasure]
   {Omega : Opens E} {p : ENNReal} [Fact (1 ≤ p)] {psi : E → ℝ} {M : ℝ}
 
-/-! ### The two `Lᵖ` components -/
+/-! ### The two $`L^p` components -/
 
 omit [FiniteDimensional ℝ E] in
-/-- The value component `ψ u` of the product is `Lᵖ`, because `ψ` is bounded. -/
+/-- The value component $`\psi u` of the product is $`L^p`, because $`\psi` is bounded. -/
 theorem W1p.memLp_smul_value (hpsi : ContDiff ℝ ∞ psi) (hM : 0 ≤ M)
     (hpsiM : ∀ x ∈ Omega, |psi x| ≤ M) (u : W1p mu Omega p) :
     MemLp (fun x => psi x • W1p.value u x) p (mu.restrict Omega) := by
@@ -96,8 +103,8 @@ theorem W1p.memLp_smul_value (hpsi : ContDiff ℝ ∞ psi) (hM : 0 ≤ M)
     rw [smul_eq_mul, Real.norm_eq_abs, Real.norm_eq_abs, abs_mul, abs_mul, abs_of_nonneg hM]
     exact mul_le_mul_of_nonneg_right (hpsiM x hx) (abs_nonneg _)
 
-/-- The gradient component `ψ ∇u + u ∇ψ` of the product is `Lᵖ`, because `ψ` and `∇ψ` are
-bounded. -/
+/-- The gradient component $`\psi \nabla u + u \nabla\psi` of the product is $`L^p`, because $`\psi`
+and $`\nabla\psi` are bounded. -/
 theorem W1p.memLp_smul_gradient (hpsi : ContDiff ℝ ∞ psi) (hM : 0 ≤ M)
     (hpsiM : ∀ x ∈ Omega, |psi x| ≤ M) (hgradM : ∀ x ∈ Omega, ‖∇ psi x‖ ≤ M)
     (u : W1p mu Omega p) :
@@ -118,9 +125,10 @@ theorem W1p.memLp_smul_gradient (hpsi : ContDiff ℝ ∞ psi) (hM : 0 ≤ M)
 
 /-! ### The product -/
 
-/-- **Multiplication by a smooth cutoff.**  If `ψ` is smooth with `|ψ| ≤ M` and `‖∇ψ‖ ≤ M` on
-`Ω`, the product `ψ u` of `ψ` with a Sobolev function `u ∈ W^{1,p}(Ω)` is again in `W^{1,p}(Ω)`;
-its weak gradient is `ψ ∇u + u ∇ψ` by the Leibniz rule. -/
+/-- *Multiplication by a smooth cutoff.* If $`\psi` is smooth with $`|\psi| \le M` and
+$`\|\nabla\psi\| \le M` on $`\Omega`, the product $`\psi u` of $`\psi` with a Sobolev function
+$`u \in W^{1,p}(\Omega)` is again in $`W^{1,p}(\Omega)`; its weak gradient is
+$`\psi \nabla u + u \nabla\psi` by the Leibniz rule. -/
 def W1p.contDiffSMul (psi : E → ℝ) (hpsi : ContDiff ℝ ∞ psi) {M : ℝ}
     (hM : 0 ≤ M) (hpsiM : ∀ x ∈ Omega, |psi x| ≤ M)
     (hgradM : ∀ x ∈ Omega, ‖∇ psi x‖ ≤ M) (u : W1p mu Omega p) :
@@ -136,7 +144,7 @@ def W1p.contDiffSMul (psi : E → ℝ) (hpsi : ContDiff ℝ ∞ psi) {M : ℝ}
         hv.symm).congr_ae_deriv (hg.mono fun x hx => ?_)
       simp only [hx])
 
-/-- The value component of `ψ u` is `ψ u`. -/
+/-- The value component of $`\psi u` is $`\psi u`. -/
 theorem W1p.value_contDiffSMul_ae (hpsi : ContDiff ℝ ∞ psi) (hM : 0 ≤ M)
     (hpsiM : ∀ x ∈ Omega, |psi x| ≤ M) (hgradM : ∀ x ∈ Omega, ‖∇ psi x‖ ≤ M)
     (u : W1p mu Omega p) :
@@ -146,8 +154,9 @@ theorem W1p.value_contDiffSMul_ae (hpsi : ContDiff ℝ ∞ psi) (hM : 0 ≤ M)
   rw [W1p.contDiffSMul, W1p.value_mk]
   exact MemLp.coeFn_toLp _
 
-/-- If a cutoff `ψ` equals `1` on a measurable set `s ⊆ Ω` and `f` agrees almost everywhere with
-`u`, then the `L^q(s)` norm of `f` is at most the `L^q(Ω)` norm of `ψ u`. -/
+/-- If a cutoff $`\psi` equals $`1` on a measurable set $`s \subseteq \Omega` and {lean}`f` agrees
+almost everywhere with {lean}`u`, then the $`L^q(s)` norm of {lean}`f` is at most the $`L^q(\Omega)`
+norm of $`\psi u`. -/
 theorem W1p.eLpNorm_le_eLpNorm_value_contDiffSMul (hpsi : ContDiff ℝ ∞ psi) (hM : 0 ≤ M)
     (hpsiM : ∀ x ∈ Omega, |psi x| ≤ M) (hgradM : ∀ x ∈ Omega, ‖∇ psi x‖ ≤ M)
     {u : W1p mu Omega p} {f : E → ℝ} (huf : W1p.value u =ᵐ[mu.restrict Omega] f) {s : Set E}
@@ -163,7 +172,8 @@ theorem W1p.eLpNorm_le_eLpNorm_value_contDiffSMul (hpsi : ContDiff ℝ ∞ psi) 
         rw [h1, ← h2, hpsi1 hx, Pi.one_apply, one_smul]
     _ ≤ _ := eLpNorm_mono_measure _ (Measure.restrict_mono hs le_rfl)
 
-/-- **The Leibniz rule in `W^{1,p}(Ω)`**: the weak gradient of `ψ u` is `ψ ∇u + u ∇ψ`. -/
+/-- *The Leibniz rule in $`W^{1,p}(\Omega)`*: the weak gradient of $`\psi u` is
+$`\psi \nabla u + u \nabla\psi`. -/
 theorem W1p.gradient_contDiffSMul_ae (hpsi : ContDiff ℝ ∞ psi) (hM : 0 ≤ M)
     (hpsiM : ∀ x ∈ Omega, |psi x| ≤ M) (hgradM : ∀ x ∈ Omega, ‖∇ psi x‖ ≤ M)
     (u : W1p mu Omega p) :
@@ -175,7 +185,7 @@ theorem W1p.gradient_contDiffSMul_ae (hpsi : ContDiff ℝ ∞ psi) (hM : 0 ≤ M
 
 /-! ### Linearity and boundedness -/
 
-/-- Multiplication by `ψ` is additive. -/
+/-- Multiplication by $`\psi` is additive. -/
 theorem W1p.contDiffSMul_add (hpsi : ContDiff ℝ ∞ psi) (hM : 0 ≤ M)
     (hpsiM : ∀ x ∈ Omega, |psi x| ≤ M) (hgradM : ∀ x ∈ Omega, ‖∇ psi x‖ ≤ M)
     (u v : W1p mu Omega p) :
@@ -196,7 +206,7 @@ theorem W1p.contDiffSMul_add (hpsi : ContDiff ℝ ∞ psi) (hM : 0 ≤ M)
   simp only [h, h₁, h₂, hadd, hadd', hvalue u v, Pi.add_apply, smul_eq_mul]
   ring
 
-/-- Multiplication by `ψ` commutes with scalars. -/
+/-- Multiplication by $`\psi` commutes with scalars. -/
 theorem W1p.contDiffSMul_smul (hpsi : ContDiff ℝ ∞ psi) (hM : 0 ≤ M)
     (hpsiM : ∀ x ∈ Omega, |psi x| ≤ M) (hgradM : ∀ x ∈ Omega, ‖∇ psi x‖ ≤ M)
     (c : ℝ) (u : W1p mu Omega p) :
@@ -214,10 +224,11 @@ theorem W1p.contDiffSMul_smul (hpsi : ContDiff ℝ ∞ psi) (hM : 0 ≤ M)
   simp only [h, h₁, hsmul, hsmul', hvalue c u, Pi.smul_apply, smul_eq_mul]
   ring
 
-/-- **The operator bound.**  Multiplication by `ψ` increases the `W^{1,p}` norm by a factor of at
-most `2 M`, where `M` bounds both `|ψ|` and `‖∇ψ‖`.  The two bounds enter separately: `M` scales
-the value and the `ψ ∇u` half of the gradient, while the second `M` pays for the Leibniz error
-`u ∇ψ`, which is why a bound on `ψ` alone cannot suffice. -/
+/-- *The operator bound.* Multiplication by $`\psi` increases the $`W^{1,p}` norm by a factor of at
+most $`2 M`, where {lean}`M` bounds both $`|\psi|` and $`\|\nabla\psi\|`. The two bounds enter
+separately: {lean}`M` scales the value and the $`\psi \nabla u` half of the gradient, while the
+second {lean}`M` pays for the Leibniz error $`u \nabla\psi`, which is why a bound on $`\psi` alone
+cannot suffice. -/
 theorem W1p.norm_contDiffSMul_le (hpsi : ContDiff ℝ ∞ psi) (hM : 0 ≤ M)
     (hpsiM : ∀ x ∈ Omega, |psi x| ≤ M) (hgradM : ∀ x ∈ Omega, ‖∇ psi x‖ ≤ M)
     (u : W1p mu Omega p) :
@@ -260,8 +271,8 @@ theorem W1p.norm_contDiffSMul_le (hpsi : ContDiff ℝ ∞ psi) (hM : 0 ≤ M)
         rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (by positivity : (0:ℝ) ≤ 2 * M)]
         rfl
 
-/-- **Multiplication by a smooth cutoff, as a continuous linear operator** on `W^{1,p}(Ω)`, of
-norm at most `2 M`. -/
+/-- *Multiplication by a smooth cutoff, as a continuous linear operator* on $`W^{1,p}(\Omega)`, of
+norm at most $`2 M`. -/
 def W1p.contDiffSMulL (psi : E → ℝ) (hpsi : ContDiff ℝ ∞ psi) {M : ℝ}
     (hM : 0 ≤ M) (hpsiM : ∀ x ∈ Omega, |psi x| ≤ M)
     (hgradM : ∀ x ∈ Omega, ‖∇ psi x‖ ≤ M) :
@@ -297,15 +308,16 @@ theorem W1p.restrictL_contDiffSMul {U : Opens E} (hU : U ≤ Omega) (hpsi : Cont
     with x h₁ h₂ h₃
   rw [h₁, h₂, h₃]
 
-/-! ### The `L²` Leibniz estimate -/
+/-! ### The $`L^2` Leibniz estimate -/
 
-/-- **The `L²` Leibniz estimate.** At exponent two, the gradient `ψ ∇u + u ∇ψ` of `ψ u` satisfies
+/-- *The $`L^2` Leibniz estimate.* At exponent two, the gradient $`\psi \nabla u + u \nabla\psi` of
+$`\psi u` satisfies
 
-`‖∇(ψ u)‖₂² ≤ 2 ∫_Ω ψ² ‖∇u‖² + 2 ∫_Ω ‖∇ψ‖² u²`.
+$`\|\nabla(\psi u)\|_2^2 \le 2 \int_\Omega \psi^2 \|\nabla u\|^2 + 2 \int_\Omega \|\nabla\psi\|^2 u^2`.
 
-Unlike `TauCeti.W1p.norm_contDiffSMul_le`, the two terms keep their weights `ψ²` and `‖∇ψ‖²`,
-which is the form in which energy estimates such as Caccioppoli's inequality are applied to a
-localized function. -/
+Unlike {name}`TauCeti.W1p.norm_contDiffSMul_le`, the two terms keep their weights $`\psi^2` and
+$`\|\nabla\psi\|^2`, which is the form in which energy estimates such as Caccioppoli's inequality
+are applied to a localized function. -/
 theorem W1p.norm_gradient_contDiffSMul_sq_le (hpsi : ContDiff ℝ ∞ psi) (hM : 0 ≤ M)
     (hpsiM : ∀ x ∈ Omega, |psi x| ≤ M) (hgradM : ∀ x ∈ Omega, ‖∇ psi x‖ ≤ M)
     (u : W1p mu Omega 2) :
@@ -340,14 +352,15 @@ theorem W1p.norm_gradient_contDiffSMul_sq_le (hpsi : ContDiff ℝ ∞ psi) (hM :
     norm_nonneg (∇ psi x),
     sq_nonneg (|psi x| * ‖W1p.gradient u x‖ - |W1p.value u x| * ‖∇ psi x‖)]
 
-/-- **The `Lᵖ` Leibniz bound with separate constants.** If `|ψ| ≤ P` and `‖∇ψ‖ ≤ N` on `Ω`, the
-gradient `ψ ∇u + u ∇ψ` of `ψ u` satisfies
+/-- *The $`L^p` Leibniz bound with separate constants.* If $`|\psi| \le P` and
+$`\|\nabla\psi\| \le N` on $`\Omega`, the gradient $`\psi \nabla u + u \nabla\psi` of $`\psi u`
+satisfies
 
-`‖ψ ∇u + u ∇ψ‖_{Lᵖ(Ω)} ≤ P ‖∇u‖_{Lᵖ(Ω)} + N ‖u‖_{Lᵖ(Ω)}`.
+$`\|\psi \nabla u + u \nabla\psi\|_{L^p(\Omega)} \le P \|\nabla u\|_{L^p(\Omega)} + N \|u\|_{L^p(\Omega)}`.
 
-Unlike `TauCeti.W1p.norm_contDiffSMul_le`, the bounds on `ψ` and on `∇ψ` enter separately. This is
-the form that estimates on a ball of radius `r` need, where a cutoff has `|ψ| ≤ 1` but `‖∇ψ‖` of
-order `1 / r`. -/
+Unlike {name}`TauCeti.W1p.norm_contDiffSMul_le`, the bounds on $`\psi` and on $`\nabla\psi` enter
+separately. This is the form that estimates on a ball of radius $`r` need, where a cutoff has
+$`|\psi| \le 1` but $`\|\nabla\psi\|` of order $`1 / r`. -/
 theorem W1p.eLpNorm_smul_gradient_add_smul_le (hpsi : ContDiff ℝ ∞ psi) {P N : ℝ} (hP0 : 0 ≤ P)
     (hN0 : 0 ≤ N) (hP : ∀ x ∈ Omega, |psi x| ≤ P) (hN : ∀ x ∈ Omega, ‖∇ psi x‖ ≤ N)
     (u : W1p mu Omega p) :
@@ -376,8 +389,8 @@ theorem W1p.eLpNorm_smul_gradient_add_smul_le (hpsi : ContDiff ℝ ∞ psi) {P N
 
 /-! ### The zero-boundary subspace is preserved -/
 
-/-- Multiplying a test function by a smooth `ψ` gives the test function `ψ φ`, whichever of the
-two orders — multiply then embed, or embed then multiply — is used. -/
+/-- Multiplying a test function by a smooth $`\psi` gives the test function $`\psi \varphi`,
+whichever of the two orders — multiply then embed, or embed then multiply — is used. -/
 theorem W1p.contDiffSMul_ofTestFunctionₗ (hpsi : ContDiff ℝ ∞ psi) (hM : 0 ≤ M)
     (hpsiM : ∀ x ∈ Omega, |psi x| ≤ M) (hgradM : ∀ x ∈ Omega, ‖∇ psi x‖ ≤ M)
     (phi Phi : 𝓓(Omega, ℝ))
@@ -392,10 +405,11 @@ theorem W1p.contDiffSMul_ofTestFunctionₗ (hpsi : ContDiff ℝ ∞ psi) (hM : 0
     with x h h₁ h₂
   rw [h, W1p.value_ofTestFunctionₗ, h₁, h₂, hPhi, Pi.mul_apply, smul_eq_mul]
 
-/-- **`W^{1,p}_0(Ω)` is stable under multiplication by a smooth cutoff.**  Since `ψ φ` is again a
-test function supported in `Ω`, the operator maps the generating test-function jets back into
-`W^{1,p}_0(Ω)`, and continuity extends that to their closure.  This is the form localization
-arguments for zero-boundary functions use, because a cutoff must not create a boundary trace. -/
+/-- *$`W^{1,p}_0(\Omega)` is stable under multiplication by a smooth cutoff.* Since $`\psi \varphi`
+is again a test function supported in $`\Omega`, the operator maps the generating test-function jets
+back into $`W^{1,p}_0(\Omega)`, and continuity extends that to their closure. This is the form
+localization arguments for zero-boundary functions use, because a cutoff must not create a boundary
+trace. -/
 theorem W1p.contDiffSMul_mem_w1p0Submodule (hpsi : ContDiff ℝ ∞ psi) (hM : 0 ≤ M)
     (hpsiM : ∀ x ∈ Omega, |psi x| ≤ M) (hgradM : ∀ x ∈ Omega, ‖∇ psi x‖ ≤ M)
     {u : W1p mu Omega p} (hu : u ∈ w1p0Submodule mu Omega p) :
@@ -415,8 +429,9 @@ theorem W1p.contDiffSMul_mem_w1p0Submodule (hpsi : ContDiff ℝ ∞ psi) (hM : 0
   have := w1p0Submodule_subset_of_isClosed hclosed htest hu
   simpa using this
 
-/-- If `u ∈ W^{1,p}_0(Ω)` and `ψ` is smooth and compactly supported, then `ψ u` is the value of an
-element of `W^{1,p}_0(Ω)`. The bounds on `ψ` and `∇ψ` come from the compact support. -/
+/-- If $`u \in W^{1,p}_0(\Omega)` and $`\psi` is smooth and compactly supported, then $`\psi u` is
+the value of an element of $`W^{1,p}_0(\Omega)`. The bounds on $`\psi` and $`\nabla\psi` come from
+the compact support. -/
 theorem W1p.exists_w1p0_value_ae_eq_mul_of_mem_w1p0Submodule (hpsi : ContDiff ℝ ∞ psi)
     (hpsic : HasCompactSupport psi) {u : W1p mu Omega p} (hu : u ∈ w1p0Submodule mu Omega p) :
     ∃ v : W1p0 mu Omega p,
@@ -426,7 +441,7 @@ theorem W1p.exists_w1p0_value_ae_eq_mul_of_mem_w1p0Submodule (hpsi : ContDiff �
     (fun x _ => hgradM x) hu⟩, (W1p.value_contDiffSMul_ae hpsi hM (fun x _ => hpsiM x)
       (fun x _ => hgradM x) u).mono fun x hx => by rw [hx, smul_eq_mul]⟩
 
-/-- The operator norm of multiplication by `ψ` is at most `2 M`. -/
+/-- The operator norm of multiplication by $`\psi` is at most $`2 M`. -/
 theorem W1p.norm_contDiffSMulL_le (hpsi : ContDiff ℝ ∞ psi) (hM : 0 ≤ M)
     (hpsiM : ∀ x ∈ Omega, |psi x| ≤ M) (hgradM : ∀ x ∈ Omega, ‖∇ psi x‖ ≤ M) :
     ‖W1p.contDiffSMulL (mu := mu) (Omega := Omega) (p := p)
@@ -442,22 +457,24 @@ open scoped NNReal
 variable {G : ℝ → ℝ} {N : ℝ≥0}
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- A test function and its gradient are bounded on `Ω` by a common nonnegative constant. -/
+/-- A test function and its gradient are bounded on $`\Omega` by a common nonnegative constant. -/
 private theorem exists_abs_le_and_norm_gradient_le_testFunction (phi : 𝓓(Omega, ℝ)) :
     ∃ M : ℝ, 0 ≤ M ∧ (∀ x ∈ Omega, |phi x| ≤ M) ∧ ∀ x ∈ Omega, ‖∇ (phi : E → ℝ) x‖ ≤ M := by
   obtain ⟨M, hM, hphiM, hgradM⟩ :=
     (phi.contDiff.of_le (by simp)).exists_abs_le_and_norm_gradient_le phi.hasCompactSupport
   exact ⟨M, hM, fun x _ => hphiM x, fun x _ => hgradM x⟩
 
-/-- **The product of a test function with a composition.** For `1 ≤ p < ∞`, a test function
-`φ ∈ C_c^∞(Ω)` and a `C¹` function `G` with bounded derivative, the product `φ G(u)` of `φ` with
-the composition `G(u)` of a Sobolev function `u ∈ W^{1,p}(Ω)` is again in `W^{1,p}(Ω)`. Its
-value and weak gradient are `φ G(u)` and `φ G'(u) ∇u + G(u) ∇φ`, by
-`TauCeti.W1p.value_testFunctionSMulComp_ae` and `TauCeti.W1p.gradient_testFunctionSMulComp_ae`.
+/-- *The product of a test function with a composition.* For $`1 \le p < \infty`, a test function
+$`\varphi \in C_c^{\infty}(\Omega)` and a $`C^1` function {lean}`G` with bounded derivative, the
+product $`\varphi G(u)` of $`\varphi` with the composition $`G(u)` of a Sobolev function
+$`u \in W^{1,p}(\Omega)` is again in $`W^{1,p}(\Omega)`. Its value and weak gradient are
+$`\varphi G(u)` and $`\varphi G'(u) \nabla u + G(u) \nabla\varphi`, by
+{forward}`TauCeti.W1p.value_testFunctionSMulComp_ae` and
+{forward}`TauCeti.W1p.gradient_testFunctionSMulComp_ae`.
 
-Unlike `TauCeti.W1p.contDiffComp`, no condition `G(0) = 0` is needed: the compact support of `φ`
-makes the constant part `G(0) φ` a Sobolev function. The product is formed as
-`φ (G(u) - G(0)) + G(0) φ`. -/
+Unlike {name}`TauCeti.W1p.contDiffComp`, no condition $`G(0) = 0` is needed: the compact support of
+$`\varphi` makes the constant part $`G(0) \varphi` a Sobolev function. The product is formed as
+$`\varphi (G(u) - G(0)) + G(0) \varphi`. -/
 def W1p.testFunctionSMulComp (hp : p ≠ (∞ : ℝ≥0∞)) (phi : 𝓓(Omega, ℝ)) (hG : ContDiff ℝ 1 G)
     (hN : ∀ t, ‖deriv G t‖₊ ≤ N) (u : W1p mu Omega p) : W1p mu Omega p :=
   W1p.contDiffSMul phi phi.contDiff
@@ -468,7 +485,8 @@ def W1p.testFunctionSMulComp (hp : p ≠ (∞ : ℝ≥0∞)) (phi : 𝓓(Omega, 
         (fun t => by rw [deriv_sub_const]; exact hN t) (sub_self (G 0)) u) +
     G 0 • W1p.ofTestFunctionₗ mu Omega p phi
 
-/-- The value of `W1p.testFunctionSMulComp hp φ hG hN u` is `φ G(u)` almost everywhere. -/
+/-- The value of {lean}`W1p.testFunctionSMulComp hp phi hG hN u` is $`\varphi G(u)` almost
+everywhere. -/
 theorem W1p.value_testFunctionSMulComp_ae (hp : p ≠ (∞ : ℝ≥0∞)) (phi : 𝓓(Omega, ℝ))
     (hG : ContDiff ℝ 1 G) (hN : ∀ t, ‖deriv G t‖₊ ≤ N) (u : W1p mu Omega p) :
     ∀ᵐ x ∂mu.restrict Omega,
@@ -492,8 +510,8 @@ theorem W1p.value_testFunctionSMulComp_ae (hp : p ≠ (∞ : ℝ≥0∞)) (phi :
     smul_eq_mul, smul_eq_mul]
   ring
 
-/-- The weak gradient of `W1p.testFunctionSMulComp hp φ hG hN u` is `φ G'(u) ∇u + G(u) ∇φ`
-almost everywhere. -/
+/-- The weak gradient of {lean}`W1p.testFunctionSMulComp hp phi hG hN u` is
+$`\varphi G'(u) \nabla u + G(u) \nabla\varphi` almost everywhere. -/
 theorem W1p.gradient_testFunctionSMulComp_ae (hp : p ≠ (∞ : ℝ≥0∞)) (phi : 𝓓(Omega, ℝ))
     (hG : ContDiff ℝ 1 G) (hN : ∀ t, ‖deriv G t‖₊ ≤ N) (u : W1p mu Omega p) :
     ∀ᵐ x ∂mu.restrict Omega,
@@ -524,9 +542,11 @@ theorem W1p.gradient_testFunctionSMulComp_ae (hp : p ≠ (∞ : ℝ≥0∞)) (ph
 
 end TestFunctionSMulComp
 
-/-- The Leibniz rule for a `C¹` scalar factor `ψ` on `Ω`. If `u, D ∈ W^{1,p}(Ω)` and
-`D` is the weak derivative of `u` along `w`, then `ψ ⟪∇u, w⟫` has the weak derivative
-`ψ ⟪∇D, v⟫ + (∂ᵥψ) ⟪∇u, w⟫` along any direction `v`. -/
+/-- The Leibniz rule for a $`C^1` scalar factor $`\psi` on $`\Omega`. If $`u, D \in W^{1,p}(\Omega)`
+and {lean}`D` is the weak derivative of {lean}`u` along {lean}`w`, then
+$`\psi \langle \nabla u, w \rangle` has the weak derivative
+$`\psi \langle \nabla D, v \rangle + (\partial_v \psi) \langle \nabla u, w \rangle` along any
+direction {lean}`v`. -/
 theorem W1p.hasWeakLineDerivOn_smul_inner_gradient (hpsi : ContDiffOn ℝ 1 psi Omega)
     {u D : W1p mu Omega p} {v w : E}
     (hD : HasWeakLineDerivOn mu Omega (W1p.value u) (W1p.value D) w) :

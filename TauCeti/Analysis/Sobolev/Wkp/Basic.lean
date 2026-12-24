@@ -11,76 +11,87 @@ public import TauCeti.Analysis.Sobolev.GraphStep.Basic
 public import TauCeti.Analysis.Sobolev.W1p.Basic
 import TauCeti.Analysis.Distribution.TestFunction.Inner
 import TauCeti.MeasureTheory.Measure.Restrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Arbitrary-order weak Sobolev spaces
 
-This file constructs the real-valued Sobolev space `W^{k,p}(Ω)` for every natural number
-`k`, on an open subset of a finite-dimensional real inner product space.  The first-order stage
-is `TauCeti.W1p`.  Every successor stage applies `TauCeti.WeakDerivStep` to the highest weak
-derivative of the preceding stage.  Thus an element of `W^{k+1,p}(Ω)` records an element of
-`W^{k,p}(Ω)` and an `Lᵖ` weak derivative of its order-`k` derivative.
+This file constructs the real-valued Sobolev space $`W^{k,p}(\Omega)` for every natural number $`k`,
+on an open subset of a finite-dimensional real inner product space. The first-order stage is
+{name}`TauCeti.W1p`. Every successor stage applies {name}`TauCeti.WeakDerivStep` to the highest weak
+derivative of the preceding stage. Thus an element of $`W^{k+1,p}(\Omega)` records an element of
+$`W^{k,p}(\Omega)` and an $`L^p` weak derivative of its order-$`k` derivative.
 
-The iterated derivative fields are basis-free.  `TauCeti.IteratedGradient E 0` is `E`, the weak
-gradient identified with a linear functional by the real inner product, and
-`TauCeti.IteratedGradient E (j+1)` adds one continuous-linear derivative direction on the left.
-Consequently the highest field of `W^{k+1,p}` has type
-`Lᵖ(Ω; TauCeti.IteratedGradient E k)`.
+The iterated derivative fields are basis-free. {name}`TauCeti.IteratedGradient` at $`E` and order
+$`0` is $`E`, the weak gradient identified with a linear functional by the real inner product, and
+$`\operatorname{IteratedGradient}(E, j+1)` adds one continuous-linear derivative direction on the
+left. Consequently the highest field of $`W^{k+1,p}` has type
+$`L^p(\Omega; \operatorname{IteratedGradient}(E, k))`.
 
-Every stage is a closed weak-derivative graph, hence complete.  No boundedness or boundary
-regularity of `Ω` is used.  The norm of `W^{1,p}(Ω)` is that of `TauCeti.W1p`: the `Lᵖ` norm of
-the pointwise Euclidean norm of the value and the gradient.  Each later stage takes the Euclidean
-product norm of its two components, so at every order `k + 2` and for every `p` the squared norm is
-the sum of the squared norm of the one-order-lower component and the squared norm of the highest
-weak derivative.  At order one this identity holds for `p = 2` but not in general; it fails, for
-instance, for `sin` in `W^{1,∞}(ℝ)`.  The derivative fields above first order carry operator norms,
-so the norm of `W^{k,2}(Ω)` with `k ≥ 2` need not be induced by an inner product: on
-`Ω = (0,1)² ⊆ ℝ²`, for instance, `x²/2` and `y²/2` violate the parallelogram law.  It is a
-Banach-space norm, not in general the Hilbert-space norm of `H^k(Ω)`.
+Every stage is a closed weak-derivative graph, hence complete. No boundedness or boundary regularity
+of $`\Omega` is used. The norm of $`W^{1,p}(\Omega)` is that of {name}`TauCeti.W1p`: the $`L^p` norm
+of the pointwise Euclidean norm of the value and the gradient. Each later stage takes the Euclidean
+product norm of its two components, so at every order $`k + 2` and for every $`p` the squared norm
+is the sum of the squared norm of the one-order-lower component and the squared norm of the highest
+weak derivative. At order one this identity holds for $`p = 2` but not in general; it fails, for
+instance, for $`\sin` in $`W^{1,\infty}(\mathbb{R})`. The derivative fields above first order carry
+operator norms, so the norm of $`W^{k,2}(\Omega)` with $`k \ge 2` need not be induced by an inner
+product: on $`\Omega = (0,1)^2 \subseteq \mathbb{R}^2`, for instance, $`x^2/2` and $`y^2/2` violate
+the parallelogram law. It is a Banach-space norm, not in general the Hilbert-space norm of
+$`H^k(\Omega)`.
 
-For finite `p`, the full iterated weak-derivative graph topology is second countable, hence
-separable. No separability assertion is made for `p = ∞`.
+For finite $`p`, the full iterated weak-derivative graph topology is second countable, hence
+separable. No separability assertion is made for $`p = \infty`.
 
 ## Implementation notes
 
-The bundled stage machinery `TauCeti.SobolevStage`, `TauCeti.firstSobolevStage`,
-`TauCeti.SobolevStage.next`, and `TauCeti.sobolevStage` is public on purpose: it is what indexes
-the type `TauCeti.Wkp`, so its normed, complete structure and the order `0` and `1` boundary cases
-are recovered by unfolding it rather than by transport.  `TauCeti.firstSobolevStage`,
-`TauCeti.SobolevStage.next`, and `TauCeti.Wkp` are reducible.  The recursion
-`TauCeti.sobolevStage` is exposed but semireducible, so that at a concrete order instance search
-stops at `(sobolevStage j).Space` and finds the
-`TauCeti.SobolevStage` shortcut instances keyed there.  The shortcut instances are provided at both
-the bundled-stage and `Wkp` indexings so instance search need not rederive these structures
-through the recursion.  The identifications of `Wkp … 1` with `TauCeti.W1p` and of
-`Wkp … (k + 2)` with a `TauCeti.WeakDerivStep` are therefore definitional but not reducible, and
-`rw` and `simp` do not unfold `TauCeti.sobolevStage` to match across them in either direction: a
-lemma stated for `TauCeti.W1p` or `TauCeti.WeakDerivStep` applied to a `Wkp … 1` or
-`Wkp … (k + 2)` term, and a `Wkp`-indexed lemma applied to a term typed as `TauCeti.W1p` or
-`TauCeti.WeakDerivStep`, must both be given their argument explicitly.
-The projections below are sealed instead, and are used through their characteristic equations
-`TauCeti.Wkp.lowerOrder_zero`, `TauCeti.Wkp.lowerOrder_succ`, `TauCeti.Wkp.iteratedGradient_zero`,
-`TauCeti.Wkp.iteratedGradient_succ`, `TauCeti.Wkp.value_zero`, and `TauCeti.Wkp.value_succ`.
+The bundled stage machinery {forward}`TauCeti.SobolevStage`, {forward}`TauCeti.firstSobolevStage`,
+{forward}`TauCeti.SobolevStage.next`, and {forward}`TauCeti.sobolevStage` is public on purpose: it
+is what indexes the type {forward}`TauCeti.Wkp`, so its normed, complete structure and the order
+$`0` and $`1` boundary cases are recovered by unfolding it rather than by transport.
+{forward}`TauCeti.firstSobolevStage`, {forward}`TauCeti.SobolevStage.next`, and
+{forward}`TauCeti.Wkp` are reducible. The recursion {forward}`TauCeti.sobolevStage` is exposed but
+semireducible, so that at a concrete order instance search stops at
+{forward_lean (ns := TauCeti)}`(sobolevStage j).Space` and finds the {forward}`TauCeti.SobolevStage`
+shortcut instances keyed there. The shortcut instances are provided
+at both the bundled-stage and {forward (full := TauCeti.Wkp)}`Wkp` indexings so instance
+search need not rederive these structures through the recursion. The identifications of
+{forward}`TauCeti.Wkp` at order $`1` with {name}`TauCeti.W1p` and of {forward}`TauCeti.Wkp` at order
+$`k + 2` with a {name}`TauCeti.WeakDerivStep` are therefore definitional but not reducible, and
+{tactic}`rw` and {tactic}`simp` do not unfold {forward}`TauCeti.sobolevStage` to match across them
+in either direction: a lemma stated for {name}`TauCeti.W1p` or {name}`TauCeti.WeakDerivStep` applied
+to a {forward}`TauCeti.Wkp` at order $`1` or {forward}`TauCeti.Wkp` at order $`k + 2` term, and a
+{forward (full := TauCeti.Wkp)}`Wkp`-indexed lemma applied to a term typed as {name}`TauCeti.W1p` or
+{name}`TauCeti.WeakDerivStep`, must both be given their argument explicitly. The projections below
+are sealed instead, and are used through their characteristic equations
+{forward}`TauCeti.Wkp.lowerOrder_zero`, {forward}`TauCeti.Wkp.lowerOrder_succ`,
+{forward}`TauCeti.Wkp.iteratedGradient_zero`, {forward}`TauCeti.Wkp.iteratedGradient_succ`,
+{forward}`TauCeti.Wkp.value_zero`, and {forward}`TauCeti.Wkp.value_succ`.
 
 ## Main declarations
 
-* `TauCeti.Wkp`: `W^{k,p}(Ω)`, with `Wkp 0 = Lᵖ(Ω)` and `Wkp 1 = W1p`.
-* `TauCeti.Wkp.lowerOrder`: the continuous projection `W^{k+1,p} → W^{k,p}`.
-* `TauCeti.Wkp.toOrderL`: continuous linear truncation `W^{k,p}(Ω) →L[ℝ] W^{j,p}(Ω)` for `j ≤ k`.
-* `TauCeti.Wkp.iteratedGradient`: the highest weak derivative of a positive-order Sobolev function.
-* `TauCeti.Wkp.antilipschitzWith_lowerOrderL_prod_iteratedGradientL`: the lower-order part and the
-  highest weak derivative together embed `W^{k+1,p}(Ω)` antilipschitz.
-* `TauCeti.Wkp.hasWeakFDerivOn_iteratedGradient`: adjacent recorded derivatives satisfy the weak
-  derivative identity.
-* `TauCeti.Wkp.ae_value_add_sum_eq`: almost everywhere, the value of a sum of Sobolev functions is
-  the sum of the almost-everywhere values of the summands.
-* `TauCeti.Wkp.tendsto_eLpNorm_sub_of_tendsto`: convergence in `W^{k,p}(Ω)` gives convergence in
-  `Lᵖ(Ω)` of any almost-everywhere representatives of the values.
+* {forward}`TauCeti.Wkp`: $`W^{k,p}(\Omega)`, with $`W^{0,p}(\Omega) = L^p(\Omega)` and
+  {forward}`TauCeti.Wkp` at order $`1` equal to {name}`TauCeti.W1p`.
+* {forward}`TauCeti.Wkp.lowerOrder`: the continuous projection $`W^{k+1,p} \to W^{k,p}`.
+* {forward}`TauCeti.Wkp.toOrderL`: continuous linear truncation from $`W^{k,p}(\Omega)` to
+  $`W^{j,p}(\Omega)` over $`\mathbb{R}` for $`j \le k`.
+* {forward}`TauCeti.Wkp.iteratedGradient`: the highest weak derivative of a positive-order Sobolev
+  function.
+* {forward}`TauCeti.Wkp.antilipschitzWith_lowerOrderL_prod_iteratedGradientL`: the lower-order part
+  and the highest weak derivative together embed $`W^{k+1,p}(\Omega)` antilipschitz.
+* {forward}`TauCeti.Wkp.hasWeakFDerivOn_iteratedGradient`: adjacent recorded derivatives satisfy the
+  weak derivative identity.
+* {forward}`TauCeti.Wkp.ae_value_add_sum_eq`: almost everywhere, the value of a sum of Sobolev
+  functions is the sum of the almost-everywhere values of the summands.
+* {forward}`TauCeti.Wkp.tendsto_eLpNorm_sub_of_tendsto`: convergence in $`W^{k,p}(\Omega)` gives
+  convergence in $`L^p(\Omega)` of any almost-everywhere representatives of the values.
 
 ## References
 
 The iterated weak-derivative definition and closed-graph completeness argument follow
-L. C. Evans, *Partial Differential Equations*, Chapter 5, §5.2.
+L. C. Evans, _Partial Differential Equations_, Chapter 5, §5.2.
 -/
 
 public section
@@ -97,22 +108,22 @@ variable {E : Type u} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSp
   [FiniteDimensional ℝ E] [BorelSpace E] {mu : Measure E} [mu.IsAddHaarMeasure]
   {Omega : Opens E} {p : ENNReal} [Fact (1 <= p)]
 
-/-- The bundled data used to iterate weak-derivative graph spaces.  Its `j`th stage carries the
-space of order `j + 1` and its highest derivative projection. -/
+/-- The bundled data used to iterate weak-derivative graph spaces. Its {lean}`j`th stage carries the
+space of order $`j + 1` and its highest derivative projection. -/
 structure SobolevStage (mu : Measure E) (Omega : Opens E)
     (p : ENNReal) [Fact (1 <= p)] (j : ℕ) where
-  /-- The Sobolev space of order `j + 1`. -/
+  /-- The Sobolev space of order $`j + 1`. -/
   Space : Type u
-  /-- The normed additive commutative group structure on the order-`j + 1` Sobolev space. -/
+  /-- The normed additive commutative group structure on the order-$`j + 1` Sobolev space. -/
   [normedAddCommGroup : NormedAddCommGroup Space]
-  /-- The normed `ℝ`-space structure on the order-`j + 1` Sobolev space. -/
+  /-- The normed $`\mathbb{R}`-space structure on the order-$`j + 1` Sobolev space. -/
   [normedSpace : NormedSpace ℝ Space]
-  /-- The completeness instance for the order-`j + 1` Sobolev space. -/
+  /-- The completeness instance for the order-$`j + 1` Sobolev space. -/
   [completeSpace : CompleteSpace Space]
   /-- The continuous projection to the highest weak derivative field. -/
   iteratedGradientL : Space →L[ℝ] Lp (IteratedGradient E j) p (mu.restrict Omega)
 
-/-- The first stage of the arbitrary-order construction is `W1p`, whose highest-derivative
+/-- The first stage of the arbitrary-order construction is {name}`W1p`, whose highest-derivative
 projection is the weak gradient. -/
 @[reducible, expose] def firstSobolevStage : SobolevStage mu Omega p 0 where
   Space := W1p mu Omega p
@@ -127,7 +138,7 @@ projection is the weak gradient. -/
   { Space := WeakDerivStep mu Omega p S.iteratedGradientL
     iteratedGradientL := WeakDerivStep.weakFDerivL S.iteratedGradientL }
 
-/-- The `j`th iterated weak-derivative stage, representing Sobolev order `j + 1`. -/
+/-- The {lean}`j`th iterated weak-derivative stage, representing Sobolev order $`j + 1`. -/
 @[expose] def sobolevStage : (j : ℕ) → SobolevStage mu Omega p j
   | 0 => firstSobolevStage
   | j + 1 => (sobolevStage j).next
@@ -167,9 +178,9 @@ instance SobolevStage.instSecondCountableTopology [Fact (p ≠ ⊤)] (j : ℕ) :
       (WeakDerivStep mu Omega p
         (sobolevStage (mu := mu) (Omega := Omega) (p := p) j).iteratedGradientL))
 
-/-- The arbitrary-order, real-valued weak Sobolev space `W^{k,p}(Ω)`.  At order zero this is
-`Lᵖ(Ω)`; order one is `W1p`; every further order adjoins the weak derivative of the highest
-derivative field from the preceding order. -/
+/-- The arbitrary-order, real-valued weak Sobolev space $`W^{k,p}(\Omega)`. At order zero this is
+$`L^p(\Omega)`; order one is {name}`W1p`; every further order adjoins the weak derivative of the
+highest derivative field from the preceding order. -/
 @[reducible, expose] def Wkp (mu : Measure E) [mu.IsAddHaarMeasure] (Omega : Opens E)
     (p : ENNReal) [Fact (1 <= p)] : ℕ → Type u
   | 0 => Lp ℝ p (mu.restrict Omega)
@@ -189,7 +200,7 @@ attribute [instance] Wkp.instNormedAddCommGroup
 
 attribute [instance] Wkp.instNormedSpace
 
-/-- Every weak Sobolev space `W^{k,p}(Ω)` is complete in its iterated graph norm. -/
+/-- Every weak Sobolev space $`W^{k,p}(\Omega)` is complete in its iterated graph norm. -/
 theorem Wkp.instCompleteSpace :
     (k : ℕ) → CompleteSpace (Wkp mu Omega p k)
   | 0 => inferInstance
@@ -215,7 +226,7 @@ def lowerOrderL : (k : ℕ) → Wkp mu Omega p (k + 1) →L[ℝ] Wkp mu Omega p 
 def lowerOrder (k : ℕ) (u : Wkp mu Omega p (k + 1)) : Wkp mu Omega p k :=
   lowerOrderL k u
 
-/-- Evaluating the continuous lower-order projection equals `lowerOrder`. -/
+/-- Evaluating the continuous lower-order projection equals {name}`lowerOrder`. -/
 theorem lowerOrderL_apply (k : ℕ) (u : Wkp mu Omega p (k + 1)) :
     lowerOrderL k u = lowerOrder k u :=
   (rfl)
@@ -229,7 +240,7 @@ def firstOrderL : (k : ℕ) → Wkp mu Omega p (k + 1) →L[ℝ] W1p mu Omega p
 def firstOrder (k : ℕ) (u : Wkp mu Omega p (k + 1)) : W1p mu Omega p :=
   firstOrderL k u
 
-/-- Evaluating the continuous first-order projection equals `firstOrder`. -/
+/-- Evaluating the continuous first-order projection equals {name}`firstOrder`. -/
 theorem firstOrderL_apply (k : ℕ) (u : Wkp mu Omega p (k + 1)) :
     firstOrderL k u = firstOrder k u :=
   (rfl)
@@ -245,14 +256,14 @@ theorem firstOrder_succ (k : ℕ) (u : Wkp mu Omega p (k + 2)) :
     firstOrder (k + 1) u = firstOrder k (lowerOrder (k + 1) u) :=
   (rfl)
 
-/-- The first-order part preserves subtraction. Unlike `value_sub` it is not `@[simp]`: the
-simpNF linter finds that its left-hand side does not simplify with it. -/
+/-- The first-order part preserves subtraction. Unlike {forward}`value_sub` it is not
+{attr}`@[simp]`: the simpNF linter finds that its left-hand side does not simplify with it. -/
 theorem firstOrder_sub (k : ℕ) (u v : Wkp mu Omega p (k + 1)) :
     firstOrder k (u - v) = firstOrder k u - firstOrder k v :=
   map_sub (firstOrderL k) u v
 
 /-- The continuous projection to the highest weak derivative of a positive-order Sobolev
-function.  For `W^{k+1,p}` its target is `Lᵖ(Ω; IteratedGradient E k)`. -/
+function.  For $`W^{k+1,p}` its target is $`L^p(\Omega; \operatorname{IteratedGradient}(E, k))`. -/
 def iteratedGradientL (k : ℕ) : Wkp mu Omega p (k + 1) →L[ℝ]
     Lp (IteratedGradient E k) p (mu.restrict Omega) :=
   (sobolevStage (mu := mu) (Omega := Omega) (p := p) k).iteratedGradientL
@@ -262,27 +273,27 @@ def iteratedGradient (k : ℕ) (u : Wkp mu Omega p (k + 1)) :
     Lp (IteratedGradient E k) p (mu.restrict Omega) :=
   iteratedGradientL k u
 
-/-- Evaluating the continuous highest-derivative projection equals `iteratedGradient`. -/
+/-- Evaluating the continuous highest-derivative projection equals {name}`iteratedGradient`. -/
 theorem iteratedGradientL_apply (k : ℕ) (u : Wkp mu Omega p (k + 1)) :
     iteratedGradientL k u = iteratedGradient k u :=
   (rfl)
 
-/-- The highest weak derivative preserves subtraction. Unlike `value_sub` it is not `@[simp]`: the
-simpNF linter finds that its left-hand side does not simplify with it. -/
+/-- The highest weak derivative preserves subtraction. Unlike {forward}`value_sub` it is not
+{attr}`@[simp]`: the simpNF linter finds that its left-hand side does not simplify with it. -/
 theorem iteratedGradient_sub (k : ℕ) (u v : Wkp mu Omega p (k + 1)) :
     iteratedGradient k (u - v) = iteratedGradient k u - iteratedGradient k v :=
   map_sub (iteratedGradientL k) u v
 
-/-- The continuous projection of a Sobolev function to its `Lᵖ` value component. -/
+/-- The continuous projection of a Sobolev function to its $`L^p` value component. -/
 def valueL : (k : ℕ) → Wkp mu Omega p k →L[ℝ] Lp ℝ p (mu.restrict Omega)
   | 0 => ContinuousLinearMap.id ℝ _
   | k + 1 => (valueL k).comp (lowerOrderL k)
 
-/-- The `Lᵖ` value component of an arbitrary-order Sobolev function. -/
+/-- The $`L^p` value component of an arbitrary-order Sobolev function. -/
 def value (k : ℕ) (u : Wkp mu Omega p k) : Lp ℝ p (mu.restrict Omega) :=
   valueL k u
 
-/-- Evaluating the continuous value projection equals `value`. -/
+/-- Evaluating the continuous value projection equals {name}`value`. -/
 @[simp]
 theorem valueL_apply (k : ℕ) (u : Wkp mu Omega p k) : valueL k u = value k u :=
   (rfl)
@@ -310,17 +321,17 @@ theorem value_smul (k : ℕ) (c : ℝ) (u : Wkp mu Omega p k) :
     value k (c • u) = c • value k u :=
   map_smul (valueL k) c u
 
-/-- The value component of the zero Sobolev function is zero. (The name `value_zero` is the
+/-- The value component of the zero Sobolev function is zero. (The name {forward}`value_zero` is the
 order-zero characteristic equation below.) -/
 @[simp]
 theorem value_zero' (k : ℕ) : value k (0 : Wkp mu Omega p k) = 0 :=
   map_zero (valueL k)
 
-/-- On the whole space, the value of a Sobolev function is in `Lᵖ(μ)`. -/
+/-- On the whole space, the value of a Sobolev function is in $`L^p(\mu)`. -/
 theorem memLp_value (k : ℕ) (u : Wkp mu ⊤ p k) : MemLp (value k u : E → ℝ) p mu := by
   simpa using Lp.memLp (value k u)
 
-/-- The value of a Sobolev function is locally integrable on `Ω`. -/
+/-- The value of a Sobolev function is locally integrable on $`\Omega`. -/
 theorem locallyIntegrableOn_value (k : ℕ) (u : Wkp mu Omega p k) :
     LocallyIntegrableOn (value k u : E → ℝ) Omega mu :=
   locallyIntegrableOn_of_locallyIntegrable_restrict
@@ -346,8 +357,9 @@ theorem ae_forall_value_neg_eq {ι κ : Type*} {k : ℕ} {Y : ι → κ → Wkp 
     filter_upwards [value_neg_ae k (Y i j), hY i j] with x h₁ h₂
     rw [h₁, Pi.neg_apply, h₂]
 
-/-- The highest weak derivative preserves negation. (Not `@[simp]`: the `simpNF` linter reports
-that `simp` cannot use it to rewrite its own left-hand side.) -/
+/-- The highest weak derivative preserves negation. (Not {attr}`@[simp]`: the
+{name (full := Batteries.Linter.simpNF)}`simpNF` linter reports that
+{tactic}`simp` cannot use it to rewrite its own left-hand side.) -/
 theorem iteratedGradient_neg (k : ℕ) (u : Wkp mu Omega p (k + 1)) :
     iteratedGradient k (-u) = -iteratedGradient k u :=
   map_neg (iteratedGradientL k) u
@@ -359,8 +371,8 @@ theorem iteratedGradient_neg_ae (k : ℕ) (u : Wkp mu Omega p (k + 1)) :
   rw [iteratedGradient_neg]
   exact Lp.coeFn_neg (iteratedGradient k u)
 
-/-- On a set `s` of finite measure, the highest weak derivative of `u ∈ W^{k+1,p}(Ω)` lies in
-`L^q(s ∩ Ω)` for every `q ≤ p`. -/
+/-- On a set {lean}`s` of finite measure, the highest weak derivative of $`u \in W^{k+1,p}(\Omega)`
+lies in $`L^q(s \cap \Omega)` for every $`q \le p`. -/
 theorem memLp_iteratedGradient_inter (k : ℕ) (u : Wkp mu Omega p (k + 1)) {s : Set E}
     (hs : mu s ≠ ⊤) {q : ENNReal} (hqp : q ≤ p) :
     MemLp (iteratedGradient k u : E → IteratedGradient E k) q (mu.restrict (s ∩ Omega)) := by
@@ -395,9 +407,9 @@ theorem value_finsetSum_ae {κ : Type*} (k : ℕ) (s : Finset κ) (u : κ → Wk
   filter_upwards [Lp.coeFn_fun_finsetSum s fun j => value k (u j)] with x hx
   rw [h, hx]
 
-/-- Almost everywhere, the value of `Fe + ∑ᵢⱼ (M₁ᵢⱼ + M₂ᵢⱼ)`, summed over finite sets `s` and `t`,
-is the value of `Fe` plus the sum of the values of the `M₁ᵢⱼ` and `M₂ᵢⱼ`, which are given almost
-everywhere by `c₁` and `c₂`. -/
+/-- Almost everywhere, the value of $`Fe + \sum_{i,j} (M_{1ij} + M_{2ij})`, summed over finite sets
+{lean}`s` and {lean}`t`, is the value of {lean}`Fe` plus the sum of the values of the $`M_{1ij}` and
+$`M_{2ij}`, which are given almost everywhere by {lean}`c₁` and {lean}`c₂`. -/
 theorem ae_value_add_sum_eq {ι κ : Type*} {k : ℕ} (Fe : Wkp mu Omega p k) (s : Finset ι)
     (t : Finset κ) (M₁ M₂ : ι → κ → Wkp mu Omega p k) {c₁ c₂ : ι → κ → E → ℝ}
     (h₁ : ∀ᵐ x ∂mu.restrict Omega, ∀ i ∈ s, ∀ j ∈ t, Wkp.value k (M₁ i j) x = c₁ i j x)
@@ -429,30 +441,32 @@ theorem value_succ (k : ℕ) (u : Wkp mu Omega p (k + 1)) :
     value (k + 1) u = value k (lowerOrder k u) :=
   (rfl)
 
-/-- A function agreeing almost everywhere with the value of an element of `W^{k+1,p}(Ω)` agrees
-almost everywhere with the value of an element of `W^{k,p}(Ω)`, its lower-order part. -/
+/-- A function agreeing almost everywhere with the value of an element of $`W^{k+1,p}(\Omega)`
+agrees almost everywhere with the value of an element of $`W^{k,p}(\Omega)`, its lower-order part.
+-/
 theorem exists_value_ae_eq_of_succ {k : ℕ} {ν : Measure E} {f : E → ℝ}
     (h : ∃ u : Wkp mu Omega p (k + 1), (value (k + 1) u : E → ℝ) =ᵐ[ν] f) :
     ∃ u : Wkp mu Omega p k, (value k u : E → ℝ) =ᵐ[ν] f :=
   let ⟨u, hu⟩ := h
   ⟨lowerOrder k u, by rwa [← value_succ]⟩
 
-/-- A function agreeing almost everywhere on `Ω` with the value of an element of `W^{k,p}(Ω)` lies
-in `Lᵖ(Ω)`. -/
+/-- A function agreeing almost everywhere on $`\Omega` with the value of an element of
+$`W^{k,p}(\Omega)` lies in $`L^p(\Omega)`. -/
 theorem memLp_of_exists_value_ae_eq {k : ℕ} {f : E → ℝ}
     (h : ∃ u : Wkp mu Omega p k, (value k u : E → ℝ) =ᵐ[mu.restrict Omega] f) :
     MemLp f p (mu.restrict Omega) :=
   let ⟨u, hu⟩ := h
   (Lp.memLp (value k u)).ae_eq hu
 
-/-- Convergence in `W^{k,p}(Ω)` gives convergence of the values in `Lᵖ(Ω)`. -/
+/-- Convergence in $`W^{k,p}(\Omega)` gives convergence of the values in $`L^p(\Omega)`. -/
 theorem tendsto_value {α : Type*} {l : Filter α} {k : ℕ} {u : α → Wkp mu Omega p k}
     {v : Wkp mu Omega p k} (h : Filter.Tendsto u l (nhds v)) :
     Filter.Tendsto (fun i => value k (u i)) l (nhds (value k v)) :=
   ((valueL k).continuous.tendsto v).comp h
 
-/-- If `u i → v` in `W^{k,p}(Ω)` along a filter `l` and the values of `u i` and `v` represent
-`f i` and `g` almost everywhere on `Ω`, then `f i → g` in `Lᵖ(Ω)` along `l`. -/
+/-- If $`u i \to v` in $`W^{k,p}(\Omega)` along a filter {lean}`l` and the values of $`u(i)` and
+{lean}`v` represent $`f(i)` and {lean}`g` almost everywhere on $`\Omega`, then $`f i \to g` in
+$`L^p(\Omega)` along {lean}`l`. -/
 theorem tendsto_eLpNorm_sub_of_tendsto {α : Type*} {l : Filter α} {k : ℕ}
     {u : α → Wkp mu Omega p k} {v : Wkp mu Omega p k} {f : α → E → ℝ} {g : E → ℝ}
     (huv : Filter.Tendsto u l (nhds v)) (hu : ∀ i, value k (u i) =ᵐ[mu.restrict Omega] f i)
@@ -462,19 +476,19 @@ theorem tendsto_eLpNorm_sub_of_tendsto {α : Type*} {l : Filter α} {k : ℕ}
     (tendsto_value huv)).congr fun i => eLpNorm_congr_ae ?_
   exact (hu i).sub hv
 
-/-- At first order, the generic lower-order projection is the `W1p` value projection. -/
+/-- At first order, the generic lower-order projection is the {name}`W1p` value projection. -/
 @[simp]
 theorem lowerOrder_zero (u : Wkp mu Omega p 1) : lowerOrder 0 u = W1p.value u :=
   -- `lowerOrderL 0` is `W1p.value`, and `Wkp … 1` unfolds to `W1p` (`sobolevStage 0` is
   -- `firstSobolevStage`).
   (rfl)
 
-/-- At first order, the generic value projection is the `W1p` value projection. -/
+/-- At first order, the generic value projection is the {name}`W1p` value projection. -/
 @[simp]
 theorem value_one (u : Wkp mu Omega p 1) : value 1 u = W1p.value u := by
   simp only [value_succ, value_zero, lowerOrder_zero]
 
-/-- At first order, the generic highest derivative is the `W1p` weak gradient. -/
+/-- At first order, the generic highest derivative is the {name}`W1p` weak gradient. -/
 @[simp]
 theorem iteratedGradient_zero (u : Wkp mu Omega p 1) :
     iteratedGradient 0 u = W1p.gradient u :=
@@ -482,7 +496,7 @@ theorem iteratedGradient_zero (u : Wkp mu Omega p 1) :
   -- is `firstSobolevStage`).
   (rfl)
 
-/-- Forgetting higher derivatives preserves the `Lᵖ` value. -/
+/-- Forgetting higher derivatives preserves the $`L^p` value. -/
 @[simp] theorem value_firstOrder (k : ℕ) (u : Wkp mu Omega p (k + 1)) :
     W1p.value (firstOrder k u) = value (k + 1) u := by
   induction k with
@@ -499,7 +513,7 @@ theorem gradient_firstOrder_one (u : Wkp mu Omega p 2) :
     W1p.gradient (firstOrder 1 u) = iteratedGradient 0 (lowerOrder 1 u) := by
   rw [firstOrder_one, iteratedGradient_zero]
 
-/-- At second order, the `Lᵖ` value of the lower-order part is the `Lᵖ` value. -/
+/-- At second order, the $`L^p` value of the lower-order part is the $`L^p` value. -/
 @[simp] theorem value_lowerOrder_one (u : Wkp mu Omega p 2) :
     W1p.value (lowerOrder 1 u) = value 2 u :=
   (congrArg W1p.value (firstOrder_one u)).symm.trans (value_firstOrder 1 u)
@@ -535,7 +549,7 @@ theorem hasWeakFDerivOn_value (u : Wkp mu Omega p 1) :
   simpa only [value_one, iteratedGradient_zero] using
     W1p.hasWeakFDerivOn u
 
-/-- Construct an order-`k+2` Sobolev function from an order-`k+1` function and a weak
+/-- Construct an order-$`k+2` Sobolev function from an order-$`k+1` function and a weak
 derivative of its highest derivative. -/
 def mk (k : ℕ) (u : Wkp mu Omega p (k + 1))
     (D : Lp (IteratedGradient E (k + 1)) p (mu.restrict Omega))
@@ -543,7 +557,7 @@ def mk (k : ℕ) (u : Wkp mu Omega p (k + 1))
   WeakDerivStep.mk
     (sobolevStage (mu := mu) (Omega := Omega) (p := p) k).iteratedGradientL u D h
 
-/-- Forgetting the adjoined derivative of `mk k u D h` recovers `u`. -/
+/-- Forgetting the adjoined derivative of {lean}`mk k u D h` recovers {lean}`u`. -/
 @[simp]
 theorem lowerOrder_mk (k : ℕ) (u : Wkp mu Omega p (k + 1))
     (D : Lp (IteratedGradient E (k + 1)) p (mu.restrict Omega))
@@ -553,7 +567,7 @@ theorem lowerOrder_mk (k : ℕ) (u : Wkp mu Omega p (k + 1))
   exact WeakDerivStep.prev_mk
     (sobolevStage (mu := mu) (Omega := Omega) (p := p) k).iteratedGradientL u D h
 
-/-- The value component of `mk k u D h` is the value component of `u`. -/
+/-- The value component of {lean}`mk k u D h` is the value component of {lean}`u`. -/
 @[simp]
 theorem value_mk (k : ℕ) (u : Wkp mu Omega p (k + 1))
     (D : Lp (IteratedGradient E (k + 1)) p (mu.restrict Omega))
@@ -561,7 +575,7 @@ theorem value_mk (k : ℕ) (u : Wkp mu Omega p (k + 1))
     value (k + 2) (mk k u D h) = value (k + 1) u := by
   rw [value_succ, lowerOrder_mk]
 
-/-- The highest weak derivative of `mk k u D h` is the adjoined derivative `D`. -/
+/-- The highest weak derivative of {lean}`mk k u D h` is the adjoined derivative {lean}`D`. -/
 @[simp]
 theorem iteratedGradient_mk (k : ℕ) (u : Wkp mu Omega p (k + 1))
     (D : Lp (IteratedGradient E (k + 1)) p (mu.restrict Omega))
@@ -571,8 +585,8 @@ theorem iteratedGradient_mk (k : ℕ) (u : Wkp mu Omega p (k + 1))
   exact WeakDerivStep.weakFDeriv_mk
     (sobolevStage (mu := mu) (Omega := Omega) (p := p) k).iteratedGradientL u D h
 
-/-- The highest derivative of an order-`k+2` Sobolev function is the weak Fréchet derivative
-of the highest derivative of its order-`k+1` projection. -/
+/-- The highest derivative of an order-$`k+2` Sobolev function is the weak Fréchet derivative
+of the highest derivative of its order-$`k+1` projection. -/
 theorem hasWeakFDerivOn_iteratedGradient (k : ℕ) (u : Wkp mu Omega p (k + 2)) :
     HasWeakFDerivOn mu Omega (iteratedGradient k (lowerOrder (k + 1) u))
       (iteratedGradient (k + 1) u) := by
@@ -582,7 +596,7 @@ theorem hasWeakFDerivOn_iteratedGradient (k : ℕ) (u : Wkp mu Omega p (k + 2)) 
     (sobolevStage (mu := mu) (Omega := Omega) (p := p) k).iteratedGradientL u
 
 /-- On an open subset of the line, the weak gradient of the first-order part of
-`u ∈ W^{2,p}(Ω)` has weak derivative the weak Hessian evaluated in the direction `1`. -/
+$`u \in W^{2,p}(\Omega)` has weak derivative the weak Hessian evaluated in the direction $`1`. -/
 theorem hasWeakLineDerivOn_gradient_lowerOrder {mu : Measure ℝ} [mu.IsAddHaarMeasure]
     {Omega : Opens ℝ} (u : Wkp mu Omega p 2) :
     HasWeakLineDerivOn mu Omega (W1p.gradient (lowerOrder 1 u))
@@ -590,10 +604,10 @@ theorem hasWeakLineDerivOn_gradient_lowerOrder {mu : Measure ℝ} [mu.IsAddHaarM
   rw [← iteratedGradient_zero]
   exact (hasWeakFDerivOn_iteratedGradient 0 u).hasWeakLineDerivOn 1
 
-/-- **A Sobolev function vanishing on an open subset has vanishing highest weak derivative
-there.** If `u ∈ W^{k+1,p}(Ω)` vanishes almost everywhere on an open `V ⊆ Ω`, then its highest
-weak derivative `iteratedGradient k u` vanishes almost everywhere on `V`. The first-order case is
-`TauCeti.W1p.gradient_ae_eq_zero_of_value_ae_eq_zero`. -/
+/-- *A Sobolev function vanishing on an open subset has vanishing highest weak derivative there.* If
+$`u \in W^{k+1,p}(\Omega)` vanishes almost everywhere on an open $`V \subseteq \Omega`, then its
+highest weak derivative {lean}`iteratedGradient k u` vanishes almost everywhere on {lean}`V`. The
+first-order case is {name}`TauCeti.W1p.gradient_ae_eq_zero_of_value_ae_eq_zero`. -/
 theorem iteratedGradient_ae_eq_zero_of_value_ae_eq_zero (k : ℕ) (u : Wkp mu Omega p (k + 1))
     {V : Opens E} (hV : V ≤ Omega) (hu : ∀ᵐ x ∂mu.restrict (V : Set E), value (k + 1) u x = 0) :
     ∀ᵐ x ∂mu.restrict (V : Set E), iteratedGradient k u x = 0 := by
@@ -607,10 +621,11 @@ theorem iteratedGradient_ae_eq_zero_of_value_ae_eq_zero (k : ℕ) (u : Wkp mu Om
         hasWeakFDerivOn_zero.congr_ae (by filter_upwards [hprev] with x hx; exact hx.symm)
       exact ((hasWeakFDerivOn_iteratedGradient k u).mono hV).ae_eq hzero
 
-/-- A variant of `TauCeti.Wkp.iteratedGradient_ae_eq_zero_of_value_ae_eq_zero` for an open set
-`t` that need not lie in `Ω`: if `u ∈ W^{k+1,p}(Ω)` vanishes almost everywhere on `Ω ∩ t`, then
-so does its highest weak derivative `iteratedGradient k u`. Taking `t = sᶜ` for a closed set `s`,
-the weak derivatives of a function vanishing outside `s` vanish outside `s`. -/
+/-- A variant of {name}`TauCeti.Wkp.iteratedGradient_ae_eq_zero_of_value_ae_eq_zero` for an open set
+{lean}`t` that need not lie in $`\Omega`: if $`u \in W^{k+1,p}(\Omega)` vanishes almost everywhere
+on $`\Omega \cap t`, then so does its highest weak derivative {lean}`iteratedGradient k u`. Taking
+$`t = s^c` for a closed set $`s`, the weak derivatives of a function vanishing outside $`s` vanish
+outside $`s`. -/
 theorem iteratedGradient_ae_eq_zero_of_value_ae_eq_zero_of_isOpen (k : ℕ)
     (u : Wkp mu Omega p (k + 1)) {t : Set E} (ht : IsOpen t)
     (hu : ∀ᵐ x ∂mu.restrict (Omega : Set E), x ∈ t → value (k + 1) u x = 0) :
@@ -635,21 +650,22 @@ theorem ext_lowerOrder (k : ℕ) {u v : Wkp mu Omega p (k + 1)}
       rw [lowerOrder_succ, lowerOrder_succ] at h
       exact WeakDerivStep.ext h
 
-/-- Two arbitrary-order Sobolev functions are equal when their `Lᵖ` value components are equal.
+/-- Two arbitrary-order Sobolev functions are equal when their $`L^p` value components are equal.
 Successive uniqueness of weak derivatives determines every higher component. -/
 @[ext]
 theorem ext : ∀ (k : ℕ) {u v : Wkp mu Omega p k}, value k u = value k v → u = v
   | 0, _, _, h => by simpa only [value_zero] using h
   | k + 1, _, _, h => ext_lowerOrder k (ext k (by simpa only [value_succ] using h))
 
-/-- The `Lᵖ` value map is injective on `W^{k,p}(Ω)`, by uniqueness of weak derivatives. -/
+/-- The $`L^p` value map is injective on $`W^{k,p}(\Omega)`, by uniqueness of weak derivatives. -/
 theorem valueL_injective (k : ℕ) :
     Function.Injective (valueL (mu := mu) (Omega := Omega) (p := p) k) :=
   fun _ _ h ↦ ext k (by simpa only [valueL_apply] using h)
 
 open scoped Distributions in
-/-- **Sobolev functions are determined by their integrals against test functions**: if
-`∫ φ • u = ∫ φ • v` for every test function `φ` on `Ω`, then `u = v`. -/
+/-- *Sobolev functions are determined by their integrals against test functions*: if
+$`\int \varphi \cdot u = \int \varphi \cdot v` for every test function $`\varphi` on $`\Omega`, then
+$`u = v`. -/
 theorem ext_of_forall_integral_smul_value_eq {k : ℕ} {u v : Wkp mu Omega p k}
     (h : ∀ φ : 𝓓(Omega, ℝ),
       ∫ x, (φ : E → ℝ) x • value k u x ∂mu = ∫ x, (φ : E → ℝ) x • value k v x ∂mu) :
@@ -658,8 +674,8 @@ theorem ext_of_forall_integral_smul_value_eq {k : ℕ} {u v : Wkp mu Omega p k}
     (locallyIntegrableOn_value k v) fun φ ↦ by
       simpa only [RCLike.inner_apply, conj_trivial, smul_eq_mul, mul_comm] using h φ))
 
-/-- **Pairing with a fixed square-integrable function is continuous** on `W^{k,2}(Ω)`:
-`u ↦ ∫_Ω u ψ` for `ψ ∈ L²(Ω)`. -/
+/-- *Pairing with a fixed square-integrable function is continuous* on $`W^{k,2}(\Omega)`:
+$`u \mapsto \int_{\Omega} u \psi` for $`\psi \in L^2(\Omega)`. -/
 theorem continuous_integral_value_mul (k : ℕ) {ψ : E → ℝ} (hψ : MemLp ψ 2 (mu.restrict Omega)) :
     Continuous fun u : Wkp mu Omega 2 k ↦ ∫ x in Omega, value k u x * ψ x ∂mu := by
   -- the integral is the `L²` inner product with `ψ`
@@ -706,7 +722,7 @@ theorem norm_lowerOrder_le (k : ℕ) (u : Wkp mu Omega p (k + 1)) :
       exact WeakDerivStep.norm_prev_le
         (sobolevStage (mu := mu) (Omega := Omega) (p := p) k).iteratedGradientL u
 
-/-- The iterated graph norm controls the `Lᵖ` value component at every order. -/
+/-- The iterated graph norm controls the $`L^p` value component at every order. -/
 theorem norm_value_le : ∀ (k : ℕ) (u : Wkp mu Omega p k), ‖value k u‖ ≤ ‖u‖
   | 0, u => by simpa only [value_zero] using le_rfl
   | k + 1, u =>
@@ -731,8 +747,8 @@ theorem norm_iteratedGradient_le (k : ℕ) (u : Wkp mu Omega p (k + 1)) :
       exact WeakDerivStep.norm_weakFDeriv_le
         (sobolevStage (mu := mu) (Omega := Omega) (p := p) k).iteratedGradientL u
 
-/-- At order at least two, and for every exponent `p`, the squared graph norm is the sum of the
-squared norms of the lower-order component and the highest weak derivative. -/
+/-- At order at least two, and for every exponent {lean}`p`, the squared graph norm is the sum of
+the squared norms of the lower-order component and the highest weak derivative. -/
 theorem norm_sq_eq_norm_lowerOrder_sq_add_norm_iteratedGradient_sq_succ (k : ℕ)
     (u : Wkp mu Omega p (k + 2)) :
     ‖u‖ ^ 2 = ‖lowerOrder (k + 1) u‖ ^ 2 + ‖iteratedGradient (k + 1) u‖ ^ 2 := by
@@ -754,10 +770,10 @@ theorem norm_le_norm_lowerOrder_add_norm_iteratedGradient (k : ℕ)
       exact WeakDerivStep.norm_le_norm_prev_add_norm_weakFDeriv
         (sobolevStage (mu := mu) (Omega := Omega) (p := p) k).iteratedGradientL u
 
-/-- **The components of `W^{k+1,p}` embed it antilipschitz.** The map
-`u ↦ (lowerOrder k u, iteratedGradient k u)` into `W^{k,p}(Ω) × Lᵖ(Ω; D^{k+1})` is antilipschitz
-with constant `2`, since the graph norm of `u` is at most the sum of the norms of these two
-components. -/
+/-- *The components of $`W^{k+1,p}` embed it antilipschitz.* The map
+{lean}`fun u : Wkp mu Omega p (k + 1) => (lowerOrder k u, iteratedGradient k u)` into
+$`W^{k,p}(\Omega) \times L^p(\Omega; D^{k+1})` is antilipschitz with constant $`2`, since the graph
+norm of $`u` is at most the sum of the norms of these two components. -/
 theorem antilipschitzWith_lowerOrderL_prod_iteratedGradientL (k : ℕ) :
     AntilipschitzWith 2
       ((lowerOrderL (mu := mu) (Omega := Omega) (p := p) k).prod (iteratedGradientL k)) := by
@@ -775,8 +791,9 @@ theorem antilipschitzWith_lowerOrderL_prod_iteratedGradientL (k : ℕ) :
   norm_num only [NNReal.coe_ofNat]
   linarith
 
-/-- For `μ ≥ 1`, the quantity `μ ‖u‖ + √μ ‖∇u‖ + ‖D²u‖`, the left side of the shifted a priori
-estimates for second-order equations, bounds the `W^{2,p}(Ω)` norm of `u`. -/
+/-- For $`\mu \ge 1`, the quantity $`\mu \|u\| + \sqrt{\mu} \|\nabla u\| + \|D^2u\|`, the left side
+of the shifted a priori estimates for second-order equations, bounds the $`W^{2,p}(\Omega)` norm of
+{lean}`u`. -/
 theorem norm_le_mul_norm_value_add_sqrt_mul_norm_add_norm {μ : ℝ} (hμ : 1 ≤ μ)
     (u : Wkp mu Omega p 2) :
     ‖u‖ ≤ μ * ‖value 2 u‖ + √μ * ‖iteratedGradient 0 (lowerOrder 1 u)‖ +
@@ -789,10 +806,12 @@ theorem norm_le_mul_norm_value_add_sqrt_mul_norm_add_norm {μ : ℝ} (hμ : 1 �
     (Real.one_le_sqrt.2 hμ)
   linarith
 
-/-- For every `μ > 0`, the quantity `μ ‖u‖ + √μ ‖∇u‖ + ‖D²u‖`, the left side of the shifted a
-priori estimates for second-order equations, bounds `(1 + μ⁻¹)⁻¹` times the `W^{2,p}(Ω)` norm of
-`u`, since `(1 + μ⁻¹) μ ≥ 1` and `(1 + μ⁻¹) √μ = √μ + 1 / √μ ≥ 1`. For `μ ≥ 1` the factor
-`1 + μ⁻¹` can be dropped (`TauCeti.Wkp.norm_le_mul_norm_value_add_sqrt_mul_norm_add_norm`). -/
+/-- For every $`\mu > 0`, the quantity $`\mu \|u\| + \sqrt{\mu} \|\nabla u\| + \|D^2u\|`, the left
+side of the shifted a priori estimates for second-order equations, bounds $`(1 + \mu^{-1})^{-1}`
+times the $`W^{2,p}(\Omega)` norm of {lean}`u`, since $`(1 + \mu^{-1}) \mu \ge 1` and
+$`(1 + \mu^{-1}) \sqrt{\mu} = \sqrt{\mu} + 1 / \sqrt{\mu} \ge 1`. For $`\mu \ge 1` the factor
+$`1 + \mu^{-1}` can be dropped
+({name}`TauCeti.Wkp.norm_le_mul_norm_value_add_sqrt_mul_norm_add_norm`). -/
 theorem norm_le_one_add_inv_mul_mul_norm_value_add_sqrt_mul_norm_add_norm {μ : ℝ} (hμ : 0 < μ)
     (u : Wkp mu Omega p 2) :
     ‖u‖ ≤ (1 + μ⁻¹) * (μ * ‖value 2 u‖ + √μ * ‖iteratedGradient 0 (lowerOrder 1 u)‖ +
@@ -813,11 +832,11 @@ theorem norm_le_one_add_inv_mul_mul_norm_value_add_sqrt_mul_norm_add_norm {μ : 
   rw [mul_assoc] at h₃ h₄
   linarith
 
-/-- At exponent two, the squared graph norm at every positive order is the sum of the squared
-norm of the lower-order component and the squared norm of the highest weak derivative.  The
-exponent matters only at order one, where the norm is that of `TauCeti.W1p`; from order two on the
-identity holds for every `p`
-(`TauCeti.Wkp.norm_sq_eq_norm_lowerOrder_sq_add_norm_iteratedGradient_sq_succ`). -/
+/-- At exponent two, the squared graph norm at every positive order is the sum of the squared norm
+of the lower-order component and the squared norm of the highest weak derivative. The exponent
+matters only at order one, where the norm is that of {name}`TauCeti.W1p`; from order two on the
+identity holds for every $`p`
+({name}`TauCeti.Wkp.norm_sq_eq_norm_lowerOrder_sq_add_norm_iteratedGradient_sq_succ`). -/
 theorem norm_sq_eq_norm_lowerOrder_sq_add_norm_iteratedGradient_sq (k : ℕ)
     (u : Wkp mu Omega 2 (k + 1)) :
     ‖u‖ ^ 2 = ‖lowerOrder k u‖ ^ 2 + ‖iteratedGradient k u‖ ^ 2 := by
@@ -857,10 +876,10 @@ theorem continuous_iff_lowerOrder_iteratedGradient (k : ℕ) {Y : Type*} [Topolo
       fun y => ((tendsto_iff_lowerOrder_iteratedGradient k).1 (h y)).2⟩,
     fun h y => (tendsto_iff_lowerOrder_iteratedGradient k).2 ⟨h.1 y, h.2 y⟩⟩
 
-/-- Approximations defined at every order converge at every order once they converge at order
-zero and in each highest weak derivative, provided they commute with `lowerOrder`. For each `u`
-of order `k` satisfying a side condition `P k u` inherited by `lowerOrder`, `v k u hu` is a family
-of approximations of `w k u`. -/
+/-- Approximations defined at every order converge at every order once they converge at order zero
+and in each highest weak derivative, provided they commute with {name}`lowerOrder`. For each
+{lean}`u` of order {lean}`k` satisfying a side condition {lean}`P k u` inherited by
+{name}`lowerOrder`, {lean}`v k u hu` is a family of approximations of {lean}`w k u`. -/
 theorem tendsto_of_tendsto_iteratedGradient {U : Opens E} {I : Type*} {l : Filter I}
     {P : ∀ k, Wkp mu Omega p k → Prop} (hP : ∀ k u, P (k + 1) u → P k (lowerOrder k u))
     {v : ∀ k (u : Wkp mu Omega p k), P k u → I → Wkp mu U p k}
@@ -881,9 +900,9 @@ theorem tendsto_of_tendsto_iteratedGradient {U : Opens E} {I : Type*} {l : Filte
 
 /-! ### Order truncation -/
 
-/-- Forget weak derivatives above order `j`, as a continuous linear map
-`W^{k,p}(Ω) →L[ℝ] W^{j,p}(Ω)` for `j ≤ k`. At `j = k` this is the identity, and each step in `k`
-precomposes with `TauCeti.Wkp.lowerOrderL`. -/
+/-- Forget weak derivatives above order {lean}`j`, as a continuous linear map from
+$`W^{k,p}(\Omega)` to $`W^{j,p}(\Omega)` over $`\mathbb{R}` for $`j \le k`. At $`j = k` this is the
+identity, and each step in {lean}`k` precomposes with {name}`TauCeti.Wkp.lowerOrderL`. -/
 def toOrderL {j k : ℕ} (h : j ≤ k) : Wkp mu Omega p k →L[ℝ] Wkp mu Omega p j :=
   Nat.leRec (motive := fun k _ => Wkp mu Omega p k →L[ℝ] Wkp mu Omega p j)
     (ContinuousLinearMap.id ℝ _) (fun k _ ih => ih.comp (lowerOrderL k)) h
@@ -895,14 +914,14 @@ theorem toOrderL_self {k : ℕ} (h : k ≤ k) :
   obtain rfl : h = le_rfl := Subsingleton.elim _ _
   exact Nat.leRec_self _ _
 
-/-- Truncation from order `k + 1` to order `j ≤ k` factors through forgetting the top derivative at
-order `k + 1` followed by truncation from `k` to `j`. -/
+/-- Truncation from order $`k + 1` to order $`j \le k` factors through forgetting the top derivative
+at order $`k + 1` followed by truncation from {lean}`k` to {lean}`j`. -/
 theorem toOrderL_succ {j k : ℕ} (h₁ : j ≤ k) (h₂ : j ≤ k + 1) :
     toOrderL (mu := mu) (Omega := Omega) (p := p) h₂ = (toOrderL h₁).comp (lowerOrderL k) := by
   obtain rfl : h₂ = Nat.le_succ_of_le h₁ := Subsingleton.elim _ _
   exact Nat.leRec_succ _ _ _
 
-/-- One-step truncation from `k + 1` to `k` is `TauCeti.Wkp.lowerOrderL`. -/
+/-- One-step truncation from $`k + 1` to {lean}`k` is {name}`TauCeti.Wkp.lowerOrderL`. -/
 theorem toOrderL_le_succ (k : ℕ) (h : k ≤ k + 1) :
     toOrderL (mu := mu) (Omega := Omega) (p := p) h = lowerOrderL k := by
   rw [toOrderL_succ le_rfl h, toOrderL_self, ContinuousLinearMap.id_comp]
@@ -924,30 +943,31 @@ theorem toOrderL_toOrderL {i j k : ℕ} (hij : i ≤ j) (hjk : j ≤ k) (u : Wkp
     toOrderL hij (toOrderL hjk u) = toOrderL (hij.trans hjk) u := by
   rw [← ContinuousLinearMap.comp_apply, toOrderL_comp_toOrderL]
 
-/-- Precomposing truncation with `lowerOrderL` increases the source order by one. -/
+/-- Precomposing truncation with {name}`lowerOrderL` increases the source order by one. -/
 theorem toOrderL_comp_lowerOrderL {j k : ℕ} (h : j ≤ k) :
     (toOrderL (mu := mu) (Omega := Omega) (p := p) h).comp (lowerOrderL k) =
       toOrderL (Nat.le_succ_of_le h) :=
   (toOrderL_succ h (Nat.le_succ_of_le h)).symm
 
-/-- Truncating after `lowerOrder` equals truncating directly from order `k + 1`. -/
+/-- Truncating after {name}`lowerOrder` equals truncating directly from order $`k + 1`. -/
 @[simp]
 theorem toOrderL_lowerOrder {j k : ℕ} (h : j ≤ k) (u : Wkp mu Omega p (k + 1)) :
     toOrderL h (lowerOrder k u) = toOrderL (Nat.le_succ_of_le h) u := by
   rw [← lowerOrderL_apply, ← ContinuousLinearMap.comp_apply, toOrderL_comp_lowerOrderL]
 
-/-- Postcomposing truncation to order `j + 1` with `lowerOrderL j` truncates to order `j`. -/
+/-- Postcomposing truncation to order $`j + 1` with
+{lean}`lowerOrderL (mu := mu) (Omega := Omega) (p := p) j` truncates to order {lean}`j`. -/
 theorem lowerOrderL_comp_toOrderL {j k : ℕ} (h : j + 1 ≤ k) :
     (lowerOrderL (mu := mu) (Omega := Omega) (p := p) j).comp (toOrderL h) =
       toOrderL (Nat.le_of_succ_le h) := by
   rw [← toOrderL_le_succ j (Nat.le_succ j), toOrderL_comp_toOrderL]
 
-/-- Forgetting one further derivative after truncating to `j + 1` truncates to `j`. -/
+/-- Forgetting one further derivative after truncating to $`j + 1` truncates to {lean}`j`. -/
 theorem lowerOrder_toOrderL {j k : ℕ} (h : j + 1 ≤ k) (u : Wkp mu Omega p k) :
     lowerOrder j (toOrderL h u) = toOrderL (Nat.le_of_succ_le h) u := by
   rw [← lowerOrderL_apply, ← ContinuousLinearMap.comp_apply, lowerOrderL_comp_toOrderL]
 
-/-- Evaluating truncation to order zero yields the `Lᵖ` value component. -/
+/-- Evaluating truncation to order zero yields the $`L^p` value component. -/
 theorem toOrderL_zero_left_apply (k : ℕ) (h : 0 ≤ k) (u : Wkp mu Omega p k) :
     toOrderL h u = value k u := by
   induction k with
@@ -956,12 +976,12 @@ theorem toOrderL_zero_left_apply (k : ℕ) (h : 0 ≤ k) (u : Wkp mu Omega p k) 
       rw [toOrderL_succ (Nat.zero_le k) h, ContinuousLinearMap.comp_apply, lowerOrderL_apply,
         ih (Nat.zero_le k), ← value_succ]
 
-/-- Truncating to order zero is the continuous `Lᵖ` value projection `valueL`. -/
+/-- Truncating to order zero is the continuous $`L^p` value projection {name}`valueL`. -/
 theorem toOrderL_zero_left (k : ℕ) (h : 0 ≤ k) :
     toOrderL (mu := mu) (Omega := Omega) (p := p) h = valueL k :=
   ContinuousLinearMap.ext fun u => (toOrderL_zero_left_apply k h u).trans (valueL_apply k u).symm
 
-/-- Evaluating truncation to order one on `W^{k+1,p}` agrees with `firstOrder`. -/
+/-- Evaluating truncation to order one on $`W^{k+1,p}` agrees with {name}`firstOrder`. -/
 theorem toOrderL_one_left_apply (k : ℕ) (h : 1 ≤ k + 1) (u : Wkp mu Omega p (k + 1)) :
     toOrderL h u = firstOrder k u := by
   induction k with
@@ -973,33 +993,33 @@ theorem toOrderL_one_left_apply (k : ℕ) (h : 1 ≤ k + 1) (u : Wkp mu Omega p 
         lowerOrderL_apply, ih (Nat.succ_le_succ (Nat.zero_le k)) (lowerOrder (k + 1) u),
         ← firstOrder_succ]
 
-/-- Truncating a positive-order Sobolev space to order one is `firstOrderL`. -/
+/-- Truncating a positive-order Sobolev space to order one is {name}`firstOrderL`. -/
 theorem toOrderL_one_left (k : ℕ) (h : 1 ≤ k + 1) :
     toOrderL (mu := mu) (Omega := Omega) (p := p) h = firstOrderL k :=
   ContinuousLinearMap.ext fun u =>
     (toOrderL_one_left_apply k h u).trans (firstOrderL_apply k u).symm
 
-/-- The `Lᵖ` value projection commutes with order truncation at the operator level. -/
+/-- The $`L^p` value projection commutes with order truncation at the operator level. -/
 @[simp]
 theorem valueL_comp_toOrderL {j k : ℕ} (h : j ≤ k) :
     (valueL (mu := mu) (Omega := Omega) (p := p) j).comp (toOrderL h) = valueL k := by
   rw [← toOrderL_zero_left j (Nat.zero_le j), toOrderL_comp_toOrderL, toOrderL_zero_left]
 
-/-- Order truncation preserves the `Lᵖ` value component. -/
+/-- Order truncation preserves the $`L^p` value component. -/
 @[simp]
 theorem value_toOrderL {j k : ℕ} (h : j ≤ k) (u : Wkp mu Omega p k) :
     value j (toOrderL h u) = value k u := by
   rw [← valueL_apply, ← ContinuousLinearMap.comp_apply, valueL_comp_toOrderL, valueL_apply]
 
-/-- Truncating `mk k u D hw` to any order `j ≤ k + 1` forgets the adjoined derivative `D` and
-truncates `u`. -/
+/-- Truncating {lean}`mk k u D hw` to any order $`j \le k + 1` forgets the adjoined derivative
+{lean}`D` and truncates {lean}`u`. -/
 theorem toOrderL_mk {j k : ℕ} (h₁ : j ≤ k + 1) (h₂ : j ≤ k + 2) (u : Wkp mu Omega p (k + 1))
     (D : Lp (IteratedGradient E (k + 1)) p (mu.restrict Omega))
     (hw : HasWeakFDerivOn mu Omega (iteratedGradient k u) D) :
     toOrderL h₂ (mk k u D hw) = toOrderL h₁ u := by
   rw [toOrderL_succ h₁ h₂, ContinuousLinearMap.comp_apply, lowerOrderL_apply, lowerOrder_mk]
 
-/-- Order truncation is injective because weak derivatives are determined uniquely by the `Lᵖ`
+/-- Order truncation is injective because weak derivatives are determined uniquely by the $`L^p`
 value component. -/
 theorem toOrderL_injective {j k : ℕ} (h : j ≤ k) :
     Function.Injective (toOrderL (mu := mu) (Omega := Omega) (p := p) h) := by
@@ -1017,21 +1037,21 @@ theorem norm_toOrderL_le {j k : ℕ} (h : j ≤ k) (u : Wkp mu Omega p k) :
         lowerOrderL_apply]
       exact (ih (lowerOrder m u)).trans (norm_lowerOrder_le m u)
 
-/-- The operator norm of `toOrderL` is at most one. -/
+/-- The operator norm of {name}`toOrderL` is at most one. -/
 theorem norm_toOrderL_le_one {j k : ℕ} (h : j ≤ k) :
     ‖toOrderL (mu := mu) (Omega := Omega) (p := p) h‖ ≤ 1 :=
   ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun u => by
     simpa only [one_mul] using norm_toOrderL_le h u
 
-/-- For `1 ≤ k`, the `Lᵖ` value of `u ∈ W^{k,p}(Ω)` has weak Fréchet derivative given by pairing
-with the first weak gradient `iteratedGradient 0 (toOrderL h u)`. -/
+/-- For $`1 \le k`, the $`L^p` value of $`u \in W^{k,p}(\Omega)` has weak Fréchet derivative given
+by pairing with the first weak gradient {lean}`iteratedGradient 0 (toOrderL h u)`. -/
 theorem hasWeakFDerivOn_value_toOrderL {k : ℕ} (h : 1 ≤ k) (u : Wkp mu Omega p k) :
     HasWeakFDerivOn mu Omega (value k u)
       (fun x => innerSL ℝ (iteratedGradient 0 (toOrderL h u) x)) := by
   simpa only [value_toOrderL h u] using hasWeakFDerivOn_value (toOrderL h u)
 
-/-- Adjacent intermediate weak derivatives extracted via `toOrderL` satisfy the weak Fréchet
-derivative relation on `Ω`. -/
+/-- Adjacent intermediate weak derivatives extracted via {name}`toOrderL` satisfy the weak Fréchet
+derivative relation on $`\Omega`. -/
 theorem hasWeakFDerivOn_iteratedGradient_toOrderL {j k : ℕ} (h : j + 2 ≤ k)
     (u : Wkp mu Omega p k) :
     HasWeakFDerivOn mu Omega

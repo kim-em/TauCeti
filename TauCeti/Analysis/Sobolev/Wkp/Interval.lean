@@ -20,59 +20,63 @@ import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Primitive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Higher-order Sobolev functions on a bounded interval
 
-On an interval `(a, b)`, consider `u ∈ W^{2,p}(a, b)` whose first-order part lies in
-`W^{1,p}_0(a, b)`. Its weak derivative `u'` is a constant plus the primitive of the weak second
-derivative `u''`, and has integral zero, so `|u'| ≤ 2 ‖u''‖_{L¹}`; since `u` is the primitive of
-`u'` from `a`, also `|u| ≤ 2 (b - a) ‖u''‖_{L¹}`. Hölder's inequality
-`‖u''‖_{L¹} ≤ (b - a)^{1 - 1/p} ‖u''‖_{Lᵖ}` turns these into the Poincaré-type bound
+On an interval $`(a, b)`, consider $`u \in W^{2,p}(a, b)` whose first-order part lies in
+$`W^{1,p}_0(a, b)`. Its weak derivative $`u'` is a constant plus the primitive of the weak second
+derivative $`u''`, and has integral zero, so $`|u'| \le 2 \|u''\|_{L^1}`; since $`u` is the
+primitive of $`u'` from $`a`, also $`|u| \le 2 (b - a) \|u''\|_{L^1}`. Hölder's inequality
+$`\|u''\|_{L^1} \le (b - a)^{1 - 1/p} \|u''\|_{L^p}` turns these into the Poincaré-type bound
 
-`‖u‖_{W^{1,p}(a, b)} ≤ (2 (b - a) + 2 (b - a)²) ‖u''‖_{Lᵖ(a, b)}`.
+$`\|u\|_{W^{1,p}(a, b)} \le (2 (b - a) + 2 (b - a)^2) \|u''\|_{L^p(a, b)}`.
 
-Conversely, for `p < ∞` every `g ∈ Lᵖ(a, b)` is `u''` for such a `u`: integrate twice, adjusting
-the first primitive by a constant so that the second vanishes at both endpoints.
+Conversely, for $`p < \infty` every $`g \in L^p(a, b)` is $`u''` for such a $`u`: integrate twice,
+adjusting the first primitive by a constant so that the second vanishes at both endpoints.
 
-Every `u ∈ W^{2,p}(a, b)`, with no boundary condition, is `C¹` on the open interval: its precise
-representative `ū` is continuously differentiable on `(a, b)`, `ū'` agrees almost everywhere with
-the weak derivative `u'`, and `ū'(y) - ū'(x) = ∫_x^y u''`. This is the one-dimensional Sobolev
-embedding `W^{2,1} ⊆ C¹`, used to turn bounds on `u''` into bounds on the classical derivative.
+Every $`u \in W^{2,p}(a, b)`, with no boundary condition, is $`C^1` on the open interval: its
+precise representative {forward_lean}`ū` is continuously differentiable on $`(a, b)`,
+{forward_lean}`ū'` agrees almost everywhere with the weak derivative $`u'`, and
+$`\bar{u}'(y) - \bar{u}'(x) = \int_x^y u''`. This is the one-dimensional Sobolev embedding
+$`W^{2,1} \subseteq C^1`, used to turn bounds on $`u''` into bounds on the classical derivative.
 
-For all `a, b : ℝ`, every `1 ≤ p ≤ ∞`, and every order `k`, integrating from `a` (or using that
-`W^{k,p}(∅)` is zero when `b ≤ a`) shows that weak differentiation
-`lineDerivL 1 k : W^{k+1,p}(a, b) →L[ℝ] W^{k,p}(a, b)` is surjective. At `p = ∞`, smooth
-representatives fail to be dense in `W^{k,∞}(a, b)` at every order `k` whenever `a < b`, as a
-special case of the failure on every nonempty open set
-(`TauCeti.Wkp.not_dense_contDiffOn_representatives_top`).
+For all $`a, b : \mathbb{R}`, every $`1 \le p \le \infty`, and every order $`k`, integrating from
+$`a` (or using that $`W^{k,p}(\emptyset)` is zero when $`b \le a`) shows that weak differentiation
+$`\operatorname{lineDerivL}(1, k)`, a continuous $`\mathbb{R}`-linear map from $`W^{k+1,p}(a, b)` to
+$`W^{k,p}(a, b)` is surjective. At $`p = \infty`, smooth representatives fail to be dense in
+$`W^{k,\infty}(a, b)` at every order $`k` whenever $`a < b`, as a special case of the failure on
+every nonempty open set ({name}`TauCeti.Wkp.not_dense_contDiffOn_representatives_top`).
 
 ## Main declarations
 
-* `TauCeti.Wkp.ae_norm_gradient_lowerOrder_le_of_mem_w1p0Submodule`: the pointwise bound
-  `|u'| ≤ 2 ‖u''‖_{L¹}`.
-* `TauCeti.Wkp.norm_lowerOrder_le_of_mem_w1p0Submodule`: the weak second derivative controls
-  the first-order part in `W^{1,p}(a, b)`.
-* `TauCeti.Wkp.exists_firstOrder_mem_w1p0Submodule_and_iteratedGradient_ae_eq`: every
-  `g ∈ Lᵖ(a, b)`, `p < ∞`, is the weak second derivative of such a `u`.
-* `TauCeti.Wkp.contDiffOn_preciseRepresentative_Ioo`,
-  `TauCeti.Wkp.deriv_preciseRepresentative_ae_eq_gradient_lowerOrder`,
-  `TauCeti.Wkp.deriv_preciseRepresentative_sub_deriv_eq_integral`: the precise
-  representative of `u ∈ W^{2,p}(a, b)` is `C¹` on `(a, b)`, its derivative is the weak
-  derivative, and the increments of the derivative are the integrals of `u''`; in particular
-  the derivative is affine where `u''` is constant
-  (`TauCeti.Wkp.deriv_preciseRepresentative_eq_add_mul_of_iteratedGradient_eq`).
-* `TauCeti.Wkp.lineDerivL_one_surjective_Ioo`: weak differentiation
-  `W^{k+1,p}(a, b) → W^{k,p}(a, b)` is surjective for `1 ≤ p ≤ ∞`.
-* `TauCeti.Wkp.not_dense_contDiff_representatives_Ioo_top`,
-  `TauCeti.Wkp.dense_contDiff_representatives_Ioo_top_iff`: smooth representatives are dense in
-  `W^{k,∞}(a, b)` if and only if `b ≤ a`.
+* {forward}`TauCeti.Wkp.ae_norm_gradient_lowerOrder_le_of_mem_w1p0Submodule`: the pointwise bound
+  $`|u'| \le 2 \|u''\|_{L^1}`.
+* {forward}`TauCeti.Wkp.norm_lowerOrder_le_of_mem_w1p0Submodule`: the weak second derivative
+  controls the first-order part in $`W^{1,p}(a, b)`.
+* {forward}`TauCeti.Wkp.exists_firstOrder_mem_w1p0Submodule_and_iteratedGradient_ae_eq`: every
+  $`g \in L^p(a, b)`, $`p < \infty`, is the weak second derivative of such a $`u`.
+* {forward}`TauCeti.Wkp.contDiffOn_preciseRepresentative_Ioo`,
+  {forward}`TauCeti.Wkp.deriv_preciseRepresentative_ae_eq_gradient_lowerOrder`,
+  {forward}`TauCeti.Wkp.deriv_preciseRepresentative_sub_deriv_eq_integral`: the precise
+  representative of $`u \in W^{2,p}(a, b)` is $`C^1` on $`(a, b)`, its derivative is the weak
+  derivative, and the increments of the derivative are the integrals of $`u''`; in particular
+  the derivative is affine where $`u''` is constant
+  ({forward}`TauCeti.Wkp.deriv_preciseRepresentative_eq_add_mul_of_iteratedGradient_eq`).
+* {forward}`TauCeti.Wkp.lineDerivL_one_surjective_Ioo`: weak differentiation
+  $`W^{k+1,p}(a, b) \to W^{k,p}(a, b)` is surjective for $`1 \le p \le \infty`.
+* {forward}`TauCeti.Wkp.not_dense_contDiff_representatives_Ioo_top`,
+  {forward}`TauCeti.Wkp.dense_contDiff_representatives_Ioo_top_iff`: smooth representatives are
+  dense in $`W^{k,\infty}(a, b)` if and only if $`b \le a`.
 
 ## References
 
-* H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*,
+* H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_,
   Section 8.4.
-* R. A. Adams, J. J. F. Fournier, *Sobolev Spaces*, 2nd ed., §3.16.
+* R. A. Adams, J. J. F. Fournier, _Sobolev Spaces_, 2nd ed., §3.16.
 -/
 
 public section
@@ -86,16 +90,16 @@ namespace Wkp
 
 variable {a b : ℝ} {p : ENNReal} [Fact (1 ≤ p)]
 
-/-- The weak second derivative `u''` of `u ∈ W^{2,p}(a, b)` is integrable on `(a, b)`. -/
+/-- The weak second derivative $`u''` of $`u \in W^{2,p}(a, b)` is integrable on $`(a, b)`. -/
 theorem integrableOn_iteratedGradient_one_Ioo (u : Wkp volume ⟨Ioo a b, isOpen_Ioo⟩ p 2) :
     IntegrableOn (fun t => iteratedGradient 1 u t 1) (Ioo a b) := by
   have : IsFiniteMeasure (volume.restrict ((⟨Ioo a b, isOpen_Ioo⟩ : Opens ℝ) : Set ℝ)) :=
     Real.isFiniteMeasure_restrict_Ioo a b
   exact ((Lp.memLp (iteratedGradient 1 u)).integrable Fact.out).apply_continuousLinearMap 1
 
-/-- The weak derivative of `u ∈ W^{2,p}(a, b)` with first-order part in `W^{1,p}_0(a, b)` is
-bounded almost everywhere by twice the `L¹` norm of the weak Hessian: it is a constant plus the
-primitive of `u''`, and its integral vanishes. -/
+/-- The weak derivative of $`u \in W^{2,p}(a, b)` with first-order part in $`W^{1,p}_0(a, b)` is
+bounded almost everywhere by twice the $`L^1` norm of the weak Hessian: it is a constant plus the
+primitive of $`u''`, and its integral vanishes. -/
 theorem ae_norm_gradient_lowerOrder_le_of_mem_w1p0Submodule (hab : a < b)
     (u : Wkp volume ⟨Ioo a b, isOpen_Ioo⟩ p 2)
     (hu0 : lowerOrder 1 u ∈ w1p0Submodule volume ⟨Ioo a b, isOpen_Ioo⟩ p) :
@@ -143,8 +147,8 @@ theorem ae_norm_gradient_lowerOrder_le_of_mem_w1p0Submodule (hab : a < b)
     _ ≤ N + N := add_le_add hkN (hprim t (Ioo_subset_Icc_self htI))
     _ = 2 * N := by ring
 
-/-- On `W^{2,p}(a, b)` with first-order part in `W^{1,p}_0(a, b)`, the weak Hessian controls the
-first-order part: `‖u‖_{W^{1,p}} ≤ (2 (b - a) + 2 (b - a)²) ‖u''‖_{Lᵖ}`. -/
+/-- On $`W^{2,p}(a, b)` with first-order part in $`W^{1,p}_0(a, b)`, the weak Hessian controls the
+first-order part: $`\|u\|_{W^{1,p}} \le (2 (b - a) + 2 (b - a)^2) \|u''\|_{L^p}`. -/
 theorem norm_lowerOrder_le_of_mem_w1p0Submodule (hab : a < b)
     (u : Wkp volume ⟨Ioo a b, isOpen_Ioo⟩ p 2)
     (hu0 : lowerOrder 1 u ∈ w1p0Submodule volume ⟨Ioo a b, isOpen_Ioo⟩ p) :
@@ -198,8 +202,8 @@ theorem norm_lowerOrder_le_of_mem_w1p0Submodule (hab : a < b)
     W1p.norm_le_norm_value_add_norm_gradient w
   linarith
 
-/-- Uniqueness of weak derivatives: if `u ∈ W^{2,p}(a, b)` has value `v`, where
-`v' = w` and `w' = g` weakly, then the weak Hessian of `u` equals `g` almost everywhere. -/
+/-- Uniqueness of weak derivatives: if $`u \in W^{2,p}(a, b)` has value {lean}`v`, where $`v' = w`
+and $`w' = g` weakly, then the weak Hessian of {lean}`u` equals {lean}`g` almost everywhere. -/
 private theorem iteratedGradient_one_ae_eq_of_value_firstOrder
     {u : Wkp volume ⟨Ioo a b, isOpen_Ioo⟩ p 2} {v w g : ℝ → ℝ}
     (hu : Wkp.value 2 u =ᵐ[volume.restrict (Ioo a b)] v)
@@ -213,9 +217,9 @@ private theorem iteratedGradient_one_ae_eq_of_value_firstOrder
   exact ((hasWeakLineDerivOn_gradient_lowerOrder u).congr_ae
     ((hval.congr_ae hlow).ae_eq hdv)).ae_eq hdw
 
-/-- Every `g ∈ Lᵖ(a, b)`, `p < ∞`, is the second weak derivative of some `u ∈ W^{2,p}(a, b)` with
-first-order part in `W^{1,p}_0(a, b)`: integrate twice, adjusting the first primitive by a
-constant so that the second vanishes at both endpoints. -/
+/-- Every $`g \in L^p(a, b)`, $`p < \infty`, is the second weak derivative of some
+$`u \in W^{2,p}(a, b)` with first-order part in $`W^{1,p}_0(a, b)`: integrate twice, adjusting the
+first primitive by a constant so that the second vanishes at both endpoints. -/
 theorem exists_firstOrder_mem_w1p0Submodule_and_iteratedGradient_ae_eq
     (hp : p ≠ ⊤) (hab : a < b) {g : ℝ → ℝ} (hgm : MemLp g p (volume.restrict (Ioo a b))) :
     ∃ u : Wkp volume ⟨Ioo a b, isOpen_Ioo⟩ p 2,
@@ -270,11 +274,11 @@ theorem exists_firstOrder_mem_w1p0Submodule_and_iteratedGradient_ae_eq
     · exact hw0
   · exact iteratedGradient_one_ae_eq_of_value_firstOrder hu hdv hdw
 
-/-! ### `W^{2,p}` functions are `C¹` on an open interval -/
+/-! ### $`W^{2,p}` functions are $`C^1` on an open interval -/
 
-/-- The derivative of the precise representative of `u ∈ W^{2,p}(a, b)`: it is
-`t ↦ k + ∫_a^t u''` for a constant `k`, which is continuous on `[a, b]` and agrees almost
-everywhere with the weak derivative `u'`. -/
+/-- The derivative of the precise representative of $`u \in W^{2,p}(a, b)`: it is
+$`t \mapsto k + \int_a^t u''` for a constant $`k`, which is continuous on $`[a, b]` and agrees
+almost everywhere with the weak derivative $`u'`. -/
 private theorem exists_hasDerivAt_preciseRepresentative_Ioo (hab : a < b)
     (u : Wkp volume ⟨Ioo a b, isOpen_Ioo⟩ p 2) :
     ∃ k : ℝ, ContinuousOn (fun t => k + ∫ s in a..t, iteratedGradient 1 u s 1) (Icc a b) ∧
@@ -308,8 +312,8 @@ private theorem exists_hasDerivAt_preciseRepresentative_Ioo (hab : a < b)
   exact ⟨k, hGc, hk, fun x hx =>
     (hU x hx).congr_of_eventuallyEq (eventuallyEq_of_mem (isOpen_Ioo.mem_nhds hx) heq)⟩
 
-/-- **`W^{2,p}` functions are differentiable on an open interval.** The precise representative of
-`u ∈ W^{2,p}(a, b)` is differentiable at every point of `(a, b)`. -/
+/-- *$`W^{2,p}` functions are differentiable on an open interval.* The precise representative of
+$`u \in W^{2,p}(a, b)` is differentiable at every point of $`(a, b)`. -/
 theorem differentiableOn_preciseRepresentative_Ioo (u : Wkp volume ⟨Ioo a b, isOpen_Ioo⟩ p 2) :
     DifferentiableOn ℝ (preciseRepresentative volume (value 2 u)) (Ioo a b) := by
   rcases le_or_gt b a with hba | hab
@@ -317,8 +321,8 @@ theorem differentiableOn_preciseRepresentative_Ioo (u : Wkp volume ⟨Ioo a b, i
   obtain ⟨k, -, -, h⟩ := exists_hasDerivAt_preciseRepresentative_Ioo hab u
   exact fun x hx => (h x hx).differentiableAt.differentiableWithinAt
 
-/-- The classical derivative of the precise representative of `u ∈ W^{2,p}(a, b)` agrees almost
-everywhere on `(a, b)` with the weak derivative `u'`. -/
+/-- The classical derivative of the precise representative of $`u \in W^{2,p}(a, b)` agrees almost
+everywhere on $`(a, b)` with the weak derivative $`u'`. -/
 theorem deriv_preciseRepresentative_ae_eq_gradient_lowerOrder
     (u : Wkp volume ⟨Ioo a b, isOpen_Ioo⟩ p 2) :
     deriv (preciseRepresentative volume (value 2 u)) =ᵐ[volume.restrict (Ioo a b)]
@@ -329,9 +333,10 @@ theorem deriv_preciseRepresentative_ae_eq_gradient_lowerOrder
   filter_upwards [hk, ae_restrict_mem measurableSet_Ioo] with t ht htI
   rw [(h t htI).deriv, ht]
 
-/-- **The fundamental theorem of calculus for the derivative of a `W^{2,p}` function.** For
-`u ∈ W^{2,p}(a, b)` and `x, y ∈ (a, b)`, the derivative of the precise representative `ū` of `u`
-satisfies `ū'(y) - ū'(x) = ∫_x^y u''`, where `u''` is the weak second derivative. -/
+/-- *The fundamental theorem of calculus for the derivative of a $`W^{2,p}` function.* For
+$`u \in W^{2,p}(a, b)` and $`x, y \in (a, b)`, the derivative of the precise representative
+{forward_lean}`ū` of {lean}`u` satisfies $`\bar{u}'(y) - \bar{u}'(x) = \int_x^y u''`, where $`u''`
+is the weak second derivative. -/
 theorem deriv_preciseRepresentative_sub_deriv_eq_integral
     (u : Wkp volume ⟨Ioo a b, isOpen_Ioo⟩ p 2) {x y : ℝ} (hx : x ∈ Ioo a b) (hy : y ∈ Ioo a b) :
     deriv (preciseRepresentative volume (value 2 u)) y -
@@ -346,9 +351,9 @@ theorem deriv_preciseRepresentative_sub_deriv_eq_integral
   rw [(h y hy).deriv, (h x hx).deriv, add_sub_add_left_eq_sub,
     integral_interval_sub_left (hD y hy) (hD x hx)]
 
-/-- If the weak second derivative of `u ∈ W^{2,p}(a, b)` equals a constant `c` almost everywhere
-between two points `x, y ∈ (a, b)`, then the derivative of the precise representative `ū` of `u`
-is affine there: `ū'(y) = ū'(x) + c (y - x)`. -/
+/-- If the weak second derivative of $`u \in W^{2,p}(a, b)` equals a constant {lean}`c` almost
+everywhere between two points $`x, y \in (a, b)`, then the derivative of the precise representative
+{forward_lean}`ū` of {lean}`u` is affine there: $`\bar{u}'(y) = \bar{u}'(x) + c (y - x)`. -/
 theorem deriv_preciseRepresentative_eq_add_mul_of_iteratedGradient_eq
     (u : Wkp volume ⟨Ioo a b, isOpen_Ioo⟩ p 2) {x y c : ℝ} (hx : x ∈ Ioo a b) (hy : y ∈ Ioo a b)
     (h : ∀ᵐ t, t ∈ uIoc x y → iteratedGradient 1 u t 1 = c) :
@@ -359,8 +364,8 @@ theorem deriv_preciseRepresentative_eq_add_mul_of_iteratedGradient_eq
     mul_comm] at hFTC
   linarith
 
-/-- **`W^{2,p}` functions are `C¹` on an open interval.** The precise representative of
-`u ∈ W^{2,p}(a, b)` is continuously differentiable on `(a, b)`. -/
+/-- *$`W^{2,p}` functions are $`C^1` on an open interval.* The precise representative of
+$`u \in W^{2,p}(a, b)` is continuously differentiable on $`(a, b)`. -/
 theorem contDiffOn_preciseRepresentative_Ioo (u : Wkp volume ⟨Ioo a b, isOpen_Ioo⟩ p 2) :
     ContDiffOn ℝ 1 (preciseRepresentative volume (value 2 u)) (Ioo a b) := by
   rcases le_or_gt b a with hba | hab
@@ -370,9 +375,9 @@ theorem contDiffOn_preciseRepresentative_Ioo (u : Wkp volume ⟨Ioo a b, isOpen_
     ⟨differentiableOn_preciseRepresentative_Ioo u, by simp, ?_⟩
   exact contDiffOn_zero.2 ((hGc.mono Ioo_subset_Icc_self).congr fun x hx => (h x hx).deriv)
 
-/-- On any bounded open interval `(a, b)`, weak differentiation
-`lineDerivL 1 k : W^{k+1,p}(a, b) →L[ℝ] W^{k,p}(a, b)` is surjective for every `1 ≤ p ≤ ∞` and
-every natural order `k`. -/
+/-- On any bounded open interval $`(a, b)`, weak differentiation $`\operatorname{lineDerivL}(1, k)`,
+a continuous $`\mathbb{R}`-linear map from $`W^{k+1,p}(a, b)` to $`W^{k,p}(a, b)` is surjective for
+every $`1 \le p \le \infty` and every natural order {lean}`k`. -/
 theorem lineDerivL_one_surjective_Ioo (k : ℕ) :
     Function.Surjective
       (lineDerivL (mu := volume) (Omega := ⟨Ioo a b, isOpen_Ioo⟩) (p := p) (1 : ℝ) k) := by
@@ -407,8 +412,9 @@ theorem lineDerivL_one_surjective_Ioo (k : ℕ) :
     rw [map_zero]
     exact (ext k (Lp.ext (by simp [EventuallyEq, Ioo_eq_empty_of_le hba]))).symm
 
-/-- Smooth representatives fail to be dense in `W^{k,∞}(a, b)` for every natural order `k`
-whenever `a < b`: a special case of `TauCeti.Wkp.not_dense_contDiffOn_representatives_top`. -/
+/-- Smooth representatives fail to be dense in $`W^{k,\infty}(a, b)` for every natural order
+{lean}`k` whenever $`a < b`: a special case of
+{name}`TauCeti.Wkp.not_dense_contDiffOn_representatives_top`. -/
 theorem not_dense_contDiff_representatives_Ioo_top (hab : a < b) :
     ∀ k : ℕ, ¬ Dense {u : Wkp volume ⟨Ioo a b, isOpen_Ioo⟩ ⊤ k |
       ∃ f : ℝ → ℝ, ContDiff ℝ ∞ f ∧ (value k u : ℝ → ℝ) =ᵐ[volume.restrict (Ioo a b)] f} :=
@@ -418,7 +424,7 @@ theorem not_dense_contDiff_representatives_Ioo_top (hab : a < b) :
       obtain ⟨f, hf, huf⟩ := hu
       exact ⟨f, (hf.of_le (mod_cast le_top)).contDiffOn, huf⟩)
 
-/-- Smooth representatives are dense in `W^{k,∞}(a, b)` if and only if `b ≤ a`. -/
+/-- Smooth representatives are dense in $`W^{k,\infty}(a, b)` if and only if $`b \le a`. -/
 theorem dense_contDiff_representatives_Ioo_top_iff (k : ℕ) :
     Dense {u : Wkp volume ⟨Ioo a b, isOpen_Ioo⟩ ⊤ k |
       ∃ f : ℝ → ℝ, ContDiff ℝ ∞ f ∧ (value k u : ℝ → ℝ) =ᵐ[volume.restrict (Ioo a b)] f} ↔

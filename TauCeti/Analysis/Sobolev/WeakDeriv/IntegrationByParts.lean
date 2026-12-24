@@ -14,24 +14,29 @@ import TauCeti.Analysis.InnerProductSpace.Orthonormal.Coordinates
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.Integral.Bochner.Basic
 import TauCeti.MeasureTheory.Integral.Bochner.Convergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Weak integration by parts against `C¹` and operator-valued test fields
+# Weak integration by parts against $`C^1` and operator-valued test fields
 
-Extends weak integration by parts from `𝓓(Ω, ℝ)` to compactly supported `C¹` scalar test functions
-(`TauCeti.HasWeakLineDerivOn.integral_fderiv_smul_eq_neg_integral_smul`,
-`TauCeti.hasWeakLineDerivOn_iff_contDiff_one`), continuous bilinear pairings
-(`TauCeti.HasWeakLineDerivOn.integral_bilin_fderiv_eq_neg`), operator-valued fields
-(`TauCeti.HasWeakLineDerivOn.integral_fderiv_apply_eq_neg`), and adjoint weak Fréchet derivatives
-(`TauCeti.HasWeakFDerivOn.setIntegral_clm_apply_eq_neg_sum_fderiv_orthonormalBasis`), providing the
-single-step weak integration-by-parts identities iterated on `W^{k,p}`. The defining identity
-against a test function is also restated over `Ω` with real products
-(`TauCeti.HasWeakLineDerivOn.setIntegral_lineDeriv_mul_eq_neg`).
+Extends weak integration by parts from $`\mathcal{D}(\Omega, \mathbb{R})` to compactly supported
+$`C^1` scalar test functions
+({forward}`TauCeti.HasWeakLineDerivOn.integral_fderiv_smul_eq_neg_integral_smul`,
+{forward}`TauCeti.hasWeakLineDerivOn_iff_contDiff_one`), continuous bilinear pairings
+({forward}`TauCeti.HasWeakLineDerivOn.integral_bilin_fderiv_eq_neg`), operator-valued fields
+({forward}`TauCeti.HasWeakLineDerivOn.integral_fderiv_apply_eq_neg`), and adjoint weak Fréchet
+derivatives
+({forward}`TauCeti.HasWeakFDerivOn.setIntegral_clm_apply_eq_neg_sum_fderiv_orthonormalBasis`),
+providing the single-step weak integration-by-parts identities iterated on $`W^{k,p}`. The defining
+identity against a test function is also restated over $`\Omega` with real products
+({forward}`TauCeti.HasWeakLineDerivOn.setIntegral_lineDeriv_mul_eq_neg`).
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §5.2.1.
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, §3.1.
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §5.2.1.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, §3.1.
 -/
 
 public section
@@ -47,7 +52,7 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpa
   [OpensMeasurableSpace E] [NormedAddCommGroup F] [NormedSpace ℝ F]
   {μ : Measure E} {Ω : Opens E} {u u' : E → F} {v : E}
 
-/-- **Weak integration by parts against `C¹` functions.** -/
+/-- *Weak integration by parts against $`C^1` functions.* -/
 theorem HasWeakLineDerivOn.integral_fderiv_smul_eq_neg_integral_smul
     (h : HasWeakLineDerivOn μ Ω u u' v) {φ : E → ℝ} (hφ : ContDiff ℝ 1 φ)
     (hφc : HasCompactSupport φ) (hφs : tsupport φ ⊆ Ω) :
@@ -95,7 +100,8 @@ theorem HasWeakLineDerivOn.integral_fderiv_smul_eq_neg_integral_smul
     _ = η * C := by ring
     _ ≤ ε := by rw [div_mul_eq_mul_div, div_le_iff₀ (by linarith)]; nlinarith
 
-/-- Set-integral form of `TauCeti.HasWeakLineDerivOn.integral_fderiv_smul_eq_neg_integral_smul`. -/
+/-- Set-integral form of
+{name}`TauCeti.HasWeakLineDerivOn.integral_fderiv_smul_eq_neg_integral_smul`. -/
 theorem HasWeakLineDerivOn.setIntegral_fderiv_smul_eq_neg_setIntegral_smul
     (h : HasWeakLineDerivOn μ Ω u u' v) {φ : E → ℝ} (hφ : ContDiff ℝ 1 φ)
     (hφc : HasCompactSupport φ) (hφs : tsupport φ ⊆ Ω) :
@@ -106,7 +112,7 @@ theorem HasWeakLineDerivOn.setIntegral_fderiv_smul_eq_neg_setIntegral_smul
       rw [image_eq_zero_of_notMem_tsupport (hx <| hφs ·), zero_smul],
     h.integral_fderiv_smul_eq_neg_integral_smul hφ hφc hφs]
 
-/-- The directional derivative of a compactly supported `C¹` test function times the
+/-- The directional derivative of a compactly supported $`C^1` test function times the
 weakly differentiable function is integrable. -/
 theorem HasWeakLineDerivOn.integrable_fderiv_smul
     (h : HasWeakLineDerivOn μ Ω u u' v) {φ : E → ℝ} (hφ : ContDiff ℝ 1 φ)
@@ -124,8 +130,8 @@ theorem HasWeakLineDerivOn.integrable_smul
     Integrable (fun x ↦ φ x • u' x) μ :=
   h.locallyIntegrableOn_deriv.integrable_smul_left_of_hasCompactSupport hφ.continuousOn hφc hφs
 
-/-- Weak directional differentiability is equivalent to integration by parts against all `C¹`
-functions compactly supported in `Ω`. -/
+/-- Weak directional differentiability is equivalent to integration by parts against all $`C^1`
+functions compactly supported in {lean}`Ω`. -/
 theorem hasWeakLineDerivOn_iff_contDiff_one [CompleteSpace F] (hu : LocallyIntegrableOn u Ω μ)
     (hu' : LocallyIntegrableOn u' Ω μ) :
     HasWeakLineDerivOn μ Ω u u' v ↔
@@ -137,7 +143,7 @@ theorem hasWeakLineDerivOn_iff_contDiff_one [CompleteSpace F] (hu : LocallyInteg
   simpa only [((hφ.of_le (by simp) : ContDiff ℝ 1 φ).differentiable one_ne_zero _
     ).lineDeriv_eq_fderiv] using h φ (hφ.of_le (by simp)) hφc hφs
 
-/-- **Bilinear weak integration by parts against `C¹` fields.** -/
+/-- *Bilinear weak integration by parts against $`C^1` fields.* -/
 theorem HasWeakLineDerivOn.integral_bilin_fderiv_eq_neg
     {G H : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] [FiniteDimensional ℝ G]
     [NormedAddCommGroup H] [NormedSpace ℝ H]
@@ -175,7 +181,8 @@ theorem HasWeakLineDerivOn.integral_bilin_fderiv_eq_neg
             (hw i).integrable_smul (hφ i).continuous (hφc i) (hφs i)]
         congr 1; exact integral_congr_ae (.of_forall fun x => (hrepr (ψ x) (u' x)).symm)
 
-/-- Set-integral scalar-multiplication form of weak integration by parts against `C¹` functions. -/
+/-- Set-integral scalar-multiplication form of weak integration by parts against $`C^1` functions.
+-/
 theorem HasWeakLineDerivOn.setIntegral_fderiv_mul_eq_neg {u u' : E → ℝ}
     (h : HasWeakLineDerivOn μ Ω u u' v) {φ : E → ℝ} (hφ : ContDiff ℝ 1 φ)
     (hφc : HasCompactSupport φ) (hφs : tsupport φ ⊆ Ω) :
@@ -184,7 +191,7 @@ theorem HasWeakLineDerivOn.setIntegral_fderiv_mul_eq_neg {u u' : E → ℝ}
 
 omit [OpensMeasurableSpace E] in
 /-- Set-integral product form of the identity defining a weak derivative, against a test function:
-`∫_Ω (∂ᵥφ) u = -∫_Ω φ u'`. -/
+$`\int_\Omega (\partial_v \varphi)\, u = -\int_\Omega \varphi\, u'`. -/
 theorem HasWeakLineDerivOn.setIntegral_lineDeriv_mul_eq_neg {u u' : E → ℝ}
     (h : HasWeakLineDerivOn μ Ω u u' v) (φ : 𝓓(Ω, ℝ)) :
     ∫ x in Ω, lineDeriv ℝ (φ : E → ℝ) x v * u x ∂μ = -∫ x in Ω, (φ : E → ℝ) x * u' x ∂μ := by
@@ -193,14 +200,15 @@ theorem HasWeakLineDerivOn.setIntegral_lineDeriv_mul_eq_neg {u u' : E → ℝ}
     ← setIntegral_smul_eq_integral_smul] at h'
   simpa only [smul_eq_mul] using h'
 
-/-- A test function on `Ω` times a weak derivative on `Ω` is integrable on `Ω`: the integrability
-of the right-hand side of `TauCeti.HasWeakLineDerivOn.setIntegral_lineDeriv_mul_eq_neg`. -/
+/-- A test function on {lean}`Ω` times a weak derivative on {lean}`Ω` is integrable on {lean}`Ω`:
+the integrability of the right-hand side of
+{name}`TauCeti.HasWeakLineDerivOn.setIntegral_lineDeriv_mul_eq_neg`. -/
 theorem HasWeakLineDerivOn.integrableOn_mul {u u' : E → ℝ}
     (h : HasWeakLineDerivOn μ Ω u u' v) (φ : 𝓓(Ω, ℝ)) :
     IntegrableOn (fun x => (φ : E → ℝ) x * u' x) Ω μ :=
   (φ.integrable_smul h.locallyIntegrableOn_deriv).integrableOn
 
-/-- **Operator-valued weak integration by parts.** -/
+/-- *Operator-valued weak integration by parts.* -/
 theorem HasWeakLineDerivOn.integral_fderiv_apply_eq_neg [FiniteDimensional ℝ F]
     {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
     (h : HasWeakLineDerivOn μ Ω u u' v) {Φ : E → F →L[ℝ] H}
@@ -224,7 +232,7 @@ theorem HasWeakLineDerivOn.integral_fderiv_apply_eq_neg [FiniteDimensional ℝ F
     h.integral_bilin_fderiv_eq_neg (.id ℝ (F →L[ℝ] ℝ)) (L.contDiff.comp hΦ)
       (hΦc.comp_left L.map_zero) ((tsupport_comp_subset L.map_zero Φ).trans hΦs)
 
-/-- Set-integral form of `TauCeti.HasWeakLineDerivOn.integral_fderiv_apply_eq_neg`. -/
+/-- Set-integral form of {name}`TauCeti.HasWeakLineDerivOn.integral_fderiv_apply_eq_neg`. -/
 theorem HasWeakLineDerivOn.setIntegral_fderiv_apply_eq_neg [FiniteDimensional ℝ F]
     {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
     (h : HasWeakLineDerivOn μ Ω u u' v) {Φ : E → F →L[ℝ] H}
@@ -244,7 +252,7 @@ variable {E F H ι : Type*} [NormedAddCommGroup E] [MeasurableSpace E] [OpensMea
   [Fintype ι] [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   [NormedAddCommGroup H] [NormedSpace ℝ H]
 
-/-- **Adjoint integration by parts for weak Fréchet derivatives along a basis.** -/
+/-- *Adjoint integration by parts for weak Fréchet derivatives along a basis.* -/
 theorem HasWeakFDerivOn.integral_clm_apply_eq_neg_sum_fderiv
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] (b : Module.Basis ι ℝ E)
     {μ : Measure E} {Ω : Opens E} {u : E → F} {U : E → E →L[ℝ] F}
@@ -279,7 +287,7 @@ theorem HasWeakFDerivOn.integral_clm_apply_eq_neg_sum_fderiv
     ← (h.hasWeakLineDerivOn (b i)).integral_fderiv_apply_eq_neg (hΨ i) (hΨc i) (hΨs i)]
   exact integral_congr_ae (.of_forall fun x => hΨd i x)
 
-/-- Set-integral form of `TauCeti.HasWeakFDerivOn.integral_clm_apply_eq_neg_sum_fderiv`. -/
+/-- Set-integral form of {name}`TauCeti.HasWeakFDerivOn.integral_clm_apply_eq_neg_sum_fderiv`. -/
 theorem HasWeakFDerivOn.setIntegral_clm_apply_eq_neg_sum_fderiv
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] (b : Module.Basis ι ℝ E)
     {μ : Measure E} {Ω : Opens E} {u : E → F} {U : E → E →L[ℝ] F}
@@ -294,7 +302,7 @@ theorem HasWeakFDerivOn.setIntegral_clm_apply_eq_neg_sum_fderiv
     (setIntegral_eq_integral_of_forall_compl_eq_zero fun _ hx => by
       rw [fderiv_of_notMem_tsupport ℝ (hx <| hΦs ·)]; simp).symm
 
-/-- **Adjoint integration by parts for weak Fréchet derivatives along an orthonormal basis.** -/
+/-- *Adjoint integration by parts for weak Fréchet derivatives along an orthonormal basis.* -/
 theorem HasWeakFDerivOn.setIntegral_clm_apply_eq_neg_sum_fderiv_orthonormalBasis
     [InnerProductSpace ℝ E] (b : OrthonormalBasis ι ℝ E)
     {μ : Measure E} {Ω : Opens E} {u : E → F} {U : E → E →L[ℝ] F}

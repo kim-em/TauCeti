@@ -8,49 +8,57 @@ module
 public import TauCeti.Analysis.Sobolev.Wkp.Restriction
 public import TauCeti.MeasureTheory.Function.Lp.Exponent
 import TauCeti.Analysis.MeanInequalities
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lowering the integrability exponent of Sobolev functions
 
-On a domain `Ω` of finite measure, `L^q(Ω) ⊆ Lᵖ(Ω)` continuously for `1 ≤ p ≤ q ≤ ∞`, with
-`‖f‖_p ≤ μ(Ω) ^ (1/p - 1/q) ‖f‖_q`
-(Mathlib's `MeasureTheory.eLpNorm_le_eLpNorm_mul_rpow_measure_univ`, bundled as
-`MeasureTheory.Lp.ofExponentLEL`). Applying this inclusion to the value and to every weak derivative
-gives continuous linear maps `W^{k,q}(Ω) → W^{k,p}(Ω)` for every natural order `k`. They do not
-change the value or any weak derivative, so they are injective, commute with forgetting the
-highest derivative and with restriction to an open subdomain, and compose transitively.
+On a domain $`\Omega` of finite measure, $`L^q(\Omega) \subseteq L^p(\Omega)` continuously for
+$`1 \le p \le q \le \infty`, with $`\|f\|_p \le \mu(\Omega)^{1/p - 1/q} \|f\|_q` (Mathlib's
+{name}`MeasureTheory.eLpNorm_le_eLpNorm_mul_rpow_measure_univ`, bundled as
+{name}`MeasureTheory.Lp.ofExponentLEL`). Applying this inclusion to the value and to every weak
+derivative gives continuous linear maps $`W^{k,q}(\Omega) \to W^{k,p}(\Omega)` for every natural
+order $`k`. They do not change the value or any weak derivative, so they are injective, commute with
+forgetting the highest derivative and with restriction to an open subdomain, and compose
+transitively.
 
-The first-order map is `TauCeti.W1p.ofExponentLEL`, the bundled form of
-`TauCeti.W1p.ofExponentLE`. The map at order `k + 2` is assembled by `TauCeti.Wkp.mk` from the map
-at order `k + 1` and the `Lᵖ` copy of the highest weak derivative, whose weak derivative identity
-is unchanged up to almost everywhere equality.
+The first-order map is {name}`TauCeti.W1p.ofExponentLEL`, the bundled form of
+{name}`TauCeti.W1p.ofExponentLE`. The map at order $`k + 2` is assembled by {name}`TauCeti.Wkp.mk`
+from the map at order $`k + 1` and the $`L^p` copy of the highest weak derivative, whose weak
+derivative identity is unchanged up to almost everywhere equality.
 
 ## Main definitions
 
-* `TauCeti.Wkp.ofExponentLEL`: the continuous inclusion `W^{k,q}(Ω) → W^{k,p}(Ω)`.
+* {forward}`TauCeti.Wkp.ofExponentLEL`: the continuous inclusion
+  $`W^{k,q}(\Omega) \to W^{k,p}(\Omega)`.
 
 ## Main results
 
-* `TauCeti.Wkp.value_ofExponentLEL`, `TauCeti.Wkp.iteratedGradient_ofExponentLEL`: the value and
-  the highest weak derivative are their `Lᵖ` copies.
-* `TauCeti.Wkp.value_ofExponentLEL_ae`, `TauCeti.Wkp.iteratedGradient_ofExponentLEL_ae`: the value
-  and the highest weak derivative are unchanged.
-* `TauCeti.Wkp.lowerOrder_ofExponentLEL`, `TauCeti.Wkp.toOrderL_ofExponentLEL`,
-  `TauCeti.Wkp.restrictL_ofExponentLEL`: compatibility with lower-order and order-truncation
-  projections and with restriction.
-* `TauCeti.Wkp.iteratedGradient_lowerOrder_ofExponentLEL_ae`: the highest weak derivative of the
-  lower-order part is unchanged almost everywhere.
-* `TauCeti.Wkp.ofExponentLEL_injective`: the inclusion is injective.
-* `TauCeti.Wkp.opNorm_ofExponentLEL_le`, `TauCeti.Wkp.norm_ofExponentLEL_apply_le`: the bound
-  `μ(Ω) ^ (1/p - 1/q)` on the operator norm.
-* `TauCeti.Wkp.norm_ofExponentLEL_le_norm_rpow_mul_norm_rpow`: the norms are logarithmically
-  convex in `1 / p`, `‖u‖_{W^{k,q}} ≤ ‖u‖_{W^{k,p}} ^ (1 - θ) ‖u‖_{W^{k,r}} ^ θ` for
-  `1 / q = (1 - θ) / p + θ / r`. This is what passes compactness into `W^{k,p}` to compactness into
-  `W^{k,q}` for an operator that is bounded into `W^{k,r}`.
+* {forward}`TauCeti.Wkp.value_ofExponentLEL`, {forward}`TauCeti.Wkp.iteratedGradient_ofExponentLEL`:
+  the value and the highest weak derivative are their $`L^p` copies.
+* {forward}`TauCeti.Wkp.value_ofExponentLEL_ae`,
+  {forward}`TauCeti.Wkp.iteratedGradient_ofExponentLEL_ae`: the value and the highest weak
+  derivative are unchanged.
+* {forward}`TauCeti.Wkp.lowerOrder_ofExponentLEL`, {forward}`TauCeti.Wkp.toOrderL_ofExponentLEL`,
+  {forward}`TauCeti.Wkp.restrictL_ofExponentLEL`: compatibility with lower-order and
+  order-truncation projections and with restriction.
+* {forward}`TauCeti.Wkp.iteratedGradient_lowerOrder_ofExponentLEL_ae`: the highest weak derivative
+  of the lower-order part is unchanged almost everywhere.
+* {forward}`TauCeti.Wkp.ofExponentLEL_injective`: the inclusion is injective.
+* {forward}`TauCeti.Wkp.opNorm_ofExponentLEL_le`,
+  {forward}`TauCeti.Wkp.norm_ofExponentLEL_apply_le`: the bound $`\mu(\Omega)^{1/p - 1/q}` on the
+  operator norm.
+* {forward}`TauCeti.Wkp.norm_ofExponentLEL_le_norm_rpow_mul_norm_rpow`: the norms are
+  logarithmically convex in $`1 / p`,
+  $`\|u\|_{W^{k,q}} \le \|u\|_{W^{k,p}}^{1 - \theta} \|u\|_{W^{k,r}}^{\theta}` for
+  $`1 / q = (1 - \theta) / p + \theta / r`. This is what passes compactness into $`W^{k,p}` to
+  compactness into $`W^{k,q}` for an operator that is bounded into $`W^{k,r}`.
 
 ## References
 
-* R. A. Adams and J. J. F. Fournier, *Sobolev Spaces*, 2nd ed., Theorem 2.14 and §3.
+* R. A. Adams and J. J. F. Fournier, _Sobolev Spaces_, 2nd ed., Theorem 2.14 and §3.
 -/
 
 public section
@@ -69,7 +77,7 @@ variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpa
 
 namespace Wkp
 
-/-- The inclusion at order `k + 1`, built recursively together with the facts that it keeps the
+/-- The inclusion at order $`k + 1`, built recursively together with the facts that it keeps the
 value and the highest weak derivative. -/
 private def ofExponentLEAux (hpq : p ≤ q) : (k : ℕ) → (u : Wkp mu Omega q (k + 1)) →
     {v : Wkp mu Omega p (k + 1) // value (k + 1) v =ᵐ[mu.restrict Omega] value (k + 1) u ∧
@@ -87,7 +95,7 @@ private def ofExponentLEAux (hpq : p ≤ q) : (k : ℕ) → (u : Wkp mu Omega q 
         by rw [value_mk, value_succ (k + 1) u]; exact v.property.1,
         by rw [iteratedGradient_mk, Lp.coeFn_ofExponentLEL]⟩
 
-/-- The underlying function of `TauCeti.Wkp.ofExponentLEL`. -/
+/-- The underlying function of {forward}`TauCeti.Wkp.ofExponentLEL`. -/
 private def ofExponentLEFun (hpq : p ≤ q) : (k : ℕ) → Wkp mu Omega q k → Wkp mu Omega p k
   | 0, u => Lp.ofExponentLEL ℝ ℝ hpq u
   | k + 1, u => (ofExponentLEAux hpq k u).val
@@ -127,8 +135,9 @@ private theorem continuous_ofExponentLEFun (hpq : p ≤ q) :
           fun u => by
             rw [Function.comp_apply, iteratedGradientL_apply, iteratedGradient_ofExponentLEFun]
 
-/-- On a domain of finite measure, the continuous inclusion `W^{k,q}(Ω) → W^{k,p}(Ω)` for
-`p ≤ q`. It keeps the value and every weak derivative, as elements of `Lᵖ` rather than `L^q`. -/
+/-- On a domain of finite measure, the continuous inclusion $`W^{k,q}(\Omega) \to W^{k,p}(\Omega)`
+for $`p \le q`. It keeps the value and every weak derivative, as elements of $`L^p` rather than
+$`L^q`. -/
 def ofExponentLEL (hpq : p ≤ q) (k : ℕ) : Wkp mu Omega q k →L[ℝ] Wkp mu Omega p k where
   toFun := ofExponentLEFun hpq k
   map_add' u v := ext k (by simp only [value_ofExponentLEFun, value_add, map_add])
@@ -141,15 +150,15 @@ theorem value_ofExponentLEL_ae (hpq : p ≤ q) (k : ℕ) (u : Wkp mu Omega q k) 
     ⇑(value k (ofExponentLEL hpq k u)) =ᵐ[mu.restrict Omega] value k u :=
   value_ofExponentLEFun_ae hpq k u
 
-/-- The value of the image of a Sobolev function is the `Lᵖ` copy of its value. -/
+/-- The value of the image of a Sobolev function is the $`L^p` copy of its value. -/
 @[simp]
 theorem value_ofExponentLEL (hpq : p ≤ q) (k : ℕ) (u : Wkp mu Omega q k) :
     value k (ofExponentLEL hpq k u) = Lp.ofExponentLEL ℝ ℝ hpq (value k u) :=
   value_ofExponentLEFun hpq k u
 
-/-- The highest weak derivative of the image of a Sobolev function is the `Lᵖ` copy of its
-highest weak derivative.
-Use `rw` with this lemma: `simp` does not match its dependently indexed left-hand side. -/
+/-- The highest weak derivative of the image of a Sobolev function is the $`L^p` copy of its highest
+weak derivative. Use {tactic}`rw` with this lemma: {tactic}`simp` does not match its dependently
+indexed left-hand side. -/
 theorem iteratedGradient_ofExponentLEL (hpq : p ≤ q) (k : ℕ) (u : Wkp mu Omega q (k + 1)) :
     iteratedGradient k (ofExponentLEL hpq (k + 1) u) =
       Lp.ofExponentLEL ℝ _ hpq (iteratedGradient k u) :=
@@ -161,8 +170,8 @@ theorem iteratedGradient_ofExponentLEL_ae (hpq : p ≤ q) (k : ℕ) (u : Wkp mu 
       iteratedGradient k u :=
   (ofExponentLEAux hpq k u).property.2
 
-/-- Lowering the exponent commutes with forgetting the highest derivative.
-Use `rw` with this lemma: `simp` does not match its dependently indexed left-hand side. -/
+/-- Lowering the exponent commutes with forgetting the highest derivative. Use {tactic}`rw` with
+this lemma: {tactic}`simp` does not match its dependently indexed left-hand side. -/
 theorem lowerOrder_ofExponentLEL (hpq : p ≤ q) (k : ℕ) (u : Wkp mu Omega q (k + 1)) :
     lowerOrder k (ofExponentLEL hpq (k + 1) u) = ofExponentLEL hpq k (lowerOrder k u) :=
   lowerOrder_ofExponentLEFun hpq k u
@@ -176,8 +185,8 @@ theorem iteratedGradient_lowerOrder_ofExponentLEL_ae (hpq : p ≤ q) (k : ℕ)
   rw [lowerOrder_ofExponentLEL]
   exact iteratedGradient_ofExponentLEL_ae hpq k _
 
-/-- A Sobolev function `v` of exponent `p` is the image of a Sobolev function `u` of exponent `q`
-exactly when their values agree almost everywhere. -/
+/-- A Sobolev function {lean}`v` of exponent {lean}`p` is the image of a Sobolev function {lean}`u`
+of exponent {lean}`q` exactly when their values agree almost everywhere. -/
 theorem ofExponentLEL_eq_iff (hpq : p ≤ q) (k : ℕ) {u : Wkp mu Omega q k}
     {v : Wkp mu Omega p k} :
     ofExponentLEL hpq k u = v ↔ ⇑(value k u) =ᵐ[mu.restrict Omega] value k v := by
@@ -197,13 +206,13 @@ theorem ofExponentLEL_one (hpq : p ≤ q) :
       W1p.ofExponentLEL (mu := mu) (Omega := Omega) hpq :=
   ContinuousLinearMap.ext fun u => (W1p.ofExponentLEL_apply hpq u).symm
 
-/-- At order zero, lowering the exponent is the `Lᵖ` inclusion. -/
+/-- At order zero, lowering the exponent is the $`L^p` inclusion. -/
 @[simp]
 theorem ofExponentLEL_zero (hpq : p ≤ q) :
     ofExponentLEL (mu := mu) (Omega := Omega) hpq 0 = Lp.ofExponentLEL ℝ ℝ hpq :=
   ContinuousLinearMap.ext fun u => by simpa only [value_zero] using value_ofExponentLEL hpq 0 u
 
-/-- Lowering the exponent multiplies the `W^{k,p}` norm by at most `μ(Ω) ^ (1/p - 1/q)`. -/
+/-- Lowering the exponent multiplies the $`W^{k,p}` norm by at most $`\mu(\Omega)^{1/p - 1/q}`. -/
 theorem norm_ofExponentLEL_apply_le (hpq : p ≤ q) : ∀ (k : ℕ) (u : Wkp mu Omega q k),
     ‖ofExponentLEL hpq k u‖ ≤ (mu Omega ^ (1 / p.toReal - 1 / q.toReal)).toReal * ‖u‖
   | 0, u => by
@@ -225,11 +234,11 @@ theorem norm_ofExponentLEL_apply_le (hpq : p ≤ q) : ∀ (k : ℕ) (u : Wkp mu 
       exact add_le_add (pow_le_pow_left₀ (norm_nonneg _) hlow 2)
         (pow_le_pow_left₀ (norm_nonneg _) hgrad 2)
 
-/-- **Logarithmic convexity of the `W^{k,p}` norms.** If `p, q ≤ r` and
-`1 / q = (1 - θ) / p + θ / r` with `0 ≤ θ ≤ 1`, then the `W^{k,q}` norm of `u ∈ W^{k,r}(Ω)` is at
-most its `W^{k,p}` norm to the power `1 - θ` times its `W^{k,r}` norm to the power `θ`. The
-constant is one at every order, because each order adjoins one more `Lᵖ` component by a
-Euclidean product norm. -/
+/-- *Logarithmic convexity of the $`W^{k,p}` norms.* If $`p, q \le r` and
+$`1 / q = (1 - \theta) / p + \theta / r` with $`0 \le \theta \le 1`, then the $`W^{k,q}` norm of
+$`u \in W^{k,r}(\Omega)` is at most its $`W^{k,p}` norm to the power $`1 - \theta` times its
+$`W^{k,r}` norm to the power {lean}`θ`. The constant is one at every order, because each order
+adjoins one more $`L^p` component by a Euclidean product norm. -/
 theorem norm_ofExponentLEL_le_norm_rpow_mul_norm_rpow (hpr : p ≤ r) (hqr : q ≤ r) {θ : ℝ}
     (hθ : θ ∈ Set.Icc (0 : ℝ) 1)
     (hq : q⁻¹ = ENNReal.ofReal (1 - θ) * p⁻¹ + ENNReal.ofReal θ * r⁻¹) :
@@ -258,13 +267,14 @@ theorem norm_ofExponentLEL_le_norm_rpow_mul_norm_rpow (hpr : p ≤ r) (hqr : q �
       exact Real.sq_add_sq_le_rpow_mul_rpow hθ (norm_nonneg _) (norm_nonneg _) (norm_nonneg _)
         (norm_nonneg _) (norm_nonneg _) (norm_nonneg _) hlow hgrad
 
-/-- The operator norm of `W^{k,q}(Ω) → W^{k,p}(Ω)` is at most `μ(Ω) ^ (1/p - 1/q)`. -/
+/-- The operator norm of $`W^{k,q}(\Omega) \to W^{k,p}(\Omega)` is at most
+$`\mu(\Omega)^{1/p - 1/q}`. -/
 theorem opNorm_ofExponentLEL_le (hpq : p ≤ q) (k : ℕ) :
     ‖ofExponentLEL (mu := mu) (Omega := Omega) hpq k‖ ≤
       (mu Omega ^ (1 / p.toReal - 1 / q.toReal)).toReal :=
   ContinuousLinearMap.opNorm_le_bound _ ENNReal.toReal_nonneg (norm_ofExponentLEL_apply_le hpq k)
 
-/-- Lowering the exponent from `p` to itself is the identity. -/
+/-- Lowering the exponent from {lean}`p` to itself is the identity. -/
 @[simp]
 theorem ofExponentLEL_self (k : ℕ) (u : Wkp mu Omega p k) : ofExponentLEL le_rfl k u = u :=
   (ofExponentLEL_eq_iff le_rfl k).2 Filter.EventuallyEq.rfl
@@ -301,7 +311,7 @@ theorem ofExponentLEL_comp_toOrderL (hpq : p ≤ q) {j k : ℕ} (h : j ≤ k) :
       (toOrderL h).comp (ofExponentLEL hpq k) :=
   ContinuousLinearMap.ext fun u => (toOrderL_ofExponentLEL hpq h u).symm
 
-/-- Lowering the exponent maps each intermediate weak derivative to its `Lᵖ` copy. -/
+/-- Lowering the exponent maps each intermediate weak derivative to its $`L^p` copy. -/
 theorem iteratedGradient_toOrderL_ofExponentLEL (hpq : p ≤ q) {j k : ℕ} (h : j + 1 ≤ k)
     (u : Wkp mu Omega q k) :
     iteratedGradient j (toOrderL h (ofExponentLEL hpq k u)) =

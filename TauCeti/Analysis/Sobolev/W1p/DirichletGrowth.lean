@@ -10,53 +10,57 @@ public import TauCeti.MeasureTheory.Function.Campanato
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
 import TauCeti.MeasureTheory.Measure.OpenPos
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morrey's Dirichlet growth theorem
 
-Let `u ∈ W^{1,p}(Ω)`, `1 ≤ p`, on an open subset `Ω` of a finite-dimensional real inner product
-space of dimension `n`, and let `0 < α`. **Morrey's Dirichlet growth theorem** says that if the
-gradient of `u` grows on balls like
+Let $`u \in W^{1,p}(\Omega)`, $`1 \le p`, on an open subset $`\Omega` of a finite-dimensional real
+inner product space of dimension $`n`, and let $`0 < \alpha`. *Morrey's Dirichlet growth theorem*
+says that if the gradient of $`u` grows on balls like
 
-`∫_{B(x, r)} ‖∇u‖ ≤ M r^(n - 1 + α)`,
+$`\int_{B(x, r)} \|\nabla u\| \le M r^{n - 1 + \alpha}`,
 
-then `u` is `α`-Hölder continuous, with Hölder constant a multiple of `M` depending only on `n`,
-`α` and `μ(B(0, 1))`. More precisely the Hölder continuous function is the precise representative
-`TauCeti.MeasureTheory.preciseRepresentative` of `u`, the limit of its averages over shrinking
-balls, which agrees with `u` almost everywhere on `Ω` by
-`TauCeti.W1p.ae_eq_preciseRepresentative`.
+then $`u` is $`\alpha`-Hölder continuous, with Hölder constant a multiple of $`M` depending only on
+$`n`, $`\alpha` and $`\mu(B(0, 1))`. More precisely the Hölder continuous function is the precise
+representative {name}`TauCeti.MeasureTheory.preciseRepresentative` of $`u`, the limit of its
+averages over shrinking balls, which agrees with $`u` almost everywhere on $`\Omega` by
+{name (scope := "TauCeti.Analysis.Sobolev.W1p.PreciseRepresentative")}`TauCeti.W1p.ae_eq_preciseRepresentative`.
 
 This is the form in which energy estimates deliver Hölder regularity. A Caccioppoli inequality
-together with a comparison argument typically bounds `∫_{B(x, r)} ‖∇u‖²` by `r^(n - 2 + 2α)`; by
-the Cauchy–Schwarz inequality on the ball this gives the growth condition above. In the
-Campanato approach to the Schauder estimates the same theorem, applied to the derivatives of a
-solution, gives Hölder continuity of the gradient.
+together with a comparison argument typically bounds $`\int_{B(x, r)} \|\nabla u\|^2` by
+$`r^{n - 2 + 2\alpha}`; by the Cauchy–Schwarz inequality on the ball this gives the growth condition
+above. In the Campanato approach to the Schauder estimates the same theorem, applied to the
+derivatives of a solution, gives Hölder continuity of the gradient.
 
 The proof combines two results. The Poincaré–Wirtinger inequality on balls
-(`TauCeti.W1p.setIntegral_abs_value_sub_setAverage_le_of_ball_subset`) bounds the mean
-oscillation of `u` on a ball of radius `r` by `2^(n + 1) r` times the average of `‖∇u‖` over the
-ball, so the growth condition makes the mean oscillation `O(r^α)`. Campanato's theorem
-(`TauCeti.MeasureTheory.dist_preciseRepresentative_le_of_setAverage_norm_sub_le`) turns such a
-bound into a Hölder estimate for the precise representative.
+({name}`TauCeti.W1p.setIntegral_abs_value_sub_setAverage_le_of_ball_subset`) bounds the mean
+oscillation of $`u` on a ball of radius $`r` by $`2^{n + 1} r` times the average of $`\|\nabla u\|`
+over the ball, so the growth condition makes the mean oscillation $`O(r^{\alpha})`. Campanato's
+theorem ({name}`TauCeti.MeasureTheory.dist_preciseRepresentative_le_of_setAverage_norm_sub_le`)
+turns such a bound into a Hölder estimate for the precise representative.
 
 The growth condition only needs to hold for balls centred at the points under consideration and
 for radii up to a multiple of their distance, so the theorem applies to interior estimates.
 
 ## Main declarations
 
-* `TauCeti.W1p.setAverage_norm_value_sub_setAverage_closedBall_le`: the mean oscillation of `u` on
-  `closedBall x r` is at most `2^(n + 1) r` times the average of `‖∇u‖` over `ball x r`.
-* `TauCeti.W1p.dist_preciseRepresentative_le_of_setIntegral_norm_gradient_le`: the pointwise
-  Hölder estimate between two points.
-* `TauCeti.W1p.holderOnWith_preciseRepresentative_of_setIntegral_norm_gradient_le`: **Morrey's
-  Dirichlet growth theorem** on a subset of `Ω`.
-* `TauCeti.W1p.holderWith_preciseRepresentative_of_setIntegral_norm_gradient_le`: the same on the
-  whole space.
+* {forward}`TauCeti.W1p.setAverage_norm_value_sub_setAverage_closedBall_le`: the mean oscillation of
+  $`u` on $`\operatorname{closedBall}(x, r)` is at most $`2^{n + 1} r` times the average of
+  $`\|\nabla u\|` over $`\operatorname{ball}(x, r)`.
+* {forward}`TauCeti.W1p.dist_preciseRepresentative_le_of_setIntegral_norm_gradient_le`: the
+  pointwise Hölder estimate between two points.
+* {forward}`TauCeti.W1p.holderOnWith_preciseRepresentative_of_setIntegral_norm_gradient_le`:
+  *Morrey's Dirichlet growth theorem* on a subset of $`\Omega`.
+* {forward}`TauCeti.W1p.holderWith_preciseRepresentative_of_setIntegral_norm_gradient_le`: the same
+  on the whole space.
 
 ## References
 
-* C. B. Morrey, *Multiple Integrals in the Calculus of Variations*, Theorem 3.5.2.
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* C. B. Morrey, _Multiple Integrals in the Calculus of Variations_, Theorem 3.5.2.
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 7.19.
 * M. Giaquinta, L. Martinazzi, *An Introduction to the Regularity Theory for Elliptic Systems,
   Harmonic Maps and Minimal Graphs*, Theorem 5.7.
@@ -75,9 +79,10 @@ variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpa
   [FiniteDimensional ℝ E] [BorelSpace E] {mu : Measure E} [mu.IsAddHaarMeasure]
   {Omega : Opens E} {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **Poincaré's inequality for the mean oscillation on a closed ball.** If `u ∈ W^{1,p}(Ω)` and
-`B(x, r) ⊆ Ω`, the mean oscillation `⨍_{closedBall x r} |u - u_{x,r}|` of `u` is at most
-`2^(n + 1) r` times the average of `‖∇u‖` over `B(x, r)`. -/
+/-- *Poincaré's inequality for the mean oscillation on a closed ball.* If $`u \in W^{1,p}(\Omega)`
+and $`B(x, r) \subseteq \Omega`, the mean oscillation
+$`⨍_{\operatorname{closedBall}(x, r)} |u - u_{x,r}|` of {lean}`u` is at most $`2^{n + 1} r` times
+the average of $`\|\nabla u\|` over $`B(x, r)`. -/
 theorem W1p.setAverage_norm_value_sub_setAverage_closedBall_le {x : E} {r : ℝ} (hr : 0 < r)
     (hball : ball x r ⊆ (Omega : Set E)) (u : W1p mu Omega p) :
     ⨍ y in closedBall x r, ‖W1p.value u y - ⨍ z in closedBall x r, W1p.value u z ∂mu‖ ∂mu ≤
@@ -90,9 +95,9 @@ theorem W1p.setAverage_norm_value_sub_setAverage_closedBall_le {x : E} {r : ℝ}
     (W1p.setIntegral_abs_value_sub_setAverage_le_of_ball_subset hball u)
     (inv_nonneg.2 measureReal_nonneg)
 
-/-- The growth condition `∫_{B(x, r)} ‖∇u‖ ≤ M r^(n - 1 + α)` makes the mean oscillation of `u`
-on `closedBall x r` at most `2^(n + 1) / ω · M r^α`, where `ω` is the measure of the unit
-ball. -/
+/-- The growth condition $`\int_{B(x, r)} \|\nabla u\| \le M r^{n - 1 + \alpha}` makes the mean
+oscillation of {lean}`u` on {lean}`closedBall x r` at most $`2^{n + 1} / \omega \cdot M r^{\alpha}`,
+where $`\omega` is the measure of the unit ball. -/
 private theorem setAverage_norm_value_sub_setAverage_closedBall_le_of_setIntegral_le
     {x : E} {r α M : ℝ} (hr : 0 < r) (hball : ball x r ⊆ (Omega : Set E)) (u : W1p mu Omega p)
     (hgrowth : ∫ y in ball x r, ‖W1p.gradient u y‖ ∂mu ≤ M * r ^ ((finrank ℝ E : ℝ) - 1 + α)) :
@@ -121,14 +126,16 @@ private theorem setAverage_norm_value_sub_setAverage_closedBall_le_of_setIntegra
         rw [hpow]
         field_simp
 
-/-- **The pointwise Morrey estimate.** Let `u ∈ W^{1,p}(Ω)`, `α > 0`, `d = dist x y`, and
-suppose that `closedBall x (2 d) ⊆ Ω` and that the gradient of `u` satisfies the growth condition
-`∫_{B(z, r)} ‖∇u‖ ≤ M r^(n - 1 + α)` for `z = x`, `0 < r ≤ 2 d` and for `z = y`, `0 < r ≤ d`.
-Then the precise representative `u*` of `u` satisfies
+/-- *The pointwise Morrey estimate.* Let $`u \in W^{1,p}(\Omega)`, $`\alpha > 0`,
+$`d = \operatorname{dist}(x, y)`, and suppose that
+$`\operatorname{closedBall}(x, 2 d) \subseteq \Omega` and that the gradient of {lean}`u` satisfies
+the growth condition $`\int_{B(z, r)} \|\nabla u\| \le M r^{n - 1 + \alpha}` for $`z = x`,
+$`0 < r \le 2 d` and for $`z = y`, $`0 < r \le d`. Then the precise representative $`u^*` of
+{lean}`u` satisfies
 
-`|u*(x) - u*(y)| ≤ 2 · 2^α · 2ⁿ / (1 - 2^(-α)) · 2^(n + 1) / ω · M d^α`,
+$`|u^*(x) - u^*(y)| \le 2 \cdot 2^{\alpha} \cdot 2^{n} / (1 - 2^{-\alpha}) \cdot 2^{n + 1} / \omega \cdot M d^{\alpha}`,
 
-where `ω` is the measure of the unit ball. -/
+where $`\omega` is the measure of the unit ball. -/
 theorem W1p.dist_preciseRepresentative_le_of_setIntegral_norm_gradient_le {α M : ℝ}
     (hα : 0 < α) (u : W1p mu Omega p) {x y : E}
     (hxy : closedBall x (2 * dist x y) ⊆ (Omega : Set E))
@@ -157,14 +164,16 @@ theorem W1p.dist_preciseRepresentative_le_of_setIntegral_norm_gradient_le {α M 
   · exact setAverage_norm_value_sub_setAverage_closedBall_le_of_setIntegral_le hr
       (hball y r ((closedBall_subset_closedBall hr').trans hyx)) u (hy r hr hr')
 
-/-- **Morrey's Dirichlet growth theorem.** Let `u ∈ W^{1,p}(Ω)` and `α > 0`, and let `K` be a set
-of diameter at most `R` whose closed `2R`-thickening lies in `Ω`. If the gradient of `u`
-satisfies the growth condition
+/-- *Morrey's Dirichlet growth theorem.* Let $`u \in W^{1,p}(\Omega)` and $`\alpha > 0`, and let
+{lean}`K` be a set of diameter at most {lean}`R` whose closed $`2R`-thickening lies in $`\Omega`. If
+the gradient of {lean}`u` satisfies the growth condition
 
-`∫_{B(x, r)} ‖∇u‖ ≤ M r^(n - 1 + α)` for every `x ∈ K` and `0 < r ≤ 2R`,
+$`\int_{B(x, r)} \|\nabla u\| \le M r^{n - 1 + \alpha}` for every $`x \in K` and $`0 < r \le 2R`,
 
-then the precise representative of `u` is `α`-Hölder continuous on `K`, with Hölder constant
-`2 · 2^α · 2ⁿ / (1 - 2^(-α)) · 2^(n + 1) / ω · M`, where `ω` is the measure of the unit ball. -/
+then the precise representative of {lean}`u` is {lean}`α`-Hölder continuous on {lean}`K`, with
+Hölder constant
+$`2 \cdot 2^{\alpha} \cdot 2^n / (1 - 2^{-\alpha}) \cdot 2^{n + 1} / \omega \cdot M`, where
+$`\omega` is the measure of the unit ball. -/
 theorem W1p.holderOnWith_preciseRepresentative_of_setIntegral_norm_gradient_le {α : ℝ≥0}
     (hα : 0 < α) {M R : ℝ} (u : W1p mu Omega p) {K : Set E}
     (hKR : ∀ x ∈ K, ∀ y ∈ K, dist x y ≤ R) (hK : cthickening (2 * R) K ⊆ (Omega : Set E))
@@ -184,10 +193,11 @@ theorem W1p.holderOnWith_preciseRepresentative_of_setIntegral_norm_gradient_le {
   exact mul_le_mul_of_nonneg_right (Real.le_coe_toNNReal _)
     (Real.rpow_nonneg dist_nonneg _)
 
-/-- **Morrey's Dirichlet growth theorem on the whole space.** Let `u ∈ W^{1,p}` of the whole
-space and `α > 0`. If `∫_{B(x, r)} ‖∇u‖ ≤ M r^(n - 1 + α)` for every ball `B(x, r)`, then the
-precise representative of `u` is `α`-Hölder continuous, with Hölder constant
-`2 · 2^α · 2ⁿ / (1 - 2^(-α)) · 2^(n + 1) / ω · M`, where `ω` is the measure of the unit ball. -/
+/-- *Morrey's Dirichlet growth theorem on the whole space.* Let $`u \in W^{1,p}` of the whole space
+and $`\alpha > 0`. If $`\int_{B(x, r)} \|\nabla u\| \le M r^{n - 1 + \alpha}` for every ball
+$`B(x, r)`, then the precise representative of {lean}`u` is {lean}`α`-Hölder continuous, with Hölder
+constant $`2 \cdot 2^{\alpha} \cdot 2^n / (1 - 2^{-\alpha}) \cdot 2^{n + 1} / \omega \cdot M`, where
+$`\omega` is the measure of the unit ball. -/
 theorem W1p.holderWith_preciseRepresentative_of_setIntegral_norm_gradient_le {α : ℝ≥0}
     (hα : 0 < α) {M : ℝ} (u : W1p mu ⊤ p)
     (hgrowth : ∀ x r, 0 < r →

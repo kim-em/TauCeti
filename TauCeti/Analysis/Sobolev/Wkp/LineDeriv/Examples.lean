@@ -11,18 +11,21 @@ import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 import TauCeti.MeasureTheory.Function.Lp.Basic
 import TauCeti.MeasureTheory.Function.LpSeminorm.ContinuousOn
 
+set_option doc.verso true
+
 /-!
 # Worked examples for Sobolev directional contractions
 
-Concrete checks for `TauCeti.Wkp.lineDerivL`, `TauCeti.Wkp.iteratedLineDerivZeroL`, and the
-classical `ContDiffOn` comparison lemmas on intervals and planar discs:
+Concrete checks for {name}`TauCeti.Wkp.lineDerivL`, {name}`TauCeti.Wkp.iteratedLineDerivZeroL`, and
+the classical {name}`ContDiffOn` comparison lemmas on intervals and planar discs:
 
-* On `(0, 1) ⊆ ℝ`, `u(x) = x²` differentiated in direction `3` has value `6x` and weak derivative
-  `6` almost everywhere.
-* Sharpness of `‖lineDerivL v 0 u‖ ≤ ‖v‖ * ‖iteratedGradient 0 u‖` at exponent `p = ⊤` for
-  `u(x) = x²` on `(0, 1)` and `v = 3`.
-* On the planar unit disc, `u(x) = x₀ x₁` has commuting coordinate directional derivatives both
-  equal to `1` almost everywhere.
+* On $`(0, 1) \subseteq \mathbb{R}`, $`u(x) = x^2` differentiated in direction $`3` has value $`6x`
+  and weak derivative $`6` almost everywhere.
+* Sharpness of
+  $`\|\operatorname{lineDerivL}(v, 0, u)\| \le \|v\| \cdot \|\operatorname{iteratedGradient}(0, u)\|`
+  at exponent $`p = \top` for $`u(x) = x^2` on $`(0, 1)` and $`v = 3`.
+* On the planar unit disc, $`u(x) = x_0 x_1` has commuting coordinate directional derivatives both
+  equal to $`1` almost everywhere.
 -/
 
 noncomputable section

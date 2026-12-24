@@ -8,32 +8,35 @@ module
 public import TauCeti.Analysis.Sobolev.Wkp.LineDeriv.Seminorm
 import TauCeti.Analysis.InnerProductSpace.Orthonormal.Multilinear
 import TauCeti.MeasureTheory.Function.Lp.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quantitative Sobolev assembly from directional derivatives
 
-Given `W^{k,p}` witnesses for the weak derivatives of an `Lᵖ` function along an orthonormal
-basis, quantitative assembly produces a `W^{k+1,p}` witness with the same `Lᵖ` value.
-In dimension `n`, the highest weak derivative is bounded by `n^k` times the sum of the
-witness norms. The graph norm is bounded by the value norm plus that sum multiplied by
-`1 + n + ⋯ + n^k`. These bounds apply for `1 ≤ p ≤ ∞` and give the reconstruction
-estimate needed for uniform bounds on Sobolev products and quotients. The highest derivative alone
-is bounded by the highest derivatives of the directional derivatives, with no factor depending on
-the dimension
-(`TauCeti.Wkp.norm_iteratedGradient_succ_le_sum_norm_iteratedGradient_lineDerivL`); in terms of the
-Sobolev seminorms, `|u|_{k+1,p} ≤ ∑ᵢ |∂_{bᵢ} u|_{k,p}`
-(`TauCeti.Wkp.seminorm_succ_self_le_sum_seminorm_lineDerivL`).
+Given $`W^{k,p}` witnesses for the weak derivatives of an $`L^p` function along an orthonormal
+basis, quantitative assembly produces a $`W^{k+1,p}` witness with the same $`L^p` value. In
+dimension $`n`, the highest weak derivative is bounded by $`n^k` times the sum of the witness norms.
+The graph norm is bounded by the value norm plus that sum multiplied by $`1 + n + \cdots + n^k`.
+These bounds apply for $`1 \le p \le \infty` and give the reconstruction estimate needed for uniform
+bounds on Sobolev products and quotients. The highest derivative alone is bounded by the highest
+derivatives of the directional derivatives, with no factor depending on the dimension
+({forward}`TauCeti.Wkp.norm_iteratedGradient_succ_le_sum_norm_iteratedGradient_lineDerivL`); in
+terms of the Sobolev seminorms, $`|u|_{k+1,p} \le \sum_i |\partial_{b_i} u|_{k,p}`
+({forward}`TauCeti.Wkp.seminorm_succ_self_le_sum_seminorm_lineDerivL`).
 
-At the exponent `2` the norms combine in square mean, with no factor depending on the dimension
-in front of the derivatives: along an orthonormal basis `(bᵢ)` the highest weak derivative
+At the exponent $`2` the norms combine in square mean, with no factor depending on the dimension
+in front of the derivatives: along an orthonormal basis $`(b_i)` the highest weak derivative
 satisfies
 
-`‖D^{k+1} u‖²_{L²} ≤ ∑ᵢ ‖∂_{bᵢ} u‖²_{W^{k,2}}`
+$`\|D^{k+1} u\|^2_{L^2} \le \sum_i \|\partial_{b_i} u\|^2_{W^{k,2}}`
 
-(`TauCeti.Wkp.norm_iteratedGradient_sq_le_sum_norm_lineDerivL_sq`), with equality at `k = 0`, where
-both sides are `‖∇u‖²_{L²}` (`TauCeti.Wkp.norm_iteratedGradient_zero_sq_eq_sum_norm_lineDerivL_sq`).
-These are the Sobolev halves of the Plancherel identity relating `W^{k,2}` to the Bessel-potential
-space `H^{k,2}`.
+({forward}`TauCeti.Wkp.norm_iteratedGradient_sq_le_sum_norm_lineDerivL_sq`), with equality at
+$`k = 0`, where both sides are $`\|\nabla u\|^2_{L^2}`
+({forward}`TauCeti.Wkp.norm_iteratedGradient_zero_sq_eq_sum_norm_lineDerivL_sq`). These are the
+Sobolev halves of the Plancherel identity relating $`W^{k,2}` to the Bessel-potential space
+$`H^{k,2}`.
 -/
 
 public section
@@ -57,9 +60,9 @@ private theorem norm_iteratedLineDerivZeroL_basis_le (b : OrthonormalBasis ι �
     simpa only [Function.comp_apply, b.orthonormal.1, Finset.prod_const_one, one_mul] using
       norm_iteratedGradient_le k u
 
-/-- The highest derivative of an order-`k+1` Sobolev function is bounded by the sum of the
-order-`k` norms of its first directional derivatives, with factor `n^k` in dimension `n`.
-The estimate holds for every `1 ≤ p ≤ ∞`. -/
+/-- The highest derivative of an order-$`k+1` Sobolev function is bounded by the sum of the
+order-{lean}`k` norms of its first directional derivatives, with factor $`n^k` in dimension $`n`.
+The estimate holds for every $`1 \le p \le \infty`. -/
 theorem norm_iteratedGradient_le_sum_norm_lineDerivL (b : OrthonormalBasis ι ℝ E) (k : ℕ)
     (u : Wkp μ Ω p (k + 1)) :
     ‖iteratedGradient k u‖ ≤
@@ -79,9 +82,9 @@ theorem norm_iteratedGradient_le_sum_norm_lineDerivL (b : OrthonormalBasis ι �
       simp only [Fin.consEquiv_apply, Fin.cons_zero]
     _ = _ := by simp [Fintype.sum_prod_type, nsmul_eq_mul, Finset.mul_sum]
 
-/-- The full order-`k+1` Sobolev norm is bounded by the `Lᵖ` norm of the value plus the sum of
-the order-`k` norms of its first directional derivatives. The latter sum has coefficient
-`1 + n + ⋯ + n^k`, with `n` the size of the orthonormal basis. -/
+/-- The full order-$`k+1` Sobolev norm is bounded by the $`L^p` norm of the value plus the sum of
+the order-{lean}`k` norms of its first directional derivatives. The latter sum has coefficient
+$`1 + n + \cdots + n^k`, with $`n` the size of the orthonormal basis. -/
 theorem norm_le_norm_value_add_sum_norm_lineDerivL (b : OrthonormalBasis ι ℝ E) :
     ∀ (k : ℕ) (u : Wkp μ Ω p (k + 1)),
       ‖u‖ ≤ ‖value (k + 1) u‖ +
@@ -107,10 +110,10 @@ theorem norm_le_norm_value_add_sum_norm_lineDerivL (b : OrthonormalBasis ι ℝ 
       have hsum := Finset.sum_range_succ (fun j => (Fintype.card ι : ℝ) ^ j) (k + 1)
       rw [← value_succ (k + 1) u, hsum, add_mul, add_assoc]
 
-/-- If the weak first derivatives of an `Lᵖ` function along an orthonormal basis have order-`k`
-Sobolev witnesses `d i`, the function has an order-`k+1` witness. Its highest derivative and graph
-norm are controlled by the norms of the given witnesses, with constants depending only on the
-dimension and order. -/
+/-- If the weak first derivatives of an $`L^p` function along an orthonormal basis have
+order-{lean}`k` Sobolev witnesses $`d(i)`, the function has an order-$`k+1` witness. Its highest
+derivative and graph norm are controlled by the norms of the given witnesses, with constants
+depending only on the dimension and order. -/
 theorem exists_value_eq_and_norm_le_of_forall_hasWeakLineDerivOn
     (b : OrthonormalBasis ι ℝ E) (u : Lp ℝ p (μ.restrict Ω)) (k : ℕ) (d : ι → Wkp μ Ω p k)
     (hd : ∀ i, HasWeakLineDerivOn μ Ω u (value k (d i)) (b i)) :
@@ -123,11 +126,11 @@ theorem exists_value_eq_and_norm_le_of_forall_hasWeakLineDerivOn
   · simpa only [heq] using norm_iteratedGradient_le_sum_norm_lineDerivL b k w
   · simpa only [heq, hw] using norm_le_norm_value_add_sum_norm_lineDerivL b k w
 
-/-- The highest weak derivative of `u ∈ W^{k+2,p}(Ω)` is controlled by the highest weak
+/-- The highest weak derivative of $`u \in W^{k+2,p}(\Omega)` is controlled by the highest weak
 derivatives of its first directional derivatives along an orthonormal basis:
-`‖D^{k+2} u‖_{Lᵖ} ≤ ∑ᵢ ‖D^{k+1} (∂_{bᵢ} u)‖_{Lᵖ}`. Unlike
-`TauCeti.Wkp.norm_iteratedGradient_le_sum_norm_lineDerivL`, only the highest derivatives appear on
-the right, so the estimate is invariant under dilations. -/
+$`\|D^{k+2} u\|_{L^p} \le \sum_i \|D^{k+1} (\partial_{b_i} u)\|_{L^p}`. Unlike
+{name}`TauCeti.Wkp.norm_iteratedGradient_le_sum_norm_lineDerivL`, only the highest derivatives
+appear on the right, so the estimate is invariant under dilations. -/
 theorem norm_iteratedGradient_succ_le_sum_norm_iteratedGradient_lineDerivL
     (b : OrthonormalBasis ι ℝ E) (k : ℕ) (u : Wkp μ Ω p (k + 2)) :
     ‖iteratedGradient (k + 1) u‖ ≤ ∑ i, ‖iteratedGradient k (lineDerivL (b i) (k + 1) u)‖ := by
@@ -150,9 +153,10 @@ theorem norm_iteratedGradient_succ_le_sum_norm_iteratedGradient_lineDerivL
     ((eLpNorm_mono_ae (Lp.aestronglyMeasurable _) hpt).trans hsum)).trans_eq ?_
   simp only [ENNReal.toReal_sum fun _ _ => Lp.eLpNorm_ne_top _, Lp.norm_def, D]
 
-/-- The top Sobolev seminorm of `u ∈ W^{k+1,p}(Ω)` is at most the sum of the top seminorms of its
-first directional derivatives along an orthonormal basis: `|u|_{k+1,p} ≤ ∑ᵢ |∂_{bᵢ} u|_{k,p}`. Only
-seminorms of the highest order appear, so the estimate is invariant under dilations. -/
+/-- The top Sobolev seminorm of $`u \in W^{k+1,p}(\Omega)` is at most the sum of the top seminorms
+of its first directional derivatives along an orthonormal basis:
+$`|u|_{k+1,p} \le \sum_i |\partial_{b_i} u|_{k,p}`. Only seminorms of the highest order appear, so
+the estimate is invariant under dilations. -/
 theorem seminorm_succ_self_le_sum_seminorm_lineDerivL (b : OrthonormalBasis ι ℝ E) (k : ℕ)
     (u : Wkp μ Ω p (k + 1)) :
     seminorm (k + 1) (k + 1) le_rfl u ≤ ∑ i, seminorm k k le_rfl (lineDerivL (b i) k u) := by
@@ -164,10 +168,10 @@ theorem seminorm_succ_self_le_sum_seminorm_lineDerivL (b : OrthonormalBasis ι �
         (Finset.sum_congr rfl fun i _ => ?_)
       rw [seminorm_succ_self_apply]
 
-/-! ### At exponent two -/
+/-! ## At exponent two -/
 
-/-- At exponent two, the squared `L²` norm of the weak gradient of `u ∈ W^{1,2}(Ω)` is the sum of
-the squared `L²` norms of its derivatives along an orthonormal basis. -/
+/-- At exponent two, the squared $`L^2` norm of the weak gradient of $`u \in W^{1,2}(\Omega)` is the
+sum of the squared $`L^2` norms of its derivatives along an orthonormal basis. -/
 theorem norm_iteratedGradient_zero_sq_eq_sum_norm_lineDerivL_sq (b : OrthonormalBasis ι ℝ E)
     (u : Wkp μ Ω 2 1) :
     ‖iteratedGradient 0 u‖ ^ 2 = ∑ i, ‖lineDerivL (b i) 0 u‖ ^ 2 := by
@@ -181,8 +185,9 @@ theorem norm_iteratedGradient_zero_sq_eq_sum_norm_lineDerivL_sq (b : Orthonormal
     with x hx
   simp only [hx, innerSL_apply_apply, Real.norm_eq_abs, sq_abs, b.sum_sq_inner_right]
 
-/-- At exponent two, the squared `L²` norm of the highest weak derivative of `u ∈ W^{k+1,2}(Ω)` is
-at most the sum of the squared `W^{k,2}` norms of its derivatives along an orthonormal basis. -/
+/-- At exponent two, the squared $`L^2` norm of the highest weak derivative of
+$`u \in W^{k+1,2}(\Omega)` is at most the sum of the squared $`W^{k,2}` norms of its derivatives
+along an orthonormal basis. -/
 theorem norm_iteratedGradient_sq_le_sum_norm_lineDerivL_sq (b : OrthonormalBasis ι ℝ E) :
     ∀ (k : ℕ) (u : Wkp μ Ω 2 (k + 1)),
       ‖iteratedGradient k u‖ ^ 2 ≤ ∑ i, ‖lineDerivL (b i) k u‖ ^ 2

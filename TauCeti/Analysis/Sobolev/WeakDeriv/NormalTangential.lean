@@ -10,26 +10,31 @@ public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.MeasureTheory.Function.LpSpace.Basic
 public import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 import TauCeti.Analysis.InnerProductSpace.OrthogonalSpanSingleton
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak derivatives from a normal and the tangential directions
 
-Let `ν` be a nonzero vector of a real inner product space. Every direction `z` splits as
-`(⟪z, ν⟫ / ‖ν‖²) ν` plus a remainder orthogonal to `ν`. Since the weak derivative is linear in the
-direction (`TauCeti.HasWeakLineDerivOn.add_direction`, `TauCeti.HasWeakLineDerivOn.smul_direction`),
-a function with an `Lᵖ(Ω)` weak derivative in the direction `ν` and in every direction orthogonal
-to `ν` has one in every direction. This is the form in which boundary regularity on a half-space
-`{x | c < ⟪x, ν⟫}` assembles the normal and the tangential derivatives. For a unit normal `e`, the
-derivative along `z` is explicitly `⟪e, z⟫` times the one along `e` plus the one along the
-projection of `z` onto `(ℝ ∙ e)ᗮ`.
+Let $`\nu` be a nonzero vector of a real inner product space. Every direction $`z` splits as
+$`(\langle z, \nu\rangle / \|\nu\|^2)\, \nu` plus a remainder orthogonal to $`\nu`. Since the weak
+derivative is linear in the direction ({name}`TauCeti.HasWeakLineDerivOn.add_direction`,
+{name}`TauCeti.HasWeakLineDerivOn.smul_direction`), a function with an $`L^p(\Omega)` weak
+derivative in the direction $`\nu` and in every direction orthogonal to $`\nu` has one in every
+direction. This is the form in which boundary regularity on a half-space
+$`\{x \mid c < \langle x, \nu\rangle\}` assembles the normal and the tangential derivatives. For a
+unit normal $`e`, the derivative along $`z` is explicitly $`\langle e, z\rangle` times the one along
+$`e` plus the one along the projection of $`z` onto $`(\mathbb{R} \cdot e)^{\perp}`.
 
 ## Main declarations
 
-* `TauCeti.exists_hasWeakLineDerivOn_of_normal_of_tangential`: an `Lᵖ` weak derivative in one
-  direction `ν` and in every direction orthogonal to `ν` gives one in every direction.
-* `TauCeti.HasWeakLineDerivOn.smul_add_of_normal_tangential`: for a unit vector `e`, weak
-  derivatives `G₁` along `e` and `G₂` along the projection of `z` onto `(ℝ ∙ e)ᗮ` give the weak
-  derivative `⟪e, z⟫ G₁ + G₂` along `z`.
+* {forward}`TauCeti.exists_hasWeakLineDerivOn_of_normal_of_tangential`: an $`L^p` weak derivative in
+  one direction $`\nu` and in every direction orthogonal to $`\nu` gives one in every direction.
+* {forward}`TauCeti.HasWeakLineDerivOn.smul_add_of_normal_tangential`: for a unit vector $`e`, weak
+  derivatives $`G_1` along $`e` and $`G_2` along the projection of $`z` onto
+  $`(\mathbb{R} \cdot e)^{\perp}` give the weak derivative $`\langle e, z\rangle G_1 + G_2` along
+  $`z`.
 -/
 
 public section
@@ -43,10 +48,10 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Measura
   [OpensMeasurableSpace E] [NormedAddCommGroup F] [NormedSpace ℝ F] {mu : Measure E}
   {Omega : Opens E} {p : ENNReal}
 
-/-- **Weak derivatives from a normal and the tangential directions.** If `u` has a weak
-derivative in `Lᵖ(Ω)` in the direction `ν` and in every direction orthogonal to `ν`, then it has
-one in every direction `z`: split `z` into `(⟪z, ν⟫ / ‖ν‖²) ν` and the remainder, which is
-orthogonal to `ν`. -/
+/-- *Weak derivatives from a normal and the tangential directions.* If {lean}`u` has a weak
+derivative in $`L^p(\Omega)` in the direction {lean}`ν` and in every direction orthogonal to
+{lean}`ν`, then it has one in every direction {lean}`z`: split {lean}`z` into
+$`(\langle z, \nu\rangle / \|\nu\|^2)\, \nu` and the remainder, which is orthogonal to {lean}`ν`. -/
 theorem exists_hasWeakLineDerivOn_of_normal_of_tangential {u : E → F} {ν : E}
     (hnor : ∃ G : Lp F p (mu.restrict Omega), HasWeakLineDerivOn mu Omega u G ν)
     (htan : ∀ τ, ⟪τ, ν⟫_ℝ = 0 →
@@ -67,9 +72,10 @@ theorem exists_hasWeakLineDerivOn_of_normal_of_tangential {u : E → F} {ν : E}
     Lp.coeFn_smul (⟪ν, z⟫_ℝ / ‖ν‖ ^ 2) G₁] with x hx hx'
   rw [hx, Pi.add_apply, Pi.add_apply, hx']
 
-/-- **The derivative along `z` from the normal and the tangential ones.** For a unit vector `e`,
-weak derivatives `G₁` of `u` along `e` and `G₂` along the projection of `z` onto `(ℝ ∙ e)ᗮ`
-combine into the weak derivative `⟪e, z⟫ G₁ + G₂` of `u` along `z`. -/
+/-- *The derivative along {lean}`z` from the normal and the tangential ones.* For a unit vector
+{lean}`e`, weak derivatives {lean}`G₁` of {lean}`u` along {lean}`e` and {lean}`G₂` along the
+projection of {lean}`z` onto {lean}`(ℝ ∙ e)ᗮ` combine into the weak derivative
+$`\langle e, z\rangle G_1 + G_2` of {lean}`u` along {lean}`z`. -/
 theorem HasWeakLineDerivOn.smul_add_of_normal_tangential {u : E → F} {e : E} (he : ‖e‖ = 1)
     {G₁ G₂ : Lp F p (mu.restrict Omega)} (h₁ : HasWeakLineDerivOn mu Omega u G₁ e) {z : E}
     (h₂ : HasWeakLineDerivOn mu Omega u G₂ ((ℝ ∙ e)ᗮ.starProjection z)) :

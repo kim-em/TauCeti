@@ -9,45 +9,55 @@ public import TauCeti.Analysis.Sobolev.W1p.Mollification
 public import TauCeti.Analysis.Sobolev.W1p.Multiplication
 import TauCeti.Analysis.Normed.Lp.ProdLp
 import TauCeti.MeasureTheory.Function.Lp.DominatedConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Test functions are dense in `W^{1,p}(ℝⁿ)`
+# Test functions are dense in $`W^{1,p}(\mathbb{R}^n)`
 
-For `1 ≤ p < ∞`, every function in the whole-space Sobolev space `W^{1,p}(ℝⁿ)` is a
-`W^{1,p}`-limit of test functions:
+For $`1 \le p < \infty`, every function in the whole-space Sobolev space $`W^{1,p}(\mathbb{R}^n)` is
+a $`W^{1,p}`-limit of test functions:
 
-`W^{1,p}_0(ℝⁿ) = W^{1,p}(ℝⁿ)`.
+$`W^{1,p}_0(\mathbb{R}^n) = W^{1,p}(\mathbb{R}^n)`.
 
-The ambient space is any finite-dimensional real inner product space `E` with an additive Haar
-measure; `ℝⁿ` stands for the whole-space case `Ω = ⊤` below.  For a nonempty bounded domain in a
-space of positive dimension the two spaces differ, since the Poincaré inequality excludes the
-nonzero constants from `W^{1,p}_0(Ω)`; so the statement is genuinely about the whole space.
+The ambient space is any finite-dimensional real inner product space $`E` with an additive Haar
+measure; $`\mathbb{R}^n` stands for the whole-space case $`\Omega = \top` below. For a nonempty
+bounded domain in a space of positive dimension the two spaces differ, since the Poincaré inequality
+excludes the nonzero constants from $`W^{1,p}_0(\Omega)`; so the statement is genuinely about the
+whole space.
 
 ## Density of test functions
 
-The mollification operator `TauCeti.W1p.normedBumpL` on `W^{1,p}(ℝⁿ)` converges to the identity
-(`TauCeti.W1p.tendsto_normedBumpL`).  If the jet of `u` vanishes outside a compact set, its
-mollification is a test function (`TauCeti.W1p.normedBumpL_mem_range_of_ae_eq_zero`).  A general
-`u` is first truncated by the rescaled bumps `ψ(x / R)`: the Leibniz rule of
-`TauCeti.W1p.contDiffSMul` computes the truncated jet, which agrees with the jet of `u` on the
-ball of radius `R` and is dominated by a fixed multiple of it, so the truncations converge to `u`
-by dominated convergence.  Closedness of `W^{1,p}_0(ℝⁿ)` then gives the theorem.
+The mollification operator {name}`TauCeti.W1p.normedBumpL` on $`W^{1,p}(\mathbb{R}^n)` converges to
+the identity ({name}`TauCeti.W1p.tendsto_normedBumpL`). If the jet of $`u` vanishes outside a
+compact set, its mollification is a test function
+({name}`TauCeti.W1p.normedBumpL_mem_range_of_ae_eq_zero`). A general $`u` is first truncated by the
+rescaled bumps $`\psi(x / R)`: the Leibniz rule of {name}`TauCeti.W1p.contDiffSMul` computes the
+truncated jet, which agrees with the jet of $`u` on the ball of radius $`R` and is dominated by a
+fixed multiple of it, so the truncations converge to $`u` by dominated convergence. Closedness of
+$`W^{1,p}_0(\mathbb{R}^n)` then gives the theorem.
 
-As a consequence, a weak equation `∫ ⟪∇u, ∇φ⟫ + ∫ f φ = 0` for `u ∈ W^{1,2}(ℝⁿ)` and `f ∈ L²`,
-tested against smooth compactly supported `φ`, holds against every `v ∈ W^{1,2}(ℝⁿ)`
-(`TauCeti.W1p.inner_gradient_add_integral_mul_value_eq_zero`).
+As a consequence, a weak equation
+$`\int \langle \nabla u, \nabla \varphi \rangle + \int f \varphi = 0` for
+$`u \in W^{1,2}(\mathbb{R}^n)` and $`f \in L^2`, tested against smooth compactly supported
+$`\varphi`, holds against every $`v \in W^{1,2}(\mathbb{R}^n)`
+({forward}`TauCeti.W1p.inner_gradient_add_integral_mul_value_eq_zero`).
 
 ## Main declarations
 
-* `TauCeti.W1p.mem_w1p0Submodule_top`: every `u ∈ W^{1,p}(ℝⁿ)` lies in `W^{1,p}_0(ℝⁿ)`.
-* `TauCeti.w1p0Submodule_top_eq_top`: `W^{1,p}_0(ℝⁿ) = W^{1,p}(ℝⁿ)` for `p < ∞`.
-* `TauCeti.W1p.denseRange_ofTestFunctionₗ_top`: test functions are dense in `W^{1,p}(ℝⁿ)`.
-* `TauCeti.W1p.inner_gradient_add_integral_mul_value_eq_zero`: weak equations with an `L²` source
-  extend from test functions to `W^{1,2}(ℝⁿ)`.
+* {forward}`TauCeti.W1p.mem_w1p0Submodule_top`: every $`u \in W^{1,p}(\mathbb{R}^n)` lies in
+  $`W^{1,p}_0(\mathbb{R}^n)`.
+* {forward}`TauCeti.w1p0Submodule_top_eq_top`: $`W^{1,p}_0(\mathbb{R}^n) = W^{1,p}(\mathbb{R}^n)`
+  for $`p < \infty`.
+* {forward}`TauCeti.W1p.denseRange_ofTestFunctionₗ_top`: test functions are dense in
+  $`W^{1,p}(\mathbb{R}^n)`.
+* {forward}`TauCeti.W1p.inner_gradient_add_integral_mul_value_eq_zero`: weak equations with an
+  $`L^2` source extend from test functions to $`W^{1,2}(\mathbb{R}^n)`.
 
 ## References
 
-L. C. Evans, *Partial Differential Equations*, §5.3.1; H. Brezis, *Functional Analysis, Sobolev
+L. C. Evans, _Partial Differential Equations_, §5.3.1; H. Brezis, *Functional Analysis, Sobolev
 Spaces and Partial Differential Equations*, Theorem 9.2.
 -/
 
@@ -84,7 +94,8 @@ private theorem exists_norm_fderiv_unitBump_le :
       ((unitBump (E := E)).hasCompactSupport.fderiv ℝ).norm
   exact ⟨C, (norm_nonneg _).trans (hC ⟨0, rfl⟩), fun x => hC ⟨x, rfl⟩⟩
 
-/-- The truncating cutoff `x ↦ ψ (x / (n + 1))`, equal to one on the ball of radius `n + 1`. -/
+/-- The truncating cutoff $`x \mapsto \psi (x / (n + 1))`, equal to one on the ball of radius
+$`n + 1`. -/
 private def truncCutoff (n : ℕ) : E → ℝ :=
   fun x => unitBump (E := E) (((n : ℝ) + 1)⁻¹ • x)
 
@@ -109,7 +120,7 @@ private theorem norm_gradient_truncCutoff_le {C : ℝ}
         (norm_nonneg _) zero_le_one
     _ = C := one_mul C
 
-/-- Near a point of norm less than `n + 1`, the cutoff is identically one. -/
+/-- Near a point of norm less than $`n + 1`, the cutoff is identically one. -/
 private theorem truncCutoff_eventuallyEq_one {n : ℕ} {x : E} (hx : ‖x‖ < (n : ℝ) + 1) :
     truncCutoff n =ᶠ[𝓝 x] fun _ => 1 := by
   have hn : (0 : ℝ) < (n : ℝ) + 1 := by positivity
@@ -119,7 +130,7 @@ private theorem truncCutoff_eventuallyEq_one {n : ℕ} {x : E} (hx : ‖x‖ < (
     unitBump_rIn, inv_mul_le_iff₀ hn, mul_one]
   exact (mem_ball_zero_iff.1 hy).le
 
-/-- Near a point of norm greater than `2 (n + 1)`, the cutoff is identically zero. -/
+/-- Near a point of norm greater than $`2 (n + 1)`, the cutoff is identically zero. -/
 private theorem truncCutoff_eventuallyEq_zero {n : ℕ} {x : E}
     (hx : 2 * ((n : ℝ) + 1) < ‖x‖) :
     truncCutoff n =ᶠ[𝓝 x] fun _ => 0 := by
@@ -141,8 +152,8 @@ local instance : (mu.restrict ((⊤ : Opens E) : Set E)).IsAddHaarMeasure := by
   rw [Opens.coe_top, Measure.restrict_univ]
   infer_instance
 
-/-- The truncation `ψ(x / (n + 1)) u` of a Sobolev function, with `C` bounding the gradients of
-all the cutoffs. -/
+/-- The truncation $`\psi(x / (n + 1)) u` of a Sobolev function, with {lean}`C` bounding the
+gradients of all the cutoffs. -/
 private def truncate {C : ℝ} (hC : 0 ≤ C) (hbound : ∀ n (x : E), ‖∇ (truncCutoff n) x‖ ≤ C)
     (n : ℕ) (u : W1p mu ⊤ p) : W1p mu ⊤ p :=
   W1p.contDiffSMul (truncCutoff n) (contDiff_truncCutoff n) (M := 1 + C) (by linarith)
@@ -151,7 +162,7 @@ private def truncate {C : ℝ} (hC : 0 ≤ C) (hbound : ∀ n (x : E), ‖∇ (t
       linarith [truncCutoff_le_one n x])
     (fun x _ => by linarith [hbound n x]) u
 
-/-- The value of the truncation is `ψ(x / (n + 1)) u`. -/
+/-- The value of the truncation is $`\psi(x / (n + 1)) u`. -/
 private theorem value_truncate_ae {C : ℝ} (hC : 0 ≤ C)
     (hbound : ∀ n (x : E), ‖∇ (truncCutoff n) x‖ ≤ C) (n : ℕ) (u : W1p mu ⊤ p) :
     ∀ᵐ x ∂(mu.restrict ((⊤ : Opens E) : Set E)),
@@ -159,7 +170,8 @@ private theorem value_truncate_ae {C : ℝ} (hC : 0 ≤ C)
   rw [truncate]
   exact W1p.value_contDiffSMul_ae _ _ _ _ u
 
-/-- The weak gradient of the truncation is `ψ(x / (n + 1)) ∇u + u ∇ψ(x / (n + 1))`. -/
+/-- The weak gradient of the truncation is
+$`\psi(x / (n + 1)) \nabla u + u \nabla\psi(x / (n + 1))`. -/
 private theorem gradient_truncate_ae {C : ℝ} (hC : 0 ≤ C)
     (hbound : ∀ n (x : E), ‖∇ (truncCutoff n) x‖ ≤ C) (n : ℕ) (u : W1p mu ⊤ p) :
     ∀ᵐ x ∂(mu.restrict ((⊤ : Opens E) : Set E)),
@@ -168,7 +180,7 @@ private theorem gradient_truncate_ae {C : ℝ} (hC : 0 ≤ C)
   rw [truncate]
   exact W1p.gradient_contDiffSMul_ae _ _ _ _ u
 
-/-- The truncation `ψ(x / (n + 1)) u` vanishes outside the ball of radius `2 (n + 1)`. -/
+/-- The truncation $`\psi(x / (n + 1)) u` vanishes outside the ball of radius $`2 (n + 1)`. -/
 private theorem truncate_ae_eq_zero {C : ℝ} (hC : 0 ≤ C)
     (hbound : ∀ n (x : E), ‖∇ (truncCutoff n) x‖ ≤ C) (n : ℕ) (u : W1p mu ⊤ p) :
     ∀ᵐ x ∂(mu.restrict ((⊤ : Opens E) : Set E)), x ∉ closedBall (0 : E) (2 * ((n : ℝ) + 1)) →
@@ -186,7 +198,7 @@ private theorem truncate_ae_eq_zero {C : ℝ} (hC : 0 ≤ C)
       zero_smul, smul_zero, add_zero]
   exact (WithLp.ext_iff _).2 (Prod.ext hfst hsnd)
 
-/-- The value of the truncation error `ψ(x / (n + 1)) u - u` is `(ψ(x / (n + 1)) - 1) u`. -/
+/-- The value of the truncation error $`\psi(x / (n + 1)) u - u` is $`(\psi(x / (n + 1)) - 1) u`. -/
 private theorem fst_coe_truncate_sub_ae {C : ℝ} (hC : 0 ≤ C)
     (hbound : ∀ n (x : E), ‖∇ (truncCutoff n) x‖ ≤ C) (n : ℕ) (u : W1p mu ⊤ p) :
     ∀ᵐ x ∂(mu.restrict ((⊤ : Opens E) : Set E)),
@@ -196,8 +208,8 @@ private theorem fst_coe_truncate_sub_ae {C : ℝ} (hC : 0 ≤ C)
     value_truncate_ae hC hbound n u] with x hvT hvu hvn
   rw [WithLp.sub_fst, ← hvT, ← hvu, hvn, sub_smul, one_smul]
 
-/-- The weak gradient of the truncation error `ψ(x / (n + 1)) u - u` is
-`(ψ(x / (n + 1)) - 1) ∇u + u ∇ψ(x / (n + 1))`. -/
+/-- The weak gradient of the truncation error $`\psi(x / (n + 1)) u - u` is
+$`(\psi(x / (n + 1)) - 1) \nabla u + u \nabla\psi(x / (n + 1))`. -/
 private theorem snd_coe_truncate_sub_ae {C : ℝ} (hC : 0 ≤ C)
     (hbound : ∀ n (x : E), ‖∇ (truncCutoff n) x‖ ≤ C) (n : ℕ) (u : W1p mu ⊤ p) :
     ∀ᵐ x ∂(mu.restrict ((⊤ : Opens E) : Set E)),
@@ -208,7 +220,8 @@ private theorem snd_coe_truncate_sub_ae {C : ℝ} (hC : 0 ≤ C)
   rw [WithLp.sub_snd, ← hgT, ← hgu, hgn, sub_smul, one_smul]
   abel
 
-/-- The truncation error is at most `(2 + C)` times the jet of `u`, uniformly in `n`. -/
+/-- The truncation error is at most $`(2 + C)` times the jet of {lean}`u`, uniformly in {lean}`n`.
+-/
 private theorem norm_coe_truncate_sub_le {C : ℝ} (hC : 0 ≤ C)
     (hbound : ∀ n (x : E), ‖∇ (truncCutoff n) x‖ ≤ C) (n : ℕ) (u : W1p mu ⊤ p) :
     ∀ᵐ x ∂(mu.restrict ((⊤ : Opens E) : Set E)),
@@ -239,8 +252,8 @@ private theorem norm_coe_truncate_sub_le {C : ℝ} (hC : 0 ≤ C)
       exact mul_le_mul_of_nonneg_left (hbound n x) (norm_nonneg _)
   nlinarith [norm_nonneg a, norm_nonneg G]
 
-/-- At each point the truncations are eventually equal to `u`: the cutoff is one on the ball of
-radius `n + 1`. -/
+/-- At each point the truncations are eventually equal to {lean}`u`: the cutoff is one on the ball
+of radius $`n + 1`. -/
 private theorem eventually_coe_truncate_eq {C : ℝ} (hC : 0 ≤ C)
     (hbound : ∀ n (x : E), ‖∇ (truncCutoff n) x‖ ≤ C) (u : W1p mu ⊤ p) :
     ∀ᵐ x ∂(mu.restrict ((⊤ : Opens E) : Set E)), ∀ᶠ n in atTop,
@@ -258,8 +271,8 @@ private theorem eventually_coe_truncate_eq {C : ℝ} (hC : 0 ≤ C)
       zero_smul, smul_zero, add_zero]
   exact sub_eq_zero.1 ((WithLp.ext_iff _).2 (Prod.ext hfst0 hsnd0))
 
-/-- **The truncations converge.**  The truncated jet agrees with the jet of `u` on the ball of
-radius `n + 1`, and differs from it by at most `(2 + C)` times its norm. -/
+/-- *The truncations converge.*  The truncated jet agrees with the jet of {lean}`u` on the ball of
+radius $`n + 1`, and differs from it by at most $`(2 + C)` times its norm. -/
 private theorem tendsto_truncate (hp : p ≠ ∞) {C : ℝ} (hC : 0 ≤ C)
     (hbound : ∀ n (x : E), ‖∇ (truncCutoff n) x‖ ≤ C) (u : W1p mu ⊤ p) :
     Tendsto (fun n => truncate hC hbound n u) atTop (𝓝 u) := by
@@ -277,8 +290,9 @@ private theorem tendsto_truncate (hp : p ≠ ∞) {C : ℝ} (hC : 0 ≤ C)
 
 /-! ### Density -/
 
-/-- **Every function in `W^{1,p}(ℝⁿ)` is a limit of test functions**, for `1 ≤ p < ∞`.  Truncate
-by rescaled cutoffs, then mollify the compactly supported truncations. -/
+/-- *Every function in $`W^{1,p}(\mathbb{R}^n)` is a limit of test functions*, for
+$`1 \le p < \infty`. Truncate by rescaled cutoffs, then mollify the compactly supported truncations.
+-/
 theorem W1p.mem_w1p0Submodule_top (hp : p ≠ ∞) (u : W1p mu ⊤ p) :
     u ∈ w1p0Submodule mu ⊤ p := by
   obtain ⟨C, hC, hbound⟩ := exists_norm_fderiv_unitBump_le (E := E)
@@ -296,24 +310,25 @@ theorem W1p.mem_w1p0Submodule_top (hp : p ≠ ∞) (u : W1p mu ⊤ p) :
       exact W1p.ofTestFunctionₗ_mem_w1p0Submodule Phi)
   exact hclosed.mem_of_tendsto (tendsto_truncate hp hC hgrad u) (Eventually.of_forall htrunc)
 
-/-- **`W^{1,p}_0(ℝⁿ) = W^{1,p}(ℝⁿ)`** for `1 ≤ p < ∞`: on the whole space the zero-boundary
-condition is no condition at all.  Both restrictions are needed when `E` has positive dimension:
-there the analogous equality fails for a nonempty bounded domain, and it fails for `p = ∞`, where
-the constant `1` is not a limit of test functions. -/
+/-- *$`W^{1,p}_0(\mathbb{R}^n) = W^{1,p}(\mathbb{R}^n)`* for $`1 \le p < \infty`: on the whole space
+the zero-boundary condition is no condition at all. Both restrictions are needed when {lean}`E` has
+positive dimension: there the analogous equality fails for a nonempty bounded domain, and it fails
+for $`p = \infty`, where the constant $`1` is not a limit of test functions. -/
 theorem w1p0Submodule_top_eq_top (hp : p ≠ ∞) : w1p0Submodule mu ⊤ p = ⊤ :=
   eq_top_iff.2 fun u _ => W1p.mem_w1p0Submodule_top hp u
 
-/-- **Test functions are dense in `W^{1,p}(ℝⁿ)`** for `1 ≤ p < ∞`. -/
+/-- *Test functions are dense in $`W^{1,p}(\mathbb{R}^n)`* for $`1 \le p < \infty`. -/
 theorem W1p.denseRange_ofTestFunctionₗ_top (hp : p ≠ ∞) :
     DenseRange (W1p.ofTestFunctionₗ mu ⊤ p) := fun u => by
   rw [← coe_w1p0Submodule]
   exact W1p.mem_w1p0Submodule_top hp u
 
 open scoped ContDiff RealInnerProductSpace in
-/-- **Weak equations extend from test functions to `W^{1,2}(ℝⁿ)`.** Let `u ∈ W^{1,2}(E)` and
-`f ∈ L²(E)` satisfy `∫ ⟪∇u, ∇φ⟫ + ∫ f φ = 0` for every smooth compactly supported `φ`, that is,
-`-Δu + f = 0` weakly. Then `⟪∇u, ∇v⟫ + ∫ f v = 0` for every `v ∈ W^{1,2}(E)`, since both sides are
-continuous in `v` and test functions are dense. -/
+/-- *Weak equations extend from test functions to $`W^{1,2}(\mathbb{R}^n)`.* Let $`u \in W^{1,2}(E)`
+and $`f \in L^2(E)` satisfy $`\int \langle \nabla u, \nabla \varphi \rangle + \int f \varphi = 0`
+for every smooth compactly supported $`\varphi`, that is, $`-\Delta u + f = 0` weakly. Then
+$`\langle \nabla u, \nabla v \rangle + \int f v = 0` for every $`v \in W^{1,2}(E)`, since both sides
+are continuous in {lean}`v` and test functions are dense. -/
 theorem W1p.inner_gradient_add_integral_mul_value_eq_zero {u : W1p mu ⊤ 2} {f : E → ℝ}
     (hf : MemLp f 2 mu)
     (hweak : ∀ φ : E → ℝ, ContDiff ℝ ∞ φ → HasCompactSupport φ →

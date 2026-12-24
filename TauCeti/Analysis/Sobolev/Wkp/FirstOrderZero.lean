@@ -15,38 +15,43 @@ import TauCeti.Analysis.Normed.Operator.MethodOfContinuity
 import TauCeti.Analysis.Sobolev.Wkp.Compactness
 import TauCeti.Analysis.Sobolev.Wkp.FixedPoint
 import TauCeti.LinearAlgebra.AffineSpace.AffineMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The space `W^{k+1,p}(Ω) ∩ W^{1,p}_0(Ω)`
+# The space $`W^{k+1,p}(\Omega) \cap W^{1,p}_0(\Omega)`
 
-The functions of `W^{k+1,p}(Ω)` whose first-order part lies in `W^{1,p}_0(Ω)` form a closed
-subspace, the space on which the Dirichlet problem for a second-order operator is posed (for
-`k = 1`). This file names it and proves the functional-analytic steps of the `W^{2,p}` theory
-that take place on it. No boundedness or boundary regularity of `Ω` is assumed.
+The functions of $`W^{k+1,p}(\Omega)` whose first-order part lies in $`W^{1,p}_0(\Omega)` form a
+closed subspace, the space on which the Dirichlet problem for a second-order operator is posed (for
+$`k = 1`). This file names it and proves the functional-analytic steps of the $`W^{2,p}` theory that
+take place on it. No boundedness or boundary regularity of $`\Omega` is assumed.
 
 ## Main declarations
 
-* `TauCeti.Wkp.firstOrderW1p0Submodule`: the closed subspace `W^{k+1,p}(Ω) ∩ W^{1,p}_0(Ω)` of
-  `W^{k+1,p}(Ω)`, a Banach space.
-* `TauCeti.Wkp.firstOrder_mem_w1p0Submodule_of_tendsto_toWeakSpace`: the boundary condition
-  `firstOrder k u ∈ W^{1,p}_0(Ω)` passes to weak limits in `W^{k+1,p}(Ω)`.
-* `TauCeti.Wkp.exists_pos_mul_norm_le_of_mem_w1p0Submodule_of_isCompactOperator`:
-  **Peetre's argument**: if the value map `W^{2,p}(Ω) → Lᵖ(Ω)` is compact, an operator
-  `T : W^{2,p}(Ω) → Y` with `‖u‖ ≤ D (‖T u‖ + ‖u‖_{Lᵖ})` that is injective on
-  `W^{2,p}(Ω) ∩ W^{1,p}_0(Ω)` is bounded below there.
-* `TauCeti.Wkp.existsUnique_firstOrder_mem_w1p0Submodule_and_eq_of_forall_norm_le_lineMap`:
-  **the method of continuity** on `W^{k+1,p}(Ω) ∩ W^{1,p}_0(Ω)`: if every operator on the segment
-  from `T₀` to `T₁` is bounded below there and `T₀` maps it onto `Y`, then `T₁ u = f` has exactly
-  one solution there.
-* `TauCeti.Wkp.value_ae_eq_of_coeFn_ae_eq_of_forall_norm_le_lineMap`: **agreement across
-  exponents** along such a segment: if the operators on `W^{k+1,p}(Ω)` and on `W^{k+1,r}(Ω)` are
-  bounded below along the segment, onto at its start, perturbed by operators that agree on
-  functions with equal values, and have agreeing solutions at the start, then their solutions agree
-  at the end. This is how integrability is improved by the method of continuity.
+* {forward}`TauCeti.Wkp.firstOrderW1p0Submodule`: the closed subspace
+  $`W^{k+1,p}(\Omega) \cap W^{1,p}_0(\Omega)` of $`W^{k+1,p}(\Omega)`, a Banach space.
+* {forward}`TauCeti.Wkp.firstOrder_mem_w1p0Submodule_of_tendsto_toWeakSpace`: the boundary condition
+  $`\operatorname{firstOrder}(k, u) \in W^{1,p}_0(\Omega)` passes to weak limits in
+  $`W^{k+1,p}(\Omega)`.
+* {forward}`TauCeti.Wkp.exists_pos_mul_norm_le_of_mem_w1p0Submodule_of_isCompactOperator`:
+  *Peetre's argument*: if the value map $`W^{2,p}(\Omega) \to L^p(\Omega)` is compact, an operator
+  $`T : W^{2,p}(\Omega) \to Y` with $`\|u\| \le D (\|T u\| + \|u\|_{L^p})` that is injective on
+  $`W^{2,p}(\Omega) \cap W^{1,p}_0(\Omega)` is bounded below there.
+* {forward}`TauCeti.Wkp.existsUnique_firstOrder_mem_w1p0Submodule_and_eq_of_forall_norm_le_lineMap`:
+  *the method of continuity* on $`W^{k+1,p}(\Omega) \cap W^{1,p}_0(\Omega)`: if every operator on
+  the segment from $`T_0` to $`T_1` is bounded below there and $`T_0` maps it onto $`Y`, then
+  $`T_1 u = f` has exactly one solution there.
+* {forward}`TauCeti.Wkp.value_ae_eq_of_coeFn_ae_eq_of_forall_norm_le_lineMap`: *agreement across
+  exponents* along such a segment: if the operators on $`W^{k+1,p}(\Omega)` and on
+  $`W^{k+1,r}(\Omega)` are bounded below along the segment, onto at its start, perturbed by
+  operators that agree on functions with equal values, and have agreeing solutions at the start,
+  then their solutions agree at the end. This is how integrability is improved by the method of
+  continuity.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 5.2 (the method of continuity), the proof of Lemma 9.17, and Lemma 9.16 (agreement of
   solutions across exponents by the same iterates).
 -/
@@ -65,21 +70,21 @@ variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDim
   {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
 variable (mu U p) in
-/-- **The space `W^{k+1,p}(Ω) ∩ W^{1,p}_0(Ω)`**: the functions of `W^{k+1,p}(Ω)` whose first-order
-part lies in `W^{1,p}_0(Ω)`, the Sobolev form of zero boundary values for the Dirichlet problem of
-order two. -/
+/-- *The space $`W^{k+1,p}(\Omega) \cap W^{1,p}_0(\Omega)`*: the functions of $`W^{k+1,p}(\Omega)`
+whose first-order part lies in $`W^{1,p}_0(\Omega)`, the Sobolev form of zero boundary values for
+the Dirichlet problem of order two. -/
 def firstOrderW1p0Submodule (k : ℕ) : Submodule ℝ (Wkp mu U p (k + 1)) :=
   (w1p0Submodule mu U p).toSubmodule.comap (firstOrderL k).toLinearMap
 
-/-- A function lies in `W^{k+1,p}(Ω) ∩ W^{1,p}_0(Ω)` exactly when its first-order part lies in
-`W^{1,p}_0(Ω)`. -/
+/-- A function lies in $`W^{k+1,p}(\Omega) \cap W^{1,p}_0(\Omega)` exactly when its first-order part
+lies in $`W^{1,p}_0(\Omega)`. -/
 theorem mem_firstOrderW1p0Submodule {k : ℕ} {u : Wkp mu U p (k + 1)} :
     u ∈ firstOrderW1p0Submodule mu U p k ↔ firstOrder k u ∈ w1p0Submodule mu U p := by
   rw [firstOrderW1p0Submodule, Submodule.mem_comap, ContinuousLinearMap.coe_coe,
     firstOrderL_apply, ClosedSubmodule.mem_toSubmodule_iff]
 
 variable (mu U p) in
-/-- `W^{k+1,p}(Ω) ∩ W^{1,p}_0(Ω)` is closed in `W^{k+1,p}(Ω)`. -/
+/-- $`W^{k+1,p}(\Omega) \cap W^{1,p}_0(\Omega)` is closed in $`W^{k+1,p}(\Omega)`. -/
 theorem isClosed_firstOrderW1p0Submodule (k : ℕ) :
     IsClosed (firstOrderW1p0Submodule mu U p k : Set (Wkp mu U p (k + 1))) :=
   (w1p0Submodule mu U p).isClosed.preimage (firstOrderL k).continuous
@@ -87,9 +92,9 @@ theorem isClosed_firstOrderW1p0Submodule (k : ℕ) :
 instance (k : ℕ) : CompleteSpace (firstOrderW1p0Submodule mu U p k) :=
   (isClosed_firstOrderW1p0Submodule mu U p k).completeSpace_coe
 
-/-- **The boundary condition passes to weak limits.** If `uₙ → u` weakly in `W^{k+1,p}(Ω)` and
-eventually the first-order part of `uₙ` lies in `W^{1,p}_0(Ω)`, then so does that of `u`:
-`W^{k+1,p}(Ω) ∩ W^{1,p}_0(Ω)` is closed and convex, hence weakly closed. -/
+/-- *The boundary condition passes to weak limits.* If $`u_n \to u` weakly in $`W^{k+1,p}(\Omega)`
+and eventually the first-order part of $`u_n` lies in $`W^{1,p}_0(\Omega)`, then so does that of
+{lean}`u`: $`W^{k+1,p}(\Omega) \cap W^{1,p}_0(\Omega)` is closed and convex, hence weakly closed. -/
 theorem firstOrder_mem_w1p0Submodule_of_tendsto_toWeakSpace {ι : Type*} {l : Filter ι} [l.NeBot]
     {k : ℕ} {u : ι → Wkp mu U p (k + 1)} {u₀ : Wkp mu U p (k + 1)}
     (hu : Tendsto (fun n ↦ toWeakSpace ℝ _ (u n)) l (𝓝 (toWeakSpace ℝ _ u₀)))
@@ -102,11 +107,11 @@ theorem firstOrder_mem_w1p0Submodule_of_tendsto_toWeakSpace {ι : Type*} {l : Fi
   rw [(toWeakSpace ℝ _).injective hweq] at hw
   exact mem_firstOrderW1p0Submodule.1 hw
 
-/-- **Peetre's argument on `W^{2,p}(Ω) ∩ W^{1,p}_0(Ω)`, from compactness.** If the value map
-`W^{2,p}(Ω) → Lᵖ(Ω)` is compact, an operator `T : W^{2,p}(Ω) → Y` into a normed space with
-`‖u‖ ≤ D (‖T u‖ + ‖u‖_{Lᵖ})` that is injective on functions with zero boundary values is bounded
-below there. Compactness of `W^{2,p}(Ω) → W^{1,p}(Ω)` implies it
-(`TauCeti.Wkp.isCompactOperator_valueL_of_isCompactOperator_lowerOrderL`). -/
+/-- *Peetre's argument on $`W^{2,p}(\Omega) \cap W^{1,p}_0(\Omega)`, from compactness.* If the value
+map $`W^{2,p}(\Omega) \to L^p(\Omega)` is compact, an operator $`T : W^{2,p}(\Omega) \to Y` into a
+normed space with $`\|u\| \le D (\|T u\| + \|u\|_{L^p})` that is injective on functions with zero
+boundary values is bounded below there. Compactness of $`W^{2,p}(\Omega) \to W^{1,p}(\Omega)`
+implies it ({name}`TauCeti.Wkp.isCompactOperator_valueL_of_isCompactOperator_lowerOrderL`). -/
 theorem exists_pos_mul_norm_le_of_mem_w1p0Submodule_of_isCompactOperator
     (hK : IsCompactOperator (valueL (mu := mu) (Omega := U) (p := p) 2))
     {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y] (T : Wkp mu U p 2 →L[ℝ] Y) {D : ℝ}
@@ -138,11 +143,11 @@ theorem exists_pos_mul_norm_le_of_mem_w1p0Submodule_of_isCompactOperator
   simpa only [ContinuousLinearMap.comp_apply, Submodule.subtypeL_apply, ← Submodule.norm_coe]
     using hκb ⟨u, mem_firstOrderW1p0Submodule.2 hu0⟩ trivial
 
-/-- **The method of continuity on `W^{k+1,p}(Ω) ∩ W^{1,p}_0(Ω)`** (Gilbarg–Trudinger,
-Theorem 5.2). Let `T₀, T₁ : W^{k+1,p}(Ω) → Y` be bounded operators such that each
-`T_t = (1 - t) T₀ + t T₁`, `t ∈ [0, 1]`, is bounded below on the functions whose first-order part
-lies in `W^{1,p}_0(Ω)`. If `T₀` maps these functions onto `Y`, then for every `f ∈ Y` exactly one
-of them solves `T₁ u = f`. -/
+/-- *The method of continuity on $`W^{k+1,p}(\Omega) \cap W^{1,p}_0(\Omega)`* (Gilbarg–Trudinger,
+Theorem 5.2). Let $`T_0, T_1 : W^{k+1,p}(\Omega) \to Y` be bounded operators such that each
+$`T_t = (1 - t) T_0 + t T_1`, $`t \in [0, 1]`, is bounded below on the functions whose first-order
+part lies in $`W^{1,p}_0(\Omega)`. If {lean}`T₀` maps these functions onto {lean}`Y`, then for every
+$`f \in Y` exactly one of them solves $`T_1 u = f`. -/
 theorem existsUnique_firstOrder_mem_w1p0Submodule_and_eq_of_forall_norm_le_lineMap {k : ℕ}
     {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y] {T₀ T₁ : Wkp mu U p (k + 1) →L[ℝ] Y}
     (hT : ∀ t ∈ Icc (0 : ℝ) 1, ∃ C : ℝ, ∀ u, firstOrder k u ∈ w1p0Submodule mu U p →
@@ -161,10 +166,10 @@ theorem existsUnique_firstOrder_mem_w1p0Submodule_and_eq_of_forall_norm_le_lineM
   exact ⟨u, ⟨mem_firstOrderW1p0Submodule.1 hu0, hu⟩, fun v ⟨hv0, hv⟩ =>
     huniq v ⟨mem_firstOrderW1p0Submodule.2 hv0, hv⟩⟩
 
-/-- **The iteration along a segment is a contraction.** If `T_s = (1 - s) T₀ + s T₁` is bounded
-below by `C⁻¹` on the functions vanishing on the boundary, `T₁ - T₀` is bounded by `K` and
-`C K |s - t| ≤ 1 / 2`, then a map `Ψ` into those functions with
-`T_s (Ψ z) = y + (s - t) (T₁ - T₀) z` is a contraction with constant `1 / 2`. -/
+/-- *The iteration along a segment is a contraction.* If $`T_s = (1 - s) T_0 + s T_1` is bounded
+below by $`C^{-1}` on the functions vanishing on the boundary, $`T_1 - T_0` is bounded by {lean}`K`
+and $`C K |s - t| \le 1 / 2`, then a map {lean}`Ψ` into those functions with
+$`T_s(\Psi(z)) = y + (s - t) (T_1 - T_0)(z)` is a contraction with constant $`1 / 2`. -/
 private theorem contractingWith_of_lineMap_eq {k : ℕ} {L₀ L₁ : Wkp mu U p (k + 1) →L[ℝ] Lp ℝ p
     (mu.restrict U)} {Ψ : Wkp mu U p (k + 1) → Wkp mu U p (k + 1)} {y : Lp ℝ p (mu.restrict U)}
     {C K s t : ℝ} (hC : 0 ≤ C)
@@ -188,9 +193,9 @@ private theorem contractingWith_of_lineMap_eq {k : ℕ} {L₀ L₁ : Wkp mu U p 
     _ ≤ 1 / 2 * ‖z - z'‖ := mul_le_mul_of_nonneg_right hst (norm_nonneg _)
     _ = ((1 / 2 : NNReal) : ℝ) * ‖z - z'‖ := by norm_num
 
-/-- **The solution is the fixed point of the iteration along a segment.** If `T_s` is injective
-on the functions vanishing on the boundary, a map `Ψ` into those functions with
-`T_s (Ψ z) = T_t z + (s - t) (T₁ - T₀) z` fixes every such `z`. -/
+/-- *The solution is the fixed point of the iteration along a segment.* If $`T_s` is injective
+on the functions vanishing on the boundary, a map {lean}`Ψ` into those functions with
+$`T_s(\Psi(z)) = T_t(z) + (s - t) (T_1 - T_0)(z)` fixes every such {lean}`z`. -/
 private theorem isFixedPt_of_lineMap_eq {k : ℕ} {L₀ L₁ : Wkp mu U p (k + 1) →L[ℝ] Lp ℝ p
     (mu.restrict U)} {Ψ : Wkp mu U p (k + 1) → Wkp mu U p (k + 1)} {z : Wkp mu U p (k + 1)}
     {C s t : ℝ}
@@ -212,12 +217,13 @@ private theorem isFixedPt_of_lineMap_eq {k : ℕ} {L₀ L₁ : Wkp mu U p (k + 1
   rw [hL, norm_zero, mul_zero] at h0
   exact sub_eq_zero.1 (norm_le_zero_iff.1 h0)
 
-/-- **One step of agreement along a segment.** Let `T_t = (1 - t) T₀ + t T₁` and
-`T'_t = (1 - t) T₀' + t T₁'` act on `W^{k+1,p}(Ω)` and on `W^{k+1,r}(Ω)`, let both be bounded
-below by `C⁻¹` on the functions whose first-order part lies in `W^{1,p}_0(Ω)`, resp.
-`W^{1,r}_0(Ω)`, and onto from them at `s`, and let `T₁ - T₀` and `T₁' - T₀'` be bounded by `K` and
-agree on functions with equal values. If solutions of `T_s v = T'_s w` agree, then so do solutions
-of `T_t v = T'_t w` whenever `C K |s - t| ≤ 1 / 2`: they are the limits of the same iterates. -/
+/-- *One step of agreement along a segment.* Let $`T_t = (1 - t) T_0 + t T_1` and
+$`T'_t = (1 - t) T_0' + t T_1'` act on $`W^{k+1,p}(\Omega)` and on $`W^{k+1,r}(\Omega)`, let both be
+bounded below by $`C^{-1}` on the functions whose first-order part lies in $`W^{1,p}_0(\Omega)`,
+resp. $`W^{1,r}_0(\Omega)`, and onto from them at {lean}`s`, and let $`T_1 - T_0` and $`T_1' - T_0'`
+be bounded by {lean}`K` and agree on functions with equal values. If solutions of $`T_s v = T'_s w`
+agree, then so do solutions of $`T_t v = T'_t w` whenever $`C K |s - t| \le 1 / 2`: they are the
+limits of the same iterates. -/
 private theorem value_ae_eq_of_coeFn_lineMap_ae_eq_of_le {r : ℝ≥0∞} [Fact (1 ≤ r)] {k : ℕ}
     {T₀ T₁ : Wkp mu U p (k + 1) →L[ℝ] Lp ℝ p (mu.restrict U)}
     {T₀' T₁' : Wkp mu U r (k + 1) →L[ℝ] Lp ℝ r (mu.restrict U)} {C K s t : ℝ} (hC : 0 ≤ C)
@@ -263,19 +269,22 @@ private theorem value_ae_eq_of_coeFn_lineMap_ae_eq_of_le {r : ℝ≥0∞} [Fact 
     hcompat z z' hz] with x h₁ h₂ h₃ h₄ h₅ h₆
   rw [h₁, h₂, Pi.add_apply, Pi.add_apply, h₃, h₄, Pi.smul_apply, Pi.smul_apply, h₅, h₆]
 
-/-- **Agreement across exponents along a segment of operators** on
-`W^{k+1,p}(Ω) ∩ W^{1,p}_0(Ω)`. Let `T₀, T₁ : W^{k+1,p}(Ω) → Lᵖ(Ω)` and
-`T₀', T₁' : W^{k+1,r}(Ω) → L^r(Ω)` be bounded operators, and suppose that
+/-- *Agreement across exponents along a segment of operators* on
+$`W^{k+1,p}(\Omega) \cap W^{1,p}_0(\Omega)`. Let $`T_0, T_1 : W^{k+1,p}(\Omega) \to L^p(\Omega)` and
+$`T_0', T_1' : W^{k+1,r}(\Omega) \to L^r(\Omega)` be bounded operators, and suppose that
 
-* every `T_t = (1 - t) T₀ + t T₁`, `t ∈ [0, 1]`, is bounded below by `C⁻¹` on the functions whose
-  first-order part lies in `W^{1,p}_0(Ω)`, and `T₀` maps these onto `Lᵖ(Ω)`; the same for `T'`;
-* `T₁ - T₀` and `T₁' - T₀'` are bounded by `K` and agree almost everywhere on functions whose
-  values agree almost everywhere;
-* solutions agree at `t = 0`: if `T₀ v = T₀' w` almost everywhere, then `v = w` almost everywhere.
+* every $`T_t = (1 - t) T_0 + t T_1`, $`t \in [0, 1]`, is bounded below by $`C^{-1}` on the
+  functions whose first-order part lies in $`W^{1,p}_0(\Omega)`, and {lean}`T₀` maps these onto
+  $`L^p(\Omega)`; the same for $`T'`;
+* $`T_1 - T_0` and $`T_1' - T_0'` are bounded by {lean}`K` and agree almost everywhere on functions
+  whose values agree almost everywhere;
+* solutions agree at $`t = 0`: if $`T_0 v = T_0' w` almost everywhere, then $`v = w` almost
+  everywhere.
 
-Then solutions agree at `t = 1`: if `T₁ v = T₁' w` almost everywhere, with `v` and `w` vanishing on
-the boundary in this sense, then `v = w` almost everywhere. Each step along the segment solves the
-equation at the next parameter by a contraction whose iterates agree in both spaces. -/
+Then solutions agree at $`t = 1`: if $`T_1 v = T_1' w` almost everywhere, with {lean}`v` and
+{lean}`w` vanishing on the boundary in this sense, then $`v = w` almost everywhere. Each step along
+the segment solves the equation at the next parameter by a contraction whose iterates agree in both
+spaces. -/
 theorem value_ae_eq_of_coeFn_ae_eq_of_forall_norm_le_lineMap {r : ℝ≥0∞} [Fact (1 ≤ r)] {k : ℕ}
     {T₀ T₁ : Wkp mu U p (k + 1) →L[ℝ] Lp ℝ p (mu.restrict U)}
     {T₀' T₁' : Wkp mu U r (k + 1) →L[ℝ] Lp ℝ r (mu.restrict U)} {C K : ℝ} (hC : 0 ≤ C)

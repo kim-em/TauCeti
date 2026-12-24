@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Sobolev.WeakDeriv.Completion
 import TauCeti.Analysis.Sobolev.WeakDeriv.Local
 import TauCeti.MeasureTheory.Function.Gluing
 
+set_option doc.verso true
+
 /-!
 # Locality of weak derivatives tested in the completion
 

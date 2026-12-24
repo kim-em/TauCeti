@@ -10,48 +10,54 @@ public import TauCeti.Analysis.Sobolev.RellichKondrachov
 public import TauCeti.Analysis.Sobolev.W1p.Mixed.Multiplication
 public import TauCeti.MeasureTheory.Function.Lp.Holder
 import TauCeti.Analysis.Sobolev.W1p.LocalCompactness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Compact multiplication by `Lᵖ` functions on first-order Sobolev spaces
+# Compact multiplication by $`L^p` functions on first-order Sobolev spaces
 
-Let `Ω` be a bounded open subset of a finite-dimensional real inner product space of dimension
-`n`, let `n < p < ∞` and `1 ≤ q ≤ p`. For `α ∈ Lᵖ(Ω, G)`, multiplication
+Let $`\Omega` be a bounded open subset of a finite-dimensional real inner product space of dimension
+$`n`, let $`n < p < \infty` and $`1 \le q \le p`. For $`\alpha \in L^p(\Omega, G)`, multiplication
 
-`u ↦ u α : W^{1,q}_0(Ω) → L^q(Ω, G)`
+$`u \mapsto u \alpha : W^{1,q}_0(\Omega) \to L^q(\Omega, G)`
 
-is a compact operator. The same holds on all of `W^{1,q}(Ω)` for a bounded Lipschitz domain
-`Ω ⊆ ℝ × E` with Lebesgue measure, where now `n = dim (ℝ × E) = 1 + dim E`. This is the local
-form of McDuff--Salamon, Lemma C.2.2: a zeroth-order term of class `Lᵖ` is a compact perturbation
-of a first-order operator `W^{1,q} → L^q`.
+is a compact operator. The same holds on all of $`W^{1,q}(\Omega)` for a bounded Lipschitz domain
+$`\Omega \subseteq \mathbb{R} \times E` with Lebesgue measure, where now
+$`n = \dim (\mathbb{R} \times E) = 1 + \dim E`. This is the local form of McDuff--Salamon, Lemma
+C.2.2: a zeroth-order term of class $`L^p` is a compact perturbation of a first-order operator
+$`W^{1,q} \to L^q`.
 
-Put `1/s = 1/q - 1/p`. Since `1/q - 1/s = 1/p < 1/n`, the inclusion `W^{1,q} → L^s(Ω)` is bounded:
-by the subcritical Sobolev embedding when `q < p`, and by Morrey's embedding into `L^∞` when
-`q = p`. Hölder's inequality then makes multiplication by `α` a bounded operator into `L^q`.
-Compactness does not need a compact embedding into `L^s`: multiplication by a simple function
-factors through the Rellich--Kondrachov embedding `W^{1,q} → L^q`, and simple functions are
-dense in `Lᵖ` (`ContinuousLinearMap.isCompactOperator_holderL_comp_of_ae_eq`).
+Put $`1/s = 1/q - 1/p`. Since $`1/q - 1/s = 1/p < 1/n`, the inclusion $`W^{1,q} \to L^s(\Omega)` is
+bounded: by the subcritical Sobolev embedding when $`q < p`, and by Morrey's embedding into
+$`L^{\infty}` when $`q = p`. Hölder's inequality then makes multiplication by $`\alpha` a bounded
+operator into $`L^q`. Compactness does not need a compact embedding into $`L^s`: multiplication by a
+simple function factors through the Rellich--Kondrachov embedding $`W^{1,q} \to L^q`, and simple
+functions are dense in $`L^p` ({name}`ContinuousLinearMap.isCompactOperator_holderL_comp_of_ae_eq`).
 
 ## Main declarations
 
-* `TauCeti.W1p.isCompactOperator_mixedBilinL`: interior compactness for a fixed coefficient in
-  the mixed bilinear product, including the equal-exponent endpoint.
+* {forward}`TauCeti.W1p.isCompactOperator_mixedBilinL`: interior compactness for a fixed coefficient
+  in the mixed bilinear product, including the equal-exponent endpoint.
 
-* `TauCeti.W1p0.exists_isCompactOperator_value_smul`: compact multiplication on
-  `W^{1,q}_0(Ω)` for bounded open `Ω`.
-* `TauCeti.W1p.exists_isCompactOperator_value_smul_of_isLipschitzDomainWith`: compact
-  multiplication on `W^{1,q}(Ω)` for a bounded Lipschitz domain `Ω ⊆ ℝ × E` (Lebesgue measure).
-* `TauCeti.W1p0.exists_isCompactOperator_value_smul_of_memLp` and
-  `TauCeti.W1p.exists_isCompactOperator_value_smul_of_memLp_of_isLipschitzDomainWith`: the same
-  statements for a coefficient given as a function `α` with `MemLp α r`.
-* `TauCeti.W1p0.exists_isCompactOperator_value_smul_of_memLp_top` and
-  `TauCeti.W1p.exists_isCompactOperator_value_smul_of_memLp_top_of_isLipschitzDomainWith`:
-  compact multiplication by a bounded coefficient `α ∈ L^∞(Ω, G)` at every finite `q ≥ 1`, which is
-  Hölder multiplication `L^∞ × L^q → L^q` after the Rellich--Kondrachov embedding.
+* {forward}`TauCeti.W1p0.exists_isCompactOperator_value_smul`: compact multiplication on
+  $`W^{1,q}_0(\Omega)` for bounded open $`\Omega`.
+* {forward}`TauCeti.W1p.exists_isCompactOperator_value_smul_of_isLipschitzDomainWith`: compact
+  multiplication on $`W^{1,q}(\Omega)` for a bounded Lipschitz domain
+  $`\Omega \subseteq \mathbb{R} \times E` (Lebesgue measure).
+* {forward}`TauCeti.W1p0.exists_isCompactOperator_value_smul_of_memLp` and
+  {forward}`TauCeti.W1p.exists_isCompactOperator_value_smul_of_memLp_of_isLipschitzDomainWith`: the
+  same statements for a coefficient given as a function $`\alpha` with $`\alpha \in L^r`.
+* {forward}`TauCeti.W1p0.exists_isCompactOperator_value_smul_of_memLp_top` and
+  {forward}`TauCeti.W1p.exists_isCompactOperator_value_smul_of_memLp_top_of_isLipschitzDomainWith`:
+  compact multiplication by a bounded coefficient $`\alpha \in L^{\infty}(\Omega, G)` at every
+  finite $`q \ge 1`, which is Hölder multiplication $`L^{\infty} \times L^q \to L^q` after the
+  Rellich--Kondrachov embedding.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Lemma C.2.2.
-* H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*,
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Lemma C.2.2.
+* H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_,
   Corollary 9.14 and Theorem 9.16.
 -/
 
@@ -68,9 +74,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
   {μ : Measure E} [μ.IsAddHaarMeasure] {p q : ℝ≥0} [Fact (1 ≤ (q : ℝ≥0∞))]
 
-/-- Compact multiplication on a Sobolev space `X` over `Ω` from an extension operator into
-`W^{1,q}(E)` that preserves values on `Ω`, and a compact value map into `L^q(Ω)`. The operator is
-the mixed product `W1p.mixedBilinL` composed with the extension. -/
+/-- Compact multiplication on a Sobolev space {lean}`X` over {lean}`Ω` from an extension operator
+into $`W^{1,q}(E)` that preserves values on {lean}`Ω`, and a compact value map into $`L^q(\Omega)`.
+The operator is the mixed product {name}`W1p.mixedBilinL` composed with the extension. -/
 private theorem exists_isCompactOperator_value_smul_of_extensionL [Nontrivial E] {X : Type*}
     [SeminormedAddCommGroup X] [NormedSpace ℝ X] {G : Type*} [NormedAddCommGroup G]
     [NormedSpace ℝ G] [CompleteSpace G] {Ω : Set E} (hΩ : IsBounded Ω)
@@ -108,9 +114,9 @@ private theorem exists_isCompactOperator_value_smul_of_extensionL [Nontrivial E]
   exact B.isCompactOperator_holderL_comp_of_ae_eq ENNReal.coe_ne_top hV (S.comp T)
     (fun u => (hS (T u)).trans (hTV u)) α
 
-/-- **Compact multiplication by bounded coefficients on `W^{1,q}_0`.** For a bounded open `Ω`
-and `α ∈ L^∞(Ω, G)`, multiplication `u ↦ u α` is a compact operator `W^{1,q}_0(Ω) → L^q(Ω, G)`
-for every finite `q ≥ 1`. -/
+/-- *Compact multiplication by bounded coefficients on $`W^{1,q}_0`.* For a bounded open {lean}`Ω`
+and $`\alpha \in L^{\infty}(\Omega, G)`, multiplication $`u \mapsto u \alpha` is a compact operator
+$`W^{1,q}_0(\Omega) \to L^q(\Omega, G)` for every finite $`q \ge 1`. -/
 theorem W1p0.exists_isCompactOperator_value_smul_of_memLp_top {G : Type*}
     [NormedAddCommGroup G] [NormedSpace ℝ G] {Ω : Opens E} (hΩ : IsBounded (Ω : Set E))
     {α : E → G} (hα : MemLp α ∞ (μ.restrict Ω)) :
@@ -122,10 +128,10 @@ theorem W1p0.exists_isCompactOperator_value_smul_of_memLp_top {G : Type*}
     hα
   exact ⟨M, fun u => by simpa only [W1p0.valueL_apply] using hM u, hMc⟩
 
-/-- **Compact multiplication by `Lᵖ` functions on `W^{1,q}_0`.** Let `Ω` be a bounded open
-subset of a finite-dimensional real inner product space of dimension `n`, and let `n < p < ∞`
-and `1 ≤ q ≤ p`. For `α ∈ Lᵖ(Ω, G)`, multiplication `u ↦ u α` is a compact operator
-`W^{1,q}_0(Ω) → L^q(Ω, G)`.
+/-- *Compact multiplication by $`L^p` functions on $`W^{1,q}_0`.* Let {lean}`Ω` be a bounded open
+subset of a finite-dimensional real inner product space of dimension $`n`, and let $`n < p < \infty`
+and $`1 \le q \le p`. For $`\alpha \in L^p(\Omega, G)`, multiplication $`u \mapsto u \alpha` is a
+compact operator $`W^{1,q}_0(\Omega) \to L^q(\Omega, G)`.
 
 No boundary regularity is needed. This is the local form of McDuff--Salamon, Lemma C.2.2. -/
 theorem W1p0.exists_isCompactOperator_value_smul {G : Type*} [NormedAddCommGroup G]
@@ -153,10 +159,11 @@ theorem W1p0.exists_isCompactOperator_value_smul {G : Type*} [NormedAddCommGroup
     (W1p0.isCompactOperator_valueL ENNReal.coe_ne_top hΩ) hT α
   exact ⟨M, fun u => by simpa only [W1p0.valueL_apply] using hM u, hMc⟩
 
-/-- **Compact multiplication by `Lᵖ` functions on bounded Lipschitz domains.** Let
-`Ω ⊆ ℝ × E` be a bounded Lipschitz domain, let `n = dim (ℝ × E) = 1 + dim E`, and let
-`n < p < ∞` and `1 ≤ q ≤ p`. For `α ∈ Lᵖ(Ω, G)`, multiplication `u ↦ u α` is a compact operator
-`W^{1,q}(Ω) → L^q(Ω, G)`. -/
+/-- *Compact multiplication by $`L^p` functions on bounded Lipschitz domains.* Let
+$`\Omega \subseteq \mathbb{R} \times E` be a bounded Lipschitz domain, let
+$`n = \dim (\mathbb{R} \times E) = 1 + \dim E`, and let $`n < p < \infty` and $`1 \le q \le p`. For
+$`\alpha \in L^p(\Omega, G)`, multiplication $`u \mapsto u \alpha` is a compact operator
+$`W^{1,q}(\Omega) \to L^q(\Omega, G)`. -/
 theorem W1p.exists_isCompactOperator_value_smul_of_isLipschitzDomainWith {G : Type*}
     [NormedAddCommGroup G] [NormedSpace ℝ G] [CompleteSpace G]
     {Ω : Opens (WithLp 2 (ℝ × E))} {L : ℝ≥0}
@@ -176,8 +183,9 @@ theorem W1p.exists_isCompactOperator_value_smul_of_isLipschitzDomainWith {G : Ty
     (W1p.isCompactOperator_value_of_isLipschitzDomainWith hΩ hb) hTV α
   exact ⟨M, fun u => by exact hM u, hMc⟩
 
-/-- Compact multiplication on `W^{1,q}_0(Ω)` by a coefficient `α ∈ Lʳ(Ω, G)` given as a function,
-for `n < r` and `q ≤ r`: the function form of `TauCeti.W1p0.exists_isCompactOperator_value_smul`. -/
+/-- Compact multiplication on $`W^{1,q}_0(\Omega)` by a coefficient $`\alpha \in L^r(\Omega, G)`
+given as a function, for $`n < r` and $`q \le r`: the function form of
+{name}`TauCeti.W1p0.exists_isCompactOperator_value_smul`. -/
 theorem W1p0.exists_isCompactOperator_value_smul_of_memLp {G : Type*} [NormedAddCommGroup G]
     [NormedSpace ℝ G] [CompleteSpace G] {Ω : Opens E} (hΩ : IsBounded (Ω : Set E)) {r : ℝ≥0}
     (hnr : (finrank ℝ E : ℝ≥0) < r) (hqr : q ≤ r) {α : E → G} (hα : MemLp α r (μ.restrict Ω)) :
@@ -190,9 +198,10 @@ theorem W1p0.exists_isCompactOperator_value_smul_of_memLp {G : Type*} [NormedAdd
   filter_upwards [hM u, hα.coeFn_toLp] with x h₁ h₂
   rw [h₁, h₂]
 
-/-- Compact multiplication on `W^{1,q}(Ω)` for a bounded Lipschitz domain `Ω ⊆ ℝ × E` by a
-coefficient `α ∈ Lʳ(Ω, G)` given as a function, for `n < r` and `q ≤ r`: the function form of
-`TauCeti.W1p.exists_isCompactOperator_value_smul_of_isLipschitzDomainWith`. -/
+/-- Compact multiplication on $`W^{1,q}(\Omega)` for a bounded Lipschitz domain
+$`\Omega \subseteq \mathbb{R} \times E` by a coefficient $`\alpha \in L^r(\Omega, G)` given as a
+function, for $`n < r` and $`q \le r`: the function form of
+{name}`TauCeti.W1p.exists_isCompactOperator_value_smul_of_isLipschitzDomainWith`. -/
 theorem W1p.exists_isCompactOperator_value_smul_of_memLp_of_isLipschitzDomainWith {G : Type*}
     [NormedAddCommGroup G] [NormedSpace ℝ G] [CompleteSpace G]
     {Ω : Opens (WithLp 2 (ℝ × E))} {L : ℝ≥0}
@@ -209,9 +218,10 @@ theorem W1p.exists_isCompactOperator_value_smul_of_memLp_of_isLipschitzDomainWit
   filter_upwards [hM u, hα.coeFn_toLp] with x h₁ h₂
   rw [h₁, h₂]
 
-/-- **Compact multiplication by bounded coefficients on bounded Lipschitz domains.** For a
-bounded Lipschitz domain `Ω ⊆ ℝ × E` and `α ∈ L^∞(Ω, G)`, multiplication `u ↦ u α` is a compact
-operator `W^{1,q}(Ω) → L^q(Ω, G)` for every finite `q ≥ 1`. -/
+/-- *Compact multiplication by bounded coefficients on bounded Lipschitz domains.* For a bounded
+Lipschitz domain $`\Omega \subseteq \mathbb{R} \times E` and $`\alpha \in L^{\infty}(\Omega, G)`,
+multiplication $`u \mapsto u \alpha` is a compact operator $`W^{1,q}(\Omega) \to L^q(\Omega, G)` for
+every finite $`q \ge 1`. -/
 theorem W1p.exists_isCompactOperator_value_smul_of_memLp_top_of_isLipschitzDomainWith {G : Type*}
     [NormedAddCommGroup G] [NormedSpace ℝ G] {Ω : Opens (WithLp 2 (ℝ × E))} {L : ℝ≥0}
     (hΩ : (Ω : Set (WithLp 2 (ℝ × E))).IsLipschitzDomainWith L)
@@ -225,9 +235,9 @@ theorem W1p.exists_isCompactOperator_value_smul_of_memLp_top_of_isLipschitzDomai
     (W1p.isCompactOperator_value_of_isLipschitzDomainWith hΩ hb) hα
   exact ⟨M, fun u => by exact hM u, hMc⟩
 
-/-- **Interior compact mixed multiplication.** On an open set with compact closure in `Ω`, fixing
-an `Lᵖ` coefficient in the bounded mixed bilinear product gives a compact operator. This includes
-`q = p`, where the interior value embedding has exponent infinity. -/
+/-- *Interior compact mixed multiplication.* On an open set with compact closure in {lean}`Ω`,
+fixing an $`L^p` coefficient in the bounded mixed bilinear product gives a compact operator. This
+includes $`q = p`, where the interior value embedding has exponent infinity. -/
 theorem W1p.isCompactOperator_mixedBilinL [Nontrivial E]
     [Fact (1 ≤ (p : ℝ≥0∞))] {F H : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     [NormedAddCommGroup H] [NormedSpace ℝ H] [CompleteSpace H] {Ω V : Opens E}

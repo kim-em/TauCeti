@@ -17,9 +17,9 @@ set_option doc.verso true
 # Local Sobolev classes and Banach-valued $`W^{k,p}`
 
 On an open set in a finite-dimensional real normed space, the recursive local class
-`TauCeti.MemWkpLoc p Ω k f μ` is characterized by global `TauCeti.MemWkp k p V f μ`
-membership on every open $`V` with compact closure contained in $`\Omega`. The measure is any Borel
-measure and the fibre is any real normed space.
+{name}`TauCeti.MemWkpLoc` is characterized by global {name}`TauCeti.MemWkp` membership on every
+open $`V` with compact closure contained in $`\Omega`. The measure is any Borel measure and the
+fibre is any real normed space.
 
 At positive order this holds for every exponent, including infinity: either side supplies
 completeness and local integrability. At order zero these two conditions must be added to the
@@ -58,10 +58,10 @@ variable {E : Type u} {F : Type (max u v)}
   {μ : Measure E} {p : ℝ≥0∞} {Ω : Opens E} {f : E → F}
 
 /-- *Local Sobolev classes of positive order.* On an open set {lean}`Ω`, a function lies in
-`MemWkpLoc p Ω (k + 1)` exactly when it lies in the global Banach-valued Sobolev class
-`MemWkp (k + 1) p V` on every open $`V` whose closure is compact and contained in {lean}`Ω`. This
-holds for every exponent, including infinity, and every real normed fibre: either side forces the
-fibre to be complete. -/
+{lean}`MemWkpLoc p Ω (k + 1) f μ` exactly when it lies in the global Banach-valued Sobolev class
+{name}`TauCeti.MemWkp` of order $`k + 1` and exponent {lean}`p` on every open $`V` whose closure is
+compact and contained in {lean}`Ω`. This holds for every exponent, including infinity, and every
+real normed fibre: either side forces the fibre to be complete. -/
 theorem memWkpLoc_succ_iff_forall_memWkp {k : ℕ} :
     MemWkpLoc p Ω (k + 1) f μ ↔ ∀ V : Opens E, IsCompact (closure (V : Set E)) →
       closure (V : Set E) ⊆ Ω → MemWkp (k + 1) p V f μ := by
@@ -81,12 +81,13 @@ theorem memWkpLoc_succ_iff_forall_memWkp {k : ℕ} :
           (h V hVc hVΩ)).2⟩
 
 /-- *Local Sobolev classes at every order and exponent.* A function lies in the global Banach-valued
-Sobolev class `MemWkp k p V` on every open $`V` whose closure is compact and contained in the open
-set {lean}`Ω` exactly when it lies in `MemWkpLoc p Ω k`, the fibre is complete and the function is
-locally integrable on {lean}`Ω`. For positive order the last two conditions follow from the first
-({name}`TauCeti.memWkpLoc_succ_iff_forall_memWkp`). At order zero they are needed: `MemWkpLoc p Ω 0`
-is local $`L^p` membership, which allows an incomplete fibre and, for $`p < 1`, functions that are
-not locally integrable. -/
+Sobolev class {name}`TauCeti.MemWkp` of order {lean}`k` and exponent {lean}`p` on every open $`V`
+whose closure is compact and contained in the open set {lean}`Ω` exactly when it lies in
+{lean}`MemWkpLoc p Ω k f μ`, the fibre is complete and the function is locally integrable on
+{lean}`Ω`. For positive order the last two conditions follow from the first
+({name}`TauCeti.memWkpLoc_succ_iff_forall_memWkp`). At order zero they are needed:
+{lean}`MemWkpLoc p Ω 0 f μ` is local $`L^p` membership, which allows an incomplete fibre and, for
+$`p < 1`, functions that are not locally integrable. -/
 theorem forall_isCompact_closure_memWkp_iff_memWkpLoc_and_completeSpace_and_locallyIntegrableOn
     {k : ℕ} :
     (∀ V : Opens E, IsCompact (closure (V : Set E)) → closure (V : Set E) ⊆ Ω →
@@ -107,9 +108,10 @@ theorem forall_isCompact_closure_memWkp_iff_memWkpLoc_and_completeSpace_and_loca
     exact ⟨f, memWkpLoc_zero_iff.1 hf, hasWeakIteratedLineDerivOn_self hfi v⟩
 
 /-- *Local Sobolev classes.* For $`1 \le p`, a real Banach fibre and a measure finite on compact
-sets, a function lies in `MemWkpLoc p Ω k` on an open set {lean}`Ω` exactly when it lies in the
-global Banach-valued Sobolev class `MemWkp k p V` on every open $`V` whose closure is compact and
-contained in {lean}`Ω`. For positive order these assumptions are unnecessary
+sets, a function lies in {lean}`MemWkpLoc p Ω k f μ` on an open set {lean}`Ω` exactly when it
+lies in the global Banach-valued Sobolev class {name}`TauCeti.MemWkp` of order {lean}`k` and
+exponent {lean}`p` on every open $`V` whose closure is compact and contained in {lean}`Ω`. For
+positive order these assumptions are unnecessary
 ({name}`TauCeti.memWkpLoc_succ_iff_forall_memWkp`); at every order and exponent, see
 {name}`TauCeti.forall_isCompact_closure_memWkp_iff_memWkpLoc_and_completeSpace_and_locallyIntegrableOn`.
 -/
@@ -122,10 +124,10 @@ theorem memWkpLoc_iff_forall_memWkp [IsFiniteMeasureOnCompacts μ] [CompleteSpac
     And.left⟩
 
 /-- *Local Sobolev classes through iterated weak derivatives.* On an open set {lean}`Ω`, a function
-lies in `MemWkpLoc p Ω (k + 1)` exactly when it is locally $`L^p` on {lean}`Ω` and, for every order
-$`n \le k + 1` and every tuple of directions {forward_lean}`(v : Fin n → E)`, it has an iterated
-weak directional derivative along $`v` on {lean}`Ω` given by a single function on {lean}`E` that is
-locally $`L^p` on {lean}`Ω`. -/
+lies in {lean}`MemWkpLoc p Ω (k + 1) f μ` exactly when it is locally $`L^p` on {lean}`Ω` and,
+for every order $`n \le k + 1` and every tuple of directions {forward_lean}`(v : Fin n → E)`, it has
+an iterated weak directional derivative along $`v` on {lean}`Ω` given by a single function on
+{lean}`E` that is locally $`L^p` on {lean}`Ω`. -/
 theorem memWkpLoc_succ_iff_forall_exists_hasWeakIteratedLineDerivOn {k : ℕ} :
     MemWkpLoc p Ω (k + 1) f μ ↔ MemLpLoc p Ω f μ ∧ ∀ n ≤ k + 1, ∀ v : Fin n → E,
       ∃ g : E → F, MemLpLoc p Ω g μ ∧ HasWeakIteratedLineDerivOn μ Ω f g v := by

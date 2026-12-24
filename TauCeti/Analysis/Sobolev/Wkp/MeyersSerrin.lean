@@ -10,61 +10,68 @@ public import TauCeti.Analysis.Sobolev.Wkp.Local.Approximation
 public import TauCeti.Analysis.Sobolev.Wkp.Multiplication
 import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
 import TauCeti.Analysis.Calculus.SmoothSeries
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Smooth functions are dense in `W^{k,p}(Ω)` (Meyers–Serrin)
+# Smooth functions are dense in $`W^{k,p}(\Omega)` (Meyers–Serrin)
 
-For `1 ≤ p < ∞`, every natural order `k`, and an **arbitrary** open set `Ω` of a
-finite-dimensional real inner product space, the elements of `W^{k,p}(Ω)` with a representative
-which is smooth on `Ω` are dense in `W^{k,p}(Ω)`, in the full Sobolev norm. In other words
-`H = W`: the closure of `C^∞(Ω) ∩ W^{k,p}(Ω)` is all of `W^{k,p}(Ω)`. No boundedness and no
-regularity of the boundary of `Ω` is assumed.
+For $`1 \le p < \infty`, every natural order $`k`, and an *arbitrary* open set $`\Omega` of a
+finite-dimensional real inner product space, the elements of $`W^{k,p}(\Omega)` with a
+representative which is smooth on $`\Omega` are dense in $`W^{k,p}(\Omega)`, in the full Sobolev
+norm. In other words $`H = W`: the closure of $`C^{\infty}(\Omega) \cap W^{k,p}(\Omega)` is all of
+$`W^{k,p}(\Omega)`. No boundedness and no regularity of the boundary of $`\Omega` is assumed.
 
-The approximants are smooth on `Ω` but need not be smooth up to its boundary, nor compactly
-supported in `Ω`: on standard nontrivial bounded domains (for example, Euclidean balls in positive
-dimension), `W^{k,p}_0(Ω)` is a proper subspace for `k ≥ 1`, so test functions are not dense. On
-the whole space, density of globally smooth representatives is
-`TauCeti.Wkp.dense_contDiff_representatives`.
+The approximants are smooth on $`\Omega` but need not be smooth up to its boundary, nor compactly
+supported in $`\Omega`: on standard nontrivial bounded domains (for example, Euclidean balls in
+positive dimension), $`W^{k,p}_0(\Omega)` is a proper subspace for $`k \ge 1`, so test functions are
+not dense. On the whole space, density of globally smooth representatives is
+{name (scope := "TauCeti.Analysis.Sobolev.Wkp.SmoothDensity")}`TauCeti.Wkp.dense_contDiff_representatives`.
 
 ## Cutoffs
 
-The proof localizes `u` by a decomposition of unity, which needs the product `ζ u` of `u` with a
-smooth function `ζ` compactly supported in `Ω`. This file shows that such a product is a
-`W^{k,p}_0(Ω)` function (`TauCeti.Wkp.exists_mem_wkp0Submodule_value_ae_eq_mul`). Take an open
-`U` with compact closure in `Ω` containing the support of `ζ`, and test functions `ψ n` on `Ω`
-whose restrictions converge to `u` in `W^{k,p}(U)`
-(`TauCeti.Wkp.exists_testFunction_approximation_restrictL`). The Leibniz estimate
-`TauCeti.Wkp.norm_ofTestFunctionₗ_le_of_eqOn_mul` on `U` bounds the `W^{k,p}` norm of the test
-function `ζ (ψ n - ψ m)` by that of `ψ n - ψ m` on `U`, and extension by zero from `U` to `Ω`
-preserves it. So the test functions `ζ ψ n` converge in `W^{k,p}(Ω)`, and their limit has value
-`ζ u`.
+The proof localizes $`u` by a decomposition of unity, which needs the product $`\zeta u` of $`u`
+with a smooth function $`\zeta` compactly supported in $`\Omega`. This file shows that such a
+product is a $`W^{k,p}_0(\Omega)` function
+({forward}`TauCeti.Wkp.exists_mem_wkp0Submodule_value_ae_eq_mul`). Take an open $`U` with compact
+closure in $`\Omega` containing the support of $`\zeta`, and test functions $`\psi n` on $`\Omega`
+whose restrictions converge to $`u` in $`W^{k,p}(U)`
+({name}`TauCeti.Wkp.exists_testFunction_approximation_restrictL`). The Leibniz estimate
+{name}`TauCeti.Wkp.norm_ofTestFunctionₗ_le_of_eqOn_mul` on $`U` bounds the $`W^{k,p}` norm of the
+test function $`\zeta (\psi n - \psi m)` by that of $`\psi n - \psi m` on $`U`, and extension by
+zero from $`U` to $`\Omega` preserves it. So the test functions $`\zeta \psi n` converge in
+$`W^{k,p}(\Omega)`, and their limit has value $`\zeta u`.
 
 ## The gluing
 
-Take a decomposition of unity `(ζ j)` of `Ω` by test functions, together with cutoffs `χ j` equal
-to one on the support of `ζ j` and locally finite in `Ω`
-(`IsOpen.exists_contDiff_decomposition_cutoff`). Each piece `ζ j u` is approximated, to within
-`ε 2^{-j}`, by a test function `ζ j ψ j`, which vanishes wherever `χ j` does. The sum
-`f = ∑ j, ζ j ψ j` is locally finite in `Ω`, hence smooth there.
+Take a decomposition of unity $`(\zeta j)` of $`\Omega` by test functions, together with cutoffs
+$`\chi j` equal to one on the support of $`\zeta j` and locally finite in $`\Omega`
+({name}`IsOpen.exists_contDiff_decomposition_cutoff`). Each piece $`\zeta j u` is approximated, to
+within $`\varepsilon 2^{-j}`, by a test function $`\zeta j \psi j`, which vanishes wherever
+$`\chi j` does. The sum $`f = \sum_j \zeta j \psi j` is locally finite in $`\Omega`, hence smooth
+there.
 
-The series `∑ j, ζ j u` need not converge to `u` in `W^{k,p}(Ω)`, so the comparison with `u` is
-made through the corrections instead. These are absolutely summable in the Banach space
-`W^{k,p}(Ω)`, to some `w` of norm at most `ε / 2`; after passing to a subsequence,
-representatives of their partial sums converge almost everywhere on `Ω` to `f - u`. Hence
-`u + w` is within `ε` of `u`, and its value is represented by `f`.
+The series $`\sum_j \zeta j u` need not converge to $`u` in $`W^{k,p}(\Omega)`, so the comparison
+with $`u` is made through the corrections instead. These are absolutely summable in the Banach space
+$`W^{k,p}(\Omega)`, to some $`w` of norm at most $`\varepsilon / 2`; after passing to a subsequence,
+representatives of their partial sums converge almost everywhere on $`\Omega` to $`f - u`. Hence
+$`u + w` is within $`\varepsilon` of $`u`, and its value is represented by $`f`.
 
 ## Main declarations
 
-* `TauCeti.Wkp.exists_mem_wkp0Submodule_value_ae_eq_mul`: the product of a `W^{k,p}(Ω)` function
-  with a smooth function compactly supported in `Ω` lies in `W^{k,p}_0(Ω)`.
-* `TauCeti.Wkp.exists_contDiffOn_approximation`: every `u ∈ W^{k,p}(Ω)` is a Sobolev-norm limit of
-  elements with representatives smooth on `Ω`.
-* `TauCeti.Wkp.dense_contDiffOn_representatives`: those elements are dense in `W^{k,p}(Ω)`.
+* {forward}`TauCeti.Wkp.exists_mem_wkp0Submodule_value_ae_eq_mul`: the product of a
+  $`W^{k,p}(\Omega)` function with a smooth function compactly supported in $`\Omega` lies in
+  $`W^{k,p}_0(\Omega)`.
+* {forward}`TauCeti.Wkp.exists_contDiffOn_approximation`: every $`u \in W^{k,p}(\Omega)` is a
+  Sobolev-norm limit of elements with representatives smooth on $`\Omega`.
+* {forward}`TauCeti.Wkp.dense_contDiffOn_representatives`: those elements are dense in
+  $`W^{k,p}(\Omega)`.
 
 ## References
 
-* N. G. Meyers, J. Serrin, *H = W*, Proc. Nat. Acad. Sci. U.S.A. 51 (1964), 1055–1056.
-* L. C. Evans, *Partial Differential Equations*, §5.3.2, Theorem 2.
+* N. G. Meyers, J. Serrin, _H = W_, Proc. Nat. Acad. Sci. U.S.A. 51 (1964), 1055–1056.
+* L. C. Evans, _Partial Differential Equations_, §5.3.2, Theorem 2.
 -/
 
 public section
@@ -80,9 +87,9 @@ variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpa
   [FiniteDimensional ℝ E] [BorelSpace E] {mu : Measure E} [mu.IsAddHaarMeasure]
   {Omega : Opens E} {p : ENNReal} [Fact (1 ≤ p)]
 
-/-- The Leibniz estimate makes the test functions `ζ ψ n`, extended by zero from `U` to `Ω`, a
-Cauchy sequence in `W^{k,p}(Ω)` whenever the restrictions of the `ψ n` to `U` are Cauchy in
-`W^{k,p}(U)`. -/
+/-- The Leibniz estimate makes the test functions $`\zeta \psi n`, extended by zero from {lean}`U`
+to $`\Omega`, a Cauchy sequence in $`W^{k,p}(\Omega)` whenever the restrictions of the $`\psi n` to
+{lean}`U` are Cauchy in $`W^{k,p}(U)`. -/
 private theorem cauchySeq_ofTestFunctionₗ_monoCLM_mul {U : Opens E} (hUO : U ≤ Omega)
     {zeta : E → ℝ} (hzeta : ContDiff ℝ ∞ zeta) (k : ℕ) {M : ℝ} (hM0 : 0 ≤ M)
     (hM : ∀ i ≤ k, ∀ x ∈ U, ‖iteratedFDeriv ℝ i zeta x‖ ≤ M)
@@ -119,9 +126,10 @@ private theorem cauchySeq_ofTestFunctionₗ_monoCLM_mul {U : Opens E} (hUO : U �
     _ < (2 ^ (k + 1) * M + 1) * (ε / (2 ^ (k + 1) * M + 1)) := by gcongr
     _ = ε := by field_simp
 
-/-- If the restrictions to `U` of the test functions `ψ n` converge to the restriction of `u`,
-and the test functions `Φ n = ζ ψ n` converge in `W^{k,p}(Ω)` to `v`, where `ζ` vanishes off `U`,
-then `v` has value `ζ u` almost everywhere on `Ω`. -/
+/-- If the restrictions to {lean}`U` of the test functions $`\psi n` converge to the restriction of
+{lean}`u`, and the test functions $`\Phi n = \zeta \psi n` converge in $`W^{k,p}(\Omega)` to
+{lean}`v`, where $`\zeta` vanishes off {lean}`U`, then {lean}`v` has value $`\zeta u` almost
+everywhere on $`\Omega`. -/
 private theorem ae_eq_mul_of_tendsto_ofTestFunctionₗ {U : Opens E} (hUO : U ≤ Omega)
     {zeta : E → ℝ} (hKV : tsupport zeta ⊆ U) (k : ℕ) (u v : Wkp mu Omega p k)
     (psi Phi : ℕ → 𝓓(Omega, ℝ)) (hPhi : ∀ n x, Phi n x = zeta x * psi n x)
@@ -160,8 +168,9 @@ private theorem ae_eq_mul_of_tendsto_ofTestFunctionₗ {U : Opens E} (hUO : U �
     simp only [hz, zero_mul] at hx ⊢
     exact tendsto_nhds_unique hx tendsto_const_nhds
 
-/-- The cutoff `ζ u` of `u ∈ W^{k,p}(Ω)` by a smooth `ζ` compactly supported in `Ω` is a
-`W^{k,p}(Ω)` limit of test functions `ζ ψ n`, which vanish wherever `ζ` does. -/
+/-- The cutoff $`\zeta u` of $`u \in W^{k,p}(\Omega)` by a smooth $`\zeta` compactly supported in
+$`\Omega` is a $`W^{k,p}(\Omega)` limit of test functions $`\zeta \psi n`, which vanish wherever
+$`\zeta` does. -/
 private theorem exists_tendsto_ofTestFunctionₗ_mul (hp : p ≠ ⊤) {zeta : E → ℝ}
     (hzeta : ContDiff ℝ ∞ zeta) (hcpt : HasCompactSupport zeta)
     (hts : tsupport zeta ⊆ Omega) (k : ℕ) (u : Wkp mu Omega p k) :
@@ -194,10 +203,10 @@ private theorem exists_tendsto_ofTestFunctionₗ_mul (hp : p ≠ ⊤) {zeta : E 
   exact ⟨v, Phi, fun n x hx => by rw [hPhi, hx, zero_mul],
     ae_eq_mul_of_tendsto_ofTestFunctionₗ hUO hKV k u v psi Phi hPhi hpsi hv, hv⟩
 
-/-- **Cutoffs of Sobolev functions have zero boundary values.** If `1 ≤ p < ∞`, `u ∈ W^{k,p}(Ω)`
-and `ζ` is smooth with compact support inside `Ω`, then the product `ζ u` lies in
-`W^{k,p}_0(Ω)`: some element of `W^{k,p}_0(Ω)` has value `ζ u` almost everywhere on `Ω`. No
-regularity of `Ω` is assumed. -/
+/-- *Cutoffs of Sobolev functions have zero boundary values.* If $`1 \le p < \infty`,
+$`u \in W^{k,p}(\Omega)` and $`\zeta` is smooth with compact support inside $`\Omega`, then the
+product $`\zeta u` lies in $`W^{k,p}_0(\Omega)`: some element of $`W^{k,p}_0(\Omega)` has value
+$`\zeta u` almost everywhere on $`\Omega`. No regularity of $`\Omega` is assumed. -/
 theorem exists_mem_wkp0Submodule_value_ae_eq_mul (hp : p ≠ ⊤) {zeta : E → ℝ}
     (hzeta : ContDiff ℝ ∞ zeta) (hcpt : HasCompactSupport zeta)
     (hts : tsupport zeta ⊆ Omega) (k : ℕ) (u : Wkp mu Omega p k) :
@@ -207,8 +216,9 @@ theorem exists_mem_wkp0Submodule_value_ae_eq_mul (hp : p ≠ ⊤) {zeta : E → 
   exact ⟨v, (wkp0Submodule mu Omega p k).isClosed.mem_of_tendsto hlim
     (Eventually.of_forall fun n => ofTestFunctionₗ_mem_wkp0Submodule k (Phi n)), hval⟩
 
-/-- The value of `∑' j, (Ψ j - b j)`, where `b j` has value `ζ j u`, is a.e. `f - u` on `Ω`,
-provided the partial sums of `Ψ j` and `ζ j` are eventually `f` and `1` at each point of `Ω`. -/
+/-- The value of $`\sum'_j (\Psi j - b j)`, where $`b j` has value $`\zeta j u`, is a.e. $`f - u` on
+$`\Omega`, provided the partial sums of $`\Psi j` and $`\zeta j` are eventually {lean}`f` and $`1`
+at each point of $`\Omega`. -/
 private theorem ae_value_tsum_sub_eq {k : ℕ} (u : Wkp mu Omega p k) (zeta : ℕ → E → ℝ)
     (Psi : ℕ → 𝓓(Omega, ℝ)) (b : ℕ → Wkp mu Omega p k) (f : E → ℝ)
     (hb : ∀ j, (value k (b j) : E → ℝ) =ᵐ[mu.restrict Omega] fun x => zeta j x * value k u x)
@@ -249,8 +259,8 @@ private theorem ae_value_tsum_sub_eq {k : ℕ} (u : Wkp mu Omega p k) (zeta : �
     exact tendsto_nhds_unique hx (hconv.comp hns.tendsto_atTop)
   exact hw_ae
 
-/-- Every `u ∈ W^{k,p}(Ω)`, `p < ∞`, is within `ε` of an element whose value is represented by a
-function smooth on `Ω`. -/
+/-- Every $`u \in W^{k,p}(\Omega)`, $`p < \infty`, is within {lean}`ε` of an element whose value is
+represented by a function smooth on $`\Omega`. -/
 private theorem exists_contDiffOn_norm_sub_lt (hp : p ≠ ⊤) (k : ℕ) (u : Wkp mu Omega p k)
     {ε : ℝ} (hε : 0 < ε) :
     ∃ (v : Wkp mu Omega p k) (f : E → ℝ), ContDiffOn ℝ ∞ f Omega ∧
@@ -296,10 +306,10 @@ private theorem exists_contDiffOn_norm_sub_lt (hp : p ≠ ⊤) (k : ℕ) (u : Wk
   · rw [add_sub_cancel_left]
     linarith
 
-/-- **Meyers–Serrin approximation in `W^{k,p}(Ω)`.** For `1 ≤ p < ∞`, every order `k` and an
-arbitrary open set `Ω`, every `u ∈ W^{k,p}(Ω)` is a limit, in the full Sobolev norm, of elements
-whose values are represented by functions smooth on `Ω`. No boundedness or boundary regularity of
-`Ω` is assumed. -/
+/-- *Meyers–Serrin approximation in $`W^{k,p}(\Omega)`.* For $`1 \le p < \infty`, every order
+{lean}`k` and an arbitrary open set $`\Omega`, every $`u \in W^{k,p}(\Omega)` is a limit, in the
+full Sobolev norm, of elements whose values are represented by functions smooth on $`\Omega`. No
+boundedness or boundary regularity of $`\Omega` is assumed. -/
 theorem exists_contDiffOn_approximation (hp : p ≠ ⊤) (k : ℕ) (u : Wkp mu Omega p k) :
     ∃ (v : ℕ → Wkp mu Omega p k) (f : ℕ → E → ℝ),
       (∀ j, ContDiffOn ℝ ∞ (f j) Omega) ∧
@@ -311,9 +321,9 @@ theorem exists_contDiffOn_approximation (hp : p ≠ ⊤) (k : ℕ) (u : Wkp mu O
   exact squeeze_zero (fun j => norm_nonneg _) (fun j => (hlt j).le)
     tendsto_one_div_add_atTop_nhds_zero_nat
 
-/-- **Meyers–Serrin: `H = W` in `W^{k,p}(Ω)`.** For `1 ≤ p < ∞`, every order `k` and an
-arbitrary open set `Ω`, the elements of `W^{k,p}(Ω)` represented by functions smooth on `Ω` are
-dense in `W^{k,p}(Ω)`, in the full Sobolev norm. -/
+/-- *Meyers–Serrin: $`H = W` in $`W^{k,p}(\Omega)`.* For $`1 \le p < \infty`, every order {lean}`k`
+and an arbitrary open set $`\Omega`, the elements of $`W^{k,p}(\Omega)` represented by functions
+smooth on $`\Omega` are dense in $`W^{k,p}(\Omega)`, in the full Sobolev norm. -/
 theorem dense_contDiffOn_representatives (hp : p ≠ ⊤) (k : ℕ) :
     Dense {u : Wkp mu Omega p k | ∃ f : E → ℝ, ContDiffOn ℝ ∞ f Omega ∧
       (value k u : E → ℝ) =ᵐ[mu.restrict Omega] f} := by

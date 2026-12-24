@@ -10,34 +10,43 @@ import TauCeti.MeasureTheory.Function.LocalRepresentative
 import TauCeti.Analysis.Sobolev.Mollification.Interior
 import TauCeti.Analysis.Calculus.BumpFunction.Convolution
 import Mathlib.Analysis.Calculus.UniformLimitsDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Classical representatives from continuous weak derivatives
 
-A locally integrable function whose weak Fréchet derivative is continuous on an open set
-has a `C¹` representative there. More generally, a `Cᵏ` weak derivative gives a `Cᵏ⁺¹`
-representative. Unlike `HasWeakFDerivOn.contDiffOn_succ`, these results do not require the
-original function to be continuous: it may be an arbitrary representative of its almost
-everywhere class.
+A locally integrable function whose weak Fréchet derivative is continuous on an open set has a
+$`C^1` representative there. More generally, a $`C^k` weak derivative gives a $`C^{k+1}`
+representative. Unlike
+{name (full := TauCeti.HasWeakFDerivOn.contDiffOn_succ)}`HasWeakFDerivOn.contDiffOn_succ`, these
+results do not require the original function to be continuous: it may be an arbitrary representative
+of its almost everywhere class.
 
 This bridge is useful when regularity estimates give continuous representatives of weak
 Sobolev derivative fields. In particular, Hölder regularity of weak second derivatives can
 then yield classical second differentiability, without extra Sobolev derivatives.
 
-Use `HasWeakFDerivOn.exists_contDiffOn_one_ae_eq` for a continuous derivative field, or
-`HasWeakFDerivOn.exists_contDiffOn_succ_ae_eq` for higher regularity. Both results return
-almost-everywhere agreement and identify the classical derivative at every point of the open
-domain. They apply to Banach-valued functions on finite-dimensional real normed spaces with
-additive Haar measure. No boundary regularity or global integrability assumption is needed.
+Use
+{forward (full := TauCeti.HasWeakFDerivOn.exists_contDiffOn_one_ae_eq)}`HasWeakFDerivOn.exists_contDiffOn_one_ae_eq`
+for a continuous derivative field, or
+{forward (full := TauCeti.HasWeakFDerivOn.exists_contDiffOn_succ_ae_eq)}`HasWeakFDerivOn.exists_contDiffOn_succ_ae_eq`
+for higher regularity. Both results return almost-everywhere agreement and identify the classical
+derivative at every point of the open domain. They apply to Banach-valued functions on
+finite-dimensional real normed spaces with additive Haar measure. No boundary regularity or global
+integrability assumption is needed.
 
-For second derivatives, `exists_contDiffOn_two_ae_eq_and_fderiv_fderiv_eq` takes weak derivatives
-`Dᵢ` of a real function along an orthonormal basis `(bᵢ)` whose weak gradients `Gᵢ` are
-continuous, and gives a `C²` representative `g` with `D²g(x) h k = ∑ᵢ ⟪Gᵢ x, h⟫ ⟪bᵢ, k⟫`. This is
-the form in which regularity theorems for elliptic equations deliver weak second derivatives.
+For second derivatives,
+{forward (full := TauCeti.exists_contDiffOn_two_ae_eq_and_fderiv_fderiv_eq)}`exists_contDiffOn_two_ae_eq_and_fderiv_fderiv_eq`
+takes weak derivatives $`D_i` of a real function along an orthonormal basis $`(b_i)` whose weak
+gradients $`G_i` are continuous, and gives a $`C^2` representative $`g` with
+$`D^2 g(x)(h, k) = \sum_i \langle G_i(x), h\rangle \langle b_i, k\rangle`. This is the form in which
+regularity theorems for elliptic equations deliver weak second derivatives.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, Chapter 5, Sections 5.3 and 5.6.
+* L. C. Evans, _Partial Differential Equations_, Chapter 5, Sections 5.3 and 5.6.
 -/
 
 public section
@@ -114,7 +123,7 @@ private theorem HasWeakFDerivOn.exists_contDiffOn_one_ae_eq_ball
   exact hweak.contDiffOn_succ hgc
     (contDiffOn_zero.2 (hUc.mono (ball_subset_closedBall.trans hsub)))
 
-/-- A function with a continuous weak Fréchet derivative has a `C¹` representative on the
+/-- A function with a continuous weak Fréchet derivative has a $`C^1` representative on the
 open domain. The representative has the prescribed classical derivative at every point.
 Continuity of the original representative is not assumed. -/
 theorem HasWeakFDerivOn.exists_contDiffOn_one_ae_eq
@@ -136,7 +145,7 @@ theorem HasWeakFDerivOn.exists_contDiffOn_one_ae_eq
   exact ⟨g, hg, hug, fun x hx =>
     (h.congr_ae hug).hasFDerivAt_of_continuousOn hg.continuousOn hU hx⟩
 
-/-- A `Cᵏ` weak Fréchet derivative gives a `Cᵏ⁺¹` representative, without any continuity
+/-- A $`C^k` weak Fréchet derivative gives a $`C^{k+1}` representative, without any continuity
 assumption on the original function. This includes smooth, but not analytic, regularity. -/
 theorem HasWeakFDerivOn.exists_contDiffOn_succ_ae_eq
     (h : HasWeakFDerivOn mu Omega u U) {n : ℕ∞} (hU : ContDiffOn ℝ n U Omega) :
@@ -153,11 +162,12 @@ variable {H ι : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [Finite
   [MeasurableSpace H] [BorelSpace H] {μ : Measure H} [μ.IsAddHaarMeasure] {Ω : Opens H}
   [Fintype ι] {b : OrthonormalBasis ι ℝ H} {v : H → ℝ} {D : ι → H → ℝ} {G : ι → H → H}
 
-/-- **A `C²` representative from continuous weak second derivatives.** Let `b` be an orthonormal
-basis. If `v` has weak derivatives `D i` along the vectors `b i` on an open domain, and each
-`D i` has a weak gradient `G i` continuous there, then `v` agrees almost everywhere with a function
-`g` that is `C²` on the domain, with second derivative
-`D²g(x) h k = ∑ᵢ ⟪G i x, h⟫ ⟪b i, k⟫` at every point `x` of the domain. -/
+/-- *A $`C^2` representative from continuous weak second derivatives.* Let {lean}`b` be an
+orthonormal basis. If {lean}`v` has weak derivatives $`D(i)` along the vectors $`b(i)` on an open
+domain, and each $`D(i)` has a weak gradient $`G(i)` continuous there, then {lean}`v` agrees almost
+everywhere with a function $`g` that is $`C^2` on the domain, with second derivative
+$`D^2 g(x)(h, k) = \sum_i \langle G(i, x), h\rangle \langle b(i), k\rangle` at every point $`x` of
+the domain. -/
 theorem exists_contDiffOn_two_ae_eq_and_fderiv_fderiv_eq (hv : LocallyIntegrableOn v Ω μ)
     (hD : ∀ i, HasWeakLineDerivOn μ Ω v (D i) (b i))
     (hDG : ∀ i, HasWeakFDerivOn μ Ω (D i) fun x => innerSL ℝ (G i x))

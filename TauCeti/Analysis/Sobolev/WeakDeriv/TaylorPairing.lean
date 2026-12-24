@@ -11,14 +11,18 @@ import Mathlib.Analysis.Calculus.ContDiff.Comp
 import TauCeti.Analysis.Calculus.Taylor.Pairing.Basic
 import TauCeti.Analysis.Sobolev.WeakDeriv.IntegrationByParts
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak-derivative commutation for Taylor-monomial pairings
 
-If `u` has weak directional derivative `u'` along `h` on `Ω`, differentiating the degree-`(j + 1)`
-orthonormal-basis Taylor-monomial pairing of `u` at `x` along `h` transfers one derivative onto `u`
-via weak integration by parts, yielding `-(j + 1)` times the degree-`j` pairing of `u'`
-(`TauCeti.HasWeakLineDerivOn.fderiv_sum_setIntegral_iteratedFDeriv_prod_inner_sub_mul`).
+If $`u` has weak directional derivative $`u'` along $`h` on $`\Omega`, differentiating the
+degree-$`(j + 1)` orthonormal-basis Taylor-monomial pairing of $`u` at $`x` along $`h` transfers one
+derivative onto $`u` via weak integration by parts, yielding $`-(j + 1)` times the degree-$`j`
+pairing of $`u'`
+({forward}`TauCeti.HasWeakLineDerivOn.fderiv_sum_setIntegral_iteratedFDeriv_prod_inner_sub_mul`).
 -/
 
 public section
@@ -77,7 +81,7 @@ private theorem sum_slot_setIntegral_iteratedFDerivAlong_eq_neg
   conv_rhs => rw [← b.sum_repr' h, map_sum]
   exact Finset.sum_congr rfl fun _ _ => by rw [map_smul, smul_eq_mul]
 
-/-- **Single-step weak derivative commutation for Taylor-monomial pairings.** -/
+/-- *Single-step weak derivative commutation for Taylor-monomial pairings.* -/
 theorem HasWeakLineDerivOn.fderiv_sum_setIntegral_iteratedFDeriv_prod_inner_sub_mul
     {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ E) {μ : Measure E} {Ω : Opens E}
     {u u' : E → ℝ} {h : E} (hu : HasWeakLineDerivOn μ Ω u u' h) (j : ℕ) {φ : E → ℝ}
@@ -104,7 +108,7 @@ theorem HasWeakLineDerivOn.fderiv_sum_setIntegral_iteratedFDeriv_prod_inner_sub_
   rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin]; ring
 
 /-- Constant-multiple form of
-`TauCeti.HasWeakLineDerivOn.fderiv_sum_setIntegral_iteratedFDeriv_prod_inner_sub_mul`. -/
+{name}`TauCeti.HasWeakLineDerivOn.fderiv_sum_setIntegral_iteratedFDeriv_prod_inner_sub_mul`. -/
 theorem HasWeakLineDerivOn.fderiv_const_mul_sum_setIntegral_iteratedFDeriv_prod_inner_sub_mul
     {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ E) {μ : Measure E} {Ω : Opens E}
     {u u' : E → ℝ} {h : E} (hu : HasWeakLineDerivOn μ Ω u u' h) (c : ℝ) (j : ℕ) {φ : E → ℝ}

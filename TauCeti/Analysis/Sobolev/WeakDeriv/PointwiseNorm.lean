@@ -12,49 +12,58 @@ import TauCeti.Analysis.Sobolev.WeakDeriv.ChainRule
 import TauCeti.Analysis.Sobolev.WeakDeriv.Limit
 import TauCeti.Analysis.Sobolev.WeakDeriv.Local
 import TauCeti.MeasureTheory.Integral.Lebesgue.DominatedConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The weak derivative of the pointwise norm
 
-Let `u : E → F` take values in a real inner product space `F`, with weak derivative `Du` on an
-open set `Ω` of a finite-dimensional space `E`. Then the pointwise norm `x ↦ ‖u x‖` has weak
-derivative
+Let $`u : E \to F` take values in a real inner product space $`F`, with weak derivative $`Du` on an
+open set $`\Omega` of a finite-dimensional space $`E`. Then the pointwise norm $`x \mapsto \|u x\|`
+has weak derivative
 
-`x ↦ (‖u x‖⁻¹ • ⟪u x, ·⟫) ∘ Du x`
+$`x \mapsto (\|u(x)\|^{-1} \langle u(x), \cdot \rangle) \circ Du(x)`
 
-on `Ω` (`TauCeti.HasWeakFDerivOn.norm`). Away from the zeros of `u` this is the classical chain
-rule for the norm; on the zero set it is `0`, which Lean's convention `0⁻¹ = 0` builds into the
-formula. Its operator norm is at most that of `Du x` (`TauCeti.norm_inv_smul_innerSL_comp_le`),
-which is the pointwise inequality `|∇|u|| ≤ |∇u|`. For complex `u`, read as functions into the
-real inner product space `ℂ`, this is the inequality behind the diamagnetic inequality, and for
-real `u` it gives the weak derivative of `|u|`.
+on $`\Omega` ({forward}`TauCeti.HasWeakFDerivOn.norm`). Away from the zeros of $`u` this is the
+classical chain rule for the norm; on the zero set it is $`0`, which Lean's convention $`0^{-1} = 0`
+builds into the formula. Its operator norm is at most that of $`Du(x)`
+({forward}`TauCeti.norm_inv_smul_innerSL_comp_le`), which is the pointwise inequality
+$`|\nabla|u|| \le |\nabla u|`. For complex $`u`, read as functions into the real inner product space
+$`\mathbb{C}`, this is the inequality behind the diamagnetic inequality, and for real $`u` it gives
+the weak derivative of $`|u|`.
 
 ## Proof
 
-The norm is not differentiable at `0`, so it is replaced by the regularized norms
-`g_b(z) = √(b + ‖z‖²)`, `b > 0`, which are smooth and `1`-Lipschitz with derivative
-`(√(b + ‖z‖²))⁻¹ ⟪z, ·⟫` (`TauCeti.contDiff_sqrt_add_norm_sq`,
-`TauCeti.lipschitzWith_sqrt_add_norm_sq`, `TauCeti.hasFDerivAt_sqrt_add_norm_sq`). The weak
-chain rule for Lipschitz `C¹` maps (`TauCeti.HasWeakFDerivOn.contDiff_comp_of_lipschitzWith`)
-applies to each `g_b ∘ u`. On an open set `V` with compact closure in `Ω`, `g_b ∘ u → ‖u‖`
-uniformly as `b → 0`, since `0 ≤ g_b(z) - ‖z‖ ≤ √b`, so in `L¹(V)`. The derivatives `Dg_b(u x)`
-converge to `‖u x‖⁻¹ ⟪u x, ·⟫` at every point, including the zeros of `u`, where both vanish, and
-they are bounded by `1`, so their compositions with `Du` converge in `L¹(V)` by dominated
-convergence. Weak derivatives pass to the limit, and locality returns the statement to `Ω`.
+The norm is not differentiable at $`0`, so it is replaced by the regularized norms
+$`g_b(z) = \sqrt{b + \|z\|^2}`, $`b > 0`, which are smooth and $`1`-Lipschitz with derivative
+$`(\sqrt{b + \|z\|^2})^{-1} \langle z, \cdot \rangle` ({name}`TauCeti.contDiff_sqrt_add_norm_sq`,
+{name}`TauCeti.lipschitzWith_sqrt_add_norm_sq`, {name}`TauCeti.hasFDerivAt_sqrt_add_norm_sq`). The
+weak chain rule for Lipschitz $`C^1` maps
+({name}`TauCeti.HasWeakFDerivOn.contDiff_comp_of_lipschitzWith`) applies to each $`g_b \circ u`. On
+an open set $`V` with compact closure in $`\Omega`, $`g_b \circ u \to \|u\|` uniformly as
+$`b \to 0`, since $`0 \le g_b(z) - \|z\| \le \sqrt{b}`, so in $`L^1(V)`. The derivatives
+$`Dg_b(u(x))` converge to $`\|u(x)\|^{-1} \langle u(x), \cdot \rangle` at every point, including the
+zeros of $`u`, where both vanish, and they are bounded by $`1`, so their compositions with $`Du`
+converge in $`L^1(V)` by dominated convergence. Weak derivatives pass to the limit, and locality
+returns the statement to $`\Omega`.
 
-For complex `u + i v` with real `u` and `v`, the formula reads
-`D|u + i v| = |u + i v|⁻¹ (u Du + v Dv)` (`TauCeti.HasWeakFDerivOn.norm_ofReal_add_I_mul`).
+For complex $`u + i v` with real $`u` and $`v`, the formula reads
+$`D|u + i v| = |u + i v|^{-1} (u\, Du + v\, Dv)`
+({forward}`TauCeti.HasWeakFDerivOn.norm_ofReal_add_I_mul`).
 
 ## Main declarations
 
-* `TauCeti.HasWeakFDerivOn.norm`: the weak derivative of `x ↦ ‖u x‖`.
-* `TauCeti.norm_inv_smul_innerSL_comp_le`: the bound `‖(‖z‖⁻¹ • ⟪z, ·⟫) ∘ A‖ ≤ ‖A‖` behind
-  `|∇|u|| ≤ |∇u|`.
-* `TauCeti.HasWeakFDerivOn.norm_ofReal_add_I_mul`: the weak derivative of the modulus of `u + i v`.
+* {forward}`TauCeti.HasWeakFDerivOn.norm`: the weak derivative of $`x \mapsto \|u x\|`.
+* {forward}`TauCeti.norm_inv_smul_innerSL_comp_le`: the bound
+  $`\|(\|z\|^{-1} \langle z, \cdot \rangle) \circ A\| \le \|A\|` behind
+  $`|\nabla|u|| \le |\nabla u|`.
+* {forward}`TauCeti.HasWeakFDerivOn.norm_ofReal_add_I_mul`: the weak derivative of the modulus of
+  $`u + i v`.
 
 ## References
 
-* E. H. Lieb and M. Loss, *Analysis*, 2nd ed., Graduate Studies in Mathematics 14, AMS (2001),
+* E. H. Lieb and M. Loss, _Analysis_, 2nd ed., Graduate Studies in Mathematics 14, AMS (2001),
   Theorem 6.17 (the derivative of the absolute value) and Theorem 7.21 (the diamagnetic
   inequality).
 -/
@@ -70,8 +79,9 @@ namespace TauCeti
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
 
-/-- **The pointwise bound `|∇|u|| ≤ |∇u|`.** Composing a continuous linear map `A` with the
-derivative `‖z‖⁻¹ ⟪z, ·⟫` of the norm at `z` does not increase its norm. -/
+/-- *The pointwise bound $`|\nabla|u|| \le |\nabla u|`.* Composing a continuous linear map {lean}`A`
+with the derivative {lean}`‖z‖⁻¹ • innerSL ℝ z` of the norm at {lean}`z` does not increase its norm.
+-/
 theorem norm_inv_smul_innerSL_comp_le {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (z : F) (A : E →L[ℝ] F) : ‖(‖z‖⁻¹ • innerSL ℝ z).comp A‖ ≤ ‖A‖ := by
   refine (ContinuousLinearMap.opNorm_comp_le _ _).trans (mul_le_of_le_one_left (norm_nonneg _) ?_)
@@ -79,7 +89,7 @@ theorem norm_inv_smul_innerSL_comp_le {E : Type*} [NormedAddCommGroup E] [Normed
   exact inv_mul_le_one
 
 /-- The derivatives of the regularized norms converge to the derivative of the norm at every
-point, including `0`, where all of them vanish. -/
+point, including $`0`, where all of them vanish. -/
 private theorem tendsto_inv_sqrt_smul_innerSL {b : ℕ → ℝ} (hb : Tendsto b atTop (𝓝 0)) (z : F) :
     Tendsto (fun n => (√(b n + ‖z‖ ^ 2))⁻¹ • innerSL ℝ z) atTop (𝓝 (‖z‖⁻¹ • innerSL ℝ z)) := by
   rcases eq_or_ne z 0 with rfl | hz
@@ -97,7 +107,8 @@ private theorem continuous_inv_sqrt_smul_innerSL {b : ℝ} (hb : 0 < b) :
     (Real.sqrt_pos.2 (add_pos_of_pos_of_nonneg hb (sq_nonneg _))).ne').smul (innerSL ℝ).continuous
 
 omit [InnerProductSpace ℝ F] in
-/-- On a set of finite measure, the regularized norms of `u` converge to `‖u‖` in `L¹`. -/
+/-- On a set of finite measure, the regularized norms of {lean}`u` converge to $`\|u\|` in $`L^1`.
+-/
 private theorem tendsto_setLIntegral_enorm_sqrt_sub_norm {α : Type*} [MeasurableSpace α]
     {μ : Measure α} {s : Set α} (hs : μ s ≠ ∞) (u : α → F) {b : ℕ → ℝ} (hbpos : ∀ n, 0 ≤ b n)
     (hb : Tendsto b atTop (𝓝 0)) :
@@ -123,8 +134,10 @@ private theorem tendsto_setLIntegral_enorm_sqrt_sub_norm {α : Type*} [Measurabl
   exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hlim (fun _ => zero_le)
     hbound
 
-/-- The candidate weak derivative `(‖u‖⁻¹ • ⟪u, ·⟫) ∘ Du` of `‖u‖` is integrable wherever `Du`
-is. It is measurable as the pointwise limit of the derivatives of the regularized norms. -/
+/-- The candidate weak derivative $`(\|u\|^{-1} \langle u, \cdot \rangle) \circ Du` of $`\|u\|` is
+integrable wherever {lean}`Du` is. It is measurable as the pointwise limit of the derivatives of the
+regularized norms.
+-/
 private theorem integrableOn_norm_inv_smul_innerSL_comp {α E : Type*} [MeasurableSpace α]
     [NormedAddCommGroup E] [NormedSpace ℝ E] {μ : Measure α} {s : Set α} {u : α → F}
     {Du : α → E →L[ℝ] F} (hu : AEStronglyMeasurable u (μ.restrict s)) (hDu : IntegrableOn Du s μ) :
@@ -142,9 +155,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
   {Ω : Opens E} {u : E → F} {Du : E → E →L[ℝ] F}
 
-/-- **The weak derivative of the pointwise norm.** If `u` has weak derivative `Du` on `Ω`, then
-`x ↦ ‖u x‖` has weak derivative `x ↦ (‖u x‖⁻¹ • ⟪u x, ·⟫) ∘ Du x` on `Ω`; on the zero set of `u`
-this vanishes. Its norm is at most `‖Du x‖` (`TauCeti.norm_inv_smul_innerSL_comp_le`). -/
+/-- *The weak derivative of the pointwise norm.* If {lean}`u` has weak derivative {lean}`Du` on
+{lean}`Ω`, then $`x \mapsto \|u x\|` has weak derivative
+$`x \mapsto (\|u(x)\|^{-1} \langle u(x), \cdot \rangle) \circ Du(x)` on {lean}`Ω`; on the zero set
+of {lean}`u` this vanishes. Its norm is at most $`\|Du(x)\|`
+({name}`TauCeti.norm_inv_smul_innerSL_comp_le`). -/
 protected theorem HasWeakFDerivOn.norm (hu : HasWeakFDerivOn μ Ω u Du) :
     HasWeakFDerivOn μ Ω (fun x => ‖u x‖) fun x => (‖u x‖⁻¹ • innerSL ℝ (u x)).comp (Du x) := by
   have : CompleteSpace F := hu.completeSpace
@@ -183,10 +198,11 @@ protected theorem HasWeakFDerivOn.norm (hu : HasWeakFDerivOn μ Ω u Du) :
   · simp_rw [sub_self, eNorm_eq_nnNorm, nnNorm_zero, ENNReal.coe_zero, lintegral_zero]
     exact tendsto_const_nhds
 
-/-- **The weak derivative of the modulus of a complex function.** If real functions `u` and `v`
-have weak derivatives `Du` and `Dv` on `Ω`, then `x ↦ |u x + i v x|` has weak derivative
-`|u + i v|⁻¹ (u Du + v Dv)` on `Ω`, which vanishes where `u + i v` does. This is
-`TauCeti.HasWeakFDerivOn.norm` for `ℂ` read as a real inner product space. -/
+/-- *The weak derivative of the modulus of a complex function.* If real functions {lean}`u` and
+{lean}`v` have weak derivatives {lean}`Du` and {lean}`Dv` on {lean}`Ω`, then
+$`x \mapsto |u x + i v x|` has weak derivative $`|u + i v|^{-1} (u\, Du + v\, Dv)` on {lean}`Ω`,
+which vanishes where $`u + i v` does. This is {name}`TauCeti.HasWeakFDerivOn.norm` for $`\mathbb{C}`
+read as a real inner product space. -/
 theorem HasWeakFDerivOn.norm_ofReal_add_I_mul {u v : E → ℝ} {Du Dv : E → E →L[ℝ] ℝ}
     (hu : HasWeakFDerivOn μ Ω u Du) (hv : HasWeakFDerivOn μ Ω v Dv) :
     HasWeakFDerivOn μ Ω (fun x ↦ ‖(u x : ℂ) + Complex.I * v x‖) fun x ↦

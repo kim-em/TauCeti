@@ -12,57 +12,64 @@ import TauCeti.Analysis.Sobolev.Trace.HalfSpace
 import TauCeti.Analysis.Sobolev.W1p.Density
 import TauCeti.MeasureTheory.Function.Lp.CompMeasurePreserving.Equiv
 import TauCeti.MeasureTheory.Measure.Restrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The flat trace under tangential changes of variables
 
-Let `Φ` be a volume-preserving map of the product `ℝ × E`, `E` a finite-dimensional real inner
-product space, that is locally Lipschitz with bounded derivative, so that precomposition with it
-acts on `W^{1,p}` (`TauCeti.W1p.compMeasurePreservingL`), and suppose that on the hyperplane
-`{a} × E` it acts tangentially, `Φ (a, y) = (a, ψ y)`, through a volume-preserving map `ψ` of `E`.
-This file proves, for `1 ≤ p < ∞`, that the traces on `{a} × E` commute with these changes of
-variables:
+Let $`\Phi` be a volume-preserving map of the product $`\mathbb{R} \times E`, $`E` a
+finite-dimensional real inner product space, that is locally Lipschitz with bounded derivative, so
+that precomposition with it acts on $`W^{1,p}` ({name}`TauCeti.W1p.compMeasurePreservingL`), and
+suppose that on the hyperplane $`\{a\} \times E` it acts tangentially, $`\Phi (a, y) = (a, \psi y)`,
+through a volume-preserving map $`\psi` of $`E`. This file proves, for $`1 \le p < \infty`, that the
+traces on $`\{a\} \times E` commute with these changes of variables:
 
-`Tr (u ∘ Φ) = (Tr u) ∘ ψ` in `Lᵖ(E)`,
+$`\operatorname{Tr} (u \circ \Phi) = (\operatorname{Tr} u) \circ \psi` in $`L^p(E)`,
 
-for the flat trace of a whole-space function (`TauCeti.W1p.hyperplaneTrace_compMeasurePreservingL`)
-and, when `Φ` also maps the half-space `H = {a < t}` into itself, `H = Φ⁻¹(H)`, and is continuous
-up to its boundary, for the trace of a function on `H`
-(`TauCeti.W1p.halfSpaceTrace_compMeasurePreservingL`). So `ψ` carries the set where the trace of
-`u ∘ Φ` vanishes to the set where the trace of `u` vanishes
-(`TauCeti.W1p.halfSpaceTrace_compMeasurePreservingL_ae_eq_zero_iff`).
+for the flat trace of a whole-space function
+({forward}`TauCeti.W1p.hyperplaneTrace_compMeasurePreservingL`) and, when $`\Phi` also maps the
+half-space $`H = \{a < t\}` into itself, $`H = \Phi^{-1}(H)`, and is continuous up to its boundary,
+for the trace of a function on $`H` ({forward}`TauCeti.W1p.halfSpaceTrace_compMeasurePreservingL`).
+So $`\psi` carries the set where the trace of $`u \circ \Phi` vanishes to the set where the trace of
+$`u` vanishes ({forward}`TauCeti.W1p.halfSpaceTrace_compMeasurePreservingL_ae_eq_zero_iff`).
 
-The basic instance is the map `Ψ (t, y) = (t, ψ y)`, written `WithLp.map 2 (Prod.map id ψ)`, for a
-volume-preserving `K`-Lipschitz map `ψ` of `E`: it preserves volume
-(`MeasureTheory.MeasurePreserving.withLpProdMap`) and each half-space
-(`TauCeti.preimage_withLpMap_prodMap_id_normalHalfSpace`), and it is `max 1 K`-Lipschitz
-(`LipschitzWith.withLpProdMap`), so the half-space statement applies to it
-(`TauCeti.W1p.halfSpaceTrace_compMeasurePreservingL_withLpMap_prodMap_id`). Such `ψ` are the
-tangential translations, the linear isometries of `E`, and the Lipschitz shears of the base: for
-an affine isometry `e : E ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × E')` and a Lipschitz `β : E' → ℝ`, the map
-`e⁻¹ ∘ TauCeti.graphFlattening β ∘ e` subtracts `β` of the other coordinates from the first
-coordinate of `e y`. It preserves volume (`TauCeti.measurePreserving_graphFlattening`,
-`AffineIsometryEquiv.measurePreserving`), is Lipschitz
-(`TauCeti.lipschitzWith_graphFlattening`), and carries the region `{y | β (e y).snd < (e y).fst}`
-of the boundary hyperplane onto `{y | 0 < (e y).fst}`. Together with the graph flattening of the
-normal coordinate, which carries the region above a Lipschitz graph onto a half-space
-(`TauCeti.W1p.normalEpigraphTrace`), it straightens a part of the boundary of a Lipschitz domain
-lying over the region above a Lipschitz interface into a half-hyperplane, keeping track of the
-trace.
+The basic instance is the map $`\Psi (t, y) = (t, \psi y)`, written
+{forward_lean}`WithLp.map 2 (Prod.map id ψ)`, for a volume-preserving $`K`-Lipschitz map $`\psi` of
+$`E`: it preserves volume ({name}`MeasureTheory.MeasurePreserving.withLpProdMap`) and each
+half-space ({name}`TauCeti.preimage_withLpMap_prodMap_id_normalHalfSpace`), and it is
+{forward_lean}`max 1 K`-Lipschitz ({name}`LipschitzWith.withLpProdMap`), so the half-space statement
+applies to it ({forward}`TauCeti.W1p.halfSpaceTrace_compMeasurePreservingL_withLpMap_prodMap_id`).
+Such $`\psi` are the tangential translations, the linear isometries of $`E`, and the Lipschitz
+shears of the base: for an affine isometry
+$`e : E \to \operatorname{WithLp}(2, \mathbb{R} \times E')` an affine isometric equivalence and a
+Lipschitz $`\beta : E' \to \mathbb{R}`, the map
+$`e^{-1} \circ \operatorname{graphFlattening}(\beta) \circ e` (see {name}`TauCeti.graphFlattening`)
+subtracts $`\beta` of the other coordinates from the first coordinate of $`e(y)`. It preserves
+volume ({name}`TauCeti.measurePreserving_graphFlattening`,
+{name (scope := "TauCeti.MeasureTheory.Measure.Haar.InnerProductSpace")}`AffineIsometryEquiv.measurePreserving`),
+is Lipschitz ({name}`TauCeti.lipschitzWith_graphFlattening`), and carries the region
+$`\{y \mid \beta(e(y)_2) < e(y)_1\}` of the boundary hyperplane onto $`\{y \mid 0 < e(y)_1\}`.
+Together with the graph flattening of the normal coordinate, which carries the region above a
+Lipschitz graph onto a half-space ({name}`TauCeti.W1p.normalEpigraphTrace`), it straightens a part
+of the boundary of a Lipschitz domain lying over the region above a Lipschitz interface into a
+half-hyperplane, keeping track of the trace.
 
 ## The argument
 
-Both sides are continuous linear in `u`, so it suffices to compare them on a dense set. On a test
-function `φ` of the whole space, `φ ∘ Φ` is continuous, so its trace is its restriction
-`y ↦ φ (Φ (a, y)) = φ (a, ψ y)` (`TauCeti.W1p.hyperplaneTrace_apply_ae_of_continuous`), which is the
-trace of `φ` composed with `ψ`; test functions are dense in `W^{1,p}` of the whole space. On the
-half-space the dense set is the restrictions of test functions, since restriction undoes the
-reflection extension, and `φ ∘ Φ` is continuous up to the boundary
-(`TauCeti.W1p.halfSpaceTrace_apply_ae_of_continuousOn`).
+Both sides are continuous linear in $`u`, so it suffices to compare them on a dense set. On a test
+function $`\varphi` of the whole space, $`\varphi \circ \Phi` is continuous, so its trace is its
+restriction $`y \mapsto \varphi(\Phi(a, y)) = \varphi(a, \psi(y))`
+({name}`TauCeti.W1p.hyperplaneTrace_apply_ae_of_continuous`), which is the trace of $`\varphi`
+composed with $`\psi`; test functions are dense in $`W^{1,p}` of the whole space. On the half-space
+the dense set is the restrictions of test functions, since restriction undoes the reflection
+extension, and $`\varphi \circ \Phi` is continuous up to the boundary
+({name}`TauCeti.W1p.halfSpaceTrace_apply_ae_of_continuousOn`).
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §5.5 (the trace operator, defined by
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §5.5 (the trace operator, defined by
   restricting continuous functions and extending by density).
 -/
 
@@ -77,11 +84,12 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E] {p : ℝ≥0∞} [Fact (1 ≤ p)] {ψ : E → E}
   {Φ : WithLp 2 (ℝ × E) → WithLp 2 (ℝ × E)} {M : ℝ}
 
-/-- **The flat trace commutes with changes of variables acting tangentially on the hyperplane.**
-Let `Φ` be a volume-preserving map of `ℝ × E`, locally Lipschitz with `‖DΦ‖ ≤ M`, that maps each
-point `(a, y)` of the hyperplane `{a} × E` to `(a, ψ y)` for a volume-preserving `ψ`. For
-`1 ≤ p < ∞` and a whole-space `u ∈ W^{1,p}`, the trace of `u ∘ Φ` on `{a} × E` is the trace of `u`
-composed with `ψ`. -/
+/-- *The flat trace commutes with changes of variables acting tangentially on the hyperplane.* Let
+{lean}`Φ` be a volume-preserving map of $`\mathbb{R} \times E`, locally Lipschitz with
+$`\|D\Phi\| \le M`, that maps each point $`(a, y)` of the hyperplane $`\{a\} \times E` to
+$`(a, \psi y)` for a volume-preserving {lean}`ψ`. For $`1 \le p < \infty` and a whole-space
+$`u \in W^{1,p}`, the trace of $`u \circ \Phi` on $`\{a\} \times E` is the trace of {lean}`u`
+composed with {lean}`ψ`. -/
 theorem W1p.hyperplaneTrace_compMeasurePreservingL (hp : p ≠ ∞) (a : ℝ)
     (hΦ : MeasurePreserving Φ (volume : Measure (WithLp 2 (ℝ × E))) volume)
     (hUV : ((⊤ : Opens (WithLp 2 (ℝ × E))) : Set (WithLp 2 (ℝ × E))) =
@@ -123,12 +131,13 @@ theorem W1p.hyperplaneTrace_compMeasurePreservingL (hp : p ≠ ∞) (a : ℝ)
     rw [h1, h2, h3, hΦa]
   exact congrFun key u
 
-/-- **The half-space trace commutes with changes of variables acting tangentially on the
-boundary.** Let `Φ` be a volume-preserving map of `ℝ × E` that maps the half-space `H = {a < t}`
-into itself, `H = Φ⁻¹(H)`, is locally Lipschitz on `H` with `‖DΦ‖ ≤ M` there, is continuous on the
-closed half-space, and maps each point `(a, y)` of the boundary hyperplane to `(a, ψ y)` for a
-volume-preserving `ψ`. For `1 ≤ p < ∞` and `u ∈ W^{1,p}(H)`, the trace of `u ∘ Φ` on `{a} × E` is
-the trace of `u` composed with `ψ`. -/
+/-- *The half-space trace commutes with changes of variables acting tangentially on the boundary.*
+Let {lean}`Φ` be a volume-preserving map of $`\mathbb{R} \times E` that maps the half-space
+$`H = \{a < t\}` into itself, $`H = \Phi^{-1}(H)`, is locally Lipschitz on $`H` with
+$`\|D\Phi\| \le M` there, is continuous on the closed half-space, and maps each point $`(a, y)` of
+the boundary hyperplane to $`(a, \psi y)` for a volume-preserving {lean}`ψ`. For $`1 \le p < \infty`
+and $`u \in W^{1,p}(H)`, the trace of $`u \circ \Phi` on $`\{a\} \times E` is the trace of {lean}`u`
+composed with {lean}`ψ`. -/
 theorem W1p.halfSpaceTrace_compMeasurePreservingL (hp : p ≠ ∞) (a : ℝ)
     (hΦ : MeasurePreserving Φ (volume : Measure (WithLp 2 (ℝ × E))) volume)
     (hUV : (normalHalfSpace (E := E) a : Set (WithLp 2 (ℝ × E))) =
@@ -179,12 +188,12 @@ theorem W1p.halfSpaceTrace_compMeasurePreservingL (hp : p ≠ ∞) (a : ℝ)
     rw [h1, h2, W1p.halfSpaceTrace_restrictL, h3, hΦa]
   exact congrFun key u
 
-/-- **The half-space trace under a Lipschitz map of the tangential variables.** For a
-volume-preserving `K`-Lipschitz `ψ : E → E`, the map `Ψ (t, y) = (t, ψ y)` preserves volume and the
-half-space `H = {a < t}` and is `max 1 K`-Lipschitz, so `u ↦ u ∘ Ψ` acts on `W^{1,p}(H)`; for
-`1 ≤ p < ∞` the trace of `u ∘ Ψ` is the trace of `u` composed with `ψ`. The Lipschitz shears of
-the base, which move one tangential coordinate by a Lipschitz function of the others, are such
-`ψ`. -/
+/-- *The half-space trace under a Lipschitz map of the tangential variables.* For a
+volume-preserving {lean}`K`-Lipschitz $`\psi : E \to E`, the map $`\Psi (t, y) = (t, \psi y)`
+preserves volume and the half-space $`H = \{a < t\}` and is {lean}`max 1 K`-Lipschitz, so
+$`u \mapsto u \circ \Psi` acts on $`W^{1,p}(H)`; for $`1 \le p < \infty` the trace of
+$`u \circ \Psi` is the trace of {lean}`u` composed with {lean}`ψ`. The Lipschitz shears of the base,
+which move one tangential coordinate by a Lipschitz function of the others, are such {lean}`ψ`. -/
 theorem W1p.halfSpaceTrace_compMeasurePreservingL_withLpMap_prodMap_id (hp : p ≠ ∞) (a : ℝ)
     {K : ℝ≥0} (hψ : MeasurePreserving ψ) (hψl : LipschitzWith K ψ)
     (u : W1p (volume : Measure (WithLp 2 (ℝ × E))) (normalHalfSpace a) p) :
@@ -197,10 +206,10 @@ theorem W1p.halfSpaceTrace_compMeasurePreservingL_withLpMap_prodMap_id (hp : p �
   W1p.halfSpaceTrace_compMeasurePreservingL hp a _ _ _ _
     (LipschitzWith.id.withLpProdMap hψl).continuous.continuousOn hψ (fun _ => by simp) u
 
-/-- **Tangential changes of variables carry the zero set of the half-space trace.** With `Φ` and
-`ψ` as in `TauCeti.W1p.halfSpaceTrace_compMeasurePreservingL` and a measurable set `S ⊆ E`, the
-trace of `u ∘ Φ` vanishes almost everywhere on `ψ⁻¹(S)` if and only if the trace of `u` vanishes
-almost everywhere on `S`. -/
+/-- *Tangential changes of variables carry the zero set of the half-space trace.* With {lean}`Φ` and
+{lean}`ψ` as in {name}`TauCeti.W1p.halfSpaceTrace_compMeasurePreservingL` and a measurable set
+$`S \subseteq E`, the trace of $`u \circ \Phi` vanishes almost everywhere on $`\psi^{-1}(S)` if and
+only if the trace of {lean}`u` vanishes almost everywhere on {lean}`S`. -/
 theorem W1p.halfSpaceTrace_compMeasurePreservingL_ae_eq_zero_iff (hp : p ≠ ∞) (a : ℝ)
     (hΦ : MeasurePreserving Φ (volume : Measure (WithLp 2 (ℝ × E))) volume)
     (hUV : (normalHalfSpace (E := E) a : Set (WithLp 2 (ℝ × E))) =

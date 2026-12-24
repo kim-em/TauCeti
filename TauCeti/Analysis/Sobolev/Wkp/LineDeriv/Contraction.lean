@@ -8,41 +8,51 @@ module
 public import TauCeti.Analysis.Calculus.IteratedGradient.Multilinear
 public import TauCeti.Analysis.Sobolev.Wkp.LineDeriv.Iterated
 import TauCeti.MeasureTheory.Function.Lp.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Contractions and all-order symmetry of iterated directional derivatives on `W^{k,p}`
+# Contractions and all-order symmetry of iterated directional derivatives on $`W^{k,p}`
 
-At positive number of directions, `TauCeti.Wkp.iteratedLineDerivZeroL (j + 1) m u` agrees with
-`(IteratedGradient.evalTupleL j (m ∘ Fin.rev)).compLp` applied to `iteratedGradient j u`
-(`TauCeti.Wkp.iteratedLineDerivZeroL_succ_eq_evalTupleL_compLp`), so every weak derivative field
-`iteratedGradient j u` is symmetric almost everywhere as a continuous multilinear form
-(`TauCeti.Wkp.domDomCongr_toContinuousMultilinearMapₗᵢ_iteratedGradient_ae`), and every
-directional evaluation `(D^{j+1} u)(m 0, …, m j)` of `u ∈ W^{k+j+1,p}(Ω)` is the value of an
-element of `W^{k,p}(Ω)` (`TauCeti.Wkp.value_iteratedLineDerivL_eq_evalTupleL_compLp`).
-Differentiating `i` times in a repeated direction `h` contracts the `i` outermost slots of
-`iteratedGradient` at `h` (`TauCeti.Wkp.iteratedGradient_iteratedLineDerivL_const`).
+At positive number of directions, {name}`TauCeti.Wkp.iteratedLineDerivZeroL` applied to $`j + 1`,
+$`m` and $`u` agrees with `(IteratedGradient.evalTupleL j (m ∘ Fin.rev)).compLp` applied to
+$`\operatorname{iteratedGradient}(j, u)`
+({forward}`TauCeti.Wkp.iteratedLineDerivZeroL_succ_eq_evalTupleL_compLp`), so every weak derivative
+field $`\operatorname{iteratedGradient}(j, u)` is symmetric almost everywhere as a continuous
+multilinear form
+({forward}`TauCeti.Wkp.domDomCongr_toContinuousMultilinearMapₗᵢ_iteratedGradient_ae`), and every
+directional evaluation $`(D^{j+1} u)(m 0, \ldots, m j)` of $`u \in W^{k+j+1,p}(\Omega)` is the value
+of an element of $`W^{k,p}(\Omega)`
+({forward}`TauCeti.Wkp.value_iteratedLineDerivL_eq_evalTupleL_compLp`). Differentiating $`i` times
+in a repeated direction $`h` contracts the $`i` outermost slots of
+{name (full := TauCeti.Wkp.iteratedGradient)}`iteratedGradient` at $`h`
+({forward}`TauCeti.Wkp.iteratedGradient_iteratedLineDerivL_const`).
 
-No boundedness or boundary regularity of `Ω` is assumed.
+No boundedness or boundary regularity of $`\Omega` is assumed.
 
 ## Main declarations
 
-* `TauCeti.Wkp.iteratedLineDerivZeroL_succ_eq_evalTupleL_compLp` and
-  `TauCeti.Wkp.iteratedLineDerivZeroL_succ_ae`: identification of `iteratedLineDerivZeroL` with
-  tuple evaluation of `Wkp.iteratedGradient`.
-* `TauCeti.Wkp.value_iteratedLineDerivL_eq_evalTupleL_compLp`,
-  `TauCeti.Wkp.value_iteratedLineDerivL_ae`, and
-  `TauCeti.Wkp.value_iteratedLineDerivL_const`: identification of general-order iterated
-  directional derivatives with tuple evaluations and full contractions of `Wkp.iteratedGradient`.
-* `TauCeti.Wkp.iteratedGradient_iteratedLineDerivL` and
-  `TauCeti.Wkp.iteratedGradient_iteratedLineDerivL_const`: arbitrary-tuple and repeated-direction
-  outer-slot contraction of `Wkp.iteratedGradient`.
-* `TauCeti.Wkp.domDomCongr_toContinuousMultilinearMapₗᵢ_iteratedGradient_ae`: almost-everywhere
-  full symmetry of weak derivatives of arbitrary order.
+* {forward}`TauCeti.Wkp.iteratedLineDerivZeroL_succ_eq_evalTupleL_compLp` and
+  {forward}`TauCeti.Wkp.iteratedLineDerivZeroL_succ_ae`: identification of
+  {name (full := TauCeti.Wkp.iteratedLineDerivZeroL)}`iteratedLineDerivZeroL` with tuple evaluation
+  of {name (full := TauCeti.Wkp.iteratedGradient)}`Wkp.iteratedGradient`.
+* {forward}`TauCeti.Wkp.value_iteratedLineDerivL_eq_evalTupleL_compLp`,
+  {forward}`TauCeti.Wkp.value_iteratedLineDerivL_ae`, and
+  {forward}`TauCeti.Wkp.value_iteratedLineDerivL_const`: identification of general-order iterated
+  directional derivatives with tuple evaluations and full contractions of
+  {name (full := TauCeti.Wkp.iteratedGradient)}`Wkp.iteratedGradient`.
+* {forward}`TauCeti.Wkp.iteratedGradient_iteratedLineDerivL` and
+  {forward}`TauCeti.Wkp.iteratedGradient_iteratedLineDerivL_const`: arbitrary-tuple and
+  repeated-direction outer-slot contraction of
+  {name (full := TauCeti.Wkp.iteratedGradient)}`Wkp.iteratedGradient`.
+* {forward}`TauCeti.Wkp.domDomCongr_toContinuousMultilinearMapₗᵢ_iteratedGradient_ae`:
+  almost-everywhere full symmetry of weak derivatives of arbitrary order.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, §5.2.2.
-* S. C. Brenner and L. R. Scott, *The Mathematical Theory of Finite Element Methods*, §4.1.
+* L. C. Evans, _Partial Differential Equations_, §5.2.2.
+* S. C. Brenner and L. R. Scott, _The Mathematical Theory of Finite Element Methods_, §4.1.
 -/
 
 public section
@@ -64,9 +74,10 @@ variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpa
 
 /-! ### Contraction and multilinear evaluation of iterated derivatives -/
 
-/-- **Iterated directional derivatives evaluate `iteratedGradient`.** Differentiating
-`u ∈ W^{j+1,p}(Ω)` along `m : Fin (j + 1) → E` produces
-`(IteratedGradient.evalTupleL j (m ∘ Fin.rev)).compLp` applied to `iteratedGradient j u`. -/
+/-- *Iterated directional derivatives evaluate {name}`iteratedGradient`.* Differentiating
+$`u \in W^{j+1,p}(\Omega)` along {lean}`m : Fin (j + 1) → E` produces
+{lean}`(IteratedGradient.evalTupleL j (m ∘ Fin.rev)).compLp` applied to
+{lean}`iteratedGradient j u`. -/
 theorem iteratedLineDerivZeroL_succ_eq_evalTupleL_compLp :
     ∀ (j : ℕ) (m : Fin (j + 1) → E) (u : Wkp mu Omega p (j + 1)),
       iteratedLineDerivZeroL (j + 1) m u =
@@ -86,7 +97,7 @@ theorem iteratedLineDerivZeroL_succ_eq_evalTupleL_compLp :
         ← IteratedGradient.evalTupleL_snoc_apply, ← Fin.cons_comp_rev, Fin.cons_self_tail]
 
 /-- Almost-everywhere pointwise form of
-`TauCeti.Wkp.iteratedLineDerivZeroL_succ_eq_evalTupleL_compLp`. -/
+{name}`TauCeti.Wkp.iteratedLineDerivZeroL_succ_eq_evalTupleL_compLp`. -/
 theorem iteratedLineDerivZeroL_succ_ae (j : ℕ) (m : Fin (j + 1) → E)
     (u : Wkp mu Omega p (j + 1)) :
     ∀ᵐ x ∂mu.restrict Omega,
@@ -95,7 +106,7 @@ theorem iteratedLineDerivZeroL_succ_ae (j : ℕ) (m : Fin (j + 1) → E)
   rw [iteratedLineDerivZeroL_succ_eq_evalTupleL_compLp]
   exact (IteratedGradient.evalTupleL j (m ∘ Fin.rev)).coeFn_compLp (iteratedGradient j u)
 
-/-- `Lᵖ` bound for `(j + 1)`-fold directional derivatives in terms of the top seminorm. -/
+/-- $`L^p` bound for $`(j + 1)`-fold directional derivatives in terms of the top seminorm. -/
 theorem norm_iteratedLineDerivZeroL_succ_apply_le (j : ℕ) (m : Fin (j + 1) → E)
     (u : Wkp mu Omega p (j + 1)) :
     ‖iteratedLineDerivZeroL (j + 1) m u‖ ≤ (∏ r, ‖m r‖) * ‖iteratedGradient j u‖ := by
@@ -105,8 +116,9 @@ theorem norm_iteratedLineDerivZeroL_succ_apply_le (j : ℕ) (m : Fin (j + 1) →
   congr 1
   exact Equiv.prod_comp Fin.revPerm (fun r => ‖m r‖)
 
-/-- **Multilinear evaluations of `D^{j+1} u` belong to `W^{k,p}(Ω)` when `u ∈ W^{k+j+1,p}(Ω)`.**
-For `u ∈ W^{k+j+1,p}(Ω)`, `iteratedLineDerivL k (j + 1) m u ∈ W^{k,p}(Ω)` has `Lᵖ` value
+/-- *Multilinear evaluations of $`D^{j+1} u` belong to $`W^{k,p}(\Omega)` when
+$`u \in W^{k+j+1,p}(\Omega)`.* For $`u \in W^{k+j+1,p}(\Omega)`,
+$`\operatorname{iteratedLineDerivL}(k, j + 1, m, u) \in W^{k,p}(\Omega)` has $`L^p` value
 `(IteratedGradient.evalTupleL j (m ∘ Fin.rev)).compLp (iteratedGradient j (toOrderL _ u))`. -/
 theorem value_iteratedLineDerivL_eq_evalTupleL_compLp (k j : ℕ) (m : Fin (j + 1) → E)
     (u : Wkp mu Omega p (k + (j + 1))) :
@@ -117,7 +129,7 @@ theorem value_iteratedLineDerivL_eq_evalTupleL_compLp (k j : ℕ) (m : Fin (j + 
     iteratedLineDerivZeroL_succ_eq_evalTupleL_compLp]
 
 /-- Almost-everywhere pointwise form of
-`TauCeti.Wkp.value_iteratedLineDerivL_eq_evalTupleL_compLp`. -/
+{name}`TauCeti.Wkp.value_iteratedLineDerivL_eq_evalTupleL_compLp`. -/
 theorem value_iteratedLineDerivL_ae (k j : ℕ) (m : Fin (j + 1) → E)
     (u : Wkp mu Omega p (k + (j + 1))) :
     ∀ᵐ x ∂mu.restrict Omega,
@@ -127,8 +139,8 @@ theorem value_iteratedLineDerivL_ae (k j : ℕ) (m : Fin (j + 1) → E)
   rw [value_iteratedLineDerivL_eq_evalTupleL_compLp]
   exact (IteratedGradient.evalTupleL j (m ∘ Fin.rev)).coeFn_compLp _
 
-/-- Specializing `TauCeti.Wkp.value_iteratedLineDerivL_eq_evalTupleL_compLp` to a constant direction
-tuple gives the scalar full contraction `TauCeti.IteratedGradient.fullContractL`. -/
+/-- Specializing {name}`TauCeti.Wkp.value_iteratedLineDerivL_eq_evalTupleL_compLp` to a constant
+direction tuple gives the scalar full contraction {name}`TauCeti.IteratedGradient.fullContractL`. -/
 theorem value_iteratedLineDerivL_const (k j : ℕ) (h : E) (u : Wkp mu Omega p (k + (j + 1))) :
     value k (iteratedLineDerivL k (j + 1) (fun _ => h) u) =
       (IteratedGradient.fullContractL j h).compLp
@@ -164,8 +176,8 @@ private theorem iteratedGradient_iteratedLineDerivL_of_value_eq (k : ℕ) :
       -- `Nat.add_succ`.
       rfl
 
-/-- Differentiating `i` times along `m : Fin i → E` evaluates the `i` outermost slots of
-`iteratedGradient` at `m`. -/
+/-- Differentiating {lean}`i` times along {lean}`m : Fin i → E` evaluates the {lean}`i` outermost
+slots of {name}`iteratedGradient` at {lean}`m`. -/
 theorem iteratedGradient_iteratedLineDerivL (k i : ℕ) (m : Fin i → E)
     (u : Wkp mu Omega p (k + 1 + i)) :
     iteratedGradient k (iteratedLineDerivL (k + 1) i m u) =
@@ -174,8 +186,8 @@ theorem iteratedGradient_iteratedLineDerivL (k i : ℕ) (m : Fin i → E)
   iteratedGradient_iteratedLineDerivL_of_value_eq k i m
     (value_toOrderL (Nat.add_right_comm k i 1).le u).symm
 
-/-- Differentiating `i` times in a repeated direction `h` contracts the `i` outermost slots of
-`iteratedGradient` at `h`. -/
+/-- Differentiating {lean}`i` times in a repeated direction {lean}`h` contracts the {lean}`i`
+outermost slots of {name}`iteratedGradient` at {lean}`h`. -/
 theorem iteratedGradient_iteratedLineDerivL_const (k : ℕ) (h : E) (i : ℕ)
     (u : Wkp mu Omega p (k + 1 + i)) :
     iteratedGradient k (iteratedLineDerivL (k + 1) i (fun _ => h) u) =
@@ -185,8 +197,8 @@ theorem iteratedGradient_iteratedLineDerivL_const (k : ℕ) (h : E) (i : ℕ)
 
 /-! ### Full symmetry of weak derivatives at arbitrary order -/
 
-/-- Tuple evaluation of `iteratedGradient j u` in `Lᵖ(Ω)` is invariant under every
-permutation of the `j + 1` directions. -/
+/-- Tuple evaluation of {lean}`iteratedGradient j u` in $`L^p(\Omega)` is invariant under every
+permutation of the $`j + 1` directions. -/
 theorem evalTupleL_compLp_iteratedGradient_comp_perm (j : ℕ) (u : Wkp mu Omega p (j + 1))
     (m : Fin (j + 1) → E) (σ : Equiv.Perm (Fin (j + 1))) :
     (IteratedGradient.evalTupleL j (m ∘ σ)).compLp (iteratedGradient j u) =
@@ -197,10 +209,11 @@ theorem evalTupleL_compLp_iteratedGradient_comp_perm (j : ℕ) (u : Wkp mu Omega
   rw [hσ, ← iteratedLineDerivZeroL_succ_eq_evalTupleL_compLp, iteratedLineDerivZeroL_comp_perm]
   conv_rhs => rw [hm, ← iteratedLineDerivZeroL_succ_eq_evalTupleL_compLp]
 
-/-- **Weak derivatives of arbitrary order are symmetric almost everywhere.** For every
-`u ∈ W^{j+1,p}(Ω)`, at almost every `x ∈ Ω` and for every permutation
-`σ : Equiv.Perm (Fin (j + 1))`, the scalar continuous multilinear map attached to
-`iteratedGradient j u x` is invariant under `domDomCongr σ`. -/
+/-- *Weak derivatives of arbitrary order are symmetric almost everywhere.* For every
+$`u \in W^{j+1,p}(\Omega)`, at almost every $`x \in \Omega` and for every permutation
+{lean}`∀ σ : Equiv.Perm (Fin (j + 1)), σ = σ`, the scalar continuous multilinear map attached to
+$`\operatorname{iteratedGradient}(j, u, x)` is invariant under
+$`\operatorname{domDomCongr}(\sigma)`. -/
 theorem domDomCongr_toContinuousMultilinearMapₗᵢ_iteratedGradient_ae (j : ℕ)
     (u : Wkp mu Omega p (j + 1)) :
     ∀ᵐ x ∂mu.restrict Omega, ∀ σ : Equiv.Perm (Fin (j + 1)),

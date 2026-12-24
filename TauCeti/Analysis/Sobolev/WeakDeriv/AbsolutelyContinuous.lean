@@ -7,35 +7,38 @@ module
 
 public import TauCeti.Analysis.Sobolev.WeakDeriv.Interval
 import Mathlib.Analysis.Calculus.Deriv.Shift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak derivatives of absolutely continuous curves
 
 An interval integrable almost-everywhere derivative of an absolutely continuous curve in a real
 Banach space is its weak derivative on the open interval
-(`AbsolutelyContinuousOnInterval.hasWeakLineDerivOn_of_ae_hasDerivAt`). In a finite-dimensional
-space the classical derivative always qualifies
-(`AbsolutelyContinuousOnInterval.hasWeakLineDerivOn`), and so it does in a space with the
+({forward}`AbsolutelyContinuousOnInterval.hasWeakLineDerivOn_of_ae_hasDerivAt`). In a
+finite-dimensional space the classical derivative always qualifies
+({forward}`AbsolutelyContinuousOnInterval.hasWeakLineDerivOn`), and so it does in a space with the
 Radon–Nikodým property, see
-`AbsolutelyContinuousOnInterval.hasWeakLineDerivOn_of_hasRNP`. Together with the
-continuous-representative theorem, this gives the one-dimensional identification of weakly
-differentiable functions with absolutely continuous representatives.
+{name (scope := "TauCeti.MeasureTheory.VectorMeasure.RadonNikodymProperty.AbsolutelyContinuousCurve")}`AbsolutelyContinuousOnInterval.hasWeakLineDerivOn_of_hasRNP`.
+Together with the continuous-representative theorem, this gives the one-dimensional identification
+of weakly differentiable functions with absolutely continuous representatives.
 
-Testing this weak derivative against the restriction of a function `φ` on a real normed space `E`
-to a line `t ↦ x + t • v` gives the integration by parts formula along the line,
-`∫ ∂ᵥφ (x + t • v) • u (x + t • v) dt = -∫ φ (x + t • v) • ∂ᵥu (x + t • v) dt`, whenever the
-restriction of `u` to the line is absolutely continuous on an interval containing the support of
-the restriction of `φ`. Integrated over a family of parallel lines, this is how maps that are
-absolutely continuous on lines are shown to be weakly differentiable.
+Testing this weak derivative against the restriction of a function $`\varphi` on a real normed space
+$`E` to a line $`t \mapsto x + t \cdot v` gives the integration by parts formula along the line,
+$`\int \partial_v \varphi(x + t \cdot v) \cdot u(x + t \cdot v)\, dt = -\int \varphi(x + t \cdot v) \cdot \partial_v u(x + t \cdot v)\, dt`,
+whenever the restriction of $`u` to the line is absolutely continuous on an interval containing the
+support of the restriction of $`\varphi`. Integrated over a family of parallel lines, this is how
+maps that are absolutely continuous on lines are shown to be weakly differentiable.
 
 The proof uses the fundamental theorem of calculus for absolutely continuous curves with an
 interval integrable derivative in
-`TauCeti.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun` and the existing
+{module}`TauCeti.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun` and the existing
 weak derivative of an integral primitive.
 
 ## References
 
-* G. Leoni, *A First Course in Sobolev Spaces*, Theorem 7.13.
+* G. Leoni, _A First Course in Sobolev Spaces_, Theorem 7.13.
 -/
 
 public section
@@ -50,8 +53,8 @@ section Banach
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F] {a b : ℝ}
   {f V : ℝ → F}
 
-/-- An interval integrable almost-everywhere derivative `V` of an absolutely continuous curve in a
-real Banach space is its weak derivative on the open interval. -/
+/-- An interval integrable almost-everywhere derivative {lean}`V` of an absolutely continuous curve
+in a real Banach space is its weak derivative on the open interval. -/
 theorem hasWeakLineDerivOn_of_ae_hasDerivAt (hf : AbsolutelyContinuousOnInterval f a b)
     (hV : ∀ᵐ t, t ∈ uIoc a b → HasDerivAt f (V t) t) (hVi : IntervalIntegrable V volume a b) :
     TauCeti.HasWeakLineDerivOn volume ⟨Ioo a b, isOpen_Ioo⟩ f V 1 := by
@@ -92,11 +95,13 @@ theorem hasWeakLineDerivOn (hf : AbsolutelyContinuousOnInterval f a b) :
   filter_upwards [hf.boundedVariationOn.ae_differentiableAt_of_mem_uIcc] with t ht hmem
   exact (ht (uIoc_subset_uIcc hmem)).hasDerivAt
 
-/-- **Integration by parts along a line.** Let `u : E → F` and `φ : E → ℝ`. If the restriction
-`t ↦ u (x + t • v)` of `u` to the line through `x` in the direction `v` is absolutely continuous on
-`[a, b]`, and the restriction `t ↦ φ (x + t • v)` of `φ` is smooth with support in `(a, b)`, then
-`∫ ∂ᵥφ (x + t • v) • u (x + t • v) dt = -∫ φ (x + t • v) • ∂ᵥu (x + t • v) dt`, where
-`∂ᵥ = lineDeriv ℝ · · v` is the derivative along `v`. -/
+/-- *Integration by parts along a line.* Let $`u : E \to F` and $`\varphi : E \to \mathbb{R}`. If
+the restriction $`t \mapsto u (x + t \cdot v)` of {lean}`u` to the line through {lean}`x` in the
+direction {lean}`v` is absolutely continuous on $`[a, b]`, and the restriction
+$`t \mapsto \varphi (x + t \cdot v)` of {lean}`φ` is smooth with support in $`(a, b)`, then
+$`\int \partial_v \varphi(x + t \cdot v) \cdot u(x + t \cdot v)\, dt = -\int \varphi(x + t \cdot v) \cdot \partial_v u(x + t \cdot v)\, dt`,
+where $`\partial_v = \operatorname{lineDeriv}(\mathbb{R}, \cdot, \cdot, v)` is the derivative along
+{lean}`v`. -/
 theorem integral_lineDeriv_smul_eq_neg_integral_smul_lineDeriv {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] {u : E → F} {φ : E → ℝ} {x v : E}
     (hu : AbsolutelyContinuousOnInterval (fun t ↦ u (x + t • v)) a b)

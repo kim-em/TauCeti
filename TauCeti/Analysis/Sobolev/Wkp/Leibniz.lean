@@ -17,62 +17,75 @@ import TauCeti.Analysis.Sobolev.Wkp.MeyersSerrin
 import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.MeasureTheory.Function.LpSeminorm.ContinuousOn
 import TauCeti.MeasureTheory.Function.LpSeminorm.LpNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Leibniz rule for the weak gradient and the weak Hessian
 
-Let `ζ` be a smooth function on a finite-dimensional real inner product space. This file computes
-the recorded weak derivatives of any Sobolev function whose value is `ζ u`:
+Let $`\zeta` be a smooth function on a finite-dimensional real inner product space. This file
+computes the recorded weak derivatives of any Sobolev function whose value is $`\zeta u`:
 
-* if `u, w ∈ W^{1,p}(Ω)` and `w = ζ u` almost everywhere on `Ω`, then
-  `∇w = ζ ∇u + u ∇ζ` (`TauCeti.Wkp.iteratedGradient_zero_ae_eq_of_value_ae_eq_mul`);
-* if `u, w ∈ W^{2,p}(Ω)` and `w = ζ u` almost everywhere on `Ω`, then the weak Hessian is
+* if $`u, w \in W^{1,p}(\Omega)` and $`w = \zeta u` almost everywhere on $`\Omega`, then
+  $`\nabla w = \zeta \nabla u + u \nabla\zeta`
+  ({forward}`TauCeti.Wkp.iteratedGradient_zero_ae_eq_of_value_ae_eq_mul`);
+* if $`u, w \in W^{2,p}(\Omega)` and $`w = \zeta u` almost everywhere on $`\Omega`, then the weak
+  Hessian is
 
-  `D²w = ζ D²u + ∇ζ ⊗ ∇u + ∇u ⊗ ∇ζ + u D²ζ`
+  $`D^2w = \zeta D^2u + \nabla\zeta \otimes \nabla u + \nabla u \otimes \nabla\zeta + u D^2\zeta`
 
-  (`TauCeti.Wkp.iteratedGradient_one_ae_eq_of_value_ae_eq_mul`), where `D²w` is
-  `TauCeti.Wkp.iteratedGradient 1 w`, a field of endomorphisms of `E`, and `a ⊗ b` denotes the
-  rank-one map `v ↦ ⟪a, v⟫ b`. The remainder `∇ζ ⊗ ∇u + ∇u ⊗ ∇ζ + u D²ζ`
-  (`TauCeti.leibnizRemainder`) is at most
-  `2 ‖∇ζ‖ ‖∇u‖ + ‖D²ζ‖ |u|` pointwise in operator norm (`TauCeti.norm_leibnizRemainder_le`), and it
-  vanishes off the support of `ζ` (`TauCeti.leibnizRemainder_eq_zero_of_notMem_tsupport`).
-* consequently `‖D²w - ζ D²u‖ ≤ 2 c₁ ‖∇u‖ + c₂ ‖u‖` for `‖∇ζ‖ ≤ c₁`, `‖D²ζ‖ ≤ c₂`
-  (`TauCeti.Wkp.norm_iteratedGradient_one_sub_toLp_le_of_value_ae_eq_mul`), and for a cutoff `ζ`
-  with `|ζ| ≤ 1`, `‖D²w‖ ≤ ‖D²u‖ + 2 c₁ ‖∇u‖ + c₂ ‖u‖`
-  (`TauCeti.Wkp.norm_iteratedGradient_one_le_of_value_ae_eq_mul`).
+  ({forward}`TauCeti.Wkp.iteratedGradient_one_ae_eq_of_value_ae_eq_mul`), where $`D^2w` is
+  {name}`TauCeti.Wkp.iteratedGradient` of order $`1` applied to $`w`, a field of endomorphisms of
+  $`E`, and $`a \otimes b` denotes the rank-one map $`v \mapsto \langle a, v\rangle b`. The
+  remainder $`\nabla\zeta \otimes \nabla u + \nabla u \otimes \nabla\zeta + u D^2\zeta`
+  ({forward}`TauCeti.leibnizRemainder`) is at most
+  $`2 \|\nabla\zeta\| \|\nabla u\| + \|D^2\zeta\| |u|` pointwise in operator norm
+  ({forward}`TauCeti.norm_leibnizRemainder_le`), and it vanishes off the support of $`\zeta`
+  ({forward}`TauCeti.leibnizRemainder_eq_zero_of_notMem_tsupport`).
+* consequently $`\|D^2w - \zeta D^2u\| \le 2 c_1 \|\nabla u\| + c_2 \|u\|` for
+  $`\|\nabla\zeta\| \le c_1`, $`\|D^2\zeta\| \le c_2`
+  ({forward}`TauCeti.Wkp.norm_iteratedGradient_one_sub_toLp_le_of_value_ae_eq_mul`), and for a
+  cutoff $`\zeta` with $`|\zeta| \le 1`, $`\|D^2w\| \le \|D^2u\| + 2 c_1 \|\nabla u\| + c_2 \|u\|`
+  ({forward}`TauCeti.Wkp.norm_iteratedGradient_one_le_of_value_ae_eq_mul`).
 
-Nothing is assumed about `ζ` beyond smoothness, nor about `Ω` beyond openness: the formulas follow
-from uniqueness of weak derivatives, so they hold for every `w` with value `ζ u`, however it was
-produced. When `ζ` has compact support in `Ω` and `p < ∞`, such a `w` exists in `W^{k,p}_0(Ω)` by
-`TauCeti.Wkp.exists_mem_wkp0Submodule_value_ae_eq_mul`.
+Nothing is assumed about $`\zeta` beyond smoothness, nor about $`\Omega` beyond openness: the
+formulas follow from uniqueness of weak derivatives, so they hold for every $`w` with value
+$`\zeta u`, however it was produced. When $`\zeta` has compact support in $`\Omega` and
+$`p < \infty`, such a $`w` exists in $`W^{k,p}_0(\Omega)` by
+{name}`TauCeti.Wkp.exists_mem_wkp0Submodule_value_ae_eq_mul`.
 
-Such a `w` also exists in `W^{k,p}(Ω)` whenever `ζ` is `Cᵏ` on a set of unique
-differentiability, for instance an open set, containing the compact set `closure Ω`
-(`TauCeti.Wkp.exists_value_ae_eq_mul_of_contDiffOn`), for every `1 ≤ p ≤ ∞`. The factor need
-not be differentiable away from `closure Ω`: this is the form in which the derivatives of a
-coefficient field of class `C^{k+1}` on a larger domain act on Sobolev functions on a compactly
-contained subdomain. On an arbitrary open `Ω`, such a `w` exists in `W^{k,p}(Ω)` whenever `ζ` has
-compact support (`TauCeti.Wkp.exists_value_ae_eq_mul_of_hasCompactSupport`); the support may meet
-`∂Ω`, which is the situation of a cutoff near a boundary point.
+Such a $`w` also exists in $`W^{k,p}(\Omega)` whenever $`\zeta` is $`C^k` on a set of unique
+differentiability, for instance an open set, containing the compact set
+$`\operatorname{closure}(\Omega)` ({forward}`TauCeti.Wkp.exists_value_ae_eq_mul_of_contDiffOn`), for
+every $`1 \le p \le \infty`. The factor need not be differentiable away from
+$`\operatorname{closure}(\Omega)`: this is the form in which the derivatives of a coefficient field
+of class $`C^{k+1}` on a larger domain act on Sobolev functions on a compactly contained subdomain.
+On an arbitrary open $`\Omega`, such a $`w` exists in $`W^{k,p}(\Omega)` whenever $`\zeta` has
+compact support ({forward}`TauCeti.Wkp.exists_value_ae_eq_mul_of_hasCompactSupport`); the support
+may meet $`\partial\Omega`, which is the situation of a cutoff near a boundary point.
 
-The Hessian formula is what localizes a second-order estimate. Writing `L = ∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼ`, it
-gives `L(ζ u) = ζ L u + (terms in ∇u and u)`, so an estimate for compactly supported functions,
-applied to `ζ u`, controls `ζ D²u` by `ζ L u` and lower-order norms of `u`. In that form, for `ζ`
-compactly supported with `‖∇ζ‖ ≤ M₁` and `‖D²ζ‖ ≤ M₂`, the remainder is an element `T` of `Lᵖ`
-vanishing off the support of `ζ` with `‖T‖ ≤ 2 M₁ ‖∇u‖ + M₂ ‖u‖`, and `‖ζ D²u‖ = ‖D²w - T‖`
-(`TauCeti.Wkp.exists_iteratedGradient_one_ae_eq_smul_add_of_value_ae_eq_mul`). For `U ⊆ Ω` open
-of finite measure, `ζ` compactly supported in `U` and `q ≤ p` finite, the product `ζ u` lies in
-`W^{2,q}_0(U)` with weak Hessian `ζ D²u + T`
-(`TauCeti.Wkp.exists_mem_wkp0Submodule_iteratedGradient_ae_eq`), and the remainder lies in `Lᵖ(U)`
-with `‖T‖ ≤ 2 M₁ ‖∇u‖ + M₂ ‖u‖` (`TauCeti.Wkp.memLp_leibnizRemainder_and_lpNorm_le`). For `ζ`
-compactly supported in a set `K ⊆ Ω` and `p < ∞`, the product `ζ u`, extended by zero, lies in
-`W^{2,p}(E)` with value `1_K ζ u` and weak Hessian `1_Ω (ζ D²u + T)`
-(`TauCeti.Wkp.exists_value_ae_eq_indicator_mul`).
+The Hessian formula is what localizes a second-order estimate. Writing
+$`L = \sum_{ij} a_{ij} \partial_i \partial_j`, it gives
+$`L(\zeta u) = \zeta L u + (\text{terms in } \nabla u \text{ and } u)`, so an estimate for compactly
+supported functions, applied to $`\zeta u`, controls $`\zeta D^2u` by $`\zeta L u` and lower-order
+norms of $`u`. In that form, for $`\zeta` compactly supported with $`\|\nabla\zeta\| \le M_1` and
+$`\|D^2\zeta\| \le M_2`, the remainder is an element $`T` of $`L^p` vanishing off the support of
+$`\zeta` with $`\|T\| \le 2 M_1 \|\nabla u\| + M_2 \|u\|`, and $`\|\zeta D^2u\| = \|D^2w - T\|`
+({forward}`TauCeti.Wkp.exists_iteratedGradient_one_ae_eq_smul_add_of_value_ae_eq_mul`). For
+$`U \subseteq \Omega` open of finite measure, $`\zeta` compactly supported in $`U` and $`q \le p`
+finite, the product $`\zeta u` lies in $`W^{2,q}_0(U)` with weak Hessian $`\zeta D^2u + T`
+({forward}`TauCeti.Wkp.exists_mem_wkp0Submodule_iteratedGradient_ae_eq`), and the remainder lies in
+$`L^p(U)` with $`\|T\| \le 2 M_1 \|\nabla u\| + M_2 \|u\|`
+({forward}`TauCeti.Wkp.memLp_leibnizRemainder_and_lpNorm_le`). For $`\zeta` compactly supported in a
+set $`K \subseteq \Omega` and $`p < \infty`, the product $`\zeta u`, extended by zero, lies in
+$`W^{2,p}(E)` with value $`1_K \zeta u` and weak Hessian $`1_\Omega (\zeta D^2u + T)`
+({forward}`TauCeti.Wkp.exists_value_ae_eq_indicator_mul`).
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, §5.2.3, Theorem 1(iv).
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* L. C. Evans, _Partial Differential Equations_, §5.2.3, Theorem 1(iv).
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   proof of Theorem 9.11.
 -/
 
@@ -86,20 +99,22 @@ section LeibnizRemainder
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
 
-/-- The Leibniz remainder `∇ζ ⊗ v + v ⊗ ∇ζ + s D²ζ` at `x` of the weak Hessian of `ζ u`, for
-`v = ∇u(x)` and `s = u(x)` (`TauCeti.Wkp.iteratedGradient_one_ae_eq_of_value_ae_eq_mul`), where
-`a ⊗ b` is the rank-one map `w ↦ ⟪a, w⟫ b`. -/
+/-- The Leibniz remainder $`\nabla\zeta \otimes v + v \otimes \nabla\zeta + s D^2\zeta` at {lean}`x`
+of the weak Hessian of $`\zeta u`, for $`v = \nabla u(x)` and $`s = u(x)`
+({forward}`TauCeti.Wkp.iteratedGradient_one_ae_eq_of_value_ae_eq_mul`), where $`a \otimes b` is the
+rank-one map $`w \mapsto \langle a, w\rangle b`. -/
 noncomputable def leibnizRemainder (zeta : E → ℝ) (v : E) (s : ℝ) (x : E) : E →L[ℝ] E :=
   (innerSL ℝ (∇ zeta x)).smulRight v + (innerSL ℝ v).smulRight (∇ zeta x) + s • fderiv ℝ (∇ zeta) x
 
-/-- The defining formula `∇ζ ⊗ v + v ⊗ ∇ζ + s D²ζ` of the Leibniz remainder. -/
+/-- The defining formula $`\nabla\zeta \otimes v + v \otimes \nabla\zeta + s D^2\zeta` of the
+Leibniz remainder. -/
 theorem leibnizRemainder_def (zeta : E → ℝ) (v : E) (s : ℝ) (x : E) :
     leibnizRemainder zeta v s x = (innerSL ℝ (∇ zeta x)).smulRight v +
       (innerSL ℝ v).smulRight (∇ zeta x) + s • fderiv ℝ (∇ zeta) x :=
   (rfl)
 
-/-- The Leibniz remainder `∇ζ ⊗ v + v ⊗ ∇ζ + s D²ζ` is at most `2 ‖∇ζ‖ ‖v‖ + ‖D²ζ‖ |s|` in
-operator norm. -/
+/-- The Leibniz remainder $`\nabla\zeta \otimes v + v \otimes \nabla\zeta + s D^2\zeta` is at most
+$`2 \|\nabla\zeta\| \|v\| + \|D^2\zeta\| |s|` in operator norm. -/
 theorem norm_leibnizRemainder_le (zeta : E → ℝ) (v : E) (s : ℝ) (x : E) :
     ‖leibnizRemainder zeta v s x‖ ≤ 2 * ‖∇ zeta x‖ * ‖v‖ + ‖fderiv ℝ (∇ zeta) x‖ * ‖s‖ := by
   refine norm_add₃_le.trans (le_of_eq ?_)
@@ -107,7 +122,8 @@ theorem norm_leibnizRemainder_le (zeta : E → ℝ) (v : E) (s : ℝ) (x : E) :
     innerSL_apply_norm, innerSL_apply_norm, norm_smul]
   ring
 
-/-- The Leibniz remainder `∇ζ ⊗ v + v ⊗ ∇ζ + s D²ζ` vanishes off the support of `ζ`. -/
+/-- The Leibniz remainder $`\nabla\zeta \otimes v + v \otimes \nabla\zeta + s D^2\zeta` vanishes off
+the support of $`\zeta`. -/
 theorem leibnizRemainder_eq_zero_of_notMem_tsupport {zeta : E → ℝ} {x : E}
     (hx : x ∉ tsupport zeta) (v : E) (s : ℝ) : leibnizRemainder zeta v s x = 0 := by
   have hs0 := tsupport_iteratedGradientChain_subset zeta 0
@@ -129,8 +145,9 @@ variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpa
   [FiniteDimensional ℝ E] [BorelSpace E] {mu : Measure E} [mu.IsAddHaarMeasure]
   {Omega : Opens E} {p : ENNReal} [Fact (1 ≤ p)] {zeta : E → ℝ}
 
-/-- **The Leibniz rule for the weak gradient.** If `u, w ∈ W^{1,p}(Ω)` and `w = ζ u` almost
-everywhere on `Ω` for a smooth `ζ`, then `∇w = ζ ∇u + u ∇ζ` almost everywhere on `Ω`. -/
+/-- *The Leibniz rule for the weak gradient.* If $`u, w \in W^{1,p}(\Omega)` and $`w = \zeta u`
+almost everywhere on $`\Omega` for a smooth $`\zeta`, then
+$`\nabla w = \zeta \nabla u + u \nabla\zeta` almost everywhere on $`\Omega`. -/
 theorem iteratedGradient_zero_ae_eq_of_value_ae_eq_mul (hzeta : ContDiff ℝ ∞ zeta)
     {u w : Wkp mu Omega p 1}
     (hw : (value 1 w : E → ℝ) =ᵐ[mu.restrict Omega] fun x => zeta x * value 1 u x) :
@@ -141,14 +158,15 @@ theorem iteratedGradient_zero_ae_eq_of_value_ae_eq_mul (hzeta : ContDiff ℝ ∞
   filter_upwards [(hasWeakFDerivOn_value w).ae_eq h] with x hx
   exact innerSL_inj.1 hx
 
-/-- **The Leibniz rule for the weak Hessian.** If `u, w ∈ W^{2,p}(Ω)` and `w = ζ u` almost
-everywhere on `Ω` for a smooth `ζ`, then almost everywhere on `Ω`
+/-- *The Leibniz rule for the weak Hessian.* If $`u, w \in W^{2,p}(\Omega)` and $`w = \zeta u`
+almost everywhere on $`\Omega` for a smooth $`\zeta`, then almost everywhere on $`\Omega`
 
-`D²w = ζ D²u + ∇ζ ⊗ ∇u + ∇u ⊗ ∇ζ + u D²ζ`,
+$`D^2w = \zeta D^2u + \nabla\zeta \otimes \nabla u + \nabla u \otimes \nabla\zeta + u D^2\zeta`,
 
-where `D²` is the weak Hessian `TauCeti.Wkp.iteratedGradient 1`, `∇u` is the weak gradient
-`TauCeti.Wkp.iteratedGradient 0 (TauCeti.Wkp.lowerOrder 1 u)`, and `a ⊗ b` is the rank-one map
-`v ↦ ⟪a, v⟫ b`; the last three terms form the Leibniz remainder `TauCeti.leibnizRemainder`. -/
+where $`D^2` is the weak Hessian {name}`TauCeti.Wkp.iteratedGradient` of order $`1`, $`\nabla u` is
+the weak gradient {lean}`TauCeti.Wkp.iteratedGradient 0 (TauCeti.Wkp.lowerOrder 1 u)`, and
+$`a \otimes b` is the rank-one map $`v \mapsto \langle a, v\rangle b`; the last three terms form the
+Leibniz remainder {name}`TauCeti.leibnizRemainder`. -/
 theorem iteratedGradient_one_ae_eq_of_value_ae_eq_mul (hzeta : ContDiff ℝ ∞ zeta)
     {u w : Wkp mu Omega p 2}
     (hw : (value 2 w : E → ℝ) =ᵐ[mu.restrict Omega] fun x => zeta x * value 2 u x) :
@@ -168,10 +186,10 @@ theorem iteratedGradient_one_ae_eq_of_value_ae_eq_mul (hzeta : ContDiff ℝ ∞ 
   simp only [hx, Pi.add_apply, value_succ, hfd, leibnizRemainder_def]
   abel
 
-/-- **The Leibniz remainder of a product is measurable.** If `u, w ∈ W^{2,p}(Ω)` and `w = ζ u`
-almost everywhere on `Ω` for a smooth `ζ`, then the Leibniz remainder
-`∇ζ ⊗ ∇u + ∇u ⊗ ∇ζ + u D²ζ` is almost everywhere strongly measurable on `Ω`: it is
-`D²w - ζ D²u`. -/
+/-- *The Leibniz remainder of a product is measurable.* If $`u, w \in W^{2,p}(\Omega)` and
+$`w = \zeta u` almost everywhere on $`\Omega` for a smooth $`\zeta`, then the Leibniz remainder
+$`\nabla\zeta \otimes \nabla u + \nabla u \otimes \nabla\zeta + u D^2\zeta` is almost everywhere
+strongly measurable on $`\Omega`: it is $`D^2w - \zeta D^2u`. -/
 theorem aestronglyMeasurable_leibnizRemainder_of_value_ae_eq_mul (hzeta : ContDiff ℝ ∞ zeta)
     {u w : Wkp mu Omega p 2}
     (hw : (value 2 w : E → ℝ) =ᵐ[mu.restrict Omega] fun x => zeta x * value 2 u x) :
@@ -184,11 +202,11 @@ theorem aestronglyMeasurable_leibnizRemainder_of_value_ae_eq_mul (hzeta : ContDi
   filter_upwards [iteratedGradient_one_ae_eq_of_value_ae_eq_mul hzeta hw] with x hx
   rw [Pi.sub_apply, hx, Pi.smul_apply', add_sub_cancel_left]
 
-/-- **The weak Hessian of a product, minus the principal part.** If `u, w ∈ W^{2,p}(Ω)` and
-`w = ζ u` almost everywhere on `Ω` for a smooth `ζ` with `‖∇ζ‖ ≤ c₁` and `‖D²ζ‖ ≤ c₂`, and
-`ζ D²u ∈ Lᵖ(Ω)`, then
+/-- *The weak Hessian of a product, minus the principal part.* If $`u, w \in W^{2,p}(\Omega)` and
+$`w = \zeta u` almost everywhere on $`\Omega` for a smooth $`\zeta` with $`\|\nabla\zeta\| \le c_1`
+and $`\|D^2\zeta\| \le c_2`, and $`\zeta D^2u \in L^p(\Omega)`, then
 
-`‖D²w - ζ D²u‖ ≤ 2 c₁ ‖∇u‖ + c₂ ‖u‖`. -/
+$`\|D^2w - \zeta D^2u\| \le 2 c_1 \|\nabla u\| + c_2 \|u\|`. -/
 theorem norm_iteratedGradient_one_sub_toLp_le_of_value_ae_eq_mul {u w : Wkp mu Omega p 2}
     {c₁ c₂ : ℝ} (hzeta : ContDiff ℝ ∞ zeta) (hg : ∀ x, ‖∇ zeta x‖ ≤ c₁)
     (hh : ∀ x, ‖fderiv ℝ (∇ zeta) x‖ ≤ c₂)
@@ -205,10 +223,11 @@ theorem norm_iteratedGradient_one_sub_toLp_le_of_value_ae_eq_mul {u w : Wkp mu O
   rw [h1, Pi.sub_apply, h2, h3, add_sub_cancel_left]
   exact (norm_leibnizRemainder_le zeta _ _ x).trans (by gcongr <;> apply_assumption)
 
-/-- **The weak Hessian of a cutoff.** If `u, w ∈ W^{2,p}(Ω)` and `w = η u` almost everywhere on `Ω`
-for a smooth `η` with `|η| ≤ 1`, `‖∇η‖ ≤ c₁` and `‖D²η‖ ≤ c₂`, then
+/-- *The weak Hessian of a cutoff.* If $`u, w \in W^{2,p}(\Omega)` and $`w = \eta u` almost
+everywhere on $`\Omega` for a smooth $`\eta` with $`|\eta| \le 1`, $`\|\nabla\eta\| \le c_1` and
+$`\|D^2\eta\| \le c_2`, then
 
-`‖D²w‖ ≤ ‖D²u‖ + 2 c₁ ‖∇u‖ + c₂ ‖u‖`. -/
+$`\|D^2w\| \le \|D^2u\| + 2 c_1 \|\nabla u\| + c_2 \|u\|`. -/
 theorem norm_iteratedGradient_one_le_of_value_ae_eq_mul {u w : Wkp mu Omega p 2} {c₁ c₂ : ℝ}
     (hzeta : ContDiff ℝ ∞ zeta) (habs : ∀ x, |zeta x| ≤ 1)
     (hg : ∀ x, ‖∇ zeta x‖ ≤ c₁) (hh : ∀ x, ‖fderiv ℝ (∇ zeta) x‖ ≤ c₂)
@@ -230,10 +249,11 @@ theorem norm_iteratedGradient_one_le_of_value_ae_eq_mul {u w : Wkp mu Omega p 2}
   exact h.trans
     (add_le_add hzun (norm_iteratedGradient_one_sub_toLp_le_of_value_ae_eq_mul hzeta hg hh hzu hw))
 
-/-- **The Leibniz remainder in `Lᵖ`.** For `u ∈ W^{2,p}(Ω)`, an open `U ⊆ Ω` and a smooth `ζ` with
-`‖∇ζ‖ ≤ M₁` and `‖D²ζ‖ ≤ M₂`, the Leibniz remainder `T = ∇ζ ⊗ ∇u + ∇u ⊗ ∇ζ + u D²ζ`
-(`TauCeti.leibnizRemainder`), when measurable, lies in `Lᵖ(U)` with
-`‖T‖ ≤ 2 M₁ ‖∇u‖ + M₂ ‖u‖`. -/
+/-- *The Leibniz remainder in $`L^p`.* For $`u \in W^{2,p}(\Omega)`, an open $`U \subseteq \Omega`
+and a smooth $`\zeta` with $`\|\nabla\zeta\| \le M_1` and $`\|D^2\zeta\| \le M_2`, the Leibniz
+remainder $`T = \nabla\zeta \otimes \nabla u + \nabla u \otimes \nabla\zeta + u D^2\zeta`
+({name}`TauCeti.leibnizRemainder`), when measurable, lies in $`L^p(U)` with
+$`\|T\| \le 2 M_1 \|\nabla u\| + M_2 \|u\|`. -/
 theorem memLp_leibnizRemainder_and_lpNorm_le {U : Opens E} (hU : U ≤ Omega) {M₁ M₂ : ℝ}
     (hM₁ : ∀ x, ‖∇ zeta x‖ ≤ M₁) (hM₂ : ∀ x, ‖fderiv ℝ (∇ zeta) x‖ ≤ M₂) (u : Wkp mu Omega p 2)
     (hT : AEStronglyMeasurable (fun x =>
@@ -269,14 +289,15 @@ theorem memLp_leibnizRemainder_and_lpNorm_le {U : Opens E} (hU : U ≤ Omega) {M
       (ae_of_all _ fun x => ?_))
     rw [norm_mul, Real.norm_of_nonneg hM₂0, norm_norm]
 
-/-- **The Leibniz remainder of a cutoff in `Lᵖ`.** Let `ζ` be smooth with
-`‖∇ζ‖ ≤ M₁` and `‖D²ζ‖ ≤ M₂`, and let `u, w ∈ W^{2,p}(Ω)` with `w = ζ u` almost everywhere on `Ω`.
-Then `D²w = ζ D²u + T` for some `T ∈ Lᵖ(Ω)` that vanishes off the support of `ζ` and satisfies
-`‖T‖ ≤ 2 M₁ ‖∇u‖ + M₂ ‖u‖`, where `∇u` is the weak gradient
-`TauCeti.Wkp.iteratedGradient 0 (TauCeti.Wkp.lowerOrder 1 u)`; in particular
-`‖ζ D²u‖_{Lᵖ(Ω)} = ‖D²w - T‖`. This is the form in which the
-Leibniz rule `TauCeti.Wkp.iteratedGradient_one_ae_eq_of_value_ae_eq_mul` enters the localization
-of second-order estimates. -/
+/-- *The Leibniz remainder of a cutoff in $`L^p`.* Let $`\zeta` be smooth with
+$`\|\nabla\zeta\| \le M_1` and $`\|D^2\zeta\| \le M_2`, and let $`u, w \in W^{2,p}(\Omega)` with
+$`w = \zeta u` almost everywhere on $`\Omega`. Then $`D^2w = \zeta D^2u + T` for some
+$`T \in L^p(\Omega)` that vanishes off the support of $`\zeta` and satisfies
+$`\|T\| \le 2 M_1 \|\nabla u\| + M_2 \|u\|`, where $`\nabla u` is the weak gradient
+{lean}`TauCeti.Wkp.iteratedGradient 0 (TauCeti.Wkp.lowerOrder 1 u)`; in particular
+$`\|\zeta D^2u\|_{L^p(\Omega)} = \|D^2w - T\|`. This is the form in which the Leibniz rule
+{name}`TauCeti.Wkp.iteratedGradient_one_ae_eq_of_value_ae_eq_mul` enters the localization of
+second-order estimates. -/
 theorem exists_iteratedGradient_one_ae_eq_smul_add_of_value_ae_eq_mul (hzeta : ContDiff ℝ ∞ zeta)
     {M₁ M₂ : ℝ} (hM₁ : ∀ x, ‖∇ zeta x‖ ≤ M₁)
     (hM₂ : ∀ x, ‖fderiv ℝ (∇ zeta) x‖ ≤ M₂) {u w : Wkp mu Omega p 2}
@@ -314,10 +335,12 @@ theorem exists_iteratedGradient_one_ae_eq_smul_add_of_value_ae_eq_mul (hzeta : C
   · exact norm_iteratedGradient_one_sub_toLp_le_of_value_ae_eq_mul hzeta hM₁ hM₂ hζH hw
   · rw [sub_sub_cancel, Lp.norm_toLp, toReal_eLpNorm]
 
-/-- **The cutoff of a `W^{2,p}` function in `W^{2,q}_0`.** On an open set `U ⊆ Ω` of finite
-measure, for `q ≤ p` with `q < ∞` and a smooth `ζ` with compact support in `U`, the product `ζ u`
-of `u ∈ W^{2,p}(Ω)` lies in `W^{2,q}_0(U)`, with weak Hessian `ζ D²u + T` for the Leibniz
-remainder `T = ∇ζ ⊗ ∇u + ∇u ⊗ ∇ζ + u D²ζ` (`TauCeti.leibnizRemainder`). -/
+/-- *The cutoff of a $`W^{2,p}` function in $`W^{2,q}_0`.* On an open set $`U \subseteq \Omega` of
+finite measure, for $`q \le p` with $`q < \infty` and a smooth $`\zeta` with compact support in
+{lean}`U`, the product $`\zeta u` of $`u \in W^{2,p}(\Omega)` lies in $`W^{2,q}_0(U)`, with weak
+Hessian $`\zeta D^2u + T` for the Leibniz remainder
+$`T = \nabla\zeta \otimes \nabla u + \nabla u \otimes \nabla\zeta + u D^2\zeta`
+({name}`TauCeti.leibnizRemainder`). -/
 theorem exists_mem_wkp0Submodule_iteratedGradient_ae_eq {q : ENNReal} [Fact (1 ≤ q)]
     (hqp : q ≤ p) (hq : q ≠ ⊤) {U : Opens E} (hU : U ≤ Omega) (hUfin : mu U ≠ ⊤)
     (hzeta : ContDiff ℝ ∞ zeta) (hcpt : HasCompactSupport zeta) (hzetaU : tsupport zeta ⊆ U)
@@ -344,10 +367,11 @@ theorem exists_mem_wkp0Submodule_iteratedGradient_ae_eq {q : ENNReal} [Fact (1 �
     with x h1 h2 h3 h4
   rw [h1, h2, h3, h4]
 
-/-- **The cutoff of a `W^{2,p}` function, extended by zero.** For `p < ∞` and a smooth `ζ` with
-compact support in a set `K ⊆ Ω`, some `w ∈ W^{2,p}(E)` has value `1_K ζ u` and weak Hessian
-`1_Ω (ζ D²u + T)`, where `T = ∇ζ ⊗ ∇u + ∇u ⊗ ∇ζ + u D²ζ` is the Leibniz remainder
-(`TauCeti.leibnizRemainder`); the remainder is measurable on `Ω`. -/
+/-- *The cutoff of a $`W^{2,p}` function, extended by zero.* For $`p < \infty` and a smooth $`\zeta`
+with compact support in a set $`K \subseteq \Omega`, some $`w \in W^{2,p}(E)` has value
+$`1_K \zeta u` and weak Hessian $`1_\Omega (\zeta D^2u + T)`, where
+$`T = \nabla\zeta \otimes \nabla u + \nabla u \otimes \nabla\zeta + u D^2\zeta` is the Leibniz
+remainder ({name}`TauCeti.leibnizRemainder`); the remainder is measurable on $`\Omega`. -/
 theorem exists_value_ae_eq_indicator_mul (hp_top : p ≠ ⊤) {K : Set E}
     (hKΩ : K ⊆ Omega) (hzeta : ContDiff ℝ ∞ zeta) (hcpt : HasCompactSupport zeta)
     (hts : tsupport zeta ⊆ K) (u : Wkp mu Omega p 2) :
@@ -387,16 +411,17 @@ theorem exists_value_ae_eq_indicator_mul (hp_top : p ≠ ⊤) {K : Set E}
     · rw [Set.indicator_of_notMem hxΩ, Set.indicator_of_notMem hxΩ]
   · exact aestronglyMeasurable_leibnizRemainder_of_value_ae_eq_mul hzeta hwv
 
-/-- **Multiplication by a `Cᵏ` function in `W^{k,p}`.** Let `Ω` have compact closure inside a set
-`U` of unique differentiability, for instance an open set. If `ψ` is `Cᵏ` on `U` and
-`u ∈ W^{k,p}(Ω)`, then `ψ u` lies in `W^{k,p}(Ω)`: some element of `W^{k,p}(Ω)` has value `ψ u`
-almost everywhere on `Ω`.
+/-- *Multiplication by a $`C^k` function in $`W^{k,p}`.* Let $`\Omega` have compact closure inside a
+set {lean}`U` of unique differentiability, for instance an open set. If $`\psi` is $`C^k` on
+{lean}`U` and $`u \in W^{k,p}(\Omega)`, then $`\psi u` lies in $`W^{k,p}(\Omega)`: some element of
+$`W^{k,p}(\Omega)` has value $`\psi u` almost everywhere on $`\Omega`.
 
-The hypothesis asks for as many derivatives of `ψ` as the Sobolev order. No bound on `ψ` or its
-derivatives is assumed: they are bounded on the compact set `closure Ω`, so this is a case of
-`TauCeti.Wkp.exists_value_ae_eq_mul_of_bddDerivOn`. The set `U` need not be open, so `ψ` may be
-`Cᵏ` only up to the boundary of `Ω`, as for the chart reading of a smooth function on a manifold
-with boundary. On `Ω` the derivative of `ψ` within `U` is its derivative. -/
+The hypothesis asks for as many derivatives of $`\psi` as the Sobolev order. No bound on $`\psi` or
+its derivatives is assumed: they are bounded on the compact set $`\operatorname{closure}(\Omega)`,
+so this is a case of {name}`TauCeti.Wkp.exists_value_ae_eq_mul_of_bddDerivOn`. The set {lean}`U`
+need not be open, so $`\psi` may be $`C^k` only up to the boundary of $`\Omega`, as for the chart
+reading of a smooth function on a manifold with boundary. On $`\Omega` the derivative of $`\psi`
+within {lean}`U` is its derivative. -/
 theorem exists_value_ae_eq_mul_of_contDiffOn {U : Set E} (hU : UniqueDiffOn ℝ U)
     (hΩ : IsCompact (closure (Omega : Set E))) (hΩU : closure (Omega : Set E) ⊆ U) (k : ℕ)
     {psi : E → ℝ} (hpsi : ContDiffOn ℝ k psi U) (u : Wkp mu Omega p k) :
@@ -405,10 +430,10 @@ theorem exists_value_ae_eq_mul_of_contDiffOn {U : Set E} (hU : UniqueDiffOn ℝ 
   exists_value_ae_eq_mul_of_bddDerivOn
     (hpsi.bddDerivOn_of_isCompact_closure hU Omega.isOpen hΩ hΩU) u
 
-/-- **Multiplication by a compactly supported smooth function in `W^{k,p}`.** If `ψ` is smooth with
-compact support and `u ∈ W^{k,p}(Ω)`, then `ψ u` lies in `W^{k,p}(Ω)`: some element of
-`W^{k,p}(Ω)` has value `ψ u` almost everywhere on `Ω`. The open set `Ω` is arbitrary, and the
-support of `ψ` may meet `∂Ω`. -/
+/-- *Multiplication by a compactly supported smooth function in $`W^{k,p}`.* If $`\psi` is smooth
+with compact support and $`u \in W^{k,p}(\Omega)`, then $`\psi u` lies in $`W^{k,p}(\Omega)`: some
+element of $`W^{k,p}(\Omega)` has value $`\psi u` almost everywhere on $`\Omega`. The open set
+$`\Omega` is arbitrary, and the support of $`\psi` may meet $`\partial\Omega`. -/
 theorem exists_value_ae_eq_mul_of_hasCompactSupport (k : ℕ) {psi : E → ℝ}
     (hpsi : ContDiff ℝ ∞ psi) (hcpt : HasCompactSupport psi) (u : Wkp mu Omega p k) :
     ∃ w : Wkp mu Omega p k, (value k w : E → ℝ) =ᵐ[mu.restrict Omega]

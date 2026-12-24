@@ -19,55 +19,61 @@ import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import TauCeti.MeasureTheory.Constructions.HaarToSphere
 import Mathlib.MeasureTheory.Group.Integral
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# A `W^{1,2}` function on the disc with no continuous boundary value
+# A $`W^{1,2}` function on the disc with no continuous boundary value
 
-On the unit disc `D ⊆ ℂ` let
+On the unit disc $`D \subseteq \mathbb{C}` let
 
-`f(z) = log log (4 / ‖1 - z‖)`
+$`f(z) = \log \log (4 / \|1 - z\|)`
 
-(`TauCeti.logLogTraceExample`). On `D` the distance `r = ‖1 - z‖` lies in `(0, 2)`, so
-`log (4 / r) > log 2 > 0` and `f` is smooth on `D` (`TauCeti.contDiffOn_logLogTraceExample`).
-Its gradient has size at most `1 / (r log (4 / r))`, and in polar coordinates about `1`
+({forward}`TauCeti.logLogTraceExample`). On $`D` the distance $`r = \|1 - z\|` lies in $`(0, 2)`, so
+$`\log (4 / r) > \log 2 > 0` and $`f` is smooth on $`D`
+({forward}`TauCeti.contDiffOn_logLogTraceExample`). Its gradient has size at most
+$`1 / (r \log (4 / r))`, and in polar coordinates about $`1`
 
-`∫₀² r · (r log (4 / r))⁻² dr = ∫₀² dr / (r log² (4 / r)) = 1 / log 2 < ∞`,
+$`\int_0^2 r \cdot (r \log (4 / r))^{-2} \, dr = \int_0^2 \frac{dr}{r \log^2 (4 / r)} = 1 / \log 2 < \infty`,
 
-since `1 / log (4 / r)` is an antiderivative vanishing at `r = 0`. The function itself grows only
-like `log log (1 / r)`. Hence `f` and `∇f` lie in `L²(D)`
-(`TauCeti.memLp_logLogTraceExample`, `TauCeti.memLp_gradient_logLogTraceExample`) and `f`
-defines an element of `W^{1,2}(D)`. On the other hand `f(z) → ∞` as `z → 1` inside `D`
-(`TauCeti.tendsto_logLogTraceExample`), so no function equal to `f` almost everywhere on `D` is
-continuous at `1` relative to the closed disc
-(`TauCeti.not_continuousWithinAt_of_ae_eq_logLogTraceExample`).
+since $`1 / \log (4 / r)` is an antiderivative vanishing at $`r = 0`. The function itself grows only
+like $`\log \log (1 / r)`. Hence $`f` and $`\nabla f` lie in $`L^2(D)`
+({forward}`TauCeti.memLp_logLogTraceExample`, {forward}`TauCeti.memLp_gradient_logLogTraceExample`)
+and $`f` defines an element of $`W^{1,2}(D)`. On the other hand $`f(z) \to \infty` as $`z \to 1`
+inside $`D` ({forward}`TauCeti.tendsto_logLogTraceExample`), so no function equal to $`f` almost
+everywhere on $`D` is continuous at $`1` relative to the closed disc
+({forward}`TauCeti.not_continuousWithinAt_of_ae_eq_logLogTraceExample`).
 
-`TauCeti.W1p.exists_logLogTraceExample` packages the two halves: there is an element of
-`W^{1,2}(D)` with value `f` and weak gradient `∇f`, none of whose representatives is continuous
-at the boundary point `1`. So for `k = 1`, `p = 2` (where `kp ≤ 2`) a boundary condition on
-`W^{1,2}(D)` cannot be imposed pointwise and has to be read through a trace.
+{forward}`TauCeti.W1p.exists_logLogTraceExample` packages the two halves: there is an element of
+$`W^{1,2}(D)` with value $`f` and weak gradient $`\nabla f`, none of whose representatives is
+continuous at the boundary point $`1`. So for $`k = 1`, $`p = 2` (where $`kp \le 2`) a boundary
+condition on $`W^{1,2}(D)` cannot be imposed pointwise and has to be read through a trace.
 
 ## Implementation notes
 
-The constant `4` matters. With `log log (2 / ‖1 - z‖)` the inner logarithm vanishes at the
-boundary point `z = -1`, where `‖1 - z‖ = 2`; near `-1` the gradient is comparable to the inverse
-of the distance to the tangent line of the circle, which is not square integrable over the disc.
-Any constant larger than `2` keeps `log (C / ‖1 - z‖)` bounded below on `D`, and `4` is the
-simplest choice.
+The constant $`4` matters. With $`\log \log (2 / \|1 - z\|)` the inner logarithm vanishes at the
+boundary point $`z = -1`, where $`\|1 - z\| = 2`; near $`-1` the gradient is comparable to the
+inverse of the distance to the tangent line of the circle, which is not square integrable over the
+disc. Any constant larger than $`2` keeps $`\log (C / \|1 - z\|)` bounded below on $`D`, and $`4` is
+the simplest choice.
 
 All integrability statements are reduced to one-variable integrals by
-`TauCeti.integrableOn_fun_norm_sub_addHaar`, Mathlib's polar formula
-`integrableOn_fun_norm_addHaar` translated to the singularity `1`. The radial calculus of
-`log log (4 / r)` on `(0, 2)` shares `Real.hasDerivAt_log_log_const_div` and
-`Real.tendsto_log_log_const_div_nhdsNE_zero` with the interior example `TauCeti.logLogInterior`;
-the planar integrability bounds `TauCeti.integrableOn_mul_log_log_const_div_pow` and
-`TauCeti.integrableOn_mul_inv_mul_log_const_div_sq` are used here.
+{name}`TauCeti.integrableOn_fun_norm_sub_addHaar`, Mathlib's polar formula
+{name (full := MeasureTheory.integrableOn_fun_norm_addHaar)}`integrableOn_fun_norm_addHaar`
+translated to the singularity $`1`. The radial calculus of $`\log \log (4 / r)` on $`(0, 2)` shares
+{name}`Real.hasDerivAt_log_log_const_div` and {name}`Real.tendsto_log_log_const_div_nhdsNE_zero`
+with the interior example
+{name (scope := "TauCeti.Analysis.Sobolev.Local.LogLogExample")}`TauCeti.logLogInterior`; the planar
+integrability bounds {name}`TauCeti.integrableOn_mul_log_log_const_div_pow` and
+{name}`TauCeti.integrableOn_mul_inv_mul_log_const_div_sq` are used here.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Appendix B
-  (Sobolev spaces, the borderline case `kp = n` of the Sobolev embedding).
-* L. C. Evans, *Partial Differential Equations*, §5.6.3 (the example `log log (1 / |x|)` of an
-  unbounded `W^{1,n}` function).
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Appendix B
+  (Sobolev spaces, the borderline case $`kp = n` of the Sobolev embedding).
+* L. C. Evans, _Partial Differential Equations_, §5.6.3 (the example $`\log \log (1 / |x|)` of an
+  unbounded $`W^{1,n}` function).
 -/
 
 public section
@@ -79,16 +85,17 @@ namespace TauCeti
 open Filter MeasureTheory Metric Set TopologicalSpace
 open scoped ContDiff Gradient Topology
 
-/-- The function `f(z) = log log (4 / ‖1 - z‖)`. On the unit disc it is smooth and lies in
-`W^{1,2}`, but it tends to `∞` at the boundary point `1`. -/
+/-- The function $`f(z) = \log \log (4 / \|1 - z\|)`. On the unit disc it is smooth and lies in
+$`W^{1,2}`, but it tends to $`\infty` at the boundary point $`1`. -/
 def logLogTraceExample (z : ℂ) : ℝ :=
   Real.log (Real.log (4 / ‖1 - z‖))
 
-/-- The defining formula of `TauCeti.logLogTraceExample`. -/
+/-- The defining formula of {name}`TauCeti.logLogTraceExample`. -/
 theorem logLogTraceExample_def (z : ℂ) :
     logLogTraceExample z = Real.log (Real.log (4 / ‖1 - z‖)) := (rfl)
 
-/-- The radial profile `r ↦ log log (4 / r)` of `TauCeti.logLogTraceExample` about `1`. -/
+/-- The radial profile $`r \mapsto \log \log (4 / r)` of {name}`TauCeti.logLogTraceExample` about
+$`1`. -/
 private def profile (r : ℝ) : ℝ :=
   Real.log (Real.log (4 / r))
 
@@ -96,7 +103,7 @@ private theorem logLogTraceExample_eq (z : ℂ) : logLogTraceExample z = profile
   rw [logLogTraceExample_def, norm_sub_rev]
   rfl
 
-/-- On the unit disc the distance to `1` lies in `(0, 2)`. -/
+/-- On the unit disc the distance to $`1` lies in $`(0, 2)`. -/
 private theorem norm_sub_one_mem {z : ℂ} (hz : z ∈ ball (0 : ℂ) 1) :
     0 < ‖z - 1‖ ∧ ‖z - 1‖ < 2 := by
   rw [mem_ball_zero_iff] at hz
@@ -106,7 +113,7 @@ private theorem norm_sub_one_mem {z : ℂ} (hz : z ∈ ball (0 : ℂ) 1) :
   · calc ‖z - 1‖ ≤ ‖z‖ + ‖(1 : ℂ)‖ := norm_sub_le _ _
       _ < 2 := by rw [norm_one]; linarith
 
-/-- The function `f(z) = log log (4 / ‖1 - z‖)` is smooth on the unit disc. -/
+/-- The function $`f(z) = \log \log (4 / \|1 - z\|)` is smooth on the unit disc. -/
 theorem contDiffOn_logLogTraceExample : ContDiffOn ℝ ∞ logLogTraceExample (ball 0 1) := by
   intro z hz
   obtain ⟨h0, h2⟩ := norm_sub_one_mem hz
@@ -120,7 +127,7 @@ theorem contDiffOn_logLogTraceExample : ContDiffOn ℝ ∞ logLogTraceExample (b
     hd.log (by rw [hr]; positivity)
   exact (hl.log (by rw [hr]; exact (Real.log_div_pos h0 (by linarith)).ne')).contDiffWithinAt
 
-/-- The classical gradient of `f` has size at most `(r log (4 / r))⁻¹`, `r = ‖z - 1‖`. -/
+/-- The classical gradient of $`f` has size at most $`(r \log (4 / r))^{-1}`, $`r = \|z - 1\|`. -/
 private theorem norm_gradient_logLogTraceExample_le {z : ℂ} (hz : z ∈ ball (0 : ℂ) 1) :
     ‖∇ logLogTraceExample z‖ ≤ (‖z - 1‖ * Real.log (4 / ‖z - 1‖))⁻¹ := by
   obtain ⟨h0, h2⟩ := norm_sub_one_mem hz
@@ -141,7 +148,7 @@ private theorem norm_gradient_logLogTraceExample_le {z : ℂ} (hz : z ∈ ball (
       ≤ (‖z - 1‖ * Real.log (4 / ‖z - 1‖))⁻¹ * 1 := by gcongr
     _ = _ := mul_one _
 
-/-- The function `f(z) = log log (4 / ‖1 - z‖)` is square integrable on the unit disc. -/
+/-- The function $`f(z) = \log \log (4 / \|1 - z\|)` is square integrable on the unit disc. -/
 theorem memLp_logLogTraceExample :
     MemLp logLogTraceExample 2 (volume.restrict (ball (0 : ℂ) 1)) := by
   refine (memLp_two_iff_integrable_sq
@@ -155,7 +162,7 @@ theorem memLp_logLogTraceExample :
       integrableOn_mul_log_log_const_div_pow 2 (by norm_num : (2 : ℝ) < 4)
   exact h.mono_set (ball_subset_ball' (by norm_num))
 
-/-- The classical gradient of `f(z) = log log (4 / ‖1 - z‖)` is square integrable on the unit
+/-- The classical gradient of $`f(z) = \log \log (4 / \|1 - z\|)` is square integrable on the unit
 disc. -/
 theorem memLp_gradient_logLogTraceExample :
     MemLp (∇ logLogTraceExample) 2 (volume.restrict (ball (0 : ℂ) 1)) := by
@@ -174,8 +181,8 @@ theorem memLp_gradient_logLogTraceExample :
   rw [Real.norm_of_nonneg (sq_nonneg _)]
   exact pow_le_pow_left₀ (norm_nonneg _) (norm_gradient_logLogTraceExample_le hz) 2
 
-/-- The function `f(z) = log log (4 / ‖1 - z‖)` tends to `∞` at the boundary point `1` of the
-unit disc. -/
+/-- The function $`f(z) = \log \log (4 / \|1 - z\|)` tends to $`\infty` at the boundary point $`1`
+of the unit disc. -/
 theorem tendsto_logLogTraceExample :
     Tendsto logLogTraceExample (𝓝[ball 0 1] 1) atTop := by
   have hr : Tendsto (fun z : ℂ => ‖z - 1‖) (𝓝[ball 0 1] 1) (𝓝[>] 0) :=
@@ -187,8 +194,8 @@ theorem tendsto_logLogTraceExample :
   rw [logLogTraceExample_eq]
   rfl
 
-/-- No function equal almost everywhere on the unit disc to `f(z) = log log (4 / ‖1 - z‖)` is
-continuous at `1` relative to the closed disc. -/
+/-- No function equal almost everywhere on the unit disc to $`f(z) = \log \log (4 / \|1 - z\|)` is
+continuous at $`1` relative to the closed disc. -/
 theorem not_continuousWithinAt_of_ae_eq_logLogTraceExample {g : ℂ → ℝ}
     (hg : g =ᵐ[volume.restrict (ball (0 : ℂ) 1)] logLogTraceExample) :
     ¬ ContinuousWithinAt g (closedBall 0 1) 1 :=
@@ -196,10 +203,10 @@ theorem not_continuousWithinAt_of_ae_eq_logLogTraceExample {g : ℂ → ℝ}
     (by rw [closure_ball (0 : ℂ) one_ne_zero]; simp) ball_subset_closedBall
     tendsto_logLogTraceExample (disjoint_nhds_atTop _) hg
 
-/-- **`W^{1,2}` functions on the disc need not have continuous boundary values.** The function
-`f(z) = log log (4 / ‖1 - z‖)` defines an element of `W^{1,2}` of the unit disc, with weak
+/-- *$`W^{1,2}` functions on the disc need not have continuous boundary values.* The function
+$`f(z) = \log \log (4 / \|1 - z\|)` defines an element of $`W^{1,2}` of the unit disc, with weak
 gradient its classical gradient, and no representative of it is continuous at the boundary
-point `1` relative to the closed disc. -/
+point $`1` relative to the closed disc. -/
 theorem W1p.exists_logLogTraceExample :
     ∃ U : W1p volume ⟨ball (0 : ℂ) 1, isOpen_ball⟩ 2,
       W1p.value U =ᵐ[volume.restrict (ball (0 : ℂ) 1)] logLogTraceExample ∧

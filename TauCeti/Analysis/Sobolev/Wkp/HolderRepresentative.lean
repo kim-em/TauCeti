@@ -12,43 +12,47 @@ import TauCeti.Analysis.Holder.Jet.Bounds
 import TauCeti.Analysis.Normed.Module.Multilinear.Basic
 import TauCeti.Analysis.Sobolev.Wkp.LineDeriv.Basic
 import TauCeti.Analysis.Sobolev.WeakDeriv.Classical
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hölder derivatives from Hölder representatives
 
-Let `Ω` be an open subset of a finite-dimensional real inner product space `F`, and suppose that
-for every `k`, each `u ∈ W^{k+1,p}(Ω)` agrees almost everywhere on `Ω` with an `α`-Hölder function
-on `closure Ω`, depending linearly and boundedly on `u` (a Morrey embedding of every order). Then
-for every `j`, each `u ∈ W^{j+1,p}(Ω)` agrees almost everywhere on `Ω` with a function `g` that is
-`Cʲ` on `Ω`, whose derivatives of every order `i ≤ j` are bounded and `α`-Hölder on `Ω`, with
-bounds linear in the norm of `u`. No boundedness or boundary regularity of `Ω` is assumed beyond
-the existence of the embeddings; the Lipschitz-domain case is
-`TauCeti.Wkp.exists_contDiffOn_holderOnWith_iteratedFDeriv_of_isLipschitzDomain`.
-On the whole space the representative lies in the Banach space `C_b^{j,α}(F)` of
-`TauCeti.CkHolderSpace`, and depends linearly and boundedly on `u`
-(`TauCeti.Wkp.toCkHolderSpaceL`).
+Let $`\Omega` be an open subset of a finite-dimensional real inner product space $`F`, and suppose
+that for every $`k`, each $`u \in W^{k+1,p}(\Omega)` agrees almost everywhere on $`\Omega` with an
+$`\alpha`-Hölder function on $`\operatorname{closure}(\Omega)`, depending linearly and boundedly on
+$`u` (a Morrey embedding of every order). Then for every $`j`, each $`u \in W^{j+1,p}(\Omega)`
+agrees almost everywhere on $`\Omega` with a function $`g` that is $`C^j` on $`\Omega`, whose
+derivatives of every order $`i \le j` are bounded and $`\alpha`-Hölder on $`\Omega`, with bounds
+linear in the norm of $`u`. No boundedness or boundary regularity of $`\Omega` is assumed beyond the
+existence of the embeddings; the Lipschitz-domain case is
+{name (scope := "TauCeti.Analysis.Sobolev.LipschitzDomain.Wkp.ContDiff")}`TauCeti.Wkp.exists_contDiffOn_holderOnWith_iteratedFDeriv_of_isLipschitzDomain`.
+On the whole space the representative lies in the Banach space $`C_b^{j,\alpha}(F)` of
+{name}`TauCeti.CkHolderSpace`, and depends linearly and boundedly on $`u`
+({forward}`TauCeti.Wkp.toCkHolderSpaceL`).
 
 ## Method
 
-The induction on `j` is that of the interior statement
-`TauCeti.Wkp.exists_contDiffOn_ae_eq_of_forall_zeroAtInfty`: for `u ∈ W^{j+2,p}(Ω)`, the weak
-derivatives of `u` along an orthonormal basis lie in `W^{j+1,p}(Ω)`, and depend boundedly on `u`
-(`TauCeti.Wkp.lineDerivL`), so by induction they have representatives with the required bounds.
-They assemble into a continuous weak derivative of the Hölder representative of `u`, which is
-therefore its classical derivative.
+The induction on $`j` is that of the interior statement
+{name (scope := "TauCeti.Analysis.Sobolev.Wkp.ContDiffRepresentative")}`TauCeti.Wkp.exists_contDiffOn_ae_eq_of_forall_zeroAtInfty`:
+for $`u \in W^{j+2,p}(\Omega)`, the weak derivatives of $`u` along an orthonormal basis lie in
+$`W^{j+1,p}(\Omega)`, and depend boundedly on $`u` ({name}`TauCeti.Wkp.lineDerivL`), so by induction
+they have representatives with the required bounds. They assemble into a continuous weak derivative
+of the Hölder representative of $`u`, which is therefore its classical derivative.
 
 ## Main declarations
 
-* `TauCeti.Wkp.exists_contDiffOn_holderOnWith_iteratedFDeriv_of_forall_holderSpaceL`: Hölder
-  bounds for all derivatives of a representative, from Hölder representatives at every order.
-* `TauCeti.Wkp.toCkHolderSpaceL`: on the whole space, the resulting embedding
-  `W^{j+1,p}(F) → C_b^{j,α}(F)` as a continuous linear map, characterised by
-  `TauCeti.Wkp.toCkHolderSpaceL_eq_iff`.
+* {forward}`TauCeti.Wkp.exists_contDiffOn_holderOnWith_iteratedFDeriv_of_forall_holderSpaceL`:
+  Hölder bounds for all derivatives of a representative, from Hölder representatives at every order.
+* {forward}`TauCeti.Wkp.toCkHolderSpaceL`: on the whole space, the resulting embedding
+  $`W^{j+1,p}(F) \to C_b^{j,\alpha}(F)` as a continuous linear map, characterised by
+  {forward}`TauCeti.Wkp.toCkHolderSpaceL_eq_iff`.
 
 ## References
 
-* R. A. Adams, J. J. F. Fournier, *Sobolev Spaces*, 2nd ed., Theorem 4.12, Part II.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed.,
+* R. A. Adams, J. J. F. Fournier, _Sobolev Spaces_, 2nd ed., Theorem 4.12, Part II.
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed.,
   Theorem B.1.11.
 -/
 
@@ -66,8 +70,9 @@ variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDim
 
 namespace Wkp
 
-/-- A Hölder representative on `closure Ω`, depending boundedly on `u`, gives a function on `F`
-equal almost everywhere on `Ω` to `u`, bounded and Hölder on `Ω` with constants `‖T‖ ‖u‖`. -/
+/-- A Hölder representative on $`\operatorname{closure}(\Omega)`, depending boundedly on {lean}`u`,
+gives a function on {lean}`F` equal almost everywhere on {lean}`Ω` to {lean}`u`, bounded and Hölder
+on {lean}`Ω` with constants $`\|T\| \|u\|`. -/
 private theorem exists_holderOnWith_of_holderSpaceL {Ω : Opens F} {p : ℝ≥0∞} [Fact (1 ≤ p)]
     {α : ℝ≥0} {k : ℕ} (T : Wkp volume Ω p k →L[ℝ] HolderSpace α (closure (Ω : Set F)) ℝ)
     (hT : ∀ u, ∀ᵐ x ∂volume, ∀ hx : x ∈ Ω, T u ⟨x, subset_closure hx⟩ = value k u x)
@@ -90,12 +95,14 @@ private theorem exists_holderOnWith_of_holderSpaceL {Ω : Opens F} {p : ℝ≥0�
     gcongr
     exact_mod_cast T.le_opNNNorm u
 
-/-- **Hölder derivatives from Hölder representatives at every order.** Let `Ω` be an open subset
-of `F` and `0 < α`. Suppose that for every `k`, each `u ∈ W^{k+1,p}(Ω)` agrees almost everywhere
-on `Ω` with an `α`-Hölder function on `closure Ω`, depending linearly and boundedly on `u`. Then
-for every `j` there is a constant `K` such that each `u ∈ W^{j+1,p}(Ω)` agrees almost everywhere on
-`Ω` with a function `g` that is `Cʲ` on `Ω`, and whose derivatives of order `i ≤ j` are bounded by
-`K ‖u‖` and `α`-Hölder with constant `K ‖u‖` on `Ω`. -/
+/-- *Hölder derivatives from Hölder representatives at every order.* Let {lean}`Ω` be an open subset
+of {lean}`F` and $`0 < \alpha`. Suppose that for every $`k`, each $`u \in W^{k+1,p}(\Omega)` agrees
+almost everywhere on {lean}`Ω` with an {lean}`α`-Hölder function on
+$`\operatorname{closure}(\Omega)`, depending linearly and boundedly on $`u`. Then for every
+{lean}`j` there is a constant $`K` such that each $`u \in W^{j+1,p}(\Omega)` agrees almost
+everywhere on {lean}`Ω` with a function $`g` that is $`C^j` on {lean}`Ω`, and whose derivatives of
+order $`i \le j` are bounded by $`K \|u\|` and {lean}`α`-Hölder with constant $`K \|u\|` on
+{lean}`Ω`. -/
 theorem exists_contDiffOn_holderOnWith_iteratedFDeriv_of_forall_holderSpaceL {Ω : Opens F}
     {p : ℝ≥0∞} [Fact (1 ≤ p)] {α : ℝ≥0} (hα : 0 < α)
     (hM : ∀ k : ℕ, ∃ T : Wkp volume Ω p (k + 1) →L[ℝ] HolderSpace α (closure (Ω : Set F)) ℝ,
@@ -198,8 +205,8 @@ variable {p : ℝ≥0∞} [Fact (1 ≤ p)] {α : ℝ≥0} (hα : 0 < α)
 include hα hM
 
 /-- On the whole space, the representative of
-`exists_contDiffOn_holderOnWith_iteratedFDeriv_of_forall_holderSpaceL` lies in `C_b^{j,α}(F)`,
-with norm at most `(j + 2) K ‖u‖`. -/
+{name}`exists_contDiffOn_holderOnWith_iteratedFDeriv_of_forall_holderSpaceL` lies in
+$`C_b^{j,\alpha}(F)`, with norm at most $`(j + 2) K \|u\|`. -/
 private theorem exists_ckHolderSpace (j : ℕ) :
     ∃ K : ℝ≥0, ∀ u : Wkp volume (⊤ : Opens F) p (j + 1), ∃ f : CkHolderSpace j α F ℝ,
       (value (j + 1) u : F → ℝ) =ᵐ[volume] f ∧ ‖f‖ ≤ (j + 2) * K * ‖u‖ := by
@@ -219,7 +226,8 @@ private theorem exists_ckHolderSpace (j : ℕ) :
   push_cast
   ring
 
-/-- The representative of `u` in `C_b^{j,α}(F)`, chosen by `exists_ckHolderSpace`. -/
+/-- The representative of {lean}`u` in $`C_b^{j,\alpha}(F)`, chosen by {name}`exists_ckHolderSpace`.
+-/
 private def ckHolderRepresentative (j : ℕ) (u : Wkp volume (⊤ : Opens F) p (j + 1)) :
     CkHolderSpace j α F ℝ :=
   ((exists_ckHolderSpace hα hM j).choose_spec u).choose
@@ -234,8 +242,8 @@ private theorem norm_ckHolderRepresentative_le (j : ℕ)
     ‖ckHolderRepresentative hα hM j u‖ ≤ (j + 2) * (exists_ckHolderSpace hα hM j).choose * ‖u‖ :=
   ((exists_ckHolderSpace hα hM j).choose_spec u).choose_spec.2
 
-/-- The representative of `u` is the only element of `C_b^{j,α}(F)` agreeing almost everywhere
-with `u`. -/
+/-- The representative of {lean}`u` is the only element of $`C_b^{j,\alpha}(F)` agreeing almost
+everywhere with {lean}`u`. -/
 private theorem ckHolderRepresentative_eq_of_ae_eq (j : ℕ)
     {u : Wkp volume (⊤ : Opens F) p (j + 1)} {f : CkHolderSpace j α F ℝ}
     (h : (value (j + 1) u : F → ℝ) =ᵐ[volume] f) : ckHolderRepresentative hα hM j u = f :=
@@ -243,12 +251,13 @@ private theorem ckHolderRepresentative_eq_of_ae_eq (j : ℕ)
     (CkHolderSpace.contDiff _).continuous (CkHolderSpace.contDiff _).continuous).1 <|
       (value_ae_eq_ckHolderRepresentative hα hM j u).symm.trans h
 
-/-- **The embedding `W^{j+1,p}(F) → C_b^{j,α}(F)` from Hölder representatives.** Suppose that for
-every `k`, each `u ∈ W^{k+1,p}(F)` agrees almost everywhere with an `α`-Hölder function, depending
-linearly and boundedly on `u`. Then every `u ∈ W^{j+1,p}(F)` has a representative that is `Cʲ` with
-bounded derivatives through order `j` and an `α`-Hölder `j`-th derivative. It depends linearly and
-boundedly on `u`, and is the only element of `C_b^{j,α}(F)` agreeing almost everywhere with `u`
-(`TauCeti.Wkp.toCkHolderSpaceL_eq_iff`). -/
+/-- *The embedding $`W^{j+1,p}(F) \to C_b^{j,\alpha}(F)` from Hölder representatives.* Suppose that
+for every $`k`, each $`u \in W^{k+1,p}(F)` agrees almost everywhere with an {lean}`α`-Hölder
+function, depending linearly and boundedly on $`u`. Then every $`u \in W^{j+1,p}(F)` has a
+representative that is $`C^j` with bounded derivatives through order {lean}`j` and an
+{lean}`α`-Hölder {lean}`j`-th derivative. It depends linearly and boundedly on $`u`, and is the only
+element of $`C_b^{j,\alpha}(F)` agreeing almost everywhere with $`u`
+({forward}`TauCeti.Wkp.toCkHolderSpaceL_eq_iff`). -/
 def toCkHolderSpaceL (j : ℕ) : Wkp volume (⊤ : Opens F) p (j + 1) →L[ℝ] CkHolderSpace j α F ℝ :=
   LinearMap.mkContinuous
     { toFun := ckHolderRepresentative hα hM j
@@ -265,12 +274,13 @@ def toCkHolderSpaceL (j : ℕ) : Wkp volume (⊤ : Opens F) p (j + 1) →L[ℝ] 
         rw [h₂, RingHom.id_apply, CkHolderSpace.coe_smul, Pi.smul_apply, Pi.smul_apply, h₁] }
     ((j + 2) * (exists_ckHolderSpace hα hM j).choose) (norm_ckHolderRepresentative_le hα hM j)
 
-/-- The embedding `W^{j+1,p}(F) → C_b^{j,α}(F)` gives a representative of `u`. -/
+/-- The embedding $`W^{j+1,p}(F) \to C_b^{j,\alpha}(F)` gives a representative of {lean}`u`. -/
 theorem value_ae_eq_toCkHolderSpaceL (j : ℕ) (u : Wkp volume (⊤ : Opens F) p (j + 1)) :
     (value (j + 1) u : F → ℝ) =ᵐ[volume] toCkHolderSpaceL hα hM j u :=
   value_ae_eq_ckHolderRepresentative hα hM j u
 
-/-- `toCkHolderSpaceL hα hM j u` is the only element of `C_b^{j,α}(F)` representing `u`. -/
+/-- {lean}`toCkHolderSpaceL hα hM j u` is the only element of $`C_b^{j,\alpha}(F)` representing
+{lean}`u`. -/
 theorem toCkHolderSpaceL_eq_iff (j : ℕ) {u : Wkp volume (⊤ : Opens F) p (j + 1)}
     {f : CkHolderSpace j α F ℝ} :
     toCkHolderSpaceL hα hM j u = f ↔ (value (j + 1) u : F → ℝ) =ᵐ[volume] f :=

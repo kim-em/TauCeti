@@ -8,41 +8,47 @@ module
 public import TauCeti.Analysis.Normed.Operator.Compact.Ehrling
 public import TauCeti.Analysis.Sobolev.Wkp.Local.Compactness
 import TauCeti.Topology.Sets.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rellich compactness and Ehrling's inequality with a common compact support
 
-Let `Ω` be an open subset of a finite-dimensional real inner product space, let `1 ≤ p ≤ ∞` and
-let `l < k` be orders. This file proves the Euclidean Rellich theorem and Ehrling's inequality for
-the weak Sobolev spaces `W^{k,p}(Ω)`, for functions with a common compact support and, on a
-relatively compact open subdomain `V`, with no support condition at all.
+Let $`\Omega` be an open subset of a finite-dimensional real inner product space, let
+$`1 \le p \le \infty` and let $`l < k` be orders. This file proves the Euclidean Rellich theorem and
+Ehrling's inequality for the weak Sobolev spaces $`W^{k,p}(\Omega)`, for functions with a common
+compact support and, on a relatively compact open subdomain $`V`, with no support condition at all.
 
-* On `V`, restriction followed by forgetting the derivatives of order above `l` is compact from
-  `W^{k,p}(Ω)` to `W^{l,p}(V)` (`TauCeti.Wkp.isCompactOperator_restrictL_toOrderL`), and
-  `‖u‖_{W^{l,p}(V)} ≤ ε ‖u‖_{W^{k,p}(Ω)} + C_ε ‖u‖_{Lᵖ(V)}`
-  (`TauCeti.Wkp.exists_norm_restrictL_toOrderL_le`).
-* For a compact `K ⊆ Ω`, a bounded sequence in `W^{k,p}(Ω)` vanishing off `K` has a subsequence
-  converging in `W^{l,p}(Ω)` (`TauCeti.Wkp.exists_subseq_tendsto_toOrderL_of_isCompact`), and
-  every `u ∈ W^{k,p}(Ω)` vanishing off `K` satisfies
-  `‖u‖_{W^{l,p}(Ω)} ≤ ε ‖u‖_{W^{k,p}(Ω)} + C_ε ‖u‖_{Lᵖ(Ω)}`, with `C_ε` depending on `K` but
-  not on `u` (`TauCeti.Wkp.exists_norm_toOrderL_le_of_isCompact`).
+* On $`V`, restriction followed by forgetting the derivatives of order above $`l` is compact from
+  $`W^{k,p}(\Omega)` to $`W^{l,p}(V)` ({forward}`TauCeti.Wkp.isCompactOperator_restrictL_toOrderL`),
+  and $`\|u\|_{W^{l,p}(V)} \le \varepsilon \|u\|_{W^{k,p}(\Omega)} + C_{\varepsilon} \|u\|_{L^p(V)}`
+  ({forward}`TauCeti.Wkp.exists_norm_restrictL_toOrderL_le`).
+* For a compact $`K \subseteq \Omega`, a bounded sequence in $`W^{k,p}(\Omega)` vanishing off $`K`
+  has a subsequence converging in $`W^{l,p}(\Omega)`
+  ({forward}`TauCeti.Wkp.exists_subseq_tendsto_toOrderL_of_isCompact`), and every
+  $`u \in W^{k,p}(\Omega)` vanishing off $`K` satisfies
+  $`\|u\|_{W^{l,p}(\Omega)} \le \varepsilon \|u\|_{W^{k,p}(\Omega)} + C_{\varepsilon} \|u\|_{L^p(\Omega)}`,
+  with $`C_{\varepsilon}` depending on $`K` but not on $`u`
+  ({forward}`TauCeti.Wkp.exists_norm_toOrderL_le_of_isCompact`).
 
-The support condition cannot be dropped on unbounded domains: on `ℝⁿ`, `n ≥ 1`, the translates of a
-fixed nonzero test function are bounded in `W^{k,p}` and have no subsequence converging in `Lᵖ`.
+The support condition cannot be dropped on unbounded domains: on $`\mathbb{R}^n`, $`n \ge 1`, the
+translates of a fixed nonzero test function are bounded in $`W^{k,p}` and have no subsequence
+converging in $`L^p`.
 
 The compactness input is the local Rellich theorem
-`TauCeti.Wkp.isCompactOperator_restrictL_lowerOrderL`, and Ehrling's inequality follows from it by
-the abstract `IsCompactOperator.exists_norm_le_mul_norm_add_mul_norm`. A function vanishing off
-`K ⊆ V` has the same norm on `V` as on `Ω`
-(`TauCeti.Wkp.norm_restrictL_eq_of_value_ae_eq_zero_of_isClosed`), which transfers both statements
-from `V` to `Ω`.
+{name}`TauCeti.Wkp.isCompactOperator_restrictL_lowerOrderL`, and Ehrling's inequality follows from
+it by the abstract {name}`IsCompactOperator.exists_norm_le_mul_norm_add_mul_norm`. A function
+vanishing off $`K \subseteq V` has the same norm on $`V` as on $`\Omega`
+({name}`TauCeti.Wkp.norm_restrictL_eq_of_value_ae_eq_zero_of_isClosed`), which transfers both
+statements from $`V` to $`\Omega`.
 
 ## References
 
-* H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*,
+* H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_,
   Theorem 9.16.
-* R. A. Adams and J. J. F. Fournier, *Sobolev Spaces*, 2nd ed., Theorem 6.3.
-* J.-L. Lions, *Quelques méthodes de résolution des problèmes aux limites non linéaires*,
+* R. A. Adams and J. J. F. Fournier, _Sobolev Spaces_, 2nd ed., Theorem 6.3.
+* J.-L. Lions, _Quelques méthodes de résolution des problèmes aux limites non linéaires_,
   Dunod, 1969, Chapitre 1, Lemme 5.1.
 -/
 
@@ -61,9 +67,9 @@ variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpa
 
 /-! ### Interior statements on a relatively compact subdomain -/
 
-/-- **Local Rellich compactness to every lower order.** For orders `l < k`, restriction to a
-relatively compact open subdomain `V` followed by truncation to order `l` is compact from
-`W^{k,p}(Ω)` to `W^{l,p}(V)`, for every `1 ≤ p ≤ ∞`. -/
+/-- *Local Rellich compactness to every lower order.* For orders $`l < k`, restriction to a
+relatively compact open subdomain {lean}`V` followed by truncation to order {lean}`l` is compact
+from $`W^{k,p}(\Omega)` to $`W^{l,p}(V)`, for every $`1 \le p \le \infty`. -/
 theorem isCompactOperator_restrictL_toOrderL
     (hVc : IsCompact (closure (V : Set E))) (hVO : closure (V : Set E) ⊆ Omega)
     {l k : ℕ} (hlk : l < k) :
@@ -72,9 +78,10 @@ theorem isCompactOperator_restrictL_toOrderL
   rw [← lowerOrderL_comp_toOrderL hlk, ← ContinuousLinearMap.comp_assoc]
   exact (isCompactOperator_restrictL_lowerOrderL hVc hVO l).comp_clm _
 
-/-- **Interior Ehrling inequality.** For orders `l < k`, a relatively compact open subdomain `V`
-of `Ω` and `ε > 0`, there is `C ≥ 0` with
-`‖u‖_{W^{l,p}(V)} ≤ ε ‖u‖_{W^{k,p}(Ω)} + C ‖u‖_{Lᵖ(V)}` for every `u ∈ W^{k,p}(Ω)`. -/
+/-- *Interior Ehrling inequality.* For orders $`l < k`, a relatively compact open subdomain
+{lean}`V` of $`\Omega` and $`\varepsilon > 0`, there is $`C \ge 0` with
+$`\|u\|_{W^{l,p}(V)} \le \varepsilon \|u\|_{W^{k,p}(\Omega)} + C \|u\|_{L^p(V)}` for every
+$`u \in W^{k,p}(\Omega)`. -/
 theorem exists_norm_restrictL_toOrderL_le
     (hVc : IsCompact (closure (V : Set E))) (hVO : closure (V : Set E) ⊆ Omega)
     {l k : ℕ} (hlk : l < k) {ε : ℝ} (hε : 0 < ε) :
@@ -91,15 +98,15 @@ theorem exists_norm_restrictL_toOrderL_le
 
 /-! ### Functions with a common compact support -/
 
-/-- Truncation keeps a function vanishing off `K` vanishing off `K`. -/
+/-- Truncation keeps a function vanishing off {lean}`K` vanishing off {lean}`K`. -/
 private theorem ae_value_toOrderL_eq_zero {K : Set E} {l k : ℕ} (hlk : l ≤ k)
     {u : Wkp mu Omega p k} (hu : ∀ᵐ x ∂mu.restrict (Omega : Set E), x ∉ K → value k u x = 0) :
     ∀ᵐ x ∂mu.restrict (Omega : Set E), x ∉ K → value l (toOrderL hlk u) x = 0 := by
   simpa only [value_toOrderL] using hu
 
-/-- **Rellich compactness with a common compact support.** For a compact `K ⊆ Ω` and orders
-`l < k`, every bounded sequence in `W^{k,p}(Ω)` whose members vanish off `K` has a subsequence
-converging in `W^{l,p}(Ω)`, for every `1 ≤ p ≤ ∞`. -/
+/-- *Rellich compactness with a common compact support.* For a compact $`K \subseteq \Omega` and
+orders $`l < k`, every bounded sequence in $`W^{k,p}(\Omega)` whose members vanish off {lean}`K` has
+a subsequence converging in $`W^{l,p}(\Omega)`, for every $`1 \le p \le \infty`. -/
 theorem exists_subseq_tendsto_toOrderL_of_isCompact {K : Set E} (hK : IsCompact K)
     (hKO : K ⊆ Omega) {l k : ℕ} (hlk : l < k) {u : ℕ → Wkp mu Omega p k} {R : ℝ}
     (hu : ∀ n, ‖u n‖ ≤ R)
@@ -129,10 +136,10 @@ theorem exists_subseq_tendsto_toOrderL_of_isCompact {K : Set E} (hK : IsCompact 
   obtain ⟨w', hw'⟩ := cauchySeq_tendsto_of_complete hcauchy
   exact ⟨w', φ, hφ, hw'⟩
 
-/-- **Ehrling's inequality with a common compact support.** For a compact `K ⊆ Ω`, orders
-`l < k` and `ε > 0`, there is `C ≥ 0` with
-`‖u‖_{W^{l,p}(Ω)} ≤ ε ‖u‖_{W^{k,p}(Ω)} + C ‖u‖_{Lᵖ(Ω)}` for every `u ∈ W^{k,p}(Ω)` vanishing off
-`K`, for every `1 ≤ p ≤ ∞`. -/
+/-- *Ehrling's inequality with a common compact support.* For a compact $`K \subseteq \Omega`,
+orders $`l < k` and $`\varepsilon > 0`, there is $`C \ge 0` with
+$`\|u\|_{W^{l,p}(\Omega)} \le \varepsilon \|u\|_{W^{k,p}(\Omega)} + C \|u\|_{L^p(\Omega)}` for every
+$`u \in W^{k,p}(\Omega)` vanishing off {lean}`K`, for every $`1 \le p \le \infty`. -/
 theorem exists_norm_toOrderL_le_of_isCompact {K : Set E} (hK : IsCompact K) (hKO : K ⊆ Omega)
     {l k : ℕ} (hlk : l < k) {ε : ℝ} (hε : 0 < ε) :
     ∃ C, 0 ≤ C ∧ ∀ u : Wkp mu Omega p k,

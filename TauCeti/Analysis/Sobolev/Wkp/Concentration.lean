@@ -17,77 +17,87 @@ import TauCeti.Analysis.Sobolev.Dilation
 import TauCeti.Analysis.Distribution.TestFunction.Dilation
 import TauCeti.Analysis.Distribution.TestFunction.Translation
 import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Concentrating bumps and the critical Sobolev embedding
 
-Let `E` be a real inner product space of dimension `n ≥ 1` and `Ω ⊆ E` a nonempty open set. In
-the critical case `k = n + l` of the Sobolev embedding theorem, `W^{k,1}(ℝⁿ)` embeds continuously
-into the functions whose derivatives up to order `l` are bounded and continuous, while for
-`k > n + l` the embedding of functions supported in a fixed compact set is compact. This file
-shows that compactness fails in the critical case, already for functions supported in an
-arbitrarily small ball inside `Ω`: the unit ball of `W^{n+l,1}(Ω)` is not relatively compact for
-the uniform norm of the `l`-th derivative.
+Let $`E` be a real inner product space of dimension $`n \ge 1` and $`\Omega \subseteq E` a nonempty
+open set. In the critical case $`k = n + l` of the Sobolev embedding theorem,
+$`W^{k,1}(\mathbb{R}^n)` embeds continuously into the functions whose derivatives up to order $`l`
+are bounded and continuous, while for $`k > n + l` the embedding of functions supported in a fixed
+compact set is compact. This file shows that compactness fails in the critical case, already for
+functions supported in an arbitrarily small ball inside $`\Omega`: the unit ball of
+$`W^{n+l,1}(\Omega)` is not relatively compact for the uniform norm of the $`l`-th derivative.
 
-The example is a concentrating bump. For a smooth compactly supported `φ` and `0 < ε ≤ 1`,
+The example is a concentrating bump. For a smooth compactly supported $`\varphi` and
+$`0 < \varepsilon \le 1`,
 
-`u_ε(x) = ε ^ l φ(ε⁻¹ (x - x₀))`
+$`u_{\varepsilon}(x) = \varepsilon^l \varphi(\varepsilon^{-1} (x - x_0))`
 
-has `l`-th derivative `D^l u_ε(x) = D^l φ(ε⁻¹ (x - x₀))`, of the same uniform norm as `D^l φ`,
-while the `L¹` norm of its `i`-th derivative is `ε ^ (n + l - i)` times that of `D^i φ`. So the
-`W^{n+l,1}` norms stay bounded as `ε → 0`, but the `l`-th derivatives concentrate at `x₀`. Taking
-`ε = θ ^ j` for a small ratio `θ` and evaluating at a point where `D^l φ` does not vanish, the
-`l`-th derivatives of different members of the sequence are a fixed distance apart in the uniform
-norm (`TauCeti.Wkp.exists_seq_norm_ofTestFunctionₗ_le_and_le_norm_iteratedFDeriv_sub`).
+has $`l`-th derivative $`D^l u_{\varepsilon}(x) = D^l \varphi(\varepsilon^{-1} (x - x_0))`, of the
+same uniform norm as $`D^l \varphi`, while the $`L^1` norm of its $`i`-th derivative is
+$`\varepsilon^{n + l - i}` times that of $`D^i \varphi`. So the $`W^{n+l,1}` norms stay bounded as
+$`\varepsilon \to 0`, but the $`l`-th derivatives concentrate at $`x_0`. Taking
+$`\varepsilon = \theta^j` for a small ratio $`\theta` and evaluating at a point where $`D^l \varphi`
+does not vanish, the $`l`-th derivatives of different members of the sequence are a fixed distance
+apart in the uniform norm
+({forward}`TauCeti.Wkp.exists_seq_norm_ofTestFunctionₗ_le_and_le_norm_iteratedFDeriv_sub`).
 
-Consequently no continuous linear map from `W^{n+l,1}(Ω)` to bounded continuous functions that
-sends a test function to its `l`-th derivative is a compact operator
-(`TauCeti.Wkp.not_isCompactOperator_of_apply_ofTestFunctionₗ_eq_iteratedFDeriv`). At `l = 0` this
-says that the critical embedding `W^{n,1}(Ω) → C⁰` is not compact
-(`TauCeti.Wkp.not_isCompactOperator_of_apply_ofTestFunctionₗ_eq`). The construction is local, as
-the bumps live in an arbitrarily small ball inside `Ω`, so it applies to bounded `Ω`; transport to
-compact manifolds is not done here.
+Consequently no continuous linear map from $`W^{n+l,1}(\Omega)` to bounded continuous functions that
+sends a test function to its $`l`-th derivative is a compact operator
+({forward}`TauCeti.Wkp.not_isCompactOperator_of_apply_ofTestFunctionₗ_eq_iteratedFDeriv`). At
+$`l = 0` this says that the critical embedding $`W^{n,1}(\Omega) \to C^0` is not compact
+({forward}`TauCeti.Wkp.not_isCompactOperator_of_apply_ofTestFunctionₗ_eq`). The construction is
+local, as the bumps live in an arbitrarily small ball inside $`\Omega`, so it applies to bounded
+$`\Omega`; transport to compact manifolds is not done here.
 
-The same concentration shows that the Sobolev embedding `W^{1,p}_0(Ω) → L^{p⋆}(Ω)`, where
-`1 ≤ p` and `1/p⋆ + 1/n = 1/p`, is not compact. Here the bumps are
+The same concentration shows that the Sobolev embedding
+$`W^{1,p}_0(\Omega) \to L^{p^\star}(\Omega)`, where $`1 \le p` and $`1/p^\star + 1/n = 1/p`, is not
+compact. Here the bumps are
 
-`u_ε(x) = ε ^ (1 - n / p) φ(ε⁻¹ (x - x₀))`,
+$`u_{\varepsilon}(x) = \varepsilon^{1 - n / p} \varphi(\varepsilon^{-1} (x - x_0))`,
 
-whose gradient has the `Lᵖ` norm of `Dφ` and which have the `L^{p⋆}` norm of `φ`, while their
-`Lᵖ` norm is `ε` times that of `φ`; so the `W^{1,p}` norms stay bounded. For a profile `φ`
-carried by the annulus `r / 4 ≤ ‖z‖ ≤ 3 r / 4` and the scales `ε = 4⁻¹ ^ j`, different bumps have
-disjoint supports, so they are a fixed distance apart in `L^{p⋆}`
-(`TauCeti.W1p.exists_seq_norm_ofTestFunctionₗ_le_and_le_norm_testFunctionLp_sub`). Consequently
-no continuous linear map from `W^{1,p}(Ω)` to `L^{p⋆}(Ω)` that is the identity on test functions is
-compact (`TauCeti.W1p.not_isCompactOperator_of_apply_ofTestFunctionₗ_eq`), and the Sobolev
-embedding of `W^{1,p}_0(Ω)` is not compact (`TauCeti.W1p0.not_isCompactOperator_sobolevEmbeddingL`),
-on every nonempty open `Ω`, bounded or not. On a bounded Lipschitz domain the inclusion
-`W^{1,p}(Ω) → L^q(Ω)` is compact for every `q < p⋆`
-(`TauCeti.W1p.exists_isCompactOperator_of_isLipschitzDomain`), so compactness is lost exactly
-at the critical exponent.
+whose gradient has the $`L^p` norm of $`D\varphi` and which have the $`L^{p^\star}` norm of
+$`\varphi`, while their $`L^p` norm is $`\varepsilon` times that of $`\varphi`; so the $`W^{1,p}`
+norms stay bounded. For a profile $`\varphi` carried by the annulus $`r / 4 \le \|z\| \le 3 r / 4`
+and the scales $`\varepsilon = {4^{-1}}^j`, different bumps have disjoint supports, so they are a
+fixed distance apart in $`L^{p^\star}`
+({forward}`TauCeti.W1p.exists_seq_norm_ofTestFunctionₗ_le_and_le_norm_testFunctionLp_sub`).
+Consequently no continuous linear map from $`W^{1,p}(\Omega)` to $`L^{p^\star}(\Omega)` that is the
+identity on test functions is compact
+({forward}`TauCeti.W1p.not_isCompactOperator_of_apply_ofTestFunctionₗ_eq`), and the Sobolev
+embedding of $`W^{1,p}_0(\Omega)` is not compact
+({forward}`TauCeti.W1p0.not_isCompactOperator_sobolevEmbeddingL`), on every nonempty open $`\Omega`,
+bounded or not. On a bounded Lipschitz domain the inclusion $`W^{1,p}(\Omega) \to L^q(\Omega)` is
+compact for every $`q < p^\star`
+({name (scope := "TauCeti.Analysis.Sobolev.LipschitzDomain.RellichKondrachov")}`TauCeti.W1p.exists_isCompactOperator_of_isLipschitzDomain`),
+so compactness is lost exactly at the critical exponent.
 
 ## Main results
 
-* `TauCeti.Wkp.exists_seq_norm_ofTestFunctionₗ_le_and_le_norm_iteratedFDeriv_sub`: a sequence of
-  test functions in the unit ball of `W^{n+l,1}(Ω)` whose `l`-th derivatives are pairwise
-  uniformly separated.
-* `TauCeti.Wkp.not_isCompactOperator_of_apply_ofTestFunctionₗ_eq_iteratedFDeriv`: the critical
-  map `W^{n+l,1}(Ω) → C^l` is not compact.
-* `TauCeti.Wkp.not_isCompactOperator_of_apply_ofTestFunctionₗ_eq`: the critical map
-  `W^{n,1}(Ω) → C⁰` is not compact.
-* `TauCeti.W1p.exists_seq_norm_ofTestFunctionₗ_le_and_le_norm_testFunctionLp_sub`: a sequence of
-  test functions in the unit ball of `W^{1,p}(Ω)` that are pairwise separated in `L^{p⋆}(Ω)`.
-* `TauCeti.W1p.not_isCompactOperator_of_apply_ofTestFunctionₗ_eq`: the critical map
-  `W^{1,p}(Ω) → L^{p⋆}(Ω)` is not compact.
-* `TauCeti.W1p0.not_isCompactOperator_sobolevEmbeddingL`: the Sobolev embedding
-  `W^{1,p}_0(Ω) → L^{p⋆}(Ω)` is not compact.
+* {forward}`TauCeti.Wkp.exists_seq_norm_ofTestFunctionₗ_le_and_le_norm_iteratedFDeriv_sub`: a
+  sequence of test functions in the unit ball of $`W^{n+l,1}(\Omega)` whose $`l`-th derivatives are
+  pairwise uniformly separated.
+* {forward}`TauCeti.Wkp.not_isCompactOperator_of_apply_ofTestFunctionₗ_eq_iteratedFDeriv`: the
+  critical map $`W^{n+l,1}(\Omega) \to C^l` is not compact.
+* {forward}`TauCeti.Wkp.not_isCompactOperator_of_apply_ofTestFunctionₗ_eq`: the critical map
+  $`W^{n,1}(\Omega) \to C^0` is not compact.
+* {forward}`TauCeti.W1p.exists_seq_norm_ofTestFunctionₗ_le_and_le_norm_testFunctionLp_sub`: a
+  sequence of test functions in the unit ball of $`W^{1,p}(\Omega)` that are pairwise separated in
+  $`L^{p^\star}(\Omega)`.
+* {forward}`TauCeti.W1p.not_isCompactOperator_of_apply_ofTestFunctionₗ_eq`: the critical map
+  $`W^{1,p}(\Omega) \to L^{p^\star}(\Omega)` is not compact.
+* {forward}`TauCeti.W1p0.not_isCompactOperator_sobolevEmbeddingL`: the Sobolev embedding
+  $`W^{1,p}_0(\Omega) \to L^{p^\star}(\Omega)` is not compact.
 
 ## References
 
-* R. A. Adams and J. J. F. Fournier, *Sobolev Spaces*, 2nd ed., Academic Press, 2003,
-  Theorem 4.12 (the critical embedding `W^{n,1} → C⁰` and the Sobolev embedding
-  `W^{1,p} → L^{p⋆}`) and Theorem 6.3 together with the remarks following it (compactness requires
-  a strict margin).
+* R. A. Adams and J. J. F. Fournier, _Sobolev Spaces_, 2nd ed., Academic Press, 2003, Theorem 4.12
+  (the critical embedding $`W^{n,1} \to C^0` and the Sobolev embedding $`W^{1,p} \to L^{p^\star}`)
+  and Theorem 6.3 together with the remarks following it (compactness requires a strict margin).
 -/
 
 public section
@@ -103,8 +113,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 /-! ### Rescaled profiles -/
 
-/-- The iterated derivatives of the rescaled profile `ε ^ l φ(ε⁻¹ (· - x₀))` are `ε ^ l` times
-those of `φ(ε⁻¹ ·)`, translated by `x₀`. -/
+/-- The iterated derivatives of the rescaled profile
+$`\varepsilon^l \varphi(\varepsilon^{-1} (\cdot - x_0))` are $`\varepsilon^l` times those of
+$`\varphi(\varepsilon^{-1} \cdot)`, translated by {lean}`x₀`. -/
 private theorem iteratedFDeriv_concentrate {φ : E → ℝ} (hφ : ContDiff ℝ ∞ φ) (ε : ℝ)
     (l i : ℕ) (x₀ : E) :
     (iteratedFDeriv ℝ i fun y => ε ^ l * φ (ε⁻¹ • (y - x₀))) =
@@ -120,8 +131,8 @@ private theorem iteratedFDeriv_concentrate {φ : E → ℝ} (hφ : ContDiff ℝ 
 
 /-! ### The concentrating sequence -/
 
-/-- A nonzero test function on `ball 0 r` whose support lies in the closed annulus
-`r / 4 ≤ ‖z‖ ≤ 3 r / 4`. -/
+/-- A nonzero test function on {lean}`ball 0 r` whose support lies in the closed annulus
+$`r / 4 \le \|z\| \le 3 r / 4`. -/
 private theorem exists_annulus_profile [FiniteDimensional ℝ E] [Nontrivial E] {r : ℝ}
     (hr : 0 < r) :
     ∃ φ : 𝓓(⟨ball (0 : E) r, isOpen_ball⟩, ℝ), (φ : E → ℝ) ≠ 0 ∧
@@ -145,8 +156,8 @@ private theorem exists_annulus_profile [FiniteDimensional ℝ E] [Nontrivial E] 
   rw [TopologicalSpace.Opens.coe_mk, mem_ball_zero_iff]
   linarith [(hann z hz).2]
 
-/-- A test function on `ball 0 r` whose `l`-th derivative does not vanish at some nonzero point
-`y` with `‖y‖ < r`. -/
+/-- A test function on {lean}`ball 0 r` whose {lean}`l`-th derivative does not vanish at some
+nonzero point $`y` with $`\|y\| < r`. -/
 private theorem exists_profile [FiniteDimensional ℝ E] [Nontrivial E] {r : ℝ} (hr : 0 < r)
     (l : ℕ) :
     ∃ φ : 𝓓(⟨ball (0 : E) r, isOpen_ball⟩, ℝ), ∃ y : E, 0 < ‖y‖ ∧ ‖y‖ < r ∧
@@ -160,9 +171,10 @@ private theorem exists_profile [FiniteDimensional ℝ E] [Nontrivial E] {r : ℝ
     exact hy (image_eq_zero_of_notMem_tsupport fun h' => h (tsupport_iteratedFDeriv_subset l h'))
   exact ⟨φ, y, by linarith [hy'.1], by linarith [hy'.2], hy⟩
 
-/-- The rescaled profile `y ↦ ε ^ l φ(ε⁻¹ (y - x₀))` as a test function on `Ω`, for a test
-function `φ` on `ball 0 r`, `ball x₀ r ⊆ Ω` and `0 < ε ≤ 1`: the profile dilated by `ε` and
-translated by `x₀`. -/
+/-- The rescaled profile $`y \mapsto \varepsilon^l \varphi(\varepsilon^{-1} (y - x_0))` as a test
+function on $`\Omega`, for a test function {lean}`φ` on {lean}`ball 0 r`,
+$`\operatorname{ball}(x_0, r) \subseteq \Omega` and $`0 < \varepsilon \le 1`: the profile dilated by
+{lean}`ε` and translated by {lean}`x₀`. -/
 private def concentrate {r : ℝ} {x₀ : E} {Omega : Opens E} (hΩ : ball x₀ r ⊆ Omega)
     (φ : 𝓓(⟨ball (0 : E) r, isOpen_ball⟩, ℝ)) {ε : ℝ} (h0 : 0 < ε) (h1 : ε ≤ 1) (l : ℕ) :
     𝓓(Omega, ℝ) :=
@@ -181,8 +193,9 @@ private theorem coe_concentrate {r : ℝ} {x₀ : E} {Omega : Opens E} (hΩ : ba
   rw [concentrate, FunLike.coe_smul, Pi.smul_apply, translateTestFunction_apply,
     dilateTestFunction_apply, smul_eq_mul]
 
-/-- The `l`-th derivative of the rescaled profile is `D^l φ(ε⁻¹ (y - x₀))`: the factor `ε ^ l`
-exactly compensates the rescaling. -/
+/-- The {lean}`l`-th derivative of the rescaled profile is
+$`D^l \varphi(\varepsilon^{-1} (y - x_0))`: the factor $`\varepsilon^l` exactly compensates the
+rescaling. -/
 private theorem iteratedFDeriv_concentrate_self {r : ℝ} {x₀ : E} {Omega : Opens E}
     (hΩ : ball x₀ r ⊆ Omega) (φ : 𝓓(⟨ball (0 : E) r, isOpen_ball⟩, ℝ)) {ε : ℝ} (h0 : 0 < ε)
     (h1 : ε ≤ 1) (l : ℕ) (y : E) :
@@ -192,9 +205,9 @@ private theorem iteratedFDeriv_concentrate_self {r : ℝ} {x₀ : E} {Omega : Op
     iteratedFDeriv_comp_const_smul_apply]
   simp [smul_smul, h0.ne']
 
-/-- Two rescaled profiles at scales `δ` and `ε` are separated at `x₀ + ε • y`: the first has
-`l`-th derivative `D^l φ(y)` there, and the second vanishes there as soon as `δ⁻¹ ε y` lies
-outside `ball 0 r`. -/
+/-- Two rescaled profiles at scales {lean}`δ` and {lean}`ε` are separated at
+$`x_0 + \varepsilon \cdot y`: the first has {lean}`l`-th derivative $`D^l \varphi(y)` there, and the
+second vanishes there as soon as $`\delta^{-1} \varepsilon y` lies outside {lean}`ball 0 r`. -/
 private theorem norm_iteratedFDeriv_concentrate_sub {r : ℝ} {x₀ : E} {Omega : Opens E}
     (hΩ : ball x₀ r ⊆ Omega) (φ : 𝓓(⟨ball (0 : E) r, isOpen_ball⟩, ℝ)) {ε δ : ℝ} (hε0 : 0 < ε)
     (hε1 : ε ≤ 1) (hδ0 : 0 < δ) (hδ1 : δ ≤ 1) (l : ℕ) {y : E} (hy : r ≤ δ⁻¹ * ε * ‖y‖) :
@@ -213,8 +226,9 @@ private theorem norm_iteratedFDeriv_concentrate_sub {r : ℝ} {x₀ : E} {Omega 
 variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] {mu : Measure E}
   [mu.IsAddHaarMeasure]
 
-/-- The `L¹` norm of the `i`-th derivative of the rescaled profile `ε ^ l φ(ε⁻¹ (· - x₀))` is
-`ε ^ l ε ^ (n - i)` times that of `D^i φ`. -/
+/-- The $`L^1` norm of the {lean}`i`-th derivative of the rescaled profile
+$`\varepsilon^l \varphi(\varepsilon^{-1} (\cdot - x_0))` is $`\varepsilon^l \varepsilon^{n - i}`
+times that of $`D^i \varphi`. -/
 private theorem lpNorm_iteratedFDeriv_concentrate {φ : E → ℝ} (hφ : ContDiff ℝ ∞ φ) {ε : ℝ}
     (hε : 0 < ε) (l i : ℕ) (x₀ : E) :
     lpNorm (iteratedFDeriv ℝ i fun y => ε ^ l * φ (ε⁻¹ • (y - x₀))) 1 mu =
@@ -228,16 +242,17 @@ private theorem lpNorm_iteratedFDeriv_concentrate {φ : E → ℝ} (hφ : ContDi
     Measure.eLpNorm_iteratedFDeriv_comp_inv_smul mu (hφ.of_le (by exact_mod_cast le_top)) hε.ne']
   simp [ENNReal.toReal_mul, toReal_eLpNorm, abs_of_pos hε, mul_assoc, Real.rpow_nonneg hε.le]
 
-/-- For `0 < ε ≤ 1` and `i ≤ n + l`, the scaling factor `ε ^ l ε ^ (n - i) = ε ^ (n + l - i)` is
-at most one. -/
+/-- For $`0 < \varepsilon \le 1` and $`i \le n + l`, the scaling factor
+$`\varepsilon^l \varepsilon^{n - i} = \varepsilon^{n + l - i}` is at most one. -/
 private theorem pow_mul_rpow_sub_le_one {ε : ℝ} (h0 : 0 < ε) (h1 : ε ≤ 1) {l i n : ℕ}
     (hi : i ≤ n + l) : ε ^ l * ε ^ ((n : ℝ) - i) ≤ 1 := by
   rw [← Real.rpow_natCast, ← Real.rpow_add h0]
   have hi' : (i : ℝ) ≤ n + l := by exact_mod_cast hi
   exact Real.rpow_le_one h0.le h1 (by linarith)
 
-/-- The `W^{n+l,1}(Ω)` norm of the rescaled profile is at most the sum of the `L¹` norms of the
-derivatives of `φ` of orders `0` through `n + l`, uniformly in `0 < ε ≤ 1`. -/
+/-- The $`W^{n+l,1}(\Omega)` norm of the rescaled profile is at most the sum of the $`L^1` norms of
+the derivatives of {lean}`φ` of orders $`0` through $`n + l`, uniformly in $`0 < \varepsilon \le 1`.
+-/
 private theorem norm_ofTestFunctionₗ_concentrate_le {r : ℝ} {x₀ : E} {Omega : Opens E}
     (hΩ : ball x₀ r ⊆ Omega) (φ : 𝓓(⟨ball (0 : E) r, isOpen_ball⟩, ℝ)) {ε : ℝ} (h0 : 0 < ε)
     (h1 : ε ≤ 1) (l : ℕ) :
@@ -249,8 +264,8 @@ private theorem norm_ofTestFunctionₗ_concentrate_le {r : ℝ} {x₀ : E} {Omeg
   exact mul_le_of_le_one_left lpNorm_nonneg
     (pow_mul_rpow_sub_le_one h0 h1 (Nat.lt_succ_iff.1 (Finset.mem_range.1 hi)))
 
-/-- The unnormalized concentrating sequence: test functions bounded in `W^{n+l,1}(Ω)` whose
-`l`-th derivatives are separated for every pair of indices `i < j`. -/
+/-- The unnormalized concentrating sequence: test functions bounded in $`W^{n+l,1}(\Omega)` whose
+{lean}`l`-th derivatives are separated for every pair of indices $`i < j`. -/
 private theorem exists_seq_norm_ofTestFunctionₗ_le_and_le_norm_iteratedFDeriv_sub_of_lt
     [Nontrivial E] {Omega : Opens E} (hΩ : (Omega : Set E).Nonempty) (l : ℕ) :
     ∃ (w : ℕ → 𝓓(Omega, ℝ)) (C c : ℝ), 0 ≤ C ∧ 0 < c ∧
@@ -282,9 +297,9 @@ private theorem exists_seq_norm_ofTestFunctionₗ_le_and_le_norm_iteratedFDeriv_
 
 namespace Wkp
 
-/-- **Concentrating bumps.** In a nonempty open set `Ω` of a space of dimension `n ≥ 1`, there is
-a sequence of test functions in the closed unit ball of `W^{n+l,1}(Ω)` whose `l`-th derivatives
-are pairwise separated by a fixed positive distance in the uniform norm. -/
+/-- *Concentrating bumps.* In a nonempty open set $`\Omega` of a space of dimension $`n \ge 1`,
+there is a sequence of test functions in the closed unit ball of $`W^{n+l,1}(\Omega)` whose
+{lean}`l`-th derivatives are pairwise separated by a fixed positive distance in the uniform norm. -/
 theorem exists_seq_norm_ofTestFunctionₗ_le_and_le_norm_iteratedFDeriv_sub [Nontrivial E]
     {Omega : Opens E} (hΩ : (Omega : Set E).Nonempty) (l : ℕ) :
     ∃ (u : ℕ → 𝓓(Omega, ℝ)) (c : ℝ), 0 < c ∧
@@ -311,10 +326,10 @@ theorem exists_seq_norm_ofTestFunctionₗ_le_and_le_norm_iteratedFDeriv_sub [Non
     rw [hsmul, hsmul, ← smul_sub, norm_smul, Real.norm_of_nonneg hpos]
     exact mul_le_mul_of_nonneg_left hx hpos
 
-/-- **The critical embedding `W^{n+l,1}(Ω) → C^l` is not compact.** In a nonempty open set `Ω` of
-a space of dimension `n ≥ 1`, no continuous linear map from `W^{n+l,1}(Ω)` to bounded continuous
-functions with values in `l`-multilinear maps that sends each test function to its `l`-th
-derivative is a compact operator. -/
+/-- *The critical embedding $`W^{n+l,1}(\Omega) \to C^l` is not compact.* In a nonempty open set
+$`\Omega` of a space of dimension $`n \ge 1`, no continuous linear map from $`W^{n+l,1}(\Omega)` to
+bounded continuous functions with values in {lean}`l`-multilinear maps that sends each test function
+to its {lean}`l`-th derivative is a compact operator. -/
 theorem not_isCompactOperator_of_apply_ofTestFunctionₗ_eq_iteratedFDeriv [Nontrivial E]
     {Omega : Opens E} (hΩ : (Omega : Set E).Nonempty) {l : ℕ}
     (T : Wkp mu Omega 1 (finrank ℝ E + l) →L[ℝ] E →ᵇ (E [×l]→L[ℝ] ℝ))
@@ -332,9 +347,9 @@ theorem not_isCompactOperator_of_apply_ofTestFunctionₗ_eq_iteratedFDeriv [Nont
   rw [hT, hT, dist_eq_norm] at h
   exact (hx.trans h).not_gt hlt
 
-/-- **The critical embedding `W^{n,1}(Ω) → C⁰` is not compact.** In a nonempty open set `Ω` of a
-space of dimension `n ≥ 1`, no continuous linear map from `W^{n,1}(Ω)` to bounded continuous
-functions that is the identity on test functions is a compact operator. -/
+/-- *The critical embedding $`W^{n,1}(\Omega) \to C^0` is not compact.* In a nonempty open set
+$`\Omega` of a space of dimension $`n \ge 1`, no continuous linear map from $`W^{n,1}(\Omega)` to
+bounded continuous functions that is the identity on test functions is a compact operator. -/
 theorem not_isCompactOperator_of_apply_ofTestFunctionₗ_eq [Nontrivial E] {Omega : Opens E}
     (hΩ : (Omega : Set E).Nonempty) (T : Wkp mu Omega 1 (finrank ℝ E) →L[ℝ] E →ᵇ ℝ)
     (hT : ∀ (ψ : 𝓓(Omega, ℝ)) (x : E), T (ofTestFunctionₗ (finrank ℝ E) ψ) x = ψ x) :
@@ -352,15 +367,16 @@ theorem not_isCompactOperator_of_apply_ofTestFunctionₗ_eq [Nontrivial E] {Omeg
 
 end Wkp
 
-/-! ### The critical embedding `W^{1,p}_0(Ω) → L^{p⋆}(Ω)` -/
+/-! ### The critical embedding $`W^{1,p}_0(\Omega) \to L^{p^\star}(\Omega)` -/
 
 section FirstOrder
 
 variable {p pstar : ℝ≥0∞} [Fact (1 ≤ p)]
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- Where the rescaled profile `y ↦ c φ(ε⁻¹ (y - x₀))` of a function `φ` carried by the annulus
-`r / 4 ≤ ‖z‖ ≤ 3 r / 4` does not vanish, `y` lies in the rescaled annulus about `x₀`. -/
+/-- Where the rescaled profile $`y \mapsto c \varphi(\varepsilon^{-1} (y - x_0))` of a function
+{lean}`φ` carried by the annulus $`r / 4 \le \|z\| \le 3 r / 4` does not vanish, {lean}`y` lies in
+the rescaled annulus about {lean}`x₀`. -/
 private theorem mem_annulus_of_mul_comp_inv_smul_sub_ne_zero {φ : E → ℝ} {r : ℝ}
     (hann : ∀ z ∈ tsupport φ, r / 4 ≤ ‖z‖ ∧ ‖z‖ ≤ 3 * r / 4) {c ε : ℝ} (hε : 0 < ε) {x₀ y : E}
     (h : c * φ (ε⁻¹ • (y - x₀)) ≠ 0) :
@@ -371,9 +387,9 @@ private theorem mem_annulus_of_mul_comp_inv_smul_sub_ne_zero {φ : E → ℝ} {r
   constructor <;> linarith [hz.1, hz.2]
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- For a function `φ` carried by the annulus `r / 4 ≤ ‖z‖ ≤ 3 r / 4`, the rescaled profiles
-`y ↦ c φ(ε⁻¹ (y - x₀))` at the scales `ε = 4⁻¹ ^ i` and `ε = 4⁻¹ ^ j`, `i ≠ j`, have disjoint
-supports. -/
+/-- For a function {lean}`φ` carried by the annulus $`r / 4 \le \|z\| \le 3 r / 4`, the rescaled
+profiles $`y \mapsto c \varphi(\varepsilon^{-1} (y - x_0))` at the scales
+$`\varepsilon = {4^{-1}}^i` and $`\varepsilon = {4^{-1}}^j`, $`i \ne j`, have disjoint supports. -/
 private theorem mul_comp_inv_smul_sub_eq_zero_or {φ : E → ℝ} {r : ℝ} (hr : 0 < r)
     (hann : ∀ z ∈ tsupport φ, r / 4 ≤ ‖z‖ ∧ ‖z‖ ≤ 3 * r / 4) {i j : ℕ} (hij : i ≠ j) (c d : ℝ)
     (x₀ y : E) :
@@ -390,9 +406,11 @@ private theorem mul_comp_inv_smul_sub_eq_zero_or {φ : E → ℝ} {r : ℝ} (hr 
   · nlinarith [key h, h0 i]
   · nlinarith [key h, h0 j]
 
-/-- A test function equal to the rescaled profile `y ↦ ε ^ a φ(ε⁻¹ (y - x₀))`, with `0 < ε ≤ 1`
-and `a + n / p = 1`, has `W^{1,p}` norm at most `‖φ‖_p + ‖Dφ‖_p`: the amplitude `ε ^ a` exactly
-compensates the rescaling of `Dφ` in `Lᵖ`, and leaves the factor `ε ≤ 1` on `φ`. -/
+/-- A test function equal to the rescaled profile
+$`y \mapsto \varepsilon^a \varphi(\varepsilon^{-1} (y - x_0))`, with $`0 < \varepsilon \le 1` and
+$`a + n / p = 1`, has $`W^{1,p}` norm at most $`\|\varphi\|_p + \|D\varphi\|_p`: the amplitude
+$`\varepsilon^a` exactly compensates the rescaling of $`D\varphi` in $`L^p`, and leaves the factor
+$`\varepsilon \le 1` on {lean}`φ`. -/
 private theorem enorm_ofTestFunctionₗ_le_of_coe_eq {Omega : Opens E} {ψ : 𝓓(Omega, ℝ)}
     {φ : E → ℝ} {ε a : ℝ} (hε0 : 0 < ε) (hε1 : ε ≤ 1)
     (ha : a + finrank ℝ E / p.toReal = 1) {x₀ : E}
@@ -408,10 +426,10 @@ private theorem enorm_ofTestFunctionₗ_le_of_coe_eq {Omega : Opens E} {ψ : �
   gcongr
   exact mul_le_of_le_one_left zero_le (ENNReal.ofReal_le_one.2 hε1)
 
-/-- **Concentrating bumps in `W^{1,p}`.** Let `1 ≤ p` and let `p⋆` be the Sobolev exponent,
-`1/p⋆ + 1/n = 1/p`, where `n` is the dimension. In a nonempty open set `Ω` there is a sequence
-of test functions in the closed unit ball of `W^{1,p}(Ω)` that are pairwise separated by a fixed
-positive distance in `L^{p⋆}(Ω)`. -/
+/-- *Concentrating bumps in $`W^{1,p}`.* Let $`1 \le p` and let $`p^\star` be the Sobolev exponent,
+$`1/p^\star + 1/n = 1/p`, where $`n` is the dimension. In a nonempty open set $`\Omega` there is a
+sequence of test functions in the closed unit ball of $`W^{1,p}(\Omega)` that are pairwise separated
+by a fixed positive distance in $`L^{p^\star}(\Omega)`. -/
 theorem W1p.exists_seq_norm_ofTestFunctionₗ_le_and_le_norm_testFunctionLp_sub
     {Omega : Opens E} (hΩ : (Omega : Set E).Nonempty)
     (hexp : pstar⁻¹ + (finrank ℝ E : ℝ≥0∞)⁻¹ = p⁻¹) :
@@ -463,13 +481,16 @@ theorem W1p.exists_seq_norm_ofTestFunctionₗ_le_and_le_norm_testFunctionLp_sub
       Measure.eLpNorm_smul_comp_inv_smul_sub mu φ zero_le_one (hε0 i), hstar, Real.rpow_zero,
       mul_one, ENNReal.ofReal_one, one_mul] at hle
 
-/-- **The critical embedding `W^{1,p}(Ω) → L^{p⋆}(Ω)` is not compact.** Let `1 ≤ p` and let `p⋆`
-be the Sobolev exponent, `1/p⋆ + 1/n = 1/p`, where `n` is the dimension. In a nonempty open set
-`Ω`, no continuous linear map from `W^{1,p}(Ω)` to `L^{p⋆}(Ω)` that is the identity on test
-functions is a compact operator. On a bounded Lipschitz domain with `p⋆ < ∞` such a map exists
-(`TauCeti.W1p.exists_sobolevEmbeddingL_of_isLipschitzDomain`), and it is compact into `L^q(Ω)` for
-every `q < p⋆` (`TauCeti.W1p.exists_isCompactOperator_of_isLipschitzDomain`), so this shows
-that the range of Rellich–Kondrachov compactness cannot be extended to `q = p⋆`. -/
+/-- *The critical embedding $`W^{1,p}(\Omega) \to L^{p^\star}(\Omega)` is not compact.* Let
+$`1 \le p` and let $`p^\star` be the Sobolev exponent, $`1/p^\star + 1/n = 1/p`, where $`n` is the
+dimension. In a nonempty open set $`\Omega`, no continuous linear map from $`W^{1,p}(\Omega)` to
+$`L^{p^\star}(\Omega)` that is the identity on test functions is a compact operator. On a bounded
+Lipschitz domain with $`p^\star < \infty` such a map exists
+({name (scope := "TauCeti.Analysis.Sobolev.LipschitzDomain.SobolevEmbedding")}`TauCeti.W1p.exists_sobolevEmbeddingL_of_isLipschitzDomain`),
+and it is compact into $`L^q(\Omega)` for every $`q < p^\star`
+({name (scope := "TauCeti.Analysis.Sobolev.LipschitzDomain.RellichKondrachov")}`TauCeti.W1p.exists_isCompactOperator_of_isLipschitzDomain`),
+so this shows that the range of Rellich–Kondrachov compactness cannot be extended to $`q = p^\star`.
+-/
 theorem W1p.not_isCompactOperator_of_apply_ofTestFunctionₗ_eq {Omega : Opens E}
     (hΩ : (Omega : Set E).Nonempty) (hexp : pstar⁻¹ + (finrank ℝ E : ℝ≥0∞)⁻¹ = p⁻¹) :
     letI := Fact.mk (one_le_of_inv_add_eq_inv hexp)
@@ -484,11 +505,13 @@ theorem W1p.not_isCompactOperator_of_apply_ofTestFunctionₗ_eq {Omega : Opens E
   rw [dist_eq_norm, ContinuousLinearMap.coe_coe, hT, hT] at hlt
   exact (hsep i j hij.ne).not_gt hlt
 
-/-- **The Sobolev embedding `W^{1,p}_0(Ω) → L^{p⋆}(Ω)` is not compact.** Let `1 ≤ p` and let `p⋆`
-be the finite Sobolev exponent, `1/p⋆ + 1/n = 1/p`, where `n` is the dimension. On every
-nonempty open set `Ω`, bounded or not, the Sobolev embedding `TauCeti.W1p0.sobolevEmbeddingL` is
-not a compact operator, whereas for bounded `Ω` the value map `W^{1,p}_0(Ω) → Lᵖ(Ω)` is
-(`TauCeti.W1p0.isCompactOperator_valueL`). -/
+/-- *The Sobolev embedding $`W^{1,p}_0(\Omega) \to L^{p^\star}(\Omega)` is not compact.* Let
+$`1 \le p` and let $`p^\star` be the finite Sobolev exponent, $`1/p^\star + 1/n = 1/p`, where $`n`
+is the dimension. On every nonempty open set $`\Omega`, bounded or not, the Sobolev embedding
+{name}`TauCeti.W1p0.sobolevEmbeddingL` is not a compact operator, whereas for bounded $`\Omega` the
+value map $`W^{1,p}_0(\Omega) \to L^p(\Omega)` is
+({name (scope := "TauCeti.Analysis.Sobolev.RellichKondrachov")}`TauCeti.W1p0.isCompactOperator_valueL`).
+-/
 theorem W1p0.not_isCompactOperator_sobolevEmbeddingL {Omega : Opens E}
     (hΩ : (Omega : Set E).Nonempty) (hpstar : pstar ≠ (∞ : ℝ≥0∞))
     (hexp : pstar⁻¹ + (finrank ℝ E : ℝ≥0∞)⁻¹ = p⁻¹) :

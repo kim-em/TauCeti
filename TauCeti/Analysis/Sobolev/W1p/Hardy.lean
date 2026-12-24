@@ -18,55 +18,65 @@ import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
 import TauCeti.MeasureTheory.Measure.OpenPos
 import TauCeti.Topology.Bornology.Basic
 import TauCeti.Topology.MetricSpace.HausdorffDistance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hardy's inequality and zero boundary values under an exterior measure density condition
 
-Let `Ω` be an open subset of a finite-dimensional real inner product space of dimension `n`, with
-an additive Haar measure, and write `M` for the Hardy–Littlewood maximal function
-(`TauCeti.maximalFunction`).
+Let $`\Omega` be an open subset of a finite-dimensional real inner product space of dimension $`n`,
+with an additive Haar measure, and write $`M` for the Hardy–Littlewood maximal function
+({name}`TauCeti.maximalFunction`).
 
-**The pointwise Poincaré inequality.** For `u ∈ W^{1,p}(Ω)` vanishing on a set `S ⊆ B(x, R) ⊆ Ω`
-with `θ |B(x, R)| ≤ |S|`, `|u(x)| ≤ (2 ^ (2n + 2) + 2 ^ (n + 1) / θ) R M(1_Ω ‖∇u‖)(x)` for almost
-every `x ∈ Ω` (`TauCeti.W1p.ae_enorm_value_le_of_ae_eq_zero`, in
-`TauCeti.Analysis.Sobolev.Poincare.Pointwise`).
+*The pointwise Poincaré inequality.* For $`u \in W^{1,p}(\Omega)` vanishing on a set
+$`S \subseteq B(x, R) \subseteq \Omega` with $`\theta |B(x, R)| \le |S|`,
+$`|u(x)| \le (2^{2n + 2} + 2^{n + 1} / \theta) R M(1_{\Omega} \|\nabla u\|)(x)` for almost every
+$`x \in \Omega` ({name}`TauCeti.W1p.ae_enorm_value_le_of_ae_eq_zero`, in
+{module}`TauCeti.Analysis.Sobolev.Poincare.Pointwise`).
 
-**Hardy's inequality.** Suppose that `Ω` is bounded and that its complement has density at least
-`θ > 0` at its points up to a scale `r₀ > 0`: `θ |B(z, r)| ≤ |B(z, r) \ Ω|` for `z ∉ Ω` and
-`0 < r ≤ r₀`, as for bounded Lipschitz domains
-(`Set.IsLipschitzDomain.exists_pos_mul_measureReal_ball_le_measureReal_ball_diff`). The zero
-extension of `u ∈ W^{1,p}_0(Ω)` vanishes on the part of the complement of `Ω` in the ball
-`B(x, 2 dist(x, ∂Ω))`, a fixed proportion of it, so there is a constant `C` with
+*Hardy's inequality.* Suppose that $`\Omega` is bounded and that its complement has density at least
+$`\theta > 0` at its points up to a scale $`r_0 > 0`:
+$`\theta |B(z, r)| \le |B(z, r) \setminus \Omega|` for $`z \notin \Omega` and $`0 < r \le r_0`, as
+for bounded Lipschitz domains
+({name (scope := "TauCeti.Analysis.Sobolev.LipschitzDomain.MeasureDensity")}`TauCeti.Set.IsLipschitzDomain.exists_pos_mul_measureReal_ball_le_measureReal_ball_diff`).
+The zero extension of $`u \in W^{1,p}_0(\Omega)` vanishes on the part of the complement of $`\Omega`
+in the ball $`B(x, 2 \operatorname{dist}(x, \partial\Omega))`, a fixed proportion of it, so there is
+a constant $`C` with
 
-`|u(x)| ≤ C dist(x, ∂Ω) M(1_Ω ‖∇u‖)(x)`
+$`|u(x)| \le C \operatorname{dist}(x, \partial\Omega) M(1_{\Omega} \|\nabla u\|)(x)`
 
-for almost every `x ∈ Ω` (`TauCeti.W1p0.exists_ae_enorm_value_le_infDist_mul_maximalFunction`).
-Since `M` is bounded on `L^q` for `q > 1`, `u / dist(·, ∂Ω)` then lies in `L^q(Ω)` whenever `∇u`
-does, for `1 < q < ∞`.
+for almost every $`x \in \Omega`
+({forward}`TauCeti.W1p0.exists_ae_enorm_value_le_infDist_mul_maximalFunction`). Since $`M` is
+bounded on $`L^q` for $`q > 1`, $`u / \operatorname{dist}(\cdot, \partial\Omega)` then lies in
+$`L^q(\Omega)` whenever $`\nabla u` does, for $`1 < q < \infty`.
 
-**Zero boundary values at a larger exponent.** Under the same condition, a function
-`v ∈ W^{1,p}_0(Ω)` whose gradient lies in `L^q(Ω)`, `q < ∞`, is an element of `W^{1,q}_0(Ω)`
-(`TauCeti.W1p.exists_mem_w1p0Submodule_value_gradient_ae_eq_of_measureReal_ball_diff`). For
-`1 < q < ∞`, Hardy's inequality gives `v / dist(·, ∂Ω) ∈ L^q(Ω)`, which makes the cutoffs `ψₖ v`,
-with `ψₖ` the Lipschitz function vanishing within `1 / (k + 1)` of `∂Ω` and equal to `1` beyond
-`2 / (k + 1)`, converge to `v` in `W^{1,q}(Ω)`; they are compactly supported in `Ω`. This argument
-fails at `q = 1`, where `v / dist(·, ∂Ω)` need not be integrable even on an interval; there
-`q = 1 ≤ p`, and `W^{1,p}_0(Ω) ⊆ W^{1,1}_0(Ω)` holds on every set of finite measure by lowering
-the exponent. This is the form in which a weak solution in `H¹₀(Ω)` whose gradient has been shown
-to lie in `L^q(Ω)` becomes a solution in `W^{1,q}_0(Ω)`, for instance in the duality arguments of
-Meyers' `W^{1,p}` theory below the exponent `2`. In consequence of the gain theorem, zero boundary
-values do not depend on the exponent: an element of `W^{1,q}(Ω)` with the value of an element of
-`W^{1,p}_0(Ω)` lies in `W^{1,q}_0(Ω)`
-(`TauCeti.W1p.mem_w1p0Submodule_of_value_ae_eq_of_measureReal_ball_diff`). Some condition on the
-boundary is needed: on the punctured disc `B(0, 1) \ {0}` of `ℝ²` a smooth function compactly
-supported in `B(0, 1)` with value `1` at `0` lies in `W^{1,2}_0` but not in `W^{1,q}_0` for
-`q > 2`.
+*Zero boundary values at a larger exponent.* Under the same condition, a function
+$`v \in W^{1,p}_0(\Omega)` whose gradient lies in $`L^q(\Omega)`, $`q < \infty`, is an element of
+$`W^{1,q}_0(\Omega)`
+({forward}`TauCeti.W1p.exists_mem_w1p0Submodule_value_gradient_ae_eq_of_measureReal_ball_diff`). For
+$`1 < q < \infty`, Hardy's inequality gives
+$`v / \operatorname{dist}(\cdot, \partial\Omega) \in L^q(\Omega)`, which makes the cutoffs
+$`\psi_k v`, with $`\psi_k` the Lipschitz function vanishing within $`1 / (k + 1)` of
+$`\partial\Omega` and equal to $`1` beyond $`2 / (k + 1)`, converge to $`v` in $`W^{1,q}(\Omega)`;
+they are compactly supported in $`\Omega`. This argument fails at $`q = 1`, where
+$`v / \operatorname{dist}(\cdot, \partial\Omega)` need not be integrable even on an interval; there
+$`q = 1 \le p`, and $`W^{1,p}_0(\Omega) \subseteq W^{1,1}_0(\Omega)` holds on every set of finite
+measure by lowering the exponent. This is the form in which a weak solution in $`H^1_0(\Omega)`
+whose gradient has been shown to lie in $`L^q(\Omega)` becomes a solution in $`W^{1,q}_0(\Omega)`,
+for instance in the duality arguments of Meyers' $`W^{1,p}` theory below the exponent $`2`. In
+consequence of the gain theorem, zero boundary values do not depend on the exponent: an element of
+$`W^{1,q}(\Omega)` with the value of an element of $`W^{1,p}_0(\Omega)` lies in $`W^{1,q}_0(\Omega)`
+({forward}`TauCeti.W1p.mem_w1p0Submodule_of_value_ae_eq_of_measureReal_ball_diff`). Some condition
+on the boundary is needed: on the punctured disc $`B(0, 1) \setminus \{0\}` of $`\mathbb{R}^2` a
+smooth function compactly supported in $`B(0, 1)` with value $`1` at $`0` lies in $`W^{1,2}_0` but
+not in $`W^{1,q}_0` for $`q > 2`.
 
 ## References
 
-* J. L. Lewis, *Uniformly fat sets*, Trans. Amer. Math. Soc. **308** (1988), 177–196.
-* P. Hajłasz, *Pointwise Hardy inequalities*, Proc. Amer. Math. Soc. **127** (1999), 417–423.
-* J. Kinnunen, O. Martio, *Hardy's inequalities for Sobolev functions*, Math. Res. Lett. **4**
+* J. L. Lewis, _Uniformly fat sets_, Trans. Amer. Math. Soc. *308* (1988), 177–196.
+* P. Hajłasz, _Pointwise Hardy inequalities_, Proc. Amer. Math. Soc. *127* (1999), 417–423.
+* J. Kinnunen, O. Martio, _Hardy's inequalities for Sobolev functions_, Math. Res. Lett. *4*
   (1997), 489–500.
 -/
 
@@ -85,11 +95,11 @@ variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpa
 
 /-! ### Hardy's inequality under an exterior measure density condition -/
 
-/-- The exterior part of a ball around a point of `Ω`. Let the complement of `Ω` have density at
-least `θ` at its points up to the scale `r₀ ≤ D`, and let `x ∈ Ω` be at distance `d ≤ D` from it.
-Then `B(x, 2d)` contains a measurable set `S` outside `Ω` with `θ (r₀ / (2D))ⁿ |B(x, 2d)| ≤ |S|`,
-in dimension `n`: the part outside `Ω` of a ball of radius `min d r₀` about a nearest point of the
-complement. -/
+/-- The exterior part of a ball around a point of $`\Omega`. Let the complement of $`\Omega` have
+density at least {lean}`θ` at its points up to the scale $`r_0 \le D`, and let $`x \in \Omega` be at
+distance $`d \le D` from it. Then $`B(x, 2d)` contains a measurable set $`S` outside $`\Omega` with
+$`\theta (r_0 / (2D))^n |B(x, 2d)| \le |S|`, in dimension $`n`: the part outside $`\Omega` of a ball
+of radius $`\min d r_0` about a nearest point of the complement. -/
 private theorem exists_subset_ball_measure_le_of_measureReal_ball_diff {θ r₀ D : ℝ}
     (hr₀ : 0 < r₀) (hr₀D : r₀ ≤ D)
     (hdens : ∀ z ∉ (Omega : Set E), ∀ r, 0 < r → r ≤ r₀ →
@@ -135,17 +145,18 @@ private theorem exists_subset_ball_measure_le_of_measureReal_ball_diff {θ r₀ 
     ← ENNReal.ofReal_mul' measureReal_nonneg]
   exact ENNReal.ofReal_le_ofReal hreal
 
-/-- **The pointwise Hardy inequality.** Let `Ω` be a bounded open subset of a nontrivial
-finite-dimensional real inner product space whose complement has density at least `θ > 0` at its
-points up to a scale `r₀ > 0`: `θ |B(z, r)| ≤ |B(z, r) \ Ω|` for `z ∉ Ω` and `0 < r ≤ r₀`. There
-is a constant `C`, depending only on the dimension, `θ`, `r₀` and `Ω`, such that every
-`u ∈ W^{1,p}_0(Ω)` satisfies, for almost every `x ∈ Ω`,
+/-- *The pointwise Hardy inequality.* Let $`\Omega` be a bounded open subset of a nontrivial
+finite-dimensional real inner product space whose complement has density at least $`\theta > 0` at
+its points up to a scale $`r_0 > 0`: $`\theta |B(z, r)| \le |B(z, r) \setminus \Omega|` for
+$`z \notin \Omega` and $`0 < r \le r_0`. There is a constant $`C`, depending only on the dimension,
+{lean}`θ`, {lean}`r₀` and $`\Omega`, such that every $`u \in W^{1,p}_0(\Omega)` satisfies, for
+almost every $`x \in \Omega`,
 
-`|u(x)| ≤ C dist(x, ∂Ω) M(1_Ω ‖∇u‖)(x)`,
+$`|u(x)| \le C \operatorname{dist}(x, \partial\Omega) M(1_{\Omega} \|\nabla u\|)(x)`,
 
-where `M` is the maximal function. The zero extension of `u` vanishes on the part of the
-complement of `Ω` in the ball `B(x, 2 dist(x, ∂Ω))`, a fixed proportion of that ball, so
-`TauCeti.W1p.ae_enorm_value_le_of_ae_eq_zero` applies to it. -/
+where $`M` is the maximal function. The zero extension of $`u` vanishes on the part of the
+complement of $`\Omega` in the ball $`B(x, 2 \operatorname{dist}(x, \partial\Omega))`, a fixed
+proportion of that ball, so {name}`TauCeti.W1p.ae_enorm_value_le_of_ae_eq_zero` applies to it. -/
 theorem W1p0.exists_ae_enorm_value_le_infDist_mul_maximalFunction [Nontrivial E]
     (hb : Bornology.IsBounded (Omega : Set E)) {θ r₀ : ℝ} (hθ : 0 < θ) (hr₀ : 0 < r₀)
     (hdens : ∀ z ∉ (Omega : Set E), ∀ r, 0 < r → r ≤ r₀ →
@@ -192,10 +203,12 @@ theorem W1p0.exists_ae_enorm_value_le_infDist_mul_maximalFunction [Nontrivial E]
   rw [ENNReal.ofReal_mul zero_le_two, ENNReal.ofReal_ofNat]
   ring
 
-/-- **The integrated Hardy inequality, qualitatively.** Under the exterior measure density
-condition of `TauCeti.W1p0.exists_ae_enorm_value_le_infDist_mul_maximalFunction`, if
-`u ∈ W^{1,p}_0(Ω)` has its gradient in `L^q(Ω)` with `1 < q < ∞`, then the maximal function of
-`1_Ω ‖∇u‖` lies in `L^q(Ω)`, and `|u| ≤ C dist(·, ∂Ω) M(1_Ω ‖∇u‖)` almost everywhere in `Ω`. -/
+/-- *The integrated Hardy inequality, qualitatively.* Under the exterior measure density condition
+of {name}`TauCeti.W1p0.exists_ae_enorm_value_le_infDist_mul_maximalFunction`, if
+$`u \in W^{1,p}_0(\Omega)` has its gradient in $`L^q(\Omega)` with $`1 < q < \infty`, then the
+maximal function of $`1_{\Omega} \|\nabla u\|` lies in $`L^q(\Omega)`, and
+$`|u| \le C \operatorname{dist}(\cdot, \partial\Omega) M(1_{\Omega} \|\nabla u\|)` almost everywhere
+in $`\Omega`. -/
 private theorem W1p0.exists_memLp_maximalFunction_and_ae_enorm_value_le [Nontrivial E]
     (hb : Bornology.IsBounded (Omega : Set E)) {θ r₀ : ℝ} (hθ : 0 < θ) (hr₀ : 0 < r₀)
     (hdens : ∀ z ∉ (Omega : Set E), ∀ r, 0 < r → r ≤ r₀ →
@@ -219,7 +232,8 @@ private theorem W1p0.exists_memLp_maximalFunction_and_ae_enorm_value_le [Nontriv
 /-! ### Zero boundary values at a larger exponent -/
 
 omit [MeasurableSpace E] [FiniteDimensional ℝ E] [BorelSpace E] in
-/-- Beyond `2δ` from `s` the cutoff `ramp δ δ (dist(·, s))` is locally constant. -/
+/-- Beyond $`2\delta` from {lean}`s` the cutoff
+$`\operatorname{ramp}(\delta, \delta, \operatorname{dist}(\cdot, s))` is locally constant. -/
 private theorem fderiv_ramp_infDist_eq_zero {s : Set E} {δ : ℝ} (hδ : 0 < δ) {x : E}
     (h : 2 * δ < infDist x s) : fderiv ℝ (fun y => ramp δ δ (infDist y s)) x = 0 := by
   have hev : (fun y => ramp δ δ (infDist y s)) =ᶠ[𝓝 x] fun _ => 1 :=
@@ -228,7 +242,9 @@ private theorem fderiv_ramp_infDist_eq_zero {s : Set E} {δ : ℝ} (hδ : 0 < δ
   rw [hev.fderiv_eq, fderiv_const_apply]
 
 omit [MeasurableSpace E] [FiniteDimensional ℝ E] [BorelSpace E] in
-/-- The derivative of the cutoff `ramp δ δ (dist(·, s))` is at most `2 / dist(x, s)`. -/
+/-- The derivative of the cutoff
+$`\operatorname{ramp}(\delta, \delta, \operatorname{dist}(\cdot, s))` is at most
+$`2 / \operatorname{dist}(x, s)`. -/
 private theorem norm_fderiv_ramp_infDist_le {s : Set E} {δ : ℝ} (hδ : 0 < δ) {x : E}
     (hx : 0 < infDist x s) :
     ‖fderiv ℝ (fun y => ramp δ δ (infDist y s)) x‖ ≤ 2 / infDist x s := by
@@ -243,10 +259,12 @@ private theorem norm_fderiv_ramp_infDist_le {s : Set E} {δ : ℝ} (hδ : 0 < δ
   · rw [fderiv_ramp_infDist_eq_zero hδ h, norm_zero]
     positivity
 
-/-- **The cutoff approximants.** For `w ∈ W^{1,q}(Ω)` on a bounded `Ω`, `q < ∞`, and the cutoff
-`ψ = ramp δ δ (dist(·, ∂Ω))`, `δ > 0`, which vanishes within `δ` of `∂Ω`, the product `ψ w` is an
-element of `W^{1,q}_0(Ω)` with weak gradient `ψ ∇w + w ∇ψ`
-(`TauCeti.W1p.exists_value_gradient_ae_eq_mul_of_lipschitzOnWith`). -/
+/-- *The cutoff approximants.* For $`w \in W^{1,q}(\Omega)` on a bounded $`\Omega`, $`q < \infty`,
+and the cutoff
+$`\psi = \operatorname{ramp}(\delta, \delta, \operatorname{dist}(\cdot, \partial\Omega))`,
+$`\delta > 0`, which vanishes within {lean}`δ` of $`\partial\Omega`, the product $`\psi w` is an
+element of $`W^{1,q}_0(\Omega)` with weak gradient $`\psi \nabla w + w \nabla\psi`
+({name}`TauCeti.W1p.exists_value_gradient_ae_eq_mul_of_lipschitzOnWith`). -/
 private theorem W1p.exists_mem_w1p0Submodule_ramp_infDist_mul {q : ℝ≥0∞} [Fact (1 ≤ q)]
     (hq : q ≠ ∞) (hb : Bornology.IsBounded (Omega : Set E)) (w : W1p mu Omega q) {δ : ℝ}
     (hδ : 0 < δ) :
@@ -271,8 +289,9 @@ private theorem W1p.exists_mem_w1p0Submodule_ramp_infDist_mul {q : ℝ≥0∞} [
   rw [hx, ramp_eq_zero hδ.le (not_le.1 hxK).le, zero_mul]
 
 omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [mu.IsAddHaarMeasure] in
-/-- Multiplying by the cutoffs `ψₖ = ramp δₖ δₖ (dist(·, ∂Ω))`, `0 < δₖ → 0`, converges in
-`L^q(Ω)`, `q < ∞`: `ψₖ f → f`. -/
+/-- Multiplying by the cutoffs
+$`\psi_k = \operatorname{ramp}(\delta_k, \delta_k, \operatorname{dist}(\cdot, \partial\Omega))`,
+$`0 < \delta_k \to 0`, converges in $`L^q(\Omega)`, $`q < \infty`: $`\psi_k f \to f`. -/
 private theorem tendsto_eLpNorm_ramp_infDist_smul_sub {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] (hne : ((Omega : Set E)ᶜ).Nonempty) {δ : ℕ → ℝ} (hδ0 : ∀ k, 0 < δ k)
     (hδ : Tendsto δ atTop (𝓝 0)) {q : ℝ≥0∞} (hq : q ≠ ∞) {f : E → F}
@@ -299,10 +318,13 @@ private theorem tendsto_eLpNorm_ramp_infDist_smul_sub {F : Type*} [NormedAddComm
         fun k hk => by dsimp only; rw [ramp_eq_one (hδ0 k) (by linarith), one_smul])
 
 omit [mu.IsAddHaarMeasure] in
-/-- Under the pointwise Hardy bound `|f| ≤ C dist(·, ∂Ω) M` with `M ∈ L^q(Ω)`, `q < ∞`, the terms
-`f ∇ψₖ` of the derivatives of the cutoff products, `ψₖ = ramp δₖ δₖ (dist(·, ∂Ω))` with
-`0 < δₖ → 0`, tend to `0` in `L^q(Ω)`: they are bounded by `2 C M`, since
-`‖∇ψₖ‖ ≤ 2 / dist(·, ∂Ω)`, and vanish eventually at each point of `Ω`. -/
+/-- Under the pointwise Hardy bound $`|f| \le C \operatorname{dist}(\cdot, \partial\Omega) M` with
+$`M \in L^q(\Omega)`, $`q < \infty`, the terms $`f \nabla\psi_k` of the derivatives of the cutoff
+products,
+$`\psi_k = \operatorname{ramp}(\delta_k, \delta_k, \operatorname{dist}(\cdot, \partial\Omega))` with
+$`0 < \delta_k \to 0`, tend to $`0` in $`L^q(\Omega)`: they are bounded by $`2 C M`, since
+$`\|\nabla\psi_k\| \le 2 / \operatorname{dist}(\cdot, \partial\Omega)`, and vanish eventually at
+each point of $`\Omega`. -/
 private theorem tendsto_eLpNorm_smul_gradient_ramp_infDist (hne : ((Omega : Set E)ᶜ).Nonempty)
     {δ : ℕ → ℝ} (hδ0 : ∀ k, 0 < δ k) (hδ : Tendsto δ atTop (𝓝 0)) {q : ℝ≥0∞} (hq : q ≠ ∞)
     {f : E → ℝ} {M : E → ℝ≥0∞} (hM : MemLp M q (mu.restrict Omega))
@@ -344,24 +366,29 @@ private theorem tendsto_eLpNorm_smul_gradient_ramp_infDist (hne : ((Omega : Set 
           rw [_root_.gradient, fderiv_ramp_infDist_eq_zero (hδ0 k) (by linarith), map_zero,
             smul_zero])
 
-/-- **Gain of integrability up to the boundary for zero boundary values.** Let `Ω` be a bounded
-open subset of a nontrivial finite-dimensional real inner product space whose complement has
-density at least `θ > 0` at its points up to a scale `r₀ > 0`: `θ |B(z, r)| ≤ |B(z, r) \ Ω|` for
-`z ∉ Ω` and `0 < r ≤ r₀`. If `v ∈ W^{1,p}_0(Ω)` has its weak gradient in `L^q(Ω)`, `q < ∞`, then
-`v` is an element of `W^{1,q}_0(Ω)`.
+/-- *Gain of integrability up to the boundary for zero boundary values.* Let $`\Omega` be a bounded
+open subset of a nontrivial finite-dimensional real inner product space whose complement has density
+at least $`\theta > 0` at its points up to a scale $`r_0 > 0`:
+$`\theta |B(z, r)| \le |B(z, r) \setminus \Omega|` for $`z \notin \Omega` and $`0 < r \le r_0`. If
+$`v \in W^{1,p}_0(\Omega)` has its weak gradient in $`L^q(\Omega)`, $`q < \infty`, then {lean}`v` is
+an element of $`W^{1,q}_0(\Omega)`.
 
 Both the value and the boundary condition are recovered from the gradient. By the pointwise Hardy
-inequality (`TauCeti.W1p0.exists_ae_enorm_value_le_infDist_mul_maximalFunction`),
-`|v| ≤ C dist(·, ∂Ω) M(1_Ω ‖∇v‖)`, and the maximal function is in `L^q` for `q > 1`. So
-`v / dist(·, ∂Ω)` lies in `L^q(Ω)`, and the cutoffs `ψₖ v`, with `ψₖ = 0` within `1 / (k + 1)` of
-`∂Ω`, `ψₖ = 1` beyond `2 / (k + 1)` and `‖∇ψₖ‖ ≤ 2 / dist(·, ∂Ω)`, are compactly supported in `Ω`
-and converge to `v` in `W^{1,q}(Ω)`. For `q = 1 ≤ p` the inclusion holds on every set of finite
-measure (`TauCeti.W1p.ofExponentLE_mem_w1p0Submodule`).
+inequality ({name}`TauCeti.W1p0.exists_ae_enorm_value_le_infDist_mul_maximalFunction`),
+$`|v| \le C \operatorname{dist}(\cdot, \partial\Omega) M(1_{\Omega} \|\nabla v\|)`, and the maximal
+function is in $`L^q` for $`q > 1`. So $`v / \operatorname{dist}(\cdot, \partial\Omega)` lies in
+$`L^q(\Omega)`, and the cutoffs $`\psi_k v`, with $`\psi_k = 0` within $`1 / (k + 1)` of
+$`\partial\Omega`, $`\psi_k = 1` beyond $`2 / (k + 1)` and
+$`\|\nabla\psi_k\| \le 2 / \operatorname{dist}(\cdot, \partial\Omega)`, are compactly supported in
+$`\Omega` and converge to {lean}`v` in $`W^{1,q}(\Omega)`. For $`q = 1 \le p` the inclusion holds on
+every set of finite measure ({name}`TauCeti.W1p.ofExponentLE_mem_w1p0Submodule`).
 
-Some condition on the boundary is necessary: on the punctured disc `B(0, 1) \ {0}` of `ℝ²` a
-smooth function compactly supported in `B(0, 1)` with value `1` at `0` lies in `W^{1,2}_0` but not
-in `W^{1,q}_0` for `q > 2`. Bounded Lipschitz domains satisfy the density condition
-(`Set.IsLipschitzDomain.exists_pos_mul_measureReal_ball_le_measureReal_ball_diff`). -/
+Some condition on the boundary is necessary: on the punctured disc $`B(0, 1) \setminus \{0\}` of
+$`\mathbb{R}^2` a smooth function compactly supported in $`B(0, 1)` with value $`1` at $`0` lies in
+$`W^{1,2}_0` but not in $`W^{1,q}_0` for $`q > 2`. Bounded Lipschitz domains satisfy the density
+condition
+({name (scope := "TauCeti.Analysis.Sobolev.LipschitzDomain.MeasureDensity")}`TauCeti.Set.IsLipschitzDomain.exists_pos_mul_measureReal_ball_le_measureReal_ball_diff`).
+-/
 theorem W1p.exists_mem_w1p0Submodule_value_gradient_ae_eq_of_measureReal_ball_diff
     [Nontrivial E] {q : ℝ≥0∞} [Fact (1 ≤ q)] (hq : q ≠ ∞)
     (hb : Bornology.IsBounded (Omega : Set E)) {θ r₀ : ℝ} (hθ : 0 < θ) (hr₀ : 0 < r₀)
@@ -424,13 +451,15 @@ theorem W1p.exists_mem_w1p0Submodule_value_gradient_ae_eq_of_measureReal_ball_di
   exact ⟨w, (w1p0Submodule mu Omega q).isClosed.mem_of_tendsto htend (Eventually.of_forall hu0),
     hw1, hw2⟩
 
-/-- **Zero boundary values do not depend on the exponent** under the exterior measure density
-condition of `TauCeti.W1p.exists_mem_w1p0Submodule_value_gradient_ae_eq_of_measureReal_ball_diff`,
-in particular on a bounded Lipschitz domain. Let `1 ≤ q < ∞`. If `u ∈ W^{1,q}(Ω)` has almost
-everywhere the value of some `v ∈ W^{1,p}_0(Ω)`, then `u ∈ W^{1,q}_0(Ω)`. For `q ≤ p` this holds on
-every open set of finite measure (`TauCeti.W1p.ofExponentLE_mem_w1p0Submodule`); for `p ≤ q` the
-weak gradient of `v` is that of `u`, which lies in `L^q(Ω)`, and the gain of integrability of zero
-boundary values applies. -/
+/-- *Zero boundary values do not depend on the exponent* under the exterior measure density
+condition of
+{name}`TauCeti.W1p.exists_mem_w1p0Submodule_value_gradient_ae_eq_of_measureReal_ball_diff`, in
+particular on a bounded Lipschitz domain. Let $`1 \le q < \infty`. If $`u \in W^{1,q}(\Omega)` has
+almost everywhere the value of some $`v \in W^{1,p}_0(\Omega)`, then $`u \in W^{1,q}_0(\Omega)`. For
+$`q \le p` this holds on every open set of finite measure
+({name}`TauCeti.W1p.ofExponentLE_mem_w1p0Submodule`); for $`p \le q` the weak gradient of {lean}`v`
+is that of {lean}`u`, which lies in $`L^q(\Omega)`, and the gain of integrability of zero boundary
+values applies. -/
 theorem W1p.mem_w1p0Submodule_of_value_ae_eq_of_measureReal_ball_diff [Nontrivial E]
     {q : ℝ≥0∞} [Fact (1 ≤ q)] (hq : q ≠ ∞) (hb : Bornology.IsBounded (Omega : Set E))
     {θ r₀ : ℝ} (hθ : 0 < θ) (hr₀ : 0 < r₀)

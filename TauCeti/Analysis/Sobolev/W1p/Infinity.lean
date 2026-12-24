@@ -9,36 +9,45 @@ public import TauCeti.Analysis.Sobolev.W1p.Zero
 import TauCeti.Analysis.Calculus.FDeriv.InfDist
 import TauCeti.Analysis.Calculus.Gradient
 import TauCeti.Analysis.Sobolev.WeakDeriv.Lipschitz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The distance to the boundary is far from `W^{1,∞}_0`
+# The distance to the boundary is far from $`W^{1,\infty}_0`
 
-Let `Ω` be a nonempty open subset of a finite-dimensional real inner product space `E`, other than
-`E` itself, and let `d(x) = infDist x Ωᶜ` be the distance to its complement. It is `1`-Lipschitz
-and vanishes off `Ω`, so it is continuous on the closure of `Ω` and zero on the frontier, and for
-bounded `Ω` it is represented by an element of `W^{1,∞}(Ω)`
-(`TauCeti.W1p.exists_value_ae_eq_infDist_compl`). Nevertheless every such representative is at
-`W^{1,∞}` distance at least `1` from the closure `W^{1,∞}_0(Ω)` of the test functions
-(`TauCeti.W1p.one_le_dist_of_value_ae_eq_infDist_compl`). So at the infinite exponent, unlike for
-`p < ∞` (`TauCeti.W1p.mem_w1p0Submodule_of_continuousOn_closure`), vanishing on the boundary does
-not give membership in `W^{1,∞}_0(Ω)`: the full norm also controls the gradient up to the boundary.
-This is the multidimensional form of the interval obstruction
-`TauCeti.W1p.exists_intervalTraceL_eq_zero_notMem_w1p0Submodule_top`, and it shows that the kernel
-of a trace operator at the infinite exponent is in general larger than `W^{1,∞}_0(Ω)`.
+Let $`\Omega` be a nonempty open subset of a finite-dimensional real inner product space $`E`, other
+than $`E` itself, and let $`d(x) = \operatorname{infDist}(x, \Omega^c)` be the distance to its
+complement. It is $`1`-Lipschitz and vanishes off $`\Omega`, so it is continuous on the closure of
+$`\Omega` and zero on the frontier, and for bounded $`\Omega` it is represented by an element of
+$`W^{1,\infty}(\Omega)` ({forward}`TauCeti.W1p.exists_value_ae_eq_infDist_compl`). Nevertheless
+every such representative is at $`W^{1,\infty}` distance at least $`1` from the closure
+$`W^{1,\infty}_0(\Omega)` of the test functions
+({forward}`TauCeti.W1p.one_le_dist_of_value_ae_eq_infDist_compl`). So at the infinite exponent,
+unlike for $`p < \infty`
+({name (scope := "TauCeti.Analysis.Sobolev.W1p.VanishingBoundary")}`TauCeti.W1p.mem_w1p0Submodule_of_continuousOn_closure`),
+vanishing on the boundary does not give membership in $`W^{1,\infty}_0(\Omega)`: the full norm also
+controls the gradient up to the boundary. This is the multidimensional form of the interval
+obstruction
+{name (scope := "TauCeti.Analysis.Sobolev.W1p.Interval.Infinity")}`TauCeti.W1p.exists_intervalTraceL_eq_zero_notMem_w1p0Submodule_top`,
+and it shows that the kernel of a trace operator at the infinite exponent is in general larger than
+$`W^{1,\infty}_0(\Omega)`.
 
 ## The argument
 
-The distance function solves the eikonal equation: its derivative has norm one almost everywhere
-off `Ωᶜ`, that is on `Ω` (`TauCeti.norm_fderiv_infDist_ae_eq_indicator`). It is the weak
-derivative of `d`, so the weak gradient of `u` has norm one almost everywhere on `Ω`. Let `φ` be a
-test function with support `K ⊆ Ω`. The set `Ω` is open and not the whole space, while `K` is
-closed, so `Ω ∖ K` is a nonempty open set and has positive measure. There the gradient of `φ`
-vanishes, so `1 = ‖∇u - ∇φ‖ ≤ ‖u - φ‖` at some point of `Ω ∖ K`. The set of `v` with
-`1 ≤ dist u v` is closed, so the bound passes from the test functions to their closure.
+The distance function solves the eikonal equation: its derivative has norm one almost everywhere off
+$`\Omega^c`, that is on $`\Omega` ({name}`TauCeti.norm_fderiv_infDist_ae_eq_indicator`). It is the
+weak derivative of $`d`, so the weak gradient of $`u` has norm one almost everywhere on $`\Omega`.
+Let $`\varphi` be a test function with support $`K \subseteq \Omega`. The set $`\Omega` is open and
+not the whole space, while $`K` is closed, so $`\Omega \setminus K` is a nonempty open set and has
+positive measure. There the gradient of $`\varphi` vanishes, so
+$`1 = \|\nabla u - \nabla\varphi\| \le \|u - \varphi\|` at some point of $`\Omega \setminus K`. The
+set of $`v` with $`1 \le \operatorname{dist} u v` is closed, so the bound passes from the test
+functions to their closure.
 
 ## References
 
-* R. A. Adams, J. J. F. Fournier, *Sobolev Spaces*, 2nd ed., §3, for the distinction between
+* R. A. Adams, J. J. F. Fournier, _Sobolev Spaces_, 2nd ed., §3, for the distinction between
   zero trace and approximation by test functions at the infinite exponent.
 -/
 
@@ -55,8 +64,9 @@ variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpa
   [FiniteDimensional ℝ E] [BorelSpace E] {mu : Measure E} [mu.IsAddHaarMeasure]
   {Omega : Opens E}
 
-/-- **The distance to the complement is a `W^{1,∞}` function.** On a bounded open set `Ω`, the
-distance `x ↦ infDist x Ωᶜ` to the complement is represented by an element of `W^{1,∞}(Ω)`. -/
+/-- *The distance to the complement is a $`W^{1,\infty}` function.* On a bounded open set $`\Omega`,
+the distance $`x \mapsto \operatorname{infDist}(x, \Omega^c)` to the complement is represented by an
+element of $`W^{1,\infty}(\Omega)`. -/
 theorem W1p.exists_value_ae_eq_infDist_compl (hb : Bornology.IsBounded (Omega : Set E)) :
     ∃ u : W1p mu Omega ∞,
       W1p.value u =ᵐ[mu.restrict Omega] fun x ↦ infDist x (Omega : Set E)ᶜ := by
@@ -72,10 +82,10 @@ theorem W1p.exists_value_ae_eq_infDist_compl (hb : Bornology.IsBounded (Omega : 
     (hlip.locallyLipschitz.locallyLipschitzOn.hasWeakFDerivOn_fderiv)
   exact ⟨u, hu'⟩
 
-/-- **The distance to the boundary is far from `W^{1,∞}_0`.** Let `Ω` be a nonempty open set other
-than the whole space, and let `u ∈ W^{1,∞}(Ω)` represent the distance `x ↦ infDist x Ωᶜ` to the
-complement, which vanishes on the frontier. Then `u` is at distance at least `1` from every
-element of `W^{1,∞}_0(Ω)`. -/
+/-- *The distance to the boundary is far from $`W^{1,\infty}_0`.* Let $`\Omega` be a nonempty open
+set other than the whole space, and let $`u \in W^{1,\infty}(\Omega)` represent the distance
+$`x \mapsto \operatorname{infDist}(x, \Omega^c)` to the complement, which vanishes on the frontier.
+Then {lean}`u` is at distance at least $`1` from every element of $`W^{1,\infty}_0(\Omega)`. -/
 theorem W1p.one_le_dist_of_value_ae_eq_infDist_compl (hne : (Omega : Set E).Nonempty)
     (hΩ : (Omega : Set E) ≠ univ) {u : W1p mu Omega ∞}
     (hu : W1p.value u =ᵐ[mu.restrict Omega] fun x ↦ infDist x (Omega : Set E)ᶜ)
@@ -117,7 +127,7 @@ theorem W1p.one_le_dist_of_value_ae_eq_infDist_compl (hne : (Omega : Set E).None
   exact hxd
 
 /-- A representative of the distance to the complement of a nonempty open set other than the
-whole space does not lie in `W^{1,∞}_0(Ω)`. -/
+whole space does not lie in $`W^{1,\infty}_0(\Omega)`. -/
 theorem W1p.notMem_w1p0Submodule_of_value_ae_eq_infDist_compl (hne : (Omega : Set E).Nonempty)
     (hΩ : (Omega : Set E) ≠ univ) {u : W1p mu Omega ∞}
     (hu : W1p.value u =ᵐ[mu.restrict Omega] fun x ↦ infDist x (Omega : Set E)ᶜ) :

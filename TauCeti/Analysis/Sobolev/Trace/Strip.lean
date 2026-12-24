@@ -11,24 +11,25 @@ import TauCeti.Analysis.Calculus.FDeriv.WithLp
 import TauCeti.MeasureTheory.Function.Lp.Norm
 import Mathlib.Analysis.Calculus.ContDiff.WithLp
 
+set_option doc.verso true
+
 /-!
 # Boundary energy estimates on infinite strips
 
-For a map that is `C¹` near the closed strip in the Euclidean product `ℝ × E`, finite value
-and derivative energies on
-`(a, b) × E` imply `L²` integrability on both boundary hyperplanes. Their combined squared
-`L²` norm is bounded by the interior value energy with coefficient `2 / (b - a) + 1`, plus
-the derivative energy. Compact support and integrability outside the strip are not required.
-The target may be any real inner product space.
+For a map that is $`C^1` near the closed strip in the Euclidean product $`\mathbb{R} \times E`,
+finite value and derivative energies on $`(a, b) \times E` imply $`L^2` integrability on both
+boundary hyperplanes. Their combined squared $`L^2` norm is bounded by the interior value energy
+with coefficient $`2 / (b - a) + 1`, plus the derivative energy. Compact support and integrability
+outside the strip are not required. The target may be any real inner product space.
 
-For scalar whole-space `H¹` functions, the two existing hyperplane traces are controlled by
+For scalar whole-space $`H^1` functions, the two existing hyperplane traces are controlled by
 the Sobolev norm restricted to the strip. Consequently extensions agreeing on the strip have
 the same two boundary traces. This supplies the boundary estimate and extension-independence
-needed to construct an `H¹` trace on a strip; it does not construct an extension of every
+needed to construct an $`H^1` trace on a strip; it does not construct an extension of every
 strip Sobolev function.
 
 The finite-interval fundamental-theorem-of-calculus argument is the flat-boundary trace
-argument of L. C. Evans, *Partial Differential Equations*, Chapter 5, §5.5, with an affine
+argument of L. C. Evans, _Partial Differential Equations_, Chapter 5, §5.5, with an affine
 weight replacing the compact-support condition at infinity.
 -/
 
@@ -43,8 +44,8 @@ open scoped Distributions Gradient ENNReal
 
 variable {E : Type*} [NormedAddCommGroup E]
 
-/-- The infinite open strip between the normal coordinates `a` and `b`, with the Euclidean
-product norm. It is empty when `b ≤ a`. -/
+/-- The infinite open strip between the normal coordinates {lean}`a` and {lean}`b`, with the
+Euclidean product norm. It is empty when $`b \le a`. -/
 def normalStrip (a b : ℝ) : Opens (WithLp 2 (ℝ × E)) :=
   ⟨{x | a < (WithLp.ofLp x).1 ∧ (WithLp.ofLp x).1 < b},
     (isOpen_lt continuous_const (WithLp.prod_continuous_ofLp 2 ℝ E).fst).inter
@@ -186,7 +187,7 @@ theorem memLp_hyperplane_of_integrableOn_strip
   · rw [h]
     exact le_add_of_nonneg_left (sq_nonneg _)
 
-/-- The combined squared `L²` norms of both boundary restrictions are controlled by the
+/-- The combined squared $`L^2` norms of both boundary restrictions are controlled by the
 value and derivative energies inside the strip, with an explicit width-dependent coefficient.
 Their integrability follows from the two interior energy hypotheses. -/
 theorem integral_boundary_norm_sq_le_integral_strip_energy
@@ -286,7 +287,7 @@ private theorem norm_sq_hyperplaneTrace_add_le_strip_ofTestFunction
     ((integral_strip_energy_le_weighted_energy hab hi hdi).trans_eq
       (congrArg ((2 / (b - a) + 1) * ·) henergy)))
 
-/-- The combined squared norms of the two flat traces of a whole-space `H¹` function are
+/-- The combined squared norms of the two flat traces of a whole-space $`H^1` function are
 bounded by its Sobolev norm restricted to the strip. The bound uses no energy outside it. -/
 theorem W1p.norm_sq_hyperplaneTrace_add_le_strip
     {a b : ℝ} (hab : a < b)
@@ -335,7 +336,7 @@ private theorem hyperplaneTrace_eq_zero_of_restrictL_eq_zero
   · exact norm_eq_zero.mp hz.1
   · exact norm_eq_zero.mp hz.2
 
-/-- Whole-space `H¹` extensions whose values agree almost everywhere on the strip have the
+/-- Whole-space $`H^1` extensions whose values agree almost everywhere on the strip have the
 same traces on either boundary. Equality of the gradients is not an additional hypothesis. -/
 theorem W1p.hyperplaneTrace_eq_of_value_ae_eq_strip
     {a b : ℝ} (hab : a < b)

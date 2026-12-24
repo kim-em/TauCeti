@@ -24,96 +24,108 @@ import TauCeti.MeasureTheory.Function.LpSeminorm.Const
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
 import TauCeti.MeasureTheory.Measure.OpenPos
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lipschitz and Hölder representatives on convex domains
 
-The precise representative of a real `W^{1,p}` function, for any exponent `1 ≤ p ≤ ∞`, whose weak
-gradient is essentially bounded by `M` on an open subset `V` of its domain is `M`-Lipschitz on each
-convex subset of `V` (`TauCeti.W1p.lipschitzOnWith_preciseRepresentative_of_ae_norm_gradient_le`).
-The value need not be bounded, and neither boundedness of the domain nor boundary regularity is
-needed. For a `W^{1,∞}` function this gives a Lipschitz bound on each convex subset of the domain,
-with the essential supremum of the weak gradient over the whole domain as a uniform constant; when
-the domain itself is convex, no smaller constant works on all of it. In particular the whole-space
+The precise representative of a real $`W^{1,p}` function, for any exponent $`1 \le p \le \infty`,
+whose weak gradient is essentially bounded by $`M` on an open subset $`V` of its domain is
+$`M`-Lipschitz on each convex subset of $`V`
+({forward}`TauCeti.W1p.lipschitzOnWith_preciseRepresentative_of_ae_norm_gradient_le`). The value
+need not be bounded, and neither boundedness of the domain nor boundary regularity is needed. For a
+$`W^{1,\infty}` function this gives a Lipschitz bound on each convex subset of the domain, with the
+essential supremum of the weak gradient over the whole domain as a uniform constant; when the domain
+itself is convex, no smaller constant works on all of it. In particular the whole-space
 representative has this bound. On an arbitrary open domain the representative is therefore locally
 Lipschitz, and by Rademacher's theorem its classical directional derivatives, which exist almost
 everywhere, are the components of the weak gradient.
 
 The proof mollifies on a neighborhood of each segment, without assuming that smooth functions are
-dense in the `W^{1,∞}` norm. On an open convex set, for each fixed segment the mollifications with
-a sufficiently small bump radius change by at most `M` times its length between its endpoints, and
-the mollifications converge almost everywhere, so there the precise representative agrees almost
-everywhere with an `M`-Lipschitz function, and hence equals it. Every segment of a convex subset of
-`V` has an open convex neighborhood in `V`, which gives the general case. This is how a weak
+dense in the $`W^{1,\infty}` norm. On an open convex set, for each fixed segment the mollifications
+with a sufficiently small bump radius change by at most $`M` times its length between its endpoints,
+and the mollifications converge almost everywhere, so there the precise representative agrees almost
+everywhere with an $`M`-Lipschitz function, and hence equals it. Every segment of a convex subset of
+$`V` has an open convex neighborhood in $`V`, which gives the general case. This is how a weak
 solution of an elliptic equation whose gradient is known to be locally bounded, for instance Hölder
 continuous, is shown to be locally Lipschitz. If the weak gradient is essentially bounded on the
-`ρ`-thickening of a set `S` inside the domain, then the precise representative of the value is
-Hölder on the `ρ / 2`-thickening with every exponent at most one
-(`TauCeti.W1p.exists_holderOnWith_preciseRepresentative_of_ae_norm_gradient_le`). Boundedness on the
-`ρ / 2`-thickening is derived in the proof from `u ∈ Lᵖ` and the local Lipschitz estimate.
-On a convex domain, bounded or not, a weak gradient essentially bounded by `M` gives `u` a
-representative that is `M`-Lipschitz on the closure
-(`TauCeti.W1p.exists_lipschitzOnWith_closure_ae_eq_of_ae_norm_gradient_le`). If the domain is also
-bounded, this representative is `α`-Hölder on the closure for every `α ≤ 1`
-(`TauCeti.W1p.exists_holderOnWith_closure_ae_eq_of_ae_norm_gradient_le`); so does a weak gradient
-continuous up to the boundary (`TauCeti.W1p.exists_holderOnWith_closure_ae_eq_of_gradient_ae_eq`).
+$`\rho`-thickening of a set $`S` inside the domain, then the precise representative of the value is
+Hölder on the $`\rho / 2`-thickening with every exponent at most one
+({forward}`TauCeti.W1p.exists_holderOnWith_preciseRepresentative_of_ae_norm_gradient_le`).
+Boundedness on the $`\rho / 2`-thickening is derived in the proof from $`u \in L^p` and the local
+Lipschitz estimate. On a convex domain, bounded or not, a weak gradient essentially bounded by $`M`
+gives $`u` a representative that is $`M`-Lipschitz on the closure
+({forward}`TauCeti.W1p.exists_lipschitzOnWith_closure_ae_eq_of_ae_norm_gradient_le`). If the domain
+is also bounded, this representative is $`\alpha`-Hölder on the closure for every $`\alpha \le 1`
+({forward}`TauCeti.W1p.exists_holderOnWith_closure_ae_eq_of_ae_norm_gradient_le`); so does a weak
+gradient continuous up to the boundary
+({forward}`TauCeti.W1p.exists_holderOnWith_closure_ae_eq_of_gradient_ae_eq`).
 
-For `p` above the dimension `n`, **Morrey's inequality holds up to the boundary of a bounded
-convex domain** `Ω`: the precise representative of `u ∈ W^{1,p}(Ω)` is Hölder continuous
-on all of `Ω` with exponent `1 - n / p` and constant `C ‖∇u‖_{Lᵖ(Ω)}`, and it extends to a Hölder
-function on `closure Ω`. The constant `C = TauCeti.W1p.convexMorreyConst μ p (diam Ω / ρ)` is
-explicit: if `Ω` contains a ball of radius `ρ`, it depends only on `n`, `p`, the measure of the unit
-ball and the ratio `diam Ω / ρ`. Averaging the Hölder bound over `Ω` bounds the representative by
-`|Ω| ^ (-1 / p) ‖u‖_{Lᵖ(Ω)} + C (diam Ω) ^ (1 - n / p) ‖∇u‖_{Lᵖ(Ω)}`, so Morrey's embedding
-`W^{1,p}(Ω) → C^{0,1-n/p}(closure Ω)` is a bounded linear map with an explicit bound, obtained
-without an extension operator. For `p = ∞` the Lipschitz bound above has the sharp constant. The
-proof is Campanato's. A convex set
-containing a ball `B(z, ρ)` fills a fixed fraction of every ball `B(x, r)` centred in it with
-`r ≤ 2 diam Ω` (`Convex.ofReal_div_pow_mul_addHaar_closedBall_le_addHaar_closedBall_inter`), and
-`B(x, r) ∩ Ω` is convex, so the Poincaré–Wirtinger inequality
-`TauCeti.W1p.eLpNorm_value_sub_setAverage_le_of_convex` together with Hölder's inequality bounds
-the mean oscillation of `u` there by a multiple of `r ^ (1 - n / p)`. Campanato's theorem on sets
-with the measure density property,
-`TauCeti.MeasureTheory.holderOnWith_preciseRepresentative_restrict_of_setAverage_norm_sub_le`,
+For $`p` above the dimension $`n`, *Morrey's inequality holds up to the boundary of a bounded convex
+domain* $`\Omega`: the precise representative of $`u \in W^{1,p}(\Omega)` is Hölder continuous on
+all of $`\Omega` with exponent $`1 - n / p` and constant $`C \|\nabla u\|_{L^p(\Omega)}`, and it
+extends to a Hölder function on $`\operatorname{closure}(\Omega)`. The constant $`C` equal to
+{name}`TauCeti.W1p.convexMorreyConst` applied to $`\mu`, $`p` and
+$`\operatorname{diam} \Omega / \rho` is explicit: if $`\Omega` contains a ball of radius $`\rho`, it
+depends only on $`n`, $`p`, the measure of the unit ball and the ratio
+$`\operatorname{diam} \Omega / \rho`. Averaging the Hölder bound over $`\Omega` bounds the
+representative by
+$`|\Omega|^{-1 / p} \|u\|_{L^p(\Omega)} + C (\operatorname{diam} \Omega)^{1 - n / p} \|\nabla u\|_{L^p(\Omega)}`,
+so Morrey's embedding $`W^{1,p}(\Omega) \to C^{0,1-n/p}(\operatorname{closure}(\Omega))` is a
+bounded linear map with an explicit bound, obtained without an extension operator. For $`p = \infty`
+the Lipschitz bound above has the sharp constant. The proof is Campanato's. A convex set containing
+a ball $`B(z, \rho)` fills a fixed fraction of every ball $`B(x, r)` centred in it with
+$`r \le 2 \operatorname{diam} \Omega`
+({name}`Convex.ofReal_div_pow_mul_addHaar_closedBall_le_addHaar_closedBall_inter`), and
+$`B(x, r) \cap \Omega` is convex, so the Poincaré–Wirtinger inequality
+{name}`TauCeti.W1p.eLpNorm_value_sub_setAverage_le_of_convex` together with Hölder's inequality
+bounds the mean oscillation of $`u` there by a multiple of $`r^{1 - n / p}`. Campanato's theorem on
+sets with the measure density property,
+{name}`TauCeti.MeasureTheory.holderOnWith_preciseRepresentative_restrict_of_setAverage_norm_sub_le`,
 then gives the Hölder bound.
 
 ## Main declarations
 
-* `TauCeti.W1p.lipschitzOnWith_preciseRepresentative_of_ae_norm_gradient_le`: the Lipschitz
-  bound for `W^{1,p}` functions on convex subsets of an open set where the gradient is essentially
+* {forward}`TauCeti.W1p.lipschitzOnWith_preciseRepresentative_of_ae_norm_gradient_le`: the Lipschitz
+  bound for $`W^{1,p}` functions on convex subsets of an open set where the gradient is essentially
   bounded.
-* `TauCeti.W1p.lipschitzOnWith_preciseRepresentative_of_convex`: the Lipschitz bound for
-  `W^{1,∞}` on convex subsets of the domain, with the essential supremum of the weak gradient as a
-  uniform constant.
-* `TauCeti.W1p.dist_preciseRepresentative_le_of_segment_subset`: along a path of three segments
-  in the domain, the representative varies by at most `M` times the length of the path.
-* `TauCeti.W1p.locallyLipschitzOn_preciseRepresentative`,
-  `TauCeti.W1p.lineDeriv_preciseRepresentative_ae_eq`: on any open domain the `W^{1,∞}`
-  representative is locally Lipschitz, with classical directional derivatives a.e. equal to the
-  components of the weak gradient.
-* `TauCeti.W1p.exists_holderOnWith_preciseRepresentative_of_ae_norm_gradient_le`: Hölder bounds
-  on thickenings from an essential bound on the weak gradient.
-* `TauCeti.W1p.exists_lipschitzOnWith_closure_ae_eq_of_ae_norm_gradient_le`: on a convex domain, a
-  gradient essentially bounded by `M` gives a representative `M`-Lipschitz up to the boundary.
-* `TauCeti.W1p.exists_holderOnWith_closure_ae_eq_of_ae_norm_gradient_le`: on a bounded convex
-  domain, an essentially bounded gradient gives a representative Hölder up to the boundary.
-* `TauCeti.W1p.exists_holderOnWith_closure_ae_eq_of_gradient_ae_eq`: the same when the gradient
-  agrees almost everywhere with a field continuous up to the boundary.
-* `TauCeti.W1p.convexMorreyConst`: the constant of Morrey's inequality on a bounded convex domain.
-* `TauCeti.W1p.holderOnWith_preciseRepresentative_of_convex`: Morrey's inequality on a bounded
-  convex domain, for the precise representative.
-* `TauCeti.W1p.exists_holderOnWith_closure_ae_eq_of_convex`: a representative Hölder continuous
-  on the closure of a bounded convex domain.
-* `TauCeti.W1p.abs_preciseRepresentative_le_of_convex`: the supremum bound.
-* `TauCeti.W1p.exists_morreyEmbeddingL_of_convex`: Morrey's embedding
-  `W^{1,p}(Ω) →L[ℝ] C^{0,1-n/p}(closure Ω)` with its norm bound.
+* {forward}`TauCeti.W1p.lipschitzOnWith_preciseRepresentative_of_convex`: the Lipschitz bound for
+  $`W^{1,\infty}` on convex subsets of the domain, with the essential supremum of the weak gradient
+  as a uniform constant.
+* {forward}`TauCeti.W1p.dist_preciseRepresentative_le_of_segment_subset`: along a path of three
+  segments in the domain, the representative varies by at most $`M` times the length of the path.
+* {forward}`TauCeti.W1p.locallyLipschitzOn_preciseRepresentative`,
+  {forward}`TauCeti.W1p.lineDeriv_preciseRepresentative_ae_eq`: on any open domain the
+  $`W^{1,\infty}` representative is locally Lipschitz, with classical directional derivatives a.e.
+  equal to the components of the weak gradient.
+* {forward}`TauCeti.W1p.exists_holderOnWith_preciseRepresentative_of_ae_norm_gradient_le`: Hölder
+  bounds on thickenings from an essential bound on the weak gradient.
+* {forward}`TauCeti.W1p.exists_lipschitzOnWith_closure_ae_eq_of_ae_norm_gradient_le`: on a convex
+  domain, a gradient essentially bounded by $`M` gives a representative $`M`-Lipschitz up to the
+  boundary.
+* {forward}`TauCeti.W1p.exists_holderOnWith_closure_ae_eq_of_ae_norm_gradient_le`: on a bounded
+  convex domain, an essentially bounded gradient gives a representative Hölder up to the boundary.
+* {forward}`TauCeti.W1p.exists_holderOnWith_closure_ae_eq_of_gradient_ae_eq`: the same when the
+  gradient agrees almost everywhere with a field continuous up to the boundary.
+* {forward}`TauCeti.W1p.convexMorreyConst`: the constant of Morrey's inequality on a bounded convex
+  domain.
+* {forward}`TauCeti.W1p.holderOnWith_preciseRepresentative_of_convex`: Morrey's inequality on a
+  bounded convex domain, for the precise representative.
+* {forward}`TauCeti.W1p.exists_holderOnWith_closure_ae_eq_of_convex`: a representative Hölder
+  continuous on the closure of a bounded convex domain.
+* {forward}`TauCeti.W1p.abs_preciseRepresentative_le_of_convex`: the supremum bound.
+* {forward}`TauCeti.W1p.exists_morreyEmbeddingL_of_convex`: Morrey's embedding a continuous
+  $`\mathbb{R}`-linear map from $`W^{1,p}(\Omega)` to $`C^{0,1-n/p}(\operatorname{closure}(\Omega))`
+  with its norm bound.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §5.8.2.
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §5.8.2.
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 7.17 and Lemma 7.16.
-* S. Campanato, *Proprietà di hölderianità di alcune classi di funzioni*, Ann. Scuola Norm. Sup.
+* S. Campanato, _Proprietà di hölderianità di alcune classi di funzioni_, Ann. Scuola Norm. Sup.
   Pisa (3) 17 (1963), 175–188.
 -/
 
@@ -162,9 +174,9 @@ private theorem W1p.norm_fderiv_convolution_indicator_le {p : ℝ≥0∞} [Fact 
     convolution_flip]
   exact ρ.norm_normed_convolution_le hbound z
 
-/-- Mollifying with a bump of radius at most `δ`, where the closed `δ`-thickening of the segment
-`[x, y]` lies in the domain, gives values at `x` and `y` at distance at most `M * dist x y`, where
-`M` bounds the weak gradient almost everywhere. -/
+/-- Mollifying with a bump of radius at most {lean}`δ`, where the closed {lean}`δ`-thickening of the
+segment $`[x, y]` lies in the domain, gives values at {lean}`x` and {lean}`y` at distance at most
+{lean}`M * dist x y`, where {lean}`M` bounds the weak gradient almost everywhere. -/
 private theorem W1p.dist_convolution_indicator_le {p : ℝ≥0∞} [Fact (1 ≤ p)] (u : W1p μ Ω p)
     {M : ℝ≥0} (hM : ∀ᵐ x ∂μ.restrict Ω, ‖W1p.gradient u x‖ ≤ M) {x y : E} {δ : ℝ}
     (hδ : cthickening δ (segment ℝ x y) ⊆ Ω) (ρ : ContDiffBump (0 : E)) (hρ : ρ.rOut ≤ δ) :
@@ -187,8 +199,8 @@ private theorem W1p.dist_convolution_indicator_le {p : ℝ≥0∞} [Fact (1 ≤ 
   · exact right_mem_segment ℝ x y
   · exact left_mem_segment ℝ x y
 
-/-- The case of `W1p.lipschitzOnWith_preciseRepresentative_of_ae_norm_gradient_le` where the
-convex set is the open set `V` itself. -/
+/-- The case of {forward}`W1p.lipschitzOnWith_preciseRepresentative_of_ae_norm_gradient_le` where
+the convex set is the open set {lean}`V` itself. -/
 private theorem W1p.lipschitzOnWith_preciseRepresentative_of_isOpen_convex {p : ℝ≥0∞}
     [Fact (1 ≤ p)] (u : W1p μ Ω p) {V : Opens E} (hV : V ≤ Ω) (hVc : Convex ℝ (V : Set E))
     {M : ℝ≥0} (hM : ∀ᵐ x ∂μ.restrict V, ‖W1p.gradient u x‖ ≤ M) :
@@ -232,9 +244,10 @@ private theorem W1p.lipschitzOnWith_preciseRepresentative_of_isOpen_convex {p : 
   rw [heq hx, heq hy]
   exact hg.edist_le_mul x y
 
-/-- A Sobolev function whose weak gradient is essentially bounded by `M` on an open subset `V` of
-its domain has a precise representative that is `M`-Lipschitz on each convex subset of `V`. Here
-`1 ≤ p ≤ ∞` is any exponent of the Sobolev space, and the value need not be bounded. -/
+/-- A Sobolev function whose weak gradient is essentially bounded by {lean}`M` on an open subset
+{lean}`V` of its domain has a precise representative that is {lean}`M`-Lipschitz on each convex
+subset of {lean}`V`. Here $`1 \le p \le \infty` is any exponent of the Sobolev space, and the value
+need not be bounded. -/
 theorem W1p.lipschitzOnWith_preciseRepresentative_of_ae_norm_gradient_le {p : ℝ≥0∞}
     [Fact (1 ≤ p)] (u : W1p μ Ω p) {V : Opens E} (hV : V ≤ Ω) {s : Set E} (hs : Convex ℝ s)
     (hsV : s ⊆ V) {M : ℝ≥0} (hM : ∀ᵐ x ∂μ.restrict V, ‖W1p.gradient u x‖ ≤ M) :
@@ -250,7 +263,7 @@ theorem W1p.lipschitzOnWith_preciseRepresentative_of_ae_norm_gradient_le {p : �
     ((convex_segment x y).thickening δ) (ae_restrict_of_ae_restrict_of_subset hWV hM)).dist_le_mul
     x (hxy (left_mem_segment ℝ x y)) y (hxy (right_mem_segment ℝ x y))
 
-/-- On any convex subset of its open domain the precise representative of a `W^{1,∞}`
+/-- On any convex subset of its open domain the precise representative of a $`W^{1,\infty}`
 class is Lipschitz, with constant the essential supremum of its weak gradient over the whole
 domain. -/
 theorem W1p.lipschitzOnWith_preciseRepresentative_of_convex (u : W1p μ Ω ∞)
@@ -259,9 +272,9 @@ theorem W1p.lipschitzOnWith_preciseRepresentative_of_convex (u : W1p μ Ω ∞)
   W1p.lipschitzOnWith_preciseRepresentative_of_ae_norm_gradient_le u le_rfl hs hsΩ
     (Lp.ae_norm_le_norm_top _)
 
-/-- Along a path of three segments in `Ω`, the precise representative of a Sobolev function whose
-weak gradient is essentially bounded by `M` on `Ω` varies by at most `M` times the length of the
-path. -/
+/-- Along a path of three segments in {lean}`Ω`, the precise representative of a Sobolev function
+whose weak gradient is essentially bounded by {lean}`M` on {lean}`Ω` varies by at most {lean}`M`
+times the length of the path. -/
 theorem W1p.dist_preciseRepresentative_le_of_segment_subset {p : ℝ≥0∞} [Fact (1 ≤ p)]
     (u : W1p μ Ω p) {M : ℝ≥0} (hM : ∀ᵐ x ∂μ.restrict Ω, ‖W1p.gradient u x‖ ≤ M) {x a b y : E}
     (hxa : segment ℝ x a ⊆ Ω) (hab : segment ℝ a b ⊆ Ω) (hby : segment ℝ b y ⊆ Ω) :
@@ -278,16 +291,16 @@ theorem W1p.dist_preciseRepresentative_le_of_segment_subset {p : ℝ≥0∞} [Fa
         gcongr <;> exact hseg ‹_›
     _ = _ := by ring
 
-/-- On the whole space the precise representative of a `W^{1,∞}` class is globally
+/-- On the whole space the precise representative of a $`W^{1,\infty}` class is globally
 Lipschitz with constant at most the essential supremum of its weak gradient. -/
 theorem W1p.lipschitzWith_preciseRepresentative (u : W1p μ ⊤ ∞) :
     LipschitzWith ‖W1p.gradient u‖₊ (preciseRepresentative μ (W1p.value u)) := by
   rw [← lipschitzOnWith_univ]
   exact W1p.lipschitzOnWith_preciseRepresentative_of_convex u convex_univ subset_rfl
 
-/-- A Sobolev function whose weak gradient is essentially bounded on the `ρ`-thickening of a set
-`S` inside its domain has a precise representative that is Hölder on the `ρ / 2`-thickening with
-every exponent `γ ≤ 1`. -/
+/-- A Sobolev function whose weak gradient is essentially bounded on the {lean}`ρ`-thickening of a
+set {lean}`S` inside its domain has a precise representative that is Hölder on the
+$`\rho / 2`-thickening with every exponent $`\gamma \le 1`. -/
 theorem W1p.exists_holderOnWith_preciseRepresentative_of_ae_norm_gradient_le {p : ℝ≥0∞}
     [Fact (1 ≤ p)] (u : W1p μ Ω p) {S : Set E} {ρ : ℝ} (hρS : thickening ρ S ⊆ Ω) {M : ℝ≥0}
     (hg : ∀ᵐ x ∂μ.restrict (thickening ρ S), ‖W1p.gradient u x‖ ≤ M)
@@ -337,9 +350,9 @@ theorem W1p.exists_holderOnWith_preciseRepresentative_of_ae_norm_gradient_le {p 
   · linarith [Real.le_coe_toNNReal (2 * B), hv x hx, hv y hy, dist_le_norm_add_norm
       (preciseRepresentative μ (W1p.value u) x) (preciseRepresentative μ (W1p.value u) y)]
 
-/-- A Sobolev function whose weak gradient is essentially bounded on the `ρ`-thickening, `ρ > 0`,
-of a bounded measurable set `S` inside its domain is essentially bounded on `S`, so its value and
-its weak gradient lie in every `L^q` on `S`. -/
+/-- A Sobolev function whose weak gradient is essentially bounded on the {lean}`ρ`-thickening,
+$`\rho > 0`, of a bounded measurable set {lean}`S` inside its domain is essentially bounded on
+{lean}`S`, so its value and its weak gradient lie in every $`L^q` on {lean}`S`. -/
 theorem W1p.memLp_value_and_memLp_gradient_of_ae_norm_gradient_le {p : ℝ≥0∞} [Fact (1 ≤ p)]
     (u : W1p μ Ω p) {S : Set E} (hSm : MeasurableSet S) (hSb : Bornology.IsBounded S) {ρ : ℝ}
     (hρ : 0 < ρ) (hρS : thickening ρ S ⊆ Ω) {M : ℝ≥0}
@@ -361,10 +374,11 @@ theorem W1p.memLp_value_and_memLp_gradient_of_ae_norm_gradient_le {p : ℝ≥0�
   rw [hx]
   exact hB _ (mem_image_of_mem _ hxS)
 
-/-- **A bounded gradient gives a Lipschitz function up to the boundary.** On an open convex set
-`Ω`, bounded or not, an element of `W^{1,p}(Ω)` whose weak gradient is essentially bounded by `M`
-agrees almost everywhere with a function that is `M`-Lipschitz on `closure Ω`: the precise
-representative is `M`-Lipschitz on `Ω`, and it extends to the closure. -/
+/-- *A bounded gradient gives a Lipschitz function up to the boundary.* On an open convex set
+{lean}`Ω`, bounded or not, an element of $`W^{1,p}(\Omega)` whose weak gradient is essentially
+bounded by {lean}`M` agrees almost everywhere with a function that is {lean}`M`-Lipschitz on
+$`\operatorname{closure}(\Omega)`: the precise representative is {lean}`M`-Lipschitz on {lean}`Ω`,
+and it extends to the closure. -/
 theorem W1p.exists_lipschitzOnWith_closure_ae_eq_of_ae_norm_gradient_le {p : ℝ≥0∞}
     [Fact (1 ≤ p)] (hconv : Convex ℝ (Ω : Set E)) (u : W1p μ Ω p) {M : ℝ≥0}
     (hM : ∀ᵐ x ∂μ.restrict Ω, ‖W1p.gradient u x‖ ≤ M) :
@@ -377,11 +391,12 @@ theorem W1p.exists_lipschitzOnWith_closure_ae_eq_of_ae_norm_gradient_le {p : ℝ
     with x h hx
   rw [h, hgeq hx]
 
-/-- **A bounded gradient gives a Hölder function up to the boundary.** On a bounded open convex
-set `Ω`, an element of `W^{1,p}(Ω)` whose weak gradient is essentially bounded agrees almost
-everywhere with a function that is `α`-Hölder on `closure Ω` for any `α ≤ 1`: the Lipschitz
-representative of `W1p.exists_lipschitzOnWith_closure_ae_eq_of_ae_norm_gradient_le` is bounded on
-the compact closure. -/
+/-- *A bounded gradient gives a Hölder function up to the boundary.* On a bounded open convex set
+{lean}`Ω`, an element of $`W^{1,p}(\Omega)` whose weak gradient is essentially bounded agrees almost
+everywhere with a function that is {lean}`α`-Hölder on $`\operatorname{closure}(\Omega)` for any
+$`\alpha \le 1`: the Lipschitz representative of
+{name}`W1p.exists_lipschitzOnWith_closure_ae_eq_of_ae_norm_gradient_le` is bounded on the compact
+closure. -/
 theorem W1p.exists_holderOnWith_closure_ae_eq_of_ae_norm_gradient_le {p : ℝ≥0∞} [Fact (1 ≤ p)]
     {α : ℝ≥0} (hα1 : α ≤ 1) (hconv : Convex ℝ (Ω : Set E))
     (hb : Bornology.IsBounded (Ω : Set E)) (u : W1p μ Ω p) {M : ℝ≥0}
@@ -394,11 +409,12 @@ theorem W1p.exists_holderOnWith_closure_ae_eq_of_ae_norm_gradient_le {p : ℝ≥
   exact ⟨g, ⟨_, hgL.holderOnWith_of_norm_le (M := Mg.toNNReal)
     (fun x hx => (hMg x hx).trans (Real.le_coe_toNNReal Mg)) hα1⟩, hg⟩
 
-/-- **A gradient continuous up to the boundary gives a Hölder function up to the boundary.** On a
-bounded open convex set `Ω`, an element of `W^{1,p}(Ω)` whose weak gradient agrees almost
-everywhere with a field continuous on `closure Ω` agrees almost everywhere with a function that is
-`α`-Hölder on `closure Ω` for any `α ≤ 1`: the field is bounded on the compact closure, so the weak
-gradient is essentially bounded. -/
+/-- *A gradient continuous up to the boundary gives a Hölder function up to the boundary.* On a
+bounded open convex set {lean}`Ω`, an element of $`W^{1,p}(\Omega)` whose weak gradient agrees
+almost everywhere with a field continuous on $`\operatorname{closure}(\Omega)` agrees almost
+everywhere with a function that is {lean}`α`-Hölder on $`\operatorname{closure}(\Omega)` for any
+$`\alpha \le 1`: the field is bounded on the compact closure, so the weak gradient is essentially
+bounded. -/
 theorem W1p.exists_holderOnWith_closure_ae_eq_of_gradient_ae_eq {p : ℝ≥0∞} [Fact (1 ≤ p)]
     {α : ℝ≥0} (hα1 : α ≤ 1) (hconv : Convex ℝ (Ω : Set E))
     (hb : Bornology.IsBounded (Ω : Set E)) (u : W1p μ Ω p) {G : E → E}
@@ -412,8 +428,8 @@ theorem W1p.exists_holderOnWith_closure_ae_eq_of_gradient_ae_eq {p : ℝ≥0∞}
   filter_upwards [hGae, ae_restrict_mem Ω.isOpen.measurableSet] with x h hx
   exact h ▸ (hM x (subset_closure hx)).trans (Real.le_coe_toNNReal M)
 
-/-- The precise representative of a `W^{1,∞}` class is locally Lipschitz on its open domain: it
-is Lipschitz on every ball contained in the domain. -/
+/-- The precise representative of a $`W^{1,\infty}` class is locally Lipschitz on its open domain:
+it is Lipschitz on every ball contained in the domain. -/
 theorem W1p.locallyLipschitzOn_preciseRepresentative (u : W1p μ Ω ∞) :
     LocallyLipschitzOn (Ω : Set E) (preciseRepresentative μ (W1p.value u)) := fun x hx ↦ by
   obtain ⟨r, hr, hrΩ⟩ := Metric.isOpen_iff.1 Ω.isOpen x hx
@@ -421,7 +437,7 @@ theorem W1p.locallyLipschitzOn_preciseRepresentative (u : W1p μ Ω ∞) :
     W1p.lipschitzOnWith_preciseRepresentative_of_convex u (convex_ball x r) hrΩ⟩
 
 /-- Almost everywhere on its domain, the classical directional derivative of the precise
-representative of a `W^{1,∞}` class is the corresponding component of the weak gradient. -/
+representative of a $`W^{1,\infty}` class is the corresponding component of the weak gradient. -/
 theorem W1p.lineDeriv_preciseRepresentative_ae_eq (u : W1p μ Ω ∞) (v : E) :
     (fun x ↦ lineDeriv ℝ (preciseRepresentative μ (W1p.value u)) x v) =ᵐ[μ.restrict Ω]
       fun x ↦ ⟪W1p.gradient u x, v⟫_ℝ := by
@@ -442,10 +458,11 @@ section Morrey
 
 variable {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **Mean oscillation on balls about the points of a convex domain.** If `Ω` is convex and fills
-at least the fraction `c > 0` of `closedBall x r`, then the mean oscillation of `u ∈ W^{1,p}(Ω)`
-on `closedBall x r ∩ Ω` is at most `C ‖∇u‖_{Lᵖ(Ω)} r ^ (1 - n / p)`, where `n` is the dimension
-and `C = 2 ^ (n + 1) ω (c ω) ^ (-(1 + 1 / p))` with `ω` the measure of the unit ball. -/
+/-- *Mean oscillation on balls about the points of a convex domain.* If {lean}`Ω` is convex and
+fills at least the fraction $`c > 0` of {lean}`closedBall x r`, then the mean oscillation of
+$`u \in W^{1,p}(\Omega)` on {lean}`closedBall x r ∩ Ω` is at most
+$`C \|\nabla u\|_{L^p(\Omega)} r^{1 - n / p}`, where $`n` is the dimension and
+$`C = 2^{n + 1} \omega (c \omega)^{-(1 + 1 / p)}` with $`\omega` the measure of the unit ball. -/
 private theorem W1p.setAverage_closedBall_norm_sub_le_of_convex
     (hconv : Convex ℝ (Ω : Set E)) (u : W1p μ Ω p) {x : E} {r c : ℝ} (hr : 0 < r) (hc : 0 < c)
     (hdens : ENNReal.ofReal c * μ (closedBall x r) ≤ μ (closedBall x r ∩ Ω)) :
@@ -510,13 +527,14 @@ private theorem W1p.setAverage_closedBall_norm_sub_le_of_convex
 
 omit [FiniteDimensional ℝ E] [BorelSpace E] [μ.IsAddHaarMeasure] [Fact (1 ≤ p)] in
 variable (μ) in
-/-- **The constant of Morrey's inequality on a bounded convex domain.** Let `n` be the dimension,
-`n < p ≤ ∞`, `α = 1 - n / p` and `ω = μ(B(0, 1))`. For `D ≥ 0` the constant is
-`2 ^ (2 n + 2 + α) (2 D + 1) ^ (n (2 + 1 / p)) / ((1 - 2 ^ (-α)) ω ^ (1 / p))`, read with
-`1 / ∞ = 0`. If a convex domain `Ω` contains a ball of radius `ρ`, then with `D = diam Ω / ρ` it
-bounds the `α`-Hölder constant of `u ∈ W^{1,p}(Ω)` by `‖∇u‖_{Lᵖ(Ω)}`
-(`TauCeti.W1p.holderOnWith_preciseRepresentative_of_convex`). It depends on `Ω` only through the
-ratio `D`, which is invariant under dilations, as is the estimate itself. -/
+/-- *The constant of Morrey's inequality on a bounded convex domain.* Let $`n` be the dimension,
+$`n < p \le \infty`, $`\alpha = 1 - n / p` and $`\omega = \mu(B(0, 1))`. For $`D \ge 0` the constant
+is $`2^{2 n + 2 + \alpha} (2 D + 1)^{n (2 + 1 / p)} / ((1 - 2^{-\alpha}) \omega^{1 / p})`, read with
+$`1 / \infty = 0`. If a convex domain $`\Omega` contains a ball of radius $`\rho`, then with
+$`D = \operatorname{diam} \Omega / \rho` it bounds the $`\alpha`-Hölder constant of
+$`u \in W^{1,p}(\Omega)` by $`\|\nabla u\|_{L^p(\Omega)}`
+({forward}`TauCeti.W1p.holderOnWith_preciseRepresentative_of_convex`). It depends on $`\Omega` only
+through the ratio {lean}`D`, which is invariant under dilations, as is the estimate itself. -/
 def W1p.convexMorreyConst (p : ℝ≥0∞) (D : ℝ) : ℝ :=
   2 ^ (2 * Module.finrank ℝ E + 2 + (1 - Module.finrank ℝ E / p.toReal) : ℝ) *
       (2 * D + 1) ^ (Module.finrank ℝ E * (2 + 1 / p.toReal) : ℝ) /
@@ -525,7 +543,7 @@ def W1p.convexMorreyConst (p : ℝ≥0∞) (D : ℝ) : ℝ :=
 
 omit [FiniteDimensional ℝ E] [BorelSpace E] [μ.IsAddHaarMeasure] [Fact (1 ≤ p)] in
 variable (μ) in
-/-- The defining formula of `TauCeti.W1p.convexMorreyConst`. -/
+/-- The defining formula of {name}`TauCeti.W1p.convexMorreyConst`. -/
 theorem W1p.convexMorreyConst_def (p : ℝ≥0∞) (D : ℝ) :
     W1p.convexMorreyConst μ p D =
       2 ^ (2 * Module.finrank ℝ E + 2 + (1 - Module.finrank ℝ E / p.toReal) : ℝ) *
@@ -548,9 +566,9 @@ theorem W1p.convexMorreyConst_pos (hp : (Module.finrank ℝ E : ℝ≥0∞) < p)
   positivity
 
 omit [BorelSpace E] [Fact (1 ≤ p)] in
-/-- The constant of Campanato's theorem for the density `(2 D + 1) ^ (-n)`, times the
-mean-oscillation constant of `TauCeti.W1p.setAverage_closedBall_norm_sub_le_of_convex` for that
-density, is `TauCeti.W1p.convexMorreyConst μ p D`. -/
+/-- The constant of Campanato's theorem for the density $`(2 D + 1)^{-n}`, times the
+mean-oscillation constant of {name}`TauCeti.W1p.setAverage_closedBall_norm_sub_le_of_convex` for
+that density, is {lean}`TauCeti.W1p.convexMorreyConst μ p D`. -/
 private theorem W1p.mul_eq_convexMorreyConst (hp : (Module.finrank ℝ E : ℝ≥0∞) < p) {D : ℝ}
     (hD : 0 ≤ D) :
     2 * 2 ^ (1 - Module.finrank ℝ E / p.toReal) *
@@ -590,20 +608,24 @@ private theorem W1p.mul_eq_convexMorreyConst (hp : (Module.finrank ℝ E : ℝ�
   field_simp
   ring
 
-/-- **Morrey's inequality on a bounded convex domain.** Let `Ω` be a bounded convex open subset
-of a finite-dimensional real inner product space of dimension `n`, containing the ball of radius
-`ρ > 0` about `z`, and let `n < p ≤ ∞`. The precise representative of every `u ∈ W^{1,p}(Ω)`,
-which agrees with `u` almost everywhere on `Ω` (`TauCeti.W1p.ae_eq_preciseRepresentative`), is
-Hölder continuous on all of `Ω` with exponent `1 - n / p` and constant `C ‖∇u‖_{Lᵖ(Ω)}`, where
-`C = TauCeti.W1p.convexMorreyConst μ p (diam Ω / ρ)` depends only on `n`, `p`, the measure of the
-unit ball and the ratio `diam Ω / ρ`.
+/-- *Morrey's inequality on a bounded convex domain.* Let {lean}`Ω` be a bounded convex open subset
+of a finite-dimensional real inner product space of dimension $`n`, containing the ball of radius
+$`\rho > 0` about {lean}`z`, and let $`n < p \le \infty`. The precise representative of every
+$`u \in W^{1,p}(\Omega)`, which agrees with {lean}`u` almost everywhere on {lean}`Ω`
+({name}`TauCeti.W1p.ae_eq_preciseRepresentative`), is Hölder continuous on all of {lean}`Ω` with
+exponent $`1 - n / p` and constant $`C \|\nabla u\|_{L^p(\Omega)}`, where $`C` equal to
+{name}`TauCeti.W1p.convexMorreyConst` applied to $`\mu`, $`p` and
+$`\operatorname{diam} \Omega / \rho` depends only on $`n`, {lean}`p`, the measure of the unit ball
+and the ratio $`\operatorname{diam} \Omega / \rho`.
 
-Unlike the interior estimate `TauCeti.W1p.exists_holderOnWith_preciseRepresentative`, the bound
-holds up to the boundary. The proof is Campanato's: convexity gives the measure density property
-(`Convex.ofReal_div_pow_mul_addHaar_closedBall_le_addHaar_closedBall_inter`), and the
-Poincaré–Wirtinger inequality on the convex sets `ball x r ∩ Ω` bounds the mean oscillation of
-`u` there by a multiple of `r ^ (1 - n / p)`. For `p = ∞` the exponent is `1`, and
-`TauCeti.W1p.lipschitzOnWith_preciseRepresentative_of_convex` gives the sharp constant. -/
+Unlike the interior estimate
+{name (scope := "TauCeti.Analysis.Sobolev.W1p.InteriorMorrey")}`TauCeti.W1p.exists_holderOnWith_preciseRepresentative`,
+the bound holds up to the boundary. The proof is Campanato's: convexity gives the measure density
+property ({name}`Convex.ofReal_div_pow_mul_addHaar_closedBall_le_addHaar_closedBall_inter`), and the
+Poincaré–Wirtinger inequality on the convex sets $`\operatorname{ball}(x, r) \cap \Omega` bounds the
+mean oscillation of {lean}`u` there by a multiple of $`r^{1 - n / p}`. For $`p = \infty` the
+exponent is $`1`, and {name}`TauCeti.W1p.lipschitzOnWith_preciseRepresentative_of_convex` gives the
+sharp constant. -/
 theorem W1p.holderOnWith_preciseRepresentative_of_convex
     (hp : (Module.finrank ℝ E : ℝ≥0∞) < p) (hconv : Convex ℝ (Ω : Set E))
     (hb : Bornology.IsBounded (Ω : Set E)) {z : E} {ρ : ℝ} (hρ : 0 < ρ)
@@ -662,12 +684,13 @@ theorem W1p.holderOnWith_preciseRepresentative_of_convex
     ← preciseRepresentative_restrict_of_mem_nhds (Ω.isOpen.mem_nhds hy)]
   exact hholder x hx y hy
 
-/-- **Morrey's embedding on a bounded convex domain, up to the boundary.** Let `Ω` be a bounded
-convex open subset of a finite-dimensional real inner product space of dimension `n`, containing
-the ball of radius `ρ > 0` about `z`, and let `n < p ≤ ∞`. Every `u ∈ W^{1,p}(Ω)` agrees almost
-everywhere on `Ω` with a function which is Hölder continuous on `closure Ω` with exponent
-`1 - n / p` and constant `C ‖∇u‖_{Lᵖ(Ω)}`, where
-`C = TauCeti.W1p.convexMorreyConst μ p (diam Ω / ρ)`. -/
+/-- *Morrey's embedding on a bounded convex domain, up to the boundary.* Let {lean}`Ω` be a bounded
+convex open subset of a finite-dimensional real inner product space of dimension $`n`, containing
+the ball of radius $`\rho > 0` about {lean}`z`, and let $`n < p \le \infty`. Every
+$`u \in W^{1,p}(\Omega)` agrees almost everywhere on {lean}`Ω` with a function which is Hölder
+continuous on $`\operatorname{closure}(\Omega)` with exponent $`1 - n / p` and constant
+$`C \|\nabla u\|_{L^p(\Omega)}`, where $`C` equal to {name}`TauCeti.W1p.convexMorreyConst` applied
+to $`\mu`, $`p` and $`\operatorname{diam} \Omega / \rho`. -/
 theorem W1p.exists_holderOnWith_closure_ae_eq_of_convex
     (hp : (Module.finrank ℝ E : ℝ≥0∞) < p) (hconv : Convex ℝ (Ω : Set E))
     (hb : Bornology.IsBounded (Ω : Set E)) {z : E} {ρ : ℝ} (hρ : 0 < ρ)
@@ -681,14 +704,15 @@ theorem W1p.exists_holderOnWith_closure_ae_eq_of_convex
   exact ⟨g, hg, (W1p.ae_eq_preciseRepresentative u).trans
     (ae_restrict_of_forall_mem Ω.isOpen.measurableSet fun x hx ↦ (hfg hx).symm)⟩
 
-/-- **The supremum bound of Morrey's inequality on a bounded convex domain.** Let `Ω` be a bounded
-convex open subset of a finite-dimensional real inner product space of dimension `n`, containing
-the ball of radius `ρ > 0` about `z`, and let `n < p ≤ ∞`. At every point `x ∈ Ω` the precise
-representative `ū` of `u ∈ W^{1,p}(Ω)` satisfies
-`|ū(x)| ≤ |Ω| ^ (-1 / p) ‖u‖_{Lᵖ(Ω)} + C (diam Ω) ^ (1 - n / p) ‖∇u‖_{Lᵖ(Ω)}`,
-where `C = TauCeti.W1p.convexMorreyConst μ p (diam Ω / ρ)` and `1 / ∞ = 0`: the value at `x`
-differs from the values at the other points of `Ω` by at most the second term, and their average
-is at most the first. -/
+/-- *The supremum bound of Morrey's inequality on a bounded convex domain.* Let {lean}`Ω` be a
+bounded convex open subset of a finite-dimensional real inner product space of dimension $`n`,
+containing the ball of radius $`\rho > 0` about {lean}`z`, and let $`n < p \le \infty`. At every
+point $`x \in \Omega` the precise representative {forward_lean}`ū` of $`u \in W^{1,p}(\Omega)`
+satisfies
+$`|\bar{u}(x)| \le |\Omega|^{-1 / p} \|u\|_{L^p(\Omega)} + C (\operatorname{diam} \Omega)^{1 - n / p} \|\nabla u\|_{L^p(\Omega)}`,
+where $`C = \operatorname{convexMorreyConst}(\mu, p, \operatorname{diam} \Omega / \rho)` and
+$`1 / \infty = 0`: the value at {lean}`x` differs from the values at the other points of {lean}`Ω`
+by at most the second term, and their average is at most the first. -/
 theorem W1p.abs_preciseRepresentative_le_of_convex
     (hp : (Module.finrank ℝ E : ℝ≥0∞) < p) (hconv : Convex ℝ (Ω : Set E))
     (hb : Bornology.IsBounded (Ω : Set E)) {z : E} {ρ : ℝ} (hρ : 0 < ρ)
@@ -748,7 +772,7 @@ theorem W1p.abs_preciseRepresentative_le_of_convex
 
 /-- On a bounded convex open set, a Sobolev function with exponent above the dimension has
 an essentially bounded value. This follows from the supremum bound of Morrey's inequality,
-`TauCeti.W1p.abs_preciseRepresentative_le_of_convex`. -/
+{name}`TauCeti.W1p.abs_preciseRepresentative_le_of_convex`. -/
 theorem W1p.memLp_value_top_of_convex {q : ℝ≥0∞} [Fact (1 ≤ q)]
     (w : W1p μ Ω q) (hc : Convex ℝ (Ω : Set E))
     (hb : Bornology.IsBounded (Ω : Set E))
@@ -769,9 +793,9 @@ theorem W1p.memLp_value_top_of_convex {q : ℝ≥0∞} [Fact (1 ≤ q)]
   rw [hx, Real.norm_eq_abs]
   exact W1p.abs_preciseRepresentative_le_of_convex hq hc hb hρ hball w hxΩ
 
-/-- The precise representative of `u ∈ W^{1,p}(Ω)` on a bounded convex domain `Ω` extends to an
-element of the Hölder space of `closure Ω`, with the norm bound of
-`TauCeti.W1p.exists_morreyEmbeddingL_of_convex`. -/
+/-- The precise representative of $`u \in W^{1,p}(\Omega)` on a bounded convex domain {lean}`Ω`
+extends to an element of the Hölder space of $`\operatorname{closure}(\Omega)`, with the norm bound
+of {forward}`TauCeti.W1p.exists_morreyEmbeddingL_of_convex`. -/
 private theorem W1p.exists_holderSpace_ae_eq_and_norm_le_of_convex
     (hp : (Module.finrank ℝ E : ℝ≥0∞) < p) (hconv : Convex ℝ (Ω : Set E))
     (hb : Bornology.IsBounded (Ω : Set E)) {z : E} {ρ : ℝ} (hρ : 0 < ρ)
@@ -797,16 +821,18 @@ private theorem W1p.exists_holderSpace_ae_eq_and_norm_le_of_convex
   · rw [Real.coe_toNNReal _ (by positivity)]
     ring
 
-/-- **Morrey's embedding of `W^{1,p}(Ω)` into `C^{0,1-n/p}(closure Ω)` on a bounded convex
-domain.** Let `Ω` be a bounded convex open subset of a finite-dimensional real inner product space
-of dimension `n`, containing the ball of radius `ρ > 0` about `z`, and let `n < p ≤ ∞`. There is
-a bounded linear map `T` from `W^{1,p}(Ω)` to the Hölder space of exponent `1 - n / p` on
-`closure Ω` such that `T u` agrees with `u` almost everywhere on `Ω` and
-`‖T u‖ ≤ |Ω| ^ (-1 / p) ‖u‖_{Lᵖ(Ω)} + C ((diam Ω) ^ (1 - n / p) + 1) ‖∇u‖_{Lᵖ(Ω)}`,
-where `C = TauCeti.W1p.convexMorreyConst μ p (diam Ω / ρ)`, `1 / ∞ = 0`, and the norm on the
-Hölder space is the sum of the supremum norm and the Hölder seminorm. The map is unique: a
-continuous function on `closure Ω` is determined by its values at almost every point of `Ω`
-(`IsOpen.ext_closure_of_ae_eq`). -/
+/-- *Morrey's embedding of $`W^{1,p}(\Omega)` into $`C^{0,1-n/p}(\operatorname{closure}(\Omega))` on
+a bounded convex domain.* Let {lean}`Ω` be a bounded convex open subset of a finite-dimensional real
+inner product space of dimension $`n`, containing the ball of radius $`\rho > 0` about {lean}`z`,
+and let $`n < p \le \infty`. There is a bounded linear map $`T` from $`W^{1,p}(\Omega)` to the
+Hölder space of exponent $`1 - n / p` on $`\operatorname{closure}(\Omega)` such that $`T u` agrees
+with $`u` almost everywhere on {lean}`Ω` and
+$`\|T u\| \le |\Omega|^{-1 / p} \|u\|_{L^p(\Omega)} + C ((\operatorname{diam} \Omega)^{1 - n / p} + 1) \|\nabla u\|_{L^p(\Omega)}`,
+where $`C = \operatorname{convexMorreyConst}(\mu, p, \operatorname{diam} \Omega / \rho)`,
+$`1 / \infty = 0`, and the norm on the Hölder space is the sum of the supremum norm and the Hölder
+seminorm. The map is unique: a continuous function on $`\operatorname{closure}(\Omega)` is
+determined by its values at almost every point of {lean}`Ω` ({name}`IsOpen.ext_closure_of_ae_eq`).
+-/
 theorem W1p.exists_morreyEmbeddingL_of_convex
     (hp : (Module.finrank ℝ E : ℝ≥0∞) < p) (hconv : Convex ℝ (Ω : Set E))
     (hb : Bornology.IsBounded (Ω : Set E)) {z : E} {ρ : ℝ} (hρ : 0 < ρ)

@@ -7,83 +7,90 @@ module
 
 public import TauCeti.Analysis.Sobolev.Semiclassical.TubeChart
 public import TauCeti.Analysis.Sobolev.Semiclassical.UniformlyLocal.Mixed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changes of tube chart in the uniformly local mixed semiclassical Sobolev norms
 
-Let `E` be a finite-dimensional real inner product space, `V` a subspace of `E`, the normal
-directions of a tube, and `h > 0` a length scale, with normal dilation
-`N_t = Submodule.normalDilation V t`. The uniformly local mixed norm
+Let $`E` be a finite-dimensional real inner product space, $`V` a subspace of $`E`, the normal
+directions of a tube, and $`h > 0` a length scale, with normal dilation
+$`N_t = \operatorname{normalDilation}(V, t)` ({name}`Submodule.normalDilation`). The uniformly local
+mixed norm
 
-`‖f‖_{j,h,V,η} = sup_x ‖η (N_{h⁻¹} (· - x)) f‖_{j,h,V}`
+$`\|f\|_{j,h,V,\eta} = \sup_x \|\eta (N_{h^{-1}} (\cdot - x)) f\|_{j,h,V}`
 
-(`Submodule.uniformlyLocalMixedSemiclassicalSobolevNorm`) measures `f` on every box of normal size
-comparable to `h` and horizontal size comparable to one. This file proves that it is stable under
-changes of tube chart, with constants independent of `h` and of the centre, under the hypotheses
-of the non-local estimate
-`Submodule.memLp_mixedIteratedFDeriv_comp_and_mixedSemiclassicalSobolevNorm_comp_le` of
-`TauCeti.Analysis.Sobolev.Semiclassical.TubeChart`, together with a Lipschitz bound for the chart
-in the rescaled normal coordinate.
+({name}`Submodule.uniformlyLocalMixedSemiclassicalSobolevNorm`) measures $`f` on every box of normal
+size comparable to $`h` and horizontal size comparable to one. This file proves that it is stable
+under changes of tube chart, with constants independent of $`h` and of the centre, under the
+hypotheses of the non-local estimate
+{name}`Submodule.memLp_mixedIteratedFDeriv_comp_and_mixedSemiclassicalSobolevNorm_comp_le` of
+{module}`TauCeti.Analysis.Sobolev.Semiclassical.TubeChart`, together with a Lipschitz bound for the
+chart in the rescaled normal coordinate.
 
-Let `Φ'`, the chart `Φ` read in the rescaled normal coordinate (`Φ (N_h w) = N_h (Φ' w)` on an open
-set `U`), be a change of variables of order `j` on `U` with constants `L` and `c`
-(`TauCeti.Wkp.IsChangeOfVariables j U ⊤ Φ' L c`), and `K`-Lipschitz on `U`. Let `η` be a cutoff of
-class `Cʲ` supported in the closed ball of radius `R`, with derivatives through order `j` bounded by
-`B`, and let `χ` be a compactly supported cutoff of class `Cʲ` equal to `1` on the closed ball of
-radius `2 K R`. If `f ∘ Φ` is supported in `N_h '' U` and the `χ`-localizations of `f` are bounded
-above, then so are the `η`-localizations of `f ∘ Φ`, and
+Let $`\Phi'`, the chart $`\Phi` read in the rescaled normal coordinate
+($`\Phi(N_h(w)) = N_h(\Phi'(w))` on an open set $`U`), be a change of variables of order $`j` on
+$`U` with constants $`L` and $`c` ($`\operatorname{IsChangeOfVariables}(j, U, \top, \Phi', L, c)`
+({name}`TauCeti.Wkp.IsChangeOfVariables`)), and $`K`-Lipschitz on $`U`. Let $`\eta` be a cutoff of
+class $`C^j` supported in the closed ball of radius $`R`, with derivatives through order $`j`
+bounded by $`B`, and let $`\chi` be a compactly supported cutoff of class $`C^j` equal to $`1` on
+the closed ball of radius $`2 K R`. If $`f \circ \Phi` is supported in $`N_h '' U` and the
+$`\chi`-localizations of $`f` are bounded above, then so are the $`\eta`-localizations of
+$`f \circ \Phi`, and
 
-`‖f ∘ Φ‖_{j,h,V,η} ≤ (j + 1)² 8ʲ B ((j + 1) K' 2ʲ) ‖f‖_{j,h,V,χ}`,
+$`\|f \circ \Phi\|_{j,h,V,\eta} \le (j + 1)^2 8^j B ((j + 1) K' 2^j) \|f\|_{j,h,V,\chi}`,
 
-with `K' = TauCeti.Wkp.compLBound 2 j L c`
-(`Submodule.uniformlyLocalMixedSemiclassicalSobolevNorm_comp_le_of_tsupport_subset`).
+with {forward_lean}`K' = TauCeti.Wkp.compLBound 2 j L c`
+({forward}`Submodule.uniformlyLocalMixedSemiclassicalSobolevNorm_comp_le_of_tsupport_subset`).
 
-The larger cutoff `χ` on the right is needed: a chart distorts the boxes, so the box about `x`
-is carried into a box about `Φ x` of a size controlled by `K`. For real-valued fields with
-`2j > dim E`, the equivalence of cutoffs
-`Submodule.exists_uniformlyLocalMixedSemiclassicalSobolevNorm_le_mul` returns to any other nonzero
-compactly supported cutoff of class `Cʲ`.
+The larger cutoff $`\chi` on the right is needed: a chart distorts the boxes, so the box about $`x`
+is carried into a box about $`\Phi x` of a size controlled by $`K`. For real-valued fields with
+$`2j > \dim E`, the equivalence of cutoffs
+{name}`Submodule.exists_uniformlyLocalMixedSemiclassicalSobolevNorm_le_mul` returns to any other
+nonzero compactly supported cutoff of class $`C^j`.
 
-When the hypotheses hold on all of `E`, no support condition is needed
-(`Submodule.uniformlyLocalMixedSemiclassicalSobolevNorm_comp_le`), and with a controlled right
-inverse the uniformly local mixed norms of `f` and `f ∘ Φ` are equivalent
-(`Submodule.uniformlyLocalMixedSemiclassicalSobolevNorm_le_mul_comp`).
-A fibrewise linear tube chart `x ↦ φ (P_{Vᗮ} x) + A (P_{Vᗮ} x) (P_V x)` commutes with the normal
+When the hypotheses hold on all of $`E`, no support condition is needed
+({forward}`Submodule.uniformlyLocalMixedSemiclassicalSobolevNorm_comp_le`), and with a controlled
+right inverse the uniformly local mixed norms of $`f` and $`f \circ \Phi` are equivalent
+({forward}`Submodule.uniformlyLocalMixedSemiclassicalSobolevNorm_le_mul_comp`). A fibrewise linear
+tube chart $`x \mapsto \varphi(P_{V^\perp}(x)) + A(P_{V^\perp}(x))(P_V(x))` commutes with the normal
 dilations and is its own chart in the rescaled coordinate
-(`Submodule.uniformlyLocalMixedSemiclassicalSobolevNorm_comp_le_of_fiberwise_linear`).
+({forward}`Submodule.uniformlyLocalMixedSemiclassicalSobolevNorm_comp_le_of_fiberwise_linear`).
 
 ## Main results
 
-* `Submodule.uniformlyLocalMixedSemiclassicalSobolevNorm_comp_le_of_tsupport_subset`: the change of
-  tube chart for fields supported in the dilated image of the chart domain.
-* `Submodule.uniformlyLocalMixedSemiclassicalSobolevNorm_comp_le_of_fiberwise_linear`: the change
-  of a fibrewise linear tube chart.
-* `Submodule.uniformlyLocalMixedSemiclassicalSobolevNorm_comp_le`: the change of tube chart for a
-  chart controlled in the rescaled coordinate on all of `E`.
-* `Submodule.uniformlyLocalMixedSemiclassicalSobolevNorm_le_mul_comp`:
+* {forward}`Submodule.uniformlyLocalMixedSemiclassicalSobolevNorm_comp_le_of_tsupport_subset`: the
+  change of tube chart for fields supported in the dilated image of the chart domain.
+* {forward}`Submodule.uniformlyLocalMixedSemiclassicalSobolevNorm_comp_le_of_fiberwise_linear`: the
+  change of a fibrewise linear tube chart.
+* {forward}`Submodule.uniformlyLocalMixedSemiclassicalSobolevNorm_comp_le`: the change of tube chart
+  for a chart controlled in the rescaled coordinate on all of $`E`.
+* {forward}`Submodule.uniformlyLocalMixedSemiclassicalSobolevNorm_le_mul_comp`:
   the equivalence under a change of tube chart with a controlled right inverse.
 
 ## Implementation notes
 
-Fix a centre `x`. If the localization of `f ∘ Φ` about `x` vanishes there is nothing to
-prove. Otherwise pick `y₀` where it does not vanish, and localize `f` with `χ` about `Φ y₀`. On the
-box about `x`, wherever `f ∘ Φ` does not vanish, the rescaled distance from `Φ y` to `Φ y₀` is
-`‖Φ' w - Φ' w₀‖ ≤ K ‖w - w₀‖ ≤ 2 K R`, with `w = N_{h⁻¹} y` and `w₀ = N_{h⁻¹} y₀` in `U`, so the
-`χ`-localization of `f` about `Φ y₀` agrees with `f` at `Φ y`. Hence the localization of `f ∘ Φ`
-about `x` is the profile `η (N_{h⁻¹} (· - x))` times the pullback along `Φ` of the
-`χ`-localization of `f` about `Φ y₀`. The profile has the mixed semiclassical bounds
-`h ^ (n - a) ‖∂^{a, n - a} (η (N_{h⁻¹} (· - x)))‖ ≤ B`
-(`Submodule.pow_mul_norm_mixedIteratedFDeriv_comp_normalDilation_inv_sub_le`), so it is a
-multiplier with constant `(j + 1)² 8ʲ B`
-(`Submodule.mixedSemiclassicalSobolevNorm_smul_le_of_le_left`); the non-local change of tube chart
-bounds the pullback by `(j + 1) K' 2ʲ` times the `χ`-localization, which is at most
-`‖f‖_{j,h,V,χ}`.
+Fix a centre $`x`. If the localization of $`f \circ \Phi` about $`x` vanishes there is nothing to
+prove. Otherwise pick $`y_0` where it does not vanish, and localize $`f` with $`\chi` about
+$`\Phi y_0`. On the box about $`x`, wherever $`f \circ \Phi` does not vanish, the rescaled distance
+from $`\Phi y` to $`\Phi y_0` is $`\|\Phi' w - \Phi' w_0\| \le K \|w - w_0\| \le 2 K R`, with
+$`w = N_{h^{-1}} y` and $`w_0 = N_{h^{-1}} y_0` in $`U`, so the $`\chi`-localization of $`f` about
+$`\Phi y_0` agrees with $`f` at $`\Phi y`. Hence the localization of $`f \circ \Phi` about $`x` is
+the profile $`\eta (N_{h^{-1}} (\cdot - x))` times the pullback along $`\Phi` of the
+$`\chi`-localization of $`f` about $`\Phi y_0`. The profile has the mixed semiclassical bounds
+$`h^{n - a} \|\partial^{a, n - a} (\eta(N_{h^{-1}}(\cdot - x)))\| \le B`
+({name}`Submodule.pow_mul_norm_mixedIteratedFDeriv_comp_normalDilation_inv_sub_le`), so it is a
+multiplier with constant $`(j + 1)^2 8^j B`
+({name}`Submodule.mixedSemiclassicalSobolevNorm_smul_le_of_le_left`); the non-local change of tube
+chart bounds the pullback by $`(j + 1) K' 2^j` times the $`\chi`-localization, which is at most
+$`\|f\|_{j,h,V,\chi}`.
 
 ## References
 
-* T. Kato, *The Cauchy problem for quasi-linear symmetric hyperbolic systems*, Arch. Rational
+* T. Kato, _The Cauchy problem for quasi-linear symmetric hyperbolic systems_, Arch. Rational
   Mech. Anal. 58 (1975), 181–205 (uniformly local Sobolev spaces).
-* C. H. Taubes, *Gr ⇒ SW: from pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: from pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
 -/
 
@@ -99,10 +106,11 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [V.HasOrthogonalProjection] {j : ℕ} {h L c R B : ℝ} {K : ℝ≥0} {η χ : E → ℝ} {f : E → F}
   {Φ Φ' : E → E} {U : Opens E}
 
-/-- **The localizations agree with those of a pulled-back localization.** If the localization of
-`f ∘ Φ` about `x` does not vanish at `y₀`, then on the box about `x` the function `f ∘ Φ` agrees
-with the pullback along `Φ` of the `χ`-localization of `f` about `Φ y₀`: wherever `f ∘ Φ` does not
-vanish there, the rescaled distance from `Φ y` to `Φ y₀` is at most `2 K R`. -/
+/-- *The localizations agree with those of a pulled-back localization.* If the localization of
+$`f \circ \Phi` about {lean}`x` does not vanish at {lean}`y₀`, then on the box about {lean}`x` the
+function $`f \circ \Phi` agrees with the pullback along {lean}`Φ` of the {lean}`χ`-localization of
+{lean}`f` about {lean}`Φ y₀`: wherever $`f \circ \Phi` does not vanish there, the rescaled distance
+from $`\Phi y` to {lean}`Φ y₀` is at most $`2 K R`. -/
 private theorem localization_comp_eq_localization_comp_localization
     (hηR : support η ⊆ closedBall 0 R) (hχ1 : EqOn χ 1 (closedBall 0 (2 * K * R))) (hh : 0 < h)
     (hK : LipschitzOnWith K Φ' U)
@@ -149,8 +157,8 @@ private theorem localization_comp_eq_localization_comp_localization
 
 variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
 
-/-- The localization of `f ∘ Φ` about each centre is bounded by the uniformly local mixed norm of
-`f` with the larger cutoff `χ`. -/
+/-- The localization of $`f \circ \Phi` about each centre is bounded by the uniformly local mixed
+norm of {lean}`f` with the larger cutoff {lean}`χ`. -/
 private theorem mixedSemiclassicalSobolevNorm_localization_comp_le (hη : ContDiff ℝ j η)
     (hηR : support η ⊆ closedBall 0 R) (hηB : ∀ n ≤ j, ∀ y, ‖iteratedFDeriv ℝ n η y‖ ≤ B)
     (hχ : ContDiff ℝ j χ) (hχc : HasCompactSupport χ) (hχ1 : EqOn χ 1 (closedBall 0 (2 * K * R)))
@@ -203,19 +211,21 @@ private theorem mixedSemiclassicalSobolevNorm_localization_comp_le (hη : ContDi
           (Φ y₀)
     _ = _ := by ring
 
-/-- **Change of tube chart in the uniformly local mixed norm, for fields supported in the chart
-domain.** Let `h > 0` and `N_h = normalDilation V h`. Let `Φ'`, the chart `Φ` read in the rescaled
-normal coordinate (`Φ (N_h w) = N_h (Φ' w)` for `w ∈ U`), be a change of variables of order `j` on
-the open set `U`, with derivatives of orders `1` through `j` bounded by `L` and Jacobian determinant
-at least `c > 0`, and `K`-Lipschitz on `U`. Let `η` be a cutoff of class `Cʲ` supported in the
-closed ball of radius `R` with derivatives through order `j` bounded by `B`, and `χ` a compactly
-supported cutoff of class `Cʲ` equal to `1` on the closed ball of radius `2 K R`. For `f` of class
-`Cʲ` whose `χ`-localizations are bounded above, with `f ∘ Φ` supported in `N_h '' U`, the
-`η`-localizations of `f ∘ Φ` are bounded above and
+/-- *Change of tube chart in the uniformly local mixed norm, for fields supported in the chart
+domain.* Let $`h > 0` and $`N_h = \operatorname{normalDilation}(V, h)`. Let {lean}`Φ'`, the chart
+{lean}`Φ` read in the rescaled normal coordinate ($`\Phi(N_h(w)) = N_h(\Phi'(w))` for $`w \in U`),
+be a change of variables of order {lean}`j` on the open set {lean}`U`, with derivatives of orders
+$`1` through {lean}`j` bounded by {lean}`L` and Jacobian determinant at least $`c > 0`, and
+{lean}`K`-Lipschitz on {lean}`U`. Let {lean}`η` be a cutoff of class $`C^j` supported in the closed
+ball of radius {lean}`R` with derivatives through order {lean}`j` bounded by {lean}`B`, and
+{lean}`χ` a compactly supported cutoff of class $`C^j` equal to $`1` on the closed ball of radius
+$`2 K R`. For {lean}`f` of class $`C^j` whose {lean}`χ`-localizations are bounded above, with
+$`f \circ \Phi` supported in $`N_h '' U`, the {lean}`η`-localizations of $`f \circ \Phi` are bounded
+above and
 
-`‖f ∘ Φ‖_{j,h,V,η} ≤ (j + 1)² 8ʲ B ((j + 1) K' 2ʲ) ‖f‖_{j,h,V,χ}`
+$`\|f \circ \Phi\|_{j,h,V,\eta} \le (j + 1)^2 8^j B ((j + 1) K' 2^j) \|f\|_{j,h,V,\chi}`
 
-with `K' = TauCeti.Wkp.compLBound 2 j L c`, a constant independent of `h`. -/
+with {forward_lean}`K' = TauCeti.Wkp.compLBound 2 j L c`, a constant independent of {lean}`h`. -/
 theorem uniformlyLocalMixedSemiclassicalSobolevNorm_comp_le_of_tsupport_subset
     (hη : ContDiff ℝ j η) (hηR : support η ⊆ closedBall 0 R)
     (hηB : ∀ n ≤ j, ∀ y, ‖iteratedFDeriv ℝ n η y‖ ≤ B)
@@ -236,19 +246,21 @@ theorem uniformlyLocalMixedSemiclassicalSobolevNorm_comp_le_of_tsupport_subset
     hK hconj hsupp hb
   exact ⟨⟨_, forall_mem_range.2 hle⟩, V.uniformlyLocalMixedSemiclassicalSobolevNorm_le hle⟩
 
-/-- **Change of a fibrewise linear tube chart in the uniformly local mixed norm.** Let `φ` take
-values in `Vᗮ`, let each `A p` be a linear map preserving `V`, and let
-`Φ x = φ (P_{Vᗮ} x) + A (P_{Vᗮ} x) (P_V x)`. Such a chart commutes with the normal dilations, so it
-is its own chart in the rescaled normal coordinate. If `Φ` is a change of variables of order `j`
-on the open set `U` with constants `L` and `c`, and `K`-Lipschitz on `U`, then for cutoffs `η`
-and `χ` as in `Submodule.uniformlyLocalMixedSemiclassicalSobolevNorm_comp_le_of_tsupport_subset`,
-`h > 0` and `f` of class `Cʲ` whose `χ`-localizations are bounded above, with `f ∘ Φ` supported
-in `N_h '' U`,
+/-- *Change of a fibrewise linear tube chart in the uniformly local mixed norm.* Let {lean}`φ` take
+values in {lean}`Vᗮ`, let each $`A(p)` be a linear map preserving {lean}`V`, and let
+$`\Phi(x) = \varphi(P_{V^\perp}(x)) + A(P_{V^\perp}(x))(P_V(x))`. Such a chart commutes with the
+normal dilations, so it is its own chart in the rescaled normal coordinate. If {lean}`Φ` is a change
+of variables of order {lean}`j` on the open set {lean}`U` with constants {lean}`L` and {lean}`c`,
+and {lean}`K`-Lipschitz on {lean}`U`, then for cutoffs {lean}`η` and {lean}`χ` as in
+{name}`Submodule.uniformlyLocalMixedSemiclassicalSobolevNorm_comp_le_of_tsupport_subset`, $`h > 0`
+and {lean}`f` of class $`C^j` whose {lean}`χ`-localizations are bounded above, with $`f \circ \Phi`
+supported in $`N_h '' U`,
 
-`‖f ∘ Φ‖_{j,h,V,η} ≤ (j + 1)² 8ʲ B ((j + 1) K' 2ʲ) ‖f‖_{j,h,V,χ}`
+$`\|f \circ \Phi\|_{j,h,V,\eta} \le (j + 1)^2 8^j B ((j + 1) K' 2^j) \|f\|_{j,h,V,\chi}`
 
-with `K' = TauCeti.Wkp.compLBound 2 j L c`. For `U` the tube `‖P_V x‖ < R'`, the constant does
-not depend on `h`, while the fields are supported in the thin tube `‖P_V x‖ < R' h`. -/
+with {forward_lean}`K' = TauCeti.Wkp.compLBound 2 j L c`. For {lean}`U` the tube $`\|P_V x\| < R'`,
+the constant does not depend on {lean}`h`, while the fields are supported in the thin tube
+$`\|P_V x\| < R' h`. -/
 theorem uniformlyLocalMixedSemiclassicalSobolevNorm_comp_le_of_fiberwise_linear {φ : E → E}
     {A : E → E →L[ℝ] E} (hφ : ∀ p, φ p ∈ Vᗮ) (hA : ∀ p, ∀ q ∈ V, A p q ∈ V)
     (hΦ : ∀ x, Φ x = φ (Vᗮ.starProjection x) + A (Vᗮ.starProjection x) (V.starProjection x))
@@ -269,15 +281,16 @@ theorem uniformlyLocalMixedSemiclassicalSobolevNorm_comp_le_of_fiberwise_linear 
     hf hh hΦU hK (fun x _ ↦ by rw [hΦ, hΦ, V.normalDilation_add_apply_starProjection hφ hA])
     hsupp hb
 
-/-- **Change of tube chart in the uniformly local mixed norm.** Let `h > 0` and
-`N_h = normalDilation V h`, and let `Φ'`, the chart `Φ` read in the rescaled normal coordinate
-(`Φ ∘ N_h = N_h ∘ Φ'`), be a `K`-Lipschitz change of variables of order `j` of the whole space,
-with derivatives of orders `1` through `j` bounded by `L` and Jacobian determinant at least
-`c > 0`. For cutoffs `η` and `χ` as in
-`Submodule.uniformlyLocalMixedSemiclassicalSobolevNorm_comp_le_of_tsupport_subset` and `f` of
-class `Cʲ` whose `χ`-localizations are bounded above, the `η`-localizations of `f ∘ Φ` are bounded
-above and `‖f ∘ Φ‖_{j,h,V,η} ≤ (j + 1)² 8ʲ B ((j + 1) K' 2ʲ) ‖f‖_{j,h,V,χ}` with
-`K' = TauCeti.Wkp.compLBound 2 j L c`, uniformly in `h`. -/
+/-- *Change of tube chart in the uniformly local mixed norm.* Let $`h > 0` and
+$`N_h = \operatorname{normalDilation}(V, h)`, and let {lean}`Φ'`, the chart {lean}`Φ` read in the
+rescaled normal coordinate ($`\Phi \circ N_h = N_h \circ \Phi'`), be a {lean}`K`-Lipschitz change of
+variables of order {lean}`j` of the whole space, with derivatives of orders $`1` through {lean}`j`
+bounded by {lean}`L` and Jacobian determinant at least $`c > 0`. For cutoffs {lean}`η` and {lean}`χ`
+as in {name}`Submodule.uniformlyLocalMixedSemiclassicalSobolevNorm_comp_le_of_tsupport_subset` and
+{lean}`f` of class $`C^j` whose {lean}`χ`-localizations are bounded above, the
+{lean}`η`-localizations of $`f \circ \Phi` are bounded above and
+$`\|f \circ \Phi\|_{j,h,V,\eta} \le (j + 1)^2 8^j B ((j + 1) K' 2^j) \|f\|_{j,h,V,\chi}` with
+{forward_lean}`K' = TauCeti.Wkp.compLBound 2 j L c`, uniformly in {lean}`h`. -/
 theorem uniformlyLocalMixedSemiclassicalSobolevNorm_comp_le (hη : ContDiff ℝ j η)
     (hηR : support η ⊆ closedBall 0 R) (hηB : ∀ n ≤ j, ∀ y, ‖iteratedFDeriv ℝ n η y‖ ≤ B)
     (hχ : ContDiff ℝ j χ) (hχc : HasCompactSupport χ) (hχ1 : EqOn χ 1 (closedBall 0 (2 * K * R)))
@@ -296,16 +309,19 @@ theorem uniformlyLocalMixedSemiclassicalSobolevNorm_comp_le (hη : ContDiff ℝ 
     hf hh hΦ' hK.lipschitzOnWith (fun x _ ↦ hconj x)
     ((subset_univ _).trans (V.normalDilation_image_univ hh.ne').superset) hb
 
-/-- **Equivalence of the uniformly local mixed norms under a change of tube chart.** Let `Ψ` be a
-right inverse of a map `Φ` (`Φ (Ψ y) = y`), read in the rescaled normal coordinate
-(`Ψ ∘ N_h = N_h ∘ Ψ'`) as a `K`-Lipschitz change of variables `Ψ'` of the whole space with
-constants `L` and `c`. For cutoffs `η` and `χ` as in
-`Submodule.uniformlyLocalMixedSemiclassicalSobolevNorm_comp_le_of_tsupport_subset` and `f` such
-that `f ∘ Φ` is of class `Cʲ` with `χ`-localizations bounded above, the `η`-localizations of `f`
-are bounded above and `‖f‖_{j,h,V,η} ≤ (j + 1)² 8ʲ B ((j + 1) K' 2ʲ) ‖f ∘ Φ‖_{j,h,V,χ}` with
-`K' = TauCeti.Wkp.compLBound 2 j L c`. Together with
-`Submodule.uniformlyLocalMixedSemiclassicalSobolevNorm_comp_le`, the uniformly local mixed norms of
-`f` and `f ∘ Φ` are equivalent up to a change of cutoff, with constants independent of `h`. -/
+/-- *Equivalence of the uniformly local mixed norms under a change of tube chart.* Let {lean}`Ψ` be
+a right inverse of a map {lean}`Φ` ({lean}`∀ y, Φ (Ψ y) = y`), read in the rescaled normal
+coordinate ($`\Psi \circ N_h = N_h \circ \Psi'`) as a {lean}`K`-Lipschitz change of variables
+{lean}`Ψ'` of the whole space with constants {lean}`L` and {lean}`c`. For cutoffs {lean}`η` and
+{lean}`χ` as in
+{name}`Submodule.uniformlyLocalMixedSemiclassicalSobolevNorm_comp_le_of_tsupport_subset` and
+{lean}`f` such that $`f \circ \Phi` is of class $`C^j` with {lean}`χ`-localizations bounded above,
+the {lean}`η`-localizations of {lean}`f` are bounded above and
+$`\|f\|_{j,h,V,\eta} \le (j + 1)^2 8^j B ((j + 1) K' 2^j) \|f \circ \Phi\|_{j,h,V,\chi}` with
+{forward_lean}`K' = TauCeti.Wkp.compLBound 2 j L c`. Together with
+{name}`Submodule.uniformlyLocalMixedSemiclassicalSobolevNorm_comp_le`, the uniformly local mixed
+norms of {lean}`f` and $`f \circ \Phi` are equivalent up to a change of cutoff, with constants
+independent of {lean}`h`. -/
 theorem uniformlyLocalMixedSemiclassicalSobolevNorm_le_mul_comp
     {Ψ Ψ' : E → E} (hη : ContDiff ℝ j η) (hηR : support η ⊆ closedBall 0 R)
     (hηB : ∀ n ≤ j, ∀ y, ‖iteratedFDeriv ℝ n η y‖ ≤ B)

@@ -9,44 +9,48 @@ public import TauCeti.Analysis.Sobolev.Wkp.ContinuousRepresentative.StarConvex
 public import TauCeti.Analysis.Sobolev.Wkp.PreciseRepresentative
 public import TauCeti.Analysis.Sobolev.Wkp.Restriction
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Point evaluation on `W^{k,p}(Ω)` above the critical exponent
+# Point evaluation on $`W^{k,p}(\Omega)` above the critical exponent
 
-Let `Ω ⊆ ℝⁿ` be open and let `n < k p`, or `p = 1` and `n ≤ k` (`1 ≤ p ≤ ∞`). Every
-`u ∈ W^{k,p}(Ω)` then has a canonical continuous representative: its precise representative
-`TauCeti.MeasureTheory.preciseRepresentative`, the limit of its averages over shrinking balls, which
-agrees with `u` almost everywhere on `Ω` (`TauCeti.Wkp.ae_eq_preciseRepresentative`) and is
-continuous on `Ω`. The continuity is local: on a ball inside `Ω`, which is convex, the embedding
-`TauCeti.Wkp.exists_continuous_representative` provides a continuous representative of the
-restriction of `u`, and the precise representative reproduces it.
+Let $`\Omega \subseteq \mathbb{R}^n` be open and let $`n < k p`, or $`p = 1` and $`n \le k`
+($`1 \le p \le \infty`). Every $`u \in W^{k,p}(\Omega)` then has a canonical continuous
+representative: its precise representative {name}`TauCeti.MeasureTheory.preciseRepresentative`, the
+limit of its averages over shrinking balls, which agrees with $`u` almost everywhere on $`\Omega`
+({name}`TauCeti.Wkp.ae_eq_preciseRepresentative`) and is continuous on $`\Omega`. The continuity is
+local: on a ball inside $`\Omega`, which is convex, the embedding
+{name}`TauCeti.Wkp.exists_continuous_representative` provides a continuous representative of the
+restriction of $`u`, and the precise representative reproduces it.
 
-Taking values of this representative is linear, and it is bounded at each point of `Ω`, so point
-evaluation is a continuous linear functional `TauCeti.Wkp.evalL` on `W^{k,p}(Ω)`. On a bounded
-`Ω` star-shaped with respect to every point of a ball of radius `ρ`, with `diam Ω ≤ γ ρ`, the
-evaluations are bounded uniformly in the point, by
-`C ∑_{j ≤ k} (diam Ω)^{j - n/p} |u|_{j,p}` with `C` depending only on `n, k, p, γ` and the Haar
-measure (Brenner–Scott, Lemma 4.3.4). By continuity the same bound holds on the closure of `Ω`
-for a representative continuous there.
+Taking values of this representative is linear, and it is bounded at each point of $`\Omega`, so
+point evaluation is a continuous linear functional {forward}`TauCeti.Wkp.evalL` on
+$`W^{k,p}(\Omega)`. On a bounded $`\Omega` star-shaped with respect to every point of a ball of
+radius $`\rho`, with $`\operatorname{diam} \Omega \le \gamma \rho`, the evaluations are bounded
+uniformly in the point, by $`C \sum_{j \le k} (\operatorname{diam} \Omega)^{j - n/p} |u|_{j,p}` with
+$`C` depending only on $`n, k, p, \gamma` and the Haar measure (Brenner–Scott, Lemma 4.3.4). By
+continuity the same bound holds on the closure of $`\Omega` for a representative continuous there.
 
 ## Main results
 
-* `TauCeti.Wkp.continuousOn_preciseRepresentative_of_card_lt_mul`: the precise representative of
-  `u ∈ W^{k,p}(Ω)` is continuous on `Ω`.
-* `TauCeti.Wkp.evalL`: evaluation of the continuous representative at a point of `Ω`, as a
-  continuous linear functional on `W^{k,p}(Ω)`.
-* `TauCeti.Wkp.evalL_polynomialL`: on a bounded domain, evaluating the Sobolev class of a
+* {forward}`TauCeti.Wkp.continuousOn_preciseRepresentative_of_card_lt_mul`: the precise
+  representative of $`u \in W^{k,p}(\Omega)` is continuous on $`\Omega`.
+* {forward}`TauCeti.Wkp.evalL`: evaluation of the continuous representative at a point of $`\Omega`,
+  as a continuous linear functional on $`W^{k,p}(\Omega)`.
+* {forward}`TauCeti.Wkp.evalL_polynomialL`: on a bounded domain, evaluating the Sobolev class of a
   polynomial gives the value of the polynomial.
-* `TauCeti.Wkp.exists_abs_preciseRepresentative_le_sum_seminorm`: the uniform pointwise bound by
-  diameter-weighted seminorms on domains star-shaped with respect to a ball.
-* `TauCeti.Wkp.exists_abs_le_sum_seminorm_of_mem_closure`: the same bound on the closure of `Ω`,
-  for a representative continuous on the closure.
-* `TauCeti.Wkp.exists_norm_evalL_le`: the resulting bound on the norm of point evaluation,
+* {forward}`TauCeti.Wkp.exists_abs_preciseRepresentative_le_sum_seminorm`: the uniform pointwise
+  bound by diameter-weighted seminorms on domains star-shaped with respect to a ball.
+* {forward}`TauCeti.Wkp.exists_abs_le_sum_seminorm_of_mem_closure`: the same bound on the closure of
+  $`\Omega`, for a representative continuous on the closure.
+* {forward}`TauCeti.Wkp.exists_norm_evalL_le`: the resulting bound on the norm of point evaluation,
   uniform in the point.
 
 ## References
 
-* S. C. Brenner, L. R. Scott, *The Mathematical Theory of Finite Element Methods*, 3rd ed.,
+* S. C. Brenner, L. R. Scott, _The Mathematical Theory of Finite Element Methods_, 3rd ed.,
   Springer, 2008, Lemma 4.3.4.
 -/
 
@@ -62,8 +66,8 @@ open scoped ENNReal
 variable {ι : Type*} [Fintype ι] {μ : Measure (EuclideanSpace ℝ ι)} [μ.IsAddHaarMeasure]
   {Ω : Opens (EuclideanSpace ℝ ι)} {p : ℝ≥0∞} [Fact (1 ≤ p)] {k : ℕ}
 
-/-- On a ball contained in `Ω`, the precise representative of `u ∈ W^{k,p}(Ω)` is continuous and
-bounded by a multiple of `‖u‖`, with a factor depending only on the ball. -/
+/-- On a ball contained in {lean}`Ω`, the precise representative of $`u \in W^{k,p}(\Omega)` is
+continuous and bounded by a multiple of $`\|u\|`, with a factor depending only on the ball. -/
 private theorem exists_continuousOn_ball_abs_preciseRepresentative_le
     (hkp : (Fintype.card ι : ℝ≥0∞) < k * p ∨ (p = 1 ∧ Fintype.card ι ≤ k))
     {x : EuclideanSpace ℝ ι} {r : ℝ} (hr : 0 < r) (hxr : ball x r ⊆ Ω) :
@@ -95,10 +99,10 @@ private theorem exists_continuousOn_ball_abs_preciseRepresentative_le
           (norm_restrictL_le hV k u)) (by positivity)
     _ = |C| * S * ‖u‖ := by rw [hS, ← Finset.sum_mul, mul_assoc]
 
-/-- **Continuous representatives above the critical exponent.** For an open `Ω ⊆ ℝⁿ` and
-`n < k p`, or `p = 1` and `n ≤ k`, the precise representative of every `u ∈ W^{k,p}(Ω)` is
-continuous on `Ω`. It agrees with `u` almost everywhere on `Ω`
-(`TauCeti.Wkp.ae_eq_preciseRepresentative`). -/
+/-- *Continuous representatives above the critical exponent.* For an open
+$`\Omega \subseteq \mathbb{R}^n` and $`n < k p`, or $`p = 1` and $`n \le k`, the precise
+representative of every $`u \in W^{k,p}(\Omega)` is continuous on {lean}`Ω`. It agrees with
+{lean}`u` almost everywhere on {lean}`Ω` ({name}`TauCeti.Wkp.ae_eq_preciseRepresentative`). -/
 theorem continuousOn_preciseRepresentative_of_card_lt_mul
     (hkp : (Fintype.card ι : ℝ≥0∞) < k * p ∨ (p = 1 ∧ Fintype.card ι ≤ k))
     (u : Wkp μ Ω p k) : ContinuousOn (preciseRepresentative μ (value k u)) Ω := by
@@ -108,7 +112,7 @@ theorem continuousOn_preciseRepresentative_of_card_lt_mul
     exists_continuousOn_ball_abs_preciseRepresentative_le (μ := μ) hkp hr hxr
   exact (((hK u).1.continuousAt (ball_mem_nhds x hr))).continuousWithinAt
 
-/-- Above the critical exponent, on `Ω` the precise representative of a sum is the sum of the
+/-- Above the critical exponent, on {lean}`Ω` the precise representative of a sum is the sum of the
 precise representatives. -/
 theorem preciseRepresentative_value_add
     (hkp : (Fintype.card ι : ℝ≥0∞) < k * p ∨ (p = 1 ∧ Fintype.card ι ≤ k))
@@ -123,7 +127,7 @@ theorem preciseRepresentative_value_add
     ae_eq_preciseRepresentative k u, ae_eq_preciseRepresentative k v] with y hy hu hv
   rw [hy, Pi.add_apply, Pi.add_apply, hu, hv]
 
-/-- Above the critical exponent, on `Ω` the precise representative of a scalar multiple is the
+/-- Above the critical exponent, on {lean}`Ω` the precise representative of a scalar multiple is the
 scalar multiple of the precise representative. -/
 theorem preciseRepresentative_value_smul
     (hkp : (Fintype.card ι : ℝ≥0∞) < k * p ∨ (p = 1 ∧ Fintype.card ι ≤ k))
@@ -137,7 +141,7 @@ theorem preciseRepresentative_value_smul
     ae_eq_preciseRepresentative k u] with y hy hu
   rw [hy, Pi.smul_apply, Pi.smul_apply, hu]
 
-/-- Above the critical exponent, the precise representative at a point of `Ω` is bounded by a
+/-- Above the critical exponent, the precise representative at a point of {lean}`Ω` is bounded by a
 multiple of the Sobolev norm. -/
 private theorem exists_abs_preciseRepresentative_le_mul_norm
     (hkp : (Fintype.card ι : ℝ≥0∞) < k * p ∨ (p = 1 ∧ Fintype.card ι ≤ k)) {x : EuclideanSpace ℝ ι}
@@ -148,9 +152,9 @@ private theorem exists_abs_preciseRepresentative_le_mul_norm
     exists_continuousOn_ball_abs_preciseRepresentative_le (μ := μ) hkp hr hxr
   exact ⟨K, fun u => (hK u).2 x (mem_ball_self hr)⟩
 
-/-- **Point evaluation on `W^{k,p}(Ω)`.** For `n < k p`, or `p = 1` and `n ≤ k`, the value at
-`x ∈ Ω` of the continuous representative of `u ∈ W^{k,p}(Ω)`, its precise representative
-(`TauCeti.Wkp.evalL_apply`), is a continuous linear functional of `u`. -/
+/-- *Point evaluation on $`W^{k,p}(\Omega)`.* For $`n < k p`, or $`p = 1` and $`n \le k`, the value
+at $`x \in \Omega` of the continuous representative of $`u \in W^{k,p}(\Omega)`, its precise
+representative ({forward}`TauCeti.Wkp.evalL_apply`), is a continuous linear functional of $`u`. -/
 def evalL (hkp : (Fintype.card ι : ℝ≥0∞) < k * p ∨ (p = 1 ∧ Fintype.card ι ≤ k)) (x : Ω) :
     Wkp μ Ω p k →L[ℝ] ℝ :=
   LinearMap.mkContinuousOfExistsBound
@@ -166,7 +170,8 @@ theorem evalL_apply (hkp : (Fintype.card ι : ℝ≥0∞) < k * p ∨ (p = 1 ∧
     evalL hkp x u = preciseRepresentative μ (value k u) x :=
   (rfl)
 
-/-- Point evaluation takes the value of any representative of `u` that is continuous on `Ω`. -/
+/-- Point evaluation takes the value of any representative of {lean}`u` that is continuous on
+{lean}`Ω`. -/
 theorem evalL_eq_of_continuousOn
     (hkp : (Fintype.card ι : ℝ≥0∞) < k * p ∨ (p = 1 ∧ Fintype.card ι ≤ k))
     {u : Wkp μ Ω p k} {f : EuclideanSpace ℝ ι → ℝ} (hf : ContinuousOn f Ω)
@@ -186,12 +191,15 @@ theorem evalL_polynomialL
     (contDiff_of_mem_polynomialsDegLE (n := 0) q.property).continuous.continuousOn
     (value_polynomialL_ae hΩ k m q) x
 
-/-- **The pointwise bound for the continuous representative** (Brenner–Scott, Lemma 4.3.4). Let
-`μ` be an additive Haar measure on `ℝⁿ`, `1 ≤ p ≤ ∞`, and suppose `n < k p`, or `p = 1` and
-`n ≤ k`. There is a constant `C`, depending only on `n, k, p, γ` and `μ`, such that for every
-bounded open `Ω` star-shaped with respect to every point of a ball of radius `ρ > 0` with
-`diam Ω ≤ γ ρ`, the precise representative of every `u ∈ W^{k,p}(Ω)` satisfies
-`|u x| ≤ C ∑_{j ≤ k} (diam Ω)^{j - n/p} |u|_{j,p}` at every `x ∈ Ω`. -/
+/-- *The pointwise bound for the continuous representative* (Brenner–Scott, Lemma 4.3.4). Let
+{lean}`μ` be an additive Haar measure on $`\mathbb{R}^n`, $`1 \le p \le \infty`, and suppose
+$`n < k p`, or $`p = 1` and $`n \le k`. There is a constant $`C`, depending only on
+$`n, k, p, \gamma` and {lean}`μ`, such that for every bounded open $`\Omega` star-shaped with
+respect to every point of a ball of radius $`\rho > 0` with
+$`\operatorname{diam} \Omega \le \gamma \rho`, the precise representative of every
+$`u \in W^{k,p}(\Omega)` satisfies
+$`|u x| \le C \sum_{j \le k} (\operatorname{diam} \Omega)^{j - n/p} |u|_{j,p}` at every
+$`x \in \Omega`. -/
 theorem exists_abs_preciseRepresentative_le_sum_seminorm (μ : Measure (EuclideanSpace ℝ ι))
     [μ.IsAddHaarMeasure] (k : ℕ) (p : ℝ≥0∞) [Fact (1 ≤ p)] (γ : ℝ)
     (hkp : (Fintype.card ι : ℝ≥0∞) < k * p ∨ (p = 1 ∧ Fintype.card ι ≤ k)) :
@@ -210,11 +218,12 @@ theorem exists_abs_preciseRepresentative_le_sum_seminorm (μ : Measure (Euclidea
     (Lp.locallyIntegrableOn _ Fact.out) hfu hfc hx]
   exact hfb x hx
 
-/-- **The pointwise bound on the closure.** Under the hypotheses of
-`TauCeti.Wkp.exists_abs_preciseRepresentative_le_sum_seminorm`, there is a constant `C ≥ 0`,
-depending only on `n, k, p, γ` and `μ`, such that every `u ∈ W^{k,p}(Ω)` represented by a function
-`g` continuous on the closure of `Ω` satisfies `|g x| ≤ C ∑_{j ≤ k} (diam Ω)^{j - n/p} |u|_{j,p}`
-at every `x` in the closure of `Ω`. -/
+/-- *The pointwise bound on the closure.* Under the hypotheses of
+{name}`TauCeti.Wkp.exists_abs_preciseRepresentative_le_sum_seminorm`, there is a constant
+$`C \ge 0`, depending only on $`n, k, p, \gamma` and {lean}`μ`, such that every
+$`u \in W^{k,p}(\Omega)` represented by a function $`g` continuous on the closure of $`\Omega`
+satisfies $`|g x| \le C \sum_{j \le k} (\operatorname{diam} \Omega)^{j - n/p} |u|_{j,p}` at every
+$`x` in the closure of $`\Omega`. -/
 theorem exists_abs_le_sum_seminorm_of_mem_closure (μ : Measure (EuclideanSpace ℝ ι))
     [μ.IsAddHaarMeasure] (k : ℕ) (p : ℝ≥0∞) [Fact (1 ≤ p)] (γ : ℝ)
     (hkp : (Fintype.card ι : ℝ≥0∞) < k * p ∨ (p = 1 ∧ Fintype.card ι ≤ k)) :
@@ -245,10 +254,11 @@ theorem exists_abs_le_sum_seminorm_of_mem_closure (μ : Measure (EuclideanSpace 
   exact closure_minimal (image_subset_iff.2 hΩ)
     (isClosed_le continuous_abs continuous_const) (hg.image_closure ⟨x, hx, rfl⟩)
 
-/-- **Point evaluation is bounded uniformly in the point.** Under the hypotheses of
-`TauCeti.Wkp.exists_abs_preciseRepresentative_le_sum_seminorm`, there is a constant `C`,
-depending only on `n, k, p, γ` and `μ`, such that evaluation at every point of `Ω` has norm at
-most `C ∑_{j ≤ k} (diam Ω)^{j - n/p}` as a functional on `W^{k,p}(Ω)`. -/
+/-- *Point evaluation is bounded uniformly in the point.* Under the hypotheses of
+{name}`TauCeti.Wkp.exists_abs_preciseRepresentative_le_sum_seminorm`, there is a constant $`C`,
+depending only on $`n, k, p, \gamma` and {lean}`μ`, such that evaluation at every point of $`\Omega`
+has norm at most $`C \sum_{j \le k} (\operatorname{diam} \Omega)^{j - n/p}` as a functional on
+$`W^{k,p}(\Omega)`. -/
 theorem exists_norm_evalL_le (μ : Measure (EuclideanSpace ℝ ι)) [μ.IsAddHaarMeasure] (k : ℕ)
     (p : ℝ≥0∞) [Fact (1 ≤ p)] (γ : ℝ)
     (hkp : (Fintype.card ι : ℝ≥0∞) < k * p ∨ (p = 1 ∧ Fintype.card ι ≤ k)) :

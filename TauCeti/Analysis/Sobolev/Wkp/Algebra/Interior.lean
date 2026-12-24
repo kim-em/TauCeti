@@ -8,32 +8,35 @@ module
 public import TauCeti.Analysis.Sobolev.Wkp.Algebra
 public import TauCeti.Analysis.Sobolev.Wkp.Restriction
 import TauCeti.Analysis.Sobolev.Wkp.CompactSupport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Interior products in `W^{k,p}(Ω)` for `k p > dim E`
+# Interior products in $`W^{k,p}(\Omega)` for $`k p > \dim E`
 
-Let `E` be a finite-dimensional real inner product space of dimension `n`, let `Ω ⊆ E` be open, and
-let `k p > n`. On an arbitrary open set `Ω` the space `W^{k,p}(Ω)` need not be closed under
-multiplication, since nothing controls the behaviour of its elements near `∂Ω`. Away from the
-boundary it is: if `u, v ∈ W^{k,p}(Ω)` and `Q` is open with compact closure inside `Ω`, then the
-pointwise product `u v` restricted to `Q` lies in `W^{k,p}(Q)`
-(`TauCeti.Wkp.exists_value_ae_eq_mul_of_isCompact_closure`).
+Let $`E` be a finite-dimensional real inner product space of dimension $`n`, let
+$`\Omega \subseteq E` be open, and let $`k p > n`. On an arbitrary open set $`\Omega` the space
+$`W^{k,p}(\Omega)` need not be closed under multiplication, since nothing controls the behaviour of
+its elements near $`\partial\Omega`. Away from the boundary it is: if $`u, v \in W^{k,p}(\Omega)`
+and $`Q` is open with compact closure inside $`\Omega`, then the pointwise product $`u v` restricted
+to $`Q` lies in $`W^{k,p}(Q)` ({forward}`TauCeti.Wkp.exists_value_ae_eq_mul_of_isCompact_closure`).
 
-This is the interior form of the algebra property of `W^{k,p}(E)`
-(`TauCeti.Wkp.mulOfFinrankLtL`), and it is what the algebra property of Sobolev sections on a
+This is the interior form of the algebra property of $`W^{k,p}(E)`
+({name}`TauCeti.Wkp.mulOfFinrankLtL`), and it is what the algebra property of Sobolev sections on a
 compact manifold, read in finitely many charts, needs.
 
 ## The argument
 
-On `Q`, each of `u` and `v` agrees with an element of `W^{k,p}(E)`, its product with a smooth cutoff
-equal to `1` near `closure Q`, extended by zero
-(`TauCeti.Wkp.exists_value_ae_eq_of_isCompact_closure`). The product of the two extensions is in
-`W^{k,p}(E)`, and its restriction to `Q` has value `u v` there.
+On $`Q`, each of $`u` and $`v` agrees with an element of $`W^{k,p}(E)`, its product with a smooth
+cutoff equal to $`1` near $`\operatorname{closure}(Q)`, extended by zero
+({name}`TauCeti.Wkp.exists_value_ae_eq_of_isCompact_closure`). The product of the two extensions is
+in $`W^{k,p}(E)`, and its restriction to $`Q` has value $`u v` there.
 
 ## Main results
 
-* `TauCeti.Wkp.exists_value_ae_eq_mul_of_isCompact_closure`: the interior algebra property.
-* `TauCeti.Wkp.exists_value_ae_eq_prod_of_isCompact_closure`: its form for finite products.
+* {forward}`TauCeti.Wkp.exists_value_ae_eq_mul_of_isCompact_closure`: the interior algebra property.
+* {forward}`TauCeti.Wkp.exists_value_ae_eq_prod_of_isCompact_closure`: its form for finite products.
 -/
 
 public section
@@ -48,9 +51,10 @@ namespace Wkp
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {p : ℝ≥0∞} [Fact (1 ≤ p)] {k : ℕ}
 
-/-- **Interior products in `W^{k,p}(Ω)`.** Let `k p > dim E`, let `Ω` be open and let `Q` be open
-with compact closure inside `Ω`. For `u, v ∈ W^{k,p}(Ω)`, the pointwise product of their values
-restricted to `Q` is the value of an element of `W^{k,p}(Q)`. No regularity of `∂Ω` is assumed. -/
+/-- *Interior products in $`W^{k,p}(\Omega)`.* Let $`k p > \dim E`, let {lean}`Ω` be open and let
+{lean}`Q` be open with compact closure inside {lean}`Ω`. For $`u, v \in W^{k,p}(\Omega)`, the
+pointwise product of their values restricted to {lean}`Q` is the value of an element of
+$`W^{k,p}(Q)`. No regularity of $`\partial\Omega` is assumed. -/
 theorem exists_value_ae_eq_mul_of_isCompact_closure (hk : (finrank ℝ E : ℝ) < k * p.toReal)
     {Ω Q : Opens E} (hQc : IsCompact (closure (Q : Set E))) (hQΩ : closure (Q : Set E) ⊆ Ω)
     (u v : Wkp (volume : Measure E) Ω p k) :
@@ -64,10 +68,11 @@ theorem exists_value_ae_eq_mul_of_isCompact_closure (hk : (finrank ℝ E : ℝ) 
     ae_restrict_of_ae (value_mulOfFinrankLtL_ae hk g g'), hg, hg'] with x h₁ h₂ h₃ h₄
   rw [h₁, h₂, h₃, h₄]
 
-/-- **Interior finite products in `W^{k,p}(Ω)`.** Let `k p > dim E`, let `Ω` be open, let `Q` be
-open with compact closure inside `Ω`, and let `s` be a nonempty finite set of indices. For
-`u l ∈ W^{k,p}(Ω)`, the pointwise product of the values of the `u l`, `l ∈ s`, restricted to `Q`
-is the value of an element of `W^{k,p}(Q)`. No regularity of `∂Ω` is assumed. -/
+/-- *Interior finite products in $`W^{k,p}(\Omega)`.* Let $`k p > \dim E`, let {lean}`Ω` be open,
+let {lean}`Q` be open with compact closure inside {lean}`Ω`, and let {lean}`s` be a nonempty finite
+set of indices. For $`u l \in W^{k,p}(\Omega)`, the pointwise product of the values of the $`u(l)`,
+$`l \in s`, restricted to {lean}`Q` is the value of an element of $`W^{k,p}(Q)`. No regularity of
+$`\partial\Omega` is assumed. -/
 theorem exists_value_ae_eq_prod_of_isCompact_closure (hk : (finrank ℝ E : ℝ) < k * p.toReal)
     {Ω Q : Opens E} (hQc : IsCompact (closure (Q : Set E))) (hQΩ : closure (Q : Set E) ⊆ Ω)
     {ι : Type*} {s : Finset ι} (hs : s.Nonempty) (u : ι → Wkp (volume : Measure E) Ω p k) :

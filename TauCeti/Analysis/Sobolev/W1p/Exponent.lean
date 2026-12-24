@@ -9,25 +9,30 @@ public import TauCeti.Analysis.Sobolev.W1p.Multiplication
 import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
 import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
 import TauCeti.Analysis.Calculus.Gradient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changing the exponent of a Sobolev function
 
-The space `W^{1,p}(Ω)` only records that a function and its weak gradient lie in `Lᵖ(Ω)`, so a
-Sobolev function for one exponent is a Sobolev function for another exponent as soon as its value
-and its weak gradient lie in the corresponding Lebesgue space. This file records that change of
-exponent, and its most common source: multiplying by a smooth compactly supported cutoff lowers the
-exponent, on any open set and for any Haar measure.
+The space $`W^{1,p}(\Omega)` only records that a function and its weak gradient lie in
+$`L^p(\Omega)`, so a Sobolev function for one exponent is a Sobolev function for another exponent as
+soon as its value and its weak gradient lie in the corresponding Lebesgue space. This file records
+that change of exponent, and its most common source: multiplying by a smooth compactly supported
+cutoff lowers the exponent, on any open set and for any Haar measure.
 
 ## Main declarations
 
-* `TauCeti.W1p.exists_value_gradient_ae_eq_of_hasWeakFDerivOn_innerSL`: a function of `Lᵖ(Ω)` with
-  an `E`-valued weak gradient in `Lᵖ(Ω)` is represented by an element of `W^{1,p}(Ω)`.
-* `TauCeti.W1p.exists_value_gradient_ae_eq_of_memLp`: an element of `W^{1,q}(Ω)` whose value and
-  weak gradient lie in `Lᵖ(Ω)` is represented by an element of `W^{1,p}(Ω)`.
-* `TauCeti.W1p.exists_value_gradient_ae_eq_smul_of_hasCompactSupport`: for `u ∈ W^{1,p}(Ω)`, a
-  smooth compactly supported `ψ` and `q ≤ p`, the product `ψ u` lies in `W^{1,q}(Ω)`, with weak
-  gradient `ψ ∇u + u ∇ψ`.
+* {forward}`TauCeti.W1p.exists_value_gradient_ae_eq_of_hasWeakFDerivOn_innerSL`: a function of
+  $`L^p(\Omega)` with an $`E`-valued weak gradient in $`L^p(\Omega)` is represented by an element of
+  $`W^{1,p}(\Omega)`.
+* {forward}`TauCeti.W1p.exists_value_gradient_ae_eq_of_memLp`: an element of $`W^{1,q}(\Omega)`
+  whose value and weak gradient lie in $`L^p(\Omega)` is represented by an element of
+  $`W^{1,p}(\Omega)`.
+* {forward}`TauCeti.W1p.exists_value_gradient_ae_eq_smul_of_hasCompactSupport`: for
+  $`u \in W^{1,p}(\Omega)`, a smooth compactly supported $`\psi` and $`q \le p`, the product
+  $`\psi u` lies in $`W^{1,q}(\Omega)`, with weak gradient $`\psi \nabla u + u \nabla\psi`.
 -/
 
 public section
@@ -43,11 +48,11 @@ variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpa
   [FiniteDimensional ℝ E] [BorelSpace E] {mu : Measure E} [mu.IsAddHaarMeasure]
   {Omega : Opens E} {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)]
 
-/-- **An `Lᵖ` function with an `Lᵖ` weak gradient is a Sobolev function.** If `u` and an
-`E`-valued weak gradient `g` of `u` on `Ω` both lie in `Lᵖ(Ω)`, then `u` is represented by an
-element of `W^{1,p}(Ω)` whose weak gradient is `g`. This is
-`TauCeti.W1p.exists_value_gradient_ae_eq_of_hasWeakFDerivOn` for a weak derivative given as the
-field of functionals `x ↦ ⟪g x, ·⟫`. -/
+/-- *An $`L^p` function with an $`L^p` weak gradient is a Sobolev function.* If {lean}`u` and an
+{lean}`E`-valued weak gradient {lean}`g` of {lean}`u` on $`\Omega` both lie in $`L^p(\Omega)`, then
+{lean}`u` is represented by an element of $`W^{1,p}(\Omega)` whose weak gradient is {lean}`g`. This
+is {name}`TauCeti.W1p.exists_value_gradient_ae_eq_of_hasWeakFDerivOn` for a weak derivative given as
+the field of functionals {lean}`fun x => innerSL ℝ (g x)`. -/
 theorem W1p.exists_value_gradient_ae_eq_of_hasWeakFDerivOn_innerSL {u : E → ℝ} {g : E → E}
     (hu : MemLp u p (mu.restrict Omega)) (hg : MemLp g p (mu.restrict Omega))
     (h : HasWeakFDerivOn mu Omega u (fun x => innerSL ℝ (g x))) :
@@ -60,9 +65,9 @@ theorem W1p.exists_value_gradient_ae_eq_of_hasWeakFDerivOn_innerSL {u : E → �
   ext y
   simp [InnerProductSpace.toDual_apply_apply]
 
-/-- **Changing the exponent of a Sobolev function.** An element `u` of `W^{1,q}(Ω)` whose value
-and weak gradient lie in `Lᵖ(Ω)` is represented by an element of `W^{1,p}(Ω)` with the same value
-and weak gradient. -/
+/-- *Changing the exponent of a Sobolev function.* An element {lean}`u` of $`W^{1,q}(\Omega)` whose
+value and weak gradient lie in $`L^p(\Omega)` is represented by an element of $`W^{1,p}(\Omega)`
+with the same value and weak gradient. -/
 theorem W1p.exists_value_gradient_ae_eq_of_memLp (u : W1p mu Omega q)
     (hv : MemLp (W1p.value u : E → ℝ) p (mu.restrict Omega))
     (hg : MemLp (W1p.gradient u : E → E) p (mu.restrict Omega)) :
@@ -70,9 +75,10 @@ theorem W1p.exists_value_gradient_ae_eq_of_memLp (u : W1p mu Omega q)
       W1p.gradient v =ᵐ[mu.restrict Omega] W1p.gradient u :=
   W1p.exists_value_gradient_ae_eq_of_hasWeakFDerivOn_innerSL hv hg (W1p.hasWeakFDerivOn u)
 
-/-- **A compactly supported cutoff lowers the exponent.** For `u ∈ W^{1,p}(Ω)`, a smooth compactly
-supported `ψ` and `q ≤ p`, the product `ψ u` lies in `W^{1,q}(Ω)`, with weak gradient
-`ψ ∇u + u ∇ψ`: both vanish off the compact support of `ψ`, which has finite measure. -/
+/-- *A compactly supported cutoff lowers the exponent.* For $`u \in W^{1,p}(\Omega)`, a smooth
+compactly supported $`\psi` and $`q \le p`, the product $`\psi u` lies in $`W^{1,q}(\Omega)`, with
+weak gradient $`\psi \nabla u + u \nabla\psi`: both vanish off the compact support of $`\psi`, which
+has finite measure. -/
 theorem W1p.exists_value_gradient_ae_eq_smul_of_hasCompactSupport (hqp : q ≤ p)
     (u : W1p mu Omega p) {psi : E → ℝ} (hpsi : ContDiff ℝ ∞ psi) (hc : HasCompactSupport psi) :
     ∃ w : W1p mu Omega q,

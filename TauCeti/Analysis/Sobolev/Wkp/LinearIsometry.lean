@@ -10,58 +10,67 @@ public import TauCeti.Analysis.Sobolev.W1p.MeasurePreserving
 public import TauCeti.Analysis.Sobolev.Wkp.Zero
 public import Mathlib.LinearAlgebra.Trace
 import TauCeti.Analysis.Calculus.IteratedGradient.Trace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Transport of `W^{k,p}` along linear isometries
+# Transport of $`W^{k,p}` along linear isometries
 
-Let `e : E ≃ₗᵢ[ℝ] E'` be a linear isometry between finite-dimensional real inner product spaces
-carrying `μ` to `ν` (for instance `volume` to `volume`, `LinearIsometryEquiv.measurePreserving`),
-and let `U = e⁻¹(W)` for open sets `U ⊆ E` and `W ⊆ E'`. For every order `k` and every exponent
-`1 ≤ p ≤ ∞`, precomposition with `e` is a linear isometric equivalence
+Let $`e`, a real linear isometric equivalence from $`E` to $`E'`, be a linear isometry between
+finite-dimensional real inner product spaces carrying $`\mu` to $`\nu` (for instance
+{name}`MeasureTheory.MeasureSpace.volume` to {name}`MeasureTheory.MeasureSpace.volume`,
+{name}`LinearIsometryEquiv.measurePreserving`), and let $`U = e^{-1}(W)` for open sets
+$`U \subseteq E` and $`W \subseteq E'`. For every order $`k` and every exponent
+$`1 \le p \le \infty`, precomposition with $`e` is a linear isometric equivalence
 
-`TauCeti.Wkp.compLinearIsometryEquiv : W^{k,p}(W) ≃ₗᵢ[ℝ] W^{k,p}(U)`.
+{forward}`TauCeti.Wkp.compLinearIsometryEquiv`, a real linear isometric equivalence
+$`W^{k,p}(W) \simeq_{\mathrm{li}[\mathbb{R}]} W^{k,p}(U)`.
 
-The value of `u ∘ e` is `u ∘ e`, and its weak derivative of order `k + 1` at `x` is the highest
-weak derivative of `u` at `e x`, pulled back by `e` in every slot: at order two this is
-`D²(u ∘ e)(x) = e† ∘ D²u(e x) ∘ e`, the formula of
-`TauCeti.Wkp.exists_value_ae_eq_comp_continuousLinearEquiv`, where `e† = e⁻¹` is the adjoint of `e`.
-The pullback of iterated gradients is `(e.iteratedGradientCongr j).symm`, where
-`LinearIsometryEquiv.iteratedGradientCongr` pushes iterated gradients forward along `e`.
-Zero boundary values are preserved and reflected: a test function on `W` composed with `e` is a
-test function on `U`.
+The value of $`u \circ e` is $`u \circ e`, and its weak derivative of order $`k + 1` at $`x` is the
+highest weak derivative of $`u` at $`e(x)`, pulled back by $`e` in every slot: at order two this is
+$`D^2(u \circ e)(x) = e^\dagger \circ D^2u(e(x)) \circ e`, the formula of
+{name (scope := "TauCeti.Analysis.Sobolev.Wkp.ChangeOfVariables.Linear")}`TauCeti.Wkp.exists_value_ae_eq_comp_continuousLinearEquiv`,
+where $`e^\dagger = e^{-1}` is the adjoint of $`e`. The pullback of iterated gradients is the
+inverse ({name}`LinearIsometryEquiv.symm`) of {name}`LinearIsometryEquiv.iteratedGradientCongr`
+applied to $`e` and $`j`, where {name}`LinearIsometryEquiv.iteratedGradientCongr` pushes iterated
+gradients forward along $`e`. Zero boundary values are preserved and reflected: a test function on
+$`W` composed with $`e` is a test function on $`U`.
 
 This transports results stated on a model space, such as the Lipschitz-domain theorems on
-`WithLp 2 (ℝ × E)`, to any isometric copy of it, for instance from `WithLp 2 (ℝ × ℝ)` to `ℂ`
-along `Complex.equivRealProdL2`.
+{forward_lean}`WithLp 2 (ℝ × E)`, to any isometric copy of it, for instance from
+{lean}`WithLp 2 (ℝ × ℝ)` to $`\mathbb{C}` along
+{name (scope := "TauCeti.Analysis.Complex.Euclidean.Prod")}`Complex.equivRealProdL2`.
 
 ## The argument
 
-At first order the transport is `TauCeti.W1p.compMeasurePreservingL`, whose weak gradient is
-`e† (∇u ∘ e) = e⁻¹ (∇u ∘ e)`. Above first order, the highest derivative `D` of `u` is the weak
-derivative of the preceding field `G`; the weak chain rule for linear changes of variables
-(`TauCeti.HasWeakFDerivOn.comp_continuousLinearEquiv`) followed by the pullback in the remaining
-slots (`TauCeti.HasWeakFDerivOn.clm_comp`) shows that the pullback of `D` is the weak derivative of
-the pullback of `G`. Both pullbacks are isometric on `Lᵖ`, so the transport does not increase the
-norm, and the transport along `e⁻¹` inverts it.
+At first order the transport is {name}`TauCeti.W1p.compMeasurePreservingL`, whose weak gradient is
+$`e^\dagger (\nabla u \circ e) = e^{-1} (\nabla u \circ e)`. Above first order, the highest
+derivative $`D` of $`u` is the weak derivative of the preceding field $`G`; the weak chain rule for
+linear changes of variables ({name}`TauCeti.HasWeakFDerivOn.comp_continuousLinearEquiv`) followed by
+the pullback in the remaining slots ({name}`TauCeti.HasWeakFDerivOn.clm_comp`) shows that the
+pullback of $`D` is the weak derivative of the pullback of $`G`. Both pullbacks are isometric on
+$`L^p`, so the transport does not increase the norm, and the transport along $`e^{-1}` inverts it.
 
 ## Main declarations
 
-* `TauCeti.Wkp.compLinearIsometryEquiv`: precomposition with `e` on `W^{k,p}`.
-* `TauCeti.Wkp.value_compLinearIsometryEquiv_ae`,
-  `TauCeti.Wkp.iteratedGradient_compLinearIsometryEquiv_ae`: its value and highest derivative.
-* `TauCeti.Wkp.norm_iteratedGradient_compLinearIsometryEquiv`: it preserves the `Lᵖ` norm of the
-  highest derivative.
-* `TauCeti.Wkp.compLinearIsometryEquiv_mem_wkp0Submodule_iff`: zero boundary values are preserved
-  and reflected.
-* `TauCeti.Wkp.firstOrder_compLinearIsometryEquiv_mem_w1p0Submodule`: at order two, the
+* {forward}`TauCeti.Wkp.compLinearIsometryEquiv`: precomposition with $`e` on $`W^{k,p}`.
+* {forward}`TauCeti.Wkp.value_compLinearIsometryEquiv_ae`,
+  {forward}`TauCeti.Wkp.iteratedGradient_compLinearIsometryEquiv_ae`: its value and highest
+  derivative.
+* {forward}`TauCeti.Wkp.norm_iteratedGradient_compLinearIsometryEquiv`: it preserves the $`L^p` norm
+  of the highest derivative.
+* {forward}`TauCeti.Wkp.compLinearIsometryEquiv_mem_wkp0Submodule_iff`: zero boundary values are
+  preserved and reflected.
+* {forward}`TauCeti.Wkp.firstOrder_compLinearIsometryEquiv_mem_w1p0Submodule`: at order two, the
   first-order part keeps zero boundary values under the transport, as in the Dirichlet problem in
-  `W^{2,p} ∩ W^{1,p}_0`.
-* `TauCeti.Wkp.exists_firstOrder_mem_w1p0Submodule_and_trace_sub_mul_ae_eq_of_preimage`:
-  the solvability of the Dirichlet problem for the shifted Laplacian `tr D²u - c u` in
-  `W^{2,p} ∩ W^{1,p}_0` passes from `W` to `U`, since the trace of the Hessian is invariant under
-  the transport.
-* `TauCeti.Wkp.eq_zero_of_firstOrder_mem_w1p0Submodule_and_trace_sub_mul_ae_eq_zero_of_preimage`:
-  the uniqueness of its solutions passes from `W` to `U` in the same way.
+  $`W^{2,p} \cap W^{1,p}_0`.
+* {forward}`TauCeti.Wkp.exists_firstOrder_mem_w1p0Submodule_and_trace_sub_mul_ae_eq_of_preimage`:
+  the solvability of the Dirichlet problem for the shifted Laplacian $`tr D^2u - c u` in
+  $`W^{2,p} \cap W^{1,p}_0` passes from $`W` to $`U`, since the trace of the Hessian is invariant
+  under the transport.
+* {forward}`TauCeti.Wkp.eq_zero_of_firstOrder_mem_w1p0Submodule_and_trace_sub_mul_ae_eq_zero_of_preimage`:
+  the uniqueness of its solutions passes from $`W` to $`U` in the same way.
 -/
 
 public section
@@ -81,8 +90,9 @@ variable {E E' : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Finite
 
 namespace Wkp
 
-/-- The pullback `f ↦ (e.iteratedGradientCongr j).symm ∘ f ∘ e` of `Lᵖ` iterated-gradient
-fields. -/
+/-- The pullback
+{lean}`fun f : E' → IteratedGradient E' j => (e.iteratedGradientCongr j).symm ∘ f ∘ e` of $`L^p`
+iterated-gradient fields. -/
 private def pullbackLp (he : MeasurePreserving e μ ν) (hUW : (U : Set E) = e ⁻¹' W) (j : ℕ) :
     Lp (IteratedGradient E' j) p (ν.restrict W) →L[ℝ] Lp (IteratedGradient E j) p (μ.restrict U) :=
   (((e.iteratedGradientCongr j).symm.toLinearIsometry.toContinuousLinearMap).compLpL p
@@ -113,7 +123,7 @@ private theorem norm_pullbackLp_le (he : MeasurePreserving e μ ν) (hUW : (U : 
   exact ((Lp.compMeasurePreservingₗᵢ ℝ e
     (hUW ▸ he.restrict_preimage W.isOpen.measurableSet)).norm_map f).le
 
-/-- First-order transport, `TauCeti.W1p.compMeasurePreservingL` with derivative bound `1`. -/
+/-- First-order transport, {name}`TauCeti.W1p.compMeasurePreservingL` with derivative bound $`1`. -/
 private def compW1p (he : MeasurePreserving e μ ν) (hUW : (U : Set E) = e ⁻¹' W) :
     W1p ν W p →L[ℝ] W1p μ U p :=
   W1p.compMeasurePreservingL (M := 1) he hUW
@@ -134,8 +144,9 @@ private theorem gradient_compW1p (he : MeasurePreserving e μ ν) (hUW : (U : Se
   rw [compW1p, h1, h2, e.fderiv, LinearIsometryEquiv.iteratedGradientCongr_zero]
   simp [LinearIsometryEquiv.adjoint_eq_symm]
 
-/-- The order-`k + 1` transport together with its highest-derivative formula, by recursion on
-`k`; the formula at order `k + 1` is what makes the transport at order `k + 2` well defined. -/
+/-- The order-$`k + 1` transport together with its highest-derivative formula, by recursion on
+{lean}`k`; the formula at order $`k + 1` is what makes the transport at order $`k + 2` well defined.
+-/
 private def compSpec (he : MeasurePreserving e μ ν) (hUW : (U : Set E) = e ⁻¹' W) :
     (k : ℕ) → {T : Wkp ν W p (k + 1) → Wkp μ U p (k + 1) //
       ∀ u, iteratedGradient k (T u) = pullbackLp he hUW k (iteratedGradient k u)}
@@ -237,11 +248,12 @@ private theorem compₗ_succ_apply (he : MeasurePreserving e μ ν) (hUW : (U : 
     (k : ℕ) (u : Wkp ν W p (k + 1)) : compₗ he hUW (k + 1) u = (compSpec he hUW k).val u :=
   (rfl)
 
-/-- **Transport of `W^{k,p}` along a linear isometry.** If the linear isometry `e` carries `μ`
-to `ν` and `U = e⁻¹(W)`, precomposition with `e` is a linear isometric equivalence
-`W^{k,p}(W) ≃ₗᵢ[ℝ] W^{k,p}(U)` for every order `k` and every exponent `1 ≤ p ≤ ∞`. Its value and
-highest derivative are `TauCeti.Wkp.value_compLinearIsometryEquiv_ae` and
-`TauCeti.Wkp.iteratedGradient_compLinearIsometryEquiv_ae`. -/
+/-- *Transport of $`W^{k,p}` along a linear isometry.* If the linear isometry {lean}`e` carries
+{lean}`μ` to {lean}`ν` and $`U = e^{-1}(W)`, precomposition with {lean}`e` is a linear isometric
+equivalence from $`W^{k,p}(W)` to $`W^{k,p}(U)` for every order {lean}`k` and every exponent
+$`1 \le p \le \infty`. Its value and highest derivative are
+{forward}`TauCeti.Wkp.value_compLinearIsometryEquiv_ae` and
+{forward}`TauCeti.Wkp.iteratedGradient_compLinearIsometryEquiv_ae`. -/
 def compLinearIsometryEquiv (he : MeasurePreserving e μ ν) (hUW : (U : Set E) = e ⁻¹' W)
     (k : ℕ) : Wkp ν W p k ≃ₗᵢ[ℝ] Wkp μ U p k where
   toLinearEquiv :=
@@ -258,7 +270,7 @@ def compLinearIsometryEquiv (he : MeasurePreserving e μ ν) (hUW : (U : Set E) 
       norm_compₗ_le (he.symm e.toHomeomorph.toMeasurableEquiv)
         (hUW ▸ (e.toEquiv.symm_preimage_preimage W).symm) k (compₗ he hUW k u)
 
-/-- The inverse of the transport along `e` is the transport along `e⁻¹`. -/
+/-- The inverse of the transport along {lean}`e` is the transport along $`e^{-1}`. -/
 theorem compLinearIsometryEquiv_symm (he : MeasurePreserving e μ ν)
     (hUW : (U : Set E) = e ⁻¹' W) (he' : MeasurePreserving e.symm ν μ)
     (hWU : (W : Set E') = e.symm ⁻¹' U) (k : ℕ) :
@@ -270,16 +282,18 @@ private theorem compLinearIsometryEquiv_apply (he : MeasurePreserving e μ ν)
     compLinearIsometryEquiv he hUW k u = compₗ he hUW k u :=
   (rfl)
 
-/-- The value of `u ∘ e` is the value of `u` composed with `e`. -/
+/-- The value of $`u \circ e` is the value of {lean}`u` composed with {lean}`e`. -/
 theorem value_compLinearIsometryEquiv_ae (he : MeasurePreserving e μ ν)
     (hUW : (U : Set E) = e ⁻¹' W) (k : ℕ) (u : Wkp ν W p k) :
     value k (compLinearIsometryEquiv he hUW k u) =ᵐ[μ.restrict U] fun x => value k u (e x) := by
   rw [compLinearIsometryEquiv_apply, value_compₗ]
   exact Lp.coeFn_compMeasurePreserving _ _
 
-/-- **The chain rule for the highest derivative.** The weak derivative of order `k + 1` of `u ∘ e`
-at `x` is that of `u` at `e x`, pulled back by `e` in every slot; at order two it is
-`e† ∘ D²u(e x) ∘ e` (`LinearIsometryEquiv.iteratedGradientCongr_symm_succ_apply`). -/
+/-- *The chain rule for the highest derivative.* The weak derivative of order $`k + 1` of
+$`u \circ e` at $`x` is that of {lean}`u` at $`e(x)`, pulled back by {lean}`e` in every slot; at
+order two it is $`e^\dagger \circ D^2u(e(x)) \circ e`
+({name}`LinearIsometryEquiv.iteratedGradientCongr_symm_succ_apply`).
+-/
 theorem iteratedGradient_compLinearIsometryEquiv_ae (he : MeasurePreserving e μ ν)
     (hUW : (U : Set E) = e ⁻¹' W) (k : ℕ) (u : Wkp ν W p (k + 1)) :
     iteratedGradient k (compLinearIsometryEquiv he hUW (k + 1) u) =ᵐ[μ.restrict U]
@@ -287,8 +301,9 @@ theorem iteratedGradient_compLinearIsometryEquiv_ae (he : MeasurePreserving e μ
   rw [compLinearIsometryEquiv_apply, compₗ_succ_apply, (compSpec he hUW k).property]
   exact pullbackLp_ae he hUW k _
 
-/-- The transport preserves the `Lᵖ` norm of the highest derivative: the pullback of iterated
-gradients along `e` is isometric pointwise, and `e` carries `μ` on `U` to `ν` on `W`. -/
+/-- The transport preserves the $`L^p` norm of the highest derivative: the pullback of iterated
+gradients along {lean}`e` is isometric pointwise, and {lean}`e` carries {lean}`μ` on {lean}`U` to
+{lean}`ν` on {lean}`W`. -/
 theorem norm_iteratedGradient_compLinearIsometryEquiv (he : MeasurePreserving e μ ν)
     (hUW : (U : Set E) = e ⁻¹' W) (k : ℕ) (u : Wkp ν W p (k + 1)) :
     ‖iteratedGradient k (compLinearIsometryEquiv he hUW (k + 1) u)‖ = ‖iteratedGradient k u‖ := by
@@ -313,7 +328,8 @@ theorem lowerOrder_compLinearIsometryEquiv (he : MeasurePreserving e μ ν)
   rw [compLinearIsometryEquiv_apply, compLinearIsometryEquiv_apply, value_compₗ, value_compₗ,
     value_succ]
 
-/-- The transport of a test function `φ` on `W` is the test function `φ ∘ e` on `U`. -/
+/-- The transport of a test function {lean}`φ` on {lean}`W` is the test function $`\varphi \circ e`
+on {lean}`U`. -/
 theorem compLinearIsometryEquiv_ofTestFunctionₗ (he : MeasurePreserving e μ ν)
     (hUW : (U : Set E) = e ⁻¹' W) (hWU : MapsTo e.symm W U) (k : ℕ) (φ : 𝓓(W, ℝ)) :
     compLinearIsometryEquiv he hUW k (ofTestFunctionₗ (mu := ν) (p := p) k φ) =
@@ -330,7 +346,7 @@ theorem compLinearIsometryEquiv_ofTestFunctionₗ (he : MeasurePreserving e μ �
   exact (ContinuousLinearEquiv.transportTestFunction_apply e.symm.toContinuousLinearEquiv hWU φ
     x).symm
 
-/-- The transport maps `W^{k,p}_0(W)` into `W^{k,p}_0(U)`. -/
+/-- The transport maps $`W^{k,p}_0(W)` into $`W^{k,p}_0(U)`. -/
 theorem compLinearIsometryEquiv_mem_wkp0Submodule (he : MeasurePreserving e μ ν)
     (hUW : (U : Set E) = e ⁻¹' W) (k : ℕ) {u : Wkp ν W p k} (hu : u ∈ wkp0Submodule ν W p k) :
     compLinearIsometryEquiv he hUW k u ∈ wkp0Submodule μ U p k := by
@@ -343,8 +359,8 @@ theorem compLinearIsometryEquiv_mem_wkp0Submodule (he : MeasurePreserving e μ �
   rw [mem_preimage, compLinearIsometryEquiv_ofTestFunctionₗ he hUW hWU]
   exact ofTestFunctionₗ_mem_wkp0Submodule k _
 
-/-- **Zero boundary values are invariant under linear isometries.** The transport `u ∘ e` lies in
-`W^{k,p}_0(U)` exactly when `u` lies in `W^{k,p}_0(W)`. -/
+/-- *Zero boundary values are invariant under linear isometries.* The transport $`u \circ e` lies in
+$`W^{k,p}_0(U)` exactly when {lean}`u` lies in $`W^{k,p}_0(W)`. -/
 @[simp]
 theorem compLinearIsometryEquiv_mem_wkp0Submodule_iff (he : MeasurePreserving e μ ν)
     (hUW : (U : Set E) = e ⁻¹' W) (k : ℕ) {u : Wkp ν W p k} :
@@ -355,7 +371,7 @@ theorem compLinearIsometryEquiv_mem_wkp0Submodule_iff (he : MeasurePreserving e 
   simpa [← compLinearIsometryEquiv_symm he hUW he' hWU] using
     compLinearIsometryEquiv_mem_wkp0Submodule he' hWU k hu
 
-/-- At order two, the transport along `e` preserves zero boundary values of the first-order
+/-- At order two, the transport along {lean}`e` preserves zero boundary values of the first-order
 part. -/
 theorem firstOrder_compLinearIsometryEquiv_mem_w1p0Submodule (he : MeasurePreserving e μ ν)
     (hUW : (U : Set E) = e ⁻¹' W) {u : Wkp ν W p 2} (hu : firstOrder 1 u ∈ w1p0Submodule ν W p) :
@@ -364,10 +380,11 @@ theorem firstOrder_compLinearIsometryEquiv_mem_w1p0Submodule (he : MeasurePreser
     (show lowerOrder 1 u ∈ wkp0Submodule ν W p 1 by rwa [wkp0Submodule_one, ← firstOrder_one])
   rwa [wkp0Submodule_one, ← lowerOrder_compLinearIsometryEquiv, ← firstOrder_one] at h
 
-/-- **The shifted Laplacian along a linear isometry.** If the linear isometry `e` carries `μ` to
-`ν` and `U = e⁻¹(W)`, then for `u ∈ W^{2,p}(W)` and `c : ℝ` the transport `u ∘ e` satisfies
-`tr D²(u ∘ e) - c (u ∘ e) = (tr D²u - c u) ∘ e` almost everywhere on `U`, since the pullback along
-`e` keeps the trace of the Hessian (`LinearIsometryEquiv.trace_iteratedGradientCongr_symm_one`). -/
+/-- *The shifted Laplacian along a linear isometry.* If the linear isometry {lean}`e` carries
+{lean}`μ` to {lean}`ν` and $`U = e^{-1}(W)`, then for $`u \in W^{2,p}(W)` and $`c : \mathbb{R}` the
+transport $`u \circ e` satisfies $`tr D^2(u \circ e) - c (u \circ e) = (tr D^2u - c u) \circ e`
+almost everywhere on {lean}`U`, since the pullback along {lean}`e` keeps the trace of the Hessian
+({name}`LinearIsometryEquiv.trace_iteratedGradientCongr_symm_one`). -/
 theorem trace_iteratedGradient_sub_mul_compLinearIsometryEquiv_ae (he : MeasurePreserving e μ ν)
     (hUW : (U : Set E) = e ⁻¹' W) (c : ℝ) (u : Wkp ν W p 2) :
     ∀ᵐ x ∂μ.restrict U,
@@ -378,13 +395,14 @@ theorem trace_iteratedGradient_sub_mul_compLinearIsometryEquiv_ae (he : MeasureP
     value_compLinearIsometryEquiv_ae he hUW 2 u] with x h₁ h₂
   rw [h₁, h₂, LinearIsometryEquiv.trace_iteratedGradientCongr_symm_one]
 
-/-- **The Dirichlet problem for the shifted Laplacian along a linear isometry.** If the linear
-isometry `e` carries `μ` to `ν` and `U = e⁻¹(W)`, `c : ℝ`, and every `f' ∈ Lᵖ(W)` is
-`tr D²u' - c u'` for some `u' ∈ W^{2,p}(W) ∩ W^{1,p}_0(W)`, then every `f ∈ Lᵖ(U)` is
-`tr D²u - c u` for some `u ∈ W^{2,p}(U) ∩ W^{1,p}_0(U)`: take `u = u' ∘ e` for the solution `u'`
-with datum `f ∘ e⁻¹`, as the pullback along `e` keeps the trace of the Hessian
-(`TauCeti.Wkp.trace_iteratedGradient_sub_mul_compLinearIsometryEquiv_ae`). For `c = 0` this is the
-Dirichlet problem for the Laplacian `tr D²u = Δu`. -/
+/-- *The Dirichlet problem for the shifted Laplacian along a linear isometry.* If the linear
+isometry {lean}`e` carries {lean}`μ` to {lean}`ν` and $`U = e^{-1}(W)`, $`c : \mathbb{R}`, and every
+$`f' \in L^p(W)` is $`tr D^2u' - c u'` for some $`u' \in W^{2,p}(W) \cap W^{1,p}_0(W)`, then every
+$`f \in L^p(U)` is $`tr D^2u - c u` for some $`u \in W^{2,p}(U) \cap W^{1,p}_0(U)`: take
+$`u = u' \circ e` for the solution $`u'` with datum $`f \circ e^{-1}`, as the pullback along
+{lean}`e` keeps the trace of the Hessian
+({name}`TauCeti.Wkp.trace_iteratedGradient_sub_mul_compLinearIsometryEquiv_ae`). For $`c = 0` this
+is the Dirichlet problem for the Laplacian $`\operatorname{tr} D^2u = \Delta u`. -/
 theorem exists_firstOrder_mem_w1p0Submodule_and_trace_sub_mul_ae_eq_of_preimage
     (he : MeasurePreserving e μ ν) (hUW : (U : Set E) = e ⁻¹' W) (c : ℝ)
     (h : ∀ f' : Lp ℝ p (ν.restrict W), ∃ u' : Wkp ν W p 2,
@@ -408,11 +426,12 @@ theorem exists_firstOrder_mem_w1p0Submodule_and_trace_sub_mul_ae_eq_of_preimage
     hr.quasiMeasurePreserving.ae (Lp.coeFn_compMeasurePreserving f hr')] with x h₁ h₂ h₃
   rw [h₁, h₂, h₃, Function.comp_apply, LinearIsometryEquiv.symm_apply_apply]
 
-/-- **Uniqueness for the Dirichlet problem for the shifted Laplacian along a linear isometry.** If
-the linear isometry `e` carries `μ` to `ν` and `U = e⁻¹(W)`, `c : ℝ`, and the only
-`u' ∈ W^{2,p}(W) ∩ W^{1,p}_0(W)` with `tr D²u' - c u' = 0` is `0`, then the same holds on `U`: the
-transport of a solution on `U` along `e⁻¹` is a solution on `W`, as the pullback keeps the trace
-of the Hessian (`TauCeti.Wkp.trace_iteratedGradient_sub_mul_compLinearIsometryEquiv_ae`). -/
+/-- *Uniqueness for the Dirichlet problem for the shifted Laplacian along a linear isometry.* If the
+linear isometry {lean}`e` carries {lean}`μ` to {lean}`ν` and $`U = e^{-1}(W)`, $`c : \mathbb{R}`,
+and the only $`u' \in W^{2,p}(W) \cap W^{1,p}_0(W)` with $`tr D^2u' - c u' = 0` is $`0`, then the
+same holds on {lean}`U`: the transport of a solution on {lean}`U` along $`e^{-1}` is a solution on
+{lean}`W`, as the pullback keeps the trace of the Hessian
+({name}`TauCeti.Wkp.trace_iteratedGradient_sub_mul_compLinearIsometryEquiv_ae`). -/
 theorem eq_zero_of_firstOrder_mem_w1p0Submodule_and_trace_sub_mul_ae_eq_zero_of_preimage
     (he : MeasurePreserving e μ ν) (hUW : (U : Set E) = e ⁻¹' W) (c : ℝ)
     (h : ∀ u' : Wkp ν W p 2, firstOrder 1 u' ∈ w1p0Submodule ν W p →

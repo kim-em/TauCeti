@@ -7,30 +7,35 @@ module
 
 public import TauCeti.Analysis.Sobolev.W1p.Basic
 import TauCeti.Analysis.Sobolev.W1p.Lipschitz.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Lipschitz boundary values of `W^{1,∞}` functions
+# Lipschitz boundary values of $`W^{1,\infty}` functions
 
-On a bounded open set `Ω` in a finite-dimensional real inner product space, every function `g`
-that is `K`-Lipschitz on the frontier of `Ω` is the boundary value of a `W^{1,∞}(Ω)` function:
-McShane's extension `f(x) = inf_{y ∈ ∂Ω} (g(y) + K ‖x - y‖)` (`LipschitzOnWith.extend_real`) is
-`K`-Lipschitz on the whole space and agrees with `g` on `∂Ω`, so its restriction to `Ω` lies in
-`W^{1,∞}(Ω)` with weak gradient bounded by `K`. If `M ≥ 0` and `|g| ≤ M` on `∂Ω`, then
-`|f| ≤ M + K diam Ω` on `Ω`, and `‖f‖_{W^{1,∞}(Ω)} ≤ M + K diam Ω + K`.
+On a bounded open set $`\Omega` in a finite-dimensional real inner product space, every function
+$`g` that is $`K`-Lipschitz on the frontier of $`\Omega` is the boundary value of a
+$`W^{1,\infty}(\Omega)` function: McShane's extension
+$`f(x) = \inf_{y \in \partial\Omega} (g(y) + K \|x - y\|)` ({name}`LipschitzOnWith.extend_real`) is
+$`K`-Lipschitz on the whole space and agrees with $`g` on $`\partial\Omega`, so its restriction to
+$`\Omega` lies in $`W^{1,\infty}(\Omega)` with weak gradient bounded by $`K`. If $`M \ge 0` and
+$`|g| \le M` on $`\partial\Omega`, then $`|f| \le M + K \operatorname{diam} \Omega` on $`\Omega`,
+and $`\|f\|_{W^{1,\infty}(\Omega)} \le M + K \operatorname{diam} \Omega + K`.
 
 Together with the trace at the infinite exponent of a bounded Lipschitz domain
-(`TauCeti.W1p.exists_lipschitzWith_ae_eq_frontierTraceTop`), whose values are restrictions of
-Lipschitz functions, this identifies the range of that trace with the Lipschitz functions on the
-boundary.
+({name (scope := "TauCeti.Analysis.Sobolev.LipschitzDomain.Trace.Infinity")}`TauCeti.W1p.exists_lipschitzWith_ae_eq_frontierTraceTop`),
+whose values are restrictions of Lipschitz functions, this identifies the range of that trace with
+the Lipschitz functions on the boundary.
 
 ## Main results
 
-* `TauCeti.exists_w1pTop_eqOn_frontier_of_lipschitzOnWith`: the `W^{1,∞}(Ω)` function with given
-  Lipschitz boundary values, with its norm bound.
+* {forward}`TauCeti.exists_w1pTop_eqOn_frontier_of_lipschitzOnWith`: the $`W^{1,\infty}(\Omega)`
+  function with given Lipschitz boundary values, with its norm bound.
 
 ## References
 
-* E. J. McShane, *Extension of range of functions*, Bull. Amer. Math. Soc. 40 (1934), 837–842.
+* E. J. McShane, _Extension of range of functions_, Bull. Amer. Math. Soc. 40 (1934), 837–842.
 -/
 
 public section
@@ -43,10 +48,12 @@ open scoped ENNReal NNReal
 variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
 
-/-- **Lipschitz boundary values are attained in `W^{1,∞}`** (McShane): on a bounded open set `Ω`,
-every function `g` that is `K`-Lipschitz on `∂Ω` agrees on `∂Ω` with a `K`-Lipschitz function `f`
-on the whole space whose restriction to `Ω` is an element `u` of `W^{1,∞}(Ω)`, with
-`‖u‖ ≤ M + K diam Ω + K` whenever `M ≥ 0` and `|g| ≤ M` on `∂Ω`. -/
+/-- *Lipschitz boundary values are attained in $`W^{1,\infty}`* (McShane): on a bounded open set
+{lean}`Ω`, every function {lean}`g` that is {lean}`K`-Lipschitz on $`\partial\Omega` agrees on
+$`\partial\Omega` with a {lean}`K`-Lipschitz function $`f` on the whole space whose restriction to
+{lean}`Ω` is an element $`u` of $`W^{1,\infty}(\Omega)`, with
+$`\|u\| \le M + K \operatorname{diam} \Omega + K` whenever $`M \ge 0` and $`|g| \le M` on
+$`\partial\Omega`. -/
 theorem exists_w1pTop_eqOn_frontier_of_lipschitzOnWith {Ω : Opens E}
     (hb : Bornology.IsBounded (Ω : Set E)) {K : ℝ≥0} {g : E → ℝ}
     (hg : LipschitzOnWith K g (frontier (Ω : Set E))) :

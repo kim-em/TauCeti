@@ -9,27 +9,29 @@ public import TauCeti.Analysis.Fourier.Wirtinger
 public import TauCeti.Analysis.Sobolev.WeakDeriv.Interval
 public import TauCeti.Analysis.Sobolev.W1p.Basic
 
+set_option doc.verso true
+
 /-!
 # Sharp periodic Wirtinger inequality for weak derivatives
 
-For `a < b`, a function with a square-integrable weak derivative on `(a, b)` has a unique
-continuous representative on `[a, b]`. Its endpoint values agree exactly when the integral of its
+For $`a < b`, a function with a square-integrable weak derivative on $`(a, b)` has a unique
+continuous representative on $`[a, b]`. Its endpoint values agree exactly when the integral of its
 weak derivative vanishes. Under this intrinsic periodicity condition, the sharp Wirtinger inequality
-holds with constant `((b - a) / (2π))²`. Equality holds exactly for a first harmonic plus the
+holds with constant $`((b - a) / (2\pi))^2`. Equality holds exactly for a first harmonic plus the
 mean, as an almost-everywhere identity. Both statements are independent of representatives.
 
-The vector-valued results use `HasWeakLineDerivOn`, and the scalar results apply directly to
-`W1p volume ⟨Ioo a b, isOpen_Ioo⟩ 2`, with its recorded weak gradient; the endpoint-trace
-characterization holds on `W1p volume ⟨Ioo a b, isOpen_Ioo⟩ p` for every `1 ≤ p`. The proof
-uses the continuous representative and weak FTC from `WeakDeriv.Interval`, identifies its
-classical and weak derivatives almost everywhere, and applies the AC inequality and equality
-theorem `TauCeti.integral_norm_sub_average_sq_eq_iff`.
+The vector-valued results use {name}`TauCeti.HasWeakLineDerivOn`, and the scalar results apply
+directly to $`W^{1,2}((a, b))`, with its recorded weak gradient; the endpoint-trace characterization
+holds on $`W^{1,p}((a, b))` for every $`1 \le p`. The proof uses the continuous representative and
+weak FTC from {module}`TauCeti.Analysis.Sobolev.WeakDeriv.Interval`, identifies its classical and
+weak derivatives almost everywhere, and applies the AC inequality and equality theorem
+{name}`TauCeti.integral_norm_sub_average_sq_eq_iff`.
 
 ## References
 
-* H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*, §8.2
+* H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_, §8.2
   (continuous representatives of one-dimensional Sobolev functions).
-* G. H. Hardy, J. E. Littlewood and G. Pólya, *Inequalities*, Theorem 258
+* G. H. Hardy, J. E. Littlewood and G. Pólya, _Inequalities_, Theorem 258
   (the sharp periodic Wirtinger inequality).
 -/
 
@@ -123,8 +125,8 @@ namespace W1p
 
 variable {a b : ℝ}
 
-/-- A scalar `W¹,ᵖ` class, `1 ≤ p`, is periodic exactly when its recorded gradient has integral
-zero. Periodicity means that an AC representative has matching endpoint values. -/
+/-- A scalar $`W^{1,p}` class, $`1 \le p`, is periodic exactly when its recorded gradient has
+integral zero. Periodicity means that an AC representative has matching endpoint values. -/
 theorem integral_gradient_eq_zero_iff_exists_absolutelyContinuousOnInterval {p : ENNReal}
     [Fact (1 ≤ p)] (u : W1p volume ⟨Ioo a b, isOpen_Ioo⟩ p) (hab : a ≤ b) :
     (∫ t in a..b, W1p.gradient u t) = 0 ↔
@@ -145,7 +147,7 @@ theorem integral_norm_sub_average_sq_le (hab : a < b)
   have hw := W1p.hasWeakLineDerivOn_one u
   exact hw.integral_norm_sub_average_sq_le hab (Lp.memLp _) hperiod
 
-/-- Equality in the canonical scalar periodic `W¹,²` inequality characterizes first harmonics
+/-- Equality in the canonical scalar periodic $`W^{1,2}` inequality characterizes first harmonics
 almost everywhere; arbitrary choices of representatives of the Sobolev class are allowed. -/
 theorem integral_norm_sub_average_sq_eq_iff (hab : a < b)
     (hperiod : ∫ t in a..b, W1p.gradient u t = 0) :

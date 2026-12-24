@@ -10,16 +10,22 @@ import TauCeti.Analysis.Calculus.Gradient
 import TauCeti.Analysis.Complex.Inner
 import TauCeti.Analysis.Distribution.TestFunction.LineDeriv
 import TauCeti.Analysis.Sobolev.W1p.IntegrationByParts
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthogonality of a gradient and a rotated zero-trace gradient
 
-On an open subset `Ω` of the complex plane, with any additive Haar measure, the weak gradient of any
-`u ∈ W^{1,2}(Ω)` is `L²`-orthogonal to the weak gradient of a zero-trace `v ∈ W^{1,2}_0(Ω)` rotated
-by `I` (`TauCeti.W1p.inner_gradient_compLpL_I_smul_gradient_eq_zero`). For a test function `v` this
-is the commutation of the mixed partial derivatives `∂₁∂₂ v = ∂₂∂₁ v` after integration by parts,
-and density extends it to all of `W^{1,2}_0(Ω)`. It is the cancellation behind the energy identity
-`4 ‖(∇u + I ∇v) / 2‖² = ‖∇u‖² + ‖∇v‖²` of the Cauchy–Riemann operator with zero imaginary trace.
+On an open subset $`\Omega` of the complex plane, with any additive Haar measure, the weak gradient
+of any $`u \in W^{1,2}(\Omega)` is $`L^2`-orthogonal to the weak gradient of a zero-trace
+$`v \in W^{1,2}_0(\Omega)` rotated by $`I`
+({forward}`TauCeti.W1p.inner_gradient_compLpL_I_smul_gradient_eq_zero`). For a test function $`v`
+this is the commutation of the mixed partial derivatives
+$`\partial_1 \partial_2 v = \partial_2 \partial_1 v` after integration by parts, and density extends
+it to all of $`W^{1,2}_0(\Omega)`. It is the cancellation behind the energy identity
+$`4 \left\| \frac{\nabla u + I \nabla v}{2} \right\|^2 = \|\nabla u\|^2 + \|\nabla v\|^2` of the
+Cauchy–Riemann operator with zero imaginary trace.
 -/
 
 public section
@@ -92,8 +98,8 @@ private theorem inner_gradient_compLpL_I_smul_gradient_test (u : W1p mu Ω 2)
             TestFunction.lineDeriv_lineDerivOp_comm φ (1 : ℂ) Complex.I z))
 
 /-- On an open subset of the complex plane, for an additive Haar measure, the weak gradient of
-`u ∈ W^{1,2}(Ω)` is `L²`-orthogonal to the weak gradient of a zero-trace `v ∈ W^{1,2}_0(Ω)`
-rotated by `I`. -/
+$`u \in W^{1,2}(\Omega)` is $`L^2`-orthogonal to the weak gradient of a zero-trace
+$`v \in W^{1,2}_0(\Omega)` rotated by $`I`. -/
 theorem W1p.inner_gradient_compLpL_I_smul_gradient_eq_zero (u : W1p mu Ω 2)
     (v : W1p0 mu Ω 2) :
     ⟪W1p.gradient u, (Complex.I • ContinuousLinearMap.id ℝ ℂ).compLpL 2

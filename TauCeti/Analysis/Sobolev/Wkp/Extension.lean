@@ -13,39 +13,43 @@ import TauCeti.Analysis.Sobolev.W1p.Extension
 import TauCeti.Analysis.Sobolev.W1p.Localization
 import TauCeti.Analysis.Sobolev.Wkp.LineDeriv.Basic
 import Mathlib.Analysis.Normed.Operator.Extend
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Zero extension of arbitrary-order Sobolev functions with zero boundary values
 
-Extension by zero from an open set `Ω` to a larger open set `Ω'` is a linear isometry
-`W^{k,p}_0(Ω) → W^{k,p}_0(Ω')` for every natural order and `1 ≤ p ≤ ∞`. Its value and
-highest weak derivative are the zero extensions of the corresponding `Lᵖ` fields.
-Restriction back to `Ω` recovers the original Sobolev function, and extensions compose.
-No boundary regularity or boundedness is required.
+Extension by zero from an open set $`\Omega` to a larger open set $`\Omega'` is a linear isometry
+$`W^{k,p}_0(\Omega) \to W^{k,p}_0(\Omega')` for every natural order and $`1 \le p \le \infty`. Its
+value and highest weak derivative are the zero extensions of the corresponding $`L^p` fields.
+Restriction back to $`\Omega` recovers the original Sobolev function, and extensions compose. No
+boundary regularity or boundedness is required.
 
 This transport lets whole-space approximation and derivative estimates apply to
 zero-boundary functions on a domain. The zero-boundary condition is essential: a general
 domain Sobolev function can acquire singular distributional derivatives across the boundary.
 
 The extension is characterized by continuity and its action on the dense family of test
-functions: a test function on `Ω` becomes the same function on `Ω'`.
+functions: a test function on $`\Omega` becomes the same function on $`\Omega'`.
 
-Without the zero-boundary condition, a function still extends by zero when it vanishes near the
-part of `∂Ω` that the extension crosses: if `u ∈ W^{k,p}(Ω)` vanishes almost everywhere off a
-closed set `K` with `V ∩ K ⊆ Ω`, then its extension by zero lies in `W^{k,p}(V)`
-(`TauCeti.Wkp.exists_value_ae_eq_indicator_of_isClosed`), which still vanishes off `K`
-(`TauCeti.Wkp.value_ae_eq_zero_of_value_ae_eq_indicator`) and whose highest weak derivative is the
-extension by zero of that of `u` (`TauCeti.Wkp.iteratedGradient_ae_eq_indicator_of_isClosed`).
-Here `Ω` need not lie in `V`, and `K`
-may meet `∂Ω` outside `V`. This is how a function on a domain, cut off near a boundary point,
-becomes a function on the model half-space of a boundary chart. When `Ω ∩ U = V ∩ U` for an open
-`U ⊇ K` and the first-order part of `u ∈ W^{2,p}(Ω)` has zero boundary values, the first-order part
-of the extension has zero boundary values on `V` too
-(`TauCeti.Wkp.exists_value_ae_eq_indicator_of_inter_eq_of_isCompact`).
+Without the zero-boundary condition, a function still extends by zero when it vanishes near the part
+of $`\partial\Omega` that the extension crosses: if $`u \in W^{k,p}(\Omega)` vanishes almost
+everywhere off a closed set $`K` with $`V \cap K \subseteq \Omega`, then its extension by zero lies
+in $`W^{k,p}(V)` ({forward}`TauCeti.Wkp.exists_value_ae_eq_indicator_of_isClosed`), which still
+vanishes off $`K` ({forward}`TauCeti.Wkp.value_ae_eq_zero_of_value_ae_eq_indicator`) and whose
+highest weak derivative is the extension by zero of that of $`u`
+({forward}`TauCeti.Wkp.iteratedGradient_ae_eq_indicator_of_isClosed`). Here $`\Omega` need not lie
+in $`V`, and $`K` may meet $`\partial\Omega` outside $`V`. This is how a function on a domain, cut
+off near a boundary point, becomes a function on the model half-space of a boundary chart. When
+$`\Omega \cap U = V \cap U` for an open $`U \supseteq K` and the first-order part of
+$`u \in W^{2,p}(\Omega)` has zero boundary values, the first-order part of the extension has zero
+boundary values on $`V` too
+({forward}`TauCeti.Wkp.exists_value_ae_eq_indicator_of_inter_eq_of_isCompact`).
 
 ## References
 
-L. C. Evans, *Partial Differential Equations*, §5.5; H. Brezis, *Functional Analysis,
+L. C. Evans, _Partial Differential Equations_, §5.5; H. Brezis, *Functional Analysis,
 Sobolev Spaces and Partial Differential Equations*, Lemma 9.5.
 -/
 
@@ -81,8 +85,8 @@ private theorem extend_testFunction_iteratedGradient (hsub : Omega ≤ Omega') (
     iteratedGradientTestFunctionLp_apply_ae (mu := mu) p k
       (TestFunction.monoCLM ℝ phi : 𝓓(Omega', ℝ))
 
-/-- Extension by zero from `Ω` to a larger open set `Ω'` preserves the `W^{k,p}` norm of a test
-function. -/
+/-- Extension by zero from $`\Omega` to a larger open set $`\Omega'` preserves the $`W^{k,p}` norm
+of a test function. -/
 theorem Wkp.norm_ofTestFunctionₗ_monoCLM (hsub : Omega ≤ Omega') (k : ℕ)
     (phi : 𝓓(Omega, ℝ)) :
     ‖Wkp.ofTestFunctionₗ (mu := mu) (Omega := Omega') (p := p) k
@@ -126,7 +130,7 @@ theorem Wkp.norm_ofTestFunctionₗ_monoCLM (hsub : Omega ≤ Omega') (k : ℕ)
         norm_nonneg (Wkp.ofTestFunctionₗ (mu := mu) (p := p) (k + 2) phi)]
 
 /-- Extension by zero to a larger open set, as a linear isometry of zero-boundary
-Sobolev spaces. This preserves the full norm at every order, including at `p = ∞`. -/
+Sobolev spaces. This preserves the full norm at every order, including at $`p = \infty`. -/
 def Wkp0.extendByZeroₗᵢ (hsub : Omega ≤ Omega') (k : ℕ) :
     Wkp0 mu Omega p k →ₗᵢ[ℝ] Wkp0 mu Omega' p k :=
   -- Extend the dense test-function inclusion using Mathlib's `LinearMap.extendOfIsometry`.
@@ -195,8 +199,8 @@ theorem Wkp0.iteratedGradient_extendByZeroₗᵢ (hsub : Omega ≤ Omega') (k : 
       Wkp.iteratedGradient_ofTestFunctionₗ k, Wkp.iteratedGradient_ofTestFunctionₗ k phi]
     exact (extend_testFunction_iteratedGradient hsub k phi).symm
 
-/-- Almost everywhere on `Ω'`, the highest weak derivative of the extension by zero is the highest
-weak derivative of the original function, extended by zero off `Ω`. -/
+/-- Almost everywhere on $`\Omega'`, the highest weak derivative of the extension by zero is the
+highest weak derivative of the original function, extended by zero off $`\Omega`. -/
 theorem Wkp0.iteratedGradient_extendByZeroₗᵢ_ae_eq_indicator (hsub : Omega ≤ Omega') (k : ℕ)
     (u : Wkp0 mu Omega p (k + 1)) :
     (Wkp.iteratedGradient k (Wkp0.extendByZeroₗᵢ hsub (k + 1) u : Wkp mu Omega' p (k + 1)) :
@@ -247,10 +251,11 @@ theorem Wkp0.restrictL_extendByZeroₗᵢ (hsub : Omega ≤ Omega') (k : ℕ)
 
 /-! ### Extension by zero across an artificial boundary -/
 
-/-- **Extension by zero across an artificial boundary.** Let `u ∈ W^{k,p}(Ω)` vanish almost
-everywhere on `Ω` off a closed set `K`, and let `V` be open with `V ∩ K ⊆ Ω`. Then the extension of
-`u` by zero, restricted to `V`, is the value of an element of `W^{k,p}(V)`. The set `Ω` need not lie
-in `V`, and no boundary condition is imposed on the part of `∂Ω` outside `V`. -/
+/-- *Extension by zero across an artificial boundary.* Let $`u \in W^{k,p}(\Omega)` vanish almost
+everywhere on $`\Omega` off a closed set {lean}`K`, and let {lean}`V` be open with
+$`V \cap K \subseteq \Omega`. Then the extension of {lean}`u` by zero, restricted to {lean}`V`, is
+the value of an element of $`W^{k,p}(V)`. The set $`\Omega` need not lie in {lean}`V`, and no
+boundary condition is imposed on the part of $`\partial\Omega` outside {lean}`V`. -/
 theorem Wkp.exists_value_ae_eq_indicator_of_isClosed {V : Opens E} {K : Set E} (hK : IsClosed K)
     (hKV : (V : Set E) ∩ K ⊆ Omega) :
     ∀ (k : ℕ) (u : Wkp mu Omega p k), (∀ᵐ x ∂mu.restrict Omega, x ∉ K → Wkp.value k u x = 0) →
@@ -280,9 +285,10 @@ theorem Wkp.exists_value_ae_eq_indicator_of_isClosed {V : Opens E} {K : Set E} (
     exact ⟨w, ((hd.indicator_of_isClosed hK hKV hu hd0).congr_ae
       (hLp (Wkp.value (k + 1) u)).coeFn_toLp.symm).congr_ae_deriv hw.symm⟩
 
-/-- An extension by zero vanishes where the original function does: if `u ∈ W^{k,p}(Ω)` vanishes
-almost everywhere on `Ω` off a set `K`, and the value of `w ∈ W^{k,p}(V)` is the extension by zero
-of that of `u`, then `w` vanishes almost everywhere on `V` off `K`. -/
+/-- An extension by zero vanishes where the original function does: if $`u \in W^{k,p}(\Omega)`
+vanishes almost everywhere on $`\Omega` off a set {lean}`K`, and the value of $`w \in W^{k,p}(V)` is
+the extension by zero of that of {lean}`u`, then {lean}`w` vanishes almost everywhere on {lean}`V`
+off {lean}`K`. -/
 theorem Wkp.value_ae_eq_zero_of_value_ae_eq_indicator {V : Opens E} {K : Set E} {k : ℕ}
     {u : Wkp mu Omega p k} {w : Wkp mu V p k}
     (hu : ∀ᵐ x ∂mu.restrict Omega, x ∉ K → Wkp.value k u x = 0)
@@ -295,10 +301,11 @@ theorem Wkp.value_ae_eq_zero_of_value_ae_eq_indicator {V : Opens E} {K : Set E} 
   · rw [Set.indicator_of_mem hxΩ, h₂ hxΩ hxK]
   · exact Set.indicator_of_notMem hxΩ _
 
-/-- **Weak derivatives of an extension by zero.** In the situation of
-`TauCeti.Wkp.exists_value_ae_eq_indicator_of_isClosed`, let `w ∈ W^{k+1,p}(V)` have value the
-extension by zero of `u ∈ W^{k+1,p}(Ω)`. Then the highest weak derivative of `w` is the extension by
-zero of the highest weak derivative of `u`, almost everywhere on `V`. -/
+/-- *Weak derivatives of an extension by zero.* In the situation of
+{name}`TauCeti.Wkp.exists_value_ae_eq_indicator_of_isClosed`, let $`w \in W^{k+1,p}(V)` have value
+the extension by zero of $`u \in W^{k+1,p}(\Omega)`. Then the highest weak derivative of {lean}`w`
+is the extension by zero of the highest weak derivative of {lean}`u`, almost everywhere on
+{lean}`V`. -/
 theorem Wkp.iteratedGradient_ae_eq_indicator_of_isClosed {V : Opens E} {K : Set E}
     (hK : IsClosed K) (hKV : (V : Set E) ∩ K ⊆ Omega) (k : ℕ) {u : Wkp mu Omega p (k + 1)}
     {w : Wkp mu V p (k + 1)} (hu : ∀ᵐ x ∂mu.restrict Omega, x ∉ K → Wkp.value (k + 1) u x = 0)
@@ -330,11 +337,12 @@ theorem Wkp.iteratedGradient_ae_eq_indicator_of_isClosed {V : Opens E} {K : Set 
   · rw [Set.indicator_of_notMem hxΩ, h₂ fun hxK => hxΩ (hKV ⟨hxV, hxK⟩)]
 
 
-/-- **Extension by zero near a common boundary portion.** Let `Ω ∩ U = V ∩ U` for open sets `Ω`,
-`V` and `U`, and let `w ∈ W^{2,p}(Ω)`, with first-order part in `W^{1,p}_0(Ω)`, vanish almost
-everywhere off a compact set `K ⊆ U`. Then some `W ∈ W^{2,p}(V)`, with first-order part in
-`W^{1,p}_0(V)`, has value `1_Ω w` and weak Hessian `1_Ω D²w` almost everywhere on `V`. In a
-boundary chart, `V` is the model half-space and `U` a neighbourhood of a flat boundary portion. -/
+/-- *Extension by zero near a common boundary portion.* Let $`\Omega \cap U = V \cap U` for open
+sets $`\Omega`, {lean}`V` and {lean}`U`, and let $`w \in W^{2,p}(\Omega)`, with first-order part in
+$`W^{1,p}_0(\Omega)`, vanish almost everywhere off a compact set $`K \subseteq U`. Then some
+$`W \in W^{2,p}(V)`, with first-order part in $`W^{1,p}_0(V)`, has value $`1_{\Omega} w` and weak
+Hessian $`1_{\Omega} D^2w` almost everywhere on {lean}`V`. In a boundary chart, {lean}`V` is the
+model half-space and {lean}`U` a neighbourhood of a flat boundary portion. -/
 theorem Wkp.exists_value_ae_eq_indicator_of_inter_eq_of_isCompact {V U : Opens E}
     (hΩU : (Omega : Set E) ∩ U = (V : Set E) ∩ U) {K : Set E} (hK : IsCompact K) (hKU : K ⊆ U)
     {w : Wkp mu Omega p 2} (hw0 : Wkp.firstOrder 1 w ∈ w1p0Submodule mu Omega p)

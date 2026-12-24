@@ -19,94 +19,106 @@ import TauCeti.MeasureTheory.Function.Lp.Basic
 import TauCeti.MeasureTheory.Function.Lp.CastMeasure
 import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.MeasureTheory.Measure.Restrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Sections of `W^{1,2}` of the strip as paths of paths on the segment
+# Sections of $`W^{1,2}` of the strip as paths of paths on the segment
 
-Let `X` be a real Banach space and `F₀`, `F₁` two subspaces of `X`. An element
-`x = (ξ, ξ_s, ξ_t)` of the Sobolev space `W^{1,2}_F(ℝ × [0, 1], X)` of sections of the strip with
-boundary values in `F₀` and `F₁` (`TauCeti.StripSobolev.H1 F₀ F₁`) is a section `ξ` with its two
-weak partial derivatives. Reading each slice `ξ(s, ·)` as a path on the segment `[0, 1]` turns `x`
-into a path of paths. This file shows that this path lies in
-`L²(ℝ, H1 F₀ F₁) ∩ W^{1,2}(ℝ, L²((0, 1], X))`, where `H1 F₀ F₁ = TauCeti.PathSobolev.H1 F₀ F₁` is
-the Sobolev space of paths with boundary values in `F₀` and `F₁`. This is the common domain of
-Robbin and Salamon on which the linearized Floer operator `∂s + J (∂t - S(s))` along a strip with
-Lagrangian boundary conditions is the trajectory operator
-`TauCeti.WeakDerivStep.familyDomainTrajectoryOperator` of the boundary value operators
-`J (d/dt - S(s))` (`TauCeti.Analysis.ODE.BoundaryValue.Strip`), and on which its index is a spectral
-flow. Slicing is the map through which a strip operator on `W^{1,2}_F(ℝ × [0, 1], X)` is compared
-with that trajectory operator; this file constructs it and shows that it is bounded below. Slicing
-intertwines the two realizations of a strip operator
-(`TauCeti.StripSobolev.familyDomainTrajectoryOperator_sliceH1L_ae_eq`, in
-`TauCeti.Analysis.Sobolev.Strip.Slicing.TrajectoryOperator`), and it is onto at Lagrangian
-boundary conditions (`TauCeti.StripSobolev.surjective_sliceH1L`, in
-`TauCeti.Geometry.Symplectic.Floer.Sobolev.Strip.Slice`).
+Let $`X` be a real Banach space and $`F_0`, $`F_1` two subspaces of $`X`. An element
+$`x = (\xi, \xi_s, \xi_t)` of the Sobolev space $`W^{1,2}_F(\mathbb{R} \times [0, 1], X)` of
+sections of the strip with boundary values in $`F_0` and $`F_1`
+({forward_lean}`TauCeti.StripSobolev.H1 F₀ F₁`) is a section $`\xi` with its two weak partial
+derivatives. Reading each slice $`\xi(s, \cdot)` as a path on the segment $`[0, 1]` turns $`x`
+into a path of paths. This file shows that this path lies
+in $`L^2(\mathbb{R}, H_1 F_0 F_1) \cap W^{1,2}(\mathbb{R}, L^2((0, 1], X))`, where $`H_1 F_0 F_1 =`
+{forward_lean}`TauCeti.PathSobolev.H1 F₀ F₁` is the Sobolev space of paths with boundary values in
+$`F_0` and $`F_1`. This is the common domain of Robbin and Salamon on which the linearized Floer
+operator $`\partial s + J (\partial t - S(s))` along a strip with Lagrangian boundary conditions is
+the trajectory operator
+{name (scope := "TauCeti.Analysis.ODE.TrajectoryOperator.CommonDomain")}`TauCeti.WeakDerivStep.familyDomainTrajectoryOperator`
+of the boundary value operators $`J \left(\frac{d}{dt} - S(s)\right)`
+({module -checked}`TauCeti.Analysis.ODE.BoundaryValue.Strip`), and on which its index is a spectral
+flow. Slicing is the map through which a strip operator on $`W^{1,2}_F(\mathbb{R} \times [0, 1], X)`
+is compared with that trajectory operator; this file constructs it and shows that it is bounded
+below. Slicing intertwines the two realizations of a strip operator
+({name (scope := "TauCeti.Analysis.Sobolev.Strip.Slicing.TrajectoryOperator")}`TauCeti.StripSobolev.familyDomainTrajectoryOperator_sliceH1L_ae_eq`,
+in {module -checked}`TauCeti.Analysis.Sobolev.Strip.Slicing.TrajectoryOperator`), and it is onto at
+Lagrangian boundary conditions
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Sobolev.Strip.Slice")}`TauCeti.StripSobolev.surjective_sliceH1L`,
+in {module -checked}`TauCeti.Geometry.Symplectic.Floer.Sobolev.Strip.Slice`).
 
-* **Slices.** By Fubini's theorem for Bochner spaces (`MeasureTheory.Lp.curryEquiv`), sending a
-  section `f` of the strip to the path `s ↦ f(s, ·)` of its slices is a linear isometric
-  equivalence `Lᵖ(ℝ × [0, 1], E) ≃ Lᵖ(ℝ, Lᵖ((0, 1], E))` for `1 ≤ p < ∞`
-  (`TauCeti.StripSobolev.sliceLpₗᵢ`, with the slice formula
-  `TauCeti.StripSobolev.ae_ae_sliceLpₗᵢ_apply`).
-* **Boundary conditions.** For a test section `ξ` each slice `t ↦ ξ(s, t)` is a `C¹` path with
-  boundary values in `F₀` and `F₁`, whose jet is the slice of `(ξ, ξ_t)`. Since the paths in
-  `L²(ℝ, L²((0, 1], X × X))` that take values in the closed subspace `PathSobolev.H1 F₀ F₁`
-  almost everywhere form a closed subspace (`Submodule.isClosed_lp`), the slices of `(ξ, ξ_t)` lie
-  in `H1 F₀ F₁` for almost every `s` for every element of `H1 F₀ F₁` of the strip. So the slices of
-  the value and of the `t`-derivative are the value and the derivative of a path in `H1 F₀ F₁` of
-  the segment.
-* **The `s`-derivative.** If `g ∈ Lᵖ(ℝ × [0, 1], X)` is the weak `s`-derivative of `f` on the open
-  strip, the path of slices of `g` is the weak derivative of the path of slices of `f`
-  (`TauCeti.StripSobolev.hasWeakLineDerivOn_sliceLpₗᵢ`). Pair the defect
-  `∫ φ' f(s, ·) + ∫ φ g(s, ·)`, for a test function `φ` of `s`, with a test function `ψ` of `t`
-  supported in `(0, 1)`: by Fubini's theorem it is the pairing of `f` and `g` with the product
-  test function `φ(s) ψ(t)` of the open strip, which vanishes by the weak derivative identity on
-  the strip. By the fundamental lemma of the calculus of variations the defect vanishes. For `x`
-  this applies to `ξ` and `ξ_s` (`TauCeti.StripSobolev.hasWeakLineDerivOn_derivSL`).
-* **The slicing map.** The two facts assemble into the continuous linear map
-  `TauCeti.StripSobolev.sliceH1L` from `W^{1,2}_F(ℝ × [0, 1], X)` to
-  `L²(ℝ, H1 F₀ F₁) ∩ W^{1,2}(ℝ, L²((0, 1], X))`, the domain of the trajectory operators of the
-  value map `H1 F₀ F₁ → L²((0, 1], X)`. The value of its path is the path of slices of `ξ`
-  (`TauCeti.StripSobolev.ae_valueL_prev_sliceH1L`), the derivative of its path on the segment is
-  the path of slices of `ξ_t` (`TauCeti.StripSobolev.ae_derivL_prev_sliceH1L`), and its weak
-  derivative is the path of slices of `ξ_s`
-  (`TauCeti.StripSobolev.ae_weakFDeriv_sliceH1L_apply_one`).
-* **Bounded below.** `‖x‖ ≤ 2 ‖sliceH1L F₀ F₁ x‖`
-  (`TauCeti.StripSobolev.norm_le_two_mul_norm_sliceH1L`), so slicing is injective with closed
-  range (`TauCeti.StripSobolev.injective_sliceH1L`,
-  `TauCeti.StripSobolev.isClosed_range_sliceH1L`). When it is moreover onto, it is an isomorphism
-  of Banach spaces (`TauCeti.StripSobolev.sliceH1Equiv`, in
-  `TauCeti.Analysis.Sobolev.Strip.Slicing.TrajectoryOperator`).
+* *Slices.* By Fubini's theorem for Bochner spaces ({name}`MeasureTheory.Lp.curryEquiv`), sending a
+  section $`f` of the strip to the path $`s \mapsto f(s, \cdot)` of its slices is a linear isometric
+  equivalence $`L^p(\mathbb{R} \times [0, 1], E) \simeq L^p(\mathbb{R}, L^p((0, 1], E))` for
+  $`1 \le p < \infty` ({forward}`TauCeti.StripSobolev.sliceLpₗᵢ`, with the slice formula
+  {forward}`TauCeti.StripSobolev.ae_ae_sliceLpₗᵢ_apply`).
+* *Boundary conditions.* For a test section $`\xi` each slice $`t \mapsto \xi(s, t)` is a $`C^1`
+  path with boundary values in $`F_0` and $`F_1`, whose jet is the slice of $`(\xi, \xi_t)`. Since
+  the paths in $`L^2(\mathbb{R}, L^2((0, 1], X \times X))` that take values in the closed subspace
+  $`H_1 F_0 F_1` almost everywhere form a closed subspace ({name}`Submodule.isClosed_lp`),
+  the slices of $`(\xi, \xi_t)` lie in $`H_1 F_0 F_1` for almost every $`s` for every element of
+  $`H_1 F_0 F_1` of the strip. So the slices of the value and of the $`t`-derivative are the value
+  and the derivative of a path in $`H_1 F_0 F_1` of the segment.
+* *The $`s`-derivative.* If $`g \in L^p(\mathbb{R} \times [0, 1], X)` is the weak $`s`-derivative of
+  $`f` on the open strip, the path of slices of $`g` is the weak derivative of the path of slices of
+  $`f` ({forward}`TauCeti.StripSobolev.hasWeakLineDerivOn_sliceLpₗᵢ`). Pair the defect
+  $`\int \varphi' f(s, \cdot) + \int \varphi g(s, \cdot)`, for a test function $`\varphi` of $`s`,
+  with a test function $`\psi` of $`t` supported in $`(0, 1)`: by Fubini's theorem it is the pairing
+  of $`f` and $`g` with the product test function $`\varphi(s) \psi(t)` of the open strip, which
+  vanishes by the weak derivative identity on the strip. By the fundamental lemma of the calculus of
+  variations the defect vanishes. For $`x` this applies to $`\xi` and $`\xi_s`
+  ({name}`TauCeti.StripSobolev.hasWeakLineDerivOn_derivSL`).
+* *The slicing map.* The two facts assemble into the continuous linear map
+  {forward}`TauCeti.StripSobolev.sliceH1L` from $`W^{1,2}_F(\mathbb{R} \times [0, 1], X)` to
+  $`L^2(\mathbb{R}, H_1 F_0 F_1) \cap W^{1,2}(\mathbb{R}, L^2((0, 1], X))`, the domain of the
+  trajectory operators of the value map $`H_1 F_0 F_1 \to L^2((0, 1], X)`. The value of its path is
+  the path of slices of $`\xi` ({forward}`TauCeti.StripSobolev.ae_valueL_prev_sliceH1L`), the
+  derivative of its path on the segment is the path of slices of $`\xi_t`
+  ({forward}`TauCeti.StripSobolev.ae_derivL_prev_sliceH1L`), and its weak derivative is the path of
+  slices of $`\xi_s` ({forward}`TauCeti.StripSobolev.ae_weakFDeriv_sliceH1L_apply_one`).
+* *Bounded below.* $`\|x\| \le 2 \|\operatorname{sliceH1L}(F_0, F_1, x)\|`
+  ({forward}`TauCeti.StripSobolev.norm_le_two_mul_norm_sliceH1L`), so slicing is injective with
+  closed range ({forward}`TauCeti.StripSobolev.injective_sliceH1L`,
+  {forward}`TauCeti.StripSobolev.isClosed_range_sliceH1L`). When it is moreover onto, it is an
+  isomorphism of Banach spaces
+  ({name (scope := "TauCeti.Analysis.Sobolev.Strip.Slicing.TrajectoryOperator")}`TauCeti.StripSobolev.sliceH1Equiv`,
+  in {module -checked}`TauCeti.Analysis.Sobolev.Strip.Slicing.TrajectoryOperator`).
 
 The construction follows the slicing of the cylinder into paths of loops,
-`TauCeti.CylinderSobolev.sliceH1L` in `TauCeti.Analysis.Sobolev.Cylinder.Slice.Sobolev`, where
-the slices are read through their Fourier coefficients; here the boundary conditions replace the
-periodicity and the slices are read directly in `L²((0, 1], X)`.
+{name (scope := "TauCeti.Analysis.Sobolev.Cylinder.Slice.Sobolev")}`TauCeti.CylinderSobolev.sliceH1L`
+in {module -checked}`TauCeti.Analysis.Sobolev.Cylinder.Slice.Sobolev`, where the slices are read
+through their Fourier coefficients; here the boundary conditions replace the periodicity and the
+slices are read directly in $`L^2((0, 1], X)`.
 
 ## Main definitions
 
-* `TauCeti.StripSobolev.sliceLpₗᵢ`: `Lᵖ(ℝ × [0, 1], E) ≃ Lᵖ(ℝ, Lᵖ((0, 1], E))`, by slices.
-* `TauCeti.StripSobolev.sliceLpEquiv`: the same isomorphism onto the target of the trajectory
-  operators, over `volume.restrict ⊤`.
-* `TauCeti.StripSobolev.sliceH1L`: slicing
-  `W^{1,2}_F(ℝ × [0, 1], X) → L²(ℝ, H1 F₀ F₁) ∩ W^{1,2}(ℝ, L²((0, 1], X))`.
+* {forward}`TauCeti.StripSobolev.sliceLpₗᵢ`:
+  $`L^p(\mathbb{R} \times [0, 1], E) \simeq L^p(\mathbb{R}, L^p((0, 1], E))`, by slices.
+* {forward}`TauCeti.StripSobolev.sliceLpEquiv`: the same isomorphism onto the target of the
+  trajectory operators, over {lean}`(MeasureTheory.volume : MeasureTheory.Measure ℝ).restrict ⊤`.
+* {forward}`TauCeti.StripSobolev.sliceH1L`: slicing
+  $`W^{1,2}_F(\mathbb{R} \times [0, 1], X) \to L^2(\mathbb{R}, H_1 F_0 F_1) \cap W^{1,2}(\mathbb{R}, L^2((0, 1], X))`.
 
 ## Main results
 
-* `TauCeti.StripSobolev.ae_ae_sliceLpₗᵢ_apply`: the slice formula.
-* `TauCeti.StripSobolev.hasWeakLineDerivOn_sliceLpₗᵢ`: the slices of a weak `s`-derivative are
-  the weak derivative of the slices.
-* `TauCeti.StripSobolev.ae_valueL_prev_sliceH1L`,
-  `TauCeti.StripSobolev.ae_derivL_prev_sliceH1L`,
-  `TauCeti.StripSobolev.ae_weakFDeriv_sliceH1L_apply_one`: the components of `sliceH1L`.
-* `TauCeti.StripSobolev.norm_le_two_mul_norm_sliceH1L`: slicing is bounded below.
+* {forward}`TauCeti.StripSobolev.ae_ae_sliceLpₗᵢ_apply`: the slice formula.
+* {forward}`TauCeti.StripSobolev.hasWeakLineDerivOn_sliceLpₗᵢ`: the slices of a weak $`s`-derivative
+  are the weak derivative of the slices.
+* {forward}`TauCeti.StripSobolev.ae_valueL_prev_sliceH1L`,
+  {forward}`TauCeti.StripSobolev.ae_derivL_prev_sliceH1L`,
+  {forward}`TauCeti.StripSobolev.ae_weakFDeriv_sliceH1L_apply_one`: the components of
+  {forward (full := TauCeti.StripSobolev.sliceH1L)}`sliceH1L`.
+* {forward}`TauCeti.StripSobolev.norm_le_two_mul_norm_sliceH1L`: slicing is bounded below.
 
 ## References
 
-* J. Robbin and D. Salamon, *The spectral flow and the Maslov index*, Bull. London Math. Soc.
-  **27** (1995), 1–33, §§3–5 (the operator `∂s + A(s)` on the common domain
-  `W^{1,2}(ℝ, H) ∩ L²(ℝ, W)`, and its application to Cauchy–Riemann operators on the strip with
-  Lagrangian boundary conditions).
-* A. Floer, *Morse theory for Lagrangian intersections*, J. Differential Geom. **28** (1988),
+* J. Robbin and D. Salamon, _The spectral flow and the Maslov index_, Bull. London Math. Soc. *27*
+  (1995), 1–33, §§3–5 (the operator $`\partial s + A(s)` on the common domain
+  $`W^{1,2}(\mathbb{R}, H) \cap L^2(\mathbb{R}, W)`, and its application to Cauchy–Riemann operators
+  on the strip with Lagrangian boundary conditions).
+* A. Floer, _Morse theory for Lagrangian intersections_, J. Differential Geom. *28* (1988),
   513–547 (the linearized operator on strips with Lagrangian boundary conditions).
 -/
 
@@ -129,51 +141,55 @@ section Slice
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- The cast `Lᵖ(ℝ, E) ≃ Lᵖ(ℝ, E)` from Lebesgue measure to its restriction to `⊤`. -/
+/-- The cast $`L^p(\mathbb{R}, E) \simeq L^p(\mathbb{R}, E)` from Lebesgue measure to its
+restriction to {lean}`(⊤ : TopologicalSpace.Opens ℝ)`. -/
 private def castTop : Lp E p (volume : Measure ℝ) ≃ₗᵢ[ℝ] Lp E p μ₀ :=
   castLpₗᵢ (Measure.restrict_coe_opens_top (volume : Measure ℝ)).symm
 
 variable [CompleteSpace E]
 
-/-- **Sections of the strip as paths on the segment.** For `1 ≤ p < ∞`, the linear isometric
-equivalence `Lᵖ(ℝ × [0, 1], E) ≃ Lᵖ(ℝ, Lᵖ((0, 1], E))` sending a section `f` to the path
-`s ↦ f(s, ·)` of its slices (`TauCeti.StripSobolev.ae_ae_sliceLpₗᵢ_apply`). -/
+/-- *Sections of the strip as paths on the segment.* For $`1 \le p < \infty`, the linear isometric
+equivalence $`L^p(\mathbb{R} \times [0, 1], E) \simeq L^p(\mathbb{R}, L^p((0, 1], E))` sending a
+section $`f` to the path $`s \mapsto f(s, \cdot)` of its slices
+({forward}`TauCeti.StripSobolev.ae_ae_sliceLpₗᵢ_apply`). -/
 def sliceLpₗᵢ (hp : p ≠ ⊤) :
     Lp E p stripMeasure ≃ₗᵢ[ℝ] Lp (Lp E p μ₁) p (volume : Measure ℝ) :=
   (castLpₗᵢ stripMeasure_eq_prod_Ioc).trans (Lp.curryEquiv ℝ E volume μ₁ hp)
 
-/-- **The slice formula.** For almost every `s`, the value at `s` of the path of slices of `f` is
-represented by the slice `t ↦ f (s, t)`. -/
+/-- *The slice formula.* For almost every $`s`, the value at $`s` of the path of slices of {lean}`f`
+is represented by the slice $`t \mapsto f (s, t)`. -/
 theorem ae_ae_sliceLpₗᵢ_apply (hp : p ≠ ⊤) (f : Lp E p stripMeasure) :
     ∀ᵐ s, ∀ᵐ t ∂μ₁, sliceLpₗᵢ hp f s t = f (s, t) := by
   have h := Lp.ae_ae_curryₗᵢ_apply ℝ hp (castLpₗᵢ (𝕜 := ℝ) stripMeasure_eq_prod_Ioc f)
   simp only [coeFn_castLpₗᵢ] at h
   simpa only [sliceLpₗᵢ, LinearIsometryEquiv.trans_apply, Lp.curryEquiv_apply] using h
 
-/-- **Slicing onto the trajectory target.** Slicing, as a linear isometric equivalence
-`Lᵖ(ℝ × [0, 1], E) ≃ Lᵖ(ℝ, Lᵖ((0, 1], E))` onto the `Lᵖ` space over `volume.restrict ⊤` that is
-the target of the trajectory operators `TauCeti.WeakDerivStep.familyDomainTrajectoryOperator` and
-carries the weak-derivative graphs. It is `TauCeti.StripSobolev.sliceLpₗᵢ` followed by the change
-of measure `volume = volume.restrict ⊤`. -/
+/-- *Slicing onto the trajectory target.* Slicing, as a linear isometric equivalence
+$`L^p(\mathbb{R} \times [0, 1], E) \simeq L^p(\mathbb{R}, L^p((0, 1], E))` onto the $`L^p` space
+over {lean}`(MeasureTheory.volume : MeasureTheory.Measure ℝ).restrict ⊤` that is the target of the
+trajectory operators
+{name (scope := "TauCeti.Analysis.ODE.TrajectoryOperator.CommonDomain")}`TauCeti.WeakDerivStep.familyDomainTrajectoryOperator`
+and carries the weak-derivative graphs. It is {name}`TauCeti.StripSobolev.sliceLpₗᵢ` followed by the
+change of measure {lean}`(volume : Measure ℝ) = volume.restrict ⊤`. -/
 def sliceLpEquiv (hp : p ≠ ⊤) : Lp E p stripMeasure ≃ₗᵢ[ℝ] Lp (Lp E p μ₁) p μ₀ :=
   (sliceLpₗᵢ hp).trans castTop
 
-/-- The path `sliceLpEquiv hp f` is the path of slices `sliceLpₗᵢ hp f` of `f`. -/
+/-- The path {lean}`sliceLpEquiv hp f` is the path of slices {lean}`sliceLpₗᵢ hp f` of {lean}`f`. -/
 theorem coeFn_sliceLpEquiv (hp : p ≠ ⊤) (f : Lp E p stripMeasure) (s : ℝ) :
     sliceLpEquiv hp f s = sliceLpₗᵢ hp f s := by
   rw [sliceLpEquiv, LinearIsometryEquiv.trans_apply, castTop, coeFn_castLpₗᵢ]
 
 end Slice
 
-/-! ### The weak `s`-derivative of the path of slices -/
+/-! ### The weak $`s`-derivative of the path of slices -/
 
 section WeakDeriv
 
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X] {p : ℝ≥0∞}
   [Fact (1 ≤ p)]
 
-/-- Pairing the path of slices of `f`, weighted by `φ(s)`, with a test function `ψ` of `t` is
-pairing `f` with the product `φ(s) ψ(t)` over the strip. -/
+/-- Pairing the path of slices of {lean}`f`, weighted by $`\varphi(s)`, with a test function
+{lean}`ψ` of $`t` is pairing {lean}`f` with the product $`\varphi(s) \psi(t)` over the strip. -/
 private theorem lpPairingCLM_integral_smul_sliceLpₗᵢ (hp : p ≠ ⊤) (f : Lp X p stripMeasure)
     {φ : ℝ → ℝ} (hφ : Continuous φ) (hφc : HasCompactSupport φ)
     (ψ : 𝓓(⟨Ioo (0 : ℝ) 1, isOpen_Ioo⟩, ℝ)) :
@@ -191,9 +207,9 @@ private theorem lpPairingCLM_integral_smul_sliceLpₗᵢ (hp : p ≠ ⊤) (f : L
   exact congrArg (φ s • ·) (integral_congr_ae (hs.mono fun t ht ↦ by
     simp only [ht, ContinuousLinearMap.lsmul_apply]))
 
-/-- **The `s`-derivative of the slices.** If `g` is the weak `s`-derivative of `f` on the open
-strip, the defect `∫ φ' f(s, ·) + ∫ φ g(s, ·)` of the paths of slices vanishes for every test
-function `φ` of `s`. -/
+/-- *The $`s`-derivative of the slices.* If {lean}`g` is the weak $`s`-derivative of {lean}`f` on
+the open strip, the defect $`\int \varphi' f(s, \cdot) + \int \varphi g(s, \cdot)` of the paths of
+slices vanishes for every test function {lean}`φ` of $`s`. -/
 private theorem integral_deriv_smul_add_integral_smul_eq_zero (hp : p ≠ ⊤)
     {f g : Lp X p stripMeasure}
     (h : HasWeakLineDerivOn stripMeasure ⟨univ ×ˢ Ioo 0 1, isOpen_univ.prod isOpen_Ioo⟩ f g (1, 0))
@@ -230,9 +246,10 @@ private theorem integral_deriv_smul_add_integral_smul_eq_zero (hp : p ≠ ⊤)
     exact ae_restrict_mem measurableSet_Ioo
   exact (Lp.eq_zero_iff_ae_eq_zero).2 (by filter_upwards [hzero, hIoo] with t h₁ h₂ using h₁ h₂)
 
-/-- **The slices of a weak `s`-derivative are the weak derivative of the slices.** For
-`1 ≤ p < ∞`, if `g ∈ Lᵖ(ℝ × [0, 1], X)` is the weak `s`-derivative of `f` on the open strip, then
-the path `s ↦ g(s, ·)` in `Lᵖ((0, 1], X)` is the weak derivative of the path `s ↦ f(s, ·)`. -/
+/-- *The slices of a weak $`s`-derivative are the weak derivative of the slices.* For
+$`1 \le p < \infty`, if $`g \in L^p(\mathbb{R} \times [0, 1], X)` is the weak $`s`-derivative of
+{lean}`f` on the open strip, then the path $`s \mapsto g(s, \cdot)` in $`L^p((0, 1], X)` is the weak
+derivative of the path $`s \mapsto f(s, \cdot)`. -/
 theorem hasWeakLineDerivOn_sliceLpₗᵢ (hp : p ≠ ⊤) {f g : Lp X p stripMeasure}
     (h : HasWeakLineDerivOn stripMeasure ⟨univ ×ˢ Ioo 0 1, isOpen_univ.prod isOpen_Ioo⟩ f g
       (1, 0)) :
@@ -255,7 +272,7 @@ variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X
   {F₀ F₁ : Submodule ℝ X}
 
 variable (X) in
-/-- The value and the `t`-derivative `(ξ, ξ_s, ξ_t) ↦ (ξ, ξ_t)` of a jet. -/
+/-- The value and the $`t`-derivative $`(\xi, \xi_s, \xi_t) \mapsto (\xi, \xi_t)` of a jet. -/
 private def valueDerivT : X × X × X →L[ℝ] X × X :=
   (ContinuousLinearMap.fst ℝ X (X × X)).prod
     ((ContinuousLinearMap.snd ℝ X X).comp (ContinuousLinearMap.snd ℝ X (X × X)))
@@ -265,8 +282,8 @@ private theorem valueDerivT_apply (v : X × X × X) : valueDerivT X v = (v.1, v.
   (rfl)
 
 variable (F₀ F₁) in
-/-- The path of the slices `(ξ(s, ·), ξ_t(s, ·))` of the value and the `t`-derivative of an element
-of `W^{1,2}_F(ℝ × [0, 1], X)`. -/
+/-- The path of the slices $`(\xi(s, \cdot), \xi_t(s, \cdot))` of the value and the $`t`-derivative
+of an element of $`W^{1,2}_F(\mathbb{R} \times [0, 1], X)`. -/
 private def slicePairL : H1 F₀ F₁ →L[ℝ] Lp (Lp (X × X) 2 μ₁) 2 (volume : Measure ℝ) :=
   (sliceLpₗᵢ (E := X × X) (p := 2) ENNReal.ofNat_ne_top).toLinearIsometry.toContinuousLinearMap ∘L
     (valueDerivT X).compLpL 2 stripMeasure ∘L (H1 F₀ F₁).subtypeL
@@ -288,9 +305,10 @@ private theorem ae_ae_slicePairL_apply (x : H1 F₀ F₁) :
   filter_upwards [h₁, h₂] with t ht₁ ht₂
   rw [slicePairL_apply, ht₁, ht₂, valueDerivT_apply]
 
-/-- **The slices satisfy the boundary conditions.** For almost every `s`, the slice
-`(ξ(s, ·), ξ_t(s, ·))` of an element of `W^{1,2}_F(ℝ × [0, 1], X)` lies in the Sobolev space
-`TauCeti.PathSobolev.H1 F₀ F₁` of paths with boundary values in `F₀` and `F₁`. -/
+/-- *The slices satisfy the boundary conditions.* For almost every $`s`, the slice
+$`(\xi(s, \cdot), \xi_t(s, \cdot))` of an element of $`W^{1,2}_F(\mathbb{R} \times [0, 1], X)` lies
+in the Sobolev space {lean}`TauCeti.PathSobolev.H1 F₀ F₁` of paths with boundary values in
+{lean}`F₀` and {lean}`F₁`. -/
 private theorem slicePairL_mem_lp (x : H1 F₀ F₁) :
     slicePairL F₀ F₁ x ∈ (PathSobolev.H1 F₀ F₁).lp 2 volume := by
   refine jetClosure_induction (P := fun x ↦ slicePairL F₀ F₁ x ∈ (PathSobolev.H1 F₀ F₁).lp 2 volume)
@@ -325,8 +343,8 @@ private theorem castTop_slicePairL_mem_lp (x : H1 F₀ F₁) :
   rwa [castTop, coeFn_castLpₗᵢ]
 
 variable (F₀ F₁) in
-/-- The path in `TauCeti.PathSobolev.H1 F₀ F₁` attached to `x = (ξ, ξ_s, ξ_t)`: its value and its
-derivative are the slices of `ξ` and of `ξ_t`. -/
+/-- The path in {lean}`TauCeti.PathSobolev.H1 F₀ F₁` attached to $`x = (\xi, \xi_s, \xi_t)`: its
+value and its derivative are the slices of $`\xi` and of $`\xi_t`. -/
 private def pathL : H1 F₀ F₁ →L[ℝ] Lp (PathSobolev.H1 F₀ F₁) 2 μ₀ :=
   ((PathSobolev.H1 F₀ F₁).lpEquiv 2 μ₀).symm.toLinearIsometry.toContinuousLinearMap ∘L
     ((castTop.toLinearIsometry.toContinuousLinearMap ∘L slicePairL F₀ F₁).codRestrict _
@@ -346,8 +364,8 @@ private theorem ae_coe_pathL (x : H1 F₀ F₁) :
   rw [← coeFn_castLpₗᵢ (𝕜 := ℝ) (Measure.restrict_coe_opens_top (volume : Measure ℝ)).symm]
   exact hs
 
-/-- For almost every `s`, the path attached to `x` at `s` is represented by the slice
-`(ξ(s, ·), ξ_t(s, ·))` of the value and the `t`-derivative of `x`. -/
+/-- For almost every $`s`, the path attached to {lean}`x` at $`s` is represented by the slice
+$`(\xi(s, \cdot), \xi_t(s, \cdot))` of the value and the $`t`-derivative of {lean}`x`. -/
 private theorem ae_ae_coe_pathL_apply (x : H1 F₀ F₁) :
     ∀ᵐ s, ∀ᵐ t ∂μ₁, ((pathL F₀ F₁ x s : PathSobolev.H1 F₀ F₁) : Lp (X × X) 2 μ₁) t =
       (((x : Lp (X × X × X) 2 stripMeasure) (s, t)).1,
@@ -361,7 +379,8 @@ private theorem norm_pathL (x : H1 F₀ F₁) :
   rw [pathL_apply, LinearIsometryEquiv.norm_map, ← Submodule.norm_coe, Submodule.coe_mk,
     LinearIsometryEquiv.norm_map, slicePairL_apply, LinearIsometryEquiv.norm_map]
 
-/-- The value of the path attached to `x` is the path of slices of the value `ξ` of `x`. -/
+/-- The value of the path attached to {lean}`x` is the path of slices of the value $`\xi` of
+{lean}`x`. -/
 private theorem ae_valueL_pathL (x : H1 F₀ F₁) :
     ∀ᵐ s, PathSobolev.valueL F₀ F₁ (pathL F₀ F₁ x s) =
       sliceLpₗᵢ ENNReal.ofNat_ne_top (valueL F₀ F₁ 2 x) s := by
@@ -371,8 +390,8 @@ private theorem ae_valueL_pathL (x : H1 F₀ F₁) :
   filter_upwards [PathSobolev.coeFn_valueL (pathL F₀ F₁ x s), hp, hv, hcv] with t h₁ h₂ h₃ h₄
   rw [h₁, h₂, h₃, h₄]
 
-/-- The derivative of the path attached to `x` is the path of slices of the `t`-derivative `ξ_t`
-of `x`. -/
+/-- The derivative of the path attached to {lean}`x` is the path of slices of the $`t`-derivative
+$`\xi_t` of {lean}`x`. -/
 private theorem ae_derivL_pathL (x : H1 F₀ F₁) :
     ∀ᵐ s, PathSobolev.derivL F₀ F₁ (pathL F₀ F₁ x s) =
       sliceLpₗᵢ ENNReal.ofNat_ne_top (derivTL F₀ F₁ 2 x) s := by
@@ -394,8 +413,8 @@ private theorem hasWeakLineDerivOn_pathL (x : H1 F₀ F₁) :
   filter_upwards [h, ae_valueL_pathL x] with s hs hv
   rw [hs, hv]
 
-/-- The path attached to `x`, paired with the path of slices of `ξ_s` as its weak derivative, lies
-in the domain of the trajectory operators. -/
+/-- The path attached to {lean}`x`, paired with the path of slices of $`\xi_s` as its weak
+derivative, lies in the domain of the trajectory operators. -/
 private theorem toLp_pathL_mem_weakDerivStep (x : H1 F₀ F₁) :
     WithLp.toLp 2 (pathL F₀ F₁ x,
       (ContinuousLinearMap.toSpanSingletonLIE ℝ
@@ -406,17 +425,19 @@ private theorem toLp_pathL_mem_weakDerivStep (x : H1 F₀ F₁) :
     (hasWeakLineDerivOn_pathL x).hasWeakFDerivOn_toSpanSingletonLIE_compLp
 
 variable (F₀ F₁) in
-/-- **Sections of `W^{1,2}` of the strip as paths of paths.** The continuous linear map
-`W^{1,2}_F(ℝ × [0, 1], X) → L²(ℝ, H1 F₀ F₁) ∩ W^{1,2}(ℝ, L²((0, 1], X))` sending
-`x = (ξ, ξ_s, ξ_t)` to the path `s ↦ ξ(s, ·)` of its slices, read in the Sobolev space
-`H1 F₀ F₁ = TauCeti.PathSobolev.H1 F₀ F₁` of paths with boundary values in `F₀` and `F₁`. The value
-of the path is the path of slices of `ξ` (`TauCeti.StripSobolev.ae_valueL_prev_sliceH1L`), its
-derivative on the segment is the path of slices of `ξ_t`
-(`TauCeti.StripSobolev.ae_derivL_prev_sliceH1L`), and its weak derivative in `s` is the path of
-slices of `ξ_s` (`TauCeti.StripSobolev.ae_weakFDeriv_sliceH1L_apply_one`). The target is the
-domain of the trajectory operators `u ↦ (ι ∘ u)' + A(s) u` of
-`TauCeti.WeakDerivStep.familyDomainTrajectoryOperator`, for `ι` the value map
-`TauCeti.PathSobolev.valueL F₀ F₁ : H1 F₀ F₁ → L²((0, 1], X)`. -/
+/-- *Sections of $`W^{1,2}` of the strip as paths of paths.* The continuous linear map
+$`W^{1,2}_F(\mathbb{R} \times [0, 1], X) \to L^2(\mathbb{R}, H_1 F_0 F_1) \cap W^{1,2}(\mathbb{R}, L^2((0, 1], X))`
+sending $`x = (\xi, \xi_s, \xi_t)` to the path $`s \mapsto \xi(s, \cdot)` of its slices, read in the
+Sobolev space $`H_1 F_0 F_1 =` {forward_lean}`TauCeti.PathSobolev.H1 F₀ F₁` of paths with boundary
+values in {lean}`F₀` and {lean}`F₁`. The value of the path is the path of slices of $`\xi`
+({forward}`TauCeti.StripSobolev.ae_valueL_prev_sliceH1L`), its derivative on the segment is the path
+of slices of $`\xi_t` ({forward}`TauCeti.StripSobolev.ae_derivL_prev_sliceH1L`), and its weak
+derivative in $`s` is the path of slices of $`\xi_s`
+({forward}`TauCeti.StripSobolev.ae_weakFDeriv_sliceH1L_apply_one`). The target is the domain of the
+trajectory operators $`u \mapsto (\iota \circ u)' + A(s) u` of
+{name (scope := "TauCeti.Analysis.ODE.TrajectoryOperator.CommonDomain")}`TauCeti.WeakDerivStep.familyDomainTrajectoryOperator`,
+for $`\iota` the value map {lean}`TauCeti.PathSobolev.valueL F₀ F₁` from $`H_1 F_0 F_1` to
+$`L^2((0, 1], X)`. -/
 def sliceH1L : H1 F₀ F₁ →L[ℝ]
     WeakDerivStep volume ⊤ 2 ((PathSobolev.valueL F₀ F₁).compLpL 2 μ₀) :=
   ContinuousLinearMap.codRestrict
@@ -439,21 +460,22 @@ private theorem weakFDeriv_sliceH1L (x : H1 F₀ F₁) :
           (sliceLpEquiv ENNReal.ofNat_ne_top (derivSL F₀ F₁ 2 x)) := by
   simp [WeakDerivStep.weakFDeriv_coe, sliceH1L]
 
-/-- The value of the path of `sliceH1L F₀ F₁ x` is the path of slices of the value `ξ` of `x`. -/
+/-- The value of the path of {lean}`sliceH1L F₀ F₁ x` is the path of slices of the value $`\xi` of
+{lean}`x`. -/
 theorem ae_valueL_prev_sliceH1L (x : H1 F₀ F₁) :
     ∀ᵐ s, PathSobolev.valueL F₀ F₁ (WeakDerivStep.prev _ (sliceH1L F₀ F₁ x) s) =
       sliceLpₗᵢ ENNReal.ofNat_ne_top (valueL F₀ F₁ 2 x) s := by
   simpa only [prev_sliceH1L] using ae_valueL_pathL x
 
-/-- The derivative on the segment of the path of `sliceH1L F₀ F₁ x` is the path of slices of the
-`t`-derivative `ξ_t` of `x`. -/
+/-- The derivative on the segment of the path of {lean}`sliceH1L F₀ F₁ x` is the path of slices of
+the $`t`-derivative $`\xi_t` of {lean}`x`. -/
 theorem ae_derivL_prev_sliceH1L (x : H1 F₀ F₁) :
     ∀ᵐ s, PathSobolev.derivL F₀ F₁ (WeakDerivStep.prev _ (sliceH1L F₀ F₁ x) s) =
       sliceLpₗᵢ ENNReal.ofNat_ne_top (derivTL F₀ F₁ 2 x) s := by
   simpa only [prev_sliceH1L] using ae_derivL_pathL x
 
-/-- The weak derivative in `s` of the path of `sliceH1L F₀ F₁ x` is the path of slices of the
-`s`-derivative `ξ_s` of `x`. -/
+/-- The weak derivative in $`s` of the path of {lean}`sliceH1L F₀ F₁ x` is the path of slices of the
+$`s`-derivative $`\xi_s` of {lean}`x`. -/
 theorem ae_weakFDeriv_sliceH1L_apply_one (x : H1 F₀ F₁) :
     ∀ᵐ s, WeakDerivStep.weakFDeriv _ (sliceH1L F₀ F₁ x) s 1 =
       sliceLpₗᵢ ENNReal.ofNat_ne_top (derivSL F₀ F₁ 2 x) s := by
@@ -465,10 +487,10 @@ theorem ae_weakFDeriv_sliceH1L_apply_one (x : H1 F₀ F₁) :
   rw [weakFDeriv_sliceH1L, hs, ← coeFn_sliceLpEquiv]
   simp
 
-/-! ### `sliceH1L` is bounded below -/
+/-! ### {forward}`sliceH1L` is bounded below -/
 
 omit [CompleteSpace X] in
-/-- A jet is bounded by its value and `t`-derivative together with its `s`-derivative. -/
+/-- A jet is bounded by its value and $`t`-derivative together with its $`s`-derivative. -/
 private theorem norm_le_norm_valueDerivT_add_norm (v : X × X × X) :
     ‖v‖ ≤ ‖valueDerivT X v‖ + ‖v.2.1‖ := by
   rw [valueDerivT_apply]
@@ -479,7 +501,7 @@ private theorem norm_le_norm_valueDerivT_add_norm (v : X × X × X) :
   rw [Prod.norm_def v, Prod.norm_def v.2, max_le_iff, max_le_iff]
   exact ⟨by linarith, by linarith, by linarith⟩
 
-/-- **`sliceH1L` is bounded below**: `‖x‖ ≤ 2 ‖sliceH1L F₀ F₁ x‖`. -/
+/-- *{name}`sliceH1L` is bounded below*: $`\|x\| \le 2 \|\operatorname{sliceH1L}(F_0, F_1, x)\|`. -/
 theorem norm_le_two_mul_norm_sliceH1L (x : H1 F₀ F₁) :
     ‖x‖ ≤ 2 * ‖sliceH1L F₀ F₁ x‖ := by
   have hx : ‖x‖ ≤
@@ -498,15 +520,15 @@ theorem norm_le_two_mul_norm_sliceH1L (x : H1 F₀ F₁) :
     LinearIsometryEquiv.norm_map] at h₂
   linarith
 
-/-- `sliceH1L` is antilipschitz with constant `2`. -/
+/-- {name}`sliceH1L` is antilipschitz with constant $`2`. -/
 theorem antilipschitzWith_sliceH1L : AntilipschitzWith 2 (sliceH1L F₀ F₁) :=
   (sliceH1L F₀ F₁).antilipschitz_of_bound norm_le_two_mul_norm_sliceH1L
 
-/-- `sliceH1L` is injective. -/
+/-- {name}`sliceH1L` is injective. -/
 theorem injective_sliceH1L : Function.Injective (sliceH1L F₀ F₁) :=
   (antilipschitzWith_sliceH1L (F₀ := F₀) (F₁ := F₁)).injective
 
-/-- `sliceH1L` has closed range. -/
+/-- {name}`sliceH1L` has closed range. -/
 theorem isClosed_range_sliceH1L : IsClosed (Set.range (sliceH1L F₀ F₁)) :=
   (antilipschitzWith_sliceH1L (F₀ := F₀) (F₁ := F₁)).isClosed_range
     (sliceH1L F₀ F₁).uniformContinuous

@@ -10,39 +10,48 @@ public import TauCeti.Analysis.Sobolev.W1p.Restriction
 public import TauCeti.Analysis.Sobolev.W1p.Zero
 import Mathlib.MeasureTheory.Measure.Haar.Unique
 import TauCeti.Analysis.Sobolev.WeakDeriv.AddHaar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `W^{1,p}(Ω)` does not depend on the choice of Haar measure
+# $`W^{1,p}(\Omega)` does not depend on the choice of Haar measure
 
-Let `μ` and `ν` be additive Haar measures on a finite-dimensional real inner product space `E`.
-They differ by a positive finite factor, `ν = c • μ`
-(`MeasureTheory.Measure.isAddLeftInvariant_eq_smul`), so they have the same null sets, the same
-`Lᵖ` functions, and the same weak derivatives (`TauCeti.HasWeakFDerivOn.of_isAddHaarMeasure`).
-Hence `W^{1,p}(Ω)` built on `μ` and on `ν` consist of the same functions, with equivalent norms.
-This file packages this as a continuous linear equivalence
+Let $`\mu` and $`\nu` be additive Haar measures on a finite-dimensional real inner product space
+$`E`. They differ by a positive finite factor, $`\nu = c \cdot \mu`
+({name}`MeasureTheory.Measure.isAddLeftInvariant_eq_smul`), so they have the same null sets, the
+same $`L^p` functions, and the same weak derivatives
+({name}`TauCeti.HasWeakFDerivOn.of_isAddHaarMeasure`). Hence $`W^{1,p}(\Omega)` built on $`\mu` and
+on $`\nu` consist of the same functions, with equivalent norms. This file packages this as a
+continuous linear equivalence
 
-`TauCeti.W1p.addHaarEquivL μ ν : W^{1,p}_μ(Ω) ≃L[ℝ] W^{1,p}_ν(Ω)`,
+$`\operatorname{addHaarEquivL}(\mu, \nu)`, a continuous $`\mathbb{R}`-linear equivalence from
+$`W^{1,p}_\mu(\Omega)` to $`W^{1,p}_\nu(\Omega)`,
 
 which keeps the value and the weak gradient of every function
-(`TauCeti.W1p.value_addHaarEquivL_ae`, `TauCeti.W1p.gradient_addHaarEquivL_ae`), commutes with
-restriction to smaller open sets and with the embedding of test functions, and preserves
-`W^{1,p}_0(Ω)` in both directions (`TauCeti.W1p.addHaarEquivL_mem_w1p0Submodule_iff`).
+({forward}`TauCeti.W1p.value_addHaarEquivL_ae`, {forward}`TauCeti.W1p.gradient_addHaarEquivL_ae`),
+commutes with restriction to smaller open sets and with the embedding of test functions, and
+preserves $`W^{1,p}_0(\Omega)` in both directions
+({forward}`TauCeti.W1p.addHaarEquivL_mem_w1p0Submodule_iff`).
 
-Results proved for one Haar measure, typically `volume`, transfer through it to every other
+Results proved for one Haar measure, typically
+{name (full := MeasureTheory.MeasureSpace.volume)}`volume`, transfer through it to every other
 additive Haar measure, such as the one an energy form or a boundary-value problem is stated with.
 
 ## Main declarations
 
-* `TauCeti.W1p.addHaarEquivL`: the equivalence, with `TauCeti.W1p.addHaarEquivL_symm`.
-* `TauCeti.W1p.value_addHaarEquivL_ae` and `TauCeti.W1p.gradient_addHaarEquivL_ae`: it is the
-  identity on values and gradients.
-* `TauCeti.W1p.addHaarEquivL_restrictL` and `TauCeti.W1p.addHaarEquivL_ofTestFunctionₗ`: it
-  commutes with restriction and with the embedding of test functions.
-* `TauCeti.W1p.addHaarEquivL_mem_w1p0Submodule_iff`: it preserves zero boundary values.
-* `TauCeti.W1p.exists_eLpNorm_value_le_of_isAddHaarMeasure`: bounds `‖u‖_{Lˢ} ≤ C ‖u‖_{W^{1,p}}`
-  transfer from one Haar measure to another.
-* `TauCeti.W1p.isCompactOperator_value_of_addHaar`: compactness of the value map
-  `W^{1,p}(Ω) → Lᵖ(Ω)` passes from one Haar measure to another.
+* {forward}`TauCeti.W1p.addHaarEquivL`: the equivalence, with
+  {forward}`TauCeti.W1p.addHaarEquivL_symm`.
+* {forward}`TauCeti.W1p.value_addHaarEquivL_ae` and
+  {forward}`TauCeti.W1p.gradient_addHaarEquivL_ae`: it is the identity on values and gradients.
+* {forward}`TauCeti.W1p.addHaarEquivL_restrictL` and
+  {forward}`TauCeti.W1p.addHaarEquivL_ofTestFunctionₗ`: it commutes with restriction and with the
+  embedding of test functions.
+* {forward}`TauCeti.W1p.addHaarEquivL_mem_w1p0Submodule_iff`: it preserves zero boundary values.
+* {forward}`TauCeti.W1p.exists_eLpNorm_value_le_of_isAddHaarMeasure`: bounds
+  $`\|u\|_{L^s} \le C \|u\|_{W^{1,p}}` transfer from one Haar measure to another.
+* {forward}`TauCeti.W1p.isCompactOperator_value_of_addHaar`: compactness of the value map
+  $`W^{1,p}(\Omega) \to L^p(\Omega)` passes from one Haar measure to another.
 -/
 
 public section
@@ -61,7 +70,8 @@ variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpa
 /-! ### The identity of value-gradient jets -/
 
 omit [Fact (1 ≤ p)] in
-/-- On an open set, `ν` is at most the finite multiple `addHaarScalarFactor ν μ` of `μ`. -/
+/-- On an open set, $`\nu` is at most the finite multiple
+$`\operatorname{addHaarScalarFactor}(\nu, \mu)` of $`\mu`. -/
 private theorem restrict_le_smul_restrict (Omega : Opens E) :
     nu.restrict Omega ≤ (nu.addHaarScalarFactor mu : ℝ≥0∞) • mu.restrict Omega := by
   conv_lhs => rw [Measure.isAddLeftInvariant_eq_smul nu mu]
@@ -69,12 +79,12 @@ private theorem restrict_le_smul_restrict (Omega : Opens E) :
   exact le_rfl
 
 omit [Fact (1 ≤ p)] in
-/-- Almost-everywhere statements on `Ω` pass from `μ` to `ν`. -/
+/-- Almost-everywhere statements on $`\Omega` pass from $`\mu` to $`\nu`. -/
 private theorem ae_restrict_le (Omega : Opens E) :
     ae (nu.restrict Omega) ≤ ae (mu.restrict Omega) :=
   ((Measure.absolutelyContinuous_isAddHaarMeasure nu mu).restrict _).ae_le
 
-/-- The identity of value-gradient jets, from `Lᵖ(Ω, μ)` to `Lᵖ(Ω, ν)`. -/
+/-- The identity of value-gradient jets, from $`L^p(\Omega, \mu)` to $`L^p(\Omega, \nu)`. -/
 private def jetL : Sobolev1JetLp mu Omega p →L[ℝ] Sobolev1JetLp nu Omega p :=
   Lp.LpToLpOfMeasureLeSMul ENNReal.coe_ne_top (restrict_le_smul_restrict mu nu Omega)
 
@@ -82,7 +92,7 @@ private theorem coeFn_jetL (J : Sobolev1JetLp mu Omega p) :
     jetL mu nu J =ᵐ[nu.restrict Omega] J :=
   Lp.coeFn_LpToLpOfMeasureLeSMul _ _ J
 
-/-- The jet of a Sobolev function for `μ` is one for `ν`. -/
+/-- The jet of a Sobolev function for $`\mu` is one for $`\nu`. -/
 private theorem jetL_mem_w1pSubmodule (u : W1p mu Omega p) :
     jetL mu nu (u : Sobolev1JetLp mu Omega p) ∈ w1pSubmodule nu Omega p := by
   rw [mem_w1pSubmodule_iff_hasWeakFDerivOn]
@@ -101,7 +111,7 @@ private theorem jetL_mem_w1pSubmodule (u : W1p mu Omega p) :
   filter_upwards [hgradient] with x hx
   rw [Sobolev1JetLp.candidateWeakFDeriv_def, hx]
 
-/-- The identity of `W^{1,p}(Ω)`, from `μ` to `ν`, as a bounded operator. -/
+/-- The identity of $`W^{1,p}(\Omega)`, from $`\mu` to $`\nu`, as a bounded operator. -/
 private def addHaarL : W1p mu Omega p →L[ℝ] W1p nu Omega p :=
   ContinuousLinearMap.codRestrict
     ((jetL mu nu).comp (w1pSubmodule mu Omega p).toSubmodule.subtypeL)
@@ -132,21 +142,22 @@ private theorem addHaarL_addHaarL (u : W1p mu Omega p) :
 
 /-! ### The equivalence -/
 
-/-- **`W^{1,p}(Ω)` does not depend on the Haar measure.** For additive Haar measures `μ` and `ν`,
-the identity on functions is a continuous linear equivalence between `W^{1,p}(Ω)` built on `μ`
-and `W^{1,p}(Ω)` built on `ν`: it keeps the value (`TauCeti.W1p.value_addHaarEquivL_ae`) and the
-weak gradient (`TauCeti.W1p.gradient_addHaarEquivL_ae`). -/
+/-- *$`W^{1,p}(\Omega)` does not depend on the Haar measure.* For additive Haar measures $`\mu` and
+$`\nu`, the identity on functions is a continuous linear equivalence between $`W^{1,p}(\Omega)`
+built on $`\mu` and $`W^{1,p}(\Omega)` built on $`\nu`: it keeps the value
+({forward}`TauCeti.W1p.value_addHaarEquivL_ae`) and the weak gradient
+({forward}`TauCeti.W1p.gradient_addHaarEquivL_ae`). -/
 def W1p.addHaarEquivL : W1p mu Omega p ≃L[ℝ] W1p nu Omega p :=
   ContinuousLinearEquiv.ofContinuousLinearMap (addHaarL mu nu) (addHaarL nu mu)
     (ContinuousLinearMap.ext (addHaarL_addHaarL nu mu))
     (ContinuousLinearMap.ext (addHaarL_addHaarL mu nu))
 
-/-- The value of `u` is kept by `TauCeti.W1p.addHaarEquivL`. -/
+/-- The value of {lean}`u` is kept by {name}`TauCeti.W1p.addHaarEquivL`. -/
 theorem W1p.value_addHaarEquivL_ae (u : W1p mu Omega p) :
     W1p.value (W1p.addHaarEquivL mu nu u) =ᵐ[nu.restrict Omega] W1p.value u :=
   value_addHaarL_ae mu nu u
 
-/-- The weak gradient of `u` is kept by `TauCeti.W1p.addHaarEquivL`. -/
+/-- The weak gradient of {lean}`u` is kept by {name}`TauCeti.W1p.addHaarEquivL`. -/
 theorem W1p.gradient_addHaarEquivL_ae (u : W1p mu Omega p) :
     W1p.gradient (W1p.addHaarEquivL mu nu u) =ᵐ[nu.restrict Omega] W1p.gradient u :=
   gradient_addHaarL_ae mu nu u
@@ -160,15 +171,16 @@ theorem W1p.value_addHaarEquivL_ae_nonneg {u : W1p mu Omega p}
   rw [h1]
   exact h2
 
-/-- The inverse of the change of Haar measure from `μ` to `ν` is the one from `ν` to `μ`. -/
+/-- The inverse of the change of Haar measure from $`\mu` to $`\nu` is the one from $`\nu` to
+$`\mu`. -/
 @[simp]
 theorem W1p.addHaarEquivL_symm :
     (W1p.addHaarEquivL mu nu : W1p mu Omega p ≃L[ℝ] W1p nu Omega p).symm =
       W1p.addHaarEquivL nu mu :=
   ContinuousLinearEquiv.symm_ofContinuousLinearMap _ _ _ _
 
-/-- A Sobolev function for `ν` is equal to the image of one for `μ` exactly when their values
-agree almost everywhere on `Ω`. -/
+/-- A Sobolev function for $`\nu` is equal to the image of one for $`\mu` exactly when their values
+agree almost everywhere on $`\Omega`. -/
 theorem W1p.addHaarEquivL_eq_iff {u : W1p mu Omega p} {v : W1p nu Omega p} :
     W1p.addHaarEquivL mu nu u = v ↔ W1p.value u =ᵐ[nu.restrict Omega] W1p.value v := by
   refine ⟨fun h => h ▸ (W1p.value_addHaarEquivL_ae mu nu u).symm, fun h => ?_⟩
@@ -198,7 +210,7 @@ theorem W1p.addHaarEquivL_ofTestFunctionₗ (φ : 𝓓(Omega, ℝ)) :
   rw [h1, h2]
 
 omit [Fact (1 ≤ p)] in
-/-- The change of Haar measure maps `W^{1,p}_0(Ω)` into `W^{1,p}_0(Ω)`. -/
+/-- The change of Haar measure maps $`W^{1,p}_0(\Omega)` into $`W^{1,p}_0(\Omega)`. -/
 private theorem addHaarEquivL_mem_w1p0Submodule [Fact (1 ≤ p)] {u : W1p mu Omega p}
     (hu : u ∈ w1p0Submodule mu Omega p) :
     W1p.addHaarEquivL mu nu u ∈ w1p0Submodule nu Omega p := by
@@ -208,8 +220,8 @@ private theorem addHaarEquivL_mem_w1p0Submodule [Fact (1 ≤ p)] {u : W1p mu Ome
   rw [Set.mem_preimage, W1p.addHaarEquivL_ofTestFunctionₗ]
   exact W1p.ofTestFunctionₗ_mem_w1p0Submodule φ
 
-/-- **The change of Haar measure preserves zero boundary values**: `u` lies in `W^{1,p}_0(Ω)` for
-`μ` exactly when its image lies in `W^{1,p}_0(Ω)` for `ν`. -/
+/-- *The change of Haar measure preserves zero boundary values*: {lean}`u` lies in
+$`W^{1,p}_0(\Omega)` for $`\mu` exactly when its image lies in $`W^{1,p}_0(\Omega)` for $`\nu`. -/
 @[simp]
 theorem W1p.addHaarEquivL_mem_w1p0Submodule_iff {u : W1p mu Omega p} :
     W1p.addHaarEquivL mu nu u ∈ w1p0Submodule nu Omega p ↔ u ∈ w1p0Submodule mu Omega p := by
@@ -217,9 +229,10 @@ theorem W1p.addHaarEquivL_mem_w1p0Submodule_iff {u : W1p mu Omega p} :
   have h := addHaarEquivL_mem_w1p0Submodule nu mu hu
   rwa [← W1p.addHaarEquivL_symm, ContinuousLinearEquiv.symm_apply_apply] at h
 
-/-- **`Lˢ` bounds on the values do not depend on the Haar measure.** If
-`‖u‖_{Lˢ(Ω, μ)} ≤ C ‖u‖_{W^{1,p}_μ(Ω)}` for every `u ∈ W^{1,p}_μ(Ω)`, then
-`‖u‖_{Lˢ(Ω, ν)} ≤ C' ‖u‖_{W^{1,p}_ν(Ω)}` for every `u ∈ W^{1,p}_ν(Ω)`, for some constant `C'`. -/
+/-- *$`L^s` bounds on the values do not depend on the Haar measure.* If
+$`\|u\|_{L^s(\Omega, \mu)} \le C \|u\|_{W^{1,p}_\mu(\Omega)}` for every
+$`u \in W^{1,p}_{\mu}(\Omega)`, then $`\|u\|_{L^s(\Omega, \nu)} \le C' \|u\|_{W^{1,p}_\nu(\Omega)}`
+for every $`u \in W^{1,p}_{\nu}(\Omega)`, for some constant $`C'`. -/
 theorem W1p.exists_eLpNorm_value_le_of_isAddHaarMeasure {s : ℝ≥0∞}
     (h : ∃ C : ℝ≥0, ∀ u : W1p mu Omega p,
       eLpNorm (W1p.value u) s (mu.restrict Omega) ≤ C * ‖u‖ₑ) :
@@ -252,10 +265,11 @@ theorem W1p.exists_eLpNorm_value_le_of_isAddHaarMeasure {s : ℝ≥0∞}
 /-! ### Compactness of the value map -/
 
 variable {mu nu} in
-/-- **Rellich compactness does not depend on the Haar measure.** If the value map
-`W^{1,p}(Ω) → Lᵖ(Ω)` is a compact operator for one additive Haar measure `ν`, it is one for every
-additive Haar measure `μ`: the value map for `μ` is the one for `ν` between the change of measure
-`TauCeti.W1p.addHaarEquivL μ ν` and the identity `Lᵖ(Ω, ν) → Lᵖ(Ω, μ)`. -/
+/-- *Rellich compactness does not depend on the Haar measure.* If the value map
+$`W^{1,p}(\Omega) \to L^p(\Omega)` is a compact operator for one additive Haar measure $`\nu`, it is
+one for every additive Haar measure $`\mu`: the value map for $`\mu` is the one for $`\nu` between
+the change of measure {name}`TauCeti.W1p.addHaarEquivL` μ ν and the identity
+$`L^p(\Omega, \nu) \to L^p(\Omega, \mu)`. -/
 theorem W1p.isCompactOperator_value_of_addHaar
     (hK : IsCompactOperator (W1p.value (mu := nu) (Omega := Omega) (p := p))) :
     IsCompactOperator (W1p.value (mu := mu) (Omega := Omega) (p := p)) := by

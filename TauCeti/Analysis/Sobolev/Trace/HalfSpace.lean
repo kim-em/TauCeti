@@ -9,29 +9,36 @@ public import TauCeti.Analysis.Normed.Lp.GraphDomain
 public import TauCeti.Analysis.Sobolev.Trace.Hyperplane
 public import TauCeti.Analysis.Sobolev.W1p.Restriction
 import TauCeti.MeasureTheory.Function.Lp.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# One-sided control of the flat `W^{1,p}` trace
+# One-sided control of the flat $`W^{1,p}` trace
 
-For `1 ≤ p < ∞`, the trace of a whole-space `W^{1,p}` function `u` on `{a} × E` is controlled by
-its Sobolev norm on the half-space `H = (a, ∞) × E`, not just by its whole-space norm:
+For $`1 \le p < \infty`, the trace of a whole-space $`W^{1,p}` function $`u` on $`\{a\} \times E` is
+controlled by its Sobolev norm on the half-space $`H = (a, \infty) \times E`, not just by its
+whole-space norm:
 
-`‖Tr u‖ₚᵖ ≤ (p - 1) ‖u‖_{Lᵖ(H)}ᵖ + ‖∇u‖_{Lᵖ(H)}ᵖ`
+$`\|\operatorname{Tr} u\|_p^p \le (p - 1) \|u\|_{L^p(H)}^p + \|\nabla u\|_{L^p(H)}^p`
 
-(`TauCeti.W1p.norm_hyperplaneTrace_rpow_le_restrictL`). For `p = 2` the right side is the squared
-`H¹(H)` norm (`TauCeti.W1p.norm_hyperplaneTrace_le_norm_restrictL`). Consequently two whole-space
-extensions of the same Sobolev function on this half-space have the same boundary trace. This is
-the extension-independence step in constructing traces on domains with flat boundary, including
-local boundary charts of strips.
+({forward}`TauCeti.W1p.norm_hyperplaneTrace_rpow_le_restrictL`). For $`p = 2` the right side is the
+squared $`H^1(H)` norm ({forward}`TauCeti.W1p.norm_hyperplaneTrace_le_norm_restrictL`). Consequently
+two whole-space extensions of the same Sobolev function on this half-space have the same boundary
+trace. This is the extension-independence step in constructing traces on domains with flat boundary,
+including local boundary charts of strips.
 
-The Euclidean product norm is represented by `WithLp 2`. The estimate is first proved on
-test functions using the one-sided trace inequality
-`TauCeti.integral_hyperplane_norm_rpow_le_integral_halfSpace`, then extended by whole-space Sobolev
-density. This one-sided estimate bounds the trace `TauCeti.W1p.halfSpaceTrace` of arbitrary
-half-space Sobolev functions, which is in `TauCeti.Analysis.Sobolev.Trace.Extension` together with
-the reflection extension operator `TauCeti.W1p.extendByReflectionL`.
+The Euclidean product norm is represented by {lean}`WithLp 2`. The estimate is first proved on test
+functions using the one-sided trace inequality
+{name}`TauCeti.integral_hyperplane_norm_rpow_le_integral_halfSpace`, then extended by whole-space
+Sobolev density. This one-sided estimate bounds the trace
+{name (scope := "TauCeti.Analysis.Sobolev.Trace.Extension")}`TauCeti.W1p.halfSpaceTrace` of
+arbitrary half-space Sobolev functions, which is in
+{module -checked}`TauCeti.Analysis.Sobolev.Trace.Extension` together with the reflection extension
+operator
+{name (scope := "TauCeti.Analysis.Sobolev.Trace.Extension")}`TauCeti.W1p.extendByReflectionL`.
 
-The argument follows L. C. Evans, *Partial Differential Equations*, Chapter 5, §5.5.
+The argument follows L. C. Evans, _Partial Differential Equations_, Chapter 5, §5.5.
 -/
 
 public section
@@ -81,9 +88,9 @@ private theorem norm_hyperplaneTrace_ofTestFunction_rpow_le (hp : p ≠ ∞) (a 
   rw [← coe_normalHalfSpace a, integral_rpow_energy_eq_of_ae_eq hp hv hg, ← htr] at key
   exact key
 
-/-- **One-sided control of the flat trace.** For `1 ≤ p < ∞`, the `p`-th power of the `Lᵖ` norm
-of the flat trace of `u ∈ W^{1,p}(ℝ × E)` is at most `(p - 1) ‖u‖ᵖ + ‖∇u‖ᵖ`, with both norms
-taken on the right-hand half-space alone. -/
+/-- *One-sided control of the flat trace.* For $`1 \le p < \infty`, the {lean}`p`-th power of the
+$`L^p` norm of the flat trace of $`u \in W^{1,p}(\mathbb{R} \times E)` is at most
+$`(p - 1) \|u\|^p + \|\nabla u\|^p`, with both norms taken on the right-hand half-space alone. -/
 theorem W1p.norm_hyperplaneTrace_rpow_le_restrictL (hp : p ≠ ∞) (a : ℝ)
     (u : W1p (volume : Measure (WithLp 2 (ℝ × E))) ⊤ p) :
     ‖W1p.hyperplaneTrace hp a u‖ ^ p.toReal ≤
@@ -104,7 +111,7 @@ theorem W1p.norm_hyperplaneTrace_rpow_le_restrictL (hp : p ≠ ∞) (a : ℝ)
         ((continuous_const.mul hc1).add hc2))
       (norm_hyperplaneTrace_ofTestFunction_rpow_le hp a)
 
-/-- The flat `H¹` trace is controlled by the Sobolev norm on the right-hand half-space alone. -/
+/-- The flat $`H^1` trace is controlled by the Sobolev norm on the right-hand half-space alone. -/
 theorem W1p.norm_hyperplaneTrace_le_norm_restrictL (a : ℝ)
     (u : W1p (volume : Measure (WithLp 2 (ℝ × E))) ⊤ 2) :
     ‖W1p.hyperplaneTrace ENNReal.ofNat_ne_top a u‖ ≤

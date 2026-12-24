@@ -14,86 +14,95 @@ import TauCeti.Analysis.Calculus.ContDiff.Bounds
 import TauCeti.Analysis.Calculus.ContDiff.FaaDiBruno
 import TauCeti.Analysis.Calculus.ContDiff.Scaling
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Lp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changes of chart in the semiclassical Sobolev norms
 
-Let `E` be a finite-dimensional real inner product space and `h > 0` a length scale. The
-semiclassical Sobolev norm `‖f‖_{k,h} = h^(-n/2) ∑_{i ≤ k} hⁱ ‖Dⁱ f‖₂`
-(`TauCeti.semiclassicalSobolevNorm`) measures the derivatives of `f` in units of `h`. This file
-proves that it is stable under changes of chart **with constants independent of `h`**, provided
+Let $`E` be a finite-dimensional real inner product space and $`h > 0` a length scale. The
+semiclassical Sobolev norm $`\|f\|_{k,h} = h^{-n/2} \sum_{i \le k} h^i \|D^i f\|_2`
+({name}`TauCeti.semiclassicalSobolevNorm`) measures the derivatives of $`f` in units of $`h`. This
+file proves that it is stable under changes of chart *with constants independent of $`h`*, provided
 the chart is controlled at the same scale.
 
-A *chart at scale `h`* is a `Cᵏ` injective map `Φ : E → E` with
+A _chart at scale $`h`_ is a $`C^k` injective map $`\Phi : E \to E` with
 
-* `h ^ (i - 1) * ‖Dⁱ Φ x‖ ≤ L` for `1 ≤ i ≤ k` and every `x`, and
-* `c ≤ |det DΦ x|` for every `x`, with `c > 0`.
+* $`h^{i-1} \|D^i \Phi(x)\| \le L` for $`1 \le i \le k` and every $`x`, and
+* $`c \le |\det D\Phi(x)|` for every $`x`, with $`c > 0`.
 
-The first condition says that `x ↦ h⁻¹ • Φ (h • x)`, the chart read in coordinates in which the
-scale `h` has unit size, has derivatives of orders `1` through `k` bounded by `L`. It allows charts
-that vary on the scale `h`, such as `x ↦ h • ψ (h⁻¹ • x)` for a fixed `ψ` with bounded derivatives,
-and, when `h ≤ 1`, it holds for every fixed chart with bounded derivatives. For such a chart and `f`
-of class `Cᵏ` with square-integrable derivatives through order `k`:
+The first condition says that $`x \mapsto h^{-1} \cdot \Phi (h \cdot x)`, the chart read in
+coordinates in which the scale $`h` has unit size, has derivatives of orders $`1` through $`k`
+bounded by $`L`. It allows charts that vary on the scale $`h`, such as
+$`x \mapsto h \cdot \psi (h^{-1} \cdot x)` for a fixed $`\psi` with bounded derivatives, and, when
+$`h \le 1`, it holds for every fixed chart with bounded derivatives. For such a chart and $`f` of
+class $`C^k` with square-integrable derivatives through order $`k`:
 
-* the derivatives of `f ∘ Φ` through order `k` are square integrable; for a chart with unweighted
-  bounds `‖Dⁱ Φ‖ ≤ L` this is `TauCeti.memLp_iteratedFDeriv_comp`;
-* `‖f ∘ Φ‖_{k,h} ≤ K ‖f‖_{k,h}`, where `K = TauCeti.Wkp.compLBound 2 k L c` depends only on `k`,
-  `L` and `c` (`TauCeti.semiclassicalSobolevNorm_comp_le`), the constant of the unscaled change of
-  variables in `W^{k,2}` (`TauCeti.Wkp.compL`);
-* the same holds for a fixed chart with `‖Dⁱ Φ‖ ≤ L` when `h ≤ 1`
-  (`TauCeti.semiclassicalSobolevNorm_comp_le_of_le_one`);
-* if `Φ` has a right inverse `Ψ` that is also a chart at scale `h`, with constants `L'` and `c'`,
-  the two norms are equivalent: `‖f‖_{k,h} ≤ K' ‖f ∘ Φ‖_{k,h}` with
-  `K' = TauCeti.Wkp.compLBound 2 k L' c'`
-  (`TauCeti.semiclassicalSobolevNorm_le_mul_semiclassicalSobolevNorm_comp`).
+* the derivatives of $`f \circ \Phi` through order $`k` are square integrable; for a chart with
+  unweighted bounds $`\|D^i \Phi\| \le L` this is {forward}`TauCeti.memLp_iteratedFDeriv_comp`;
+* $`\|f \circ \Phi\|_{k,h} \le K \|f\|_{k,h}`, where
+  {forward_lean}`K = TauCeti.Wkp.compLBound 2 k L c` depends only on $`k`, $`L` and $`c`
+  ({forward}`TauCeti.semiclassicalSobolevNorm_comp_le`), the constant of the unscaled change of
+  variables in $`W^{k,2}` ({name}`TauCeti.Wkp.compL`);
+* the same holds for a fixed chart with $`\|D^i \Phi\| \le L` when $`h \le 1`
+  ({forward}`TauCeti.semiclassicalSobolevNorm_comp_le_of_le_one`);
+* if $`\Phi` has a right inverse $`\Psi` that is also a chart at scale $`h`, with constants $`L'`
+  and $`c'`, the two norms are equivalent: $`\|f\|_{k,h} \le K' \|f \circ \Phi\|_{k,h}` with
+  {forward_lean}`K' = TauCeti.Wkp.compLBound 2 k L' c'`
+  ({forward}`TauCeti.semiclassicalSobolevNorm_le_mul_semiclassicalSobolevNorm_comp`).
 
 These are the norm-transfer estimates needed to patch the local semiclassical norms of a manifold
-from bounded-overlap charts at scale `h`, with comparison constants that do not degenerate as
-`h → 0`.
+from bounded-overlap charts at scale $`h`, with comparison constants that do not degenerate as
+$`h \to 0`.
 
-**The uniformly local norms.** The uniformly local norm
-`‖f‖_{k,h,η} = sup_x ‖η (h⁻¹ • (· - x)) f‖_{k,h}`
-(`TauCeti.uniformlyLocalSemiclassicalSobolevNorm`) localizes `f` about every centre `x`. A chart
-moves these centres: the localization of `f ∘ Φ` about `x` is `g • f` read through `Φ`, where
-`g = η (h⁻¹ • (Ψ · - x))` is the cutoff read through the inverse chart `Ψ`. If `Ψ` is also
-controlled at scale `h`, with `h ^ (i - 1) ‖Dⁱ Ψ‖ ≤ L'`, then `g` has the semiclassical bounds
-`hⁱ ‖Dⁱ g‖ ≤ max 1 L' ^ i #{ordered partitions of i} A` whenever `‖Dⁱ η‖ ≤ A`
-(`TauCeti.pow_mul_norm_iteratedFDeriv_comp_inv_smul_sub`,
-`ContDiffAt.pow_mul_norm_iteratedFDeriv_comp_le`). If `η` is supported in the
-ball of radius `R`, then `g` is supported in the ball of radius `L h R` about `Φ x`, since
-`‖DΦ‖ ≤ L`. So for a cutoff `χ` equal to one on the ball of radius `L R`, `g • f` is `g` times the
-localization of `f` about `Φ x` by `χ`. Multiplication by `g` and the change of chart are bounded
-on the semiclassical norm, so
+*The uniformly local norms.* The uniformly local norm
+$`\|f\|_{k,h,\eta} = \sup_x \|\eta (h^{-1} \cdot (\cdot - x)) f\|_{k,h}`
+({name}`TauCeti.uniformlyLocalSemiclassicalSobolevNorm`) localizes $`f` about every centre $`x`. A
+chart moves these centres: the localization of $`f \circ \Phi` about $`x` is $`g \cdot f` read
+through $`\Phi`, where $`g = \eta (h^{-1} \cdot (\Psi \cdot - x))` is the cutoff read through the
+inverse chart $`\Psi`. If $`\Psi` is also controlled at scale $`h`, with
+$`h^{i - 1} \|D^i \Psi\| \le L'`, then $`g` has the semiclassical bounds
+$`h^i \|D^i g\| \le \max(1, L')^i \cdot \#\{\text{ordered partitions of } i\} \cdot A` whenever
+$`\|D^i \eta\| \le A` ({name}`TauCeti.pow_mul_norm_iteratedFDeriv_comp_inv_smul_sub`,
+{name}`ContDiffAt.pow_mul_norm_iteratedFDeriv_comp_le`). If $`\eta` is supported in the ball of
+radius $`R`, then $`g` is supported in the ball of radius $`L h R` about $`\Phi x`, since
+$`\|D\Phi\| \le L`. So for a cutoff $`\chi` equal to one on the ball of radius $`L R`, $`g \cdot f`
+is $`g` times the localization of $`f` about $`\Phi x` by $`\chi`. Multiplication by $`g` and the
+change of chart are bounded on the semiclassical norm, so
 
-`‖f ∘ Φ‖_{k,h,η} ≤ K ‖f‖_{k,h,χ}`
+$`\|f \circ \Phi\|_{k,h,\eta} \le K \|f\|_{k,h,\chi}`
 
-with `K = TauCeti.uniformlyLocalCompBound k L L' c A` depending only on `k`, `L`, `L'`, `c` and
-`A` (`TauCeti.uniformlyLocalSemiclassicalSobolevNorm_comp_le`), for functions with values in any
-real normed space. For `2k > n` and real-valued functions the uniformly local norms of all nonzero
-compactly supported cutoffs are equivalent, so the same cutoff can be used on both sides:
-`‖f ∘ Φ‖_{k,h,η} ≤ C ‖f‖_{k,h,η}`, where `C` depends only on `η`, `k`, `L`, `L'` and `c`
-(`TauCeti.exists_uniformlyLocalSemiclassicalSobolevNorm_comp_le`). If instead the inverse chart
-satisfies `c' ≤ |det DΨ|` for some `c' > 0`, then `‖f‖_{k,h,η} ≤ C' ‖f ∘ Φ‖_{k,h,η}`, where `C'`
-depends only on `η`, `k`, `L`, `L'` and `c'`
-(`TauCeti.exists_uniformlyLocalSemiclassicalSobolevNorm_le_mul_comp`). Neither constant depends on
-`h` or on the particular charts `Φ` and `Ψ`.
+with {forward_lean}`K = TauCeti.uniformlyLocalCompBound k L L' c A` depending only on $`k`, $`L`,
+$`L'`, $`c` and $`A` ({forward}`TauCeti.uniformlyLocalSemiclassicalSobolevNorm_comp_le`), for
+functions with values in any real normed space. For $`2k > n` and real-valued functions the
+uniformly local norms of all nonzero compactly supported cutoffs are equivalent, so the same cutoff
+can be used on both sides: $`\|f \circ \Phi\|_{k,h,\eta} \le C \|f\|_{k,h,\eta}`, where $`C` depends
+only on $`\eta`, $`k`, $`L`, $`L'` and $`c`
+({forward}`TauCeti.exists_uniformlyLocalSemiclassicalSobolevNorm_comp_le`). If instead the inverse
+chart satisfies $`c' \le |\det D\Psi|` for some $`c' > 0`, then
+$`\|f\|_{k,h,\eta} \le C' \|f \circ \Phi\|_{k,h,\eta}`, where $`C'` depends only on $`\eta`, $`k`,
+$`L`, $`L'` and $`c'`
+({forward}`TauCeti.exists_uniformlyLocalSemiclassicalSobolevNorm_le_mul_comp`). Neither constant
+depends on $`h` or on the particular charts $`\Phi` and $`\Psi`.
 
-The proof differentiates `f ∘ Φ` by Faà di Bruno's formula. Weighted by the scale, the
-`i`-th derivative obeys
-`hⁱ ‖Dⁱ (f ∘ Φ) x‖ ≤ max 1 L ^ i ∑_π h^(|π|) ‖D^(|π|) f (Φ x)‖`, the sum running over the ordered
-partitions `π` of `i` (`ContDiffAt.pow_mul_norm_iteratedFDeriv_comp_le_sum`), since the block sizes
-of `π` add up to `i`. Each term is then pulled back in `L²` by the change of variables formula,
-which costs the factor `c^(-1/2)`
-(`TauCeti.Wkp.IsChangeOfVariables.ofReal_pow_mul_eLpNorm_iteratedFDeriv_comp_le`), and is bounded
-by the whole sum `∑_{j ≤ k} hʲ ‖Dʲ f‖₂`
-(`TauCeti.Wkp.IsChangeOfVariables.ofReal_pow_mul_eLpNorm_iteratedFDeriv_comp_le_of_le`).
+The proof differentiates $`f \circ \Phi` by Faà di Bruno's formula. Weighted by the scale, the
+$`i`-th derivative obeys
+$`h^i \|D^i (f \circ \Phi)(x)\| \le \max(1, L)^i \sum_\pi h^{|\pi|} \|D^{|\pi|} f(\Phi(x))\|`, the
+sum running over the ordered partitions $`\pi` of $`i`
+({name}`ContDiffAt.pow_mul_norm_iteratedFDeriv_comp_le_sum`), since the block sizes of $`\pi` add up
+to $`i`. Each term is then pulled back in $`L^2` by the change of variables formula, which costs the
+factor $`c^{-1/2}`
+({name}`TauCeti.Wkp.IsChangeOfVariables.ofReal_pow_mul_eLpNorm_iteratedFDeriv_comp_le`), and is
+bounded by the whole sum $`\sum_{j \le k} h^j \|D^j f\|_2`
+({name}`TauCeti.Wkp.IsChangeOfVariables.ofReal_pow_mul_eLpNorm_iteratedFDeriv_comp_le_of_le`).
 
 ## References
 
-* M. Zworski, *Semiclassical Analysis*, Graduate Studies in Mathematics 138, American
+* M. Zworski, _Semiclassical Analysis_, Graduate Studies in Mathematics 138, American
   Mathematical Society, 2012 (semiclassical Sobolev spaces and their invariance under changes of
   coordinates).
-* C. H. Taubes, *Gr ⇒ SW: from pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: from pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
 -/
 
@@ -111,9 +120,10 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   {k : ℕ} {h L c : ℝ} {f : E → F} {Φ : E → E}
 
-/-- The derivatives of order `i ≤ k` of `f ∘ Φ`, for a chart `Φ` at scale `h`, are square
-integrable, and `hⁱ ‖Dⁱ (f ∘ Φ)‖₂` is bounded by
-`max 1 L ^ i #{ordered partitions of i} c^(-1/2) ∑_{j ≤ k} hʲ ‖Dʲ f‖₂`. -/
+/-- The derivatives of order $`i \le k` of $`f \circ \Phi`, for a chart {lean}`Φ` at scale
+{lean}`h`, are square integrable, and $`h^i \|D^i (f \circ \Phi)\|_2` is bounded by
+$`\max(1, L)^i \cdot \#\{\text{ordered partitions of } i\} \cdot c^{-1/2} \sum_{j \le k} h^j \|D^j f\|_2`.
+-/
 private theorem memLp_and_pow_mul_lpNorm_iteratedFDeriv_comp_le (hf : ContDiff ℝ k f)
     (hfm : ∀ i ≤ k, MemLp (iteratedFDeriv ℝ i f) 2) (hΦ : ContDiff ℝ k Φ)
     (hΦd : Differentiable ℝ Φ) (hinj : Injective Φ) (hh : 0 < h)
@@ -153,10 +163,10 @@ private theorem memLp_and_pow_mul_lpNorm_iteratedFDeriv_comp_le (hf : ContDiff �
   rw [← toReal_eLpNorm, ← ENNReal.toReal_ofReal (pow_nonneg hh.le i), ← ENNReal.toReal_mul]
   exact ENNReal.toReal_le_of_le_ofReal (mul_nonneg (by positivity) hS) hle
 
-/-- **Pullbacks along charts stay square integrable.** Let `Φ : E → E` be `Cᵏ`, differentiable and
-injective, with derivatives of orders `1` through `k` bounded by `L` and Jacobian determinant at
-least `c > 0`. If `f` is `Cᵏ` with square-integrable derivatives through order `k`, then
-`Dⁱ (f ∘ Φ)` is square integrable for each `i ≤ k`. -/
+/-- *Pullbacks along charts stay square integrable.* Let $`\Phi : E \to E` be $`C^k`, differentiable
+and injective, with derivatives of orders $`1` through {lean}`k` bounded by {lean}`L` and Jacobian
+determinant at least $`c > 0`. If {lean}`f` is $`C^k` with square-integrable derivatives through
+order {lean}`k`, then $`D^i (f \circ \Phi)` is square integrable for each $`i \le k`. -/
 theorem memLp_iteratedFDeriv_comp (hf : ContDiff ℝ k f)
     (hfm : ∀ i ≤ k, MemLp (iteratedFDeriv ℝ i f) 2) (hΦ : ContDiff ℝ k Φ)
     (hΦd : Differentiable ℝ Φ) (hinj : Injective Φ)
@@ -166,12 +176,12 @@ theorem memLp_iteratedFDeriv_comp (hf : ContDiff ℝ k f)
   (memLp_and_pow_mul_lpNorm_iteratedFDeriv_comp_le hf hfm hΦ hΦd hinj one_pos
     (by simpa using hL) hc hdet hi).1
 
-/-- **Change of chart in the semiclassical norm.** Let `h > 0` and let `Φ : E → E` be a chart at
-scale `h`: `Cᵏ`, differentiable and injective, with `h ^ (i - 1) * ‖Dⁱ Φ x‖ ≤ L` for
-`1 ≤ i ≤ k` and Jacobian determinant at least `c > 0`. For `f` of class `Cᵏ` with
-square-integrable derivatives through order `k`,
-`‖f ∘ Φ‖_{k,h} ≤ K ‖f‖_{k,h}` with `K = TauCeti.Wkp.compLBound 2 k L c`, a constant depending
-only on `k`, `L` and `c`, not on `h`. -/
+/-- *Change of chart in the semiclassical norm.* Let $`h > 0` and let $`\Phi : E \to E` be a chart
+at scale {lean}`h`: $`C^k`, differentiable and injective, with $`h^{i-1} \|D^i \Phi(x)\| \le L` for
+$`1 \le i \le k` and Jacobian determinant at least $`c > 0`. For {lean}`f` of class $`C^k` with
+square-integrable derivatives through order {lean}`k`, $`\|f \circ \Phi\|_{k,h} \le K \|f\|_{k,h}`
+with {forward_lean}`K = TauCeti.Wkp.compLBound 2 k L c`, a constant depending only on {lean}`k`,
+{lean}`L` and {lean}`c`, not on {lean}`h`. -/
 theorem semiclassicalSobolevNorm_comp_le (hf : ContDiff ℝ k f)
     (hfm : ∀ i ≤ k, MemLp (iteratedFDeriv ℝ i f) 2) (hΦ : ContDiff ℝ k Φ)
     (hΦd : Differentiable ℝ Φ) (hinj : Injective Φ) (hh : 0 < h)
@@ -190,10 +200,11 @@ theorem semiclassicalSobolevNorm_comp_le (hf : ContDiff ℝ k f)
           hΦd hinj hh hL hc hdet (Nat.lt_succ_iff.1 (Finset.mem_range.1 hi))).2
     _ = _ := by rw [← Finset.sum_mul, ← Finset.sum_mul, mul_comm (∑ i ∈ _, _)]
 
-/-- **Change of a fixed chart in the semiclassical norm.** For `0 < h ≤ 1` and a `Cᵏ`,
-differentiable, injective `Φ : E → E` with derivatives of orders `1` through `k` bounded by `L`
-and Jacobian determinant at least `c > 0`, `‖f ∘ Φ‖_{k,h} ≤ K ‖f‖_{k,h}` with
-`K = TauCeti.Wkp.compLBound 2 k L c`, uniformly in `h`. -/
+/-- *Change of a fixed chart in the semiclassical norm.* For $`0 < h \le 1` and a $`C^k`,
+differentiable, injective $`\Phi : E \to E` with derivatives of orders $`1` through {lean}`k`
+bounded by {lean}`L` and Jacobian determinant at least $`c > 0`,
+$`\|f \circ \Phi\|_{k,h} \le K \|f\|_{k,h}` with {forward_lean}`K = TauCeti.Wkp.compLBound 2 k L c`,
+uniformly in {lean}`h`. -/
 theorem semiclassicalSobolevNorm_comp_le_of_le_one (hf : ContDiff ℝ k f)
     (hfm : ∀ i ≤ k, MemLp (iteratedFDeriv ℝ i f) 2) (hΦ : ContDiff ℝ k Φ)
     (hΦd : Differentiable ℝ Φ) (hinj : Injective Φ) (hh : 0 < h) (hh1 : h ≤ 1)
@@ -205,12 +216,13 @@ theorem semiclassicalSobolevNorm_comp_le_of_le_one (hf : ContDiff ℝ k f)
     (fun i hi1 hik x ↦ (mul_le_of_le_one_left (norm_nonneg _)
       (pow_le_one₀ hh.le hh1)).trans (hL i hi1 hik x)) hc hdet
 
-/-- **Equivalence of the semiclassical norms under a change of chart.** If `Φ` is a chart at
-scale `h` as in `TauCeti.semiclassicalSobolevNorm_comp_le`, and `Ψ` is a right inverse of `Φ`
-(`Φ (Ψ y) = y`) which is itself a chart at scale `h`, with constants `L'` and `c'`, then
-`‖f‖_{k,h} ≤ K' ‖f ∘ Φ‖_{k,h}` with `K' = TauCeti.Wkp.compLBound 2 k L' c'`. Together with
-`TauCeti.semiclassicalSobolevNorm_comp_le`, the norms of `f` and `f ∘ Φ` are equivalent with
-constants independent of `h`. -/
+/-- *Equivalence of the semiclassical norms under a change of chart.* If {lean}`Φ` is a chart at
+scale {lean}`h` as in {name}`TauCeti.semiclassicalSobolevNorm_comp_le`, and {lean}`Ψ` is a right
+inverse of {lean}`Φ` ({lean}`∀ y, Φ (Ψ y) = y`) which is itself a chart at scale {lean}`h`, with
+constants {lean}`L'` and {lean}`c'`, then $`\|f\|_{k,h} \le K' \|f \circ \Phi\|_{k,h}` with
+{forward_lean}`K' = TauCeti.Wkp.compLBound 2 k L' c'`. Together with
+{name}`TauCeti.semiclassicalSobolevNorm_comp_le`, the norms of {lean}`f` and $`f \circ \Phi` are
+equivalent with constants independent of {lean}`h`. -/
 theorem semiclassicalSobolevNorm_le_mul_semiclassicalSobolevNorm_comp {Ψ : E → E} {L' c' : ℝ}
     (hf : ContDiff ℝ k f) (hfm : ∀ i ≤ k, MemLp (iteratedFDeriv ℝ i f) 2)
     (hΦ : ContDiff ℝ k Φ) (hΦd : Differentiable ℝ Φ) (hinj : Injective Φ) (hh : 0 < h)
@@ -233,33 +245,35 @@ section UniformlyLocal
 
 variable {Ψ : E → E} {L' A R : ℝ}
 
-/-- The constant `K (k + 1) 2ᵏ B` in the change of chart for the uniformly local semiclassical
-Sobolev norms (`TauCeti.uniformlyLocalSemiclassicalSobolevNorm_comp_le`), for a chart with
-constants `L` and `c` whose inverse has constant `L'`, and a cutoff whose derivatives of order at
-most `k` are bounded by `A`. Here `K = TauCeti.Wkp.compLBound 2 k L c` and
-`B = A ∑_{i ≤ k} max 1 L' ^ i #{ordered partitions of i}`. -/
+/-- The constant $`K (k + 1) 2^k B` in the change of chart for the uniformly local semiclassical
+Sobolev norms ({forward}`TauCeti.uniformlyLocalSemiclassicalSobolevNorm_comp_le`), for a chart with
+constants {lean}`L` and {lean}`c` whose inverse has constant {lean}`L'`, and a cutoff whose
+derivatives of order at most {lean}`k` are bounded by {lean}`A`. Here
+{forward_lean}`K = TauCeti.Wkp.compLBound 2 k L c` and
+$`B = A \sum_{i \le k} \max(1, L')^i \cdot \#\{\text{ordered partitions of } i\}`. -/
 def uniformlyLocalCompBound (k : ℕ) (L L' c A : ℝ) : ℝ :=
   Wkp.compLBound 2 k L c * ((k + 1) * 2 ^ k * (A * ∑ i ∈ Finset.range (k + 1),
     max 1 L' ^ i * (Fintype.card (OrderedFinpartition i) : ℝ)))
 
-/-- The formula for the constant `TauCeti.uniformlyLocalCompBound k L L' c A`. -/
+/-- The formula for the constant {lean}`TauCeti.uniformlyLocalCompBound k L L' c A`. -/
 theorem uniformlyLocalCompBound_def (k : ℕ) (L L' c A : ℝ) :
     uniformlyLocalCompBound k L L' c A =
       Wkp.compLBound 2 k L c * ((k + 1) * 2 ^ k * (A * ∑ i ∈ Finset.range (k + 1),
         max 1 L' ^ i * (Fintype.card (OrderedFinpartition i) : ℝ))) :=
   (rfl)
 
-/-- The constant `TauCeti.uniformlyLocalCompBound k L L' c A` is nonnegative when `0 < c` and
-`0 ≤ A`. -/
+/-- The constant {lean}`TauCeti.uniformlyLocalCompBound k L L' c A` is nonnegative when $`0 < c` and
+$`0 \le A`. -/
 theorem uniformlyLocalCompBound_nonneg (k : ℕ) (L L' : ℝ) {c A : ℝ} (hc : 0 < c) (hA : 0 ≤ A) :
     0 ≤ uniformlyLocalCompBound k L L' c A :=
   mul_nonneg (Wkp.compLBound_nonneg 2 k L hc) (by positivity)
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- Where the cutoff `η` about `x` is nonzero, the chart `Φ` keeps the point within `L h R` of
-`Φ x`, where a cutoff `χ` equal to one on the ball of radius `L R` is one about `Φ x`. So the
-localization of `f ∘ Φ` about `x` by `η` is the localization of `f` about `Φ x` by `χ`, multiplied
-by the cutoff read through the inverse chart, and read through `Φ`. -/
+/-- Where the cutoff {lean}`η` about {lean}`x` is nonzero, the chart {lean}`Φ` keeps the point
+within $`L h R` of {lean}`Φ x`, where a cutoff {lean}`χ` equal to one on the ball of radius $`L R`
+is one about {lean}`Φ x`. So the localization of $`f \circ \Phi` about {lean}`x` by {lean}`η` is the
+localization of {lean}`f` about {lean}`Φ x` by {lean}`χ`, multiplied by the cutoff read through the
+inverse chart, and read through {lean}`Φ`. -/
 private theorem smul_comp_eq_comp {η χ : E → ℝ} (hk : 1 ≤ k) (hΦ : ContDiff ℝ k Φ)
     (hinj : Injective Φ)
     (hL : ∀ i, 1 ≤ i → i ≤ k → ∀ x, h ^ (i - 1) * ‖iteratedFDeriv ℝ i Φ x‖ ≤ L)
@@ -286,18 +300,19 @@ private theorem smul_comp_eq_comp {η χ : E → ℝ} (hk : 1 ≤ k) (hΦ : Cont
         · exact (norm_nonneg _).trans (hL1 0)
         · simpa [Metric.mem_closedBall, dist_zero_right] using hηR hy
 
-/-- **Moving a localization through a chart.** Let `h > 0`, `k ≥ 1`, and let `Φ : E → E` be a chart
-at scale `h` as in `TauCeti.semiclassicalSobolevNorm_comp_le`, with constants `L` and `c`, whose
-inverse `Ψ` is of class `Cᵏ` with `h ^ (i - 1) * ‖Dⁱ Ψ‖ ≤ L'` for `1 ≤ i ≤ k`. Let `η` be a cutoff
-of class `Cᵏ` supported in the closed ball of radius `R`, with `‖Dⁱ η‖ ≤ A` for `i ≤ k`, and let `χ`
-be a compactly supported cutoff of class `Cᵏ` equal to one on the closed ball of radius `L R`. For
-`f` of class `Cᵏ` and every centre `x`, the localization of `f ∘ Φ` about `x` is bounded by the
-localization of `f` about `Φ x`:
+/-- *Moving a localization through a chart.* Let $`h > 0`, $`k \ge 1`, and let $`\Phi : E \to E` be
+a chart at scale {lean}`h` as in {name}`TauCeti.semiclassicalSobolevNorm_comp_le`, with constants
+{lean}`L` and {lean}`c`, whose inverse {lean}`Ψ` is of class $`C^k` with
+$`h^{i-1} \|D^i \Psi\| \le L'` for $`1 \le i \le k`. Let {lean}`η` be a cutoff of class $`C^k`
+supported in the closed ball of radius {lean}`R`, with $`\|D^i \eta\| \le A` for $`i \le k`, and let
+{lean}`χ` be a compactly supported cutoff of class $`C^k` equal to one on the closed ball of radius
+$`L R`. For {lean}`f` of class $`C^k` and every centre {lean}`x`, the localization of
+$`f \circ \Phi` about {lean}`x` is bounded by the localization of {lean}`f` about {lean}`Φ x`:
 
-`‖η (h⁻¹ • (· - x)) (f ∘ Φ)‖_{k,h} ≤ K ‖χ (h⁻¹ • (· - Φ x)) f‖_{k,h}`,
+$`\|\eta (h^{-1} \cdot (\cdot - x)) (f \circ \Phi)\|_{k,h} \le K \|\chi (h^{-1} \cdot (\cdot - \Phi x)) f\|_{k,h}`,
 
-where `K = TauCeti.uniformlyLocalCompBound k L L' c A` depends only on `k`, `L`, `L'`, `c` and
-`A`, not on `h` or `x`. -/
+where {forward_lean}`K = TauCeti.uniformlyLocalCompBound k L L' c A` depends only on {lean}`k`,
+{lean}`L`, {lean}`L'`, {lean}`c` and {lean}`A`, not on {lean}`h` or {lean}`x`. -/
 theorem semiclassicalSobolevNorm_smul_comp_le {η χ : E → ℝ} (hk : 1 ≤ k) (hh : 0 < h)
     (hΦ : ContDiff ℝ k Φ) (hinj : Injective Φ)
     (hL : ∀ i, 1 ≤ i → i ≤ k → ∀ x, h ^ (i - 1) * ‖iteratedFDeriv ℝ i Φ x‖ ≤ L) (hc : 0 < c)
@@ -337,18 +352,20 @@ theorem semiclassicalSobolevNorm_smul_comp_le {η χ : E → ℝ} (hk : 1 ≤ k)
     (hΦ.differentiable (by exact_mod_cast (by omega : k ≠ 0))) hinj hh hL hc hdet).trans
     (mul_le_mul_of_nonneg_left hgv (Wkp.compLBound_nonneg 2 k L hc))
 
-/-- **Change of chart in the uniformly local norm.** Let `h > 0`, `k ≥ 1`, and let `Φ : E → E` be
-a chart at scale `h` as in `TauCeti.semiclassicalSobolevNorm_comp_le`, with constants `L` and `c`,
-whose inverse `Ψ` is of class `Cᵏ` with `h ^ (i - 1) * ‖Dⁱ Ψ‖ ≤ L'` for `1 ≤ i ≤ k`. Let `η` be a
-cutoff of class `Cᵏ` supported in the closed ball of radius `R`, with `‖Dⁱ η‖ ≤ A` for `i ≤ k`,
-and let `χ` be a compactly supported cutoff of class `Cᵏ` equal to one on the closed ball of radius
-`L R`. For `f` of class `Cᵏ` whose localizations by `χ` are bounded above, the localizations of
-`f ∘ Φ` by `η` are bounded above and
+/-- *Change of chart in the uniformly local norm.* Let $`h > 0`, $`k \ge 1`, and let
+$`\Phi : E \to E` be a chart at scale {lean}`h` as in
+{name}`TauCeti.semiclassicalSobolevNorm_comp_le`, with constants {lean}`L` and {lean}`c`, whose
+inverse {lean}`Ψ` is of class $`C^k` with $`h^{i-1} \|D^i \Psi\| \le L'` for $`1 \le i \le k`. Let
+{lean}`η` be a cutoff of class $`C^k` supported in the closed ball of radius {lean}`R`, with
+$`\|D^i \eta\| \le A` for $`i \le k`, and let {lean}`χ` be a compactly supported cutoff of class
+$`C^k` equal to one on the closed ball of radius $`L R`. For {lean}`f` of class $`C^k` whose
+localizations by {lean}`χ` are bounded above, the localizations of $`f \circ \Phi` by {lean}`η` are
+bounded above and
 
-`‖f ∘ Φ‖_{k,h,η} ≤ K ‖f‖_{k,h,χ}`,
+$`\|f \circ \Phi\|_{k,h,\eta} \le K \|f\|_{k,h,\chi}`,
 
-where `K = TauCeti.uniformlyLocalCompBound k L L' c A` depends only on `k`, `L`, `L'`, `c` and
-`A`, not on `h`. -/
+where {forward_lean}`K = TauCeti.uniformlyLocalCompBound k L L' c A` depends only on {lean}`k`,
+{lean}`L`, {lean}`L'`, {lean}`c` and {lean}`A`, not on {lean}`h`. -/
 theorem uniformlyLocalSemiclassicalSobolevNorm_comp_le {η χ : E → ℝ} (hk : 1 ≤ k) (hh : 0 < h)
     (hΦ : ContDiff ℝ k Φ) (hinj : Injective Φ)
     (hL : ∀ i, 1 ≤ i → i ≤ k → ∀ x, h ^ (i - 1) * ‖iteratedFDeriv ℝ i Φ x‖ ≤ L) (hc : 0 < c)
@@ -369,13 +386,14 @@ theorem uniformlyLocalSemiclassicalSobolevNorm_comp_le {η χ : E → ℝ} (hk :
       (uniformlyLocalCompBound_nonneg k L L' hc ((norm_nonneg _).trans (hA 0 k.zero_le 0))))
   exact ⟨⟨_, Set.forall_mem_range.2 hle⟩, uniformlyLocalSemiclassicalSobolevNorm_le hle⟩
 
-/-- **The uniformly local norm under a change of chart, with one cutoff.** Let `2k > dim E`, let
-`η ≠ 0` be a compactly supported cutoff of class `Cᵏ`, and let `L`, `L'` and `c > 0` be constants.
-There is a constant `C ≥ 0` such that for every `h > 0`, every chart `Φ` at scale `h` with constants
-`L` and `c` (as in `TauCeti.semiclassicalSobolevNorm_comp_le`) whose inverse `Ψ` is of class `Cᵏ`
-with `h ^ (i - 1) * ‖Dⁱ Ψ‖ ≤ L'` for `1 ≤ i ≤ k`, and every real `f` of class `Cᵏ` whose
-localizations by `η` are bounded above, the localizations of `f ∘ Φ` are bounded above and
-`‖f ∘ Φ‖_{k,h,η} ≤ C ‖f‖_{k,h,η}`. -/
+/-- *The uniformly local norm under a change of chart, with one cutoff.* Let $`2k > \dim E`, let
+$`\eta \ne 0` be a compactly supported cutoff of class $`C^k`, and let {lean}`L`, {lean}`L'` and
+$`c > 0` be constants. There is a constant $`C \ge 0` such that for every $`h > 0`, every chart
+$`\Phi` at scale $`h` with constants {lean}`L` and {lean}`c` (as in
+{name}`TauCeti.semiclassicalSobolevNorm_comp_le`) whose inverse $`\Psi` is of class $`C^k` with
+$`h^{i-1} \|D^i \Psi\| \le L'` for $`1 \le i \le k`, and every real $`f` of class $`C^k` whose
+localizations by {lean}`η` are bounded above, the localizations of $`f \circ \Phi` are bounded above
+and $`\|f \circ \Phi\|_{k,h,\eta} \le C \|f\|_{k,h,\eta}`. -/
 theorem exists_uniformlyLocalSemiclassicalSobolevNorm_comp_le (hk : finrank ℝ E < 2 * k)
     {η : E → ℝ} (hη : ContDiff ℝ k η) (hηc : HasCompactSupport η) (hη0 : η ≠ 0) (L L' : ℝ)
     (hc : 0 < c) :
@@ -411,14 +429,15 @@ theorem exists_uniformlyLocalSemiclassicalSobolevNorm_comp_le (hk : finrank ℝ 
   rw [mul_assoc]
   exact mul_le_mul_of_nonneg_left hχle hK0
 
-/-- **The uniformly local norm under the inverse of a change of chart.** Let `2k > dim E`, let
-`η ≠ 0` be a compactly supported cutoff of class `Cᵏ`, and let `L`, `L'` and `c' > 0` be constants.
-There is a constant `C ≥ 0` such that for every `h > 0`, every `Cᵏ` injective `Φ` with
-`h ^ (i - 1) * ‖Dⁱ Φ‖ ≤ L` for `1 ≤ i ≤ k` whose inverse `Ψ` is a chart at scale `h` with constants
-`L'` and `c'`, and every real `f` of class `Cᵏ` such that the localizations of `f ∘ Φ` by `η` are
-bounded above, the localizations of `f` are bounded above and `‖f‖_{k,h,η} ≤ C ‖f ∘ Φ‖_{k,h,η}`.
-Together with `TauCeti.exists_uniformlyLocalSemiclassicalSobolevNorm_comp_le`, the uniformly local
-norms of `f` and `f ∘ Φ` are equivalent, with constants independent of `h`. -/
+/-- *The uniformly local norm under the inverse of a change of chart.* Let $`2k > \dim E`, let
+$`\eta \ne 0` be a compactly supported cutoff of class $`C^k`, and let {lean}`L`, {lean}`L'` and
+$`c' > 0` be constants. There is a constant $`C \ge 0` such that for every $`h > 0`, every $`C^k`
+injective $`\Phi` with $`h^{i-1} \|D^i \Phi\| \le L` for $`1 \le i \le k` whose inverse $`\Psi` is a
+chart at scale $`h` with constants {lean}`L'` and {lean}`c'`, and every real $`f` of class $`C^k`
+such that the localizations of $`f \circ \Phi` by {lean}`η` are bounded above, the localizations of
+$`f` are bounded above and $`\|f\|_{k,h,\eta} \le C \|f \circ \Phi\|_{k,h,\eta}`. Together with
+{name}`TauCeti.exists_uniformlyLocalSemiclassicalSobolevNorm_comp_le`, the uniformly local norms of
+$`f` and $`f \circ \Phi` are equivalent, with constants independent of $`h`. -/
 theorem exists_uniformlyLocalSemiclassicalSobolevNorm_le_mul_comp (hk : finrank ℝ E < 2 * k)
     {η : E → ℝ} (hη : ContDiff ℝ k η) (hηc : HasCompactSupport η) (hη0 : η ≠ 0) (L L' : ℝ)
     {c' : ℝ} (hc' : 0 < c') :

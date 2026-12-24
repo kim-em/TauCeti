@@ -9,18 +9,20 @@ public import TauCeti.Analysis.Sobolev.Wkp.LineDeriv.Contraction
 public import TauCeti.Analysis.Sobolev.Wkp.Seminorm
 import TauCeti.MeasureTheory.Function.Lp.Norm
 
+set_option doc.verso true
+
 /-!
 # Sobolev seminorms and iterated directional derivatives
 
-The top Sobolev seminorm and the sum of the `Lᵖ` norms of its scalar components in an
+The top Sobolev seminorm and the sum of the $`L^p` norms of its scalar components in an
 orthonormal basis control one another. The comparison allows estimates on scalar
 directional derivatives to be used for the full weak derivative. Taking any number of
 directional derivatives also bounds each remaining seminorm by the corresponding
 higher seminorm of the original function times the product of the direction norms.
-Both estimates include `p = ∞`.
+Both estimates include $`p = \infty`.
 
 The use of scalar components for polynomial approximation follows Brenner and Scott,
-*The Mathematical Theory of Finite Element Methods*, 3rd ed., §4.3.
+_The Mathematical Theory of Finite Element Methods_, 3rd ed., §4.3.
 -/
 
 public section
@@ -35,7 +37,7 @@ variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpa
   {Ω : Opens E} {p : ℝ≥0∞} [Fact (1 ≤ p)]
   {ι : Type*} [Fintype ι]
 
-/-- The top Sobolev seminorm is bounded by the sum of the `Lᵖ` norms of all iterated
+/-- The top Sobolev seminorm is bounded by the sum of the $`L^p` norms of all iterated
 directional derivatives of that order along a finite orthonormal basis. -/
 theorem norm_iteratedGradient_le_sum_norm_iteratedLineDerivZeroL (j : ℕ)
     (b : OrthonormalBasis ι ℝ E) (u : Wkp μ Ω p (j + 1)) :
@@ -60,8 +62,8 @@ theorem norm_iteratedGradient_le_sum_norm_iteratedLineDerivZeroL (j : ℕ)
         (iteratedGradient j u x) b).trans (Real.le_norm_self _)
     _ ≤ ∑ r, ‖D r‖ := by simpa only [Lp.norm_normLp] using norm_sum_le _ (fun r ↦ Lp.normLp (D r))
 
-/-- For an orthonormal basis of size `n`, the sum of the `Lᵖ` norms of all order-`(j + 1)`
-directional components is at most `n ^ (j + 1)` times the top Sobolev seminorm. -/
+/-- For an orthonormal basis of size $`n`, the sum of the $`L^p` norms of all order-$`(j + 1)`
+directional components is at most $`n^{j + 1}` times the top Sobolev seminorm. -/
 theorem sum_norm_iteratedLineDerivZeroL_le (j : ℕ) (b : OrthonormalBasis ι ℝ E)
     (u : Wkp μ Ω p (j + 1)) :
     ∑ r : Fin (j + 1) → ι, ‖iteratedLineDerivZeroL (j + 1) (b ∘ r) u‖ ≤
@@ -73,8 +75,9 @@ theorem sum_norm_iteratedLineDerivZeroL_le (j : ℕ) (b : OrthonormalBasis ι �
       simp [Function.comp_apply, b.orthonormal.1]
     _ = _ := by simp [Finset.sum_const, nsmul_eq_mul]
 
-/-- After differentiating along `j` directions, the order-`i` Sobolev seminorm is at most
-the order-`(i + j)` seminorm of the original function times the product of the direction norms. -/
+/-- After differentiating along {lean}`j` directions, the order-{lean}`i` Sobolev seminorm is at
+most the order-$`(i + j)` seminorm of the original function times the product of the direction
+norms. -/
 theorem seminorm_iteratedLineDerivL_le {i k : ℕ} (hi : i ≤ k) :
     ∀ (j : ℕ) (m : Fin j → E) (u : Wkp μ Ω p (k + j)),
       seminorm k i hi (iteratedLineDerivL k j m u) ≤

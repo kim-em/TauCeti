@@ -9,45 +9,49 @@ public import TauCeti.Analysis.Sobolev.Wkp.MeyersSerrin
 public import TauCeti.Analysis.Calculus.LineDeriv.IntegrationByParts
 public import TauCeti.Analysis.Calculus.LineDeriv.Basic
 public import Mathlib.Analysis.Calculus.Rademacher
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Integration by parts in `W^{1,p}` against Lipschitz functions
+# Integration by parts in $`W^{1,p}` against Lipschitz functions
 
-The weak gradient of `u ∈ W^{1,p}(Ω)` is defined by testing against smooth functions with compact
-support in `Ω`. For `1 ≤ p < ∞` the same identity holds against every Lipschitz function `g` with
-compact support in `Ω`:
+The weak gradient of $`u \in W^{1,p}(\Omega)` is defined by testing against smooth functions with
+compact support in $`\Omega`. For $`1 \le p < \infty` the same identity holds against every
+Lipschitz function $`g` with compact support in $`\Omega`:
 
-`∫_Ω (∂_v g) u = -∫_Ω g ⟪∇u, v⟫`,
+$`\int_\Omega (\partial_v g)\, u = -\int_\Omega g \langle \nabla u, v \rangle`,
 
-where `∂_v g = lineDeriv ℝ g · v` is the directional derivative of `g`, which exists almost
-everywhere by Rademacher's theorem and satisfies `|∂_v g| ≤ L ‖v‖`, where `L` is the
-Lipschitz constant of `g`.
+where $`\partial_v g = \operatorname{lineDeriv}(\mathbb{R}, g, \cdot, v)` is the directional
+derivative of $`g`, which exists almost everywhere by Rademacher's theorem and satisfies
+$`|\partial_v g| \le L \|v\|`, where $`L` is the Lipschitz constant of $`g`.
 
-Test functions built from a Lipschitz coefficient field, such as `φ ⟪a ∇ψ, e⟫` for a smooth `φ`
-and a smooth cutoff `ψ`, are only Lipschitz. This identity is what lets such test functions be
-used in a weak formulation, for instance when a weak solution of an equation with Lipschitz
-principal coefficients is multiplied by a cutoff.
+Test functions built from a Lipschitz coefficient field, such as
+$`\varphi \langle a \nabla\psi, e \rangle` for a smooth $`\varphi` and a smooth cutoff $`\psi`, are
+only Lipschitz. This identity is what lets such test functions be used in a weak formulation, for
+instance when a weak solution of an equation with Lipschitz principal coefficients is multiplied by
+a cutoff.
 
 ## The argument
 
-Both sides are continuous linear functionals of `u ∈ W^{1,p}(Ω)`: `g` and `∂_v g` are bounded with
-compact support, so they lie in the dual exponent space and the two sides are Hölder pairings
-(`ContinuousLinearMap.lpPairing`). By the Meyers–Serrin theorem
-(`TauCeti.Wkp.dense_contDiffOn_representatives`) it therefore suffices to treat `u` smooth on `Ω`.
-For such `u` the identity is integration by parts against a Lipschitz function with compact
-support in `Ω`, `TauCeti.integral_lineDeriv_mul_eq_neg_of_contDiffOn`: a smooth cutoff equal to one
-near the support of `g` turns `u` into a smooth function with compact support on the whole space,
-which is Lipschitz, and the identity becomes Mathlib's integration by parts for Lipschitz
-functions, `LipschitzWith.integral_lineDeriv_mul_eq`.
+Both sides are continuous linear functionals of $`u \in W^{1,p}(\Omega)`: $`g` and $`\partial_v g`
+are bounded with compact support, so they lie in the dual exponent space and the two sides are
+Hölder pairings ({name}`ContinuousLinearMap.lpPairing`). By the Meyers–Serrin theorem
+({name}`TauCeti.Wkp.dense_contDiffOn_representatives`) it therefore suffices to treat $`u` smooth on
+$`\Omega`. For such $`u` the identity is integration by parts against a Lipschitz function with
+compact support in $`\Omega`, {name}`TauCeti.integral_lineDeriv_mul_eq_neg_of_contDiffOn`: a smooth
+cutoff equal to one near the support of $`g` turns $`u` into a smooth function with compact support
+on the whole space, which is Lipschitz, and the identity becomes Mathlib's integration by parts for
+Lipschitz functions, {name}`LipschitzWith.integral_lineDeriv_mul_eq`.
 
 ## Main declarations
 
-* `TauCeti.W1p.setIntegral_lineDeriv_mul_value_eq_neg`: integration by parts against a Lipschitz
-  function with compact support in `Ω`.
+* {forward}`TauCeti.W1p.setIntegral_lineDeriv_mul_value_eq_neg`: integration by parts against a
+  Lipschitz function with compact support in $`\Omega`.
 
 ## References
 
-* L. C. Evans, R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, §4.2.3 and
+* L. C. Evans, R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, §4.2.3 and
   §6.2 (Lipschitz functions are weakly differentiable, with their almost everywhere gradient).
 -/
 
@@ -64,13 +68,14 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E] {mu : Measure E} [mu.IsAddHaarMeasure]
   {Omega : Opens E} {p : ENNReal} [Fact (1 ≤ p)] {g : E → ℝ} {L : ℝ≥0}
 
-/-- **Integration by parts against Lipschitz functions.** For `1 ≤ p < ∞`, `u ∈ W^{1,p}(Ω)`, a
-Lipschitz function `g` with compact support in `Ω`, and a direction `v`,
+/-- *Integration by parts against Lipschitz functions.* For $`1 \le p < \infty`,
+$`u \in W^{1,p}(\Omega)`, a Lipschitz function {lean}`g` with compact support in $`\Omega`, and a
+direction {lean}`v`,
 
-`∫_Ω (∂_v g) u = -∫_Ω g ⟪∇u, v⟫`.
+$`\int_\Omega (\partial_v g)\, u = -\int_\Omega g \langle \nabla u, v \rangle`.
 
-For a smooth `g` this is the definition of the weak gradient; here `g` need only be Lipschitz, and
-`∂_v g` is its directional derivative, which exists almost everywhere. -/
+For a smooth {lean}`g` this is the definition of the weak gradient; here {lean}`g` need only be
+Lipschitz, and $`\partial_v g` is its directional derivative, which exists almost everywhere. -/
 theorem W1p.setIntegral_lineDeriv_mul_value_eq_neg (hp : p ≠ ⊤) (u : W1p mu Omega p)
     (hg : LipschitzWith L g) (hgc : HasCompactSupport g) (hgs : tsupport g ⊆ Omega) (v : E) :
     ∫ x in Omega, lineDeriv ℝ g x v * W1p.value u x ∂mu =
@@ -139,8 +144,8 @@ theorem W1p.setIntegral_lineDeriv_mul_value_eq_neg (hp : p ≠ ⊤) (u : W1p mu 
   linarith
 
 omit [FiniteDimensional ℝ E] in
-/-- The product of the directional derivative of a Lipschitz function `g` with compact support and
-an element of `W^{1,p}(Ω)` is integrable on `Ω`. -/
+/-- The product of the directional derivative of a Lipschitz function {lean}`g` with compact support
+and an element of $`W^{1,p}(\Omega)` is integrable on $`\Omega`. -/
 theorem W1p.integrable_lineDeriv_mul_value (u : W1p mu Omega p)
     (hg : LipschitzWith L g) (hgc : HasCompactSupport g) (v : E) :
     Integrable (fun x => lineDeriv ℝ g x v * W1p.value u x) (mu.restrict Omega) := by
@@ -150,8 +155,8 @@ theorem W1p.integrable_lineDeriv_mul_value (u : W1p mu Omega p)
     (Lp.memLp (W1p.value u))
 
 omit [FiniteDimensional ℝ E] in
-/-- The product of a continuous function `g` with compact support and the inner product of the
-weak gradient of an element of `W^{1,p}(Ω)` with a vector is integrable on `Ω`. -/
+/-- The product of a continuous function {lean}`g` with compact support and the inner product of the
+weak gradient of an element of $`W^{1,p}(\Omega)` with a vector is integrable on $`\Omega`. -/
 theorem W1p.integrable_mul_inner_gradient (u : W1p mu Omega p)
     (hg : Continuous g) (hgc : HasCompactSupport g) (v : E) :
     Integrable (fun x => g x * ⟪W1p.gradient u x, v⟫_ℝ) (mu.restrict Omega) := by
@@ -161,8 +166,8 @@ theorem W1p.integrable_mul_inner_gradient (u : W1p mu Omega p)
     ((Lp.memLp (W1p.gradient u)).inner_const v)
 
 omit [FiniteDimensional ℝ E] in
-/-- The product of a directional derivative of a `C¹` function `χ` with compact support and an
-element of `W^{1,p}(Ω)` is integrable on `Ω`. -/
+/-- The product of a directional derivative of a $`C^1` function {lean}`χ` with compact support and
+an element of $`W^{1,p}(\Omega)` is integrable on $`\Omega`. -/
 theorem W1p.integrable_fderiv_apply_mul_value (u : W1p mu Omega p) {χ : E → ℝ}
     (hχ : ContDiff ℝ 1 χ) (hχc : HasCompactSupport χ) (v : E) :
     Integrable (fun x ↦ fderiv ℝ χ x v * W1p.value u x) (mu.restrict Omega) := by
@@ -171,8 +176,8 @@ theorem W1p.integrable_fderiv_apply_mul_value (u : W1p mu Omega p) {χ : E → �
     simp only [(hχ.differentiable one_ne_zero x).lineDeriv_eq_fderiv])
 
 omit [FiniteDimensional ℝ E] in
-/-- The bulk side of the Gauss–Green formula is continuous in `w ∈ W^{1,p}(Ω)`. It pairs
-the value and gradient of `w` with fixed factors built from a `C¹` function `χ` with compact
+/-- The bulk side of the Gauss–Green formula is continuous in $`w \in W^{1,p}(\Omega)`. It pairs the
+value and gradient of $`w` with fixed factors built from a $`C^1` function {lean}`χ` with compact
 support, of the conjugate exponent. -/
 theorem W1p.continuous_setIntegral_fderiv_mul_value_add_mul_inner_gradient
     {χ : E → ℝ} (hχ : ContDiff ℝ 1 χ) (hχc : HasCompactSupport χ) (v : E) :

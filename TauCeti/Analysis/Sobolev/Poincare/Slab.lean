@@ -20,56 +20,65 @@ import Mathlib.MeasureTheory.Measure.Support
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.Measure.Haar.EuclideanSpace
 import TauCeti.MeasureTheory.Measure.Lebesgue.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Poincaré inequality on a slab
 
-This file proves the **Poincaré inequality** (also called the Friedrichs inequality) for `C¹`
-functions supported in a slab: if `u` vanishes outside the slab
-`{x | x i ∈ Set.Icc a b}` of width `b - a`, then
+This file proves the *Poincaré inequality* (also called the Friedrichs inequality) for $`C^1`
+functions supported in a slab: if $`u` vanishes outside the slab
+{forward_lean (ns := TauCeti)}`{x : EuclideanSpace ℝ (Fin (n + 1)) | x i ∈ Set.Icc a b}` of width
+$`b - a`, then
 
-`‖u‖_p ≤ (b - a) * ‖Du‖_p`
+$`\|u\|_p \le (b - a) \cdot \|Du\|_p`
 
-for every exponent `1 ≤ p ≤ ∞`. This estimate passes to `W^{1,p}_0(Ω)` through the closure of
-`C_c^∞(Ω)` and provides coercivity for the energy method.
+for every exponent $`1 \le p \le \infty`. This estimate passes to $`W^{1,p}_0(\Omega)` through the
+closure of $`C_c^{\infty}(\Omega)` and provides coercivity for the energy method.
 
-The constant is `b - a` exactly: the hypothesis a bound of this shape needs is not that `Ω` be
-bounded but only that it be **bounded in one direction**, and the constant depends on nothing
-except the width of the slab containing the support — not on the dimension, not on `p`, and not
-on the shape of the domain. `TauCeti.not_exists_eLpNorm_le_const_mul_eLpNorm_fderiv` shows that
-some such hypothesis is genuinely needed: no constant works on the whole space.
+The constant is $`b - a` exactly: the hypothesis a bound of this shape needs is not that $`\Omega`
+be bounded but only that it be *bounded in one direction*, and the constant depends on nothing
+except the width of the slab containing the support — not on the dimension, not on $`p`, and not on
+the shape of the domain.
+{name (scope := "TauCeti.Analysis.Sobolev.Poincare.WholeSpace")}`TauCeti.not_exists_eLpNorm_le_const_mul_eLpNorm_fderiv`
+shows that some such hypothesis is genuinely needed: no constant works on the whole space.
 
-The proof is the classical one-dimensional argument. Along the line through `x` in the direction
-of the `i`-th coordinate the function starts at `0`, so the fundamental theorem of calculus gives
-`‖u‖ ≤ ∫ ‖∂ᵢ u‖` over the width of the slab; Hölder's inequality — in the form of the nesting
-`L^p ⊆ L^1` of the `Lᵖ` scale, `TauCeti.rpow_lintegral_le_measure_univ_rpow_mul` — turns
-that into
-`‖u‖^p ≤ (b - a)^{p-1} ∫ ‖∂ᵢ u‖^p`, and integrating in the remaining variables by Fubini gives
-the finite-exponent result. At `p = ∞`, the integral of the directional derivative is bounded by
-the slab width times its essential supremum. See Evans, *Partial Differential Equations*,
-Section 5.6.
+The proof is the classical one-dimensional argument. Along the line through $`x` in the direction of
+the $`i`-th coordinate the function starts at $`0`, so the fundamental theorem of calculus gives
+$`\|u\| \le \int \|\partial_i u\|` over the width of the slab; Hölder's inequality — in the form of
+the nesting $`L^p \subseteq L^1` of the $`L^p` scale,
+{name}`TauCeti.rpow_lintegral_le_measure_univ_rpow_mul` — turns that into
+$`\|u\|^p \le (b - a)^{p-1} \int \|\partial_i u\|^p`, and integrating in the remaining variables by
+Fubini gives the finite-exponent result. At $`p = \infty`, the integral of the directional
+derivative is bounded by the slab width times its essential supremum. See Evans, _Partial
+Differential Equations_, Section 5.6.
 
 Since the estimate compares the function with a single partial derivative, the one-dimensional
-statement `TauCeti.eLpNorm_le_eLpNorm_deriv_of_support_subset_Icc` is proved first for a
-function on `ℝ` and is the whole analytic content; the `n`-dimensional statement is Fubini plus
-the bound `‖Du x (eᵢ)‖ ≤ ‖Du x‖`; the endpoint uses the same bound pointwise.
+statement {forward}`TauCeti.eLpNorm_le_eLpNorm_deriv_of_support_subset_Icc` is proved first for a
+function on $`\mathbb{R}` and is the whole analytic content; the $`n`-dimensional statement is
+Fubini plus the bound $`\|Du(x)(e_i)\| \le \|Du(x)\|`; the endpoint uses the same bound pointwise.
 
 ## Main declarations
 
-* `TauCeti.eLpNorm_le_eLpNorm_deriv_of_support_subset_Icc`: the one-dimensional inequality
-  `‖g‖_p ≤ (b - a) ‖g'‖_p` for a `C¹` function on `ℝ` supported in `Set.Icc a b`.
-* `TauCeti.eLpNorm_le_eLpNorm_fderiv_of_support_subset_slab`: the Poincaré inequality on
-  `EuclideanSpace ℝ (Fin (n + 1))` for a `C¹` function supported in a slab of width `b - a`.
-* `TauCeti.eLpNorm_le_eLpNorm_fderiv_of_support_subset_ball`: the form for a support inside a
-  ball, with twice the radius as the constant.
-* `TauCeti.integral_norm_sq_le_mul_integral_norm_fderiv_sq_of_abs_snd`: the `L²` form on the
-  plane `ℝ × ℝ`, `∫ ‖u‖² ≤ (2 r)² ∫ ‖∂t u‖²`, for a compactly supported `C¹` map vanishing where
-  `r ≤ |t|`.
-* `TauCeti.integral_norm_sq_le_mul_integral_norm_fderiv_I_sq_of_abs_im`: the same inequality read
-  on `ℂ`, `∫ ‖η‖² ≤ (2 r)² ∫ ‖∂_i η‖²`, for a map vanishing where `r ≤ |Im z|`.
+* {forward}`TauCeti.eLpNorm_le_eLpNorm_deriv_of_support_subset_Icc`: the one-dimensional inequality
+  $`\|g\|_p \le (b - a) \|g'\|_p` for a $`C^1` function on $`\mathbb{R}` supported in
+  {forward_lean (ns := TauCeti)}`Set.Icc (a : ℝ) b`.
+* {forward}`TauCeti.eLpNorm_le_eLpNorm_fderiv_of_support_subset_slab`: the Poincaré inequality on
+  {forward_lean}`EuclideanSpace ℝ (Fin (n + 1))` for a $`C^1` function supported in a slab of width
+  $`b - a`.
+* {forward}`TauCeti.eLpNorm_le_eLpNorm_fderiv_of_support_subset_ball`: the form for a support inside
+  a ball, with twice the radius as the constant.
+* {forward}`TauCeti.integral_norm_sq_le_mul_integral_norm_fderiv_sq_of_abs_snd`: the $`L^2` form on
+  the plane $`\mathbb{R} \times \mathbb{R}`, $`\int \|u\|^2 \le (2 r)^2 \int \|\partial_t u\|^2`,
+  for a compactly supported $`C^1` map vanishing where $`r \le |t|`.
+* {forward}`TauCeti.integral_norm_sq_le_mul_integral_norm_fderiv_I_sq_of_abs_im`: the same
+  inequality read on $`\mathbb{C}`, $`\int \|\eta\|^2 \le (2 r)^2 \int \|\partial_i \eta\|^2`, for a
+  map vanishing where $`r \le |\operatorname{Im} z|`.
 
-The passage from a bound between the `∫⁻ ‖·‖ₑ ^ p` integrals to one between the `Lᵖ` seminorms is
-generic measure theory and lives in `TauCeti.MeasureTheory.Function.Lp.LIntegralRpow`.
+The passage from a bound between the $`\int^{-} \|\cdot\|_{e}^{p}` integrals to one between the
+$`L^p` seminorms is generic measure theory and lives in
+{module}`TauCeti.MeasureTheory.Function.Lp.LIntegralRpow`.
 -/
 
 public section
@@ -83,8 +92,8 @@ section OneDimensional
 
 variable {F : Type*} [NormedAddCommGroup F] {g : ℝ → F} {a b : ℝ}
 
-/-- A continuous function supported in `Set.Icc a b` vanishes at the left endpoint: approaching
-`a` from the left it is identically zero. -/
+/-- A continuous function supported in {lean}`Set.Icc a b` vanishes at the left endpoint:
+approaching {lean}`a` from the left it is identically zero. -/
 private theorem eq_zero_of_support_subset_Icc (hg : Continuous g)
     (hsupp : Function.support g ⊆ Icc a b) : g a = 0 := by
   refine tendsto_nhds_unique (f := g) (l := 𝓝[<] a) hg.continuousAt.continuousWithinAt.tendsto ?_
@@ -93,8 +102,8 @@ private theorem eq_zero_of_support_subset_Icc (hg : Continuous g)
   by_contra h
   exact absurd (hsupp (Function.mem_support.2 fun h' => h h'.symm)).1 (not_le.2 ht)
 
-/-- The support of `‖g ·‖ₑ ^ r` lies in the half-open interval `Set.Ioc a b`: the left endpoint
-is excluded because `g` vanishes there. -/
+/-- The support of {lean}`fun t => ‖g t‖ₑ ^ r` lies in the half-open interval {lean}`Set.Ioc a b`:
+the left endpoint is excluded because {lean}`g` vanishes there. -/
 private theorem support_enorm_rpow_subset_Ioc (hsupp : Function.support g ⊆ Icc a b)
     (hga : g a = 0) {r : ℝ} (hr0 : 0 < r) :
     Function.support (fun t => ‖g t‖ₑ ^ r) ⊆ Ioc a b := by
@@ -105,12 +114,13 @@ private theorem support_enorm_rpow_subset_Ioc (hsupp : Function.support g ⊆ Ic
 
 variable [NormedSpace ℝ F] {g' : ℝ → F}
 
-/-- **The fundamental theorem of calculus, in `∫⁻` form**: a function vanishing at `a` is bounded
-throughout `Set.Icc a b` by its total variation `∫ ‖g'‖` over the interval.
+/-- *The fundamental theorem of calculus, in {name}`MeasureTheory.lintegral` form*: a function
+vanishing at {lean}`a` is bounded throughout {lean}`Set.Icc a b` by its total variation
+$`\int \|g'\|` over the interval.
 
-Only `g a = 0` is used, not a support hypothesis, and the conclusion is pointwise in `t`; the
-order `a ≤ b` is not assumed separately, being implied by `t ∈ Set.Icc a b`; and `F` need not be
-complete. -/
+Only {lean}`g a = 0` is used, not a support hypothesis, and the conclusion is pointwise in
+{lean}`t`; the order $`a \le b` is not assumed separately, being implied by {lean}`t ∈ Set.Icc a b`;
+and {lean}`F` need not be complete. -/
 private theorem enorm_le_lintegral_enorm_deriv
     (hg : ∀ t, HasDerivAt g (g' t) t) (hg' : Continuous g') (hga : g a = 0)
     {t : ℝ} (ht : t ∈ Icc a b) : ‖g t‖ₑ ≤ ∫⁻ s in Ioc a b, ‖g' s‖ₑ := by
@@ -125,17 +135,17 @@ private theorem enorm_le_lintegral_enorm_deriv
     _ = ∫⁻ s in Ioc a t, ‖g' s‖ₑ := by rw [hderiv, setLIntegral_congr Ioc_ae_eq_Icc]
     _ ≤ ∫⁻ s in Ioc a b, ‖g' s‖ₑ := lintegral_mono_set (Ioc_subset_Ioc_right ht.2)
 
-/-- **The one-dimensional Poincaré inequality**, in the `∫⁻` form the Fubini argument below
-consumes: a `C¹` function on `ℝ` that vanishes outside `Set.Icc a b` satisfies
-`∫ ‖g‖^r ≤ (b - a)^r ∫ ‖g'‖^r` for every `1 ≤ r`. The endpoints may be in either
-order: an empty or degenerate interval carries only the zero function.
+/-- *The one-dimensional Poincaré inequality*, in the {name}`MeasureTheory.lintegral` form the
+Fubini argument below consumes: a $`C^1` function on $`\mathbb{R}` that vanishes outside
+{lean}`Set.Icc a b` satisfies $`\int \|g\|^r \le (b - a)^r \int \|g'\|^r` for every $`1 \le r`. The
+endpoints may be in either order: an empty or degenerate interval carries only the zero function.
 
-The two ingredients are the fundamental theorem of calculus, which bounds `‖g t‖` by the total
-variation `∫ ‖g'‖` over the interval, and the nesting `L^r ⊆ L^1` of the `Lᵖ` scale on the
-finite measure space `Set.Ioc a b`, which converts that `L^1` bound into an `L^r` one at the cost
-of the factor `(b - a)^{r-1}`.
+The two ingredients are the fundamental theorem of calculus, which bounds $`\|g t\|` by the total
+variation $`\int \|g'\|` over the interval, and the nesting $`L^r \subseteq L^1` of the $`L^p` scale
+on the finite measure space {lean}`Set.Ioc a b`, which converts that $`L^1` bound into an $`L^r` one
+at the cost of the factor $`(b - a)^{r-1}`.
 
-`F` need not be complete. -/
+{lean}`F` need not be complete. -/
 theorem lintegral_enorm_rpow_le_of_support_subset_Icc
     (hg : ∀ t, HasDerivAt g (g' t) t) (hg' : Continuous g')
     (hsupp : Function.support g ⊆ Icc a b) {r : ℝ} (hr : 1 ≤ r) :
@@ -192,11 +202,13 @@ private theorem enorm_le_mul_of_support_subset_Icc
       _ = ENNReal.ofReal (b - a) * C := by rw [setLIntegral_const, Real.volume_Ioc, mul_comm]
   · simp [Function.notMem_support.mp ht]
 
-/-- **The one-dimensional Poincaré inequality**: a `C¹` function on `ℝ` supported in an interval
-of length `b - a` obeys `‖g‖_p ≤ (b - a) ‖g'‖_p` for every `1 ≤ p ≤ ∞`. The endpoints may
-be in either order: an empty or degenerate interval carries only the zero function.
+/-- *The one-dimensional Poincaré inequality*: a $`C^1` function on $`\mathbb{R}` supported in an
+interval of length $`b - a` obeys $`\|g\|_p \le (b - a) \|g'\|_p` for every $`1 \le p \le \infty`.
+The endpoints may be in either order: an empty or degenerate interval carries only the zero
+function.
 
-The interval hypothesis is essential; `TauCeti.not_exists_eLpNorm_le_const_mul_eLpNorm_fderiv`
+The interval hypothesis is essential;
+{name (scope := "TauCeti.Analysis.Sobolev.Poincare.WholeSpace")}`TauCeti.not_exists_eLpNorm_le_const_mul_eLpNorm_fderiv`
 shows no such bound holds uniformly over all compactly supported functions. -/
 theorem eLpNorm_le_eLpNorm_deriv_of_support_subset_Icc
     (hg : ∀ t, HasDerivAt g (g' t) t) (hg' : Continuous g')
@@ -224,9 +236,9 @@ section Slab
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   {n : ℕ} {u : EuclideanSpace ℝ (Fin (n + 1)) → F} {i : Fin (n + 1)} {a b : ℝ}
 
-/-- Along the line `t ↦ (euclideanSpaceEquivProd i).symm (t, y)`, the function `u` has derivative
-the directional derivative of `u` in the `i`-th coordinate direction. Only differentiability at
-the single point of the line is needed. -/
+/-- Along the line {lean}`fun t ↦ (euclideanSpaceEquivProd i).symm (t, y)`, the function {lean}`u`
+has derivative the directional derivative of {lean}`u` in the {lean}`i`-th coordinate direction.
+Only differentiability at the single point of the line is needed. -/
 private theorem hasDerivAt_comp_euclideanSpaceEquivProd_symm (y : Fin n → ℝ) {t : ℝ}
     (hu : DifferentiableAt ℝ u ((euclideanSpaceEquivProd i).symm (t, y))) :
     HasDerivAt (fun s => u ((euclideanSpaceEquivProd i).symm (s, y)))
@@ -239,10 +251,10 @@ private theorem hasDerivAt_comp_euclideanSpaceEquivProd_symm (y : Fin n → ℝ)
       (_root_.HasDerivAt.smul_const hid (EuclideanSpace.single i (1 : ℝ)))
   exact hu.hasFDerivAt.comp_hasDerivAt t hl
 
-/-- The one-dimensional estimate on a single line of the slab: the `r`-th power integral of `u`
-along the line is at most `(b - a) ^ r` times that of the full derivative. Everything is asked of
-the restricted line only: differentiability of `u` along it, continuity of the *directional*
-derivative along it, and the support of the restriction. -/
+/-- The one-dimensional estimate on a single line of the slab: the {lean}`r`-th power integral of
+{lean}`u` along the line is at most $`(b - a)^r` times that of the full derivative. Everything is
+asked of the restricted line only: differentiability of {lean}`u` along it, continuity of the
+_directional_ derivative along it, and the support of the restriction. -/
 private theorem lintegral_enorm_rpow_comp_euclideanSpaceEquivProd_symm_le {y : Fin n → ℝ}
     (hu : ∀ t : ℝ, DifferentiableAt ℝ u ((euclideanSpaceEquivProd i).symm (t, y)))
     (hfc : Continuous fun t : ℝ =>
@@ -291,17 +303,19 @@ private theorem eLpNorm_top_le_eLpNorm_top_fderiv_of_support_subset_slab
     simpa using
       (fderiv ℝ u ((euclideanSpaceEquivProd i).symm (t, y))).le_opNorm (EuclideanSpace.single i 1))
 
-/-- **The Poincaré inequality on a slab.** A `C¹` function on `ℝ^{n+1}` that vanishes outside
-the slab `{x | x i ∈ Set.Icc a b}` satisfies `‖u‖_p ≤ (b - a) ‖Du‖_p` for every `1 ≤ p ≤ ∞`.
+/-- *The Poincaré inequality on a slab.* A $`C^1` function on $`\mathbb{R}^{n+1}` that vanishes
+outside the slab
+{forward_lean (ns := TauCeti)}`{x : EuclideanSpace ℝ (Fin (n + 1)) | x i ∈ Set.Icc a b}` satisfies
+$`\|u\|_p \le (b - a) \|Du\|_p` for every $`1 \le p \le \infty`.
 
-Only the width of the slab enters the constant: neither the dimension nor the exponent nor the
-shape of the region where `u` lives has any effect. In particular that region need not be
-bounded — being trapped between two parallel hyperplanes is enough — and the hypothesis cannot
-be dropped, by `TauCeti.not_exists_eLpNorm_le_const_mul_eLpNorm_fderiv`.
+Only the width of the slab enters the constant: neither the dimension nor the exponent nor the shape
+of the region where {lean}`u` lives has any effect. In particular that region need not be bounded —
+being trapped between two parallel hyperplanes is enough — and the hypothesis cannot be dropped, by
+{name (scope := "TauCeti.Analysis.Sobolev.Poincare.WholeSpace")}`TauCeti.not_exists_eLpNorm_le_const_mul_eLpNorm_fderiv`.
 
-This is the estimate that passes to `W^{1,p}_0(Ω)` by density of `C_c^∞(Ω)`, for any `Ω`
-contained in such a slab. The endpoints may be in either order: an empty slab carries only the
-zero function. -/
+This is the estimate that passes to $`W^{1,p}_0(\Omega)` by density of $`C_c^{\infty}(\Omega)`, for
+any $`\Omega` contained in such a slab. The endpoints may be in either order: an empty slab carries
+only the zero function. -/
 theorem eLpNorm_le_eLpNorm_fderiv_of_support_subset_slab (hu : ContDiff ℝ 1 u)
     (hsupp : ∀ x ∈ Function.support u, x i ∈ Icc a b) {p : ℝ≥0∞} (hp : 1 ≤ p) :
     eLpNorm u p volume ≤ ENNReal.ofReal (b - a) * eLpNorm (fderiv ℝ u) p volume := by
@@ -343,13 +357,13 @@ theorem eLpNorm_le_eLpNorm_fderiv_of_support_subset_slab (hu : ContDiff ℝ 1 u)
     _ = ENNReal.ofReal ((b - a) ^ r) * ∫⁻ x, ‖fderiv ℝ u x‖ₑ ^ r := by
         rw [lintegral_eq_lintegral_euclideanSpaceEquivProd_symm i hmf]
 
-/-- **The Poincaré inequality on a ball.** A `C¹` function on `ℝ^{n+1}` supported in a ball of
-radius `R` satisfies `‖u‖_p ≤ 2R ‖Du‖_p` for every `1 ≤ p ≤ ∞`.
+/-- *The Poincaré inequality on a ball.* A $`C^1` function on $`\mathbb{R}^{n+1}` supported in a
+ball of radius {lean}`R` satisfies $`\|u\|_p \le 2R \|Du\|_p` for every $`1 \le p \le \infty`.
 
-This is the shape the estimate takes on a bounded domain: any `Ω ⊆ Metric.ball c R` sits inside a
-slab of width `2R`, so the constant may be taken to be twice the radius. It is not the optimal
-constant — for the ball the sharp one is smaller — but it is explicit and depends on nothing but
-`R`. -/
+This is the shape the estimate takes on a bounded domain: any $`\Omega \subseteq`
+{lean}`Metric.ball c R` sits inside a slab of width $`2R`, so the constant may be taken to be twice
+the radius. It is not the optimal constant — for the ball the sharp one is smaller — but it is
+explicit and depends on nothing but {lean}`R`. -/
 theorem eLpNorm_le_eLpNorm_fderiv_of_support_subset_ball
     {c : EuclideanSpace ℝ (Fin (n + 1))} {R : ℝ} (hu : ContDiff ℝ 1 u)
     (hsupp : Function.support u ⊆ Metric.ball c R) {p : ℝ≥0∞} (hp : 1 ≤ p) :
@@ -369,9 +383,10 @@ section Strip
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- **The Poincaré inequality on a strip, for maps vanishing outside it.** A compactly supported
-`C¹` map on the plane which vanishes wherever `r ≤ |t|` satisfies `∫ ‖u‖² ≤ (2 r)² ∫ ‖∂t u‖²`.
-Only the derivative across the strip enters, and the constant depends only on its width. -/
+/-- *The Poincaré inequality on a strip, for maps vanishing outside it.* A compactly supported
+$`C^1` map on the plane which vanishes wherever $`r \le |t|` satisfies
+$`\int \|u\|^2 \le (2 r)^2 \int \|\partial_t u\|^2`. Only the derivative across the strip enters,
+and the constant depends only on its width. -/
 theorem integral_norm_sq_le_mul_integral_norm_fderiv_sq_of_abs_snd {u : ℝ × ℝ → V} {r : ℝ}
     (hu : ContDiff ℝ 1 u) (hc : HasCompactSupport u)
     (hr : ∀ z : ℝ × ℝ, r ≤ |z.2| → u z = 0) :
@@ -418,9 +433,10 @@ theorem integral_norm_sq_le_mul_integral_norm_fderiv_sq_of_abs_snd {u : ℝ × �
   rw [Measure.volume_eq_prod, integral_prod _ hi, integral_prod _ hdi, ← integral_const_mul]
   exact integral_mono hi.integral_prod_left (hdi.integral_prod_left.const_mul _) hline
 
-/-- **The Poincaré inequality on a horizontal strip of `ℂ`.** A compactly supported `C¹` map of
-`ℂ` vanishing where `r ≤ |Im z|` satisfies `∫ ‖η‖² ≤ (2 r)² ∫ ‖∂_i η‖²`; this is
-`TauCeti.integral_norm_sq_le_mul_integral_norm_fderiv_sq_of_abs_snd` read on `ℂ`. -/
+/-- *The Poincaré inequality on a horizontal strip of $`\mathbb{C}`.* A compactly supported $`C^1`
+map of $`\mathbb{C}` vanishing where $`r \le |\operatorname{Im} z|` satisfies
+$`\int \|\eta\|^2 \le (2 r)^2 \int \|\partial_i \eta\|^2`; this is
+{name}`TauCeti.integral_norm_sq_le_mul_integral_norm_fderiv_sq_of_abs_snd` read on $`\mathbb{C}`. -/
 theorem integral_norm_sq_le_mul_integral_norm_fderiv_I_sq_of_abs_im {η : ℂ → V} {r : ℝ}
     (hη : ContDiff ℝ 1 η) (hc : HasCompactSupport η) (hr : ∀ z : ℂ, r ≤ |z.im| → η z = 0) :
     ∫ z, ‖η z‖ ^ 2 ≤ (2 * r) ^ 2 * ∫ z, ‖fderiv ℝ η z Complex.I‖ ^ 2 := by

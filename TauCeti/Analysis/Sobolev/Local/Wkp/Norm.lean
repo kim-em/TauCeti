@@ -17,33 +17,35 @@ set_option doc.verso true
 # The $`W^{k,p}` size and the norm of $`W^{k,p}(\Omega)`
 
 For a real function $`u` on an open planar set $`\Omega`, the extended $`W^{k,p}(\Omega)` norm
-`TauCeti.eLpNormWkp p Ω k u` sums the $`L^p(\Omega)` norms of $`u` and of its iterated weak
-derivatives, which take values in iterated continuous linear maps. The space
-`TauCeti.Wkp volume Ω p k` records the iterated weak derivatives as iterated gradients instead. This
-file shows that a function of finite $`W^{k,p}(\Omega)` norm is represented by an element of
-`Wkp volume Ω p k` whose norm is at most $`\operatorname{eLpNormWkp}(p, \Omega, k, u)`
+$`\operatorname{eLpNormWkp}(p, \Omega, k, u)` sums the $`L^p(\Omega)` norms of $`u` and of its
+iterated weak derivatives, which take values in iterated continuous linear maps. The space
+{name}`TauCeti.Wkp`, taken for {name}`MeasureTheory.volume` on $`\Omega` with exponent $`p` and
+order $`k`, records the iterated weak derivatives as iterated gradients instead. This file shows
+that a function of finite $`W^{k,p}(\Omega)` norm is represented by an element of this space whose
+norm is at most $`\operatorname{eLpNormWkp}(p, \Omega, k, u)`
 ({forward}`TauCeti.exists_wkp_norm_le_eLpNormWkp`). Bounds stated with
 {forward_lean (ns := TauCeti.Wkp)}`eLpNormWkp`, such as the interior estimates of elliptic
-equations, thereby become bounds in the space `Wkp`, to which Rellich's theorem applies; for maps
-into a finite-dimensional space this is done coordinatewise in a basis
+equations, thereby become bounds in the space {name}`TauCeti.Wkp`, to which Rellich's theorem
+applies; for maps into a finite-dimensional space this is done coordinatewise in a basis
 ({forward}`Module.Basis.exists_forall_wkp_repr_le`). The analogue for the space {name}`TauCeti.W1p`
-is `TauCeti.exists_w1p_enorm_le_eLpNormWkp`. Conversely, {forward}`TauCeti.Wkp.eLpNormWkp_value_le`
-bounds the extended norm of the value of a `Wkp` element by $`k + 1` times its norm.
+is {name (scope := "TauCeti.Analysis.Sobolev.Local.W1p")}`TauCeti.exists_w1p_enorm_le_eLpNormWkp`.
+Conversely, {forward}`TauCeti.Wkp.eLpNormWkp_value_le` bounds the extended norm of the value of a
+{name}`TauCeti.Wkp` element by $`k + 1` times its norm.
 
 The proof builds a chain of iterated weak gradients from the weak derivatives realizing the norm,
 reading the first derivative through the inverse Riesz isomorphism, which has norm at most one,
-and bounds the norm of the element of `Wkp` built from the chain by
+and bounds the norm of the element of {name}`TauCeti.Wkp` built from the chain by
 {name}`TauCeti.Wkp.exists_value_iteratedGradient_ae_eq_of_chain`.
 
 ## Main declarations
 
 * {forward}`TauCeti.exists_wkp_norm_le_eLpNormWkp`: a real function of finite $`W^{k,p}(\Omega)`
-  norm is an element of `Wkp volume Ω p k` of no larger norm.
+  norm is an element of {name}`TauCeti.Wkp` of no larger norm.
 * {forward}`TauCeti.Wkp.eLpNormWkp_value_le`: the extended norm of the value of an element of
-  `Wkp volume Ω p k` is at most $`k + 1` times its norm.
+  {name}`TauCeti.Wkp` is at most $`k + 1` times its norm.
 * {forward}`Module.Basis.exists_forall_wkp_repr_le`: maps into a finite-dimensional space with
   uniformly bounded $`W^{k,p}(\Omega)` norms have coordinates uniformly bounded in
-  `Wkp volume Ω p k`.
+  {name}`TauCeti.Wkp`.
 -/
 
 public section
@@ -60,7 +62,7 @@ variable {p : ℝ≥0∞} [Fact (1 ≤ p)] {Ω : Opens ℂ}
 /-- A field {lean}`g` at level {lean}`j` of finite $`W^{n,p}(\Omega)` norm is the level-{lean}`j`
 member of a chain of iterated gradients on {lean}`Ω`, from level {lean}`j` through $`j + n`, each
 the weak derivative of the previous one and each in $`L^p(\Omega)`, whose $`L^p(\Omega)` norms add
-up to at most `‖g‖_{W^{n,p}(Ω)}`. -/
+up to at most $`\|g\|_{W^{n,p}(\Omega)}`. -/
 private theorem exists_iteratedGradient_chain_of_eLpNormWkp_ne_top (n : ℕ) :
     ∀ (j : ℕ) (g : ℂ → IteratedGradient ℂ j), eLpNormWkp p Ω n g ≠ ∞ →
       ∃ G : (i : ℕ) → ℂ → IteratedGradient ℂ i, G j = g ∧
@@ -185,7 +187,7 @@ open scoped NNReal
 
 variable {p : ℝ≥0∞} [Fact (1 ≤ p)] {Ω : Opens ℂ}
 
-/-- *Uniform bounds in coordinates.* Maps `u n` into a finite-dimensional real normed space whose
+/-- *Uniform bounds in coordinates.* Maps $`u(n)` into a finite-dimensional real normed space whose
 $`W^{k,p}(\Omega)` norms are bounded by one constant have coordinates in a basis {lean}`b` bounded
 in the space {lean}`Wkp volume Ω p k`, uniformly in $`n`. -/
 theorem exists_forall_wkp_repr_le {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]

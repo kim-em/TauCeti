@@ -12,148 +12,164 @@ import TauCeti.Analysis.Calculus.IteratedFDeriv.Lp
 import TauCeti.MeasureTheory.Function.Lp.Dilation
 import TauCeti.MeasureTheory.Function.LpSeminorm.Comp
 import TauCeti.MeasureTheory.Function.LpSeminorm.LpNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mixed semiclassical Sobolev norms in a tube
 
-Let `E` be a finite-dimensional real inner product space and `V` a subspace of `E`. Near a
-submanifold of a manifold, after choosing a tube, `V` plays the role of the normal directions and
-its orthogonal complement `Vᗮ` that of the tangent, or horizontal, directions. Fields that
-concentrate at the scale `h` around the submanifold vary on the scale `h` in the normal directions
+Let $`E` be a finite-dimensional real inner product space and $`V` a subspace of $`E`. Near a
+submanifold of a manifold, after choosing a tube, $`V` plays the role of the normal directions and
+its orthogonal complement $`V^\perp` that of the tangent, or horizontal, directions. Fields that
+concentrate at the scale $`h` around the submanifold vary on the scale $`h` in the normal directions
 but only on a scale of order one along it, as the rescaled Seiberg–Witten fields near a
-pseudoholomorphic curve in Taubes's large-parameter analysis do, at the scale `h = (2r)^(-1/2)`.
-The natural norms for them weight the normal derivatives by powers of `h`, leave the horizontal
-derivatives unscaled, and normalize the volume by the normal volume `h^(dim V)` of the tube.
+pseudoholomorphic curve in Taubes's large-parameter analysis do, at the scale $`h = (2r)^{-1/2}`.
+The natural norms for them weight the normal derivatives by powers of $`h`, leave the horizontal
+derivatives unscaled, and normalize the volume by the normal volume $`h^{\dim V}` of the tube.
 
-**Mixed derivatives.** The mixed derivative `∂^{a, n - a} f x` of order `(a, n - a)`
-(`Submodule.mixedIteratedFDeriv`) is the `n`-th derivative `Dⁿ f x` with its first `a` arguments
-projected to the horizontal subspace `Vᗮ` and the other `n - a` to the normal subspace `V`. It is
-defined in `TauCeti.Analysis.Calculus.IteratedFDeriv.Mixed`, together with its pointwise calculus,
-and the **normal dilation** `Submodule.normalDilation V t`, which fixes `Vᗮ` and multiplies `V` by
-`t`, in `TauCeti.Analysis.InnerProductSpace.Projection.NormalDilation`. This file turns the
-pointwise bounds into `Lᵖ` bounds (`Submodule.memLp_iteratedFDeriv_and_lpNorm_le`,
-`Submodule.lpNorm_mixedIteratedFDeriv_fderiv_apply_le_of_mem`,
-`Submodule.lpNorm_mixedIteratedFDeriv_fderiv_apply_le_of_mem_orthogonal`) and builds the `L²` norms
-from them.
+*Mixed derivatives.* The mixed derivative $`\partial^{a, n - a} f(x)` of order $`(a, n - a)`
+({name}`Submodule.mixedIteratedFDeriv`) is the $`n`-th derivative $`D^n f x` with its first $`a`
+arguments projected to the horizontal subspace $`V^\perp` and the other $`n - a` to the normal
+subspace $`V`. It is defined in {module}`TauCeti.Analysis.Calculus.IteratedFDeriv.Mixed`, together
+with its pointwise calculus, and the *normal dilation* {name}`Submodule.normalDilation` applied to
+$`V` and $`t`, which fixes $`V^\perp` and multiplies $`V` by $`t`, in
+{module}`TauCeti.Analysis.InnerProductSpace.Projection.NormalDilation`. This file turns the
+pointwise bounds into $`L^p` bounds ({forward}`Submodule.memLp_iteratedFDeriv_and_lpNorm_le`,
+{forward}`Submodule.lpNorm_mixedIteratedFDeriv_fderiv_apply_le_of_mem`,
+{forward}`Submodule.lpNorm_mixedIteratedFDeriv_fderiv_apply_le_of_mem_orthogonal`) and builds the
+$`L^2` norms from them.
 
-**The mixed norm.** The mixed semiclassical Sobolev norm of order `j` at scale `h` is
+*The mixed norm.* The mixed semiclassical Sobolev norm of order $`j` at scale $`h` is
 
-`‖f‖_{j,h,V} = h^(-dim V / 2) ∑_{n ≤ j} ∑_{a ≤ n} h^(n - a) ‖∂^{a, n - a} f‖₂`
+$`\|f\|_{j,h,V} = h^{-\dim V / 2} \sum_{n \le j} \sum_{a \le n} h^{n - a} \|\partial^{a, n - a} f\|_2`
 
-(`Submodule.mixedSemiclassicalSobolevNorm`): each normal derivative costs a factor `h`, each
-horizontal one none. At scales `h ≥ 0` it is a seminorm on fields of class `Cʲ` with
-square-integrable mixed derivatives (`Submodule.mixedSemiclassicalSobolevNorm_neg`,
-`Submodule.mixedSemiclassicalSobolevNorm_const_smul`,
-`Submodule.mixedSemiclassicalSobolevNorm_add_le`,
-`Submodule.mixedSemiclassicalSobolevNorm_sum_le`). The normal dilation by `h` reads a field in
-the rescaled normal coordinate `w = y / h`, `y ∈ V`: for `h > 0`, the mixed norm at scale `h` is
-the mixed norm at scale one of the dilated field `f ∘ normalDilation V h`, that is, the
-unweighted mixed norm `∑_{a + b ≤ j} ‖∇^a ∂_w^b v‖₂` of the rescaled field `v` against `dvol dw`
-(`Submodule.mixedSemiclassicalSobolevNorm_eq_comp_normalDilation`).
+({forward}`Submodule.mixedSemiclassicalSobolevNorm`): each normal derivative costs a factor $`h`,
+each horizontal one none. At scales $`h \ge 0` it is a seminorm on fields of class $`C^j` with
+square-integrable mixed derivatives ({forward}`Submodule.mixedSemiclassicalSobolevNorm_neg`,
+{forward}`Submodule.mixedSemiclassicalSobolevNorm_const_smul`,
+{forward}`Submodule.mixedSemiclassicalSobolevNorm_add_le`,
+{forward}`Submodule.mixedSemiclassicalSobolevNorm_sum_le`). The normal dilation by $`h` reads a
+field in the rescaled normal coordinate $`w = y / h`, $`y \in V`: for $`h > 0`, the mixed norm at
+scale $`h` is the mixed norm at scale one of the dilated field
+$`f \circ \operatorname{normalDilation}(V, h)`, that is, the unweighted mixed norm
+$`\sum_{a + b \le j} \|\nabla^a \partial_w^b v\|_2` of the rescaled field $`v` against
+$`d\mathrm{vol}\, dw` ({forward}`Submodule.mixedSemiclassicalSobolevNorm_eq_comp_normalDilation`).
 
 At scale one the mixed norm is equivalent to the ordinary Sobolev norm
-`∑_{n ≤ j} ‖Dⁿ f‖₂`, with constants depending only on `j`
-(`Submodule.memLp_iteratedFDeriv_and_semiclassicalSobolevNorm_one_le`,
-`Submodule.mixedSemiclassicalSobolevNorm_one_le_mul_semiclassicalSobolevNorm_one`). Together with
-the dilation identity, the mixed norm at scale `h` is equivalent to the Sobolev norm of the dilated
-field, with the same constants
-(`Submodule.memLp_iteratedFDeriv_comp_normalDilation_and_semiclassicalSobolevNorm_le`,
-`Submodule.memLp_mixedIteratedFDeriv_and_mixedSemiclassicalSobolevNorm_le_of_comp_normalDilation`).
-This gives the **Sobolev embedding uniformly in the scale**: if `2j > dim E`,
-then `|f(x)| ≤ C ‖f‖_{j,h,V}` for every real-valued `f` of class `Cʲ` whose mixed derivatives
-through total order `j` are square integrable, and every `h > 0`, with `C` independent of `h`
-(`Submodule.exists_norm_le_mul_mixedSemiclassicalSobolevNorm`). This is the pointwise control
-of real-valued functions in the tube norms; the volume normalization `h^(-dim V / 2)` is the one
-that makes it uniform.
+$`\sum_{n \le j} \|D^n f\|_2`, with constants depending only on $`j`
+({forward}`Submodule.memLp_iteratedFDeriv_and_semiclassicalSobolevNorm_one_le`,
+{forward}`Submodule.mixedSemiclassicalSobolevNorm_one_le_mul_semiclassicalSobolevNorm_one`).
+Together with the dilation identity, the mixed norm at scale $`h` is equivalent to the Sobolev norm
+of the dilated field, with the same constants
+({forward}`Submodule.memLp_iteratedFDeriv_comp_normalDilation_and_semiclassicalSobolevNorm_le`,
+{forward}`Submodule.memLp_mixedIteratedFDeriv_and_mixedSemiclassicalSobolevNorm_le_of_comp_normalDilation`).
+This gives the *Sobolev embedding uniformly in the scale*: if $`2j > \dim E`, then
+$`|f(x)| \le C \|f\|_{j,h,V}` for every real-valued $`f` of class $`C^j` whose mixed derivatives
+through total order $`j` are square integrable, and every $`h > 0`, with $`C` independent of $`h`
+({forward}`Submodule.exists_norm_le_mul_mixedSemiclassicalSobolevNorm`). This is the pointwise
+control of real-valued functions in the tube norms; the volume normalization $`h^{-\dim V / 2}` is
+the one that makes it uniform.
 
-**Derivatives.** A horizontal derivative is bounded from order `j + 1` to order `j` with no loss
-in `h`, `‖∂_e f‖_{j,h,V} ≤ ‖e‖ ‖f‖_{j+1,h,V}` for `e ∈ Vᗮ`
-(`Submodule.mixedSemiclassicalSobolevNorm_fderiv_apply_le_of_mem_orthogonal`), while a normal
-derivative costs one factor of the scale, `h ‖∂_v f‖_{j,h,V} ≤ ‖v‖ ‖f‖_{j+1,h,V}` for `v ∈ V`
-(`Submodule.mul_mixedSemiclassicalSobolevNorm_fderiv_apply_le_of_mem`). These are the graph
-derivatives `(h ∂_ν, ∇)` of the tube spaces; on the isotropic semiclassical norms of
-`TauCeti.semiclassicalSobolevNorm` every derivative costs a factor `h`. Conversely they control
-the next order: for orthonormal bases `(bᵢ)` of `V` and `(cₗ)` of `Vᗮ`,
-`‖f‖_{j+1,h,V} ≤ ‖f‖_{0,h,V} + ∑ᵢ ‖h ∂_{bᵢ} f‖_{j,h,V} + ∑ₗ ‖∂_{cₗ} f‖_{j,h,V}`
-(`Submodule.mixedSemiclassicalSobolevNorm_succ_le_add_sum`), from the expansion of the last slot
-of each mixed derivative in the basis (`Submodule.lpNorm_mixedIteratedFDeriv_succ_le_sum_of_le`,
-`Submodule.lpNorm_mixedIteratedFDeriv_succ_succ_le_sum`). With the monotonicity of the mixed norms
-in the order (`Submodule.mixedSemiclassicalSobolevNorm_le_mixedSemiclassicalSobolevNorm_of_le`),
-this is what the commutator induction of
-`TauCeti.Analysis.Sobolev.Semiclassical.CommutatorInduction` needs to raise an estimate at level
-zero to every mixed norm.
+*Derivatives.* A horizontal derivative is bounded from order $`j + 1` to order $`j` with no loss in
+$`h`, $`\|\partial_e f\|_{j,h,V} \le \|e\| \|f\|_{j+1,h,V}` for $`e \in V^\perp`
+({forward}`Submodule.mixedSemiclassicalSobolevNorm_fderiv_apply_le_of_mem_orthogonal`), while a
+normal derivative costs one factor of the scale,
+$`h \|\partial_v f\|_{j,h,V} \le \|v\| \|f\|_{j+1,h,V}` for $`v \in V`
+({forward}`Submodule.mul_mixedSemiclassicalSobolevNorm_fderiv_apply_le_of_mem`). These are the graph
+derivatives $`(h \partial_\nu, \nabla)` of the tube spaces; on the isotropic semiclassical norms of
+{name}`TauCeti.semiclassicalSobolevNorm` every derivative costs a factor $`h`. Conversely they
+control the next order: for orthonormal bases $`(b_i)` of $`V` and $`(c_l)` of $`V^\perp`,
+$`\|f\|_{j+1,h,V} \le \|f\|_{0,h,V} + \sum_i \|h \partial_{b_i} f\|_{j,h,V} + \sum_l \|\partial_{c_l} f\|_{j,h,V}`
+({forward}`Submodule.mixedSemiclassicalSobolevNorm_succ_le_add_sum`), from the expansion of the last
+slot of each mixed derivative in the basis
+({forward}`Submodule.lpNorm_mixedIteratedFDeriv_succ_le_sum_of_le`,
+{forward}`Submodule.lpNorm_mixedIteratedFDeriv_succ_succ_le_sum`). With the monotonicity of the
+mixed norms in the order
+({forward}`Submodule.mixedSemiclassicalSobolevNorm_le_mixedSemiclassicalSobolevNorm_of_le`), this is
+what the commutator induction of
+{module -checked}`TauCeti.Analysis.Sobolev.Semiclassical.CommutatorInduction` needs to raise an
+estimate at level zero to every mixed norm.
 
-**Multiplication.** The mixed derivatives of `f ∘ normalDilation V h` are square integrable
-exactly when those of `f` are (`Submodule.memLp_mixedIteratedFDeriv_comp_normalDilation_iff`), and
-the dilation commutes with products, so estimates for the Sobolev norm at scale one transfer to the
-mixed norms with constants independent of `h`:
+*Multiplication.* The mixed derivatives of $`f \circ \operatorname{normalDilation}(V, h)` are square
+integrable exactly when those of $`f` are
+({forward}`Submodule.memLp_mixedIteratedFDeriv_comp_normalDilation_iff`), and the dilation commutes
+with products, so estimates for the Sobolev norm at scale one transfer to the mixed norms with
+constants independent of $`h`:
 
-* the **algebra estimate**: if `2j > dim E`, then `‖f g‖_{j,h,V} ≤ C ‖f‖_{j,h,V} ‖g‖_{j,h,V}` for
-  real-valued `f`, `g` (`Submodule.exists_mixedSemiclassicalSobolevNorm_mul_le`);
-* **multipliers**: multiplication by a scalar function `g` with the mixed bounds
-  `h ^ (n - a) ‖∂^{a, n - a} g‖ ≤ B` for `a ≤ n ≤ j`, such as a cutoff varying on the scale `h`
-  in the normal directions and on the scale one in the horizontal directions (along the tube), is
-  bounded,
-  `‖g • f‖_{j,h,V} ≤ (j + 1)² 8ʲ B ‖f‖_{j,h,V}`, in every dimension and for every `j`
-  (`Submodule.mixedSemiclassicalSobolevNorm_smul_le_of_le_left`; with the roles of the two
-  factors exchanged, `Submodule.mixedSemiclassicalSobolevNorm_smul_le_of_le_right`), and so is an
+* the *algebra estimate*: if $`2j > \dim E`, then
+  $`\|f g\|_{j,h,V} \le C \|f\|_{j,h,V} \|g\|_{j,h,V}` for real-valued $`f`, $`g`
+  ({forward}`Submodule.exists_mixedSemiclassicalSobolevNorm_mul_le`);
+* *multipliers*: multiplication by a scalar function $`g` with the mixed bounds
+  $`h^{n - a} \|\partial^{a, n - a} g\| \le B` for $`a \le n \le j`, such as a cutoff varying on the
+  scale $`h` in the normal directions and on the scale one in the horizontal directions (along the
+  tube), is bounded, $`\|g \cdot f\|_{j,h,V} \le (j + 1)^2 8^j B \|f\|_{j,h,V}`, in every dimension
+  and for every $`j` ({forward}`Submodule.mixedSemiclassicalSobolevNorm_smul_le_of_le_left`; with
+  the roles of the two factors exchanged,
+  {forward}`Submodule.mixedSemiclassicalSobolevNorm_smul_le_of_le_right`), and so is an
   operator-valued multiplier with such bounds, such as a change of frame
-  (`Submodule.mixedSemiclassicalSobolevNorm_clm_apply_le_of_le_left`);
-* **gauge equivalence**: for a gauge transformation `u`, `‖u‖ = 1`, with these bounds, the inverse
-  `ū` has the same bounds, so `‖f‖_{j,h,V} ≤ (j + 1)² 8ʲ B ‖u • f‖_{j,h,V}`
-  (`Submodule.mixedSemiclassicalSobolevNorm_le_mul_smul_of_norm_eq_one`).
+  ({forward}`Submodule.mixedSemiclassicalSobolevNorm_clm_apply_le_of_le_left`);
+* *gauge equivalence*: for a gauge transformation $`u`, $`\|u\| = 1`, with these bounds, the inverse
+  {forward_lean}`ū` has the same bounds, so
+  $`\|f\|_{j,h,V} \le (j + 1)^2 8^j B \|u \cdot f\|_{j,h,V}`
+  ({forward}`Submodule.mixedSemiclassicalSobolevNorm_le_mul_smul_of_norm_eq_one`).
 
 The algebra estimate is the uniform one of the isotropic semiclassical norms,
-`TauCeti.exists_semiclassicalSobolevNorm_mul_le`, at scale one, and the multiplier bounds are
-`TauCeti.semiclassicalSobolevNorm_smul_le_of_le_left`,
-`TauCeti.semiclassicalSobolevNorm_smul_le_of_le_right` and
-`TauCeti.semiclassicalSobolevNorm_clm_apply_le_of_le_left` at scale one, applied to the normally
-dilated fields.
+{name}`TauCeti.exists_semiclassicalSobolevNorm_mul_le`, at scale one, and the multiplier bounds are
+{name}`TauCeti.semiclassicalSobolevNorm_smul_le_of_le_left`,
+{name}`TauCeti.semiclassicalSobolevNorm_smul_le_of_le_right` and
+{name}`TauCeti.semiclassicalSobolevNorm_clm_apply_le_of_le_left` at scale one, applied to the
+normally dilated fields.
 
-**Isometries.** A linear isometry carrying the normal subspace `V` onto `W` carries the mixed norm
-along `V` to that along `W` (`Submodule.mixedSemiclassicalSobolevNorm_comp_linearIsometryEquiv`),
-so a tube may be read in any orthonormal coordinates adapted to it. When every direction is normal,
-`V = ⊤`, the mixed norm is the isotropic semiclassical norm
-(`Submodule.mixedSemiclassicalSobolevNorm_top`).
+*Isometries.* A linear isometry carrying the normal subspace $`V` onto $`W` carries the mixed norm
+along $`V` to that along $`W`
+({forward}`Submodule.mixedSemiclassicalSobolevNorm_comp_linearIsometryEquiv`), so a tube may be read
+in any orthonormal coordinates adapted to it. When every direction is normal, $`V = \top`, the mixed
+norm is the isotropic semiclassical norm ({forward}`Submodule.mixedSemiclassicalSobolevNorm_top`).
 
-The norms assume that `E` is finite-dimensional and `V` has an orthogonal projection. A product
-tube model `base × fibre` is the case `E = WithLp 2 (base × fibre)` with `V` the fibre; the inner
-product space is needed for the Sobolev embedding, which the sup norm of a plain product does not
-carry.
+The norms assume that $`E` is finite-dimensional and $`V` has an orthogonal projection. A product
+tube model $`\operatorname{base} \times \operatorname{fibre}` is the case
+$`E = \operatorname{WithLp}(2, \operatorname{base} \times \operatorname{fibre})` with $`V` the
+fibre; the inner product space is needed for the Sobolev embedding, which the sup norm of a plain
+product does not carry.
 
 ## Main definitions
 
-* `Submodule.mixedSemiclassicalSobolevNorm V j h f`: the mixed norm `‖f‖_{j,h,V}`.
+* {forward}`Submodule.mixedSemiclassicalSobolevNorm` applied to $`V`, $`j`, $`h`, $`f`: the mixed
+  norm $`\|f\|_{j,h,V}`.
 
 ## Main results
 
-* `Submodule.mixedSemiclassicalSobolevNorm_comp_linearIsometryEquiv`: invariance under linear
-  isometries carrying one normal subspace onto another.
-* `Submodule.mixedSemiclassicalSobolevNorm_top`: along the whole space the mixed norm is the
-  isotropic semiclassical norm.
-* `Submodule.lpNorm_comp_normalDilation`: the change of variables under the normal dilation.
-* `Submodule.mixedSemiclassicalSobolevNorm_add_le`: the triangle inequality for the mixed norm.
-* `Submodule.mixedSemiclassicalSobolevNorm_eq_comp_normalDilation`: the mixed norm at scale `h` is
-  the unscaled mixed norm of the normally dilated field.
-* `Submodule.exists_norm_le_mul_mixedSemiclassicalSobolevNorm`: the Sobolev embedding, uniformly in
-  `h`.
-* `Submodule.mixedSemiclassicalSobolevNorm_fderiv_apply_le_of_mem_orthogonal`,
-  `Submodule.mul_mixedSemiclassicalSobolevNorm_fderiv_apply_le_of_mem`: horizontal derivatives are
-  unscaled, normal derivatives cost a factor `h`.
-* `Submodule.mixedSemiclassicalSobolevNorm_succ_le_add_sum`: the order `j + 1` from the order `0`
-  and the order `j` of the graph derivatives.
-* `Submodule.exists_mixedSemiclassicalSobolevNorm_mul_le`: the algebra estimate, uniformly in `h`.
-* `Submodule.mixedSemiclassicalSobolevNorm_smul_le_of_le_left`,
-  `Submodule.mixedSemiclassicalSobolevNorm_smul_le_of_le_right`,
-  `Submodule.mixedSemiclassicalSobolevNorm_clm_apply_le_of_le_left`: multipliers with mixed
+* {forward}`Submodule.mixedSemiclassicalSobolevNorm_comp_linearIsometryEquiv`: invariance under
+  linear isometries carrying one normal subspace onto another.
+* {forward}`Submodule.mixedSemiclassicalSobolevNorm_top`: along the whole space the mixed norm is
+  the isotropic semiclassical norm.
+* {forward}`Submodule.lpNorm_comp_normalDilation`: the change of variables under the normal
+  dilation.
+* {forward}`Submodule.mixedSemiclassicalSobolevNorm_add_le`: the triangle inequality for the mixed
+  norm.
+* {forward}`Submodule.mixedSemiclassicalSobolevNorm_eq_comp_normalDilation`: the mixed norm at scale
+  $`h` is the unscaled mixed norm of the normally dilated field.
+* {forward}`Submodule.exists_norm_le_mul_mixedSemiclassicalSobolevNorm`: the Sobolev embedding,
+  uniformly in $`h`.
+* {forward}`Submodule.mixedSemiclassicalSobolevNorm_fderiv_apply_le_of_mem_orthogonal`,
+  {forward}`Submodule.mul_mixedSemiclassicalSobolevNorm_fderiv_apply_le_of_mem`: horizontal
+  derivatives are unscaled, normal derivatives cost a factor $`h`.
+* {forward}`Submodule.mixedSemiclassicalSobolevNorm_succ_le_add_sum`: the order $`j + 1` from the
+  order $`0` and the order $`j` of the graph derivatives.
+* {forward}`Submodule.exists_mixedSemiclassicalSobolevNorm_mul_le`: the algebra estimate, uniformly
+  in $`h`.
+* {forward}`Submodule.mixedSemiclassicalSobolevNorm_smul_le_of_le_left`,
+  {forward}`Submodule.mixedSemiclassicalSobolevNorm_smul_le_of_le_right`,
+  {forward}`Submodule.mixedSemiclassicalSobolevNorm_clm_apply_le_of_le_left`: multipliers with mixed
   semiclassical bounds.
-* `Submodule.mixedSemiclassicalSobolevNorm_le_mul_smul_of_norm_eq_one`: gauge equivalence.
+* {forward}`Submodule.mixedSemiclassicalSobolevNorm_le_mul_smul_of_norm_eq_one`: gauge equivalence.
 
 ## References
 
-* C. H. Taubes, *Gr ⇒ SW: from pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: from pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
-* C. H. Taubes, *Seiberg–Witten and Gromov invariants for symplectic 4-manifolds*, First
+* C. H. Taubes, _Seiberg–Witten and Gromov invariants for symplectic 4-manifolds_, First
   International Press Lecture Series 2 (2000).
 -/
 
@@ -170,11 +186,12 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] (V : Submodule ℝ E)
   [V.HasOrthogonalProjection]
 
-/-! ### `Lᵖ` bounds on mixed derivatives -/
+/-! ### $`L^p` bounds on mixed derivatives -/
 
 variable [MeasurableSpace E] {p : ℝ≥0∞} {μ : Measure E}
 
-/-- If the `n`-th derivative of `f` is in `Lᵖ`, so is every mixed derivative of total order `n`. -/
+/-- If the {lean}`n`-th derivative of {lean}`f` is in $`L^p`, so is every mixed derivative of total
+order {lean}`n`. -/
 theorem memLp_mixedIteratedFDeriv {n : ℕ} {f : E → F} (hD : MemLp (iteratedFDeriv ℝ n f) p μ)
     (a : ℕ) : MemLp (V.mixedIteratedFDeriv n a f) p μ :=
   hD.of_le (((ContinuousMultilinearMap.compContinuousLinearMapL fun i : Fin n ↦
@@ -183,17 +200,17 @@ theorem memLp_mixedIteratedFDeriv {n : ℕ} {f : E → F} (hD : MemLp (iteratedF
       simp only [ContinuousMultilinearMap.compContinuousLinearMapL_apply, mixedIteratedFDeriv_def])
     (.of_forall fun x ↦ V.norm_mixedIteratedFDeriv_le n a f x)
 
-/-- The mixed derivatives of total order `n ≤ j` of a compactly supported function of class `Cʲ`
-are in every `Lᵖ`. -/
+/-- The mixed derivatives of total order $`n \le j` of a compactly supported function of class
+$`C^j` are in every $`L^p`. -/
 theorem memLp_mixedIteratedFDeriv_of_hasCompactSupport [OpensMeasurableSpace E]
     [IsFiniteMeasureOnCompacts μ] {j n : ℕ} (hn : n ≤ j) {f : E → F} (hf : ContDiff ℝ j f)
     (hc : HasCompactSupport f) (a : ℕ) : MemLp (V.mixedIteratedFDeriv n a f) p μ :=
   V.memLp_mixedIteratedFDeriv (hf.memLp_iteratedFDeriv_of_hasCompactSupport (by exact_mod_cast hn)
     hc) a
 
-/-- The `Lᵖ` norms of the mixed derivatives of a normal derivative:
-`‖∂^{a, n - a} (∂_v f)‖_p ≤ ‖v‖ ‖∂^{a, n + 1 - a} f‖_p` for `a ≤ n`, `f` of class `Cⁿ⁺¹` and
-`v ∈ V`. -/
+/-- The $`L^p` norms of the mixed derivatives of a normal derivative:
+$`\|\partial^{a, n - a} (\partial_v f)\|_p \le \|v\| \|\partial^{a, n + 1 - a} f\|_p` for
+$`a \le n`, {lean}`f` of class $`C^{n+1}` and $`v \in V`. -/
 theorem lpNorm_mixedIteratedFDeriv_fderiv_apply_le_of_mem {n a : ℕ} (ha : a ≤ n) {f : E → F}
     (hf : ContDiff ℝ (n + 1) f) (hm : MemLp (V.mixedIteratedFDeriv (n + 1) a f) p μ) {v : E}
     (hv : v ∈ V) :
@@ -203,9 +220,9 @@ theorem lpNorm_mixedIteratedFDeriv_fderiv_apply_le_of_mem {n a : ℕ} (ha : a �
     V.norm_mixedIteratedFDeriv_fderiv_apply_le_of_mem ha hf.contDiffAt hv).trans_eq ?_
   rw [lpNorm_const_smul_of_nonneg (norm_nonneg v), lpNorm_norm hm.aestronglyMeasurable]
 
-/-- The `Lᵖ` norms of the mixed derivatives of a horizontal derivative:
-`‖∂^{a, n - a} (∂_e f)‖_p ≤ ‖e‖ ‖∂^{a + 1, n - a} f‖_p` for `a ≤ n`, `f` of class `Cⁿ⁺¹` and
-`e ∈ Vᗮ`. -/
+/-- The $`L^p` norms of the mixed derivatives of a horizontal derivative:
+$`\|\partial^{a, n - a} (\partial_e f)\|_p \le \|e\| \|\partial^{a + 1, n - a} f\|_p` for
+$`a \le n`, {lean}`f` of class $`C^{n+1}` and {lean}`e ∈ Vᗮ`. -/
 theorem lpNorm_mixedIteratedFDeriv_fderiv_apply_le_of_mem_orthogonal {n a : ℕ} (ha : a ≤ n)
     {f : E → F} (hf : ContDiff ℝ (n + 1) f)
     (hm : MemLp (V.mixedIteratedFDeriv (n + 1) (a + 1) f) p μ) {e : E} (he : e ∈ Vᗮ) :
@@ -217,9 +234,10 @@ theorem lpNorm_mixedIteratedFDeriv_fderiv_apply_le_of_mem_orthogonal {n a : ℕ}
 
 variable [FiniteDimensional ℝ E] [BorelSpace E]
 
-/-- **The `Lᵖ` norm of the full derivative is bounded by those of the mixed derivatives.** For
-`1 ≤ p` and `f` of class `Cⁿ` whose mixed derivatives of total order `n` are in `Lᵖ`, `Dⁿ f` is in
-`Lᵖ` and `‖Dⁿ f‖_p ≤ ∑_{a ≤ n} (n choose a) ‖∂^{a, n - a} f‖_p`. -/
+/-- *The $`L^p` norm of the full derivative is bounded by those of the mixed derivatives.* For
+$`1 \le p` and {lean}`f` of class $`C^n` whose mixed derivatives of total order {lean}`n` are in
+$`L^p`, $`D^n f` is in $`L^p` and
+$`\|D^n f\|_p \le \sum_{a \le n} \binom{n}{a} \|\partial^{a, n - a} f\|_p`. -/
 theorem memLp_iteratedFDeriv_and_lpNorm_le (hp : 1 ≤ p) {n : ℕ} {f : E → F}
     (hf : ContDiff ℝ n f) (hm : ∀ a ≤ n, MemLp (V.mixedIteratedFDeriv n a f) p μ) :
     MemLp (iteratedFDeriv ℝ n f) p μ ∧ lpNorm (iteratedFDeriv ℝ n f) p μ ≤
@@ -237,10 +255,11 @@ theorem memLp_iteratedFDeriv_and_lpNorm_le (hp : 1 ≤ p) {n : ℕ} {f : E → F
     (sum_congr rfl fun a ha ↦ ?_)
   rw [lpNorm_const_smul_of_nonneg (Nat.cast_nonneg _), lpNorm_norm (hm' a ha).aestronglyMeasurable]
 
-/-- **The `Lᵖ` norm of a mixed derivative with a normal last slot is bounded by those of the
-normal derivatives.** For `1 ≤ p`, `a ≤ n`, `f` of class `Cⁿ⁺¹` and an orthonormal basis `b` of
-`V`, `‖∂^{a, n + 1 - a} f‖_p ≤ ∑ᵢ ‖∂^{a, n - a} (∂_{bᵢ} f)‖_p`. No integrability is assumed: if
-the left side is not in `Lᵖ`, its norm is `0`. -/
+/-- *The $`L^p` norm of a mixed derivative with a normal last slot is bounded by those of the normal
+derivatives.* For $`1 \le p`, $`a \le n`, {lean}`f` of class $`C^{n+1}` and an orthonormal basis
+{lean}`b` of {lean}`V`,
+$`\|\partial^{a, n + 1 - a} f\|_p \le \sum_i \|\partial^{a, n - a} (\partial_{b_i} f)\|_p`. No
+integrability is assumed: if the left side is not in $`L^p`, its norm is $`0`. -/
 theorem lpNorm_mixedIteratedFDeriv_succ_le_sum_of_le (hp : 1 ≤ p) {ι : Type*} [Fintype ι]
     {n a : ℕ} (ha : a ≤ n) {f : E → F} (hf : ContDiff ℝ (n + 1) f) (b : OrthonormalBasis ι ℝ V) :
     lpNorm (V.mixedIteratedFDeriv (n + 1) a f) p μ ≤
@@ -252,9 +271,10 @@ theorem lpNorm_mixedIteratedFDeriv_succ_le_sum_of_le (hp : 1 ≤ p) {ι : Type*}
       hf.contDiffAt (b i).property).trans_eq (by rw [Submodule.norm_coe, b.norm_eq_one, one_mul]))
     (.of_forall fun x ↦ V.norm_mixedIteratedFDeriv_succ_le_sum_of_le ha hf.contDiffAt b)
 
-/-- **The `Lᵖ` norm of the horizontal mixed derivative is bounded by those of the horizontal
-derivatives.** For `1 ≤ p`, `f` of class `Cⁿ⁺¹` and an orthonormal basis `c` of `Vᗮ`,
-`‖∂^{n + 1, 0} f‖_p ≤ ∑ₗ ‖∂^{n, 0} (∂_{cₗ} f)‖_p`. No integrability is assumed. -/
+/-- *The $`L^p` norm of the horizontal mixed derivative is bounded by those of the horizontal
+derivatives.* For $`1 \le p`, {lean}`f` of class $`C^{n+1}` and an orthonormal basis {lean}`c` of
+{lean}`Vᗮ`, $`\|\partial^{n + 1, 0} f\|_p \le \sum_l \|\partial^{n, 0} (\partial_{c_l} f)\|_p`. No
+integrability is assumed. -/
 theorem lpNorm_mixedIteratedFDeriv_succ_succ_le_sum (hp : 1 ≤ p) {κ : Type*} [Fintype κ]
     {n : ℕ} {f : E → F} (hf : ContDiff ℝ (n + 1) f) (c : OrthonormalBasis κ ℝ Vᗮ) :
     lpNorm (V.mixedIteratedFDeriv (n + 1) (n + 1) f) p μ ≤
@@ -269,32 +289,32 @@ theorem lpNorm_mixedIteratedFDeriv_succ_succ_le_sum (hp : 1 ≤ p) {κ : Type*} 
 
 /-! ### The mixed norm -/
 
-/-- The **mixed semiclassical Sobolev norm** of order `j` at scale `h` along the normal subspace
-`V`,
+/-- The *mixed semiclassical Sobolev norm* of order {lean}`j` at scale {lean}`h` along the normal
+subspace {lean}`V`,
 
-`‖f‖_{j,h,V} = h^(-dim V / 2) ∑_{n ≤ j} ∑_{a ≤ n} h^(n - a) ‖∂^{a, n - a} f‖₂`:
+$`\|f\|_{j,h,V} = h^{-\dim V / 2} \sum_{n \le j} \sum_{a \le n} h^{n - a} \|\partial^{a, n - a} f\|_2`:
 
-the `L²` norms of the mixed derivatives through total order `j`, each normal derivative weighted
-by `h` and each horizontal one unweighted, against the volume normalized by the normal volume
-`h^(dim V)`. For `h > 0` it is the unweighted mixed norm of the normally
-dilated field `f ∘ normalDilation V h`
-(`Submodule.mixedSemiclassicalSobolevNorm_eq_comp_normalDilation`).
+the $`L^2` norms of the mixed derivatives through total order {lean}`j`, each normal derivative
+weighted by {lean}`h` and each horizontal one unweighted, against the volume normalized by the
+normal volume $`h^{\dim V}`. For $`h > 0` it is the unweighted mixed norm of the normally dilated
+field {lean}`f ∘ normalDilation V h`
+({forward}`Submodule.mixedSemiclassicalSobolevNorm_eq_comp_normalDilation`).
 
-The value is meaningful only when the mixed derivatives are in `L²`: `lpNorm` is `0` on a function
-outside `L²`. -/
+The value is meaningful only when the mixed derivatives are in $`L^2`: {name}`lpNorm` is $`0` on a
+function outside $`L^2`. -/
 def mixedSemiclassicalSobolevNorm (j : ℕ) (h : ℝ) (f : E → F) : ℝ :=
   h ^ (-(finrank ℝ V : ℝ) / 2) * ∑ n ∈ range (j + 1), ∑ a ∈ range (n + 1),
     h ^ (n - a) * lpNorm (V.mixedIteratedFDeriv n a f) 2 volume
 
-/-- The defining formula of the mixed norm, valid at every scale `h`. -/
+/-- The defining formula of the mixed norm, valid at every scale {lean}`h`. -/
 theorem mixedSemiclassicalSobolevNorm_def (j : ℕ) (h : ℝ) (f : E → F) :
     V.mixedSemiclassicalSobolevNorm j h f =
       h ^ (-(finrank ℝ V : ℝ) / 2) * ∑ n ∈ range (j + 1), ∑ a ∈ range (n + 1),
         h ^ (n - a) * lpNorm (V.mixedIteratedFDeriv n a f) 2 volume :=
   (rfl)
 
-/-- At scale one the mixed norm is the sum of the `L²` norms of the mixed derivatives through
-total order `j`. -/
+/-- At scale one the mixed norm is the sum of the $`L^2` norms of the mixed derivatives through
+total order {lean}`j`. -/
 @[simp]
 theorem mixedSemiclassicalSobolevNorm_one (j : ℕ) (f : E → F) :
     V.mixedSemiclassicalSobolevNorm j 1 f = ∑ n ∈ range (j + 1), ∑ a ∈ range (n + 1),
@@ -311,8 +331,8 @@ theorem mixedSemiclassicalSobolevNorm_nonneg (j : ℕ) {h : ℝ} (hh : 0 ≤ h) 
   mul_nonneg (Real.rpow_nonneg hh _) (sum_nonneg fun _ _ ↦ sum_nonneg fun _ _ ↦
     mul_nonneg (pow_nonneg hh _) lpNorm_nonneg)
 
-/-- **The mixed norms increase with the order.** For `h ≥ 0` and `k ≤ l`,
-`‖f‖_{k,h,V} ≤ ‖f‖_{l,h,V}`. -/
+/-- *The mixed norms increase with the order.* For $`h \ge 0` and $`k \le l`,
+$`\|f\|_{k,h,V} \le \|f\|_{l,h,V}`. -/
 theorem mixedSemiclassicalSobolevNorm_le_mixedSemiclassicalSobolevNorm_of_le {k l : ℕ}
     (hkl : k ≤ l) {h : ℝ} (hh : 0 ≤ h) (f : E → F) :
     V.mixedSemiclassicalSobolevNorm k h f ≤ V.mixedSemiclassicalSobolevNorm l h f :=
@@ -326,7 +346,7 @@ theorem mixedSemiclassicalSobolevNorm_neg (j : ℕ) (h : ℝ) (f : E → F) :
     V.mixedSemiclassicalSobolevNorm j h (-f) = V.mixedSemiclassicalSobolevNorm j h f := by
   simp [mixedSemiclassicalSobolevNorm]
 
-/-- **Homogeneity of the mixed norm.** `‖c f‖_{j,h,V} = |c| ‖f‖_{j,h,V}`. -/
+/-- *Homogeneity of the mixed norm.* $`\|c f\|_{j,h,V} = |c| \|f\|_{j,h,V}`. -/
 theorem mixedSemiclassicalSobolevNorm_const_smul (j : ℕ) (h c : ℝ) (f : E → F) :
     V.mixedSemiclassicalSobolevNorm j h (c • f) =
       |c| * V.mixedSemiclassicalSobolevNorm j h f := by
@@ -334,9 +354,9 @@ theorem mixedSemiclassicalSobolevNorm_const_smul (j : ℕ) (h c : ℝ) (f : E �
     coe_nnNorm, Real.norm_eq_abs, mul_sum]
   exact sum_congr rfl fun n _ ↦ sum_congr rfl fun a _ ↦ by ring
 
-/-- **The triangle inequality for the mixed norm.** For `f`, `g` of class `Cʲ`, the mixed
-derivatives of `f` through total order `j` square integrable, and `h ≥ 0`,
-`‖f + g‖_{j,h,V} ≤ ‖f‖_{j,h,V} + ‖g‖_{j,h,V}`. -/
+/-- *The triangle inequality for the mixed norm.* For {lean}`f`, {lean}`g` of class $`C^j`, the
+mixed derivatives of {lean}`f` through total order {lean}`j` square integrable, and $`h \ge 0`,
+$`\|f + g\|_{j,h,V} \le \|f\|_{j,h,V} + \|g\|_{j,h,V}`. -/
 theorem mixedSemiclassicalSobolevNorm_add_le {j : ℕ} {f g : E → F} (hf : ContDiff ℝ j f)
     (hg : ContDiff ℝ j g) (hfm : ∀ n ≤ j, ∀ a ≤ n, MemLp (V.mixedIteratedFDeriv n a f) 2)
     {h : ℝ} (hh : 0 ≤ h) :
@@ -353,9 +373,9 @@ theorem mixedSemiclassicalSobolevNorm_add_le {j : ℕ} {f g : E → F} (hf : Con
   exact mul_le_mul_of_nonneg_left
     (lpNorm_add_le (hfm n hn a (Nat.lt_succ_iff.1 (mem_range.1 ha))) one_le_two) (pow_nonneg hh _)
 
-/-- **The triangle inequality for finite sums.** For functions `f i` of class `Cʲ` whose mixed
-derivatives through total order `j` are square integrable, and `h ≥ 0`,
-`‖∑ i ∈ s, f i‖_{j,h,V} ≤ ∑ i ∈ s, ‖f i‖_{j,h,V}`. -/
+/-- *The triangle inequality for finite sums.* For functions $`f(i)` of class $`C^j` whose mixed
+derivatives through total order {lean}`j` are square integrable, and $`h \ge 0`,
+$`\|\sum_{i \in s} f(i)\|_{j,h,V} \le \sum_{i \in s} \|f(i)\|_{j,h,V}`. -/
 theorem mixedSemiclassicalSobolevNorm_sum_le {ι : Type*} (s : Finset ι) {j : ℕ} {f : ι → E → F}
     (hf : ∀ i ∈ s, ContDiff ℝ j (f i))
     (hfm : ∀ i ∈ s, ∀ n ≤ j, ∀ a ≤ n, MemLp (V.mixedIteratedFDeriv n a (f i)) 2) {h : ℝ}
@@ -374,15 +394,16 @@ theorem mixedSemiclassicalSobolevNorm_sum_le {ι : Type*} (s : Finset ι) {j : �
     (lpNorm_sum_le (fun i hi ↦ hfm i hi n hn a (Nat.lt_succ_iff.1 (mem_range.1 ha))) one_le_two)
     (pow_nonneg hh _)
 
-/-- **Translation invariance of the mixed norm.** `‖f (· - c)‖_{j,h,V} = ‖f‖_{j,h,V}`. -/
+/-- *Translation invariance of the mixed norm.* $`\|f (\cdot - c)\|_{j,h,V} = \|f\|_{j,h,V}`. -/
 @[simp]
 theorem mixedSemiclassicalSobolevNorm_comp_sub (j : ℕ) (h : ℝ) (f : E → F) (c : E) :
     V.mixedSemiclassicalSobolevNorm j h (fun x ↦ f (x - c)) =
       V.mixedSemiclassicalSobolevNorm j h f := by
   simp only [mixedSemiclassicalSobolevNorm, mixedIteratedFDeriv_comp_sub, lpNorm_comp_sub_right]
 
-/-- **Invariance of the mixed norm under linear isometries.** For a linear isometry equivalence
-`L : E ≃ₗᵢ[ℝ] E'` carrying the normal subspace `V` onto `W`, `‖f ∘ L‖_{j,h,V} = ‖f‖_{j,h,W}`. -/
+/-- *Invariance of the mixed norm under linear isometries.* For a linear isometry equivalence
+{lean}`L : E ≃ₗᵢ[ℝ] E'` carrying the normal subspace {lean}`V` onto {lean}`W`,
+$`\|f \circ L\|_{j,h,V} = \|f\|_{j,h,W}`. -/
 theorem mixedSemiclassicalSobolevNorm_comp_linearIsometryEquiv {E' : Type*} [NormedAddCommGroup E']
     [InnerProductSpace ℝ E'] [FiniteDimensional ℝ E'] [MeasurableSpace E'] [BorelSpace E']
     (L : E ≃ₗᵢ[ℝ] E') {W : Submodule ℝ E'} (hW : V.map (L.toLinearEquiv : E →ₗ[ℝ] E') = W)
@@ -408,8 +429,8 @@ theorem mixedSemiclassicalSobolevNorm_comp_linearIsometryEquiv {E' : Type*} [Nor
       ← Function.comp_def G L, ← hme.eLpNorm_map_measure, hL.map_eq]
   simp only [mixedSemiclassicalSobolevNorm_def, hl, LinearEquiv.finrank_map_eq]
 
-/-- **The mixed norm along the whole space is the isotropic semiclassical norm.** When every
-direction is normal, `‖f‖_{j,h,⊤} = ‖f‖_{j,h}` (`TauCeti.semiclassicalSobolevNorm`). -/
+/-- *The mixed norm along the whole space is the isotropic semiclassical norm.* When every direction
+is normal, $`\|f\|_{j,h,\top} = \|f\|_{j,h}` ({name}`TauCeti.semiclassicalSobolevNorm`). -/
 @[simp]
 theorem mixedSemiclassicalSobolevNorm_top (j : ℕ) (h : ℝ) (f : E → F) :
     (⊤ : Submodule ℝ E).mixedSemiclassicalSobolevNorm j h f =
@@ -423,9 +444,10 @@ theorem mixedSemiclassicalSobolevNorm_top (j : ℕ) (h : ℝ) (f : E → F) :
     · simp at ha
     · simp [funext (mixedIteratedFDeriv_top_eq_zero_of_pos hn a.succ_pos f)]
 
-/-- **Change of variables under the normal dilation.** Composing with the normal dilation by
-`h > 0` multiplies `Lᵖ` norms against an additive Haar measure by `h^(-dim V / p)`. The exponent
-is `-dim V / p.toReal`, which is `0` at `p = 0` and `p = ∞`, where the factor is thus `1`. -/
+/-- *Change of variables under the normal dilation.* Composing with the normal dilation by $`h > 0`
+multiplies $`L^p` norms against an additive Haar measure by $`h^{-\dim V / p}`. The exponent is
+$`-\dim V / p`, with $`p` converted to a real number by {name}`ENNReal.toReal`, which is $`0` at
+$`p = 0` and $`p = \infty`, where the factor is thus $`1`. -/
 theorem lpNorm_comp_normalDilation {G : Type*} [NormedAddCommGroup G] [μ.IsAddHaarMeasure]
     (u : E → G) {h : ℝ} (hh : 0 < h) :
     lpNorm (u ∘ V.normalDilation h) p μ =
@@ -436,9 +458,9 @@ theorem lpNorm_comp_normalDilation {G : Type*} [NormedAddCommGroup G] [μ.IsAddH
   rw [← V.coeFn_normalDilationEquiv hh.ne', Measure.lpNorm_comp_continuousLinearEquiv,
     V.det_normalDilationEquiv hh.ne', hval]
 
-/-- **Integrability of the mixed derivatives under the normal dilation.** For `t ≠ 0` and an
-additive Haar measure, the mixed derivative of order `(a, n - a)` of `f ∘ normalDilation V t` is in
-`Lᵖ` if and only if that of `f` is. -/
+/-- *Integrability of the mixed derivatives under the normal dilation.* For $`t \ne 0` and an
+additive Haar measure, the mixed derivative of order $`(a, n - a)` of {lean}`f ∘ normalDilation V t`
+is in $`L^p` if and only if that of {lean}`f` is. -/
 theorem memLp_mixedIteratedFDeriv_comp_normalDilation_iff [μ.IsAddHaarMeasure] (n a : ℕ)
     (f : E → F) {t : ℝ} (ht : t ≠ 0) :
     MemLp (V.mixedIteratedFDeriv n a (f ∘ V.normalDilation t)) p μ ↔
@@ -458,10 +480,11 @@ theorem memLp_mixedIteratedFDeriv_comp_normalDilation_iff [μ.IsAddHaarMeasure] 
   rwa [hid] at this
 
 
-/-- **The mixed norm is the unscaled mixed norm of the normally dilated field.** For `h > 0`,
-`‖f‖_{j,h,V} = ‖f ∘ normalDilation V h‖_{j,1,V}`: in the normal coordinate rescaled by `h`, each
-normal derivative gains the factor `h` of its weight and the change of variables gains the volume
-normalization `h^(-dim V / 2)`. No smoothness of `f` is needed. -/
+/-- *The mixed norm is the unscaled mixed norm of the normally dilated field.* For $`h > 0`,
+$`\|f\|_{j,h,V} = \|f \circ \operatorname{normalDilation}(V, h)\|_{j,1,V}`: in the normal coordinate
+rescaled by {lean}`h`, each normal derivative gains the factor {lean}`h` of its weight and the
+change of variables gains the volume normalization $`h^{-\dim V / 2}`. No smoothness of {lean}`f` is
+needed. -/
 theorem mixedSemiclassicalSobolevNorm_eq_comp_normalDilation (j : ℕ) (f : E → F) {h : ℝ}
     (hh : 0 < h) :
     V.mixedSemiclassicalSobolevNorm j h f =
@@ -475,9 +498,9 @@ theorem mixedSemiclassicalSobolevNorm_eq_comp_normalDilation (j : ℕ) (f : E �
     ENNReal.toReal_ofNat]
   ring
 
-/-- **Comparison of scales.** For `0 < h ≤ 1`, multiplying the mixed norm at scale `h` by
-`h^(dim V / 2)` gives at most the unscaled mixed norm and at least `hʲ` times it:
-`hʲ ‖f‖_{j,1,V} ≤ h^(dim V / 2) ‖f‖_{j,h,V} ≤ ‖f‖_{j,1,V}`. -/
+/-- *Comparison of scales.* For $`0 < h \le 1`, multiplying the mixed norm at scale {lean}`h` by
+$`h^{\dim V / 2}` gives at most the unscaled mixed norm and at least $`h^j` times it:
+$`h^j \|f\|_{j,1,V} \le h^{\dim V / 2} \|f\|_{j,h,V} \le \|f\|_{j,1,V}`. -/
 theorem pow_mul_mixedSemiclassicalSobolevNorm_one_le_and_le (j : ℕ) {h : ℝ} (hh : 0 < h)
     (hh1 : h ≤ 1) (f : E → F) :
     h ^ j * V.mixedSemiclassicalSobolevNorm j 1 f ≤
@@ -498,9 +521,10 @@ theorem pow_mul_mixedSemiclassicalSobolevNorm_one_le_and_le (j : ℕ) {h : ℝ} 
   have := Nat.lt_succ_iff.1 (mem_range.1 hn)
   omega
 
-/-- **At scale one the mixed norm controls the Sobolev norm.** For `f` of class `Cʲ` whose mixed
-derivatives through total order `j` are square integrable, the derivatives of `f` through order
-`j` are square integrable and `∑_{n ≤ j} ‖Dⁿ f‖₂ ≤ 2ʲ ‖f‖_{j,1,V}`. -/
+/-- *At scale one the mixed norm controls the Sobolev norm.* For {lean}`f` of class $`C^j` whose
+mixed derivatives through total order {lean}`j` are square integrable, the derivatives of {lean}`f`
+through order {lean}`j` are square integrable and
+$`\sum_{n \le j} \|D^n f\|_2 \le 2^j \|f\|_{j,1,V}`. -/
 theorem memLp_iteratedFDeriv_and_semiclassicalSobolevNorm_one_le {j : ℕ} {f : E → F}
     (hf : ContDiff ℝ j f) (hm : ∀ n ≤ j, ∀ a ≤ n, MemLp (V.mixedIteratedFDeriv n a f) 2) :
     (∀ n ≤ j, MemLp (iteratedFDeriv ℝ n f) 2) ∧
@@ -516,8 +540,8 @@ theorem memLp_iteratedFDeriv_and_semiclassicalSobolevNorm_one_le {j : ℕ} {f : 
   calc (n.choose a : ℝ) ≤ 2 ^ n := by exact_mod_cast Nat.choose_le_two_pow n a
     _ ≤ 2 ^ j := pow_le_pow_right₀ one_le_two (Nat.lt_succ_iff.1 (mem_range.1 hn))
 
-/-- **At scale one the Sobolev norm controls the mixed norm.** For `f` whose derivatives through
-order `j` are square integrable, `‖f‖_{j,1,V} ≤ (j + 1) ∑_{n ≤ j} ‖Dⁿ f‖₂`. -/
+/-- *At scale one the Sobolev norm controls the mixed norm.* For {lean}`f` whose derivatives through
+order {lean}`j` are square integrable, $`\|f\|_{j,1,V} \le (j + 1) \sum_{n \le j} \|D^n f\|_2`. -/
 theorem mixedSemiclassicalSobolevNorm_one_le_mul_semiclassicalSobolevNorm_one {j : ℕ} {f : E → F}
     (hm : ∀ n ≤ j, MemLp (iteratedFDeriv ℝ n f) 2) :
     V.mixedSemiclassicalSobolevNorm j 1 f ≤
@@ -535,10 +559,11 @@ theorem mixedSemiclassicalSobolevNorm_one_le_mul_semiclassicalSobolevNorm_one {j
         refine mul_le_mul_of_nonneg_right ?_ lpNorm_nonneg
         exact_mod_cast Nat.succ_le_succ hn
 
-/-- **The mixed norm at scale `h` controls the Sobolev norm of the dilated field.** For `h > 0`
-and `u` of class `Cʲ` whose mixed derivatives through total order `j` are square integrable, the
-derivatives of `u ∘ normalDilation V h` through order `j` are square integrable and
-`∑_{n ≤ j} ‖Dⁿ (u ∘ normalDilation V h)‖₂ ≤ 2ʲ ‖u‖_{j,h,V}`. -/
+/-- *The mixed norm at scale {lean}`h` controls the Sobolev norm of the dilated field.* For $`h > 0`
+and {lean}`u` of class $`C^j` whose mixed derivatives through total order {lean}`j` are square
+integrable, the derivatives of {lean}`u ∘ normalDilation V h` through order {lean}`j` are square
+integrable and
+$`\sum_{n \le j} \|D^n (u \circ \operatorname{normalDilation}(V, h))\|_2 \le 2^j \|u\|_{j,h,V}`. -/
 theorem memLp_iteratedFDeriv_comp_normalDilation_and_semiclassicalSobolevNorm_le {j : ℕ}
     {u : E → F} (hu : ContDiff ℝ j u)
     (hum : ∀ n ≤ j, ∀ a ≤ n, MemLp (V.mixedIteratedFDeriv n a u) 2) {h : ℝ} (hh : 0 < h) :
@@ -550,10 +575,12 @@ theorem memLp_iteratedFDeriv_comp_normalDilation_and_semiclassicalSobolevNorm_le
     (hu.comp (V.normalDilation h).contDiff) fun n hn a ha ↦
       (V.memLp_mixedIteratedFDeriv_comp_normalDilation_iff n a u hh.ne').2 (hum n hn a ha)
 
-/-- **The Sobolev norm of the dilated field controls the mixed norm at scale `h`.** For `h > 0`
-and `φ` such that the derivatives of `φ ∘ normalDilation V h` through order `j` are square
-integrable, the mixed derivatives of `φ` through total order `j` are square integrable and
-`‖φ‖_{j,h,V} ≤ (j + 1) ∑_{n ≤ j} ‖Dⁿ (φ ∘ normalDilation V h)‖₂`. -/
+/-- *The Sobolev norm of the dilated field controls the mixed norm at scale {lean}`h`.* For $`h > 0`
+and {lean}`φ` such that the derivatives of {lean}`φ ∘ normalDilation V h` through order {lean}`j`
+are square integrable, the mixed derivatives of {lean}`φ` through total order {lean}`j` are square
+integrable and
+$`\|\varphi\|_{j,h,V} \le (j + 1) \sum_{n \le j} \|D^n (\varphi \circ \operatorname{normalDilation}(V, h))\|_2`.
+-/
 theorem memLp_mixedIteratedFDeriv_and_mixedSemiclassicalSobolevNorm_le_of_comp_normalDilation
     {j : ℕ} {φ : E → F} {h : ℝ} (hh : 0 < h)
     (hφ : ∀ n ≤ j, MemLp (iteratedFDeriv ℝ n (φ ∘ V.normalDilation h)) 2) :
@@ -565,10 +592,10 @@ theorem memLp_mixedIteratedFDeriv_and_mixedSemiclassicalSobolevNorm_le_of_comp_n
   rw [V.mixedSemiclassicalSobolevNorm_eq_comp_normalDilation j φ hh]
   exact V.mixedSemiclassicalSobolevNorm_one_le_mul_semiclassicalSobolevNorm_one hφ
 
-/-- **The Sobolev embedding for the mixed norms, uniformly in the scale.** If `2j > dim E`, there
-is a constant `C ≥ 0` such that for every `h > 0` and every real-valued function `f` of class
-`Cʲ` whose mixed derivatives through total order `j` are square integrable,
-`|f(x)| ≤ C ‖f‖_{j,h,V}` at every point. -/
+/-- *The Sobolev embedding for the mixed norms, uniformly in the scale.* If $`2j > \dim E`, there
+is a constant $`C \ge 0` such that for every $`h > 0` and every real-valued function $`f` of class
+$`C^j` whose mixed derivatives through total order {lean}`j` are square integrable,
+$`|f(x)| \le C \|f\|_{j,h,V}` at every point. -/
 theorem exists_norm_le_mul_mixedSemiclassicalSobolevNorm {j : ℕ} (hj : finrank ℝ E < 2 * j) :
     ∃ C, 0 ≤ C ∧ ∀ h : ℝ, 0 < h → ∀ f : E → ℝ, ContDiff ℝ j f →
       (∀ n ≤ j, ∀ a ≤ n, MemLp (V.mixedIteratedFDeriv n a f) 2) →
@@ -586,10 +613,11 @@ theorem exists_norm_le_mul_mixedSemiclassicalSobolevNorm {j : ℕ} (hj : finrank
     (mul_le_mul_of_nonneg_left hle hC)
 
 
-/-- **A horizontal derivative is bounded on the mixed norms, without loss in the scale.** For `f`
-of class `Cʲ⁺¹` whose mixed derivatives through total order `j + 1` are square integrable, a
-horizontal vector `e ∈ Vᗮ` and `h ≥ 0`, `‖∂_e f‖_{j,h,V} ≤ ‖e‖ ‖f‖_{j+1,h,V}`: horizontal
-derivatives are unscaled in the mixed norms. -/
+/-- *A horizontal derivative is bounded on the mixed norms, without loss in the scale.* For
+{lean}`f` of class $`C^{j+1}` whose mixed derivatives through total order $`j + 1` are square
+integrable, a horizontal vector {lean}`e ∈ Vᗮ` and $`h \ge 0`,
+$`\|\partial_e f\|_{j,h,V} \le \|e\| \|f\|_{j+1,h,V}`: horizontal derivatives are unscaled in the
+mixed norms. -/
 theorem mixedSemiclassicalSobolevNorm_fderiv_apply_le_of_mem_orthogonal {j : ℕ} {f : E → F}
     (hf : ContDiff ℝ (j + 1) f)
     (hm : ∀ n ≤ j + 1, ∀ a ≤ n, MemLp (V.mixedIteratedFDeriv n a f) 2) {h : ℝ} (hh : 0 ≤ h)
@@ -618,10 +646,10 @@ theorem mixedSemiclassicalSobolevNorm_fderiv_apply_le_of_mem_orthogonal {j : ℕ
   exact le_add_of_le_of_nonneg (sum_le_sum fun a ha ↦ hterm n hn a ha)
     (mul_nonneg (norm_nonneg e) (mul_nonneg (pow_nonneg hh _) lpNorm_nonneg))
 
-/-- **A normal derivative costs one factor of the scale.** For `f` of class `Cʲ⁺¹` whose mixed
-derivatives through total order `j + 1` are square integrable, a normal vector `v ∈ V` and
-`h ≥ 0`, `h ‖∂_v f‖_{j,h,V} ≤ ‖v‖ ‖f‖_{j+1,h,V}`: the operator `h ∂_v` is bounded from order
-`j + 1` to order `j`, uniformly in `h`. -/
+/-- *A normal derivative costs one factor of the scale.* For {lean}`f` of class $`C^{j+1}` whose
+mixed derivatives through total order $`j + 1` are square integrable, a normal vector $`v \in V` and
+$`h \ge 0`, $`h \|\partial_v f\|_{j,h,V} \le \|v\| \|f\|_{j+1,h,V}`: the operator $`h \partial_v` is
+bounded from order $`j + 1` to order {lean}`j`, uniformly in {lean}`h`. -/
 theorem mul_mixedSemiclassicalSobolevNorm_fderiv_apply_le_of_mem {j : ℕ} {f : E → F}
     (hf : ContDiff ℝ (j + 1) f)
     (hm : ∀ n ≤ j + 1, ∀ a ≤ n, MemLp (V.mixedIteratedFDeriv n a f) 2) {h : ℝ} (hh : 0 ≤ h)
@@ -651,9 +679,10 @@ theorem mul_mixedSemiclassicalSobolevNorm_fderiv_apply_le_of_mem {j : ℕ} {f : 
   exact le_add_of_le_of_nonneg (sum_le_sum fun a ha ↦ hterm n hn a ha)
     (mul_nonneg (norm_nonneg v) (mul_nonneg (pow_nonneg hh _) lpNorm_nonneg))
 
-/-- The weighted `L²` norms of the mixed derivatives of order `n + 1` are bounded by those of
-order `n` of the graph derivatives: a mixed derivative with a normal last slot gives up that slot
-to some `h ∂_{bᵢ}`, and the purely horizontal one gives up its last slot to some `∂_{cₗ}`. -/
+/-- The weighted $`L^2` norms of the mixed derivatives of order $`n + 1` are bounded by those of
+order {lean}`n` of the graph derivatives: a mixed derivative with a normal last slot gives up that
+slot to some $`h \partial_{b_i}`, and the purely horizontal one gives up its last slot to some
+$`\partial_{c_l}`. -/
 private theorem sum_mul_lpNorm_mixedIteratedFDeriv_succ_le {ι κ : Type*} [Fintype ι] [Fintype κ]
     (b : OrthonormalBasis ι ℝ V) (c : OrthonormalBasis κ ℝ Vᗮ) {n : ℕ} {f : E → F}
     (hf : ContDiff ℝ (n + 1) f) {h : ℝ} (hh : 0 ≤ h) :
@@ -685,14 +714,14 @@ private theorem sum_mul_lpNorm_mixedIteratedFDeriv_succ_le {ι κ : Type*} [Fint
       (fun a _ ↦ mul_nonneg (pow_nonneg hh _) lpNorm_nonneg) (self_mem_range_succ n)
     simpa only [Nat.sub_self, pow_zero, one_mul] using this
 
-/-- **The order `j + 1` from the graph derivatives.** For orthonormal bases `b` of `V` and `c` of
-`Vᗮ`, `f` of class `Cʲ⁺¹` and `h ≥ 0`,
+/-- *The order $`j + 1` from the graph derivatives.* For orthonormal bases {lean}`b` of {lean}`V`
+and {lean}`c` of {lean}`Vᗮ`, {lean}`f` of class $`C^{j+1}` and $`h \ge 0`,
 
-`‖f‖_{j+1,h,V} ≤ ‖f‖_{0,h,V} + ∑ᵢ ‖h ∂_{bᵢ} f‖_{j,h,V} + ∑ₗ ‖∂_{cₗ} f‖_{j,h,V}`:
+$`\|f\|_{j+1,h,V} \le \|f\|_{0,h,V} + \sum_i \|h \partial_{b_i} f\|_{j,h,V} + \sum_l \|\partial_{c_l} f\|_{j,h,V}`:
 
-the scaled normal derivatives `h ∂_{bᵢ}` and the unscaled horizontal derivatives `∂_{cₗ}` raise
-the order of the mixed norms by one. No integrability is assumed: a mixed derivative outside `L²`
-contributes `0` to the left side. -/
+the scaled normal derivatives $`h \partial_{b_i}` and the unscaled horizontal derivatives
+$`\partial_{c_l}` raise the order of the mixed norms by one. No integrability is assumed: a mixed
+derivative outside $`L^2` contributes $`0` to the left side. -/
 theorem mixedSemiclassicalSobolevNorm_succ_le_add_sum {ι κ : Type*} [Fintype ι] [Fintype κ]
     (b : OrthonormalBasis ι ℝ V) (c : OrthonormalBasis κ ℝ Vᗮ) {j : ℕ} {f : E → F}
     (hf : ContDiff ℝ (j + 1) f) {h : ℝ} (hh : 0 ≤ h) :
@@ -731,11 +760,11 @@ theorem mixedSemiclassicalSobolevNorm_succ_le_add_sum {ι κ : Type*} [Fintype �
 
 /-! ### Multiplication estimates -/
 
-/-- **The algebra estimate for the mixed norms, uniformly in the scale.** If `2j > dim E`, there
-is a constant `C ≥ 0` such that for every `h > 0` and all real-valued `f`, `g` of class `Cʲ` whose
-mixed derivatives through total order `j` are square integrable, the mixed derivatives of `f g`
-through total order `j` are square integrable and
-`‖f g‖_{j,h,V} ≤ C ‖f‖_{j,h,V} ‖g‖_{j,h,V}`. -/
+/-- *The algebra estimate for the mixed norms, uniformly in the scale.* If $`2j > \dim E`, there is
+a constant $`C \ge 0` such that for every $`h > 0` and all real-valued $`f`, $`g` of class $`C^j`
+whose mixed derivatives through total order {lean}`j` are square integrable, the mixed derivatives
+of $`f g` through total order {lean}`j` are square integrable and
+$`\|f g\|_{j,h,V} \le C \|f\|_{j,h,V} \|g\|_{j,h,V}`. -/
 theorem exists_mixedSemiclassicalSobolevNorm_mul_le {j : ℕ} (hj : finrank ℝ E < 2 * j) :
     ∃ C, 0 ≤ C ∧ ∀ h : ℝ, 0 < h → ∀ f g : E → ℝ, ContDiff ℝ j f → ContDiff ℝ j g →
       (∀ n ≤ j, ∀ a ≤ n, MemLp (V.mixedIteratedFDeriv n a f) 2) →
@@ -774,18 +803,19 @@ section Multiplier
 variable {j : ℕ} {h B : ℝ}
 
 omit [MeasurableSpace E] [FiniteDimensional ℝ E] [BorelSpace E] in
-/-- A bound `B` on the scaled mixed derivatives `h ^ (n - a) ‖∂^{a, n - a} g‖` for `a ≤ n ≤ j` is
-nonnegative, since at order zero it bounds `‖g‖`. -/
+/-- A bound {lean}`B` on the scaled mixed derivatives $`h^{n - a} \|\partial^{a, n - a} g\|` for
+$`a \le n \le j` is nonnegative, since at order zero it bounds $`\|g\|`. -/
 theorem nonneg_of_forall_pow_mul_norm_mixedIteratedFDeriv_le {g : E → F}
     (hB : ∀ n ≤ j, ∀ a ≤ n, ∀ x, h ^ (n - a) * ‖V.mixedIteratedFDeriv n a g x‖ ≤ B) : 0 ≤ B := by
   have := hB 0 (Nat.zero_le j) 0 le_rfl 0
   rw [Nat.sub_self, pow_zero, one_mul] at this
   exact (norm_nonneg _).trans this
 
-/-- Let `g` be of class `Cʲ` with mixed bounds `h ^ (n - a) ‖∂^{a, n - a} g‖ ≤ B` for
-`a ≤ n ≤ j`, and `δ` the normal dilation by `h > 0`. If the isotropic scale-one bounds
-`‖∂ⁱ (g ∘ δ)‖ ≤ 2ʲ B` give `‖φ ∘ δ‖_{j,1} ≤ (j + 1) 2ʲ (2ʲ B) ‖u ∘ δ‖_{j,1}`, then
-`‖φ‖_{j,h,V} ≤ (j + 1)² 8ʲ B ‖u‖_{j,h,V}`. -/
+/-- Let {lean}`g` be of class $`C^j` with mixed bounds $`h^{n - a} \|\partial^{a, n - a} g\| \le B`
+for $`a \le n \le j`, and $`\delta` the normal dilation by $`h > 0`. If the isotropic scale-one
+bounds $`\|\partial^i (g \circ \delta)\| \le 2^j B` give
+$`\|\varphi \circ \delta\|_{j,1} \le (j + 1) 2^j (2^j B) \|u \circ \delta\|_{j,1}`, then
+$`\|\varphi\|_{j,h,V} \le (j + 1)^2 8^j B \|u\|_{j,h,V}`. -/
 private theorem memLp_and_mixedSemiclassicalSobolevNorm_le_of_comp_normalDilation
     {G G' G'' : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] [NormedAddCommGroup G']
     [NormedSpace ℝ G'] [NormedAddCommGroup G''] [NormedSpace ℝ G''] {g : E → G''} {u : E → G}
@@ -822,16 +852,17 @@ private theorem memLp_and_mixedSemiclassicalSobolevNorm_le_of_comp_normalDilatio
 
 variable {𝕜 : Type*} [NormedField 𝕜] [NormedAlgebra ℝ 𝕜] [NormedSpace 𝕜 F] [IsScalarTower ℝ 𝕜 F]
 
-/-- **Multipliers with mixed semiclassical bounds.** Let `g` be a scalar function of class `Cʲ`
-whose mixed derivatives satisfy `h ^ (n - a) ‖∂^{a, n - a} g‖ ≤ B` everywhere for `a ≤ n ≤ j`,
-such as a cutoff or a gauge transformation varying on the scale `h` in the normal directions and on
-the scale one in the horizontal directions (along the tube). For `h > 0` and `f` of class `Cʲ`
-whose mixed derivatives through total order `j` are square integrable, the mixed derivatives of
-`g • f` through total order `j` are square integrable and
+/-- *Multipliers with mixed semiclassical bounds.* Let {lean}`g` be a scalar function of class
+$`C^j` whose mixed derivatives satisfy $`h^{n - a} \|\partial^{a, n - a} g\| \le B` everywhere for
+$`a \le n \le j`, such as a cutoff or a gauge transformation varying on the scale {lean}`h` in the
+normal directions and on the scale one in the horizontal directions (along the tube). For $`h > 0`
+and {lean}`f` of class $`C^j` whose mixed derivatives through total order {lean}`j` are square
+integrable, the mixed derivatives of $`g \cdot f` through total order {lean}`j` are square
+integrable and
 
-`‖g • f‖_{j,h,V} ≤ (j + 1)² 8ʲ B ‖f‖_{j,h,V}`.
+$`\|g \cdot f\|_{j,h,V} \le (j + 1)^2 8^j B \|f\|_{j,h,V}`.
 
-The constant depends only on `j` and `B`, not on `h`, `V` or the target. -/
+The constant depends only on {lean}`j` and {lean}`B`, not on {lean}`h`, {lean}`V` or the target. -/
 theorem mixedSemiclassicalSobolevNorm_smul_le_of_le_left {g : E → 𝕜} {f : E → F}
     (hg : ContDiff ℝ j g) (hf : ContDiff ℝ j f)
     (hfm : ∀ n ≤ j, ∀ a ≤ n, MemLp (V.mixedIteratedFDeriv n a f) 2) (hh : 0 < h)
@@ -843,12 +874,13 @@ theorem mixedSemiclassicalSobolevNorm_smul_le_of_le_left {g : E → 𝕜} {f : E
     fun hD ↦ TauCeti.semiclassicalSobolevNorm_smul_le_of_le_left
       (hg.comp (V.normalDilation h).contDiff) (hf.comp (V.normalDilation h).contDiff) hD one_pos
 
-/-- **Multiplication by a function with mixed semiclassical bounds.** Let `f` be of class `Cʲ`
-with `h ^ (n - a) ‖∂^{a, n - a} f‖ ≤ B` everywhere for `a ≤ n ≤ j`. For `h > 0` and a scalar
-function `g` of class `Cʲ` whose mixed derivatives through total order `j` are square integrable,
-the mixed derivatives of `g • f` through total order `j` are square integrable and
+/-- *Multiplication by a function with mixed semiclassical bounds.* Let {lean}`f` be of class $`C^j`
+with $`h^{n - a} \|\partial^{a, n - a} f\| \le B` everywhere for $`a \le n \le j`. For $`h > 0` and
+a scalar function {lean}`g` of class $`C^j` whose mixed derivatives through total order {lean}`j`
+are square integrable, the mixed derivatives of $`g \cdot f` through total order {lean}`j` are
+square integrable and
 
-`‖g • f‖_{j,h,V} ≤ (j + 1)² 8ʲ B ‖g‖_{j,h,V}`. -/
+$`\|g \cdot f\|_{j,h,V} \le (j + 1)^2 8^j B \|g\|_{j,h,V}`. -/
 theorem mixedSemiclassicalSobolevNorm_smul_le_of_le_right {g : E → 𝕜} {f : E → F}
     (hg : ContDiff ℝ j g) (hf : ContDiff ℝ j f)
     (hgm : ∀ n ≤ j, ∀ a ≤ n, MemLp (V.mixedIteratedFDeriv n a g) 2) (hh : 0 < h)
@@ -860,13 +892,13 @@ theorem mixedSemiclassicalSobolevNorm_smul_le_of_le_right {g : E → 𝕜} {f : 
     fun hD ↦ TauCeti.semiclassicalSobolevNorm_smul_le_of_le_right
       (hg.comp (V.normalDilation h).contDiff) (hf.comp (V.normalDilation h).contDiff) hD one_pos
 
-/-- **Operator-valued multipliers with mixed semiclassical bounds.** Let `A : E → F →L[ℝ] G` be of
-class `Cʲ` with `h ^ (n - a) ‖∂^{a, n - a} A‖ ≤ B` everywhere for `a ≤ n ≤ j`, such as a change of
-frame of a vector bundle over a tube. For `h > 0` and `f` of class `Cʲ` whose mixed derivatives
-through total order `j` are square integrable, the mixed derivatives of `y ↦ A y (f y)` through
-total order `j` are square integrable and
+/-- *Operator-valued multipliers with mixed semiclassical bounds.* Let {lean}`A : E → F →L[ℝ] G` be
+of class $`C^j` with $`h^{n - a} \|\partial^{a, n - a} A\| \le B` everywhere for $`a \le n \le j`,
+such as a change of frame of a vector bundle over a tube. For $`h > 0` and {lean}`f` of class $`C^j`
+whose mixed derivatives through total order {lean}`j` are square integrable, the mixed derivatives
+of {lean}`fun y ↦ A y (f y)` through total order {lean}`j` are square integrable and
 
-`‖A f‖_{j,h,V} ≤ (j + 1)² 8ʲ B ‖f‖_{j,h,V}`. -/
+$`\|A f\|_{j,h,V} \le (j + 1)^2 8^j B \|f\|_{j,h,V}`. -/
 theorem mixedSemiclassicalSobolevNorm_clm_apply_le_of_le_left {G : Type*} [NormedAddCommGroup G]
     [NormedSpace ℝ G] {A : E → F →L[ℝ] G} {f : E → F} (hA : ContDiff ℝ j A)
     (hf : ContDiff ℝ j f) (hfm : ∀ n ≤ j, ∀ a ≤ n, MemLp (V.mixedIteratedFDeriv n a f) 2)
@@ -886,17 +918,17 @@ section Gauge
 variable {𝕜 : Type*} [RCLike 𝕜] [NormedSpace 𝕜 F] [IsScalarTower ℝ 𝕜 F] {j : ℕ} {h B : ℝ}
 
 open ComplexConjugate in
-/-- **Gauge equivalence of the mixed norms.** Let `u` be a gauge transformation of class `Cʲ`, a
-function with `‖u‖ = 1` everywhere, whose mixed derivatives satisfy
-`h ^ (n - a) ‖∂^{a, n - a} u‖ ≤ B` for `a ≤ n ≤ j`, with `h > 0`. For `f` of class `Cʲ` such that
-the mixed derivatives of `u • f` through total order `j` are square integrable, so are those of
-`f`, and
+/-- *Gauge equivalence of the mixed norms.* Let {lean}`u` be a gauge transformation of class $`C^j`,
+a function with $`\|u\| = 1` everywhere, whose mixed derivatives satisfy
+$`h^{n - a} \|\partial^{a, n - a} u\| \le B` for $`a \le n \le j`, with $`h > 0`. For {lean}`f` of
+class $`C^j` such that the mixed derivatives of $`u \cdot f` through total order {lean}`j` are
+square integrable, so are those of {lean}`f`, and
 
-`‖f‖_{j,h,V} ≤ (j + 1)² 8ʲ B ‖u • f‖_{j,h,V}`.
+$`\|f\|_{j,h,V} \le (j + 1)^2 8^j B \|u \cdot f\|_{j,h,V}`.
 
-Together with `Submodule.mixedSemiclassicalSobolevNorm_smul_le_of_le_left`, gauge transformations
-with mixed semiclassical bounds preserve the mixed norms up to a constant depending only on `j`
-and `B`. -/
+Together with {name}`Submodule.mixedSemiclassicalSobolevNorm_smul_le_of_le_left`, gauge
+transformations with mixed semiclassical bounds preserve the mixed norms up to a constant depending
+only on {lean}`j` and {lean}`B`. -/
 theorem mixedSemiclassicalSobolevNorm_le_mul_smul_of_norm_eq_one {u : E → 𝕜} {f : E → F}
     (hu : ContDiff ℝ j u) (hu1 : ∀ x, ‖u x‖ = 1) (hf : ContDiff ℝ j f)
     (hufm : ∀ n ≤ j, ∀ a ≤ n, MemLp (V.mixedIteratedFDeriv n a fun y ↦ u y • f y) 2)

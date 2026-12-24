@@ -8,43 +8,50 @@ module
 public import TauCeti.Analysis.Sobolev.Wkp.Leibniz
 import Mathlib.Analysis.Normed.Operator.Banach
 import TauCeti.MeasureTheory.Function.Lp.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Smooth multiplication on `W^{k,p}(Ω)`
+# Smooth multiplication on $`W^{k,p}(\Omega)`
 
-Let `Ω` be an open set whose closure is compact and contained in a set `U` of unique
-differentiability, for instance an open set, and let `ψ` be smooth on `U`. Multiplication by `ψ`
-is a continuous linear endomorphism of `W^{k,p}(Ω)` for every order `k` and every `1 ≤ p ≤ ∞`
-(`TauCeti.Wkp.contDiffOnSMulL`). No boundary regularity of `Ω` and no bound on `ψ` outside
-`closure Ω` is assumed.
+Let $`\Omega` be an open set whose closure is compact and contained in a set $`U` of unique
+differentiability, for instance an open set, and let $`\psi` be smooth on $`U`. Multiplication by
+$`\psi` is a continuous linear endomorphism of $`W^{k,p}(\Omega)` for every order $`k` and every
+$`1 \le p \le \infty` ({forward}`TauCeti.Wkp.contDiffOnSMulL`). No boundary regularity of $`\Omega`
+and no bound on $`\psi` outside $`\operatorname{closure}(\Omega)` is assumed.
 
-The set `U` need not be open. The motivating case is the closure of the interior `Ω` of a chart
-image of a surface with boundary: there `U` is a relatively open subset of the closed upper
-half-plane, and the chart reading of a smooth function on the surface is smooth on `U` up to the
-real axis, but in general not on any open neighbourhood of `closure Ω`.
+The set $`U` need not be open. The motivating case is the closure of the interior $`\Omega` of a
+chart image of a surface with boundary: there $`U` is a relatively open subset of the closed upper
+half-plane, and the chart reading of a smooth function on the surface is smooth on $`U` up to the
+real axis, but in general not on any open neighbourhood of $`\operatorname{closure}(\Omega)`.
 
-The product exists by `TauCeti.Wkp.exists_value_ae_eq_mul_of_contDiffOn` and is unique because an
-element of `W^{k,p}(Ω)` is determined by its value (`TauCeti.Wkp.ext`), so the map is linear.
-It is continuous by the closed graph theorem: its value is the `Lᵖ` product `ψ u`, which is
-continuous in `u` because `ψ` is bounded on `Ω`.
+The product exists by {name}`TauCeti.Wkp.exists_value_ae_eq_mul_of_contDiffOn` and is unique because
+an element of $`W^{k,p}(\Omega)` is determined by its value ({name}`TauCeti.Wkp.ext`), so the map is
+linear. It is continuous by the closed graph theorem: its value is the $`L^p` product $`\psi u`,
+which is continuous in $`u` because $`\psi` is bounded on $`\Omega`.
 
 This is the global companion of zero-boundary smooth multiplication
-`TauCeti.Wkp0.contDiffSMulL`: it acts on `W^{k,p}(Ω)` instead of `W^{k,p}_0(Ω)`, and needs `ψ`
-smooth only on a set `U` containing the compact set `closure Ω` instead of on all of `E`.
+{name (scope := "TauCeti.Analysis.Sobolev.Wkp.Multiplication")}`TauCeti.Wkp0.contDiffSMulL`: it acts
+on $`W^{k,p}(\Omega)` instead of $`W^{k,p}_0(\Omega)`, and needs $`\psi` smooth only on a set $`U`
+containing the compact set $`\operatorname{closure}(\Omega)` instead of on all of $`E`.
 
 ## Main declarations
 
-* `TauCeti.Wkp.contDiffOnSMulL`: multiplication by `ψ` as an element of
+* {forward}`TauCeti.Wkp.contDiffOnSMulL`: multiplication by $`\psi` as an element of
   `W^{k,p}(Ω) →L[ℝ] W^{k,p}(Ω)`.
-* `TauCeti.Wkp.value_contDiffOnSMulL_ae`: its value is `ψ u` almost everywhere on `Ω`.
-* `TauCeti.Wkp.eq_contDiffOnSMulL_iff`: it is the unique element of `W^{k,p}(Ω)` with that value.
-* `TauCeti.Wkp.lowerOrder_contDiffOnSMulL`: it commutes with forgetting the highest derivative.
-* `TauCeti.Wkp.contDiffOnSMulL_add`, `TauCeti.Wkp.contDiffOnSMulL_mul`: it is additive and
-  multiplicative in `ψ`.
+* {forward}`TauCeti.Wkp.value_contDiffOnSMulL_ae`: its value is $`\psi u` almost everywhere on
+  $`\Omega`.
+* {forward}`TauCeti.Wkp.eq_contDiffOnSMulL_iff`: it is the unique element of $`W^{k,p}(\Omega)` with
+  that value.
+* {forward}`TauCeti.Wkp.lowerOrder_contDiffOnSMulL`: it commutes with forgetting the highest
+  derivative.
+* {forward}`TauCeti.Wkp.contDiffOnSMulL_add`, {forward}`TauCeti.Wkp.contDiffOnSMulL_mul`: it is
+  additive and multiplicative in $`\psi`.
 
 ## References
 
-L. C. Evans, *Partial Differential Equations*, §5.2.3, Theorem 1(iv).
+L. C. Evans, _Partial Differential Equations_, §5.2.3, Theorem 1(iv).
 -/
 
 public section
@@ -62,7 +69,7 @@ variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpa
   [FiniteDimensional ℝ E] [BorelSpace E] {mu : Measure E} [mu.IsAddHaarMeasure]
   {Omega : Opens E} {p : ENNReal} [Fact (1 ≤ p)] {U : Set E} {psi : E → ℝ}
 
-/-- A chosen product `ψ u` in `W^{k,p}(Ω)`; see `TauCeti.Wkp.contDiffOnSMulL`. -/
+/-- A chosen product $`\psi u` in $`W^{k,p}(\Omega)`; see {forward}`TauCeti.Wkp.contDiffOnSMulL`. -/
 private def contDiffOnSMulAux (hU : UniqueDiffOn ℝ U) (hΩ : IsCompact (closure (Omega : Set E)))
     (hΩU : closure (Omega : Set E) ⊆ U) (k : ℕ) (hpsi : ContDiffOn ℝ ∞ psi U)
     (u : Wkp mu Omega p k) : Wkp mu Omega p k :=
@@ -77,14 +84,14 @@ private theorem value_contDiffOnSMulAux (hU : UniqueDiffOn ℝ U)
   (exists_value_ae_eq_mul_of_contDiffOn hU hΩ hΩU k (hpsi.of_le (by exact_mod_cast le_top))
     u).choose_spec
 
-/-- An element of `W^{k,p}(Ω)` is determined by having value `ψ u` almost everywhere. -/
+/-- An element of $`W^{k,p}(\Omega)` is determined by having value $`\psi u` almost everywhere. -/
 private theorem eq_of_value_ae_eq_mul {k : ℕ} {u w w' : Wkp mu Omega p k}
     (hw : (value k w : E → ℝ) =ᵐ[mu.restrict Omega] fun x => psi x * value k u x)
     (hw' : (value k w' : E → ℝ) =ᵐ[mu.restrict Omega] fun x => psi x * value k u x) :
     w = w' :=
   ext k (Lp.ext (hw.trans hw'.symm))
 
-/-- Multiplication by `ψ` as a linear endomorphism of `W^{k,p}(Ω)`. -/
+/-- Multiplication by $`\psi` as a linear endomorphism of $`W^{k,p}(\Omega)`. -/
 private def contDiffOnSMulₗ (hU : UniqueDiffOn ℝ U) (hΩ : IsCompact (closure (Omega : Set E)))
     (hΩU : closure (Omega : Set E) ⊆ U) (k : ℕ) (hpsi : ContDiffOn ℝ ∞ psi U) :
     Wkp mu Omega p k →ₗ[ℝ] Wkp mu Omega p k where
@@ -111,10 +118,11 @@ private theorem contDiffOnSMulₗ_apply (hU : UniqueDiffOn ℝ U)
     contDiffOnSMulₗ hU hΩ hΩU k hpsi u = contDiffOnSMulAux hU hΩ hΩU k hpsi u :=
   rfl
 
-/-- **Smooth multiplication on `W^{k,p}(Ω)`.** If `Ω` has compact closure inside a set `U` of
-unique differentiability, for instance an open set, and `ψ` is smooth on `U`, multiplication by
-`ψ` is a continuous linear endomorphism of `W^{k,p}(Ω)`, for every order `k` and every
-`1 ≤ p ≤ ∞`. Its value is the pointwise product (`TauCeti.Wkp.value_contDiffOnSMulL_ae`). -/
+/-- *Smooth multiplication on $`W^{k,p}(\Omega)`.* If $`\Omega` has compact closure inside a set
+{lean}`U` of unique differentiability, for instance an open set, and $`\psi` is smooth on {lean}`U`,
+multiplication by $`\psi` is a continuous linear endomorphism of $`W^{k,p}(\Omega)`, for every order
+{lean}`k` and every $`1 \le p \le \infty`. Its value is the pointwise product
+({forward}`TauCeti.Wkp.value_contDiffOnSMulL_ae`). -/
 def contDiffOnSMulL (hU : UniqueDiffOn ℝ U) (hΩ : IsCompact (closure (Omega : Set E)))
     (hΩU : closure (Omega : Set E) ⊆ U) (k : ℕ) (hpsi : ContDiffOn ℝ ∞ psi U) :
     Wkp mu Omega p k →L[ℝ] Wkp mu Omega p k :=
@@ -140,7 +148,7 @@ def contDiffOnSMulL (hU : UniqueDiffOn ℝ U) (hΩ : IsCompact (closure (Omega :
         (mul_le_mul_of_nonneg_left (norm_value_le k _) (le_max_right _ _))
     exact ext k (tendsto_nhds_unique (tendsto_value hy) hval)
 
-/-- The value of smooth multiplication is the pointwise product almost everywhere on `Ω`. -/
+/-- The value of smooth multiplication is the pointwise product almost everywhere on $`\Omega`. -/
 theorem value_contDiffOnSMulL_ae (hU : UniqueDiffOn ℝ U) (hΩ : IsCompact (closure (Omega : Set E)))
     (hΩU : closure (Omega : Set E) ⊆ U) (k : ℕ) (hpsi : ContDiffOn ℝ ∞ psi U)
     (u : Wkp mu Omega p k) :
@@ -149,8 +157,8 @@ theorem value_contDiffOnSMulL_ae (hU : UniqueDiffOn ℝ U) (hΩ : IsCompact (clo
   rw [contDiffOnSMulL, ContinuousLinearMap.coeFn_ofSeqClosedGraph, contDiffOnSMulₗ_apply]
   exact value_contDiffOnSMulAux hU hΩ hΩU k hpsi u
 
-/-- Smooth multiplication is characterized by its value: an element of `W^{k,p}(Ω)` equals `ψ u`
-exactly when its value is `ψ u` almost everywhere on `Ω`. -/
+/-- Smooth multiplication is characterized by its value: an element of $`W^{k,p}(\Omega)` equals
+$`\psi u` exactly when its value is $`\psi u` almost everywhere on $`\Omega`. -/
 theorem eq_contDiffOnSMulL_iff (hU : UniqueDiffOn ℝ U) (hΩ : IsCompact (closure (Omega : Set E)))
     (hΩU : closure (Omega : Set E) ⊆ U) (k : ℕ) (hpsi : ContDiffOn ℝ ∞ psi U)
     {u w : Wkp mu Omega p k} :
@@ -178,7 +186,8 @@ theorem contDiffOnSMulL_const (hU : UniqueDiffOn ℝ U) (hΩ : IsCompact (closur
   filter_upwards [Lp.coeFn_smul c (value k u)] with x hx
   rw [hx, Pi.smul_apply, smul_eq_mul]
 
-/-- Smooth multiplication is additive in the multiplier: `(ψ + φ) u = ψ u + φ u`. -/
+/-- Smooth multiplication is additive in the multiplier: $`(\psi + \varphi) u = \psi u + \varphi u`.
+-/
 theorem contDiffOnSMulL_add (hU : UniqueDiffOn ℝ U) (hΩ : IsCompact (closure (Omega : Set E)))
     (hΩU : closure (Omega : Set E) ⊆ U) (k : ℕ) {phi : E → ℝ} (hpsi : ContDiffOn ℝ ∞ psi U)
     (hphi : ContDiffOn ℝ ∞ phi U) :
@@ -193,7 +202,7 @@ theorem contDiffOnSMulL_add (hU : UniqueDiffOn ℝ U) (hΩ : IsCompact (closure 
     with x h₁ h₂ h₃
   rw [h₁, Pi.add_apply, h₂, h₃, add_mul]
 
-/-- Smooth multiplication is multiplicative in the multiplier: `(ψ φ) u = ψ (φ u)`. -/
+/-- Smooth multiplication is multiplicative in the multiplier: $`(\psi \varphi) u = \psi (\varphi u)`. -/
 theorem contDiffOnSMulL_mul (hU : UniqueDiffOn ℝ U) (hΩ : IsCompact (closure (Omega : Set E)))
     (hΩU : closure (Omega : Set E) ⊆ U) (k : ℕ) {phi : E → ℝ} (hpsi : ContDiffOn ℝ ∞ psi U)
     (hphi : ContDiffOn ℝ ∞ phi U) :
@@ -206,7 +215,8 @@ theorem contDiffOnSMulL_mul (hU : UniqueDiffOn ℝ U) (hΩ : IsCompact (closure 
     value_contDiffOnSMulL_ae hU hΩ hΩU k hphi u] with x h₁ h₂
   rw [h₁, h₂, mul_assoc]
 
-/-- If `|ψ| ≤ C` on `Ω`, the value of `ψ u` has `Lᵖ` norm at most `C` times that of `u`. -/
+/-- If $`|\psi| \le C` on $`\Omega`, the value of $`\psi u` has $`L^p` norm at most {lean}`C` times
+that of {lean}`u`. -/
 theorem norm_value_contDiffOnSMulL_le (hU : UniqueDiffOn ℝ U)
     (hΩ : IsCompact (closure (Omega : Set E))) (hΩU : closure (Omega : Set E) ⊆ U) (k : ℕ)
     (hpsi : ContDiffOn ℝ ∞ psi U) {C : ℝ} (hC : ∀ x ∈ (Omega : Set E), ‖psi x‖ ≤ C)

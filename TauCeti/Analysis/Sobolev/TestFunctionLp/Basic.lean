@@ -19,33 +19,37 @@ import Mathlib.LinearAlgebra.Isomorphisms
 import Mathlib.MeasureTheory.Function.L2Space
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.Function.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Test functions as elements of `Lp`
+# Test functions as elements of {name (full := MeasureTheory.Lp)}`Lp`
 
 This file provides the generic bridge from compactly supported test functions on an open set to
-`Lp` classes. A test function belongs to every `Lᵖ` space for any measure finite on compact sets.
-The construction is used by the closed-graph presentations of weak Sobolev spaces.
+{name (full := MeasureTheory.Lp)}`Lp` classes. A test function belongs to every $`L^p` space for any
+measure finite on compact sets. The construction is used by the closed-graph presentations of weak
+Sobolev spaces.
 
-The bridge is linear: `TauCeti.testFunctionLp_add`, `TauCeti.testFunctionLp_sub` and
-`TauCeti.testFunctionLp_smul` record that passing to the `Lᵖ` class commutes with the vector
-space structure of the test functions, and `TauCeti.testFunctionLpₗ` bundles it as a linear map.
-For an inner product space,
-`TauCeti.gradientTestFunctionLp` and `TauCeti.gradientTestFunctionLpₗ` provide the parallel
-construction for the gradient. These facts make the image of `C_c^∞(Ω)` in an `Lᵖ`-based function
-space a subspace. On the whole space, passing a test function or its gradient to `Lᵖ`
-commutes with translation, as recorded by `TauCeti.testFunctionLp_translateTestFunction` and
-`TauCeti.gradientTestFunctionLp_translateTestFunction`, and turns dilation of test functions into
-the normalized `Lᵖ` dilation `MeasureTheory.Measure.dilateLp`, up to an explicit power of the
-factor, as recorded by `TauCeti.testFunctionLp_dilateTestFunction` and
-`TauCeti.gradientTestFunctionLp_dilateTestFunction`.
+The bridge is linear: {forward}`TauCeti.testFunctionLp_add`, {forward}`TauCeti.testFunctionLp_sub`
+and {forward}`TauCeti.testFunctionLp_smul` record that passing to the $`L^p` class commutes with the
+vector space structure of the test functions, and {forward}`TauCeti.testFunctionLpₗ` bundles it as a
+linear map. For an inner product space, {forward}`TauCeti.gradientTestFunctionLp` and
+{forward}`TauCeti.gradientTestFunctionLpₗ` provide the parallel construction for the gradient. These
+facts make the image of $`C_c^{\infty}(\Omega)` in an $`L^p`-based function space a subspace. On the
+whole space, passing a test function or its gradient to $`L^p` commutes with translation, as
+recorded by {forward}`TauCeti.testFunctionLp_translateTestFunction` and
+{forward}`TauCeti.gradientTestFunctionLp_translateTestFunction`, and turns dilation of test
+functions into the normalized $`L^p` dilation {name}`MeasureTheory.Measure.dilateLp`, up to an
+explicit power of the factor, as recorded by {forward}`TauCeti.testFunctionLp_dilateTestFunction`
+and {forward}`TauCeti.gradientTestFunctionLp_dilateTestFunction`.
 
-A distributional derivative bounded by the `Lᵠ` norm of test functions extends by Hahn–Banach
-to a bounded functional on `Lᵠ(Ω)` for every `q ≥ 1`. At `q = 2`, the negative of its Riesz
+A distributional derivative bounded by the $`L^q` norm of test functions extends by Hahn–Banach to a
+bounded functional on $`L^q(\Omega)` for every $`q \ge 1`. At $`q = 2`, the negative of its Riesz
 representative is a weak derivative:
-`TauCeti.exists_norm_le_hasWeakLineDerivOn_of_abs_integral_lineDeriv_mul_le`.
-`ContDiffOn.enorm_integral_lineDeriv_smul_le` supplies the corresponding conjugate-exponent
-test bound for a smooth map, using its actual `Lᵖ` derivative seminorm.
+{forward}`TauCeti.exists_norm_le_hasWeakLineDerivOn_of_abs_integral_lineDeriv_mul_le`.
+{forward}`ContDiffOn.enorm_integral_lineDeriv_smul_le` supplies the corresponding conjugate-exponent
+test bound for a smooth map, using its actual $`L^p` derivative seminorm.
 -/
 
 public section
@@ -60,12 +64,13 @@ open scoped ContDiff Distributions ENNReal Gradient InnerProductSpace
 variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [NormedSpace ℝ E]
   [OpensMeasurableSpace E] {mu : Measure E} [IsFiniteMeasureOnCompacts mu] {Omega : Opens E}
 
-/-- A test function on `Omega` lies in every `Lᵠ(Omega)`: it is continuous with compact support. -/
+/-- A test function on {lean}`Omega` lies in every $`L^q(\Omega)`: it is continuous with compact
+support. -/
 theorem memLp_testFunction (q : ENNReal) (phi : 𝓓(Omega, ℝ)) :
     MemLp (phi : E → ℝ) q (mu.restrict Omega) :=
   phi.continuous.memLp_of_hasCompactSupport phi.hasCompactSupport
 
-/-- A test function on `Omega` as an element of `Lᵠ(Omega)`. -/
+/-- A test function on {lean}`Omega` as an element of $`L^q(\Omega)`. -/
 def testFunctionLp (q : ENNReal) (phi : 𝓓(Omega, ℝ)) : Lp ℝ q (mu.restrict Omega) :=
   (memLp_testFunction (mu := mu) q phi).toLp phi
 
@@ -74,14 +79,16 @@ theorem testFunctionLp_apply_ae (q : ENNReal) (phi : 𝓓(Omega, ℝ)) :
     ∀ᵐ x ∂mu.restrict Omega, testFunctionLp (mu := mu) q phi x = phi x :=
   (memLp_testFunction (mu := mu) q phi).coeFn_toLp
 
-/-- The norm of a test function's `Lᵖ` class is its `eLpNorm`, converted to `ℝ`. -/
+/-- The norm of a test function's $`L^p` class is its
+{name (full := MeasureTheory.eLpNorm)}`eLpNorm`, converted to $`\mathbb{R}`. -/
 theorem norm_testFunctionLp (q : ENNReal) (phi : 𝓓(Omega, ℝ)) :
     ‖testFunctionLp (mu := mu) q phi‖ =
       (eLpNorm (phi : E → ℝ) q (mu.restrict Omega)).toReal :=
   Lp.norm_toLp _ _
 
-/-- The extended norm of a test function's `Lᵖ` class is its `eLpNorm` for the *ambient* measure:
-the function vanishes outside `Omega`, so the restriction may be dropped. -/
+/-- The extended norm of a test function's $`L^p` class is its
+{name (full := MeasureTheory.eLpNorm)}`eLpNorm` for the _ambient_ measure: the function vanishes
+outside {lean}`Omega`, so the restriction may be dropped. -/
 theorem enorm_testFunctionLp_eq_eLpNorm (q : ENNReal) (phi : 𝓓(Omega, ℝ)) :
     ‖testFunctionLp (mu := mu) q phi‖ₑ = eLpNorm (phi : E → ℝ) q mu := by
   rw [Lp.eNorm_def, eLpNorm_congr_ae (testFunctionLp_apply_ae q phi),
@@ -104,7 +111,8 @@ theorem testFunctionLp_smul (q : ENNReal) (c : ℝ) (phi : 𝓓(Omega, ℝ)) :
   exact ae_of_all _ fun x => congrFun (FunLike.coe_smul c phi) x
 
 variable (mu Omega) in
-/-- Passing from a test function on `Omega` to its class in `Lᵠ(Omega)`, as a linear map. -/
+/-- Passing from a test function on {lean}`Omega` to its class in $`L^q(\Omega)`, as a linear map.
+-/
 def testFunctionLpₗ (q : ENNReal) : 𝓓(Omega, ℝ) →ₗ[ℝ] Lp ℝ q (mu.restrict Omega) where
   toFun := testFunctionLp q
   map_add' := testFunctionLp_add q
@@ -121,8 +129,8 @@ theorem testFunctionLp_sub (q : ENNReal) (phi psi : 𝓓(Omega, ℝ)) :
       testFunctionLp (mu := mu) q phi - testFunctionLp (mu := mu) q psi :=
   (testFunctionLpₗ mu Omega q).map_sub phi psi
 
-/-- If at every point one of two test functions vanishes, the `L^q` distance of their classes is
-at least the `L^q` norm of the first. -/
+/-- If at every point one of two test functions vanishes, the $`L^q` distance of their classes is
+at least the $`L^q` norm of the first. -/
 theorem toReal_eLpNorm_le_norm_testFunctionLp_sub {q : ENNReal} {phi psi : 𝓓(Omega, ℝ)}
     (h : ∀ y, phi y = 0 ∨ psi y = 0) :
     (eLpNorm (phi : E → ℝ) q mu).toReal ≤
@@ -140,7 +148,7 @@ variable {F : Type*} [MeasurableSpace F] [NormedAddCommGroup F] [NormedSpace ℝ
   [OpensMeasurableSpace F] {nu : Measure F} [IsFiniteMeasureOnCompacts nu] [nu.IsOpenPosMeasure]
   {U : Opens F}
 
-/-- Passing from a test function to its `Lᵠ` class is injective for a measure that is positive on
+/-- Passing from a test function to its $`L^q` class is injective for a measure that is positive on
 nonempty open sets, such as an additive Haar measure. -/
 theorem testFunctionLp_injective (q : ENNReal) :
     Function.Injective (testFunctionLp (mu := nu) (Omega := U) q) := by
@@ -168,8 +176,8 @@ section Representation
 variable [IsLocallyFiniteMeasure (mu.restrict Omega)]
 
 omit [IsLocallyFiniteMeasure (mu.restrict Omega)] in
-/-- A distributional directional test bound extends to a continuous functional on `Lᵠ`
-with the same bound, for every `q ≥ 1`. No σ-finiteness assumption is needed. -/
+/-- A distributional directional test bound extends to a continuous functional on $`L^q`
+with the same bound, for every $`q \ge 1`. No σ-finiteness assumption is needed. -/
 theorem exists_dual_norm_le_of_abs_integral_lineDeriv_mul_le_eLpNorm {q : ℝ≥0∞}
     [Fact (1 ≤ q)] {u : E → ℝ} (hu : LocallyIntegrableOn u Omega mu) (v : E)
     {C : ℝ} (hC : 0 ≤ C)
@@ -215,10 +223,10 @@ theorem exists_dual_norm_le_of_abs_integral_lineDeriv_mul_le_eLpNorm {q : ℝ≥
   simpa only [hcoe, LinearMap.mkContinuous_apply, hf₀_apply, hℓ] using h
 
 omit [IsFiniteMeasureOnCompacts mu] in
-/-- The Riesz representation step of the `L²` weak-derivative criterion:
-a functional on `L²(Omega)` of norm at most `C` that integrates a test function against `u` and
-the directional derivative of the test function is represented by a weak directional derivative of
-`u` in `L²(Omega)` of norm at most `C`. -/
+/-- The Riesz representation step of the $`L^2` weak-derivative criterion: a functional on
+$`L^2(\Omega)` of norm at most {lean}`C` that integrates a test function against {lean}`u` and the
+directional derivative of the test function is represented by a weak directional derivative of
+{lean}`u` in $`L^2(\Omega)` of norm at most {lean}`C`. -/
 private theorem exists_norm_le_hasWeakLineDerivOn_of_dual {u : E → ℝ}
     [IsFiniteMeasureOnCompacts (mu.restrict Omega)]
     (hu : LocallyIntegrableOn u Omega mu) (v : E)
@@ -252,13 +260,15 @@ private theorem exists_norm_le_hasWeakLineDerivOn_of_dual {u : E → ℝ}
     simp only [smul_eq_mul]
 
 omit [IsFiniteMeasureOnCompacts mu] in
-/-- **An `L²`-bounded distributional derivative is an `L²` weak derivative.** Let `u` be locally
-integrable on `Omega`. If for some `C ≥ 0` every test function `phi` on `Omega` satisfies
+/-- *An $`L^2`-bounded distributional derivative is an $`L^2` weak derivative.* Let {lean}`u` be
+locally integrable on {lean}`Omega`. If for some $`C \ge 0` every test function $`\varphi` on
+{lean}`Omega` satisfies
 
-`|∫ ∂_v phi * u| ≤ C ‖phi‖₂`,
+$`\left|\int \partial_v \varphi \cdot u\right| \le C \|\varphi\|_2`,
 
-then `u` has a weak derivative in the direction `v` on `Omega` that lies in `L²(Omega)` and has
-norm at most `C`. Only the restriction of `mu` to `Omega` needs to be locally finite. -/
+then {lean}`u` has a weak derivative in the direction {lean}`v` on {lean}`Omega` that lies in
+$`L^2(\Omega)` and has norm at most {lean}`C`. Only the restriction of {lean}`mu` to {lean}`Omega`
+needs to be locally finite. -/
 theorem exists_norm_le_hasWeakLineDerivOn_of_abs_integral_lineDeriv_mul_le {u : E → ℝ}
     (hu : LocallyIntegrableOn u Omega mu) (v : E) {C : ℝ} (hC : 0 ≤ C)
     (hbound : ∀ phi : 𝓓(Omega, ℝ),
@@ -291,7 +301,7 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F
 
 omit [IsFiniteMeasureOnCompacts mu] in
 /-- Integration by parts and Hölder's inequality bound the action of a function's weak directional
-derivative on a test function by its `Lᵖ` derivative seminorm. The function need only be `C¹` on
+derivative on a test function by its $`L^p` derivative seminorm. The function need only be $`C^1` on
 the open test domain. -/
 theorem _root_.ContDiffOn.enorm_integral_lineDeriv_smul_le {u : E → F}
     (hu : ContDiffOn ℝ 1 u Omega)
@@ -327,7 +337,7 @@ section Gradient
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
   {Omega : Opens E}
 
-/-! ### The gradient of a test function -/
+/-! ## The gradient of a test function -/
 
 /-- The gradient of a test function is smooth. -/
 theorem contDiff_gradient_testFunction (phi : 𝓓(Omega, ℝ)) :
@@ -340,7 +350,7 @@ theorem continuous_gradient_testFunction (phi : 𝓓(Omega, ℝ)) :
     Continuous fun x => ∇ (phi : E → ℝ) x :=
   (contDiff_gradient_testFunction phi).continuous
 
-/-- The gradient of a test function on `Ω` vanishes outside `Ω`. -/
+/-- The gradient of a test function on $`\Omega` vanishes outside $`\Omega`. -/
 theorem support_gradient_testFunction_subset (phi : 𝓓(Omega, ℝ)) :
     Function.support (fun x => ∇ (phi : E → ℝ) x) ⊆ (Omega : Set E) :=
   (Function.support_comp_subset (map_zero (InnerProductSpace.toDual ℝ E).symm) _).trans <|
@@ -349,14 +359,14 @@ theorem support_gradient_testFunction_subset (phi : 𝓓(Omega, ℝ)) :
 variable [MeasurableSpace E] [OpensMeasurableSpace E] {mu : Measure E}
   [IsFiniteMeasureOnCompacts mu]
 
-/-- The gradient of a test function on `Ω` is continuous with compact support, so it lies in every
-`Lᵠ(Ω)`. -/
+/-- The gradient of a test function on $`\Omega` is continuous with compact support, so it lies in
+every $`L^q(\Omega)`. -/
 theorem memLp_gradient_testFunction (q : ENNReal) (phi : 𝓓(Omega, ℝ)) :
     MemLp (fun x => ∇ (phi : E → ℝ) x) q (mu.restrict Omega) :=
   (continuous_gradient_testFunction phi).memLp_of_hasCompactSupport
     phi.hasCompactSupport.gradient
 
-/-- A field in `Lᵖ` paired with the gradient of a test function is integrable. -/
+/-- A field in $`L^p` paired with the gradient of a test function is integrable. -/
 theorem integrable_inner_gradient_testFunction {p : ENNReal} [Fact (1 ≤ p)] {F : E → E}
     (hF : MemLp F p mu) (phi : 𝓓(Omega, ℝ)) :
     Integrable (fun x => ⟪F x, ∇ (phi : E → ℝ) x⟫_ℝ) mu :=
@@ -364,7 +374,7 @@ theorem integrable_inner_gradient_testFunction {p : ENNReal} [Fact (1 ≤ p)] {F
     ((continuous_gradient_testFunction phi).memLp_of_hasCompactSupport
       phi.hasCompactSupport.gradient)
 
-/-- The gradient of a test function on `Ω`, as an element of `Lᵠ(Ω, E)`. -/
+/-- The gradient of a test function on $`\Omega`, as an element of $`L^q(\Omega, E)`. -/
 def gradientTestFunctionLp (q : ENNReal) (phi : 𝓓(Omega, ℝ)) : Lp E q (mu.restrict Omega) :=
   (memLp_gradient_testFunction (mu := mu) q phi).toLp _
 
@@ -373,15 +383,17 @@ theorem gradientTestFunctionLp_apply_ae (q : ENNReal) (phi : 𝓓(Omega, ℝ)) :
     ∀ᵐ x ∂mu.restrict Omega, gradientTestFunctionLp (mu := mu) q phi x = ∇ (phi : E → ℝ) x :=
   (memLp_gradient_testFunction (mu := mu) q phi).coeFn_toLp
 
-/-- The norm of a test function gradient's `Lᵖ` class is its `eLpNorm`, converted to `ℝ`. -/
+/-- The norm of a test function gradient's $`L^p` class is its
+{name (full := MeasureTheory.eLpNorm)}`eLpNorm`, converted to $`\mathbb{R}`. -/
 theorem norm_gradientTestFunctionLp (q : ENNReal) (phi : 𝓓(Omega, ℝ)) :
     ‖gradientTestFunctionLp (mu := mu) q phi‖ =
       (eLpNorm (fun x => ∇ (phi : E → ℝ) x) q (mu.restrict Omega)).toReal :=
   Lp.norm_toLp _ _
 
-/-- The extended norm of a test function gradient's `Lᵖ` class is the `eLpNorm` of its Fréchet
-derivative for the *ambient* measure: the gradient vanishes outside `Omega`, so the restriction
-may be dropped, and `‖∇ phi x‖ = ‖fderiv ℝ phi x‖`. -/
+/-- The extended norm of a test function gradient's $`L^p` class is the
+{name (full := MeasureTheory.eLpNorm)}`eLpNorm` of its Fréchet derivative for the _ambient_ measure:
+the gradient vanishes outside {lean}`Omega`, so the restriction may be dropped, and
+{lean}`∀ x, ‖∇ (phi : E → ℝ) x‖ = ‖fderiv ℝ (phi : E → ℝ) x‖`. -/
 theorem enorm_gradientTestFunctionLp_eq_eLpNorm_fderiv (q : ENNReal) (phi : 𝓓(Omega, ℝ)) :
     ‖gradientTestFunctionLp (mu := mu) q phi‖ₑ =
       eLpNorm (fderiv ℝ (phi : E → ℝ)) q mu := by
@@ -415,8 +427,8 @@ theorem gradientTestFunctionLp_smul (q : ENNReal) (c : ℝ) (phi : 𝓓(Omega, �
   apply MemLp.toLp_congr
   exact ae_of_all _ fun x => by simpa using gradient_const_smul (f := (phi : E → ℝ)) (x := x) c
 
-/-- Passing from a test function on `Omega` to the class of its gradient in `Lᵠ(Omega, E)`, as a
-linear map. -/
+/-- Passing from a test function on {lean}`Omega` to the class of its gradient in $`L^q(\Omega, E)`,
+as a linear map. -/
 def gradientTestFunctionLpₗ (mu : Measure E) [IsFiniteMeasureOnCompacts mu] (Omega : Opens E)
     (q : ENNReal) :
     𝓓(Omega, ℝ) →ₗ[ℝ] Lp E q (mu.restrict Omega) where
@@ -441,9 +453,9 @@ local instance : (mu.restrict (⊤ : Opens E)).IsAddRightInvariant := by
   simpa only [Opens.coe_top, Measure.restrict_univ] using
     (inferInstance : mu.IsAddRightInvariant)
 
-/-- Passing a translated whole-space test function to `Lᵖ` translates its class. The sign
-is reversed because `translateTestFunction h` evaluates at `x - h`, whereas `translateLp h`
-evaluates at `x + h`. -/
+/-- Passing a translated whole-space test function to $`L^p` translates its class. The sign is
+reversed because $`\operatorname{translateTestFunction}(h)` evaluates at $`x - h`, whereas
+$`\operatorname{translateLp}(h)` evaluates at $`x + h`. -/
 @[simp]
 theorem testFunctionLp_translateTestFunction (h : E) (phi : 𝓓((⊤ : Opens E), ℝ)) :
     testFunctionLp (mu := mu) q
@@ -470,7 +482,7 @@ local instance : (mu.restrict (⊤ : Opens E)).IsAddRightInvariant := by
   simpa only [Opens.coe_top, Measure.restrict_univ] using
     (inferInstance : mu.IsAddRightInvariant)
 
-/-- Taking the gradient's `Lᵖ` class commutes with whole-space translation. -/
+/-- Taking the gradient's $`L^p` class commutes with whole-space translation. -/
 @[simp]
 theorem gradientTestFunctionLp_translateTestFunction (h : E) (phi : 𝓓((⊤ : Opens E), ℝ)) :
     gradientTestFunctionLp (mu := mu) q
@@ -500,8 +512,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 open Module
 
-/-- Passing a dilated whole-space test function `φ (r⁻¹ • ·)` to `Lᵖ` gives `r ^ (n / p)` times
-the normalized dilation of its class, where `n` is the dimension of `E`. -/
+/-- Passing a dilated whole-space test function $`\varphi (r^{-1} \cdot \cdot)` to $`L^p` gives
+$`r^{n / p}` times the normalized dilation of its class, where $`n` is the dimension of {lean}`E`.
+-/
 @[simp]
 theorem testFunctionLp_dilateTestFunction (hr : 0 < r)
     (hVO : MapsTo (fun x : E ↦ r • x) (⊤ : Opens E) (⊤ : Opens E)) (phi : 𝓓((⊤ : Opens E), ℝ)) :
@@ -530,9 +543,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 open Module
 
-/-- Passing the gradient of a dilated whole-space test function `φ (r⁻¹ • ·)` to `Lᵖ` gives
-`r ^ (n / p - 1)` times the normalized dilation of the gradient's class, where `n` is the
-dimension of `E`. -/
+/-- Passing the gradient of a dilated whole-space test function $`\varphi (r^{-1} \cdot \cdot)` to
+$`L^p` gives $`r^{n / p - 1}` times the normalized dilation of the gradient's class, where $`n` is
+the dimension of {lean}`E`. -/
 @[simp]
 theorem gradientTestFunctionLp_dilateTestFunction (hr : 0 < r)
     (hVO : MapsTo (fun x : E ↦ r • x) (⊤ : Opens E) (⊤ : Opens E)) (phi : 𝓓((⊤ : Opens E), ℝ)) :

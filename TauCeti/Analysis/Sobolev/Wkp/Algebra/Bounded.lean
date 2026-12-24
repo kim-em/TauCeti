@@ -11,72 +11,82 @@ import TauCeti.Analysis.Calculus.ContDiff.Bounds
 import TauCeti.Analysis.Sobolev.GagliardoNirenberg.Basic
 import TauCeti.Analysis.Sobolev.Wkp.CompactSupport
 import TauCeti.Analysis.Sobolev.Wkp.Restriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `W^{k,p}(E) ∩ L^∞` is an algebra
+# $`W^{k,p}(E) \cap L^{\infty}` is an algebra
 
-Let `E` be a finite-dimensional real inner product space with an additive Haar measure `μ`, and let
-`1 < p < ∞`. The bounded functions in the whole-space Sobolev space `W^{k,p}(E)` are closed under
-pointwise multiplication, with the **Moser product estimate**: there is a constant `C`, depending
-only on `E`, `μ`, `k` and `p`, such that if `|u| ≤ R` and `|v| ≤ S` almost everywhere, then the
-product `u v` is the value of some `w ∈ W^{k,p}(E)` with
+Let $`E` be a finite-dimensional real inner product space with an additive Haar measure $`\mu`, and
+let $`1 < p < \infty`. The bounded functions in the whole-space Sobolev space $`W^{k,p}(E)` are
+closed under pointwise multiplication, with the *Moser product estimate*: there is a constant $`C`,
+depending only on $`E`, $`\mu`, $`k` and $`p`, such that if $`|u| \le R` and $`|v| \le S` almost
+everywhere, then the product $`u v` is the value of some $`w \in W^{k,p}(E)` with
 
-`‖w‖_{W^{k,p}} ≤ C (R ‖v‖_{W^{k,p}} + ‖u‖_{W^{k,p}} S)`
+$`\|w\|_{W^{k,p}} \le C (R \|v\|_{W^{k,p}} + \|u\|_{W^{k,p}} S)`
 
-(`TauCeti.Wkp.exists_value_ae_eq_mul_and_norm_le_of_ae_bound`). No relation between `k`, `p` and
-the dimension is assumed: in contrast with the algebra property of `W^{k,p}(E)` for `k p > dim E`
-(`TauCeti.Wkp.mulOfFinrankLtL`), the factors are not bounded by their Sobolev norms, so the
-`L^∞` bounds enter the estimate. The estimate is linear in each factor and involves the Sobolev norm
-of only one factor in each term, which is what makes it the basic tool for bootstrapping nonlinear
-equations: `‖u²‖_{W^{k,p}} ≤ 2 C ‖u‖_∞ ‖u‖_{W^{k,p}}`.
+({forward}`TauCeti.Wkp.exists_value_ae_eq_mul_and_norm_le_of_ae_bound`). No relation between $`k`,
+$`p` and the dimension is assumed: in contrast with the algebra property of $`W^{k,p}(E)` for
+$`k p > \dim E`
+({name (scope := "TauCeti.Analysis.Sobolev.Wkp.Algebra")}`TauCeti.Wkp.mulOfFinrankLtL`), the factors
+are not bounded by their Sobolev norms, so the $`L^{\infty}` bounds enter the estimate. The estimate
+is linear in each factor and involves the Sobolev norm of only one factor in each term, which is
+what makes it the basic tool for bootstrapping nonlinear equations:
+$`\|u^2\|_{W^{k,p}} \le 2 C \|u\|_\infty \|u\|_{W^{k,p}}`.
 
-Away from the boundary the same estimate holds on an arbitrary open set `Ω`: if `Q` is open with
-compact closure inside `Ω`, there is a constant `C`, depending also on `Q` and `Ω`, such that for
-`u, v ∈ W^{k,p}(Ω)` with `|u| ≤ R` and `|v| ≤ S` almost everywhere on `Ω`, the product `u v`
-restricted to `Q` is the value of some `w ∈ W^{k,p}(Q)` with `‖w‖ ≤ C (R ‖v‖ + ‖u‖ S)`
-(`TauCeti.Wkp.exists_value_ae_eq_mul_and_norm_le_of_isCompact_closure_of_ae_bound`). This is the
-form in which the estimate is read in the charts of a manifold.
+Away from the boundary the same estimate holds on an arbitrary open set $`\Omega`: if $`Q` is open
+with compact closure inside $`\Omega`, there is a constant $`C`, depending also on $`Q` and
+$`\Omega`, such that for $`u, v \in W^{k,p}(\Omega)` with $`|u| \le R` and $`|v| \le S` almost
+everywhere on $`\Omega`, the product $`u v` restricted to $`Q` is the value of some
+$`w \in W^{k,p}(Q)` with $`\|w\| \le C (R \|v\| + \|u\| S)`
+({forward}`TauCeti.Wkp.exists_value_ae_eq_mul_and_norm_le_of_isCompact_closure_of_ae_bound`). This
+is the form in which the estimate is read in the charts of a manifold.
 
-Both estimates extend to finite products: for a nonempty finite set `s` of indices there is a
-constant `C` such that if `|u l| ≤ R l` almost everywhere for `l ∈ s`, the product `∏_{l ∈ s} u l`
-is the value of some `w ∈ W^{k,p}(E)` with
+Both estimates extend to finite products: for a nonempty finite set $`s` of indices there is a
+constant $`C` such that if $`|u l| \le R l` almost everywhere for $`l \in s`, the product
+$`\prod_{l \in s} u l` is the value of some $`w \in W^{k,p}(E)` with
 
-`‖w‖_{W^{k,p}} ≤ C ∑_{l ∈ s} ‖u l‖_{W^{k,p}} ∏_{l' ∈ s, l' ≠ l} R l'`
+$`\|w\|_{W^{k,p}} \le C \sum_{l \in s} \|u l\|_{W^{k,p}} \prod_{l' \in s, l' \ne l} R l'`
 
-(`TauCeti.Wkp.exists_value_ae_eq_prod_and_norm_le_of_ae_bound`), and similarly on `Q`
-(`TauCeti.Wkp.exists_value_ae_eq_prod_and_norm_le_of_isCompact_closure_of_ae_bound`). These are
-the estimates for the coordinates of multilinear expressions in bounded Sobolev functions.
+({forward}`TauCeti.Wkp.exists_value_ae_eq_prod_and_norm_le_of_ae_bound`), and similarly on $`Q`
+({forward}`TauCeti.Wkp.exists_value_ae_eq_prod_and_norm_le_of_isCompact_closure_of_ae_bound`). These
+are the estimates for the coordinates of multilinear expressions in bounded Sobolev functions.
 
 ## The argument
 
-For test functions this is the Moser estimate for compactly supported `Cᵏ` functions
-`TauCeti.exists_eLpNorm_iteratedFDeriv_bilinear_le`, applied at each order `i ≤ k`. For general
-`u` and `v`, choose test functions `φ n → u` and `ψ n → v` in `W^{k,p}(E)` with `|φ n| ≤ R` and
-`|ψ n| ≤ S` (`TauCeti.Wkp.exists_testFunction_approximation_norm_le`). The products `φ n ψ n` are
-bounded in `W^{k,p}(E)`, but the estimate alone does not show that they form a Cauchy sequence,
-since `φ n - φ m` is small in `W^{k,p}(E)` but not in `L^∞`. Instead, for a fixed index `N`,
+For test functions this is the Moser estimate for compactly supported $`C^k` functions
+{name}`TauCeti.exists_eLpNorm_iteratedFDeriv_bilinear_le`, applied at each order $`i \le k`. For
+general $`u` and $`v`, choose test functions $`\varphi n \to u` and $`\psi n \to v` in $`W^{k,p}(E)`
+with $`|\varphi n| \le R` and $`|\psi n| \le S`
+({name}`TauCeti.Wkp.exists_testFunction_approximation_norm_le`). The products $`\varphi n \psi n`
+are bounded in $`W^{k,p}(E)`, but the estimate alone does not show that they form a Cauchy sequence,
+since $`\varphi n - \varphi m` is small in $`W^{k,p}(E)` but not in $`L^{\infty}`. Instead, for a
+fixed index $`N`,
 
-`φ n ψ n - φ m ψ m = (φ n - φ N) (ψ n - ψ N) - (φ m - φ N) (ψ m - ψ N)`
-`  + (φ n - φ m) ψ N + φ N (ψ n - ψ m)`.
+$`\varphi n \psi n - \varphi m \psi m = (\varphi n - \varphi N) (\psi n - \psi N) - (\varphi m - \varphi N) (\psi m - \psi N)`
+$`+ (\varphi n - \varphi m) \psi N + \varphi N (\psi n - \psi m)`.
 
-By the Moser estimate the first two terms are at most `C ((R + R) δ + δ (S + S))` once `φ n` and
-`ψ n` stay within `δ` of `φ N` and `ψ N` in `W^{k,p}(E)`. The last two terms are products with the
-fixed test functions `ψ N` and `φ N`, whose derivatives are bounded, so they tend to `0` as
-`n, m → ∞` (`TauCeti.Wkp.norm_ofTestFunctionₗ_bilinLeftCLM_le`). The limit has value `u v`, since
-`φ n ψ n - u v = φ n (ψ n - v) + (φ n - u) v` tends to `0` in `Lᵖ`.
+By the Moser estimate the first two terms are at most $`C ((R + R) \delta + \delta (S + S))` once
+$`\varphi n` and $`\psi n` stay within $`\delta` of $`\varphi N` and $`\psi N` in $`W^{k,p}(E)`. The
+last two terms are products with the fixed test functions $`\psi N` and $`\varphi N`, whose
+derivatives are bounded, so they tend to $`0` as $`n, m \to \infty`
+({name}`TauCeti.Wkp.norm_ofTestFunctionₗ_bilinLeftCLM_le`). The limit has value $`u v`, since
+$`\varphi n \psi n - u v = \varphi n (\psi n - v) + (\varphi n - u) v` tends to $`0` in $`L^p`.
 
-On `Ω`, extend `u` and `v` from `Q` to bounded elements of `W^{k,p}(E)` by a cutoff
-(`TauCeti.Wkp.exists_value_ae_eq_of_isCompact_closure`), whose norms are at most a constant
-multiple of those of `u` and `v`, and restrict their product to `Q`.
+On $`\Omega`, extend $`u` and $`v` from $`Q` to bounded elements of $`W^{k,p}(E)` by a cutoff
+({name}`TauCeti.Wkp.exists_value_ae_eq_of_isCompact_closure`), whose norms are at most a constant
+multiple of those of $`u` and $`v`, and restrict their product to $`Q`.
 
-Finite products follow by induction on `s`: the product over `insert a t` is `u a` times the
-product over `t`, which is bounded by `∏_{l ∈ t} R l`, so the two-factor estimate applies.
+Finite products follow by induction on $`s`: the product over $`\operatorname{insert}(a, t)` is
+$`u a` times the product over $`t`, which is bounded by $`\prod_{l \in t} R l`, so the two-factor
+estimate applies.
 
 ## References
 
 * J. Moser, *A rapidly convergent iteration method and non-linear partial differential
   equations I*, Ann. Scuola Norm. Sup. Pisa (3) 20 (1966), 265–315.
-* M. E. Taylor, *Partial Differential Equations III*, 2nd ed., Springer, 2011, Chapter 13, §3.
+* M. E. Taylor, _Partial Differential Equations III_, 2nd ed., Springer, 2011, Chapter 13, §3.
 -/
 
 public section
@@ -94,7 +104,7 @@ variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpa
   [FiniteDimensional ℝ E] [BorelSpace E] {mu : Measure E} [mu.IsAddHaarMeasure]
   {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- The pointwise product of two test functions on `E`. -/
+/-- The pointwise product of two test functions on {lean}`E`. -/
 private def mulTest (φ ψ : 𝓓((⊤ : Opens E), ℝ)) : 𝓓((⊤ : Opens E), ℝ) :=
   TestFunction.bilinLeftCLM (ContinuousLinearMap.lsmul ℝ ℝ) ψ.contDiff φ
 
@@ -103,8 +113,8 @@ private theorem mulTest_apply (φ ψ : 𝓓((⊤ : Opens E), ℝ)) (x : E) :
     mulTest φ ψ x = φ x * ψ x := by
   simp [mulTest, TestFunction.bilinLeftCLM_apply]
 
-/-- The `Lᵖ` norm of each derivative through order `k` of a test function is at most its norm in
-`W^{k,p}(E)`. -/
+/-- The $`L^p` norm of each derivative through order {lean}`k` of a test function is at most its
+norm in $`W^{k,p}(E)`. -/
 private theorem eLpNorm_iteratedFDeriv_le_norm (k : ℕ) (φ : 𝓓((⊤ : Opens E), ℝ)) {i : ℕ}
     (hi : i ≤ k) :
     eLpNorm (iteratedFDeriv ℝ i (φ : E → ℝ)) p mu ≤
@@ -113,9 +123,9 @@ private theorem eLpNorm_iteratedFDeriv_le_norm (k : ℕ) (φ : 𝓓((⊤ : Opens
     eLpNorm_iteratedFDeriv_le_of_contDiffOn k _ (φ.contDiff.of_le (mod_cast le_top)).contDiffOn
       (value_ofTestFunctionₗ_ae (mu := mu) (p := p) k φ) i hi
 
-/-- **The Moser product estimate for test functions.** For `1 < p < ∞` there is a constant `C` such
-that `‖φ ψ‖_{W^{k,p}} ≤ C (R ‖ψ‖_{W^{k,p}} + ‖φ‖_{W^{k,p}} S)` for test functions with `|φ| ≤ R` and
-`|ψ| ≤ S`. -/
+/-- *The Moser product estimate for test functions.* For $`1 < p < \infty` there is a constant $`C`
+such that $`\|\varphi \psi\|_{W^{k,p}} \le C (R \|\psi\|_{W^{k,p}} + \|\varphi\|_{W^{k,p}} S)` for
+test functions with $`|\varphi| \le R` and $`|\psi| \le S`. -/
 private theorem exists_norm_ofTestFunctionₗ_mulTest_le (hp : 1 < p) (hp' : p ≠ ∞) (k : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (φ ψ : 𝓓((⊤ : Opens E), ℝ)) {R S : ℝ}, (∀ x, ‖φ x‖ ≤ R) →
       (∀ x, ‖ψ x‖ ≤ S) →
@@ -155,8 +165,9 @@ private theorem exists_norm_ofTestFunctionₗ_mulTest_le (hp : 1 < p) (hp' : p �
           ‖ofTestFunctionₗ (mu := mu) (p := p) k φ‖ * S)) := by
         simp [ENNReal.ofReal_mul, ENNReal.ofReal_add, hR, hS, mul_nonneg]
 
-/-- The splitting of `φ m ψ m - φ n ψ n` around a fixed index `N`:
-`(φ m - φ N) (ψ m - ψ N) - (φ n - φ N) (ψ n - ψ N) + (φ m - φ n) ψ N + (ψ m - ψ n) φ N`. -/
+/-- The splitting of $`\varphi m \psi m - \varphi n \psi n` around a fixed index {lean}`N`:
+$`(\varphi m - \varphi N) (\psi m - \psi N) - (\varphi n - \varphi N) (\psi n - \psi N) + (\varphi m - \varphi n) \psi N + (\psi m - \psi n) \varphi N`.
+-/
 private theorem norm_sub_le_of_split (k : ℕ) (φ ψ : ℕ → 𝓓((⊤ : Opens E), ℝ)) (N m n : ℕ) :
     ‖ofTestFunctionₗ (mu := mu) (p := p) k (mulTest (φ m) (ψ m)) -
         ofTestFunctionₗ (mu := mu) (p := p) k (mulTest (φ n) (ψ n))‖ ≤
@@ -174,8 +185,9 @@ private theorem norm_sub_le_of_split (k : ℕ) (φ ψ : ℕ → 𝓓((⊤ : Open
   exact (norm_add_le _ _).trans (add_le_add ((norm_add_le _ _).trans
     (add_le_add (norm_sub_le _ _) le_rfl)) le_rfl)
 
-/-- If `φ n` and `ψ n` lie within `δ` of `φ N` and `ψ N` in `W^{k,p}(E)`, the Moser estimate
-bounds the remainder `(φ n - φ N) (ψ n - ψ N)` by `C ((R + R) δ + δ (S + S))`. -/
+/-- If {lean}`φ n` and {lean}`ψ n` lie within {lean}`δ` of {lean}`φ N` and {lean}`ψ N` in
+$`W^{k,p}(E)`, the Moser estimate bounds the remainder $`(\varphi n - \varphi N) (\psi n - \psi N)`
+by $`C ((R + R) \delta + \delta (S + S))`. -/
 private theorem norm_ofTestFunctionₗ_mulTest_sub_le {k : ℕ} {C R S δ : ℝ} (hC0 : 0 ≤ C)
     (hC : ∀ (φ ψ : 𝓓((⊤ : Opens E), ℝ)) {R S : ℝ}, (∀ x, ‖φ x‖ ≤ R) → (∀ x, ‖ψ x‖ ≤ S) →
       ‖ofTestFunctionₗ (mu := mu) (p := p) k (mulTest φ ψ)‖ ≤
@@ -204,7 +216,8 @@ private theorem norm_ofTestFunctionₗ_mulTest_sub_le {k : ℕ} {C R S δ : ℝ}
       (R + R) * δ + δ * (S + S) := by gcongr
   nlinarith [mul_le_mul_of_nonneg_left this hC0]
 
-/-- Multiplication by a fixed test function `χ` is bounded on test functions in `W^{k,p}(E)`. -/
+/-- Multiplication by a fixed test function {lean}`χ` is bounded on test functions in $`W^{k,p}(E)`.
+-/
 private theorem exists_norm_ofTestFunctionₗ_mulTest_le_mul (k : ℕ) (χ : 𝓓((⊤ : Opens E), ℝ)) :
     ∃ M : ℝ, 0 ≤ M ∧ ∀ φ : 𝓓((⊤ : Opens E), ℝ),
       ‖ofTestFunctionₗ (mu := mu) (p := p) k (mulTest φ χ)‖ ≤
@@ -214,11 +227,12 @@ private theorem exists_norm_ofTestFunctionₗ_mulTest_le_mul (k : ℕ) (χ : �
   exact ⟨2 ^ (k + 1) * M, by positivity, norm_ofTestFunctionₗ_bilinLeftCLM_le k χ.contDiff
     fun i hi x _ ↦ hM i hi x⟩
 
-/-- **The products of bounded approximating test functions form a Cauchy sequence.** If the test
-functions `φ n` and `ψ n` are bounded by `R` and `S` and converge in `W^{k,p}(E)`, so do the
-products `φ n ψ n`. Given `ε`, first fix `N₀` with `φ n` and `ψ n` close to `φ N₀` and `ψ N₀`, then
-split around `N₀` (`norm_sub_le_of_split`): the remainders are small by the Moser estimate, and the
-products with the fixed test functions `ψ N₀` and `φ N₀` are small for large `m, n`. -/
+/-- *The products of bounded approximating test functions form a Cauchy sequence.* If the test
+functions $`\varphi n` and $`\psi n` are bounded by {lean}`R` and {lean}`S` and converge in
+$`W^{k,p}(E)`, so do the products $`\varphi n \psi n`. Given $`\varepsilon`, first fix $`N_0` with
+$`\varphi n` and $`\psi n` close to $`\varphi N_0` and $`\psi N_0`, then split around $`N_0`
+({name}`norm_sub_le_of_split`): the remainders are small by the Moser estimate, and the products
+with the fixed test functions $`\psi N_0` and $`\varphi N_0` are small for large $`m, n`. -/
 private theorem cauchySeq_ofTestFunctionₗ_mulTest (hp : 1 < p) (hp' : p ≠ ∞) {k : ℕ} {R S : ℝ}
     {φ ψ : ℕ → 𝓓((⊤ : Opens E), ℝ)} (hφR : ∀ j x, ‖φ j x‖ ≤ R) (hψS : ∀ j x, ‖ψ j x‖ ≤ S)
     (hφψ : CauchySeq fun n ↦ (ofTestFunctionₗ (mu := mu) (p := p) k (φ n),
@@ -272,8 +286,8 @@ private theorem cauchySeq_ofTestFunctionₗ_mulTest (hp : 1 < p) (hp' : p ≠ �
     _ < ε := by linarith
 
 omit [FiniteDimensional ℝ E] [mu.IsAddHaarMeasure] in
-/-- `φ n ψ n - u v = φ n (ψ n - v) + (φ n - u) v`, so its `Lᵖ` norm is at most
-`R ‖ψ n - v‖_p + S ‖φ n - u‖_p` when `|φ n| ≤ R` and `|v| ≤ S`. -/
+/-- $`\varphi n \psi n - u v = \varphi n (\psi n - v) + (\varphi n - u) v`, so its $`L^p` norm is at
+most $`R \|\psi n - v\|_p + S \|\varphi n - u\|_p` when $`|\varphi n| \le R` and $`|v| \le S`. -/
 private theorem eLpNorm_mulTest_sub_mul_le {φ ψ : 𝓓((⊤ : Opens E), ℝ)} {f g : E → ℝ}
     (hf : AEStronglyMeasurable f mu) (hg : AEStronglyMeasurable g mu) {R S : ℝ} (hR0 : 0 ≤ R)
     (hS0 : 0 ≤ S) (hφR : ∀ x, ‖φ x‖ ≤ R) (hgS : ∀ᵐ x ∂mu, ‖g x‖ ≤ S) :
@@ -303,9 +317,9 @@ private theorem eLpNorm_mulTest_sub_mul_le {φ ψ : 𝓓((⊤ : Opens E), ℝ)} 
         simp only [eLpNorm_const_smul, eLpNorm_norm, Real.eNorm_of_nonneg, hR0, hS0, hψg, hφf,
           le_refl]
 
-/-- **Products of bounded approximants pass to the limit.** If `φ n → u`, `ψ n → v` and
-`φ n ψ n → w` in `W^{k,p}(E)`, with `|φ n| ≤ R` and `|v| ≤ S`, then the value of `w` is the product
-of the values of `u` and `v`. -/
+/-- *Products of bounded approximants pass to the limit.* If $`\varphi n \to u`, $`\psi n \to v` and
+$`\varphi n \psi n \to w` in $`W^{k,p}(E)`, with $`|\varphi n| \le R` and $`|v| \le S`, then the
+value of {lean}`w` is the product of the values of {lean}`u` and {lean}`v`. -/
 private theorem value_ae_eq_mul_of_tendsto {k : ℕ} {R S : ℝ} {φ ψ : ℕ → 𝓓((⊤ : Opens E), ℝ)}
     {u v w : Wkp mu ⊤ p k} (hφR : ∀ j x, ‖φ j x‖ ≤ R) (hS : ∀ᵐ x ∂mu, ‖value k v x‖ ≤ S)
     (hφ : Tendsto (fun n ↦ ofTestFunctionₗ (mu := mu) (p := p) k (φ n)) atTop (𝓝 u))
@@ -339,11 +353,12 @@ private theorem value_ae_eq_mul_of_tendsto {k : ℕ} {R S : ℝ} {φ ψ : ℕ �
   filter_upwards [(eLpNorm_eq_zero_iff (zero_lt_one.trans_le Fact.out).ne').1 hzero] with x hx
   simpa [sub_eq_zero] using hx
 
-/-- **`W^{k,p}(E) ∩ L^∞` is an algebra: the Moser product estimate.** Let `1 < p < ∞`. There is a
-constant `C ≥ 0` such that for all `u, v ∈ W^{k,p}(E)` with `|u| ≤ R` and `|v| ≤ S` almost
-everywhere, the pointwise product of their values is the value of some `w ∈ W^{k,p}(E)` with
+/-- *$`W^{k,p}(E) \cap L^{\infty}` is an algebra: the Moser product estimate.* Let
+$`1 < p < \infty`. There is a constant $`C \ge 0` such that for all $`u, v \in W^{k,p}(E)` with
+$`|u| \le R` and $`|v| \le S` almost everywhere, the pointwise product of their values is the value
+of some $`w \in W^{k,p}(E)` with
 
-`‖w‖ ≤ C (R ‖v‖ + ‖u‖ S)`. -/
+$`\|w\| \le C (R \|v\| + \|u\| S)`. -/
 theorem exists_value_ae_eq_mul_and_norm_le_of_ae_bound (hp : 1 < p) (hp' : p ≠ ∞) (k : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (u v : Wkp mu ⊤ p k) {R S : ℝ}, (∀ᵐ x ∂mu, ‖value k u x‖ ≤ R) →
       (∀ᵐ x ∂mu, ‖value k v x‖ ≤ S) →
@@ -362,14 +377,15 @@ theorem exists_value_ae_eq_mul_and_norm_le_of_ae_bound (hp : 1 < p) (hp' : p ≠
     (((hψ.norm.const_mul R).add (hφ.norm.mul_const S)).const_mul C)
     fun n ↦ hC _ _ (hφR n) (hψS n)⟩
 
-/-- **Interior Moser estimate in `W^{k,p}(Ω)`.** Let `1 < p < ∞`, let `Ω` be open and let `Q` be
-open with compact closure inside `Ω`. There is a constant `C ≥ 0` such that for all
-`u, v ∈ W^{k,p}(Ω)` with `|u| ≤ R` and `|v| ≤ S` almost everywhere on `Ω`, the pointwise product of
-their values restricted to `Q` is the value of some `w ∈ W^{k,p}(Q)` with
+/-- *Interior Moser estimate in $`W^{k,p}(\Omega)`.* Let $`1 < p < \infty`, let {lean}`Ω` be open
+and let {lean}`Q` be open with compact closure inside {lean}`Ω`. There is a constant $`C \ge 0` such
+that for all $`u, v \in W^{k,p}(\Omega)` with $`|u| \le R` and $`|v| \le S` almost everywhere on
+{lean}`Ω`, the pointwise product of their values restricted to {lean}`Q` is the value of some
+$`w \in W^{k,p}(Q)` with
 
-`‖w‖ ≤ C (R ‖v‖ + ‖u‖ S)`.
+$`\|w\| \le C (R \|v\| + \|u\| S)`.
 
-No regularity of `∂Ω` is assumed. -/
+No regularity of $`\partial\Omega` is assumed. -/
 theorem exists_value_ae_eq_mul_and_norm_le_of_isCompact_closure_of_ae_bound (hp : 1 < p)
     (hp' : p ≠ ∞) (k : ℕ) {Ω Q : Opens E} (hQc : IsCompact (closure (Q : Set E)))
     (hQΩ : closure (Q : Set E) ⊆ Ω) :
@@ -406,15 +422,16 @@ theorem exists_value_ae_eq_mul_and_norm_le_of_isCompact_closure_of_ae_bound (hp 
         rw [← hRS]
         ring
 
-/-- **The Moser estimate for finite products in `W^{k,p}(E) ∩ L^∞`.** Let `1 < p < ∞` and let `s`
-be a nonempty finite set of indices. There is a constant `C ≥ 0` such that for every family
-`u l ∈ W^{k,p}(E)` with `|u l| ≤ R l` almost everywhere for `l ∈ s`, the pointwise product of the
-values of the `u l`, `l ∈ s`, is the value of some `w ∈ W^{k,p}(E)` with
+/-- *The Moser estimate for finite products in $`W^{k,p}(E) \cap L^{\infty}`.* Let $`1 < p < \infty`
+and let {lean}`s` be a nonempty finite set of indices. There is a constant $`C \ge 0` such that for
+every family $`u l \in W^{k,p}(E)` with $`|u l| \le R l` almost everywhere for $`l \in s`, the
+pointwise product of the values of the $`u l`, $`l \in s`, is the value of some $`w \in W^{k,p}(E)`
+with
 
-`‖w‖ ≤ C ∑_{l ∈ s} ‖u l‖ ∏_{l' ∈ s, l' ≠ l} R l'`.
+$`\|w\| \le C \sum_{l \in s} \|u l\| \prod_{l' \in s, l' \ne l} R l'`.
 
 Each term involves the Sobolev norm of only one factor; for two factors this is
-`TauCeti.Wkp.exists_value_ae_eq_mul_and_norm_le_of_ae_bound`. -/
+{name}`TauCeti.Wkp.exists_value_ae_eq_mul_and_norm_le_of_ae_bound`. -/
 theorem exists_value_ae_eq_prod_and_norm_le_of_ae_bound (hp : 1 < p) (hp' : p ≠ ∞) (k : ℕ)
     {ι : Type*} [DecidableEq ι] {s : Finset ι} (hs : s.Nonempty) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (u : ι → Wkp mu ⊤ p k) {R : ι → ℝ},
@@ -464,15 +481,16 @@ theorem exists_value_ae_eq_prod_and_norm_le_of_ae_bound (hp : 1 < p) (hp' : p �
       _ = C₂ * max C 1 * (‖u a‖ * ∏ l ∈ t, R l +
             R a * ∑ l ∈ t, ‖u l‖ * ∏ l' ∈ t.erase l, R l') := by ring
 
-/-- **Interior Moser estimate for finite products in `W^{k,p}(Ω)`.** Let `1 < p < ∞`, let `Ω` be
-open, let `Q` be open with compact closure inside `Ω`, and let `s` be a nonempty finite set of
-indices. There is a constant `C ≥ 0` such that for every family `u l ∈ W^{k,p}(Ω)` with
-`|u l| ≤ R l` almost everywhere on `Ω` for `l ∈ s`, the pointwise product of the values of the
-`u l`, `l ∈ s`, restricted to `Q` is the value of some `w ∈ W^{k,p}(Q)` with
+/-- *Interior Moser estimate for finite products in $`W^{k,p}(\Omega)`.* Let $`1 < p < \infty`, let
+{lean}`Ω` be open, let {lean}`Q` be open with compact closure inside {lean}`Ω`, and let {lean}`s` be
+a nonempty finite set of indices. There is a constant $`C \ge 0` such that for every family
+$`u l \in W^{k,p}(\Omega)` with $`|u l| \le R l` almost everywhere on {lean}`Ω` for $`l \in s`, the
+pointwise product of the values of the $`u l`, $`l \in s`, restricted to {lean}`Q` is the value of
+some $`w \in W^{k,p}(Q)` with
 
-`‖w‖ ≤ C ∑_{l ∈ s} ‖u l‖ ∏_{l' ∈ s, l' ≠ l} R l'`.
+$`\|w\| \le C \sum_{l \in s} \|u l\| \prod_{l' \in s, l' \ne l} R l'`.
 
-No regularity of `∂Ω` is assumed. -/
+No regularity of $`\partial\Omega` is assumed. -/
 theorem exists_value_ae_eq_prod_and_norm_le_of_isCompact_closure_of_ae_bound (hp : 1 < p)
     (hp' : p ≠ ∞) (k : ℕ) {Ω Q : Opens E} (hQc : IsCompact (closure (Q : Set E)))
     (hQΩ : closure (Q : Set E) ⊆ Ω) {ι : Type*} [DecidableEq ι] {s : Finset ι}

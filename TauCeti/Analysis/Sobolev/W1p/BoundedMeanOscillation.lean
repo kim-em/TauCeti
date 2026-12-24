@@ -13,73 +13,85 @@ import TauCeti.Analysis.Sobolev.Poincare.Wirtinger.W1p
 import TauCeti.Analysis.Sobolev.W1p.Extension
 import TauCeti.Analysis.Sobolev.W1p.HolderEmbedding
 import TauCeti.MeasureTheory.Integral.JohnNirenberg
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The borderline Sobolev embedding `W^{1,n} ⊆ BMO`
+# The borderline Sobolev embedding $`W^{1,n} \subseteq \mathrm{BMO}`
 
-Let `u ∈ W^{1,p}(Ω)` on an open subset `Ω` of a real inner product space of dimension `n`, with an
-additive Haar measure `μ`, and let `ω = μ(B(0, 1))`. On every ball `B = B(x, r) ⊆ Ω`, the mean
-oscillation of `u` is controlled by the `Lᵖ` norm of its gradient on that ball:
+Let $`u \in W^{1,p}(\Omega)` on an open subset $`\Omega` of a real inner product space of dimension
+$`n`, with an additive Haar measure $`\mu`, and let $`\omega = \mu(B(0, 1))`. On every ball
+$`B = B(x, r) \subseteq \Omega`, the mean oscillation of $`u` is controlled by the $`L^p` norm of
+its gradient on that ball:
 
-`⨍_B |u - u_B| ≤ 2^(n + 1) r μ(B)^(-1/p) ‖∇u‖_{Lᵖ(B)}`.
+$`⨍_B |u - u_B| \le 2^{n + 1} r \mu(B)^{-1/p} \|\nabla u\|_{L^p(B)}`.
 
-Since `μ(B) = ω rⁿ`, the factor `r μ(B)^(-1/p)` is `ω^(-1/p) r^(1 - n/p)`. In the borderline case
-`p = n` the power of `r` disappears and the bound is scale invariant,
+Since $`\mu(B) = \omega r^n`, the factor $`r \mu(B)^{-1/p}` is $`\omega^{-1/p} r^{1 - n/p}`. In the
+borderline case $`p = n` the power of $`r` disappears and the bound is scale invariant,
 
-`⨍_B |u - u_B| ≤ 2^(n + 1) ω^(-1/n) ‖∇u‖_{Lⁿ(B)}`,
+$`⨍_B |u - u_B| \le 2^{n + 1} \omega^{-1/n} \|\nabla u\|_{L^n(B)}`,
 
-so `u` has **bounded mean oscillation** on `Ω`, with BMO seminorm at most
-`2^(n + 1) ω^(-1/n) ‖∇u‖_{Lⁿ(Ω)}`. This is the substitute for the embedding of `W^{1,n}` in `L^∞`,
-which fails for `n ≥ 2`. Unlike Trudinger's inequality
-(`TauCeti.W1p.setLIntegral_exp_abs_value_div_rpow_le`), it needs no boundary condition on `u`.
+so $`u` has *bounded mean oscillation* on $`\Omega`, with BMO seminorm at most
+$`2^{n + 1} \omega^{-1/n} \|\nabla u\|_{L^n(\Omega)}`. This is the substitute for the embedding of
+$`W^{1,n}` in $`L^{\infty}`, which fails for $`n \ge 2`. Unlike Trudinger's inequality
+({name (scope := "TauCeti.Analysis.Sobolev.Trudinger")}`TauCeti.W1p.setLIntegral_exp_abs_value_div_rpow_le`),
+it needs no boundary condition on $`u`.
 
-On the whole space this is the embedding `W^{1,n}(ℝⁿ) ⊆ BMO(ℝⁿ)` for the BMO seminorm
-`TauCeti.bmoSeminorm`, the supremum of the mean oscillations over all balls:
+On the whole space this is the embedding
+$`W^{1,n}(\mathbb{R}^n) \subseteq \mathrm{BMO}(\mathbb{R}^n)` for the BMO seminorm
+{name}`TauCeti.bmoSeminorm`, the supremum of the mean oscillations over all balls:
 
-`‖u‖_{BMO} ≤ 2^(n + 1) ω^(-1/n) ‖∇u‖_{Lⁿ}`
+$`\|u\|_{\mathrm{BMO}} \le 2^{n + 1} \omega^{-1/n} \|\nabla u\|_{L^n}`
 
-(`TauCeti.W1p.bmoSeminorm_value_le`). Above the dimension Morrey's embedding makes `u` bounded, so
-`W^{1,p}(ℝⁿ) ⊆ BMO(ℝⁿ)` for every `p ≥ n` (`TauCeti.W1p.memBMO_value`). For `u ∈ W^{1,n}_0(Ω)` on
-an arbitrary open set `Ω`, the extension of `u` by zero lies in `W^{1,n}(ℝⁿ)` with the same
-gradient norm, so the function equal to `u` on `Ω` and to `0` off `Ω` has bounded mean
-oscillation on the whole space, with the same bound in terms of `‖∇u‖_{Lⁿ(Ω)}`
-(`TauCeti.W1p0.bmoSeminorm_indicator_value_le`), and again for every `p ≥ n`
-(`TauCeti.W1p0.memBMO_indicator_value`). No boundedness or regularity of `Ω` is needed.
+({forward}`TauCeti.W1p.bmoSeminorm_value_le`). Above the dimension Morrey's embedding makes $`u`
+bounded, so $`W^{1,p}(\mathbb{R}^n) \subseteq \mathrm{BMO}(\mathbb{R}^n)` for every $`p \ge n`
+({forward}`TauCeti.W1p.memBMO_value`). For $`u \in W^{1,n}_0(\Omega)` on an arbitrary open set
+$`\Omega`, the extension of $`u` by zero lies in $`W^{1,n}(\mathbb{R}^n)` with the same gradient
+norm, so the function equal to $`u` on $`\Omega` and to $`0` off $`\Omega` has bounded mean
+oscillation on the whole space, with the same bound in terms of $`\|\nabla u\|_{L^n(\Omega)}`
+({forward}`TauCeti.W1p0.bmoSeminorm_indicator_value_le`), and again for every $`p \ge n`
+({forward}`TauCeti.W1p0.memBMO_indicator_value`). No boundedness or regularity of $`\Omega` is
+needed.
 
 By the John–Nirenberg inequality, functions of bounded mean oscillation are exponentially
-integrable. In `ℝⁿ = EuclideanSpace ℝ ι` this gives a local form of exponential integrability for
-every `u ∈ W^{1,n}(Ω)`: there are constants `A > 0` and `C`, depending only on `n`, such that if
-`B(x₀, R) ⊆ Ω` and `σ ω^(-1/n) ‖∇u‖_{Lⁿ(B(x₀, R))} ≤ A`, then on `B' = B(x₀, R / (2√n))`
+integrable. In $`\mathbb{R}^n = \operatorname{EuclideanSpace}(\mathbb{R}, \iota)` this gives a local
+form of exponential integrability for every $`u \in W^{1,n}(\Omega)`: there are constants $`A > 0`
+and $`C`, depending only on $`n`, such that if $`B(x_0, R) \subseteq \Omega` and
+$`\sigma \omega^{-1/n} \|\nabla u\|_{L^n(B(x_0, R))} \le A`, then on $`B' = B(x_0, R / (2\sqrt{n}))`
 
-`∫_{B'} exp (σ |u - u_{B'}|) ≤ C |B'|`.
+$`\int_{B'} \exp (\sigma |u - u_{B'}|) \le C |B'|`.
 
-The mean oscillation bound is the Poincaré–Wirtinger inequality in `L¹` on the ball
-(`TauCeti.W1p.setIntegral_abs_value_sub_setAverage_le_of_ball_subset`), followed by Hölder's
-inequality on the ball to pass from `‖∇u‖_{L¹(B)}` to `‖∇u‖_{Lᵖ(B)}`.
+The mean oscillation bound is the Poincaré–Wirtinger inequality in $`L^1` on the ball
+({name}`TauCeti.W1p.setIntegral_abs_value_sub_setAverage_le_of_ball_subset`), followed by Hölder's
+inequality on the ball to pass from $`\|\nabla u\|_{L^1(B)}` to $`\|\nabla u\|_{L^p(B)}`.
 
 ## Main declarations
 
-* `TauCeti.W1p.setLAverage_enorm_value_sub_setAverage_ball_le_mul_measure_rpow`: the mean
-  oscillation of `u ∈ W^{1,p}(Ω)` on a ball, for every exponent `p`.
-* `TauCeti.W1p.setLAverage_enorm_value_sub_setAverage_ball_le`: the scale-invariant bound for
-  `p = n`, which places `W^{1,n}(Ω)` in `BMO(Ω)`.
-* `TauCeti.two_pow_mul_measure_ball_rpow_ne_top`: the constant `2^(n + 1) ω^(-1/n)` of that
-  bound is finite.
-* `TauCeti.W1p.bmoSeminorm_value_le`: the embedding `W^{1,n}(ℝⁿ) ⊆ BMO(ℝⁿ)` with its constant.
-* `TauCeti.W1p.memBMO_value`: `W^{1,p}(ℝⁿ) ⊆ BMO(ℝⁿ)` for `p ≥ n`.
-* `TauCeti.W1p0.bmoSeminorm_indicator_value_le`: the embedding of `W^{1,n}_0(Ω)`, extended by
-  zero, in `BMO(ℝⁿ)`, with its constant.
-* `TauCeti.W1p0.memBMO_indicator_value`: the same membership for `W^{1,p}_0(Ω)`, `p ≥ n`.
-* `TauCeti.W1p.exists_setLIntegral_exp_mul_abs_value_sub_setAverage_ball_le`: local exponential
-  integrability of `W^{1,n}` functions in `ℝⁿ`.
+* {forward}`TauCeti.W1p.setLAverage_enorm_value_sub_setAverage_ball_le_mul_measure_rpow`: the mean
+  oscillation of $`u \in W^{1,p}(\Omega)` on a ball, for every exponent $`p`.
+* {forward}`TauCeti.W1p.setLAverage_enorm_value_sub_setAverage_ball_le`: the scale-invariant bound
+  for $`p = n`, which places $`W^{1,n}(\Omega)` in $`\mathrm{BMO}(\Omega)`.
+* {forward}`TauCeti.two_pow_mul_measure_ball_rpow_ne_top`: the constant $`2^{n + 1} \omega^{-1/n}`
+  of that bound is finite.
+* {forward}`TauCeti.W1p.bmoSeminorm_value_le`: the embedding
+  $`W^{1,n}(\mathbb{R}^n) \subseteq \mathrm{BMO}(\mathbb{R}^n)` with its constant.
+* {forward}`TauCeti.W1p.memBMO_value`: $`W^{1,p}(\mathbb{R}^n) \subseteq \mathrm{BMO}(\mathbb{R}^n)`
+  for $`p \ge n`.
+* {forward}`TauCeti.W1p0.bmoSeminorm_indicator_value_le`: the embedding of $`W^{1,n}_0(\Omega)`,
+  extended by zero, in $`\mathrm{BMO}(\mathbb{R}^n)`, with its constant.
+* {forward}`TauCeti.W1p0.memBMO_indicator_value`: the same membership for $`W^{1,p}_0(\Omega)`,
+  $`p \ge n`.
+* {forward}`TauCeti.W1p.exists_setLIntegral_exp_mul_abs_value_sub_setAverage_ball_le`: local
+  exponential integrability of $`W^{1,n}` functions in $`\mathbb{R}^n`.
 
 ## References
 
-* F. John and L. Nirenberg, *On functions of bounded mean oscillation*, Comm. Pure Appl. Math.
-  **14** (1961), 415–426.
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
-  Section 7.8, Theorem 7.21 (exponential integrability of `W^{1,1}` functions whose gradient
-  satisfies `∫_{B_r} |Du| ≤ K r^(n - 1)`, which `W^{1,n}` functions do by Hölder's inequality).
+* F. John and L. Nirenberg, _On functions of bounded mean oscillation_, Comm. Pure Appl. Math.
+  *14* (1961), 415–426.
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_, Section
+  7.8, Theorem 7.21 (exponential integrability of $`W^{1,1}` functions whose gradient satisfies
+  $`\int_{B_r} |Du| \le K r^{n - 1}`, which $`W^{1,n}` functions do by Hölder's inequality).
 -/
 
 public section
@@ -97,13 +109,13 @@ variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpa
   [FiniteDimensional ℝ E] [BorelSpace E] {mu : Measure E} [mu.IsAddHaarMeasure]
   {Omega : Opens E} {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **The mean oscillation of a Sobolev function on a ball.** If `u ∈ W^{1,p}(Ω)` and
-`B = B(x, r) ⊆ Ω`, then
+/-- *The mean oscillation of a Sobolev function on a ball.* If $`u \in W^{1,p}(\Omega)` and
+$`B = B(x, r) \subseteq \Omega`, then
 
-`⨍_B |u - u_B| ≤ 2^(n + 1) r μ(B)^(-1/p) ‖∇u‖_{Lᵖ(B)}`,
+$`⨍_B |u - u_B| \le 2^{n + 1} r \mu(B)^{-1/p} \|\nabla u\|_{L^p(B)}`,
 
-where for `p = ∞` the factor `μ(B)^(-1/p)` is `1`. For `p = n` the right side does not depend
-on `r`; see `TauCeti.W1p.setLAverage_enorm_value_sub_setAverage_ball_le`. -/
+where for $`p = \infty` the factor $`\mu(B)^{-1/p}` is $`1`. For $`p = n` the right side does not
+depend on {lean}`r`; see {forward}`TauCeti.W1p.setLAverage_enorm_value_sub_setAverage_ball_le`. -/
 theorem W1p.setLAverage_enorm_value_sub_setAverage_ball_le_mul_measure_rpow {x : E} {r : ℝ}
     (hball : ball x r ⊆ (Omega : Set E)) (u : W1p mu Omega p) :
     ⨍⁻ y in ball x r, ‖W1p.value u y - ⨍ z in ball x r, W1p.value u z ∂mu‖ₑ ∂mu ≤
@@ -152,21 +164,23 @@ theorem W1p.setLAverage_enorm_value_sub_setAverage_ball_le_mul_measure_rpow {x :
         ring
 
 omit [BorelSpace E] in
-/-- The constant `2^(n + 1) ω^(-1/n)`, where `ω = μ(B(0, 1))`, of the scale-invariant mean
-oscillation bound `TauCeti.W1p.setLAverage_enorm_value_sub_setAverage_ball_le` is finite. -/
+/-- The constant $`2^{n + 1} \omega^{-1/n}`, where $`\omega = \mu(B(0, 1))`, of the scale-invariant
+mean oscillation bound {forward}`TauCeti.W1p.setLAverage_enorm_value_sub_setAverage_ball_le` is
+finite. -/
 theorem two_pow_mul_measure_ball_rpow_ne_top :
     2 ^ (finrank ℝ E + 1) * mu (ball (0 : E) 1) ^ (-(finrank ℝ E : ℝ)⁻¹) ≠ ∞ :=
   ENNReal.mul_ne_top (by simp) (ENNReal.rpow_ne_top_of_ne_zero
     (measure_ball_pos mu 0 one_pos).ne' measure_ball_lt_top.ne)
 
-/-- **`W^{1,n}(Ω)` has bounded mean oscillation.** If `u ∈ W^{1,n}(Ω)`, where `n` is the
-dimension, then on every ball `B ⊆ Ω`
+/-- *$`W^{1,n}(\Omega)` has bounded mean oscillation.* If $`u \in W^{1,n}(\Omega)`, where $`n` is
+the dimension, then on every ball $`B \subseteq \Omega`
 
-`⨍_B |u - u_B| ≤ 2^(n + 1) ω^(-1/n) ‖∇u‖_{Lⁿ(B)}`, where `ω = μ(B(0, 1))`.
+$`⨍_B |u - u_B| \le 2^{n + 1} \omega^{-1/n} \|\nabla u\|_{L^n(B)}`, where $`\omega = \mu(B(0, 1))`.
 
-The bound does not depend on the radius of `B`. Since `‖∇u‖_{Lⁿ(B)} ≤ ‖∇u‖_{Lⁿ(Ω)}`, the mean
-oscillation of `u` on balls in `Ω` is bounded uniformly: `u ∈ BMO(Ω)`, with BMO seminorm at most
-`2^(n + 1) ω^(-1/n) ‖∇u‖_{Lⁿ(Ω)}`. -/
+The bound does not depend on the radius of $`B`. Since
+$`\|\nabla u\|_{L^n(B)} \le \|\nabla u\|_{L^n(\Omega)}`, the mean oscillation of {lean}`u` on balls
+in $`\Omega` is bounded uniformly: $`u \in \mathrm{BMO}(\Omega)`, with BMO seminorm at most
+$`2^{n + 1} \omega^{-1/n} \|\nabla u\|_{L^n(\Omega)}`. -/
 theorem W1p.setLAverage_enorm_value_sub_setAverage_ball_le (hp : p = finrank ℝ E) {x : E}
     {r : ℝ} (hball : ball x r ⊆ (Omega : Set E)) (u : W1p mu Omega p) :
     ⨍⁻ y in ball x r, ‖W1p.value u y - ⨍ z in ball x r, W1p.value u z ∂mu‖ₑ ∂mu ≤
@@ -200,10 +214,12 @@ theorem W1p.setLAverage_enorm_value_sub_setAverage_ball_le (hp : p = finrank ℝ
   rw [← hscale]
   exact W1p.setLAverage_enorm_value_sub_setAverage_ball_le_mul_measure_rpow hball u
 
-/-- **The embedding `W^{1,n}(ℝⁿ) ⊆ BMO(ℝⁿ)`.** If `u ∈ W^{1,n}` on the whole space, where `n` is
-the dimension, then the BMO seminorm of `u` is bounded by the `Lⁿ` norm of its gradient:
+/-- *The embedding $`W^{1,n}(\mathbb{R}^n) \subseteq \mathrm{BMO}(\mathbb{R}^n)`.* If
+$`u \in W^{1,n}` on the whole space, where $`n` is the dimension, then the BMO seminorm of {lean}`u`
+is bounded by the $`L^n` norm of its gradient:
 
-`‖u‖_{BMO} ≤ 2^(n + 1) ω^(-1/n) ‖∇u‖_{Lⁿ}`, where `ω = μ(B(0, 1))`. -/
+$`\|u\|_{\mathrm{BMO}} \le 2^{n + 1} \omega^{-1/n} \|\nabla u\|_{L^n}`, where
+$`\omega = \mu(B(0, 1))`. -/
 theorem W1p.bmoSeminorm_value_le (hp : p = finrank ℝ E) (u : W1p mu (⊤ : Opens E) p) :
     bmoSeminorm (W1p.value u : E → ℝ) mu ≤
       2 ^ (finrank ℝ E + 1) * mu (ball (0 : E) 1) ^ (-(finrank ℝ E : ℝ)⁻¹) *
@@ -213,12 +229,13 @@ theorem W1p.bmoSeminorm_value_le (hp : p = finrank ℝ E) (u : W1p mu (⊤ : Ope
   gcongr
   exact Measure.restrict_le_self
 
-/-- **`W^{1,p}(ℝⁿ)` has bounded mean oscillation for `p ≥ n`.** If `u ∈ W^{1,p}` on the whole
-space and `p` is at least the dimension `n`, then `u` lies in `BMO(ℝⁿ)`. For `p = n` the BMO
-seminorm is bounded by `‖∇u‖_{Lⁿ}` (`TauCeti.W1p.bmoSeminorm_value_le`); for `p > n` Morrey's
-embedding makes `u` essentially bounded. Below the dimension the conclusion fails: a power
-`|x|^(-a)` with `0 < a < n / p - 1`, times a smooth cutoff equal to `1` near the origin, lies in
-`W^{1,p}` but its mean oscillation on `B(0, r)` grows like `r^(-a)`. -/
+/-- *$`W^{1,p}(\mathbb{R}^n)` has bounded mean oscillation for $`p \ge n`.* If $`u \in W^{1,p}` on
+the whole space and {lean}`p` is at least the dimension $`n`, then {lean}`u` lies in
+$`\mathrm{BMO}(\mathbb{R}^n)`. For $`p = n` the BMO seminorm is bounded by $`\|\nabla u\|_{L^n}`
+({name}`TauCeti.W1p.bmoSeminorm_value_le`); for $`p > n` Morrey's embedding makes {lean}`u`
+essentially bounded. Below the dimension the conclusion fails: a power $`|x|^{-a}` with
+$`0 < a < n / p - 1`, times a smooth cutoff equal to $`1` near the origin, lies in $`W^{1,p}` but
+its mean oscillation on $`B(0, r)` grows like $`r^{-a}`. -/
 theorem W1p.memBMO_value (hp : (finrank ℝ E : ℝ≥0∞) ≤ p) (u : W1p mu (⊤ : Opens E) p) :
     MemBMO (W1p.value u : E → ℝ) mu := by
   have hmem := W1p.memLp_value u
@@ -237,11 +254,11 @@ theorem W1p.memBMO_value (hp : (finrank ℝ E : ℝ≥0∞) ≤ p) (u : W1p mu (
     exact (W1p.memLp_top_morreyRepresentative hpn' u).memBMO.congr_ae
       (W1p.value_ae_eq_morreyRepresentative u hpn').symm
 
-/-- **The embedding of `W^{1,n}_0(Ω)` in `BMO(ℝⁿ)`.** Let `Ω` be an open set and
-`u ∈ W^{1,n}_0(Ω)`, where `n` is the dimension. The function equal to `u` on `Ω` and to `0` off
-`Ω` has BMO seminorm on the whole space at most
+/-- *The embedding of $`W^{1,n}_0(\Omega)` in $`\mathrm{BMO}(\mathbb{R}^n)`.* Let $`\Omega` be an
+open set and $`u \in W^{1,n}_0(\Omega)`, where $`n` is the dimension. The function equal to
+{lean}`u` on $`\Omega` and to $`0` off $`\Omega` has BMO seminorm on the whole space at most
 
-`2^(n + 1) ω^(-1/n) ‖∇u‖_{Lⁿ(Ω)}`, where `ω = μ(B(0, 1))`. -/
+$`2^{n + 1} \omega^{-1/n} \|\nabla u\|_{L^n(\Omega)}`, where $`\omega = \mu(B(0, 1))`. -/
 theorem W1p0.bmoSeminorm_indicator_value_le (hp : p = finrank ℝ E) (u : W1p0 mu Omega p) :
     bmoSeminorm ((Omega : Set E).indicator (W1p.value (u : W1p mu Omega p))) mu ≤
       2 ^ (finrank ℝ E + 1) * mu (ball (0 : E) 1) ^ (-(finrank ℝ E : ℝ)⁻¹) *
@@ -257,9 +274,10 @@ theorem W1p0.bmoSeminorm_indicator_value_le (hp : p = finrank ℝ E) (u : W1p0 m
   rw [← bmoSeminorm_congr_ae (W1p0.value_extendByZeroL_top_ae u), ← hgrad]
   exact W1p.bmoSeminorm_value_le hp v
 
-/-- **`W^{1,p}_0(Ω)` extended by zero has bounded mean oscillation for `p ≥ n`.** Let `Ω` be an
-open set and `u ∈ W^{1,p}_0(Ω)`, where `p` is at least the dimension `n`. The function equal to
-`u` on `Ω` and to `0` off `Ω` lies in `BMO(ℝⁿ)`. -/
+/-- *$`W^{1,p}_0(\Omega)` extended by zero has bounded mean oscillation for $`p \ge n`.* Let
+$`\Omega` be an open set and $`u \in W^{1,p}_0(\Omega)`, where {lean}`p` is at least the dimension
+$`n`. The function equal to {lean}`u` on $`\Omega` and to $`0` off $`\Omega` lies in
+$`\mathrm{BMO}(\mathbb{R}^n)`. -/
 theorem W1p0.memBMO_indicator_value (hp : (finrank ℝ E : ℝ≥0∞) ≤ p) (u : W1p0 mu Omega p) :
     MemBMO ((Omega : Set E).indicator (W1p.value (u : W1p mu Omega p))) mu :=
   (W1p.memBMO_value hp ((W1p0.extendByZeroL le_top u : W1p0 mu ⊤ p) : W1p mu ⊤ p)).congr_ae
@@ -271,14 +289,15 @@ section Euclidean
 
 variable {ι : Type*} [Fintype ι]
 
-/-- **Local exponential integrability of `W^{1,n}` functions.** There are constants `A > 0` and
-`C`, depending only on the dimension `n`, such that the following holds for every additive Haar
-measure `μ` on `ℝⁿ = EuclideanSpace ℝ ι`, with `ω = μ(B(0, 1))`. Let `u ∈ W^{1,n}(Ω)` and
-`B(x₀, R) ⊆ Ω`. If `σ ω^(-1/n) ‖∇u‖_{Lⁿ(B(x₀, R))} ≤ A`, then on `B' = B(x₀, R / (2√n))`
+/-- *Local exponential integrability of $`W^{1,n}` functions.* There are constants $`A > 0` and
+$`C`, depending only on the dimension $`n`, such that the following holds for every additive Haar
+measure $`\mu` on $`\mathbb{R}^n` = {lean}`EuclideanSpace ℝ ι`, with $`\omega = \mu(B(0, 1))`. Let
+$`u \in W^{1,n}(\Omega)` and $`B(x_0, R) \subseteq \Omega`. If
+$`\sigma \omega^{-1/n} \|\nabla u\|_{L^n(B(x_0, R))} \le A`, then on $`B' = B(x_0, R / (2\sqrt{n}))`
 
-`∫_{B'} exp (σ |u - u_{B'}|) ≤ C |B'|`.
+$`\int_{B'} \exp (\sigma |u - u_{B'}|) \le C |B'|`.
 
-No boundary condition is imposed on `u`. The hypothesis is invariant under rescaling `μ`. -/
+No boundary condition is imposed on $`u`. The hypothesis is invariant under rescaling $`\mu`. -/
 theorem W1p.exists_setLIntegral_exp_mul_abs_value_sub_setAverage_ball_le :
     ∃ A : ℝ, 0 < A ∧ ∃ C : ℝ≥0, ∀ {mu : Measure (EuclideanSpace ℝ ι)} [mu.IsAddHaarMeasure]
       {Omega : Opens (EuclideanSpace ℝ ι)} {p : ℝ≥0∞} [Fact (1 ≤ p)], p = Fintype.card ι →

@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Distribution.TestFunction.Gradient
 public import TauCeti.Analysis.Sobolev.WeakDeriv.Divergence.Basic
 
+set_option doc.verso true
+
 /-!
 # Weak derivative transfer against test gradients
 

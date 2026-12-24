@@ -10,41 +10,45 @@ public import TauCeti.MeasureTheory.Function.Lp.CastMeasure
 public import TauCeti.MeasureTheory.Function.Lp.FrechetKolmogorov
 public import Mathlib.Analysis.Normed.Operator.Compact.Basic
 import TauCeti.MeasureTheory.Measure.Restrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rellich--Kondrachov for zero-boundary first-order Sobolev spaces
 
 This file proves that the canonical value map
 
-`W^{1,p}_0(Ω) → Lᵖ(Ω)`
+$`W^{1,p}_0(\Omega) \to L^p(\Omega)`
 
-is a compact operator, for `1 ≤ p < ∞` and a bounded open subset `Ω` of a finite-dimensional real
-inner-product space.  No regularity of the boundary is needed: a zero-boundary Sobolev function
-extends by zero to a whole-space Sobolev function, and the extension is supported in `Ω`.
+is a compact operator, for $`1 \le p < \infty` and a bounded open subset $`\Omega` of a
+finite-dimensional real inner-product space. No regularity of the boundary is needed: a
+zero-boundary Sobolev function extends by zero to a whole-space Sobolev function, and the extension
+is supported in $`\Omega`.
 
 The proof applies the Fréchet--Kolmogorov criterion to the zero-extended values of the open unit
-ball.  Their `Lᵖ` norms are uniformly bounded by their Sobolev norms, their supports lie in the
-fixed bounded set `Ω`, and the whole-space Sobolev translation estimate bounds every translation
-increment by `‖h‖ ‖∇u‖ₚ`.  Restriction back to `Ω` then gives compactness of the canonical value
-map `TauCeti.W1p0.valueL`.
+ball. Their $`L^p` norms are uniformly bounded by their Sobolev norms, their supports lie in the
+fixed bounded set $`\Omega`, and the whole-space Sobolev translation estimate bounds every
+translation increment by $`\|h\| \, \|\nabla u\|_p`. Restriction back to $`\Omega` then gives
+compactness of the canonical value map {name}`TauCeti.W1p0.valueL`.
 
-The corresponding statement for all of `W^{1,p}(Ω)` requires a boundary-regular extension
+The corresponding statement for all of $`W^{1,p}(\Omega)` requires a boundary-regular extension
 operator; for bounded Lipschitz domains it is
-`TauCeti.W1p.isCompactOperator_value_of_isLipschitzDomainWith`.
+{name (scope := "TauCeti.Analysis.Sobolev.LipschitzDomain.RellichKondrachov")}`TauCeti.W1p.isCompactOperator_value_of_isLipschitzDomainWith`.
 
 ## Main declarations
 
-* `TauCeti.W1p0.isCompactOperator_valueL`: Rellich--Kondrachov for `W^{1,p}_0(Ω)`.
-* `TauCeti.W1p.exists_tendsto_value_subseq_of_sub_mem_w1p0Submodule`: a bounded sequence of
-  `W^{1,p}_0(Ω)`, shifted by a convergent sequence of `W^{1,p}(Ω)`, has values with a subsequence
-  converging in `Lᵖ(Ω)` and almost everywhere.
+* {forward}`TauCeti.W1p0.isCompactOperator_valueL`: Rellich--Kondrachov for $`W^{1,p}_0(\Omega)`.
+* {forward}`TauCeti.W1p.exists_tendsto_value_subseq_of_sub_mem_w1p0Submodule`: a bounded sequence of
+  $`W^{1,p}_0(\Omega)`, shifted by a convergent sequence of $`W^{1,p}(\Omega)`, has values with a
+  subsequence converging in $`L^p(\Omega)` and almost everywhere.
 
 ## References
 
-H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*,
-Corollary 9.16; L. C. Evans, *Partial Differential Equations*, Section 5.7.  The compactness
+H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_,
+Corollary 9.16; L. C. Evans, _Partial Differential Equations_, Section 5.7.  The compactness
 criterion used here is the Kolmogorov--Riesz form proved in
-`TauCeti/MeasureTheory/Function/Lp/FrechetKolmogorov.lean`.
+{module}`TauCeti.MeasureTheory.Function.Lp.FrechetKolmogorov`.
 -/
 
 public section
@@ -131,8 +135,9 @@ private theorem W1p0.isCompactOperator_valueExtendByZeroL (hp : p ≠ ∞)
   rw [ContinuousLinearMap.coe_coe T]
   simpa only [S] using hcompact
 
-/-- **Rellich--Kondrachov for zero-boundary Sobolev spaces.**  If `Ω` is bounded and
-`1 ≤ p < ∞`, the canonical value map `W^{1,p}_0(Ω) → Lᵖ(Ω)` is a compact operator.
+/-- *Rellich--Kondrachov for zero-boundary Sobolev spaces.* If $`\Omega` is bounded and
+$`1 \le p < \infty`, the canonical value map $`W^{1,p}_0(\Omega) \to L^p(\Omega)` is a compact
+operator.
 
 No boundary regularity is assumed.  The zero-boundary condition is what permits extension by zero
 without creating a distributional boundary term. -/
@@ -159,10 +164,10 @@ theorem W1p0.isCompactOperator_valueL (hp : p ≠ ∞)
   rw [← hrestrict]
   exact hT.clm_comp (LpToLpRestrictCLM E ℝ ℝ mu p (Omega : Set E))
 
-/-- **Rellich--Kondrachov for shifted bounded sequences.**  Let `Ω` be bounded and `1 ≤ p < ∞`.
-If `gₖ → g` in `W^{1,p}(Ω)` and the differences `uₖ - gₖ` lie in `W^{1,p}_0(Ω)` with bounded
-norms, then a subsequence of the values of `uₖ` converges in `Lᵖ(Ω)` and almost everywhere
-on `Ω`. -/
+/-- *Rellich--Kondrachov for shifted bounded sequences.* Let $`\Omega` be bounded and
+$`1 \le p < \infty`. If $`g_k \to g` in $`W^{1,p}(\Omega)` and the differences $`u_k - g_k` lie in
+$`W^{1,p}_0(\Omega)` with bounded norms, then a subsequence of the values of $`u_k` converges in
+$`L^p(\Omega)` and almost everywhere on $`\Omega`. -/
 theorem W1p.exists_tendsto_value_subseq_of_sub_mem_w1p0Submodule (hp : p ≠ ∞)
     (hOmega : IsBounded (Omega : Set E)) {g : W1p mu Omega p} {gn un : ℕ → W1p mu Omega p}
     (hg : Tendsto gn atTop (𝓝 g)) (hmem : ∀ k, un k - gn k ∈ w1p0Submodule mu Omega p)

@@ -9,49 +9,58 @@ public import TauCeti.Analysis.Sobolev.W1p.Mixed.Multiplication
 public import TauCeti.MeasureTheory.Function.MemLpLoc
 import TauCeti.Analysis.Sobolev.WeakDeriv.Bilinear.Holder
 import TauCeti.Data.ENNReal.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The weak Leibniz rule for mixed-exponent products on Euclidean domains
 
-Let `Ω` be an open subset of a real inner product space `E` of finite dimension `n`, let
-`n < p < ∞`, `1 ≤ q ≤ p`, and let `B : F × G → H` be continuous bilinear with `G`
-finite-dimensional. This file proves the first two orders of the mixed-exponent product theorem
-for functions that are locally integrable on `Ω`, in the sense of `TauCeti.MemLpLoc`, together
-with their weak derivatives. Throughout, `g, Dg ∈ L^q_loc(Ω)`, where `Dg` is a weak derivative
-of `g`.
+Let $`\Omega` be an open subset of a real inner product space $`E` of finite dimension $`n`, let
+$`n < p < \infty`, $`1 \le q \le p`, and let $`B : F \times G \to H` be continuous bilinear with
+$`G` finite-dimensional. This file proves the first two orders of the mixed-exponent product theorem
+for functions that are locally integrable on $`\Omega`, in the sense of {name}`TauCeti.MemLpLoc`,
+together with their weak derivatives. Throughout, $`g, Dg \in L^q_{\mathrm{loc}}(\Omega)`, where
+$`Dg` is a weak derivative of $`g`.
 
-* Order zero: for `f ∈ Lᵖ_loc(Ω)`, the product `B(f, g)` is in `L^q_loc(Ω)`.
-* Order one, the Leibniz rule: for `1 < q` and `f ∈ L^{q'}_loc(Ω)` with weak derivative
-  `Df ∈ Lᵖ_loc(Ω)`, where `q'` is the conjugate exponent of `q`, the product `B(f, g)` has weak
-  derivative `B(Df, g) + B(f, Dg)`.
-* Order one, membership: for `f ∈ L^∞_loc(Ω)` and `Df ∈ Lᵖ_loc(Ω)`, both `B(f, g)` and
-  `B(Df, g) + B(f, Dg)` are in `L^q_loc(Ω)`. When `F` is finite-dimensional and `f, Df ∈ Lᵖ_loc(Ω)`
-  with `Df` a weak derivative of `f`, the factor `f` is locally bounded by the gain of
-  integrability below at `q = p`.
+* Order zero: for $`f \in L^p_{\mathrm{loc}}(\Omega)`, the product $`B(f, g)` is in
+  $`L^q_{\mathrm{loc}}(\Omega)`.
+* Order one, the Leibniz rule: for $`1 < q` and $`f \in L^{q'}_{\mathrm{loc}}(\Omega)` with weak
+  derivative $`Df \in L^p_{\mathrm{loc}}(\Omega)`, where $`q'` is the conjugate exponent of $`q`,
+  the product $`B(f, g)` has weak derivative $`B(Df, g) + B(f, Dg)`.
+* Order one, membership: for $`f \in L^\infty_{\mathrm{loc}}(\Omega)` and
+  $`Df \in L^p_{\mathrm{loc}}(\Omega)`, both $`B(f, g)` and $`B(Df, g) + B(f, Dg)` are in
+  $`L^q_{\mathrm{loc}}(\Omega)`. When $`F` is finite-dimensional and
+  $`f, Df \in L^p_{\mathrm{loc}}(\Omega)` with $`Df` a weak derivative of $`f`, the factor $`f` is
+  locally bounded by the gain of integrability below at $`q = p`.
 
-The input is the local gain of integrability `W^{1,q}_loc ⊆ Lʳ_loc` for `1/p + 1/r = 1/q`
-(`TauCeti.HasWeakFDerivOn.memLpLoc_of_holderTriple`), which uses `p > n` and is the local form of
-`TauCeti.W1p.exists_eLpNorm_le_of_holderTriple`. At `q = p` it gives `r = ∞`: a `W^{1,p}_loc`
-map with finite-dimensional values is locally bounded. The Leibniz rule itself is
-`TauCeti.HasWeakFDerivOn.bilin_of_memLp`, applied at exponents supplied by this gain.
+The input is the local gain of integrability $`W^{1,q}_{\mathrm{loc}} \subseteq L^r_{\mathrm{loc}}`
+for $`1/p + 1/r = 1/q` ({forward}`TauCeti.HasWeakFDerivOn.memLpLoc_of_holderTriple`), which uses
+$`p > n` and is the local form of {name}`TauCeti.W1p.exists_eLpNorm_le_of_holderTriple`. At $`q = p`
+it gives $`r = \infty`: a $`W^{1,p}_{\mathrm{loc}}` map with finite-dimensional values is locally
+bounded. The Leibniz rule itself is {name}`TauCeti.HasWeakFDerivOn.bilin_of_memLp`, applied at
+exponents supplied by this gain.
 
-For planar domains, `TauCeti.Analysis.Sobolev.Local.Multiplication` restates these results
-for the local Sobolev classes `TauCeti.MemWkpLoc` (`TauCeti.MemLpLoc.bilin_of_memWkpLoc` and
-`TauCeti.MemWkpLoc.bilin`), with their higher-order consequences in
-`TauCeti.Analysis.Sobolev.Local.Multiplication.Higher`.
+For planar domains, {module -checked}`TauCeti.Analysis.Sobolev.Local.Multiplication` restates these
+results for the local Sobolev classes
+{name (scope := "TauCeti.Analysis.Sobolev.Local.Iterated")}`TauCeti.MemWkpLoc`
+({name (scope := "TauCeti.Analysis.Sobolev.Local.Multiplication")}`TauCeti.MemLpLoc.bilin_of_memWkpLoc`
+and {name (scope := "TauCeti.Analysis.Sobolev.Local.Multiplication")}`TauCeti.MemWkpLoc.bilin`),
+with their higher-order consequences in
+{module -checked}`TauCeti.Analysis.Sobolev.Local.Multiplication.Higher`.
 
 ## Main declarations
 
-* `TauCeti.HasWeakFDerivOn.memLpLoc_of_holderTriple`: the local gain of integrability.
-* `TauCeti.MemLpLoc.bilin_of_hasWeakFDerivOn`: order-zero mixed products.
-* `TauCeti.HasWeakFDerivOn.bilin_of_finrank_lt`: the weak Leibniz rule for order-one mixed
+* {forward}`TauCeti.HasWeakFDerivOn.memLpLoc_of_holderTriple`: the local gain of integrability.
+* {forward}`TauCeti.MemLpLoc.bilin_of_hasWeakFDerivOn`: order-zero mixed products.
+* {forward}`TauCeti.HasWeakFDerivOn.bilin_of_finrank_lt`: the weak Leibniz rule for order-one mixed
   products.
-* `TauCeti.HasWeakFDerivOn.memLpLoc_bilin_of_memLpLoc_top`: order-one membership of the product
-  and of its candidate weak derivative, for a locally bounded factor.
+* {forward}`TauCeti.HasWeakFDerivOn.memLpLoc_bilin_of_memLpLoc_top`: order-one membership of the
+  product and of its candidate weak derivative, for a locally bounded factor.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Proposition B.1.19.
 -/
 
@@ -69,9 +78,10 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [NormedAddCommGroup G] [NormedSpace ℝ G] [FiniteDimensional ℝ G]
   [NormedAddCommGroup H] [NormedSpace ℝ H] {p q : ℝ≥0}
 
-/-- **Local gain of integrability.** For `dim E < p` and `1 ≤ q ≤ p`, a weakly differentiable
-map on `Ω` with finite-dimensional values which, with its weak derivative, is locally `L^q` on
-`Ω` is locally `Lʳ` on `Ω` for `1/p + 1/r = 1/q`. At `q = p` this is `r = ∞`. -/
+/-- *Local gain of integrability.* For $`\dim E < p` and $`1 \le q \le p`, a weakly differentiable
+map on {lean}`Ω` with finite-dimensional values which, with its weak derivative, is locally $`L^q`
+on {lean}`Ω` is locally $`L^r` on {lean}`Ω` for $`1/p + 1/r = 1/q`. At $`q = p` this is
+$`r = \infty`. -/
 theorem HasWeakFDerivOn.memLpLoc_of_holderTriple (hp : (finrank ℝ E : ℝ≥0) < p) (hqp : q ≤ p)
     [Fact (1 ≤ (q : ℝ≥0∞))] {r : ℝ≥0∞} [ENNReal.HolderTriple p r q] {g : E → G}
     {Dg : E → E →L[ℝ] G} (hg : HasWeakFDerivOn μ Ω g Dg) (hgq : MemLpLoc q Ω g μ)
@@ -89,9 +99,9 @@ theorem HasWeakFDerivOn.memLpLoc_of_holderTriple (hp : (finrank ℝ E : ℝ≥0)
     (ENNReal.mul_lt_top ENNReal.coe_lt_top
       (ENNReal.add_lt_top.2 ⟨hgW.eLpNorm_lt_top, hDW.eLpNorm_lt_top⟩))
 
-/-- **Order-zero mixed products.** For `dim E < p` and `1 ≤ q ≤ p`, the product of a locally
-`Lᵖ` map with a weakly differentiable map with finite-dimensional values which, with its weak
-derivative, is locally `L^q` is locally `L^q`. -/
+/-- *Order-zero mixed products.* For $`\dim E < p` and $`1 \le q \le p`, the product of a locally
+$`L^p` map with a weakly differentiable map with finite-dimensional values which, with its weak
+derivative, is locally $`L^q` is locally $`L^q`. -/
 theorem MemLpLoc.bilin_of_hasWeakFDerivOn (B : F →L[ℝ] G →L[ℝ] H)
     (hp : (finrank ℝ E : ℝ≥0) < p) (hqp : q ≤ p) [Fact (1 ≤ (q : ℝ≥0∞))] {f : E → F}
     {g : E → G} {Dg : E → E →L[ℝ] G} (hf : MemLpLoc p Ω f μ)
@@ -103,10 +113,11 @@ theorem MemLpLoc.bilin_of_hasWeakFDerivOn (B : F →L[ℝ] G →L[ℝ] H)
   exact memLpLoc_iff.2 fun K hKΩ hK =>
     B.memLp_of_bilin q (memLpLoc_iff.1 hf K hKΩ hK) (memLpLoc_iff.1 hgr K hKΩ hK)
 
-/-- **The weak Leibniz rule for order-one mixed products.** For `dim E < p` and `1 < q ≤ p`, let
-`f ∈ L^{q'}_loc(Ω)`, where `q'` is the conjugate exponent of `q`, have weak derivative
-`Df ∈ Lᵖ_loc(Ω)`, and let `g ∈ L^q_loc(Ω)` with finite-dimensional values have weak derivative
-`Dg ∈ L^q_loc(Ω)`. Then `B(f, g)` has weak derivative `B(Df, g) + B(f, Dg)` on `Ω`. -/
+/-- *The weak Leibniz rule for order-one mixed products.* For $`\dim E < p` and $`1 < q \le p`, let
+$`f \in L^{q'}_{\mathrm{loc}}(\Omega)`, where $`q'` is the conjugate exponent of {lean}`q`, have
+weak derivative $`Df \in L^p_{\mathrm{loc}}(\Omega)`, and let $`g \in L^q_{\mathrm{loc}}(\Omega)`
+with finite-dimensional values have weak derivative $`Dg \in L^q_{\mathrm{loc}}(\Omega)`. Then
+$`B(f, g)` has weak derivative $`B(Df, g) + B(f, Dg)` on {lean}`Ω`. -/
 theorem HasWeakFDerivOn.bilin_of_finrank_lt [CompleteSpace H] (B : F →L[ℝ] G →L[ℝ] H)
     (hp : (finrank ℝ E : ℝ≥0) < p) (hq : 1 < q) (hqp : q ≤ p) {f : E → F}
     {Df : E → E →L[ℝ] F} {g : E → G} {Dg : E → E →L[ℝ] G} (hf : HasWeakFDerivOn μ Ω f Df)
@@ -148,12 +159,14 @@ theorem HasWeakFDerivOn.bilin_of_finrank_lt [CompleteSpace H] (B : F →L[ℝ] G
     (fun K hK hKΩ => memLpLoc_iff.1 hDf K hKΩ hK)
     (fun K hK hKΩ => memLpLoc_iff.1 hgb K hKΩ hK) (fun K hK hKΩ => memLpLoc_iff.1 hDg K hKΩ hK)
 
-/-- **Order-one mixed products with a locally bounded factor.** For `dim E < p` and
-`1 ≤ q ≤ p`, let `f ∈ L^∞_loc(Ω)`, let `Df ∈ Lᵖ_loc(Ω)`, and let `g` with finite-dimensional
-values have weak derivative `Dg` on `Ω` with `g, Dg ∈ L^q_loc(Ω)`. Then the product `B(f, g)`
-and the candidate weak derivative `B(Df, g) + B(f, Dg)` are in `L^q_loc(Ω)`. When `Df` is a weak
-derivative of `f` and `1 < q`, `TauCeti.HasWeakFDerivOn.bilin_of_finrank_lt` shows that the
-second function is the weak derivative of the first. -/
+/-- *Order-one mixed products with a locally bounded factor.* For $`\dim E < p` and
+$`1 \le q \le p`, let $`f \in L^\infty_{\mathrm{loc}}(\Omega)`, let
+$`Df \in L^p_{\mathrm{loc}}(\Omega)`, and let {lean}`g` with finite-dimensional values have weak
+derivative {lean}`Dg` on {lean}`Ω` with $`g, Dg \in L^q_{\mathrm{loc}}(\Omega)`. Then the product
+$`B(f, g)` and the candidate weak derivative $`B(Df, g) + B(f, Dg)` are in
+$`L^q_{\mathrm{loc}}(\Omega)`. When {lean}`Df` is a weak derivative of {lean}`f` and $`1 < q`,
+{name}`TauCeti.HasWeakFDerivOn.bilin_of_finrank_lt` shows that the second function is the weak
+derivative of the first. -/
 theorem HasWeakFDerivOn.memLpLoc_bilin_of_memLpLoc_top (B : F →L[ℝ] G →L[ℝ] H)
     (hp : (finrank ℝ E : ℝ≥0) < p) (hq : 1 ≤ q) (hqp : q ≤ p) {f : E → F}
     {Df : E → E →L[ℝ] F} {g : E → G} {Dg : E → E →L[ℝ] G} (hfi : MemLpLoc ∞ Ω f μ)

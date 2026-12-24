@@ -11,45 +11,50 @@ import Mathlib.Basic.ENNReal.Real
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The exponent arithmetic for iterating the Sobolev embedding
 
-In dimension `n`, the Sobolev embedding `W^{1,p} ⊂ L^s` holds for `p ≤ s` with
-`1/p - 1/s ≤ 1/n`. Applied to the weak derivatives, it lowers the derivative order by one while
-raising the integrability exponent from `p` to `s`. This file records the exponent arithmetic of
-one step of the resulting iteration towards Morrey's condition: if `p ≤ n` and `(k + 1) p > n`,
-some admissible `s` satisfies `k s > n`. For `p < n` the critical exponent `1/s = 1/p - 1/n` is
-such a witness, and for `p = n` so is `2 n`. This is the exponent arithmetic only, not an
+In dimension $`n`, the Sobolev embedding $`W^{1,p} \subset L^s` holds for $`p \le s` with
+$`1/p - 1/s \le 1/n`. Applied to the weak derivatives, it lowers the derivative order by one while
+raising the integrability exponent from $`p` to $`s`. This file records the exponent arithmetic of
+one step of the resulting iteration towards Morrey's condition: if $`p \le n` and $`(k + 1) p > n`,
+some admissible $`s` satisfies $`k s > n`. For $`p < n` the critical exponent $`1/s = 1/p - 1/n` is
+such a witness, and for $`p = n` so is $`2 n`. This is the exponent arithmetic only, not an
 embedding theorem.
 
-The same arithmetic is also recorded for exponents in `ℝ≥0∞`, the form used by the Sobolev
-embeddings of exact exponent `1/q + r/n = 1/p` for Sobolev sections of vector bundles, which
-require `q < ∞`:
+The same arithmetic is also recorded for exponents in $`\mathbb{R}\ge0\infty`, the form used by the
+Sobolev embeddings of exact exponent $`1/q + r/n = 1/p` for Sobolev sections of vector bundles,
+which require $`q < \infty`:
 
-* for `1 < p ≤ n` and `(k + 1) p > n`, after lowering `p` to some `p₀ < n` if `p = n`, the critical
-  exponent `1/q = 1/p₀ - 1/n` is finite, larger than `1`, and satisfies `k q > n`;
-* for `r p < n < (r + 1) p` with `r ≥ 1`, the exponent `1/q = 1/p - r/n` is finite and larger
-  than `n`, and the Morrey exponents agree: `1 - n/q = (r + 1) - n/p`;
-* at an integer margin `(k - 1) p = n` with `n ≥ 1`, every `0 < β < 1` is the Morrey exponent
-  `k - n/p₀` of an exponent `1 < p₀ ≤ p` with `(k - 1) p₀ < n < k p₀`, namely `p₀ = n / (k - β)`.
+* for $`1 < p \le n` and $`(k + 1) p > n`, after lowering $`p` to some $`p_0 < n` if $`p = n`, the
+  critical exponent $`1/q = 1/p_0 - 1/n` is finite, larger than $`1`, and satisfies $`k q > n`;
+* for $`r p < n < (r + 1) p` with $`r \ge 1`, the exponent $`1/q = 1/p - r/n` is finite and larger
+  than $`n`, and the Morrey exponents agree: $`1 - n/q = (r + 1) - n/p`;
+* at an integer margin $`(k - 1) p = n` with $`n \ge 1`, every $`0 < \beta < 1` is the Morrey
+  exponent $`k - n/p_0` of an exponent $`1 < p_0 \le p` with $`(k - 1) p_0 < n < k p_0`, namely
+  $`p_0 = n / (k - \beta)`.
 
 ## Main declarations
 
-* `TauCeti.exists_le_and_inv_sub_inv_le_and_lt_mul`: one step of the exponent iteration.
-* `TauCeti.exists_ne_top_and_inv_add_inv_eq_and_lt_mul`,
-  `TauCeti.exists_le_and_ne_top_and_inv_add_inv_eq_and_lt_mul`: one step of the iteration with
-  the critical exponent, in `ℝ≥0∞`.
-* `TauCeti.exists_inv_add_mul_inv_eq_and_lt_and_sub_div_eq`: `r` steps at once, with the Morrey
-  exponent.
-* `TauCeti.exists_mul_lt_and_lt_mul_and_sub_div_eq`: every exponent below `1` at an integer
-  margin.
-* `TauCeti.toNNReal_natCast_sub_div_pos`, `TauCeti.toNNReal_natCast_sub_div_le_one`: the Morrey
-  exponent `k - n/p` is positive when `n < k p`, and at most `1` when `(k - 1) p ≤ n`.
+* {forward}`TauCeti.exists_le_and_inv_sub_inv_le_and_lt_mul`: one step of the exponent iteration.
+* {forward}`TauCeti.exists_ne_top_and_inv_add_inv_eq_and_lt_mul`,
+  {forward}`TauCeti.exists_le_and_ne_top_and_inv_add_inv_eq_and_lt_mul`: one step of the iteration
+  with the critical exponent, in $`\mathbb{R}\ge0\infty`.
+* {forward}`TauCeti.exists_inv_add_mul_inv_eq_and_lt_and_sub_div_eq`: $`r` steps at once, with the
+  Morrey exponent.
+* {forward}`TauCeti.exists_mul_lt_and_lt_mul_and_sub_div_eq`: every exponent below $`1` at an
+  integer margin.
+* {forward}`TauCeti.toNNReal_natCast_sub_div_pos`,
+  {forward}`TauCeti.toNNReal_natCast_sub_div_le_one`: the Morrey exponent $`k - n/p` is positive
+  when $`n < k p`, and at most $`1` when $`(k - 1) p \le n`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.1.
 -/
 
@@ -59,9 +64,10 @@ open scoped ENNReal NNReal
 
 namespace TauCeti
 
-/-- One step of the exponent iteration for Morrey's condition `kp > n`: if `p ≤ n` and
-`(k + 1) p > n`, there is an exponent `s` admissible for the Sobolev embedding `W^{1,p} ⊂ L^s` in
-dimension `n`, that is `p ≤ s` and `1/p - 1/s ≤ 1/n`, with `k s > n`. -/
+/-- One step of the exponent iteration for Morrey's condition $`kp > n`: if $`p \le n` and
+$`(k + 1) p > n`, there is an exponent $`s` admissible for the Sobolev embedding
+$`W^{1,p} \subset L^s` in dimension {lean}`n`, that is $`p \le s` and $`1/p - 1/s \le 1/n`, with
+$`k s > n`. -/
 theorem exists_le_and_inv_sub_inv_le_and_lt_mul {k : ℕ} {p n : ℝ≥0} (hpn : p ≤ n)
     (hkp : n < ((k + 1 : ℕ) : ℝ≥0) * p) :
     ∃ s : ℝ≥0, p ≤ s ∧ (p : ℝ)⁻¹ - (s : ℝ)⁻¹ ≤ (n : ℝ)⁻¹ ∧ n < (k : ℝ≥0) * s := by
@@ -102,9 +108,9 @@ theorem exists_le_and_inv_sub_inv_le_and_lt_mul {k : ℕ} {p n : ℝ≥0} (hpn :
       push_cast
       nlinarith
 
-/-! ### Exponents in `ℝ≥0∞` -/
+/-! ### Exponents in $`\mathbb{R}\ge0\infty` -/
 
-/-- The exponent `q = p n / (n - r p)` satisfies `1/q + r/n = 1/p` in `ℝ≥0∞`. -/
+/-- The exponent $`q = p n / (n - r p)` satisfies $`1/q + r/n = 1/p` in $`\mathbb{R}\ge0\infty`. -/
 private theorem inv_add_mul_inv_eq_of_eq_div {n r : ℕ} {p q : ℝ≥0} (hp : 0 < p)
     (hrp : (r : ℝ) * p < n) (hq : (q : ℝ) = p * n / (n - r * p)) :
     (q : ℝ≥0∞)⁻¹ + r * (n : ℝ≥0∞)⁻¹ = (p : ℝ≥0∞)⁻¹ := by
@@ -120,7 +126,8 @@ private theorem inv_add_mul_inv_eq_of_eq_div {n r : ℕ} {p q : ℝ≥0} (hp : 0
   field_simp
   ring
 
-/-- Moves the Morrey exponent `a - n/q` of a positive exponent `q` from `ℝ≥0∞` to `ℝ`. -/
+/-- Moves the Morrey exponent $`a - n/q` of a positive exponent {lean}`q` from
+$`\mathbb{R}\ge0\infty` to $`\mathbb{R}`. -/
 private theorem natCast_sub_div_eq_ofReal {a n : ℕ} {q : ℝ≥0} (hq : 0 < q) :
     (a : ℝ≥0∞) - n / q = ENNReal.ofReal (a - n / q) := by
   rw [ENNReal.ofReal_sub _ (by positivity), ENNReal.ofReal_natCast,
@@ -128,8 +135,8 @@ private theorem natCast_sub_div_eq_ofReal {a n : ℕ} {q : ℝ≥0} (hq : 0 < q)
     ENNReal.ofReal_coe_nnreal]
 
 /-- One step of the exponent iteration for Morrey's condition with the critical exponent: if
-`1 ≤ p < n` and `(k + 1) p > n`, the Sobolev conjugate `q` of `p` in dimension `n`,
-`1/q + 1/n = 1/p`, is finite, larger than `1` and satisfies `k q > n`. -/
+$`1 \le p < n` and $`(k + 1) p > n`, the Sobolev conjugate $`q` of {lean}`p` in dimension {lean}`n`,
+$`1/q + 1/n = 1/p`, is finite, larger than $`1` and satisfies $`k q > n`. -/
 theorem exists_ne_top_and_inv_add_inv_eq_and_lt_mul {n k : ℕ} {p : ℝ≥0∞} (hp1 : 1 ≤ p)
     (hpn : p < n) (hkp : (n : ℝ≥0∞) < (k + 1 : ℕ) * p) :
     ∃ q : ℝ≥0∞, q ≠ ⊤ ∧ q⁻¹ + (n : ℝ≥0∞)⁻¹ = p⁻¹ ∧ 1 < q ∧ (n : ℝ≥0∞) < k * q := by
@@ -147,10 +154,10 @@ theorem exists_ne_top_and_inv_add_inv_eq_and_lt_mul {n k : ℕ} {p : ℝ≥0∞}
   · exact_mod_cast show (1 : ℝ) < q by rw [hq, lt_div_iff₀ hNP]; nlinarith
   · exact_mod_cast show (n : ℝ) < k * q by rw [hq, mul_div_assoc', lt_div_iff₀ hNP]; nlinarith
 
-/-- One step of the exponent iteration for Morrey's condition, allowing `p = n`: if `1 < p ≤ n` and
-`(k + 1) p > n`, there are an exponent `1 ≤ p₀ ≤ p` and its finite Sobolev conjugate `q` in
-dimension `n`, `1/q + 1/n = 1/p₀`, with `1 < q` and `k q > n`. For `p < n` take `p₀ = p`; for
-`p = n` take `p₀ = 3 n / 4`. -/
+/-- One step of the exponent iteration for Morrey's condition, allowing $`p = n`: if $`1 < p \le n`
+and $`(k + 1) p > n`, there are an exponent $`1 \le p_0 \le p` and its finite Sobolev conjugate $`q`
+in dimension {lean}`n`, $`1/q + 1/n = 1/p_0`, with $`1 < q` and $`k q > n`. For $`p < n` take
+$`p_0 = p`; for $`p = n` take $`p_0 = 3 n / 4`. -/
 theorem exists_le_and_ne_top_and_inv_add_inv_eq_and_lt_mul {n k : ℕ} {p : ℝ≥0∞} (hp1 : 1 < p)
     (hpn : p ≤ n) (hkp : (n : ℝ≥0∞) < (k + 1 : ℕ) * p) :
     ∃ p₀ q : ℝ≥0∞, 1 ≤ p₀ ∧ p₀ ≤ p ∧ q ≠ ⊤ ∧ q⁻¹ + (n : ℝ≥0∞)⁻¹ = p₀⁻¹ ∧ 1 < q ∧
@@ -179,10 +186,10 @@ theorem exists_le_and_ne_top_and_inv_add_inv_eq_and_lt_mul {n k : ℕ} {p : ℝ�
   obtain ⟨q, hq⟩ := exists_ne_top_and_inv_add_inv_eq_and_lt_mul h1 h2 h3
   exact ⟨_, q, h1, h2.le, hq⟩
 
-/-- The exponent arithmetic of `r` steps of the Sobolev embedding in dimension `n` at once: if
-`r ≥ 1` and `r p < n < (r + 1) p`, the exponent `q` with `1/q + r/n = 1/p` is finite and larger
-than `n`, and the Morrey exponent `1 - n/q` of `W^{1,q}` is the Morrey exponent `(r + 1) - n/p` of
-`W^{r+1,p}`. -/
+/-- The exponent arithmetic of {lean}`r` steps of the Sobolev embedding in dimension {lean}`n` at
+once: if $`r \ge 1` and $`r p < n < (r + 1) p`, the exponent $`q` with $`1/q + r/n = 1/p` is finite
+and larger than {lean}`n`, and the Morrey exponent $`1 - n/q` of $`W^{1,q}` is the Morrey exponent
+$`(r + 1) - n/p` of $`W^{r+1,p}`. -/
 theorem exists_inv_add_mul_inv_eq_and_lt_and_sub_div_eq {n r : ℕ} {p : ℝ≥0∞} (hr : r ≠ 0)
     (hrp : (r : ℝ≥0∞) * p < n) (hnp : (n : ℝ≥0∞) < (r + 1 : ℕ) * p) :
     ∃ q : ℝ≥0∞, q ≠ ⊤ ∧ q⁻¹ + r * (n : ℝ≥0∞)⁻¹ = p⁻¹ ∧ (n : ℝ≥0∞) < q ∧
@@ -213,10 +220,10 @@ theorem exists_inv_add_mul_inv_eq_and_lt_and_sub_div_eq {n r : ℕ} {p : ℝ≥0
     push_cast
     ring
 
-/-- **Exponents below `1` at an integer margin.** If `(k - 1) p = n` with `n ≥ 1` and `1 < p`, so
-that the Morrey exponent `k - n/p` of `W^{k,p}` in dimension `n` is the integer `1`, then every
-`0 < β < 1` is the Morrey exponent `k - n/p₀` of some exponent `1 < p₀ ≤ p` with
-`(k - 1) p₀ < n < k p₀`, namely `p₀ = n / (k - β)`. -/
+/-- *Exponents below $`1` at an integer margin.* If $`(k - 1) p = n` with $`n \ge 1` and $`1 < p`,
+so that the Morrey exponent $`k - n/p` of $`W^{k,p}` in dimension {lean}`n` is the integer $`1`,
+then every $`0 < \beta < 1` is the Morrey exponent $`k - n/p_0` of some exponent $`1 < p_0 \le p`
+with $`(k - 1) p_0 < n < k p_0`, namely $`p_0 = n / (k - \beta)`. -/
 theorem exists_mul_lt_and_lt_mul_and_sub_div_eq {n k : ℕ} {p : ℝ≥0∞} {β : ℝ≥0} (hn : n ≠ 0)
     (hp1 : 1 < p) (hkp : ((k - 1 : ℕ) : ℝ≥0∞) * p = n) (hβ0 : 0 < β) (hβ1 : β < 1) :
     ∃ p₀ : ℝ≥0∞, 1 < p₀ ∧ p₀ ≤ p ∧ ((k - 1 : ℕ) : ℝ≥0∞) * p₀ < n ∧ (n : ℝ≥0∞) < k * p₀ ∧
@@ -259,13 +266,13 @@ theorem exists_mul_lt_and_lt_mul_and_sub_div_eq {n k : ℕ} {p : ℝ≥0∞} {β
     field_simp
     ring
 
-/-- Under Morrey's condition `n < k p`, the Morrey exponent `k - n/p` is positive. -/
+/-- Under Morrey's condition $`n < k p`, the Morrey exponent $`k - n/p` is positive. -/
 theorem toNNReal_natCast_sub_div_pos {n k : ℕ} {p : ℝ≥0∞} (hkp : (n : ℝ≥0∞) < k * p) :
     0 < ((k : ℝ≥0∞) - n / p).toNNReal :=
   ENNReal.toNNReal_pos (tsub_pos_of_lt (ENNReal.div_lt_of_lt_mul hkp)).ne'
     (ne_top_of_le_ne_top (ENNReal.natCast_ne_top k) tsub_le_self)
 
-/-- If `(k - 1) p ≤ n`, the Morrey exponent `k - n/p` is at most `1`. -/
+/-- If $`(k - 1) p \le n`, the Morrey exponent $`k - n/p` is at most $`1`. -/
 theorem toNNReal_natCast_sub_div_le_one {n k : ℕ} {p : ℝ≥0∞} (hp : p ≠ 0)
     (hk : ((k - 1 : ℕ) : ℝ≥0∞) * p ≤ n) : ((k : ℝ≥0∞) - n / p).toNNReal ≤ 1 := by
   have h₁ : ((k - 1 : ℕ) : ℝ≥0∞) ≤ n / p :=

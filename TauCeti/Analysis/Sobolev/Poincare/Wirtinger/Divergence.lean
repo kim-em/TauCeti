@@ -13,48 +13,55 @@ import TauCeti.Analysis.Sobolev.W1p.Zero
 import TauCeti.Data.ENNReal.Holder
 import TauCeti.MeasureTheory.Function.Holder
 import TauCeti.MeasureTheory.Integral.Bochner.Set
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mean-zero functions on a ball are divergences
 
-Let `B = B(x₀, t)` be a ball in a finite-dimensional real inner product space `E` of dimension
-`n ≥ 1`, with an additive Haar measure `μ`, and let `1 < r ≤ p < ∞` with `δ = 1/r - 1/p < 1/n`.
-This file proves that every `h ∈ Lʳ` vanishing off `B` with `∫ h = 0` is the divergence of a field
-in `Lᵖ`: there is `H ∈ Lᵖ(E; E)` with
+Let $`B = B(x_0, t)` be a ball in a finite-dimensional real inner product space $`E` of dimension
+$`n \ge 1`, with an additive Haar measure $`\mu`, and let $`1 < r \le p < \infty` with
+$`\delta = 1/r - 1/p < 1/n`. This file proves that every $`h \in L^r` vanishing off $`B` with
+$`\int h = 0` is the divergence of a field in $`L^p`: there is $`H \in L^p(E; E)` with
 
-`∫ h φ = ∫ ⟪H, ∇φ⟫` for every test function `φ`, and `‖H‖_{Lᵖ} ≤ C t μ(B)^(-δ) ‖h‖_{Lʳ}`,
+$`\int h \varphi = \int \langle H, \nabla\varphi \rangle` for every test function $`\varphi`, and
+$`\|H\|_{L^p} \le C t \mu(B)^{-\delta} \|h\|_{L^r}`,
 
-with `C` depending only on `n`, `r` and `p`
-(`TauCeti.exists_memLp_forall_integral_mul_eq_integral_inner_gradient_of_integral_eq_zero`).
-So `-div H = h` in the sense of distributions, and `H` gains integrability over `h` when `p > r`.
-This is how a scalar right-hand side `h` of a divergence-form equation `-div(a ∇u) = -div G + h`
-is absorbed into the divergence datum, as in the localization of `W^{1,p}` estimates: a cutoff of a
-local solution solves such an equation with a scalar term of mean zero.
+with $`C` depending only on $`n`, $`r` and $`p`
+({forward}`TauCeti.exists_memLp_forall_integral_mul_eq_integral_inner_gradient_of_integral_eq_zero`).
+So $`-\operatorname{div}(H) = h` in the sense of distributions, and $`H` gains integrability over
+$`h` when $`p > r`. This is how a scalar right-hand side $`h` of a divergence-form equation
+$`-\operatorname{div}(a \nabla u) = -\operatorname{div}(G) + h` is absorbed into the divergence
+datum, as in the localization of $`W^{1,p}` estimates: a cutoff of a local solution solves such an
+equation with a scalar term of mean zero.
 
-The proof is by duality. Since `h` has mean zero on `B`, `∫ h φ = ∫_B h (φ - φ_B)`, and Hölder's
-inequality with the Sobolev–Poincaré inequality on the ball
-(`TauCeti.W1p.eLpNorm_value_sub_setAverage_le_of_ball_subset`, in norms rather than averages) bound
-it by `C t μ(B)^(-δ) ‖h‖_{Lʳ} ‖∇φ‖_{L^q}`, `q` the exponent conjugate to `p`. A functional on test
-functions bounded by the `L^q` norm of the gradient extends by Hahn–Banach, through the partial
-derivatives along an orthonormal basis, to `(L^q)ⁿ`, and the integral representation of the dual of
-`L^q` (`MeasureTheory.Lp.dualEquiv`) represents it by a field `H ∈ Lᵖ`
-(`TauCeti.exists_memLp_forall_eq_integral_inner_gradient_of_abs_le`). Some condition on the mean of
-`h` is needed: a function with nonzero integral, such as the indicator of `B`, is not the divergence
-of a field in `Lᵖ` once `p ≤ n / (n - 1)`, since such fields have vanishing flux at infinity.
+The proof is by duality. Since $`h` has mean zero on $`B`,
+$`\int h \varphi = \int_B h (\varphi - \varphi_B)`, and Hölder's inequality with the
+Sobolev–Poincaré inequality on the ball
+({name}`TauCeti.W1p.eLpNorm_value_sub_setAverage_le_of_ball_subset`, in norms rather than averages)
+bound it by $`C t \mu(B)^{-\delta} \|h\|_{L^r} \|\nabla\varphi\|_{L^q}`, $`q` the exponent conjugate
+to $`p`. A functional on test functions bounded by the $`L^q` norm of the gradient extends by
+Hahn–Banach, through the partial derivatives along an orthonormal basis, to $`(L^q)^n`, and the
+integral representation of the dual of $`L^q` ({name}`MeasureTheory.Lp.dualEquiv`) represents it by
+a field $`H \in L^p` ({name}`TauCeti.exists_memLp_forall_eq_integral_inner_gradient_of_abs_le`).
+Some condition on the mean of $`h` is needed: a function with nonzero integral, such as the
+indicator of $`B`, is not the divergence of a field in $`L^p` once $`p \le n / (n - 1)`, since such
+fields have vanishing flux at infinity.
 
 ## Main declarations
 
-* `TauCeti.exists_memLp_forall_integral_mul_eq_integral_inner_gradient_of_integral_eq_zero`:
-  mean-zero functions on a ball are divergences of `Lᵖ` fields, with the scale-invariant bound.
-* `TauCeti.exists_memLp_forall_integral_mul_eq_integral_inner_gradient_of_halfSpace`: every
-  function on a half-ball centred on the boundary hyperplane of a half-space `H` is a divergence
-  against the test functions of `H`, with no condition on its mean, through its odd reflection.
+* {forward}`TauCeti.exists_memLp_forall_integral_mul_eq_integral_inner_gradient_of_integral_eq_zero`:
+  mean-zero functions on a ball are divergences of $`L^p` fields, with the scale-invariant bound.
+* {forward}`TauCeti.exists_memLp_forall_integral_mul_eq_integral_inner_gradient_of_halfSpace`: every
+  function on a half-ball centred on the boundary hyperplane of a half-space $`H` is a divergence
+  against the test functions of $`H`, with no condition on its mean, through its odd reflection.
 
 ## References
 
-* G. P. Galdi, *An Introduction to the Mathematical Theory of the Navier–Stokes Equations*, 2nd ed.,
-  Springer, 2011, Section III.3 (the equation `div H = h` for `h` of mean zero).
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* G. P. Galdi, _An Introduction to the Mathematical Theory of the Navier–Stokes Equations_, 2nd ed.,
+  Springer, 2011, Section III.3 (the equation $`\operatorname{div}(H) = h` for $`h` of mean zero).
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Lemmas 7.12 and 7.16 (the Sobolev–Poincaré inequality).
 -/
 
@@ -92,9 +99,10 @@ private theorem eLpNorm_sub_setAverage_le_of_testFunction {q : ℝ≥0∞} [Fact
   exact W1p.eLpNorm_sub_setAverage_le_of_ae_eq hq le_rfl hqs hδ hδn ht (by simp) v
     (ae_restrict_of_ae hv.symm) (ae_restrict_of_ae hg.symm)
 
-/-- The pairing of a mean-zero `h ∈ Lʳ` supported in a ball `B = B(x₀, t)` with a test function
-`φ` is bounded by `K t μ(B)^(-δ) ‖h‖_{Lʳ} ‖∇φ‖_{L^q}`, `q` the exponent conjugate to `p`. This is
-the Sobolev–Poincaré inequality for `φ` on `B` read through Hölder's inequality. -/
+/-- The pairing of a mean-zero $`h \in L^r` supported in a ball $`B = B(x_0, t)` with a test
+function {lean}`φ` is bounded by $`K t \mu(B)^{-\delta} \|h\|_{L^r} \|\nabla\varphi\|_{L^q}`, $`q`
+the exponent conjugate to {lean}`p`. This is the Sobolev–Poincaré inequality for {lean}`φ` on $`B`
+read through Hölder's inequality. -/
 private theorem abs_integral_mul_le_of_integral_eq_zero {p r : ℝ≥0∞} [Fact (1 ≤ r)]
     (hr : 1 < r) (hrp : r ≤ p) (hp : p ≠ ⊤) {δ : ℝ} (hδ : r.toReal⁻¹ - p.toReal⁻¹ = δ)
     (hδn : δ < (finrank ℝ E : ℝ)⁻¹) {x₀ : E} {t : ℝ} (ht : 0 < t) {h : E → ℝ}
@@ -153,17 +161,19 @@ private theorem abs_integral_mul_le_of_integral_eq_zero {p r : ℝ≥0∞} [Fact
         exact Measure.restrict_le_self
     _ = _ := by ring
 
-/-- **Mean-zero functions on a ball are divergences.** Let `n ≥ 1` be the dimension, let
-`1 < r ≤ p < ∞` with `δ = 1/r - 1/p < 1/n`. There is a constant `C`, depending only on `n`, `r`
-and `p`, such that every `h ∈ Lʳ(ℝⁿ)` vanishing off a ball `B = B(x₀, t)` with `∫ h = 0` is the
-divergence of a field `H ∈ Lᵖ(ℝⁿ; ℝⁿ)`, in the sense that
+/-- *Mean-zero functions on a ball are divergences.* Let $`n \ge 1` be the dimension, let
+$`1 < r \le p < \infty` with $`\delta = 1/r - 1/p < 1/n`. There is a constant $`C`, depending only
+on $`n`, {lean}`r` and {lean}`p`, such that every $`h \in L^r(\mathbb{R}^n)` vanishing off a ball
+$`B = B(x_0, t)` with $`\int h = 0` is the divergence of a field
+$`H \in L^p(\mathbb{R}^n; \mathbb{R}^n)`, in the sense that
 
-`∫ h φ = ∫ ⟪H, ∇φ⟫` for every test function `φ`, with `‖H‖_{Lᵖ} ≤ C t μ(B)^(-δ) ‖h‖_{Lʳ}`.
+$`\int h \varphi = \int \langle H, \nabla\varphi \rangle` for every test function $`\varphi`, with
+$`\|H\|_{L^p} \le C t \mu(B)^{-\delta} \|h\|_{L^r}`.
 
-So `-div H = h` in the sense of distributions. The factor `t μ(B)^(-δ)` is the scaling of the
-estimate: it is `t` when `p = r`, and for `p > r` the field gains integrability. Some condition on
-the mean is needed: a nonzero constant times the indicator of `B` is no divergence of an `Lᵖ`
-field once `p ≤ n / (n - 1)`. -/
+So $`-\operatorname{div}(H) = h` in the sense of distributions. The factor $`t \mu(B)^{-\delta}` is
+the scaling of the estimate: it is $`t` when $`p = r`, and for $`p > r` the field gains
+integrability. Some condition on the mean is needed: a nonzero constant times the indicator of $`B`
+is no divergence of an $`L^p` field once $`p \le n / (n - 1)`. -/
 theorem exists_memLp_forall_integral_mul_eq_integral_inner_gradient_of_integral_eq_zero
     {p r : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ r)] (hr : 1 < r) (hrp : r ≤ p) (hp : p ≠ ⊤) {δ : ℝ}
     (hδ : r.toReal⁻¹ - p.toReal⁻¹ = δ) (hδn : δ < (finrank ℝ E : ℝ)⁻¹) :
@@ -212,18 +222,21 @@ section HalfSpace
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure] [Nontrivial E]
 
-/-- **Functions on a half-ball are divergences against the test functions of the half-space.**
-Let `H = {x | c₀ < ⟪x, ν⟫}`, `ν ≠ 0`, let `x₀` lie on its boundary hyperplane, and let
-`1 < r ≤ p < ∞` with `δ = 1/r - 1/p < 1/n`. There is a constant `C`, depending only on `n`, `r`
-and `p`, such that every `h ∈ Lʳ` vanishing off the half-ball `B(x₀, t) ∩ H` is the divergence of
-a field `F ∈ Lᵖ` against the test functions of `H`:
+/-- *Functions on a half-ball are divergences against the test functions of the half-space.* Let
+$`H = \{x \mid c_0 < \langle x, \nu \rangle\}`, $`\nu \ne 0`, let $`x_0` lie on its boundary
+hyperplane, and let $`1 < r \le p < \infty` with $`\delta = 1/r - 1/p < 1/n`. There is a constant
+$`C`, depending only on $`n`, {lean}`r` and {lean}`p`, such that every $`h \in L^r` vanishing off
+the half-ball $`B(x_0, t) \cap H` is the divergence of a field $`F \in L^p` against the test
+functions of $`H`:
 
-`∫ h φ = ∫ ⟪F, ∇φ⟫` for every test function `φ` on `H`, with `‖F‖_{Lᵖ} ≤ C t μ(B)^(-δ) ‖h‖_{Lʳ}`.
+$`\int h \varphi = \int \langle F, \nabla\varphi \rangle` for every test function $`\varphi` on
+$`H`, with $`\|F\|_{L^p} \le C t \mu(B)^{-\delta} \|h\|_{L^r}`.
 
-Unlike `TauCeti.exists_memLp_forall_integral_mul_eq_integral_inner_gradient_of_integral_eq_zero`,
-no condition on the mean of `h` is needed: the test functions vanish near the boundary
-hyperplane. This is how the scalar forcing of a cutoff of a solution vanishing on a flat boundary
-portion is absorbed into the divergence datum. -/
+Unlike
+{name}`TauCeti.exists_memLp_forall_integral_mul_eq_integral_inner_gradient_of_integral_eq_zero`, no
+condition on the mean of $`h` is needed: the test functions vanish near the boundary hyperplane.
+This is how the scalar forcing of a cutoff of a solution vanishing on a flat boundary portion is
+absorbed into the divergence datum. -/
 theorem exists_memLp_forall_integral_mul_eq_integral_inner_gradient_of_halfSpace
     {p r : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ r)] (hr : 1 < r) (hrp : r ≤ p) (hp : p ≠ ⊤) {δ : ℝ}
     (hδ : r.toReal⁻¹ - p.toReal⁻¹ = δ) (hδn : δ < (finrank ℝ E : ℝ)⁻¹) :

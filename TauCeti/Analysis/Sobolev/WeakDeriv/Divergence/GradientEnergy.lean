@@ -15,46 +15,53 @@ import TauCeti.Analysis.Sobolev.W1p.Symmetry
 import TauCeti.MeasureTheory.Function.Holder
 import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.MeasureTheory.Function.LpSeminorm.HilbertSchmidt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The gradient energy of a vector field: divergence and vorticity
 
-Let `u : E → E` be a vector field in `H¹`, that is, `u ∈ L²(E; E)` with a weak derivative
-`U = ∇u ∈ L²`, on a finite-dimensional real inner product space `E` carrying an additive Haar
-measure `μ`. All integrals below are over the whole space against `μ`. Let `v` be a second such
-field, with weak derivative `V = ∇v`. In an orthonormal basis,
-`tr (U ∘ V) = ∑ᵢⱼ ∂ⱼuᵢ ∂ᵢvⱼ` and `tr U tr V = ∑ᵢⱼ ∂ᵢuᵢ ∂ⱼvⱼ`. Integrating by parts twice
-exchanges the two derivatives in each term, so the two integrals agree:
+Let $`u : E \to E` be a vector field in $`H^1`, that is, $`u \in L^2(E; E)` with a weak derivative
+$`U = \nabla u \in L^2`, on a finite-dimensional real inner product space $`E` carrying an additive
+Haar measure $`\mu`. All integrals below are over the whole space against $`\mu`. Let $`v` be a
+second such field, with weak derivative $`V = \nabla v`. In an orthonormal basis,
+$`\operatorname{tr}(U \circ V) = \sum_{i,j} \partial_j u_i \, \partial_i v_j` and
+$`\operatorname{tr} U \operatorname{tr} V = \sum_{i,j} \partial_i u_i \, \partial_j v_j`.
+Integrating by parts twice exchanges the two derivatives in each term, so the two integrals agree:
 
-`∫ tr (∇u ∘ ∇v) dμ = ∫ (div u) (div v) dμ`.
+$`\int \operatorname{tr}(\nabla u \circ \nabla v) \, d\mu = \int (\operatorname{div} u)(\operatorname{div} v) \, d\mu`.
 
-This bilinear identity also holds for `u ∈ W^{1,p}` and `v ∈ W^{1,q}` with Hölder conjugate
-exponents, including `{p, q} = {1, ∞}`. For `v = u` it reads
-`∫ tr ((∇u)²) dμ = ∫ (div u)² dμ`. Since `‖A - A†‖_HS² = 2 ‖A‖_HS² - 2 tr (A²)` for every
-endomorphism `A` of a finite-dimensional real inner product space, the gradient energy is half the
-squared `L²` norm of the vorticity tensor `∇u - (∇u)†` plus the squared `L²` norm of the
+This bilinear identity also holds for $`u \in W^{1,p}` and $`v \in W^{1,q}` with Hölder conjugate
+exponents, including $`\{p, q\} = \{1, \infty\}`. For $`v = u` it reads
+$`\int \operatorname{tr}((\nabla u)^2) \, d\mu = \int (\operatorname{div} u)^2 \, d\mu`. Since
+$`\|A - A^\dagger\|_{HS}^2 = 2 \|A\|_{HS}^2 - 2 \operatorname{tr}(A^2)` for every endomorphism $`A`
+of a finite-dimensional real inner product space, the gradient energy is half the squared $`L^2`
+norm of the vorticity tensor $`\nabla u - (\nabla u)^\dagger` plus the squared $`L^2` norm of the
 divergence:
 
-`‖∇u‖²_{L²(μ)} = ½ ‖∇u - (∇u)†‖²_{L²(μ)} + ‖div u‖²_{L²(μ)}`,
+$`\|\nabla u\|^2_{L^2(\mu)} = \frac{1}{2} \|\nabla u - (\nabla u)^\dagger\|^2_{L^2(\mu)} + \|\operatorname{div} u\|^2_{L^2(\mu)}`,
 
 with pointwise Hilbert–Schmidt norms on the matrix fields. For a solenoidal field the last term
-vanishes, so the gradient energy of a divergence-free `H¹` field is half the squared `L²` norm of
-its vorticity tensor. Both terms are needed in general: a gradient field `u = ∇φ` has symmetric
-derivative, so its gradient energy is all divergence.
+vanishes, so the gradient energy of a divergence-free $`H^1` field is half the squared $`L^2` norm
+of its vorticity tensor. Both terms are needed in general: a gradient field $`u = \nabla\varphi` has
+symmetric derivative, so its gradient energy is all divergence.
 
 ## Main statements
 
-* `TauCeti.HasWeakFDerivOn.integral_trace_comp_eq_integral_trace_mul_trace`:
-  `∫ tr (∇u ∘ ∇v) dμ = ∫ (tr ∇u) (tr ∇v) dμ`.
-* `TauCeti.HasWeakFDerivOn.integral_sq_hilbertSchmidtNorm_eq_sub_adjoint_div_two_add_trace_sq`:
-  `∫ ‖∇u‖_HS² dμ = ½ ∫ ‖∇u - (∇u)†‖_HS² dμ + ∫ (tr ∇u)² dμ`.
-* `TauCeti.HasWeakFDerivOn.integral_sq_hilbertSchmidtNorm_eq_integral_trace_sq_of_ae_adjoint_eq`:
-  for a field with self-adjoint derivative, such as a gradient, `∫ ‖∇u‖_HS² dμ = ∫ (tr ∇u)² dμ`.
-* `TauCeti.IsSolenoidalOn.integral_sq_hilbertSchmidtNorm_eq_sub_adjoint_div_two`: for a solenoidal
-  field, `∫ ‖∇u‖_HS² dμ = ½ ∫ ‖∇u - (∇u)†‖_HS² dμ`.
-* `TauCeti.IsSolenoidalOn.lpNorm_two_le_mul_lpNorm_sub_adjoint`: for a solenoidal field, the `L²`
-  norm of `∇u` is at most `√(d / 2)` times that of `∇u - (∇u)†`, in operator norm and dimension
-  `d`.
+* {forward}`TauCeti.HasWeakFDerivOn.integral_trace_comp_eq_integral_trace_mul_trace`:
+  $`\int \operatorname{tr}(\nabla u \circ \nabla v) \, d\mu = \int (\operatorname{tr} \nabla u)(\operatorname{tr} \nabla v) \, d\mu`.
+* {forward}`TauCeti.HasWeakFDerivOn.integral_sq_hilbertSchmidtNorm_eq_sub_adjoint_div_two_add_trace_sq`:
+  $`\int \|\nabla u\|_{HS}^2 \, d\mu = \frac{1}{2} \int \|\nabla u - (\nabla u)^\dagger\|_{HS}^2 \, d\mu + \int (\operatorname{tr} \nabla u)^2 \, d\mu`.
+* {forward}`TauCeti.HasWeakFDerivOn.integral_sq_hilbertSchmidtNorm_eq_integral_trace_sq_of_ae_adjoint_eq`:
+  for a field with self-adjoint derivative, such as a gradient,
+  $`\int \|\nabla u\|_{HS}^2 \, d\mu = \int (\operatorname{tr} \nabla u)^2 \, d\mu`.
+* {forward}`TauCeti.IsSolenoidalOn.integral_sq_hilbertSchmidtNorm_eq_sub_adjoint_div_two`: for a
+  solenoidal field,
+  $`\int \|\nabla u\|_{HS}^2 \, d\mu = \frac{1}{2} \int \|\nabla u - (\nabla u)^\dagger\|_{HS}^2 \, d\mu`.
+* {forward}`TauCeti.IsSolenoidalOn.lpNorm_two_le_mul_lpNorm_sub_adjoint`: for a solenoidal field,
+  the $`L^2` norm of $`\nabla u` is at most $`\sqrt{d / 2}` times that of
+  $`\nabla u - (\nabla u)^\dagger`, in operator norm and dimension $`d`.
 -/
 
 public section
@@ -68,10 +75,11 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
   {u v : E → E} {U V : E → E →L[ℝ] E}
 
-/-- **Weak first derivatives of Sobolev fields pair symmetrically.** For `u ∈ Lᵖ(E; E)` and
-`v ∈ L^q(E; E)` with weak derivatives `U ∈ Lᵖ` and `V ∈ L^q` on the whole space, Hölder conjugate
-exponents, and vectors `a`, `b`, `∫ ∂_b u_a ∂_a v_b dμ = ∫ ∂_a u_a ∂_b v_b dμ`, where
-`u_a = ⟪a, u⟫` and `v_b = ⟪b, v⟫`. -/
+/-- *Weak first derivatives of Sobolev fields pair symmetrically.* For $`u \in L^p(E; E)` and
+$`v \in L^q(E; E)` with weak derivatives $`U \in L^p` and $`V \in L^q` on the whole space, Hölder
+conjugate exponents, and vectors {lean}`a`, {lean}`b`,
+$`\int \partial_b u_a \, \partial_a v_b \, d\mu = \int \partial_a u_a \, \partial_b v_b \, d\mu`,
+where $`u_a = \langle a, u \rangle` and $`v_b = \langle b, v \rangle`. -/
 private theorem integral_inner_mul_inner_comm {p q : ENNReal} [p.HolderConjugate q]
     (hu : HasWeakFDerivOn μ ⊤ u U) (hup : MemLp u p μ) (hUp : MemLp U p μ)
     (hv : HasWeakFDerivOn μ ⊤ v V) (hvq : MemLp v q μ) (hVq : MemLp V q μ) (a b : E) :
@@ -99,11 +107,14 @@ private theorem integral_inner_mul_inner_comm {p q : ENNReal} [p.HolderConjugate
     _ = ∫ x, ⟪a, U x a⟫_ℝ * ⟪b, V x b⟫_ℝ ∂μ :=
         integral_congr_ae <| by filter_upwards [hf, hg] with x h₁ h₂; rw [h₁, h₂]
 
-/-- **The trace of a product of weak gradients integrates to the product of the divergences.** Let
-`p` and `q` be Hölder conjugate, let `u ∈ Lᵖ(E; E)` and `v ∈ L^q(E; E)` have weak
-derivatives `U ∈ Lᵖ` and `V ∈ L^q` on the whole space, and let `μ` be an additive Haar measure.
-Then `∫ tr (U ∘ V) dμ = ∫ tr U tr V dμ`. In an orthonormal basis this is
-`∑ᵢ ∑ⱼ ∫ ∂ⱼuᵢ ∂ᵢvⱼ dμ = ∫ (div u) (div v) dμ`. -/
+/-- *The trace of a product of weak gradients integrates to the product of the divergences.* Let
+{lean}`p` and {lean}`q` be Hölder conjugate, let $`u \in L^p(E; E)` and $`v \in L^q(E; E)` have weak
+derivatives $`U \in L^p` and $`V \in L^q` on the whole space, and let {lean}`μ` be an additive Haar
+measure. Then
+$`\int \operatorname{tr}(U \circ V) \, d\mu = \int \operatorname{tr} U \operatorname{tr} V \, d\mu`.
+In an orthonormal basis this is
+$`\sum_i \sum_j \int \partial_j u_i \, \partial_i v_j \, d\mu = \int (\operatorname{div} u)(\operatorname{div} v) \, d\mu`.
+-/
 theorem HasWeakFDerivOn.integral_trace_comp_eq_integral_trace_mul_trace {p q : ENNReal}
     [p.HolderConjugate q] (hu : HasWeakFDerivOn μ ⊤ u U) (hup : MemLp u p μ)
     (hUp : MemLp U p μ) (hv : HasWeakFDerivOn μ ⊤ v V) (hvq : MemLp v q μ)
@@ -128,12 +139,15 @@ theorem HasWeakFDerivOn.integral_trace_comp_eq_integral_trace_mul_trace {p q : E
   exact Finset.sum_congr rfl fun j _ ↦
     integral_inner_mul_inner_comm hu hup hUp hv hvq hVq (b i) (b j)
 
-/-- **The gradient energy splits into vorticity and divergence.** The gradient energy is half the
-squared `L²` norm of the vorticity tensor `U - U†` plus the squared `L²` norm of the divergence. For
-`u ∈ L²(E; E)` with a weak derivative `U ∈ L²` on the whole space and an additive Haar measure `μ`,
-`∫ ‖U‖_HS² dμ = ½ ∫ ‖U - U†‖_HS² dμ + ∫ (tr U)² dμ`, that is,
-`‖∇u‖²_{L²(μ)} = ½ ‖∇u - (∇u)†‖²_{L²(μ)} + ‖div u‖²_{L²(μ)}` with pointwise Hilbert–Schmidt
-norms. -/
+/-- *The gradient energy splits into vorticity and divergence.* The gradient energy is half the
+squared $`L^2` norm of the vorticity tensor $`U - U^\dagger` plus the squared $`L^2` norm of the
+divergence. For $`u \in L^2(E; E)` with a weak derivative $`U \in L^2` on the whole space and an
+additive Haar measure {lean}`μ`,
+$`\int \|U\|_{HS}^2 \, d\mu = \frac{1}{2} \int \|U - U^\dagger\|_{HS}^2 \, d\mu + \int (\operatorname{tr} U)^2 \, d\mu`,
+that is,
+$`\|\nabla u\|^2_{L^2(\mu)} = \frac{1}{2} \|\nabla u - (\nabla u)^\dagger\|^2_{L^2(\mu)} + \|\operatorname{div} u\|^2_{L^2(\mu)}`
+with pointwise Hilbert–Schmidt norms.
+-/
 theorem HasWeakFDerivOn.integral_sq_hilbertSchmidtNorm_eq_sub_adjoint_div_two_add_trace_sq
     (hu : HasWeakFDerivOn μ ⊤ u U)
     (hu₂ : MemLp u 2 μ) (hU₂ : MemLp U 2 μ) :
@@ -152,10 +166,11 @@ theorem HasWeakFDerivOn.integral_sq_hilbertSchmidtNorm_eq_sub_adjoint_div_two_ad
   simp only [← sq]
   ring
 
-/-- **The gradient energy of a curl-free field is the energy of its divergence.** For
-`u ∈ L²(E; E)` with a weak derivative `U ∈ L²` on the whole space that is self-adjoint almost
-everywhere, and an additive Haar measure `μ`, `∫ ‖U‖_HS² dμ = ∫ (tr U)² dμ`. This is the case of a
-gradient field `u = ∇φ`, whose derivative is the Hessian of `φ`. -/
+/-- *The gradient energy of a curl-free field is the energy of its divergence.* For
+$`u \in L^2(E; E)` with a weak derivative $`U \in L^2` on the whole space that is self-adjoint
+almost everywhere, and an additive Haar measure {lean}`μ`,
+$`\int \|U\|_{HS}^2 \, d\mu = \int (\operatorname{tr} U)^2 \, d\mu`. This is the case of a gradient
+field $`u = \nabla\varphi`, whose derivative is the Hessian of $`\varphi`. -/
 theorem HasWeakFDerivOn.integral_sq_hilbertSchmidtNorm_eq_integral_trace_sq_of_ae_adjoint_eq
     (hu : HasWeakFDerivOn μ ⊤ u U) (hu₂ : MemLp u 2 μ) (hU₂ : MemLp U 2 μ)
     (hsymm : ∀ᵐ x ∂μ, adjoint (U x) = U x) :
@@ -165,10 +180,12 @@ theorem HasWeakFDerivOn.integral_sq_hilbertSchmidtNorm_eq_integral_trace_sq_of_a
   rw [hu.integral_sq_hilbertSchmidtNorm_eq_sub_adjoint_div_two_add_trace_sq hu₂ hU₂, h0, zero_div,
     zero_add]
 
-/-- **The gradient energy of a solenoidal field is half the squared `L²` norm of its vorticity
-tensor `U - U†`.** For a solenoidal `u ∈ L²(E; E)` with a weak derivative `U ∈ L²` on the whole
-space and an additive Haar measure `μ`, `∫ ‖U‖_HS² dμ = ½ ∫ ‖U - U†‖_HS² dμ`, that is,
-`‖∇u‖²_{L²(μ)} = ½ ‖∇u - (∇u)†‖²_{L²(μ)}` with pointwise Hilbert–Schmidt norms. -/
+/-- *The gradient energy of a solenoidal field is half the squared $`L^2` norm of its vorticity
+tensor $`U - U^\dagger`.* For a solenoidal $`u \in L^2(E; E)` with a weak derivative $`U \in L^2` on
+the whole space and an additive Haar measure {lean}`μ`,
+$`\int \|U\|_{HS}^2 \, d\mu = \frac{1}{2} \int \|U - U^\dagger\|_{HS}^2 \, d\mu`, that is,
+$`\|\nabla u\|^2_{L^2(\mu)} = \frac{1}{2} \|\nabla u - (\nabla u)^\dagger\|^2_{L^2(\mu)}` with
+pointwise Hilbert–Schmidt norms. -/
 theorem IsSolenoidalOn.integral_sq_hilbertSchmidtNorm_eq_sub_adjoint_div_two
     (hdiv : IsSolenoidalOn μ ⊤ u) (hu : HasWeakFDerivOn μ ⊤ u U) (hu₂ : MemLp u 2 μ)
     (hU₂ : MemLp U 2 μ) :
@@ -180,9 +197,11 @@ theorem IsSolenoidalOn.integral_sq_hilbertSchmidtNorm_eq_sub_adjoint_div_two
     integral_eq_zero_of_ae <| by filter_upwards [htr] with x hx; simp [hx]
   rw [hu.integral_sq_hilbertSchmidtNorm_eq_sub_adjoint_div_two_add_trace_sq hu₂ hU₂, h0, add_zero]
 
-/-- **The vorticity tensor controls the gradient of a solenoidal field in `L²`.** For a solenoidal
-`u ∈ L²(E; E)` with a weak derivative `U ∈ L²` on the whole space of dimension `d`, and an additive
-Haar measure `μ`, `‖U‖_{L²(μ)} ≤ √(d / 2) ‖U - U†‖_{L²(μ)}`, with pointwise operator norms. -/
+/-- *The vorticity tensor controls the gradient of a solenoidal field in $`L^2`.* For a solenoidal
+$`u \in L^2(E; E)` with a weak derivative $`U \in L^2` on the whole space of dimension $`d`, and an
+additive Haar measure {lean}`μ`,
+$`\|U\|_{L^2(\mu)} \le \sqrt{d / 2} \, \|U - U^\dagger\|_{L^2(\mu)}`, with pointwise operator norms.
+-/
 theorem IsSolenoidalOn.lpNorm_two_le_mul_lpNorm_sub_adjoint (hdiv : IsSolenoidalOn μ ⊤ u)
     (hU : HasWeakFDerivOn μ ⊤ u U) (hu₂ : MemLp u 2 μ) (hU₂ : MemLp U 2 μ) :
     lpNorm U 2 μ ≤ √(Module.finrank ℝ E / 2) * lpNorm (fun x ↦ U x - adjoint (U x)) 2 μ := by

@@ -12,6 +12,9 @@ import TauCeti.Analysis.Sobolev.WeakDeriv.Iterated.Local
 import TauCeti.MeasureTheory.Function.Gluing
 import Mathlib.Topology.MetricSpace.Thickening
 import TauCeti.MeasureTheory.Function.LpSeminorm.Ball
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Locality of weak derivatives
@@ -29,40 +32,51 @@ trivially and only completeness and local integrability remain to be glued. The 
 equivalences assume a complete codomain, since an empty cover cannot supply the completeness
 required by the weak-derivative predicate.
 
-In a finite-dimensional domain with its Borel measurable space, local weak Fréchet derivative
-fields need not be given by a fixed global candidate: uniqueness makes them agree almost
-everywhere on overlaps, and they assemble into a global weak derivative. A countable subcover
-suffices even when the original cover is uncountable. Among the locality and gluing results, this
-uniqueness-based gluing is the only one that needs finite dimension; the cutoff theorem
-`HasWeakFDerivOn.exists_open_memLp_indicator` below also assumes it.
+In a finite-dimensional domain with its Borel measurable space, local weak Fréchet derivative fields
+need not be given by a fixed global candidate: uniqueness makes them agree almost everywhere on
+overlaps, and they assemble into a global weak derivative. A countable subcover suffices even when
+the original cover is uncountable. Among the locality and gluing results, this uniqueness-based
+gluing is the only one that needs finite dimension; the cutoff theorem
+{forward (full := TauCeti.HasWeakFDerivOn.exists_open_memLp_indicator)}`HasWeakFDerivOn.exists_open_memLp_indicator`
+below also assumes it.
 
 ## Main results
 
-* `hasWeakLineDerivOn_iff_forall_isCompact_closure`: detection of weak directional derivatives.
-* `hasWeakFDerivOn_iff_forall_isCompact_closure`: detection of weak Fréchet derivatives.
-* `hasWeakLineDerivOn_iff_locally` and `hasWeakFDerivOn_iff_locally`: neighborhood locality.
-* `hasWeakLineDerivOn_iSup_iff` and `hasWeakFDerivOn_iSup_iff`: open-cover locality.
-* `exists_hasWeakLineDerivOn_iSup` and `exists_hasWeakFDerivOn_iSup`: gluing local derivatives
-  up to almost-everywhere equality.
-* `exists_hasWeakLineDerivOn_eLpNorm_le_of_forall_ball_inter_nonempty`: weak derivatives on the
-  balls meeting a set glue to one on the set, whose `Lᵖ` norm satisfies the averaged local bounds.
-* `exists_hasWeakFDerivOn_iff_locally`: local existence is equivalent to global existence.
-* `HasWeakFDerivOn.exists_open_memLp_indicator`: a compact subset of the domain has an open
-  neighborhood on which the weakly differentiable pair is integrable, with compactly supported
-  zero extension.
+* {forward (full := TauCeti.hasWeakLineDerivOn_iff_forall_isCompact_closure)}`hasWeakLineDerivOn_iff_forall_isCompact_closure`:
+  detection of weak directional derivatives.
+* {forward (full := TauCeti.hasWeakFDerivOn_iff_forall_isCompact_closure)}`hasWeakFDerivOn_iff_forall_isCompact_closure`:
+  detection of weak Fréchet derivatives.
+* {forward (full := TauCeti.hasWeakLineDerivOn_iff_locally)}`hasWeakLineDerivOn_iff_locally` and
+  {forward (full := TauCeti.hasWeakFDerivOn_iff_locally)}`hasWeakFDerivOn_iff_locally`: neighborhood
+  locality.
+* {forward (full := TauCeti.hasWeakLineDerivOn_iSup_iff)}`hasWeakLineDerivOn_iSup_iff` and
+  {forward (full := TauCeti.hasWeakFDerivOn_iSup_iff)}`hasWeakFDerivOn_iSup_iff`: open-cover
+  locality.
+* {forward (full := TauCeti.exists_hasWeakLineDerivOn_iSup)}`exists_hasWeakLineDerivOn_iSup` and
+  {forward (full := TauCeti.exists_hasWeakFDerivOn_iSup)}`exists_hasWeakFDerivOn_iSup`: gluing local
+  derivatives up to almost-everywhere equality.
+* {forward (full := TauCeti.exists_hasWeakLineDerivOn_eLpNorm_le_of_forall_ball_inter_nonempty)}`exists_hasWeakLineDerivOn_eLpNorm_le_of_forall_ball_inter_nonempty`:
+  weak derivatives on the balls meeting a set glue to one on the set, whose $`L^p` norm satisfies
+  the averaged local bounds.
+* {forward (full := TauCeti.exists_hasWeakFDerivOn_iff_locally)}`exists_hasWeakFDerivOn_iff_locally`:
+  local existence is equivalent to global existence.
+* {forward (full := TauCeti.HasWeakFDerivOn.exists_open_memLp_indicator)}`HasWeakFDerivOn.exists_open_memLp_indicator`:
+  a compact subset of the domain has an open neighborhood on which the weakly differentiable pair is
+  integrable, with compactly supported zero extension.
 
 ## Attribution
 
 The reduction to relatively compact subdomains follows Mathlib's
-`exists_open_between_and_isCompact_closure`, which places each test function's compact support
-inside a single testing subdomain.
-Neighbourhood and open-cover locality of directional derivatives, and their gluing, are the
-order-one cases of `TauCeti.hasWeakIteratedLineDerivOn_iff_locally`,
-`TauCeti.hasWeakIteratedLineDerivOn_iSup_iff` and `TauCeti.exists_hasWeakIteratedLineDerivOn_iSup`,
-which use `AddMonoidHom.eq_zero_of_locally_vanishing`, the finite partition-of-unity localization
-API for test functions.
-Derivative-field gluing uses `exists_forall_ae_eq_restrict_of_ae_eq_restrict_inter` after
-Mathlib's `isOpen_iUnion_countable` reduces the cover to a sequence.
+{name}`exists_open_between_and_isCompact_closure`, which places each test function's compact support
+inside a single testing subdomain. Neighbourhood and open-cover locality of directional derivatives,
+and their gluing, are the order-one cases of {name}`TauCeti.hasWeakIteratedLineDerivOn_iff_locally`,
+{name}`TauCeti.hasWeakIteratedLineDerivOn_iSup_iff` and
+{name}`TauCeti.exists_hasWeakIteratedLineDerivOn_iSup`, which use
+{name (scope := "TauCeti.Analysis.Distribution.TestFunction.PartitionOfUnity")}`AddMonoidHom.eq_zero_of_locally_vanishing`,
+the finite partition-of-unity localization API for test functions. Derivative-field gluing uses
+{name (full := TauCeti.exists_forall_ae_eq_restrict_of_ae_eq_restrict_inter)}`exists_forall_ae_eq_restrict_of_ae_eq_restrict_inter`
+after Mathlib's {name (full := TopologicalSpace.isOpen_iUnion_countable)}`isOpen_iUnion_countable`
+reduces the cover to a sequence.
 -/
 
 public section
@@ -81,9 +95,9 @@ section RelativelyCompact
 variable [LocallyCompactSpace E]
 
 /-- Weak directional derivatives are detected on relatively compact open subdomains.
-The closure of each testing subdomain must lie inside `Ω`. Completeness and local
+The closure of each testing subdomain must lie inside {lean}`Ω`. Completeness and local
 integrability need not be assumed separately: they follow from the subdomain hypotheses,
-including the empty subdomain when `Ω` is empty. -/
+including the empty subdomain when {lean}`Ω` is empty. -/
 theorem hasWeakLineDerivOn_iff_forall_isCompact_closure :
     HasWeakLineDerivOn μ Ω u u' v ↔
       ∀ V : Opens E, IsCompact (closure (V : Set E)) → closure (V : Set E) ⊆ Ω →
@@ -189,17 +203,17 @@ theorem exists_hasWeakFDerivOn_iSup {ι : Type*} (V : ι → Opens E)
     (fun h h' ↦ h.ae_eq h') (fun h hW ↦ h.congr_ae_deriv hW)
     (fun V _ h ↦ (hasWeakFDerivOn_iSup_iff V).2 h) V W h
 
-/-- **Weak derivatives on the balls meeting a set, glued with averaged bounds.** Let `μ` be an
-additive Haar measure, let `1 ≤ p < ∞`, `0 < r` and `1 ≤ κ`, and let `V` be open and `T`
-measurable. Suppose that on every ball `B(z, r)` that meets `V`, `u` has a weak derivative `G_z` in
-the direction `v`, with `B(z, κ r) ⊆ T` and
+/-- *Weak derivatives on the balls meeting a set, glued with averaged bounds.* Let {lean}`μ` be an
+additive Haar measure, let $`1 \le p < \infty`, $`0 < r` and $`1 \le \kappa`, and let {lean}`V` be
+open and {lean}`T` measurable. Suppose that on every ball $`B(z, r)` that meets {lean}`V`, {lean}`u`
+has a weak derivative $`G_z` in the direction {lean}`v`, with $`B(z, \kappa r) \subseteq T` and
 
-`‖G_z‖_{Lᵖ(B(z, r))} ≤ c₁ ‖f₁‖_{Lᵖ(B(z, κ r))} + c₂ ‖f₂‖_{Lᵖ(B(z, κ r))}`.
+$`\|G_z\|_{L^p(B(z, r))} \le c_1 \|f_1\|_{L^p(B(z, \kappa r))} + c_2 \|f_2\|_{L^p(B(z, \kappa r))}`.
 
-Then `u` has a weak derivative `G` in the direction `v` on `V`, with
-`‖G‖_{Lᵖ(V)} ≤ 2 κ ^ dim E (c₁ ‖f₁‖_{Lᵖ(T)} + c₂ ‖f₂‖_{Lᵖ(T)})`. The local derivatives glue by
-`TauCeti.exists_hasWeakLineDerivOn_iSup`, and their bounds average by
-`TauCeti.eLpNorm_restrict_le_of_forall_ball_inter_nonempty`. -/
+Then {lean}`u` has a weak derivative $`G` in the direction {lean}`v` on {lean}`V`, with
+$`\|G\|_{L^p(V)} \le 2 \kappa^{\dim E} (c_1 \|f_1\|_{L^p(T)} + c_2 \|f_2\|_{L^p(T)})`. The local
+derivatives glue by {name}`TauCeti.exists_hasWeakLineDerivOn_iSup`, and their bounds average by
+{name}`TauCeti.eLpNorm_restrict_le_of_forall_ball_inter_nonempty`. -/
 theorem exists_hasWeakLineDerivOn_eLpNorm_le_of_forall_ball_inter_nonempty [μ.IsAddHaarMeasure]
     {G₁ G₂ : Type*} [NormedAddCommGroup G₁] [NormedAddCommGroup G₂] {p : ℝ≥0∞} (hp1 : 1 ≤ p)
     (hp : p ≠ ∞) {V : Opens E} {T : Set E} (hT : MeasurableSet T) {f₁ : E → G₁} {f₂ : E → G₂}
@@ -279,10 +293,11 @@ open Metric
 
 variable [FiniteDimensional ℝ E] [BorelSpace E]
 
-/-- **The cutoff of a weakly differentiable pair.** If `u` has weak derivative `D` on the open
-set `V` and `K ⊆ V` is compact, there is an open neighbourhood `O ⊆ V` of `K`, containing the
-`δ`-balls around the points of `K`, on which `u` and `D` are integrable, so that their zero
-extensions from `O` are `L¹`, and the zero extension of `u` has compact support. -/
+/-- *The cutoff of a weakly differentiable pair.* If {lean}`u` has weak derivative {lean}`D` on the
+open set {lean}`V` and $`K \subseteq V` is compact, there is an open neighbourhood $`O \subseteq V`
+of {lean}`K`, containing the $`\delta`-balls around the points of {lean}`K`, on which {lean}`u` and
+{lean}`D` are integrable, so that their zero extensions from $`O` are $`L^1`, and the zero extension
+of {lean}`u` has compact support. -/
 theorem HasWeakFDerivOn.exists_open_memLp_indicator {V : Opens E} {u : E → F}
     {D : E → E →L[ℝ] F} (h : HasWeakFDerivOn μ V u D) {K : Set E} (hK : IsCompact K)
     (hKV : K ⊆ V) :

@@ -11,57 +11,67 @@ import Mathlib.Analysis.Calculus.TangentCone.Prod
 import TauCeti.Analysis.Complex.CauchyRiemann.Weak.Bootstrap.Strip
 import TauCeti.MeasureTheory.Measure.Haar.Prod.Basic
 import TauCeti.MeasureTheory.Measure.Lebesgue.Complex.EquivRealProd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Regularity of `W^{1,p}` solutions of Cauchy–Riemann equations on the strip
+# Regularity of $`W^{1,p}` solutions of Cauchy–Riemann equations on the strip
 
-Let `V` be a finite-dimensional real normed space, `F₀` and `F₁` subspaces of `V`, `2 < p < ∞` and
-`ℓ ≤ ∞`. Consider a quasilinear first-order equation on the strip `ℝ × [0, 1]`,
+Let $`V` be a finite-dimensional real normed space, $`F_0` and $`F_1` subspaces of $`V`,
+$`2 < p < \infty` and $`\mathcal{l} \le \infty`. Consider a quasilinear first-order equation on the
+strip $`\mathbb{R} \times [0, 1]`,
 
-`∂s u + A(z, u) ∂t u + G(z, u) = 0`,
+$`\partial s u + A(z, u) \partial t u + G(z, u) = 0`,
 
-with coefficients `A : ℝ × ℝ → V → End V` and `G : ℝ × ℝ → V → V` of class `C^ℓ` jointly in
-`(z, x)` over the open strip `ℝ × (0, 1)`, and with `A(z, u z)² = -1`, such as the Floer equation
-`∂s u + J(u) (∂t u - X_H(u)) = 0` of Lagrangian Floer homology, where `A = J` and `G = -J X_H`. Its
-solutions near a reference map `w` are sought in the form `u = w + ξ` with an increment
-`x = (ξ, ξ_s, ξ_t)` in the Sobolev space `W^{1,p}_F(ℝ × [0, 1], V)` with boundary values in `F₀`
-and `F₁` (`TauCeti.StripSobolev.W1p`), whose value `ξ` is continuous by the Sobolev embedding
-(`TauCeti.StripSobolev.continuousValueIccExtend`). Such a `u` is a solution when
+with coefficients $`A : \mathbb{R} \times \mathbb{R} \to V \to \operatorname{End} V` and
+$`G : \mathbb{R} \times \mathbb{R} \to V \to V` of class $`C^{\mathcal{l}}` jointly in $`(z, x)`
+over the open strip $`\mathbb{R} \times (0, 1)`, and with $`A(z, u z)^2 = -1`, such as the Floer
+equation $`\partial s u + J(u) (\partial t u - X_H(u)) = 0` of Lagrangian Floer homology, where
+$`A = J` and $`G = -J X_H`. Its solutions near a reference map $`w` are sought in the form
+$`u = w + \xi` with an increment $`x = (\xi, \xi_s, \xi_t)` in the Sobolev space
+$`W^{1,p}_F(\mathbb{R} \times [0, 1], V)` with boundary values in $`F_0` and $`F_1`
+({name}`TauCeti.StripSobolev.W1p`), whose value $`\xi` is continuous by the Sobolev embedding
+({name}`TauCeti.StripSobolev.continuousValueIccExtend`). Such a $`u` is a solution when
 
-`∂s w + ξ_s + A(z, u) (∂t w + ξ_t) + G(z, u) = 0`
+$`\partial s w + \xi_s + A(z, u) (\partial t w + \xi_t) + G(z, u) = 0`
 
-almost everywhere on the strip. This file shows that every such solution is of class `C^ℓ` on the
-open strip (`TauCeti.StripSobolev.contDiffOn_add_continuousValueIccExtend_of_ae_eq_zero`), and
-smooth there when the data are.
+almost everywhere on the strip. This file shows that every such solution is of class
+$`C^{\mathcal{l}}` on the open strip
+({forward}`TauCeti.StripSobolev.contDiffOn_add_continuousValueIccExtend_of_ae_eq_zero`), and smooth
+there when the data are.
 
-The jet components `ξ_s` and `ξ_t` are the weak partial derivatives of `ξ` on the open strip, and
-locally in `Lᵖ` there (`TauCeti.StripSobolev.hasWeakFDerivOn_continuousValueIccExtend`,
-`TauCeti.StripSobolev.memW1pLoc_continuousValueIccExtend`). So `u` is a continuous weak solution
-of the equation on the open strip, and interior elliptic bootstrapping in the real coordinates
-`(s, t)` (`TauCeti.contDiffOn_of_hasWeakFDerivOn_of_ae_add_eq_zero`) gives its regularity. This
-interior statement does not use the boundary conditions along `ℝ × {0}` and `ℝ × {1}`.
+The jet components $`\xi_s` and $`\xi_t` are the weak partial derivatives of $`\xi` on the open
+strip, and locally in $`L^p` there
+({name}`TauCeti.StripSobolev.hasWeakFDerivOn_continuousValueIccExtend`,
+{name}`TauCeti.StripSobolev.memW1pLoc_continuousValueIccExtend`). So $`u` is a continuous weak
+solution of the equation on the open strip, and interior elliptic bootstrapping in the real
+coordinates $`(s, t)` ({name}`TauCeti.contDiffOn_of_hasWeakFDerivOn_of_ae_add_eq_zero`) gives its
+regularity. This interior statement does not use the boundary conditions along
+$`\mathbb{R} \times \{0\}` and $`\mathbb{R} \times \{1\}`.
 
-**Regularity up to the boundary.** For an inner product space `V`, let the boundary conditions be
-cut out by isometric involutions: `R₀` fixes `F₀` and the values `w (s, 0)`, `R₁` fixes `F₁` and the
-values `w (s, 1)`, and along each edge `A(z, u z)` anticommutes with the corresponding involution.
-For `V = ℂⁿ` with conjugation and `A = i` on the edges these are the boundary conditions `ℝⁿ` of a
-holomorphic strip. If `w`, `A` and `G` are of class `C^ℓ` up to the edges, then `u` is of class
-`C^ℓ` on the closed strip `ℝ × [0, 1]`
-(`TauCeti.StripSobolev.contDiffOn_Icc_add_continuousValueIccExtend_of_ae_eq_zero`). The jet
-derivative is locally `Lᵖ` up to the edges
-(`TauCeti.StripSobolev.memLpLoc_fst_smulRight_add_snd_smulRight`), so in the complex coordinate
-`z = s + i t` the map `u` is a weak solution on the closed strip in the sense of
-`TauCeti.IsWeakCauchyRiemannOn` (`TauCeti.isWeakCauchyRiemannOn_comp_equivRealProdCLM`,
-`TauCeti.StripSobolev.isWeakCauchyRiemannOn_add_continuousValueIccExtend`), and the bootstrap at
-totally real boundary conditions on both edges (`TauCeti.contDiffOn_of_isWeakCauchyRiemannOn_strip`)
-applies.
+*Regularity up to the boundary.* For an inner product space $`V`, let the boundary conditions be cut
+out by isometric involutions: $`R_0` fixes $`F_0` and the values $`w(s, 0)`, $`R_1` fixes $`F_1` and
+the values $`w(s, 1)`, and along each edge $`A(z, u(z))` anticommutes with the corresponding
+involution. For $`V = \mathbb{C}^n` with conjugation and $`A = i` on the edges these are the
+boundary conditions $`\mathbb{R}^n` of a holomorphic strip. If $`w`, $`A` and $`G` are of class
+$`C^{\mathcal{l}}` up to the edges, then $`u` is of class $`C^{\mathcal{l}}` on the closed strip
+$`\mathbb{R} \times [0, 1]`
+({forward}`TauCeti.StripSobolev.contDiffOn_Icc_add_continuousValueIccExtend_of_ae_eq_zero`). The jet
+derivative is locally $`L^p` up to the edges
+({name}`TauCeti.StripSobolev.memLpLoc_fst_smulRight_add_snd_smulRight`), so in the complex
+coordinate $`z = s + i t` the map $`u` is a weak solution on the closed strip in the sense of
+{name}`TauCeti.IsWeakCauchyRiemannOn` ({name}`TauCeti.isWeakCauchyRiemannOn_comp_equivRealProdCLM`,
+{forward}`TauCeti.StripSobolev.isWeakCauchyRiemannOn_add_continuousValueIccExtend`), and the
+bootstrap at totally real boundary conditions on both edges
+({name}`TauCeti.contDiffOn_of_isWeakCauchyRiemannOn_strip`) applies.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Appendix B.4
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Appendix B.4
   (elliptic bootstrapping, Theorem B.4.1 and Remark B.4.3 at a totally real boundary) and
-  Section 3.1, on the regularity of `W^{1,p}` solutions of the nonlinear Cauchy–Riemann equation
-  for `p > 2`.
+  Section 3.1, on the regularity of $`W^{1,p}` solutions of the nonlinear Cauchy–Riemann equation
+  for $`p > 2`.
 -/
 
 public section
@@ -78,13 +88,14 @@ section NormedSpace
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   {F₀ F₁ : Submodule ℝ V}
 
-/-- **`W^{1,p}` solutions of Cauchy–Riemann equations on the strip are regular in the interior.**
-Let `2 < p < ∞` and `ℓ ≤ ∞`, let `w` be of class `C^ℓ` on the open strip `ℝ × (0, 1)`, and let
-`A` and `G` be of class `C^ℓ` jointly in `(z, x)` for `z` in the open strip. If
-`x = (ξ, ξ_s, ξ_t) ∈ W^{1,p}_F(ℝ × [0, 1], V)` and `u = w + ξ`, with `ξ` its continuous
-representative, satisfies `A(z, u z)² = -1` and the equation
-`∂s w + ξ_s + A(z, u) (∂t w + ξ_t) + G(z, u) = 0` almost everywhere on the strip, then `u` is of
-class `C^ℓ` on the open strip. -/
+/-- *$`W^{1,p}` solutions of Cauchy–Riemann equations on the strip are regular in the interior.* Let
+$`2 < p < \infty` and $`\mathcal{l} \le \infty`, let {lean}`w` be of class $`C^{\mathcal{l}}` on the
+open strip $`\mathbb{R} \times (0, 1)`, and let {lean}`A` and {lean}`G` be of class
+$`C^{\mathcal{l}}` jointly in $`(z, x)` for $`z` in the open strip. If
+$`x = (\xi, \xi_s, \xi_t) \in W^{1,p}_F(\mathbb{R} \times [0, 1], V)` and $`u = w + \xi`, with
+$`\xi` its continuous representative, satisfies $`A(z, u z)^2 = -1` and the equation
+$`\partial s w + \xi_s + A(z, u) (\partial t w + \xi_t) + G(z, u) = 0` almost everywhere on the
+strip, then $`u` is of class $`C^{\mathcal{l}}` on the open strip. -/
 theorem contDiffOn_add_continuousValueIccExtend_of_ae_eq_zero (hp : 2 < p) (hpt : p ≠ ∞)
     {ℓ : ℕ∞} {w : ℝ × ℝ → V} (hw : ContDiffOn ℝ ℓ w (univ ×ˢ Ioo 0 1))
     {A : ℝ × ℝ → V → V →L[ℝ] V} {G : ℝ × ℝ → V → V}
@@ -131,13 +142,15 @@ theorem contDiffOn_add_continuousValueIccExtend_of_ae_eq_zero (hp : 2 < p) (hpt 
 
 /-! ### Regularity up to the boundary -/
 
-/-- **`W^{1,p}` solutions on the strip are weak solutions up to the boundary.** Let `2 < p < ∞`, let
-`w` be of class `C¹` on the closed strip `ℝ × [0, 1]`, and let `x = (ξ, ξ_s, ξ_t)` be in
-`W^{1,p}_F(ℝ × [0, 1], V)`, with `ξ` its continuous representative. If `u = w + ξ` satisfies
-`∂s w + ξ_s + A(z, u) (∂t w + ξ_t) + G(z, u) = 0` almost everywhere on the strip, then, in the
-complex coordinate `z = s + i t`, `u` is a weak solution of `∂ₛu + A(z, u) ∂ₜu = -G(z, u)` on the
-closed strip `{0 ≤ im z ≤ 1}`, in the sense of `TauCeti.IsWeakCauchyRiemannOn`: its weak
-derivative is locally `Lᵖ` up to the two edges. -/
+/-- *$`W^{1,p}` solutions on the strip are weak solutions up to the boundary.* Let
+$`2 < p < \infty`, let {lean}`w` be of class $`C^1` on the closed strip $`\mathbb{R} \times [0, 1]`,
+and let $`x = (\xi, \xi_s, \xi_t)` be in $`W^{1,p}_F(\mathbb{R} \times [0, 1], V)`, with $`\xi` its
+continuous representative. If $`u = w + \xi` satisfies
+$`\partial s w + \xi_s + A(z, u) (\partial t w + \xi_t) + G(z, u) = 0` almost everywhere on the
+strip, then, in the complex coordinate $`z = s + i t`, $`u` is a weak solution of
+$`\partial_s u + A(z, u) \partial_t u = -G(z, u)` on the closed strip
+$`\{0 \le \operatorname{im} z \le 1\}`, in the sense of {name}`TauCeti.IsWeakCauchyRiemannOn`: its
+weak derivative is locally $`L^p` up to the two edges. -/
 theorem isWeakCauchyRiemannOn_add_continuousValueIccExtend (hp : 2 < p) (hpt : p ≠ ∞)
     {w : ℝ × ℝ → V} (hw : ContDiffOn ℝ 1 w (univ ×ˢ Icc 0 1))
     {A : ℝ × ℝ → V → V →L[ℝ] V} {G : ℝ × ℝ → V → V} (x : W1p F₀ F₁ p)
@@ -190,16 +203,19 @@ section InnerProductSpace
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   {F₀ F₁ : Submodule ℝ V}
 
-/-- **`W^{1,p}` solutions of Cauchy–Riemann equations on the strip are regular up to the boundary.**
-Let `V` be a finite-dimensional real inner product space, `2 < p < ∞` and `ℓ ≤ ∞`, and let `R₀`
-and `R₁` be isometric involutions of `V` fixing `F₀` and `F₁` pointwise. Let `w` be of class `C^ℓ`
-on the closed strip `ℝ × [0, 1]`, with `w (s, 0)` fixed by `R₀` and `w (s, 1)` fixed by `R₁`, and
-let `A` and `G` be of class `C^ℓ` jointly in `(z, x)` for `z` in the closed strip. Let
-`x = (ξ, ξ_s, ξ_t) ∈ W^{1,p}_F(ℝ × [0, 1], V)` and `u = w + ξ`, with `ξ` its continuous
-representative, satisfy `A(z, u z)² = -1` and the equation
-`∂s w + ξ_s + A(z, u) (∂t w + ξ_t) + G(z, u) = 0` almost everywhere on the strip. If along the
-edges `A((s, 0), u (s, 0))` anticommutes with `R₀` and `A((s, 1), u (s, 1))` with `R₁`, then `u`
-is of class `C^ℓ` on the closed strip. -/
+/-- *$`W^{1,p}` solutions of Cauchy–Riemann equations on the strip are regular up to the boundary.*
+Let {lean}`V` be a finite-dimensional real inner product space, $`2 < p < \infty` and
+$`\mathcal{l} \le \infty`, and let {lean}`R₀` and {lean}`R₁` be isometric involutions of {lean}`V`
+fixing {lean}`F₀` and {lean}`F₁` pointwise. Let {lean}`w` be of class $`C^{\mathcal{l}}` on the
+closed strip $`\mathbb{R} \times [0, 1]`, with $`w(s, 0)` fixed by {lean}`R₀` and $`w(s, 1)` fixed
+by {lean}`R₁`, and let {lean}`A` and {lean}`G` be of class $`C^{\mathcal{l}}` jointly in $`(z, x)`
+for $`z` in the closed strip. Let
+$`x = (\xi, \xi_s, \xi_t) \in W^{1,p}_F(\mathbb{R} \times [0, 1], V)` and $`u = w + \xi`, with
+$`\xi` its continuous representative, satisfy $`A(z, u z)^2 = -1` and the equation
+$`\partial s w + \xi_s + A(z, u) (\partial t w + \xi_t) + G(z, u) = 0` almost everywhere on the
+strip. If along the edges $`A((s, 0), u(s, 0))` anticommutes with {lean}`R₀` and
+$`A((s, 1), u(s, 1))` with {lean}`R₁`, then $`u` is of class $`C^{\mathcal{l}}` on the closed strip.
+-/
 theorem contDiffOn_Icc_add_continuousValueIccExtend_of_ae_eq_zero (hp : 2 < p) (hpt : p ≠ ∞)
     {ℓ : ℕ∞} {w : ℝ × ℝ → V}
     (hw : ContDiffOn ℝ ℓ w (univ ×ˢ Icc 0 1))

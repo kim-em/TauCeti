@@ -14,54 +14,61 @@ import TauCeti.MeasureTheory.Integral.NormRpow
 import TauCeti.MeasureTheory.Integral.RieszPotential.Basic
 import TauCeti.MeasureTheory.Integral.SchurTest
 import TauCeti.MeasureTheory.Measure.MeasurableHull
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Poincaré–Wirtinger inequality for `C¹` functions on a convex domain
+# The Poincaré–Wirtinger inequality for $`C^1` functions on a convex domain
 
-Let `Ω` be a bounded convex subset of a finite-dimensional real normed space `E` of
-dimension `n`, let `μ` be an additive Haar measure, and let `S ⊆ Ω` have positive measure. For a
-`C¹` function `u` on `Ω` and `1 ≤ p < ∞`, this file proves
+Let $`\Omega` be a bounded convex subset of a finite-dimensional real normed space $`E` of dimension
+$`n`, let $`\mu` be an additive Haar measure, and let $`S \subseteq \Omega` have positive measure.
+For a $`C^1` function $`u` on $`\Omega` and $`1 \le p < \infty`, this file proves
 
-`‖u - ⨍ y in S, u y ∂μ‖_{Lᵖ(Ω)} ≤ C * ‖Du‖_{Lᵖ(Ω)}`, where
-`C = μ(B(0, 1)) * (diam Ω) ^ (n + 1) / μ(S)`.
+$`\|u - ⨍_S u \, d\mu\|_{L^p(\Omega)} \le C \cdot \|Du\|_{L^p(\Omega)}`, where
+$`C = \mu(B(0, 1)) \cdot (\operatorname{diam} \Omega)^{n + 1} / \mu(S)`.
 
 The constant depends only on the dimension, through the Haar measure of the unit ball, on the
-diameter of `Ω` and on the measure of `S`, as it must: rescaling `Ω` by `t` multiplies it by
-`t`. The mean may be taken over any subset of positive measure, not only over `Ω` itself.
-`Ω` need not be open: the frontier of a convex set is null, so each statement reduces to the open
-convex set `interior Ω`, which has no larger diameter.
+diameter of $`\Omega` and on the measure of $`S`, as it must: rescaling $`\Omega` by $`t` multiplies
+it by $`t`. The mean may be taken over any subset of positive measure, not only over $`\Omega`
+itself. $`\Omega` need not be open: the frontier of a convex set is null, so each statement reduces
+to the open convex set $`\operatorname{interior}(\Omega)`, which has no larger diameter.
 
-The proof bounds the deviation `u x - ⨍ S u` pointwise by the Riesz potential
-`∫_Ω ‖Du y‖ ‖x - y‖ ^ (1 - n) dy` (`TauCeti.enorm_sub_setAverage_le_of_convex`), and bounds that
-potential in `Lᵖ(Ω)` by Schur's test (`TauCeti.lintegral_rpow_lintegral_mul_le`): since `Ω` lies
-in the closed ball of radius `diam Ω` about each of its points, the integral of the kernel
-`‖x - y‖ ^ (1 - n)` over `Ω` in either variable is at most `n μ(B(0, 1)) diam Ω`. The constant is
-not sharp; Gilbarg–Trudinger obtain `(μ(B(0, 1)) / μ(S)) ^ (1 - 1/n) (diam Ω) ^ n` from a finer
-bound on the Riesz potential.
+The proof bounds the deviation $`u(x) - ⨍_S u` pointwise by the Riesz potential
+$`\int_\Omega \|Du(y)\| \|x - y\|^{1 - n} \, dy`
+({name}`TauCeti.enorm_sub_setAverage_le_of_convex`), and bounds that potential in $`L^p(\Omega)` by
+Schur's test ({name}`TauCeti.lintegral_rpow_lintegral_mul_le`): since $`\Omega` lies in the closed
+ball of radius $`\operatorname{diam} \Omega` about each of its points, the integral of the kernel
+$`\|x - y\|^{1 - n}` over $`\Omega` in either variable is at most
+$`n \mu(B(0, 1)) \operatorname{diam} \Omega`. The constant is not sharp; Gilbarg–Trudinger obtain
+$`(\mu(B(0, 1)) / \mu(S))^{1 - 1/n} (\operatorname{diam} \Omega)^n` from a finer bound on the Riesz
+potential.
 
-Integrating the pointwise estimate over a subset `A ⊆ Ω` instead, the integral of the kernel
-over `A` is at most its integral over a ball of the same measure as `A`
-(`TauCeti.setLIntegral_enorm_sub_rpow_le`), which gives a factor `μ(A) ^ (1/n)`. The resulting
-bound on `∫_A ‖u - ⨍ S u‖` is a weak-type `L^{n/(n-1)}` Poincaré inequality, implied by the
-strong `L^{n/(n-1)}` Sobolev–Poincaré inequality through Hölder's inequality, and it is invariant
-under rescaling `Ω`.
+Integrating the pointwise estimate over a subset $`A \subseteq \Omega` instead, the integral of the
+kernel over $`A` is at most its integral over a ball of the same measure as $`A`
+({name}`TauCeti.setLIntegral_enorm_sub_rpow_le`), which gives a factor $`\mu(A)^{1/n}`. The
+resulting bound on $`\int_A \|u - ⨍_S u\|` is a weak-type $`L^{n/(n-1)}` Poincaré inequality,
+implied by the strong $`L^{n/(n-1)}` Sobolev–Poincaré inequality through Hölder's inequality, and it
+is invariant under rescaling $`\Omega`.
 
 ## Main declarations
 
-* `TauCeti.lintegral_enorm_sub_setAverage_rpow_le_of_convex`: the inequality in `∫⁻` form.
-* `TauCeti.eLpNorm_sub_setAverage_le_of_convex`: the inequality between `Lᵖ` seminorms.
-* `TauCeti.setIntegral_norm_sub_setAverage_sq_le_of_convex`: the case `p = 2` for Bochner
-  integrals of squared norms, for maps that are `C¹` on the whole space.
-* `TauCeti.setIntegral_norm_sq_le_of_convex`: the consequence
-  `∫_Ω ‖u‖² ≤ (2 + 4 μ(Ω)/μ(S)) C² ∫_Ω ‖Du‖² + (4 μ(Ω)/μ(S)) ∫_S ‖u‖²`, which bounds `u` on `Ω`
-  by its derivative and its size on the subset `S`.
-* `TauCeti.setLIntegral_enorm_sub_setAverage_le_mul_measure_rpow_mul_of_convex`: the `L¹`
-  deviation on a subset `A ⊆ Ω` is at most `μ(B(0, 1)) ^ (1 - 1/n) * (diam Ω) ^ n / μ(S)` times
-  `μ(A) ^ (1/n) ‖Du‖_{L¹(Ω)}`.
+* {forward}`TauCeti.lintegral_enorm_sub_setAverage_rpow_le_of_convex`: the inequality in lower
+  Lebesgue integral form.
+* {forward}`TauCeti.eLpNorm_sub_setAverage_le_of_convex`: the inequality between $`L^p` seminorms.
+* {forward}`TauCeti.setIntegral_norm_sub_setAverage_sq_le_of_convex`: the case $`p = 2` for Bochner
+  integrals of squared norms, for maps that are $`C^1` on the whole space.
+* {forward}`TauCeti.setIntegral_norm_sq_le_of_convex`: the consequence
+  $`\int_\Omega \|u\|^2 \le (2 + 4 \mu(\Omega)/\mu(S)) C^2 \int_\Omega \|Du\|^2 + (4 \mu(\Omega)/\mu(S)) \int_S \|u\|^2`,
+  which bounds $`u` on $`\Omega` by its derivative and its size on the subset $`S`.
+* {forward}`TauCeti.setLIntegral_enorm_sub_setAverage_le_mul_measure_rpow_mul_of_convex`: the $`L^1`
+  deviation on a subset $`A \subseteq \Omega` is at most
+  $`\mu(B(0, 1))^{1 - 1/n} \cdot (\operatorname{diam} \Omega)^n / \mu(S)` times
+  $`\mu(A)^{1/n} \|Du\|_{L^1(\Omega)}`.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Lemma 7.16 and equation (7.45).
 -/
 
@@ -78,10 +85,11 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
   {μ : Measure E} [μ.IsAddHaarMeasure] {u : E → F} {Ω S : Set E}
 
-/-- **The Poincaré–Wirtinger inequality on a convex domain**, in `∫⁻` form. If `u` is `C¹` on a
-bounded convex set `Ω` and `S ⊆ Ω` has positive measure, then for `1 ≤ p` the `p`-th power
-of the deviation of `u` from its mean over `S` has integral over `Ω` at most `C ^ p` times the
-integral of `‖Du‖ ^ p` over `Ω`, where `C = μ(B(0, 1)) * (diam Ω) ^ (n + 1) / μ(S)` and `n` is
+/-- *The Poincaré–Wirtinger inequality on a convex domain*, in lower Lebesgue integral form. If
+{lean}`u` is $`C^1` on a bounded convex set {lean}`Ω` and $`S \subseteq \Omega` has positive
+measure, then for $`1 \le p` the {lean}`p`-th power of the deviation of {lean}`u` from its mean over
+{lean}`S` has integral over {lean}`Ω` at most $`C^p` times the integral of $`\|Du\|^p` over
+{lean}`Ω`, where $`C = \mu(B(0, 1)) \cdot (\operatorname{diam} \Omega)^{n + 1} / \mu(S)` and $`n` is
 the dimension of the space. -/
 theorem lintegral_enorm_sub_setAverage_rpow_le_of_convex (hΩc : Convex ℝ Ω)
     (hb : Bornology.IsBounded Ω) (hu : ContDiffOn ℝ 1 u Ω) (hS : S ⊆ Ω) (hS₀ : μ S ≠ 0) {p : ℝ}
@@ -157,12 +165,13 @@ theorem lintegral_enorm_sub_setAverage_rpow_le_of_convex (hΩc : Convex ℝ Ω)
       rw [← mul_assoc, ← ENNReal.mul_rpow_of_nonneg _ _ hp0, hcK,
         ENNReal.ofReal_rpow_of_nonneg (by positivity) hp0]
 
-/-- **The Poincaré–Wirtinger inequality on a convex domain, localized to a subset.** If `u` is
-`C¹` on a bounded convex set `Ω` and `S ⊆ Ω` has positive measure, then for every `A ⊆ Ω` the
-integral over `A` of the deviation of `u` from its mean over `S` is at most
-`μ(B(0, 1)) ^ (1 - 1/n) * (diam Ω) ^ n / μ(S) * μ(A) ^ (1/n)` times the integral of `‖Du‖` over
-`Ω`, where `n` is the dimension of the space. The factor `μ(A) ^ (1/n)` makes this a weak-type
-`L^{n/(n-1)}` Poincaré inequality. -/
+/-- *The Poincaré–Wirtinger inequality on a convex domain, localized to a subset.* If {lean}`u` is
+$`C^1` on a bounded convex set {lean}`Ω` and $`S \subseteq \Omega` has positive measure, then for
+every $`A \subseteq \Omega` the integral over {lean}`A` of the deviation of {lean}`u` from its mean
+over {lean}`S` is at most
+$`\mu(B(0, 1))^{1 - 1/n} \cdot (\operatorname{diam} \Omega)^n / \mu(S) \cdot \mu(A)^{1/n}` times the
+integral of $`\|Du\|` over {lean}`Ω`, where $`n` is the dimension of the space. The factor
+$`\mu(A)^{1/n}` makes this a weak-type $`L^{n/(n-1)}` Poincaré inequality. -/
 theorem setLIntegral_enorm_sub_setAverage_le_mul_measure_rpow_mul_of_convex
     (hΩc : Convex ℝ Ω) (hb : Bornology.IsBounded Ω) (hu : ContDiffOn ℝ 1 u Ω) (hS : S ⊆ Ω)
     (hS₀ : μ S ≠ 0) {A : Set E} (hA : A ⊆ Ω) :
@@ -231,10 +240,11 @@ theorem setLIntegral_enorm_sub_setAverage_le_mul_measure_rpow_mul_of_convex
           (ENNReal.rpow_ne_top_of_nonneg (by positivity) hA'fin)), ← hc]
         ring
 
-/-- **The Poincaré–Wirtinger inequality on a convex domain.** If `u` is `C¹` on a bounded convex
-set `Ω` and `S ⊆ Ω` has positive measure, then for `1 ≤ p < ∞` the `Lᵖ(Ω)` seminorm of the
-deviation of `u` from its mean over `S` is at most `μ(B(0, 1)) * (diam Ω) ^ (n + 1) / μ(S)` times
-the `Lᵖ(Ω)` seminorm of the derivative of `u`, where `n` is the dimension of the space. -/
+/-- *The Poincaré–Wirtinger inequality on a convex domain.* If {lean}`u` is $`C^1` on a bounded
+convex set {lean}`Ω` and $`S \subseteq \Omega` has positive measure, then for $`1 \le p < \infty`
+the $`L^p(\Omega)` seminorm of the deviation of {lean}`u` from its mean over {lean}`S` is at most
+$`\mu(B(0, 1)) \cdot (\operatorname{diam} \Omega)^{n + 1} / \mu(S)` times the $`L^p(\Omega)`
+seminorm of the derivative of {lean}`u`, where $`n` is the dimension of the space. -/
 theorem eLpNorm_sub_setAverage_le_of_convex (hΩc : Convex ℝ Ω)
     (hb : Bornology.IsBounded Ω) (hu : ContDiffOn ℝ 1 u Ω) (hS : S ⊆ Ω) (hS₀ : μ S ≠ 0)
     {p : ℝ≥0∞} (hp : 1 ≤ p) (hp' : p ≠ ∞) :
@@ -249,10 +259,11 @@ theorem eLpNorm_sub_setAverage_le_of_convex (hΩc : Convex ℝ Ω)
     (lintegral_enorm_sub_setAverage_rpow_le_of_convex hΩc hb hu hS hS₀
       (by simpa using ENNReal.toReal_mono hp' hp))
 
-/-- **The Poincaré–Wirtinger inequality on a convex domain**, for `p = 2` and Bochner integrals.
-If `u` is `C¹`, `Ω` is a bounded convex set and `S ⊆ Ω` has positive measure, the integral
-over `Ω` of the squared deviation of `u` from its mean over `S` is at most `C ^ 2` times the
-integral of `‖Du‖ ^ 2` over `Ω`, where `C = μ(B(0, 1)) * (diam Ω) ^ (n + 1) / μ(S)`. -/
+/-- *The Poincaré–Wirtinger inequality on a convex domain*, for $`p = 2` and Bochner integrals. If
+{lean}`u` is $`C^1`, {lean}`Ω` is a bounded convex set and $`S \subseteq \Omega` has positive
+measure, the integral over {lean}`Ω` of the squared deviation of {lean}`u` from its mean over
+{lean}`S` is at most $`C^2` times the integral of $`\|Du\|^2` over {lean}`Ω`, where
+$`C = \mu(B(0, 1)) \cdot (\operatorname{diam} \Omega)^{n + 1} / \mu(S)`. -/
 theorem setIntegral_norm_sub_setAverage_sq_le_of_convex (hΩc : Convex ℝ Ω)
     (hb : Bornology.IsBounded Ω) (hu : ContDiff ℝ 1 u) (hS : S ⊆ Ω) (hS₀ : μ S ≠ 0) :
     ∫ x in Ω, ‖u x - ⨍ y in S, u y ∂μ‖ ^ 2 ∂μ ≤
@@ -278,10 +289,12 @@ theorem setIntegral_norm_sub_setAverage_sq_le_of_convex (hΩc : Convex ℝ Ω)
   simpa only [Real.rpow_two, ENNReal.rpow_two] using h
 
 
-/-- **The Poincaré inequality on a convex domain, relative to a subset.** If `u` is `C¹`, `Ω` is a
-bounded convex set and `S ⊆ Ω` has positive measure, then `∫_Ω ‖u‖²` is at
-most `(2 + 4 μ(Ω) / μ(S)) C ^ 2 ∫_Ω ‖Du‖² + (4 μ(Ω) / μ(S)) ∫_S ‖u‖²`, where
-`C = μ(B(0, 1)) * (diam Ω) ^ (n + 1) / μ(S)` is the Poincaré–Wirtinger constant. -/
+/-- *The Poincaré inequality on a convex domain, relative to a subset.* If {lean}`u` is $`C^1`,
+{lean}`Ω` is a bounded convex set and $`S \subseteq \Omega` has positive measure, then
+$`\int_\Omega \|u\|^2` is at most
+$`(2 + 4 \mu(\Omega) / \mu(S)) C^2 \int_\Omega \|Du\|^2 + (4 \mu(\Omega) / \mu(S)) \int_S \|u\|^2`,
+where $`C = \mu(B(0, 1)) \cdot (\operatorname{diam} \Omega)^{n + 1} / \mu(S)` is the
+Poincaré–Wirtinger constant. -/
 theorem setIntegral_norm_sq_le_of_convex (hΩc : Convex ℝ Ω)
     (hb : Bornology.IsBounded Ω) (hu : ContDiff ℝ 1 u) (hS : S ⊆ Ω) (hS₀ : μ S ≠ 0) :
     ∫ x in Ω, ‖u x‖ ^ 2 ∂μ ≤

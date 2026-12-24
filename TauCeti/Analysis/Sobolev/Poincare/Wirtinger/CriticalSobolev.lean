@@ -25,87 +25,94 @@ import TauCeti.MeasureTheory.Integral.LayerCake
 import TauCeti.MeasureTheory.Integral.MeanInequalities
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
 import TauCeti.MeasureTheory.Measure.Median
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Sobolev–Poincaré inequality at the critical exponent
 
-Let `E` be a finite-dimensional real inner product space of dimension `n`, with an additive Haar
-measure `μ`, and let `1 ≤ p < n`, with Sobolev conjugate `p⋆`, `1/p⋆ + 1/n = 1/p`. This file proves
-the **Sobolev–Poincaré inequality**: on a bounded convex open set `Ω`, every `u ∈ W^{1,p}(Ω)`
-satisfies
+Let $`E` be a finite-dimensional real inner product space of dimension $`n`, with an additive Haar
+measure $`\mu`, and let $`1 \le p < n`, with Sobolev conjugate $`p^\star`, $`1/p^\star + 1/n = 1/p`.
+This file proves the *Sobolev–Poincaré inequality*: on a bounded convex open set $`\Omega`, every
+$`u \in W^{1,p}(\Omega)` satisfies
 
-`‖u - ⨍_Ω u‖_{L^{p⋆}(Ω)} ≤ 32 p⋆ μ(B(0, 1)) ^ (1 - 1/n) (diam Ω) ^ n / μ(Ω) · ‖∇u‖_{Lᵖ(Ω)}`,
+$`\|u - ⨍_\Omega u\|_{L^{p^\star}(\Omega)} \le 32 p^\star \mu(B(0, 1))^{1 - 1/n} (\operatorname{diam} \Omega)^n / \mu(\Omega) \cdot \|\nabla u\|_{L^p(\Omega)}`,
 
-and on a ball `B ⊆ Ω` of any radius,
+and on a ball $`B \subseteq \Omega` of any radius,
 
-`‖u - ⨍_B u‖_{L^{p⋆}(B)} ≤ 2 ^ (n + 5) p⋆ / μ(B(0, 1)) ^ (1/n) · ‖∇u‖_{Lᵖ(B)}`.
+$`\|u - ⨍_B u\|_{L^{p^\star}(B)} \le 2^{n + 5} p^\star / \mu(B(0, 1))^{1/n} \cdot \|\nabla u\|_{L^p(B)}`.
 
-Unlike the Poincaré–Wirtinger inequality in `Lᵖ`
-(`TauCeti.W1p.eLpNorm_value_sub_setAverage_le_of_convex`), whose constant grows linearly with the
-diameter, these bounds are invariant under dilations: `p⋆` is the one exponent at which both sides
-scale alike. That is what makes them usable at every scale at once, for instance to turn
-Caccioppoli's inequality into a reverse Hölder inequality for the gradient of a weak solution, the
-input of Gehring's lemma in Meyers' higher integrability theorem.
+Unlike the Poincaré–Wirtinger inequality in $`L^p`
+({name (scope := "TauCeti.Analysis.Sobolev.Poincare.Wirtinger.W1p")}`TauCeti.W1p.eLpNorm_value_sub_setAverage_le_of_convex`),
+whose constant grows linearly with the diameter, these bounds are invariant under dilations:
+$`p^\star` is the one exponent at which both sides scale alike. That is what makes them usable at
+every scale at once, for instance to turn Caccioppoli's inequality into a reverse Hölder inequality
+for the gradient of a weak solution, the input of Gehring's lemma in Meyers' higher integrability
+theorem.
 
-Conversely, for `1 ≤ p ≤ ∞` and `0 < q ≤ ∞`, an inequality `‖u - ⨍_B u‖_{L^q(B)} ≤ C ‖∇u‖_{Lᵖ(B)}`
-holding with one constant for all `u ∈ W^{1,p}(E)` and all balls `B` centred at the origin forces
-`1/q + 1/n = 1/p`: dilating `u` multiplies the two sides by different powers of the dilation factor
-unless `q = p⋆`. So for `1 ≤ p < n` the inequality is uniform over balls exactly at `q = p⋆`.
+Conversely, for $`1 \le p \le \infty` and $`0 < q \le \infty`, an inequality
+$`\|u - ⨍_B u\|_{L^q(B)} \le C \|\nabla u\|_{L^p(B)}` holding with one constant for all
+$`u \in W^{1,p}(E)` and all balls $`B` centred at the origin forces $`1/q + 1/n = 1/p`: dilating
+$`u` multiplies the two sides by different powers of the dilation factor unless $`q = p^\star`. So
+for $`1 \le p < n` the inequality is uniform over balls exactly at $`q = p^\star`.
 
-The same conclusion holds when `u` ranges over `W^{1,p}(B)` on each ball:
-if, for some `q ≠ 0` and a finite constant `C`, the inequality holds for every `u ∈ W^{1,p}(B)` on
-every ball `B` about the origin, then `1/q + 1/n = 1/p`
-(`TauCeti.W1p.inv_add_inv_finrank_eq_inv_of_forall_ball_eLpNorm_value_sub_setAverage_le`): on
-`B(0, R)` the linear function `x ↦ ⟪e, x⟫` has left side `R ^ (1 + n/q)` and right side
-`R ^ (n/p)` times their values on the unit ball. So for finite `q ≠ 0` such a uniform inequality on
-all balls holds exactly when `p < n` and `q = p⋆`
-(`TauCeti.W1p.exists_forall_ball_eLpNorm_value_sub_setAverage_le_iff`).
+The same conclusion holds when $`u` ranges over $`W^{1,p}(B)` on each ball: if, for some $`q \ne 0`
+and a finite constant $`C`, the inequality holds for every $`u \in W^{1,p}(B)` on every ball $`B`
+about the origin, then $`1/q + 1/n = 1/p`
+({forward}`TauCeti.W1p.inv_add_inv_finrank_eq_inv_of_forall_ball_eLpNorm_value_sub_setAverage_le`):
+on $`B(0, R)` the linear function $`x \mapsto \langle e, x \rangle` has left side $`R^{1 + n/q}` and
+right side $`R^{n/p}` times their values on the unit ball. So for finite $`q \ne 0` such a uniform
+inequality on all balls holds exactly when $`p < n` and $`q = p^\star`
+({forward}`TauCeti.W1p.exists_forall_ball_eLpNorm_value_sub_setAverage_le_iff`).
 
-The subcritical range `1/p - 1/q < 1/n`, which also covers `p ≥ n`, is treated by Riesz potentials
-in `TauCeti.W1p.eLpNorm_value_sub_setAverage_le_mul_measure_rpow_of_convex`. Its constant blows up
-as `q` approaches `p⋆`, so it does not give the critical inequality proved here.
+The subcritical range $`1/p - 1/q < 1/n`, which also covers $`p \ge n`, is treated by Riesz
+potentials in
+{name (scope := "TauCeti.Analysis.Sobolev.Poincare.Wirtinger.Sobolev")}`TauCeti.W1p.eLpNorm_value_sub_setAverage_le_mul_measure_rpow_of_convex`.
+Its constant blows up as $`q` approaches $`p^\star`, so it does not give the critical inequality
+proved here.
 
 ## The proof
 
 The weak-type Poincaré inequality for functions of bounded variation
-(`TauCeti.setLIntegral_enorm_sub_setAverage_le_mul_measure_rpow_mul_totalVariationOn_of_convex`)
-bounds `∫_A |v - ⨍_S v|` by `C μ(A)^{1/n} |Dv|(Ω)` for every `A ⊆ Ω`. Maz'ya's truncation method
-upgrades it to the strong `L^{n/(n-1)}` bound for `p = 1`. Choose a median `m` of `u`
-(`TauCeti.exists_measure_univ_le_two_mul_measure_setOf_le_and_ge`), so that `{u ≤ m}` has at
-least half the measure of `Ω`. The slab truncations `min ((u - m - 2^k)⁺, 2^k)`, `k ∈ ℤ`, vanish
-there, and their gradients live on the disjoint strips `{2^k < u - m ≤ 2^{k+1}}`. The weak
-inequality for each of them, summed over `k`, bounds `‖(u - m)⁺‖_{L^{n/(n-1)}}`, and likewise for
-`(m - u)⁺`.
+({name}`TauCeti.setLIntegral_enorm_sub_setAverage_le_mul_measure_rpow_mul_totalVariationOn_of_convex`)
+bounds $`\int_A |v - ⨍_S v|` by $`C \mu(A)^{1/n} |Dv|(\Omega)` for every $`A \subseteq \Omega`.
+Maz'ya's truncation method upgrades it to the strong $`L^{n/(n-1)}` bound for $`p = 1`. Choose a
+median $`m` of $`u` ({name}`TauCeti.exists_measure_univ_le_two_mul_measure_setOf_le_and_ge`), so
+that $`\{u \le m\}` has at least half the measure of $`\Omega`. The slab truncations
+$`\min ((u - m - 2^k)^+, 2^k)`, $`k \in \mathbb{Z}`, vanish there, and their gradients live on the
+disjoint strips $`\{2^k < u - m \le 2^{k+1}\}`. The weak inequality for each of them, summed over
+$`k`, bounds $`\|(u - m)^+\|_{L^{n/(n-1)}}`, and likewise for $`(m - u)^+`.
 
-For `1 < p < n` the `p = 1` bound is applied to the power `((u - m)⁺)^γ`, `γ = p⋆ (n - 1)/n`,
-truncated at a height `K` to keep it Lipschitz, and Hölder's inequality returns the factor
-`‖(u - m)⁺‖_{L^{p⋆}}^{γ - 1} ‖∇u‖_{Lᵖ}`. Cancelling it and letting `K → ∞` gives the bound for the
-median, and replacing the median by the mean costs a factor `2`
-(`TauCeti.eLpNorm_sub_setAverage_le`).
+For $`1 < p < n` the $`p = 1` bound is applied to the power $`((u - m)^+)^{\gamma}`,
+$`\gamma = p^\star (n - 1)/n`, truncated at a height $`K` to keep it Lipschitz, and Hölder's
+inequality returns the factor $`\|(u - m)^+\|_{L^{p^\star}}^{\gamma - 1} \|\nabla u\|_{L^p}`.
+Cancelling it and letting $`K \to \infty` gives the bound for the median, and replacing the median
+by the mean costs a factor $`2` ({name}`TauCeti.eLpNorm_sub_setAverage_le`).
 
 ## Main declarations
 
-* `TauCeti.W1p.eLpNorm_value_sub_setAverage_le_mul_eNorm_gradient_of_convex`: the inequality on a
-  bounded convex domain.
-* `TauCeti.W1p.eLpNorm_value_sub_setAverage_le_mul_eLpNorm_gradient_of_ball_subset`: the
+* {forward}`TauCeti.W1p.eLpNorm_value_sub_setAverage_le_mul_eNorm_gradient_of_convex`: the
+  inequality on a bounded convex domain.
+* {forward}`TauCeti.W1p.eLpNorm_value_sub_setAverage_le_mul_eLpNorm_gradient_of_ball_subset`: the
   scale-invariant inequality on a ball inside the domain.
-* `TauCeti.W1p.inv_add_inv_finrank_eq_inv_of_forall_eLpNorm_value_sub_setAverage_le`: an
+* {forward}`TauCeti.W1p.inv_add_inv_finrank_eq_inv_of_forall_eLpNorm_value_sub_setAverage_le`: an
   inequality uniform over the balls about the origin holds only at the critical exponent.
-* `TauCeti.W1p.exists_forall_eLpNorm_value_sub_setAverage_le_iff`: for `1 ≤ p < n`, the inequality
-  is uniform over all balls if and only if `q = p⋆`.
-* `TauCeti.W1p.inv_add_inv_finrank_eq_inv_of_forall_ball_eLpNorm_value_sub_setAverage_le`: the
-  same for an inequality over `W^{1,p}(B)` on each ball `B`, for every `1 ≤ p ≤ ∞`.
-* `TauCeti.W1p.exists_forall_ball_eLpNorm_value_sub_setAverage_le_iff`: for finite `q`, the
-  inequality over `W^{1,p}(B)` holds uniformly on all balls exactly at the exponent `p⋆`.
+* {forward}`TauCeti.W1p.exists_forall_eLpNorm_value_sub_setAverage_le_iff`: for $`1 \le p < n`, the
+  inequality is uniform over all balls if and only if $`q = p^\star`.
+* {forward}`TauCeti.W1p.inv_add_inv_finrank_eq_inv_of_forall_ball_eLpNorm_value_sub_setAverage_le`:
+  the same for an inequality over $`W^{1,p}(B)` on each ball $`B`, for every $`1 \le p \le \infty`.
+* {forward}`TauCeti.W1p.exists_forall_ball_eLpNorm_value_sub_setAverage_le_iff`: for finite $`q`,
+  the inequality over $`W^{1,p}(B)` holds uniformly on all balls exactly at the exponent $`p^\star`.
 
 ## References
 
-* L. C. Evans, R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, revised edition,
+* L. C. Evans, R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, revised edition,
   §4.5.2 (Poincaré's inequality on balls).
-* L. C. Evans, *Partial Differential Equations*, 2nd edition, §5.6.1 (the scaling argument that
-  singles out the exponent `p⋆`).
-* V. G. Maz'ya, *Sobolev Spaces*, Springer (1985), for the truncation method.
-* P. Hajłasz, P. Koskela, *Sobolev met Poincaré*, Mem. Amer. Math. Soc. **145** (2000), no. 688,
+* L. C. Evans, _Partial Differential Equations_, 2nd edition, §5.6.1 (the scaling argument that
+  singles out the exponent $`p^\star`).
+* V. G. Maz'ya, _Sobolev Spaces_, Springer (1985), for the truncation method.
+* P. Hajłasz, P. Koskela, _Sobolev met Poincaré_, Mem. Amer. Math. Soc. *145* (2000), no. 688,
   for the passage from weak-type to strong-type inequalities by truncation.
 -/
 
@@ -122,11 +129,13 @@ variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpa
   [FiniteDimensional ℝ E] [BorelSpace E] {mu : Measure E} [mu.IsAddHaarMeasure]
   {Omega : Opens E} {p pstar : ℝ≥0∞} [Fact (1 ≤ p)] {S : Set E}
 
-/-! ### The case `p = 1`: Maz'ya's truncation -/
+/-! ### The case $`p = 1`: Maz'ya's truncation -/
 
-/-- **The weak inequality for one truncation.** If `u ≤ m` almost everywhere on `S ⊆ Ω` and
-`t > 0`, then `t μ(A) ≤ C μ(A)^{1/n} ∫_{m + t < u ≤ m + 2t} |∇u|` for `A = Ω ∩ {u ≥ m + 2t}`, with
-`C` the constant of the weak-type Poincaré inequality relative to `S`. -/
+/-- *The weak inequality for one truncation.* If $`u \le m` almost everywhere on
+$`S \subseteq \Omega` and $`t > 0`, then
+$`t \mu(A) \le C \mu(A)^{1/n} \int_{m + t < u \le m + 2t} |\nabla u|` for
+$`A = \Omega \cap \{u \ge m + 2t\}`, with $`C` the constant of the weak-type Poincaré inequality
+relative to {lean}`S`. -/
 private theorem ofReal_mul_measure_le_of_convex (hp : p ≠ ∞) (hconv : Convex ℝ (Omega : Set E))
     (hb : Bornology.IsBounded (Omega : Set E)) (hS : S ⊆ Omega) (hS0 : mu S ≠ 0)
     (u : W1p mu Omega p) {m : ℝ} (huS : ∀ᵐ x ∂mu.restrict S, W1p.value u x ≤ m) {t : ℝ}
@@ -180,10 +189,11 @@ private theorem ofReal_mul_measure_le_of_convex (hp : p ≠ ∞) (hconv : Convex
     linarith
   rwa [havg, hlhs, htv] at hw
 
-/-- **The Sobolev–Poincaré inequality for `p = 1`, above a level.** Let `Ω` be a bounded convex
-open set of dimension `n ≥ 2` and let `u ≤ m` almost everywhere on a subset `S ⊆ Ω` of positive
-measure. Then `∫_Ω ((u - m)⁺)^{n/(n-1)} ≤ (4 C ‖∇u‖_{L¹(Ω)})^{n/(n-1)}`, with `C` the constant of
-the weak-type Poincaré inequality relative to `S`. -/
+/-- *The Sobolev–Poincaré inequality for $`p = 1`, above a level.* Let $`\Omega` be a bounded convex
+open set of dimension $`n \ge 2` and let $`u \le m` almost everywhere on a subset
+$`S \subseteq \Omega` of positive measure. Then
+$`\int_{\Omega} ((u - m)^+)^{n/(n-1)} \le (4 C \|\nabla u\|_{L^1(\Omega)})^{n/(n-1)}`, with $`C` the
+constant of the weak-type Poincaré inequality relative to {lean}`S`. -/
 private theorem lintegral_ofReal_max_sub_rpow_le_of_convex (hp : p ≠ ∞) (hn : 2 ≤ finrank ℝ E)
     (hconv : Convex ℝ (Omega : Set E)) (hb : Bornology.IsBounded (Omega : Set E))
     (hS : S ⊆ Omega) (hS0 : mu S ≠ 0) (u : W1p mu Omega p) {m : ℝ}
@@ -266,13 +276,14 @@ private theorem lintegral_ofReal_max_sub_rpow_le_of_convex (hp : p ≠ ∞) (hn 
     _ = (4 * C * T) ^ s := by
         rw [sub_add_cancel, mul_assoc, ENNReal.mul_rpow_of_nonneg 4 (C * T) hs0.le]
 
-/-! ### The case `1 < p`: powers of the positive part -/
+/-! ### The case $`1 < p`: powers of the positive part -/
 
-/-- **The `p = 1` estimate for a power of the truncated positive part.** Let `γ > 1` and `K > 0`,
-let `u ≤ m` almost everywhere on `S ⊆ Ω` of positive measure, and let `W = min ((u - m)⁺, K)`.
-Then, with `s = n/(n-1)` and `C` the constant of the weak-type Poincaré inequality relative to `S`,
+/-- *The $`p = 1` estimate for a power of the truncated positive part.* Let $`\gamma > 1` and
+$`K > 0`, let $`u \le m` almost everywhere on $`S \subseteq \Omega` of positive measure, and let
+$`W = \min ((u - m)^+, K)`. Then, with $`s = n/(n-1)` and $`C` the constant of the weak-type
+Poincaré inequality relative to {lean}`S`,
 
-`∫_Ω W^{γ s} ≤ (4C γ ∫_Ω W^{γ - 1} |∇u|)^s`. -/
+$`\int_{\Omega} W^{\gamma s} \le (4C \gamma \int_{\Omega} W^{\gamma - 1} |\nabla u|)^s`. -/
 private theorem lintegral_ofReal_min_rpow_le_of_convex (hp : p ≠ ∞) (hn : 2 ≤ finrank ℝ E)
     (hconv : Convex ℝ (Omega : Set E)) (hb : Bornology.IsBounded (Omega : Set E))
     (hS : S ⊆ Omega) (hS0 : mu S ≠ 0) (u : W1p mu Omega p) {m : ℝ}
@@ -333,10 +344,12 @@ private theorem lintegral_ofReal_min_rpow_le_of_convex (hp : p ≠ ∞) (hn : 2 
   rw [← hgradv]
   exact hX.trans (lintegral_ofReal_max_sub_rpow_le_of_convex hp hn hconv hb hS hS0 v hvS)
 
-/-- **The Sobolev–Poincaré inequality for `1 < p < n`, above a level, for a truncation.** Let
-`u ≤ m` almost everywhere on `S ⊆ Ω` of positive measure. For every height `K > 0`, the function
-`W = min ((u - m)⁺, K)` satisfies `‖W‖_{L^{p⋆}(Ω)} ≤ γ · 4C · ‖∇u‖_{Lᵖ(Ω)}`, where
-`γ = p⋆ (1 - 1/n)` and `C` is the constant of the weak-type Poincaré inequality relative to `S`. -/
+/-- *The Sobolev–Poincaré inequality for $`1 < p < n`, above a level, for a truncation.* Let
+$`u \le m` almost everywhere on $`S \subseteq \Omega` of positive measure. For every height
+$`K > 0`, the function $`W = \min ((u - m)^+, K)` satisfies
+$`\|W\|_{L^{p^\star}(\Omega)} \le \gamma \cdot 4C \cdot \|\nabla u\|_{L^p(\Omega)}`, where
+$`\gamma = p^\star (1 - 1/n)` and $`C` is the constant of the weak-type Poincaré inequality relative
+to {lean}`S`. -/
 private theorem rpow_lintegral_ofReal_min_rpow_le_of_convex (hpstar : pstar ≠ ∞)
     (hexp : pstar⁻¹ + (finrank ℝ E : ℝ≥0∞)⁻¹ = p⁻¹) (hp1 : 1 < p)
     (hconv : Convex ℝ (Omega : Set E)) (hb : Bornology.IsBounded (Omega : Set E))
@@ -398,10 +411,11 @@ private theorem rpow_lintegral_ofReal_min_rpow_le_of_convex (hpstar : pstar ≠ 
 
 /-! ### The Sobolev–Poincaré inequality -/
 
-/-- **The Sobolev–Poincaré inequality above a level.** For `1 ≤ p < n` and `1/p⋆ + 1/n = 1/p`, let
-`u ≤ m` almost everywhere on `S ⊆ Ω` of positive measure. Then
-`‖(u - m)⁺‖_{L^{p⋆}(Ω)} ≤ p⋆ (1 - 1/n) · 4C · ‖∇u‖_{Lᵖ(Ω)}`, with `C` the constant of the weak-type
-Poincaré inequality relative to `S`. -/
+/-- *The Sobolev–Poincaré inequality above a level.* For $`1 \le p < n` and
+$`1/p^\star + 1/n = 1/p`, let $`u \le m` almost everywhere on $`S \subseteq \Omega` of positive
+measure. Then
+$`\|(u - m)^+\|_{L^{p^\star}(\Omega)} \le p^\star (1 - 1/n) \cdot 4C \cdot \|\nabla u\|_{L^p(\Omega)}`,
+with $`C` the constant of the weak-type Poincaré inequality relative to {lean}`S`. -/
 private theorem eLpNorm_max_sub_le_of_convex (hpstar : pstar ≠ ∞)
     (hexp : pstar⁻¹ + (finrank ℝ E : ℝ≥0∞)⁻¹ = p⁻¹)
     (hconv : Convex ℝ (Omega : Set E)) (hb : Bornology.IsBounded (Omega : Set E))
@@ -455,9 +469,9 @@ private theorem eLpNorm_max_sub_le_of_convex (hpstar : pstar ≠ ∞)
     exact rpow_lintegral_ofReal_min_rpow_le_of_convex hpstar hexp h1 hconv hb hS hS0 u huS
       (by positivity)
 
-/-- **The Sobolev–Poincaré inequality below a level.** The bound of
-`eLpNorm_max_sub_le_of_convex` for `(m - u)⁺ = (-u - (-m))⁺`, when `u ≥ m` almost everywhere on
-`S`. -/
+/-- *The Sobolev–Poincaré inequality below a level.* The bound of
+{name}`eLpNorm_max_sub_le_of_convex` for $`(m - u)^+ = (-u - (-m))^+`, when $`u \ge m` almost
+everywhere on {lean}`S`. -/
 private theorem eLpNorm_max_const_sub_le_of_convex (hpstar : pstar ≠ ∞)
     (hexp : pstar⁻¹ + (finrank ℝ E : ℝ≥0∞)⁻¹ = p⁻¹)
     (hconv : Convex ℝ (Omega : Set E)) (hb : Bornology.IsBounded (Omega : Set E))
@@ -477,9 +491,11 @@ private theorem eLpNorm_max_const_sub_le_of_convex (hpstar : pstar ≠ ∞)
   filter_upwards [W1p.value_neg_ae u] with x hx
   rw [hx, Pi.neg_apply, sub_neg_eq_add, neg_add_eq_sub]
 
-/-- **The Sobolev–Poincaré inequality about a median.** If `m` is a median of `u` on `Ω`, so that
-`{u ≤ m}` and `{u ≥ m}` each carry at least half the measure of `Ω`, then
-`‖u - m‖_{L^{p⋆}(Ω)} ≤ 16 p⋆ μ(B(0, 1)) ^ (1 - 1/n) (diam Ω) ^ n / μ(Ω) · ‖∇u‖_{Lᵖ(Ω)}`. -/
+/-- *The Sobolev–Poincaré inequality about a median.* If {lean}`m` is a median of {lean}`u` on
+$`\Omega`, so that $`\{u \le m\}` and $`\{u \ge m\}` each carry at least half the measure of
+$`\Omega`, then
+$`\|u - m\|_{L^{p^\star}(\Omega)} \le 16 p^\star \mu(B(0, 1))^{1 - 1/n} (\operatorname{diam} \Omega)^n / \mu(\Omega) \cdot \|\nabla u\|_{L^p(\Omega)}`.
+-/
 private theorem eLpNorm_value_sub_le_of_median_of_convex (hpstar : pstar ≠ ∞)
     (hexp : pstar⁻¹ + (finrank ℝ E : ℝ≥0∞)⁻¹ = p⁻¹) (hconv : Convex ℝ (Omega : Set E))
     (hb : Bornology.IsBounded (Omega : Set E)) (h0 : mu Omega ≠ 0) (u : W1p mu Omega p) {m : ℝ}
@@ -542,13 +558,14 @@ private theorem eLpNorm_value_sub_le_of_median_of_convex (hpstar : pstar ≠ ∞
         gcongr
         exact mul_le_of_le_one_right ENNReal.toReal_nonneg (sub_le_self _ (by positivity))
 
-/-- **The Sobolev–Poincaré inequality on a bounded convex domain.** Let `Ω` be a bounded convex
-open subset of a finite-dimensional real inner product space of dimension `n`, and let
-`1 ≤ p < n`, with Sobolev conjugate `p⋆`, `1/p⋆ + 1/n = 1/p`. Every `u ∈ W^{1,p}(Ω)` satisfies
+/-- *The Sobolev–Poincaré inequality on a bounded convex domain.* Let $`\Omega` be a bounded convex
+open subset of a finite-dimensional real inner product space of dimension $`n`, and let
+$`1 \le p < n`, with Sobolev conjugate $`p^\star`, $`1/p^\star + 1/n = 1/p`. Every
+$`u \in W^{1,p}(\Omega)` satisfies
 
-`‖u - ⨍_Ω u‖_{L^{p⋆}(Ω)} ≤ 32 p⋆ μ(B(0, 1)) ^ (1 - 1/n) (diam Ω) ^ n / μ(Ω) · ‖∇u‖_{Lᵖ(Ω)}`.
+$`\|u - ⨍_\Omega u\|_{L^{p^\star}(\Omega)} \le 32 p^\star \mu(B(0, 1))^{1 - 1/n} (\operatorname{diam} \Omega)^n / \mu(\Omega) \cdot \|\nabla u\|_{L^p(\Omega)}`.
 
-The constant is invariant under dilations of `Ω`. -/
+The constant is invariant under dilations of $`\Omega`. -/
 theorem W1p.eLpNorm_value_sub_setAverage_le_mul_eNorm_gradient_of_convex (hpstar : pstar ≠ ∞)
     (hexp : pstar⁻¹ + (finrank ℝ E : ℝ≥0∞)⁻¹ = p⁻¹) (hconv : Convex ℝ (Omega : Set E))
     (hb : Bornology.IsBounded (Omega : Set E)) (u : W1p mu Omega p) :
@@ -584,14 +601,15 @@ theorem W1p.eLpNorm_value_sub_setAverage_le_mul_eNorm_gradient_of_convex (hpstar
         congr 2
         ring
 
-/-- **The Sobolev–Poincaré inequality on balls.** Let `1 ≤ p < n`, with Sobolev conjugate `p⋆`,
-`1/p⋆ + 1/n = 1/p`, where `n` is the dimension. If `u ∈ W^{1,p}(Ω)` and `B = B(c, R) ⊆ Ω`, then
+/-- *The Sobolev–Poincaré inequality on balls.* Let $`1 \le p < n`, with Sobolev conjugate
+$`p^\star`, $`1/p^\star + 1/n = 1/p`, where $`n` is the dimension. If $`u \in W^{1,p}(\Omega)` and
+$`B = B(c, R) \subseteq \Omega`, then
 
-`‖u - ⨍_B u‖_{L^{p⋆}(B)} ≤ 2 ^ (n + 5) p⋆ / μ(B(0, 1)) ^ (1/n) · ‖∇u‖_{Lᵖ(B)}`.
+$`\|u - ⨍_B u\|_{L^{p^\star}(B)} \le 2^{n + 5} p^\star / \mu(B(0, 1))^{1/n} \cdot \|\nabla u\|_{L^p(B)}`.
 
-The constant depends only on `n`, `p` and the normalization of `μ`, not on the radius: `p⋆` is the
-only exponent for which an inequality of this form is invariant under dilations
-(`TauCeti.W1p.inv_add_inv_finrank_eq_inv_of_forall_eLpNorm_value_sub_setAverage_le`). -/
+The constant depends only on $`n`, {lean}`p` and the normalization of $`\mu`, not on the radius:
+$`p^\star` is the only exponent for which an inequality of this form is invariant under dilations
+({forward}`TauCeti.W1p.inv_add_inv_finrank_eq_inv_of_forall_eLpNorm_value_sub_setAverage_le`). -/
 theorem W1p.eLpNorm_value_sub_setAverage_le_mul_eLpNorm_gradient_of_ball_subset
     (hpstar : pstar ≠ ∞) (hexp : pstar⁻¹ + (finrank ℝ E : ℝ≥0∞)⁻¹ = p⁻¹) {c : E} {R : ℝ}
     (hball : ball c R ⊆ (Omega : Set E)) (u : W1p mu Omega p) :
@@ -629,9 +647,9 @@ section CriticalExponent
 
 open scoped Distributions
 
-/-- A function in `W^{1,p}` of the whole space that is not almost everywhere constant on the unit
-ball: its deviation from every constant has positive `L^q` seminorm there. It is a smooth bump,
-equal to `1` near the origin and to `0` off `B(0, 1/2)`. -/
+/-- A function in $`W^{1,p}` of the whole space that is not almost everywhere constant on the unit
+ball: its deviation from every constant has positive $`L^q` seminorm there. It is a smooth bump,
+equal to $`1` near the origin and to $`0` off $`B(0, 1/2)`. -/
 private theorem exists_eLpNorm_value_sub_ball_ne_zero [Nontrivial E] {q : ℝ≥0∞} (hq : q ≠ 0) :
     ∃ w : W1p mu ⊤ p, ∀ a : ℝ,
       eLpNorm (fun x ↦ W1p.value w x - a) q (mu.restrict (ball 0 1)) ≠ 0 := by
@@ -654,10 +672,11 @@ private theorem exists_eLpNorm_value_sub_ball_ne_zero [Nontrivial E] {q : ℝ≥
   rw [ρ.zero_of_le_dist (by simp [norm_smul, hv]; norm_num)] at h1
   linarith
 
-/-- **Testing a Sobolev–Poincaré inequality on dilates.** If
-`‖u - ⨍_{B(0, R)} u‖_{L^q(B(0, R))} ≤ C ‖∇u‖_{Lᵖ(B(0, R))}` for every radius `R` and every
-`u ∈ W^{1,p}(E)`, then for `w ∈ W^{1,p}(E)`, `B = B(0, 1)` and every `r > 0`,
-`‖w - ⨍_B w‖_{L^q(B)} ≤ C r ^ (n / q + 1 - n / p) ‖∇w‖_{Lᵖ(B)}`, where `n` is the dimension. -/
+/-- *Testing a Sobolev–Poincaré inequality on dilates.* If
+$`\|u - ⨍_{B(0, R)} u\|_{L^q(B(0, R))} \le C \|\nabla u\|_{L^p(B(0, R))}` for every radius $`R` and
+every $`u \in W^{1,p}(E)`, then for $`w \in W^{1,p}(E)`, $`B = B(0, 1)` and every $`r > 0`,
+$`\|w - ⨍_B w\|_{L^q(B)} \le C r^{n / q + 1 - n / p} \|\nabla w\|_{L^p(B)}`, where $`n` is the
+dimension. -/
 private theorem eLpNorm_value_sub_setAverage_le_mul_rpow_of_forall {q : ℝ≥0∞} {C : ℝ≥0}
     (hC : ∀ (R : ℝ) (u : W1p mu ⊤ p),
       eLpNorm (fun x ↦ W1p.value u x - ⨍ y in ball 0 R, W1p.value u y ∂mu) q
@@ -714,18 +733,20 @@ private theorem eLpNorm_value_sub_setAverage_le_mul_rpow_of_forall {q : ℝ≥0�
         ring
     _ = _ := by rw [hpow]
 
-/-- **A Sobolev–Poincaré inequality uniform over balls forces the critical exponent.** Let `E` have
-dimension `n ≥ 1`, let `1 ≤ p ≤ ∞` and `0 < q ≤ ∞`. If some constant `C` satisfies
+/-- *A Sobolev–Poincaré inequality uniform over balls forces the critical exponent.* Let {lean}`E`
+have dimension $`n \ge 1`, let $`1 \le p \le \infty` and $`0 < q \le \infty`. If some constant
+{lean}`C` satisfies
 
-`‖u - ⨍_{B(0, R)} u‖_{L^q(B(0, R))} ≤ C ‖∇u‖_{Lᵖ(B(0, R))}`
+$`\|u - ⨍_{B(0, R)} u\|_{L^q(B(0, R))} \le C \|\nabla u\|_{L^p(B(0, R))}`
 
-for every radius `R` and every `u ∈ W^{1,p}(E)`, then `1/q + 1/n = 1/p`, that is `q = p⋆`. Dilating
-`u` to `u (r • ·)` multiplies the left side by `r ^ (-n / q)` and the right side by
-`r ^ (1 - n / p)`, so the inequality survives every dilation only when these powers agree. In
-particular for `p > n` no exponent `q` gives such an inequality, and for `p = n` only `q = ∞` is
-consistent with scaling. For `1 ≤ p < n` the inequality does hold at `q = p⋆`
-(`TauCeti.W1p.eLpNorm_value_sub_setAverage_le_mul_eLpNorm_gradient_of_ball_subset`); see
-`TauCeti.W1p.exists_forall_eLpNorm_value_sub_setAverage_le_iff`. -/
+for every radius $`R` and every $`u \in W^{1,p}(E)`, then $`1/q + 1/n = 1/p`, that is
+$`q = p^\star`. Dilating $`u` to $`u (r \cdot \cdot)` multiplies the left side by $`r^{-n / q}` and
+the right side by $`r^{1 - n / p}`, so the inequality survives every dilation only when these powers
+agree. In particular for $`p > n` no exponent {lean}`q` gives such an inequality, and for $`p = n`
+only $`q = \infty` is consistent with scaling. For $`1 \le p < n` the inequality does hold at
+$`q = p^\star`
+({name}`TauCeti.W1p.eLpNorm_value_sub_setAverage_le_mul_eLpNorm_gradient_of_ball_subset`); see
+{forward}`TauCeti.W1p.exists_forall_eLpNorm_value_sub_setAverage_le_iff`. -/
 theorem W1p.inv_add_inv_finrank_eq_inv_of_forall_eLpNorm_value_sub_setAverage_le [Nontrivial E]
     {q : ℝ≥0∞} (hq : q ≠ 0) {C : ℝ≥0}
     (hC : ∀ (R : ℝ) (u : W1p mu ⊤ p),
@@ -756,16 +777,16 @@ theorem W1p.inv_add_inv_finrank_eq_inv_of_forall_eLpNorm_value_sub_setAverage_le
   field_simp
   linarith
 
-/-- **The Sobolev–Poincaré inequality is uniform over balls exactly at the critical exponent.**
-Let `1 ≤ p < n`, where `n` is the dimension, and `0 < q ≤ ∞`. Some constant `C` satisfies
+/-- *The Sobolev–Poincaré inequality is uniform over balls exactly at the critical exponent.* Let
+$`1 \le p < n`, where $`n` is the dimension, and $`0 < q \le \infty`. Some constant $`C` satisfies
 
-`‖u - ⨍_B u‖_{L^q(B)} ≤ C ‖∇u‖_{Lᵖ(B)}`
+$`\|u - ⨍_B u\|_{L^q(B)} \le C \|\nabla u\|_{L^p(B)}`
 
-for every ball `B` and every `u ∈ W^{1,p}(E)` if and only if `1/q + 1/n = 1/p`, that is
-`q = p⋆`. The inequality at `p⋆` is
-`TauCeti.W1p.eLpNorm_value_sub_setAverage_le_mul_eLpNorm_gradient_of_ball_subset`, and every other
-exponent is ruled out by scaling
-(`TauCeti.W1p.inv_add_inv_finrank_eq_inv_of_forall_eLpNorm_value_sub_setAverage_le`). -/
+for every ball $`B` and every $`u \in W^{1,p}(E)` if and only if $`1/q + 1/n = 1/p`, that is
+$`q = p^\star`. The inequality at $`p^\star` is
+{name}`TauCeti.W1p.eLpNorm_value_sub_setAverage_le_mul_eLpNorm_gradient_of_ball_subset`, and every
+other exponent is ruled out by scaling
+({name}`TauCeti.W1p.inv_add_inv_finrank_eq_inv_of_forall_eLpNorm_value_sub_setAverage_le`). -/
 theorem W1p.exists_forall_eLpNorm_value_sub_setAverage_le_iff (hpn : p < finrank ℝ E)
     {q : ℝ≥0∞} (hq : q ≠ 0) :
     (∃ C : ℝ≥0, ∀ (c : E) (R : ℝ) (u : W1p mu ⊤ p),
@@ -796,9 +817,10 @@ section Sharpness
 
 open scoped InnerProductSpace Pointwise
 
-/-- **Scaling of the two sides on `B(0, R)`.** For `R > 0` the linear function `x ↦ ⟪e, x⟫`, as an
-element `u` of `W^{1,p}(B(0, R))`, has `‖u - ⨍ u‖_{L^q}` equal to `R ^ (1 + n/q)` times the `L^q`
-norm of `⟪e, ·⟫` on the unit ball, and `‖∇u‖_{Lᵖ}` equal to `R ^ (n/p)` times the `Lᵖ` norm of `e`
+/-- *Scaling of the two sides on $`B(0, R)`.* For $`R > 0` the linear function
+$`x \mapsto \langle e, x \rangle`, as an element $`u` of $`W^{1,p}(B(0, R))`, has
+$`\|u - ⨍ u\|_{L^q}` equal to $`R^{1 + n/q}` times the $`L^q` norm of $`\langle e, \cdot \rangle` on
+the unit ball, and $`\|\nabla u\|_{L^p}` equal to $`R^{n/p}` times the $`L^p` norm of {lean}`e`
 there. -/
 private theorem exists_w1p_eLpNorm_value_sub_setAverage_eq_and_eLpNorm_gradient_eq (e : E)
     (q : ℝ≥0∞) {R : ℝ} (hR : 0 < R) :
@@ -843,8 +865,8 @@ private theorem exists_w1p_eLpNorm_value_sub_setAverage_eq_and_eLpNorm_gradient_
     rwa [abs_of_pos hR] at this
 
 omit [FiniteDimensional ℝ E] [BorelSpace E] in
-/-- For `e ≠ 0` and `q ≠ 0`, the `L^q` norm of `⟪e, ·⟫` on the unit ball is positive: the continuous
-function `⟪e, ·⟫` does not vanish on the ball. -/
+/-- For $`e \ne 0` and $`q \ne 0`, the $`L^q` norm of $`\langle e, \cdot \rangle` on the unit ball
+is positive: the continuous function $`\langle e, \cdot \rangle` does not vanish on the ball. -/
 private theorem eLpNorm_inner_ball_ne_zero {e : E} (he : e ≠ 0) {q : ℝ≥0∞} (hq : q ≠ 0) :
     eLpNorm (fun x : E ↦ ⟪e, x⟫_ℝ) q (mu.restrict (ball 0 1)) ≠ 0 := by
   intro h0
@@ -858,12 +880,13 @@ private theorem eLpNorm_inner_ball_ne_zero {e : E} (he : e ≠ 0) {q : ℝ≥0�
     simpa [real_inner_smul_right, real_inner_self_eq_norm_sq] using hzero hmem
   simp_all
 
-/-- **Only the Sobolev exponent gives a Sobolev–Poincaré inequality on all balls.** Let `n ≥ 1` be
-the dimension, `1 ≤ p ≤ ∞` and `q ≠ 0`. If for some finite `C`, on every ball `B = B(0, R)`, every
-`u ∈ W^{1,p}(B)` satisfies `‖u - ⨍_B u‖_{L^q(B)} ≤ C ‖∇u‖_{Lᵖ(B)}`, then `1/q + 1/n = 1/p`. So for
-`p > n` no such inequality holds, and for `p < n` only `q = p⋆` is possible. The linear functions
-`x ↦ ⟪e, x⟫` already force the exponent. For `u ∈ W^{1,p}(E)` see
-`TauCeti.W1p.inv_add_inv_finrank_eq_inv_of_forall_eLpNorm_value_sub_setAverage_le`. -/
+/-- *Only the Sobolev exponent gives a Sobolev–Poincaré inequality on all balls.* Let $`n \ge 1` be
+the dimension, $`1 \le p \le \infty` and $`q \ne 0`. If for some finite {lean}`C`, on every ball
+$`B = B(0, R)`, every $`u \in W^{1,p}(B)` satisfies
+$`\|u - ⨍_B u\|_{L^q(B)} \le C \|\nabla u\|_{L^p(B)}`, then $`1/q + 1/n = 1/p`. So for $`p > n` no
+such inequality holds, and for $`p < n` only $`q = p^\star` is possible. The linear functions
+$`x \mapsto \langle e, x \rangle` already force the exponent. For $`u \in W^{1,p}(E)` see
+{name}`TauCeti.W1p.inv_add_inv_finrank_eq_inv_of_forall_eLpNorm_value_sub_setAverage_le`. -/
 theorem W1p.inv_add_inv_finrank_eq_inv_of_forall_ball_eLpNorm_value_sub_setAverage_le
     [Nontrivial E] {q C : ℝ≥0∞} (hq : q ≠ 0) (hC : C ≠ ⊤)
     (h : ∀ R : ℝ, 0 < R → ∀ u : W1p mu ⟨ball (0 : E) R, isOpen_ball⟩ p,
@@ -901,11 +924,11 @@ theorem W1p.inv_add_inv_finrank_eq_inv_of_forall_ball_eLpNorm_value_sub_setAvera
     ENNReal.toReal_inv, ENNReal.toReal_natCast]
   linear_combination n⁻¹ * hθ + (p.toReal⁻¹ - q.toReal⁻¹) * inv_mul_cancel₀ hn
 
-/-- **The Sobolev–Poincaré inequality holds uniformly on balls exactly at the Sobolev exponent.**
-Let `n ≥ 1` be the dimension, `1 ≤ p ≤ ∞` and `q ≠ 0, ∞`. There is a finite `C` such that
-`‖u - ⨍_B u‖_{L^q(B)} ≤ C ‖∇u‖_{Lᵖ(B)}` for every ball `B` and every `u ∈ W^{1,p}(B)` if and only if
-`1/q + 1/n = 1/p`, that is, `p < n` and `q = p⋆`. For `u ∈ W^{1,p}(E)` see
-`TauCeti.W1p.exists_forall_eLpNorm_value_sub_setAverage_le_iff`. -/
+/-- *The Sobolev–Poincaré inequality holds uniformly on balls exactly at the Sobolev exponent.* Let
+$`n \ge 1` be the dimension, $`1 \le p \le \infty` and $`q \ne 0, \infty`. There is a finite $`C`
+such that $`\|u - ⨍_B u\|_{L^q(B)} \le C \|\nabla u\|_{L^p(B)}` for every ball $`B` and every
+$`u \in W^{1,p}(B)` if and only if $`1/q + 1/n = 1/p`, that is, $`p < n` and $`q = p^\star`. For
+$`u \in W^{1,p}(E)` see {name}`TauCeti.W1p.exists_forall_eLpNorm_value_sub_setAverage_le_iff`. -/
 theorem W1p.exists_forall_ball_eLpNorm_value_sub_setAverage_le_iff [Nontrivial E] {q : ℝ≥0∞}
     (hq0 : q ≠ 0) (hq : q ≠ ⊤) :
     (∃ C : ℝ≥0∞, C ≠ ⊤ ∧ ∀ (c : E) (R : ℝ) (u : W1p mu ⟨ball c R, isOpen_ball⟩ p),

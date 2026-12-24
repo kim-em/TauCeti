@@ -23,55 +23,69 @@ import TauCeti.MeasureTheory.Function.Lp.Holder
 import TauCeti.MeasureTheory.Function.Lp.Restriction
 import TauCeti.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 import TauCeti.MeasureTheory.Integral.Lebesgue.DominatedConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A weak product rule in a Gelfand triple with a rough derivative
 
-Let `V ↪ H ↪ V*` be a Gelfand triple, given by a continuous linear map `ι : V →L[ℝ] H` into a
-real Hilbert space, and let `Ω ⊆ ℝ` be open. The mixed product rule
-`TauCeti.HasWeakLineDerivOn.bilin` differentiates `t ↦ ⟪ι u t, ι w t⟫` when both `u` and `w` lie in
-`L²(Ω; V)` and both derivatives lie in `L²(Ω; V*)`. This file allows the derivative of `u` to be
-rougher, at the price of more integrability of `w`.
+Let $`V \hookrightarrow H \hookrightarrow V^*` be a Gelfand triple, given by a continuous linear map
+$`\iota` from $`V` to $`H` into a real Hilbert space, and let $`\Omega \subseteq \mathbb{R}` be
+open. The mixed product rule
+{name (scope := "TauCeti.Analysis.Sobolev.WeakDeriv.Bilinear.Basic")}`TauCeti.HasWeakLineDerivOn.bilin`
+differentiates $`t \mapsto \langle \iota u(t), \iota w(t) \rangle` when both $`u` and $`w` lie in
+$`L^2(\Omega; V)` and both derivatives lie in $`L^2(\Omega; V^*)`. This file allows the derivative
+of $`u` to be rougher, at the price of more integrability of $`w`.
 
-Let `X` be a second Banach space and `C` a subspace of `V × X`, which records which
-elements of `V` and of `X` are "the same". Suppose that
+Let $`X` be a second Banach space and $`C` a subspace of $`V \times X`, which records which
+elements of $`V` and of $`X` are "the same". Suppose that
 
-* `u, w ∈ L²(Ω; V)`, with `ι u` essentially bounded;
-* `ι.gelfandDual ∘ ι ∘ u` has the weak derivative `d + k` with `d ∈ L²(Ω; V*)`, while `k` is
-  controlled only through `X`: `|k(t)(φ)| ≤ κ(t) ‖ψ‖` whenever `(φ, ψ) ∈ C`, with `κ ∈ Lᵖ(Ω)`;
-* `ι.gelfandDual ∘ ι ∘ w` has the weak derivative `d' + ι.gelfandDual ∘ g` with
-  `d' ∈ L²(Ω; V*)` and `g ∈ L¹(Ω; H)`;
-* `(w(t), x(t)) ∈ C` for almost every `t`, with `x ∈ L^q(Ω; X)`, `1 / p + 1 / q = 1`, `q < ∞`.
+* $`u, w \in L^2(\Omega; V)`, with $`\iota u` essentially bounded;
+* $`\operatorname{gelfandDual}(\iota) \circ \iota \circ u` has the weak derivative $`d + k` with
+  $`d \in L^2(\Omega; V^*)`, while $`k` is controlled only through $`X`:
+  $`|k(t)(\varphi)| \le \kappa(t) \|\psi\|` whenever $`(\varphi, \psi) \in C`, with
+  $`\kappa \in L^p(\Omega)`;
+* $`\operatorname{gelfandDual}(\iota) \circ \iota \circ w` has the weak derivative
+  $`d' + \operatorname{gelfandDual}(\iota) \circ g` with $`d' \in L^2(\Omega; V^*)` and
+  $`g \in L^1(\Omega; H)`;
+* $`(w(t), x(t)) \in C` for almost every $`t`, with $`x \in L^q(\Omega; X)`, $`1 / p + 1 / q = 1`,
+  $`q < \infty`.
 
-Then `t ↦ ⟪ι u t, ι w t⟫` has the weak derivative `(d + k)(w) + d'(u) + ⟪g, ι u⟫` on `Ω`
-(`TauCeti.HasWeakLineDerivOn.inner_of_gelfandDual_of_le_mul`), and this derivative is integrable
-on `Ω` (`MeasureTheory.AEStronglyMeasurable.integrable_apply_add_of_le_mul`).
+Then $`t \mapsto \langle \iota u(t), \iota w(t) \rangle` has the weak derivative
+$`(d + k)(w) + d'(u) + \langle g, \iota u \rangle` on $`\Omega`
+({forward}`TauCeti.HasWeakLineDerivOn.inner_of_gelfandDual_of_le_mul`), and this derivative is
+integrable on $`\Omega`
+({forward}`MeasureTheory.AEStronglyMeasurable.integrable_apply_add_of_le_mul`).
 
 ## Proof
 
-Only `w` is mollified in time. For a compactly contained open `O ⊆ Ω` and mollifiers `ρₙ`, the
-function `wₙ = ρₙ ⋆ w` is smooth with values in `V`, so the Leibniz rule with an operator-valued
-factor (`TauCeti.HasWeakLineDerivOn.contDiffOn_clm_apply_deriv`), applied to the evaluation at
-`wₙ(t)`, gives the weak derivative `(d + k)(wₙ) + (ρₙ ⋆ (d' + ι.gelfandDual ∘ g))(u)` of
-`⟪ι u, ι wₙ⟫` on `O`. As `n → ∞`, the terms with `d`, `d'` and `g` converge in `L¹(O)` by Hölder's
-inequality, as in `TauCeti.HasWeakLineDerivOn.bilin_self`. The term with `k` is the reason for `C`:
-the pair `(wₙ(t), xₙ(t))`, with `xₙ = ρₙ ⋆ x`, is an average of points of `C`, so it lies in the
-closure of `C`, where the bound on `k` still holds by continuity, and
-`|k(t)(wₙ(t) - w(t))| ≤ κ(t) ‖xₙ(t) - x(t)‖`. The right side tends to `0` in `L¹(O)` because
-`xₙ → x` in `L^q`. Closedness of weak derivatives under `L¹_loc` convergence
-(`TauCeti.hasWeakLineDerivOn_of_tendsto_lintegral_enorm_sub`) then gives the rule.
+Only $`w` is mollified in time. For a compactly contained open $`O \subseteq \Omega` and mollifiers
+$`\rho_n`, the function $`w_n = \rho_n \star w` is smooth with values in $`V`, so the Leibniz rule
+with an operator-valued factor ({name}`TauCeti.HasWeakLineDerivOn.contDiffOn_clm_apply_deriv`),
+applied to the evaluation at $`w_n(t)`, gives the weak derivative
+$`(d + k)(w_n) + (\rho_n \star (d' + \operatorname{gelfandDual}(\iota) \circ g))(u)` of
+$`\langle \iota u, \iota w_n \rangle` on $`O`. As $`n \to \infty`, the terms with $`d`, $`d'` and
+$`g` converge in $`L^1(O)` by Hölder's inequality, as in
+{name (scope := "TauCeti.Analysis.Sobolev.WeakDeriv.Bilinear.Basic")}`TauCeti.HasWeakLineDerivOn.bilin_self`.
+The term with $`k` is the reason for $`C`: the pair $`(w_n(t), x_n(t))`, with
+$`x_n = \rho_n \star x`, is an average of points of $`C`, so it lies in the closure of $`C`, where
+the bound on $`k` still holds by continuity, and
+$`|k(t)(w_n(t) - w(t))| \le \kappa(t) \|x_n(t) - x(t)\|`. The right side tends to $`0` in $`L^1(O)`
+because $`x_n \to x` in $`L^q`. Closedness of weak derivatives under $`L^1_{\mathrm{loc}}`
+convergence ({name}`TauCeti.hasWeakLineDerivOn_of_tendsto_lintegral_enorm_sub`) then gives the rule.
 
-For the Navier–Stokes equations, `V = H¹_σ`, `X = Lʳ`, and `C` is the set of pairs given by the
-same field. With a Leray–Hopf solution `U` and a weak solution `w` in the Prodi–Serrin class
-`L^q(Lʳ)`, one takes `u = U - w` and `k = -B(U, U)`, the convective term of the Leray–Hopf
-solution. The energy bounds control `B(U, U)` only in `L^{4/d}((H¹_σ)*)`, which in dimension three
-does not give `L²((H¹_σ)*)`.
+For the Navier–Stokes equations, $`V = H^1_{\sigma}`, $`X = L^r`, and $`C` is the set of pairs given
+by the same field. With a Leray–Hopf solution $`U` and a weak solution $`w` in the Prodi–Serrin
+class $`L^q(L^r)`, one takes $`u = U - w` and $`k = -B(U, U)`, the convective term of the Leray–Hopf
+solution. The energy bounds control $`B(U, U)` only in $`L^{4/d}((H^1_{\sigma})^*)`, which in
+dimension three does not give $`L^2((H^1_{\sigma})^*)`.
 
 ## References
 
-* J. Serrin, *The initial value problem for the Navier–Stokes equations*, in Nonlinear Problems,
+* J. Serrin, _The initial value problem for the Navier–Stokes equations_, in Nonlinear Problems,
   University of Wisconsin Press, 1963, 69–98.
-* G. P. Galdi, *An introduction to the Navier–Stokes initial-boundary value problem*, in
+* G. P. Galdi, _An introduction to the Navier–Stokes initial-boundary value problem_, in
   Fundamental Directions in Mathematical Fluid Mechanics, Birkhäuser, 2000, proof of Theorem 4.2.
 -/
 
@@ -86,7 +100,7 @@ variable {V H X : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   [NormedAddCommGroup H] [InnerProductSpace ℝ H] [NormedAddCommGroup X] [NormedSpace ℝ X]
 
 /-- The pointwise bound behind the convergence of the derivatives: the error splits into four
-parts, and the part with the rough functional `k` is controlled through `C`. -/
+parts, and the part with the rough functional {lean}`k` is controlled through {lean}`C`. -/
 private theorem enorm_add_apply_sub_le {C : Submodule ℝ (V × X)} {a k b b' : StrongDual ℝ V}
     {v v' u : V} {y y' : X} {c : ℝ} {g g' h : H} (hC : (v - v', y - y') ∈ C)
     (hk : ∀ z ∈ C, ‖k z.1‖ ≤ c * ‖z.2‖) :
@@ -111,17 +125,18 @@ variable {ι : V →L[ℝ] H} {Ω : Opens ℝ} {C : Submodule ℝ (V × X)} {p q
   [ENNReal.HolderTriple p q 1]
   {u w : ℝ → V} {d k d' : ℝ → StrongDual ℝ V} {g : ℝ → H} {x : ℝ → X} {κ : ℝ → ℝ}
 
-/-- The rough part `k` of the derivative of `u` is measurable, since `d + k` and `d` are. -/
+/-- The rough part {lean}`k` of the derivative of {lean}`u` is measurable, since $`d + k` and
+{lean}`d` are. -/
 private theorem aestronglyMeasurable_of_hasWeakLineDerivOn
     (hu : HasWeakLineDerivOn volume Ω (fun t ↦ ι.gelfandDual (ι (u t))) (fun t ↦ d t + k t) 1)
     (hd : MemLp d 2 (volume.restrict Ω)) : AEStronglyMeasurable k (volume.restrict Ω) :=
   (hu.locallyIntegrableOn_deriv.aestronglyMeasurable.sub hd.aestronglyMeasurable).congr
     (.of_forall fun t ↦ by simp)
 
-/-- **The derivative in the product rule with a rough factor is integrable.** In the setting of
-`TauCeti.HasWeakLineDerivOn.inner_of_gelfandDual_of_le_mul`, the function
-`(d + k)(w) + d'(u) + ⟪g, ι u⟫` is integrable, for any measure `μ`. Only the measurability of `k`
-is needed, not the weak derivative. -/
+/-- *The derivative in the product rule with a rough factor is integrable.* In the setting of
+{forward}`TauCeti.HasWeakLineDerivOn.inner_of_gelfandDual_of_le_mul`, the function
+$`(d + k)(w) + d'(u) + \langle g, \iota u \rangle` is integrable, for any measure {lean}`μ`. Only
+the measurability of {lean}`k` is needed, not the weak derivative. -/
 theorem _root_.MeasureTheory.AEStronglyMeasurable.integrable_apply_add_of_le_mul {α : Type*}
     [MeasurableSpace α] {μ : Measure α} {u w : α → V} {d k d' : α → StrongDual ℝ V} {g : α → H}
     {x : α → X} {κ : α → ℝ} (hkm : AEStronglyMeasurable k μ) (huL : MemLp u 2 μ)
@@ -145,10 +160,12 @@ theorem _root_.MeasureTheory.AEStronglyMeasurable.integrable_apply_add_of_le_mul
     (memLp_one_iff_integrable.2 hg).integrable_inner_of_holderConjugate (𝕜 := ℝ) hιu
   exact ((hdw.add hkw).add (hd'u.add hgu)).congr (.of_forall fun t ↦ by simp)
 
-/-- The Leibniz step for one mollification. If `W` has the weak derivative
-`D' + ι.gelfandDual ∘ G` on `Ω` (in the Gelfand triple), and `O - tsupport ρ ⊆ Ω` for a
-normalized bump `ρ`, then the pairing of `u` with `ρ ⋆ W` has the weak derivative
-`(d + k)(ρ ⋆ W) + (ρ ⋆ D')(u) + ⟪ρ ⋆ G, ι u⟫` on `O`. -/
+/-- The Leibniz step for one mollification. If {lean}`W` has the weak derivative
+{lean}`D' + ι.gelfandDual ∘ G` on {lean}`Ω` (in the Gelfand triple), and
+$`O - \operatorname{tsupport}(\rho) \subseteq \Omega` for a normalized bump $`\rho`, then the
+pairing of {lean}`u` with $`\rho \star W` has the weak derivative
+$`(d + k)(\rho \star W) + (\rho \star D')(u) + \langle \rho \star G, \iota u \rangle` on {lean}`O`.
+-/
 private theorem hasWeakLineDerivOn_inner_convolution [CompleteSpace V] [CompleteSpace H]
     {O : Opens ℝ}
     (hu : HasWeakLineDerivOn volume O (fun t ↦ ι.gelfandDual (ι (u t))) (fun t ↦ d t + k t) 1)
@@ -195,9 +212,9 @@ private theorem hasWeakLineDerivOn_inner_convolution [CompleteSpace V] [Complete
   simp only [hder, apply_apply, add_apply, gelfandDual_apply]
   rw [hkey, real_inner_comm]
 
-/-- The mollified pair `(ρ ⋆ w, ρ ⋆ x)`, with `w` and `x` extended by zero outside `Ω`, lies in the
-closure of `C` at every point: it is the mollification of the extended pair, which takes its values
-in `C` or at `0`. -/
+/-- The mollified pair $`(\rho \star w, \rho \star x)`, with {lean}`w` and {lean}`x` extended by
+zero outside {lean}`Ω`, lies in the closure of {lean}`C` at every point: it is the mollification of
+the extended pair, which takes its values in {lean}`C` or at $`0`. -/
 private theorem convolution_indicator_mem_topologicalClosure [CompleteSpace V] [CompleteSpace X]
     (hWl : LocallyIntegrable ((Ω : Set ℝ).indicator w))
     (hYl : LocallyIntegrable ((Ω : Set ℝ).indicator x))
@@ -226,12 +243,13 @@ private theorem convolution_indicator_mem_topologicalClosure [CompleteSpace V] [
     hρ.convolution_mem_of_ae_mem φ.continuous_normed C.isClosed_topologicalClosure hWYl hWY t
 
 /-- The convergence of the derivatives in the proof of
-`TauCeti.HasWeakLineDerivOn.inner_of_gelfandDual_of_le_mul`. For an open `O ⊆ Ω` of finite measure
-and normalized bumps `ρₙ` whose supports shrink to `0`, the derivatives
-`(d + k)(ρₙ ⋆ w) + (ρₙ ⋆ d')(u) + ⟪ρₙ ⋆ g, ι u⟫` converge in `L¹(O)` to
-`(d + k)(w) + d'(u) + ⟪g, ι u⟫`, where `w`, `d'` and `g` are extended by zero outside `Ω` before
-they are mollified. The term with `k` converges because `(ρₙ ⋆ w, ρₙ ⋆ x)` lies in the closure
-of `C`. -/
+{forward}`TauCeti.HasWeakLineDerivOn.inner_of_gelfandDual_of_le_mul`. For an open
+$`O \subseteq \Omega` of finite measure and normalized bumps $`\rho_n` whose supports shrink to
+$`0`, the derivatives
+$`(d + k)(\rho_n \star w) + (\rho_n \star d')(u) + \langle \rho_n \star g, \iota u \rangle` converge
+in $`L^1(O)` to $`(d + k)(w) + d'(u) + \langle g, \iota u \rangle`, where {lean}`w`, {lean}`d'` and
+{lean}`g` are extended by zero outside {lean}`Ω` before they are mollified. The term with {lean}`k`
+converges because $`(\rho_n \star w, \rho_n \star x)` lies in the closure of {lean}`C`. -/
 private theorem tendsto_setLIntegral_enorm_deriv_sub [CompleteSpace V] [CompleteSpace H]
     [CompleteSpace X] (hq : q ≠ ∞)
     {O : Opens ℝ} (hOfin : volume (O : Set ℝ) < ∞) (hOΩ : (O : Set ℝ) ⊆ Ω)
@@ -289,20 +307,23 @@ private theorem tendsto_setLIntegral_enorm_deriv_sub [CompleteSpace V] [Complete
     (convolution_indicator_mem_topologicalClosure hWl hYl hwx (φ n) t)
     (C.le_topologicalClosure hwxt)
 
-/-- **A weak product rule in a Gelfand triple with a rough derivative.** Let `ι : V →L[ℝ] H` with
-`H` a Hilbert space, let `Ω ⊆ ℝ` be open, and let `C` be a subspace of `V × X` for a Banach space
-`X`. Let `u, w ∈ L²(Ω; V)` with `ι u` essentially bounded, and suppose that
+/-- *A weak product rule in a Gelfand triple with a rough derivative.* Let {lean}`ι : V →L[ℝ] H`
+with {lean}`H` a Hilbert space, let $`\Omega \subseteq \mathbb{R}` be open, and let {lean}`C` be a
+subspace of $`V \times X` for a Banach space {lean}`X`. Let $`u, w \in L^2(\Omega; V)` with
+$`\iota u` essentially bounded, and suppose that
 
-* `t ↦ ι.gelfandDual (ι (u t))` has the weak derivative `d + k` on `Ω`, with `d ∈ L²(Ω; V*)` and
-  `|k(t)(φ)| ≤ κ(t) ‖ψ‖` for `(φ, ψ) ∈ C` and almost every `t`, where `κ ∈ Lᵖ(Ω)`;
-* `t ↦ ι.gelfandDual (ι (w t))` has the weak derivative `d' + ι.gelfandDual ∘ g` on `Ω`, with
-  `d' ∈ L²(Ω; V*)` and `g ∈ L¹(Ω; H)`;
-* `(w(t), x(t)) ∈ C` for almost every `t`, where `x ∈ L^q(Ω; X)`, `1 / p + 1 / q = 1` and
-  `q < ∞`.
+* {lean}`fun t ↦ ι.gelfandDual (ι (u t))` has the weak derivative $`d + k` on {lean}`Ω`, with
+  $`d \in L^2(\Omega; V^*)` and $`|k(t)(\varphi)| \le \kappa(t) \|\psi\|` for
+  $`(\varphi, \psi) \in C` and almost every $`t`, where $`\kappa \in L^p(\Omega)`;
+* {lean}`fun t ↦ ι.gelfandDual (ι (w t))` has the weak derivative {lean}`d' + ι.gelfandDual ∘ g` on
+  {lean}`Ω`, with $`d' \in L^2(\Omega; V^*)` and $`g \in L^1(\Omega; H)`;
+* $`(w(t), x(t)) \in C` for almost every $`t`, where $`x \in L^q(\Omega; X)`, $`1 / p + 1 / q = 1`
+  and $`q < \infty`.
 
-Then `t ↦ ⟪ι u t, ι w t⟫` has the weak derivative `(d + k)(w) + d'(u) + ⟪g, ι u⟫` on `Ω`. No
-integrability of `k` in `V*` beyond local integrability of `d + k` is assumed; its pairing with `w`
-is integrable because of the bound through `X`. -/
+Then $`t \mapsto \langle \iota u(t), \iota w(t) \rangle` has the weak derivative
+$`(d + k)(w) + d'(u) + \langle g, \iota u \rangle` on {lean}`Ω`. No integrability of {lean}`k` in
+$`V^*` beyond local integrability of $`d + k` is assumed; its pairing with {lean}`w` is integrable
+because of the bound through {lean}`X`. -/
 theorem HasWeakLineDerivOn.inner_of_gelfandDual_of_le_mul [CompleteSpace V] [CompleteSpace H]
     [CompleteSpace X] (hq : q ≠ ∞)
     (hu : HasWeakLineDerivOn volume Ω (fun t ↦ ι.gelfandDual (ι (u t))) (fun t ↦ d t + k t) 1)

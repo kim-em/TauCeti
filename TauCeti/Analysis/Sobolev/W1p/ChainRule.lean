@@ -20,76 +20,82 @@ import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import TauCeti.Analysis.Calculus.BumpFunction.Basic
 import TauCeti.Topology.MetricSpace.Lipschitz.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The chain rule and the positive part in `W^{1,p}(Ω)` for `p < ∞`
+# The chain rule and the positive part in $`W^{1,p}(\Omega)` for $`p < \infty`
 
-For `1 ≤ p < ∞`, `W^{1,p}(Ω)` is stable under composition with a Lipschitz `C¹` function `F`
-vanishing at `0`, and the weak gradient obeys the classical chain rule
+For $`1 \le p < \infty`, $`W^{1,p}(\Omega)` is stable under composition with a Lipschitz $`C^1`
+function $`F` vanishing at $`0`, and the weak gradient obeys the classical chain rule
 
-`∇(F ∘ u) = F'(u) ∇u`.
+$`\nabla(F \circ u) = F'(u) \nabla u`.
 
-In the same exponent range, its limiting case is the **truncation** property:
-`u⁺ ∈ W^{1,p}(Ω)`, with
+In the same exponent range, its limiting case is the *truncation* property:
+$`u^+ \in W^{1,p}(\Omega)`, with
 
-`∇(u⁺) = 1_{u > 0} ∇u`,
+$`\nabla(u^+) = 1_{u > 0} \nabla u`,
 
 which is the starting point of the truncation arguments of elliptic regularity: the Caccioppoli
-inequality for the truncations `(u − k)⁺` of a subsolution, and the weak maximum principle for a
+inequality for the truncations $`(u - k)^+` of a subsolution, and the weak maximum principle for a
 weak solution, both test the equation against a truncation of the solution itself.
 
 ## The two limits
 
-Neither statement can be read off from the definition, because a weak derivative is only defined
-by integration against test functions and `F ∘ u` has no reason to be smooth.  Both are obtained
-by approximation, and the *order* of the two limits matters.
+Neither statement can be read off from the definition, because a weak derivative is only defined by
+integration against test functions and $`F \circ u` has no reason to be smooth. Both are obtained by
+approximation, and the _order_ of the two limits matters.
 
-* First, `u` is approximated. On a subdomain `V` relatively compact in `Ω`, test functions on `Ω`
-  are dense in `W^{1,p}(V)` (`TauCeti.W1p.restrictL_mem_closure_range_ofTestFunctionₗ`), the
-  chain rule is classical for them, and it passes to the limit because `V` has finite measure
-  and weak derivatives are stable under `L¹` limits
-  (`TauCeti.hasWeakFDerivOn_of_tendsto_lintegral_enorm_sub`).  Here `F'` must be *continuous*: the
-  convergence `F'(uₖ) → F'(u)` is what carries the derivative.  Locality of the weak derivative
-  then returns the statement to `Ω`.
-* Only then is the nonlinearity approximated.  The positive part is the limit of the `C¹`
-  functions `Fδ t = ∫₀ᵗ χ(s / δ)`, where `χ` is `Real.smoothTransition`; the point of that choice
-  is that `Fδ' = χ(· / δ)` vanishes identically on `(−∞, 0]`, so `Fδ'(t) → 1_{t > 0}` *including*
-  at `t = 0`.  Taking the two limits in the other order would instead produce the factor
-  `Fδ'(0)`, and the identification of the limit would need the separate fact that `∇u = 0` almost
-  everywhere on `{u = 0}`.
+* First, $`u` is approximated. On a subdomain $`V` relatively compact in $`\Omega`, test functions
+  on $`\Omega` are dense in $`W^{1,p}(V)`
+  ({name}`TauCeti.W1p.restrictL_mem_closure_range_ofTestFunctionₗ`), the chain rule is classical for
+  them, and it passes to the limit because $`V` has finite measure and weak derivatives are stable
+  under $`L^1` limits ({name}`TauCeti.hasWeakFDerivOn_of_tendsto_lintegral_enorm_sub`). Here $`F'`
+  must be _continuous_: the convergence $`F'(u_k) \to F'(u)` is what carries the derivative.
+  Locality of the weak derivative then returns the statement to $`\Omega`.
+* Only then is the nonlinearity approximated. The positive part is the limit of the $`C^1` functions
+  $`F_\delta(t) = \int_0^t \chi(s / \delta)\,ds`, where $`\chi` is {name}`Real.smoothTransition`;
+  the point of that choice is that $`F_\delta' = \chi(\cdot / \delta)` vanishes identically on
+  $`(-\infty, 0]`, so $`F_\delta'(t) \to 1_{t > 0}` _including_ at $`t = 0`. Taking the two limits
+  in the other order would instead produce the factor $`F_\delta'(0)`, and the identification of the
+  limit would need the separate fact that $`\nabla u = 0` almost everywhere on $`\{u = 0\}`.
 
 ## Main declarations
 
-* `TauCeti.W1p.hasWeakFDerivOn_comp`: the chain rule, as a weak-derivative statement.
-* `TauCeti.W1p.hasWeakFDerivOn_comp_of_ae_abs_le`: the chain rule for an essentially bounded `u`
-  and a `C¹` function with no bound on its derivative.
-* `TauCeti.W1p.contDiffComp`: `F ∘ u` as an element of `W^{1,p}(Ω)`.
-* `TauCeti.W1p.exists_value_gradient_ae_eq_comp_of_le`: the chain rule for `φ ∘ u` when `u` is
-  bounded below by a positive constant `ε` and `φ` is only `C¹` on some `(δ, ∞)` with `δ < ε`,
-  as for `log u` and `u⁻¹`.
-* `TauCeti.W1p.exists_value_gradient_ae_eq_log`: its instance `log u`, with gradient `u⁻¹ ∇u`.
-* `TauCeti.W1p.exists_value_gradient_ae_eq_rpow`: its instance `u ^ r` for `r ≤ 1`, with gradient
-  `r u ^ (r - 1) ∇u`.
-* `TauCeti.W1p.hasWeakFDerivOn_posPart`: the weak gradient of the positive part.
-* `TauCeti.W1p.posPartAboveOfMemLp`: the shifted truncation `(u - k)⁺` at an arbitrary
-  level, assuming its value is globally in `Lᵖ`.
-* `TauCeti.W1p.posPartAbove`: the shifted truncation `(u - k)⁺` for `k ≥ 0`, and
-  `TauCeti.W1p.posPartAbove_posPartAbove`: truncating twice adds the levels, and
-  `TauCeti.W1p.value_posPartAbove_nonneg_ae`: the truncation is nonnegative, and
-  `TauCeti.W1p.value_posPartAbove`: its value is the `Lᵖ` truncation
-  `MeasureTheory.Lp.posPartAbove` of the value of `u`.
-* `TauCeti.W1p.posPart`: the positive part `u⁺` as an element of `W^{1,p}(Ω)`, with its value
-  `TauCeti.W1p.value_posPart`, its nonnegativity `TauCeti.W1p.value_posPart_nonneg_ae` and its
-  weak gradient `TauCeti.W1p.gradient_posPart_ae`.
-* `TauCeti.W1p.posPart_eq_self_of_ae_nonneg`: the positive part of a nonnegative function is the
-  function itself.
+* {forward}`TauCeti.W1p.hasWeakFDerivOn_comp`: the chain rule, as a weak-derivative statement.
+* {forward}`TauCeti.W1p.hasWeakFDerivOn_comp_of_ae_abs_le`: the chain rule for an essentially
+  bounded $`u` and a $`C^1` function with no bound on its derivative.
+* {forward}`TauCeti.W1p.contDiffComp`: $`F \circ u` as an element of $`W^{1,p}(\Omega)`.
+* {forward}`TauCeti.W1p.exists_value_gradient_ae_eq_comp_of_le`: the chain rule for
+  $`\varphi \circ u` when $`u` is bounded below by a positive constant $`\varepsilon` and $`\varphi`
+  is only $`C^1` on some $`(\delta, \infty)` with $`\delta < \varepsilon`, as for $`\log u` and
+  $`u^{-1}`.
+* {forward}`TauCeti.W1p.exists_value_gradient_ae_eq_log`: its instance $`\log u`, with gradient
+  $`u^{-1} \nabla u`.
+* {forward}`TauCeti.W1p.exists_value_gradient_ae_eq_rpow`: its instance $`u^r` for $`r \le 1`, with
+  gradient $`r u^{r - 1} \nabla u`.
+* {forward}`TauCeti.W1p.hasWeakFDerivOn_posPart`: the weak gradient of the positive part.
+* {forward}`TauCeti.W1p.posPartAboveOfMemLp`: the shifted truncation $`(u - k)^+` at an arbitrary
+  level, assuming its value is globally in $`L^p`.
+* {forward}`TauCeti.W1p.posPartAbove`: the shifted truncation $`(u - k)^+` for $`k \ge 0`, and
+  {forward}`TauCeti.W1p.posPartAbove_posPartAbove`: truncating twice adds the levels, and
+  {forward}`TauCeti.W1p.value_posPartAbove_nonneg_ae`: the truncation is nonnegative, and
+  {forward}`TauCeti.W1p.value_posPartAbove`: its value is the $`L^p` truncation
+  {name}`MeasureTheory.Lp.posPartAbove` of the value of $`u`.
+* {forward}`TauCeti.W1p.posPart`: the positive part $`u^+` as an element of $`W^{1,p}(\Omega)`, with
+  its value {forward}`TauCeti.W1p.value_posPart`, its nonnegativity
+  {forward}`TauCeti.W1p.value_posPart_nonneg_ae` and its weak gradient
+  {forward}`TauCeti.W1p.gradient_posPart_ae`.
+* {forward}`TauCeti.W1p.posPart_eq_self_of_ae_nonneg`: the positive part of a nonnegative function
+  is the function itself.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Lemma 7.6.
-* L. C. Evans, R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, §4.2.2.
-* H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*,
+* L. C. Evans, R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, §4.2.2.
+* H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_,
   Proposition 9.5.
 -/
 
@@ -142,7 +148,7 @@ private theorem hasWeakFDerivOn_comp_testFunction {F : ℝ → ℝ} (hF : ContDi
 
 end TestFunction
 
-/-! ### The chain rule in `W^{1,p}(Ω)` for `p < ∞` -/
+/-! ### The chain rule in $`W^{1,p}(\Omega)` for $`p < \infty` -/
 
 section ChainRule
 
@@ -197,7 +203,7 @@ private theorem locallyIntegrableOn_deriv_smul_gradient (hF : ContDiff ℝ 1 F)
   simp [real_inner_comm, real_inner_smul_right]
 
 
-/-- The chain rule for the restriction to `V ≤ Ω` of a test function on `Ω`. -/
+/-- The chain rule for the restriction to $`V \le \Omega` of a test function on $`\Omega`. -/
 private theorem hasWeakFDerivOn_comp_restrictL_ofTestFunctionₗ (hF : ContDiff ℝ 1 F)
     {V : Opens E} (hVΩ : V ≤ Omega) (phi : 𝓓(Omega, ℝ)) :
     HasWeakFDerivOn mu V
@@ -214,8 +220,8 @@ private theorem hasWeakFDerivOn_comp_restrictL_ofTestFunctionₗ (hF : ContDiff 
   · filter_upwards [hv] with x hx; rw [hx]
   · filter_upwards [hv, hg] with x hx hgx; rw [hx, hgx]
 
-/-- The chain rule on a subdomain relatively compact in `Ω`, where test functions on `Ω` are
-dense and the measure is finite. -/
+/-- The chain rule on a subdomain relatively compact in $`\Omega`, where test functions on $`\Omega`
+are dense and the measure is finite. -/
 private theorem hasWeakFDerivOn_comp_aux (hp : p ≠ ∞) (hF : ContDiff ℝ 1 F)
     (hM : ∀ t, ‖deriv F t‖₊ ≤ M) (u : W1p mu Omega p)
     {V : Opens E} (hVc : IsCompact (closure (V : Set E)))
@@ -270,10 +276,10 @@ private theorem hasWeakFDerivOn_comp_aux (hp : p ≠ ∞) (hF : ContDiff ℝ 1 F
     rw [hx, hg]
 
 
-/-- **The local chain rule for `W^{1,p}(Ω)` when `1 ≤ p < ∞`.** If `F` is `C¹` with
-derivative bounded by `M`, then `F ∘ u` has the weak gradient `F'(u) ∇u` on `Ω`. No boundary
-regularity of `Ω` is needed: the statement is local, and the approximation happens on subdomains
-relatively compact in `Ω`. -/
+/-- *The local chain rule for $`W^{1,p}(\Omega)` when $`1 \le p < \infty`.* If {lean}`F` is $`C^1`
+with derivative bounded by {lean}`M`, then $`F \circ u` has the weak gradient $`F'(u) \nabla u` on
+$`\Omega`. No boundary regularity of $`\Omega` is needed: the statement is local, and the
+approximation happens on subdomains relatively compact in $`\Omega`. -/
 theorem W1p.hasWeakFDerivOn_comp (hp : p ≠ ∞) (hF : ContDiff ℝ 1 F)
     (hM : ∀ t, ‖deriv F t‖₊ ≤ M) (u : W1p mu Omega p) :
     HasWeakFDerivOn mu Omega (fun x => F (W1p.value u x))
@@ -281,12 +287,12 @@ theorem W1p.hasWeakFDerivOn_comp (hp : p ≠ ∞) (hF : ContDiff ℝ 1 F)
   hasWeakFDerivOn_iff_forall_isCompact_closure.2 fun _ hVc hVO =>
     hasWeakFDerivOn_comp_aux hp hF hM u hVc hVO
 
-/-- **The chain rule for essentially bounded Sobolev functions.** Let `1 ≤ p < ∞` and let
-`u ∈ W^{1,p}(Ω)` be essentially bounded on `Ω`. For every `C¹` function `Φ`, the composition
-`Φ ∘ u` has the weak gradient `Φ'(u) ∇u` on `Ω`.
+/-- *The chain rule for essentially bounded Sobolev functions.* Let $`1 \le p < \infty` and let
+$`u \in W^{1,p}(\Omega)` be essentially bounded on $`\Omega`. For every $`C^1` function {lean}`Φ`,
+the composition $`\Phi \circ u` has the weak gradient $`\Phi'(u) \nabla u` on $`\Omega`.
 
-Unlike `TauCeti.W1p.hasWeakFDerivOn_comp`, no bound on `Φ'` is assumed: only the values of `Φ`
-near the essential range of `u` matter. -/
+Unlike {name}`TauCeti.W1p.hasWeakFDerivOn_comp`, no bound on $`\Phi'` is assumed: only the values of
+{lean}`Φ` near the essential range of {lean}`u` matter. -/
 theorem W1p.hasWeakFDerivOn_comp_of_ae_abs_le (hp : p ≠ ∞) {Φ : ℝ → ℝ}
     (hΦ : ContDiff ℝ 1 Φ) {u : W1p mu Omega p} {M : ℝ}
     (hM : ∀ᵐ x ∂mu.restrict Omega, |W1p.value u x| ≤ M) :
@@ -298,9 +304,9 @@ theorem W1p.hasWeakFDerivOn_comp_of_ae_abs_le (hp : p ≠ ∞) {Φ : ℝ → ℝ
   · filter_upwards [hM] with x hx
     rw [(hFΦ _ hx).deriv_eq]
 
-/-- **For `1 ≤ p < ∞`, `W^{1,p}(Ω)` is stable under composition with a Lipschitz `C¹` function
-vanishing at `0`.**  Its value and weak gradient are `F ∘ u` and `F'(u) ∇u`, by
-`TauCeti.W1p.value_contDiffComp_ae` and `TauCeti.W1p.gradient_contDiffComp_ae`. -/
+/-- *For $`1 \le p < \infty`, $`W^{1,p}(\Omega)` is stable under composition with a Lipschitz $`C^1`
+function vanishing at $`0`.* Its value and weak gradient are $`F \circ u` and $`F'(u) \nabla u`, by
+{forward}`TauCeti.W1p.value_contDiffComp_ae` and {forward}`TauCeti.W1p.gradient_contDiffComp_ae`. -/
 def W1p.contDiffComp (hp : p ≠ ∞) (hF : ContDiff ℝ 1 F) (hM : ∀ t, ‖deriv F t‖₊ ≤ M)
     (hF0 : F 0 = 0) (u : W1p mu Omega p) : W1p mu Omega p :=
   W1p.mk
@@ -312,7 +318,7 @@ def W1p.contDiffComp (hp : p ≠ ∞) (hF : ContDiff ℝ 1 F) (hM : ∀ t, ‖de
         filter_upwards [MemLp.coeFn_toLp (memLp_deriv_smul_gradient hF hM u)] with x hx
         rw [hx]))
 
-/-- The value of `F ∘ u` produced by `W1p.contDiffComp` agrees almost everywhere with the
+/-- The value of $`F \circ u` produced by {name}`W1p.contDiffComp` agrees almost everywhere with the
 pointwise composition. -/
 @[simp]
 theorem W1p.value_contDiffComp_ae (hp : p ≠ ∞) (hF : ContDiff ℝ 1 F)
@@ -322,8 +328,8 @@ theorem W1p.value_contDiffComp_ae (hp : p ≠ ∞) (hF : ContDiff ℝ 1 F)
   rw [W1p.contDiffComp, W1p.value_mk]
   exact MemLp.coeFn_toLp _
 
-/-- The weak gradient of `F ∘ u` produced by `W1p.contDiffComp` is `F'(u) ∇u` almost
-everywhere. -/
+/-- The weak gradient of $`F \circ u` produced by {name}`W1p.contDiffComp` is $`F'(u) \nabla u`
+almost everywhere. -/
 @[simp]
 theorem W1p.gradient_contDiffComp_ae (hp : p ≠ ∞) (hF : ContDiff ℝ 1 F)
     (hM : ∀ t, ‖deriv F t‖₊ ≤ M) (hF0 : F 0 = 0) (u : W1p mu Omega p) :
@@ -332,13 +338,14 @@ theorem W1p.gradient_contDiffComp_ae (hp : p ≠ ∞) (hF : ContDiff ℝ 1 F)
   rw [W1p.contDiffComp, W1p.gradient_mk]
   exact MemLp.coeFn_toLp _
 
-/-- **Composition of an essentially bounded Sobolev function with a `C¹` function.** Let
-`1 ≤ p < ∞` and let `u ∈ W^{1,p}(Ω)` be essentially bounded on `Ω`. For every `C¹` function `Φ`
-with `Φ 0 = 0`, the composition `Φ ∘ u` lies in `W^{1,p}(Ω)`, with weak gradient `Φ'(u) ∇u`.
+/-- *Composition of an essentially bounded Sobolev function with a $`C^1` function.* Let
+$`1 \le p < \infty` and let $`u \in W^{1,p}(\Omega)` be essentially bounded on $`\Omega`. For every
+$`C^1` function {lean}`Φ` with {lean}`Φ 0 = 0`, the composition $`\Phi \circ u` lies in
+$`W^{1,p}(\Omega)`, with weak gradient $`\Phi'(u) \nabla u`.
 
-Unlike `TauCeti.W1p.contDiffComp`, no bound on `Φ'` is assumed: only the values of `Φ` near the
-essential range of `u` matter. The weak gradient alone is
-`TauCeti.W1p.hasWeakFDerivOn_comp_of_ae_abs_le`. -/
+Unlike {name}`TauCeti.W1p.contDiffComp`, no bound on $`\Phi'` is assumed: only the values of
+{lean}`Φ` near the essential range of {lean}`u` matter. The weak gradient alone is
+{name}`TauCeti.W1p.hasWeakFDerivOn_comp_of_ae_abs_le`. -/
 theorem W1p.exists_value_gradient_ae_eq_comp_of_ae_abs_le (hp : p ≠ ∞) {Φ : ℝ → ℝ}
     (hΦ : ContDiff ℝ 1 Φ) (hΦ0 : Φ 0 = 0) {u : W1p mu Omega p} {M : ℝ}
     (hM : ∀ᵐ x ∂mu.restrict Omega, |W1p.value u x| ≤ M) :
@@ -355,13 +362,13 @@ theorem W1p.exists_value_gradient_ae_eq_comp_of_ae_abs_le (hp : p ≠ ∞) {Φ :
 
 end ChainRule
 
-/-! ### Composition with a function that is `C¹` near the range -/
+/-! ### Composition with a function that is $`C^1` near the range -/
 
 section PositiveComp
 
-/-- A `C¹` modification of `φ` away from `[b, ∞)`: it vanishes on `(-∞, a]` and agrees with `φ`
-on `[b, ∞)`. The factor `χ((t - a) / (b - a))`, with `χ = Real.smoothTransition`, switches from
-`0` to `1` on `[a, b]`. -/
+/-- A $`C^1` modification of {lean}`φ` away from $`[b, \infty)`: it vanishes on $`(-\infty, a]` and
+agrees with {lean}`φ` on $`[b, \infty)`. The factor $`\chi((t - a) / (b - a))`, with
+{forward_lean}`χ = Real.smoothTransition`, switches from $`0` to $`1` on $`[a, b]`. -/
 private noncomputable def positiveCutoff (φ : ℝ → ℝ) (a b t : ℝ) : ℝ :=
   Real.smoothTransition ((t - a) / (b - a)) * φ t
 
@@ -423,14 +430,15 @@ private theorem exists_nnnorm_deriv_positiveCutoff_le (hab : a < b) (hδa : δ <
 variable [MeasurableSpace E] [BorelSpace E] {mu : Measure E} [mu.IsAddHaarMeasure]
   [FiniteDimensional ℝ E] {Omega : Opens E} {p : ENNReal} [Fact (1 ≤ p)]
 
-/-- **The chain rule for Sobolev functions bounded below by a positive constant.** Let
-`1 ≤ p < ∞` and let `u ∈ W^{1,p}(Ω)` satisfy `u ≥ ε` almost everywhere, for some `ε > 0`. If `φ`
-is `C¹` on `(δ, ∞)` for some `δ < ε`, with derivative bounded on `[ε, ∞)`, then
-`φ ∘ u ∈ W^{1,p}(Ω)`, with weak gradient `φ'(u) ∇u`.
+/-- *The chain rule for Sobolev functions bounded below by a positive constant.* Let
+$`1 \le p < \infty` and let $`u \in W^{1,p}(\Omega)` satisfy $`u \ge \varepsilon` almost everywhere,
+for some $`\varepsilon > 0`. If {lean}`φ` is $`C^1` on $`(\delta, \infty)` for some
+$`\delta < \varepsilon`, with derivative bounded on $`[\varepsilon, \infty)`, then
+$`\varphi \circ u \in W^{1,p}(\Omega)`, with weak gradient $`\varphi'(u) \nabla u`.
 
-Unlike `TauCeti.W1p.contDiffComp`, the function `φ` need not be `C¹`, Lipschitz or zero at `0`:
-only its values on a neighbourhood of the range of `u` matter. This covers `log u` and the powers
-`u^β`, `β < 0`. -/
+Unlike {name}`TauCeti.W1p.contDiffComp`, the function {lean}`φ` need not be $`C^1`, Lipschitz or
+zero at $`0`: only its values on a neighbourhood of the range of {lean}`u` matter. This covers
+$`\log u` and the powers $`u^{\beta}`, $`\beta < 0`. -/
 theorem W1p.exists_value_gradient_ae_eq_comp_of_le (hp : p ≠ ∞) (hδε : δ < ε)
     (hφ : ContDiffOn ℝ 1 φ (Ioi δ)) (hε : 0 < ε) {M : ℝ} (hM : ∀ t, ε ≤ t → |deriv φ t| ≤ M)
     {u : W1p mu Omega p} (hu : ∀ᵐ x ∂mu.restrict Omega, ε ≤ W1p.value u x) :
@@ -454,7 +462,7 @@ theorem W1p.exists_value_gradient_ae_eq_comp_of_le (hp : p ≠ ∞) (hδε : δ 
     rw [hx, deriv_positiveCutoff_of_lt hab (by linarith)]
 
 /-- The logarithm of a Sobolev function bounded below by a positive constant is a Sobolev
-function, with weak gradient `u⁻¹ ∇u`. -/
+function, with weak gradient $`u^{-1} \nabla u`. -/
 theorem W1p.exists_value_gradient_ae_eq_log (hp : p ≠ ∞) (hε : 0 < ε) {u : W1p mu Omega p}
     (hu : ∀ᵐ x ∂mu.restrict Omega, ε ≤ W1p.value u x) :
     ∃ w : W1p mu Omega p,
@@ -466,8 +474,8 @@ theorem W1p.exists_value_gradient_ae_eq_log (hp : p ≠ ∞) (hε : 0 < ε) {u :
       exact inv_anti₀ hε ht) hu
   exact ⟨w, hwv, hwg.mono fun x hx => by simp only [hx, Real.deriv_log]⟩
 
-/-- The logarithm of a Sobolev function bounded below by a positive constant is `p`-integrable on
-every subset of `Ω`. -/
+/-- The logarithm of a Sobolev function bounded below by a positive constant is {lean}`p`-integrable
+on every subset of $`\Omega`. -/
 theorem W1p.memLp_log_value (hp : p ≠ ∞) (hε : 0 < ε) {u : W1p mu Omega p}
     (hu : ∀ᵐ x ∂mu.restrict Omega, ε ≤ W1p.value u x) {S : Set E}
     (hS : S ⊆ (Omega : Set E)) :
@@ -476,7 +484,7 @@ theorem W1p.memLp_log_value (hp : p ≠ ∞) (hε : 0 < ε) {u : W1p mu Omega p}
   exact ((Lp.memLp (W1p.value w)).ae_eq hwv).mono_measure (Measure.restrict_mono hS le_rfl)
 
 /-- The logarithm of a Sobolev function bounded below by a positive constant is integrable on
-every subset of `Ω` of finite measure. -/
+every subset of $`\Omega` of finite measure. -/
 theorem W1p.integrableOn_log_value (hp : p ≠ ∞) (hε : 0 < ε) {u : W1p mu Omega p}
     (hu : ∀ᵐ x ∂mu.restrict Omega, ε ≤ W1p.value u x) {S : Set E}
     (hS : S ⊆ (Omega : Set E)) (hSt : mu S ≠ ⊤) :
@@ -484,8 +492,8 @@ theorem W1p.integrableOn_log_value (hp : p ≠ ∞) (hε : 0 < ε) {u : W1p mu O
   have : IsFiniteMeasure (mu.restrict S) := isFiniteMeasure_restrict.2 hSt
   exact (W1p.memLp_log_value hp hε hu hS).integrable Fact.out
 
-/-- A real power `u ^ r`, `r ≤ 1`, of a Sobolev function bounded below by a positive constant is a
-Sobolev function, with weak gradient `r u ^ (r - 1) ∇u`. -/
+/-- A real power $`u^r`, $`r \le 1`, of a Sobolev function bounded below by a positive constant is a
+Sobolev function, with weak gradient $`r u^{r - 1} \nabla u`. -/
 theorem W1p.exists_value_gradient_ae_eq_rpow (hp : p ≠ ∞) (hε : 0 < ε) {r : ℝ} (hr : r ≤ 1)
     {u : W1p mu Omega p} (hu : ∀ᵐ x ∂mu.restrict Omega, ε ≤ W1p.value u x) :
     ∃ w : W1p mu Omega p,
@@ -501,8 +509,8 @@ theorem W1p.exists_value_gradient_ae_eq_rpow (hp : p ≠ ∞) (hε : 0 < ε) {r 
   exact ⟨w, hwv, hwg.mono fun x hx => by simp only [hx, Real.deriv_rpow_const]⟩
 
 omit [FiniteDimensional ℝ E] in
-/-- The squared norm `(‖∇u‖ / u)²` of the gradient of `log u` is integrable on `Ω` when
-`u ∈ H¹(Ω)` is bounded below by a positive constant. -/
+/-- The squared norm $`(\|\nabla u\| / u)^2` of the gradient of $`\log u` is integrable on $`\Omega`
+when $`u \in H^1(\Omega)` is bounded below by a positive constant. -/
 theorem W1p.integrable_norm_gradient_div_value_sq {u : W1p mu Omega 2} (hε : 0 < ε)
     (hu : ∀ᵐ x ∂mu.restrict Omega, ε ≤ W1p.value u x) :
     Integrable (fun x => (‖W1p.gradient u x‖ / W1p.value u x) ^ 2) (mu.restrict Omega) := by
@@ -517,9 +525,10 @@ end PositiveComp
 
 /-! ### The positive part -/
 
-/-- A `C¹` approximation of the positive part: the primitive of `t ↦ χ(t / δ)`, where `χ` is
-`Real.smoothTransition`.  Both `posPartApprox δ` and its derivative vanish on `(−∞, 0]`, which is
-what makes the derivative converge to `1_{t > 0}` at every point, `t = 0` included. -/
+/-- A $`C^1` approximation of the positive part: the primitive of $`t \mapsto \chi(t / \delta)`,
+where $`\chi` is {name}`Real.smoothTransition`. Both $`\operatorname{posPartApprox}(\delta)` and its
+derivative vanish on $`(-\infty, 0]`, which is what makes the derivative converge to $`1_{t > 0}` at
+every point, $`t = 0` included. -/
 private noncomputable def posPartApprox (delta t : ℝ) : ℝ :=
   ∫ s in (0 : ℝ)..t, Real.smoothTransition (s / delta)
 
@@ -624,7 +633,7 @@ section PosPart
 variable [MeasurableSpace E] [BorelSpace E] {mu : Measure E} [mu.IsAddHaarMeasure]
   {Omega : Opens E} {p : ENNReal} [Fact (1 ≤ p)]
 
-/-- The candidate weak gradient of `(u - k)⁺`. -/
+/-- The candidate weak gradient of $`(u - k)^+`. -/
 private def posPartAboveGradient (k : ℝ) (u : W1p mu Omega p) : E → E :=
   {x | k < W1p.value u x}.indicator ⇑(W1p.gradient u)
 
@@ -663,12 +672,12 @@ private theorem memLp_posPartAboveGradient (k : ℝ) (u : W1p mu Omega p) :
   MemLp.of_le (Lp.memLp (W1p.gradient u)) (aestronglyMeasurable_posPartAboveGradient k u)
     (Filter.Eventually.of_forall (norm_posPartAboveGradient_le k u))
 
-/-- The pointwise truncation `(u - k)⁺` is in `Lᵖ` when `u` is and `k ≥ 0`. -/
+/-- The pointwise truncation $`(u - k)^+` is in $`L^p` when {lean}`u` is and $`k \ge 0`. -/
 theorem W1p.memLp_posPartAbove {k : ℝ} (hk : 0 ≤ k) (u : W1p mu Omega p) :
     MemLp (fun x => max (W1p.value u x - k) 0) p (mu.restrict Omega) :=
   (lipschitzWith_max_sub_const_zero k).comp_memLp (by simp [hk]) (Lp.memLp (W1p.value u))
 
-/-- Raising the level of an `Lᵖ` positive truncation preserves its `Lᵖ` membership. -/
+/-- Raising the level of an $`L^p` positive truncation preserves its $`L^p` membership. -/
 theorem W1p.memLp_posPartAbove_of_le (u : W1p mu Omega p) {k l : ℝ} (hkl : k ≤ l)
     (hk : MemLp (fun x => max (W1p.value u x - k) 0) p (mu.restrict Omega)) :
     MemLp (fun x => max (W1p.value u x - l) 0) p (mu.restrict Omega) :=
@@ -681,7 +690,8 @@ theorem W1p.memLp_posPartAbove_of_le (u : W1p mu Omega p) {k l : ℝ} (hkl : k �
 
 variable [FiniteDimensional ℝ E]
 
-/-- The chain rule for the smooth approximation `posPartApprox δ (u - k)` of `(u - k)⁺`. -/
+/-- The chain rule for the smooth approximation {lean}`posPartApprox δ` applied to $`u - k` of
+$`(u - k)^+`. -/
 private theorem hasWeakFDerivOn_posPartApprox_comp (hp : p ≠ ∞) (k δ : ℝ)
     (u : W1p mu Omega p) :
     HasWeakFDerivOn mu Omega (fun x => posPartApprox δ (W1p.value u x - k))
@@ -697,8 +707,8 @@ private theorem hasWeakFDerivOn_posPartApprox_comp (hp : p ≠ ∞) (k δ : ℝ)
   have hF : ContDiff ℝ 1 F := (contDiff_posPartApprox δ).comp (contDiff_id.sub contDiff_const)
   simpa only [F, hderiv] using W1p.hasWeakFDerivOn_comp hp hF hM u
 
-/-- **For `1 ≤ p < ∞`, truncation above any real level is weakly differentiable**, with
-weak gradient `1_{u > k} ∇u`. -/
+/-- *For $`1 \le p < \infty`, truncation above any real level is weakly differentiable*, with
+weak gradient $`1_{u > k} \nabla u`. -/
 theorem W1p.hasWeakFDerivOn_posPartAbove (hp : p ≠ ∞) (k : ℝ) (u : W1p mu Omega p) :
     HasWeakFDerivOn mu Omega (fun x => max (W1p.value u x - k) 0)
       fun x => innerSL ℝ ({x | k < W1p.value u x}.indicator (⇑(W1p.gradient u)) x) := by
@@ -751,15 +761,15 @@ theorem W1p.hasWeakFDerivOn_posPartAbove (hp : p ≠ ∞) (k : ℝ) (u : W1p mu 
     (fun n => (hasWeakFDerivOn_posPartApprox_comp hp k (d n) u).mono hVΩ) hconv1
     (by simpa only [enorm_innerSL_sub, posPartAboveGradient] using hconv2)
 
-/-- **For `1 ≤ p < ∞`, the positive part of a Sobolev function is weakly differentiable**, with
-weak gradient `1_{u > 0} ∇u`. -/
+/-- *For $`1 \le p < \infty`, the positive part of a Sobolev function is weakly differentiable*,
+with weak gradient $`1_{u > 0} \nabla u`. -/
 theorem W1p.hasWeakFDerivOn_posPart (hp : p ≠ ∞) (u : W1p mu Omega p) :
     HasWeakFDerivOn mu Omega (fun x => max (W1p.value u x) 0)
       fun x => innerSL ℝ ({x | 0 < W1p.value u x}.indicator (⇑(W1p.gradient u)) x) := by
   simpa using W1p.hasWeakFDerivOn_posPartAbove hp 0 u
 
-/-- **For `1 ≤ p < ∞`, truncation above any level preserves `W^{1,p}(Ω)` whenever the
-truncated value is globally in `Lᵖ`.** Its weak gradient is `1_{u > k} ∇u`. -/
+/-- *For $`1 \le p < \infty`, truncation above any level preserves $`W^{1,p}(\Omega)` whenever the
+truncated value is globally in $`L^p`.* Its weak gradient is $`1_{u > k} \nabla u`. -/
 def W1p.posPartAboveOfMemLp (hp : p ≠ ∞) (k : ℝ) (u : W1p mu Omega p)
     (hmem : MemLp (fun x => max (W1p.value u x - k) 0) p (mu.restrict Omega)) :
     W1p mu Omega p :=
@@ -771,7 +781,7 @@ def W1p.posPartAboveOfMemLp (hp : p ≠ ∞) (k : ℝ) (u : W1p mu Omega p)
         rw [hx]
         rfl))
 
-/-- The value of `W1p.posPartAboveOfMemLp hp k u hmem` is `(u - k)⁺` almost everywhere. -/
+/-- The value of {lean}`W1p.posPartAboveOfMemLp hp k u hmem` is $`(u - k)^+` almost everywhere. -/
 @[simp]
 theorem W1p.value_posPartAboveOfMemLp_ae (hp : p ≠ ∞) (k : ℝ) (u : W1p mu Omega p)
     (hmem : MemLp (fun x => max (W1p.value u x - k) 0) p (mu.restrict Omega)) :
@@ -780,7 +790,7 @@ theorem W1p.value_posPartAboveOfMemLp_ae (hp : p ≠ ∞) (k : ℝ) (u : W1p mu 
   rw [W1p.posPartAboveOfMemLp, W1p.value_mk]
   exact MemLp.coeFn_toLp _
 
-/-- The weak gradient of an `Lᵖ` truncation `(u - k)⁺` is `1_{u > k} ∇u` almost
+/-- The weak gradient of an $`L^p` truncation $`(u - k)^+` is $`1_{u > k} \nabla u` almost
 everywhere. -/
 @[simp]
 theorem W1p.gradient_posPartAboveOfMemLp_ae (hp : p ≠ ∞) (k : ℝ) (u : W1p mu Omega p)
@@ -790,15 +800,15 @@ theorem W1p.gradient_posPartAboveOfMemLp_ae (hp : p ≠ ∞) (k : ℝ) (u : W1p 
   rw [W1p.posPartAboveOfMemLp, W1p.gradient_mk]
   exact MemLp.coeFn_toLp _
 
-/-- **For `1 ≤ p < ∞`, truncation above a nonnegative level preserves `W^{1,p}(Ω)`.**
-The value of `W1p.posPartAbove hp hk u` is `(u - k)⁺`, and its weak gradient is
-`1_{u > k} ∇u`. -/
+/-- *For $`1 \le p < \infty`, truncation above a nonnegative level preserves $`W^{1,p}(\Omega)`.*
+The value of {lean}`W1p.posPartAbove hp hk u` is $`(u - k)^+`, and its weak gradient is
+$`1_{u > k} \nabla u`. -/
 def W1p.posPartAbove (hp : p ≠ ∞) {k : ℝ} (hk : 0 ≤ k) (u : W1p mu Omega p) :
     W1p mu Omega p :=
   W1p.posPartAboveOfMemLp hp k u (W1p.memLp_posPartAbove hk u)
 
-/-- At a nonnegative level, the general `Lᵖ` truncation constructor agrees with
-`W1p.posPartAbove`, independently of the supplied `MemLp` proof. -/
+/-- At a nonnegative level, the general $`L^p` truncation constructor agrees with
+{name}`W1p.posPartAbove`, independently of the supplied {name}`MemLp` proof. -/
 @[simp]
 theorem W1p.posPartAboveOfMemLp_eq_posPartAbove (hp : p ≠ ∞) {k : ℝ} (hk : 0 ≤ k)
     (u : W1p mu Omega p)
@@ -806,7 +816,7 @@ theorem W1p.posPartAboveOfMemLp_eq_posPartAbove (hp : p ≠ ∞) {k : ℝ} (hk :
     W1p.posPartAboveOfMemLp hp k u hmem = W1p.posPartAbove hp hk u := by
   rfl
 
-/-- The value of `W1p.posPartAbove hp hk u` is `(u - k)⁺` almost everywhere. -/
+/-- The value of {lean}`W1p.posPartAbove hp hk u` is $`(u - k)^+` almost everywhere. -/
 @[simp]
 theorem W1p.value_posPartAbove_ae (hp : p ≠ ∞) {k : ℝ} (hk : 0 ≤ k)
     (u : W1p mu Omega p) :
@@ -814,7 +824,7 @@ theorem W1p.value_posPartAbove_ae (hp : p ≠ ∞) {k : ℝ} (hk : 0 ≤ k)
       fun x => max (W1p.value u x - k) 0 := by
   exact W1p.value_posPartAboveOfMemLp_ae hp k u (W1p.memLp_posPartAbove hk u)
 
-/-- The value of `(u - k)⁺` is the `Lᵖ` truncation of the value of `u` above `k`. -/
+/-- The value of $`(u - k)^+` is the $`L^p` truncation of the value of {lean}`u` above {lean}`k`. -/
 theorem W1p.value_posPartAbove (hp : p ≠ ∞) {k : ℝ} (hk : 0 ≤ k) (u : W1p mu Omega p) :
     W1p.value (W1p.posPartAbove hp hk u) = Lp.posPartAbove hk (W1p.value u) := by
   refine Lp.ext ?_
@@ -822,13 +832,13 @@ theorem W1p.value_posPartAbove (hp : p ≠ ∞) {k : ℝ} (hk : 0 ≤ k) (u : W1
     with x h₁ h₂
   rw [h₁, h₂]
 
-/-- The truncation `(u - k)⁺` is nonnegative almost everywhere. -/
+/-- The truncation $`(u - k)^+` is nonnegative almost everywhere. -/
 theorem W1p.value_posPartAbove_nonneg_ae (hp : p ≠ ∞) {k : ℝ} (hk : 0 ≤ k)
     (u : W1p mu Omega p) :
     ∀ᵐ x ∂mu.restrict Omega, 0 ≤ W1p.value (W1p.posPartAbove hp hk u) x :=
   (W1p.value_posPartAbove_ae hp hk u).mono fun _ hx ↦ hx ▸ le_max_right _ _
 
-/-- The weak gradient of `(u - k)⁺` is `1_{u > k} ∇u` almost everywhere. -/
+/-- The weak gradient of $`(u - k)^+` is $`1_{u > k} \nabla u` almost everywhere. -/
 @[simp]
 theorem W1p.gradient_posPartAbove_ae (hp : p ≠ ∞) {k : ℝ} (hk : 0 ≤ k)
     (u : W1p mu Omega p) :
@@ -836,9 +846,10 @@ theorem W1p.gradient_posPartAbove_ae (hp : p ≠ ∞) {k : ℝ} (hk : 0 ≤ k)
       {x | k < W1p.value u x}.indicator ⇑(W1p.gradient u) := by
   exact W1p.gradient_posPartAboveOfMemLp_ae hp k u (W1p.memLp_posPartAbove hk u)
 
-/-- **For `1 ≤ p < ∞`, the positive part `u⁺` of a Sobolev function is again in
-`W^{1,p}(Ω)`.**  Its value is Mathlib's `MeasureTheory.Lp.posPart` of the value of `u`, and its
-weak gradient is `1_{u > 0} ∇u` (`TauCeti.W1p.gradient_posPart_ae`). -/
+/-- *For $`1 \le p < \infty`, the positive part $`u^+` of a Sobolev function is again in
+$`W^{1,p}(\Omega)`.* Its value is Mathlib's {name}`MeasureTheory.Lp.posPart` of the value of
+{lean}`u`, and its weak gradient is $`1_{u > 0} \nabla u`
+({forward}`TauCeti.W1p.gradient_posPart_ae`). -/
 def W1p.posPart (hp : p ≠ ∞) (u : W1p mu Omega p) : W1p mu Omega p :=
   W1p.mk (Lp.posPart (W1p.value u)) ((memLp_posPartAboveGradient 0 u).toLp _)
     (((W1p.hasWeakFDerivOn_posPart hp u).congr_ae (Lp.coeFn_posPart _).symm).congr_ae_deriv (by
@@ -846,13 +857,13 @@ def W1p.posPart (hp : p ≠ ∞) (u : W1p mu Omega p) : W1p mu Omega p :=
       rw [hx]
       rfl))
 
-/-- The value of `W1p.posPart hp u` is the `Lᵖ` positive part of the value of `u`. -/
+/-- The value of {lean}`W1p.posPart hp u` is the $`L^p` positive part of the value of {lean}`u`. -/
 @[simp]
 theorem W1p.value_posPart (hp : p ≠ ∞) (u : W1p mu Omega p) :
     W1p.value (W1p.posPart hp u) = Lp.posPart (W1p.value u) :=
   W1p.value_mk _ _ _
 
-/-- The weak gradient of `u⁺` is `1_{u > 0} ∇u` almost everywhere. -/
+/-- The weak gradient of $`u^+` is $`1_{u > 0} \nabla u` almost everywhere. -/
 @[simp]
 theorem W1p.gradient_posPart_ae (hp : p ≠ ∞) (u : W1p mu Omega p) :
     ⇑(W1p.gradient (W1p.posPart hp u)) =ᵐ[mu.restrict Omega]
@@ -871,12 +882,12 @@ theorem W1p.posPartAbove_zero (hp : p ≠ ∞) (u : W1p mu Omega p) :
     Lp.coeFn_posPart (W1p.value u)] with x hx hy
   rw [hx, hy, sub_zero]
 
-/-- The positive part `u⁺` is nonnegative almost everywhere. -/
+/-- The positive part $`u^+` is nonnegative almost everywhere. -/
 theorem W1p.value_posPart_nonneg_ae (hp : p ≠ ∞) (u : W1p mu Omega p) :
     ∀ᵐ x ∂mu.restrict Omega, 0 ≤ W1p.value (W1p.posPart hp u) x :=
   W1p.posPartAbove_zero hp u ▸ W1p.value_posPartAbove_nonneg_ae hp le_rfl u
 
-/-- Truncating `(u - k)⁺` above a further level `l ≥ 0` truncates `u` above `k + l`. -/
+/-- Truncating $`(u - k)^+` above a further level $`l \ge 0` truncates {lean}`u` above $`k + l`. -/
 @[simp]
 theorem W1p.posPartAbove_posPartAbove (hp : p ≠ ∞) {k l : ℝ} (hk : 0 ≤ k) (hl : 0 ≤ l)
     (u : W1p mu Omega p) :
@@ -909,13 +920,14 @@ theorem W1p.posPart_zero (hp : p ≠ ∞) :
   refine W1p.posPart_eq_self_of_ae_nonneg hp ?_
   exact W1p.value_zero_ae.mono fun _ h => by rw [h, Pi.zero_apply]
 
-/-- Taking `W1p.posPart` is idempotent. -/
+/-- Taking {name}`W1p.posPart` is idempotent. -/
 @[simp]
 theorem W1p.posPart_posPart (hp : p ≠ ∞) (u : W1p mu Omega p) :
     W1p.posPart hp (W1p.posPart hp u) = W1p.posPart hp u := by
   simp [← W1p.posPartAbove_zero]
 
-/-- For `1 ≤ p < ∞`, the sum `u⁺ + (-u)⁺` has value `|W1p.value u|` almost everywhere on `Ω`. -/
+/-- For $`1 \le p < \infty`, the sum $`u^+ + (-u)^+` has value {lean}`|W1p.value u|` almost
+everywhere on $`\Omega`. -/
 theorem W1p.value_posPart_add_posPart_neg_ae (hp : p ≠ ∞) (u : W1p mu Omega p) :
     ⇑(W1p.value (W1p.posPart hp u + W1p.posPart hp (-u))) =ᵐ[mu.restrict Omega]
       fun x => |W1p.value u x| := by

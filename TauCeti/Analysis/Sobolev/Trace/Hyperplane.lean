@@ -15,30 +15,36 @@ import Mathlib.Analysis.Calculus.ContDiff.WithLp
 import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.Analysis.Normed.Operator.Extend
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Flat traces in `W^{1,p}`
+# Flat traces in $`W^{1,p}`
 
-For `1 ≤ p < ∞`, restriction to the hyperplane `{a} × E` extends uniquely to a bounded linear map
-`TauCeti.W1p.hyperplaneTrace hp a` from the weak Sobolev space `W^{1,p}(ℝ × E)` to `Lᵖ(E)`. The
-ambient product has its Euclidean norm, represented by `WithLp 2`. The trace agrees with
-restriction on test functions, has operator norm at most `p ^ (1 / p)`, and sends Sobolev
-convergence to convergence of boundary values. The construction uses the whole-space
-test-function density theorem and Mathlib's `LinearMap.extendOfNorm`.
+For $`1 \le p < \infty`, restriction to the hyperplane $`\{a\} \times E` extends uniquely to a
+bounded linear map {forward}`TauCeti.W1p.hyperplaneTrace` applied to $`hp` and $`a` from the weak
+Sobolev space $`W^{1,p}(\mathbb{R} \times E)` to $`L^p(E)`. The ambient product has its Euclidean
+norm, represented by {lean}`WithLp 2`. The trace agrees with restriction on test functions, has
+operator norm at most $`p^{1 / p}`, and sends Sobolev convergence to convergence of boundary values.
+The construction uses the whole-space test-function density theorem and Mathlib's
+{name}`LinearMap.extendOfNorm`.
 
-The estimate behind it is the `Lʳ` trace inequality for compactly supported `C¹` functions
-with values in a real normed space, `∫ ‖u(a, y)‖ʳ dy ≤ ∫_{x₁ > a} ((r - 1) ‖u‖ʳ + ‖Du‖ʳ)` for
-`1 ≤ r` (`TauCeti.integral_hyperplane_norm_rpow_le_integral_halfSpace`), obtained by integrating
-the one-dimensional estimate `ContDiff.norm_rpow_le_integral_Ioi` over the normal lines. For `r = 2`
-its right side is the `H¹` energy on the half-space, and for `r = 1` it is the `L¹` norm of the
-gradient there. For a test function, `TauCeti.integral_rpow_energy_eq_of_ae_eq` writes that right
-side as `(p - 1) ‖u‖ᵖ + ‖∇u‖ᵖ` in terms of `Lᵖ` norms.
+The estimate behind it is the $`L^r` trace inequality for compactly supported $`C^1` functions with
+values in a real normed space,
+$`\int \|u(a, y)\|^r \, dy \le \int_{x_1 > a} \left((r - 1) \|u\|^r + \|Du\|^r\right)` for
+$`1 \le r` ({forward}`TauCeti.integral_hyperplane_norm_rpow_le_integral_halfSpace`), obtained by
+integrating the one-dimensional estimate {name}`ContDiff.norm_rpow_le_integral_Ioi` over the normal
+lines. For $`r = 2` its right side is the $`H^1` energy on the half-space, and for $`r = 1` it is
+the $`L^1` norm of the gradient there. For a test function,
+{forward}`TauCeti.integral_rpow_energy_eq_of_ae_eq` writes that right side as
+$`(p - 1) \|u\|^p + \|\nabla u\|^p` in terms of $`L^p` norms.
 
 This flat trace is the local model for boundary conditions on strips and on smooth domains.
 No pointwise representative of an arbitrary Sobolev function is evaluated: agreement with
 classical restriction is first proved on the dense space of test functions.
 
-The proof follows L. C. Evans, *Partial Differential Equations*, Chapter 5, §5.5.
+The proof follows L. C. Evans, _Partial Differential Equations_, Chapter 5, §5.5.
 -/
 
 public section
@@ -84,9 +90,9 @@ private theorem rpow_energy_nonneg (u : WithLp 2 (ℝ × E) → G) {r : ℝ} (hr
     (Real.rpow_nonneg (norm_nonneg (fderiv ℝ u x)) _)
 
 omit [MeasurableSpace E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [BorelSpace E] in
-/-- **The one-dimensional trace estimate on a normal line.** For `1 ≤ r` and a compactly supported
-`C¹` function `u` on `ℝ × E`, `‖u(a, y)‖ʳ` is bounded by the integral of
-`(r - 1) ‖u‖ʳ + ‖Du‖ʳ` over the half-line `t > a` of the normal line through `(a, y)`. -/
+/-- *The one-dimensional trace estimate on a normal line.* For $`1 \le r` and a compactly supported
+$`C^1` function {lean}`u` on $`\mathbb{R} \times E`, $`\|u(a, y)\|^r` is bounded by the integral of
+$`(r - 1) \|u\|^r + \|Du\|^r` over the half-line $`t > a` of the normal line through $`(a, y)`. -/
 private theorem norm_rpow_le_integral_Ioi_energy [NormedSpace ℝ E]
     {u : WithLp 2 (ℝ × E) → G} (hu : ContDiff ℝ 1 u) (hsupp : HasCompactSupport u)
     (a : ℝ) {r : ℝ} (hr : 1 ≤ r) (y : E) :
@@ -117,10 +123,10 @@ private theorem norm_rpow_le_integral_Ioi_energy [NormedSpace ℝ E]
   simp only [hd t]
   gcongr
 
-/-- **The one-sided flat `Lʳ` trace inequality.** For `1 ≤ r` and a compactly supported `C¹`
-function `u` on `ℝ × E` with values in a real normed space, the integral of `‖u‖ʳ` over the
-hyperplane `{a} × E` is bounded by the integral of `(r - 1) ‖u‖ʳ + ‖Du‖ʳ` over the half-space
-`{x | a < x.fst}`. -/
+/-- *The one-sided flat $`L^r` trace inequality.* For $`1 \le r` and a compactly supported $`C^1`
+function {lean}`u` on $`\mathbb{R} \times E` with values in a real normed space, the integral of
+$`\|u\|^r` over the hyperplane $`\{a\} \times E` is bounded by the integral of
+$`(r - 1) \|u\|^r + \|Du\|^r` over the half-space {lean}`{x : WithLp 2 (ℝ × E) | a < x.fst}`. -/
 theorem integral_hyperplane_norm_rpow_le_integral_halfSpace
     {u : WithLp 2 (ℝ × E) → G} (hu : ContDiff ℝ 1 u) (hsupp : HasCompactSupport u)
     (a : ℝ) {r : ℝ} (hr : 1 ≤ r) :
@@ -155,9 +161,11 @@ theorem integral_hyperplane_norm_rpow_le_integral_halfSpace
           (MeasurableEquiv.toLp 2 (ℝ × E)).measurableEmbedding F
           {x | a < (WithLp.ofLp x).1}
 
-/-- **The flat `Lʳ` trace inequality.** For `1 ≤ r` and a compactly supported `C¹` function `u`
-on `ℝ × E` with values in a real normed space, the integral of `‖u‖ʳ` over the hyperplane
-`{a} × E` is bounded by the integral of `(r - 1) ‖u‖ʳ + ‖Du‖ʳ` over the whole space. -/
+/-- *The flat $`L^r` trace inequality.* For $`1 \le r` and a compactly supported $`C^1` function
+{lean}`u` on $`\mathbb{R} \times E` with values in a real normed space, the integral of $`\|u\|^r`
+over the hyperplane $`\{a\} \times E` is bounded by the integral of $`(r - 1) \|u\|^r + \|Du\|^r`
+over the whole space.
+-/
 theorem integral_hyperplane_norm_rpow_le_integral
     {u : WithLp 2 (ℝ × E) → G} (hu : ContDiff ℝ 1 u) (hsupp : HasCompactSupport u)
     (a : ℝ) {r : ℝ} (hr : 1 ≤ r) :
@@ -174,9 +182,10 @@ end Estimate
 variable {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
 omit [Fact (1 ≤ p)] in
-/-- If `V` and `G` represent `u` and its gradient `μ`-almost everywhere, the integral of the `Lᵖ`
-energy density `(p - 1) |u|ᵖ + ‖Du‖ᵖ` is `(p - 1) ‖V‖ᵖ + ‖G‖ᵖ`. With `μ` the volume restricted to
-a domain, this evaluates the right side of the flat trace inequality on test functions. -/
+/-- If {lean}`V` and {lean}`G` represent {lean}`u` and its gradient {lean}`μ`-almost everywhere, the
+integral of the $`L^p` energy density $`(p - 1) |u|^p + \|Du\|^p` is $`(p - 1) \|V\|^p + \|G\|^p`.
+With {lean}`μ` the volume restricted to a domain, this evaluates the right side of the flat trace
+inequality on test functions. -/
 theorem integral_rpow_energy_eq_of_ae_eq {F : Type*} [NormedAddCommGroup F]
     [InnerProductSpace ℝ F] [CompleteSpace F] [MeasurableSpace F] {μ : Measure F}
     (hp : p ≠ ∞) {u : F → ℝ} {V : Lp ℝ p μ} {G : Lp F p μ} (hV : V =ᵐ[μ] u)
@@ -196,8 +205,8 @@ theorem integral_rpow_energy_eq_of_ae_eq {F : Type*} [NormedAddCommGroup F]
     ← integral_congr_ae hv, ← integral_congr_ae hg, Lp.integral_norm_rpow_eq_norm_rpow hp0 hp,
     Lp.integral_norm_rpow_eq_norm_rpow hp0 hp]
 
-/-- On test functions, the `Lᵖ` norm of the restriction to `{a} × E` is at most `p ^ (1 / p)`
-times the `W^{1,p}` norm. -/
+/-- On test functions, the $`L^p` norm of the restriction to $`\{a\} \times E` is at most
+$`p^{1 / p}` times the $`W^{1,p}` norm. -/
 private theorem norm_hyperplaneTestFunction_le (hp : p ≠ ∞) (a : ℝ)
     (φ : 𝓓((⊤ : Opens (WithLp 2 (ℝ × E))), ℝ)) :
     ‖hyperplaneTestFunctionₗ p a φ‖ ≤
@@ -226,10 +235,11 @@ private theorem norm_hyperplaneTestFunction_le (hp : p ≠ ∞) (a : ℝ)
   exact Real.le_rpow_inv_mul_of_rpow_le hr (norm_nonneg _) (norm_nonneg _)
     (W1p.norm_value_le w) (W1p.norm_gradient_le w) key
 
-/-- The `Lᵖ` trace on the hyperplane `{a} × E` of a whole-space `W^{1,p}` function, defined as the
-unique continuous extension of restriction of test functions. It is characterized by
-`TauCeti.W1p.hyperplaneTrace_ofTestFunction_apply_ae` and `TauCeti.W1p.hyperplaneTrace_unique`.
-The exponent is finite because test functions are dense in `W^{1,p}` only for `p < ∞`. -/
+/-- The $`L^p` trace on the hyperplane $`\{a\} \times E` of a whole-space $`W^{1,p}` function,
+defined as the unique continuous extension of restriction of test functions. It is characterized by
+{forward}`TauCeti.W1p.hyperplaneTrace_ofTestFunction_apply_ae` and
+{forward}`TauCeti.W1p.hyperplaneTrace_unique`. The exponent is finite because test functions are
+dense in $`W^{1,p}` only for $`p < \infty`. -/
 def W1p.hyperplaneTrace (_hp : p ≠ ∞) (a : ℝ) :
     W1p (volume : Measure (WithLp 2 (ℝ × E))) ⊤ p →L[ℝ] Lp ℝ p (volume : Measure E) :=
   (hyperplaneTestFunctionₗ p a).extendOfNorm (W1p.ofTestFunctionₗ volume ⊤ p)
@@ -245,7 +255,7 @@ theorem W1p.hyperplaneTrace_ofTestFunction_apply_ae (hp : p ≠ ∞) (a : ℝ)
     ⟨p.toReal ^ p.toReal⁻¹, norm_hyperplaneTestFunction_le hp a⟩]
   exact (hyperplane_memLp p a φ).coeFn_toLp
 
-/-- The flat trace has norm at most `p ^ (1 / p)` times the whole-space `W^{1,p}` norm. -/
+/-- The flat trace has norm at most $`p^{1 / p}` times the whole-space $`W^{1,p}` norm. -/
 theorem W1p.norm_hyperplaneTrace_le (hp : p ≠ ∞) (a : ℝ)
     (u : W1p (volume : Measure (WithLp 2 (ℝ × E))) ⊤ p) :
     ‖W1p.hyperplaneTrace hp a u‖ ≤ p.toReal ^ p.toReal⁻¹ * ‖u‖ :=
@@ -253,7 +263,7 @@ theorem W1p.norm_hyperplaneTrace_le (hp : p ≠ ∞) (a : ℝ)
     (W1p.denseRange_ofTestFunctionₗ_top (mu := (volume : Measure (WithLp 2 (ℝ × E)))) (p := p) hp) _
     (norm_hyperplaneTestFunction_le hp a) u
 
-/-- The operator norm of the hyperplane trace is at most `p ^ (1 / p)`. -/
+/-- The operator norm of the hyperplane trace is at most $`p^{1 / p}`. -/
 theorem W1p.opNorm_hyperplaneTrace_le (hp : p ≠ ∞) (a : ℝ) :
     ‖W1p.hyperplaneTrace (E := E) (p := p) hp a‖ ≤ p.toReal ^ p.toReal⁻¹ :=
   LinearMap.opNorm_extendOfNorm_le (f := hyperplaneTestFunctionₗ p a)

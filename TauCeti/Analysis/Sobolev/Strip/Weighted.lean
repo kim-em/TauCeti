@@ -8,64 +8,79 @@ module
 public import TauCeti.Analysis.Sobolev.Strip.Cutoff
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
 import TauCeti.MeasureTheory.Function.LpSeminorm.Comp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weighted estimates for invertible first-order operators on the strip and the cylinder
 
-Let `p ≥ 1` and let `S` be a space of sections `ξ : ℝ × ℝ → V` over the strip `ℝ × [0, 1]` with
-jets in `Lᵖ`, invariant under multiplication by `C²` functions of `s`
-(`TauCeti.StripSobolev.IsCutoffInvariant`), and let `jetClosure p S` be the closure of its jets,
-a Sobolev space `W^{1,p}`. The two examples are the strip with boundary values in two subspaces
-`F₀` and `F₁`, such as totally real or Lagrangian subspaces
-(`TauCeti.StripSobolev.W1p F₀ F₁ p`), and the cylinder `ℝ × S¹`
-(`TauCeti.CylinderSobolev.W1p V p`). Let `D ξ = M (ξ, ∂s ξ, ∂t ξ)` be a first-order operator
-with an essentially bounded coefficient field `M`, realized from `jetClosure p S` to
-`Lᵖ(ℝ × [0, 1], W)` by `TauCeti.jetOperator p stripMeasure M`, and suppose that `D` is an
-isomorphism. For instance, the Cauchy–Riemann operator `∂s + J ∂t` of the strip with boundary
-values in two transverse Lagrangian subspaces is an isomorphism on `W^{1,2}`
-(`TauCeti.StripSobolev.isInvertible_cauchyRiemann`), and so is the stationary cylinder operator
-`∂s + i (∂t - S_t)` over a nondegenerate orbit (`TauCeti.Floer.stationarySobolevEquiv`), once
-identified with an operator of the form `jetOperator`. This file shows that the inverse of `D`
-stays bounded on spaces with exponential weights of small slope in `s`, and draws the consequence
-that the inverse decays exponentially away from the support of the data.
+Let $`p \ge 1` and let $`S` be a space of sections $`\xi : \mathbb{R} \times \mathbb{R} \to V` over
+the strip $`\mathbb{R} \times [0, 1]` with jets in $`L^p`, invariant under multiplication by $`C^2`
+functions of $`s` ({name}`TauCeti.StripSobolev.IsCutoffInvariant`), and let
+$`\operatorname{jetClosure}(p, S)` be the closure of its jets, a Sobolev space $`W^{1,p}`. The two
+examples are the strip with boundary values in two subspaces $`F_0` and $`F_1`, such as totally real
+or Lagrangian subspaces
+({name (scope := "TauCeti.Analysis.Sobolev.Strip.W1p")}`TauCeti.StripSobolev.W1p`), and the
+cylinder $`\mathbb{R} \times S^1`
+({name (scope := "TauCeti.Analysis.Sobolev.Cylinder.W1p")}`TauCeti.CylinderSobolev.W1p`). Let
+$`D \xi = M(\xi, \partial s\, \xi, \partial t\, \xi)` be a first-order operator with an essentially
+bounded coefficient field $`M`, realized from $`\operatorname{jetClosure}(p, S)` to
+$`L^p(\mathbb{R} \times [0, 1], W)` by {name}`TauCeti.jetOperator` applied to $`p`,
+{name}`TauCeti.StripSobolev.stripMeasure` and $`M`, and suppose that $`D` is an isomorphism. For
+instance, the Cauchy–Riemann operator $`\partial s + J \partial t` of the strip with boundary
+values in two transverse Lagrangian subspaces is an isomorphism on $`W^{1,2}`
+({name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.StripSobolev")}`TauCeti.StripSobolev.isInvertible_cauchyRiemann`),
+and so is the stationary cylinder operator $`\partial s + i (\partial t - S_t)` over a nondegenerate
+orbit
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Sobolev.Stationary")}`TauCeti.Floer.stationarySobolevEquiv`),
+once identified with an operator of the form {name (full := TauCeti.jetOperator)}`jetOperator`. This
+file shows that the inverse of $`D` stays bounded on spaces with exponential weights of small slope
+in $`s`, and draws the consequence that the inverse decays exponentially away from the support of
+the data.
 
-* **The weighted estimate.** There are `δ > 0` and `C` such that for every `C²` weight `w(s)`
-  with `w` and `w'` bounded and `|w'| ≤ δ w`, and every `ξ ∈ W^{1,p}`,
-  `‖w ξ‖_{W^{1,p}} ≤ C ‖w D ξ‖_{Lᵖ}`
-  (`TauCeti.StripSobolev.exists_pos_forall_norm_cutoffL_le`). Multiplication by `w` preserves
-  `W^{1,p}` (`TauCeti.StripSobolev.cutoffL`), and it commutes with `D` up to a zeroth-order
-  term: `D (w ξ) = w D ξ + w' M (0, ξ, 0)`. Since `|w'| ≤ δ w`, the error is at most `δ` times the
-  norm of `M` times `‖w ξ‖`, and for `δ` small against the norm of `D⁻¹` it is absorbed.
-* **Exponential decay of the inverse.** With the weights `w = e^{δ h}`, where
-  `h(s) = R arctan (±(s - a) / R)` is bounded with `|h'| ≤ 1` and increases away from `a`, the
-  weighted estimate becomes a decay estimate. There are `δ > 0` and `C` such that if `f ∈ Lᵖ`
-  vanishes for `s > a`, then for every `b ≥ a` the `Lᵖ` norm of the jet of `D⁻¹ f` over the part
-  `s ≥ b` of the strip is at most `C e^{-δ (b - a)} ‖f‖`; symmetrically, if `f` vanishes for
-  `s < a`, the same bound holds over the part `s ≤ b` for every `b ≤ a`, with `e^{-δ (a - b)}`
-  (`TauCeti.StripSobolev.exists_pos_forall_eLpNorm_inverse_restrict_le`). The constants do not
-  depend on `a`, `b` or `f`.
+* *The weighted estimate.* There are $`\delta > 0` and $`C` such that for every $`C^2` weight
+  $`w(s)` with $`w` and $`w'` bounded and $`|w'| \le \delta w`, and every $`\xi \in W^{1,p}`,
+  $`\|w \xi\|_{W^{1,p}} \le C \|w D \xi\|_{L^p}`
+  ({forward}`TauCeti.StripSobolev.exists_pos_forall_norm_cutoffL_le`). Multiplication by $`w`
+  preserves $`W^{1,p}` ({name}`TauCeti.StripSobolev.cutoffL`), and it commutes with $`D` up to a
+  zeroth-order term: $`D(w \xi) = w D \xi + w' M(0, \xi, 0)`. Since $`|w'| \le \delta w`, the error
+  is at most $`\delta` times the norm of $`M` times $`\|w \xi\|`, and for $`\delta` small against
+  the norm of $`D^{-1}` it is absorbed.
+* *Exponential decay of the inverse.* With the weights $`w = e^{\delta h}`, where
+  $`h(s) = R \arctan(\pm(s - a) / R)` is bounded with $`|h'| \le 1` and increases away from $`a`,
+  the weighted estimate becomes a decay estimate. There are $`\delta > 0` and $`C` such that if
+  $`f \in L^p` vanishes for $`s > a`, then for every $`b \ge a` the $`L^p` norm of the jet of
+  $`D^{-1} f` over the part $`s \ge b` of the strip is at most $`C e^{-\delta (b - a)} \|f\|`;
+  symmetrically, if $`f` vanishes for $`s < a`, the same bound holds over the part $`s \le b` for
+  every $`b \le a`, with $`e^{-\delta (a - b)}`
+  ({forward}`TauCeti.StripSobolev.exists_pos_forall_eLpNorm_inverse_restrict_le`). The constants do
+  not depend on $`a`, $`b` or $`f`.
 
-The operator need not be translation invariant: only its invertibility and the essential
-boundedness of `M` enter, and the boundary conditions, or the periodicity in `t`, are part of the
-domain `jetClosure p S`. Splitting `f` into its pieces on the bands `[j, j + 1] × [0, 1]`, the
-decay estimate controls the jet of `D⁻¹ f` on `[k, k + 1] × [0, 1]` by the pieces of `f` with
-weights `e^{-δ |k - j|}`, which are summable in `j`. This is how the inverse on one Sobolev space
-is compared, band by band along the strip or the cylinder, with norms that are local in `s`.
+The operator need not be translation invariant: only its invertibility and the essential boundedness
+of $`M` enter, and the boundary conditions, or the periodicity in $`t`, are part of the domain
+$`\operatorname{jetClosure}(p, S)`. Splitting $`f` into its pieces on the bands
+$`[j, j + 1] \times [0, 1]`, the decay estimate controls the jet of $`D^{-1} f` on
+$`[k, k + 1] \times [0, 1]` by the pieces of $`f` with weights $`e^{-\delta |k - j|}`, which are
+summable in $`j`. This is how the inverse on one Sobolev space is compared, band by band along the
+strip or the cylinder, with norms that are local in $`s`.
 
 ## Main results
 
-* `TauCeti.StripSobolev.exists_pos_forall_norm_cutoffL_le`: the inverse of an invertible
-  first-order operator on `jetClosure p S` is bounded for weights of small logarithmic slope.
-* `TauCeti.StripSobolev.exists_pos_forall_eLpNorm_inverse_restrict_le`: the inverse decays
+* {forward}`TauCeti.StripSobolev.exists_pos_forall_norm_cutoffL_le`: the inverse of an invertible
+  first-order operator on $`\operatorname{jetClosure}(p, S)` is bounded for weights of small
+  logarithmic slope.
+* {forward}`TauCeti.StripSobolev.exists_pos_forall_eLpNorm_inverse_restrict_le`: the inverse decays
   exponentially away from the support of the data, towards both ends of the strip.
 
 ## References
 
 * J. M. Combes and L. Thomas, *Asymptotic behaviour of eigenfunctions for multiparticle
-  Schrödinger operators*, Comm. Math. Phys. **34** (1973), 251–270, for the method of conjugating
+  Schrödinger operators*, Comm. Math. Phys. *34* (1973), 251–270, for the method of conjugating
   an invertible operator by exponential weights of small slope.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
-  Math. Ser. 7 (1999), Lecture 2, on the operators `∂s + J₀ ∂t + S(s, t)` on the cylinder.
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
+  Math. Ser. 7 (1999), Lecture 2, on the operators $`\partial s + J_0 \partial t + S(s, t)` on the
+  cylinder.
 -/
 
 public section
@@ -84,8 +99,8 @@ variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
 /-! ### Multiplication by a weight -/
 
-/-- If `|w'| ≤ δ w` at a point, the jet `w v` is controlled by the jet of `w ξ`:
-`‖w v‖ ≤ (1 + δ) ‖cutoffCoeff V w z v‖`. -/
+/-- If $`|w'| \le \delta w` at a point, the jet $`w v` is controlled by the jet of $`w \xi`:
+{lean}`‖w z.1 • v‖ ≤ (1 + δ) * ‖cutoffCoeff V w z v‖`. -/
 private theorem norm_smul_le_mul_norm_cutoffCoeff {w : ℝ → ℝ} {δ : ℝ} (hδ : 0 ≤ δ)
     {z : ℝ × ℝ} (hw : |deriv w z.1| ≤ δ * w z.1) (v : V × V × V) :
     ‖w z.1 • v‖ ≤ (1 + δ) * ‖cutoffCoeff V w z v‖ := by
@@ -116,9 +131,9 @@ private theorem norm_smul_le_mul_norm_cutoffCoeff {w : ℝ → ℝ} {δ : ℝ} (
       _ = (1 + δ) * ‖x‖ := by ring
   · rw [Prod.smul_snd, Prod.smul_snd]; exact h₃.trans hx₀
 
-/-- **Commuting the operator past a weight.** If `|w'| ≤ δ w`, the operator `D` of `M` applied
-to `w ξ` differs from `w D ξ` by at most `δ` times the essential supremum of `M` times the norm of
-`w ξ`: the difference is `w' M (0, ξ, 0)`. -/
+/-- *Commuting the operator past a weight.* If $`|w'| \le \delta w`, the operator $`D` of {lean}`M`
+applied to $`w \xi` differs from $`w D \xi` by at most {lean}`δ` times the essential supremum of
+{lean}`M` times the norm of $`w \xi`: the difference is $`w' M (0, \xi, 0)`. -/
 private theorem norm_jetOperator_cutoffL_sub_le (hM : MemLp M ∞ stripMeasure) {w : ℝ → ℝ}
     (hw : ContDiff ℝ 2 w) {B : ℝ} (hwB : ∀ s, |w s| ≤ B) (hw'B : ∀ s, |deriv w s| ≤ B)
     {δ : ℝ} (hδ : 0 ≤ δ) (hwδ : ∀ s, |deriv w s| ≤ δ * w s) (y : jetClosure p S) :
@@ -154,11 +169,12 @@ private theorem norm_jetOperator_cutoffL_sub_le (hM : MemLp M ∞ stripMeasure) 
 
 /-! ### The weighted estimate -/
 
-/-- **The weighted estimate for an invertible first-order operator.** If the operator `D` of an
-essentially bounded coefficient field `M` is an isomorphism from `W^{1,p} = jetClosure p S` onto
-`Lᵖ`, there are `δ > 0` and `C ≥ 0` such that for every `C²` weight `w(s)` with `w` and `w'`
-bounded and `|w'| ≤ δ w`, and every `ξ ∈ W^{1,p}`, the jet of `w ξ` is bounded by `C` times the
-norm of `w D ξ`, the operator of the coefficient field `w(s) M`. -/
+/-- *The weighted estimate for an invertible first-order operator.* If the operator $`D` of an
+essentially bounded coefficient field {lean}`M` is an isomorphism from
+$`W^{1,p} = \operatorname{jetClosure}(p, S)` onto $`L^p`, there are $`\delta > 0` and $`C \ge 0`
+such that for every $`C^2` weight $`w(s)` with $`w` and $`w'` bounded and $`|w'| \le \delta w`, and
+every $`\xi \in W^{1,p}`, the jet of $`w \xi` is bounded by $`C` times the norm of $`w D \xi`, the
+operator of the coefficient field $`w(s) M`. -/
 theorem exists_pos_forall_norm_cutoffL_le (hM : MemLp M ∞ stripMeasure)
     (hD : ((jetOperator p stripMeasure M).comp (jetClosure p S).subtypeL).IsInvertible) :
     ∃ δ > 0, ∃ C ≥ 0, ∀ {w : ℝ → ℝ} (hw : ContDiff ℝ 2 w) {B : ℝ} (hwB : ∀ s, |w s| ≤ B)
@@ -193,8 +209,9 @@ theorem exists_pos_forall_norm_cutoffL_le (hM : MemLp M ∞ stripMeasure)
 
 /-! ### Exponential decay of the inverse -/
 
-/-- The exponential weight `e^{δ h(s)}` with exponent `h(s) = R arctan (ε (s - a) / R)`, which is
-bounded and has slope at most `|ε|`. -/
+/-- The exponential weight $`e^{\delta h(s)}` with exponent
+$`h(s) = R \arctan(\varepsilon (s - a) / R)`, which is bounded and has slope at most
+$`|\varepsilon|`. -/
 private def arctanWeight (δ R ε a s : ℝ) : ℝ :=
   Real.exp (δ * (R * arctan (ε * (s - a) / R)))
 
@@ -205,7 +222,8 @@ private theorem contDiff_arctanWeight (δ R ε a : ℝ) : ContDiff ℝ 2 (arctan
   Real.contDiff_exp.comp (contDiff_const.mul (contDiff_const.mul
     (((contDiff_const.mul (contDiff_id.sub contDiff_const)).div_const R).arctan)))
 
-/-- For `|ε| = 1` the weight has logarithmic slope at most `δ`: `|w'| ≤ δ w`. -/
+/-- For $`|\varepsilon| = 1` the weight has logarithmic slope at most {lean}`δ`:
+$`|w'| \le \delta w`. -/
 private theorem abs_deriv_arctanWeight_le {δ R ε : ℝ} (hδ : 0 ≤ δ) (hR : R ≠ 0) (hε : |ε| = 1)
     (a s : ℝ) : |deriv (arctanWeight δ R ε a) s| ≤ δ * arctanWeight δ R ε a s := by
   have hh : HasDerivAt (fun s ↦ R * arctan (ε * (s - a) / R))
@@ -222,19 +240,20 @@ private theorem abs_deriv_arctanWeight_le {δ R ε : ℝ} (hδ : 0 ≤ δ) (hR :
       ≤ Real.exp (δ * (R * arctan (ε * (s - a) / R))) * (δ * 1) := by gcongr
     _ = δ * Real.exp (δ * (R * arctan (ε * (s - a) / R))) := by ring
 
-/-- The weight is at most `e^{δ R π / 2}`. -/
+/-- The weight is at most $`e^{\delta R \pi / 2}`. -/
 private theorem arctanWeight_le {δ R : ℝ} (hδ : 0 ≤ δ) (hR : 0 ≤ R) (ε a s : ℝ) :
     arctanWeight δ R ε a s ≤ Real.exp (δ * (R * (π / 2))) :=
   Real.exp_le_exp.2 (mul_le_mul_of_nonneg_left
     (mul_le_mul_of_nonneg_left (arctan_lt_pi_div_two _).le hR) hδ)
 
-/-- The weight is at most `1` where `ε (s - a) ≤ 0`. -/
+/-- The weight is at most $`1` where $`\varepsilon (s - a) \le 0`. -/
 private theorem arctanWeight_le_one {δ R ε a s : ℝ} (hδ : 0 ≤ δ) (hR : 0 ≤ R)
     (hs : ε * (s - a) ≤ 0) : arctanWeight δ R ε a s ≤ 1 :=
   Real.exp_le_one_iff.2 (mul_nonpos_of_nonneg_of_nonpos hδ (mul_nonpos_of_nonneg_of_nonpos hR
     ((arctan_strictMono.monotone (div_nonpos_of_nonpos_of_nonneg hs hR)).trans_eq arctan_zero)))
 
-/-- With `R = max d 1`, the weight is at least `e^{δ π (d - 1) / 4}` where `ε (s - a) ≥ d`. -/
+/-- With {forward_lean}`R = max d 1`, the weight is at least $`e^{\delta \pi (d - 1) / 4}` where
+$`\varepsilon (s - a) \ge d`. -/
 private theorem exp_le_arctanWeight {δ ε a s d : ℝ} (hδ : 0 ≤ δ) (hd : 0 ≤ d)
     (hs : d ≤ ε * (s - a)) :
     Real.exp (δ * (π / 4 * (d - 1))) ≤ arctanWeight δ (max d 1) ε a s := by
@@ -247,9 +266,9 @@ private theorem exp_le_arctanWeight {δ ε a s d : ℝ} (hδ : 0 ≤ δ) (hd : 0
     nlinarith [pi_pos]
   · nlinarith [pi_pos, mul_nonneg hR.le (arctan_nonneg.2 (div_nonneg hd hR.le))]
 
-/-- **From the weighted estimate to a decay estimate.** If `|w'| ≤ δ w` and `w ≥ c > 0` on a
-measurable set `T`, the `Lᵖ` norm of the jet of `ξ` over `T` is at most `(1 + δ) / c` times the
-norm of `w ξ`. -/
+/-- *From the weighted estimate to a decay estimate.* If $`|w'| \le \delta w` and $`w \ge c > 0` on
+a measurable set {lean}`T`, the $`L^p` norm of the jet of $`\xi` over {lean}`T` is at most
+$`(1 + \delta) / c` times the norm of $`w \xi`. -/
 private theorem eLpNorm_restrict_le_of_le {w : ℝ → ℝ} (hw : ContDiff ℝ 2 w) {B : ℝ}
     (hwB : ∀ s, |w s| ≤ B) (hw'B : ∀ s, |deriv w s| ≤ B) {δ : ℝ} (hδ : 0 ≤ δ)
     (hwδ : ∀ s, |deriv w s| ≤ δ * w s) {T : Set (ℝ × ℝ)} (hT : MeasurableSet T) {c : ℝ}
@@ -271,7 +290,7 @@ private theorem eLpNorm_restrict_le_of_le {w : ℝ → ℝ} (hw : ContDiff ℝ 2
   gcongr
   exact Measure.restrict_le_self
 
-/-- If `0 < w ≤ 1` wherever `D ξ` does not vanish, then `‖w D ξ‖ ≤ ‖D ξ‖`. -/
+/-- If $`0 < w \le 1` wherever $`D \xi` does not vanish, then $`\|w D \xi\| \le \|D \xi\|`. -/
 private theorem norm_jetOperator_smul_le (hM : MemLp M ∞ stripMeasure) {w : ℝ → ℝ}
     (hw : Continuous w) {B : ℝ} (hwB : ∀ s, |w s| ≤ B) (hw₀ : ∀ s, 0 < w s)
     (y : Lp (V × V × V) p stripMeasure)
@@ -288,9 +307,9 @@ private theorem norm_jetOperator_smul_le (hM : MemLp M ∞ stripMeasure) {w : �
   · rw [h₃ hz, norm_zero, mul_zero]
   · exact mul_le_of_le_one_left (norm_nonneg _) (not_lt.1 hz)
 
-/-- The core of the decay estimate, along the direction `ε = ±1`: if `f` vanishes where
-`ε (s - a) > 0`, the jet of `D⁻¹ f` over the part `ε (s - a) ≥ d` of the strip is
-exponentially small in `d`. -/
+/-- The core of the decay estimate, along the direction $`\varepsilon = \pm1`: if $`f` vanishes
+where $`\varepsilon (s - a) > 0`, the jet of $`D^{-1} f` over the part $`\varepsilon (s - a) \ge d`
+of the strip is exponentially small in $`d`. -/
 private theorem exists_pos_forall_eLpNorm_inverse_restrict_le_of_abs_eq_one
     (hM : MemLp M ∞ stripMeasure)
     (hD : ((jetOperator p stripMeasure M).comp (jetClosure p S).subtypeL).IsInvertible) :
@@ -340,14 +359,14 @@ private theorem exists_pos_forall_eLpNorm_inverse_restrict_le_of_abs_eq_one
           show -(δ * (π / 4 * (d - 1))) = δ * (π / 4) + -(δ * (π / 4) * d) by ring, Real.exp_add]
         ring
 
-/-- **Exponential decay of the inverse of an invertible first-order operator.**
-If the operator `D` of an essentially bounded coefficient field `M` is an isomorphism from
-`W^{1,p}` onto `Lᵖ`, there are `δ > 0` and `C ≥ 0` such that for all `f ∈ Lᵖ` and `a ≤ b`:
+/-- *Exponential decay of the inverse of an invertible first-order operator.* If the operator $`D`
+of an essentially bounded coefficient field {lean}`M` is an isomorphism from $`W^{1,p}` onto $`L^p`,
+there are $`\delta > 0` and $`C \ge 0` such that for all $`f \in L^p` and $`a \le b`:
 
-* if `f` vanishes almost everywhere where `s > a`, the jet of `D⁻¹ f` has `Lᵖ` norm at most
-  `C e^{-δ (b - a)} ‖f‖` over the part `s ≥ b` of the strip;
-* if `f` vanishes almost everywhere where `s < b`, the jet of `D⁻¹ f` has `Lᵖ` norm at most
-  `C e^{-δ (b - a)} ‖f‖` over the part `s ≤ a` of the strip. -/
+* if $`f` vanishes almost everywhere where $`s > a`, the jet of $`D^{-1} f` has $`L^p` norm at most
+  $`C e^{-\delta (b - a)} \|f\|` over the part $`s \ge b` of the strip;
+* if $`f` vanishes almost everywhere where $`s < b`, the jet of $`D^{-1} f` has $`L^p` norm at most
+  $`C e^{-\delta (b - a)} \|f\|` over the part $`s \le a` of the strip. -/
 theorem exists_pos_forall_eLpNorm_inverse_restrict_le (hM : MemLp M ∞ stripMeasure)
     (hD : ((jetOperator p stripMeasure M).comp (jetClosure p S).subtypeL).IsInvertible) :
     ∃ δ > 0, ∃ C ≥ 0, ∀ (f : Lp W p stripMeasure) {a b : ℝ}, a ≤ b →

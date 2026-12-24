@@ -11,6 +11,8 @@ public import TauCeti.Analysis.Calculus.IteratedGradient.Pullback
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Basic
 import TauCeti.MeasureTheory.Function.Lp.Norm
 
+set_option doc.verso true
+
 /-!
 # Affine scaling of Sobolev seminorms
 
@@ -20,7 +22,7 @@ exponent.
 
 ## References
 
-* P. G. Ciarlet, *The Finite Element Method for Elliptic Problems*, §3.1.
+* P. G. Ciarlet, _The Finite Element Method for Elliptic Problems_, §3.1.
 -/
 
 public section

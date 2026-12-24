@@ -12,45 +12,49 @@ import TauCeti.Analysis.SpecialFunctions.Trigonometric.Deriv
 import TauCeti.Analysis.Sobolev.Poincare.SharpConstant
 import TauCeti.Analysis.Sobolev.W1p.Interval.AbsolutelyContinuous
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Wirtinger
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The sharp Poincaré–Friedrichs constant of an interval with one Dirichlet endpoint
 
-On a bounded interval `(a, b)` of length `L = b - a`, every `u ∈ H¹(a, b)` vanishing at `a`
+On a bounded interval $`(a, b)` of length $`L = b - a`, every $`u \in H^1(a, b)` vanishing at $`a`
 satisfies
 
-`(π / (2 L))² ‖u‖²_{L²(a,b)} ≤ ‖u'‖²_{L²(a,b)}`,
+$`(\pi / (2 L))^2 \|u\|^2_{L^2(a,b)} \le \|u'\|^2_{L^2(a,b)}`,
 
-and the constant is attained by `u(t) = sin (π (t - a) / (2 L))`. So the optimal constant `C` in
-the Poincaré–Friedrichs inequality `‖u‖_{L²} ≤ C ‖u'‖_{L²}` on `H¹_{{a}}(a, b)` is `2 L / π`, below
-the constant `L` that holds for every exponent
-(`TauCeti.W1p.norm_value_le_mul_norm_gradient_of_intervalTraceL_fst_eq_zero`). The same holds with
-the roles of the endpoints exchanged, the extremal function being `cos (π (t - a) / (2 L))`. The
-constant `(π / (2 L))²` is the first eigenvalue of `-u''` with `u(a) = 0`, `u'(b) = 0`; it lies
-between the Neumann value `0` and the Dirichlet value `(π / L)²`
-(`TauCeti.PDE.isGreatest_mul_norm_value_sq_le_energyFormH1_intervalDomain`).
+and the constant is attained by $`u(t) = \sin (\pi (t - a) / (2 L))`. So the optimal constant $`C`
+in the Poincaré–Friedrichs inequality $`\|u\|_{L^2} \le C \|u'\|_{L^2}` on $`H^1_{\{a\}}(a, b)` is
+$`2 L / \pi`, below the constant $`L` that holds for every exponent
+({name}`TauCeti.W1p.norm_value_le_mul_norm_gradient_of_intervalTraceL_fst_eq_zero`). The same holds
+with the roles of the endpoints exchanged, the extremal function being
+$`\cos (\pi (t - a) / (2 L))`. The constant $`(\pi / (2 L))^2` is the first eigenvalue of $`-u''`
+with $`u(a) = 0`, $`u'(b) = 0`; it lies between the Neumann value $`0` and the Dirichlet value
+$`(\pi / L)^2`
+({name (scope := "TauCeti.Analysis.PDE.Spectrum.Interval.Basic")}`TauCeti.PDE.isGreatest_mul_norm_value_sq_le_energyFormH1_intervalDomain`).
 
 The inequality is Wirtinger's inequality for the absolutely continuous representative
-(`AbsolutelyContinuousOnInterval.mul_integral_sq_le_integral_deriv_sq_of_eq_zero_left`), whose
-derivative is the weak gradient almost everywhere. Its optimality comes from the explicit
-extremal functions, whose norms are computed from `∫ sin² = ∫ cos² = L / 2` over a quarter
-period.
+({name}`AbsolutelyContinuousOnInterval.mul_integral_sq_le_integral_deriv_sq_of_eq_zero_left`), whose
+derivative is the weak gradient almost everywhere. Its optimality comes from the explicit extremal
+functions, whose norms are computed from $`\int \sin^2 = \int \cos^2 = L / 2` over a quarter period.
 
 ## Main declarations
 
-* `TauCeti.W1p.mul_norm_value_sq_le_norm_gradient_sq_of_intervalTraceL_fst_eq_zero` and
-  `TauCeti.W1p.mul_norm_value_sq_le_norm_gradient_sq_of_intervalTraceL_snd_eq_zero`: the
-  inequality on `H¹(a, b)` for classes vanishing at `a`, respectively at `b`.
-* `TauCeti.W1p.isGreatest_mul_norm_value_sq_le_norm_gradient_sq_singleton_left` and
-  `TauCeti.W1p.isGreatest_mul_norm_value_sq_le_norm_gradient_sq_singleton_right`: `(π / (2 L))²`
-  is the best constant in `C ‖u‖² ≤ ‖u'‖²` on `H¹_{{a}}(a, b)` and on `H¹_{{b}}(a, b)`.
-* `TauCeti.W1p.isLeast_norm_value_le_mul_norm_gradient_singleton_left` and
-  `TauCeti.W1p.isLeast_norm_value_le_mul_norm_gradient_singleton_right`: `2 L / π` is the optimal
-  Poincaré–Friedrichs constant on these spaces.
+* {forward}`TauCeti.W1p.mul_norm_value_sq_le_norm_gradient_sq_of_intervalTraceL_fst_eq_zero` and
+  {forward}`TauCeti.W1p.mul_norm_value_sq_le_norm_gradient_sq_of_intervalTraceL_snd_eq_zero`: the
+  inequality on $`H^1(a, b)` for classes vanishing at $`a`, respectively at $`b`.
+* {forward}`TauCeti.W1p.isGreatest_mul_norm_value_sq_le_norm_gradient_sq_singleton_left` and
+  {forward}`TauCeti.W1p.isGreatest_mul_norm_value_sq_le_norm_gradient_sq_singleton_right`:
+  $`(\pi / (2 L))^2` is the best constant in $`C \|u\|^2 \le \|u'\|^2` on $`H^1_{\{a\}}(a, b)` and
+  on $`H^1_{\{b\}}(a, b)`.
+* {forward}`TauCeti.W1p.isLeast_norm_value_le_mul_norm_gradient_singleton_left` and
+  {forward}`TauCeti.W1p.isLeast_norm_value_le_mul_norm_gradient_singleton_right`: $`2 L / \pi` is
+  the optimal Poincaré–Friedrichs constant on these spaces.
 
 ## References
 
-* H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*, §8.4,
+* H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_, §8.4,
   Example 5 (a boundary condition at one endpoint only) and §8.6 (the Sturm–Liouville problem).
 -/
 
@@ -65,9 +69,9 @@ namespace TauCeti.W1p
 
 variable {a b : ℝ}
 
-/-- **The sharp Poincaré–Friedrichs inequality on an interval, vanishing at `a`.** If the
-continuous representative of `u ∈ H¹(a, b)` vanishes at `a`, then
-`(π / (2 (b - a)))² ‖u‖²_{L²(a,b)} ≤ ‖u'‖²_{L²(a,b)}`. -/
+/-- *The sharp Poincaré–Friedrichs inequality on an interval, vanishing at {lean}`a`.* If the
+continuous representative of $`u \in H^1(a, b)` vanishes at {lean}`a`, then
+$`(\pi / (2 (b - a)))^2 \|u\|^2_{L^2(a,b)} \le \|u'\|^2_{L^2(a,b)}`. -/
 theorem mul_norm_value_sq_le_norm_gradient_sq_of_intervalTraceL_fst_eq_zero (hab : a < b)
     {u : W1p volume ⟨Ioo a b, isOpen_Ioo⟩ 2} (hu : (intervalTraceL hab u).1 = 0) :
     (π / (2 * (b - a))) ^ 2 * ‖value u‖ ^ 2 ≤ ‖gradient u‖ ^ 2 := by
@@ -79,9 +83,9 @@ theorem mul_norm_value_sq_le_norm_gradient_sq_of_intervalTraceL_fst_eq_zero (hab
   rw [projIcc_left]
   rwa [intervalTraceL_apply] at hu
 
-/-- **The sharp Poincaré–Friedrichs inequality on an interval, vanishing at `b`.** If the
-continuous representative of `u ∈ H¹(a, b)` vanishes at `b`, then
-`(π / (2 (b - a)))² ‖u‖²_{L²(a,b)} ≤ ‖u'‖²_{L²(a,b)}`. -/
+/-- *The sharp Poincaré–Friedrichs inequality on an interval, vanishing at {lean}`b`.* If the
+continuous representative of $`u \in H^1(a, b)` vanishes at {lean}`b`, then
+$`(\pi / (2 (b - a)))^2 \|u\|^2_{L^2(a,b)} \le \|u'\|^2_{L^2(a,b)}`. -/
 theorem mul_norm_value_sq_le_norm_gradient_sq_of_intervalTraceL_snd_eq_zero (hab : a < b)
     {u : W1p volume ⟨Ioo a b, isOpen_Ioo⟩ 2} (hu : (intervalTraceL hab u).2 = 0) :
     (π / (2 * (b - a))) ^ 2 * ‖value u‖ ^ 2 ≤ ‖gradient u‖ ^ 2 := by
@@ -95,8 +99,8 @@ theorem mul_norm_value_sq_le_norm_gradient_sq_of_intervalTraceL_snd_eq_zero (hab
 
 /-! ### Optimality of the constant -/
 
-/-- The class of `sin (π (t - a) / (2 (b - a)))` lies in `H¹_{{a}}(a, b)`, is nonzero, and has
-`‖u'‖² = (π / (2 (b - a)))² ‖u‖²`. -/
+/-- The class of $`\sin (\pi (t - a) / (2 (b - a)))` lies in $`H^1_{\{a\}}(a, b)`, is nonzero, and
+has $`\|u'\|^2 = (\pi / (2 (b - a)))^2 \|u\|^2`. -/
 private theorem exists_mem_singleton_left_norm_gradient_sq_eq (hab : a < b) :
     ∃ u ∈ w1pVanishingOnSubmodule volume ⟨Ioo a b, isOpen_Ioo⟩ 2 {a},
       0 < ‖value u‖ ^ 2 ∧ ‖gradient u‖ ^ 2 = (π / (2 * (b - a))) ^ 2 * ‖value u‖ ^ 2 := by
@@ -116,8 +120,8 @@ private theorem exists_mem_singleton_left_norm_gradient_sq_eq (hab : a < b) :
       mul_pow]
     rw [intervalIntegral.integral_const_mul, hc, hs]
 
-/-- The class of `cos (π (t - a) / (2 (b - a)))` lies in `H¹_{{b}}(a, b)`, is nonzero, and has
-`‖u'‖² = (π / (2 (b - a)))² ‖u‖²`. -/
+/-- The class of $`\cos (\pi (t - a) / (2 (b - a)))` lies in $`H^1_{\{b\}}(a, b)`, is nonzero, and
+has $`\|u'\|^2 = (\pi / (2 (b - a)))^2 \|u\|^2`. -/
 private theorem exists_mem_singleton_right_norm_gradient_sq_eq (hab : a < b) :
     ∃ u ∈ w1pVanishingOnSubmodule volume ⟨Ioo a b, isOpen_Ioo⟩ 2 {b},
       0 < ‖value u‖ ^ 2 ∧ ‖gradient u‖ ^ 2 = (π / (2 * (b - a))) ^ 2 * ‖value u‖ ^ 2 := by
@@ -139,9 +143,9 @@ private theorem exists_mem_singleton_right_norm_gradient_sq_eq (hab : a < b) :
       neg_sq, mul_pow]
     rw [intervalIntegral.integral_const_mul, hc, hs]
 
-/-- **The sharp Poincaré–Friedrichs inequality on `H¹_{{a}}(a, b)`, Rayleigh form.** The best
-constant `C` with `C ‖u‖²_{L²} ≤ ‖u'‖²_{L²}` for every `u ∈ H¹(a, b)` vanishing at `a` is
-`(π / (2 (b - a)))²`, attained by `sin (π (t - a) / (2 (b - a)))`. -/
+/-- *The sharp Poincaré–Friedrichs inequality on $`H^1_{\{a\}}(a, b)`, Rayleigh form.* The best
+constant $`C` with $`C \|u\|^2_{L^2} \le \|u'\|^2_{L^2}` for every $`u \in H^1(a, b)` vanishing at
+{lean}`a` is $`(\pi / (2 (b - a)))^2`, attained by $`\sin (\pi (t - a) / (2 (b - a)))`. -/
 theorem isGreatest_mul_norm_value_sq_le_norm_gradient_sq_singleton_left (hab : a < b) :
     IsGreatest {C : ℝ | ∀ u ∈ w1pVanishingOnSubmodule volume ⟨Ioo a b, isOpen_Ioo⟩ 2 {a},
       C * ‖value u‖ ^ 2 ≤ ‖gradient u‖ ^ 2} ((π / (2 * (b - a))) ^ 2) := by
@@ -150,9 +154,9 @@ theorem isGreatest_mul_norm_value_sq_le_norm_gradient_sq_singleton_left (hab : a
     mul_norm_value_sq_le_norm_gradient_sq_of_intervalTraceL_fst_eq_zero hab
       (intervalTraceL_fst_eq_zero_of_mem_w1pVanishingOnSubmodule_singleton hab hv)) hu hu0 hgu
 
-/-- **The sharp Poincaré–Friedrichs inequality on `H¹_{{b}}(a, b)`, Rayleigh form.** The best
-constant `C` with `C ‖u‖²_{L²} ≤ ‖u'‖²_{L²}` for every `u ∈ H¹(a, b)` vanishing at `b` is
-`(π / (2 (b - a)))²`, attained by `cos (π (t - a) / (2 (b - a)))`. -/
+/-- *The sharp Poincaré–Friedrichs inequality on $`H^1_{\{b\}}(a, b)`, Rayleigh form.* The best
+constant $`C` with $`C \|u\|^2_{L^2} \le \|u'\|^2_{L^2}` for every $`u \in H^1(a, b)` vanishing at
+{lean}`b` is $`(\pi / (2 (b - a)))^2`, attained by $`\cos (\pi (t - a) / (2 (b - a)))`. -/
 theorem isGreatest_mul_norm_value_sq_le_norm_gradient_sq_singleton_right (hab : a < b) :
     IsGreatest {C : ℝ | ∀ u ∈ w1pVanishingOnSubmodule volume ⟨Ioo a b, isOpen_Ioo⟩ 2 {b},
       C * ‖value u‖ ^ 2 ≤ ‖gradient u‖ ^ 2} ((π / (2 * (b - a))) ^ 2) := by
@@ -161,8 +165,9 @@ theorem isGreatest_mul_norm_value_sq_le_norm_gradient_sq_singleton_right (hab : 
     mul_norm_value_sq_le_norm_gradient_sq_of_intervalTraceL_snd_eq_zero hab
       (intervalTraceL_snd_eq_zero_of_mem_w1pVanishingOnSubmodule_singleton hab hv)) hu hu0 hgu
 
-/-- **The optimal Poincaré–Friedrichs constant of `H¹_{{a}}(a, b)`.** The least `C ≥ 0` with
-`‖u‖_{L²} ≤ C ‖u'‖_{L²}` for every `u ∈ H¹(a, b)` vanishing at `a` is `2 (b - a) / π`. -/
+/-- *The optimal Poincaré–Friedrichs constant of $`H^1_{\{a\}}(a, b)`.* The least $`C \ge 0` with
+$`\|u\|_{L^2} \le C \|u'\|_{L^2}` for every $`u \in H^1(a, b)` vanishing at {lean}`a` is
+$`2 (b - a) / \pi`. -/
 theorem isLeast_norm_value_le_mul_norm_gradient_singleton_left (hab : a < b) :
     IsLeast {C : ℝ | 0 ≤ C ∧ ∀ u ∈ w1pVanishingOnSubmodule volume ⟨Ioo a b, isOpen_Ioo⟩ 2 {a},
       ‖value u‖ ≤ C * ‖gradient u‖} (2 * (b - a) / π) := by
@@ -172,8 +177,9 @@ theorem isLeast_norm_value_le_mul_norm_gradient_singleton_left (hab : a < b) :
     (fun v hv ↦ mul_norm_value_sq_le_norm_gradient_sq_of_intervalTraceL_fst_eq_zero hab
       (intervalTraceL_fst_eq_zero_of_mem_w1pVanishingOnSubmodule_singleton hab hv)) hu hu0 hgu
 
-/-- **The optimal Poincaré–Friedrichs constant of `H¹_{{b}}(a, b)`.** The least `C ≥ 0` with
-`‖u‖_{L²} ≤ C ‖u'‖_{L²}` for every `u ∈ H¹(a, b)` vanishing at `b` is `2 (b - a) / π`. -/
+/-- *The optimal Poincaré–Friedrichs constant of $`H^1_{\{b\}}(a, b)`.* The least $`C \ge 0` with
+$`\|u\|_{L^2} \le C \|u'\|_{L^2}` for every $`u \in H^1(a, b)` vanishing at {lean}`b` is
+$`2 (b - a) / \pi`. -/
 theorem isLeast_norm_value_le_mul_norm_gradient_singleton_right (hab : a < b) :
     IsLeast {C : ℝ | 0 ≤ C ∧ ∀ u ∈ w1pVanishingOnSubmodule volume ⟨Ioo a b, isOpen_Ioo⟩ 2 {b},
       ‖value u‖ ≤ C * ‖gradient u‖} (2 * (b - a) / π) := by

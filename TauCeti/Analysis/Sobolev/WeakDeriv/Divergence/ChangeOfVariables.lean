@@ -11,6 +11,8 @@ import TauCeti.Analysis.Distribution.TestFunction.LinearEquiv
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.Integral.Bochner.Affine
 
+set_option doc.verso true
+
 /-!
 # Changes of variables for weak divergence
 
@@ -91,8 +93,8 @@ theorem HasWeakDivergenceOn.pullback_continuousLinearEquiv (hu : HasWeakDivergen
       μ.integral_comp_linearMap (fun y ↦ ψ y * g y) (e : E →ₗ[ℝ] E)
   rw [hleft, hright, hu.integral_inner_gradient_eq_neg_integral_mul, smul_neg]
 
-/-- Under precomposition by a nonzero dilation of factor `r`, the weak divergence is
-precomposed by the dilation and multiplied by `r`. -/
+/-- Under precomposition by a nonzero dilation of factor {lean}`r`, the weak divergence is
+precomposed by the dilation and multiplied by {lean}`r`. -/
 theorem HasWeakDivergenceOn.comp_smul (hu : HasWeakDivergenceOn μ Ω u g)
     {r : ℝ} (hr : r ≠ 0) (hV : MapsTo (fun x : E ↦ r • x) V Ω) :
     HasWeakDivergenceOn μ V (fun x ↦ u (r • x)) (fun x ↦ r * g (r • x)) := by
@@ -112,8 +114,8 @@ theorem IsSolenoidalOn.pullback_continuousLinearEquiv (hu : IsSolenoidalOn μ Ω
   rw [isSolenoidalOn_iff_hasWeakDivergenceOn] at hu ⊢
   simpa only [Pi.zero_def] using hu.pullback_continuousLinearEquiv e hV
 
-/-- Orthogonal changes of coordinates preserve solenoidality. For an orthogonal map `e`,
-a field `u` in the original coordinates becomes `x ↦ e (u (e.symm x))`. -/
+/-- Orthogonal changes of coordinates preserve solenoidality. For an orthogonal map {lean}`e`,
+a field {lean}`u` in the original coordinates becomes {lean}`fun x ↦ e (u (e.symm x))`. -/
 theorem IsSolenoidalOn.pushforward_linearIsometryEquiv (hu : IsSolenoidalOn μ Ω u)
     (e : E ≃ₗᵢ[ℝ] E) (hV : MapsTo e.symm V Ω) : IsSolenoidalOn μ V (fun x ↦ e (u (e.symm x))) :=
   hu.pullback_continuousLinearEquiv e.symm.toContinuousLinearEquiv hV

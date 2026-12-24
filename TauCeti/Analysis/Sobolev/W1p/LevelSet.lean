@@ -12,40 +12,43 @@ import Mathlib.Algebra.Order.Group.PosPart
 import TauCeti.MeasureTheory.Function.EssSup.Basic
 import TauCeti.MeasureTheory.Function.Holder
 import TauCeti.MeasureTheory.Function.LpSeminorm.ChebyshevMarkov
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak gradients on level sets
 
-For `1 ≤ p < ∞`, the weak gradient of a Sobolev function vanishes almost everywhere on
+For $`1 \le p < \infty`, the weak gradient of a Sobolev function vanishes almost everywhere on
 each of its level sets. Consequently, the weak gradients of two Sobolev functions agree
 almost everywhere on the set where their values agree. In particular the weak gradient vanishes
 almost everywhere when the value is almost everywhere a constant multiple of an indicator
-(`TauCeti.W1p.ae_gradient_eq_zero_of_ae_eq_smul_indicator`).
+({forward}`TauCeti.W1p.ae_gradient_eq_zero_of_ae_eq_smul_indicator`).
 
 The level may be any real number, including on domains of infinite measure. These locality
 statements apply to measurable level sets, which need not contain any open set. They remove
 the ambiguity of truncation gradients at a threshold and support continuity of positive
 truncation in the Sobolev norm.
 
-If the superlevel sets `{u > l}`, `l > k`, have finite measure and `u > k` on a set of positive
-measure, then there are levels
-`lⱼ ≥ k`, each exceeded by `u` on a set of positive measure, along which the measure of
-`{u > lⱼ, ∇u ≠ 0}` tends to zero. This is the measure-theoretic input of the weak maximum
-principle. Its level-set argument is
-`TauCeti.W1p.ae_value_le_of_forall_le_of_tendsto`: for `k ≥ 0`, if at every level `l ≥ k` exceeded
-on a set of positive measure a fixed positive constant is bounded by a quantity `F(Γₗ)` attached
-to `Γₗ = {u > l, ∇u ≠ 0}`, and `F(Γ)` tends to zero with `|Γ|`, then `u ≤ k` almost everywhere.
-The gradient of `(u - l)⁺` vanishes almost everywhere outside `Γₗ`, and it is not zero if `u > l`
-on a set of positive measure and a Sobolev inequality holds for `(u - l)⁺`.
+If the superlevel sets $`\{u > l\}`, $`l > k`, have finite measure and $`u > k` on a set of positive
+measure, then there are levels $`l_j \ge k`, each exceeded by $`u` on a set of positive measure,
+along which the measure of $`\{u > l_j, \nabla u \ne 0\}` tends to zero. This is the
+measure-theoretic input of the weak maximum principle. Its level-set argument is
+{forward}`TauCeti.W1p.ae_value_le_of_forall_le_of_tendsto`: for $`k \ge 0`, if at every level
+$`l \ge k` exceeded on a set of positive measure a fixed positive constant is bounded by a quantity
+$`F(\Gamma_l)` attached to $`\Gamma_l = \{u > l, \nabla u \ne 0\}`, and $`F(\Gamma)` tends to zero
+with $`|\Gamma|`, then $`u \le k` almost everywhere. The gradient of $`(u - l)^+` vanishes almost
+everywhere outside $`\Gamma_l`, and it is not zero if $`u > l` on a set of positive measure and a
+Sobolev inequality holds for $`(u - l)^+`.
 
-Above a level `l ≥ 0`, `u = (u - l)⁺ + l` and `∇(u - l)⁺ = ∇u`, while below it `(u - l)⁺` and its
-gradient vanish (`TauCeti.W1p.ae_posPartAbove_cases`). So a first-order term tested against
-`(u - l)⁺` only sees the truncation:
-`∫ ⟪b, ∇u⟫ (u - l)⁺ = ∫ ⟪b, ∇(u - l)⁺⟫ (u - l)⁺`
-(`TauCeti.W1p.integral_inner_gradient_mul_value_posPartAbove`).
+Above a level $`l \ge 0`, $`u = (u - l)^+ + l` and $`\nabla(u - l)^+ = \nabla u`, while below it
+$`(u - l)^+` and its gradient vanish ({forward}`TauCeti.W1p.ae_posPartAbove_cases`). So a
+first-order term tested against $`(u - l)^+` only sees the truncation:
+$`\int \langle b, \nabla u\rangle (u - l)^+ = \int \langle b, \nabla(u - l)^+\rangle (u - l)^+`
+({forward}`TauCeti.W1p.integral_inner_gradient_mul_value_posPartAbove`).
 
-The same holds for the classical gradient of a `C¹` function, which is read off from the weak
-statement on small balls. In particular a level set of a `C¹` function on which its derivative
+The same holds for the classical gradient of a $`C^1` function, which is read off from the weak
+statement on small balls. In particular a level set of a $`C^1` function on which its derivative
 does not vanish is null.
 -/
 
@@ -60,8 +63,8 @@ variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpa
   [FiniteDimensional ℝ E] [BorelSpace E] {mu : Measure E} [mu.IsAddHaarMeasure]
   {Omega : Opens E} {p : ENNReal} [Fact (1 ≤ p)]
 
-/-- The weak gradient vanishes almost everywhere on every level set, for `1 ≤ p < ∞`.
-The level may be any real number, even when `Ω` has infinite measure. -/
+/-- The weak gradient vanishes almost everywhere on every level set, for $`1 \le p < \infty`.
+The level may be any real number, even when $`\Omega` has infinite measure. -/
 theorem W1p.gradient_ae_eq_zero_on_level_set (hp : p ≠ ∞) (u : W1p mu Omega p) (k : ℝ) :
     ∀ᵐ x ∂mu.restrict Omega, W1p.value u x = k → W1p.gradient u x = 0 := by
   classical
@@ -89,7 +92,7 @@ theorem W1p.gradient_ae_eq_zero_on_level_set (hp : p ≠ ∞) (u : W1p mu Omega 
     simpa only [Pi.sub_apply, Pi.zero_apply, sub_zero, hpos, hneg, map_zero] using hx
   exact innerSL_inj.mp (hz.trans (map_zero _).symm)
 
-/-- At a level `k`, the jet of a Sobolev function has zero gradient almost everywhere on the
+/-- At a level {lean}`k`, the jet of a Sobolev function has zero gradient almost everywhere on the
 level set of its value. -/
 theorem W1p.snd_ae_eq_zero_of_fst_eq (hp : p ≠ ∞) (u : W1p mu Omega p) (k : ℝ) :
     ∀ᵐ x ∂mu.restrict Omega, ((u : Sobolev1JetLp mu Omega p) x).fst = k →
@@ -101,7 +104,7 @@ theorem W1p.snd_ae_eq_zero_of_fst_eq (hp : p ≠ ∞) (u : W1p mu Omega p) (k : 
   exact hz (hv.trans hx)
 
 /-- The weak gradient vanishes almost everywhere when the value is almost everywhere a constant
-multiple `c • 1_s` of an indicator, for `1 ≤ p < ∞`. -/
+multiple $`c \cdot 1_s` of an indicator, for $`1 \le p < \infty`. -/
 theorem W1p.ae_gradient_eq_zero_of_ae_eq_smul_indicator (hp : p ≠ ∞) (u : W1p mu Omega p)
     {c : ℝ} {s : Set E} (hus : W1p.value u =ᵐ[mu.restrict Omega] c • s.indicator 1) :
     ∀ᵐ x ∂mu.restrict Omega, W1p.gradient u x = 0 := by
@@ -122,16 +125,16 @@ theorem W1p.gradient_ae_eq_on_eq (hp : p ≠ ∞) (u v : W1p mu Omega p) :
   apply sub_eq_zero.mp
   simpa only [hgx, Pi.sub_apply] using hx (by rw [hux, Pi.sub_apply, h, sub_self])
 
-/-- The set `{u > l, ∇u ≠ 0}` of a Sobolev function is measurable. -/
+/-- The set $`\{u > l, \nabla u \ne 0\}` of a Sobolev function is measurable. -/
 theorem W1p.measurableSet_lt_value_and_gradient_ne_zero (u : W1p mu Omega p) (l : ℝ) :
     MeasurableSet {x | l < W1p.value u x ∧ W1p.gradient u x ≠ 0} :=
   (measurableSet_lt measurable_const (Lp.stronglyMeasurable (W1p.value u)).measurable).inter
     ((Lp.stronglyMeasurable (W1p.gradient u)).measurable (measurableSet_singleton 0).compl)
 
-/-- If increasing levels `mⱼ`, eventually above `k`, have a null intersection of the sets
-`{u > mⱼ, ∇u ≠ 0}`, and each lies below an admissible level `l ≥ k` (one exceeded by `u` on a set
-of positive measure), then admissible levels along which the measure of `{u > l, ∇u ≠ 0}` tends to
-zero exist. -/
+/-- If increasing levels $`m_j`, eventually above {lean}`k`, have a null intersection of the sets
+$`\{u > m_j, \nabla u \ne 0\}`, and each lies below an admissible level $`l \ge k` (one exceeded by
+{lean}`u` on a set of positive measure), then admissible levels along which the measure of
+$`\{u > l, \nabla u \ne 0\}` tends to zero exist. -/
 private theorem W1p.exists_tendsto_measure_of_monotone_levels (u : W1p mu Omega p) {k : ℝ}
     (hfin : ∀ l, k < l → mu.restrict Omega {x | l < W1p.value u x} ≠ ∞)
     (m : ℕ → ℝ) (hm : Monotone m) (hmk : ∃ i, k < m i)
@@ -154,9 +157,9 @@ private theorem W1p.exists_tendsto_measure_of_monotone_levels (u : W1p mu Omega 
     ⟨i, ne_top_of_le_ne_top (hfin _ hi) (measure_mono fun _ hx ↦ hx.1)⟩
   rwa [hnull] at this
 
-/-- The bounded case of `W1p.exists_tendsto_measure_lt_value_and_gradient_ne_zero`: `u` is
-essentially bounded above, so there are admissible levels `lⱼ ≥ k` along which the measure of
-`{u > lⱼ, ∇u ≠ 0}` tends to zero. -/
+/-- The bounded case of {forward}`W1p.exists_tendsto_measure_lt_value_and_gradient_ne_zero`:
+{lean}`u` is essentially bounded above, so there are admissible levels $`l_j \ge k` along which the
+measure of $`\{u > l_j, \nabla u \ne 0\}` tends to zero. -/
 private theorem W1p.exists_tendsto_measure_of_bddAbove (hp : p ≠ ∞) (u : W1p mu Omega p) {k : ℝ}
     (hfin : ∀ l, k < l → mu.restrict Omega {x | l < W1p.value u x} ≠ ∞)
     (hk : ¬ ∀ᵐ x ∂mu.restrict Omega, W1p.value u x ≤ k)
@@ -188,14 +191,15 @@ private theorem W1p.exists_tendsto_measure_of_bddAbove (hp : p ≠ ∞) (u : W1p
     exact ⟨max k (M - 1 / ((j : ℝ) + 1)), le_max_left _ _, le_max_right _ _,
       fun hae ↦ hl'L.2 (hae.mono fun x hx ↦ hx.trans hl'.le)⟩
 
-/-- Let `u ∈ W^{1,p}(Ω)`, `1 ≤ p < ∞`, have superlevel sets `{u > l}` of finite measure for every
-`l > k` (for instance because `Ω` has finite measure, or because `k ≥ 0`), and suppose `u > k` on
-a set of positive measure. Then there are levels `lⱼ ≥ k`, each exceeded by `u` on a set of positive
-measure, along which the measure of `{u > lⱼ, ∇u ≠ 0}` tends to zero. The proof compares the
-levels with an increasing sequence approaching the essential supremum `M` of `u`; along it the
-sets shrink to `{u = M, ∇u ≠ 0}`, which is null because the weak gradient vanishes almost
-everywhere on level sets, or to the empty set if `u` is essentially unbounded above. The
-statement asserts neither monotonicity nor convergence of the levels. -/
+/-- Let $`u \in W^{1,p}(\Omega)`, $`1 \le p < \infty`, have superlevel sets $`\{u > l\}` of finite
+measure for every $`l > k` (for instance because $`\Omega` has finite measure, or because
+$`k \ge 0`), and suppose $`u > k` on a set of positive measure. Then there are levels $`l_j \ge k`,
+each exceeded by {lean}`u` on a set of positive measure, along which the measure of
+$`\{u > l_j, \nabla u \ne 0\}` tends to zero. The proof compares the levels with an increasing
+sequence approaching the essential supremum $`M` of {lean}`u`; along it the sets shrink to
+$`\{u = M, \nabla u \ne 0\}`, which is null because the weak gradient vanishes almost everywhere on
+level sets, or to the empty set if {lean}`u` is essentially unbounded above. The statement asserts
+neither monotonicity nor convergence of the levels. -/
 theorem W1p.exists_tendsto_measure_lt_value_and_gradient_ne_zero (hp : p ≠ ∞)
     (u : W1p mu Omega p) {k : ℝ}
     (hfin : ∀ l, k < l → mu.restrict Omega {x | l < W1p.value u x} ≠ ∞)
@@ -215,12 +219,13 @@ theorem W1p.exists_tendsto_measure_lt_value_and_gradient_ne_zero (hp : p ≠ ∞
     · obtain ⟨l, hlL, hjl⟩ := not_bddAbove_iff.1 hbdd j
       exact ⟨l, hlL.1, hjl.le, hlL.2⟩
 
-/-- **The level-set argument of the weak maximum principle.** Let `u ∈ W^{1,p}(Ω)`,
-`1 ≤ p < ∞`, and `k ≥ 0`, and let `F` assign to every set a quantity in `[0, ∞]` which tends to
-zero along every sequence of measurable sets whose measures tend to zero. If a constant `c ≠ 0`
-satisfies `c ≤ F {u > l, ∇u ≠ 0}` at every level `l ≥ k` which `u` exceeds on a set of positive
-measure, then `u ≤ k` almost everywhere: otherwise there are such levels along which
-`|{u > l, ∇u ≠ 0}| → 0` (`TauCeti.W1p.exists_tendsto_measure_lt_value_and_gradient_ne_zero`). -/
+/-- *The level-set argument of the weak maximum principle.* Let $`u \in W^{1,p}(\Omega)`,
+$`1 \le p < \infty`, and $`k \ge 0`, and let {lean}`F` assign to every set a quantity in
+$`[0, \infty]` which tends to zero along every sequence of measurable sets whose measures tend to
+zero. If a constant $`c \ne 0` satisfies $`c \le F(\{u > l, \nabla u \ne 0\})` at every level
+$`l \ge k` which {lean}`u` exceeds on a set of positive measure, then $`u \le k` almost everywhere:
+otherwise there are such levels along which $`|\{u > l, \nabla u \ne 0\}| \to 0`
+({name}`TauCeti.W1p.exists_tendsto_measure_lt_value_and_gradient_ne_zero`). -/
 theorem W1p.ae_value_le_of_forall_le_of_tendsto (hp : p ≠ ∞) (u : W1p mu Omega p) {k : ℝ}
     (hk : 0 ≤ k) {F : Set E → ℝ≥0∞}
     (hF : ∀ Γ : ℕ → Set E, (∀ j, MeasurableSet (Γ j)) →
@@ -240,8 +245,8 @@ theorem W1p.ae_value_le_of_forall_le_of_tendsto (hp : p ≠ ∞) (u : W1p mu Ome
     (fun j ↦ W1p.measurableSet_lt_value_and_gradient_ne_zero u (l j)) htend)
     fun j ↦ hlevel (l j) (hl j).1 (hl j).2) zero_le)
 
-/-- Above a level `l ≥ 0`, the gradient of `(u - l)⁺` vanishes almost everywhere outside the set
-`{u > l, ∇u ≠ 0}`. -/
+/-- Above a level $`l \ge 0`, the gradient of $`(u - l)^+` vanishes almost everywhere outside the
+set $`\{u > l, \nabla u \ne 0\}`. -/
 theorem W1p.ae_mem_of_gradient_posPartAbove_ne_zero (hp : p ≠ ∞) {l : ℝ} (hl : 0 ≤ l)
     (u : W1p mu Omega p) :
     ∀ᵐ x ∂mu.restrict Omega, W1p.gradient (W1p.posPartAbove hp hl u) x ≠ 0 →
@@ -253,8 +258,8 @@ theorem W1p.ae_mem_of_gradient_posPartAbove_ne_zero (hp : p ≠ ∞) {l : ℝ} (
     exact ⟨hlt, hne⟩
   · exact absurd (indicator_of_notMem (s := {y | l < W1p.value u y}) hlt _) hne
 
-/-- Above a level `l ≥ 0`, `u = (u - l)⁺ + l` and `∇(u - l)⁺ = ∇u`; below it `(u - l)⁺` and its
-gradient vanish. -/
+/-- Above a level $`l \ge 0`, $`u = (u - l)^+ + l` and $`\nabla(u - l)^+ = \nabla u`; below it
+$`(u - l)^+` and its gradient vanish. -/
 theorem W1p.ae_posPartAbove_cases (hp : p ≠ ∞) {l : ℝ} (hl : 0 ≤ l) (u : W1p mu Omega p) :
     ∀ᵐ x ∂mu.restrict Omega,
       (W1p.value u x = W1p.value (W1p.posPartAbove hp hl u) x + l ∧
@@ -272,8 +277,9 @@ theorem W1p.ae_posPartAbove_cases (hp : p ≠ ∞) {l : ℝ} (hl : 0 ≤ l) (u :
       max_eq_right (sub_nonpos.2 (not_lt.1 hx))]
     exact ⟨rfl, rfl⟩
 
-/-- Above a level `l ≥ 0`, a first-order term tested against `v = (u - l)⁺` only sees `v`:
-`∫ ⟪b, ∇u⟫ v = ∫ ⟪b, ∇v⟫ v`, since `∇u = ∇v` where `v ≠ 0`. -/
+/-- Above a level $`l \ge 0`, a first-order term tested against $`v = (u - l)^+` only sees $`v`:
+$`\int \langle b, \nabla u\rangle v = \int \langle b, \nabla v\rangle v`, since
+$`\nabla u = \nabla v` where $`v \ne 0`. -/
 theorem W1p.integral_inner_gradient_mul_value_posPartAbove (hp : p ≠ ∞) {l : ℝ} (hl : 0 ≤ l)
     (u : W1p mu Omega p) (b : E → E) :
     ∫ x in Omega, ⟪b x, W1p.gradient u x⟫_ℝ * W1p.value (W1p.posPartAbove hp hl u) x ∂mu =
@@ -285,8 +291,9 @@ theorem W1p.integral_inner_gradient_mul_value_posPartAbove (hp : p ≠ ∞) {l :
   · simp [hv]
 
 omit [FiniteDimensional ℝ E] in
-/-- If `∇v = 0` almost everywhere outside a measurable set `Γ`, then in `ℝ≥0∞` the weighted
-integral `∫_Ω w |∇v| |v|` of a nonnegative weight `w` is a lower integral that only sees `Γ`. -/
+/-- If $`\nabla v = 0` almost everywhere outside a measurable set {lean}`Γ`, then in
+$`\mathbb{R}\ge0\infty` the weighted integral $`\int_{\Omega} w |\nabla v| |v|` of a nonnegative
+weight {lean}`w` is a lower integral that only sees {lean}`Γ`. -/
 theorem W1p.ofReal_integral_mul_norm_gradient_mul_norm_value_eq {v : W1p mu Omega p}
     {w : E → ℝ} (hw : ∀ᵐ x ∂mu.restrict Omega, 0 ≤ w x)
     (hint : Integrable (fun x ↦ w x * (‖W1p.gradient v x‖ * ‖W1p.value v x‖)) (mu.restrict Omega))
@@ -305,9 +312,11 @@ theorem W1p.ofReal_integral_mul_norm_gradient_mul_norm_value_eq {v : W1p mu Omeg
     rw [indicator_of_notMem hxΓ, hg0, norm_zero, zero_mul, mul_zero, ENNReal.ofReal_zero]
 
 omit [FiniteDimensional ℝ E] in
-/-- The weighted integral `∫_A |d| |∇v| |v|` over any set `A ⊆ Ω` is at most
-`S ‖d‖_{Lʳ(A)} ‖∇v‖ₚ²` when `1/r + 1/s + 1/p = 1` and `v` satisfies a Sobolev inequality
-`‖v‖_s ≤ S ‖∇v‖ₚ`: Hölder's inequality in three factors on `A`, then the Sobolev inequality. -/
+/-- The weighted integral $`\int_A |d| |\nabla v| |v|` over any set $`A \subseteq \Omega` is at most
+$`S \|d\|_{L^r(A)} \|\nabla v\|_p^2` when $`1/r + 1/s + 1/p = 1` and {lean}`v` satisfies a Sobolev
+inequality $`\|v\|_s \le S \|\nabla v\|_p`: Hölder's inequality in three factors on {lean}`A`, then
+the Sobolev inequality.
+-/
 theorem W1p.lintegral_enorm_mul_enorm_gradient_mul_enorm_value_le {F : Type*}
     [NormedAddCommGroup F] {r s t : ℝ≥0∞} [r.HolderTriple s t] [p.HolderTriple t 1] {d : E → F}
     (hd : AEStronglyMeasurable d (mu.restrict Omega)) {v : W1p mu Omega p} {S : ℝ≥0}
@@ -327,9 +336,9 @@ theorem W1p.lintegral_enorm_mul_enorm_gradient_mul_enorm_value_le {F : Type*}
         · exact (eLpNorm_mono_measure _ Measure.restrict_le_self).trans hS
     _ = S * eLpNorm d r ((mu.restrict Omega).restrict A) * ‖W1p.gradient v‖ₑ ^ 2 := by ring
 
-/-- If `u > l ≥ 0` on a set of positive measure and `(u - l)⁺` satisfies a Sobolev inequality
-`‖(u - l)⁺‖_q ≤ S ‖∇(u - l)⁺‖_p` with `q ≠ 0`, then the gradient of `(u - l)⁺` is not zero:
-otherwise `(u - l)⁺ = 0`, that is `u ≤ l`, almost everywhere. -/
+/-- If $`u > l \ge 0` on a set of positive measure and $`(u - l)^+` satisfies a Sobolev inequality
+$`\|(u - l)^+\|_q \le S \|\nabla(u - l)^+\|_p` with $`q \ne 0`, then the gradient of $`(u - l)^+` is
+not zero: otherwise $`(u - l)^+ = 0`, that is $`u \le l`, almost everywhere. -/
 theorem W1p.enorm_gradient_posPartAbove_ne_zero (hp : p ≠ ∞) {l : ℝ} (hl : 0 ≤ l)
     {u : W1p mu Omega p} {q : ℝ≥0∞} (hq : q ≠ 0) {S : ℝ≥0}
     (hsob : eLpNorm (W1p.value (W1p.posPartAbove hp hl u)) q (mu.restrict Omega) ≤
@@ -345,9 +354,9 @@ theorem W1p.enorm_gradient_posPartAbove_ne_zero (hp : p ≠ ∞) {l : ℝ} (hl :
   rw [h₂, Pi.zero_apply] at h₁
   linarith [le_max_left (W1p.value u x - l) 0]
 
-/-- The classical gradient of a function of class `C¹` on `Ω` vanishes almost everywhere on each
-of its level sets in `Ω`. This is read off from
-`TauCeti.W1p.gradient_ae_eq_zero_on_level_set` on small balls. -/
+/-- The classical gradient of a function of class $`C^1` on $`\Omega` vanishes almost everywhere on
+each of its level sets in $`\Omega`. This is read off from
+{name}`TauCeti.W1p.gradient_ae_eq_zero_on_level_set` on small balls. -/
 theorem gradient_ae_eq_zero_on_level_set_of_contDiffOn {w : E → ℝ}
     (hw : ContDiffOn ℝ 1 w Omega) (k : ℝ) :
     ∀ᵐ x ∂mu.restrict Omega, w x = k → ∇ w x = 0 := by
@@ -386,7 +395,7 @@ open scoped Gradient
 variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [BorelSpace E] {mu : Measure E} [mu.IsAddHaarMeasure]
 
-/-- A level set of a `C¹` function is null if the derivative does not vanish on it. -/
+/-- A level set of a $`C^1` function is null if the derivative does not vanish on it. -/
 theorem measure_setOf_eq_eq_zero_of_fderiv_ne_zero {w : E → ℝ} (hw : ContDiff ℝ 1 w) {k : ℝ}
     (hreg : ∀ x, w x = k → fderiv ℝ w x ≠ 0) : mu {x | w x = k} = 0 := by
   have h := gradient_ae_eq_zero_on_level_set_of_contDiffOn (mu := mu) (Omega := ⊤)

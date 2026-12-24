@@ -12,24 +12,27 @@ import Mathlib.Analysis.Calculus.ContDiff.Comp
 import TauCeti.Analysis.Calculus.IteratedGradient.Integral
 import TauCeti.Analysis.Sobolev.WeakDeriv.IntegrationByParts
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Higher-order weak integration by parts on `W^{k,p}`
+# Higher-order weak integration by parts on $`W^{k,p}`
 
-Integrating `u ∈ W^{k+1,p}(Ω)` (`1 ≤ p ≤ ∞`) by parts against a compactly supported `C^{k+1}` test
-function or operator functional transfers all `k + 1` weak derivatives onto the test field without
-assuming finite exponent or smooth-function density:
-* `TauCeti.Wkp.setIntegral_evalTupleL_mul_eq_iteratedFDerivAlong` and
-  `TauCeti.Wkp.setIntegral_fullContractL_mul_eq_iteratedFDerivAlong` handle direction tuples and
-  repeated directions.
-* `TauCeti.Wkp.setIntegral_clm_iteratedGradient_eq_sum_iteratedFDeriv` and
-  `TauCeti.Wkp.setIntegral_fullContractL_sub_mul_eq_sum_iteratedFDeriv` expand `C^{k+1}` operator
-  functionals and shifted full contractions along any finite orthonormal basis.
+Integrating $`u \in W^{k+1,p}(\Omega)` ($`1 \le p \le \infty`) by parts against a compactly
+supported $`C^{k+1}` test function or operator functional transfers all $`k + 1` weak derivatives
+onto the test field without assuming finite exponent or smooth-function density:
+* {forward}`TauCeti.Wkp.setIntegral_evalTupleL_mul_eq_iteratedFDerivAlong` and
+  {forward}`TauCeti.Wkp.setIntegral_fullContractL_mul_eq_iteratedFDerivAlong` handle direction
+  tuples and repeated directions.
+* {forward}`TauCeti.Wkp.setIntegral_clm_iteratedGradient_eq_sum_iteratedFDeriv` and
+  {forward}`TauCeti.Wkp.setIntegral_fullContractL_sub_mul_eq_sum_iteratedFDeriv` expand $`C^{k+1}`
+  operator functionals and shifted full contractions along any finite orthonormal basis.
 
 ## References
 
-* S. C. Brenner and L. R. Scott, *The Mathematical Theory of Finite Element Methods*, 3rd ed., §4.1.
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §5.2.
+* S. C. Brenner and L. R. Scott, _The Mathematical Theory of Finite Element Methods_, 3rd ed., §4.1.
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §5.2.
 -/
 
 public section
@@ -69,7 +72,7 @@ private theorem setIntegral_evalTupleL_succ_eq_neg (k : ℕ) (v : Fin (k + 2) �
         exact setIntegral_congr_fun Omega.isOpen.measurableSet fun y _ => by
           rw [hΨd y]; simp [S, w, mul_comm]
 
-/-- **Coordinate-free weak integration by parts along a tuple of directions.** -/
+/-- *Coordinate-free weak integration by parts along a tuple of directions.* -/
 theorem setIntegral_evalTupleL_mul_eq_iteratedFDerivAlong :
     ∀ (k : ℕ) (v : Fin (k + 1) → E) (u : Wkp mu Omega p (k + 1)) {φ : E → ℝ},
       ContDiff ℝ (k + 1) φ → HasCompactSupport φ → tsupport φ ⊆ Omega →
@@ -96,7 +99,7 @@ theorem setIntegral_evalTupleL_mul_eq_iteratedFDerivAlong :
         rw [List.ofFn_succ', Fin.init_def, List.concat_eq_append]
       simp_rw [← iteratedFDerivAlong_append, ← hlist]; ring
 
-/-- **Coordinate-free weak integration by parts along a repeated direction.** -/
+/-- *Coordinate-free weak integration by parts along a repeated direction.* -/
 theorem setIntegral_fullContractL_mul_eq_iteratedFDerivAlong (h : E) (k : ℕ)
     (u : Wkp mu Omega p (k + 1)) {φ : E → ℝ} (hφ : ContDiff ℝ (k + 1) φ)
     (hφc : HasCompactSupport φ) (hφs : tsupport φ ⊆ Omega) :
@@ -106,7 +109,7 @@ theorem setIntegral_fullContractL_mul_eq_iteratedFDerivAlong (h : E) (k : ℕ)
   simpa only [evalTupleL_const, List.ofFn_const] using
     setIntegral_evalTupleL_mul_eq_iteratedFDerivAlong k (fun _ => h) u hφ hφc hφs
 
-/-- **Higher-order weak integration by parts against operator functionals.** -/
+/-- *Higher-order weak integration by parts against operator functionals.* -/
 theorem setIntegral_clm_iteratedGradient_eq_sum_iteratedFDeriv
     {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ E) (k : ℕ) (u : Wkp mu Omega p (k + 1))
     {Φ : E → IteratedGradient E k →L[ℝ] ℝ} (hΦ : ContDiff ℝ (k + 1) Φ)
@@ -127,7 +130,7 @@ theorem setIntegral_clm_iteratedGradient_eq_sum_iteratedFDeriv
   congr 1; exact setIntegral_congr_fun Omega.isOpen.measurableSet fun _ _ => by
     rw [iteratedFDerivAlong_ofFn_eq_iteratedFDeriv hsm]
 
-/-- **Weak Taylor-monomial integration by parts (`iteratedFDeriv` form).** -/
+/-- *Weak Taylor-monomial integration by parts ({name}`iteratedFDeriv` form).* -/
 theorem setIntegral_fullContractL_sub_mul_eq_sum_iteratedFDeriv
     {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ E) (k : ℕ) (u : Wkp mu Omega p (k + 1))
     {φ : E → ℝ} (hφ : ContDiff ℝ (k + 1) φ) (hφc : HasCompactSupport φ)

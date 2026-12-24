@@ -9,31 +9,35 @@ public import Mathlib.Topology.MetricSpace.Contracting
 public import TauCeti.Analysis.Sobolev.Wkp.Basic
 import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 import TauCeti.Analysis.Normed.Operator.MethodOfContinuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fixed points of contractions of Sobolev spaces at two exponents
 
 Regularity arguments for strong solutions often produce a solution as the fixed point of a
-contraction of `W^{k,p}(Ω)`, and the same construction run in `W^{k,r}(Ω)` produces a fixed point
-there. This file proves that the two fixed points are the same function when the two contractions
-are compatible: if `Φₚ` and `Φᵣ` send elements with almost everywhere equal values to elements
-with almost everywhere equal values, then their fixed points have almost everywhere equal values
-(`TauCeti.Wkp.value_ae_eq_of_contractingWith`). Both fixed points are limits of the iterates of
-`0`, which have equal values by induction, and limits in `Lᵖ` and in `L^r` are both limits in
-measure.
+contraction of $`W^{k,p}(\Omega)`, and the same construction run in $`W^{k,r}(\Omega)` produces a
+fixed point there. This file proves that the two fixed points are the same function when the two
+contractions are compatible: if $`\Phi_p` and $`\Phi_r` send elements with almost everywhere equal
+values to elements with almost everywhere equal values, then their fixed points have almost
+everywhere equal values ({forward}`TauCeti.Wkp.value_ae_eq_of_contractingWith`). Both fixed points
+are limits of the iterates of $`0`, which have equal values by induction, and limits in $`L^p` and
+in $`L^r` are both limits in measure.
 
-This is how a solution in `W^{k,p}(Ω)` is shown to lie in `W^{k,r}(Ω)`: if it is the fixed point of
-`Φₚ`, it agrees with the fixed point of `Φᵣ`.
+This is how a solution in $`W^{k,p}(\Omega)` is shown to lie in $`W^{k,r}(\Omega)`: if it is the
+fixed point of $`\Phi_p`, it agrees with the fixed point of $`\Phi_r`.
 
 Combined with the method of continuity, this carries agreement of solutions along a segment of
-operators `Lₜ = (1 - t) T₀ + t T₁` (`TauCeti.Wkp.value_ae_eq_of_lineMap_ae_eq`): if solutions at
-`t` agree and `s` is close to `t`, a solution at `s` is the fixed point of a contraction built from
-the solution operator at `t`, and the contractions in `W^{k,p}` and in `W^{k,r}` are compatible.
-Solutions in a closed subspace, such as the functions with zero boundary values, are allowed.
+operators $`L_t = (1 - t) T_0 + t T_1` ({forward}`TauCeti.Wkp.value_ae_eq_of_lineMap_ae_eq`): if
+solutions at $`t` agree and $`s` is close to $`t`, a solution at $`s` is the fixed point of a
+contraction built from the solution operator at $`t`, and the contractions in $`W^{k,p}` and in
+$`W^{k,r}` are compatible. Solutions in a closed subspace, such as the functions with zero boundary
+values, are allowed.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 5.2 (the method of continuity) and Lemma 9.16 (agreement of solutions across exponents
   by the same iterates).
 -/
@@ -53,10 +57,10 @@ variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpa
 
 namespace Wkp
 
-/-- **Fixed points of compatible contractions agree across exponents.** Let `Φₚ` and `Φᵣ` be
-contractions of `W^{k,p}(Ω)` and `W^{k,r}(Ω)` such that whenever `z₁` and `z₂` have almost
-everywhere equal values, so do `Φₚ z₁` and `Φᵣ z₂`. Then fixed points `u` of `Φₚ` and `v` of `Φᵣ`
-have almost everywhere equal values on `Ω`. -/
+/-- *Fixed points of compatible contractions agree across exponents.* Let $`\Phi_p` and $`\Phi_r` be
+contractions of $`W^{k,p}(\Omega)` and $`W^{k,r}(\Omega)` such that whenever $`z_1` and $`z_2` have
+almost everywhere equal values, so do $`\Phi_p z_1` and $`\Phi_r z_2`. Then fixed points {lean}`u`
+of $`\Phi_p` and {lean}`v` of $`\Phi_r` have almost everywhere equal values on $`\Omega`. -/
 theorem value_ae_eq_of_contractingWith {k : ℕ} {Φp : Wkp mu Omega p k → Wkp mu Omega p k}
     {Φr : Wkp mu Omega r k → Wkp mu Omega r k} {Kp Kr : ℝ≥0} (hΦp : ContractingWith Kp Φp)
     (hΦr : ContractingWith Kr Φr)
@@ -91,10 +95,10 @@ variable {k : ℕ} {α : Type*} [MeasurableSpace α] {ν : Measure α} {q q' : �
   [Fact (1 ≤ q')] {M : Submodule ℝ (Wkp mu Omega p k)} {M' : Submodule ℝ (Wkp mu Omega r k)}
   {T₀ T₁ : Wkp mu Omega p k →L[ℝ] Lp ℝ q ν} {T₀' T₁' : Wkp mu Omega r k →L[ℝ] Lp ℝ q' ν}
 
-/-- **The iteration along the segment.** Let `Lₜ = lineMap T₀ T₁ t` map `M` onto `L^q` and be
-bounded below there by `C⁻¹`, let `‖T₁ z - T₀ z‖ ≤ K ‖z‖`, and let `C K |t - s| ≤ 1 / 2`. For
-`v ∈ M`, the map `Φ` sending `z` to a solution in `M` of `Lₜ (Φ z) = Lₛ v + Lₜ z - Lₛ z` is a
-contraction with fixed point `v`. -/
+/-- *The iteration along the segment.* Let $`L_t = \operatorname{lineMap}(T_0, T_1, t)` map
+{lean}`M` onto $`L^q` and be bounded below there by $`C^{-1}`, let $`\|T_1 z - T_0 z\| \le K \|z\|`,
+and let $`C K |t - s| \le 1 / 2`. For $`v \in M`, the map $`\Phi` sending $`z` to a solution in
+{lean}`M` of $`L_t(\Phi(z)) = L_s v + L_t z - L_s z` is a contraction with fixed point {lean}`v`. -/
 private theorem exists_contractingWith_lineMap {K C t s : ℝ} (hC : 0 ≤ C)
     (hTK : ∀ z, ‖T₁ z - T₀ z‖ ≤ K * ‖z‖)
     (hnorm : ∀ u ∈ M, ‖u‖ ≤ C * ‖AffineMap.lineMap T₀ T₁ t u‖)
@@ -132,9 +136,11 @@ private theorem exists_contractingWith_lineMap {K C t s : ℝ} (hC : 0 ≤ C)
     rw [map_sub, hLv, sub_self, norm_zero, mul_zero] at h
     exact sub_eq_zero.1 (norm_le_zero_iff.1 h)
 
-/-- **Every point of the segment is onto.** If `‖u‖ ≤ C ‖lineMap T₀ T₁ t u‖` on `M` for every
-`t ∈ [0, 1]` and `T₀` maps `M` onto `L^q`, then so does every `lineMap T₀ T₁ t`, `t ∈ [0, 1]`, by
-the method of continuity on the segment from `T₀` to `lineMap T₀ T₁ t`. -/
+/-- *Every point of the segment is onto.* If
+{lean}`∀ u ∈ M, ‖u‖ ≤ C * ‖AffineMap.lineMap T₀ T₁ t u‖` on {lean}`M` for every $`t \in [0, 1]` and
+{lean}`T₀` maps {lean}`M` onto $`L^q`, then so does every $`\operatorname{lineMap}(T_0, T_1, t)`,
+$`t \in [0, 1]`, by the method of continuity on the segment from {lean}`T₀` to
+$`\operatorname{lineMap}(T_0, T_1, t)`. -/
 private theorem exists_mem_lineMap_apply_eq [CompleteSpace M] {C t : ℝ}
     (hnorm : ∀ t ∈ Icc (0 : ℝ) 1, ∀ u ∈ M, ‖u‖ ≤ C * ‖AffineMap.lineMap T₀ T₁ t u‖)
     (hsurj : ∀ g, ∃ u ∈ M, T₀ u = g) (ht : t ∈ Icc (0 : ℝ) 1) (g : Lp ℝ q ν) :
@@ -145,10 +151,11 @@ private theorem exists_mem_lineMap_apply_eq [CompleteSpace M] {C t : ℝ}
       exact hnorm _ ⟨mul_nonneg hτ.1 ht.1, (mul_le_of_le_one_left ht.1 hτ.2).trans ht.2⟩ u
         hu⟩) hsurj g).exists
 
-/-- **One step along the segment.** Let `Lₜ = lineMap T₀ T₁ t` and `L'ₜ = lineMap T₀' T₁' t` map
-`M` and `M'` onto `L^q` and `L^{q'}`, be bounded below there by `C⁻¹`, and have agreeing
-solutions, and let `C K |t - s| ≤ 1 / 2`. If the segments agree on functions with equal values,
-then solutions in `M` and `M'` of `Lₛ v = L'ₛ w` agree too. -/
+/-- *One step along the segment.* Let $`L_t = \operatorname{lineMap}(T_0, T_1, t)` and
+$`L'_t = \operatorname{lineMap}(T_0)' T_1' t` map {lean}`M` and {lean}`M'` onto $`L^q` and
+$`L^{q'}`, be bounded below there by $`C^{-1}`, and have agreeing solutions, and let
+$`C K |t - s| \le 1 / 2`. If the segments agree on functions with equal values, then solutions in
+{lean}`M` and {lean}`M'` of $`L_s v = L'_s w` agree too. -/
 private theorem value_ae_eq_of_lineMap_ae_eq_of_le {K C t s : ℝ} (hC : 0 ≤ C)
     (hTT' : ∀ (τ : ℝ) z₁ z₂, (value k z₁ : E → ℝ) =ᵐ[mu.restrict Omega] value k z₂ →
       ⇑(AffineMap.lineMap T₀ T₁ τ z₁) =ᵐ[ν] ⇑(AffineMap.lineMap T₀' T₁' τ z₂))
@@ -178,20 +185,22 @@ private theorem value_ae_eq_of_lineMap_ae_eq_of_le {K C t s : ℝ} (hC : 0 ≤ C
     hTT' t z₁ z₂ hz, hTT' s z₁ z₂ hz] with x h₁ h₂ h₃ h₄ h₅ h₆ h₇
   rw [h₁, Pi.add_apply, h₂, Pi.sub_apply, h₃, Pi.add_apply, h₄, Pi.sub_apply, h₅, h₆, h₇]
 
-/-- **Agreement across exponents along a segment of operators.** Let `T₀, T₁` be operators from
-`W^{k,p}(Ω)` to `L^q`, and `T₀', T₁'` from `W^{k,r}(Ω)` to `L^{q'}` of the same measure, let `M`
-and `M'` be complete subspaces (for instance of functions with zero boundary values), and write
-`Lₜ = lineMap T₀ T₁ t` and `L'ₜ = lineMap T₀' T₁' t`. Suppose that
+/-- *Agreement across exponents along a segment of operators.* Let $`T_0, T_1` be operators from
+$`W^{k,p}(\Omega)` to $`L^q`, and $`T_0', T_1'` from $`W^{k,r}(\Omega)` to $`L^{q'}` of the same
+measure, let {lean}`M` and {lean}`M'` be complete subspaces (for instance of functions with zero
+boundary values), and write $`L_t = \operatorname{lineMap}(T_0, T_1, t)` and
+$`L'_t = \operatorname{lineMap}(T_0)' T_1' t`. Suppose that
 
-* `Lₜ z₁` and `L'ₜ z₂` agree almost everywhere whenever `z₁` and `z₂` do;
-* `‖u‖ ≤ C ‖Lₜ u‖` on `M` and `‖u‖ ≤ C ‖L'ₜ u‖` on `M'` for every `t ∈ [0, 1]`;
-* `T₀` maps `M` onto `L^q`, `T₀'` maps `M'` onto `L^{q'}`, and solutions in `M` and `M'` of
-  `T₀ v = T₀' w` agree almost everywhere.
+* $`L_t z_1` and $`L'_t z_2` agree almost everywhere whenever $`z_1` and $`z_2` do;
+* $`\|u\| \le C \|L_t u\|` on {lean}`M` and $`\|u\| \le C \|L'_t u\|` on {lean}`M'` for every
+  $`t \in [0, 1]`;
+* {lean}`T₀` maps {lean}`M` onto $`L^q`, {lean}`T₀'` maps {lean}`M'` onto $`L^{q'}`, and solutions
+  in {lean}`M` and {lean}`M'` of $`T_0 v = T_0' w` agree almost everywhere.
 
-Then solutions `v ∈ M` and `w ∈ M'` of `T₁ v = T₁' w` agree almost everywhere. Every `Lₜ` is onto
-by the method of continuity, and agreement passes from `t` to every `s` with
-`C K |t - s| ≤ 1 / 2`, where `K = max ‖T₁ - T₀‖ ‖T₁' - T₀'‖`, so it holds along the connected
-segment `[0, 1]`. -/
+Then solutions $`v \in M` and $`w \in M'` of $`T_1 v = T_1' w` agree almost everywhere. Every $`L_t`
+is onto by the method of continuity, and agreement passes from $`t` to every $`s` with
+$`C K |t - s| \le 1 / 2`, where $`K = \max \|T_1 - T_0\| \|T_1' - T_0'\|`, so it holds along the
+connected segment $`[0, 1]`. -/
 theorem value_ae_eq_of_lineMap_ae_eq [CompleteSpace M] [CompleteSpace M'] {C : ℝ}
     (hC : 0 ≤ C)
     (hTT' : ∀ (τ : ℝ) z₁ z₂, (value k z₁ : E → ℝ) =ᵐ[mu.restrict Omega] value k z₂ →

@@ -14,44 +14,53 @@ import TauCeti.Analysis.Distribution.TestFunction.Gradient
 import TauCeti.Analysis.Distribution.TestFunction.Inner
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.Integral.Bochner.Convergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The product rule for the weak divergence
 
-For a field `u` with weak divergence `g` on an open set `Ω` and a scalar `χ` that is `C¹` on `Ω`,
-the field `χ u` has weak divergence
+For a field $`u` with weak divergence $`g` on an open set $`\Omega` and a scalar $`\chi` that is
+$`C^1` on $`\Omega`, the field $`\chi u` has weak divergence
 
-`div (χ u) = χ div u + ⟪∇χ, u⟫`
+$`\operatorname{div}(\chi u) = \chi \operatorname{div} u + \langle \nabla\chi, u\rangle`
 
-on `Ω` (`TauCeti.HasWeakDivergenceOn.contDiffOn_smul`). Nothing is assumed about `χ` off `Ω`, and
-the measure is arbitrary. For a solenoidal `u` this reads `div (χ u) = ⟪∇χ, u⟫`
-(`TauCeti.IsSolenoidalOn.hasWeakDivergenceOn_contDiffOn_smul`): multiplying a divergence-free
-field by a cutoff produces exactly this error term, which is the quantity a divergence-free
-cutoff argument has to correct.
+on $`\Omega` ({forward}`TauCeti.HasWeakDivergenceOn.contDiffOn_smul`). Nothing is assumed about
+$`\chi` off $`\Omega`, and the measure is arbitrary. For a solenoidal $`u` this reads
+$`\operatorname{div}(\chi u) = \langle \nabla\chi, u\rangle`
+({forward}`TauCeti.IsSolenoidalOn.hasWeakDivergenceOn_contDiffOn_smul`): multiplying a
+divergence-free field by a cutoff produces exactly this error term, which is the quantity a
+divergence-free cutoff argument has to correct.
 
-Since `χ φ` is only `C¹` for a test function `φ`, the rule rests on extending the defining
-identity of the weak divergence from `𝓓(Ω, ℝ)` to `C¹` functions compactly supported in `Ω`
-(`TauCeti.HasWeakDivergenceOn.integral_inner_gradient_eq_neg_integral_mul_of_contDiff`), by
-approximating them in `C¹` by test functions supported in one compact subset of `Ω`. This
-extension and the resulting characterization follow the corresponding results for weak
-directional derivatives, `TauCeti.HasWeakLineDerivOn.integral_fderiv_smul_eq_neg_integral_smul`
-and `TauCeti.hasWeakLineDerivOn_iff_contDiff_one`.
+Since $`\chi \varphi` is only $`C^1` for a test function $`\varphi`, the rule rests on extending the
+defining identity of the weak divergence from $`\mathcal{D}(\Omega, \mathbb{R})` to $`C^1` functions
+compactly supported in $`\Omega`
+({forward}`TauCeti.HasWeakDivergenceOn.integral_inner_gradient_eq_neg_integral_mul_of_contDiff`), by
+approximating them in $`C^1` by test functions supported in one compact subset of $`\Omega`. This
+extension and the resulting characterization follow the corresponding results for weak directional
+derivatives,
+{name (scope := "TauCeti.Analysis.Sobolev.WeakDeriv.IntegrationByParts")}`TauCeti.HasWeakLineDerivOn.integral_fderiv_smul_eq_neg_integral_smul`
+and
+{name (scope := "TauCeti.Analysis.Sobolev.WeakDeriv.IntegrationByParts")}`TauCeti.hasWeakLineDerivOn_iff_contDiff_one`.
 
 ## Main results
 
-* `TauCeti.HasWeakDivergenceOn.integral_inner_gradient_eq_neg_integral_mul_of_contDiff`: the
-  identity `∫ ⟪u, ∇φ⟫ = -∫ φ g` for `C¹` functions `φ` compactly supported in `Ω`.
-* `TauCeti.hasWeakDivergenceOn_iff_contDiff_one`: the weak divergence is characterized by these
-  `C¹` test functions.
-* `TauCeti.HasWeakDivergenceOn.contDiffOn_smul`: the product rule
-  `div (χ u) = χ div u + ⟪∇χ, u⟫` for `χ` of class `C¹` on `Ω`.
-* `TauCeti.IsSolenoidalOn.hasWeakDivergenceOn_contDiffOn_smul`: its solenoidal case.
+* {forward}`TauCeti.HasWeakDivergenceOn.integral_inner_gradient_eq_neg_integral_mul_of_contDiff`:
+  the identity $`\int \langle u, \nabla\varphi\rangle = -\int \varphi g` for $`C^1` functions
+  $`\varphi` compactly supported in $`\Omega`.
+* {forward}`TauCeti.hasWeakDivergenceOn_iff_contDiff_one`: the weak divergence is characterized by
+  these $`C^1` test functions.
+* {forward}`TauCeti.HasWeakDivergenceOn.contDiffOn_smul`: the product rule
+  $`\operatorname{div}(\chi u) = \chi \operatorname{div} u + \langle \nabla\chi, u\rangle` for
+  $`\chi` of class $`C^1` on $`\Omega`.
+* {forward}`TauCeti.IsSolenoidalOn.hasWeakDivergenceOn_contDiffOn_smul`: its solenoidal case.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, §3.1 (the Leibniz
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, §3.1 (the Leibniz
   rule for the product of a distribution and a smooth function).
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §5.2.3, Theorem 1(iv).
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §5.2.3, Theorem 1(iv).
 -/
 
 public section
@@ -65,9 +74,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteS
   [MeasurableSpace E] [OpensMeasurableSpace E] {μ : Measure E} {Ω : Opens E} {u : E → E}
   {g : E → ℝ}
 
-/-- If a test function `ψ` is within `η` of a `C¹` function `φ` in `C¹`, both supported in a
-compact `K ⊆ Ω`, then `φ` satisfies the defining identity of the weak divergence up to an error
-`η (∫_K ‖u‖ + ∫_K ‖g‖)`. -/
+/-- If a test function {lean}`ψ` is within {lean}`η` of a $`C^1` function {lean}`φ` in $`C^1`, both
+supported in a compact $`K \subseteq \Omega`, then {lean}`φ` satisfies the defining identity of the
+weak divergence up to an error $`\eta (\int_K \|u\| + \int_K \|g\|)`. -/
 private theorem HasWeakDivergenceOn.norm_integral_inner_gradient_add_integral_mul_le
     (hu : HasWeakDivergenceOn μ Ω u g) {K : Set E} (hK : IsCompact K) (hKΩ : K ⊆ Ω)
     {φ : E → ℝ} (hφ : ContDiff ℝ 1 φ) (hφK : tsupport φ ⊆ K) {ψ : 𝓓(Ω, ℝ)}
@@ -115,9 +124,9 @@ private theorem HasWeakDivergenceOn.norm_integral_inner_gradient_add_integral_mu
   rw [hu.integral_inner_gradient_eq_neg_integral_mul ψ]
   abel_nf
 
-/-- **Weak divergence against `C¹` functions.** The defining identity `∫ ⟪u, ∇φ⟫ = -∫ φ g` of a
-weak divergence holds for every `C¹` function `φ` compactly supported in `Ω`, not only for test
-functions. -/
+/-- *Weak divergence against $`C^1` functions.* The defining identity
+$`\int \langle u, \nabla\varphi\rangle = -\int \varphi g` of a weak divergence holds for every
+$`C^1` function {lean}`φ` compactly supported in {lean}`Ω`, not only for test functions. -/
 theorem HasWeakDivergenceOn.integral_inner_gradient_eq_neg_integral_mul_of_contDiff
     (hu : HasWeakDivergenceOn μ Ω u g) {φ : E → ℝ} (hφ : ContDiff ℝ 1 φ)
     (hφc : HasCompactSupport φ) (hφs : tsupport φ ⊆ Ω) :
@@ -140,8 +149,8 @@ theorem HasWeakDivergenceOn.integral_inner_gradient_eq_neg_integral_mul_of_contD
   rw [zero_add, div_mul_eq_mul_div, div_le_iff₀ (by linarith)]
   nlinarith
 
-/-- The weak divergence is characterized by integration by parts against all `C¹` functions
-compactly supported in `Ω`. -/
+/-- The weak divergence is characterized by integration by parts against all $`C^1` functions
+compactly supported in {lean}`Ω`. -/
 theorem hasWeakDivergenceOn_iff_contDiff_one (hu : LocallyIntegrableOn u Ω μ)
     (hg : LocallyIntegrableOn g Ω μ) :
     HasWeakDivergenceOn μ Ω u g ↔
@@ -154,8 +163,9 @@ theorem hasWeakDivergenceOn_iff_contDiff_one (hu : LocallyIntegrableOn u Ω μ)
 
 variable [FiniteDimensional ℝ E]
 
-/-- **The product rule for the weak divergence.** If `u` has weak divergence `g` on `Ω` and `χ`
-is `C¹` on `Ω`, then `χ u` has weak divergence `χ g + ⟪∇χ, u⟫` on `Ω`. -/
+/-- *The product rule for the weak divergence.* If {lean}`u` has weak divergence {lean}`g` on
+{lean}`Ω` and {lean}`χ` is $`C^1` on {lean}`Ω`, then $`\chi u` has weak divergence
+$`\chi g + \langle \nabla\chi, u\rangle` on {lean}`Ω`. -/
 theorem HasWeakDivergenceOn.contDiffOn_smul (hu : HasWeakDivergenceOn μ Ω u g) {χ : E → ℝ}
     (hχ : ContDiffOn ℝ 1 χ Ω) :
     HasWeakDivergenceOn μ Ω (fun x ↦ χ x • u x) (fun x ↦ χ x * g x + ⟪∇ χ x, u x⟫_ℝ) := by
@@ -203,8 +213,9 @@ theorem HasWeakDivergenceOn.contDiffOn_smul (hu : HasWeakDivergenceOn μ Ω u g)
   rw [integral_add hint3 hint2]
   linarith
 
-/-- **The product rule for a solenoidal field.** If `u` is solenoidal on `Ω` and `χ` is `C¹` on
-`Ω`, then `χ u` has weak divergence `⟪∇χ, u⟫` on `Ω`. -/
+/-- *The product rule for a solenoidal field.* If {lean}`u` is solenoidal on {lean}`Ω` and {lean}`χ`
+is $`C^1` on {lean}`Ω`, then $`\chi u` has weak divergence $`\langle \nabla\chi, u\rangle` on
+{lean}`Ω`. -/
 theorem IsSolenoidalOn.hasWeakDivergenceOn_contDiffOn_smul (hu : IsSolenoidalOn μ Ω u)
     {χ : E → ℝ} (hχ : ContDiffOn ℝ 1 χ Ω) :
     HasWeakDivergenceOn μ Ω (fun x ↦ χ x • u x) (fun x ↦ ⟪∇ χ x, u x⟫_ℝ) := by

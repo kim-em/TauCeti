@@ -15,32 +15,37 @@ import TauCeti.Analysis.Sobolev.Wkp.Extension
 import TauCeti.Analysis.Sobolev.Wkp.Leibniz
 import TauCeti.Analysis.Sobolev.Wkp.MeyersSerrin
 import TauCeti.MeasureTheory.Function.Lp.Multiplication.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactly supported higher-order Sobolev functions
 
-The first-order part of a `W^{k+1,p}` function records its value and weak gradient. If the
+The first-order part of a $`W^{k+1,p}` function records its value and weak gradient. If the
 value vanishes almost everywhere outside a compact set, the gradient vanishes there too,
 since the complement is open. A smooth mollification on the whole space is then a test function.
-The resulting equality holds in the full `W^{k+1,p}` space: uniqueness of weak derivatives
+The resulting equality holds in the full $`W^{k+1,p}` space: uniqueness of weak derivatives
 determines all its higher components from its value.
 
-On an arbitrary open set `Ω` and for `1 ≤ p < ∞`, multiplying a `C^∞(Ω)` Sobolev representative by
-expanding smooth cutoffs approximates it in `W^{k,p}(Ω)` by elements vanishing almost everywhere on
-`Ω` outside compact subsets of `E`. Combined with Meyers–Serrin smooth density on `Ω`, such
-bounded-support elements are dense in `W^{k,p}(Ω)` without any boundedness or boundary regularity
-assumption on `Ω` (`TauCeti.Wkp.dense_exists_isCompact_value_ae_eq_zero`).
+On an arbitrary open set $`\Omega` and for $`1 \le p < \infty`, multiplying a $`C^{\infty}(\Omega)`
+Sobolev representative by expanding smooth cutoffs approximates it in $`W^{k,p}(\Omega)` by elements
+vanishing almost everywhere on $`\Omega` outside compact subsets of $`E`. Combined with
+Meyers–Serrin smooth density on $`\Omega`, such bounded-support elements are dense in
+$`W^{k,p}(\Omega)` without any boundedness or boundary regularity assumption on $`\Omega`
+({forward}`TauCeti.Wkp.dense_exists_isCompact_value_ae_eq_zero`).
 
-Away from the boundary every element of `W^{k,p}(Ω)` is a whole-space Sobolev function: on an open
-set `Q` with compact closure inside `Ω` it agrees with an element of `W^{k,p}(E)`, its product with
-a smooth cutoff extended by zero (`TauCeti.Wkp.exists_value_ae_eq_of_isCompact_closure`). This
-extension is bounded from `W^{k,p}(Ω)` to `W^{k,p}(E)`, by the closed graph estimate
-`TauCeti.Wkp.exists_norm_le_of_forall_exists_value_ae_eq`. Since the cutoff takes values in
-`[0, 1]`, it keeps every almost-everywhere bound `|u| ≤ R` on `Ω` with `R ≥ 0`.
+Away from the boundary every element of $`W^{k,p}(\Omega)` is a whole-space Sobolev function: on an
+open set $`Q` with compact closure inside $`\Omega` it agrees with an element of $`W^{k,p}(E)`, its
+product with a smooth cutoff extended by zero
+({forward}`TauCeti.Wkp.exists_value_ae_eq_of_isCompact_closure`). This extension is bounded from
+$`W^{k,p}(\Omega)` to $`W^{k,p}(E)`, by the closed graph estimate
+{name}`TauCeti.Wkp.exists_norm_le_of_forall_exists_value_ae_eq`. Since the cutoff takes values in
+$`[0, 1]`, it keeps every almost-everywhere bound $`|u| \le R` on $`\Omega` with $`R \ge 0`.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §§5.3.1–5.3.2.
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §§5.3.1–5.3.2.
 -/
 
 public section
@@ -156,8 +161,9 @@ theorem mem_wkp0Submodule_top_of_value_ae_eq_zero (hp : p ≠ ∞)
   mem_wkp0Submodule_top_of_firstOrder_ae_eq_zero hp k u hK
     (firstOrder_ae_eq_zero_of_value_ae_eq_zero_of_isCompact k u hK hu)
 
-/-- Expanding smooth cutoffs approximate any `W^{k,p}(Ω)` element represented by a smooth function
-on `Ω` by elements whose values vanish almost everywhere outside compact subsets of `E`. -/
+/-- Expanding smooth cutoffs approximate any $`W^{k,p}(\Omega)` element represented by a smooth
+function on $`\Omega` by elements whose values vanish almost everywhere outside compact subsets of
+{lean}`E`. -/
 private theorem exists_tendsto_value_ae_eq_zero_of_contDiffOn (hp : p ≠ ∞) (k : ℕ)
     (u : Wkp mu Omega p k) {f : E → ℝ} (hf : ContDiffOn ℝ (⊤ : ℕ∞) f Omega)
     (hu : (value k u : E → ℝ) =ᵐ[mu.restrict Omega] f) :
@@ -205,8 +211,9 @@ private theorem exists_tendsto_value_ae_eq_zero_of_contDiffOn (hp : p ≠ ∞) (
       simpa only [Function.comp_def, ← toReal_eLpNorm, hcongr, ENNReal.toReal_zero] using
         (ENNReal.tendsto_toReal ENNReal.zero_ne_top).comp he
 
-/-- On an arbitrary open set `Ω` and for `1 ≤ p < ∞`, elements of `W^{k,p}(Ω)` whose value
-vanishes almost everywhere outside a compact subset of `E` are dense in `W^{k,p}(Ω)`. -/
+/-- On an arbitrary open set $`\Omega` and for $`1 \le p < \infty`, elements of $`W^{k,p}(\Omega)`
+whose value vanishes almost everywhere outside a compact subset of {lean}`E` are dense in
+$`W^{k,p}(\Omega)`. -/
 theorem dense_exists_isCompact_value_ae_eq_zero (hp : p ≠ ∞) (k : ℕ) :
     Dense {u : Wkp mu Omega p k | ∃ K : Set E, IsCompact K ∧
       ∀ᵐ x ∂mu.restrict Omega, x ∉ K → value k u x = 0} := by
@@ -222,12 +229,13 @@ theorem dense_exists_isCompact_value_ae_eq_zero (hp : p ≠ ∞) (k : ℕ) :
   rw [(dense_contDiffOn_representatives (mu := mu) (Omega := Omega) hp k).closure_eq] at hcl
   exact hcl (mem_univ u)
 
-/-- **Localization away from the boundary.** Let `Q` be open with compact closure inside `Ω`. Every
-element `u` of `W^{k,p}(Ω)` agrees on `Q` with an element `g` of `W^{k,p}(E)`: the product of `u`
-with a smooth cutoff equal to `1` near `closure Q`, extended by zero. No regularity of `∂Ω` is
-assumed. The extension is bounded: `‖g‖ ≤ C ‖u‖` for a constant `C ≥ 0` independent of `u`. The
-cutoff takes values in `[0, 1]`, so `|g| ≤ R` almost everywhere on `E` whenever `|u| ≤ R` almost
-everywhere on `Ω` and `R ≥ 0`. -/
+/-- *Localization away from the boundary.* Let {lean}`Q` be open with compact closure inside
+$`\Omega`. Every element $`u` of $`W^{k,p}(\Omega)` agrees on {lean}`Q` with an element $`g` of
+$`W^{k,p}(E)`: the product of $`u` with a smooth cutoff equal to $`1` near
+$`\operatorname{closure}(Q)`, extended by zero. No regularity of $`\partial\Omega` is assumed. The
+extension is bounded: $`\|g\| \le C \|u\|` for a constant $`C \ge 0` independent of $`u`. The cutoff
+takes values in $`[0, 1]`, so $`|g| \le R` almost everywhere on {lean}`E` whenever $`|u| \le R`
+almost everywhere on $`\Omega` and $`R \ge 0`. -/
 theorem exists_value_ae_eq_of_isCompact_closure {Q : Opens E}
     (hQc : IsCompact (closure (Q : Set E))) (hQΩ : closure (Q : Set E) ⊆ Omega) (k : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ u : Wkp mu Omega p k, ∃ g : Wkp mu ⊤ p k,

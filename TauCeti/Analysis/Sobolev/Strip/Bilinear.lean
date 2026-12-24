@@ -8,49 +8,55 @@ module
 public import TauCeti.Analysis.Sobolev.Strip.W1p
 import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 import TauCeti.MeasureTheory.Function.Lp.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Bilinear products in the Sobolev spaces `W^{1,p}` of the strip, for `p > 2`
+# Bilinear products in the Sobolev spaces $`W^{1,p}` of the strip, for $`p > 2`
 
-Let `B : V →L[ℝ] V' →L[ℝ] W` be a continuous bilinear map. The product `z ↦ B (ξ z) (η z)` of two
-sections over the strip `ℝ × [0, 1]` has jet given by the Leibniz rule
-(`TauCeti.StripSobolev.jet_bilin`): in terms of the jets `a = (ξ, ξ_s, ξ_t)` and
-`b = (η, η_s, η_t)` it is
+Let $`B`, from $`V` to continuous linear maps from $`V'` to $`W`, be a continuous bilinear map. The
+product $`z \mapsto B(\xi(z), \eta(z))` of two sections over the strip $`\mathbb{R} \times [0, 1]`
+has jet given by the Leibniz rule ({name}`TauCeti.StripSobolev.jet_bilin`): in terms of the jets
+$`a = (\xi, \xi_s, \xi_t)` and $`b = (\eta, \eta_s, \eta_t)` it is
 
-`TauCeti.StripSobolev.jetBilin B a b = (B(ξ, η), B(ξ_s, η) + B(ξ, η_s), B(ξ_t, η) + B(ξ, η_t))`.
+$`\operatorname{jetBilin}(B, a, b) = (B(\xi, \eta), B(\xi_s, \eta) + B(\xi, \eta_s), B(\xi_t, \eta) + B(\xi, \eta_t))`
+({name}`TauCeti.StripSobolev.jetBilin`).
 
-Each derivative term pairs a derivative of one factor with the value of the other, so a bound on
-the values in the supremum norm bounds the product in `W^{1,p}`. For spaces `S`, `S'` and `T` of
-sections with jets in `Lᵖ`, such that `B` maps `S × S'` into `T` and the elements of `S` and `S'`
-are bounded on the strip by constants `C` and `C'` times the `Lᵖ` norms of their jets, the
-product satisfies
+Each derivative term pairs a derivative of one factor with the value of the other, so a bound on the
+values in the supremum norm bounds the product in $`W^{1,p}`. For spaces $`S`, $`S'` and $`T` of
+sections with jets in $`L^p`, such that $`B` maps $`S \times S'` into $`T` and the elements of $`S`
+and $`S'` are bounded on the strip by constants $`C` and $`C'` times the $`L^p` norms of their jets,
+the product satisfies
 
-`‖B(ξ, η)‖_{W^{1,p}} ≤ ‖B‖ (C + C') ‖ξ‖_{W^{1,p}} ‖η‖_{W^{1,p}}`
+$`\|B(\xi, \eta)\|_{W^{1,p}} \le \|B\| (C + C') \|\xi\|_{W^{1,p}} \|\eta\|_{W^{1,p}}`
 
-(`TauCeti.StripSobolev.norm_toJetClosure_bilin_le`), so it extends to a continuous bilinear map
-`TauCeti.StripSobolev.bilinL B hB hS hS'` from `jetClosure p S × jetClosure p S'` to
-`jetClosure p T`, the closures of the `Lᵖ` jets. It sends jets of sections to the jet of their
-product (`TauCeti.StripSobolev.bilinL_toJetClosure`), and on all of
-`jetClosure p S × jetClosure p S'` it is the Leibniz rule applied to the `Lᵖ` jets, almost
-everywhere on the strip
-(`TauCeti.StripSobolev.coeFn_bilinL`). Since the norm of `jetClosure p S` is translation
-invariant, the constant is uniform along the strip, and when `S`, `S'` and `T` are invariant
-under translation in `s` the product commutes with translation
-(`TauCeti.StripSobolev.translate_bilinL`).
+({forward}`TauCeti.StripSobolev.norm_toJetClosure_bilin_le`), so it extends to a continuous bilinear
+map {forward}`TauCeti.StripSobolev.bilinL` applied to $`B` and the hypotheses $`hB`, $`hS` and
+$`hS'` from $`\operatorname{jetClosure}(p, S) \times \operatorname{jetClosure}(p, S')` to
+$`\operatorname{jetClosure}(p, T)`, the closures of the $`L^p` jets. It sends jets of sections to
+the jet of their product ({forward}`TauCeti.StripSobolev.bilinL_toJetClosure`), and on all of
+$`\operatorname{jetClosure}(p, S) \times \operatorname{jetClosure}(p, S')` it is the Leibniz rule
+applied to the $`L^p` jets, almost everywhere on the strip
+({forward}`TauCeti.StripSobolev.coeFn_bilinL`). Since the norm of $`\operatorname{jetClosure}(p, S)`
+is translation invariant, the constant is uniform along the strip, and when $`S`, $`S'` and $`T` are
+invariant under translation in $`s` the product commutes with translation
+({forward}`TauCeti.StripSobolev.translate_bilinL`).
 
-The test sections of the strip with boundary values in subspaces `F₀`, `F₁` of `V` and `F₀'`,
-`F₁'` of `V'` are mapped by `B` into the test sections with boundary values in `G₀` and `G₁`,
-whenever `B` maps `F₀ × F₀'` into `G₀` and `F₁ × F₁'` into `G₁`
-(`TauCeti.StripSobolev.bilin_mem_testSection`); for instance the product of two maps with values in
-`ℂ` and boundary values in the totally real line `ℝ ⊂ ℂ` has boundary values in `ℝ`. For
-`2 < p < ∞`, Morrey's estimate bounds the test sections on the strip by their `W^{1,p}` norms
-(`TauCeti.StripSobolev.exists_ae_norm_le_mul_norm_toW1p`), so `bilinL` is a continuous bilinear
-map
+The test sections of the strip with boundary values in subspaces $`F_0`, $`F_1` of $`V` and $`F_0'`,
+$`F_1'` of $`V'` are mapped by $`B` into the test sections with boundary values in $`G_0` and
+$`G_1`, whenever $`B` maps $`F_0 \times F_0'` into $`G_0` and $`F_1 \times F_1'` into $`G_1`
+({forward}`TauCeti.StripSobolev.bilin_mem_testSection`); for instance the product of two maps with
+values in $`\mathbb{C}` and boundary values in the totally real line
+$`\mathbb{R} \subset \mathbb{C}` has boundary values in $`\mathbb{R}`. For $`2 < p < \infty`,
+Morrey's estimate bounds the test sections on the strip by their $`W^{1,p}` norms
+({name}`TauCeti.StripSobolev.exists_ae_norm_le_mul_norm_toW1p`), so
+{forward (full := TauCeti.StripSobolev.bilinL)}`bilinL` is a continuous bilinear map
 
-`W^{1,p}_F(ℝ × [0, 1], V) × W^{1,p}_{F'}(ℝ × [0, 1], V') → W^{1,p}_G(ℝ × [0, 1], W)`,
+$`W^{1,p}_F(\mathbb{R} \times [0, 1], V) \times W^{1,p}_{F'}(\mathbb{R} \times [0, 1], V') \to W^{1,p}_G(\mathbb{R} \times [0, 1], W)`,
 
 and the continuous representative of the product is the product of the continuous representatives
-(`TauCeti.StripSobolev.continuousValue_bilinL`).
+({forward}`TauCeti.StripSobolev.continuousValue_bilinL`).
 
 These products, with constants uniform along the strip and respecting the boundary conditions,
 are the nonlinear estimates used to set up the Cauchy–Riemann operator on increments of
@@ -58,9 +64,10 @@ holomorphic strips with boundary on Lagrangian submanifolds.
 
 ## References
 
-* R. A. Adams, J. J. F. Fournier, *Sobolev Spaces*, 2nd ed., Theorem 4.39.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Appendix B.1,
-  on the Sobolev embedding `W^{1,p} ⊂ C⁰` for `p > 2` on surfaces and the resulting products.
+* R. A. Adams, J. J. F. Fournier, _Sobolev Spaces_, 2nd ed., Theorem 4.39.
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Appendix B.1,
+  on the Sobolev embedding $`W^{1,p} \subset C^0` for $`p > 2` on surfaces and the resulting
+  products.
 -/
 
 public section
@@ -75,7 +82,7 @@ namespace TauCeti.StripSobolev
 variable {V V' W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddCommGroup V']
   [NormedSpace ℝ V'] [NormedAddCommGroup W] [NormedSpace ℝ W] (B : V →L[ℝ] V' →L[ℝ] W)
 
-/-! ### Products in the closures of `Lᵖ` jets -/
+/-! ### Products in the closures of $`L^p` jets -/
 
 section JetClosure
 
@@ -86,10 +93,10 @@ variable [CompleteSpace W] {p : ℝ≥0∞} [Fact (1 ≤ p)] {S : Submodule ℝ 
 variable {B}
 
 omit [CompleteSpace W] in
-/-- **The product estimate.** If `B` maps `S × S'` into `T`, and the elements of `S` and `S'` are
-bounded almost everywhere on the strip by `C` and `C'` times the `Lᵖ` norms of their jets, then
-the `Lᵖ` norm of the jet of a product is at most `‖B‖ (C + C')` times the product of the `Lᵖ`
-norms of the jets of the factors. -/
+/-- *The product estimate.* If {lean}`B` maps $`S \times S'` into {lean}`T`, and the elements of
+{lean}`S` and {lean}`S'` are bounded almost everywhere on the strip by {lean}`C` and {lean}`C'`
+times the $`L^p` norms of their jets, then the $`L^p` norm of the jet of a product is at most
+$`\|B\| (C + C')` times the product of the $`L^p` norms of the jets of the factors. -/
 theorem norm_toJetClosure_bilin_le (hB : ∀ ξ ∈ S, ∀ η ∈ S', (fun z ↦ B (ξ z) (η z)) ∈ T)
     {C C' : ℝ≥0}
     (hC : ∀ ξ : S, ∀ᵐ z ∂stripMeasure, ‖(ξ : ℝ × ℝ → V) z‖ ≤ C * ‖toJetClosure p S ξ‖)
@@ -118,7 +125,8 @@ theorem norm_toJetClosure_bilin_le (hB : ∀ ξ ∈ S, ∀ η ∈ S', (fun z ↦
   exact h.trans_eq (by rw [ha, hb]; ring)
 
 variable (B p) in
-/-- The product with a fixed element `ξ` of `S`, `η ↦ B (ξ, η)`, from `S'` to `jetClosure p T`. -/
+/-- The product with a fixed element {lean}`ξ` of {lean}`S`, $`\eta \mapsto B (\xi, \eta)`, from
+{lean}`S'` to {lean}`jetClosure p T`. -/
 private def bilinRightₗ (hB : ∀ ξ ∈ S, ∀ η ∈ S', (fun z ↦ B (ξ z) (η z)) ∈ T) (ξ : S) :
     S' →ₗ[ℝ] jetClosure p T where
   toFun η := toJetClosure p T ⟨_, hB _ ξ.property _ η.property⟩
@@ -134,7 +142,8 @@ private def bilinRightₗ (hB : ∀ ξ ∈ S, ∀ η ∈ S', (fun z ↦ B (ξ z)
     simp
 
 variable (p B) in
-/-- The product with a fixed element `ξ` of `S`, extended by continuity to `jetClosure p S'`. -/
+/-- The product with a fixed element {lean}`ξ` of {lean}`S`, extended by continuity to
+{lean}`jetClosure p S'`. -/
 private def bilinRight (hB : ∀ ξ ∈ S, ∀ η ∈ S', (fun z ↦ B (ξ z) (η z)) ∈ T) (ξ : S) :
     jetClosure p S' →L[ℝ] jetClosure p T :=
   (bilinRightₗ B p hB ξ).extendOfNorm (toJetClosure p S')
@@ -161,8 +170,8 @@ private theorem norm_bilinRight_le (hB : ∀ ξ ∈ S, ∀ η ∈ S', (fun z ↦
     fun η ↦ norm_toJetClosure_bilin_le hB hC hC' ξ η
 
 variable (B) in
-/-- The product with a fixed element `y` of `jetClosure p S'`, `ξ ↦ B (ξ, y)`, from `S` to
-`jetClosure p T`. -/
+/-- The product with a fixed element {lean}`y` of {lean}`jetClosure p S'`,
+$`\xi \mapsto B (\xi, y)`, from {lean}`S` to {lean}`jetClosure p T`. -/
 private def bilinLeftₗ (hB : ∀ ξ ∈ S, ∀ η ∈ S', (fun z ↦ B (ξ z) (η z)) ∈ T)
     (hS : ∃ C : ℝ≥0, ∀ ξ : S, ∀ᵐ z ∂stripMeasure,
       ‖(ξ : ℝ × ℝ → V) z‖ ≤ C * ‖toJetClosure p S ξ‖)
@@ -188,8 +197,8 @@ private def bilinLeftₗ (hB : ∀ ξ ∈ S, ∀ η ∈ S', (fun z ↦ B (ξ z) 
     simp
 
 variable (B) in
-/-- The product with a fixed element `y` of `jetClosure p S'`, extended by continuity to
-`jetClosure p S`. -/
+/-- The product with a fixed element {lean}`y` of {lean}`jetClosure p S'`, extended by continuity to
+{lean}`jetClosure p S`. -/
 private def bilinLeft (hB : ∀ ξ ∈ S, ∀ η ∈ S', (fun z ↦ B (ξ z) (η z)) ∈ T)
     (hS : ∃ C : ℝ≥0, ∀ ξ : S, ∀ᵐ z ∂stripMeasure,
       ‖(ξ : ℝ × ℝ → V) z‖ ≤ C * ‖toJetClosure p S ξ‖)
@@ -228,15 +237,15 @@ private theorem norm_bilinLeft_apply_le (hB : ∀ ξ ∈ S, ∀ η ∈ S', (fun 
   exact norm_toJetClosure_bilin_le hB hC hC' ξ η
 
 variable (B) in
-/-- **The product of `W^{1,p}` sections of the strip.** For a continuous bilinear map `B` mapping
-`S × S'` into `T`, where the elements of `S` and `S'` are bounded almost everywhere on the strip by
-constants times the `Lᵖ` norms of their jets, the continuous bilinear map
-`jetClosure p S →L[ℝ] jetClosure p S' →L[ℝ] jetClosure p T` extending
-`(ξ, η) ↦ (z ↦ B (ξ z) (η z))` (`TauCeti.StripSobolev.bilinL_toJetClosure`). Its norm is at most
-`‖B‖ (C + C')` for the bounding constants `C` and `C'`
-(`TauCeti.StripSobolev.norm_bilinL_apply_apply_le`), and it is the Leibniz rule
-`TauCeti.StripSobolev.jetBilin B` applied to the `Lᵖ` jets almost everywhere on the strip
-(`TauCeti.StripSobolev.coeFn_bilinL`). -/
+/-- *The product of $`W^{1,p}` sections of the strip.* For a continuous bilinear map {lean}`B`
+mapping $`S \times S'` into {lean}`T`, where the elements of {lean}`S` and {lean}`S'` are bounded
+almost everywhere on the strip by constants times the $`L^p` norms of their jets, the continuous
+bilinear map {lean}`jetClosure p S →L[ℝ] jetClosure p S' →L[ℝ] jetClosure p T` extending
+{lean}`fun (ξ : ℝ × ℝ → V) (η : ℝ × ℝ → V') ↦ fun z ↦ B (ξ z) (η z)`
+({forward}`TauCeti.StripSobolev.bilinL_toJetClosure`). Its norm is at most $`\|B\| (C + C')` for the
+bounding constants $`C` and $`C'` ({forward}`TauCeti.StripSobolev.norm_bilinL_apply_apply_le`), and
+it is the Leibniz rule {lean}`TauCeti.StripSobolev.jetBilin B` applied to the $`L^p` jets almost
+everywhere on the strip ({forward}`TauCeti.StripSobolev.coeFn_bilinL`). -/
 def bilinL (hB : ∀ ξ ∈ S, ∀ η ∈ S', (fun z ↦ B (ξ z) (η z)) ∈ T)
     (hS : ∃ C : ℝ≥0, ∀ ξ : S, ∀ᵐ z ∂stripMeasure,
       ‖(ξ : ℝ × ℝ → V) z‖ ≤ C * ‖toJetClosure p S ξ‖)
@@ -286,9 +295,10 @@ theorem continuous_bilinL :
     Continuous fun xy : jetClosure p S × jetClosure p S' ↦ bilinL B hB hS hS' xy.1 xy.2 :=
   (bilinL B hB hS hS').continuous₂
 
-/-- **The product estimate in `W^{1,p}`**: the norm of the product is at most `‖B‖ (C + C')` times
-the product of the norms of the factors, for constants `C` and `C'` bounding the elements of `S`
-and `S'` almost everywhere on the strip by the `Lᵖ` norms of their jets. -/
+/-- *The product estimate in $`W^{1,p}`*: the norm of the product is at most $`\|B\| (C + C')` times
+the product of the norms of the factors, for constants {lean}`C` and {lean}`C'` bounding the
+elements of {lean}`S` and {lean}`S'` almost everywhere on the strip by the $`L^p` norms of their
+jets. -/
 theorem norm_bilinL_apply_apply_le {C C' : ℝ≥0}
     (hC : ∀ ξ : S, ∀ᵐ z ∂stripMeasure, ‖(ξ : ℝ × ℝ → V) z‖ ≤ C * ‖toJetClosure p S ξ‖)
     (hC' : ∀ η : S', ∀ᵐ z ∂stripMeasure, ‖(η : ℝ × ℝ → V') z‖ ≤ C' * ‖toJetClosure p S' η‖)
@@ -300,9 +310,9 @@ theorem norm_bilinL_apply_apply_le {C C' : ℝ≥0}
     rw [bilinL_toJetClosure]
     exact norm_toJetClosure_bilin_le hB hC hC' ξ η
 
-/-- **The Leibniz rule in `W^{1,p}`.** Almost everywhere on the strip, the `Lᵖ` jet of the product
-of two elements of `jetClosure p S` and `jetClosure p S'` is the Leibniz rule
-`TauCeti.StripSobolev.jetBilin B` applied to their `Lᵖ` jets. -/
+/-- *The Leibniz rule in $`W^{1,p}`.* Almost everywhere on the strip, the $`L^p` jet of the product
+of two elements of {lean}`jetClosure p S` and {lean}`jetClosure p S'` is the Leibniz rule
+{lean}`TauCeti.StripSobolev.jetBilin B` applied to their $`L^p` jets. -/
 theorem coeFn_bilinL (x : jetClosure p S) (y : jetClosure p S') :
     (bilinL B hB hS hS' x y : Lp (W × W × W) p stripMeasure) =ᵐ[stripMeasure]
       fun z ↦ jetBilin B ((x : Lp (V × V × V) p stripMeasure) z)
@@ -340,8 +350,8 @@ theorem coeFn_bilinL (x : jetClosure p S) (y : jetClosure p S') :
   refine (((continuous_jetBilin B).tendsto _).comp (h₁.prodMk_nhds h₂)).congr fun n ↦ ?_
   exact (hz₄ _).symm
 
-/-- **The product commutes with translation** in the `s` direction, when `S`, `S'` and `T` are
-invariant under it. -/
+/-- *The product commutes with translation* in the $`s` direction, when {lean}`S`, {lean}`S'` and
+{lean}`T` are invariant under it. -/
 theorem translate_bilinL [IsTranslationInvariant S] [IsTranslationInvariant S']
     [IsTranslationInvariant T] (a : ℝ) (x : jetClosure p S) (y : jetClosure p S') :
     translate p T a (bilinL B hB hS hS' x y) =
@@ -355,16 +365,17 @@ theorem translate_bilinL [IsTranslationInvariant S] [IsTranslationInvariant S']
 
 end JetClosure
 
-/-! ### Products of `W^{1,p}` sections of the strip with boundary conditions -/
+/-! ### Products of $`W^{1,p}` sections of the strip with boundary conditions -/
 
 section Strip
 
 variable {F₀ F₁ : Submodule ℝ V} {F₀' F₁' : Submodule ℝ V'} {G₀ G₁ : Submodule ℝ W}
 
 variable {B} in
-/-- **Products respect the boundary conditions.** If `B` maps `F₀ × F₀'` into `G₀` and
-`F₁ × F₁'` into `G₁`, it maps test sections with boundary values in `F₀`, `F₁` and in `F₀'`,
-`F₁'` to a test section with boundary values in `G₀`, `G₁`. -/
+/-- *Products respect the boundary conditions.* If {lean}`B` maps $`F_0 \times F_0'` into {lean}`G₀`
+and $`F_1 \times F_1'` into {lean}`G₁`, it maps test sections with boundary values in {lean}`F₀`,
+{lean}`F₁` and in {lean}`F₀'`, {lean}`F₁'` to a test section with boundary values in {lean}`G₀`,
+{lean}`G₁`. -/
 theorem bilin_mem_testSection (h₀ : ∀ a ∈ F₀, ∀ b ∈ F₀', B a b ∈ G₀)
     (h₁ : ∀ a ∈ F₁, ∀ b ∈ F₁', B a b ∈ G₁) {ξ : ℝ × ℝ → V} {η : ℝ × ℝ → V'}
     (hξ : ξ ∈ testSection F₀ F₁) (hη : η ∈ testSection F₀' F₁') :
@@ -384,8 +395,8 @@ variable (hB : ∀ ξ ∈ testSection F₀ F₁, ∀ η ∈ testSection F₀' F�
   (hS' : ∃ C : ℝ≥0, ∀ η : testSection F₀' F₁', ∀ᵐ z ∂stripMeasure,
     ‖(η : ℝ × ℝ → V') z‖ ≤ C * ‖toW1p F₀' F₁' p η‖)
 
-/-- **The continuous representative of a product** of elements of `W^{1,p}` of the strip, for
-`2 < p < ∞`, is the product of their continuous representatives, at every point of the closed
+/-- *The continuous representative of a product* of elements of $`W^{1,p}` of the strip, for
+$`2 < p < \infty`, is the product of their continuous representatives, at every point of the closed
 strip. -/
 theorem continuousValue_bilinL [CompleteSpace V'] [CompleteSpace W] (hp : 2 < p) (hpt : p ≠ ∞)
     (x : W1p F₀ F₁ p) (y : W1p F₀' F₁' p) (z : ℝ × I) :

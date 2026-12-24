@@ -7,39 +7,45 @@ module
 
 public import TauCeti.Analysis.Sobolev.W1p.CompactSupport
 public import TauCeti.Analysis.Sobolev.W1p.Multiplication
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sobolev localization across a chart boundary
 
-For open sets `U ≤ Ω` and a smooth bounded multiplier `ψ` with bounded gradient, assume
-`Ω ∩ tsupport ψ ⊆ U`. Multiplication by `ψ` followed by zero extension defines the bounded
-operator `TauCeti.W1p.localizeL : W^{1,p}(U) →L[ℝ] W^{1,p}(Ω)`. Its norm is at most `2 M`
-when both multiplier bounds are `M`, for every `1 ≤ p ≤ ∞`.
+For open sets $`U \le \Omega` and a smooth bounded multiplier $`\psi` with bounded gradient, assume
+$`\Omega \cap \operatorname{tsupport}(\psi) \subseteq U`. Multiplication by $`\psi` followed by zero
+extension defines the bounded operator $`\operatorname{localizeL}`, a continuous
+$`\mathbb{R}`-linear map from $`W^{1,p}(U)` to $`W^{1,p}(\Omega)`. Its norm is at most $`2 M` when
+both multiplier bounds are $`M`, for every $`1 \le p \le \infty`.
 
-This localizes a function from a boundary-chart intersection to the original domain. The
-support condition avoids the artificial boundary of the chart, while allowing nonzero
-values at the physical boundary of `Ω`. Restricting the result to `U` recovers `ψ u`,
-and localizing the restriction of a function on `Ω` equals multiplication by `ψ` there.
-These identities allow local boundary constructions to be assembled with a partition of
-unity. For every `1 ≤ p ≤ ∞`, localizing the restriction of a `W^{1,p}_0(Ω)` function to an open set
-`V` lands in `W^{1,p}_0(V)` when `V ∩ tsupport ψ ⊆ Ω` and `Ω ∩ tsupport ψ ⊆ V`
-(`TauCeti.W1p.localizeL_restrictL_mem_w1p0Submodule`). In particular a `W^{1,p}_0(Ω)` function
-vanishing off a compact subset of `V` restricts to `W^{1,p}_0(Ω ∩ V)`
-(`TauCeti.W1p.restrictL_mem_w1p0Submodule_of_isCompact`), and zero boundary values on `∂Ω ∩ U`
-give `ψ u ∈ W^{1,p}_0(Ω ∩ U')` for `ψ` compactly supported in an open `U' ⊆ U`
-(`TauCeti.W1p.exists_w1p0_value_ae_eq_mul_restrictL`). Consequently, zero boundary values
-carry over to any open set agreeing with `Ω` near such a compact set
-(`TauCeti.W1p.mem_w1p0Submodule_of_inter_eq_of_isCompact`).
+This localizes a function from a boundary-chart intersection to the original domain. The support
+condition avoids the artificial boundary of the chart, while allowing nonzero values at the physical
+boundary of $`\Omega`. Restricting the result to $`U` recovers $`\psi u`, and localizing the
+restriction of a function on $`\Omega` equals multiplication by $`\psi` there. These identities
+allow local boundary constructions to be assembled with a partition of unity. For every
+$`1 \le p \le \infty`, localizing the restriction of a $`W^{1,p}_0(\Omega)` function to an open set
+$`V` lands in $`W^{1,p}_0(V)` when $`V \cap \operatorname{tsupport}(\psi) \subseteq \Omega` and
+$`\Omega \cap \operatorname{tsupport}(\psi) \subseteq V`
+({forward}`TauCeti.W1p.localizeL_restrictL_mem_w1p0Submodule`). In particular a $`W^{1,p}_0(\Omega)`
+function vanishing off a compact subset of $`V` restricts to $`W^{1,p}_0(\Omega \cap V)`
+({forward}`TauCeti.W1p.restrictL_mem_w1p0Submodule_of_isCompact`), and zero boundary values on
+$`\partial\Omega \cap U` give $`\psi u \in W^{1,p}_0(\Omega \cap U')` for $`\psi` compactly
+supported in an open $`U' \subseteq U`
+({forward}`TauCeti.W1p.exists_w1p0_value_ae_eq_mul_restrictL`). Consequently, zero boundary values
+carry over to any open set agreeing with $`\Omega` near such a compact set
+({forward}`TauCeti.W1p.mem_w1p0Submodule_of_inter_eq_of_isCompact`).
 
-For any set with compact closure in `Ω` and finite `p`,
-`TauCeti.W1p.exists_zeroBoundaryLocalization` supplies a bounded cutoff operator into a
+For any set with compact closure in $`\Omega` and finite $`p`,
+{forward}`TauCeti.W1p.exists_zeroBoundaryLocalization` supplies a bounded cutoff operator into a
 zero-boundary Sobolev space on a finite-measure interior domain, preserving values on that set.
 No Sobolev embedding inequality or comparison with the dimension is assumed.
 
-The construction reuses `TauCeti.W1p.contDiffSMulL` and zero extension of the ambient
+The construction reuses {name}`TauCeti.W1p.contDiffSMulL` and zero extension of the ambient
 value-gradient jet; admissibility follows from
-`TauCeti.HasWeakFDerivOn.indicator_of_isClosed`. The localization argument is the one in
-L. C. Evans, *Partial Differential Equations*, 2nd ed., §5.4 (extension by boundary charts).
+{name}`TauCeti.HasWeakFDerivOn.indicator_of_isClosed`. The localization argument is the one in
+L. C. Evans, _Partial Differential Equations_, 2nd ed., §5.4 (extension by boundary charts).
 -/
 
 public section
@@ -86,9 +92,9 @@ private theorem localize_mem (hU : U ≤ Ω) (hψ : ContDiff ℝ ∞ ψ) (hM : 0
   by_cases hxU : x ∈ (U : Set E) <;>
     simp [hx, hxU]
 
-/-- Multiply a Sobolev function on `U` by a smooth cutoff, then extend it by zero to `Ω`.
-The relative support condition permits nonzero values on the physical boundary of `Ω`.
-The operator is bounded for every `1 ≤ p ≤ ∞`, including both endpoints. -/
+/-- Multiply a Sobolev function on {lean}`U` by a smooth cutoff, then extend it by zero to
+{lean}`Ω`. The relative support condition permits nonzero values on the physical boundary of
+{lean}`Ω`. The operator is bounded for every $`1 \le p \le \infty`, including both endpoints. -/
 def W1p.localizeL (hU : U ≤ Ω) (ψ : E → ℝ) (hψ : ContDiff ℝ ∞ ψ) (hM : 0 ≤ M)
     (hψM : ∀ x ∈ U, |ψ x| ≤ M) (hgM : ∀ x ∈ U, ‖∇ ψ x‖ ≤ M)
     (hs : (Ω : Set E) ∩ tsupport ψ ⊆ U) : W1p μ U p →L[ℝ] W1p μ Ω p :=
@@ -112,7 +118,7 @@ theorem W1p.coe_localizeL (hU : U ≤ Ω) (hψ : ContDiff ℝ ∞ ψ) (hM : 0 �
         (W1p.contDiffSMul ψ hψ hM hψM hgM u : Sobolev1JetLp μ U p) := by
   simp [W1p.localizeL]
 
-/-- The value of a localized function is `ψ u` on `U` and zero outside `U`. -/
+/-- The value of a localized function is $`\psi u` on {lean}`U` and zero outside {lean}`U`. -/
 theorem W1p.value_localizeL_ae (hU : U ≤ Ω) (hψ : ContDiff ℝ ∞ ψ) (hM : 0 ≤ M)
     (hψM : ∀ x ∈ U, |ψ x| ≤ M) (hgM : ∀ x ∈ U, ‖∇ ψ x‖ ≤ M)
     (hs : (Ω : Set E) ∩ tsupport ψ ⊆ U) (u : W1p μ U p) :
@@ -123,7 +129,7 @@ theorem W1p.value_localizeL_ae (hU : U ≤ Ω) (hψ : ContDiff ℝ ∞ ψ) (hM :
     (ae_restrict_of_ae ((ae_eq_restrict_iff_indicator_ae_eq U.isOpen.measurableSet).1
       (W1p.value_contDiffSMul_ae hψ hM hψM hgM u)))
 
-/-- The weak gradient of localization is the zero extension of `ψ ∇u + u ∇ψ`. -/
+/-- The weak gradient of localization is the zero extension of $`\psi \nabla u + u \nabla\psi`. -/
 theorem W1p.gradient_localizeL_ae (hU : U ≤ Ω) (hψ : ContDiff ℝ ∞ ψ) (hM : 0 ≤ M)
     (hψM : ∀ x ∈ U, |ψ x| ≤ M) (hgM : ∀ x ∈ U, ‖∇ ψ x‖ ≤ M)
     (hs : (Ω : Set E) ∩ tsupport ψ ⊆ U) (u : W1p μ U p) :
@@ -142,7 +148,7 @@ theorem W1p.norm_localizeL (hU : U ≤ Ω) (hψ : ContDiff ℝ ∞ ψ) (hM : 0 �
     ‖W1p.localizeL hU ψ hψ hM hψM hgM hs u‖ = ‖W1p.contDiffSMul ψ hψ hM hψM hgM u‖ := by
   rw [← Submodule.norm_coe, W1p.coe_localizeL, LinearIsometry.norm_map, Submodule.norm_coe]
 
-/-- The explicit cutoff bound `‖localizeL u‖ ≤ 2 M ‖u‖`. -/
+/-- The explicit cutoff bound $`\|\operatorname{localizeL}(u)\| \le 2 M \|u\|`. -/
 theorem W1p.norm_localizeL_le (hU : U ≤ Ω) (hψ : ContDiff ℝ ∞ ψ) (hM : 0 ≤ M)
     (hψM : ∀ x ∈ U, |ψ x| ≤ M) (hgM : ∀ x ∈ U, ‖∇ ψ x‖ ≤ M)
     (hs : (Ω : Set E) ∩ tsupport ψ ⊆ U) (u : W1p μ U p) :
@@ -150,7 +156,7 @@ theorem W1p.norm_localizeL_le (hU : U ≤ Ω) (hψ : ContDiff ℝ ∞ ψ) (hM : 
   rw [W1p.norm_localizeL]
   exact W1p.norm_contDiffSMul_le hψ hM hψM hgM u
 
-/-- The localization operator has norm at most `2 M`. -/
+/-- The localization operator has norm at most $`2 M`. -/
 theorem W1p.opNorm_localizeL_le (hU : U ≤ Ω) (hψ : ContDiff ℝ ∞ ψ) (hM : 0 ≤ M)
     (hψM : ∀ x ∈ U, |ψ x| ≤ M) (hgM : ∀ x ∈ U, ‖∇ ψ x‖ ≤ M)
     (hs : (Ω : Set E) ∩ tsupport ψ ⊆ U) :
@@ -171,7 +177,7 @@ theorem W1p.restrictL_localizeL (hU : U ≤ Ω) (hψ : ContDiff ℝ ∞ ψ) (hM 
   rw [W1p.value_coe, W1p.coe_localizeL, Sobolev1JetLp.value_extendByZeroₗᵢ, ← W1p.value_coe]
   exact coeFn_extendByZeroLpₗᵢ_restrict ℝ U.isOpen.nullMeasurableSet _ _
 
-/-- Localizing the restriction of a Sobolev function equals its cutoff product on `Ω`. -/
+/-- Localizing the restriction of a Sobolev function equals its cutoff product on {lean}`Ω`. -/
 @[simp]
 theorem W1p.localizeL_restrictL (hU : U ≤ Ω) (hψ : ContDiff ℝ ∞ ψ) (hM : 0 ≤ M)
     (hψM : ∀ x ∈ Ω, |ψ x| ≤ M) (hgM : ∀ x ∈ Ω, ‖∇ ψ x‖ ≤ M)
@@ -192,7 +198,7 @@ theorem W1p.localizeL_restrictL (hU : U ≤ Ω) (hψ : ContDiff ℝ ∞ ψ) (hM 
   · have hxψ : x ∉ tsupport ψ := fun hxs => hxU (hs ⟨hxΩ, hxs⟩)
     simp [indicator_of_notMem hxU, image_eq_zero_of_notMem_tsupport hxψ]
 
-/-- Localizing a zero-boundary Sobolev function from `Ω` to `V` preserves zero boundary
+/-- Localizing a zero-boundary Sobolev function from {lean}`Ω` to {lean}`V` preserves zero boundary
 values when the two domains agree wherever the cutoff can be nonzero. -/
 theorem W1p.localizeL_restrictL_mem_w1p0Submodule {V : Opens E}
     (hψ : ContDiff ℝ ∞ ψ) (hM : 0 ≤ M)
@@ -237,9 +243,10 @@ theorem W1p.localizeL_restrictL_mem_w1p0Submodule {V : Opens E}
       exact φ.tsupport_subset (tsupport_smul_subset_right _ _ hx')
     · exact Φ.tsupport_subset hx'
 
-/-- **Zero boundary values localize.** Let `u ∈ W^{1,p}_0(Ω)` vanish almost everywhere
-off a compact set `K` contained in an open set `V`. Then the restriction of `u` to `Ω ∩ V` lies in
-`W^{1,p}_0(Ω ∩ V)`: the new part `Ω ∩ ∂V` of the boundary stays away from `K`. -/
+/-- *Zero boundary values localize.* Let $`u \in W^{1,p}_0(\Omega)` vanish almost everywhere off a
+compact set {lean}`K` contained in an open set {lean}`V`. Then the restriction of {lean}`u` to
+$`\Omega \cap V` lies in $`W^{1,p}_0(\Omega \cap V)`: the new part $`\Omega \cap \partial V` of the
+boundary stays away from {lean}`K`. -/
 theorem W1p.restrictL_mem_w1p0Submodule_of_isCompact {V : Opens E} {K : Set E}
     (hK : IsCompact K) (hKV : K ⊆ V) {u : W1p μ Ω p}
     (hu : u ∈ w1p0Submodule μ Ω p) (hu0 : ∀ᵐ x ∂μ.restrict Ω, x ∉ K → W1p.value u x = 0) :
@@ -266,10 +273,11 @@ theorem W1p.restrictL_mem_w1p0Submodule_of_isCompact {V : Opens E} {K : Set E}
   · rw [hψK x hxK, one_smul]
   · rw [h4 hxK, smul_zero]
 
-/-- **Zero boundary values on part of the boundary localize.** Let `U' ⊆ U` be open and let
-`u ∈ W^{1,p}(Ω)` vanish on `∂Ω ∩ U`, in the sense that `χ u ∈ W^{1,p}_0(Ω)` for every smooth `χ`
-compactly supported in `U`. Then `ψ u ∈ W^{1,p}_0(Ω ∩ U')` for every smooth `ψ` compactly
-supported in `U'`. -/
+/-- *Zero boundary values on part of the boundary localize.* Let $`U' \subseteq U` be open and let
+$`u \in W^{1,p}(\Omega)` vanish on $`\partial\Omega \cap U`, in the sense that
+$`\chi u \in W^{1,p}_0(\Omega)` for every smooth $`\chi` compactly supported in {lean}`U`. Then
+$`\psi u \in W^{1,p}_0(\Omega \cap U')` for every smooth {lean}`ψ` compactly supported in
+{lean}`U'`. -/
 theorem W1p.exists_w1p0_value_ae_eq_mul_restrictL {U' : Opens E} (hU' : (U' : Set E) ⊆ U)
     {u : W1p μ Ω p}
     (hu0 : ∀ χ : E → ℝ, ContDiff ℝ ∞ χ → HasCompactSupport χ → tsupport χ ⊆ U →
@@ -308,11 +316,12 @@ theorem W1p.contDiffSMul_restrictL_mem_w1p0Submodule {W : Opens E}
     rw [h₁, h₂, smul_eq_mul]
   exact heq ▸ v.property
 
-/-- **Zero boundary values transfer between domains that agree near the support.** Let `Ω`, `V`
-and `U` be open with `Ω ∩ U = V ∩ U`, and let `u ∈ W^{1,p}_0(Ω)` vanish almost everywhere
-off a compact set `K ⊆ U`. Then every `w ∈ W^{1,p}(V)` that agrees with `u` on `Ω` and vanishes
-elsewhere lies in `W^{1,p}_0(V)`: restricted to `Ω ∩ U` the function `u` keeps zero boundary
-values, and `w` is its extension by zero to `V ⊇ Ω ∩ U`. -/
+/-- *Zero boundary values transfer between domains that agree near the support.* Let {lean}`Ω`,
+{lean}`V` and {lean}`U` be open with $`\Omega \cap U = V \cap U`, and let $`u \in W^{1,p}_0(\Omega)`
+vanish almost everywhere off a compact set $`K \subseteq U`. Then every $`w \in W^{1,p}(V)` that
+agrees with {lean}`u` on {lean}`Ω` and vanishes elsewhere lies in $`W^{1,p}_0(V)`: restricted to
+$`\Omega \cap U` the function {lean}`u` keeps zero boundary values, and {lean}`w` is its extension
+by zero to $`V \supseteq \Omega \cap U`. -/
 theorem W1p.mem_w1p0Submodule_of_inter_eq_of_isCompact {V : Opens E} {K : Set E}
     (hΩV : (Ω : Set E) ∩ U = (V : Set E) ∩ U) (hK : IsCompact K)
     (hKU : K ⊆ U) {u : W1p μ Ω p} (hu : u ∈ w1p0Submodule μ Ω p)
@@ -339,8 +348,8 @@ theorem W1p.mem_w1p0Submodule_of_inter_eq_of_isCompact {V : Opens E} {K : Set E}
         indicator_of_notMem fun hx => hxU (Opens.mem_inf.1 hx).2]
   · rw [indicator_of_notMem hxΩ, indicator_of_notMem fun hx => hxΩ (Opens.mem_inf.1 hx).1]
 
-/-- For finite `p`, one cutoff realizes restriction on `V` as a bounded linear map into a
-zero-boundary Sobolev space on a finite-measure interior domain. -/
+/-- For finite {lean}`p`, one cutoff realizes restriction on {lean}`V` as a bounded linear map into
+a zero-boundary Sobolev space on a finite-measure interior domain. -/
 theorem W1p.exists_zeroBoundaryLocalization (hp : p ≠ (∞ : ℝ≥0∞)) {V : Set E}
     (hVc : IsCompact (closure V)) (hVΩ : closure V ⊆ Ω) :
     ∃ U : Opens E, μ U ≠ (∞ : ℝ≥0∞) ∧ V ⊆ U ∧

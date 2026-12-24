@@ -23,16 +23,18 @@ set_option doc.verso true
 
 For a real function $`u` on an open planar set $`\Omega`, this file compares the local Sobolev class
 $`\operatorname{MemWkpLoc}(p, \Omega, k, u)`, whose iterated weak derivatives take values in
-iterated continuous linear maps `ℂ →L[ℝ] ⋯ →L[ℝ] ℝ`, with the library's scalar Sobolev spaces
-{name}`TauCeti.Wkp`, whose iterated weak derivatives are recorded as iterated gradients in
-{forward_lean}`TauCeti.IteratedGradient ℂ i`.
+iterated continuous linear maps
+$`\mathbb{C} \to_{L[\mathbb{R}]} \cdots \to_{L[\mathbb{R}]} \mathbb{R}`, with the library's scalar
+Sobolev spaces {name}`TauCeti.Wkp`, whose iterated weak derivatives are recorded as iterated
+gradients in {forward_lean}`TauCeti.IteratedGradient ℂ i`.
 
 The two chains of derivatives match through the Riesz isometry
 {lean}`InnerProductSpace.toDual ℝ ℂ : ℂ ≃ₗᵢ[ℝ] (ℂ →L[ℝ] ℝ)` applied in the innermost slot: the first
 weak derivative of $`u` is $`z \mapsto \operatorname{innerSL}(\mathbb{R}, G(0, z))` for the weak
-gradient $`G 0 : \mathbb{C} \to \mathbb{C}`, and each later field
-`G (i + 1) : ℂ → IteratedGradient ℂ (i + 1) = ℂ →L[ℝ] IteratedGradient ℂ i` is the weak derivative
-of $`G(i)`. {forward}`TauCeti.memWkpLoc_succ_iff_exists_iteratedGradient` describes
+gradient $`G 0 : \mathbb{C} \to \mathbb{C}`, and each later field $`G(i + 1)`, a function on
+$`\mathbb{C}` with values in
+{forward_lean}`TauCeti.IteratedGradient ℂ (i + 1) = (ℂ →L[ℝ] TauCeti.IteratedGradient ℂ i)`, is the
+weak derivative of $`G(i)`. {forward}`TauCeti.memWkpLoc_succ_iff_exists_iteratedGradient` describes
 $`\operatorname{MemWkpLoc}(p, \Omega, k + 1, u)` by such a chain $`G 0, \ldots, G k`, each field
 locally $`L^p` on $`\Omega`. The corresponding chains of $`L^p` fields describing elements of
 {name (full := TauCeti.Wkp)}`Wkp` are {name}`TauCeti.Wkp.exists_iteratedGradient_chain` and

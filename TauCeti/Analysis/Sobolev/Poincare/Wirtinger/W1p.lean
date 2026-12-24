@@ -20,82 +20,90 @@ import TauCeti.MeasureTheory.Function.Lp.Restriction
 import TauCeti.MeasureTheory.Function.Lp.TendstoExponentTop
 import TauCeti.MeasureTheory.Integral.Average.Tendsto
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Poincaré–Wirtinger inequality on `W^{1,p}(Ω)`
+# The Poincaré–Wirtinger inequality on $`W^{1,p}(\Omega)`
 
-Let `Ω` be a bounded convex open subset of a finite-dimensional real inner product space `E` of
-dimension `n`, let `μ` be an additive Haar measure, and let `S ⊆ Ω` have positive measure.  This
-file proves, for `1 ≤ p ≤ ∞` and every `u ∈ W^{1,p}(Ω)`,
+Let $`\Omega` be a bounded convex open subset of a finite-dimensional real inner product space $`E`
+of dimension $`n`, let $`\mu` be an additive Haar measure, and let $`S \subseteq \Omega` have
+positive measure. This file proves, for $`1 \le p \le \infty` and every $`u \in W^{1,p}(\Omega)`,
 
-`‖u - ⨍_S u‖_{Lᵖ(Ω)} ≤ μ(B(0, 1)) * (diam Ω) ^ (n + 1) / μ(S) * ‖∇u‖_{Lᵖ(Ω)}`,
+$`\|u - ⨍_S u\|_{L^p(\Omega)} \le \mu(B(0, 1)) \cdot (\operatorname{diam} \Omega)^{n + 1} / \mu(S) \cdot \|\nabla u\|_{L^p(\Omega)}`,
 
-the inequality that `TauCeti.eLpNorm_sub_setAverage_le_of_convex` proves, with the same constant,
-for `C¹` functions.  A weakly differentiable function need not be `C¹`, so the two are genuinely
-different statements, and it is the Sobolev one that an existence or regularity argument can use.
+the inequality that {name}`TauCeti.eLpNorm_sub_setAverage_le_of_convex` proves, with the same
+constant, for $`C^1` functions. A weakly differentiable function need not be $`C^1`, so the two are
+genuinely different statements, and it is the Sobolev one that an existence or regularity argument
+can use.
 
 Subtracting the mean is not a normalisation that could be dropped: no inequality of this shape
 holds for the deviation from an arbitrary constant, since the nonzero constants themselves lie in
-`W^{1,p}(Ω)` with vanishing gradient.
+$`W^{1,p}(\Omega)` with vanishing gradient.
 
 ## The approximation
 
-Test functions on `Ω` are dense in `W^{1,p}(Ω)` only after `Ω` is shrunk:
-`TauCeti.W1p.restrictL_mem_closure_range_ofTestFunctionₗ` approximates `u`
-on a subdomain `U` whose closure is a compact subset of `Ω`.  Two limits are therefore taken.
+Test functions on $`\Omega` are dense in $`W^{1,p}(\Omega)` only after $`\Omega` is shrunk:
+{name}`TauCeti.W1p.restrictL_mem_closure_range_ofTestFunctionₗ` approximates $`u`
+on a subdomain $`U` whose closure is a compact subset of $`\Omega`.  Two limits are therefore taken.
 
-* On a fixed such `U`, convex so that the `C¹` inequality applies to it, the Sobolev functions
-  satisfying the inequality form a closed set — the mean over `S` is a continuous functional, by
-  `Set.setIntegralLp` — which contains every test function, hence their closure.
-* The convex subdomains are then increased to `Ω`, along the exhaustion
-  `TauCeti.exists_seq_isOpen_convex_isCompact_closure_subset_iUnion_eq`.  The means over `S ∩ U`
-  converge to the mean over `S`, and Fatou's lemma for the `Lᵖ` seminorm,
-  `MeasureTheory.Lp.eLpNorm_lim_le_liminf_eLpNorm`, passes the inequality to the limit.  Only the
-  measure of `S ∩ U` needs to be tracked, since `diam U ≤ diam Ω` already bounds the numerator of
-  the constant.
+* On a fixed such $`U`, convex so that the $`C^1` inequality applies to it, the Sobolev functions
+  satisfying the inequality form a closed set — the mean over $`S` is a continuous functional, by
+  {name}`Set.setIntegralLp` — which contains every test function, hence their closure.
+* The convex subdomains are then increased to $`\Omega`, along the exhaustion
+  {name}`TauCeti.exists_seq_isOpen_convex_isCompact_closure_subset_iUnion_eq`. The means over
+  $`S \cap U` converge to the mean over $`S`, and Fatou's lemma for the $`L^p` seminorm,
+  {name}`MeasureTheory.Lp.eLpNorm_lim_le_liminf_eLpNorm`, passes the inequality to the limit. Only
+  the measure of $`S \cap U` needs to be tracked, since
+  $`\operatorname{diam} U \le \operatorname{diam} \Omega` already bounds the numerator of the
+  constant.
 
-These limits are taken for finite `p`.  The constant does not depend on `p`, so the case `p = ∞`
-follows by applying the finite case to `u` at the exponents `q < ∞`, on the domain `Ω` of finite
-measure, and letting `q → ∞` (`TauCeti.tendsto_eLpNorm_atTop`).
+These limits are taken for finite $`p`. The constant does not depend on $`p`, so the case
+$`p = \infty` follows by applying the finite case to $`u` at the exponents $`q < \infty`, on the
+domain $`\Omega` of finite measure, and letting $`q \to \infty`
+({name}`TauCeti.tendsto_eLpNorm_atTop`).
 
 ## Main declarations
 
-* `TauCeti.W1p.eLpNorm_value_sub_setAverage_le_of_convex`: the inequality on `W^{1,p}(Ω)`.
-* `TauCeti.W1p.setAverage_norm_sub_setAverage_le_of_convex`: the mean oscillation of `u` over
-  `Ω`, by Hölder's inequality.
-* `TauCeti.W1p.exists_norm_le_mul_norm_gradient_of_integralL_eq_zero_of_convex`: the same
-  inequality for functions of mean zero, bounding the full `W^{1,p}` norm.
-* `TauCeti.W1p.isClosed_range_gradient_of_convex`: the weak gradients of the elements of
-  `W^{1,p}(Ω)` form a closed subset of `Lᵖ(Ω)`.
-* `TauCeti.W1p.eLpNorm_value_sub_setAverage_le_of_eq_ball`: the constant on a ball of radius `R`
-  is `2 ^ (n + 1) * R`.
-* `TauCeti.W1p.setIntegral_value_sub_setAverage_sq_le_of_ball_subset`: the same bound in `L²`,
-  for a ball contained in `Ω`, with both sides written as integrals over the ball.
-* `TauCeti.W1p.setIntegral_abs_value_sub_setAverage_le_of_ball_subset`: the same bound in `L¹`,
-  for a ball contained in `Ω` and any `u ∈ W^{1,p}(Ω)`.
-* `TauCeti.W1p.exists_value_ae_eq_const_of_gradient_eq_zero`: on a preconnected `Ω`, a Sobolev
-  function with vanishing weak gradient is almost everywhere constant.
-* `TauCeti.W1p.exists_eq_const_of_gradient_eq_zero`: if moreover `Ω` has finite measure, such a
-  Sobolev function is the constant `TauCeti.W1p.const c`.
-* `TauCeti.W1p.eq_zero_of_gradient_eq_zero_of_setIntegral_eq_zero`: on a preconnected `Ω`, a
-  Sobolev function with vanishing gradient and vanishing integral over a set of positive measure
-  is zero.
-* `TauCeti.W1p.eq_zero_of_gradient_eq_zero_of_integralL_eq_zero`: on a preconnected `Ω` of finite
-  measure, a Sobolev function with vanishing gradient and vanishing integral over `Ω` is zero.
-* `TauCeti.W1p.gradient_eq_zero_iff_exists_isLocallyConstant`: on any open `Ω`, a Sobolev
-  function has vanishing weak gradient exactly when it is almost everywhere equal to a function
-  locally constant on `Ω`.
-* `TauCeti.W1p.eq_zero_of_gradient_eq_zero`: for `p < ∞`, a Sobolev function on the whole of a
-  nontrivial space with vanishing weak gradient is zero.
-* `TauCeti.W1p.exists_value_ae_eq_add_const_of_gradient_ae_eq`: on a preconnected `Ω`, a Sobolev
-  function whose weak gradient agrees almost everywhere with `∇ q` for a `C¹` function `q` equals
-  `q + c` almost everywhere.
+* {forward}`TauCeti.W1p.eLpNorm_value_sub_setAverage_le_of_convex`: the inequality on
+  $`W^{1,p}(\Omega)`.
+* {forward}`TauCeti.W1p.setAverage_norm_sub_setAverage_le_of_convex`: the mean oscillation of $`u`
+  over $`\Omega`, by Hölder's inequality.
+* {forward}`TauCeti.W1p.exists_norm_le_mul_norm_gradient_of_integralL_eq_zero_of_convex`: the same
+  inequality for functions of mean zero, bounding the full $`W^{1,p}` norm.
+* {forward}`TauCeti.W1p.isClosed_range_gradient_of_convex`: the weak gradients of the elements of
+  $`W^{1,p}(\Omega)` form a closed subset of $`L^p(\Omega)`.
+* {forward}`TauCeti.W1p.eLpNorm_value_sub_setAverage_le_of_eq_ball`: the constant on a ball of
+  radius $`R` is $`2^{n + 1} \cdot R`.
+* {forward}`TauCeti.W1p.setIntegral_value_sub_setAverage_sq_le_of_ball_subset`: the same bound in
+  $`L^2`, for a ball contained in $`\Omega`, with both sides written as integrals over the ball.
+* {forward}`TauCeti.W1p.setIntegral_abs_value_sub_setAverage_le_of_ball_subset`: the same bound in
+  $`L^1`, for a ball contained in $`\Omega` and any $`u \in W^{1,p}(\Omega)`.
+* {forward}`TauCeti.W1p.exists_value_ae_eq_const_of_gradient_eq_zero`: on a preconnected $`\Omega`,
+  a Sobolev function with vanishing weak gradient is almost everywhere constant.
+* {forward}`TauCeti.W1p.exists_eq_const_of_gradient_eq_zero`: if moreover $`\Omega` has finite
+  measure, such a Sobolev function is the constant {name}`TauCeti.W1p.const` applied to $`c`.
+* {forward}`TauCeti.W1p.eq_zero_of_gradient_eq_zero_of_setIntegral_eq_zero`: on a preconnected
+  $`\Omega`, a Sobolev function with vanishing gradient and vanishing integral over a set of
+  positive measure is zero.
+* {forward}`TauCeti.W1p.eq_zero_of_gradient_eq_zero_of_integralL_eq_zero`: on a preconnected
+  $`\Omega` of finite measure, a Sobolev function with vanishing gradient and vanishing integral
+  over $`\Omega` is zero.
+* {forward}`TauCeti.W1p.gradient_eq_zero_iff_exists_isLocallyConstant`: on any open $`\Omega`, a
+  Sobolev function has vanishing weak gradient exactly when it is almost everywhere equal to a
+  function locally constant on $`\Omega`.
+* {forward}`TauCeti.W1p.eq_zero_of_gradient_eq_zero`: for $`p < \infty`, a Sobolev function on the
+  whole of a nontrivial space with vanishing weak gradient is zero.
+* {forward}`TauCeti.W1p.exists_value_ae_eq_add_const_of_gradient_ae_eq`: on a preconnected
+  $`\Omega`, a Sobolev function whose weak gradient agrees almost everywhere with $`\nabla q` for a
+  $`C^1` function $`q` equals $`q + c` almost everywhere.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Lemma 7.16.
-* L. C. Evans, *Partial Differential Equations*, Section 5.8.1.
+* L. C. Evans, _Partial Differential Equations_, Section 5.8.1.
 -/
 
 public section
@@ -113,7 +121,7 @@ variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpa
 
 /-! ### The inequality on a relatively compact convex subdomain -/
 
-/-- The `C¹` Poincaré–Wirtinger inequality, transported to the restriction to `U` of a test
+/-- The $`C^1` Poincaré–Wirtinger inequality, transported to the restriction to {lean}`U` of a test
 function. -/
 private theorem norm_value_sub_setAverage_restrictL_ofTestFunctionₗ_le (hp : p ≠ ∞)
     (hU : U ≤ Omega) (hUc : Convex ℝ (U : Set E)) (hUb : Bornology.IsBounded (U : Set E))
@@ -161,8 +169,8 @@ private theorem norm_value_sub_setAverage_restrictL_ofTestFunctionₗ_le (hp : p
     ← ENNReal.ofReal_mul hC0] at hkey
   exact (ENNReal.ofReal_le_ofReal_iff (by positivity)).1 hkey
 
-/-- **The Poincaré–Wirtinger inequality for a limit of test functions.**  It holds for every
-Sobolev function on `U` that is a `W^{1,p}`-limit of restrictions of test functions on a larger
+/-- *The Poincaré–Wirtinger inequality for a limit of test functions.* It holds for every Sobolev
+function on {lean}`U` that is a $`W^{1,p}`-limit of restrictions of test functions on a larger
 domain. -/
 private theorem eLpNorm_value_sub_setAverage_le_of_mem_closure (hp : p ≠ ∞) (hU : U ≤ Omega)
     (hUc : Convex ℝ (U : Set E)) (hUb : Bornology.IsBounded (U : Set E))
@@ -211,8 +219,9 @@ private theorem eLpNorm_value_sub_setAverage_le_of_mem_closure (hp : p ≠ ∞) 
   exact ENNReal.ofReal_le_ofReal hv'
 
 
-/-- The Poincaré–Wirtinger inequality on a convex open `V` with compact closure inside `Ω`,
-for a Sobolev function on `Ω`, with the constant of the whole domain `Ω` in the numerator. -/
+/-- The Poincaré–Wirtinger inequality on a convex open {lean}`V` with compact closure inside
+$`\Omega`, for a Sobolev function on $`\Omega`, with the constant of the whole domain $`\Omega` in
+the numerator. -/
 private theorem eLpNorm_value_sub_setAverage_le_of_isCompact_closure (hp : p ≠ ∞)
     (hb : Bornology.IsBounded (Omega : Set E)) {V : Opens E} (hVconv : Convex ℝ (V : Set E))
     (hVcompact : IsCompact (closure (V : Set E))) (hVclosure : closure (V : Set E) ⊆ Omega)
@@ -260,8 +269,9 @@ private theorem eLpNorm_value_sub_setAverage_le_of_isCompact_closure (hp : p ≠
 
 /-! ### The inequality on the whole domain -/
 
-/-- The Poincaré–Wirtinger inequality on `W^{1,p}(Ω)` for a null-measurable set `S`; see
-`TauCeti.W1p.eLpNorm_value_sub_setAverage_le_of_convex` for the statement without measurability. -/
+/-- The Poincaré–Wirtinger inequality on $`W^{1,p}(\Omega)` for a null-measurable set {lean}`S`; see
+{forward}`TauCeti.W1p.eLpNorm_value_sub_setAverage_le_of_convex` for the statement without
+measurability. -/
 private theorem W1p.eLpNorm_value_sub_setAverage_le_of_convex_of_nullMeasurableSet (hp : p ≠ ∞)
     (hconv : Convex ℝ (Omega : Set E)) (hb : Bornology.IsBounded (Omega : Set E))
     (hSm : NullMeasurableSet S mu) (hS : S ⊆ (Omega : Set E)) (hS0 : mu S ≠ 0)
@@ -317,11 +327,13 @@ private theorem W1p.eLpNorm_value_sub_setAverage_le_of_convex_of_nullMeasurableS
         Filter.liminf_le_liminf hbound
     _ = ENNReal.ofReal (K / mu.real S) * ‖W1p.gradient u‖ₑ := htend.liminf_eq
 
-/-- **The Poincaré–Wirtinger inequality on `W^{1,p}(Ω)`.**  Let `Ω` be a bounded convex open set
-in a finite-dimensional real inner product space of dimension `n`, and let `S ⊆ Ω` have positive
-measure.  For `1 ≤ p ≤ ∞`, every `u ∈ W^{1,p}(Ω)` deviates from its mean over `S` by at most
-`μ(B(0, 1)) * (diam Ω) ^ (n + 1) / μ(S)` times the `Lᵖ` norm of its weak gradient.  The constant
-does not depend on `p`, so the case `p = ∞` is the limit of the finite exponents. -/
+/-- *The Poincaré–Wirtinger inequality on $`W^{1,p}(\Omega)`.* Let $`\Omega` be a bounded convex
+open set in a finite-dimensional real inner product space of dimension $`n`, and let
+$`S \subseteq \Omega` have positive measure. For $`1 \le p \le \infty`, every
+$`u \in W^{1,p}(\Omega)` deviates from its mean over {lean}`S` by at most
+$`\mu(B(0, 1)) \cdot (\operatorname{diam} \Omega)^{n + 1} / \mu(S)` times the $`L^p` norm of its
+weak gradient. The constant does not depend on {lean}`p`, so the case $`p = \infty` is the limit of
+the finite exponents. -/
 theorem W1p.eLpNorm_value_sub_setAverage_le_of_convex
     (hconv : Convex ℝ (Omega : Set E)) (hb : Bornology.IsBounded (Omega : Set E))
     (hS : S ⊆ (Omega : Set E)) (hS0 : mu S ≠ 0) (u : W1p mu Omega p) :
@@ -369,12 +381,13 @@ theorem W1p.eLpNorm_value_sub_setAverage_le_of_convex
   exact le_of_tendsto_of_tendsto tendsto_eLpNorm_atTop
     (ENNReal.Tendsto.const_mul tendsto_eLpNorm_atTop (Or.inr ENNReal.ofReal_ne_top)) hle
 
-/-- **The mean oscillation of a `W^{1,p}` function on a bounded convex domain.**  Let `Ω` be a
+/-- *The mean oscillation of a $`W^{1,p}` function on a bounded convex domain.* Let $`\Omega` be a
 bounded convex open set of positive measure in a finite-dimensional real inner product space of
-dimension `n`.  For `1 ≤ p ≤ ∞`, the mean over `Ω` of `|u - ⨍_Ω u|` is at most
-`μ(B(0, 1)) * (diam Ω) ^ (n + 1) * μ(Ω) ^ (-(1 + 1 / p))` times the `Lᵖ` norm of the weak gradient
-of `u ∈ W^{1,p}(Ω)`.  This is `TauCeti.W1p.eLpNorm_value_sub_setAverage_le_of_convex` with
-`S = Ω`, combined with Hölder's inequality. -/
+dimension $`n`. For $`1 \le p \le \infty`, the mean over $`\Omega` of $`|u - ⨍_\Omega u|` is at most
+$`\mu(B(0, 1)) \cdot (\operatorname{diam} \Omega)^{n + 1} \cdot \mu(\Omega)^{-(1 + 1 / p)}` times
+the $`L^p` norm of the weak gradient of $`u \in W^{1,p}(\Omega)`. This is
+{name}`TauCeti.W1p.eLpNorm_value_sub_setAverage_le_of_convex` with $`S = \Omega`, combined with
+Hölder's inequality. -/
 theorem W1p.setAverage_norm_sub_setAverage_le_of_convex
     (hconv : Convex ℝ (Omega : Set E)) (hb : Bornology.IsBounded (Omega : Set E))
     (hOmega : mu Omega ≠ 0) (u : W1p mu Omega p) :
@@ -412,9 +425,9 @@ theorem W1p.setAverage_norm_sub_setAverage_le_of_convex
         rw [h, Real.rpow_neg_one]
         ring
 
-/-- **The Poincaré–Wirtinger inequality for functions of mean zero.** On a bounded convex open set
-`Ω`, an element of `W^{1,p}(Ω)` with vanishing integral over `Ω` has norm at
-most a constant times the `Lᵖ` norm of its weak gradient. -/
+/-- *The Poincaré–Wirtinger inequality for functions of mean zero.* On a bounded convex open set
+$`\Omega`, an element of $`W^{1,p}(\Omega)` with vanishing integral over $`\Omega` has norm at
+most a constant times the $`L^p` norm of its weak gradient. -/
 theorem W1p.exists_norm_le_mul_norm_gradient_of_integralL_eq_zero_of_convex
     [IsFiniteMeasure (mu.restrict (Omega : Set E))] (hconv : Convex ℝ (Omega : Set E))
     (hb : Bornology.IsBounded (Omega : Set E)) :
@@ -440,9 +453,9 @@ theorem W1p.exists_norm_le_mul_norm_gradient_of_integralL_eq_zero_of_convex
     exact ENNReal.toReal_mono (ENNReal.mul_ne_top ENNReal.ofReal_ne_top eNorm_ne_top) hP
   linarith [W1p.norm_le_norm_value_add_norm_gradient v]
 
-/-- **The gradients of `W^{1,p}(Ω)` form a closed set.**  On a bounded convex open set `Ω`, a limit
-in `Lᵖ(Ω)` of weak gradients of elements of `W^{1,p}(Ω)` is again the weak gradient of an element of
-`W^{1,p}(Ω)`, for `1 ≤ p ≤ ∞`. -/
+/-- *The gradients of $`W^{1,p}(\Omega)` form a closed set.* On a bounded convex open set $`\Omega`,
+a limit in $`L^p(\Omega)` of weak gradients of elements of $`W^{1,p}(\Omega)` is again the weak
+gradient of an element of $`W^{1,p}(\Omega)`, for $`1 \le p \le \infty`. -/
 theorem W1p.isClosed_range_gradient_of_convex (hconv : Convex ℝ (Omega : Set E))
     (hb : Bornology.IsBounded (Omega : Set E)) :
     IsClosed (range (W1p.gradient : W1p mu Omega p →L[ℝ] Lp E p (mu.restrict Omega))) := by
@@ -479,11 +492,11 @@ theorem W1p.isClosed_range_gradient_of_convex (hconv : Convex ℝ (Omega : Set E
   refine ⟨fun ⟨v, hv⟩ => ⟨⟨_, hmean v⟩, ?_⟩, fun ⟨v, hv⟩ => ⟨v, hv⟩⟩
   simp only [← hv, map_sub, W1p.gradient_const, sub_zero]
 
-/-- **The Poincaré–Wirtinger inequality on a ball.**  On a ball of radius `R` the constant of
-`TauCeti.W1p.eLpNorm_value_sub_setAverage_le_of_convex` is `2 ^ (n + 1) * R`: the deviation of
-`u ∈ W^{1,p}(B(c, R))` from its mean over the ball is at most `2 ^ (n + 1) * R` times the `Lᵖ`
-norm of its weak gradient.  The constant is proportional to `R`, as the scaling of both sides
-forces. -/
+/-- *The Poincaré–Wirtinger inequality on a ball.* On a ball of radius {lean}`R` the constant of
+{name}`TauCeti.W1p.eLpNorm_value_sub_setAverage_le_of_convex` is $`2^{n + 1} \cdot R`: the deviation
+of $`u \in W^{1,p}(B(c, R))` from its mean over the ball is at most $`2^{n + 1} \cdot R` times the
+$`L^p` norm of its weak gradient. The constant is proportional to {lean}`R`, as the scaling of both
+sides forces. -/
 theorem W1p.eLpNorm_value_sub_setAverage_le_of_eq_ball {c : E} {R : ℝ}
     (hOmega : (Omega : Set E) = ball c R) (u : W1p mu Omega p) :
     eLpNorm (fun x ↦ W1p.value u x - ⨍ y in (Omega : Set E), W1p.value u y ∂mu) p
@@ -505,11 +518,11 @@ theorem W1p.eLpNorm_value_sub_setAverage_le_of_eq_ball {c : E} {R : ℝ}
     (hOmega ▸ Metric.isBounded_ball (x := c) (r := R)) subset_rfl hpos u).trans
     (mul_le_mul' (ENNReal.ofReal_le_ofReal hconst) le_rfl)
 
-/-- **The Poincaré–Wirtinger inequality on a ball inside the domain, in `L²`.**  If
-`u ∈ H¹(Ω)` and `B(c, R) ⊆ Ω`, then `∫_{B(c, R)} |u - ⨍_{B(c, R)} u|²` is at most
-`(2 ^ (n + 1) * R)²` times `∫_{B(c, R)} ‖∇u‖²`.  This is
-`TauCeti.W1p.eLpNorm_value_sub_setAverage_le_of_eq_ball` for the restriction of `u` to the ball,
-with both sides written as integrals. -/
+/-- *The Poincaré–Wirtinger inequality on a ball inside the domain, in $`L^2`.* If
+$`u \in H^1(\Omega)` and $`B(c, R) \subseteq \Omega`, then $`\int_{B(c, R)} |u - ⨍_{B(c, R)} u|^2`
+is at most $`(2^{n + 1} \cdot R)^2` times $`\int_{B(c, R)} \|\nabla u\|^2`. This is
+{name}`TauCeti.W1p.eLpNorm_value_sub_setAverage_le_of_eq_ball` for the restriction of {lean}`u` to
+the ball, with both sides written as integrals. -/
 theorem W1p.setIntegral_value_sub_setAverage_sq_le_of_ball_subset {c : E} {R : ℝ}
     (hball : ball c R ⊆ (Omega : Set E)) (u : W1p mu Omega 2) :
     ∫ x in ball c R, (W1p.value u x - ⨍ y in ball c R, W1p.value u y ∂mu) ^ 2 ∂mu ≤
@@ -551,11 +564,11 @@ theorem W1p.setIntegral_value_sub_setAverage_sq_le_of_ball_subset {c : E} {R : �
   rw [hsq, ← hgrad, ← mul_pow]
   exact pow_le_pow_left₀ (norm_nonneg _) hnorm 2
 
-/-- **The Poincaré–Wirtinger inequality on a ball inside the domain, in `L¹`.**  If
-`u ∈ W^{1,p}(Ω)` and `B(c, R) ⊆ Ω`, then `∫_{B(c, R)} |u - ⨍_{B(c, R)} u|` is at most
-`2 ^ (n + 1) * R` times `∫_{B(c, R)} ‖∇u‖`.  This is
-`TauCeti.W1p.eLpNorm_value_sub_setAverage_le_of_eq_ball` at exponent one, for the restriction of
-`u` to the ball, which lies in `W^{1,1}` because the ball has finite measure. -/
+/-- *The Poincaré–Wirtinger inequality on a ball inside the domain, in $`L^1`.* If
+$`u \in W^{1,p}(\Omega)` and $`B(c, R) \subseteq \Omega`, then $`\int_{B(c, R)} |u - ⨍_{B(c, R)} u|`
+is at most $`2^{n + 1} \cdot R` times $`\int_{B(c, R)} \|\nabla u\|`. This is
+{name}`TauCeti.W1p.eLpNorm_value_sub_setAverage_le_of_eq_ball` at exponent one, for the restriction
+of {lean}`u` to the ball, which lies in $`W^{1,1}` because the ball has finite measure. -/
 theorem W1p.setIntegral_abs_value_sub_setAverage_le_of_ball_subset {c : E} {R : ℝ}
     (hball : ball c R ⊆ (Omega : Set E)) (u : W1p mu Omega p) :
     ∫ x in ball c R, |W1p.value u x - ⨍ y in ball c R, W1p.value u y ∂mu| ∂mu ≤
@@ -599,34 +612,34 @@ theorem W1p.setIntegral_abs_value_sub_setAverage_le_of_ball_subset {c : E} {R : 
 
 /-! ### Functions with vanishing gradient -/
 
-/-- A Sobolev function with vanishing weak gradient has weak derivative `0`. -/
+/-- A Sobolev function with vanishing weak gradient has weak derivative $`0`. -/
 private theorem W1p.hasWeakFDerivOn_zero_of_gradient_eq_zero {u : W1p mu Omega p}
     (hu : W1p.gradient u = 0) : HasWeakFDerivOn mu Omega (W1p.value u) 0 :=
   (W1p.hasWeakFDerivOn u).congr_ae_deriv <| by
     filter_upwards [(Lp.ext_iff.1 hu).trans (Lp.coeFn_zero _ _ _)] with y hy
     simp [hy]
 
-/-- **A Sobolev function with vanishing gradient on a connected domain is constant.** If `Ω` is
-preconnected and the weak gradient of `u ∈ W^{1,p}(Ω)` vanishes, then `u` agrees almost everywhere
-on `Ω` with a constant. -/
+/-- *A Sobolev function with vanishing gradient on a connected domain is constant.* If $`\Omega` is
+preconnected and the weak gradient of $`u \in W^{1,p}(\Omega)` vanishes, then {lean}`u` agrees
+almost everywhere on $`\Omega` with a constant. -/
 theorem W1p.exists_value_ae_eq_const_of_gradient_eq_zero
     (hconn : IsPreconnected (Omega : Set E)) {u : W1p mu Omega p} (hu : W1p.gradient u = 0) :
     ∃ c : ℝ, ∀ᵐ x ∂mu.restrict Omega, W1p.value u x = c :=
   (W1p.hasWeakFDerivOn_zero_of_gradient_eq_zero hu).exists_ae_eq_const hconn
 
-/-- **A Sobolev function with vanishing gradient is locally constant.** If the weak gradient of
-`u ∈ W^{1,p}(Ω)` vanishes, then `u` agrees almost everywhere on `Ω` with a function that is
-locally constant on `Ω`, hence constant on each connected component of `Ω`. No connectedness or
-regularity of `Ω` is needed. -/
+/-- *A Sobolev function with vanishing gradient is locally constant.* If the weak gradient of
+$`u \in W^{1,p}(\Omega)` vanishes, then {lean}`u` agrees almost everywhere on $`\Omega` with a
+function that is locally constant on $`\Omega`, hence constant on each connected component of
+$`\Omega`. No connectedness or regularity of $`\Omega` is needed. -/
 theorem W1p.exists_isLocallyConstant_ae_eq_of_gradient_eq_zero {u : W1p mu Omega p}
     (hu : W1p.gradient u = 0) :
     ∃ g : E → ℝ, IsLocallyConstant ((Omega : Set E).domRestrict g) ∧
       W1p.value u =ᵐ[mu.restrict Omega] g :=
   (W1p.hasWeakFDerivOn_zero_of_gradient_eq_zero hu).exists_isLocallyConstant_ae_eq
 
-/-- **A locally constant Sobolev function has vanishing gradient.** If `u ∈ W^{1,p}(Ω)` agrees
-almost everywhere on `Ω` with a function that is locally constant on `Ω`, then the weak gradient
-of `u` vanishes. -/
+/-- *A locally constant Sobolev function has vanishing gradient.* If $`u \in W^{1,p}(\Omega)` agrees
+almost everywhere on $`\Omega` with a function that is locally constant on $`\Omega`, then the weak
+gradient of {lean}`u` vanishes. -/
 theorem W1p.gradient_eq_zero_of_ae_eq_isLocallyConstant {u : W1p mu Omega p} {g : E → ℝ}
     (hg : IsLocallyConstant ((Omega : Set E).domRestrict g))
     (hug : W1p.value u =ᵐ[mu.restrict Omega] g) : W1p.gradient u = 0 := by
@@ -636,18 +649,19 @@ theorem W1p.gradient_eq_zero_of_ae_eq_isLocallyConstant {u : W1p mu Omega p} {g 
   rw [h0, Pi.zero_apply]
   exact innerSL_inj.mp (hx.trans (map_zero _).symm)
 
-/-- **The Sobolev functions with vanishing gradient are the locally constant ones.** The weak
-gradient of `u ∈ W^{1,p}(Ω)` vanishes exactly when `u` agrees almost everywhere on `Ω` with a
-function that is locally constant on `Ω`. -/
+/-- *The Sobolev functions with vanishing gradient are the locally constant ones.* The weak gradient
+of $`u \in W^{1,p}(\Omega)` vanishes exactly when {lean}`u` agrees almost everywhere on $`\Omega`
+with a function that is locally constant on $`\Omega`. -/
 theorem W1p.gradient_eq_zero_iff_exists_isLocallyConstant {u : W1p mu Omega p} :
     W1p.gradient u = 0 ↔ ∃ g : E → ℝ, IsLocallyConstant ((Omega : Set E).domRestrict g) ∧
       W1p.value u =ᵐ[mu.restrict Omega] g :=
   ⟨W1p.exists_isLocallyConstant_ae_eq_of_gradient_eq_zero,
     fun ⟨_, hg, hug⟩ => W1p.gradient_eq_zero_of_ae_eq_isLocallyConstant hg hug⟩
 
-/-- **A Sobolev function with vanishing gradient on a connected domain is a constant.** If `Ω` is
-preconnected and of finite measure and the weak gradient of `u ∈ W^{1,p}(Ω)` vanishes, then `u` is
-the constant Sobolev function `TauCeti.W1p.const c` for some `c`. -/
+/-- *A Sobolev function with vanishing gradient on a connected domain is a constant.* If $`\Omega`
+is preconnected and of finite measure and the weak gradient of $`u \in W^{1,p}(\Omega)` vanishes,
+then {lean}`u` is the constant Sobolev function {name}`TauCeti.W1p.const` applied to $`c` for some
+$`c`. -/
 theorem W1p.exists_eq_const_of_gradient_eq_zero [IsFiniteMeasure (mu.restrict (Omega : Set E))]
     (hconn : IsPreconnected (Omega : Set E)) {u : W1p mu Omega p} (hu : W1p.gradient u = 0) :
     ∃ c : ℝ, u = W1p.const c := by
@@ -672,9 +686,10 @@ section IntegralL
 
 variable [IsFiniteMeasure (mu.restrict (Omega : Set E))]
 
-/-- **A Sobolev function with vanishing gradient and mean is zero.** On a preconnected domain of
-finite measure, if the weak gradient of `u ∈ W^{1,p}(Ω)` and its integral over `Ω` both vanish,
-then `u = 0`. If `Ω` is a null set this holds because `W^{1,p}(Ω)` is trivial. -/
+/-- *A Sobolev function with vanishing gradient and mean is zero.* On a preconnected domain of
+finite measure, if the weak gradient of $`u \in W^{1,p}(\Omega)` and its integral over $`\Omega`
+both vanish, then $`u = 0`. If $`\Omega` is a null set this holds because $`W^{1,p}(\Omega)` is
+trivial. -/
 theorem W1p.eq_zero_of_gradient_eq_zero_of_integralL_eq_zero
     (hconn : IsPreconnected (Omega : Set E)) {u : W1p mu Omega p} (hu : W1p.gradient u = 0)
     (hint : W1p.integralL u = 0) : u = 0 := by
@@ -687,10 +702,10 @@ theorem W1p.eq_zero_of_gradient_eq_zero_of_integralL_eq_zero
 
 end IntegralL
 
-/-- **A Sobolev function on the whole space with vanishing gradient is zero.** For `p < ∞` and a
-nontrivial space `E`, if the weak gradient of `u ∈ W^{1,p}(E)` vanishes, then `u = 0`: it is
-almost everywhere constant, and the only constant in `Lᵖ(E)` is zero, since `E` has infinite
-measure. -/
+/-- *A Sobolev function on the whole space with vanishing gradient is zero.* For $`p < \infty` and a
+nontrivial space {lean}`E`, if the weak gradient of $`u \in W^{1,p}(E)` vanishes, then $`u = 0`: it
+is almost everywhere constant, and the only constant in $`L^p(E)` is zero, since {lean}`E` has
+infinite measure. -/
 theorem W1p.eq_zero_of_gradient_eq_zero [Nontrivial E] (hp : p ≠ ∞) {u : W1p mu ⊤ p}
     (hu : W1p.gradient u = 0) : u = 0 := by
   obtain ⟨c, hc⟩ := W1p.exists_value_ae_eq_const_of_gradient_eq_zero
@@ -707,9 +722,10 @@ theorem W1p.eq_zero_of_gradient_eq_zero [Nontrivial E] (hp : p ≠ ∞) {u : W1p
   filter_upwards [hc] with x hx
   simp [hx]
 
-/-- **Two Sobolev functions with the same gradient differ by a constant.** If `U ≤ V` with `U`
-preconnected, and the weak gradients of `u ∈ W^{1,p}(U)` and `v ∈ W^{1,p}(V)` agree almost
-everywhere on `U`, then `v` agrees almost everywhere on `U` with `u` plus a constant. -/
+/-- *Two Sobolev functions with the same gradient differ by a constant.* If $`U \le V` with
+{lean}`U` preconnected, and the weak gradients of $`u \in W^{1,p}(U)` and $`v \in W^{1,p}(V)` agree
+almost everywhere on {lean}`U`, then {lean}`v` agrees almost everywhere on {lean}`U` with {lean}`u`
+plus a constant. -/
 theorem W1p.exists_value_ae_eq_add_const_of_gradient_ae_eq_of_le {V : Opens E} (hUV : U ≤ V)
     (hU : IsPreconnected (U : Set E)) {u : W1p mu U p} {v : W1p mu V p}
     (hgrad : (W1p.gradient v : E → E) =ᵐ[mu.restrict U] W1p.gradient u) :
@@ -724,10 +740,11 @@ theorem W1p.exists_value_ae_eq_add_const_of_gradient_ae_eq_of_le {V : Opens E} (
   rw [← h₃]
   linarith [h₂ ▸ h₁, Pi.sub_apply (W1p.value (W1p.restrictL hUV v)) (W1p.value u) x]
 
-/-- **Integration up to a constant on a preconnected domain.** If `Ω` is preconnected and the weak
-gradient of `u ∈ W^{1,p}(Ω)` agrees almost everywhere on `Ω` with the classical gradient `∇ q` of
-a function `q` that is `C¹` on `Ω`, then `u` agrees almost everywhere on `Ω` with `q + c` for some
-constant `c : ℝ`. Neither boundedness of `Ω` nor global `Lᵖ` integrability of `q` is needed. -/
+/-- *Integration up to a constant on a preconnected domain.* If $`\Omega` is preconnected and the
+weak gradient of $`u \in W^{1,p}(\Omega)` agrees almost everywhere on $`\Omega` with the classical
+gradient $`\nabla q` of a function {lean}`q` that is $`C^1` on $`\Omega`, then {lean}`u` agrees
+almost everywhere on $`\Omega` with $`q + c` for some constant $`c : \mathbb{R}`. Neither
+boundedness of $`\Omega` nor global $`L^p` integrability of {lean}`q` is needed. -/
 theorem W1p.exists_value_ae_eq_add_const_of_gradient_ae_eq
     (hconn : IsPreconnected (Omega : Set E)) {u : W1p mu Omega p} {q : E → ℝ}
     (hq : ContDiffOn ℝ 1 q Omega)

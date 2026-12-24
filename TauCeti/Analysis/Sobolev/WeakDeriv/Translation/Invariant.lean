@@ -10,26 +10,30 @@ public import TauCeti.MeasureTheory.Function.Lp.Translation
 import Mathlib.MeasureTheory.Measure.Haar.Unique
 import TauCeti.Analysis.Sobolev.WeakDeriv.Convolution.Basic
 import TauCeti.MeasureTheory.Function.Lp.Convolution.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Translation-invariant operators commute with weak derivatives
 
-Let `T : Lᵖ(μ; F) → Lᵠ(μ; G)`, `1 ≤ p, q < ∞`, be a bounded operator that commutes with
-translations, such as a convolution operator, a Fourier multiplier or the Leray projection. If
-`f ∈ Lᵖ` has weak derivative `f' ∈ Lᵖ` in the direction `v` on the whole space, then `T f` has weak
-derivative `T f'` in the direction `v` (`TauCeti.HasWeakLineDerivOn.map_of_translateLp`).
-Consequently `T` maps functions in `Lᵖ` with a weak derivative in `Lᵖ` to functions in `Lᵠ` with
-a weak derivative in `Lᵠ` (`TauCeti.HasWeakFDerivOn.exists_map_of_translateLp`).
+Let $`T : L^p(\mu; F) \to L^q(\mu; G)`, $`1 \le p, q < \infty`, be a bounded operator that commutes
+with translations, such as a convolution operator, a Fourier multiplier or the Leray projection. If
+$`f \in L^p` has weak derivative $`f' \in L^p` in the direction $`v` on the whole space, then
+$`T(f)` has weak derivative $`T(f')` in the direction $`v`
+({forward}`TauCeti.HasWeakLineDerivOn.map_of_translateLp`). Consequently $`T` maps functions in
+$`L^p` with a weak derivative in $`L^p` to functions in $`L^q` with a weak derivative in $`L^q`
+({forward}`TauCeti.HasWeakFDerivOn.exists_map_of_translateLp`).
 
-On the whole space, `f'` is the weak derivative of `f` in the direction `v` exactly when
-`∂ᵥρ ⋆ f = ρ ⋆ f'` for every smooth compactly supported `ρ`
-(`TauCeti.hasWeakLineDerivOn_top_iff_convolution`). The operator `T` commutes with convolutions
-(`ContinuousLinearMap.map_convolutionLp`), so it carries these identities from `Lᵖ` to `Lᵠ`. The
-transported identities hold at every point because both sides are continuous.
+On the whole space, $`f'` is the weak derivative of $`f` in the direction $`v` exactly when
+$`\partial_v \rho \star f = \rho \star f'` for every smooth compactly supported $`\rho`
+({name}`TauCeti.hasWeakLineDerivOn_top_iff_convolution`). The operator $`T` commutes with
+convolutions ({name}`ContinuousLinearMap.map_convolutionLp`), so it carries these identities from
+$`L^p` to $`L^q`. The transported identities hold at every point because both sides are continuous.
 
 ## References
 
-* L. Hörmander, *Estimates for translation invariant operators in `Lᵖ` spaces*, Acta Math. 104
+* L. Hörmander, _Estimates for translation invariant operators in $`L^p` spaces_, Acta Math. 104
   (1960), 93–140.
 -/
 
@@ -44,10 +48,10 @@ variable {E F G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup F] [NormedSpace ℝ F]
   [NormedAddCommGroup G] [NormedSpace ℝ G] {μ : Measure E} [μ.IsAddHaarMeasure] {v : E}
 
-/-- **Bounded operators that commute with translations commute with weak derivatives.** Let
-`T : Lᵖ → Lᵠ`, `p, q < ∞`, satisfy `T (g(· + a)) = (T g)(· + a)` for every `a`. If `f ∈ Lᵖ` has
-weak derivative `f' ∈ Lᵖ` in the direction `v` on the whole space, then `T f` has weak derivative
-`T f'` in the direction `v`. -/
+/-- *Bounded operators that commute with translations commute with weak derivatives.* Let
+$`T : L^p \to L^q`, $`p, q < \infty`, satisfy $`T (g(\cdot + a)) = (T g)(\cdot + a)` for every $`a`.
+If $`f \in L^p` has weak derivative $`f' \in L^p` in the direction {lean}`v` on the whole space,
+then {lean}`T f` has weak derivative {lean}`T f'` in the direction {lean}`v`. -/
 theorem HasWeakLineDerivOn.map_of_translateLp [CompleteSpace G] {p q : ℝ≥0∞} [Fact (1 ≤ p)]
     [Fact (1 ≤ q)] {f f' : Lp F p μ} (h : HasWeakLineDerivOn μ ⊤ f f' v)
     (T : Lp F p μ →L[ℝ] Lp G q μ)
@@ -77,10 +81,11 @@ theorem HasWeakLineDerivOn.map_of_translateLp [CompleteSpace G] {p q : ℝ≥0�
   exact (convolutionLp_ae_eq_convolution_coeFn hq hdi _).symm.trans
     (hT' ▸ convolutionLp_ae_eq_convolution_coeFn hq hρi _)
 
-/-- **Bounded operators that commute with translations map `W^{1,p}` to `W^{1,q}`.** Let
-`T : Lᵖ → Lᵠ`, `p, q < ∞`, commute with translations, and let `f ∈ Lᵖ` have weak derivative
-`D ∈ Lᵖ` on the whole space. Then `T f` has a weak derivative `D' ∈ Lᵠ`, obtained by applying `T`
-to each directional derivative: `D' w = T (D w)` for every direction `w`. -/
+/-- *Bounded operators that commute with translations map $`W^{1,p}` to $`W^{1,q}`.* Let
+$`T : L^p \to L^q`, $`p, q < \infty`, commute with translations, and let $`f \in L^p` have weak
+derivative $`D \in L^p` on the whole space. Then {lean}`T f` has a weak derivative $`D' \in L^q`,
+obtained by applying {lean}`T` to each directional derivative: $`D'(w) = T(D(w))` for every
+direction $`w`. -/
 theorem HasWeakFDerivOn.exists_map_of_translateLp [CompleteSpace G] {p q : ℝ≥0∞} [Fact (1 ≤ p)]
     [Fact (1 ≤ q)] {f : Lp F p μ} {D : Lp (E →L[ℝ] F) p μ} (h : HasWeakFDerivOn μ ⊤ f D)
     (T : Lp F p μ →L[ℝ] Lp G q μ)

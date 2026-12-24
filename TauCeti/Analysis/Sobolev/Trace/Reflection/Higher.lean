@@ -10,25 +10,27 @@ public import TauCeti.Analysis.Calculus.ContDiff.GlueHalfLine
 public import TauCeti.MeasureTheory.Function.Lp.Dilation
 import Mathlib.MeasureTheory.Function.LpSeminorm.Indicator
 
+set_option doc.verso true
+
 /-!
 # Matching the normal derivatives of a higher-order reflection
 
-`higherReflection k f` extends the values of `f` on the nonnegative normal line by the weighted
-reflections at `-t / (j + 1)`, `j : Fin k`. For a `Cⁿ` input and `n < k`, the result is `Cⁿ`
-across zero, and all its normal derivatives through order `n` agree there with those of `f`.
-The construction works for functions with values in an arbitrary real normed space, and may be
-applied to each normal slice of a function on a half-space. Polynomial normal slices of degree
-less than `k` are reproduced exactly. In particular the second-order reflection extends the
-normal coordinate to itself, rather than to its absolute value.
+$`\operatorname{higherReflection}(k, f)` extends the values of $`f` on the nonnegative normal line
+by the weighted reflections at $`-t / (j + 1)`, {forward_lean}`(j : Fin k)`. For a $`C^n` input and
+$`n < k`, the result is $`C^n` across zero, and all its normal derivatives through order $`n` agree
+there with those of $`f`. The construction works for functions with values in an arbitrary real
+normed space, and may be applied to each normal slice of a function on a half-space. Polynomial
+normal slices of degree less than $`k` are reproduced exactly. In particular the second-order
+reflection extends the normal coordinate to itself, rather than to its absolute value.
 
 This is the classical normal-jet matching part of higher-order Sobolev extension. The construction
-is bounded from `Lᵖ` of the original half-line to `Lᵖ` of the full line, including both endpoints.
-Bounds for weak derivatives on half-discs and the weak gluing theorem are separate analytic
-requirements.
+is bounded from $`L^p` of the original half-line to $`L^p` of the full line, including both
+endpoints. Bounds for weak derivatives on half-discs and the weak gluing theorem are separate
+analytic requirements.
 
 ## References
 
-* R. A. Adams, J. J. F. Fournier, *Sobolev Spaces*, 2nd ed., Chapter 5, extension theorems.
+* R. A. Adams, J. J. F. Fournier, _Sobolev Spaces_, 2nd ed., Chapter 5, extension theorems.
 -/
 
 public section
@@ -91,7 +93,7 @@ theorem higherReflection_one (f : ℝ → F) (t : ℝ) :
   · simp [ht, abs_of_nonneg ht]
   · simp [higherReflection, ht, abs_of_neg (lt_of_not_ge ht)]
 
-/-- The reflected normal slice is `Cⁿ` across zero when `n < k`. -/
+/-- The reflected normal slice is $`C^n` across zero when $`n < k`. -/
 theorem _root_.ContDiff.higherReflection {k n : ℕ} (hn : n < k) {f : ℝ → F}
     (hf : ContDiff ℝ n f) : ContDiff ℝ n (higherReflection k f) := by
   apply hf.if_nonneg hf.higherReflectionLower
@@ -99,7 +101,7 @@ theorem _root_.ContDiff.higherReflection {k n : ℕ} (hn : n < k) {f : ℝ → F
   exact (iteratedDeriv_higherReflectionLower_zero (by omega)
     (hf.of_le (by exact_mod_cast hi))).symm
 
-/-- The extension preserves every normal derivative through order `n` at zero. -/
+/-- The extension preserves every normal derivative through order {lean}`n` at zero. -/
 theorem iteratedDeriv_higherReflection_zero {k n i : ℕ} (hn : n < k) (hi : i ≤ n)
     {f : ℝ → F} (hf : ContDiff ℝ n f) :
     iteratedDeriv i (higherReflection k f) 0 = iteratedDeriv i f 0 := by
@@ -111,7 +113,7 @@ theorem iteratedDeriv_higherReflection_zero {k n i : ℕ} (hn : n < k) (hi : i �
       (hf.of_le (by exact_mod_cast hi)).contDiffAt (by simp)]
   exact iteratedDerivWithin_congr heq (by simp)
 
-/-- Every polynomial normal slice of degree less than `k` is reproduced by the extension. -/
+/-- Every polynomial normal slice of degree less than {lean}`k` is reproduced by the extension. -/
 theorem higherReflection_eval_eq {k : ℕ} (P : ℝ[X]) (hP : P.degree < k) :
     higherReflection k (fun t ↦ P.eval t) = fun t ↦ P.eval t := by
   funext t
@@ -125,7 +127,7 @@ theorem higherReflection_eval_eq {k : ℕ} (P : ℝ[X]) (hP : P.degree < k) :
     simpa only [higherReflectionLower_apply, eval_comp, eval_mul, eval_C, eval_X,
       mul_one, smul_eq_mul, mul_comm] using h
 
-/-- The dilation factor for the `Lᵖ` bound of the reflection operator on normal slices. -/
+/-- The dilation factor for the $`L^p` bound of the reflection operator on normal slices. -/
 def higherReflectionBound (k : ℕ) (p : ℝ≥0∞) : ℝ≥0∞ :=
   1 + ∑ j : Fin k, ‖higherReflectionCoeff k j‖ₑ *
     ENNReal.ofReal |(higherReflectionNode j)⁻¹| ^ (1 / p).toReal
@@ -136,13 +138,13 @@ theorem higherReflectionBound_eq (k : ℕ) (p : ℝ≥0∞) :
       ENNReal.ofReal |(higherReflectionNode j)⁻¹| ^ (1 / p).toReal := by
   rw [higherReflectionBound]
 
-/-- At `p = ∞` the Jacobian factors disappear. -/
+/-- At $`p = \infty` the Jacobian factors disappear. -/
 @[simp]
 theorem higherReflectionBound_top (k : ℕ) :
     higherReflectionBound k ∞ = 1 + ∑ j : Fin k, ‖higherReflectionCoeff k j‖ₑ := by
   simp [higherReflectionBound]
 
-/-- The reflection bound is finite, including at the endpoint `p = ∞`. -/
+/-- The reflection bound is finite, including at the endpoint $`p = \infty`. -/
 @[simp]
 theorem higherReflectionBound_ne_top (k : ℕ) (p : ℝ≥0∞) :
     higherReflectionBound k p ≠ ⊤ := by
@@ -153,7 +155,7 @@ theorem higherReflectionBound_ne_top (k : ℕ) (p : ℝ≥0∞) :
     ENNReal.ofReal_ne_top)
 
 omit [NormedSpace ℝ F] in
-/-- The normal dilation changes the `Lᵖ` seminorm by its one-dimensional Jacobian. -/
+/-- The normal dilation changes the $`L^p` seminorm by its one-dimensional Jacobian. -/
 private lemma eLpNorm_comp_higherReflectionNode {k : ℕ} (j : Fin k) (f : ℝ → F) (p : ℝ≥0∞) :
     eLpNorm (fun t ↦ f (higherReflectionNode j * t)) p volume =
       ENNReal.ofReal |(higherReflectionNode j)⁻¹| ^ (1 / p).toReal * eLpNorm f p volume := by
@@ -165,7 +167,7 @@ private lemma eLpNorm_comp_higherReflectionNode {k : ℕ} (j : Fin k) (f : ℝ �
   rw [h]
   simp [abs_inv, Real.inv_rpow, ENNReal.ofReal_rpow_of_nonneg, ENNReal.toReal_inv]
 
-/-- The lower-branch `Lᵖ` estimate before cutting off the negative half-line. -/
+/-- The lower-branch $`L^p` estimate before cutting off the negative half-line. -/
 private lemma eLpNorm_higherReflectionLower_le (k : ℕ) {p : ℝ≥0∞} (hp : 1 ≤ p) (f : ℝ → F) :
     eLpNorm (higherReflectionLower k f) p volume ≤
       (∑ j : Fin k, ‖higherReflectionCoeff k j‖ₑ *
@@ -204,8 +206,9 @@ private lemma higherReflection_indicator_eq_add (k : ℕ) (f : ℝ → F) :
     have hgt : g t = 0 := indicator_of_notMem ht f
     rw [hgt, zero_add]
 
-/-- Higher-order reflection is bounded from `Lᵖ` of the original half-line to `Lᵖ` of the full
-normal line. The estimate includes `p = 1` and `p = ∞` and arbitrary real normed codomains. -/
+/-- Higher-order reflection is bounded from $`L^p` of the original half-line to $`L^p` of the full
+normal line. The estimate includes $`p = 1` and $`p = \infty` and arbitrary real normed codomains.
+-/
 theorem eLpNorm_higherReflection_le (k : ℕ) {p : ℝ≥0∞} (hp : 1 ≤ p) (f : ℝ → F) :
     eLpNorm (higherReflection k f) p volume ≤
       higherReflectionBound k p * eLpNorm f p (volume.restrict (Ici 0)) := by
@@ -251,7 +254,7 @@ theorem _root_.MeasureTheory.AEStronglyMeasurable.higherReflection {k : ℕ} {f 
   exact (hg.comp_quasiMeasurePreserving (Measure.quasiMeasurePreserving_smul volume
     (higherReflectionNode_neg j).ne)).const_smul _
 
-/-- Higher-order reflection sends `Lᵖ` functions on the original half-line to `Lᵖ` functions on
+/-- Higher-order reflection sends $`L^p` functions on the original half-line to $`L^p` functions on
 the full normal line, for every exponent, including those below one. -/
 theorem _root_.MeasureTheory.MemLp.higherReflection {k : ℕ} {p : ℝ≥0∞} {f : ℝ → F}
     (hf : MemLp f p (volume.restrict (Ici 0))) : MemLp (higherReflection k f) p volume := by

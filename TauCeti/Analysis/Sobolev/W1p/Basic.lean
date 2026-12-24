@@ -20,92 +20,99 @@ import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.Function.Lp.Restriction
 import TauCeti.MeasureTheory.Function.L2Space
 import TauCeti.MeasureTheory.Measure.Restrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # First-order weak Sobolev spaces
 
-This file constructs the first-order, real-valued Sobolev space `W^{1,p}(Ω)` on an open subset
-of a finite-dimensional real inner product space `E`. An element is an `Lᵖ` value-gradient jet
-`(u, ∇u)` satisfying the distributional integration-by-parts pairing against test functions, and
-this closed-subspace definition is identified with the weak Fréchet derivative predicate
-`TauCeti.HasWeakFDerivOn`. The definitions do not assume finite dimension, but on an
-infinite-dimensional `E` every compactly supported continuous function vanishes
-(`HasCompactSupport.eq_zero_or_finiteDimensional`), so every test function is zero and every jet
-is a member.
+This file constructs the first-order, real-valued Sobolev space $`W^{1,p}(\Omega)` on an open subset
+of a finite-dimensional real inner product space $`E`. An element is an $`L^p` value-gradient jet
+$`(u, \nabla u)` satisfying the distributional integration-by-parts pairing against test functions,
+and this closed-subspace definition is identified with the weak Fréchet derivative predicate
+{name}`TauCeti.HasWeakFDerivOn`. The definitions do not assume finite dimension, but on an
+infinite-dimensional $`E` every compactly supported continuous function vanishes
+({name}`HasCompactSupport.eq_zero_or_finiteDimensional`), so every test function is zero and every
+jet is a member.
 
-The quotient issue is handled at the definition boundary.  Both components of a jet are `Lp`
-classes for `μ.restrict Ω`, and the weak relation is the one of the generic closed
-weak-derivative graph `TauCeti.weakDerivStepSubmodule` over `Lᵖ(Ω)` with the identity base:
-`TauCeti.w1pSubmodule` is its preimage under the continuous linear map that keeps the value and
-reads the gradient as the field of functionals `⟪·, ∇u x⟫`.
+The quotient issue is handled at the definition boundary. Both components of a jet are
+{name}`MeasureTheory.Lp` classes for $`\mu|_{\Omega}`, and the weak relation is the one of the
+generic closed weak-derivative graph {name}`TauCeti.weakDerivStepSubmodule` over $`L^p(\Omega)` with
+the identity base: {forward}`TauCeti.w1pSubmodule` is its preimage under the continuous linear map
+that keeps the value and reads the gradient as the field of functionals
+$`\langle \cdot, \nabla u(x) \rangle`.
 
-Consequently the admissible jets form an intersection of kernels of continuous linear
-functionals.  This makes `TauCeti.W1p` a closed subspace of the ambient Bochner `Lᵖ` space, and
-hence complete when `E` is complete.
-The theorem `TauCeti.mem_w1pSubmodule_iff_hasWeakFDerivOn` identifies this closed subspace
-definition with the weak-derivative predicate, so the construction does not replace the
-distributional condition by a merely formal closedness assumption.
+Consequently the admissible jets form an intersection of kernels of continuous linear functionals.
+This makes {forward}`TauCeti.W1p` a closed subspace of the ambient Bochner $`L^p` space, and hence
+complete when $`E` is complete. The theorem {forward}`TauCeti.mem_w1pSubmodule_iff_hasWeakFDerivOn`
+identifies this closed subspace definition with the weak-derivative predicate, so the construction
+does not replace the distributional condition by a merely formal closedness assumption.
 
-The pointwise jet uses the Euclidean product norm on `ℝ × E`.  Thus at `p = 2` the inherited norm
-is the usual Hilbert norm
+The pointwise jet uses the Euclidean product norm on $`\mathbb{R} \times E`. Thus at $`p = 2` the
+inherited norm is the usual Hilbert norm
 
-`(‖u‖²₂ + ‖∇u‖²₂)¹⁄²`,
+$`(\|u\|_2^2 + \|\nabla u\|_2^2)^{1/2}`,
 
 which is the space needed for energy methods in PDE.  No boundedness or
-boundary regularity of `Ω` is used.
+boundary regularity of $`\Omega` is used.
 
-The ambient jet projections and component norm estimates only require `E` to be a real normed
+The ambient jet projections and component norm estimates only require $`E` to be a real normed
 space. The inner product is needed to interpret the gradient as a weak derivative.
 
 ## Main declarations
 
-* `TauCeti.Sobolev1Jet`: the value-gradient fibre `ℝ × E` with its Euclidean product norm.
-* `TauCeti.w1pSubmodule`: the closed subspace of jets annihilating every weak-derivative test.
-* `TauCeti.W1p`: the corresponding normed space (complete when `E` is complete).
-* `TauCeti.mem_w1pSubmodule_iff_hasWeakFDerivOn`: membership is exactly weak
+* {forward}`TauCeti.Sobolev1Jet`: the value-gradient fibre $`\mathbb{R} \times E` with its Euclidean
+  product norm.
+* {forward}`TauCeti.w1pSubmodule`: the closed subspace of jets annihilating every weak-derivative
+  test.
+* {forward}`TauCeti.W1p`: the corresponding normed space (complete when $`E` is complete).
+* {forward}`TauCeti.mem_w1pSubmodule_iff_hasWeakFDerivOn`: membership is exactly weak
   differentiability of the value component with the recorded gradient.
-* `TauCeti.W1p.value` and `TauCeti.W1p.gradient`: the two components as continuous linear
-  projections from the Sobolev space, with `TauCeti.W1p.value_coe` and
-  `TauCeti.W1p.gradient_coe` identifying them with the components of the ambient jet.
-* `TauCeti.W1p.directionalGradientL`: the directional weak derivative `⟪v, ∇u⟫` as a continuous
-  linear map to `Lᵖ`.
-* `TauCeti.W1p.coe_ae_eq_toLp_value_gradient`: the ambient jet of a Sobolev function is almost
-  everywhere its value-gradient pair.
-* `TauCeti.Sobolev1Jet.norm_toLp_le_max_one_mul`: the pointwise jet bound behind precomposition
-  operators, `‖(a, g')‖ ≤ max 1 M ‖(a, g)‖` when `‖g'‖ ≤ M ‖g‖`.
-* `TauCeti.W1p.inner_eq_inner_value_add_inner_gradient`: at `p = 2` the inner product is
-  `⟪u, v⟫_{L²(Ω)} + ⟪∇u, ∇v⟫_{L²(Ω; E)}`.
-* `TauCeti.W1p.mul_norm_sq_le_of_gradient_sub_value_bound`: a Poincaré inequality turns a
-  gradient-minus-value lower bound `A ‖∇u‖² - B ‖u‖² ≤ q` (`0 ≤ A + B`) into an `H¹`-norm lower
-  bound `(A - B P²)/(P² + 1) · ‖u‖² ≤ q`.
-* `TauCeti.W1p.eLpNorm_two_eq_ofReal_sqrt_setIntegral`: on `s ⊆ Ω`, the `L²(s)` seminorm of the
-  value of `w ∈ W^{1,2}(Ω)` is `√(∫_s w²)`, which is at most `‖w‖`
-  (`TauCeti.W1p.sqrt_setIntegral_value_sq_le_norm`).
-* `TauCeti.W1p.inner_value_eq_setIntegral` and
-  `TauCeti.W1p.setIntegral_mul_eq_inner_value_of_ae_eq`: the `L²(Ω)` pairing with the value of a
-  Sobolev function as an integral over `Ω`.
-* `TauCeti.W1p.locallyIntegrableOn_gradient`: the weak gradient is locally integrable on `Ω`.
-* `TauCeti.W1p.gradient_ae_eq_zero_of_value_ae_eq_zero`: the weak gradient vanishes wherever
-  the value vanishes on an open subset, and with it the whole jet
-  (`TauCeti.W1p.coe_ae_eq_zero_of_value_ae_eq_zero`), and likewise off a closed set
-  (`TauCeti.W1p.gradient_ae_eq_zero_of_value_ae_eq_zero_of_isClosed`).
-* `TauCeti.W1p.const`: on a domain of finite measure, a constant function is an element of
-  `W^{1,p}(Ω)` with weak gradient `0`, and nonzero value on a nonempty domain
-  (`TauCeti.W1p.value_const_ne_zero`).
-* `TauCeti.W1p.integralL`: the integral `∫_Ω u` as a continuous linear functional on
-  `W^{1,p}(Ω)`, for `Ω` of finite measure.
-* `TauCeti.W1p.exists_value_gradient_ae_eq_of_hasWeakFDerivOn`: an `Lᵖ` function with an `Lᵖ`
-  weak derivative is an element of `W^{1,p}(Ω)` whose weak gradient is dual to that derivative.
-* `TauCeti.W1p.ofExponentLE`: on a domain of finite measure, `W^{1,q}(Ω) ⊆ W^{1,p}(Ω)` for
-  `p ≤ q`.
-* `TauCeti.W1p.ofExponentLEL`: the same inclusion as a continuous linear map, with norm at most
-  `μ(Ω) ^ (1/p - 1/q)` (`TauCeti.W1p.opNorm_ofExponentLEL_le`).
+* {forward}`TauCeti.W1p.value` and {forward}`TauCeti.W1p.gradient`: the two components as continuous
+  linear projections from the Sobolev space, with {forward}`TauCeti.W1p.value_coe` and
+  {forward}`TauCeti.W1p.gradient_coe` identifying them with the components of the ambient jet.
+* {forward}`TauCeti.W1p.directionalGradientL`: the directional weak derivative
+  $`\langle v, \nabla u \rangle` as a continuous linear map to $`L^p`.
+* {forward}`TauCeti.W1p.coe_ae_eq_toLp_value_gradient`: the ambient jet of a Sobolev function is
+  almost everywhere its value-gradient pair.
+* {forward}`TauCeti.Sobolev1Jet.norm_toLp_le_max_one_mul`: the pointwise jet bound behind
+  precomposition operators, $`\|(a, g')\| \le \max 1 M \|(a, g)\|` when $`\|g'\| \le M \|g\|`.
+* {forward}`TauCeti.W1p.inner_eq_inner_value_add_inner_gradient`: at $`p = 2` the inner product is
+  $`\langle u, v \rangle_{L^2(\Omega)} + \langle \nabla u, \nabla v \rangle_{L^2(\Omega; E)}`.
+* {forward}`TauCeti.W1p.mul_norm_sq_le_of_gradient_sub_value_bound`: a Poincaré inequality turns a
+  gradient-minus-value lower bound $`A \|\nabla u\|^2 - B \|u\|^2 \le q` ($`0 \le A + B`) into an
+  $`H^1`-norm lower bound $`(A - B P^2)/(P^2 + 1) \cdot \|u\|^2 \le q`.
+* {forward}`TauCeti.W1p.eLpNorm_two_eq_ofReal_sqrt_setIntegral`: on $`s \subseteq \Omega`, the
+  $`L^2(s)` seminorm of the value of $`w \in W^{1,2}(\Omega)` is $`\sqrt{\int_s w^2}`, which is at
+  most $`\|w\|` ({forward}`TauCeti.W1p.sqrt_setIntegral_value_sq_le_norm`).
+* {forward}`TauCeti.W1p.inner_value_eq_setIntegral` and
+  {forward}`TauCeti.W1p.setIntegral_mul_eq_inner_value_of_ae_eq`: the $`L^2(\Omega)` pairing with
+  the value of a Sobolev function as an integral over $`\Omega`.
+* {forward}`TauCeti.W1p.locallyIntegrableOn_gradient`: the weak gradient is locally integrable on
+  $`\Omega`.
+* {forward}`TauCeti.W1p.gradient_ae_eq_zero_of_value_ae_eq_zero`: the weak gradient vanishes
+  wherever the value vanishes on an open subset, and with it the whole jet
+  ({forward}`TauCeti.W1p.coe_ae_eq_zero_of_value_ae_eq_zero`), and likewise off a closed set
+  ({forward}`TauCeti.W1p.gradient_ae_eq_zero_of_value_ae_eq_zero_of_isClosed`).
+* {forward}`TauCeti.W1p.const`: on a domain of finite measure, a constant function is an element of
+  $`W^{1,p}(\Omega)` with weak gradient $`0`, and nonzero value on a nonempty domain
+  ({forward}`TauCeti.W1p.value_const_ne_zero`).
+* {forward}`TauCeti.W1p.integralL`: the integral $`\int_{\Omega} u` as a continuous linear
+  functional on $`W^{1,p}(\Omega)`, for $`\Omega` of finite measure.
+* {forward}`TauCeti.W1p.exists_value_gradient_ae_eq_of_hasWeakFDerivOn`: an $`L^p` function with an
+  $`L^p` weak derivative is an element of $`W^{1,p}(\Omega)` whose weak gradient is dual to that
+  derivative.
+* {forward}`TauCeti.W1p.ofExponentLE`: on a domain of finite measure,
+  $`W^{1,q}(\Omega) \subseteq W^{1,p}(\Omega)` for $`p \le q`.
+* {forward}`TauCeti.W1p.ofExponentLEL`: the same inclusion as a continuous linear map, with norm at
+  most $`\mu(\Omega)^{1/p - 1/q}` ({forward}`TauCeti.W1p.opNorm_ofExponentLEL_le`).
 
 ## References
 
 The graph-space construction and completeness argument follow L. C. Evans, *Partial Differential
 Equations*, Chapter 5, §5.2.  The continuous annihilator presentation is the quotient-respecting
-version of the standard proof that weak differentiation is a closed operator on `Lᵖ`.
+version of the standard proof that weak differentiation is a closed operator on $`L^p`.
 -/
 
 public section
@@ -120,14 +127,14 @@ open scoped Distributions InnerProductSpace
 variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E]
 variable {mu : Measure E} {Omega : Opens E} {p : ENNReal}
 
-/-! ### Bochner `Lᵖ` Sobolev jets -/
+/-! ### Bochner $`L^p` Sobolev jets -/
 
 /-- The fibre of a first-order scalar Sobolev jet: a value and its gradient, with the Euclidean
 product norm. -/
 abbrev Sobolev1Jet (E : Type*) :=
   WithLp 2 (ℝ × E)
 
-/-- The ambient Bochner `Lᵖ` space of value-gradient jets on `Ω`. -/
+/-- The ambient Bochner $`L^p` space of value-gradient jets on $`\Omega`. -/
 abbrev Sobolev1JetLp (mu : Measure E) (Omega : Opens E) (p : ENNReal) :=
   Lp (Sobolev1Jet E) p (mu.restrict Omega)
 
@@ -152,7 +159,7 @@ section NormedSpace
 
 variable [NormedSpace ℝ E] [Fact (1 <= p)]
 
-/-- The value component of an `Lᵖ` Sobolev jet, as a continuous linear projection. -/
+/-- The value component of an $`L^p` Sobolev jet, as a continuous linear projection. -/
 def Sobolev1JetLp.value :
     Sobolev1JetLp mu Omega p →L[ℝ] Lp ℝ p (mu.restrict Omega) :=
   (WithLp.fstL 2 ℝ ℝ E).compLpL p (mu.restrict Omega)
@@ -162,7 +169,7 @@ theorem Sobolev1JetLp.value_eq_compLpL :
     Sobolev1JetLp.value (mu := mu) (Omega := Omega) (p := p) =
       (WithLp.fstL 2 ℝ ℝ E).compLpL p (mu.restrict Omega) := (rfl)
 
-/-- The gradient component of an `Lᵖ` Sobolev jet, as a continuous linear projection. -/
+/-- The gradient component of an $`L^p` Sobolev jet, as a continuous linear projection. -/
 def Sobolev1JetLp.gradient :
     Sobolev1JetLp mu Omega p →L[ℝ] Lp E p (mu.restrict Omega) :=
   (WithLp.sndL 2 ℝ ℝ E).compLpL p (mu.restrict Omega)
@@ -172,8 +179,8 @@ theorem Sobolev1JetLp.gradient_eq_compLpL :
     Sobolev1JetLp.gradient (mu := mu) (Omega := Omega) (p := p) =
       (WithLp.sndL 2 ℝ ℝ E).compLpL p (mu.restrict Omega) := (rfl)
 
-/-- The value component of a Sobolev jet is, almost everywhere on `Ω`, the first coordinate of the
-jet. -/
+/-- The value component of a Sobolev jet is, almost everywhere on $`\Omega`, the first coordinate of
+the jet. -/
 @[simp]
 theorem Sobolev1JetLp.value_apply_ae (J : Sobolev1JetLp mu Omega p) :
     ∀ᵐ x ∂mu.restrict Omega,
@@ -182,8 +189,8 @@ theorem Sobolev1JetLp.value_apply_ae (J : Sobolev1JetLp mu Omega p) :
   filter_upwards [(WithLp.fstL 2 ℝ ℝ E).coeFn_compLpL J] with x hx
   simpa only [WithLp.fstL_apply] using hx
 
-/-- The gradient component of a Sobolev jet is, almost everywhere on `Ω`, the second coordinate of
-the jet. -/
+/-- The gradient component of a Sobolev jet is, almost everywhere on $`\Omega`, the second
+coordinate of the jet. -/
 @[simp]
 theorem Sobolev1JetLp.gradient_apply_ae (J : Sobolev1JetLp mu Omega p) :
     ∀ᵐ x ∂mu.restrict Omega,
@@ -305,7 +312,7 @@ def Sobolev1JetLp.candidateWeakFDeriv (J : Sobolev1JetLp mu Omega p) : E → E �
   fun x => innerSL ℝ (Sobolev1JetLp.gradient J x)
 
 /-- The defining formula of the candidate weak Fréchet derivative. It is not a simp lemma: simp
-evaluates the candidate at a vector with `Sobolev1JetLp.candidateWeakFDeriv_apply`. -/
+evaluates the candidate at a vector with {forward}`Sobolev1JetLp.candidateWeakFDeriv_apply`. -/
 theorem Sobolev1JetLp.candidateWeakFDeriv_def (J : Sobolev1JetLp mu Omega p) (x : E) :
     Sobolev1JetLp.candidateWeakFDeriv J x = innerSL ℝ (Sobolev1JetLp.gradient J x) := (rfl)
 
@@ -314,13 +321,13 @@ theorem Sobolev1JetLp.candidateWeakFDeriv_apply (J : Sobolev1JetLp mu Omega p) (
     Sobolev1JetLp.candidateWeakFDeriv J x v = ⟪v, Sobolev1JetLp.gradient J x⟫_ℝ := by
   rw [Sobolev1JetLp.candidateWeakFDeriv, innerSL_apply_apply, real_inner_comm]
 
-/-! ### The weak Sobolev space `W^{1,p}(Ω)` -/
+/-! ### The weak Sobolev space $`W^{1,p}(\Omega)` -/
 
 variable [OpensMeasurableSpace E] [mu.IsAddHaarMeasure]
 
-/-- A value-gradient jet as a jet of `TauCeti.weakDerivStepSubmodule` over `Lᵖ(Ω)`: the value is
-kept, and the `E`-valued gradient becomes the field of continuous linear functionals
-`x ↦ ⟪·, ∇u x⟫`. -/
+/-- A value-gradient jet as a jet of {name}`TauCeti.weakDerivStepSubmodule` over $`L^p(\Omega)`: the
+value is kept, and the {lean}`E`-valued gradient becomes the field of continuous linear functionals
+$`x \mapsto \langle \cdot, \nabla u(x) \rangle`. -/
 private def toWeakDerivStepJet :
     Sobolev1JetLp mu Omega p →L[ℝ]
       WeakDerivStepJetLp mu Omega p (Lp ℝ p (mu.restrict Omega)) ℝ :=
@@ -329,7 +336,7 @@ private def toWeakDerivStepJet :
       (((innerSL ℝ (E := E)).compLpL p (mu.restrict Omega)).comp Sobolev1JetLp.gradient))
 
 omit [OpensMeasurableSpace E] [mu.IsAddHaarMeasure] in
-/-- The first component of `toWeakDerivStepJet J` is the value of `J`. -/
+/-- The first component of {lean}`toWeakDerivStepJet J` is the value of {lean}`J`. -/
 private theorem fst_toWeakDerivStepJet (J : Sobolev1JetLp mu Omega p) :
     WithLp.fst (toWeakDerivStepJet J) = Sobolev1JetLp.value J := by
   simp only [toWeakDerivStepJet, ContinuousLinearMap.comp_apply, ContinuousLinearEquiv.coe_coe,
@@ -337,8 +344,8 @@ private theorem fst_toWeakDerivStepJet (J : Sobolev1JetLp mu Omega p) :
     WithLp.toLp_fst]
 
 omit [OpensMeasurableSpace E] [mu.IsAddHaarMeasure] in
-/-- The second component of `toWeakDerivStepJet J` is the gradient of `J`, read as the field of
-functionals `x ↦ ⟪·, ∇u x⟫`. -/
+/-- The second component of {lean}`toWeakDerivStepJet J` is the gradient of {lean}`J`, read as the
+field of functionals $`x \mapsto \langle \cdot, \nabla u(x) \rangle`. -/
 private theorem snd_toWeakDerivStepJet (J : Sobolev1JetLp mu Omega p) :
     WithLp.snd (toWeakDerivStepJet J) =
       (innerSL ℝ (E := E)).compLpL p (mu.restrict Omega) (Sobolev1JetLp.gradient J) := by
@@ -347,16 +354,16 @@ private theorem snd_toWeakDerivStepJet (J : Sobolev1JetLp mu Omega p) :
     WithLp.toLp_snd]
 
 /-- The first-order weak Sobolev subspace: the preimage of the closed weak-derivative graph
-`TauCeti.weakDerivStepSubmodule` over `Lᵖ(Ω)`, with the identity base, under the map reading the
-gradient of a jet as a field of functionals.  Its members are the `Lᵖ` value-gradient jets
-satisfying the weak integration-by-parts identity against every test function
-(`TauCeti.mem_w1pSubmodule_iff`). -/
+{name}`TauCeti.weakDerivStepSubmodule` over $`L^p(\Omega)`, with the identity base, under the map
+reading the gradient of a jet as a field of functionals. Its members are the $`L^p` value-gradient
+jets satisfying the weak integration-by-parts identity against every test function
+({forward}`TauCeti.mem_w1pSubmodule_iff`). -/
 def w1pSubmodule (mu : Measure E) [mu.IsAddHaarMeasure] (Omega : Opens E) (p : ENNReal)
     [Fact (1 <= p)] : ClosedSubmodule ℝ (Sobolev1JetLp mu Omega p) :=
   (weakDerivStepSubmodule mu Omega p
     (ContinuousLinearMap.id ℝ (Lp ℝ p (mu.restrict Omega)))).comap toWeakDerivStepJet
 
-/-- Membership in `w1pSubmodule` is the family of weak integration-by-parts identities. -/
+/-- Membership in {name}`w1pSubmodule` is the family of weak integration-by-parts identities. -/
 theorem mem_w1pSubmodule_iff (J : Sobolev1JetLp mu Omega p) :
     J ∈ w1pSubmodule mu Omega p ↔
       ∀ (phi : 𝓓(Omega, ℝ)) (v : E),
@@ -394,25 +401,25 @@ theorem mem_w1pSubmodule_iff (J : Sobolev1JetLp mu Omega p) :
     ContinuousLinearMap.id_apply]
   simp only [smul_eq_mul]
 
-/-- The first-order, real-valued weak Sobolev space `W^{1,p}(Ω)`, represented by its value and
+/-- The first-order, real-valued weak Sobolev space $`W^{1,p}(\Omega)`, represented by its value and
 weak gradient. -/
 abbrev W1p (mu : Measure E) [mu.IsAddHaarMeasure] (Omega : Opens E) (p : ENNReal)
     [Fact (1 <= p)] := (w1pSubmodule mu Omega p).toSubmodule
 
-/-- `W^{1,p}(Ω)` is complete in its value-gradient graph norm. -/
+/-- $`W^{1,p}(\Omega)` is complete in its value-gradient graph norm. -/
 instance [CompleteSpace E] : CompleteSpace (W1p mu Omega p) :=
   (w1pSubmodule mu Omega p).isClosed.completeSpace_coe
 
-/-- The `Lᵖ` value component of a Sobolev function, as a continuous linear projection. -/
+/-- The $`L^p` value component of a Sobolev function, as a continuous linear projection. -/
 def W1p.value : W1p mu Omega p →L[ℝ] Lp ℝ p (mu.restrict Omega) :=
   Sobolev1JetLp.value.comp (w1pSubmodule mu Omega p).toSubmodule.subtypeL
 
-/-- The `Lᵖ` weak-gradient component of a Sobolev function, as a continuous linear projection. -/
+/-- The $`L^p` weak-gradient component of a Sobolev function, as a continuous linear projection. -/
 def W1p.gradient : W1p mu Omega p →L[ℝ] Lp E p (mu.restrict Omega) :=
   Sobolev1JetLp.gradient.comp (w1pSubmodule mu Omega p).toSubmodule.subtypeL
 
-/-- `W1p.value` is the ambient jet projection precomposed with the inclusion, so the Sobolev
-value component *is* the value component of the underlying ambient jet. -/
+/-- {name}`W1p.value` is the ambient jet projection precomposed with the inclusion, so the Sobolev
+value component _is_ the value component of the underlying ambient jet. -/
 theorem W1p.value_coe (u : W1p mu Omega p) :
     W1p.value u = Sobolev1JetLp.value (u : Sobolev1JetLp mu Omega p) := (rfl)
 
@@ -424,11 +431,11 @@ theorem W1p.value_apply_ae (u : W1p mu Omega p) :
   rw [W1p.value_coe]
   exact Sobolev1JetLp.value_apply_ae (u : Sobolev1JetLp mu Omega p)
 
-/-- On the whole space, the value of a Sobolev function is in `Lᵖ(μ)`. -/
+/-- On the whole space, the value of a Sobolev function is in $`L^p(\mu)`. -/
 theorem W1p.memLp_value (u : W1p mu ⊤ p) : MemLp (W1p.value u : E → ℝ) p mu := by
   simpa using Lp.memLp (W1p.value u)
 
-/-- On the whole space, the value of a `W^{1,1}` function is integrable. -/
+/-- On the whole space, the value of a $`W^{1,1}` function is integrable. -/
 theorem W1p.integrable_value (u : W1p mu ⊤ 1) : Integrable (W1p.value u : E → ℝ) mu :=
   memLp_one_iff_integrable.1 (W1p.memLp_value u)
 
@@ -449,8 +456,9 @@ theorem W1p.value_neg_ae (u : W1p mu Omega p) :
     ⇑(W1p.value (-u)) =ᵐ[mu.restrict Omega] -⇑(W1p.value u) := by
   simpa only [map_neg] using Lp.coeFn_neg (W1p.value u)
 
-/-- On a set `s ⊆ Ω`, a Sobolev function is bounded by `B` in absolute value almost everywhere
-exactly when both it and its negation are bounded above by `B` almost everywhere. -/
+/-- On a set $`s \subseteq \Omega`, a Sobolev function is bounded by {lean}`B` in absolute value
+almost everywhere exactly when both it and its negation are bounded above by {lean}`B` almost
+everywhere. -/
 theorem W1p.ae_abs_value_le_iff {u : W1p mu Omega p} {s : Set E} (hs : s ⊆ Omega) {B : ℝ} :
     (∀ᵐ x ∂mu.restrict s, |W1p.value u x| ≤ B) ↔
       (∀ᵐ x ∂mu.restrict s, W1p.value u x ≤ B) ∧ ∀ᵐ x ∂mu.restrict s, W1p.value (-u) x ≤ B := by
@@ -496,15 +504,15 @@ theorem W1p.value_smul_ae (c : ℝ) (u : W1p mu Omega p) :
     ⇑(W1p.value (c • u)) =ᵐ[mu.restrict Omega] c • ⇑(W1p.value u) := by
   simpa only [map_smul] using Lp.coeFn_smul c (W1p.value u)
 
-/-- If the values of two Sobolev functions are almost everywhere `f` and `g`, the value of their
-sum is almost everywhere `f + g`. -/
+/-- If the values of two Sobolev functions are almost everywhere {lean}`f` and {lean}`g`, the value
+of their sum is almost everywhere $`f + g`. -/
 theorem W1p.value_add_ae_of_ae_eq {u v : W1p mu Omega p} {f g : E → ℝ}
     (hu : W1p.value u =ᵐ[mu.restrict Omega] f) (hv : W1p.value v =ᵐ[mu.restrict Omega] g) :
     W1p.value (u + v) =ᵐ[mu.restrict Omega] f + g :=
   (W1p.value_add_ae u v).trans (hu.add hv)
 
-/-- If the value of a Sobolev function is almost everywhere `f`, the value of its multiple by `c`
-is almost everywhere `c • f`. -/
+/-- If the value of a Sobolev function is almost everywhere {lean}`f`, the value of its multiple by
+{lean}`c` is almost everywhere $`c \cdot f`. -/
 theorem W1p.value_smul_ae_of_ae_eq (c : ℝ) {u : W1p mu Omega p} {f : E → ℝ}
     (hu : W1p.value u =ᵐ[mu.restrict Omega] f) :
     W1p.value (c • u) =ᵐ[mu.restrict Omega] c • f :=
@@ -532,8 +540,8 @@ theorem W1p.gradient_midpoint (u v : W1p mu Omega p) :
     W1p.gradient (midpoint ℝ u v) = midpoint ℝ (W1p.gradient u) (W1p.gradient v) :=
   (W1p.gradient (mu := mu) (Omega := Omega) (p := p)).toLinearMap.toAffineMap.map_midpoint u v
 
-/-- As for `TauCeti.W1p.value_coe`: the Sobolev gradient component is the gradient component of
-the underlying ambient jet. -/
+/-- As for {name}`TauCeti.W1p.value_coe`: the Sobolev gradient component is the gradient component
+of the underlying ambient jet. -/
 theorem W1p.gradient_coe (u : W1p mu Omega p) :
     W1p.gradient u = Sobolev1JetLp.gradient (u : Sobolev1JetLp mu Omega p) := (rfl)
 
@@ -545,8 +553,8 @@ theorem W1p.gradient_apply_ae (u : W1p mu Omega p) :
   rw [W1p.gradient_coe]
   exact Sobolev1JetLp.gradient_apply_ae (u : Sobolev1JetLp mu Omega p)
 
-/-- The directional weak derivative `x ↦ ⟪v, ∇u x⟫` as a continuous linear map from `W1p` to
-real `Lᵖ`. -/
+/-- The directional weak derivative $`x \mapsto \langle v, \nabla u(x) \rangle` as a continuous
+linear map from {name}`W1p` to real $`L^p`. -/
 def W1p.directionalGradientL (v : E) : W1p mu Omega p →L[ℝ] Lp ℝ p (mu.restrict Omega) :=
   ((innerSL ℝ v).compLpL p (mu.restrict Omega)).comp W1p.gradient
 
@@ -557,11 +565,11 @@ theorem W1p.coeFn_directionalGradientL (v : E) (u : W1p mu Omega p) :
   simpa only [W1p.directionalGradientL, ContinuousLinearMap.comp_apply,
     innerSL_apply_apply] using (innerSL ℝ v).coeFn_compLpL (W1p.gradient u)
 
-/-- On the whole space, the weak gradient of a Sobolev function is in `Lᵖ(μ)`. -/
+/-- On the whole space, the weak gradient of a Sobolev function is in $`L^p(\mu)`. -/
 theorem W1p.memLp_gradient (u : W1p mu ⊤ p) : MemLp (W1p.gradient u : E → E) p mu :=
   Lp.memLp_of_restrict_coe_opens_top (W1p.gradient u)
 
-/-- On the whole space, the weak gradient of a `W^{1,1}` function is integrable. -/
+/-- On the whole space, the weak gradient of a $`W^{1,1}` function is integrable. -/
 theorem W1p.integrable_gradient (u : W1p mu ⊤ 1) : Integrable (W1p.gradient u : E → E) mu :=
   memLp_one_iff_integrable.1 (W1p.memLp_gradient u)
 
@@ -576,7 +584,7 @@ theorem W1p.ext {u v : W1p mu Omega p}
 theorem W1p.norm_value_le (u : W1p mu Omega p) : ‖W1p.value u‖ ≤ ‖u‖ :=
   Sobolev1JetLp.norm_value_le u.val
 
-/-- The value projection `W1p.value` has operator norm at most one. -/
+/-- The value projection {name}`W1p.value` has operator norm at most one. -/
 theorem W1p.opNorm_value_le :
     ‖(W1p.value : W1p mu Omega p →L[ℝ] Lp ℝ p (mu.restrict Omega))‖ ≤ 1 :=
   ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun u => by
@@ -595,8 +603,8 @@ theorem W1p.norm_gradient_le (u : W1p mu Omega p) : ‖W1p.gradient u‖ ≤ ‖
 theorem W1p.enorm_gradient_le (u : W1p mu Omega p) : ‖W1p.gradient u‖ₑ ≤ ‖u‖ₑ :=
   eNorm_le_iff_norm_le.2 (W1p.norm_gradient_le u)
 
-/-- Almost everywhere on `Ω`, the difference of the weak gradients is bounded by the
-`W^{1,∞}` distance. -/
+/-- Almost everywhere on $`\Omega`, the difference of the weak gradients is bounded by the
+$`W^{1,\infty}` distance. -/
 theorem W1p.ae_norm_gradient_sub_le_dist (u v : W1p mu Omega ⊤) :
     ∀ᵐ x ∂mu.restrict Omega, ‖W1p.gradient u x - W1p.gradient v x‖ ≤ dist u v := by
   filter_upwards [Lp.ae_norm_le_norm_top (W1p.gradient (u - v)), W1p.gradient_sub_ae u v]
@@ -605,8 +613,9 @@ theorem W1p.ae_norm_gradient_sub_le_dist (u v : W1p mu Omega ⊤) :
     simpa only [dist_eq_norm] using W1p.norm_gradient_le (u - v)
   simpa only [hcoe, Pi.sub_apply] using hx.trans hn
 
-/-- On a set `s ⊆ Ω`, the `L²` seminorm of a function `f` that agrees almost everywhere on `Ω`
-with the value of `w ∈ W^{1,2}(Ω)` is the square root of `∫_s w²`. -/
+/-- On a set $`s \subseteq \Omega`, the $`L^2` seminorm of a function {lean}`f` that agrees almost
+everywhere on $`\Omega` with the value of $`w \in W^{1,2}(\Omega)` is the square root of
+$`\int_s w^2`. -/
 theorem W1p.eLpNorm_two_eq_ofReal_sqrt_setIntegral {w : W1p mu Omega 2} {f : E → ℝ}
     (hwf : W1p.value w =ᵐ[mu.restrict Omega] f) {s : Set E} (hs : s ⊆ (Omega : Set E)) :
     eLpNorm f 2 (mu.restrict s) = ENNReal.ofReal √(∫ x in s, W1p.value w x ^ 2 ∂mu) := by
@@ -615,14 +624,15 @@ theorem W1p.eLpNorm_two_eq_ofReal_sqrt_setIntegral {w : W1p mu Omega 2} {f : E �
       (Measure.restrict_mono hs le_rfl)).eLpNorm_two_eq_ofReal_sqrt_integral]
   simp only [Real.norm_eq_abs, sq_abs]
 
-/-- The `Lᵖ` norm of a Sobolev function on a subset of `Ω` is at most the norm of its value. -/
+/-- The $`L^p` norm of a Sobolev function on a subset of $`\Omega` is at most the norm of its value.
+-/
 theorem W1p.toReal_eLpNorm_value_le_norm (u : W1p mu Omega p) {s : Set E}
     (hs : s ⊆ (Omega : Set E)) :
     (eLpNorm (W1p.value u) p (mu.restrict s)).toReal ≤ ‖W1p.value u‖ :=
   (ENNReal.toReal_mono (Lp.eLpNorm_ne_top _)
     (eLpNorm_mono_measure _ (Measure.restrict_mono hs le_rfl))).trans_eq (Lp.norm_def _).symm
 
-/-- The `Lᵖ` norm of the weak gradient on a subset of `Ω` is at most the norm of the weak
+/-- The $`L^p` norm of the weak gradient on a subset of $`\Omega` is at most the norm of the weak
 gradient. -/
 theorem W1p.toReal_eLpNorm_gradient_le_norm (u : W1p mu Omega p) {s : Set E}
     (hs : s ⊆ (Omega : Set E)) :
@@ -630,14 +640,15 @@ theorem W1p.toReal_eLpNorm_gradient_le_norm (u : W1p mu Omega p) {s : Set E}
   (ENNReal.toReal_mono (Lp.eLpNorm_ne_top _)
     (eLpNorm_mono_measure _ (Measure.restrict_mono hs le_rfl))).trans_eq (Lp.norm_def _).symm
 
-/-- A Sobolev inequality `‖u‖_{Lˢ} ≤ S ‖∇u‖_{Lᵖ}`, `s ≠ 0`, puts the value of `u` in `Lˢ`. -/
+/-- A Sobolev inequality $`\|u\|_{L^s} \le S \|\nabla u\|_{L^p}`, $`s \ne 0`, puts the value of
+{lean}`u` in $`L^s`. -/
 theorem W1p.memLp_value_of_eLpNorm_le {u : W1p mu Omega p} {s : ENNReal} {S : NNReal} (hs : s ≠ 0)
     (hS : eLpNorm (W1p.value u) s (mu.restrict Omega) ≤ S * ‖W1p.gradient u‖ₑ) :
     MemLp (W1p.value u) s (mu.restrict Omega) :=
   (memLp_iff_eLpNorm_of_ne_zero hs).2
     (hS.trans_lt (ENNReal.mul_lt_top ENNReal.coe_lt_top eNorm_lt_top))
 
-/-- A Sobolev inequality `‖u‖_{Lˢ} ≤ S ‖∇u‖_{Lᵖ}` in real form. -/
+/-- A Sobolev inequality $`\|u\|_{L^s} \le S \|\nabla u\|_{L^p}` in real form. -/
 theorem W1p.toReal_eLpNorm_value_le_mul_norm_gradient {u : W1p mu Omega p} {s : ENNReal}
     {S : NNReal} (hS : eLpNorm (W1p.value u) s (mu.restrict Omega) ≤ S * ‖W1p.gradient u‖ₑ) :
     (eLpNorm (W1p.value u) s (mu.restrict Omega)).toReal ≤ S * ‖W1p.gradient u‖ := by
@@ -657,8 +668,8 @@ theorem W1p.enorm_le_enorm_value_add_enorm_gradient (u : W1p mu Omega p) :
   simpa only [ENNReal.ofReal_add (norm_nonneg _) (norm_nonneg _), ofReal_norm] using
     ENNReal.ofReal_le_ofReal (W1p.norm_le_norm_value_add_norm_gradient u)
 
-/-- Almost everywhere on `Ω`, the squared norm of the jet of a Sobolev function is the sum of the
-squared norms of its value and its weak gradient. -/
+/-- Almost everywhere on $`\Omega`, the squared norm of the jet of a Sobolev function is the sum of
+the squared norms of its value and its weak gradient. -/
 theorem W1p.norm_apply_sq_ae (u : W1p mu Omega p) :
     ∀ᵐ x ∂mu.restrict Omega,
       ‖(u : Sobolev1JetLp mu Omega p) x‖ ^ 2 = ‖W1p.value u x‖ ^ 2 + ‖W1p.gradient u x‖ ^ 2 := by
@@ -666,8 +677,8 @@ theorem W1p.norm_apply_sq_ae (u : W1p mu Omega p) :
   rw [hv, hg]
   exact WithLp.prod_norm_sq_eq_of_L2 _
 
-/-- **The pointwise jet bound for precompositions.** If `‖g'‖ ≤ M ‖g‖`, then the jet `(a, g')` has
-norm at most `max 1 M` times the norm of the jet `(a, g)`. -/
+/-- *The pointwise jet bound for precompositions.* If $`\|g'\| \le M \|g\|`, then the jet $`(a, g')`
+has norm at most {lean}`max 1 M` times the norm of the jet $`(a, g)`. -/
 theorem Sobolev1Jet.norm_toLp_le_max_one_mul {F F' : Type*} [NormedAddCommGroup F]
     [NormedAddCommGroup F'] (a : ℝ) {g : F} {g' : F'} {M : ℝ} (h : ‖g'‖ ≤ M * ‖g‖) :
     ‖(WithLp.toLp 2 (a, g') : Sobolev1Jet F')‖ ≤
@@ -689,14 +700,15 @@ theorem W1p.coe_ae_eq_toLp_value_gradient (u : W1p mu Omega p) :
   rw [hv, hg]
   simp only [WithLp.fst, WithLp.snd, Prod.mk.eta, WithLp.toLp_ofLp]
 
-/-- At exponent two, the norm on `W1p` is the Hilbert graph norm. -/
+/-- At exponent two, the norm on {name}`W1p` is the Hilbert graph norm. -/
 theorem W1p.norm_sq_eq_norm_value_sq_add_norm_gradient_sq (u : W1p mu Omega 2) :
     ‖u‖ ^ 2 = ‖W1p.value u‖ ^ 2 + ‖W1p.gradient u‖ ^ 2 :=
   Sobolev1JetLp.norm_sq_eq_norm_value_sq_add_norm_gradient_sq u.val
 
-/-- **The inner product of `H¹(Ω)`** is the sum of the `L²` inner products of the values and of the
-weak gradients: `⟪u, v⟫ = ⟪u, v⟫_{L²(Ω)} + ⟪∇u, ∇v⟫_{L²(Ω; E)}`, the polarization of
-`TauCeti.W1p.norm_sq_eq_norm_value_sq_add_norm_gradient_sq`. -/
+/-- *The inner product of $`H^1(\Omega)`* is the sum of the $`L^2` inner products of the values and
+of the weak gradients:
+$`\langle u, v \rangle = \langle u, v \rangle_{L^2(\Omega)} + \langle \nabla u, \nabla v \rangle_{L^2(\Omega; E)}`,
+the polarization of {name}`TauCeti.W1p.norm_sq_eq_norm_value_sq_add_norm_gradient_sq`. -/
 theorem W1p.inner_eq_inner_value_add_inner_gradient (u v : W1p mu Omega 2) :
     ⟪u, v⟫_ℝ = ⟪W1p.value u, W1p.value v⟫_ℝ + ⟪W1p.gradient u, W1p.gradient v⟫_ℝ := by
   have h (w : W1p mu Omega 2) := W1p.norm_sq_eq_norm_value_sq_add_norm_gradient_sq w
@@ -704,8 +716,8 @@ theorem W1p.inner_eq_inner_value_add_inner_gradient (u v : W1p mu Omega 2) :
     ← sq, h, map_add]
   ring
 
-/-- Under a Poincaré-type bound `‖u‖₂ ≤ P ‖∇u‖₂`, the `W^{1,2}` norm is controlled by the
-gradient: `‖u‖² ≤ (P² + 1) ‖∇u‖₂²`. -/
+/-- Under a Poincaré-type bound $`\|u\|_2 \le P \|\nabla u\|_2`, the $`W^{1,2}` norm is controlled
+by the gradient: $`\|u\|^2 \le (P^2 + 1) \|\nabla u\|_2^2`. -/
 theorem W1p.norm_sq_le_mul_norm_gradient_sq_of_norm_value_le {u : W1p mu Omega 2} {P : ℝ}
     (hP : ‖W1p.value u‖ ≤ P * ‖W1p.gradient u‖) :
     ‖u‖ ^ 2 ≤ (P ^ 2 + 1) * ‖W1p.gradient u‖ ^ 2 := by
@@ -715,14 +727,14 @@ theorem W1p.norm_sq_le_mul_norm_gradient_sq_of_norm_value_le {u : W1p mu Omega 2
   rw [W1p.norm_sq_eq_norm_value_sq_add_norm_gradient_sq]
   linarith
 
-/-- **From a gradient-minus-value lower bound to an `H¹`-norm lower bound.** If
-`A ‖∇u‖²_{L²} - B ‖u‖²_{L²} ≤ q` with `0 ≤ A + B` and `u` satisfies the Poincaré inequality
-`‖u‖_{L²} ≤ P ‖∇u‖_{L²}`, then
+/-- *From a gradient-minus-value lower bound to an $`H^1`-norm lower bound.* If
+$`A \|\nabla u\|^2_{L^2} - B \|u\|^2_{L^2} \le q` with $`0 \le A + B` and {lean}`u` satisfies the
+Poincaré inequality $`\|u\|_{L^2} \le P \|\nabla u\|_{L^2}`, then
 
-`(A - B P²)/(P² + 1) · ‖u‖²_{H¹} ≤ q`.
+$`(A - B P^2)/(P^2 + 1) \cdot \|u\|^2_{H^1} \le q`.
 
-This turns a gradient-minus-value lower bound into an `H¹`-norm lower bound via
-`TauCeti.W1p.norm_sq_eq_norm_value_sq_add_norm_gradient_sq`. -/
+This turns a gradient-minus-value lower bound into an $`H^1`-norm lower bound via
+{name}`TauCeti.W1p.norm_sq_eq_norm_value_sq_add_norm_gradient_sq`. -/
 theorem W1p.mul_norm_sq_le_of_gradient_sub_value_bound {A B P q : ℝ}
     {u : W1p mu Omega 2} (hAB : 0 ≤ A + B)
     (hlower : A * ‖W1p.gradient u‖ ^ 2 - B * ‖W1p.value u‖ ^ 2 ≤ q)
@@ -737,25 +749,25 @@ theorem W1p.mul_norm_sq_le_of_gradient_sub_value_bound {A B P q : ℝ}
   rw [div_mul_eq_mul_div, div_le_iff₀ hP, hnorm]
   nlinarith [mul_nonneg hAB (sub_nonneg.2 hsq)]
 
-/-- The integral of the squared Sobolev gradient is its squared `L²` norm. -/
+/-- The integral of the squared Sobolev gradient is its squared $`L^2` norm. -/
 theorem W1p.integral_norm_gradient_sq_eq_norm_gradient_sq (u : W1p mu Omega 2) :
     ∫ x in Omega, ‖W1p.gradient u x‖ ^ 2 ∂mu = ‖W1p.gradient u‖ ^ 2 :=
   Lp.integral_norm_sq_eq_norm_sq (W1p.gradient u)
 
-/-- The integral of the squared Sobolev value is its squared `L²` norm. -/
+/-- The integral of the squared Sobolev value is its squared $`L^2` norm. -/
 theorem W1p.integral_value_sq_eq_norm_value_sq (u : W1p mu Omega 2) :
     ∫ x in Omega, (W1p.value u x) ^ 2 ∂mu = ‖W1p.value u‖ ^ 2 := by
   rw [← Lp.integral_norm_sq_eq_norm_sq (W1p.value u)]
   exact integral_congr_ae (Filter.Eventually.of_forall fun x => by
     simp [Real.norm_eq_abs, sq_abs])
 
-/-- On the whole space, the integral of the squared Sobolev value is its squared `L²` norm. -/
+/-- On the whole space, the integral of the squared Sobolev value is its squared $`L^2` norm. -/
 theorem W1p.integral_value_sq_eq_norm_value_sq_top (u : W1p mu ⊤ 2) :
     ∫ x, (W1p.value u x) ^ 2 ∂mu = ‖W1p.value u‖ ^ 2 := by
   simpa using W1p.integral_value_sq_eq_norm_value_sq u
 
-/-- The `L²` norm of the value of `u ∈ W^{1,2}(Ω)` on a subset of `Ω` is at most the norm of
-`u`. -/
+/-- The $`L^2` norm of the value of $`u \in W^{1,2}(\Omega)` on a subset of $`\Omega` is at most the
+norm of {lean}`u`. -/
 theorem W1p.sqrt_setIntegral_value_sq_le_norm (u : W1p mu Omega 2) {s : Set E}
     (hs : s ⊆ (Omega : Set E)) :
     √(∫ x in s, W1p.value u x ^ 2 ∂mu) ≤ ‖u‖ := by
@@ -769,7 +781,8 @@ theorem W1p.sqrt_setIntegral_value_sq_le_norm (u : W1p mu Omega 2) {s : Set E}
       rw [W1p.integral_value_sq_eq_norm_value_sq, Real.sqrt_sq (norm_nonneg _)]
     _ ≤ ‖u‖ := W1p.norm_value_le u
 
-/-- The `L²` pairing of the value components of two Sobolev functions, as an integral over `Ω`. -/
+/-- The $`L^2` pairing of the value components of two Sobolev functions, as an integral over
+$`\Omega`. -/
 theorem W1p.inner_value_eq_setIntegral (u v : W1p mu Omega 2) :
     ⟪W1p.value u, W1p.value v⟫_ℝ = ∫ x in Omega, W1p.value u x * W1p.value v x ∂mu := by
   rw [L2.inner_def]
@@ -777,8 +790,8 @@ theorem W1p.inner_value_eq_setIntegral (u v : W1p mu Omega 2) :
     simp only [RCLike.inner_apply, conj_trivial]
     ring)
 
-/-- The integral of `f ∈ L²(Ω)` against a function `F` is the `L²(Ω)` pairing of `f` with any
-Sobolev function whose value is `F`. -/
+/-- The integral of $`f \in L^2(\Omega)` against a function {lean}`F` is the $`L^2(\Omega)` pairing
+of {lean}`f` with any Sobolev function whose value is {lean}`F`. -/
 theorem W1p.setIntegral_mul_eq_inner_value_of_ae_eq {u : W1p mu Omega 2} {F : E → ℝ}
     (hu : W1p.value u =ᵐ[mu.restrict Omega] F) (f : Lp ℝ 2 (mu.restrict Omega)) :
     ∫ x in Omega, f x * F x ∂mu = ⟪f, W1p.value u⟫_ℝ := by
@@ -788,7 +801,7 @@ theorem W1p.setIntegral_mul_eq_inner_value_of_ae_eq {u : W1p mu Omega 2} {F : E 
   simp [hx, mul_comm]
 
 /-- Convergence in the first-order Sobolev norm is equivalent to convergence of both the
-value and the weak gradient in `Lᵖ`. -/
+value and the weak gradient in $`L^p`. -/
 theorem W1p.tendsto_iff_value_gradient {I : Type*} {l : Filter I}
     {v : I → W1p mu Omega p} {u : W1p mu Omega p} :
     Filter.Tendsto v l (nhds u) ↔
@@ -807,8 +820,8 @@ section WeakDerivIdentification
 
 variable [FiniteDimensional ℝ E]
 
-/-- A jet belongs to `w1pSubmodule` exactly when its value component has the recorded gradient as
-its weak Fréchet derivative. -/
+/-- A jet belongs to {name}`w1pSubmodule` exactly when its value component has the recorded gradient
+as its weak Fréchet derivative. -/
 theorem mem_w1pSubmodule_iff_hasWeakFDerivOn (J : Sobolev1JetLp mu Omega p) :
     J ∈ w1pSubmodule mu Omega p ↔
       HasWeakFDerivOn mu Omega (Sobolev1JetLp.value J)
@@ -823,7 +836,7 @@ theorem mem_w1pSubmodule_iff_hasWeakFDerivOn (J : Sobolev1JetLp mu Omega p) :
     exact (innerSL ℝ (E := E)).coeFn_compLpL (Sobolev1JetLp.gradient J)
   exact ⟨fun h => h.congr_ae_deriv hderiv, fun h => h.congr_ae_deriv hderiv.symm⟩
 
-/-- Construct a Sobolev function from its `Lᵖ` value and weak-gradient components. -/
+/-- Construct a Sobolev function from its $`L^p` value and weak-gradient components. -/
 def W1p.mk (u : Lp ℝ p (mu.restrict Omega)) (g : Lp E p (mu.restrict Omega))
     (h : HasWeakFDerivOn mu Omega u (fun x => innerSL ℝ (g x))) : W1p mu Omega p :=
   ⟨assembleSobolev1JetLp u g, (mem_w1pSubmodule_iff_hasWeakFDerivOn _).mpr (by
@@ -832,21 +845,21 @@ def W1p.mk (u : Lp ℝ p (mu.restrict Omega)) (g : Lp E p (mu.restrict Omega))
     funext x
     rw [Sobolev1JetLp.candidateWeakFDeriv, gradient_assembleSobolev1JetLp])⟩
 
-/-- The value component of `W1p.mk u g h` is `u`. -/
+/-- The value component of {lean}`W1p.mk u g h` is {lean}`u`. -/
 @[simp]
 theorem W1p.value_mk (u : Lp ℝ p (mu.restrict Omega)) (g : Lp E p (mu.restrict Omega))
     (h : HasWeakFDerivOn mu Omega u (fun x => innerSL ℝ (g x))) :
     W1p.value (W1p.mk u g h) = u :=
   value_assembleSobolev1JetLp u g
 
-/-- The gradient component of `W1p.mk u g h` is `g`. -/
+/-- The gradient component of {lean}`W1p.mk u g h` is {lean}`g`. -/
 @[simp]
 theorem W1p.gradient_mk (u : Lp ℝ p (mu.restrict Omega)) (g : Lp E p (mu.restrict Omega))
     (h : HasWeakFDerivOn mu Omega u (fun x => innerSL ℝ (g x))) :
     W1p.gradient (W1p.mk u g h) = g :=
   gradient_assembleSobolev1JetLp u g
 
-/-- The value-gradient pair represented by an element of `W1p` satisfies the weak derivative
+/-- The value-gradient pair represented by an element of {name}`W1p` satisfies the weak derivative
 identity. -/
 theorem W1p.hasWeakFDerivOn (u : W1p mu Omega p) :
     HasWeakFDerivOn mu Omega (W1p.value u)
@@ -859,9 +872,10 @@ theorem W1p.locallyIntegrableOn_gradient (u : W1p mu Omega p) :
     LocallyIntegrableOn (W1p.gradient u : E → E) (Omega : Set E) mu :=
   Lp.locallyIntegrableOn (W1p.gradient u) Fact.out
 
-/-- **An `Lᵖ` function with an `Lᵖ` weak derivative is a Sobolev function.** If `u` and a weak
-derivative `D` of `u` on `Ω` both lie in `Lᵖ(Ω)`, then `u` is represented by an element of
-`W^{1,p}(Ω)` whose weak gradient is the field of vectors dual to `D`. -/
+/-- *An $`L^p` function with an $`L^p` weak derivative is a Sobolev function.* If {lean}`u` and a
+weak derivative {lean}`D` of {lean}`u` on $`\Omega` both lie in $`L^p(\Omega)`, then {lean}`u` is
+represented by an element of $`W^{1,p}(\Omega)` whose weak gradient is the field of vectors dual to
+{lean}`D`. -/
 theorem W1p.exists_value_gradient_ae_eq_of_hasWeakFDerivOn {u : E → ℝ} {D : E → E →L[ℝ] ℝ}
     (hu : MemLp u p (mu.restrict Omega)) (hD : MemLp D p (mu.restrict Omega))
     (h : HasWeakFDerivOn mu Omega u D) :
@@ -881,8 +895,8 @@ theorem W1p.exists_value_gradient_ae_eq_of_hasWeakFDerivOn {u : E → ℝ} {D : 
   · rw [W1p.gradient_mk]
     exact hg.coeFn_toLp
 
-/-- The extended norm of a Sobolev function is at most `‖u‖_{Lᵖ} + ‖D‖_{Lᵖ}` whenever its value
-agrees almost everywhere with `u` and its weak gradient with the dual of `D`. -/
+/-- The extended norm of a Sobolev function is at most $`\|u\|_{L^p} + \|D\|_{L^p}` whenever its
+value agrees almost everywhere with {lean}`u` and its weak gradient with the dual of {lean}`D`. -/
 theorem W1p.enorm_le_eLpNorm_add_eLpNorm_of_ae_eq {v : W1p mu Omega p} {u : E → ℝ}
     {D : E → E →L[ℝ] ℝ} (hv : W1p.value v =ᵐ[mu.restrict Omega] u)
     (hg : W1p.gradient v =ᵐ[mu.restrict Omega]
@@ -905,9 +919,9 @@ theorem W1p.integrableAtFilter_value_of_mem (u : W1p mu Omega p) {x : E}
 section
 variable [BorelSpace E]
 
-/-- **A Sobolev function vanishing on an open subset has vanishing weak gradient there.** The
+/-- *A Sobolev function vanishing on an open subset has vanishing weak gradient there.* The
 weak gradient is determined almost everywhere by the function on every open set
-(`TauCeti.HasWeakFDerivOn.ae_eq`), and the zero function has zero weak gradient. -/
+({name}`TauCeti.HasWeakFDerivOn.ae_eq`), and the zero function has zero weak gradient. -/
 theorem W1p.gradient_ae_eq_zero_of_value_ae_eq_zero {V : Opens E} (hV : V ≤ Omega)
     {u : W1p mu Omega p} (hu : ∀ᵐ x ∂mu.restrict (V : Set E), W1p.value u x = 0) :
     ∀ᵐ x ∂mu.restrict (V : Set E), W1p.gradient u x = 0 := by
@@ -919,8 +933,8 @@ theorem W1p.gradient_ae_eq_zero_of_value_ae_eq_zero {V : Opens E} (hV : V ≤ Om
     simpa using hx
   exact innerSL_inj.1 h0
 
-/-- **A Sobolev function vanishing on an open subset has vanishing jet there.** Both the value
-and, by `TauCeti.W1p.gradient_ae_eq_zero_of_value_ae_eq_zero`, the weak gradient vanish. -/
+/-- *A Sobolev function vanishing on an open subset has vanishing jet there.* Both the value
+and, by {name}`TauCeti.W1p.gradient_ae_eq_zero_of_value_ae_eq_zero`, the weak gradient vanish. -/
 theorem W1p.coe_ae_eq_zero_of_value_ae_eq_zero {V : Opens E} (hV : V ≤ Omega)
     {u : W1p mu Omega p} (hu : ∀ᵐ x ∂mu.restrict (V : Set E), W1p.value u x = 0) :
     ∀ᵐ x ∂mu.restrict (V : Set E), (u : Sobolev1JetLp mu Omega p) x = 0 := by
@@ -932,10 +946,11 @@ theorem W1p.coe_ae_eq_zero_of_value_ae_eq_zero {V : Opens E} (hV : V ≤ Omega)
   exact (WithLp.ext_iff _).2 (Prod.ext ((hv' (hV hxV)).symm.trans (hv hxV))
     ((hg' (hV hxV)).symm.trans (hg hxV)))
 
-/-- **The jet of a Sobolev function vanishes off the support of any representative of its value.**
-If the value of `u` agrees almost everywhere on `Ω` with `f`, then outside `tsupport f` the value
-vanishes on the open set `Ω ∖ tsupport f`, hence so does the whole jet
-(`TauCeti.W1p.coe_ae_eq_zero_of_value_ae_eq_zero`). -/
+/-- *The jet of a Sobolev function vanishes off the support of any representative of its value.* If
+the value of {lean}`u` agrees almost everywhere on $`\Omega` with {lean}`f`, then outside
+{lean}`tsupport f` the value vanishes on the open set
+$`\Omega \setminus \operatorname{tsupport}(f)`, hence so does the whole jet
+({name}`TauCeti.W1p.coe_ae_eq_zero_of_value_ae_eq_zero`). -/
 theorem W1p.coe_ae_eq_zero_of_not_mem_tsupport {u : W1p mu Omega p} {f : E → ℝ}
     (hu : W1p.value u =ᵐ[mu.restrict (Omega : Set E)] f) :
     ∀ᵐ x ∂mu.restrict (Omega : Set E),
@@ -954,9 +969,9 @@ theorem W1p.coe_ae_eq_zero_of_not_mem_tsupport {u : W1p mu Omega p} {f : E → �
   filter_upwards [hjet] with x hx hxΩ hxt
   exact hx ⟨hxt, hxΩ⟩
 
-/-- **The weak gradient of a Sobolev function vanishing off a closed set vanishes off it.**  If
-`u ∈ W^{1,p}(Ω)` vanishes almost everywhere outside a closed set `K`, then so does its weak
-gradient, because `u` vanishes on the open set `Ω \ K`. -/
+/-- *The weak gradient of a Sobolev function vanishing off a closed set vanishes off it.* If
+$`u \in W^{1,p}(\Omega)` vanishes almost everywhere outside a closed set {lean}`K`, then so does its
+weak gradient, because {lean}`u` vanishes on the open set $`\Omega \setminus K`. -/
 theorem W1p.gradient_ae_eq_zero_of_value_ae_eq_zero_of_isClosed {K : Set E}
     {u : W1p mu Omega p} (hK : IsClosed K)
     (hu : ∀ᵐ x ∂mu.restrict (Omega : Set E), x ∉ K → W1p.value u x = 0) :
@@ -976,7 +991,7 @@ theorem W1p.gradient_ae_eq_zero_of_value_ae_eq_zero_of_isClosed {K : Set E}
   filter_upwards [hgradV] with x hx hxO hxK
   exact hx ⟨hxO, hxK⟩
 
-/-- Two Sobolev functions are equal when their `Lᵖ` value components are equal.  Uniqueness of
+/-- Two Sobolev functions are equal when their $`L^p` value components are equal.  Uniqueness of
 weak derivatives determines the gradient component. -/
 @[ext]
 theorem W1p.ext_value {u v : W1p mu Omega p} (hvalue : W1p.value u = W1p.value v) : u = v := by
@@ -996,12 +1011,12 @@ theorem W1p.ext_value_ae_top {u v : W1p mu (⊤ : Opens E) p}
     (hvalue : W1p.value u =ᵐ[mu] W1p.value v) : u = v :=
   W1p.ext_value (Lp.ext (by rwa [Measure.ae_restrict_coe_opens_top]))
 
-/-- Two Sobolev functions are equal when their values agree almost everywhere on `Ω`. -/
+/-- Two Sobolev functions are equal when their values agree almost everywhere on $`\Omega`. -/
 theorem W1p.ext_value_ae {u v : W1p mu Omega p}
     (hvalue : W1p.value u =ᵐ[mu.restrict Omega] W1p.value v) : u = v :=
   W1p.ext_value (Lp.ext hvalue)
 
-/-- The `Lᵖ` value projection of `W^{1,p}(Ω)` is injective. -/
+/-- The $`L^p` value projection of $`W^{1,p}(\Omega)` is injective. -/
 theorem W1p.value_injective :
     Function.Injective (W1p.value (mu := mu) (Omega := Omega) (p := p)) :=
   fun _ _ h => W1p.ext_value h
@@ -1010,8 +1025,8 @@ section Const
 
 variable [IsFiniteMeasure (mu.restrict (Omega : Set E))]
 
-/-- On a domain of finite measure, the constant function `c` as an element of `W^{1,p}(Ω)`. Its
-weak gradient is `0`. -/
+/-- On a domain of finite measure, the constant function {lean}`c` as an element of
+$`W^{1,p}(\Omega)`. Its weak gradient is $`0`. -/
 def W1p.const (c : ℝ) : W1p mu Omega p :=
   W1p.mk (Lp.const p (mu.restrict Omega) c) 0 <| by
     have hconst : HasWeakFDerivOn mu Omega (fun _ : E => c) 0 :=
@@ -1020,20 +1035,21 @@ def W1p.const (c : ℝ) : W1p mu Omega p :=
     filter_upwards [Lp.coeFn_zero E p (mu.restrict Omega)] with x hx
     rw [hx, Pi.zero_apply, Pi.zero_apply, map_zero]
 
-/-- The value component of the constant Sobolev function `c` is the constant `c` in `Lᵖ`. -/
+/-- The value component of the constant Sobolev function {lean}`c` is the constant {lean}`c` in
+$`L^p`. -/
 @[simp]
 theorem W1p.value_const (c : ℝ) :
     W1p.value (W1p.const c : W1p mu Omega p) = Lp.const p (mu.restrict Omega) c :=
   W1p.value_mk _ _ _
 
-/-- The value of the constant Sobolev function `c` is `c` almost everywhere. -/
+/-- The value of the constant Sobolev function {lean}`c` is {lean}`c` almost everywhere. -/
 theorem W1p.value_const_ae (c : ℝ) :
     W1p.value (W1p.const c : W1p mu Omega p) =ᵐ[mu.restrict Omega] fun _ => c := by
   rw [W1p.value_const]
   exact Lp.coeFn_const p _ c
 
-/-- On a nonempty open set, the value of the constant Sobolev function `c ≠ 0` is nonzero in
-`Lᵖ(Ω)`. -/
+/-- On a nonempty open set, the value of the constant Sobolev function $`c \ne 0` is nonzero in
+$`L^p(\Omega)`. -/
 theorem W1p.value_const_ne_zero (hΩ : (Omega : Set E).Nonempty) {c : ℝ} (hc : c ≠ 0) :
     W1p.value (W1p.const c : W1p mu Omega p) ≠ 0 := by
   intro h0
@@ -1046,12 +1062,13 @@ theorem W1p.value_const_ne_zero (hΩ : (Omega : Set E).Nonempty) {c : ℝ} (hc :
   obtain ⟨-, h⟩ := h.exists
   exact hc h
 
-/-- The weak gradient of a constant Sobolev function is `0`. -/
+/-- The weak gradient of a constant Sobolev function is $`0`. -/
 @[simp]
 theorem W1p.gradient_const (c : ℝ) : W1p.gradient (W1p.const c : W1p mu Omega p) = 0 :=
   W1p.gradient_mk _ _ _
 
-/-- Adding a constant `c` to a Sobolev function adds `c` to its value almost everywhere. -/
+/-- Adding a constant {lean}`c` to a Sobolev function adds {lean}`c` to its value almost everywhere.
+-/
 theorem W1p.value_add_const_ae (u : W1p mu Omega p) (c : ℝ) :
     ∀ᵐ x ∂mu.restrict Omega, W1p.value (u + W1p.const c) x = W1p.value u x + c := by
   rw [map_add]
@@ -1064,27 +1081,28 @@ theorem W1p.gradient_add_const (u : W1p mu Omega p) (c : ℝ) :
     W1p.gradient (u + W1p.const c) = W1p.gradient u := by
   rw [map_add, W1p.gradient_const, add_zero]
 
-/-- The integral `∫_Ω u` as a continuous linear functional on `W^{1,p}(Ω)`, for `Ω` of finite
-measure. -/
+/-- The integral $`\int_{\Omega} u` as a continuous linear functional on $`W^{1,p}(\Omega)`, for
+$`\Omega` of finite measure. -/
 def W1p.integralL : W1p mu Omega p →L[ℝ] ℝ :=
   (Set.setIntegralLp (μ := mu.restrict (Omega : Set E)) (𝕜 := ℝ) Set.univ
     (measure_lt_top _ _)).comp W1p.value
 
 omit [FiniteDimensional ℝ E] [BorelSpace E] in
-/-- `TauCeti.W1p.integralL` is the integral of the value over `Ω`. -/
+/-- {name}`TauCeti.W1p.integralL` is the integral of the value over $`\Omega`. -/
 @[simp]
 theorem W1p.integralL_apply (u : W1p mu Omega p) :
     W1p.integralL u = ∫ x in Omega, W1p.value u x ∂mu := by
   rw [W1p.integralL, ContinuousLinearMap.comp_apply, Set.setIntegralLp_apply,
     Measure.restrict_univ]
 
-/-- The integral of a constant `c` over `Ω` is `|Ω| c`. -/
+/-- The integral of a constant {lean}`c` over $`\Omega` is $`|\Omega| c`. -/
 theorem W1p.integralL_const (c : ℝ) :
     W1p.integralL (W1p.const c : W1p mu Omega p) = mu.real Omega * c := by
   rw [W1p.integralL_apply, ← smul_eq_mul, ← setIntegral_const]
   exact integral_congr_ae (W1p.value_const_ae c)
 
-/-- The `L²(Ω)` pairing of the constant Sobolev function `c` with `f` is `c ∫_Ω f`. -/
+/-- The $`L^2(\Omega)` pairing of the constant Sobolev function {lean}`c` with {lean}`f` is
+$`c \int_{\Omega} f`. -/
 theorem W1p.inner_value_const (c : ℝ) (f : Lp ℝ 2 (mu.restrict Omega)) :
     ⟪W1p.value (W1p.const c : W1p mu Omega 2), f⟫_ℝ = c * ∫ x in Omega, f x ∂mu := by
   simp [mul_comm]
@@ -1099,9 +1117,9 @@ section Exponent
 
 variable {q : ENNReal} [Fact (1 <= q)] [IsFiniteMeasure (mu.restrict (Omega : Set E))]
 
-/-- On a domain of finite measure, `W^{1,q}(Ω) ⊆ W^{1,p}(Ω)` for `p ≤ q`: the value and the
-weak gradient of `u ∈ W^{1,q}(Ω)` are also in `Lᵖ(Ω)`, and are still related by the weak
-derivative identity. -/
+/-- On a domain of finite measure, $`W^{1,q}(\Omega) \subseteq W^{1,p}(\Omega)` for $`p \le q`: the
+value and the weak gradient of $`u \in W^{1,q}(\Omega)` are also in $`L^p(\Omega)`, and are still
+related by the weak derivative identity. -/
 def W1p.ofExponentLE (hpq : p ≤ q) (u : W1p mu Omega q) : W1p mu Omega p :=
   ⟨⟨(u : Sobolev1JetLp mu Omega q).val, Lp.antitone hpq (u : Sobolev1JetLp mu Omega q).property⟩,
     (mem_w1pSubmodule_iff _).2 <| by
@@ -1112,8 +1130,8 @@ def W1p.ofExponentLE (hpq : p ≤ q) (u : W1p mu Omega q) : W1p mu Omega p :=
         Sobolev1JetLp.gradient_ofExponentLEL, Lp.coeFn_ofExponentLEL] using
         (mem_w1pSubmodule_iff (u : Sobolev1JetLp mu Omega q)).1 u.property⟩
 
-/-- The underlying ambient `Lᵖ` jet of `W1p.ofExponentLE` is the exponent-lowered copy
-`Lp.ofExponentLEL` of the underlying `L^q` jet. -/
+/-- The underlying ambient $`L^p` jet of {name}`W1p.ofExponentLE` is the exponent-lowered copy
+{name}`Lp.ofExponentLEL` of the underlying $`L^q` jet. -/
 @[simp]
 theorem W1p.coe_ofExponentLE (hpq : p ≤ q) (u : W1p mu Omega q) :
     (W1p.ofExponentLE hpq u : Sobolev1JetLp mu Omega p) =
@@ -1138,7 +1156,7 @@ theorem W1p.ofExponentLE_smul (hpq : p ≤ q) (c : ℝ) (u : W1p mu Omega q) :
     W1p.ofExponentLE hpq (c • u) = c • W1p.ofExponentLE hpq u :=
   Subtype.ext (Subtype.ext rfl)
 
-/-- Lowering the exponent from `p` to itself is the identity. -/
+/-- Lowering the exponent from {lean}`p` to itself is the identity. -/
 @[simp]
 theorem W1p.ofExponentLE_self (u : W1p mu Omega p) :
     W1p.ofExponentLE (le_refl p) u = u :=
@@ -1152,9 +1170,9 @@ theorem W1p.ofExponentLE_ofExponentLE {r : ENNReal} [Fact (1 ≤ r)]
       W1p.ofExponentLE (hpq.trans hqr) u :=
   Subtype.ext (Subtype.ext rfl)
 
-/-- On a domain of finite measure, the continuous inclusion `W^{1,q}(Ω) → W^{1,p}(Ω)` for
-`p ≤ q`, with norm at most `μ(Ω) ^ (1/p - 1/q)`; it does not change the value or the weak gradient
-(`TauCeti.W1p.ofExponentLE`). -/
+/-- On a domain of finite measure, the continuous inclusion $`W^{1,q}(\Omega) \to W^{1,p}(\Omega)`
+for $`p \le q`, with norm at most $`\mu(\Omega)^{1/p - 1/q}`; it does not change the value or the
+weak gradient ({name}`TauCeti.W1p.ofExponentLE`). -/
 def W1p.ofExponentLEL (hpq : p ≤ q) : W1p mu Omega q →L[ℝ] W1p mu Omega p :=
   LinearMap.mkContinuous
     { toFun := W1p.ofExponentLE hpq
@@ -1165,19 +1183,20 @@ def W1p.ofExponentLEL (hpq : p ≤ q) : W1p mu Omega q →L[ℝ] W1p mu Omega p 
         W1p.coe_ofExponentLE, ← Measure.restrict_apply_univ]
       exact Lp.norm_ofExponentLEL_apply_le hpq _
 
-/-- The continuous inclusion `TauCeti.W1p.ofExponentLEL` applies `TauCeti.W1p.ofExponentLE`. -/
+/-- The continuous inclusion {name}`TauCeti.W1p.ofExponentLEL` applies
+{name}`TauCeti.W1p.ofExponentLE`. -/
 theorem W1p.ofExponentLEL_apply (hpq : p ≤ q) (u : W1p mu Omega q) :
     W1p.ofExponentLEL hpq u = W1p.ofExponentLE hpq u :=
   (rfl)
 
-/-- The value of the image of a Sobolev function is the `Lᵖ` copy of its value. -/
+/-- The value of the image of a Sobolev function is the $`L^p` copy of its value. -/
 @[simp]
 theorem W1p.value_ofExponentLEL (hpq : p ≤ q) (u : W1p mu Omega q) :
     W1p.value (W1p.ofExponentLEL hpq u) = Lp.ofExponentLEL ℝ ℝ hpq (W1p.value u) := by
   rw [W1p.ofExponentLEL_apply, W1p.value_coe, W1p.value_coe, W1p.coe_ofExponentLE,
     Sobolev1JetLp.value_ofExponentLEL]
 
-/-- The weak gradient of the image of a Sobolev function is the `Lᵖ` copy of its weak gradient. -/
+/-- The weak gradient of the image of a Sobolev function is the $`L^p` copy of its weak gradient. -/
 @[simp]
 theorem W1p.gradient_ofExponentLEL (hpq : p ≤ q) (u : W1p mu Omega q) :
     W1p.gradient (W1p.ofExponentLEL hpq u) = Lp.ofExponentLEL ℝ E hpq (W1p.gradient u) := by
@@ -1204,22 +1223,24 @@ theorem W1p.ofExponentLEL_injective (hpq : p ≤ q) :
     rw [← W1p.coe_ofExponentLE hpq, ← W1p.coe_ofExponentLE hpq, ← W1p.ofExponentLEL_apply hpq,
       ← W1p.ofExponentLEL_apply hpq, h]
 
-/-- The operator norm of `W^{1,q}(Ω) → W^{1,p}(Ω)` is at most `μ(Ω) ^ (1/p - 1/q)`. -/
+/-- The operator norm of $`W^{1,q}(\Omega) \to W^{1,p}(\Omega)` is at most
+$`\mu(\Omega)^{1/p - 1/q}`. -/
 theorem W1p.opNorm_ofExponentLEL_le (hpq : p ≤ q) :
     ‖W1p.ofExponentLEL (mu := mu) (Omega := Omega) hpq‖ ≤
       (mu Omega ^ (1 / p.toReal - 1 / q.toReal)).toReal := by
   rw [W1p.ofExponentLEL]
   exact LinearMap.mkContinuous_norm_le _ ENNReal.toReal_nonneg _
 
-/-- Lowering the exponent multiplies the `W^{1,p}` norm by at most `μ(Ω) ^ (1/p - 1/q)`. -/
+/-- Lowering the exponent multiplies the $`W^{1,p}` norm by at most $`\mu(\Omega)^{1/p - 1/q}`. -/
 theorem W1p.norm_ofExponentLEL_apply_le (hpq : p ≤ q) (u : W1p mu Omega q) :
     ‖W1p.ofExponentLEL hpq u‖ ≤ (mu Omega ^ (1 / p.toReal - 1 / q.toReal)).toReal * ‖u‖ :=
   (W1p.ofExponentLEL (mu := mu) (Omega := Omega) hpq).le_of_opNorm_le
     (W1p.opNorm_ofExponentLEL_le hpq) u
 
-/-- **Logarithmic convexity of the `W^{1,p}` norms.** If `p, q ≤ r` and
-`1 / q = (1 - θ) / p + θ / r` with `0 ≤ θ ≤ 1`, then the `W^{1,q}` norm of `u ∈ W^{1,r}(Ω)` is at
-most its `W^{1,p}` norm to the power `1 - θ` times its `W^{1,r}` norm to the power `θ`. -/
+/-- *Logarithmic convexity of the $`W^{1,p}` norms.* If $`p, q \le r` and
+$`1 / q = (1 - \theta) / p + \theta / r` with $`0 \le \theta \le 1`, then the $`W^{1,q}` norm of
+$`u \in W^{1,r}(\Omega)` is at most its $`W^{1,p}` norm to the power $`1 - \theta` times its
+$`W^{1,r}` norm to the power {lean}`θ`. -/
 theorem W1p.norm_ofExponentLEL_le_norm_rpow_mul_norm_rpow {r : ENNReal} [Fact (1 ≤ r)]
     (hpr : p ≤ r) (hqr : q ≤ r) {θ : ℝ} (hθ : θ ∈ Set.Icc (0 : ℝ) 1)
     (hq : q⁻¹ = ENNReal.ofReal (1 - θ) * p⁻¹ + ENNReal.ofReal θ * r⁻¹) (u : W1p mu Omega r) :
@@ -1236,14 +1257,14 @@ section Real
 
 variable {mu : Measure ℝ} [mu.IsAddHaarMeasure] {Omega : Opens ℝ}
 
-/-- On a domain in `ℝ`, the weak gradient of a Sobolev class is its weak derivative in the
-direction `1`. -/
+/-- On a domain in $`\mathbb{R}`, the weak gradient of a Sobolev class is its weak derivative in the
+direction $`1`. -/
 theorem W1p.hasWeakLineDerivOn_one (u : W1p mu Omega p) :
     HasWeakLineDerivOn mu Omega (W1p.value u) (W1p.gradient u) 1 := by
   simpa using (W1p.hasWeakFDerivOn u).hasWeakLineDerivOn (1 : ℝ)
 
-/-- On a domain in `ℝ`, the Dirichlet form `∫_Ω u' v'` is the `L²` inner product of the weak
-gradients. -/
+/-- On a domain in $`\mathbb{R}`, the Dirichlet form $`\int_{\Omega} u' v'` is the $`L^2` inner
+product of the weak gradients. -/
 theorem W1p.setIntegral_gradient_mul_gradient_eq_inner (u v : W1p mu Omega 2) :
     ∫ x in Omega, W1p.gradient u x * W1p.gradient v x ∂mu =
       ⟪W1p.gradient u, W1p.gradient v⟫_ℝ := by
@@ -1252,8 +1273,8 @@ theorem W1p.setIntegral_gradient_mul_gradient_eq_inner (u v : W1p mu Omega 2) :
     simp only [RCLike.inner_apply, conj_trivial]
     ring)
 
-/-- On a domain in `ℝ`, the Dirichlet form `∫_Ω u' v'` is additive in its left argument up to
-subtraction. -/
+/-- On a domain in $`\mathbb{R}`, the Dirichlet form $`\int_{\Omega} u' v'` is additive in its left
+argument up to subtraction. -/
 theorem W1p.setIntegral_gradient_sub_mul_gradient (u u' v : W1p mu Omega 2) :
     ∫ x in Omega, W1p.gradient (u - u') x * W1p.gradient v x ∂mu =
       (∫ x in Omega, W1p.gradient u x * W1p.gradient v x ∂mu) -

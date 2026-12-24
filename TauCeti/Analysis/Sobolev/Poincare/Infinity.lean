@@ -15,32 +15,39 @@ import TauCeti.Analysis.Complex.RemovableSingularity
 import TauCeti.Analysis.Sobolev.Poincare.Slab
 import TauCeti.Geometry.Symplectic.JHolomorphic.Line
 import TauCeti.MeasureTheory.Measure.Lebesgue.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Poincaré inequality at infinity in the plane
 
-Read in the coordinate `w ∈ ℂ ≅ ℝ × ℝ`, a map `χ` on the Riemann sphere which vanishes near `0`
-and is compactly supported in `ℂ` has `L²` norm near the point at infinity equal, up to a factor
-comparable to one, to
+Read in the coordinate $`w \in \mathbb{C} \cong \mathbb{R} \times \mathbb{R}`, a map $`\chi` on the
+Riemann sphere which vanishes near $`0` and is compactly supported in $`\mathbb{C}` has $`L^2` norm
+near the point at infinity equal, up to a factor comparable to one, to
 
-`∫ ‖χ w‖² / |w|⁴`,
+$`\int \|\chi(w)\|^2 / |w|^4`,
 
-because the spherical area element is `4 |dw|² / (1 + |w|²)²`. This file bounds it by the
-Dirichlet energy: if `χ` is `C¹`, compactly supported and vanishes on the disc `|w| < R`, then
+because the spherical area element is $`4 |dw|^2 / (1 + |w|^2)^2`. This file bounds it by the
+Dirichlet energy: if $`\chi` is $`C^1`, compactly supported and vanishes on the disc $`|w| < R`,
+then
 
-`∫ ‖χ w‖² / |w|⁴ ≤ (4 / R)² ∫ (‖∂s χ‖² + ‖∂t χ‖²)`
+$`\int \|\chi(w)\|^2 / |w|^4 \le (4 / R)^2 \int (\|\partial_s \chi\|^2 + \|\partial_t \chi\|^2)`
 
-(`TauCeti.integral_inv_sq_mul_norm_sq_le`). This is the Poincaré inequality on a small disc at
-the point at infinity. Its form on `ℂ`, for a map `f` vanishing on the disc `‖w‖ < R`, is
-`∫ ‖f z⁻¹‖² ≤ (4 / R)² ∫ (‖∂₁ f‖² + ‖∂_i f‖²)` (`TauCeti.integral_norm_sq_comp_inv_le`).
+({forward}`TauCeti.integral_inv_sq_mul_norm_sq_le`). This is the Poincaré inequality on a small disc
+at the point at infinity. Its form on $`\mathbb{C}`, for a map $`f` vanishing on the disc
+$`\|w\| < R`, is
+$`\int \|f(z^{-1})\|^2 \le (4 / R)^2 \int (\|\partial_1 f\|^2 + \|\partial_i f\|^2)`
+({forward}`TauCeti.integral_norm_sq_comp_inv_le`).
 
-In the coordinate `z = w⁻¹` centred at infinity, the map `η = χ ∘ (·⁻¹)` is supported in the
-disc `|z| ≤ 1 / R`. The weight `|w|⁻⁴` is the area distortion `‖(w⁻¹)'‖²` of the inversion, so
-the change of variables formula on `ℂ` (`TauCeti.integral_inv_sq_norm_sq_smul_eq`) turns the left
-side into `∫ ‖η‖²`, and the energy of `∂_i η` is bounded by the Dirichlet energy of `χ`
-(`TauCeti.integral_norm_fderiv_comp_inv_apply_sq_le`).
-The Poincaré inequality on a strip of width `4 / R` containing that disc
-(`TauCeti.integral_norm_sq_le_mul_integral_norm_fderiv_I_sq_of_abs_im`) then gives the bound.
+In the coordinate $`z = w^{-1}` centred at infinity, the map $`\eta = \chi \circ (\cdot)^{-1}` is
+supported in the disc $`|z| \le 1 / R`. The weight $`|w|^{-4}` is the area distortion
+$`\|(w^{-1})'\|^2` of the inversion, so the change of variables formula on $`\mathbb{C}`
+({name}`TauCeti.integral_inv_sq_norm_sq_smul_eq`) turns the left side into $`\int \|\eta\|^2`, and
+the energy of $`\partial_i \eta` is bounded by the Dirichlet energy of $`\chi`
+({name}`TauCeti.integral_norm_fderiv_comp_inv_apply_sq_le`). The Poincaré inequality on a strip of
+width $`4 / R` containing that disc
+({name}`TauCeti.integral_norm_sq_le_mul_integral_norm_fderiv_I_sq_of_abs_im`) then gives the bound.
 -/
 
 public section
@@ -53,8 +60,9 @@ open _root_.Complex (equivRealProdCLM volume_preserving_equiv_real_prod I)
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- **The Poincaré inequality at infinity on `ℂ`.** A compactly supported `C¹` map `f` of `ℂ`
-vanishing on the disc `‖w‖ < R` has `∫ ‖f z⁻¹‖² ≤ (4 / R)² ∫ (‖∂₁ f‖² + ‖∂_i f‖²)`. -/
+/-- *The Poincaré inequality at infinity on $`\mathbb{C}`.* A compactly supported $`C^1` map
+{lean}`f` of $`\mathbb{C}` vanishing on the disc $`\|w\| < R` has
+$`\int \|f(z^{-1})\|^2 \le (4 / R)^2 \int (\|\partial_1 f\|^2 + \|\partial_i f\|^2)`. -/
 theorem integral_norm_sq_comp_inv_le {f : ℂ → V} {R : ℝ} (hR : 0 < R)
     (hf : ContDiff ℝ 1 f) (hfc : HasCompactSupport f) (hfR : ∀ w : ℂ, ‖w‖ < R → f w = 0) :
     ∫ z, ‖f z⁻¹‖ ^ 2 ≤ (4 / R) ^ 2 * ∫ w, (‖fderiv ℝ f w 1‖ ^ 2 + ‖fderiv ℝ f w I‖ ^ 2) := by
@@ -78,13 +86,15 @@ theorem integral_norm_sq_comp_inv_le {f : ℂ → V} {R : ℝ} (hR : 0 < R)
           (sq_nonneg _)
     _ = _ := by ring
 
-/-- **The Poincaré inequality at infinity in the plane.** Let `χ` be a compactly supported `C¹`
-map on `ℝ × ℝ ≅ ℂ` which vanishes on the disc `s² + t² < R²`, `R > 0`. Then
+/-- *The Poincaré inequality at infinity in the plane.* Let {lean}`χ` be a compactly supported
+$`C^1` map on $`\mathbb{R} \times \mathbb{R} \cong \mathbb{C}` which vanishes on the disc
+$`s^2 + t^2 < R^2`, $`R > 0`. Then
 
-`∫ ‖χ w‖² / |w|⁴ ≤ (4 / R)² ∫ (‖∂s χ‖² + ‖∂t χ‖²)`.
+$`\int \|\chi(w)\|^2 / |w|^4 \le (4 / R)^2 \int (\|\partial_s \chi\|^2 + \|\partial_t \chi\|^2)`.
 
-The weight `|w|⁻⁴` is the area element of the sphere near its point at infinity, up to a factor
-tending to `4`, so this bounds the `L²` norm of `χ` near infinity by its Dirichlet energy. -/
+The weight $`|w|^{-4}` is the area element of the sphere near its point at infinity, up to a factor
+tending to $`4`, so this bounds the $`L^2` norm of {lean}`χ` near infinity by its Dirichlet energy.
+-/
 theorem integral_inv_sq_mul_norm_sq_le {χ : ℝ × ℝ → V} {R : ℝ} (hR : 0 < R)
     (hχ : ContDiff ℝ 1 χ) (hc : HasCompactSupport χ)
     (h0 : ∀ z : ℝ × ℝ, z.1 ^ 2 + z.2 ^ 2 < R ^ 2 → χ z = 0) :

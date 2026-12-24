@@ -14,25 +14,31 @@ import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Order.Interval.Set.Infinite
 import Mathlib.Topology.Algebra.Polynomial
 import TauCeti.Analysis.Calculus.Gradient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sobolev spaces on nonempty domains are infinite-dimensional
 
-On a nonempty open subset `Ω` of a nontrivial finite-dimensional real inner product space,
-`W^{1,p}(Ω)` is infinite-dimensional. Fix a ball `B ⊆ Ω` and a smooth bump `φ` positive exactly on
-`B`. The localized powers `x ↦ φ x * ⟪v, x⟫ ^ k` of a unit linear coordinate are smooth with
-compact support, hence Sobolev functions on `Ω`, and they are linearly independent: a vanishing
-linear combination is `φ` times a polynomial in `⟪v, x⟫` that vanishes almost everywhere on `Ω`,
-hence everywhere on `Ω` by continuity, hence on an interval of values of the coordinate.
+On a nonempty open subset $`\Omega` of a nontrivial finite-dimensional real inner product space,
+$`W^{1,p}(\Omega)` is infinite-dimensional. Fix a ball $`B \subseteq \Omega` and a smooth bump
+$`\varphi` positive exactly on $`B`. The localized powers
+$`x \mapsto \varphi(x) \langle v, x \rangle^k` of a unit linear coordinate are smooth with compact
+support, hence Sobolev functions on $`\Omega`, and they are linearly independent: a vanishing linear
+combination is $`\varphi` times a polynomial in $`\langle v, x \rangle` that vanishes almost
+everywhere on $`\Omega`, hence everywhere on $`\Omega` by continuity, hence on an interval of values
+of the coordinate.
 
-By Riesz's theorem the identity of `W^{1,p}(Ω)` is then not a compact operator. This is the
-reason the Rellich–Kondrachov theorem concerns the value map `W^{1,p}(Ω) → Lᵖ(Ω)`, which loses one
-derivative, rather than the identity.
+By Riesz's theorem the identity of $`W^{1,p}(\Omega)` is then not a compact operator. This is the
+reason the Rellich–Kondrachov theorem concerns the value map $`W^{1,p}(\Omega) \to L^p(\Omega)`,
+which loses one derivative, rather than the identity.
 
 ## Main declarations
 
-* `TauCeti.W1p.not_finiteDimensional`: `W^{1,p}(Ω)` is infinite-dimensional.
-* `TauCeti.W1p.not_isCompactOperator_id`: the identity of `W^{1,p}(Ω)` is not compact.
+* {forward}`TauCeti.W1p.not_finiteDimensional`: $`W^{1,p}(\Omega)` is infinite-dimensional.
+* {forward}`TauCeti.W1p.not_isCompactOperator_id`: the identity of $`W^{1,p}(\Omega)` is not
+  compact.
 -/
 
 public section
@@ -48,10 +54,10 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [Nontrivial E] [MeasurableSpace E] [BorelSpace E] {mu : Measure E} [mu.IsAddHaarMeasure]
   {Omega : Opens E} {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **Sobolev spaces are infinite-dimensional.** On a nonempty open set `Ω` of a nontrivial
-finite-dimensional real inner product space, `W^{1,p}(Ω)` is not finite-dimensional: the powers of
-a linear coordinate, localized by a bump function supported in a ball inside `Ω`, are linearly
-independent Sobolev functions. -/
+/-- *Sobolev spaces are infinite-dimensional.* On a nonempty open set $`\Omega` of a nontrivial
+finite-dimensional real inner product space, $`W^{1,p}(\Omega)` is not finite-dimensional: the
+powers of a linear coordinate, localized by a bump function supported in a ball inside $`\Omega`,
+are linearly independent Sobolev functions. -/
 theorem W1p.not_finiteDimensional (hne : (Omega : Set E).Nonempty) :
     ¬FiniteDimensional ℝ (W1p mu Omega p) := by
   intro hfin
@@ -111,9 +117,9 @@ theorem W1p.not_finiteDimensional (hne : (Omega : Set E).Nonempty) :
   simp only [Fintype.card_fin] at this
   omega
 
-/-- **The identity of a Sobolev space is not compact.** On a nonempty open set `Ω` of a
-nontrivial finite-dimensional real inner product space, the identity of `W^{1,p}(Ω)` is not a
-compact operator, by Riesz's theorem and `TauCeti.W1p.not_finiteDimensional`. -/
+/-- *The identity of a Sobolev space is not compact.* On a nonempty open set $`\Omega` of a
+nontrivial finite-dimensional real inner product space, the identity of $`W^{1,p}(\Omega)` is not a
+compact operator, by Riesz's theorem and {name}`TauCeti.W1p.not_finiteDimensional`. -/
 theorem W1p.not_isCompactOperator_id (hne : (Omega : Set E).Nonempty) :
     ¬IsCompactOperator (id : W1p mu Omega p → W1p mu Omega p) := by
   rw [isCompactOperator_id_iff_finiteDimensional (𝕜 := ℝ)]

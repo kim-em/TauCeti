@@ -16,36 +16,42 @@ public import Mathlib.Analysis.Calculus.ContDiff.Defs
 import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 import Mathlib.MeasureTheory.Function.LpSpace.Indicator
 import Mathlib.MeasureTheory.Measure.OpenPos
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Poincaré inequality fails on the whole space
 
-A Poincaré inequality bounds the `Lᵖ` seminorm of a function by the `Lᵖ` seminorm of its
-derivative, `‖u‖_p ≤ C ‖Du‖_p`. Mathlib proves such an estimate in
-`MeasureTheory.eLpNorm_le_eLpNorm_fderiv`, for `1 ≤ p < n` and functions supported in a *fixed
-bounded* set `s`, with the explicit `s`-dependent constant
-`MeasureTheory.eLpNormLESNormFDerivOfLeConst ℝ μ s p p`. On the whole of a finite-dimensional
-space no single constant works even for compactly supported smooth functions, so the boundedness
-of the support is load-bearing rather than an artefact of the proof.
+A Poincaré inequality bounds the $`L^p` seminorm of a function by the $`L^p` seminorm of its
+derivative, $`\|u\|_p \le C \|Du\|_p`. Mathlib proves such an estimate in
+{name (scope := "Mathlib.Analysis.FunctionalSpaces.SobolevInequality")}`MeasureTheory.eLpNorm_le_eLpNorm_fderiv`,
+for $`1 \le p < n` and functions supported in a *fixed bounded* set $`s`, with the explicit
+$`s`-dependent constant
+{name (scope := "Mathlib.Analysis.FunctionalSpaces.SobolevInequality")}`MeasureTheory.eLpNormLESNormFDerivOfLeConst`
+applied to ℝ, μ, s, p, p. On the whole of a finite-dimensional space no single constant works even
+for compactly supported smooth functions, so the boundedness of the support is load-bearing rather
+than an artefact of the proof.
 
-The obstruction is scaling. Dilating the variable by `r > 0` multiplies `‖u‖_p` by `r ^ (n / p)`
-and `‖Du‖_p` by `r ^ (n / p - 1)` (`MeasureTheory.Measure.eLpNorm_comp_inv_smul` and
-`MeasureTheory.Measure.eLpNorm_fderiv_comp_inv_smul`), so applying a putative inequality to the
-dilates of one fixed bump function forces `‖u‖_p ≤ C r⁻¹ ‖Du‖_p` for every `r`, and letting
-`r → ∞` makes the bump's own seminorm vanish. Note that `p ≠ 0` is the only hypothesis needed:
-the failure is not confined to the subcritical range `p < n` in which the positive result lives,
-and includes `p = ∞`.
+The obstruction is scaling. Dilating the variable by $`r > 0` multiplies $`\|u\|_p` by $`r^{n / p}`
+and $`\|Du\|_p` by $`r^{n / p - 1}` ({name}`MeasureTheory.Measure.eLpNorm_comp_inv_smul` and
+{name}`MeasureTheory.Measure.eLpNorm_fderiv_comp_inv_smul`), so applying a putative inequality to
+the dilates of one fixed bump function forces $`\|u\|_p \le C r^{-1} \|Du\|_p` for every $`r`, and
+letting $`r \to \infty` makes the bump's own seminorm vanish. Note that $`p \ne 0` is the only
+hypothesis needed: the failure is not confined to the subcritical range $`p < n` in which the
+positive result lives, and includes $`p = \infty`.
 
-`TauCeti.Analysis.Sobolev.Poincare.Slab` proves the matching positive statement: bounding the
-support in a single direction already suffices, and the constant is then the width of the slab.
+{module -checked}`TauCeti.Analysis.Sobolev.Poincare.Slab` proves the matching positive statement:
+bounding the support in a single direction already suffices, and the constant is then the width of
+the slab.
 
 ## Main declarations
 
-* `TauCeti.not_exists_eLpNorm_le_const_mul_eLpNorm_fderiv`: no constant `C` satisfies
-  `‖u‖_p ≤ C ‖Du‖_p` for all compactly supported `Cᵏ` functions, for any order `k ≤ ∞`, on a
-  finite-dimensional real normed space with an additive Haar measure.
-* `TauCeti.not_exists_eLpNorm_le_const_mul_eLpNorm_fderiv_euclideanSpace`: the `ℝⁿ` form,
-  for Lebesgue measure on `EuclideanSpace ℝ (Fin n)`.
+* {forward}`TauCeti.not_exists_eLpNorm_le_const_mul_eLpNorm_fderiv`: no constant $`C` satisfies
+  $`\|u\|_p \le C \|Du\|_p` for all compactly supported $`C^k` functions, for any order
+  $`k \le \infty`, on a finite-dimensional real normed space with an additive Haar measure.
+* {forward}`TauCeti.not_exists_eLpNorm_le_const_mul_eLpNorm_fderiv_euclideanSpace`: the
+  $`\mathbb{R}^n` form, for Lebesgue measure on {forward_lean}`EuclideanSpace ℝ (Fin n)`.
 -/
 
 public section
@@ -58,8 +64,9 @@ open scoped ENNReal NNReal
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E]
   [FiniteDimensional ℝ E] (μ : Measure E) [μ.IsAddHaarMeasure]
 
-/-- Testing a putative Poincaré inequality on the dilate of a bump by `r` and cancelling the common
-factor `r ^ (n / p)` leaves a bound on the bump's own seminorm that degrades like `r⁻¹`. -/
+/-- Testing a putative Poincaré inequality on the dilate of a bump by {lean}`r` and cancelling the
+common factor $`r^{n / p}` leaves a bound on the bump's own seminorm that degrades like $`r^{-1}`.
+-/
 private theorem eLpNorm_le_ofReal_inv_mul_of_forall {p : ℝ≥0∞} {k : ℕ∞}
     (φ : ContDiffBump (0 : E)) {C : ℝ≥0}
     (hC : ∀ u : E → ℝ, ContDiff ℝ k u → HasCompactSupport u →
@@ -85,14 +92,15 @@ private theorem eLpNorm_le_ofReal_inv_mul_of_forall {p : ℝ≥0∞} {k : ℕ∞
   refine (ENNReal.mul_le_mul_iff_right hs0 ENNReal.ofReal_ne_top).1 (h1.trans (le_of_eq ?_))
   ring
 
-/-- **No Poincaré inequality holds on the whole space.** There is no constant `C` with
-`‖u‖_p ≤ C ‖Du‖_p` for every compactly supported `Cᵏ` function `u`, for any order `k ≤ ∞`
-and any `p ≠ 0`, including `p = ∞`. In particular, the inequality fails even when restricted
-to smooth test functions.
+/-- *No Poincaré inequality holds on the whole space.* There is no constant $`C` with
+$`\|u\|_p \le C \|Du\|_p` for every compactly supported $`C^k` function $`u`, for any order
+$`k \le \infty` and any $`p \ne 0`, including $`p = \infty`. In particular, the inequality fails
+even when restricted to smooth test functions.
 
-Compare `MeasureTheory.eLpNorm_le_eLpNorm_fderiv`, which supplies such a constant once every
-`u` is supported in one fixed bounded set; the proof here shows that hypothesis cannot be
-dropped. -/
+Compare
+{name (scope := "Mathlib.Analysis.FunctionalSpaces.SobolevInequality")}`MeasureTheory.eLpNorm_le_eLpNorm_fderiv`,
+which supplies such a constant once every $`u` is supported in one fixed bounded set; the proof here
+shows that hypothesis cannot be dropped. -/
 theorem not_exists_eLpNorm_le_const_mul_eLpNorm_fderiv {p : ℝ≥0∞} {k : ℕ∞} (hp₀ : p ≠ 0) :
     ¬ ∃ C : ℝ≥0, ∀ u : E → ℝ, ContDiff ℝ k u → HasCompactSupport u →
       eLpNorm u p μ ≤ C * eLpNorm (fderiv ℝ u) p μ := by
@@ -121,8 +129,8 @@ theorem not_exists_eLpNorm_le_const_mul_eLpNorm_fderiv {p : ℝ≥0∞} {k : ℕ
   have h0 : (φ : E → ℝ) 0 = 1 := φ.one_of_mem_closedBall (by simp [φ.rIn_pos.le])
   simp [hzero] at h0
 
-/-- The Poincaré inequality fails on `ℝⁿ` with Lebesgue measure, for any differentiability order:
-`TauCeti.not_exists_eLpNorm_le_const_mul_eLpNorm_fderiv`. -/
+/-- The Poincaré inequality fails on $`\mathbb{R}^n` with Lebesgue measure, for any
+differentiability order: {name}`TauCeti.not_exists_eLpNorm_le_const_mul_eLpNorm_fderiv`. -/
 theorem not_exists_eLpNorm_le_const_mul_eLpNorm_fderiv_euclideanSpace (n : ℕ) {p : ℝ≥0∞} {k : ℕ∞}
     (hp₀ : p ≠ 0) :
     ¬ ∃ C : ℝ≥0, ∀ u : EuclideanSpace ℝ (Fin n) → ℝ, ContDiff ℝ k u → HasCompactSupport u →

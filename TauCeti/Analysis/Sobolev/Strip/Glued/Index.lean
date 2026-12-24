@@ -12,32 +12,40 @@ import TauCeti.Analysis.Fredholm.Stabilization
 import TauCeti.Analysis.Fredholm.StabilizedPerturbation
 import TauCeti.Analysis.Sobolev.Strip.Glued.Kernel
 import TauCeti.Analysis.Sobolev.Strip.Stabilizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index of glued operators over the strip
 
-Let `S` be a space of sections `ξ : ℝ × ℝ → V` over the strip `ℝ × [0, 1]` with jets in `Lᵖ`,
-`1 ≤ p < ∞`, invariant under translation in `s` and under multiplication by `C²` functions of `s`,
-and let `jetClosure p S` be the closure of its jets, a Sobolev space `W^{1,p}`. The two examples
-are the test sections of the strip with boundary values in two subspaces `F₀` and `F₁`, whose
-closure is `W^{1,p}_F(ℝ × [0, 1], V)` (`TauCeti.StripSobolev.W1p F₀ F₁ p`), and the test sections
-of the cylinder `ℝ × S¹`, whose closure is `W^{1,p}(ℝ × S¹, V)` (`TauCeti.CylinderSobolev.W1p V p`).
+Let $`S` be a space of sections $`\xi : \mathbb{R} \times \mathbb{R} \to V` over the strip
+$`\mathbb{R} \times [0, 1]` with jets in $`L^p`, $`1 \le p < \infty`, invariant under translation in
+$`s` and under multiplication by $`C^2` functions of $`s`, and let
+$`\operatorname{jetClosure}(p, S)` be the closure of its jets, a Sobolev space $`W^{1,p}`. The two
+examples are the test sections of the strip with boundary values in two subspaces $`F_0` and $`F_1`,
+whose closure is $`W^{1,p}_F(\mathbb{R} \times [0, 1], V)` ($`\operatorname{W1p}(F_0, F_1, p)`), and
+the test sections of the cylinder $`\mathbb{R} \times S^1`, whose closure is
+$`W^{1,p}(\mathbb{R} \times S^1, V)` ($`\operatorname{W1p}(V, p)`).
 
-Let `D₁` and `D₂` be first-order operators `D ξ = M (ξ, ∂s ξ, ∂t ξ)` from `jetClosure p S` to
-`Lᵖ(ℝ × [0, 1], W)`, with essentially bounded coefficient fields `M₁` and `M₂` whose ends match:
-`M₁(s, t) → M(t)` as `s → +∞` and `M₂(s, t) → M(t)` as `s → -∞`, uniformly in `t`. Gluing them
-along a neck of length `2 R` gives the operator `D_R` of the coefficient field
-`M_R = gluedCoeff M₁ M₂ R`, equal to `M₁(· + R, ·)` on `s < 0` and to `M₂(· - R, ·)` on `s ≥ 0`,
-on the same domain `jetClosure p S`: the boundary conditions, or the periodicity in `t`, are those
-of the pieces. This file proves that the index is additive under this gluing: for `p ≠ ∞`, if
-`D₁` and `D₂` are Fredholm, then so is `D_R` for every sufficiently long neck, and
+Let $`D_1` and $`D_2` be first-order operators $`D \xi = M(\xi, \partial_s \xi, \partial_t \xi)`
+from $`\operatorname{jetClosure}(p, S)` to $`L^p(\mathbb{R} \times [0, 1], W)`, with essentially
+bounded coefficient fields $`M_1` and $`M_2` whose ends match: $`M_1(s, t) \to M(t)` as
+$`s \to +\infty` and $`M_2(s, t) \to M(t)` as $`s \to -\infty`, uniformly in $`t`. Gluing them along
+a neck of length $`2 R` gives the operator $`D_R` of the coefficient field
+$`M_R = \operatorname{gluedCoeff}(M_1, M_2, R)`, equal to $`M_1(\cdot + R, \cdot)` on $`s < 0` and
+to $`M_2(\cdot - R, \cdot)` on $`s \ge 0`, on the same domain $`\operatorname{jetClosure}(p, S)`:
+the boundary conditions, or the periodicity in $`t`, are those of the pieces. This file proves that
+the index is additive under this gluing: for $`p \ne \infty`, if $`D_1` and $`D_2` are Fredholm,
+then so is $`D_R` for every sufficiently long neck, and
 
-`ind D_R = ind D₁ + ind D₂`
+$`\operatorname{ind}(D_R) = \operatorname{ind}(D_1) + \operatorname{ind}(D_2)`
 
-(`TauCeti.StripSobolev.exists_forall_ge_isFredholm_and_index_jetOperator_gluedCoeff_eq`).
-Moreover, there is a radius `ε > 0` independent of `R` such that every operator within `ε` of
-`D_R` in operator norm is Fredholm of index `ind D₁ + ind D₂` for long necks
-(`exists_pos_exists_forall_ge_isFredholm_and_index_eq_of_norm_sub_jetOperator_gluedCoeff_le`).
+({forward}`TauCeti.StripSobolev.exists_forall_ge_isFredholm_and_index_jetOperator_gluedCoeff_eq`).
+Moreover, there is a radius $`\varepsilon > 0` independent of $`R` such that every operator within
+$`\varepsilon` of $`D_R` in operator norm is Fredholm of index
+$`\operatorname{ind}(D_1) + \operatorname{ind}(D_2)` for long necks
+({forward (full := TauCeti.StripSobolev.exists_pos_exists_forall_ge_isFredholm_and_index_eq_of_norm_sub_jetOperator_gluedCoeff_le)}`exists_pos_exists_forall_ge_isFredholm_and_index_eq_of_norm_sub_jetOperator_gluedCoeff_le`).
 
 For linearized Floer operators along trajectories this is the additivity of the index under the
 catenation of trajectories at a common nondegenerate orbit; for linearized Cauchy–Riemann
@@ -45,28 +53,30 @@ operators along holomorphic strips with boundary on two Lagrangians, it is the a
 the catenation of strips at a common transverse chord, the boundary conditions being the tangent
 spaces of the Lagrangians.
 
-The proof stabilizes `D₁` and `D₂` by finite-dimensional spaces of sections supported away from the
-glued ends (`exists_forall_ge_exists_rightInverse_coprod_jetOperator_gluedCoeff_of_isFredholm`),
-uses the stabilized kernel dimension additivity `dim E_R = dim E₁ + dim E₂`
-(`exists_forall_ge_finiteDimensional_and_finrank_ker_coprod_jetOperator_gluedCoeff_eq`), and reads
-off `ind D = dim E - dim Λ` (`ContinuousLinearMap.index_eq_finrank_ker_coprod_sub_of_surjective`)
-for each of the three stabilizations
-(`ContinuousLinearMap.isFredholm_and_index_eq_add_of_surjective_coprod`).
+The proof stabilizes $`D_1` and $`D_2` by finite-dimensional spaces of sections supported away from
+the glued ends
+({name (full := TauCeti.StripSobolev.exists_forall_ge_exists_rightInverse_coprod_jetOperator_gluedCoeff_of_isFredholm)}`exists_forall_ge_exists_rightInverse_coprod_jetOperator_gluedCoeff_of_isFredholm`),
+uses the stabilized kernel dimension additivity $`\dim E_R = \dim E_1 + \dim E_2`
+({name (full := TauCeti.StripSobolev.exists_forall_ge_finiteDimensional_and_finrank_ker_coprod_jetOperator_gluedCoeff_eq)}`exists_forall_ge_finiteDimensional_and_finrank_ker_coprod_jetOperator_gluedCoeff_eq`),
+and reads off $`\operatorname{ind}(D) = \dim E - \dim \Lambda`
+({name}`ContinuousLinearMap.index_eq_finrank_ker_coprod_sub_of_surjective`) for each of the three
+stabilizations ({name}`ContinuousLinearMap.isFredholm_and_index_eq_add_of_surjective_coprod`).
 
 ## Main results
 
-* `TauCeti.StripSobolev.exists_forall_ge_isFredholm_and_index_jetOperator_gluedCoeff_eq`: the
-  glued operator of two Fredholm operators is Fredholm for long necks, with
-  `ind D_R = ind D₁ + ind D₂`.
-* `exists_pos_exists_forall_ge_isFredholm_and_index_eq_of_norm_sub_jetOperator_gluedCoeff_le`: so
-  is every operator within a fixed distance `ε` of `D_R`, with `ε` independent of `R`.
+* {forward}`TauCeti.StripSobolev.exists_forall_ge_isFredholm_and_index_jetOperator_gluedCoeff_eq`:
+  the glued operator of two Fredholm operators is Fredholm for long necks, with
+  $`\operatorname{ind}(D_R) = \operatorname{ind}(D_1) + \operatorname{ind}(D_2)`.
+* {forward (full := TauCeti.StripSobolev.exists_pos_exists_forall_ge_isFredholm_and_index_eq_of_norm_sub_jetOperator_gluedCoeff_le)}`exists_pos_exists_forall_ge_isFredholm_and_index_eq_of_norm_sub_jetOperator_gluedCoeff_le`:
+  so is every operator within a fixed distance $`\varepsilon` of $`D_R`, with $`\varepsilon`
+  independent of $`R`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 3.1
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 3.1
   (stabilizing a Fredholm operator) and Chapter 10 (linear gluing, and the kernel of the glued
   operator through pregluing and cutting).
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lectures 2 and 3 (the Fredholm index of the linearized Floer operator and
   its behaviour under gluing).
 -/
@@ -84,12 +94,13 @@ variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [CompleteSpace
   [NormedAddCommGroup W] [NormedSpace ℝ W] [CompleteSpace W] {p : ℝ≥0∞} [Fact (1 ≤ p)]
   {S : Submodule ℝ (ℝ × ℝ → V)} [HasLpJets p S] [IsTranslationInvariant S] [IsCutoffInvariant S]
 
-/-- **Index additivity under gluing.** Let `D₁` and `D₂` be first-order operators over the strip,
-from `jetClosure p S` to `Lᵖ`, `p ≠ ∞`, with essentially bounded coefficient fields `M₁` and `M₂`
-whose ends match: `M₁(s, t) → M(t)` as `s → +∞` and `M₂(s, t) → M(t)` as `s → -∞`, uniformly in `t`.
-If `D₁` and `D₂` are Fredholm, then for every sufficiently long neck the operator `D_R` of the glued
-coefficient field `M_R` (`TauCeti.gluedCoeff`, neck length `2 R`) is Fredholm, and
-`ind D_R = ind D₁ + ind D₂`. -/
+/-- *Index additivity under gluing.* Let $`D_1` and $`D_2` be first-order operators over the strip,
+from {lean}`jetClosure p S` to $`L^p`, $`p \ne \infty`, with essentially bounded coefficient fields
+{lean}`M₁` and {lean}`M₂` whose ends match: $`M_1(s, t) \to M(t)` as $`s \to +\infty` and
+$`M_2(s, t) \to M(t)` as $`s \to -\infty`, uniformly in $`t`. If $`D_1` and $`D_2` are Fredholm,
+then for every sufficiently long neck the operator $`D_R` of the glued coefficient field $`M_R`
+({name}`TauCeti.gluedCoeff`, neck length $`2 R`) is Fredholm, and
+$`\operatorname{ind}(D_R) = \operatorname{ind}(D_1) + \operatorname{ind}(D_2)`. -/
 theorem exists_forall_ge_isFredholm_and_index_jetOperator_gluedCoeff_eq
     (hp : p ≠ ∞) {M₁ M₂ : ℝ × ℝ → V × V × V →L[ℝ] W}
     {M : ℝ → V × V × V →L[ℝ] W} (hM₁ : MemLp M₁ ∞ stripMeasure) (hM₂ : MemLp M₂ ∞ stripMeasure)
@@ -123,16 +134,17 @@ theorem exists_forall_ge_isFredholm_and_index_jetOperator_gluedCoeff_eq
     (ContinuousLinearMap.rightInverse_of_comp hQ₂).surjective
     (ContinuousLinearMap.rightInverse_of_comp hQ).surjective hfin hrank
 
-/-- **Index additivity under gluing, for every nearby operator.** Under the hypotheses of
-`TauCeti.StripSobolev.exists_forall_ge_isFredholm_and_index_jetOperator_gluedCoeff_eq`, there are
-`ε > 0` and `R₀` such that for every neck `R ≥ R₀`, every operator `P` from `jetClosure p S` to
-`Lᵖ` within `ε` in operator norm of the glued operator `D_R` is Fredholm, of index
-`ind D₁ + ind D₂`.
+/-- *Index additivity under gluing, for every nearby operator.* Under the hypotheses of
+{name}`TauCeti.StripSobolev.exists_forall_ge_isFredholm_and_index_jetOperator_gluedCoeff_eq`, there
+are $`\varepsilon > 0` and $`R_0` such that for every neck $`R \ge R_0`, every operator $`P` from
+{lean}`jetClosure p S` to $`L^p` within $`\varepsilon` in operator norm of the glued operator $`D_R`
+is Fredholm, of index $`\operatorname{ind}(D_1) + \operatorname{ind}(D_2)`.
 
-The radius `ε` does not depend on `R`. So an operator `P_R` that approaches `D_R` as `R → ∞`, such
-as the linearized operator along a map pre-glued with neck length `2 R`, is Fredholm of index
-`ind D₁ + ind D₂` for every long neck. A radius taken from the openness of the Fredholm operators
-at each `D_R` separately could shrink as `R` grows. -/
+The radius $`\varepsilon` does not depend on $`R`. So an operator $`P_R` that approaches $`D_R` as
+$`R \to \infty`, such as the linearized operator along a map pre-glued with neck length $`2 R`, is
+Fredholm of index $`\operatorname{ind}(D_1) + \operatorname{ind}(D_2)` for every long neck. A radius
+taken from the openness of the Fredholm operators at each $`D_R` separately could shrink as $`R`
+grows. -/
 theorem exists_pos_exists_forall_ge_isFredholm_and_index_eq_of_norm_sub_jetOperator_gluedCoeff_le
     (hp : p ≠ ∞) {M₁ M₂ : ℝ × ℝ → V × V × V →L[ℝ] W}
     {M : ℝ → V × V × V →L[ℝ] W} (hM₁ : MemLp M₁ ∞ stripMeasure) (hM₂ : MemLp M₂ ∞ stripMeasure)

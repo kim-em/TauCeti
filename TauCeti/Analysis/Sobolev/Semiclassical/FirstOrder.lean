@@ -7,70 +7,81 @@ module
 
 public import TauCeti.Analysis.Sobolev.Semiclassical.CommutatorInduction
 import TauCeti.Analysis.Calculus.ContDiff.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # First-order operators with semiclassically bounded coefficients
 
-On `ℝⁿ`, a first-order operator written in the semiclassical partial derivatives `h ∂ₗ` is
+On $`\mathbb{R}^n`, a first-order operator written in the semiclassical partial derivatives
+$`h \partial_l` is
 
-`P u = ∑ₗ aₗ (h ∂ₗ u) + b u`
+$`P u = \sum_l a_l (h \partial_l u) + b u`
 
-(`TauCeti.semiclassicalFirstOrderOperator h a b`), with coefficient fields
-`aₗ, b : ℝⁿ → L(F, G)`. Its coefficients are *semiclassically bounded* when
-`hⁱ ‖Dⁱ aₗ‖ ≤ K` and `hⁱ ‖Dⁱ b‖ ≤ K` for the orders `i` in question: they may vary on the scale
-`h`, like the coefficients of a linearized field equation written in the rescaled variables of a
-concentrating solution. This file proves the two properties of such operators that the
-semiclassical commutator induction (`TauCeti.Analysis.Sobolev.Semiclassical.CommutatorInduction`)
-takes as hypotheses, with constants independent of `h`:
+({forward}`TauCeti.semiclassicalFirstOrderOperator` applied to $`h`, $`a`, $`b`), with coefficient
+fields $`a_l, b : \mathbb{R}^n \to L(F, G)`. Its coefficients are _semiclassically bounded_ when
+$`h^i \|D^i a_l\| \le K` and $`h^i \|D^i b\| \le K` for the orders $`i` in question: they may vary
+on the scale $`h`, like the coefficients of a linearized field equation written in the rescaled
+variables of a concentrating solution. This file proves the two properties of such operators that
+the semiclassical commutator induction
+({module}`TauCeti.Analysis.Sobolev.Semiclassical.CommutatorInduction`) takes as hypotheses, with
+constants independent of $`h`:
 
-* **boundedness**: `P` lowers the order of the semiclassical Sobolev norms by one,
-  `‖P u‖_{k,h} ≤ (n + 1) (k + 1) 2ᵏ K ‖u‖_{k+1,h}` when the coefficients are bounded through
-  order `k` (`TauCeti.semiclassicalSobolevNorm_semiclassicalFirstOrderOperator_le`);
-* **the commutators lose one order**: the commutator of `P` with `h ∂ⱼ` is again a first-order
-  operator, with coefficients `h ∂ⱼ aₗ` and `h ∂ⱼ b`,
+* *boundedness*: $`P` lowers the order of the semiclassical Sobolev norms by one,
+  $`\|P u\|_{k,h} \le (n + 1) (k + 1) 2^k K \|u\|_{k+1,h}` when the coefficients are bounded through
+  order $`k` ({forward}`TauCeti.semiclassicalSobolevNorm_semiclassicalFirstOrderOperator_le`);
+* *the commutators lose one order*: the commutator of $`P` with $`h \partial_j` is again a
+  first-order operator, with coefficients $`h \partial_j a_l` and $`h \partial_j b`,
 
-  `h ∂ⱼ (P u) = P (h ∂ⱼ u) + P' u`, `P' = ∑ₗ (h ∂ⱼ aₗ) h ∂ₗ + h ∂ⱼ b`
+  $`h \partial_j (P u) = P (h \partial_j u) + P' u`,
+  $`P' = \sum_l (h \partial_j a_l) h \partial_l + h \partial_j b`
 
-  (`TauCeti.const_smul_coordinateDeriv_semiclassicalFirstOrderOperator`), by the Leibniz rule and
-  the symmetry of second derivatives. Since `hⁱ ‖Dⁱ (h ∂ⱼ aₗ)‖ ≤ h^(i+1) ‖D^(i+1) aₗ‖`, the
-  coefficients of `P'` are bounded through order `k` when those of `P` are bounded through order
-  `k + 1`, and boundedness of `P'` gives
-  `‖P (h ∂ⱼ u) - h ∂ⱼ (P u)‖_{k,h} ≤ (n + 1) (k + 1) 2ᵏ K ‖u‖_{k+1,h}`
-  (`TauCeti.semiclassicalSobolevNorm_semiclassicalFirstOrderOperator_sub_le`).
+  ({forward}`TauCeti.const_smul_coordinateDeriv_semiclassicalFirstOrderOperator`), by the Leibniz
+  rule and the symmetry of second derivatives. Since
+  $`h^i \|D^i (h \partial_j a_l)\| \le h^{i+1} \|D^{i+1} a_l\|`, the coefficients of $`P'` are
+  bounded through order $`k` when those of $`P` are bounded through order $`k + 1`, and boundedness
+  of $`P'` gives
+  $`\|P (h \partial_j u) - h \partial_j (P u)\|_{k,h} \le (n + 1) (k + 1) 2^k K \|u\|_{k+1,h}`
+  ({forward}`TauCeti.semiclassicalSobolevNorm_semiclassicalFirstOrderOperator_sub_le`).
 
-Together with the commutator induction, an a priori estimate for `P` at the lowest level of the
-scale therefore lifts to every level, uniformly in `h`: if
-`‖u‖_{1,h} ≤ C₀ (‖P u‖_{0,h} + ‖u‖_{0,h})` on smooth fields with all derivatives in `L²`, then
-`‖u‖_{k+1,h} ≤ C_k (‖P u‖_{k,h} + ‖u‖_{0,h})` at every level, with constants `C_k` determined by
-`C₀`, the dimension and the coefficient bounds
-(`TauCeti.semiclassicalSobolevNorm_succ_le_mul_add_semiclassicalFirstOrderOperator`; without the
-lower-order term, `TauCeti.semiclassicalSobolevNorm_succ_le_mul_semiclassicalFirstOrderOperator`).
+Together with the commutator induction, an a priori estimate for $`P` at the lowest level of the
+scale therefore lifts to every level, uniformly in $`h`: if
+$`\|u\|_{1,h} \le C_0 (\|P u\|_{0,h} + \|u\|_{0,h})` on smooth fields with all derivatives in
+$`L^2`, then $`\|u\|_{k+1,h} \le C_k (\|P u\|_{k,h} + \|u\|_{0,h})` at every level, with constants
+$`C_k` determined by $`C_0`, the dimension and the coefficient bounds
+({forward}`TauCeti.semiclassicalSobolevNorm_succ_le_mul_add_semiclassicalFirstOrderOperator`;
+without the lower-order term,
+{forward}`TauCeti.semiclassicalSobolevNorm_succ_le_mul_semiclassicalFirstOrderOperator`).
 
 The linearized operators of Taubes's large-parameter Seiberg–Witten equations, written in a flat
 chart in the rescaled variables, are first-order operators of this form. Compressing such an
-operator by projections `Π` that vary on the scale `h` keeps the form:
-`Π P Π = ∑ₗ (Π aₗ Π) h ∂ₗ + (Π b Π + ∑ₗ Π aₗ (h ∂ₗ Π))`, so the derivatives of the projections
-enter only the zeroth-order coefficient.
+operator by projections $`\Pi` that vary on the scale $`h` keeps the form:
+$`\Pi P \Pi = \sum_l (\Pi a_l \Pi) h \partial_l + (\Pi b \Pi + \sum_l \Pi a_l (h \partial_l \Pi))`,
+so the derivatives of the projections enter only the zeroth-order coefficient.
 
 ## Main definitions
 
-* `TauCeti.semiclassicalFirstOrderOperator h a b`: the operator `u ↦ ∑ₗ aₗ (h ∂ₗ u) + b u`.
+* {forward}`TauCeti.semiclassicalFirstOrderOperator` applied to $`h`, $`a`, $`b`: the operator
+  $`u \mapsto \sum_l a_l (h \partial_l u) + b u`.
 
 ## Main results
 
-* `TauCeti.const_smul_coordinateDeriv_semiclassicalFirstOrderOperator`: the commutator with
-  `h ∂ⱼ` is the first-order operator with coefficients `h ∂ⱼ aₗ`, `h ∂ⱼ b`.
-* `TauCeti.semiclassicalSobolevNorm_semiclassicalFirstOrderOperator_le`: boundedness from order
-  `k + 1` to order `k`, uniformly in `h`.
-* `TauCeti.semiclassicalSobolevNorm_semiclassicalFirstOrderOperator_sub_le`: the commutator bound.
-* `TauCeti.semiclassicalSobolevNorm_succ_le_mul_add_semiclassicalFirstOrderOperator`: the
+* {forward}`TauCeti.const_smul_coordinateDeriv_semiclassicalFirstOrderOperator`: the commutator with
+  $`h \partial_j` is the first-order operator with coefficients $`h \partial_j a_l`,
+  $`h \partial_j b`.
+* {forward}`TauCeti.semiclassicalSobolevNorm_semiclassicalFirstOrderOperator_le`: boundedness from
+  order $`k + 1` to order $`k`, uniformly in $`h`.
+* {forward}`TauCeti.semiclassicalSobolevNorm_semiclassicalFirstOrderOperator_sub_le`: the commutator
+  bound.
+* {forward}`TauCeti.semiclassicalSobolevNorm_succ_le_mul_add_semiclassicalFirstOrderOperator`: the
   commutator induction for first-order operators.
 
 ## References
 
-* M. Zworski, *Semiclassical Analysis*, Graduate Studies in Mathematics 138, American
+* M. Zworski, _Semiclassical Analysis_, Graduate Studies in Mathematics 138, American
   Mathematical Society, 2012 (semiclassical Sobolev spaces).
-* C. H. Taubes, *Gr ⇒ SW: from pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: from pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
 -/
 
@@ -86,8 +97,9 @@ open scoped ContDiff
 variable {n : ℕ} {F G : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   [NormedAddCommGroup G] [NormedSpace ℝ G]
 
-/-- The **first-order operator** `P u = ∑ₗ aₗ (h ∂ₗ u) + b u` on `ℝⁿ`, written in the
-semiclassical partial derivatives `h ∂ₗ`, with coefficient fields `aₗ, b : ℝⁿ → L(F, G)`. -/
+/-- The *first-order operator* $`P u = \sum_l a_l (h \partial_l u) + b u` on $`\mathbb{R}^n`,
+written in the semiclassical partial derivatives $`h \partial_l`, with coefficient fields
+$`a_l, b : \mathbb{R}^n \to L(F, G)`. -/
 def semiclassicalFirstOrderOperator (h : ℝ) (a : Fin n → CoordinateSpace n → F →L[ℝ] G)
     (b : CoordinateSpace n → F →L[ℝ] G) (u : CoordinateSpace n → F) : CoordinateSpace n → G :=
   fun x ↦ ∑ l, a l x (h • coordinateDeriv [l] u x) + b x (u x)
@@ -120,14 +132,15 @@ theorem semiclassicalFirstOrderOperator_smul (c : ℝ) (h : ℝ) :
   simp only [semiclassicalFirstOrderOperator_apply, coordinateDeriv_const_smul, Pi.smul_apply,
     smul_comm h c, map_smul, Finset.smul_sum, smul_add]
 
-/-- The operator as a sum of functions: the terms `aₗ (h ∂ₗ u)` and `b u`. -/
+/-- The operator as a sum of functions: the terms $`a_l (h \partial_l u)` and $`b u`. -/
 private theorem semiclassicalFirstOrderOperator_eq (h : ℝ) :
     semiclassicalFirstOrderOperator h a b u =
       (∑ l, fun x ↦ a l x ((h • coordinateDeriv [l] u) x)) + fun x ↦ b x (u x) := by
   funext x
   simp
 
-/-- A first-order operator with `Cᵐ` coefficients maps `C^(m+1)` functions to `Cᵐ` functions. -/
+/-- A first-order operator with $`C^m` coefficients maps $`C^{m+1}` functions to $`C^m` functions.
+-/
 theorem contDiff_semiclassicalFirstOrderOperator {m : WithTop ℕ∞}
     (ha : ∀ l, ContDiff ℝ m (a l)) (hb : ContDiff ℝ m b) (hu : ContDiff ℝ (m + 1) u) (h : ℝ) :
     ContDiff ℝ m (semiclassicalFirstOrderOperator h a b u) :=
@@ -137,9 +150,9 @@ theorem contDiff_semiclassicalFirstOrderOperator {m : WithTop ℕ∞}
 
 /-! ### The commutator with a semiclassical partial derivative -/
 
-/-- **The commutator of a first-order operator with `h ∂ⱼ`.** For `C¹` coefficients and a `C²`
-function `u`, `h ∂ⱼ (P u) = P (h ∂ⱼ u) + P' u`, where `P'` is the first-order operator with
-coefficients `h ∂ⱼ aₗ` and `h ∂ⱼ b`. -/
+/-- *The commutator of a first-order operator with $`h \partial_j`.* For $`C^1` coefficients and a
+$`C^2` function {lean}`u`, $`h \partial_j (P u) = P (h \partial_j u) + P' u`, where $`P'` is the
+first-order operator with coefficients $`h \partial_j a_l` and $`h \partial_j b`. -/
 theorem const_smul_coordinateDeriv_semiclassicalFirstOrderOperator (ha : ∀ l, ContDiff ℝ 1 (a l))
     (hb : ContDiff ℝ 1 b) (hu : ContDiff ℝ 2 u) (h : ℝ) (j : Fin n) :
     h • coordinateDeriv [j] (semiclassicalFirstOrderOperator h a b u) =
@@ -179,14 +192,14 @@ theorem const_smul_coordinateDeriv_semiclassicalFirstOrderOperator (ha : ∀ l, 
 
 /-! ### Boundedness on the semiclassical scale -/
 
-/-- **First-order operators lower the semiclassical order by one.** Let `h > 0` and let the
-coefficients be of class `Cᵏ` with `hⁱ ‖Dⁱ aₗ‖ ≤ K` and `hⁱ ‖Dⁱ b‖ ≤ K` everywhere for `i ≤ k`. For
-`u` of class `C^(k+1)` with square-integrable derivatives through order `k + 1`, the derivatives of
-`P u` through order `k` are square integrable and
+/-- *First-order operators lower the semiclassical order by one.* Let $`h > 0` and let the
+coefficients be of class $`C^k` with $`h^i \|D^i a_l\| \le K` and $`h^i \|D^i b\| \le K` everywhere
+for $`i \le k`. For {lean}`u` of class $`C^{k+1}` with square-integrable derivatives through order
+$`k + 1`, the derivatives of $`P u` through order {lean}`k` are square integrable and
 
-`‖P u‖_{k,h} ≤ (n + 1) (k + 1) 2ᵏ K ‖u‖_{k+1,h}`.
+$`\|P u\|_{k,h} \le (n + 1) (k + 1) 2^k K \|u\|_{k+1,h}`.
 
-The constant does not depend on `h`. -/
+The constant does not depend on {lean}`h`. -/
 theorem semiclassicalSobolevNorm_semiclassicalFirstOrderOperator_le {k : ℕ} {h K : ℝ} (hh : 0 < h)
     (ha : ∀ l, ContDiff ℝ k (a l)) (hb : ContDiff ℝ k b)
     (haK : ∀ l, ∀ i ≤ k, ∀ x, h ^ i * ‖iteratedFDeriv ℝ i (a l) x‖ ≤ K)
@@ -238,15 +251,16 @@ theorem semiclassicalSobolevNorm_semiclassicalFirstOrderOperator_le {k : ℕ} {h
         rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
         ring
 
-/-- **The commutators of a first-order operator with `h ∂ⱼ` lose one order.** Let `h > 0` and let
-the coefficients be of class `C^(k+1)` with `hⁱ ‖Dⁱ aₗ‖ ≤ K` and `hⁱ ‖Dⁱ b‖ ≤ K` everywhere for
-`i ≤ k + 1`. For `u` of class `C^(k+2)` with square-integrable derivatives through order `k + 1`,
+/-- *The commutators of a first-order operator with $`h \partial_j` lose one order.* Let $`h > 0`
+and let the coefficients be of class $`C^{k+1}` with $`h^i \|D^i a_l\| \le K` and
+$`h^i \|D^i b\| \le K` everywhere for $`i \le k + 1`. For {lean}`u` of class $`C^{k+2}` with
+square-integrable derivatives through order $`k + 1`,
 
-`‖P (h ∂ⱼ u) - h ∂ⱼ (P u)‖_{k,h} ≤ (n + 1) (k + 1) 2ᵏ K ‖u‖_{k+1,h}`.
+$`\|P (h \partial_j u) - h \partial_j (P u)\|_{k,h} \le (n + 1) (k + 1) 2^k K \|u\|_{k+1,h}`.
 
 This is the commutator hypothesis of the semiclassical commutator induction
-`TauCeti.semiclassicalSobolevNorm_succ_le_mul_add_of_commutator_le`, with a constant independent
-of `h`. -/
+{name}`TauCeti.semiclassicalSobolevNorm_succ_le_mul_add_of_commutator_le`, with a constant
+independent of {lean}`h`. -/
 theorem semiclassicalSobolevNorm_semiclassicalFirstOrderOperator_sub_le {k : ℕ} {h K : ℝ}
     (hh : 0 < h) (ha : ∀ l, ContDiff ℝ (k + 1) (a l)) (hb : ContDiff ℝ (k + 1) b)
     (haK : ∀ l, ∀ i ≤ k + 1, ∀ x, h ^ i * ‖iteratedFDeriv ℝ i (a l) x‖ ≤ K)
@@ -274,10 +288,10 @@ section Induction
 
 variable {h : ℝ} {K B C : ℕ → ℝ}
 
-/-- The hypotheses of the commutator induction for a first-order operator with smooth
-coefficients obeying `hⁱ ‖Dⁱ aₗ‖, hⁱ ‖Dⁱ b‖ ≤ K i`: the commutator constants `B k` are nonnegative,
-the operator preserves smooth fields with all derivatives in `L²`, and its commutators with the
-`h ∂ⱼ` lose one order. -/
+/-- The hypotheses of the commutator induction for a first-order operator with smooth coefficients
+obeying $`h^i \|D^i a_l\|, h^i \|D^i b\| \le K i`: the commutator constants $`B(k)` are nonnegative,
+the operator preserves smooth fields with all derivatives in $`L^2`, and its commutators with the
+$`h \partial_j` lose one order. -/
 private theorem semiclassicalFirstOrderOperator_commutator_hypotheses (hh : 0 < h)
     (ha : ∀ l, ContDiff ℝ ∞ (a l)) (hb : ContDiff ℝ ∞ b)
     (haK : ∀ l i x, h ^ i * ‖iteratedFDeriv ℝ i (a l) x‖ ≤ K i)
@@ -313,17 +327,18 @@ private theorem semiclassicalFirstOrderOperator_commutator_hypotheses (hh : 0 < 
       (hu.of_le (WithTop.coe_le_coe.2 le_top)) (fun m _ ↦ hum m) j).trans
       (mul_le_mul_of_nonneg_right (hB k) (semiclassicalSobolevNorm_nonneg _ hh.le u))
 
-/-- **The commutator induction for first-order operators.** Let `h > 0` and let `P` be a
-first-order operator `P u = ∑ₗ aₗ (h ∂ₗ u) + b u` with smooth coefficients obeying the
-semiclassical bounds `hⁱ ‖Dⁱ aₗ‖ ≤ K i` and `hⁱ ‖Dⁱ b‖ ≤ K i` for every `i`. Suppose that on smooth
-fields with all derivatives in `L²` it satisfies `‖u‖_{1,h} ≤ C₀ (‖P u‖_{0,h} + ‖u‖_{0,h})`. If
-`B k ≥ (n + 1) (k + 1) 2ᵏ ∑_{i ≤ k + 1} K i` and `C_(k+1) ≥ 1 + n C_k (1 + B_k C_k + C₀)`, then at
-every level
+/-- *The commutator induction for first-order operators.* Let $`h > 0` and let $`P` be a first-order
+operator $`P u = \sum_l a_l (h \partial_l u) + b u` with smooth coefficients obeying the
+semiclassical bounds $`h^i \|D^i a_l\| \le K i` and $`h^i \|D^i b\| \le K i` for every $`i`. Suppose
+that on smooth fields with all derivatives in $`L^2` it satisfies
+$`\|u\|_{1,h} \le C_0 (\|P u\|_{0,h} + \|u\|_{0,h})`. If
+$`B k \ge (n + 1) (k + 1) 2^k \sum_{i \le k + 1} K i` and
+$`C_{k+1} \ge 1 + n C_k (1 + B_k C_k + C_0)`, then at every level
 
-`‖u‖_{k+1,h} ≤ C_k (‖P u‖_{k,h} + ‖u‖_{0,h})`.
+$`\|u\|_{k+1,h} \le C_k (\|P u\|_{k,h} + \|u\|_{0,h})`.
 
-The constants depend on `C₀`, the `K i` and `n` alone, so the estimates are uniform in `h` when the
-hypotheses are. -/
+The constants depend on $`C_0`, the $`K(i)` and {lean}`n` alone, so the estimates are uniform in
+{lean}`h` when the hypotheses are. -/
 theorem semiclassicalSobolevNorm_succ_le_mul_add_semiclassicalFirstOrderOperator (hh : 0 < h)
     (ha : ∀ l, ContDiff ℝ ∞ (a l)) (hb : ContDiff ℝ ∞ b)
     (haK : ∀ l i x, h ^ i * ‖iteratedFDeriv ℝ i (a l) x‖ ≤ K i)
@@ -342,10 +357,10 @@ theorem semiclassicalSobolevNorm_succ_le_mul_add_semiclassicalFirstOrderOperator
   exact semiclassicalSobolevNorm_succ_le_mul_add_of_commutator_le hh.le hB₀ hC₀ hC hL hbase hcomm
     k hu hum
 
-/-- **The commutator induction for an injective first-order operator.** If in
-`semiclassicalSobolevNorm_succ_le_mul_add_semiclassicalFirstOrderOperator` the estimate at level
-zero has no lower-order term, `‖u‖_{1,h} ≤ C₀ ‖P u‖_{0,h}`, then at every level
-`‖u‖_{k+1,h} ≤ C_k (1 + C₀) ‖P u‖_{k,h}`. -/
+/-- *The commutator induction for an injective first-order operator.* If in
+{name}`semiclassicalSobolevNorm_succ_le_mul_add_semiclassicalFirstOrderOperator` the estimate at
+level zero has no lower-order term, $`\|u\|_{1,h} \le C_0 \|P u\|_{0,h}`, then at every level
+$`\|u\|_{k+1,h} \le C_k (1 + C_0) \|P u\|_{k,h}`. -/
 theorem semiclassicalSobolevNorm_succ_le_mul_semiclassicalFirstOrderOperator (hh : 0 < h)
     (ha : ∀ l, ContDiff ℝ ∞ (a l)) (hb : ContDiff ℝ ∞ b)
     (haK : ∀ l i x, h ^ i * ‖iteratedFDeriv ℝ i (a l) x‖ ≤ K i)

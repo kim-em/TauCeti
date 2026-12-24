@@ -11,40 +11,45 @@ import TauCeti.Analysis.Sobolev.Wkp.Exponent
 import TauCeti.Analysis.Sobolev.Wkp.StarConvex
 import TauCeti.Analysis.Sobolev.Wkp.Zero
 import TauCeti.Topology.UniformSpace.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Continuity up to the boundary of `W^{k,p}` functions on star-shaped domains
+# Continuity up to the boundary of $`W^{k,p}` functions on star-shaped domains
 
-Let `Ω ⊆ ℝⁿ` be a bounded open set star-shaped with respect to every point of a ball, and let
-`n < k p`, or `p = 1` and `n ≤ k` (`1 ≤ p ≤ ∞`). The continuous representative of
-`u ∈ W^{k,p}(Ω)`, its precise representative, is then uniformly continuous on `Ω`, and so extends
-continuously to the closure of `Ω`: a Sobolev function above the critical exponent has boundary
-values.
+Let $`\Omega \subseteq \mathbb{R}^n` be a bounded open set star-shaped with respect to every point
+of a ball, and let $`n < k p`, or $`p = 1` and $`n \le k` ($`1 \le p \le \infty`). The continuous
+representative of $`u \in W^{k,p}(\Omega)`, its precise representative, is then uniformly continuous
+on $`\Omega`, and so extends continuously to the closure of $`\Omega`: a Sobolev function above the
+critical exponent has boundary values.
 
-For `p < ∞`, restrictions of test functions on `ℝⁿ` are dense in `W^{k,p}(Ω)`
-(`TauCeti.Wkp.denseRange_restrictL_ofTestFunctionₗ_top_of_forall_starConvex`), and they are
+For $`p < \infty`, restrictions of test functions on $`\mathbb{R}^n` are dense in $`W^{k,p}(\Omega)`
+({name}`TauCeti.Wkp.denseRange_restrictL_ofTestFunctionₗ_top_of_forall_starConvex`), and they are
 uniformly continuous. Point evaluation is bounded uniformly in the point
-(`TauCeti.Wkp.exists_norm_evalL_le`), so the continuous representative is a uniform limit on `Ω` of
-uniformly continuous functions. For `p = ∞`, where test functions are not dense, the finite
-exponent `r = n + 1` is used instead, through the inclusion `W^{k,∞}(Ω) ⊆ W^{k,r}(Ω)`.
+({name}`TauCeti.Wkp.exists_norm_evalL_le`), so the continuous representative is a uniform limit on
+$`\Omega` of uniformly continuous functions. For $`p = \infty`, where test functions are not dense,
+the finite exponent $`r = n + 1` is used instead, through the inclusion
+$`W^{k,\infty}(\Omega) \subseteq W^{k,r}(\Omega)`.
 
-The same holds for every derivative below the critical order: if `u ∈ W^{k+j+1,p}(Ω)`, the
-multilinear evaluation of the weak derivative `D^{j+1} u` at directions `m₀, …, m_j` is the value
-of an element of `W^{k,p}(Ω)`, the iterated directional derivative, and so it has a uniformly
-continuous representative.
+The same holds for every derivative below the critical order: if $`u \in W^{k+j+1,p}(\Omega)`, the
+multilinear evaluation of the weak derivative $`D^{j+1} u` at directions $`m_0, \ldots, m_j` is the
+value of an element of $`W^{k,p}(\Omega)`, the iterated directional derivative, and so it has a
+uniformly continuous representative.
 
 ## Main results
 
-* `TauCeti.Wkp.uniformContinuousOn_preciseRepresentative`: the precise representative of
-  `u ∈ W^{k,p}(Ω)` is uniformly continuous on `Ω`.
-* `TauCeti.Wkp.exists_continuousOn_closure_eqOn_preciseRepresentative`: it extends continuously to
-  the closure of `Ω`.
-* `TauCeti.Wkp.exists_uniformContinuousOn_ae_eq_evalTupleL_iteratedGradient`: the components of
-  the weak derivatives below the critical order have uniformly continuous representatives.
+* {forward}`TauCeti.Wkp.uniformContinuousOn_preciseRepresentative`: the precise representative of
+  $`u \in W^{k,p}(\Omega)` is uniformly continuous on $`\Omega`.
+* {forward}`TauCeti.Wkp.exists_continuousOn_closure_eqOn_preciseRepresentative`: it extends
+  continuously to the closure of $`\Omega`.
+* {forward}`TauCeti.Wkp.exists_uniformContinuousOn_ae_eq_evalTupleL_iteratedGradient`: the
+  components of the weak derivatives below the critical order have uniformly continuous
+  representatives.
 
 ## References
 
-* S. C. Brenner, L. R. Scott, *The Mathematical Theory of Finite Element Methods*, 3rd ed.,
+* S. C. Brenner, L. R. Scott, _The Mathematical Theory of Finite Element Methods_, 3rd ed.,
   Springer, 2008, Lemma 4.3.4.
 -/
 
@@ -61,9 +66,9 @@ variable {ι : Type*} [Fintype ι] {μ : Measure (EuclideanSpace ℝ ι)} [μ.Is
   {Ω : Opens (EuclideanSpace ℝ ι)} {p : ℝ≥0∞} [Fact (1 ≤ p)] {k : ℕ} {x₀ : EuclideanSpace ℝ ι}
   {ρ : ℝ}
 
-/-- The case `p < ∞` of `TauCeti.Wkp.uniformContinuousOn_preciseRepresentative`: on `Ω` the
-precise representative is a uniform limit of test functions, through the density of their
-restrictions and the uniform bound on point evaluation. -/
+/-- The case $`p < \infty` of {forward}`TauCeti.Wkp.uniformContinuousOn_preciseRepresentative`: on
+{lean}`Ω` the precise representative is a uniform limit of test functions, through the density of
+their restrictions and the uniform bound on point evaluation. -/
 private theorem uniformContinuousOn_preciseRepresentative_of_ne_top (hp : p ≠ ∞)
     (hb : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ ι))) (hρ : 0 < ρ)
     (hstar : ∀ y ∈ ball x₀ ρ, StarConvex ℝ y (Ω : Set (EuclideanSpace ℝ ι)))
@@ -97,10 +102,11 @@ private theorem uniformContinuousOn_preciseRepresentative_of_ne_top (hp : p ≠ 
       rw [mul_div_assoc', div_lt_iff₀ (by positivity)]
       nlinarith
 
-/-- **Uniform continuity on star-shaped domains.** Let `Ω ⊆ ℝⁿ` be a bounded open set star-shaped
-with respect to every point of a ball of radius `ρ > 0`, and let `n < k p`, or `p = 1` and `n ≤ k`.
-Then the precise representative of every `u ∈ W^{k,p}(Ω)`, its continuous representative on `Ω`,
-is uniformly continuous on `Ω`. -/
+/-- *Uniform continuity on star-shaped domains.* Let $`\Omega \subseteq \mathbb{R}^n` be a bounded
+open set star-shaped with respect to every point of a ball of radius $`\rho > 0`, and let
+$`n < k p`, or $`p = 1` and $`n \le k`. Then the precise representative of every
+$`u \in W^{k,p}(\Omega)`, its continuous representative on {lean}`Ω`, is uniformly continuous on
+{lean}`Ω`. -/
 theorem uniformContinuousOn_preciseRepresentative
     (hb : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ ι))) (hρ : 0 < ρ)
     (hstar : ∀ y ∈ ball x₀ ρ, StarConvex ℝ y (Ω : Set (EuclideanSpace ℝ ι)))
@@ -127,9 +133,9 @@ theorem uniformContinuousOn_preciseRepresentative
       (value_ofExponentLEL_ae le_top k u)
   · exact uniformContinuousOn_preciseRepresentative_of_ne_top hp hb hρ hstar hkp u
 
-/-- **Continuity up to the boundary.** Under the hypotheses of
-`TauCeti.Wkp.uniformContinuousOn_preciseRepresentative`, the continuous representative of every
-`u ∈ W^{k,p}(Ω)` extends to a function continuous on the closure of `Ω`. -/
+/-- *Continuity up to the boundary.* Under the hypotheses of
+{name}`TauCeti.Wkp.uniformContinuousOn_preciseRepresentative`, the continuous representative of
+every $`u \in W^{k,p}(\Omega)` extends to a function continuous on the closure of {lean}`Ω`. -/
 theorem exists_continuousOn_closure_eqOn_preciseRepresentative
     (hb : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ ι))) (hρ : 0 < ρ)
     (hstar : ∀ y ∈ ball x₀ ρ, StarConvex ℝ y (Ω : Set (EuclideanSpace ℝ ι)))
@@ -138,13 +144,14 @@ theorem exists_continuousOn_closure_eqOn_preciseRepresentative
       EqOn g (preciseRepresentative μ (value k u)) Ω :=
   (uniformContinuousOn_preciseRepresentative hb hρ hstar hkp u).exists_continuousOn_closure_eqOn
 
-/-- **Uniform continuity of the derivatives below the critical order.** Under the hypotheses of
-`TauCeti.Wkp.uniformContinuousOn_preciseRepresentative` on the order `k`, for
-`u ∈ W^{k+j+1,p}(Ω)` and directions `m₀, …, m_j`, the multilinear evaluation of the weak
-derivative `D^{j+1} u` at these directions agrees almost everywhere on `Ω` with some function
-uniformly continuous on `Ω`. Such a function exists because this evaluation is almost everywhere
-the value of the iterated directional derivative `∂_{m₀} ⋯ ∂_{m_j} u ∈ W^{k,p}(Ω)`, whose precise
-representative is uniformly continuous on `Ω`. -/
+/-- *Uniform continuity of the derivatives below the critical order.* Under the hypotheses of
+{name}`TauCeti.Wkp.uniformContinuousOn_preciseRepresentative` on the order {lean}`k`, for
+$`u \in W^{k+j+1,p}(\Omega)` and directions $`m_0, \ldots, m_j`, the multilinear evaluation of the
+weak derivative $`D^{j+1} u` at these directions agrees almost everywhere on {lean}`Ω` with some
+function uniformly continuous on {lean}`Ω`. Such a function exists because this evaluation is almost
+everywhere the value of the iterated directional derivative
+$`\partial_{m_0} \cdots \partial_{m_j} u \in W^{k,p}(\Omega)`, whose precise representative is
+uniformly continuous on {lean}`Ω`. -/
 theorem exists_uniformContinuousOn_ae_eq_evalTupleL_iteratedGradient
     (hb : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ ι))) (hρ : 0 < ρ)
     (hstar : ∀ y ∈ ball x₀ ρ, StarConvex ℝ y (Ω : Set (EuclideanSpace ℝ ι)))

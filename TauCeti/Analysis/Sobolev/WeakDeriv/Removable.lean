@@ -13,6 +13,9 @@ import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.Analysis.Calculus.FDeriv.Mul
 import Mathlib.Analysis.Normed.Operator.Bilinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Removable sets for weak derivatives
@@ -24,20 +27,21 @@ is assumed. In particular, a continuous filling of a puncture does not acquire a
 term in its distributional first derivative.
 
 Integration by parts is obtained by applying
-`TauCeti.integral_apply_eq_zero_of_hasFDerivAt_off_countable` to the product of the map with a
+{name}`TauCeti.integral_apply_eq_zero_of_hasFDerivAt_off_countable` to the product of the map with a
 test function. This is the weak-derivative step in the removal of isolated singularities,
 separate from both integrability estimates and subsequent elliptic regularity.
 
-A single point `p` is also removable for functions that need not be continuous or bounded near
-it, as long as they are small there in mean: if `u` has the weak derivative `U` off `p`, both are
-locally integrable, and `r⁻¹ ∫_{B(p, r)} ‖u‖ → 0` as `r → 0⁺`, then `U` is the weak derivative of
-`u` across `p` (`TauCeti.HasWeakLineDerivOn.of_diff_singleton`,
-`TauCeti.HasWeakFDerivOn.of_diff_singleton`). The proof cuts the test function off near `p` by a
-cutoff equal to `1` on `B(p, r)`, vanishing off `B(p, 2 r)`, with derivative of size `O(1 / r)`
-(`TauCeti.exists_cutoff_fderiv_bound`); the error made by the cutoff is bounded by the mean, and
-dominated convergence handles the other terms. In dimension `d ≥ 2` this applies to unbounded
-functions such as `log log (4 / ‖x‖)`, the borderline example of the Sobolev embedding
-(`TauCeti.hasWeakFDerivOn_logLogInterior`).
+A single point $`p` is also removable for functions that need not be continuous or bounded near it,
+as long as they are small there in mean: if $`u` has the weak derivative $`U` off $`p`, both are
+locally integrable, and $`r^{-1} \int_{B(p, r)} \|u\| \to 0` as $`r \to 0^+`, then $`U` is the weak
+derivative of $`u` across $`p` ({forward}`TauCeti.HasWeakLineDerivOn.of_diff_singleton`,
+{forward}`TauCeti.HasWeakFDerivOn.of_diff_singleton`). The proof cuts the test function off near
+$`p` by a cutoff equal to $`1` on $`B(p, r)`, vanishing off $`B(p, 2 r)`, with derivative of size
+$`O(1 / r)` ({name}`TauCeti.exists_cutoff_fderiv_bound`); the error made by the cutoff is bounded by
+the mean, and dominated convergence handles the other terms. In dimension $`d \ge 2` this applies to
+unbounded functions such as $`\log \log (4 / \|x\|)`, the borderline example of the Sobolev
+embedding
+({name (scope := "TauCeti.Analysis.Sobolev.Local.LogLogExample")}`TauCeti.hasWeakFDerivOn_logLogInterior`).
 -/
 
 public section
@@ -101,8 +105,9 @@ section RemovablePoint
 omit [μ.IsAddHaarMeasure]
 
 omit [FiniteDimensional ℝ E] [CompleteSpace F] in
-/-- The weak identity of `u` on `Ω'` tested against `(1 - ρ) φ`, for a test function `φ` on `Ω`
-and a cutoff `ρ` equal to `1` near `p`, so that `(1 - ρ) φ` is supported in `Ω \ {p}`. -/
+/-- The weak identity of {lean}`u` on {lean}`Ω'` tested against $`(1 - \rho) \varphi`, for a test
+function {lean}`φ` on {lean}`Ω` and a cutoff {lean}`ρ` equal to $`1` near {lean}`p`, so that
+$`(1 - \rho) \varphi` is supported in $`\Omega \setminus \{p\}`. -/
 private theorem integral_one_sub_smul_sub_integral_eq {Ω' : Opens E} {p : E} {u u' : E → F}
     {v : E} (h : HasWeakLineDerivOn μ Ω' u u' v) (hΩ' : (Ω : Set E) \ {p} ⊆ Ω')
     (hu : LocallyIntegrableOn u Ω μ) {φ : E → ℝ}
@@ -145,8 +150,10 @@ private theorem integral_one_sub_smul_sub_integral_eq {Ω' : Opens E} {p : E} {u
   exact integral_congr_ae (.of_forall fun x ↦ by simp only [hψd, sub_smul])
 
 omit [FiniteDimensional ℝ E] [CompleteSpace F] in
-/-- The error made by the cutoff: if `‖ρ'‖ ≤ C / r`, `ρ'` vanishes off `B(p, 2 r)` and `|φ| ≤ B`,
-then `‖∫ (ρ' v φ) • u‖ ≤ 3 C ‖v‖ B (3 r)⁻¹ ∫_{B(p, 3 r)} ‖u‖`. -/
+/-- The error made by the cutoff: if $`\|\rho'\| \le C / r`, {lean}`ρ'` vanishes off $`B(p, 2 r)`
+and $`|\varphi| \le B`, then
+$`\left\|\int (\rho' v \varphi) \cdot u\right\| \le 3 C \|v\| B (3 r)^{-1} \int_{B(p, 3 r)} \|u\|`.
+-/
 private theorem norm_integral_smul_le_of_cutoff {p : E} {u : E → F} {v : E} {φ : E → ℝ}
     {ρ' : E → E →L[ℝ] ℝ} {r C B : ℝ} (hr : 0 < r) (hC : 0 ≤ C)
     (hu : IntegrableOn u (ball p (3 * r)) μ)
@@ -172,8 +179,9 @@ private theorem norm_integral_smul_le_of_cutoff {p : E} {u : E → F} {v : E} {�
         field_simp
 
 omit [NormedSpace ℝ E] [FiniteDimensional ℝ E] [CompleteSpace F] in
-/-- Cutoffs `ρ n` with values in `[0, 1]` that vanish off balls `B(p, 2 r n)` with `r n → 0` do
-not change integrals in the limit: `∫ (1 - ρ n) • g → ∫ g` for every integrable `g`. -/
+/-- Cutoffs $`\rho n` with values in $`[0, 1]` that vanish off balls $`B(p, 2 r n)` with
+$`r n \to 0` do not change integrals in the limit: $`\int (1 - \rho n) \cdot g \to \int g` for every
+integrable {lean}`g`. -/
 private theorem tendsto_integral_one_sub_smul [NullSingletonClass μ] {p : E} {r : ℕ → ℝ}
     (hr0 : Tendsto r atTop (𝓝 0)) {ρ : ℕ → E → ℝ} (hρm : ∀ n, Continuous (ρ n))
     (hρ01 : ∀ n x, 0 ≤ ρ n x ∧ ρ n x ≤ 1) (hρ0 : ∀ n x, 2 * r n < dist x p → ρ n x = 0)
@@ -196,14 +204,15 @@ private theorem tendsto_integral_one_sub_smul [NullSingletonClass μ] {p : E} {r
     (.of_forall fun n ↦ (continuous_const.sub (hρm n)).aestronglyMeasurable) (.of_forall hcK)
     hclim
 
-/-- **A point is removable for weak derivatives of functions that are small near it.** Let `u`
-and `u'` be locally integrable on `Ω`, and let `u'` be the weak derivative of `u` in the direction
-`v` on an open set containing `Ω \ {p}`. If the mean `r⁻¹ ∫_{B(p, r)} ‖u‖` tends to `0` as
-`r → 0⁺`, then `u'` is the weak derivative of `u` in the direction `v` on all of `Ω`.
+/-- *A point is removable for weak derivatives of functions that are small near it.* Let {lean}`u`
+and {lean}`u'` be locally integrable on {lean}`Ω`, and let {lean}`u'` be the weak derivative of
+{lean}`u` in the direction {lean}`v` on an open set containing $`\Omega \setminus \{p\}`. If the
+mean $`r^{-1} \int_{B(p, r)} \|u\|` tends to $`0` as $`r \to 0^+`, then {lean}`u'` is the weak
+derivative of {lean}`u` in the direction {lean}`v` on all of {lean}`Ω`.
 
-The condition holds for instance when `‖u x‖ ≤ C ‖x - p‖ ^ s` near `p` with `s > 1 - d` in
-dimension `d`: then `∫_{B(p, r)} ‖u‖` is of order `r ^ (d + s)`. It is not a growth condition on
-`u'`, which only has to be locally integrable. -/
+The condition holds for instance when $`\|u x\| \le C \|x - p\|^s` near {lean}`p` with $`s > 1 - d`
+in dimension $`d`: then $`\int_{B(p, r)} \|u\|` is of order $`r^{d + s}`. It is not a growth
+condition on {lean}`u'`, which only has to be locally integrable. -/
 theorem HasWeakLineDerivOn.of_diff_singleton [NullSingletonClass μ] {Ω' : Opens E} {p : E}
     {u u' : E → F} {v : E} (h : HasWeakLineDerivOn μ Ω' u u' v) (hΩ' : (Ω : Set E) \ {p} ⊆ Ω')
     (hu : LocallyIntegrableOn u Ω μ) (hu' : LocallyIntegrableOn u' Ω μ)
@@ -251,10 +260,11 @@ theorem HasWeakLineDerivOn.of_diff_singleton [NullSingletonClass μ] {Ω' : Open
   rw [sub_zero] at this
   exact tendsto_nhds_unique this hD.neg
 
-/-- **A point is removable for weak derivatives of functions that are small near it**, the
-Fréchet form of `TauCeti.HasWeakLineDerivOn.of_diff_singleton`: if `U` is the weak derivative of
-`u` on an open set containing `Ω \ {p}`, both are locally integrable on `Ω`, and
-`r⁻¹ ∫_{B(p, r)} ‖u‖ → 0` as `r → 0⁺`, then `U` is the weak derivative of `u` on `Ω`. -/
+/-- *A point is removable for weak derivatives of functions that are small near it*, the Fréchet
+form of {name}`TauCeti.HasWeakLineDerivOn.of_diff_singleton`: if {lean}`U` is the weak derivative of
+{lean}`u` on an open set containing $`\Omega \setminus \{p\}`, both are locally integrable on
+{lean}`Ω`, and $`r^{-1} \int_{B(p, r)} \|u\| \to 0` as $`r \to 0^+`, then {lean}`U` is the weak
+derivative of {lean}`u` on {lean}`Ω`. -/
 theorem HasWeakFDerivOn.of_diff_singleton [NullSingletonClass μ] {Ω' : Opens E} {p : E}
     {u : E → F} {U : E → E →L[ℝ] F} (h : HasWeakFDerivOn μ Ω' u U)
     (hΩ' : (Ω : Set E) \ {p} ⊆ Ω') (hu : LocallyIntegrableOn u Ω μ)

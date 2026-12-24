@@ -9,18 +9,21 @@ public import TauCeti.Analysis.Sobolev.Wkp.Basic
 public import TauCeti.MeasureTheory.Function.PreciseRepresentative
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The precise representative of a `W^{k,p}` function
+# The precise representative of a $`W^{k,p}` function
 
 A Sobolev function is locally integrable on its domain, so by the Lebesgue differentiation
 theorem it agrees almost everywhere there with its precise representative
-`TauCeti.MeasureTheory.preciseRepresentative`, the limit of its averages over shrinking balls.
+{name}`TauCeti.MeasureTheory.preciseRepresentative`, the limit of its averages over shrinking balls.
 
 ## Main declarations
 
-* `TauCeti.Wkp.ae_eq_preciseRepresentative`: a Sobolev function agrees almost everywhere with its
-  precise representative.
+* {forward}`TauCeti.Wkp.ae_eq_preciseRepresentative`: a Sobolev function agrees almost everywhere
+  with its precise representative.
 -/
 
 public section
@@ -36,9 +39,9 @@ variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpa
   [FiniteDimensional ℝ E] [BorelSpace E] {mu : Measure E} [mu.IsAddHaarMeasure]
   {Omega : Opens E} {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **Sobolev functions agree with their precise representative.** For `u ∈ W^{k,p}(Ω)`, the
-value of `u` agrees almost everywhere on `Ω` with its precise representative, the limit of its
-averages over shrinking closed balls. -/
+/-- *Sobolev functions agree with their precise representative.* For $`u \in W^{k,p}(\Omega)`, the
+value of {lean}`u` agrees almost everywhere on $`\Omega` with its precise representative, the limit
+of its averages over shrinking closed balls. -/
 theorem Wkp.ae_eq_preciseRepresentative (k : ℕ) (u : Wkp mu Omega p k) :
     Wkp.value k u =ᵐ[mu.restrict Omega] preciseRepresentative mu (Wkp.value k u) :=
   ae_eq_restrict_preciseRepresentative Omega.isOpen

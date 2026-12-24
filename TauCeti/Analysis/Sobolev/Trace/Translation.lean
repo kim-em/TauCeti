@@ -8,21 +8,26 @@ module
 public import TauCeti.Analysis.Sobolev.Trace.Continuous
 public import TauCeti.Analysis.Sobolev.W1p.Translation
 public import TauCeti.MeasureTheory.Function.Lp.Translation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flat traces commute with tangential translations
 
-Translating a whole-space Sobolev function `w ∈ W^{1,p}(ℝ × E)` parallel to the hyperplane
-`{a} × E`, by a vector `(0, b)`, translates its trace on that hyperplane by `b`:
+Translating a whole-space Sobolev function $`w \in W^{1,p}(\mathbb{R} \times E)` parallel to the
+hyperplane $`\{a\} \times E`, by a vector $`(0, b)`, translates its trace on that hyperplane by
+$`b`:
 
-`Tr (x ↦ w (x + (0, b))) = (y ↦ Tr w (y + b))`
+$`\operatorname{Tr} (x \mapsto w (x + (0, b))) = (y \mapsto \operatorname{Tr} w (y + b))`
 
-(`TauCeti.W1p.hyperplaneTrace_translate`). Both sides are bounded linear in `w`, and on test
-functions both are the classical restriction `y ↦ φ (a, y + b)`, so they agree by density.
+({forward}`TauCeti.W1p.hyperplaneTrace_translate`). Both sides are bounded linear in $`w`, and on
+test functions both are the classical restriction $`y \mapsto \varphi (a, y + b)`, so they agree by
+density.
 
 Tangential translation is how a boundary condition imposed on part of the hyperplane is moved off
-the edge of that part: a function whose trace vanishes on `{y | ℓ y < c}` is translated to one
-whose trace vanishes on the larger region `{y | ℓ y < c + τ}`.
+the edge of that part: a function whose trace vanishes on $`\{y \mid \ell(y) < c\}` is translated to
+one whose trace vanishes on the larger region $`\{y \mid \ell(y) < c + \tau\}`.
 -/
 
 public section
@@ -37,9 +42,10 @@ open scoped ENNReal
 variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [BorelSpace E] {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **The flat trace commutes with tangential translation.** For `1 ≤ p < ∞`, the trace on
-`{a} × E` of the translate `x ↦ w (x + (0, b))` of `w ∈ W^{1,p}(ℝ × E)` is the translate
-`y ↦ Tr w (y + b)` of the trace of `w`. -/
+/-- *The flat trace commutes with tangential translation.* For $`1 \le p < \infty`, the trace on
+$`\{a\} \times E` of the translate $`x \mapsto w (x + (0, b))` of
+$`w \in W^{1,p}(\mathbb{R} \times E)` is the translate $`y \mapsto \operatorname{Tr} w (y + b)` of
+the trace of {lean}`w`. -/
 theorem W1p.hyperplaneTrace_translate (hp : p ≠ ∞) (a : ℝ) (b : E)
     (w : W1p (volume : Measure (WithLp 2 (ℝ × E))) ⊤ p) :
     W1p.hyperplaneTrace hp a

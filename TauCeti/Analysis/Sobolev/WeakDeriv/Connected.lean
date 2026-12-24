@@ -17,47 +17,50 @@ import TauCeti.Analysis.Sobolev.WeakDeriv.ChainRule
 import TauCeti.MeasureTheory.Function.ConvergenceInMeasure
 import TauCeti.MeasureTheory.Function.LocallyAEConst
 import TauCeti.MeasureTheory.Function.Lp.ApproximateIdentity.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Values of weakly differentiable maps on connected domains
 
-Let `u : E → F` have a weak derivative on a connected open subset `Ω` of a finite-dimensional real
-normed space `E`, with respect to an additive Haar measure. Such a map cannot jump between
-separated pieces of its range, even though it need not be continuous:
+Let $`u : E \to F` have a weak derivative on a connected open subset $`\Omega` of a
+finite-dimensional real normed space $`E`, with respect to an additive Haar measure. Such a map
+cannot jump between separated pieces of its range, even though it need not be continuous:
 
-* if its weak derivative vanishes, `u` agrees almost everywhere with a constant
-  (`TauCeti.HasWeakFDerivOn.exists_ae_eq_const`); without connectedness, it agrees almost
+* if its weak derivative vanishes, $`u` agrees almost everywhere with a constant
+  ({forward}`TauCeti.HasWeakFDerivOn.exists_ae_eq_const`); without connectedness, it agrees almost
   everywhere with a locally constant function
-  (`TauCeti.HasWeakFDerivOn.exists_isLocallyConstant_ae_eq`). It suffices that its weak
+  ({forward}`TauCeti.HasWeakFDerivOn.exists_isLocallyConstant_ae_eq`). It suffices that its weak
   derivatives along the vectors of a basis vanish, such as its first weak partial derivatives
-  (`Module.Basis.exists_ae_eq_const_of_hasWeakLineDerivOn_zero`,
-  `Module.Basis.exists_isLocallyConstant_ae_eq_of_hasWeakLineDerivOn_zero`);
-* if `F` is finite-dimensional and `u` takes values almost everywhere in the union of a compact
-  set `s` and a closed set `t` disjoint from it, then `u` takes values almost everywhere in `s` or
-  almost everywhere in `t` (`TauCeti.HasWeakFDerivOn.ae_mem_or_ae_mem`);
-* if `u` takes values almost everywhere in a compact set `K`, its essential range, the support of
-  the image measure `map u (μ.restrict Ω)`, is preconnected
-  (`TauCeti.HasWeakFDerivOn.isPreconnected_support_map`), so `u` takes values almost everywhere
-  in a single connected component of `K`
-  (`TauCeti.HasWeakFDerivOn.exists_ae_mem_connectedComponentIn`).
+  ({forward}`Module.Basis.exists_ae_eq_const_of_hasWeakLineDerivOn_zero`,
+  {forward}`Module.Basis.exists_isLocallyConstant_ae_eq_of_hasWeakLineDerivOn_zero`);
+* if $`F` is finite-dimensional and $`u` takes values almost everywhere in the union of a compact
+  set $`s` and a closed set $`t` disjoint from it, then $`u` takes values almost everywhere in $`s`
+  or almost everywhere in $`t` ({forward}`TauCeti.HasWeakFDerivOn.ae_mem_or_ae_mem`);
+* if $`u` takes values almost everywhere in a compact set $`K`, its essential range, the support of
+  the image measure $`\operatorname{map}(u, \mu|_{\Omega})`, is preconnected
+  ({forward}`TauCeti.HasWeakFDerivOn.isPreconnected_support_map`), so $`u` takes values almost
+  everywhere in a single connected component of $`K`
+  ({forward}`TauCeti.HasWeakFDerivOn.exists_ae_mem_connectedComponentIn`).
 
 For instance, a weakly differentiable map into a compact group of matrices takes values
 almost everywhere in one connected component of the group. Nothing is assumed of the integrability
 exponent: the weak derivative is only locally integrable.
 
-The first statement is proved by mollification: on a ball, the mollifications of `u` have
-vanishing derivative, so they are constant, and they converge to `u` in `L¹`. For the second,
-compose `u` with a smooth compactly supported function `f` equal to `1` on `s` and `0` on `t`.
-By the weak chain rule for Lipschitz maps (`TauCeti.HasWeakFDerivOn.contDiff_comp_of_lipschitzWith`)
-the composition `f ∘ u` has weak derivative `Df(u) ∘ Du`, which vanishes almost everywhere since
-`f` attains its extreme values `1` and `0` on `s` and `t`. Hence `f ∘ u` is almost everywhere
-constant, equal to `1` or to some other value. The third statement applies the second to the
-pieces of a separation of the essential range.
+The first statement is proved by mollification: on a ball, the mollifications of $`u` have vanishing
+derivative, so they are constant, and they converge to $`u` in $`L^1`. For the second, compose $`u`
+with a smooth compactly supported function $`f` equal to $`1` on $`s` and $`0` on $`t`. By the weak
+chain rule for Lipschitz maps ({name}`TauCeti.HasWeakFDerivOn.contDiff_comp_of_lipschitzWith`) the
+composition $`f \circ u` has weak derivative $`Df(u) \circ Du`, which vanishes almost everywhere
+since $`f` attains its extreme values $`1` and $`0` on $`s` and $`t`. Hence $`f \circ u` is almost
+everywhere constant, equal to $`1` or to some other value. The third statement applies the second to
+the pieces of a separation of the essential range.
 
 ## References
 
-* L. C. Evans and R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, revised ed.,
-  §4.2.2 (the chain rule for `C¹` maps with bounded derivative).
+* L. C. Evans and R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, revised ed.,
+  §4.2.2 (the chain rule for $`C^1` maps with bounded derivative).
 * S.-J. Oh and D. Tataru, *The hyperbolic Yang–Mills equation for connections in an arbitrary
   topological class*, Comm. Math. Phys. 365 (2019), arXiv:1709.08604, Section 3 (gauge
   transformations of critical Sobolev regularity).
@@ -80,7 +83,7 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
 
 /-- A map with vanishing weak derivative is almost everywhere constant on every ball whose
 concentric closed ball of twice the radius lies in its domain: its mollifications are constant on
-the ball and converge to it in `L¹`. -/
+the ball and converge to it in $`L^1`. -/
 private theorem exists_ae_eq_const_ball_of_hasWeakFDerivOn_zero {v : E → F}
     (hv : HasWeakFDerivOn μ Ω v 0) {x : E} {r : ℝ} (hr : 0 < r)
     (hxr : closedBall x (2 * r) ⊆ Ω) :
@@ -141,9 +144,9 @@ private theorem forall_mem_exists_nhds_ae_eq_const_of_hasWeakFDerivOn_zero {v : 
     ((closedBall_subset_ball (by linarith)).trans hxr)
   exact ⟨c, ball x (r / 3), ball_mem_nhds x (div_pos hr three_pos), hc⟩
 
-/-- **A map with vanishing weak derivative is locally constant.** If `v` has weak derivative `0`
-on an open set `Ω`, then `v` agrees almost everywhere on `Ω` with a function that is locally
-constant on `Ω`, hence constant on each connected component of `Ω`. -/
+/-- *A map with vanishing weak derivative is locally constant.* If {lean}`v` has weak derivative
+$`0` on an open set {lean}`Ω`, then {lean}`v` agrees almost everywhere on {lean}`Ω` with a function
+that is locally constant on {lean}`Ω`, hence constant on each connected component of {lean}`Ω`. -/
 theorem HasWeakFDerivOn.exists_isLocallyConstant_ae_eq {v : E → F}
     (hv : HasWeakFDerivOn μ Ω v 0) :
     ∃ g : E → F, IsLocallyConstant ((Ω : Set E).domRestrict g) ∧ v =ᵐ[μ.restrict Ω] g :=
@@ -151,18 +154,18 @@ theorem HasWeakFDerivOn.exists_isLocallyConstant_ae_eq {v : E → F}
     (HereditarilyLindelofSpace.isLindelof _)
     (forall_mem_exists_nhds_ae_eq_const_of_hasWeakFDerivOn_zero hv)
 
-/-- **A map with vanishing weak derivative on a connected domain is constant.** If `v` has weak
-derivative `0` on a preconnected open set `Ω`, then `v` agrees almost everywhere on `Ω` with a
-constant. -/
+/-- *A map with vanishing weak derivative on a connected domain is constant.* If {lean}`v` has weak
+derivative $`0` on a preconnected open set {lean}`Ω`, then {lean}`v` agrees almost everywhere on
+{lean}`Ω` with a constant. -/
 theorem HasWeakFDerivOn.exists_ae_eq_const {v : E → F} (hv : HasWeakFDerivOn μ Ω v 0)
     (hΩ : IsPreconnected (Ω : Set E)) : ∃ c : F, ∀ᵐ x ∂μ.restrict Ω, v x = c :=
   hΩ.exists_ae_eq_const_of_forall_nhds (HereditarilyLindelofSpace.isLindelof _)
     (forall_mem_exists_nhds_ae_eq_const_of_hasWeakFDerivOn_zero hv)
 
-/-- **A map whose weak partial derivatives vanish is locally constant.** If the weak derivatives
-of `v` along every vector of a basis `b` of `E` vanish on an open set `Ω`, for instance its first
-weak partial derivatives along the coordinate basis, then `v` agrees almost everywhere on `Ω` with
-a function that is locally constant on `Ω`. -/
+/-- *A map whose weak partial derivatives vanish is locally constant.* If the weak derivatives of
+{lean}`v` along every vector of a basis {lean}`b` of {lean}`E` vanish on an open set {lean}`Ω`, for
+instance its first weak partial derivatives along the coordinate basis, then {lean}`v` agrees almost
+everywhere on {lean}`Ω` with a function that is locally constant on {lean}`Ω`. -/
 theorem _root_.Module.Basis.exists_isLocallyConstant_ae_eq_of_hasWeakLineDerivOn_zero
     {ι : Type*} (b : Module.Basis ι ℝ E) {v : E → F}
     (h : ∀ i, HasWeakLineDerivOn μ Ω v 0 (b i)) :
@@ -176,10 +179,10 @@ theorem _root_.Module.Basis.exists_isLocallyConstant_ae_eq_of_hasWeakLineDerivOn
     have hv : HasWeakFDerivOn μ Ω v 0 := b.hasWeakFDerivOn_of_forall (h i).locallyIntegrableOn h
     exact hv.exists_isLocallyConstant_ae_eq
 
-/-- **A map whose weak partial derivatives vanish on a connected domain is constant.** If the weak
-derivatives of `v` along every vector of a basis `b` of `E` vanish on a preconnected open set `Ω`,
-for instance its first weak partial derivatives along the coordinate basis, then `v` agrees almost
-everywhere on `Ω` with a constant. -/
+/-- *A map whose weak partial derivatives vanish on a connected domain is constant.* If the weak
+derivatives of {lean}`v` along every vector of a basis {lean}`b` of {lean}`E` vanish on a
+preconnected open set {lean}`Ω`, for instance its first weak partial derivatives along the
+coordinate basis, then {lean}`v` agrees almost everywhere on {lean}`Ω` with a constant. -/
 theorem _root_.Module.Basis.exists_ae_eq_const_of_hasWeakLineDerivOn_zero
     {ι : Type*} (b : Module.Basis ι ℝ E) {v : E → F}
     (h : ∀ i, HasWeakLineDerivOn μ Ω v 0 (b i)) (hΩ : IsPreconnected (Ω : Set E)) :
@@ -197,10 +200,10 @@ theorem _root_.Module.Basis.exists_ae_eq_const_of_hasWeakLineDerivOn_zero
 
 variable [FiniteDimensional ℝ F] {u : E → F} {Du : E → E →L[ℝ] F}
 
-/-- **A weakly differentiable map does not jump between separated sets.** Let `u` have a weak
-derivative on a preconnected open set `Ω` and take values almost everywhere in `s ∪ t`, where `s`
-is compact, `t` is closed and `s` and `t` are disjoint. Then `u` takes values almost everywhere in
-`s` or almost everywhere in `t`. -/
+/-- *A weakly differentiable map does not jump between separated sets.* Let {lean}`u` have a weak
+derivative on a preconnected open set {lean}`Ω` and take values almost everywhere in $`s \cup t`,
+where {lean}`s` is compact, {lean}`t` is closed and {lean}`s` and {lean}`t` are disjoint. Then
+{lean}`u` takes values almost everywhere in {lean}`s` or almost everywhere in {lean}`t`. -/
 theorem HasWeakFDerivOn.ae_mem_or_ae_mem (hu : HasWeakFDerivOn μ Ω u Du)
     (hΩ : IsPreconnected (Ω : Set E)) {s t : Set F} (hs : IsCompact s) (ht : IsClosed t)
     (hst : Disjoint s t) (hmem : ∀ᵐ x ∂μ.restrict Ω, u x ∈ s ∪ t) :
@@ -227,10 +230,11 @@ theorem HasWeakFDerivOn.ae_mem_or_ae_mem (hu : HasWeakFDerivOn μ Ω u Du)
   · refine .inr ((hc.and hmem).mono fun x ⟨hx, hxm⟩ => hxm.resolve_left fun hxs => hc1 ?_)
     rw [← hx, (hf1 (u x)).1 hxs]
 
-/-- **The essential range of a weakly differentiable map on a connected domain is preconnected.**
-If `u` has a weak derivative on a preconnected open set `Ω` and takes values almost everywhere in
-a compact set, then the support of the image measure `map u (μ.restrict Ω)`, the smallest closed
-set in which `u` takes values almost everywhere, is preconnected. -/
+/-- *The essential range of a weakly differentiable map on a connected domain is preconnected.* If
+{lean}`u` has a weak derivative on a preconnected open set {lean}`Ω` and takes values almost
+everywhere in a compact set, then the support of the image measure
+$`\operatorname{map}(u, \mu|_{\Omega})`, the smallest closed set in which {lean}`u` takes values
+almost everywhere, is preconnected. -/
 theorem HasWeakFDerivOn.isPreconnected_support_map [MeasurableSpace F] [BorelSpace F]
     (hu : HasWeakFDerivOn μ Ω u Du)
     (hΩ : IsPreconnected (Ω : Set E)) {K : Set F} (hK : IsCompact K)
@@ -256,10 +260,10 @@ theorem HasWeakFDerivOn.isPreconnected_support_map [MeasurableSpace F] [BorelSpa
   · exact .inl (hsub ha (h.mono fun x hx => hx.2))
   · exact .inr (hsub hb (h.mono fun x hx => hx.2))
 
-/-- **A weakly differentiable map into a compact set stays in one connected component.** If `u`
-has a weak derivative on a nonempty preconnected open set `Ω` and takes values almost everywhere
-in a compact set `K`, then for some `y ∈ K` it takes values almost everywhere in the connected
-component of `y` in `K`. -/
+/-- *A weakly differentiable map into a compact set stays in one connected component.* If {lean}`u`
+has a weak derivative on a nonempty preconnected open set {lean}`Ω` and takes values almost
+everywhere in a compact set {lean}`K`, then for some $`y \in K` it takes values almost everywhere in
+the connected component of $`y` in {lean}`K`. -/
 theorem HasWeakFDerivOn.exists_ae_mem_connectedComponentIn (hu : HasWeakFDerivOn μ Ω u Du)
     (hΩ : IsPreconnected (Ω : Set E)) (hΩne : (Ω : Set E).Nonempty) {K : Set F}
     (hK : IsCompact K) (hmem : ∀ᵐ x ∂μ.restrict Ω, u x ∈ K) :

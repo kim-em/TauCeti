@@ -6,42 +6,47 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Sobolev.Wkp.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Iterated weak gradient chains of `W^{k,p}`
+# Iterated weak gradient chains of $`W^{k,p}`
 
-An element of `TauCeti.Wkp mu Ω p (n + 1)` is described by a chain of `Lᵖ` fields
-`G 0, …, G n` with `G i : E → TauCeti.IteratedGradient E i`: the value has weak derivative
-`innerSL ℝ ∘ G 0`, and each `G (i + 1)` is the weak derivative of `G i`. This file extracts such a
-chain from an element of `Wkp` and, conversely, assembles an element of `Wkp` from an `Lᵖ` chain,
-by induction on the order through `TauCeti.Wkp.lowerOrder` and `TauCeti.Wkp.mk`. Both directions
-record norms: the fields of the extracted chain have `Lᵖ` norms at most the norm of the element,
-and the assembled element has norm at most the sum of the `Lᵖ` norms of the value and the fields.
-Any weak derivative chain of the value of an element of `Wkp` agrees with the recorded derivatives,
-and its fields are bounded in `Lᵖ` by the graph norm, so that they converge in `Lᵖ` when the
-elements of `Wkp` converge. Conversely, the graph norm is at most the sum of the `Lᵖ` norms of the
-value and of the fields of any such chain.
+An element of {name}`TauCeti.Wkp` for the measure mu, the set Ω, the exponent p and the order n + 1
+is described by a chain of $`L^p` fields $`G 0, \ldots, G n` with $`G(i)` a function from $`E` to
+{name}`TauCeti.IteratedGradient` of $`E` at order $`i`: the value has weak derivative
+$`\operatorname{innerSL}(\mathbb{R}) \circ G(0)`, and each $`G(i + 1)` is the weak derivative of
+$`G(i)`. This file extracts such a chain from an element of {name}`TauCeti.Wkp` and, conversely,
+assembles an element of {name}`TauCeti.Wkp` from an $`L^p` chain, by induction on the order through
+{name}`TauCeti.Wkp.lowerOrder` and {name}`TauCeti.Wkp.mk`. Both directions record norms: the fields
+of the extracted chain have $`L^p` norms at most the norm of the element, and the assembled element
+has norm at most the sum of the $`L^p` norms of the value and the fields. Any weak derivative chain
+of the value of an element of {name}`TauCeti.Wkp` agrees with the recorded derivatives, and its
+fields are bounded in $`L^p` by the graph norm, so that they converge in $`L^p` when the elements of
+{name}`TauCeti.Wkp` converge. Conversely, the graph norm is at most the sum of the $`L^p` norms of
+the value and of the fields of any such chain.
 
 ## Main declarations
 
-* `TauCeti.Wkp.exists_iteratedGradient_chain`: the weak derivative chain of an element of `Wkp`,
-  with norm bounds.
-* `TauCeti.Wkp.exists_value_iteratedGradient_ae_eq_of_chain`: an `Lᵖ` weak derivative chain is
-  represented by an element of `Wkp`, with a norm bound.
-* `TauCeti.Wkp.ae_eq_iteratedGradient_and_eLpNorm_le_of_chain`: a weak derivative chain of the
-  value of an element of `Wkp` recovers its highest recorded derivative, with `Lᵖ` bounds by the
-  graph norm.
-* `TauCeti.Wkp.iteratedGradient_ae_eq_of_value_ae_eq`: elements of `Wkp`, possibly for different
-  exponents, with almost everywhere equal values have almost everywhere equal highest recorded
-  derivatives.
-* `TauCeti.Wkp.norm_le_norm_value_add_sum_eLpNorm_of_chain`: conversely, the graph norm is at
-  most the sum of the `Lᵖ` norms of the value and of the fields of a weak derivative chain.
-* `TauCeti.Wkp.tendsto_eLpNorm_sub_of_tendsto_of_chain`: convergence in `Wkp` gives `Lᵖ`
-  convergence of the fields of weak derivative chains of the values.
+* {forward}`TauCeti.Wkp.exists_iteratedGradient_chain`: the weak derivative chain of an element of
+  {name}`TauCeti.Wkp`, with norm bounds.
+* {forward}`TauCeti.Wkp.exists_value_iteratedGradient_ae_eq_of_chain`: an $`L^p` weak derivative
+  chain is represented by an element of {name}`TauCeti.Wkp`, with a norm bound.
+* {forward}`TauCeti.Wkp.ae_eq_iteratedGradient_and_eLpNorm_le_of_chain`: a weak derivative chain of
+  the value of an element of {name}`TauCeti.Wkp` recovers its highest recorded derivative, with
+  $`L^p` bounds by the graph norm.
+* {forward}`TauCeti.Wkp.iteratedGradient_ae_eq_of_value_ae_eq`: elements of {name}`TauCeti.Wkp`,
+  possibly for different exponents, with almost everywhere equal values have almost everywhere equal
+  highest recorded derivatives.
+* {forward}`TauCeti.Wkp.norm_le_norm_value_add_sum_eLpNorm_of_chain`: conversely, the graph norm is
+  at most the sum of the $`L^p` norms of the value and of the fields of a weak derivative chain.
+* {forward}`TauCeti.Wkp.tendsto_eLpNorm_sub_of_tendsto_of_chain`: convergence in {name}`TauCeti.Wkp`
+  gives $`L^p` convergence of the fields of weak derivative chains of the values.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, Chapter 5, §5.2.
+* L. C. Evans, _Partial Differential Equations_, Chapter 5, §5.2.
 -/
 
 public section
@@ -59,10 +64,11 @@ variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpa
 
 namespace Wkp
 
-/-- **The weak derivative chain of a Sobolev function.** An element `v` of `W^{n+1,p}(Ω)` has
-`Lᵖ` iterated weak gradients `G 0, …, G n`: the value of `v` has weak derivative
-`innerSL ℝ ∘ G 0`, each `G (i + 1)` is the weak derivative of `G i`, every `G i` has `Lᵖ` norm at
-most the norm of `v`, and `G n` is the highest recorded derivative of `v`. -/
+/-- *The weak derivative chain of a Sobolev function.* An element {lean}`v` of $`W^{n+1,p}(\Omega)`
+has $`L^p` iterated weak gradients $`G 0, \ldots, G n`: the value of {lean}`v` has weak derivative
+$`\operatorname{innerSL}(\mathbb{R}) \circ G(0)`, each $`G(i + 1)` is the weak derivative of
+$`G(i)`, every $`G(i)` has $`L^p` norm at most the norm of {lean}`v`, and $`G(n)` is the highest
+recorded derivative of {lean}`v`. -/
 theorem exists_iteratedGradient_chain (n : ℕ) (v : Wkp mu Omega p (n + 1)) :
     ∃ G : (i : ℕ) → E → IteratedGradient E i,
       HasWeakFDerivOn mu Omega (value (n + 1) v) (fun x => innerSL ℝ (G 0 x)) ∧
@@ -107,11 +113,11 @@ theorem exists_iteratedGradient_chain (n : ℕ) (v : Wkp mu Omega p (n + 1)) :
         exact ENNReal.ofReal_le_ofReal (norm_iteratedGradient_le (n + 1) v)
     · simp only [Function.update_self, Filter.EventuallyEq.rfl]
 
-/-- **An `Lᵖ` weak derivative chain is a Sobolev function.** If `u ∈ Lᵖ(Ω)` has weak derivative
-`innerSL ℝ ∘ G 0`, each `G (i + 1)` is the weak derivative of `G i` for `i < n`, and every `G i`
-with `i ≤ n` is in `Lᵖ(Ω)`, then `u` is represented by an element of `W^{n+1,p}(Ω)` whose highest
-recorded derivative is `G n` and whose norm is at most the sum of the `Lᵖ` norms of `u` and of the
-`G i`, `i ≤ n`. -/
+/-- *An $`L^p` weak derivative chain is a Sobolev function.* If $`u \in L^p(\Omega)` has weak
+derivative {lean}`innerSL ℝ ∘ G 0`, each $`G(i + 1)` is the weak derivative of $`G(i)` for $`i < n`,
+and every $`G(i)` with $`i \le n` is in $`L^p(\Omega)`, then {lean}`u` is represented by an element
+of $`W^{n+1,p}(\Omega)` whose highest recorded derivative is {lean}`G n` and whose norm is at most
+the sum of the $`L^p` norms of {lean}`u` and of the $`G(i)`, $`i \le n`. -/
 theorem exists_value_iteratedGradient_ae_eq_of_chain (n : ℕ) {u : E → ℝ}
     {G : (i : ℕ) → E → IteratedGradient E i} (hu : MemLp u p (mu.restrict Omega))
     (h0 : HasWeakFDerivOn mu Omega u (fun x => innerSL ℝ (G 0 x)))
@@ -157,8 +163,8 @@ theorem exists_value_iteratedGradient_ae_eq_of_chain (n : ℕ) {u : E → ℝ}
       exact (ENNReal.ofReal_le_ofReal h).trans (ENNReal.ofReal_add_le.trans
         (add_le_add hvn ENNReal.ofReal_toReal_le))
 
-/-- A function almost everywhere equal to the `j`-th recorded derivative of `y ∈ W^{j+1,p}(Ω)`
-lies in `Lᵖ(Ω)` with norm at most `‖y‖`. -/
+/-- A function almost everywhere equal to the {lean}`j`-th recorded derivative of
+$`y \in W^{j+1,p}(\Omega)` lies in $`L^p(\Omega)` with norm at most $`\|y\|`. -/
 private theorem memLp_and_eLpNorm_le_of_ae_eq_iteratedGradient {j : ℕ}
     {y : Wkp mu Omega p (j + 1)} {G : E → IteratedGradient E j}
     (hG : G =ᵐ[mu.restrict Omega] iteratedGradient j y) :
@@ -167,10 +173,10 @@ private theorem memLp_and_eLpNorm_le_of_ae_eq_iteratedGradient {j : ℕ}
   rw [eLpNorm_congr_ae hG, ← Lp.eNorm_def, ← ofReal_norm]
   exact ENNReal.ofReal_le_ofReal (norm_iteratedGradient_le j y)
 
-/-- **A weak derivative chain recovers the recorded derivatives.** Let `y ∈ W^{n+1,p}(Ω)` and let
-`G 0, …, G n` be a chain of iterated weak gradients on `Ω` of a representative `f` of the value of
-`y`. Then `G n` is the highest recorded derivative of `y`, and every `G i` with `i ≤ n` lies in
-`Lᵖ(Ω)` with norm at most `‖y‖`. -/
+/-- *A weak derivative chain recovers the recorded derivatives.* Let $`y \in W^{n+1,p}(\Omega)` and
+let $`G 0, \ldots, G n` be a chain of iterated weak gradients on $`\Omega` of a representative
+{lean}`f` of the value of {lean}`y`. Then {lean}`G n` is the highest recorded derivative of
+{lean}`y`, and every $`G(i)` with $`i \le n` lies in $`L^p(\Omega)` with norm at most $`\|y\|`. -/
 theorem ae_eq_iteratedGradient_and_eLpNorm_le_of_chain :
     ∀ (n : ℕ) (y : Wkp mu Omega p (n + 1)) {f : E → ℝ} {G : (i : ℕ) → E → IteratedGradient E i},
     value (n + 1) y =ᵐ[mu.restrict Omega] f →
@@ -197,10 +203,11 @@ theorem ae_eq_iteratedGradient_and_eLpNorm_le_of_chain :
       exact ⟨hm, hle.trans (ENNReal.ofReal_le_ofReal (norm_lowerOrder_le _ y))⟩
     · exact memLp_and_eLpNorm_le_of_ae_eq_iteratedGradient hGn1
 
-/-- **Highest weak derivatives are determined by values, across exponents.** If
-`z₁ ∈ W^{k+1,p}(Ω)` and `z₂ ∈ W^{k+1,r}(Ω)` have almost everywhere equal values on `Ω`, then their
-highest weak derivatives `iteratedGradient k` agree almost everywhere on `Ω`: weak derivatives are
-unique. For `k = 1` this says that the weak Hessians agree. -/
+/-- *Highest weak derivatives are determined by values, across exponents.* If
+$`z_1 \in W^{k+1,p}(\Omega)` and $`z_2 \in W^{k+1,r}(\Omega)` have almost everywhere equal values on
+$`\Omega`, then their highest weak derivatives $`\operatorname{iteratedGradient}(k)` agree almost
+everywhere on $`\Omega`: weak derivatives are unique. For $`k = 1` this says that the weak Hessians
+agree. -/
 theorem iteratedGradient_ae_eq_of_value_ae_eq {r : ℝ≥0∞} [Fact (1 ≤ r)] (k : ℕ)
     {z₁ : Wkp mu Omega p (k + 1)} {z₂ : Wkp mu Omega r (k + 1)}
     (h : (value (k + 1) z₁ : E → ℝ) =ᵐ[mu.restrict Omega] value (k + 1) z₂) :
@@ -209,10 +216,10 @@ theorem iteratedGradient_ae_eq_of_value_ae_eq {r : ℝ≥0∞} [Fact (1 ≤ r)] 
   obtain ⟨G, h0, hG, -, -, hGn⟩ := exists_iteratedGradient_chain k z₁
   exact hGn.symm.trans (ae_eq_iteratedGradient_and_eLpNorm_le_of_chain k z₂ h.symm h0 hG).1
 
-/-- **The graph norm from a weak derivative chain.** Let `y ∈ W^{n+1,p}(Ω)` and let
-`G 0, …, G n` be a chain of iterated weak gradients on `Ω` of a representative `f` of the value of
-`y`. Then `‖y‖` is at most the `Lᵖ` norm of the value plus the sum of the `Lᵖ` norms of the
-`G i`. -/
+/-- *The graph norm from a weak derivative chain.* Let $`y \in W^{n+1,p}(\Omega)` and let
+$`G 0, \ldots, G n` be a chain of iterated weak gradients on $`\Omega` of a representative {lean}`f`
+of the value of {lean}`y`. Then $`\|y\|` is at most the $`L^p` norm of the value plus the sum of the
+$`L^p` norms of the $`G(i)`. -/
 theorem norm_le_norm_value_add_sum_eLpNorm_of_chain :
     ∀ (n : ℕ) (y : Wkp mu Omega p (n + 1)) {f : E → ℝ} {G : (i : ℕ) → E → IteratedGradient E i},
     value (n + 1) y =ᵐ[mu.restrict Omega] f →
@@ -232,10 +239,10 @@ theorem norm_le_norm_value_add_sum_eLpNorm_of_chain :
     rw [Finset.sum_range_succ, eLpNorm_congr_ae hGn1, ← Lp.norm_def, value_succ]
     linarith
 
-/-- **Convergence of weak derivative chains.** Let `y a → w` in `W^{n+1,p}(Ω)` along a filter `l`,
-with values representing `f a` and `g` almost everywhere on `Ω`, and let `G a` and `H` be chains of
-iterated weak gradients on `Ω` of `f a` and `g`. Then `G a i → H i` in `Lᵖ(Ω)` along `l` for every
-`i ≤ n`. -/
+/-- *Convergence of weak derivative chains.* Let $`y a \to w` in $`W^{n+1,p}(\Omega)` along a filter
+{lean}`l`, with values representing $`f(a)` and {lean}`g` almost everywhere on $`\Omega`, and let
+$`G(a)` and {lean}`H` be chains of iterated weak gradients on $`\Omega` of $`f(a)` and {lean}`g`.
+Then $`G a i \to H i` in $`L^p(\Omega)` along {lean}`l` for every $`i \le n`. -/
 theorem tendsto_eLpNorm_sub_of_tendsto_of_chain (n : ℕ) {α : Type*} {l : Filter α}
     {y : α → Wkp mu Omega p (n + 1)} {w : Wkp mu Omega p (n + 1)}
     (hyw : Filter.Tendsto y l (nhds w)) {f : α → E → ℝ} {g : E → ℝ}

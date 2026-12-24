@@ -11,38 +11,43 @@ public import TauCeti.Analysis.Sobolev.Leibniz
 public import TauCeti.MeasureTheory.Function.Lp.ApproximateIdentity.Basic
 public import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
 public import TauCeti.MeasureTheory.Function.Lp.ExtendByZero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak divergence tested against Sobolev functions
 
-A field `u` with weak divergence `g` on an open set `Ω` satisfies `∫ ⟪u, ∇φ⟫ = -∫ φ g` for test
-functions `φ` by definition. This file extends the identity to weakly differentiable scalar
-functions `ψ` with weak derivative `Dψ`, where the pairing `⟪u, ∇ψ⟫` reads `Dψ x (u x)`:
+A field $`u` with weak divergence $`g` on an open set $`\Omega` satisfies
+$`\int \langle u, \nabla \varphi \rangle = -\int \varphi g` for test functions $`\varphi` by
+definition. This file extends the identity to weakly differentiable scalar functions $`\psi` with
+weak derivative $`D\psi`, where the pairing $`\langle u, \nabla \psi \rangle` reads
+$`D\psi(x)(u(x))`:
 
-* `TauCeti.HasWeakDivergenceOn.setIntegral_apply_eq_neg_integral_mul_of_hasCompactSupport`:
-  if `ψ` is supported in a compact subset of `Ω`, with `ψ ∈ Lᵗ` and `Dψ ∈ Lˢ`, and `u` and `g`
-  are locally in the conjugate exponents `s'` and `t'` on `Ω`, then
-  `∫_Ω Dψ (u) = -∫ ψ g`.
-* `TauCeti.HasWeakDivergenceOn.integral_apply_eq_neg_integral_mul`: on the whole space the
-  support condition is replaced by integrability of `Dψ (u)`, `ψ g` and `ψ u`.
-* `TauCeti.HasWeakDivergenceOn.integral_eq_zero`: in particular, for `ψ = 1`, the integral of an
-  integrable weak divergence of an integrable field vanishes.
-* `TauCeti.IsSolenoidalOn.integral_fderiv_apply_eq_zero`: gradients of `C¹` functions are
+* {forward}`TauCeti.HasWeakDivergenceOn.setIntegral_apply_eq_neg_integral_mul_of_hasCompactSupport`:
+  if $`\psi` is supported in a compact subset of $`\Omega`, with $`\psi \in L^t` and
+  $`D\psi \in L^s`, and $`u` and $`g` are locally in the conjugate exponents $`s'` and $`t'` on
+  $`\Omega`, then $`\int_\Omega D\psi(u) = -\int \psi g`.
+* {forward}`TauCeti.HasWeakDivergenceOn.integral_apply_eq_neg_integral_mul`: on the whole space the
+  support condition is replaced by integrability of $`D\psi(u)`, $`\psi g` and $`\psi u`.
+* {forward}`TauCeti.HasWeakDivergenceOn.integral_eq_zero`: in particular, for $`\psi = 1`, the
+  integral of an integrable weak divergence of an integrable field vanishes.
+* {forward}`TauCeti.IsSolenoidalOn.integral_fderiv_apply_eq_zero`: gradients of $`C^1` functions are
   orthogonal to continuous compactly supported solenoidal fields.
-* `TestFunction.integral_inner_gradient_eq_zero_of_mem_solenoidalSubmodule`: in particular, to
-  solenoidal test fields.
+* {forward}`TestFunction.integral_inner_gradient_eq_zero_of_mem_solenoidalSubmodule`: in particular,
+  to solenoidal test fields.
 
-The first statement mollifies `ψ` into test functions
-(`TauCeti.HasWeakFDerivOn.exists_seq_testFunction_convolution_normed`) and passes to the limit in
-both pairings by Hölder's inequality. The second multiplies `ψ` by the expanding cutoffs of
-`TauCeti.exists_expanding_cutoff`, whose gradients are `O(1 / n)`, and passes to the limit by
+The first statement mollifies $`\psi` into test functions
+({name}`TauCeti.HasWeakFDerivOn.exists_seq_testFunction_convolution_normed`) and passes to the limit
+in both pairings by Hölder's inequality. The second multiplies $`\psi` by the expanding cutoffs of
+{name}`TauCeti.exists_expanding_cutoff`, whose gradients are $`O(1 / n)`, and passes to the limit by
 dominated convergence. Integration by parts against products of Sobolev fields, such as the
-antisymmetry of the convective form `∫ ⟪(u · ∇) v, w⟫` for divergence-free `u`, rests on the
-second statement.
+antisymmetry of the convective form $`\int \langle (u \cdot \nabla) v, w \rangle` for
+divergence-free $`u`, rests on the second statement.
 
 ## References
 
-L. C. Evans, *Partial Differential Equations*, Chapter 5, §5.3.
+L. C. Evans, _Partial Differential Equations_, Chapter 5, §5.3.
 -/
 
 public section
@@ -57,10 +62,11 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {Ω : Opens E} {u : E → E} {g : E → ℝ} {ψ : E → ℝ} {Dψ : E → E →L[ℝ] ℝ}
   {s s' t t' : ℝ≥0∞}
 
-/-- **Weak divergence against a compactly supported Sobolev function.** Let `u` have weak
-divergence `g` on `Ω`, and let `ψ` have a weak derivative `Dψ` on `Ω`, with support in a compact
-subset of `Ω`. If `ψ ∈ Lᵗ`, `Dψ ∈ Lˢ(Ω)`, and `u` and `g` lie in the conjugate exponents `s'`
-and `t'` on compact subsets of `Ω`, then `∫_Ω Dψ (u) = -∫ ψ g`. -/
+/-- *Weak divergence against a compactly supported Sobolev function.* Let {lean}`u` have weak
+divergence {lean}`g` on {lean}`Ω`, and let {lean}`ψ` have a weak derivative {lean}`Dψ` on {lean}`Ω`,
+with support in a compact subset of {lean}`Ω`. If $`\psi \in L^t`, $`D\psi \in L^s(\Omega)`, and
+{lean}`u` and {lean}`g` lie in the conjugate exponents {lean}`s'` and {lean}`t'` on compact subsets
+of {lean}`Ω`, then $`\int_\Omega D\psi(u) = -\int \psi g`. -/
 theorem HasWeakDivergenceOn.setIntegral_apply_eq_neg_integral_mul_of_hasCompactSupport
     [s.HolderConjugate s'] [t.HolderConjugate t'] (hu : HasWeakDivergenceOn μ Ω u g)
     (hψ : HasWeakFDerivOn μ Ω ψ Dψ) (hψc : HasCompactSupport ψ) (hψΩ : tsupport ψ ⊆ Ω)
@@ -118,8 +124,9 @@ theorem HasWeakDivergenceOn.setIntegral_apply_eq_neg_integral_mul_of_hasCompactS
   exact tendsto_nhds_unique hL (hR.neg.congr fun n ↦
     (hu.integral_inner_gradient_eq_neg_integral_mul (φ n)).symm)
 
-/-- The whole-space identity localized by a cutoff: for a smooth compactly supported `χ` with
-`|χ| ≤ 1` and `‖Dχ‖ ≤ C`, `∫ χ Dψ (u) + ∫ Dχ (u) ψ = -∫ χ ψ g`. -/
+/-- The whole-space identity localized by a cutoff: for a smooth compactly supported {lean}`χ` with
+$`|\chi| \le 1` and $`\|D\chi\| \le C`,
+$`\int \chi D\psi(u) + \int D\chi(u) \psi = -\int \chi \psi g`. -/
 private theorem HasWeakDivergenceOn.integral_mul_apply_add_integral_fderiv_apply_mul
     [s.HolderConjugate s'] [t.HolderConjugate t'] (hu : HasWeakDivergenceOn μ ⊤ u g)
     (hψ : HasWeakFDerivOn μ ⊤ ψ Dψ) (hst : s ≤ t)
@@ -174,14 +181,14 @@ private theorem HasWeakDivergenceOn.integral_mul_apply_add_integral_fderiv_apply
   rw [integral_add (hDψu.bdd_mul hχ.continuous.aestronglyMeasurable (.of_forall hχ1)) hdχi] at h
   simpa only [mul_assoc] using h
 
-/-- **Weak divergence against a Sobolev function on the whole space.** Let `u` have weak
-divergence `g` on the whole space, and let `ψ` have a weak derivative `Dψ`. Suppose that `ψ` and
-`g` lie locally in conjugate exponents `t` and `t'`, that `Dψ` and `u` lie locally in conjugate
-exponents `s ≤ t` and `s'`, and that `Dψ (u)`, `ψ g` and `ψ u` are integrable. Then
-`∫ Dψ (u) = -∫ ψ g`.
+/-- *Weak divergence against a Sobolev function on the whole space.* Let {lean}`u` have weak
+divergence {lean}`g` on the whole space, and let {lean}`ψ` have a weak derivative {lean}`Dψ`.
+Suppose that {lean}`ψ` and {lean}`g` lie locally in conjugate exponents {lean}`t` and {lean}`t'`,
+that {lean}`Dψ` and {lean}`u` lie locally in conjugate exponents $`s \le t` and {lean}`s'`, and that
+$`D\psi(u)`, $`\psi g` and $`\psi u` are integrable. Then $`\int D\psi(u) = -\int \psi g`.
 
-The condition `s ≤ t` loses nothing: if `ψ` is locally in `Lˢ` and `Lᵗ`, it is locally in
-`L^{max s t}`, and the conjugate of `max s t` is at most `t'`. -/
+The condition $`s \le t` loses nothing: if {lean}`ψ` is locally in $`L^s` and $`L^t`, it is locally
+in $`L^{\max s t}`, and the conjugate of {lean}`max s t` is at most {lean}`t'`. -/
 theorem HasWeakDivergenceOn.integral_apply_eq_neg_integral_mul
     [s.HolderConjugate s'] [t.HolderConjugate t'] (hu : HasWeakDivergenceOn μ ⊤ u g)
     (hψ : HasWeakFDerivOn μ ⊤ ψ Dψ) (hst : s ≤ t)
@@ -229,8 +236,8 @@ theorem HasWeakDivergenceOn.integral_apply_eq_neg_integral_mul
     (hu.integral_mul_apply_add_integral_fderiv_apply_mul hψ hst hψt hDψ huK hgK hDψu (hχ n).1
       (hχ n).2.1 (fun x ↦ ((hχ n).2.2 x).1) (fun x ↦ ((hχ n).2.2 x).2) (hdχi n)).symm)
 
-/-- **The divergence theorem on the whole space.** If an integrable field `u` has an integrable
-weak divergence `g` on the whole space, then `∫ g = 0`. -/
+/-- *The divergence theorem on the whole space.* If an integrable field {lean}`u` has an integrable
+weak divergence {lean}`g` on the whole space, then $`\int g = 0`. -/
 theorem HasWeakDivergenceOn.integral_eq_zero (hu : HasWeakDivergenceOn μ ⊤ u g)
     (hui : Integrable u μ) (hg : Integrable g μ) : ∫ x, g x ∂μ = 0 := by
   have h := hu.integral_apply_eq_neg_integral_mul (s := ∞) (s' := 1) (t := ∞) (t' := 1)
@@ -241,9 +248,9 @@ theorem HasWeakDivergenceOn.integral_eq_zero (hu : HasWeakDivergenceOn μ ⊤ u 
     (by simpa using hui)
   simpa using h.symm
 
-/-- **Gradients are orthogonal to compactly supported solenoidal fields.** If `u` is a continuous,
-compactly supported field with weak divergence zero on the whole space, then `∫ Dψ (u) = 0` for
-every `C¹` function `ψ`. No decay of `ψ` is needed. -/
+/-- *Gradients are orthogonal to compactly supported solenoidal fields.* If {lean}`u` is a
+continuous, compactly supported field with weak divergence zero on the whole space, then
+$`\int D\psi(u) = 0` for every $`C^1` function {lean}`ψ`. No decay of {lean}`ψ` is needed. -/
 theorem IsSolenoidalOn.integral_fderiv_apply_eq_zero (hu : IsSolenoidalOn μ ⊤ u)
     (huc : Continuous u) (hus : HasCompactSupport u) (hψ : ContDiff ℝ 1 ψ) :
     ∫ x, fderiv ℝ ψ x (u x) ∂μ = 0 := by
@@ -263,9 +270,10 @@ theorem IsSolenoidalOn.integral_fderiv_apply_eq_zero (hu : IsSolenoidalOn μ ⊤
     ((hψ.continuous.smul huc).integrable_of_hasCompactSupport hus.smul_left)
   simpa using h
 
-/-- **Gradients are orthogonal to solenoidal test fields**: `∫ ⟪∇ψ, φ⟫ = 0` for every `C¹`
-function `ψ` and every solenoidal test field `φ`. This is how a pressure gradient drops out of the
-momentum equation tested against `φ`. -/
+/-- *Gradients are orthogonal to solenoidal test fields*:
+$`\int \langle \nabla \psi, \varphi \rangle = 0` for every $`C^1` function {lean}`ψ` and every
+solenoidal test field {lean}`φ`. This is how a pressure gradient drops out of the momentum equation
+tested against {lean}`φ`. -/
 theorem _root_.TestFunction.integral_inner_gradient_eq_zero_of_mem_solenoidalSubmodule
     {φ : 𝓓((⊤ : Opens E), E)} (hφ : φ ∈ TestFunction.solenoidalSubmodule (⊤ : Opens E))
     (hψ : ContDiff ℝ 1 ψ) : ∫ x, ⟪∇ ψ x, φ x⟫_ℝ ∂μ = 0 := by

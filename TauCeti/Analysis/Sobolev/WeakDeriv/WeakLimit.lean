@@ -11,38 +11,46 @@ import Mathlib.Analysis.InnerProductSpace.Convex
 import TauCeti.Analysis.Convex.Uniform.Basic
 import TauCeti.Analysis.Normed.Module.Dual.Reflexive.WeakCompact
 import TauCeti.MeasureTheory.Function.Lp.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Weak derivatives pass to weak `L²` limits
+# Weak derivatives pass to weak $`L^2` limits
 
-Let `H` be a real Hilbert space. A function `f ∈ L²(Ω; H)` is tested against a test function `φ`
-on `Ω` and a vector `y ∈ H` through the `L²(Ω; H)` inner product with `φ • y`:
+Let $`H` be a real Hilbert space. A function $`f \in L^2(\Omega; H)` is tested against a test
+function $`\varphi` on $`\Omega` and a vector $`y \in H` through the $`L^2(\Omega; H)` inner product
+with $`\varphi \cdot y`:
 
-`⟪∫ φ • f, y⟫ = ⟪f, φ • y⟫_{L²(Ω; H)}`
+$`\langle \int \varphi \cdot f, y \rangle = \langle f, \varphi \cdot y \rangle_{L^2(\Omega; H)}`
 
-(`TestFunction.inner_integral_smul_eq_inner_toLp`). So the integral identities that define a weak
-derivative are continuous for weak convergence in `L²(Ω; H)`. Hence if `Fₙ → f` in `L²(Ω; H)`, each
-`Fₙ` has a weak derivative `Gₙ ∈ L²(Ω; H)` in the direction `v`, and `Gₙ → g` weakly in
-`L²(Ω; H)`, then `g` is a weak derivative of `f`
-(`TauCeti.hasWeakLineDerivOn_of_tendsto_inner_toLp`). Only weak convergence of the derivatives is
-assumed, which is what a bound on `‖Gₙ‖_{L²}` provides through weak compactness of balls in a
-Hilbert space; the strong `L¹` version is
-`TauCeti.hasWeakLineDerivOn_of_tendsto_lintegral_enorm_sub`. Combining the two, if `Fₙ → f` in
-`L²(Ω; H)` and the weak derivatives satisfy `∫_Ω ‖Gₙ‖² ≤ M`, then `f` has a weak derivative of
-norm at most `√M` in `L²(Ω; H)` (`TauCeti.exists_hasWeakLineDerivOn_and_norm_le_of_tendsto`).
+({forward}`TestFunction.inner_integral_smul_eq_inner_toLp`). So the integral identities that define
+a weak derivative are continuous for weak convergence in $`L^2(\Omega; H)`. Hence if $`F_n \to f` in
+$`L^2(\Omega; H)`, each $`F_n` has a weak derivative $`G_n \in L^2(\Omega; H)` in the direction
+$`v`, and $`G_n \to g` weakly in $`L^2(\Omega; H)`, then $`g` is a weak derivative of $`f`
+({forward}`TauCeti.hasWeakLineDerivOn_of_tendsto_inner_toLp`). Only weak convergence of the
+derivatives is assumed, which is what a bound on $`\|G_n\|_{L^2}` provides through weak compactness
+of balls in a Hilbert space; the strong $`L^1` version is
+{name (scope := "TauCeti.Analysis.Sobolev.WeakDeriv.Limit")}`TauCeti.hasWeakLineDerivOn_of_tendsto_lintegral_enorm_sub`.
+Combining the two, if $`F_n \to f` in $`L^2(\Omega; H)` and the weak derivatives satisfy
+$`\int_\Omega \|G_n\|^2 \le M`, then $`f` has a weak derivative of norm at most $`\sqrt{M}` in
+$`L^2(\Omega; H)` ({forward}`TauCeti.exists_hasWeakLineDerivOn_and_norm_le_of_tendsto`).
 
 ## Main declarations
 
-* `TestFunction.memLp_smul_const`: `φ • y ∈ L²(Ω; H)` for a test function `φ` on `Ω`.
-* `TestFunction.inner_integral_smul_eq_inner_toLp`: testing against `φ • y` as an `L²` inner
-  product.
-* `TauCeti.hasWeakLineDerivOn_of_tendsto_inner_toLp`: weak derivatives pass to weak `L²` limits.
-* `TauCeti.exists_hasWeakLineDerivOn_and_norm_le_of_tendsto`: `L²`-bounded weak derivatives of an
-  `L²` convergent sequence give a weak derivative of the limit with the same bound.
+* {forward}`TestFunction.memLp_smul_const`: $`\varphi \cdot y \in L^2(\Omega; H)` for a test
+  function $`\varphi` on $`\Omega`.
+* {forward}`TestFunction.inner_integral_smul_eq_inner_toLp`: testing against $`\varphi \cdot y` as
+  an $`L^2` inner product.
+* {forward}`TauCeti.hasWeakLineDerivOn_of_tendsto_inner_toLp`: weak derivatives pass to weak $`L^2`
+  limits.
+* {forward}`TauCeti.exists_hasWeakLineDerivOn_and_norm_le_of_tendsto`: $`L^2`-bounded weak
+  derivatives of an $`L^2` convergent sequence give a weak derivative of the limit with the same
+  bound.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §5.2.3 (weak derivatives and their
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §5.2.3 (weak derivatives and their
   stability under limits).
 -/
 
@@ -58,15 +66,16 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpa
   {μ : Measure E} {Ω : Opens E} {v : E}
 
 omit [CompleteSpace H] in
-/-- A test function on `Ω` times a fixed vector lies in `L²(Ω; H)`. -/
+/-- A test function on {lean}`Ω` times a fixed vector lies in $`L^2(\Omega; H)`. -/
 theorem _root_.TestFunction.memLp_smul_const [IsFiniteMeasureOnCompacts μ] (φ : 𝓓(Ω, ℝ))
     (y : H) :
     MemLp (fun x ↦ (φ : E → ℝ) x • y) 2 (μ.restrict Ω) :=
   ((φ.continuous.smul continuous_const).memLp_of_hasCompactSupport
     (φ.hasCompactSupport.smul_right)).restrict _
 
-/-- **Testing as an `L²` inner product.** For `f ∈ L²(Ω; H)`, a test function `φ` on `Ω` and
-`y ∈ H`, `⟪∫ φ • f, y⟫ = ⟪f, φ • y⟫_{L²(Ω; H)}`. -/
+/-- *Testing as an $`L^2` inner product.* For $`f \in L^2(\Omega; H)`, a test function {lean}`φ` on
+{lean}`Ω` and $`y \in H`,
+$`\langle \int \varphi \cdot f, y \rangle = \langle f, \varphi \cdot y \rangle_{L^2(\Omega; H)}`. -/
 theorem _root_.TestFunction.inner_integral_smul_eq_inner_toLp [IsLocallyFiniteMeasure μ]
     (φ : 𝓓(Ω, ℝ)) {f : E → H} (hf : MemLp f 2 (μ.restrict Ω))
     (y : H) :
@@ -83,9 +92,10 @@ theorem _root_.TestFunction.inner_integral_smul_eq_inner_toLp [IsLocallyFiniteMe
   filter_upwards [hf.coeFn_toLp, (φ.memLp_smul_const y).coeFn_toLp] with x h1 h2
   rw [h1, h2, inner_smul_right, inner_smul_right, real_inner_comm]
 
-/-- **Weak derivatives pass to weak `L²` limits.** If `F n → f` in `L²(Ω; H)`, each `F n` has a
-weak derivative `G n ∈ L²(Ω; H)` in the direction `v` on `Ω`, and `G n → g` weakly in `L²(Ω; H)`,
-then `g` is a weak derivative of `f` in the direction `v` on `Ω`. -/
+/-- *Weak derivatives pass to weak $`L^2` limits.* If $`F n \to f` in $`L^2(\Omega; H)`, each
+$`F(n)` has a weak derivative $`G(n) \in L^2(\Omega; H)` in the direction {lean}`v` on {lean}`Ω`,
+and $`G n \to g` weakly in $`L^2(\Omega; H)`, then {lean}`g` is a weak derivative of {lean}`f` in
+the direction {lean}`v` on {lean}`Ω`. -/
 theorem hasWeakLineDerivOn_of_tendsto_inner_toLp [IsLocallyFiniteMeasure μ] {ι : Type*}
     {l : Filter ι} [l.NeBot] {F G : ι → E → H} {f : E → H} {g : Lp H 2 (μ.restrict Ω)}
     (hF : ∀ n, HasWeakLineDerivOn μ Ω (F n) (G n) v)
@@ -127,11 +137,12 @@ theorem hasWeakLineDerivOn_of_tendsto_inner_toLp [IsLocallyFiniteMeasure μ] {ι
   refine tendsto_nhds_unique (h1.congr fun n ↦ ?_) h2.neg
   rw [(hF n).integral_lineDeriv_smul_eq_neg_integral_smul φ, inner_neg_left]
 
-/-- **`L²`-bounded weak derivatives pass to `L²` limits.** If `F n → f` in `L²(Ω; H)` and each
-`F n` has a weak derivative `G n ∈ L²(Ω; H)` in the direction `v` on `Ω` with
-`∫_Ω ‖G n‖² ≤ M`, then `f` has a weak derivative `g ∈ L²(Ω; H)` in the direction `v` on `Ω` with
-`‖g‖ ≤ √M`: a subsequence of the `G n` converges weakly in `L²(Ω; H)`, and the norm is weakly
-lower semicontinuous. -/
+/-- *$`L^2`-bounded weak derivatives pass to $`L^2` limits.* If $`F n \to f` in $`L^2(\Omega; H)`
+and each $`F(n)` has a weak derivative $`G(n) \in L^2(\Omega; H)` in the direction {lean}`v` on
+{lean}`Ω` with $`\int_\Omega \|G(n)\|^2 \le M`, then {lean}`f` has a weak derivative
+$`g \in L^2(\Omega; H)` in the direction {lean}`v` on {lean}`Ω` with $`\|g\| \le \sqrt{M}`: a
+subsequence of the $`G(n)` converges weakly in $`L^2(\Omega; H)`, and the norm is weakly lower
+semicontinuous. -/
 theorem exists_hasWeakLineDerivOn_and_norm_le_of_tendsto [IsLocallyFiniteMeasure μ] {M : ℝ}
     {F G : ℕ → E → H} {f : E → H} (hF : ∀ n, HasWeakLineDerivOn μ Ω (F n) (G n) v)
     (hFm : ∀ n, MemLp (F n) 2 (μ.restrict Ω)) (hf : MemLp f 2 (μ.restrict Ω))

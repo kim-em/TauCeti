@@ -10,6 +10,8 @@ import TauCeti.Analysis.Normed.Operator.Compact.Basic
 import TauCeti.Analysis.Sobolev.WeakDeriv.Lipschitz
 import TauCeti.MeasureTheory.Function.Lp.LIntegralRpow
 
+set_option doc.verso true
+
 /-!
 # Strong local compactness of Lipschitz functions
 
@@ -17,11 +19,13 @@ Uniform square-integral bounds with respect to an additive Haar measure for a lo
 function and its derivative on an open domain give a bounded sequence in the first-order Sobolev
 space.
 On an open set whose closure is compact and contained in that domain, a subsequence
-converges strongly in `L²`, with convergence of the actual squared error integrals.
+converges strongly in $`L^2`, with convergence of the actual squared error integrals.
 
-`LocallyLipschitzOn.hasWeakFDerivOn_fderiv` identifies the classical derivative as the
-weak derivative. `W1p.isCompactOperator_value_restrictL` supplies local Rellich compactness,
-and `IsCompactOperator.exists_subseq_tendsto` extracts the convergent subsequence.
+{name}`LocallyLipschitzOn.hasWeakFDerivOn_fderiv` identifies the classical derivative as the weak
+derivative.
+{name (full := TauCeti.W1p.isCompactOperator_value_restrictL)}`W1p.isCompactOperator_value_restrictL`
+supplies local Rellich compactness, and {name}`IsCompactOperator.exists_subseq_tendsto` extracts the
+convergent subsequence.
 -/
 
 public noncomputable section
@@ -32,7 +36,7 @@ open scoped ENNReal NNReal Topology
 namespace TauCeti
 
 /-- On a relatively compact subdomain, uniform square-integral bounds for locally Lipschitz
-heights and their derivatives give strong convergence in `L²` along one subsequence, for any
+heights and their derivatives give strong convergence in $`L^2` along one subsequence, for any
 additive Haar measure. -/
 theorem exists_subseq_tendsto_Lp_two_of_locallyLipschitzOn_of_lintegral_norm_sq_le
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]

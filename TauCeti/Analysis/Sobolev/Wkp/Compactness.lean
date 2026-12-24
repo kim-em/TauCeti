@@ -9,58 +9,64 @@ public import TauCeti.Analysis.Sobolev.Wkp.Basic
 public import TauCeti.Analysis.Sobolev.GraphStep.Compactness
 public import TauCeti.Analysis.Normed.Operator.Compact.Basic
 import TauCeti.Analysis.Normed.Operator.Compact.Ehrling
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Compactness criteria for `W^{k+1,p}`
+# Compactness criteria for $`W^{k+1,p}`
 
-An operator into `W^{k+1,p}(Ω)` is compact as soon as its lower-order part in `W^{k,p}(Ω)` and its
-highest weak-derivative field are compact. The graph norm of `W^{k+1,p}(Ω)` is bounded by the sum
-of the norms of these two components, so the pair of component maps is an antilipschitz embedding
-and total boundedness transfers back along it. No boundedness or boundary regularity of `Ω` is
-used.
+An operator into $`W^{k+1,p}(\Omega)` is compact as soon as its lower-order part in
+$`W^{k,p}(\Omega)` and its highest weak-derivative field are compact. The graph norm of
+$`W^{k+1,p}(\Omega)` is bounded by the sum of the norms of these two components, so the pair of
+component maps is an antilipschitz embedding and total boundedness transfers back along it. No
+boundedness or boundary regularity of $`\Omega` is used.
 
 This is the induction step shared by the higher-order Rellich–Kondrachov theorems, both on
 compactly contained subdomains and on bounded Lipschitz domains.
 
-Combined with the coordinatewise step `TauCeti.WeakDerivStep.isCompactOperator_comp_prevL`, it
-lifts first-order compactness to every order: if the value map `W^{1,p}(Ω) → Lᵖ(Ω)` is compact,
-then forgetting the highest weak derivative `W^{k+1,p}(Ω) → W^{k,p}(Ω)` is compact for every `k`.
-Any domain with a first-order Rellich theorem therefore has the higher-order one.
+Combined with the coordinatewise step {name}`TauCeti.WeakDerivStep.isCompactOperator_comp_prevL`, it
+lifts first-order compactness to every order: if the value map $`W^{1,p}(\Omega) \to L^p(\Omega)` is
+compact, then forgetting the highest weak derivative $`W^{k+1,p}(\Omega) \to W^{k,p}(\Omega)` is
+compact for every $`k`. Any domain with a first-order Rellich theorem therefore has the higher-order
+one.
 
-Compactness of the truncations gives the interpolation inequalities of `W^{k,p}(Ω)` with a
+Compactness of the truncations gives the interpolation inequalities of $`W^{k,p}(\Omega)` with a
 non-explicit constant, by Ehrling's inequality: lower-order norms are bounded by an arbitrarily
-small multiple of a higher norm plus a multiple of the `Lᵖ` norm. This uses that the value map
-`W^{k,p}(Ω) → Lᵖ(Ω)` is injective (`TauCeti.Wkp.valueL_injective`) because weak derivatives are
-unique. This is how lower-order terms are absorbed in global a priori estimates on domains with a
-Rellich theorem.
+small multiple of a higher norm plus a multiple of the $`L^p` norm. This uses that the value map
+$`W^{k,p}(\Omega) \to L^p(\Omega)` is injective ({name}`TauCeti.Wkp.valueL_injective`) because weak
+derivatives are unique. This is how lower-order terms are absorbed in global a priori estimates on
+domains with a Rellich theorem.
 
 ## Main declarations
 
-* `TauCeti.Wkp.isCompactOperator_of_isCompactOperator_lowerOrderL_iteratedGradientL`: the
+* {forward}`TauCeti.Wkp.isCompactOperator_of_isCompactOperator_lowerOrderL_iteratedGradientL`: the
   componentwise compactness criterion.
-* `TauCeti.Wkp.isCompactOperator_lowerOrderL_of_isCompactOperator_w1pValue`: higher-order
+* {forward}`TauCeti.Wkp.isCompactOperator_lowerOrderL_of_isCompactOperator_w1pValue`: higher-order
   compactness from first-order compactness.
-* `TauCeti.Wkp.isCompactOperator_toOrderL_of_isCompactOperator_lowerOrderL` and
-  `TauCeti.Wkp.isCompactOperator_valueL_of_isCompactOperator_lowerOrderL`: compactness of
-  forgetting the highest weak derivative makes every truncation, and the `Lᵖ` value map, compact.
-* `TauCeti.Wkp.exists_norm_toOrderL_le_of_isCompactOperator`: Ehrling's inequality
-  `‖u‖_{W^{j,p}} ≤ ε ‖u‖_{W^{k,p}} + C ‖u‖_{Lᵖ}` when truncation to order `j` is compact.
-* `TauCeti.Wkp.exists_norm_lowerOrder_le_of_isCompactOperator`: the lower-order part bounded by
-  the top derivative, `‖u‖_{W^{k,p}} ≤ ε ‖D^{k+1} u‖ + C ‖u‖_{Lᵖ}`.
-* `TauCeti.Wkp.exists_norm_iteratedGradient_lowerOrder_le_of_isCompactOperator`: the interpolation
-  inequality `‖D^{k+1} u‖ ≤ ε ‖D^{k+2} u‖ + C ‖u‖_{Lᵖ}`.
-* `TauCeti.Wkp.exists_norm_le_of_norm_iteratedGradient_le_add_of_isCompactOperator`: absorption
-  of the lower-order terms in an estimate of the top derivative that holds only for some functions.
-* `TauCeti.Wkp.exists_norm_le_of_norm_iteratedGradient_succ_le_add_of_isCompactOperator`: the
-  same absorption for an estimate `‖D^{k+2} u‖ ≤ C₀ (a + ‖D^{k+1} u‖ + ‖u‖_{Lᵖ})`.
-* `TauCeti.Wkp.exists_norm_le_of_norm_iteratedGradient_le_of_isCompactOperator`: the same
+* {forward}`TauCeti.Wkp.isCompactOperator_toOrderL_of_isCompactOperator_lowerOrderL` and
+  {forward}`TauCeti.Wkp.isCompactOperator_valueL_of_isCompactOperator_lowerOrderL`: compactness of
+  forgetting the highest weak derivative makes every truncation, and the $`L^p` value map, compact.
+* {forward}`TauCeti.Wkp.exists_norm_toOrderL_le_of_isCompactOperator`: Ehrling's inequality
+  $`\|u\|_{W^{j,p}} \le \varepsilon \|u\|_{W^{k,p}} + C \|u\|_{L^p}` when truncation to order $`j`
+  is compact.
+* {forward}`TauCeti.Wkp.exists_norm_lowerOrder_le_of_isCompactOperator`: the lower-order part
+  bounded by the top derivative, $`\|u\|_{W^{k,p}} \le \varepsilon \|D^{k+1} u\| + C \|u\|_{L^p}`.
+* {forward}`TauCeti.Wkp.exists_norm_iteratedGradient_lowerOrder_le_of_isCompactOperator`: the
+  interpolation inequality $`\|D^{k+1} u\| \le \varepsilon \|D^{k+2} u\| + C \|u\|_{L^p}`.
+* {forward}`TauCeti.Wkp.exists_norm_le_of_norm_iteratedGradient_le_add_of_isCompactOperator`:
+  absorption of the lower-order terms in an estimate of the top derivative that holds only for some
+  functions.
+* {forward}`TauCeti.Wkp.exists_norm_le_of_norm_iteratedGradient_succ_le_add_of_isCompactOperator`:
+  the same absorption for an estimate $`\|D^{k+2} u\| \le C_0 (a + \|D^{k+1} u\| + \|u\|_{L^p})`.
+* {forward}`TauCeti.Wkp.exists_norm_le_of_norm_iteratedGradient_le_of_isCompactOperator`: the same
   absorption for an estimate that holds for every function.
 
 ## References
 
-* G. Ehrling, *On a type of eigenvalue problem for certain elliptic differential operators*,
-  Math. Scand. **2** (1954), 267–285.
-* D. Gilbarg and N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* G. Ehrling, _On a type of eigenvalue problem for certain elliptic differential operators_,
+  Math. Scand. *2* (1954), 267–285.
+* D. Gilbarg and N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 7.28 and the proof of Theorem 9.13.
 -/
 
@@ -76,7 +82,7 @@ variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpa
   [FiniteDimensional ℝ E] [BorelSpace E] {mu : Measure E} [mu.IsAddHaarMeasure]
   {Omega : Opens E} {p : ENNReal} [Fact (1 ≤ p)]
 
-/-- An operator into `W^{k+1,p}` is compact as soon as its lower-order part and its highest
+/-- An operator into $`W^{k+1,p}` is compact as soon as its lower-order part and its highest
 derivative field are compact, since the graph norm is controlled by these two components. -/
 theorem isCompactOperator_of_isCompactOperator_lowerOrderL_iteratedGradientL
     {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] (k : ℕ)
@@ -102,9 +108,9 @@ theorem isCompactOperator_of_isCompactOperator_lowerOrderL_iteratedGradientL
     ContinuousLinearMap.coe_comp, Function.comp_def] using
     hJT.totallyBounded_image_closedBall 1
 
-/-- **Higher-order Rellich compactness from first-order compactness.** If the value map
-`W^{1,p}(Ω) → Lᵖ(Ω)` is compact, then forgetting the highest weak derivative is a compact operator
-`W^{k+1,p}(Ω) → W^{k,p}(Ω)` for every `k`. -/
+/-- *Higher-order Rellich compactness from first-order compactness.* If the value map
+$`W^{1,p}(\Omega) \to L^p(\Omega)` is compact, then forgetting the highest weak derivative is a
+compact operator $`W^{k+1,p}(\Omega) \to W^{k,p}(\Omega)` for every {lean}`k`. -/
 theorem isCompactOperator_lowerOrderL_of_isCompactOperator_w1pValue
     (h : IsCompactOperator (W1p.value (mu := mu) (Omega := Omega) (p := p))) :
     ∀ k : ℕ, IsCompactOperator (lowerOrderL (mu := mu) (Omega := Omega) (p := p) k) := by
@@ -135,18 +141,18 @@ theorem isCompactOperator_lowerOrderL_of_isCompactOperator_w1pValue
       rw [heq]
       exact WeakDerivStep.isCompactOperator_comp_prevL base h
 
-/-- **Compactness of every truncation from one-step compactness.** If forgetting the highest weak
-derivative `W^{m+1,p}(Ω) → W^{m,p}(Ω)` is compact, then so is truncation
-`W^{m+1,p}(Ω) → W^{j,p}(Ω)` for every `j ≤ m`. -/
+/-- *Compactness of every truncation from one-step compactness.* If forgetting the highest weak
+derivative $`W^{m+1,p}(\Omega) \to W^{m,p}(\Omega)` is compact, then so is truncation
+$`W^{m+1,p}(\Omega) \to W^{j,p}(\Omega)` for every $`j \le m`. -/
 theorem isCompactOperator_toOrderL_of_isCompactOperator_lowerOrderL {j m : ℕ} (h : j ≤ m)
     (hK : IsCompactOperator (lowerOrderL (mu := mu) (Omega := Omega) (p := p) m)) :
     IsCompactOperator (toOrderL (mu := mu) (Omega := Omega) (p := p) (Nat.le_succ_of_le h)) := by
   rw [toOrderL_succ h]
   exact hK.clm_comp _
 
-/-- **Compactness of the value map from one-step compactness.** If forgetting the highest weak
-derivative `W^{m+1,p}(Ω) → W^{m,p}(Ω)` is compact, then so is the `Lᵖ` value map
-`W^{m+1,p}(Ω) → Lᵖ(Ω)`. -/
+/-- *Compactness of the value map from one-step compactness.* If forgetting the highest weak
+derivative $`W^{m+1,p}(\Omega) \to W^{m,p}(\Omega)` is compact, then so is the $`L^p` value map
+$`W^{m+1,p}(\Omega) \to L^p(\Omega)`. -/
 theorem isCompactOperator_valueL_of_isCompactOperator_lowerOrderL {m : ℕ}
     (hK : IsCompactOperator (lowerOrderL (mu := mu) (Omega := Omega) (p := p) m)) :
     IsCompactOperator (valueL (mu := mu) (Omega := Omega) (p := p) (m + 1)) := by
@@ -155,9 +161,11 @@ theorem isCompactOperator_valueL_of_isCompactOperator_lowerOrderL {m : ℕ}
 
 /-! ### Interpolation inequalities from compactness -/
 
-/-- **Ehrling's inequality for `W^{k,p}(Ω)`.** If forgetting the weak derivatives above order
-`j ≤ k` is a compact operator `W^{k,p}(Ω) → W^{j,p}(Ω)`, then for every `ε > 0` there is `C` with
-`‖u‖_{W^{j,p}(Ω)} ≤ ε ‖u‖_{W^{k,p}(Ω)} + C ‖u‖_{Lᵖ(Ω)}` for every `u ∈ W^{k,p}(Ω)`. -/
+/-- *Ehrling's inequality for $`W^{k,p}(\Omega)`.* If forgetting the weak derivatives above order
+$`j \le k` is a compact operator $`W^{k,p}(\Omega) \to W^{j,p}(\Omega)`, then for every
+$`\varepsilon > 0` there is $`C` with
+$`\|u\|_{W^{j,p}(\Omega)} \le \varepsilon \|u\|_{W^{k,p}(\Omega)} + C \|u\|_{L^p(\Omega)}` for every
+$`u \in W^{k,p}(\Omega)`. -/
 theorem exists_norm_toOrderL_le_of_isCompactOperator {j k : ℕ} (h : j ≤ k)
     (hK : IsCompactOperator (toOrderL (mu := mu) (Omega := Omega) (p := p) h)) {ε : ℝ}
     (hε : 0 < ε) :
@@ -166,10 +174,12 @@ theorem exists_norm_toOrderL_le_of_isCompactOperator {j k : ℕ} (h : j ≤ k)
   refine ⟨C, hC, fun u ↦ ?_⟩
   simpa only [ContinuousLinearMap.coe_coe, valueL_apply, value_toOrderL] using hle u
 
-/-- **The lower-order part is controlled by the top derivative.** If forgetting the highest weak
-derivative `W^{k+1,p}(Ω) → W^{k,p}(Ω)` is compact, then for every `ε > 0` there is `C` with
-`‖u‖_{W^{k,p}(Ω)} ≤ ε ‖D^{k+1} u‖_{Lᵖ(Ω)} + C ‖u‖_{Lᵖ(Ω)}` for every `u ∈ W^{k+1,p}(Ω)`, where the
-left side is the norm of the lower-order part `lowerOrder k u`. -/
+/-- *The lower-order part is controlled by the top derivative.* If forgetting the highest weak
+derivative $`W^{k+1,p}(\Omega) \to W^{k,p}(\Omega)` is compact, then for every $`\varepsilon > 0`
+there is $`C` with
+$`\|u\|_{W^{k,p}(\Omega)} \le \varepsilon \|D^{k+1} u\|_{L^p(\Omega)} + C \|u\|_{L^p(\Omega)}` for
+every $`u \in W^{k+1,p}(\Omega)`, where the left side is the norm of the lower-order part
+$`\operatorname{lowerOrder}(k, u)`. -/
 theorem exists_norm_lowerOrder_le_of_isCompactOperator {k : ℕ}
     (hK : IsCompactOperator (lowerOrderL (mu := mu) (Omega := Omega) (p := p) k)) {ε : ℝ}
     (hε : 0 < ε) :
@@ -187,10 +197,12 @@ theorem exists_norm_lowerOrder_le_of_isCompactOperator {k : ℕ}
   nlinarith [norm_nonneg (lowerOrder k u), norm_nonneg (iteratedGradient k u),
     norm_nonneg (value (k + 1) u)]
 
-/-- **The interpolation inequality from compactness.** If forgetting the highest weak derivative
-`W^{k+2,p}(Ω) → W^{k+1,p}(Ω)` is compact, then for every `ε > 0` there is `C` with
-`‖D^{k+1} u‖_{Lᵖ(Ω)} ≤ ε ‖D^{k+2} u‖_{Lᵖ(Ω)} + C ‖u‖_{Lᵖ(Ω)}` for every `u ∈ W^{k+2,p}(Ω)`.
-At `k = 0` this is `‖∇u‖ ≤ ε ‖D²u‖ + C ‖u‖`. -/
+/-- *The interpolation inequality from compactness.* If forgetting the highest weak derivative
+$`W^{k+2,p}(\Omega) \to W^{k+1,p}(\Omega)` is compact, then for every $`\varepsilon > 0` there is
+$`C` with
+$`\|D^{k+1} u\|_{L^p(\Omega)} \le \varepsilon \|D^{k+2} u\|_{L^p(\Omega)} + C \|u\|_{L^p(\Omega)}`
+for every $`u \in W^{k+2,p}(\Omega)`. At $`k = 0` this is
+$`\|\nabla u\| \le \varepsilon \|D^2u\| + C \|u\|`. -/
 theorem exists_norm_iteratedGradient_lowerOrder_le_of_isCompactOperator {k : ℕ}
     (hK : IsCompactOperator (lowerOrderL (mu := mu) (Omega := Omega) (p := p) (k + 1))) {ε : ℝ}
     (hε : 0 < ε) :
@@ -200,13 +212,15 @@ theorem exists_norm_iteratedGradient_lowerOrder_le_of_isCompactOperator {k : ℕ
   obtain ⟨C, hC, hle⟩ := exists_norm_lowerOrder_le_of_isCompactOperator hK hε
   exact ⟨C, hC, fun u ↦ (norm_iteratedGradient_le k _).trans (hle u)⟩
 
-/-- **Absorbing lower-order terms in an estimate for some functions.** Suppose that forgetting the
-highest weak derivative `W^{k+1,p}(Ω) → W^{k,p}(Ω)` is compact. For every `C₀` there is `D` such
-that every `u ∈ W^{k+1,p}(Ω)` and `a ≥ 0` with `‖D^{k+1} u‖ ≤ C₀ (a + ‖u‖_{W^{k,p}})` satisfy
-`‖u‖_{W^{k+1,p}} ≤ D (a + ‖u‖_{Lᵖ})`. The estimate need only hold for the functions in question,
-such as solutions with zero boundary values, with `a` the norm of the right-hand side. The proof is
-the bound `‖u‖_{W^{k,p}} ≤ ε ‖D^{k+1} u‖ + C₁ ‖u‖_{Lᵖ}` of
-`TauCeti.Wkp.exists_norm_lowerOrder_le_of_isCompactOperator` with `2 max C₀ 0 ε ≤ 1`. -/
+/-- *Absorbing lower-order terms in an estimate for some functions.* Suppose that forgetting the
+highest weak derivative $`W^{k+1,p}(\Omega) \to W^{k,p}(\Omega)` is compact. For every {lean}`C₀`
+there is $`D` such that every $`u \in W^{k+1,p}(\Omega)` and $`a \ge 0` with
+$`\|D^{k+1} u\| \le C_0 (a + \|u\|_{W^{k,p}})` satisfy $`\|u\|_{W^{k+1,p}} \le D (a + \|u\|_{L^p})`.
+The estimate need only hold for the functions in question, such as solutions with zero boundary
+values, with $`a` the norm of the right-hand side. The proof is the bound
+$`\|u\|_{W^{k,p}} \le \varepsilon \|D^{k+1} u\| + C_1 \|u\|_{L^p}` of
+{name}`TauCeti.Wkp.exists_norm_lowerOrder_le_of_isCompactOperator` with
+$`2 \max C_0 0 \varepsilon \le 1`. -/
 theorem exists_norm_le_of_norm_iteratedGradient_le_add_of_isCompactOperator {k : ℕ}
     (hK : IsCompactOperator (lowerOrderL (mu := mu) (Omega := Omega) (p := p) k)) (C₀ : ℝ) :
     ∃ D, 0 ≤ D ∧ ∀ (u : Wkp mu Omega p (k + 1)) (a : ℝ), 0 ≤ a →
@@ -231,13 +245,14 @@ theorem exists_norm_le_of_norm_iteratedGradient_le_add_of_isCompactOperator {k :
   linarith [hE u, mul_nonneg (mul_nonneg hC hC₁) ha, mul_nonneg hC (norm_nonneg (value (k + 1) u)),
     mul_nonneg hC₁ ha]
 
-/-- **Absorbing the two extreme lower-order terms in an estimate for some functions.** Suppose that
-forgetting the highest weak derivative `W^{k+2,p}(Ω) → W^{k+1,p}(Ω)` is compact. For every `C₀`
-there is `D` such that every `u ∈ W^{k+2,p}(Ω)` and `a ≥ 0` with
-`‖D^{k+2} u‖ ≤ C₀ (a + ‖D^{k+1} u‖ + ‖u‖_{Lᵖ})` satisfy `‖u‖_{W^{k+2,p}} ≤ D (a + ‖u‖_{Lᵖ})`.
-At `k = 0` this turns `‖D²u‖ ≤ C₀ (‖f‖ + ‖∇u‖ + ‖u‖)` into Gilbarg–Trudinger's form of
-Theorem 9.14. Both `‖D^{k+1} u‖` and `‖u‖_{Lᵖ}` are at most `‖u‖_{W^{k+1,p}}`, so this follows
-from `TauCeti.Wkp.exists_norm_le_of_norm_iteratedGradient_le_add_of_isCompactOperator`. -/
+/-- *Absorbing the two extreme lower-order terms in an estimate for some functions.* Suppose that
+forgetting the highest weak derivative $`W^{k+2,p}(\Omega) \to W^{k+1,p}(\Omega)` is compact. For
+every {lean}`C₀` there is $`D` such that every $`u \in W^{k+2,p}(\Omega)` and $`a \ge 0` with
+$`\|D^{k+2} u\| \le C_0 (a + \|D^{k+1} u\| + \|u\|_{L^p})` satisfy
+$`\|u\|_{W^{k+2,p}} \le D (a + \|u\|_{L^p})`. At $`k = 0` this turns
+$`\|D^2u\| \le C_0 (\|f\| + \|\nabla u\| + \|u\|)` into Gilbarg–Trudinger's form of Theorem 9.14.
+Both $`\|D^{k+1} u\|` and $`\|u\|_{L^p}` are at most $`\|u\|_{W^{k+1,p}}`, so this follows from
+{name}`TauCeti.Wkp.exists_norm_le_of_norm_iteratedGradient_le_add_of_isCompactOperator`. -/
 theorem exists_norm_le_of_norm_iteratedGradient_succ_le_add_of_isCompactOperator {k : ℕ}
     (hK : IsCompactOperator (lowerOrderL (mu := mu) (Omega := Omega) (p := p) (k + 1)))
     (C₀ : ℝ) :
@@ -258,12 +273,13 @@ theorem exists_norm_le_of_norm_iteratedGradient_succ_le_add_of_isCompactOperator
       2 * (a + ‖lowerOrder (k + 1) u‖)) (le_max_right C₀ 0)
   linarith
 
-/-- **Absorbing lower-order terms in an a priori estimate.** Suppose that forgetting the highest
-weak derivative `W^{k+1,p}(Ω) → W^{k,p}(Ω)` is compact. If the top derivative of every
-`u ∈ W^{k+1,p}(Ω)` satisfies `‖D^{k+1} u‖ ≤ C₀ (‖T u‖ + ‖u‖_{W^{k,p}})` for some map `T` into a
-seminormed group, then there is `D` with `‖u‖_{W^{k+1,p}} ≤ D (‖T u‖ + ‖u‖_{Lᵖ})` for every `u`.
-For a second-order operator `T`, this removes the terms `‖∇u‖` and `‖u‖` of the `W^{1,p}` norm
-from an estimate `‖D²u‖ ≤ C₀ (‖T u‖ + ‖∇u‖ + ‖u‖)`, keeping only `‖u‖_{Lᵖ}`. -/
+/-- *Absorbing lower-order terms in an a priori estimate.* Suppose that forgetting the highest weak
+derivative $`W^{k+1,p}(\Omega) \to W^{k,p}(\Omega)` is compact. If the top derivative of every
+$`u \in W^{k+1,p}(\Omega)` satisfies $`\|D^{k+1} u\| \le C_0 (\|T u\| + \|u\|_{W^{k,p}})` for some
+map {lean}`T` into a seminormed group, then there is $`D` with
+$`\|u\|_{W^{k+1,p}} \le D (\|T u\| + \|u\|_{L^p})` for every $`u`. For a second-order operator
+{lean}`T`, this removes the terms $`\|\nabla u\|` and $`\|u\|` of the $`W^{1,p}` norm from an
+estimate $`\|D^2u\| \le C_0 (\|T u\| + \|\nabla u\| + \|u\|)`, keeping only $`\|u\|_{L^p}`. -/
 theorem exists_norm_le_of_norm_iteratedGradient_le_of_isCompactOperator {k : ℕ}
     (hK : IsCompactOperator (lowerOrderL (mu := mu) (Omega := Omega) (p := p) k))
     {G : Type*} [SeminormedAddCommGroup G] {T : Wkp mu Omega p (k + 1) → G} {C₀ : ℝ}

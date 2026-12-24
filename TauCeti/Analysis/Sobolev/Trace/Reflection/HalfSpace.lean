@@ -12,18 +12,24 @@ public import Mathlib.Analysis.Calculus.BumpFunction.Basic
 public import Mathlib.Analysis.Normed.Operator.Prod
 public import TauCeti.Analysis.Calculus.ContDiff.FTaylorSeries
 public import TauCeti.Analysis.Sobolev.Trace.Reflection.Higher
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite-order extension across a half-space boundary
 
-Functions of class Cᵏ on a closed half-space admit Cᵏ extensions by finite reflection.
-The `K`-term operator preserves Cⁿ regularity whenever `n < K`.
-Local versions extend near a boundary point, after cutting the function off near it
-(`exists_contDiffOn_upperHalfSpace_eqOn_ball`); slab versions give Cⁿ regularity of the reflection
-on `Ioo (-T) T ×ˢ A`.
-For `1 < K` the derivative of the reflection of a C¹ map is explicit: the derivative within the
-half-space above the hyperplane (`fderiv_halfSpaceReflection_of_nonneg`), and the weighted sum
-`∑ⱼ cⱼ Df(Tⱼ y) ∘ Tⱼ` below it (`fderiv_halfSpaceReflection_of_nonpos`).
+Functions of class Cᵏ on a closed half-space admit Cᵏ extensions by finite reflection. The $`K`-term
+operator preserves Cⁿ regularity whenever $`n < K`. Local versions extend near a boundary point,
+after cutting the function off near it
+({forward (full := TauCeti.HalfSpaceExtension.exists_contDiffOn_upperHalfSpace_eqOn_ball)}`exists_contDiffOn_upperHalfSpace_eqOn_ball`);
+slab versions give Cⁿ regularity of the reflection on
+{forward_lean (ns := TauCeti.HalfSpaceExtension)}`Set.Ioo (-T : ℝ) T ×ˢ A`. For $`1 < K` the
+derivative of the reflection of a C¹ map is explicit: the derivative within the half-space above the
+hyperplane
+({forward (full := TauCeti.HalfSpaceExtension.fderiv_halfSpaceReflection_of_nonneg)}`fderiv_halfSpaceReflection_of_nonneg`),
+and the weighted sum $`\sum_j c_j \, Df(T_j(y)) \circ T_j` below it
+({forward (full := TauCeti.HalfSpaceExtension.fderiv_halfSpaceReflection_of_nonpos)}`fderiv_halfSpaceReflection_of_nonpos`).
 
 ## References
 
@@ -57,7 +63,7 @@ def timeScale (a : ℝ) : (ℝ × E) →L[ℝ] ℝ × E :=
 @[simp] theorem timeScale_apply (a : ℝ) (x : ℝ × E) :
     timeScale a x = (a * x.1, x.2) := (rfl)
 
-/-- A time dilation by `a` has operator norm at most `max |a| 1`. -/
+/-- A time dilation by {lean}`a` has operator norm at most $`\max |a| 1`. -/
 theorem norm_timeScale_le (a : ℝ) : ‖(timeScale a : (ℝ × E) →L[ℝ] ℝ × E)‖ ≤ max |a| 1 := by
   rw [timeScale, ContinuousLinearMap.opNorm_prod, Prod.norm_mk]
   refine max_le_max ((ContinuousLinearMap.opNorm_smul_le _ _).trans ?_)
@@ -88,7 +94,7 @@ theorem map_timeScale_eq_sum_pow_card_smul {m : ℕ}
   congr 1
   simp
 
-/-- For multilinear order `m < K`, the coefficient-weighted sum of a multilinear map
+/-- For multilinear order $`m < K`, the coefficient-weighted sum of a multilinear map
 precomposed with the reflection time dilations equals the original map. -/
 theorem sum_higherReflectionCoeff_smul_compContinuousLinearMap_timeScale
     {K m : ℕ} (A : (ℝ × E) [×m]→L[ℝ] F) (hm : m < K) :
@@ -111,9 +117,9 @@ theorem sum_higherReflectionCoeff_smul_compContinuousLinearMap_timeScale
   funext i
   ext <;> simp
 
-/-- The moment identity for linear maps: for `1 < K`, the coefficient-weighted sum of a linear map
+/-- The moment identity for linear maps: for $`1 < K`, the coefficient-weighted sum of a linear map
 precomposed with the reflection time dilations equals the original map. This is the case of
-one-multilinear maps of `sum_higherReflectionCoeff_smul_compContinuousLinearMap_timeScale`. -/
+one-multilinear maps of {name}`sum_higherReflectionCoeff_smul_compContinuousLinearMap_timeScale`. -/
 theorem sum_higherReflectionCoeff_smul_comp_timeScale {K : ℕ} (A : (ℝ × E) →L[ℝ] F)
     (hK : 1 < K) :
     ∑ j, higherReflectionCoeff K j • A.comp (timeScale (higherReflectionNode j)) = A := by
@@ -201,8 +207,8 @@ section ReflectionBasic
 
 variable {E F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- `K`-term higher-order reflection of `f` along each time line `t ↦ f (t, x.2)`, extending
-`f` from the upper half-space. -/
+/-- {lean}`K`-term higher-order reflection of {lean}`f` along each time line
+{lean}`fun t ↦ f (t, x.2)`, extending {lean}`f` from the upper half-space. -/
 def halfSpaceReflection (K : ℕ) (f : ℝ × E → F) (x : ℝ × E) : F :=
   higherReflection K (fun t ↦ f (t, x.2)) x.1
 
@@ -258,8 +264,8 @@ theorem timeScale_higherReflectionNode_mem_upperHalfSpace {K : ℕ} (j : Fin K)
     {x : ℝ × E} (hx : x.1 ≤ 0) : timeScale (higherReflectionNode j) x ∈ upperHalfSpace E :=
   mem_upperHalfSpace.mpr (mul_nonneg_of_nonpos_of_nonpos (higherReflectionNode_neg j).le hx)
 
-/-- The `K`-term reflection of a Cⁿ map on the closed upper half-space is globally Cⁿ
-whenever `n < K`. -/
+/-- The {lean}`K`-term reflection of a Cⁿ map on the closed upper half-space is globally Cⁿ
+whenever $`n < K`. -/
 theorem contDiff_halfSpaceReflection {n K : ℕ} (hn : n < K)
     (f : ℝ × E → F)
     (hf : ContDiffOn ℝ n f (upperHalfSpace E)) :
@@ -302,8 +308,8 @@ theorem contDiff_halfSpaceReflection {n K : ℕ} (hn : n < K)
   · rw [halfSpaceReflection_of_neg _ _ (lt_of_not_ge hx),
       Set.piecewise_eq_of_notMem _ _ _ (fun h ↦ hx (mem_upperHalfSpace.mp h))]
 
-/-- In the closed upper half-space the derivative of the `K`-term reflection of a `C¹` map `f`,
-`1 < K`, is the derivative of `f` within the half-space. -/
+/-- In the closed upper half-space the derivative of the {lean}`K`-term reflection of a $`C^1` map
+{lean}`f`, $`1 < K`, is the derivative of {lean}`f` within the half-space. -/
 theorem fderiv_halfSpaceReflection_of_nonneg {K : ℕ} (hK : 1 < K) {f : ℝ × E → F}
     (hf : ContDiffOn ℝ 1 f (upperHalfSpace E)) {y : ℝ × E} (hy : 0 ≤ y.1)
     {f' : (ℝ × E) →L[ℝ] F} (hfy : HasFDerivWithinAt f f' (upperHalfSpace E) y) :
@@ -314,9 +320,10 @@ theorem fderiv_halfSpaceReflection_of_nonneg {K : ℕ} (hK : 1 < K) {f : ℝ × 
     (hfy.congr (fun _ hz => halfSpaceReflection_eqOn_upperHalfSpace K f hz)
       (halfSpaceReflection_eqOn_upperHalfSpace K f (mem_upperHalfSpace.2 hy)))
 
-/-- In the closed lower half-space the derivative of the `K`-term reflection of a `C¹` map `f`,
-`1 < K`, is `∑ⱼ cⱼ Df(Tⱼ y) ∘ Tⱼ`, with `Tⱼ` the time dilations, `cⱼ` the reflection coefficients
-and `Df` the derivative of `f` within the upper half-space. -/
+/-- In the closed lower half-space the derivative of the {lean}`K`-term reflection of a $`C^1` map
+{lean}`f`, $`1 < K`, is $`\sum_j c_j \, Df(T_j(y)) \circ T_j`, with $`T_j` the time dilations,
+$`c_j` the reflection coefficients and $`Df` the derivative of {lean}`f` within the upper
+half-space. -/
 theorem fderiv_halfSpaceReflection_of_nonpos {K : ℕ} (hK : 1 < K) {f : ℝ × E → F}
     (hf : ContDiffOn ℝ 1 f (upperHalfSpace E)) {f' : ℝ × E → (ℝ × E) →L[ℝ] F} {y : ℝ × E}
     (hy : y.1 ≤ 0) (hfy : ∀ j : Fin K, HasFDerivWithinAt f
@@ -354,10 +361,10 @@ theorem exists_contDiff_extension_halfSpace (k : ℕ) (f : ℝ × E → F)
     contDiff_halfSpaceReflection (Nat.lt_succ_self k) f hf,
     halfSpaceReflection_eqOn_upperHalfSpace (k + 1) f⟩
 
-/-- **Cutting off near a point.** A function that is `Cⁿ` on the part of an open set `W` in the
-closed upper half-space agrees, on a small ball `B(p, ε) ⊆ W` around a point `p ∈ W`, with a
-function that is `Cⁿ` on the whole closed upper half-space: multiply by a bump function supported
-in `W` and equal to one on `B(p, ε)`. -/
+/-- *Cutting off near a point.* A function that is $`C^n` on the part of an open set {lean}`W` in
+the closed upper half-space agrees, on a small ball $`B(p, \varepsilon) \subseteq W` around a point
+$`p \in W`, with a function that is $`C^n` on the whole closed upper half-space: multiply by a bump
+function supported in {lean}`W` and equal to one on $`B(p, \varepsilon)`. -/
 theorem exists_contDiffOn_upperHalfSpace_eqOn_ball [HasContDiffBump (ℝ × E)]
     {n : ℕ∞} {f : ℝ × E → F} {W : Set (ℝ × E)} (hW : IsOpen W)
     (hf : ContDiffOn ℝ n f (upperHalfSpace E ∩ W)) {p : ℝ × E} (hpW : p ∈ W) :
@@ -423,8 +430,8 @@ theorem halfSpaceReflection_eventuallyEq_nhds_boundary {K : ℕ} {f g : ℝ × E
       (hzs j (mem_upperHalfSpace.mp
         (timeScale_higherReflectionNode_mem_upperHalfSpace j hneg.le)))
 
-/-- If `f` is Cⁿ on the upper half-space near `(0, p)` and `n < K`, then
-`halfSpaceReflection K f` is Cⁿ at `(0, p)`. -/
+/-- If {lean}`f` is Cⁿ on the upper half-space near $`(0, p)` and $`n < K`, then
+{lean}`halfSpaceReflection K f` is Cⁿ at $`(0, p)`. -/
 theorem contDiffAt_halfSpaceReflection_boundary [HasContDiffBump (ℝ × E)]
     {n K : ℕ} (hn : n < K)
     (f : ℝ × E → F) {V : Set (ℝ × E)} (hV : IsOpen V)
@@ -435,8 +442,8 @@ theorem contDiffAt_halfSpaceReflection_boundary [HasContDiffBump (ℝ × E)]
   exact halfSpaceReflection_eventuallyEq_nhds_boundary
     (hgeq.mono (fun _ h htime ↦ (h htime).symm))
 
-/-- If `n < K`, the `K`-term reflection of a forward-time Cⁿ function on an open spatial
-domain is Cⁿ on the two-sided slab `Ioo (-T) T ×ˢ A`. -/
+/-- If $`n < K`, the {lean}`K`-term reflection of a forward-time Cⁿ function on an open spatial
+domain is Cⁿ on the two-sided slab {lean}`Ioo (-T) T ×ˢ A`. -/
 theorem contDiffOn_halfSpaceReflection_slab [HasContDiffBump (ℝ × E)]
     {n K : ℕ} (hn : n < K)
     (f : ℝ × E → F) {T : ℝ} {A : Set E} (hA : IsOpen A)

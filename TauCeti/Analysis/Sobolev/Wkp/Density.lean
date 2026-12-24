@@ -10,23 +10,26 @@ public import TauCeti.Analysis.Sobolev.Wkp.SmoothDensity
 public import TauCeti.Analysis.Sobolev.Wkp.Zero
 import TauCeti.Analysis.Calculus.IteratedGradient.Multilinear
 import TauCeti.Analysis.Sobolev.SmoothCutoff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Test functions are dense in whole-space higher-order Sobolev spaces
 
-For `1 ≤ p < ∞`, test functions are dense in `W^{k,p}(E)` for every natural order `k`,
-where `E` is a finite-dimensional real inner product space equipped with an additive Haar
-measure. Thus `W^{k,p}_0(E) = W^{k,p}(E)` in the full iterated graph norm.
+For $`1 \le p < \infty`, test functions are dense in $`W^{k,p}(E)` for every natural order $`k`,
+where $`E` is a finite-dimensional real inner product space equipped with an additive Haar
+measure. Thus $`W^{k,p}_0(E) = W^{k,p}(E)` in the full iterated graph norm.
 
 Smooth Sobolev representatives are already dense by mollification. Expanding smooth cutoffs
 approximate each such representative simultaneously in every classical derivative through
-order `k`. Identification with the recorded weak derivatives then upgrades this convergence to
+order $`k`. Identification with the recorded weak derivatives then upgrades this convergence to
 the bundled Sobolev norm. No boundary regularity or boundedness assumption is needed because
 this is a whole-space result; it does not assert test-function density on proper open domains.
 
-The argument follows Evans, *Partial Differential Equations*, §5.3.1, using
-`TauCeti.exists_contDiff_hasCompactSupport_approximation_norm_le` and
-`TauCeti.Wkp.dense_contDiff_representatives`.
+The argument follows Evans, _Partial Differential Equations_, §5.3.1, using
+{name}`TauCeti.exists_contDiff_hasCompactSupport_approximation_norm_le` and
+{name}`TauCeti.Wkp.dense_contDiff_representatives`.
 -/
 
 public section
@@ -42,8 +45,8 @@ variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpa
   [FiniteDimensional ℝ E] [BorelSpace E] {mu : Measure E} [mu.IsAddHaarMeasure]
   {Omega : Opens E} {p : ENNReal} [Fact (1 ≤ p)]
 
-/-- The order-zero case of `Wkp.tendsto_ofTestFunctionₗ_of_contDiffOn`: at order zero the Sobolev
-space is `Lp`, so its convergence criterion applies directly. -/
+/-- The order-zero case of {forward}`Wkp.tendsto_ofTestFunctionₗ_of_contDiffOn`: at order zero the
+Sobolev space is {name}`MeasureTheory.Lp`, so its convergence criterion applies directly. -/
 private theorem Wkp.tendsto_ofTestFunctionₗ_zero_of_contDiffOn {I : Type*} {l : Filter I}
     (u : Wkp mu Omega p 0) {f : E → ℝ} (hf : ContDiffOn ℝ (0 : ℕ) f Omega)
     (hu : (value 0 u : E → ℝ) =ᵐ[mu.restrict Omega] f) (phi : I → 𝓓(Omega, ℝ))
@@ -73,9 +76,9 @@ private theorem Wkp.tendsto_ofTestFunctionₗ_zero_of_contDiffOn {I : Type*} {l 
       ((phi j).contDiff.of_le (by simp)).contDiffAt
       ((hf.of_le (by simp)).contDiffAt (Omega.isOpen.mem_nhds hxO))))
 
-/-- Simultaneous `Lᵖ` convergence of the classical derivatives of test functions through
-order `k` implies convergence in the full `W^{k,p}` norm to a Sobolev representative that is
-`C^k` on the domain. This implication works on any open domain, not only on the whole space. -/
+/-- Simultaneous $`L^p` convergence of the classical derivatives of test functions through
+order {lean}`k` implies convergence in the full $`W^{k,p}` norm to a Sobolev representative that is
+$`C^k` on the domain. This implication works on any open domain, not only on the whole space. -/
 theorem Wkp.tendsto_ofTestFunctionₗ_of_contDiffOn {I : Type*} {l : Filter I}
     (k : ℕ) (u : Wkp mu Omega p k) {f : E → ℝ} (hf : ContDiffOn ℝ k f Omega)
     (hu : (value k u : E → ℝ) =ᵐ[mu.restrict Omega] f) (phi : I → 𝓓(Omega, ℝ))
@@ -118,7 +121,7 @@ theorem Wkp.tendsto_ofTestFunctionₗ_of_contDiffOn {I : Type*} {l : Filter I}
         exact norm_iteratedGradientChain_sub_iteratedGradientChain_eq_norm_iteratedFDeriv_sub k
 
 /-- Every whole-space higher-order Sobolev function with a smooth representative belongs to
-the closure of test functions in the full Sobolev norm, for finite `p`. -/
+the closure of test functions in the full Sobolev norm, for finite {lean}`p`. -/
 private theorem Wkp.mem_wkp0Submodule_top_of_contDiff (hp : p ≠ ⊤)
     (k : ℕ) (u : Wkp mu ⊤ p k) {f : E → ℝ} (hf : ContDiff ℝ ∞ f)
     (hu : (value k u : E → ℝ) =ᵐ[mu.restrict (⊤ : Opens E)] f) :
@@ -134,8 +137,8 @@ private theorem Wkp.mem_wkp0Submodule_top_of_contDiff (hp : p ≠ ⊤)
   exact (wkp0Submodule mu ⊤ p k).isClosed.mem_of_tendsto hconv
     (.of_forall fun j => ofTestFunctionₗ_mem_wkp0Submodule k (phi j))
 
-/-- **`W^{k,p}_0(E) = W^{k,p}(E)`**, as an equality of closed subspaces of the whole-space
-Sobolev space, for every natural order and `1 ≤ p < ∞`. -/
+/-- *$`W^{k,p}_0(E) = W^{k,p}(E)`*, as an equality of closed subspaces of the whole-space
+Sobolev space, for every natural order and $`1 \le p < \infty`. -/
 theorem wkp0Submodule_top_eq_top (hp : p ≠ ⊤) (k : ℕ) :
     wkp0Submodule mu ⊤ p k = ⊤ := by
   apply eq_top_iff.2
@@ -149,7 +152,7 @@ theorem wkp0Submodule_top_eq_top (hp : p ≠ ⊤) (k : ℕ) :
   rw [(Wkp.dense_contDiff_representatives (mu := mu) hp k).closure_eq] at hclosure
   exact hclosure (mem_univ u)
 
-/-- Test functions are dense in the full whole-space `W^{k,p}` norm for `1 ≤ p < ∞`. -/
+/-- Test functions are dense in the full whole-space $`W^{k,p}` norm for $`1 \le p < \infty`. -/
 theorem Wkp.denseRange_ofTestFunctionₗ_top (hp : p ≠ ⊤) (k : ℕ) :
     DenseRange (ofTestFunctionₗ (mu := mu) (Omega := ⊤) (p := p) k) := by
   intro u

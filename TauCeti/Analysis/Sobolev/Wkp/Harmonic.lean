@@ -12,39 +12,42 @@ public import TauCeti.MeasureTheory.Function.PreciseRepresentative
 import TauCeti.Analysis.InnerProductSpace.Harmonic.Decay
 import TauCeti.Analysis.Sobolev.Wkp.PreciseRepresentative
 import TauCeti.MeasureTheory.Measure.OpenPos
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strong solutions of Laplace's equation
 
-Let `E` be a finite-dimensional real inner product space of dimension `n` with an additive Haar
-measure, `Ω ⊆ E` open, `1 ≤ p ≤ ∞`, and let `u ∈ W^{2,p}(Ω)` be a strong solution of Laplace's
-equation on an open set `U ⊆ Ω`: the trace of its weak Hessian vanishes almost everywhere on `U`.
-This file shows that `u` is a classical harmonic function there, and that it obeys the interior
-Lipschitz estimate of harmonic functions.
+Let $`E` be a finite-dimensional real inner product space of dimension $`n` with an additive Haar
+measure, $`\Omega \subseteq E` open, $`1 \le p \le \infty`, and let $`u \in W^{2,p}(\Omega)` be a
+strong solution of Laplace's equation on an open set $`U \subseteq \Omega`: the trace of its weak
+Hessian vanishes almost everywhere on $`U`. This file shows that $`u` is a classical harmonic
+function there, and that it obeys the interior Lipschitz estimate of harmonic functions.
 
-* `u` is weakly harmonic on `U`
-  (`TauCeti.Wkp.weaklyHarmonicOn_value_of_trace_iteratedGradient_eq_zero`), so by Weyl's lemma its
-  precise representative `ū` is harmonic on `U`
-  (`TauCeti.Wkp.harmonicOnNhd_preciseRepresentative_of_trace_iteratedGradient_eq_zero`).
-* If `B(x₀, 2 r) ⊆ Ω`, `Δu = 0` and `|u| ≤ M` almost everywhere on `B(x₀, 2 r)`, then `ū` is
-  Lipschitz on `B(x₀, r)` with constant `2ⁿ n M / r`
-  (`TauCeti.Wkp.lipschitzOnWith_preciseRepresentative_of_trace_iteratedGradient_eq_zero`).
+* $`u` is weakly harmonic on $`U`
+  ({forward}`TauCeti.Wkp.weaklyHarmonicOn_value_of_trace_iteratedGradient_eq_zero`), so by Weyl's
+  lemma its precise representative {forward_lean}`ū` is harmonic on $`U`
+  ({forward}`TauCeti.Wkp.harmonicOnNhd_preciseRepresentative_of_trace_iteratedGradient_eq_zero`).
+* If $`B(x_0, 2 r) \subseteq \Omega`, $`\Delta u = 0` and $`|u| \le M` almost everywhere on
+  $`B(x_0, 2 r)`, then {forward_lean}`ū` is Lipschitz on $`B(x_0, r)` with constant $`2^n n M / r`
+  ({forward}`TauCeti.Wkp.lipschitzOnWith_preciseRepresentative_of_trace_iteratedGradient_eq_zero`).
 
-The second statement is the interior Hölder estimate of Krylov and Safonov for strong solutions
-of `∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu = f`
-(`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_of_sum_mul_iteratedGradient_eq`) in the
-case `a = I`, `f = 0`, where its bound `C r^(-α) (M + r ‖f‖_{Lⁿ} / λ)` holds with the exponent
-`α = 1` and `C = 2ⁿ n`: for the Laplacian the estimate is the interior derivative bound
-`|∇u| ≤ 2ⁿ n M / r` of harmonic functions
-(`InnerProductSpace.HarmonicOnNhd.norm_fderiv_le_of_norm_le`). The general theorem only provides
-some exponent `α ≤ 1` depending on the dimension and the ellipticity ratio. Unlike that theorem,
-no integrability exponent `p ≥ n` is needed here.
+The second statement is the interior Hölder estimate of Krylov and Safonov for strong solutions of
+$`\sum_{i,j} a^{ij} \partial_i \partial_j u = f`
+({name (scope := "TauCeti.Analysis.PDE.Regularity.KrylovSafonov.Sobolev")}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_of_sum_mul_iteratedGradient_eq`)
+in the case $`a = I`, $`f = 0`, where its bound $`C r^{-\alpha} (M + r \|f\|_{L^n} / \lambda)` holds
+with the exponent $`\alpha = 1` and $`C = 2^n n`: for the Laplacian the estimate is the interior
+derivative bound $`|\nabla u| \le 2^n n M / r` of harmonic functions
+({name}`InnerProductSpace.HarmonicOnNhd.norm_fderiv_le_of_norm_le`). The general theorem only
+provides some exponent $`\alpha \le 1` depending on the dimension and the ellipticity ratio. Unlike
+that theorem, no integrability exponent $`p \ge n` is needed here.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, Section 2.2.3, Theorem 7 (estimates on
+* L. C. Evans, _Partial Differential Equations_, Section 2.2.3, Theorem 7 (estimates on
   derivatives of harmonic functions).
-* D. Gilbarg and N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg and N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Corollary 9.24 (the interior Hölder estimate of Krylov and Safonov).
 -/
 
@@ -60,9 +63,9 @@ variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpa
   [FiniteDimensional ℝ E] [BorelSpace E] {mu : Measure E} [mu.IsAddHaarMeasure]
   {Omega : Opens E} {p : ENNReal} [Fact (1 ≤ p)]
 
-/-- **Strong solutions of Laplace's equation are weakly harmonic.** If the trace of the weak
-Hessian of `u ∈ W^{2,p}(Ω)` vanishes almost everywhere on an open set `U ⊆ Ω`, then `u` is weakly
-harmonic on `U`. -/
+/-- *Strong solutions of Laplace's equation are weakly harmonic.* If the trace of the weak Hessian
+of $`u \in W^{2,p}(\Omega)` vanishes almost everywhere on an open set $`U \subseteq \Omega`, then
+{lean}`u` is weakly harmonic on {lean}`U`. -/
 theorem weaklyHarmonicOn_value_of_trace_iteratedGradient_eq_zero (u : Wkp mu Omega p 2)
     {U : Opens E} (hU : U ≤ Omega)
     (hu : ∀ᵐ x ∂mu.restrict U, LinearMap.trace ℝ E (iteratedGradient 1 u x) = 0) :
@@ -78,9 +81,9 @@ theorem weaklyHarmonicOn_value_of_trace_iteratedGradient_eq_zero (u : Wkp mu Ome
   · simp [hx hxU]
   · simp [φ.zero_on_compl hxU]
 
-/-- **Strong solutions of Laplace's equation are harmonic.** If the trace of the weak Hessian of
-`u ∈ W^{2,p}(Ω)` vanishes almost everywhere on an open set `U ⊆ Ω`, then the precise
-representative of `u` is harmonic on `U`. -/
+/-- *Strong solutions of Laplace's equation are harmonic.* If the trace of the weak Hessian of
+$`u \in W^{2,p}(\Omega)` vanishes almost everywhere on an open set $`U \subseteq \Omega`, then the
+precise representative of {lean}`u` is harmonic on {lean}`U`. -/
 theorem harmonicOnNhd_preciseRepresentative_of_trace_iteratedGradient_eq_zero
     (u : Wkp mu Omega p 2) {U : Opens E} (hU : U ≤ Omega)
     (hu : ∀ᵐ x ∂mu.restrict U, LinearMap.trace ℝ E (iteratedGradient 1 u x) = 0) :
@@ -93,13 +96,14 @@ theorem harmonicOnNhd_preciseRepresentative_of_trace_iteratedGradient_eq_zero
   exact fun x hx ↦ (harmonicAt_congr_nhds
     (Filter.eventually_of_mem (U.isOpen.mem_nhds hx) heq)).2 (hv x hx)
 
-/-- **The interior Lipschitz estimate for strong solutions of Laplace's equation.** Let
-`B(x₀, 2 r) ⊆ Ω` and let `u ∈ W^{2,p}(Ω)` satisfy `Δu = tr D²u = 0` and `|u| ≤ M` almost
-everywhere on `B(x₀, 2 r)`. Then the precise representative of `u` is Lipschitz on `B(x₀, r)` with
-constant `2ⁿ n M / r`, where `n` is the dimension of `E`.
+/-- *The interior Lipschitz estimate for strong solutions of Laplace's equation.* Let
+$`B(x_0, 2 r) \subseteq \Omega` and let $`u \in W^{2,p}(\Omega)` satisfy
+$`\Delta u = \operatorname{tr} D^2 u = 0` and $`|u| \le M` almost everywhere on $`B(x_0, 2 r)`. Then
+the precise representative of {lean}`u` is Lipschitz on $`B(x_0, r)` with constant $`2^n n M / r`,
+where $`n` is the dimension of {lean}`E`.
 
-This is the Krylov–Safonov Hölder estimate for `∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu = f` with `a = I` and `f = 0`, with
-the exponent `α = 1`. -/
+This is the Krylov–Safonov Hölder estimate for $`\sum_{i,j} a^{ij} \partial_i \partial_j u = f` with
+$`a = I` and $`f = 0`, with the exponent $`\alpha = 1`. -/
 theorem lipschitzOnWith_preciseRepresentative_of_trace_iteratedGradient_eq_zero
     (u : Wkp mu Omega p 2) {x₀ : E} {r M : ℝ} (hΩ : ball x₀ (2 * r) ⊆ Omega)
     (hM : ∀ᵐ x ∂mu.restrict (ball x₀ (2 * r)), |value 2 u x| ≤ M)

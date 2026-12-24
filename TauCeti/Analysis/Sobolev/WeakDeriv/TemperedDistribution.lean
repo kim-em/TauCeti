@@ -10,36 +10,39 @@ public import TauCeti.Analysis.Sobolev.WeakDeriv.Iterated.Basic
 public import TauCeti.Analysis.Distribution.TemperedDistribution.TestFunction
 import TauCeti.Analysis.Distribution.SchwartzSpace.Deriv
 import TauCeti.Analysis.Distribution.TemperedDistribution.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak derivatives and tempered distributions
 
-For an `Lᵖ` function and an `L^q` candidate derivative, with `1 ≤ p, q ≤ ∞`, the weak
+For an $`L^p` function and an $`L^q` candidate derivative, with $`1 \le p, q \le \infty`, the weak
 directional derivative identity on the whole space is equivalent to equality of their tempered
 distributions after differentiation. The
 weak derivative is tested against real compactly supported functions; the tempered derivative
 is tested against complex Schwartz functions. Both notions therefore give the same derivative,
-without a smoothness or compact-support assumption on the `Lᵖ` functions.
+without a smoothness or compact-support assumption on the $`L^p` functions.
 
 This is the derivative bridge between domain Sobolev spaces and the Fourier description of
 whole-space Sobolev spaces. The measure may be any locally finite measure of temperate growth;
 the forward implication only requires temperate growth.
 
-A weak derivative bounded almost everywhere gives `L^∞` tempered directional derivatives
-(`TauCeti.HasWeakFDerivOn.exists_ae_eq_apply_and_lineDerivOp_eq`).
+A weak derivative bounded almost everywhere gives $`L^{\infty}` tempered directional derivatives
+({forward}`TauCeti.HasWeakFDerivOn.exists_ae_eq_apply_and_lineDerivOp_eq`).
 
-The same holds for iterated derivatives along any directions `v : Fin n → E`
-(`TauCeti.hasWeakIteratedLineDerivOn_iff_iteratedLineDerivOp_toTemperedDistribution_eq`): the
-iterated weak derivative of an `Lᵖ` function, when it lies in `L^q`, is its iterated tempered
+The same holds for iterated derivatives along any directions $`v : \operatorname{Fin}(n) \to E`
+({forward}`TauCeti.hasWeakIteratedLineDerivOn_iff_iteratedLineDerivOp_toTemperedDistribution_eq`):
+the iterated weak derivative of an $`L^p` function, when it lies in $`L^q`, is its iterated tempered
 derivative, and no intermediate derivative needs to exist.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, Section 5.2 (weak derivatives).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, Section 7.1.
+* L. C. Evans, _Partial Differential Equations_, Section 5.2 (weak derivatives).
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, Section 7.1.
 
-The formalization uses Mathlib's `MeasureTheory.Lp.toTemperedDistribution` and the real-test
-extensionality theorem `TemperedDistribution.ext_real`.
+The formalization uses Mathlib's {name}`MeasureTheory.Lp.toTemperedDistribution` and the real-test
+extensionality theorem {name}`TemperedDistribution.ext_real`.
 -/
 
 public section
@@ -56,8 +59,8 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℂ F] [CompleteSpace F]
   {μ : Measure E} [μ.HasTemperateGrowth] {p q : ENNReal} [Fact (1 ≤ p)] [Fact (1 ≤ q)]
 
-/-- Differentiating an `Lᵖ` function as a tempered distribution gives its weak directional
-derivative whenever that derivative is represented by an `L^q` function, `q ≥ 1`. -/
+/-- Differentiating an $`L^p` function as a tempered distribution gives its weak directional
+derivative whenever that derivative is represented by an $`L^q` function, $`q \ge 1`. -/
 theorem HasWeakLineDerivOn.lineDerivOp_toTemperedDistribution_eq
     {u : Lp F p μ} {u' : Lp F q μ} {v : E} (h : HasWeakLineDerivOn μ ⊤ u u' v) :
     ∂_{v} (Lp.toTemperedDistribution u) = Lp.toTemperedDistribution u' := by
@@ -75,10 +78,10 @@ theorem HasWeakLineDerivOn.lineDerivOp_toTemperedDistribution_eq
     neg_smul, integral_neg, Complex.coe_smul]
   exact neg_eq_iff_eq_neg.mpr hweak
 
-/-- If `u ∈ Lᵖ` has weak derivative `U ∈ L^q` on the whole space, then for every real-linear map
-`L` into a complex space the tempered derivative of `L ∘ u` in the direction `v` is the function
-`x ↦ L (U x v)`. For `L` a coordinate functional this computes the derivatives of the components
-of a real vector field. -/
+/-- If $`u \in L^p` has weak derivative $`U \in L^q` on the whole space, then for every real-linear
+map {lean}`L` into a complex space the tempered derivative of $`L \circ u` in the direction
+{lean}`v` is the function {lean}`fun x ↦ L (U x v)`. For {lean}`L` a coordinate functional this
+computes the derivatives of the components of a real vector field. -/
 theorem HasWeakFDerivOn.lineDerivOp_toTemperedDistribution_compLp_eq {G : Type*}
     [NormedAddCommGroup G] [NormedSpace ℝ G] {u : Lp G p μ} {U : E → E →L[ℝ] G}
     (hU : HasWeakFDerivOn μ ⊤ u U) (hUq : MemLp U q μ) (L : G →L[ℝ] F) (v : E) :
@@ -91,9 +94,9 @@ theorem HasWeakFDerivOn.lineDerivOp_toTemperedDistribution_compLp_eq {G : Type*}
     hUq.coeFn_toLp] with x hx hx'
   rw [hx, hx', ContinuousLinearMap.comp_apply, ContinuousLinearMap.apply_apply]
 
-/-- If `v ∈ Lᵖ` has a weak derivative `V` bounded by `L` almost everywhere, then for every
-direction `e` the function `x ↦ V x e` is an `L^∞` function of norm at most `L ‖e‖`, and it is the
-tempered derivative of `v` along `e`. -/
+/-- If $`v \in L^p` has a weak derivative {lean}`V` bounded by {lean}`L` almost everywhere, then for
+every direction {lean}`e` the function $`x \mapsto V x e` is an $`L^{\infty}` function of norm at
+most $`L \|e\|`, and it is the tempered derivative of {lean}`v` along {lean}`e`. -/
 theorem HasWeakFDerivOn.exists_ae_eq_apply_and_lineDerivOp_eq {v : E → F} {V : E → E →L[ℝ] F}
     {L : ℝ≥0} (hV : HasWeakFDerivOn μ ⊤ v V) (hv : MemLp v p μ) (hL : ∀ᵐ x ∂μ, ‖V x‖ ≤ L)
     (e : E) :
@@ -113,10 +116,10 @@ theorem HasWeakFDerivOn.exists_ae_eq_apply_and_lineDerivOp_eq {v : E → F} {V :
       (((hV.hasWeakLineDerivOn e).congr_ae (ae_restrict_of_ae hv.coeFn_toLp.symm)).congr_ae_deriv
         (ae_restrict_of_ae hVe.coeFn_toLp.symm))
 
-/-- **Iterated weak derivatives are iterated tempered derivatives.** Differentiating an `Lᵖ`
-function as a tempered distribution along the directions `v : Fin n → E` gives its iterated weak
-derivative along `v`, whenever that derivative is represented by an `L^q` function, `q ≥ 1`. No
-intermediate derivative is assumed to exist. -/
+/-- *Iterated weak derivatives are iterated tempered derivatives.* Differentiating an $`L^p`
+function as a tempered distribution along the directions {lean}`v : Fin n → E` gives its iterated
+weak derivative along {lean}`v`, whenever that derivative is represented by an $`L^q` function,
+$`q \ge 1`. No intermediate derivative is assumed to exist. -/
 theorem HasWeakIteratedLineDerivOn.iteratedLineDerivOp_toTemperedDistribution_eq {n : ℕ}
     {u : Lp F p μ} {u' : Lp F q μ} {v : Fin n → E} (h : HasWeakIteratedLineDerivOn μ ⊤ u u' v) :
     ∂^{v} (Lp.toTemperedDistribution u) = Lp.toTemperedDistribution u' := by
@@ -126,9 +129,9 @@ theorem HasWeakIteratedLineDerivOn.iteratedLineDerivOp_toTemperedDistribution_eq
   rw [Lp.iteratedLineDerivOp_toTemperedDistribution_apply_postcompCLM, hS φ]
   simp [smul_smul, ← mul_pow, Lp.toTemperedDistribution_apply]
 
-/-- If the iterated tempered derivative of an `Lᵖ` function along `v : Fin n → E` is represented by
-an `L^q` function, possibly with a different exponent, then the latter is its iterated weak
-derivative along `v` on the whole space. -/
+/-- If the iterated tempered derivative of an $`L^p` function along {lean}`v : Fin n → E` is
+represented by an $`L^q` function, possibly with a different exponent, then the latter is its
+iterated weak derivative along {lean}`v` on the whole space. -/
 theorem hasWeakIteratedLineDerivOn_of_iteratedLineDerivOp_toTemperedDistribution_eq {n : ℕ}
     {u : Lp F p μ} {u' : Lp F q μ} {v : Fin n → E}
     (h : ∂^{v} (Lp.toTemperedDistribution u) = Lp.toTemperedDistribution u') :
@@ -145,9 +148,9 @@ theorem hasWeakIteratedLineDerivOn_of_iteratedLineDerivOp_toTemperedDistribution
   rw [← heq, smul_smul, ← mul_pow]
   simp
 
-/-- For an `Lᵖ` function and an `L^q` candidate derivative, `1 ≤ p, q ≤ ∞`, iterated weak
-differentiation along `v : Fin n → E` on the whole space is exactly iterated differentiation of
-the associated tempered distributions. -/
+/-- For an $`L^p` function and an $`L^q` candidate derivative, $`1 \le p, q \le \infty`, iterated
+weak differentiation along {lean}`v : Fin n → E` on the whole space is exactly iterated
+differentiation of the associated tempered distributions. -/
 theorem hasWeakIteratedLineDerivOn_iff_iteratedLineDerivOp_toTemperedDistribution_eq {n : ℕ}
     (u : Lp F p μ) (u' : Lp F q μ) (v : Fin n → E) :
     HasWeakIteratedLineDerivOn μ ⊤ u u' v ↔
@@ -158,7 +161,7 @@ theorem hasWeakIteratedLineDerivOn_iff_iteratedLineDerivOp_toTemperedDistributio
 variable [IsLocallyFiniteMeasure μ]
 
 omit [FiniteDimensional ℝ E] in
-/-- If the tempered derivative of an `Lᵖ` function is represented by another `Lᵖ` function,
+/-- If the tempered derivative of an $`L^p` function is represented by another $`L^p` function,
 possibly with a different exponent, then the latter is its weak directional derivative on the
 whole space. -/
 theorem hasWeakLineDerivOn_of_lineDerivOp_toTemperedDistribution_eq
@@ -183,9 +186,9 @@ theorem hasWeakLineDerivOn_of_lineDerivOp_toTemperedDistribution_eq
     neg_smul, integral_neg, Complex.coe_smul] at heq
   exact neg_eq_iff_eq_neg.mp heq
 
-/-- For an `Lᵖ` function and an `L^q` candidate derivative, `1 ≤ p, q ≤ ∞`, weak differentiation
-on the whole space is exactly
-differentiation of the associated tempered distributions. -/
+/-- For an $`L^p` function and an $`L^q` candidate derivative, $`1 \le p, q \le \infty`, weak
+differentiation on the whole space is exactly differentiation of the associated tempered
+distributions. -/
 theorem hasWeakLineDerivOn_iff_lineDerivOp_toTemperedDistribution_eq
     (u : Lp F p μ) (u' : Lp F q μ) (v : E) :
     HasWeakLineDerivOn μ ⊤ u u' v ↔
@@ -193,7 +196,7 @@ theorem hasWeakLineDerivOn_iff_lineDerivOp_toTemperedDistribution_eq
   ⟨HasWeakLineDerivOn.lineDerivOp_toTemperedDistribution_eq,
     hasWeakLineDerivOn_of_lineDerivOp_toTemperedDistribution_eq⟩
 
-/-- A real-valued `Lᵖ` function has weak derivative `u'` exactly when the complexified
+/-- A real-valued $`L^p` function has weak derivative {lean}`u'` exactly when the complexified
 tempered distributions satisfy the derivative equation. This form applies to real Sobolev
 functions using Mathlib's complex Fourier transform. -/
 theorem hasWeakLineDerivOn_iff_lineDerivOp_toTemperedDistribution_ofReal_eq
@@ -223,10 +226,10 @@ theorem hasWeakLineDerivOn_iff_lineDerivOp_toTemperedDistribution_ofReal_eq
     · filter_upwards [hu'] with x hx
       simp [hx]
 
-/-- **Classical derivatives are distributional derivatives.** If a `C¹` function `f` agrees
-`μ`-almost everywhere with `u ∈ Lᵖ`, and its classical derivative in the direction `v` agrees
-`μ`-almost everywhere with `u' ∈ L^q`, then `∂_v u = u'` as tempered distributions, for any
-additive Haar measure `μ`. -/
+/-- *Classical derivatives are distributional derivatives.* If a $`C^1` function {lean}`f` agrees
+{lean}`μ`-almost everywhere with $`u \in L^p`, and its classical derivative in the direction
+{lean}`v` agrees {lean}`μ`-almost everywhere with $`u' \in L^q`, then $`\partial_v u = u'` as
+tempered distributions, for any additive Haar measure {lean}`μ`. -/
 theorem lineDerivOp_toTemperedDistribution_eq_of_contDiff [μ.IsAddHaarMeasure]
     {f : E → F} (hf : ContDiff ℝ 1 f) {u : Lp F p μ} {u' : Lp F q μ} {v : E}
     (huf : u =ᵐ[μ] f) (hu'f : u' =ᵐ[μ] fun x ↦ fderiv ℝ f x v) :
@@ -242,10 +245,11 @@ theorem lineDerivOp_toTemperedDistribution_eq_of_contDiff [μ.IsAddHaarMeasure]
       |>.congr_ae_deriv (by simpa only [Opens.coe_top, Measure.restrict_univ] using hu'f.symm)
   exact (hasWeakLineDerivOn_iff_lineDerivOp_toTemperedDistribution_eq u u' v).1 hline'
 
-/-- **Classical derivatives are distributional derivatives**, for real functions. If a real `C¹`
-function `f` agrees `μ`-almost everywhere with `u ∈ Lᵖ`, and its classical derivative in the
-direction `v` agrees `μ`-almost everywhere with `u' ∈ L^q`, then `∂_v u = u'` as complexified
-tempered distributions, for any additive Haar measure `μ`. -/
+/-- *Classical derivatives are distributional derivatives*, for real functions. If a real $`C^1`
+function {lean}`f` agrees {lean}`μ`-almost everywhere with $`u \in L^p`, and its classical
+derivative in the direction {lean}`v` agrees {lean}`μ`-almost everywhere with $`u' \in L^q`, then
+$`\partial_v u = u'` as complexified tempered distributions, for any additive Haar measure
+{lean}`μ`. -/
 theorem lineDerivOp_toTemperedDistribution_ofReal_eq_of_contDiff [μ.IsAddHaarMeasure]
     {f : E → ℝ} (hf : ContDiff ℝ 1 f) {u : Lp ℝ p μ} {u' : Lp ℝ q μ} {v : E}
     (huf : u =ᵐ[μ] f) (hu'f : u' =ᵐ[μ] fun x ↦ fderiv ℝ f x v) :

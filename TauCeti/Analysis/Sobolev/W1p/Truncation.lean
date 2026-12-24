@@ -11,48 +11,53 @@ public import TauCeti.Analysis.Sobolev.W1p.LevelSet
 public import TauCeti.MeasureTheory.Function.Lp.Order
 public import TauCeti.MeasureTheory.Function.UnifTight
 import Mathlib.Analysis.Calculus.Deriv.Inv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of positive truncation
 
-For `1 ≤ p < ∞` and `0 ≤ k`, the truncation `u ↦ (u - k)⁺` is continuous in
-`W^{1,p}(Ω)` and preserves `W^{1,p}_0(Ω)`. Neither assertion requires boundedness or
-boundary regularity of `Ω`.
+For $`1 \le p < \infty` and $`0 \le k`, the truncation $`u \mapsto (u - k)^+` is continuous in
+$`W^{1,p}(\Omega)` and preserves $`W^{1,p}_0(\Omega)`. Neither assertion requires boundedness or
+boundary regularity of $`\Omega`.
 
 Positive parts of functions with zero boundary values are therefore admissible Sobolev test
 functions. In particular, this applies to the difference of two functions with the same
 Dirichlet boundary data, as needed in weak comparison arguments.
 
-* `TauCeti.W1p.continuous_posPartAbove`: continuity in the full Sobolev norm.
-* `TauCeti.W1p.posPartAbove_mem_w1p0Submodule`: preservation of the homogeneous Dirichlet
+* {forward}`TauCeti.W1p.continuous_posPartAbove`: continuity in the full Sobolev norm.
+* {forward}`TauCeti.W1p.posPartAbove_mem_w1p0Submodule`: preservation of the homogeneous Dirichlet
   condition.
-* `TauCeti.W1p.posPart_sub_mem_w1p0Submodule`: lowering `u ∈ W^{1,p}_0(Ω)` by a nonnegative
-  `v ∈ W^{1,p}(Ω)` keeps `(u - v)⁺` in `W^{1,p}_0(Ω)`.
-* `TauCeti.W1p.value_posPart_sub_posPart_sub_smul_ae`,
-  `TauCeti.W1p.gradient_posPart_sub_posPart_sub_smul_eq_zero_ae`: the truncation
-  `min(u⁺, c v) = u⁺ - (u⁺ - c v)⁺` and the vanishing of its gradient where `u ≤ 0`.
-* `TauCeti.W1p.mem_w1p0Submodule_of_nonneg_of_le`: a function between `0` and an element of
-  `W^{1,p}_0(Ω)` lies in `W^{1,p}_0(Ω)`.
-* `TauCeti.W1p.posPartAbove_mem_w1p0Submodule_of_le`: a boundary bound `u ≤ k` on `∂Ω`, expressed
-  by `(u - k)⁺ ∈ W^{1,p}_0(Ω)`, persists at every higher level.
-* `TauCeti.W1p.posPartAbove_mem_w1p0Submodule_of_sub_mem`: if `u - g ∈ W^{1,p}_0(Ω)` and `g ≤ k`,
-  then `(u - k)⁺ ∈ W^{1,p}_0(Ω)`.
-* `TauCeti.W1p.posPart_sub_mem_w1p0Submodule_of_le`: if `v - g ∈ W^{1,p}_0(Ω)` and
-  `b ≤ g` almost everywhere, then `(b - v)⁺ ∈ W^{1,p}_0(Ω)`.
-* `TauCeti.W1p.contDiffComp_mem_w1p0Submodule`: a Lipschitz `C¹` function `F` with `F 0 = 0` maps
-  `W^{1,p}_0(Ω)` into itself.
-* `TauCeti.W1p.exists_mem_w1p0Submodule_value_eq_sq_div`: the truncated squares
-  `v² / (1 + t v²)` of a nonnegative `v ∈ W^{1,p}_0(Ω)` lie in `W^{1,p}_0(Ω)`.
-* `TauCeti.W1p.norm_posPartAbove_le`: truncation does not increase the Sobolev norm.
-* `TauCeti.W1p0.posPartAbove`: truncation above `k ≥ 0` as a map of `W^{1,p}_0(Ω)` to itself, with
-  its value `TauCeti.W1p0.valueL_posPartAbove`, continuity `TauCeti.W1p0.continuous_posPartAbove`
-  and norm bound `TauCeti.W1p0.norm_posPartAbove_le`; at the level `0` it is `TauCeti.W1p0.posPart`
-  (`TauCeti.W1p0.posPartAbove_zero`).
-* `TauCeti.W1p0.posPart`: the positive part as a map of `W^{1,p}_0(Ω)` to itself, with its value
-  `TauCeti.W1p0.valueL_posPart`, continuity `TauCeti.W1p0.continuous_posPart` and norm bound
-  `TauCeti.W1p0.norm_posPart_le`.
+* {forward}`TauCeti.W1p.posPart_sub_mem_w1p0Submodule`: lowering $`u \in W^{1,p}_0(\Omega)` by a
+  nonnegative $`v \in W^{1,p}(\Omega)` keeps $`(u - v)^+` in $`W^{1,p}_0(\Omega)`.
+* {forward}`TauCeti.W1p.value_posPart_sub_posPart_sub_smul_ae`,
+  {forward}`TauCeti.W1p.gradient_posPart_sub_posPart_sub_smul_eq_zero_ae`: the truncation
+  $`\min(u^+, c v) = u^+ - (u^+ - c v)^+` and the vanishing of its gradient where $`u \le 0`.
+* {forward}`TauCeti.W1p.mem_w1p0Submodule_of_nonneg_of_le`: a function between $`0` and an element
+  of $`W^{1,p}_0(\Omega)` lies in $`W^{1,p}_0(\Omega)`.
+* {forward}`TauCeti.W1p.posPartAbove_mem_w1p0Submodule_of_le`: a boundary bound $`u \le k` on
+  $`\partial\Omega`, expressed by $`(u - k)^+ \in W^{1,p}_0(\Omega)`, persists at every higher
+  level.
+* {forward}`TauCeti.W1p.posPartAbove_mem_w1p0Submodule_of_sub_mem`: if
+  $`u - g \in W^{1,p}_0(\Omega)` and $`g \le k`, then $`(u - k)^+ \in W^{1,p}_0(\Omega)`.
+* {forward}`TauCeti.W1p.posPart_sub_mem_w1p0Submodule_of_le`: if $`v - g \in W^{1,p}_0(\Omega)` and
+  $`b \le g` almost everywhere, then $`(b - v)^+ \in W^{1,p}_0(\Omega)`.
+* {forward}`TauCeti.W1p.contDiffComp_mem_w1p0Submodule`: a Lipschitz $`C^1` function $`F` with
+  $`F(0) = 0` maps $`W^{1,p}_0(\Omega)` into itself.
+* {forward}`TauCeti.W1p.exists_mem_w1p0Submodule_value_eq_sq_div`: the truncated squares
+  $`v^2 / (1 + t v^2)` of a nonnegative $`v \in W^{1,p}_0(\Omega)` lie in $`W^{1,p}_0(\Omega)`.
+* {forward}`TauCeti.W1p.norm_posPartAbove_le`: truncation does not increase the Sobolev norm.
+* {forward}`TauCeti.W1p0.posPartAbove`: truncation above $`k \ge 0` as a map of $`W^{1,p}_0(\Omega)`
+  to itself, with its value {forward}`TauCeti.W1p0.valueL_posPartAbove`, continuity
+  {forward}`TauCeti.W1p0.continuous_posPartAbove` and norm bound
+  {forward}`TauCeti.W1p0.norm_posPartAbove_le`; at the level $`0` it is
+  {forward}`TauCeti.W1p0.posPart` ({forward}`TauCeti.W1p0.posPartAbove_zero`).
+* {forward}`TauCeti.W1p0.posPart`: the positive part as a map of $`W^{1,p}_0(\Omega)` to itself,
+  with its value {forward}`TauCeti.W1p0.valueL_posPart`, continuity
+  {forward}`TauCeti.W1p0.continuous_posPart` and norm bound {forward}`TauCeti.W1p0.norm_posPart_le`.
 
-The corresponding positive-part results are the special case `k = 0`.
+The corresponding positive-part results are the special case $`k = 0`.
 -/
 
 public section
@@ -232,9 +237,10 @@ theorem W1p.posPart_mem_w1p0Submodule (hp : p ≠ ∞) {u : W1p mu Omega p}
   simpa only [W1p.posPartAbove_zero] using
     W1p.posPartAbove_mem_w1p0Submodule hp (le_refl 0) hu
 
-/-- **Lowering a zero-boundary function keeps its positive part zero on the boundary.** If
-`u ∈ W^{1,p}_0(Ω)` and `v ∈ W^{1,p}(Ω)` is nonnegative almost everywhere, then
-`(u - v)⁺ ∈ W^{1,p}_0(Ω)`, whatever the boundary behaviour of `v`: `0 ≤ (u - v)⁺ ≤ u⁺`. -/
+/-- *Lowering a zero-boundary function keeps its positive part zero on the boundary.* If
+$`u \in W^{1,p}_0(\Omega)` and $`v \in W^{1,p}(\Omega)` is nonnegative almost everywhere, then
+$`(u - v)^+ \in W^{1,p}_0(\Omega)`, whatever the boundary behaviour of {lean}`v`:
+$`0 \le (u - v)^+ \le u^+`. -/
 theorem W1p.posPart_sub_mem_w1p0Submodule (hp : p ≠ ∞) {u v : W1p mu Omega p}
     (hu : u ∈ w1p0Submodule mu Omega p) (hv : ∀ᵐ x ∂mu.restrict Omega, 0 ≤ W1p.value v x) :
     W1p.posPart hp (u - v) ∈ w1p0Submodule mu Omega p := by
@@ -250,8 +256,8 @@ theorem W1p.posPart_sub_mem_w1p0Submodule (hp : p ≠ ∞) {u v : W1p mu Omega p
     W1p.value_ofTestFunctionₗ, hphi, image_eq_zero_of_notMem_tsupport hxK, zero_sub]
   exact max_eq_right (neg_nonpos.2 hvx)
 
-/-- If `v` has the boundary values of `g` and `b ≤ g` almost everywhere on the domain,
-then `(b - v)⁺` has zero boundary values. -/
+/-- If {lean}`v` has the boundary values of {lean}`g` and $`b \le g` almost everywhere on the
+domain, then $`(b - v)^+` has zero boundary values. -/
 theorem W1p.posPart_sub_mem_w1p0Submodule_of_le (hp : p ≠ ∞) {b v g : W1p mu Omega p}
     (hvg : v - g ∈ w1p0Submodule mu Omega p)
     (hbg : W1p.value b ≤ᵐ[mu.restrict Omega] W1p.value g) :
@@ -266,9 +272,9 @@ theorem W1p.posPart_sub_mem_w1p0Submodule_of_le (hp : p ≠ ∞) {b v g : W1p mu
   rw [show b - v = (g - v) - (g - b) by abel]
   exact W1p.posPart_sub_mem_w1p0Submodule hp hgv hgb
 
-/-- **Functions squeezed below a zero-boundary function have zero boundary values.** If
-`u ∈ W^{1,p}_0(Ω)` and `v ∈ W^{1,p}(Ω)` satisfy `0 ≤ v ≤ u` almost everywhere, then
-`v ∈ W^{1,p}_0(Ω)`, since `v = u - (u - v)⁺`. -/
+/-- *Functions squeezed below a zero-boundary function have zero boundary values.* If
+$`u \in W^{1,p}_0(\Omega)` and $`v \in W^{1,p}(\Omega)` satisfy $`0 \le v \le u` almost everywhere,
+then $`v \in W^{1,p}_0(\Omega)`, since $`v = u - (u - v)^+`. -/
 theorem W1p.mem_w1p0Submodule_of_nonneg_of_le (hp : p ≠ ∞) {u v : W1p mu Omega p}
     (hu : u ∈ w1p0Submodule mu Omega p) (hv : ∀ᵐ x ∂mu.restrict Omega, 0 ≤ W1p.value v x)
     (hvu : ∀ᵐ x ∂mu.restrict Omega, W1p.value v x ≤ W1p.value u x) :
@@ -283,8 +289,8 @@ theorem W1p.mem_w1p0Submodule_of_nonneg_of_le (hp : p ≠ ∞) {u v : W1p mu Ome
   exact (w1p0Submodule mu Omega p).toSubmodule.sub_mem hu
     (W1p.posPart_sub_mem_w1p0Submodule hp hu hv)
 
-/-- **The truncation `min(u⁺, c v)`.** The function `u⁺ - (u⁺ - c v)⁺` has value
-`min(u⁺, c v)` almost everywhere. -/
+/-- *The truncation $`\min(u^+, c v)`.* The function $`u^+ - (u^+ - c v)^+` has value
+$`\min(u^+, c v)` almost everywhere. -/
 theorem W1p.value_posPart_sub_posPart_sub_smul_ae (hp : p ≠ ∞) (u v : W1p mu Omega p) (c : ℝ) :
     ∀ᵐ x ∂mu.restrict Omega, W1p.value (W1p.posPart hp u -
       W1p.posPart hp (W1p.posPart hp u - c • v)) x =
@@ -299,8 +305,8 @@ theorem W1p.value_posPart_sub_posPart_sub_smul_ae (hp : p ≠ ∞) (u v : W1p mu
   · rw [min_eq_left hle, max_eq_right (sub_nonpos.2 hle), sub_zero]
   · rw [min_eq_right hle, max_eq_left (sub_nonneg.2 hle), sub_sub_cancel]
 
-/-- **The truncation `min(u⁺, c v)` is constant where `u ≤ 0`.** If `c v ≥ 0`, the weak gradient
-of `u⁺ - (u⁺ - c v)⁺` vanishes almost everywhere on `{u ≤ 0}`. -/
+/-- *The truncation $`\min(u^+, c v)` is constant where $`u \le 0`.* If $`c v \ge 0`, the weak
+gradient of $`u^+ - (u^+ - c v)^+` vanishes almost everywhere on $`\{u \le 0\}`. -/
 theorem W1p.gradient_posPart_sub_posPart_sub_smul_eq_zero_ae (hp : p ≠ ∞)
     (u v : W1p mu Omega p) {c : ℝ} (hcv : ∀ᵐ x ∂mu.restrict Omega, 0 ≤ c * W1p.value v x) :
     ∀ᵐ x ∂mu.restrict Omega, W1p.value u x ≤ 0 → W1p.gradient (W1p.posPart hp u -
@@ -317,8 +323,9 @@ theorem W1p.gradient_posPart_sub_posPart_sub_smul_eq_zero_ae (hp : p ≠ ∞)
       (by rw [mem_ofPred_eq, h4, Pi.sub_apply, hup, h6, Pi.smul_apply, smul_eq_mul, not_lt]
           linarith), sub_zero]
 
-/-- If `(u - k)⁺` satisfies the homogeneous Dirichlet boundary condition, then so does
-`(u - l)⁺` at every higher level `l ≥ k`: boundary values at most `k` are at most `l`. -/
+/-- If $`(u - k)^+` satisfies the homogeneous Dirichlet boundary condition, then so does
+$`(u - l)^+` at every higher level $`l \ge k`: boundary values at most {lean}`k` are at most
+{lean}`l`. -/
 theorem W1p.posPartAbove_mem_w1p0Submodule_of_le (hp : p ≠ ∞) {k l : ℝ} (hk : 0 ≤ k)
     (hkl : k ≤ l) {u : W1p mu Omega p}
     (hu : W1p.posPartAbove hp hk u ∈ w1p0Submodule mu Omega p) :
@@ -327,10 +334,10 @@ theorem W1p.posPartAbove_mem_w1p0Submodule_of_le (hp : p ≠ ∞) {k l : ℝ} (h
   rw [W1p.posPartAbove_posPartAbove] at h
   simpa only [add_sub_cancel] using h
 
-/-- **Boundary bounds from boundary data.** If `u - g ∈ W^{1,p}_0(Ω)`, so that `u` has the
-boundary values of `g`, and `g ≤ k` almost everywhere on `Ω` for a level `k ≥ 0`, then
-`(u - k)⁺ ∈ W^{1,p}_0(Ω)`: the boundary values of `u` are at most `k`, since
-`0 ≤ (u - k)⁺ ≤ (u - g)⁺`. -/
+/-- *Boundary bounds from boundary data.* If $`u - g \in W^{1,p}_0(\Omega)`, so that {lean}`u` has
+the boundary values of {lean}`g`, and $`g \le k` almost everywhere on $`\Omega` for a level
+$`k \ge 0`, then $`(u - k)^+ \in W^{1,p}_0(\Omega)`: the boundary values of {lean}`u` are at most
+{lean}`k`, since $`0 \le (u - k)^+ \le (u - g)^+`. -/
 theorem W1p.posPartAbove_mem_w1p0Submodule_of_sub_mem (hp : p ≠ ∞) {k : ℝ} (hk : 0 ≤ k)
     {u g : W1p mu Omega p} (hug : u - g ∈ w1p0Submodule mu Omega p)
     (hg : ∀ᵐ x ∂mu.restrict Omega, W1p.value g x ≤ k) :
@@ -342,9 +349,9 @@ theorem W1p.posPartAbove_mem_w1p0Submodule_of_sub_mem (hp : p ≠ ∞) {k : ℝ}
   rw [h₁, W1p.value_posPart, h₂, h₃, Pi.sub_apply]
   exact max_le_max (by linarith) le_rfl
 
-/-- If `F` is a Lipschitz `C¹` function with
-`F 0 = 0` and `0 ≤ F s ≤ C s` for `s ≥ 0`, and `v ∈ W^{1,p}_0(Ω)` is nonnegative, then
-`F ∘ v ∈ W^{1,p}_0(Ω)`, since it lies between `0` and `C v`. -/
+/-- If {lean}`F` is a Lipschitz $`C^1` function with {lean}`F 0 = 0` and $`0 \le F s \le C s` for
+$`s \ge 0`, and $`v \in W^{1,p}_0(\Omega)` is nonnegative, then $`F \circ v \in W^{1,p}_0(\Omega)`,
+since it lies between $`0` and $`C v`. -/
 private theorem W1p.contDiffComp_mem_w1p0Submodule_of_nonneg (hp : p ≠ ∞) {F : ℝ → ℝ} {M : NNReal}
     (hF : ContDiff ℝ 1 F) (hM : ∀ s, ‖deriv F s‖₊ ≤ M) (hF0 : F 0 = 0) {C : ℝ}
     (hFnonneg : ∀ s, 0 ≤ s → 0 ≤ F s) (hFle : ∀ s, 0 ≤ s → F s ≤ C * s)
@@ -361,9 +368,9 @@ private theorem W1p.contDiffComp_mem_w1p0Submodule_of_nonneg (hp : p ≠ ∞) {F
     rw [hx, hsx, Pi.smul_apply, smul_eq_mul]
     exact hFle _ hs
 
-/-- A Lipschitz `C¹` function `G` with `G 0 = 0` maps a nonnegative `v ∈ W^{1,p}_0(Ω)` into
-`W^{1,p}_0(Ω)`: `G ∘ v = H ∘ v - M v` with `H s = M s + G s`, which lies between `0` and `2 M s`
-for `s ≥ 0`. -/
+/-- A Lipschitz $`C^1` function {lean}`G` with {lean}`G 0 = 0` maps a nonnegative
+$`v \in W^{1,p}_0(\Omega)` into $`W^{1,p}_0(\Omega)`: $`G \circ v = H \circ v - M v` with
+$`H(s) = M s + G(s)`, which lies between $`0` and $`2 M s` for $`s \ge 0`. -/
 private theorem W1p.contDiffComp_mem_w1p0Submodule_of_ae_nonneg (hp : p ≠ ∞) {G : ℝ → ℝ}
     {M : NNReal} (hG : ContDiff ℝ 1 G) (hGM : ∀ s, ‖deriv G s‖₊ ≤ M) (hG0 : G 0 = 0)
     {v : W1p mu Omega p} (hv : v ∈ w1p0Submodule mu Omega p)
@@ -406,9 +413,9 @@ private theorem W1p.contDiffComp_mem_w1p0Submodule_of_ae_nonneg (hp : p ≠ ∞)
   exact (w1p0Submodule mu Omega p).toSubmodule.sub_mem hmem
     ((w1p0Submodule mu Omega p).toSubmodule.smul_mem _ hv)
 
-/-- **Composition preserves zero boundary values.** For `1 ≤ p < ∞`, a Lipschitz `C¹` function
-`F` with `F 0 = 0` maps `W^{1,p}_0(Ω)` into itself: `F ∘ u ∈ W^{1,p}_0(Ω)` for every
-`u ∈ W^{1,p}_0(Ω)`. -/
+/-- *Composition preserves zero boundary values.* For $`1 \le p < \infty`, a Lipschitz $`C^1`
+function {lean}`F` with {lean}`F 0 = 0` maps $`W^{1,p}_0(\Omega)` into itself:
+$`F \circ u \in W^{1,p}_0(\Omega)` for every $`u \in W^{1,p}_0(\Omega)`. -/
 theorem W1p.contDiffComp_mem_w1p0Submodule (hp : p ≠ ∞) {F : ℝ → ℝ} {M : NNReal}
     (hF : ContDiff ℝ 1 F) (hM : ∀ s, ‖deriv F s‖₊ ≤ M) (hF0 : F 0 = 0) {u : W1p mu Omega p}
     (hu : u ∈ w1p0Submodule mu Omega p) :
@@ -444,9 +451,10 @@ theorem W1p.contDiffComp_mem_w1p0Submodule (hp : p ≠ ∞) {F : ℝ → ℝ} {M
     (W1p.contDiffComp_mem_w1p0Submodule_of_ae_nonneg hp hG hGM hG0
       (W1p.posPart_mem_w1p0Submodule hp hneg) (W1p.value_posPart_nonneg_ae hp (-u)))
 
-/-- **Truncated squares.** For `t > 0` and a nonnegative `v ∈ W^{1,p}_0(Ω)`, the truncated
-square `v² / (1 + t v²)` lies in `W^{1,p}_0(Ω)`, with gradient `2 v ∇v / (1 + t v²)²`. Unlike `v²`,
-it is a Lipschitz function of `v`, and it lies below `(1 + 1 / t) v`. -/
+/-- *Truncated squares.* For $`t > 0` and a nonnegative $`v \in W^{1,p}_0(\Omega)`, the truncated
+square $`v^2 / (1 + t v^2)` lies in $`W^{1,p}_0(\Omega)`, with gradient
+$`2 v \nabla v / (1 + t v^2)^2`. Unlike $`v^2`, it is a Lipschitz function of {lean}`v`, and it lies
+below $`(1 + 1 / t) v`. -/
 theorem W1p.exists_mem_w1p0Submodule_value_eq_sq_div (hp : p ≠ ∞) {t : ℝ} (ht0 : 0 < t)
     {v : W1p mu Omega p} (hv : v ∈ w1p0Submodule mu Omega p)
     (hv0 : ∀ᵐ x ∂mu.restrict Omega, 0 ≤ W1p.value v x) :
@@ -494,40 +502,41 @@ theorem W1p.exists_mem_w1p0Submodule_value_eq_sq_div (hp : p ≠ ∞) {t : ℝ} 
   · filter_upwards [W1p.gradient_contDiffComp_ae hp hFc hM hF0 v] with x hx
     rw [hx, hderiv]
 
-/-! ### Truncations on `W^{1,p}_0(Ω)` -/
+/-! ## Truncations on $`W^{1,p}_0(\Omega)` -/
 
-/-- **Truncation above a level `k ≥ 0` on `W^{1,p}_0(Ω)`**: for `1 ≤ p < ∞`, the truncation
-`(u - k)⁺` of a zero-boundary Sobolev function again has zero boundary values
-(`TauCeti.W1p.posPartAbove_mem_w1p0Submodule`). -/
+/-- *Truncation above a level $`k \ge 0` on $`W^{1,p}_0(\Omega)`*: for $`1 \le p < \infty`, the
+truncation $`(u - k)^+` of a zero-boundary Sobolev function again has zero boundary values
+({name}`TauCeti.W1p.posPartAbove_mem_w1p0Submodule`). -/
 def W1p0.posPartAbove (hp : p ≠ ∞) {k : ℝ} (hk : 0 ≤ k) (u : W1p0 mu Omega p) :
     W1p0 mu Omega p :=
   ⟨W1p.posPartAbove hp hk u, W1p.posPartAbove_mem_w1p0Submodule hp hk u.property⟩
 
-/-- As an element of `W^{1,p}(Ω)`, the truncation on `W^{1,p}_0(Ω)` is
-`TauCeti.W1p.posPartAbove`. -/
+/-- As an element of $`W^{1,p}(\Omega)`, the truncation on $`W^{1,p}_0(\Omega)` is
+{name}`TauCeti.W1p.posPartAbove`. -/
 @[simp]
 theorem W1p0.coe_posPartAbove (hp : p ≠ ∞) {k : ℝ} (hk : 0 ≤ k) (u : W1p0 mu Omega p) :
     (W1p0.posPartAbove hp hk u : W1p mu Omega p) = W1p.posPartAbove hp hk u :=
   (rfl)
 
-/-- The value of `(u - k)⁺` is the `Lᵖ` truncation of the value of `u` above `k`. -/
+/-- The value of $`(u - k)^+` is the $`L^p` truncation of the value of {lean}`u` above {lean}`k`. -/
 theorem W1p0.valueL_posPartAbove (hp : p ≠ ∞) {k : ℝ} (hk : 0 ≤ k) (u : W1p0 mu Omega p) :
     W1p0.valueL (W1p0.posPartAbove hp hk u) = Lp.posPartAbove hk (W1p0.valueL u) := by
   simp only [W1p0.valueL_apply, W1p0.coe_posPartAbove, W1p.value_posPartAbove]
 
-/-- Truncation above a nonnegative level is continuous on `W^{1,p}_0(Ω)` for finite exponents. -/
+/-- Truncation above a nonnegative level is continuous on $`W^{1,p}_0(\Omega)` for finite exponents.
+-/
 theorem W1p0.continuous_posPartAbove (hp : p ≠ ∞) {k : ℝ} (hk : 0 ≤ k) :
     Continuous (W1p0.posPartAbove (mu := mu) (Omega := Omega) hp hk) :=
   ((W1p.continuous_posPartAbove hp hk).comp continuous_subtypeVal).subtype_mk _
 
-/-- Truncation above a nonnegative level does not increase the norm of `W^{1,p}_0(Ω)`. -/
+/-- Truncation above a nonnegative level does not increase the norm of $`W^{1,p}_0(\Omega)`. -/
 theorem W1p0.norm_posPartAbove_le (hp : p ≠ ∞) {k : ℝ} (hk : 0 ≤ k) (u : W1p0 mu Omega p) :
     ‖W1p0.posPartAbove hp hk u‖ ≤ ‖u‖ :=
   W1p.norm_posPartAbove_le hp hk (u : W1p mu Omega p)
 
-/-- **The positive part on `W^{1,p}_0(Ω)`**: for `1 ≤ p < ∞`, the positive part `u⁺` of a
-zero-boundary Sobolev function again has zero boundary values
-(`TauCeti.W1p.posPart_mem_w1p0Submodule`). -/
+/-- *The positive part on $`W^{1,p}_0(\Omega)`*: for $`1 \le p < \infty`, the positive part $`u^+`
+of a zero-boundary Sobolev function again has zero boundary values
+({name}`TauCeti.W1p.posPart_mem_w1p0Submodule`). -/
 def W1p0.posPart (hp : p ≠ ∞) (u : W1p0 mu Omega p) : W1p0 mu Omega p :=
   ⟨W1p.posPart hp u, W1p.posPart_mem_w1p0Submodule hp u.property⟩
 
@@ -536,22 +545,22 @@ theorem W1p0.coe_posPart (hp : p ≠ ∞) (u : W1p0 mu Omega p) :
     (W1p0.posPart hp u : W1p mu Omega p) = W1p.posPart hp u :=
   (rfl)
 
-/-- The value of `u⁺` is the `Lᵖ` positive part of the value of `u`. -/
+/-- The value of $`u^+` is the $`L^p` positive part of the value of {lean}`u`. -/
 theorem W1p0.valueL_posPart (hp : p ≠ ∞) (u : W1p0 mu Omega p) :
     W1p0.valueL (W1p0.posPart hp u) = Lp.posPart (W1p0.valueL u) := by
   simp only [W1p0.valueL_apply, W1p0.coe_posPart, W1p.value_posPart]
 
-/-- Taking the positive part is continuous on `W^{1,p}_0(Ω)` for finite exponents. -/
+/-- Taking the positive part is continuous on $`W^{1,p}_0(\Omega)` for finite exponents. -/
 theorem W1p0.continuous_posPart (hp : p ≠ ∞) :
     Continuous (W1p0.posPart (mu := mu) (Omega := Omega) hp) :=
   ((W1p.continuous_posPart hp).comp continuous_subtypeVal).subtype_mk _
 
-/-- Taking the positive part does not increase the norm of `W^{1,p}_0(Ω)`. -/
+/-- Taking the positive part does not increase the norm of $`W^{1,p}_0(\Omega)`. -/
 theorem W1p0.norm_posPart_le (hp : p ≠ ∞) (u : W1p0 mu Omega p) :
     ‖W1p0.posPart hp u‖ ≤ ‖u‖ :=
   W1p.norm_posPart_le hp (u : W1p mu Omega p)
 
-/-- At the level `0`, truncation on `W^{1,p}_0(Ω)` is the positive part. -/
+/-- At the level $`0`, truncation on $`W^{1,p}_0(\Omega)` is the positive part. -/
 @[simp]
 theorem W1p0.posPartAbove_zero (hp : p ≠ ∞) (u : W1p0 mu Omega p) :
     W1p0.posPartAbove hp le_rfl u = W1p0.posPart hp u :=

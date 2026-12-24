@@ -12,6 +12,9 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
 import Mathlib.MeasureTheory.Measure.Support
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.Function.Lp.LIntegralRpow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Poincaré estimates with transverse linear boundary conditions
@@ -22,12 +25,12 @@ vertical slices gives a Poincaré estimate on the infinite strip. Unlike a zero-
 estimate, this allows both endpoint values to be nonzero.
 
 The analytic step is the usual fundamental-theorem-of-calculus proof of the Poincaré
-inequality (see L. C. Evans, *Partial Differential Equations*, Chapter 5), followed by
+inequality (see L. C. Evans, _Partial Differential Equations_, Chapter 5), followed by
 Cauchy–Schwarz. It uses Mathlib's
-`eNorm_sub_le_lintegral_deriv_of_contDiffOn_Icc` and
-`TauCeti.rpow_lintegral_le_measure_univ_rpow_mul`, in the extended-valued form
-`TauCeti.eNorm_sub_sq_le_lintegral_eNorm_deriv_sq`, the case `r = 2` of the bound
-`TauCeti.eNorm_sub_rpow_le_lintegral_eNorm_deriv_rpow` for every exponent `r ≥ 1`.
+{name}`eNorm_sub_le_lintegral_deriv_of_contDiffOn_Icc` and
+{name}`TauCeti.rpow_lintegral_le_measure_univ_rpow_mul`, in the extended-valued form
+{forward}`TauCeti.eNorm_sub_sq_le_lintegral_eNorm_deriv_sq`, the case $`r = 2` of the bound
+{forward}`TauCeti.eNorm_sub_rpow_le_lintegral_eNorm_deriv_rpow` for every exponent $`r \ge 1`.
 The additional endpoint estimate comes from the bounded-below property of the injective
 subtraction map on the product of the subspaces.
 -/
@@ -41,9 +44,9 @@ open scoped ENNReal
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- On a closed interval, the `r`-th power of the extended displacement between two times of a
-continuously differentiable path, `1 ≤ r`, is bounded by `(b - a)^{r - 1}` times the integral of
-the `r`-th power of its speed. -/
+/-- On a closed interval, the {lean}`r`-th power of the extended displacement between two times of a
+continuously differentiable path, $`1 \le r`, is bounded by $`(b - a)^{r - 1}` times the integral of
+the {lean}`r`-th power of its speed. -/
 theorem eNorm_sub_rpow_le_lintegral_eNorm_deriv_rpow {v : ℝ → V} {a b s t r : ℝ} (hr : 1 ≤ r)
     (hv : ContDiffOn ℝ 1 v (Icc a b)) (hs : s ∈ Icc a b) (ht : t ∈ Icc a b) :
     ‖v t - v s‖ₑ ^ r ≤ ENNReal.ofReal (b - a) ^ (r - 1) * ∫⁻ u in Icc a b, ‖deriv v u‖ₑ ^ r := by

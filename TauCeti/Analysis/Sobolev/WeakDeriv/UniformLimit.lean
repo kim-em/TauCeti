@@ -11,49 +11,55 @@ import TauCeti.Analysis.Distribution.TestFunction.Approximation
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.Integral.Bochner.Basic
 import TauCeti.MeasureTheory.Integral.Bochner.Convergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak convergence of derivatives along locally uniform limits
 
-Let `uᵢ` be `C¹` maps on an open subset `Ω` of a finite-dimensional real normed space, converging
-locally uniformly on `Ω` to a map `v`, and suppose that their derivatives are eventually bounded on
-every compact subset of `Ω`. This is the situation produced by Arzelà–Ascoli arguments, for
-instance by Gromov compactness for pseudoholomorphic curves away from the bubbling points. The
-derivatives need not converge pointwise, but:
+Let $`u_i` be $`C^1` maps on an open subset $`\Omega` of a finite-dimensional real normed space,
+converging locally uniformly on $`\Omega` to a map $`v`, and suppose that their derivatives are
+eventually bounded on every compact subset of $`\Omega`. This is the situation produced by
+Arzelà–Ascoli arguments, for instance by Gromov compactness for pseudoholomorphic curves away from
+the bubbling points. The derivatives need not converge pointwise, but:
 
-* the limit is locally Lipschitz on `Ω`, with derivative bounded on every compact subset of `Ω`
-  (`TauCeti.locallyLipschitzOn_of_tendsto` and `TauCeti.exists_forall_norm_fderiv_le_of_tendsto`
-  in `TauCeti.Analysis.Calculus.FDeriv.LipschitzLimit`);
-* the derivatives converge to the derivative of the limit in the sense of distributions, as soon
-  as the limit is locally Lipschitz: for every test function `φ` on `Ω` and every direction `w`,
-  `∫ φ • ∂_w uᵢ → ∫ φ • ∂_w v`
-  (`TauCeti.tendsto_integral_testFunction_smul_fderiv_apply_of_tendstoLocallyUniformlyOn`);
-* the derivatives converge weakly to the derivative of the limit: for every continuous weight `a`
-  with compact support in `Ω` and every direction `w`, `∫ a • ∂_w uᵢ → ∫ a • ∂_w v`
-  (`TauCeti.tendsto_integral_smul_fderiv_apply_of_tendstoLocallyUniformlyOn`), and likewise
-  `∫ A (∂_w uᵢ) → ∫ A (∂_w v)` for a continuous field `A` of linear maps between
-  finite-dimensional spaces with compact support in `Ω`
-  (`TauCeti.tendsto_integral_apply_fderiv_apply_of_tendstoLocallyUniformlyOn`).
+* the limit is locally Lipschitz on $`\Omega`, with derivative bounded on every compact subset of
+  $`\Omega` ({name}`TauCeti.locallyLipschitzOn_of_tendsto` and
+  {name}`TauCeti.exists_forall_norm_fderiv_le_of_tendsto` in
+  {module}`TauCeti.Analysis.Calculus.FDeriv.LipschitzLimit`);
+* the derivatives converge to the derivative of the limit in the sense of distributions, as soon as
+  the limit is locally Lipschitz: for every test function $`\varphi` on $`\Omega` and every
+  direction $`w`, $`\int \varphi \cdot \partial_w u_i \to \int \varphi \cdot \partial_w v`
+  ({forward}`TauCeti.tendsto_integral_testFunction_smul_fderiv_apply_of_tendstoLocallyUniformlyOn`);
+* the derivatives converge weakly to the derivative of the limit: for every continuous weight $`a`
+  with compact support in $`\Omega` and every direction $`w`,
+  $`\int a \cdot \partial_w u_i \to \int a \cdot \partial_w v`
+  ({forward}`TauCeti.tendsto_integral_smul_fderiv_apply_of_tendstoLocallyUniformlyOn`), and likewise
+  $`\int A(\partial_w u_i) \to \int A(\partial_w v)` for a continuous field $`A` of linear maps
+  between finite-dimensional spaces with compact support in $`\Omega`
+  ({forward}`TauCeti.tendsto_integral_apply_fderiv_apply_of_tendstoLocallyUniformlyOn`).
 
 The zeroth-order counterpart, used for the maps themselves and for coefficients evaluated along
 them, is that integrals against such a weight pass to limits that are uniform on its support
-(`TauCeti.MeasureTheory.tendsto_integral_smul_of_tendstoUniformlyOn` in
-`TauCeti.MeasureTheory.Integral.Bochner.Basic`).
+({name}`TauCeti.MeasureTheory.tendsto_integral_smul_of_tendstoUniformlyOn` in
+{module}`TauCeti.MeasureTheory.Integral.Bochner.Basic`).
 
-Here `fderiv ℝ v` is the derivative of the limit, which exists almost everywhere by Rademacher's
-theorem and is its weak derivative (`LocallyLipschitzOn.hasWeakFDerivOn_fderiv`). For a test
-function `a`, integration by parts moves the derivative onto `a`, and the maps themselves converge
-uniformly on its support. A continuous weight is approximated uniformly by test functions
-supported in a fixed compact set, on which the derivatives are uniformly bounded
-(`Continuous.exists_testFunction_dist_le`). A field of linear maps is expanded in a basis.
+Here $`\operatorname{fderiv}(\mathbb{R}, v)` is the derivative of the limit, which exists almost
+everywhere by Rademacher's theorem and is its weak derivative
+({name}`LocallyLipschitzOn.hasWeakFDerivOn_fderiv`). For a test function $`a`, integration by parts
+moves the derivative onto $`a`, and the maps themselves converge uniformly on its support. A
+continuous weight is approximated uniformly by test functions supported in a fixed compact set, on
+which the derivatives are uniformly bounded ({name}`Continuous.exists_testFunction_dist_le`). A
+field of linear maps is expanded in a basis.
 
 The operator-valued form passes first-order equations that are linear in the derivative to the
-limit, even when their coefficients depend on the map, such as `∂_t u = J(u) ∂_s u`: along the
-sequence the coefficients converge uniformly, while the derivatives converge weakly.
+limit, even when their coefficients depend on the map, such as $`\partial_t u = J(u) \partial_s u`:
+along the sequence the coefficients converge uniformly, while the derivatives converge weakly.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §5.8.2 (Lipschitz functions are
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §5.8.2 (Lipschitz functions are
   weakly differentiable) and Appendix D.4 (weak convergence).
 -/
 
@@ -72,12 +78,14 @@ section WeakConvergence
 
 variable [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
 
-/-- **Derivatives converge in the sense of distributions along locally uniform limits.** Let `uᵢ`
-be `C¹` maps on an open set `Ω`, converging locally uniformly on `Ω` to a map `v` that is locally
-Lipschitz on `Ω`. Then for every test function `φ` on `Ω` and every direction `w`,
-`∫ φ • ∂_w uᵢ → ∫ φ • ∂_w v`. No bound on the derivatives of the `uᵢ` is needed: integrating by
-parts, `∫ φ • ∂_w uᵢ = -∫ (∂_w φ) • uᵢ`, and the maps converge uniformly on the support of `φ`.
-See `TauCeti.tendsto_integral_smul_fderiv_apply_of_tendstoLocallyUniformlyOn` for continuous
+/-- *Derivatives converge in the sense of distributions along locally uniform limits.* Let $`u_i` be
+$`C^1` maps on an open set {lean}`Ω`, converging locally uniformly on {lean}`Ω` to a map {lean}`v`
+that is locally Lipschitz on {lean}`Ω`. Then for every test function {lean}`φ` on {lean}`Ω` and
+every direction {lean}`w`, $`\int \varphi \cdot \partial_w u_i \to \int \varphi \cdot \partial_w v`.
+No bound on the derivatives of the $`u_i` is needed: integrating by parts,
+$`\int \varphi \cdot \partial_w u_i = -\int (\partial_w \varphi) \cdot u_i`, and the maps converge
+uniformly on the support of {lean}`φ`. See
+{forward}`TauCeti.tendsto_integral_smul_fderiv_apply_of_tendstoLocallyUniformlyOn` for continuous
 weights, under bounds on the derivatives. -/
 theorem tendsto_integral_testFunction_smul_fderiv_apply_of_tendstoLocallyUniformlyOn
     [FiniteDimensional ℝ F] (hΩ : IsOpen Ω) (hu : ∀ i, ContDiffOn ℝ 1 (u i) Ω)
@@ -102,12 +110,14 @@ theorem tendsto_integral_testFunction_smul_fderiv_apply_of_tendstoLocallyUniform
   refine key.congr fun i ↦ ?_
   rw [(huw i).integral_lineDeriv_smul_eq_neg_integral_smul, neg_neg]
 
-/-- **Derivatives converge weakly along locally uniform limits.** Let `uᵢ` be `C¹` maps on an open
-set `Ω`, with derivatives eventually bounded on every compact subset of `Ω`, converging locally
-uniformly on `Ω` to `v`. Then for every continuous `a` with compact support in `Ω` and every
-direction `w`, `∫ a • ∂_w uᵢ → ∫ a • ∂_w v`. The limit `v` is locally Lipschitz on `Ω`
-(`TauCeti.locallyLipschitzOn_of_tendsto`), so `fderiv ℝ v` is its derivative almost everywhere
-on `Ω` and its weak derivative there. -/
+/-- *Derivatives converge weakly along locally uniform limits.* Let $`u_i` be $`C^1` maps on an open
+set {lean}`Ω`, with derivatives eventually bounded on every compact subset of {lean}`Ω`, converging
+locally uniformly on {lean}`Ω` to {lean}`v`. Then for every continuous {lean}`a` with compact
+support in {lean}`Ω` and every direction {lean}`w`,
+$`\int a \cdot \partial_w u_i \to \int a \cdot \partial_w v`. The limit {lean}`v` is locally
+Lipschitz on {lean}`Ω` ({name}`TauCeti.locallyLipschitzOn_of_tendsto`), so {lean}`fderiv ℝ v` is its
+derivative almost everywhere on {lean}`Ω` and its weak derivative there.
+-/
 theorem tendsto_integral_smul_fderiv_apply_of_tendstoLocallyUniformlyOn [FiniteDimensional ℝ F]
     (hΩ : IsOpen Ω) (hu : ∀ i, ContDiffOn ℝ 1 (u i) Ω)
     (hbd : ∀ K, IsCompact K → K ⊆ Ω → ∃ C, ∀ᶠ i in l, ∀ x ∈ K, ‖fderiv ℝ (u i) x‖ ≤ C)
@@ -175,11 +185,12 @@ theorem tendsto_integral_smul_fderiv_apply_of_tendstoLocallyUniformlyOn [FiniteD
             (norm_add_le _ _) le_rfl
     _ < ε := by linarith
 
-/-- **Derivatives converge weakly against fields of linear maps.** Let `uᵢ` be `C¹` maps on an
-open set `Ω` with values in a finite-dimensional space, with derivatives eventually bounded on
-every compact subset of `Ω`, converging locally uniformly on `Ω` to `v`. Then for every field `A`
-of linear maps into a finite-dimensional space, continuous on `Ω` with compact support in `Ω`,
-and every direction `w`, `∫ A (∂_w uᵢ) → ∫ A (∂_w v)`. -/
+/-- *Derivatives converge weakly against fields of linear maps.* Let $`u_i` be $`C^1` maps on an
+open set {lean}`Ω` with values in a finite-dimensional space, with derivatives eventually bounded on
+every compact subset of {lean}`Ω`, converging locally uniformly on {lean}`Ω` to {lean}`v`. Then for
+every field {lean}`A` of linear maps into a finite-dimensional space, continuous on {lean}`Ω` with
+compact support in {lean}`Ω`, and every direction {lean}`w`,
+$`\int A(\partial_w u_i) \to \int A(\partial_w v)`. -/
 theorem tendsto_integral_apply_fderiv_apply_of_tendstoLocallyUniformlyOn [FiniteDimensional ℝ F]
     [FiniteDimensional ℝ G] (hΩ : IsOpen Ω) (hu : ∀ i, ContDiffOn ℝ 1 (u i) Ω)
     (hbd : ∀ K, IsCompact K → K ⊆ Ω → ∃ C, ∀ᶠ i in l, ∀ x ∈ K, ‖fderiv ℝ (u i) x‖ ≤ C)

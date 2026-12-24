@@ -10,32 +10,38 @@ public import TauCeti.Analysis.Sobolev.W1p.Interval.Representative
 public import TauCeti.Analysis.Sobolev.W1p.Restriction
 import TauCeti.Analysis.Sobolev.W1p.ContDiff
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Primitive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Endpoint boundary data for interval Sobolev functions
 
-For `1 ≤ p < ∞`, the kernel of the endpoint trace on `W^{1,p}(a,b)` is precisely
-`W^{1,p}_0(a,b)`. Thus two classes have the same endpoint data exactly when their difference
-belongs to the zero-boundary space. The forward inclusion holds also at `p = ∞`; the converse
+For $`1 \le p < \infty`, the kernel of the endpoint trace on $`W^{1,p}(a,b)` is precisely
+$`W^{1,p}_0(a,b)`. Thus two classes have the same endpoint data exactly when their difference
+belongs to the zero-boundary space. The forward inclusion holds also at $`p = \infty`; the converse
 is deliberately restricted to finite exponents, since the full-norm closure of test functions
 at infinity imposes more than vanishing endpoint values.
 
-The bounded linear map `W1p.intervalLiftL` lifts any pair of endpoint values by affine
-interpolation, for every `1 ≤ p ≤ ∞`. Subtracting this lift reduces prescribed endpoint data
-to the zero-boundary condition at finite exponents. The restriction to `(a,b)` of a test function
-on `ℝ` has the test function itself as continuous representative on `[a,b]`
-(`W1p.intervalRepresentativeL_restrictL_ofTestFunctionₗ`), so its endpoint data are its values at
-`a` and `b` (`W1p.intervalTraceL_restrictL_ofTestFunctionₗ`).
+The bounded linear map {forward (full := TauCeti.W1p.intervalLiftL)}`W1p.intervalLiftL` lifts any
+pair of endpoint values by affine interpolation, for every $`1 \le p \le \infty`. Subtracting this
+lift reduces prescribed endpoint data to the zero-boundary condition at finite exponents. The
+restriction to $`(a,b)` of a test function on $`\mathbb{R}` has the test function itself as
+continuous representative on $`[a,b]`
+({forward (full := TauCeti.W1p.intervalRepresentativeL_restrictL_ofTestFunctionₗ)}`W1p.intervalRepresentativeL_restrictL_ofTestFunctionₗ`),
+so its endpoint data are its values at $`a` and $`b`
+({forward (full := TauCeti.W1p.intervalTraceL_restrictL_ofTestFunctionₗ)}`W1p.intervalTraceL_restrictL_ofTestFunctionₗ`).
 
-A class with zero endpoint values is bounded by half the `L¹` norm of its weak gradient,
-`|u(t)| ≤ (1/2) ∫_a^b |u'|` (`W1p.abs_intervalRepresentativeL_le_of_intervalTraceL_eq_zero`),
-which is the one-dimensional embedding of `W^{1,1}_0(a,b)` into the bounded functions. In norm
-form, `|u(t)| ≤ ‖u'‖_{L¹(a,b)} / 2` for `u ∈ W^{1,1}_0(a,b)`
-(`W1p.abs_intervalRepresentativeL_le_norm_gradient_div_two_of_mem_w1p0Submodule`).
+A class with zero endpoint values is bounded by half the $`L^1` norm of its weak gradient,
+$`|u(t)| \le (1/2) \int_a^b |u'|`
+({forward (full := TauCeti.W1p.abs_intervalRepresentativeL_le_of_intervalTraceL_eq_zero)}`W1p.abs_intervalRepresentativeL_le_of_intervalTraceL_eq_zero`),
+which is the one-dimensional embedding of $`W^{1,1}_0(a,b)` into the bounded functions. In norm
+form, $`|u(t)| \le \|u'\|_{L^1(a,b)} / 2` for $`u \in W^{1,1}_0(a,b)`
+({forward (full := TauCeti.W1p.abs_intervalRepresentativeL_le_norm_gradient_div_two_of_mem_w1p0Submodule)}`W1p.abs_intervalRepresentativeL_le_norm_gradient_div_two_of_mem_w1p0Submodule`).
 
 ## References
 
-* H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*,
+* H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_,
   Theorems 8.2 and 8.12.
 -/
 
@@ -53,7 +59,7 @@ variable {a b : ℝ} {p : ℝ≥0∞} [Fact (1 ≤ p)]
 local instance : IsFiniteMeasure (volume.restrict
     ((⟨Ioo a b, isOpen_Ioo⟩ : Opens ℝ) : Set ℝ)) := ⟨by simp⟩
 
-/-- A class in the closure of the test functions has zero endpoint trace, even at `p = ∞`. -/
+/-- A class in the closure of the test functions has zero endpoint trace, even at $`p = \infty`. -/
 theorem intervalTraceL_eq_zero_of_mem_w1p0Submodule (hab : a < b)
     {u : W1p volume ⟨Ioo a b, isOpen_Ioo⟩ p}
     (hu : u ∈ w1p0Submodule volume ⟨Ioo a b, isOpen_Ioo⟩ p) :
@@ -97,7 +103,7 @@ theorem mem_w1p0Submodule_iff_intervalTraceL_eq_zero (hp : p ≠ ⊤) (hab : a <
   · simpa only [ha, hb, sub_self] using integral_gradient_eq_intervalRepresentativeL_sub hab u
       ⟨a, left_mem_Icc.2 hab.le⟩ ⟨b, right_mem_Icc.2 hab.le⟩
 
-/-- The endpoint trace kernel is the zero-boundary Sobolev space for `1 ≤ p < ∞`. -/
+/-- The endpoint trace kernel is the zero-boundary Sobolev space for $`1 \le p < \infty`. -/
 @[simp↓]
 theorem ker_intervalTraceL (hp : p ≠ ⊤) (hab : a < b) :
     (intervalTraceL (p := p) hab).ker =
@@ -105,7 +111,7 @@ theorem ker_intervalTraceL (hp : p ≠ ⊤) (hab : a < b) :
   ext u
   exact (mem_w1p0Submodule_iff_intervalTraceL_eq_zero hp hab u).symm
 
-/-- Equality of endpoint data is the quotient boundary condition modulo `W^{1,p}_0`. -/
+/-- Equality of endpoint data is the quotient boundary condition modulo $`W^{1,p}_0`. -/
 theorem intervalTraceL_eq_iff_sub_mem_w1p0Submodule (hp : p ≠ ⊤) (hab : a < b)
     (u v : W1p volume ⟨Ioo a b, isOpen_Ioo⟩ p) :
     intervalTraceL hab u = intervalTraceL hab v ↔
@@ -121,7 +127,7 @@ private theorem exists_intervalCoord :
     (mu := volume) (Omega := ⟨Ioo a b, isOpen_Ioo⟩) (p := p)
     (by simpa using Metric.isBounded_Ioo a b) (ContinuousLinearMap.id ℝ ℝ)
 
-/-- The Sobolev class of the coordinate function `t ↦ t` on a bounded interval. -/
+/-- The Sobolev class of the coordinate function $`t \mapsto t` on a bounded interval. -/
 def intervalCoord : W1p volume ⟨Ioo a b, isOpen_Ioo⟩ p :=
   (exists_intervalCoord (a := a) (b := b) (p := p)).choose
 
@@ -162,7 +168,7 @@ theorem intervalTraceL_intervalCoord (hab : a < b) :
   simp only [intervalTraceL_apply, intervalRepresentativeL_intervalCoord]
 
 /-- Bounded affine interpolation of endpoint data in the interval Sobolev space.
-Its continuous representative is `z.1 + (z.2 - z.1) * (t - a) / (b - a)`. -/
+Its continuous representative is $`z_1 + (z_2 - z_1) \cdot (t - a) / (b - a)`. -/
 def intervalLiftL (a b : ℝ) :
     (ℝ × ℝ) →L[ℝ] W1p volume ⟨Ioo a b, isOpen_Ioo⟩ p :=
   (ContinuousLinearMap.fst ℝ ℝ ℝ).smulRight (const 1) +
@@ -182,7 +188,7 @@ theorem intervalRepresentativeL_intervalLiftL (hab : a < b) (z : ℝ × ℝ) (t 
   rw [intervalRepresentativeL_intervalCoord]
   ring
 
-/-- Affine interpolation is a right inverse of the endpoint trace, also at `p = ∞`. -/
+/-- Affine interpolation is a right inverse of the endpoint trace, also at $`p = \infty`. -/
 -- Cancel the lift before the generic endpoint-evaluation simplification expands the trace.
 @[simp↓ 1100]
 theorem intervalTraceL_intervalLiftL (hab : a < b) (z : ℝ × ℝ) :
@@ -194,8 +200,8 @@ theorem intervalTraceL_intervalLiftL (hab : a < b) (z : ℝ × ℝ) :
   · rw [intervalRepresentativeL_intervalLiftL]
     simp [sub_ne_zero.mpr hab.ne']
 
-/-- The continuous representative of the restriction to `(a, b)` of a test function on `ℝ` is the
-test function itself on `[a, b]`. -/
+/-- The continuous representative of the restriction to $`(a, b)` of a test function on
+$`\mathbb{R}` is the test function itself on $`[a, b]`. -/
 -- Rewrite before simplification of the open-set coercion inside the Sobolev carrier.
 @[simp↓]
 theorem intervalRepresentativeL_restrictL_ofTestFunctionₗ (hab : a < b)
@@ -212,8 +218,8 @@ theorem intervalRepresentativeL_restrictL_ofTestFunctionₗ (hab : a < b)
     rw [ht, ContinuousMap.coe_mk, projIcc_of_mem hab.le (Ioo_subset_Icc_self hmem)]
   rw [h, ContinuousMap.coe_mk]
 
-/-- The endpoint values of the restriction to `(a, b)` of a test function on `ℝ` are its values
-at `a` and `b`. -/
+/-- The endpoint values of the restriction to $`(a, b)` of a test function on $`\mathbb{R}` are its
+values at {lean}`a` and {lean}`b`. -/
 -- Evaluate the restricted test function before the generic endpoint-evaluation rule expands the
 -- trace.
 @[simp↓ 1100]
@@ -223,7 +229,7 @@ theorem intervalTraceL_restrictL_ofTestFunctionₗ (hab : a < b) (φ : 𝓓((⊤
   rw [intervalTraceL_apply, intervalRepresentativeL_restrictL_ofTestFunctionₗ,
     intervalRepresentativeL_restrictL_ofTestFunctionₗ]
 
-/-- Every pair of endpoint values is attained by a Sobolev class, including at `p = ∞`. -/
+/-- Every pair of endpoint values is attained by a Sobolev class, including at $`p = \infty`. -/
 theorem intervalTraceL_surjective (hab : a < b) :
     Function.Surjective (intervalTraceL (p := p) hab) :=
   fun z ↦ ⟨intervalLiftL a b z, intervalTraceL_intervalLiftL hab z⟩
@@ -238,11 +244,11 @@ theorem intervalTraceL_eq_iff_sub_intervalLiftL_mem (hp : p ≠ ⊤) (hab : a < 
 
 /-! ### The supremum bound for zero endpoint values -/
 
-/-- **The pointwise bound for zero endpoint values.** If the continuous representative of
-`u ∈ W^{1,p}(a, b)` vanishes at both endpoints, then `|u(t)| ≤ (1/2) ∫_a^b |u'|` for every
-`t ∈ [a, b]`, since `u(t)` is both `∫_a^t u'` and `-∫_t^b u'`. For `p = 1` this is the
-one-dimensional embedding `‖u‖_∞ ≤ ‖u'‖_{L¹(a,b)} / 2` of `W^{1,1}_0(a, b)`, whose constant
-`1/2` is attained by `x (1 - x)` on `(0, 1)` at `t = 1/2`. -/
+/-- *The pointwise bound for zero endpoint values.* If the continuous representative of
+$`u \in W^{1,p}(a, b)` vanishes at both endpoints, then $`|u(t)| \le (1/2) \int_a^b |u'|` for every
+$`t \in [a, b]`, since $`u(t)` is both $`\int_a^t u'` and $`-\int_t^b u'`. For $`p = 1` this is the
+one-dimensional embedding $`\|u\|_{\infty} \le \|u'\|_{L^1(a,b)} / 2` of $`W^{1,1}_0(a, b)`, whose
+constant $`1/2` is attained by $`x(1 - x)` on $`(0, 1)` at $`t = 1/2`. -/
 theorem abs_intervalRepresentativeL_le_of_intervalTraceL_eq_zero (hab : a < b)
     {u : W1p volume ⟨Ioo a b, isOpen_Ioo⟩ p} (hu : intervalTraceL hab u = 0) (t : Icc a b) :
     |intervalRepresentativeL hab u t| ≤ (∫ s in Ioo a b, |gradient u s|) / 2 := by
@@ -268,14 +274,14 @@ theorem abs_intervalRepresentativeL_le_of_intervalTraceL_eq_zero (hab : a < b)
       intervalIntegral.integral_of_le hab.le, integral_Ioc_eq_integral_Ioo]
   linarith
 
-/-- In `W^{1,1}(a, b)` the norm of the weak gradient is the integral of its absolute value. -/
+/-- In $`W^{1,1}(a, b)` the norm of the weak gradient is the integral of its absolute value. -/
 theorem norm_gradient_eq_setIntegral_abs (u : W1p volume ⟨Ioo a b, isOpen_Ioo⟩ 1) :
     ‖gradient u‖ = ∫ s in Ioo a b, |gradient u s| := by
   simp only [L1.norm_eq_integral_norm, Real.norm_eq_abs, TopologicalSpace.Opens.coe_mk]
 
-/-- **The embedding of `W^{1,1}_0(a, b)` into the bounded functions.** For
-`u ∈ W^{1,1}_0(a, b)` the continuous representative satisfies `|u(t)| ≤ ‖u'‖_{L¹(a,b)} / 2` for
-every `t ∈ [a, b]`. -/
+/-- *The embedding of $`W^{1,1}_0(a, b)` into the bounded functions.* For $`u \in W^{1,1}_0(a, b)`
+the continuous representative satisfies $`|u(t)| \le \|u'\|_{L^1(a,b)} / 2` for every
+$`t \in [a, b]`. -/
 theorem abs_intervalRepresentativeL_le_norm_gradient_div_two_of_mem_w1p0Submodule (hab : a < b)
     {u : W1p volume ⟨Ioo a b, isOpen_Ioo⟩ 1} (hu : u ∈ w1p0Submodule volume ⟨Ioo a b, isOpen_Ioo⟩ 1)
     (t : Icc a b) : |intervalRepresentativeL hab u t| ≤ ‖gradient u‖ / 2 := by

@@ -12,56 +12,65 @@ public import TauCeti.Analysis.Sobolev.W1p.BoundaryPart
 import TauCeti.Analysis.SpecialFunctions.LinearCutoff
 import TauCeti.Analysis.Sobolev.Wkp.Translation
 import TauCeti.MeasureTheory.Function.Lp.Restriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functions whose half-space trace vanishes on a half-hyperplane
 
-Let `H = {x | a < x.fst}` be a half-space of the Euclidean product `ℝ × E`, with boundary
-hyperplane `{a} × E`, and let `ℓ : E →L[ℝ] ℝ` be nonzero. The half-hyperplane
-`Γ = {a} × {y | ℓ y < c}` is the flat model of a boundary part: near a point of its relative
-boundary `{a} × {ℓ = c}`, a boundary portion of a Lipschitz domain of the admissible kind becomes
-`Γ` after flattening the boundary and the interface by two shears. Its closure is
-`K = {x | x.fst = a ∧ ℓ x.snd ≤ c}`.
+Let $`H = \{x \mid a < \operatorname{fst}(x)\}` be a half-space of the Euclidean product
+$`\mathbb{R} \times E`, with boundary hyperplane $`\{a\} \times E`, and let $`\ell`, a continuous
+$`\mathbb{R}`-linear map from $`E` to $`\mathbb{R}`, be nonzero. The half-hyperplane
+$`\Gamma = \{a\} \times \{y \mid \ell(y) < c\}` is the flat model of a boundary part: near a point
+of its relative boundary $`\{a\} \times \{\ell = c\}`, a boundary portion of a Lipschitz domain of
+the admissible kind becomes $`\Gamma` after flattening the boundary and the interface by two shears.
+Its closure is $`K = \{x \mid \operatorname{fst}(x) = a \land \ell(\operatorname{snd}(x)) \le c\}`.
 
-This file proves the trace characterization of the functions vanishing on `Γ` in this model. For
-`1 ≤ p < ∞` and `u ∈ W^{1,p}(H)`, the trace of `u` vanishes almost everywhere on `{ℓ < c}` if and
-only if `u` is the `W^{1,p}(H)`-limit of restrictions to `H` of test functions on `ℝ × E` whose
-supports are disjoint from `K`
-(`TauCeti.W1p.exists_seq_tendsto_restrictL_ofTestFunctionₗ_iff_halfSpaceTrace_ae_eq_zero`). For
-`ℓ = 0` the statement fails: with `c = 0` the trace condition is empty while `K` is the whole
-boundary hyperplane.
+This file proves the trace characterization of the functions vanishing on $`\Gamma` in this model.
+For $`1 \le p < \infty` and $`u \in W^{1,p}(H)`, the trace of $`u` vanishes almost everywhere on
+$`\{\ell < c\}` if and only if $`u` is the $`W^{1,p}(H)`-limit of restrictions to $`H` of test
+functions on $`\mathbb{R} \times E` whose supports are disjoint from $`K`
+({forward}`TauCeti.W1p.exists_seq_tendsto_restrictL_ofTestFunctionₗ_iff_halfSpaceTrace_ae_eq_zero`).
+For $`\mathcal{l} = 0` the statement fails: with $`c = 0` the trace condition is empty while $`K` is
+the whole boundary hyperplane.
 
-In terms of the space `W^{1,p}_Γ(H)` of functions vanishing on `Γ`
-(`TauCeti.w1pVanishingOnSubmodule`), whose generators are the restricted test functions with
-support disjoint from `closure Γ ⊆ K`, the characterization reads
-`u ∈ W^{1,p}_Γ(H) ↔ T u = 0` almost everywhere on `{ℓ < c}`
-(`TauCeti.W1p.mem_w1pVanishingOnSubmodule_iff_halfSpaceTrace_ae_eq_zero`). Unlike the sequence form,
-this holds also for `ℓ = 0`, since `closure Γ` is then empty or the whole boundary hyperplane. The
-direction "`u` lies in `W^{1,p}_Γ(H)` implies zero trace on `Γ`" holds for every set `Γ`
-(`TauCeti.W1p.halfSpaceTrace_ae_eq_zero_of_mem_w1pVanishingOnSubmodule`).
+In terms of the space $`W^{1,p}_{\Gamma}(H)` of functions vanishing on $`\Gamma`
+({name}`TauCeti.w1pVanishingOnSubmodule`), whose generators are the restricted test functions with
+support disjoint from $`\operatorname{closure}(\Gamma) \subseteq K`, the characterization reads
+$`u \in W^{1,p}_{\Gamma}(H) \leftrightarrow T u = 0` almost everywhere on $`\{\ell < c\}`
+({forward}`TauCeti.W1p.mem_w1pVanishingOnSubmodule_iff_halfSpaceTrace_ae_eq_zero`). Unlike the
+sequence form, this holds also for $`\mathcal{l} = 0`, since $`\operatorname{closure}(\Gamma)` is
+then empty or the whole boundary hyperplane. The direction "$`u` lies in $`W^{1,p}_{\Gamma}(H)`
+implies zero trace on $`\Gamma`" holds for every set $`\Gamma`
+({forward}`TauCeti.W1p.halfSpaceTrace_ae_eq_zero_of_mem_w1pVanishingOnSubmodule`).
 
 ## The argument
 
 One direction holds because the trace of a restricted test function is its boundary value, which
-vanishes on `K`, and the trace is continuous. For the other, let `w` be the reflection extension
-of `u` and fix `e` with `ℓ e = 1`. For `τ > 0` the tangential translate
-`w_τ = w (· - (0, τ e))` restricts to a function `v_τ` on `H` whose trace vanishes on the larger
-region `{ℓ < c + τ}` (`TauCeti.W1p.hyperplaneTrace_translate`), and `v_τ → u` as `τ → 0`. A smooth
-cutoff `χ` of the coordinate `ℓ x.snd` (`TauCeti.linearCutoff`), vanishing on `{ℓ ≤ c + τ / 3}`
-and equal to one on `{ℓ ≥ c + 2τ / 3}`, splits `v_τ = (v_τ - χ v_τ) + χ v_τ`.
+vanishes on $`K`, and the trace is continuous. For the other, let $`w` be the reflection extension
+of $`u` and fix $`e` with $`\mathcal{l} e = 1`. For $`\tau > 0` the tangential translate
+$`w_{\tau} = w (\cdot - (0, \tau e))` restricts to a function $`v_{\tau}` on $`H` whose trace
+vanishes on the larger region $`\{\ell < c + \tau\}`
+({name}`TauCeti.W1p.hyperplaneTrace_translate`), and $`v_{\tau} \to u` as $`\tau \to 0`. A smooth
+cutoff $`\chi` of the coordinate $`\ell(\operatorname{snd}(x))` ({name}`TauCeti.linearCutoff`),
+vanishing on $`\{\ell \le c + \tau / 3\}` and equal to one on $`\{\ell \ge c + 2\tau / 3\}`, splits
+$`v_{\tau} = (v_{\tau} - \chi v_{\tau}) + \chi v_{\tau}`.
 
-* The trace of `v_τ - χ v_τ` is `(1 - χ) Tr v_τ`, which vanishes everywhere, so this part lies in
-  `W^{1,p}_0(H)` by the kernel theorem `TauCeti.W1p.mem_w1p0Submodule_iff_halfSpaceTrace_eq_zero`;
-  test functions on `H` have support disjoint from the boundary hyperplane.
-* The part `χ v_τ` is the restriction of `χ w_τ`, and `χ ψ_k → χ w_τ` for test functions
-  `ψ_k → w_τ`; each `χ ψ_k` is supported in `{ℓ ≥ c + τ / 3}`, disjoint from `K`.
+* The trace of $`v_{\tau} - \chi v_{\tau}` is $`(1 - \chi) \operatorname{Tr} v_{\tau}`, which
+  vanishes everywhere, so this part lies in $`W^{1,p}_0(H)` by the kernel theorem
+  {name}`TauCeti.W1p.mem_w1p0Submodule_iff_halfSpaceTrace_eq_zero`; test functions on $`H` have
+  support disjoint from the boundary hyperplane.
+* The part $`\chi v_{\tau}` is the restriction of $`\chi w_{\tau}`, and
+  $`\chi \psi_k \to \chi w_{\tau}` for test functions $`\psi_k \to w_{\tau}`; each $`\chi \psi_k` is
+  supported in $`\{\ell \ge c + \tau / 3\}`, disjoint from $`K`.
 
 ## References
 
 * S. Bauer, D. Pauly, M. Schomburg, *The Maxwell compactness property in bounded weak Lipschitz
-  domains with mixed boundary conditions*, SIAM J. Math. Anal. **48** (2016), 2912–2943, Lemma 3.1
-  and Appendix A (the trace characterization for `p = 2` in dimension three).
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §5.5, Theorem 2 (functions of zero
+  domains with mixed boundary conditions*, SIAM J. Math. Anal. *48* (2016), 2912–2943, Lemma 3.1
+  and Appendix A (the trace characterization for $`p = 2` in dimension three).
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §5.5, Theorem 2 (functions of zero
   trace).
 -/
 
@@ -80,13 +89,13 @@ variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] {p : ℝ�
 
 /-! ### Tangential translation -/
 
-/-- The tangential translate `x ↦ w (x - (0, τ e))` of a whole-space Sobolev function. -/
+/-- The tangential translate $`x \mapsto w (x - (0, \tau e))` of a whole-space Sobolev function. -/
 private def tangentialTranslate (e : E) (τ : ℝ)
     (w : W1p (volume : Measure (WithLp 2 (ℝ × E))) ⊤ p) :
     W1p (volume : Measure (WithLp 2 (ℝ × E))) ⊤ p :=
   W1p.translate (Omega := ⊤) (V := ⊤) (h := WithLp.toLp 2 (0, -(τ • e))) (fun _ _ => by simp) w
 
-/-- The tangential translates of a fixed function depend continuously on `τ` and start at it. -/
+/-- The tangential translates of a fixed function depend continuously on $`\tau` and start at it. -/
 private theorem tendsto_restrictL_tangentialTranslate (hp : p ≠ (∞ : ℝ≥0∞)) (a : ℝ) (e : E)
     (w : W1p (volume : Measure (WithLp 2 (ℝ × E))) ⊤ p) :
     Tendsto (fun τ => W1p.restrictL (U := normalHalfSpace (E := E) a) le_top
@@ -97,8 +106,8 @@ private theorem tendsto_restrictL_tangentialTranslate (hp : p ≠ (∞ : ℝ≥0
       (continuous_const.prodMk (continuous_id.smul continuous_const).neg)
   exact ((W1p.restrictL le_top).continuous.tendsto w).comp (W1p.tendsto_translate hp hg w)
 
-/-- After the tangential translation by `τ e` with `ℓ e = 1`, the trace vanishes on the larger
-region `{ℓ < c + τ}`. -/
+/-- After the tangential translation by $`\tau e` with {lean}`ℓ e = 1`, the trace vanishes on the
+larger region $`\{\ell < c + \tau\}`. -/
 private theorem halfSpaceTrace_restrictL_tangentialTranslate_ae_eq_zero (hp : p ≠ (∞ : ℝ≥0∞))
     {a c : ℝ}
     {ℓ : E →L[ℝ] ℝ} {e : E} (he : ℓ e = 1) (τ : ℝ)
@@ -119,12 +128,13 @@ private theorem halfSpaceTrace_restrictL_tangentialTranslate_ae_eq_zero (hp : p 
 
 /-! ### The trace characterization -/
 
-/-- **Functions vanishing on `Γ` have zero trace on `Γ`.** For `p < ∞` and any set `Γ`, the
-half-space trace of every `u ∈ W^{1,p}_Γ(H)` vanishes almost everywhere on the set of `y` with
-`(a, y) ∈ Γ`: the generators are continuous up to the boundary and vanish on `closure Γ`, and the
-trace is continuous. The argument adapts the proof of
-`TauCeti.W1p.frontierTrace_ae_eq_zero_of_mem_w1pVanishingOnSubmodule` for bounded Lipschitz
-domains. -/
+/-- *Functions vanishing on {lean}`Γ` have zero trace on {lean}`Γ`.* For $`p < \infty` and any set
+{lean}`Γ`, the half-space trace of every $`u \in W^{1,p}_{\Gamma}(H)` vanishes almost everywhere on
+the set of $`y` with $`(a, y) \in \Gamma`: the generators are continuous up to the boundary and
+vanish on {lean}`closure Γ`, and the trace is continuous. The argument adapts the proof of
+{name (scope := "TauCeti.Analysis.Sobolev.LipschitzDomain.BoundaryPart")}`TauCeti.W1p.frontierTrace_ae_eq_zero_of_mem_w1pVanishingOnSubmodule`
+for bounded Lipschitz domains.
+-/
 theorem W1p.halfSpaceTrace_ae_eq_zero_of_mem_w1pVanishingOnSubmodule (hp : p ≠ (∞ : ℝ≥0∞))
     (a : ℝ) {Γ : Set (WithLp 2 (ℝ × E))}
     {u : W1p (volume : Measure (WithLp 2 (ℝ × E))) (normalHalfSpace a) p}
@@ -148,26 +158,30 @@ theorem W1p.halfSpaceTrace_ae_eq_zero_of_mem_w1pVanishingOnSubmodule (hp : p ≠
   exact image_eq_zero_of_notMem_tsupport (hφ.notMem_of_mem_right hyC)
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- The set `K = {x | x.fst = a ∧ ℓ x.snd ≤ c}`, which contains the half-hyperplane, is closed. -/
+/-- The set $`K = \{x \mid \operatorname{fst}(x) = a \land \ell(\operatorname{snd}(x)) \le c\}`,
+which contains the half-hyperplane, is closed. -/
 private theorem isClosed_setOf_fst_eq_and_le (a c : ℝ) (ℓ : E →L[ℝ] ℝ) :
     IsClosed {x : WithLp 2 (ℝ × E) | x.fst = a ∧ ℓ x.snd ≤ c} :=
   (isClosed_eq (WithLp.fstL 2 ℝ ℝ E).continuous continuous_const).inter
     (isClosed_le (ℓ.comp (WithLp.sndL 2 ℝ ℝ E)).continuous continuous_const)
 
 omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- A subset of the boundary hyperplane `{a} × E` misses `H = {x | a < x.fst}`. -/
+/-- A subset of the boundary hyperplane $`\{a\} \times E` misses
+$`H = \{x \mid a < \operatorname{fst}(x)\}`. -/
 private theorem disjoint_setOf_fst_eq_and_normalHalfSpace (a : ℝ) (P : WithLp 2 (ℝ × E) → Prop) :
     Disjoint {x : WithLp 2 (ℝ × E) | x.fst = a ∧ P x}
       (normalHalfSpace (E := E) a : Set (WithLp 2 (ℝ × E))) :=
   Set.disjoint_left.2 fun x (hx : x.fst = a ∧ _) hxH => ((mem_normalHalfSpace a x).1 hxH).ne' hx.1
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- The half-hyperplane `{x | x.fst = a ∧ ℓ x.snd < c}` lies in `K`. -/
+/-- The half-hyperplane
+$`\{x \mid \operatorname{fst}(x) = a \land \ell(\operatorname{snd}(x)) < c\}` lies in $`K`. -/
 private theorem setOf_fst_eq_and_lt_subset (a c : ℝ) (ℓ : E →L[ℝ] ℝ) :
     {x : WithLp 2 (ℝ × E) | x.fst = a ∧ ℓ x.snd < c} ⊆ {x | x.fst = a ∧ ℓ x.snd ≤ c} :=
   fun _ hx => ⟨hx.1, hx.2.le⟩
 
-/-- A function whose trace vanishes on `{ℓ < c + τ}`, `τ > 0`, lies in `W^{1,p}_K(H)`. -/
+/-- A function whose trace vanishes on $`\{\ell < c + \tau\}`, $`\tau > 0`, lies in $`W^{1,p}_K(H)`.
+-/
 private theorem restrictL_mem_w1pVanishingOnSubmodule_of_ae_eq_zero (hp : p ≠ (∞ : ℝ≥0∞))
     {a c τ : ℝ} (hτ : 0 < τ)
     (ℓ : E →L[ℝ] ℝ) (w : W1p (volume : Measure (WithLp 2 (ℝ × E))) ⊤ p)
@@ -214,8 +228,8 @@ private theorem restrictL_mem_w1pVanishingOnSubmodule_of_ae_eq_zero (hp : p ≠ 
   exact add_mem (w1p0Submodule_le_w1pVanishingOnSubmodule
     (disjoint_setOf_fst_eq_and_normalHalfSpace a _) hrest) hχv
 
-/-- A function whose trace vanishes on `{ℓ < c}`, for `ℓ ≠ 0`, lies in `W^{1,p}_K(H)`: it is the
-limit of its tangential translates, which lie there. -/
+/-- A function whose trace vanishes on $`\{\ell < c\}`, for $`\mathcal{l} \ne 0`, lies in
+$`W^{1,p}_K(H)`: it is the limit of its tangential translates, which lie there. -/
 private theorem mem_w1pVanishingOnSubmodule_of_halfSpaceTrace_ae_eq_zero (hp : p ≠ (∞ : ℝ≥0∞))
     {a c : ℝ} {ℓ : E →L[ℝ] ℝ} (hℓ : ℓ ≠ 0)
     {u : W1p (volume : Measure (WithLp 2 (ℝ × E))) (normalHalfSpace a) p}
@@ -231,12 +245,14 @@ private theorem mem_w1pVanishingOnSubmodule_of_halfSpaceTrace_ae_eq_zero (hp : p
       restrictL_mem_w1pVanishingOnSubmodule_of_ae_eq_zero hp hτ ℓ _
         (halfSpaceTrace_restrictL_tangentialTranslate_ae_eq_zero hp he τ hu))
 
-/-- **The trace characterization of `W^{1,p}_Γ(H)` on a half-hyperplane.** Let `1 ≤ p < ∞`, let
-`H = {x | a < x.fst}` in `ℝ × E`, let `ℓ : E →L[ℝ] ℝ`, and let `Γ = {x | x.fst = a ∧ ℓ x.snd < c}`
-be a half of the boundary hyperplane `{a} × E`. Then `u ∈ W^{1,p}(H)` lies in `W^{1,p}_Γ(H)` if
-and only if its trace vanishes almost everywhere on `{y | ℓ y < c}`. For `ℓ = 0`, `Γ` is either
-empty, when every `u` qualifies by density of test functions, or the whole boundary hyperplane,
-when this is the kernel theorem `TauCeti.W1p.mem_w1p0Submodule_iff_halfSpaceTrace_eq_zero`. -/
+/-- *The trace characterization of $`W^{1,p}_{\Gamma}(H)` on a half-hyperplane.* Let
+$`1 \le p < \infty`, let $`H = \{x \mid a < \operatorname{fst}(x)\}` in $`\mathbb{R} \times E`, let
+{lean}`ℓ : E →L[ℝ] ℝ`, and let $`\Gamma` = {lean}`{x : WithLp 2 (ℝ × E) | x.fst = a ∧ ℓ x.snd < c}`
+be a half of the boundary hyperplane $`\{a\} \times E`. Then $`u \in W^{1,p}(H)` lies in
+$`W^{1,p}_{\Gamma}(H)` if and only if its trace vanishes almost everywhere on {lean}`{y | ℓ y < c}`.
+For $`\mathcal{l} = 0`, $`\Gamma` is either empty, when every {lean}`u` qualifies by density of test
+functions, or the whole boundary hyperplane, when this is the kernel theorem
+{name}`TauCeti.W1p.mem_w1p0Submodule_iff_halfSpaceTrace_eq_zero`. -/
 theorem W1p.mem_w1pVanishingOnSubmodule_iff_halfSpaceTrace_ae_eq_zero (hp : p ≠ (∞ : ℝ≥0∞))
     (a c : ℝ) (ℓ : E →L[ℝ] ℝ)
     (u : W1p (volume : Measure (WithLp 2 (ℝ × E))) (normalHalfSpace a) p) :
@@ -271,11 +287,12 @@ theorem W1p.mem_w1pVanishingOnSubmodule_iff_halfSpaceTrace_ae_eq_zero (hp : p �
   exact w1pVanishingOnSubmodule_antitone (setOf_fst_eq_and_lt_subset a c ℓ)
     (mem_w1pVanishingOnSubmodule_of_halfSpaceTrace_ae_eq_zero hp hℓ hu)
 
-/-- **The trace characterization on a half-space, for a half-hyperplane.** Let `1 ≤ p < ∞`, let
-`H = {x | a < x.fst}` in `ℝ × E`, and let `ℓ : E →L[ℝ] ℝ` be nonzero. A function `u ∈ W^{1,p}(H)`
-is the limit in `W^{1,p}(H)` of restrictions to `H` of test functions on `ℝ × E` whose supports are
-disjoint from `{x | x.fst = a ∧ ℓ x.snd ≤ c}` if and only if its trace on `{a} × E` vanishes almost
-everywhere on `{y | ℓ y < c}`. -/
+/-- *The trace characterization on a half-space, for a half-hyperplane.* Let $`1 \le p < \infty`,
+let $`H = \{x \mid a < \operatorname{fst}(x)\}` in $`\mathbb{R} \times E`, and let
+{lean}`ℓ : E →L[ℝ] ℝ` be nonzero. A function $`u \in W^{1,p}(H)` is the limit in $`W^{1,p}(H)` of
+restrictions to $`H` of test functions on $`\mathbb{R} \times E` whose supports are disjoint from
+{lean}`{x : WithLp 2 (ℝ × E) | x.fst = a ∧ ℓ x.snd ≤ c}` if and only if its trace on
+$`\{a\} \times E` vanishes almost everywhere on {lean}`{y | ℓ y < c}`. -/
 theorem W1p.exists_seq_tendsto_restrictL_ofTestFunctionₗ_iff_halfSpaceTrace_ae_eq_zero
     (hp : p ≠ (∞ : ℝ≥0∞)) (a c : ℝ) {ℓ : E →L[ℝ] ℝ} (hℓ : ℓ ≠ 0)
     (u : W1p (volume : Measure (WithLp 2 (ℝ × E))) (normalHalfSpace a) p) :

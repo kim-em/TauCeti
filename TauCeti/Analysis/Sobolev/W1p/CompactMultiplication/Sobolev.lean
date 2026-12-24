@@ -8,34 +8,39 @@ module
 public import TauCeti.Analysis.Sobolev.LipschitzDomain.Wkp.Embedding
 public import TauCeti.Analysis.Sobolev.W1p.CompactMultiplication.Basic
 import TauCeti.Data.ENNReal.Inv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compact multiplication by Sobolev coefficients at every exponent
 
-Let `Ω` be a bounded open subset of a finite-dimensional real inner product space of dimension
-`n`. Multiplication by `α ∈ Lʳ(Ω)` with `n < r` is compact from `W^{1,q}_0(Ω)` to `L^q(Ω)`
-only for `q ≤ r` (`TauCeti.W1p0.exists_isCompactOperator_value_smul`). A coefficient of class
-`W^{1,p}` with `n ≤ p` is better: on a set whose closure is a compact subset of its domain it lies
-in `L^s` for every finite `s` (and is bounded when `n < p`, by Morrey), so multiplication by it is
-compact `W^{1,q}_0(Ω) → L^q(Ω)` for *every* finite `q ≥ 1`, including `q > p`. The same holds on
-all of `W^{1,q}(Ω)` for a bounded Lipschitz domain `Ω ⊆ ℝ × E` and `n ≤ p`, and for a coefficient
-of class `W^{m+1,p}(Ω)` with `n ≤ (m + 1) p`, which for finite `p` embeds in `W^{1,(m+1)p}(Ω)`.
+Let $`\Omega` be a bounded open subset of a finite-dimensional real inner product space of dimension
+$`n`. Multiplication by $`\alpha \in L^r(\Omega)` with $`n < r` is compact from $`W^{1,q}_0(\Omega)`
+to $`L^q(\Omega)` only for $`q \le r` ({name}`TauCeti.W1p0.exists_isCompactOperator_value_smul`). A
+coefficient of class $`W^{1,p}` with $`n \le p` is better: on a set whose closure is a compact
+subset of its domain it lies in $`L^s` for every finite $`s` (and is bounded when $`n < p`, by
+Morrey), so multiplication by it is compact $`W^{1,q}_0(\Omega) \to L^q(\Omega)` for _every_ finite
+$`q \ge 1`, including $`q > p`. The same holds on all of $`W^{1,q}(\Omega)` for a bounded Lipschitz
+domain $`\Omega \subseteq \mathbb{R} \times E` and $`n \le p`, and for a coefficient of class
+$`W^{m+1,p}(\Omega)` with $`n \le (m + 1) p`, which for finite $`p` embeds in
+$`W^{1,(m+1)p}(\Omega)`.
 
 ## Main declarations
 
-* `TauCeti.W1p0.exists_isCompactOperator_value_smul_of_w1p`: compact multiplication on
-  `W^{1,q}_0(Ω)` at every finite `q ≥ 1` by a `W^{1,p}` coefficient, `n ≤ p`, defined on a
-  neighbourhood of `closure Ω`.
-* `TauCeti.W1p0.exists_isCompactOperator_value_smul_of_wkp`: the same for a `W^{m+1,p}`
+* {forward}`TauCeti.W1p0.exists_isCompactOperator_value_smul_of_w1p`: compact multiplication on
+  $`W^{1,q}_0(\Omega)` at every finite $`q \ge 1` by a $`W^{1,p}` coefficient, $`n \le p`, defined
+  on a neighbourhood of $`\operatorname{closure}(\Omega)`.
+* {forward}`TauCeti.W1p0.exists_isCompactOperator_value_smul_of_wkp`: the same for a $`W^{m+1,p}`
   coefficient.
-* `TauCeti.W1p.exists_isCompactOperator_value_smul_of_w1p_of_isLipschitzDomainWith` and
-  `TauCeti.W1p.exists_isCompactOperator_value_smul_of_wkp_of_isLipschitzDomainWith`: the
-  versions on all of `W^{1,q}(Ω)` for a bounded Lipschitz domain `Ω ⊆ ℝ × E`, for `n ≤ p` and
-  `n ≤ (m + 1) p` respectively.
+* {forward}`TauCeti.W1p.exists_isCompactOperator_value_smul_of_w1p_of_isLipschitzDomainWith` and
+  {forward}`TauCeti.W1p.exists_isCompactOperator_value_smul_of_wkp_of_isLipschitzDomainWith`: the
+  versions on all of $`W^{1,q}(\Omega)` for a bounded Lipschitz domain
+  $`\Omega \subseteq \mathbb{R} \times E`, for $`n \le p` and $`n \le (m + 1) p` respectively.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Theorem C.1.10
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Theorem C.1.10
   and Lemma C.2.2.
 -/
 
@@ -56,11 +61,12 @@ section Interior
 
 variable {μ : Measure E} [μ.IsAddHaarMeasure]
 
-/-- **Compact multiplication by `W^{1,p}` coefficients on `W^{1,q}_0`, every finite `q`.** Let
-`Ω` be a bounded open set whose closure lies in an open set `Ω'`, let `n = dim E`,
-`1 ≤ p ≤ ∞` with `n ≤ p`, and `α ∈ W^{1,p}(Ω')`. Then multiplication `u ↦ u α` is a compact
-operator `W^{1,q}_0(Ω) → L^q(Ω)` for every finite `q ≥ 1`, including `q > p`: `α` lies in
-`L^s(Ω)` for every finite `s` (`TauCeti.W1p.memLp_value_of_isCompact_closure_of_finrank_le`). -/
+/-- *Compact multiplication by $`W^{1,p}` coefficients on $`W^{1,q}_0`, every finite {lean}`q`.* Let
+{lean}`Ω` be a bounded open set whose closure lies in an open set {lean}`Ω'`, let $`n = \dim E`,
+$`1 \le p \le \infty` with $`n \le p`, and $`\alpha \in W^{1,p}(\Omega')`. Then multiplication
+$`u \mapsto u \alpha` is a compact operator $`W^{1,q}_0(\Omega) \to L^q(\Omega)` for every finite
+$`q \ge 1`, including $`q > p`: {lean}`α` lies in $`L^s(\Omega)` for every finite $`s`
+({name}`TauCeti.W1p.memLp_value_of_isCompact_closure_of_finrank_le`). -/
 theorem W1p0.exists_isCompactOperator_value_smul_of_w1p {Ω Ω' : Opens E}
     (hΩ : IsBounded (Ω : Set E)) (hΩΩ' : closure (Ω : Set E) ⊆ Ω') {p : ℝ≥0∞} [Fact (1 ≤ p)]
     (hnp : (finrank ℝ E : ℝ≥0∞) ≤ p) (α : W1p μ Ω' p) :
@@ -73,9 +79,9 @@ theorem W1p0.exists_isCompactOperator_value_smul_of_w1p {Ω Ω' : Opens E}
     (W1p.memLp_value_of_isCompact_closure_of_finrank_le hnp hΩ.isCompact_closure hΩΩ'
       (max q (finrank ℝ E + 1)) α)
 
-/-- **Compact multiplication by `W^{m+1,p}` coefficients on `W^{1,q}_0`, every finite `q`.**
-The higher-order form of `TauCeti.W1p0.exists_isCompactOperator_value_smul_of_w1p`, under the
-same hypothesis `n ≤ p`. -/
+/-- *Compact multiplication by $`W^{m+1,p}` coefficients on $`W^{1,q}_0`, every finite {lean}`q`.*
+The higher-order form of {name}`TauCeti.W1p0.exists_isCompactOperator_value_smul_of_w1p`, under the
+same hypothesis $`n \le p`. -/
 theorem W1p0.exists_isCompactOperator_value_smul_of_wkp {Ω Ω' : Opens E}
     (hΩ : IsBounded (Ω : Set E)) (hΩΩ' : closure (Ω : Set E) ⊆ Ω') {p : ℝ≥0∞} [Fact (1 ≤ p)]
     (hnp : (finrank ℝ E : ℝ≥0∞) ≤ p) (m : ℕ)
@@ -93,11 +99,12 @@ section LipschitzDomain
 
 variable {Ω : Opens (WithLp 2 (ℝ × E))} {L : ℝ≥0}
 
-/-- **Compact multiplication by `W^{1,p}` coefficients on bounded Lipschitz domains, every
-finite `q`.** Let `Ω ⊆ ℝ × E` be a bounded Lipschitz domain, `n = dim (ℝ × E)`, `1 ≤ p ≤ ∞`
-with `n ≤ p`, and `α ∈ W^{1,p}(Ω)`. Then multiplication `u ↦ u α` is a compact operator
-`W^{1,q}(Ω) → L^q(Ω)` for every finite `q ≥ 1`, including `q > p`: `α` lies in `L^s(Ω)` for
-every finite `s`. -/
+/-- *Compact multiplication by $`W^{1,p}` coefficients on bounded Lipschitz domains, every finite
+{lean}`q`.* Let $`\Omega \subseteq \mathbb{R} \times E` be a bounded Lipschitz domain,
+$`n = \dim (\mathbb{R} \times E)`, $`1 \le p \le \infty` with $`n \le p`, and
+$`\alpha \in W^{1,p}(\Omega)`. Then multiplication $`u \mapsto u \alpha` is a compact operator
+$`W^{1,q}(\Omega) \to L^q(\Omega)` for every finite $`q \ge 1`, including $`q > p`: {lean}`α` lies
+in $`L^s(\Omega)` for every finite $`s`. -/
 theorem W1p.exists_isCompactOperator_value_smul_of_w1p_of_isLipschitzDomainWith
     (hΩ : (Ω : Set (WithLp 2 (ℝ × E))).IsLipschitzDomainWith L)
     (hb : IsBounded (Ω : Set (WithLp 2 (ℝ × E)))) {p : ℝ≥0∞} [Fact (1 ≤ p)]
@@ -120,11 +127,13 @@ theorem W1p.exists_isCompactOperator_value_smul_of_w1p_of_isLipschitzDomainWith
       ((add_pos_of_nonneg_of_pos zero_le one_pos).trans_le (le_max_left _ _)).ne')).2
       ((hC α).trans_lt (by finiteness)))
 
-/-- **Compact multiplication by `W^{m+1,p}` coefficients on bounded Lipschitz domains, every
-finite `q`.** Let `Ω ⊆ ℝ × E` be a bounded Lipschitz domain, `n = dim (ℝ × E)`, `1 ≤ p ≤ ∞` with
-`n ≤ (m + 1) p`, and `α ∈ W^{m+1,p}(Ω)`. Then multiplication `u ↦ u α` is a compact operator
-`W^{1,q}(Ω) → L^q(Ω)` for every finite `q ≥ 1`: for finite `p`, `α` lies in `W^{1,(m+1)p}(Ω)`,
-and `TauCeti.W1p.exists_isCompactOperator_value_smul_of_w1p_of_isLipschitzDomainWith` applies. -/
+/-- *Compact multiplication by $`W^{m+1,p}` coefficients on bounded Lipschitz domains, every finite
+{lean}`q`.* Let $`\Omega \subseteq \mathbb{R} \times E` be a bounded Lipschitz domain,
+$`n = \dim (\mathbb{R} \times E)`, $`1 \le p \le \infty` with $`n \le (m + 1) p`, and
+$`\alpha \in W^{m+1,p}(\Omega)`. Then multiplication $`u \mapsto u \alpha` is a compact operator
+$`W^{1,q}(\Omega) \to L^q(\Omega)` for every finite $`q \ge 1`: for finite {lean}`p`, {lean}`α` lies
+in $`W^{1,(m+1)p}(\Omega)`, and
+{name}`TauCeti.W1p.exists_isCompactOperator_value_smul_of_w1p_of_isLipschitzDomainWith` applies. -/
 theorem W1p.exists_isCompactOperator_value_smul_of_wkp_of_isLipschitzDomainWith
     (hΩ : (Ω : Set (WithLp 2 (ℝ × E))).IsLipschitzDomainWith L)
     (hb : IsBounded (Ω : Set (WithLp 2 (ℝ × E)))) {p : ℝ≥0∞} [Fact (1 ≤ p)] (m : ℕ)

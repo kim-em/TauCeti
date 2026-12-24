@@ -8,11 +8,13 @@ module
 public import TauCeti.Analysis.Sobolev.W1p.Interval.Density
 import Mathlib.Analysis.Real.Cardinality
 
-/-!
-# Nonseparability of `W^{1,∞}` on an interval
+set_option doc.verso true
 
-On every nonempty bounded open interval, the functions `x ↦ |x - t|`, with `t` in the
-interval, give an uncountable family whose pairwise `W^{1,∞}` distances are at least two.
+/-!
+# Nonseparability of $`W^{1,\infty}` on an interval
+
+On every nonempty bounded open interval, the functions $`x \mapsto |x - t|`, with $`t` in the
+interval, give an uncountable family whose pairwise $`W^{1,\infty}` distances are at least two.
 Their weak derivatives differ by two on the interval between the two corners. Thus the
 full Sobolev norm, unlike the uniform norm of the continuous representatives, is not separable.
 
@@ -22,7 +24,7 @@ closure-defined zero-boundary subspace.
 
 ## References
 
-* R. A. Adams, J. J. F. Fournier, *Sobolev Spaces*, 2nd ed., §3, for the distinction between
+* R. A. Adams, J. J. F. Fournier, _Sobolev Spaces_, 2nd ed., §3, for the distinction between
   finite and infinite exponents in separability and smooth approximation.
 -/
 
@@ -35,7 +37,7 @@ open scoped ENNReal
 
 namespace TauCeti.W1p
 
-/-- The corner functions `|x - t|` form a two-separated family in `W^{1,∞}(a,b)`.
+/-- The corner functions $`|x - t|` form a two-separated family in $`W^{1,\infty}(a,b)`.
 The parameter ranges over the whole open interval. -/
 theorem exists_pairwise_two_le_dist_Ioo_top (a b : ℝ) :
     ∃ u : Ioo a b → W1p volume ⟨Ioo a b, isOpen_Ioo⟩ ⊤,

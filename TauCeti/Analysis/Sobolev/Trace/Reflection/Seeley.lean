@@ -12,67 +12,75 @@ public import Mathlib.LinearAlgebra.Lagrange
 public import TauCeti.Analysis.Sobolev.Trace.Reflection.HalfSpace
 import Mathlib.Analysis.SpecificLimits.Normed
 import TauCeti.Analysis.Calculus.ContDiff.Cutoff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Seeley's extension of smooth functions across a half-space boundary
 
-A function which is `C^∞` on the closed upper half-space `{(t, x) | 0 ≤ t}` of `ℝ × E` is the
-restriction of a `C^∞` function on the whole space. Seeley's extension operator defines it at
-negative times by an infinite reflection
+A function which is $`C^{\infty}` on the closed upper half-space $`\{(t, x) \mid 0 \le t\}` of
+$`\mathbb{R} \times E` is the restriction of a $`C^{\infty}` function on the whole space. Seeley's
+extension operator defines it at negative times by an infinite reflection
 
-`(seeleyExtension f) (t, x) = ∑ₖ aₖ ψ(-2ᵏ t) f(-2ᵏ t, x)`,  `t < 0`,
+$`(\operatorname{seeleyExtension} f)(t, x) = \sum_k a_k \psi(-2^k t) f(-2^k t, x)`,  $`t < 0`,
 
-where `ψ` is a smooth cutoff equal to `1` on `(-∞, 1]` and to `0` on `[2, ∞)`, and the coefficients
-`aₖ = seeleyCoeff k` solve the infinite moment problem
+where $`\psi` is a smooth cutoff equal to $`1` on $`(-\infty, 1]` and to $`0` on $`[2, \infty)`, and
+the coefficients {forward_lean (ns := TauCeti.HalfSpaceExtension)}`aₖ = seeleyCoeff k` solve the
+infinite moment problem
 
-`∑ₖ aₖ (-2ᵏ) ^ j = 1` for every `j`, with `∑ₖ |aₖ| 2 ^ (k j) < ∞`
+$`\sum_k a_k (-2^k)^j = 1` for every $`j`, with $`\sum_k |a_k| 2^{k j} < \infty`
 
-(`TauCeti.HalfSpaceExtension.tsum_seeleyCoeff_mul_neg_pow` and
-`TauCeti.HalfSpaceExtension.summable_abs_seeleyCoeff_mul_pow`). The moment identities say that every
-derivative of the reflected function matches the corresponding derivative of `f` at `t = 0`, and the
-cutoff makes the series converge with all its derivatives. Unlike the finite reflections of
-`TauCeti.HalfSpaceExtension.halfSpaceReflection`, which preserve `Cⁿ` regularity only for bounded
-`n`, one operator works for every order at once: it sends `Cⁿ` inputs to `Cⁿ` functions for every
-`n : ℕ∞` (`TauCeti.HalfSpaceExtension.contDiff_seeleyExtension`). The extension depends only on
-the values of `f` on the closed half-space, and it is linear: at each negative time only finitely
-many terms of the series are nonzero.
+({forward}`TauCeti.HalfSpaceExtension.tsum_seeleyCoeff_mul_neg_pow` and
+{forward}`TauCeti.HalfSpaceExtension.summable_abs_seeleyCoeff_mul_pow`). The moment identities say
+that every derivative of the reflected function matches the corresponding derivative of $`f` at
+$`t = 0`, and the cutoff makes the series converge with all its derivatives. Unlike the finite
+reflections of {name}`TauCeti.HalfSpaceExtension.halfSpaceReflection`, which preserve $`C^n`
+regularity only for bounded $`n`, one operator works for every order at once: it sends $`C^n` inputs
+to $`C^n` functions for every $`n \in \mathbb{N}_\infty`
+({forward}`TauCeti.HalfSpaceExtension.contDiff_seeleyExtension`). The extension depends only on the
+values of $`f` on the closed half-space, and it is linear: at each negative time only finitely many
+terms of the series are nonzero.
 
-The coefficients are Seeley's `aₖ = ∏_{j ≠ k} (1 + 2ʲ) / (2ʲ - 2ᵏ)`. For finitely many nodes
-`2⁰, …, 2ᴺ` the products over `j ≤ N` are the Lagrange weights which evaluate an interpolating
-polynomial at `-1`, so `∑_{k ≤ N} a_k^{(N)} 2^{k n} = (-1) ^ n` for `n ≤ N`. The factors with
-`j < k` make `a_k^{(N)}` decay like `2^{-k² / 2}`, uniformly in `N`, while the factors with `j > k`
-form a convergent product. Tannery's theorem passes the identities to the limit `N → ∞`.
+The coefficients are Seeley's $`a_k = \prod_{j \ne k} (1 + 2^j) / (2^j - 2^k)`. For finitely many
+nodes $`2^0, \ldots, 2^N` the products over $`j \le N` are the Lagrange weights which evaluate an
+interpolating polynomial at $`-1`, so $`\sum_{k \le N} a_k^{(N)} 2^{k n} = (-1)^n` for $`n \le N`.
+The factors with $`j < k` make $`a_k^{(N)}` decay like $`2^{-k^2 / 2}`, uniformly in $`N`, while the
+factors with $`j > k` form a convergent product. Tannery's theorem passes the identities to the
+limit $`N \to \infty`.
 
 ## Main declarations
 
-* `TauCeti.HalfSpaceExtension.seeleyCoeff`: Seeley's coefficients.
-* `TauCeti.HalfSpaceExtension.tsum_seeleyCoeff_smul_compContinuousLinearMap_timeScale`: the
-  coefficients reproduce every continuous multilinear map from its time dilations by `-2ᵏ`.
-* `TauCeti.HalfSpaceExtension.seeleyExtension`: Seeley's extension operator.
-* `TauCeti.HalfSpaceExtension.contDiff_seeleyExtension`: the extension of a function `Cⁿ` on the
-  closed upper half-space is `Cⁿ`, for every `n : ℕ∞`.
-* `TauCeti.HalfSpaceExtension.iteratedFDeriv_seeleyExtension_of_neg` and
-  `TauCeti.HalfSpaceExtension.norm_iteratedFDeriv_seeleyExtension_le_of_neg`: the derivatives of
-  the extension at negative times are the reflected derivatives of the cut-off input
-  `TauCeti.HalfSpaceExtension.seeleyCutoff`, with the resulting estimates.
-* `TauCeti.HalfSpaceExtension.iteratedFDeriv_seeleyExtension_of_nonneg`: at nonnegative times the
-  derivatives of the extension are those of the input within the closed upper half-space.
-* `TauCeti.HalfSpaceExtension.exists_contDiff_eqOn_upperHalfSpace`: a function `Cⁿ` on the
-  half-space near a point agrees there, near the point, with a function `Cⁿ` on the whole space.
-* `TauCeti.HalfSpaceExtension.exists_contDiff_eqOn_Ici_prod`,
-  `TauCeti.HalfSpaceExtension.exists_contDiff_eqOn_Iic_prod`: a function `Cⁿ` on the closed
-  half-space `[a, ∞) × E` or `(-∞, b] × E` is the restriction of a function `Cⁿ` on the whole
-  space, for every `n : ℕ∞`; by translation and reflection in time.
-* `TauCeti.HalfSpaceExtension.exists_contDiff_eqOn_Icc_prod`,
-  `TauCeti.HalfSpaceExtension.exists_contDiff_eqOn_prod_Icc`: a function `Cⁿ` on a closed slab
-  `[a, b] × E`, or `E × [a, b]`, is the restriction of a function `Cⁿ` on the whole space. A cutoff
-  in the slab coordinate splits it into two parts, each extended across one of the two boundary
-  hyperplanes.
+* {forward}`TauCeti.HalfSpaceExtension.seeleyCoeff`: Seeley's coefficients.
+* {forward}`TauCeti.HalfSpaceExtension.tsum_seeleyCoeff_smul_compContinuousLinearMap_timeScale`: the
+  coefficients reproduce every continuous multilinear map from its time dilations by $`-2^k`.
+* {forward}`TauCeti.HalfSpaceExtension.seeleyExtension`: Seeley's extension operator.
+* {forward}`TauCeti.HalfSpaceExtension.contDiff_seeleyExtension`: the extension of a function $`C^n`
+  on the closed upper half-space is $`C^n`, for every $`n \in \mathbb{N}_\infty`.
+* {forward}`TauCeti.HalfSpaceExtension.iteratedFDeriv_seeleyExtension_of_neg` and
+  {forward}`TauCeti.HalfSpaceExtension.norm_iteratedFDeriv_seeleyExtension_le_of_neg`: the
+  derivatives of the extension at negative times are the reflected derivatives of the cut-off input
+  {forward}`TauCeti.HalfSpaceExtension.seeleyCutoff`, with the resulting estimates.
+* {forward}`TauCeti.HalfSpaceExtension.iteratedFDeriv_seeleyExtension_of_nonneg`: at nonnegative
+  times the derivatives of the extension are those of the input within the closed upper half-space.
+* {forward}`TauCeti.HalfSpaceExtension.exists_contDiff_eqOn_upperHalfSpace`: a function $`C^n` on
+  the half-space near a point agrees there, near the point, with a function $`C^n` on the whole
+  space.
+* {forward}`TauCeti.HalfSpaceExtension.exists_contDiff_eqOn_Ici_prod`,
+  {forward}`TauCeti.HalfSpaceExtension.exists_contDiff_eqOn_Iic_prod`: a function $`C^n` on the
+  closed half-space $`[a, \infty) \times E` or $`(-\infty, b] \times E` is the restriction of a
+  function $`C^n` on the whole space, for every $`n \in \mathbb{N}_\infty`; by translation and
+  reflection in time.
+* {forward}`TauCeti.HalfSpaceExtension.exists_contDiff_eqOn_Icc_prod`,
+  {forward}`TauCeti.HalfSpaceExtension.exists_contDiff_eqOn_prod_Icc`: a function $`C^n` on a closed
+  slab $`[a, b] \times E`, or $`E \times [a, b]`, is the restriction of a function $`C^n` on the
+  whole space. A cutoff in the slab coordinate splits it into two parts, each extended across one of
+  the two boundary hyperplanes.
 
 ## References
 
-* R. T. Seeley, *Extension of `C^∞` functions defined in a half space*,
-  Proc. Amer. Math. Soc. **15** (1964), 625–626.
+* R. T. Seeley, _Extension of $`C^{\infty}` functions defined in a half space_,
+  Proc. Amer. Math. Soc. *15* (1964), 625–626.
 -/
 
 public section
@@ -86,18 +94,19 @@ namespace TauCeti.HalfSpaceExtension
 
 /-! ### Seeley's coefficients -/
 
-/-- The factor of node `j` in the Lagrange weight of node `k`, for the nodes `2 ^ j` and the
-evaluation point `-1`. -/
+/-- The factor of node {lean}`j` in the Lagrange weight of node {lean}`k`, for the nodes $`2^j` and
+the evaluation point $`-1`. -/
 private def seeleyFactor (k j : ℕ) : ℝ := (-1 - 2 ^ j) / (2 ^ k - 2 ^ j)
 
-/-- The Lagrange weight of the node `2 ^ k` among the nodes `2 ^ 0, …, 2 ^ N`, at the point `-1`. -/
+/-- The Lagrange weight of the node $`2^k` among the nodes $`2^0, \ldots, 2^N`, at the point $`-1`.
+-/
 private def seeleyWeight (N k : ℕ) : ℝ :=
   (Lagrange.basis (Finset.range (N + 1)) (fun j : ℕ ↦ (2 : ℝ) ^ j) k).eval (-1)
 
-/-- The factors of the nodes below `k`. -/
+/-- The factors of the nodes below {lean}`k`. -/
 private def seeleyHead (k : ℕ) : ℝ := ∏ j ∈ Finset.range k, seeleyFactor k j
 
-/-- The factors of the first `M` nodes above `k`. -/
+/-- The factors of the first {lean}`M` nodes above {lean}`k`. -/
 private def seeleyTail (k M : ℕ) : ℝ := ∏ i ∈ Finset.range M, seeleyFactor k (k + 1 + i)
 
 private theorem seeleyWeight_eq_prod (N k : ℕ) :
@@ -120,7 +129,7 @@ private theorem seeleyWeight_eq_head_mul_tail {N k : ℕ} (hk : k ≤ N) :
   rw [seeleyWeight_eq_prod, hsplit, Finset.prod_union hdisj, seeleyHead, seeleyTail,
     Finset.prod_Ico_eq_prod_range, show N + 1 - (k + 1) = N - k by omega]
 
-/-- The Lagrange weights reproduce the monomials of degree at most `N` at `-1`. -/
+/-- The Lagrange weights reproduce the monomials of degree at most {lean}`N` at $`-1`. -/
 private theorem sum_seeleyWeight_mul_pow {N n : ℕ} (hn : n ≤ N) :
     ∑ k ∈ Finset.range (N + 1), seeleyWeight N k * ((2 : ℝ) ^ k) ^ n = (-1) ^ n := by
   have hinj : InjOn (fun j : ℕ ↦ (2 : ℝ) ^ j) (↑(Finset.range (N + 1)) : Set ℕ) :=
@@ -134,7 +143,7 @@ private theorem sum_seeleyWeight_mul_pow {N n : ℕ} (hn : n ≤ N) :
   rw [h]
   exact Finset.sum_congr rfl fun k _ ↦ mul_comm _ _
 
-/-- A factor above `k` lies between `1` and `1 + 2 (1/2) ^ i`. -/
+/-- A factor above {lean}`k` lies between $`1` and $`1 + 2 (1/2)^i`. -/
 private theorem one_le_seeleyFactor_add (k i : ℕ) :
     1 ≤ seeleyFactor k (k + 1 + i) ∧ seeleyFactor k (k + 1 + i) ≤ 1 + 2 * (1 / 2) ^ i := by
   have hx : (1 : ℝ) ≤ 2 ^ k := one_le_pow₀ (by norm_num)
@@ -181,7 +190,7 @@ private theorem seeleyTail_le (k M : ℕ) : seeleyTail k M ≤ Real.exp 4 := by
         rw [← Finset.mul_sum]
         linarith [sum_geometric_two_le M]
 
-/-- The factors below `k` gain a factor `2 (1/2) ^ k` from `k` to `k + 1`. -/
+/-- The factors below {lean}`k` gain a factor $`2 (1/2)^k` from {lean}`k` to $`k + 1`. -/
 private theorem abs_seeleyHead_succ_le (k : ℕ) :
     |seeleyHead (k + 1)| ≤ 2 * (1 / 2) ^ k * |seeleyHead k| := by
   have hfac (j : ℕ) (hj : j < k) : |seeleyFactor (k + 1) j| ≤ 1 / 2 * |seeleyFactor k j| := by
@@ -226,11 +235,11 @@ private theorem summable_abs_seeleyHead_mul_pow (n : ℕ) :
     _ = (2 * 2 ^ n * (1 / 2 : ℝ) ^ k) * (|seeleyHead k| * ((2 : ℝ) ^ k) ^ n) := by ring
     _ ≤ 1 / 2 * (|seeleyHead k| * ((2 : ℝ) ^ k) ^ n) := by gcongr
 
-/-- **Seeley's coefficients** `aₖ = ∏_{j ≠ k} (1 + 2ʲ) / (2ʲ - 2ᵏ)`: the factors of the nodes
-`j < k` times the convergent product of the factors of the nodes `j > k`
-(`tendsto_prod_seeleyCoeff`). They satisfy
-`∑ₖ aₖ (-2ᵏ) ^ j = 1` for every `j` (`tsum_seeleyCoeff_mul_neg_pow`) with absolute convergence
-against every power of `2ᵏ` (`summable_abs_seeleyCoeff_mul_pow`). -/
+/-- *Seeley's coefficients* $`a_k = \prod_{j \ne k} (1 + 2^j) / (2^j - 2^k)`: the factors of the
+nodes $`j < k` times the convergent product of the factors of the nodes $`j > k`
+({forward}`tendsto_prod_seeleyCoeff`). They satisfy $`\sum_k a_k (-2^k)^j = 1` for every $`j`
+({forward}`tsum_seeleyCoeff_mul_neg_pow`) with absolute convergence against every power of $`2^k`
+({forward}`summable_abs_seeleyCoeff_mul_pow`). -/
 def seeleyCoeff (k : ℕ) : ℝ := seeleyHead k * ⨆ M, seeleyTail k M
 
 private theorem bddAbove_range_seeleyTail (k : ℕ) : BddAbove (Set.range (seeleyTail k)) :=
@@ -252,9 +261,9 @@ private theorem tendsto_seeleyWeight (k : ℕ) :
   filter_upwards [eventually_ge_atTop k] with N hN
   exact (seeleyWeight_eq_head_mul_tail hN).symm
 
-/-- **Seeley's product formula.** The coefficient `aₖ` is the limit of the finite products
-`∏_{j ≤ N, j ≠ k} (1 + 2ʲ) / (2ʲ - 2ᵏ)`, the Lagrange weights of the node `2ᵏ` among the nodes
-`2⁰, …, 2ᴺ` at the point `-1`. -/
+/-- *Seeley's product formula.* The coefficient $`a_k` is the limit of the finite products
+$`\prod_{j \le N, j \ne k} (1 + 2^j) / (2^j - 2^k)`, the Lagrange weights of the node $`2^k` among
+the nodes $`2^0, \ldots, 2^N` at the point $`-1`. -/
 theorem tendsto_prod_seeleyCoeff (k : ℕ) :
     Tendsto (fun N ↦ ∏ j ∈ (Finset.range (N + 1)).erase k, (1 + (2 : ℝ) ^ j) / (2 ^ j - 2 ^ k))
       atTop (𝓝 (seeleyCoeff k)) := by
@@ -264,7 +273,7 @@ theorem tendsto_prod_seeleyCoeff (k : ℕ) :
   rw [seeleyFactor, ← neg_div_neg_eq]
   congr 1 <;> ring
 
-/-- Seeley's coefficients are absolutely summable against every power of `2ᵏ`. -/
+/-- Seeley's coefficients are absolutely summable against every power of $`2^k`. -/
 theorem summable_abs_seeleyCoeff_mul_pow (n : ℕ) :
     Summable fun k ↦ |seeleyCoeff k| * ((2 : ℝ) ^ k) ^ n := by
   refine ((summable_abs_seeleyHead_mul_pow n).mul_left (Real.exp 4)).of_nonneg_of_le
@@ -273,7 +282,7 @@ theorem summable_abs_seeleyCoeff_mul_pow (n : ℕ) :
   gcongr
   exact abs_seeleyCoeff_le k
 
-/-- Seeley's coefficients against the powers of the nodes `2ᵏ` give the powers of `-1`. -/
+/-- Seeley's coefficients against the powers of the nodes $`2^k` give the powers of $`-1`. -/
 theorem tsum_seeleyCoeff_mul_pow (n : ℕ) :
     ∑' k, seeleyCoeff k * ((2 : ℝ) ^ k) ^ n = (-1) ^ n := by
   classical
@@ -305,8 +314,8 @@ theorem tsum_seeleyCoeff_mul_pow (n : ℕ) :
       simp [g, show k ≤ N from Nat.lt_succ_iff.mp (Finset.mem_range.mp hk)]
   exact tendsto_nhds_unique hlim (tendsto_const_nhds.congr' (hconst.mono fun _ h ↦ h.symm))
 
-/-- **Seeley's moment identities**: against the powers of the nodes `-2ᵏ`, Seeley's coefficients
-sum to `1`. -/
+/-- *Seeley's moment identities*: against the powers of the nodes $`-2^k`, Seeley's coefficients
+sum to $`1`. -/
 theorem tsum_seeleyCoeff_mul_neg_pow (n : ℕ) :
     ∑' k, seeleyCoeff k * (-(2 : ℝ) ^ k) ^ n = 1 := by
   have h (k : ℕ) : seeleyCoeff k * (-(2 : ℝ) ^ k) ^ n =
@@ -316,7 +325,7 @@ theorem tsum_seeleyCoeff_mul_neg_pow (n : ℕ) :
   rw [tsum_mul_left, tsum_seeleyCoeff_mul_pow, ← mul_pow]
   norm_num
 
-/-- Seeley's coefficients are summable against every power of the nodes `-2ᵏ`. -/
+/-- Seeley's coefficients are summable against every power of the nodes $`-2^k`. -/
 theorem summable_seeleyCoeff_mul_neg_pow (n : ℕ) :
     Summable fun k ↦ seeleyCoeff k * (-(2 : ℝ) ^ k) ^ n :=
   .of_norm (by simpa [abs_mul, abs_pow] using summable_abs_seeleyCoeff_mul_pow n)
@@ -326,8 +335,8 @@ theorem summable_seeleyCoeff_mul_neg_pow (n : ℕ) :
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- The terms of Seeley's reproducing series for a multilinear map of order `m` are bounded by
-`|aₖ| (2ᵏ) ^ m ‖A‖`. -/
+/-- The terms of Seeley's reproducing series for a multilinear map of order {lean}`m` are bounded by
+$`|a_k| (2^k)^m \|A\|`. -/
 private theorem norm_seeleyCoeff_smul_compContinuousLinearMap_le {m : ℕ}
     (A : (ℝ × E) [×m]→L[ℝ] F) (k : ℕ) :
     ‖seeleyCoeff k • A.compContinuousLinearMap (fun _ ↦ timeScale (-2 ^ k))‖ ≤
@@ -344,8 +353,8 @@ private theorem norm_seeleyCoeff_smul_compContinuousLinearMap_le {m : ℕ}
     _ = ((2 : ℝ) ^ k) ^ m * ‖A‖ := by rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin,
         mul_comm]
 
-/-- **Seeley's coefficients reproduce multilinear maps.** A continuous multilinear map is the
-`aₖ`-weighted sum of its precompositions with the time dilations by the nodes `-2ᵏ`. This is the
+/-- *Seeley's coefficients reproduce multilinear maps.* A continuous multilinear map is the
+$`a_k`-weighted sum of its precompositions with the time dilations by the nodes $`-2^k`. This is the
 identity behind the matching of all derivatives of the extension across the boundary. -/
 theorem tsum_seeleyCoeff_smul_compContinuousLinearMap_timeScale [CompleteSpace F] {m : ℕ}
     (A : (ℝ × E) [×m]→L[ℝ] F) :
@@ -369,9 +378,11 @@ theorem tsum_seeleyCoeff_smul_compContinuousLinearMap_timeScale [CompleteSpace F
 
 /-! ### The extension operator -/
 
-/-- **Seeley's extension operator.** At nonnegative times it is `f`; at a negative time `t` it is
-the infinite reflection `∑ₖ aₖ ψ(-2ᵏ t) f(-2ᵏ t, x)`, where `aₖ = seeleyCoeff k` and the cutoff
-`ψ = Real.smoothTransition (2 - ·)` is `1` on `(-∞, 1]` and `0` on `[2, ∞)`. -/
+/-- *Seeley's extension operator.* At nonnegative times it is {lean}`f`; at a negative time $`t` it
+is the infinite reflection $`\sum_k a_k \psi(-2^k t) f(-2^k t, x)`, where
+{forward_lean}`aₖ = seeleyCoeff k` and the cutoff
+$`\psi(s) = \operatorname{smoothTransition}(2 - s)`, with {name}`Real.smoothTransition` is $`1` on
+$`(-\infty, 1]` and $`0` on $`[2, \infty)`. -/
 def seeleyExtension (f : ℝ × E → F) (x : ℝ × E) : F :=
   if 0 ≤ x.1 then f x else
     ∑' k, seeleyCoeff k • Real.smoothTransition (2 + 2 ^ k * x.1) • f (timeScale (-2 ^ k) x)
@@ -392,7 +403,7 @@ theorem seeleyExtension_eqOn_upperHalfSpace (f : ℝ × E → F) :
     EqOn (seeleyExtension f) f (upperHalfSpace E) :=
   fun _ hx ↦ seeleyExtension_of_nonneg f (mem_upperHalfSpace.mp hx)
 
-/-- Reflecting a nonpositive time at a node `-2ᵏ` lands in the upper half-space. -/
+/-- Reflecting a nonpositive time at a node $`-2^k` lands in the upper half-space. -/
 theorem timeScale_neg_two_pow_mem_upperHalfSpace (k : ℕ) {x : ℝ × E} (hx : x.1 ≤ 0) :
     timeScale (-2 ^ k) x ∈ upperHalfSpace E := by
   rw [mem_upperHalfSpace, timeScale_apply]
@@ -421,12 +432,12 @@ theorem seeleyExtension_smul (c : ℝ) (f : ℝ × E → F) :
 
 /-! ### Smoothness of the extension -/
 
-/-- The input cut off at normal coordinates `t ≥ 2`, unchanged for `t ≤ 1`. The extension at a
+/-- The input cut off at normal coordinates $`t \ge 2`, unchanged for $`t \le 1`. The extension at a
 negative time is the reflected series of this cut-off input. -/
 def seeleyCutoff (f : ℝ × E → F) (y : ℝ × E) : F := Real.smoothTransition (2 - y.1) • f y
 
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] in
-/-- The cut-off input is the input scaled by the smooth transition at `2 - t`. -/
+/-- The cut-off input is the input scaled by the smooth transition at $`2 - t`. -/
 theorem seeleyCutoff_apply (f : ℝ × E → F) (y : ℝ × E) :
     seeleyCutoff f y = Real.smoothTransition (2 - y.1) • f y := by
   rw [seeleyCutoff]
@@ -438,13 +449,13 @@ theorem contDiffOn_seeleyCutoff {n : ℕ∞} {f : ℝ × E → F}
   ((Real.smoothTransition.contDiff.comp (contDiff_const.sub contDiff_fst)).contDiffOn).smul hf
 
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] in
-/-- The cut-off input vanishes at normal coordinates `t > 2`. -/
+/-- The cut-off input vanishes at normal coordinates $`t > 2`. -/
 theorem seeleyCutoff_eq_zero (f : ℝ × E → F) {y : ℝ × E} (hy : 2 < y.1) :
     seeleyCutoff f y = 0 := by
   rw [seeleyCutoff, Real.smoothTransition.zero_of_nonpos (by linarith), zero_smul]
 
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] in
-/-- The cut-off input agrees with the input at normal coordinates `t ≤ 1`. -/
+/-- The cut-off input agrees with the input at normal coordinates $`t \le 1`. -/
 theorem seeleyCutoff_eq_self (f : ℝ × E → F) {y : ℝ × E} (hy : y.1 ≤ 1) :
     seeleyCutoff f y = f y := by
   rw [seeleyCutoff, Real.smoothTransition.one_of_one_le (by linarith), one_smul]
@@ -454,8 +465,8 @@ private theorem seeleyCutoff_timeScale (f : ℝ × E → F) (k : ℕ) (x : ℝ �
       Real.smoothTransition (2 + 2 ^ k * x.1) • f (timeScale (-2 ^ k) x) := by
   rw [seeleyCutoff, timeScale_apply, neg_mul, sub_neg_eq_add]
 
-/-- Along the orbits of a point of the lower half-space under the dilations by `-2ᵏ`, a function
-continuous on the upper half-space and vanishing at normal coordinates `t > 2` is bounded,
+/-- Along the orbits of a point of the lower half-space under the dilations by $`-2^k`, a function
+continuous on the upper half-space and vanishing at normal coordinates $`t > 2` is bounded,
 uniformly near the point. -/
 private theorem exists_forall_norm_timeScale_le {G : Type*} [NormedAddCommGroup G]
     {φ : ℝ × E → G} (hφ : ContinuousOn φ (upperHalfSpace E))
@@ -535,10 +546,11 @@ theorem seeleyExtension_sub (f g : ℝ × E → F) :
     seeleyExtension (f - g) = seeleyExtension f - seeleyExtension g := by
   rw [sub_eq_add_neg, seeleyExtension_add, seeleyExtension_neg, ← sub_eq_add_neg]
 
-/-- **Seeley's reflection of a Taylor series.** Let `g` have a Taylor series `p` up to order `n` on
-the closed upper half-space whose coefficients vanish at normal coordinates `t > 2`. If the
-reflected series `∑ₖ aₖ g(-2ᵏ t, x)` converges on the lower half-space, it has there the reflected
-Taylor series `∑ₖ aₖ p(-2ᵏ t, x)` precomposed with the dilations by `-2ᵏ`. -/
+/-- *Seeley's reflection of a Taylor series.* Let {lean}`g` have a Taylor series {lean}`p` up to
+order {lean}`n` on the closed upper half-space whose coefficients vanish at normal coordinates
+$`t > 2`. If the reflected series $`\sum_k a_k g(-2^k t, x)` converges on the lower half-space, it
+has there the reflected Taylor series $`\sum_k a_k p(-2^k t, x)` precomposed with the dilations by
+$`-2^k`. -/
 private theorem hasFTaylorSeriesUpToOn_tsum_seeleyCoeff_smul [CompleteSpace F] {n : ℕ∞}
     {g : ℝ × E → F} {p : ℝ × E → FormalMultilinearSeries ℝ (ℝ × E) F}
     (hp : HasFTaylorSeriesUpToOn n g p (upperHalfSpace E))
@@ -602,8 +614,8 @@ private theorem hasFTaylorSeriesUpToOn_tsum_seeleyCoeff_smul_seeleyCutoff [Compl
       simpa only [seeleyCutoff_timeScale] using
         summable_seeleyCoeff_smul_seeleyCutoff hf.continuousOn (mem_lowerHalfSpace.mp hz)
 
-/-- **Seeley's extension theorem.** If `f` is `Cⁿ` on the closed upper half-space, for any
-`n : ℕ∞`, its Seeley extension is `Cⁿ` on the whole space. -/
+/-- *Seeley's extension theorem.* If {lean}`f` is $`C^n` on the closed upper half-space, for any
+{lean}`n : ℕ∞`, its Seeley extension is $`C^n` on the whole space. -/
 theorem contDiff_seeleyExtension [CompleteSpace F] {n : ℕ∞} {f : ℝ × E → F}
     (hf : ContDiffOn ℝ n f (upperHalfSpace E)) : ContDiff ℝ n (seeleyExtension f) := by
   classical
@@ -636,9 +648,9 @@ theorem contDiff_seeleyExtension [CompleteSpace F] {n : ℕ∞} {f : ℝ × E �
       piecewise_eq_of_notMem _ _ _ fun h ↦ hx (mem_upperHalfSpace.mp h)]
     exact tsum_congr fun k ↦ by simp only [seeleyCutoff_timeScale]
 
-/-- At a nonnegative time, the `m`-th derivative of the extension of a function `Cⁿ` on the closed
-upper half-space, with `m ≤ n`, is the `m`-th derivative of the input within the closed upper
-half-space. -/
+/-- At a nonnegative time, the {lean}`m`-th derivative of the extension of a function $`C^n` on the
+closed upper half-space, with $`m \le n`, is the {lean}`m`-th derivative of the input within the
+closed upper half-space. -/
 theorem iteratedFDeriv_seeleyExtension_of_nonneg [CompleteSpace F] {n : ℕ∞} {f : ℝ × E → F}
     (hf : ContDiffOn ℝ n f (upperHalfSpace E)) {x : ℝ × E} (hx : 0 ≤ x.1) {m : ℕ}
     (hm : (m : ℕ∞) ≤ n) :
@@ -648,10 +660,10 @@ theorem iteratedFDeriv_seeleyExtension_of_nonneg [CompleteSpace F] {n : ℕ∞} 
     iteratedFDerivWithin_eq_iteratedFDeriv uniqueDiffOn_upperHalfSpace
       ((contDiff_seeleyExtension hf).contDiffAt.of_le (by exact_mod_cast hm)) hxs]
 
-/-- **Derivatives of Seeley's extension.** At a negative time, the `m`-th derivative of the
-extension of a function `Cⁿ` on the closed upper half-space, with `m ≤ n`, is the `aₖ`-weighted
-sum of the `m`-th derivatives of the cut-off input at the reflected points, precomposed with the
-dilations by `-2ᵏ`. -/
+/-- *Derivatives of Seeley's extension.* At a negative time, the {lean}`m`-th derivative of the
+extension of a function $`C^n` on the closed upper half-space, with $`m \le n`, is the
+$`a_k`-weighted sum of the {lean}`m`-th derivatives of the cut-off input at the reflected points,
+precomposed with the dilations by $`-2^k`. -/
 theorem iteratedFDeriv_seeleyExtension_of_neg [CompleteSpace F] {n : ℕ∞} {f : ℝ × E → F}
     (hf : ContDiffOn ℝ n f (upperHalfSpace E)) {x : ℝ × E} (hx : x.1 < 0) {m : ℕ}
     (hm : (m : ℕ∞) ≤ n) :
@@ -671,10 +683,10 @@ theorem iteratedFDeriv_seeleyExtension_of_neg [CompleteSpace F] {n : ℕ∞} {f 
     ← hq.eq_iteratedFDerivWithin_of_uniqueDiffOn (by exact_mod_cast hm)
       uniqueDiffOn_lowerHalfSpace (mem_of_mem_nhds hlow)]
 
-/-- **Derivative estimates for Seeley's extension.** At a negative time, the `m`-th derivative of
-the extension of a function `Cⁿ` on the closed upper half-space, with `m ≤ n`, is bounded by
-`∑ₖ |aₖ| (2ᵏ) ^ m` times any bound on the `m`-th derivatives of the cut-off input on the closed
-upper half-space. -/
+/-- *Derivative estimates for Seeley's extension.* At a negative time, the {lean}`m`-th derivative
+of the extension of a function $`C^n` on the closed upper half-space, with $`m \le n`, is bounded by
+$`\sum_k |a_k| (2^k)^m` times any bound on the {lean}`m`-th derivatives of the cut-off input on the
+closed upper half-space. -/
 theorem norm_iteratedFDeriv_seeleyExtension_le_of_neg [CompleteSpace F] {n : ℕ∞} {f : ℝ × E → F}
     (hf : ContDiffOn ℝ n f (upperHalfSpace E)) {x : ℝ × E} (hx : x.1 < 0) {m : ℕ}
     (hm : (m : ℕ∞) ≤ n) {C : ℝ}
@@ -704,10 +716,10 @@ theorem contDiff_seeleyExtension_contDiffBump_smul_eqOn_upperHalfSpace
     χ.one_of_mem_closedBall (ball_subset_closedBall hx.2), one_smul]
 
 open Metric in
-/-- **Local Seeley extension.** A function `Cⁿ` on the part of a neighbourhood `s` of `a` in the
-closed upper half-space agrees, on the half-space near `a`, with a function `Cⁿ` on the whole space:
-cut it off by a bump function supported near `a`, which makes it `Cⁿ` on the whole closed
-half-space, and apply Seeley's extension. -/
+/-- *Local Seeley extension.* A function $`C^n` on the part of a neighbourhood {lean}`s` of
+{lean}`a` in the closed upper half-space agrees, on the half-space near {lean}`a`, with a function
+$`C^n` on the whole space: cut it off by a bump function supported near {lean}`a`, which makes it
+$`C^n` on the whole closed half-space, and apply Seeley's extension. -/
 theorem exists_contDiff_eqOn_upperHalfSpace [FiniteDimensional ℝ E] [CompleteSpace F] {n : ℕ∞}
     {f : ℝ × E → F} {a : ℝ × E} {s : Set (ℝ × E)}
     (hf : ContDiffOn ℝ n f (s ∩ upperHalfSpace E)) (hs : s ∈ 𝓝 a) :
@@ -724,8 +736,8 @@ theorem exists_contDiff_eqOn_upperHalfSpace [FiniteDimensional ℝ E] [CompleteS
 
 /-! ### Extension from closed half-spaces and slabs -/
 
-/-- **Seeley extension from a translated half-space.** A function `Cⁿ` on the closed half-space
-`[a, ∞) × E` is the restriction of a function `Cⁿ` on the whole space. -/
+/-- *Seeley extension from a translated half-space.* A function $`C^n` on the closed half-space
+$`[a, \infty) \times E` is the restriction of a function $`C^n` on the whole space. -/
 theorem exists_contDiff_eqOn_Ici_prod [CompleteSpace F] {n : ℕ∞} {f : ℝ × E → F} {a : ℝ}
     (hf : ContDiffOn ℝ n f (Ici a ×ˢ univ)) :
     ∃ g : ℝ × E → F, ContDiff ℝ n g ∧ EqOn g f (Ici a ×ˢ univ) := by
@@ -740,8 +752,8 @@ theorem exists_contDiff_eqOn_Ici_prod [CompleteSpace F] {n : ℕ∞} {f : ℝ ×
     (seeleyExtension_eqOn_upperHalfSpace _ (mem_upperHalfSpace.mpr (sub_nonneg.mpr hz.1))).trans
       (by simp)⟩
 
-/-- **Seeley extension from a reflected half-space.** A function `Cⁿ` on the closed half-space
-`(-∞, b] × E` is the restriction of a function `Cⁿ` on the whole space. -/
+/-- *Seeley extension from a reflected half-space.* A function $`C^n` on the closed half-space
+$`(-\infty, b] \times E` is the restriction of a function $`C^n` on the whole space. -/
 theorem exists_contDiff_eqOn_Iic_prod [CompleteSpace F] {n : ℕ∞} {f : ℝ × E → F} {b : ℝ}
     (hf : ContDiffOn ℝ n f (Iic b ×ˢ univ)) :
     ∃ g : ℝ × E → F, ContDiff ℝ n g ∧ EqOn g f (Iic b ×ˢ univ) := by
@@ -755,8 +767,8 @@ theorem exists_contDiff_eqOn_Iic_prod [CompleteSpace F] {n : ℕ∞} {f : ℝ ×
     (seeleyExtension_eqOn_upperHalfSpace _ (mem_upperHalfSpace.mpr (sub_nonneg.mpr hz.1))).trans
       (by simp)⟩
 
-/-- **Seeley extension from a slab.** A function `Cⁿ` on the closed slab `[a, b] × E` is the
-restriction of a function `Cⁿ` on the whole space. -/
+/-- *Seeley extension from a slab.* A function $`C^n` on the closed slab $`[a, b] \times E` is the
+restriction of a function $`C^n` on the whole space. -/
 theorem exists_contDiff_eqOn_Icc_prod [CompleteSpace F] {n : ℕ∞} {f : ℝ × E → F} {a b : ℝ}
     (hf : ContDiffOn ℝ n f (Icc a b ×ˢ univ)) :
     ∃ g : ℝ × E → F, ContDiff ℝ n g ∧ EqOn g f (Icc a b ×ˢ univ) := by
@@ -797,8 +809,8 @@ theorem exists_contDiff_eqOn_Icc_prod [CompleteSpace F] {n : ℕ∞} {f : ℝ ×
     rfl
   · exact ⟨0, contDiff_const, fun z hz ↦ absurd (hz.1.1.trans hz.1.2) (not_le.mpr hab)⟩
 
-/-- **Seeley extension from a slab, slab coordinate last.** A function `Cⁿ` on the closed slab
-`E × [a, b]` is the restriction of a function `Cⁿ` on the whole space. -/
+/-- *Seeley extension from a slab, slab coordinate last.* A function $`C^n` on the closed slab
+$`E \times [a, b]` is the restriction of a function $`C^n` on the whole space. -/
 theorem exists_contDiff_eqOn_prod_Icc [CompleteSpace F] {n : ℕ∞} {f : E × ℝ → F} {a b : ℝ}
     (hf : ContDiffOn ℝ n f (univ ×ˢ Icc a b)) :
     ∃ g : E × ℝ → F, ContDiff ℝ n g ∧ EqOn g f (univ ×ˢ Icc a b) := by

@@ -8,6 +8,9 @@ module
 public import TauCeti.Analysis.Sobolev.W1p.Basic
 import TauCeti.Analysis.Sobolev.W1p.Restriction
 import TauCeti.MeasureTheory.Function.LpSeminorm.AddMeasure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Componentwise Poincaré–Wirtinger inequalities
@@ -16,12 +19,12 @@ On a disconnected domain the gradient does not control deviation from one global
 function can take different constant values on different components. Instead one subtracts the
 mean on each component.
 
-For a disjoint open cover, a common Poincaré–Wirtinger constant on the pieces gives
-exactly the same constant on their union after this componentwise normalization. This holds for
-all `1 ≤ p ≤ ∞`. At finite exponents the `p`-th power integrals add; at infinity the essential
-suprema combine by a supremum. No separation of the closures of the pieces is required.
-For an infinite union the common bound on the component constants is an explicit
-hypothesis, not a consequence of boundedness of the union.
+For a disjoint open cover, a common Poincaré–Wirtinger constant on the pieces gives exactly the same
+constant on their union after this componentwise normalization. This holds for all
+$`1 \le p \le \infty`. At finite exponents the $`p`-th power integrals add; at infinity the
+essential suprema combine by a supremum. No separation of the closures of the pieces is required.
+For an infinite union the common bound on the component constants is an explicit hypothesis, not a
+consequence of boundedness of the union.
 
 The normalizing function is specified by its values on each piece. Its values outside the
 union are immaterial and left unconstrained by the statement. When the pieces are nonempty and
@@ -29,12 +32,12 @@ preconnected they are precisely the connected components of the union.
 
 ## Main declarations
 
-* `TauCeti.W1p.exists_eqOn_setAverage_and_eLpNorm_value_sub_le_of_pairwise_disjoint`:
+* {forward}`TauCeti.W1p.exists_eqOn_setAverage_and_eLpNorm_value_sub_le_of_pairwise_disjoint`:
   glue a uniform family of Poincaré–Wirtinger inequalities with no loss in the constant.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §5.8.1: the connected-domain
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §5.8.1: the connected-domain
   Poincaré–Wirtinger inequality.
 -/
 
@@ -54,13 +57,13 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {Ω : Opens E} {ι : Type*} {U : ι → Opens E}
   {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **Componentwise Poincaré–Wirtinger with uniform constants.** Suppose a disjoint
-open cover of `Ω` has a Poincaré–Wirtinger inequality with the same constant `C` on every piece.
-For every `u ∈ W^{1,p}(Ω)`, subtracting its mean separately on each piece gives an `Lᵖ` bound
-by `C` times the norm of its weak gradient on `Ω`, including at `p = ∞`.
+/-- *Componentwise Poincaré–Wirtinger with uniform constants.* Suppose a disjoint open cover of
+{lean}`Ω` has a Poincaré–Wirtinger inequality with the same constant {lean}`C` on every piece. For
+every $`u \in W^{1,p}(\Omega)`, subtracting its mean separately on each piece gives an $`L^p` bound
+by {lean}`C` times the norm of its weak gradient on {lean}`Ω`, including at $`p = \infty`.
 
 The conclusion characterizes the normalizing function on the cover, without imposing any
-condition on its irrelevant values outside `Ω`. -/
+condition on its irrelevant values outside {lean}`Ω`. -/
 theorem W1p.exists_eqOn_setAverage_and_eLpNorm_value_sub_le_of_pairwise_disjoint
     (hd : Pairwise (Disjoint on fun i ↦ (U i : Set E)))
     (hcover : ⋃ i, (U i : Set E) = Ω) (C : ℝ≥0)

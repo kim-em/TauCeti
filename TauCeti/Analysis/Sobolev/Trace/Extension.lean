@@ -11,54 +11,62 @@ public import TauCeti.Analysis.Sobolev.W1p.Extension
 import TauCeti.Analysis.Normed.Lp.ProdLp
 import TauCeti.Analysis.Sobolev.W1p.Density
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extension by reflection from a half-space, and the half-space trace
 
-Every Sobolev function on the half-space `H = normalHalfSpace a = {x | a < x.fst}` of the
-Euclidean product `ℝ × E` extends to a Sobolev function on the whole space: its even reflection
-across the boundary hyperplane `{a} × E`. This file packages that extension as a bounded linear
-operator
+Every Sobolev function on the half-space $`H` = {name}`TauCeti.normalHalfSpace`
+$`a = \{x \mid a < x_1\}` of the Euclidean product $`\mathbb{R} \times E` extends to a Sobolev
+function on the whole space: its even reflection across the boundary hyperplane $`\{a\} \times E`.
+This file packages that extension as a bounded linear operator
 
-`TauCeti.W1p.extendByReflectionL a : W^{1,p}(H) →L[ℝ] W^{1,p}(ℝ × E)`,
+{forward}`TauCeti.W1p.extendByReflectionL` $`a : W^{1,p}(H) \to_{L[\mathbb{R}]}
+  W^{1,p}(\mathbb{R} \times E)`,
 
-for every `1 ≤ p ≤ ∞`, with norm at most `2`, and a right inverse of restriction to `H`. Its value
-is `u` on `H` and `u ∘ ρ` on the other side, where `ρ (t, y) = (2a - t, y)`; its gradient is
-`∇u` on `H` and the reflected gradient `R (∇u ∘ ρ)` on the other side, `R (s, z) = (-s, z)`. The
-analytic content, that this pair is a weak derivative across the hyperplane, is
-`TauCeti.HasWeakFDerivOn.add_comp_normalReflection`.
+for every $`1 \le p \le \infty`, with norm at most $`2`, and a right inverse of restriction to $`H`.
+Its value is $`u` on $`H` and $`u \circ \rho` on the other side, where $`\rho (t, y) = (2a - t, y)`;
+its gradient is $`\nabla u` on $`H` and the reflected gradient $`R (\nabla u \circ \rho)` on the
+other side, $`R(s, z) = (-s, z)`. The analytic content, that this pair is a weak derivative across
+the hyperplane, is {name}`TauCeti.HasWeakFDerivOn.add_comp_normalReflection`.
 
-Composing with the whole-space trace `TauCeti.W1p.hyperplaneTrace` gives the trace of an
-arbitrary `W^{1,p}` function on the half-space, `TauCeti.W1p.halfSpaceTrace`, for `1 ≤ p < ∞`.
-By the one-sided trace estimate `TauCeti.W1p.norm_hyperplaneTrace_rpow_le_restrictL` it is
-controlled by the Sobolev norm on the half-space alone (with norm at most one for `p = 2`), and
-it agrees with the trace of every whole-space extension.
+Composing with the whole-space trace {name}`TauCeti.W1p.hyperplaneTrace` gives the trace of an
+arbitrary $`W^{1,p}` function on the half-space, {forward}`TauCeti.W1p.halfSpaceTrace`, for
+$`1 \le p < \infty`. By the one-sided trace estimate
+{name}`TauCeti.W1p.norm_hyperplaneTrace_rpow_le_restrictL` it is controlled by the Sobolev norm on
+the half-space alone (with norm at most one for $`p = 2`), and it agrees with the trace of every
+whole-space extension.
 
-Unlike extension by zero (`TauCeti.W1p0.extendByZeroL`), which needs the zero boundary condition
-of `W^{1,p}_0`, the reflection extends every Sobolev function on the half-space. The half-space
-is the local model for extension and trace on domains with Lipschitz boundary.
+Unlike extension by zero ({name}`TauCeti.W1p0.extendByZeroL`), which needs the zero boundary
+condition of $`W^{1,p}_0`, the reflection extends every Sobolev function on the half-space. The
+half-space is the local model for extension and trace on domains with Lipschitz boundary.
 
 ## Main declarations
 
-* `TauCeti.W1p.extendByReflectionL`: the extension operator, with
-  `TauCeti.W1p.restrictL_extendByReflectionL`, `TauCeti.W1p.norm_extendByReflectionL_le`,
-  `TauCeti.W1p.opNorm_extendByReflectionL_le`, and its value and gradient
-  `TauCeti.W1p.value_extendByReflectionL_ae` and `TauCeti.W1p.gradient_extendByReflectionL_ae`.
-* `TauCeti.W1p.denseRange_restrictL_ofTestFunctionₗ_normalHalfSpace`: for `p < ∞`, restrictions
-  of test functions on the whole space are dense in `W^{1,p}(H)`.
-* `TauCeti.W1p.halfSpaceTrace`: the `Lᵖ` trace on `{a} × E` of a `W^{1,p}` function on the
-  half-space, with `TauCeti.W1p.norm_halfSpaceTrace_rpow_le`, the bounds
-  `TauCeti.W1p.norm_halfSpaceTrace_le` and `TauCeti.W1p.opNorm_halfSpaceTrace_le` with constant
-  `p ^ (1 / p)`, the sharper `H¹` bounds `TauCeti.W1p.norm_halfSpaceTrace_le_norm` and
-  `TauCeti.W1p.opNorm_halfSpaceTrace_le_one`, and `TauCeti.W1p.halfSpaceTrace_restrictL`. On
-  `W^{1,p}_0` of the half-space it agrees with the zero-boundary trace
-  (`TauCeti.W1p.halfSpaceTrace_coe_w1p0`) and so vanishes
-  (`TauCeti.W1p.halfSpaceTrace_eq_zero_of_w1p0`).
+* {forward}`TauCeti.W1p.extendByReflectionL`: the extension operator, with
+  {forward}`TauCeti.W1p.restrictL_extendByReflectionL`,
+  {forward}`TauCeti.W1p.norm_extendByReflectionL_le`,
+  {forward}`TauCeti.W1p.opNorm_extendByReflectionL_le`, and its value and gradient
+  {forward}`TauCeti.W1p.value_extendByReflectionL_ae` and
+  {forward}`TauCeti.W1p.gradient_extendByReflectionL_ae`.
+* {forward}`TauCeti.W1p.denseRange_restrictL_ofTestFunctionₗ_normalHalfSpace`: for $`p < \infty`,
+  restrictions of test functions on the whole space are dense in $`W^{1,p}(H)`.
+* {forward}`TauCeti.W1p.halfSpaceTrace`: the $`L^p` trace on $`\{a\} \times E` of a $`W^{1,p}`
+  function on the half-space, with {forward}`TauCeti.W1p.norm_halfSpaceTrace_rpow_le`, the bounds
+  {forward}`TauCeti.W1p.norm_halfSpaceTrace_le` and {forward}`TauCeti.W1p.opNorm_halfSpaceTrace_le`
+  with constant $`p^{1 / p}`, the sharper $`H^1` bounds
+  {forward}`TauCeti.W1p.norm_halfSpaceTrace_le_norm` and
+  {forward}`TauCeti.W1p.opNorm_halfSpaceTrace_le_one`, and
+  {forward}`TauCeti.W1p.halfSpaceTrace_restrictL`. On $`W^{1,p}_0` of the half-space it agrees with
+  the zero-boundary trace ({forward}`TauCeti.W1p.halfSpaceTrace_coe_w1p0`) and so vanishes
+  ({forward}`TauCeti.W1p.halfSpaceTrace_eq_zero_of_w1p0`).
 
 ## References
 
-H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*, Lemma 9.2;
-L. C. Evans, *Partial Differential Equations*, Chapter 5, §5.4 and §5.5.
+H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_, Lemma 9.2;
+L. C. Evans, _Partial Differential Equations_, Chapter 5, §5.4 and §5.5.
 -/
 
 public section
@@ -194,11 +202,12 @@ private theorem extendJetL_mem_w1pSubmodule (a : ℝ)
     rw [Sobolev1JetLp.candidateWeakFDeriv_def, h1, h2, WithLp.add_snd, jetFlip_snd,
       WithLp.snd_indicator, WithLp.snd_indicator]
 
-/-- **Extension by reflection** from the half-space `{x | a < x.fst}` to the whole space: a
-Sobolev function `u` on the half-space is sent to its even reflection, equal to `u` on the
-half-space and to `u ∘ ρ` on the other side, `ρ` being the reflection in `{a} × E`. It is a
-right inverse of restriction (`TauCeti.W1p.restrictL_extendByReflectionL`) with norm at most `2`
-(`TauCeti.W1p.norm_extendByReflectionL_le`). -/
+/-- *Extension by reflection* from the half-space {lean}`{x : WithLp 2 (ℝ × E) | a < x.fst}` to the
+whole space: a Sobolev function $`u` on the half-space is sent to its even reflection, equal to $`u`
+on the half-space and to $`u \circ \rho` on the other side, $`\rho` being the reflection in
+$`\{a\} \times E`. It is a right inverse of restriction
+({forward}`TauCeti.W1p.restrictL_extendByReflectionL`) with norm at most $`2`
+({forward}`TauCeti.W1p.norm_extendByReflectionL_le`). -/
 def W1p.extendByReflectionL (a : ℝ) :
     W1p (volume : Measure (WithLp 2 (ℝ × E))) (normalHalfSpace a) p →L[ℝ]
       W1p (volume : Measure (WithLp 2 (ℝ × E))) ⊤ p :=
@@ -236,8 +245,8 @@ private theorem ae_indicator_eq_and_comp_normalReflection (a : ℝ) {F : Type*} 
     with x h1 h2
   exact ⟨h1, h2⟩
 
-/-- The value of the reflection extension is `u` on the half-space and `u ∘ ρ` on the other side,
-almost everywhere. -/
+/-- The value of the reflection extension is {lean}`u` on the half-space and $`u \circ \rho` on the
+other side, almost everywhere. -/
 theorem W1p.value_extendByReflectionL_ae (a : ℝ)
     (u : W1p (volume : Measure (WithLp 2 (ℝ × E))) (normalHalfSpace a) p) :
     W1p.value (W1p.extendByReflectionL a u) =ᵐ[volume] fun x =>
@@ -253,9 +262,9 @@ theorem W1p.value_extendByReflectionL_ae (a : ℝ)
   rw [h1, coe_extendByReflectionL, h2, WithLp.add_fst, jetFlip_fst, WithLp.fst_indicator,
     WithLp.fst_indicator, ← h3, ← h3ρ]
 
-/-- The weak gradient of the reflection extension is `∇u` on the half-space and the reflected
-gradient `R (∇u ∘ ρ)` on the other side, almost everywhere, where `R` negates the normal
-component. -/
+/-- The weak gradient of the reflection extension is $`\nabla u` on the half-space and the reflected
+gradient $`R (\nabla u \circ \rho)` on the other side, almost everywhere, where $`R` negates the
+normal component. -/
 theorem W1p.gradient_extendByReflectionL_ae (a : ℝ)
     (u : W1p (volume : Measure (WithLp 2 (ℝ × E))) (normalHalfSpace a) p) :
     W1p.gradient (W1p.extendByReflectionL a u) =ᵐ[volume] fun x =>
@@ -285,9 +294,9 @@ theorem W1p.restrictL_extendByReflectionL (a : ℝ)
   rw [h1, h2, indicator_of_mem hx,
     indicator_of_notMem (normalReflection_notMem_normalHalfSpace hx), add_zero]
 
-/-- **Density of functions smooth up to the boundary of a half-space.** For `p < ∞`, the
-restrictions to `H = normalHalfSpace a` of test functions on the whole space are dense in
-`W^{1,p}(H)`: restriction is onto, since it undoes the reflection extension. -/
+/-- *Density of functions smooth up to the boundary of a half-space.* For $`p < \infty`, the
+restrictions to $`H = \operatorname{normalHalfSpace}(a)` of test functions on the whole space are
+dense in $`W^{1,p}(H)`: restriction is onto, since it undoes the reflection extension. -/
 theorem W1p.denseRange_restrictL_ofTestFunctionₗ_normalHalfSpace (hp : p ≠ ∞) (a : ℝ) :
     DenseRange fun φ : 𝓓((⊤ : Opens (WithLp 2 (ℝ × E))), ℝ) =>
       W1p.restrictL (le_top : normalHalfSpace (E := E) a ≤ ⊤) (W1p.ofTestFunctionₗ volume ⊤ p φ) :=
@@ -310,7 +319,7 @@ theorem W1p.norm_extendByReflectionL_le (a : ℝ)
     rw [LinearIsometry.norm_map, Submodule.norm_coe]
   linarith
 
-/-- The reflection extension has operator norm at most `2`. -/
+/-- The reflection extension has operator norm at most $`2`. -/
 theorem W1p.opNorm_extendByReflectionL_le (a : ℝ) :
     ‖W1p.extendByReflectionL (E := E) (p := p) a‖ ≤ 2 :=
   ContinuousLinearMap.opNorm_le_bound _ zero_le_two (W1p.norm_extendByReflectionL_le a)
@@ -324,9 +333,10 @@ section Trace
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {p : ENNReal} [Fact (1 ≤ p)]
 
-/-- The `Lᵖ` trace on the boundary hyperplane `{a} × E` of a `W^{1,p}` function on the half-space
-`{x | a < x.fst}`: the whole-space hyperplane trace of its reflection extension. By
-`TauCeti.W1p.halfSpaceTrace_restrictL` it agrees with the trace of any whole-space extension. -/
+/-- The $`L^p` trace on the boundary hyperplane $`\{a\} \times E` of a $`W^{1,p}` function on the
+half-space {lean}`{x : WithLp 2 (ℝ × E) | a < x.fst}`: the whole-space hyperplane trace of its
+reflection extension. By {forward}`TauCeti.W1p.halfSpaceTrace_restrictL` it agrees with the trace of
+any whole-space extension. -/
 def W1p.halfSpaceTrace (hp : p ≠ ∞) (a : ℝ) :
     W1p (volume : Measure (WithLp 2 (ℝ × E))) (normalHalfSpace a) p →L[ℝ]
       Lp ℝ p (volume : Measure E) :=
@@ -338,8 +348,9 @@ theorem W1p.halfSpaceTrace_apply (hp : p ≠ ∞) (a : ℝ)
     W1p.halfSpaceTrace hp a u = W1p.hyperplaneTrace hp a (W1p.extendByReflectionL a u) :=
   (rfl)
 
-/-- For `1 ≤ p < ∞`, the `p`-th power of the `Lᵖ` norm of the half-space trace of `u` is at most
-`(p - 1) ‖u‖ᵖ + ‖∇u‖ᵖ`, with both norms taken on the half-space. -/
+/-- For $`1 \le p < \infty`, the {lean}`p`-th power of the $`L^p` norm of the half-space trace of
+{lean}`u` is at most $`(p - 1) \|u\|^p + \|\nabla u\|^p`, with both norms taken on the half-space.
+-/
 theorem W1p.norm_halfSpaceTrace_rpow_le (hp : p ≠ ∞) (a : ℝ)
     (u : W1p (volume : Measure (WithLp 2 (ℝ × E))) (normalHalfSpace a) p) :
     ‖W1p.halfSpaceTrace hp a u‖ ^ p.toReal ≤
@@ -347,8 +358,8 @@ theorem W1p.norm_halfSpaceTrace_rpow_le (hp : p ≠ ∞) (a : ℝ)
   simpa only [W1p.restrictL_extendByReflectionL, ← W1p.halfSpaceTrace_apply] using
     W1p.norm_hyperplaneTrace_rpow_le_restrictL hp a (W1p.extendByReflectionL a u)
 
-/-- For `1 ≤ p < ∞`, the half-space trace has norm at most `p ^ (1 / p)` times the Sobolev norm on
-the half-space. The constant is `1` at `p = 1`. -/
+/-- For $`1 \le p < \infty`, the half-space trace has norm at most $`p^{1 / p}` times the Sobolev
+norm on the half-space. The constant is $`1` at $`p = 1`. -/
 theorem W1p.norm_halfSpaceTrace_le (hp : p ≠ ∞) (a : ℝ)
     (u : W1p (volume : Measure (WithLp 2 (ℝ × E))) (normalHalfSpace a) p) :
     ‖W1p.halfSpaceTrace hp a u‖ ≤ p.toReal ^ p.toReal⁻¹ * ‖u‖ := by
@@ -356,29 +367,29 @@ theorem W1p.norm_halfSpaceTrace_le (hp : p ≠ ∞) (a : ℝ)
   exact Real.le_rpow_inv_mul_of_rpow_le hr (norm_nonneg _) (norm_nonneg _)
     (W1p.norm_value_le u) (W1p.norm_gradient_le u) (W1p.norm_halfSpaceTrace_rpow_le hp a u)
 
-/-- For `1 ≤ p < ∞`, the half-space trace has operator norm at most `p ^ (1 / p)`, which is `1`
-at `p = 1`. -/
+/-- For $`1 \le p < \infty`, the half-space trace has operator norm at most $`p^{1 / p}`, which is
+$`1` at $`p = 1`. -/
 theorem W1p.opNorm_halfSpaceTrace_le (hp : p ≠ ∞) (a : ℝ) :
     ‖W1p.halfSpaceTrace (E := E) hp a‖ ≤ p.toReal ^ p.toReal⁻¹ :=
   ContinuousLinearMap.opNorm_le_bound _ (by positivity) (W1p.norm_halfSpaceTrace_le hp a)
 
-/-- The `H¹` half-space trace has norm at most the Sobolev norm on the half-space. -/
+/-- The $`H^1` half-space trace has norm at most the Sobolev norm on the half-space. -/
 theorem W1p.norm_halfSpaceTrace_le_norm (a : ℝ)
     (u : W1p (volume : Measure (WithLp 2 (ℝ × E))) (normalHalfSpace a) 2) :
     ‖W1p.halfSpaceTrace ENNReal.ofNat_ne_top a u‖ ≤ ‖u‖ :=
   (W1p.norm_hyperplaneTrace_le_norm_restrictL a (W1p.extendByReflectionL a u)).trans_eq
     (by rw [W1p.restrictL_extendByReflectionL])
 
-/-- The `H¹` half-space trace has operator norm at most one. -/
+/-- The $`H^1` half-space trace has operator norm at most one. -/
 theorem W1p.opNorm_halfSpaceTrace_le_one (a : ℝ) :
     ‖W1p.halfSpaceTrace (E := E) (p := 2) ENNReal.ofNat_ne_top a‖ ≤ 1 := by
   apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
   intro u
   simpa only [one_mul] using W1p.norm_halfSpaceTrace_le_norm a u
 
-/-- The half-space trace of the restriction of a whole-space `W^{1,p}` function is its hyperplane
-trace. With `TauCeti.W1p.hyperplaneTrace_ofTestFunction_apply_ae`, this identifies the trace of
-the restriction of a test function with its classical boundary values. -/
+/-- The half-space trace of the restriction of a whole-space $`W^{1,p}` function is its hyperplane
+trace. With {name}`TauCeti.W1p.hyperplaneTrace_ofTestFunction_apply_ae`, this identifies the trace
+of the restriction of a test function with its classical boundary values. -/
 theorem W1p.halfSpaceTrace_restrictL (hp : p ≠ ∞) (a : ℝ)
     (u : W1p (volume : Measure (WithLp 2 (ℝ × E))) ⊤ p) :
     W1p.halfSpaceTrace hp a (W1p.restrictL (show normalHalfSpace (E := E) a ≤ ⊤ from le_top) u) =
@@ -391,8 +402,8 @@ theorem W1p.halfSpaceTrace_restrictL (hp : p ≠ ∞) (a : ℝ)
   rw [W1p.restrictL_extendByReflectionL] at h
   exact h.trans (W1p.value_restrictL_ae hle u)
 
-/-- On `W^{1,p}_0` of the half-space, the half-space trace agrees with the zero-boundary trace
-`TauCeti.W1p0.hyperplaneTrace`, defined through extension by zero. -/
+/-- On $`W^{1,p}_0` of the half-space, the half-space trace agrees with the zero-boundary trace
+{name}`TauCeti.W1p0.hyperplaneTrace`, defined through extension by zero. -/
 theorem W1p.halfSpaceTrace_coe_w1p0 (hp : p ≠ ∞) (a : ℝ)
     (u : W1p0 (volume : Measure (WithLp 2 (ℝ × E))) (normalHalfSpace a) p) :
     W1p.halfSpaceTrace hp a
@@ -408,8 +419,8 @@ theorem W1p.halfSpaceTrace_coe_w1p0 (hp : p ≠ ∞) (a : ℝ)
   rw [W1p0.value_extendByZeroL]
   exact (coeFn_extendByZeroLpₗᵢ_restrict ℝ _ _ _).symm
 
-/-- Functions in `W^{1,p}_0` of the half-space have zero half-space trace: the flat-model inclusion
-`W^{1,p}_0(H) ⊆ ker(halfSpaceTrace)`. -/
+/-- Functions in $`W^{1,p}_0` of the half-space have zero half-space trace: the flat-model inclusion
+$`W^{1,p}_0(H) \subseteq \ker(\operatorname{halfSpaceTrace})`. -/
 theorem W1p.halfSpaceTrace_eq_zero_of_w1p0 (hp : p ≠ ∞) (a : ℝ)
     (u : W1p0 (volume : Measure (WithLp 2 (ℝ × E))) (normalHalfSpace a) p) :
     W1p.halfSpaceTrace hp a

@@ -9,62 +9,67 @@ public import TauCeti.Analysis.Sobolev.Semiclassical.Mixed
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Lp
 import TauCeti.Analysis.Sobolev.GagliardoNirenberg.Basic
 import TauCeti.Topology.Algebra.Support.Bilinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tame product estimate for semiclassical Sobolev norms
 
-Let `E` be a finite-dimensional real inner product space, `h ≥ 0` a length scale and
-`L : F →L[ℝ] G →L[ℝ] H` a continuous bilinear map. The algebra estimate of the semiclassical norms
-(`TauCeti.exists_semiclassicalSobolevNorm_bilinear_le`) bounds `‖L (f, g)‖_{k,h}` by the product
-`‖f‖_{k,h} ‖g‖_{k,h}`, for `2k > dim E`. In an iteration that raises the order `k` one step at a
-time this is not enough: the nonlinear terms must be controlled *linearly* in the highest norm,
-with the other factor measured only in `L^∞`. This file proves this **tame**, or **Moser**, form of
-the product estimate, with a constant independent of `h`, in every dimension and at every order
-`k`: there is `C ≥ 0` with
+Let $`E` be a finite-dimensional real inner product space, $`h \ge 0` a length scale and
+$`L \colon F \to_{L[\mathbb{R}]} G \to_{L[\mathbb{R}]} H` a continuous bilinear map. The algebra
+estimate of the semiclassical norms
+({name}`TauCeti.exists_semiclassicalSobolevNorm_bilinear_le`) bounds $`\|L (f, g)\|_{k,h}` by the
+product $`\|f\|_{k,h} \|g\|_{k,h}`, for $`2k > \dim E`. In an iteration that raises the order $`k`
+one step at a time this is not enough: the nonlinear terms must be controlled _linearly_ in the
+highest norm, with the other factor measured only in $`L^{\infty}`. This file proves this *tame*, or
+*Moser*, form of the product estimate, with a constant independent of $`h`, in every dimension and
+at every order $`k`: there is $`C \ge 0` with
 
-`‖L (f, g)‖_{k,h} ≤ C ‖L‖ (‖f‖_∞ ‖g‖_{k,h} + ‖f‖_{k,h} ‖g‖_∞)`
+$`\|L (f, g)\|_{k,h} \le C \|L\| (\|f\|_{\infty} \|g\|_{k,h} + \|f\|_{k,h} \|g\|_{\infty})`
 
-for all compactly supported `f` and `g` of class `Cᵏ`
-(`TauCeti.exists_semiclassicalSobolevNorm_bilinear_le_tame`). The sup norms are `lpNorm · ∞`,
-which for continuous functions is the supremum of the pointwise norms.
+for all compactly supported $`f` and $`g` of class $`C^k`
+({forward}`TauCeti.exists_semiclassicalSobolevNorm_bilinear_le_tame`). The sup norms are
+{name}`MeasureTheory.lpNorm` with exponent $`\infty`, which for continuous functions is the supremum
+of the pointwise norms.
 
 No dilation is needed: the Moser product estimate
-`‖Dⁱ (L (f, g))‖₂ ≤ C ‖L‖ (‖f‖_∞ ‖Dⁱ g‖₂ + ‖Dⁱ f‖₂ ‖g‖_∞)`
-(`TauCeti.exists_eLpNorm_iteratedFDeriv_bilinear_le`) is homogeneous in each order `i`, so
-weighting it by `hⁱ` and summing over `i ≤ k` gives the semiclassical estimate directly.
+$`\|D^i (L(f, g))\|_2 \le C \|L\| (\|f\|_\infty \|D^i g\|_2 + \|D^i f\|_2 \|g\|_\infty)`
+({name}`TauCeti.exists_eLpNorm_iteratedFDeriv_bilinear_le`) is homogeneous in each order $`i`, so
+weighting it by $`h^i` and summing over $`i \le k` gives the semiclassical estimate directly.
 
-**Mixed norms.** For the mixed semiclassical norms of a tube, in which only the derivatives along
-a normal subspace `V` carry a factor `h` (`Submodule.mixedSemiclassicalSobolevNorm`), the same
-estimate holds for `h > 0`,
+*Mixed norms.* For the mixed semiclassical norms of a tube, in which only the derivatives along a
+normal subspace $`V` carry a factor $`h` ({name}`Submodule.mixedSemiclassicalSobolevNorm`), the same
+estimate holds for $`h > 0`,
 
-`‖L (f, g)‖_{j,h,V} ≤ C ‖L‖ (‖f‖_∞ ‖g‖_{j,h,V} + ‖f‖_{j,h,V} ‖g‖_∞)`
+$`\|L (f, g)\|_{j,h,V} \le C \|L\| (\|f\|_{\infty} \|g\|_{j,h,V} + \|f\|_{j,h,V} \|g\|_{\infty})`
 
-(`Submodule.exists_mixedSemiclassicalSobolevNorm_bilinear_le_tame`). In the normal coordinate
-rescaled by `h` the mixed norm at scale `h` is equivalent to the Sobolev norm at scale one
-(`Submodule.memLp_iteratedFDeriv_comp_normalDilation_and_semiclassicalSobolevNorm_le`), where the
-isotropic estimate applies, and the dilation changes neither products nor sup norms
-(`Submodule.lpNorm_comp_normalDilation`).
+({forward}`Submodule.exists_mixedSemiclassicalSobolevNorm_bilinear_le_tame`). In the normal
+coordinate rescaled by $`h` the mixed norm at scale $`h` is equivalent to the Sobolev norm at scale
+one ({name}`Submodule.memLp_iteratedFDeriv_comp_normalDilation_and_semiclassicalSobolevNorm_le`),
+where the isotropic estimate applies, and the dilation changes neither products nor sup norms
+({name}`Submodule.lpNorm_comp_normalDilation`).
 
-These are the estimates by which quadratic terms, such as `|f|² / h` or `h |∇σ|²` in the rescaled
-Seiberg–Witten equations near a pseudoholomorphic curve, are absorbed in a finite regularity
-ladder: with the sup norm of one factor already small, the product costs only a small multiple of
-the highest norm of the other.
+These are the estimates by which quadratic terms, such as $`|f|^2 / h` or $`h |\nabla\sigma|^2` in
+the rescaled Seiberg–Witten equations near a pseudoholomorphic curve, are absorbed in a finite
+regularity ladder: with the sup norm of one factor already small, the product costs only a small
+multiple of the highest norm of the other.
 
 ## Main results
 
-* `TauCeti.exists_semiclassicalSobolevNorm_bilinear_le_tame`: the tame product estimate for the
-  isotropic semiclassical norms, uniformly in `h ≥ 0`, and
-  `TauCeti.exists_semiclassicalSobolevNorm_apply_apply_le_tame`, the same for one fixed bilinear
-  map.
-* `Submodule.exists_mixedSemiclassicalSobolevNorm_bilinear_le_tame`: the tame product estimate for
-  the mixed semiclassical norms of a tube, uniformly in `h > 0`.
+* {forward}`TauCeti.exists_semiclassicalSobolevNorm_bilinear_le_tame`: the tame product estimate for
+  the isotropic semiclassical norms, uniformly in $`h \ge 0`, and
+  {forward}`TauCeti.exists_semiclassicalSobolevNorm_apply_apply_le_tame`, the same for one fixed
+  bilinear map.
+* {forward}`Submodule.exists_mixedSemiclassicalSobolevNorm_bilinear_le_tame`: the tame product
+  estimate for the mixed semiclassical norms of a tube, uniformly in $`h > 0`.
 
 ## References
 
 * J. Moser, *A rapidly convergent iteration method and non-linear partial differential equations
   I*, Ann. Scuola Norm. Sup. Pisa (3) 20 (1966), 265–315.
-* M. E. Taylor, *Partial Differential Equations III*, 2nd ed., Springer, 2011, Chapter 13, §3.
-* C. H. Taubes, *Gr ⇒ SW: from pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* M. E. Taylor, _Partial Differential Equations III_, 2nd ed., Springer, 2011, Chapter 13, §3.
+* C. H. Taubes, _Gr ⇒ SW: from pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
 -/
 
@@ -80,16 +85,16 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 namespace TauCeti
 
-/-- **The tame product estimate for the semiclassical norms, uniformly in the scale.** For every
-order `k` there is a constant `C ≥ 0` such that for every `h ≥ 0`, every continuous bilinear map
-`L : F →L[ℝ] G →L[ℝ] H` and all compactly supported functions `f : E → F` and `g : E → G` of class
-`Cᵏ`,
+/-- *The tame product estimate for the semiclassical norms, uniformly in the scale.* For every order
+{lean}`k` there is a constant $`C \ge 0` such that for every $`h \ge 0`, every continuous bilinear
+map $`L`, from $`F` to the continuous $`\mathbb{R}`-linear maps from $`G` to $`H`, and all compactly
+supported functions $`f : E \to F` and $`g : E \to G` of class $`C^k`,
 
-`‖L (f, g)‖_{k,h} ≤ C ‖L‖ (‖f‖_∞ ‖g‖_{k,h} + ‖f‖_{k,h} ‖g‖_∞)`.
+$`\|L (f, g)\|_{k,h} \le C \|L\| (\|f\|_{\infty} \|g\|_{k,h} + \|f\|_{k,h} \|g\|_{\infty})`.
 
-Unlike the algebra estimate `TauCeti.exists_semiclassicalSobolevNorm_bilinear_le`, it needs no
-lower bound on `k` and is linear in the norms of order `k`. The constant depends on `E`, `F`, `G`,
-`H` and `k`, but not on `h`, `L`, `f` or `g`. -/
+Unlike the algebra estimate {name}`TauCeti.exists_semiclassicalSobolevNorm_bilinear_le`, it needs no
+lower bound on {lean}`k` and is linear in the norms of order {lean}`k`. The constant depends on
+{lean}`E`, {lean}`F`, {lean}`G`, {lean}`H` and {lean}`k`, but not on $`h`, $`L`, $`f` or $`g`. -/
 theorem exists_semiclassicalSobolevNorm_bilinear_le_tame (k : ℕ) :
     ∃ C, 0 ≤ C ∧ ∀ h : ℝ, 0 ≤ h → ∀ (L : F →L[ℝ] G →L[ℝ] H) (f : E → F) (g : E → G),
       ContDiff ℝ k f → HasCompactSupport f → ContDiff ℝ k g → HasCompactSupport g →
@@ -135,8 +140,8 @@ theorem exists_semiclassicalSobolevNorm_bilinear_le_tame (k : ℕ) :
         rw [← mul_sum, sum_add_distrib, ← mul_sum, ← sum_mul]
         ring
 
-/-- The tame product estimate `TauCeti.exists_semiclassicalSobolevNorm_bilinear_le_tame` for one
-fixed continuous bilinear map `L`, with its operator norm absorbed into the constant. -/
+/-- The tame product estimate {name}`TauCeti.exists_semiclassicalSobolevNorm_bilinear_le_tame` for
+one fixed continuous bilinear map {lean}`L`, with its operator norm absorbed into the constant. -/
 theorem exists_semiclassicalSobolevNorm_apply_apply_le_tame (k : ℕ) (L : F →L[ℝ] G →L[ℝ] H) :
     ∃ C, 0 ≤ C ∧ ∀ h : ℝ, 0 ≤ h → ∀ (f : E → F) (g : E → G),
       ContDiff ℝ k f → HasCompactSupport f → ContDiff ℝ k g → HasCompactSupport g →
@@ -153,14 +158,15 @@ namespace Submodule
 
 variable (V : Submodule ℝ E) [V.HasOrthogonalProjection]
 
-/-- **The tame product estimate for the mixed norms, uniformly in the scale.** For every order
-`j` there is a constant `C ≥ 0` such that for every `h > 0`, every continuous bilinear map
-`L : F →L[ℝ] G →L[ℝ] H` and all compactly supported functions `f : E → F` and `g : E → G` of class
-`Cʲ`,
+/-- *The tame product estimate for the mixed norms, uniformly in the scale.* For every order
+{lean}`j` there is a constant $`C \ge 0` such that for every $`h > 0`, every continuous bilinear map
+$`L`, from $`F` to the continuous $`\mathbb{R}`-linear maps from $`G` to $`H`, and all compactly
+supported functions $`f : E \to F` and $`g : E \to G` of class $`C^j`,
 
-`‖L (f, g)‖_{j,h,V} ≤ C ‖L‖ (‖f‖_∞ ‖g‖_{j,h,V} + ‖f‖_{j,h,V} ‖g‖_∞)`.
+$`\|L (f, g)\|_{j,h,V} \le C \|L\| (\|f\|_{\infty} \|g\|_{j,h,V} + \|f\|_{j,h,V} \|g\|_{\infty})`.
 
-The constant depends on `E`, `F`, `G`, `H`, `V` and `j`, but not on `h`, `L`, `f` or `g`. -/
+The constant depends on {lean}`E`, {lean}`F`, {lean}`G`, {lean}`H`, {lean}`V` and {lean}`j`, but not
+on $`h`, $`L`, $`f` or $`g`. -/
 theorem exists_mixedSemiclassicalSobolevNorm_bilinear_le_tame (j : ℕ) :
     ∃ C, 0 ≤ C ∧ ∀ h : ℝ, 0 < h → ∀ (L : F →L[ℝ] G →L[ℝ] H) (f : E → F) (g : E → G),
       ContDiff ℝ j f → HasCompactSupport f → ContDiff ℝ j g → HasCompactSupport g →

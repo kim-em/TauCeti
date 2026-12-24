@@ -15,83 +15,99 @@ import TauCeti.Analysis.Calculus.ContDiff.Indicator
 import TauCeti.Analysis.Sobolev.W1p.Density
 import TauCeti.Analysis.Sobolev.W1p.Lipschitz.Basic
 import TauCeti.MeasureTheory.Function.Lp.Restriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sobolev functions vanishing on a part of the boundary
 
-For an open set `Ω`, a set `Γ` and `1 ≤ p ≤ ∞`, this file defines `W^{1,p}_Γ(Ω)`, the closure in
-`W^{1,p}(Ω)` of the restrictions to `Ω` of the smooth compactly supported functions on the whole
-space whose support stays away from `closure Γ`. For a boundary part `Γ ⊆ frontier Ω` it is the
-space of the mixed boundary value problem: a Dirichlet condition is imposed on `closure Γ`, which
-may be larger than `Γ`, and nothing on the rest `frontier Ω \ closure Γ` of the boundary, where
-the weak formulation produces the natural (Neumann) condition. No regularity of `Ω` or of `Γ` is
-assumed in the definition.
+For an open set $`\Omega`, a set $`\Gamma` and $`1 \le p \le \infty`, this file defines
+$`W^{1,p}_{\Gamma}(\Omega)`, the closure in $`W^{1,p}(\Omega)` of the restrictions to $`\Omega` of
+the smooth compactly supported functions on the whole space whose support stays away from
+$`\operatorname{closure}(\Gamma)`. For a boundary part
+$`\Gamma \subseteq \operatorname{frontier}(\Omega)` it is the space of the mixed boundary value
+problem: a Dirichlet condition is imposed on $`\operatorname{closure}(\Gamma)`, which may be larger
+than $`\Gamma`, and nothing on the rest
+$`\operatorname{frontier}(\Omega) \setminus \operatorname{closure}(\Gamma)` of the boundary, where
+the weak formulation produces the natural (Neumann) condition. No regularity of $`\Omega` or of
+$`\Gamma` is assumed in the definition.
 
-The two extreme cases are the familiar ones. At `Γ = frontier Ω` every generator restricts to a
-test function supported in `Ω`, and conversely, so `W^{1,p}_Γ(Ω) = W^{1,p}_0(Ω)` for every open `Ω`
-and every `p` (`TauCeti.w1pVanishingOnSubmodule_frontier`). At `Γ = ∅` the generators are all
-restrictions of test functions, so `W^{1,p}_∅(Ω) = W^{1,p}(Ω)` exactly when these are dense
-(`TauCeti.w1pVanishingOnSubmodule_empty_eq_top_iff`), as on bounded Lipschitz domains for finite
-`p`.
+The two extreme cases are the familiar ones. At $`\Gamma = \operatorname{frontier}(\Omega)` every
+generator restricts to a test function supported in $`\Omega`, and conversely, so
+$`W^{1,p}_{\Gamma}(\Omega) = W^{1,p}_0(\Omega)` for every open $`\Omega` and every $`p`
+({forward}`TauCeti.w1pVanishingOnSubmodule_frontier`). At $`\Gamma = \emptyset` the generators are
+all restrictions of test functions, so $`W^{1,p}_{\emptyset}(\Omega) = W^{1,p}(\Omega)` exactly when
+these are dense ({forward}`TauCeti.w1pVanishingOnSubmodule_empty_eq_top_iff`), as on bounded
+Lipschitz domains for finite $`p`.
 
-The space shrinks as `Γ` grows and depends on `Γ` only through its closure. When `Γ` misses `Ω`,
-as a boundary part does, it contains `W^{1,p}_0(Ω)`; this can fail when `Γ` meets `Ω`, for
-instance when `Γ` contains a nonempty open subset of `Ω`. Multiplication by a smooth function
-bounded together with its gradient preserves it, as for `W^{1,p}_0(Ω)`, and when the support of
-the function misses `closure Γ` it carries `W^{1,p}_{Γ'}(Ω)` into `W^{1,p}_{Γ' ∪ Γ}(Ω)`. Its
-invariance under changes of variables is in
-`TauCeti.Analysis.Sobolev.W1p.BoundaryPart.ChangeOfVariables`.
+The space shrinks as $`\Gamma` grows and depends on $`\Gamma` only through its closure. When
+$`\Gamma` misses $`\Omega`, as a boundary part does, it contains $`W^{1,p}_0(\Omega)`; this can fail
+when $`\Gamma` meets $`\Omega`, for instance when $`\Gamma` contains a nonempty open subset of
+$`\Omega`. Multiplication by a smooth function bounded together with its gradient preserves it, as
+for $`W^{1,p}_0(\Omega)`, and when the support of the function misses
+$`\operatorname{closure}(\Gamma)` it carries $`W^{1,p}_{\Gamma'}(\Omega)` into
+$`W^{1,p}_{\Gamma' \cup \Gamma}(\Omega)`. Its invariance under changes of variables is in
+{module -checked}`TauCeti.Analysis.Sobolev.W1p.BoundaryPart.ChangeOfVariables`.
 
-For finite `p` the generators need not be smooth: a function on the whole space vanishing outside a
-compact set disjoint from `closure Γ` lies in `W^{1,p}_Γ(Ω)` as soon as it lies in `W^{1,p}`, in
-particular when it is locally Lipschitz. A cutoff equal to one on the compact set and supported away
-from `closure Γ` turns the test functions approximating it on the whole space into generators. This
-is what transports `W^{1,p}_Γ` along Lipschitz changes of variables, whose composites with test
-functions are only Lipschitz.
+For finite $`p` the generators need not be smooth: a function on the whole space vanishing outside a
+compact set disjoint from $`\operatorname{closure}(\Gamma)` lies in $`W^{1,p}_{\Gamma}(\Omega)` as
+soon as it lies in $`W^{1,p}`, in particular when it is locally Lipschitz. A cutoff equal to one on
+the compact set and supported away from $`\operatorname{closure}(\Gamma)` turns the test functions
+approximating it on the whole space into generators. This is what transports $`W^{1,p}_{\Gamma}`
+along Lipschitz changes of variables, whose composites with test functions are only Lipschitz.
 
 ## Main declarations
 
-* `TauCeti.w1pVanishingOnSubmodule`: the closed subspace `W^{1,p}_Γ(Ω)` of `W^{1,p}(Ω)`, and
-  `TauCeti.W1pVanishingOn`, the same space as a complete normed space.
-* `TauCeti.W1p.restrictL_ofTestFunctionₗ_mem_w1pVanishingOnSubmodule` and
-  `TauCeti.w1pVanishingOnSubmodule_subset_of_isClosed`: the generators lie in it, and a closed set
-  containing them contains all of it.
-* `TauCeti.W1p.apply_ae_eq_zero_of_mem_w1pVanishingOnSubmodule`: every trace operator, a
-  continuous linear map sending each generator to its boundary values, vanishes on `Γ` on it.
-* `TauCeti.mem_w1pVanishingOnSubmodule_iff_exists_seq_tendsto`: its elements are the limits of
-  sequences of generators.
-* `TauCeti.w1pVanishingOnSubmodule_antitone` and `TauCeti.w1pVanishingOnSubmodule_closure`: it is
-  antitone in `Γ` and depends only on `closure Γ`.
-* `TauCeti.w1pVanishingOnSubmodule_empty_eq_top_iff`: at `Γ = ∅` it is everything exactly when
-  the restricted test functions are dense.
-* `TauCeti.w1p0Submodule_le_w1pVanishingOnSubmodule`: it contains `W^{1,p}_0(Ω)` when `Γ` misses
-  `Ω`, and more generally `TauCeti.W1p.restrictL_mem_w1pVanishingOnSubmodule`: restriction from a
-  larger open set `U` maps `W^{1,p}_0(U)` into it when `Γ` misses `U`.
-* `TauCeti.w1pVanishingOnSubmodule_frontier`: at `Γ = frontier Ω` it is `W^{1,p}_0(Ω)`.
-* `TauCeti.W1p.restrictL_mem_w1pVanishingOnSubmodule_of_mem_w1pVanishingOnSubmodule` and
-  `TauCeti.W1p.localizeL_mem_w1pVanishingOnSubmodule`: restriction to a smaller open set preserves
-  it, and so does localization by a cutoff `ψ` to a larger one (`TauCeti.W1p.localizeL`), where only
-  the part of `Γ` on `tsupport ψ` matters.
-* `TauCeti.W1pVanishingOn.valueL`: its value map into `Lᵖ(Ω)`, injective
-  (`TauCeti.W1pVanishingOn.valueL_injective`), with dense range for `p = 2` when
-  `Γ` misses `Ω` (`TauCeti.W1pVanishingOn.denseRange_valueL_two`), nonzero on a nonempty `Ω` when
-  `Γ` misses `Ω` (`TauCeti.W1pVanishingOn.valueL_ne_zero`), and compact when the value map of
-  `W^{1,p}(Ω)` is (`TauCeti.W1pVanishingOn.isCompactOperator_valueL`).
-* `TauCeti.W1p.contDiffSMul_mem_w1pVanishingOnSubmodule`: it is stable under multiplication by
-  smooth functions bounded with their gradients, and
-  `TauCeti.W1p.contDiffSMul_mem_w1pVanishingOnSubmodule_union`: a cutoff whose support misses
-  `closure Γ` carries `W^{1,p}_{Γ'}(Ω)` into `W^{1,p}_{Γ' ∪ Γ}(Ω)`.
-* `TauCeti.W1p.restrictL_contDiffSMul_mem_w1pVanishingOnSubmodule`: a whole-space Sobolev
-  function times a cutoff supported away from `closure Γ`, restricted to `Ω`, lies in it.
-* `TauCeti.W1p.restrictL_mem_w1pVanishingOnSubmodule_of_isCompact` and
-  `TauCeti.W1p.mem_w1pVanishingOnSubmodule_of_locallyLipschitz`: for finite `p` it contains the
-  restrictions of the Sobolev, in particular of the locally Lipschitz, functions on the whole space
-  vanishing outside a compact set disjoint from `closure Γ`; in particular
-  `TauCeti.W1p.const_mem_w1pVanishingOnSubmodule_empty`: on a bounded `Ω` it contains the
-  constants for `Γ = ∅`.
-* `TauCeti.W1pVanishingOn.instNormedAddCommGroup` and
-  `TauCeti.W1pVanishingOn.instInnerProductSpace`: shortcut instances, registered locally by files
-  applying abstract Hilbert space results to `W^{1,2}_Γ(Ω)`.
+* {forward}`TauCeti.w1pVanishingOnSubmodule`: the closed subspace $`W^{1,p}_{\Gamma}(\Omega)` of
+  $`W^{1,p}(\Omega)`, and {forward}`TauCeti.W1pVanishingOn`, the same space as a complete normed
+  space.
+* {forward}`TauCeti.W1p.restrictL_ofTestFunctionₗ_mem_w1pVanishingOnSubmodule` and
+  {forward}`TauCeti.w1pVanishingOnSubmodule_subset_of_isClosed`: the generators lie in it, and a
+  closed set containing them contains all of it.
+* {forward}`TauCeti.W1p.apply_ae_eq_zero_of_mem_w1pVanishingOnSubmodule`: every trace operator, a
+  continuous linear map sending each generator to its boundary values, vanishes on $`\Gamma` on it.
+* {forward}`TauCeti.mem_w1pVanishingOnSubmodule_iff_exists_seq_tendsto`: its elements are the limits
+  of sequences of generators.
+* {forward}`TauCeti.w1pVanishingOnSubmodule_antitone` and
+  {forward}`TauCeti.w1pVanishingOnSubmodule_closure`: it is antitone in $`\Gamma` and depends only
+  on $`\operatorname{closure}(\Gamma)`.
+* {forward}`TauCeti.w1pVanishingOnSubmodule_empty_eq_top_iff`: at $`\Gamma = \emptyset` it is
+  everything exactly when the restricted test functions are dense.
+* {forward}`TauCeti.w1p0Submodule_le_w1pVanishingOnSubmodule`: it contains $`W^{1,p}_0(\Omega)` when
+  $`\Gamma` misses $`\Omega`, and more generally
+  {forward}`TauCeti.W1p.restrictL_mem_w1pVanishingOnSubmodule`: restriction from a larger open set
+  $`U` maps $`W^{1,p}_0(U)` into it when $`\Gamma` misses $`U`.
+* {forward}`TauCeti.w1pVanishingOnSubmodule_frontier`: at
+  $`\Gamma = \operatorname{frontier}(\Omega)` it is $`W^{1,p}_0(\Omega)`.
+* {forward}`TauCeti.W1p.restrictL_mem_w1pVanishingOnSubmodule_of_mem_w1pVanishingOnSubmodule` and
+  {forward}`TauCeti.W1p.localizeL_mem_w1pVanishingOnSubmodule`: restriction to a smaller open set
+  preserves it, and so does localization by a cutoff $`\psi` to a larger one
+  ({name}`TauCeti.W1p.localizeL`), where only the part of $`\Gamma` on
+  $`\operatorname{tsupport}(\psi)` matters.
+* {forward}`TauCeti.W1pVanishingOn.valueL`: its value map into $`L^p(\Omega)`, injective
+  ({forward}`TauCeti.W1pVanishingOn.valueL_injective`), with dense range for $`p = 2` when $`\Gamma`
+  misses $`\Omega` ({forward}`TauCeti.W1pVanishingOn.denseRange_valueL_two`), nonzero on a nonempty
+  $`\Omega` when $`\Gamma` misses $`\Omega` ({forward}`TauCeti.W1pVanishingOn.valueL_ne_zero`), and
+  compact when the value map of $`W^{1,p}(\Omega)` is
+  ({forward}`TauCeti.W1pVanishingOn.isCompactOperator_valueL`).
+* {forward}`TauCeti.W1p.contDiffSMul_mem_w1pVanishingOnSubmodule`: it is stable under multiplication
+  by smooth functions bounded with their gradients, and
+  {forward}`TauCeti.W1p.contDiffSMul_mem_w1pVanishingOnSubmodule_union`: a cutoff whose support
+  misses $`\operatorname{closure}(\Gamma)` carries $`W^{1,p}_{\Gamma'}(\Omega)` into
+  $`W^{1,p}_{\Gamma' \cup \Gamma}(\Omega)`.
+* {forward}`TauCeti.W1p.restrictL_contDiffSMul_mem_w1pVanishingOnSubmodule`: a whole-space Sobolev
+  function times a cutoff supported away from $`\operatorname{closure}(\Gamma)`, restricted to
+  $`\Omega`, lies in it.
+* {forward}`TauCeti.W1p.restrictL_mem_w1pVanishingOnSubmodule_of_isCompact` and
+  {forward}`TauCeti.W1p.mem_w1pVanishingOnSubmodule_of_locallyLipschitz`: for finite $`p` it
+  contains the restrictions of the Sobolev, in particular of the locally Lipschitz, functions on the
+  whole space vanishing outside a compact set disjoint from $`\operatorname{closure}(\Gamma)`; in
+  particular {forward}`TauCeti.W1p.const_mem_w1pVanishingOnSubmodule_empty`: on a bounded $`\Omega`
+  it contains the constants for $`\Gamma = \emptyset`.
+* {forward}`TauCeti.W1pVanishingOn.instNormedAddCommGroup` and
+  {forward}`TauCeti.W1pVanishingOn.instInnerProductSpace`: shortcut instances, registered locally by
+  files applying abstract Hilbert space results to $`W^{1,2}_{\Gamma}(\Omega)`.
 
 ## References
 
@@ -99,7 +115,7 @@ functions are only Lipschitz.
   domains with mixed boundary conditions*, SIAM J. Math. Anal. 48 (2016), §2 (the spaces of
   functions vanishing on a boundary part, defined as closures of test functions supported away
   from it).
-* P. Grisvard, *Elliptic Problems in Nonsmooth Domains*, §1.5 (mixed boundary conditions).
+* P. Grisvard, _Elliptic Problems in Nonsmooth Domains_, §1.5 (mixed boundary conditions).
 -/
 
 public section
@@ -117,19 +133,19 @@ variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpa
 
 /-! ### The definition -/
 
-/-- **The space `W^{1,p}_Γ(Ω)` of Sobolev functions vanishing on `Γ`**: the closure in
-`W^{1,p}(Ω)` of the restrictions to `Ω` of the smooth compactly supported functions on the whole
-space whose topological support is disjoint from `closure Γ`. These generators are the test
-functions supported in the open set `(closure Γ)ᶜ`, viewed as test functions on the whole space.
-No regularity of `Ω` or `Γ` is assumed. -/
+/-- *The space $`W^{1,p}_{\Gamma}(\Omega)` of Sobolev functions vanishing on {lean}`Γ`*: the closure
+in $`W^{1,p}(\Omega)` of the restrictions to $`\Omega` of the smooth compactly supported functions
+on the whole space whose topological support is disjoint from {lean}`closure Γ`. These generators
+are the test functions supported in the open set {lean}`(closure Γ)ᶜ`, viewed as test functions on
+the whole space. No regularity of $`\Omega` or {lean}`Γ` is assumed. -/
 def w1pVanishingOnSubmodule (mu : Measure E) [mu.IsAddHaarMeasure] (Omega : Opens E)
     (p : ℝ≥0∞) [Fact (1 ≤ p)] (Γ : Set E) : ClosedSubmodule ℝ (W1p mu Omega p) :=
   (LinearMap.range ((W1p.restrictL (le_top : Omega ≤ ⊤)).toLinearMap ∘ₗ
     W1p.ofTestFunctionₗ mu ⊤ p ∘ₗ ContinuousLinearMap.toLinearMap
       (TestFunction.monoCLM ℝ : 𝓓((Closeds.closure Γ).compl, ℝ) →L[ℝ] 𝓓((⊤ : Opens E), ℝ)))).closure
 
-/-- `W^{1,p}_Γ(Ω)` is the closure of the set of restrictions to `Ω` of the test functions on the
-whole space whose support is disjoint from `closure Γ`. -/
+/-- $`W^{1,p}_{\Gamma}(\Omega)` is the closure of the set of restrictions to $`\Omega` of the test
+functions on the whole space whose support is disjoint from {lean}`closure Γ`. -/
 theorem coe_w1pVanishingOnSubmodule :
     (w1pVanishingOnSubmodule mu Omega p Γ : Set (W1p mu Omega p)) =
       closure ((fun φ : 𝓓((⊤ : Opens E), ℝ) =>
@@ -154,8 +170,8 @@ theorem coe_w1pVanishingOnSubmodule :
     congr 2
     exact DFunLike.coe_injective (hmono _)
 
-/-- **The generators lie in `W^{1,p}_Γ(Ω)`**: the restriction to `Ω` of a test function on the
-whole space whose support is disjoint from `closure Γ`. -/
+/-- *The generators lie in $`W^{1,p}_{\Gamma}(\Omega)`*: the restriction to $`\Omega` of a test
+function on the whole space whose support is disjoint from {lean}`closure Γ`. -/
 theorem W1p.restrictL_ofTestFunctionₗ_mem_w1pVanishingOnSubmodule {φ : 𝓓((⊤ : Opens E), ℝ)}
     (hφ : Disjoint (tsupport φ) (closure Γ)) :
     W1p.restrictL (le_top : Omega ≤ ⊤) (W1p.ofTestFunctionₗ mu ⊤ p φ) ∈
@@ -163,8 +179,9 @@ theorem W1p.restrictL_ofTestFunctionₗ_mem_w1pVanishingOnSubmodule {φ : 𝓓((
   rw [← SetLike.mem_coe, coe_w1pVanishingOnSubmodule]
   exact subset_closure ⟨φ, hφ, rfl⟩
 
-/-- **Minimality of the closure**: a closed set containing the restriction to `Ω` of every test
-function whose support is disjoint from `closure Γ` contains all of `W^{1,p}_Γ(Ω)`. -/
+/-- *Minimality of the closure*: a closed set containing the restriction to $`\Omega` of every test
+function whose support is disjoint from {lean}`closure Γ` contains all of
+$`W^{1,p}_{\Gamma}(\Omega)`. -/
 theorem w1pVanishingOnSubmodule_subset_of_isClosed {s : Set (W1p mu Omega p)} (hs : IsClosed s)
     (h : ∀ φ : 𝓓((⊤ : Opens E), ℝ), Disjoint (tsupport φ) (closure Γ) →
       W1p.restrictL (le_top : Omega ≤ ⊤) (W1p.ofTestFunctionₗ mu ⊤ p φ) ∈ s) :
@@ -172,11 +189,12 @@ theorem w1pVanishingOnSubmodule_subset_of_isClosed {s : Set (W1p mu Omega p)} (h
   rw [coe_w1pVanishingOnSubmodule]
   exact closure_minimal (by rintro _ ⟨φ, hφ, rfl⟩; exact h φ hφ) hs
 
-/-- **Functions vanishing on `Γ` have zero boundary values on `Γ`, for any trace operator.** Let
-`T : W^{1,p}(Ω) → Lᵖ(σ)` be a continuous linear map that sends the restriction to `Ω` of every test
-function `φ` on the whole space to `φ` itself, `σ`-almost everywhere. Then `T u` vanishes
-`σ`-almost everywhere on `Γ` for every `u ∈ W^{1,p}_Γ(Ω)`. No regularity of `Ω` or of `Γ` is
-assumed; the traces on a Lipschitz domain are the main examples. -/
+/-- *Functions vanishing on {lean}`Γ` have zero boundary values on {lean}`Γ`, for any trace
+operator.* Let $`T : W^{1,p}(\Omega) \to L^p(\sigma)` be a continuous linear map that sends the
+restriction to $`\Omega` of every test function $`\varphi` on the whole space to $`\varphi` itself,
+{lean}`σ`-almost everywhere. Then {lean}`T u` vanishes {lean}`σ`-almost everywhere on {lean}`Γ` for
+every $`u \in W^{1,p}_{\Gamma}(\Omega)`. No regularity of $`\Omega` or of {lean}`Γ` is assumed; the
+traces on a Lipschitz domain are the main examples. -/
 theorem W1p.apply_ae_eq_zero_of_mem_w1pVanishingOnSubmodule {σ : Measure E}
     {T : W1p mu Omega p →L[ℝ] Lp ℝ p σ}
     (hT : ∀ φ : 𝓓((⊤ : Opens E), ℝ),
@@ -196,29 +214,31 @@ theorem W1p.apply_ae_eq_zero_of_mem_w1pVanishingOnSubmodule {σ : Measure E}
   rw [hx, Pi.zero_apply]
   exact image_eq_zero_of_notMem_tsupport (hφ.notMem_of_mem_right hxΓ)
 
-/-- **The Sobolev space `W^{1,p}_Γ(Ω)`** as a type: the subspace `w1pVanishingOnSubmodule`, with
-the normed structure inherited from `W^{1,p}(Ω)`. For `p = 2` it is a Hilbert space, the test
-space of the mixed boundary value problem. -/
+/-- *The Sobolev space $`W^{1,p}_{\Gamma}(\Omega)`* as a type: the subspace
+{name}`w1pVanishingOnSubmodule`, with the normed structure inherited from $`W^{1,p}(\Omega)`. For
+$`p = 2` it is a Hilbert space, the test space of the mixed boundary value problem. -/
 abbrev W1pVanishingOn (mu : Measure E) [mu.IsAddHaarMeasure] (Omega : Opens E) (p : ℝ≥0∞)
     [Fact (1 ≤ p)] (Γ : Set E) := (w1pVanishingOnSubmodule mu Omega p Γ).toSubmodule
 
-/-- Shortcut instance for the norm `W^{1,p}_Γ(Ω)` inherits through the nested Sobolev subspaces;
-instance search does not find the dual-space norm on its own without it. -/
+/-- Shortcut instance for the norm $`W^{1,p}_{\Gamma}(\Omega)` inherits through the nested Sobolev
+subspaces; instance search does not find the dual-space norm on its own without it. -/
 noncomputable instance instSeminormedAddCommGroupW1pVanishingOn :
     SeminormedAddCommGroup (W1pVanishingOn mu Omega p Γ) := inferInstance
 
-/-- Shortcut instance for the scalar action `W^{1,p}_Γ(Ω)` inherits through the nested Sobolev
-subspaces. -/
+/-- Shortcut instance for the scalar action $`W^{1,p}_{\Gamma}(\Omega)` inherits through the nested
+Sobolev subspaces. -/
 noncomputable instance instNormedSpaceW1pVanishingOn :
     NormedSpace ℝ (W1pVanishingOn mu Omega p Γ) := inferInstance
 
-/-- `W^{1,p}_Γ(Ω)` is complete: it is a closed subspace of the complete space `W^{1,p}(Ω)`. -/
+/-- $`W^{1,p}_{\Gamma}(\Omega)` is complete: it is a closed subspace of the complete space
+$`W^{1,p}(\Omega)`. -/
 instance : CompleteSpace (W1pVanishingOn mu Omega p Γ) :=
   (w1pVanishingOnSubmodule mu Omega p Γ).isClosed.completeSpace_coe
 
-/-- **Sequential characterization of `W^{1,p}_Γ(Ω)`**: an element of `W^{1,p}(Ω)` lies in
-`W^{1,p}_Γ(Ω)` exactly when it is the limit of the restrictions to `Ω` of a sequence of test
-functions on the whole space whose supports are disjoint from `closure Γ`. -/
+/-- *Sequential characterization of $`W^{1,p}_{\Gamma}(\Omega)`*: an element of $`W^{1,p}(\Omega)`
+lies in $`W^{1,p}_{\Gamma}(\Omega)` exactly when it is the limit of the restrictions to $`\Omega` of
+a sequence of test functions on the whole space whose supports are disjoint from {lean}`closure Γ`.
+-/
 theorem mem_w1pVanishingOnSubmodule_iff_exists_seq_tendsto {u : W1p mu Omega p} :
     u ∈ w1pVanishingOnSubmodule mu Omega p Γ ↔
       ∃ φ : ℕ → 𝓓((⊤ : Opens E), ℝ), (∀ k, Disjoint (tsupport (φ k)) (closure Γ)) ∧
@@ -232,17 +252,18 @@ theorem mem_w1pVanishingOnSubmodule_iff_exists_seq_tendsto {u : W1p mu Omega p} 
   · rintro ⟨φ, hφ, hlim⟩
     exact ⟨_, fun k => ⟨φ k, hφ k, rfl⟩, hlim⟩
 
-/-! ### Dependence on `Γ` -/
+/-! ### Dependence on $`\Gamma` -/
 
-/-- **`W^{1,p}_Γ(Ω)` shrinks as `Γ` grows**: if `Γ ⊆ Γ'`, every generator for `Γ'` is a
-generator for `Γ`, so `W^{1,p}_{Γ'}(Ω) ≤ W^{1,p}_Γ(Ω)`. -/
+/-- *$`W^{1,p}_{\Gamma}(\Omega)` shrinks as $`\Gamma` grows*: if $`\Gamma \subseteq \Gamma'`, every
+generator for $`\Gamma'` is a generator for $`\Gamma`, so
+$`W^{1,p}_{\Gamma'}(\Omega) \le W^{1,p}_{\Gamma}(\Omega)`. -/
 theorem w1pVanishingOnSubmodule_antitone :
     Antitone (w1pVanishingOnSubmodule mu Omega p) := fun Γ _ hΓ _ hu =>
   w1pVanishingOnSubmodule_subset_of_isClosed (w1pVanishingOnSubmodule mu Omega p Γ).isClosed
     (fun _ hφ => W1p.restrictL_ofTestFunctionₗ_mem_w1pVanishingOnSubmodule
       (hφ.mono_right (closure_mono hΓ))) hu
 
-/-- `W^{1,p}_Γ(Ω)` depends on `Γ` only through its closure. -/
+/-- $`W^{1,p}_{\Gamma}(\Omega)` depends on {lean}`Γ` only through its closure. -/
 @[simp]
 theorem w1pVanishingOnSubmodule_closure :
     w1pVanishingOnSubmodule mu Omega p (closure Γ) = w1pVanishingOnSubmodule mu Omega p Γ :=
@@ -254,9 +275,9 @@ theorem w1pVanishingOnSubmodule_closure :
 
 /-! ### The empty boundary part -/
 
-/-- **`W^{1,p}_∅(Ω)` is all of `W^{1,p}(Ω)` exactly when restricted test functions are dense.** At
-`Γ = ∅` every restriction to `Ω` of a test function on the whole space is a generator, so
-`W^{1,p}_∅(Ω)` is the closure of their range. -/
+/-- *$`W^{1,p}_{\emptyset}(\Omega)` is all of $`W^{1,p}(\Omega)` exactly when restricted test
+functions are dense.* At $`\Gamma = \emptyset` every restriction to $`\Omega` of a test function on
+the whole space is a generator, so $`W^{1,p}_{\emptyset}(\Omega)` is the closure of their range. -/
 theorem w1pVanishingOnSubmodule_empty_eq_top_iff :
     w1pVanishingOnSubmodule mu Omega p ∅ = ⊤ ↔
       DenseRange fun φ : 𝓓((⊤ : Opens E), ℝ) =>
@@ -268,12 +289,12 @@ theorem w1pVanishingOnSubmodule_empty_eq_top_iff :
   rw [← SetLike.mem_coe, coe_w1pVanishingOnSubmodule] at hu
   simpa only [closure_empty, disjoint_empty, ofPred_true, image_univ] using hu
 
-/-! ### Comparison with `W^{1,p}_0(Ω)` -/
+/-! ### Comparison with $`W^{1,p}_0(\Omega)` -/
 
-/-- **Restriction maps `W^{1,p}_0(U)` into `W^{1,p}_Γ(Ω)` when `Ω ⊆ U` and `Γ` misses `U`.** A test
-function supported in `U`, extended by zero to the whole space, has support disjoint from
-`closure Γ`, since an open set disjoint from `Γ` is disjoint from its closure, so its restriction to
-`Ω` is a generator. -/
+/-- *Restriction maps $`W^{1,p}_0(U)` into $`W^{1,p}_{\Gamma}(\Omega)` when $`\Omega \subseteq U`
+and {lean}`Γ` misses {lean}`U`.* A test function supported in {lean}`U`, extended by zero to the
+whole space, has support disjoint from {lean}`closure Γ`, since an open set disjoint from {lean}`Γ`
+is disjoint from its closure, so its restriction to $`\Omega` is a generator. -/
 theorem W1p.restrictL_mem_w1pVanishingOnSubmodule {U : Opens E} (hΩU : Omega ≤ U)
     (hΓ : Disjoint Γ U) {u : W1p mu U p} (hu : u ∈ w1p0Submodule mu U p) :
     W1p.restrictL hΩU u ∈ w1pVanishingOnSubmodule mu Omega p Γ := by
@@ -288,17 +309,19 @@ theorem W1p.restrictL_mem_w1pVanishingOnSubmodule {U : Opens E} (hΩU : Omega �
   rwa [← W1p.restrictL_restrictL (le_top : U ≤ ⊤) hΩU,
     W1p.restrictL_ofTestFunctionₗ_eq_of_eqOn le_top (ψ := ψ) (hφ ▸ eqOn_refl _ _)] at h
 
-/-- **`W^{1,p}_0(Ω) ≤ W^{1,p}_Γ(Ω)` when `Γ` misses `Ω`.** A test function supported in `Ω` has
-support disjoint from `closure Γ`, since an open set disjoint from `Γ` is disjoint from its
-closure. In particular this holds for every `Γ ⊆ frontier Ω`. -/
+/-- *$`W^{1,p}_0(\Omega) \le W^{1,p}_{\Gamma}(\Omega)` when {lean}`Γ` misses $`\Omega`.* A test
+function supported in $`\Omega` has support disjoint from {lean}`closure Γ`, since an open set
+disjoint from {lean}`Γ` is disjoint from its closure. In particular this holds for every
+$`\Gamma \subseteq \operatorname{frontier}(\Omega)`. -/
 theorem w1p0Submodule_le_w1pVanishingOnSubmodule (hΓ : Disjoint Γ Omega) :
     w1p0Submodule mu Omega p ≤ w1pVanishingOnSubmodule mu Omega p Γ := fun u hu => by
   simpa only [W1p.restrictL_self] using W1p.restrictL_mem_w1pVanishingOnSubmodule le_rfl hΓ hu
 
-/-- **At the whole frontier, `W^{1,p}_Γ(Ω)` is `W^{1,p}_0(Ω)`**, for every open `Ω` and every
-`1 ≤ p ≤ ∞`. A test function on the whole space whose support misses the frontier agrees on `Ω`
-with its indicator along `Ω`, which is a test function supported in `Ω`; conversely a test function
-supported in `Ω` has support disjoint from the frontier. -/
+/-- *At the whole frontier, $`W^{1,p}_{\Gamma}(\Omega)` is $`W^{1,p}_0(\Omega)`*, for every open
+$`\Omega` and every $`1 \le p \le \infty`. A test function on the whole space whose support misses
+the frontier agrees on $`\Omega` with its indicator along $`\Omega`, which is a test function
+supported in $`\Omega`; conversely a test function supported in $`\Omega` has support disjoint from
+the frontier. -/
 @[simp]
 theorem w1pVanishingOnSubmodule_frontier :
     w1pVanishingOnSubmodule mu Omega p (frontier (Omega : Set E)) = w1p0Submodule mu Omega p := by
@@ -326,8 +349,8 @@ theorem w1pVanishingOnSubmodule_frontier :
 
 /-! ### Restriction and localization -/
 
-/-- **Restriction preserves vanishing on `Γ`**: for open sets `U ≤ Ω`, the restriction to `U` of an
-element of `W^{1,p}_Γ(Ω)` lies in `W^{1,p}_Γ(U)`. -/
+/-- *Restriction preserves vanishing on {lean}`Γ`*: for open sets $`U \le \Omega`, the restriction
+to {lean}`U` of an element of $`W^{1,p}_{\Gamma}(\Omega)` lies in $`W^{1,p}_{\Gamma}(U)`. -/
 theorem W1p.restrictL_mem_w1pVanishingOnSubmodule_of_mem_w1pVanishingOnSubmodule {U : Opens E}
     (hU : U ≤ Omega) {u : W1p mu Omega p} (hu : u ∈ w1pVanishingOnSubmodule mu Omega p Γ) :
     W1p.restrictL hU u ∈ w1pVanishingOnSubmodule mu U p Γ := by
@@ -337,12 +360,15 @@ theorem W1p.restrictL_mem_w1pVanishingOnSubmodule_of_mem_w1pVanishingOnSubmodule
   rw [mem_preimage, W1p.restrictL_restrictL]
   exact W1p.restrictL_ofTestFunctionₗ_mem_w1pVanishingOnSubmodule hφ
 
-/-- **Localization by a cutoff moves vanishing on `Γ'` to vanishing on `Γ`.** For open sets
-`U ≤ Ω` and a smooth `ψ` with `Ω ∩ tsupport ψ ⊆ U`, the cutoff product `ψ u` of
-`u ∈ W^{1,p}_{Γ'}(U)`, extended by zero to `Ω` (`TauCeti.W1p.localizeL`), lies in `W^{1,p}_Γ(Ω)`
-as soon as `closure Γ` and `closure Γ'` agree on `tsupport ψ` in the sense
-`closure Γ ∩ tsupport ψ ⊆ closure Γ'`. Only the part of `Γ` where `ψ` may be nonzero matters; for
-`Γ = Γ'` the condition holds trivially. -/
+/-- *Localization by a cutoff moves vanishing on {lean}`Γ'` to vanishing on {lean}`Γ`.* For open
+sets $`U \le \Omega` and a smooth $`\psi` with
+$`\Omega \cap \operatorname{tsupport}(\psi) \subseteq U`, the cutoff product $`\psi u` of
+$`u \in W^{1,p}_{\Gamma'}(U)`, extended by zero to $`\Omega` ({name}`TauCeti.W1p.localizeL`), lies
+in $`W^{1,p}_{\Gamma}(\Omega)` as soon as {lean}`closure Γ` and {lean}`closure Γ'` agree on
+$`\operatorname{tsupport}(\psi)` in the sense
+$`\operatorname{closure}(\Gamma) \cap \operatorname{tsupport}(\psi) \subseteq \operatorname{closure}(\Gamma')`.
+Only the part of {lean}`Γ` where $`\psi` may be nonzero matters; for $`\Gamma = \Gamma'` the
+condition holds trivially. -/
 theorem W1p.localizeL_mem_w1pVanishingOnSubmodule {U : Opens E} (hU : U ≤ Omega) {psi : E → ℝ}
     {M : ℝ} (hpsi : ContDiff ℝ ∞ psi) (hM : 0 ≤ M) (hpsiM : ∀ x ∈ U, |psi x| ≤ M)
     (hgradM : ∀ x ∈ U, ‖∇ psi x‖ ≤ M) (hs : (Omega : Set E) ∩ tsupport psi ⊆ U) {Γ' : Set E}
@@ -383,8 +409,8 @@ theorem W1p.localizeL_mem_w1pVanishingOnSubmodule {U : Opens E} (hU : U ≤ Omeg
 
 /-! ### The value map -/
 
-/-- **The value map of `W^{1,p}_Γ(Ω)`**, the value component of the Sobolev jet, as a continuous
-linear map into `Lᵖ(Ω)`. -/
+/-- *The value map of $`W^{1,p}_{\Gamma}(\Omega)`*, the value component of the Sobolev jet, as a
+continuous linear map into $`L^p(\Omega)`. -/
 def W1pVanishingOn.valueL :
     W1pVanishingOn mu Omega p Γ →L[ℝ] Lp ℝ p (mu.restrict Omega) :=
   W1p.value.comp (W1pVanishingOn mu Omega p Γ).subtypeL
@@ -394,14 +420,16 @@ theorem W1pVanishingOn.valueL_apply (u : W1pVanishingOn mu Omega p Γ) :
     W1pVanishingOn.valueL u = W1p.value (u : W1p mu Omega p) := by
   simp [W1pVanishingOn.valueL]
 
-/-- The value map of `W^{1,p}_Γ(Ω)` is injective: an element is determined by its value. -/
+/-- The value map of $`W^{1,p}_{\Gamma}(\Omega)` is injective: an element is determined by its
+value. -/
 theorem W1pVanishingOn.valueL_injective :
     Function.Injective (W1pVanishingOn.valueL (mu := mu) (Omega := Omega) (p := p) (Γ := Γ)) :=
   fun _ _ h ↦ Subtype.ext (W1p.value_injective (by
     simpa only [W1pVanishingOn.valueL_apply] using h))
 
-/-- The value map `W^{1,2}_Γ(Ω) → L²(Ω)` has dense range when `Γ` misses `Ω`, since `W^{1,2}_Γ(Ω)`
-contains `W^{1,2}_0(Ω)`, whose value map has dense range. -/
+/-- The value map $`W^{1,2}_{\Gamma}(\Omega) \to L^2(\Omega)` has dense range when {lean}`Γ` misses
+$`\Omega`, since $`W^{1,2}_{\Gamma}(\Omega)` contains $`W^{1,2}_0(\Omega)`, whose value map has
+dense range. -/
 theorem W1pVanishingOn.denseRange_valueL_two (hΓ : Disjoint Γ Omega) :
     DenseRange (W1pVanishingOn.valueL (mu := mu) (Omega := Omega) (p := 2) (Γ := Γ)) :=
   W1p0.denseRange_valueL_two.mono <| by
@@ -409,8 +437,8 @@ theorem W1pVanishingOn.denseRange_valueL_two (hΓ : Disjoint Γ Omega) :
     exact ⟨⟨w, w1p0Submodule_le_w1pVanishingOnSubmodule hΓ w.property⟩, by
       simp only [W1pVanishingOn.valueL_apply, W1p0.valueL_apply]⟩
 
-/-- The value map of `W^{1,p}_Γ(Ω)` is nonzero on a nonempty open set `Ω` when `Γ` misses `Ω`,
-since `W^{1,p}_Γ(Ω)` then contains `W^{1,p}_0(Ω)`. -/
+/-- The value map of $`W^{1,p}_{\Gamma}(\Omega)` is nonzero on a nonempty open set $`\Omega` when
+{lean}`Γ` misses $`\Omega`, since $`W^{1,p}_{\Gamma}(\Omega)` then contains $`W^{1,p}_0(\Omega)`. -/
 theorem W1pVanishingOn.valueL_ne_zero (hΓ : Disjoint Γ Omega) (hOmega : (Omega : Set E).Nonempty) :
     W1pVanishingOn.valueL (mu := mu) (Omega := Omega) (p := p) (Γ := Γ) ≠ 0 := by
   obtain ⟨w, hw⟩ := W1p0.exists_value_ne_zero (mu := mu) (p := p) hOmega
@@ -419,8 +447,8 @@ theorem W1pVanishingOn.valueL_ne_zero (hΓ : Disjoint Γ Omega) (hOmega : (Omega
   simpa only [W1pVanishingOn.valueL_apply, zero_apply] using DFunLike.congr_fun h
     ⟨(w : W1p mu Omega p), w1p0Submodule_le_w1pVanishingOnSubmodule hΓ w.property⟩
 
-/-- The value map `W^{1,p}_Γ(Ω) → Lᵖ(Ω)` is compact when the value map of `W^{1,p}(Ω)` is, as
-for a bounded Lipschitz domain by Rellich--Kondrachov. -/
+/-- The value map $`W^{1,p}_{\Gamma}(\Omega) \to L^p(\Omega)` is compact when the value map of
+$`W^{1,p}(\Omega)` is, as for a bounded Lipschitz domain by Rellich--Kondrachov. -/
 theorem W1pVanishingOn.isCompactOperator_valueL
     (hK : IsCompactOperator (W1p.value (mu := mu) (Omega := Omega) (p := p))) :
     IsCompactOperator (W1pVanishingOn.valueL (mu := mu) (Omega := Omega) (p := p) (Γ := Γ)) :=
@@ -428,10 +456,11 @@ theorem W1pVanishingOn.isCompactOperator_valueL
 
 /-! ### Multiplication by smooth functions -/
 
-/-- **Multiplying by a cutoff that vanishes near a second set.** If `ψ` is smooth and bounded
-together with its gradient on `Ω`, and its support misses `closure Γ`, then multiplication by `ψ`
-carries `W^{1,p}_{Γ'}(Ω)` into `W^{1,p}_{Γ' ∪ Γ}(Ω)`. The product of `ψ` with a generator for
-`Γ'` is a test function supported in both supports, so it is a generator for `Γ' ∪ Γ`, and
+/-- *Multiplying by a cutoff that vanishes near a second set.* If $`\psi` is smooth and bounded
+together with its gradient on $`\Omega`, and its support misses {lean}`closure Γ`, then
+multiplication by $`\psi` carries $`W^{1,p}_{\Gamma'}(\Omega)` into
+$`W^{1,p}_{\Gamma' \cup \Gamma}(\Omega)`. The product of $`\psi` with a generator for {lean}`Γ'` is
+a test function supported in both supports, so it is a generator for $`\Gamma' \cup \Gamma`, and
 continuity extends this to the closure. -/
 theorem W1p.contDiffSMul_mem_w1pVanishingOnSubmodule_union {psi : E → ℝ} {M : ℝ}
     (hpsi : ContDiff ℝ ∞ psi) (hM : 0 ≤ M) (hpsiM : ∀ x ∈ Omega, |psi x| ≤ M)
@@ -464,8 +493,8 @@ theorem W1p.contDiffSMul_mem_w1pVanishingOnSubmodule_union {psi : E → ℝ} {M 
   exact ⟨hφ.mono_left (tsupport_mul_subset_right (f := psi) (g := φ)),
     hΓ.mono_left (tsupport_mul_subset_left (f := psi) (g := φ))⟩
 
-/-- **`W^{1,p}_Γ(Ω)` is stable under multiplication by a smooth function** `ψ` bounded together
-with its gradient on `Ω`. -/
+/-- *$`W^{1,p}_{\Gamma}(\Omega)` is stable under multiplication by a smooth function* $`\psi`
+bounded together with its gradient on $`\Omega`. -/
 theorem W1p.contDiffSMul_mem_w1pVanishingOnSubmodule {psi : E → ℝ} {M : ℝ}
     (hpsi : ContDiff ℝ ∞ psi) (hM : 0 ≤ M) (hpsiM : ∀ x ∈ Omega, |psi x| ≤ M)
     (hgradM : ∀ x ∈ Omega, ‖∇ psi x‖ ≤ M) {u : W1p mu Omega p}
@@ -475,16 +504,19 @@ theorem W1p.contDiffSMul_mem_w1pVanishingOnSubmodule {psi : E → ℝ} {M : ℝ}
     W1p.contDiffSMul_mem_w1pVanishingOnSubmodule_union hpsi hM hpsiM hgradM
       (Γ := ∅) (by simp) hu
 
-/-! ### Whole-space Sobolev functions supported away from `closure Γ` -/
+/-! ### Whole-space Sobolev functions supported away from $`\operatorname{closure}(\Gamma)` -/
 
-/-- **A whole-space Sobolev function cut off away from `closure Γ` vanishes on `Γ`.** Let
-`w ∈ W^{1,p}(ℝⁿ)`, `1 ≤ p < ∞`, and let `ψ` be smooth with `|ψ| ≤ M`, `‖∇ψ‖ ≤ M` and
-`tsupport ψ` disjoint from `closure Γ`. Then the restriction of `ψ w` to `Ω` lies in
-`W^{1,p}_Γ(Ω)`, for every open `Ω`.
+/-- *A whole-space Sobolev function cut off away from {lean}`closure Γ` vanishes on {lean}`Γ`.* Let
+$`w \in W^{1,p}(\mathbb{R}^n)`, $`1 \le p < \infty`, and let $`\psi` be smooth with $`|\psi| \le M`,
+$`\|\nabla\psi\| \le M` and $`\operatorname{tsupport}(\psi)` disjoint from {lean}`closure Γ`. Then
+the restriction of $`\psi w` to $`\Omega` lies in $`W^{1,p}_{\Gamma}(\Omega)`, for every open
+$`\Omega`.
 
-Neither `ψ` nor `w` is assumed compactly supported: `w` is a limit of test functions on the whole
-space, and the cutoff carries each of them to a generator of `W^{1,p}_Γ(Ω)`. This is the analogue
-of `TauCeti.W1p.restrictL_contDiffSMul_mem_w1p0Submodule`, which asks `tsupport ψ ⊆ Ω` instead. -/
+Neither $`\psi` nor {lean}`w` is assumed compactly supported: {lean}`w` is a limit of test functions
+on the whole space, and the cutoff carries each of them to a generator of
+$`W^{1,p}_{\Gamma}(\Omega)`. This is the analogue of
+{name}`TauCeti.W1p.restrictL_contDiffSMul_mem_w1p0Submodule`, which asks
+$`\operatorname{tsupport}(\psi) \subseteq \Omega` instead. -/
 theorem W1p.restrictL_contDiffSMul_mem_w1pVanishingOnSubmodule (hp : p ≠ (∞ : ℝ≥0∞)) {psi : E → ℝ}
     (hpsi : ContDiff ℝ ∞ psi) {M : ℝ} (hM : 0 ≤ M)
     (hpsiM : ∀ x ∈ (⊤ : Opens E), |psi x| ≤ M) (hgradM : ∀ x ∈ (⊤ : Opens E), ‖∇ psi x‖ ≤ M)
@@ -508,14 +540,15 @@ theorem W1p.restrictL_contDiffSMul_mem_w1pVanishingOnSubmodule (hp : p ≠ (∞ 
   exact W1p.restrictL_ofTestFunctionₗ_mem_w1pVanishingOnSubmodule
     (hPhi ▸ hts.mono_left tsupport_mul_subset_left)
 
-/-! ### Compactly supported functions vanishing near `Γ` -/
+/-! ### Compactly supported functions vanishing near $`\Gamma` -/
 
-/-- **A compactly supported Sobolev function vanishing near `Γ` restricts into `W^{1,p}_Γ(Ω)`.**
-Let `1 ≤ p < ∞`. If `w ∈ W^{1,p}(E)` vanishes almost everywhere outside a compact set `K` disjoint
-from `closure Γ`, then the restriction of `w` to any open `Ω` lies in `W^{1,p}_Γ(Ω)`. No relation
-between `Ω` and `Γ` is assumed: a smooth cutoff equal to one on `K` and supported away from
-`closure Γ` leaves `w` unchanged. This is the analogue for `W^{1,p}_Γ` of
-`TauCeti.W1p.mem_w1p0Submodule_of_isCompact`. -/
+/-- *A compactly supported Sobolev function vanishing near {lean}`Γ` restricts into
+$`W^{1,p}_{\Gamma}(\Omega)`.* Let $`1 \le p < \infty`. If $`w \in W^{1,p}(E)` vanishes almost
+everywhere outside a compact set {lean}`K` disjoint from {lean}`closure Γ`, then the restriction of
+{lean}`w` to any open $`\Omega` lies in $`W^{1,p}_{\Gamma}(\Omega)`. No relation between $`\Omega`
+and {lean}`Γ` is assumed: a smooth cutoff equal to one on {lean}`K` and supported away from
+{lean}`closure Γ` leaves {lean}`w` unchanged. This is the analogue for $`W^{1,p}_{\Gamma}` of
+{name}`TauCeti.W1p.mem_w1p0Submodule_of_isCompact`. -/
 theorem W1p.restrictL_mem_w1pVanishingOnSubmodule_of_isCompact (hp : p ≠ (∞ : ℝ≥0∞)) {K : Set E}
     (hK : IsCompact K) (hKΓ : Disjoint K (closure Γ)) {w : W1p mu ⊤ p}
     (hw : ∀ᵐ x ∂mu, x ∉ K → W1p.value w x = 0) :
@@ -538,11 +571,12 @@ theorem W1p.restrictL_mem_w1pVanishingOnSubmodule_of_isCompact (hp : p ≠ (∞ 
   exact W1p.restrictL_contDiffSMul_mem_w1pVanishingOnSubmodule hp hchi hM0 _ _
     (subset_compl_iff_disjoint_right.1 hchi_ts) w
 
-/-- **A compactly supported locally Lipschitz function vanishing near `Γ` lies in
-`W^{1,p}_Γ(Ω)`.** Let `1 ≤ p < ∞`. If `G` is locally Lipschitz with compact support disjoint from
-`closure Γ`, then every `u ∈ W^{1,p}(Ω)` whose value agrees with `G` almost everywhere on `Ω` lies
-in `W^{1,p}_Γ(Ω)`. Unlike the generators of `W^{1,p}_Γ(Ω)`, `G` need not be smooth: composites of
-test functions with Lipschitz changes of variables are of this form. -/
+/-- *A compactly supported locally Lipschitz function vanishing near {lean}`Γ` lies in
+$`W^{1,p}_{\Gamma}(\Omega)`.* Let $`1 \le p < \infty`. If {lean}`G` is locally Lipschitz with
+compact support disjoint from {lean}`closure Γ`, then every $`u \in W^{1,p}(\Omega)` whose value
+agrees with {lean}`G` almost everywhere on $`\Omega` lies in $`W^{1,p}_{\Gamma}(\Omega)`. Unlike the
+generators of $`W^{1,p}_{\Gamma}(\Omega)`, {lean}`G` need not be smooth: composites of test
+functions with Lipschitz changes of variables are of this form. -/
 theorem W1p.mem_w1pVanishingOnSubmodule_of_locallyLipschitz (hp : p ≠ (∞ : ℝ≥0∞)) {G : E → ℝ}
     (hG : LocallyLipschitz G) (hGc : HasCompactSupport G)
     (hGΓ : Disjoint (tsupport G) (closure Γ)) {u : W1p mu Omega p}
@@ -574,8 +608,8 @@ theorem W1p.mem_w1pVanishingOnSubmodule_of_locallyLipschitz (hp : p ≠ (∞ : �
       exact image_eq_zero_of_notMem_tsupport hxK)
   rwa [W1p.restrictL_eq_of_value_ae_eq le_top ((hw.filter_mono ae_restrict_le).trans hu.symm)] at h
 
-/-- **Constants lie in `W^{1,p}_∅(Ω)` on a bounded set.** For `1 ≤ p < ∞` and a bounded open
-set `Ω`, every constant function lies in `W^{1,p}_∅(Ω)`. -/
+/-- *Constants lie in $`W^{1,p}_{\emptyset}(\Omega)` on a bounded set.* For $`1 \le p < \infty` and
+a bounded open set $`\Omega`, every constant function lies in $`W^{1,p}_{\emptyset}(\Omega)`. -/
 theorem W1p.const_mem_w1pVanishingOnSubmodule_empty (hp : p ≠ (∞ : ℝ≥0∞))
     (hb : Bornology.IsBounded (Omega : Set E)) [IsFiniteMeasure (mu.restrict (Omega : Set E))]
     (c : ℝ) : (W1p.const c : W1p mu Omega p) ∈ w1pVanishingOnSubmodule mu Omega p ∅ := by
@@ -590,20 +624,21 @@ theorem W1p.const_mem_w1pVanishingOnSubmodule_empty (hp : p ≠ (∞ : ℝ≥0�
   rw [hx, φ.one_of_mem_closedBall (Metric.closedBall_subset_closedBall (le_max_left R 1)
     (hR hxΩ)), mul_one]
 
-/-! ### Shortcut instances for the Hilbert space `W^{1,2}_Γ(Ω)`
+/-! ### Shortcut instances for the Hilbert space $`W^{1,2}_{\Gamma}(\Omega)`
 
-The instances below are `local`, so they take part in instance search only in a file that
-registers them with `attribute [local instance]`, as for `W^{1,2}_0(Ω)`. -/
+The instances below are {lit}`local`, so they take part in instance search only in a file that
+registers them with {lit}`attribute [local instance]`, as for $`W^{1,2}_0(\Omega)`. -/
 
-/-- Shortcut instance for the normed group structure of `W^{1,p}_Γ(Ω)`, the separated form of
-`instSeminormedAddCommGroupW1pVanishingOn`. Instance search can time out on it while elaborating
-the arguments of an abstract Hilbert space lemma. -/
+/-- Shortcut instance for the normed group structure of $`W^{1,p}_{\Gamma}(\Omega)`, the separated
+form of {name}`instSeminormedAddCommGroupW1pVanishingOn`. Instance search can time out on it while
+elaborating the arguments of an abstract Hilbert space lemma. -/
 noncomputable local instance W1pVanishingOn.instNormedAddCommGroup :
     NormedAddCommGroup (W1pVanishingOn mu Omega p Γ) := inferInstance
 
-/-- Shortcut instance for the Hilbert space structure of `W^{1,2}_Γ(Ω)`, inherited from
-`W^{1,2}(Ω)`. A file that applies abstract Hilbert space results to `W^{1,2}_Γ(Ω)` registers it
-together with `W1pVanishingOn.instNormedAddCommGroup`. -/
+/-- Shortcut instance for the Hilbert space structure of $`W^{1,2}_{\Gamma}(\Omega)`, inherited from
+$`W^{1,2}(\Omega)`. A file that applies abstract Hilbert space results to
+$`W^{1,2}_{\Gamma}(\Omega)` registers it together with
+{name}`W1pVanishingOn.instNormedAddCommGroup`. -/
 noncomputable local instance W1pVanishingOn.instInnerProductSpace :
     InnerProductSpace ℝ (W1pVanishingOn mu Omega 2 Γ) := inferInstance
 

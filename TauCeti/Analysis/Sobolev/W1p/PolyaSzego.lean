@@ -21,53 +21,60 @@ import TauCeti.MeasureTheory.Function.SchwarzRearrangement.Lipschitz
 import TauCeti.MeasureTheory.Function.SchwarzRearrangement.PolyaSzego
 import TauCeti.MeasureTheory.Function.UniformIntegrable
 import TauCeti.MeasureTheory.Measure.Restrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `W^{1,1}` Pólya–Szegő inequality
+# The $`W^{1,1}` Pólya–Szegő inequality
 
-Let `E` be a finite-dimensional real inner product space equipped with an additive Haar measure
-`mu`. While the BV Pólya–Szegő inequality
-(`TauCeti.totalVariationOn_toReal_schwarzRearrangement_le`) shows that symmetric decreasing
-rearrangement does not increase total variation, BV membership alone allows a Cantor-type singular
-derivative measure. Exclusion of singular concentration in `W^{1,1}` requires preserving uniform
-integrability of gradients across smooth approximations.
+Let $`E` be a finite-dimensional real inner product space equipped with an additive Haar measure
+$`\mu`. While the BV Pólya–Szegő inequality
+({name (scope := "TauCeti.Analysis.BoundedVariation.SchwarzRearrangement")}`TauCeti.totalVariationOn_toReal_schwarzRearrangement_le`)
+shows that symmetric decreasing rearrangement does not increase total variation, BV membership alone
+allows a Cantor-type singular derivative measure. Exclusion of singular concentration in $`W^{1,1}`
+requires preserving uniform integrability of gradients across smooth approximations.
 
-For `u : W1p mu ⊤ 1`, convolving `(W1p.value u)⁺` with any smooth compactly supported probability
-kernel `rho` produces a globally Lipschitz function
-(`HasCompactSupport.lipschitzWith_convolution_left_of_integrable`)
-whose gradient satisfies `∫ Φ(‖D(rho ⋆ u⁺)‖) ∂mu ≤ ∫ Φ(‖∇u⁺‖) ∂mu` by convolution Jensen
-(`TauCeti.HasWeakFDerivOn.lintegral_ofReal_map_norm_fderiv_convolution_le`), hence
-`∫ Φ(‖D((rho ⋆ u⁺)*)‖) ∂mu ≤ ∫ Φ(‖∇u⁺‖) ∂mu` by the Lipschitz convex-integrand Pólya–Szegő
-inequality (`LipschitzWith.lintegral_ofReal_comp_norm_fderiv_toReal_schwarzRearrangement_le`).
-Choosing `Φ` superlinear via de la Vallée Poussin
-(`MeasureTheory.Integrable.exists_convexOn_superlinear_integrable`) yields uniform
-equi-integrability of `D((rho_n ⋆ u⁺)*)` across shrinking normalized smooth bumps `rho_n`, while
-`Φ = id` bounds their `L¹` norms by `‖∇u⁺‖_{L¹}`. Since `(rho_n ⋆ u⁺)* → (u⁺)*` in `L¹` by
-`L¹`-contraction of Schwarz rearrangement
-(`TauCeti.lintegral_enorm_toReal_schwarzRearrangement_sub_rpow_le`),
-`MeasureTheory.LocallyIntegrableOn.exists_hasWeakFDerivOn_integrableOn_of_uniformIntegrable` shows
-that `|D((u⁺)*)| ≪ mu` and equips `(u⁺)*` (and similarly `|u|*`) with an `L¹` weak gradient
-satisfying `‖∇((u⁺)*)‖_{L¹} ≤ ‖∇u⁺‖_{L¹} ≤ ‖∇u‖_{L¹}` and `‖∇(|u|*)‖_{L¹} ≤ ‖∇u‖_{L¹}`.
+For $`u : \operatorname{W1p}(\mu, \top, 1)`, convolving $`(\operatorname{value}(u))^+` with any
+smooth compactly supported probability kernel $`\rho` produces a globally Lipschitz function
+({name}`HasCompactSupport.lipschitzWith_convolution_left_of_integrable`) whose gradient satisfies
+$`\int \Phi(\|D(\rho \star u^+)\|)\,d\mu \le \int \Phi(\|\nabla u^+\|)\,d\mu` by convolution Jensen
+({name}`TauCeti.HasWeakFDerivOn.lintegral_ofReal_map_norm_fderiv_convolution_le`), hence
+$`\int \Phi(\|D((\rho \star u^+)^*)\|)\,d\mu \le \int \Phi(\|\nabla u^+\|)\,d\mu` by the Lipschitz
+convex-integrand Pólya–Szegő inequality
+({name}`LipschitzWith.lintegral_ofReal_comp_norm_fderiv_toReal_schwarzRearrangement_le`). Choosing
+$`\Phi` superlinear via de la Vallée Poussin
+({name}`MeasureTheory.Integrable.exists_convexOn_superlinear_integrable`) yields uniform
+equi-integrability of $`D((\rho_n \star u^+)^*)` across shrinking normalized smooth bumps $`\rho_n`,
+while $`\Phi = id` bounds their $`L^1` norms by $`\|\nabla u^+\|_{L^1}`. Since
+$`(\rho_n \star u^+)^* \to (u^+)^*` in $`L^1` by $`L^1`-contraction of Schwarz rearrangement
+({name}`TauCeti.lintegral_enorm_toReal_schwarzRearrangement_sub_rpow_le`),
+{name}`MeasureTheory.LocallyIntegrableOn.exists_hasWeakFDerivOn_integrableOn_of_uniformIntegrable`
+shows that $`|D((u^+)^*)| \ll mu` and equips $`(u^+)^*` (and similarly $`|u|\cdot`) with an $`L^1`
+weak gradient satisfying
+$`\|\nabla((u^+)^*)\|_{L^1} \le \|\nabla u^+\|_{L^1} \le \|\nabla u\|_{L^1}` and
+$`\|\nabla(|u|\cdot)\|_{L^1} \le \|\nabla u\|_{L^1}`.
 
 ## Main declarations
 
-* `TauCeti.W1p.exists_setLIntegral_enorm_fderiv_toReal_schwarzRearrangement_convolution_le`:
-  quantitative equi-integrability `∫_s ‖D((rho ⋆ u)*)‖ₑ ∂mu ≤ T * mu s + ε` uniformly across all
-  smooth compactly supported probability kernels `rho`.
-* `TauCeti.W1p.schwarzRearrangement`: positive-part Schwarz rearrangement on `W1p mu ⊤ 1`, together
-  with value and gradient `L¹` norm bounds, variation-measure absolute continuity, and `@[simp]`
-  normal-form and idempotence lemmas.
-* `TauCeti.W1p.schwarzRearrangementNorm`: absolute-value Schwarz rearrangement on `W1p mu ⊤ 1`,
-  together with `L¹` norm preservation, weak-gradient norm bounds, variation-measure absolute
-  continuity, and `@[simp]` interaction lemmas.
+* {forward}`TauCeti.W1p.exists_setLIntegral_enorm_fderiv_toReal_schwarzRearrangement_convolution_le`:
+  quantitative equi-integrability
+  $`\int_s \|D((\rho \star u)^*)\|_e \, d\mu \le T \cdot \mu(s) + \varepsilon` uniformly across all
+  smooth compactly supported probability kernels $`\rho`.
+* {forward}`TauCeti.W1p.schwarzRearrangement`: positive-part Schwarz rearrangement on
+  $`\operatorname{W1p}(\mu, \top, 1)`, together with value and gradient $`L^1` norm bounds,
+  variation-measure absolute continuity, and {attr}`@[simp]` normal-form and idempotence lemmas.
+* {forward}`TauCeti.W1p.schwarzRearrangementNorm`: absolute-value Schwarz rearrangement on
+  $`\operatorname{W1p}(\mu, \top, 1)`, together with $`L^1` norm preservation, weak-gradient norm
+  bounds, variation-measure absolute continuity, and {attr}`@[simp]` interaction lemmas.
 
 ## References
 
-* J. Brothers, W. P. Ziemer, *Minimal rearrangements of Sobolev functions*, J. Reine Angew. Math.
-  **384** (1988), 153–179.
+* J. Brothers, W. P. Ziemer, _Minimal rearrangements of Sobolev functions_, J. Reine Angew. Math.
+  *384* (1988), 153–179.
 * G. Bianchi, R. J. Gardner, P. Gronchi, M. Kiderlen, *The Pólya–Szegő inequality for smoothing
-  rearrangements*, J. Funct. Anal. **287** (2024), Theorem 5.8.
-* E. H. Lieb, M. Loss, *Analysis*, 2nd ed., AMS, 2001, Theorem 7.17 and Lemma 7.17.
+  rearrangements*, J. Funct. Anal. *287* (2024), Theorem 5.8.
+* E. H. Lieb, M. Loss, _Analysis_, 2nd ed., AMS, 2001, Theorem 7.17 and Lemma 7.17.
 -/
 
 public noncomputable section
@@ -81,7 +88,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E] {mu : Measure E} [mu.IsAddHaarMeasure]
 
 /-- Combining convolution Jensen with the Lipschitz convex-integrand Pólya–Szegő inequality for any
-`u : W1p mu ⊤ 1` and smooth compactly supported `mu`-probability kernel `rho`. -/
+{lean}`u : W1p mu ⊤ 1` and smooth compactly supported {lean}`mu`-probability kernel {lean}`rho`. -/
 private theorem lintegral_ofReal_fderiv_schwarzRearrangement_convolution_le
     (u : W1p mu ⊤ 1) {rho : E → ℝ} (hrho : ContDiff ℝ ∞ rho) (hrho_cpt : HasCompactSupport rho)
     (hrho0 : 0 ≤ᵐ[mu] rho) (hrho1 : ∫ x, rho x ∂mu = 1)
@@ -108,8 +115,8 @@ private theorem lintegral_ofReal_fderiv_schwarzRearrangement_convolution_le
     _ = ∫⁻ x, ENNReal.ofReal (Φ ‖W1p.gradient u x‖) ∂mu :=
         lintegral_congr fun x ↦ by rw [innerSL_apply_norm]
 
-/-- `L¹` gradient bound (`Φ = id`) for the real Schwarz rearrangement of a mollification of
-`u : W1p mu ⊤ 1`. -/
+/-- $`L^1` gradient bound ($`\Phi = id`) for the real Schwarz rearrangement of a mollification of
+{lean}`u : W1p mu ⊤ 1`. -/
 private theorem lintegral_enorm_fderiv_schwarzRearrangement_convolution_le
     (u : W1p mu ⊤ 1) {rho : E → ℝ} (hrho : ContDiff ℝ ∞ rho) (hrho_cpt : HasCompactSupport rho)
     (hrho0 : 0 ≤ᵐ[mu] rho) (hrho1 : ∫ x, rho x ∂mu = 1) :
@@ -121,8 +128,8 @@ private theorem lintegral_enorm_fderiv_schwarzRearrangement_convolution_le
     hrho hrho_cpt hrho0 hrho1 (convexOn_id (convex_Ici 0)) monotoneOn_id rfl
 
 omit [FiniteDimensional ℝ E] in
-/-- De la Vallée Poussin superlinear convex function for `W1p.gradient u`, converted to an extended
-Lebesgue finiteness bound with respect to `mu`. -/
+/-- De la Vallée Poussin superlinear convex function for {lean}`W1p.gradient u`, converted to an
+extended Lebesgue finiteness bound with respect to {lean}`mu`. -/
 private theorem exists_convexOn_superlinear_lintegral_gradient_ne_top (u : W1p mu ⊤ 1) :
     ∃ Φ : ℝ → ℝ, Φ 0 = 0 ∧ MonotoneOn Φ (Ici 0) ∧ ConvexOn ℝ (Ici 0) Φ ∧
       Tendsto (fun t ↦ Φ t / t) atTop atTop ∧
@@ -133,11 +140,13 @@ private theorem exists_convexOn_superlinear_lintegral_gradient_ne_top (u : W1p m
   exact (lintegral_ofReal_ne_top_iff_integrable hΦint.aestronglyMeasurable
     (ae_of_all _ fun x ↦ by simpa [hΦ0] using hΦm (norm_nonneg _))).2 hΦint
 
-/-- **Quantitative equi-integrability of rearranged mollifications.** For any additive Haar measure
-`mu`, any `u : W1p mu ⊤ 1`, and any `ε ≠ 0`, there is a slope `T : ℝ≥0` depending only on `u` and
-`ε` such that for every smooth compactly supported `mu`-probability kernel `rho` and every set
-`s : Set E`, the real Schwarz rearrangement of the positive part of `rho ⋆ W1p.value u` satisfies
-`∫⁻ x in s, ‖fderiv ℝ ((rho ⋆ W1p.value u)*) x‖ₑ ∂mu ≤ T * mu s + ε`. -/
+/-- *Quantitative equi-integrability of rearranged mollifications.* For any additive Haar measure
+{lean}`mu`, any {lean}`u : W1p mu ⊤ 1`, and any $`\varepsilon \ne 0`, there is a slope
+$`T : \mathbb{R}\ge0` depending only on {lean}`u` and {lean}`ε` such that for every smooth compactly
+supported {lean}`mu`-probability kernel $`\rho` and every set $`s \subseteq E`, the real Schwarz
+rearrangement of the positive part of $`\rho \star \operatorname{value}(u)` satisfies
+$`\int^{-}_{x \in s} \|\operatorname{fderiv}_{\mathbb{R}}((\rho \star \operatorname{value}(u))^*)(x)\|_e \, d\mu \le T \cdot \mu(s) + \varepsilon`.
+-/
 theorem W1p.exists_setLIntegral_enorm_fderiv_toReal_schwarzRearrangement_convolution_le
     (u : W1p mu ⊤ 1) {ε : ℝ≥0∞} (hε : ε ≠ 0) :
     ∃ T : ℝ≥0, ∀ ⦃rho : E → ℝ⦄,
@@ -155,7 +164,7 @@ theorem W1p.exists_setLIntegral_enorm_fderiv_toReal_schwarzRearrangement_convolu
   exact ⟨T, fun rho h1 h2 h3 h4 s ↦ hT ⟨rho, h1, h2, h3, h4⟩ s⟩
 
 /-- Uniform integrability of the Fréchet derivatives of rearranged mollifications for any
-`w : W1p mu ⊤ 1` and bump family `phi`. -/
+{lean}`w : W1p mu ⊤ 1` and bump family {lean}`phi`. -/
 private theorem uniformIntegrable_fderiv_schwarzRearrangement_convolution
     (w : W1p mu ⊤ 1) {ι : Type*} (phi : ι → ContDiffBump (0 : E)) :
     UniformIntegrable
@@ -176,8 +185,8 @@ private theorem uniformIntegrable_fderiv_schwarzRearrangement_convolution
     (phi i).contDiff_normed (phi i).hasCompactSupport_normed (ae_of_all _ (phi i).nonneg_normed)
     (phi i).integral_normed
 
-/-- The Schwarz rearrangement of `ENNReal.ofReal ∘ W1p.value (W1p.posPart hp u)` equals that of
-`ENNReal.ofReal ∘ W1p.value u`. -/
+/-- The Schwarz rearrangement of {lean}`ENNReal.ofReal ∘ W1p.value (W1p.posPart hp u)` equals that
+of {lean}`ENNReal.ofReal ∘ W1p.value u`. -/
 private theorem schwarzRearrangement_ofReal_value_posPart (hp : 1 ≠ (∞ : ℝ≥0∞)) (u : W1p mu ⊤ 1) :
     schwarzRearrangement mu (fun y ↦ ENNReal.ofReal (W1p.value (W1p.posPart hp u) y)) =
       schwarzRearrangement mu (fun y ↦ ENNReal.ofReal (W1p.value u y)) := by
@@ -189,8 +198,8 @@ private theorem schwarzRearrangement_ofReal_value_posPart (hp : 1 ≠ (∞ : ℝ
     dsimp only
     rw [hy, ENNReal.ofReal_max, ENNReal.ofReal_zero, max_eq_left zero_le]
 
-/-- Core existence of an `L¹` weak gradient for the real Schwarz rearrangement of the positive part
-of `u : W1p mu ⊤ 1`, bounded in `L¹` by the weak gradient of `u⁺`. -/
+/-- Core existence of an $`L^1` weak gradient for the real Schwarz rearrangement of the positive
+part of {lean}`u : W1p mu ⊤ 1`, bounded in $`L^1` by the weak gradient of $`u^+`. -/
 private theorem exists_hasWeakFDerivOn_of_w1p (u : W1p mu ⊤ 1) :
     ∃ g : E → E,
       HasWeakFDerivOn mu ⊤
@@ -241,7 +250,8 @@ private theorem exists_hasWeakFDerivOn_of_w1p (u : W1p mu ⊤ 1) :
 
 namespace W1p
 
-/-- `L¹` membership of the real Schwarz rearrangement of `(W1p.value u)⁺` on `⊤`. -/
+/-- $`L^1` membership of the real Schwarz rearrangement of {lean}`(W1p.value u)⁺` on
+{lean}`(⊤ : Opens E)`. -/
 private theorem memLp_toReal_schwarzRearrangement_value (u : W1p mu ⊤ 1) :
     MemLp
       (fun x ↦ (TauCeti.schwarzRearrangement mu
@@ -251,12 +261,12 @@ private theorem memLp_toReal_schwarzRearrangement_value (u : W1p mu ⊤ 1) :
     (memLp_one_iff_integrable.2 (W1p.integrable_value u).toReal_schwarzRearrangement)
 
 /-- Chosen pointwise weak-gradient representative for the real Schwarz rearrangement of
-`(W1p.value u)⁺`. -/
+{lean}`(W1p.value u)⁺`. -/
 private def schwarzRearrangementRawGradient (u : W1p mu ⊤ 1) : E → E :=
   Classical.choose (exists_hasWeakFDerivOn_of_w1p u)
 
-/-- `schwarzRearrangementRawGradient u` is a weak gradient for the real Schwarz rearrangement of
-`(W1p.value u)⁺`. -/
+/-- {lean}`schwarzRearrangementRawGradient u` is a weak gradient for the real Schwarz rearrangement
+of {lean}`(W1p.value u)⁺`. -/
 private theorem hasWeakFDerivOn_schwarzRearrangementRawGradient (u : W1p mu ⊤ 1) :
     HasWeakFDerivOn mu ⊤
       (fun x ↦ (TauCeti.schwarzRearrangement mu
@@ -264,19 +274,19 @@ private theorem hasWeakFDerivOn_schwarzRearrangementRawGradient (u : W1p mu ⊤ 
       (fun x ↦ innerSL ℝ (schwarzRearrangementRawGradient u x)) :=
   (Classical.choose_spec (exists_hasWeakFDerivOn_of_w1p u)).1
 
-/-- `schwarzRearrangementRawGradient u` lies in `L¹` on `⊤`. -/
+/-- {lean}`schwarzRearrangementRawGradient u` lies in $`L^1` on {lean}`(⊤ : Opens E)`. -/
 private theorem memLp_schwarzRearrangementRawGradient (u : W1p mu ⊤ 1) :
     MemLp (schwarzRearrangementRawGradient u) 1 (mu.restrict (⊤ : Opens E)) :=
   (Classical.choose_spec (exists_hasWeakFDerivOn_of_w1p u)).2.1
 
-/-- `L¹` bound for `schwarzRearrangementRawGradient u` in terms of `W1p.posPart`. -/
+/-- $`L^1` bound for {lean}`schwarzRearrangementRawGradient u` in terms of {name}`W1p.posPart`. -/
 private theorem lintegral_enorm_schwarzRearrangementRawGradient_le (u : W1p mu ⊤ 1) :
     ∫⁻ x, ‖schwarzRearrangementRawGradient u x‖ₑ ∂mu ≤
       ∫⁻ x, ‖W1p.gradient (W1p.posPart ENNReal.one_ne_top u) x‖ₑ ∂mu :=
   (Classical.choose_spec (exists_hasWeakFDerivOn_of_w1p u)).2.2
 
-/-- Weak-gradient compatibility between the `Lp` classes used to construct
-`W1p.schwarzRearrangement u`. -/
+/-- Weak-gradient compatibility between the {name}`Lp` classes used to construct
+{lean}`W1p.schwarzRearrangement u`. -/
 private theorem hasWeakFDerivOn_toLp_schwarzRearrangement (u : W1p mu ⊤ 1) :
     HasWeakFDerivOn mu ⊤
       ((memLp_toReal_schwarzRearrangement_value u).toLp _)
@@ -286,16 +296,17 @@ private theorem hasWeakFDerivOn_toLp_schwarzRearrangement (u : W1p mu ⊤ 1) :
   filter_upwards [(memLp_schwarzRearrangementRawGradient u).coeFn_toLp] with x hx
   rw [hx]
 
-/-- **Positive-part Schwarz rearrangement on `W^{1,1}`.** Maps `u : W1p mu ⊤ 1` to the `W^{1,1}`
-element whose value is the real Schwarz rearrangement of the positive part `(W1p.value u)⁺`. -/
+/-- *Positive-part Schwarz rearrangement on $`W^{1,1}`.* Maps {lean}`u : W1p mu ⊤ 1` to the
+$`W^{1,1}` element whose value is the real Schwarz rearrangement of the positive part
+{lean}`(W1p.value u)⁺`. -/
 def schwarzRearrangement (u : W1p mu ⊤ 1) : W1p mu ⊤ 1 :=
   W1p.mk
     ((memLp_toReal_schwarzRearrangement_value u).toLp _)
     ((memLp_schwarzRearrangementRawGradient u).toLp _)
     (hasWeakFDerivOn_toLp_schwarzRearrangement u)
 
-/-- The value of `W1p.schwarzRearrangement u` agrees almost everywhere with the real Schwarz
-rearrangement of `(W1p.value u)⁺`. -/
+/-- The value of {lean}`W1p.schwarzRearrangement u` agrees almost everywhere with the real Schwarz
+rearrangement of {lean}`(W1p.value u)⁺`. -/
 theorem value_schwarzRearrangement_ae (u : W1p mu ⊤ 1) :
     ⇑(W1p.value (W1p.schwarzRearrangement u)) =ᵐ[mu.restrict (⊤ : Opens E)]
       fun x ↦ (TauCeti.schwarzRearrangement mu
@@ -303,7 +314,7 @@ theorem value_schwarzRearrangement_ae (u : W1p mu ⊤ 1) :
   rw [schwarzRearrangement, W1p.value_mk]
   exact MemLp.coeFn_toLp _
 
-/-- Positive-part Schwarz rearrangement maps `0` to `0`. -/
+/-- Positive-part Schwarz rearrangement maps $`0` to $`0`. -/
 @[simp]
 theorem schwarzRearrangement_zero :
     W1p.schwarzRearrangement (0 : W1p (E := E) mu ⊤ 1) = 0 := by
@@ -311,7 +322,7 @@ theorem schwarzRearrangement_zero :
   filter_upwards [value_schwarzRearrangement_ae (0 : W1p (E := E) mu ⊤ 1)] with x hx
   simp [hx]
 
-/-- Precomposing `W1p.schwarzRearrangement` with `W1p.posPart` leaves it unchanged. -/
+/-- Precomposing {name}`W1p.schwarzRearrangement` with {name}`W1p.posPart` leaves it unchanged. -/
 @[simp]
 theorem schwarzRearrangement_posPart (hp : 1 ≠ (∞ : ℝ≥0∞)) (u : W1p mu ⊤ 1) :
     W1p.schwarzRearrangement (W1p.posPart hp u) = W1p.schwarzRearrangement u := by
@@ -320,7 +331,7 @@ theorem schwarzRearrangement_posPart (hp : 1 ≠ (∞ : ℝ≥0∞)) (u : W1p mu
     value_schwarzRearrangement_ae u] with x hx1 hx2
   rw [hx1, hx2, schwarzRearrangement_ofReal_value_posPart hp u]
 
-/-- `W1p.schwarzRearrangement` is idempotent. -/
+/-- {name}`W1p.schwarzRearrangement` is idempotent. -/
 @[simp]
 theorem schwarzRearrangement_schwarzRearrangement (u : W1p mu ⊤ 1) :
     W1p.schwarzRearrangement (W1p.schwarzRearrangement u) = W1p.schwarzRearrangement u := by
@@ -339,8 +350,8 @@ theorem schwarzRearrangement_schwarzRearrangement (u : W1p mu ⊤ 1) :
   rw [hx1, hx2, TauCeti.schwarzRearrangement_congr_ae mu hae,
     TauCeti.schwarzRearrangement_schwarzRearrangement]
 
-/-- The everywhere-defined radial rearrangement of the positive part `(W1p.value u)⁺` has weak
-gradient `W1p.gradient (W1p.schwarzRearrangement u)` on the whole space. -/
+/-- The everywhere-defined radial rearrangement of the positive part {lean}`(W1p.value u)⁺` has weak
+gradient {lean}`W1p.gradient (W1p.schwarzRearrangement u)` on the whole space. -/
 theorem hasWeakFDerivOn_toReal_schwarzRearrangement (u : W1p mu ⊤ 1) :
     HasWeakFDerivOn mu ⊤
       (fun x ↦ (TauCeti.schwarzRearrangement mu
@@ -348,10 +359,10 @@ theorem hasWeakFDerivOn_toReal_schwarzRearrangement (u : W1p mu ⊤ 1) :
       (fun x ↦ innerSL ℝ (W1p.gradient (W1p.schwarzRearrangement u) x)) :=
   (W1p.hasWeakFDerivOn (W1p.schwarzRearrangement u)).congr_ae (value_schwarzRearrangement_ae u)
 
-/-- **Exclusion of singular concentration for the positive-part Schwarz rearrangement.** For
-`u : W1p mu ⊤ 1`, the BV variation measure of the real Schwarz rearrangement of `(W1p.value u)⁺` is
-absolutely continuous with respect to `mu`, with density
-`‖W1p.gradient (W1p.schwarzRearrangement u) ·‖ₑ`. -/
+/-- *Exclusion of singular concentration for the positive-part Schwarz rearrangement.* For
+{lean}`u : W1p mu ⊤ 1`, the BV variation measure of the real Schwarz rearrangement of
+{lean}`(W1p.value u)⁺` is absolutely continuous with respect to {lean}`mu`, with density
+{lean}`(‖W1p.gradient (W1p.schwarzRearrangement u) ·‖ₑ)`. -/
 theorem variationMeasure_toReal_schwarzRearrangement_eq_withDensity (u : W1p mu ⊤ 1) :
     variationMeasure mu ⊤
       (fun x ↦ (TauCeti.schwarzRearrangement mu
@@ -362,7 +373,8 @@ theorem variationMeasure_toReal_schwarzRearrangement_eq_withDensity (u : W1p mu 
   congr 1 with x
   rw [← ofReal_norm, innerSL_apply_norm, ofReal_norm]
 
-/-- The `L¹` norm of `W1p.value (W1p.schwarzRearrangement u)` equals that of `(W1p.value u)⁺`. -/
+/-- The $`L^1` norm of {lean}`W1p.value (W1p.schwarzRearrangement u)` equals that of
+{lean}`(W1p.value u)⁺`. -/
 theorem norm_value_schwarzRearrangement_eq_posPart (u : W1p mu ⊤ 1) :
     ‖W1p.value (W1p.schwarzRearrangement u)‖ = ‖Lp.posPart (W1p.value u)‖ := by
   have hu_int := W1p.integrable_value u
@@ -383,7 +395,7 @@ theorem norm_value_schwarzRearrangement_eq_posPart (u : W1p mu ⊤ 1) :
   rw [Real.eNorm_of_nonneg (le_max_right _ _), ENNReal.ofReal_max, ENNReal.ofReal_zero,
     max_eq_left zero_le]
 
-/-- Positive-part Schwarz rearrangement does not increase the `L¹` value norm. -/
+/-- Positive-part Schwarz rearrangement does not increase the $`L^1` value norm. -/
 theorem norm_value_schwarzRearrangement_le (u : W1p mu ⊤ 1) :
     ‖W1p.value (W1p.schwarzRearrangement u)‖ ≤ ‖W1p.value u‖ := by
   rw [norm_value_schwarzRearrangement_eq_posPart]
@@ -392,16 +404,16 @@ theorem norm_value_schwarzRearrangement_le (u : W1p mu ⊤ 1) :
   rw [hx, Real.norm_eq_abs, Real.norm_eq_abs, abs_of_nonneg (le_max_right _ (0 : ℝ))]
   exact max_le (le_abs_self _) (abs_nonneg _)
 
-/-- For almost-everywhere nonnegative `u : W1p mu ⊤ 1`, Schwarz rearrangement preserves the `L¹`
-value norm. -/
+/-- For almost-everywhere nonnegative {lean}`u : W1p mu ⊤ 1`, Schwarz rearrangement preserves the
+$`L^1` value norm. -/
 theorem norm_value_schwarzRearrangement_of_ae_nonneg {u : W1p mu ⊤ 1}
     (hu : ∀ᵐ x ∂mu.restrict (⊤ : Opens E), 0 ≤ W1p.value u x) :
     ‖W1p.value (W1p.schwarzRearrangement u)‖ = ‖W1p.value u‖ := by
   rw [norm_value_schwarzRearrangement_eq_posPart, ← W1p.value_posPart ENNReal.one_ne_top,
     W1p.posPart_eq_self_of_ae_nonneg ENNReal.one_ne_top hu]
 
-/-- **Sharp positive-part `W^{1,1}` Pólya–Szegő inequality.** The `L¹` norm of the weak gradient of
-`W1p.schwarzRearrangement u` is at most that of `u⁺`. -/
+/-- *Sharp positive-part $`W^{1,1}` Pólya–Szegő inequality.* The $`L^1` norm of the weak gradient of
+{lean}`W1p.schwarzRearrangement u` is at most that of $`u^+`. -/
 theorem norm_gradient_schwarzRearrangement_le_posPart (u : W1p mu ⊤ 1) :
     ‖W1p.gradient (W1p.schwarzRearrangement u)‖ ≤
       ‖W1p.gradient (W1p.posPart ENNReal.one_ne_top u)‖ := by
@@ -419,8 +431,8 @@ theorem norm_gradient_schwarzRearrangement_le_posPart (u : W1p mu ⊤ 1) :
     eLpNorm_one_eq_lintegral_eNorm hm2.aestronglyMeasurable]
   exact lintegral_enorm_schwarzRearrangementRawGradient_le u
 
-/-- **`W^{1,1}` Pólya–Szegő inequality, `L¹` norm form.** The `L¹` norm of the weak gradient of
-`W1p.schwarzRearrangement u` is at most that of `u`. -/
+/-- *$`W^{1,1}` Pólya–Szegő inequality, $`L^1` norm form.* The $`L^1` norm of the weak gradient of
+{lean}`W1p.schwarzRearrangement u` is at most that of {lean}`u`. -/
 theorem norm_gradient_schwarzRearrangement_le (u : W1p mu ⊤ 1) :
     ‖W1p.gradient (W1p.schwarzRearrangement u)‖ ≤ ‖W1p.gradient u‖ := by
   refine (norm_gradient_schwarzRearrangement_le_posPart u).trans (Lp.norm_le_norm_of_ae_le ?_)
@@ -428,26 +440,26 @@ theorem norm_gradient_schwarzRearrangement_le (u : W1p mu ⊤ 1) :
   rw [hx]
   exact norm_indicator_le_norm_self _ _
 
-/-- **`W^{1,1}` Pólya–Szegő inequality, Bochner integral form.** -/
+/-- *$`W^{1,1}` Pólya–Szegő inequality, Bochner integral form.* -/
 theorem integral_norm_gradient_schwarzRearrangement_le (u : W1p mu ⊤ 1) :
     ∫ x, ‖W1p.gradient (W1p.schwarzRearrangement u) x‖ ∂mu ≤ ∫ x, ‖W1p.gradient u x‖ ∂mu := by
   simpa [L1.norm_eq_integral_norm] using norm_gradient_schwarzRearrangement_le u
 
-/-- **Absolute-value Schwarz rearrangement on `W^{1,1}`.** Maps `u : W1p mu ⊤ 1` to the `W^{1,1}`
-element whose value is the real Schwarz rearrangement of `|W1p.value u|`. -/
+/-- *Absolute-value Schwarz rearrangement on $`W^{1,1}`.* Maps {lean}`u : W1p mu ⊤ 1` to the
+$`W^{1,1}` element whose value is the real Schwarz rearrangement of {lean}`|W1p.value u|`. -/
 def schwarzRearrangementNorm (u : W1p mu ⊤ 1) : W1p mu ⊤ 1 :=
   W1p.schwarzRearrangement (W1p.posPart ENNReal.one_ne_top u + W1p.posPart ENNReal.one_ne_top (-u))
 
-/-- Defining formula of `W1p.schwarzRearrangementNorm` in terms of `W1p.schwarzRearrangement` and
-`W1p.posPart`. -/
+/-- Defining formula of {name}`W1p.schwarzRearrangementNorm` in terms of
+{name}`W1p.schwarzRearrangement` and {name}`W1p.posPart`. -/
 theorem schwarzRearrangementNorm_def (u : W1p mu ⊤ 1) :
     W1p.schwarzRearrangementNorm u =
       W1p.schwarzRearrangement
         (W1p.posPart ENNReal.one_ne_top u + W1p.posPart ENNReal.one_ne_top (-u)) :=
   (rfl)
 
-/-- The value of `W1p.schwarzRearrangementNorm u` agrees almost everywhere with the real Schwarz
-rearrangement of `‖W1p.value u ·‖ₑ`. -/
+/-- The value of {lean}`W1p.schwarzRearrangementNorm u` agrees almost everywhere with the real
+Schwarz rearrangement of {lean}`(‖W1p.value u ·‖ₑ)`. -/
 theorem value_schwarzRearrangementNorm_ae (u : W1p mu ⊤ 1) :
     ⇑(W1p.value (W1p.schwarzRearrangementNorm u)) =ᵐ[mu.restrict (⊤ : Opens E)]
       fun x ↦ (TauCeti.schwarzRearrangement mu (fun y ↦ ‖W1p.value u y‖ₑ) x).toReal := by
@@ -465,8 +477,8 @@ theorem value_schwarzRearrangementNorm_ae (u : W1p mu ⊤ 1) :
     (W1p.posPart ENNReal.one_ne_top u + W1p.posPart ENNReal.one_ne_top (-u))] with x hx
   rw [schwarzRearrangementNorm_def, hx, hcongr]
 
-/-- For almost-everywhere nonnegative `u : W1p mu ⊤ 1`, `W1p.schwarzRearrangementNorm u` agrees with
-`W1p.schwarzRearrangement u`. -/
+/-- For almost-everywhere nonnegative {lean}`u : W1p mu ⊤ 1`, {lean}`W1p.schwarzRearrangementNorm u`
+agrees with {lean}`W1p.schwarzRearrangement u`. -/
 theorem schwarzRearrangementNorm_eq_schwarzRearrangement_of_ae_nonneg {u : W1p mu ⊤ 1}
     (hu : ∀ᵐ x ∂mu.restrict (⊤ : Opens E), 0 ≤ W1p.value u x) :
     W1p.schwarzRearrangementNorm u = W1p.schwarzRearrangement u := by
@@ -478,7 +490,7 @@ theorem schwarzRearrangementNorm_eq_schwarzRearrangement_of_ae_nonneg {u : W1p m
     with x hx1 hx2
   rw [hx1, hx2, TauCeti.schwarzRearrangement_congr_ae mu hae]
 
-/-- Absolute-value Schwarz rearrangement maps `0` to `0`. -/
+/-- Absolute-value Schwarz rearrangement maps $`0` to $`0`. -/
 @[simp]
 theorem schwarzRearrangementNorm_zero :
     W1p.schwarzRearrangementNorm (0 : W1p (E := E) mu ⊤ 1) = 0 := by
@@ -490,8 +502,8 @@ theorem schwarzRearrangementNorm_neg (u : W1p mu ⊤ 1) :
     W1p.schwarzRearrangementNorm (-u) = W1p.schwarzRearrangementNorm u := by
   rw [schwarzRearrangementNorm_def, schwarzRearrangementNorm_def, neg_neg, add_comm]
 
-/-- Applying `W1p.schwarzRearrangementNorm` to `W1p.posPart hp u` reduces to
-`W1p.schwarzRearrangement u`. -/
+/-- Applying {name}`W1p.schwarzRearrangementNorm` to {lean}`W1p.posPart hp u` reduces to
+{lean}`W1p.schwarzRearrangement u`. -/
 @[simp]
 theorem schwarzRearrangementNorm_posPart (hp : 1 ≠ (∞ : ℝ≥0∞)) (u : W1p mu ⊤ 1) :
     W1p.schwarzRearrangementNorm (W1p.posPart hp u) = W1p.schwarzRearrangement u := by
@@ -499,13 +511,13 @@ theorem schwarzRearrangementNorm_posPart (hp : 1 ≠ (∞ : ℝ≥0∞)) (u : W1
       (W1p.value_posPart_nonneg_ae hp u),
     schwarzRearrangement_posPart]
 
-/-- `W1p.schwarzRearrangement` fixes `W1p.schwarzRearrangementNorm u`. -/
+/-- {name}`W1p.schwarzRearrangement` fixes {lean}`W1p.schwarzRearrangementNorm u`. -/
 @[simp]
 theorem schwarzRearrangement_schwarzRearrangementNorm (u : W1p mu ⊤ 1) :
     W1p.schwarzRearrangement (W1p.schwarzRearrangementNorm u) = W1p.schwarzRearrangementNorm u := by
   rw [schwarzRearrangementNorm_def, schwarzRearrangement_schwarzRearrangement]
 
-/-- `W1p.schwarzRearrangementNorm` fixes `W1p.schwarzRearrangement u`. -/
+/-- {name}`W1p.schwarzRearrangementNorm` fixes {lean}`W1p.schwarzRearrangement u`. -/
 @[simp]
 theorem schwarzRearrangementNorm_schwarzRearrangement (u : W1p mu ⊤ 1) :
     W1p.schwarzRearrangementNorm (W1p.schwarzRearrangement u) = W1p.schwarzRearrangement u := by
@@ -514,7 +526,7 @@ theorem schwarzRearrangementNorm_schwarzRearrangement (u : W1p mu ⊤ 1) :
   rw [schwarzRearrangementNorm_eq_schwarzRearrangement_of_ae_nonneg h0,
     schwarzRearrangement_schwarzRearrangement]
 
-/-- `W1p.schwarzRearrangementNorm` is idempotent. -/
+/-- {name}`W1p.schwarzRearrangementNorm` is idempotent. -/
 @[simp]
 theorem schwarzRearrangementNorm_schwarzRearrangementNorm (u : W1p mu ⊤ 1) :
     W1p.schwarzRearrangementNorm (W1p.schwarzRearrangementNorm u) =
@@ -522,8 +534,8 @@ theorem schwarzRearrangementNorm_schwarzRearrangementNorm (u : W1p mu ⊤ 1) :
   conv_lhs => arg 1; rw [schwarzRearrangementNorm_def]
   rw [schwarzRearrangementNorm_schwarzRearrangement, ← schwarzRearrangementNorm_def]
 
-/-- The canonical everywhere-defined radial rearrangement `|u|*` has weak gradient
-`W1p.gradient (W1p.schwarzRearrangementNorm u)` on the whole space. -/
+/-- The canonical everywhere-defined radial rearrangement $`|u|\cdot` has weak gradient
+{lean}`W1p.gradient (W1p.schwarzRearrangementNorm u)` on the whole space. -/
 theorem hasWeakFDerivOn_toReal_schwarzRearrangementNorm (u : W1p mu ⊤ 1) :
     HasWeakFDerivOn mu ⊤
       (fun x ↦ (TauCeti.schwarzRearrangement mu (fun y ↦ ‖W1p.value u y‖ₑ) x).toReal)
@@ -531,9 +543,9 @@ theorem hasWeakFDerivOn_toReal_schwarzRearrangementNorm (u : W1p mu ⊤ 1) :
   (W1p.hasWeakFDerivOn (W1p.schwarzRearrangementNorm u)).congr_ae
     (value_schwarzRearrangementNorm_ae u)
 
-/-- **Exclusion of singular concentration for `|u|*`.** For `u : W1p mu ⊤ 1`, the BV variation
-measure of `|u|*` is absolutely continuous with respect to `mu`, with density
-`‖W1p.gradient (W1p.schwarzRearrangementNorm u) ·‖ₑ`. -/
+/-- *Exclusion of singular concentration for $`|u|\cdot`.* For {lean}`u : W1p mu ⊤ 1`, the BV
+variation measure of $`|u|\cdot` is absolutely continuous with respect to {lean}`mu`, with density
+{lean}`(‖W1p.gradient (W1p.schwarzRearrangementNorm u) ·‖ₑ)`. -/
 theorem variationMeasure_toReal_schwarzRearrangementNorm_eq_withDensity (u : W1p mu ⊤ 1) :
     variationMeasure mu ⊤
       (fun x ↦ (TauCeti.schwarzRearrangement mu (fun y ↦ ‖W1p.value u y‖ₑ) x).toReal) =
@@ -543,7 +555,7 @@ theorem variationMeasure_toReal_schwarzRearrangementNorm_eq_withDensity (u : W1p
   congr 1 with x
   rw [← ofReal_norm, innerSL_apply_norm, ofReal_norm]
 
-/-- Absolute-value Schwarz rearrangement preserves the `L¹` value norm. -/
+/-- Absolute-value Schwarz rearrangement preserves the $`L^1` value norm. -/
 theorem norm_value_schwarzRearrangementNorm (u : W1p mu ⊤ 1) :
     ‖W1p.value (W1p.schwarzRearrangementNorm u)‖ = ‖W1p.value u‖ := by
   have hae := W1p.value_posPart_add_posPart_neg_ae ENNReal.one_ne_top u
@@ -553,8 +565,8 @@ theorem norm_value_schwarzRearrangementNorm (u : W1p mu ⊤ 1) :
   exact eLpNorm_congr_norm_ae (Lp.aestronglyMeasurable _) (Lp.aestronglyMeasurable _)
     (hae.mono fun x hx ↦ by rw [hx, Real.norm_eq_abs, abs_abs, Real.norm_eq_abs])
 
-/-- **Signed `W^{1,1}` Pólya–Szegő inequality, `L¹` norm form.** Rearranging `|u|` does not
-increase the `L¹` norm of the weak gradient. -/
+/-- *Signed $`W^{1,1}` Pólya–Szegő inequality, $`L^1` norm form.* Rearranging $`|u|` does not
+increase the $`L^1` norm of the weak gradient. -/
 theorem norm_gradient_schwarzRearrangementNorm_le (u : W1p mu ⊤ 1) :
     ‖W1p.gradient (W1p.schwarzRearrangementNorm u)‖ ≤ ‖W1p.gradient u‖ := by
   refine (norm_gradient_schwarzRearrangement_le _).trans (Lp.norm_le_norm_of_ae_le ?_)
@@ -573,7 +585,7 @@ theorem norm_gradient_schwarzRearrangementNorm_le (u : W1p mu ⊤ 1) :
     refine (norm_indicator_le_norm_self _ _).trans_eq ?_
     rw [map_neg, hgneg, Pi.neg_apply, norm_neg]
 
-/-- **Signed `W^{1,1}` Pólya–Szegő inequality, Bochner integral form.** -/
+/-- *Signed $`W^{1,1}` Pólya–Szegő inequality, Bochner integral form.* -/
 theorem integral_norm_gradient_schwarzRearrangementNorm_le (u : W1p mu ⊤ 1) :
     ∫ x, ‖W1p.gradient (W1p.schwarzRearrangementNorm u) x‖ ∂mu ≤ ∫ x, ‖W1p.gradient u x‖ ∂mu := by
   simpa [L1.norm_eq_integral_norm] using norm_gradient_schwarzRearrangementNorm_le u

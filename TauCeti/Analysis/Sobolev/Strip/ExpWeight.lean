@@ -9,25 +9,31 @@ public import TauCeti.Analysis.Sobolev.Strip.Jet
 import TauCeti.MeasureTheory.Integral.Exp.Decay
 import Mathlib.MeasureTheory.Function.LpSeminorm.Prod
 import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponential weights on the strip
 
-The weight `e^{-a |s|}`, for `a > 0`, lies in every `Lᵖ` of the strip `ℝ × [0, 1]`
-(`TauCeti.StripSobolev.memLp_exp_neg_mul_abs_fst`). Since translation in the `s` direction
-preserves the strip measure, so do its translates `e^{-a |s ± R|}`, with an `Lᵖ` norm that does not
-depend on `R`. Hence functions `F_k` bounded, for every `δ > 0` and eventually in `k`, by `δ` times
-the two bumps `e^{-a |s + R_k|} + e^{-a |s - R_k|}` eventually lie in `Lᵖ` and tend to zero there,
-however the centres `±R_k` move (`TauCeti.StripSobolev.eventually_memLp_and_tendsto_eLpNorm_of_le`).
-This is how pointwise exponential bounds near a broken trajectory, whose two levels sit at
-`s = ∓R_k`, become `Lᵖ` bounds.
+The weight $`e^{-a |s|}`, for $`a > 0`, lies in every $`L^p` of the strip
+$`\mathbb{R} \times [0, 1]` ({forward}`TauCeti.StripSobolev.memLp_exp_neg_mul_abs_fst`). Since
+translation in the $`s` direction preserves the strip measure, so do its translates
+$`e^{-a |s \pm R|}`, with an $`L^p` norm that does not depend on $`R`. Hence functions $`F_k`
+bounded, for every $`\delta > 0` and eventually in $`k`, by $`\delta` times the two bumps
+$`e^{-a |s + R_k|} + e^{-a |s - R_k|}` eventually lie in $`L^p` and tend to zero there, however the
+centres $`\pm R_k` move
+({forward}`TauCeti.StripSobolev.eventually_memLp_and_tendsto_eLpNorm_of_le`). This is how pointwise
+exponential bounds near a broken trajectory, whose two levels sit at $`s = \mp R_k`, become $`L^p`
+bounds.
 
-The file closes with the elementary inequalities used to produce such pointwise bounds: on a
-window `|a| ≤ T` an `ε`-bound is a bound by `ε e^{κ T / 2} e^{-κ |a| / 2}`
-(`TauCeti.StripSobolev.le_mul_add_of_le_of_abs_le`), beyond it `e^{-κ a}` gains the factor
-`e^{-κ T / 2}` (`TauCeti.StripSobolev.exp_neg_mul_le_of_le`), and the window size `T` can be chosen
-so that this factor beats any constant
-(`TauCeti.StripSobolev.exists_le_and_mul_exp_neg_le`).
+The file closes with the elementary inequalities used to produce such pointwise bounds: on a window
+$`|a| \le T` an $`\varepsilon`-bound is a bound by
+$`\varepsilon e^{\kappa T / 2} e^{-\kappa |a| / 2}`
+({forward}`TauCeti.StripSobolev.le_mul_add_of_le_of_abs_le`), beyond it $`e^{-\kappa a}` gains the
+factor $`e^{-\kappa T / 2}` ({forward}`TauCeti.StripSobolev.exp_neg_mul_le_of_le`), and the window
+size $`T` can be chosen so that this factor beats any constant
+({forward}`TauCeti.StripSobolev.exists_le_and_mul_exp_neg_le`).
 -/
 
 public section
@@ -37,17 +43,18 @@ open scoped ENNReal
 
 namespace TauCeti.StripSobolev
 
-/-- The weight `e^{-a |s|}` lies in every `Lᵖ`, `p ≠ 0`, of the strip `ℝ × [0, 1]` for `a > 0`. -/
+/-- The weight $`e^{-a |s|}` lies in every $`L^p`, $`p \ne 0`, of the strip
+$`\mathbb{R} \times [0, 1]` for $`a > 0`. -/
 theorem memLp_exp_neg_mul_abs_fst {a : ℝ} (ha : 0 < a) (p : ℝ≥0∞) (hp : p ≠ 0) :
     MemLp (fun z : ℝ × ℝ ↦ exp (-(a * |z.1|))) p stripMeasure := by
   rw [stripMeasure_eq_prod]
   exact (memLp_exp_neg_mul_abs ha p hp).comp_fst _
 
-/-- **`Lᵖ` bounds by two exponential bumps.** Let `F_k` be functions on the strip such that for
-every `δ > 0`, eventually `‖F_k‖ ≤ δ (e^{-a |s + R_k|} + e^{-a |s - R_k|})` on the strip, and
-that `F_k` is eventually almost everywhere strongly measurable. Then `F_k` eventually lies in
-`Lᵖ`, and its `Lᵖ` norm tends to zero: by translation invariance of the
-strip measure, the two bumps have an `Lᵖ` norm independent of `R_k`. -/
+/-- *$`L^p` bounds by two exponential bumps.* Let $`F_k` be functions on the strip such that for
+every $`\delta > 0`, eventually $`\|F_k\| \le \delta (e^{-a |s + R_k|} + e^{-a |s - R_k|})` on the
+strip, and that $`F_k` is eventually almost everywhere strongly measurable. Then $`F_k` eventually
+lies in $`L^p`, and its $`L^p` norm tends to zero: by translation invariance of the strip measure,
+the two bumps have an $`L^p` norm independent of $`R_k`. -/
 theorem eventually_memLp_and_tendsto_eLpNorm_of_le {E ι : Type*} [NormedAddCommGroup E]
     {l : Filter ι} {F : ι → ℝ × ℝ → E} {R : ι → ℝ} {a : ℝ} (ha : 0 < a) (p : ℝ≥0∞) (hp : p ≠ 0)
     (hF : ∀ᶠ k in l, AEStronglyMeasurable (F k) stripMeasure)
@@ -98,21 +105,23 @@ theorem eventually_memLp_and_tendsto_eLpNorm_of_le {E ι : Type*} [NormedAddComm
         exact mul_le_mul' (min_le_left _ _) (hGn _)
     _ ≤ ε := hcε.le
 
-/-! ### Elementary inequalities for exponential weights -/
+/-! ## Elementary inequalities for exponential weights -/
 
-/-- Beyond distance `T`, the weight `e^{-κ a}` is at most `e^{-κ T / 2}` times `e^{-κ a / 2}`. -/
+/-- Beyond distance {lean}`T`, the weight $`e^{-\kappa a}` is at most $`e^{-\kappa T / 2}` times
+$`e^{-\kappa a / 2}`. -/
 theorem exp_neg_mul_le_of_le {κ T a : ℝ} (hκ : 0 ≤ κ) (ha : T ≤ a) :
     exp (-(κ * a)) ≤ exp (-(κ / 2 * T)) * exp (-(κ / 2 * a)) := by
   rw [← exp_add, exp_le_exp]
   nlinarith
 
-/-- Within distance `T`, the weight `e^{-κ a / 2}` is at least `e^{-κ T / 2}`. -/
+/-- Within distance {lean}`T`, the weight $`e^{-\kappa a / 2}` is at least $`e^{-\kappa T / 2}`. -/
 theorem one_le_exp_mul_exp_neg_of_le {κ T a : ℝ} (hκ : 0 ≤ κ) (ha : a ≤ T) :
     1 ≤ exp (κ / 2 * T) * exp (-(κ / 2 * a)) := by
   rw [← exp_add]
   exact one_le_exp (by nlinarith)
 
-/-- On the neck, `e^{-κ (R - |s|)}` is the larger of `e^{-κ (s + R)}` and `e^{-κ (R - s)}`. -/
+/-- On the neck, $`e^{-\kappa (R - |s|)}` is the larger of $`e^{-\kappa (s + R)}` and
+$`e^{-\kappa (R - s)}`. -/
 theorem mul_exp_neg_mul_sub_abs_le {C : ℝ} (hC : 0 ≤ C) (κ R s : ℝ) :
     C * exp (-(κ * (R - |s|))) ≤ C * exp (-(κ * (s + R))) + C * exp (-(κ * (R - s))) := by
   rcases abs_cases s with ⟨hs, -⟩ | ⟨hs, -⟩
@@ -121,8 +130,10 @@ theorem mul_exp_neg_mul_sub_abs_le {C : ℝ} (hC : 0 ≤ C) (κ R s : ℝ) :
   · rw [hs, sub_neg_eq_add, add_comm R]
     linarith [mul_nonneg hC (exp_pos (-(κ * (R - s)))).le]
 
-/-- **The weight bound on the windows.** If `J ≤ ε` and `|a| ≤ T` or `|b| ≤ T`, then `J` is at
-most `(ε e^{κ T / 2} + K e^{-κ T / 2}) (e^{-κ |a| / 2} + e^{-κ |b| / 2})` for `κ, ε, K ≥ 0`. -/
+/-- *The weight bound on the windows.* If $`J \le \varepsilon` and $`|a| \le T` or $`|b| \le T`,
+then {lean}`J` is at most
+$`(\varepsilon e^{\kappa T / 2} + K e^{-\kappa T / 2}) (e^{-\kappa |a| / 2} + e^{-\kappa |b| / 2})`
+for $`\kappa, \varepsilon, K \ge 0`. -/
 theorem le_mul_add_of_le_of_abs_le {J ε K κ T a b : ℝ} (hκ : 0 ≤ κ) (hε : 0 ≤ ε) (hK : 0 ≤ K)
     (h : J ≤ ε) (hab : |a| ≤ T ∨ |b| ≤ T) :
     J ≤ (ε * exp (κ / 2 * T) + K * exp (-(κ / 2 * T))) *
@@ -137,9 +148,9 @@ theorem le_mul_add_of_le_of_abs_le {J ε K κ T a b : ℝ} (hκ : 0 ≤ κ) (hε
   · have h1 := mul_le_mul_of_nonneg_left (one_le_exp_mul_exp_neg_of_le hκ hab) hε
     nlinarith [mul_nonneg hK₂ (add_nonneg hEa hEb), mul_nonneg hK₁ hEa]
 
-/-- **Choosing the window size.** For `κ, δ > 0`, every constant `A` and every bound `M`, there
-is a window size `T ≥ M` whose exponential tail `A e^{-κ T}` is at most `δ`, together with the
-`ε > 0` for which `ε e^{κ T} = δ`. -/
+/-- *Choosing the window size.* For $`\kappa, \delta > 0`, every constant {lean}`A` and every bound
+{lean}`M`, there is a window size $`T \ge M` whose exponential tail $`A e^{-\kappa T}` is at most
+{lean}`δ`, together with the $`\varepsilon > 0` for which $`\varepsilon e^{\kappa T} = \delta`. -/
 theorem exists_le_and_mul_exp_neg_le {κ δ : ℝ} (hκ : 0 < κ) (hδ : 0 < δ) (A M : ℝ) :
     ∃ T, M ≤ T ∧ A * exp (-(κ * T)) ≤ δ ∧ ∃ ε > 0, ε * exp (κ * T) = δ := by
   have htail : Tendsto (fun T ↦ A * exp (-(κ * T))) atTop (𝓝 0) := by

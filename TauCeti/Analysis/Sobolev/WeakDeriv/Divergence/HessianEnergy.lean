@@ -12,44 +12,49 @@ import TauCeti.Analysis.Sobolev.WeakDeriv.Symmetry
 import TauCeti.MeasureTheory.Function.LpSeminorm.HilbertSchmidt
 import TauCeti.MeasureTheory.Function.LpSeminorm.OperatorField.Comp
 import TauCeti.Topology.Algebra.Module.Trace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `L²` norm of a weak Hessian is the `L²` norm of the Laplacian
+# The $`L^2` norm of a weak Hessian is the $`L^2` norm of the Laplacian
 
-Let `E` be a finite-dimensional real inner product space with an additive Haar measure `μ`, and
-let `F` be a finite-dimensional real inner product space. Let `u : E → F` have a weak derivative
-`U ∈ L²(E; E →L[ℝ] F)` on the whole space, which in turn has a weak derivative
-`V ∈ L²(E; E →L[ℝ] E →L[ℝ] F)`. In an orthonormal basis `(bᵢ)` of `E`, write
-`Δu = ∑ᵢ V (bᵢ) (bᵢ)` for the Laplacian. Then
+Let $`E` be a finite-dimensional real inner product space with an additive Haar measure $`\mu`, and
+let $`F` be a finite-dimensional real inner product space. Let $`u : E \to F` have a weak derivative
+$`U \in L^2(E; E \to_{L}[\mathbb{R}] F)` on the whole space, which in turn has a weak derivative
+$`V \in L^2(E; E \to_{L}[\mathbb{R}] E \to_{L}[\mathbb{R}] F)`. In an orthonormal basis
+$`(b_i)` of $`E`, write $`\Delta u = \sum_i V(b_i)(b_i)` for the Laplacian. Then
 
-`∫ ∑ᵢ ∑ⱼ ‖V (bᵢ) (bⱼ)‖² dμ = ∫ ‖Δu‖² dμ`,
+$`\int \sum_i \sum_j \|V(b_i)(b_j)\|^2 \, d\mu = \int \|\Delta u\|^2 \, d\mu`,
 
-so the full Hessian of a field in `H²(E; F)` is controlled in `L²` by its Laplacian alone. The
-left side is the squared `L²` norm of the Hessian with its pointwise Hilbert–Schmidt norm. The
-pointwise operator norm of `V` is at most that Hilbert–Schmidt norm, so `‖V‖_{L²} ≤ ‖Δu‖_{L²}`.
+so the full Hessian of a field in $`H^2(E; F)` is controlled in $`L^2` by its Laplacian alone. The
+left side is the squared $`L^2` norm of the Hessian with its pointwise Hilbert–Schmidt norm. The
+pointwise operator norm of $`V` is at most that Hilbert–Schmidt norm, so
+$`\|V\|_{L^2} \le \|\Delta u\|_{L^2}`.
 
 This is the weak form of the classical identity
-`ContDiff.integral_sq_hilbertSchmidtNorm_hessianOperator_eq_integral_laplacian_sq` for compactly
-supported `C²` functions. It is the step of the `H¹` energy estimate for the Navier–Stokes
-equations that replaces the second derivatives of the velocity by its Laplacian.
+{name (scope := "TauCeti.Analysis.InnerProductSpace.Laplacian.HessianEnergy")}`TauCeti.ContDiff.integral_sq_hilbertSchmidtNorm_hessianOperator_eq_integral_laplacian_sq`
+for compactly supported $`C^2` functions. It is the step of the $`H^1` energy estimate for the
+Navier–Stokes equations that replaces the second derivatives of the velocity by its Laplacian.
 
 ## The argument
 
-For a unit vector `c ∈ F`, the gradient of the component `⟪c, u⟫` is the field `gᶜ : E → E`
-with `⟪gᶜ, h⟫ = ⟪c, U h⟫`. Its weak derivative `Gᶜ`, with `⟪Gᶜ h, k⟫ = ⟪c, V h k⟫`, is
-symmetric almost everywhere, because second weak derivatives commute
-(`TauCeti.HasWeakFDerivOn.ae_flip_eq`). So `gᶜ` carries no vorticity, and its gradient energy is
-the energy of its divergence,
-`∫ ‖Gᶜ‖_HS² = ∫ (tr Gᶜ)²`
-(`TauCeti.HasWeakFDerivOn.integral_sq_hilbertSchmidtNorm_eq_integral_trace_sq_of_ae_adjoint_eq`),
-with `tr Gᶜ = ⟪c, Δu⟫`. Summing over an orthonormal basis of `F` gives the identity.
+For a unit vector $`c \in F`, the gradient of the component $`\langle c, u \rangle` is the field
+$`g^c : E \to E` with $`\langle g^c, h \rangle = \langle c, U(h) \rangle`. Its weak derivative
+$`G^c`, with $`\langle G^c(h), k \rangle = \langle c, V(h)(k) \rangle`, is symmetric almost
+everywhere, because second weak derivatives commute ({name}`TauCeti.HasWeakFDerivOn.ae_flip_eq`). So
+$`g^c` carries no vorticity, and its gradient energy is the energy of its divergence,
+$`\int \|G^c\|_{HS}^2 = \int (\operatorname{tr} G^c)^2`
+({name}`TauCeti.HasWeakFDerivOn.integral_sq_hilbertSchmidtNorm_eq_integral_trace_sq_of_ae_adjoint_eq`),
+with $`\operatorname{tr} G^c = \langle c, \Delta u \rangle`. Summing over an orthonormal basis of
+$`F` gives the identity.
 
 ## Main statements
 
-* `TauCeti.HasWeakFDerivOn.integral_sum_sum_norm_sq_eq_integral_norm_sum_sq`: the identity
-  `∫ ∑ᵢ ∑ⱼ ‖V (bᵢ) (bⱼ)‖² dμ = ∫ ‖∑ᵢ V (bᵢ) (bᵢ)‖² dμ`.
-* `TauCeti.HasWeakFDerivOn.eLpNorm_le_eLpNorm_sum_apply_apply`: the bound
-  `‖V‖_{L²(μ)} ≤ ‖Δu‖_{L²(μ)}` with the pointwise operator norm of `V`.
+* {forward}`TauCeti.HasWeakFDerivOn.integral_sum_sum_norm_sq_eq_integral_norm_sum_sq`: the identity
+  $`\int \sum_i \sum_j \|V(b_i)(b_j)\|^2 \, d\mu = \int \|\sum_i V(b_i)(b_i)\|^2 \, d\mu`.
+* {forward}`TauCeti.HasWeakFDerivOn.eLpNorm_le_eLpNorm_sum_apply_apply`: the bound
+  $`\|V\|_{L^2(\mu)} \le \|\Delta u\|_{L^2(\mu)}` with the pointwise operator norm of $`V`.
 -/
 
 public section
@@ -66,11 +71,12 @@ variable {E F ι : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Fini
   [FiniteDimensional ℝ F] [Fintype ι] {μ : Measure E} [μ.IsAddHaarMeasure] {u : E → F}
   {U : E → E →L[ℝ] F} {V : E → E →L[ℝ] E →L[ℝ] F}
 
-/-- **The `L²` norm of a weak Hessian is the `L²` norm of the Laplacian.** Let `μ` be an additive
-Haar measure, and let `u : E → F` have a weak derivative `U ∈ L²` on `E` with a weak derivative
-`V ∈ L²`. For every orthonormal basis `(bᵢ)` of `E`,
-`∫ ∑ᵢ ∑ⱼ ‖V (bᵢ) (bⱼ)‖² dμ = ∫ ‖∑ᵢ V (bᵢ) (bᵢ)‖² dμ`: the squared `L²` norm of the Hessian, with
-its pointwise Hilbert–Schmidt norm, is that of the Laplacian `Δu = ∑ᵢ V (bᵢ) (bᵢ)`. -/
+/-- *The $`L^2` norm of a weak Hessian is the $`L^2` norm of the Laplacian.* Let {lean}`μ` be an
+additive Haar measure, and let $`u : E \to F` have a weak derivative $`U \in L^2` on {lean}`E` with
+a weak derivative $`V \in L^2`. For every orthonormal basis $`(b_i)` of {lean}`E`,
+$`\int \sum_i \sum_j \|V(b_i)(b_j)\|^2 \, d\mu = \int \|\sum_i V(b_i)(b_i)\|^2 \, d\mu`: the squared
+$`L^2` norm of the Hessian, with its pointwise Hilbert–Schmidt norm, is that of the Laplacian
+$`\Delta u = \sum_i V(b_i)(b_i)`. -/
 theorem HasWeakFDerivOn.integral_sum_sum_norm_sq_eq_integral_norm_sum_sq
     (hu : HasWeakFDerivOn μ ⊤ u U) (hU : HasWeakFDerivOn μ ⊤ U V) (hU₂ : MemLp U 2 μ)
     (hV₂ : MemLp V 2 μ) (b : OrthonormalBasis ι ℝ E) :
@@ -125,10 +131,11 @@ theorem HasWeakFDerivOn.integral_sum_sum_norm_sq_eq_integral_norm_sum_sq
   rw [comp_apply, comp_apply, hΦ, real_inner_comm (Φ j _) h, hΦ]
   exact congrArg _ ((congrArg (fun T ↦ T h k) hx).symm.trans (flip_apply _ _ _))
 
-/-- **A weak Hessian is bounded in `L²` by the Laplacian.** Let `μ` be an additive Haar measure,
-and let `u : E → F` have a weak derivative `U ∈ L²` on `E` with a weak derivative `V ∈ L²`. For
-every orthonormal basis `(bᵢ)` of `E`, `‖V‖_{L²(μ)} ≤ ‖∑ᵢ V (bᵢ) (bᵢ)‖_{L²(μ)}`, with the pointwise
-operator norm of `V`. -/
+/-- *A weak Hessian is bounded in $`L^2` by the Laplacian.* Let {lean}`μ` be an additive Haar
+measure, and let $`u : E \to F` have a weak derivative $`U \in L^2` on {lean}`E` with a weak
+derivative $`V \in L^2`. For every orthonormal basis $`(b_i)` of {lean}`E`,
+$`\|V\|_{L^2(\mu)} \le \|\sum_i V(b_i)(b_i)\|_{L^2(\mu)}`, with the pointwise operator norm of
+{lean}`V`. -/
 theorem HasWeakFDerivOn.eLpNorm_le_eLpNorm_sum_apply_apply (hu : HasWeakFDerivOn μ ⊤ u U)
     (hU : HasWeakFDerivOn μ ⊤ U V) (hU₂ : MemLp U 2 μ) (hV₂ : MemLp V 2 μ)
     (b : OrthonormalBasis ι ℝ E) :

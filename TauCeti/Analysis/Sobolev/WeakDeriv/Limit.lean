@@ -7,29 +7,33 @@ module
 
 public import TauCeti.Analysis.Sobolev.WeakDeriv.Basic
 import TauCeti.MeasureTheory.Integral.Bochner.Convergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Weak derivatives pass to `L¹` limits
+# Weak derivatives pass to $`L^1` limits
 
-The weak-derivative relation of `TauCeti/Analysis/Sobolev/WeakDeriv/Basic.lean` is a family of
+The weak-derivative relation of {module}`TauCeti.Analysis.Sobolev.WeakDeriv.Basic` is a family of
 integral identities against test functions, so it survives any limit that is strong enough to
-pass under those integrals.  Convergence in `L¹(Ω)` is enough: a test function and its
-directional derivatives are bounded and supported inside `Ω`, so
+pass under those integrals.  Convergence in $`L^1(\Omega)` is enough: a test function and its
+directional derivatives are bounded and supported inside $`\Omega`, so
 
-`∫ (∂_v φ) • uᵢ → ∫ (∂_v φ) • u` and `∫ φ • uᵢ' → ∫ φ • u'`
+$`\int (\partial_v \varphi) \cdot u_i \to \int (\partial_v \varphi) \cdot u` and
+$`\int \varphi \cdot u_i' \to \int \varphi \cdot u'`
 
-as soon as `‖uᵢ - u‖_{L¹(Ω)} → 0` and `‖uᵢ' - u'‖_{L¹(Ω)} → 0`.  Local integrability of the two
-limits is not automatic from the convergence and is therefore a hypothesis.
+as soon as $`\|u_i - u\|_{L^1(\Omega)} \to 0` and $`\|u_i' - u'\|_{L^1(\Omega)} \to 0`. Local
+integrability of the two limits is not automatic from the convergence and is therefore a hypothesis.
 
 This is the step that transports a derivative computation from smooth functions to a general
 Sobolev function: the smooth approximations have classical derivatives, and the limit inherits
-them weakly.  It is stated for an arbitrary filter of approximations, and with the `L¹` distance
+them weakly.  It is stated for an arbitrary filter of approximations, and with the $`L^1` distance
 written as a lower Lebesgue integral so that no integrability of the differences is needed.
 
 ## Main declarations
 
-* `TauCeti.hasWeakLineDerivOn_of_tendsto_lintegral_enorm_sub`: the directional statement.
-* `TauCeti.hasWeakFDerivOn_of_tendsto_lintegral_enorm_sub`: the Fréchet statement.
+* {forward}`TauCeti.hasWeakLineDerivOn_of_tendsto_lintegral_enorm_sub`: the directional statement.
+* {forward}`TauCeti.hasWeakFDerivOn_of_tendsto_lintegral_enorm_sub`: the Fréchet statement.
 -/
 
 public section
@@ -43,9 +47,10 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [MeasurableSpace E] {μ : Measure E}
   {Ω : Opens E} {v : E} {ι : Type*} {l : Filter ι}
 
-/-- **Weak directional derivatives pass to `L¹(Ω)` limits.**  If each `uᵢ` has `uᵢ'` as a weak
-derivative in the direction `v` on `Ω`, and both families converge in `L¹(Ω)` to locally
-integrable limits, then the limit of the derivatives is a weak derivative of the limit. -/
+/-- *Weak directional derivatives pass to $`L^1(\Omega)` limits.* If each $`u_i` has $`u_i'` as a
+weak derivative in the direction {lean}`v` on {lean}`Ω`, and both families converge in
+$`L^1(\Omega)` to locally integrable limits, then the limit of the derivatives is a weak derivative
+of the limit. -/
 theorem hasWeakLineDerivOn_of_tendsto_lintegral_enorm_sub [OpensMeasurableSpace E] [l.NeBot]
     {u u' : ι → E → F} {w w' : E → F}
     (hw : LocallyIntegrableOn w Ω μ) (hw' : LocallyIntegrableOn w' Ω μ)
@@ -83,9 +88,9 @@ theorem hasWeakLineDerivOn_of_tendsto_lintegral_enorm_sub [OpensMeasurableSpace 
   refine tendsto_nhds_unique ?_ h2.neg
   simpa only [(h _).integral_lineDeriv_smul_eq_neg_integral_smul φ] using h1
 
-/-- **Weak Fréchet derivatives pass to `L¹(Ω)` limits.**  The Fréchet form of
-`TauCeti.hasWeakLineDerivOn_of_tendsto_lintegral_enorm_sub`, with the derivatives converging in
-the operator norm. -/
+/-- *Weak Fréchet derivatives pass to $`L^1(\Omega)` limits.* The Fréchet form of
+{name}`TauCeti.hasWeakLineDerivOn_of_tendsto_lintegral_enorm_sub`, with the derivatives converging
+in the operator norm. -/
 theorem hasWeakFDerivOn_of_tendsto_lintegral_enorm_sub [OpensMeasurableSpace E] [l.NeBot]
     {u : ι → E → F} {U : ι → E → E →L[ℝ] F} {w : E → F} {W : E → E →L[ℝ] F}
     (hw : LocallyIntegrableOn w Ω μ) (hW : ∀ v : E, LocallyIntegrableOn (fun x => W x v) Ω μ)

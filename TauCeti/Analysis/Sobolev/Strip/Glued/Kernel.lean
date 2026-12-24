@@ -8,67 +8,78 @@ module
 public import TauCeti.Analysis.Sobolev.Strip.Glued.GluingMap
 
 import TauCeti.LinearAlgebra.FiniteDimensional.Kernel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The stabilized kernel of glued operators over the strip
 
-Let `S` be a space of sections `ξ : ℝ × ℝ → V` over the strip `ℝ × [0, 1]` with jets in `Lᵖ`,
-`1 ≤ p < ∞`, invariant under translation in `s` and under multiplication by `C²` functions of `s`,
-and let `jetClosure p S` be the closure of its jets, a Sobolev space `W^{1,p}`. Let `D₁` and `D₂`
-be first-order operators `D ξ = M (ξ, ∂s ξ, ∂t ξ)` from `jetClosure p S` to `Lᵖ(ℝ × [0, 1], W)`,
-with essentially bounded coefficient fields `M₁` and `M₂` whose ends match: `M₁(s, t) → M(t)` as
-`s → +∞` and `M₂(s, t) → M(t)` as `s → -∞`, uniformly in `t`. Let `D_R` be the operator of the
-glued coefficient field `M_R = gluedCoeff M₁ M₂ R` along a neck of length `2 R`.
+Let $`S` be a space of sections $`\xi : \mathbb{R} \times \mathbb{R} \to V` over the strip
+$`\mathbb{R} \times [0, 1]` with jets in $`L^p`, $`1 \le p < \infty`, invariant under translation in
+$`s` and under multiplication by $`C^2` functions of $`s`, and let
+$`\operatorname{jetClosure}(p, S)` be the closure of its jets, a Sobolev space $`W^{1,p}`. Let
+$`D_1` and $`D_2` be first-order operators $`D \xi = M(\xi, \partial_s \xi, \partial_t \xi)` from
+$`\operatorname{jetClosure}(p, S)` to $`L^p(\mathbb{R} \times [0, 1], W)`, with essentially bounded
+coefficient fields $`M_1` and $`M_2` whose ends match: $`M_1(s, t) \to M(t)` as $`s \to +\infty` and
+$`M_2(s, t) \to M(t)` as $`s \to -\infty`, uniformly in $`t`. Let $`D_R` be the operator of the
+glued coefficient field $`M_R = \operatorname{gluedCoeff}(M_1, M_2, R)` along a neck of length
+$`2 R`.
 
-Let `ιᵢ : Sᵢ → Lᵖ` be stabilizers whose sections vanish near the glued ends (`ι₁ σ₁` for `s > T`
-and `ι₂ σ₂` for `s < -T`) and such that the stabilized operators `Aᵢ (ξ, σ) = Dᵢ ξ + ιᵢ σ` have
-bounded linear right inverses `Qᵢ` and finite-dimensional kernels `Eᵢ`. Let
-`A_R (ξ, σ₁, σ₂) = D_R ξ + j_R (σ₁, σ₂)` be the stabilized glued operator with the translated
-stabilizers `j_R = gluedStabilizer ι₁ ι₂ R`, and let `E_R` be its kernel. This file compares `E_R`
-with `E₁ × E₂` for long necks:
+Let $`\iota_i : S_i \to L^p` be stabilizers whose sections vanish near the glued ends
+($`\iota_1 \sigma_1` for $`s > T` and $`\iota_2 \sigma_2` for $`s < -T`) and such that the
+stabilized operators $`A_i (\xi, \sigma) = D_i \xi + \iota_i \sigma` have bounded linear right
+inverses $`Q_i` and finite-dimensional kernels $`E_i`. Let
+$`A_R (\xi, \sigma_1, \sigma_2) = D_R \xi + j_R (\sigma_1, \sigma_2)` be the stabilized glued
+operator with the translated stabilizers
+$`j_R = \operatorname{gluedStabilizer}(\iota_1, \iota_2, R)`, and let $`E_R` be its kernel. This
+file compares $`E_R` with $`E_1 \times E_2` for long necks:
 
-* **Cutting.** Write `β = neckCutoff (-(2 / R))` for the cutoff equal to `1` on `s ≤ 0` and to `0`
-  on `s ≥ R / 2`. An element `(ξ, σ₁, σ₂)` of `E_R` is cut into `((β ξ)(· - R, ·), σ₁)` and
-  `(((1 - β) ξ)(· + R, ·), σ₂)`, which nearly lie in `E₁` and `E₂`
-  (`TauCeti.StripSobolev.norm_coprod_translate_cutoffL_le`): on the support of `β` the glued field
-  is close to the translate of `M₁`, the derivative of `β` is `O(1 / R)`, and the stabilizers are
-  supported where `β` is `1` or `0`. Projecting the cut pieces to `Eᵢ` along the ranges of `Qᵢ` is
-  injective on `E_R`, yielding `FiniteDimensional ℝ E_R` and `dim E_R ≤ dim E₁ + dim E₂`.
-* **Pregluing.** Two elements `(ξᵢ, σᵢ)` of `E₁` and `E₂` are preglued to
-  `(β ξ₁(· + R, ·) + (1 - β) ξ₂(· - R, ·), σ₁, σ₂)` (`TauCeti.StripSobolev.neckPreglue`), which
-  nearly lies in `E_R` (`TauCeti.StripSobolev.norm_jetOperator_cutoffL_translate_add_le`), and
-  corrected into `E_R` along the range of a right inverse `Q` of `A_R`
-  (`TauCeti.StripSobolev.gluingKerMap`). Because the pregluing agrees with `ξ₁(· + R, ·)` on
-  `s < 0` and with `ξ₂(· - R, ·)` on `s > R / 2`, and the tails of `Eᵢ` beyond the neck are
-  uniformly small for `p ≠ ∞`
-  (`TauCeti.StripSobolev.eventually_forall_norm_indicatorMultiplication_le`), the gluing map is
-  injective for long necks and any right inverse `Q` with `‖Q‖ ≤ C`.
-* **Dimension additivity and the gluing isomorphism.** Combining the two inequalities gives
-  `dim E_R = dim E₁ + dim E₂`
-  (`exists_forall_ge_finiteDimensional_and_finrank_ker_coprod_jetOperator_gluedCoeff_eq`), and
-  hence `gluingKerMap` is a linear isomorphism `E₁ × E₂ ≃ E_R` for long necks and every right
-  inverse `Q` of norm at most a given bound `C`
-  (`TauCeti.StripSobolev.exists_forall_ge_forall_gluingKerMap_bijective`); right inverses with
-  `‖Q‖ ≤ 4 (‖Q₁‖ + ‖Q₂‖)` exist by
-  `TauCeti.StripSobolev.exists_forall_ge_exists_rightInverse_coprod_jetOperator_gluedCoeff`.
+* *Cutting.* Write {forward_lean (ns := TauCeti.StripSobolev)}`β = neckCutoff (-(2 / R))` for the
+  cutoff equal to $`1` on $`s \le 0` and to $`0` on $`s \ge R / 2`. An element
+  $`(\xi, \sigma_1, \sigma_2)` of $`E_R` is cut into $`((\beta \xi)(\cdot - R, \cdot), \sigma_1)`
+  and $`(((1 - \beta) \xi)(\cdot + R, \cdot), \sigma_2)`, which nearly lie in $`E_1` and $`E_2`
+  ({forward}`TauCeti.StripSobolev.norm_coprod_translate_cutoffL_le`): on the support of $`\beta` the
+  glued field is close to the translate of $`M_1`, the derivative of $`\beta` is $`O(1 / R)`, and
+  the stabilizers are supported where $`\beta` is $`1` or $`0`. Projecting the cut pieces to $`E_i`
+  along the ranges of $`Q_i` is injective on $`E_R`, yielding $`\dim_{\mathbb{R}} E_R < \infty` and
+  $`\dim E_R \le \dim E_1 + \dim E_2`.
+* *Pregluing.* Two elements $`(\xi_i, \sigma_i)` of $`E_1` and $`E_2` are preglued to
+  $`(\beta \xi_1(\cdot + R, \cdot) + (1 - \beta) \xi_2(\cdot - R, \cdot), \sigma_1, \sigma_2)`
+  ({name}`TauCeti.StripSobolev.neckPreglue`), which nearly lies in $`E_R`
+  ({forward}`TauCeti.StripSobolev.norm_jetOperator_cutoffL_translate_add_le`), and corrected into
+  $`E_R` along the range of a right inverse $`Q` of $`A_R`
+  ({name}`TauCeti.StripSobolev.gluingKerMap`). Because the pregluing agrees with
+  $`\xi_1(\cdot + R, \cdot)` on $`s < 0` and with $`\xi_2(\cdot - R, \cdot)` on $`s > R / 2`, and
+  the tails of $`E_i` beyond the neck are uniformly small for $`p \ne \infty`
+  ({name}`TauCeti.StripSobolev.eventually_forall_norm_indicatorMultiplication_le`), the gluing map
+  is injective for long necks and any right inverse $`Q` with $`\|Q\| \le C`.
+* *Dimension additivity and the gluing isomorphism.* Combining the two inequalities gives
+  $`\dim E_R = \dim E_1 + \dim E_2`
+  ({forward (full := TauCeti.StripSobolev.exists_forall_ge_finiteDimensional_and_finrank_ker_coprod_jetOperator_gluedCoeff_eq)}`exists_forall_ge_finiteDimensional_and_finrank_ker_coprod_jetOperator_gluedCoeff_eq`),
+  and hence {name (full := TauCeti.StripSobolev.gluingKerMap)}`gluingKerMap` is a linear isomorphism
+  $`E_1 \times E_2 \simeq E_R` for long necks and every right inverse $`Q` of norm at most a given
+  bound $`C` ({forward}`TauCeti.StripSobolev.exists_forall_ge_forall_gluingKerMap_bijective`); right
+  inverses with $`\|Q\| \le 4 (\|Q_1\| + \|Q_2\|)` exist by
+  {name}`TauCeti.StripSobolev.exists_forall_ge_exists_rightInverse_coprod_jetOperator_gluedCoeff`.
 
 ## Main results
 
-* `TauCeti.StripSobolev.norm_coprod_translate_cutoffL_le`: cutting one piece off a section.
-* `TauCeti.StripSobolev.norm_jetOperator_cutoffL_translate_add_le`: pregluing one piece from a
-  stabilized kernel.
-* `exists_forall_ge_finiteDimensional_and_finrank_ker_coprod_jetOperator_gluedCoeff_eq`: the
-  kernel of the stabilized glued operator has dimension `dim E₁ + dim E₂` for long necks.
-* `TauCeti.StripSobolev.exists_forall_ge_forall_gluingKerMap_bijective`: for every bound `C`
-  and long necks the gluing map along any right inverse of norm at most `C` is a linear isomorphism
-  `E₁ × E₂ ≃ E_R`.
+* {forward}`TauCeti.StripSobolev.norm_coprod_translate_cutoffL_le`: cutting one piece off a section.
+* {forward}`TauCeti.StripSobolev.norm_jetOperator_cutoffL_translate_add_le`: pregluing one piece
+  from a stabilized kernel.
+* {forward (full := TauCeti.StripSobolev.exists_forall_ge_finiteDimensional_and_finrank_ker_coprod_jetOperator_gluedCoeff_eq)}`exists_forall_ge_finiteDimensional_and_finrank_ker_coprod_jetOperator_gluedCoeff_eq`:
+  the kernel of the stabilized glued operator has dimension $`\dim E_1 + \dim E_2` for long necks.
+* {forward}`TauCeti.StripSobolev.exists_forall_ge_forall_gluingKerMap_bijective`: for every bound
+  $`C` and long necks the gluing map along any right inverse of norm at most $`C` is a linear
+  isomorphism $`E_1 \times E_2 \simeq E_R`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 3.1
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 3.1
   (stabilizing a Fredholm operator) and Chapter 10 (linear gluing, and the kernel of the glued
   operator through pregluing and cutting).
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lectures 2 and 3 (the Fredholm index of the linearized Floer operator and
   its behaviour under gluing).
 -/
@@ -90,11 +101,13 @@ section PieceEstimates
 
 variable {U : Type*} [NormedAddCommGroup U] [NormedSpace ℝ U]
 
-/-- **Cutting one piece off.** Let `ξ ∈ W^{1,p}` and `σ ∈ U`, let `N` be a coefficient field and `β`
-a cutoff, and suppose that `-(ι σ)(· + a, ·)` is `β D_N ξ`. If `M(· + a, ·)` is within `ε` of `N`
-wherever `β ≠ 0`, with `‖M‖ ≤ B` and `|β'| ≤ d`, then the cut piece `β ξ`, translated by `-a`, with
-`σ` nearly lies in the kernel of the stabilized operator `(ξ, σ) ↦ D_M ξ + ι σ`: its image has norm
-at most `(ε + d B) ‖ξ‖`. -/
+/-- *Cutting one piece off.* Let $`\xi \in W^{1,p}` and $`\sigma \in U`, let {lean}`N` be a
+coefficient field and {lean}`β` a cutoff, and suppose that $`-(\iota \sigma)(\cdot + a, \cdot)` is
+$`\beta D_N \xi`. If $`M(\cdot + a, \cdot)` is within {lean}`ε` of {lean}`N` wherever
+$`\beta \ne 0`, with $`\|M\| \le B` and $`|\beta'| \le d`, then the cut piece $`\beta \xi`,
+translated by $`-a`, with {lean}`σ` nearly lies in the kernel of the stabilized operator
+$`(\xi, \sigma) \mapsto D_M \xi + \iota \sigma`: its image has norm at most
+$`(\varepsilon + d B) \|\xi\|`. -/
 theorem norm_coprod_translate_cutoffL_le {M N : ℝ × ℝ → V × V × V →L[ℝ] W}
     (hM : MemLp M ∞ stripMeasure) (hN : MemLp N ∞ stripMeasure)
     {ι : U →L[ℝ] Lp W p stripMeasure} (a : ℝ) {β : ℝ → ℝ} (hβ : ContDiff ℝ 2 β)
@@ -116,11 +129,12 @@ theorem norm_coprod_translate_cutoffL_le {M N : ℝ × ℝ → V × V × V →L[
   rw [key]
   exact norm_jetOperator_cutoffL_sub_le hG hN hβ hβ1 hβ'1 hB hd hε hMN hζ
 
-/-- **Pregluing one piece.** Let `(ξ, σ)` lie in the kernel of the stabilized operator
-`(ξ, σ) ↦ D_M ξ + ι σ`, and let `β` be a cutoff equal to `1` wherever the translated stabilizer
-`(ι σ)(· + a, ·)` does not vanish. If `N` is within `ε` of `M(· + a, ·)` wherever `β ≠ 0`, with
-`‖N‖ ≤ B` and `|β'| ≤ d`, then `D_N` of the translated cut-off piece `β ξ(· + a, ·)` plus
-`(ι σ)(· + a, ·)` has norm at most `(ε + d B) ‖ξ‖`. -/
+/-- *Pregluing one piece.* Let $`(\xi, \sigma)` lie in the kernel of the stabilized operator
+$`(\xi, \sigma) \mapsto D_M \xi + \iota \sigma`, and let {lean}`β` be a cutoff equal to $`1`
+wherever the translated stabilizer $`(\iota \sigma)(\cdot + a, \cdot)` does not vanish. If {lean}`N`
+is within {lean}`ε` of $`M(\cdot + a, \cdot)` wherever $`\beta \ne 0`, with $`\|N\| \le B` and
+$`|\beta'| \le d`, then $`D_N` of the translated cut-off piece $`\beta \xi(\cdot + a, \cdot)` plus
+$`(\iota \sigma)(\cdot + a, \cdot)` has norm at most $`(\varepsilon + d B) \|\xi\|`. -/
 theorem norm_jetOperator_cutoffL_translate_add_le {M N : ℝ × ℝ → V × V × V →L[ℝ] W}
     (hM : MemLp M ∞ stripMeasure) (hN : MemLp N ∞ stripMeasure)
     {ι : U →L[ℝ] Lp W p stripMeasure} (a : ℝ) {β : ℝ → ℝ} (hβ : ContDiff ℝ 2 β)
@@ -155,8 +169,9 @@ end PieceEstimates
 variable {S₁ S₂ : Type*} [NormedAddCommGroup S₁] [NormedSpace ℝ S₁]
   [NormedAddCommGroup S₂] [NormedSpace ℝ S₂]
 
-/-- The two pieces cut off an element `(ξ, σ₁, σ₂)` of the kernel of the stabilized glued
-operator, translated back to the pieces, nearly lie in the kernels of the stabilized pieces. -/
+/-- The two pieces cut off an element $`(\xi, \sigma_1, \sigma_2)` of the kernel of the stabilized
+glued operator, translated back to the pieces, nearly lie in the kernels of the stabilized pieces.
+-/
 private theorem norm_coprod_cut_le {M₁ M₂ : ℝ × ℝ → V × V × V →L[ℝ] W}
     (hM₁ : MemLp M₁ ∞ stripMeasure) (hM₂ : MemLp M₂ ∞ stripMeasure)
     {ι₁ : S₁ →L[ℝ] Lp W p stripMeasure} {ι₂ : S₂ →L[ℝ] Lp W p stripMeasure} {T R : ℝ}
@@ -277,9 +292,10 @@ private theorem norm_coprod_preglue_le {M₁ M₂ : ℝ × ℝ → V × V × V �
     _ = _ := by ring
 
 omit [IsTranslationInvariant S] in
-/-- The pregluing `β f₁ + γ f₂` of two sections with complementary cutoffs, `β = 1` and `γ = 0` on
-`s < 0` and `β = 0` and `γ = 1` on `s > R / 2`, is `f₁` on `s < 0` and `f₂` on `s > R / 2`; so it
-controls `f₁` and `f₂` up to their parts on `s ≥ 0` and `s ≤ R / 2`. -/
+/-- The pregluing $`\beta f_1 + \gamma f_2` of two sections with complementary cutoffs, $`\beta = 1`
+and $`\gamma = 0` on $`s < 0` and $`\beta = 0` and $`\gamma = 1` on $`s > R / 2`, is {lean}`f₁` on
+$`s < 0` and {lean}`f₂` on $`s > R / 2`; so it controls {lean}`f₁` and {lean}`f₂` up to their parts
+on $`s \ge 0` and $`s \le R / 2`. -/
 private theorem norm_le_norm_cutoffL_add_cutoffL {R : ℝ} {β γ : ℝ → ℝ} (hβ : ContDiff ℝ 2 β)
     (hβ1 : ∀ s, |β s| ≤ 1) (hβ'1 : ∀ s, |deriv β s| ≤ 1) (hγ : ContDiff ℝ 2 γ)
     (hγ1 : ∀ s, |γ s| ≤ 1) (hγ'1 : ∀ s, |deriv γ s| ≤ 1)
@@ -317,8 +333,9 @@ private theorem norm_le_norm_cutoffL_add_cutoffL {R : ℝ} {β γ : ℝ → ℝ}
       one_smul, zero_smul, zero_add]
 
 omit [IsTranslationInvariant S] [IsCutoffInvariant S] in
-/-- The kernel of an operator on `W^{1,p} × U` is a free module. (The instance is found through
-its image in `Lᵖ × U`, where instance search identifies the additive structures directly.) -/
+/-- The kernel of an operator on $`W^{1,p} \times U` is a free module. (The instance is found
+through its image in $`L^p \times U`, where instance search identifies the additive structures
+directly.) -/
 private theorem free_ker {U Y : Type*} [NormedAddCommGroup U] [NormedSpace ℝ U]
     [NormedAddCommGroup Y] [NormedSpace ℝ Y] (A : jetClosure p S × U →L[ℝ] Y) :
     Module.Free ℝ A.ker :=
@@ -326,12 +343,12 @@ private theorem free_ker {U Y : Type*} [NormedAddCommGroup U] [NormedSpace ℝ U
     (((jetClosure p S).subtype.prodMap LinearMap.id : jetClosure p S × U →ₗ[ℝ] _ × U))
     ((jetClosure p S).injective_subtype.prodMap Function.injective_id) A.ker).symm
 
-/-- If `x ≤ c x` with `c < 1`, then `x ≤ 0`. -/
+/-- If $`x \le c x` with $`c < 1`, then $`x \le 0`. -/
 private theorem nonpos_of_le_mul_of_lt_one {x c : ℝ} (h : x ≤ c * x) (hc : c < 1) : x ≤ 0 := by
   nlinarith
 
-/-- A bound `‖x‖ ≤ ‖a‖ + ‖b‖` on the first components bounds `(x, s₁, s₂)` by `(a, s₁)` and
-`(b, s₂)`. -/
+/-- A bound $`\|x\| \le \|a\| + \|b\|` on the first components bounds $`(x, s_1, s_2)` by
+$`(a, s_1)` and $`(b, s_2)`. -/
 private theorem norm_mk_mk_le {X Y₁ Y₂ : Type*} [SeminormedAddCommGroup X]
     [SeminormedAddCommGroup Y₁] [SeminormedAddCommGroup Y₂] {x a b : X} (s₁ : Y₁) (s₂ : Y₂)
     (h : ‖x‖ ≤ ‖a‖ + ‖b‖) : ‖(x, (s₁, s₂))‖ ≤ ‖(a, s₁)‖ + ‖(b, s₂)‖ :=
@@ -340,9 +357,9 @@ private theorem norm_mk_mk_le {X Y₁ Y₂ : Type*} [SeminormedAddCommGroup X]
       (norm_snd_le (b, s₂)).trans (le_add_of_nonneg_left (norm_nonneg _))⟩⟩
 
 /-- An element of the kernel of the stabilized glued operator whose two cut pieces are fixed by the
-projections `id - Qᵢ Aᵢ` vanishes, once the pieces' errors are small compared with
-`‖Q₁‖ + ‖Q₂‖`: each piece is then bounded by `‖Qᵢ‖` times its small error, and the pieces add up
-to the element. -/
+projections $`id - Q_i A_i` vanishes, once the pieces' errors are small compared with
+$`\|Q_1\| + \|Q_2\|`: each piece is then bounded by $`\|Q_i\|` times its small error, and the pieces
+add up to the element. -/
 private theorem eq_zero_of_cut {M₁ M₂ : ℝ × ℝ → V × V × V →L[ℝ] W}
     (hM₁ : MemLp M₁ ∞ stripMeasure) (hM₂ : MemLp M₂ ∞ stripMeasure)
     {ι₁ : S₁ →L[ℝ] Lp W p stripMeasure} {ι₂ : S₂ →L[ℝ] Lp W p stripMeasure} {T R : ℝ}
@@ -394,10 +411,10 @@ private theorem eq_zero_of_cut {M₁ M₂ : ℝ × ℝ → V × V × V →L[ℝ]
       _ ≤ _ := mul_le_mul_of_nonneg_left (norm_fst_le v) (by positivity)
   exact norm_le_zero_iff.1 (nonpos_of_le_mul_of_lt_one key hsmall)
 
-/-- **The kernel of the glued operator is at most as large as those of the pieces.** Cutting an
-element of the kernel of `D_R ⊕ j_R` along the neck and projecting the two pieces to the kernels of
-`Dᵢ ⊕ ιᵢ` along the ranges of the right inverses `Qᵢ` is injective once the pieces' errors are
-small compared with `‖Q₁‖ + ‖Q₂‖`. -/
+/-- *The kernel of the glued operator is at most as large as those of the pieces.* Cutting an
+element of the kernel of $`D_R \oplus j_R` along the neck and projecting the two pieces to the
+kernels of $`D_i \oplus \iota_i` along the ranges of the right inverses $`Q_i` is injective once the
+pieces' errors are small compared with $`\|Q_1\| + \|Q_2\|`. -/
 private theorem finiteDimensional_and_finrank_ker_le {M₁ M₂ : ℝ × ℝ → V × V × V →L[ℝ] W}
     (hM₁ : MemLp M₁ ∞ stripMeasure) (hM₂ : MemLp M₂ ∞ stripMeasure)
     {ι₁ : S₁ →L[ℝ] Lp W p stripMeasure} {ι₂ : S₂ →L[ℝ] Lp W p stripMeasure} {T R : ℝ}
@@ -465,8 +482,9 @@ private theorem finiteDimensional_and_finrank_ker_le {M₁ M₂ : ℝ × ℝ →
   · rwa [ContinuousLinearMap.coe_coe, hc₁] at h₁
   · rwa [ContinuousLinearMap.coe_coe, hc₂] at h₂
 
-/-- The pregluing `β f₁(· + R, ·) + (1 - β) f₂(· - R, ·)` controls `f₁` up to its part on
-`s ≥ R` and `f₂` up to its part on `s ≤ -R / 2`, the parts that the cutoffs move beyond the neck. -/
+/-- The pregluing $`\beta f_1(\cdot + R, \cdot) + (1 - \beta) f_2(\cdot - R, \cdot)` controls
+{lean}`f₁` up to its part on $`s \ge R` and {lean}`f₂` up to its part on $`s \le -R / 2`, the parts
+that the cutoffs move beyond the neck. -/
 private theorem norm_le_norm_preglue_add {R : ℝ} {β : ℝ → ℝ} (hβ : ContDiff ℝ 2 β)
     (hβ1 : ∀ s, |β s| ≤ 1) (hβ'1 : ∀ s, |deriv β s| ≤ 1) (hγ : ContDiff ℝ 2 fun s ↦ 1 - β s)
     (hγ1 : ∀ s, |1 - β s| ≤ 1) (hγ'1 : ∀ s, |deriv (fun s ↦ 1 - β s) s| ≤ 1)
@@ -501,10 +519,11 @@ private theorem norm_le_norm_preglue_add {R : ℝ} {β : ℝ → ℝ} (hβ : Con
         constructor <;> intro h <;> linarith), LinearIsometryEquiv.norm_map] at l₂
   exact ⟨l₁, l₂⟩
 
-/-- Two elements of the kernels of the stabilized pieces whose pregluing is fixed by the
-projection `id - Q A` onto the kernel of the stabilized glued operator vanish, once the pregluing
-error is small compared with `‖Q‖` and their tails beyond the neck are small: the pregluing is
-then bounded by `‖Q‖` times its small error, and it controls both elements up to their tails. -/
+/-- Two elements of the kernels of the stabilized pieces whose pregluing is fixed by the projection
+$`\operatorname{id} - Q A` onto the kernel of the stabilized glued operator vanish, once the
+pregluing error is small compared with $`\|Q\|` and their tails beyond the neck are small: the
+pregluing is then bounded by $`\|Q\|` times its small error, and it controls both elements up to
+their tails. -/
 private theorem eq_zero_of_preglue {M₁ M₂ : ℝ × ℝ → V × V × V →L[ℝ] W}
     (hM₁ : MemLp M₁ ∞ stripMeasure) (hM₂ : MemLp M₂ ∞ stripMeasure)
     {ι₁ : S₁ →L[ℝ] Lp W p stripMeasure} {ι₂ : S₂ →L[ℝ] Lp W p stripMeasure} {T R : ℝ}
@@ -575,7 +594,7 @@ private theorem eq_zero_of_preglue {M₁ M₂ : ℝ × ℝ → V × V × V →L[
   exact ⟨norm_le_zero_iff.1 (hN₁.trans hN0), norm_le_zero_iff.1 (hN₂.trans hN0)⟩
 
 /-- The gluing map is injective as soon as the pairs of elements of the kernels of the pieces
-whose pregluing `p` satisfies `p = Q (A_R p)` all vanish. -/
+whose pregluing {lean}`p` satisfies $`p = Q(A_R(p))` all vanish. -/
 private theorem gluingKerMap_injective_of_forall {M₁ M₂ : ℝ × ℝ → V × V × V →L[ℝ] W}
     {ι₁ : S₁ →L[ℝ] Lp W p stripMeasure} {ι₂ : S₂ →L[ℝ] Lp W p stripMeasure} {R : ℝ}
     {Q : Lp W p stripMeasure →L[ℝ] jetClosure p S × (S₁ × S₂)}
@@ -595,13 +614,13 @@ private theorem gluingKerMap_injective_of_forall {M₁ M₂ : ℝ × ℝ → V �
   obtain ⟨rfl, rfl⟩ := h k₁ hk₁ k₂ hk₂ h'
   rfl
 
-/-- The first components of a space of elements of `W^{1,p} × U`, as `Lᵖ` jets. -/
+/-- The first components of a space of elements of $`W^{1,p} \times U`, as $`L^p` jets. -/
 private abbrev jetComponents {U : Type*} [NormedAddCommGroup U] [NormedSpace ℝ U]
     (K : Submodule ℝ (jetClosure p S × U)) : Submodule ℝ (Lp (V × V × V) p stripMeasure) :=
   K.map ((jetClosure p S).subtype ∘ₗ LinearMap.fst ℝ (jetClosure p S) U)
 
 omit [IsTranslationInvariant S] [IsCutoffInvariant S] in
-/-- A bound on the tails of the `Lᵖ` jets of a space of elements of `W^{1,p} × U` bounds the
+/-- A bound on the tails of the $`L^p` jets of a space of elements of $`W^{1,p} \times U` bounds the
 tails of its elements. -/
 private theorem norm_indicatorMultiplication_fst_le {U : Type*} [NormedAddCommGroup U]
     [NormedSpace ℝ U] {K : Submodule ℝ (jetClosure p S × U)} {A : Set (ℝ × ℝ)} (hA : MeasurableSet
@@ -613,8 +632,8 @@ private theorem norm_indicatorMultiplication_fst_le {U : Type*} [NormedAddCommGr
     ((Submodule.norm_coe _).trans_le (norm_fst_le k)) (by norm_num))
 
 omit [IsTranslationInvariant S] [IsCutoffInvariant S] in
-/-- For `p < ∞`, the `Lᵖ` jets of a finite-dimensional space of elements of `W^{1,p} × U` have
-uniformly small parts on `s ≥ R` and on `s ≤ -R` for large `R`. -/
+/-- For $`p < \infty`, the $`L^p` jets of a finite-dimensional space of elements of
+$`W^{1,p} \times U` have uniformly small parts on $`s \ge R` and on $`s \le -R` for large $`R`. -/
 private theorem eventually_forall_norm_indicatorMultiplication_jetComponents_le (hp : p ≠ ∞)
     {U : Type*} [NormedAddCommGroup U] [NormedSpace ℝ U] (K : Submodule ℝ (jetClosure p S × U))
     [FiniteDimensional ℝ K] :
@@ -629,8 +648,8 @@ private theorem eventually_forall_norm_indicatorMultiplication_jetComponents_le 
   @eventually_forall_norm_indicatorMultiplication_le p _ (V × V × V) _ _ hp _
     (Module.Finite.map _ _) (1 / 2) (by norm_num)
 
-/-- **The kernels for one neck length.** For a neck length `R` at which the cutting and
-pregluing errors are small, the kernel of `D_R ⊕ j_R` has the dimension of the kernels of the
+/-- *The kernels for one neck length.* For a neck length {lean}`R` at which the cutting and
+pregluing errors are small, the kernel of $`D_R \oplus j_R` has the dimension of the kernels of the
 pieces, and the gluing map into it is injective. -/
 private theorem finiteDimensional_and_finrank_ker_eq {M₁ M₂ : ℝ × ℝ → V × V × V →L[ℝ] W}
     (hM₁ : MemLp M₁ ∞ stripMeasure) (hM₂ : MemLp M₂ ∞ stripMeasure)
@@ -714,9 +733,9 @@ private theorem finiteDimensional_and_finrank_ker_eq {M₁ M₂ : ℝ × ℝ →
   exact ⟨hfin, le_antisymm hle (Module.finrank_prod.symm.trans_le
     (LinearMap.finrank_le_finrank_of_injective (f := (gluingKerMap hQ).toLinearMap) hinj)), hinj⟩
 
-/-- The choice of `ε` and of the neck length making the cutting and the pregluing errors
-`2 ε + 2 L B / R` small: with `ε = 1 / (64 (K + 1))` and `R ≥ 128 L B (K + 1)`, they are at most
-`3 / (64 (K + 1))`. -/
+/-- The choice of {lean}`ε` and of the neck length making the cutting and the pregluing errors
+$`2 \varepsilon + 2 L B / R` small: with $`\varepsilon = 1 / (64 (K + 1))` and
+$`R \ge 128 L B (K + 1)`, they are at most $`3 / (64 (K + 1))`. -/
 private theorem small_errors {K L B ε R q : ℝ} (hK0 : 0 ≤ K) (hL0 : 0 ≤ L) (hB0 : 0 ≤ B)
     (hε : ε = 1 / (64 * (K + 1))) (hR : 0 < R) (hRLB : 128 * L * B * (K + 1) ≤ R)
     (hq : q ≤ 4 * K) :
@@ -732,8 +751,9 @@ private theorem small_errors {K L B ε R q : ℝ} (hK0 : 0 ≤ K) (hL0 : 0 ≤ L
 
 variable [CompleteSpace W] in
 /-- The kernels of glued stabilized operators for long necks: the stabilized glued operator has
-uniformly bounded right inverses, and for each right inverse of norm at most a given bound `C` the
-kernel `E_R` has dimension `dim E₁ + dim E₂` and the gluing map `E₁ × E₂ → E_R` is injective. -/
+uniformly bounded right inverses, and for each right inverse of norm at most a given bound {lean}`C`
+the kernel $`E_R` has dimension $`\dim E_1 + \dim E_2` and the gluing map $`E_1 \times E_2 \to E_R`
+is injective. -/
 private theorem exists_forall_ge_forall_rightInverse
     (hp : p ≠ ∞) {M₁ M₂ : ℝ × ℝ → V × V × V →L[ℝ] W}
     {M : ℝ → V × V × V →L[ℝ] W} (hM₁ : MemLp M₁ ∞ stripMeasure) (hM₂ : MemLp M₂ ∞ stripMeasure)
@@ -820,15 +840,16 @@ private theorem exists_forall_ge_forall_rightInverse
     hsmall₁ hsmall₂
 
 variable [CompleteSpace W] in
-/-- **The kernels of glued stabilized operators.** Let `D₁` and `D₂` be first-order operators over
-the strip with essentially bounded coefficient fields `M₁` and `M₂` whose ends match,
-`M₁(s, t) → M(t)` as `s → +∞` and `M₂(s, t) → M(t)` as `s → -∞` uniformly in `t`. Let
-`ιᵢ : Sᵢ → Lᵖ` be stabilizers, the sections `ι₁ σ₁` vanishing for `s > T` and `ι₂ σ₂` for
-`s < -T`, such that the stabilized operators `(ξ, σ) ↦ Dᵢ ξ + ιᵢ σ` have bounded linear right
-inverses and finite-dimensional kernels `Eᵢ`. Then for every sufficiently long neck the kernel
-`E_R` of the stabilized glued operator `(ξ, σ₁, σ₂) ↦ D_R ξ + j_R (σ₁, σ₂)`
-(`TauCeti.StripSobolev.gluedStabilizer`) is finite-dimensional, of dimension
-`dim E₁ + dim E₂`. -/
+/-- *The kernels of glued stabilized operators.* Let $`D_1` and $`D_2` be first-order operators over
+the strip with essentially bounded coefficient fields {lean}`M₁` and {lean}`M₂` whose ends match,
+$`M_1(s, t) \to M(t)` as $`s \to +\infty` and $`M_2(s, t) \to M(t)` as $`s \to -\infty` uniformly in
+$`t`. Let $`\iota_i : S_i \to L^p` be stabilizers, the sections $`\iota_1 \sigma_1` vanishing for
+$`s > T` and $`\iota_2 \sigma_2` for $`s < -T`, such that the stabilized operators
+$`(\xi, \sigma) \mapsto D_i \xi + \iota_i \sigma` have bounded linear right inverses and
+finite-dimensional kernels $`E_i`. Then for every sufficiently long neck the kernel $`E_R` of the
+stabilized glued operator $`(\xi, \sigma_1, \sigma_2) \mapsto D_R \xi + j_R (\sigma_1, \sigma_2)`
+({name}`TauCeti.StripSobolev.gluedStabilizer`) is finite-dimensional, of dimension
+$`\dim E_1 + \dim E_2`. -/
 theorem exists_forall_ge_finiteDimensional_and_finrank_ker_coprod_jetOperator_gluedCoeff_eq
     (hp : p ≠ ∞) {M₁ M₂ : ℝ × ℝ → V × V × V →L[ℝ] W}
     {M : ℝ → V × V × V →L[ℝ] W} (hM₁ : MemLp M₁ ∞ stripMeasure) (hM₂ : MemLp M₂ ∞ stripMeasure)
@@ -864,17 +885,18 @@ theorem exists_forall_ge_finiteDimensional_and_finrank_ker_coprod_jetOperator_gl
   exact ⟨hfin, hrank⟩
 
 variable [CompleteSpace W] in
-/-- **The gluing isomorphism of the stabilized kernels.** Let `D₁` and `D₂` be first-order
-operators over the strip with essentially bounded coefficient fields `M₁` and `M₂` whose ends
-match, `M₁(s, t) → M(t)` as `s → +∞` and `M₂(s, t) → M(t)` as `s → -∞` uniformly in `t`. Let
-`ιᵢ : Sᵢ → Lᵖ` be stabilizers, the sections `ι₁ σ₁` vanishing for `s > T` and `ι₂ σ₂` for
-`s < -T`, such that the stabilized operators `Aᵢ (ξ, σ) = Dᵢ ξ + ιᵢ σ` have bounded linear right
-inverses `Qᵢ` and finite-dimensional kernels `Eᵢ`. Then for every sufficiently long neck the
-stabilized glued operator `A_R (ξ, σ₁, σ₂) = D_R ξ + j_R (σ₁, σ₂)` has right inverses `Q` with
-`‖Q‖ ≤ 4 (‖Q₁‖ + ‖Q₂‖)`, and, for any given bound `C`, for every right inverse `Q` with `‖Q‖ ≤ C`
-the gluing map
-(`TauCeti.StripSobolev.gluingKerMap`), which preglues and corrects along the range of `Q`, is
-a linear isomorphism `E₁ × E₂ ≃ E_R`. -/
+/-- *The gluing isomorphism of the stabilized kernels.* Let $`D_1` and $`D_2` be first-order
+operators over the strip with essentially bounded coefficient fields {lean}`M₁` and {lean}`M₂` whose
+ends match, $`M_1(s, t) \to M(t)` as $`s \to +\infty` and $`M_2(s, t) \to M(t)` as $`s \to -\infty`
+uniformly in $`t`. Let $`\iota_i : S_i \to L^p` be stabilizers, the sections $`\iota_1 \sigma_1`
+vanishing for $`s > T` and $`\iota_2 \sigma_2` for $`s < -T`, such that the stabilized operators
+$`A_i (\xi, \sigma) = D_i \xi + \iota_i \sigma` have bounded linear right inverses $`Q_i` and
+finite-dimensional kernels $`E_i`. Then for every sufficiently long neck the stabilized glued
+operator $`A_R (\xi, \sigma_1, \sigma_2) = D_R \xi + j_R (\sigma_1, \sigma_2)` has right inverses
+$`Q` with $`\|Q\| \le 4 (\|Q_1\| + \|Q_2\|)`, and, for any given bound {lean}`C`, for every right
+inverse $`Q` with $`\|Q\| \le C` the gluing map ({name}`TauCeti.StripSobolev.gluingKerMap`), which
+preglues and corrects along the range of $`Q`, is a linear isomorphism $`E_1 \times E_2 \simeq E_R`.
+-/
 theorem exists_forall_ge_forall_gluingKerMap_bijective
     (hp : p ≠ ∞) {M₁ M₂ : ℝ × ℝ → V × V × V →L[ℝ] W}
     {M : ℝ → V × V × V →L[ℝ] W} (hM₁ : MemLp M₁ ∞ stripMeasure) (hM₂ : MemLp M₂ ∞ stripMeasure)

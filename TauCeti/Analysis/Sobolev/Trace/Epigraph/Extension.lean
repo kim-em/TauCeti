@@ -7,15 +7,16 @@ module
 
 public import TauCeti.Analysis.Sobolev.Trace.Epigraph.Basic
 
+set_option doc.verso true
+
 /-!
 # Sobolev extension above a graph
 
-For a `K`-Lipschitz graph function `φ`, reflection in flattened
-coordinates gives a bounded extension from `W^{1,p}(normalEpigraph φ)` to the whole
-Euclidean product, for every `1 ≤ p ≤ ∞`. The extension agrees with the original
-function above the graph and with its reflection `(t, y) ↦ (2φ(y) - t, y)` below it.
-Restriction back to the epigraph is a left inverse, and the extension has norm at most
-`2 * (1 + K)²`.
+For a $`K`-Lipschitz graph function $`\varphi`, reflection in flattened coordinates gives a bounded
+extension from $`W^{1,p}(\operatorname{normalEpigraph}(\varphi))` to the whole Euclidean product,
+for every $`1 \le p \le \infty`. The extension agrees with the original function above the graph and
+with its reflection $`(t, y) \mapsto (2\varphi(y) - t, y)` below it. Restriction back to the
+epigraph is a left inverse, and the extension has norm at most $`2 \cdot (1 + K)^2`.
 
 This is the graph-domain model used in constructing extension operators by boundary
 charts and partitions of unity. It uses the graph-flattening Sobolev equivalence and
@@ -23,7 +24,7 @@ the half-space reflection extension already constructed in this library.
 
 ## References
 
-L. C. Evans, *Partial Differential Equations*, 2nd ed., §5.4, Theorem 1
+L. C. Evans, _Partial Differential Equations_, 2nd ed., §5.4, Theorem 1
 (extension by flattening and reflection).
 -/
 
@@ -86,9 +87,9 @@ private theorem gradient_unflattenWholeL_ae (hφ : LipschitzWith K φ)
       (fun _ _ => by
         simpa using norm_fderiv_le_of_lipschitz ℝ (lipschitzWith_graphFlattening hφ)) u
 
-/-- Extension from the region above the graph of a `K`-Lipschitz function to the whole
+/-- Extension from the region above the graph of a {lean}`K`-Lipschitz function to the whole
 space: flatten the graph, extend by even reflection, and unflatten. It is a bounded
-right inverse of restriction, with norm at most `2 * (1 + K)²`. -/
+right inverse of restriction, with norm at most $`2 \cdot (1 + K)^2`. -/
 def W1p.normalEpigraphExtensionL (hφ : LipschitzWith K φ) :
     W1p volume (normalEpigraph φ) p →L[ℝ]
       W1p volume (⊤ : Opens (WithLp 2 (ℝ × E))) p :=
@@ -206,7 +207,7 @@ theorem W1p.gradient_normalEpigraphExtensionL_ae (hφ : LipschitzWith K φ)
       simp only [hab, hbelow, ite_true, ite_false, map_zero, zero_add, add_zero]
 
 /-- The graph-domain extension multiplies the Sobolev norm by at most
-`2 * (1 + K)²`, uniformly in the exponent `p`. -/
+$`2 \cdot (1 + K)^2`, uniformly in the exponent {lean}`p`. -/
 theorem W1p.norm_normalEpigraphExtensionL_le (hφ : LipschitzWith K φ)
     (u : W1p volume (normalEpigraph φ) p) :
     ‖W1p.normalEpigraphExtensionL hφ u‖ ≤ (2 * (1 + K) ^ 2) * ‖u‖ := by
@@ -222,7 +223,7 @@ theorem W1p.norm_normalEpigraphExtensionL_le (hφ : LipschitzWith K φ)
         (add_nonneg zero_le_one K.coe_nonneg)
     _ = (2 * (1 + K) ^ 2) * ‖u‖ := by ring
 
-/-- The graph-domain extension has operator norm at most `2 * (1 + K)²`. -/
+/-- The graph-domain extension has operator norm at most $`2 \cdot (1 + K)^2`. -/
 theorem W1p.opNorm_normalEpigraphExtensionL_le (hφ : LipschitzWith K φ) :
     ‖W1p.normalEpigraphExtensionL (p := p) hφ‖ ≤ 2 * (1 + K) ^ 2 :=
   ContinuousLinearMap.opNorm_le_bound _ (by positivity)

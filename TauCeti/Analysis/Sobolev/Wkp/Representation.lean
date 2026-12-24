@@ -12,34 +12,37 @@ import TauCeti.Analysis.Sobolev.Wkp.Classical
 import TauCeti.Analysis.Sobolev.Wkp.Exponent
 import TauCeti.Analysis.Sobolev.Wkp.MeyersSerrin
 import TauCeti.MeasureTheory.Integral.RieszPotential.Bounded
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Sobolev representation formula for Sobolev functions
 
-Let `Ω ⊆ ℝⁿ`, `n ≥ 1`, be a bounded open set, star-convex about every point of the topological
-support of a compactly supported `C^m` cutoff `ψ` of integral one. For every
-`u ∈ W^{m+1,p}(Ω)`, `1 ≤ p ≤ ∞`, and almost every `x ∈ Ω`, the error of the averaged Taylor
-polynomial `Q^m u` of degree `m` is an integral of the top weak derivative against the
-representation kernel `k_ψ` (`TauCeti.representationKernel`):
+Let $`\Omega \subseteq \mathbb{R}^n`, $`n \ge 1`, be a bounded open set, star-convex about every
+point of the topological support of a compactly supported $`C^m` cutoff $`\psi` of integral one. For
+every $`u \in W^{m+1,p}(\Omega)`, $`1 \le p \le \infty`, and almost every $`x \in \Omega`, the error
+of the averaged Taylor polynomial $`Q^m u` of degree $`m` is an integral of the top weak derivative
+against the representation kernel $`k_{\psi}` ({name}`TauCeti.representationKernel`):
 
-`u x - Q^m u (x) = (1/m!) ∫_Ω k_ψ(x, z) (D^(m+1) u)(z)⟨x - z⟩^(m+1) dz`.
+$`u x - Q^m u (x) = (1/m!) \int_{\Omega} k_{\psi}(x, z) (D^{m+1} u)(z)\langle x - z\rangle^{m+1} dz`.
 
-For functions that are `C^(m+1)` on `Ω` this holds at every point of `Ω`
-(`TauCeti.sub_averagedTaylorPolynomialLp_eq_setIntegral_representationKernel`). Since
-`|k_ψ(x, z)| ≤ C ‖x - z‖^(-n)` on the bounded set `Ω`, the right-hand side is an integral operator
-with a kernel of size `C ‖x - z‖^(m+1-n)`, which is bounded on `Lᵖ(Ω)`
-(`TauCeti.integralOperatorLpOfRieszBound`). For finite `p` the formula therefore extends from the
-smooth representatives, which are dense by Meyers–Serrin, to all of `W^{m+1,p}(Ω)`; the case
-`p = ∞` follows by viewing `u` in `W^{m+1,1}(Ω)`.
+For functions that are $`C^{m+1}` on $`\Omega` this holds at every point of $`\Omega`
+({name}`TauCeti.sub_averagedTaylorPolynomialLp_eq_setIntegral_representationKernel`). Since
+$`|k_{\psi}(x, z)| \le C \|x - z\|^{-n}` on the bounded set $`\Omega`, the right-hand side is an
+integral operator with a kernel of size $`C \|x - z\|^{m+1-n}`, which is bounded on $`L^p(\Omega)`
+({name}`TauCeti.integralOperatorLpOfRieszBound`). For finite $`p` the formula therefore extends from
+the smooth representatives, which are dense by Meyers–Serrin, to all of $`W^{m+1,p}(\Omega)`; the
+case $`p = \infty` follows by viewing $`u` in $`W^{m+1,1}(\Omega)`.
 
 ## Main declarations
 
-* `TauCeti.Wkp.value_sub_averagedTaylorPolynomialLp_ae_eq_setIntegral_representationKernel`: the
-  representation formula for every `u ∈ W^{m+1,p}(Ω)`, almost everywhere on `Ω`.
+* {forward}`TauCeti.Wkp.value_sub_averagedTaylorPolynomialLp_ae_eq_setIntegral_representationKernel`:
+  the representation formula for every $`u \in W^{m+1,p}(\Omega)`, almost everywhere on $`\Omega`.
 
 ## References
 
-* S. C. Brenner, L. R. Scott, *The Mathematical Theory of Finite Element Methods*, 3rd ed.,
+* S. C. Brenner, L. R. Scott, _The Mathematical Theory of Finite Element Methods_, 3rd ed.,
   Springer (2008), Proposition 4.2.8.
 -/
 
@@ -58,7 +61,8 @@ variable {ι : Type*} [Fintype ι] {μ : Measure (EuclideanSpace ℝ ι)} [μ.Is
   {Ω : Opens (EuclideanSpace ℝ ι)} {p : ℝ≥0∞} [Fact (1 ≤ p)] {m : ℕ}
   {ψ : EuclideanSpace ℝ ι → ℝ}
 
-/-- The operator kernel of the representation formula, `G ↦ (1/m!) k_ψ(x, z) G⟨x - z⟩^(m+1)`. -/
+/-- The operator kernel of the representation formula,
+$`G \mapsto (1/m!) k_{\psi}(x, z) G\langle x - z\rangle^{m+1}`. -/
 private def kernelL (ψ : EuclideanSpace ℝ ι → ℝ) (m : ℕ) (x z : EuclideanSpace ℝ ι) :
     IteratedGradient (EuclideanSpace ℝ ι) m →L[ℝ] ℝ :=
   ((m ! : ℝ)⁻¹ * representationKernel ψ x z) • fullContractL m (x - z)
@@ -77,9 +81,9 @@ private theorem aestronglyMeasurable_kernelL (hψ : Measurable ψ)
     (contDiff_fullContractL (n := 0) m).continuous.comp (by fun_prop)
   exact ((stronglyMeasurable_const.mul hk).smul hc.stronglyMeasurable).aestronglyMeasurable
 
-/-- For a Sobolev class with a representative `f` that is `C^(m+1)` on `Ω`, integrating the top
-weak derivative against the operator kernel gives the error of the averaged Taylor polynomial at
-every point of `Ω`. -/
+/-- For a Sobolev class with a representative {lean}`f` that is $`C^{m+1}` on {lean}`Ω`, integrating
+the top weak derivative against the operator kernel gives the error of the averaged Taylor
+polynomial at every point of {lean}`Ω`. -/
 private theorem setIntegral_kernelL_eq_of_contDiffOn (hψ : ContDiff ℝ m ψ)
     (hc : HasCompactSupport ψ)
     (hstar : ∀ y ∈ tsupport ψ, StarConvex ℝ y (Ω : Set (EuclideanSpace ℝ ι)))
@@ -101,8 +105,9 @@ private theorem setIntegral_kernelL_eq_of_contDiffOn (hψ : ContDiff ℝ m ψ)
 
 variable [Nonempty ι]
 
-/-- On a bounded domain containing the support of `ψ`, with `|ψ| ≤ M`, the operator kernel of the
-representation formula is at most `(1/m!) M (diam Ω)^n / n · ‖x - z‖^(m+1-n)`. -/
+/-- On a bounded domain containing the support of {lean}`ψ`, with $`|\psi| \le M`, the operator
+kernel of the representation formula is at most
+$`(1/m!) M (\operatorname{diam} \Omega)^n / n \cdot \|x - z\|^{m+1-n}`. -/
 private theorem norm_kernelL_le (hb : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ ι)))
     {M : ℝ} (hM : ∀ y, ‖ψ y‖ ≤ M) (hsΩ : tsupport ψ ⊆ Ω) :
     ∀ x ∈ (Ω : Set (EuclideanSpace ℝ ι)), ∀ z ∈ (Ω : Set (EuclideanSpace ℝ ι)), x ≠ z →
@@ -129,7 +134,7 @@ private theorem norm_kernelL_le (hb : Bornology.IsBounded (Ω : Set (EuclideanSp
       ring
 
 /-- The representation formula for finite exponents, from the smooth case by Meyers–Serrin
-density and the boundedness of the representation operator on `Lᵖ(Ω)`. -/
+density and the boundedness of the representation operator on $`L^p(\Omega)`. -/
 private theorem setIntegral_kernelL_ae_eq_of_ne_top
     (hb : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ ι))) (hψ : ContDiff ℝ m ψ)
     (hc : HasCompactSupport ψ)
@@ -182,13 +187,14 @@ private theorem setIntegral_kernelL_ae_eq_of_ne_top
   rw [h₁, Pi.zero_apply] at h₂
   linarith
 
-/-- **The Sobolev representation formula** (Brenner–Scott, Proposition 4.2.8). Let `Ω` be a
+/-- *The Sobolev representation formula* (Brenner–Scott, Proposition 4.2.8). Let {lean}`Ω` be a
 bounded open subset of a positive-dimensional Euclidean space, star-convex about every point of the
-topological support of a compactly supported `C^m` cutoff `ψ` of integral one. For every
-`u ∈ W^{m+1,p}(Ω)`, `1 ≤ p ≤ ∞`, and almost every `x ∈ Ω`, the error of the averaged Taylor
-polynomial of degree `m` of `u` is
-`(1/m!) ∫_Ω k_ψ(x, z) (D^(m+1) u)(z)⟨x - z⟩^(m+1) dz`, where `k_ψ` is
-`TauCeti.representationKernel ψ` and `D^(m+1) u` is the top weak derivative. -/
+topological support of a compactly supported $`C^m` cutoff {lean}`ψ` of integral one. For every
+$`u \in W^{m+1,p}(\Omega)`, $`1 \le p \le \infty`, and almost every $`x \in \Omega`, the error of
+the averaged Taylor polynomial of degree {lean}`m` of {lean}`u` is
+$`(1/m!) \int_{\Omega} k_{\psi}(x, z) (D^{m+1} u)(z)\langle x - z\rangle^{m+1} dz`, where
+$`k_{\psi}` is {lean}`TauCeti.representationKernel ψ` and $`D^{m+1} u` is the top weak derivative.
+-/
 theorem value_sub_averagedTaylorPolynomialLp_ae_eq_setIntegral_representationKernel
     (hb : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ ι))) (hψ : ContDiff ℝ m ψ)
     (hc : HasCompactSupport ψ)

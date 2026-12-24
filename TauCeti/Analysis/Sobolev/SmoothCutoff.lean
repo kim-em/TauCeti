@@ -12,45 +12,49 @@ import Mathlib.MeasureTheory.Function.LpSeminorm.SMul
 import TauCeti.Analysis.Calculus.ContDiff.Scaling
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Lp
 import TauCeti.MeasureTheory.Function.Lp.DominatedConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactly supported approximation of smooth Sobolev functions
 
-A smooth function whose classical derivatives through order `k` belong to `Lᵖ` can be
-approximated by smooth compactly supported functions, simultaneously in the `Lᵖ` seminorm
-of every derivative through order `k`, for every finite `p`. The domain is a finite-dimensional
+A smooth function whose classical derivatives through order $`k` belong to $`L^p` can be
+approximated by smooth compactly supported functions, simultaneously in the $`L^p` seminorm
+of every derivative through order $`k`, for every finite $`p`. The domain is a finite-dimensional
 real normed space, the codomain is a real normed space, and the measure is arbitrary.
 
-The approximations are `χ ((n + 1)⁻¹ • x) • f x`, with a fixed smooth compactly supported
-cutoff `χ` equal to one near zero. The Leibniz estimate gives an integrable envelope consisting
-of a finite sum of norms of derivatives of `f`. At each point the approximation eventually
-agrees with `f` on a neighborhood, so all its derivatives eventually agree there as well.
-This is the cutoff step used after smoothing in whole-space Sobolev density arguments.
-The approximation holds for functions of finite smoothness `m ≥ k`, with approximants of the same
-smoothness. For `Cᵐ` functions, `1 ≤ m`, with value and derivative in `Lᵖ`, the approximants
+The approximations are $`\chi ((n + 1)^{-1} \cdot x) \cdot f x`, with a fixed smooth compactly
+supported cutoff $`\chi` equal to one near zero. The Leibniz estimate gives an integrable envelope
+consisting of a finite sum of norms of derivatives of $`f`. At each point the approximation
+eventually agrees with $`f` on a neighborhood, so all its derivatives eventually agree there as
+well. This is the cutoff step used after smoothing in whole-space Sobolev density arguments. The
+approximation holds for functions of finite smoothness $`m \ge k`, with approximants of the same
+smoothness. For $`C^m` functions, $`1 \le m`, with value and derivative in $`L^p`, the approximants
 converge together with their derivatives
-(`TauCeti.exists_contDiff_hasCompactSupport_tendsto_eLpNorm_sub_fderiv_sub`). For a sequence of
-smooth functions with all derivatives in `Lᵖ`, a diagonal choice of cutoffs gives smooth compactly
-supported `u k` that approach the `k`-th function in every derivative
-(`TauCeti.exists_seq_contDiff_hasCompactSupport_tendsto_eLpNorm_iteratedFDeriv_sub`). For `C¹`
-integrable functions with integrable derivative it gives compactly supported `C¹` approximants
-converging in `L¹`, with `L¹` norms of the derivatives bounded by `‖Du‖₁`
-plus a sequence tending to zero
-(`TauCeti.exists_contDiff_hasCompactSupport_tendsto_eLpNorm_fderiv`). An open-set form
-(`TauCeti.tendsto_eLpNorm_iteratedFDeriv_cutoff_sub_of_isOpen`) proves convergence in
-`Lᵖ(μ.restrict U)` when `f` is only `Cᵏ` on an open set `U ⊆ E`.
-The statements here concern classical derivatives; no identification with a bundled weak
-Sobolev space is asserted.
+({forward}`TauCeti.exists_contDiff_hasCompactSupport_tendsto_eLpNorm_sub_fderiv_sub`). For a
+sequence of smooth functions with all derivatives in $`L^p`, a diagonal choice of cutoffs gives
+smooth compactly supported $`u(k)` that approach the $`k`-th function in every derivative
+({forward}`TauCeti.exists_seq_contDiff_hasCompactSupport_tendsto_eLpNorm_iteratedFDeriv_sub`). For
+$`C^1` integrable functions with integrable derivative it gives compactly supported $`C^1`
+approximants converging in $`L^1`, with $`L^1` norms of the derivatives bounded by $`\|Du\|_1` plus
+a sequence tending to zero
+({forward}`TauCeti.exists_contDiff_hasCompactSupport_tendsto_eLpNorm_fderiv`). An open-set form
+({forward}`TauCeti.tendsto_eLpNorm_iteratedFDeriv_cutoff_sub_of_isOpen`) proves convergence in
+$`L^p(\mu|_U)` when $`f` is only $`C^k` on an open set $`U \subseteq E`. The statements here concern
+classical derivatives; no identification with a bundled weak Sobolev space is asserted.
 
 ## References
 
-L. C. Evans, *Partial Differential Equations*, §5.3.1. The derivative estimate uses Mathlib's
-`norm_iteratedFDeriv_smul_le` and `iteratedFDeriv_comp_const_smul`.
+L. C. Evans, _Partial Differential Equations_, §5.3.1. The derivative estimate uses Mathlib's
+{name}`norm_iteratedFDeriv_smul_le` and {name}`iteratedFDeriv_comp_const_smul`.
 
-The expanding-cutoff construction and the compactly supported bump's derivative bounds are
-adapted from `SchwartzMap.tendsto_smulLeftCLM_comp_inv_smul_atTop` in
-`TauCeti/Analysis/Distribution/SchwartzSpace/Cutoff.lean`. Its positive-order derivative scaling
-estimate is shared via `TauCeti.norm_iteratedFDeriv_comp_inv_smul_sub_const_le`.
+The expanding-cutoff construction and the compactly supported bump's derivative bounds are adapted
+from
+{name (scope := "TauCeti.Analysis.Distribution.SchwartzSpace.Cutoff")}`SchwartzMap.tendsto_smulLeftCLM_comp_inv_smul_atTop`
+in {module -checked}`TauCeti.Analysis.Distribution.SchwartzSpace.Cutoff`. Its positive-order
+derivative scaling estimate is shared via
+{name}`TauCeti.norm_iteratedFDeriv_comp_inv_smul_sub_const_le`.
 -/
 
 public section
@@ -65,8 +69,9 @@ open scoped ContDiff ENNReal Topology
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- On an open set `U`, the `k`-th derivative of `(χ (n⁻¹ • ·) - 1) • f` for `1 ≤ n` is bounded
-pointwise by the Leibniz sum in the derivatives of `f` and bounds `B i` on `χ`. -/
+/-- On an open set {lean}`U`, the {lean}`k`-th derivative of
+$`(\chi (n^{-1} \cdot \cdot) - 1) \cdot f` for $`1 \le n` is bounded pointwise by the Leibniz sum in
+the derivatives of {lean}`f` and bounds $`B(i)` on {lean}`χ`. -/
 private theorem norm_iteratedFDeriv_cutoff_sub_le_of_isOpen {U : Set E} (hU : IsOpen U)
     {χ : E → ℝ} {f : E → F} {k : ℕ} (hχ : ContDiff ℝ k χ) {B : ℕ → ℝ}
     (hB : ∀ i ≤ k, ∀ x, ‖iteratedFDeriv ℝ i χ x‖ ≤ B i) (hf : ContDiffOn ℝ k f U)
@@ -86,9 +91,9 @@ private theorem norm_iteratedFDeriv_cutoff_sub_le_of_isOpen {U : Set E} (hU : Is
     (mul_le_mul_of_nonneg_left (by simpa [add_comm] using hd)
       (Nat.cast_nonneg _)) (norm_nonneg _)
 
-/-- Expanding cutoffs approximate the `k`-th classical derivative of a function that is `Cᵏ` on an
-open set `U` in `Lᵖ(μ.restrict U)`. The scale `r` may tend to infinity along any filter. Only the
-derivatives up to the requested order need to belong to `Lᵖ(μ.restrict U)`. -/
+/-- Expanding cutoffs approximate the {lean}`k`-th classical derivative of a function that is $`C^k`
+on an open set {lean}`U` in $`L^p(\mu|_U)`. The scale {lean}`r` may tend to infinity along any
+filter. Only the derivatives up to the requested order need to belong to $`L^p(\mu|_U)`. -/
 theorem tendsto_eLpNorm_iteratedFDeriv_cutoff_sub_of_isOpen
     [MeasurableSpace E] [OpensMeasurableSpace E] [SecondCountableTopology E]
     {μ : Measure E} {U : Set E} (hU : IsOpen U) {p : ENNReal} (hp : p ≠ ⊤)
@@ -144,9 +149,9 @@ theorem tendsto_eLpNorm_iteratedFDeriv_cutoff_sub_of_isOpen
   filter_upwards [ae_restrict_mem hU.measurableSet] with x hx
   simp only [Pi.sub_apply, Pi.zero_apply, sub_zero, herr n hx]
 
-/-- Expanding cutoffs approximate the `k`-th classical derivative of a `Cᵏ` function in `Lᵖ`.
-The scale `r` may tend to infinity along any filter. Only the derivatives up to the requested
-order need to be integrable; the measure need not be translation invariant. -/
+/-- Expanding cutoffs approximate the {lean}`k`-th classical derivative of a $`C^k` function in
+$`L^p`. The scale {lean}`r` may tend to infinity along any filter. Only the derivatives up to the
+requested order need to be integrable; the measure need not be translation invariant. -/
 theorem tendsto_eLpNorm_iteratedFDeriv_cutoff_sub
     [MeasurableSpace E] [OpensMeasurableSpace E] [SecondCountableTopology E]
     {μ : Measure E} {p : ENNReal} (hp : p ≠ ⊤)
@@ -162,9 +167,9 @@ theorem tendsto_eLpNorm_iteratedFDeriv_cutoff_sub
     tendsto_eLpNorm_iteratedFDeriv_cutoff_sub_of_isOpen isOpen_univ hp hr hχ hχ1 hB hf.contDiffOn
       (by simpa only [Measure.restrict_univ] using hmem)
 
-/-- Multiplication by a `Cᵏ` scalar function with bounded derivatives preserves `Lᵖ`
-integrability of the `k`-th classical derivative, provided every derivative of the second
-factor through order `k` belongs to `Lᵖ`. -/
+/-- Multiplication by a $`C^k` scalar function with bounded derivatives preserves $`L^p`
+integrability of the {lean}`k`-th classical derivative, provided every derivative of the second
+factor through order {lean}`k` belongs to $`L^p`. -/
 theorem memLp_iteratedFDeriv_smul_of_bounded
     [MeasurableSpace E] [OpensMeasurableSpace E] [SecondCountableTopology E]
     {μ : Measure E} {p : ENNReal} {χ : E → ℝ} {f : E → F} {k : ℕ}
@@ -184,10 +189,10 @@ theorem memLp_iteratedFDeriv_smul_of_bounded
       (mul_le_mul_of_nonneg_left (hB i (Nat.le_of_lt_succ (Finset.mem_range.mp hi)) x)
         (Nat.cast_nonneg _)) (norm_nonneg _))
 
-/-- A `Cᵐ` function with `Lᵖ` classical derivatives through order `k ≤ m` admits `Cᵐ`
-compactly supported approximations bounded in norm by `‖f x‖`, converging pointwise to `f`, and
-converging in the `Lᵖ` seminorm of every derivative through order `k`. The same approximation
-sequence works for all orders through `k`. -/
+/-- A $`C^m` function with $`L^p` classical derivatives through order $`k \le m` admits $`C^m`
+compactly supported approximations bounded in norm by $`\|f x\|`, converging pointwise to {lean}`f`,
+and converging in the $`L^p` seminorm of every derivative through order {lean}`k`. The same
+approximation sequence works for all orders through {lean}`k`. -/
 theorem exists_contDiff_hasCompactSupport_approximation_norm_le
     [FiniteDimensional ℝ E] [MeasurableSpace E] [OpensMeasurableSpace E]
     {μ : Measure E} {p : ENNReal} (hp : p ≠ ⊤)
@@ -243,9 +248,9 @@ theorem exists_contDiff_hasCompactSupport_approximation_norm_le
     filter_upwards [ht.eventually χ.eventuallyEq_one] with n hn
     simp only [hn, Pi.one_apply, one_smul]
 
-/-- **Diagonal cutoffs of a sequence of smooth functions.** If every `f k` is smooth with all its
-classical derivatives in `Lᵖ`, `p < ∞`, then there are smooth compactly supported `u k` such that
-`D^i (u k) - D^i (f k) → 0` in `Lᵖ` for every order `i`. -/
+/-- *Diagonal cutoffs of a sequence of smooth functions.* If every $`f(k)` is smooth with all its
+classical derivatives in $`L^p`, $`p < \infty`, then there are smooth compactly supported $`u(k)`
+such that $`D^i(u(k)) - D^i(f(k)) \to 0` in $`L^p` for every order $`i`. -/
 theorem exists_seq_contDiff_hasCompactSupport_tendsto_eLpNorm_iteratedFDeriv_sub
     [FiniteDimensional ℝ E] [MeasurableSpace E] [OpensMeasurableSpace E]
     {μ : Measure E} {p : ENNReal} (hp : p ≠ ⊤) {f : ℕ → E → F} (hf : ∀ k, ContDiff ℝ ∞ (f k))
@@ -267,9 +272,10 @@ theorem exists_seq_contDiff_hasCompactSupport_tendsto_eLpNorm_iteratedFDeriv_sub
     ENNReal.tendsto_inv_nat_nhds_zero (.of_forall fun _ ↦ zero_le)
     (eventually_atTop.2 ⟨i, fun k hk ↦ (hclose k i hk).le⟩)⟩
 
-/-- A `Cᵐ` function `f`, `1 ≤ m`, such that `f` and its derivative lie in `Lᵖ` admits `Cᵐ`
-compactly supported approximations `g n` with `g n → f` and `fderiv ℝ (g n) → fderiv ℝ f` in the
-`Lᵖ` seminorm. -/
+/-- A $`C^m` function {lean}`f`, $`1 \le m`, such that {lean}`f` and its derivative lie in $`L^p`
+admits $`C^m` compactly supported approximations $`g(n)` with $`g n \to f` and
+$`\operatorname{fderiv}(\mathbb{R}, g(n)) \to \operatorname{fderiv}(\mathbb{R}, f)` in the $`L^p`
+seminorm. -/
 theorem exists_contDiff_hasCompactSupport_tendsto_eLpNorm_sub_fderiv_sub
     [FiniteDimensional ℝ E] [MeasurableSpace E] [OpensMeasurableSpace E]
     {μ : Measure E} {p : ENNReal} (hp : p ≠ ⊤)
@@ -299,9 +305,9 @@ theorem exists_contDiff_hasCompactSupport_tendsto_eLpNorm_sub_fderiv_sub
       norm_iteratedFDeriv_one, Pi.sub_apply, fderiv_sub ((hg1 n).differentiable one_ne_zero x)
       (hf1.differentiable one_ne_zero x)]
 
-/-- A `C¹` integrable function with integrable derivative has compactly supported `C¹`
-approximations `g n` that converge to it in `L¹`, with `L¹` norms of the derivatives at most
-`‖Du‖₁ + ε n` for a sequence `ε n → 0`. -/
+/-- A $`C^1` integrable function with integrable derivative has compactly supported $`C^1`
+approximations $`g(n)` that converge to it in $`L^1`, with $`L^1` norms of the derivatives at most
+$`\|Du\|_1 + \varepsilon(n)` for a sequence $`\varepsilon n \to 0`. -/
 theorem exists_contDiff_hasCompactSupport_tendsto_eLpNorm_fderiv
     [FiniteDimensional ℝ E] [MeasurableSpace E] [OpensMeasurableSpace E] {μ : Measure E}
     {u : E → F} (hu : ContDiff ℝ 1 u) (hi : Integrable u μ)

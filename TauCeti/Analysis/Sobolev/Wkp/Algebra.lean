@@ -17,59 +17,66 @@ import TauCeti.MeasureTheory.Function.Lp.BoundedContinuous
 import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.MeasureTheory.Measure.Restrict
 import TauCeti.Topology.ContinuousMap.ZeroAtInfty.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `W^{k,p}(ℝⁿ)`, `k p > n`, is an algebra
+# $`W^{k,p}(\mathbb{R}^n)`, $`k p > n`, is an algebra
 
-Let `E` be a finite-dimensional real inner product space of dimension `n`, let `1 ≤ p < ∞` and let
-`k p > n`. The weak-derivative Sobolev space `W^{k,p}(E)` on the whole space is closed under
-pointwise multiplication, with the estimate
+Let $`E` be a finite-dimensional real inner product space of dimension $`n`, let $`1 \le p < \infty`
+and let $`k p > n`. The weak-derivative Sobolev space $`W^{k,p}(E)` on the whole space is closed
+under pointwise multiplication, with the estimate
 
-`‖u v‖_{W^{k,p}} ≤ C ‖u‖_{W^{k,p}} ‖v‖_{W^{k,p}}`
+$`\|u v\|_{W^{k,p}} \le C \|u\|_{W^{k,p}} \|v\|_{W^{k,p}}`
 
-for a constant `C` depending only on `E`, `k` and `p` (`TauCeti.Wkp.exists_norm_mul_le`).
-Multiplication is then a bounded bilinear map `W^{k,p}(E) × W^{k,p}(E) → W^{k,p}(E)`
-(`TauCeti.Wkp.mulOfFinrankLtL`), and finite nonempty products of its elements again lie in
-`W^{k,p}(E)` (`TauCeti.Wkp.exists_value_ae_eq_prod_of_finrank_lt_mul`). For
-`p > n` this holds at every order `k ≥ 1` (`TauCeti.Wkp.mulL`), since then every factor of positive
-order is bounded, and the two multiplications agree where both are defined
-(`TauCeti.Wkp.mulOfFinrankLtL_eq_mulL`). The content here is the range `1 ≤ p ≤ n` with
-`k p > n`, in which the intermediate derivatives of the factors need not be bounded. Together with
-`TauCeti.Wkp.mulTopL` for `p = ∞`, this is the algebra property of `W^{k,p}(E)` for every
-`1 ≤ p ≤ ∞` and `k > n / p`.
+for a constant $`C` depending only on $`E`, $`k` and $`p`
+({forward}`TauCeti.Wkp.exists_norm_mul_le`). Multiplication is then a bounded bilinear map
+$`W^{k,p}(E) \times W^{k,p}(E) \to W^{k,p}(E)` ({forward}`TauCeti.Wkp.mulOfFinrankLtL`), and finite
+nonempty products of its elements again lie in $`W^{k,p}(E)`
+({forward}`TauCeti.Wkp.exists_value_ae_eq_prod_of_finrank_lt_mul`). For $`p > n` this holds at every
+order $`k \ge 1` ({name}`TauCeti.Wkp.mulL`), since then every factor of positive order is bounded,
+and the two multiplications agree where both are defined
+({forward}`TauCeti.Wkp.mulOfFinrankLtL_eq_mulL`). The content here is the range $`1 \le p \le n`
+with $`k p > n`, in which the intermediate derivatives of the factors need not be bounded. Together
+with {name (scope := "TauCeti.Analysis.Sobolev.Wkp.InfinityMultiplication")}`TauCeti.Wkp.mulTopL`
+for $`p = \infty`, this is the algebra property of $`W^{k,p}(E)` for every $`1 \le p \le \infty` and
+$`k > n / p`.
 
-For classical functions this gives the estimate that makes the `Lᵖ` norms of the derivatives
-through order `k` behave like a Banach algebra norm. If `f` and `g` are `Cᵏ` on `E` and their
-derivatives through order `k` lie in `Lᵖ`, then so do the derivatives of `f g` through order `k`,
-and `∑_{i ≤ k} ‖Dⁱ (f g)‖_p ≤ C (∑_{i ≤ k} ‖Dⁱ f‖_p) (∑_{i ≤ k} ‖Dⁱ g‖_p)`
-(`TauCeti.exists_sum_lpNorm_iteratedFDeriv_mul_le`).
+For classical functions this gives the estimate that makes the $`L^p` norms of the derivatives
+through order $`k` behave like a Banach algebra norm. If $`f` and $`g` are $`C^k` on $`E` and their
+derivatives through order $`k` lie in $`L^p`, then so do the derivatives of $`f g` through order
+$`k`, and
+$`\sum_{i \le k} \|D^i (f g)\|_p \le C \left(\sum_{i \le k} \|D^i f\|_p\right) \left(\sum_{i \le k} \|D^i g\|_p\right)`
+({forward}`TauCeti.exists_sum_lpNorm_iteratedFDeriv_mul_le`).
 
-These are the estimates behind nonlinear analysis on the scale of `Lᵖ` derivatives of order
-`k > n / p`: polynomial expressions of such functions stay in the scale, with norms controlled by
+These are the estimates behind nonlinear analysis on the scale of $`L^p` derivatives of order
+$`k > n / p`: polynomial expressions of such functions stay in the scale, with norms controlled by
 those of their factors. No explicit value of the constants is claimed.
 
 ## The argument
 
 Two estimates combine. The product estimate
-(`TauCeti.exists_eLpNorm_iteratedFDeriv_bilinear_le_of_finrank_lt_mul`) bounds, for `Cᵏ`
-functions with compact support and `i ≤ k`,
+({name}`TauCeti.exists_eLpNorm_iteratedFDeriv_bilinear_le_of_finrank_lt_mul`) bounds, for $`C^k`
+functions with compact support and $`i \le k`,
 
-`‖Dⁱ (f g)‖_p ≤ C (‖f‖_∞ + ∑_{l ≤ k} ‖Dˡ f‖_p) (‖g‖_∞ + ∑_{l ≤ k} ‖Dˡ g‖_p)`,
+$`\|D^i (f g)\|_p \le C \left(\|f\|_{\infty} + \sum_{l \le k} \|D^l f\|_p\right) \left(\|g\|_{\infty} + \sum_{l \le k} \|D^l g\|_p\right)`,
 
-and a Sobolev embedding bounds `‖f‖_∞` by the `W^{k,p}` norm: the embedding
-`W^{k,p}(E) ⊆ C_b^{0,α}(E)` for `p > 1` and `k p > n` (`TauCeti.Wkp.toCkHolderSpace`), and the
-critical embedding `W^{k,1}(E) ⊆ C₀(E)` for `k ≥ n` (`TauCeti.Wkp.toZeroAtInftyOne`) at `p = 1`.
-Together they give the algebra estimate for test functions. Test functions are dense in
-`W^{k,p}(E)` (`TauCeti.Wkp.denseRange_ofTestFunctionₗ_top`), and by the estimate the products of
+and a Sobolev embedding bounds $`\|f\|_{\infty}` by the $`W^{k,p}` norm: the embedding
+$`W^{k,p}(E) \subseteq C_b^{0,\alpha}(E)` for $`p > 1` and $`k p > n`
+({name}`TauCeti.Wkp.toCkHolderSpace`), and the critical embedding $`W^{k,1}(E) \subseteq C_0(E)` for
+$`k \ge n` ({name}`TauCeti.Wkp.toZeroAtInftyOne`) at $`p = 1`. Together they give the algebra
+estimate for test functions. Test functions are dense in $`W^{k,p}(E)`
+({name}`TauCeti.Wkp.denseRange_ofTestFunctionₗ_top`), and by the estimate the products of
 approximating test functions form a Cauchy sequence; its limit has as value the product of the
-values, since multiplication `L^∞ × Lᵖ → Lᵖ` is continuous and the values converge in `L^∞` by the
-embedding.
+values, since multiplication $`L^{\infty} \times L^p \to L^p` is continuous and the values converge
+in $`L^{\infty}` by the embedding.
 
 ## References
 
-* R. A. Adams and J. J. F. Fournier, *Sobolev Spaces*, 2nd ed., Pure and Applied Mathematics 140,
+* R. A. Adams and J. J. F. Fournier, _Sobolev Spaces_, 2nd ed., Pure and Applied Mathematics 140,
   Academic Press, 2003, Theorem 4.39.
-* M. E. Taylor, *Partial Differential Equations III*, 2nd ed., Springer, 2011, Chapter 13, §3.
+* M. E. Taylor, _Partial Differential Equations III_, 2nd ed., Springer, 2011, Chapter 13, §3.
 -/
 
 public section
@@ -86,10 +93,10 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 namespace Wkp
 
-/-- For `k p > n`, the values of the elements of `W^{k,p}(E)` are represented by a continuous linear
-map into `L^∞`: the Sobolev embedding into bounded Hölder functions for `p > 1`, or into continuous
-functions vanishing at infinity for `p = 1`, followed by the inclusion of bounded continuous
-functions into `L^∞`. -/
+/-- For $`k p > n`, the values of the elements of $`W^{k,p}(E)` are represented by a continuous
+linear map into $`L^{\infty}`: the Sobolev embedding into bounded Hölder functions for $`p > 1`, or
+into continuous functions vanishing at infinity for $`p = 1`, followed by the inclusion of bounded
+continuous functions into $`L^{\infty}`. -/
 private theorem exists_toLpTop (hp' : p ≠ ∞) (hk : (finrank ℝ E : ℝ) < k * p.toReal) :
     ∃ J : Wkp (volume : Measure E) ⊤ p k →L[ℝ]
         Lp ℝ ∞ ((volume : Measure E).restrict ((⊤ : Opens E) : Set E)),
@@ -136,9 +143,10 @@ private theorem exists_toLpTop (hp' : p ≠ ∞) (hk : (finrank ℝ E : ℝ) < k
   rw [hx, hu, CkHolderSpace.coe_toBoundedContinuousFunction]
 
 omit [Fact (1 ≤ p)] in
-/-- The product estimate for real functions: for `1 ≤ p < ∞`, `k p > dim E` and `i ≤ k`,
-`‖Dⁱ (f g)‖_p ≤ c (‖f‖_∞ + ∑_{l ≤ k} ‖Dˡ f‖_p) (‖g‖_∞ + ∑_{l ≤ k} ‖Dˡ g‖_p)` for compactly
-supported `Cᵏ` functions `f` and `g`. -/
+/-- The product estimate for real functions: for $`1 \le p < \infty`, $`k p > \dim E` and
+$`i \le k`,
+$`\|D^i (f g)\|_p \le c \left(\|f\|_{\infty} + \sum_{l \le k} \|D^l f\|_p\right) \left(\|g\|_{\infty} + \sum_{l \le k} \|D^l g\|_p\right)`
+for compactly supported $`C^k` functions $`f` and $`g`. -/
 private theorem exists_eLpNorm_iteratedFDeriv_mul_le (hp : 1 ≤ p) (hp' : p ≠ ∞)
     (hk : (finrank ℝ E : ℝ) < k * p.toReal) {i : ℕ} (hik : i ≤ k) :
     ∃ c : ℝ≥0, ∀ f g : E → ℝ, ContDiff ℝ k f → HasCompactSupport f →
@@ -167,9 +175,9 @@ private theorem exists_eLpNorm_iteratedFDeriv_mul_le (hp : 1 ≤ p) (hp' : p ≠
   gcongr
   exact mul_le_of_le_one_right' hB
 
-/-- If the values of `W^{k,p}(E)` are represented in `L^∞` by a bounded operator `J`, then for a
-`Cᵏ` representative `h` of `z ∈ W^{k,p}(E)`,
-`‖h‖_∞ + ∑_{l ≤ k} ‖Dˡ h‖_p ≤ (‖J‖ + k + 1) ‖z‖`. -/
+/-- If the values of $`W^{k,p}(E)` are represented in $`L^{\infty}` by a bounded operator {lean}`J`,
+then for a $`C^k` representative {lean}`h` of $`z \in W^{k,p}(E)`,
+$`\|h\|_{\infty} + \sum_{l \le k} \|D^l h\|_p \le (\|J\| + k + 1) \|z\|`. -/
 private theorem eLpNorm_top_add_sum_le {J : Wkp (volume : Measure E) ⊤ p k →L[ℝ]
       Lp ℝ ∞ ((volume : Measure E).restrict ((⊤ : Opens E) : Set E))}
     (hJ : ∀ u, (J u : E → ℝ) =ᵐ[(volume : Measure E).restrict ((⊤ : Opens E) : Set E)]
@@ -192,13 +200,13 @@ private theorem eLpNorm_top_add_sum_le {J : Wkp (volume : Measure E) ⊤ p k →
             (Nat.lt_succ_iff.1 (Finset.mem_range.1 hl))
     _ = (‖J‖ₑ + (k + 1)) * ‖z‖ₑ := by simp [add_mul]
 
-/-- **The algebra estimate for compactly supported representatives.** If the values of
-`W^{k,p}(E)` are represented in `L^∞` by a bounded operator `J`, then for `1 ≤ p < ∞` and
-`k p > dim E` there is a constant `C` such that whenever `u` and `v` are represented by `Cᵏ`
-functions `f` and `g` with compact support, `f g` is the value of some `w` with
-`‖w‖ ≤ C ‖u‖ ‖v‖`. This is the product estimate
-`TauCeti.exists_eLpNorm_iteratedFDeriv_bilinear_le_of_finrank_lt_mul`, with `‖f‖_∞ ≤ ‖J‖ ‖u‖` and
-`‖Dⁱ f‖_p ≤ ‖u‖`. -/
+/-- *The algebra estimate for compactly supported representatives.* If the values of $`W^{k,p}(E)`
+are represented in $`L^{\infty}` by a bounded operator {lean}`J`, then for $`1 \le p < \infty` and
+$`k p > \dim E` there is a constant $`C` such that whenever $`u` and $`v` are represented by $`C^k`
+functions $`f` and $`g` with compact support, $`f g` is the value of some $`w` with
+$`\|w\| \le C \|u\| \|v\|`. This is the product estimate
+{name}`TauCeti.exists_eLpNorm_iteratedFDeriv_bilinear_le_of_finrank_lt_mul`, with
+$`\|f\|_{\infty} \le \|J\| \|u\|` and $`\|D^i f\|_p \le \|u\|`. -/
 private theorem exists_value_ae_eq_mul_and_norm_le_of_hasCompactSupport (hp' : p ≠ ∞)
     (hk : (finrank ℝ E : ℝ) < k * p.toReal)
     {J : Wkp (volume : Measure E) ⊤ p k →L[ℝ]
@@ -235,12 +243,11 @@ private theorem exists_value_ae_eq_mul_and_norm_le_of_hasCompactSupport (hp' : p
           ENNReal.ofReal_one]
         ring
 
-/-- **The algebra estimate for test functions.** If the values of `W^{k,p}(E)` are represented in
-`L^∞` by a bounded operator `J`, `1 ≤ p < ∞` and `k p > dim E`, the product `a b` of two test
-functions on `E` is
-the value of an element `P a b` of `W^{k,p}(E)`, and `P` satisfies the bilinear estimates
-`‖P a b‖ ≤ C ‖a‖ ‖b‖` and `‖P a b - P a' b'‖ ≤ C ‖a - a'‖ ‖b‖ + C ‖a'‖ ‖b - b'‖` in the
-`W^{k,p}` norm. -/
+/-- *The algebra estimate for test functions.* If the values of $`W^{k,p}(E)` are represented in
+$`L^{\infty}` by a bounded operator {lean}`J`, $`1 \le p < \infty` and $`k p > \dim E`, the product
+$`a b` of two test functions on {lean}`E` is the value of an element $`P(a, b)` of $`W^{k,p}(E)`,
+and $`P` satisfies the bilinear estimates $`\|P a b\| \le C \|a\| \|b\|` and
+$`\|P a b - P a' b'\| \le C \|a - a'\| \|b\| + C \|a'\| \|b - b'\|` in the $`W^{k,p}` norm. -/
 private theorem exists_value_ae_eq_mul_testFunction (hp' : p ≠ ∞)
     (hk : (finrank ℝ E : ℝ) < k * p.toReal)
     {J : Wkp (volume : Measure E) ⊤ p k →L[ℝ]
@@ -280,10 +287,11 @@ private theorem exists_value_ae_eq_mul_testFunction (hp' : p ≠ ∞)
   rw [hsplit, ← map_sub, ← map_sub]
   exact (norm_add_le _ _).trans (add_le_add (hPn _ _) (hPn _ _))
 
-/-- **Products pass to limits.** If the values of `W^{k,p}(E)` are represented in `L^∞` by a
-bounded operator `J`, and `z n → w`, `a n → u` and `b n → v` in `W^{k,p}(E)`, where the value of
-each `z n` is the product of the values of `a n` and `b n`, then the value of `w` is the product of
-the values of `u` and `v`: multiplication `L^∞ × Lᵖ → Lᵖ` is continuous. -/
+/-- *Products pass to limits.* If the values of $`W^{k,p}(E)` are represented in $`L^{\infty}` by a
+bounded operator {lean}`J`, and $`z n \to w`, $`a n \to u` and $`b n \to v` in $`W^{k,p}(E)`, where
+the value of each $`z(n)` is the product of the values of $`a(n)` and $`b(n)`, then the value of
+{lean}`w` is the product of the values of {lean}`u` and {lean}`v`: multiplication
+$`L^{\infty} \times L^p \to L^p` is continuous. -/
 private theorem value_ae_eq_mul_of_tendsto {J : Wkp (volume : Measure E) ⊤ p k →L[ℝ]
       Lp ℝ ∞ ((volume : Measure E).restrict ((⊤ : Opens E) : Set E))}
     (hJ : ∀ u, (J u : E → ℝ) =ᵐ[(volume : Measure E).restrict ((⊤ : Opens E) : Set E)]
@@ -316,10 +324,10 @@ private theorem value_ae_eq_mul_of_tendsto {J : Wkp (volume : Measure E) ⊤ p k
   filter_upwards [hM (J u) (value k v), hJ u] with x h₁ h₂
   rw [hval, h₁, h₂]
 
-/-- **`W^{k,p}(E)`, `k p > dim E`, is an algebra.** For `1 ≤ p < ∞` and `k p > dim E` there is a
-constant `C` such that for all `u, v ∈ W^{k,p}(E)` on the whole space, the pointwise product of
-their values is the value of some `w ∈ W^{k,p}(E)` with `‖w‖ ≤ C ‖u‖ ‖v‖`. Finiteness of `p` is
-implied by `k p > dim E`, since `∞.toReal = 0`. -/
+/-- *$`W^{k,p}(E)`, $`k p > \dim E`, is an algebra.* For $`1 \le p < \infty` and $`k p > \dim E`
+there is a constant $`C` such that for all $`u, v \in W^{k,p}(E)` on the whole space, the pointwise
+product of their values is the value of some $`w \in W^{k,p}(E)` with $`\|w\| \le C \|u\| \|v\|`.
+Finiteness of {lean}`p` is implied by $`k p > \dim E`, since {lean}`∞.toReal = 0`. -/
 theorem exists_norm_mul_le (hk : (finrank ℝ E : ℝ) < k * p.toReal) :
     ∃ C, ∀ u v : Wkp (volume : Measure E) ⊤ p k, ∃ w : Wkp (volume : Measure E) ⊤ p k,
       (value k w : E → ℝ) =ᵐ[volume] (fun x ↦ value k u x * value k v x) ∧
@@ -363,11 +371,12 @@ theorem exists_norm_mul_le (hk : (finrank ℝ E : ℝ) < k * p.toReal) :
     value_ofTestFunctionₗ_top_ae (p := p) k (ψ n)] with x h₁ h₂ h₃
   rw [h₁, h₂, h₃, Pi.mul_apply]
 
-/-- **Multiplication in `W^{k,p}(E)` for `k p > dim E`**, as a bounded bilinear map:
-there is a constant `C`, the norm of `mulOfFinrankLtL hk`, with `‖u v‖ ≤ C ‖u‖ ‖v‖`
-(`ContinuousLinearMap.le_opNorm₂`). The value of `mulOfFinrankLtL hk u v` is the pointwise
-product of the values of `u` and `v` (`TauCeti.Wkp.value_mulOfFinrankLtL_ae`), and this determines
-it (`TauCeti.Wkp.eq_mulOfFinrankLtL_iff`). -/
+/-- *Multiplication in $`W^{k,p}(E)` for $`k p > \dim E`*, as a bounded bilinear map: there is a
+constant $`C`, the norm of {lean}`mulOfFinrankLtL hk`, with $`\|u v\| \le C \|u\| \|v\|`
+({name}`ContinuousLinearMap.le_opNorm₂`). The value of {lean}`mulOfFinrankLtL hk` applied to $`u`
+and $`v` is the pointwise product of the values of $`u` and $`v`
+({forward}`TauCeti.Wkp.value_mulOfFinrankLtL_ae`), and this determines it
+({forward}`TauCeti.Wkp.eq_mulOfFinrankLtL_iff`). -/
 def mulOfFinrankLtL (hk : (finrank ℝ E : ℝ) < k * p.toReal) :
     Wkp (volume : Measure E) ⊤ p k →L[ℝ]
       Wkp (volume : Measure E) ⊤ p k →L[ℝ] Wkp (volume : Measure E) ⊤ p k :=
@@ -376,7 +385,8 @@ def mulOfFinrankLtL (hk : (finrank ℝ E : ℝ) < k * p.toReal) :
     obtain ⟨w, hw, -⟩ := hC u v
     exact ⟨w, ae_restrict_of_ae hw⟩
 
-/-- The value of the product `mulOfFinrankLtL hk u v` is the pointwise product of the values. -/
+/-- The value of the product {lean}`mulOfFinrankLtL hk u v` is the pointwise product of the values.
+-/
 theorem value_mulOfFinrankLtL_ae (hk : (finrank ℝ E : ℝ) < k * p.toReal)
     (u v : Wkp (volume : Measure E) ⊤ p k) :
     (value k (mulOfFinrankLtL hk u v) : E → ℝ) =ᵐ[volume]
@@ -384,8 +394,8 @@ theorem value_mulOfFinrankLtL_ae (hk : (finrank ℝ E : ℝ) < k * p.toReal)
   rw [EventuallyEq, ← Measure.ae_restrict_coe_opens_top]
   exact value_bilinOfAeMul_ae u v
 
-/-- The product `mulOfFinrankLtL hk u v` is the unique element of `W^{k,p}(E)` whose value is
-the pointwise product of the values of `u` and `v`. -/
+/-- The product {lean}`mulOfFinrankLtL hk u v` is the unique element of $`W^{k,p}(E)` whose value is
+the pointwise product of the values of {lean}`u` and {lean}`v`. -/
 theorem eq_mulOfFinrankLtL_iff (hk : (finrank ℝ E : ℝ) < k * p.toReal)
     {u v w : Wkp (volume : Measure E) ⊤ p k} :
     w = mulOfFinrankLtL hk u v ↔
@@ -393,21 +403,21 @@ theorem eq_mulOfFinrankLtL_iff (hk : (finrank ℝ E : ℝ) < k * p.toReal)
   rw [EventuallyEq, ← Measure.ae_restrict_coe_opens_top]
   exact eq_bilinOfAeMul_iff
 
-/-- Multiplication in `W^{k,p}(E)` is commutative. -/
+/-- Multiplication in $`W^{k,p}(E)` is commutative. -/
 theorem mulOfFinrankLtL_comm (hk : (finrank ℝ E : ℝ) < k * p.toReal)
     (u v : Wkp (volume : Measure E) ⊤ p k) :
     mulOfFinrankLtL hk u v = mulOfFinrankLtL hk v u :=
   bilinOfAeMul_comm u v
 
-/-- Multiplication in `W^{k,p}(E)` is associative. -/
+/-- Multiplication in $`W^{k,p}(E)` is associative. -/
 theorem mulOfFinrankLtL_assoc (hk : (finrank ℝ E : ℝ) < k * p.toReal)
     (u v w : Wkp (volume : Measure E) ⊤ p k) :
     mulOfFinrankLtL hk (mulOfFinrankLtL hk u v) w =
       mulOfFinrankLtL hk u (mulOfFinrankLtL hk v w) :=
   bilinOfAeMul_assoc u v w
 
-/-- For `p > dim E`, multiplication `mulOfFinrankLtL` agrees with the supercritical
-multiplication `TauCeti.Wkp.mulL` on `W^{j+1,p}(E)`. -/
+/-- For $`p > \dim E`, multiplication {name}`mulOfFinrankLtL` agrees with the supercritical
+multiplication {name}`TauCeti.Wkp.mulL` on $`W^{j+1,p}(E)`. -/
 theorem mulOfFinrankLtL_eq_mulL {q : ℝ≥0} [Fact (1 ≤ (q : ℝ≥0∞))]
     (hq : (finrank ℝ E : ℝ≥0) < q) {j : ℕ}
     (hk : (finrank ℝ E : ℝ) < (j + 1 : ℕ) * (q : ℝ≥0∞).toReal) :
@@ -415,10 +425,10 @@ theorem mulOfFinrankLtL_eq_mulL {q : ℝ≥0} [Fact (1 ≤ (q : ℝ≥0∞))]
   ext u v
   exact (eq_mulL_iff hq).2 (value_mulOfFinrankLtL_ae hk u v)
 
-/-- **Finite products in `W^{k,p}(E)` for `k p > dim E`.** For a nonempty finite set `s` of
-indices and `u l ∈ W^{k,p}(E)`, the pointwise product of the values of the `u l`, `l ∈ s`, is the
-value of an element of `W^{k,p}(E)`. The empty product, the constant `1`, is excluded: it does not
-lie in `Lᵖ(E)` for `p < ∞` unless `E = 0`. -/
+/-- *Finite products in $`W^{k,p}(E)` for $`k p > \dim E`.* For a nonempty finite set {lean}`s` of
+indices and $`u l \in W^{k,p}(E)`, the pointwise product of the values of the $`u(l)`, $`l \in s`,
+is the value of an element of $`W^{k,p}(E)`. The empty product, the constant $`1`, is excluded: it
+does not lie in $`L^p(E)` for $`p < \infty` unless $`E = 0`. -/
 theorem exists_value_ae_eq_prod_of_finrank_lt_mul (hk : (finrank ℝ E : ℝ) < k * p.toReal)
     {ι : Type*} {s : Finset ι} (hs : s.Nonempty) (u : ι → Wkp (volume : Measure E) ⊤ p k) :
     ∃ w : Wkp (volume : Measure E) ⊤ p k,
@@ -434,11 +444,13 @@ theorem exists_value_ae_eq_prod_of_finrank_lt_mul (hk : (finrank ℝ E : ℝ) < 
 
 end Wkp
 
-/-- **Products of classical functions with `Lᵖ` derivatives.** If `1 ≤ p < ∞` and `k p > dim E`,
-there is a constant `C` such that for all functions `f` and `g` that are `Cᵏ` on `E` with
-derivatives in `Lᵖ` through order `k`, the derivatives of `f g` through order `k` are in `Lᵖ` and
+/-- *Products of classical functions with $`L^p` derivatives.* If $`1 \le p < \infty` and
+$`k p > \dim E`, there is a constant $`C` such that for all functions $`f` and $`g` that are $`C^k`
+on {lean}`E` with derivatives in $`L^p` through order {lean}`k`, the derivatives of $`f g` through
+order {lean}`k` are in $`L^p` and
 
-`∑_{i ≤ k} ‖Dⁱ (f g)‖_p ≤ C (∑_{i ≤ k} ‖Dⁱ f‖_p) (∑_{i ≤ k} ‖Dⁱ g‖_p)`. -/
+$`\sum_{i \le k} \|D^i (f g)\|_p \le C \left(\sum_{i \le k} \|D^i f\|_p\right) \left(\sum_{i \le k} \|D^i g\|_p\right)`.
+-/
 theorem exists_sum_lpNorm_iteratedFDeriv_mul_le (hk : (finrank ℝ E : ℝ) < k * p.toReal) :
     ∃ C, ∀ f g : E → ℝ, ContDiff ℝ k f → ContDiff ℝ k g →
       (∀ i ≤ k, MemLp (iteratedFDeriv ℝ i f) p) → (∀ i ≤ k, MemLp (iteratedFDeriv ℝ i g) p) →

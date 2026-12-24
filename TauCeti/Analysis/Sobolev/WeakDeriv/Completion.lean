@@ -10,15 +10,17 @@ public import Mathlib.Topology.Algebra.LinearMapCompletion
 public import TauCeti.Analysis.Sobolev.WeakDeriv.Basic
 import TauCeti.Topology.Algebra.LinearMapCompletion
 
+set_option doc.verso true
+
 /-!
 # Weak Fréchet derivatives tested in the completion
 
 The Bochner integral used in the weak derivative identity takes values in a complete space.
-For a function into a real normed space `F`, we can test the identity after embedding the
-function and a candidate derivative into the completion of `F`. The function and candidate
-derivative still take values in `F`.
+For a function into a real normed space $`F`, we can test the identity after embedding the
+function and a candidate derivative into the completion of $`F`. The function and candidate
+derivative still take values in $`F`.
 
-This recovers the ordinary weak Fréchet derivative for complete `F`. Continuous linear maps
+This recovers the ordinary weak Fréchet derivative for complete $`F`. Continuous linear maps
 preserve the tested identity for arbitrary normed targets, by extending their composition
 with the target's completion embedding to the completion of the source.
 -/
@@ -34,7 +36,7 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpa
   [NormedAddCommGroup F] [NormedSpace ℝ F]
   {μ : Measure E} {Ω : Opens E} {u : E → F} {D : E → E →L[ℝ] F}
 
-/-- An `F`-valued derivative field is a weak Fréchet derivative tested in the completion if
+/-- An {lean}`F`-valued derivative field is a weak Fréchet derivative tested in the completion if
 its embedding is a weak Fréchet derivative of the embedded function. -/
 def HasWeakFDerivInCompletionOn (μ : Measure E) (Ω : Opens E) (u : E → F)
     (D : E → E →L[ℝ] F) : Prop :=

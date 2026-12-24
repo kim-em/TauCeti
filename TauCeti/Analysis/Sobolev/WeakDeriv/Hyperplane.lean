@@ -14,33 +14,39 @@ import Mathlib.MeasureTheory.Measure.Haar.OfBasis
 import TauCeti.Analysis.Distribution.TestFunction.LineDeriv
 import TauCeti.Analysis.Distribution.TestFunction.Prod
 import TauCeti.Analysis.Sobolev.WeakDeriv.MeasurePreserving
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Obstruction to weak differentiation across a hyperplane
 
 A jump discontinuity across a hyperplane produces a surface measure in the distributional first
 derivative, so it cannot be represented by a locally integrable function. Concretely, for any
-nonzero continuous linear functional `ℓ` on a finite-dimensional real normed space `E` carrying a
-Borel additive Haar measure `μ`, the open half-space indicator `{x | 0 < ℓ x}.indicator 1` admits
-no weak Fréchet derivative (`TauCeti.HasWeakFDerivOn`) on any open set `Ω` meeting the hyperplane
-`{x | ℓ x = 0}`.
+nonzero continuous linear functional $`\mathcal{l}` on a finite-dimensional real normed space $`E`
+carrying a Borel additive Haar measure $`\mu`, the open half-space indicator
+$`\mathbf{1}_{\{x \mid 0 < \ell(x)\}}` admits no weak Fréchet derivative
+({name}`TauCeti.HasWeakFDerivOn`) on any open set $`\Omega` meeting the hyperplane
+$`\{x \mid \ell(x) = 0\}`.
 
 The proof pulls the domain back along a continuous linear splitting
-`ℝ × EuclideanSpace ℝ (Fin d) ≃L[ℝ] E`
-(`TauCeti.HasWeakFDerivOn.comp_continuousLinearEquiv_of_isAddHaarMeasure`), observes that any
+$`\mathbb{R} \times \mathbb{R}^d \simeq_{L[\mathbb{R}]} E` (with $`\mathbb{R}^d` the Euclidean
+space) ({name}`TauCeti.HasWeakFDerivOn.comp_continuousLinearEquiv_of_isAddHaarMeasure`),
+observes that any
 normal weak derivative must vanish almost everywhere on both open half-spaces
-(`TauCeti.HasWeakLineDerivOn.ae_eq_zero_of_isOpen`), and tests against a tensor-product bump
-function (`TestFunction.prodSMulCLM`), evaluating the half-line integral with Mathlib's
-`HasCompactSupport.integral_Ioi_deriv_eq`.
+({name}`TauCeti.HasWeakLineDerivOn.ae_eq_zero_of_isOpen`), and tests against a tensor-product bump
+function ({name}`TestFunction.prodSMulCLM`), evaluating the half-line integral with Mathlib's
+{name}`HasCompactSupport.integral_Ioi_deriv_eq`.
 
 ## Main declarations
 
-* `TauCeti.not_hasWeakFDerivOn_indicator_pos`: the indicator of `{x | 0 < ℓ x}` (`ℓ ≠ 0`) has no
-  weak Fréchet derivative on any open set meeting `{x | ℓ x = 0}`.
+* {forward}`TauCeti.not_hasWeakFDerivOn_indicator_pos`: the indicator of $`\{x \mid 0 < \ell(x)\}`
+  ($`\mathcal{l} \ne 0`) has no weak Fréchet derivative on any open set meeting
+  $`\{x \mid \ell(x) = 0\}`.
 
 ## References
 
-* W. P. Ziemer, *Weakly Differentiable Functions*, Graduate Texts in Mathematics 120, Springer,
+* W. P. Ziemer, _Weakly Differentiable Functions_, Graduate Texts in Mathematics 120, Springer,
   1989, §2.1.
 -/
 
@@ -51,8 +57,9 @@ open scoped ContDiff Distributions Topology
 
 namespace TauCeti
 
-/-- Model case on `ℝ × EuclideanSpace ℝ (Fin d)`: the indicator of `{q | 0 < q.1}` has no weak
-Fréchet derivative on any open set containing a point `(0, y₀)`. -/
+/-- Model case on {lean}`ℝ × EuclideanSpace ℝ (Fin d)`: the indicator of
+{lean}`{q : ℝ × EuclideanSpace ℝ (Fin d) | 0 < q.1}` has no weak Fréchet derivative on any open set
+containing a point $`(0, y_0)`. -/
 private theorem not_hasWeakFDerivOn_indicator_fst_pos {d : ℕ}
     {Ω : Opens (ℝ × EuclideanSpace ℝ (Fin d))} {y₀ : EuclideanSpace ℝ (Fin d)}
     (h0 : ((0 : ℝ), y₀) ∈ Ω)
@@ -119,10 +126,10 @@ private theorem not_hasWeakFDerivOn_indicator_fst_pos {d : ℕ}
     a.one_of_mem_closedBall (mem_closedBall_self a.rIn_pos.le)] at hkey
   linarith [b.integral_pos (μ := (volume : Measure Y))]
 
-/-- **Jump discontinuities across hyperplanes have no weak derivative.** For any nonzero continuous
-linear functional `ℓ` on a finite-dimensional real normed space `E` carrying a Borel additive Haar
-measure `μ`, the indicator of `{x | 0 < ℓ x}` admits no weak Fréchet derivative on any open set `Ω`
-containing a point `x₀` with `ℓ x₀ = 0`. -/
+/-- *Jump discontinuities across hyperplanes have no weak derivative.* For any nonzero continuous
+linear functional {lean}`ℓ` on a finite-dimensional real normed space {lean}`E` carrying a Borel
+additive Haar measure {lean}`μ`, the indicator of {lean}`{x | 0 < ℓ x}` admits no weak Fréchet
+derivative on any open set {lean}`Ω` containing a point {lean}`x₀` with {lean}`ℓ x₀ = 0`. -/
 theorem not_hasWeakFDerivOn_indicator_pos {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
     {μ : Measure E} [μ.IsAddHaarMeasure]

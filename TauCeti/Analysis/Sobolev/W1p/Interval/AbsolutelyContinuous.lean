@@ -17,55 +17,60 @@ import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.Function.Lp.Integral.L2NormSq
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Primitive
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The absolutely continuous characterization of interval Sobolev classes
 
-An absolutely continuous real function on `[a,b]` whose classical derivative belongs to `Lᵖ`
-defines an element of `W1p volume (Ioo a b) p`, for every `1 ≤ p ≤ ∞`. Its value and gradient
-agree almost everywhere with the function and its derivative. This is the converse to the
-existing construction of absolutely continuous representatives of interval Sobolev classes.
-For `p < ∞`, if the function also vanishes at both endpoints, the class lies in `W^{1,p}_0(a,b)`.
+An absolutely continuous real function on $`[a,b]` whose classical derivative belongs to $`L^p`
+defines an element of $`W^{1,p}(\operatorname{Ioo}(a, b))` (with respect to Lebesgue measure), for
+every $`1 \le p \le \infty`. Its value and gradient agree almost everywhere with the function and
+its derivative. This is the converse to the existing construction of absolutely continuous
+representatives of interval Sobolev classes. For $`p < \infty`, if the function also vanishes at
+both endpoints, the class lies in $`W^{1,p}_0(a,b)`.
 
-The range of `W1p.intervalRepresentativeL` is exactly the continuous functions whose extension
-by endpoint projection is absolutely continuous and has derivative in `Lᵖ(a,b)`. Likewise an
-absolutely continuous function represents a class of `W^{1,p}(a,b)` exactly when its derivative
-lies in `Lᵖ(a,b)` (`AbsolutelyContinuousOnInterval.exists_w1p_value_ae_eq_iff`). The derivative
-integrability cannot be dropped: on a nondegenerate interval (`a < b`), every absolutely continuous
-function on `[a,b]` represents a class of `W^{1,p}(a,b)` if and only if `p = 1`
-(`TauCeti.W1p.forall_absolutelyContinuousOnInterval_exists_value_ae_eq_iff`), so for `a < b`,
-`H¹(a,b)` is not the class of all absolutely continuous functions. A constant plus the primitive
-of an `Lᵖ` function is such a representative, with weak gradient that function
-(`TauCeti.W1p.exists_intervalRepresentativeL_eq_and_gradient_ae_eq`). The class of an absolutely
-continuous function with `Lᵖ` derivative has that function as representative and value, and its
-derivative as weak gradient
-(`TauCeti.W1p.exists_intervalRepresentativeL_eq_and_value_gradient_ae_eq`); every `C¹` function
-and every function Lipschitz on `[a, b]` is a special case
-(`TauCeti.W1p.exists_intervalRepresentativeL_eq_of_contDiff`,
-`TauCeti.W1p.exists_intervalRepresentativeL_eq_of_lipschitzOnWith`). Integrating by
-parts against the flux `F(x) = c - ∫_a^x f` of an integrable `f` gives
-`∫_a^b F v' = F(b) v(b) - F(a) v(a) + ∫_a^b f v` for every Sobolev class `v`
-(`TauCeti.W1p.setIntegral_sub_intervalIntegral_mul_gradient_eq`), so the class with
-representative `C + ∫_a^x F` satisfies this identity with `u'` in place of `F`
-(`TauCeti.W1p.exists_intervalRepresentativeL_eq_and_forall_setIntegral_gradient_mul_gradient_eq`).
+The range of {name (full := TauCeti.W1p.intervalRepresentativeL)}`W1p.intervalRepresentativeL` is
+exactly the continuous functions whose extension by endpoint projection is absolutely continuous and
+has derivative in $`L^p(a,b)`. Likewise an absolutely continuous function represents a class of
+$`W^{1,p}(a,b)` exactly when its derivative lies in $`L^p(a,b)`
+({forward}`AbsolutelyContinuousOnInterval.exists_w1p_value_ae_eq_iff`). The derivative integrability
+cannot be dropped: on a nondegenerate interval ($`a < b`), every absolutely continuous function on
+$`[a,b]` represents a class of $`W^{1,p}(a,b)` if and only if $`p = 1`
+({forward}`TauCeti.W1p.forall_absolutelyContinuousOnInterval_exists_value_ae_eq_iff`), so for
+$`a < b`, $`H^1(a,b)` is not the class of all absolutely continuous functions. A constant plus the
+primitive of an $`L^p` function is such a representative, with weak gradient that function
+({forward}`TauCeti.W1p.exists_intervalRepresentativeL_eq_and_gradient_ae_eq`). The class of an
+absolutely continuous function with $`L^p` derivative has that function as representative and value,
+and its derivative as weak gradient
+({forward}`TauCeti.W1p.exists_intervalRepresentativeL_eq_and_value_gradient_ae_eq`); every $`C^1`
+function and every function Lipschitz on $`[a, b]` is a special case
+({forward}`TauCeti.W1p.exists_intervalRepresentativeL_eq_of_contDiff`,
+{forward}`TauCeti.W1p.exists_intervalRepresentativeL_eq_of_lipschitzOnWith`). Integrating by parts
+against the flux $`F(x) = c - \int_a^x f` of an integrable $`f` gives
+$`\int_a^b F v' = F(b) v(b) - F(a) v(a) + \int_a^b f v` for every Sobolev class $`v`
+({forward}`TauCeti.W1p.setIntegral_sub_intervalIntegral_mul_gradient_eq`), so the class with
+representative $`C + \int_a^x F` satisfies this identity with $`u'` in place of $`F`
+({forward}`TauCeti.W1p.exists_intervalRepresentativeL_eq_and_forall_setIntegral_gradient_mul_gradient_eq`).
 
-For `p = 2` the squared `L²` norms of the value and of the gradient are the interval integrals of
+For $`p = 2` the squared $`L^2` norms of the value and of the gradient are the interval integrals of
 the squares of the representative and of its derivative
-(`TauCeti.W1p.norm_value_sq_eq_integral_intervalRepresentativeL`,
-`TauCeti.W1p.norm_gradient_sq_eq_integral_deriv_intervalRepresentativeL`).
+({forward}`TauCeti.W1p.norm_value_sq_eq_integral_intervalRepresentativeL`,
+{forward}`TauCeti.W1p.norm_gradient_sq_eq_integral_deriv_intervalRepresentativeL`).
 
-A class whose value agrees almost everywhere with a function continuous on `[a,b]` has that
+A class whose value agrees almost everywhere with a function continuous on $`[a,b]` has that
 function as its continuous representative
-(`TauCeti.W1p.intervalRepresentativeL_apply_of_value_ae_eq`), and its trace is the pair of endpoint
-values (`TauCeti.W1p.intervalTraceL_eq_of_value_ae_eq`). By the Hölder bound of the
-representative, that function is Hölder continuous of exponent `1 - 1/p` on `[a,b]` with constant
-`‖u'‖_{Lᵖ(a,b)}`, which is Morrey's embedding on an interval
-(`TauCeti.W1p.holderOnWith_of_value_ae_eq`).
+({forward}`TauCeti.W1p.intervalRepresentativeL_apply_of_value_ae_eq`), and its trace is the pair of
+endpoint values ({forward}`TauCeti.W1p.intervalTraceL_eq_of_value_ae_eq`). By the Hölder bound of
+the representative, that function is Hölder continuous of exponent $`1 - 1/p` on $`[a,b]` with
+constant $`\|u'\|_{L^p(a,b)}`, which is Morrey's embedding on an interval
+({forward}`TauCeti.W1p.holderOnWith_of_value_ae_eq`).
 
 ## References
 
-* G. Leoni, *A First Course in Sobolev Spaces*, Theorem 7.13.
-* H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*,
+* G. Leoni, _A First Course in Sobolev Spaces_, Theorem 7.13.
+* H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_,
   Theorem 8.2.
 -/
 
@@ -80,8 +85,8 @@ namespace AbsolutelyContinuousOnInterval
 
 variable {a b : ℝ} {p : ℝ≥0∞} [Fact (1 ≤ p)] {f : ℝ → ℝ}
 
-/-- An absolutely continuous function with classical derivative in `Lᵖ(a,b)` represents a
-Sobolev class, including at `p = ∞`; the recorded weak gradient is its classical derivative
+/-- An absolutely continuous function with classical derivative in $`L^p(a,b)` represents a
+Sobolev class, including at $`p = \infty`; the recorded weak gradient is its classical derivative
 almost everywhere. -/
 theorem exists_w1p_value_gradient_ae_eq (hf : AbsolutelyContinuousOnInterval f a b)
     (hdf : MemLp (deriv f) p (volume.restrict (Ioo a b))) :
@@ -104,8 +109,8 @@ theorem exists_w1p_value_gradient_ae_eq (hf : AbsolutelyContinuousOnInterval f a
   · simpa only [TauCeti.W1p.value_mk] using hv.coeFn_toLp
   · simpa only [TauCeti.W1p.gradient_mk] using hdf.coeFn_toLp
 
-/-- For `p < ∞`, an absolutely continuous function vanishing at both endpoints, with classical
-derivative in `Lᵖ(a,b)`, represents a class in `W^{1,p}_0(a,b)`; the recorded weak gradient is
+/-- For $`p < \infty`, an absolutely continuous function vanishing at both endpoints, with classical
+derivative in $`L^p(a,b)`, represents a class in $`W^{1,p}_0(a,b)`; the recorded weak gradient is
 its classical derivative almost everywhere. -/
 theorem exists_mem_w1p0Submodule_value_gradient_ae_eq (hf : AbsolutelyContinuousOnInterval f a b)
     (hdf : MemLp (deriv f) p (volume.restrict (Ioo a b))) (hp : p ≠ ∞)
@@ -132,8 +137,9 @@ namespace TauCeti.W1p
 
 variable {a b : ℝ} {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- If the value of a class agrees almost everywhere on `(a,b)` with a function `f` continuous on
-`[a,b]`, then `f` is its continuous representative, including at both endpoints. -/
+/-- If the value of a class agrees almost everywhere on $`(a,b)` with a function {lean}`f`
+continuous on $`[a,b]`, then {lean}`f` is its continuous representative, including at both
+endpoints. -/
 theorem intervalRepresentativeL_apply_of_value_ae_eq (hab : a < b) {f : ℝ → ℝ}
     (hf : ContinuousOn f (Icc a b)) {u : W1p volume ⟨Ioo a b, isOpen_Ioo⟩ p}
     (hu : value u =ᵐ[volume.restrict (Ioo a b)] f) (t : Icc a b) :
@@ -145,17 +151,18 @@ theorem intervalRepresentativeL_apply_of_value_ae_eq (hab : a < b) {f : ℝ → 
     exact ht
   rw [heq, ContinuousMap.coe_mk, domRestrict_apply]
 
-/-- If the value of a class agrees almost everywhere on `(a,b)` with a function `f` continuous on
-`[a,b]`, then its trace is the pair of endpoint values `(f a, f b)`. -/
+/-- If the value of a class agrees almost everywhere on $`(a,b)` with a function {lean}`f`
+continuous on $`[a,b]`, then its trace is the pair of endpoint values {lean}`(f a, f b)`. -/
 theorem intervalTraceL_eq_of_value_ae_eq (hab : a < b) {f : ℝ → ℝ}
     (hf : ContinuousOn f (Icc a b)) {u : W1p volume ⟨Ioo a b, isOpen_Ioo⟩ p}
     (hu : value u =ᵐ[volume.restrict (Ioo a b)] f) : intervalTraceL hab u = (f a, f b) := by
   rw [intervalTraceL_apply, intervalRepresentativeL_apply_of_value_ae_eq hab hf hu,
     intervalRepresentativeL_apply_of_value_ae_eq hab hf hu]
 
-/-- **Morrey's embedding on an interval.** If the value of `u ∈ W^{1,p}(a, b)` agrees almost
-everywhere on `(a,b)` with a function `f` continuous on `[a,b]`, then `f` is Hölder continuous of
-exponent `1 - 1/p` on `[a,b]` with constant `‖u'‖_{Lᵖ(a,b)}`. At `p = ∞` the exponent is `1`. -/
+/-- *Morrey's embedding on an interval.* If the value of $`u \in W^{1,p}(a, b)` agrees almost
+everywhere on $`(a,b)` with a function {lean}`f` continuous on $`[a,b]`, then {lean}`f` is Hölder
+continuous of exponent $`1 - 1/p` on $`[a,b]` with constant $`\|u'\|_{L^p(a,b)}`. At $`p = \infty`
+the exponent is $`1`. -/
 theorem holderOnWith_of_value_ae_eq (hab : a < b) {f : ℝ → ℝ}
     (hf : ContinuousOn f (Icc a b)) {u : W1p volume ⟨Ioo a b, isOpen_Ioo⟩ p}
     (hu : value u =ᵐ[volume.restrict (Ioo a b)] f) :
@@ -168,7 +175,7 @@ theorem holderOnWith_of_value_ae_eq (hab : a < b) {f : ℝ → ℝ}
   rw [Real.dist_eq, Real.dist_eq, coe_nnNorm, Real.coe_toNNReal _ hexp, mul_comm]
   exact h
 
-/-- An absolutely continuous real function with `Lᵖ` derivative is the continuous representative
+/-- An absolutely continuous real function with $`L^p` derivative is the continuous representative
 of an interval Sobolev class, including at both endpoints, whose value and weak gradient agree
 almost everywhere with the function and its classical derivative. -/
 theorem exists_intervalRepresentativeL_eq_and_value_gradient_ae_eq (hab : a < b) {f : ℝ → ℝ}
@@ -182,7 +189,7 @@ theorem exists_intervalRepresentativeL_eq_and_value_gradient_ae_eq (hab : a < b)
   exact ⟨u, intervalRepresentativeL_apply_of_value_ae_eq hab
     (uIcc_of_le hab.le ▸ hf.continuousOn) hv, hv, hg⟩
 
-/-- Every absolutely continuous real function with `Lᵖ` derivative is the representative of
+/-- Every absolutely continuous real function with $`L^p` derivative is the representative of
 exactly one interval Sobolev class. The equality includes both endpoint values. -/
 theorem existsUnique_intervalRepresentativeL_eq (hab : a < b) {f : ℝ → ℝ}
     (hf : AbsolutelyContinuousOnInterval f a b)
@@ -194,8 +201,8 @@ theorem existsUnique_intervalRepresentativeL_eq (hab : a < b) {f : ℝ → ℝ}
   ext t
   exact (hv t).trans (hu t).symm
 
-/-- In the open interval the derivative of the representative, extended to `ℝ` by projection
-onto `[a,b]`, agrees almost everywhere with the weak gradient. -/
+/-- In the open interval the derivative of the representative, extended to $`\mathbb{R}` by
+projection onto $`[a,b]`, agrees almost everywhere with the weak gradient. -/
 theorem deriv_intervalRepresentativeL_ae_eq_gradient (hab : a < b)
     (u : W1p volume ⟨Ioo a b, isOpen_Ioo⟩ p) :
     deriv (fun t ↦ intervalRepresentativeL hab u (projIcc a b hab.le t))
@@ -205,7 +212,7 @@ theorem deriv_intervalRepresentativeL_ae_eq_gradient (hab : a < b)
   exact (ht (uIoc_of_le hab.le ▸ Ioo_subset_Ioc_self hmem)).deriv
 
 /-- Characterization of the range of the continuous-representative map. The projection
-extends a function on `[a,b]` by constants outside the interval and imposes no extra endpoint
+extends a function on $`[a,b]` by constants outside the interval and imposes no extra endpoint
 differentiability requirement. -/
 -- Rewrite before simplification of range membership and the open-set coercion in the carrier.
 @[simp↓]
@@ -224,8 +231,9 @@ theorem mem_range_intervalRepresentativeL_iff (hab : a < b) (w : C(Icc a b, ℝ)
     ext t
     simpa only [projIcc_of_mem hab.le t.property] using hu t
 
-/-- A constant plus the primitive of a function `g ∈ Lᵖ(a, b)`, based at a point `t₀ ∈ [a, b]`, is
-the continuous representative of a Sobolev class, whose weak gradient is `g`. -/
+/-- A constant plus the primitive of a function $`g \in L^p(a, b)`, based at a point
+$`t_0 \in [a, b]`, is the continuous representative of a Sobolev class, whose weak gradient is
+{lean}`g`. -/
 theorem exists_intervalRepresentativeL_eq_and_gradient_ae_eq (hab : a < b) {t₀ : ℝ}
     (ht₀ : t₀ ∈ Icc a b) (c : ℝ) {g : ℝ → ℝ} (hg : MemLp g p (volume.restrict (Ioo a b))) :
     ∃ u : W1p volume ⟨Ioo a b, isOpen_Ioo⟩ p,
@@ -253,9 +261,9 @@ theorem exists_intervalRepresentativeL_eq_and_gradient_ae_eq (hab : a < b) {t₀
   rw [projIcc_of_mem hab.le (Ioo_subset_Icc_self hs)]
   exact hu ⟨s, Ioo_subset_Icc_self hs⟩
 
-/-- **Integration by parts against a flux.** For `f ∈ L¹(a, b)`, a constant `c` and
-`v ∈ W^{1,p}(a, b)`, the flux `F(x) = c - ∫_a^x f` satisfies
-`∫_a^b F v' = F(b) v(b) - F(a) v(a) + ∫_a^b f v`. -/
+/-- *Integration by parts against a flux.* For $`f \in L^1(a, b)`, a constant {lean}`c` and
+$`v \in W^{1,p}(a, b)`, the flux $`F(x) = c - \int_a^x f` satisfies
+$`\int_a^b F v' = F(b) v(b) - F(a) v(a) + \int_a^b f v`. -/
 theorem setIntegral_sub_intervalIntegral_mul_gradient_eq (hab : a < b) {f : ℝ → ℝ}
     (hf : IntegrableOn f (Ioo a b)) (c : ℝ) (v : W1p volume ⟨Ioo a b, isOpen_Ioo⟩ p) :
     ∫ t in Ioo a b, (c - ∫ s in a..t, f s) * gradient v t =
@@ -288,10 +296,11 @@ theorem setIntegral_sub_intervalIntegral_mul_gradient_eq (hab : a < b) {f : ℝ 
   rw [h, intervalTraceL_apply]
   ring
 
-/-- **The class with a prescribed flux.** For `f ∈ L¹(a, b)` and constants `C` and `c`, the
-function `C + ∫_a^x (c - ∫_a^s f) ds` is the representative of a class `u ∈ W^{1,p}(a, b)` with
-flux `u' = c - ∫_a^x f`, so that `∫_a^b u' v' = (c - ∫_a^b f) v(b) - c v(a) + ∫_a^b f v` for every
-`v ∈ W^{1,q}(a, b)`. -/
+/-- *The class with a prescribed flux.* For $`f \in L^1(a, b)` and constants {lean}`C` and
+{lean}`c`, the function $`C + \int_a^x \left(c - \int_a^s f\right) ds` is the representative of a
+class $`u \in W^{1,p}(a, b)` with flux $`u' = c - \int_a^x f`, so that
+$`\int_a^b u' v' = (c - \int_a^b f) v(b) - c v(a) + \int_a^b f v` for every $`v \in W^{1,q}(a, b)`.
+-/
 theorem exists_intervalRepresentativeL_eq_and_forall_setIntegral_gradient_mul_gradient_eq
     {q : ℝ≥0∞} [Fact (1 ≤ q)] (hab : a < b) {f : ℝ → ℝ} (hf : IntegrableOn f (Ioo a b))
     (C c : ℝ) :
@@ -312,8 +321,9 @@ theorem exists_intervalRepresentativeL_eq_and_forall_setIntegral_gradient_mul_gr
   filter_upwards [hgu] with t ht
   rw [ht]
 
-/-- A `C¹` function on `ℝ` is the continuous representative of a Sobolev class on `(a, b)`, whose
-value and weak gradient agree almost everywhere with the function and its derivative. -/
+/-- A $`C^1` function on $`\mathbb{R}` is the continuous representative of a Sobolev class on
+$`(a, b)`, whose value and weak gradient agree almost everywhere with the function and its
+derivative. -/
 theorem exists_intervalRepresentativeL_eq_of_contDiff (hab : a < b) {f : ℝ → ℝ}
     (hf : ContDiff ℝ 1 f) :
     ∃ u : W1p volume ⟨Ioo a b, isOpen_Ioo⟩ p,
@@ -325,8 +335,8 @@ theorem exists_intervalRepresentativeL_eq_of_contDiff (hab : a < b) {f : ℝ →
     ((hf.continuous_deriv le_rfl).continuousOn.memLp_restrict_of_subset_isCompact isCompact_Icc
       measurableSet_Ioo Ioo_subset_Icc_self p)
 
-/-- A function Lipschitz on `[a, b]` is the continuous representative of a Sobolev class on
-`(a, b)`, whose value and weak gradient agree almost everywhere with the function and its
+/-- A function Lipschitz on $`[a, b]` is the continuous representative of a Sobolev class on
+$`(a, b)`, whose value and weak gradient agree almost everywhere with the function and its
 derivative. -/
 theorem exists_intervalRepresentativeL_eq_of_lipschitzOnWith (hab : a < b) {f : ℝ → ℝ}
     {K : NNReal} (hf : LipschitzOnWith K f (Icc a b)) :
@@ -340,33 +350,33 @@ theorem exists_intervalRepresentativeL_eq_of_lipschitzOnWith (hab : a < b) {f : 
       (ae_restrict_of_forall_mem measurableSet_Ioo fun _ ht ↦
         norm_deriv_le_of_lipschitzOn (Icc_mem_nhds ht.1 ht.2) hf))
 
-/-! ### Squared `L²` norms as interval integrals -/
+/-! ### Squared $`L^2` norms as interval integrals -/
 
-/-- If the value of `u ∈ H¹(a, b)` agrees almost everywhere on `(a, b)` with `g`, then its squared
-`L²` norm is the integral of `g²` over `(a, b)`. -/
+/-- If the value of $`u \in H^1(a, b)` agrees almost everywhere on $`(a, b)` with {lean}`g`, then
+its squared $`L^2` norm is the integral of $`g^2` over $`(a, b)`. -/
 theorem norm_value_sq_eq_intervalIntegral_of_ae_eq (hab : a < b)
     {u : W1p volume ⟨Ioo a b, isOpen_Ioo⟩ 2} {g : ℝ → ℝ}
     (hg : value u =ᵐ[volume.restrict (Ioo a b)] g) :
     ‖value u‖ ^ 2 = ∫ t in a..b, g t ^ 2 :=
   L2.norm_sq_eq_intervalIntegral_sq_of_ae_eq hab.le hg
 
-/-- If the gradient of `u ∈ H¹(a, b)` agrees almost everywhere on `(a, b)` with `g`, then its
-squared `L²` norm is the integral of `g²` over `(a, b)`. -/
+/-- If the gradient of $`u \in H^1(a, b)` agrees almost everywhere on $`(a, b)` with {lean}`g`, then
+its squared $`L^2` norm is the integral of $`g^2` over $`(a, b)`. -/
 theorem norm_gradient_sq_eq_intervalIntegral_of_ae_eq (hab : a < b)
     {u : W1p volume ⟨Ioo a b, isOpen_Ioo⟩ 2} {g : ℝ → ℝ}
     (hg : gradient u =ᵐ[volume.restrict (Ioo a b)] g) :
     ‖gradient u‖ ^ 2 = ∫ t in a..b, g t ^ 2 :=
   L2.norm_sq_eq_intervalIntegral_sq_of_ae_eq hab.le hg
 
-/-- The squared `L²` norm of the value of `u ∈ H¹(a, b)` is the integral of the square of its
+/-- The squared $`L^2` norm of the value of $`u \in H^1(a, b)` is the integral of the square of its
 continuous representative. -/
 theorem norm_value_sq_eq_integral_intervalRepresentativeL (hab : a < b)
     (u : W1p volume ⟨Ioo a b, isOpen_Ioo⟩ 2) :
     ‖value u‖ ^ 2 = ∫ t in a..b, intervalRepresentativeL hab u (projIcc a b hab.le t) ^ 2 :=
   norm_value_sq_eq_intervalIntegral_of_ae_eq hab (value_ae_eq_intervalRepresentativeL hab u)
 
-/-- The squared `L²` norm of the gradient of `u ∈ H¹(a, b)` is the integral of the square of the
-derivative of its continuous representative. -/
+/-- The squared $`L^2` norm of the gradient of $`u \in H^1(a, b)` is the integral of the square of
+the derivative of its continuous representative. -/
 theorem norm_gradient_sq_eq_integral_deriv_intervalRepresentativeL (hab : a < b)
     (u : W1p volume ⟨Ioo a b, isOpen_Ioo⟩ 2) :
     ‖gradient u‖ ^ 2 =
@@ -374,8 +384,8 @@ theorem norm_gradient_sq_eq_integral_deriv_intervalRepresentativeL (hab : a < b)
   norm_gradient_sq_eq_intervalIntegral_of_ae_eq hab
     (deriv_intervalRepresentativeL_ae_eq_gradient hab u).symm
 
-/-- The square of the derivative of the continuous representative of `u ∈ H¹(a, b)` is
-integrable over `(a, b)`. -/
+/-- The square of the derivative of the continuous representative of $`u \in H^1(a, b)` is
+integrable over $`(a, b)`. -/
 theorem intervalIntegrable_deriv_intervalRepresentativeL_sq (hab : a < b)
     (u : W1p volume ⟨Ioo a b, isOpen_Ioo⟩ 2) :
     IntervalIntegrable
@@ -388,14 +398,14 @@ theorem intervalIntegrable_deriv_intervalRepresentativeL_sq (hab : a < b)
 
 end TauCeti.W1p
 
-/-! ### Which absolutely continuous functions lie in `W^{1,p}` -/
+/-! ### Which absolutely continuous functions lie in $`W^{1,p}` -/
 
 namespace AbsolutelyContinuousOnInterval
 
 variable {a b : ℝ} {p : ℝ≥0∞} [Fact (1 ≤ p)] {f : ℝ → ℝ}
 
-/-- An absolutely continuous function represents a class of `W^{1,p}(a, b)` if and only if its
-classical derivative lies in `Lᵖ(a, b)`. -/
+/-- An absolutely continuous function represents a class of $`W^{1,p}(a, b)` if and only if its
+classical derivative lies in $`L^p(a, b)`. -/
 theorem exists_w1p_value_ae_eq_iff (hf : AbsolutelyContinuousOnInterval f a b) :
     (∃ u : TauCeti.W1p volume ⟨Ioo a b, isOpen_Ioo⟩ p,
       TauCeti.W1p.value u =ᵐ[volume.restrict (Ioo a b)] f) ↔
@@ -420,10 +430,10 @@ namespace TauCeti.W1p
 
 variable {a b : ℝ} {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **`W^{1,p}(a, b)` is the class of all absolutely continuous functions only for `p = 1`.** On a
-nondegenerate interval, every function absolutely continuous on `[a, b]` represents a class of
-`W^{1,p}(a, b)` if and only if `p = 1`. In particular `H¹(a, b)` is strictly smaller than the class
-of absolutely continuous functions on `[a, b]`. -/
+/-- *$`W^{1,p}(a, b)` is the class of all absolutely continuous functions only for $`p = 1`.* On a
+nondegenerate interval, every function absolutely continuous on $`[a, b]` represents a class of
+$`W^{1,p}(a, b)` if and only if $`p = 1`. In particular $`H^1(a, b)` is strictly smaller than the
+class of absolutely continuous functions on $`[a, b]`. -/
 theorem forall_absolutelyContinuousOnInterval_exists_value_ae_eq_iff (hab : a < b) :
     (∀ f : ℝ → ℝ, AbsolutelyContinuousOnInterval f a b →
       ∃ u : W1p volume ⟨Ioo a b, isOpen_Ioo⟩ p, value u =ᵐ[volume.restrict (Ioo a b)] f) ↔

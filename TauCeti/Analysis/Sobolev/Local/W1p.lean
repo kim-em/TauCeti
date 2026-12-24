@@ -25,24 +25,28 @@ every open $`W` with compact closure contained in $`\Omega` is represented by an
 $`\operatorname{W1p}(\mu, W, p)`. The weak gradient of that element is dual, through
 {name}`InnerProductSpace.toDual`, to the weak derivative of the function on $`\Omega`. On
 $`\mathbb{C}`, the planar order-one class $`\operatorname{MemWkpLoc}(p, \Omega, 1)` agrees with
-{lean}`TauCeti.MemW1pLoc p Ω` ({name}`TauCeti.memWkpLoc_one_iff_memW1pLoc`), and a real function of finite
-$`W^{1,p}(\Omega)` norm {lean}`TauCeti.eLpNormWkp p Ω 1` is represented by an element of
-{lean}`W1p MeasureTheory.volume Ω p` whose norm is at most that size.
+{forward_lean (ns := TauCeti)}`MemW1pLoc (E := ℂ) (F := ℝ) p Ω`
+({name}`TauCeti.memWkpLoc_one_iff_memW1pLoc`), and a real function of finite
+$`W^{1,p}(\Omega)` norm {forward_lean (ns := TauCeti)}`eLpNormWkp (F := ℝ) p Ω 1` is represented
+by an element of $`\operatorname{W1p}(\mathrm{volume}, \Omega, p)` whose norm is at most that
+size.
 
 ## Main declarations
 
-* {forward}`TauCeti.MemW1pLoc.exists_w1p`: a real member of {lean}`MemW1pLoc p Ω` is represented by
-  an element of {name}`TauCeti.W1p` on every relatively compact open subset of $`\Omega`, with the
-  dual weak gradient.
-* {forward}`TauCeti.W1p.memW1pLoc_value`: the value of an element of {lean}`W1p μ Ω p` lies in
-  {lean}`MemW1pLoc p Ω`.
-* {forward}`TauCeti.memW1pLoc_iff_forall_w1p`: characterization of real-valued {lean}`MemW1pLoc p Ω`
-  by {lean}`W1p μ W p` on relatively compact open subsets $`W` of $`\Omega`.
+* {forward}`TauCeti.MemW1pLoc.exists_w1p`: a real member of
+  $`\operatorname{MemW1pLoc}(p, \Omega)` is represented by an element of {name}`TauCeti.W1p` on
+  every relatively compact open subset of $`\Omega`, with the dual weak gradient.
+* {forward}`TauCeti.W1p.memW1pLoc_value`: the value of an element of
+  $`\operatorname{W1p}(\mu, \Omega, p)` lies in $`\operatorname{MemW1pLoc}(p, \Omega)`.
+* {forward}`TauCeti.memW1pLoc_iff_forall_w1p`: characterization of real-valued
+  $`\operatorname{MemW1pLoc}(p, \Omega)` by $`\operatorname{W1p}(\mu, W, p)` on relatively compact
+  open subsets $`W` of $`\Omega`.
 * {name}`TauCeti.memWkpLoc_one_iff_memW1pLoc`: on open subsets of $`\mathbb{C}`,
-  {lean}`MemWkpLoc p Ω 1` agrees with {lean}`MemW1pLoc p Ω`.
+  {forward_lean (ns := TauCeti)}`MemWkpLoc (E := ℂ) (F := ℝ) p Ω 1` agrees with
+  {forward_lean (ns := TauCeti)}`MemW1pLoc (E := ℂ) (F := ℝ) p Ω`.
 * {forward}`TauCeti.exists_w1p_enorm_le_eLpNormWkp`: a real function on
   $`\Omega \subseteq \mathbb{C}` of finite $`W^{1,p}(\Omega)` norm is represented in
-  {lean}`W1p MeasureTheory.volume Ω p` with no larger norm.
+  $`\operatorname{W1p}(\mathrm{volume}, \Omega, p)` with no larger norm.
 
 ## References
 

@@ -11,31 +11,41 @@ import TauCeti.Analysis.Convex.Lipschitz
 import TauCeti.Analysis.Sobolev.Leibniz
 import TauCeti.Analysis.Sobolev.WeakDeriv.Lipschitz
 import TauCeti.Topology.EMetricSpace.Lipschitz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sobolev functions with a Lipschitz representative
 
-A function `G` that is locally Lipschitz on `Ω` is differentiable almost everywhere on `Ω` by
-Rademacher's theorem, and its derivative is its weak derivative. Hence:
+A function $`G` that is locally Lipschitz on $`\Omega` is differentiable almost everywhere on
+$`\Omega` by Rademacher's theorem, and its derivative is its weak derivative. Hence:
 
-* `TauCeti.W1p.exists_value_gradient_ae_eq_of_locallyLipschitzOn`: if `G` and its gradient `∇G`
-  lie in `Lᵖ(Ω)`, then `G` is represented by an element of `W^{1,p}(Ω)` with weak gradient `∇G`.
-* `TauCeti.W1p.exists_value_gradient_ae_eq_of_lipschitzOnWith`: in particular a bounded Lipschitz
-  function on a set `Ω` of finite measure is represented by an element of `W^{1,p}(Ω)`.
-* `TauCeti.W1p.exists_value_gradient_ae_eq_of_finite_closed_cover`: a function with a common
-  Lipschitz bound on each member of a finite closed cover of a bounded `Ω`, such as a continuous
-  piecewise polynomial on a mesh, is represented by an element of `W^{1,p}(Ω)`.
-* `TauCeti.W1p.gradient_ae_eq_of_locallyLipschitzOn`: conversely, if the value of
-  `u ∈ W^{1,p}(Ω)` agrees almost everywhere on `Ω` with a function `G` that is locally Lipschitz
-  on `Ω`, then the weak gradient of `u` is the classical gradient `∇G`.
-* `TauCeti.W1p.ae_norm_gradient_le_of_lipschitzOnWith`: if `G` is `K`-Lipschitz on `Ω`, this weak
-  gradient is bounded by `K`.
-* `TauCeti.W1p.exists_value_gradient_ae_eq_mul_of_lipschitzOnWith`: multiplication by a bounded
-  Lipschitz function `ψ` preserves `W^{1,p}(Ω)`, and the weak gradient of `ψ u` is `ψ ∇u + u ∇ψ`.
+* {forward}`TauCeti.W1p.exists_value_gradient_ae_eq_of_locallyLipschitzOn`: if $`G` and its gradient
+  $`\nabla G` lie in $`L^p(\Omega)`, then $`G` is represented by an element of $`W^{1,p}(\Omega)`
+  with weak gradient $`\nabla G`.
+* {forward}`TauCeti.W1p.exists_value_gradient_ae_eq_of_lipschitzOnWith`: in particular a bounded
+  Lipschitz function on a set $`\Omega` of finite measure is represented by an element of
+  $`W^{1,p}(\Omega)`.
+* {forward}`TauCeti.W1p.exists_value_gradient_ae_eq_of_finite_closed_cover`: a function with a
+  common Lipschitz bound on each member of a finite closed cover of a bounded $`\Omega`, such as a
+  continuous piecewise polynomial on a mesh, is represented by an element of $`W^{1,p}(\Omega)`.
+* {forward}`TauCeti.W1p.gradient_ae_eq_of_locallyLipschitzOn`: conversely, if the value of
+  $`u \in W^{1,p}(\Omega)` agrees almost everywhere on $`\Omega` with a function $`G` that is
+  locally Lipschitz on $`\Omega`, then the weak gradient of $`u` is the classical gradient
+  $`\nabla G`.
+* {forward}`TauCeti.W1p.ae_norm_gradient_le_of_lipschitzOnWith`: if $`G` is $`K`-Lipschitz on
+  $`\Omega`, this weak gradient is bounded by $`K`.
+* {forward}`TauCeti.W1p.exists_value_gradient_ae_eq_mul_of_lipschitzOnWith`: multiplication by a
+  bounded Lipschitz function $`\psi` preserves $`W^{1,p}(\Omega)`, and the weak gradient of
+  $`\psi u` is $`\psi \nabla u + u \nabla\psi`.
 
-This is the Lipschitz counterpart of `TauCeti.W1p.exists_value_gradient_ae_eq_of_contDiffOn` and
-`TauCeti.W1p.gradient_ae_eq_of_contDiffOn`. It applies, for instance, to boundary data of the
-Dirichlet problem given by a Lipschitz function, whose weak gradient then lies in `L^∞(Ω)`.
+This is the Lipschitz counterpart of
+{name (scope := "TauCeti.Analysis.Sobolev.W1p.ContDiff")}`TauCeti.W1p.exists_value_gradient_ae_eq_of_contDiffOn`
+and
+{name (scope := "TauCeti.Analysis.Sobolev.W1p.ContDiff")}`TauCeti.W1p.gradient_ae_eq_of_contDiffOn`.
+It applies, for instance, to boundary data of the Dirichlet problem given by a Lipschitz function,
+whose weak gradient then lies in $`L^{\infty}(\Omega)`.
 -/
 public section
 
@@ -48,10 +58,10 @@ variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpa
   [FiniteDimensional ℝ E] [BorelSpace E] {mu : Measure E} [mu.IsAddHaarMeasure]
   {Omega : Opens E} {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **A locally Lipschitz function with integrable gradient is a Sobolev function.** If `G` is
-locally Lipschitz on `Ω` and both `G` and its gradient `∇G`, which exists almost everywhere on `Ω`
-by Rademacher's theorem, lie in `Lᵖ(Ω)`, then `G` is represented by an element of `W^{1,p}(Ω)`
-whose weak gradient is `∇G`. -/
+/-- *A locally Lipschitz function with integrable gradient is a Sobolev function.* If {lean}`G` is
+locally Lipschitz on $`\Omega` and both {lean}`G` and its gradient $`\nabla G`, which exists almost
+everywhere on $`\Omega` by Rademacher's theorem, lie in $`L^p(\Omega)`, then {lean}`G` is
+represented by an element of $`W^{1,p}(\Omega)` whose weak gradient is $`\nabla G`. -/
 theorem W1p.exists_value_gradient_ae_eq_of_locallyLipschitzOn {G : E → ℝ}
     (hG : LocallyLipschitzOn Omega G) (hv : MemLp G p (mu.restrict Omega))
     (hg : MemLp (∇ G) p (mu.restrict Omega)) :
@@ -61,9 +71,9 @@ theorem W1p.exists_value_gradient_ae_eq_of_locallyLipschitzOn {G : E → ℝ}
     (((InnerProductSpace.toDual ℝ E).toContinuousLinearEquiv.toContinuousLinearMap.comp_memLp'
       hg).ae_eq (ae_of_all _ fun _ => toDual_gradient)) hG.hasWeakFDerivOn_fderiv
 
-/-- **A bounded Lipschitz function is a Sobolev function.** If `Ω` has finite measure and `G` is
-bounded and Lipschitz on `Ω`, then `G` is represented by an element of `W^{1,p}(Ω)` whose weak
-gradient is the classical gradient `∇G`. -/
+/-- *A bounded Lipschitz function is a Sobolev function.* If $`\Omega` has finite measure and
+{lean}`G` is bounded and Lipschitz on $`\Omega`, then {lean}`G` is represented by an element of
+$`W^{1,p}(\Omega)` whose weak gradient is the classical gradient $`\nabla G`. -/
 theorem W1p.exists_value_gradient_ae_eq_of_lipschitzOnWith {G : E → ℝ} {K : ℝ≥0} {K₀ : ℝ}
     (hG : LipschitzOnWith K G Omega) (hG0 : ∀ x ∈ Omega, |G x| ≤ K₀)
     (hfin : mu Omega ≠ ∞) :
@@ -80,11 +90,11 @@ theorem W1p.exists_value_gradient_ae_eq_of_lipschitzOnWith {G : E → ℝ} {K : 
   rw [_root_.gradient, LinearIsometryEquiv.norm_map]
   exact norm_fderiv_le_of_lipschitzOn ℝ (Omega.isOpen.mem_nhds hx) hG
 
-/-- **A function Lipschitz on the pieces of a finite closed cover is a Sobolev function.** Let
-`Ω` be bounded and covered by finitely many closed sets `C i`, on each of which `G` is
-`K`-Lipschitz. Then `G` is represented by an element of `W^{1,p}(Ω)` whose weak gradient is the
-classical gradient `∇G`. No condition across the common boundaries of the pieces is needed beyond
-`G` being a single function on their union. -/
+/-- *A function Lipschitz on the pieces of a finite closed cover is a Sobolev function.* Let
+$`\Omega` be bounded and covered by finitely many closed sets $`C_i`, on each of which {lean}`G` is
+{lean}`K`-Lipschitz. Then {lean}`G` is represented by an element of $`W^{1,p}(\Omega)` whose weak
+gradient is the classical gradient $`\nabla G`. No condition across the common boundaries of the
+pieces is needed beyond {lean}`G` being a single function on their union. -/
 theorem W1p.exists_value_gradient_ae_eq_of_finite_closed_cover {ι : Type*} [Finite ι]
     (C : ι → Set E) (hC : ∀ i, IsClosed (C i)) {G : E → ℝ} {K : ℝ≥0}
     (hG : ∀ i, LipschitzOnWith K G (C i)) (hb : Bornology.IsBounded (Omega : Set E))
@@ -108,9 +118,10 @@ theorem W1p.exists_value_gradient_ae_eq_of_finite_closed_cover {ι : Type*} [Fin
   · rw [_root_.gradient, LinearIsometryEquiv.norm_map]
     exact norm_fderiv_le_of_finite_closed_cover C hC hG (hint hx)
 
-/-- **The weak gradient of a locally Lipschitz representative is its classical gradient.** If the
-value of `u ∈ W^{1,p}(Ω)` agrees almost everywhere on `Ω` with a function `G` that is locally
-Lipschitz on `Ω`, then the weak gradient of `u` is `∇G` almost everywhere on `Ω`. -/
+/-- *The weak gradient of a locally Lipschitz representative is its classical gradient.* If the
+value of $`u \in W^{1,p}(\Omega)` agrees almost everywhere on $`\Omega` with a function {lean}`G`
+that is locally Lipschitz on $`\Omega`, then the weak gradient of {lean}`u` is $`\nabla G` almost
+everywhere on $`\Omega`. -/
 theorem W1p.gradient_ae_eq_of_locallyLipschitzOn (u : W1p mu Omega p) {G : E → ℝ}
     (huG : W1p.value u =ᵐ[mu.restrict Omega] G) (hG : LocallyLipschitzOn Omega G) :
     W1p.gradient u =ᵐ[mu.restrict Omega] ∇ G := by
@@ -118,9 +129,9 @@ theorem W1p.gradient_ae_eq_of_locallyLipschitzOn (u : W1p mu Omega p) {G : E →
   filter_upwards [h] with x hx
   exact innerSL_inj.mp (hx.trans toDual_gradient.symm)
 
-/-- **The weak gradient of a Lipschitz representative is bounded by the Lipschitz constant.** If
-the value of `u ∈ W^{1,p}(Ω)` agrees almost everywhere on `Ω` with a function that is
-`K`-Lipschitz on `Ω`, then `‖∇u‖ ≤ K` almost everywhere on `Ω`. -/
+/-- *The weak gradient of a Lipschitz representative is bounded by the Lipschitz constant.* If
+the value of $`u \in W^{1,p}(\Omega)` agrees almost everywhere on $`\Omega` with a function that is
+{lean}`K`-Lipschitz on $`\Omega`, then $`\|\nabla u\| \le K` almost everywhere on $`\Omega`. -/
 theorem W1p.ae_norm_gradient_le_of_lipschitzOnWith (u : W1p mu Omega p) {G : E → ℝ} {K : ℝ≥0}
     (huG : W1p.value u =ᵐ[mu.restrict Omega] G) (hG : LipschitzOnWith K G Omega) :
     ∀ᵐ x ∂mu.restrict Omega, ‖W1p.gradient u x‖ ≤ K := by
@@ -130,10 +141,10 @@ theorem W1p.ae_norm_gradient_le_of_lipschitzOnWith (u : W1p mu Omega p) {G : E �
   rw [hx, ← innerSL_apply_norm ℝ, hdual]
   exact norm_fderiv_le_of_lipschitzOn ℝ (Omega.isOpen.mem_nhds hxΩ) hG
 
-/-- **Multiplication by a bounded Lipschitz function.** If `ψ` is Lipschitz and bounded on `Ω`,
-then for every `u ∈ W^{1,p}(Ω)` the product `ψ u` lies in `W^{1,p}(Ω)`, with weak gradient
-`ψ ∇u + u ∇ψ`, where `∇ψ` is the classical gradient, which exists almost everywhere on `Ω` by
-Rademacher's theorem. -/
+/-- *Multiplication by a bounded Lipschitz function.* If {lean}`ψ` is Lipschitz and bounded on
+$`\Omega`, then for every $`u \in W^{1,p}(\Omega)` the product $`\psi u` lies in $`W^{1,p}(\Omega)`,
+with weak gradient $`\psi \nabla u + u \nabla\psi`, where $`\nabla\psi` is the classical gradient,
+which exists almost everywhere on $`\Omega` by Rademacher's theorem. -/
 theorem W1p.exists_value_gradient_ae_eq_mul_of_lipschitzOnWith {ψ : E → ℝ} {K : ℝ≥0} {M : ℝ}
     (hψ : LipschitzOnWith K ψ Omega) (hψb : ∀ x ∈ Omega, |ψ x| ≤ M) (u : W1p mu Omega p) :
     ∃ v : W1p mu Omega p, W1p.value v =ᵐ[mu.restrict Omega] (fun x => ψ x * W1p.value u x) ∧

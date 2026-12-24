@@ -9,34 +9,39 @@ public import TauCeti.Analysis.Sobolev.W1p.Zero
 import TauCeti.Analysis.Distribution.TestFunction.LineDeriv
 import TauCeti.Analysis.Sobolev.WeakDeriv.Symmetry
 import TauCeti.MeasureTheory.Function.L2Space
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Symmetry of second weak derivatives of `W^{1,p}` functions
+# Symmetry of second weak derivatives of $`W^{1,p}` functions
 
-The first weak derivatives `∂_y u = ⟪∇u, y⟫` of a Sobolev function `u ∈ W^{1,p}(Ω)` are
-weak derivatives of `u` itself, so the commutation of weak derivatives
-(`TauCeti.HasWeakLineDerivOn.comm`) applies to them: if `∂_y u` has a weak derivative `G` in the
-direction `w`, then `∂_w u` has the same weak derivative `G` in the direction `y`. Tested against
-a test function `ψ`, the first weak derivatives of `u` pair symmetrically with those of `ψ`:
-`∫ (∂_v ψ) ∂_w u = ∫ (∂_w ψ) ∂_v u`, as both equal `-∫ (∂_v ∂_w ψ) u`. When `p` and `q` are Hölder
-conjugate, both sides are continuous in `ψ` for the `W^{1,q}` norm, so the symmetry extends from
-test functions to `W^{1,q}_0(Ω)`.
+The first weak derivatives $`\partial_y u = \langle \nabla u, y \rangle` of a Sobolev function
+$`u \in W^{1,p}(\Omega)` are weak derivatives of $`u` itself, so the commutation of weak derivatives
+({name}`TauCeti.HasWeakLineDerivOn.comm`) applies to them: if $`\partial_y u` has a weak derivative
+$`G` in the direction $`w`, then $`\partial_w u` has the same weak derivative $`G` in the direction
+$`y`. Tested against a test function $`\psi`, the first weak derivatives of $`u` pair symmetrically
+with those of $`\psi`: $`\int (\partial_v \psi) \partial_w u = \int (\partial_w \psi) \partial_v u`,
+as both equal $`-\int (\partial_v \partial_w \psi) u`. When $`p` and $`q` are Hölder conjugate, both
+sides are continuous in $`\psi` for the $`W^{1,q}` norm, so the symmetry extends from test functions
+to $`W^{1,q}_0(\Omega)`.
 
 ## Main declarations
 
-* `TauCeti.W1p.hasWeakLineDerivOn_inner_gradient`: the weak line derivative of a `W^{1,p}`
-  function in the direction `z` is `⟪∇u, z⟫`.
-* `TauCeti.W1p.hasWeakLineDerivOn_inner_gradient_comm`: second weak derivatives of a
-  `W^{1,p}` function are symmetric.
-* `TauCeti.W1p.inner_gradient_ae_eq_of_hasWeakLineDerivOn`: the same symmetry for first
-  derivatives given as elements `d, d'` of `W^{1,p}(Ω)`, `∂_w d = ∂_y d'`.
-* `TauCeti.W1p.toReal_eLpNorm_le_of_hasWeakLineDerivOn`: a weak derivative of `u` in the
-  direction `y` on `V ⊆ Ω` has `Lᵖ(V)` norm at most `‖y‖ ‖∇u‖_{Lᵖ(V)}`.
-* `TauCeti.W1p.integral_lineDeriv_smul_inner_gradient_comm`: first derivatives of a test function
-  and of a `W^{1,p}` function pair symmetrically.
-* `TauCeti.W1p.setIntegral_inner_gradient_mul_inner_gradient_comm`: the same symmetry for the first
-  derivatives of `f ∈ W^{1,p}(Ω)` and `g ∈ W^{1,q}_0(Ω)` with Hölder conjugate `p` and `q`,
-  `∫ ∂_v f ∂_w g = ∫ ∂_w f ∂_v g`, by density of test functions in `W^{1,q}_0(Ω)`.
+* {forward}`TauCeti.W1p.hasWeakLineDerivOn_inner_gradient`: the weak line derivative of a $`W^{1,p}`
+  function in the direction $`z` is $`\langle \nabla u, z \rangle`.
+* {forward}`TauCeti.W1p.hasWeakLineDerivOn_inner_gradient_comm`: second weak derivatives of a
+  $`W^{1,p}` function are symmetric.
+* {forward}`TauCeti.W1p.inner_gradient_ae_eq_of_hasWeakLineDerivOn`: the same symmetry for first
+  derivatives given as elements $`d, d'` of $`W^{1,p}(\Omega)`, $`\partial_w d = \partial_y d'`.
+* {forward}`TauCeti.W1p.toReal_eLpNorm_le_of_hasWeakLineDerivOn`: a weak derivative of $`u` in the
+  direction $`y` on $`V \subseteq \Omega` has $`L^p(V)` norm at most $`\|y\| \|\nabla u\|_{L^p(V)}`.
+* {forward}`TauCeti.W1p.integral_lineDeriv_smul_inner_gradient_comm`: first derivatives of a test
+  function and of a $`W^{1,p}` function pair symmetrically.
+* {forward}`TauCeti.W1p.setIntegral_inner_gradient_mul_inner_gradient_comm`: the same symmetry for
+  the first derivatives of $`f \in W^{1,p}(\Omega)` and $`g \in W^{1,q}_0(\Omega)` with Hölder
+  conjugate $`p` and $`q`, $`\int \partial_v f \, \partial_w g = \int \partial_w f \, \partial_v g`,
+  by density of test functions in $`W^{1,q}_0(\Omega)`.
 -/
 
 public section
@@ -54,22 +59,23 @@ section OpensMeasurable
 
 variable [OpensMeasurableSpace E]
 
-/-- The weak line derivative of `u ∈ W^{1,p}(Ω)` in the direction `z` is `⟪∇u, z⟫`. -/
+/-- The weak line derivative of $`u \in W^{1,p}(\Omega)` in the direction {lean}`z` is
+$`\langle \nabla u, z \rangle`. -/
 theorem W1p.hasWeakLineDerivOn_inner_gradient (U : W1p μ Ω p) (z : E) :
     HasWeakLineDerivOn μ Ω (W1p.value U) (fun x => ⟪W1p.gradient U x, z⟫_ℝ) z := by
   simpa only [innerSL_apply_apply] using (W1p.hasWeakFDerivOn U).hasWeakLineDerivOn z
 
-/-- **Second derivatives of a Sobolev function are symmetric.** If `∂_y u = ⟪∇u, y⟫` has the weak
-derivative `G` in the direction `w`, then `∂_w u` has the weak derivative `G` in the direction
-`y`. -/
+/-- *Second derivatives of a Sobolev function are symmetric.* If
+$`\partial_y u = \langle \nabla u, y \rangle` has the weak derivative {lean}`G` in the direction
+{lean}`w`, then $`\partial_w u` has the weak derivative {lean}`G` in the direction {lean}`y`. -/
 theorem W1p.hasWeakLineDerivOn_inner_gradient_comm {U : W1p μ Ω p} {y w : E} {G : E → ℝ}
     (hG : HasWeakLineDerivOn μ Ω (fun x => ⟪W1p.gradient U x, y⟫_ℝ) G w) :
     HasWeakLineDerivOn μ Ω (fun x => ⟪W1p.gradient U x, w⟫_ℝ) G y :=
   (W1p.hasWeakLineDerivOn_inner_gradient U y).comm hG (W1p.hasWeakLineDerivOn_inner_gradient U w)
 
-/-- **Second derivatives of a Sobolev function are symmetric, through its first derivatives.** If
-`d, d' ∈ W^{1,p}(Ω)` are the weak derivatives of `u` in the directions `y` and `w`, then
-`∂_w d = ∂_y d'` almost everywhere on `Ω`. -/
+/-- *Second derivatives of a Sobolev function are symmetric, through its first derivatives.* If
+$`d, d' \in W^{1,p}(\Omega)` are the weak derivatives of $`u` in the directions {lean}`y` and
+{lean}`w`, then $`\partial_w d = \partial_y d'` almost everywhere on {lean}`Ω`. -/
 theorem W1p.inner_gradient_ae_eq_of_hasWeakLineDerivOn [BorelSpace E] {U d d' : W1p μ Ω p}
     {y w : E}
     (hd : HasWeakLineDerivOn μ Ω (W1p.value U) (W1p.value d) y)
@@ -81,9 +87,9 @@ theorem W1p.inner_gradient_ae_eq_of_hasWeakLineDerivOn [BorelSpace E] {U d d' : 
     ((W1p.hasWeakLineDerivOn_inner_gradient d' y).congr_ae
       (hd'.ae_eq (W1p.hasWeakLineDerivOn_inner_gradient U w)))
 
-/-- **The `Lᵖ` norm of a first weak derivative.** If `D` is the weak derivative of
-`u ∈ W^{1,p}(Ω)` in the direction `y` on an open set `V ⊆ Ω`, then
-`‖D‖_{Lᵖ(V)} ≤ ‖y‖ ‖∇u‖_{Lᵖ(V)}`. -/
+/-- *The $`L^p` norm of a first weak derivative.* If {lean}`D` is the weak derivative of
+$`u \in W^{1,p}(\Omega)` in the direction {lean}`y` on an open set $`V \subseteq \Omega`, then
+$`\|D\|_{L^p(V)} \le \|y\| \|\nabla u\|_{L^p(V)}`. -/
 theorem W1p.toReal_eLpNorm_le_of_hasWeakLineDerivOn [BorelSpace E] {U : W1p μ Ω p} {V : Opens E}
     (hVΩ : (V : Set E) ⊆ Ω) {D : E → ℝ} {y : E}
     (hD : HasWeakLineDerivOn μ V (W1p.value U) D y) :
@@ -95,9 +101,12 @@ theorem W1p.toReal_eLpNorm_le_of_hasWeakLineDerivOn [BorelSpace E] {U : W1p μ �
     (Measure.restrict_mono hVΩ le_rfl)).toReal_eLpNorm_inner_const_le y
 
 open LineDeriv in
-/-- **Symmetric pairing of first derivatives.** For `u ∈ W^{1,p}(Ω)`, a test function `ψ` on `Ω`
-and directions `v`, `w`, `∫ (∂_v ψ) ⟪∇u, w⟫ = ∫ (∂_w ψ) ⟪∇u, v⟫`: integrating by parts, both
-sides are `-∫ (∂_w ∂_v ψ) u`, and derivatives of test functions commute. -/
+/-- *Symmetric pairing of first derivatives.* For $`u \in W^{1,p}(\Omega)`, a test function
+{lean}`ψ` on {lean}`Ω` and directions {lean}`v`, {lean}`w`,
+$`\int (\partial_v \psi) \langle \nabla u, w \rangle = \int (\partial_w \psi) \langle \nabla u, v \rangle`:
+integrating by parts, both sides are $`-\int (\partial_w \partial_v \psi) u`, and derivatives of
+test functions commute.
+-/
 theorem W1p.integral_lineDeriv_smul_inner_gradient_comm (U : W1p μ Ω p) (ψ : 𝓓(Ω, ℝ)) (v w : E) :
     ∫ x, lineDeriv ℝ (ψ : E → ℝ) x v • ⟪W1p.gradient U x, w⟫_ℝ ∂μ =
       ∫ x, lineDeriv ℝ (ψ : E → ℝ) x w • ⟪W1p.gradient U x, v⟫_ℝ ∂μ := by
@@ -112,9 +121,11 @@ theorem W1p.integral_lineDeriv_smul_inner_gradient_comm (U : W1p μ Ω p) (ψ : 
 end OpensMeasurable
 
 open LineDeriv in
-/-- **Symmetric pairing of first weak derivatives.** For `f ∈ W^{1,p}(Ω)`, `g ∈ W^{1,q}_0(Ω)`
-with Hölder conjugate exponents and directions `v`, `w`, `∫_Ω ∂_v f ∂_w g = ∫_Ω ∂_w f ∂_v g`. On the
-whole space every `g ∈ W^{1,q}` qualifies for `q < ∞` (`TauCeti.w1p0Submodule_top_eq_top`). -/
+/-- *Symmetric pairing of first weak derivatives.* For $`f \in W^{1,p}(\Omega)`,
+$`g \in W^{1,q}_0(\Omega)` with Hölder conjugate exponents and directions {lean}`v`, {lean}`w`,
+$`\int_\Omega \partial_v f \, \partial_w g = \int_\Omega \partial_w f \, \partial_v g`. On the whole
+space every $`g \in W^{1,q}` qualifies for $`q < \infty`
+({name (scope := "TauCeti.Analysis.Sobolev.W1p.Density")}`TauCeti.w1p0Submodule_top_eq_top`). -/
 theorem W1p.setIntegral_inner_gradient_mul_inner_gradient_comm [BorelSpace E] {q : ENNReal}
     [Fact (1 ≤ q)] [p.HolderConjugate q] (f : W1p μ Ω p) {g : W1p μ Ω q}
     (hg : g ∈ w1p0Submodule μ Ω q) (v w : E) :

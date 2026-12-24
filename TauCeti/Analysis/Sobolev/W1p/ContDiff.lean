@@ -9,6 +9,9 @@ public import TauCeti.Analysis.Sobolev.W1p.Basic
 import TauCeti.Analysis.Calculus.Gradient
 import TauCeti.Analysis.InnerProductSpace.PiL2
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuously differentiable representatives of Sobolev functions
@@ -18,27 +21,31 @@ determined by integrability of the function and its classical gradient. Converse
 gradient of a Sobolev function agrees almost everywhere with the classical gradient of any
 continuously differentiable representative.
 
-* `TauCeti.W1p.exists_value_gradient_ae_eq_of_contDiffOn`: a `C¹` function on `Ω` with `u` and
-  `∇u` in `Lᵖ(Ω)` is an element of `W^{1,p}(Ω)`.
-* `TauCeti.W1p.gradient_ae_eq_of_contDiffOn`: conversely, the weak gradient of an element of
-  `W^{1,p}(Ω)` with a `C¹` representative is the classical gradient of the representative;
-  `TauCeti.W1p.memLp_fderiv_of_contDiffOn`: in particular its derivative lies in `Lᵖ(Ω)`.
-* `TauCeti.W1p.exists_value_gradient_ae_eq_of_contDiffOn_of_isCompact`: a function of class
-  `C¹` on an open set `U` is an element of `W^{1,p}(Ω)` for every `Ω` inside a compact subset
-  of `U`.
-* `TauCeti.W1p.exists_value_gradient_ae_eq_of_hasFDerivAt_of_continuousOn_closure`: on `Ω` with
-  compact closure, a function differentiable on `Ω` whose value and derivative are continuous on
-  the closure is an element of `W^{1,p}(Ω)`.
-* `TauCeti.W1p.exists_value_gradient_ae_eq_continuousLinearMap`: on a bounded `Ω`, a continuous
-  linear functional is an element of `W^{1,p}(Ω)` whose weak gradient is its dual vector.
-* `TauCeti.W1p.exists_value_gradient_ae_eq_apply`: on a bounded `Ω` in Euclidean space, the
-  coordinate `x ↦ xᵢ` is an element of `W^{1,p}(Ω)` with weak gradient `eᵢ`.
-* `TauCeti.W1p.exists_value_gradient_ae_eq_of_hasCompactSupport`: a compactly supported `C¹`
-  function is an element of `W^{1,p}(E)`, with the `Lᵖ` norms of the function and its gradient.
+* {forward}`TauCeti.W1p.exists_value_gradient_ae_eq_of_contDiffOn`: a $`C^1` function on $`\Omega`
+  with $`u` and $`\nabla u` in $`L^p(\Omega)` is an element of $`W^{1,p}(\Omega)`.
+* {forward}`TauCeti.W1p.gradient_ae_eq_of_contDiffOn`: conversely, the weak gradient of an element
+  of $`W^{1,p}(\Omega)` with a $`C^1` representative is the classical gradient of the
+  representative; {forward}`TauCeti.W1p.memLp_fderiv_of_contDiffOn`: in particular its derivative
+  lies in $`L^p(\Omega)`.
+* {forward}`TauCeti.W1p.exists_value_gradient_ae_eq_of_contDiffOn_of_isCompact`: a function of class
+  $`C^1` on an open set $`U` is an element of $`W^{1,p}(\Omega)` for every $`\Omega` inside a
+  compact subset of $`U`.
+* {forward}`TauCeti.W1p.exists_value_gradient_ae_eq_of_hasFDerivAt_of_continuousOn_closure`: on
+  $`\Omega` with compact closure, a function differentiable on $`\Omega` whose value and derivative
+  are continuous on the closure is an element of $`W^{1,p}(\Omega)`.
+* {forward}`TauCeti.W1p.exists_value_gradient_ae_eq_continuousLinearMap`: on a bounded $`\Omega`, a
+  continuous linear functional is an element of $`W^{1,p}(\Omega)` whose weak gradient is its dual
+  vector.
+* {forward}`TauCeti.W1p.exists_value_gradient_ae_eq_apply`: on a bounded $`\Omega` in Euclidean
+  space, the coordinate $`x \mapsto x_i` is an element of $`W^{1,p}(\Omega)` with weak gradient
+  $`e_i`.
+* {forward}`TauCeti.W1p.exists_value_gradient_ae_eq_of_hasCompactSupport`: a compactly supported
+  $`C^1` function is an element of $`W^{1,p}(E)`, with the $`L^p` norms of the function and its
+  gradient.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, Chapter 5, §5.2.
+* L. C. Evans, _Partial Differential Equations_, Chapter 5, §5.2.
 -/
 
 public section
@@ -56,10 +63,10 @@ section
 variable [BorelSpace E] [mu.IsAddHaarMeasure] [FiniteDimensional ℝ E]
 
 open scoped Gradient in
-/-- **A `C¹` function with integrable gradient is a Sobolev function.** If `u` is `C¹` on the open
-set `Ω` and both `u` and its classical gradient `∇u` lie in `Lᵖ(Ω)`, then `u` is represented by an
-element of `W^{1,p}(Ω)` whose weak gradient is `∇u`. Nothing is assumed about `u` at the boundary
-of `Ω`. -/
+/-- *A $`C^1` function with integrable gradient is a Sobolev function.* If {lean}`u` is $`C^1` on
+the open set $`\Omega` and both {lean}`u` and its classical gradient $`\nabla u` lie in
+$`L^p(\Omega)`, then {lean}`u` is represented by an element of $`W^{1,p}(\Omega)` whose weak
+gradient is $`\nabla u`. Nothing is assumed about {lean}`u` at the boundary of $`\Omega`. -/
 theorem W1p.exists_value_gradient_ae_eq_of_contDiffOn {u : E → ℝ} (hu : ContDiffOn ℝ 1 u Omega)
     (hv : MemLp u p (mu.restrict Omega)) (hg : MemLp (∇ u) p (mu.restrict Omega)) :
     ∃ U : W1p mu Omega p, W1p.value U =ᵐ[mu.restrict Omega] u ∧
@@ -75,9 +82,10 @@ theorem W1p.exists_value_gradient_ae_eq_of_contDiffOn {u : E → ℝ} (hu : Cont
     exact hg.coeFn_toLp
 
 open scoped Gradient in
-/-- **The weak gradient of a `C¹` representative is its classical gradient.** If the value of
-`u ∈ W^{1,p}(Ω)` agrees almost everywhere on `Ω` with a function `v` that is `C¹` on `Ω`, then the
-weak gradient of `u` is `∇v` almost everywhere on `Ω`. In particular `∇v ∈ Lᵖ(Ω)`. -/
+/-- *The weak gradient of a $`C^1` representative is its classical gradient.* If the value of
+$`u \in W^{1,p}(\Omega)` agrees almost everywhere on $`\Omega` with a function {lean}`v` that is
+$`C^1` on $`\Omega`, then the weak gradient of {lean}`u` is $`\nabla v` almost everywhere on
+$`\Omega`. In particular $`\nabla v \in L^p(\Omega)`. -/
 theorem W1p.gradient_ae_eq_of_contDiffOn (u : W1p mu Omega p) {v : E → ℝ}
     (hv : ContDiffOn ℝ 1 v Omega) (huv : W1p.value u =ᵐ[mu.restrict Omega] v) :
     W1p.gradient u =ᵐ[mu.restrict Omega] ∇ v := by
@@ -87,8 +95,9 @@ theorem W1p.gradient_ae_eq_of_contDiffOn (u : W1p mu Omega p) {v : E → ℝ}
   exact innerSL_inj.mp hx
 
 open scoped Gradient in
-/-- **A `C¹` representative has an `Lᵖ` derivative.** If the value of `u ∈ W^{1,p}(Ω)` agrees
-almost everywhere on `Ω` with a function `v` that is `C¹` on `Ω`, then `Dv ∈ Lᵖ(Ω)`. -/
+/-- *A $`C^1` representative has an $`L^p` derivative.* If the value of $`u \in W^{1,p}(\Omega)`
+agrees almost everywhere on $`\Omega` with a function {lean}`v` that is $`C^1` on $`\Omega`, then
+$`Dv \in L^p(\Omega)`. -/
 theorem W1p.memLp_fderiv_of_contDiffOn (u : W1p mu Omega p) {v : E → ℝ}
     (hv : ContDiffOn ℝ 1 v Omega) (huv : W1p.value u =ᵐ[mu.restrict Omega] v) :
     MemLp (fderiv ℝ v) p (mu.restrict Omega) :=
@@ -97,9 +106,10 @@ theorem W1p.memLp_fderiv_of_contDiffOn (u : W1p mu Omega p) {v : E → ℝ}
     (ae_of_all _ fun _ ↦ toDual_gradient)
 
 open scoped Gradient in
-/-- **A `C¹` function is a Sobolev function on compactly contained subdomains.** If `u` is `C¹`
-on an open set `U` and `Ω` lies in a compact subset `K` of `U`, then `u` is represented by an
-element of `W^{1,p}(Ω)` whose weak gradient is the classical gradient `∇u`. -/
+/-- *A $`C^1` function is a Sobolev function on compactly contained subdomains.* If {lean}`u` is
+$`C^1` on an open set {lean}`U` and $`\Omega` lies in a compact subset {lean}`K` of {lean}`U`, then
+{lean}`u` is represented by an element of $`W^{1,p}(\Omega)` whose weak gradient is the classical
+gradient $`\nabla u`. -/
 theorem W1p.exists_value_gradient_ae_eq_of_contDiffOn_of_isCompact {u : E → ℝ} {U K : Set E}
     (hU : IsOpen U) (hu : ContDiffOn ℝ 1 u U) (hK : IsCompact K) (hΩK : (Omega : Set E) ⊆ K)
     (hKU : K ⊆ U) :
@@ -114,10 +124,10 @@ theorem W1p.exists_value_gradient_ae_eq_of_contDiffOn_of_isCompact {u : E → �
     ((hgrad.mono hKU).memLp_restrict_of_subset_isCompact hK Omega.isOpen.measurableSet hΩK p)
 
 open scoped Gradient in
-/-- **A function `C¹` up to the boundary is a Sobolev function.** If `Ω` has compact closure, `u`
-has derivative `du x` at every point of `Ω`, and `u` and `du` are continuous on the closure of `Ω`,
-then `u` is represented by an element of `W^{1,p}(Ω)` whose weak gradient is the classical
-gradient `∇u`. -/
+/-- *A function $`C^1` up to the boundary is a Sobolev function.* If $`\Omega` has compact closure,
+{lean}`u` has derivative $`\operatorname{du}(x)` at every point of $`\Omega`, and {lean}`u` and
+{lean}`du` are continuous on the closure of $`\Omega`, then {lean}`u` is represented by an element
+of $`W^{1,p}(\Omega)` whose weak gradient is the classical gradient $`\nabla u`. -/
 theorem W1p.exists_value_gradient_ae_eq_of_hasFDerivAt_of_continuousOn_closure {u : E → ℝ}
     {du : E → E →L[ℝ] ℝ} (hΩ : IsCompact (closure (Omega : Set E)))
     (hu : ContinuousOn u (closure Omega)) (hdu : ContinuousOn du (closure Omega))
@@ -142,9 +152,9 @@ theorem W1p.exists_value_gradient_ae_eq_of_hasFDerivAt_of_continuousOn_closure {
     (hu.memLp_restrict_of_subset_isCompact hΩ Omega.isOpen.measurableSet subset_closure p) hgrad
 
 open scoped Gradient in
-/-- **A continuous linear functional is a Sobolev function on a bounded domain.** If `Ω` is
-bounded, then `ℓ : E →L[ℝ] ℝ` is represented by an element of `W^{1,p}(Ω)` whose weak gradient is
-the constant vector `(InnerProductSpace.toDual ℝ E).symm ℓ` dual to `ℓ`. -/
+/-- *A continuous linear functional is a Sobolev function on a bounded domain.* If $`\Omega` is
+bounded, then {lean}`ℓ : E →L[ℝ] ℝ` is represented by an element of $`W^{1,p}(\Omega)` whose weak
+gradient is the constant vector {lean}`(InnerProductSpace.toDual ℝ E).symm ℓ` dual to {lean}`ℓ`. -/
 theorem W1p.exists_value_gradient_ae_eq_continuousLinearMap
     (hΩ : Bornology.IsBounded (Omega : Set E)) (ℓ : StrongDual ℝ E) :
     ∃ v : W1p mu Omega p, W1p.value v =ᵐ[mu.restrict Omega] ℓ ∧
@@ -155,9 +165,10 @@ theorem W1p.exists_value_gradient_ae_eq_continuousLinearMap
     ℓ.contDiff.contDiffOn hΩ.isCompact_closure subset_closure (Set.subset_univ _)
 
 open scoped Gradient in
-/-- **A compactly supported `C¹` function is a Sobolev function on the whole space.** It is
-represented by an element of `W^{1,p}(E)` whose weak gradient is the classical gradient `∇u`, and
-whose value and gradient components have the `Lᵖ` norms of `u` and of `∇u`. -/
+/-- *A compactly supported $`C^1` function is a Sobolev function on the whole space.* It is
+represented by an element of $`W^{1,p}(E)` whose weak gradient is the classical gradient
+$`\nabla u`, and whose value and gradient components have the $`L^p` norms of {lean}`u` and of
+$`\nabla u`. -/
 theorem W1p.exists_value_gradient_ae_eq_of_hasCompactSupport {u : E → ℝ} (hu : ContDiff ℝ 1 u)
     (hus : HasCompactSupport u) :
     ∃ v : W1p mu ⊤ p, W1p.value v =ᵐ[mu] u ∧ W1p.gradient v =ᵐ[mu] ∇ u ∧
@@ -177,9 +188,9 @@ section Coordinate
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {mu : Measure (EuclideanSpace ℝ ι)}
   [mu.IsAddHaarMeasure] {Omega : Opens (EuclideanSpace ℝ ι)}
 
-/-- **A coordinate function is a Sobolev function on a bounded domain.** If `Ω` is a bounded
-subset of `EuclideanSpace ℝ ι`, then the coordinate `x ↦ xᵢ` is represented by an element of
-`W^{1,p}(Ω)` whose weak gradient is the constant basis vector `eᵢ`. -/
+/-- *A coordinate function is a Sobolev function on a bounded domain.* If $`\Omega` is a bounded
+subset of {lean}`EuclideanSpace ℝ ι`, then the coordinate $`x \mapsto x_i` is represented by an
+element of $`W^{1,p}(\Omega)` whose weak gradient is the constant basis vector $`e_i`. -/
 theorem W1p.exists_value_gradient_ae_eq_apply
     (hΩ : Bornology.IsBounded (Omega : Set (EuclideanSpace ℝ ι))) (i : ι) :
     ∃ v : W1p mu Omega p, W1p.value v =ᵐ[mu.restrict Omega] (fun x => x i) ∧

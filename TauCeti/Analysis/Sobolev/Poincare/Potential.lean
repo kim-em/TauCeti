@@ -18,49 +18,56 @@ import TauCeti.MeasureTheory.Integral.Average
 import TauCeti.MeasureTheory.Integral.Dilation
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import TauCeti.MeasureTheory.Measure.OpenPos
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Potential estimates for `C¹` functions
+# Potential estimates for $`C^1` functions
 
-This file proves the pointwise estimate that controls the oscillation of a `C¹` function about
-its mean by a Riesz potential of its derivative. Let `Ω` be an open subset of a finite-dimensional
-real normed space `E` of dimension `n`, star-convex about `x` and contained in `closedBall x D`,
-let `μ` be an additive Haar measure, and let `u` be `C¹` on `Ω`. Then
+This file proves the pointwise estimate that controls the oscillation of a $`C^1` function about its
+mean by a Riesz potential of its derivative. Let $`\Omega` be an open subset of a finite-dimensional
+real normed space $`E` of dimension $`n`, star-convex about $`x` and contained in
+$`\operatorname{closedBall}(x, D)`, let $`\mu` be an additive Haar measure, and let $`u` be $`C^1`
+on $`\Omega`. Then
 
-`∫⁻ y in Ω, ‖u x - u y‖ₑ ∂μ ≤ D ^ n / n * ∫⁻ y in Ω, ‖Du y‖ₑ * ‖x - y‖ₑ ^ (1 - n) ∂μ`,
+$`\int_{\Omega} \|u(x) - u(y)\| \, d\mu(y) \le \frac{D^n}{n} \int_{\Omega} \|Du(y)\| \, \|x - y\|^{1 - n} \, d\mu(y)`,
 
-and consequently, for every `S ⊆ Ω` of positive measure,
+and consequently, for every $`S \subseteq \Omega` of positive measure,
 
-`‖u x - ⨍ y in S, u y ∂μ‖ₑ ≤ D ^ n / (n μ(S)) * ∫⁻ y in Ω, ‖Du y‖ₑ * ‖x - y‖ₑ ^ (1 - n) ∂μ`.
+$`\left\|u(x) - \frac{1}{\mu(S)} \int_{S} u(y) \, d\mu(y)\right\| \le \frac{D^n}{n \mu(S)} \int_{\Omega} \|Du(y)\| \, \|x - y\|^{1 - n} \, d\mu(y)`.
 
-For a bounded convex open `Ω` and `x ∈ Ω` one may take `D = diam Ω`; this is
-Gilbarg–Trudinger, Lemma 7.16. Integrating the right-hand side in `x` and bounding the Riesz
-potential `y ↦ ‖x - y‖ ^ (1 - n)` in `Lᵖ` yields the Poincaré–Wirtinger inequality.
+For a bounded convex open $`\Omega` and $`x \in \Omega` one may take
+$`D = \operatorname{diam} \Omega`; this is Gilbarg–Trudinger, Lemma 7.16. Integrating the right-hand
+side in $`x` and bounding the Riesz potential $`y \mapsto \|x - y\|^{1 - n}` in $`L^p` yields the
+Poincaré–Wirtinger inequality.
 
-For a `C¹` function `u` with compact support, restricting the integrated oscillation bound on
-`ball x D` to a shell `ρ < ‖y - x‖ < D` outside the support, where `u` vanishes, and letting
-`D → ∞` gives the pointwise bound `‖u x‖ ≤ (n ω)⁻¹ ∫ ‖Du y‖ ‖x - y‖ ^ (1 - n) dy` with
-`ω = μ(B(0, 1))`, which is Gilbarg–Trudinger, Lemma 7.14. Combined with the `Lᵖ` bounds for
-Riesz potentials, it yields Sobolev inequalities for compactly supported functions.
+For a $`C^1` function $`u` with compact support, restricting the integrated oscillation bound on
+$`\operatorname{ball}(x, D)` to a shell $`\rho < \|y - x\| < D` outside the support, where $`u`
+vanishes, and letting $`D \to \infty` gives the pointwise bound
+$`\|u(x)\| \le (n \omega)^{-1} \int \|Du(y)\| \, \|x - y\|^{1 - n} \, dy` with
+$`\omega = \mu(B(0, 1))`, which is Gilbarg–Trudinger, Lemma 7.14. Combined with the $`L^p` bounds
+for Riesz potentials, it yields Sobolev inequalities for compactly supported functions.
 
 The statements use lower Lebesgue integrals, so no integrability of the derivative or of the
 kernel is assumed.
 
 ## Main declarations
 
-* `TauCeti.setLIntegral_closedBall_lintegral_segment_le`: integrating a function along the
-  segments from `x` to the points of `closedBall x D` gives at most `D ^ n / n` times its Riesz
-  potential at `x`.
-* `TauCeti.setLIntegral_enorm_sub_le_of_starConvex`: the integrated oscillation bound.
-* `TauCeti.enorm_sub_setAverage_le_of_starConvex`: the bound on the deviation from the mean over
-  any subset of positive measure.
-* `TauCeti.enorm_sub_setAverage_le_of_convex`: the form for convex sets with `D = diam Ω`.
-* `TauCeti.enorm_le_lintegral_enorm_fderiv_mul_enorm_sub_rpow`: the pointwise potential bound for
-  compactly supported functions.
+* {forward}`TauCeti.setLIntegral_closedBall_lintegral_segment_le`: integrating a function along the
+  segments from $`x` to the points of $`\operatorname{closedBall}(x, D)` gives at most $`D^n / n`
+  times its Riesz potential at $`x`.
+* {forward}`TauCeti.setLIntegral_enorm_sub_le_of_starConvex`: the integrated oscillation bound.
+* {forward}`TauCeti.enorm_sub_setAverage_le_of_starConvex`: the bound on the deviation from the mean
+  over any subset of positive measure.
+* {forward}`TauCeti.enorm_sub_setAverage_le_of_convex`: the form for convex sets with
+  $`D = \operatorname{diam} \Omega`.
+* {forward}`TauCeti.enorm_le_lintegral_enorm_fderiv_mul_enorm_sub_rpow`: the pointwise potential
+  bound for compactly supported functions.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Lemmas 7.14 and 7.16.
 -/
 
@@ -77,9 +84,9 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup F] [NormedSpace ℝ F]
   {μ : Measure E} [μ.IsAddHaarMeasure] {u : E → F} {Ω S : Set E} {x : E} {D : ℝ}
 
-/-- The substitution `w = x + t • (y - x)`, of Jacobian `t ^ n`, in the integral over
-`y ∈ closedBall x D` of `g` at the point of parameter `t` on the segment from `x` to `y`,
-weighted by the length of the segment. -/
+/-- The substitution $`w = x + t \cdot (y - x)`, of Jacobian $`t^n`, in the integral over
+$`y \in \operatorname{closedBall}(x, D)` of {lean}`g` at the point of parameter {lean}`t` on the
+segment from {lean}`x` to $`y`, weighted by the length of the segment. -/
 theorem lintegral_comp_add_smul_sub_mul_ite (μ : Measure E) [μ.IsAddHaarMeasure]
     (g : E → ℝ≥0∞) (x : E) (D : ℝ) {t : ℝ} (ht : 0 < t) :
     ∫⁻ y, g (x + t • (y - x)) * (if ‖x - y‖ ≤ D then ENNReal.ofReal ‖x - y‖ else 0) ∂μ =
@@ -118,10 +125,10 @@ theorem lintegral_comp_add_smul_sub_mul_ite (μ : Measure E) [μ.IsAddHaarMeasur
       rw [abs_of_nonneg (by positivity), Real.rpow_sub ht, Real.rpow_neg ht.le,
         Real.rpow_natCast, Real.rpow_one, div_eq_mul_inv, mul_comm]
 
-/-- **Averaging along segments produces the Riesz potential.** Integrating a function `g` along
-the segments from `x` to the points `y` of `closedBall x D`, weighted by their lengths, gives at
-most `D ^ n / n` times the Riesz potential `∫ w, g w * ‖x - w‖ ^ (1 - n)`, where `n` is the
-dimension of the space. -/
+/-- *Averaging along segments produces the Riesz potential.* Integrating a function {lean}`g` along
+the segments from {lean}`x` to the points $`y` of {lean}`closedBall x D`, weighted by their lengths,
+gives at most $`D^n / n` times the Riesz potential $`\int g(w) \, \|x - w\|^{1 - n} \, dw`, where
+$`n` is the dimension of the space. -/
 theorem setLIntegral_closedBall_lintegral_segment_le {g : E → ℝ≥0∞}
     (hg : Measurable g) (x : E) (D : ℝ) :
     ∫⁻ y in closedBall x D, (∫⁻ t in Ioc (0 : ℝ) 1, g (x + t • (y - x))) * ‖x - y‖ₑ ∂μ ≤
@@ -179,10 +186,10 @@ theorem setLIntegral_closedBall_lintegral_segment_le {g : E → ℝ≥0∞}
             (Nat.cast_pos.2 hn) (g w) (norm_nonneg (x - w)) D
     _ = _ := lintegral_const_mul' _ _ ENNReal.ofReal_ne_top
 
-/-- **The integrated oscillation bound.** If `u` is `C¹` on an open set `Ω` which is star-convex
-about `x` and contained in `closedBall x D`, then the integral over `Ω` of `‖u x - u y‖` is
-bounded by `D ^ n / n` times the Riesz potential at `x` of the norm of the derivative of `u`,
-where `n` is the dimension of the space. -/
+/-- *The integrated oscillation bound.* If {lean}`u` is $`C^1` on an open set {lean}`Ω` which is
+star-convex about {lean}`x` and contained in {lean}`closedBall x D`, then the integral over
+{lean}`Ω` of $`\|u x - u y\|` is bounded by $`D^n / n` times the Riesz potential at {lean}`x` of the
+norm of the derivative of {lean}`u`, where $`n` is the dimension of the space. -/
 theorem setLIntegral_enorm_sub_le_of_starConvex (hΩ : IsOpen Ω) (hu : ContDiffOn ℝ 1 u Ω)
     (hx : StarConvex ℝ x Ω) (hD : Ω ⊆ closedBall x D) :
     ∫⁻ y in Ω, ‖u x - u y‖ₑ ∂μ ≤
@@ -220,11 +227,11 @@ theorem setLIntegral_enorm_sub_le_of_starConvex (hΩ : IsOpen Ω) (hu : ContDiff
       rw [← lintegral_indicator hΩ.measurableSet]
       simp only [g, indicator_mul_left]
 
-/-- **The potential estimate for the mean.** If `u` is `C¹` on an open set `Ω` which is
-star-convex about `x` and contained in `closedBall x D`, then for every `S ⊆ Ω` of positive
-measure the deviation of `u x` from the mean of `u` over `S` is bounded by `D ^ n / (n μ(S))`
-times the Riesz potential at `x` of the norm of the derivative of `u`, where `n` is the dimension
-of the space. -/
+/-- *The potential estimate for the mean.* If {lean}`u` is $`C^1` on an open set {lean}`Ω` which is
+star-convex about {lean}`x` and contained in {lean}`closedBall x D`, then for every
+$`S \subseteq \Omega` of positive measure the deviation of {lean}`u x` from the mean of {lean}`u`
+over {lean}`S` is bounded by $`D^n / (n \mu(S))` times the Riesz potential at {lean}`x` of the norm
+of the derivative of {lean}`u`, where $`n` is the dimension of the space. -/
 theorem enorm_sub_setAverage_le_of_starConvex [CompleteSpace F] (hΩ : IsOpen Ω)
     (hu : ContDiffOn ℝ 1 u Ω) (hx : StarConvex ℝ x Ω) (hD : Ω ⊆ closedBall x D) (hS : S ⊆ Ω)
     (hS₀ : μ S ≠ 0) :
@@ -245,10 +252,11 @@ theorem enorm_sub_setAverage_le_of_starConvex [CompleteSpace F] (hΩ : IsOpen Ω
     _ ≤ (μ S)⁻¹ * ∫⁻ y in Ω, ‖u x - u y‖ₑ ∂μ := by gcongr
     _ ≤ _ := by gcongr
 
-/-- **Gilbarg–Trudinger, Lemma 7.16.** If `u` is `C¹` on a bounded convex open set `Ω` and
-`x ∈ Ω`, then for every `S ⊆ Ω` of positive measure the deviation of `u x` from the mean of `u`
-over `S` is bounded by `(diam Ω) ^ n / (n μ(S))` times the Riesz potential at `x` of the norm of
-the derivative of `u`, where `n` is the dimension of the space. -/
+/-- *Gilbarg–Trudinger, Lemma 7.16.* If {lean}`u` is $`C^1` on a bounded convex open set {lean}`Ω`
+and $`x \in \Omega`, then for every $`S \subseteq \Omega` of positive measure the deviation of
+{lean}`u x` from the mean of {lean}`u` over {lean}`S` is bounded by
+$`(\operatorname{diam} \Omega)^n / (n \mu(S))` times the Riesz potential at {lean}`x` of the norm of
+the derivative of {lean}`u`, where $`n` is the dimension of the space. -/
 theorem enorm_sub_setAverage_le_of_convex [CompleteSpace F] (hΩ : IsOpen Ω) (hΩc : Convex ℝ Ω)
     (hb : Bornology.IsBounded Ω) (hu : ContDiffOn ℝ 1 u Ω) (hx : x ∈ Ω) (hS : S ⊆ Ω)
     (hS₀ : μ S ≠ 0) :
@@ -258,12 +266,12 @@ theorem enorm_sub_setAverage_le_of_convex [CompleteSpace F] (hΩ : IsOpen Ω) (h
   enorm_sub_setAverage_le_of_starConvex hΩ hu (hΩc.starConvex hx)
     (fun _ hy => mem_closedBall.2 (dist_le_diam_of_mem hb hy hx)) hS hS₀
 
-/-- **The potential estimate for compactly supported functions** (Gilbarg–Trudinger,
-Lemma 7.14). If `u` is `C¹` with compact support, then at every point `x`,
+/-- *The potential estimate for compactly supported functions* (Gilbarg–Trudinger,
+Lemma 7.14). If {lean}`u` is $`C^1` with compact support, then at every point {lean}`x`,
 
-`‖u x‖ ≤ (n ω)⁻¹ ∫ ‖Du y‖ ‖x - y‖ ^ (1 - n) dy`,
+$`\|u(x)\| \le (n \omega)^{-1} \int \|Du(y)\| \, \|x - y\|^{1 - n} \, dy`,
 
-where `n ≥ 1` is the dimension of the space and `ω = μ(B(0, 1))`. -/
+where $`n \ge 1` is the dimension of the space and $`\omega = \mu(B(0, 1))`. -/
 theorem enorm_le_lintegral_enorm_fderiv_mul_enorm_sub_rpow [Nontrivial E] (hu : ContDiff ℝ 1 u)
     (h2u : HasCompactSupport u) (x : E) :
     ‖u x‖ₑ ≤ ENNReal.ofReal ((finrank ℝ E * μ.real (ball 0 1))⁻¹) *

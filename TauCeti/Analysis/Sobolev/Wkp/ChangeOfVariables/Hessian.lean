@@ -17,77 +17,90 @@ import TauCeti.Analysis.Sobolev.Wkp.ClosedGraph
 import TauCeti.MeasureTheory.Function.Jacobian
 import TauCeti.Topology.EMetricSpace.Lipschitz
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The weak Hessian under a change of variables with Lipschitz derivative
 
-Let `Φ` be a change of variables of order one from an open set `U` into an open set `V`
-(`TauCeti.Wkp.IsChangeOfVariables 1`): `C¹`, injective on `U`, mapping `U` into `V`, with
-`‖DΦ‖ ≤ L` and `|det DΦ| ≥ c > 0` on `U`. Let `1 ≤ p < ∞` and `u ∈ W^{2,p}(V)`. Precomposition
-with `Φ` keeps `u ∘ Φ` in `W^{1,p}(U)`, with weak gradient `DΦ† ∇u(Φ ·)`. This file shows that
-`u ∘ Φ` keeps its second weak derivatives as soon as `DΦ` is Lipschitz on `U`, with no second
-classical derivative of `Φ`:
+Let $`\Phi` be a change of variables of order one from an open set $`U` into an open set $`V`
+({name}`TauCeti.Wkp.IsChangeOfVariables` with order $`1`): $`C^1`, injective on $`U`, mapping $`U`
+into $`V`, with $`\|D\Phi\| \le L` and $`|\det D\Phi| \ge c > 0` on $`U`. Let $`1 \le p < \infty`
+and $`u \in W^{2,p}(V)`. Precomposition with $`\Phi` keeps $`u \circ \Phi` in $`W^{1,p}(U)`, with
+weak gradient $`D\Phi^\dagger \nabla u(\Phi \cdot)`. This file shows that $`u \circ \Phi` keeps its
+second weak derivatives as soon as $`D\Phi` is Lipschitz on $`U`, with no second classical
+derivative of $`\Phi`:
 
-* if `DΦ` is `M`-Lipschitz on `U`, that is `Φ` is of class `C^{1,1}`, then `u ∘ Φ ∈ W^{2,p}(U)`, and
-  precomposition with `Φ` is a bounded operator `W^{2,p}(V) →L[ℝ] W^{2,p}(U)`
-  (`TauCeti.Wkp.compOfLipschitzFDerivL`);
-* if `DΦ` is locally Lipschitz on `U`, then the weak Hessian of every element of `W^{2,p}(U)` whose
-  value is `u ∘ Φ` is given by the chain rule
+* if $`D\Phi` is $`M`-Lipschitz on $`U`, that is $`\Phi` is of class $`C^{1,1}`, then
+  $`u \circ \Phi \in W^{2,p}(U)`, and precomposition with $`\Phi` is a bounded operator from
+  $`W^{2,p}(V)` to $`W^{2,p}(U)`, continuous and $`\mathbb{R}`-linear
+  ({forward}`TauCeti.Wkp.compOfLipschitzFDerivL`);
+* if $`D\Phi` is locally Lipschitz on $`U`, then the weak Hessian of every element of $`W^{2,p}(U)`
+  whose value is $`u \circ \Phi` is given by the chain rule
 
-  `⟪D²(u ∘ Φ)(x) f, g⟫ = ⟪D²u(Φ x) (DΦ(x) f), DΦ(x) g⟫ + ⟪∇u(Φ x), D²Φ(x) f g⟫`
+  $`\langle D^2(u \circ \Phi)(x) f, g\rangle = \langle D^2u(\Phi(x)) (D\Phi(x) f), D\Phi(x) g\rangle + \langle \nabla u(\Phi(x)), D^2\Phi(x) f g\rangle`
 
-  for almost every `x ∈ U` (`TauCeti.Wkp.inner_iteratedGradient_ae_of_firstOrder_eq_w1pCompL`).
-  Here `D²Φ(x) = fderiv ℝ (fderiv ℝ Φ) x` is the classical derivative of `DΦ`, which exists at
-  almost every point of `U` by Rademacher's theorem, and is bounded by `M` when `DΦ` is
-  `M`-Lipschitz.
+  for almost every $`x \in U`
+  ({forward}`TauCeti.Wkp.inner_iteratedGradient_ae_of_firstOrder_eq_w1pCompL`). Here
+  $`D^2\Phi(x) = \operatorname{fderiv}(\mathbb{R}, \operatorname{fderiv}(\mathbb{R}, \Phi), x)` is
+  the classical derivative of $`D\Phi`, which exists at almost every point of $`U` by Rademacher's
+  theorem, and is bounded by $`M` when $`D\Phi` is $`M`-Lipschitz.
 
-A change of variables of order two has a `C¹`, hence locally Lipschitz, derivative, so the chain
-rule for the weak Hessian along it (`TauCeti.Wkp.inner_iteratedGradient_compL_ae`) is a special
-case. Changes of variables of class `C^{1,1}` are the ones that flatten the boundary of a domain
-of class `C^{1,1}`, the boundary regularity of the global `W^{2,p}` theory of the Dirichlet
+A change of variables of order two has a $`C^1`, hence locally Lipschitz, derivative, so the chain
+rule for the weak Hessian along it ({forward}`TauCeti.Wkp.inner_iteratedGradient_compL_ae`) is a
+special case. Changes of variables of class $`C^{1,1}` are the ones that flatten the boundary of a
+domain of class $`C^{1,1}`, the boundary regularity of the global $`W^{2,p}` theory of the Dirichlet
 problem (Gilbarg–Trudinger, Theorem 9.15).
 
 ## The argument
 
-In an orthonormal basis `(bᵢ)`, each component of the weak gradient of `u ∘ Φ` is
-`⟪DΦ† ∇u(Φ ·), c₀⟫ = ∑ᵢ ⟪bᵢ, DΦ c₀⟫ ⟪∇u(Φ ·), bᵢ⟫`. The functions `⟪∇u(Φ ·), bᵢ⟫` lie in
-`W^{1,p}(U)` by the first-order change of variables, and the coefficients `⟪bᵢ, DΦ c₀⟫` are
-locally Lipschitz, so the Leibniz rule with a locally Lipschitz factor
-(`TauCeti.HasWeakLineDerivOn.locallyLipschitzOn_smul`) differentiates the sum weakly; at the
-points where `DΦ` is differentiable, the directional derivative of the coefficient is
-`⟪bᵢ, D²Φ f c₀⟫`. When `DΦ` is `M`-Lipschitz, these derivatives are bounded by `M`, so they are in
-`Lᵖ(U)`, and the components of the weak gradient lie in `W^{1,p}(U)`; this places `u ∘ Φ` in
-`W^{2,p}(U)` (`TauCeti.W1p.exists_lowerOrder_eq_of_forall_hasWeakLineDerivOn`). Uniqueness of weak
-derivatives identifies the weak Hessian. Boundedness of the operator is the closed graph
-theorem (`TauCeti.Wkp.exists_norm_le_of_forall_exists_value_ae_eq`).
+In an orthonormal basis $`(b_i)`, each component of the weak gradient of $`u \circ \Phi` is
+$`\langle D\Phi^\dagger \nabla u(\Phi \cdot), c_0\rangle = \sum_i \langle b_i, D\Phi c_0\rangle \langle \nabla u(\Phi \cdot), b_i\rangle`.
+The functions $`\langle \nabla u(\Phi \cdot), b_i\rangle` lie in $`W^{1,p}(U)` by the first-order
+change of variables, and the coefficients $`\langle b_i, D\Phi c_0\rangle` are locally Lipschitz, so
+the Leibniz rule with a locally Lipschitz factor
+({name}`TauCeti.HasWeakLineDerivOn.locallyLipschitzOn_smul`) differentiates the sum weakly; at the
+points where $`D\Phi` is differentiable, the directional derivative of the coefficient is
+$`\langle b_i, D^2\Phi f c_0\rangle`. When $`D\Phi` is $`M`-Lipschitz, these derivatives are bounded
+by $`M`, so they are in $`L^p(U)`, and the components of the weak gradient lie in $`W^{1,p}(U)`;
+this places $`u \circ \Phi` in $`W^{2,p}(U)`
+({name}`TauCeti.W1p.exists_lowerOrder_eq_of_forall_hasWeakLineDerivOn`). Uniqueness of weak
+derivatives identifies the weak Hessian. Boundedness of the operator is the closed graph theorem
+({name}`TauCeti.Wkp.exists_norm_le_of_forall_exists_value_ae_eq`).
 
 ## Main declarations
 
-* `TauCeti.Wkp.inner_iteratedGradient_ae_of_firstOrder_eq_w1pCompL`: the chain rule for the weak
-  Hessian along a change of variables with locally Lipschitz derivative.
-* `TauCeti.Wkp.inner_iteratedGradient_compL_ae`: its case of a change of variables of order two.
-* `TauCeti.Wkp.exists_holderOnWith_gradient_firstOrder_compL`: along a change of variables with
-  Hölder derivative, if the weak gradient of `u` has a Hölder representative `P`, then the weak
-  gradient of `u ∘ Φ` agrees almost everywhere with the field `DΦ† P(Φ ·)`, which is Hölder.
-* `TauCeti.Wkp.exists_holderOnWith_iteratedGradient_compL`: along a change of variables of order
-  two with Hölder derivatives, if the weak Hessian and weak gradient of `u` have Hölder
-  representatives `G` and `P`, then the weak Hessian of `u ∘ Φ` agrees almost everywhere with the
-  field `DΦ† ∘ G(Φ ·) ∘ DΦ + (h ↦ (D²Φ h)† P(Φ ·))`, which is Hölder on any bounded set.
-* `TauCeti.Wkp.compOfLipschitzFDerivL`: precomposition with a change of variables of class
-  `C^{1,1}` as a bounded operator on `W^{2,p}`, with
-  `TauCeti.Wkp.firstOrder_compOfLipschitzFDerivL`, `TauCeti.Wkp.value_compOfLipschitzFDerivL_ae`,
-  `TauCeti.Wkp.compOfLipschitzFDerivL_eq_iff`, the chain rules
-  `TauCeti.Wkp.gradient_firstOrder_compOfLipschitzFDerivL_ae` and
-  `TauCeti.Wkp.inner_iteratedGradient_compOfLipschitzFDerivL_ae`, and the inverse
-  `TauCeti.Wkp.compOfLipschitzFDerivL_compOfLipschitzFDerivL_of_rightInvOn`.
-* `TauCeti.Wkp.compOfLipschitzFDerivL_eq_compL`: for a change of variables of order two it is
-  `TauCeti.Wkp.compL`.
+* {forward}`TauCeti.Wkp.inner_iteratedGradient_ae_of_firstOrder_eq_w1pCompL`: the chain rule for the
+  weak Hessian along a change of variables with locally Lipschitz derivative.
+* {forward}`TauCeti.Wkp.inner_iteratedGradient_compL_ae`: its case of a change of variables of order
+  two.
+* {forward}`TauCeti.Wkp.exists_holderOnWith_gradient_firstOrder_compL`: along a change of variables
+  with Hölder derivative, if the weak gradient of $`u` has a Hölder representative $`P`, then the
+  weak gradient of $`u \circ \Phi` agrees almost everywhere with the field
+  $`D\Phi^\dagger P(\Phi \cdot)`, which is Hölder.
+* {forward}`TauCeti.Wkp.exists_holderOnWith_iteratedGradient_compL`: along a change of variables of
+  order two with Hölder derivatives, if the weak Hessian and weak gradient of $`u` have Hölder
+  representatives $`G` and $`P`, then the weak Hessian of $`u \circ \Phi` agrees almost everywhere
+  with the field
+  $`D\Phi^\dagger \circ G(\Phi \cdot) \circ D\Phi + (h \mapsto (D^2\Phi h)^\dagger P(\Phi \cdot))`,
+  which is Hölder on any bounded set.
+* {forward}`TauCeti.Wkp.compOfLipschitzFDerivL`: precomposition with a change of variables of class
+  $`C^{1,1}` as a bounded operator on $`W^{2,p}`, with
+  {forward}`TauCeti.Wkp.firstOrder_compOfLipschitzFDerivL`,
+  {forward}`TauCeti.Wkp.value_compOfLipschitzFDerivL_ae`,
+  {forward}`TauCeti.Wkp.compOfLipschitzFDerivL_eq_iff`, the chain rules
+  {forward}`TauCeti.Wkp.gradient_firstOrder_compOfLipschitzFDerivL_ae` and
+  {forward}`TauCeti.Wkp.inner_iteratedGradient_compOfLipschitzFDerivL_ae`, and the inverse
+  {forward}`TauCeti.Wkp.compOfLipschitzFDerivL_compOfLipschitzFDerivL_of_rightInvOn`.
+* {forward}`TauCeti.Wkp.compOfLipschitzFDerivL_eq_compL`: for a change of variables of order two it
+  is {name}`TauCeti.Wkp.compL`.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
-  Theorem 9.15 (the `W^{2,p}` Dirichlet problem on `C^{1,1}` domains).
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §5.8.3 (Rademacher's theorem).
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
+  Theorem 9.15 (the $`W^{2,p}` Dirichlet problem on $`C^{1,1}` domains).
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §5.8.3 (Rademacher's theorem).
 -/
 
 public section
@@ -103,8 +116,8 @@ variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpa
   [FiniteDimensional ℝ E] [BorelSpace E] {mu : Measure E} [mu.IsAddHaarMeasure]
   {U V : Opens E} {p : ENNReal} [Fact (1 ≤ p)] {Φ : E → E} {L c : ℝ}
 
-/-- At almost every point, the weak gradient of `d ∈ W^{1,p}(V)` pairs with every direction `f`
-as `⟪D²u f, c⟫` once it does so with the vectors of an orthonormal basis. -/
+/-- At almost every point, the weak gradient of $`d \in W^{1,p}(V)` pairs with every direction $`f`
+as $`\langle D^2u f, c\rangle` once it does so with the vectors of an orthonormal basis. -/
 private theorem ae_forall_inner_gradient_eq {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ E)
     (u : Wkp mu V p 2) (c : E) (d : W1p mu V p)
     (hd : ∀ i, (fun y => ⟪W1p.gradient d y, b i⟫_ℝ) =ᵐ[mu.restrict V]
@@ -118,8 +131,9 @@ private theorem ae_forall_inner_gradient_eq {ι : Type*} [Fintype ι] (b : Ortho
       simpa [real_inner_comm c] using hy i)
   simpa [real_inner_comm c] using congrArg (fun T => T f) hL
 
-/-- For `u ∈ W^{2,p}(V)` and a direction `c₀`, the function `⟪∇u(Φ ·), c₀⟫` lies in `W^{1,p}(U)`,
-with weak gradient components `⟪D²u(Φ x) (DΦ(x) f), c₀⟫`. -/
+/-- For $`u \in W^{2,p}(V)` and a direction {lean}`c₀`, the function
+$`\langle \nabla u(\Phi \cdot), c_0\rangle` lies in $`W^{1,p}(U)`, with weak gradient components
+$`\langle D^2u(\Phi(x)) (D\Phi(x) f), c_0\rangle`. -/
 private theorem exists_w1p_value_eq_inner_gradient_comp (h : IsChangeOfVariables 1 U V Φ L c)
     (hp : p ≠ ⊤) (u : Wkp mu V p 2) (c₀ : E) :
     ∃ w : W1p mu U p, ∀ᵐ x ∂mu.restrict U,
@@ -134,9 +148,10 @@ private theorem exists_w1p_value_eq_inner_gradient_comp (h : IsChangeOfVariables
   refine ⟨h1.trans h3, fun f => ?_⟩
   rw [h2, ContinuousLinearMap.adjoint_inner_left, h4]
 
-/-- Each component `⟪∇(u ∘ Φ), c₀⟫` of the weak gradient of `u ∘ Φ` is weakly differentiable in
-every direction `f`, with derivative `⟪D²u(Φ x) (DΦ(x) f), DΦ(x) c₀⟫ + ⟪∇u(Φ x), D²Φ(x) f c₀⟫`,
-when `DΦ` is locally Lipschitz on `U`. -/
+/-- Each component $`\langle \nabla(u \circ \Phi), c_0\rangle` of the weak gradient of
+$`u \circ \Phi` is weakly differentiable in every direction {lean}`f`, with derivative
+$`\langle D^2u(\Phi(x)) (D\Phi(x) f), D\Phi(x) c_0\rangle + \langle \nabla u(\Phi(x)), D^2\Phi(x) f c_0\rangle`,
+when $`D\Phi` is locally Lipschitz on {lean}`U`. -/
 private theorem hasWeakLineDerivOn_inner_gradient_w1pCompL (h : IsChangeOfVariables 1 U V Φ L c)
     (hΦ : LocallyLipschitzOn (U : Set E) (fderiv ℝ Φ)) (hp : p ≠ ⊤) (u : Wkp mu V p 2)
     (c₀ f : E) :
@@ -179,16 +194,17 @@ private theorem hasWeakLineDerivOn_inner_gradient_w1pCompL (h : IsChangeOfVariab
       ← b.sum_inner_mul_inner (G (Φ x))]
     congr 1 <;> exact Finset.sum_congr rfl fun i _ => by ring
 
-/-- **The chain rule for the weak Hessian, for a locally Lipschitz derivative.** Let `Φ` be a change
-of variables of order one from `U` into `V` whose derivative `DΦ` is locally Lipschitz on `U`, and
-let `1 ≤ p < ∞`. If `u ∈ W^{2,p}(V)` and `w ∈ W^{2,p}(U)` has the first-order part `u ∘ Φ`, then
+/-- *The chain rule for the weak Hessian, for a locally Lipschitz derivative.* Let {lean}`Φ` be a
+change of variables of order one from {lean}`U` into {lean}`V` whose derivative $`D\Phi` is locally
+Lipschitz on {lean}`U`, and let $`1 \le p < \infty`. If $`u \in W^{2,p}(V)` and $`w \in W^{2,p}(U)`
+has the first-order part $`u \circ \Phi`, then
 
-`⟪D²w(x) f, g⟫ = ⟪D²u(Φ x) (DΦ(x) f), DΦ(x) g⟫ + ⟪∇u(Φ x), D²Φ(x) f g⟫`
+$`\langle D^2w(x) f, g\rangle = \langle D^2u(\Phi(x)) (D\Phi(x) f), D\Phi(x) g\rangle + \langle \nabla u(\Phi(x)), D^2\Phi(x) f g\rangle`
 
-for almost every `x ∈ U` and all directions `f` and `g`. Here `D²u` is the weak Hessian
-`TauCeti.Wkp.iteratedGradient 1 u`, `∇u` the weak gradient
-`TauCeti.Wkp.iteratedGradient 0 (TauCeti.Wkp.lowerOrder 1 u)`, and `DΦ`, `D²Φ` are classical
-derivatives; `D²Φ(x)` exists at almost every `x ∈ U` by Rademacher's theorem. -/
+for almost every $`x \in U` and all directions $`f` and $`g`. Here $`D^2u` is the weak Hessian
+{lean}`TauCeti.Wkp.iteratedGradient 1 u`, $`\nabla u` the weak gradient
+{lean}`TauCeti.Wkp.iteratedGradient 0 (TauCeti.Wkp.lowerOrder 1 u)`, and $`D\Phi`, $`D^2\Phi` are
+classical derivatives; $`D^2\Phi(x)` exists at almost every $`x \in U` by Rademacher's theorem. -/
 theorem inner_iteratedGradient_ae_of_firstOrder_eq_w1pCompL (h : IsChangeOfVariables 1 U V Φ L c)
     (hΦ : LocallyLipschitzOn (U : Set E) (fderiv ℝ Φ)) (hp : p ≠ ⊤) (u : Wkp mu V p 2)
     {w : Wkp mu U p 2} (hw : firstOrder 1 w = h.w1pCompL hp (firstOrder 1 u)) :
@@ -223,16 +239,17 @@ theorem inner_iteratedGradient_ae_of_firstOrder_eq_w1pCompL (h : IsChangeOfVaria
       InnerProductSpace.ext_inner_right_basis b.toBasis fun j => by simpa [hN] using hx i j)
   rw [hxN, hN]
 
-/-- **The chain rule for the weak Hessian.** Let `Φ` be a change of variables of order two from `U`
-into `V`, and `1 ≤ p < ∞`. For `u ∈ W^{2,p}(V)`, the weak Hessian of `u ∘ Φ ∈ W^{2,p}(U)` is
+/-- *The chain rule for the weak Hessian.* Let {lean}`Φ` be a change of variables of order two from
+{lean}`U` into {lean}`V`, and $`1 \le p < \infty`. For $`u \in W^{2,p}(V)`, the weak Hessian of
+$`u \circ \Phi \in W^{2,p}(U)` is
 
-`⟪D²(u ∘ Φ)(x) f, g⟫ = ⟪D²u(Φ x) (DΦ(x) f), DΦ(x) g⟫ + ⟪∇u(Φ x), D²Φ(x) f g⟫`
+$`\langle D^2(u \circ \Phi)(x) f, g\rangle = \langle D^2u(\Phi(x)) (D\Phi(x) f), D\Phi(x) g\rangle + \langle \nabla u(\Phi(x)), D^2\Phi(x) f g\rangle`
 
-for almost every `x ∈ U` and all directions `f` and `g`. Here `D²u` is the weak Hessian
-`TauCeti.Wkp.iteratedGradient 1 u` and `∇u` the weak gradient
-`TauCeti.Wkp.iteratedGradient 0 (TauCeti.Wkp.lowerOrder 1 u)`; `DΦ` and `D²Φ` are the classical
-derivatives. For a linear `Φ` the last term vanishes
-(`TauCeti.Wkp.exists_value_ae_eq_comp_continuousLinearEquiv`). -/
+for almost every $`x \in U` and all directions $`f` and $`g`. Here $`D^2u` is the weak Hessian
+{lean}`TauCeti.Wkp.iteratedGradient 1 u` and $`\nabla u` the weak gradient
+{lean}`TauCeti.Wkp.iteratedGradient 0 (TauCeti.Wkp.lowerOrder 1 u)`; $`D\Phi` and $`D^2\Phi` are the
+classical derivatives. For a linear {lean}`Φ` the last term vanishes
+({name}`TauCeti.Wkp.exists_value_ae_eq_comp_continuousLinearEquiv`). -/
 theorem inner_iteratedGradient_compL_ae (h : IsChangeOfVariables 2 U V Φ L c) (hp : p ≠ ⊤)
     (u : Wkp mu V p 2) :
     ∀ᵐ x ∂mu.restrict U, ∀ f g : E,
@@ -243,12 +260,14 @@ theorem inner_iteratedGradient_compL_ae (h : IsChangeOfVariables 2 U V Φ L c) (
   exact inner_iteratedGradient_ae_of_firstOrder_eq_w1pCompL (h.mono one_le_two)
     (h.contDiffOn_fderiv.locallyLipschitzOn_of_isOpen U.isOpen) hp u (firstOrder_compL h hp u)
 
-/-- **A Hölder weak gradient along a change of variables.** Let `Φ` be a change of variables of
-order `k + 1` from `U` into `V` and let `u ∈ W^{k+1,p}(V)` have the weak gradient of its first-order
-part equal almost everywhere on `V` to a field `P` that is `α`-Hölder on a set `S`. If `Φ` maps a
-bounded set `K` into `S`, is Lipschitz on `K` and has `α`-Hölder derivative on `K`, then the field
-`DΦ† P(Φ ·)` is `α`-Hölder on `K`, and by the chain rule `gradient_firstOrder_compL_ae` the weak
-gradient of the first-order part of `u ∘ Φ` agrees with it almost everywhere on `U`. -/
+/-- *A Hölder weak gradient along a change of variables.* Let {lean}`Φ` be a change of variables of
+order $`k + 1` from {lean}`U` into {lean}`V` and let $`u \in W^{k+1,p}(V)` have the weak gradient of
+its first-order part equal almost everywhere on {lean}`V` to a field {lean}`P` that is
+{lean}`α`-Hölder on a set {lean}`S`. If {lean}`Φ` maps a bounded set {lean}`K` into {lean}`S`, is
+Lipschitz on {lean}`K` and has {lean}`α`-Hölder derivative on {lean}`K`, then the field
+$`D\Phi^\dagger P(\Phi \cdot)` is {lean}`α`-Hölder on {lean}`K`, and by the chain rule
+{name}`gradient_firstOrder_compL_ae` the weak gradient of the first-order part of $`u \circ \Phi`
+agrees with it almost everywhere on {lean}`U`. -/
 theorem exists_holderOnWith_gradient_firstOrder_compL {α : ℝ≥0} {k : ℕ}
     (h : IsChangeOfVariables (k + 1) U V Φ L c) (u : Wkp mu V p (k + 1)) {S K : Set E}
     (hK : Bornology.IsBounded K) (hΦK : MapsTo Φ K S) {LΦ : ℝ≥0} (hΦL : LipschitzOnWith LΦ Φ K)
@@ -264,17 +283,19 @@ theorem exists_holderOnWith_gradient_firstOrder_compL {α : ℝ≥0} {k : ℕ}
   filter_upwards [gradient_firstOrder_compL_ae h u, h.ae_comp hPae] with x h1 h2
   rw [h1, h2]
 
-/-- **A Hölder weak Hessian along a change of variables.** Let `Φ` be a change of variables of
-order two from `U` into `V`, `1 ≤ p < ∞`, and let `u ∈ W^{2,p}(V)` have weak Hessian and weak
-gradient equal almost everywhere on `V` to fields `G` and `P` that are `α`-Hölder on a set `S`. If
-`Φ` maps a bounded set `K` into `S`, is Lipschitz on `K` and has `α`-Hölder first and second
-derivatives on `K`, then the field
+/-- *A Hölder weak Hessian along a change of variables.* Let {lean}`Φ` be a change of variables of
+order two from {lean}`U` into {lean}`V`, $`1 \le p < \infty`, and let $`u \in W^{2,p}(V)` have weak
+Hessian and weak gradient equal almost everywhere on {lean}`V` to fields {lean}`G` and {lean}`P`
+that are {lean}`α`-Hölder on a set {lean}`S`. If {lean}`Φ` maps a bounded set {lean}`K` into
+{lean}`S`, is Lipschitz on {lean}`K` and has {lean}`α`-Hölder first and second derivatives on
+{lean}`K`, then the field
 
-`DΦ† ∘ G(Φ ·) ∘ DΦ + (h ↦ (D²Φ h)† P(Φ ·))`
+$`D\Phi^\dagger \circ G(\Phi \cdot) \circ D\Phi + (h \mapsto (D^2\Phi h)^\dagger P(\Phi \cdot))`
 
-is `α`-Hölder on `K`, and by the chain rule `inner_iteratedGradient_compL_ae` the weak Hessian of
-`u ∘ Φ` agrees with it almost everywhere on `U`. The second term is written with the real-linear
-adjoint `ContinuousLinearMap.adjointRealCLM` and `ContinuousLinearMap.flip`. -/
+is {lean}`α`-Hölder on {lean}`K`, and by the chain rule {name}`inner_iteratedGradient_compL_ae` the
+weak Hessian of $`u \circ \Phi` agrees with it almost everywhere on {lean}`U`. The second term is
+written with the real-linear adjoint {name}`ContinuousLinearMap.adjointRealCLM` and
+{name}`ContinuousLinearMap.flip`. -/
 theorem exists_holderOnWith_iteratedGradient_compL {α : ℝ≥0}
     (h : IsChangeOfVariables 2 U V Φ L c) (hp : p ≠ ⊤) (u : Wkp mu V p 2) {S K : Set E}
     (hK : Bornology.IsBounded K) (hΦK : MapsTo Φ K S) {LΦ : ℝ≥0} (hΦL : LipschitzOnWith LΦ Φ K)
@@ -314,14 +335,15 @@ theorem exists_holderOnWith_iteratedGradient_compL {α : ℝ≥0}
   rw [h1 f g, iteratedGradient_zero, h2, h3]
   simp [ContinuousLinearMap.adjoint_inner_left, inner_add_left]
 
-/-! ### Changes of variables of class `C^{1,1}` -/
+/-! ### Changes of variables of class $`C^{1,1}` -/
 
 section LipschitzFDeriv
 
 variable {M : ℝ≥0}
 
-/-- The second weak derivatives of `u ∘ Φ` given by the chain rule lie in `Lᵖ(U)` when `DΦ` is
-`M`-Lipschitz: they are dominated by `L² ‖D²u(Φ ·)‖` and `M ‖∇u(Φ ·)‖`. -/
+/-- The second weak derivatives of $`u \circ \Phi` given by the chain rule lie in $`L^p(U)` when
+$`D\Phi` is {lean}`M`-Lipschitz: they are dominated by $`L^2 \|D^2u(\Phi \cdot)\|` and
+$`M \|\nabla u(\Phi \cdot)\|`. -/
 private theorem memLp_inner_iteratedGradient_comp_add_inner (h : IsChangeOfVariables 1 U V Φ L c)
     (hM : LipschitzOnWith M (fderiv ℝ Φ) U) (u : Wkp mu V p 2) (c₀ f : E) :
     MemLp (fun x => ⟪iteratedGradient 1 u (Φ x) (fderiv ℝ Φ x f), fderiv ℝ Φ x c₀⟫_ℝ +
@@ -372,7 +394,7 @@ private theorem memLp_inner_iteratedGradient_comp_add_inner (h : IsChangeOfVaria
       _ ≤ ‖G (Φ x)‖ * (M * ‖f‖ * ‖c₀‖) := by gcongr
       _ = M * ‖f‖ * ‖c₀‖ * ‖G (Φ x)‖ := by ring
 
-/-- A change of variables of class `C^{1,1}` keeps `u ∘ Φ` in `W^{2,p}`. -/
+/-- A change of variables of class $`C^{1,1}` keeps $`u \circ \Phi` in $`W^{2,p}`. -/
 private theorem exists_firstOrder_eq_w1pCompL (h : IsChangeOfVariables 1 U V Φ L c)
     (hM : LipschitzOnWith M (fderiv ℝ Φ) U) (hp : p ≠ ⊤) (u : Wkp mu V p 2) :
     ∃ w : Wkp mu U p 2, firstOrder 1 w = h.w1pCompL hp (firstOrder 1 u) := by
@@ -384,7 +406,7 @@ private theorem exists_firstOrder_eq_w1pCompL (h : IsChangeOfVariables 1 U V Φ 
         (hmem _ _).coeFn_toLp.symm⟩
   exact ⟨w, by rw [firstOrder_one, hw]⟩
 
-/-- Precomposition with a change of variables of class `C^{1,1}` is bounded on `W^{2,p}`. -/
+/-- Precomposition with a change of variables of class $`C^{1,1}` is bounded on $`W^{2,p}`. -/
 private theorem exists_bound_firstOrder_eq_w1pCompL (h : IsChangeOfVariables 1 U V Φ L c)
     (hM : LipschitzOnWith M (fderiv ℝ Φ) U) (hp : p ≠ ⊤) :
     ∃ C : ℝ, ∀ u : Wkp mu V p 2, ∀ w : Wkp mu U p 2,
@@ -402,7 +424,7 @@ private theorem exists_bound_firstOrder_eq_w1pCompL (h : IsChangeOfVariables 1 U
   obtain ⟨v, hv, hvC⟩ := hC u
   rwa [Wkp.ext 2 (Lp.ext (hv.trans (Filter.EventuallyEq.of_eq (by rw [hT hw]))))] at hvC
 
-/-- The element of `W^{2,p}(U)` whose first-order part is that of `u ∘ Φ`. -/
+/-- The element of $`W^{2,p}(U)` whose first-order part is that of $`u \circ \Phi`. -/
 private def compOfLipschitzFDerivFun (h : IsChangeOfVariables 1 U V Φ L c)
     (hM : LipschitzOnWith M (fderiv ℝ Φ) U) (hp : p ≠ ⊤) (u : Wkp mu V p 2) : Wkp mu U p 2 :=
   (exists_firstOrder_eq_w1pCompL h hM hp u).choose
@@ -438,15 +460,16 @@ private theorem compOfLipschitzFDerivFun_smul (h : IsChangeOfVariables 1 U V Φ 
   rw [RingHom.id_apply, hU, firstOrder_compOfLipschitzFDerivFun,
     firstOrder_compOfLipschitzFDerivFun, hV, map_smul]
 
-/-- **Precomposition with a change of variables of class `C^{1,1}` in `W^{2,p}`.** Let `Φ` be a
-change of variables of order one from `U` into `V` whose derivative is `M`-Lipschitz on `U`, and
-let `1 ≤ p < ∞`. Precomposition with `Φ` is a bounded linear operator
-`W^{2,p}(V) →L[ℝ] W^{2,p}(U)`: its value is `u ∘ Φ`
-(`TauCeti.Wkp.value_compOfLipschitzFDerivL_ae`), its first-order part is the first-order change
-of variables of that of `u` (`TauCeti.Wkp.firstOrder_compOfLipschitzFDerivL`), and its weak
-Hessian obeys the chain rule `TauCeti.Wkp.inner_iteratedGradient_compOfLipschitzFDerivL_ae`. For a
-change of variables of order two it is `TauCeti.Wkp.compL`
-(`TauCeti.Wkp.compOfLipschitzFDerivL_eq_compL`). -/
+/-- *Precomposition with a change of variables of class $`C^{1,1}` in $`W^{2,p}`.* Let {lean}`Φ` be
+a change of variables of order one from {lean}`U` into {lean}`V` whose derivative is
+{lean}`M`-Lipschitz on {lean}`U`, and let $`1 \le p < \infty`. Precomposition with {lean}`Φ` is a
+bounded linear operator from $`W^{2,p}(V)` to $`W^{2,p}(U)`, continuous and $`\mathbb{R}`-linear:
+its value is $`u \circ \Phi` ({forward}`TauCeti.Wkp.value_compOfLipschitzFDerivL_ae`), its
+first-order part is the first-order change of variables of that of $`u`
+({forward}`TauCeti.Wkp.firstOrder_compOfLipschitzFDerivL`), and its weak Hessian obeys the chain
+rule {forward}`TauCeti.Wkp.inner_iteratedGradient_compOfLipschitzFDerivL_ae`. For a change of
+variables of order two it is {name}`TauCeti.Wkp.compL`
+({forward}`TauCeti.Wkp.compOfLipschitzFDerivL_eq_compL`). -/
 def compOfLipschitzFDerivL (h : IsChangeOfVariables 1 U V Φ L c)
     (hM : LipschitzOnWith M (fderiv ℝ Φ) U) (hp : p ≠ ⊤) :
     Wkp mu V p 2 →L[ℝ] Wkp mu U p 2 :=
@@ -458,14 +481,15 @@ def compOfLipschitzFDerivL (h : IsChangeOfVariables 1 U V Φ L c)
     fun u => (exists_bound_firstOrder_eq_w1pCompL h hM hp).choose_spec u _
       (firstOrder_compOfLipschitzFDerivFun h hM hp u)
 
-/-- The first-order part of `compOfLipschitzFDerivL h hM hp u` is the first-order change of
-variables of the first-order part of `u`. -/
+/-- The first-order part of {lean}`compOfLipschitzFDerivL h hM hp u` is the first-order change of
+variables of the first-order part of {lean}`u`. -/
 theorem firstOrder_compOfLipschitzFDerivL (h : IsChangeOfVariables 1 U V Φ L c)
     (hM : LipschitzOnWith M (fderiv ℝ Φ) U) (hp : p ≠ ⊤) (u : Wkp mu V p 2) :
     firstOrder 1 (compOfLipschitzFDerivL h hM hp u) = h.w1pCompL hp (firstOrder 1 u) :=
   firstOrder_compOfLipschitzFDerivFun h hM hp u
 
-/-- The value of `compOfLipschitzFDerivL h hM hp u` is `u ∘ Φ`, almost everywhere on `U`. -/
+/-- The value of {lean}`compOfLipschitzFDerivL h hM hp u` is $`u \circ \Phi`, almost everywhere on
+{lean}`U`. -/
 theorem value_compOfLipschitzFDerivL_ae (h : IsChangeOfVariables 1 U V Φ L c)
     (hM : LipschitzOnWith M (fderiv ℝ Φ) U) (hp : p ≠ ⊤) (u : Wkp mu V p 2) :
     value 2 (compOfLipschitzFDerivL h hM hp u) =ᵐ[mu.restrict U] fun x => value 2 u (Φ x) := by
@@ -473,8 +497,8 @@ theorem value_compOfLipschitzFDerivL_ae (h : IsChangeOfVariables 1 U V Φ L c)
   filter_upwards [h.value_w1pCompL_ae hp (firstOrder 1 u)] with x hx
   rw [hx, value_firstOrder]
 
-/-- `compOfLipschitzFDerivL h hM hp u` is the only element of `W^{2,p}(U)` whose value is `u ∘ Φ`
-almost everywhere on `U`. -/
+/-- {lean}`compOfLipschitzFDerivL h hM hp u` is the only element of $`W^{2,p}(U)` whose value is
+$`u \circ \Phi` almost everywhere on {lean}`U`. -/
 theorem compOfLipschitzFDerivL_eq_iff (h : IsChangeOfVariables 1 U V Φ L c)
     (hM : LipschitzOnWith M (fderiv ℝ Φ) U) (hp : p ≠ ⊤) (u : Wkp mu V p 2) (w : Wkp mu U p 2) :
     compOfLipschitzFDerivL h hM hp u = w ↔
@@ -482,22 +506,22 @@ theorem compOfLipschitzFDerivL_eq_iff (h : IsChangeOfVariables 1 U V Φ L c)
   refine ⟨fun hw => hw ▸ value_compOfLipschitzFDerivL_ae h hM hp u, fun hw => Wkp.ext 2 ?_⟩
   exact Lp.ext ((value_compOfLipschitzFDerivL_ae h hM hp u).trans hw.symm)
 
-/-- For a change of variables of order two whose derivative is Lipschitz on `U`, precomposition
-with `Φ` in `W^{2,p}` is `TauCeti.Wkp.compL`. -/
+/-- For a change of variables of order two whose derivative is Lipschitz on {lean}`U`,
+precomposition with {lean}`Φ` in $`W^{2,p}` is {name}`TauCeti.Wkp.compL`. -/
 theorem compOfLipschitzFDerivL_eq_compL (h : IsChangeOfVariables 2 U V Φ L c)
     (hM : LipschitzOnWith M (fderiv ℝ Φ) U) (hp : p ≠ ⊤) :
     compOfLipschitzFDerivL (h.mono one_le_two) hM hp = compL (mu := mu) (p := p) h := by
   ext1 u
   exact (compOfLipschitzFDerivL_eq_iff _ hM hp u _).2 (value_compL_ae h u)
 
-/-- **The chain rule for the weak Hessian along a change of variables of class `C^{1,1}`.** Let `Φ`
-be a change of variables of order one from `U` into `V` whose derivative is `M`-Lipschitz on `U`,
-and let `1 ≤ p < ∞`. For `u ∈ W^{2,p}(V)`,
+/-- *The chain rule for the weak Hessian along a change of variables of class $`C^{1,1}`.* Let
+{lean}`Φ` be a change of variables of order one from {lean}`U` into {lean}`V` whose derivative is
+{lean}`M`-Lipschitz on {lean}`U`, and let $`1 \le p < \infty`. For $`u \in W^{2,p}(V)`,
 
-`⟪D²(u ∘ Φ)(x) f, g⟫ = ⟪D²u(Φ x) (DΦ(x) f), DΦ(x) g⟫ + ⟪∇u(Φ x), D²Φ(x) f g⟫`
+$`\langle D^2(u \circ \Phi)(x) f, g\rangle = \langle D^2u(\Phi(x)) (D\Phi(x) f), D\Phi(x) g\rangle + \langle \nabla u(\Phi(x)), D^2\Phi(x) f g\rangle`
 
-for almost every `x ∈ U` and all directions `f` and `g`, where `D²Φ(x)`, the derivative of `DΦ`,
-exists at almost every `x ∈ U` and is bounded by `M`. -/
+for almost every $`x \in U` and all directions $`f` and $`g`, where $`D^2\Phi(x)`, the derivative of
+$`D\Phi`, exists at almost every $`x \in U` and is bounded by {lean}`M`. -/
 theorem inner_iteratedGradient_compOfLipschitzFDerivL_ae (h : IsChangeOfVariables 1 U V Φ L c)
     (hM : LipschitzOnWith M (fderiv ℝ Φ) U) (hp : p ≠ ⊤) (u : Wkp mu V p 2) :
     ∀ᵐ x ∂mu.restrict U, ∀ f g : E,
@@ -507,9 +531,9 @@ theorem inner_iteratedGradient_compOfLipschitzFDerivL_ae (h : IsChangeOfVariable
   inner_iteratedGradient_ae_of_firstOrder_eq_w1pCompL h hM.locallyLipschitzOn hp u
     (firstOrder_compOfLipschitzFDerivL h hM hp u)
 
-/-- **The first-order chain rule along a change of variables of class `C^{1,1}`.** The weak
-gradient of the first-order part of `compOfLipschitzFDerivL h hM hp u` is `DΦ(x)† ∇u(Φ x)`, almost
-everywhere on `U`. -/
+/-- *The first-order chain rule along a change of variables of class $`C^{1,1}`.* The weak gradient
+of the first-order part of {lean}`compOfLipschitzFDerivL h hM hp u` is
+$`D\Phi(x)^\dagger \nabla u(\Phi(x))`, almost everywhere on {lean}`U`. -/
 theorem gradient_firstOrder_compOfLipschitzFDerivL_ae (h : IsChangeOfVariables 1 U V Φ L c)
     (hM : LipschitzOnWith M (fderiv ℝ Φ) U) (hp : p ≠ ⊤) (u : Wkp mu V p 2) :
     W1p.gradient (firstOrder 1 (compOfLipschitzFDerivL h hM hp u)) =ᵐ[mu.restrict U]
@@ -518,8 +542,9 @@ theorem gradient_firstOrder_compOfLipschitzFDerivL_ae (h : IsChangeOfVariables 1
   exact W1p.gradient_compL_ae Φ hp h.differentiableOn h.injOn h.mapsTo h.norm_fderiv_le h.pos
     h.le_abs_det _
 
-/-- If `Ψ` maps `V` back into `U` inverse to `Φ`, and both are changes of variables of class
-`C^{1,1}`, then precomposing with `Φ` and then with `Ψ` is the identity of `W^{2,p}(V)`. -/
+/-- If {lean}`Ψ` maps {lean}`V` back into {lean}`U` inverse to {lean}`Φ`, and both are changes of
+variables of class $`C^{1,1}`, then precomposing with {lean}`Φ` and then with {lean}`Ψ` is the
+identity of $`W^{2,p}(V)`. -/
 theorem compOfLipschitzFDerivL_compOfLipschitzFDerivL_of_rightInvOn
     (h : IsChangeOfVariables 1 U V Φ L c) (hM : LipschitzOnWith M (fderiv ℝ Φ) U) {Ψ : E → E}
     {L' c' : ℝ} {M' : ℝ≥0} (h' : IsChangeOfVariables 1 V U Ψ L' c')

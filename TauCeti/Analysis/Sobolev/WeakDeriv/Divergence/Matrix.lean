@@ -12,36 +12,46 @@ import Mathlib.Analysis.Normed.Lp.SmoothApprox
 import Mathlib.MeasureTheory.Function.SimpleFuncDenseLp
 import TauCeti.Analysis.Sobolev.WeakDeriv.IntegrationByParts
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The divergence of a `C¹` matrix field
+# The divergence of a $`C^1` matrix field
 
-Let `E` be a finite-dimensional real inner product space and `G : E → E →L[ℝ] F` a `C¹` field of
-linear maps, a matrix field when `F = E`. Its divergence in the second index is the field
+Let $`E` be a finite-dimensional real inner product space and $`G` from $`E` to the continuous
+$`\mathbb{R}`-linear maps from $`E` to $`F` a $`C^1` field of linear maps, a matrix field when
+$`F = E`. Its divergence in the second index is the field
 
-`(div G)(x) = ∑ᵢ ∂ᵢG(x) eᵢ`, that is `(div G)ⱼ = ∂ₖGⱼₖ`,
+$`(\operatorname{div} G)(x) = \sum_i \partial_i G(x)\, e_i`, that is
+$`(\operatorname{div} G)_j = \partial_k G_{jk}`,
 
-for an orthonormal basis `eᵢ` of `E`; it does not depend on the basis. This is the convention of
-the incompressible Navier–Stokes equations, where `(u · ∇) v = div (v ⊗ u)` for a divergence-free
-field `u`. This file proves the two forms of the identity `div G = ∑ᵢ ∂ᵢG eᵢ` against weakly
-differentiable fields that the weak theory of matrix fields uses.
+for an orthonormal basis $`e_i` of $`E`; it does not depend on the basis. This is the convention of
+the incompressible Navier–Stokes equations, where
+$`(u \cdot \nabla)(v) = \operatorname{div}(v \otimes u)` for a divergence-free field $`u`. This file
+proves the two forms of the identity $`\operatorname{div} G = \sum_i \partial_i G\, e_i` against
+weakly differentiable fields that the weak theory of matrix fields uses.
 
-* `ContDiffOn.hasWeakDivergenceOn_adjoint_apply`: for every vector `a`, the field `x ↦ G(x)† a`, the
-  row of `G` in the direction `a`, has weak divergence `⟪a, div G⟫`. This is the form of the
-  divergence of a matrix field in, for instance,
-  `TauCeti.coeFn_lerayProjection_heatSemigroup_eq_oseenKernel_convolution`.
-* `ContDiff.memLp_sum_fderiv_apply_of_hasCompactSupport`: the divergence `∑ᵢ ∂ᵢG eᵢ` of a `C¹`
-  compactly supported field lies in every `Lᵖ`.
-* `MeasureTheory.MemLp.exists_contDiff_sum_fderiv_eLpNorm_sub_le`: a field `F ∈ Lᵖ(μ; Lᵠ)` of
-  matrix fields, for a finite measure `μ`, is the limit of fields that are simple in `μ` with `C¹`
-  compactly supported values, whose divergences then form a simple, hence integrable, field.
-* `TauCeti.HasWeakFDerivOn.integral_hilbertSchmidtInner_eq_neg_integral_inner_sum_fderiv`:
-  integration by parts, `∫ ⟪G, Dψ⟫_HS = -∫ ⟪div G, ψ⟫` when `G` also has compact support and `ψ`
-  has weak derivative `Dψ`, with matrices paired by the Hilbert–Schmidt inner product. So `div G`
-  represents the functional `ψ ↦ -∫ ⟪G, Dψ⟫_HS`, which is how a matrix field enters the weak
-  formulation of the Stokes system.
-  Against a test field `φ` it reads `∫ ⟪Dψ, Dφ⟫_HS = -∫ ⟪ψ, Δφ⟫`
-  (`HasWeakFDerivOn.integral_hilbertSchmidtInner_fderiv_eq_neg_integral_inner_laplacianCLM`).
+* {forward}`ContDiffOn.hasWeakDivergenceOn_adjoint_apply`: for every vector $`a`, the field
+  $`x \mapsto G(x)^\dagger a`, the row of $`G` in the direction $`a`, has weak divergence
+  $`\langle a, \operatorname{div} G \rangle`. This is the form of the divergence of a matrix field
+  in, for instance,
+  {name (scope := "TauCeti.Analysis.PDE.Incompressible.OseenKernel.LerayProjection")}`TauCeti.coeFn_lerayProjection_heatSemigroup_eq_oseenKernel_convolution`.
+* {forward}`ContDiff.memLp_sum_fderiv_apply_of_hasCompactSupport`: the divergence
+  $`\sum_i \partial_i G\, e_i` of a $`C^1` compactly supported field lies in every $`L^p`.
+* {forward}`MeasureTheory.MemLp.exists_contDiff_sum_fderiv_eLpNorm_sub_le`: a field
+  $`F \in L^p(\mu; L^q)` of matrix fields, for a finite measure $`\mu`, is the limit of fields that
+  are simple in $`\mu` with $`C^1` compactly supported values, whose divergences then form a simple,
+  hence integrable, field.
+* {forward}`TauCeti.HasWeakFDerivOn.integral_hilbertSchmidtInner_eq_neg_integral_inner_sum_fderiv`:
+  integration by parts,
+  $`\int \langle G, D\psi \rangle_{\mathrm{HS}} = -\int \langle \operatorname{div} G, \psi \rangle`
+  when $`G` also has compact support and $`\psi` has weak derivative $`D\psi`, with matrices paired
+  by the Hilbert–Schmidt inner product. So $`\operatorname{div}(G)` represents the functional
+  $`\psi \mapsto -\int \langle G, D\psi \rangle_{\mathrm{HS}}`, which is how a matrix field enters
+  the weak formulation of the Stokes system. Against a test field $`\varphi` it reads
+  $`\int \langle D\psi, D\varphi \rangle_{\mathrm{HS}} = -\int \langle \psi, \Delta\varphi \rangle`
+  ({forward (full := TauCeti.HasWeakFDerivOn.integral_hilbertSchmidtInner_fderiv_eq_neg_integral_inner_laplacianCLM)}`HasWeakFDerivOn.integral_hilbertSchmidtInner_fderiv_eq_neg_integral_inner_laplacianCLM`).
 -/
 
 public section
@@ -51,9 +61,11 @@ namespace TauCeti
 open MeasureTheory TopologicalSpace ContinuousLinearMap
 open scoped ENNReal InnerProductSpace
 
-/-- **The divergence of a `C¹` compactly supported field lies in every `Lᵖ`.** For a `C¹` field
-`G : E → E →L[ℝ] F` with compact support and vectors `vᵢ`, the field `x ↦ ∑ᵢ DG(x) vᵢ vᵢ` lies in
-`Lᵖ(μ)` for every `p` and every measure `μ` that is finite on compact sets. -/
+/-- *The divergence of a $`C^1` compactly supported field lies in every $`L^p`.* For a $`C^1` field
+{lean}`G : E → E →L[ℝ] F` with compact support and vectors $`v_i`, the field
+$`x \mapsto \sum_i DG(x)(v_i)(v_i)` lies in $`L^p(\mu)` for every {lean}`p` and every measure
+{lean}`μ` that is finite on compact sets.
+-/
 theorem _root_.ContDiff.memLp_sum_fderiv_apply_of_hasCompactSupport {E F : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [OpensMeasurableSpace E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] {G : E → E →L[ℝ] F} (hG : ContDiff ℝ 1 G)
@@ -64,12 +76,13 @@ theorem _root_.ContDiff.memLp_sum_fderiv_apply_of_hasCompactSupport {E F : Type*
     continuous_const).clm_apply continuous_const).memLp_of_hasCompactSupport
     ((hGc.fderiv ℝ).comp_left (g := fun A : E →L[ℝ] E →L[ℝ] F ↦ ∑ i, A (v i) (v i)) (by simp))
 
-/-- **Approximation by simple fields of `C¹` compactly supported fields.** Let `μ` be a finite
-measure, `1 ≤ p < ∞` and `1 ≤ q < ∞`. A field `F ∈ Lᵖ(μ; Lᵠ(ρ; E →L[ℝ] F))` is the `Lᵖ(μ)` limit of
-fields `F'` that are simple with values `C¹` and compactly supported in space. The divergences
-`g = ∑ᵢ ∂ᵢF' vᵢ vᵢ` then form a simple, in particular `μ`-integrable, field with values in
-`Lᵠ(ρ; F)`. For an interval measure this is a field `L²(a, b; L²)` approximated by fields whose
-divergence is integrable in time. -/
+/-- *Approximation by simple fields of $`C^1` compactly supported fields.* Let {lean}`μ` be a finite
+measure, $`1 \le p < \infty` and $`1 \le q < \infty`. A field
+$`F \in L^p(\mu; L^q(\rho; E \to_{L[\mathbb{R}]} F))` is the $`L^p(\mu)`
+limit of fields $`F'` that are simple with values $`C^1` and compactly supported in space. The
+divergences $`g = \sum_i \partial_i F'(v_i)(v_i)` then form a simple, in particular
+{lean}`μ`-integrable, field with values in $`L^q(\rho; F)`. For an interval measure this is a field
+$`L^2(a, b; L^2)` approximated by fields whose divergence is integrable in time. -/
 theorem _root_.MeasureTheory.MemLp.exists_contDiff_sum_fderiv_eLpNorm_sub_le {α E F : Type*}
     [MeasurableSpace α] {μ : Measure α} [IsFiniteMeasure μ] [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
@@ -120,9 +133,11 @@ theorem _root_.MeasureTheory.MemLp.exists_contDiff_sum_fderiv_eLpNorm_sub_le {α
 variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} {ι : Type*} [Fintype ι]
 
-/-- **The rows of a `C¹` matrix field have weak divergence `⟪a, div G⟫`.** For a field
-`G : E → E →L[ℝ] E` that is `C¹` on an open set `Ω`, an orthonormal basis `eᵢ` and a vector `a`,
-the field `x ↦ G(x)† a` has weak divergence `x ↦ ⟪a, ∑ᵢ ∂ᵢG(x) eᵢ⟫` on `Ω`, for an additive Haar
+/-- *The rows of a $`C^1` matrix field have weak divergence
+$`\langle a, \operatorname{div} G \rangle`.* For a field {lean}`G : E → E →L[ℝ] E` that is $`C^1` on
+an open set {lean}`Ω`, an orthonormal basis $`e_i` and a vector {lean}`a`, the field
+$`x \mapsto G(x)^\dagger a` has weak divergence
+$`x \mapsto \langle a, \sum_i \partial_i G(x)\, e_i \rangle` on {lean}`Ω`, for an additive Haar
 measure. -/
 theorem _root_.ContDiffOn.hasWeakDivergenceOn_adjoint_apply [μ.IsAddHaarMeasure]
     {G : E → E →L[ℝ] E} {Ω : Opens E} (hG : ContDiffOn ℝ 1 G Ω) (b : OrthonormalBasis ι ℝ E)
@@ -147,14 +162,15 @@ theorem _root_.ContDiffOn.hasWeakDivergenceOn_adjoint_apply [μ.IsAddHaarMeasure
 
 variable [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
 
-/-- **Integration by parts against a `C¹` matrix field.** Let `G : E → E →L[ℝ] F` be `C¹` with
-compact support in an open set `Ω`, and let `ψ : E → F` have weak derivative `Dψ` on `Ω`. Then,
-for every orthonormal basis `eᵢ` of `E`,
+/-- *Integration by parts against a $`C^1` matrix field.* Let {lean}`G : E → E →L[ℝ] F` be $`C^1`
+with compact support in an open set {lean}`Ω`, and let $`\psi : E \to F` have weak derivative
+$`D\psi` on {lean}`Ω`. Then, for every orthonormal basis $`e_i` of {lean}`E`,
 
-`∫ ⟪G, Dψ⟫_HS = -∫ ⟪∑ᵢ ∂ᵢG eᵢ, ψ⟫`,
+$`\int \langle G, D\psi \rangle_{\mathrm{HS}} = -\int \langle \sum_i \partial_i G\, e_i, \psi \rangle`,
 
-where `⟪·, ·⟫_HS` is the Hilbert–Schmidt inner product: the divergence of `G` in its second index
-represents the functional `ψ ↦ -∫ ⟪G, Dψ⟫_HS`. -/
+where $`\langle \cdot, \cdot \rangle_{\mathrm{HS}}` is the Hilbert–Schmidt inner product: the
+divergence of {lean}`G` in its second index represents the functional
+$`\psi \mapsto -\int \langle G, D\psi \rangle_{\mathrm{HS}}`. -/
 theorem HasWeakFDerivOn.integral_hilbertSchmidtInner_eq_neg_integral_inner_sum_fderiv
     {Ω : Opens E} {ψ : E → F} {D : E → E →L[ℝ] F} (hψ : HasWeakFDerivOn μ Ω ψ D)
     {G : E → E →L[ℝ] F} (hG : ContDiff ℝ 1 G) (hGc : HasCompactSupport G)
@@ -197,13 +213,14 @@ theorem HasWeakFDerivOn.integral_hilbertSchmidtInner_eq_neg_integral_inner_sum_f
   rw [integral_finsetSum _ fun i _ ↦ hint i]
 
 open scoped Distributions LineDeriv in
-/-- **Integration by parts against a test field.** Let `ψ : E → F` have weak derivative `Dψ` on an
-open set `Ω`. Then, for every test field `φ` on `Ω`,
+/-- *Integration by parts against a test field.* Let $`\psi : E \to F` have weak derivative $`D\psi`
+on an open set {lean}`Ω`. Then, for every test field {lean}`φ` on {lean}`Ω`,
 
-`∫ ⟪Dψ, Dφ⟫_HS = -∫ ⟪ψ, Δφ⟫`,
+$`\int \langle D\psi, D\varphi \rangle_{\mathrm{HS}} = -\int \langle \psi, \Delta\varphi \rangle`,
 
-where `⟪·, ·⟫_HS` is the Hilbert–Schmidt inner product and `Δ` is the Laplacian
-`LineDeriv.laplacianCLM` of test fields: the weak form of the vector Laplacian. -/
+where $`\langle \cdot, \cdot \rangle_{\mathrm{HS}}` is the Hilbert–Schmidt inner product and
+$`\Delta` is the Laplacian {name}`LineDeriv.laplacianCLM` of test fields: the weak form of the
+vector Laplacian. -/
 theorem HasWeakFDerivOn.integral_hilbertSchmidtInner_fderiv_eq_neg_integral_inner_laplacianCLM
     {Ω : Opens E} {ψ : E → F} {D : E → E →L[ℝ] F} (hψ : HasWeakFDerivOn μ Ω ψ D) (φ : 𝓓(Ω, F)) :
     ∫ x, (D x).hilbertSchmidtInner (fderiv ℝ (φ : E → F) x) ∂μ =

@@ -9,27 +9,32 @@ public import TauCeti.Analysis.Sobolev.Wkp.Basic
 public import TauCeti.Analysis.Sobolev.W1p.Restriction
 import TauCeti.Analysis.Sobolev.Wkp.Chain
 import TauCeti.MeasureTheory.Function.LpSeminorm.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction of arbitrary-order Sobolev functions
 
-Restriction to an open subdomain is a contraction on `W^{k,p}` for every natural order `k`
-and every `1 ≤ p ≤ ∞`. It commutes with the value, lower-order, order-truncation, and highest weak
-derivative projections. This supplies localization for smooth approximation and interior estimates
-without any boundary regularity assumption.
+Restriction to an open subdomain is a contraction on $`W^{k,p}` for every natural order $`k` and
+every $`1 \le p \le \infty`. It commutes with the value, lower-order, order-truncation, and highest
+weak derivative projections. This supplies localization for smooth approximation and interior
+estimates without any boundary regularity assumption.
 
-Restriction to `U` preserves the norm of a function vanishing off a closed set `K` with
-`Ω ∩ K ⊆ U` (`TauCeti.Wkp.norm_restrictL_eq_of_value_ae_eq_zero_of_isClosed`), since all its weak
-derivatives vanish off `K` as well; for the `Lᵖ` norm of the value alone `K` need not be closed
-(`TauCeti.Wkp.norm_value_restrictL_eq_of_value_ae_eq_zero`). This is how compactness and
+Restriction to $`U` preserves the norm of a function vanishing off a closed set $`K` with
+$`\Omega \cap K \subseteq U`
+({forward}`TauCeti.Wkp.norm_restrictL_eq_of_value_ae_eq_zero_of_isClosed`), since all its weak
+derivatives vanish off $`K` as well; for the $`L^p` norm of the value alone $`K` need not be closed
+({forward}`TauCeti.Wkp.norm_value_restrictL_eq_of_value_ae_eq_zero`). This is how compactness and
 estimates proved on a relatively compact subdomain pass to functions with a common compact support.
 
-The construction uses `W1p.restrictL` at first order and restricts the successive weak derivative
-fields through Mathlib's `Lp.LpToLpOfMeasureLeSMul`.
+The construction uses {name (full := TauCeti.W1p.restrictL)}`W1p.restrictL` at first order and
+restricts the successive weak derivative fields through Mathlib's
+{name (full := MeasureTheory.Lp.LpToLpOfMeasureLeSMul)}`Lp.LpToLpOfMeasureLeSMul`.
 
 ## References
 
-L. C. Evans, *Partial Differential Equations*, Chapter 5, §§5.2–5.3.
+L. C. Evans, _Partial Differential Equations_, Chapter 5, §§5.2–5.3.
 -/
 
 public section
@@ -158,7 +163,7 @@ def restrictL (hU : U ≤ Omega) (k : ℕ) : Wkp mu Omega p k →L[ℝ] Wkp mu U
     1 (fun u => by
       simpa only [LinearMap.coe_mk, AddHom.coe_mk, one_mul] using norm_restrictAux_le hU k u)
 
-/-- Restriction commutes with the `Lᵖ` value projection. -/
+/-- Restriction commutes with the $`L^p` value projection. -/
 @[simp]
 theorem value_restrictL (hU : U ≤ Omega) (k : ℕ) (u : Wkp mu Omega p k) :
     value k (restrictL hU k u) =
@@ -172,9 +177,9 @@ theorem value_restrictL_ae (hU : U ≤ Omega) (k : ℕ) (u : Wkp mu Omega p k) :
     value k (restrictL hU k u) =ᵐ[mu.restrict U] value k u :=
   value_restrictAux_ae hU k u
 
-/-- A function agreeing almost everywhere on `Ω` with the value of an element of `W^{k,p}(Ω)` agrees
-almost everywhere on an open `U ⊆ Ω` with the value of an element of `W^{k,p}(U)`, its
-restriction. -/
+/-- A function agreeing almost everywhere on $`\Omega` with the value of an element of
+$`W^{k,p}(\Omega)` agrees almost everywhere on an open $`U \subseteq \Omega` with the value of an
+element of $`W^{k,p}(U)`, its restriction. -/
 theorem exists_value_ae_eq_of_le (hU : U ≤ Omega) {k : ℕ} {f : E → ℝ}
     (h : ∃ u : Wkp mu Omega p k, (value k u : E → ℝ) =ᵐ[mu.restrict Omega] f) :
     ∃ u : Wkp mu U p k, (value k u : E → ℝ) =ᵐ[mu.restrict U] f :=
@@ -182,15 +187,16 @@ theorem exists_value_ae_eq_of_le (hU : U ≤ Omega) {k : ℕ} {f : E → ℝ}
   ⟨restrictL hU k u, (value_restrictL_ae hU k u).trans
     (ae_restrict_of_ae_restrict_of_subset (SetLike.coe_subset_coe.mpr hU) hu)⟩
 
-/-- A Sobolev function on `Omega` whose value agrees almost everywhere on the smaller open set `U`
-with the value of `u` restricts to `u` on `U`. -/
+/-- A Sobolev function on {lean}`Omega` whose value agrees almost everywhere on the smaller open set
+{lean}`U` with the value of {lean}`u` restricts to {lean}`u` on {lean}`U`. -/
 theorem restrictL_eq_of_value_ae_eq (hU : U ≤ Omega) (k : ℕ) {u : Wkp mu U p k}
     {w : Wkp mu Omega p k} (hvalw : value k w =ᵐ[mu.restrict U] value k u) :
     restrictL hU k w = u :=
   ext k (Lp.ext ((value_restrictL_ae hU k w).trans hvalw))
 
-/-- A Sobolev function on `Omega` with value `g` almost everywhere on `Omega` restricts, on the
-smaller open set `U`, to every `u` with value `g` almost everywhere on `U`. -/
+/-- A Sobolev function on {lean}`Omega` with value {lean}`g` almost everywhere on {lean}`Omega`
+restricts, on the smaller open set {lean}`U`, to every {lean}`u` with value {lean}`g` almost
+everywhere on {lean}`U`. -/
 theorem restrictL_eq_of_value_ae_eq_restrict (hU : U ≤ Omega) (k : ℕ) {u : Wkp mu U p k}
     {w : Wkp mu Omega p k} {g : E → ℝ} (hw : value k w =ᵐ[mu.restrict Omega] g)
     (hu : value k u =ᵐ[mu.restrict U] g) : restrictL hU k w = u :=
@@ -204,9 +210,9 @@ theorem iteratedGradient_restrictL_ae (hU : U ≤ Omega) (k : ℕ)
     iteratedGradient k (restrictL hU (k + 1) u) =ᵐ[mu.restrict U] iteratedGradient k u :=
   (exists_restrict_succ hU k u).choose_spec.2.1
 
-/-- **Restriction across exponents.** If the value of `v ∈ W^{k+1,q}(V)` agrees almost everywhere
-on an open set `U ≤ V`, `U ≤ Ω` with the value of `u ∈ W^{k+1,p}(Ω)`, then the restriction of `v`
-to `U` has the highest weak derivative of `u` there. -/
+/-- *Restriction across exponents.* If the value of $`v \in W^{k+1,q}(V)` agrees almost everywhere
+on an open set $`U \le V`, $`U \le \Omega` with the value of $`u \in W^{k+1,p}(\Omega)`, then the
+restriction of {lean}`v` to {lean}`U` has the highest weak derivative of {lean}`u` there. -/
 theorem iteratedGradient_restrictL_ae_eq_of_value_ae_eq {q : ENNReal} [Fact (1 ≤ q)]
     (hUV : U ≤ V) (hU : U ≤ Omega) (k : ℕ) {u : Wkp mu Omega p (k + 1)}
     {v : Wkp mu V q (k + 1)} (h : value (k + 1) v =ᵐ[mu.restrict U] value (k + 1) u) :
@@ -214,8 +220,8 @@ theorem iteratedGradient_restrictL_ae_eq_of_value_ae_eq {q : ENNReal} [Fact (1 �
   (iteratedGradient_ae_eq_of_value_ae_eq k ((value_restrictL_ae hUV (k + 1) v).trans
     (h.trans (value_restrictL_ae hU (k + 1) u).symm))).trans (iteratedGradient_restrictL_ae hU k u)
 
-/-- Restriction commutes with the highest weak derivative projection.
-Use `rw` with this lemma: `simp` does not match its dependently indexed left-hand side. -/
+/-- Restriction commutes with the highest weak derivative projection. Use {tactic}`rw` with this
+lemma: {tactic}`simp` does not match its dependently indexed left-hand side. -/
 theorem iteratedGradient_restrictL (hU : U ≤ Omega) (k : ℕ)
     (u : Wkp mu Omega p (k + 1)) :
     iteratedGradient k (restrictL hU (k + 1) u) =
@@ -225,8 +231,8 @@ theorem iteratedGradient_restrictL (hU : U ≤ Omega) (k : ℕ)
   Lp.ext ((iteratedGradient_restrictL_ae hU k u).trans
     (Lp.coeFn_LpToLpOfMeasureLeSMul _ _ _).symm)
 
-/-- Forgetting the highest derivative commutes with restriction.
-Use `rw` with this lemma: `simp` does not match its dependently indexed left-hand side. -/
+/-- Forgetting the highest derivative commutes with restriction. Use {tactic}`rw` with this lemma:
+{tactic}`simp` does not match its dependently indexed left-hand side. -/
 theorem lowerOrder_restrictL (hU : U ≤ Omega) (k : ℕ)
     (u : Wkp mu Omega p (k + 1)) :
     lowerOrder k (restrictL hU (k + 1) u) = restrictL hU k (lowerOrder k u) := by
@@ -261,7 +267,7 @@ theorem restrictL_restrictL (hU : U ≤ Omega) (hV : V ≤ U) (k : ℕ)
   exact ((value_restrictL_ae hV k _).trans hsecond).trans
     (value_restrictL_ae (hV.trans hU) k u).symm
 
-/-- At order zero, Sobolev restriction is Mathlib's `Lᵖ` restriction. -/
+/-- At order zero, Sobolev restriction is Mathlib's $`L^p` restriction. -/
 @[simp]
 theorem restrictL_zero (hU : U ≤ Omega) :
     restrictL (mu := mu) (p := p) hU 0 =
@@ -297,7 +303,7 @@ theorem restrictL_comp_toOrderL (hU : U ≤ Omega) {j k : ℕ} (h : j ≤ k) :
   ContinuousLinearMap.ext fun u => (toOrderL_restrictL hU h u).symm
 
 /-- Restricting to an open subdomain restricts each intermediate weak derivative via
-`MeasureTheory.Lp.LpToLpOfMeasureLeSMul`. -/
+{name}`MeasureTheory.Lp.LpToLpOfMeasureLeSMul`. -/
 theorem iteratedGradient_toOrderL_restrictL (hU : U ≤ Omega) {j k : ℕ} (h : j + 1 ≤ k)
     (u : Wkp mu Omega p k) :
     iteratedGradient j (toOrderL h (restrictL hU k u)) =
@@ -316,8 +322,8 @@ theorem iteratedGradient_toOrderL_restrictL_ae (hU : U ≤ Omega) {j k : ℕ} (h
   rw [toOrderL_restrictL]
   exact iteratedGradient_restrictL_ae hU j (toOrderL h u)
 
-/-- Restriction to `U` preserves the `Lᵖ` norm of the value of a Sobolev function vanishing almost
-everywhere on `Ω` off a set `K` with `Ω ∩ K ⊆ U`. -/
+/-- Restriction to {lean}`U` preserves the $`L^p` norm of the value of a Sobolev function vanishing
+almost everywhere on $`\Omega` off a set {lean}`K` with $`\Omega \cap K \subseteq U`. -/
 theorem norm_value_restrictL_eq_of_value_ae_eq_zero (hU : U ≤ Omega) {K : Set E}
     (hKU : (Omega : Set E) ∩ K ⊆ U) (k : ℕ) {u : Wkp mu Omega p k}
     (hu : ∀ᵐ x ∂mu.restrict (Omega : Set E), x ∉ K → value k u x = 0) :
@@ -327,8 +333,9 @@ theorem norm_value_restrictL_eq_of_value_ae_eq_zero (hU : U ≤ Omega) {K : Set 
   filter_upwards [hu, ae_restrict_mem Omega.isOpen.measurableSet] with x hx hxΩ hxU
   exact hx fun hxK ↦ hxU (hKU ⟨hxΩ, hxK⟩)
 
-/-- Restriction to `U` preserves the norm of a Sobolev function vanishing almost everywhere on `Ω`
-off a closed set `K` with `Ω ∩ K ⊆ U`: all its weak derivatives vanish off `K` as well. -/
+/-- Restriction to {lean}`U` preserves the norm of a Sobolev function vanishing almost everywhere on
+$`\Omega` off a closed set {lean}`K` with $`\Omega \cap K \subseteq U`: all its weak derivatives
+vanish off {lean}`K` as well. -/
 theorem norm_restrictL_eq_of_value_ae_eq_zero_of_isClosed (hU : U ≤ Omega) {K : Set E}
     (hK : IsClosed K) (hKU : (Omega : Set E) ∩ K ⊆ U) :
     ∀ (k : ℕ) {u : Wkp mu Omega p k},

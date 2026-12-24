@@ -24,6 +24,8 @@ import TauCeti.MeasureTheory.VectorMeasure.RadonNikodymProperty.Universal
 import TauCeti.Topology.Algebra.Support
 import TauCeti.Topology.MetricSpace.Lipschitz.CompactSupport
 
+set_option doc.verso true
+
 /-!
 # Bounded difference quotients and the Radon–Nikodým property
 
@@ -53,7 +55,7 @@ function `φ` with the difference quotients of `f`
 (`TauCeti.integral_smul_inv_smul_sub_tendsto_neg_integral_lineDeriv_smul`). Their norms are
 bounded by `∫ |φ| ‖δ_t f‖`, where `δ_t f` is the difference quotient with step `t`. The scalar
 functions `‖δ_t f‖` lie in the ball of radius `C` of `Lᵖ`, so, viewed as functionals on `L^q` for
-the conjugate exponent `q < ∞`, they have a weak-* limit point along an ultrafilter by the
+the conjugate exponent `q < ∞`, they have a weak-\* limit point along an ultrafilter by the
 Banach–Alaoglu theorem. The integral representation of `(L^q)⋆` turns this limit point into a
 function `h ∈ Lᵖ` with `‖h‖_p ≤ C`
 (`MeasureTheory.Lp.exists_tendsto_integral_mul_of_eventually_eLpNorm_le`), and then
@@ -92,9 +94,9 @@ property (`TauCeti.hasRNP_of_forall_lipschitzWith_ae_differentiableAt`).
 
 ## References
 
-* W. Arendt and M. Kreuter, *Mapping theorems for Sobolev spaces of vector-valued functions*,
+* W. Arendt and M. Kreuter, _Mapping theorems for Sobolev spaces of vector-valued functions_,
   Studia Math. 240 (2018), Theorems 2.2 and 2.5.
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces, Volume I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces, Volume I_,
   Section 2.5.
 -/
 
@@ -111,8 +113,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E}
   {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
 
-/-- A distributional derivative dominated by `∫ w |φ|` extends from the test functions to a
-contraction on `L¹(w μ)`. -/
+/-- A distributional derivative dominated by $`\int w \, |\varphi|` extends from the test functions
+to a contraction on $`L^1(w \mu)`. -/
 private theorem exists_opNorm_le_one_apply_ambientToLp_eq [CompleteSpace X] {f : E → X}
     (hf : LocallyIntegrable f μ) (v : E) {w : E → ℝ≥0} (hwm : Measurable w)
     [IsFiniteMeasureOnCompacts (μ.withDensity fun x => (w x : ℝ≥0∞))]
@@ -153,13 +155,15 @@ private theorem exists_opNorm_le_one_apply_ambientToLp_eq [CompleteSpace X] {f :
   exact ⟨T.extendOfNorm ι.toLinearMap, LinearMap.opNorm_extendOfNorm_le hι zero_le_one hTι,
     fun φ => (LinearMap.extendOfNorm_eq hι ⟨1, hTι⟩ φ).trans (hT φ)⟩
 
-/-- **Dominated distributional derivatives under the Radon–Nikodým property.** Let `X` have the
-Radon–Nikodým property and let `f : E → X` be locally integrable. If the distributional
-derivative of `f` in the direction `v` is dominated by a locally integrable `h ≥ 0`,
+/-- *Dominated distributional derivatives under the Radon–Nikodým property.* Let {lean}`X` have the
+Radon–Nikodým property and let $`f : E \to X` be locally integrable. If the distributional
+derivative of {lean}`f` in the direction {lean}`v` is dominated by a locally integrable $`h \ge 0`,
 
-`‖∫ ∂_v φ • f‖ ≤ ∫ h |φ|` for every test function `φ`,
+$`\left\| \int \partial_v \varphi \cdot f \right\| \le \int h \, |\varphi|` for every test function
+$`\varphi`,
 
-then `f` has a weak derivative `g` in the direction `v` with `‖g‖ ≤ h` almost everywhere. -/
+then {lean}`f` has a weak derivative $`g` in the direction {lean}`v` with $`\|g\| \le h` almost
+everywhere. -/
 theorem HasRNP.exists_hasWeakLineDerivOn_of_norm_integral_le (hX : HasRNP X) {f : E → X}
     (hf : LocallyIntegrable f μ) (v : E) {h : E → ℝ≥0}
     (hh : LocallyIntegrable (fun x => (h x : ℝ)) μ)
@@ -211,16 +215,17 @@ theorem HasRNP.exists_hasWeakLineDerivOn_of_norm_integral_le (hX : HasRNP X) {f 
   filter_upwards [TestFunction.coeFn_ambientToLp (𝕜 := ℝ) (p := 1) φ, hkk'] with x h₁ h₂
   rw [h₁, h₂]
 
-/-- **Bounded difference quotients give weak derivatives.** Let `X` have the Radon–Nikodým property,
-let `1 < p ≤ ∞` and let `f : E → X` be locally integrable. If, for arbitrarily small `t ≠ 0`, the
-difference quotients of `f` in the direction `v` satisfy
+/-- *Bounded difference quotients give weak derivatives.* Let {lean}`X` have the Radon–Nikodým
+property, let $`1 < p \le \infty` and let $`f : E \to X` be locally integrable. If, for arbitrarily
+small $`t \ne 0`, the difference quotients of {lean}`f` in the direction {lean}`v` satisfy
 
-`‖t⁻¹ • (f (· + t • v) - f)‖_p ≤ C`,
+$`\|t^{-1} \cdot (f (\cdot + t \cdot v) - f)\|_p \le C`,
 
-then `f` has a weak derivative `g` in the direction `v` on the whole space with `‖g‖_p ≤ C`.
+then {lean}`f` has a weak derivative $`g` in the direction {lean}`v` on the whole space with
+$`\|g\|_p \le C`.
 
-The hypothesis is only asked frequently as `t → 0`; a bound for every `t ≠ 0` implies it. The
-exponent `p = 1` is excluded because the conclusion fails there even for scalar functions. -/
+The hypothesis is only asked frequently as $`t \to 0`; a bound for every $`t \ne 0` implies it. The
+exponent $`p = 1` is excluded because the conclusion fails there even for scalar functions. -/
 theorem HasRNP.exists_hasWeakLineDerivOn_of_frequently_eLpNorm_inv_smul_sub_le
     [μ.IsAddHaarMeasure] (hX : HasRNP X) {p : ℝ≥0∞} (hp : 1 < p) {f : E → X}
     (hf : LocallyIntegrable f μ) (v : E) (C : ℝ≥0)
@@ -270,10 +275,10 @@ theorem HasRNP.exists_hasWeakLineDerivOn_of_frequently_eLpNorm_inv_smul_sub_le
   exact ⟨g, (memLp_iff_eLpNorm_of_ne_zero (zero_lt_one.trans hp).ne').2
     (hg.trans_lt ENNReal.coe_lt_top), hg, hfg⟩
 
-/-- **Bounded difference quotients along `1 / (n + 1)` are weak derivatives.** Let `X` have the
-Radon–Nikodým property, let `1 < p ≤ ∞`, `f ∈ Lᵖ(μ; X)` and `v ∈ E`. If
-`(n + 1) ‖f (· + v / (n + 1)) - f‖_p ≤ M` for infinitely many `n`, then `f` has a weak derivative
-`g` along `v` on the whole space, with `‖g‖_p ≤ M`. -/
+/-- *Bounded difference quotients along $`1 / (n + 1)` are weak derivatives.* Let {lean}`X` have the
+Radon–Nikodým property, let $`1 < p \le \infty`, $`f \in L^p(\mu; X)` and $`v \in E`. If
+$`(n + 1) \|f (\cdot + v / (n + 1)) - f\|_p \le M` for infinitely many $`n`, then {lean}`f` has a
+weak derivative $`g` along {lean}`v` on the whole space, with $`\|g\|_p \le M`. -/
 theorem HasRNP.exists_hasWeakLineDerivOn_of_frequently_norm_translateLp_sub_le
     [μ.IsAddHaarMeasure] (hX : HasRNP X) {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : 1 < p) (f : Lp X p μ)
     (v : E) {M : ℝ}
@@ -295,16 +300,17 @@ theorem HasRNP.exists_hasWeakLineDerivOn_of_frequently_norm_translateLp_sub_le
     Real.norm_of_nonneg (by positivity)]
   exact ENNReal.ofReal_le_ofReal hn
 
-/-! ### Characterization of the Radon–Nikodým property -/
+/-! # Characterization of the Radon–Nikodým property -/
 
 section Characterization
 
 variable [μ.IsAddHaarMeasure]
 
-/-- **Bounded difference quotients along a basis give a weak gradient.** Let `X` have the
-Radon–Nikodým property, let `1 < p ≤ ∞` and let `f : E → X` be locally integrable. If, in each
-direction `b i` of a basis of `E`, the difference quotients of `f` are bounded in `Lᵖ` for
-arbitrarily small steps, then `f` has a weak Fréchet derivative in `Lᵖ` on the whole space. -/
+/-- *Bounded difference quotients along a basis give a weak gradient.* Let {lean}`X` have the
+Radon–Nikodým property, let $`1 < p \le \infty` and let $`f : E \to X` be locally integrable. If, in
+each direction $`b(i)` of a basis of {lean}`E`, the difference quotients of {lean}`f` are bounded in
+$`L^p` for arbitrarily small steps, then {lean}`f` has a weak Fréchet derivative in $`L^p` on the
+whole space. -/
 theorem HasRNP.exists_hasWeakFDerivOn_of_frequently_eLpNorm_inv_smul_sub_le {ι : Type*}
     (hX : HasRNP X) (b : Module.Basis ι ℝ E) {p : ℝ≥0∞} (hp : 1 < p) {f : E → X}
     (hf : LocallyIntegrable f μ)
@@ -331,9 +337,9 @@ theorem HasRNP.exists_hasWeakFDerivOn_of_frequently_eLpNorm_inv_smul_sub_le {ι 
   exact (ContinuousLinearMap.smulRightL ℝ ℝ ℝ E X (c i)).comp_memLp' (hg i)
 
 open scoped ContDiff in
-/-- If every compactly supported Lipschitz function `E → X` is weakly differentiable, then for
-every `1`-Lipschitz curve `γ` and every smooth compactly supported `η`, the curve `η • γ` has a
-weak derivative on the line. -/
+/-- If every compactly supported Lipschitz function $`E \to X` is weakly differentiable, then for
+every $`1`-Lipschitz curve {lean}`γ` and every smooth compactly supported {lean}`η`, the curve
+$`\eta \cdot \gamma` has a weak derivative on the line. -/
 private theorem exists_hasWeakLineDerivOn_smul [Nontrivial E]
     (H : ∀ (K : ℝ≥0) (f : E → X), LipschitzWith K f → HasCompactSupport f →
       ∃ Df : E → E →L[ℝ] X, HasWeakFDerivOn μ ⊤ f Df)
@@ -387,11 +393,11 @@ private theorem exists_hasWeakLineDerivOn_smul [Nontrivial E]
     smul_smul, ← mul_assoc, hχβ]
   rw [integral_smul_const, integral_mul_const, χb.integral_normed, one_mul]
 
-/-- **Weak differentiability of Lipschitz functions and the Radon–Nikodým property.** Let `E` be
-a nontrivial finite-dimensional real normed space with an additive Haar measure `μ`. If every
-compactly supported Lipschitz function `E → X` has a weak Fréchet derivative on `E`, then `X` has
-the Radon–Nikodým property. This is the higher-dimensional form of
-`TauCeti.hasRNP_of_forall_lipschitzWith_memW1pLoc`. -/
+/-- *Weak differentiability of Lipschitz functions and the Radon–Nikodým property.* Let {lean}`E` be
+a nontrivial finite-dimensional real normed space with an additive Haar measure {lean}`μ`. If every
+compactly supported Lipschitz function $`E \to X` has a weak Fréchet derivative on {lean}`E`, then
+{lean}`X` has the Radon–Nikodým property. This is the higher-dimensional form of
+{name}`TauCeti.hasRNP_of_forall_lipschitzWith_memW1pLoc`. -/
 theorem hasRNP_of_forall_lipschitzWith_hasCompactSupport_exists_hasWeakFDerivOn [Nontrivial E]
     (H : ∀ (K : ℝ≥0) (f : E → X), LipschitzWith K f → HasCompactSupport f →
       ∃ Df : E → E →L[ℝ] X, HasWeakFDerivOn μ ⊤ f Df) :
@@ -420,13 +426,13 @@ theorem hasRNP_of_forall_lipschitzWith_hasCompactSupport_exists_hasWeakFDerivOn 
   filter_upwards [(htop ▸ hh').ae_hasDerivAt_top hγ.continuous (ae_eq_refl γ)] with t ht
   exact ht.differentiableAt
 
-/-- **The difference-quotient characterization of the Radon–Nikodým property.** Let `E` be a
-nontrivial finite-dimensional real normed space with an additive Haar measure `μ` and a basis `b`,
-and let `1 < p ≤ ∞`. A real normed space `X` has the Radon–Nikodým property if and only if every
-`f ∈ Lᵖ(E; X)` whose difference quotients in each direction `b i` are bounded in `Lᵖ` has a weak
-Fréchet derivative in `Lᵖ`. The forward direction is
-`TauCeti.HasRNP.exists_hasWeakFDerivOn_of_frequently_eLpNorm_inv_smul_sub_le`; for the converse,
-compactly supported Lipschitz functions have bounded difference quotients. -/
+/-- *The difference-quotient characterization of the Radon–Nikodým property.* Let {lean}`E` be a
+nontrivial finite-dimensional real normed space with an additive Haar measure {lean}`μ` and a basis
+{lean}`b`, and let $`1 < p \le \infty`. A real normed space {lean}`X` has the Radon–Nikodým property
+if and only if every $`f \in L^p(E; X)` whose difference quotients in each direction $`b(i)` are
+bounded in $`L^p` has a weak Fréchet derivative in $`L^p`. The forward direction is
+{name}`TauCeti.HasRNP.exists_hasWeakFDerivOn_of_frequently_eLpNorm_inv_smul_sub_le`; for the
+converse, compactly supported Lipschitz functions have bounded difference quotients. -/
 theorem _root_.Module.Basis.hasRNP_iff_forall_eLpNorm_inv_smul_sub_le_exists_hasWeakFDerivOn
     [Nontrivial E] {ι : Type*} (b : Module.Basis ι ℝ E) {p : ℝ≥0∞} (hp : 1 < p) :
     HasRNP X ↔ ∀ f : E → X, MemLp f p μ →

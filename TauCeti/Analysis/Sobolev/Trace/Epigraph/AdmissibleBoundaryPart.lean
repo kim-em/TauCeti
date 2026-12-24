@@ -12,47 +12,54 @@ import TauCeti.Analysis.Sobolev.Trace.BoundaryPart
 import TauCeti.Analysis.Sobolev.Trace.Extension
 import TauCeti.Analysis.Sobolev.Trace.Tangential
 import TauCeti.Analysis.Sobolev.W1p.BoundaryPart.ChangeOfVariables
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functions vanishing on a part of a Lipschitz graph over an admissible base region
 
-Let `φ : E → ℝ` be Lipschitz and let `B ⊆ E` be an admissible base region
-(`Set.IsAdmissibleBaseRegion`): all of `E`, empty, or, after a linear isometry
-`f : E ≃ₗᵢ[ℝ] WithLp 2 (ℝ × E')`, the region `{y | β (f y).snd < (f y).fst}` strictly above the
-graph of a Lipschitz function `β` on `E'`. The part `Γ = {(φ y, y) | y ∈ B}` of the graph of `φ`
-lying over `B` is the local model of an admissible boundary part of a Lipschitz domain
-(`Set.IsBoundaryPartChart`). This file proves the trace characterization of the Sobolev functions
-vanishing on `Γ` in this model: for `1 ≤ p < ∞`, a function `u` in `W^{1,p}` of the region
-`{φ y < t}` above the graph lies in `W^{1,p}_Γ` (`TauCeti.w1pVanishingOnSubmodule`) if and only if
-its trace on the graph vanishes almost everywhere on `B`
-(`W1p.mem_w1pVanishingOnSubmodule_iff_normalEpigraphTrace_ae_eq_zero_of_isAdmissibleBaseRegion`).
-The flat case, the half-space `{a < t}` with `Γ = {a} × B`, is
-`W1p.mem_w1pVanishingOnSubmodule_iff_halfSpaceTrace_ae_eq_zero_of_isAdmissibleBaseRegion`.
+Let $`\varphi : E \to \mathbb{R}` be Lipschitz and let $`B \subseteq E` be an admissible base region
+({name}`Set.IsAdmissibleBaseRegion`): all of $`E`, empty, or, after a linear isometry $`f` from $`E`
+onto $`\operatorname{WithLp}(2, \mathbb{R} \times E')`, the region
+$`\{y \mid \beta(f(y)_2) < f(y)_1\}` strictly above the graph of a Lipschitz function $`\beta` on
+$`E'`. The part $`\Gamma = \{(\varphi(y), y) \mid y \in B\}` of the graph of $`\varphi` lying over
+$`B` is the local model of an admissible boundary part of a Lipschitz domain
+({name}`Set.IsBoundaryPartChart`). This file proves the trace characterization of the Sobolev
+functions vanishing on $`\Gamma` in this model: for $`1 \le p < \infty`, a function $`u` in
+$`W^{1,p}` of the region $`\{\varphi(y) < t\}` above the graph lies in $`W^{1,p}_{\Gamma}`
+({name}`TauCeti.w1pVanishingOnSubmodule`) if and only if its trace on the graph vanishes almost
+everywhere on $`B`
+({forward (full := TauCeti.W1p.mem_w1pVanishingOnSubmodule_iff_normalEpigraphTrace_ae_eq_zero_of_isAdmissibleBaseRegion)}`W1p.mem_w1pVanishingOnSubmodule_iff_normalEpigraphTrace_ae_eq_zero_of_isAdmissibleBaseRegion`).
+The flat case, the half-space $`\{a < t\}` with $`\Gamma = \{a\} \times B`, is
+{forward (full := TauCeti.W1p.mem_w1pVanishingOnSubmodule_iff_halfSpaceTrace_ae_eq_zero_of_isAdmissibleBaseRegion)}`W1p.mem_w1pVanishingOnSubmodule_iff_halfSpaceTrace_ae_eq_zero_of_isAdmissibleBaseRegion`.
 
 ## The argument
 
-Two Lipschitz shears reduce the statement to a half-hyperplane `{a} × {ℓ < c}` in the boundary
-of a half-space, where it is the characterization
-`TauCeti.W1p.exists_seq_tendsto_restrictL_ofTestFunctionₗ_iff_halfSpaceTrace_ae_eq_zero`. The
-shear `TauCeti.graphFlattening φ` carries the region above the graph onto the half-space
-`{0 < t}` and `Γ` onto `{0} × B`; precomposition with it preserves `W^{1,p}_Γ`
-(`TauCeti.W1p.compMeasurePreservingL_mem_w1pVanishingOnSubmodule_iff`) and turns the trace on the
-graph into the half-space trace (`TauCeti.W1p.normalEpigraphTrace`). For an interface region
-`B = {β (f y).snd < (f y).fst}`, the shear `σ = f⁻¹ ∘ graphFlattening β ∘ f` of the base is a
-volume-preserving bi-Lipschitz homeomorphism of `E` with `B = σ⁻¹ {0 < (f y).fst}`, and
-`(t, y) ↦ (t, σ y)` preserves the half-space. Precomposition with it preserves `W^{1,p}_Γ` again,
-and acts on traces by composition with `σ` (`TauCeti.W1p.halfSpaceTrace_compMeasurePreservingL`),
-so both sides of the characterization pass from `{0 < (f y).fst}` to `B`. The cases `B = E` and
-`B = ∅` are the kernel theorem `TauCeti.W1p.mem_w1p0Submodule_iff_halfSpaceTrace_eq_zero` and the
-density of restrictions of whole-space Sobolev functions.
+Two Lipschitz shears reduce the statement to a half-hyperplane $`\{a\} \times \{\ell < c\}` in the
+boundary of a half-space, where it is the characterization
+{name}`TauCeti.W1p.exists_seq_tendsto_restrictL_ofTestFunctionₗ_iff_halfSpaceTrace_ae_eq_zero`. The
+shear {name}`TauCeti.graphFlattening` of φ carries the region above the graph onto the half-space
+$`\{0 < t\}` and $`\Gamma` onto $`\{0\} \times B`; precomposition with it preserves
+$`W^{1,p}_{\Gamma}` ({name}`TauCeti.W1p.compMeasurePreservingL_mem_w1pVanishingOnSubmodule_iff`) and
+turns the trace on the graph into the half-space trace ({name}`TauCeti.W1p.normalEpigraphTrace`).
+For an interface region $`B = \{\beta(f(y)_2) < f(y)_1\}`, the shear
+$`\sigma = f^{-1} \circ \operatorname{graphFlattening}(\beta) \circ f` of the base is a
+volume-preserving bi-Lipschitz homeomorphism of $`E` with $`B = \sigma^{-1}\{0 < f(y)_1\}`, and
+$`(t, y) \mapsto (t, \sigma y)` preserves the half-space. Precomposition with it preserves
+$`W^{1,p}_{\Gamma}` again, and acts on traces by composition with $`\sigma`
+({name}`TauCeti.W1p.halfSpaceTrace_compMeasurePreservingL`), so both sides of the characterization
+pass from $`\{0 < f(y)_1\}` to $`B`. The cases $`B = E` and $`B = \emptyset` are the kernel theorem
+{name}`TauCeti.W1p.mem_w1p0Submodule_iff_halfSpaceTrace_eq_zero` and the density of restrictions of
+whole-space Sobolev functions.
 
 ## References
 
 * S. Bauer, D. Pauly, M. Schomburg, *The Maxwell compactness property in bounded weak Lipschitz
-  domains with mixed boundary conditions*, SIAM J. Math. Anal. **48** (2016), 2912–2943, §2.1
-  (strong Lipschitz pairs), Lemma 3.1 and Appendix A (the trace characterization for `p = 2` in
+  domains with mixed boundary conditions*, SIAM J. Math. Anal. *48* (2016), 2912–2943, §2.1
+  (strong Lipschitz pairs), Lemma 3.1 and Appendix A (the trace characterization for $`p = 2` in
   dimension three, by flattening the boundary and the interface).
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §5.5, Theorem 2 (functions of zero
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §5.5, Theorem 2 (functions of zero
   trace).
 -/
 
@@ -70,10 +77,10 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 /-! ### Tangential changes of variables -/
 
-/-- **Tangential homeomorphisms transport the trace characterization.** Let `σ` be a
-volume-preserving homeomorphism of `E` such that `σ` and `σ⁻¹` are Lipschitz. If the functions in
-`W^{1,p}` of the half-space `{a < t}` vanishing on `{a} × S` are those whose trace vanishes on `S`,
-the same holds for `σ⁻¹(S)`. -/
+/-- *Tangential homeomorphisms transport the trace characterization.* Let {lean}`σ` be a
+volume-preserving homeomorphism of {lean}`E` such that {lean}`σ` and $`\sigma^{-1}` are Lipschitz.
+If the functions in $`W^{1,p}` of the half-space $`\{a < t\}` vanishing on $`\{a\} \times S` are
+those whose trace vanishes on {lean}`S`, the same holds for $`\sigma^{-1}(S)`. -/
 private theorem mem_w1pVanishingOnSubmodule_iff_halfSpaceTrace_ae_eq_zero_preimage
     (hp : p ≠ ∞) (a : ℝ) (σ : E ≃ₜ E) {K K' : ℝ≥0} (hσ : LipschitzWith K σ)
     (hσ' : LipschitzWith K' σ.symm) (hσm : MeasurePreserving σ) {S : Set E} (hS : MeasurableSet S)
@@ -124,11 +131,11 @@ private theorem mem_w1pVanishingOnSubmodule_iff_halfSpaceTrace_ae_eq_zero_preima
 
 /-! ### The half-space -/
 
-/-- The flat model with an affine interface: on the half-space `{a < t}`, for nonzero `ℓ`, the
-functions vanishing on the half-hyperplane `{a} × {ℓ < c}` are those whose trace vanishes on
-`{ℓ < c}`. This is the sequential characterization
-`TauCeti.W1p.exists_seq_tendsto_restrictL_ofTestFunctionₗ_iff_halfSpaceTrace_ae_eq_zero`, read
-through `TauCeti.mem_w1pVanishingOnSubmodule_iff_exists_seq_tendsto`. -/
+/-- The flat model with an affine interface: on the half-space $`\{a < t\}`, for nonzero {lean}`ℓ`,
+the functions vanishing on the half-hyperplane $`\{a\} \times \{\ell < c\}` are those whose trace
+vanishes on $`\{\ell < c\}`. This is the sequential characterization
+{name}`TauCeti.W1p.exists_seq_tendsto_restrictL_ofTestFunctionₗ_iff_halfSpaceTrace_ae_eq_zero`, read
+through {name}`TauCeti.mem_w1pVanishingOnSubmodule_iff_exists_seq_tendsto`. -/
 private theorem mem_w1pVanishingOnSubmodule_iff_halfSpaceTrace_ae_eq_zero_setOf_lt
     (hp : p ≠ ∞) (a c : ℝ) {ℓ : E →L[ℝ] ℝ} (hℓ : ℓ ≠ 0)
     (u : W1p volume (normalHalfSpace (E := E) a) p) :
@@ -161,11 +168,12 @@ private theorem mem_w1pVanishingOnSubmodule_iff_halfSpaceTrace_ae_eq_zero_setOf_
         {x | x.fst = a ∧ ℓ x.snd ≤ c} := fun x hx => ⟨hx.1, le_of_lt hx.2⟩
     exact ⟨φ, fun k => (hφ k).mono_right (closure_minimal hsub hK), hlim⟩
 
-/-- **The trace characterization on a half-space, for a boundary part over an admissible base
-region.** Let `1 ≤ p < ∞`, let `H = {x | a < x.fst}` in `ℝ × E`, and let `B ⊆ E` be an admissible
-base region whose interfaces are modelled on an inner product space `E'`. A
-function `u ∈ W^{1,p}(H)` lies in `W^{1,p}_Γ(H)` for `Γ = {a} × B` if and only if its trace on
-`{a} × E` vanishes almost everywhere on `B`. -/
+/-- *The trace characterization on a half-space, for a boundary part over an admissible base
+region.* Let $`1 \le p < \infty`, let $`H = \{x \mid a < x_1\}` in $`\mathbb{R} \times E`, and let
+$`B \subseteq E` be an admissible base region whose interfaces are modelled on an inner product
+space {lean}`E'`. A function $`u \in W^{1,p}(H)` lies in $`W^{1,p}_{\Gamma}(H)` for
+$`\Gamma = \{a\} \times B` if and only if its trace on $`\{a\} \times E` vanishes almost everywhere
+on {lean}`B`. -/
 theorem W1p.mem_w1pVanishingOnSubmodule_iff_halfSpaceTrace_ae_eq_zero_of_isAdmissibleBaseRegion
     {E' : Type*} [NormedAddCommGroup E'] [InnerProductSpace ℝ E']
     [MeasurableSpace E'] [BorelSpace E'] (hp : p ≠ ∞) (a : ℝ) {B : Set E}
@@ -222,12 +230,13 @@ theorem W1p.mem_w1pVanishingOnSubmodule_iff_halfSpaceTrace_ae_eq_zero_of_isAdmis
 
 /-! ### The region above a Lipschitz graph -/
 
-/-- **The trace characterization above a Lipschitz graph, for a boundary part over an admissible
-base region.** Let `1 ≤ p < ∞`, let `φ` be Lipschitz, and let `B ⊆ E` be an admissible base region
-whose interfaces are modelled on an inner product space `E'`. A function `u` in
-`W^{1,p}` of the region `{φ y < t}` above the graph of `φ` lies in `W^{1,p}_Γ` for the part
-`Γ = {(φ y, y) | y ∈ B}` of the graph over `B` if and only if its trace on the graph
-(`TauCeti.W1p.normalEpigraphTrace`) vanishes almost everywhere on `B`. -/
+/-- *The trace characterization above a Lipschitz graph, for a boundary part over an admissible base
+region.* Let $`1 \le p < \infty`, let {lean}`φ` be Lipschitz, and let $`B \subseteq E` be an
+admissible base region whose interfaces are modelled on an inner product space {lean}`E'`. A
+function {lean}`u` in $`W^{1,p}` of the region $`\{\varphi(y) < t\}` above the graph of {lean}`φ`
+lies in $`W^{1,p}_{\Gamma}` for the part $`\Gamma = \{(\varphi(y), y) \mid y \in B\}` of the graph
+over {lean}`B` if and only if its trace on the graph ({name}`TauCeti.W1p.normalEpigraphTrace`)
+vanishes almost everywhere on {lean}`B`. -/
 theorem W1p.mem_w1pVanishingOnSubmodule_iff_normalEpigraphTrace_ae_eq_zero_of_isAdmissibleBaseRegion
     {E' : Type*} [NormedAddCommGroup E'] [InnerProductSpace ℝ E']
     [MeasurableSpace E'] [BorelSpace E'] (hp : p ≠ ∞) {φ : C(E, ℝ)} {K : ℝ≥0}

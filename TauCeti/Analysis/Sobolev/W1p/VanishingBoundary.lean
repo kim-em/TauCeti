@@ -9,55 +9,62 @@ public import TauCeti.Analysis.Sobolev.W1p.BoundaryPart
 public import TauCeti.Analysis.Sobolev.W1p.Truncation
 import TauCeti.Analysis.Sobolev.W1p.ContDiff
 import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sobolev functions vanishing continuously on the boundary
 
-Let `Ω` be a bounded open set and `1 ≤ p < ∞`. A function `u ∈ W^{1,p}(Ω)` that agrees almost
-everywhere on `Ω` with a function `g` continuous on the closure of `Ω` and zero on its frontier
-lies in `W^{1,p}_0(Ω)`. So for a function continuous up to the boundary, the classical boundary
-condition `u = 0` on `∂Ω` implies the Sobolev one, with no regularity of `∂Ω` assumed.
+Let $`\Omega` be a bounded open set and $`1 \le p < \infty`. A function $`u \in W^{1,p}(\Omega)`
+that agrees almost everywhere on $`\Omega` with a function $`g` continuous on the closure of
+$`\Omega` and zero on its frontier lies in $`W^{1,p}_0(\Omega)`. So for a function continuous up to
+the boundary, the classical boundary condition $`u = 0` on $`\partial\Omega` implies the Sobolev
+one, with no regularity of $`\partial\Omega` assumed.
 
-The proof truncates. For `k > 0` the truncation `(u - k)⁺` vanishes outside the compact set
-`{x ∈ closure Ω | g x ≥ k}`, which lies inside `Ω` because `g` vanishes on the frontier, so it
-belongs to `W^{1,p}_0(Ω)`. As `k → 0` it tends to `u⁺` in `W^{1,p}(Ω)`: on a domain of finite
-measure `(u - k)⁺` is the positive part of `u - k`, and taking positive parts is continuous on
-`W^{1,p}(Ω)` (`TauCeti.W1p.continuous_posPart`). The same argument applied to `-u` handles `u⁻`.
-It uses only that each superlevel set `{x ∈ Ω | k ≤ |g x|}`, `k > 0`, lies in a compact subset of
-`Ω`, so it also applies to functions unbounded inside `Ω`, such as `log log (4 / ‖x‖) - log log 4`
-on the unit ball (`TauCeti.W1p.mem_w1p0Submodule_of_forall_exists_isCompact`).
+The proof truncates. For $`k > 0` the truncation $`(u - k)^+` vanishes outside the compact set
+$`\{x \in \overline{\Omega} \mid g(x) \ge k\}`, which lies inside $`\Omega` because $`g` vanishes on
+the frontier, so it belongs to $`W^{1,p}_0(\Omega)`. As $`k \to 0` it tends to $`u^+` in
+$`W^{1,p}(\Omega)`: on a domain of finite measure $`(u - k)^+` is the positive part of $`u - k`, and
+taking positive parts is continuous on $`W^{1,p}(\Omega)` ({name}`TauCeti.W1p.continuous_posPart`).
+The same argument applied to $`-u` handles $`u^-`. It uses only that each superlevel set
+$`\{x \in \Omega \mid k \le |g(x)|\}`, $`k > 0`, lies in a compact subset of $`\Omega`, so it also
+applies to functions unbounded inside $`\Omega`, such as $`\log \log (4 / \|x\|) - \log \log 4` on
+the unit ball ({forward}`TauCeti.W1p.mem_w1p0Submodule_of_forall_exists_isCompact`).
 
-The same truncation shows that a function vanishing on a set `Γ` lies in the space `W^{1,p}_Γ(Ω)`
-of Sobolev functions vanishing on `Γ` (`TauCeti.w1pVanishingOnSubmodule`), when it agrees with a
-locally Lipschitz function on the whole space that is zero on `Γ`, hence on `closure Γ`: its
-truncations at positive levels vanish near `closure Γ`.
+The same truncation shows that a function vanishing on a set $`\Gamma` lies in the space
+$`W^{1,p}_{\Gamma}(\Omega)` of Sobolev functions vanishing on $`\Gamma`
+({name}`TauCeti.w1pVanishingOnSubmodule`), when it agrees with a locally Lipschitz function on the
+whole space that is zero on $`\Gamma`, hence on $`\operatorname{closure}(\Gamma)`: its truncations
+at positive levels vanish near $`\operatorname{closure}(\Gamma)`.
 
 ## Main declarations
 
-* `TauCeti.exists_isCompact_inter_preimage_Ici_subset_subset`: the superlevel sets
-  `{x ∈ Ω | k ≤ g x}`, `k > 0`, of a function vanishing on the frontier lie in a compact subset
-  of `Ω`.
-* `TauCeti.W1p.posPart_sub_posPart_neg`: `u = u⁺ - (-u)⁺` in `W^{1,p}(Ω)`.
-* `TauCeti.W1p.posPart_mem_of_forall_posPartAbove_mem`: on a domain of finite measure, `u⁺` lies
-  in every closed set containing the truncations `(u - k)⁺`, `k > 0`.
-* `TauCeti.W1p.mem_w1p0Submodule_of_forall_exists_isCompact`: on a domain of finite measure, a
-  Sobolev function whose superlevel sets `{x ∈ Ω | k ≤ |g x|}`, `k > 0`, lie in compact subsets of
-  `Ω` belongs to `W^{1,p}_0(Ω)`.
-* `TauCeti.W1p.mem_w1p0Submodule_of_continuousOn_closure`: a Sobolev function on a bounded
+* {forward}`TauCeti.exists_isCompact_inter_preimage_Ici_subset_subset`: the superlevel sets
+  $`\{x \in \Omega \mid k \le g(x)\}`, $`k > 0`, of a function vanishing on the frontier lie in a
+  compact subset of $`\Omega`.
+* {forward}`TauCeti.W1p.posPart_sub_posPart_neg`: $`u = u^+ - (-u)^+` in $`W^{1,p}(\Omega)`.
+* {forward}`TauCeti.W1p.posPart_mem_of_forall_posPartAbove_mem`: on a domain of finite measure,
+  $`u^+` lies in every closed set containing the truncations $`(u - k)^+`, $`k > 0`.
+* {forward}`TauCeti.W1p.mem_w1p0Submodule_of_forall_exists_isCompact`: on a domain of finite
+  measure, a Sobolev function whose superlevel sets $`\{x \in \Omega \mid k \le |g(x)|\}`, $`k > 0`,
+  lie in compact subsets of $`\Omega` belongs to $`W^{1,p}_0(\Omega)`.
+* {forward}`TauCeti.W1p.mem_w1p0Submodule_of_continuousOn_closure`: a Sobolev function on a bounded
   domain that agrees with a function continuous on the closure and vanishing on the frontier
-  lies in `W^{1,p}_0(Ω)`.
-* `TauCeti.W1p.exists_mem_w1p0Submodule_value_ae_eq_of_contDiff`: on a bounded domain, a `C¹`
-  function vanishing on the frontier is the value of an element of `W^{1,p}_0(Ω)`.
-* `TauCeti.W1p.posPart_add_mem_w1p0Submodule`: the positive part of `ψ + G`, for `ψ ∈ W^{1,p}_0(Ω)`
-  and `G` continuous up to the boundary and nonpositive there, lies in `W^{1,p}_0(Ω)`.
-* `TauCeti.W1p.mem_w1pVanishingOnSubmodule_of_locallyLipschitz_of_eqOn_zero`: a Sobolev function
-  on a bounded domain that agrees with a locally Lipschitz function vanishing on `Γ` lies in
-  `W^{1,p}_Γ(Ω)`.
+  lies in $`W^{1,p}_0(\Omega)`.
+* {forward}`TauCeti.W1p.exists_mem_w1p0Submodule_value_ae_eq_of_contDiff`: on a bounded domain, a
+  $`C^1` function vanishing on the frontier is the value of an element of $`W^{1,p}_0(\Omega)`.
+* {forward}`TauCeti.W1p.posPart_add_mem_w1p0Submodule`: the positive part of $`\psi + G`, for
+  $`\psi \in W^{1,p}_0(\Omega)` and $`G` continuous up to the boundary and nonpositive there, lies
+  in $`W^{1,p}_0(\Omega)`.
+* {forward}`TauCeti.W1p.mem_w1pVanishingOnSubmodule_of_locallyLipschitz_of_eqOn_zero`: a Sobolev
+  function on a bounded domain that agrees with a locally Lipschitz function vanishing on $`\Gamma`
+  lies in $`W^{1,p}_{\Gamma}(\Omega)`.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
-  Section 7.4 (truncations of Sobolev functions) and Section 7.5 (the spaces `W^{k,p}_0`).
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
+  Section 7.4 (truncations of Sobolev functions) and Section 7.5 (the spaces $`W^{k,p}_0`).
 -/
 
 public section
@@ -71,9 +78,10 @@ variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpa
   [FiniteDimensional ℝ E] [BorelSpace E] {mu : Measure E} [mu.IsAddHaarMeasure]
   {Omega : Opens E} {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **Superlevel sets stay away from the boundary.** Let `g` be continuous on the closure of a
-bounded set `U` of a proper metric space and zero on its frontier. For every `k > 0` the
-points of `U` where `k ≤ g` lie in a compact subset of `U`, namely `closure U ∩ g ⁻¹' Ici k`. -/
+/-- *Superlevel sets stay away from the boundary.* Let {lean}`g` be continuous on the closure of a
+bounded set {lean}`U` of a proper metric space and zero on its frontier. For every $`k > 0` the
+points of {lean}`U` where $`k \le g` lie in a compact subset of {lean}`U`, namely
+{lean}`closure U ∩ g ⁻¹' Ici k`. -/
 theorem exists_isCompact_inter_preimage_Ici_subset_subset {X : Type*} [MetricSpace X]
     [ProperSpace X] {U : Set X} (hb : Bornology.IsBounded U) {g : X → ℝ}
     (hg : ContinuousOn g (closure U)) (hg0 : ∀ x ∈ frontier U, g x = 0) {k : ℝ} (hk : 0 < k) :
@@ -87,8 +95,9 @@ theorem exists_isCompact_inter_preimage_Ici_subset_subset {X : Type*} [MetricSpa
   simp only [mem_preimage, mem_Ici, hx0] at hxk
   linarith
 
-/-- A truncation `(u - k)⁺` at a positive level of a Sobolev function whose superlevel set
-`{x ∈ Ω | k ≤ g x}` lies in a compact subset of the domain has compact support in the domain. -/
+/-- A truncation $`(u - k)^+` at a positive level of a Sobolev function whose superlevel set
+$`\{x \in \Omega \mid k \le g(x)\}` lies in a compact subset of the domain has compact support in
+the domain. -/
 private theorem posPartAbove_mem_w1p0Submodule_of_isCompact (hp : p ≠ ∞) {K : Set E}
     (hK : IsCompact K) (hKO : K ⊆ (Omega : Set E)) {g : E → ℝ} {k : ℝ} (hk : 0 < k)
     (hg : ∀ x ∈ (Omega : Set E), k ≤ g x → x ∈ K) {u : W1p mu Omega p}
@@ -100,8 +109,8 @@ private theorem posPartAbove_mem_w1p0Submodule_of_isCompact (hp : p ≠ ∞) {K 
   have hlt : g x < k := not_le.1 fun h => hxK (hg x hxO h)
   rw [hx, hxg, max_eq_right (by linarith)]
 
-/-- **A Sobolev function is the difference of its positive and negative parts**:
-`u = u⁺ - (-u)⁺` in `W^{1,p}(Ω)`, for `1 ≤ p < ∞`. -/
+/-- *A Sobolev function is the difference of its positive and negative parts*:
+$`u = u^+ - (-u)^+` in $`W^{1,p}(\Omega)`, for $`1 \le p < \infty`. -/
 theorem W1p.posPart_sub_posPart_neg (hp : p ≠ ∞) (u : W1p mu Omega p) :
     W1p.posPart hp u - W1p.posPart hp (-u) = u := by
   refine W1p.ext_value (Lp.ext ?_)
@@ -114,10 +123,11 @@ theorem W1p.posPart_sub_posPart_neg (hp : p ≠ ∞) (u : W1p mu Omega p) :
   rw [h1, Pi.sub_apply, W1p.value_posPart, W1p.value_posPart, h2, h3, h4, Pi.neg_apply,
     max_zero_sub_eq_self]
 
-/-- **The positive part is the limit of the truncations.** On a domain of finite measure and for
-`1 ≤ p < ∞`, if every truncation `(u - k)⁺` at a positive level `k` of `u ∈ W^{1,p}(Ω)` lies in a
-closed set `s`, then so does `u⁺`: on such a domain `(u - k)⁺` is the positive part of `u - k`,
-and taking positive parts is continuous on `W^{1,p}(Ω)`, so `(u - k)⁺ → u⁺` as `k → 0⁺`. -/
+/-- *The positive part is the limit of the truncations.* On a domain of finite measure and for
+$`1 \le p < \infty`, if every truncation $`(u - k)^+` at a positive level $`k` of
+$`u \in W^{1,p}(\Omega)` lies in a closed set {lean}`s`, then so does $`u^+`: on such a domain
+$`(u - k)^+` is the positive part of $`u - k`, and taking positive parts is continuous on
+$`W^{1,p}(\Omega)`, so $`(u - k)^+ \to u^+` as $`k \to 0^+`. -/
 theorem W1p.posPart_mem_of_forall_posPartAbove_mem (hp : p ≠ ∞) (hΩ : mu Omega ≠ ∞)
     {s : Set (W1p mu Omega p)} (hs : IsClosed s) {u : W1p mu Omega p}
     (h : ∀ k (hk : 0 < k), W1p.posPartAbove hp hk.le u ∈ s) : W1p.posPart hp u ∈ s := by
@@ -149,10 +159,11 @@ theorem W1p.posPart_mem_of_forall_posPartAbove_mem (hp : p ≠ ∞) (hΩ : mu Om
   rw [hshift hk.le]
   exact h k hk
 
-/-- **A Sobolev function that is small near the boundary lies in `W^{1,p}_0(Ω)`.** Let `Ω` have
-finite measure and `1 ≤ p < ∞`. If `u ∈ W^{1,p}(Ω)` agrees almost everywhere on `Ω` with a
-function `g` such that for every `k > 0` the points of `Ω` where `k ≤ |g|` lie in a compact subset
-of `Ω`, then `u ∈ W^{1,p}_0(Ω)`. The function `g` may be unbounded inside `Ω`. -/
+/-- *A Sobolev function that is small near the boundary lies in $`W^{1,p}_0(\Omega)`.* Let $`\Omega`
+have finite measure and $`1 \le p < \infty`. If $`u \in W^{1,p}(\Omega)` agrees almost everywhere on
+$`\Omega` with a function {lean}`g` such that for every $`k > 0` the points of $`\Omega` where
+$`k \le |g|` lie in a compact subset of $`\Omega`, then $`u \in W^{1,p}_0(\Omega)`. The function
+{lean}`g` may be unbounded inside $`\Omega`. -/
 theorem W1p.mem_w1p0Submodule_of_forall_exists_isCompact (hp : p ≠ ∞) (hΩ : mu Omega ≠ ∞)
     {g : E → ℝ} (hg : ∀ k : ℝ, 0 < k → ∃ K, IsCompact K ∧ K ⊆ (Omega : Set E) ∧
       ∀ x ∈ (Omega : Set E), k ≤ |g x| → x ∈ K)
@@ -171,10 +182,11 @@ theorem W1p.mem_w1p0Submodule_of_forall_exists_isCompact (hp : p ≠ ∞) (hΩ :
   exact (w1p0Submodule mu Omega p).toSubmodule.sub_mem (hpos (fun x => le_abs_self _) hu)
     (hpos (fun x => neg_le_abs _) hneg)
 
-/-- **A Sobolev function vanishing continuously on the boundary lies in `W^{1,p}_0(Ω)`.** Let `Ω`
-be bounded and `1 ≤ p < ∞`. If `u ∈ W^{1,p}(Ω)` agrees almost everywhere on `Ω` with a function
-`g` that is continuous on `closure Ω` and zero on `frontier Ω`, then `u ∈ W^{1,p}_0(Ω)`. No
-regularity of the boundary is assumed. -/
+/-- *A Sobolev function vanishing continuously on the boundary lies in $`W^{1,p}_0(\Omega)`.* Let
+$`\Omega` be bounded and $`1 \le p < \infty`. If $`u \in W^{1,p}(\Omega)` agrees almost everywhere
+on $`\Omega` with a function {lean}`g` that is continuous on $`\operatorname{closure}(\Omega)` and
+zero on $`\operatorname{frontier}(\Omega)`, then $`u \in W^{1,p}_0(\Omega)`. No regularity of the
+boundary is assumed. -/
 theorem W1p.mem_w1p0Submodule_of_continuousOn_closure (hp : p ≠ ∞)
     (hb : Bornology.IsBounded (Omega : Set E)) {g : E → ℝ}
     (hg : ContinuousOn g (closure (Omega : Set E)))
@@ -186,10 +198,11 @@ theorem W1p.mem_w1p0Submodule_of_continuousOn_closure (hp : p ≠ ∞)
     (fun x hx => by simp [hg0 x hx]) hk
   exact ⟨K, hK, hKO, fun x hx hkx => hUK ⟨hx, hkx⟩⟩
 
-/-- **A `C¹` function vanishing on the boundary gives an element of `W^{1,p}_0(Ω)`.** Let `Ω` be
-bounded and `1 ≤ p < ∞`. A `C¹` function `g` on the whole space that is zero on `frontier Ω` is,
-on `Ω`, the value of an element of `W^{1,p}_0(Ω)`: it is `C¹` near the compact closure of `Ω`, so
-it lies in `W^{1,p}(Ω)`, and it vanishes continuously on the boundary. -/
+/-- *A $`C^1` function vanishing on the boundary gives an element of $`W^{1,p}_0(\Omega)`.* Let
+$`\Omega` be bounded and $`1 \le p < \infty`. A $`C^1` function {lean}`g` on the whole space that is
+zero on $`\operatorname{frontier}(\Omega)` is, on $`\Omega`, the value of an element of
+$`W^{1,p}_0(\Omega)`: it is $`C^1` near the compact closure of $`\Omega`, so it lies in
+$`W^{1,p}(\Omega)`, and it vanishes continuously on the boundary. -/
 theorem W1p.exists_mem_w1p0Submodule_value_ae_eq_of_contDiff (hp : p ≠ ∞)
     (hb : Bornology.IsBounded (Omega : Set E)) {g : E → ℝ} (hg : ContDiff ℝ 1 g)
     (hg0 : ∀ x ∈ frontier (Omega : Set E), g x = 0) :
@@ -200,10 +213,11 @@ theorem W1p.exists_mem_w1p0Submodule_value_ae_eq_of_contDiff (hp : p ≠ ∞)
   exact ⟨u, W1p.mem_w1p0Submodule_of_continuousOn_closure hp hb hg.continuous.continuousOn hg0 hu,
     hu⟩
 
-/-- **Positive parts below continuous boundary values.** Let `Ω` be bounded and `1 ≤ p < ∞`. If
-`ψ ∈ W^{1,p}_0(Ω)` and `G ∈ W^{1,p}(Ω)` agrees almost everywhere on `Ω` with a function `g`
-continuous on `closure Ω` and nonpositive on `frontier Ω`, then `(ψ + G)⁺ ∈ W^{1,p}_0(Ω)`: the
-boundary values of `ψ + G` are nonpositive. -/
+/-- *Positive parts below continuous boundary values.* Let $`\Omega` be bounded and
+$`1 \le p < \infty`. If $`\psi \in W^{1,p}_0(\Omega)` and $`G \in W^{1,p}(\Omega)` agrees almost
+everywhere on $`\Omega` with a function {lean}`g` continuous on $`\operatorname{closure}(\Omega)`
+and nonpositive on $`\operatorname{frontier}(\Omega)`, then $`(\psi + G)^+ \in W^{1,p}_0(\Omega)`:
+the boundary values of $`\psi + G` are nonpositive. -/
 theorem W1p.posPart_add_mem_w1p0Submodule (hp : p ≠ ∞) (hb : Bornology.IsBounded (Omega : Set E))
     {ψ G : W1p mu Omega p} (hψ : ψ ∈ w1p0Submodule mu Omega p) {g : E → ℝ}
     (hg : ContinuousOn g (closure (Omega : Set E)))
@@ -234,8 +248,9 @@ section BoundaryPart
 
 variable {Γ : Set E}
 
-/-- A truncation `(u - k)⁺` at a positive level of a Sobolev function on a bounded domain that
-agrees with a locally Lipschitz function vanishing on `closure Γ` lies in `W^{1,p}_Γ(Ω)`. -/
+/-- A truncation $`(u - k)^+` at a positive level of a Sobolev function on a bounded domain that
+agrees with a locally Lipschitz function vanishing on {lean}`closure Γ` lies in
+$`W^{1,p}_{\Gamma}(\Omega)`. -/
 private theorem posPartAbove_mem_w1pVanishingOnSubmodule_of_locallyLipschitz (hp : p ≠ ∞)
     (hb : Bornology.IsBounded (Omega : Set E)) {g : E → ℝ} (hg : LocallyLipschitz g)
     (hg0 : ∀ x ∈ closure Γ, g x = 0) {u : W1p mu Omega p}
@@ -282,12 +297,13 @@ private theorem posPartAbove_mem_w1pVanishingOnSubmodule_of_locallyLipschitz (hp
     _ ≤ M := le_max_left C 0
   rw [hx, hxg, hGx, h1, mul_one, min_eq_left (max_le hgM (le_max_right _ _))]
 
-/-- **A Sobolev function equal to a locally Lipschitz function vanishing on `Γ` lies in
-`W^{1,p}_Γ(Ω)`.** Let `Ω` be bounded and `1 ≤ p < ∞`. If `u ∈ W^{1,p}(Ω)` agrees almost everywhere
-on `Ω` with a locally Lipschitz function `g` on the whole space that is zero on `Γ`, then
-`u ∈ W^{1,p}_Γ(Ω)`. No regularity of `Ω` or `Γ` is assumed, and unlike
-`TauCeti.W1p.mem_w1pVanishingOnSubmodule_of_locallyLipschitz`, `g` need not vanish near `Γ` nor
-have compact support. -/
+/-- *A Sobolev function equal to a locally Lipschitz function vanishing on {lean}`Γ` lies in
+$`W^{1,p}_{\Gamma}(\Omega)`.* Let $`\Omega` be bounded and $`1 \le p < \infty`. If
+$`u \in W^{1,p}(\Omega)` agrees almost everywhere on $`\Omega` with a locally Lipschitz function
+{lean}`g` on the whole space that is zero on {lean}`Γ`, then $`u \in W^{1,p}_{\Gamma}(\Omega)`. No
+regularity of $`\Omega` or {lean}`Γ` is assumed, and unlike
+{name}`TauCeti.W1p.mem_w1pVanishingOnSubmodule_of_locallyLipschitz`, {lean}`g` need not vanish near
+{lean}`Γ` nor have compact support. -/
 theorem W1p.mem_w1pVanishingOnSubmodule_of_locallyLipschitz_of_eqOn_zero
     (hp : p ≠ ∞) (hb : Bornology.IsBounded (Omega : Set E)) {g : E → ℝ} (hg : LocallyLipschitz g)
     (hg0 : EqOn g 0 Γ) {u : W1p mu Omega p}

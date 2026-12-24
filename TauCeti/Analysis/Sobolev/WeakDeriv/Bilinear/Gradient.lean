@@ -7,23 +7,27 @@ module
 
 public import TauCeti.Analysis.Sobolev.WeakDeriv.Bilinear.Holder
 public import Mathlib.Analysis.InnerProductSpace.Dual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The scalar weak Leibniz rule in gradient form
 
-For real-valued functions `f` and `g` on an inner product space whose weak derivatives are given
-by weak gradients `a` and `b`, that is `Df = ⟪a, ·⟫` and `Dg = ⟪b, ·⟫`, the product `f g` has
-weak gradient
+For real-valued functions $`f` and $`g` on an inner product space whose weak derivatives are given
+by weak gradients $`a` and $`b`, that is $`Df = \langle a, \cdot \rangle` and
+$`Dg = \langle b, \cdot \rangle`, the product $`f g` has weak gradient
 
-`∇(f g) = f b + g a`
+$`\nabla(f g) = f b + g a`
 
-under the Hölder integrability hypotheses of `TauCeti.HasWeakFDerivOn.bilin_of_memLp` on compact
-subsets of the domain (`TauCeti.HasWeakFDerivOn.mul_innerSL_of_memLp`). This is the bilinear rule
-for multiplication `ℝ × ℝ → ℝ`, rewritten from derivatives to gradients.
+under the Hölder integrability hypotheses of {name}`TauCeti.HasWeakFDerivOn.bilin_of_memLp` on
+compact subsets of the domain ({forward}`TauCeti.HasWeakFDerivOn.mul_innerSL_of_memLp`). This is the
+bilinear rule for multiplication $`\mathbb{R} \times \mathbb{R} \to \mathbb{R}`, rewritten from
+derivatives to gradients.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §5.2.3 (weak product rules).
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §5.2.3 (weak product rules).
 -/
 
 public section
@@ -36,9 +40,10 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure] {Ω : Opens E}
 
-/-- **The scalar weak Leibniz rule in gradient form.** If `f` and `g` have weak gradients `a` and
-`b` on `Ω`, and `f`, `a`, `g`, `b` lie in `Lᵖ`, `L^{p'}`, `L^q`, `L^{q'}` on compact subsets of
-`Ω` for Hölder-compatible finite exponents, then `f g` has weak gradient `f b + g a` on `Ω`. -/
+/-- *The scalar weak Leibniz rule in gradient form.* If {lean}`f` and {lean}`g` have weak gradients
+{lean}`a` and {lean}`b` on {lean}`Ω`, and {lean}`f`, {lean}`a`, {lean}`g`, {lean}`b` lie in $`L^p`,
+$`L^{p'}`, $`L^q`, $`L^{q'}` on compact subsets of {lean}`Ω` for Hölder-compatible finite exponents,
+then $`f g` has weak gradient {lean}`f • b + g • a` on {lean}`Ω`. -/
 theorem HasWeakFDerivOn.mul_innerSL_of_memLp {p p' q q' : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ p')]
     [Fact (1 ≤ q)] [Fact (1 ≤ q')] (hp : p ≠ ⊤) (hp' : p' ≠ ⊤) (hq : q ≠ ⊤) (hq' : q' ≠ ⊤)
     (hpq : p⁻¹ + q⁻¹ ≤ 1) (hp'q : p'⁻¹ + q⁻¹ ≤ 1) (hpq' : p⁻¹ + q'⁻¹ ≤ 1)

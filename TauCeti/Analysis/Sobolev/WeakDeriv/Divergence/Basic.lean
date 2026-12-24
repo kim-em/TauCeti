@@ -13,27 +13,31 @@ import Mathlib.MeasureTheory.Measure.OpenPos
 import TauCeti.Analysis.Calculus.Gradient
 import TauCeti.Analysis.Distribution.TestFunction.Gradient
 import TauCeti.Analysis.Distribution.TestFunction.Inner
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak divergence and solenoidal fields
 
-On an open set, weak divergence is defined by pairing a locally integrable vector field with
-scalar test gradients. The field is solenoidal if these pairings vanish. The predicate supports
-restriction and changes of representative, and agrees with the trace when the field has a weak
-Fréchet derivative. Against an additive Haar measure it therefore recovers classical divergence
-for a continuously differentiable field. In particular, the kernel of divergence on test
-fields consists exactly of the weakly solenoidal test fields. In a weak equation tested against
-test functions on `Ω`, a datum `h - div u` with `u` of weak divergence `g` is the single datum
-`h - g` (`TauCeti.HasWeakDivergenceOn.setIntegral_inner_gradient_add_setIntegral_mul_eq`).
+On an open set, weak divergence is defined by pairing a locally integrable vector field with scalar
+test gradients. The field is solenoidal if these pairings vanish. The predicate supports restriction
+and changes of representative, and agrees with the trace when the field has a weak Fréchet
+derivative. Against an additive Haar measure it therefore recovers classical divergence for a
+continuously differentiable field. In particular, the kernel of divergence on test fields consists
+exactly of the weakly solenoidal test fields. In a weak equation tested against test functions on
+$`\Omega`, a datum $`h - \operatorname{div}(u)` with $`u` of weak divergence $`g` is the single
+datum $`h - g`
+({forward}`TauCeti.HasWeakDivergenceOn.setIntegral_inner_gradient_add_setIntegral_mul_eq`).
 
-A field `u • e` pointing in a fixed direction `e` has as weak divergence the weak derivative of `u`
-in the direction `e`. So, against an additive Haar measure, it is solenoidal as soon as the scalar
-`u` is locally integrable on the open set and locally constant along the lines parallel to `e`
-through it, with no further regularity of `u` across them, as for the shear `(g(x₂), 0)` of the
-plane.
+A field $`u \cdot e` pointing in a fixed direction $`e` has as weak divergence the weak derivative
+of $`u` in the direction $`e`. So, against an additive Haar measure, it is solenoidal as soon as the
+scalar $`u` is locally integrable on the open set and locally constant along the lines parallel to
+$`e` through it, with no further regularity of $`u` across them, as for the shear $`(g(x_2), 0)` of
+the plane.
 
 Solenoidality is preserved under uniformly bounded almost everywhere limits
-(`TauCeti.IsSolenoidalOn.of_tendsto`).
+({forward}`TauCeti.IsSolenoidalOn.of_tendsto`).
 -/
 
 public section
@@ -50,9 +54,10 @@ section Basic
 
 variable [CompleteSpace E]
 
-/-- The locally integrable field `u` has weak divergence `g` on `Ω` with respect to `μ` if
-`∫ ⟪u, ∇φ⟫ ∂μ = -∫ φ g ∂μ` for every scalar test function on `Ω`. This gives the usual
-distributional divergence when `μ` is an additive Haar measure. -/
+/-- The locally integrable field {lean}`u` has weak divergence {lean}`g` on {lean}`Ω` with respect
+to {lean}`μ` if $`\int \langle u, \nabla \varphi \rangle \, d\mu = -\int \varphi \, g \, d\mu` for
+every scalar test function on {lean}`Ω`. This gives the usual distributional divergence when
+{lean}`μ` is an additive Haar measure. -/
 def HasWeakDivergenceOn (μ : Measure E) (Ω : Opens E) (u : E → E) (g : E → ℝ) : Prop :=
   LocallyIntegrableOn u Ω μ ∧ LocallyIntegrableOn g Ω μ ∧
     ∀ φ : 𝓓(Ω, ℝ), ∫ x, ⟪u x, ∇ (φ : E → ℝ) x⟫_ℝ ∂μ = -∫ x, φ x * g x ∂μ
@@ -63,7 +68,7 @@ theorem hasWeakDivergenceOn_iff :
       ∀ φ : 𝓓(Ω, ℝ), ∫ x, ⟪u x, ∇ (φ : E → ℝ) x⟫_ℝ ∂μ = -∫ x, φ x * g x ∂μ :=
   (Iff.rfl)
 
-/-- A solenoidal field is locally integrable and has weak divergence zero on `Ω`. -/
+/-- A solenoidal field is locally integrable and has weak divergence zero on {lean}`Ω`. -/
 def IsSolenoidalOn (μ : Measure E) (Ω : Opens E) (u : E → E) : Prop :=
   HasWeakDivergenceOn μ Ω u 0
 
@@ -103,7 +108,8 @@ theorem mono (hu : HasWeakDivergenceOn μ Ω u g) (hΩ : Ω' ≤ Ω) : HasWeakDi
     fun φ ↦ hu.integral_inner_gradient_eq_neg_integral_mul
       ⟨φ, φ.contDiff, φ.hasCompactSupport, φ.tsupport_subset.trans hΩ⟩⟩
 
-/-- Almost-everywhere changes of the field and of its divergence on `Ω` preserve weak divergence. -/
+/-- Almost-everywhere changes of the field and of its divergence on {lean}`Ω` preserve weak
+divergence. -/
 theorem congr_ae (hu : HasWeakDivergenceOn μ Ω u g) (huv : u =ᵐ[μ.restrict Ω] v)
     (hgh : g =ᵐ[μ.restrict Ω] h) : HasWeakDivergenceOn μ Ω v h := by
   refine ⟨hu.locallyIntegrableOn.congr huv, hu.locallyIntegrableOn_divergence.congr hgh, fun φ ↦ ?_⟩
@@ -177,13 +183,14 @@ theorem sum {ι : Type*} {w : ι → E → E} {q : ι → E → ℝ} (s : Finset
     simpa only [Finset.sum_insert ha] using
       (hs a (Finset.mem_insert_self a s)).add (ih fun i hi ↦ hs i (Finset.mem_insert_of_mem hi))
 
-/-- **A divergence datum is a zeroth-order datum.** If `u` has weak divergence `g` on `Ω` and `h`
-is locally integrable on `Ω`, then for every test function `φ` on `Ω`
+/-- *A divergence datum is a zeroth-order datum.* If {lean}`u` has weak divergence {lean}`g` on
+{lean}`Ω` and {lean}`h` is locally integrable on {lean}`Ω`, then for every test function {lean}`φ`
+on {lean}`Ω`
 
-`∫_Ω ⟪u, ∇φ⟫ + ∫_Ω h φ = ∫_Ω (h - g) φ`.
+$`\int_\Omega \langle u, \nabla \varphi \rangle + \int_\Omega h \varphi = \int_\Omega (h - g) \varphi`.
 
-So a weak equation with right-hand side `h - div u` is the weak equation with the single datum
-`h - g`. -/
+So a weak equation with right-hand side $`h - \operatorname{div}(u)` is the weak equation with the
+single datum $`h - g`. -/
 theorem setIntegral_inner_gradient_add_setIntegral_mul_eq (hu : HasWeakDivergenceOn μ Ω u g)
     (hh : LocallyIntegrableOn h Ω μ) (φ : 𝓓(Ω, ℝ)) :
     (∫ x in Ω, ⟪u x, ∇ (φ : E → ℝ) x⟫_ℝ ∂μ) + ∫ x in Ω, h x * φ x ∂μ =
@@ -248,10 +255,10 @@ theorem sum [OpensMeasurableSpace E] {ι : Type*} {w : ι → E → E} (s : Fins
     (HasWeakDivergenceOn.sum (q := fun _ ↦ 0) s fun i hi ↦
       isSolenoidalOn_iff_hasWeakDivergenceOn.mp (hs i hi))
 
-/-- **Solenoidality passes to bounded limits.** If solenoidal fields `w i` are uniformly bounded
-and converge almost everywhere along a countably generated filter to a field `v`, then `v` is
-solenoidal on `Ω`: it is bounded, hence locally integrable, and the pairings with test gradients
-pass to the limit by dominated convergence. -/
+/-- *Solenoidality passes to bounded limits.* If solenoidal fields $`w_i` are uniformly bounded and
+converge almost everywhere along a countably generated filter to a field {lean}`v`, then {lean}`v`
+is solenoidal on {lean}`Ω`: it is bounded, hence locally integrable, and the pairings with test
+gradients pass to the limit by dominated convergence. -/
 theorem of_tendsto [OpensMeasurableSpace E] [IsLocallyFiniteMeasure μ] {ι : Type*}
     {l : Filter ι} [l.IsCountablyGenerated] [l.NeBot] {w : ι → E → E} {C : ℝ}
     (hw : ∀ i, IsSolenoidalOn μ Ω (w i)) (hwm : ∀ i, AEStronglyMeasurable (w i) μ)
@@ -283,8 +290,8 @@ theorem of_tendsto [OpensMeasurableSpace E] [IsLocallyFiniteMeasure μ] {ι : Ty
 
 end IsSolenoidalOn
 
-/-- If the scalar field `u` has weak derivative `u'` in the direction `e`, then the vector field
-`u • e` has weak divergence `u'`. -/
+/-- If the scalar field {lean}`u` has weak derivative {lean}`u'` in the direction {lean}`e`, then
+the vector field $`u \cdot e` has weak divergence {lean}`u'`. -/
 theorem HasWeakLineDerivOn.hasWeakDivergenceOn_smul_const {u u' : E → ℝ} {e : E}
     (hu : HasWeakLineDerivOn μ Ω u u' e) :
     HasWeakDivergenceOn μ Ω (fun x ↦ u x • e) u' := by
@@ -325,12 +332,12 @@ theorem HasWeakDivergenceOn.ae_eq (hu : HasWeakDivergenceOn μ Ω u g)
 
 variable [μ.IsAddHaarMeasure]
 
-/-- The weak divergence of a `C¹` field is the trace of its classical derivative. -/
+/-- The weak divergence of a $`C^1` field is the trace of its classical derivative. -/
 theorem _root_.ContDiffOn.hasWeakDivergenceOn (hu : ContDiffOn ℝ 1 u Ω) :
     HasWeakDivergenceOn μ Ω u (fun x ↦ LinearMap.trace ℝ E (fderiv ℝ u x)) :=
   hu.hasWeakFDerivOn_fderiv.hasWeakDivergenceOn
 
-/-- A `C¹` field is solenoidal exactly when its classical divergence vanishes throughout the
+/-- A $`C^1` field is solenoidal exactly when its classical divergence vanishes throughout the
 open set. -/
 theorem _root_.ContDiffOn.isSolenoidalOn_iff (hu : ContDiffOn ℝ 1 u Ω) :
     IsSolenoidalOn μ Ω u ↔ ∀ x ∈ (Ω : Set E), LinearMap.trace ℝ E (fderiv ℝ u x) = 0 := by
@@ -345,9 +352,9 @@ theorem _root_.ContDiffOn.isSolenoidalOn_iff (hu : ContDiffOn ℝ 1 u Ω) :
   · intro hzero
     exact hdiv.congr_ae .rfl (ae_restrict_of_forall_mem Ω.isOpen.measurableSet hzero)
 
-/-- A locally integrable scalar `f` that is locally constant along the lines in the direction `e`
-through each point of the open set makes `f • e` solenoidal there, with no further regularity of `f`
-across these lines and no condition on `f` outside the open set. -/
+/-- A locally integrable scalar {lean}`f` that is locally constant along the lines in the direction
+{lean}`e` through each point of the open set makes $`f \cdot e` solenoidal there, with no further
+regularity of {lean}`f` across these lines and no condition on {lean}`f` outside the open set. -/
 theorem
   _root_.MeasureTheory.LocallyIntegrableOn.isSolenoidalOn_smul_const_of_forall_eventuallyEq_add_smul
     {f : E → ℝ} {e : E} (hf : LocallyIntegrableOn f Ω μ)

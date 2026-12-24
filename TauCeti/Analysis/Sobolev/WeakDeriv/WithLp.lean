@@ -7,20 +7,23 @@ module
 
 public import TauCeti.Analysis.Normed.Lp.ProdLp
 public import TauCeti.Analysis.Sobolev.WeakDeriv.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak derivatives of graphs
 
-For `u : E → V` on a finite-dimensional domain and an identification `e` of `E × V` with a Banach
-space, the graph `x ↦ e (x, u x)` has weak derivative `x ↦ e ∘ (id, D x)` exactly when `D` is a
-weak derivative of `u` (`TauCeti.hasWeakFDerivOn_graph_iff`). For the `Lᵖ` product
-`WithLp p (E × V)` this reads: the graph `x ↦ (x, u x)` has weak derivative `x ↦ (id, D x)`
-(`TauCeti.hasWeakFDerivOn_toLp_prodMk_iff`). This is the first step of Gromov's graph construction
-for weak solutions of Cauchy–Riemann equations.
+For $`u : E \to V` on a finite-dimensional domain and an identification $`e` of $`E \times V` with a
+Banach space, the graph $`x \mapsto e(x, u(x))` has weak derivative $`x \mapsto e \circ (id, D x)`
+exactly when $`D` is a weak derivative of $`u` ({forward}`TauCeti.hasWeakFDerivOn_graph_iff`). For
+the $`L^p` product {forward_lean}`WithLp p (E × V)` this reads: the graph $`x \mapsto (x, u x)` has
+weak derivative $`x \mapsto (id, D x)` ({forward}`TauCeti.hasWeakFDerivOn_toLp_prodMk_iff`). This is
+the first step of Gromov's graph construction for weak solutions of Cauchy–Riemann equations.
 
 ## References
 
-* M. Gromov, *Pseudo holomorphic curves in symplectic manifolds*, Invent. Math. 82 (1985),
+* M. Gromov, _Pseudo holomorphic curves in symplectic manifolds_, Invent. Math. 82 (1985),
   307–347.
 -/
 
@@ -35,9 +38,10 @@ variable {p : ENNReal} [Fact (1 ≤ p)] {E V : Type*} [NormedAddCommGroup E] [No
   [NormedSpace ℝ V] [CompleteSpace V]
   {μ : Measure E} [μ.IsAddHaarMeasure] {Ω : Opens E} {u : E → V} {D : E → E →L[ℝ] V}
 
-/-- **The weak derivative of a graph.** On a finite-dimensional domain and for any identification
-`e` of `E × V` with a Banach space `W`, the graph `x ↦ e (x, u x)` has weak derivative
-`x ↦ e ∘ (id, D x)` on `Ω` exactly when `D` is a weak derivative of `u` on `Ω`. -/
+/-- *The weak derivative of a graph.* On a finite-dimensional domain and for any identification
+{lean}`e` of $`E \times V` with a Banach space {lean}`W`, the graph $`x \mapsto e(x, u(x))` has weak
+derivative $`x \mapsto e \circ (id, D x)` on {lean}`Ω` exactly when {lean}`D` is a weak derivative
+of {lean}`u` on {lean}`Ω`. -/
 theorem hasWeakFDerivOn_graph_iff {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W]
     [CompleteSpace W] (e : (E × V) ≃L[ℝ] W) :
     HasWeakFDerivOn μ Ω (fun x ↦ e (x, u x)) (fun x ↦
@@ -59,9 +63,9 @@ theorem hasWeakFDerivOn_graph_iff {W : Type*} [NormedAddCommGroup W] [NormedSpac
     rw [hfd] at hid
     exact (hid.prodMk h).clm_comp e.toContinuousLinearMap
 
-/-- **The weak derivative of a graph in an `Lᵖ` product.** On a finite-dimensional domain, the
-graph `x ↦ (x, u x)` in the `Lᵖ` product has weak derivative `x ↦ (id, D x)` on `Ω` exactly when
-`D` is a weak derivative of `u` on `Ω`. -/
+/-- *The weak derivative of a graph in an $`L^p` product.* On a finite-dimensional domain, the graph
+$`x \mapsto (x, u x)` in the $`L^p` product has weak derivative $`x \mapsto (id, D x)` on {lean}`Ω`
+exactly when {lean}`D` is a weak derivative of {lean}`u` on {lean}`Ω`. -/
 theorem hasWeakFDerivOn_toLp_prodMk_iff :
     HasWeakFDerivOn μ Ω (fun x ↦ WithLp.toLp p (x, u x)) (fun x ↦
         (WithLp.prodContinuousLinearEquiv p ℝ E V).symm.toContinuousLinearMap ∘L

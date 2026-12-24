@@ -9,60 +9,67 @@ public import TauCeti.Analysis.Sobolev.Semiclassical.UniformlyLocal.TubeChart
 import TauCeti.Analysis.Calculus.FDeriv.Equiv
 import TauCeti.Analysis.Calculus.IteratedFDeriv.CompContinuousLinearEquiv
 import TauCeti.Analysis.Calculus.IteratedFDeriv.NormalDilationMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nonlinear changes of tube in the mixed semiclassical Sobolev norms
 
-Let `E` be a finite-dimensional real inner product space and `V` a subspace of `E`, the normal
-directions of a tube around the zero section `Vᗮ`. Fields near the zero section are measured at
-the scale `h` by the mixed semiclassical Sobolev norms `‖f‖_{j,h,V}`
-(`Submodule.mixedSemiclassicalSobolevNorm`), which weight each normal derivative by `h`. In the
-rescaled normal coordinate, read through the normal dilation `N_h = Submodule.normalDilation V h`,
-a change of tube chart `Φ` becomes `Φ'_h = N_h⁻¹ ∘ Φ ∘ N_h`, and the mixed norms of `f` and `f ∘ Φ`
-are comparable with a constant independent of `h` as soon as `Φ'_h` is a change of variables with
-derivative and Jacobian bounds independent of `h`
-(`Submodule.memLp_mixedIteratedFDeriv_comp_and_mixedSemiclassicalSobolevNorm_comp_le`).
+Let $`E` be a finite-dimensional real inner product space and $`V` a subspace of $`E`, the normal
+directions of a tube around the zero section $`V^\perp`. Fields near the zero section are measured
+at the scale $`h` by the mixed semiclassical Sobolev norms $`\|f\|_{j,h,V}`
+({name}`Submodule.mixedSemiclassicalSobolevNorm`), which weight each normal derivative by $`h`. In
+the rescaled normal coordinate, read through the normal dilation
+$`N_h = \operatorname{normalDilation}(V, h)` ({name}`Submodule.normalDilation`), a change of tube
+chart $`\Phi` becomes $`\Phi'_h = N_h^{-1} \circ \Phi \circ N_h`, and the mixed norms of $`f` and
+$`f \circ \Phi` are comparable with a constant independent of $`h` as soon as $`\Phi'_h` is a change
+of variables with derivative and Jacobian bounds independent of $`h`
+({name}`Submodule.memLp_mixedIteratedFDeriv_comp_and_mixedSemiclassicalSobolevNorm_comp_le`).
 
 A fibrewise linear chart commutes with the normal dilations, so it is its own rescaled chart. This
-file treats a general, nonlinear change of tube: a `C^(j+1)` map `Φ`, injective on an open set `Ω`,
-that maps the zero section into itself and whose derivative is invertible along it. For an open
-set `U` with compact closure whose base points `P_{Vᗮ} x` lie in `Ω`, there are `h₀ > 0`
-and constants `L`, `c > 0` such that for every `0 < h ≤ h₀` the rescaled chart `Φ'_h` is a change of
-variables of order `j` on `U` with derivatives of orders `1` through `j` bounded by `L` and
-absolute value of the Jacobian determinant at least `c`
-(`Submodule.exists_pos_forall_isChangeOfVariables_normalDilation_inv_comp_comp`). Consequently the
-mixed norms at scale `h ≤ h₀` of fields with `f ∘ Φ` supported in `N_h '' U` satisfy
-`‖f ∘ Φ‖_{j,h,V} ≤ C ‖f‖_{j,h,V}` with `C` independent of `h`, and the mixed derivatives of `f ∘ Φ`
-are square integrable
-(`exists_pos_forall_memLp_mixedIteratedFDeriv_comp_and_mixedSemiclassicalSobolevNorm_comp_le`, in
-`Submodule`). For `U` the part of the tube `‖P_V x‖ < R` over a bounded open set of base points,
-these are the fields supported in the thin tube `‖P_V x‖ < R h`. When `j ≥ 1` and `U` is convex,
-the first derivative bound makes the rescaled charts Lipschitz on `U` uniformly in `h`, and the
-uniformly local mixed norms (`Submodule.uniformlyLocalMixedSemiclassicalSobolevNorm`) are stable in
-the same way, up to the change of cutoff of
-`Submodule.uniformlyLocalMixedSemiclassicalSobolevNorm_comp_le_of_tsupport_subset`
-(`exists_pos_forall_uniformlyLocalMixedSemiclassicalSobolevNorm_comp_le_of_mapsTo_orthogonal`).
+file treats a general, nonlinear change of tube: a $`C^{j+1}` map $`\Phi`, injective on an open set
+$`\Omega`, that maps the zero section into itself and whose derivative is invertible along it. For
+an open set $`U` with compact closure whose base points $`P_{V^\perp} x` lie in $`\Omega`, there are
+$`h_0 > 0` and constants $`L`, $`c > 0` such that for every $`0 < h \le h_0` the rescaled chart
+$`\Phi'_h` is a change of variables of order $`j` on $`U` with derivatives of orders $`1` through
+$`j` bounded by $`L` and absolute value of the Jacobian determinant at least $`c`
+({forward}`Submodule.exists_pos_forall_isChangeOfVariables_normalDilation_inv_comp_comp`).
+Consequently the mixed norms at scale $`h \le h_0` of fields with $`f \circ \Phi` supported in
+$`N_h '' U` satisfy $`\|f \circ \Phi\|_{j,h,V} \le C \|f\|_{j,h,V}` with $`C` independent of $`h`,
+and the mixed derivatives of $`f \circ \Phi` are square integrable
+({forward (full := Submodule.exists_pos_forall_memLp_mixedIteratedFDeriv_comp_and_mixedSemiclassicalSobolevNorm_comp_le)}`exists_pos_forall_memLp_mixedIteratedFDeriv_comp_and_mixedSemiclassicalSobolevNorm_comp_le`,
+in {name}`Submodule`). For $`U` the part of the tube $`\|P_V x\| < R` over a bounded open set of
+base points, these are the fields supported in the thin tube $`\|P_V x\| < R h`. When $`j \ge 1` and
+$`U` is convex, the first derivative bound makes the rescaled charts Lipschitz on $`U` uniformly in
+$`h`, and the uniformly local mixed norms
+({name}`Submodule.uniformlyLocalMixedSemiclassicalSobolevNorm`) are stable in the same way, up to
+the change of cutoff of
+{name}`Submodule.uniformlyLocalMixedSemiclassicalSobolevNorm_comp_le_of_tsupport_subset`
+({forward (full := Submodule.exists_pos_forall_uniformlyLocalMixedSemiclassicalSobolevNorm_comp_le_of_mapsTo_orthogonal)}`exists_pos_forall_uniformlyLocalMixedSemiclassicalSobolevNorm_comp_le_of_mapsTo_orthogonal`).
 
-The Jacobian determinant of `Φ'_h` at `x` is that of `Φ` at `N_h x`, a point within `h ‖P_V x‖` of
-the zero section. In the splitting `E = Vᗮ × V`, `(z, w) ↦ z + w`
-(`Submodule.prodEquivOfIsTopCompl`), the rescaled chart `Φ'_h` is the normal dilation map
-`(z, w) ↦ (g₁(z, h w), h⁻¹ g₂(z, h w))` of `Φ` read in the splitting (`TauCeti.normalDilationMap`),
-whose derivatives are bounded uniformly in small `h` because `Φ` preserves the zero section
-(`TauCeti.exists_eventually_forall_norm_iteratedFDeriv_normalDilationMap_le`).
+The Jacobian determinant of $`\Phi'_h` at $`x` is that of $`\Phi` at $`N_h x`, a point within
+$`h \|P_V x\|` of the zero section. In the splitting $`E = V^\perp \times V`,
+$`(z, w) \mapsto z + w` ({name}`Submodule.prodEquivOfIsTopCompl`), the rescaled chart $`\Phi'_h` is
+the normal dilation map $`(z, w) \mapsto (g_1(z, h w), h^{-1} g_2(z, h w))` of $`\Phi` read in the
+splitting ({name}`TauCeti.normalDilationMap`), whose derivatives are bounded uniformly in small $`h`
+because $`\Phi` preserves the zero section
+({name}`TauCeti.exists_eventually_forall_norm_iteratedFDeriv_normalDilationMap_le`).
 
 ## Main results
 
-* `Submodule.exists_pos_forall_isChangeOfVariables_normalDilation_inv_comp_comp`: the rescaled
-  charts of a nonlinear change of tube are changes of variables with constants uniform in small `h`.
-* `exists_pos_forall_memLp_mixedIteratedFDeriv_comp_and_mixedSemiclassicalSobolevNorm_comp_le`, in
-  `Submodule`: the mixed semiclassical norms of fields supported near the zero section are stable
-  under a nonlinear change of tube, uniformly in small `h`.
-* `exists_pos_forall_uniformlyLocalMixedSemiclassicalSobolevNorm_comp_le_of_mapsTo_orthogonal`, in
-  `Submodule`: the same for the uniformly local mixed norms, on a convex chart domain.
+* {forward}`Submodule.exists_pos_forall_isChangeOfVariables_normalDilation_inv_comp_comp`: the
+  rescaled charts of a nonlinear change of tube are changes of variables with constants uniform in
+  small $`h`.
+* {forward (full := Submodule.exists_pos_forall_memLp_mixedIteratedFDeriv_comp_and_mixedSemiclassicalSobolevNorm_comp_le)}`exists_pos_forall_memLp_mixedIteratedFDeriv_comp_and_mixedSemiclassicalSobolevNorm_comp_le`,
+  in {name}`Submodule`: the mixed semiclassical norms of fields supported near the zero section are
+  stable under a nonlinear change of tube, uniformly in small $`h`.
+* {forward (full := Submodule.exists_pos_forall_uniformlyLocalMixedSemiclassicalSobolevNorm_comp_le_of_mapsTo_orthogonal)}`exists_pos_forall_uniformlyLocalMixedSemiclassicalSobolevNorm_comp_le_of_mapsTo_orthogonal`,
+  in {name}`Submodule`: the same for the uniformly local mixed norms, on a convex chart domain.
 
 ## References
 
-* C. H. Taubes, *Gr ⇒ SW: from pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: from pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
 -/
 
@@ -78,10 +85,10 @@ namespace Submodule
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   (V : Submodule ℝ E)
 
-/-! ### The chart read in the splitting `E = Vᗮ × V` -/
+/-! ### The chart read in the splitting $`E = V^\perp \times V` -/
 
-/-- Read in the splitting `Vᗮ × V ≃L E`, the chart `Φ` conjugated by the normal dilations is the
-normal dilation map of `Φ` read in the splitting. -/
+/-- Read in the splitting {lean}`Vᗮ × V ≃L[ℝ] E`, the chart {lean}`Φ` conjugated by the normal
+dilations is the normal dilation map of {lean}`Φ` read in the splitting. -/
 private theorem normalDilation_inv_comp_comp_eq (Φ : E → E) (t : ℝ) :
     V.normalDilation t⁻¹ ∘ Φ ∘ V.normalDilation t =
       prodEquivOfIsTopCompl Vᗮ V V.isTopCompl_orthogonal.symm ∘
@@ -96,8 +103,8 @@ private theorem normalDilation_inv_comp_comp_eq (Φ : E → E) (t : ℝ) :
     ContinuousLinearEquiv.symm_apply_apply, TauCeti.normalDilationMap_apply]
   rw [← hq, normalDilation_prodEquivOfIsTopCompl_orthogonal, ContinuousLinearEquiv.symm_apply_apply]
 
-/-- Read in the splitting `Vᗮ × V ≃L E`, a chart that maps the zero section into itself where it
-meets `Ω` has vanishing normal component along the zero section. -/
+/-- Read in the splitting {lean}`Vᗮ × V ≃L[ℝ] E`, a chart that maps the zero section into itself
+where it meets {lean}`Ω` has vanishing normal component along the zero section. -/
 private theorem prodEquivOfIsTopCompl_symm_comp_comp_snd_eq_zero {Ω : Set E} {Φ : E → E}
     (hΦV : ∀ x ∈ Ω, x ∈ Vᗮ → Φ x ∈ Vᗮ) (z : Vᗮ)
     (hz : (z, (0 : V)) ∈ prodEquivOfIsTopCompl Vᗮ V V.isTopCompl_orthogonal.symm ⁻¹' Ω) :
@@ -112,10 +119,10 @@ private theorem prodEquivOfIsTopCompl_symm_comp_comp_snd_eq_zero {Ω : Set E} {�
 
 /-! ### The rescaled charts -/
 
-/-- **Uniform derivative bounds for the rescaled charts.** If `Φ` is `C^(j+1)` on an open set `Ω`
-and maps the zero section into itself where it meets `Ω`, then for every compact set `K` whose base
-points lie in `Ω` the derivatives of orders at most `j` of `N_h⁻¹ ∘ Φ ∘ N_h` are bounded on `K`
-uniformly in small `h ≠ 0`. -/
+/-- *Uniform derivative bounds for the rescaled charts.* If {lean}`Φ` is $`C^{j+1}` on an open set
+{lean}`Ω` and maps the zero section into itself where it meets {lean}`Ω`, then for every compact set
+{lean}`K` whose base points lie in {lean}`Ω` the derivatives of orders at most {lean}`j` of
+$`N_h^{-1} \circ \Phi \circ N_h` are bounded on {lean}`K` uniformly in small $`h \ne 0`. -/
 private theorem exists_pos_forall_norm_iteratedFDeriv_normalDilation_inv_comp_comp_le {Ω : Set E}
     (hΩ : IsOpen Ω) {Φ : E → E} {j : ℕ} (hΦ : ContDiffOn ℝ (j + 1) Φ Ω)
     (hΦV : ∀ x ∈ Ω, x ∈ Vᗮ → Φ x ∈ Vᗮ) {K : Set E} (hK : IsCompact K)
@@ -159,10 +166,11 @@ private theorem exists_pos_forall_norm_iteratedFDeriv_normalDilation_inv_comp_co
         gcongr
         exact Finset.single_le_sum (f := fun i ↦ B ^ i * |M i|) (fun _ _ ↦ by positivity) hi
 
-/-- **The rescaled points stay in a region where the Jacobian is bounded below.** If `Φ` is `C¹`
-on an open set `Ω` with invertible derivative at the base points `P_{Vᗮ} x`, `x ∈ K`, of a compact
-set `K`, which lie in `Ω`, then for small `h` the points `N_h x`, `x ∈ K`, lie in `Ω` and the
-Jacobian determinant of `Φ` there is bounded below by a positive constant. -/
+/-- *The rescaled points stay in a region where the Jacobian is bounded below.* If {lean}`Φ` is
+$`C^1` on an open set {lean}`Ω` with invertible derivative at the base points $`P_{V^\perp} x`,
+$`x \in K`, of a compact set {lean}`K`, which lie in {lean}`Ω`, then for small $`h` the points
+$`N_h x`, $`x \in K`, lie in {lean}`Ω` and the Jacobian determinant of {lean}`Φ` there is bounded
+below by a positive constant. -/
 private theorem exists_pos_forall_normalDilation_mem_and_le_abs_det {Ω : Set E} (hΩ : IsOpen Ω)
     {Φ : E → E} (hΦ : ContDiffOn ℝ 1 Φ Ω) {K : Set E} (hK : IsCompact K)
     (hKΩ : ∀ x ∈ K, Vᗮ.starProjection x ∈ Ω)
@@ -192,14 +200,15 @@ private theorem exists_pos_forall_normalDilation_mem_and_le_abs_det {Ω : Set E}
   have hmem := hδW (mem_thickening_iff.2 ⟨_, mem_image_of_mem _ hx, hdist⟩)
   exact ⟨hmem.1, le_of_lt hmem.2⟩
 
-/-- **The rescaled charts of a nonlinear change of tube are uniformly controlled.** Let `Φ` be
-`C^(j+1)` and injective on an open set `Ω`, mapping the zero section `Vᗮ` into itself where it meets
-`Ω`. Let `U` be an open set with compact closure whose base points `P_{Vᗮ} x` lie in `Ω` and at
-which the derivative of `Φ` is invertible. Then there are `h₀ > 0` and constants `L` and `c` such
-that for every `0 < h ≤ h₀` the chart read in the rescaled normal coordinate,
-`N_h⁻¹ ∘ Φ ∘ N_h` with `N_h = normalDilation V h`, is a change of variables of order `j` on `U`,
-with derivatives of orders `1` through `j` bounded by `L` and absolute value of the Jacobian
-determinant at least `c > 0`. -/
+/-- *The rescaled charts of a nonlinear change of tube are uniformly controlled.* Let {lean}`Φ` be
+$`C^{j+1}` and injective on an open set {lean}`Ω`, mapping the zero section {lean}`Vᗮ` into itself
+where it meets {lean}`Ω`. Let {lean}`U` be an open set with compact closure whose base points
+$`P_{V^\perp} x` lie in {lean}`Ω` and at which the derivative of {lean}`Φ` is invertible. Then there
+are $`h_0 > 0` and constants $`L` and $`c` such that for every $`0 < h \le h_0` the chart read in
+the rescaled normal coordinate, $`N_h^{-1} \circ \Phi \circ N_h` with
+$`N_h = \operatorname{normalDilation}(V, h)`, is a change of variables of order {lean}`j` on
+{lean}`U`, with derivatives of orders $`1` through {lean}`j` bounded by $`L` and absolute value of
+the Jacobian determinant at least $`c > 0`. -/
 theorem exists_pos_forall_isChangeOfVariables_normalDilation_inv_comp_comp {Ω : Set E}
     (hΩ : IsOpen Ω) {Φ : E → E} {j : ℕ} (hΦ : ContDiffOn ℝ (j + 1) Φ Ω)
     (hΦV : ∀ x ∈ Ω, x ∈ Vᗮ → Φ x ∈ Vᗮ) (hinj : InjOn Φ Ω) {U : Opens E}
@@ -249,13 +258,14 @@ theorem exists_pos_forall_isChangeOfVariables_normalDilation_inv_comp_comp {Ω :
 
 variable [MeasurableSpace E] [BorelSpace E] {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- **Nonlinear change of tube chart in the mixed norm.** Let `Φ` be `C^(j+1)` and injective on an
-open set `Ω`, mapping the zero section `Vᗮ` into itself where it meets `Ω`, and let `U` be an open
-set with compact closure whose base points `P_{Vᗮ} x` lie in `Ω` and at which the derivative of `Φ`
-is invertible. Then there are `h₀ > 0` and `C` such that for every `0 < h ≤ h₀` and every `f` of
-class `Cʲ` whose mixed derivatives through total order `j` are square integrable, with `f ∘ Φ`
-supported in `N_h '' U`, the mixed derivatives of `f ∘ Φ` through total order `j` are square
-integrable and `‖f ∘ Φ‖_{j,h,V} ≤ C ‖f‖_{j,h,V}`. -/
+/-- *Nonlinear change of tube chart in the mixed norm.* Let {lean}`Φ` be $`C^{j+1}` and injective on
+an open set {lean}`Ω`, mapping the zero section {lean}`Vᗮ` into itself where it meets {lean}`Ω`, and
+let {lean}`U` be an open set with compact closure whose base points $`P_{V^\perp} x` lie in
+{lean}`Ω` and at which the derivative of {lean}`Φ` is invertible. Then there are $`h_0 > 0` and $`C`
+such that for every $`0 < h \le h_0` and every $`f` of class $`C^j` whose mixed derivatives through
+total order {lean}`j` are square integrable, with $`f \circ \Phi` supported in $`N_h '' U`, the
+mixed derivatives of $`f \circ \Phi` through total order {lean}`j` are square integrable and
+$`\|f \circ \Phi\|_{j,h,V} \le C \|f\|_{j,h,V}`. -/
 theorem exists_pos_forall_memLp_mixedIteratedFDeriv_comp_and_mixedSemiclassicalSobolevNorm_comp_le
     {Ω : Set E} (hΩ : IsOpen Ω) {Φ : E → E} {j : ℕ} (hΦ : ContDiffOn ℝ (j + 1) Φ Ω)
     (hΦV : ∀ x ∈ Ω, x ∈ Vᗮ → Φ x ∈ Vᗮ) (hinj : InjOn Φ Ω) {U : Opens E}
@@ -276,16 +286,17 @@ theorem exists_pos_forall_memLp_mixedIteratedFDeriv_comp_and_mixedSemiclassicalS
   exact V.memLp_mixedIteratedFDeriv_comp_and_mixedSemiclassicalSobolevNorm_comp_le hf hfm hh
     (hcov h hh hhh₀) (fun _ _ ↦ (V.normalDilation_normalDilation_inv hh.ne' _).symm) hsupp
 
-/-- **Nonlinear change of tube chart in the uniformly local mixed norm.** Let `Φ` be `C^(j+1)`,
-`j ≥ 1`, and injective on an open set `Ω`, mapping the zero section `Vᗮ` into itself where it meets
-`Ω`, and let `U` be a convex open set with compact closure whose base points `P_{Vᗮ} x` lie in `Ω`
-and at which the derivative of `Φ` is invertible. Then there are `h₀ > 0` and constants `K` and `C`
-such that for every `0 < h ≤ h₀` the following holds. Let `η` be a cutoff of class `Cʲ` supported in
-the closed ball of radius `R` with derivatives through order `j` bounded by `B`, and `χ` a compactly
-supported cutoff of class `Cʲ` equal to `1` on the closed ball of radius `2 K R`. For `f` of class
-`Cʲ` whose `χ`-localizations are bounded above, with `f ∘ Φ` supported in `N_h '' U`, the
-`η`-localizations of `f ∘ Φ` are bounded above and
-`‖f ∘ Φ‖_{j,h,V,η} ≤ (j + 1)² 8ʲ B C ‖f‖_{j,h,V,χ}`. -/
+/-- *Nonlinear change of tube chart in the uniformly local mixed norm.* Let {lean}`Φ` be $`C^{j+1}`,
+$`j \ge 1`, and injective on an open set {lean}`Ω`, mapping the zero section {lean}`Vᗮ` into itself
+where it meets {lean}`Ω`, and let {lean}`U` be a convex open set with compact closure whose base
+points $`P_{V^\perp} x` lie in {lean}`Ω` and at which the derivative of {lean}`Φ` is invertible.
+Then there are $`h_0 > 0` and constants $`K` and $`C` such that for every $`0 < h \le h_0` the
+following holds. Let $`\eta` be a cutoff of class $`C^j` supported in the closed ball of radius $`R`
+with derivatives through order {lean}`j` bounded by $`B`, and $`\chi` a compactly supported cutoff
+of class $`C^j` equal to $`1` on the closed ball of radius $`2 K R`. For $`f` of class $`C^j` whose
+$`\chi`-localizations are bounded above, with $`f \circ \Phi` supported in $`N_h '' U`, the
+$`\eta`-localizations of $`f \circ \Phi` are bounded above and
+$`\|f \circ \Phi\|_{j,h,V,\eta} \le (j + 1)^2 8^j B C \|f\|_{j,h,V,\chi}`. -/
 theorem exists_pos_forall_uniformlyLocalMixedSemiclassicalSobolevNorm_comp_le_of_mapsTo_orthogonal
     {Ω : Set E} (hΩ : IsOpen Ω) {Φ : E → E} {j : ℕ} (hj : 1 ≤ j)
     (hΦ : ContDiffOn ℝ (j + 1) Φ Ω) (hΦV : ∀ x ∈ Ω, x ∈ Vᗮ → Φ x ∈ Vᗮ) (hinj : InjOn Φ Ω)

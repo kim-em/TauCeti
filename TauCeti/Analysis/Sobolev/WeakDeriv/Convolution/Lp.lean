@@ -11,19 +11,22 @@ import TauCeti.Analysis.Normed.Operator.Bilinear
 import TauCeti.Analysis.Sobolev.GraphStep.Convolution
 import TauCeti.MeasureTheory.Function.Lp.CastMeasure
 import TauCeti.MeasureTheory.Measure.Restrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Weak derivatives of convolutions on `Lᵖ`
+# Weak derivatives of convolutions on $`L^p`
 
-Let `E` be a finite-dimensional real normed space with an additive Haar measure that is invariant
-under negation, let `G` be a real Banach space and `1 ≤ p < ∞`. If `f ∈ Lᵖ(E; G)` has the weak
-derivative `D ∈ Lᵖ` on the whole space, then for every integrable real kernel `k` the convolution
-`k ⋆ f` on `Lᵖ` (`TauCeti.convolutionLp`) has the weak derivative `k ⋆ D`
-(`TauCeti.HasWeakFDerivOn.convolutionLp`).
+Let $`E` be a finite-dimensional real normed space with an additive Haar measure that is invariant
+under negation, let $`G` be a real Banach space and $`1 \le p < \infty`. If $`f \in L^p(E; G)` has
+the weak derivative $`D \in L^p` on the whole space, then for every integrable real kernel $`k` the
+convolution $`k \star f` on $`L^p` ({name}`TauCeti.convolutionLp`) has the weak derivative
+$`k \star D` ({forward}`TauCeti.HasWeakFDerivOn.convolutionLp`).
 
 The kernel need not be smooth or compactly supported. The statement is the bundled convolution
-`W^{1,p} → W^{1,p}` of `TauCeti.Analysis.Sobolev.GraphStep.Convolution`, read through the classes
-in `Lᵖ`.
+$`W^{1,p} \to W^{1,p}` of {module}`TauCeti.Analysis.Sobolev.GraphStep.Convolution`, read through the
+classes in $`L^p`.
 -/
 
 public section
@@ -39,9 +42,9 @@ variable {E G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup G] [NormedSpace ℝ G] [CompleteSpace G]
   {μ : Measure E} [μ.IsAddHaarMeasure] [μ.IsNegInvariant] {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **The weak derivative of a convolution.** If `f ∈ Lᵖ(E; G)`, `1 ≤ p < ∞`, has the weak
-derivative `D ∈ Lᵖ` on the whole space and `k` is an integrable real kernel, then the convolution
-`k ⋆ f` has the weak derivative `k ⋆ D`. -/
+/-- *The weak derivative of a convolution.* If $`f \in L^p(E; G)`, $`1 \le p < \infty`, has the weak
+derivative $`D \in L^p` on the whole space and {lean}`k` is an integrable real kernel, then the
+convolution $`k \star f` has the weak derivative $`k \star D`. -/
 theorem HasWeakFDerivOn.convolutionLp (hp : p ≠ ∞) {k : E → ℝ} (hk : Integrable k μ)
     {f : Lp G p μ} {D : Lp (E →L[ℝ] G) p μ} (h : HasWeakFDerivOn μ ⊤ f D) :
     HasWeakFDerivOn μ ⊤ (convolutionLp hp k μ f) (convolutionLp hp k μ D) := by

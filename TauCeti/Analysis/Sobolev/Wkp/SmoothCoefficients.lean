@@ -6,37 +6,44 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Sobolev.Wkp.SmoothMultiplication
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Multiplication by smooth matrix and operator coefficients on `W^{k,p}(Ω)`
+# Multiplication by smooth matrix and operator coefficients on $`W^{k,p}(\Omega)`
 
-Let `Ω` be an open set whose closure is compact and contained in a set `U` of unique
-differentiability, for instance an open set. A tuple
-`(u l)_{l ∈ ι}` of scalar Sobolev functions on `Ω` is multiplied by a matrix `(a m l)` of functions
-smooth on `U` by `(a u) m = ∑ l, a m l * u l`. This is a continuous linear map
-`(ι → W^{k,p}(Ω)) →L[ℝ] (κ → W^{k,p}(Ω))` for every order `k` and every `1 ≤ p ≤ ∞`
-(`TauCeti.Wkp.contDiffOnMulVecL`), assembled from scalar smooth multiplication
-`TauCeti.Wkp.contDiffOnSMulL`.
+Let $`\Omega` be an open set whose closure is compact and contained in a set $`U` of unique
+differentiability, for instance an open set. A tuple $`(u l)_{l \in \iota}` of scalar Sobolev
+functions on $`\Omega` is multiplied by a matrix `(a m l)` of functions smooth on $`U` by
+`(a u) m = ∑ l, a m l * u l`. This is a continuous linear map
+`(ι → W^{k,p}(Ω)) →L[ℝ] (κ → W^{k,p}(Ω))` for every order $`k` and every $`1 \le p \le \infty`
+({forward}`TauCeti.Wkp.contDiffOnMulVecL`), assembled from scalar smooth multiplication
+{name}`TauCeti.Wkp.contDiffOnSMulL`.
 
 A smooth operator-valued coefficient `g : E → F →L[ℝ] F'` between finite-dimensional spaces acts in
-the same way on the components of `F`-valued Sobolev maps in a basis `b` of `F`, with the matrix of
-`g` in the bases `b` and `b'` (`TauCeti.Wkp.contDiffOnCLMApplyL`): the components of the
-product are the components in `b'` of `g x` applied to the vector with components `u l x`
-(`TauCeti.Wkp.value_contDiffOnCLMApplyL_ae`). These are the multiplications by the coordinate
-changes of a vector bundle that relate the chart data of a Sobolev section in two charts. Both
-multiplications commute with forgetting the highest weak derivative.
+the same way on the components of $`F`-valued Sobolev maps in a basis $`b` of $`F`, with the matrix
+of $`g` in the bases $`b` and $`b'` ({forward}`TauCeti.Wkp.contDiffOnCLMApplyL`): the components of
+the product are the components in $`b'` of `g x` applied to the vector with components `u l x`
+({forward}`TauCeti.Wkp.value_contDiffOnCLMApplyL_ae`). These are the multiplications by the
+coordinate changes of a vector bundle that relate the chart data of a Sobolev section in two charts.
+Both multiplications commute with forgetting the highest weak derivative.
 
 ## Main declarations
 
-* `TauCeti.Wkp.contDiffOnMulVecL`: multiplication by a smooth matrix of functions.
-* `TauCeti.Wkp.value_contDiffOnMulVecL_ae`: its components are the pointwise matrix products.
-* `TauCeti.Wkp.contDiffOnCLMApplyL`: multiplication by a smooth operator-valued coefficient in
-  bases of the source and target spaces.
-* `TauCeti.Wkp.value_contDiffOnCLMApplyL_ae`: its components are those of the pointwise image.
-* `TauCeti.Wkp.eq_contDiffOnMulVecL_iff`, `TauCeti.Wkp.eq_contDiffOnCLMApplyL_iff`: both products
-  are characterized by their components.
-* `TauCeti.Wkp.lowerOrder_contDiffOnMulVecL`, `TauCeti.Wkp.lowerOrder_contDiffOnCLMApplyL`:
-  compatibility with forgetting the highest weak derivative.
+* {forward}`TauCeti.Wkp.contDiffOnMulVecL`: multiplication by a smooth matrix of functions.
+* {forward}`TauCeti.Wkp.value_contDiffOnMulVecL_ae`: its components are the pointwise matrix
+  products.
+* {forward}`TauCeti.Wkp.contDiffOnCLMApplyL`: multiplication by a smooth operator-valued coefficient
+  in bases of the source and target spaces.
+* {forward}`TauCeti.Wkp.value_contDiffOnCLMApplyL_ae`: its components are those of the pointwise
+  image.
+* {forward}`TauCeti.Wkp.eq_contDiffOnMulVecL_iff`,
+  {forward}`TauCeti.Wkp.eq_contDiffOnCLMApplyL_iff`: both products are characterized by their
+  components.
+* {forward}`TauCeti.Wkp.lowerOrder_contDiffOnMulVecL`,
+  {forward}`TauCeti.Wkp.lowerOrder_contDiffOnCLMApplyL`: compatibility with forgetting the highest
+  weak derivative.
 -/
 
 public section
@@ -58,10 +65,10 @@ section Matrix
 
 variable {a : κ → ι → E → ℝ}
 
-/-- **Smooth matrix multiplication on tuples in `W^{k,p}(Ω)`.** If `Ω` has compact closure inside
-a set `U` of unique differentiability, for instance an open set, and every entry `a m l` is smooth
-on `U`, the tuple with entries `∑ l, a m l * u l` depends continuously and linearly on the tuple
-`u`. -/
+/-- *Smooth matrix multiplication on tuples in $`W^{k,p}(\Omega)`.* If $`\Omega` has compact closure
+inside a set {lean}`U` of unique differentiability, for instance an open set, and every entry
+`a m l` is smooth on {lean}`U`, the tuple with entries `∑ l, a m l * u l` depends continuously and
+linearly on the tuple $`u`. -/
 def contDiffOnMulVecL (hU : UniqueDiffOn ℝ U) (hΩ : IsCompact (closure (Omega : Set E)))
     (hΩU : closure (Omega : Set E) ⊆ U) (k : ℕ) (ha : ∀ m l, ContDiffOn ℝ ∞ (a m l) U) :
     (ι → Wkp mu Omega p k) →L[ℝ] (κ → Wkp mu Omega p k) :=
@@ -78,7 +85,7 @@ theorem contDiffOnMulVecL_apply (hU : UniqueDiffOn ℝ U)
   simp [contDiffOnMulVecL]
 
 /-- The components of a smooth matrix product are the pointwise matrix products, almost
-everywhere on `Ω`. -/
+everywhere on $`\Omega`. -/
 theorem value_contDiffOnMulVecL_ae (hU : UniqueDiffOn ℝ U)
     (hΩ : IsCompact (closure (Omega : Set E))) (hΩU : closure (Omega : Set E) ⊆ U) (k : ℕ)
     (ha : ∀ m l, ContDiffOn ℝ ∞ (a m l) U) (u : ι → Wkp mu Omega p k) (m : κ) :
@@ -91,9 +98,9 @@ theorem value_contDiffOnMulVecL_ae (hU : UniqueDiffOn ℝ U)
   rw [hx]
   exact Finset.sum_congr rfl fun l _ ↦ hl l
 
-/-- A smooth matrix product is characterized by its components: `v` is the product of `u`
-exactly when the components of `v` are, almost everywhere on `Ω`, the pointwise matrix
-products. -/
+/-- A smooth matrix product is characterized by its components: {lean}`v` is the product of
+{lean}`u` exactly when the components of {lean}`v` are, almost everywhere on $`\Omega`, the
+pointwise matrix products. -/
 theorem eq_contDiffOnMulVecL_iff (hU : UniqueDiffOn ℝ U)
     (hΩ : IsCompact (closure (Omega : Set E))) (hΩU : closure (Omega : Set E) ⊆ U) (k : ℕ)
     (ha : ∀ m l, ContDiffOn ℝ ∞ (a m l) U) {u : ι → Wkp mu Omega p k}
@@ -121,11 +128,12 @@ section Operator
 variable {F F' : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup F']
   [NormedSpace ℝ F'] {g : E → F →L[ℝ] F'}
 
-/-- **Smooth operator coefficients on `W^{k,p}(Ω)`.** If `Ω` has compact closure inside a set
-`U` of unique differentiability, for instance an open set, and `g : E → F →L[ℝ] F'` is smooth on
-`U`, then multiplication by the matrix of `g` in bases `b` of `F` and `b'` of `F'` is a continuous
-linear map on tuples of Sobolev functions. Read as the components of `F`-valued maps, it sends `u`
-to `x ↦ g x (u x)` (`TauCeti.Wkp.value_contDiffOnCLMApplyL_ae`). -/
+/-- *Smooth operator coefficients on $`W^{k,p}(\Omega)`.* If $`\Omega` has compact closure inside a
+set {lean}`U` of unique differentiability, for instance an open set, and {lean}`g : E → F →L[ℝ] F'`
+is smooth on {lean}`U`, then multiplication by the matrix of {lean}`g` in bases {lean}`b` of
+{lean}`F` and {lean}`b'` of {lean}`F'` is a continuous linear map on tuples of Sobolev functions.
+Read as the components of {lean}`F`-valued maps, it sends $`u` to `x ↦ g x (u x)`
+({forward}`TauCeti.Wkp.value_contDiffOnCLMApplyL_ae`). -/
 def contDiffOnCLMApplyL (hU : UniqueDiffOn ℝ U) (hΩ : IsCompact (closure (Omega : Set E)))
     (hΩU : closure (Omega : Set E) ⊆ U) (k : ℕ) (b : Basis ι ℝ F) (b' : Basis κ ℝ F')
     [FiniteDimensional ℝ F'] (hg : ContDiffOn ℝ ∞ g U) :
@@ -145,9 +153,9 @@ theorem contDiffOnCLMApplyL_apply (hU : UniqueDiffOn ℝ U)
           (b'.coord m).toContinuousLinearMap) (u l) := by
   rw [contDiffOnCLMApplyL, contDiffOnMulVecL_apply]
 
-/-- The components in `b'` of a product with a smooth operator coefficient are, almost everywhere
-on `Ω`, the components of `g x` applied to the vector whose components in `b` are the values of
-the factors. -/
+/-- The components in {lean}`b'` of a product with a smooth operator coefficient are, almost
+everywhere on $`\Omega`, the components of `g x` applied to the vector whose components in {lean}`b`
+are the values of the factors. -/
 theorem value_contDiffOnCLMApplyL_ae (hU : UniqueDiffOn ℝ U)
     (hΩ : IsCompact (closure (Omega : Set E))) (hΩU : closure (Omega : Set E) ⊆ U) (k : ℕ)
     (b : Basis ι ℝ F) (b' : Basis κ ℝ F') [FiniteDimensional ℝ F'] (hg : ContDiffOn ℝ ∞ g U)
@@ -159,9 +167,10 @@ theorem value_contDiffOnCLMApplyL_ae (hU : UniqueDiffOn ℝ U)
   rw [hx]
   simp [mul_comm]
 
-/-- A product with a smooth operator coefficient is characterized by its components: `v` is the
-product of `u` exactly when the components of `v` in `b'` are, almost everywhere on `Ω`, those of
-`g x` applied to the vector whose components in `b` are the values of the factors. -/
+/-- A product with a smooth operator coefficient is characterized by its components: {lean}`v` is
+the product of {lean}`u` exactly when the components of {lean}`v` in {lean}`b'` are, almost
+everywhere on $`\Omega`, those of `g x` applied to the vector whose components in {lean}`b` are the
+values of the factors. -/
 theorem eq_contDiffOnCLMApplyL_iff (hU : UniqueDiffOn ℝ U)
     (hΩ : IsCompact (closure (Omega : Set E))) (hΩU : closure (Omega : Set E) ⊆ U) (k : ℕ)
     (b : Basis ι ℝ F) (b' : Basis κ ℝ F') [FiniteDimensional ℝ F'] (hg : ContDiffOn ℝ ∞ g U)

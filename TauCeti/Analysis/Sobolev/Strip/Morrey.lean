@@ -10,43 +10,48 @@ import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import TauCeti.Analysis.Sobolev.Morrey.Basic
 import TauCeti.MeasureTheory.Measure.Haar.Prod.Basic
 import TauCeti.MeasureTheory.Measure.Lebesgue.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morrey's estimate on the strip, up to the boundary
 
-Let `V` be a real Banach space. Sections of the trivial bundle with fibre `V` over the strip
-`ℝ × [0, 1]` are maps `ξ : ℝ × ℝ → V`, of which only the values on the closed strip
-`univ ×ˢ Icc 0 1` matter, and the `W^{1,p}` norm of a `C¹` section is, up to a factor between `1`
-and `3 ^ (1 / p)`, the `Lᵖ` norm on the strip of its jet
-`TauCeti.StripSobolev.jet ξ = (ξ, ∂s ξ, ∂t ξ)`.
+Let $`V` be a real Banach space. Sections of the trivial bundle with fibre $`V` over the strip
+$`\mathbb{R} \times [0, 1]` are maps $`\xi : \mathbb{R} \times \mathbb{R} \to V`, of which only the
+values on the closed strip {lean}`(Set.univ : Set ℝ) ×ˢ Set.Icc (0 : ℝ) 1` matter, and the
+$`W^{1,p}` norm of a $`C^1` section is, up to a factor between $`1` and $`3^{1 / p}`, the $`L^p`
+norm on the strip of its jet {name}`TauCeti.StripSobolev.jet` ξ = (ξ, ∂s ξ, ∂t ξ), that is
+$`\operatorname{jet}(\xi) = (\xi, \partial_s \xi, \partial_t \xi)`.
 
-The strip has dimension two, so for `p > 2` Morrey's inequality bounds a section pointwise by its
-`W^{1,p}` norm, up to the two boundary lines: there is a constant `C`, depending on `p`, with
+The strip has dimension two, so for $`p > 2` Morrey's inequality bounds a section pointwise by its
+$`W^{1,p}` norm, up to the two boundary lines: there is a constant $`C`, depending on $`p`, with
 
-`‖ξ z‖ ≤ C ‖jet ξ‖_{Lᵖ(ℝ × [0, 1])}`
+$`\|\xi(z)\| \le C \, \|\operatorname{jet}(\xi)\|_{L^p(\mathbb{R} \times [0, 1])}`
 
-for every point `z` of the closed strip and every `ξ` that is `C¹` on the open strip
-`ℝ × (0, 1)` and continuous on the closed strip
-(`TauCeti.StripSobolev.exists_enorm_le_mul_eLpNorm_jet`). No decay of `ξ` along the ends and no
-boundary condition are assumed. Applied to differences, the same constant bounds `‖ξ z - η z‖` by
-the `Lᵖ` norm of `jet (ξ - η)`, so sections whose jets converge in `Lᵖ` converge uniformly on the
-closed strip.
+for every point $`z` of the closed strip and every $`\xi` that is $`C^1` on the open strip
+$`\mathbb{R} \times (0, 1)` and continuous on the closed strip
+({forward}`TauCeti.StripSobolev.exists_enorm_le_mul_eLpNorm_jet`). No decay of $`\xi` along the ends
+and no boundary condition are assumed. Applied to differences, the same constant bounds
+$`\|\xi z - \eta z\|` by the $`L^p` norm of $`\operatorname{jet}(\xi - \eta)`, so sections whose
+jets converge in $`L^p` converge uniformly on the closed strip.
 
 The proof applies Morrey's bound for star-convex domains
-(`TauCeti.exists_enorm_le_mul_eLpNorm_add_eLpNorm_fderiv`) at a point `z = (s, t)` of the open
-strip, on the open rectangle `(s - 1, s + 1) × (0, 1)`. This rectangle is convex, lies inside the
-strip, and meets the unit ball about `z` for the sup norm in area at least `1` whatever `z`
-(`TauCeti.ofReal_mul_ofReal_le_volume_Ioo_prod_Ioo_inter_ball`), so the constant does not depend
-on `z`. Unlike on the cylinder (`TauCeti.CylinderSobolev.exists_enorm_le_mul_eLpNorm_jet`),
+({name}`TauCeti.exists_enorm_le_mul_eLpNorm_add_eLpNorm_fderiv`) at a point $`z = (s, t)` of the
+open strip, on the open rectangle $`(s - 1, s + 1) \times (0, 1)`. This rectangle is convex, lies
+inside the strip, and meets the unit ball about $`z` for the sup norm in area at least $`1` whatever
+$`z` ({name}`TauCeti.ofReal_mul_ofReal_le_volume_Ioo_prod_Ioo_inter_ball`), so the constant does not
+depend on $`z`. Unlike on the cylinder
+({name (scope := "TauCeti.Analysis.Sobolev.Cylinder.Morrey")}`TauCeti.CylinderSobolev.exists_enorm_le_mul_eLpNorm_jet`),
 where every unit ball meets the fundamental domain in a full square by periodicity, the rectangle
-stays on one side of each boundary line, which is why `z` is first taken in the open strip; the
+stays on one side of each boundary line, which is why $`z` is first taken in the open strip; the
 bound then extends to the boundary lines by continuity.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, §5.6.2, Theorem 4 (Morrey's inequality).
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Appendix B.1,
-  on the Sobolev embedding `W^{1,p} ⊂ C⁰` for `p > 2` on surfaces with boundary.
+* L. C. Evans, _Partial Differential Equations_, §5.6.2, Theorem 4 (Morrey's inequality).
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Appendix B.1,
+  on the Sobolev embedding $`W^{1,p} \subset C^0` for $`p > 2` on surfaces with boundary.
 -/
 
 public section
@@ -58,9 +63,11 @@ open scoped ENNReal NNReal
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- **Morrey's estimate on the strip, up to the boundary.** For `p > 2` there is a constant `C`
-such that every `ξ` which is `C¹` on the open strip `ℝ × (0, 1)` and continuous on the closed strip
-satisfies `‖ξ z‖ ≤ C ‖jet ξ‖_{Lᵖ(ℝ × [0, 1])}` at every point `z` of the closed strip. -/
+/-- *Morrey's estimate on the strip, up to the boundary.* For $`p > 2` there is a constant $`C` such
+that every $`\xi` which is $`C^1` on the open strip $`\mathbb{R} \times (0, 1)` and continuous on
+the closed strip satisfies
+$`\|\xi(z)\| \le C \, \|\operatorname{jet}(\xi)\|_{L^p(\mathbb{R} \times [0, 1])}` at every point
+$`z` of the closed strip. -/
 theorem exists_enorm_le_mul_eLpNorm_jet [CompleteSpace V] {p : ℝ≥0} (hp : 2 < p) :
     ∃ C : ℝ≥0, ∀ {ξ : ℝ × ℝ → V}, ContDiffOn ℝ 1 ξ (univ ×ˢ Ioo 0 1) →
       ContinuousOn ξ (univ ×ˢ Icc 0 1) → ∀ z ∈ (univ : Set ℝ) ×ˢ Icc (0 : ℝ) 1,

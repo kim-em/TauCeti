@@ -7,21 +7,24 @@ module
 
 public import TauCeti.Analysis.Sobolev.Wkp.Basic
 import Mathlib.MeasureTheory.Constructions.Polish.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Measurable curves in `W^{k,p}(Ω)`
+# Measurable curves in $`W^{k,p}(\Omega)`
 
-A curve in a Sobolev space `W^{k,p}(Ω)`, for instance the solution of an evolution equation
-observed in a higher-order space, is often built by choosing, at almost every time, an element
-of `W^{k,p}(Ω)` with a prescribed value in `Lᵖ(Ω)`. This file shows that such a choice is
-automatically measurable when the prescribed values are: for finite `p`, a curve in
-`W^{k,p}(Ω)` is almost everywhere strongly measurable as soon as its values in `Lᵖ(Ω)` are
-(`TauCeti.Wkp.aestronglyMeasurable_of_ae_value_eq`).
+A curve in a Sobolev space $`W^{k,p}(\Omega)`, for instance the solution of an evolution equation
+observed in a higher-order space, is often built by choosing, at almost every time, an element of
+$`W^{k,p}(\Omega)` with a prescribed value in $`L^p(\Omega)`. This file shows that such a choice is
+automatically measurable when the prescribed values are: for finite $`p`, a curve in
+$`W^{k,p}(\Omega)` is almost everywhere strongly measurable as soon as its values in $`L^p(\Omega)`
+are ({forward}`TauCeti.Wkp.aestronglyMeasurable_of_ae_value_eq`).
 
-An element of `W^{k,p}(Ω)` is determined by its value (`TauCeti.Wkp.ext`), and for finite `p` the
-space is complete and second countable, hence Polish. The value map is therefore a continuous
-injection of a Polish space into a Hausdorff space, which is a measurable embedding by the
-Lusin–Souslin theorem (`Continuous.measurableEmbedding`).
+An element of $`W^{k,p}(\Omega)` is determined by its value ({name}`TauCeti.Wkp.ext`), and for
+finite $`p` the space is complete and second countable, hence Polish. The value map is therefore a
+continuous injection of a Polish space into a Hausdorff space, which is a measurable embedding by
+the Lusin–Souslin theorem ({name}`Continuous.measurableEmbedding`).
 -/
 
 public section
@@ -34,9 +37,10 @@ variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpa
   [FiniteDimensional ℝ E] [BorelSpace E] {mu : Measure E} [mu.IsAddHaarMeasure]
   {Omega : TopologicalSpace.Opens E} {p : ENNReal} [Fact (1 ≤ p)]
 
-/-- **Measurability of curves in `W^{k,p}(Ω)` from their values.** For finite `p`, a curve `U` in
-`W^{k,p}(Ω)` is almost everywhere strongly measurable as soon as its values in `Lᵖ(Ω)` agree
-almost everywhere with an almost everywhere strongly measurable curve `g`. -/
+/-- *Measurability of curves in $`W^{k,p}(\Omega)` from their values.* For finite {lean}`p`, a curve
+{lean}`U` in $`W^{k,p}(\Omega)` is almost everywhere strongly measurable as soon as its values in
+$`L^p(\Omega)` agree almost everywhere with an almost everywhere strongly measurable curve
+{lean}`g`. -/
 theorem Wkp.aestronglyMeasurable_of_ae_value_eq [Fact (p ≠ ⊤)] {α : Type*} [MeasurableSpace α]
     {ν : Measure α} {k : ℕ} {U : α → Wkp mu Omega p k} {g : α → Lp ℝ p (mu.restrict Omega)}
     (hg : AEStronglyMeasurable g ν) (hUg : ∀ᵐ t ∂ν, Wkp.value k (U t) = g t) :

@@ -12,53 +12,58 @@ import TauCeti.Analysis.Convolution.Derivative
 import TauCeti.Analysis.Sobolev.SmoothCutoff
 import TauCeti.MeasureTheory.Function.Lp.ApproximateIdentity.Basic
 import TauCeti.MeasureTheory.Function.LpSeminorm.Comp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth approximation in the graph norms of constant-coefficient operators
 
-Let `E` be a finite-dimensional real normed space with an additive Haar measure `μ`, and let
-`X, Y` be real Banach spaces. A constant-coefficient differential operator from `X`-valued to
-`Y`-valued functions is a finite sum `A u = ∑ⱼ cⱼ (Dⁿʲ u (vⱼ))` of iterated directional derivatives
-`Dⁿʲ u (vⱼ)`, each followed by a continuous linear map `cⱼ : X →L[ℝ] Y`. Scalar coefficients are
-the case `cⱼ = aⱼ • id`, and operator coefficients allow systems. For a locally integrable `f`, a
-function `g` is `A f` in the sense of distributions when, for every smooth compactly supported
-real test function `φ`,
+Let $`E` be a finite-dimensional real normed space with an additive Haar measure $`\mu`, and let
+$`X, Y` be real Banach spaces. A constant-coefficient differential operator from $`X`-valued to
+$`Y`-valued functions is a finite sum $`A u = \sum_j c_j (D^{n_j} u (v_j))` of iterated directional
+derivatives $`D^{nj} u (v_j)`, each followed by a continuous linear map $`c_j` from $`X` to $`Y`
+(over $`\mathbb{R}`). Scalar coefficients are the case $`c_j = a_j \cdot id`, and operator
+coefficients allow systems. For a locally integrable $`f`, a function $`g` is $`A f` in the sense of
+distributions when, for every smooth compactly supported real test function $`\varphi`,
 
-  `∫ φ • g = ∑ⱼ (-1) ^ nⱼ • cⱼ (∫ Dⁿʲ φ (vⱼ) • f)`.
+  $`\int \varphi \cdot g = \sum_j (-1)^{n_j} c_j\left(\int D^{n_j} \varphi (v_j) \cdot f\right)`.
 
-The main theorem (`MeasureTheory.MemLp.exists_seq_contDiff_hasCompactSupport_tendsto_graph`)
-says that for `1 ≤ p < ∞` every `f ∈ Lᵖ(E; X)` is the `Lᵖ` limit of smooth compactly supported
-functions `uₖ` such that `A uₖ → A f` in `Lᵖ` for **every** such operator `A` for which the
-distribution `A f` lies in `Lᵖ`. No intermediate derivative of `f` needs to exist, and the
-sequence does not depend on `A`: approximating in the graph norm of a family of operators, such
-as all partial derivatives through order `k`, is a special case.
+The main theorem
+({forward}`MeasureTheory.MemLp.exists_seq_contDiff_hasCompactSupport_tendsto_graph`) says that for
+$`1 \le p < \infty` every $`f \in L^p(E; X)` is the $`L^p` limit of smooth compactly supported
+functions $`u_k` such that $`A u_k \to A f` in $`L^p` for *every* such operator $`A` for which the
+distribution $`A f` lies in $`L^p`. No intermediate derivative of $`f` needs to exist, and the
+sequence does not depend on $`A`: approximating in the graph norm of a family of operators, such as
+all partial derivatives through order $`k`, is a special case.
 
-The scalar form (`MeasureTheory.MemLp.exists_seq_contDiff_hasCompactSupport_tendsto_graph_smul`)
-treats a family of operators `Aᵢ u = ∑ⱼ cᵢⱼ • Dⁿʲ u (vⱼ)` with coefficients in `𝕜 = ℝ` or `ℂ`,
-tested against `𝕜`-valued functions.
+The scalar form
+({forward}`MeasureTheory.MemLp.exists_seq_contDiff_hasCompactSupport_tendsto_graph_smul`) treats a
+family of operators $`A_i u = \sum_j c_{ij} \cdot D^{n_j} u (v_j)` with coefficients in
+$`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`, tested against $`\mathbb{k}`-valued functions.
 
 The proof mollifies, then cuts off. Mollification commutes with constant-coefficient operators in
 the distributional sense
-(`MeasureTheory.LocallyIntegrable.sum_iteratedFDeriv_convolution_eq_convolution`): pairing the
-distributional identity with the test function `y ↦ ρ (x - y)` gives `A (ρ ⋆ f) = ρ ⋆ A f`. The
-mollification `ρ ⋆ f` is smooth with every derivative in `Lᵖ`
-(`HasCompactSupport.memLp_iteratedFDeriv_convolution_left`), so a diagonal choice of expanding
-cutoffs approximates the mollifications in every derivative
-(`TauCeti.exists_seq_contDiff_hasCompactSupport_tendsto_eLpNorm_iteratedFDeriv_sub`), and this
+({forward}`MeasureTheory.LocallyIntegrable.sum_iteratedFDeriv_convolution_eq_convolution`): pairing
+the distributional identity with the test function $`y \mapsto \rho (x - y)` gives
+$`A (\rho \star f) = \rho \star A f`. The mollification $`\rho \star f` is smooth with every
+derivative in $`L^p` ({name}`HasCompactSupport.memLp_iteratedFDeriv_convolution_left`), so a
+diagonal choice of expanding cutoffs approximates the mollifications in every derivative
+({name}`TauCeti.exists_seq_contDiff_hasCompactSupport_tendsto_eLpNorm_iteratedFDeriv_sub`), and this
 serves all operators at once.
 
 ## Main declarations
 
-* `MeasureTheory.LocallyIntegrable.sum_iteratedFDeriv_convolution_eq_convolution`: mollification
-  commutes with a constant-coefficient operator applied in the sense of distributions.
-* `MeasureTheory.MemLp.exists_seq_contDiff_hasCompactSupport_tendsto_graph`: simultaneous smooth
-  compactly supported approximation in the graph norms of all constant-coefficient operators.
-* `MeasureTheory.MemLp.exists_seq_contDiff_hasCompactSupport_tendsto_graph_smul`: the same for a
-  family of operators with scalar coefficients.
+* {forward}`MeasureTheory.LocallyIntegrable.sum_iteratedFDeriv_convolution_eq_convolution`:
+  mollification commutes with a constant-coefficient operator applied in the sense of distributions.
+* {forward}`MeasureTheory.MemLp.exists_seq_contDiff_hasCompactSupport_tendsto_graph`: simultaneous
+  smooth compactly supported approximation in the graph norms of all constant-coefficient operators.
+* {forward}`MeasureTheory.MemLp.exists_seq_contDiff_hasCompactSupport_tendsto_graph_smul`: the same
+  for a family of operators with scalar coefficients.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, §5.3 (approximation by mollification and cutoff,
+* L. C. Evans, _Partial Differential Equations_, §5.3 (approximation by mollification and cutoff,
   for scalar Sobolev functions).
 -/
 
@@ -75,11 +80,12 @@ variable {E X Y : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 
 namespace MeasureTheory.LocallyIntegrable
 
-/-- **Mollification commutes with constant-coefficient operators.** Let `f` be locally integrable
-and let `g = ∑ⱼ cⱼ (Dⁿʲ f (vⱼ))` in the sense of distributions:
-`∫ φ • g = ∑ⱼ (-1) ^ nⱼ • cⱼ (∫ Dⁿʲ φ (vⱼ) • f)` for every smooth compactly supported real `φ`.
-Then for every smooth compactly supported real `ρ` the classical derivatives of `ρ ⋆ f` satisfy
-`∑ⱼ cⱼ (Dⁿʲ (ρ ⋆ f) x (vⱼ)) = (ρ ⋆ g) x` at every point `x`. -/
+/-- *Mollification commutes with constant-coefficient operators.* Let {lean}`f` be locally
+integrable and let $`g = \sum_j c_j (D^{n_j} f (v_j))` in the sense of distributions:
+$`\int \varphi \cdot g = \sum_j (-1)^{n_j} c_j\left(\int D^{n_j} \varphi (v_j) \cdot f\right)` for
+every smooth compactly supported real $`\varphi`. Then for every smooth compactly supported real
+{lean}`ρ` the classical derivatives of $`\rho \star f` satisfy
+$`\sum_j c_j (D^{n_j} (\rho \star f)(x)(v_j)) = (\rho \star g)(x)` at every point {lean}`x`. -/
 theorem sum_iteratedFDeriv_convolution_eq_convolution {N : ℕ} {n : Fin N → ℕ}
     {v : (j : Fin N) → Fin (n j) → E} {c : Fin N → X →L[ℝ] Y} {f : E → X} {g : E → Y}
     (hf : LocallyIntegrable f μ)
@@ -105,9 +111,9 @@ end MeasureTheory.LocallyIntegrable
 
 namespace MeasureTheory.MemLp
 
-/-- If the derivatives of `u k` approach those of the mollifications `ρₖ ⋆ f` in `Lᵖ`, for
-mollifiers `ρₖ` of shrinking support, then `A (u k) → g` in `Lᵖ` for every constant-coefficient
-operator `A` with `A f = g ∈ Lᵖ` in the sense of distributions. -/
+/-- If the derivatives of $`u(k)` approach those of the mollifications $`\rho_k \star f` in $`L^p`,
+for mollifiers $`\rho_k` of shrinking support, then $`A(u(k)) \to g` in $`L^p` for every
+constant-coefficient operator $`A` with $`A f = g \in L^p` in the sense of distributions. -/
 private theorem tendsto_eLpNorm_sum_iteratedFDeriv_sub [CompleteSpace Y] {p : ℝ≥0∞}
     (hp1 : 1 ≤ p) (hp : p ≠ ⊤) {f : E → X} (hf : LocallyIntegrable f μ)
     {φ : ℕ → ContDiffBump (0 : E)}
@@ -154,12 +160,14 @@ private theorem tendsto_eLpNorm_sum_iteratedFDeriv_sub [CompleteSpace Y] {p : �
   exact (eLpNorm_add_le hp1).trans (add_le_add_left ((eLpNorm_sum_le hp1).trans
     (Finset.sum_le_sum fun j _ ↦ hL j k)) _)
 
-/-- **Smooth approximation in the graph norms of constant-coefficient operators.** Let
-`1 ≤ p < ∞` and `f ∈ Lᵖ(E; X)`. There are smooth compactly supported `uₖ` with `uₖ → f` in `Lᵖ`
-such that, for every constant-coefficient operator `A u = ∑ⱼ cⱼ (Dⁿʲ u (vⱼ))` and every
-`g ∈ Lᵖ(E; Y)` that equals `A f` in the sense of distributions,
-`∫ φ • g = ∑ⱼ (-1) ^ nⱼ • cⱼ (∫ Dⁿʲ φ (vⱼ) • f)` for all smooth compactly supported real `φ`,
-also `A uₖ → g` in `Lᵖ`. The sequence does not depend on the operator. -/
+/-- *Smooth approximation in the graph norms of constant-coefficient operators.* Let
+$`1 \le p < \infty` and $`f \in L^p(E; X)`. There are smooth compactly supported $`u_k` with
+$`u_k \to f` in $`L^p` such that, for every constant-coefficient operator
+$`A u = \sum_j c_j (D^{n_j} u (v_j))` and every $`g \in L^p(E; Y)` that equals $`A f` in the sense
+of distributions,
+$`\int \varphi \cdot g = \sum_j (-1)^{n_j} c_j\left(\int D^{n_j} \varphi (v_j) \cdot f\right)` for
+all smooth compactly supported real $`\varphi`, also $`A u_k \to g` in $`L^p`. The sequence does not
+depend on the operator. -/
 theorem exists_seq_contDiff_hasCompactSupport_tendsto_graph [CompleteSpace X] [CompleteSpace Y]
     {p : ℝ≥0∞} (hp1 : 1 ≤ p) (hp : p ≠ ⊤) {f : E → X} (hf : MemLp f p μ) :
     ∃ u : ℕ → E → X, (∀ k, ContDiff ℝ ∞ (u k) ∧ HasCompactSupport (u k)) ∧
@@ -190,13 +198,15 @@ theorem exists_seq_contDiff_hasCompactSupport_tendsto_graph [CompleteSpace X] [C
     (N := 1) (fun _ ↦ 0) (fun _ ↦ isEmptyElim) (fun _ ↦ ContinuousLinearMap.id ℝ X) hf
     (fun ψ _ _ ↦ by simp)
 
-/-- **Smooth approximation in the graph norms of scalar constant-coefficient operators.** Let
-`1 ≤ p < ∞`, let `X` be a Banach space over `𝕜 = ℝ` or `ℂ` and `f ∈ Lᵖ(E; X)`. Consider a family
-of operators `Aᵢ u = ∑ⱼ cᵢⱼ • Dⁿʲ u (vⱼ)` with scalar coefficients `cᵢⱼ ∈ 𝕜`, and suppose each
-`Aᵢ f` is a function `gᵢ ∈ Lᵖ` in the sense of distributions against `𝕜`-valued tests:
-`∫ φ • gᵢ = ∫ (∑ⱼ (-1) ^ nⱼ cᵢⱼ Dⁿʲ φ (vⱼ)) • f` for every smooth compactly supported
-`φ : E → 𝕜`. Then there are smooth compactly supported `uₖ` with `uₖ → f` and `Aᵢ uₖ → gᵢ` in
-`Lᵖ` for every `i`. -/
+/-- *Smooth approximation in the graph norms of scalar constant-coefficient operators.* Let
+$`1 \le p < \infty`, let {lean}`X` be a Banach space over $`\mathbb{k} = \mathbb{R}` or
+$`\mathbb{C}` and $`f \in L^p(E; X)`. Consider a family of operators
+$`A_i u = \sum_j c_{ij} \cdot D^{n_j} u (v_j)` with scalar coefficients $`c_{ij} \in \mathbb{k}`,
+and suppose each $`A_i f` is a function $`g_i \in L^p` in the sense of distributions against
+{lean}`𝕜`-valued tests:
+$`\int \varphi \cdot g_i = \int \left(\sum_j (-1)^{n_j} c_{ij} D^{n_j} \varphi (v_j)\right) \cdot f`
+for every smooth compactly supported $`\varphi : E \to \mathbb{k}`. Then there are smooth compactly
+supported $`u_k` with $`u_k \to f` and $`A_i u_k \to g_i` in $`L^p` for every $`i`. -/
 theorem exists_seq_contDiff_hasCompactSupport_tendsto_graph_smul {𝕜 : Type*} [RCLike 𝕜]
     [NormedSpace 𝕜 X] [IsScalarTower ℝ 𝕜 X] [CompleteSpace X] {p : ℝ≥0∞} (hp1 : 1 ≤ p)
     (hp : p ≠ ⊤) {ι : Type*} {N : ℕ} (n : Fin N → ℕ) (v : (j : Fin N) → Fin (n j) → E)

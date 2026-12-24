@@ -20,140 +20,159 @@ import TauCeti.Analysis.Normed.Group.Prod
 import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.MeasureTheory.Function.StronglyMeasurable.ContinuousOn
 import TauCeti.Topology.ContinuousMap.Bounded.Normed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Quasilinear first-order sections on spaces of `Lᵖ` jets with continuous representatives
+# Quasilinear first-order sections on spaces of $`L^p` jets with continuous representatives
 
 A Floer cylinder, a Floer strip, and more generally a solution of a perturbed Cauchy–Riemann
 equation on a domain of the plane, is a zero of a first-order operator of the form
 
-`F(u) = ∂s u + A(z, u) ∂t u + G(z, u)`,
+$`F(u) = \partial s u + A(z, u) \partial t u + G(z, u)`,
 
-with coefficients `A(z, y) ∈ L(V, V)` and `G(z, y) ∈ V` depending on the domain point `z = (s, t)`
-and on the value `y` of the map. For the Floer equation
-`∂s u - X_{K_s}(u) + J(u) (∂t u - X_{K_t}(u)) = 0` one takes `A = J` and
-`G = -X_{K_s} - J X_{K_t}`. Transversality and gluing study the zeros of `F` near a reference map
-`w` in a chart `ξ ↦ w + ξ`, with `ξ` in a Sobolev space `W^{1,p}` for `p > 2`, the dimension of the
-domain. This file constructs the map `ξ ↦ F(w + ξ) - F(w)` between Banach spaces and its derivative.
+with coefficients $`A(z, y) \in L(V, V)` and $`G(z, y) \in V` depending on the domain point
+$`z = (s, t)` and on the value $`y` of the map. For the Floer equation
+$`\partial s u - X_{K_s}(u) + J(u) (\partial t u - X_{K_t}(u)) = 0` one takes $`A = J` and
+$`G = -X_{K_s} - J X_{K_t}`. Transversality and gluing study the zeros of $`F` near a reference map
+$`w` in a chart $`\xi \mapsto w + \xi`, with $`\xi` in a Sobolev space $`W^{1,p}` for $`p > 2`, the
+dimension of the domain. This file constructs the map $`\xi \mapsto F(w + \xi) - F(w)` between
+Banach spaces and its derivative.
 
-**The setting.** Let `μ` be a measure on the plane `ℝ × ℝ` and `X` a space of `Lᵖ(μ)` jets
-`x = (ξ, ξ_s, ξ_t)`, that is a submodule of `Lᵖ(μ, V × V × V)`, whose values have continuous
-representatives: a continuous linear map `e : X →L[ℝ] (ℝ × ℝ →ᵇ V)` with `e x` almost everywhere
-equal to the value `ξ` of `x`. The Sobolev spaces `W^{1,p}` of the cylinder
-(`TauCeti.CylinderSobolev.continuousValue`) and of the strip with boundary conditions
-(`TauCeti.StripSobolev.continuousValueIccExtend`) are of this form for `2 < p < ∞`, by the Sobolev
-embedding. The value `e x` is what the nonlinear coefficients are evaluated at, and the norm of `e`
-bounds it uniformly by the norm of `x`; this is where `p > 2` enters.
+*The setting.* Let $`\mu` be a measure on the plane $`\mathbb{R} \times \mathbb{R}` and $`X` a space
+of $`L^p(\mu)` jets $`x = (\xi, \xi_s, \xi_t)`, that is a submodule of
+$`L^p(\mu, V \times V \times V)`, whose values have continuous representatives: a continuous linear
+map $`e` from $`X` to the bounded continuous functions $`\mathbb{R} \times \mathbb{R} \to V` with
+$`e(x)` almost everywhere equal to the value $`\xi` of $`x`. The Sobolev spaces $`W^{1,p}` of the
+cylinder
+({name (scope := "TauCeti.Analysis.Sobolev.Cylinder.W1p")}`TauCeti.CylinderSobolev.continuousValue`)
+and of the strip with boundary conditions
+({name (scope := "TauCeti.Analysis.Sobolev.Strip.W1p")}`TauCeti.StripSobolev.continuousValueIccExtend`)
+are of this form for $`2 < p < \infty`, by the Sobolev embedding. The value $`e(x)` is what the
+nonlinear coefficients are evaluated at, and the norm of $`e` bounds it uniformly by the norm of
+$`x`; this is where $`p > 2` enters.
 
-The coefficients need only be continuous in `(z, y)` on `U × V`, for a set `U` of domain points
-carrying almost all of `μ`; their values at the other domain points never matter. This is the
-situation on a punctured domain such as the pair of pants `ℂ ∖ {0, 1}` with the conformal Sobolev
-space `TauCeti.ConformalSobolev.W1p` of its cylindrical metric, where the equation is read in the
-orthonormal frame of the metric: the rescaled coefficients are continuous on the domain `U`, but
-in general have no continuous extension to the punctures. On the cylinder and the strip `U` is
-the whole plane.
+The coefficients need only be continuous in $`(z, y)` on $`U \times V`, for a set $`U` of domain
+points carrying almost all of $`\mu`; their values at the other domain points never matter. This is
+the situation on a punctured domain such as the pair of pants $`\mathbb{C} \setminus \{0, 1\}` with
+the conformal Sobolev space
+{name (scope := "TauCeti.Analysis.Sobolev.Conformal.W1p")}`TauCeti.ConformalSobolev.W1p` of its
+cylindrical metric, where the equation is read in the orthonormal frame of the metric: the rescaled
+coefficients are continuous on the domain $`U`, but in general have no continuous extension to the
+punctures. On the cylinder and the strip $`U` is the whole plane.
 
-**The section.** For `x = (ξ, ξ_s, ξ_t)` in `X` and a function `b` standing for `∂t w`, the
-**quasilinear section** `TauCeti.quasilinearSection e A G w b` sends `x` to the class in `Lᵖ(μ)` of
+*The section.* For $`x = (\xi, \xi_s, \xi_t)` in $`X` and a function $`b` standing for
+$`\partial t w`, the *quasilinear section* {forward}`TauCeti.quasilinearSection` applied to $`e`,
+$`A`, $`G`, $`w` and $`b` sends $`x` to the class in $`L^p(\mu)` of
 
-`ξ_s + A(z, w + ξ) (b + ξ_t) - A(z, w) b + G(z, w + ξ) - G(z, w)`,
+$`\xi_s + A(z, w + \xi) (b + \xi_t) - A(z, w) b + G(z, w + \xi) - G(z, w)`,
 
-with `ξ` read through its continuous representative `e x`. When `b = ∂t w` and `x` is the jet of a
-differentiable section `ξ`, this expression is `F(w + ξ) - F(w)`
-(`TauCeti.quasilinearSection_ae_eq_of_ae_eq_jet`): the operator in the chart, minus its value at the
-reference map, which need not lie in `Lᵖ`. When the expression does not lie in `Lᵖ`, the section
-takes the value `0`. Its pointwise formula is `TauCeti.quasilinearSection_apply_ae`, under bounds
-making every term of it lie in `Lᵖ`: `b` and `A` bounded, `A` and `G` Lipschitz in `y`, uniformly
-in `z`. Under these hypotheses its zeros are the `x` in `X` solving the weak equation
-`ξ_s + A(z, w + ξ) (b + ξ_t) - A(z, w) b + G(z, w + ξ) - G(z, w) = 0` almost everywhere; that such a
-zero is a classical solution is elliptic regularity. On the cylinder, with `b = ∂t w` and
-`F(w) = 0`, the pointwise formula shows that a zero satisfies `F(u) = 0` almost everywhere for
-`u = w + ξ`, with the weak derivatives of `ξ`; for finite-dimensional `V`, `p < ∞`, `ℓ ≥ 1` and
-periodic `w`, `A`, `G` of class `C^ℓ`, with `A(z, u z)² = -1`, elliptic regularity then makes `u`
-of class `C^ℓ` (`TauCeti.CylinderSobolev.contDiff_add_continuousValue_of_ae_eq_zero`); on the strip
-it makes `u` of class `C^ℓ` on the open strip `ℝ × (0, 1)`
-(`TauCeti.StripSobolev.contDiffOn_add_continuousValueIccExtend_of_ae_eq_zero`). For a reference
-map with `F(w)` in `Lᵖ`, such as a pre-glued map, the section plus the constant `F(w)` agrees with
-`ξ ↦ F(w + ξ)` on jets of differentiable sections, an affine shift with the same derivative.
+with $`\xi` read through its continuous representative $`e(x)`. When $`b = \partial t w` and $`x` is
+the jet of a differentiable section $`\xi`, this expression is $`F(w + \xi) - F(w)`
+({forward}`TauCeti.quasilinearSection_ae_eq_of_ae_eq_jet`): the operator in the chart, minus its
+value at the reference map, which need not lie in $`L^p`. When the expression does not lie in
+$`L^p`, the section takes the value $`0`. Its pointwise formula is
+{forward}`TauCeti.quasilinearSection_apply_ae`, under bounds making every term of it lie in $`L^p`:
+$`b` and $`A` bounded, $`A` and $`G` Lipschitz in $`y`, uniformly in $`z`. Under these hypotheses
+its zeros are the $`x` in $`X` solving the weak equation
+$`\xi_s + A(z, w + \xi) (b + \xi_t) - A(z, w) b + G(z, w + \xi) - G(z, w) = 0` almost everywhere;
+that such a zero is a classical solution is elliptic regularity. On the cylinder, with
+$`b = \partial t w` and $`F(w) = 0`, the pointwise formula shows that a zero satisfies $`F(u) = 0`
+almost everywhere for $`u = w + \xi`, with the weak derivatives of $`\xi`; for finite-dimensional
+$`V`, $`p < \infty`, $`\mathcal{l} \ge 1` and periodic $`w`, $`A`, $`G` of class $`C^{\mathcal{l}}`,
+with $`A(z, u z)^2 = -1`, elliptic regularity then makes $`u` of class $`C^{\mathcal{l}}`
+({name (scope := "TauCeti.Analysis.Sobolev.Cylinder.CauchyRiemann")}`TauCeti.CylinderSobolev.contDiff_add_continuousValue_of_ae_eq_zero`);
+on the strip it makes $`u` of class $`C^{\mathcal{l}}` on the open strip $`\mathbb{R} \times (0, 1)`
+({name (scope := "TauCeti.Analysis.Sobolev.Strip.CauchyRiemann")}`TauCeti.StripSobolev.contDiffOn_add_continuousValueIccExtend_of_ae_eq_zero`).
+For a reference map with $`F(w)` in $`L^p`, such as a pre-glued map, the section plus the constant
+$`F(w)` agrees with $`\xi \mapsto F(w + \xi)` on jets of differentiable sections, an affine shift
+with the same derivative.
 
-**The linearization.** At `x₀ = (ξ₀, ξ₀_s, ξ₀_t)`, with `u₀ = w + ξ₀`, the derivative of the
-section is the operator `TauCeti.quasilinearLinearization e A A' G' w b x₀`,
+*The linearization.* At $`x_0 = (\xi_0, {\xi_0}_s, {\xi_0}_t)`, with $`u_0 = w + \xi_0`, the
+derivative of the section is the operator
+{forward}`TauCeti.quasilinearLinearization` at $`e, A, A', G', w, b, x_0`,
 
-`h ↦ h_s + A(z, u₀) h_t + (A'(z, u₀) h) (b + ξ₀_t) + G'(z, u₀) h`,
+$`h \mapsto h_s + A(z, u_0) h_t + (A'(z, u_0) h) (b + {\xi_0}_t) + G'(z, u_0) h`,
 
-for the derivatives `A'`, `G'` of `A`, `G` in `y` (`TauCeti.quasilinearLinearization_apply_ae`). Its
-zeroth-order coefficient contains the weak derivative `ξ₀_t`, which lies only in `Lᵖ`; the term
-`(A'(z, u₀) h) ξ₀_t` lies in `Lᵖ` because `h` is bounded by `‖e‖` times its norm in `X`.
+for the derivatives $`A'`, $`G'` of $`A`, $`G` in $`y`
+({forward}`TauCeti.quasilinearLinearization_apply_ae`). Its zeroth-order coefficient contains the
+weak derivative $`{\xi_0}_t`, which lies only in $`L^p`; the term $`(A'(z, u_0) h) {\xi_0}_t` lies
+in $`L^p` because $`h` is bounded by $`\|e\|` times its norm in $`X`.
 
-**Strict differentiability** (`TauCeti.hasStrictFDerivAt_quasilinearSection`).
-If `A'` and `G'` are bounded, and uniformly continuous in `y` uniformly in `z`
-(`UniformEquicontinuous`), the section is strictly differentiable at every `x₀`, with derivative
-the linearization. The first-order remainder of the section at `x₁`, `x₂` near `x₀` is the sum of
-four terms: `(A(u₁) - A(u₀)) (ξ₁_t - ξ₂_t)`, which is small since `e` keeps `u₁` uniformly close
-to `u₀`; the Taylor remainders of `A` and `G` between `u₂` and `u₁`, which the mean value
-inequality bounds by the oscillation of `A'` and `G'` near `u₀`; and
-`(A'(u₀) (ξ₁ - ξ₂)) (ξ₂_t - ξ₀_t)`, which is small since `ξ₂_t` is close to `ξ₀_t` in `Lᵖ`. Strict
-differentiability is what the implicit function theorem and the Sard–Smale theorem ask of the
-section.
+*Strict differentiability* ({forward}`TauCeti.hasStrictFDerivAt_quasilinearSection`). If $`A'` and
+$`G'` are bounded, and uniformly continuous in $`y` uniformly in $`z`
+({name}`UniformEquicontinuous`), the section is strictly differentiable at every $`x_0`, with
+derivative the linearization. The first-order remainder of the section at $`x_1`, $`x_2` near $`x_0`
+is the sum of four terms: $`(A(u_1) - A(u_0)) ({\xi_1}_t - {\xi_2}_t)`, which is small since $`e`
+keeps $`u_1` uniformly close to $`u_0`; the Taylor remainders of $`A` and $`G` between $`u_2` and
+$`u_1`, which the mean value inequality bounds by the oscillation of $`A'` and $`G'` near $`u_0`;
+and $`(A'(u_0) (\xi_1 - \xi_2)) ({\xi_2}_t - {\xi_0}_t)`, which is small since $`{\xi_2}_t` is close
+to $`{\xi_0}_t` in $`L^p`. Strict differentiability is what the implicit function theorem and the
+Sard–Smale theorem ask of the section.
 
-**The second derivative** (`TauCeti.contDiff_two_quasilinearSection`). If moreover `A'` and `G'`
-are differentiable in `y`, with second derivatives `A''` and `G''` that are bounded and uniformly
-continuous in `y` uniformly in `z`, the linearization `x₀ ↦ D(x₀)` is itself strictly
-differentiable (`TauCeti.hasStrictFDerivAt_quasilinearLinearization`). Its derivative at `x₀` is
-the continuous bilinear map `TauCeti.quasilinearSecondDerivative`,
+*The second derivative* ({forward}`TauCeti.contDiff_two_quasilinearSection`). If moreover $`A'` and
+$`G'` are differentiable in $`y`, with second derivatives $`A''` and $`G''` that are bounded and
+uniformly continuous in $`y` uniformly in $`z`, the linearization $`x_0 \mapsto D(x_0)` is itself
+strictly differentiable ({forward}`TauCeti.hasStrictFDerivAt_quasilinearLinearization`). Its
+derivative at $`x_0` is the continuous bilinear map {forward}`TauCeti.quasilinearSecondDerivative`,
 
-`(k, h) ↦ (A'(u₀) κ) η_t + (A'(u₀) η) κ_t + (A''(u₀) κ η) (b + ξ₀_t) + G''(u₀) κ η`,
+$`(k, h) \mapsto (A'(u_0) \kappa) \eta_t + (A'(u_0) \eta) \kappa_t + (A''(u_0) \kappa \eta) (b + {\xi_0}_t) + G''(u_0) \kappa \eta`,
 
-for `k`, `h` with values `κ`, `η` (`TauCeti.quasilinearSecondDerivative_apply_ae`), so the section
-is `C²`. The remainder `D(x₁) h - D(x₂) h - D²(x₀)(x₁ - x₂, h)` is the sum of five terms: the Taylor
-remainders of `A`, `A'` and `G'` between `u₂` and `u₁`, which the oscillation of `A'`, `A''` and
-`G''` near `u₀` bounds, and `(A'(u₁) - A'(u₀)) η (ξ₁ - ξ₂)_t` and `(A'(u₁) - A'(u₂)) η (ξ₂ - ξ₀)_t`,
-which the Lipschitz bound on `A'` makes small. The Sard–Smale theorem asks a Fredholm section of
-index `ι` to be of class `C^k` for some `k > ι`, so `C²` is what transversality needs for problems
-of index one.
+for $`k`, $`h` with values $`\kappa`, $`\eta`
+({forward}`TauCeti.quasilinearSecondDerivative_apply_ae`), so the section is $`C^2`. The remainder
+$`D(x_1) h - D(x_2) h - D^2(x_0)(x_1 - x_2, h)` is the sum of five terms: the Taylor remainders of
+$`A`, $`A'` and $`G'` between $`u_2` and $`u_1`, which the oscillation of $`A'`, $`A''` and $`G''`
+near $`u_0` bounds, and $`(A'(u_1) - A'(u_0)) \eta (\xi_1 - \xi_2)_t` and
+$`(A'(u_1) - A'(u_2)) \eta (\xi_2 - \xi_0)_t`, which the Lipschitz bound on $`A'` makes small. The
+Sard–Smale theorem asks a Fredholm section of index $`\iota` to be of class $`C^k` for some
+$`k > \iota`, so $`C^2` is what transversality needs for problems of index one.
 
-**Affine dependence on the zeroth-order term.** The coefficient `G` enters the section only through
-`G(z, w + ξ) - G(z, w)`, so the section of an affine combination `G + ∑ cᵢ (Gᵢ - G)` of zeroth-order
-coefficients is the same affine combination of the sections of `G` and of the `Gᵢ`
-(`TauCeti.quasilinearSection_add_sum_smul_sub`). Varying the Hamiltonian `K_s` of the Floer
-equation along finitely many directions varies `G` in this way, and the identity makes the section
-of the varied equation a `C¹` function of the increment and the weights together.
+*Affine dependence on the zeroth-order term.* The coefficient $`G` enters the section only through
+$`G(z, w + \xi) - G(z, w)`, so the section of an affine combination $`G + \sum_i c_i (G_i - G)` of
+zeroth-order coefficients is the same affine combination of the sections of $`G` and of the $`G_i`
+({forward}`TauCeti.quasilinearSection_add_sum_smul_sub`). Varying the Hamiltonian $`K_s` of the
+Floer equation along finitely many directions varies $`G` in this way, and the identity makes the
+section of the varied equation a $`C^1` function of the increment and the weights together.
 
 The analogue for paths on the line, the trajectory section of a vector field, is
-`TauCeti.WeakDerivStep.trajectorySection`.
+{name (scope := "TauCeti.Analysis.ODE.TrajectoryOperator.Section")}`TauCeti.WeakDerivStep.trajectorySection`.
 
 ## Main definitions
 
-* `TauCeti.quasilinearSection`: the section
-  `x ↦ ξ_s + A(w + ξ) (b + ξ_t) - A(w) b + G(w + ξ) - G(w)` from `X` to `Lᵖ(μ)`.
-* `TauCeti.quasilinearLinearization`: its linearization at `x₀`.
-* `TauCeti.quasilinearSecondDerivative`: its second derivative at `x₀`.
+* {forward}`TauCeti.quasilinearSection`: the section
+  $`x \mapsto \xi_s + A(w + \xi) (b + \xi_t) - A(w) b + G(w + \xi) - G(w)` from $`X` to $`L^p(\mu)`.
+* {forward}`TauCeti.quasilinearLinearization`: its linearization at $`x_0`.
+* {forward}`TauCeti.quasilinearSecondDerivative`: its second derivative at $`x_0`.
 
 ## Main results
 
-* `TauCeti.quasilinearSection_apply_ae`: the pointwise formula of the section.
-* `TauCeti.quasilinearSection_zero`: it vanishes at the reference map.
-* `TauCeti.quasilinearSection_congr_ae`: it only depends on the reference data almost everywhere.
-* `TauCeti.quasilinearSection_ae_eq_of_ae_eq_jet`: its value on the jet of a section.
-* `TauCeti.quasilinearSection_add_sum_smul_sub`: the section is affine in the zeroth-order
-  coefficient `G`.
-* `TauCeti.quasilinearLinearization_apply_ae`: the pointwise formula of the linearization.
-* `TauCeti.hasStrictFDerivAt_quasilinearSection`: for coefficients differentiable in `y` with
-  bounded, continuous, uniformly equicontinuous derivatives, the section is strictly
+* {forward}`TauCeti.quasilinearSection_apply_ae`: the pointwise formula of the section.
+* {forward}`TauCeti.quasilinearSection_zero`: it vanishes at the reference map.
+* {forward}`TauCeti.quasilinearSection_congr_ae`: it only depends on the reference data almost
+  everywhere.
+* {forward}`TauCeti.quasilinearSection_ae_eq_of_ae_eq_jet`: its value on the jet of a section.
+* {forward}`TauCeti.quasilinearSection_add_sum_smul_sub`: the section is affine in the zeroth-order
+  coefficient $`G`.
+* {forward}`TauCeti.quasilinearLinearization_apply_ae`: the pointwise formula of the linearization.
+* {forward}`TauCeti.hasStrictFDerivAt_quasilinearSection`: for coefficients differentiable in $`y`
+  with bounded, continuous, uniformly equicontinuous derivatives, the section is strictly
   differentiable, with derivative the linearization.
-* `TauCeti.quasilinearSecondDerivative_apply_ae`: the pointwise formula of the second derivative.
-* `TauCeti.hasStrictFDerivAt_quasilinearLinearization`: for coefficients twice differentiable in
-  `y` with bounded, continuous, uniformly equicontinuous second derivatives, the linearization is
-  strictly differentiable, with derivative the second derivative.
-* `TauCeti.contDiff_two_quasilinearSection`: under the same hypotheses, the section is `C²`.
+* {forward}`TauCeti.quasilinearSecondDerivative_apply_ae`: the pointwise formula of the second
+  derivative.
+* {forward}`TauCeti.hasStrictFDerivAt_quasilinearLinearization`: for coefficients twice
+  differentiable in $`y` with bounded, continuous, uniformly equicontinuous second derivatives, the
+  linearization is strictly differentiable, with derivative the second derivative.
+* {forward}`TauCeti.contDiff_two_quasilinearSection`: under the same hypotheses, the section is
+  $`C^2`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Section 3.1
-  and Proposition 3.5.3, on the nonlinear Cauchy–Riemann operator as a section in `W^{1,p}`
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Section 3.1
+  and Proposition 3.5.3, on the nonlinear Cauchy–Riemann operator as a section in $`W^{1,p}`
   charts and its linearization.
 * A. Floer, H. Hofer and D. Salamon, *Transversality in elliptic Morse theory for the symplectic
-  action*, Duke Math. J. 80 (1995), 251–292, Section 3, on the Floer section on `W^{1,p}` of the
+  action*, Duke Math. J. 80 (1995), 251–292, Section 3, on the Floer section on $`W^{1,p}` of the
   cylinder.
 -/
 
@@ -175,8 +194,8 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 /-! ### Preliminaries -/
 
 omit [NormedSpace ℝ V] in
-/-- A coefficient continuous jointly in the domain point and the value over `U × V`, for a set `U`
-carrying almost all of `μ`, evaluated along a measurable map, is measurable. -/
+/-- A coefficient continuous jointly in the domain point and the value over $`U \times V`, for a set
+{lean}`U` carrying almost all of {lean}`μ`, evaluated along a measurable map, is measurable. -/
 private theorem aestronglyMeasurable_comp_uncurry {Y : Type*} [TopologicalSpace Y]
     {A : ℝ × ℝ → V → Y} (hU : ∀ᵐ z ∂μ, z ∈ U)
     (hA : ContinuousOn (Function.uncurry A) (U ×ˢ univ)) {u : ℝ × ℝ → V}
@@ -186,7 +205,8 @@ private theorem aestronglyMeasurable_comp_uncurry {Y : Type*} [TopologicalSpace 
     (hU.mono fun _ hz ↦ ⟨hz, mem_univ _⟩)
 
 omit [NormedSpace ℝ V] in
-/-- For `b` bounded by `B`, `‖b z + v_t‖ ≤ B + ‖v‖` for a triple `v = (v₁, v_s, v_t)`. -/
+/-- For {lean}`b` bounded by {lean}`B`, $`\|b z + v_t\| \le B + \|v\|` for a triple
+$`v = (v_1, v_s, v_t)`. -/
 private theorem norm_add_snd_snd_le {b : ℝ × ℝ → V} {B : ℝ} (hbB : ∀ z, ‖b z‖ ≤ B)
     (z : ℝ × ℝ) (v : V × V × V) : ‖b z + v.2.2‖ ≤ B + ‖v‖ :=
   (norm_add_le _ _).trans (add_le_add (hbB z) (Prod.norm_snd_snd_le v))
@@ -195,16 +215,16 @@ private theorem norm_add_snd_snd_le {b : ℝ × ℝ → V} {B : ℝ} (hbB : ∀ 
 
 variable {A : ℝ × ℝ → V → V →L[ℝ] V} {G : ℝ × ℝ → V → V} {w b : ℝ × ℝ → V}
 
-/-- The pointwise expression `ξ_s + A(w + ξ) (b + ξ_t) - A(w) b + G(w + ξ) - G(w)` of the
-quasilinear section at an element `x = (ξ, ξ_s, ξ_t)` of `X`. -/
+/-- The pointwise expression $`\xi_s + A(w + \xi) (b + \xi_t) - A(w) b + G(w + \xi) - G(w)` of the
+quasilinear section at an element $`x = (\xi, \xi_s, \xi_t)` of {lean}`X`. -/
 private def sectionFun (e : X →L[ℝ] (ℝ × ℝ →ᵇ V)) (A : ℝ × ℝ → V → V →L[ℝ] V)
     (G : ℝ × ℝ → V → V) (w b : ℝ × ℝ → V) (x : X) (z : ℝ × ℝ) : V :=
   ((x : Lp (V × V × V) p μ) z).2.1 +
     (A z (w z + e x z) (b z + ((x : Lp (V × V × V) p μ) z).2.2) - A z (w z) (b z)) +
     (G z (w z + e x z) - G z (w z))
 
-/-- Under bounds on `b` and `A` and Lipschitz bounds on `A` and `G` in the value, the pointwise
-expression of the quasilinear section lies in `Lᵖ`. -/
+/-- Under bounds on {lean}`b` and {lean}`A` and Lipschitz bounds on {lean}`A` and {lean}`G` in the
+value, the pointwise expression of the quasilinear section lies in $`L^p`. -/
 private theorem memLp_sectionFun (he : ∀ x : X, ∀ᵐ z ∂μ, ((x : Lp (V × V × V) p μ) z).1 = e x z)
     (hU : ∀ᵐ z ∂μ, z ∈ U) (hA : ContinuousOn (Function.uncurry A) (U ×ˢ univ))
     (hG : ContinuousOn (Function.uncurry G) (U ×ˢ univ))
@@ -251,21 +271,25 @@ private theorem memLp_sectionFun (he : ∀ x : X, ∀ᵐ z ∂μ, ((x : Lp (V ×
     _ = (1 + C + K * B + L) * ‖v‖ := by ring
 
 open scoped Classical in
-/-- **The quasilinear section** of the operator `F(u) = ∂s u + A(z, u) ∂t u + G(z, u)` around a
-reference map `w`, with `b` standing for `∂t w`, on a space `X` of `Lᵖ(μ)` jets whose values have
-the continuous representatives `e`: the map from `X` to `Lᵖ(μ)` sending `x = (ξ, ξ_s, ξ_t)` to the
-class of `ξ_s + A(w + ξ) (b + ξ_t) - A(w) b + G(w + ξ) - G(w)`, with `ξ` read through `e x`. When
-`b = ∂t w` and `x` is the jet of a differentiable section `ξ`, this is `F(w + ξ) - F(w)`
-(`TauCeti.quasilinearSection_ae_eq_of_ae_eq_jet`). The expression lies in `Lᵖ` under the bounds of
-`TauCeti.quasilinearSection_apply_ae`; when it does not, the section takes the value `0`. -/
+/-- *The quasilinear section* of the operator
+$`F(u) = \partial s u + A(z, u) \partial t u + G(z, u)` around a reference map {lean}`w`, with
+{lean}`b` standing for $`\partial t w`, on a space {lean}`X` of $`L^p(\mu)` jets whose values have
+the continuous representatives {lean}`e`: the map from {lean}`X` to $`L^p(\mu)` sending
+$`x = (\xi, \xi_s, \xi_t)` to the class of
+$`\xi_s + A(w + \xi) (b + \xi_t) - A(w) b + G(w + \xi) - G(w)`, with $`\xi` read through
+{lean}`e x`. When $`b = \partial t w` and {lean}`x` is the jet of a differentiable section $`\xi`,
+this is $`F(w + \xi) - F(w)` ({forward}`TauCeti.quasilinearSection_ae_eq_of_ae_eq_jet`). The
+expression lies in $`L^p` under the bounds of {forward}`TauCeti.quasilinearSection_apply_ae`; when
+it does not, the section takes the value $`0`. -/
 def quasilinearSection (e : X →L[ℝ] (ℝ × ℝ →ᵇ V)) (A : ℝ × ℝ → V → V →L[ℝ] V)
     (G : ℝ × ℝ → V → V) (w b : ℝ × ℝ → V) (x : X) : Lp V p μ :=
   if h : MemLp (sectionFun e A G w b x) p μ then h.toLp _ else 0
 
-/-- **The pointwise formula of the quasilinear section.** Let `e` give continuous representatives
-of the values of the elements of `X`. For coefficients `A` and `G` continuous in `(z, y)` on
-`U × V`, `A` bounded, `A` and `G` Lipschitz in `y` uniformly in `z`, and `b` bounded, the section at
-`x = (ξ, ξ_s, ξ_t)` is almost everywhere `ξ_s + A(w + ξ) (b + ξ_t) - A(w) b + G(w + ξ) - G(w)`. -/
+/-- *The pointwise formula of the quasilinear section.* Let {lean}`e` give continuous
+representatives of the values of the elements of {lean}`X`. For coefficients {lean}`A` and {lean}`G`
+continuous in $`(z, y)` on $`U \times V`, {lean}`A` bounded, {lean}`A` and {lean}`G` Lipschitz in
+$`y` uniformly in $`z`, and {lean}`b` bounded, the section at $`x = (\xi, \xi_s, \xi_t)` is almost
+everywhere $`\xi_s + A(w + \xi) (b + \xi_t) - A(w) b + G(w + \xi) - G(w)`. -/
 theorem quasilinearSection_apply_ae
     (he : ∀ x : X, ∀ᵐ z ∂μ, ((x : Lp (V × V × V) p μ) z).1 = e x z)
     (hU : ∀ᵐ z ∂μ, z ∈ U) (hA : ContinuousOn (Function.uncurry A) (U ×ˢ univ))
@@ -293,8 +317,8 @@ theorem quasilinearSection_zero : quasilinearSection e A G w b 0 = 0 := by
     simp
   · rfl
 
-/-- **The quasilinear section only sees the reference data almost everywhere.** If `w = w'` and
-`b = b'` almost everywhere, the quasilinear sections around `(w, b)` and `(w', b')` agree. -/
+/-- *The quasilinear section only sees the reference data almost everywhere.* If $`w = w'` and
+$`b = b'` almost everywhere, the quasilinear sections around $`(w, b)` and $`(w', b')` agree. -/
 theorem quasilinearSection_congr_ae {w' b' : ℝ × ℝ → V} (hw : w =ᵐ[μ] w') (hb : b =ᵐ[μ] b') :
     quasilinearSection e A G w b = quasilinearSection e A G w' b' := by
   funext x
@@ -306,9 +330,10 @@ theorem quasilinearSection_congr_ae {w' b' : ℝ × ℝ → V} (hw : w =ᵐ[μ] 
     exact MemLp.toLp_congr hm _ h
   · simp only [quasilinearSection, hm, mt (memLp_congr_ae h).2 hm, ↓reduceDIte]
 
-/-- **The section on jets of sections.** If an element `x` of `X` is almost everywhere the jet of
-a section `ξ`, the quasilinear section at `x` is computed from the classical derivatives of `ξ`:
-almost everywhere it is `∂s ξ + A(w + ξ) (b + ∂t ξ) - A(w) b + G(w + ξ) - G(w)`. -/
+/-- *The section on jets of sections.* If an element {lean}`x` of {lean}`X` is almost everywhere the
+jet of a section {lean}`ξ`, the quasilinear section at {lean}`x` is computed from the classical
+derivatives of {lean}`ξ`: almost everywhere it is
+$`\partial s \xi + A(w + \xi) (b + \partial t \xi) - A(w) b + G(w + \xi) - G(w)`. -/
 theorem quasilinearSection_ae_eq_of_ae_eq_jet
     (he : ∀ x : X, ∀ᵐ z ∂μ, ((x : Lp (V × V × V) p μ) z).1 = e x z)
     (hU : ∀ᵐ z ∂μ, z ∈ U) (hA : ContinuousOn (Function.uncurry A) (U ×ˢ univ))
@@ -328,9 +353,10 @@ theorem quasilinearSection_ae_eq_of_ae_eq_jet
 
 variable {A' : ℝ × ℝ → V → V →L[ℝ] V →L[ℝ] V} {G' : ℝ × ℝ → V → V →L[ℝ] V}
 
-/-- The pointwise expression `h_s + A(u₀) h_t + (A'(u₀) h) b + G'(u₀) h + (A'(u₀) h) ξ₀_t` of the
-linearization at `x₀` of the quasilinear section, applied to `h`, with `u₀ = w + ξ₀`. The value
-`h` enters the last term through its continuous representative and the others through its jet. -/
+/-- The pointwise expression $`h_s + A(u_0) h_t + (A'(u_0) h) b + G'(u_0) h + (A'(u_0) h) {\xi_0}_t`
+of the linearization at {lean}`x₀` of the quasilinear section, applied to {lean}`h`, with
+$`u_0 = w + \xi_0`. The value {lean}`h` enters the last term through its continuous representative
+and the others through its jet. -/
 private def linFun (e : X →L[ℝ] (ℝ × ℝ →ᵇ V)) (A : ℝ × ℝ → V → V →L[ℝ] V)
     (A' : ℝ × ℝ → V → V →L[ℝ] V →L[ℝ] V) (G' : ℝ × ℝ → V → V →L[ℝ] V)
     (w b : ℝ × ℝ → V) (x₀ h : X) (z : ℝ × ℝ) : V :=
@@ -341,8 +367,8 @@ private def linFun (e : X →L[ℝ] (ℝ × ℝ →ᵇ V)) (A : ℝ × ℝ → V
     A' z (w z + e x₀ z) (e h z) ((x₀ : Lp (V × V × V) p μ) z).2.2
 
 /-- The pointwise bound on the expression of the linearization:
-`‖h_s + A(u₀) h_t + (A'(u₀) h) b + G'(u₀) h + (A'(u₀) h) ξ₀_t‖` is at most
-`(1 + C + K B + L) ‖h‖ + K ‖h‖_∞ ‖ξ₀_t‖`, the jets being measured pointwise. -/
+$`\|h_s + A(u_0) h_t + (A'(u_0) h) b + G'(u_0) h + (A'(u_0) h) {\xi_0}_t\|` is at most
+$`(1 + C + K B + L) \|h\| + K \|h\|_{\infty} \|{\xi_0}_t\|`, the jets being measured pointwise. -/
 private theorem norm_linFun_le {B C K L : ℝ} (hbB : ∀ z, ‖b z‖ ≤ B) (hAC : ∀ z y, ‖A z y‖ ≤ C)
     (hA'K : ∀ z y, ‖A' z y‖ ≤ K) (hG'K : ∀ z y, ‖G' z y‖ ≤ L) (x₀ h : X) (z : ℝ × ℝ) :
     ‖linFun e A A' G' w b x₀ h z‖ ≤
@@ -376,8 +402,8 @@ private theorem norm_linFun_le {B C K L : ℝ} (hbB : ∀ z, ‖b z‖ ≤ B) (h
     (norm_add_le _ _).trans (add_le_add_left norm_add₄_le _)
   linarith
 
-/-- The pointwise expression of the linearization at `x₀`, applied to `h`, is a.e. strongly
-measurable. -/
+/-- The pointwise expression of the linearization at {lean}`x₀`, applied to {lean}`h`, is a.e.
+strongly measurable. -/
 private theorem aestronglyMeasurable_linFun (hU : ∀ᵐ z ∂μ, z ∈ U)
     (hAc : ContinuousOn (Function.uncurry A) (U ×ˢ univ))
     (hA'c : ContinuousOn (Function.uncurry A') (U ×ˢ univ))
@@ -403,8 +429,9 @@ private theorem aestronglyMeasurable_linFun (hU : ∀ᵐ z ∂μ, z ∈ U)
 
 variable {B C : ℝ} {K L : ℝ≥0}
 
-/-- Under bounds on `b`, `A`, `A'` and `G'`, the pointwise expression of the linearization at `x₀`
-is the pointwise expression of a continuous linear map from `X` to `Lᵖ`. -/
+/-- Under bounds on {lean}`b`, {lean}`A`, {lean}`A'` and {lean}`G'`, the pointwise expression of the
+linearization at {lean}`x₀` is the pointwise expression of a continuous linear map from {lean}`X` to
+$`L^p`. -/
 private theorem exists_linFun (hU : ∀ᵐ z ∂μ, z ∈ U)
     (hAc : ContinuousOn (Function.uncurry A) (U ×ˢ univ))
     (hA'c : ContinuousOn (Function.uncurry A') (U ×ˢ univ))
@@ -455,26 +482,28 @@ private theorem exists_linFun (hU : ∀ᵐ z ∂μ, z ∈ U)
     _ = _ := by ring
 
 open scoped Classical in
-/-- **The linearization of the quasilinear section** at `x₀ = (ξ₀, ξ₀_s, ξ₀_t)`: the continuous
-linear map from `X` to `Lᵖ(μ)` sending `h` to the class of
-`h_s + A(u₀) h_t + (A'(u₀) h) (b + ξ₀_t) + G'(u₀) h`, with `u₀ = w + ξ₀` and `A'`, `G'` the
-derivatives of `A`, `G` in the value. The value of `h` enters the term with `ξ₀_t`, which lies
-only in `Lᵖ`, through its continuous representative `e h`. When no continuous linear map with this
-pointwise expression exists, the linearization is `0`; under the bounds of
-`TauCeti.quasilinearLinearization_apply_ae` one exists, and it is unique. When `A'`, `G'` are the
-derivatives of `A`, `G` in the value and the continuity, bound and uniform equicontinuity
-hypotheses of `TauCeti.hasStrictFDerivAt_quasilinearSection` hold, it is the strict derivative of
-`TauCeti.quasilinearSection` at `x₀`. -/
+/-- *The linearization of the quasilinear section* at $`x_0 = (\xi_0, {\xi_0}_s, {\xi_0}_t)`: the
+continuous linear map from {lean}`X` to $`L^p(\mu)` sending $`h` to the class of
+$`h_s + A(u_0) h_t + (A'(u_0) h) (b + {\xi_0}_t) + G'(u_0) h`, with $`u_0 = w + \xi_0` and
+{lean}`A'`, {lean}`G'` the derivatives of {lean}`A`, $`G` in the value. The value of $`h` enters the
+term with $`{\xi_0}_t`, which lies only in $`L^p`, through its continuous representative $`e(h)`.
+When no continuous linear map with this pointwise expression exists, the linearization is $`0`;
+under the bounds of {forward}`TauCeti.quasilinearLinearization_apply_ae` one exists, and it is
+unique. When {lean}`A'`, {lean}`G'` are the derivatives of {lean}`A`, $`G` in the value and the
+continuity, bound and uniform equicontinuity hypotheses of
+{forward}`TauCeti.hasStrictFDerivAt_quasilinearSection` hold, it is the strict derivative of
+{name}`TauCeti.quasilinearSection` at {lean}`x₀`. -/
 def quasilinearLinearization (e : X →L[ℝ] (ℝ × ℝ →ᵇ V)) (A : ℝ × ℝ → V → V →L[ℝ] V)
     (A' : ℝ × ℝ → V → V →L[ℝ] V →L[ℝ] V) (G' : ℝ × ℝ → V → V →L[ℝ] V) (w b : ℝ × ℝ → V)
     (x₀ : X) : X →L[ℝ] Lp V p μ :=
   if H : ∃ T : X →L[ℝ] Lp V p μ, ∀ h, T h =ᵐ[μ] linFun e A A' G' w b x₀ h then H.choose else 0
 
-/-- **The pointwise formula of the linearization.** For coefficients `A`, `A'`, `G'` continuous in
-`(z, y)` on `U × V` and bounded, and `b` bounded, the linearization at `x₀ = (ξ₀, ξ₀_s, ξ₀_t)`
-applied to `h = (η, η_s, η_t)` is almost everywhere
-`η_s + A(u₀) η_t + (A'(u₀) η) b + G'(u₀) η + (A'(u₀) η) ξ₀_t`, with `u₀ = w + ξ₀`, and with `ξ₀` and
-the `η` of the last term read through the continuous representatives `e x₀` and `e h`. -/
+/-- *The pointwise formula of the linearization.* For coefficients {lean}`A`, {lean}`A'`, {lean}`G'`
+continuous in $`(z, y)` on $`U \times V` and bounded, and {lean}`b` bounded, the linearization at
+$`x_0 = (\xi_0, {\xi_0}_s, {\xi_0}_t)` applied to $`h = (\eta, \eta_s, \eta_t)` is almost everywhere
+$`\eta_s + A(u_0) \eta_t + (A'(u_0) \eta) b + G'(u_0) \eta + (A'(u_0) \eta) {\xi_0}_t`, with
+$`u_0 = w + \xi_0`, and with $`\xi_0` and the $`\eta` of the last term read through the continuous
+representatives {lean}`e x₀` and {lean}`e h`. -/
 theorem quasilinearLinearization_apply_ae (hU : ∀ᵐ z ∂μ, z ∈ U)
     (hAc : ContinuousOn (Function.uncurry A) (U ×ˢ univ))
     (hA'c : ContinuousOn (Function.uncurry A') (U ×ˢ univ))
@@ -494,12 +523,13 @@ theorem quasilinearLinearization_apply_ae (hU : ∀ᵐ z ∂μ, z ∈ U)
 
 /-! ### Strict differentiability -/
 
-/-- The pointwise algebra of the first-order remainder of the section. Let `vᵢ` be the jets of
-`x₀`, `x₁`, `x₂` at a point, `ξᵢ` their values and `vh = v₁ - v₂`, `vm = v₂ - v₀`. The remainder
-`S x₁ - S x₂ - D (x₁ - x₂)` at that point is the sum of `(A(u₁) - A(u₀)) (v₁ - v₂)_t`, the Taylor
-remainder of `A` between `u₂` and `u₁` applied to `b + v₂_t`, `(A'(u₀) (ξ₁ - ξ₂)) (v₂ - v₀)_t`, and
-the Taylor remainder of `G`, with `uᵢ = w + ξᵢ`. Bounding each term gives the stated estimate,
-given bounds `a₁` on `‖ξ₁ - ξ₀‖` and `a₂` on `‖ξ₁ - ξ₂‖`. -/
+/-- The pointwise algebra of the first-order remainder of the section. Let $`v_i` be the jets of
+$`x_0`, $`x_1`, $`x_2` at a point, $`\xi_i` their values and $`vh = v_1 - v_2`, $`vm = v_2 - v_0`.
+The remainder $`S x_1 - S x_2 - D (x_1 - x_2)` at that point is the sum of
+$`(A(u_1) - A(u_0)) (v_1 - v_2)_t`, the Taylor remainder of {lean}`A` between $`u_2` and $`u_1`
+applied to $`b + {v_2}_t`, $`(A'(u_0) (\xi_1 - \xi_2)) (v_2 - v_0)_t`, and the Taylor remainder of
+{lean}`G`, with $`u_i = w + \xi_i`. Bounding each term gives the stated estimate, given bounds
+{lean}`a₁` on $`\|\xi_1 - \xi_0\|` and {lean}`a₂` on $`\|\xi_1 - \xi_2\|`. -/
 private theorem norm_remainder_apply_le (hbB : ∀ z, ‖b z‖ ≤ B) (hAL : ∀ z, LipschitzWith K (A z))
     (hA'K : ∀ z y, ‖A' z y‖ ≤ K) (z : ℝ × ℝ) {ξ₀ ξ₁ ξ₂ : V} {v₀ v₁ v₂ vh vm : V × V × V}
     (hvh : vh = v₁ - v₂) (hvm : vm = v₂ - v₀) (hξ : vh.1 = ξ₁ - ξ₂) {ε a₁ a₂ : ℝ} (hε : 0 ≤ ε)
@@ -560,11 +590,13 @@ private theorem norm_remainder_apply_le (hbB : ∀ z, ‖b z‖ ≤ B) (hAL : �
   refine norm_add₄_le.trans ?_
   linarith
 
-/-- **The first-order remainder of the section.** Let `ε ≥ 0` bound the Taylor remainders of `A`
-and `G` between the values `w + ξ₂` and `w + ξ₁` of `x₂` and `x₁`, relative to the derivatives
-at the value `w + ξ₀` of `x₀`. Then the remainder `S x₁ - S x₂ - D (x₁ - x₂)` of the section `S`
-with respect to the linearization `D` at `x₀` has norm at most
-`‖x₁ - x₂‖ (K E (‖x₁ - x₀‖ + ‖x₂ - x₀‖) + ε (B + 1 + E ‖x₂‖))`, with `E` the norm of `e`. -/
+/-- *The first-order remainder of the section.* Let $`\varepsilon \ge 0` bound the Taylor remainders
+of {lean}`A` and {lean}`G` between the values $`w + \xi_2` and $`w + \xi_1` of {lean}`x₂` and
+{lean}`x₁`, relative to the derivatives at the value $`w + \xi_0` of {lean}`x₀`. Then the remainder
+$`S x_1 - S x_2 - D (x_1 - x_2)` of the section $`S` with respect to the linearization $`D` at
+{lean}`x₀` has norm at most
+$`\|x_1 - x_2\| (K E (\|x_1 - x_0\| + \|x_2 - x_0\|) + \varepsilon (B + 1 + E \|x_2\|))`, with $`E`
+the norm of {lean}`e`. -/
 private theorem norm_remainder_le
     (he : ∀ x : X, ∀ᵐ z ∂μ, ((x : Lp (V × V × V) p μ) z).1 = e x z)
     (hU : ∀ᵐ z ∂μ, z ∈ U) (hAc : ContinuousOn (Function.uncurry A) (U ×ˢ univ))
@@ -609,8 +641,8 @@ private theorem norm_remainder_le
   simp only [Submodule.norm_coe]
   ring
 
-/-- Elements of `X` within `r ≤ δ / (E + 1)` of `x₀`, with `E` the norm of `e`, have continuous
-representatives uniformly within `δ` of that of `x₀`. -/
+/-- Elements of {lean}`X` within $`r \le \delta / (E + 1)` of {lean}`x₀`, with $`E` the norm of
+{lean}`e`, have continuous representatives uniformly within {lean}`δ` of that of {lean}`x₀`. -/
 private theorem dist_add_apply_lt {x x₀ : X} {δ r : ℝ} (hδ : 0 < δ)
     (hrδ : r ≤ δ / (‖e‖ + 1)) (hx : ‖x - x₀‖ < r) (y : V)
     (z : ℝ × ℝ) : dist (y + e x z) (y + e x₀ z) < δ := by
@@ -624,11 +656,12 @@ private theorem dist_add_apply_lt {x x₀ : X} {δ r : ℝ} (hδ : 0 < δ)
         rw [mul_div_assoc', div_lt_iff₀ (by positivity)]
         nlinarith [norm_nonneg e]
 
-/-- **The Taylor remainder along the continuous representatives.** If the derivatives `F' z` of
-the maps `F z` oscillate by less than `ε` at distance less than `δ`, uniformly in `z`, then for
-`x₁`, `x₂` within `r ≤ δ / (E + 1)` of `x₀`, the remainder of `F z` between `w + ξ₂` and `w + ξ₁`
-relative to `F' z (w + ξ₀)` is at most `ε ‖ξ₁ - ξ₂‖`. This is the mean value inequality on the ball
-of radius `δ` around `w + ξ₀`. -/
+/-- *The Taylor remainder along the continuous representatives.* If the derivatives {lean}`F' z` of
+the maps {lean}`F z` oscillate by less than {lean}`ε` at distance less than {lean}`δ`, uniformly in
+{lean}`z`, then for {lean}`x₁`, {lean}`x₂` within $`r \le \delta / (E + 1)` of {lean}`x₀`, the
+remainder of {lean}`F z` between $`w + \xi_2` and $`w + \xi_1` relative to $`F' z (w + \xi_0)` is at
+most $`\varepsilon \|\xi_1 - \xi_2\|`. This is the mean value inequality on the ball of radius
+{lean}`δ` around $`w + \xi_0`. -/
 private theorem norm_sub_sub_apply_le {Y : Type*} [NormedAddCommGroup Y]
     [NormedSpace ℝ Y] {F : ℝ × ℝ → V → Y} {F' : ℝ × ℝ → V → V →L[ℝ] Y}
     (hF : ∀ z y, HasFDerivAt (F z) (F' z y) y) {δ ε r : ℝ} (hδ : 0 < δ)
@@ -646,9 +679,10 @@ private theorem norm_sub_sub_apply_le {Y : Type*} [NormedAddCommGroup Y]
     (dist_add_apply_lt hδ hrδ h₁ (w z) z)
   simpa only [add_sub_add_left_eq_sub] using h
 
-/-- The constants of the strict differentiability estimate: if `a₁, a₂ < r` with `r` at most
-`c / (4 (K E + 1))`, and `n₂ ≤ n₀ + 1`, then
-`K E (a₁ + a₂) + ε (B + 1 + E n₂) ≤ c` for `ε = c / (2 (B + 1 + E (n₀ + 1)))`. -/
+/-- The constants of the strict differentiability estimate: if $`a_1, a_2 < r` with {lean}`r` at
+most $`c / (4 (K E + 1))`, and $`n_2 \le n_0 + 1`, then
+$`K E (a_1 + a_2) + \varepsilon (B + 1 + E n_2) \le c` for
+$`\varepsilon = c / (2 (B + 1 + E (n_0 + 1)))`. -/
 private theorem mul_add_div_mul_le {E c a₁ a₂ n₀ n₂ r : ℝ} (hB : 0 ≤ B) (hE : 0 ≤ E)
     (hc : 0 < c) (h₁ : a₁ < r) (h₂ : a₂ < r) (hrc : r ≤ c / (4 * (K * E + 1))) (hn₀ : 0 ≤ n₀)
     (hn₂ : n₂ ≤ n₀ + 1) :
@@ -666,13 +700,14 @@ private theorem mul_add_div_mul_le {E c a₁ a₂ n₀ n₂ r : ℝ} (hB : 0 ≤
       _ = c / 2 := by field_simp
   linarith
 
-/-- **The linearization of the quasilinear section.** Let `e` give continuous representatives of
-the values of the elements of `X`, and let `b` be bounded. Let the coefficients `A` and `G` be
-differentiable in the value `y`, with derivatives `A'` and `G'` that are bounded and uniformly
-continuous in `y` uniformly in the domain point `z`, and with `A`, `A'`, `G`, `G'` continuous in
-`(z, y)` on `U × V` and `A` bounded. Then the quasilinear section is strictly differentiable at
-every `x₀ ∈ X`, and its derivative is the linearization
-`h ↦ h_s + A(u₀) h_t + (A'(u₀) h) (b + ξ₀_t) + G'(u₀) h` at `x₀`. -/
+/-- *The linearization of the quasilinear section.* Let {lean}`e` give continuous representatives of
+the values of the elements of {lean}`X`, and let {lean}`b` be bounded. Let the coefficients
+{lean}`A` and {lean}`G` be differentiable in the value $`y`, with derivatives {lean}`A'` and
+{lean}`G'` that are bounded and uniformly continuous in $`y` uniformly in the domain point $`z`, and
+with {lean}`A`, {lean}`A'`, {lean}`G`, {lean}`G'` continuous in $`(z, y)` on $`U \times V` and
+{lean}`A` bounded. Then the quasilinear section is strictly differentiable at every $`x_0 \in X`,
+and its derivative is the linearization
+$`h \mapsto h_s + A(u_0) h_t + (A'(u_0) h) (b + {\xi_0}_t) + G'(u_0) h` at {lean}`x₀`. -/
 theorem hasStrictFDerivAt_quasilinearSection
     (he : ∀ x : X, ∀ᵐ z ∂μ, ((x : Lp (V × V × V) p μ) z).1 = e x z)
     (hU : ∀ᵐ z ∂μ, z ∈ U) (hAc : ContinuousOn (Function.uncurry A) (U ×ˢ univ))
@@ -729,11 +764,12 @@ theorem hasStrictFDerivAt_quasilinearSection
 
 /-! ### Affine dependence on the zeroth-order coefficient -/
 
-/-- **The quasilinear section is affine in its zeroth-order coefficient.** Let `e` give continuous
-representatives of the values of the elements of `X`, let `b` and `A` be bounded, and let `A`, `G`
-and finitely many further zeroth-order coefficients `Gᵢ` be continuous in `(z, y)` on `U × V` and
-Lipschitz in `y` uniformly in `z`. Then for all weights `cᵢ` the section of the coefficient
-`G + ∑ cᵢ (Gᵢ - G)` is `S_G + ∑ cᵢ (S_{Gᵢ} - S_G)`, where `S_G` is the section of `G`. -/
+/-- *The quasilinear section is affine in its zeroth-order coefficient.* Let {lean}`e` give
+continuous representatives of the values of the elements of {lean}`X`, let {lean}`b` and {lean}`A`
+be bounded, and let {lean}`A`, {lean}`G` and finitely many further zeroth-order coefficients $`G_i`
+be continuous in $`(z, y)` on $`U \times V` and Lipschitz in $`y` uniformly in $`z`. Then for all
+weights $`c_i` the section of the coefficient $`G + \sum_i c_i (G_i - G)` is
+$`S_G + \sum_i c_i (S_{G_i} - S_G)`, where $`S_G` is the section of {lean}`G`. -/
 theorem quasilinearSection_add_sum_smul_sub {ι : Type*} [Fintype ι] {Gs : ι → ℝ × ℝ → V → V}
     (he : ∀ x : X, ∀ᵐ z ∂μ, ((x : Lp (V × V × V) p μ) z).1 = e x z)
     (hU : ∀ᵐ z ∂μ, z ∈ U) (hA : ContinuousOn (Function.uncurry A) (U ×ˢ univ))
@@ -792,10 +828,11 @@ variable {A'' : ℝ × ℝ → V → V →L[ℝ] V →L[ℝ] V →L[ℝ] V} {G''
   {M N : ℝ≥0}
 
 /-- The pointwise expression
-`(A'(u₀) κ) η_t + (A'(u₀) η) κ_t + (A''(u₀) κ η) (b + ξ₀_t) + G''(u₀) κ η` of the second derivative
-at `x₀` of the quasilinear section, applied to `k` and `h`, with `u₀ = w + ξ₀`. The values `κ` of
-`k` and `η` of `h` are read through their continuous representatives, the slots `κ_t`, `η_t`
-through their jets. -/
+$`(A'(u_0) \kappa) \eta_t + (A'(u_0) \eta) \kappa_t + (A''(u_0) \kappa \eta) (b + {\xi_0}_t) + G''(u_0) \kappa \eta`
+of the second derivative at {lean}`x₀` of the quasilinear section, applied to {lean}`k` and
+{lean}`h`, with $`u_0 = w + \xi_0`. The values $`\kappa` of {lean}`k` and $`\eta` of {lean}`h` are
+read through their continuous representatives, the slots $`\kappa_t`, $`\eta_t` through their jets.
+-/
 private def secondFun (e : X →L[ℝ] (ℝ × ℝ →ᵇ V)) (A' : ℝ × ℝ → V → V →L[ℝ] V →L[ℝ] V)
     (A'' : ℝ × ℝ → V → V →L[ℝ] V →L[ℝ] V →L[ℝ] V) (G'' : ℝ × ℝ → V → V →L[ℝ] V →L[ℝ] V)
     (w b : ℝ × ℝ → V) (x₀ k h : X) (z : ℝ × ℝ) : V :=
@@ -804,9 +841,10 @@ private def secondFun (e : X →L[ℝ] (ℝ × ℝ →ᵇ V)) (A' : ℝ × ℝ �
     A'' z (w z + e x₀ z) (e k z) (e h z) (b z + ((x₀ : Lp (V × V × V) p μ) z).2.2) +
     G'' z (w z + e x₀ z) (e k z) (e h z)
 
-/-- The pointwise bound on the expression of the second derivative: where the value `η` of `h` is
-bounded by the jet of `h`, the expression is at most
-`(K + M B + N) ‖κ‖_∞ ‖h‖ + K ‖η‖_∞ ‖k‖ + M ‖κ‖_∞ ‖η‖_∞ ‖x₀‖`, the jets being measured pointwise. -/
+/-- The pointwise bound on the expression of the second derivative: where the value $`\eta` of
+{lean}`h` is bounded by the jet of {lean}`h`, the expression is at most
+$`(K + M B + N) \|\kappa\|_{\infty} \|h\| + K \|\eta\|_{\infty} \|k\| + M \|\kappa\|_{\infty} \|\eta\|_{\infty} \|x_0\|`,
+the jets being measured pointwise. -/
 private theorem norm_secondFun_le (hbB : ∀ z, ‖b z‖ ≤ B) (hA'K : ∀ z y, ‖A' z y‖ ≤ K)
     (hA''K : ∀ z y, ‖A'' z y‖ ≤ M) (hG''K : ∀ z y, ‖G'' z y‖ ≤ N) (x₀ k h : X) (z : ℝ × ℝ)
     (hη : ‖e h z‖ ≤ ‖(h : Lp (V × V × V) p μ) z‖) :
@@ -847,8 +885,8 @@ private theorem norm_secondFun_le (hbB : ∀ z, ‖b z‖ ≤ B) (hA'K : ∀ z y
       ‖G'' z u₀ (e k z) (e h z)‖ := norm_add₄_le
   linarith
 
-/-- The pointwise expression of the second derivative at `x₀`, applied to `k` and `h`, is a.e.
-strongly measurable. -/
+/-- The pointwise expression of the second derivative at {lean}`x₀`, applied to {lean}`k` and
+{lean}`h`, is a.e. strongly measurable. -/
 private theorem aestronglyMeasurable_secondFun
     (hU : ∀ᵐ z ∂μ, z ∈ U) (hA'c : ContinuousOn (Function.uncurry A') (U ×ˢ univ))
     (hA''c : ContinuousOn (Function.uncurry A'') (U ×ˢ univ))
@@ -879,16 +917,16 @@ private theorem aestronglyMeasurable_secondFun
     ((ContinuousLinearMap.apply ℝ V).aestronglyMeasurable_comp₂ (hb.add hx₀.snd.snd) hA''kh)
     |>.add hG''kh
 
-/-- The continuous representative of the value of `h` is almost everywhere bounded by the jet of
-`h`. -/
+/-- The continuous representative of the value of {lean}`h` is almost everywhere bounded by the jet
+of {lean}`h`. -/
 private theorem ae_norm_apply_le (he : ∀ x : X, ∀ᵐ z ∂μ, ((x : Lp (V × V × V) p μ) z).1 = e x z)
     (h : X) : ∀ᵐ z ∂μ, ‖e h z‖ ≤ ‖(h : Lp (V × V × V) p μ) z‖ := by
   filter_upwards [he h] with z hz
   rw [← hz]
   exact norm_fst_le _
 
-/-- Under bounds on `b`, `A'`, `A''` and `G''`, the pointwise expression of the second derivative
-lies in `Lᵖ`. -/
+/-- Under bounds on {lean}`b`, {lean}`A'`, {lean}`A''` and {lean}`G''`, the pointwise expression of
+the second derivative lies in $`L^p`. -/
 private theorem memLp_secondFun
     (he : ∀ x : X, ∀ᵐ z ∂μ, ((x : Lp (V × V × V) p μ) z).1 = e x z)
     (hU : ∀ᵐ z ∂μ, z ∈ U) (hA'c : ContinuousOn (Function.uncurry A') (U ×ˢ univ))
@@ -906,8 +944,8 @@ private theorem memLp_secondFun
   filter_upwards [ae_norm_apply_le he h] with z hz
   exact (norm_secondFun_le hbB hA'K hA''K hG''K x₀ k h z hz).trans (Real.le_norm_self _)
 
-/-- The norm bound `‖e‖ (2 K + M B + N + M ‖e‖ ‖x₀‖) ‖k‖ ‖h‖` on the class of the pointwise
-expression of the second derivative. -/
+/-- The norm bound $`\|e\| (2 K + M B + N + M \|e\| \|x_0\|) \|k\| \|h\|` on the class of the
+pointwise expression of the second derivative. -/
 private theorem norm_toLp_secondFun_le
     (he : ∀ x : X, ∀ᵐ z ∂μ, ((x : Lp (V × V × V) p μ) z).1 = e x z) (hbB : ∀ z, ‖b z‖ ≤ B)
     (hA'K : ∀ z y, ‖A' z y‖ ≤ K) (hA''K : ∀ z y, ‖A'' z y‖ ≤ M) (hG''K : ∀ z y, ‖G'' z y‖ ≤ N)
@@ -931,7 +969,7 @@ private theorem norm_toLp_secondFun_le
     _ = _ := by ring
 
 /-- The pointwise expression of the second derivative is almost everywhere linear in its first
-argument `k`. -/
+argument $`k`. -/
 private theorem secondFun_smul_add_smul_left (x₀ : X) (c d : ℝ) (k₁ k₂ h : X) :
     secondFun e A' A'' G'' w b x₀ (c • k₁ + d • k₂) h =ᵐ[μ]
       c • secondFun e A' A'' G'' w b x₀ k₁ h + d • secondFun e A' A'' G'' w b x₀ k₂ h := by
@@ -943,7 +981,7 @@ private theorem secondFun_smul_add_smul_left (x₀ : X) (c d : ℝ) (k₁ k₂ h
   abel
 
 /-- The pointwise expression of the second derivative is almost everywhere linear in its second
-argument `h`. -/
+argument $`h`. -/
 private theorem secondFun_smul_add_smul_right (x₀ : X) (c d : ℝ) (k h₁ h₂ : X) :
     secondFun e A' A'' G'' w b x₀ k (c • h₁ + d • h₂) =ᵐ[μ]
       c • secondFun e A' A'' G'' w b x₀ k h₁ + d • secondFun e A' A'' G'' w b x₀ k h₂ := by
@@ -954,8 +992,9 @@ private theorem secondFun_smul_add_smul_right (x₀ : X) (c d : ℝ) (k h₁ h�
     Pi.smul_apply, map_add, map_smul, Prod.snd_add, Prod.smul_snd, add_apply, smul_apply, smul_add]
   abel
 
-/-- Under bounds on `b`, `A'`, `A''` and `G''`, the pointwise expression of the second derivative
-at `x₀` is the pointwise expression of a continuous bilinear map from `X` to `Lᵖ`. -/
+/-- Under bounds on {lean}`b`, {lean}`A'`, {lean}`A''` and {lean}`G''`, the pointwise expression of
+the second derivative at {lean}`x₀` is the pointwise expression of a continuous bilinear map from
+{lean}`X` to $`L^p`. -/
 private theorem exists_secondFun
     (he : ∀ x : X, ∀ᵐ z ∂μ, ((x : Lp (V × V × V) p μ) z).1 = e x z)
     (hU : ∀ᵐ z ∂μ, z ∈ U) (hA'c : ContinuousOn (Function.uncurry A') (U ×ˢ univ))
@@ -984,15 +1023,16 @@ private theorem exists_secondFun
     fun k h ↦ (hmem k h).coeFn_toLp⟩
 
 open scoped Classical in
-/-- **The second derivative of the quasilinear section** at `x₀ = (ξ₀, ξ₀_s, ξ₀_t)`: the
-continuous bilinear map from `X` to `Lᵖ(μ)` sending `k` and `h`, with values `κ` and `η`, to the
-class of `(A'(u₀) κ) η_t + (A'(u₀) η) κ_t + (A''(u₀) κ η) (b + ξ₀_t) + G''(u₀) κ η`, with
-`u₀ = w + ξ₀` and `A''`, `G''` the derivatives of `A'`, `G'` in the value. The values are read
-through the continuous representatives `e k`, `e h`. When no continuous bilinear map with this
-pointwise expression exists, it is `0`; under the bounds of
-`TauCeti.quasilinearSecondDerivative_apply_ae` one exists, and it is unique. Under the hypotheses
-of `TauCeti.hasStrictFDerivAt_quasilinearLinearization` it is the strict derivative at `x₀` of the
-linearization `TauCeti.quasilinearLinearization`. -/
+/-- *The second derivative of the quasilinear section* at $`x_0 = (\xi_0, {\xi_0}_s, {\xi_0}_t)`:
+the continuous bilinear map from {lean}`X` to $`L^p(\mu)` sending $`k` and $`h`, with values
+$`\kappa` and $`\eta`, to the class of
+$`(A'(u_0) \kappa) \eta_t + (A'(u_0) \eta) \kappa_t + (A''(u_0) \kappa \eta) (b + {\xi_0}_t) + G''(u_0) \kappa \eta`,
+with $`u_0 = w + \xi_0` and {lean}`A''`, {lean}`G''` the derivatives of {lean}`A'`, $`G'` in the
+value. The values are read through the continuous representatives $`e(k)`, $`e(h)`. When no
+continuous bilinear map with this pointwise expression exists, it is $`0`; under the bounds of
+{forward}`TauCeti.quasilinearSecondDerivative_apply_ae` one exists, and it is unique. Under the
+hypotheses of {forward}`TauCeti.hasStrictFDerivAt_quasilinearLinearization` it is the strict
+derivative at {lean}`x₀` of the linearization {name}`TauCeti.quasilinearLinearization`. -/
 def quasilinearSecondDerivative (e : X →L[ℝ] (ℝ × ℝ →ᵇ V))
     (A' : ℝ × ℝ → V → V →L[ℝ] V →L[ℝ] V) (A'' : ℝ × ℝ → V → V →L[ℝ] V →L[ℝ] V →L[ℝ] V)
     (G'' : ℝ × ℝ → V → V →L[ℝ] V →L[ℝ] V) (w b : ℝ × ℝ → V) (x₀ : X) :
@@ -1001,12 +1041,13 @@ def quasilinearSecondDerivative (e : X →L[ℝ] (ℝ × ℝ →ᵇ V))
     H.choose
   else 0
 
-/-- **The pointwise formula of the second derivative.** Let `e` give continuous representatives
-of the values of the elements of `X`. For coefficients `A'`, `A''`, `G''` continuous in `(z, y)` on
-`U × V` and bounded, and `b` bounded, the second derivative at `x₀ = (ξ₀, ξ₀_s, ξ₀_t)` applied to
-`k` and `h`, with values `κ`, `η` and `t`-slots `κ_t`, `η_t`, is almost everywhere
-`(A'(u₀) κ) η_t + (A'(u₀) η) κ_t + (A''(u₀) κ η) (b + ξ₀_t) + G''(u₀) κ η`, with `u₀ = w + ξ₀`, the
-values being read through the continuous representatives. -/
+/-- *The pointwise formula of the second derivative.* Let {lean}`e` give continuous representatives
+of the values of the elements of {lean}`X`. For coefficients {lean}`A'`, {lean}`A''`, {lean}`G''`
+continuous in $`(z, y)` on $`U \times V` and bounded, and {lean}`b` bounded, the second derivative
+at $`x_0 = (\xi_0, {\xi_0}_s, {\xi_0}_t)` applied to {lean}`k` and {lean}`h`, with values $`\kappa`,
+$`\eta` and $`t`-slots $`\kappa_t`, $`\eta_t`, is almost everywhere
+$`(A'(u_0) \kappa) \eta_t + (A'(u_0) \eta) \kappa_t + (A''(u_0) \kappa \eta) (b + {\xi_0}_t) + G''(u_0) \kappa \eta`,
+with $`u_0 = w + \xi_0`, the values being read through the continuous representatives. -/
 theorem quasilinearSecondDerivative_apply_ae
     (he : ∀ x : X, ∀ᵐ z ∂μ, ((x : Lp (V × V × V) p μ) z).1 = e x z)
     (hU : ∀ᵐ z ∂μ, z ∈ U) (hA'c : ContinuousOn (Function.uncurry A') (U ×ˢ univ))
@@ -1025,11 +1066,12 @@ theorem quasilinearSecondDerivative_apply_ae
 
 /-! ### Strict differentiability of the linearization -/
 
-/-- The pointwise algebra of the remainder of the linearization: with `vk = v₁ - v₂`, the remainder
-`D(x₁) h - D(x₂) h - D²(x₀)(x₁ - x₂, h)` at a point is the sum of the Taylor remainder of `A`
-applied to `vh_t`, the Taylor remainder of `A'` applied to `η` and `b + v₀_t`,
-`(A'(u₁) - A'(u₀)) η (v₁ - v₂)_t`, `(A'(u₁) - A'(u₂)) η (v₂ - v₀)_t` and the Taylor remainder of
-`G'` applied to `η`, with `uᵢ = w + ξᵢ`. -/
+/-- The pointwise algebra of the remainder of the linearization: with $`vk = v_1 - v_2`, the
+remainder $`D(x_1) h - D(x_2) h - D^2(x_0)(x_1 - x_2, h)` at a point is the sum of the Taylor
+remainder of {lean}`A` applied to $`vh_t`, the Taylor remainder of {lean}`A'` applied to {lean}`η`
+and $`b + {v_0}_t`, $`(A'(u_1) - A'(u_0)) \eta (v_1 - v_2)_t`,
+$`(A'(u_1) - A'(u_2)) \eta (v_2 - v_0)_t` and the Taylor remainder of {lean}`G'` applied to
+{lean}`η`, with $`u_i = w + \xi_i`. -/
 private theorem secondRemainder_eq (z : ℝ × ℝ) {ξ₀ ξ₁ ξ₂ η : V} {v₀ v₁ v₂ vh vk : V × V × V}
     (hvk : vk = v₁ - v₂) :
     vh.2.1 + A z (w z + ξ₁) vh.2.2 + A' z (w z + ξ₁) η (b z) + G' z (w z + ξ₁) η +
@@ -1047,8 +1089,9 @@ private theorem secondRemainder_eq (z : ℝ × ℝ) {ξ₀ ξ₁ ξ₂ η : V} {
   simp only [Prod.snd_sub, map_sub, map_add, sub_apply]
   abel
 
-/-- For `A'` that is `M`-Lipschitz in the value, `‖(A'(w + ξ) - A'(w + ξ')) η v‖ ≤ M a c d` when
-`‖ξ - ξ'‖ ≤ a`, `‖η‖ ≤ c` and `‖v‖ ≤ d`. -/
+/-- For {lean}`A'` that is {lean}`M`-Lipschitz in the value,
+$`\|(A'(w + \xi) - A'(w + \xi')) \eta v\| \le M a c d` when $`\|\xi - \xi'\| \le a`,
+$`\|\eta\| \le c` and $`\|v\| \le d`. -/
 private theorem norm_sub_apply_apply_le (hA'L : ∀ z, LipschitzWith M (A' z)) (z : ℝ × ℝ)
     {ξ ξ' η v : V} {a c d : ℝ} (ha : ‖ξ - ξ'‖ ≤ a) (hc : ‖η‖ ≤ c) (hd : ‖v‖ ≤ d) :
     ‖(A' z (w z + ξ) - A' z (w z + ξ')) η v‖ ≤ M * a * c * d := by
@@ -1061,11 +1104,13 @@ private theorem norm_sub_apply_apply_le (hA'L : ∀ z, LipschitzWith M (A' z)) (
         rw [add_sub_add_left_eq_sub]
         gcongr
 
-/-- The pointwise bound on the remainder of the linearization. Let `vᵢ` be the jets of `x₀`, `x₁`,
-`x₂` at a point, `ξᵢ` their values, `vk = v₁ - v₂`, `vm = v₂ - v₀`, and let `vh` be the jet and `η`
-the value of `h`. Bounding each of the five terms of `secondRemainder_eq` gives the stated estimate
-of `D(x₁) h - D(x₂) h - D²(x₀)(x₁ - x₂, h)` at that point, given bounds `a₁` on `‖ξ₁ - ξ₀‖`, `a₂`
-on `‖ξ₁ - ξ₂‖` and `c` on `‖η‖`, and a bound `ε ‖ξ₁ - ξ₂‖` on the Taylor remainders. -/
+/-- The pointwise bound on the remainder of the linearization. Let $`v_i` be the jets of $`x_0`,
+$`x_1`, $`x_2` at a point, $`\xi_i` their values, $`vk = v_1 - v_2`, $`vm = v_2 - v_0`, and let
+{lean}`vh` be the jet and {lean}`η` the value of $`h`. Bounding each of the five terms of
+{name}`secondRemainder_eq` gives the stated estimate of
+$`D(x_1) h - D(x_2) h - D^2(x_0)(x_1 - x_2, h)` at that point, given bounds {lean}`a₁` on
+$`\|\xi_1 - \xi_0\|`, {lean}`a₂` on $`\|\xi_1 - \xi_2\|` and {lean}`c` on $`\|\eta\|`, and a bound
+$`\varepsilon \|\xi_1 - \xi_2\|` on the Taylor remainders. -/
 private theorem norm_secondRemainder_apply_le (hbB : ∀ z, ‖b z‖ ≤ B)
     (hA'L : ∀ z, LipschitzWith M (A' z)) (z : ℝ × ℝ) {ξ₀ ξ₁ ξ₂ η : V}
     {v₀ v₁ v₂ vh vk vm : V × V × V} (hvk : vk = v₁ - v₂) (hvm : vm = v₂ - v₀) {ε a₁ a₂ c : ℝ}
@@ -1119,12 +1164,13 @@ private theorem norm_secondRemainder_apply_le (hbB : ∀ z, ‖b z‖ ≤ B)
     (d := (A' z (w z + ξ₁) - A' z (w z + ξ₂)) η (v₂.2.2 - v₀.2.2))
   linarith
 
-/-- **The remainder of the linearization.** Let `ε ≥ 0` bound the Taylor remainders of `A`, `A'`
-and `G'` between the values `w + ξ₂` and `w + ξ₁` of `x₂` and `x₁`, relative to the derivatives
-at the value `w + ξ₀` of `x₀`. Then the remainder `D(x₁) h - D(x₂) h - D²(x₀)(x₁ - x₂, h)` of the
-linearization `D` with respect to the second derivative `D²` at `x₀` has norm at most
-`‖x₁ - x₂‖ ‖h‖ (ε E (B + 2 + E ‖x₀‖) + M E² (‖x₁ - x₀‖ + ‖x₂ - x₀‖))`, with `E` the norm of
-`e`. -/
+/-- *The remainder of the linearization.* Let $`\varepsilon \ge 0` bound the Taylor remainders of
+{lean}`A`, {lean}`A'` and {lean}`G'` between the values $`w + \xi_2` and $`w + \xi_1` of {lean}`x₂`
+and {lean}`x₁`, relative to the derivatives at the value $`w + \xi_0` of {lean}`x₀`. Then the
+remainder $`D(x_1) h - D(x_2) h - D^2(x_0)(x_1 - x_2, h)` of the linearization $`D` with respect to
+the second derivative $`D^2` at {lean}`x₀` has norm at most
+$`\|x_1 - x_2\| \|h\| (\varepsilon E (B + 2 + E \|x_0\|) + M E^2 (\|x_1 - x_0\| + \|x_2 - x_0\|))`,
+with $`E` the norm of {lean}`e`. -/
 private theorem norm_secondRemainder_le
     (he : ∀ x : X, ∀ᵐ z ∂μ, ((x : Lp (V × V × V) p μ) z).1 = e x z)
     (hU : ∀ᵐ z ∂μ, z ∈ U) (hAc : ContinuousOn (Function.uncurry A) (U ×ˢ univ))
@@ -1182,9 +1228,9 @@ private theorem norm_secondRemainder_le
   simp only [Submodule.norm_coe]
   ring
 
-/-- The constants of the second strict differentiability estimate: if `a₁, a₂ < r` with `r` at
-most `c / (4 (M E² + 1))`, then `ε Q + M E² (a₁ + a₂) ≤ c` for `ε = c / (2 (Q + 1))` and
-`Q ≥ 0`. -/
+/-- The constants of the second strict differentiability estimate: if $`a_1, a_2 < r` with {lean}`r`
+at most $`c / (4 (M E^2 + 1))`, then $`\varepsilon Q + M E^2 (a_1 + a_2) \le c` for
+$`\varepsilon = c / (2 (Q + 1))` and $`Q \ge 0`. -/
 private theorem div_mul_add_mul_le {E Q c a₁ a₂ r : ℝ} (hQ : 0 ≤ Q) (hc : 0 < c) (h₁ : a₁ < r)
     (h₂ : a₂ < r) (hrc : r ≤ c / (4 * (M * E ^ 2 + 1))) :
     c / (2 * (Q + 1)) * Q + M * E ^ 2 * (a₁ + a₂) ≤ c := by
@@ -1200,15 +1246,18 @@ private theorem div_mul_add_mul_le {E Q c a₁ a₂ r : ℝ} (hQ : 0 ≤ Q) (hc 
       _ = c / 2 := by field_simp
   linarith
 
-/-- **The linearization of the quasilinear section is strictly differentiable.** Let `e` give
-continuous representatives of the values of the elements of `X`, and let `b` be bounded. Let the
-coefficient `A` be bounded and differentiable in the value `y`, with a bounded derivative `A'`, and
-let `A'` and the derivative `G'` of the zeroth-order coefficient, with `G'` bounded, be
-differentiable in `y`, with derivatives `A''` and `G''` that are bounded and uniformly continuous
-in `y` uniformly in the domain point `z`; let `A`, `A'`, `G'`, `A''`, `G''` be continuous in
-`(z, y)` on `U × V`. Then the linearization `x₀ ↦ TauCeti.quasilinearLinearization e A A' G' w b x₀`
-is strictly differentiable at every `x₀ ∈ X`, and its derivative is the second derivative
-`k ↦ (h ↦ (A'(u₀) κ) η_t + (A'(u₀) η) κ_t + (A''(u₀) κ η) (b + ξ₀_t) + G''(u₀) κ η)`. -/
+/-- *The linearization of the quasilinear section is strictly differentiable.* Let {lean}`e` give
+continuous representatives of the values of the elements of {lean}`X`, and let {lean}`b` be bounded.
+Let the coefficient {lean}`A` be bounded and differentiable in the value $`y`, with a bounded
+derivative {lean}`A'`, and let {lean}`A'` and the derivative {lean}`G'` of the zeroth-order
+coefficient, with {lean}`G'` bounded, be differentiable in $`y`, with derivatives {lean}`A''` and
+{lean}`G''` that are bounded and uniformly continuous in $`y` uniformly in the domain point $`z`;
+let {lean}`A`, {lean}`A'`, {lean}`G'`, {lean}`A''`, {lean}`G''` be continuous in $`(z, y)` on
+$`U \times V`. Then the linearization
+{lean}`fun x₀ ↦ TauCeti.quasilinearLinearization e A A' G' w b x₀` is strictly differentiable at
+every $`x_0 \in X`, and its derivative is the second derivative
+$`k \mapsto (h \mapsto (A'(u_0) \kappa) \eta_t + (A'(u_0) \eta) \kappa_t + (A''(u_0) \kappa \eta) (b + {\xi_0}_t) + G''(u_0) \kappa \eta)`.
+-/
 theorem hasStrictFDerivAt_quasilinearLinearization
     (he : ∀ x : X, ∀ᵐ z ∂μ, ((x : Lp (V × V × V) p μ) z).1 = e x z)
     (hU : ∀ᵐ z ∂μ, z ∈ U) (hAc : ContinuousOn (Function.uncurry A) (U ×ˢ univ))
@@ -1275,14 +1324,15 @@ theorem hasStrictFDerivAt_quasilinearLinearization
       ≤ ‖x₁ - x₂‖ * ‖h‖ * c := by gcongr
     _ = c * ‖(x₁, x₂).1 - (x₁, x₂).2‖ * ‖h‖ := by ring
 
-/-- **The quasilinear section is `C²`.** Let `e` give continuous representatives of the values of
-the elements of `X`, and let `b` be bounded. Let the coefficients `A` and `G` be twice
-differentiable in the value `y`, with `A`, `A'` and `G'` bounded, and with second derivatives
-`A''` and `G''` that are bounded and uniformly continuous in `y` uniformly in the domain point `z`;
-let `A`, `G` and their derivatives be continuous in `(z, y)` on `U × V`. Then the quasilinear
-section is twice continuously differentiable. Its derivative is identified by
-`TauCeti.hasStrictFDerivAt_quasilinearSection` and its second derivative by
-`TauCeti.hasStrictFDerivAt_quasilinearLinearization`. -/
+/-- *The quasilinear section is $`C^2`.* Let {lean}`e` give continuous representatives of the values
+of the elements of {lean}`X`, and let {lean}`b` be bounded. Let the coefficients {lean}`A` and
+{lean}`G` be twice differentiable in the value $`y`, with {lean}`A`, {lean}`A'` and {lean}`G'`
+bounded, and with second derivatives {lean}`A''` and {lean}`G''` that are bounded and uniformly
+continuous in $`y` uniformly in the domain point $`z`; let {lean}`A`, {lean}`G` and their
+derivatives be continuous in $`(z, y)` on $`U \times V`. Then the quasilinear section is twice
+continuously differentiable. Its derivative is identified by
+{name}`TauCeti.hasStrictFDerivAt_quasilinearSection` and its second derivative by
+{name}`TauCeti.hasStrictFDerivAt_quasilinearLinearization`. -/
 theorem contDiff_two_quasilinearSection
     (he : ∀ x : X, ∀ᵐ z ∂μ, ((x : Lp (V × V × V) p μ) z).1 = e x z)
     (hU : ∀ᵐ z ∂μ, z ∈ U) (hAc : ContinuousOn (Function.uncurry A) (U ×ˢ univ))

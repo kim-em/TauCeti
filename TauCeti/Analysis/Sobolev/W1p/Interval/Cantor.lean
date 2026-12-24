@@ -9,23 +9,25 @@ public import TauCeti.Analysis.Sobolev.W1p.Basic
 public import TauCeti.Analysis.SpecialFunctions.CantorFunction
 import TauCeti.Analysis.Sobolev.WeakDeriv.Interval
 
+set_option doc.verso true
+
 /-!
 # The Cantor function is not an interval Sobolev function
 
 The Cantor–Lebesgue function is continuous and has classical derivative zero almost
-everywhere, but has no locally integrable weak derivative on `(0,1)`. In particular it
-cannot represent an element of `W^{1,p}(0,1)` for any `1 ≤ p ≤ ∞`. This distinguishes the
+everywhere, but has no locally integrable weak derivative on $`(0,1)`. In particular it
+cannot represent an element of $`W^{1,p}(0,1)` for any $`1 \le p \le \infty`. This distinguishes the
 weak-derivative definition from mere almost-everywhere classical differentiability.
 
-We also obtain a smooth test function supported compactly inside `(0,1)` for which
-`∫ φ' C ≠ 0`: the zero classical derivative fails the defining weak-derivative identity.
+We also obtain a smooth test function supported compactly inside $`(0,1)` for which
+$`\int \varphi' C \ne 0`: the zero classical derivative fails the defining weak-derivative identity.
 
 ## References
 
-* G. Leoni, *A First Course in Sobolev Spaces*, Chapter 7, for the distinction between
+* G. Leoni, _A First Course in Sobolev Spaces_, Chapter 7, for the distinction between
   absolutely continuous and almost-everywhere differentiable representatives.
-* O. Dovgoshey, O. Martio, V. Ryazanov, M. Vuorinen, *The Cantor function*,
-  Expositiones Mathematicae **24** (2006), 1–37.
+* O. Dovgoshey, O. Martio, V. Ryazanov, M. Vuorinen, _The Cantor function_,
+  Expositiones Mathematicae *24* (2006), 1–37.
 -/
 
 public section
@@ -35,7 +37,7 @@ open scoped Distributions ENNReal
 
 namespace TauCeti
 
-/-- The Cantor function has no weak derivative on `(0,1)`, even if only local integrability
+/-- The Cantor function has no weak derivative on $`(0,1)`, even if only local integrability
 is required of the candidate derivative. Its almost-everywhere classical derivative therefore
 does not supply a weak derivative. -/
 theorem not_hasWeakLineDerivOn_cantorFunction (g : ℝ → ℝ) :
@@ -51,7 +53,7 @@ theorem not_hasWeakLineDerivOn_cantorFunction (g : ℝ → ℝ) :
     (hzero.absolutelyContinuousOnInterval (integrableOn_zero)
       continuous_cantorFunction.continuousOn Filter.EventuallyEq.rfl (by norm_num))
 
-/-- Some smooth test function compactly supported in `(0,1)` detects the nonzero
+/-- Some smooth test function compactly supported in $`(0,1)` detects the nonzero
 distributional derivative of the Cantor function. In particular, the candidate weak
 derivative zero fails the test-function identity. -/
 theorem exists_testFunction_integral_lineDeriv_mul_cantorFunction_ne_zero :
@@ -65,8 +67,8 @@ theorem exists_testFunction_integral_lineDeriv_mul_cantorFunction_ne_zero :
     measurableSet_Ioo, locallyIntegrableOn_zero, fun φ ↦ ?_⟩
   simpa only [smul_eq_mul, mul_zero, integral_zero, neg_zero] using h φ
 
-/-- No Sobolev class in `W^{1,p}(0,1)` has the Cantor function as an almost-everywhere
-representative, for any `1 ≤ p ≤ ∞`. -/
+/-- No Sobolev class in $`W^{1,p}(0,1)` has the Cantor function as an almost-everywhere
+representative, for any $`1 \le p \le \infty`. -/
 theorem W1p.value_not_ae_eq_cantorFunction {p : ℝ≥0∞} [Fact (1 ≤ p)]
     (u : W1p volume ⟨Ioo (0 : ℝ) 1, isOpen_Ioo⟩ p) :
     ¬ value u =ᵐ[volume.restrict (Ioo (0 : ℝ) 1)] cantorFunction := by

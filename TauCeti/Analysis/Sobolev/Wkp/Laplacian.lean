@@ -16,59 +16,68 @@ import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
 import TauCeti.Analysis.Sobolev.WeakDeriv.Divergence.Trace
 import TauCeti.Analysis.Distribution.TestFunction.LineDeriv
 import TauCeti.Analysis.InnerProductSpace.Laplacian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The weak Laplacian on the Sobolev scale
 
-For `u ∈ W^{2,p}(Ω)` on an open set `Ω` of a finite-dimensional real inner product space, the
-weak Hessian `TauCeti.Wkp.iteratedGradient 1 u` is an `Lᵖ` field of endomorphisms, and its trace
-is the Laplacian of `u` in the sense of distributions: for every test function `φ` on `Ω`,
+For $`u \in W^{2,p}(\Omega)` on an open set $`\Omega` of a finite-dimensional real inner product
+space, the weak Hessian {name}`TauCeti.Wkp.iteratedGradient` applied to $`1` and $`u` is an $`L^p`
+field of endomorphisms, and its trace is the Laplacian of $`u` in the sense of distributions: for
+every test function $`\varphi` on $`\Omega`,
 
-`∫ Δφ • u = ∫ φ • tr D²u`.
+$`\int \Delta\varphi \cdot u = \int \varphi \cdot \operatorname{tr} D^2u`.
 
-Consequently the two notions of a solution of `Δu = f` coincide in `W^{2,p}(Ω)`: for locally
-integrable `f`, the weak formulation `∫ Δφ • u = ∫ φ • f` for all test functions `φ` holds exactly
-when `u` is a strong solution, `tr D²u = f` almost everywhere in `Ω`. This is the form in which
-`Lᵖ` estimates for the second derivatives, which are stated through the Laplacian, apply to
-solutions of Poisson's equation given in either formulation.
+Consequently the two notions of a solution of $`\Delta u = f` coincide in $`W^{2,p}(\Omega)`: for
+locally integrable $`f`, the weak formulation $`\int \Delta\varphi \cdot u = \int \varphi \cdot f`
+for all test functions $`\varphi` holds exactly when $`u` is a strong solution, $`tr D^2u = f`
+almost everywhere in $`\Omega`. This is the form in which $`L^p` estimates for the second
+derivatives, which are stated through the Laplacian, apply to solutions of Poisson's equation given
+in either formulation.
 
-On the whole Sobolev scale, the sum of the second directional weak derivatives along an
-orthonormal basis is a bounded operator `Δ : W^{k+2,p}(Ω) → W^{k,p}(Ω)`
-(`TauCeti.Wkp.laplacianL`). Integrating by parts twice in each direction shows that it is the
-distributional Laplacian, `∫ Δφ • u = ∫ φ • Δu` for every test function `φ` on `Ω`, and this
-identity determines it; in particular it is the same sum along every orthonormal basis. On
-`W^{2,p}(Ω)` it is the trace of the weak Hessian.
+On the whole Sobolev scale, the sum of the second directional weak derivatives along an orthonormal
+basis is a bounded operator $`\Delta : W^{k+2,p}(\Omega) \to W^{k,p}(\Omega)`
+({forward}`TauCeti.Wkp.laplacianL`). Integrating by parts twice in each direction shows that it is
+the distributional Laplacian, $`\int \Delta\varphi \cdot u = \int \varphi \cdot \Delta u` for every
+test function $`\varphi` on $`\Omega`, and this identity determines it; in particular it is the same
+sum along every orthonormal basis. On $`W^{2,p}(\Omega)` it is the trace of the weak Hessian.
 
-No boundedness or boundary regularity of `Ω` is used.
+No boundedness or boundary regularity of $`\Omega` is used.
 
 ## Main declarations
 
-* `TauCeti.Wkp.integral_laplacian_smul_value_eq`: the distributional Laplacian of a `W^{2,p}`
-  function is the trace of its weak Hessian.
-* `TauCeti.Wkp.integral_fderiv_fderiv_smul_value_eq_inner_iteratedGradient`: more generally,
-  `∫ D²φ(v, w) • u = ∫ φ • ⟪D²u v, w⟫` for all directions `v` and `w`.
-* `TauCeti.Wkp.integral_sum_smul_fderiv_fderiv_smul_value_eq_sum_mul_inner_iteratedGradient`: the
-  distributional action of a constant-coefficient operator `∑ᵢⱼ Aᵢⱼ ∂_{bᵢ}∂_{bⱼ}` on a `W^{2,p}`
-  function is its strong form `∑ᵢⱼ Aᵢⱼ ⟪D²u bᵢ, bⱼ⟫`.
-* `TauCeti.Wkp.forall_integral_laplacian_smul_value_eq_iff`: weak and strong solutions of
-  `Δu = f` agree in `W^{2,p}(Ω)`.
-* `TauCeti.Wkp.trace_iteratedGradient_ofTestFunctionₗ_ae_eq`: for a test function `φ`, regarded
-  as an element of `W^{2,p}(Ω)`, the trace of the weak Hessian is `Δφ`.
-* `TauCeti.Wkp.laplacianL`: the weak Laplacian as a bounded operator
-  `W^{k+2,p}(Ω) → W^{k,p}(Ω)`, and `TauCeti.Wkp.laplacianL_eq_sum`: it is the sum of the second
-  directional weak derivatives along any orthonormal basis.
-* `TauCeti.Wkp.integral_laplacian_smul_value_eq_laplacianL`: it is the distributional Laplacian,
-  and `TauCeti.Wkp.laplacianL_eq_of_forall_integral_laplacian_smul_eq`: it is the only element of
-  `W^{k,p}(Ω)` that is, since elements of `W^{k,p}(Ω)` are determined by their integrals against
-  test functions (`TauCeti.Wkp.ext_of_forall_integral_smul_value_eq`).
-* `TauCeti.Wkp.value_laplacianL_zero_ae_eq_trace`: on `W^{2,p}(Ω)` the weak Laplacian is the trace
-  of the weak Hessian.
-* `TauCeti.Wkp.smul_valueL_sub_laplacianL_ae`: the operator `c - Δ` on `W^{2,p}(Ω)` sends `u` to
-  the class of `c u - tr D²u`.
+* {forward}`TauCeti.Wkp.integral_laplacian_smul_value_eq`: the distributional Laplacian of a
+  $`W^{2,p}` function is the trace of its weak Hessian.
+* {forward}`TauCeti.Wkp.integral_fderiv_fderiv_smul_value_eq_inner_iteratedGradient`: more
+  generally, $`\int D^2\varphi(v, w) \cdot u = \int \varphi \cdot \langle D^2u\, v, w\rangle` for
+  all directions $`v` and $`w`.
+* {forward}`TauCeti.Wkp.integral_sum_smul_fderiv_fderiv_smul_value_eq_sum_mul_inner_iteratedGradient`:
+  the distributional action of a constant-coefficient operator
+  $`\sum_{i,j} A_{ij} \partial_{b_i}\partial_{b_j}` on a $`W^{2,p}` function is its strong form
+  $`\sum_{i,j} A_{ij} \langle D^2u\, b_i, b_j\rangle`.
+* {forward}`TauCeti.Wkp.forall_integral_laplacian_smul_value_eq_iff`: weak and strong solutions of
+  $`\Delta u = f` agree in $`W^{2,p}(\Omega)`.
+* {forward}`TauCeti.Wkp.trace_iteratedGradient_ofTestFunctionₗ_ae_eq`: for a test function
+  $`\varphi`, regarded as an element of $`W^{2,p}(\Omega)`, the trace of the weak Hessian is
+  $`\Delta\varphi`.
+* {forward}`TauCeti.Wkp.laplacianL`: the weak Laplacian as a bounded operator
+  $`W^{k+2,p}(\Omega) \to W^{k,p}(\Omega)`, and {forward}`TauCeti.Wkp.laplacianL_eq_sum`: it is the
+  sum of the second directional weak derivatives along any orthonormal basis.
+* {forward}`TauCeti.Wkp.integral_laplacian_smul_value_eq_laplacianL`: it is the distributional
+  Laplacian, and {forward}`TauCeti.Wkp.laplacianL_eq_of_forall_integral_laplacian_smul_eq`: it is
+  the only element of $`W^{k,p}(\Omega)` that is, since elements of $`W^{k,p}(\Omega)` are
+  determined by their integrals against test functions
+  ({name}`TauCeti.Wkp.ext_of_forall_integral_smul_value_eq`).
+* {forward}`TauCeti.Wkp.value_laplacianL_zero_ae_eq_trace`: on $`W^{2,p}(\Omega)` the weak Laplacian
+  is the trace of the weak Hessian.
+* {forward}`TauCeti.Wkp.smul_valueL_sub_laplacianL_ae`: the operator $`c - \Delta` on
+  $`W^{2,p}(\Omega)` sends $`u` to the class of $`c u - tr D^2u`.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*, §9.4.
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_, §9.4.
 -/
 
 public section
@@ -82,8 +91,9 @@ variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpa
   [FiniteDimensional ℝ E] [BorelSpace E] {mu : Measure E} [mu.IsAddHaarMeasure]
   {Omega : Opens E} {p : ENNReal} [Fact (1 ≤ p)]
 
-/-- **The distributional Laplacian of a `W^{2,p}` function is the trace of its weak Hessian**:
-`∫ Δφ • u = ∫ φ • tr D²u` for every test function `φ` on `Ω`. -/
+/-- *The distributional Laplacian of a $`W^{2,p}` function is the trace of its weak Hessian*:
+$`\int \Delta\varphi \cdot u = \int \varphi \cdot \operatorname{tr} D^2u` for every test function
+{lean}`φ` on $`\Omega`. -/
 theorem integral_laplacian_smul_value_eq (u : Wkp mu Omega p 2) (φ : 𝓓(Omega, ℝ)) :
     ∫ x, Δ (φ : E → ℝ) x • value 2 u x ∂mu =
       ∫ x, (φ : E → ℝ) x • LinearMap.trace ℝ E (iteratedGradient 1 u x) ∂mu := by
@@ -91,10 +101,11 @@ theorem integral_laplacian_smul_value_eq (u : Wkp mu Omega p 2) (φ : 𝓓(Omega
   exact (hasWeakFDerivOn_value (lowerOrder 1 u)).integral_laplacian_smul_eq_integral_smul_trace
     (hasWeakFDerivOn_iteratedGradient 0 u) φ
 
-/-- **Second weak derivatives against test functions.** For `u ∈ W^{2,p}(Ω)`, a test function `φ`
-on `Ω` and directions `v` and `w`, `∫ D²φ(v, w) • u = ∫ φ • ⟪D²u v, w⟫`, where `D²u` is the weak
-Hessian. Contracting with a coefficient matrix identifies the distributional action of a
-constant-coefficient second-order operator on `u` with its strong form. -/
+/-- *Second weak derivatives against test functions.* For $`u \in W^{2,p}(\Omega)`, a test function
+{lean}`φ` on $`\Omega` and directions {lean}`v` and {lean}`w`,
+$`\int D^2\varphi(v, w) \cdot u = \int \varphi \cdot \langle D^2u\, v, w\rangle`, where $`D^2u` is
+the weak Hessian. Contracting with a coefficient matrix identifies the distributional action of a
+constant-coefficient second-order operator on {lean}`u` with its strong form. -/
 theorem integral_fderiv_fderiv_smul_value_eq_inner_iteratedGradient (u : Wkp mu Omega p 2)
     (φ : 𝓓(Omega, ℝ)) (v w : E) :
     ∫ x, fderiv ℝ (fderiv ℝ (φ : E → ℝ)) x v w • value 2 u x ∂mu =
@@ -121,10 +132,13 @@ theorem integral_fderiv_fderiv_smul_value_eq_inner_iteratedGradient (u : Wkp mu 
     TestFunction.coe_lineDerivCLM _ le_top,
     TestFunction.lineDerivOp_eq_lineDerivCLM ℝ]
 
-/-- **Constant-coefficient second-order operators against test functions.** For
-`u ∈ W^{2,p}(Ω)`, a test function `φ` on `Ω`, a coefficient matrix `A` and directions `bᵢ`, the
-distributional action of `∑ᵢⱼ Aᵢⱼ ∂_{bᵢ}∂_{bⱼ}` on `u` is its strong form:
-`∫ (∑ᵢⱼ Aᵢⱼ D²φ(bᵢ, bⱼ)) • u = ∫ φ • ∑ᵢⱼ Aᵢⱼ ⟪D²u bᵢ, bⱼ⟫`, where `D²u` is the weak Hessian. -/
+/-- *Constant-coefficient second-order operators against test functions.* For
+$`u \in W^{2,p}(\Omega)`, a test function {lean}`φ` on $`\Omega`, a coefficient matrix {lean}`A` and
+directions $`b_i`, the distributional action of $`\sum_{i,j} A_{ij} \partial_{b_i}\partial_{b_j}` on
+{lean}`u` is its strong form:
+$`\int \left(\sum_{i,j} A_{ij} D^2\varphi(b_i, b_j)\right) \cdot u = \int \varphi \cdot \sum_{i,j} A_{ij} \langle D^2u\, b_i, b_j\rangle`,
+where $`D^2u` is the weak Hessian.
+-/
 theorem integral_sum_smul_fderiv_fderiv_smul_value_eq_sum_mul_inner_iteratedGradient {ι : Type*}
     [Fintype ι] (A : Matrix ι ι ℝ) (b : ι → E) (u : Wkp mu Omega p 2) (φ : 𝓓(Omega, ℝ)) :
     ∫ x, (∑ i, ∑ j, A i j • fderiv ℝ (fderiv ℝ (φ : E → ℝ)) x (b i) (b j)) • value 2 u x ∂mu =
@@ -167,9 +181,11 @@ theorem integral_sum_smul_fderiv_fderiv_smul_value_eq_sum_mul_inner_iteratedGrad
         simp only [smul_eq_mul, Finset.mul_sum]
         exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by ring
 
-/-- **Weak and strong solutions of `Δu = f` agree in `W^{2,p}(Ω)`.** For `u ∈ W^{2,p}(Ω)` and `f`
-locally integrable on `Ω`, `∫ Δφ • u = ∫ φ • f` holds for every test function `φ` on `Ω` if and
-only if the trace of the weak Hessian of `u` is `f` almost everywhere in `Ω`. -/
+/-- *Weak and strong solutions of $`\Delta u = f` agree in $`W^{2,p}(\Omega)`.* For
+$`u \in W^{2,p}(\Omega)` and {lean}`f` locally integrable on $`\Omega`,
+$`\int \Delta\varphi \cdot u = \int \varphi \cdot f` holds for every test function $`\varphi` on
+$`\Omega` if and only if the trace of the weak Hessian of {lean}`u` is {lean}`f` almost everywhere
+in $`\Omega`. -/
 theorem forall_integral_laplacian_smul_value_eq_iff (u : Wkp mu Omega p 2) {f : E → ℝ}
     (hf : LocallyIntegrableOn f Omega mu) :
     (∀ φ : 𝓓(Omega, ℝ),
@@ -201,8 +217,9 @@ theorem forall_integral_laplacian_smul_value_eq_iff (u : Wkp mu Omega p 2) {f : 
     rw [← setIntegral_smul_eq_integral_smul, ← setIntegral_smul_eq_integral_smul (w := f)]
     exact integral_congr_ae (h.mono fun x hx => congrArg ((φ : E → ℝ) x • ·) hx)
 
-/-- **The trace of the weak Hessian of a test function is its Laplacian**: for a test function
-`φ` on `Ω`, regarded as an element of `W^{2,p}(Ω)`, `tr D²φ = Δφ` almost everywhere in `Ω`. -/
+/-- *The trace of the weak Hessian of a test function is its Laplacian*: for a test function
+{lean}`φ` on $`\Omega`, regarded as an element of $`W^{2,p}(\Omega)`,
+$`\operatorname{tr} D^2\varphi = \Delta\varphi` almost everywhere in $`\Omega`. -/
 theorem trace_iteratedGradient_ofTestFunctionₗ_ae_eq (φ : 𝓓(Omega, ℝ)) :
     (fun x => LinearMap.trace ℝ E
       (iteratedGradient 1 (ofTestFunctionₗ (mu := mu) (p := p) 2 φ) x : E →L[ℝ] E))
@@ -213,17 +230,20 @@ theorem trace_iteratedGradient_ofTestFunctionₗ_ae_eq (φ : 𝓓(Omega, ℝ)) :
 
 /-! ### The weak Laplacian on the Sobolev scale -/
 
-/-- **The weak Laplacian** `Δu = ∑ᵢ ∂ᵢ∂ᵢu` as a bounded operator `W^{k+2,p}(Ω) → W^{k,p}(Ω)`, the
-sum of the second directional weak derivatives along the standard orthonormal basis of `E`. It is
-the distributional Laplacian (`TauCeti.Wkp.integral_laplacian_smul_value_eq_laplacianL`), which
-determines it (`TauCeti.Wkp.laplacianL_eq_of_forall_integral_laplacian_smul_eq`), so the choice of
-basis does not matter (`TauCeti.Wkp.laplacianL_eq_sum`). -/
+/-- *The weak Laplacian* $`\Delta u = \sum_i \partial_i\partial_i u` as a bounded operator
+$`W^{k+2,p}(\Omega) \to W^{k,p}(\Omega)`, the sum of the second directional weak derivatives along
+the standard orthonormal basis of {lean}`E`. It is the distributional Laplacian
+({forward}`TauCeti.Wkp.integral_laplacian_smul_value_eq_laplacianL`), which determines it
+({forward}`TauCeti.Wkp.laplacianL_eq_of_forall_integral_laplacian_smul_eq`), so the choice of basis
+does not matter ({forward}`TauCeti.Wkp.laplacianL_eq_sum`). -/
 noncomputable def laplacianL (k : ℕ) : Wkp mu Omega p (k + 2) →L[ℝ] Wkp mu Omega p k :=
   ∑ i, (lineDerivL (stdOrthonormalBasis ℝ E i) k).comp
     (lineDerivL (stdOrthonormalBasis ℝ E i) (k + 1))
 
-/-- **Second-order integration by parts in one direction on the Sobolev scale**: for
-`u ∈ W^{k+2,p}(Ω)` and a test function `φ` on `Ω`, `∫ ∂ᵥ∂ᵥφ • u = ∫ φ • ∂ᵥ∂ᵥu`. -/
+/-- *Second-order integration by parts in one direction on the Sobolev scale*: for
+$`u \in W^{k+2,p}(\Omega)` and a test function {lean}`φ` on $`\Omega`,
+$`\int \partial_v\partial_v\varphi \cdot u = \int \varphi \cdot \partial_v\partial_v u`.
+-/
 theorem integral_fderiv_fderiv_smul_value_eq (k : ℕ) (u : Wkp mu Omega p (k + 2))
     (φ : 𝓓(Omega, ℝ)) (v : E) :
     ∫ x, fderiv ℝ (fun y ↦ fderiv ℝ (φ : E → ℝ) y v) x v • value (k + 2) u x ∂mu =
@@ -238,8 +258,10 @@ theorem integral_fderiv_fderiv_smul_value_eq (k : ℕ) (u : Wkp mu Omega p (k + 
     at e1 e2
   rw [e1, e2, neg_neg]
 
-/-- The sum of the second directional weak derivatives along an orthonormal basis `b` is the
-distributional Laplacian: `∫ Δφ • u = ∫ φ • ∑ᵢ ∂_{bᵢ}∂_{bᵢ}u` for `u ∈ W^{k+2,p}(Ω)`. -/
+/-- The sum of the second directional weak derivatives along an orthonormal basis {lean}`b` is the
+distributional Laplacian:
+$`\int \Delta\varphi \cdot u = \int \varphi \cdot \sum_i \partial_{b_i}\partial_{b_i} u` for
+$`u \in W^{k+2,p}(\Omega)`. -/
 private theorem integral_laplacian_smul_value_eq_sum {ι : Type*} [Fintype ι]
     (b : OrthonormalBasis ι ℝ E) (k : ℕ) (u : Wkp mu Omega p (k + 2)) (φ : 𝓓(Omega, ℝ)) :
     ∫ x, Δ (φ : E → ℝ) x • value (k + 2) u x ∂mu =
@@ -285,9 +307,10 @@ private theorem integral_laplacian_smul_value_eq_sum {ι : Type*} [Fintype ι]
           rw [h, Finset.smul_sum]
         · simp [φ.zero_on_compl hxΩ]
 
-/-- **The weak Laplacian along any orthonormal basis**: for every orthonormal basis `b` of `E`,
-`Δu = ∑ᵢ ∂_{bᵢ}∂_{bᵢ}u` for `u ∈ W^{k+2,p}(Ω)`. In particular the definition of
-`TauCeti.Wkp.laplacianL` does not depend on the choice of basis. -/
+/-- *The weak Laplacian along any orthonormal basis*: for every orthonormal basis {lean}`b` of
+{lean}`E`, $`\Delta u = \sum_i \partial_{b_i}\partial_{b_i} u` for $`u \in W^{k+2,p}(\Omega)`. In
+particular the definition of {name}`TauCeti.Wkp.laplacianL` does not depend on the choice of basis.
+-/
 theorem laplacianL_eq_sum {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ E) (k : ℕ) :
     (laplacianL k : Wkp mu Omega p (k + 2) →L[ℝ] Wkp mu Omega p k) =
       ∑ i, (lineDerivL (b i) k).comp (lineDerivL (b i) (k + 1)) := by
@@ -295,8 +318,8 @@ theorem laplacianL_eq_sum {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ
   refine ext_of_forall_integral_smul_value_eq fun φ ↦ ?_
   rw [← integral_laplacian_smul_value_eq_sum b, laplacianL, ← integral_laplacian_smul_value_eq_sum]
 
-/-- **The weak Laplacian is the distributional Laplacian**: for `u ∈ W^{k+2,p}(Ω)` and a test
-function `φ` on `Ω`, `∫ Δφ • u = ∫ φ • Δu`. -/
+/-- *The weak Laplacian is the distributional Laplacian*: for $`u \in W^{k+2,p}(\Omega)` and a test
+function {lean}`φ` on $`\Omega`, $`\int \Delta\varphi \cdot u = \int \varphi \cdot \Delta u`. -/
 theorem integral_laplacian_smul_value_eq_laplacianL (k : ℕ) (u : Wkp mu Omega p (k + 2))
     (φ : 𝓓(Omega, ℝ)) :
     ∫ x, Δ (φ : E → ℝ) x • value (k + 2) u x ∂mu =
@@ -304,9 +327,9 @@ theorem integral_laplacian_smul_value_eq_laplacianL (k : ℕ) (u : Wkp mu Omega 
   rw [laplacianL_eq_sum (stdOrthonormalBasis ℝ E)]
   exact integral_laplacian_smul_value_eq_sum _ k u φ
 
-/-- **The weak Laplacian is determined by integration by parts**: an element `d ∈ W^{k,p}(Ω)` with
-`∫ Δφ • u = ∫ φ • d` for every test function `φ` on `Ω` is the weak Laplacian of
-`u ∈ W^{k+2,p}(Ω)`. -/
+/-- *The weak Laplacian is determined by integration by parts*: an element $`d \in W^{k,p}(\Omega)`
+with $`\int \Delta\varphi \cdot u = \int \varphi \cdot d` for every test function $`\varphi` on
+$`\Omega` is the weak Laplacian of $`u \in W^{k+2,p}(\Omega)`. -/
 theorem laplacianL_eq_of_forall_integral_laplacian_smul_eq {k : ℕ} {u : Wkp mu Omega p (k + 2)}
     {d : Wkp mu Omega p k}
     (h : ∀ φ : 𝓓(Omega, ℝ),
@@ -315,16 +338,16 @@ theorem laplacianL_eq_of_forall_integral_laplacian_smul_eq {k : ℕ} {u : Wkp mu
   ext_of_forall_integral_smul_value_eq fun φ ↦
     (integral_laplacian_smul_value_eq_laplacianL k u φ).symm.trans (h φ)
 
-/-- **The weak Laplacian is the trace of the weak Hessian** on `W^{2,p}(Ω)`:
-`Δu = tr D²u` almost everywhere in `Ω`. -/
+/-- *The weak Laplacian is the trace of the weak Hessian* on $`W^{2,p}(\Omega)`:
+$`\Delta u = \operatorname{tr} D^2u` almost everywhere in $`\Omega`. -/
 theorem value_laplacianL_zero_ae_eq_trace (u : Wkp mu Omega p 2) :
     ⇑(value 0 (laplacianL 0 u)) =ᵐ[mu.restrict Omega]
       fun x ↦ LinearMap.trace ℝ E (iteratedGradient 1 u x) :=
   ((forall_integral_laplacian_smul_value_eq_iff u (locallyIntegrableOn_value 0 _)).1
     (integral_laplacian_smul_value_eq_laplacianL 0 u)).symm
 
-/-- The operator `c - Δ` on `W^{2,p}(Ω)` sends `u` to the class of `x ↦ c u(x) - tr D²u(x)`,
-where `D²u` is the weak Hessian. -/
+/-- The operator $`c - \Delta` on $`W^{2,p}(\Omega)` sends {lean}`u` to the class of
+$`x \mapsto c u(x) - tr D^2u(x)`, where $`D^2u` is the weak Hessian. -/
 theorem smul_valueL_sub_laplacianL_ae (c : ℝ) (u : Wkp mu Omega p 2) :
     ((c • valueL 2 - valueL 0 ∘L laplacianL 0 : Wkp mu Omega p 2 →L[ℝ] Lp ℝ p (mu.restrict Omega))
         u : E → ℝ) =ᵐ[mu.restrict Omega]

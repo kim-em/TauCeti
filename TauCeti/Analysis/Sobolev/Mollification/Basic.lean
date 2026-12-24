@@ -18,15 +18,15 @@ set_option doc.verso true
 # Mollification of weakly differentiable functions
 
 This file proves the identity at the heart of mollification in Sobolev spaces. If $`u'` is the
-weak derivative of $`u` in the direction $`v` on an open domain and `rho` is smooth with compact
+weak derivative of $`u` in the direction $`v` on an open domain and $`\rho` is smooth with compact
 support, then
 
-`D_v (u ⋆ rho) = u' ⋆ rho`
+$`D_v (u \star \rho) = u' \star \rho`
 
-at every point $`x` for which `x - tsupport rho` lies in the domain. The convolved function
-(and, for the Fréchet form, its weak derivative field) is assumed locally integrable on the
-whole space; zero extensions of domain $`L^p` functions satisfy this assumption. No weak
-derivative identity outside the domain is required.
+at every point $`x` for which $`x - \operatorname{tsupport}(\rho)` lies in the domain. The convolved
+function (and, for the Fréchet form, its weak derivative field) is assumed locally integrable on the
+whole space; zero extensions of domain $`L^p` functions satisfy this assumption. No weak derivative
+identity outside the domain is required.
 
 The derivative identities hold for functions with values in an arbitrary real Banach space and
 for any s-finite, left-invariant measure on a real normed space, such as an additive Haar measure.
@@ -36,9 +36,9 @@ is second countable, as holds for an additive Haar measure on a finite-dimension
 This identity applies successively to the derivative fields of a Sobolev function, and is the
 analytic input to local smooth approximation and Meyers--Serrin density. Combined with Jensen's
 inequality for convolution ({name}`ConvexOn.lintegral_ofReal_map_norm_convolution_le`), it shows
-that mollifying by a probability kernel does not increase a convex integral `∫ Φ(‖Du‖)` of the
-gradient, which is the form in which superlinear bounds from de la Vallée Poussin's criterion pass
-to mollifications.
+that mollifying by a probability kernel does not increase a convex integral $`\int \Phi(\|Du\|)` of
+the gradient, which is the form in which superlinear bounds from de la Vallée Poussin's criterion
+pass to mollifications.
 
 ## Main statements
 
@@ -53,14 +53,14 @@ to mollifications.
   {forward}`TauCeti.HasWeakFDerivOn.fderiv_convolution_right`: the corresponding derivative
   equations.
 * {forward}`TauCeti.HasWeakFDerivOn.fderiv_convolution_left`: the Fréchet equation with the kernel
-  on the left, `D (rho ⋆ u) = rho ⋆ U`, and
+  on the left, $`D (\rho \star u) = \rho \star U`, and
   {forward}`TauCeti.HasWeakFDerivOn.fderiv_convolution_left_sub`, which compares the mollification
-  of another function $`f` with it: `D (rho ⋆ (f - u)) = D (rho ⋆ f) - rho ⋆ U`. Both need a
-  negation-invariant measure.
+  of another function $`f` with it: $`D (\rho \star (f - u)) = D (\rho \star f) - \rho \star U`.
+  Both need a negation-invariant measure.
 * {forward}`TauCeti.HasWeakFDerivOn.lintegral_ofReal_map_norm_fderiv_convolution_le`: for a
-  whole-space weak derivative and a smooth compactly supported probability kernel `rho`, Jensen's
-  bound `∫ Φ(‖D(u ⋆ rho)‖) ≤ ∫ Φ(‖U‖)` for every $`\Phi` convex and monotone on $`[0, \infty)`, for
-  a negation-invariant measure on a second-countable space.
+  whole-space weak derivative and a smooth compactly supported probability kernel $`\rho`, Jensen's
+  bound $`\int \Phi(\|D(u \star \rho)\|) \le \int \Phi(\|U\|)` for every $`\Phi` convex and monotone
+  on $`[0, \infty)`, for a negation-invariant measure on a second-countable space.
 
 ## References
 
@@ -81,9 +81,9 @@ variable {E F : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [NormedSpace �
 
 /-- *A weak derivative commutes with convolution by a smooth compactly supported kernel.* If
 {lean}`u'` is the weak derivative of {lean}`u` in the direction {lean}`v` on {lean}`Omega`, then the
-convolution of {lean}`u` with {lean}`rho` has directional derivative `(u' ⋆ rho) x` in the direction
-{lean}`v` at every point {lean}`x` whose translated kernel support `x - tsupport rho` is contained
-in {lean}`Omega`. -/
+convolution of {lean}`u` with {lean}`rho` has directional derivative $`(u' \star \rho)(x)` in the
+direction {lean}`v` at every point {lean}`x` whose translated kernel support
+$`x - \operatorname{tsupport}(\rho)` is contained in {lean}`Omega`. -/
 theorem HasWeakLineDerivOn.hasLineDerivAt_convolution_right {u u' : E → F} {v : E}
     (h : HasWeakLineDerivOn mu Omega u u' v) (hu : LocallyIntegrable u mu)
     (rho : E → ℝ) (hrho : ContDiff ℝ ∞ rho)
@@ -111,9 +111,10 @@ theorem HasWeakLineDerivOn.lineDeriv_convolution_right {u u' : E → F} {v : E}
   (h.hasLineDerivAt_convolution_right hu rho hrho hrho_cpt x hx).lineDeriv
 
 /-- *Mollification commutes with a weak derivative taken through a continuous linear map.* Let
-{lean}`U` be locally integrable, let `y ↦ L (U y)` have weak derivative {lean}`U'` on {lean}`Omega`,
-and let {lean}`rho` be a smooth compactly supported kernel with `x - tsupport rho ⊆ Omega`. Then the
-mollification `g = rho ⋆ U` satisfies `(rho ⋆ U') x = L (∂_v g x)`. -/
+{lean}`U` be locally integrable, let {lean}`fun y ↦ L (U y)` have weak derivative {lean}`U'` on
+{lean}`Omega`, and let {lean}`rho` be a smooth compactly supported kernel with
+$`x - \operatorname{tsupport}(\rho) \subseteq \Omega`. Then the mollification $`g = \rho \star U`
+satisfies $`(\rho \star U')(x) = L(\partial_v g(x))`. -/
 theorem HasWeakLineDerivOn.convolution_eq_apply_fderiv_convolution [mu.IsNegInvariant]
     [CompleteSpace F] {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] [CompleteSpace G]
     {L : F →L[ℝ] G} {U : E → F} {U' : E → G} {v : E}
@@ -140,8 +141,8 @@ theorem HasWeakLineDerivOn.convolution_eq_apply_fderiv_convolution [mu.IsNegInva
 /-- *The Fréchet derivative of a mollification is the mollification of the weak derivative.* If
 {lean}`U` is a weak derivative field of {lean}`u` on {lean}`Omega` and both are locally integrable
 on the whole space, the convolution of {lean}`u` with a smooth compactly supported scalar kernel
-{lean}`rho` has derivative `(U ⋆ rho) x` at every point {lean}`x` whose translated kernel support
-`x - tsupport rho` lies in {lean}`Omega`. -/
+{lean}`rho` has derivative $`(U \star \rho)(x)` at every point {lean}`x` whose translated kernel
+support $`x - \operatorname{tsupport}(\rho)` lies in {lean}`Omega`. -/
 theorem HasWeakFDerivOn.hasFDerivAt_convolution_right {u : E → F} {U : E → E →L[ℝ] F}
     (h : HasWeakFDerivOn mu Omega u U) (hu : LocallyIntegrable u mu)
     (hU : LocallyIntegrable U mu) (rho : E → ℝ)
@@ -168,7 +169,8 @@ theorem HasWeakFDerivOn.fderiv_convolution_right {u : E → F} {U : E → E →L
   (h.hasFDerivAt_convolution_right hu hU rho hrho hrho_cpt x hx).fderiv
 
 /-- *The derivative of a mollification, with the kernel on the left.* This is
-{name}`TauCeti.HasWeakFDerivOn.fderiv_convolution_right` for `rho ⋆ u` instead of `u ⋆ rho`. -/
+{name}`TauCeti.HasWeakFDerivOn.fderiv_convolution_right` for $`\rho \star u` instead of
+$`u \star \rho`. -/
 theorem HasWeakFDerivOn.fderiv_convolution_left [mu.IsNegInvariant] {u : E → F}
     {U : E → E →L[ℝ] F} (h : HasWeakFDerivOn mu Omega u U) (hu : LocallyIntegrable u mu)
     (hU : LocallyIntegrable U mu) (rho : E → ℝ)
@@ -179,10 +181,11 @@ theorem HasWeakFDerivOn.fderiv_convolution_left [mu.IsNegInvariant] {u : E → F
     convolution_flip]
 
 /-- *The derivative of the mollification of a difference.* If {lean}`U` is a weak derivative field
-of {lean}`u` on {lean}`Omega`, then `D (rho ⋆ (f - u)) = D (rho ⋆ f) - rho ⋆ U` at every point
-{lean}`x` whose translated kernel support `x - tsupport rho` lies in {lean}`Omega`. The function
-{lean}`f` is only locally integrable. So a bound on the derivative of `rho ⋆ (f - u)` compares the
-derivative of `rho ⋆ f` with the mollified weak derivative of {lean}`u`. -/
+of {lean}`u` on {lean}`Omega`, then $`D (\rho \star (f - u)) = D (\rho \star f) - \rho \star U` at
+every point {lean}`x` whose translated kernel support $`x - \operatorname{tsupport}(\rho)` lies in
+{lean}`Omega`. The function {lean}`f` is only locally integrable. So a bound on the derivative of
+$`\rho \star (f - u)` compares the derivative of $`\rho \star f` with the mollified weak derivative
+of {lean}`u`. -/
 theorem HasWeakFDerivOn.fderiv_convolution_left_sub [mu.IsNegInvariant] {u f : E → F}
     {U : E → E →L[ℝ] F} (h : HasWeakFDerivOn mu Omega u U) (hu : LocallyIntegrable u mu)
     (hU : LocallyIntegrable U mu) (hf : LocallyIntegrable f mu) (rho : E → ℝ)
@@ -199,8 +202,8 @@ theorem HasWeakFDerivOn.fderiv_convolution_left_sub [mu.IsNegInvariant] {u f : E
 
 /-- *Jensen's bound for the gradient of a mollification.* If {lean}`U` is a weak derivative field of
 {lean}`u` on the whole space and {lean}`rho` is a smooth compactly supported probability kernel,
-then `∫ Φ(‖D(u ⋆ rho)‖) ≤ ∫ Φ(‖U‖)` for every {lean}`Φ` convex and monotone on $`[0, \infty)`, in
-extended nonnegative form. -/
+then $`\int \Phi(\|D(u \star \rho)\|) \le \int \Phi(\|U\|)` for every {lean}`Φ` convex and monotone
+on $`[0, \infty)`, in extended nonnegative form. -/
 theorem HasWeakFDerivOn.lintegral_ofReal_map_norm_fderiv_convolution_le
     [SecondCountableTopology E] [mu.IsNegInvariant] {u : E → F} {U : E → E →L[ℝ] F}
     (h : HasWeakFDerivOn mu ⊤ u U)

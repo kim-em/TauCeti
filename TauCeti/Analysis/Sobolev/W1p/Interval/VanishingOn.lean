@@ -8,29 +8,35 @@ module
 public import TauCeti.Analysis.Sobolev.W1p.BoundaryPart
 public import TauCeti.Analysis.Sobolev.W1p.Interval.Trace
 import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Interval Sobolev functions vanishing on a set
 
-On a bounded interval `(a, b)` every class of `W^{1,p}(a, b)` has a continuous representative on
-`[a, b]`, and evaluation of it at a point is a continuous linear functional, for every
-`1 ≤ p ≤ ∞`. Consequently, for an arbitrary set `Γ ⊆ ℝ`, every class of the space
-`W^{1,p}_Γ(a, b)` of Sobolev functions vanishing on `Γ` (`TauCeti.w1pVanishingOnSubmodule`) has
-continuous representative vanishing at every point of `[a, b] ∩ closure Γ`
-(`TauCeti.W1p.intervalRepresentativeL_eq_zero_of_mem_w1pVanishingOnSubmodule`): the condition is
-closed and holds for every generator, whose support misses `closure Γ`. The points of `Γ` may be
-endpoints of the interval, as for a boundary part, or interior points.
+On a bounded interval $`(a, b)` every class of $`W^{1,p}(a, b)` has a continuous representative on
+$`[a, b]`, and evaluation of it at a point is a continuous linear functional, for every
+$`1 \le p \le \infty`. Consequently, for an arbitrary set $`\Gamma \subseteq \mathbb{R}`, every
+class of the space $`W^{1,p}_{\Gamma}(a, b)` of Sobolev functions vanishing on $`\Gamma`
+({name}`TauCeti.w1pVanishingOnSubmodule`) has continuous representative vanishing at every point of
+$`[a, b] \cap \operatorname{closure}(\Gamma)`
+({forward}`TauCeti.W1p.intervalRepresentativeL_eq_zero_of_mem_w1pVanishingOnSubmodule`): the
+condition is closed and holds for every generator, whose support misses
+$`\operatorname{closure}(\Gamma)`. The points of $`\Gamma` may be endpoints of the interval, as for
+a boundary part, or interior points.
 
-Interior points really do constrain the space. On every open set `Ω`, `W^{1,p}_Γ(Ω)` contains
-`W^{1,p}_0(Ω)` when `Γ` misses `Ω` (`TauCeti.w1p0Submodule_le_w1pVanishingOnSubmodule`). On an
-interval the converse holds for every `p`
-(`TauCeti.W1p.w1p0Submodule_Ioo_le_w1pVanishingOnSubmodule_iff`): if `t ∈ Γ ∩ (a, b)`, a smooth
-bump supported in `(a, b)` and equal to `1` at `t` lies in `W^{1,p}_0(a, b)` but not in
-`W^{1,p}_Γ(a, b)`, since its continuous representative does not vanish at `t`.
+Interior points really do constrain the space. On every open set $`\Omega`,
+$`W^{1,p}_{\Gamma}(\Omega)` contains $`W^{1,p}_0(\Omega)` when $`\Gamma` misses $`\Omega`
+({name}`TauCeti.w1p0Submodule_le_w1pVanishingOnSubmodule`). On an interval the converse holds for
+every $`p` ({forward}`TauCeti.W1p.w1p0Submodule_Ioo_le_w1pVanishingOnSubmodule_iff`): if
+$`t \in \Gamma \cap (a, b)`, a smooth bump supported in $`(a, b)` and equal to $`1` at $`t` lies in
+$`W^{1,p}_0(a, b)` but not in $`W^{1,p}_{\Gamma}(a, b)`, since its continuous representative does
+not vanish at $`t`.
 
 ## References
 
-* H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*,
+* H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_,
   Theorem 8.2 (the continuous representative of a one-dimensional Sobolev function).
 -/
 
@@ -45,9 +51,9 @@ namespace TauCeti.W1p
 
 variable {a b : ℝ} {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- A class in `W^{1,p}_Γ(a, b)` has continuous representative vanishing at every point of `[a, b]`
-in the closure of `Γ`, for every `1 ≤ p ≤ ∞` and every set `Γ`: the condition is closed and holds
-for every generator, whose support misses `closure Γ`. -/
+/-- A class in $`W^{1,p}_{\Gamma}(a, b)` has continuous representative vanishing at every point of
+$`[a, b]` in the closure of {lean}`Γ`, for every $`1 \le p \le \infty` and every set {lean}`Γ`: the
+condition is closed and holds for every generator, whose support misses {lean}`closure Γ`. -/
 theorem intervalRepresentativeL_eq_zero_of_mem_w1pVanishingOnSubmodule (hab : a < b)
     {Γ : Set ℝ} {u : W1p volume ⟨Ioo a b, isOpen_Ioo⟩ p}
     (hu : u ∈ w1pVanishingOnSubmodule volume ⟨Ioo a b, isOpen_Ioo⟩ p Γ) {t : Icc a b}
@@ -60,9 +66,9 @@ theorem intervalRepresentativeL_eq_zero_of_mem_w1pVanishingOnSubmodule (hab : a 
     intervalRepresentativeL_restrictL_ofTestFunctionₗ]
   exact image_eq_zero_of_notMem_tsupport (hφ.notMem_of_mem_right ht)
 
-/-- For every interior point `t` of `(a, b)` there is a class of `W^{1,p}_0(a, b)` whose continuous
-representative is `1` at `t`: the restriction of a smooth bump centred at `t` and supported in
-`(a, b)`. -/
+/-- For every interior point {lean}`t` of $`(a, b)` there is a class of $`W^{1,p}_0(a, b)` whose
+continuous representative is $`1` at {lean}`t`: the restriction of a smooth bump centred at
+{lean}`t` and supported in $`(a, b)`. -/
 private theorem exists_mem_w1p0Submodule_intervalRepresentativeL_eq_one {t : ℝ}
     (ht : t ∈ Ioo a b) :
     ∃ u ∈ w1p0Submodule volume ⟨Ioo a b, isOpen_Ioo⟩ p,
@@ -77,11 +83,11 @@ private theorem exists_mem_w1p0Submodule_intervalRepresentativeL_eq_one {t : ℝ
   · rw [intervalRepresentativeL_restrictL_ofTestFunctionₗ]
     exact hf1
 
-/-- **`W^{1,p}_0(a, b) ≤ W^{1,p}_Γ(a, b)` exactly when `Γ` misses `(a, b)`**, for every
-`1 ≤ p ≤ ∞`. One direction holds on every open set
-(`TauCeti.w1p0Submodule_le_w1pVanishingOnSubmodule`). Conversely, at a point `t ∈ Γ ∩ (a, b)` a
-smooth bump supported in `(a, b)` with value `1` at `t` lies in `W^{1,p}_0(a, b)`, while every class
-of `W^{1,p}_Γ(a, b)` vanishes at `t`. -/
+/-- *$`W^{1,p}_0(a, b) \le W^{1,p}_{\Gamma}(a, b)` exactly when {lean}`Γ` misses $`(a, b)`*, for
+every $`1 \le p \le \infty`. One direction holds on every open set
+({name}`TauCeti.w1p0Submodule_le_w1pVanishingOnSubmodule`). Conversely, at a point
+$`t \in \Gamma \cap (a, b)` a smooth bump supported in $`(a, b)` with value $`1` at $`t` lies in
+$`W^{1,p}_0(a, b)`, while every class of $`W^{1,p}_{\Gamma}(a, b)` vanishes at $`t`. -/
 theorem w1p0Submodule_Ioo_le_w1pVanishingOnSubmodule_iff {Γ : Set ℝ} :
     w1p0Submodule volume ⟨Ioo a b, isOpen_Ioo⟩ p ≤
         w1pVanishingOnSubmodule volume ⟨Ioo a b, isOpen_Ioo⟩ p Γ ↔

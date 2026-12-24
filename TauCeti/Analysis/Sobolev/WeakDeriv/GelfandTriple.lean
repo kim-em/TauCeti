@@ -13,54 +13,61 @@ import Mathlib.Topology.ExtendFrom
 import TauCeti.Analysis.Normed.Group.Lipschitz
 import TauCeti.Analysis.Sobolev.WeakDeriv.ChainRule
 import TauCeti.MeasureTheory.Integral.Bochner.Oscillation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Time-dependent functions in a Gelfand triple are continuous into the pivot space
 
-Let `V ↪ H ↪ V*` be a Gelfand triple, given by a continuous linear map `ι : V →L[ℝ] H` into a
-real Hilbert space `H` (`ContinuousLinearMap.gelfandDual`). Let `u ∈ L²(a, b; V)`, and suppose
-that `u`, viewed in `V*` through `V → H → V*`, has a weak time derivative `u' ∈ L²(a, b; V*)`.
-Neither `u` nor `ι ∘ u` is assumed to have any continuity in time. This file proves:
+Let $`V \hookrightarrow H \hookrightarrow V^*` be a Gelfand triple, given by a continuous linear map
+$`\iota : V \to H` into a real Hilbert space $`H` ({name}`ContinuousLinearMap.gelfandDual`). Let
+$`u \in L^2(a, b; V)`, and suppose that $`u`, viewed in $`V^*` through $`V \to H \to V^*`, has a
+weak time derivative $`u' \in L^2(a, b; V^*)`. Neither $`u` nor $`\iota \circ u` is assumed to have
+any continuity in time. This file proves:
 
-* `ι ∘ u` agrees almost everywhere on `(a, b)` with a function `w : ℝ → H` continuous on
-  `[a, b]` (`TauCeti.HasWeakLineDerivOn.exists_continuousOn_ae_eq_of_gelfandDual`);
-* every such `w` satisfies the **energy identity**
-  `‖w t‖² - ‖w s‖² = 2 ∫ₛᵗ u'(r)(u r) dr` for all `s, t ∈ [a, b]`
-  (`TauCeti.HasWeakLineDerivOn.norm_sq_sub_norm_sq_eq_of_gelfandDual`);
+* $`\iota \circ u` agrees almost everywhere on $`(a, b)` with a function $`w : \mathbb{R} \to H`
+  continuous on $`[a, b]`
+  ({forward}`TauCeti.HasWeakLineDerivOn.exists_continuousOn_ae_eq_of_gelfandDual`);
+* every such $`w` satisfies the *energy identity*
+  $`\|w(t)\|^2 - \|w(s)\|^2 = 2 \int_s^t u'(r)(u(r))\, dr` for all $`s, t \in [a, b]`
+  ({forward}`TauCeti.HasWeakLineDerivOn.norm_sq_sub_norm_sq_eq_of_gelfandDual`);
 * two such functions satisfy the mixed integration-by-parts formula
-  (`TauCeti.HasWeakLineDerivOn.inner_sub_inner_eq_integral_of_gelfandDual`);
-* and the bound `‖w t‖² ≤ ⨍_{(a, b)} ‖ι u‖² + 2 ∫_{(a, b)} |u'(u)|`, which controls
-  `sup_t ‖w t‖` by the norms of `u` in `L²(a, b; V)` and of `u'` in `L²(a, b; V*)`
-  (`TauCeti.HasWeakLineDerivOn.norm_sq_le_of_gelfandDual`).
+  ({forward}`TauCeti.HasWeakLineDerivOn.inner_sub_inner_eq_integral_of_gelfandDual`);
+* and the bound
+  $`\|w(t)\|^2 \le \frac{1}{b - a} \int_{(a, b)} \|\iota u\|^2 + 2 \int_{(a, b)} |u'(u)|`, which
+  controls $`\sup_t \|w t\|` by the norms of $`u` in $`L^2(a, b; V)` and of $`u'` in
+  $`L^2(a, b; V^*)` ({forward}`TauCeti.HasWeakLineDerivOn.norm_sq_le_of_gelfandDual`).
 
-The first two hold more generally for a weak time derivative `d + g` with `d ∈ L²(a, b; V*)` and
-`g ∈ L¹(a, b; H)`, with the energy identity `‖w t‖² - ‖w s‖² = 2 ∫ₛᵗ (d(u) + ⟪g, w⟫)`:
-`TauCeti.HasWeakLineDerivOn.exists_continuousOn_ae_eq_of_gelfandDual_add` and
-`TauCeti.HasWeakLineDerivOn.norm_sq_sub_norm_sq_eq_of_gelfandDual_add`. Here `g` need not lie in
-`L²(a, b; V*)`, and `⟪g, ι u⟫` is integrable only because `ι u` is bounded
-(`TauCeti.HasWeakLineDerivOn.exists_ae_norm_le_of_gelfandDual_add`). To prove this bound,
-differentiate `N = √(1 + ‖ι u‖²)` instead of `‖ι u‖²`. Its weak derivative `N⁻¹ (d(u) + ⟪g, ι u⟫)`
-is integrable without any bound on `ι u`
-(`TauCeti.HasWeakLineDerivOn.sqrt_one_add_norm_sq_of_gelfandDual_add`), so `N` is bounded. Squaring
-`N` gives the weak derivative of `‖ι u‖²`
-(`TauCeti.HasWeakLineDerivOn.norm_sq_of_gelfandDual_add`). The space `V` is any Banach space, and
-the range of `ι` need not be dense.
+The first two hold more generally for a weak time derivative $`d + g` with $`d \in L^2(a, b; V^*)`
+and $`g \in L^1(a, b; H)`, with the energy identity
+$`\|w(t)\|^2 - \|w(s)\|^2 = 2 \int_s^t (d(u) + \langle g, w \rangle)`:
+{forward}`TauCeti.HasWeakLineDerivOn.exists_continuousOn_ae_eq_of_gelfandDual_add` and
+{forward}`TauCeti.HasWeakLineDerivOn.norm_sq_sub_norm_sq_eq_of_gelfandDual_add`. Here $`g` need not
+lie in $`L^2(a, b; V^*)`, and $`\langle g, \iota u \rangle` is integrable only because $`\iota u` is
+bounded ({forward}`TauCeti.HasWeakLineDerivOn.exists_ae_norm_le_of_gelfandDual_add`). To prove this
+bound, differentiate $`N = \sqrt{1 + \|\iota u\|^2}` instead of $`\|\iota u\|^2`. Its weak
+derivative $`N^{-1} (d(u) + \langle g, \iota u \rangle)` is integrable without any bound on
+$`\iota u` ({name}`TauCeti.HasWeakLineDerivOn.sqrt_one_add_norm_sq_of_gelfandDual_add`), so $`N` is
+bounded. Squaring $`N` gives the weak derivative of $`\|\iota u\|^2`
+({forward}`TauCeti.HasWeakLineDerivOn.norm_sq_of_gelfandDual_add`). The space $`V` is any Banach
+space, and the range of $`\iota` need not be dense.
 
-The results stated for a derivative in `L²(a, b; V*)` are the analytic content of the embedding
-`L²(a, b; V) ∩ H¹(a, b; V*) ↪ C([a, b]; H)`: a continuous representative exists, and its supremum
-norm is controlled by the norms of `u` and `u'`. They are stated for pointwise representatives `u`,
-`u'`; packaging the domain as a normed space and the representative as a bounded linear map is not
-done here.
+The results stated for a derivative in $`L^2(a, b; V^*)` are the analytic content of the embedding
+$`L^2(a, b; V) \cap H^1(a, b; V^*) \hookrightarrow C([a, b]; H)`: a continuous representative
+exists, and its supremum norm is controlled by the norms of $`u` and $`u'`. They are stated for
+pointwise representatives $`u`, $`u'`; packaging the domain as a normed space and the representative
+as a bounded linear map is not done here.
 
-This is the setting of linear parabolic equations: a weak solution of `u' + A u = f` lies in
-`L²(0, T; H¹₀(Ω))` with `u' ∈ L²(0, T; H⁻¹(Ω))`, so it has a representative in
-`C([0, T]; L²(Ω))`, which gives meaning to the initial condition `u(0) = u₀`, and its energy
-identity yields uniqueness.
+This is the setting of linear parabolic equations: a weak solution of $`u' + A u = f` lies in
+$`L^2(0, T; H^1_0(\Omega))` with $`u' \in L^2(0, T; H^{-1}(\Omega))`, so it has a representative in
+$`C([0, T]; L^2(\Omega))`, which gives meaning to the initial condition $`u(0) = u_0`, and its
+energy identity yields uniqueness.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §5.9.2, Theorem 3.
-* E. Zeidler, *Nonlinear Functional Analysis and its Applications II/A*, Chapter 23.
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §5.9.2, Theorem 3.
+* E. Zeidler, _Nonlinear Functional Analysis and its Applications II/A_, Chapter 23.
 -/
 
 public section
@@ -74,10 +81,11 @@ variable {V H : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   [NormedAddCommGroup H] [InnerProductSpace ℝ H] {ι : V →L[ℝ] H} {a b : ℝ} {u : ℝ → V}
   {u' : ℝ → StrongDual ℝ V}
 
-/-- **The oscillation estimate.** Suppose that at `s` and `s'` the functions `‖ι u‖²` and
-`ι.gelfandDual ∘ ι ∘ u` agree with primitives of `2 u'(u)` and `u'` based at `t₀ ∈ (a, b)`, and that
-`|2 u'(u - u s')| ≤ G + 2 ‖u s'‖²` almost everywhere. If `s, s'` lie in an interval
-`(α, β) ⊆ (a, b)`, then `‖ι u s - ι u s'‖² ≤ ∫_{(α, β)} G + 2 (β - α) ‖u s'‖²`. -/
+/-- *The oscillation estimate.* Suppose that at {lean}`s` and {lean}`s'` the functions
+$`\|\iota u\|^2` and {lean}`ι.gelfandDual ∘ ι ∘ u` agree with primitives of $`2 u'(u)` and
+{lean}`u'` based at $`t_0 \in (a, b)`, and that $`|2 u'(u - u(s'))| \le G + 2 \|u(s')\|^2` almost
+everywhere. If $`s, s'` lie in an interval $`(\alpha, \beta) \subseteq (a, b)`, then
+$`\|\iota u(s) - \iota u(s')\|^2 \le \int_{(\alpha, \beta)} G + 2 (\beta - \alpha) \|u(s')\|^2`. -/
 private theorem norm_sub_sq_le {t₀ c₁ α β s s' : ℝ} {c₂ : StrongDual ℝ V} {G : ℝ → ℝ}
     (hp : IntegrableOn (fun r ↦ u' r (u r)) (Ioo a b)) (hu'i : IntegrableOn u' (Ioo a b))
     (hG : IntegrableOn G (Ioo a b))
@@ -132,11 +140,14 @@ private theorem norm_sub_sq_le {t₀ c₁ α β s s' : ℝ} {c₂ : StrongDual �
           setIntegral_const, Real.volume_real_Ioo_of_le hαβ, smul_eq_mul]
         ring
 
-/-- **Choice of a good point on a subinterval.** Suppose `‖ι u‖²` and `ι.gelfandDual ∘ ι ∘ u` agree
-with primitives of `2 u'(u)` and `u'` based at `t₀ ∈ (a, b)` at every point of `(a, b)` outside a
-null set `N`, and that `|2 u'(u - u s')| ≤ G + 2 ‖u s'‖²` almost everywhere for each point `s'` of
-`(a, b) \ N`. On a subinterval `(α, β) ⊆ (a, b)` some `s' ∈ (a, b) \ N` then satisfies
-`‖ι u s - ι u s'‖² ≤ ∫_{(α, β)} (G + 2 ‖u‖²)` for every `s ∈ (α, β) \ N`. -/
+/-- *Choice of a good point on a subinterval.* Suppose $`\|\iota u\|^2` and
+{lean}`ι.gelfandDual ∘ ι ∘ u` agree with primitives of $`2 u'(u)` and {lean}`u'` based at
+$`t_0 \in (a, b)` at every point of $`(a, b)` outside a null set {lean}`N`, and that
+$`|2 u'(u - u(s'))| \le G + 2 \|u(s')\|^2` almost everywhere for each point $`s'` of
+$`(a, b) \setminus N`. On a subinterval $`(\alpha, \beta) \subseteq (a, b)` some
+$`s' \in (a, b) \setminus N` then satisfies
+$`\|\iota u(s) - \iota u(s')\|^2 \le \int_{(\alpha, \beta)} (G + 2 \|u\|^2)` for every
+$`s \in (\alpha, \beta) \setminus N`. -/
 private theorem exists_mem_inter_norm_sub_sq_le {t₀ c₁ : ℝ} {c₂ : StrongDual ℝ V} {N : Set ℝ}
     {G : ℝ → ℝ}
     (hp : IntegrableOn (fun r ↦ u' r (u r)) (Ioo a b)) (hu'i : IntegrableOn u' (Ioo a b))
@@ -174,10 +185,11 @@ private theorem exists_mem_inter_norm_sub_sq_le {t₀ c₁ : ℝ} {c₂ : Strong
     MeasureTheory.integral_const_mul]
   linarith
 
-/-- **Continuity from the oscillation estimate.** Suppose that `‖ι u‖²` and
-`ι.gelfandDual ∘ ι ∘ u` have the weak derivatives `2 u'(u)` and `u'`, and that for almost every `s`
-the oscillation `|2 u'(u - u s)|` is almost everywhere at most `G + 2 ‖u s‖²`, with `G` integrable.
-Then `ι ∘ u` has a representative continuous on `[a, b]`. -/
+/-- *Continuity from the oscillation estimate.* Suppose that $`\|\iota u\|^2` and
+{lean}`ι.gelfandDual ∘ ι ∘ u` have the weak derivatives $`2 u'(u)` and {lean}`u'`, and that for
+almost every $`s` the oscillation $`|2 u'(u - u(s))|` is almost everywhere at most
+$`G + 2 \|u(s)\|^2`, with {lean}`G` integrable. Then $`\iota \circ u` has a representative
+continuous on $`[a, b]`. -/
 private theorem exists_continuousOn_ae_eq_of_dominated [CompleteSpace H] {G : ℝ → ℝ} (hab : a < b)
     (h₁ : HasWeakLineDerivOn volume ⟨Ioo a b, isOpen_Ioo⟩ (fun t ↦ ‖ι (u t)‖ ^ 2)
       (fun t ↦ 2 * u' t (u t)) 1)
@@ -233,9 +245,10 @@ section Add
 
 variable [CompleteSpace H] {d : ℝ → StrongDual ℝ V} {g : ℝ → H}
 
-/-- **Boundedness in the pivot space.** Let `ι : V →L[ℝ] H` with `H` a Hilbert space and
-`u ∈ L²(a, b; V)`. If `t ↦ ι.gelfandDual (ι (u t))` has weak derivative `d + ι.gelfandDual ∘ g` on
-`(a, b)` with `d ∈ L²(a, b; V*)` and `g ∈ L¹(a, b; H)`, then `ι ∘ u` is essentially bounded. -/
+/-- *Boundedness in the pivot space.* Let {lean}`ι : V →L[ℝ] H` with {lean}`H` a Hilbert space and
+$`u \in L^2(a, b; V)`. If {lean}`fun t ↦ ι.gelfandDual (ι (u t))` has weak derivative
+{lean}`d + ι.gelfandDual ∘ g` on $`(a, b)` with $`d \in L^2(a, b; V^*)` and $`g \in L^1(a, b; H)`,
+then $`\iota \circ u` is essentially bounded. -/
 theorem HasWeakLineDerivOn.exists_ae_norm_le_of_gelfandDual_add
     (h : HasWeakLineDerivOn volume ⟨Ioo a b, isOpen_Ioo⟩ (fun t ↦ ι.gelfandDual (ι (u t)))
       (fun t ↦ d t + ι.gelfandDual (g t)) 1)
@@ -254,11 +267,11 @@ theorem HasWeakLineDerivOn.exists_ae_norm_le_of_gelfandDual_add
     _ = n t := ht
     _ ≤ C := (le_abs_self _).trans (hC t (Ioo_subset_Icc_self htI))
 
-/-- **The weak derivative of `‖ι u‖²` with a derivative in `L²(a, b; V*) + L¹(a, b; H)`.** In the
-setting of `TauCeti.HasWeakLineDerivOn.exists_ae_norm_le_of_gelfandDual_add`, `‖ι u‖²` has weak
-derivative `2 (d(u) + ⟪g, ι u⟫)` on `(a, b)`. For `g = 0` see
-`TauCeti.HasWeakLineDerivOn.norm_sq_of_gelfandDual`, which holds on open subsets of any
-finite-dimensional space. -/
+/-- *The weak derivative of $`\|\iota u\|^2` with a derivative in $`L^2(a, b; V^*) + L^1(a, b; H)`.*
+In the setting of {name}`TauCeti.HasWeakLineDerivOn.exists_ae_norm_le_of_gelfandDual_add`,
+$`\|\iota u\|^2` has weak derivative $`2 (d(u) + \langle g, \iota u \rangle)` on $`(a, b)`. For
+$`g = 0` see {name}`TauCeti.HasWeakLineDerivOn.norm_sq_of_gelfandDual`, which holds on open subsets
+of any finite-dimensional space. -/
 theorem HasWeakLineDerivOn.norm_sq_of_gelfandDual_add
     (h : HasWeakLineDerivOn volume ⟨Ioo a b, isOpen_Ioo⟩ (fun t ↦ ι.gelfandDual (ι (u t)))
       (fun t ↦ d t + ι.gelfandDual (g t)) 1)
@@ -279,12 +292,12 @@ theorem HasWeakLineDerivOn.norm_sq_of_gelfandDual_add
   · have hN₀ : √(1 + ‖ι (u t)‖ ^ 2) ≠ 0 := by positivity
     simp [← ht, mul_assoc, hN₀]
 
-/-- **Continuity in time with a derivative in `L²(a, b; V*) + L¹(a, b; H)`.** Let
-`ι : V →L[ℝ] H` with `H` a Hilbert space, let `u ∈ L²(a, b; V)`, and suppose that
-`t ↦ ι.gelfandDual (ι (u t))` has weak derivative `d + ι.gelfandDual ∘ g` on `(a, b)` with
-`d ∈ L²(a, b; V*)` and `g ∈ L¹(a, b; H)`. Then `ι ∘ u` agrees almost everywhere on `(a, b)` with a
-function continuous on `[a, b]`. For `g = 0` see
-`TauCeti.HasWeakLineDerivOn.exists_continuousOn_ae_eq_of_gelfandDual`. -/
+/-- *Continuity in time with a derivative in $`L^2(a, b; V^*) + L^1(a, b; H)`.* Let
+{lean}`ι : V →L[ℝ] H` with {lean}`H` a Hilbert space, let $`u \in L^2(a, b; V)`, and suppose that
+{lean}`fun t ↦ ι.gelfandDual (ι (u t))` has weak derivative {lean}`d + ι.gelfandDual ∘ g` on
+$`(a, b)` with $`d \in L^2(a, b; V^*)` and $`g \in L^1(a, b; H)`. Then $`\iota \circ u` agrees
+almost everywhere on $`(a, b)` with a function continuous on $`[a, b]`. For $`g = 0` see
+{forward}`TauCeti.HasWeakLineDerivOn.exists_continuousOn_ae_eq_of_gelfandDual`. -/
 theorem HasWeakLineDerivOn.exists_continuousOn_ae_eq_of_gelfandDual_add
     (h : HasWeakLineDerivOn volume ⟨Ioo a b, isOpen_Ioo⟩ (fun t ↦ ι.gelfandDual (ι (u t)))
       (fun t ↦ d t + ι.gelfandDual (g t)) 1)
@@ -323,11 +336,11 @@ theorem HasWeakLineDerivOn.exists_continuousOn_ae_eq_of_gelfandDual_add
   nlinarith [abs_add_le (d r (u r - u s)) ⟪g r, ι (u r) - ι (u s)⟫_ℝ,
     sq_nonneg (‖d r‖ - (‖u r‖ + ‖u s‖)), sq_nonneg (‖u r‖ - ‖u s‖)]
 
-/-- **The energy identity with a derivative in `L²(a, b; V*) + L¹(a, b; H)`.** In the setting of
-`TauCeti.HasWeakLineDerivOn.exists_continuousOn_ae_eq_of_gelfandDual_add`, let `w` be continuous on
-`[a, b]` and equal to `ι ∘ u` almost everywhere on `(a, b)`. Then for all `s, t ∈ [a, b]`,
-`‖w t‖² - ‖w s‖² = 2 ∫ₛᵗ (d(u) + ⟪g, w⟫)`. For `g = 0` see
-`TauCeti.HasWeakLineDerivOn.norm_sq_sub_norm_sq_eq_of_gelfandDual`. -/
+/-- *The energy identity with a derivative in $`L^2(a, b; V^*) + L^1(a, b; H)`.* In the setting of
+{name}`TauCeti.HasWeakLineDerivOn.exists_continuousOn_ae_eq_of_gelfandDual_add`, let {lean}`w` be
+continuous on $`[a, b]` and equal to $`\iota \circ u` almost everywhere on $`(a, b)`. Then for all
+$`s, t \in [a, b]`, $`\|w(t)\|^2 - \|w(s)\|^2 = 2 \int_s^t (d(u) + \langle g, w \rangle)`. For
+$`g = 0` see {forward}`TauCeti.HasWeakLineDerivOn.norm_sq_sub_norm_sq_eq_of_gelfandDual`. -/
 theorem HasWeakLineDerivOn.norm_sq_sub_norm_sq_eq_of_gelfandDual_add {w : ℝ → H}
     (h : HasWeakLineDerivOn volume ⟨Ioo a b, isOpen_Ioo⟩ (fun t ↦ ι.gelfandDual (ι (u t)))
       (fun t ↦ d t + ι.gelfandDual (g t)) 1)
@@ -348,10 +361,11 @@ theorem HasWeakLineDerivOn.norm_sq_sub_norm_sq_eq_of_gelfandDual_add {w : ℝ �
 
 end Add
 
-/-- **A time-dependent function in a Gelfand triple is continuous into the pivot space.** Let
-`ι : V →L[ℝ] H` with `H` a Hilbert space, let `u ∈ L²(a, b; V)`, and suppose that
-`t ↦ ι.gelfandDual (ι (u t))` has weak derivative `u' ∈ L²(a, b; V*)` on `(a, b)`. Then `ι ∘ u`
-agrees almost everywhere on `(a, b)` with a function continuous on `[a, b]`. -/
+/-- *A time-dependent function in a Gelfand triple is continuous into the pivot space.* Let
+{lean}`ι : V →L[ℝ] H` with {lean}`H` a Hilbert space, let $`u \in L^2(a, b; V)`, and suppose that
+{lean}`fun t ↦ ι.gelfandDual (ι (u t))` has weak derivative $`u' \in L^2(a, b; V^*)` on $`(a, b)`.
+Then $`\iota \circ u` agrees almost everywhere on $`(a, b)` with a function continuous on $`[a, b]`.
+-/
 theorem HasWeakLineDerivOn.exists_continuousOn_ae_eq_of_gelfandDual [CompleteSpace H]
     (h : HasWeakLineDerivOn volume ⟨Ioo a b, isOpen_Ioo⟩ (fun t ↦ ι.gelfandDual (ι (u t))) u' 1)
     (hu : MemLp u 2 (volume.restrict (Ioo a b))) (hu' : MemLp u' 2 (volume.restrict (Ioo a b))) :
@@ -359,10 +373,11 @@ theorem HasWeakLineDerivOn.exists_continuousOn_ae_eq_of_gelfandDual [CompleteSpa
   HasWeakLineDerivOn.exists_continuousOn_ae_eq_of_gelfandDual_add (g := fun _ ↦ 0)
     (by simpa using h) hu hu' integrableOn_zero
 
-/-- **The energy identity in a Gelfand triple.** Let `u ∈ L²(a, b; V)` be such that
-`t ↦ ι.gelfandDual (ι (u t))` has weak derivative `u' ∈ L²(a, b; V*)` on `(a, b)`, and let `w` be
-continuous on `[a, b]` and equal to `ι ∘ u` almost everywhere on `(a, b)`. Then for all
-`s, t ∈ [a, b]`, `‖w t‖² - ‖w s‖² = 2 ∫ₛᵗ u'(r)(u r) dr`. -/
+/-- *The energy identity in a Gelfand triple.* Let $`u \in L^2(a, b; V)` be such that
+{lean}`fun t ↦ ι.gelfandDual (ι (u t))` has weak derivative $`u' \in L^2(a, b; V^*)` on $`(a, b)`,
+and let {lean}`w` be continuous on $`[a, b]` and equal to $`\iota \circ u` almost everywhere on
+$`(a, b)`. Then for all $`s, t \in [a, b]`,
+$`\|w(t)\|^2 - \|w(s)\|^2 = 2 \int_s^t u'(r)(u(r))\, dr`. -/
 theorem HasWeakLineDerivOn.norm_sq_sub_norm_sq_eq_of_gelfandDual
     (h : HasWeakLineDerivOn volume ⟨Ioo a b, isOpen_Ioo⟩ (fun t ↦ ι.gelfandDual (ι (u t))) u' 1)
     (hu : MemLp u 2 (volume.restrict (Ioo a b))) (hu' : MemLp u' 2 (volume.restrict (Ioo a b)))
@@ -376,10 +391,10 @@ theorem HasWeakLineDerivOn.norm_sq_sub_norm_sq_eq_of_gelfandDual
   exact ((h.norm_sq_of_gelfandDual hu hu').integral_eq_sub (hp.const_mul 2) (hw.norm.pow 2)
     (hae.fun_comp fun y ↦ ‖y‖ ^ 2) hs ht).symm
 
-/-- **Integration by parts in a Gelfand triple.** If `u, z ∈ L²(a,b;V)` have dual-valued
-weak time derivatives `u', z' ∈ L²(a,b;V*)`, then their continuous pivot representatives
-`w, q` satisfy `⟪w t, q t⟫ - ⟪w s, q s⟫ = ∫ₛᵗ (u'(z) + z'(u))`, including endpoint times.
-Neither injectivity nor dense range of the pivot map is required. -/
+/-- *Integration by parts in a Gelfand triple.* If $`u, z \in L^2(a,b;V)` have dual-valued weak time
+derivatives $`u', z' \in L^2(a,b;V^*)`, then their continuous pivot representatives $`w, q` satisfy
+$`\langle w(t), q(t) \rangle - \langle w(s), q(s) \rangle = \int_s^t (u'(z) + z'(u))`, including
+endpoint times. Neither injectivity nor dense range of the pivot map is required. -/
 theorem HasWeakLineDerivOn.inner_sub_inner_eq_integral_of_gelfandDual
     (h : HasWeakLineDerivOn volume ⟨Ioo a b, isOpen_Ioo⟩
       (fun t ↦ ι.gelfandDual (ι (u t))) u' 1)
@@ -404,10 +419,11 @@ theorem HasWeakLineDerivOn.inner_sub_inner_eq_integral_of_gelfandDual
     simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.gelfandDual_apply, hr, hzr])
       hs ht).symm
 
-/-- **The `C([a, b]; H)` bound in a Gelfand triple.** Let `a < b`, let `u ∈ L²(a, b; V)` be such
-that `t ↦ ι.gelfandDual (ι (u t))` has weak derivative `u' ∈ L²(a, b; V*)` on `(a, b)`, and let `w`
-be continuous on `[a, b]` and equal to `ι ∘ u` almost everywhere on `(a, b)`. Then at every
-`t ∈ [a, b]`, `‖w t‖² ≤ ⨍_{(a, b)} ‖ι u‖² + 2 ∫_{(a, b)} |u'(u)|`. -/
+/-- *The $`C([a, b]; H)` bound in a Gelfand triple.* Let $`a < b`, let $`u \in L^2(a, b; V)` be such
+that {lean}`fun t ↦ ι.gelfandDual (ι (u t))` has weak derivative $`u' \in L^2(a, b; V^*)` on
+$`(a, b)`, and let {lean}`w` be continuous on $`[a, b]` and equal to $`\iota \circ u` almost
+everywhere on $`(a, b)`. Then at every $`t \in [a, b]`,
+$`\|w(t)\|^2 \le \frac{1}{b - a} \int_{(a, b)} \|\iota u\|^2 + 2 \int_{(a, b)} |u'(u)|`. -/
 theorem HasWeakLineDerivOn.norm_sq_le_of_gelfandDual
     (h : HasWeakLineDerivOn volume ⟨Ioo a b, isOpen_Ioo⟩ (fun t ↦ ι.gelfandDual (ι (u t))) u' 1)
     (hab : a < b) (hu : MemLp u 2 (volume.restrict (Ioo a b)))

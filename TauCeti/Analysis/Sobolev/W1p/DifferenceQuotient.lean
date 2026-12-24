@@ -9,57 +9,65 @@ public import TauCeti.Analysis.Sobolev.W1p.CompactSupport
 public import TauCeti.Analysis.Sobolev.W1p.Translation
 public import TauCeti.MeasureTheory.Function.Lp.Translation
 public import TauCeti.Analysis.Sobolev.W1p.Restriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Difference quotients of `W^{1,p}(Ω)` functions
+# Difference quotients of $`W^{1,p}(\Omega)` functions
 
-For `u ∈ W^{1,p}(Ω)`, `1 ≤ p < ∞`, a direction `v` and a compact `K ⊆ Ω`, the difference
-quotients of `u` are bounded on `K` by the directional derivative of `u`:
+For $`u \in W^{1,p}(\Omega)`, $`1 \le p < \infty`, a direction $`v` and a compact
+$`K \subseteq \Omega`, the difference quotients of $`u` are bounded on $`K` by the directional
+derivative of $`u`:
 
-`‖t⁻¹ (u(· + t v) - u)‖_{Lᵖ(K)} ≤ ‖⟪v, ∇u⟫‖_{Lᵖ(Ω)}`
+$`\|t^{-1} (u(\cdot + t v) - u)\|_{L^p(K)} \le \|\langle v, \nabla u \rangle\|_{L^p(\Omega)}`
 
-as soon as the segments `[x, x + t v]`, `x ∈ K`, stay inside `Ω`, and in particular for all
-sufficiently small `t`. No boundary regularity of `Ω` is needed. This is the half of the
+as soon as the segments $`[x, x + t v]`, $`x \in K`, stay inside $`\Omega`, and in particular for
+all sufficiently small $`t`. No boundary regularity of $`\Omega` is needed. This is the half of the
 difference-quotient characterisation of Sobolev functions that is used, in the difference-quotient
 method, to bound the difference quotients of a weak solution in the energy estimate; the converse
-half is `TauCeti.exists_norm_le_hasWeakLineDerivOn_of_frequently_eLpNorm_inv_mul_sub_le`.
+half is
+{name (scope := "TauCeti.Analysis.Sobolev.DifferenceQuotient")}`TauCeti.exists_norm_le_hasWeakLineDerivOn_of_frequently_eLpNorm_inv_mul_sub_le`.
 
 The bound comes from a local translation estimate,
 
-`‖u(· + h) - u‖_{Lᵖ(K)} ≤ ‖⟪h, ∇u⟫‖_{Lᵖ(T)}`
+$`\|u(\cdot + h) - u\|_{L^p(K)} \le \|\langle h, \nabla u \rangle\|_{L^p(T)}`
 
-whenever the segments `[x, x + h]`, `x ∈ K`, lie in `T ⊆ Ω`. For smooth functions this is
-`ContDiff.eLpNorm_comp_add_sub_le_eLpNorm_fderiv_apply`; it passes to `W^{1,p}(ℝⁿ)` by density of
-the test functions. A general `u ∈ W^{1,p}(Ω)` is first multiplied by a smooth cutoff equal to
-one near the segments and compactly supported in `Ω`, and then extended by zero to the whole
-space; neither operation changes `u` or its gradient near the segments.
+whenever the segments $`[x, x + h]`, $`x \in K`, lie in $`T \subseteq \Omega`. For smooth functions
+this is {name}`ContDiff.eLpNorm_comp_add_sub_le_eLpNorm_fderiv_apply`; it passes to
+$`W^{1,p}(\mathbb{R}^n)` by density of the test functions. A general $`u \in W^{1,p}(\Omega)` is
+first multiplied by a smooth cutoff equal to one near the segments and compactly supported in
+$`\Omega`, and then extended by zero to the whole space; neither operation changes $`u` or its
+gradient near the segments.
 
 ## Main declarations
 
-* `TauCeti.W1p.differenceQuotient`: the local Sobolev difference quotient, whose value and weak
-  gradient are characterized by `_ae` lemmas and whose defining formula is
-  `TauCeti.W1p.differenceQuotient_def`.
-* `TauCeti.W1p.eLpNorm_value_comp_add_sub_le`: the local translation estimate on `W^{1,p}(Ω)`.
-* `TauCeti.W1p.eLpNorm_inv_mul_value_comp_add_smul_sub_le`: the difference-quotient bound.
-* `TauCeti.W1p.eventually_eLpNorm_inv_mul_value_comp_add_smul_sub_le`: the difference-quotient
-  bound for all sufficiently small `t`.
-* `TauCeti.W1p.eLpNorm_inner_gradient_le`: the directional derivative bound
-  `‖⟪v, ∇u⟫‖_p ≤ ‖v‖ ‖∇u‖_p`.
-* `TauCeti.W1p.norm_value_differenceQuotient_le`: on the whole space the bound holds for every
-  step `t`, with no compactness, in the form `‖D^t_v u‖_p ≤ ‖v‖ ‖∇u‖_p`.
-* `TauCeti.W1p.differenceQuotient_mem_w1p0Submodule`,
-  `TauCeti.W1p0.extendByZeroL_eq_differenceQuotient`,
-  `TauCeti.W1p0.norm_value_differenceQuotient_le`: on a domain mapped onto itself by the
-  translation, difference quotients preserve `W^{1,p}_0(Ω)`, commute with extension by zero, and
-  satisfy the whole-space bound.
+* {forward}`TauCeti.W1p.differenceQuotient`: the local Sobolev difference quotient, whose value and
+  weak gradient are characterized by {forward}`TauCeti.W1p.value_differenceQuotient_ae` and
+  {forward}`TauCeti.W1p.gradient_differenceQuotient_ae`, and whose defining formula is
+  {forward}`TauCeti.W1p.differenceQuotient_def`.
+* {forward}`TauCeti.W1p.eLpNorm_value_comp_add_sub_le`: the local translation estimate on
+  $`W^{1,p}(\Omega)`.
+* {forward}`TauCeti.W1p.eLpNorm_inv_mul_value_comp_add_smul_sub_le`: the difference-quotient bound.
+* {forward}`TauCeti.W1p.eventually_eLpNorm_inv_mul_value_comp_add_smul_sub_le`: the
+  difference-quotient bound for all sufficiently small $`t`.
+* {forward}`TauCeti.W1p.eLpNorm_inner_gradient_le`: the directional derivative bound
+  $`\|\langle v, \nabla u \rangle\|_p \le \|v\| \|\nabla u\|_p`.
+* {forward}`TauCeti.W1p.norm_value_differenceQuotient_le`: on the whole space the bound holds for
+  every step $`t`, with no compactness, in the form $`\|D^t_v u\|_p \le \|v\| \|\nabla u\|_p`.
+* {forward}`TauCeti.W1p.differenceQuotient_mem_w1p0Submodule`,
+  {forward}`TauCeti.W1p0.extendByZeroL_eq_differenceQuotient`,
+  {forward}`TauCeti.W1p0.norm_value_differenceQuotient_le`: on a domain mapped onto itself by the
+  translation, difference quotients preserve $`W^{1,p}_0(\Omega)`, commute with extension by zero,
+  and satisfy the whole-space bound.
 
 Translations parallel to the boundary of a half-space map it onto itself, so the last three
 statements are what a difference-quotient argument in tangential directions uses.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, §5.8.2, Theorem 3 (i), and §6.3.2.
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* L. C. Evans, _Partial Differential Equations_, §5.8.2, Theorem 3 (i), and §6.3.2.
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Lemma 7.23.
 -/
 
@@ -78,17 +86,18 @@ variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpa
 
 /-! ### Local difference quotients -/
 
-/-- **The local Sobolev difference quotient.** For `V ⊆ Ω` and `V + t • w ⊆ Ω`, this is the
-element of `W^{1,p}(V)` represented by `x ↦ t⁻¹ (u (x + t • w) - u x)`.
+/-- *The local Sobolev difference quotient.* For $`V \subseteq \Omega` and
+$`V + t \cdot w \subseteq \Omega`, this is the element of $`W^{1,p}(V)` represented by
+$`x \mapsto t^{-1} (u (x + t \cdot w) - u x)`.
 
-No assumption `t ≠ 0` is needed for the definition: at `t = 0` both the value and gradient are
-zero. Applications approximating a derivative impose `t ≠ 0` through their estimates. -/
+No assumption $`t \ne 0` is needed for the definition: at $`t = 0` both the value and gradient are
+zero. Applications approximating a derivative impose $`t \ne 0` through their estimates. -/
 def W1p.differenceQuotient {Omega V : Opens E} (hV : V ≤ Omega) (w : E) (t : ℝ)
     (hVO : MapsTo (· + t • w) V Omega) (u : W1p mu Omega p) : W1p mu V p :=
   t⁻¹ • (W1p.translate hVO u - W1p.restrictL hV u)
 
 /-- The local Sobolev difference quotient as a scaled difference of a translate and a
-restriction. The body of `TauCeti.W1p.differenceQuotient` is not exposed to importing modules,
+restriction. The body of {name}`TauCeti.W1p.differenceQuotient` is not exposed to importing modules,
 so this is how downstream files unfold it. -/
 theorem W1p.differenceQuotient_def {Omega V : Opens E} (hV : V ≤ Omega) (w : E) (t : ℝ)
     (hVO : MapsTo (· + t • w) V Omega) (u : W1p mu Omega p) :
@@ -130,9 +139,9 @@ theorem W1p.gradient_differenceQuotient_ae {Omega V : Opens E} (hV : V ≤ Omega
 
 /-! ### Difference-quotient estimates -/
 
-/-- **The local translation estimate for a test function**, as an element of `W^{1,p}(ℝⁿ)`: the
-smooth estimate `ContDiff.eLpNorm_comp_add_sub_le_eLpNorm_fderiv_apply` for the value and the
-weak gradient of its jet. -/
+/-- *The local translation estimate for a test function*, as an element of $`W^{1,p}(\mathbb{R}^n)`:
+the smooth estimate {name}`ContDiff.eLpNorm_comp_add_sub_le_eLpNorm_fderiv_apply` for the value and
+the weak gradient of its jet. -/
 private theorem eLpNorm_value_ofTestFunctionₗ_comp_add_sub_le (phi : 𝓓((⊤ : Opens E), ℝ)) (h : E)
     {K T : Set E} (hT : MeasurableSet T) (hKT : ∀ x ∈ K, ∀ t ∈ Icc (0 : ℝ) 1, x + t • h ∈ T) :
     eLpNorm (fun x ↦ W1p.value (W1p.ofTestFunctionₗ mu ⊤ p phi) (x + h) -
@@ -165,12 +174,12 @@ private theorem eLpNorm_value_ofTestFunctionₗ_comp_add_sub_le (phi : 𝓓((⊤
   have hphi : ContDiff ℝ 1 (phi : E → ℝ) := phi.contDiff.of_le (by simp)
   exact hphi.eLpNorm_comp_add_sub_le_eLpNorm_fderiv_apply Fact.out h hT hKT
 
-/-- **The local translation estimate on `W^{1,p}(ℝⁿ)`.** If `T` is measurable and every segment
-`[x, x + h]` with `x ∈ K` lies in `T`, then
+/-- *The local translation estimate on $`W^{1,p}(\mathbb{R}^n)`.* If {lean}`T` is measurable and
+every segment $`[x, x + h]` with $`x \in K` lies in {lean}`T`, then
 
-`‖w(· + h) - w‖_{Lᵖ(K)} ≤ ‖⟪h, ∇w⟫‖_{Lᵖ(T)}`.
+$`\|w(\cdot + h) - w\|_{L^p(K)} \le \|\langle h, \nabla w \rangle\|_{L^p(T)}`.
 
-This holds for `1 ≤ p < ∞`; neither `K` nor `T` needs to be compact. -/
+This holds for $`1 \le p < \infty`; neither {lean}`K` nor {lean}`T` needs to be compact. -/
 theorem W1p.eLpNorm_value_comp_add_sub_le_of_top (hp : p ≠ ∞) (w : W1p mu ⊤ p) (h : E)
     {K T : Set E} (hT : MeasurableSet T) (hKT : ∀ x ∈ K, ∀ t ∈ Icc (0 : ℝ) 1, x + t • h ∈ T) :
     eLpNorm (fun x ↦ W1p.value w (x + h) - W1p.value w x) p (mu.restrict K)
@@ -216,12 +225,14 @@ theorem W1p.eLpNorm_value_comp_add_sub_le_of_top (hp : p ≠ ∞) (w : W1p mu �
   refine w1p0Submodule_subset_of_isClosed hclosed (fun phi ↦ ?_) (W1p.mem_w1p0Submodule_top hp w)
   exact eLpNorm_value_ofTestFunctionₗ_comp_add_sub_le phi h hT hKT
 
-/-- **The local translation estimate on `W^{1,p}(Ω)`.** Let `u ∈ W^{1,p}(Ω)`, `1 ≤ p < ∞`, and
-let `K` be compact. If every segment `[x, x + h]` with `x ∈ K` lies in a set `T ⊆ Ω`, then
+/-- *The local translation estimate on $`W^{1,p}(\Omega)`.* Let $`u \in W^{1,p}(\Omega)`,
+$`1 \le p < \infty`, and let {lean}`K` be compact. If every segment $`[x, x + h]` with $`x \in K`
+lies in a set $`T \subseteq \Omega`, then
 
-`‖u(· + h) - u‖_{Lᵖ(K)} ≤ ‖⟪h, ∇u⟫‖_{Lᵖ(T)}`.
+$`\|u(\cdot + h) - u\|_{L^p(K)} \le \|\langle h, \nabla u \rangle\|_{L^p(T)}`.
 
-No boundary regularity of `Ω` is needed: the estimate only sees `u` near the segments. -/
+No boundary regularity of $`\Omega` is needed: the estimate only sees {lean}`u` near the segments.
+-/
 theorem W1p.eLpNorm_value_comp_add_sub_le (hp : p ≠ ∞) (u : W1p mu Omega p) (h : E)
     {K T : Set E} (hK : IsCompact K) (hTO : T ⊆ Omega)
     (hKT : ∀ x ∈ K, ∀ t ∈ Icc (0 : ℝ) 1, x + t • h ∈ T) :
@@ -262,13 +273,13 @@ theorem W1p.eLpNorm_value_comp_add_sub_le (hp : p ≠ ∞) (u : W1p mu Omega p) 
     _ ≤ eLpNorm (fun x ↦ ⟪h, W1p.gradient u x⟫_ℝ) p (mu.restrict T) :=
       eLpNorm_mono_measure _ (Measure.restrict_mono hST le_rfl)
 
-/-- **Difference quotients of a `W^{1,p}(Ω)` function are bounded by its directional
-derivative.** Let `u ∈ W^{1,p}(Ω)`, `1 ≤ p < ∞`, and let `K` be compact. If every segment
-`[x, x + t v]` with `x ∈ K` lies in a set `T ⊆ Ω`, then
+/-- *Difference quotients of a $`W^{1,p}(\Omega)` function are bounded by its directional
+derivative.* Let $`u \in W^{1,p}(\Omega)`, $`1 \le p < \infty`, and let {lean}`K` be compact. If
+every segment $`[x, x + t v]` with $`x \in K` lies in a set $`T \subseteq \Omega`, then
 
-`‖t⁻¹ (u(· + t v) - u)‖_{Lᵖ(K)} ≤ ‖⟪v, ∇u⟫‖_{Lᵖ(T)}`.
+$`\|t^{-1} (u(\cdot + t v) - u)\|_{L^p(K)} \le \|\langle v, \nabla u \rangle\|_{L^p(T)}`.
 
-For `t = 0` the left-hand side is zero. -/
+For $`t = 0` the left-hand side is zero. -/
 theorem W1p.eLpNorm_inv_mul_value_comp_add_smul_sub_le (hp : p ≠ ∞) (u : W1p mu Omega p)
     (v : E) (t : ℝ) {K T : Set E} (hK : IsCompact K) (hTO : T ⊆ Omega)
     (hKT : ∀ x ∈ K, ∀ s ∈ Icc (0 : ℝ) 1, x + s • t • v ∈ T) :
@@ -288,10 +299,10 @@ theorem W1p.eLpNorm_inv_mul_value_comp_add_smul_sub_le (hp : p ≠ ∞) (u : W1p
     _ = eLpNorm (fun x ↦ ⟪v, W1p.gradient u x⟫_ℝ) p (mu.restrict T) := by
         rw [← mul_assoc, ← eNorm_mul, inv_mul_cancel₀ ht, eNorm_one, one_mul]
 
-/-- **Uniform bound on difference quotients near a compact set.** Let `u ∈ W^{1,p}(Ω)`,
-`1 ≤ p < ∞`, and let `K ⊆ Ω` be compact. Then for all sufficiently small `t`,
+/-- *Uniform bound on difference quotients near a compact set.* Let $`u \in W^{1,p}(\Omega)`,
+$`1 \le p < \infty`, and let $`K \subseteq \Omega` be compact. Then for all sufficiently small $`t`,
 
-`‖t⁻¹ (u(· + t v) - u)‖_{Lᵖ(K)} ≤ ‖⟪v, ∇u⟫‖_{Lᵖ(Ω)}`. -/
+$`\|t^{-1} (u(\cdot + t v) - u)\|_{L^p(K)} \le \|\langle v, \nabla u \rangle\|_{L^p(\Omega)}`. -/
 theorem W1p.eventually_eLpNorm_inv_mul_value_comp_add_smul_sub_le (hp : p ≠ ∞)
     (u : W1p mu Omega p) (v : E) {K : Set E} (hK : IsCompact K) (hKO : K ⊆ Omega) :
     ∀ᶠ t in 𝓝 (0 : ℝ),
@@ -309,8 +320,8 @@ theorem W1p.eventually_eLpNorm_inv_mul_value_comp_add_smul_sub_le (hp : p ≠ �
   exact (mul_le_of_le_one_left (norm_nonneg _) hs.2).trans ht
 
 omit [FiniteDimensional ℝ E] in
-/-- The `Lᵖ` norm of the directional derivative `⟪v, ∇u⟫` of `u ∈ W^{1,p}(Ω)` is at most
-`‖v‖ ‖∇u‖_{Lᵖ(Ω)}`. -/
+/-- The $`L^p` norm of the directional derivative $`\langle v, \nabla u \rangle` of
+$`u \in W^{1,p}(\Omega)` is at most $`\|v\| \|\nabla u\|_{L^p(\Omega)}`. -/
 theorem W1p.eLpNorm_inner_gradient_le (v : E) (u : W1p mu Omega p) :
     eLpNorm (fun x ↦ ⟪v, W1p.gradient u x⟫_ℝ) p (mu.restrict Omega)
       ≤ ‖v‖ₑ * ‖W1p.gradient u‖ₑ := by
@@ -322,12 +333,12 @@ theorem W1p.eLpNorm_inner_gradient_le (v : E) (u : W1p mu Omega p) :
             exact abs_real_inner_le_norm v _)
     _ = ‖v‖ₑ * ‖W1p.gradient u‖ₑ := by rw [eLpNorm_const_smul, eNorm_norm, Lp.eNorm_def]
 
-/-- **The whole-space difference-quotient bound.** On `Ω = ⊤` no compactness is needed: the
-`Lᵖ` norm of the difference quotient of `u ∈ W^{1,p}(ℝⁿ)` in the direction `v` is at most
-`‖v‖ ‖∇u‖_p`, uniformly in the step `t`. This is the form of
-`TauCeti.W1p.eLpNorm_inv_mul_value_comp_add_smul_sub_le` that a difference-quotient argument on
-the whole space consumes, stated for the bundled quotient
-`TauCeti.W1p.differenceQuotient`. -/
+/-- *The whole-space difference-quotient bound.* On $`\Omega = \top` no compactness is needed: the
+$`L^p` norm of the difference quotient of $`u \in W^{1,p}(\mathbb{R}^n)` in the direction {lean}`v`
+is at most $`\|v\| \|\nabla u\|_p`, uniformly in the step {lean}`t`. This is the form of
+{name}`TauCeti.W1p.eLpNorm_inv_mul_value_comp_add_smul_sub_le` that a difference-quotient argument
+on the whole space consumes, stated for the bundled quotient {name}`TauCeti.W1p.differenceQuotient`.
+-/
 theorem W1p.norm_value_differenceQuotient_le (hp : p ≠ ∞) (v : E) (t : ℝ) (u : W1p mu ⊤ p) :
     ‖W1p.value (W1p.differenceQuotient le_rfl v t (Set.mapsTo_univ (· + t • v) _) u)‖
       ≤ ‖v‖ * ‖W1p.gradient u‖ := by
@@ -369,9 +380,9 @@ theorem W1p.norm_value_differenceQuotient_le (hp : p ≠ ∞) (v : E) (t : ℝ) 
 
 /-! ### Domains mapped onto themselves by the translation -/
 
-/-- **Difference quotients preserve zero boundary values.** If translation by `t • w` maps `Ω`
-onto itself, then the difference quotient of `u ∈ W^{1,p}_0(Ω)` in the direction `w`
-with step `t` lies in `W^{1,p}_0(Ω)`. -/
+/-- *Difference quotients preserve zero boundary values.* If translation by $`t \cdot w` maps
+$`\Omega` onto itself, then the difference quotient of $`u \in W^{1,p}_0(\Omega)` in the direction
+{lean}`w` with step {lean}`t` lies in $`W^{1,p}_0(\Omega)`. -/
 theorem W1p.differenceQuotient_mem_w1p0Submodule {w : E} {t : ℝ}
     (hVO : MapsTo (· + t • w) Omega Omega) (hΩ : ∀ x, x + t • w ∈ Omega → x ∈ Omega)
     {u : W1p mu Omega p} (hu : u ∈ w1p0Submodule mu Omega p) :
@@ -380,10 +391,10 @@ theorem W1p.differenceQuotient_mem_w1p0Submodule {w : E} {t : ℝ}
   exact (w1p0Submodule mu Omega p).toSubmodule.smul_mem _
     (sub_mem (W1p.translate_mem_w1p0Submodule hVO hΩ hu) hu)
 
-/-- **Difference quotients commute with extension by zero.** Let translation by `t • w` map `Ω`
-onto itself and `p < ∞`. If `g ∈ W^{1,p}_0(Ω)` is the difference quotient of `u ∈ W^{1,p}_0(Ω)`
-in the direction `w` with step `t`, then the zero-extension of `g` to the whole space is the
-difference quotient of the zero-extension of `u`. -/
+/-- *Difference quotients commute with extension by zero.* Let translation by $`t \cdot w` map
+$`\Omega` onto itself and $`p < \infty`. If $`g \in W^{1,p}_0(\Omega)` is the difference quotient of
+$`u \in W^{1,p}_0(\Omega)` in the direction {lean}`w` with step {lean}`t`, then the zero-extension
+of {lean}`g` to the whole space is the difference quotient of the zero-extension of {lean}`u`. -/
 theorem W1p0.extendByZeroL_eq_differenceQuotient {w : E} {t : ℝ}
     (hVO : MapsTo (· + t • w) Omega Omega) (hΩ : ∀ x, x + t • w ∈ Omega → x ∈ Omega)
     {u g : W1p0 mu Omega p}
@@ -414,9 +425,10 @@ theorem W1p0.extendByZeroL_eq_differenceQuotient {w : E} {t : ℝ}
   · rw [indicator_of_notMem hx, indicator_of_notMem hx,
       indicator_of_notMem (mt (hΩ x) hx), sub_zero, mul_zero]
 
-/-- **The difference-quotient bound for zero boundary values.** If translation by `t • w` maps
-`Ω` onto itself and `p < ∞`, the difference quotient of `u ∈ W^{1,p}_0(Ω)` satisfies
-`‖D^t_w u‖_p ≤ ‖w‖ ‖∇u‖_p`, with no compactness and uniformly in `t`, as on the whole space. -/
+/-- *The difference-quotient bound for zero boundary values.* If translation by $`t \cdot w` maps
+$`\Omega` onto itself and $`p < \infty`, the difference quotient of $`u \in W^{1,p}_0(\Omega)`
+satisfies $`\|D^t_w u\|_p \le \|w\| \|\nabla u\|_p`, with no compactness and uniformly in {lean}`t`,
+as on the whole space. -/
 theorem W1p0.norm_value_differenceQuotient_le (hp : p ≠ ∞) {w : E} {t : ℝ}
     (hVO : MapsTo (· + t • w) Omega Omega) (hΩ : ∀ x, x + t • w ∈ Omega → x ∈ Omega)
     (u : W1p0 mu Omega p) :

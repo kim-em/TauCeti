@@ -7,36 +7,41 @@ module
 
 public import TauCeti.Analysis.Complex.ReImTopology
 public import TauCeti.Analysis.Sobolev.Wkp.ShiftedMollification
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Approximation up to the real axis in `W^{k,p}` of an upper half, for compact support in `Ω`
+# Approximation up to the real axis in $`W^{k,p}` of an upper half, for compact support in $`\Omega`
 
-Let `Ω ⊆ ℂ` be open and let `Ω⁺ = Ω ∩ {0 < im}` be its upper half
-(`TopologicalSpace.Opens.upperHalf`). For a half-disc chart of a surface with boundary, `Ω⁺` is the
-interior of the chart image and the real axis is the boundary. This file shows that an element of
-`W^{k,p}(Ω⁺)` vanishing off a compact subset `K` of `Ω`, which may meet the real axis, is a limit
-in `W^{k,p}(Ω⁺)` of restrictions of test functions on the whole plane, for every order `k` and
-`1 ≤ p < ∞` (`TauCeti.Wkp.mem_closure_range_restrictL_ofTestFunctionₗ_top_upperHalf`). So such
-an element is approximated by functions smooth up to the real axis. The support condition cannot
-be dropped: the rest of the boundary of `Ω⁺` can be irregular, for instance a slit, and near it a
-general element of `W^{k,p}(Ω⁺)` need not be approximable by functions smooth on the plane.
+Let $`\Omega \subseteq \mathbb{C}` be open and let
+$`\Omega^+ = \Omega \cap \{0 < \operatorname{im}\}` be its upper half
+({name}`TopologicalSpace.Opens.upperHalf`). For a half-disc chart of a surface with boundary,
+$`\Omega^+` is the interior of the chart image and the real axis is the boundary. This file shows
+that an element of $`W^{k,p}(\Omega^+)` vanishing off a compact subset $`K` of $`\Omega`, which may
+meet the real axis, is a limit in $`W^{k,p}(\Omega^+)` of restrictions of test functions on the
+whole plane, for every order $`k` and $`1 \le p < \infty`
+({forward}`TauCeti.Wkp.mem_closure_range_restrictL_ofTestFunctionₗ_top_upperHalf`). So such an
+element is approximated by functions smooth up to the real axis. The support condition cannot be
+dropped: the rest of the boundary of $`\Omega^+` can be irregular, for instance a slit, and near it
+a general element of $`W^{k,p}(\Omega^+)` need not be approximable by functions smooth on the plane.
 
 The argument is the shifted mollification
-`TauCeti.Wkp.mem_closure_range_restrictL_ofTestFunctionₗ_top_of_shift`: translate by `2 r i`
-upwards and mollify at radius `r`. A ball of radius `r` about a point `z + 2 r i` with `z ∈ Ω⁺`
-lies in the open upper half-plane, and when it meets `K` it lies within `2 r` of `K`, so in `Ω` once
-`2 r` is below the distance from `K` to the complement of `Ω`.
+{name}`TauCeti.Wkp.mem_closure_range_restrictL_ofTestFunctionₗ_top_of_shift`: translate by $`2 r i`
+upwards and mollify at radius $`r`. A ball of radius $`r` about a point $`z + 2 r i` with
+$`z \in \Omega^+` lies in the open upper half-plane, and when it meets $`K` it lies within $`2 r` of
+$`K`, so in $`\Omega` once $`2 r` is below the distance from $`K` to the complement of $`\Omega`.
 
 ## Main declarations
 
-* `TauCeti.Wkp.mem_closure_range_restrictL_ofTestFunctionₗ_top_upperHalf`: density of
-  restrictions of test functions among the elements of `W^{k,p}(Ω⁺)` vanishing off a compact
-  subset of `Ω`.
+* {forward}`TauCeti.Wkp.mem_closure_range_restrictL_ofTestFunctionₗ_top_upperHalf`: density of
+  restrictions of test functions among the elements of $`W^{k,p}(\Omega^+)` vanishing off a compact
+  subset of $`\Omega`.
 
 ## References
 
-* R. A. Adams, J. J. F. Fournier, *Sobolev Spaces*, 2nd ed., Theorem 3.22.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* R. A. Adams, J. J. F. Fournier, _Sobolev Spaces_, 2nd ed., Theorem 3.22.
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.1.
 -/
 
@@ -51,9 +56,11 @@ open scoped Distributions ENNReal Topology
 
 variable {p : ℝ≥0∞} [Fact (1 ≤ p)] {Ω : Opens ℂ}
 
-/-- **Density up to the real axis.** Let `Ω ⊆ ℂ` be open, `K ⊆ Ω` compact, `1 ≤ p < ∞` and `k` an
-order. An element of `W^{k,p}` of the upper half `Ω ∩ {0 < im}` vanishing off `K` is a limit of
-restrictions of test functions on the whole plane. The set `K` may meet the real axis. -/
+/-- *Density up to the real axis.* Let $`\Omega \subseteq \mathbb{C}` be open, $`K \subseteq \Omega`
+compact, $`1 \le p < \infty` and {lean}`k` an order. An element of $`W^{k,p}` of the upper half
+{lean}`Ω.upperHalf`, that is $`\Omega \cap \{0 < \operatorname{im}\}` vanishing off {lean}`K` is a
+limit of restrictions of test functions on the whole plane. The set {lean}`K` may meet the real
+axis. -/
 theorem mem_closure_range_restrictL_ofTestFunctionₗ_top_upperHalf (hp : p ≠ ∞) {K : Set ℂ}
     (hK : IsCompact K) (hKΩ : K ⊆ Ω) (k : ℕ) (u : Wkp volume Ω.upperHalf p k)
     (hu : ∀ᵐ z ∂volume.restrict (Ω.upperHalf : Set ℂ), z ∉ K → value k u z = 0) :

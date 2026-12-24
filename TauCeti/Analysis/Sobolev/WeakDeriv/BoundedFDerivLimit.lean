@@ -14,19 +14,20 @@ import TauCeti.Analysis.Sobolev.WeakDeriv.Lipschitz
 import TauCeti.MeasureTheory.Function.Lp.DominatedConvergence
 import TauCeti.Topology.MetricSpace.Holder
 
+set_option doc.verso true
+
 /-!
 # Identification of almost-everywhere limits of bounded derivatives
 
-For uniformly Lipschitz maps on an open set, the
-almost-everywhere limit of derivatives in a fixed direction is the directional
-derivative of the pointwise limit. Applying this to the vectors of a finite basis
-identifies the full Fréchet derivative. On a finite-measure open set, both derivative errors
-tend to zero in every finite `eLpNorm`. The directional result applies to the time derivative
-in limits of rescaled reduced-length functions.
+For uniformly Lipschitz maps on an open set, the almost-everywhere limit of derivatives in a fixed
+direction is the directional derivative of the pointwise limit. Applying this to the vectors of a
+finite basis identifies the full Fréchet derivative. On a finite-measure open set, both derivative
+errors tend to zero in every finite {name (full := MeasureTheory.eLpNorm)}`eLpNorm`. The directional
+result applies to the time derivative in limits of rescaled reduced-length functions.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Claim 9.22.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Claim 9.22.
 * [LeanEval submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture)
 -/
@@ -129,7 +130,7 @@ theorem ae_fderiv_eq_of_lipschitzOnWith_tendsto
 
 /-- On a finite-measure open set, a uniform Lipschitz bound and almost-everywhere derivative
 convergence imply convergence to the derivative of the pointwise limit in every finite
-`eLpNorm`. -/
+{name}`eLpNorm`. -/
 theorem tendsto_eLpNorm_fderiv_sub_of_lipschitzOnWith
     [IsFiniteMeasure (μ.restrict Ω)] {u : ℕ → E → F} {v : E → F}
     {A : E → E →L[ℝ] F} {L : ℝ≥0}
@@ -148,7 +149,7 @@ theorem tendsto_eLpNorm_fderiv_sub_of_lipschitzOnWith
 
 /-- On a finite-measure open set, a uniform Lipschitz bound and almost-everywhere convergence of
 the derivatives in a fixed direction give convergence of that directional error in every
-finite `eLpNorm`. -/
+finite {name}`eLpNorm`. -/
 theorem tendsto_eLpNorm_fderiv_apply_sub_of_lipschitzOnWith
     [IsFiniteMeasure (μ.restrict Ω)] {u : ℕ → E → F} {v : E → F}
     {A : E → F} {L : ℝ≥0}

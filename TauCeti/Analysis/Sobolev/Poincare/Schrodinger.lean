@@ -15,64 +15,69 @@ import TauCeti.Analysis.InnerProductSpace.Laplacian.Basic
 import TauCeti.Analysis.Sobolev.W1p.Density
 import TauCeti.Analysis.Sobolev.WeakDeriv.Laplacian
 import TauCeti.MeasureTheory.Function.Lp.BilinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A Poincaré inequality for Schrödinger forms with a potential positive off a set of finite measure
 
-On the whole of a finite-dimensional space no Poincaré inequality `‖u‖₂ ≤ C ‖Du‖₂` holds
-(`TauCeti.not_exists_eLpNorm_le_const_mul_eLpNorm_fderiv`). A nonnegative potential `P` that is
-bounded below by a constant `a > 0` outside a set `B` of finite measure restores it: there is
-`c > 0` with
+On the whole of a finite-dimensional space no Poincaré inequality $`\|u\|_2 \le C \|Du\|_2` holds
+({name (scope := "TauCeti.Analysis.Sobolev.Poincare.WholeSpace")}`TauCeti.not_exists_eLpNorm_le_const_mul_eLpNorm_fderiv`).
+A nonnegative potential $`P` that is bounded below by a constant $`a > 0` outside a set $`B` of
+finite measure restores it: there is $`c > 0` with
 
-`c ∫ ‖u‖² ≤ ∫ ‖Du‖² + ∫ P ‖u‖²`
+$`c \int \|u\|^2 \le \int \|Du\|^2 + \int P \|u\|^2`
 
-for every compactly supported `C¹` map `u`. In other words the quadratic form of the
-Schrödinger operator `-Δ + P` is bounded below by `c` times the squared `L²` norm, so `-Δ + P` has a
-spectral gap, although `P` may vanish on `B`. The constant depends on `P` only through `a` and an
-upper bound for the measure of `B`
-(`exists_pos_forall_mul_integral_norm_sq_le_integral_norm_fderiv_sq_add_integral_mul_norm_sq`).
-In particular it does not depend on where `B` lies: `B` may be a union of finitely many discs of
-a fixed radius around arbitrary centres, for instance around the zeros of a field, and the bound is
-uniform as the centres move apart. A ball of radius `R` is the special case where the constant
-depends only on `a` and `R`.
+for every compactly supported $`C^1` map $`u`. In other words the quadratic form of the Schrödinger
+operator $`-\Delta + P` is bounded below by $`c` times the squared $`L^2` norm, so $`-\Delta + P`
+has a spectral gap, although $`P` may vanish on $`B`. The constant depends on $`P` only through $`a`
+and an upper bound for the measure of $`B`
+({forward (full := TauCeti.exists_pos_forall_mul_integral_norm_sq_le_integral_norm_fderiv_sq_add_integral_mul_norm_sq)}`exists_pos_forall_mul_integral_norm_sq_le_integral_norm_fderiv_sq_add_integral_mul_norm_sq`).
+In particular it does not depend on where $`B` lies: $`B` may be a union of finitely many discs of a
+fixed radius around arbitrary centres, for instance around the zeros of a field, and the bound is
+uniform as the centres move apart. A ball of radius $`R` is the special case where the constant
+depends only on $`a` and $`R`.
 
-The proof tiles the space by the lattice translates of a parallelepiped `T` of measure at least
-twice the bound on `μ(B)`. On every tile `Ω`, the part `S` of `Ω` off `B` carries at least half
-of its measure, so the Poincaré–Wirtinger inequality with the mean taken over `S` controls the
-deviation of `u` from that mean by `Du`, and the mean itself by the integral of `‖u‖²` over `S`,
-hence by the potential term (`TauCeti.setIntegral_norm_sq_le_of_convex`). The resulting
-inequality on a tile (`TauCeti.mul_setIntegral_norm_sq_le_of_convex`) has constants depending only
-on `a`, the measure of the tile and its diameter, which are the same for all tiles, and summing
-over the tiles gives the inequality on the whole space.
+The proof tiles the space by the lattice translates of a parallelepiped $`T` of measure at least
+twice the bound on $`\mu(B)`. On every tile $`\Omega`, the part $`S` of $`\Omega` off $`B` carries
+at least half of its measure, so the Poincaré–Wirtinger inequality with the mean taken over $`S`
+controls the deviation of $`u` from that mean by $`Du`, and the mean itself by the integral of
+$`\|u\|^2` over $`S`, hence by the potential term
+({name}`TauCeti.setIntegral_norm_sq_le_of_convex`). The resulting inequality on a tile
+({forward}`TauCeti.mul_setIntegral_norm_sq_le_of_convex`) has constants depending only on $`a`, the
+measure of the tile and its diameter, which are the same for all tiles, and summing over the tiles
+gives the inequality on the whole space.
 
-Such an estimate makes `L L*` coercive for a first-order operator `L` whose Weitzenböck formula
+Such an estimate makes $`L L^*` coercive for a first-order operator $`L` whose Weitzenböck formula
 has a potential of this kind.
 
-For an essentially bounded potential `P` on an inner product space, the inequality extends by
-density of test functions (`TauCeti.W1p.denseRange_ofTestFunctionₗ_top`) to the bounded
-Schrödinger form `TauCeti.schrodingerForm`, `(u, v) ↦ ∫ ⟪∇u, ∇v⟫ + ∫ P u v`, on all of
-`H¹(E) = W^{1,2}(E)`, which is then coercive.
+For an essentially bounded potential $`P` on an inner product space, the inequality extends by
+density of test functions ({name}`TauCeti.W1p.denseRange_ofTestFunctionₗ_top`) to the bounded
+Schrödinger form {forward}`TauCeti.schrodingerForm`,
+$`(u, v) \mapsto \int \langle \nabla u, \nabla v \rangle + \int P u v`, on all of
+$`H^1(E) = W^{1,2}(E)`, which is then coercive.
 
 ## Main results
 
-* `TauCeti.mul_setIntegral_norm_sq_le_of_convex`: the inequality on a bounded convex set, at
-  least half of which lies off `B`.
-* `exists_pos_forall_mul_integral_norm_sq_le_integral_norm_fderiv_sq_add_integral_mul_norm_sq`:
-  the inequality above, with a constant depending only on `a` and the bound on `μ(B)`.
-* `TauCeti.exists_pos_mul_integral_norm_sq_le_integral_norm_fderiv_sq_add_integral_mul_norm_sq`:
-  the case where `B` is a ball.
-* `TauCeti.schrodingerForm`: the Schrödinger form of a bounded potential as a continuous
-  bilinear form on `H¹(E)`.
-* `TauCeti.integral_value_mul_eq_schrodingerForm`: testing `u ∈ H¹(E)` against `-Δφ + P φ` for
-  a test function `φ` is the Schrödinger form of `u` and `φ`, the link with the weak formulation
-  of `-Δh + P h = g`.
-* `TauCeti.exists_pos_mul_norm_sq_le_norm_gradient_sq_add_integral_mul_value_sq`: the inequality
-  on `H¹(E)`, `c ‖u‖²_{H¹} ≤ ‖∇u‖₂² + ∫ P u²`.
-* `TauCeti.isCoercive_schrodingerForm`: the Schrödinger form is coercive on `H¹(E)`.
+* {forward}`TauCeti.mul_setIntegral_norm_sq_le_of_convex`: the inequality on a bounded convex set,
+  at least half of which lies off $`B`.
+* {forward (full := TauCeti.exists_pos_forall_mul_integral_norm_sq_le_integral_norm_fderiv_sq_add_integral_mul_norm_sq)}`exists_pos_forall_mul_integral_norm_sq_le_integral_norm_fderiv_sq_add_integral_mul_norm_sq`:
+  the inequality above, with a constant depending only on $`a` and the bound on $`\mu(B)`.
+* {forward}`TauCeti.exists_pos_mul_integral_norm_sq_le_integral_norm_fderiv_sq_add_integral_mul_norm_sq`:
+  the case where $`B` is a ball.
+* {forward}`TauCeti.schrodingerForm`: the Schrödinger form of a bounded potential as a continuous
+  bilinear form on $`H^1(E)`.
+* {forward}`TauCeti.integral_value_mul_eq_schrodingerForm`: testing $`u \in H^1(E)` against
+  $`-\Delta \varphi + P \varphi` for a test function $`\varphi` is the Schrödinger form of $`u` and
+  $`\varphi`, the link with the weak formulation of $`-\Delta h + P h = g`.
+* {forward}`TauCeti.exists_pos_mul_norm_sq_le_norm_gradient_sq_add_integral_mul_value_sq`: the
+  inequality on $`H^1(E)`, $`c \|u\|_{H^1}^2 \le \|\nabla u\|_2^2 + \int P u^2`.
+* {forward}`TauCeti.isCoercive_schrodingerForm`: the Schrödinger form is coercive on $`H^1(E)`.
 
 ## References
 
-* D. Gilbarg and N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg and N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Lemma 7.16 (the Poincaré–Wirtinger inequality used inside the ball).
 -/
 
@@ -91,15 +96,17 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   {μ : Measure E} [μ.IsAddHaarMeasure]
 
 omit [Nontrivial E] in
-/-- **A Schrödinger–Poincaré inequality on a convex set.** Let `Ω` be a bounded convex set of
-positive measure, and let `P` be almost everywhere nonnegative and almost everywhere at least
-`a > 0` outside a set `B` of at most half the measure of `Ω`. Then, with
-`K = 10 (2 μ(B(0, 1)) (diam Ω) ^ (n + 1) / μ(Ω)) ^ 2`, where `n` is the dimension of `E`,
+/-- *A Schrödinger–Poincaré inequality on a convex set.* Let {lean}`Ω` be a bounded convex set of
+positive measure, and let {lean}`P` be almost everywhere nonnegative and almost everywhere at least
+$`a > 0` outside a set {lean}`B` of at most half the measure of {lean}`Ω`. Then, with
+$`K = 10 (2 \mu(B(0, 1)) (\operatorname{diam} \Omega)^{n + 1} / \mu(\Omega))^2`, where $`n` is the
+dimension of {lean}`E`,
 
-`a ∫_Ω ‖u‖² ≤ a K ∫_Ω ‖Du‖² + 8 ∫_Ω P ‖u‖²`
+$`a \int_\Omega \|u\|^2 \le a K \int_\Omega \|Du\|^2 + 8 \int_\Omega P \|u\|^2`
 
-for every `C¹` map `u` with `P ‖u‖²` integrable on `Ω`. The constants depend on `Ω` only through its
-measure and diameter, and on `B` only through the bound on its measure. -/
+for every $`C^1` map {lean}`u` with $`P \|u\|^2` integrable on {lean}`Ω`. The constants depend on
+{lean}`Ω` only through its measure and diameter, and on {lean}`B` only through the bound on its
+measure. -/
 theorem mul_setIntegral_norm_sq_le_of_convex {P : E → ℝ} {B Ω : Set E} {a : ℝ} (ha : 0 < a)
     (hΩc : Convex ℝ Ω) (hΩb : Bornology.IsBounded Ω) (hΩ₀ : μ Ω ≠ 0) (hB : 2 * μ B ≤ μ Ω)
     (hP₀ : ∀ᵐ z ∂μ, 0 ≤ P z) (haP : ∀ᵐ z ∂μ, z ∉ B → a ≤ P z) {u : E → F}
@@ -159,12 +166,13 @@ theorem mul_setIntegral_norm_sq_le_of_convex {P : E → ℝ} {B Ω : Set E} {a :
           (integral_nonneg fun _ ↦ by positivity : 0 ≤ ∫ z in S, ‖u z‖ ^ 2 ∂μ)]
     _ ≤ _ := by linarith [hpot]
 
-/-- **Uniform Poincaré inequality for Schrödinger forms.** Let `a > 0` and `M < ∞`. There is
-`c > 0`, depending only on `a` and `M` (and on `E` and `μ`), with the following property. If `P`
-is locally integrable, almost everywhere nonnegative, and almost everywhere at least `a` outside a
-set `B` of measure at most `M`, then `c ∫ ‖u‖² ≤ ∫ ‖Du‖² + ∫ P ‖u‖²` for every compactly
-supported `C¹` map `u`. The set `B` where `P` may be small is arbitrary: it need not be bounded,
-connected or close to the origin. -/
+/-- *Uniform Poincaré inequality for Schrödinger forms.* Let $`a > 0` and $`M < \infty`. There is
+$`c > 0`, depending only on {lean}`a` and {lean}`M` (and on {lean}`E` and {lean}`μ`), with the
+following property. If $`P` is locally integrable, almost everywhere nonnegative, and almost
+everywhere at least {lean}`a` outside a set $`B` of measure at most {lean}`M`, then
+$`c \int \|u\|^2 \le \int \|Du\|^2 + \int P \|u\|^2` for every compactly supported $`C^1` map $`u`.
+The set $`B` where $`P` may be small is arbitrary: it need not be bounded, connected or close to the
+origin. -/
 theorem exists_pos_forall_mul_integral_norm_sq_le_integral_norm_fderiv_sq_add_integral_mul_norm_sq
     {a : ℝ} (ha : 0 < a) {M : ℝ≥0∞} (hM : M ≠ ∞) :
     ∃ c > 0, ∀ (P : E → ℝ) (B : Set E), LocallyIntegrable P μ → (∀ᵐ z ∂μ, 0 ≤ P z) →
@@ -222,10 +230,12 @@ theorem exists_pos_forall_mul_integral_norm_sq_le_integral_norm_fderiv_sq_add_in
   rw [div_mul_eq_mul_div, div_le_iff₀ (by positivity)]
   nlinarith [mul_nonneg (mul_nonneg ha.le hK₀) hQ₀, mul_nonneg (by norm_num : (0 : ℝ) ≤ 8) hD₀]
 
-/-- **Poincaré inequality for a Schrödinger form.** Let `P` be locally integrable, almost
-everywhere nonnegative, and almost everywhere at least `a > 0` outside the closed ball of radius
-`R`. Then there is `c > 0` such that `c ∫ ‖u‖² ≤ ∫ ‖Du‖² + ∫ P ‖u‖²` for every compactly
-supported `C¹` map `u`. The constant depends on `P` only through `a` and `R`. -/
+/-- *Poincaré inequality for a Schrödinger form.* Let {lean}`P` be locally integrable, almost
+everywhere nonnegative, and almost everywhere at least $`a > 0` outside the closed ball of radius
+{lean}`R`. Then there is $`c > 0` such that $`c \int \|u\|^2 \le \int \|Du\|^2 + \int P \|u\|^2` for
+every compactly supported $`C^1` map $`u`. The constant depends on {lean}`P` only through {lean}`a`
+and {lean}`R`.
+-/
 theorem exists_pos_mul_integral_norm_sq_le_integral_norm_fderiv_sq_add_integral_mul_norm_sq
     {P : E → ℝ} (hP : LocallyIntegrable P μ) (hP₀ : ∀ᵐ z ∂μ, 0 ≤ P z) {a R : ℝ} (ha : 0 < a)
     (haP : ∀ᵐ z ∂μ, R < ‖z‖ → a ≤ P z) :
@@ -239,7 +249,7 @@ theorem exists_pos_mul_integral_norm_sq_le_integral_norm_fderiv_sq_add_integral_
 
 end TestFunction
 
-/-! ### The Schrödinger form on `H¹(E)` -/
+/-! ### The Schrödinger form on $`H^1(E)` -/
 
 section W1p
 
@@ -249,10 +259,11 @@ open scoped InnerProductSpace RealInnerProductSpace Laplacian Distributions
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {P : E → ℝ}
 
-/-- The **Schrödinger form** `(u, v) ↦ ∫ ⟪∇u, ∇v⟫ + ∫ P u v` of an essentially bounded potential
-`P`, as a continuous bilinear form on `H¹(E) = W^{1,2}(E)`. It is the `L²` inner product of the
-gradients plus the `L∞`-coefficient form `TauCeti.lpBilinearMap` of `P` on the values, pulled
-back along `u ↦ (∇u, u)`. -/
+/-- The *Schrödinger form* $`(u, v) \mapsto \int \langle \nabla u, \nabla v \rangle + \int P u v` of
+an essentially bounded potential {lean}`P`, as a continuous bilinear form on $`H^1(E) = W^{1,2}(E)`.
+It is the $`L^2` inner product of the gradients plus the $`L^\infty`-coefficient form
+{name}`TauCeti.lpBilinearMap` of {lean}`P` on the values, pulled back along
+$`u \mapsto (\nabla u, u)`. -/
 noncomputable def schrodingerForm (hP : MemLp P ⊤ (volume : Measure E)) :
     W1p (volume : Measure E) ⊤ 2 →L[ℝ] W1p (volume : Measure E) ⊤ 2 →L[ℝ] ℝ :=
   let μ := (volume : Measure E).restrict (⊤ : Opens E)
@@ -262,7 +273,7 @@ noncomputable def schrodingerForm (hP : MemLp P ⊤ (volume : Measure E)) :
   let V := lpBilinearMap (p := 2) (q := 2) μ ((hP.restrict _).smul_mul.toLp _)
   ((innerSL ℝ).bilinearComp (σ₁₃ := RingHom.id ℝ) fst fst + V.bilinearComp snd snd).bilinearComp J J
 
-/-- The Schrödinger form is the integral of `⟪∇u, ∇v⟫ + P u v`. -/
+/-- The Schrödinger form is the integral of $`\langle \nabla u, \nabla v \rangle + P u v`. -/
 theorem schrodingerForm_apply (hP : MemLp P ⊤ (volume : Measure E))
     (u v : W1p (volume : Measure E) ⊤ 2) :
     schrodingerForm hP u v = (∫ z, ⟪W1p.gradient u z, W1p.gradient v z⟫) +
@@ -279,14 +290,15 @@ theorem schrodingerForm_apply (hP : MemLp P ⊤ (volume : Measure E))
   filter_upwards [hB] with z hz
   simp [hz]
 
-/-- The Schrödinger form on the diagonal is `‖∇u‖₂² + ∫ P u²`. -/
+/-- The Schrödinger form on the diagonal is $`\|\nabla u\|_2^2 + \int P u^2`. -/
 theorem schrodingerForm_self (hP : MemLp P ⊤ (volume : Measure E))
     (u : W1p (volume : Measure E) ⊤ 2) :
     schrodingerForm hP u u = ‖W1p.gradient u‖ ^ 2 + ∫ z, P z * W1p.value u z ^ 2 := by
   rw [schrodingerForm_apply, ← W1p.integral_norm_gradient_sq_eq_norm_gradient_sq]
   simp only [Opens.coe_top, Measure.restrict_univ, real_inner_self_eq_norm_sq, sq]
 
-/-- For `u ∈ H¹(E)`, testing `u` against `-Δφ + P φ` is the Schrödinger form of `u` and `φ`. -/
+/-- For $`u \in H^1(E)`, testing {lean}`u` against $`-\Delta \varphi + P \varphi` is the Schrödinger
+form of {lean}`u` and {lean}`φ`. -/
 theorem integral_value_mul_eq_schrodingerForm (hP : MemLp P ⊤ (volume : Measure E))
     (u : W1p (volume : Measure E) ⊤ 2) (φ : 𝓓((⊤ : Opens E), ℝ)) :
     ∫ z, W1p.value u z * (-Δ (φ : E → ℝ) z + P z * φ z) =
@@ -315,7 +327,7 @@ theorem integral_value_mul_eq_schrodingerForm (hP : MemLp P ⊤ (volume : Measur
   · exact integral_congr_ae (hv.mono fun z hz ↦ by simp only [hz])
 
 /-- The Poincaré inequality for the Schrödinger form, extended from test functions to all of
-`H¹(E)` by density. -/
+$`H^1(E)` by density. -/
 private theorem mul_norm_value_sq_le_schrodingerForm [Nontrivial E]
     (hP : MemLp P ⊤ (volume : Measure E)) (hP₀ : ∀ᵐ z ∂volume, 0 ≤ P z) {a R : ℝ} (ha : 0 < a)
     (hPa : ∀ᵐ z ∂volume, R < ‖z‖ → a ≤ P z) :
@@ -337,10 +349,10 @@ private theorem mul_norm_value_sq_le_schrodingerForm [Nontrivial E]
   convert h using 2
   exact integral_congr_ae (hv.mono fun z hz ↦ by simp only [hz])
 
-/-- **The Poincaré inequality for a Schrödinger form on `H¹(E)`.** Let `P` be essentially
-bounded, almost everywhere nonnegative, and almost everywhere at least `a > 0` outside the closed
-ball of radius `R`. Then there is `c > 0` with `c ‖u‖²_{H¹} ≤ ‖∇u‖₂² + ∫ P u²` for every
-`u ∈ H¹(E)`. -/
+/-- *The Poincaré inequality for a Schrödinger form on $`H^1(E)`.* Let {lean}`P` be essentially
+bounded, almost everywhere nonnegative, and almost everywhere at least $`a > 0` outside the closed
+ball of radius {lean}`R`. Then there is $`c > 0` with
+$`c \|u\|_{H^1}^2 \le \|\nabla u\|_2^2 + \int P u^2` for every $`u \in H^1(E)`. -/
 theorem exists_pos_mul_norm_sq_le_norm_gradient_sq_add_integral_mul_value_sq [Nontrivial E]
     (hP : MemLp P ⊤ (volume : Measure E)) (hP₀ : ∀ᵐ z ∂volume, 0 ≤ P z) {a R : ℝ} (ha : 0 < a)
     (hPa : ∀ᵐ z ∂volume, R < ‖z‖ → a ≤ P z) :
@@ -360,9 +372,9 @@ theorem exists_pos_mul_norm_sq_le_norm_gradient_sq_add_integral_mul_value_sq [No
     mul_le_mul_of_nonneg_right h2 (sq_nonneg ‖W1p.value u‖),
     mul_le_mul_of_nonneg_right h1 (sq_nonneg ‖W1p.gradient u‖)]
 
-/-- **Coercivity of the Schrödinger form.** Under the hypotheses of
-`TauCeti.exists_pos_mul_norm_sq_le_norm_gradient_sq_add_integral_mul_value_sq`, the Schrödinger
-form is coercive on `H¹(E)`. -/
+/-- *Coercivity of the Schrödinger form.* Under the hypotheses of
+{name}`TauCeti.exists_pos_mul_norm_sq_le_norm_gradient_sq_add_integral_mul_value_sq`, the
+Schrödinger form is coercive on $`H^1(E)`. -/
 theorem isCoercive_schrodingerForm [Nontrivial E] (hP : MemLp P ⊤ (volume : Measure E))
     (hP₀ : ∀ᵐ z ∂volume, 0 ≤ P z) {a R : ℝ} (ha : 0 < a)
     (hPa : ∀ᵐ z ∂volume, R < ‖z‖ → a ≤ P z) :

@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Sobolev.Trace.Reflection.Seeley
 import TauCeti.Analysis.Calculus.ContDiff.Bounds
 import TauCeti.Analysis.Calculus.ContDiff.Cutoff
 
+set_option doc.verso true
+
 /-!
 # Convergence of localized Seeley extensions
 
@@ -46,9 +48,9 @@ private theorem norm_iteratedFDeriv_seeleyExtension_le_uniform {n : ℕ∞} {g :
   · exact (norm_iteratedFDeriv_seeleyExtension_le_of_neg hg (lt_of_not_ge hx) hm hcut).trans
       (mul_le_mul_of_nonneg_right (le_max_right _ _) hC)
 
-/-- If the derivatives of order `m` within the half-space of a family `g i` and of its Seeley
-cutoffs tend to zero uniformly on the half-space, then the ordinary derivatives of order `m` of the
-Seeley extensions tend to zero uniformly on the whole ambient space. -/
+/-- If the derivatives of order {lean}`m` within the half-space of a family {lean}`fun i ↦ g i` and
+of its Seeley cutoffs tend to zero uniformly on the half-space, then the ordinary derivatives of
+order {lean}`m` of the Seeley extensions tend to zero uniformly on the whole ambient space. -/
 theorem tendstoUniformlyOn_iteratedFDeriv_seeleyExtension_zero {l : Filter ι} {n : ℕ∞}
     {g : ι → ℝ × E → F} (hg : ∀ i, ContDiffOn ℝ n (g i) S) {m : ℕ} (hm : (m : ℕ∞) ≤ n)
     (hd : TendstoUniformlyOn (fun i ↦ iteratedFDerivWithin ℝ m (g i) S) (fun _ ↦ 0) l S)
@@ -70,9 +72,9 @@ theorem tendstoUniformlyOn_iteratedFDeriv_seeleyExtension_zero {l : Filter ι} {
     _ = ε / 2 := by field_simp [hC.ne']
     _ < ε := by linarith
 
-/-- A fixed compactly supported cutoff of class `Cⁿ` preserves derivative convergence under
+/-- A fixed compactly supported cutoff of class $`C^n` preserves derivative convergence under
 Seeley extension. Only the relative derivatives on the compact set containing the cutoff
-support need to converge. The extensions converge uniformly through order `n` on the
+support need to converge. The extensions converge uniformly through order {lean}`n` on the
 whole ambient space. -/
 theorem tendstoUniformlyOn_iteratedFDeriv_seeleyExtension_smul {l : Filter ι} {n : ℕ∞}
     {U K : Set (ℝ × E)} (hU : IsOpen U) (hK : IsCompact K) (hKU : K ⊆ U)
@@ -130,7 +132,7 @@ theorem tendstoUniformlyOn_iteratedFDeriv_seeleyExtension_smul {l : Filter ι} {
 
 /-- One fixed cutoff produces extensions for a convergent family of local half-space data.
 All extensions agree with their input on one smaller half-ball, and their ordinary derivatives
-through order `n` converge uniformly, including on the flat side. -/
+through order {lean}`n` converge uniformly, including on the flat side. -/
 theorem exists_contDiff_eqOn_tendstoUniformlyOn_iteratedFDeriv_upperHalfSpace
     [FiniteDimensional ℝ E] {l : Filter ι} {n : ℕ∞} {a : ℝ × E} {R : ℝ} (hR : 0 < R)
     {f : ι → ℝ × E → F} {f₀ : ℝ × E → F}

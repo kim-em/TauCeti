@@ -10,56 +10,62 @@ import Mathlib.Geometry.Manifold.PartitionOfUnity
 import TauCeti.Analysis.Normed.Module.Convex
 import TauCeti.Analysis.Sobolev.Wkp.CompactSupport
 import TauCeti.Analysis.Sobolev.Wkp.Leibniz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Density of functions smooth up to the boundary on star-shaped and convex domains
 
-Let `Ω` be an open subset of a finite-dimensional real inner product space `E` that is star-convex
-with respect to every point of an open ball `ball x₀ ρ` of positive radius `ρ`. For `1 ≤ p < ∞`
-and every natural order `k`, the restrictions to `Ω` of test functions on the whole space `E` are
-dense in `W^{k,p}(Ω)` in the full Sobolev norm. Equivalently, elements of `W^{k,p}(Ω)` represented
-almost everywhere by smooth compactly supported functions on `E` (or by globally smooth functions on
-`E`) are dense. No boundedness hypothesis on `Ω` is required.
+Let $`\Omega` be an open subset of a finite-dimensional real inner product space $`E` that is
+star-convex with respect to every point of an open ball $`\operatorname{ball}(x_0, \rho)` of
+positive radius $`\rho`. For $`1 \le p < \infty` and every natural order $`k`, the restrictions to
+$`\Omega` of test functions on the whole space $`E` are dense in $`W^{k,p}(\Omega)` in the full
+Sobolev norm. Equivalently, elements of $`W^{k,p}(\Omega)` represented almost everywhere by smooth
+compactly supported functions on $`E` (or by globally smooth functions on $`E`) are dense. No
+boundedness hypothesis on $`\Omega` is required.
 
-Unlike interior Meyers–Serrin approximants (`C^∞(Ω)`), whose derivatives may blow up near `∂Ω`,
-restrictions of whole-space test functions extend smoothly to `closure Ω` with bounded derivatives
-of every order. This allows uniform continuity estimates up to `closure Ω`, boundary trace
-arguments, and polynomial-approximation bounds on star-shaped domains to pass from smooth functions
-on `E` to `W^{k,p}(Ω)`.
+Unlike interior Meyers–Serrin approximants ($`C^{\infty}(\Omega)`), whose derivatives may blow up
+near $`\partial\Omega`, restrictions of whole-space test functions extend smoothly to
+$`\operatorname{closure}(\Omega)` with bounded derivatives of every order. This allows uniform
+continuity estimates up to $`\operatorname{closure}(\Omega)`, boundary trace arguments, and
+polynomial-approximation bounds on star-shaped domains to pass from smooth functions on $`E` to
+$`W^{k,p}(\Omega)`.
 
 Every nonempty open convex set contains an open ball and is star-convex with respect to each of its
-points, while `W^{k,p}(∅)` is the zero space, so the same density holds on every open convex set
-`Ω ⊆ E` without boundedness or nonemptiness hypotheses.
+points, while $`W^{k,p}(\emptyset)` is the zero space, so the same density holds on every open
+convex set $`\Omega \subseteq E` without boundedness or nonemptiness hypotheses.
 
-Both `p ≠ ∞` and the positive radius `0 < ρ` are sharp:
-* At `p = ∞`, globally smooth representatives fail to be dense even on a nonempty bounded open
+Both $`p \ne \infty` and the positive radius $`0 < \rho` are sharp:
+* At $`p = \infty`, globally smooth representatives fail to be dense even on a nonempty bounded open
   interval (`TauCeti.Wkp.not_dense_contDiff_representatives_Ioo_top`).
-* At `ρ ≤ 0`, the open ball `ball x₀ ρ` is empty, so the quantified condition
-  `∀ y ∈ ball x₀ ρ, StarConvex ℝ y Ω` is vacuous. Weakening it to star-convexity about a single
-  point also fails for `k ≥ 1`: the slit disk `ball 0 1 \ (Icc 0 1 ×ˢ {0})` in `ℝ²` is star-convex
-  about `(-1 / 2, 0)`, yet `(x, y) ↦ if 0 < x ∧ 0 < y then x ^ (k + 1) else 0` is `Cᵏ` with bounded
-  derivatives through order `k` on the slit disk while its jump across `(0, 1) × {0}` prevents
-  `W^{k,p}` approximation by functions smooth on `ℝ²`.
+* At $`\rho \le 0`, the open ball $`\operatorname{ball}(x_0, \rho)` is empty, so the quantified
+  condition `∀ y ∈ ball x₀ ρ, StarConvex ℝ y Ω` is vacuous. Weakening it to star-convexity about a
+  single point also fails for $`k \ge 1`: the slit disk `ball 0 1 \ (Icc 0 1 ×ˢ {0})` in
+  $`\mathbb{R}^2` is star-convex about $`(-1 / 2, 0)`, yet
+  `(x, y) ↦ if 0 < x ∧ 0 < y then x ^ (k + 1) else 0` is $`C^k` with bounded derivatives through
+  order $`k` on the slit disk while its jump across `(0, 1) × {0}` prevents $`W^{k,p}` approximation
+  by functions smooth on $`\mathbb{R}^2`.
 
 ## Main declarations
 
-* `TauCeti.Wkp.denseRange_restrictL_ofTestFunctionₗ_top_of_forall_starConvex`: restrictions of
-  whole-space test functions are dense in `W^{k,p}(Ω)` (`p < ∞`) when `Ω` is star-convex with
-  respect to an open ball.
-* `TauCeti.Wkp.dense_contDiff_hasCompactSupport_representatives_of_forall_starConvex`,
-  `TauCeti.Wkp.dense_contDiff_representatives_of_forall_starConvex`: the corresponding density of
-  smooth compactly supported and globally smooth representatives.
-* `TauCeti.Wkp.denseRange_restrictL_ofTestFunctionₗ_top_of_convex`,
-  `TauCeti.Wkp.dense_contDiff_hasCompactSupport_representatives_of_convex`,
-  `TauCeti.Wkp.dense_contDiff_representatives_of_convex`: specializations to arbitrary open convex
-  domains.
+* {forward}`TauCeti.Wkp.denseRange_restrictL_ofTestFunctionₗ_top_of_forall_starConvex`: restrictions
+  of whole-space test functions are dense in $`W^{k,p}(\Omega)` ($`p < \infty`) when $`\Omega` is
+  star-convex with respect to an open ball.
+* {forward}`TauCeti.Wkp.dense_contDiff_hasCompactSupport_representatives_of_forall_starConvex`,
+  {forward}`TauCeti.Wkp.dense_contDiff_representatives_of_forall_starConvex`: the corresponding
+  density of smooth compactly supported and globally smooth representatives.
+* {forward}`TauCeti.Wkp.denseRange_restrictL_ofTestFunctionₗ_top_of_convex`,
+  {forward}`TauCeti.Wkp.dense_contDiff_hasCompactSupport_representatives_of_convex`,
+  {forward}`TauCeti.Wkp.dense_contDiff_representatives_of_convex`: specializations to arbitrary open
+  convex domains.
 
 ## References
 
-* R. A. Adams, J. J. F. Fournier, *Sobolev Spaces*, 2nd ed., Theorem 3.22.
-* S. C. Brenner, L. R. Scott, *The Mathematical Theory of Finite Element Methods*, 3rd ed.,
+* R. A. Adams, J. J. F. Fournier, _Sobolev Spaces_, 2nd ed., Theorem 3.22.
+* S. C. Brenner, L. R. Scott, _The Mathematical Theory of Finite Element Methods_, 3rd ed.,
   Definition 4.2.2 (p. 96) and Chapter 4, Exercises, no. 20 (p. 127).
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §5.3.3.
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §5.3.3.
 -/
 
 public section
@@ -75,8 +81,8 @@ variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpa
   [FiniteDimensional ℝ E] [BorelSpace E] {mu : Measure E} [mu.IsAddHaarMeasure]
   {Omega : Opens E} {p : ENNReal} [Fact (1 ≤ p)]
 
-/-- A Sobolev element vanishing outside a compact subset of `ball z (ρ / 2)` lies in
-`restrictTestFunctionClosure`. -/
+/-- A Sobolev element vanishing outside a compact subset of {lean}`ball z (ρ / 2)` lies in
+{name}`restrictTestFunctionClosure`. -/
 private theorem mem_restrictTestFunctionClosure_of_subset_ball (hp : p ≠ ⊤) {x₀ z : E} {ρ : ℝ}
     (hρ : 0 < ρ) (hstar : ∀ y ∈ ball x₀ ρ, StarConvex ℝ y (Omega : Set E))
     {K : Set E} (hK : IsCompact K) (hKB : K ⊆ ball z (ρ / 2))
@@ -115,8 +121,8 @@ private theorem mem_restrictTestFunctionClosure_of_subset_ball (hp : p ≠ ⊤) 
   exact (closedBall_add_smul_sub_subset_interior_or_disjoint_of_forall_starConvex hstar hδB
     (hs₀ j) hs₁ hsδ (subset_closure hx)).imp_left fun h => h.trans interior_subset
 
-/-- Any Sobolev element vanishing outside a compact set `K ⊆ E` lies in
-`restrictTestFunctionClosure`. -/
+/-- Any Sobolev element vanishing outside a compact set $`K \subseteq E` lies in
+{name}`restrictTestFunctionClosure`. -/
 private theorem mem_restrictTestFunctionClosure_of_isCompact (hp : p ≠ ⊤) {x₀ : E} {ρ : ℝ}
     (hρ : 0 < ρ) (hstar : ∀ y ∈ ball x₀ ρ, StarConvex ℝ y (Omega : Set E))
     {K : Set E} (hK : IsCompact K) (k : ℕ) (v : Wkp mu Omega p k)
@@ -153,10 +159,11 @@ private theorem mem_restrictTestFunctionClosure_of_isCompact (hp : p ≠ ⊤) {x
   filter_upwards [hw z] with y hy hyB
   rw [hy, image_eq_zero_of_notMem_tsupport hyB, zero_mul]
 
-/-- **Smooth-up-to-the-boundary density on star-shaped domains.** If an open set `Ω ⊆ E` is
-star-convex with respect to every point of an open ball `ball x₀ ρ` of positive radius `ρ`, then
-for `1 ≤ p < ∞` and every natural order `k`, restrictions to `Ω` of whole-space test functions are
-dense in `W^{k,p}(Ω)` in the full Sobolev norm. No boundedness assumption on `Ω` is needed. -/
+/-- *Smooth-up-to-the-boundary density on star-shaped domains.* If an open set $`\Omega \subseteq E`
+is star-convex with respect to every point of an open ball {lean}`ball x₀ ρ` of positive radius
+{lean}`ρ`, then for $`1 \le p < \infty` and every natural order {lean}`k`, restrictions to $`\Omega`
+of whole-space test functions are dense in $`W^{k,p}(\Omega)` in the full Sobolev norm. No
+boundedness assumption on $`\Omega` is needed. -/
 theorem denseRange_restrictL_ofTestFunctionₗ_top_of_forall_starConvex (hp : p ≠ ⊤) (k : ℕ)
     {x₀ : E} {ρ : ℝ} (hρ : 0 < ρ)
     (hstar : ∀ y ∈ ball x₀ ρ, StarConvex ℝ y (Omega : Set E)) :
@@ -174,9 +181,9 @@ theorem denseRange_restrictL_ofTestFunctionₗ_top_of_forall_starConvex (hp : p 
   rw [(dense_exists_isCompact_value_ae_eq_zero (mu := mu) (Omega := Omega) hp k).closure_eq] at hcl
   exact hcl (mem_univ u)
 
-/-- On an open set `Ω ⊆ E` that is star-convex with respect to every point of an open ball of
-positive radius, elements of `W^{k,p}(Ω)` (`1 ≤ p < ∞`) represented by smooth compactly supported
-functions on `E` are dense in the full Sobolev norm. -/
+/-- On an open set $`\Omega \subseteq E` that is star-convex with respect to every point of an open
+ball of positive radius, elements of $`W^{k,p}(\Omega)` ($`1 \le p < \infty`) represented by smooth
+compactly supported functions on {lean}`E` are dense in the full Sobolev norm. -/
 theorem dense_contDiff_hasCompactSupport_representatives_of_forall_starConvex (hp : p ≠ ⊤) (k : ℕ)
     {x₀ : E} {ρ : ℝ} (hρ : 0 < ρ)
     (hstar : ∀ y ∈ ball x₀ ρ, StarConvex ℝ y (Omega : Set E)) :
@@ -185,9 +192,9 @@ theorem dense_contDiff_hasCompactSupport_representatives_of_forall_starConvex (h
   rw [← range_restrictL_ofTestFunctionₗ_top]
   exact denseRange_restrictL_ofTestFunctionₗ_top_of_forall_starConvex hp k hρ hstar
 
-/-- On an open set `Ω ⊆ E` that is star-convex with respect to every point of an open ball of
-positive radius, elements of `W^{k,p}(Ω)` (`1 ≤ p < ∞`) represented by globally smooth functions on
-`E` are dense in the full Sobolev norm. -/
+/-- On an open set $`\Omega \subseteq E` that is star-convex with respect to every point of an open
+ball of positive radius, elements of $`W^{k,p}(\Omega)` ($`1 \le p < \infty`) represented by
+globally smooth functions on {lean}`E` are dense in the full Sobolev norm. -/
 theorem dense_contDiff_representatives_of_forall_starConvex (hp : p ≠ ⊤) (k : ℕ)
     {x₀ : E} {ρ : ℝ} (hρ : 0 < ρ)
     (hstar : ∀ y ∈ ball x₀ ρ, StarConvex ℝ y (Omega : Set E)) :
@@ -198,10 +205,10 @@ theorem dense_contDiff_representatives_of_forall_starConvex (hp : p ≠ ⊤) (k 
   rintro _ ⟨f, hf, _, hu⟩
   exact ⟨f, hf, hu⟩
 
-/-- **Smooth-up-to-the-boundary density on convex open domains.** For every open convex set
-`Ω ⊆ E`, `1 ≤ p < ∞`, and every natural order `k`, restrictions to `Ω` of whole-space test
-functions are dense in `W^{k,p}(Ω)` in the full Sobolev norm. Neither boundedness nor nonemptiness
-of `Ω` is required. -/
+/-- *Smooth-up-to-the-boundary density on convex open domains.* For every open convex set
+$`\Omega \subseteq E`, $`1 \le p < \infty`, and every natural order {lean}`k`, restrictions to
+$`\Omega` of whole-space test functions are dense in $`W^{k,p}(\Omega)` in the full Sobolev norm.
+Neither boundedness nor nonemptiness of $`\Omega` is required. -/
 theorem denseRange_restrictL_ofTestFunctionₗ_top_of_convex (hp : p ≠ ⊤) (k : ℕ)
     (hΩ : Convex ℝ (Omega : Set E)) :
     DenseRange fun psi : 𝓓((⊤ : Opens E), ℝ) =>
@@ -215,8 +222,9 @@ theorem denseRange_restrictL_ofTestFunctionₗ_top_of_convex (hp : p ≠ ⊤) (k
     exact denseRange_restrictL_ofTestFunctionₗ_top_of_forall_starConvex hp k hρ
       fun _ hy => hΩ.starConvex (hball hy)
 
-/-- On every open convex set `Ω ⊆ E`, elements of `W^{k,p}(Ω)` (`1 ≤ p < ∞`) represented by smooth
-compactly supported functions on `E` are dense in the full Sobolev norm. -/
+/-- On every open convex set $`\Omega \subseteq E`, elements of $`W^{k,p}(\Omega)`
+($`1 \le p < \infty`) represented by smooth compactly supported functions on {lean}`E` are dense in
+the full Sobolev norm. -/
 theorem dense_contDiff_hasCompactSupport_representatives_of_convex (hp : p ≠ ⊤) (k : ℕ)
     (hΩ : Convex ℝ (Omega : Set E)) :
     Dense {u : Wkp mu Omega p k | ∃ f : E → ℝ, ContDiff ℝ ∞ f ∧ HasCompactSupport f ∧
@@ -224,8 +232,9 @@ theorem dense_contDiff_hasCompactSupport_representatives_of_convex (hp : p ≠ �
   rw [← range_restrictL_ofTestFunctionₗ_top]
   exact denseRange_restrictL_ofTestFunctionₗ_top_of_convex hp k hΩ
 
-/-- On every open convex set `Ω ⊆ E`, elements of `W^{k,p}(Ω)` (`1 ≤ p < ∞`) represented by
-globally smooth functions on `E` are dense in the full Sobolev norm. -/
+/-- On every open convex set $`\Omega \subseteq E`, elements of $`W^{k,p}(\Omega)`
+($`1 \le p < \infty`) represented by globally smooth functions on {lean}`E` are dense in the full
+Sobolev norm. -/
 theorem dense_contDiff_representatives_of_convex (hp : p ≠ ⊤) (k : ℕ)
     (hΩ : Convex ℝ (Omega : Set E)) :
     Dense {u : Wkp mu Omega p k | ∃ f : E → ℝ, ContDiff ℝ ∞ f ∧

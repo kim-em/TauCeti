@@ -9,26 +9,30 @@ public import Mathlib.LinearAlgebra.Eigenspace.ContinuousLinearMap
 public import TauCeti.Analysis.Sobolev.Trace.Kernel
 import Mathlib.Tactic.Module
 import TauCeti.Analysis.Sobolev.W1p.MeasurePreserving
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Odd reflection of zero-trace Sobolev functions
 
-For finite `1 ≤ p < ∞`, zero-trace scalar Sobolev functions on the upper half-space correspond
-to odd whole-space Sobolev functions under reflection in its boundary. The odd extension
+For finite $`1 \le p < \infty`, zero-trace scalar Sobolev functions on the upper half-space
+correspond to odd whole-space Sobolev functions under reflection in its boundary. The odd extension
 subtracts the reflection of the zero extension, and restriction inverts it. Averaging smooth
-compactly supported approximants with their reflections gives dense smooth test functions of
-either parity.
+compactly supported approximants with their reflections gives dense smooth test functions of either
+parity.
 
 ## Main declarations
 
-* `TauCeti.W1p.normalReflectionEigenspace`: whole-space Sobolev functions of a fixed reflection
-  parity.
-* `TauCeti.W1p0.extendByOddReflectionL`: odd extension, with its almost-everywhere formula.
-* `TauCeti.W1p0.oddReflectionEquiv`: the continuous linear equivalence, with inverse restriction.
+* {forward}`TauCeti.W1p.normalReflectionEigenspace`: whole-space Sobolev functions of a fixed
+  reflection parity.
+* {forward}`TauCeti.W1p0.extendByOddReflectionL`: odd extension, with its almost-everywhere formula.
+* {forward}`TauCeti.W1p0.oddReflectionEquiv`: the continuous linear equivalence, with inverse
+  restriction.
 * Odd smooth approximation in the zero-trace Sobolev space:
-  `W1p0.denseRange_restrictOddNormalReflectionL_normalReflectionProjectionL_ofTestFunctionₗ`.
+  {forward (full := TauCeti.W1p0.denseRange_restrictOddNormalReflectionL_normalReflectionProjectionL_ofTestFunctionₗ)}`W1p0.denseRange_restrictOddNormalReflectionL_normalReflectionProjectionL_ofTestFunctionₗ`.
 * Even smooth approximation on the half-space:
-  `W1p.denseRange_restrictL_ofTestFunctionₗ_normalReflectionProjectionTestFunction_even`.
+  {forward (full := TauCeti.W1p.denseRange_restrictL_ofTestFunctionₗ_normalReflectionProjectionTestFunction_even)}`W1p.denseRange_restrictL_ofTestFunctionₗ_normalReflectionProjectionTestFunction_even`.
 -/
 
 public section
@@ -47,7 +51,7 @@ local notation "𝓧" => WithLp 2 (ℝ × E)
 local notation "𝓦" => W1p (volume : Measure 𝓧) (⊤ : Opens 𝓧) p
 local notation "𝓗" => normalHalfSpace (E := E)
 
-/-- Precomposition of whole-space Sobolev functions by reflection in `{a} × E`. -/
+/-- Precomposition of whole-space Sobolev functions by reflection in $`\{a\} \times E`. -/
 def W1p.compNormalReflectionL (a : ℝ) : 𝓦 →L[ℝ] 𝓦 :=
   W1p.compAffineIsometryEquivL (normalReflection E a) (by simp)
 
@@ -74,8 +78,9 @@ theorem W1p.norm_compNormalReflectionL_le (a : ℝ) (w : 𝓦) :
     ‖W1p.compNormalReflectionL a w‖ ≤ ‖w‖ :=
   W1p.norm_compAffineIsometryEquivL_le _ _ w
 
-/-- The subspace on which whole-space reflection acts by the scalar `ε`. The signs `-1` and `1`
-give the odd and even subspaces. It is closed by `ContinuousLinearMap.isClosed_eigenspace`. -/
+/-- The subspace on which whole-space reflection acts by the scalar {lean}`ε`. The signs $`-1` and
+$`1` give the odd and even subspaces. It is closed by
+{name}`ContinuousLinearMap.isClosed_eigenspace`. -/
 abbrev W1p.normalReflectionEigenspace (a ε : ℝ) : Submodule ℝ 𝓦 :=
   Module.End.eigenspace (W1p.compNormalReflectionL a).toLinearMap ε
 
@@ -259,7 +264,7 @@ theorem W1p0.oddReflectionEquiv_symm_apply (hp : p ≠ ⊤) (a : ℝ)
 
 /-! ### Smooth approximation respecting reflection parity -/
 
-/-- The bounded projection onto the Sobolev functions of reflection parity `ε`. -/
+/-- The bounded projection onto the Sobolev functions of reflection parity {lean}`ε`. -/
 def W1p.normalReflectionProjectionL (a ε : ℝ) (hε : ε * ε = 1) :
     𝓦 →L[ℝ] W1p.normalReflectionEigenspace (E := E) (p := p) a ε :=
   let P : 𝓦 →L[ℝ] 𝓦 := (2⁻¹ : ℝ) • (ContinuousLinearMap.id ℝ 𝓦 +
@@ -317,7 +322,7 @@ theorem W1p.normalReflectionProjectionL_ofTestFunctionₗ (a ε : ℝ)
     map_smul, map_add, map_smul, W1p.compNormalReflectionL_ofTestFunctionₗ]
 
 /-- Parity projections of whole-space test functions are dense in the reflection eigenspace of
-sign `ε`. -/
+sign {lean}`ε`. -/
 theorem W1p.denseRange_normalReflectionProjectionL_ofTestFunctionₗ (hp : p ≠ ⊤)
     (a ε : ℝ) (hε : ε * ε = 1) :
     DenseRange fun φ : 𝓓((⊤ : Opens 𝓧), ℝ) ↦

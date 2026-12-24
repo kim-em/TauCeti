@@ -11,32 +11,36 @@ import Mathlib.MeasureTheory.Measure.Haar.Unique
 import TauCeti.Analysis.Convolution.Basic
 import TauCeti.Analysis.Convolution.CompactSupport
 import TauCeti.Analysis.Distribution.TestFunction.Translation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak derivatives and convolutions
 
-For locally integrable `u` and `u'`, `u'` is the weak derivative of `u` in the direction `v` on the
-whole space exactly when `∂ᵥρ ⋆ u = ρ ⋆ u'` for every smooth compactly supported `ρ`
-(`TauCeti.hasWeakLineDerivOn_top_iff_convolution`), because the value of `ρ ⋆ u` at `x` is the
-pairing of `u` with the test function `t ↦ ρ (x - t)`.
+For locally integrable $`u` and $`u'`, $`u'` is the weak derivative of $`u` in the direction $`v` on
+the whole space exactly when $`\partial_v \rho \star u = \rho \star u'` for every smooth compactly
+supported $`\rho` ({forward}`TauCeti.hasWeakLineDerivOn_top_iff_convolution`), because the value of
+$`\rho \star u` at $`x` is the pairing of $`u` with the test function $`t \mapsto \rho (x - t)`.
 
 ## Singular kernels
 
-Let `K` be a locally integrable kernel on a finite-dimensional real normed space with a locally
-integrable derivative `K'`, such as a fundamental solution, and suppose that integration by parts
-against `K` holds across its singularity: for every smooth function `g` with compact support and
-every pole `t`, `∫ ∂ᵥg (x) K(x - t) dx = -∫ g(x) K'(x - t) v dx`. Then for every integrable `f`
-with compact support the potential `K ⋆ f` has weak derivative `K' ⋆ f` on every open set
-(`TauCeti.hasWeakFDerivOn_convolution_of_forall_integral_fderiv_mul_sub`).
+Let $`K` be a locally integrable kernel on a finite-dimensional real normed space with a locally
+integrable derivative $`K'`, such as a fundamental solution, and suppose that integration by parts
+against $`K` holds across its singularity: for every smooth function $`g` with compact support and
+every pole $`t`, $`\int \partial_v g(x) K(x - t)\, dx = -\int g(x) K'(x - t) v \, dx`. Then for
+every integrable $`f` with compact support the potential $`K \star f` has weak derivative
+$`K' \star f` on every open set
+({forward}`TauCeti.hasWeakFDerivOn_convolution_of_forall_integral_fderiv_mul_sub`).
 
-Pairing the potential with `∂ᵥg` and exchanging the integrals
-(`MeasureTheory.integral_mul_convolution_eq_integral_mul_integral_left_comp_sub`) moves the
-derivative onto the kernel with pole `t`, where integration by parts applies; exchanging the
-integrals back gives the pairing of `g` with `K' ⋆ f`.
+Pairing the potential with $`\partial_v g` and exchanging the integrals
+({name}`MeasureTheory.integral_mul_convolution_eq_integral_mul_integral_left_comp_sub`) moves the
+derivative onto the kernel with pole $`t`, where integration by parts applies; exchanging the
+integrals back gives the pairing of $`g` with $`K' \star f`.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Lemma 4.1 (the gradient of the Newtonian potential is the potential of the kernel's gradient).
 -/
 
@@ -54,9 +58,10 @@ section WholeSpace
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {v : E}
 
-/-- **Weak derivatives on the whole space through convolutions.** For locally integrable `u` and
-`u'`, `u'` is the weak derivative of `u` in the direction `v` on the whole space exactly when
-`∂ᵥρ ⋆ u = ρ ⋆ u'` for every smooth compactly supported function `ρ`. -/
+/-- *Weak derivatives on the whole space through convolutions.* For locally integrable {lean}`u` and
+{lean}`u'`, {lean}`u'` is the weak derivative of {lean}`u` in the direction {lean}`v` on the whole
+space exactly when $`\partial_v \rho \star u = \rho \star u'` for every smooth compactly supported
+function $`\rho`. -/
 theorem hasWeakLineDerivOn_top_iff_convolution [CompleteSpace F] {u u' : E → F}
     (hu : LocallyIntegrable u μ) (hu' : LocallyIntegrable u' μ) :
     HasWeakLineDerivOn μ ⊤ u u' v ↔
@@ -85,11 +90,13 @@ section SingularKernel
 
 variable [μ.IsNegInvariant]
 
-/-- **The weak derivative of the potential of a singular kernel.** Let `K` be locally integrable
-with locally integrable `K'`, and suppose `K'` is the derivative of `K` in the sense of
-integration by parts with any pole `t`: `∫ ∂ᵥg (x) K(x - t) dx = -∫ g(x) K'(x - t) v dx` for
-every smooth function `g` with compact support. Then for `f` integrable with compact support the
-convolution `K ⋆ f` has weak derivative `K' ⋆ f`, `x ↦ ∫ f(x - y) • K'(y) dy`, on every open set. -/
+/-- *The weak derivative of the potential of a singular kernel.* Let {lean}`K` be locally integrable
+with locally integrable {lean}`K'`, and suppose {lean}`K'` is the derivative of {lean}`K` in the
+sense of integration by parts with any pole $`t`:
+$`\int \partial_v g(x) K(x - t)\, dx = -\int g(x) K'(x - t) v \, dx` for every smooth function $`g`
+with compact support. Then for {lean}`f` integrable with compact support the convolution
+$`K \star f` has weak derivative $`K' \star f`, $`x \mapsto \int f(x - y) \bullet K'(y)\, dy`, on
+every open set. -/
 theorem hasWeakFDerivOn_convolution_of_forall_integral_fderiv_mul_sub {K : E → ℝ}
     {K' : E → E →L[ℝ] ℝ} {f : E → ℝ} (hK : LocallyIntegrable K μ)
     (hK' : LocallyIntegrable K' μ)

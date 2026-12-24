@@ -9,33 +9,37 @@ public import TauCeti.Analysis.Sobolev.Wkp.Local.Approximation
 import TauCeti.Analysis.Calculus.Gradient.Affine
 import TauCeti.Analysis.Normed.Group.Pointwise
 public import TauCeti.MeasureTheory.Function.Lp.Translation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Shifted mollification up to the boundary
 
-Let `u ∈ W^{k,p}(Ω)` vanish off a compact set `K`, and let `h i → 0` be translation vectors and
-`φ i` smooth bumps with radii `r i → 0`. Suppose that for every `x ∈ Ω` the closed ball
-`closedBall (x + h i) (r i)` either lies in `Ω` or misses `K`. Then the functions
-`x ↦ (φ i ⋆ 1_Ω u) (x + h i)` are smooth with compact support in the whole space, and their
-restrictions to `Ω` converge to `u` in the full `W^{k,p}(Ω)` norm for `1 ≤ p < ∞`.
+Let $`u \in W^{k,p}(\Omega)` vanish off a compact set $`K`, and let $`h i \to 0` be translation
+vectors and $`\varphi i` smooth bumps with radii $`r i \to 0`. Suppose that for every
+$`x \in \Omega` the closed ball $`\operatorname{closedBall}(x + h(i), r(i))` either lies in
+$`\Omega` or misses $`K`. Then the functions $`x \mapsto (\varphi(i) \star 1_\Omega u)(x + h(i))`
+are smooth with compact support in the whole space, and their restrictions to $`\Omega` converge to
+$`u` in the full $`W^{k,p}(\Omega)` norm for $`1 \le p < \infty`.
 
-This is the approximation step of the segment condition (Adams–Fournier, *Sobolev Spaces*,
-Theorem 3.22). Near a boundary point the translation `h i` points into the domain, so the
-mollifier only averages values of `u` taken inside `Ω`, even at points of `Ω` next to its
-boundary. Away from the support of `u` both sides vanish. The convergence combines the
-`Lᵖ` approximate identity with continuity of translation in `Lᵖ`. With `h i = 0` the same
-statement covers a function whose support is compact inside `Ω`.
+This is the approximation step of the segment condition (Adams–Fournier, _Sobolev Spaces_, Theorem
+3.22). Near a boundary point the translation $`h(i)` points into the domain, so the mollifier only
+averages values of $`u` taken inside $`\Omega`, even at points of $`\Omega` next to its boundary.
+Away from the support of $`u` both sides vanish. The convergence combines the $`L^p` approximate
+identity with continuity of translation in $`L^p`. With $`h(i) = 0` the same statement covers a
+function whose support is compact inside $`\Omega`.
 
 ## Main declarations
 
-* `TauCeti.Wkp.mem_closure_range_restrictL_ofTestFunctionₗ_top_of_shift`: under the ball
-  condition above, `u` lies in the closure of the restrictions to `Ω` of test functions on the
-  whole space.
+* {forward}`TauCeti.Wkp.mem_closure_range_restrictL_ofTestFunctionₗ_top_of_shift`: under the ball
+  condition above, $`u` lies in the closure of the restrictions to $`\Omega` of test functions on
+  the whole space.
 
 ## References
 
-* R. A. Adams, J. J. F. Fournier, *Sobolev Spaces*, 2nd ed., Theorem 3.22.
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §5.3.3.
+* R. A. Adams, J. J. F. Fournier, _Sobolev Spaces_, 2nd ed., Theorem 3.22.
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §5.3.3.
 -/
 
 public section
@@ -55,7 +59,8 @@ local instance : (mu.restrict (univ : Set E)).IsAddHaarMeasure := by
   rw [Measure.restrict_univ]
   infer_instance
 
-/-- The translated mollification of the value of `u`, as a test function on the whole space. -/
+/-- The translated mollification of the value of {lean}`u`, as a test function on the whole space.
+-/
 private def shiftTest (phi : ContDiffBump (0 : E)) (h : E) {K : Set E} (hK : IsCompact K)
     (k : ℕ) (u : Wkp mu Omega p k)
     (hu : ∀ᵐ x ∂mu.restrict Omega, x ∉ K → value k u x = 0) : 𝓓((⊤ : Opens E), ℝ) :=
@@ -80,14 +85,14 @@ private theorem shiftTest_lowerOrder (phi : ContDiffBump (0 : E)) (h : E) {K : S
   ext x
   simp only [shiftTest_apply, value_succ]
 
-/-- The ball condition: for every point of `Ω`, the translated bump ball either stays inside
-`Ω` or misses `K`. -/
+/-- The ball condition: for every point of $`\Omega`, the translated bump ball either stays inside
+$`\Omega` or misses {lean}`K`. -/
 private def BallCondition (Omega : Opens E) (K : Set E) (phi : ContDiffBump (0 : E)) (h : E) :
     Prop :=
   ∀ x ∈ Omega, closedBall (x + h) phi.rOut ⊆ Omega ∨ Disjoint (closedBall (x + h) phi.rOut) K
 
 omit [Fact (1 ≤ p)] in
-/-- Near a point whose translated bump ball misses `K`, the translated field vanishes. -/
+/-- Near a point whose translated bump ball misses {lean}`K`, the translated field vanishes. -/
 private theorem shifted_smoothField_eventuallyEq_zero {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] (phi : ContDiffBump (0 : E)) (h : E) {K : Set E} (hK : IsCompact K)
     (f : Lp F p (mu.restrict Omega)) (hf : ∀ᵐ x ∂mu.restrict Omega, x ∉ K → f x = 0) {x : E}
@@ -136,7 +141,7 @@ private theorem fderiv_shifted_smoothField (phi : ContDiffBump (0 : E)) (h : E) 
           hK.isClosed.isOpen_compl hu)
         (notMem_add_closedBall_zero_of_disjoint hx)]
 
-/-- On `Ω`, the classical derivative fields of the shifted test function are the shifted
+/-- On $`\Omega`, the classical derivative fields of the shifted test function are the shifted
 mollifications of the weak derivative fields. -/
 private theorem iteratedGradient_shiftTest (phi : ContDiffBump (0 : E)) (h : E) {K : Set E}
     (hK : IsCompact K) (hball : BallCondition Omega K phi h) :
@@ -164,7 +169,7 @@ private theorem iteratedGradient_shiftTest (phi : ContDiffBump (0 : E)) (h : E) 
       rw [heq.fderiv_eq]
       exact fderiv_shifted_smoothField phi h hK k u hu (hball x hx)
 
-/-- The `Lᵖ(Ω)` class of a translated mollified zero extension. -/
+/-- The $`L^p(\Omega)` class of a translated mollified zero extension. -/
 private def shiftAverage {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (hp : p ≠ ∞) (phi : ContDiffBump (0 : E)) (h : E)
     (f : Lp F p (mu.restrict Omega)) : Lp F p (mu.restrict Omega) :=
@@ -264,14 +269,16 @@ private theorem tendsto_restrictL_shiftTest (hp : p ≠ ∞) {K : Set E} (hK : I
   · simpa only [← iteratedGradient_restrictL_shiftTest hp _ _ hK (hball _) k u hu] using
       tendsto_shiftAverage hp hphi hh (iteratedGradient k u)
 
-/-- **Shifted mollification up to the boundary.** Let `1 ≤ p < ∞` and let `u ∈ W^{k,p}(Ω)`
-vanish almost everywhere off a compact set `K`. Suppose that translations `h i → 0` and bumps
-`φ i` with radii tending to zero satisfy, for every `x ∈ Ω`, that `closedBall (x + h i) (r i)`
-either lies in `Ω` or misses `K`. Then `u` is a `W^{k,p}(Ω)`-limit of restrictions to `Ω` of test
+/-- *Shifted mollification up to the boundary.* Let $`1 \le p < \infty` and let
+$`u \in W^{k,p}(\Omega)` vanish almost everywhere off a compact set {lean}`K`. Suppose that
+translations $`h i \to 0` and bumps $`\varphi i` with radii tending to zero satisfy, for every
+$`x \in \Omega`, that $`\operatorname{closedBall}(x + h(i), r(i))` either lies in $`\Omega` or
+misses {lean}`K`. Then {lean}`u` is a $`W^{k,p}(\Omega)`-limit of restrictions to $`\Omega` of test
 functions on the whole space.
 
-The approximants are `x ↦ (φ i ⋆ 1_Ω u) (x + h i)`. The ball condition ensures that their
-classical derivatives on `Ω` are the translated mollifications of the weak derivatives of `u`. -/
+The approximants are $`x \mapsto (\varphi(i) \star 1_\Omega u)(x + h(i))`. The ball condition
+ensures that their classical derivatives on $`\Omega` are the translated mollifications of the weak
+derivatives of {lean}`u`. -/
 theorem mem_closure_range_restrictL_ofTestFunctionₗ_top_of_shift (hp : p ≠ ∞) {K : Set E}
     (hK : IsCompact K) {I : Type*} {l : Filter I} [l.NeBot] {phi : I → ContDiffBump (0 : E)}
     (hphi : Tendsto (fun i => (phi i).rOut) l (𝓝 0)) {h : I → E} (hh : Tendsto h l (𝓝 0))

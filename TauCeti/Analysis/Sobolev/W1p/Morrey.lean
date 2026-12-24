@@ -12,45 +12,50 @@ import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 import TauCeti.Analysis.Calculus.Gradient
 import TauCeti.Analysis.Sobolev.Morrey.Basic
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Morrey's embedding for `W^{1,p}(ℝⁿ)`
+# Morrey's embedding for $`W^{1,p}(\mathbb{R}^n)`
 
-Let `E` be a finite-dimensional real inner product space of dimension `n`, with an additive Haar
-measure `μ`, and let `n < p < ∞`. This file proves Morrey's embedding on the whole space: every
-`u ∈ W^{1,p}(ℝⁿ)` has a representative which is Hölder continuous of exponent `1 - n / p`,
+Let $`E` be a finite-dimensional real inner product space of dimension $`n`, with an additive Haar
+measure $`\mu`, and let $`n < p < \infty`. This file proves Morrey's embedding on the whole space:
+every $`u \in W^{1,p}(\mathbb{R}^n)` has a representative which is Hölder continuous of exponent
+$`1 - n / p`,
 
-`‖u x - u y‖ ≤ C(n, p, μ) * ‖x - y‖ ^ (1 - n / p) * ‖∇u‖_{Lᵖ}`,
+$`\|u(x) - u(y)\| \le C(n, p, \mu) \cdot \|x - y\|^{1 - n / p} \cdot \|\nabla u\|_{L^p}`,
 
-with the explicit constant of Morrey's inequality for `C¹` functions
-(`TauCeti.holderWith_of_contDiff_of_finrank_lt`): writing `ω = μ(B(0, 1))` and
-`K = n ω (p - 1) / (p - n)`, it is `C = 2 ^ (n + 1) / (n ω) * K ^ (1 - 1 / p) * 2 ^ (1 - n / p)`.
-Only the gradient enters the Hölder constant, as it must: adding a constant to `u` changes nothing
-on the right-hand side.
+with the explicit constant of Morrey's inequality for $`C^1` functions
+({name}`TauCeti.holderWith_of_contDiff_of_finrank_lt`): writing $`\omega = \mu(B(0, 1))` and
+$`K = n \omega (p - 1) / (p - n)`, it is
+$`C = 2^{n + 1} / (n(\omega)) \cdot K^{1 - 1 / p} \cdot 2^{1 - n / p}`. Only the gradient enters the
+Hölder constant, as it must: adding a constant to $`u` changes nothing on the right-hand side.
 
 ## The argument
 
-Test functions are dense in `W^{1,p}(ℝⁿ)` (`TauCeti.W1p.denseRange_ofTestFunctionₗ_top`), so `u` is
-the Sobolev limit of test functions `φₖ`. Each `φₖ` satisfies Morrey's inequality with its own
-gradient norm, and these norms converge to `‖∇u‖_{Lᵖ}`. Convergence in `Lᵖ` gives a subsequence
-converging to `u` almost everywhere, so the Hölder inequality passes to the limit at every pair of
-points of a set of full measure. That set is dense, and a Hölder function on a dense set extends
-to a Hölder function on the whole space (`HolderOnWith.extend_of_dense`), which is the
-required representative.
+Test functions are dense in $`W^{1,p}(\mathbb{R}^n)`
+({name}`TauCeti.W1p.denseRange_ofTestFunctionₗ_top`), so $`u` is the Sobolev limit of test functions
+$`\varphi_k`. Each $`\varphi_k` satisfies Morrey's inequality with its own gradient norm, and these
+norms converge to $`\|\nabla u\|_{L^p}`. Convergence in $`L^p` gives a subsequence converging to
+$`u` almost everywhere, so the Hölder inequality passes to the limit at every pair of points of a
+set of full measure. That set is dense, and a Hölder function on a dense set extends to a Hölder
+function on the whole space ({name}`HolderOnWith.extend_of_dense`), which is the required
+representative.
 
 ## Main declarations
 
-* `TauCeti.W1p.exists_holderWith_ae_eq_value`: Morrey's embedding; a function in `W^{1,p}(ℝⁿ)`,
-  `n < p < ∞`, agrees almost everywhere with a Hölder continuous function of exponent `1 - n / p`,
-  whose Hölder constant is controlled by `‖∇u‖_{Lᵖ}`.
-* `TauCeti.W1p.morreyRepresentative`: the canonical continuous representative supplied by
+* {forward}`TauCeti.W1p.exists_holderWith_ae_eq_value`: Morrey's embedding; a function in
+  $`W^{1,p}(\mathbb{R}^n)`, $`n < p < \infty`, agrees almost everywhere with a Hölder continuous
+  function of exponent $`1 - n / p`, whose Hölder constant is controlled by $`\|\nabla u\|_{L^p}`.
+* {forward}`TauCeti.W1p.morreyRepresentative`: the canonical continuous representative supplied by
   Morrey's estimate.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 7.17.
-* L. C. Evans, *Partial Differential Equations*, §5.6.2, Theorem 4.
+* L. C. Evans, _Partial Differential Equations_, §5.6.2, Theorem 4.
 -/
 
 public section
@@ -66,8 +71,8 @@ variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpa
   [FiniteDimensional ℝ E] [BorelSpace E] {mu : Measure E} [mu.IsAddHaarMeasure]
   {p : ℝ≥0} [Fact (1 ≤ (p : ℝ≥0∞))]
 
-/-- The `Lᵖ` norm of the derivative of a test function on the whole space is the norm of its
-gradient in `W^{1,p}(ℝⁿ)`. -/
+/-- The $`L^p` norm of the derivative of a test function on the whole space is the norm of its
+gradient in $`W^{1,p}(\mathbb{R}^n)`. -/
 private theorem eLpNorm_fderiv_testFunction_eq (phi : 𝓓((⊤ : Opens E), ℝ)) :
     eLpNorm (fderiv ℝ (phi : E → ℝ)) p mu =
       ‖W1p.gradient (W1p.ofTestFunctionₗ mu ⊤ (p : ℝ≥0∞) phi)‖ₑ := by
@@ -84,8 +89,8 @@ private theorem eLpNorm_fderiv_testFunction_eq (phi : 𝓓((⊤ : Opens E), ℝ)
   exact eLpNorm_congr_norm_ae hfderiv hgrad
     (.of_forall fun x => (norm_gradient_eq_norm_fderiv _ x).symm)
 
-/-- **Morrey's inequality for a single test function**, with the Sobolev gradient norm of the
-test function in `W^{1,p}(ℝⁿ)`. -/
+/-- *Morrey's inequality for a single test function*, with the Sobolev gradient norm of the
+test function in $`W^{1,p}(\mathbb{R}^n)`. -/
 private theorem edist_testFunction_le (hp : (finrank ℝ E : ℝ≥0) < p)
     (phi : 𝓓((⊤ : Opens E), ℝ)) (x y : E) :
     edist (phi x) (phi y) ≤
@@ -101,11 +106,11 @@ private theorem edist_testFunction_le (hp : (finrank ℝ E : ℝ≥0) < p)
   have h := holderWith_of_contDiff_of_finrank_lt (μ := mu) hphi hp hfin x y
   rwa [eLpNorm_fderiv_testFunction_eq, toNNReal_eNorm] at h
 
-/-- **Morrey's embedding for `W^{1,p}(ℝⁿ)`.** If `p` exceeds the dimension `n` of the space and is
-finite, then every `u ∈ W^{1,p}(ℝⁿ)` agrees almost everywhere with a function which is Hölder
-continuous of exponent `1 - n / p`, with constant
-`2 ^ (n + 1) / (n ω) * K ^ (1 - 1 / p) * 2 ^ (1 - n / p) * ‖∇u‖_{Lᵖ}`, where `ω = μ(B(0, 1))`
-and `K = n ω (p - 1) / (p - n)`. -/
+/-- *Morrey's embedding for $`W^{1,p}(\mathbb{R}^n)`.* If {lean}`p` exceeds the dimension $`n` of
+the space and is finite, then every $`u \in W^{1,p}(\mathbb{R}^n)` agrees almost everywhere with a
+function which is Hölder continuous of exponent $`1 - n / p`, with constant
+$`2^{n + 1} / (n \omega) \cdot K^{1 - 1 / p} \cdot 2^{1 - n / p} \cdot \|\nabla u\|_{L^p}`, where
+$`\omega = \mu(B(0, 1))` and $`K = n \omega (p - 1) / (p - n)`. -/
 theorem W1p.exists_holderWith_ae_eq_value (hp : (finrank ℝ E : ℝ≥0) < p)
     (u : W1p mu ⊤ (p : ℝ≥0∞)) :
     ∃ g : E → ℝ,
@@ -190,8 +195,8 @@ theorem W1p.continuous_morreyRepresentative (u : W1p mu ⊤ (p : ℝ≥0∞))
   (W1p.holderWith_morreyRepresentative u hp).continuous
     (tsub_pos_of_lt ((div_lt_one (zero_le.trans_lt hp)).2 hp))
 
-/-- The canonical Morrey representative of `u` is the only continuous function that agrees almost
-everywhere with the Sobolev value of `u`. -/
+/-- The canonical Morrey representative of {lean}`u` is the only continuous function that agrees
+almost everywhere with the Sobolev value of {lean}`u`. -/
 theorem W1p.morreyRepresentative_eq_of_ae_eq (u : W1p mu ⊤ (p : ℝ≥0∞))
     (hp : (finrank ℝ E : ℝ≥0) < p) {w : E → ℝ} (hw : Continuous w)
     (h : W1p.value u =ᵐ[mu] w) : W1p.morreyRepresentative u hp = w :=
@@ -199,7 +204,7 @@ theorem W1p.morreyRepresentative_eq_of_ae_eq (u : W1p mu ⊤ (p : ℝ≥0∞))
     ((W1p.value_ae_eq_morreyRepresentative u hp).symm.trans h)
 
 /-- The canonical Morrey representative of a test function is the test function itself. This
-rule runs before simplification of subterms: otherwise the coercion of `⊤ : Opens E` in the
+rule runs before simplification of subterms: otherwise the coercion of {lean}`⊤ : Opens E` in the
 Sobolev space is simplified before the test function is recognized. -/
 @[simp↓]
 theorem W1p.morreyRepresentative_ofTestFunctionₗ (hp : (finrank ℝ E : ℝ≥0) < p)

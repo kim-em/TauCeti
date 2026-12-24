@@ -10,53 +10,60 @@ import TauCeti.Analysis.Sobolev.W1p.Exponent
 import TauCeti.Analysis.Sobolev.WeakDeriv.Bilinear.Gradient
 import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.MeasureTheory.Function.Lp.Restriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Products of bounded functions in `W^{1,p}(Ω)`
+# Products of bounded functions in $`W^{1,p}(\Omega)`
 
-Let `Ω` be an open subset of a finite-dimensional real inner product space `E` with an additive
-Haar measure, and let `1 < p ≤ ∞`. If `u, v ∈ W^{1,p}(Ω)` are bounded, `|u| ≤ R` and `|v| ≤ S`
-almost everywhere on `Ω`, then their product is again in `W^{1,p}(Ω)`, with the Leibniz rule
+Let $`\Omega` be an open subset of a finite-dimensional real inner product space $`E` with an
+additive Haar measure, and let $`1 < p \le \infty`. If $`u, v \in W^{1,p}(\Omega)` are bounded,
+$`|u| \le R` and $`|v| \le S` almost everywhere on $`\Omega`, then their product is again in
+$`W^{1,p}(\Omega)`, with the Leibniz rule
 
-`∇(u v) = u ∇v + v ∇u`,
+$`\nabla(u v) = u \nabla v + v \nabla u`,
 
 and with the product estimate
 
-`‖u v‖_{W^{1,p}} ≤ R ‖v‖_{W^{1,p}} + ‖u‖_{W^{1,p}} S`.
+$`\|u v\|_{W^{1,p}} \le R \|v\|_{W^{1,p}} + \|u\|_{W^{1,p}} S`.
 
-The constant is `1`, for the graph norm `‖(u, ∇u)‖_{Lᵖ}` of `W^{1,p}(Ω)` with the Euclidean norm on
-the jet `(u, ∇u) ∈ ℝ × E`. Neither `Ω` nor its boundary is restricted.
+The constant is $`1`, for the graph norm $`\|(u, \nabla u)\|_{L^p}` of $`W^{1,p}(\Omega)` with the
+Euclidean norm on the jet $`(u, \nabla u) \in \mathbb{R} \times E`. Neither $`\Omega` nor its
+boundary is restricted.
 
 This is the first-order case of the tame product estimate
-`‖f g‖_{Hˢ} ≤ C (‖f‖_∞ ‖g‖_{Hˢ} + ‖f‖_{Hˢ} ‖g‖_∞)` on the Bessel-potential spaces
-(`TemperedDistribution.exists_norm_toBesselPotentialSpace_smul_le`), and of the Moser estimate in
-`W^{k,p}(E)` (`TauCeti.Wkp.exists_value_ae_eq_mul_and_norm_le_of_ae_bound`), both of which come
-with unspecified constants: at `s = 1`, in the norm of `W^{1,2}`, which is equivalent to that of
-`H¹`, the estimate holds with constant `1`.
+$`\|f g\|_{H^s} \le C (\|f\|_{\infty} \|g\|_{H^s} + \|f\|_{H^s} \|g\|_{\infty})` on the
+Bessel-potential spaces
+({name (scope := "TauCeti.Analysis.Sobolev.BesselPotential.TameProduct")}`TauCeti.TemperedDistribution.exists_norm_toBesselPotentialSpace_smul_le`),
+and of the Moser estimate in $`W^{k,p}(E)`
+({name (scope := "TauCeti.Analysis.Sobolev.Wkp.Algebra.Bounded")}`TauCeti.Wkp.exists_value_ae_eq_mul_and_norm_le_of_ae_bound`),
+both of which come with unspecified constants: at $`s = 1`, in the norm of $`W^{1,2}`, which is
+equivalent to that of $`H^1`, the estimate holds with constant $`1`.
 
 ## Main declarations
 
-* `TauCeti.W1p.hasWeakFDerivOn_mul_of_ae_bound`: the weak Leibniz rule for bounded elements of
-  `W^{1,p}(Ω)`.
-* `TauCeti.W1p.exists_value_gradient_ae_eq_mul_and_norm_le_of_ae_bound`: the product lies in
-  `W^{1,p}(Ω)`, with weak gradient `u ∇v + v ∇u` and the product estimate with constant `1`.
+* {forward}`TauCeti.W1p.hasWeakFDerivOn_mul_of_ae_bound`: the weak Leibniz rule for bounded elements
+  of $`W^{1,p}(\Omega)`.
+* {forward}`TauCeti.W1p.exists_value_gradient_ae_eq_mul_and_norm_le_of_ae_bound`: the product lies
+  in $`W^{1,p}(\Omega)`, with weak gradient $`u \nabla v + v \nabla u` and the product estimate with
+  constant $`1`.
 
 ## The argument
 
-The Leibniz rule is `TauCeti.HasWeakFDerivOn.mul_innerSL_of_memLp`, the gradient form of
-`TauCeti.HasWeakFDerivOn.bilin_of_memLp`, which needs the factors and their derivatives only in
-Hölder-dual exponents on compact subsets of `Ω`: the gradients lie in `L^r` there for
-`r = min p 2 > 1`, and the bounded values in every finite exponent. For the estimate,
-pointwise
+The Leibniz rule is {name}`TauCeti.HasWeakFDerivOn.mul_innerSL_of_memLp`, the gradient form of
+{name}`TauCeti.HasWeakFDerivOn.bilin_of_memLp`, which needs the factors and their derivatives only
+in Hölder-dual exponents on compact subsets of $`\Omega`: the gradients lie in $`L^r` there for
+$`r = \min(p, 2) > 1`, and the bounded values in every finite exponent. For the estimate, pointwise
 
-`(u v, u ∇v + v ∇u) = u (v, ∇v) + v (0, ∇u)`,
+$`(u v, u \nabla v + v \nabla u) = u (v, \nabla v) + v (0, \nabla u)`,
 
-so the jet of `u v` is at most `|u|` times the jet of `v` plus `|v|` times the jet of `u`, and
-Hölder's inequality with exponents `∞` and `p` integrates this bound.
+so the jet of $`u v` is at most $`|u|` times the jet of $`v` plus $`|v|` times the jet of $`u`, and
+Hölder's inequality with exponents $`\infty` and $`p` integrates this bound.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §5.2.3 (the product rule in `W^{1,p}`).
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §5.2.3 (the product rule in $`W^{1,p}`).
 -/
 
 public section
@@ -71,8 +78,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {Omega : Opens E} {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- The jet of a product: `‖(a b, a g_b + b g_a)‖ ≤ |a| ‖(b, g_b)‖ + |b| ‖(a, g_a)‖` in the
-Euclidean norm of `ℝ × E`. -/
+/-- The jet of a product: $`\|(a b, a g_b + b g_a)\| \le |a| \|(b, g_b)\| + |b| \|(a, g_a)\|` in the
+Euclidean norm of $`\mathbb{R} \times E`. -/
 private theorem norm_toLp_mul_le (a b : ℝ) (ga gb : E) :
     ‖WithLp.toLp 2 (a * b, a • gb + b • ga)‖ ≤
       ‖a‖ * ‖WithLp.toLp 2 (b, gb)‖ + ‖b‖ * ‖WithLp.toLp 2 (a, ga)‖ := by
@@ -88,9 +95,9 @@ private theorem norm_toLp_mul_le (a b : ℝ) (ga gb : E) :
   rw [norm_smul, norm_smul]
   gcongr
 
-/-- **The weak Leibniz rule for bounded elements of `W^{1,p}(Ω)`.** Let `1 < p ≤ ∞` and let
-`u, v ∈ W^{1,p}(Ω)` be essentially bounded on `Ω`. Then `u v` has the weak derivative
-`⟪u ∇v + v ∇u, ·⟫` on `Ω`. -/
+/-- *The weak Leibniz rule for bounded elements of $`W^{1,p}(\Omega)`.* Let $`1 < p \le \infty` and
+let $`u, v \in W^{1,p}(\Omega)` be essentially bounded on $`\Omega`. Then $`u v` has the weak
+derivative $`\langle u \nabla v + v \nabla u, \cdot \rangle` on $`\Omega`. -/
 theorem W1p.hasWeakFDerivOn_mul_of_ae_bound (hp : 1 < p) (u v : W1p mu Omega p) {R S : ℝ}
     (hu : ∀ᵐ x ∂mu.restrict Omega, ‖W1p.value u x‖ ≤ R)
     (hv : ∀ᵐ x ∂mu.restrict Omega, ‖W1p.value v x‖ ≤ S) :
@@ -130,8 +137,8 @@ theorem W1p.hasWeakFDerivOn_mul_of_ae_bound (hp : 1 < p) (u v : W1p mu Omega p) 
     hsr.le (W1p.hasWeakFDerivOn v) hup hDup hvq hDvq
 
 omit [FiniteDimensional ℝ E] in
-/-- If the jet of `w` is pointwise at most `|u|` times the jet of `v` plus `|v|` times the jet of
-`u`, and `|u| ≤ R`, `|v| ≤ S`, then `‖w‖ ≤ R ‖v‖ + ‖u‖ S`. -/
+/-- If the jet of {lean}`w` is pointwise at most $`|u|` times the jet of {lean}`v` plus $`|v|` times
+the jet of {lean}`u`, and $`|u| \le R`, $`|v| \le S`, then $`\|w\| \le R \|v\| + \|u\| S`. -/
 private theorem W1p.norm_le_of_ae_norm_le {u v w : W1p mu Omega p} {R S : ℝ}
     (hu : ∀ᵐ x ∂mu.restrict Omega, ‖W1p.value u x‖ ≤ R)
     (hv : ∀ᵐ x ∂mu.restrict Omega, ‖W1p.value v x‖ ≤ S)
@@ -156,13 +163,14 @@ private theorem W1p.norm_le_of_ae_norm_le {u v w : W1p mu Omega p} {R S : ℝ}
       ((norm_nonneg _).trans hu.exists.choose_spec) ((norm_nonneg _).trans hv.exists.choose_spec)
       hle
 
-/-- **The product of two bounded elements of `W^{1,p}(Ω)`.** Let `1 < p ≤ ∞` and let
-`u, v ∈ W^{1,p}(Ω)` with `|u| ≤ R` and `|v| ≤ S` almost everywhere on `Ω`. Then the product
-`u v` is the value of some `w ∈ W^{1,p}(Ω)` with weak gradient `u ∇v + v ∇u`, and
+/-- *The product of two bounded elements of $`W^{1,p}(\Omega)`.* Let $`1 < p \le \infty` and let
+$`u, v \in W^{1,p}(\Omega)` with $`|u| \le R` and $`|v| \le S` almost everywhere on $`\Omega`. Then
+the product $`u v` is the value of some $`w \in W^{1,p}(\Omega)` with weak gradient
+$`u \nabla v + v \nabla u`, and
 
-`‖w‖ ≤ R ‖v‖ + ‖u‖ S`.
+$`\|w\| \le R \|v\| + \|u\| S`.
 
-This is the product estimate of `W^{1,p}(Ω) ∩ L^∞(Ω)` with constant `1`. -/
+This is the product estimate of $`W^{1,p}(\Omega) \cap L^{\infty}(\Omega)` with constant $`1`. -/
 theorem W1p.exists_value_gradient_ae_eq_mul_and_norm_le_of_ae_bound (hp : 1 < p)
     (u v : W1p mu Omega p) {R S : ℝ} (hu : ∀ᵐ x ∂mu.restrict Omega, ‖W1p.value u x‖ ≤ R)
     (hv : ∀ᵐ x ∂mu.restrict Omega, ‖W1p.value v x‖ ≤ S) :

@@ -9,20 +9,25 @@ public import TauCeti.Analysis.Sobolev.WeakDeriv.Divergence.Basic
 public import Mathlib.Analysis.InnerProductSpace.TwoDim
 import TauCeti.Analysis.Calculus.Gradient
 import TauCeti.Analysis.InnerProductSpace.Trace.Free
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The divergence of linear fields and of skew gradients
 
-A linear vector field `T` has constant divergence `tr T`
-(`ContinuousLinearMap.hasWeakDivergenceOn`), so on a nonempty open set it is solenoidal exactly
-when it is trace free;
-in particular the identity field `x ↦ x` has divergence `dim E` (`TauCeti.hasWeakDivergenceOn_id`).
+A linear vector field $`T` has constant divergence $`\operatorname{tr} T`
+({forward}`ContinuousLinearMap.hasWeakDivergenceOn`), so on a nonempty open set it is solenoidal
+exactly when it is trace free; in particular the identity field $`x \mapsto x` has divergence
+$`\dim E` ({forward}`TauCeti.hasWeakDivergenceOn_id`).
 
-For a skew-adjoint `S` and a `C²` function `ψ`, the field `S ∇ψ` is solenoidal
-(`ContDiffOn.isSolenoidalOn_apply_gradient`): its divergence is the trace pairing of `S` with the
-Hessian of `ψ`, which is symmetric, and that pairing vanishes. In an oriented plane, with `S` the
-rotation `J` by a right angle, this is the solenoidal field `∇^⊥ψ = J ∇ψ` of the stream function
-`ψ` (`Orientation.isSolenoidalOn_rightAngleRotation_gradient`), in coordinates `(-∂₂ψ, ∂₁ψ)`.
+For a skew-adjoint $`S` and a $`C^2` function $`\psi`, the field $`S \nabla\psi` is solenoidal
+({forward}`ContDiffOn.isSolenoidalOn_apply_gradient`): its divergence is the trace pairing of $`S`
+with the Hessian of $`\psi`, which is symmetric, and that pairing vanishes. In an oriented plane,
+with $`S` the rotation $`J` by a right angle, this is the solenoidal field
+$`\nabla^{\perp}\psi = J \nabla\psi` of the stream function $`\psi`
+({forward}`Orientation.isSolenoidalOn_rightAngleRotation_gradient`), in coordinates
+$`(-\partial_2\psi, \partial_1\psi)`.
 -/
 
 public section
@@ -35,7 +40,7 @@ open scoped Gradient InnerProductSpace Topology
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure] {Ω : Opens E}
 
-/-- A linear vector field `T` has constant weak divergence `tr T`. -/
+/-- A linear vector field {lean}`T` has constant weak divergence $`\operatorname{tr} T`. -/
 theorem _root_.ContinuousLinearMap.hasWeakDivergenceOn (T : E →L[ℝ] E) :
     HasWeakDivergenceOn μ Ω T (fun _ ↦ LinearMap.trace ℝ E T) := by
   simpa only [ContinuousLinearMap.fderiv] using
@@ -49,13 +54,13 @@ theorem _root_.ContinuousLinearMap.isSolenoidalOn_iff (T : E →L[ℝ] E)
   simp only [ContinuousLinearMap.fderiv]
   exact ⟨fun h ↦ h _ hΩ.some_mem, fun h _ _ ↦ h⟩
 
-/-- The identity vector field `x ↦ x` has weak divergence `dim E`. -/
+/-- The identity vector field $`x \mapsto x` has weak divergence $`\dim E`. -/
 theorem hasWeakDivergenceOn_id :
     HasWeakDivergenceOn μ Ω id (fun _ ↦ (Module.finrank ℝ E : ℝ)) := by
   simpa using (ContinuousLinearMap.id ℝ E).hasWeakDivergenceOn (μ := μ) (Ω := Ω)
 
-/-- For a skew-adjoint `S`, one with `⟪S u, w⟫ = -⟪u, S w⟫`, the field `S ∇ψ` of a function `ψ`
-that is `C²` on `Ω` is solenoidal on `Ω`. -/
+/-- For a skew-adjoint {lean}`S`, one with {lean}`∀ u w, ⟪S u, w⟫_ℝ = -⟪u, S w⟫_ℝ`, the field
+$`S \nabla\psi` of a function {lean}`ψ` that is $`C^2` on {lean}`Ω` is solenoidal on {lean}`Ω`. -/
 theorem _root_.ContDiffOn.isSolenoidalOn_apply_gradient {ψ : E → ℝ} (hψ : ContDiffOn ℝ 2 ψ Ω)
     {S : E →L[ℝ] E} (hS : ∀ u w, ⟪S u, w⟫_ℝ = -⟪u, S w⟫_ℝ) :
     IsSolenoidalOn μ Ω (fun x ↦ S (∇ ψ x)) := by
@@ -78,8 +83,9 @@ theorem _root_.ContDiffOn.isSolenoidalOn_apply_gradient {ψ : E → ℝ} (hψ : 
   exact LinearMap.trace_comp_eq_zero_of_inner_left_eq_neg hS
     (isSymmetric_of_hasFDerivAt_gradient hψd hd)
 
-/-- **Stream functions.** In an oriented Euclidean plane, the field `∇^⊥ψ = J ∇ψ` of a function
-`ψ` that is `C²` on `Ω`, with `J` the rotation by a right angle, is solenoidal on `Ω`. -/
+/-- *Stream functions.* In an oriented Euclidean plane, the field
+$`\nabla^{\perp}\psi = J \nabla\psi` of a function {lean}`ψ` that is $`C^2` on {lean}`Ω`, with $`J`
+the rotation by a right angle, is solenoidal on {lean}`Ω`. -/
 theorem _root_.Orientation.isSolenoidalOn_rightAngleRotation_gradient
     [Fact (Module.finrank ℝ E = 2)] (o : Orientation ℝ E (Fin 2)) {ψ : E → ℝ}
     (hψ : ContDiffOn ℝ 2 ψ Ω) : IsSolenoidalOn μ Ω (fun x ↦ o.rightAngleRotation (∇ ψ x)) :=

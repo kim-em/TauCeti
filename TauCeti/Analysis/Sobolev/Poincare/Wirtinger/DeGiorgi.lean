@@ -8,43 +8,46 @@ module
 public import TauCeti.Analysis.Sobolev.Poincare.Wirtinger.W1p
 public import TauCeti.Analysis.Sobolev.W1p.LevelSet
 import TauCeti.MeasureTheory.Integral.Bochner.CauchySchwarz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # De Giorgi's isoperimetric inequality
 
-Let `Ω` be a bounded convex open subset of a finite-dimensional real inner product space `E` of
-dimension `n`, and let `μ` be an additive Haar measure.  For `u ∈ W^{1,p}(Ω)`, `1 ≤ p ≤ ∞`, and
-levels `k < l`, this file proves **De Giorgi's isoperimetric inequality**
+Let $`\Omega` be a bounded convex open subset of a finite-dimensional real inner product space $`E`
+of dimension $`n`, and let $`\mu` be an additive Haar measure. For $`u \in W^{1,p}(\Omega)`,
+$`1 \le p \le \infty`, and levels $`k < l`, this file proves *De Giorgi's isoperimetric inequality*
 
-`(l - k) · |{u ≥ l}| · |{u ≤ k}| ≤ μ(B(0, 1)) · (diam Ω) ^ (n + 1) · ∫_{k < u < l} |∇u|`,
+$`(l - k) \cdot |\{u \ge l\}| \cdot |\{u \le k\}| \le \mu(B(0, 1)) \cdot (\operatorname{diam} \Omega)^{n + 1} \cdot \int_{k < u < l} |\nabla u|`,
 
-all sets being taken inside `Ω`.  On a ball of radius `R` the constant is
-`μ(B(0, 1)) · (2R) ^ (n + 1)`; its value depends on the normalization of `μ`.
+all sets being taken inside $`\Omega`.  On a ball of radius $`R` the constant is
+$`\mu(B(0, 1)) \cdot (2R)^{n + 1}`; its value depends on the normalization of $`\mu`.
 
 The inequality quantifies how a Sobolev function passes from low to high values: if both
-`{u ≤ k}` and `{u ≥ l}` occupy a fixed proportion of `Ω`, then `∇u` carries a definite amount of
-mass on the strip `{k < u < l}` in between.  This is the ingredient of De Giorgi's proof of
-Hölder continuity for weak solutions of divergence-form equations with bounded measurable
-coefficients that turns a lower bound on the measure of `{u ≤ k}` into a decay of the measure of
-`{u ≥ l}` along a sequence of levels.  Only the `L¹` norm of `∇u` on the strip enters, which is
-why the inequality is stated for every exponent `p` and proved at `p = 1`.
+$`\{u \le k\}` and $`\{u \ge l\}` occupy a fixed proportion of $`\Omega`, then $`\nabla u` carries a
+definite amount of mass on the strip $`\{k < u < l\}` in between. This is the ingredient of De
+Giorgi's proof of Hölder continuity for weak solutions of divergence-form equations with bounded
+measurable coefficients that turns a lower bound on the measure of $`\{u \le k\}` into a decay of
+the measure of $`\{u \ge l\}` along a sequence of levels. Only the $`L^1` norm of $`\nabla u` on the
+strip enters, which is why the inequality is stated for every exponent $`p` and proved at $`p = 1`.
 
 ## Main declarations
 
-* `TauCeti.W1p.sub_mul_measureReal_mul_measureReal_le_of_convex`: the inequality on a bounded
-  convex domain.
-* `TauCeti.W1p.sub_mul_measureReal_mul_measureReal_le_of_eq_ball`: the inequality on a ball of
-  radius `R`, with constant `μ(B(0, 1)) (2R) ^ (n + 1)`.
-* `TauCeti.W1p.sub_mul_measureReal_mul_measureReal_le_of_ball_subset`: the same inequality for
-  a ball contained in a larger Sobolev domain.
-* `TauCeti.W1p.sq_sub_mul_measureReal_mul_measureReal_le_of_ball_subset`: its squared form for
-  `u ∈ W^{1,2}(Ω)`, with the `L²` energy of the truncation `(u - k)⁺` on the ball.
+* {forward}`TauCeti.W1p.sub_mul_measureReal_mul_measureReal_le_of_convex`: the inequality on a
+  bounded convex domain.
+* {forward}`TauCeti.W1p.sub_mul_measureReal_mul_measureReal_le_of_eq_ball`: the inequality on a ball
+  of radius $`R`, with constant $`\mu(B(0, 1)) (2R)^{n + 1}`.
+* {forward}`TauCeti.W1p.sub_mul_measureReal_mul_measureReal_le_of_ball_subset`: the same inequality
+  for a ball contained in a larger Sobolev domain.
+* {forward}`TauCeti.W1p.sq_sub_mul_measureReal_mul_measureReal_le_of_ball_subset`: its squared form
+  for $`u \in W^{1,2}(\Omega)`, with the $`L^2` energy of the truncation $`(u - k)^+` on the ball.
 
 ## References
 
 * E. De Giorgi, *Sulla differenziabilità e l'analiticità delle estremali degli integrali
   multipli regolari*, Mem. Accad. Sci. Torino (1957).
-* Q. Han, F. Lin, *Elliptic Partial Differential Equations*, Chapter 4.
+* Q. Han, F. Lin, _Elliptic Partial Differential Equations_, Chapter 4.
 * L. Caffarelli, A. Vasseur, *The De Giorgi method for regularity of solutions of elliptic
   equations and its applications to fluid dynamics*, Discrete Contin. Dyn. Syst. Ser. S (2010).
 -/
@@ -62,9 +65,9 @@ variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpa
   [FiniteDimensional ℝ E] [BorelSpace E] {mu : Measure E} [mu.IsAddHaarMeasure]
   {Omega : Opens E} {p : ENNReal} [Fact (1 ≤ p)]
 
-/-- The double truncation `w = (u - k)⁺ - (u - l)⁺` of `u ∈ W^{1,p}(Ω)` at levels `k < l`, on a
-domain of finite measure, as an element of `W^{1,1}(Ω)`: its weak gradient is `1_{k < u < l} ∇u`,
-the level set `{u = l}` contributing nothing. -/
+/-- The double truncation $`w = (u - k)^+ - (u - l)^+` of $`u \in W^{1,p}(\Omega)` at levels
+$`k < l`, on a domain of finite measure, as an element of $`W^{1,1}(\Omega)`: its weak gradient is
+$`1_{k < u < l} \nabla u`, the level set $`\{u = l\}` contributing nothing. -/
 private theorem exists_w1p_one_truncation [IsFiniteMeasure (mu.restrict (Omega : Set E))]
     (u : W1p mu Omega p) {k l : ℝ} (hkl : k < l) :
     ∃ w : W1p mu Omega 1,
@@ -107,8 +110,8 @@ private theorem exists_w1p_one_truncation [IsFiniteMeasure (mu.restrict (Omega :
       simp [indicator, h2, hk, hl]
 
 omit [FiniteDimensional ℝ E] in
-/-- The double truncation `w = (u - k)⁺ - (u - l)⁺` at levels `k < l` has `L¹` norm at least
-`(l - k) |{u ≥ l}|`, since `w ≥ l - k` on that set. -/
+/-- The double truncation $`w = (u - k)^+ - (u - l)^+` at levels $`k < l` has $`L^1` norm at least
+$`(l - k) |\{u \ge l\}|`, since $`w \ge l - k` on that set. -/
 private theorem ofReal_mul_measure_le_eLpNorm_value_truncation (u : W1p mu Omega p)
     {w : W1p mu Omega 1} {k l : ℝ} (hkl : k < l)
     (hA : MeasurableSet {x | l ≤ W1p.value u x})
@@ -128,8 +131,8 @@ private theorem ofReal_mul_measure_le_eLpNorm_value_truncation (u : W1p mu Omega
     exact zero_le
 
 omit [FiniteDimensional ℝ E] in
-/-- The `W^{1,1}` seminorm of the double truncation `w` of `u` is the `L¹` mass of `∇u` on the
-strip `{k < u < l}`. -/
+/-- The $`W^{1,1}` seminorm of the double truncation {lean}`w` of {lean}`u` is the $`L^1` mass of
+$`\nabla u` on the strip $`\{k < u < l\}`. -/
 private theorem enorm_gradient_truncation_eq [IsFiniteMeasure (mu.restrict (Omega : Set E))]
     (u : W1p mu Omega p) {w : W1p mu Omega 1} {k l : ℝ}
     (hC : MeasurableSet {x | k < W1p.value u x ∧ W1p.value u x < l})
@@ -143,14 +146,14 @@ private theorem enorm_gradient_truncation_eq [IsFiniteMeasure (mu.restrict (Omeg
     lintegral_congr_ae hwgrad, lintegral_indicator hC, ofReal_integral_norm_eq_lintegral_eNorm]
   exact ((Lp.memLp (W1p.gradient u)).integrable Fact.out).integrableOn
 
-/-- **De Giorgi's isoperimetric inequality.**  Let `Ω` be a bounded convex open set in a
-finite-dimensional real inner product space of dimension `n`, let `u ∈ W^{1,p}(Ω)` with
-`1 ≤ p ≤ ∞`, and let `k < l`.  Then, all sets being taken inside `Ω`,
+/-- *De Giorgi's isoperimetric inequality.*  Let $`\Omega` be a bounded convex open set in a
+finite-dimensional real inner product space of dimension $`n`, let $`u \in W^{1,p}(\Omega)` with
+$`1 \le p \le \infty`, and let $`k < l`.  Then, all sets being taken inside $`\Omega`,
 
-`(l - k) · |{u ≥ l}| · |{u ≤ k}| ≤ μ(B(0, 1)) · (diam Ω) ^ (n + 1) · ∫_{k < u < l} |∇u|`.
+$`(l - k) \cdot |\{u \ge l\}| \cdot |\{u \le k\}| \le \mu(B(0, 1)) \cdot (\operatorname{diam} \Omega)^{n + 1} \cdot \int_{k < u < l} |\nabla u|`.
 
-A function that is both `≤ k` and `≥ l` on sets of positive measure must have a weak gradient
-of definite `L¹` mass on the strip `{k < u < l}`. -/
+A function that is both $`\le k` and $`\ge l` on sets of positive measure must have a weak gradient
+of definite $`L^1` mass on the strip $`\{k < u < l\}`. -/
 theorem W1p.sub_mul_measureReal_mul_measureReal_le_of_convex
     (hconv : Convex ℝ (Omega : Set E)) (hb : Bornology.IsBounded (Omega : Set E))
     (u : W1p mu Omega p) {k l : ℝ} (hkl : k < l) :
@@ -212,12 +215,12 @@ theorem W1p.sub_mul_measureReal_mul_measureReal_le_of_convex
       ≤ K / mu.real S * I * mu.real S := by gcongr
     _ = K * I := by field_simp
 
-/-- **De Giorgi's isoperimetric inequality on a ball.**  For `u ∈ W^{1,p}(B(c, R))`,
-`1 ≤ p ≤ ∞`, and levels `k < l`, all sets being taken inside the ball,
+/-- *De Giorgi's isoperimetric inequality on a ball.*  For $`u \in W^{1,p}(B(c, R))`,
+$`1 \le p \le \infty`, and levels $`k < l`, all sets being taken inside the ball,
 
-`(l - k) · |{u ≥ l}| · |{u ≤ k}| ≤ μ(B(0, 1)) · (2R) ^ (n + 1) · ∫_{k < u < l} |∇u|`.
+$`(l - k) \cdot |\{u \ge l\}| \cdot |\{u \le k\}| \le \mu(B(0, 1)) \cdot (2R)^{n + 1} \cdot \int_{k < u < l} |\nabla u|`.
 
-The power `R ^ (n + 1)` is the one forced by scaling. -/
+The power $`R^{n + 1}` is the one forced by scaling. -/
 theorem W1p.sub_mul_measureReal_mul_measureReal_le_of_eq_ball {c : E} {R : ℝ} (hR : 0 ≤ R)
     (hOmega : (Omega : Set E) = ball c R) (u : W1p mu Omega p) {k l : ℝ} (hkl : k < l) :
     (l - k) * (mu.restrict Omega).real {x | l ≤ W1p.value u x} *
@@ -233,13 +236,13 @@ theorem W1p.sub_mul_measureReal_mul_measureReal_le_of_eq_ball {c : E} {R : ℝ} 
   rw [hOmega]
   exact diam_ball hR
 
-/-- **De Giorgi's isoperimetric inequality on a ball contained in the Sobolev domain.**
-For `u ∈ W^{1,p}(Ω)`, a ball `B(c, R) ⊆ Ω`, and levels `k < l`, all level sets and the gradient
-integral being restricted to the ball,
+/-- *De Giorgi's isoperimetric inequality on a ball contained in the Sobolev domain.* For
+$`u \in W^{1,p}(\Omega)`, a ball $`B(c, R) \subseteq \Omega`, and levels $`k < l`, all level sets
+and the gradient integral being restricted to the ball,
 
-`(l - k) · |{u ≥ l}| · |{u ≤ k}| ≤ μ(B(0, 1)) · (2R) ^ (n + 1) · ∫_{k < u < l} |∇u|`.
+$`(l - k) \cdot |\{u \ge l\}| \cdot |\{u \le k\}| \le \mu(B(0, 1)) \cdot (2R)^{n + 1} \cdot \int_{k < u < l} |\nabla u|`.
 
-This is the ball inequality applied to the Sobolev restriction of `u`. -/
+This is the ball inequality applied to the Sobolev restriction of {lean}`u`. -/
 theorem W1p.sub_mul_measureReal_mul_measureReal_le_of_ball_subset {c : E} {R : ℝ}
     (hR : 0 ≤ R) (hball : ball c R ⊆ (Omega : Set E)) (u : W1p mu Omega p)
     {k l : ℝ} (hkl : k < l) :
@@ -271,16 +274,16 @@ theorem W1p.sub_mul_measureReal_mul_measureReal_le_of_ball_subset {c : E} {R : �
   exact hiso
 
 
-/-- **De Giorgi's isoperimetric inequality, squared form.** For `u ∈ W^{1,2}(Ω)`, a ball
-`B(c, R) ⊆ Ω`, and levels `k < l` with `w = (u - k)⁺ ∈ L²(Ω)`, all level sets being restricted
-to the ball,
+/-- *De Giorgi's isoperimetric inequality, squared form.* For $`u \in W^{1,2}(\Omega)`, a ball
+$`B(c, R) \subseteq \Omega`, and levels $`k < l` with $`w = (u - k)^+ \in L^2(\Omega)`, all level
+sets being restricted to the ball,
 
-`((l - k) · |{u ≥ l}| · |{u ≤ k}|)² ≤ (μ(B(0, 1)) · (2R) ^ (n + 1))² · |{k < u < l}| · ∫_B |∇w|²`,
+$`((l - k) \cdot |\{u \ge l\}| \cdot |\{u \le k\}|)^2 \le (\mu(B(0, 1)) \cdot (2R)^{n + 1})^2 \cdot |\{k < u < l\}| \cdot \int_B |\nabla w|^2`,
 
-where `B = B(c, R)`.
+where $`B = B(c, R)`.
 
 This is the isoperimetric inequality on the ball followed by the Cauchy–Schwarz inequality on the
-strip `{k < u < l}`, where `∇u = ∇w`. -/
+strip $`\{k < u < l\}`, where $`\nabla u = \nabla w`. -/
 theorem W1p.sq_sub_mul_measureReal_mul_measureReal_le_of_ball_subset {c : E} {R : ℝ}
     (hR : 0 ≤ R) (hball : ball c R ⊆ (Omega : Set E)) (u : W1p mu Omega 2) {k l : ℝ}
     (hkl : k < l) (hwLp : MemLp (fun x => max (W1p.value u x - k) 0) 2 (mu.restrict Omega)) :

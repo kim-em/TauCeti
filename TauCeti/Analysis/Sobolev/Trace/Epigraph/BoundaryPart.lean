@@ -7,28 +7,33 @@ module
 
 public import TauCeti.Analysis.Sobolev.Trace.Epigraph.Basic
 public import TauCeti.Analysis.Sobolev.W1p.BoundaryPart.ChangeOfVariables
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flattening boundary parts of the region above a Lipschitz graph
 
-Let `φ : E → ℝ` be `K`-Lipschitz. Precomposition with inverse graph flattening
-`(t, y) ↦ (t + φ y, y)` identifies `W^{1,p}` of the region above the graph of `φ`
-(`TauCeti.normalEpigraph φ`) with `W^{1,p}` of the half-space `{0 < t}`
-(`TauCeti.W1p.normalEpigraphEquivL`). This file shows that for `1 ≤ p < ∞` the identification
-respects vanishing on a part of the boundary: `u` lies in `W^{1,p}_Γ` of the region, in the sense
-of `TauCeti.w1pVanishingOnSubmodule`, exactly when its flattening lies in `W^{1,p}_{Γ'}` of the
-half-space, where `Γ'` is the image of `Γ` under graph flattening `(t, y) ↦ (t - φ y, y)`. A part
-`{(φ y, y) | y ∈ B}` of the graph goes to the part `{0} × B` of the boundary hyperplane.
+Let $`\varphi : E \to \mathbb{R}` be $`K`-Lipschitz. Precomposition with inverse graph flattening
+$`(t, y) \mapsto (t + \varphi y, y)` identifies $`W^{1,p}` of the region above the graph of
+$`\varphi` ({name}`TauCeti.normalEpigraph` applied to $`\varphi`) with $`W^{1,p}` of the
+half-space $`\{0 < t\}` ({name}`TauCeti.W1p.normalEpigraphEquivL`). This file shows that for
+$`1 \le p < \infty` the identification respects vanishing on a part of the boundary: $`u` lies
+in $`W^{1,p}_{\Gamma}` of the region, in the sense of {name}`TauCeti.w1pVanishingOnSubmodule`,
+exactly when its flattening lies in $`W^{1,p}_{\Gamma'}` of the half-space,
+where $`\Gamma'` is the image of $`\Gamma` under graph
+flattening $`(t, y) \mapsto (t - \varphi y, y)`. A part $`\{(\varphi(y), y) \mid y \in B\}` of the
+graph goes to the part $`\{0\} \times B` of the boundary hyperplane.
 
 Graph flattening is only Lipschitz, not smooth, so this rests on the Lipschitz transport
-`TauCeti.W1p.compMeasurePreservingL_mem_w1pVanishingOnSubmodule_iff`. It reduces
+{name}`TauCeti.W1p.compMeasurePreservingL_mem_w1pVanishingOnSubmodule_iff`. It reduces
 statements about functions vanishing on a part of a Lipschitz graph to the half-space with a part
-of its boundary hyperplane, for instance the description of `W^{1,p}_Γ` by the trace.
+of its boundary hyperplane, for instance the description of $`W^{1,p}_{\Gamma}` by the trace.
 
 ## Main declarations
 
-* `TauCeti.W1p.normalEpigraphEquivL_mem_w1pVanishingOnSubmodule_iff`: flattening preserves and
-  reflects vanishing on a boundary part.
+* {forward}`TauCeti.W1p.normalEpigraphEquivL_mem_w1pVanishingOnSubmodule_iff`: flattening preserves
+  and reflects vanishing on a boundary part.
 
 ## References
 
@@ -49,10 +54,11 @@ open scoped ENNReal NNReal
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {φ : C(E, ℝ)} {K : ℝ≥0} {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **Flattening preserves and reflects vanishing on a boundary part.** For `1 ≤ p < ∞` and any
-set `Γ`, the flattening of `u ∈ W^{1,p}` of the region above the graph of a Lipschitz `φ` lies in
-`W^{1,p}_{Γ'}` of the half-space `{0 < t}`, for the image `Γ'` of `Γ` under graph flattening,
-exactly when `u` lies in `W^{1,p}_Γ` of the region. -/
+/-- *Flattening preserves and reflects vanishing on a boundary part.* For $`1 \le p < \infty` and
+any set {lean}`Γ`, the flattening of $`u \in W^{1,p}` of the region above the graph of a Lipschitz
+{lean}`φ` lies in $`W^{1,p}_{\Gamma'}` of the half-space $`\{0 < t\}`, for the image $`\Gamma'` of
+{lean}`Γ` under graph flattening, exactly when {lean}`u` lies in $`W^{1,p}_{\Gamma}` of the region.
+-/
 theorem W1p.normalEpigraphEquivL_mem_w1pVanishingOnSubmodule_iff (hp : p ≠ ∞)
     (hφ : LipschitzWith K φ) (Γ : Set (WithLp 2 (ℝ × E))) (u : W1p volume (normalEpigraph φ) p) :
     W1p.normalEpigraphEquivL hφ u ∈ w1pVanishingOnSubmodule volume (normalHalfSpace 0) p

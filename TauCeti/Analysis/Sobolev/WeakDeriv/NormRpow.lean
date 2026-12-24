@@ -17,61 +17,68 @@ import TauCeti.Analysis.Sobolev.WeakDeriv.Local
 import TauCeti.Analysis.Sobolev.WeakDeriv.Removable
 import TauCeti.MeasureTheory.Integral.DominatedConvergence
 import TauCeti.MeasureTheory.Integral.NormRpow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak derivatives of norm powers
 
-Let `E` be a finite-dimensional real inner product space of dimension `d`. For every real
-exponent `s > 1 - d`, the power `x ↦ ‖x‖ ^ s` is weakly differentiable on every open set, with
-weak derivative its classical derivative `s ‖x‖ ^ (s - 2) ⟪x, ·⟫` away from the origin.
-The condition `s > 1 - d` makes that derivative, whose norm is `|s| ‖x‖ ^ (s - 1)` away from the
-origin, locally integrable.
+Let $`E` be a finite-dimensional real inner product space of dimension $`d`. For every real exponent
+$`s > 1 - d`, the power $`x \mapsto \|x\|^s` is weakly differentiable on every open set, with weak
+derivative its classical derivative $`s \|x\|^{s - 2} \langle x, \cdot \rangle` away from the
+origin. The condition $`s > 1 - d` makes that derivative, whose norm is $`|s| \|x\|^{s - 1}` away
+from the origin, locally integrable.
 
-For `s > 0` the power is continuous and the origin is a removable point
-(`TauCeti.hasWeakFDerivOn_of_hasFDerivAt_off_countable`). For `s ≤ 0`, where the power is
-unbounded near the origin unless `s = 0`, the power is replaced by the smooth regularizations
-`(‖x‖ ^ 2 + t) ^ (s / 2)`, whose values and derivatives are dominated by those at `t = 0`, and
-dominated convergence passes the integration by parts identity to the limit `t → 0⁺`.
+For $`s > 0` the power is continuous and the origin is a removable point
+({name}`TauCeti.hasWeakFDerivOn_of_hasFDerivAt_off_countable`). For $`s \le 0`, where the power is
+unbounded near the origin unless $`s = 0`, the power is replaced by the smooth regularizations
+$`(\|x\|^2 + t)^{s / 2}`, whose values and derivatives are dominated by those at $`t = 0`, and
+dominated convergence passes the integration by parts identity to the limit $`t \to 0^+`.
 
 This adapts the regularization proof first given for the Newtonian kernel in Tau Ceti's
-`TauCeti.integral_newtonianKernel_mul_fderiv_eq_neg_fderiv_mul`
-(`TauCeti/Analysis/PDE/FundamentalSolution/Euclidean/DistributionalLaplacian.lean`), replacing the
-exponent `2 - n` by an arbitrary exponent; that theorem is derived from the general one here.
+{name (scope := "TauCeti.Analysis.PDE.FundamentalSolution.Euclidean.DistributionalLaplacian")}`TauCeti.integral_newtonianKernel_mul_fderiv_eq_neg_fderiv_mul`
+({module -checked}`TauCeti.Analysis.PDE.FundamentalSolution.Euclidean.DistributionalLaplacian`),
+replacing the exponent $`2 - n` by an arbitrary exponent; that theorem is derived from the general
+one here.
 
-The same regularization shows that for `s > -d` the products `‖x‖ ^ s ⟪x, v⟫` are weakly
-differentiable on every open set, with their classical derivatives
-`‖x‖ ^ s ⟪v, ·⟫ + s ‖x‖ ^ (s - 2) ⟪x, v⟫ ⟪x, ·⟫`: for `s ≤ 0` their regularizations
-`(‖x‖ ^ 2 + t) ^ (s / 2) ⟪x, v⟫` and the derivatives of those converge in `L¹` on the unit ball,
-dominated by `‖v‖ ‖x‖ ^ (s + 1)` and by `(1 + |s|) ‖v‖ ‖x‖ ^ s`. At `s = -1` these are the
-coordinates of the unit radial field `x / ‖x‖`, the weak gradient of the norm, and at `s = p - 2`
-they are multiples of the coordinates of the gradient `p ‖x‖ ^ (p - 2) x` of `‖x‖ ^ p`, so the
-second weak derivatives of norm powers are their classical ones.
+The same regularization shows that for $`s > -d` the products $`\|x\|^s \langle x, v \rangle` are
+weakly differentiable on every open set, with their classical derivatives
+$`\|x\|^s \langle v, \cdot \rangle + s \|x\|^{s - 2} \langle x, v \rangle \langle x, \cdot \rangle`:
+for $`s \le 0` their regularizations $`(\|x\|^2 + t)^{s / 2} \langle x, v \rangle` and the
+derivatives of those converge in $`L^1` on the unit ball, dominated by $`\|v\| \|x\|^{s + 1}` and by
+$`(1 + |s|) \|v\| \|x\|^s`. At $`s = -1` these are the coordinates of the unit radial field
+$`x / \|x\|`, the weak gradient of the norm, and at $`s = p - 2` they are multiples of the
+coordinates of the gradient $`p \|x\|^{p - 2} x` of $`\|x\|^p`, so the second weak derivatives of
+norm powers are their classical ones.
 
-The radial field `x ↦ ‖x‖ ^ p • x`, the gradient of `‖x‖ ^ (p + 2) / (p + 2)`, is weakly
-differentiable with its classical derivative for `p > -max 1 d`: in dimension zero every function
-is constant, and otherwise, including the unit radial field at `p = -1`, it is assembled from the
-coordinates above.
+The radial field $`x \mapsto \|x\|^p \cdot x`, the gradient of $`\|x\|^{p + 2} / (p + 2)`, is weakly
+differentiable with its classical derivative for {forward_lean}`p > -max 1 d`: in dimension zero
+every function is constant, and otherwise, including the unit radial field at $`p = -1`, it is
+assembled from the coordinates above.
 
 ## Main declarations
 
-* `TauCeti.locallyIntegrable_norm_rpow_smul_innerSL`: the classical derivative is locally
-  integrable for `s > 1 - d`.
-* `TauCeti.integral_norm_rpow_mul_fderiv_eq_neg`: integration by parts against `‖x‖ ^ s` for
-  `1 - d < s ≤ 0`.
-* `TauCeti.hasWeakFDerivOn_norm_rpow`: the classical derivative is a weak derivative on every
-  open set for `s > 1 - d`.
-* `TauCeti.HasWeakFDerivOn.neg_finrank_lt_sub_one_mul_of_integrableOn`: for `s ≠ 0`, a weak
-  derivative of the power agrees with the classical one away from the origin, so it is
-  `p`-integrable near the origin only when `(s - 1) p > -d`.
-* `TauCeti.hasWeakFDerivOn_norm_rpow_mul_inner`: for `s > -d`, the products `‖x‖ ^ s ⟪x, v⟫` are
-  weakly differentiable on every open set, with their classical derivatives.
-* `TauCeti.abs_norm_rpow_mul_inner_le`, `TauCeti.norm_norm_rpow_smul_innerSL_add_le`: the products
-  are bounded by `‖v‖ ‖x‖ ^ (s + 1)` and their derivatives by `(1 + |s|) ‖v‖ ‖x‖ ^ s`.
-* `TauCeti.hasWeakFDerivOn_norm_rpow_smul_self`: for `p > -max 1 d`, the radial field
-  `‖x‖ ^ p • x` is weakly differentiable on every open set, with its classical derivative; for
-  `p ≤ -1` it is unbounded or discontinuous at the origin.
-* `TauCeti.locallyIntegrable_norm_rpow_smul_id_add_smulRight_pow`: for `p > -1`, the `d`-th power
-  of the norm of that derivative is locally integrable.
+* {forward}`TauCeti.locallyIntegrable_norm_rpow_smul_innerSL`: the classical derivative is locally
+  integrable for $`s > 1 - d`.
+* {forward}`TauCeti.integral_norm_rpow_mul_fderiv_eq_neg`: integration by parts against $`\|x\|^s`
+  for $`1 - d < s \le 0`.
+* {forward}`TauCeti.hasWeakFDerivOn_norm_rpow`: the classical derivative is a weak derivative on
+  every open set for $`s > 1 - d`.
+* {forward}`TauCeti.HasWeakFDerivOn.neg_finrank_lt_sub_one_mul_of_integrableOn`: for $`s \ne 0`, a
+  weak derivative of the power agrees with the classical one away from the origin, so it is
+  $`p`-integrable near the origin only when $`(s - 1) p > -d`.
+* {forward}`TauCeti.hasWeakFDerivOn_norm_rpow_mul_inner`: for $`s > -d`, the products
+  $`\|x\|^s \langle x, v \rangle` are weakly differentiable on every open set, with their classical
+  derivatives.
+* {forward}`TauCeti.abs_norm_rpow_mul_inner_le`,
+  {forward}`TauCeti.norm_norm_rpow_smul_innerSL_add_le`: the products are bounded by
+  $`\|v\| \|x\|^{s + 1}` and their derivatives by $`(1 + |s|) \|v\| \|x\|^s`.
+* {forward}`TauCeti.hasWeakFDerivOn_norm_rpow_smul_self`: for {forward_lean}`p > -max 1 d`, the
+  radial field $`\|x\|^p \cdot x` is weakly differentiable on every open set, with its classical
+  derivative; for $`p \le -1` it is unbounded or discontinuous at the origin.
+* {forward}`TauCeti.locallyIntegrable_norm_rpow_smul_id_add_smulRight_pow`: for $`p > -1`, the
+  $`d`-th power of the norm of that derivative is locally integrable.
 -/
 
 public section
@@ -86,15 +93,16 @@ open scoped RealInnerProductSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {s : ℝ}
 
-/-- The norm power regularized at scale `t`. -/
+/-- The norm power regularized at scale {lean}`t`. -/
 private def regPow (s t : ℝ) (x : E) : ℝ :=
   (‖x‖ ^ 2 + t) ^ (s / 2)
 
-/-- The regularization `(‖x‖ ^ 2 + t) ^ (s / 2) ⟪x, v⟫` of `‖x‖ ^ s ⟪x, v⟫`. -/
+/-- The regularization $`(\|x\|^2 + t)^{s / 2} \langle x, v \rangle` of
+$`\|x\|^s \langle x, v \rangle`. -/
 private def regMulInner (s : ℝ) (v : E) (t : ℝ) (x : E) : ℝ :=
   regPow s t x * ⟪x, v⟫
 
-/-- The derivative of the regularized norm power in the direction `v`. -/
+/-- The derivative of the regularized norm power in the direction {lean}`v`. -/
 private def regPowDeriv (s : ℝ) (v : E) (t : ℝ) (x : E) : ℝ :=
   s * regMulInner (s - 2) v t x
 
@@ -145,8 +153,8 @@ private lemma tendsto_regPowDeriv (s : ℝ) (v : E) {x : E} (hx : x ≠ 0) :
 variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] {μ : Measure E}
   [μ.IsAddHaarMeasure]
 
-/-- For `s > 1 - dim E`, the classical derivative `s ‖x‖ ^ (s - 2) ⟪x, ·⟫` of `x ↦ ‖x‖ ^ s` away
-from the origin is locally integrable. -/
+/-- For $`s > 1 - \dim E`, the classical derivative $`s \|x\|^{s - 2} \langle x, \cdot \rangle` of
+$`x \mapsto \|x\|^s` away from the origin is locally integrable. -/
 theorem locallyIntegrable_norm_rpow_smul_innerSL
     (hs : 1 - (Module.finrank ℝ E : ℝ) < s) :
     LocallyIntegrable (fun x : E => (s * ‖x‖ ^ (s - 2)) • innerSL ℝ x) μ := by
@@ -161,7 +169,7 @@ theorem locallyIntegrable_norm_rpow_smul_innerSL
   rw [Real.norm_of_nonneg (by positivity)]
 
 omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- For `s ≤ 0`, the regularized powers are dominated by the power away from the origin. -/
+/-- For $`s \le 0`, the regularized powers are dominated by the power away from the origin. -/
 private lemma abs_regPow_le (hs : s ≤ 0) {t : ℝ} (ht : 0 ≤ t) {x : E} (hx : x ≠ 0) :
     |regPow s t x| ≤ |regPow s 0 x| := by
   rw [regPow_zero, regPow, abs_of_nonneg (Real.rpow_nonneg (add_nonneg (sq_nonneg ‖x‖) ht) _),
@@ -169,24 +177,25 @@ private lemma abs_regPow_le (hs : s ≤ 0) {t : ℝ} (ht : 0 ≤ t) {x : E} (hx 
   exact norm_sq_add_rpow_div_two_le ht (norm_ne_zero_iff.2 hx) hs
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- For `s ≤ 0`, the regularizations of `‖x‖ ^ s ⟪x, v⟫` are dominated by the regularization at
-`t = 0` away from the origin. -/
+/-- For $`s \le 0`, the regularizations of $`\|x\|^s \langle x, v \rangle` are dominated by the
+regularization at $`t = 0` away from the origin. -/
 private lemma abs_regMulInner_le (hs : s ≤ 0) (v : E) {t : ℝ} (ht : 0 ≤ t) {x : E}
     (hx : x ≠ 0) : |regMulInner s v t x| ≤ |regMulInner s v 0 x| := by
   rw [regMulInner, regMulInner, abs_mul, abs_mul]
   exact mul_le_mul_of_nonneg_right (abs_regPow_le hs ht hx) (abs_nonneg _)
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- For `s ≤ 2`, the derivatives of the regularized powers are dominated by the regularization at
-`t = 0` away from the origin. -/
+/-- For $`s \le 2`, the derivatives of the regularized powers are dominated by the regularization at
+$`t = 0` away from the origin. -/
 private lemma abs_regPowDeriv_le (hs : s ≤ 2) (v : E) {t : ℝ} (ht : 0 ≤ t) {x : E}
     (hx : x ≠ 0) : |regPowDeriv s v t x| ≤ |regPowDeriv s v 0 x| := by
   rw [regPowDeriv, regPowDeriv, abs_mul, abs_mul]
   exact mul_le_mul_of_nonneg_left (abs_regMulInner_le (by linarith) v ht hx) (abs_nonneg s)
 
-/-- **Integration by parts against a singular norm power.** For `1 - dim E < s ≤ 0` and a `C¹`
-function `g` with compact support, `∫ ‖x‖ ^ s ∂ᵥg = -∫ s ‖x‖ ^ (s - 2) ⟪x, v⟫ g`, although for
-`s < 0` the power is unbounded near the origin. -/
+/-- *Integration by parts against a singular norm power.* For $`1 - \dim E < s \le 0` and a $`C^1`
+function {lean}`g` with compact support,
+$`\int \|x\|^s \partial_v g = -\int s \|x\|^{s - 2} \langle x, v \rangle g`, although for $`s < 0`
+the power is unbounded near the origin. -/
 theorem integral_norm_rpow_mul_fderiv_eq_neg (hs0 : s ≤ 0)
     (hs : 1 - (Module.finrank ℝ E : ℝ) < s) {g : E → ℝ} (hg : ContDiff ℝ 1 g)
     (hc : HasCompactSupport g) (v : E) :
@@ -245,10 +254,10 @@ theorem integral_norm_rpow_mul_fderiv_eq_neg (hs0 : s ≤ 0)
   rw [integral_congr_ae hderiv]
   exact tendsto_nhds_unique (hL.congr' hibp) hR.neg
 
-/-- **Norm powers are weakly differentiable.** For `s > 1 - dim E`, on every open set the
-classical derivative `s ‖x‖ ^ (s - 2) ⟪x, ·⟫` of `x ↦ ‖x‖ ^ s`, which exists away from the
-origin, is a weak derivative of the power, although for `s < 0` the power is unbounded near the
-origin. -/
+/-- *Norm powers are weakly differentiable.* For $`s > 1 - \dim E`, on every open set the classical
+derivative $`s \|x\|^{s - 2} \langle x, \cdot \rangle` of $`x \mapsto \|x\|^s`, which exists away
+from the origin, is a weak derivative of the power, although for $`s < 0` the power is unbounded
+near the origin. -/
 theorem hasWeakFDerivOn_norm_rpow (hs : 1 - (Module.finrank ℝ E : ℝ) < s) (Ω : Opens E) :
     HasWeakFDerivOn μ Ω (fun x : E => ‖x‖ ^ s)
       (fun x => (s * ‖x‖ ^ (s - 2)) • innerSL ℝ x) := by
@@ -264,9 +273,9 @@ theorem hasWeakFDerivOn_norm_rpow (hs : 1 - (Module.finrank ℝ E : ℝ) < s) (�
       ((locallyIntegrable_norm_rpow_smul_innerSL hs).locallyIntegrableOn _)
       fun x hx ↦ hasFDerivAt_norm_rpow_of_ne s hx.2
 
-/-- **Weak derivatives of non-integrable norm powers.** Let `s ≠ 0` and let `D` be a weak
-derivative of `x ↦ ‖x‖ ^ s` on an open set containing a ball `B(0, r)` with `r > 0`. If
-`‖D‖ ^ p` is integrable on that ball, then `(s - 1) p > -dim E`. -/
+/-- *Weak derivatives of non-integrable norm powers.* Let $`s \ne 0` and let {lean}`D` be a weak
+derivative of $`x \mapsto \|x\|^s` on an open set containing a ball $`B(0, r)` with $`r > 0`. If
+$`\|D\|^p` is integrable on that ball, then $`(s - 1) p > -\dim E`. -/
 theorem HasWeakFDerivOn.neg_finrank_lt_sub_one_mul_of_integrableOn [Nontrivial E]
     {Ω : Opens E} {D : E → E →L[ℝ] ℝ} (hD : HasWeakFDerivOn μ Ω (fun x : E => ‖x‖ ^ s) D)
     (hs0 : s ≠ 0) {r : ℝ} (hr : 0 < r) (hrΩ : Metric.ball (0 : E) r ⊆ Ω) {p : ℝ}
@@ -305,7 +314,7 @@ section RpowMulInner
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
 
-/-- The derivative of `regMulInner s v t`. -/
+/-- The derivative of {lean}`regMulInner s v t`. -/
 private def regMulInnerDeriv (s : ℝ) (v : E) (t : ℝ) (x : E) : E →L[ℝ] ℝ :=
   (‖x‖ ^ 2 + t) ^ (s / 2) • innerSL ℝ v +
     (s * (‖x‖ ^ 2 + t) ^ (s / 2 - 1) * ⟪x, v⟫) • innerSL ℝ x
@@ -343,7 +352,7 @@ private lemma tendsto_regMulInnerDeriv (s : ℝ) (v : E) {x : E} (hx : x ≠ 0) 
     (((continuousAt_const.mul (continuousAt_sq_add_rpow (.inl (norm_ne_zero_iff.2 hx)))).mul
       continuousAt_const).smul continuousAt_const)).tendsto).mono_left nhdsWithin_le_nhds
 
-/-- The product `‖x‖ ^ s ⟪x, v⟫` is bounded by `‖v‖ ‖x‖ ^ (s + 1)`. -/
+/-- The product $`\|x\|^s \langle x, v \rangle` is bounded by $`\|v\| \|x\|^{s + 1}`. -/
 theorem abs_norm_rpow_mul_inner_le (s : ℝ) (v x : E) :
     |‖x‖ ^ s * ⟪x, v⟫| ≤ ‖v‖ * ‖x‖ ^ (s + 1) := by
   rcases eq_or_ne x 0 with rfl | hx
@@ -353,8 +362,9 @@ theorem abs_norm_rpow_mul_inner_le (s : ℝ) (v x : E) :
   calc _ ≤ ‖x‖ ^ s * (‖x‖ * ‖v‖) := by gcongr; exact abs_real_inner_le_norm x v
     _ = _ := by ring
 
-/-- Away from the origin, the derivative `‖x‖ ^ s ⟪v, ·⟫ + s ‖x‖ ^ (s - 2) ⟪x, v⟫ ⟪x, ·⟫` of
-`x ↦ ‖x‖ ^ s ⟪x, v⟫` has norm at most `(1 + |s|) ‖v‖ ‖x‖ ^ s`. -/
+/-- Away from the origin, the derivative
+$`\|x\|^s \langle v, \cdot \rangle + s \|x\|^{s - 2} \langle x, v \rangle \langle x, \cdot \rangle`
+of $`x \mapsto \|x\|^s \langle x, v \rangle` has norm at most $`(1 + |s|) \|v\| \|x\|^s`. -/
 theorem norm_norm_rpow_smul_innerSL_add_le (s : ℝ) (v x : E) :
     ‖‖x‖ ^ s • innerSL ℝ v + (s * ‖x‖ ^ (s - 2) * ⟪x, v⟫) • innerSL ℝ x‖ ≤
       (1 + |s|) * ‖v‖ * ‖x‖ ^ s := by
@@ -374,8 +384,8 @@ theorem norm_norm_rpow_smul_innerSL_add_le (s : ℝ) (v x : E) :
         gcongr; exact abs_real_inner_le_norm x v
     _ = (1 + |s|) * ‖v‖ * ‖x‖ ^ s := by rw [← h2]; ring
 
-/-- For `s ≤ 0`, the derivatives of the regularizations are dominated by
-`(1 + |s|) ‖v‖ ‖x‖ ^ s` away from the origin. -/
+/-- For $`s \le 0`, the derivatives of the regularizations are dominated by
+$`(1 + |s|) \|v\| \|x\|^s` away from the origin. -/
 private lemma norm_regMulInnerDeriv_le {s : ℝ} (hs : s ≤ 0) (v : E) {t : ℝ} (ht : 0 ≤ t)
     {x : E} (hx : x ≠ 0) : ‖regMulInnerDeriv s v t x‖ ≤ (1 + |s|) * ‖v‖ * ‖x‖ ^ s := by
   have hpos : 0 < ‖x‖ ^ 2 + t := by have := norm_pos_iff.2 hx; positivity
@@ -462,13 +472,14 @@ private lemma hasWeakFDerivOn_regMulInner_ball {s : ℝ} (hs0 : s ≤ 0)
           simpa only [regMulInnerDeriv_zero, Function.comp_def] using
             (tendsto_regMulInnerDeriv s v hx).comp hc)
 
-/-- **Norm powers times a coordinate are weakly differentiable.** For `s > -dim E`, on every open
-set the classical derivative `‖x‖ ^ s ⟪v, ·⟫ + s ‖x‖ ^ (s - 2) ⟪x, v⟫ ⟪x, ·⟫` of
-`x ↦ ‖x‖ ^ s ⟪x, v⟫`, which exists away from the origin, is a weak derivative of the product,
-although for `s ≤ -1` the product is discontinuous at the origin. The derivative has size
-`‖x‖ ^ s`, which is locally integrable exactly when `s > -dim E`. For `s = -1` the product is a
-coordinate of the unit radial field `x / ‖x‖`, the weak gradient of the norm; for `s = p - 2` it is
-`p⁻¹` times a coordinate of the gradient of `‖x‖ ^ p`. -/
+/-- *Norm powers times a coordinate are weakly differentiable.* For $`s > -\dim E`, on every open
+set the classical derivative
+$`\|x\|^s \langle v, \cdot \rangle + s \|x\|^{s - 2} \langle x, v \rangle \langle x, \cdot \rangle`
+of $`x \mapsto \|x\|^s \langle x, v \rangle`, which exists away from the origin, is a weak
+derivative of the product, although for $`s \le -1` the product is discontinuous at the origin. The
+derivative has size $`\|x\|^s`, which is locally integrable exactly when $`s > -\dim E`. For
+$`s = -1` the product is a coordinate of the unit radial field $`x / \|x\|`, the weak gradient of
+the norm; for $`s = p - 2` it is $`p^{-1}` times a coordinate of the gradient of $`\|x\|^p`. -/
 theorem hasWeakFDerivOn_norm_rpow_mul_inner {s : ℝ} (hs : -(Module.finrank ℝ E : ℝ) < s)
     (v : E) (Ω : Opens E) :
     HasWeakFDerivOn μ Ω (fun x : E ↦ ‖x‖ ^ s * ⟪x, v⟫)
@@ -493,12 +504,12 @@ theorem hasWeakFDerivOn_norm_rpow_mul_inner {s : ℝ} (hs : -(Module.finrank ℝ
   · exact Or.inl (Metric.mem_ball_self one_pos)
   · exact Or.inr hx
 
-/-! ### The radial field `x ↦ ‖x‖ ^ p • x` -/
+/-! ### The radial field $`x \mapsto \|x\|^p \cdot x` -/
 
 section RadialField
 
-/-- For `p > -dim E` the classical derivative of the radial field `x ↦ ‖x‖ ^ p • x` away from the
-origin is locally integrable: it is `O(‖x‖ ^ p)`. -/
+/-- For $`p > -\dim E` the classical derivative of the radial field $`x \mapsto \|x\|^p \cdot x`
+away from the origin is locally integrable: it is $`O(\|x\|^p)`. -/
 theorem locallyIntegrable_rpow_smul_id_add_smulRight {p : ℝ}
     (hp : -(Module.finrank ℝ E : ℝ) < p) :
     LocallyIntegrable (fun x : E ↦ ‖x‖ ^ p • ContinuousLinearMap.id ℝ E +
@@ -520,9 +531,9 @@ theorem locallyIntegrable_rpow_smul_id_add_smulRight {p : ℝ}
   rw [Real.norm_of_nonneg (by positivity)]
   exact norm_rpow_smul_id_add_smulRight_le p x
 
-/-- For `p > -1` the `n`-th power of the norm of the classical derivative of the radial field
-`x ↦ ‖x‖ ^ p • x` away from the origin, `n = dim E`, is locally integrable: it is
-`O(‖x‖ ^ (p n))` and `p n > -n`. -/
+/-- For $`p > -1` the $`n`-th power of the norm of the classical derivative of the radial field
+$`x \mapsto \|x\|^p \cdot x` away from the origin, $`n = \dim E`, is locally integrable: it is
+$`O(\|x\|^{p n})` and $`p n > -n`. -/
 theorem locallyIntegrable_norm_rpow_smul_id_add_smulRight_pow {p : ℝ} (hp : -1 < p) :
     LocallyIntegrable (fun x : E ↦ ‖‖x‖ ^ p • ContinuousLinearMap.id ℝ E +
       ((p * ‖x‖ ^ (p - 2)) • innerSL ℝ x).smulRight x‖ ^ Module.finrank ℝ E) μ := by
@@ -543,12 +554,13 @@ theorem locallyIntegrable_norm_rpow_smul_id_add_smulRight_pow {p : ℝ} (hp : -1
   gcongr
   exact norm_rpow_smul_id_add_smulRight_le p x
 
-/-- **The weak derivative of the radial field.** For `p > -max 1 (dim E)`, that is for `p > -1` in
-every dimension, including zero, and for `p > -dim E` in positive dimension, the radial field
-`x ↦ ‖x‖ ^ p • x` has its classical derivative `‖x‖ ^ p id + p ‖x‖ ^ (p - 2) ⟪x, ·⟫ x`, taken away
-from the origin, as weak derivative on every open set. For `p ≤ -1` the field is unbounded or
-discontinuous at the origin; at `p = -1` it is the unit radial field `x / ‖x‖`. The derivative has
-size `O(‖x‖ ^ p)`, locally integrable exactly when `p > -dim E`. -/
+/-- *The weak derivative of the radial field.* For $`p > -\max(1, \dim E)`, that is for $`p > -1` in
+every dimension, including zero, and for $`p > -\dim E` in positive dimension, the radial field
+$`x \mapsto \|x\|^p \cdot x` has its classical derivative
+$`\|x\|^p \operatorname{id} + p \|x\|^{p - 2} \langle x, \cdot \rangle x`, taken away from the
+origin, as weak derivative on every open set. For $`p \le -1` the field is unbounded or
+discontinuous at the origin; at $`p = -1` it is the unit radial field $`x / \|x\|`. The derivative
+has size $`O(\|x\|^p)`, locally integrable exactly when $`p > -\dim E`. -/
 theorem hasWeakFDerivOn_norm_rpow_smul_self {p : ℝ}
     (hp : -max 1 (Module.finrank ℝ E : ℝ) < p) (Ω : Opens E) :
     HasWeakFDerivOn μ Ω (fun x : E ↦ ‖x‖ ^ p • x)

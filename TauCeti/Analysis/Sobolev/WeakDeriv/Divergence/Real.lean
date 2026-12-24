@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Sobolev.WeakDeriv.Divergence.Basic
 import TauCeti.Analysis.Sobolev.WeakDeriv.Interval
 import TauCeti.Analysis.Calculus.LineDeriv.Basic
 
+set_option doc.verso true
+
 /-!
 # Weak divergence on the real line
 
@@ -22,7 +24,7 @@ namespace TauCeti
 
 open MeasureTheory Set TopologicalSpace
 
-/-- On the real line, weak divergence is the weak derivative in the direction `1`. -/
+/-- On the real line, weak divergence is the weak derivative in the direction $`1`. -/
 theorem hasWeakDivergenceOn_real_iff {μ : Measure ℝ} {Ω : Opens ℝ} {u g : ℝ → ℝ} :
     HasWeakDivergenceOn μ Ω u g ↔ HasWeakLineDerivOn μ Ω u g 1 := by
   rw [hasWeakDivergenceOn_iff, hasWeakLineDerivOn_iff_testFunction,

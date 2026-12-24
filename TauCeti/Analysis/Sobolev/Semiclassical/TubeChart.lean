@@ -8,77 +8,87 @@ module
 public import TauCeti.Analysis.Sobolev.Semiclassical.Mixed
 public import TauCeti.Analysis.Sobolev.Wkp.ChangeOfVariables
 import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changes of tube chart in the mixed semiclassical Sobolev norms
 
-Let `E` be a finite-dimensional real inner product space, `V` a subspace of `E`, playing the role
-of the normal directions of a tube, and `h > 0` a length scale. The mixed semiclassical Sobolev
-norm `‖f‖_{j,h,V}` (`Submodule.mixedSemiclassicalSobolevNorm`) weights each normal derivative by
-`h`, leaves the horizontal derivatives unweighted and normalizes the volume by `h^(dim V)`. This
-file proves that it is stable under changes of tube chart **with constants independent of `h`**,
-provided the chart is controlled in the rescaled normal coordinate.
+Let $`E` be a finite-dimensional real inner product space, $`V` a subspace of $`E`, playing the role
+of the normal directions of a tube, and $`h > 0` a length scale. The mixed semiclassical Sobolev
+norm $`\|f\|_{j,h,V}` ({name}`Submodule.mixedSemiclassicalSobolevNorm`) weights each normal
+derivative by $`h`, leaves the horizontal derivatives unweighted and normalizes the volume by
+$`h^{\dim V}`. This file proves that it is stable under changes of tube chart *with constants
+independent of $`h`*, provided the chart is controlled in the rescaled normal coordinate.
 
-The normal dilation `N_h = Submodule.normalDilation V h` reads a field in the rescaled normal
-coordinate `w = y / h`, and the mixed norm at scale `h` is the unscaled mixed norm of `f ∘ N_h`
-(`Submodule.mixedSemiclassicalSobolevNorm_eq_comp_normalDilation`). A chart `Φ : E → E` read in
-that coordinate is a map `Φ'` with `Φ ∘ N_h = N_h ∘ Φ'`, that is `Φ' = N_h⁻¹ ∘ Φ ∘ N_h`. If on an
-open set `U` the map `Φ'` is a change of variables of order `j` with derivatives of orders `1`
-through `j` bounded by `L` and Jacobian determinant at least `c > 0`
-(`TauCeti.Wkp.IsChangeOfVariables j U ⊤ Φ' L c`; the Jacobian determinant of `Φ'` at `x` is that
-of `Φ` at `N_h x`), and if `f ∘ Φ` is supported in `N_h '' U`, then `f ∘ Φ` is of class `Cʲ`
-(`Submodule.contDiff_comp_of_tsupport_subset_normalDilation_image`), its mixed derivatives through
-total order `j` are square integrable, and
+The normal dilation $`N_h = \operatorname{normalDilation}(V, h)` ({name}`Submodule.normalDilation`)
+reads a field in the rescaled normal coordinate $`w = y / h`, and the mixed norm at scale $`h` is
+the unscaled mixed norm of $`f \circ N_h`
+({name}`Submodule.mixedSemiclassicalSobolevNorm_eq_comp_normalDilation`). A chart $`\Phi : E \to E`
+read in that coordinate is a map $`\Phi'` with $`\Phi \circ N_h = N_h \circ \Phi'`, that is
+$`\Phi' = N_h^{-1} \circ \Phi \circ N_h`. If on an open set $`U` the map $`\Phi'` is a change of
+variables of order $`j` with derivatives of orders $`1` through $`j` bounded by $`L` and Jacobian
+determinant at least $`c > 0` ({name}`TauCeti.Wkp.IsChangeOfVariables` of order $`j` for
+$`\Phi'` from $`U` to $`\top` with constants $`L` and $`c`; the Jacobian determinant of $`\Phi'`
+at $`x` is that of $`\Phi` at $`N_h x`), and if $`f \circ \Phi` is supported
+in $`N_h '' U`, then $`f \circ \Phi` is of class $`C^j`
+({forward}`Submodule.contDiff_comp_of_tsupport_subset_normalDilation_image`), its mixed derivatives
+through total order $`j` are square integrable, and
 
-`‖f ∘ Φ‖_{j,h,V} ≤ (j + 1) K 2ʲ ‖f‖_{j,h,V}`,
+$`\|f \circ \Phi\|_{j,h,V} \le (j + 1) K 2^j \|f\|_{j,h,V}`,
 
-where `K = TauCeti.Wkp.compLBound 2 j L c` depends only on `j`, `L` and `c`
-(`Submodule.memLp_mixedIteratedFDeriv_comp_and_mixedSemiclassicalSobolevNorm_comp_le`). When the
-hypotheses hold on all of `E`, no support condition is needed
-(`Submodule.mixedSemiclassicalSobolevNorm_comp_le`), and if `Φ` has a right inverse controlled in
-the same way, the two norms are equivalent
-(`Submodule.mixedSemiclassicalSobolevNorm_le_mul_mixedSemiclassicalSobolevNorm_comp`).
+where {forward_lean}`K = TauCeti.Wkp.compLBound 2 j L c` depends only on $`j`, $`L` and $`c`
+({forward}`Submodule.memLp_mixedIteratedFDeriv_comp_and_mixedSemiclassicalSobolevNorm_comp_le`).
+When the hypotheses hold on all of $`E`, no support condition is needed
+({forward}`Submodule.mixedSemiclassicalSobolevNorm_comp_le`), and if $`\Phi` has a right inverse
+controlled in the same way, the two norms are equivalent
+({forward}`Submodule.mixedSemiclassicalSobolevNorm_le_mul_mixedSemiclassicalSobolevNorm_comp`).
 
-**Tube charts.** The fields of Taubes's tube norms live on the inner disc bundle `|w| ≤ 2R` in
-the rescaled coordinate, that is in the tube `‖P_V x‖ ≤ 2Rh`. A change of tube chart that
+*Tube charts.* The fields of Taubes's tube norms live on the inner disc bundle $`|w| \le 2R` in the
+rescaled coordinate, that is in the tube $`\|P_V x\| \le 2Rh`. A change of tube chart that
 reparametrizes the base and changes the linear frame of the normal fibres,
-`x ↦ φ (P_{Vᗮ} x) + A (P_{Vᗮ} x) (P_V x)` with `φ` valued in `Vᗮ` and each `A p` preserving `V`,
-commutes with every normal dilation (`Submodule.normalDilation_add_apply_starProjection`), so it is
-its own chart in the rescaled coordinate, `Φ' = Φ`. Its derivatives are bounded on each tube
-`‖P_V x‖ < R'` when those of `φ` and `A` are, though not on all of `E`, since the derivative of
-`A (P_{Vᗮ} x) (P_V x)` along the base grows with `P_V x`. With `U` such a tube, the local estimate
-compares the mixed norms of fields supported in the tube `‖P_V x‖ < R' h`, uniformly in `h`
-(`memLp_mixedIteratedFDeriv_comp_and_mixedSemiclassicalSobolevNorm_comp_le_of_fiberwise_linear`).
+$`x \mapsto \varphi(P_{V^\perp} x) + A(P_{V^\perp} x)(P_V x)` with $`\varphi` valued in $`V^\perp`
+and each $`A(p)` preserving $`V`, commutes with every normal dilation
+({name}`Submodule.normalDilation_add_apply_starProjection`), so it is its own chart in the rescaled
+coordinate, $`\Phi' = \Phi`. Its derivatives are bounded on each tube $`\|P_V x\| < R'` when those
+of $`\varphi` and $`A` are, though not on all of $`E`, since the derivative of
+$`A(P_{V^\perp} x)(P_V x)` along the base grows with $`P_V x`. With $`U` such a tube, the local
+estimate compares the mixed norms of fields supported in the tube $`\|P_V x\| < R' h`, uniformly in
+$`h`
+({forward (full := Submodule.memLp_mixedIteratedFDeriv_comp_and_mixedSemiclassicalSobolevNorm_comp_le_of_fiberwise_linear)}`memLp_mixedIteratedFDeriv_comp_and_mixedSemiclassicalSobolevNorm_comp_le_of_fiberwise_linear`).
 
 The proof reduces to the change of variables at scale one. In the rescaled coordinate the field
-`(f ∘ Φ) ∘ N_h` agrees on `U` with `(f ∘ N_h) ∘ Φ'` and vanishes near every point outside `U`,
-so each of its derivatives is the derivative of `(f ∘ N_h) ∘ Φ'` on `U` and zero elsewhere. The
-weighted Faà di Bruno estimate in `L²(U)`
-(`TauCeti.Wkp.IsChangeOfVariables.ofReal_pow_mul_eLpNorm_iteratedFDeriv_comp_le_of_le`) bounds
-these by the Sobolev norm of `f ∘ N_h` at scale one, which is at most `2ʲ ‖f‖_{j,h,V}`
-(`Submodule.memLp_iteratedFDeriv_comp_normalDilation_and_semiclassicalSobolevNorm_le`), and the
-Sobolev norm of `(f ∘ Φ) ∘ N_h` controls `‖f ∘ Φ‖_{j,h,V}` with the factor `j + 1`
-(`Submodule.memLp_mixedIteratedFDeriv_and_mixedSemiclassicalSobolevNorm_le_of_comp_normalDilation`).
+$`(f \circ \Phi) \circ N_h` agrees on $`U` with $`(f \circ N_h) \circ \Phi'` and vanishes near every
+point outside $`U`, so each of its derivatives is the derivative of $`(f \circ N_h) \circ \Phi'` on
+$`U` and zero elsewhere. The weighted Faà di Bruno estimate in $`L^2(U)`
+({name}`TauCeti.Wkp.IsChangeOfVariables.ofReal_pow_mul_eLpNorm_iteratedFDeriv_comp_le_of_le`) bounds
+these by the Sobolev norm of $`f \circ N_h` at scale one, which is at most $`2^j \|f\|_{j,h,V}`
+({name}`Submodule.memLp_iteratedFDeriv_comp_normalDilation_and_semiclassicalSobolevNorm_le`), and
+the Sobolev norm of $`(f \circ \Phi) \circ N_h` controls $`\|f \circ \Phi\|_{j,h,V}` with the factor
+$`j + 1`
+({name}`Submodule.memLp_mixedIteratedFDeriv_and_mixedSemiclassicalSobolevNorm_le_of_comp_normalDilation`).
 
 ## Main results
 
-* `Submodule.contDiff_comp_of_tsupport_subset_normalDilation_image`: the pulled-back field is of
-  class `Cʲ`.
-* `Submodule.memLp_mixedIteratedFDeriv_comp_and_mixedSemiclassicalSobolevNorm_comp_le`: the change
-  of tube chart for fields supported in the dilated image of the chart domain, uniformly in `h`.
-* `memLp_mixedIteratedFDeriv_comp_and_mixedSemiclassicalSobolevNorm_comp_le_of_fiberwise_linear`:
+* {forward}`Submodule.contDiff_comp_of_tsupport_subset_normalDilation_image`: the pulled-back field
+  is of class $`C^j`.
+* {forward}`Submodule.memLp_mixedIteratedFDeriv_comp_and_mixedSemiclassicalSobolevNorm_comp_le`: the
+  change of tube chart for fields supported in the dilated image of the chart domain, uniformly in
+  $`h`.
+* {forward (full := Submodule.memLp_mixedIteratedFDeriv_comp_and_mixedSemiclassicalSobolevNorm_comp_le_of_fiberwise_linear)}`memLp_mixedIteratedFDeriv_comp_and_mixedSemiclassicalSobolevNorm_comp_le_of_fiberwise_linear`:
   the change of a fibrewise linear tube chart, for fields supported in the dilated image of the
   chart domain.
-* `Submodule.mixedSemiclassicalSobolevNorm_comp_le`: the change of tube chart for a chart
-  controlled in the rescaled coordinate on all of `E`.
-* `Submodule.mixedSemiclassicalSobolevNorm_le_mul_mixedSemiclassicalSobolevNorm_comp`: the
+* {forward}`Submodule.mixedSemiclassicalSobolevNorm_comp_le`: the change of tube chart for a chart
+  controlled in the rescaled coordinate on all of $`E`.
+* {forward}`Submodule.mixedSemiclassicalSobolevNorm_le_mul_mixedSemiclassicalSobolevNorm_comp`: the
   equivalence of the mixed norms under a change of tube chart with a controlled right inverse.
 
 ## References
 
-* C. H. Taubes, *Gr ⇒ SW: from pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: from pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
-* C. H. Taubes, *Seiberg–Witten and Gromov invariants for symplectic 4-manifolds*, First
+* C. H. Taubes, _Seiberg–Witten and Gromov invariants for symplectic 4-manifolds_, First
   International Press Lecture Series 2 (2000).
 -/
 
@@ -95,7 +105,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {j : ℕ} {h L c : ℝ} {f : E → F} {Φ Φ' : E → E} {U : Opens E}
 
 omit [NormedSpace ℝ F] in
-/-- If `f ∘ Φ` is supported in `N_h '' U`, its normally dilated field is supported in `U`. -/
+/-- If $`f \circ \Phi` is supported in $`N_h '' U`, its normally dilated field is supported in
+{lean}`U`. -/
 private theorem tsupport_comp_normalDilation_subset (hh : h ≠ 0)
     (hsupp : tsupport (f ∘ Φ) ⊆ V.normalDilation h '' U) :
     tsupport ((f ∘ Φ) ∘ V.normalDilation h) ⊆ U := by
@@ -107,7 +118,8 @@ private theorem tsupport_comp_normalDilation_subset (hh : h ≠ 0)
   exact hxy ▸ hy
 
 omit [NormedAddCommGroup F] [NormedSpace ℝ F] in
-/-- On `U`, the normally dilated field of `f ∘ Φ` is `f ∘ N_h` read through the chart `Φ'`. -/
+/-- On {lean}`U`, the normally dilated field of $`f \circ \Phi` is $`f \circ N_h` read through the
+chart {lean}`Φ'`. -/
 private theorem comp_normalDilation_eventuallyEq
     (hconj : ∀ x ∈ U, Φ (V.normalDilation h x) = V.normalDilation h (Φ' x)) {x : E}
     (hx : x ∈ U) :
@@ -115,8 +127,8 @@ private theorem comp_normalDilation_eventuallyEq
   filter_upwards [U.isOpen.mem_nhds hx] with y hy
   simp only [comp_apply, hconj y hy]
 
-/-- The normally dilated field of `f ∘ Φ` is of class `Cʲ`: on `U` it is `(f ∘ N_h) ∘ Φ'`, and
-it vanishes near every point outside `U`. -/
+/-- The normally dilated field of $`f \circ \Phi` is of class $`C^j`: on {lean}`U` it is
+$`(f \circ N_h) \circ \Phi'`, and it vanishes near every point outside {lean}`U`. -/
 private theorem contDiff_comp_comp_normalDilation (hf : ContDiff ℝ j f) (hh : h ≠ 0)
     (hΦ' : ContDiffOn ℝ j Φ' U)
     (hconj : ∀ x ∈ U, Φ (V.normalDilation h x) = V.normalDilation h (Φ' x))
@@ -129,10 +141,10 @@ private theorem contDiff_comp_comp_normalDilation (hf : ContDiff ℝ j f) (hh : 
   · exact contDiffAt_const.congr_of_eventuallyEq (notMem_tsupport_iff_eventuallyEq.1
       fun hx' ↦ hx (V.tsupport_comp_normalDilation_subset hh hsupp hx'))
 
-/-- **Pullbacks along tube charts of supported fields are `Cʲ`.** Let `h ≠ 0`, let `f` be of
-class `Cʲ`, and let `Φ'` be of class `Cʲ` on an open set `U` with `Φ (N_h x) = N_h (Φ' x)` for
-`x ∈ U`, where `N_h = normalDilation V h`. If `f ∘ Φ` is supported in `N_h '' U`, then `f ∘ Φ` is
-of class `Cʲ`. -/
+/-- *Pullbacks along tube charts of supported fields are $`C^j`.* Let $`h \ne 0`, let {lean}`f` be
+of class $`C^j`, and let {lean}`Φ'` be of class $`C^j` on an open set {lean}`U` with
+$`\Phi(N_h(x)) = N_h(\Phi'(x))` for $`x \in U`, where $`N_h = \operatorname{normalDilation}(V, h)`.
+If $`f \circ \Phi` is supported in $`N_h '' U`, then $`f \circ \Phi` is of class $`C^j`. -/
 theorem contDiff_comp_of_tsupport_subset_normalDilation_image (hf : ContDiff ℝ j f) (hh : h ≠ 0)
     (hΦ' : ContDiffOn ℝ j Φ' U)
     (hconj : ∀ x ∈ U, Φ (V.normalDilation h x) = V.normalDilation h (Φ' x))
@@ -144,10 +156,11 @@ theorem contDiff_comp_of_tsupport_subset_normalDilation_image (hf : ContDiff ℝ
 
 variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
 
-/-- Each derivative of order `n ≤ j` of the dilated field `(f ∘ Φ) ∘ N_h` is square integrable,
-with `‖Dⁿ ((f ∘ Φ) ∘ N_h)‖₂ ≤ max 1 L ^ n #{ordered partitions of n} c^(-1/2) ‖f ∘ N_h‖_{j,1}`: the
-derivative vanishes off `U` and agrees on `U` with that of `(f ∘ N_h) ∘ Φ'`, which the change of
-variables along `Φ'` bounds. -/
+/-- Each derivative of order $`n \le j` of the dilated field $`(f \circ \Phi) \circ N_h` is square
+integrable, with
+$`\|D^n((f \circ \Phi) \circ N_h)\|_2 \le \max(1, L)^n \cdot \#\{\text{ordered partitions of } n\} \cdot c^{-1/2} \, \|f \circ N_h\|_{j,1}`:
+the derivative vanishes off {lean}`U` and agrees on {lean}`U` with that of
+$`(f \circ N_h) \circ \Phi'`, which the change of variables along {lean}`Φ'` bounds. -/
 private theorem memLp_iteratedFDeriv_comp_comp_normalDilation_and_lpNorm_le
     (hf : ContDiff ℝ j f) (hgm : ∀ n ≤ j, MemLp (iteratedFDeriv ℝ n (f ∘ V.normalDilation h)) 2)
     (hh : h ≠ 0) (hΦ' : TauCeti.Wkp.IsChangeOfVariables j U ⊤ Φ' L c)
@@ -189,15 +202,17 @@ private theorem memLp_iteratedFDeriv_comp_comp_normalDilation_and_lpNorm_le
     (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2 (hle.trans_lt ENNReal.ofReal_lt_top)
   exact ⟨hmem, ENNReal.toReal_le_of_le_ofReal (mul_nonneg (by positivity) hM0) hle⟩
 
-/-- **Change of tube chart in the mixed norm, for fields supported in the chart domain.** Let
-`h > 0` and `N_h = normalDilation V h`. Let `Φ'`, the chart `Φ` read in the rescaled normal
-coordinate (`Φ (N_h x) = N_h (Φ' x)` for `x ∈ U`), be a change of variables of order `j` on the
-open set `U`, with derivatives of orders `1` through `j` bounded by `L` and Jacobian determinant
-at least `c > 0`. For `f` of class `Cʲ` whose mixed derivatives through total order `j` are square
-integrable, if `f ∘ Φ` is supported in `N_h '' U`, then the mixed derivatives of `f ∘ Φ` through
-total order `j` are square integrable and `‖f ∘ Φ‖_{j,h,V} ≤ (j + 1) K 2ʲ ‖f‖_{j,h,V}` with
-`K = TauCeti.Wkp.compLBound 2 j L c`, a constant depending only on `j`, `L` and `c`, not on
-`h`. -/
+/-- *Change of tube chart in the mixed norm, for fields supported in the chart domain.* Let $`h > 0`
+and $`N_h = \operatorname{normalDilation}(V, h)`. Let {lean}`Φ'`, the chart {lean}`Φ` read in the
+rescaled normal coordinate ($`\Phi(N_h(x)) = N_h(\Phi'(x))` for $`x \in U`), be a change of
+variables of order {lean}`j` on the open set {lean}`U`, with derivatives of orders $`1` through
+{lean}`j` bounded by {lean}`L` and Jacobian determinant at least $`c > 0`. For {lean}`f` of class
+$`C^j` whose mixed derivatives through total order {lean}`j` are square integrable, if
+$`f \circ \Phi` is supported in $`N_h '' U`, then the mixed derivatives of $`f \circ \Phi` through
+total order {lean}`j` are square integrable and
+$`\|f \circ \Phi\|_{j,h,V} \le (j + 1) K 2^j \|f\|_{j,h,V}` with
+{forward_lean}`K = TauCeti.Wkp.compLBound 2 j L c`, a constant depending only on {lean}`j`,
+{lean}`L` and {lean}`c`, not on {lean}`h`. -/
 theorem memLp_mixedIteratedFDeriv_comp_and_mixedSemiclassicalSobolevNorm_comp_le
     (hf : ContDiff ℝ j f) (hfm : ∀ n ≤ j, ∀ a ≤ n, MemLp (V.mixedIteratedFDeriv n a f) 2)
     (hh : 0 < h) (hΦ' : TauCeti.Wkp.IsChangeOfVariables j U ⊤ Φ' L c)
@@ -231,17 +246,19 @@ theorem memLp_mixedIteratedFDeriv_comp_and_mixedSemiclassicalSobolevNorm_comp_le
           (TauCeti.Wkp.compLBound_nonneg 2 j L hΦ'.pos))
     _ = _ := by ring
 
-/-- **Change of a fibrewise linear tube chart in the mixed norm.** Let `φ` take values in `Vᗮ`,
-let each `A p` be a linear map preserving `V`, and let `Φ x = φ (P_{Vᗮ} x) + A (P_{Vᗮ} x) (P_V x)`,
-a change of tube chart that reparametrizes the base and changes the linear frame of the normal
-fibres. Such a chart commutes with the normal dilations, so it is its own chart in the rescaled
-normal coordinate. If `Φ` is a change of variables of order `j` on the open set `U`, with
-derivatives of orders `1` through `j` bounded by `L` and Jacobian determinant at least `c > 0`,
-then for `h > 0` and `f` of class `Cʲ` whose mixed derivatives through total order `j` are square
-integrable, with `f ∘ Φ` supported in `N_h '' U`,
-`‖f ∘ Φ‖_{j,h,V} ≤ (j + 1) K 2ʲ ‖f‖_{j,h,V}` with `K = TauCeti.Wkp.compLBound 2 j L c`. For `U`
-the tube `‖P_V x‖ < R`, the constant does not depend on `h`, while the fields are supported in the
-thin tube `‖P_V x‖ < R h`, and the mixed derivatives of `f ∘ Φ` through total order `j` are
+/-- *Change of a fibrewise linear tube chart in the mixed norm.* Let {lean}`φ` take values in
+{lean}`Vᗮ`, let each $`A(p)` be a linear map preserving {lean}`V`, and let
+$`\Phi(x) = \varphi(P_{V^\perp} x) + A(P_{V^\perp} x)(P_V x)`, a change of tube chart that
+reparametrizes the base and changes the linear frame of the normal fibres. Such a chart commutes
+with the normal dilations, so it is its own chart in the rescaled normal coordinate. If {lean}`Φ` is
+a change of variables of order {lean}`j` on the open set {lean}`U`, with derivatives of orders $`1`
+through {lean}`j` bounded by {lean}`L` and Jacobian determinant at least $`c > 0`, then for $`h > 0`
+and {lean}`f` of class $`C^j` whose mixed derivatives through total order {lean}`j` are square
+integrable, with $`f \circ \Phi` supported in $`N_h '' U`,
+$`\|f \circ \Phi\|_{j,h,V} \le (j + 1) K 2^j \|f\|_{j,h,V}` with
+{forward_lean}`K = TauCeti.Wkp.compLBound 2 j L c`. For {lean}`U` the tube $`\|P_V x\| < R`, the
+constant does not depend on {lean}`h`, while the fields are supported in the thin tube
+$`\|P_V x\| < R h`, and the mixed derivatives of $`f \circ \Phi` through total order {lean}`j` are
 square integrable. -/
 theorem memLp_mixedIteratedFDeriv_comp_and_mixedSemiclassicalSobolevNorm_comp_le_of_fiberwise_linear
     {φ : E → E}
@@ -257,13 +274,14 @@ theorem memLp_mixedIteratedFDeriv_comp_and_mixedSemiclassicalSobolevNorm_comp_le
   V.memLp_mixedIteratedFDeriv_comp_and_mixedSemiclassicalSobolevNorm_comp_le hf hfm hh hΦU
     (fun x _ ↦ by rw [hΦ, hΦ, V.normalDilation_add_apply_starProjection hφ hA]) hsupp
 
-/-- **Change of tube chart in the mixed norm.** Let `h > 0` and `N_h = normalDilation V h`, and
-let `Φ'`, the chart `Φ` read in the rescaled normal coordinate (`Φ ∘ N_h = N_h ∘ Φ'`), be a
-change of variables of order `j` of the whole space, with derivatives of orders `1` through `j`
-bounded by `L` and Jacobian determinant at least `c > 0`. For `f` of class `Cʲ` whose mixed
-derivatives through total order `j` are square integrable,
-`‖f ∘ Φ‖_{j,h,V} ≤ (j + 1) K 2ʲ ‖f‖_{j,h,V}` with `K = TauCeti.Wkp.compLBound 2 j L c`,
-uniformly in `h`. -/
+/-- *Change of tube chart in the mixed norm.* Let $`h > 0` and
+$`N_h = \operatorname{normalDilation}(V, h)`, and let {lean}`Φ'`, the chart {lean}`Φ` read in the
+rescaled normal coordinate ($`\Phi \circ N_h = N_h \circ \Phi'`), be a change of variables of order
+{lean}`j` of the whole space, with derivatives of orders $`1` through {lean}`j` bounded by {lean}`L`
+and Jacobian determinant at least $`c > 0`. For {lean}`f` of class $`C^j` whose mixed derivatives
+through total order {lean}`j` are square integrable,
+$`\|f \circ \Phi\|_{j,h,V} \le (j + 1) K 2^j \|f\|_{j,h,V}` with
+{forward_lean}`K = TauCeti.Wkp.compLBound 2 j L c`, uniformly in {lean}`h`. -/
 theorem mixedSemiclassicalSobolevNorm_comp_le (hf : ContDiff ℝ j f)
     (hfm : ∀ n ≤ j, ∀ a ≤ n, MemLp (V.mixedIteratedFDeriv n a f) 2) (hh : 0 < h)
     (hΦ' : TauCeti.Wkp.IsChangeOfVariables j ⊤ ⊤ Φ' L c)
@@ -273,13 +291,14 @@ theorem mixedSemiclassicalSobolevNorm_comp_le (hf : ContDiff ℝ j f)
   (V.memLp_mixedIteratedFDeriv_comp_and_mixedSemiclassicalSobolevNorm_comp_le hf hfm hh hΦ'
     (fun x _ ↦ hconj x) ((Set.subset_univ _).trans (V.normalDilation_image_univ hh.ne').superset)).2
 
-/-- **Equivalence of the mixed norms under a change of tube chart.** If `Φ` is a chart as in
-`Submodule.mixedSemiclassicalSobolevNorm_comp_le`, read in the rescaled normal coordinate as
-`Φ'`, and `Ψ` is a right inverse of `Φ` (`Φ (Ψ y) = y`) read in that coordinate as a change of
-variables `Ψ'` of the whole space with constants `L'` and `c'`, then
-`‖f‖_{j,h,V} ≤ (j + 1) K' 2ʲ ‖f ∘ Φ‖_{j,h,V}` with `K' = TauCeti.Wkp.compLBound 2 j L' c'`.
-Together with `Submodule.mixedSemiclassicalSobolevNorm_comp_le`, the mixed norms of `f` and
-`f ∘ Φ` are equivalent with constants independent of `h`. -/
+/-- *Equivalence of the mixed norms under a change of tube chart.* If {lean}`Φ` is a chart as in
+{name}`Submodule.mixedSemiclassicalSobolevNorm_comp_le`, read in the rescaled normal coordinate as
+{lean}`Φ'`, and {lean}`Ψ` is a right inverse of {lean}`Φ` ({lean}`∀ y, Φ (Ψ y) = y`) read in that
+coordinate as a change of variables {lean}`Ψ'` of the whole space with constants {lean}`L'` and
+{lean}`c'`, then $`\|f\|_{j,h,V} \le (j + 1) K' 2^j \|f \circ \Phi\|_{j,h,V}` with
+{forward_lean}`K' = TauCeti.Wkp.compLBound 2 j L' c'`. Together with
+{name}`Submodule.mixedSemiclassicalSobolevNorm_comp_le`, the mixed norms of {lean}`f` and
+$`f \circ \Phi` are equivalent with constants independent of {lean}`h`. -/
 theorem mixedSemiclassicalSobolevNorm_le_mul_mixedSemiclassicalSobolevNorm_comp {Ψ Ψ' : E → E}
     {L' c' : ℝ} (hf : ContDiff ℝ j f)
     (hfm : ∀ n ≤ j, ∀ a ≤ n, MemLp (V.mixedIteratedFDeriv n a f) 2) (hh : 0 < h)

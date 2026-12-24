@@ -10,98 +10,106 @@ public import TauCeti.Analysis.Sobolev.Semiclassical.Basic
 public import TauCeti.Analysis.Sobolev.Semiclassical.Mixed
 import TauCeti.Analysis.Calculus.CoordinateDeriv.LpNorm
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Lp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Raising semiclassical estimates by commutators
 
-On `ℝⁿ` the semiclassical Sobolev norms `‖u‖_{k,h} = h^(-n/2) ∑_{i ≤ k} hⁱ ‖Dⁱ u‖₂`
-(`TauCeti.semiclassicalSobolevNorm`) form a scale whose steps are the semiclassical partial
-derivatives `h ∂ⱼ`:
+On $`\mathbb{R}^n` the semiclassical Sobolev norms
+$`\|u\|_{k,h} = h^{-n/2} \sum_{i \le k} h^i \|D^i u\|_2` ({name}`TauCeti.semiclassicalSobolevNorm`)
+form a scale whose steps are the semiclassical partial derivatives $`h \partial_j`:
 
-* `h ∂ⱼ` lowers the order by one with norm at most one, `‖h ∂ⱼ u‖_{k,h} ≤ ‖u‖_{k+1,h}`
-  (`TauCeti.semiclassicalSobolevNorm_const_smul_coordinateDeriv_le`);
-* conversely the order `k + 1` is controlled by the order `0` and the order `k` of the
-  `h ∂ⱼ u`, `‖u‖_{k+1,h} ≤ ‖u‖_{0,h} + ∑ⱼ ‖h ∂ⱼ u‖_{k,h}`
-  (`TauCeti.semiclassicalSobolevNorm_succ_le_add_sum`).
+* $`h \partial_j` lowers the order by one with norm at most one,
+  $`\|h \partial_j u\|_{k,h} \le \|u\|_{k+1,h}`
+  ({forward}`TauCeti.semiclassicalSobolevNorm_const_smul_coordinateDeriv_le`);
+* conversely the order $`k + 1` is controlled by the order $`0` and the order $`k` of the
+  $`h \partial_j u`, $`\|u\|_{k+1,h} \le \|u\|_{0,h} + \sum_j \|h \partial_j u\|_{k,h}`
+  ({forward}`TauCeti.semiclassicalSobolevNorm_succ_le_add_sum`).
 
-This file uses the two steps to lift an a priori estimate for an operator `L` from the lowest
+This file uses the two steps to lift an a priori estimate for an operator $`L` from the lowest
 level of the scale to every level, the commutator induction of elliptic regularity. Suppose that
-on smooth fields `u` with all derivatives in `L²`
+on smooth fields $`u` with all derivatives in $`L^2`
 
-* at level zero, `‖u‖_{1,h} ≤ C₀ (‖L u‖_{0,h} + ‖u‖_{0,h})`, and
-* the commutators of `L` with the `h ∂ⱼ` lose one order:
-  `‖L (h ∂ⱼ u) - h ∂ⱼ (L u)‖_{k,h} ≤ B_k ‖u‖_{k+1,h}`.
+* at level zero, $`\|u\|_{1,h} \le C_0 (\|L u\|_{0,h} + \|u\|_{0,h})`, and
+* the commutators of $`L` with the $`h \partial_j` lose one order:
+  $`\|L (h \partial_j u) - h \partial_j (L u)\|_{k,h} \le B_k \|u\|_{k+1,h}`.
 
-Then `‖u‖_{k+1,h} ≤ C_k (‖L u‖_{k,h} + ‖u‖_{0,h})` for every `k`, with constants obeying
-`C_(k+1) ≥ 1 + n C_k (1 + B_k C_k + C₀)`
-(`TauCeti.semiclassicalSobolevNorm_succ_le_mul_add_of_commutator_le`). The step applies the
-estimate at level `k` to the fields `h ∂ⱼ u` and moves `h ∂ⱼ` through `L` at the price of the
-commutator. The lower-order term `‖u‖_{0,h}` is what an elliptic estimate gives on its own; when
-`L` is injective with `‖u‖_{1,h} ≤ C₀ ‖L u‖_{0,h}` it is absorbed, and
-`‖u‖_{k+1,h} ≤ C_k (1 + C₀) ‖L u‖_{k,h}`
-(`TauCeti.semiclassicalSobolevNorm_succ_le_mul_of_commutator_le`).
+Then $`\|u\|_{k+1,h} \le C_k (\|L u\|_{k,h} + \|u\|_{0,h})` for every $`k`, with constants obeying
+$`C_{k+1} \ge 1 + n C_k (1 + B_k C_k + C_0)`
+({forward}`TauCeti.semiclassicalSobolevNorm_succ_le_mul_add_of_commutator_le`). The step applies the
+estimate at level $`k` to the fields $`h \partial_j u` and moves $`h \partial_j` through $`L` at the
+price of the commutator. The lower-order term $`\|u\|_{0,h}` is what an elliptic estimate gives on
+its own; when $`L` is injective with $`\|u\|_{1,h} \le C_0 \|L u\|_{0,h}` it is absorbed, and
+$`\|u\|_{k+1,h} \le C_k (1 + C_0) \|L u\|_{k,h}`
+({forward}`TauCeti.semiclassicalSobolevNorm_succ_le_mul_of_commutator_le`).
 
 The induction uses nothing about the norms but the two steps, nonnegativity, monotonicity in the
 order and the triangle inequality, so it is proved once on an abstract scale with finitely many
-*graph derivatives* that lower the order by one and together control the next order
-(`TauCeti.apply_succ_le_mul_add_of_commutator_le`,
-`TauCeti.apply_succ_le_mul_of_commutator_le`), and applied to two scales.
+_graph derivatives_ that lower the order by one and together control the next order
+({forward}`TauCeti.apply_succ_le_mul_add_of_commutator_le`,
+{forward}`TauCeti.apply_succ_le_mul_of_commutator_le`), and applied to two scales.
 
-* The isotropic semiclassical norms above, with the graph derivatives `h ∂ⱼ`.
-* The **mixed norms of a tube** `‖u‖_{k,h,V}` along a normal subspace `V`
-  (`Submodule.mixedSemiclassicalSobolevNorm`), in which normal derivatives carry a factor `h` and
-  horizontal ones none. For orthonormal bases `(bᵢ)` of `V` and `(cₗ)` of `Vᗮ`, the graph
-  derivatives are the scaled normal derivatives `h ∂_{bᵢ}` and the unscaled horizontal
-  derivatives `∂_{cₗ}`; they lower the order by one
-  (`Submodule.mul_mixedSemiclassicalSobolevNorm_fderiv_apply_le_of_mem`,
-  `Submodule.mixedSemiclassicalSobolevNorm_fderiv_apply_le_of_mem_orthogonal`) and control the
-  next order (`Submodule.mixedSemiclassicalSobolevNorm_succ_le_add_sum`). An a priori estimate at
-  level zero in the tube norms, with commutators of `L` with these graph derivatives losing one
+* The isotropic semiclassical norms above, with the graph derivatives $`h \partial_j`.
+* The *mixed norms of a tube* $`\|u\|_{k,h,V}` along a normal subspace $`V`
+  ({name}`Submodule.mixedSemiclassicalSobolevNorm`), in which normal derivatives carry a factor $`h`
+  and horizontal ones none. For orthonormal bases $`(b_i)` of $`V` and $`(c_l)` of $`V^\perp`, the
+  graph derivatives are the scaled normal derivatives $`h \partial_{b_i}` and the unscaled
+  horizontal derivatives $`\partial_{c_l}`; they lower the order by one
+  ({name}`Submodule.mul_mixedSemiclassicalSobolevNorm_fderiv_apply_le_of_mem`,
+  {name}`Submodule.mixedSemiclassicalSobolevNorm_fderiv_apply_le_of_mem_orthogonal`) and control the
+  next order ({name}`Submodule.mixedSemiclassicalSobolevNorm_succ_le_add_sum`). An a priori estimate
+  at level zero in the tube norms, with commutators of $`L` with these graph derivatives losing one
   order, then gives every higher mixed norm
-  (`Submodule.mixedSemiclassicalSobolevNorm_succ_le_mul_add_of_commutator_le`,
-  `Submodule.mixedSemiclassicalSobolevNorm_succ_le_mul_of_commutator_le`), with
-  `C_(k+1) ≥ 1 + dim E · C_k (1 + B_k C_k + C₀)`. Once a level-zero estimate and these
-  commutator bounds are known for an operator, they give its higher unscaled horizontal
-  regularity estimates in a tube around a pseudoholomorphic curve, at the scale
-  `h = (2r)^(-1/2)` of Taubes's large-parameter Seiberg–Witten equations, where the isotropic
-  induction would weight every horizontal derivative by `h`.
+  ({forward}`Submodule.mixedSemiclassicalSobolevNorm_succ_le_mul_add_of_commutator_le`,
+  {forward}`Submodule.mixedSemiclassicalSobolevNorm_succ_le_mul_of_commutator_le`), with
+  $`C_{k+1} \ge 1 + \dim E \cdot C_k (1 + B_k C_k + C_0)`. Once a level-zero estimate and these
+  commutator bounds are known for an operator, they give its higher unscaled horizontal regularity
+  estimates in a tube around a pseudoholomorphic curve, at the scale $`h = (2r)^{-1/2}` of Taubes's
+  large-parameter Seiberg–Witten equations, where the isotropic induction would weight every
+  horizontal derivative by $`h`.
 
-The constants depend only on `C₀`, the `B_k` and the dimension, not on the scale `h`. For a
-first-order operator `L = ∑ₗ aₗ h ∂ₗ + b` whose coefficients have semiclassical bounds
-`hⁱ ‖Dⁱ aₗ‖, hⁱ ‖Dⁱ b‖ ≤ K`, the commutator `[h ∂ⱼ, L] = ∑ₗ h (∂ⱼ aₗ) h ∂ₗ + h ∂ⱼ b` is again of
-first order with such bounds, so the multiplier estimates of
-`TauCeti.Analysis.Sobolev.Semiclassical.Basic` give `B_k` independent of `h`
-(`TauCeti.semiclassicalSobolevNorm_semiclassicalFirstOrderOperator_sub_le`, in
-`TauCeti.Analysis.Sobolev.Semiclassical.FirstOrder`). The linearized
-gauge-fixed operators of Taubes's large-parameter Seiberg–Witten equations, written in a flat
-chart in the rescaled variables, are of this form. The induction therefore runs through any finite
-number of levels without a loss in `h`. It goes upward only: an estimate at a high level gives
-none at a lower one.
+The constants depend only on $`C_0`, the $`B_k` and the dimension, not on the scale $`h`. For a
+first-order operator $`L = \sum_l a_l h \partial_l + b` whose coefficients have semiclassical bounds
+$`h^i \|D^i a_l\|, h^i \|D^i b\| \le K`, the commutator
+$`[h \partial_j, L] = \sum_l h (\partial_j a_l) h \partial_l + h \partial_j b` is again of first
+order with such bounds, so the multiplier estimates of
+{module}`TauCeti.Analysis.Sobolev.Semiclassical.Basic` give $`B_k` independent of $`h`
+({name (scope := "TauCeti.Analysis.Sobolev.Semiclassical.FirstOrder")}`TauCeti.semiclassicalSobolevNorm_semiclassicalFirstOrderOperator_sub_le`,
+in {module -checked}`TauCeti.Analysis.Sobolev.Semiclassical.FirstOrder`). The linearized gauge-fixed
+operators of Taubes's large-parameter Seiberg–Witten equations, written in a flat chart in the
+rescaled variables, are of this form. The induction therefore runs through any finite number of
+levels without a loss in $`h`. It goes upward only: an estimate at a high level gives none at a
+lower one.
 
 ## Main results
 
-* `TauCeti.semiclassicalSobolevNorm_const_smul_coordinateDeriv_le`: `h ∂ⱼ` is a contraction from
-  order `k + 1` to order `k`.
-* `TauCeti.memLp_iteratedFDeriv_const_smul_coordinateDeriv` and
-  `TauCeti.pow_mul_norm_iteratedFDeriv_const_smul_coordinateDeriv_le`: `h ∂ⱼ` preserves square
-  integrability of the derivatives and semiclassical pointwise bounds, losing one order.
-* `TauCeti.semiclassicalSobolevNorm_succ_le_add_sum`: the order `k + 1` from the order `0` and the
-  order `k` of the semiclassical partial derivatives, through
-  `TauCeti.lpNorm_iteratedFDeriv_succ_le_sum_coordinateDeriv`.
-* `TauCeti.apply_succ_le_mul_add_of_commutator_le`, `TauCeti.apply_succ_le_mul_of_commutator_le`:
-  the commutator induction on an abstract scale with graph derivatives.
-* `TauCeti.semiclassicalSobolevNorm_succ_le_mul_add_of_commutator_le`: the commutator induction.
-* `TauCeti.semiclassicalSobolevNorm_succ_le_mul_of_commutator_le`: its form for an a priori
+* {forward}`TauCeti.semiclassicalSobolevNorm_const_smul_coordinateDeriv_le`: $`h \partial_j` is a
+  contraction from order $`k + 1` to order $`k`.
+* {forward}`TauCeti.memLp_iteratedFDeriv_const_smul_coordinateDeriv` and
+  {forward}`TauCeti.pow_mul_norm_iteratedFDeriv_const_smul_coordinateDeriv_le`: $`h \partial_j`
+  preserves square integrability of the derivatives and semiclassical pointwise bounds, losing one
+  order.
+* {forward}`TauCeti.semiclassicalSobolevNorm_succ_le_add_sum`: the order $`k + 1` from the order
+  $`0` and the order $`k` of the semiclassical partial derivatives, through
+  {name}`TauCeti.lpNorm_iteratedFDeriv_succ_le_sum_coordinateDeriv`.
+* {forward}`TauCeti.apply_succ_le_mul_add_of_commutator_le`,
+  {forward}`TauCeti.apply_succ_le_mul_of_commutator_le`: the commutator induction on an abstract
+  scale with graph derivatives.
+* {forward}`TauCeti.semiclassicalSobolevNorm_succ_le_mul_add_of_commutator_le`: the commutator
+  induction.
+* {forward}`TauCeti.semiclassicalSobolevNorm_succ_le_mul_of_commutator_le`: its form for an a priori
   estimate without lower-order term.
-* `Submodule.mixedSemiclassicalSobolevNorm_succ_le_mul_add_of_commutator_le`,
-  `Submodule.mixedSemiclassicalSobolevNorm_succ_le_mul_of_commutator_le`: the commutator induction
-  for the mixed norms of a tube.
+* {forward}`Submodule.mixedSemiclassicalSobolevNorm_succ_le_mul_add_of_commutator_le`,
+  {forward}`Submodule.mixedSemiclassicalSobolevNorm_succ_le_mul_of_commutator_le`: the commutator
+  induction for the mixed norms of a tube.
 
 ## References
 
-* M. Zworski, *Semiclassical Analysis*, Graduate Studies in Mathematics 138, American
+* M. Zworski, _Semiclassical Analysis_, Graduate Studies in Mathematics 138, American
   Mathematical Society, 2012 (semiclassical Sobolev spaces).
-* C. H. Taubes, *Gr ⇒ SW: from pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: from pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
 -/
 
@@ -119,8 +127,9 @@ variable {n : ℕ} {F G : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
 /-! ### The semiclassical partial derivatives -/
 
-/-- **`h ∂ⱼ` lowers the order by one.** For `f` of class `C^(k+1)` whose derivatives of orders
-`1, …, k + 1` are square integrable, and `h ≥ 0`, `‖h ∂ⱼ f‖_{k,h} ≤ ‖f‖_{k+1,h}`. -/
+/-- *$`h \partial_j` lowers the order by one.* For {lean}`f` of class $`C^{k+1}` whose derivatives
+of orders $`1, \ldots, k + 1` are square integrable, and $`h \ge 0`,
+$`\|h \partial_j f\|_{k,h} \le \|f\|_{k+1,h}`. -/
 theorem semiclassicalSobolevNorm_const_smul_coordinateDeriv_le {k : ℕ} {f : CoordinateSpace n → F}
     (hf : ContDiff ℝ (k + 1) f) (hfm : ∀ i ≤ k, MemLp (iteratedFDeriv ℝ (i + 1) f) 2) {h : ℝ}
     (hh : 0 ≤ h) (j : Fin n) :
@@ -136,8 +145,10 @@ theorem semiclassicalSobolevNorm_const_smul_coordinateDeriv_le {k : ℕ} {f : Co
     (lpNorm_iteratedFDeriv_coordinateDeriv_le (hf.of_le (by exact_mod_cast Nat.succ_le_succ hi))
       (hfm i hi) j) (pow_nonneg hh i)) hh
 
-/-- A semiclassical partial derivative `h ∂ⱼ f` of a `C^(k+1)` function whose derivatives of orders
-`1, …, k + 1` are square integrable has square-integrable derivatives through order `k`. -/
+/-- A semiclassical partial derivative $`h \partial_j f` of a $`C^{k+1}` function whose derivatives
+of orders $`1, \ldots, k + 1` are square integrable has square-integrable derivatives through order
+{lean}`k`.
+-/
 theorem memLp_iteratedFDeriv_const_smul_coordinateDeriv {k : ℕ} {f : CoordinateSpace n → F}
     (hf : ContDiff ℝ (k + 1) f) (hfm : ∀ i ≤ k, MemLp (iteratedFDeriv ℝ (i + 1) f) 2) (h : ℝ)
     (j : Fin n) : ∀ i ≤ k, MemLp (iteratedFDeriv ℝ i (h • coordinateDeriv [j] f)) 2 := by
@@ -150,8 +161,8 @@ theorem memLp_iteratedFDeriv_const_smul_coordinateDeriv {k : ℕ} {f : Coordinat
   rw [hD]
   exact (memLp_iteratedFDeriv_coordinateDeriv hfi (hfm i hi) j).const_smul h
 
-/-- Semiclassical bounds through order `k + 1` on `c` give semiclassical bounds through order `k`
-on `h ∂ⱼ c`, since `hⁱ ‖Dⁱ (h ∂ⱼ c)‖ ≤ h^(i+1) ‖D^(i+1) c‖`. -/
+/-- Semiclassical bounds through order $`k + 1` on {lean}`c` give semiclassical bounds through order
+{lean}`k` on $`h \partial_j c`, since $`h^i \|D^i (h \partial_j c)\| \le h^{i+1} \|D^{i+1} c\|`. -/
 theorem pow_mul_norm_iteratedFDeriv_const_smul_coordinateDeriv_le {c : CoordinateSpace n → F}
     {k : ℕ} {h K : ℝ} (hh : 0 ≤ h) (hc : ContDiff ℝ (k + 1) c)
     (hK : ∀ i ≤ k + 1, ∀ x, h ^ i * ‖iteratedFDeriv ℝ i c x‖ ≤ K) (j : Fin n) :
@@ -163,9 +174,9 @@ theorem pow_mul_norm_iteratedFDeriv_const_smul_coordinateDeriv_le {c : Coordinat
   exact (mul_le_mul_of_nonneg_left (norm_iteratedFDeriv_coordinateDeriv_le hci j x)
     (pow_nonneg hh _)).trans (hK (i + 1) (by omega) x)
 
-/-- **The order `k + 1` from the semiclassical partial derivatives.** For `f` of class `C^(k+1)`
-and `h ≥ 0`, `‖f‖_{k+1,h} ≤ ‖f‖_{0,h} + ∑ⱼ ‖h ∂ⱼ f‖_{k,h}`. No integrability is assumed: a
-derivative outside `L²` contributes `0` to the left side. -/
+/-- *The order $`k + 1` from the semiclassical partial derivatives.* For {lean}`f` of class
+$`C^{k+1}` and $`h \ge 0`, $`\|f\|_{k+1,h} \le \|f\|_{0,h} + \sum_j \|h \partial_j f\|_{k,h}`. No
+integrability is assumed: a derivative outside $`L^2` contributes $`0` to the left side. -/
 theorem semiclassicalSobolevNorm_succ_le_add_sum {k : ℕ} {f : CoordinateSpace n → F}
     (hf : ContDiff ℝ (k + 1) f) {h : ℝ} (hh : 0 ≤ h) :
     semiclassicalSobolevNorm (k + 1) h f ≤
@@ -191,7 +202,7 @@ section Abstract
 variable {α β ι : Type*} [Fintype ι] [AddGroup β] {P : α → Prop} {Q : β → Prop}
   {M : ℕ → α → ℝ} {N : ℕ → β → ℝ} {T : ι → α → α} {S : ι → β → β} {L : α → β} {B C : ℕ → ℝ}
 
-/-- Constants obeying `C (k + 1) ≥ 1 + d C k (1 + B k C k + C 0)` with `C 0, B k ≥ 0` are
+/-- Constants obeying $`C(k + 1) \ge 1 + d\, C(k) (1 + B(k) C(k) + C(0))` with $`C 0, B k \ge 0` are
 nonnegative. -/
 private theorem nonneg_of_one_add_mul_le {d : ℕ} (hB : ∀ k, 0 ≤ B k) (hC₀ : 0 ≤ C 0)
     (hC : ∀ k, 1 + d * C k * (1 + B k * C k + C 0) ≤ C (k + 1)) (k : ℕ) : 0 ≤ C k := by
@@ -203,19 +214,20 @@ private theorem nonneg_of_one_add_mul_le {d : ℕ} (hB : ∀ k, 0 ≤ B k) (hC�
       positivity
     linarith [hC k]
 
-/-- **The commutator induction on an abstract scale.** Let `M k` and `N k`, for `k ∈ ℕ`, be
-quantities on two classes `P` and `Q` of fields, with `M 0` and every `N k` nonnegative, `N k`
-increasing in `k` and satisfying the triangle inequality `N k w ≤ N k v + N k (w - v)` on `Q`.
-Let `T i` and `S i`, for `i` in a finite type, be *graph derivatives* on the two classes: they
-preserve the classes, lower the order by one, `M k (T i u) ≤ M (k + 1) u` and
-`N k (S i v) ≤ N (k + 1) v`, and control the order `k + 1` through the order `0`,
-`M (k + 1) u ≤ M 0 u + ∑ᵢ M k (T i u)`. Let `L` map the class `P` to `Q`, with the estimate
-`M 1 u ≤ C₀ (N 0 (L u) + M 0 u)` at level zero and commutators losing one order,
-`N k (L (T i u) - S i (L u)) ≤ B k M (k + 1) u`, `B k ≥ 0`. If the constants satisfy
-`C (k + 1) ≥ 1 + d C k (1 + B k C k + C 0)` for the number `d` of graph derivatives, then at every
-level
+/-- *The commutator induction on an abstract scale.* Let {lean}`M k` and {lean}`N k`, for
+$`k \in \mathbb{N}`, be quantities on two classes {lean}`P` and {lean}`Q` of fields, with
+{lean}`M 0` and every {lean}`N k` nonnegative, {lean}`N k` increasing in {lean}`k` and satisfying
+the triangle inequality $`N k w \le N k v + N k (w - v)` on {lean}`Q`. Let $`T(i)` and $`S(i)`, for
+$`i` in a finite type, be _graph derivatives_ on the two classes: they preserve the classes, lower
+the order by one, $`M(k, T(i, u)) \le M(k + 1, u)` and $`N(k, S(i, v)) \le N(k + 1, v)`, and control
+the order $`k + 1` through the order $`0`, $`M(k + 1, u) \le M(0, u) + \sum_i M(k, T(i, u))`. Let
+{lean}`L` map the class {lean}`P` to {lean}`Q`, with the estimate
+$`M 1 u \le C_0 (N 0 (L u) + M 0 u)` at level zero and commutators losing one order,
+$`N(k, L(T(i, u)) - S(i, L(u))) \le B(k) M(k + 1, u)`, {lean}`B k ≥ 0`. If the constants satisfy
+$`C(k + 1) \ge 1 + d\, C(k) (1 + B(k) C(k) + C(0))` for the number $`d` of graph derivatives, then
+at every level
 
-`M (k + 1) u ≤ C k (N k (L u) + M 0 u)`. -/
+$`M(k + 1, u) \le C(k) (N(k, L(u)) + M(0, u))`. -/
 theorem apply_succ_le_mul_add_of_commutator_le (hM : ∀ u, P u → 0 ≤ M 0 u)
     (hN : ∀ k v, Q v → 0 ≤ N k v) (hNmono : ∀ k l v, Q v → k ≤ l → N k v ≤ N l v)
     (hNadd : ∀ k v w, Q v → Q w → N k w ≤ N k v + N k (w - v))
@@ -263,10 +275,10 @@ theorem apply_succ_le_mul_add_of_commutator_le (hM : ∀ u, P u → 0 ≤ M 0 u)
           ring
       _ ≤ C (k + 1) * X := mul_le_mul_of_nonneg_right (hC k) hX
 
-/-- **The abstract commutator induction for an injective estimate.** If in
-`TauCeti.apply_succ_le_mul_add_of_commutator_le` the estimate at level zero has no lower-order
-term, `M 1 u ≤ C₀ N 0 (L u)`, and `M 0 ≤ M 1`, then at every level
-`M (k + 1) u ≤ C k (1 + C₀) N k (L u)`. -/
+/-- *The abstract commutator induction for an injective estimate.* If in
+{name}`TauCeti.apply_succ_le_mul_add_of_commutator_le` the estimate at level zero has no lower-order
+term, $`M 1 u \le C_0 N 0 (L u)`, and {lean}`M 0 ≤ M 1`, then at every level
+$`M(k + 1, u) \le C(k) (1 + C_0) N(k, L(u))`. -/
 theorem apply_succ_le_mul_of_commutator_le (hM : ∀ u, P u → 0 ≤ M 0 u)
     (hN : ∀ k v, Q v → 0 ≤ N k v) (hNmono : ∀ k l v, Q v → k ≤ l → N k v ≤ N l v)
     (hNadd : ∀ k v w, Q v → Q w → N k w ≤ N k v + N k (w - v))
@@ -296,7 +308,7 @@ end Abstract
 
 /-! ### The commutator induction for the semiclassical norms -/
 
-/-- A semiclassical partial derivative of a smooth field with all derivatives in `L²` is again
+/-- A semiclassical partial derivative of a smooth field with all derivatives in $`L^2` is again
 such a field. -/
 private theorem contDiff_const_smul_coordinateDeriv_and_memLp {u : CoordinateSpace n → F}
     (hu : ContDiff ℝ ∞ u) (hum : ∀ i, MemLp (iteratedFDeriv ℝ i u) 2) (h : ℝ) (j : Fin n) :
@@ -305,10 +317,11 @@ private theorem contDiff_const_smul_coordinateDeriv_and_memLp {u : CoordinateSpa
   ⟨(hu.coordinateDeriv [j]).const_smul h, fun i ↦ memLp_iteratedFDeriv_const_smul_coordinateDeriv
     (hu.of_le (by exact_mod_cast le_top)) (fun i _ ↦ hum _) h j i le_rfl⟩
 
-/-- A *scale with graph derivatives*: quantities `M k`, for `k ∈ ℕ`, on a class `P` of fields that
-are nonnegative, increasing in `k` and satisfy the triangle inequality, with graph derivatives
-`T i` that preserve the class, lower the order by one and together control the next order. These
-are the properties of the two scales that `TauCeti.apply_succ_le_mul_add_of_commutator_le` uses. -/
+/-- A _scale with graph derivatives_: quantities $`M(k)`, for $`k \in \mathbb{N}`, on a class
+{lean}`P` of fields that are nonnegative, increasing in $`k` and satisfy the triangle inequality,
+with graph derivatives $`T(i)` that preserve the class, lower the order by one and together control
+the next order. These are the properties of the two scales that
+{name}`TauCeti.apply_succ_le_mul_add_of_commutator_le` uses. -/
 private structure IsGraphDerivScale {α ι : Type*} [Fintype ι] [AddGroup α] (P : α → Prop)
     (M : ℕ → α → ℝ) (T : ι → α → α) : Prop where
   nonneg : ∀ k u, P u → 0 ≤ M k u
@@ -318,8 +331,8 @@ private structure IsGraphDerivScale {α ι : Type*} [Fintype ι] [AddGroup α] (
   apply_le_succ : ∀ k i u, P u → M k (T i u) ≤ M (k + 1) u
   succ_le_add_sum : ∀ k u, P u → M (k + 1) u ≤ M 0 u + ∑ i, M k (T i u)
 
-/-- The semiclassical norms on smooth fields with all derivatives in `L²` form a scale with the
-graph derivatives `h ∂ⱼ`. -/
+/-- The semiclassical norms on smooth fields with all derivatives in $`L^2` form a scale with the
+graph derivatives $`h \partial_j`. -/
 private theorem semiclassicalScale {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {h : ℝ} (hh : 0 ≤ h) :
     IsGraphDerivScale
@@ -340,17 +353,17 @@ private theorem semiclassicalScale {E : Type*} [NormedAddCommGroup E] [NormedSpa
 
 variable {L : (CoordinateSpace n → F) → CoordinateSpace n → G} {h : ℝ} {B C : ℕ → ℝ}
 
-/-- **The semiclassical commutator induction.** Let `L` map smooth fields on `ℝⁿ` with all
-derivatives in `L²` to such fields, and let `h ≥ 0`. Suppose that on these fields `L` satisfies the
-estimate `‖u‖_{1,h} ≤ C₀ (‖L u‖_{0,h} + ‖u‖_{0,h})` at level zero, and that its commutators with
-the semiclassical partial derivatives `h ∂ⱼ` lose one order,
-`‖L (h ∂ⱼ u) - h ∂ⱼ (L u)‖_{k,h} ≤ B_k ‖u‖_{k+1,h}`, with `B_k ≥ 0`. If the constants satisfy
-`C_(k+1) ≥ 1 + n C_k (1 + B_k C_k + C₀)`, then at every level
+/-- *The semiclassical commutator induction.* Let {lean}`L` map smooth fields on $`\mathbb{R}^n`
+with all derivatives in $`L^2` to such fields, and let $`h \ge 0`. Suppose that on these fields
+{lean}`L` satisfies the estimate $`\|u\|_{1,h} \le C_0 (\|L u\|_{0,h} + \|u\|_{0,h})` at level zero,
+and that its commutators with the semiclassical partial derivatives $`h \partial_j` lose one order,
+$`\|L (h \partial_j u) - h \partial_j (L u)\|_{k,h} \le B_k \|u\|_{k+1,h}`, with $`B_k \ge 0`. If
+the constants satisfy $`C_{k+1} \ge 1 + n C_k (1 + B_k C_k + C_0)`, then at every level
 
-`‖u‖_{k+1,h} ≤ C_k (‖L u‖_{k,h} + ‖u‖_{0,h})`.
+$`\|u\|_{k+1,h} \le C_k (\|L u\|_{k,h} + \|u\|_{0,h})`.
 
-The constants `C_k` are determined by `C₀`, the `B_k` and `n` alone, so the estimates are uniform in
-`h` when the hypotheses are. -/
+The constants $`C_k` are determined by $`C_0`, the $`B_k` and {lean}`n` alone, so the estimates are
+uniform in {lean}`h` when the hypotheses are. -/
 theorem semiclassicalSobolevNorm_succ_le_mul_add_of_commutator_le (hh : 0 ≤ h)
     (hB : ∀ k, 0 ≤ B k) (hC₀ : 0 ≤ C 0)
     (hC : ∀ k, 1 + n * C k * (1 + B k * C k + C 0) ≤ C (k + 1))
@@ -374,10 +387,10 @@ theorem semiclassicalSobolevNorm_succ_le_mul_add_of_commutator_le (hh : 0 ≤ h)
     hG.apply_le_succ hF.succ_le_add_sum hB hC₀ (by simpa using hC) (fun u hu ↦ hbase u hu.1 hu.2)
     (fun k j u hu ↦ hcomm k j u hu.1 hu.2) k ⟨hu, hum⟩
 
-/-- **The commutator induction for an injective estimate.** If in
-`semiclassicalSobolevNorm_succ_le_mul_add_of_commutator_le` the estimate at level zero has no
-lower-order term, `‖u‖_{1,h} ≤ C₀ ‖L u‖_{0,h}`, then at every level
-`‖u‖_{k+1,h} ≤ C_k (1 + C₀) ‖L u‖_{k,h}`. -/
+/-- *The commutator induction for an injective estimate.* If in
+{name}`semiclassicalSobolevNorm_succ_le_mul_add_of_commutator_le` the estimate at level zero has no
+lower-order term, $`\|u\|_{1,h} \le C_0 \|L u\|_{0,h}`, then at every level
+$`\|u\|_{k+1,h} \le C_k (1 + C_0) \|L u\|_{k,h}`. -/
 theorem semiclassicalSobolevNorm_succ_le_mul_of_commutator_le (hh : 0 ≤ h)
     (hB : ∀ k, 0 ≤ B k) (hC₀ : 0 ≤ C 0)
     (hC : ∀ k, 1 + n * C k * (1 + B k * C k + C 0) ≤ C (k + 1))
@@ -415,8 +428,9 @@ variable {E F G : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Finit
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup F] [NormedSpace ℝ F]
   [NormedAddCommGroup G] [NormedSpace ℝ G] (V : Submodule ℝ E) [V.HasOrthogonalProjection]
 
-/-- The **graph derivatives** of the mixed norms along orthonormal bases `(bᵢ)` of `V` and `(cₗ)`
-of `Vᗮ`: the scaled normal derivatives `h ∂_{bᵢ}` and the horizontal derivatives `∂_{cₗ}`. -/
+/-- The *graph derivatives* of the mixed norms along orthonormal bases $`(b_i)` of {lean}`V` and
+$`(c_l)` of {lean}`Vᗮ`: the scaled normal derivatives $`h \partial_{b_i}` and the horizontal
+derivatives $`\partial_{c_l}`. -/
 private def mixedGraphDeriv {ι κ : Type*} [Fintype ι] [Fintype κ] (b : OrthonormalBasis ι ℝ V)
     (c : OrthonormalBasis κ ℝ Vᗮ) (h : ℝ) : ι ⊕ κ → (E → F) → E → F
   | .inl i, u => h • fun y ↦ fderiv ℝ u y (b i)
@@ -435,8 +449,8 @@ omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] [V.HasOrthogon
 private theorem mixedGraphDeriv_inr (h : ℝ) (l : κ) (u : E → F) :
     mixedGraphDeriv V b c h (.inr l) u = fun y ↦ fderiv ℝ u y (c l) := rfl
 
-/-- The mixed norms on smooth fields with all derivatives in `L²` form a scale with the graph
-derivatives `h ∂_{bᵢ}` and `∂_{cₗ}`. -/
+/-- The mixed norms on smooth fields with all derivatives in $`L^2` form a scale with the graph
+derivatives $`h \partial_{b_i}` and $`\partial_{c_l}`. -/
 private theorem mixedScale {h : ℝ} (hh : 0 ≤ h) :
     TauCeti.IsGraphDerivScale
       (fun u : E → F ↦ ContDiff ℝ ∞ u ∧ ∀ i, MemLp (iteratedFDeriv ℝ i u) 2)
@@ -490,27 +504,29 @@ private theorem mixedScale {h : ℝ} (hh : 0 ≤ h) :
 
 omit [MeasurableSpace E] [BorelSpace E] [V.HasOrthogonalProjection] in
 include b c in
-/-- There are `dim E` graph derivatives of the mixed norms. -/
+/-- There are $`\dim E` graph derivatives of the mixed norms. -/
 private theorem card_graphDeriv : Fintype.card (ι ⊕ κ) = finrank ℝ E := by
   rw [Fintype.card_sum, ← finrank_eq_card_basis b.toBasis, ← finrank_eq_card_basis c.toBasis,
     V.finrank_add_finrank_orthogonal]
 
 variable (V) {L : (E → F) → E → G} {h : ℝ} {B C : ℕ → ℝ}
 
-/-- **The commutator induction for the mixed norms.** Let `b` and `c` be orthonormal bases of
-`V` and `Vᗮ`. Let `L` map smooth fields on `E` with all derivatives in `L²` to such fields, and let
-`h ≥ 0`. Suppose that on these fields `L` satisfies the estimate
-`‖u‖_{1,h,V} ≤ C₀ (‖L u‖_{0,h,V} + ‖u‖_{0,h,V})` at level zero, and that its commutators with the
-scaled normal derivatives `h ∂_{bᵢ}` and the horizontal derivatives `∂_{cₗ}` lose one order:
-`‖L (h ∂_{bᵢ} u) - h ∂_{bᵢ} (L u)‖_{k,h,V} ≤ B_k ‖u‖_{k+1,h,V}` and
-`‖L (∂_{cₗ} u) - ∂_{cₗ} (L u)‖_{k,h,V} ≤ B_k ‖u‖_{k+1,h,V}`, with `B_k ≥ 0`. If the constants
-satisfy `C_(k+1) ≥ 1 + dim E · C_k (1 + B_k C_k + C₀)`, then at every level
+/-- *The commutator induction for the mixed norms.* Let {lean}`b` and {lean}`c` be orthonormal bases
+of {lean}`V` and {lean}`Vᗮ`. Let {lean}`L` map smooth fields on {lean}`E` with all derivatives in
+$`L^2` to such fields, and let $`h \ge 0`. Suppose that on these fields {lean}`L` satisfies the
+estimate $`\|u\|_{1,h,V} \le C_0 (\|L u\|_{0,h,V} + \|u\|_{0,h,V})` at level zero, and that its
+commutators with the scaled normal derivatives $`h \partial_{b_i}` and the horizontal derivatives
+$`\partial_{c_l}` lose one order:
+$`\|L (h \partial_{b_i} u) - h \partial_{b_i} (L u)\|_{k,h,V} \le B_k \|u\|_{k+1,h,V}` and
+$`\|L (\partial_{c_l} u) - \partial_{c_l} (L u)\|_{k,h,V} \le B_k \|u\|_{k+1,h,V}`, with
+$`B_k \ge 0`. If the constants satisfy $`C_{k+1} \ge 1 + \dim E \cdot C_k (1 + B_k C_k + C_0)`, then
+at every level
 
-`‖u‖_{k+1,h,V} ≤ C_k (‖L u‖_{k,h,V} + ‖u‖_{0,h,V})`.
+$`\|u\|_{k+1,h,V} \le C_k (\|L u\|_{k,h,V} + \|u\|_{0,h,V})`.
 
-The constants are determined by `C₀`, the `B_k` and `dim E` alone, so the estimates are uniform in
-`h` when the hypotheses are: an a priori estimate at level zero in the tube norms gives the higher
-mixed norms, with the horizontal derivatives unscaled. -/
+The constants are determined by $`C_0`, the $`B_k` and $`\dim E` alone, so the estimates are uniform
+in {lean}`h` when the hypotheses are: an a priori estimate at level zero in the tube norms gives the
+higher mixed norms, with the horizontal derivatives unscaled. -/
 theorem mixedSemiclassicalSobolevNorm_succ_le_mul_add_of_commutator_le (hh : 0 ≤ h)
     (hB : ∀ k, 0 ≤ B k) (hC₀ : 0 ≤ C 0)
     (hC : ∀ k, 1 + finrank ℝ E * C k * (1 + B k * C k + C 0) ≤ C (k + 1))
@@ -540,10 +556,10 @@ theorem mixedSemiclassicalSobolevNorm_succ_le_mul_add_of_commutator_le (hh : 0 �
       | .inl i => by simpa only [mixedGraphDeriv_inl] using hcommV k i u hu.1 hu.2
       | .inr l => by simpa only [mixedGraphDeriv_inr] using hcommH k l u hu.1 hu.2) k ⟨hu, hum⟩
 
-/-- **The commutator induction for the mixed norms and an injective estimate.** If in
-`Submodule.mixedSemiclassicalSobolevNorm_succ_le_mul_add_of_commutator_le` the estimate at level
-zero has no lower-order term, `‖u‖_{1,h,V} ≤ C₀ ‖L u‖_{0,h,V}`, then at every level
-`‖u‖_{k+1,h,V} ≤ C_k (1 + C₀) ‖L u‖_{k,h,V}`. -/
+/-- *The commutator induction for the mixed norms and an injective estimate.* If in
+{name}`Submodule.mixedSemiclassicalSobolevNorm_succ_le_mul_add_of_commutator_le` the estimate at
+level zero has no lower-order term, $`\|u\|_{1,h,V} \le C_0 \|L u\|_{0,h,V}`, then at every level
+$`\|u\|_{k+1,h,V} \le C_k (1 + C_0) \|L u\|_{k,h,V}`. -/
 theorem mixedSemiclassicalSobolevNorm_succ_le_mul_of_commutator_le (hh : 0 ≤ h)
     (hB : ∀ k, 0 ≤ B k) (hC₀ : 0 ≤ C 0)
     (hC : ∀ k, 1 + finrank ℝ E * C k * (1 + B k * C k + C 0) ≤ C (k + 1))

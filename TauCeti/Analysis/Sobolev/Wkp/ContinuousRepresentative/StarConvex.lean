@@ -11,52 +11,62 @@ import TauCeti.Analysis.Calculus.BumpFunction.Normed
 import TauCeti.Analysis.Sobolev.PolynomialApproximation.Remainder
 import TauCeti.Analysis.Sobolev.Wkp.Classical
 import TauCeti.Analysis.Sobolev.Wkp.ContinuousRepresentative.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Continuous representatives of `W^{k,p}` functions on domains star-shaped with respect to a ball
+# Continuous representatives of $`W^{k,p}` functions on domains star-shaped with respect to a ball
 
-Let `Ω ⊆ ℝⁿ` be a bounded open set that is star-shaped with respect to every point of a ball of
-radius `ρ > 0`, with chunkiness `diam Ω / ρ ≤ γ`, and let `k p > n`, or `p = 1` and `k ≥ n`
-(`1 ≤ p ≤ ∞`, with `n / p = 0` at `p = ∞`). Following Brenner and Scott, this file proves that
-every `u ∈ W^{k,p}(Ω)` agrees almost everywhere on `Ω` with a function that is continuous on `Ω`
-and satisfies
-`sup_Ω |u| ≤ C ∑_{j ≤ k} (diam Ω)^{j - n/p} |u|_{j,p}`,
-where `|u|_{j,p}` is the Sobolev seminorm `TauCeti.Wkp.seminorm` and `C` depends only on `n`, `k`,
-`p`, `γ` and the Haar measure, not on `Ω`, `ρ` or `u`. The constant is explicit for `n ≥ 1` and
-`p < ∞`.
+Let $`\Omega \subseteq \mathbb{R}^n` be a bounded open set that is star-shaped with respect to every
+point of a ball of radius $`\rho > 0`, with chunkiness
+$`\operatorname{diam} \Omega / \rho \le \gamma`, and let $`k p > n`, or $`p = 1` and $`k \ge n`
+($`1 \le p \le \infty`, with $`n / p = 0` at $`p = \infty`). Following Brenner and Scott, this file
+proves that every $`u \in W^{k,p}(\Omega)` agrees almost everywhere on $`\Omega` with a function
+that is continuous on $`\Omega` and satisfies
+$`\sup_{\Omega} |u| \le C \sum_{j \le k} (\operatorname{diam} \Omega)^{j - n/p} |u|_{j,p}`, where
+$`|u|_{j,p}` is the Sobolev seminorm {name}`TauCeti.Wkp.seminorm` and $`C` depends only on $`n`,
+$`k`, $`p`, $`\gamma` and the Haar measure, not on $`\Omega`, $`\rho` or $`u`. The constant is
+explicit for $`n \ge 1` and $`p < \infty`.
 
-For a representative `f` of `u ∈ W^{m+1,p}(Ω)` that is `C^{m+1}` on `Ω`, the value `f x` splits
-into the averaged Taylor polynomial `Q^m u (x)`, taken with respect to the normalized bump of the
-ball, and the remainder `f x - Q^m u (x)`:
+For a representative $`f` of $`u \in W^{m+1,p}(\Omega)` that is $`C^{m+1}` on $`\Omega`, the value
+$`f(x)` splits into the averaged Taylor polynomial $`Q^m u (x)`, taken with respect to the
+normalized bump of the ball, and the remainder $`f x - Q^m u (x)`:
 
-* the polynomial part is bounded by the seminorms of order at most `m`
-  (`TauCeti.Wkp.norm_averagedTaylorPolynomialLp_value_apply_le`);
-* the remainder is dominated by the Riesz potential of order `m + 1` of the top derivative
-  (`TauCeti.eNorm_sub_averagedTaylorPolynomialLp_le_rieszPotential`), which the pointwise
-  Riesz potential bound (`TauCeti.rieszPotential_restrict_natCast_le_of_mem_closure`) controls by
-  `(diam Ω)^{m+1-n/p} |u|_{m+1,p}` exactly when `(m + 1) p > n`, or `p = 1` and `m + 1 ≥ n`.
+* the polynomial part is bounded by the seminorms of order at most $`m`
+  ({name}`TauCeti.Wkp.norm_averagedTaylorPolynomialLp_value_apply_le`);
+* the remainder is dominated by the Riesz potential of order $`m + 1` of the top derivative
+  ({name}`TauCeti.eNorm_sub_averagedTaylorPolynomialLp_le_rieszPotential`), which the pointwise
+  Riesz potential bound ({name}`TauCeti.rieszPotential_restrict_natCast_le_of_mem_closure`) controls
+  by $`(\operatorname{diam} \Omega)^{m+1-n/p} |u|_{m+1,p}` exactly when $`(m + 1) p > n`, or
+  $`p = 1` and $`m + 1 \ge n`.
 
-For `p < ∞` the bound passes to every Sobolev function by Meyers–Serrin density, the
-representatives of an approximating sequence converging uniformly on `Ω`
-(`TauCeti.Wkp.exists_continuousOn_ae_eq_of_forall_contDiffOn_abs_le`). For `p = ∞` smooth
-functions are not dense, and the finite exponent `r = n + 1` is used instead: lowering the exponent
-from `∞` to `r` multiplies each diameter-weighted seminorm `(diam Ω)^{j - n/p} |u|_{j,p}` by at
-most `μ(B₁)^{1/r}` (`TauCeti.Wkp.diam_rpow_mul_seminorm_ofExponentLEL_le`). In dimension zero,
-`Ω` is empty or a point of positive mass.
+For $`p < \infty` the bound passes to every Sobolev function by Meyers–Serrin density, the
+representatives of an approximating sequence converging uniformly on $`\Omega`
+({name}`TauCeti.Wkp.exists_continuousOn_ae_eq_of_forall_contDiffOn_abs_le`). For $`p = \infty`
+smooth functions are not dense, and the finite exponent $`r = n + 1` is used instead: lowering the
+exponent from $`\infty` to $`r` multiplies each diameter-weighted seminorm
+$`(\operatorname{diam} \Omega)^{j - n/p} |u|_{j,p}` by at most $`\mu(B_1)^{1/r}`
+({name}`TauCeti.Wkp.diam_rpow_mul_seminorm_ofExponentLEL_le`). In dimension zero, $`\Omega` is empty
+or a point of positive mass.
 
 ## Main results
 
-* `TauCeti.Wkp.norm_sub_averagedTaylorPolynomialLp_ballBump_le_of_contDiffOn`: the pointwise bound
-  for the averaged Taylor remainder of a representative that is `C^{m+1}` on `Ω`.
-* `TauCeti.Wkp.abs_le_sum_seminorm_of_contDiffOn`: the pointwise bound for such a representative.
-* `TauCeti.Wkp.exists_continuousOn_ae_eq_abs_le_sum_seminorm`: for `n ≥ 1` and `p < ∞`, every
-  `u ∈ W^{m+1,p}(Ω)` has a continuous representative with the same explicit bound.
-* `TauCeti.Wkp.exists_continuous_representative`: the embedding `W^{k,p}(Ω) ⊆ C⁰(Ω)` with a
-  constant depending only on `n, k, p, γ` and the measure, for all `1 ≤ p ≤ ∞` and all `n`.
+* {forward}`TauCeti.Wkp.norm_sub_averagedTaylorPolynomialLp_ballBump_le_of_contDiffOn`: the
+  pointwise bound for the averaged Taylor remainder of a representative that is $`C^{m+1}` on
+  $`\Omega`.
+* {forward}`TauCeti.Wkp.abs_le_sum_seminorm_of_contDiffOn`: the pointwise bound for such a
+  representative.
+* {forward}`TauCeti.Wkp.exists_continuousOn_ae_eq_abs_le_sum_seminorm`: for $`n \ge 1` and
+  $`p < \infty`, every $`u \in W^{m+1,p}(\Omega)` has a continuous representative with the same
+  explicit bound.
+* {forward}`TauCeti.Wkp.exists_continuous_representative`: the embedding
+  $`W^{k,p}(\Omega) \subseteq C^0(\Omega)` with a constant depending only on $`n, k, p, \gamma` and
+  the measure, for all $`1 \le p \le \infty` and all $`n`.
 
 ## References
 
-* S. C. Brenner, L. R. Scott, *The Mathematical Theory of Finite Element Methods*, 3rd ed.,
+* S. C. Brenner, L. R. Scott, _The Mathematical Theory of Finite Element Methods_, 3rd ed.,
   Springer, 2008, Proposition 4.2.8 and Lemmas 4.3.1 and 4.3.4.
 -/
 
@@ -71,8 +81,8 @@ open scoped ENNReal Nat
 
 variable {ι : Type*} [Fintype ι]
 
-/-- The exponent condition on `EuclideanSpace ℝ ι`, restated with `finrank` as the Riesz potential
-bounds take it. -/
+/-- The exponent condition on {lean}`EuclideanSpace ℝ ι`, restated with
+{name (full := Set.finrank)}`finrank` as the Riesz potential bounds take it. -/
 private theorem finrank_lt_mul_or_of_card_lt_mul_or {p : ℝ≥0∞} {m : ℕ}
     (hkp : (Fintype.card ι : ℝ≥0∞) < (m + 1 : ℕ) * p ∨ (p = 1 ∧ Fintype.card ι ≤ m + 1)) :
     (Module.finrank ℝ (EuclideanSpace ℝ ι) : ℝ≥0∞) < (m + 1 : ℕ) * p ∨
@@ -84,13 +94,15 @@ section Bounds
 variable {μ : Measure (EuclideanSpace ℝ ι)} [μ.IsAddHaarMeasure]
   {Ω : Opens (EuclideanSpace ℝ ι)} {p : ℝ≥0∞} [Fact (1 ≤ p)] {x₀ : EuclideanSpace ℝ ι} {ρ γ : ℝ}
 
-/-- **Pointwise bound for the averaged Taylor remainder.** Let `Ω ⊆ ℝⁿ`, `n ≥ 1`, be bounded and
-open, star-shaped with respect to every point of the ball of radius `ρ > 0` about `x₀`, with
-`diam Ω ≤ γ ρ`, and let `(m + 1) p > n`, or `p = 1` and `m + 1 ≥ n`. If `u ∈ W^{m+1,p}(Ω)` has a
-representative `f` that is `C^{m+1}` on `Ω`, then at every `x ∈ Ω` the difference between `f x`
-and the averaged Taylor polynomial of degree `m` of `u` with respect to the normalized bump of the
-ball is at most
-`4ⁿ / |B₁| * (γⁿ * rieszDiamConst μ (m + 1) p ∞ / n) * (diam Ω)^{m+1-n/p} * |u|_{m+1,p}`. -/
+/-- *Pointwise bound for the averaged Taylor remainder.* Let $`\Omega \subseteq \mathbb{R}^n`,
+$`n \ge 1`, be bounded and open, star-shaped with respect to every point of the ball of radius
+$`\rho > 0` about {lean}`x₀`, with $`\operatorname{diam} \Omega \le \gamma \rho`, and let
+$`(m + 1) p > n`, or $`p = 1` and $`m + 1 \ge n`. If $`u \in W^{m+1,p}(\Omega)` has a representative
+{lean}`f` that is $`C^{m+1}` on {lean}`Ω`, then at every $`x \in \Omega` the difference between
+{lean}`f x` and the averaged Taylor polynomial of degree {lean}`m` of {lean}`u` with respect to the
+normalized bump of the ball is at most
+$`4^n / |B_1| \cdot (\gamma^n \operatorname{rieszDiamConst}(\mu, m + 1, p, \infty) / n) \cdot (\operatorname{diam} \Omega)^{m+1-n/p} \cdot |u|_{m+1,p}`.
+-/
 theorem norm_sub_averagedTaylorPolynomialLp_ballBump_le_of_contDiffOn [Nonempty ι]
     (hb : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ ι))) (hρ : 0 < ρ)
     (hstar : ∀ y ∈ ball x₀ ρ, StarConvex ℝ y (Ω : Set (EuclideanSpace ℝ ι)))
@@ -144,11 +156,12 @@ theorem norm_sub_averagedTaylorPolynomialLp_ballBump_le_of_contDiffOn [Nonempty 
       gcongr
     _ = _ := by ring
 
-/-- **Pointwise bound for smooth representatives** (compare Brenner–Scott, Lemma 4.3.4). Under the
-hypotheses of `TauCeti.Wkp.norm_sub_averagedTaylorPolynomialLp_ballBump_le_of_contDiffOn`, a
-representative `f` of `u ∈ W^{m+1,p}(Ω)` that is `C^{m+1}` on `Ω` satisfies at every `x ∈ Ω`
-`|f x| ≤ 4ⁿ / |B₁| * (|B₁|^{1-1/p} γ^{n/p} + γⁿ * rieszDiamConst μ (m + 1) p ∞ / n) *
-∑_{j ≤ m+1} (diam Ω)^{j-n/p} |u|_{j,p}`. -/
+/-- *Pointwise bound for smooth representatives* (compare Brenner–Scott, Lemma 4.3.4). Under the
+hypotheses of {name}`TauCeti.Wkp.norm_sub_averagedTaylorPolynomialLp_ballBump_le_of_contDiffOn`, a
+representative {lean}`f` of $`u \in W^{m+1,p}(\Omega)` that is $`C^{m+1}` on {lean}`Ω` satisfies at
+every $`x \in \Omega`
+$`|f(x)| \le 4^n / |B_1| \cdot (|B_1|^{1-1/p} \gamma^{n/p} + \gamma^n \operatorname{rieszDiamConst}(\mu, m + 1, p, \infty) / n) \cdot \sum_{j \le m+1} (\operatorname{diam} \Omega)^{j-n/p} |u|_{j,p}`.
+-/
 theorem abs_le_sum_seminorm_of_contDiffOn [Nonempty ι]
     (hb : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ ι))) (hρ : 0 < ρ)
     (hstar : ∀ y ∈ ball x₀ ρ, StarConvex ℝ y (Ω : Set (EuclideanSpace ℝ ι)))
@@ -208,10 +221,10 @@ theorem abs_le_sum_seminorm_of_contDiffOn [Nonempty ι]
   linear_combination mul_le_mul_of_nonneg_left hlow (mul_nonneg hc hX) +
     mul_nonneg (mul_nonneg hc hX) ha + mul_nonneg (mul_nonneg hc hR) hS
 
-/-- **Continuous representatives for finite exponents.** Under the hypotheses of
-`TauCeti.Wkp.abs_le_sum_seminorm_of_contDiffOn` and for `p < ∞`, every `u ∈ W^{m+1,p}(Ω)` agrees
-almost everywhere on `Ω` with a function continuous on `Ω` that satisfies the same bound at every
-point of `Ω`. -/
+/-- *Continuous representatives for finite exponents.* Under the hypotheses of
+{name}`TauCeti.Wkp.abs_le_sum_seminorm_of_contDiffOn` and for $`p < \infty`, every
+$`u \in W^{m+1,p}(\Omega)` agrees almost everywhere on {lean}`Ω` with a function continuous on
+{lean}`Ω` that satisfies the same bound at every point of {lean}`Ω`. -/
 theorem exists_continuousOn_ae_eq_abs_le_sum_seminorm [Nonempty ι] (hp : p ≠ ∞)
     (hb : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ ι))) (hρ : 0 < ρ)
     (hstar : ∀ y ∈ ball x₀ ρ, StarConvex ℝ y (Ω : Set (EuclideanSpace ℝ ι)))
@@ -231,8 +244,8 @@ theorem exists_continuousOn_ae_eq_abs_le_sum_seminorm [Nonempty ι] (hp : p ≠ 
     (fun v f hf hv x hx => abs_le_sum_seminorm_of_contDiffOn hb hρ hstar hdiam hkp v
       (hf.of_le (by exact_mod_cast le_top)) hv hx) u
 
-/-- In dimension zero every Sobolev function is a constant on a point, bounded by its `Lᵖ` norm
-divided by the `1/p`-th power of the mass of the point. -/
+/-- In dimension zero every Sobolev function is a constant on a point, bounded by its $`L^p` norm
+divided by the $`1/p`-th power of the mass of the point. -/
 private theorem exists_continuousOn_ae_eq_abs_le_of_isEmpty [IsEmpty ι] (k : ℕ) :
     ∃ C : ℝ, ∀ (Ω : Opens (EuclideanSpace ℝ ι)) (u : Wkp μ Ω p k),
       ∃ f : EuclideanSpace ℝ ι → ℝ, ContinuousOn f Ω ∧
@@ -262,8 +275,9 @@ private theorem exists_continuousOn_ae_eq_abs_le_of_isEmpty [IsEmpty ι] (k : �
   exact le_add_of_nonneg_right (mul_nonneg (inv_nonneg.2 hμ.le)
     (Finset.sum_nonneg fun j _ => by positivity))
 
-/-- The case `p = ∞` in positive dimension: smooth functions are not dense in `W^{k,∞}(Ω)`, so the
-finite-exponent case is applied with the exponent `r = n + 1`, for which `k r > n`. -/
+/-- The case $`p = \infty` in positive dimension: smooth functions are not dense in
+$`W^{k,\infty}(\Omega)`, so the finite-exponent case is applied with the exponent $`r = n + 1`, for
+which $`k r > n`. -/
 private theorem exists_continuousOn_ae_eq_abs_le_sum_seminorm_top [Nonempty ι] (m : ℕ) (γ : ℝ) :
     ∃ C : ℝ, ∀ (Ω : Opens (EuclideanSpace ℝ ι)) (x₀ : EuclideanSpace ℝ ι) (ρ : ℝ),
       Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ ι)) → 0 < ρ →
@@ -298,13 +312,16 @@ private theorem exists_continuousOn_ae_eq_abs_le_sum_seminorm_top [Nonempty ι] 
 
 end Bounds
 
-/-- **`W^{k,p} ⊆ C⁰` on domains star-shaped with respect to a ball** (Brenner–Scott,
-Lemma 4.3.4). Let `μ` be an additive Haar measure on `ℝⁿ`, `1 ≤ p ≤ ∞`, and suppose `n < k p`, or
-`p = 1` and `n ≤ k`. Then there is a constant `C`, depending only on `n, k, p, γ` and `μ`, such
-that for every bounded open `Ω` star-shaped with respect to every point of a ball of radius
-`ρ > 0` with `diam Ω ≤ γ ρ`, every `u ∈ W^{k,p}(Ω)` agrees almost everywhere on `Ω` with a
-function `f` continuous on `Ω` satisfying `|f x| ≤ C ∑_{j ≤ k} (diam Ω)^{j - n/p} |u|_{j,p}` at
-every `x ∈ Ω`. At `p = ∞`, `p.toReal = 0` and `n / p.toReal = 0`. -/
+/-- *$`W^{k,p} \subseteq C^0` on domains star-shaped with respect to a ball* (Brenner–Scott, Lemma
+4.3.4). Let {lean}`μ` be an additive Haar measure on $`\mathbb{R}^n`, $`1 \le p \le \infty`, and
+suppose $`n < k p`, or $`p = 1` and $`n \le k`. Then there is a constant $`C`, depending only on
+$`n, k, p, \gamma` and {lean}`μ`, such that for every bounded open $`\Omega` star-shaped with
+respect to every point of a ball of radius $`\rho > 0` with
+$`\operatorname{diam} \Omega \le \gamma \rho`, every $`u \in W^{k,p}(\Omega)` agrees almost
+everywhere on $`\Omega` with a function $`f` continuous on $`\Omega` satisfying
+$`|f x| \le C \sum_{j \le k} (\operatorname{diam} \Omega)^{j - n/p} |u|_{j,p}` at every
+$`x \in \Omega`. At $`p = \infty`, {lean}`p.toReal = 0` and $`n` divided by {lean}`p.toReal` is
+$`0`. -/
 theorem exists_continuous_representative (μ : Measure (EuclideanSpace ℝ ι)) [μ.IsAddHaarMeasure]
     (k : ℕ) (p : ℝ≥0∞) [Fact (1 ≤ p)] (γ : ℝ)
     (hkp : (Fintype.card ι : ℝ≥0∞) < k * p ∨ (p = 1 ∧ Fintype.card ι ≤ k)) :

@@ -13,64 +13,69 @@ import TauCeti.Analysis.Sobolev.Wkp.MeyersSerrin
 import TauCeti.MeasureTheory.Integral.Average
 import TauCeti.MeasureTheory.Integral.RieszPotential.Basic
 import TauCeti.MeasureTheory.Measure.OpenPos
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Sobolev–Poincaré inequality on convex domains
 
-Let `Ω` be a bounded convex open subset of a finite-dimensional real inner product space `E` of
-dimension `n ≥ 1`, let `μ` be an additive Haar measure with `ω = μ(B(0, 1))`, and let `S ⊆ Ω`
-have positive measure. For `1 ≤ p ≤ q < ∞` with `δ = 1/p - 1/q < 1/n`, this file proves the
-**Sobolev–Poincaré inequality**
+Let $`\Omega` be a bounded convex open subset of a finite-dimensional real inner product space $`E`
+of dimension $`n \ge 1`, let $`\mu` be an additive Haar measure with $`\omega = \mu(B(0, 1))`, and
+let $`S \subseteq \Omega` have positive measure. For $`1 \le p \le q < \infty` with
+$`\delta = 1/p - 1/q < 1/n`, this file proves the *Sobolev–Poincaré inequality*
 
-`‖u - ⨍_S u‖_{L^q(Ω)} ≤ (diam Ω)ⁿ / (n μ(S)) K ω ^ (1 - 1/n) μ(Ω) ^ (1/n - δ) ‖∇u‖_{Lᵖ(Ω)}`,
+$`\|u - \mathop{\,\rlap{-}\!\!\int}\nolimits_S u\|_{L^q(\Omega)} \le (\operatorname{diam} \Omega)^n / (n \mu(S)) K \omega^{1 - 1/n} \mu(\Omega)^{1/n - \delta} \|\nabla u\|_{L^p(\Omega)}`,
 
-with `K = ((1 - δ) / (1/n - δ)) ^ (1 - δ)`, first for `C¹` functions and then for every
-`u ∈ W^{1,p}(Ω)`. Unlike the Poincaré–Wirtinger inequality
-`TauCeti.W1p.eLpNorm_value_sub_setAverage_le_of_convex`, the deviation from the mean is measured in
-a strictly better space `L^q`, `q > p`, than the gradient. The range `δ < 1/n` excludes the
-critical exponent `1/q = 1/p - 1/n`, but it is nonempty in every dimension. This matters where
-no critical exponent below `∞` is available: for every `p` when `n = 1`, and for the endpoint
-`p = 2` when `n = 2` (for `p < 2` the planar critical exponent `2p/(2 - p)` is finite).
+with $`K = ((1 - \delta) / (1/n - \delta))^{1 - \delta}`, first for $`C^1` functions and then for
+every $`u \in W^{1,p}(\Omega)`. Unlike the Poincaré–Wirtinger inequality
+{name (scope := "TauCeti.Analysis.Sobolev.Poincare.Wirtinger.W1p")}`TauCeti.W1p.eLpNorm_value_sub_setAverage_le_of_convex`,
+the deviation from the mean is measured in a strictly better space $`L^q`, $`q > p`, than the
+gradient. The range $`\delta < 1/n` excludes the critical exponent $`1/q = 1/p - 1/n`, but it is
+nonempty in every dimension. This matters where no critical exponent below $`\infty` is available:
+for every $`p` when $`n = 1`, and for the endpoint $`p = 2` when $`n = 2` (for $`p < 2` the planar
+critical exponent $`2p/(2 - p)` is finite).
 
-On a ball `B` of radius `r`, and written with averages, the inequality reads
+On a ball $`B` of radius $`r`, and written with averages, the inequality reads
 
-`(⨍_B |u - u_B| ^ q) ^ (1/q) ≤ C r (⨍_B ‖∇u‖ ^ p) ^ (1/p)`,
+$`\left(\mathop{\,\rlap{-}\!\!\int}\nolimits_B |u - u_B|^q\right)^{1/q} \le C r \left(\mathop{\,\rlap{-}\!\!\int}\nolimits_B \|\nabla u\|^p\right)^{1/p}`,
 
-with `C = 2ⁿ / n · K` depending only on `n`, `p` and `q`: both sides scale in the same way under
-dilations and the normalization of `μ` cancels. With `p < 2 = q` this is the inequality that
-turns Caccioppoli's inequality for a weak solution of a divergence-form equation into a reverse
+with $`C = 2^n / n \cdot K` depending only on $`n`, $`p` and $`q`: both sides scale in the same way
+under dilations and the normalization of $`\mu` cancels. With $`p < 2 = q` this is the inequality
+that turns Caccioppoli's inequality for a weak solution of a divergence-form equation into a reverse
 Hölder inequality for its gradient, the input of Gehring's lemma in Meyers' higher integrability
 theorem.
 
-The proof bounds the deviation `u x - ⨍_S u` pointwise by the Riesz potential of order one of
-`‖Du‖` (`TauCeti.enorm_sub_setAverage_le_of_convex`, Gilbarg–Trudinger, Lemma 7.16), and bounds
-that potential from `Lᵖ(Ω)` to `L^q(Ω)` (`TauCeti.eLpNorm_setLIntegral_enorm_sub_rpow_mul_le` with
-`κ = 1/n`, Gilbarg–Trudinger, Lemma 7.12). The Sobolev functions satisfying the inequality form a
-closed subset of `W^{1,p}(Ω)`, by Fatou's lemma along an almost everywhere convergent
-subsequence, and it contains the functions smooth on `Ω`, which are dense by the Meyers–Serrin
-theorem `TauCeti.Wkp.dense_contDiffOn_representatives`.
+The proof bounds the deviation $`u(x) - \mathop{\,\rlap{-}\!\!\int}\nolimits_S u` pointwise by the
+Riesz potential of order one of $`\|Du\|` ({name}`TauCeti.enorm_sub_setAverage_le_of_convex`,
+Gilbarg–Trudinger, Lemma 7.16), and bounds that potential from $`L^p(\Omega)` to $`L^q(\Omega)`
+({name}`TauCeti.eLpNorm_setLIntegral_enorm_sub_rpow_mul_le` with $`\kappa = 1/n`, Gilbarg–Trudinger,
+Lemma 7.12). The Sobolev functions satisfying the inequality form a closed subset of
+$`W^{1,p}(\Omega)`, by Fatou's lemma along an almost everywhere convergent subsequence, and it
+contains the functions smooth on $`\Omega`, which are dense by the Meyers–Serrin theorem
+{name}`TauCeti.Wkp.dense_contDiffOn_representatives`.
 
 ## Main declarations
 
-* `TauCeti.eLpNorm_sub_setAverage_le_mul_measure_rpow_of_convex`: the inequality for functions
-  that are `C¹` on `Ω`.
-* `TauCeti.W1p.eLpNorm_value_sub_setAverage_le_mul_measure_rpow_of_convex`: the inequality on
-  `W^{1,p}(Ω)`.
-* `TauCeti.W1p.setLAverage_rpow_enorm_value_sub_setAverage_le_of_eq_ball`: the scale-invariant
-  form on a ball, with averages.
-* `TauCeti.W1p.setLAverage_rpow_enorm_value_sub_setAverage_le_of_ball_subset`: the same for a
-  ball inside the domain of a Sobolev function of possibly higher integrability.
-* `TauCeti.W1p.eLpNorm_value_sub_setAverage_le_of_ball_subset`: the same with the averages written
-  as norms, `‖u - u_B‖_{Lˢ(B)} ≤ K t μ(B)^(-δ) ‖∇u‖_{L^q(B)}`, with the constant
-  `K = TauCeti.sobolevPoincareConst n δ`.
-* `TauCeti.W1p.eLpNorm_sub_setAverage_le_of_ae_eq`: the same for functions agreeing almost
+* {forward}`TauCeti.eLpNorm_sub_setAverage_le_mul_measure_rpow_of_convex`: the inequality for
+  functions that are $`C^1` on $`\Omega`.
+* {forward}`TauCeti.W1p.eLpNorm_value_sub_setAverage_le_mul_measure_rpow_of_convex`: the inequality
+  on $`W^{1,p}(\Omega)`.
+* {forward}`TauCeti.W1p.setLAverage_rpow_enorm_value_sub_setAverage_le_of_eq_ball`: the
+  scale-invariant form on a ball, with averages.
+* {forward}`TauCeti.W1p.setLAverage_rpow_enorm_value_sub_setAverage_le_of_ball_subset`: the same for
+  a ball inside the domain of a Sobolev function of possibly higher integrability.
+* {forward}`TauCeti.W1p.eLpNorm_value_sub_setAverage_le_of_ball_subset`: the same with the averages
+  written as norms, $`\|u - u_B\|_{L^s(B)} \le K t \mu(B)^{-\delta} \|\nabla u\|_{L^q(B)}`, with the
+  constant {forward_lean}`K = TauCeti.sobolevPoincareConst n δ`.
+* {forward}`TauCeti.W1p.eLpNorm_sub_setAverage_le_of_ae_eq`: the same for functions agreeing almost
   everywhere on the ball with the value and the gradient of a Sobolev function.
-* `TauCeti.W1p.eLpNorm_value_sub_setAverage_le_of_memLp`: the same on the balls inside a ball on
-  which the value and the gradient lie in `Lᵖ`, with the gain from `L^q` to `Lᵖ`.
+* {forward}`TauCeti.W1p.eLpNorm_value_sub_setAverage_le_of_memLp`: the same on the balls inside a
+  ball on which the value and the gradient lie in $`L^p`, with the gain from $`L^q` to $`L^p`.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Lemmas 7.12 and 7.16, and equation (7.45).
 -/
 
@@ -89,13 +94,14 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [Nontrivial E] [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup F] [NormedSpace ℝ F]
   [CompleteSpace F] {μ : Measure E} [μ.IsAddHaarMeasure] {u : E → F} {Ω S : Set E}
 
-/-- **The Sobolev–Poincaré inequality for `C¹` functions on a convex domain.** Let `n ≥ 1` be
-the dimension and `ω = μ(B(0, 1))`, let `1 ≤ p ≤ q < ∞` with `δ = 1/p - 1/q < 1/n`, and let `u`
-be `C¹` on a bounded convex open set `Ω`. For every `S ⊆ Ω` of positive measure,
+/-- *The Sobolev–Poincaré inequality for $`C^1` functions on a convex domain.* Let $`n \ge 1` be the
+dimension and $`\omega = \mu(B(0, 1))`, let $`1 \le p \le q < \infty` with
+$`\delta = 1/p - 1/q < 1/n`, and let {lean}`u` be $`C^1` on a bounded convex open set {lean}`Ω`. For
+every $`S \subseteq \Omega` of positive measure,
 
-`‖u - ⨍_S u‖_{L^q(Ω)} ≤ (diam Ω)ⁿ / n · K ω ^ (1 - 1/n) / μ(S) · μ(Ω) ^ (1/n - δ) ‖Du‖_{Lᵖ(Ω)}`,
+$`\|u - \mathop{\,\rlap{-}\!\!\int}\nolimits_S u\|_{L^q(\Omega)} \le (\operatorname{diam} \Omega)^n / n \cdot K \omega^{1 - 1/n} / \mu(S) \cdot \mu(\Omega)^{1/n - \delta} \|Du\|_{L^p(\Omega)}`,
 
-where `K = ((1 - δ) / (1/n - δ)) ^ (1 - δ)`. -/
+where $`K = ((1 - \delta) / (1/n - \delta))^{1 - \delta}`. -/
 theorem eLpNorm_sub_setAverage_le_mul_measure_rpow_of_convex (hΩ : IsOpen Ω)
     (hΩc : Convex ℝ Ω) (hb : Bornology.IsBounded Ω) (hu : ContDiffOn ℝ 1 u Ω) (hS : S ⊆ Ω)
     (hS₀ : μ S ≠ 0) {p q : ℝ≥0} (hp : 1 ≤ p) (hpq : p ≤ q) {δ : ℝ}
@@ -152,13 +158,13 @@ variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpa
   {Omega : Opens E} {p : ℝ≥0∞} [Fact (1 ≤ p)] {S : Set E}
 
 omit [FiniteDimensional ℝ E] in
-/-- The Sobolev functions whose deviation from their mean over `S` has `L^q` norm at most `C`
-times the `Lᵖ` norm of their gradient form a **closed** subset of `W^{1,p}(Ω)`, for every
-exponent `q` and every `S ⊆ Ω` (for `μ S = ∞` the mean is `0`).
+/-- The Sobolev functions whose deviation from their mean over {lean}`S` has $`L^q` norm at most
+{lean}`C` times the $`L^p` norm of their gradient form a *closed* subset of $`W^{1,p}(\Omega)`, for
+every exponent {lean}`q` and every $`S \subseteq \Omega` (for $`\mu S = \infty` the mean is $`0`).
 
-Continuity of the left-hand side on `W^{1,p}(Ω)` is not available in general, but it is lower
-semicontinuous: convergence in `W^{1,p}(Ω)` gives an almost everywhere convergent subsequence of
-values and convergent means, and Fatou's lemma applies. -/
+Continuity of the left-hand side on $`W^{1,p}(\Omega)` is not available in general, but it is lower
+semicontinuous: convergence in $`W^{1,p}(\Omega)` gives an almost everywhere convergent subsequence
+of values and convergent means, and Fatou's lemma applies. -/
 theorem W1p.isClosed_setOf_eLpNorm_value_sub_setAverage_le (hS : S ⊆ (Omega : Set E))
     (q : ℝ≥0∞) (C : ℝ≥0) :
     IsClosed {u : W1p mu Omega p |
@@ -191,13 +197,15 @@ theorem W1p.isClosed_setOf_eLpNorm_value_sub_setAverage_le (hS : S ⊆ (Omega : 
         liminf_le_liminf (.of_forall fun i => hv (ns i))
     _ = (C : ℝ≥0∞) * ‖W1p.gradient u‖ₑ := (hbound.comp hns.tendsto_atTop).liminf_eq
 
-/-- **The Sobolev–Poincaré inequality on `W^{1,p}(Ω)`.** Let `Ω` be a bounded convex open set in
-a real inner product space of finite dimension `n ≥ 1`, let `ω = μ(B(0, 1))`, let `S ⊆ Ω` have
-positive measure, and let `p ≤ q < ∞` with `δ = 1/p - 1/q < 1/n`. Every `u ∈ W^{1,p}(Ω)` satisfies
+/-- *The Sobolev–Poincaré inequality on $`W^{1,p}(\Omega)`.* Let $`\Omega` be a bounded convex open
+set in a real inner product space of finite dimension $`n \ge 1`, let $`\omega = \mu(B(0, 1))`, let
+$`S \subseteq \Omega` have positive measure, and let $`p \le q < \infty` with
+$`\delta = 1/p - 1/q < 1/n`. Every $`u \in W^{1,p}(\Omega)` satisfies
 
-`‖u - ⨍_S u‖_{L^q(Ω)} ≤ (diam Ω)ⁿ / n · K ω ^ (1 - 1/n) / μ(S) · μ(Ω) ^ (1/n - δ) ‖∇u‖_{Lᵖ(Ω)}`,
+$`\|u - \mathop{\,\rlap{-}\!\!\int}\nolimits_S u\|_{L^q(\Omega)} \le (\operatorname{diam} \Omega)^n / n \cdot K \omega^{1 - 1/n} / \mu(S) \cdot \mu(\Omega)^{1/n - \delta} \|\nabla u\|_{L^p(\Omega)}`,
 
-where `K = ((1 - δ) / (1/n - δ)) ^ (1 - δ)`. In particular `u - ⨍_S u` lies in `L^q(Ω)`. -/
+where $`K = ((1 - \delta) / (1/n - \delta))^{1 - \delta}`. In particular
+$`u - \mathop{\,\rlap{-}\!\!\int}\nolimits_S u` lies in $`L^q(\Omega)`. -/
 theorem W1p.eLpNorm_value_sub_setAverage_le_mul_measure_rpow_of_convex [Nontrivial E]
     (hp : p ≠ ∞) (hconv : Convex ℝ (Omega : Set E)) (hb : Bornology.IsBounded (Omega : Set E))
     (hS : S ⊆ (Omega : Set E)) (hS0 : mu S ≠ 0) {q : ℝ≥0} (hpq : p ≤ q) {δ : ℝ}
@@ -282,9 +290,10 @@ theorem W1p.memLp_value_of_subcritical_gain_of_convex [Nontrivial E] {p : ℝ≥
   ext x
   exact (sub_add_cancel (W1p.value w x) m).symm
 
-/-- The constant of `TauCeti.W1p.eLpNorm_value_sub_setAverage_le_mul_measure_rpow_of_convex` on a
-ball of radius `r` and measure `m = rⁿ ω`, with `S` the whole ball: since `diam ≤ 2r`, it is at most
-`2ⁿ / n · K · r · m ^ (-δ)`, for `κ = 1/n`. -/
+/-- The constant of {name}`TauCeti.W1p.eLpNorm_value_sub_setAverage_le_mul_measure_rpow_of_convex`
+on a ball of radius {lean}`r` and measure $`m = r^n \omega`, with $`S` the whole ball: since
+$`\operatorname{diam} \le 2r`, it is at most $`2^n / n \cdot K \cdot r \cdot m^{-\delta}`, for
+$`\kappa = 1/n`. -/
 private theorem diam_pow_div_mul_div_mul_rpow_le {n : ℕ} {D r ω K κ δ : ℝ} (hnκ : n * κ = 1)
     (hD0 : 0 ≤ D) (hD : D ≤ 2 * r) (hr : 0 < r) (hω : 0 < ω) (hK : 0 ≤ K) :
     D ^ n / n * (K * ω ^ (1 - κ)) / (r ^ n * ω) * (r ^ n * ω) ^ (κ - δ) ≤
@@ -309,15 +318,16 @@ private theorem diam_pow_div_mul_div_mul_rpow_le {n : ℕ} {D r ω K κ δ : ℝ
           ring
         rw [hκδ, Real.rpow_add hm, hmκ, hcollect, hωκ, div_self hm.ne', mul_one]
 
-/-- **The Sobolev–Poincaré inequality on a ball, with averages.** Let `n ≥ 1` be the dimension,
-let `p ≤ q < ∞` with `δ = 1/p - 1/q < 1/n`, and let `Ω = B(c, r)`. Every `u ∈ W^{1,p}(Ω)`
-satisfies
+/-- *The Sobolev–Poincaré inequality on a ball, with averages.* Let $`n \ge 1` be the dimension, let
+$`p \le q < \infty` with $`\delta = 1/p - 1/q < 1/n`, and let $`\Omega = B(c, r)`. Every
+$`u \in W^{1,p}(\Omega)` satisfies
 
-`(⨍_Ω |u - u_Ω| ^ q) ^ (1/q) ≤ C r (⨍_Ω ‖∇u‖ ^ p) ^ (1/p)`,
+$`\left(\mathop{\,\rlap{-}\!\!\int}\nolimits_\Omega |u - u_\Omega|^q\right)^{1/q} \le C r \left(\mathop{\,\rlap{-}\!\!\int}\nolimits_\Omega \|\nabla u\|^p\right)^{1/p}`,
 
-where `u_Ω` is the mean of `u` over `Ω` and `C = 2ⁿ / n · ((1 - δ) / (1/n - δ)) ^ (1 - δ)`.
-The constant `C` depends only on `n`, `p` and `q`, not on the normalization of `μ`: the
-inequality is invariant under dilations. -/
+where $`u_{\Omega}` is the mean of {lean}`u` over $`\Omega` and
+$`C = 2^n / n \cdot ((1 - \delta) / (1/n - \delta))^{1 - \delta}`. The constant $`C` depends only on
+$`n`, {lean}`p` and {lean}`q`, not on the normalization of $`\mu`: the inequality is invariant under
+dilations. -/
 theorem W1p.setLAverage_rpow_enorm_value_sub_setAverage_le_of_eq_ball [Nontrivial E]
     (hp : p ≠ ∞) {c : E} {r : ℝ} (hr : 0 < r) (hOmega : (Omega : Set E) = ball c r) {q : ℝ≥0}
     (hpq : p ≤ q) {δ : ℝ} (hδ : p.toReal⁻¹ - (q : ℝ)⁻¹ = δ)
@@ -373,15 +383,15 @@ theorem W1p.setLAverage_rpow_enorm_value_sub_setAverage_le_of_eq_ball [Nontrivia
           ENNReal.ofReal_mul (p := 2 ^ n / n * K * r) (by positivity)]
         ring
 
-/-- **The Sobolev–Poincaré inequality on a ball inside the domain, with averages.** Let `n ≥ 1`
-be the dimension, let `p ≤ q < ∞` with `δ = 1/p - 1/q < 1/n`, and let `p ≤ p₀`. If
-`u ∈ W^{1,p₀}(Ω)` and `B = B(c, r) ⊆ Ω`, then
+/-- *The Sobolev–Poincaré inequality on a ball inside the domain, with averages.* Let $`n \ge 1`
+be the dimension, let $`p \le q < \infty` with $`\delta = 1/p - 1/q < 1/n`, and let $`p \le p_0`. If
+$`u \in W^{1,p_0}(\Omega)` and $`B = B(c, r) \subseteq \Omega`, then
 
-`(⨍_B |u - u_B| ^ q) ^ (1/q) ≤ C r (⨍_B ‖∇u‖ ^ p) ^ (1/p)`,
+$`\left(\mathop{\,\rlap{-}\!\!\int}\nolimits_B |u - u_B|^q\right)^{1/q} \le C r \left(\mathop{\,\rlap{-}\!\!\int}\nolimits_B \|\nabla u\|^p\right)^{1/p}`,
 
-with `C = 2ⁿ / n · ((1 - δ) / (1/n - δ)) ^ (1 - δ)`. This is
-`TauCeti.W1p.setLAverage_rpow_enorm_value_sub_setAverage_le_of_eq_ball` for the restriction of `u`
-to the ball, which lies in `W^{1,p}(B)` because the ball has finite measure. -/
+with $`C = 2^n / n \cdot ((1 - \delta) / (1/n - \delta))^{1 - \delta}`. This is
+{name}`TauCeti.W1p.setLAverage_rpow_enorm_value_sub_setAverage_le_of_eq_ball` for the restriction of
+{lean}`u` to the ball, which lies in $`W^{1,p}(B)` because the ball has finite measure. -/
 theorem W1p.setLAverage_rpow_enorm_value_sub_setAverage_le_of_ball_subset [Nontrivial E]
     {p₀ : ℝ≥0∞} [Fact (1 ≤ p₀)] (hp : p ≠ ∞) (hpp₀ : p ≤ p₀) {c : E} {r : ℝ} (hr : 0 < r)
     (hball : ball c r ⊆ (Omega : Set E)) {q : ℝ≥0} (hpq : p ≤ q) {δ : ℝ}
@@ -413,9 +423,9 @@ theorem W1p.setLAverage_rpow_enorm_value_sub_setAverage_le_of_ball_subset [Nontr
     laverage_congr (hgrad.mono fun x hx => by simp only [hx])
   rwa [h1, h2] at h
 
-/-- The constant `2ⁿ / n · ((1 - δ) / (1/n - δ)) ^ (1 - δ)` of the Sobolev–Poincaré inequality on a
-ball in dimension `n`, where `δ = 1/p - 1/q` is the gap between the exponents
-(`TauCeti.W1p.eLpNorm_value_sub_setAverage_le_of_ball_subset`). -/
+/-- The constant $`2^n / n \cdot ((1 - \delta) / (1/n - \delta))^{1 - \delta}` of the
+Sobolev–Poincaré inequality on a ball in dimension {lean}`n`, where $`\delta = 1/p - 1/q` is the gap
+between the exponents ({forward}`TauCeti.W1p.eLpNorm_value_sub_setAverage_le_of_ball_subset`). -/
 def sobolevPoincareConst (n : ℕ) (δ : ℝ) : ℝ :=
   2 ^ n / n * ((1 - δ) / ((n : ℝ)⁻¹ - δ)) ^ (1 - δ)
 
@@ -424,21 +434,22 @@ theorem sobolevPoincareConst_def (n : ℕ) (δ : ℝ) :
     sobolevPoincareConst n δ = 2 ^ n / n * ((1 - δ) / ((n : ℝ)⁻¹ - δ)) ^ (1 - δ) :=
   (rfl)
 
-/-- The Sobolev–Poincaré constant is nonnegative in the admissible range `δ < 1/n`. -/
+/-- The Sobolev–Poincaré constant is nonnegative in the admissible range $`\delta < 1/n`. -/
 theorem sobolevPoincareConst_nonneg {n : ℕ} {δ : ℝ} (hδn : δ < (n : ℝ)⁻¹) :
     0 ≤ sobolevPoincareConst n δ :=
   mul_nonneg (by positivity) (Real.rpow_nonneg (div_nonneg
     (by linarith [hδn.trans_le (Nat.cast_inv_le_one n)]) (sub_nonneg.2 hδn.le)) _)
 
-/-- **The Sobolev–Poincaré inequality on a ball, in norms.** Let `n ≥ 1` be the dimension, let
-`1 ≤ q ≤ s < ∞` with `δ = 1/q - 1/s < 1/n`, and let `q ≤ p₀`. If `u ∈ W^{1,p₀}(Omega)` and
-`B = B(x₀, t) ⊆ Omega`, then
+/-- *The Sobolev–Poincaré inequality on a ball, in norms.* Let $`n \ge 1` be the dimension, let
+$`1 \le q \le s < \infty` with $`\delta = 1/q - 1/s < 1/n`, and let $`q \le p_0`. If
+$`u \in W^{1,p_0}(\Omega)` and $`B = B(x_0, t) \subseteq \Omega`, then
 
-`‖u - u_B‖_{Lˢ(B)} ≤ K t mu(B)^(-δ) ‖∇u‖_{L^q(B)}`,
+$`\|u - u_B\|_{L^s(B)} \le K t mu(B)^{-\delta} \|\nabla u\|_{L^q(B)}`,
 
-with `K = TauCeti.sobolevPoincareConst n δ = 2ⁿ / n · ((1 - δ) / (1/n - δ)) ^ (1 - δ)` depending
-only on `n`, `q` and `s`. This is
-`TauCeti.W1p.setLAverage_rpow_enorm_value_sub_setAverage_le_of_ball_subset` with the averages
+with $`K` = {name}`TauCeti.sobolevPoincareConst` applied to $`n` and {lean}`δ`, that is
+$`K = 2^n / n \cdot ((1 - \delta) / (1/n - \delta))^{1 - \delta}` depending only on $`n`, {lean}`q`
+and {lean}`s`. This is
+{name}`TauCeti.W1p.setLAverage_rpow_enorm_value_sub_setAverage_le_of_ball_subset` with the averages
 written as norms. -/
 theorem W1p.eLpNorm_value_sub_setAverage_le_of_ball_subset [Nontrivial E] {p₀ q : ℝ≥0∞}
     [Fact (1 ≤ p₀)] [Fact (1 ≤ q)] (hq : q ≠ ⊤) (hqp₀ : q ≤ p₀) {s : ℝ≥0} (hqs : q ≤ s) {δ : ℝ}
@@ -478,10 +489,11 @@ theorem W1p.eLpNorm_value_sub_setAverage_le_of_ball_subset [Nontrivial E] {p₀ 
         ring
     _ = _ := by rw [← hδ]; ring_nf
 
-/-- **The Sobolev–Poincaré inequality on a ball, in norms, for representatives.** If `f` and `g`
-agree almost everywhere on `B = B(x₀, t) ⊆ Omega` with the value and the gradient of
-`u ∈ W^{1,p₀}(Omega)`, then `‖f - f_B‖_{Lˢ(B)} ≤ K t mu(B)^(-δ) ‖g‖_{L^q(B)}`, as in
-`TauCeti.W1p.eLpNorm_value_sub_setAverage_le_of_ball_subset`. -/
+/-- *The Sobolev–Poincaré inequality on a ball, in norms, for representatives.* If {lean}`f` and
+{lean}`g` agree almost everywhere on $`B = B(x_0, t) \subseteq \Omega` with the value and the
+gradient of $`u \in W^{1,p_0}(\Omega)`, then
+$`\|f - f_B\|_{L^s(B)} \le K t mu(B)^{-\delta} \|g\|_{L^q(B)}`, as in
+{name}`TauCeti.W1p.eLpNorm_value_sub_setAverage_le_of_ball_subset`. -/
 theorem W1p.eLpNorm_sub_setAverage_le_of_ae_eq [Nontrivial E] {p₀ q : ℝ≥0∞}
     [Fact (1 ≤ p₀)] [Fact (1 ≤ q)] (hq : q ≠ ⊤) (hqp₀ : q ≤ p₀) {s : ℝ≥0} (hqs : q ≤ s) {δ : ℝ}
     (hδ : q.toReal⁻¹ - (s : ℝ)⁻¹ = δ) (hδn : δ < (finrank ℝ E : ℝ)⁻¹) {x₀ : E} {t : ℝ}
@@ -498,14 +510,14 @@ theorem W1p.eLpNorm_sub_setAverage_le_of_ae_eq [Nontrivial E] {p₀ q : ℝ≥0�
   rw [eLpNorm_congr_ae h1, eLpNorm_congr_ae hg]
   exact W1p.eLpNorm_value_sub_setAverage_le_of_ball_subset hq hqp₀ hqs hδ hδn ht hball u
 
-/-- **The Sobolev–Poincaré inequality on balls inside a ball of higher integrability.** If
-`u ∈ W^{1,p₀}(Omega)` has value and gradient in `Lᵖ(B(x₀, R))`, `p < ∞`, with
-`B(x₀, R) ⊆ Omega`, then on every concentric ball `B_t`, `0 < t ≤ R`, and for `q ≤ p` with
-`δ = 1/q - 1/p < 1/n`,
+/-- *The Sobolev–Poincaré inequality on balls inside a ball of higher integrability.* If
+$`u \in W^{1,p_0}(\Omega)` has value and gradient in $`L^p(B(x_0, R))`, $`p < \infty`, with
+$`B(x_0, R) \subseteq \Omega`, then on every concentric ball $`B_t`, $`0 < t \le R`, and for
+$`q \le p` with $`\delta = 1/q - 1/p < 1/n`,
 
-`‖u - u_{B_t}‖_{Lᵖ(B_t)} ≤ K t mu(B_t)^(-δ) ‖∇u‖_{L^q(B_t)}`,
+$`\|u - u_{B_t}\|_{L^p(B_t)} \le K t mu(B_t)^{-\delta} \|\nabla u\|_{L^q(B_t)}`,
 
-with `K = TauCeti.sobolevPoincareConst n δ`. -/
+with {forward_lean}`K = TauCeti.sobolevPoincareConst n δ`. -/
 theorem W1p.eLpNorm_value_sub_setAverage_le_of_memLp [Nontrivial E] {p₀ q : ℝ≥0∞}
     [Fact (1 ≤ p₀)] [Fact (1 ≤ q)] (u : W1p mu Omega p₀) {x₀ : E} {R : ℝ}
     (hball : ball x₀ R ⊆ (Omega : Set E)) (hp : p ≠ ⊤) (hqp : q ≤ p)

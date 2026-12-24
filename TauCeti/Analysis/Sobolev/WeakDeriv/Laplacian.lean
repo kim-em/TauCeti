@@ -13,54 +13,65 @@ import TauCeti.Analysis.Distribution.TestFunction.LineDeriv
 import TauCeti.Analysis.Calculus.SecondDerivative
 import TauCeti.Analysis.Calculus.LineDeriv.IntegrationByParts
 import TauCeti.Analysis.InnerProductSpace.Laplacian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Laplacian against test functions
 
-For a `C²` function `u` on an open set `Ω` of a finite-dimensional real inner product space and a
-test function `φ ∈ 𝓓(Ω)`, integrating by parts twice in each coordinate direction gives Green's
-second identity in the boundary-free form
+For a $`C^2` function $`u` on an open set $`\Omega` of a finite-dimensional real inner product space
+and a test function $`\varphi \in \mathcal{D}(\Omega)`, integrating by parts twice in each
+coordinate direction gives Green's second identity in the boundary-free form
 
-`∫ Δφ • u ∂μ = ∫ φ • Δu ∂μ`,
+$`\int \Delta\varphi \cdot u \, d\mu = \int \varphi \cdot \Delta u \, d\mu`,
 
-for any additive Haar measure `μ`: the classical Laplacian of a `C²` function is its distributional
-Laplacian on `Ω`. In particular a function harmonic on `Ω` is *weakly harmonic*: `∫ Δφ • u = 0` for
-every test function `φ` on `Ω`. This is the form in which harmonicity enters integral arguments
-such as the mean-value property, where the test functions are radial.
+for any additive Haar measure $`\mu`: the classical Laplacian of a $`C^2` function is its
+distributional Laplacian on $`\Omega`. In particular a function harmonic on $`\Omega` is _weakly
+harmonic_: $`\int \Delta\varphi \cdot u = 0` for every test function $`\varphi` on $`\Omega`. This
+is the form in which harmonicity enters integral arguments such as the mean-value property, where
+the test functions are radial.
 
 The two integrations by parts in one direction are
-`TauCeti.integral_bilinear_fderiv_fderiv_apply_eq_integral_fderiv_fderiv_apply` for scalar
-multiplication, which needs `u` to be `C²` only near the support of the test function. No boundary
-term appears because the test function is compactly supported in `Ω`, and no regularity of `∂Ω` is
-used.
+{name}`TauCeti.integral_bilinear_fderiv_fderiv_apply_eq_integral_fderiv_fderiv_apply` for scalar
+multiplication, which needs $`u` to be $`C^2` only near the support of the test function. No
+boundary term appears because the test function is compactly supported in $`\Omega`, and no
+regularity of $`\partial\Omega` is used.
 
 ## Main declarations
 
-* `ContDiffOn.integral_fderiv_fderiv_smul_eq_integral_smul_fderiv_fderiv`: second-order
-  integration by parts in one direction, `∫ ∂ᵥ∂ᵥφ • u = ∫ φ • ∂ᵥ∂ᵥu`.
-* `ContDiffOn.integral_laplacian_smul_eq_integral_smul_laplacian`: Green's second identity
-  against a test function, `∫ Δφ • u = ∫ φ • Δu`.
-* `ContDiffOn.integral_hilbertSchmidtInner_fderiv_eq_neg_integral_inner_laplacian`: Green's first
-  identity against a test field, `∫ ⟪∇w, ∇φ⟫_HS = -∫ ⟪Δw, φ⟫`, for fields with values in a real
-  inner product space.
-* `ContDiffOn.eqOn_laplacian_of_forall_integral_laplacian_smul_eq`: conversely, a `C²` function
-  whose distributional Laplacian is a continuous function `f` satisfies `Δu = f` pointwise.
-* `InnerProductSpace.HarmonicOnNhd.integral_laplacian_smul_eq_zero`: a harmonic function is
+* {forward}`ContDiffOn.integral_fderiv_fderiv_smul_eq_integral_smul_fderiv_fderiv`: second-order
+  integration by parts in one direction,
+  $`\int \partial_v\partial_v\varphi \cdot u = \int \varphi \cdot \partial_v\partial_v u`.
+* {forward}`ContDiffOn.integral_laplacian_smul_eq_integral_smul_laplacian`: Green's second identity
+  against a test function, $`\int \Delta\varphi \cdot u = \int \varphi \cdot \Delta u`.
+* {forward}`ContDiffOn.integral_hilbertSchmidtInner_fderiv_eq_neg_integral_inner_laplacian`: Green's
+  first identity against a test field,
+  $`\int \langle \nabla w, \nabla\varphi \rangle_{\mathrm{HS}} = -\int \langle \Delta w, \varphi \rangle`,
+  for fields with values in a real inner product space.
+* {forward}`ContDiffOn.eqOn_laplacian_of_forall_integral_laplacian_smul_eq`: conversely, a $`C^2`
+  function whose distributional Laplacian is a continuous function $`f` satisfies $`\Delta u = f`
+  pointwise.
+* {forward}`InnerProductSpace.HarmonicOnNhd.integral_laplacian_smul_eq_zero`: a harmonic function is
   weakly harmonic.
-* `MeasureTheory.LocallyIntegrable.integral_laplacian_mul_eq_neg_integral_sum`: for a locally
-  integrable `K` with a locally integrable gradient `K'` in the integration-by-parts sense,
-  `∫ Δf · K = -∫ K' · ∇f`
-  for `C²` functions `f` with compact support. This is the first half of the computation of the
-  distributional Laplacian of a fundamental solution.
-* `TauCeti.HasWeakFDerivOn.integral_laplacian_smul_eq_neg_integral_apply_gradient`: for `u` with
-  weak derivative `U` on `Ω`, `∫ Δφ • u = -∫ U (∇φ)` for every test function `φ` on `Ω`, and
-  `TauCeti.HasWeakFDerivOn.integral_laplacian_smul_eq_neg_integral_inner`, its form
-  `∫ Δφ • u = -∫ ⟪∇φ, g⟫` for a scalar `u` with weak gradient `g`.
-* `TauCeti.HasWeakFDerivOn.integral_laplacian_smul_eq_neg_sum_integral`: the same identity in an
-  orthonormal basis `b`, `∫ Δφ • u = -∑ i, ∫ ∂_{b i} φ • U (b i)`.
-* `TauCeti.HasWeakFDerivOn.integral_laplacian_smul_eq_integral_smul_sum`: if moreover each
-  derivative `U (b i)` along an orthonormal basis `b` has a weak derivative `g i` along `b i`, then
-  `∫ Δφ • u = ∫ φ • ∑ i, g i`: the distributional Laplacian of `u` is `∑ i, g i`.
+* {forward}`MeasureTheory.LocallyIntegrable.integral_laplacian_mul_eq_neg_integral_sum`: for a
+  locally integrable $`K` with a locally integrable gradient $`K'` in the integration-by-parts
+  sense, $`\int \Delta f \cdot K = -\int K' \cdot \nabla f` for $`C^2` functions $`f` with compact
+  support. This is the first half of the computation of the distributional Laplacian of a
+  fundamental solution.
+* {forward}`TauCeti.HasWeakFDerivOn.integral_laplacian_smul_eq_neg_integral_apply_gradient`: for
+  $`u` with weak derivative $`U` on $`\Omega`,
+  $`\int \Delta\varphi \cdot u = -\int U(\nabla\varphi)` for every test function $`\varphi` on
+  $`\Omega`, and {forward}`TauCeti.HasWeakFDerivOn.integral_laplacian_smul_eq_neg_integral_inner`,
+  its form $`\int \Delta\varphi \cdot u = -\int \langle \nabla\varphi, g \rangle` for a scalar $`u`
+  with weak gradient $`g`.
+* {forward}`TauCeti.HasWeakFDerivOn.integral_laplacian_smul_eq_neg_sum_integral`: the same identity
+  in an orthonormal basis $`b`,
+  $`\int \Delta\varphi \cdot u = -\sum_i \int \partial_{b(i)} \varphi \cdot U(b(i))`.
+* {forward}`TauCeti.HasWeakFDerivOn.integral_laplacian_smul_eq_integral_smul_sum`: if moreover each
+  derivative $`U(b(i))` along an orthonormal basis $`b` has a weak derivative $`g(i)` along $`b(i)`,
+  then $`\int \Delta\varphi \cdot u = \int \varphi \cdot \sum_i g(i)`: the distributional Laplacian
+  of $`u` is $`\sum_i g(i)`.
 -/
 
 public section
@@ -79,10 +90,10 @@ variable [NormedSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [Bore
   {μ : Measure E} [μ.IsAddHaarMeasure]
 
 omit [CompleteSpace F] in
-/-- **Second-order integration by parts against a test function**, in one direction `v`. For
-`u` of class `C²` on the open set `Ω` in a finite-dimensional real normed space and a test
-function `φ` on `Ω`,
-`∫ ∂ᵥ∂ᵥφ • u = ∫ φ • ∂ᵥ∂ᵥu`. -/
+/-- *Second-order integration by parts against a test function*, in one direction {lean}`v`. For
+{lean}`u` of class $`C^2` on the open set {lean}`Ω` in a finite-dimensional real normed space and a
+test function {lean}`φ` on {lean}`Ω`,
+$`\int \partial_v\partial_v\varphi \cdot u = \int \varphi \cdot \partial_v\partial_v u`. -/
 theorem _root_.ContDiffOn.integral_fderiv_fderiv_smul_eq_integral_smul_fderiv_fderiv
     (hu : ContDiffOn ℝ 2 u Ω) (φ : 𝓓(Ω, ℝ)) (v : E) :
     ∫ x, fderiv ℝ (fun y ↦ fderiv ℝ (φ : E → ℝ) y v) x v • u x ∂μ =
@@ -110,9 +121,10 @@ variable [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E]
   {μ : Measure E} [μ.IsAddHaarMeasure]
 
 omit [CompleteSpace F] in
-/-- **Green's second identity against a test function.** For `u` of class `C²` on the open set
-`Ω` and a test function `φ` on `Ω`, `∫ Δφ • u ∂μ = ∫ φ • Δu ∂μ`: the classical Laplacian of a `C²`
-function is its distributional Laplacian. -/
+/-- *Green's second identity against a test function.* For {lean}`u` of class $`C^2` on the open set
+{lean}`Ω` and a test function {lean}`φ` on {lean}`Ω`,
+$`\int \Delta\varphi \cdot u \, d\mu = \int \varphi \cdot \Delta u \, d\mu`: the classical Laplacian
+of a $`C^2` function is its distributional Laplacian. -/
 theorem _root_.ContDiffOn.integral_laplacian_smul_eq_integral_smul_laplacian
     (hu : ContDiffOn ℝ 2 u Ω) (φ : 𝓓(Ω, ℝ)) :
     ∫ x, Δ (φ : E → ℝ) x • u x ∂μ = ∫ x, (φ : E → ℝ) x • Δ u x ∂μ := by
@@ -160,10 +172,12 @@ theorem _root_.ContDiffOn.integral_laplacian_smul_eq_integral_smul_laplacian
         · rw [hΔu x hx, Finset.smul_sum]
         · simp [φ.zero_on_compl hx]
 
-/-- **Green's first identity against a test field.** For `w` of class `C²` on the open set `Ω`,
-with values in a real inner product space `G`, and a test field `φ` on `Ω` with values in `G`,
-`∫ ⟪∇w, ∇φ⟫_HS ∂μ = -∫ ⟪Δw, φ⟫ ∂μ`, where `⟪A, B⟫_HS = ∑ᵢ ⟪A eᵢ, B eᵢ⟫` is the Hilbert–Schmidt
-inner product. -/
+/-- *Green's first identity against a test field.* For {lean}`w` of class $`C^2` on the open set
+{lean}`Ω`, with values in a real inner product space {lean}`G`, and a test field {lean}`φ` on
+{lean}`Ω` with values in {lean}`G`,
+$`\int \langle \nabla w, \nabla\varphi \rangle_{\mathrm{HS}} \, d\mu = -\int \langle \Delta w, \varphi \rangle \, d\mu`,
+where $`\langle A, B \rangle_{\mathrm{HS}} = \sum_i \langle A e_i, B e_i \rangle` is the
+Hilbert–Schmidt inner product. -/
 theorem _root_.ContDiffOn.integral_hilbertSchmidtInner_fderiv_eq_neg_integral_inner_laplacian
     {G : Type*} [NormedAddCommGroup G] [InnerProductSpace ℝ G] {w : E → G}
     (hw : ContDiffOn ℝ 2 w Ω) (φ : 𝓓(Ω, G)) :
@@ -216,9 +230,10 @@ theorem _root_.ContDiffOn.integral_hilbertSchmidtInner_fderiv_eq_neg_integral_in
               ).differentiableOn one_ne_zero).differentiableAt (hΩ.mem_nhds hx)), sum_inner]
         · simp [φ.zero_on_compl hx]
 
-/-- **A `C²` distributional solution of `Δu = f` is a classical one.** If `u` is `C²` on the open
-set `Ω`, `f` is continuous on `Ω`, and `∫ Δφ • u ∂μ = ∫ φ • f ∂μ` for every test function `φ` on
-`Ω`, then `Δu = f` at every point of `Ω`. -/
+/-- *A $`C^2` distributional solution of $`\Delta u = f` is a classical one.* If {lean}`u` is $`C^2`
+on the open set {lean}`Ω`, {lean}`f` is continuous on {lean}`Ω`, and
+$`\int \Delta\varphi \cdot u \, d\mu = \int \varphi \cdot f \, d\mu` for every test function
+$`\varphi` on {lean}`Ω`, then $`\Delta u = f` at every point of {lean}`Ω`. -/
 theorem _root_.ContDiffOn.eqOn_laplacian_of_forall_integral_laplacian_smul_eq
     (hu : ContDiffOn ℝ 2 u Ω) {f : E → F} (hf : ContinuousOn f Ω)
     (h : ∀ φ : 𝓓(Ω, ℝ), ∫ x, Δ (φ : E → ℝ) x • u x ∂μ = ∫ x, (φ : E → ℝ) x • f x ∂μ) :
@@ -245,8 +260,8 @@ theorem _root_.ContDiffOn.eqOn_laplacian_of_forall_integral_laplacian_smul_eq
   exact Measure.eqOn_open_of_ae_eq hae Ω.isOpen hΔ hf
 
 omit [CompleteSpace F] in
-/-- **A harmonic function is weakly harmonic.** If `u` is harmonic on the open set `Ω`, then
-`∫ Δφ • u ∂μ = 0` for every test function `φ` on `Ω`. -/
+/-- *A harmonic function is weakly harmonic.* If {lean}`u` is harmonic on the open set {lean}`Ω`,
+then $`\int \Delta\varphi \cdot u \, d\mu = 0` for every test function {lean}`φ` on {lean}`Ω`. -/
 theorem _root_.InnerProductSpace.HarmonicOnNhd.integral_laplacian_smul_eq_zero
     (hu : HarmonicOnNhd u Ω) (φ : 𝓓(Ω, ℝ)) :
     ∫ x, Δ (φ : E → ℝ) x • u x ∂μ = 0 := by
@@ -258,10 +273,11 @@ theorem _root_.InnerProductSpace.HarmonicOnNhd.integral_laplacian_smul_eq_zero
   · simp [φ.zero_on_compl hx]
 
 omit [CompleteSpace F] [μ.IsAddHaarMeasure] [BorelSpace E] in
-/-- **Integration by parts against a kernel with an integrable gradient.** Let `K` and `K'` be
-locally integrable and satisfy `∫ K ∂ᵥg = -∫ (K' · v) g` for every `C¹` function `g` with compact
-support. Then for every `C²` function `f` with compact support and every orthonormal basis `b`,
-`∫ Δf · K = -∫ ∑ᵢ K'(bᵢ) ∂_{bᵢ}f`. -/
+/-- *Integration by parts against a kernel with an integrable gradient.* Let {lean}`K` and
+{lean}`K'` be locally integrable and satisfy $`\int K \, \partial_v g = -\int (K' \cdot v) \, g` for
+every $`C^1` function $`g` with compact support. Then for every $`C^2` function {lean}`f` with
+compact support and every orthonormal basis {lean}`b`,
+$`\int \Delta f \cdot K = -\int \sum_i K'(b_i) \, \partial_{b_i} f`. -/
 theorem _root_.MeasureTheory.LocallyIntegrable.integral_laplacian_mul_eq_neg_integral_sum
     [OpensMeasurableSpace E]
     {K : E → ℝ} {K' : E → E →L[ℝ] ℝ}
@@ -292,9 +308,11 @@ theorem _root_.MeasureTheory.LocallyIntegrable.integral_laplacian_mul_eq_neg_int
       (((hci i).fderiv ℝ).comp_left (g := fun L : E →L[ℝ] ℝ ↦ L (b i)) rfl)
 
 omit [CompleteSpace F] [μ.IsAddHaarMeasure] [BorelSpace E] in
-/-- **The Laplacian identity in an orthonormal basis.** If `u` has weak derivative `U` on `Ω` and
-`b` is an orthonormal basis, then for every test function `φ` on `Ω`,
-`∫ Δφ • u ∂μ = -∑ i, ∫ ∂_{b i} φ • U (b i) ∂μ`. -/
+/-- *The Laplacian identity in an orthonormal basis.* If {lean}`u` has weak derivative {lean}`U` on
+{lean}`Ω` and {lean}`b` is an orthonormal basis, then for every test function {lean}`φ` on
+{lean}`Ω`,
+$`\int \Delta\varphi \cdot u \, d\mu = -\sum_i \int \partial_{b(i)} \varphi \cdot U(b(i)) \, d\mu`.
+-/
 theorem HasWeakFDerivOn.integral_laplacian_smul_eq_neg_sum_integral [OpensMeasurableSpace E]
     {U : E → E →L[ℝ] F} (h : HasWeakFDerivOn μ Ω u U) {ι : Type*} [Fintype ι]
     (b : OrthonormalBasis ι ℝ E) (φ : 𝓓(Ω, ℝ)) :
@@ -326,9 +344,10 @@ theorem HasWeakFDerivOn.integral_laplacian_smul_eq_neg_sum_integral [OpensMeasur
   exact Finset.sum_congr rfl fun i _ ↦ hdir i
 
 omit [CompleteSpace F] [μ.IsAddHaarMeasure] [BorelSpace E] in
-/-- **The Laplacian identity for a weak derivative relative to `μ`.** If `u` has weak derivative
-`U` on `Ω`, then for every test function `φ` on `Ω`, `∫ Δφ • u ∂μ = -∫ U (∇φ) ∂μ`. For an additive
-Haar measure, this gives the distributional Laplacian of `u` in terms of its weak derivative. -/
+/-- *The Laplacian identity for a weak derivative relative to {lean}`μ`.* If {lean}`u` has weak
+derivative {lean}`U` on {lean}`Ω`, then for every test function {lean}`φ` on {lean}`Ω`,
+$`\int \Delta\varphi \cdot u \, d\mu = -\int U(\nabla\varphi) \, d\mu`. For an additive Haar
+measure, this gives the distributional Laplacian of {lean}`u` in terms of its weak derivative. -/
 theorem HasWeakFDerivOn.integral_laplacian_smul_eq_neg_integral_apply_gradient
     [OpensMeasurableSpace E] {U : E → E →L[ℝ] F} (h : HasWeakFDerivOn μ Ω u U) (φ : 𝓓(Ω, ℝ)) :
     ∫ x, Δ (φ : E → ℝ) x • u x ∂μ = -∫ x, U x (∇ (φ : E → ℝ) x) ∂μ := by
@@ -348,11 +367,12 @@ theorem HasWeakFDerivOn.integral_laplacian_smul_eq_neg_integral_apply_gradient
   simp only [map_sum, map_smul, ← toDual_gradient, toDual_apply_apply, real_inner_comm (b _)]
 
 omit [CompleteSpace F] [μ.IsAddHaarMeasure] [BorelSpace E] in
-/-- **The Laplacian from second weak derivatives.** Let `u` have weak derivative `U` on `Ω` and let
-`b` be an orthonormal basis. If, for each `i`, the derivative `U (b i)` of `u` along `b i` has a
-weak derivative `g i` along `b i` on `Ω`, then `∫ Δφ • u ∂μ = ∫ φ • ∑ i, g i ∂μ` for every test
-function `φ` on `Ω`. For an additive Haar measure, the distributional Laplacian of `u` is
-`∑ i, g i`. -/
+/-- *The Laplacian from second weak derivatives.* Let {lean}`u` have weak derivative {lean}`U` on
+{lean}`Ω` and let {lean}`b` be an orthonormal basis. If, for each $`i`, the derivative $`U(b(i))` of
+{lean}`u` along $`b(i)` has a weak derivative $`g(i)` along $`b(i)` on {lean}`Ω`, then
+$`\int \Delta\varphi \cdot u \, d\mu = \int \varphi \cdot \sum_i g(i) \, d\mu` for every test
+function {lean}`φ` on {lean}`Ω`. For an additive Haar measure, the distributional Laplacian of
+{lean}`u` is {lean}`∑ i, g i`. -/
 theorem HasWeakFDerivOn.integral_laplacian_smul_eq_integral_smul_sum [OpensMeasurableSpace E]
     {U : E → E →L[ℝ] F} (h : HasWeakFDerivOn μ Ω u U) {ι : Type*} [Fintype ι]
     (b : OrthonormalBasis ι ℝ E) {g : ι → E → F}
@@ -368,10 +388,11 @@ theorem HasWeakFDerivOn.integral_laplacian_smul_eq_integral_smul_sum [OpensMeasu
   rw [e, neg_neg]
 
 omit [μ.IsAddHaarMeasure] [BorelSpace E] in
-/-- **The Laplacian identity for a weak gradient relative to `μ`.** If `u` has weak gradient
-`g` on `Ω`, then for every test function `φ` on `Ω`, `∫ Δφ • u ∂μ = -∫ ⟪∇φ, g⟫ ∂μ`.
-For an additive Haar measure, this gives the distributional Laplacian of `u`: it vanishes
-precisely when the gradient pairing vanishes for all test functions. -/
+/-- *The Laplacian identity for a weak gradient relative to {lean}`μ`.* If {lean}`u` has weak
+gradient {lean}`g` on {lean}`Ω`, then for every test function {lean}`φ` on {lean}`Ω`,
+$`\int \Delta\varphi \cdot u \, d\mu = -\int \langle \nabla\varphi, g \rangle \, d\mu`. For an
+additive Haar measure, this gives the distributional Laplacian of {lean}`u`: it vanishes precisely
+when the gradient pairing vanishes for all test functions. -/
 theorem HasWeakFDerivOn.integral_laplacian_smul_eq_neg_integral_inner [OpensMeasurableSpace E]
     {u : E → ℝ} {g : E → E}
     (h : HasWeakFDerivOn μ Ω u fun x ↦ innerSL ℝ (g x)) (φ : 𝓓(Ω, ℝ)) :

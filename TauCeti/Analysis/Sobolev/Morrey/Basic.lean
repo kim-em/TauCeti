@@ -22,66 +22,73 @@ import TauCeti.MeasureTheory.Integral.Average
 import TauCeti.MeasureTheory.Integral.RieszPotential.Bounded
 import TauCeti.MeasureTheory.Measure.OpenPos
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Morrey's inequality for `C¹` functions
+# Morrey's inequality for $`C^1` functions
 
-Let `E` be a finite-dimensional real normed space of dimension `n`, let `μ` be an additive Haar
-measure on `E`, and let `p > n`. This file proves Morrey's inequality: a `C¹` function whose
-derivative lies in `Lᵖ` is Hölder continuous of exponent `1 - n / p`, with
+Let $`E` be a finite-dimensional real normed space of dimension $`n`, let $`\mu` be an additive Haar
+measure on $`E`, and let $`p > n`. This file proves Morrey's inequality: a $`C^1` function whose
+derivative lies in $`L^p` is Hölder continuous of exponent $`1 - n / p`, with
 
-`‖u x - u y‖ ≤ C(n, p, μ) * ‖x - y‖ ^ (1 - n / p) * ‖Du‖_{Lᵖ}`.
+$`\|u(x) - u(y)\| \le C(n, p, \mu) \cdot \|x - y\|^{1 - n / p} \cdot \|Du\|_{L^p}`.
 
-The constant is explicit. Writing `ω = μ(B(0, 1))` and `K = n ω (p - 1) / (p - n)`, it is
-`C = 2 ^ (n + 1) / (n ω) * K ^ (1 - 1 / p) * 2 ^ (1 - n / p)`. For `n ≥ 2` it blows up as
-`p ↓ n`, as it must, since the embedding fails in the borderline case `p = n`. For `n = 1` one has
-`K = ω` independently of `p`, and no blow-up occurs.
+The constant is explicit. Writing $`\omega = \mu(B(0, 1))` and $`K = n \omega (p - 1) / (p - n)`, it
+is $`C = 2^{n + 1} / (n(\omega)) \cdot K^{1 - 1 / p} \cdot 2^{1 - n / p}`. For $`n \ge 2` it blows
+up as $`p \downarrow n`, as it must, since the embedding fails in the borderline case $`p = n`. For
+$`n = 1` one has $`K = \omega` independently of $`p`, and no blow-up occurs.
 
 The proof starts from the pointwise potential estimate behind the Poincaré–Wirtinger inequality
-(`TauCeti.enorm_sub_setAverage_le_of_starConvex`), which bounds the deviation of `u x` from a mean
-of `u` by the Riesz potential `∫ ‖Du y‖ ‖x - y‖ ^ (1 - n) dy`. For `p > n`, Hölder's inequality
-bounds that potential by `‖Du‖_{Lᵖ}`, because the conjugate power `‖x - y‖ ^ ((1 - n) p')` of
-the kernel is integrable near the pole exactly when `p > n`. Comparing `u x` and `u y` with the
-mean of `u` over a ball containing both points gives the Hölder estimate. Comparing `u x` with
-its mean over the part of a star-convex domain near `x`, and bounding that mean by Hölder's
-inequality, bounds `u` itself by its `W^{1,p}` norm.
+({name}`TauCeti.enorm_sub_setAverage_le_of_starConvex`), which bounds the deviation of $`u(x)` from
+a mean of $`u` by the Riesz potential $`\int \|Du(y)\| \, \|x - y\|^{1 - n} \, dy`. For $`p > n`,
+Hölder's inequality bounds that potential by $`\|Du\|_{L^p}`, because the conjugate power
+$`\|x - y\|^{(1 - n) p'}` of the kernel is integrable near the pole exactly when $`p > n`. Comparing
+$`u(x)` and $`u(y)` with the mean of $`u` over a ball containing both points gives the Hölder
+estimate. Comparing $`u(x)` with its mean over the part of a star-convex domain near $`x`, and
+bounding that mean by Hölder's inequality, bounds $`u` itself by its $`W^{1,p}` norm.
 
 ## Main declarations
 
-* `TauCeti.setLIntegral_mul_enorm_sub_rpow_one_sub_finrank_le`: for `p > n`, the Riesz potential
-  of order one of `g`, over a set of radius `D` about the pole, is at most
-  `K ^ (1 - 1 / p) * D ^ (1 - n / p) * ‖g‖_{Lᵖ}`.
-* `TauCeti.enorm_sub_setAverage_le_of_starConvex_of_finrank_lt`: the deviation of `u x` from the
-  mean of `u` over a subset of a star-convex domain, bounded by `‖Du‖_{Lᵖ}`.
-* `TauCeti.enorm_sub_setAverage_le_of_convex_of_finrank_lt`: the same on a bounded convex domain.
-* `TauCeti.exists_enorm_le_mul_eLpNorm_add_eLpNorm_fderiv`: the value of a `C¹` function at a
-  point about which its open domain is star-convex is bounded by its `W^{1,p}` norm. For a fixed
-  space, Haar measure, exponent and radius `r`, the constant is uniform over all domains whose
-  intersection with the ball of radius `r` about that point has measure at least a given `m`.
-* `TauCeti.exists_enorm_le_rpow_mul_eLpNorm_add_rpow_mul_eLpNorm_fderiv_ball`: on a ball of
-  radius `r`, `‖u x‖ ≤ C (r ^ (-n / p) ‖u‖_{Lᵖ} + r ^ (1 - n / p) ‖Du‖_{Lᵖ})` at its center, with
-  one constant for all radii.
-* `TauCeti.exists_eLpNorm_top_le_mul_eLpNorm_add_eLpNorm_fderiv`: on the whole space,
-  `‖u‖_∞ ≤ C (‖u‖_{Lᵖ} + ‖Du‖_{Lᵖ})` for every `C¹` function `u`.
-* `TauCeti.enorm_sub_le_of_mem_ball_of_finrank_lt`: Morrey's inequality on a ball.
-* `TauCeti.enorm_sub_le_of_contDiffOn_ball_midpoint_of_finrank_lt`: Morrey's inequality between
-  two points, for `u` that is `C¹` on the ball of radius `‖x - y‖` about their midpoint.
-* `TauCeti.dist_le_of_contDiffOn_ball_midpoint_of_finrank_lt`: the same as a real-valued bound,
-  given a bound `N` on that `Lᵖ` norm, with the factor `2 ^ (1 - n / p)` in the constant.
-* `TauCeti.edist_le_of_contDiffOn_cthickening_of_finrank_lt`: Morrey's inequality between a point
-  `x` of a set `S` and a point `y` with `2 ‖x - y‖ ≤ δ`, for `u` that is `C¹` on the closed
-  `δ`-thickening of `S`, in terms of the `Lᵖ` norm of the derivative on that thickening.
-* `TauCeti.exists_edist_le_of_contDiffOn_cthickening_of_two_lt`: the same in the plane `ℂ`, with
-  exponent `1 - 2 / p` and a constant depending only on `p`.
-* `TauCeti.enorm_sub_le_of_contDiff_of_finrank_lt`: Morrey's inequality on the whole space.
-* `TauCeti.holderWith_of_contDiff_of_finrank_lt`: a `C¹` function with derivative in `Lᵖ`,
-  `p > n`, is Hölder continuous of exponent `1 - n / p`.
+* {forward}`TauCeti.setLIntegral_mul_enorm_sub_rpow_one_sub_finrank_le`: for $`p > n`, the Riesz
+  potential of order one of $`g`, over a set of radius $`D` about the pole, is at most
+  $`K^{1 - 1 / p} \cdot D^{1 - n / p} \cdot \|g\|_{L^p}`.
+* {forward}`TauCeti.enorm_sub_setAverage_le_of_starConvex_of_finrank_lt`: the deviation of $`u(x)`
+  from the mean of $`u` over a subset of a star-convex domain, bounded by $`\|Du\|_{L^p}`.
+* {forward}`TauCeti.enorm_sub_setAverage_le_of_convex_of_finrank_lt`: the same on a bounded convex
+  domain.
+* {forward}`TauCeti.exists_enorm_le_mul_eLpNorm_add_eLpNorm_fderiv`: the value of a $`C^1` function
+  at a point about which its open domain is star-convex is bounded by its $`W^{1,p}` norm. For a
+  fixed space, Haar measure, exponent and radius $`r`, the constant is uniform over all domains
+  whose intersection with the ball of radius $`r` about that point has measure at least a given
+  $`m`.
+* {forward}`TauCeti.exists_enorm_le_rpow_mul_eLpNorm_add_rpow_mul_eLpNorm_fderiv_ball`: on a ball of
+  radius $`r`, $`\|u(x)\| \le C (r^{-n / p} \|u\|_{L^p} + r^{1 - n / p} \|Du\|_{L^p})` at its
+  center, with one constant for all radii.
+* {forward}`TauCeti.exists_eLpNorm_top_le_mul_eLpNorm_add_eLpNorm_fderiv`: on the whole space,
+  $`\|u\|_\infty \le C (\|u\|_{L^p} + \|Du\|_{L^p})` for every $`C^1` function $`u`.
+* {forward}`TauCeti.enorm_sub_le_of_mem_ball_of_finrank_lt`: Morrey's inequality on a ball.
+* {forward}`TauCeti.enorm_sub_le_of_contDiffOn_ball_midpoint_of_finrank_lt`: Morrey's inequality
+  between two points, for $`u` that is $`C^1` on the ball of radius $`\|x - y\|` about their
+  midpoint.
+* {forward}`TauCeti.dist_le_of_contDiffOn_ball_midpoint_of_finrank_lt`: the same as a real-valued
+  bound, given a bound $`N` on that $`L^p` norm, with the factor $`2^{1 - n / p}` in the constant.
+* {forward}`TauCeti.edist_le_of_contDiffOn_cthickening_of_finrank_lt`: Morrey's inequality between a
+  point $`x` of a set $`S` and a point $`y` with $`2 \|x - y\| \le \delta`, for $`u` that is $`C^1`
+  on the closed $`\delta`-thickening of $`S`, in terms of the $`L^p` norm of the derivative on that
+  thickening.
+* {forward}`TauCeti.exists_edist_le_of_contDiffOn_cthickening_of_two_lt`: the same in the plane
+  $`\mathbb{C}`, with exponent $`1 - 2 / p` and a constant depending only on $`p`.
+* {forward}`TauCeti.enorm_sub_le_of_contDiff_of_finrank_lt`: Morrey's inequality on the whole space.
+* {forward}`TauCeti.holderWith_of_contDiff_of_finrank_lt`: a $`C^1` function with derivative in
+  $`L^p`, $`p > n`, is Hölder continuous of exponent $`1 - n / p`.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 7.17.
-* L. C. Evans, *Partial Differential Equations*, §5.6.2, Theorem 4.
+* L. C. Evans, _Partial Differential Equations_, §5.6.2, Theorem 4.
 -/
 
 public section
@@ -97,10 +104,11 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup F] [NormedSpace ℝ F]
   {μ : Measure E} [μ.IsAddHaarMeasure] {u : E → F} {Ω S : Set E} {x : E} {D : ℝ} {p : ℝ≥0}
 
-/-- **The Riesz potential of order one is bounded on `Lᵖ` for `p > n`.** If `Ω` lies in
-`closedBall x D` and `p` exceeds the dimension `n` of the space, then the Riesz potential at `x`
-of a function `g` on `Ω` is at most `K ^ (1 - 1 / p) * D ^ (1 - n / p)` times the `Lᵖ(Ω)` norm of
-`g`, where `K = n μ(B(0, 1)) (p - 1) / (p - n)`. -/
+/-- *The Riesz potential of order one is bounded on $`L^p` for $`p > n`.* If {lean}`Ω` lies in
+{lean}`closedBall x D` and {lean}`p` exceeds the dimension $`n` of the space, then the Riesz
+potential at {lean}`x` of a function {lean}`g` on {lean}`Ω` is at most
+$`K^{1 - 1 / p} \cdot D^{1 - n / p}` times the $`L^p(\Omega)` norm of {lean}`g`, where
+$`K = n \mu(B(0, 1)) (p - 1) / (p - n)`. -/
 theorem setLIntegral_mul_enorm_sub_rpow_one_sub_finrank_le (hD : Ω ⊆ closedBall x D)
     {g : E → ℝ≥0∞} (hg : AEMeasurable g (μ.restrict Ω)) (hp : (finrank ℝ E : ℝ≥0) < p) :
     ∫⁻ y in Ω, g y * ‖x - y‖ₑ ^ (1 - (finrank ℝ E : ℝ)) ∂μ ≤
@@ -135,11 +143,12 @@ theorem setLIntegral_mul_enorm_sub_rpow_one_sub_finrank_le (hD : Ω ⊆ closedBa
     eLpNorm_nnreal_eq_lintegral (zero_le.trans_lt hp).ne' hg.aestronglyMeasurable]
   simp only [eNorm_eq_self]
 
-/-- **The Morrey potential estimate for the mean.** If `u` is `C¹` on an open set `Ω` which is
-star-convex about `x` and contained in `closedBall x D`, and `p` exceeds the dimension `n` of the
-space, then for every `S ⊆ Ω` of positive measure the deviation of `u x` from the mean of `u`
-over `S` is at most `D ^ n / (n μ(S)) * K ^ (1 - 1 / p) * D ^ (1 - n / p)` times the `Lᵖ(Ω)`
-norm of the derivative of `u`, where `K = n μ(B(0, 1)) (p - 1) / (p - n)`. -/
+/-- *The Morrey potential estimate for the mean.* If {lean}`u` is $`C^1` on an open set {lean}`Ω`
+which is star-convex about {lean}`x` and contained in {lean}`closedBall x D`, and {lean}`p` exceeds
+the dimension $`n` of the space, then for every $`S \subseteq \Omega` of positive measure the
+deviation of {lean}`u x` from the mean of {lean}`u` over {lean}`S` is at most
+$`D^n / (n \mu(S)) \cdot K^{1 - 1 / p} \cdot D^{1 - n / p}` times the $`L^p(\Omega)` norm of the
+derivative of {lean}`u`, where $`K = n \mu(B(0, 1)) (p - 1) / (p - n)`. -/
 theorem enorm_sub_setAverage_le_of_starConvex_of_finrank_lt [CompleteSpace F] (hΩ : IsOpen Ω)
     (hu : ContDiffOn ℝ 1 u Ω) (hx : StarConvex ℝ x Ω) (hD : Ω ⊆ closedBall x D) (hS : S ⊆ Ω)
     (hS₀ : μ S ≠ 0) (hp : (finrank ℝ E : ℝ≥0) < p) :
@@ -156,11 +165,12 @@ theorem enorm_sub_setAverage_le_of_starConvex_of_finrank_lt [CompleteSpace F] (h
   exact setLIntegral_mul_enorm_sub_rpow_one_sub_finrank_le hD
     (hcont.eNorm.aemeasurable hΩ.measurableSet) hp
 
-/-- **The Morrey potential estimate on a convex domain.** If `u` is `C¹` on a bounded convex
-open set `Ω`, `x ∈ Ω`, and `p` exceeds the dimension `n` of the space, then for every `S ⊆ Ω`
-of positive measure the deviation of `u x` from the mean of `u` over `S` is at most
-`d ^ n / (n μ(S)) * K ^ (1 - 1 / p) * d ^ (1 - n / p)` times the `Lᵖ(Ω)` norm of the derivative
-of `u`, where `d = diam Ω` and `K = n μ(B(0, 1)) (p - 1) / (p - n)`. -/
+/-- *The Morrey potential estimate on a convex domain.* If {lean}`u` is $`C^1` on a bounded convex
+open set {lean}`Ω`, $`x \in \Omega`, and {lean}`p` exceeds the dimension $`n` of the space, then for
+every $`S \subseteq \Omega` of positive measure the deviation of {lean}`u x` from the mean of
+{lean}`u` over {lean}`S` is at most $`d^n / (n \mu(S)) \cdot K^{1 - 1 / p} \cdot d^{1 - n / p}`
+times the $`L^p(\Omega)` norm of the derivative of {lean}`u`, where
+$`d = \operatorname{diam} \Omega` and $`K = n \mu(B(0, 1)) (p - 1) / (p - n)`. -/
 theorem enorm_sub_setAverage_le_of_convex_of_finrank_lt [CompleteSpace F] (hΩ : IsOpen Ω)
     (hΩc : Convex ℝ Ω) (hb : Bornology.IsBounded Ω) (hu : ContDiffOn ℝ 1 u Ω) (hx : x ∈ Ω)
     (hS : S ⊆ Ω) (hS₀ : μ S ≠ 0) (hp : (finrank ℝ E : ℝ≥0) < p) :
@@ -173,9 +183,9 @@ theorem enorm_sub_setAverage_le_of_convex_of_finrank_lt [CompleteSpace F] (hΩ :
     (fun _ hy => mem_closedBall.2 (dist_le_diam_of_mem hb hy hx)) hS hS₀ hp
 
 /-- The Morrey potential estimate for the mean
-(`TauCeti.enorm_sub_setAverage_le_of_starConvex_of_finrank_lt`) with its coefficient separated
-into a finite factor `A`, depending only on `n`, `p`, `μ` and `D`, and the inverse measure of the
-set `S` of the mean. -/
+({name}`TauCeti.enorm_sub_setAverage_le_of_starConvex_of_finrank_lt`) with its coefficient separated
+into a finite factor $`A`, depending only on $`n`, {lean}`p`, {lean}`μ` and {lean}`D`, and the
+inverse measure of the set $`S` of the mean. -/
 private theorem exists_enorm_sub_setAverage_le_mul_inv [CompleteSpace F]
     (hp : (finrank ℝ E : ℝ≥0) < p) (D : ℝ) :
     ∃ A : ℝ≥0∞, A ≠ ∞ ∧ ∀ (Ω S : Set E) (u : E → F) (x : E), IsOpen Ω → ContDiffOn ℝ 1 u Ω →
@@ -186,15 +196,19 @@ private theorem exists_enorm_sub_setAverage_le_mul_inv [CompleteSpace F]
       (enorm_sub_setAverage_le_of_starConvex_of_finrank_lt hΩ hu hx hD hS hS₀ hp).trans_eq (by
         rw [div_eq_mul_inv, mul_right_comm (ENNReal.ofReal _)])⟩
 
-/-- **Morrey's supremum bound.** Let `p ≥ 1` exceed the dimension `n` of the space, and let
-`r : ℝ` and `m ≠ 0`. There is a constant `C`, depending only on `n`, `p`, `μ`, `r` and `m`, such
-that `‖u x‖ ≤ C (‖u‖_{Lᵖ(Ω)} + ‖Du‖_{Lᵖ(Ω)})` whenever `u` is `C¹` on an open set `Ω` that is
-star-convex about `x` and `m ≤ μ (Ω ∩ ball x r)`.
+/-- *Morrey's supremum bound.* Let $`p \ge 1` exceed the dimension $`n` of the space, and let
+$`r : \mathbb{R}` and $`m \ne 0`. There is a constant $`C`, depending only on $`n`, {lean}`p`,
+{lean}`μ`, {lean}`r` and {lean}`m`, such that
+$`\|u(x)\| \le C (\|u\|_{L^p(\Omega)} + \|Du\|_{L^p(\Omega)})` whenever $`u` is $`C^1` on an open
+set $`\Omega` that is star-convex about $`x` and
+$`m \le \mu(\Omega \cap \operatorname{ball}(x, r))`.
 
-So on a convex open set all of whose intersections with balls of radius `r` about its points have
-measure at least `m`, the supremum of a `C¹` function is bounded by its `W^{1,p}` norm, with a
-constant that does not depend on the size of the set. Long rectangles of fixed width are such
-sets (`TauCeti.ofReal_mul_ofReal_le_volume_Ioo_prod_Ioo_inter_ball`). -/
+So on a convex open set all of whose intersections with balls of radius {lean}`r` about its points
+have measure at least {lean}`m`, the supremum of a $`C^1` function is bounded by its $`W^{1,p}`
+norm, with a constant that does not depend on the size of the set. Long rectangles of fixed width
+are such sets
+({name (scope := "TauCeti.MeasureTheory.Measure.Lebesgue.Basic")}`TauCeti.ofReal_mul_ofReal_le_volume_Ioo_prod_Ioo_inter_ball`).
+-/
 theorem exists_enorm_le_mul_eLpNorm_add_eLpNorm_fderiv [CompleteSpace F] (hp1 : 1 ≤ p)
     (hp : (finrank ℝ E : ℝ≥0) < p) (r : ℝ) {m : ℝ≥0∞} (hm : m ≠ 0) :
     ∃ C : ℝ≥0, ∀ (Ω : Set E) (u : E → F) (x : E), IsOpen Ω → StarConvex ℝ x Ω →
@@ -241,13 +255,14 @@ theorem exists_enorm_le_mul_eLpNorm_add_eLpNorm_fderiv [CompleteSpace F] (hp1 : 
       · exact le_add_self
     _ = C₀ * (eLpNorm u p (μ.restrict Ω) + eLpNorm (fderiv ℝ u) p (μ.restrict Ω)) := by ring
 
-/-- **Morrey's supremum bound on a ball, with its dependence on the radius.** Let `p ≥ 1` exceed
-the dimension `n` of the space. There is a constant `C`, depending only on `n`, `p` and `μ`, such
-that every `u` that is `C¹` on a ball `B` of radius `r > 0` about `x` satisfies
+/-- *Morrey's supremum bound on a ball, with its dependence on the radius.* Let $`p \ge 1` exceed
+the dimension $`n` of the space. There is a constant $`C`, depending only on $`n`, {lean}`p` and
+{lean}`μ`, such that every $`u` that is $`C^1` on a ball $`B` of radius $`r > 0` about $`x`
+satisfies
 
-`‖u x‖ ≤ C (r ^ (-n / p) ‖u‖_{Lᵖ(B)} + r ^ (1 - n / p) ‖Du‖_{Lᵖ(B)})`.
+$`\|u(x)\| \le C (r^{-n / p} \|u\|_{L^p(B)} + r^{1 - n / p} \|Du\|_{L^p(B)})`.
 
-The two powers of `r` are those for which both sides scale alike under dilation, so the bound
+The two powers of $`r` are those for which both sides scale alike under dilation, so the bound
 applies on balls of every size with one constant, as on a surface whose metric is a varying
 multiple of the flat one. -/
 theorem exists_enorm_le_rpow_mul_eLpNorm_add_rpow_mul_eLpNorm_fderiv_ball [CompleteSpace F]
@@ -307,9 +322,9 @@ theorem exists_enorm_le_rpow_mul_eLpNorm_add_rpow_mul_eLpNorm_fderiv_ball [Compl
       gcongr
       exacts [le_add_self, le_self_add]
 
-/-- **The supremum of a `C¹` function is bounded by its `W^{1,p}` norm for `p > n`.** There is a
-constant `C`, depending only on `n`, `p` and `μ`, such that every `C¹` function `u` on the whole
-space satisfies `‖u‖_∞ ≤ C (‖u‖_{Lᵖ} + ‖Du‖_{Lᵖ})`. -/
+/-- *The supremum of a $`C^1` function is bounded by its $`W^{1,p}` norm for $`p > n`.* There is a
+constant $`C`, depending only on $`n`, {lean}`p` and {lean}`μ`, such that every $`C^1` function $`u`
+on the whole space satisfies $`\|u\|_\infty \le C (\|u\|_{L^p} + \|Du\|_{L^p})`. -/
 theorem exists_eLpNorm_top_le_mul_eLpNorm_add_eLpNorm_fderiv [CompleteSpace F] (hp1 : 1 ≤ p)
     (hp : (finrank ℝ E : ℝ≥0) < p) :
     ∃ C : ℝ≥0, ∀ u : E → F, ContDiff ℝ 1 u →
@@ -323,10 +338,11 @@ theorem exists_eLpNorm_top_le_mul_eLpNorm_add_eLpNorm_fderiv [CompleteSpace F] (
   simpa only [Measure.restrict_univ] using hC univ u x isOpen_univ (starConvex_univ x)
     hu.contDiffOn (by rw [univ_inter, Measure.addHaar_ball_center μ x 1])
 
-/-- **Morrey's inequality on a ball.** If `u` is `C¹` on `ball z r` and `p` exceeds the dimension
-`n` of the space, then for all `x, y` in the ball, `‖u x - u y‖` is at most
-`2 ^ (n + 1) / (n ω) * K ^ (1 - 1 / p) * (2 r) ^ (1 - n / p)` times the `Lᵖ` norm of the
-derivative of `u` on the ball, where `ω = μ(B(0, 1))` and `K = n ω (p - 1) / (p - n)`. -/
+/-- *Morrey's inequality on a ball.* If {lean}`u` is $`C^1` on {lean}`ball z r` and {lean}`p`
+exceeds the dimension $`n` of the space, then for all $`x, y` in the ball, {lean}`‖u x - u y‖` is at
+most $`2^{n + 1} / (n \omega) \cdot K^{1 - 1 / p} \cdot (2 r)^{1 - n / p}` times the $`L^p` norm of
+the derivative of {lean}`u` on the ball, where $`\omega = \mu(B(0, 1))` and
+$`K = n \omega (p - 1) / (p - n)`. -/
 theorem enorm_sub_le_of_mem_ball_of_finrank_lt [CompleteSpace F] {z : E} {r : ℝ}
     (hu : ContDiffOn ℝ 1 u (ball z r)) {x y : E} (hx : x ∈ ball z r) (hy : y ∈ ball z r)
     (hp : (finrank ℝ E : ℝ≥0) < p) :
@@ -390,11 +406,12 @@ theorem enorm_sub_le_of_mem_ball_of_finrank_lt [CompleteSpace F] {z : E} {r : �
     _ ≤ _ := add_le_add (hmean x hx) (hmean y hy)
     _ = _ := hconst
 
-/-- **Morrey's inequality between two points.** If `u` is `C¹` on the ball of radius `‖x - y‖`
-about the midpoint of `x` and `y`, and `p` exceeds the dimension `n` of the space, then
-`‖u x - u y‖` is at most `2 ^ (n + 1) / (n ω) * K ^ (1 - 1 / p) * (2 ‖x - y‖) ^ (1 - n / p)` times
-the `Lᵖ` norm of the derivative of `u` on that ball, where `ω = μ(B(0, 1))` and
-`K = n ω (p - 1) / (p - n)`. -/
+/-- *Morrey's inequality between two points.* If {lean}`u` is $`C^1` on the ball of radius
+$`\|x - y\|` about the midpoint of {lean}`x` and {lean}`y`, and {lean}`p` exceeds the dimension $`n`
+of the space, then {lean}`‖u x - u y‖` is at most
+$`2^{n + 1} / (n \omega) \cdot K^{1 - 1 / p} \cdot (2 \|x - y\|)^{1 - n / p}` times the $`L^p` norm
+of the derivative of {lean}`u` on that ball, where $`\omega = \mu(B(0, 1))` and
+$`K = n \omega (p - 1) / (p - n)`. -/
 theorem enorm_sub_le_of_contDiffOn_ball_midpoint_of_finrank_lt [CompleteSpace F] {x y : E}
     (hu : ContDiffOn ℝ 1 u (ball (midpoint ℝ x y) ‖x - y‖)) (hp : (finrank ℝ E : ℝ≥0) < p) :
     ‖u x - u y‖ₑ ≤
@@ -416,10 +433,11 @@ theorem enorm_sub_le_of_contDiffOn_ball_midpoint_of_finrank_lt [CompleteSpace F]
     linarith
   exact enorm_sub_le_of_mem_ball_of_finrank_lt (μ := μ) hu hx hy hp
 
-/-- **Morrey's inequality.** If `u` is `C¹` on the whole space and `p` exceeds the dimension `n`
-of the space, then `‖u x - u y‖` is at most
-`2 ^ (n + 1) / (n ω) * K ^ (1 - 1 / p) * (2 ‖x - y‖) ^ (1 - n / p)` times the `Lᵖ` norm of the
-derivative of `u`, where `ω = μ(B(0, 1))` and `K = n ω (p - 1) / (p - n)`. -/
+/-- *Morrey's inequality.* If {lean}`u` is $`C^1` on the whole space and {lean}`p` exceeds the
+dimension $`n` of the space, then {lean}`‖u x - u y‖` is at most
+$`2^{n + 1} / (n \omega) \cdot K^{1 - 1 / p} \cdot (2 \|x - y\|)^{1 - n / p}` times the $`L^p` norm
+of the derivative of {lean}`u`, where $`\omega = \mu(B(0, 1))` and
+$`K = n \omega (p - 1) / (p - n)`. -/
 theorem enorm_sub_le_of_contDiff_of_finrank_lt [CompleteSpace F] (hu : ContDiff ℝ 1 u) (x y : E)
     (hp : (finrank ℝ E : ℝ≥0) < p) :
     ‖u x - u y‖ₑ ≤
@@ -445,11 +463,12 @@ private theorem morreyConstant_nonneg (n : ℕ) (m : ℝ) (p : ℝ≥0) (hm : 0 
     exact div_nonneg (mul_nonneg (by positivity) (by linarith)) (by linarith)
   exact mul_nonneg (mul_nonneg (by positivity) (Real.rpow_nonneg hK _)) (by positivity)
 
-/-- **Morrey's inequality between two points, real form.** If `u` is `C¹` on the ball of radius
-`‖x - y‖` about the midpoint of `x` and `y`, `p` exceeds the dimension `n` of the space, and the
-`Lᵖ` norm of the derivative of `u` on that ball is at most `N`, then `dist (u x) (u y)` is at most
-`2 ^ (n + 1) / (n ω) * K ^ (1 - 1 / p) * 2 ^ (1 - n / p) * N * dist x y ^ (1 - n / p)`, where
-`ω = μ(B(0, 1))` and `K = n ω (p - 1) / (p - n)`. -/
+/-- *Morrey's inequality between two points, real form.* If {lean}`u` is $`C^1` on the ball of
+radius $`\|x - y\|` about the midpoint of {lean}`x` and {lean}`y`, {lean}`p` exceeds the dimension
+$`n` of the space, and the $`L^p` norm of the derivative of {lean}`u` on that ball is at most
+{lean}`N`, then {lean}`dist (u x) (u y)` is at most
+$`2^{n + 1} / (n(\omega)) \cdot K^{1 - 1 / p} \cdot 2^{1 - n / p} \cdot N \cdot \operatorname{dist}(x, y)^{1 - n / p}`,
+where $`\omega = \mu(B(0, 1))` and $`K = n \omega (p - 1) / (p - n)`. -/
 theorem dist_le_of_contDiffOn_ball_midpoint_of_finrank_lt [CompleteSpace F] {x y : E} {N : ℝ≥0}
     (hu : ContDiffOn ℝ 1 u (ball (midpoint ℝ x y) ‖x - y‖)) (hp : (finrank ℝ E : ℝ≥0) < p)
     (hN : eLpNorm (fderiv ℝ u) p (μ.restrict (ball (midpoint ℝ x y) ‖x - y‖)) ≤ N) :
@@ -467,11 +486,12 @@ theorem dist_le_of_contDiffOn_ball_midpoint_of_finrank_lt [CompleteSpace F] {x y
   congr 1
   ring
 
-/-- **Morrey's inequality near a set.** If `u` is `C¹` on the closed `δ`-thickening of a set `S`,
-`p` exceeds the dimension `n` of the space, `x ∈ S` and `2 ‖x - y‖ ≤ δ`, then `edist (u x) (u y)`
-is at most `2 ^ (n + 1) / (n ω) * K ^ (1 - 1 / p) * 2 ^ (1 - n / p) * edist x y ^ (1 - n / p)`
-times the `Lᵖ` norm of the derivative of `u` on that thickening, where `ω = μ(B(0, 1))` and
-`K = n ω (p - 1) / (p - n)`. -/
+/-- *Morrey's inequality near a set.* If {lean}`u` is $`C^1` on the closed {lean}`δ`-thickening of a
+set {lean}`S`, {lean}`p` exceeds the dimension $`n` of the space, $`x \in S` and
+$`2 \|x - y\| \le \delta`, then {lean}`edist (u x) (u y)` is at most
+$`2^{n + 1} / (n(\omega)) \cdot K^{1 - 1 / p} \cdot 2^{1 - n / p} \cdot \operatorname{edist}(x, y)^{1 - n / p}`
+times the $`L^p` norm of the derivative of {lean}`u` on that thickening, where
+$`\omega = \mu(B(0, 1))` and $`K = n \omega (p - 1) / (p - n)`. -/
 theorem edist_le_of_contDiffOn_cthickening_of_finrank_lt [CompleteSpace F] {S : Set E} {δ : ℝ}
     {y : E} (hu : ContDiffOn ℝ 1 u (cthickening δ S)) (hp : (finrank ℝ E : ℝ≥0) < p) (hx : x ∈ S)
     (hxy : 2 * dist x y ≤ δ) :
@@ -493,13 +513,14 @@ theorem edist_le_of_contDiffOn_cthickening_of_finrank_lt [CompleteSpace F] {S : 
   gcongr
   rwa [dist_eq_norm]
 
-/-- **Morrey's inequality near a set in the plane.** Let `2 < p`. There is a constant `c` such
-that for every set `S ⊆ ℂ`, every map `u` that is `C¹` on the closed `δ`-thickening of `S`, with
-values in a real Banach space, and all `x ∈ S` and `y` with `2 |x - y| ≤ δ`,
+/-- *Morrey's inequality near a set in the plane.* Let $`2 < p`. There is a constant $`c` such that
+for every set $`S \subseteq \mathbb{C}`, every map $`u` that is $`C^1` on the closed
+$`\delta`-thickening of $`S`, with values in a real Banach space, and all $`x \in S` and $`y` with
+$`2 |x - y| \le \delta`,
 
-`‖u x - u y‖ ≤ c |x - y| ^ (1 - 2 / p) ‖Du‖_{Lᵖ}`,
+$`\|u(x) - u(y)\| \le c |x - y|^{1 - 2 / p} \|Du\|_{L^p}`,
 
-the `Lᵖ` norm being taken over that thickening. -/
+the $`L^p` norm being taken over that thickening. -/
 theorem exists_edist_le_of_contDiffOn_cthickening_of_two_lt [CompleteSpace F] (hp : 2 < p) :
     ∃ c : ℝ≥0, ∀ {S : Set ℂ} {δ : ℝ} {u : ℂ → F} {x y : ℂ},
       ContDiffOn ℝ 1 u (cthickening δ S) → x ∈ S → 2 * dist x y ≤ δ →
@@ -517,11 +538,11 @@ theorem exists_edist_le_of_contDiffOn_cthickening_of_two_lt [CompleteSpace F] (h
   rw [hα, ← ENNReal.ofReal_eq_coe_nnreal hC]
   exact edist_le_of_contDiffOn_cthickening_of_finrank_lt hu hp₂ hx hxy
 
-/-- **Morrey's inequality, Hölder form.** If `u` is `C¹` on the whole space, `p` exceeds the
-dimension `n` of the space, and the derivative of `u` lies in `Lᵖ`, then `u` is Hölder continuous
-of exponent `1 - n / p`, with constant
-`2 ^ (n + 1) / (n ω) * K ^ (1 - 1 / p) * 2 ^ (1 - n / p) * ‖Du‖_{Lᵖ}`, where `ω = μ(B(0, 1))`
-and `K = n ω (p - 1) / (p - n)`. -/
+/-- *Morrey's inequality, Hölder form.* If {lean}`u` is $`C^1` on the whole space, {lean}`p` exceeds
+the dimension $`n` of the space, and the derivative of {lean}`u` lies in $`L^p`, then {lean}`u` is
+Hölder continuous of exponent $`1 - n / p`, with constant
+$`2^{n + 1} / (n \omega) \cdot K^{1 - 1 / p} \cdot 2^{1 - n / p} \cdot \|Du\|_{L^p}`, where
+$`\omega = \mu(B(0, 1))` and $`K = n \omega (p - 1) / (p - n)`. -/
 theorem holderWith_of_contDiff_of_finrank_lt [CompleteSpace F] (hu : ContDiff ℝ 1 u)
     (hp : (finrank ℝ E : ℝ≥0) < p) (hDu : eLpNorm (fderiv ℝ u) p μ ≠ ∞) :
     HolderWith (Real.toNNReal (2 ^ (finrank ℝ E + 1) / (finrank ℝ E * μ.real (ball 0 1)) *

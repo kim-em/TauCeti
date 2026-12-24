@@ -26,49 +26,59 @@ import Mathlib.Analysis.Calculus.FDeriv.Bilinear
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.MeasureTheory.Function.Holder
 import Mathlib.MeasureTheory.Function.StronglyMeasurable.Inner
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak product rules for symmetric bilinear forms
 
-Let `B : V →L[ℝ] V →L[ℝ] ℝ` be a continuous symmetric bilinear form on a real Banach space `V`,
-and let `u : E → V` be square integrable on an open set `Ω` of a finite-dimensional space `E`.
-Suppose that the `V*`-valued function `x ↦ B (u x)` has a weak derivative `u'` in a direction
-`v`, square integrable on `Ω`. This file proves the product rule
+Let $`B : V \times V \to \mathbb{R}` be a continuous symmetric bilinear form on a real Banach space
+$`V`, and let $`u : E \to V` be square integrable on an open set $`\Omega` of a finite-dimensional
+space $`E`. Suppose that the $`V^*`-valued function $`x \mapsto B(u(x))` has a weak derivative $`u'`
+in a direction $`v`, square integrable on $`\Omega`. This file proves the product rule
 
-`∂_v B(u, u) = 2 u'(u)` weakly on `Ω`
+$`\partial_v B(u, u) = 2 u'(u)` weakly on $`\Omega`
 
-(`TauCeti.HasWeakLineDerivOn.bilin_self`). Neither `u` itself nor `x ↦ B(u x, u x)` is assumed to
-be differentiable in any sense: only the image of `u` in `V*` has a derivative, and it is paired
-back with `u`.
+({forward}`TauCeti.HasWeakLineDerivOn.bilin_self`). Neither $`u` itself nor $`x \mapsto B(u x, u x)`
+is assumed to be differentiable in any sense: only the image of $`u` in $`V^*` has a derivative, and
+it is paired back with $`u`.
 
-Polarization gives the mixed rule `∂_v B(u, w) = u'(w) + w'(u)`
-(`TauCeti.HasWeakLineDerivOn.bilin`).
+Polarization gives the mixed rule $`\partial_v B(u, w) = u'(w) + w'(u)`
+({forward}`TauCeti.HasWeakLineDerivOn.bilin`).
 
-The case of interest is a Gelfand triple `V ↪ H ↪ V*` given by `ι : V →L[ℝ] H`, with
-`B(x, y) = ⟪ι x, ι y⟫`. Then the rule reads `∂_v ‖ι u‖² = 2 u'(u)`
-(`TauCeti.HasWeakLineDerivOn.norm_sq_of_gelfandDual`). For `E = ℝ` and `v = 1` this is the
-identity `d/dt ‖u(t)‖²_H = 2 ⟨u'(t), u(t)⟩` for `u ∈ L²(0, T; V)` with `u' ∈ L²(0, T; V*)`, the
-energy identity behind existence and uniqueness for linear parabolic equations.
+The case of interest is a Gelfand triple $`V \hookrightarrow H \hookrightarrow V^*` given by a
+continuous linear map $`\iota : V \to H`, with $`B(x, y) = \langle \iota x, \iota y \rangle`. Then
+the rule reads $`\partial_v \|\iota u\|^2 = 2 u'(u)`
+({forward}`TauCeti.HasWeakLineDerivOn.norm_sq_of_gelfandDual`). For $`E = \mathbb{R}` and $`v = 1`
+this is the identity $`\frac{d}{dt} \|u(t)\|_H^2 = 2 \langle u'(t), u(t) \rangle` for
+$`u \in L^2(0, T; V)` with $`u' \in L^2(0, T; V^*)`, the energy identity behind existence and
+uniqueness for linear parabolic equations.
 
-If the weak derivative of `ι.gelfandDual ∘ ι ∘ u` is `d + ι.gelfandDual ∘ g` with `d ∈ L²(Ω; V*)`
-and `g` only in `L¹(Ω; H)`, the product `⟪g, ι u⟫` need not be integrable. The function
-`N = √(1 + ‖ι u‖²)` still has the integrable weak derivative `N⁻¹ (d(u) + ⟪g, ι u⟫)`
-(`TauCeti.HasWeakLineDerivOn.sqrt_one_add_norm_sq_of_gelfandDual_add`).
+If the weak derivative of $`\operatorname{gelfandDual}(\iota) \circ \iota \circ u` is
+$`d + \operatorname{gelfandDual}(\iota) \circ g` with $`d \in L^2(\Omega; V^*)` and $`g` only in
+$`L^1(\Omega; H)`, the product $`\langle g, \iota u \rangle` need not be integrable. The function
+$`N = \sqrt{1 + \|\iota u\|^2}` still has the integrable weak derivative
+$`N^{-1} (d(u) + \langle g, \iota u \rangle)`
+({forward}`TauCeti.HasWeakLineDerivOn.sqrt_one_add_norm_sq_of_gelfandDual_add`).
 
 ## Main declarations
 
-* `TauCeti.HasWeakLineDerivOn.bilin`: the mixed product rule for two functions.
-* `TauCeti.HasWeakLineDerivOn.bilin_self`: the weak product rule `∂_v B(u, u) = 2 u'(u)`.
-* `TauCeti.HasWeakLineDerivOn.norm_sq_of_gelfandDual`: its Gelfand-triple form
-  `∂_v ‖ι u‖² = 2 u'(u)`.
-* `TauCeti.HasWeakLineDerivOn.sqrt_one_add_norm_sq_of_gelfandDual_add`: the weak derivative of
-  `√(1 + ‖ι u‖²)` when that of `ι.gelfandDual ∘ ι ∘ u` lies in `L²(Ω; V*) + L¹(Ω; H)`, with
-  `TauCeti.integrable_inv_sqrt_one_add_norm_sq_mul_add_inner` for its integrability.
+* {forward}`TauCeti.HasWeakLineDerivOn.bilin`: the mixed product rule for two functions.
+* {forward}`TauCeti.HasWeakLineDerivOn.bilin_self`: the weak product rule
+  $`\partial_v B(u, u) = 2 u'(u)`.
+* {forward}`TauCeti.HasWeakLineDerivOn.norm_sq_of_gelfandDual`: its Gelfand-triple form
+  $`\partial_v \|\iota u\|^2 = 2 u'(u)`.
+* {forward}`TauCeti.HasWeakLineDerivOn.sqrt_one_add_norm_sq_of_gelfandDual_add`: the weak derivative
+  of $`\sqrt{1 + \|\iota u\|^2}` when that of
+  $`\operatorname{gelfandDual}(\iota) \circ \iota \circ u` lies in
+  $`L^2(\Omega; V^*) + L^1(\Omega; H)`, with
+  {forward}`TauCeti.integrable_inv_sqrt_one_add_norm_sq_mul_add_inner` for its integrability.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §5.9.2, Theorem 3.
-* E. Zeidler, *Nonlinear Functional Analysis and its Applications II/A*, Chapter 23.
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §5.9.2, Theorem 3.
+* E. Zeidler, _Nonlinear Functional Analysis and its Applications II/A_, Chapter 23.
 -/
 
 public section
@@ -82,10 +92,11 @@ variable {E V : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [NormedSpace �
   [FiniteDimensional ℝ E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
   [NormedAddCommGroup V] [NormedSpace ℝ V] [CompleteSpace V] {Ω : Opens E} {v : E}
 
-/-- **The product rule for a mollified quadratic form.** Let `U` be locally integrable, let the
-`V*`-valued function `y ↦ B (U y)` have weak derivative `U'` on `Ω`, and let `ρ` be a smooth
-compactly supported kernel with `x - tsupport ρ ⊆ Ω`. Then `g = ρ ⋆ U` satisfies
-`∂_v B(g, g) = 2 (ρ ⋆ U')(g)` at `x`. -/
+/-- *The product rule for a mollified quadratic form.* Let {lean}`U` be locally integrable, let the
+$`V^*`-valued function {lean}`fun y ↦ B (U y)` have weak derivative {lean}`U'` on {lean}`Ω`, and let
+{lean}`ρ` be a smooth compactly supported kernel with
+$`x - \operatorname{tsupport}(\rho) \subseteq \Omega`. Then $`g = \rho \star U` satisfies
+$`\partial_v B(g, g) = 2 (\rho \star U')(g)` at {lean}`x`. -/
 private theorem hasLineDerivAt_bilin_self_convolution {B : V →L[ℝ] V →L[ℝ] ℝ} (hB : B.flip = B)
     {U : E → V} {U' : E → StrongDual ℝ V} (hind : HasWeakLineDerivOn μ Ω (fun y ↦ B (U y)) U' v)
     (hU : LocallyIntegrable U μ) {ρ : E → ℝ} (hρ : ContDiff ℝ ∞ ρ) (hρc : HasCompactSupport ρ)
@@ -105,10 +116,12 @@ private theorem hasLineDerivAt_bilin_self_convolution {B : V →L[ℝ] V →L[�
     rw [← ContinuousLinearMap.flip_apply B, hB]
   simp [hkx, hsymm, two_mul]
 
-/-- **The mollified quadratic form is weakly differentiable on a subdomain.** Let `U` be locally
-integrable and `U'` locally integrable, let `y ↦ B (U y)` have weak derivative `U'` on `Ω`, and let
-`ρ` be a normalized bump kernel with `x - tsupport ρ ⊆ Ω` for every `x ∈ W`. Then
-`y ↦ B (g y) (g y)` has weak derivative `2 (ρ ⋆ U')(g)` on `W`, where `g = ρ ⋆ U`. -/
+/-- *The mollified quadratic form is weakly differentiable on a subdomain.* Let {lean}`U` be locally
+integrable and {lean}`U'` locally integrable, let {lean}`fun y ↦ B (U y)` have weak derivative
+{lean}`U'` on {lean}`Ω`, and let {lean}`ρ` be a normalized bump kernel with
+$`x - \operatorname{tsupport}(\rho) \subseteq \Omega` for every $`x \in W`. Then
+$`y \mapsto B(g(y))(g(y))` has weak derivative $`2 (\rho \star U')(g)` on {lean}`W`, where
+$`g = \rho \star U`. -/
 private theorem hasWeakLineDerivOn_bilin_self_convolution {B : V →L[ℝ] V →L[ℝ] ℝ}
     (hB : B.flip = B) {U : E → V} {U' : E → StrongDual ℝ V}
     (hind : HasWeakLineDerivOn μ Ω (fun y ↦ B (U y)) U' v)
@@ -131,10 +144,11 @@ private theorem hasWeakLineDerivOn_bilin_self_convolution {B : V →L[ℝ] V →
   · exact (continuous_const.mul ((ContinuousLinearMap.id ℝ (StrongDual ℝ V)).continuous₂.comp
       (hkc.prodMk hgc))).locallyIntegrable.locallyIntegrableOn _
 
-/-- **The weak product rule for a quadratic form.** Let `B` be a continuous symmetric bilinear
-form on `V`, and let `u ∈ L²(Ω; V)`. If the `V*`-valued function `x ↦ B (u x)` has weak derivative
-`u' ∈ L²(Ω; V*)` in the direction `v` on `Ω`, then `x ↦ B (u x) (u x)` has weak derivative
-`x ↦ 2 u'(x)(u x)` in the direction `v` on `Ω`. -/
+/-- *The weak product rule for a quadratic form.* Let {lean}`B` be a continuous symmetric bilinear
+form on {lean}`V`, and let $`u \in L^2(\Omega; V)`. If the $`V^*`-valued function
+$`x \mapsto B(u(x))` has weak derivative $`u' \in L^2(\Omega; V^*)` in the direction {lean}`v` on
+{lean}`Ω`, then {lean}`fun x ↦ B (u x) (u x)` has weak derivative $`x \mapsto 2 u'(x)(u x)` in the
+direction {lean}`v` on {lean}`Ω`. -/
 theorem HasWeakLineDerivOn.bilin_self {B : V →L[ℝ] V →L[ℝ] ℝ} (hB : B.flip = B) {u : E → V}
     {u' : E → StrongDual ℝ V} (h : HasWeakLineDerivOn μ Ω (fun x ↦ B (u x)) u' v)
     (hu : MemLp u 2 (μ.restrict Ω)) (hu' : MemLp u' 2 (μ.restrict Ω)) :
@@ -190,10 +204,10 @@ theorem HasWeakLineDerivOn.bilin_self {B : V →L[ℝ] V →L[ℝ] ℝ} (hB : B.
     fun n ↦ ?_
   simp
 
-/-- **The mixed weak product rule for a symmetric bilinear form.** For square-integrable
-`u` and `w`, if `B u` and `B w` have square-integrable weak derivatives `u'` and `w'`, then
-`B(u, w)` has weak derivative
-`u'(w) + w'(u)`. Only the dual-valued images need to be weakly differentiable. -/
+/-- *The mixed weak product rule for a symmetric bilinear form.* For square-integrable {lean}`u` and
+{lean}`w`, if $`B u` and $`B w` have square-integrable weak derivatives {lean}`u'` and {lean}`w'`,
+then $`B(u, w)` has weak derivative $`u'(w) + w'(u)`. Only the dual-valued images need to be weakly
+differentiable. -/
 theorem HasWeakLineDerivOn.bilin {B : V →L[ℝ] V →L[ℝ] ℝ} (hB : B.flip = B)
     {u w : E → V} {u' w' : E → StrongDual ℝ V}
     (h : HasWeakLineDerivOn μ Ω (fun x ↦ B (u x)) u' v)
@@ -221,10 +235,12 @@ theorem HasWeakLineDerivOn.bilin {B : V →L[ℝ] V →L[ℝ] ℝ} (hB : B.flip 
       add_apply, map_add]
     ring
 
-/-- **The weak derivative of `‖ι u‖²` in a Gelfand triple.** Let `ι : V →L[ℝ] H` and
-`u ∈ L²(Ω; V)`. If the `V*`-valued function `x ↦ ι.gelfandDual (ι (u x))`, that is `u` viewed in
-`V*` through `V → H → V*`, has weak derivative `u' ∈ L²(Ω; V*)` in the direction `v` on `Ω`, then
-`x ↦ ‖ι (u x)‖²` has weak derivative `x ↦ 2 u'(x)(u x)` in the direction `v` on `Ω`. -/
+/-- *The weak derivative of $`\|\iota u\|^2` in a Gelfand triple.* Let {lean}`ι : V →L[ℝ] H` and
+$`u \in L^2(\Omega; V)`. If the $`V^*`-valued function {lean}`fun x ↦ ι.gelfandDual (ι (u x))`, that
+is {lean}`u` viewed in $`V^*` through $`V \to H \to V^*`, has weak derivative
+$`u' \in L^2(\Omega; V^*)` in the direction {lean}`v` on {lean}`Ω`, then
+$`x \mapsto \|\iota(u(x))\|^2` has weak derivative $`x \mapsto 2 u'(x)(u x)` in the direction
+{lean}`v` on {lean}`Ω`. -/
 theorem HasWeakLineDerivOn.norm_sq_of_gelfandDual {H : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℝ H] {ι : V →L[ℝ] H} {u : E → V} {u' : E → StrongDual ℝ V}
     (h : HasWeakLineDerivOn μ Ω (fun x ↦ ι.gelfandDual (ι (u x))) u' v)
@@ -234,9 +250,10 @@ theorem HasWeakLineDerivOn.norm_sq_of_gelfandDual {H : Type*} [NormedAddCommGrou
     ι.flip_gelfandDual_comp h hu hu'
 
 omit [FiniteDimensional ℝ E] [BorelSpace E] [μ.IsAddHaarMeasure] [CompleteSpace V] in
-/-- A weak derivative of the image of `f` in `V*` under `ι.gelfandDual` is one of its image under
-`(ι.comp (ContinuousLinearMap.id ℝ V)).gelfandDual`. This is the form in which the case `V₀ = V`
-of the statements with derivatives tested on a subspace `V₀ → V` takes its hypothesis. -/
+/-- A weak derivative of the image of {lean}`f` in $`V^*` under {lean}`ι.gelfandDual` is one of its
+image under {lean}`(ι.comp (ContinuousLinearMap.id ℝ V)).gelfandDual`. This is the form in which the
+case $`V_0 = V` of the statements with derivatives tested on a subspace $`V_0 \to V` takes its
+hypothesis. -/
 theorem HasWeakLineDerivOn.gelfandDual_comp_id {H : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℝ H] {ι : V →L[ℝ] H} {f : E → H} {u' : E → StrongDual ℝ V}
     (h : HasWeakLineDerivOn μ Ω (fun x ↦ ι.gelfandDual (f x)) u' v) :
@@ -244,9 +261,10 @@ theorem HasWeakLineDerivOn.gelfandDual_comp_id {H : Type*} [NormedAddCommGroup H
       (fun x ↦ (ι.comp (ContinuousLinearMap.id ℝ V)).gelfandDual (f x)) u' v := by
   simpa only [ContinuousLinearMap.comp_id] using h
 
-/-- The factor `1 / √(1 + ‖q‖²)` makes the product of an integrable `z` and an arbitrary measurable
-`q` integrable, since `‖q‖ ≤ √(1 + ‖q‖²)`. This is the integrability of the weak derivative in
-`TauCeti.HasWeakLineDerivOn.sqrt_one_add_norm_sq_of_gelfandDual_add`. -/
+/-- The factor $`1 / \sqrt{1 + \|q\|^2}` makes the product of an integrable {lean}`z` and an
+arbitrary measurable {lean}`q` integrable, since $`\|q\| \le \sqrt{1 + \|q\|^2}`. This is the
+integrability of the weak derivative in
+{forward}`TauCeti.HasWeakLineDerivOn.sqrt_one_add_norm_sq_of_gelfandDual_add`. -/
 theorem integrable_inv_sqrt_one_add_norm_sq_mul_add_inner {α H : Type*} [MeasurableSpace α]
     {ν : Measure α} [NormedAddCommGroup H] [InnerProductSpace ℝ H] {p : α → ℝ} {z q : α → H}
     (hp : Integrable p ν) (hz : Integrable z ν) (hq : AEStronglyMeasurable q ν) :
@@ -265,9 +283,9 @@ theorem integrable_inv_sqrt_one_add_norm_sq_mul_add_inner {α H : Type*} [Measur
         exact le_mul_of_one_le_left (norm_nonneg _) h₁
     _ = √(1 + ‖q t‖ ^ 2) * (‖p t‖ + ‖z t‖) := (mul_add _ _ _).symm
 
-/-- If `pₙ → p` and `zₙ → z` in `L¹` and `qₙ → q` almost everywhere, then
-`(pₙ + ⟪zₙ, qₙ⟫) / √(1 + ‖qₙ‖²)` converges in `L¹`: the factors `1 / √(1 + ‖qₙ‖²)` and
-`qₙ / √(1 + ‖qₙ‖²)` are bounded by `1`. -/
+/-- If $`p_n \to p` and $`z_n \to z` in $`L^1` and $`q_n \to q` almost everywhere, then
+$`(p_n + \langle z_n, q_n \rangle) / \sqrt{1 + \|q_n\|^2}` converges in $`L^1`: the factors
+$`1 / \sqrt{1 + \|q_n\|^2}` and $`q_n / \sqrt{1 + \|q_n\|^2}` are bounded by $`1`. -/
 private theorem tendsto_lintegral_enorm_inv_sqrt_mul_add_sub {α H : Type*} [MeasurableSpace α]
     {ν : Measure α} [NormedAddCommGroup H] [InnerProductSpace ℝ H] {p : ℕ → α → ℝ} {p₀ : α → ℝ}
     {z q : ℕ → α → H} {z₀ q₀ : α → H} (hq : ∀ n, AEStronglyMeasurable (q n) ν)
@@ -311,9 +329,10 @@ private theorem tendsto_lintegral_enorm_inv_sqrt_mul_add_sub {α H : Type*} [Mea
       ((hψ.comp_aestronglyMeasurable
         (aestronglyMeasurable_of_tendsto_ae atTop hq hlim)).smul hp₀.1)).eNorm
 
-/-- **The mollified `√(1 + ‖ι u‖²)` is weakly differentiable on a subdomain.** This is
-`TauCeti.HasWeakLineDerivOn.sqrt_one_add_norm_sq_of_gelfandDual_add` for the mollifications by a
-normalized bump kernel `ρ` with `x - tsupport ρ ⊆ Ω` for every `x ∈ W`. -/
+/-- *The mollified $`\sqrt{1 + \|\iota u\|^2}` is weakly differentiable on a subdomain.* This is
+{forward}`TauCeti.HasWeakLineDerivOn.sqrt_one_add_norm_sq_of_gelfandDual_add` for the mollifications
+by a normalized bump kernel {lean}`ρ` with $`x - \operatorname{tsupport}(\rho) \subseteq \Omega` for
+every $`x \in W`. -/
 private theorem hasWeakLineDerivOn_sqrt_one_add_norm_sq_convolution {H : Type*}
     [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H] {ι : V →L[ℝ] H} {U : E → V}
     {D : E → StrongDual ℝ V} {G : E → H}
@@ -356,8 +375,9 @@ private theorem hasWeakLineDerivOn_sqrt_one_add_norm_sq_convolution {H : Type*}
   simp only [zero_smul, add_zero]
   field_simp
 
-/-- The case of `TauCeti.HasWeakLineDerivOn.sqrt_one_add_norm_sq_of_gelfandDual_add` in which the
-functions are integrable on the whole space, on an open set with compact closure in `Ω`. -/
+/-- The case of {forward}`TauCeti.HasWeakLineDerivOn.sqrt_one_add_norm_sq_of_gelfandDual_add` in
+which the functions are integrable on the whole space, on an open set with compact closure in
+{lean}`Ω`. -/
 private theorem hasWeakLineDerivOn_sqrt_one_add_norm_sq_of_isCompact_closure {H : Type*}
     [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H] {ι : V →L[ℝ] H} {u : E → V}
     {d : E → StrongDual ℝ V} {g : E → H}
@@ -410,14 +430,16 @@ private theorem hasWeakLineDerivOn_sqrt_one_add_norm_sq_of_isCompact_closure {H 
       (fun n ↦ ((hyc (ns n)).clm_apply (hxc (ns n))).aestronglyMeasurable)
       ((hd.restrict W).integrable_apply (hu.restrict W)) hg.integrableOn hdx hgz)
 
-/-- **The weak derivative of `√(1 + ‖ι u‖²)` in a Gelfand triple.** Let `ι : V →L[ℝ] H` with `H` a
-Hilbert space, and let `u ∈ L²(Ω; V)`. Suppose that `x ↦ ι.gelfandDual (ι (u x))` has weak
-derivative `d + ι.gelfandDual ∘ g` in the direction `v` on `Ω`, with `d ∈ L²(Ω; V*)` and
-`g ∈ L¹(Ω; H)`. Then `N = √(1 + ‖ι u‖²)` has weak derivative `N⁻¹ (d(u) + ⟪g, ι u⟫)`.
+/-- *The weak derivative of $`\sqrt{1 + \|\iota u\|^2}` in a Gelfand triple.* Let
+{lean}`ι : V →L[ℝ] H` with {lean}`H` a Hilbert space, and let $`u \in L^2(\Omega; V)`. Suppose that
+{lean}`fun x ↦ ι.gelfandDual (ι (u x))` has weak derivative {lean}`d + ι.gelfandDual ∘ g` in the
+direction {lean}`v` on {lean}`Ω`, with $`d \in L^2(\Omega; V^*)` and $`g \in L^1(\Omega; H)`. Then
+$`N = \sqrt{1 + \|\iota u\|^2}` has weak derivative $`N^{-1} (d(u) + \langle g, \iota u \rangle)`.
 
-No bound on `ι u` is assumed. Without the factor `N⁻¹`, the product `⟪g, ι u⟫` need not be
-integrable, but `N⁻¹ ⟪g, ι u⟫` always is, since `‖ι u‖ ≤ N`. On an interval it follows that `N`, and
-with it `ι u`, is bounded. -/
+No bound on $`\iota u` is assumed. Without the factor $`N^{-1}`, the product
+$`\langle g, \iota u \rangle` need not be integrable, but $`N^{-1} \langle g, \iota u \rangle`
+always is, since $`\|\iota u\| \le N`. On an interval it follows that $`N`, and with it $`\iota u`,
+is bounded. -/
 theorem HasWeakLineDerivOn.sqrt_one_add_norm_sq_of_gelfandDual_add {H : Type*}
     [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H] {ι : V →L[ℝ] H} {u : E → V}
     {d : E → StrongDual ℝ V} {g : E → H}

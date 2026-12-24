@@ -12,38 +12,43 @@ import Mathlib.Analysis.Calculus.Rademacher
 import TauCeti.Analysis.Calculus.BumpFunction.Convolution
 import TauCeti.Analysis.Sobolev.Mollification.Basic
 import TauCeti.Analysis.Sobolev.WeakDeriv.Lipschitz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mollification of Lipschitz functions
 
-Let `ψ` be `K`-Lipschitz on a finite-dimensional real normed space and let `ρ` be a smooth bump
-centred at `0`. The derivative in a direction `v` of the mollification `ρ.normed μ ⋆ ψ` is the
-mollification of the directional derivative `∂_v ψ`, which exists almost everywhere by
-Rademacher's theorem and is the weak derivative of `ψ`. Hence these derivatives are bounded by
-`K ‖v‖`. When the radii shrink to zero with a bounded ratio of outer to inner radius, they converge
-to `∂_v ψ` almost everywhere, by the Lebesgue differentiation theorem. Integrals against the
-directional derivatives of the mollifications converge to the integral against `∂_v ψ` by
+Let $`\psi` be $`K`-Lipschitz on a finite-dimensional real normed space and let $`\rho` be a smooth
+bump centred at $`0`. The derivative in a direction $`v` of the mollification $`\rho` normalized
+against $`\mu` by {name}`ContDiffBump.normed`, convolved with $`\psi` is the mollification of the
+directional derivative $`\partial_v \psi`, which exists almost everywhere by Rademacher's theorem
+and is the weak derivative of $`\psi`. Hence these derivatives are bounded by $`K \|v\|`. When the
+radii shrink to zero with a bounded ratio of outer to inner radius, they converge to
+$`\partial_v \psi` almost everywhere, by the Lebesgue differentiation theorem. Integrals against the
+directional derivatives of the mollifications converge to the integral against $`\partial_v \psi` by
 dominated convergence along countably generated filters.
 
 These are the estimates that pass an identity proved for smooth factors to Lipschitz ones by
-dominated convergence, as in the Leibniz rule `TauCeti.HasWeakLineDerivOn.lipschitzWith_smul`.
+dominated convergence, as in the Leibniz rule
+{name (scope := "TauCeti.Analysis.Sobolev.Leibniz")}`TauCeti.HasWeakLineDerivOn.lipschitzWith_smul`.
 
 ## Main results
 
-* `LipschitzWith.fderiv_normed_convolution`: for vector-valued functions the full derivative
-  is the mollification of the almost-everywhere Fréchet derivative.
-* `LipschitzWith.fderiv_normed_convolution_apply`: the directional derivative of the mollification
-  is the mollification of the almost-everywhere directional derivative.
-* `LipschitzWith.norm_fderiv_normed_convolution_apply_le`: these derivatives are bounded by
-  `K ‖v‖`.
-* `LipschitzWith.ae_tendsto_fderiv_normed_convolution_apply`: they converge almost everywhere to
-  the directional derivative as the bumps shrink.
-* `LipschitzWith.tendsto_integral_fderiv_normed_convolution_apply_smul`: integrals against the
-  directional derivatives of the mollifications converge as the bumps shrink.
+* {forward}`LipschitzWith.fderiv_normed_convolution`: for vector-valued functions the full
+  derivative is the mollification of the almost-everywhere Fréchet derivative.
+* {forward}`LipschitzWith.fderiv_normed_convolution_apply`: the directional derivative of the
+  mollification is the mollification of the almost-everywhere directional derivative.
+* {forward}`LipschitzWith.norm_fderiv_normed_convolution_apply_le`: these derivatives are bounded by
+  $`K \|v\|`.
+* {forward}`LipschitzWith.ae_tendsto_fderiv_normed_convolution_apply`: they converge almost
+  everywhere to the directional derivative as the bumps shrink.
+* {forward}`LipschitzWith.tendsto_integral_fderiv_normed_convolution_apply_smul`: integrals against
+  the directional derivatives of the mollifications converge as the bumps shrink.
 
 ## References
 
-* L. C. Evans, R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, revised ed.,
+* L. C. Evans, R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, revised ed.,
   §4.2.2 and §4.2.3.
 -/
 
@@ -83,8 +88,8 @@ theorem fderiv_normed_convolution (hf : LipschitzWith K f)
 
 end FDeriv
 
-/-- The derivative in a direction `v` of the mollification of a Lipschitz function is the
-mollification of its directional derivative `∂_v ψ`, which exists almost everywhere. -/
+/-- The derivative in a direction {lean}`v` of the mollification of a Lipschitz function is the
+mollification of its directional derivative $`\partial_v \psi`, which exists almost everywhere. -/
 theorem fderiv_normed_convolution_apply (hψ : LipschitzWith K ψ) (ρ : ContDiffBump (0 : E))
     (x v : E) :
     fderiv ℝ (ρ.normed μ ⋆[lsmul ℝ ℝ, μ] ψ) x v =
@@ -98,8 +103,8 @@ theorem fderiv_normed_convolution_apply (hψ : LipschitzWith K ψ) (ρ : ContDif
   rw [← hl, ((ρ.contDiff_normed_convolution hψ.continuous.locallyIntegrable (n := 1)).differentiable
     one_ne_zero x).lineDeriv_eq_fderiv]
 
-/-- The derivatives in a direction `v` of the mollifications of a `K`-Lipschitz function are
-bounded by `K ‖v‖`. -/
+/-- The derivatives in a direction {lean}`v` of the mollifications of a {lean}`K`-Lipschitz function
+are bounded by $`K \|v\|`. -/
 theorem norm_fderiv_normed_convolution_apply_le (hψ : LipschitzWith K ψ)
     (ρ : ContDiffBump (0 : E)) (x v : E) :
     ‖fderiv ℝ (ρ.normed μ ⋆[lsmul ℝ ℝ, μ] ψ) x v‖ ≤ K * ‖v‖ := by
@@ -109,9 +114,9 @@ theorem norm_fderiv_normed_convolution_apply_le (hψ : LipschitzWith K ψ)
       rw [dist_zero_right]
       exact norm_lineDeriv_le_of_lipschitz ℝ hψ
 
-/-- As normalized bumps shrink to `0` with a bounded ratio of outer to inner radius, the
-derivatives in a direction `v` of the mollifications of a Lipschitz function converge almost
-everywhere to its directional derivative `∂_v ψ`. -/
+/-- As normalized bumps shrink to $`0` with a bounded ratio of outer to inner radius, the
+derivatives in a direction {lean}`v` of the mollifications of a Lipschitz function converge almost
+everywhere to its directional derivative $`\partial_v \psi`. -/
 theorem ae_tendsto_fderiv_normed_convolution_apply (hψ : LipschitzWith K ψ) {ι : Type*}
     {l : Filter ι} {ρ : ι → ContDiffBump (0 : E)} {C : ℝ}
     (hρ : Tendsto (fun i => (ρ i).rOut) l (𝓝 0)) (h'ρ : ∀ᶠ i in l, (ρ i).rOut ≤ C * (ρ i).rIn)
@@ -124,10 +129,11 @@ theorem ae_tendsto_fderiv_normed_convolution_apply (hψ : LipschitzWith K ψ) {�
 
 variable {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
 
-/-- As normalized bumps shrink to `0` with a bounded ratio of outer to inner radius, integrals
-against the directional derivatives of the mollifications of a Lipschitz function `ψ` converge to
-the integral against its directional derivative: `∫ ∂_v (ρᵢ ⋆ ψ) w → ∫ (∂_v ψ) w` for integrable
-`w`. -/
+/-- As normalized bumps shrink to $`0` with a bounded ratio of outer to inner radius, integrals
+against the directional derivatives of the mollifications of a Lipschitz function {lean}`ψ` converge
+to the integral against its directional derivative:
+$`\int \partial_v (\rho_i \star \psi)\, w \to \int (\partial_v \psi)\, w` for integrable {lean}`w`.
+-/
 theorem tendsto_integral_fderiv_normed_convolution_apply_smul (hψ : LipschitzWith K ψ)
     {ι : Type*} {l : Filter ι} [l.IsCountablyGenerated] {ρ : ι → ContDiffBump (0 : E)} {C : ℝ}
     (hρ : Tendsto (fun i => (ρ i).rOut) l (𝓝 0)) (h'ρ : ∀ᶠ i in l, (ρ i).rOut ≤ C * (ρ i).rIn)

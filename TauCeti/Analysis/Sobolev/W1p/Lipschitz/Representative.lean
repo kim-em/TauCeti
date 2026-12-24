@@ -18,78 +18,87 @@ import TauCeti.Analysis.Sobolev.W1p.Restriction
 import TauCeti.Analysis.Sobolev.WeakDeriv.Classical
 import TauCeti.MeasureTheory.Measure.OpenPos
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Lipschitz representatives of `W^{1,∞}` functions
+# Lipschitz representatives of $`W^{1,\infty}` functions
 
-Let `Ω` be a convex open subset of a finite-dimensional real inner product space. A function
-`u ∈ W^{1,∞}(Ω)` has a representative that is Lipschitz on `Ω` with constant `‖∇u‖_∞`
-(`TauCeti.W1p.lipschitzOnWith_preciseRepresentative_of_convex`). Being uniformly continuous, it
-extends to `closure Ω`, with the same Lipschitz constant and the same supremum bound `‖u‖_∞`.
-This defines a bounded linear map
+Let $`\Omega` be a convex open subset of a finite-dimensional real inner product space. A function
+$`u \in W^{1,\infty}(\Omega)` has a representative that is Lipschitz on $`\Omega` with constant
+$`\|\nabla u\|_{\infty}` ({name}`TauCeti.W1p.lipschitzOnWith_preciseRepresentative_of_convex`).
+Being uniformly continuous, it extends to $`\operatorname{closure}(\Omega)`, with the same Lipschitz
+constant and the same supremum bound $`\|u\|_{\infty}`. This defines a bounded linear map
 
-`W^{1,∞}(Ω) → C^{0,1}(closure Ω)` (`TauCeti.W1p.lipschitzRepresentativeL`),
+$`W^{1,\infty}(\Omega) \to C^{0,1}(\operatorname{closure}(\Omega))`
+({forward}`TauCeti.W1p.lipschitzRepresentativeL`),
 
-characterised by agreeing almost everywhere on `Ω` with `u`
-(`TauCeti.W1p.lipschitzRepresentativeL_eq_iff`). Neither boundedness nor boundary regularity of
-`Ω` is needed; convexity is what makes the local Lipschitz bound global. The higher-order
-consequence `W^{k,∞} ⊆ C^{k-1,1}` is in `TauCeti.Analysis.Sobolev.Wkp.LipschitzRepresentative`.
+characterised by agreeing almost everywhere on $`\Omega` with $`u`
+({forward}`TauCeti.W1p.lipschitzRepresentativeL_eq_iff`). Neither boundedness nor boundary
+regularity of $`\Omega` is needed; convexity is what makes the local Lipschitz bound global. The
+higher-order consequence $`W^{k,\infty} \subseteq C^{k-1,1}` is in
+{module -checked}`TauCeti.Analysis.Sobolev.Wkp.LipschitzRepresentative`.
 
 Near a boundary point the same local bound gives Lipschitz representatives of zero-trace functions
-that vanish at the point. If `u ∈ W^{1,p}_0(Ω)` has essentially bounded gradient near `x`, and `x`
-is a limit of points outside a closed set containing `Ω`, then the precise representative of the
-extension of `u` by zero is Lipschitz near `x` and vanishes at `x`
-(`TauCeti.W1p0.exists_lipschitzOnWith_ae_eq_of_ae_norm_gradient_le`). A representative that is
-`C¹` near `x` with bounded derivative is then itself Lipschitz near `x` and tends to `0` at `x`
-(`TauCeti.W1p0.lipschitzOnWith_and_tendsto_of_contDiffOn`). On a bounded `Ω`, taking `x` outside
-`closure Ω` with `Ω` inside the ball, a function of `W^{1,p}_0(Ω)` whose gradient agrees almost
-everywhere with a continuous bounded field `g` has a representative that is `C¹` on `Ω` with
-gradient `g` and Lipschitz on `Ω`
-(`TauCeti.W1p0.exists_value_ae_eq_and_contDiffOn_and_lipschitzOnWith`).
+that vanish at the point. If $`u \in W^{1,p}_0(\Omega)` has essentially bounded gradient near $`x`,
+and $`x` is a limit of points outside a closed set containing $`\Omega`, then the precise
+representative of the extension of $`u` by zero is Lipschitz near $`x` and vanishes at $`x`
+({forward}`TauCeti.W1p0.exists_lipschitzOnWith_ae_eq_of_ae_norm_gradient_le`). A representative that
+is $`C^1` near $`x` with bounded derivative is then itself Lipschitz near $`x` and tends to $`0` at
+$`x` ({forward}`TauCeti.W1p0.lipschitzOnWith_and_tendsto_of_contDiffOn`). On a bounded $`\Omega`,
+taking $`x` outside $`\operatorname{closure}(\Omega)` with $`\Omega` inside the ball, a function of
+$`W^{1,p}_0(\Omega)` whose gradient agrees almost everywhere with a continuous bounded field $`g`
+has a representative that is $`C^1` on $`\Omega` with gradient $`g` and Lipschitz on $`\Omega`
+({forward}`TauCeti.W1p0.exists_value_ae_eq_and_contDiffOn_and_lipschitzOnWith`).
 
-On a bounded Lipschitz domain `Ω`, a function `u ∈ W^{1,p}(Ω)` with a continuous representative
-`v` and a gradient that agrees almost everywhere with a field `g` continuous on `Ω` is
-differentiable on `Ω` with derivative `g`, and Lipschitz there with constant `C (sup ‖g‖ + sup |v|)`
-for a constant `C` depending only on `Ω`
-(`TauCeti.W1p.exists_forall_hasFDerivAt_and_lipschitzOnWith_of_ae_eq`). In particular a Hölder
-representative whose gradient is Hölder on `Ω` is `C¹` and Lipschitz on `Ω`
-(`TauCeti.W1p.contDiffOn_and_hasFDerivAt_and_exists_lipschitzOnWith_of_ae_eq`). If `u` is
-represented by an element `φ` of `C^{k+1,α}(Ω)`, then `∇u` agrees almost everywhere with a field
-bounded by `‖φ‖` and `α`-Hölder on `closure Ω` with constant `C ‖φ‖`
-(`TauCeti.W1p.exists_forall_gradient_ae_eq_and_holderOnWith_closure_of_ae_eq_extend`); this is how
-boundary values in `C^{k+1,α}(Ω)` enter global gradient estimates with constants.
+On a bounded Lipschitz domain $`\Omega`, a function $`u \in W^{1,p}(\Omega)` with a continuous
+representative $`v` and a gradient that agrees almost everywhere with a field $`g` continuous on
+$`\Omega` is differentiable on $`\Omega` with derivative $`g`, and Lipschitz there with constant
+$`C (\sup \|g\| + \sup |v|)` for a constant $`C` depending only on $`\Omega`
+({forward}`TauCeti.W1p.exists_forall_hasFDerivAt_and_lipschitzOnWith_of_ae_eq`). In particular a
+Hölder representative whose gradient is Hölder on $`\Omega` is $`C^1` and Lipschitz on $`\Omega`
+({forward}`TauCeti.W1p.contDiffOn_and_hasFDerivAt_and_exists_lipschitzOnWith_of_ae_eq`). If $`u` is
+represented by an element $`\varphi` of $`C^{k+1,\alpha}(\Omega)`, then $`\nabla u` agrees almost
+everywhere with a field bounded by $`\|\varphi\|` and $`\alpha`-Hölder on
+$`\operatorname{closure}(\Omega)` with constant $`C \|\varphi\|`
+({forward}`TauCeti.W1p.exists_forall_gradient_ae_eq_and_holderOnWith_closure_of_ae_eq_extend`); this
+is how boundary values in $`C^{k+1,\alpha}(\Omega)` enter global gradient estimates with constants.
 
 ## Main declarations
 
-* `TauCeti.W1p.lipschitzRepresentativeL`: the Lipschitz representative on `closure Ω` as a
-  continuous linear map `W^{1,∞}(Ω) → C^{0,1}(closure Ω)`, with
-  `TauCeti.W1p.lipschitzRepresentativeL_apply` (it is the precise representative on `Ω`),
-  `TauCeti.W1p.ae_lipschitzRepresentativeL_eq`, `TauCeti.W1p.lipschitzRepresentativeL_eq_iff`,
-  `TauCeti.W1p.lipschitzWith_lipschitzRepresentativeL` (the sharp constant `‖∇u‖_∞`) and
-  `TauCeti.W1p.norm_lipschitzRepresentativeL_apply_le`.
-* `TauCeti.W1p0.exists_lipschitzOnWith_ae_eq_of_ae_norm_gradient_le`: a function of
-  `W^{1,p}_0(Ω)` with essentially bounded gradient near a point `x` that is a limit of points
-  outside a closed set `F ⊇ Ω` has a representative that is Lipschitz near `x` and vanishes at
-  `x`.
-* `TauCeti.W1p0.lipschitzOnWith_and_tendsto_of_contDiffOn`: near such a point, a `C¹`
-  representative with bounded derivative is Lipschitz and tends to `0`.
-* `TauCeti.W1p0.exists_value_ae_eq_and_contDiffOn_and_lipschitzOnWith`: on a bounded `Ω`, a
-  function of `W^{1,p}_0(Ω)` whose gradient is continuous and bounded by `K` on `Ω` has a
-  representative that is `C¹` and `K`-Lipschitz on `Ω`.
-* `TauCeti.W1p.exists_forall_hasFDerivAt_and_lipschitzOnWith_of_ae_eq`: on a bounded Lipschitz
-  domain, a continuous representative of `u ∈ W^{1,p}(Ω)` bounded by `M` on `Ω`, whose gradient
-  is continuous and bounded by `L` on `Ω`, is `C (L + M)`-Lipschitz on `Ω` for a constant `C`
-  depending only on `Ω`.
-* `TauCeti.W1p.contDiffOn_and_hasFDerivAt_and_exists_lipschitzOnWith_of_ae_eq`: on a bounded
-  Lipschitz domain, a Hölder representative of `u ∈ W^{1,p}(Ω)` whose gradient is Hölder on `Ω`
-  is `C¹` and Lipschitz on `Ω`.
-* `TauCeti.W1p.exists_forall_gradient_ae_eq_and_holderOnWith_closure_of_ae_eq_extend`: on a
-  bounded Lipschitz domain, the gradient of `u ∈ W^{1,p}(Ω)` represented by `φ ∈ C^{k+1,α}(Ω)` is
-  bounded by `‖φ‖` and `α`-Hölder on `closure Ω` with constant `C ‖φ‖`.
+* {forward}`TauCeti.W1p.lipschitzRepresentativeL`: the Lipschitz representative on
+  $`\operatorname{closure}(\Omega)` as a continuous linear map
+  $`W^{1,\infty}(\Omega) \to C^{0,1}(\operatorname{closure}(\Omega))`, with
+  {forward}`TauCeti.W1p.lipschitzRepresentativeL_apply` (it is the precise representative on
+  $`\Omega`), {forward}`TauCeti.W1p.ae_lipschitzRepresentativeL_eq`,
+  {forward}`TauCeti.W1p.lipschitzRepresentativeL_eq_iff`,
+  {forward}`TauCeti.W1p.lipschitzWith_lipschitzRepresentativeL` (the sharp constant
+  $`\|\nabla u\|_{\infty}`) and {forward}`TauCeti.W1p.norm_lipschitzRepresentativeL_apply_le`.
+* {forward}`TauCeti.W1p0.exists_lipschitzOnWith_ae_eq_of_ae_norm_gradient_le`: a function of
+  $`W^{1,p}_0(\Omega)` with essentially bounded gradient near a point $`x` that is a limit of points
+  outside a closed set $`F \supseteq \Omega` has a representative that is Lipschitz near $`x` and
+  vanishes at $`x`.
+* {forward}`TauCeti.W1p0.lipschitzOnWith_and_tendsto_of_contDiffOn`: near such a point, a $`C^1`
+  representative with bounded derivative is Lipschitz and tends to $`0`.
+* {forward}`TauCeti.W1p0.exists_value_ae_eq_and_contDiffOn_and_lipschitzOnWith`: on a bounded
+  $`\Omega`, a function of $`W^{1,p}_0(\Omega)` whose gradient is continuous and bounded by $`K` on
+  $`\Omega` has a representative that is $`C^1` and $`K`-Lipschitz on $`\Omega`.
+* {forward}`TauCeti.W1p.exists_forall_hasFDerivAt_and_lipschitzOnWith_of_ae_eq`: on a bounded
+  Lipschitz domain, a continuous representative of $`u \in W^{1,p}(\Omega)` bounded by $`M` on
+  $`\Omega`, whose gradient is continuous and bounded by $`L` on $`\Omega`, is $`C(L + M)`-Lipschitz
+  on $`\Omega` for a constant $`C` depending only on $`\Omega`.
+* {forward}`TauCeti.W1p.contDiffOn_and_hasFDerivAt_and_exists_lipschitzOnWith_of_ae_eq`: on a
+  bounded Lipschitz domain, a Hölder representative of $`u \in W^{1,p}(\Omega)` whose gradient is
+  Hölder on $`\Omega` is $`C^1` and Lipschitz on $`\Omega`.
+* {forward}`TauCeti.W1p.exists_forall_gradient_ae_eq_and_holderOnWith_closure_of_ae_eq_extend`: on a
+  bounded Lipschitz domain, the gradient of $`u \in W^{1,p}(\Omega)` represented by
+  $`\varphi \in C^{k+1,\alpha}(\Omega)` is bounded by $`\|\varphi\|` and $`\alpha`-Hölder on
+  $`\operatorname{closure}(\Omega)` with constant $`C \|\varphi\|`.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §5.8.2.
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §5.8.2.
 -/
 
 public section
@@ -107,9 +116,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 variable {μ : Measure E} [μ.IsAddHaarMeasure] {Ω : Opens E} (hΩ : Convex ℝ (Ω : Set E))
 include hΩ
 
-/-- **The Lipschitz representative on the closure.** On a convex domain, the precise
-representative of `u ∈ W^{1,∞}(Ω)` extends to a function on `closure Ω` bounded by `‖u‖_∞` and
-Lipschitz with constant `‖∇u‖_∞`. -/
+/-- *The Lipschitz representative on the closure.* On a convex domain, the precise representative of
+$`u \in W^{1,\infty}(\Omega)` extends to a function on $`\operatorname{closure}(\Omega)` bounded by
+$`\|u\|_{\infty}` and Lipschitz with constant $`\|\nabla u\|_{\infty}`. -/
 private theorem W1p.exists_lipschitzRepresentative (u : W1p μ Ω ∞) :
     ∃ G : HolderSpace 1 (closure (Ω : Set E)) ℝ,
       (∀ x (hx : x ∈ Ω), G ⟨x, subset_closure hx⟩ = preciseRepresentative μ (W1p.value u) x) ∧
@@ -145,8 +154,8 @@ private theorem W1p.exists_lipschitzRepresentative (u : W1p μ Ω ∞) :
   rw [hG]
   exact (hgf (x := ⟨x, subset_closure hx⟩) hx).symm
 
-/-- The Lipschitz representative of `u` on `closure Ω`, chosen by
-`W1p.exists_lipschitzRepresentative`. -/
+/-- The Lipschitz representative of {lean}`u` on $`\operatorname{closure}(\Omega)`, chosen by
+{name}`W1p.exists_lipschitzRepresentative`. -/
 private def W1p.lipschitzRepresentative (u : W1p μ Ω ∞) : HolderSpace 1 (closure (Ω : Set E)) ℝ :=
   (W1p.exists_lipschitzRepresentative hΩ u).choose
 
@@ -157,7 +166,7 @@ private theorem W1p.lipschitzRepresentative_spec (u : W1p μ Ω ∞) :
         ∀ x, ‖W1p.lipschitzRepresentative hΩ u x‖ ≤ ‖W1p.value u‖ :=
   (W1p.exists_lipschitzRepresentative hΩ u).choose_spec
 
-/-- The Lipschitz representative agrees almost everywhere on `Ω` with `u`. -/
+/-- The Lipschitz representative agrees almost everywhere on {lean}`Ω` with {lean}`u`. -/
 private theorem W1p.ae_lipschitzRepresentative_eq (u : W1p μ Ω ∞) :
     ∀ᵐ x ∂μ, ∀ hx : x ∈ Ω, W1p.lipschitzRepresentative hΩ u ⟨x, subset_closure hx⟩ =
       W1p.value u x := by
@@ -166,8 +175,8 @@ private theorem W1p.ae_lipschitzRepresentative_eq (u : W1p μ Ω ∞) :
   filter_upwards [h] with x hx hxΩ
   rw [(W1p.lipschitzRepresentative_spec hΩ u).1 x hxΩ, hx hxΩ]
 
-/-- The Lipschitz representative is the only element of `C^{0,1}(closure Ω)` that agrees almost
-everywhere on `Ω` with `u`. -/
+/-- The Lipschitz representative is the only element of $`C^{0,1}(\operatorname{closure}(\Omega))`
+that agrees almost everywhere on {lean}`Ω` with {lean}`u`. -/
 private theorem W1p.lipschitzRepresentative_eq_of_ae_eq (u : W1p μ Ω ∞)
     {G : HolderSpace 1 (closure (Ω : Set E)) ℝ}
     (h : ∀ᵐ x ∂μ, ∀ hx : x ∈ Ω, G ⟨x, subset_closure hx⟩ = W1p.value u x) :
@@ -177,10 +186,11 @@ private theorem W1p.lipschitzRepresentative_eq_of_ae_eq (u : W1p μ Ω ∞)
     filter_upwards [W1p.ae_lipschitzRepresentative_eq hΩ u, h] with x h₁ h₂ hx
     rw [h₁ hx, h₂ hx]
 
-/-- **The Lipschitz representative** of `W^{1,∞}` functions on a convex domain `Ω`, as a bounded
-linear map `W^{1,∞}(Ω) → C^{0,1}(closure Ω)`. On `Ω` it is the precise representative
-(`TauCeti.W1p.lipschitzRepresentativeL_apply`); it is the only element of `C^{0,1}(closure Ω)`
-agreeing almost everywhere on `Ω` with `u` (`TauCeti.W1p.lipschitzRepresentativeL_eq_iff`). -/
+/-- *The Lipschitz representative* of $`W^{1,\infty}` functions on a convex domain {lean}`Ω`, as a
+bounded linear map $`W^{1,\infty}(\Omega) \to C^{0,1}(\operatorname{closure}(\Omega))`. On {lean}`Ω`
+it is the precise representative ({forward}`TauCeti.W1p.lipschitzRepresentativeL_apply`); it is the
+only element of $`C^{0,1}(\operatorname{closure}(\Omega))` agreeing almost everywhere on {lean}`Ω`
+with $`u` ({forward}`TauCeti.W1p.lipschitzRepresentativeL_eq_iff`). -/
 def W1p.lipschitzRepresentativeL : W1p μ Ω ∞ →L[ℝ] HolderSpace 1 (closure (Ω : Set E)) ℝ :=
   LinearMap.mkContinuous
     { toFun := W1p.lipschitzRepresentative hΩ
@@ -202,20 +212,20 @@ def W1p.lipschitzRepresentativeL : W1p μ Ω ∞ →L[ℝ] HolderSpace 1 (closur
       rw [coe_nnNorm, two_mul]
       exact add_le_add (W1p.norm_value_le u) (W1p.norm_gradient_le u)
 
-/-- On `Ω`, the Lipschitz representative is the precise representative. -/
+/-- On {lean}`Ω`, the Lipschitz representative is the precise representative. -/
 theorem W1p.lipschitzRepresentativeL_apply (u : W1p μ Ω ∞) {x : E} (hx : x ∈ Ω) :
     W1p.lipschitzRepresentativeL hΩ u ⟨x, subset_closure hx⟩ =
       preciseRepresentative μ (W1p.value u) x :=
   (W1p.lipschitzRepresentative_spec hΩ u).1 x hx
 
-/-- The Lipschitz representative agrees almost everywhere on `Ω` with `u`. -/
+/-- The Lipschitz representative agrees almost everywhere on {lean}`Ω` with {lean}`u`. -/
 theorem W1p.ae_lipschitzRepresentativeL_eq (u : W1p μ Ω ∞) :
     ∀ᵐ x ∂μ, ∀ hx : x ∈ Ω, W1p.lipschitzRepresentativeL hΩ u ⟨x, subset_closure hx⟩ =
       W1p.value u x :=
   W1p.ae_lipschitzRepresentative_eq hΩ u
 
-/-- The Lipschitz representative is the only element of `C^{0,1}(closure Ω)` that agrees almost
-everywhere on `Ω` with `u`. -/
+/-- The Lipschitz representative is the only element of $`C^{0,1}(\operatorname{closure}(\Omega))`
+that agrees almost everywhere on {lean}`Ω` with {lean}`u`. -/
 theorem W1p.lipschitzRepresentativeL_eq_iff (u : W1p μ Ω ∞)
     {G : HolderSpace 1 (closure (Ω : Set E)) ℝ} :
     W1p.lipschitzRepresentativeL hΩ u = G ↔
@@ -223,24 +233,26 @@ theorem W1p.lipschitzRepresentativeL_eq_iff (u : W1p μ Ω ∞)
   ⟨fun h ↦ h ▸ W1p.ae_lipschitzRepresentativeL_eq hΩ u,
     W1p.lipschitzRepresentative_eq_of_ae_eq hΩ u⟩
 
-/-- **The sharp Lipschitz constant.** The Lipschitz representative of `u` is Lipschitz on
-`closure Ω` with constant the essential supremum `‖∇u‖_∞` of the weak gradient. -/
+/-- *The sharp Lipschitz constant.* The Lipschitz representative of {lean}`u` is Lipschitz on
+$`\operatorname{closure}(\Omega)` with constant the essential supremum $`\|\nabla u\|_{\infty}` of
+the weak gradient. -/
 theorem W1p.lipschitzWith_lipschitzRepresentativeL (u : W1p μ Ω ∞) :
     LipschitzWith ‖W1p.gradient u‖₊ (W1p.lipschitzRepresentativeL hΩ u) :=
   (W1p.lipschitzRepresentative_spec hΩ u).2.1
 
-/-- The Lipschitz representative of `u` is bounded by `‖u‖_∞`. -/
+/-- The Lipschitz representative of {lean}`u` is bounded by $`\|u\|_{\infty}`. -/
 theorem W1p.norm_lipschitzRepresentativeL_apply_le (u : W1p μ Ω ∞)
     (x : closure (Ω : Set E)) : ‖W1p.lipschitzRepresentativeL hΩ u x‖ ≤ ‖W1p.value u‖ :=
   (W1p.lipschitzRepresentative_spec hΩ u).2.2 x
 
 
 omit hΩ in
-/-- **A representative vanishing at a boundary point.** Let `Ω` lie in a closed set `F` and let
-`x` be a limit of points outside `F`. If the weak gradient of `u ∈ W^{1,p}_0(Ω)` is essentially
-bounded by `M` on `Ω ∩ B(x, ρ)`, then `u` has a representative that is `M`-Lipschitz on `B(x, ρ)`
-and vanishes at `x`: the precise representative of the extension of `u` by zero, which vanishes
-outside `F`. -/
+/-- *A representative vanishing at a boundary point.* Let {lean}`Ω` lie in a closed set {lean}`F`
+and let {lean}`x` be a limit of points outside {lean}`F`. If the weak gradient of
+$`u \in W^{1,p}_0(\Omega)` is essentially bounded by {lean}`M` on $`\Omega \cap B(x, \rho)`, then
+{lean}`u` has a representative that is {lean}`M`-Lipschitz on $`B(x, \rho)` and vanishes at
+{lean}`x`: the precise representative of the extension of {lean}`u` by zero, which vanishes outside
+{lean}`F`. -/
 theorem W1p0.exists_lipschitzOnWith_ae_eq_of_ae_norm_gradient_le {p : ℝ≥0∞} [Fact (1 ≤ p)]
     {F : Set E} (hF : IsClosed F) (hΩF : (Ω : Set E) ⊆ F) (u : W1p0 μ Ω p) {x : E}
     (hx : x ∈ closure Fᶜ) {ρ : ℝ} (hρ : 0 < ρ) {M : ℝ≥0}
@@ -285,12 +297,13 @@ theorem W1p0.exists_lipschitzOnWith_ae_eq_of_ae_norm_gradient_le {p : ℝ≥0∞
       continuousOn_const (subset_insert _ _) (insert_subset hxO subset_closure) (mem_insert _ _)
 
 omit hΩ in
-/-- **A `C¹` representative tends to zero at a boundary point.** Let `Ω` lie in a closed set `F`
-and let `x` be a limit of points outside `F`. If `u ∈ W^{1,p}_0(Ω)` agrees almost everywhere on
-`Ω ∩ B(x, ρ)` with a function `g` that is `C¹` there with `‖Dg‖ ≤ M`, then `g` is `M`-Lipschitz on
-`Ω ∩ B(x, ρ)`, satisfies `‖g y‖ ≤ M ‖y - x‖` there, and tends to `0` at `x` within `Ω`: on
-`Ω ∩ B(x, ρ)` it agrees with the Lipschitz representative vanishing at `x` of
-`TauCeti.W1p0.exists_lipschitzOnWith_ae_eq_of_ae_norm_gradient_le`. -/
+/-- *A $`C^1` representative tends to zero at a boundary point.* Let {lean}`Ω` lie in a closed set
+{lean}`F` and let {lean}`x` be a limit of points outside {lean}`F`. If $`u \in W^{1,p}_0(\Omega)`
+agrees almost everywhere on $`\Omega \cap B(x, \rho)` with a function {lean}`g` that is $`C^1` there
+with $`\|Dg\| \le M`, then {lean}`g` is {lean}`M`-Lipschitz on $`\Omega \cap B(x, \rho)`, satisfies
+$`\|g y\| \le M \|y - x\|` there, and tends to $`0` at {lean}`x` within {lean}`Ω`: on
+$`\Omega \cap B(x, \rho)` it agrees with the Lipschitz representative vanishing at {lean}`x` of
+{name}`TauCeti.W1p0.exists_lipschitzOnWith_ae_eq_of_ae_norm_gradient_le`. -/
 theorem W1p0.lipschitzOnWith_and_tendsto_of_contDiffOn {p : ℝ≥0∞} [Fact (1 ≤ p)]
     {F : Set E} (hF : IsClosed F) (hΩF : (Ω : Set E) ⊆ F) (u : W1p0 μ Ω p) {x : E}
     (hx : x ∈ closure Fᶜ) {ρ : ℝ} (hρ : 0 < ρ) {g : E → ℝ}
@@ -329,12 +342,14 @@ theorem W1p0.lipschitzOnWith_and_tendsto_of_contDiffOn {p : ℝ≥0∞} [Fact (1
       (by simpa using (hc.tendsto x).mono_left nhdsWithin_le_nhds)
 
 omit hΩ in
-/-- **A `C¹` Lipschitz representative.** Let `Ω` be bounded and `u ∈ W^{1,p}_0(Ω)`. If `∇u` agrees
-almost everywhere on `Ω` with a field `g` that is continuous on `Ω` and bounded there by `K`, then
-`u` agrees almost everywhere on `Ω` with a function `v` that is `C¹` on `Ω` with `∇v = g` and
-`K`-Lipschitz on `Ω`. It is the representative of the extension of `u` by zero of
-`TauCeti.W1p0.exists_lipschitzOnWith_ae_eq_of_ae_norm_gradient_le`, on a ball containing `Ω`
-centred outside `closure Ω`; no regularity of the boundary is needed. -/
+/-- *A $`C^1` Lipschitz representative.* Let {lean}`Ω` be bounded and $`u \in W^{1,p}_0(\Omega)`. If
+$`\nabla u` agrees almost everywhere on {lean}`Ω` with a field {lean}`g` that is continuous on
+{lean}`Ω` and bounded there by {lean}`K`, then {lean}`u` agrees almost everywhere on {lean}`Ω` with
+a function $`v` that is $`C^1` on {lean}`Ω` with $`\nabla v = g` and {lean}`K`-Lipschitz on
+{lean}`Ω`. It is the representative of the extension of {lean}`u` by zero of
+{name}`TauCeti.W1p0.exists_lipschitzOnWith_ae_eq_of_ae_norm_gradient_le`, on a ball containing
+{lean}`Ω` centred outside $`\operatorname{closure}(\Omega)`; no regularity of the boundary is
+needed. -/
 theorem W1p0.exists_value_ae_eq_and_contDiffOn_and_lipschitzOnWith [Nontrivial E] {p : ℝ≥0∞}
     [Fact (1 ≤ p)] (hb : Bornology.IsBounded (Ω : Set E)) (u : W1p0 μ Ω p) {g : E → E}
     (hgu : ⇑(W1p.gradient (u : W1p μ Ω p)) =ᵐ[μ.restrict Ω] g) (hg : ContinuousOn g Ω) {K : ℝ≥0}
@@ -371,13 +386,14 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure] {Ω : Opens E}
   {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
 
-/-- **Lipschitz representatives, with constants.** On a bounded Lipschitz domain `Ω` in a
-finite-dimensional real inner product space there is a constant `C`, depending only on `Ω`, with the
-following property. Let `u ∈ W^{1,p}(Ω)` agree almost everywhere on `Ω` with a function `v`
-continuous on `Ω` and bounded there by `M`, and let `∇u` agree almost everywhere on `Ω` with a field
-`g` continuous on `Ω` and bounded there by `L`. Then `v` has derivative `g` at every point of `Ω`
-(`TauCeti.HasWeakFDerivOn.hasFDerivAt_of_continuousOn`), and it is Lipschitz on `Ω` with constant
-`C (L + M)` (`Set.IsLipschitzDomain.exists_holderOnWith_of_norm_fderiv_le`). -/
+/-- *Lipschitz representatives, with constants.* On a bounded Lipschitz domain {lean}`Ω` in a
+finite-dimensional real inner product space there is a constant $`C`, depending only on {lean}`Ω`,
+with the following property. Let $`u \in W^{1,p}(\Omega)` agree almost everywhere on {lean}`Ω` with
+a function $`v` continuous on {lean}`Ω` and bounded there by $`M`, and let $`\nabla u` agree almost
+everywhere on {lean}`Ω` with a field $`g` continuous on {lean}`Ω` and bounded there by $`L`. Then
+$`v` has derivative $`g` at every point of {lean}`Ω`
+({name}`TauCeti.HasWeakFDerivOn.hasFDerivAt_of_continuousOn`), and it is Lipschitz on {lean}`Ω` with
+constant $`C(L + M)` ({name}`Set.IsLipschitzDomain.exists_holderOnWith_of_norm_fderiv_le`). -/
 theorem W1p.exists_forall_hasFDerivAt_and_lipschitzOnWith_of_ae_eq
     (hΩ : Bornology.IsBounded (Ω : Set E)) (hLip : (Ω : Set E).IsLipschitzDomain E')
     {p : ℝ≥0∞} [Fact (1 ≤ p)] :
@@ -396,12 +412,14 @@ theorem W1p.exists_forall_hasFDerivAt_and_lipschitzOnWith_of_ae_eq
     (fun x hx => by rw [Real.norm_eq_abs]; exact hvM x hx)
     (fun x hx => by rw [(hder x hx).fderiv, innerSL_apply_norm]; exact hgL x hx))⟩
 
-/-- **Lipschitz representatives.** Let `Ω` be a bounded Lipschitz domain in a finite-dimensional
-real inner product space and `u ∈ W^{1,p}(Ω)`. If `u` agrees almost everywhere on `Ω` with a
-function `v` that is `γ`-Hölder on `Ω`, and `∇u` with a field `g` that is `β`-Hölder on `Ω`,
-for some `γ, β > 0`, then `v` is `C¹` on `Ω` with `∇v = g`
-(`TauCeti.HasWeakFDerivOn.hasFDerivAt_of_continuousOn`). Its derivative is bounded, so `v` is
-Lipschitz on `Ω` (`TauCeti.W1p.exists_forall_hasFDerivAt_and_lipschitzOnWith_of_ae_eq`). -/
+/-- *Lipschitz representatives.* Let {lean}`Ω` be a bounded Lipschitz domain in a finite-dimensional
+real inner product space and $`u \in W^{1,p}(\Omega)`. If {lean}`u` agrees almost everywhere on
+{lean}`Ω` with a function {lean}`v` that is {lean}`γ`-Hölder on {lean}`Ω`, and $`\nabla u` with a
+field {lean}`g` that is {lean}`β`-Hölder on {lean}`Ω`, for some $`\gamma, \beta > 0`, then {lean}`v`
+is $`C^1` on {lean}`Ω` with $`\nabla v = g`
+({name}`TauCeti.HasWeakFDerivOn.hasFDerivAt_of_continuousOn`). Its derivative is bounded, so
+{lean}`v` is Lipschitz on {lean}`Ω`
+({name}`TauCeti.W1p.exists_forall_hasFDerivAt_and_lipschitzOnWith_of_ae_eq`). -/
 theorem W1p.contDiffOn_and_hasFDerivAt_and_exists_lipschitzOnWith_of_ae_eq
     (hΩ : Bornology.IsBounded (Ω : Set E))
     (hLip : (Ω : Set E).IsLipschitzDomain E')
@@ -426,14 +444,16 @@ theorem W1p.contDiffOn_and_hasFDerivAt_and_exists_lipschitzOnWith_of_ae_eq
     hder, _, hL⟩
 
 
-/-- **The gradient of a `C^{k+1,α}` representative, with constants.** On a bounded Lipschitz domain
-`Ω` in a finite-dimensional real inner product space and for `0 < α ≤ 1`, there is a constant `C`,
-depending only on `Ω` and `α`, with the following property. If `u ∈ W^{1,p}(Ω)` agrees almost
-everywhere on `Ω` with an element `φ` of `C^{k+1,α}(Ω)`, then `∇u` agrees almost everywhere on `Ω`
-with a field that is bounded by `‖φ‖` and `α`-Hölder with constant `C ‖φ‖` on `closure Ω`. The field
-is `∇φ` on `Ω` (`TauCeti.W1p.gradient_ae_eq_of_contDiffOn`), whose Hölder bound is
-`TauCeti.CkHolderSpaceOn.exists_holderOnWith_fderiv_of_isLipschitzDomain`, extended to
-`closure Ω` by continuity. -/
+/-- *The gradient of a $`C^{k+1,\alpha}` representative, with constants.* On a bounded Lipschitz
+domain {lean}`Ω` in a finite-dimensional real inner product space and for $`0 < \alpha \le 1`, there
+is a constant $`C`, depending only on {lean}`Ω` and {lean}`α`, with the following property. If
+$`u \in W^{1,p}(\Omega)` agrees almost everywhere on {lean}`Ω` with an element $`\varphi` of
+$`C^{k+1,\alpha}(\Omega)`, then $`\nabla u` agrees almost everywhere on {lean}`Ω` with a field that
+is bounded by $`\|\varphi\|` and {lean}`α`-Hölder with constant $`C \|\varphi\|` on
+$`\operatorname{closure}(\Omega)`. The field is $`\nabla\varphi` on {lean}`Ω`
+({name}`TauCeti.W1p.gradient_ae_eq_of_contDiffOn`), whose Hölder bound is
+{name}`TauCeti.CkHolderSpaceOn.exists_holderOnWith_fderiv_of_isLipschitzDomain`, extended to
+$`\operatorname{closure}(\Omega)` by continuity. -/
 theorem W1p.exists_forall_gradient_ae_eq_and_holderOnWith_closure_of_ae_eq_extend
     (hΩ : Bornology.IsBounded (Ω : Set E)) (hLip : (Ω : Set E).IsLipschitzDomain E')
     {α : ℝ≥0} (hα : 0 < α) (hα1 : α ≤ 1) {p : ℝ≥0∞} [Fact (1 ≤ p)] :

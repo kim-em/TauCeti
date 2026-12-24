@@ -8,10 +8,12 @@ module
 public import TauCeti.Analysis.Sobolev.Trace.Extension
 public import TauCeti.Analysis.Sobolev.W1p.Multiplication
 
+set_option doc.verso true
+
 /-!
 # Localization of the flat Sobolev trace
 
-For `1 ≤ p < ∞`, the trace of a smooth bounded multiplier times a `W^{1,p}` function is the
+For $`1 \le p < \infty`, the trace of a smooth bounded multiplier times a $`W^{1,p}` function is the
 boundary restriction of the multiplier times the trace. This holds for both the whole-space
 hyperplane trace and the one-sided half-space trace. In particular, equality of Sobolev values
 wherever a multiplier is nonzero implies equality of their traces wherever it is nonzero on the
@@ -23,11 +25,11 @@ both the cutoff and its gradient are explicit. Compact support is not required.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §5.5, Theorem 1
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §5.5, Theorem 1
   (trace theorem background).
-* `TauCeti.Analysis.Sobolev.Trace.Extension`: flat Sobolev traces.
-* `TauCeti.Analysis.Sobolev.W1p.Multiplication`: bounded smooth multiplication.
-* Mathlib's `ContinuousLinearMap.holderL`: `L∞ × Lᵖ → Lᵖ` multiplication.
+* {module}`TauCeti.Analysis.Sobolev.Trace.Extension`: flat Sobolev traces.
+* {module}`TauCeti.Analysis.Sobolev.W1p.Multiplication`: bounded smooth multiplication.
+* Mathlib's {name}`ContinuousLinearMap.holderL`: $`L^\infty \times L^p \to L^p` multiplication.
 -/
 
 public section
@@ -43,7 +45,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
   {ψ : WithLp 2 (ℝ × E) → ℝ} {M : ℝ} {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- The whole-space `W^{1,p}` trace commutes with multiplication by a smooth function
+/-- The whole-space $`W^{1,p}` trace commutes with multiplication by a smooth function
 whose value and gradient are bounded. The multiplier on the boundary is its classical
 restriction to the hyperplane. -/
 theorem W1p.hyperplaneTrace_contDiffSMul_ae (hp : p ≠ (∞ : ℝ≥0∞)) (a : ℝ) (hψ : ContDiff ℝ ∞ ψ)
@@ -94,7 +96,7 @@ theorem W1p.hyperplaneTrace_contDiffSMul_ae (hp : p ≠ (∞ : ℝ≥0∞)) (a :
   rw [heq]
   exact hT _
 
-/-- The one-sided `W^{1,p}` trace commutes with smooth bounded multiplication. No symmetry
+/-- The one-sided $`W^{1,p}` trace commutes with smooth bounded multiplication. No symmetry
 of the multiplier across the boundary is assumed. -/
 theorem W1p.halfSpaceTrace_contDiffSMul_ae (hp : p ≠ (∞ : ℝ≥0∞)) (a : ℝ) (hψ : ContDiff ℝ ∞ ψ)
     (hψM : ∀ x, |ψ x| ≤ M) (hgradM : ∀ x, ‖∇ ψ x‖ ≤ M)

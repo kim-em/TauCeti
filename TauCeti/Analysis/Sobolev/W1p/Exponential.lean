@@ -12,57 +12,61 @@ import TauCeti.Analysis.SpecialFunctions.Exp.Bounds
 import TauCeti.Analysis.Calculus.Gradient
 import TauCeti.Analysis.Sobolev.W1p.Density
 import TauCeti.MeasureTheory.Integral.Bochner.CauchySchwarz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Square integrability of `exp u - 1` for planar Sobolev functions
+# Square integrability of $`\exp u - 1` for planar Sobolev functions
 
-Let `E` be a real inner product space of dimension two with an additive Haar measure `μ`. In the
-plane, `W^{1,2}(E)` does not embed in `L^∞`, but its functions are exponentially integrable. This
-file proves the global form of this fact used for semilinear equations with exponential
-nonlinearity on the whole plane, such as the reduced vortex equation of Taubes: for every
-`u ∈ W^{1,2}(E)`,
+Let $`E` be a real inner product space of dimension two with an additive Haar measure $`\mu`. In the
+plane, $`W^{1,2}(E)` does not embed in $`L^{\infty}`, but its functions are exponentially
+integrable. This file proves the global form of this fact used for semilinear equations with
+exponential nonlinearity on the whole plane, such as the reduced vortex equation of Taubes: for
+every $`u \in W^{1,2}(E)`,
 
-`exp u - 1 ∈ L²(E)`
+$`\exp u - 1 \in L^2(E)`
 
-(`TauCeti.W1p.memLp_exp_value_sub_one`). Since `|exp t - 1|` is comparable to `|t|` for small `t`,
-this is the natural global statement; `exp u` itself is not integrable on `E`.
+({forward}`TauCeti.W1p.memLp_exp_value_sub_one`). Since $`|\exp t - 1|` is comparable to $`|t|` for
+small $`t`, this is the natural global statement; $`\exp u` itself is not integrable on $`E`.
 
 ## The argument
 
-For a compactly supported `C¹` function `f`, apply the two-dimensional Gagliardo–Nirenberg–Sobolev
-inequality `∫ g² ≤ G (∫ ‖Dg‖)²` (`TauCeti.integral_sq_le_mul_sq_integral_norm_fderiv`) to
-`g = f ^ (n + 2)`. Since `‖Dg‖ = (n + 2) |f| ^ (n + 1) ‖Df‖`, the Cauchy–Schwarz inequality gives
-the moment recursion
+For a compactly supported $`C^1` function $`f`, apply the two-dimensional
+Gagliardo–Nirenberg–Sobolev inequality $`\int g^2 \le G \left(\int \|Dg\|\right)^2`
+({name}`TauCeti.integral_sq_le_mul_sq_integral_norm_fderiv`) to $`g = f^{n + 2}`. Since
+$`\|Dg\| = (n + 2) |f|^{n + 1} \|Df\|`, the Cauchy–Schwarz inequality gives the moment recursion
 
-`∫ f ^ (2n + 4) ≤ G (n + 2)² ∫ ‖Df‖² ∫ f ^ (2n + 2)`,
+$`\int f^{2n + 4} \le G (n + 2)^2 \int \|Df\|^2 \int f^{2n + 2}`,
 
-and hence `∫ f ^ (2n + 2) ≤ (G A) ^ n ((n + 1)!)² ∫ f²` with `A = ∫ ‖Df‖²`
-(`TauCeti.integral_pow_le_mul_factorial_sq_mul`). Pointwise,
-`(exp t - 1)² ≤ t² exp (2 |t|) ≤ 2 t² cosh (2t) = ∑ 2 · 4ⁿ t ^ (2n + 2) / (2n)!`, and
-`((n + 1)!)² ≤ 4ⁿ (2n)!`. Summing the moment bounds therefore gives
+and hence $`\int f^{2n + 2} \le (G A)^n ((n + 1)!)^2 \int f^2` with $`A = \int \|Df\|^2`
+({forward}`TauCeti.integral_pow_le_mul_factorial_sq_mul`). Pointwise,
+$`(\exp t - 1)^2 \le t^2 \exp(2 |t|) \le 2 t^2 \cosh(2t) = \sum 2 \cdot 4^n t^{2n + 2} / (2n)!`, and
+$`((n + 1)!)^2 \le 4^n (2n)!`. Summing the moment bounds therefore gives
 
-`∫ (exp f - 1)² ≤ 4 ∫ f²`    whenever `32 G A ≤ 1`
+$`\int (\exp f - 1)^2 \le 4 \int f^2`    whenever $`32 G A \le 1`
 
-(`TauCeti.lintegral_exp_sub_one_sq_le`). Fatou's lemma extends this to `u ∈ W^{1,2}(E)` with
-`32 G ‖∇u‖₂² < 1` (`TauCeti.W1p.lintegral_exp_value_sub_one_sq_le`). A general `u` is a test
-function `φ` plus a remainder `r` of small Sobolev norm, and
-`exp u - 1 = exp φ (exp r - 1) + (exp φ - 1)`, where `exp φ` is bounded and `exp φ - 1` is
-continuous with compact support.
+({forward}`TauCeti.lintegral_exp_sub_one_sq_le`). Fatou's lemma extends this to $`u \in W^{1,2}(E)`
+with $`32 G \|\nabla u\|_2^2 < 1` ({forward}`TauCeti.W1p.lintegral_exp_value_sub_one_sq_le`). A
+general $`u` is a test function $`\varphi` plus a remainder $`r` of small Sobolev norm, and
+$`\exp u - 1 = \exp(\varphi, \exp r - 1) + (\exp \varphi - 1)`, where $`\exp \varphi` is bounded and
+$`\exp \varphi - 1` is continuous with compact support.
 
 ## Main results
 
-* `TauCeti.integral_pow_le_mul_factorial_sq_mul`: the moment bounds for compactly supported `C¹`
-  functions.
-* `TauCeti.lintegral_exp_sub_one_sq_le`: `∫ (exp f - 1)² ≤ 4 ∫ f²` for compactly supported `C¹`
-  functions of small Dirichlet energy.
-* `TauCeti.W1p.lintegral_exp_value_sub_one_sq_le`: the same bound on `W^{1,2}(E)`.
-* `TauCeti.W1p.memLp_exp_value_sub_one`: `exp u - 1 ∈ L²(E)` for every `u ∈ W^{1,2}(E)`.
+* {forward}`TauCeti.integral_pow_le_mul_factorial_sq_mul`: the moment bounds for compactly supported
+  $`C^1` functions.
+* {forward}`TauCeti.lintegral_exp_sub_one_sq_le`: $`\int (\exp f - 1)^2 \le 4 \int f^2` for
+  compactly supported $`C^1` functions of small Dirichlet energy.
+* {forward}`TauCeti.W1p.lintegral_exp_value_sub_one_sq_le`: the same bound on $`W^{1,2}(E)`.
+* {forward}`TauCeti.W1p.memLp_exp_value_sub_one`: $`\exp u - 1 \in L^2(E)` for every
+  $`u \in W^{1,2}(E)`.
 
 ## References
 
-* N. S. Trudinger, *On imbeddings into Orlicz spaces and some applications*, J. Math. Mech. 17
+* N. S. Trudinger, _On imbeddings into Orlicz spaces and some applications_, J. Math. Mech. 17
   (1967), 473–483.
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III, Section 4.
 -/
 
@@ -75,14 +79,14 @@ open scoped ENNReal Nat Distributions
 
 namespace TauCeti
 
-/-! ### Compactly supported `C¹` functions -/
+/-! ### Compactly supported $`C^1` functions -/
 
 section Smooth
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] (μ : Measure E) [μ.IsAddHaarMeasure]
 
-/-- One step of the moment recursion: Gagliardo–Nirenberg–Sobolev applied to `f ^ (n + 2)`,
+/-- One step of the moment recursion: Gagliardo–Nirenberg–Sobolev applied to $`f^{n + 2}`,
 followed by Cauchy–Schwarz. -/
 private theorem integral_pow_succ_le (hE : finrank ℝ E = 2) {f : E → ℝ} (hf : ContDiff ℝ 1 f)
     (hfs : HasCompactSupport f) (n : ℕ) :
@@ -129,9 +133,11 @@ private theorem integral_pow_succ_le (hE : finrank ℝ E = 2) {f : E → ℝ} (h
         gcongr
     _ = _ := by ring
 
-/-- **Moment bounds in dimension two.** For a compactly supported `C¹` function `f`,
-`∫ f ^ (2n + 2) ≤ (G A) ^ n ((n + 1)!)² ∫ f²`, where `A = ∫ ‖Df‖²` and `G` is the constant of
-the Gagliardo–Nirenberg–Sobolev inequality `TauCeti.integral_sq_le_mul_sq_integral_norm_fderiv`. -/
+/-- *Moment bounds in dimension two.* For a compactly supported $`C^1` function {lean}`f`,
+$`\int f^{2n + 2} \le (G A)^n ((n + 1)!)^2 \int f^2`, where $`A = \int \|Df\|^2` and $`G` is the
+constant of the Gagliardo–Nirenberg–Sobolev inequality
+{name}`TauCeti.integral_sq_le_mul_sq_integral_norm_fderiv`.
+-/
 theorem integral_pow_le_mul_factorial_sq_mul (hE : finrank ℝ E = 2) {f : E → ℝ}
     (hf : ContDiff ℝ 1 f) (hfs : HasCompactSupport f) (n : ℕ) :
     ∫ x, f x ^ (2 * n + 2) ∂μ ≤
@@ -153,8 +159,9 @@ theorem integral_pow_le_mul_factorial_sq_mul (hE : finrank ℝ E = 2) {f : E →
       _ = (G * A) ^ (k + 1) * ((k + 1 + 1)! : ℝ) ^ 2 * ∫ x, f x ^ 2 ∂μ := by
           rw [Nat.factorial_succ (k + 1), Nat.cast_mul]; push_cast; ring
 
-/-- The `n`-th term of the series `2 t² cosh (2 t) = ∑ 2 · 4ⁿ t ^ (2n + 2) / (2n)!` evaluated at
-`t = f x` and integrated is at most `2 ∫ f² · (16 G ∫ ‖Df‖²) ^ n`, where `G` is the constant of the
+/-- The {lean}`n`-th term of the series $`2 t^2 \cosh(2 t) = \sum 2 \cdot 4^n t^{2n + 2} / (2n)!`
+evaluated at $`t = f(x)` and integrated is at most
+$`2 \int f^2 \cdot \left(16 G \int \|Df\|^2\right)^n`, where $`G` is the constant of the
 Gagliardo–Nirenberg–Sobolev inequality. -/
 private theorem lintegral_ofReal_mul_pow_le (hE : finrank ℝ E = 2) {f : E → ℝ}
     (hf : ContDiff ℝ 1 f) (hfs : HasCompactSupport f) (n : ℕ) :
@@ -186,9 +193,9 @@ private theorem lintegral_ofReal_mul_pow_le (hE : finrank ℝ E = 2) {f : E → 
         have h16 : (16 : ℝ) ^ n = 4 ^ n * 4 ^ n := by rw [← mul_pow]; norm_num
         rw [mul_pow (16 : ℝ), h16]; ring
 
-/-- **Exponential square integrability for small energy.** For a compactly supported `C¹`
-function `f` with `32 G ∫ ‖Df‖² ≤ 1`, where `G` is the constant of the Gagliardo–Nirenberg–Sobolev
-inequality, `∫ (exp f - 1)² ≤ 4 ∫ f²`. -/
+/-- *Exponential square integrability for small energy.* For a compactly supported $`C^1` function
+{lean}`f` with $`32 G \int \|Df\|^2 \le 1`, where $`G` is the constant of the
+Gagliardo–Nirenberg–Sobolev inequality, $`\int (\exp f - 1)^2 \le 4 \int f^2`. -/
 theorem lintegral_exp_sub_one_sq_le (hE : finrank ℝ E = 2) {f : E → ℝ} (hf : ContDiff ℝ 1 f)
     (hfs : HasCompactSupport f)
     (hA : 32 * (lintegralPowLePowLIntegralFDerivConst μ 2 : ℝ) *
@@ -250,7 +257,7 @@ section Sobolev
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] (μ : Measure E) [μ.IsAddHaarMeasure]
 
-/-- `TauCeti.lintegral_exp_sub_one_sq_le` for the Sobolev function of a test function. -/
+/-- {name}`TauCeti.lintegral_exp_sub_one_sq_le` for the Sobolev function of a test function. -/
 private theorem W1p.lintegral_exp_value_ofTestFunctionₗ_sub_one_sq_le (hE : finrank ℝ E = 2)
     (ψ : 𝓓((⊤ : TopologicalSpace.Opens E), ℝ))
     (hψ : 32 * (lintegralPowLePowLIntegralFDerivConst μ 2 : ℝ) *
@@ -266,10 +273,10 @@ private theorem W1p.lintegral_exp_value_ofTestFunctionₗ_sub_one_sq_le (hE : fi
       ψ.hasCompactSupport hψ)
   simp only [hx]
 
-/-- **Exponential square integrability for small energy on `W^{1,2}`.** In dimension two, every
-`u ∈ W^{1,2}(E)` with `32 G ‖∇u‖₂² < 1`, where `G` is the constant of the
-Gagliardo–Nirenberg–Sobolev inequality `TauCeti.integral_sq_le_mul_sq_integral_norm_fderiv`,
-satisfies `∫ (exp u - 1)² ≤ 4 ‖u‖₂²`. -/
+/-- *Exponential square integrability for small energy on $`W^{1,2}`.* In dimension two, every
+$`u \in W^{1,2}(E)` with $`32 G \|\nabla u\|_2^2 < 1`, where $`G` is the constant of the
+Gagliardo–Nirenberg–Sobolev inequality {name}`TauCeti.integral_sq_le_mul_sq_integral_norm_fderiv`,
+satisfies $`\int (\exp u - 1)^2 \le 4 \|u\|_2^2`. -/
 theorem W1p.lintegral_exp_value_sub_one_sq_le (hE : finrank ℝ E = 2) (u : W1p μ ⊤ 2)
     (hu : 32 * (lintegralPowLePowLIntegralFDerivConst μ 2 : ℝ) * ‖W1p.gradient u‖ ^ 2 < 1) :
     ∫⁻ x, ENNReal.ofReal ((Real.exp (W1p.value u x) - 1) ^ 2) ∂μ ≤
@@ -317,8 +324,8 @@ theorem W1p.lintegral_exp_value_sub_one_sq_le (hE : finrank ℝ E = 2) (u : W1p 
         liminf_le_liminf hbound
     _ = ENNReal.ofReal (4 * ‖W1p.value u‖ ^ 2) := hlimb.liminf_eq
 
-/-- **`exp u - 1` is square integrable for `u ∈ W^{1,2}` in the plane.** In dimension two, every
-`u ∈ W^{1,2}(E)` satisfies `exp u - 1 ∈ L²(E)`. -/
+/-- *$`\exp u - 1` is square integrable for $`u \in W^{1,2}` in the plane.* In dimension two, every
+$`u \in W^{1,2}(E)` satisfies $`\exp u - 1 \in L^2(E)`. -/
 theorem W1p.memLp_exp_value_sub_one (hE : finrank ℝ E = 2) (u : W1p μ ⊤ 2) :
     MemLp (fun x ↦ Real.exp (W1p.value u x) - 1) 2 μ := by
   set G : ℝ := (lintegralPowLePowLIntegralFDerivConst μ 2 : ℝ)

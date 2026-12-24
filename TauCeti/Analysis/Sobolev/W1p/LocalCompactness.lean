@@ -15,34 +15,38 @@ import TauCeti.MeasureTheory.Function.Lp.BoundedContinuous
 import TauCeti.MeasureTheory.Function.Lp.Restriction
 import TauCeti.MeasureTheory.Function.Lp.Subtype
 import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local Rellich compactness for first-order Sobolev functions
 
-Restriction of the values of arbitrary `W^{1,p}(Ω)` functions to an open `V` with compact
-closure inside `Ω` is compact into `Lᵖ(V)`, for every `1 ≤ p ≤ ∞`.
-No boundary regularity or vanishing trace is required. For finite `p`, a smooth cutoff equal
-to one near `closure V` turns each Sobolev function into a zero-boundary Sobolev function on
-`Ω`, to which Rellich--Kondrachov applies on a bounded subdomain containing `closure V`.
-At `p = ∞`, the precise representatives are uniformly bounded and locally equi-Lipschitz,
-so Arzelà–Ascoli on the compact closure gives uniform compactness. This argument does not use
-smooth density in the `W^{1,∞}` norm, which is false. This local compactness is used when
-passing to limits in interior elliptic estimates and weak-solution arguments.
+Restriction of the values of arbitrary $`W^{1,p}(\Omega)` functions to an open $`V` with compact
+closure inside $`\Omega` is compact into $`L^p(V)`, for every $`1 \le p \le \infty`. No boundary
+regularity or vanishing trace is required. For finite $`p`, a smooth cutoff equal to one near
+$`\operatorname{closure}(V)` turns each Sobolev function into a zero-boundary Sobolev function on
+$`\Omega`, to which Rellich--Kondrachov applies on a bounded subdomain containing
+$`\operatorname{closure}(V)`. At $`p = \infty`, the precise representatives are uniformly bounded
+and locally equi-Lipschitz, so Arzelà–Ascoli on the compact closure gives uniform compactness. This
+argument does not use smooth density in the $`W^{1,\infty}` norm, which is false. This local
+compactness is used when passing to limits in interior elliptic estimates and weak-solution
+arguments.
 
-Compactness of the value map `W^{1,p}(Ω) → Lᵖ(Ω)` itself passes from two open sets to their union
-(`TauCeti.W1p.isCompactOperator_value_sup`), since the value on `U ∪ V` is the sum of the values
-on `U` and on `V \ U`, each extended by zero. So an open set with finitely many components, each
-with the Rellich property, has it as well.
+Compactness of the value map $`W^{1,p}(\Omega) \to L^p(\Omega)` itself passes from two open sets to
+their union ({forward}`TauCeti.W1p.isCompactOperator_value_sup`), since the value on $`U \cup V` is
+the sum of the values on $`U` and on $`V \setminus U`, each extended by zero. So an open set with
+finitely many components, each with the Rellich property, has it as well.
 
 The global compactness theorem for zero-boundary functions is
-`TauCeti.W1p0.isCompactOperator_valueL`.
+{name}`TauCeti.W1p0.isCompactOperator_valueL`.
 
 ## Reference
 
-H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*,
+H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_,
 Theorem 9.16 (Rellich--Kondrachov compact embedding on bounded C¹ domains).
 The finite-exponent local statement follows by cutoff localization and the zero-boundary
-theorem above. For the endpoint, see L. C. Evans, *Partial Differential Equations*,
+theorem above. For the endpoint, see L. C. Evans, _Partial Differential Equations_,
 2nd ed., §5.7 (compact embeddings).
 -/
 
@@ -89,8 +93,8 @@ private theorem W1p.isCompactOperator_value_restrictL_of_isBounded (hp : p ≠ �
     (fun f => Lp.coeFn_LpToLpOfMeasureLeSMul (by simp) hmeasure f)]
   exact hcompact
 
-/-- The restrictions to a compact subset of `Ω` of the precise representatives in the unit
-ball of `W^{1,∞}(Ω)` have compact closure in the uniform norm. -/
+/-- The restrictions to a compact subset of $`\Omega` of the precise representatives in the unit
+ball of $`W^{1,\infty}(\Omega)` have compact closure in the uniform norm. -/
 private theorem W1p.isCompact_closure_preciseRepresentative_unitBall
     {K : Set E} (hK : IsCompact K) (hKΩ : K ⊆ (Omega : Set E)) :
     letI : CompactSpace K := isCompact_iff_compactSpace.mp hK
@@ -133,7 +137,7 @@ private theorem W1p.isCompact_closure_preciseRepresentative_unitBall
     simpa only [Subtype.dist_eq] using mul_le_mul_of_nonneg_right
       (mul_le_of_le_one_right hC.le hg) (dist_nonneg : 0 ≤ dist y x)
 
-/-- The endpoint restriction is compact by Arzelà–Ascoli on the compact closure of `V`. -/
+/-- The endpoint restriction is compact by Arzelà–Ascoli on the compact closure of {lean}`V`. -/
 private theorem W1p.isCompactOperator_value_restrictL_top
     (hVc : IsCompact (closure (V : Set E))) (hVO : closure (V : Set E) ⊆ (Omega : Set E)) :
     IsCompactOperator ((W1p.value (mu := mu) (Omega := V) (p := ∞)).comp
@@ -175,9 +179,9 @@ private theorem W1p.isCompactOperator_value_restrictL_top
   simp only [BoundedContinuousFunction.compContinuous_apply, σ, ContinuousMap.coe_mk, hf] at ht
   exact ht.trans (hp.symm.trans (hr.symm.trans hx.symm))
 
-/-- **Local Rellich--Kondrachov compactness.** If `V` has compact closure contained in `Ω` and
-`1 ≤ p ≤ ∞`, restriction of values from `W^{1,p}(Ω)` to `Lᵖ(V)` is compact. Neither the
-boundedness nor the boundary regularity of `Ω` is required. -/
+/-- *Local Rellich--Kondrachov compactness.* If {lean}`V` has compact closure contained in $`\Omega`
+and $`1 \le p \le \infty`, restriction of values from $`W^{1,p}(\Omega)` to $`L^p(V)` is compact.
+Neither the boundedness nor the boundary regularity of $`\Omega` is required. -/
 theorem W1p.isCompactOperator_value_restrictL
     (hVc : IsCompact (closure (V : Set E)))
     (hVO : closure (V : Set E) ⊆ (Omega : Set E)) :
@@ -211,10 +215,10 @@ theorem W1p.isCompactOperator_value_restrictL
   rw [heq]
   exact hcompact.comp_clm (W1p.restrictL hU)
 
-/-- **Rellich compactness on a union of two open sets.** If the value maps `W^{1,p}(U) → Lᵖ(U)`
-and `W^{1,p}(V) → Lᵖ(V)` are compact, so is the value map `W^{1,p}(U ∪ V) → Lᵖ(U ∪ V)`, with no
-condition on how `U` and `V` meet. For instance, a union of finitely many bounded open intervals
-has the Rellich property. -/
+/-- *Rellich compactness on a union of two open sets.* If the value maps $`W^{1,p}(U) \to L^p(U)`
+and $`W^{1,p}(V) \to L^p(V)` are compact, so is the value map
+$`W^{1,p}(U \cup V) \to L^p(U \cup V)`, with no condition on how {lean}`U` and {lean}`V` meet. For
+instance, a union of finitely many bounded open intervals has the Rellich property. -/
 theorem W1p.isCompactOperator_value_sup {U : Opens E}
     (hU : IsCompactOperator (W1p.value (mu := mu) (Omega := U) (p := p)))
     (hV : IsCompactOperator (W1p.value (mu := mu) (Omega := V) (p := p))) :

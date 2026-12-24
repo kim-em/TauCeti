@@ -10,28 +10,31 @@ public import TauCeti.Analysis.Sobolev.W1p.Restriction
 public import TauCeti.MeasureTheory.Function.PreciseRepresentative
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import TauCeti.Analysis.Sobolev.WeakDeriv.ContinuousRepresentative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The precise representative of a `W^{1,p}` function
+# The precise representative of a $`W^{1,p}` function
 
 A Sobolev function is locally integrable on its domain, so by the Lebesgue differentiation
 theorem it agrees almost everywhere there with its precise representative
-`TauCeti.MeasureTheory.preciseRepresentative`, the limit of its averages over shrinking balls.
+{name}`TauCeti.MeasureTheory.preciseRepresentative`, the limit of its averages over shrinking balls.
 
 ## Main declarations
 
-* `TauCeti.W1p.ae_eq_preciseRepresentative`: a Sobolev function agrees almost everywhere with its
-  precise representative.
-* `TauCeti.W1p.ae_eq_preciseRepresentative_indicator`: the same for the precise representative of
-  its extension by zero.
-* `TauCeti.W1p.eqOn_preciseRepresentative_gradient_restrictL`: restricting a Sobolev function to
-  an open `U` does not change the precise representative of its gradient on `U`.
-* `TauCeti.W1p.gradient_ae_eq_preciseRepresentative_restrict`: on `s ∩ t ⊆ Ω` with `s` open, the
-  gradient of a Sobolev function agrees almost everywhere with its precise representative for the
-  measure restricted to `t`.
-* `TauCeti.W1p.exists_contDiffOn_one_ae_eq_of_continuousOn_preciseRepresentative`: a Sobolev
-  function whose gradient has a continuous precise representative on an open set has a `C¹`
-  representative there.
+* {forward}`TauCeti.W1p.ae_eq_preciseRepresentative`: a Sobolev function agrees almost everywhere
+  with its precise representative.
+* {forward}`TauCeti.W1p.ae_eq_preciseRepresentative_indicator`: the same for the precise
+  representative of its extension by zero.
+* {forward}`TauCeti.W1p.eqOn_preciseRepresentative_gradient_restrictL`: restricting a Sobolev
+  function to an open $`U` does not change the precise representative of its gradient on $`U`.
+* {forward}`TauCeti.W1p.gradient_ae_eq_preciseRepresentative_restrict`: on
+  $`s \cap t \subseteq \Omega` with $`s` open, the gradient of a Sobolev function agrees almost
+  everywhere with its precise representative for the measure restricted to $`t`.
+* {forward}`TauCeti.W1p.exists_contDiffOn_one_ae_eq_of_continuousOn_preciseRepresentative`: a
+  Sobolev function whose gradient has a continuous precise representative on an open set has a
+  $`C^1` representative there.
 -/
 
 public section
@@ -66,17 +69,18 @@ theorem W1p.ae_eq_preciseRepresentative_indicator (u : W1p mu Omega p) :
     ae_restrict_mem hΩ] with x h hx
   rwa [Set.indicator_of_mem hx] at h
 
-/-- Restricting `u ∈ W^{1,p}(Ω)` to an open `U ⊆ Ω` does not change the precise representative of
-its gradient on any `s ⊆ U`: the two gradients agree almost everywhere on `U`, a neighbourhood of
-every point of `s`. -/
+/-- Restricting $`u \in W^{1,p}(\Omega)` to an open $`U \subseteq \Omega` does not change the
+precise representative of its gradient on any $`s \subseteq U`: the two gradients agree almost
+everywhere on {lean}`U`, a neighbourhood of every point of {lean}`s`. -/
 theorem W1p.eqOn_preciseRepresentative_gradient_restrictL {U : Opens E} (hU : U ≤ Omega)
     (u : W1p mu Omega p) {s : Set E} (hs : s ⊆ U) :
     Set.EqOn (preciseRepresentative mu (W1p.gradient (W1p.restrictL hU u) : E → E))
       (preciseRepresentative mu (W1p.gradient u : E → E)) s := fun _ hx =>
   preciseRepresentative_congr_ae_nhds (U.isOpen.mem_nhds (hs hx)) (W1p.gradient_restrictL_ae hU u)
 
-/-- For an open set `s` and a set `t` with `s ∩ t ⊆ Ω`, the gradient of `u ∈ W^{1,p}(Ω)` agrees
-almost everywhere on `s ∩ t` with its precise representative for `mu` restricted to `t`. -/
+/-- For an open set {lean}`s` and a set {lean}`t` with $`s \cap t \subseteq \Omega`, the gradient of
+$`u \in W^{1,p}(\Omega)` agrees almost everywhere on $`s \cap t` with its precise representative for
+{lean}`mu` restricted to {lean}`t`. -/
 theorem W1p.gradient_ae_eq_preciseRepresentative_restrict (u : W1p mu Omega p) {s t : Set E}
     (hs : IsOpen s) (hst : s ∩ t ⊆ Omega) :
     (W1p.gradient u : E → E) =ᵐ[mu.restrict (s ∩ t)]
@@ -86,8 +90,9 @@ theorem W1p.gradient_ae_eq_preciseRepresentative_restrict (u : W1p mu Omega p) {
       Fact.out)
 
 /-- If the precise representative of the weak gradient of a Sobolev function is continuous on an
-open subset `V` of its domain, then the function agrees almost everywhere on `V` with a `C¹`
-function whose derivative at every point of `V` is given by that precise representative. -/
+open subset {lean}`V` of its domain, then the function agrees almost everywhere on {lean}`V` with a
+$`C^1` function whose derivative at every point of {lean}`V` is given by that precise
+representative. -/
 theorem W1p.exists_contDiffOn_one_ae_eq_of_continuousOn_preciseRepresentative
     (u : W1p mu Omega p) {V : Opens E} (hV : V ≤ Omega)
     (hP : ContinuousOn (preciseRepresentative mu (W1p.gradient u : E → E)) V) :

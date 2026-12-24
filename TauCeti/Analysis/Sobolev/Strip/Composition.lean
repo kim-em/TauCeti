@@ -9,67 +9,81 @@ public import TauCeti.Analysis.Sobolev.Strip.W1p
 import Mathlib.Analysis.Calculus.MeanValue
 import TauCeti.Analysis.Calculus.ContDiff.Compact
 import TauCeti.MeasureTheory.Function.Lp.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Composition with a nonlinear map in the Sobolev spaces `W^{1,p}` of the strip, for `p > 2`
+# Composition with a nonlinear map in the Sobolev spaces $`W^{1,p}` of the strip, for $`p > 2`
 
-Let `f : V → W` be a `C¹` map between real normed spaces, with `V` finite-dimensional and
-`f 0 = 0`. The jet of the composition `f ∘ ξ` of a section `ξ` over the strip `ℝ × [0, 1]` is
-given by the chain rule (`TauCeti.StripSobolev.jet_comp`): in terms of the jet `a = (ξ, ξ_s, ξ_t)`
-it is
+Let $`f : V \to W` be a $`C^1` map between real normed spaces, with $`V` finite-dimensional and
+$`f(0) = 0`. The jet of the composition $`f \circ \xi` of a section $`\xi` over the strip
+$`\mathbb{R} \times [0, 1]` is given by the chain rule ({name}`TauCeti.StripSobolev.jet_comp`): in
+terms of the jet $`a = (\xi, \xi_s, \xi_t)` it is
 
-`TauCeti.StripSobolev.jetComp f a = (f ξ, Df(ξ) ξ_s, Df(ξ) ξ_t)`.
+$`\operatorname{jetComp}(f, a) = (f(\xi), Df(\xi)\,\xi_s, Df(\xi)\,\xi_t)`.
 
-Applied pointwise to an `Lᵖ` jet `x`, this gives `TauCeti.StripSobolev.jetCompLp f x`. Each
-component of the chain rule is a derivative of `f`, evaluated at the value `ξ`, applied to a
-component of the jet; so a bound on the values in the supremum norm bounds the composition in
-`W^{1,p}`. For a space `S` of sections whose elements are bounded on the strip by a constant times
-the `Lᵖ` norms of their jets, the values of every element of the closure `jetClosure p S` obey the
-same bound (`TauCeti.StripSobolev.ae_norm_fst_le_of_mem_jetClosure`), so they lie in a fixed closed
-ball of `V`, on which `Df` is bounded and uniformly continuous. Hence, on `jetClosure p S`:
+Applied pointwise to an $`L^p` jet $`x`, this gives {name}`TauCeti.StripSobolev.jetCompLp` applied
+to $`f` and $`x`. Each component of the chain rule is a derivative of $`f`, evaluated at the value
+$`\xi`, applied to a component of the jet; so a bound on the values in the supremum norm bounds the
+composition in $`W^{1,p}`. For a space $`S` of sections whose elements are bounded on the strip by a
+constant times the $`L^p` norms of their jets, the values of every element of the closure
+$`\operatorname{jetClosure}(p, S)` obey the same bound
+({name}`TauCeti.StripSobolev.ae_norm_fst_le_of_mem_jetClosure`), so they lie in a fixed closed ball
+of $`V`, on which $`Df` is bounded and uniformly continuous. Hence, on
+$`\operatorname{jetClosure}(p, S)`:
 
-* `jetCompLp f x` is the chain rule applied to `x` almost everywhere
-  (`TauCeti.StripSobolev.coeFn_jetCompLp`);
-* for every radius `r` there is one constant `L` with `‖jetCompLp f x‖ ≤ L ‖x‖` whenever `‖x‖ ≤ r`
-  (`TauCeti.StripSobolev.exists_norm_jetCompLp_le`); since the norm of `jetClosure p S` is
-  translation invariant, this constant is uniform along the strip;
-* `x ↦ jetCompLp f x` is continuous (`TauCeti.StripSobolev.continuous_jetCompLp`);
-* on the jet of an element `ξ` of `S` it is the jet of `f ∘ ξ`
-  (`TauCeti.StripSobolev.jetCompLp_jetLp`), so when `f` maps `S` into a space `T` of sections, it
-  maps `jetClosure p S` into `jetClosure p T` (`TauCeti.StripSobolev.jetCompLp_mem_jetClosure`);
+* {name (full := TauCeti.StripSobolev.jetCompLp)}`jetCompLp` applied to $`f` and $`x` is the chain
+  rule applied to $`x` almost everywhere ({forward}`TauCeti.StripSobolev.coeFn_jetCompLp`);
+* for every radius $`r` there is one constant $`L` with
+  $`\|\operatorname{jetCompLp}(f, x)\| \le L \|x\|` whenever $`\|x\| \le r`
+  ({forward}`TauCeti.StripSobolev.exists_norm_jetCompLp_le`); since the norm of
+  $`\operatorname{jetClosure}(p, S)` is translation invariant, this constant is uniform along the
+  strip;
+* $`x \mapsto \operatorname{jetCompLp}(f, x)` is continuous
+  ({forward}`TauCeti.StripSobolev.continuous_jetCompLp`);
+* on the jet of an element $`\xi` of $`S` it is the jet of $`f \circ \xi`
+  ({forward}`TauCeti.StripSobolev.jetCompLp_jetLp`), so when $`f` maps $`S` into a space $`T` of
+  sections, it maps $`\operatorname{jetClosure}(p, S)` into $`\operatorname{jetClosure}(p, T)`
+  ({forward}`TauCeti.StripSobolev.jetCompLp_mem_jetClosure`);
 * it commutes with translation along the strip
-  (`TauCeti.StripSobolev.translateLp_jetCompLp`).
+  ({forward}`TauCeti.StripSobolev.translateLp_jetCompLp`).
 
-For the strip with boundary conditions, a `C²` map `f` with `f 0 = 0` mapping the subspaces `F₀`
-and `F₁` of `V` into the subspaces `G₀` and `G₁` of `W` maps the test sections with boundary values
-in `F₀`, `F₁` to test sections with boundary values in `G₀`, `G₁`
-(`TauCeti.StripSobolev.comp_mem_testSection`); the subspaces are not required to be preserved
-linearly, only as sets. For `2 < p < ∞`, Morrey's estimate
-(`TauCeti.StripSobolev.exists_ae_norm_le_mul_norm_toW1p`) supplies the bound on the values, so
-composition with `f` is a continuous map
+For the strip with boundary conditions, a $`C^2` map $`f` with $`f(0) = 0` mapping the subspaces
+$`F_0` and $`F_1` of $`V` into the subspaces $`G_0` and $`G_1` of $`W` maps the test sections with
+boundary values in $`F_0`, $`F_1` to test sections with boundary values in $`G_0`, $`G_1`
+({forward}`TauCeti.StripSobolev.comp_mem_testSection`); the subspaces are not required to be
+preserved linearly, only as sets. For $`2 < p < \infty`, Morrey's estimate
+({name}`TauCeti.StripSobolev.exists_ae_norm_le_mul_norm_toW1p`) supplies the bound on the values, so
+composition with $`f` is a continuous map
 
-`TauCeti.StripSobolev.compW1p f … : W^{1,p}_F(ℝ × [0, 1], V) → W^{1,p}_G(ℝ × [0, 1], W)`.
+$`\operatorname{compW1p}(f, \ldots) : W^{1,p}_F(\mathbb{R} \times [0, 1], V) \to W^{1,p}_G(\mathbb{R} \times [0, 1], W)`.
 
-It extends `ξ ↦ f ∘ ξ` on test sections (`TauCeti.StripSobolev.compW1p_toW1p`), the continuous
-representative of `compW1p f … x` is `f` composed with that of `x`
-(`TauCeti.StripSobolev.continuousValue_compW1p`), it commutes with translation along the strip
-(`TauCeti.StripSobolev.translate_compW1p`), and composition with `g` after `f` is composition with
-`g ∘ f` (`TauCeti.StripSobolev.compW1p_compW1p`), composition with the identity being the identity
-(`TauCeti.StripSobolev.compW1p_id`). So for a `C²` diffeomorphism `f` of `V` fixing `0`, with
-`f` and its inverse both preserving the boundary subspaces, composition with `f` and with its
-inverse are mutually inverse continuous maps of `W^{1,p}_F(ℝ × [0, 1], V)`.
+It extends $`\xi \mapsto f \circ \xi` on test sections
+({forward}`TauCeti.StripSobolev.compW1p_toW1p`), the continuous representative of
+{name (full := TauCeti.StripSobolev.compW1p)}`compW1p` applied to $`f`, …, $`x` is $`f` composed
+with that of $`x` ({forward}`TauCeti.StripSobolev.continuousValue_compW1p`), it commutes with
+translation along the strip ({forward}`TauCeti.StripSobolev.translate_compW1p`), and composition
+with $`g` after $`f` is composition with $`g \circ f`
+({forward}`TauCeti.StripSobolev.compW1p_compW1p`), composition with the identity being the identity
+({forward}`TauCeti.StripSobolev.compW1p_id`). So for a $`C^2` diffeomorphism $`f` of $`V` fixing
+$`0`, with $`f` and its inverse both preserving the boundary subspaces, composition with $`f` and
+with its inverse are mutually inverse continuous maps of $`W^{1,p}_F(\mathbb{R} \times [0, 1], V)`.
 
-The regularity `C²` is what makes `f ∘ ξ` a test section; on the closures the proofs only use that
-`f` is `C¹`. The local Sobolev classes of planar sets have the corresponding qualitative chain rule
-(`TauCeti.MemWkpLoc.contDiff_comp`); here composition is a continuous map between the global
-spaces of the strip, with their boundary conditions and translation-invariant norms.
+The regularity $`C^2` is what makes $`f \circ \xi` a test section; on the closures the proofs only
+use that $`f` is $`C^1`. The local Sobolev classes of planar sets have the corresponding qualitative
+chain rule
+({name (scope := "TauCeti.Analysis.Sobolev.Local.ChainRule")}`TauCeti.MemWkpLoc.contDiff_comp`);
+here composition is a continuous map between the global spaces of the strip, with their boundary
+conditions and translation-invariant norms.
 
 ## References
 
-* D. Gilbarg and N. S. Trudinger, *Elliptic partial differential equations of second order*,
-  Lemma 7.5, on the chain rule in `W^{1,p}`.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Appendix B.1,
-  on the Sobolev embedding `W^{1,p} ⊂ C⁰` for `p > 2` on surfaces and composition with smooth maps.
+* D. Gilbarg and N. S. Trudinger, _Elliptic partial differential equations of second order_,
+  Lemma 7.5, on the chain rule in $`W^{1,p}`.
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Appendix B.1,
+  on the Sobolev embedding $`W^{1,p} \subset C^0` for $`p > 2` on surfaces and composition with
+  smooth maps.
 -/
 
 public section
@@ -84,20 +98,22 @@ namespace TauCeti.StripSobolev
 variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddCommGroup W]
   [NormedSpace ℝ W] {f : V → W} {p : ℝ≥0∞}
 
-/-! ### The chain rule on `Lᵖ` jets -/
+/-! ### The chain rule on $`L^p` jets -/
 
 open scoped Classical in
 variable (f) in
-/-- The chain rule `TauCeti.StripSobolev.jetComp f` applied pointwise to an `Lᵖ` jet
-`x = (ξ, ξ_s, ξ_t)` of the strip: the class of `(f ξ, Df(ξ) ξ_s, Df(ξ) ξ_t)` in
-`Lᵖ(ℝ × [0, 1], W × W × W)` when it lies in `Lᵖ`, and `0` otherwise. On the closure of the jets of a
-space of sections bounded on the strip by their `Lᵖ` jets, it is always the chain rule applied to
-the jet (`TauCeti.StripSobolev.coeFn_jetCompLp`), and on the jet of a section `ξ` it is the jet of
-`f ∘ ξ` (`TauCeti.StripSobolev.jetCompLp_jetLp`). -/
+/-- The chain rule {lean}`TauCeti.StripSobolev.jetComp f` applied pointwise to an $`L^p` jet
+$`x = (\xi, \xi_s, \xi_t)` of the strip: the class of $`(f(\xi), Df(\xi)\,\xi_s, Df(\xi)\,\xi_t)` in
+$`L^p(\mathbb{R} \times [0, 1], W \times W \times W)` when it lies in $`L^p`, and $`0` otherwise. On
+the closure of the jets of a space of sections bounded on the strip by their $`L^p` jets, it is
+always the chain rule applied to the jet ({forward}`TauCeti.StripSobolev.coeFn_jetCompLp`), and on
+the jet of a section $`\xi` it is the jet of $`f \circ \xi`
+({forward}`TauCeti.StripSobolev.jetCompLp_jetLp`). -/
 def jetCompLp (x : Lp (V × V × V) p stripMeasure) : Lp (W × W × W) p stripMeasure :=
   if h : MemLp (fun z ↦ jetComp f (x z)) p stripMeasure then h.toLp _ else 0
 
-/-- When the chain rule applied to an `Lᵖ` jet lies in `Lᵖ`, `jetCompLp f` is its class. -/
+/-- When the chain rule applied to an $`L^p` jet lies in $`L^p`, {lean}`jetCompLp f` is its class.
+-/
 theorem coeFn_jetCompLp_of_memLp {x : Lp (V × V × V) p stripMeasure}
     (h : MemLp (fun z ↦ jetComp f (x z)) p stripMeasure) :
     jetCompLp f x =ᵐ[stripMeasure] fun z ↦ jetComp f (x z) := by
@@ -110,8 +126,9 @@ variable [Fact (1 ≤ p)] {S : Submodule ℝ (ℝ × ℝ → V)} {T : Submodule 
   [HasLpJets p S] [HasLpJets p T]
 
 omit [Fact (1 ≤ p)] in
-/-- **The chain rule for `Lᵖ` jets.** For a differentiable `f` mapping `S` into `T`, the chain rule
-applied to the `Lᵖ` jet of an element `ξ` of `S` is the `Lᵖ` jet of `f ∘ ξ`. -/
+/-- *The chain rule for $`L^p` jets.* For a differentiable {lean}`f` mapping {lean}`S` into
+{lean}`T`, the chain rule applied to the $`L^p` jet of an element {lean}`ξ` of {lean}`S` is the
+$`L^p` jet of $`f \circ \xi`. -/
 theorem jetCompLp_jetLp (hf : Differentiable ℝ f) (hT : ∀ ξ ∈ S, f ∘ ξ ∈ T) (ξ : S) :
     jetCompLp f (jetLp p S ξ) = jetLp p T ⟨_, hT _ ξ.property⟩ := by
   have hj : (fun z ↦ jetComp f (jetLp p S ξ z)) =ᵐ[stripMeasure]
@@ -124,7 +141,7 @@ theorem jetCompLp_jetLp (hf : Differentiable ℝ f) (hT : ∀ ξ ∈ S, f ∘ ξ
     (hj.trans (coeFn_jetLp p (⟨_, hT _ ξ.property⟩ : T)).symm))
 
 /-- The pointwise difference estimate for the chain rule at two jets whose values lie in a closed
-ball on which `Df` is bounded by `L`, by the mean value inequality on the ball. -/
+ball on which $`Df` is bounded by {lean}`L`, by the mean value inequality on the ball. -/
 private theorem norm_jetComp_sub_le_of_mem_closedBall (hf : ContDiff ℝ 1 f) {R L : ℝ}
     (hL : ∀ a ∈ closedBall (0 : V) R, ‖fderiv ℝ f a‖ ≤ L) {a b : V × V × V}
     (ha : a.1 ∈ closedBall (0 : V) R) (hb : b.1 ∈ closedBall (0 : V) R) :
@@ -133,8 +150,9 @@ private theorem norm_jetComp_sub_le_of_mem_closedBall (hf : ContDiff ℝ 1 f) {R
     Convex.norm_image_sub_le_of_norm_fderiv_le (fun y _ ↦ hf.differentiable one_ne_zero y) hL
       (convex_closedBall 0 R) hb ha
 
-/-- The pointwise bound `‖jetComp f (x z)‖ ≤ L ‖x z‖` on an element `x` of `jetClosure p S` whose
-values lie in a closed ball on which `Df` is bounded by `L`. -/
+/-- The pointwise bound $`\|\operatorname{jetComp}(f, x(z))\| \le L \|x(z)\|` on an element
+{lean}`x` of {lean}`jetClosure p S` whose values lie in a closed ball on which $`Df` is bounded by
+{lean}`L`. -/
 private theorem ae_norm_jetComp_le (hf : ContDiff ℝ 1 f) (hf0 : f 0 = 0) {C : ℝ≥0}
     (hC : ∀ ξ : S, ∀ᵐ z ∂stripMeasure, ‖(ξ : ℝ × ℝ → V) z‖ ≤ C * ‖toJetClosure p S ξ‖)
     {R L : ℝ} (hL : ∀ a ∈ closedBall (0 : V) R, ‖fderiv ℝ f a‖ ≤ L) {x : jetClosure p S}
@@ -147,8 +165,8 @@ private theorem ae_norm_jetComp_le (hf : ContDiff ℝ 1 f) (hf0 : f 0 = 0) {C : 
     (mem_closedBall_zero_iff.2 (hz.trans hx)) (by simpa using hR)
   simpa [jetComp_zero hf0] using h
 
-/-- On `jetClosure p S`, the chain rule applied to an `Lᵖ` jet lies in `Lᵖ`, when the elements of
-`S` are bounded on the strip by their `Lᵖ` jets. -/
+/-- On {lean}`jetClosure p S`, the chain rule applied to an $`L^p` jet lies in $`L^p`, when the
+elements of {lean}`S` are bounded on the strip by their $`L^p` jets. -/
 theorem memLp_jetComp [FiniteDimensional ℝ V] (hf : ContDiff ℝ 1 f) (hf0 : f 0 = 0)
     (hS : ∃ C : ℝ≥0, ∀ ξ : S, ∀ᵐ z ∂stripMeasure,
       ‖(ξ : ℝ × ℝ → V) z‖ ≤ C * ‖toJetClosure p S ξ‖)
@@ -161,9 +179,10 @@ theorem memLp_jetComp [FiniteDimensional ℝ V] (hf : ContDiff ℝ 1 f) (hf0 : f
     ((continuous_jetComp hf).comp_aestronglyMeasurable (Lp.aestronglyMeasurable _))
     (ae_norm_jetComp_le hf hf0 hC hL le_rfl)
 
-/-- **The chain rule in `W^{1,p}`.** Almost everywhere on the strip, `jetCompLp f x` is the chain
-rule `TauCeti.StripSobolev.jetComp f` applied to the `Lᵖ` jet of an element `x` of
-`jetClosure p S`. -/
+/-- *The chain rule in $`W^{1,p}`.* Almost everywhere on the strip,
+{name (full := TauCeti.StripSobolev.jetCompLp)}`jetCompLp` applied to $`f` and $`x` is the chain
+rule {lean}`TauCeti.StripSobolev.jetComp f` applied to the $`L^p` jet of an element {lean}`x` of
+{lean}`jetClosure p S`. -/
 theorem coeFn_jetCompLp [FiniteDimensional ℝ V] (hf : ContDiff ℝ 1 f) (hf0 : f 0 = 0)
     (hS : ∃ C : ℝ≥0, ∀ ξ : S, ∀ᵐ z ∂stripMeasure,
       ‖(ξ : ℝ × ℝ → V) z‖ ≤ C * ‖toJetClosure p S ξ‖)
@@ -172,8 +191,9 @@ theorem coeFn_jetCompLp [FiniteDimensional ℝ V] (hf : ContDiff ℝ 1 f) (hf0 :
       fun z ↦ jetComp f ((x : Lp (V × V × V) p stripMeasure) z) :=
   coeFn_jetCompLp_of_memLp (memLp_jetComp hf hf0 hS x)
 
-/-- **The composition estimate.** For every radius `r` there is a constant `L` such that
-`‖jetCompLp f x‖ ≤ L ‖x‖` for every element `x` of `jetClosure p S` of norm at most `r`. -/
+/-- *The composition estimate.* For every radius {lean}`r` there is a constant $`L` such that
+$`\|\operatorname{jetCompLp}(f, x)\| \le L \|x\|` for every element $`x` of {lean}`jetClosure p S`
+of norm at most {lean}`r`. -/
 theorem exists_norm_jetCompLp_le [FiniteDimensional ℝ V] (hf : ContDiff ℝ 1 f) (hf0 : f 0 = 0)
     (hS : ∃ C : ℝ≥0, ∀ ξ : S, ∀ᵐ z ∂stripMeasure,
       ‖(ξ : ℝ × ℝ → V) z‖ ≤ C * ‖toJetClosure p S ξ‖)
@@ -190,10 +210,11 @@ theorem exists_norm_jetCompLp_le [FiniteDimensional ℝ V] (hf : ContDiff ℝ 1 
     ae_norm_jetComp_le hf hf0 hC hL (by gcongr)] with z h₁ h₂
   rwa [h₁]
 
-/-- The difference estimate behind the continuity of `jetCompLp f`: if `Df` is bounded by `L` on a
-closed ball containing the values of `x` and `x₀`, and its values at points of the ball closer
-than `δ` differ by less than `η`, then `‖jetCompLp f x - jetCompLp f x₀‖ ≤ L ‖x - x₀‖ + η ‖x₀‖`
-as soon as `C ‖x - x₀‖ < δ`. -/
+/-- The difference estimate behind the continuity of {lean}`jetCompLp f`: if $`Df` is bounded by
+{lean}`L` on a closed ball containing the values of {lean}`x` and {lean}`x₀`, and its values at
+points of the ball closer than {lean}`δ` differ by less than {lean}`η`, then
+$`\|\operatorname{jetCompLp}(f, x) - \operatorname{jetCompLp}(f, x_0)\| \le L \|x - x_0\| + \eta \|x_0\|`
+as soon as $`C \|x - x_0\| < \delta`. -/
 private theorem norm_jetCompLp_sub_le [FiniteDimensional ℝ V] (hf : ContDiff ℝ 1 f)
     (hf0 : f 0 = 0) {C : ℝ≥0}
     (hC : ∀ ξ : S, ∀ᵐ z ∂stripMeasure, ‖(ξ : ℝ × ℝ → V) z‖ ≤ C * ‖toJetClosure p S ξ‖)
@@ -227,8 +248,8 @@ private theorem norm_jetCompLp_sub_le [FiniteDimensional ℝ V] (hf : ContDiff �
   rw [dist_eq_norm, ← Prod.fst_sub]
   exact hzd.trans_lt hxx₀
 
-/-- **Composition is continuous** on `jetClosure p S`, when the elements of `S` are bounded on the
-strip by their `Lᵖ` jets. -/
+/-- *Composition is continuous* on {lean}`jetClosure p S`, when the elements of {lean}`S` are
+bounded on the strip by their $`L^p` jets. -/
 theorem continuous_jetCompLp [FiniteDimensional ℝ V] (hf : ContDiff ℝ 1 f) (hf0 : f 0 = 0)
     (hS : ∃ C : ℝ≥0, ∀ ξ : S, ∀ᵐ z ∂stripMeasure,
       ‖(ξ : ℝ × ℝ → V) z‖ ≤ C * ‖toJetClosure p S ξ‖) :
@@ -261,8 +282,8 @@ theorem continuous_jetCompLp [FiniteDimensional ℝ V] (hf : ContDiff ℝ 1 f) (
     nlinarith [norm_nonneg x₀]
   linarith
 
-/-- **Composition maps the closures into each other.** If `f` maps `S` into `T`, then
-`jetCompLp f` maps `jetClosure p S` into `jetClosure p T`. -/
+/-- *Composition maps the closures into each other.* If {lean}`f` maps {lean}`S` into {lean}`T`,
+then {lean}`jetCompLp f` maps {lean}`jetClosure p S` into {lean}`jetClosure p T`. -/
 theorem jetCompLp_mem_jetClosure [FiniteDimensional ℝ V] (hf : ContDiff ℝ 1 f) (hf0 : f 0 = 0)
     (hT : ∀ ξ ∈ S, f ∘ ξ ∈ T)
     (hS : ∃ C : ℝ≥0, ∀ ξ : S, ∀ᵐ z ∂stripMeasure,
@@ -273,7 +294,7 @@ theorem jetCompLp_mem_jetClosure [FiniteDimensional ℝ V] (hf : ContDiff ℝ 1 
   rw [coe_toJetClosure, jetCompLp_jetLp (hf.differentiable one_ne_zero) hT]
   exact jetLp_mem_jetClosure _
 
-/-- **Composition commutes with translation** in the `s` direction, when `S` is invariant under
+/-- *Composition commutes with translation* in the $`s` direction, when {lean}`S` is invariant under
 it. -/
 theorem translateLp_jetCompLp [FiniteDimensional ℝ V] [IsTranslationInvariant S]
     (hf : ContDiff ℝ 1 f) (hf0 : f 0 = 0)
@@ -293,15 +314,16 @@ theorem translateLp_jetCompLp [FiniteDimensional ℝ V] [IsTranslationInvariant 
 
 end JetClosure
 
-/-! ### Composition in the Sobolev spaces `W^{1,p}` of the strip with boundary conditions -/
+/-! ### Composition in the Sobolev spaces $`W^{1,p}` of the strip with boundary conditions -/
 
 section Strip
 
 variable {F₀ F₁ : Submodule ℝ V} {G₀ G₁ : Submodule ℝ W}
 
-/-- **Composition respects the boundary conditions.** A `C²` map `f` with `f 0 = 0` mapping `F₀`
-into `G₀` and `F₁` into `G₁` maps test sections with boundary values in `F₀`, `F₁` to a test
-section with boundary values in `G₀`, `G₁`. -/
+/-- *Composition respects the boundary conditions.* A $`C^2` map {lean}`f` with {lean}`f 0 = 0`
+mapping {lean}`F₀` into {lean}`G₀` and {lean}`F₁` into {lean}`G₁` maps test sections with boundary
+values in {lean}`F₀`, {lean}`F₁` to a test section with boundary values in {lean}`G₀`, {lean}`G₁`.
+-/
 theorem comp_mem_testSection (hf : ContDiff ℝ 2 f) (hf0 : f 0 = 0) (h₀ : MapsTo f F₀ G₀)
     (h₁ : MapsTo f F₁ G₁) {ξ : ℝ × ℝ → V} (hξ : ξ ∈ testSection F₀ F₁) :
     f ∘ ξ ∈ testSection G₀ G₁ := by
@@ -312,11 +334,13 @@ theorem comp_mem_testSection (hf : ContDiff ℝ 2 f) (hf0 : f 0 = 0) (h₀ : Map
 variable [FiniteDimensional ℝ V] [Fact (1 ≤ p)]
 
 variable (f) in
-/-- **Composition with `f` in `W^{1,p}` of the strip**, for `2 < p < ∞`: for a `C²` map `f` with
-`f 0 = 0` mapping `F₀` into `G₀` and `F₁` into `G₁`, the continuous map
-`W^{1,p}_F(ℝ × [0, 1], V) → W^{1,p}_G(ℝ × [0, 1], W)` extending `ξ ↦ f ∘ ξ` on test sections
-(`TauCeti.StripSobolev.compW1p_toW1p`, `TauCeti.StripSobolev.continuous_compW1p`). It is the chain
-rule applied to the `Lᵖ` jet almost everywhere (`TauCeti.StripSobolev.coeFn_compW1p`). -/
+/-- *Composition with {lean}`f` in $`W^{1,p}` of the strip*, for $`2 < p < \infty`: for a $`C^2` map
+{lean}`f` with {lean}`f 0 = 0` mapping {lean}`F₀` into {lean}`G₀` and {lean}`F₁` into {lean}`G₁`,
+the continuous map
+$`W^{1,p}_F(\mathbb{R} \times [0, 1], V) \to W^{1,p}_G(\mathbb{R} \times [0, 1], W)` extending
+$`\xi \mapsto f \circ \xi` on test sections ({forward}`TauCeti.StripSobolev.compW1p_toW1p`,
+{forward}`TauCeti.StripSobolev.continuous_compW1p`). It is the chain rule applied to the $`L^p` jet
+almost everywhere ({forward}`TauCeti.StripSobolev.coeFn_compW1p`). -/
 def compW1p (hf : ContDiff ℝ 2 f) (hf0 : f 0 = 0) (h₀ : MapsTo f F₀ G₀) (h₁ : MapsTo f F₁ G₁)
     (hp : 2 < p) (hpt : p ≠ ∞) (x : W1p F₀ F₁ p) : W1p G₀ G₁ p :=
   ⟨jetCompLp f x, jetCompLp_mem_jetClosure (hf.of_le (by norm_num)) hf0
@@ -325,13 +349,15 @@ def compW1p (hf : ContDiff ℝ 2 f) (hf0 : f 0 = 0) (h₀ : MapsTo f F₀ G₀) 
 variable (hf : ContDiff ℝ 2 f) (hf0 : f 0 = 0) (h₀ : MapsTo f F₀ G₀) (h₁ : MapsTo f F₁ G₁)
   (hp : 2 < p) (hpt : p ≠ ∞)
 
-/-- As an `Lᵖ` jet, `compW1p f … x` is `jetCompLp f x`. -/
+/-- As an $`L^p` jet, {name (full := TauCeti.StripSobolev.compW1p)}`compW1p` applied to $`f`, …,
+$`x` is {name (full := TauCeti.StripSobolev.jetCompLp)}`jetCompLp` applied to $`f` and $`x`. -/
 @[simp]
 theorem coe_compW1p (x : W1p F₀ F₁ p) :
     (compW1p f hf hf0 h₀ h₁ hp hpt x : Lp (W × W × W) p stripMeasure) = jetCompLp f x :=
   (rfl)
 
-/-- Composition with `f` sends the jet of a test section `ξ` to the jet of `f ∘ ξ`. -/
+/-- Composition with {lean}`f` sends the jet of a test section {lean}`ξ` to the jet of
+$`f \circ \xi`. -/
 @[simp]
 theorem compW1p_toW1p (ξ : testSection F₀ F₁) :
     compW1p f hf hf0 h₀ h₁ hp hpt (toW1p F₀ F₁ p ξ) =
@@ -341,20 +367,23 @@ theorem compW1p_toW1p (ξ : testSection F₀ F₁) :
       jetCompLp_jetLp (hf.differentiable (by norm_num))
         (fun _ ↦ comp_mem_testSection hf hf0 h₀ h₁)]
 
-/-- **The chain rule in `W^{1,p}` of the strip.** Almost everywhere on the strip, the `Lᵖ` jet of
-`compW1p f … x` is `(f ξ, Df(ξ) ξ_s, Df(ξ) ξ_t)` for the `Lᵖ` jet `(ξ, ξ_s, ξ_t)` of `x`. -/
+/-- *The chain rule in $`W^{1,p}` of the strip.* Almost everywhere on the strip, the $`L^p` jet of
+{name (full := TauCeti.StripSobolev.compW1p)}`compW1p` applied to $`f`, …, $`x` is
+$`(f(\xi), Df(\xi)\,\xi_s, Df(\xi)\,\xi_t)` for the $`L^p` jet $`(\xi, \xi_s, \xi_t)` of {lean}`x`.
+-/
 theorem coeFn_compW1p (x : W1p F₀ F₁ p) :
     (compW1p f hf hf0 h₀ h₁ hp hpt x : Lp (W × W × W) p stripMeasure) =ᵐ[stripMeasure]
       fun z ↦ jetComp f ((x : Lp (V × V × V) p stripMeasure) z) :=
   coeFn_jetCompLp (hf.of_le (by norm_num)) hf0 (exists_ae_norm_le_mul_norm_toW1p hp hpt) x
 
-/-- Composition with `f` is continuous on `W^{1,p}` of the strip. -/
+/-- Composition with {lean}`f` is continuous on $`W^{1,p}` of the strip. -/
 theorem continuous_compW1p : Continuous (compW1p f hf hf0 h₀ h₁ hp hpt) :=
   (continuous_jetCompLp (hf.of_le (by norm_num)) hf0
     (exists_ae_norm_le_mul_norm_toW1p hp hpt)).subtype_mk _
 
-/-- **The composition estimate, uniform along the strip.** For every radius `r` there is a
-constant `L` with `‖compW1p f … x‖ ≤ L ‖x‖` for every `x` of norm at most `r`. -/
+/-- *The composition estimate, uniform along the strip.* For every radius {lean}`r` there is a
+constant $`L` with $`\|\operatorname{compW1p}(f, \ldots, x)\| \le L \|x\|` for every $`x` of norm at
+most {lean}`r`. -/
 theorem exists_norm_compW1p_le (r : ℝ) :
     ∃ L, ∀ x : W1p F₀ F₁ p, ‖x‖ ≤ r → ‖compW1p f hf hf0 h₀ h₁ hp hpt x‖ ≤ L * ‖x‖ := by
   obtain ⟨L, hL⟩ := exists_norm_jetCompLp_le (hf.of_le (by norm_num)) hf0
@@ -366,7 +395,7 @@ theorem exists_norm_compW1p_le (r : ℝ) :
     rw [← coe_compW1p hf hf0 h₀ h₁ hp hpt x, Submodule.norm_coe]
   exact e.trans_le h
 
-/-- Composition with `f` sends `0` to `0`. -/
+/-- Composition with {lean}`f` sends $`0` to $`0`. -/
 @[simp]
 theorem compW1p_zero : compW1p f hf hf0 h₀ h₁ hp hpt 0 = 0 := by
   rw [← map_zero (toW1p F₀ F₁ p), compW1p_toW1p, ← map_zero (toW1p G₀ G₁ p)]
@@ -374,7 +403,7 @@ theorem compW1p_zero : compW1p f hf hf0 h₀ h₁ hp hpt 0 = 0 := by
   ext z
   simp [hf0]
 
-/-- **The continuous representative of a composition** is `f` composed with the continuous
+/-- *The continuous representative of a composition* is {lean}`f` composed with the continuous
 representative, at every point of the closed strip. -/
 theorem continuousValue_compW1p [CompleteSpace W] (x : W1p F₀ F₁ p) (z : ℝ × I) :
     continuousValue G₀ G₁ p (compW1p f hf hf0 h₀ h₁ hp hpt x) z =
@@ -385,7 +414,7 @@ theorem continuousValue_compW1p [CompleteSpace W] (x : W1p F₀ F₁ p) (z : ℝ
   rw [compW1p_toW1p, continuousValue_toW1p_apply hp hpt, continuousValue_toW1p_apply hp hpt]
   rfl
 
-/-- **Composition commutes with translation** in the `s` direction. -/
+/-- *Composition commutes with translation* in the $`s` direction. -/
 theorem translate_compW1p (a : ℝ) (x : W1p F₀ F₁ p) :
     translate p (testSection G₀ G₁) a (compW1p f hf hf0 h₀ h₁ hp hpt x) =
       compW1p f hf hf0 h₀ h₁ hp hpt (translate p (testSection F₀ F₁) a x) :=
@@ -394,7 +423,7 @@ theorem translate_compW1p (a : ℝ) (x : W1p F₀ F₁ p) :
     exact translateLp_jetCompLp (hf.of_le (by norm_num)) hf0
       (exists_ae_norm_le_mul_norm_toW1p hp hpt) a x
 
-/-- **Composition with the identity** is the identity. -/
+/-- *Composition with the identity* is the identity. -/
 @[simp]
 theorem compW1p_id (x : W1p F₀ F₁ p) :
     compW1p id contDiff_id rfl (mapsTo_id _) (mapsTo_id _) hp hpt x = x := by
@@ -403,8 +432,8 @@ theorem compW1p_id (x : W1p F₀ F₁ p) :
   rw [compW1p_toW1p]
   rfl
 
-/-- **Composition is functorial**: composition with `g` after composition with `f` is composition
-with `g ∘ f`. -/
+/-- *Composition is functorial*: composition with {lean}`g` after composition with {lean}`f` is
+composition with $`g \circ f`. -/
 @[simp]
 theorem compW1p_compW1p {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     [FiniteDimensional ℝ W] {H₀ H₁ : Submodule ℝ X} {g : W → X} (hg : ContDiff ℝ 2 g)

@@ -14,121 +14,137 @@ import TauCeti.Analysis.Normed.Operator.Prod
 import TauCeti.Analysis.Normed.Operator.Surjective
 import TauCeti.MeasureTheory.Function.Lp.Operator.IndicatorTail
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Coprod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing first-order operators over the strip along a long neck
 
-Let `S` be a space of sections `ξ : ℝ × ℝ → V` over the strip `ℝ × [0, 1]` with jets in `Lᵖ`, for
-an exponent `1 ≤ p`, invariant under translation in `s`
-(`TauCeti.StripSobolev.IsTranslationInvariant`) and under multiplication by `C²` functions of `s`
-(`TauCeti.StripSobolev.IsCutoffInvariant`), and let `jetClosure p S` be the closure of its `Lᵖ`
-jets, a Sobolev space `W^{1,p}`. The two examples are the test sections of the strip with boundary
-values in two subspaces `F₀` and `F₁`, whose closure is `W^{1,p}_F(ℝ × [0, 1], V)`
-(`TauCeti.StripSobolev.W1p F₀ F₁ p`), and the test sections of the cylinder `ℝ × S¹`, whose
-closure is `W^{1,p}(ℝ × S¹, V)` (`TauCeti.CylinderSobolev.W1p V p`).
+Let $`S` be a space of sections $`\xi : \mathbb{R} \times \mathbb{R} \to V` over the strip
+$`\mathbb{R} \times [0, 1]` with jets in $`L^p`, for an exponent $`1 \le p`, invariant under
+translation in $`s` ({name}`TauCeti.StripSobolev.IsTranslationInvariant`) and under multiplication
+by $`C^2` functions of $`s` ({name}`TauCeti.StripSobolev.IsCutoffInvariant`), and let
+$`\operatorname{jetClosure}(p, S)` be the closure of its $`L^p` jets, a Sobolev space $`W^{1,p}`.
+The two examples are the test sections of the strip with boundary values in two subspaces $`F_0` and
+$`F_1`, whose closure is $`W^{1,p}_F(\mathbb{R} \times [0, 1], V)`
+({name (scope := "TauCeti.Analysis.Sobolev.Strip.W1p")}`TauCeti.StripSobolev.W1p` applied to
+$`F_0`, $`F_1` and $`p`), and the test sections of the cylinder
+$`\mathbb{R} \times S^1`, whose closure is $`W^{1,p}(\mathbb{R} \times S^1, V)`
+({name (scope := "TauCeti.Analysis.Sobolev.Cylinder.W1p")}`TauCeti.CylinderSobolev.W1p` applied to
+$`V` and $`p`).
 
-Let `D₁` and `D₂` be first-order operators `D ξ = M (ξ, ∂s ξ, ∂t ξ)`, realized from
-`jetClosure p S` to `Lᵖ(ℝ × [0, 1], W)` by `TauCeti.jetOperator p stripMeasure`, with essentially
-bounded coefficient fields `M₁` and `M₂` whose ends match: `M₁(s, t) → M(t)` as `s → +∞` and
-`M₂(s, t) → M(t)` as `s → -∞`, uniformly in `t`. Gluing the positive end of `M₁` to the negative
-end of `M₂` along a neck of length `2 R` gives the coefficient field
+Let $`D_1` and $`D_2` be first-order operators $`D \xi = M(\xi, \partial_s \xi, \partial_t \xi)`,
+realized from $`\operatorname{jetClosure}(p, S)` to $`L^p(\mathbb{R} \times [0, 1], W)` by
+{name}`TauCeti.jetOperator` applied to $`p` and {name}`TauCeti.StripSobolev.stripMeasure`, with
+essentially bounded coefficient fields $`M_1` and $`M_2` whose ends match: $`M_1(s, t) \to M(t)` as
+$`s \to +\infty` and $`M_2(s, t) \to M(t)` as $`s \to -\infty`, uniformly in $`t`. Gluing the
+positive end of $`M_1` to the negative end of $`M_2` along a neck of length $`2 R` gives the
+coefficient field
 
-`M_R(s, t) = M₁(s + R, t)` for `s < 0`, and `M_R(s, t) = M₂(s - R, t)` for `s ≥ 0`,
+$`M_R(s, t) = M_1(s + R, t)` for $`s < 0`, and $`M_R(s, t) = M_2(s - R, t)` for $`s \ge 0`,
 
-which is `Function.uncurry (TauCeti.gluedCoeff (Function.curry M₁) (Function.curry M₂) R)`. The
-boundary conditions, or the periodicity in `t`, are part of the domain `jetClosure p S` and are
-the same for the pieces and for the glued operator.
+which is the {name}`Function.uncurry` of {name}`TauCeti.gluedCoeff` applied to the curried
+fields ({name}`Function.curry`) of $`M_1` and $`M_2` and to $`R`. The boundary conditions, or the
+periodicity in $`t`, are part of the domain
+$`\operatorname{jetClosure}(p, S)` and are the same for the pieces and for the glued operator.
 
-**Stabilized gluing.** The pieces need not be onto. Choose bounded linear maps `ι₁ : S₁ → Lᵖ` and
-`ι₂ : S₂ → Lᵖ`, the *stabilizers*, such that the stabilized operators `(ξ, σ) ↦ Dᵢ ξ + ιᵢ σ` on
-`W^{1,p} × Sᵢ` are onto; typically `Sᵢ` is a finite-dimensional space of compactly supported
-sections whose image complements the range of `Dᵢ`. Suppose the sections `ι₁ σ₁` vanish for
-`s > T` and the sections `ι₂ σ₂` for `s < -T`, so that they stay away from the ends that are glued.
+*Stabilized gluing.* The pieces need not be onto. Choose bounded linear maps
+$`\iota_1 : S_1 \to L^p` and $`\iota_2 : S_2 \to L^p`, the _stabilizers_, such that the stabilized
+operators $`(\xi, \sigma) \mapsto D_i \xi + \iota_i \sigma` on $`W^{1,p} \times S_i` are onto;
+typically $`S_i` is a finite-dimensional space of compactly supported sections whose image
+complements the range of $`D_i`. Suppose the sections $`\iota_1 \sigma_1` vanish for $`s > T` and
+the sections $`\iota_2 \sigma_2` for $`s < -T`, so that they stay away from the ends that are glued.
 Their translates to the two ends of the neck,
-`j_R (σ₁, σ₂) = (ι₁ σ₁)(· + R, ·) + (ι₂ σ₂)(· - R, ·)`
-(`TauCeti.StripSobolev.gluedStabilizer`), stabilize the glued operator `D_R`. The main
+$`j_R (\sigma_1, \sigma_2) = (\iota_1 \sigma_1)(\cdot + R, \cdot) + (\iota_2 \sigma_2)(\cdot - R, \cdot)`
+({forward}`TauCeti.StripSobolev.gluedStabilizer`), stabilize the glued operator $`D_R`. The main
 theorem
-(`TauCeti.StripSobolev.exists_forall_ge_exists_rightInverse_coprod_jetOperator_gluedCoeff`)
-is the linear gluing estimate for stabilized pieces: if the stabilized operators `D₁ + ι₁` and
-`D₂ + ι₂` have bounded linear right inverses `Q₁` and `Q₂`, then for every sufficiently long neck
-the stabilized glued operator `(ξ, σ₁, σ₂) ↦ D_R ξ + j_R (σ₁, σ₂)` has a bounded linear right
-inverse of norm at most `4 (‖Q₁‖ + ‖Q₂‖)`, independently of `R`. Nothing is assumed about the
-common limit `M`, nor about the principal parts, beyond the matching of the ends.
+({forward}`TauCeti.StripSobolev.exists_forall_ge_exists_rightInverse_coprod_jetOperator_gluedCoeff`)
+is the linear gluing estimate for stabilized pieces: if the stabilized operators $`D_1 + \iota_1`
+and $`D_2 + \iota_2` have bounded linear right inverses $`Q_1` and $`Q_2`, then for every
+sufficiently long neck the stabilized glued operator
+$`(\xi, \sigma_1, \sigma_2) \mapsto D_R \xi + j_R (\sigma_1, \sigma_2)` has a bounded linear right
+inverse of norm at most $`4 (\|Q_1\| + \|Q_2\|)`, independently of $`R`. Nothing is assumed about
+the common limit $`M`, nor about the principal parts, beyond the matching of the ends.
 
-For surjective pieces no stabilizer is needed: if `D₁` and `D₂` themselves have bounded linear right
-inverses `Q₁` and `Q₂`, then so does `D_R` for every sufficiently long neck, of norm at most
-`4 (‖Q₁‖ + ‖Q₂‖)`
-(`TauCeti.StripSobolev.exists_forall_ge_exists_rightInverse_jetOperator_gluedCoeff`). This is
-the case of zero stabilizers, whose sections vanish everywhere
-(`TauCeti.StripSobolev.ae_zero_apply_eq_zero`): the first component of a right inverse of the
-stabilized glued operator is then a right inverse of `D_R`
-(`TauCeti.StripSobolev.exists_rightInverse_of_coprod_gluedStabilizer_zero`).
+For surjective pieces no stabilizer is needed: if $`D_1` and $`D_2` themselves have bounded linear
+right inverses $`Q_1` and $`Q_2`, then so does $`D_R` for every sufficiently long neck, of norm at
+most $`4 (\|Q_1\| + \|Q_2\|)`
+({forward}`TauCeti.StripSobolev.exists_forall_ge_exists_rightInverse_jetOperator_gluedCoeff`). This
+is the case of zero stabilizers, whose sections vanish everywhere
+({forward}`TauCeti.StripSobolev.ae_zero_apply_eq_zero`): the first component of a right inverse of
+the stabilized glued operator is then a right inverse of $`D_R`
+({forward}`TauCeti.StripSobolev.exists_rightInverse_of_coprod_gluedStabilizer_zero`).
 
 Written in a trivialization along a broken Floer trajectory, the linearized Floer operators
-`∂s + J ∂t + S` along its two cylinders, the first ending and the second starting at the same
-nondegenerate orbit, are operators of this form on the cylinder; along two holomorphic strips
-with boundary on two Lagrangians, broken at a common transverse chord, the linearized
+$`\partial s + J \partial t + S` along its two cylinders, the first ending and the second starting
+at the same nondegenerate orbit, are operators of this form on the cylinder; along two holomorphic
+strips with boundary on two Lagrangians, broken at a common transverse chord, the linearized
 Cauchy–Riemann operators are operators of this form on the strip, with the tangent spaces of the
 Lagrangians as boundary conditions. When the pieces are onto, as for regular trajectories, the
-theorem gives uniformly bounded right inverses for the operators of the glued coefficient field.
-The linearization along the pre-glued map differs from these by an error that is small in
-`L^∞` for long necks. Absorbing it gives the uniformly bounded right inverses that are the linear
-input of the Newton iteration gluing broken trajectories: if `S` is that linearization and
-`Q` the right inverse given here for the glued operator `T`, then
-`‖S Q - id‖ = ‖(S - T) Q‖ ≤ ‖S - T‖ ‖Q‖ ≤ 1 / 2` once the error is small, and
-`ContinuousLinearMap.exists_rightInverse_of_norm_comp_sub_id_le_half` turns `Q` into a right
-inverse of `S` of norm at most `2 ‖Q‖`. When the pieces are not onto, the stabilized version gives
-the same uniform control on the stabilized glued operators, from which the kernel and cokernel of
-`D_R` are compared with those of `D₁` and `D₂`. Every estimate here holds with the same constants
-for every exponent `p`; the Newton iteration itself needs `p > 2`, where `W^{1,p}` sections are
-continuous.
+theorem gives uniformly bounded right inverses for the operators of the glued coefficient field. The
+linearization along the pre-glued map differs from these by an error that is small in $`L^{\infty}`
+for long necks. Absorbing it gives the uniformly bounded right inverses that are the linear input of
+the Newton iteration gluing broken trajectories: if $`S` is that linearization and $`Q` the right
+inverse given here for the glued operator $`T`, then
+$`\|S Q - id\| = \|(S - T) Q\| \le \|S - T\| \|Q\| \le 1 / 2` once the error is small, and
+{name}`ContinuousLinearMap.exists_rightInverse_of_norm_comp_sub_id_le_half` turns $`Q` into a right
+inverse of $`S` of norm at most $`2 \|Q\|`. When the pieces are not onto, the stabilized version
+gives the same uniform control on the stabilized glued operators, from which the kernel and cokernel
+of $`D_R` are compared with those of $`D_1` and $`D_2`. Every estimate here holds with the same
+constants for every exponent $`p`; the Newton iteration itself needs $`p > 2`, where $`W^{1,p}`
+sections are continuous.
 
-* **Translation.** Translation in `s` commutes with first-order operators, the coefficient field
-  being translated too (`TauCeti.StripSobolev.translateLp_jetOperator`), so a right inverse of
-  the stabilized operator of `(M, ι)` translates to a right inverse of the stabilized operator of
-  the translated data, of the same norm
-  (`TauCeti.StripSobolev.exists_rightInverse_coprod_jetOperator_comp_add`).
-* **Splicing.** Cut `η ∈ Lᵖ` into its parts `η₁` and `η₂` on `s < 0` and `s ≥ 0`, solve
-  `D₁ ξ₁ + ι₁ σ₁ = η₁(· - R)` and `D₂ ξ₂ + ι₂ σ₂ = η₂(· + R)`, translate the solutions back to the
-  two ends of the neck and multiply them by the cutoffs `β₁ = TauCeti.neckCutoff (-(2 / R))` and
-  `β₂ = TauCeti.neckCutoff (2 / R)`, equal to `1` on the two half-lines and vanishing beyond
-  `± R / 2` (`TauCeti.StripSobolev.cutoffL`). Once `R ≥ T`, the translated stabilizers are
-  supported where the cutoffs are `1`, so the cutoffs do not affect them. For the spliced inverse
-  `Q₀ η = (β₁ ξ₁(· + R) + β₂ ξ₂(· - R), σ₁, σ₂)`, the error of the stabilized glued operator
-  applied to `Q₀ η`, minus `η`, is the sum over the two pieces of
-  `βᵢ (M_R - Mᵢ(· ± R)) ξᵢ + βᵢ' M_R (0, ξᵢ, 0)`. The second term is small because
-  `|βᵢ'| = O(1 / R)`, the first because on the support of `βᵢ` the coefficient `M_R` and the
-  translate of `Mᵢ` differ only where both are close to `M`. So the composite is within `1 / 2` of
-  the identity for large `R`, and its Neumann series corrects `Q₀` to an exact right inverse
-  (`ContinuousLinearMap.exists_rightInverse_of_norm_comp_sub_id_lt`).
+* *Translation.* Translation in $`s` commutes with first-order operators, the coefficient field
+  being translated too ({forward}`TauCeti.StripSobolev.translateLp_jetOperator`), so a right inverse
+  of the stabilized operator of $`(M, \iota)` translates to a right inverse of the stabilized
+  operator of the translated data, of the same norm
+  ({forward}`TauCeti.StripSobolev.exists_rightInverse_coprod_jetOperator_comp_add`).
+* *Splicing.* Cut $`\eta \in L^p` into its parts $`\eta_1` and $`\eta_2` on $`s < 0` and $`s \ge 0`,
+  solve $`D_1 \xi_1 + \iota_1 \sigma_1 = \eta_1(\cdot - R)` and
+  $`D_2 \xi_2 + \iota_2 \sigma_2 = \eta_2(\cdot + R)`, translate the solutions back to the two ends
+  of the neck and multiply them by the cutoffs {forward_lean}`β₁ = TauCeti.neckCutoff (-(2 / R))`
+  and {forward_lean}`β₂ = TauCeti.neckCutoff (2 / R)`, equal to $`1` on the two half-lines and
+  vanishing beyond $`\pm R / 2` ({name}`TauCeti.StripSobolev.cutoffL`). Once $`R \ge T`, the
+  translated stabilizers are supported where the cutoffs are $`1`, so the cutoffs do not affect
+  them. For the spliced inverse
+  $`Q_0 \eta = (\beta_1 \xi_1(\cdot + R) + \beta_2 \xi_2(\cdot - R), \sigma_1, \sigma_2)`, the error
+  of the stabilized glued operator applied to $`Q_0 \eta`, minus $`\eta`, is the sum over the two
+  pieces of $`\beta_i (M_R - M_i(\cdot \pm R)) \xi_i + \beta_i' M_R (0, \xi_i, 0)`. The second term
+  is small because $`|\beta_i'| = O(1 / R)`, the first because on the support of $`\beta_i` the
+  coefficient $`M_R` and the translate of $`M_i` differ only where both are close to $`M`. So the
+  composite is within $`1 / 2` of the identity for large $`R`, and its Neumann series corrects
+  $`Q_0` to an exact right inverse
+  ({name}`ContinuousLinearMap.exists_rightInverse_of_norm_comp_sub_id_lt`).
 
 This is the two-dimensional version of
-`TauCeti.WeakDerivStep.exists_forall_ge_exists_rightInverse_trajectoryOperator_gluedCoeff`, which
-glues trajectory operators on the line, and it uses the same glued coefficient and cutoffs.
+{name (scope := "TauCeti.Analysis.ODE.TrajectoryOperator.Gluing")}`TauCeti.WeakDerivStep.exists_forall_ge_exists_rightInverse_trajectoryOperator_gluedCoeff`,
+which glues trajectory operators on the line, and it uses the same glued coefficient and cutoffs.
 
-**Cut-offs beyond the neck.** Translating the cut-off of an `Lᵖ` section to a set is cutting off
-its translate to the translated set
-(`TauCeti.StripSobolev.translateLp_indicatorMultiplication`), and the parts on
-`s ≥ R` and on `s ≤ -R` of the sections of a finite-dimensional space of `Lᵖ` sections, `p < ∞`,
-are uniformly small for large `R`
-(`TauCeti.StripSobolev.eventually_forall_norm_indicatorMultiplication_le`). These control the
-tails of kernel elements of the pieces beyond the neck when comparing kernels of glued operators.
+*Cut-offs beyond the neck.* Translating the cut-off of an $`L^p` section to a set is cutting off its
+translate to the translated set
+({forward}`TauCeti.StripSobolev.translateLp_indicatorMultiplication`), and the parts on $`s \ge R`
+and on $`s \le -R` of the sections of a finite-dimensional space of $`L^p` sections, $`p < \infty`,
+are uniformly small for large $`R`
+({forward}`TauCeti.StripSobolev.eventually_forall_norm_indicatorMultiplication_le`). These control
+the tails of kernel elements of the pieces beyond the neck when comparing kernels of glued
+operators.
 
-**Perturbing the pieces.** Gluing is uniformly Lipschitz in the pieces: if `M₁'` and `M₂'` are
-almost everywhere within `δ` of `M₁` and `M₂`, then so are the glued fields, and the glued
-operators differ by at most `δ` in operator norm, for every neck length
-(`TauCeti.CylinderSobolev.ae_norm_uncurry_gluedCoeff_sub_le`,
-`TauCeti.CylinderSobolev.norm_jetOperator_uncurry_gluedCoeff_sub_le`). The perturbed fields need
-not have matching ends.
+*Perturbing the pieces.* Gluing is uniformly Lipschitz in the pieces: if $`M_1'` and $`M_2'` are
+almost everywhere within $`\delta` of $`M_1` and $`M_2`, then so are the glued fields, and the glued
+operators differ by at most $`\delta` in operator norm, for every neck length
+({forward}`TauCeti.CylinderSobolev.ae_norm_uncurry_gluedCoeff_sub_le`,
+{forward}`TauCeti.CylinderSobolev.norm_jetOperator_uncurry_gluedCoeff_sub_le`). The perturbed fields
+need not have matching ends.
 
 ## References
 
-* A. Floer, *The unregularized gradient flow of the symplectic action*, Comm. Pure Appl. Math. 41
+* A. Floer, _The unregularized gradient flow of the symplectic action_, Comm. Pure Appl. Math. 41
   (1988), 775–813, on the gluing of Floer trajectories.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 3, on gluing and the uniformly bounded right inverses of the glued
   linearized operators.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Chapter 10
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Chapter 10
   (gluing: pregluing, uniformly bounded right inverses and Newton iteration), and Section 3.1
   (stabilizing a Fredholm operator by a finite-dimensional space complementing its range).
 -/
@@ -148,15 +164,16 @@ variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   [NormedAddCommGroup S₂] [NormedSpace ℝ S₂] {p : ℝ≥0∞} [Fact (1 ≤ p)]
   {S : Submodule ℝ (ℝ × ℝ → V)} [HasLpJets p S]
 
-/-! ### Translation in the `s` direction -/
+/-! ### Translation in the $`s` direction -/
 
 section Translation
 
 variable [IsTranslationInvariant S]
 
-/-- **Translation commutes with first-order operators.** Translating `D_M f` by `a` in the `s`
-direction gives the operator of the translated coefficient field `M (· + a, ·)` applied to the
-translate of `f`; for a coefficient field that is not essentially bounded both operators are `0`. -/
+/-- *Translation commutes with first-order operators.* Translating $`D_M f` by {lean}`a` in the $`s`
+direction gives the operator of the translated coefficient field $`M (\cdot + a, \cdot)` applied to
+the translate of {lean}`f`; for a coefficient field that is not essentially bounded both operators
+are $`0`. -/
 theorem translateLp_jetOperator {M : ℝ × ℝ → V × V × V →L[ℝ] W} (a : ℝ)
     (f : Lp (V × V × V) p stripMeasure) :
     translateLp a (jetOperator p stripMeasure M f) =
@@ -181,11 +198,13 @@ theorem translateLp_jetOperator {M : ℝ × ℝ → V × V × V →L[ℝ] W} (a 
   simp only [Function.comp_apply] at h₄
   rw [h₁, h₂, h₃, h₄]
 
-/-- **Right inverses of stabilized operators translate.** Let `ι : U →L[ℝ] Lᵖ` be a bounded linear
-map, such as the inclusion of a space of sections complementing the range of `D_M`. If the
-stabilized operator `(ξ, σ) ↦ D_M ξ + ι σ` on `jetClosure p S × U` has a bounded linear right
-inverse `Q`, then so does the stabilized operator `(ξ, σ) ↦ D_{M(· + a, ·)} ξ + (ι σ)(· + a, ·)` of
-the translated data, with norm at most `‖Q‖`: it is `Q` conjugated by the translations by `a`. -/
+/-- *Right inverses of stabilized operators translate.* Let $`\iota : U \to L^p` be a bounded linear
+map, such as the inclusion of a space of sections complementing the range of $`D_M`. If the
+stabilized operator $`(\xi, \sigma) \mapsto D_M \xi + \iota \sigma` on {lean}`jetClosure p S × U`
+has a bounded linear right inverse {lean}`Q`, then so does the stabilized operator
+$`(\xi, \sigma) \mapsto D_{M(\cdot + a, \cdot)} \xi + (\iota \sigma)(\cdot + a, \cdot)` of the
+translated data, with norm at most $`\|Q\|`: it is {lean}`Q` conjugated by the translations by
+{lean}`a`. -/
 theorem exists_rightInverse_coprod_jetOperator_comp_add {U : Type*} [NormedAddCommGroup U]
     [NormedSpace ℝ U] {M : ℝ × ℝ → V × V × V →L[ℝ] W}
     {ι : U →L[ℝ] Lp W p stripMeasure} {Q : Lp W p stripMeasure →L[ℝ] jetClosure p S × U}
@@ -217,10 +236,11 @@ theorem exists_rightInverse_coprod_jetOperator_comp_add {U : Type*} [NormedAddCo
       Prod.norm_def, Prod.map_fst, Prod.map_snd, LinearIsometryEquiv.norm_map,
       ContinuousLinearMap.id_apply]
 
-/-- **Right inverses translate.** If the operator of the coefficient field `M` has a bounded
-linear right inverse `Q` on `W^{1,p}`, then so does the operator of the translated coefficient
-field `M (· + a, ·)`, with norm at most `‖Q‖`: it is `Q` conjugated by the translation by `a`.
-This is the case of the zero stabilizer in `exists_rightInverse_coprod_jetOperator_comp_add`. -/
+/-- *Right inverses translate.* If the operator of the coefficient field {lean}`M` has a bounded
+linear right inverse {lean}`Q` on $`W^{1,p}`, then so does the operator of the translated
+coefficient field $`M (\cdot + a, \cdot)`, with norm at most $`\|Q\|`: it is {lean}`Q` conjugated by
+the translation by {lean}`a`. This is the case of the zero stabilizer in
+{name}`exists_rightInverse_coprod_jetOperator_comp_add`. -/
 theorem exists_rightInverse_jetOperator_comp_add {M : ℝ × ℝ → V × V × V →L[ℝ] W}
     {Q : Lp W p stripMeasure →L[ℝ] jetClosure p S}
     (hQ : ((jetOperator p stripMeasure M).comp (jetClosure p S).subtypeL).comp Q =
@@ -242,10 +262,11 @@ variable [IsCutoffInvariant S]
 
 /-! ### The error of one spliced piece -/
 
-/-- **The error of a cutoff.** Let `x ∈ W^{1,p}`, let `N` be a coefficient field and let `ζ` be
-`β(s) D_N x` for a cutoff `β`. If `‖G‖ ≤ B` and `|β'| ≤ d`, and `G` is within `ε` of `N` wherever
-`β ≠ 0`, then `D_G (β x)` is within `(ε + d B) ‖x‖` of `ζ`: the two differ by `β (G - N) x` and by
-the term `β' G (0, x, 0)` of the derivative of the cutoff. -/
+/-- *The error of a cutoff.* Let $`x \in W^{1,p}`, let {lean}`N` be a coefficient field and let
+{lean}`ζ` be $`\beta(s) D_N x` for a cutoff {lean}`β`. If $`\|G\| \le B` and $`|\beta'| \le d`, and
+{lean}`G` is within {lean}`ε` of {lean}`N` wherever $`\beta \ne 0`, then $`D_G(\beta x)` is within
+$`(\varepsilon + d B) \|x\|` of {lean}`ζ`: the two differ by $`\beta (G - N) x` and by the term
+$`\beta' G (0, x, 0)` of the derivative of the cutoff. -/
 theorem norm_jetOperator_cutoffL_sub_le {G N : ℝ × ℝ → V × V × V →L[ℝ] W}
     (hG : MemLp G ∞ stripMeasure) (hN : MemLp N ∞ stripMeasure) {β : ℝ → ℝ}
     (hβ : ContDiff ℝ 2 β) (hβ1 : ∀ s, |β s| ≤ 1) (hβ'1 : ∀ s, |deriv β s| ≤ 1) {B d ε : ℝ}
@@ -288,11 +309,12 @@ theorem norm_jetOperator_cutoffL_sub_le {G N : ℝ × ℝ → V × V × V →L[�
             (norm_nonneg _) hd0
       _ = d * B * ‖v‖ := by ring
 
-/-- The error of one piece of the spliced inverse: let `Q` be a right inverse of the stabilized
-operator `(ξ, σ) ↦ D_N ξ + ι σ` whose sections `ι σ` vanish off `A`, and let `β` be a cutoff equal
-to `1` on `A`. Then `(x, σ) = Q (𝟙_A η)` satisfies
-`‖D_G (β x) + ι σ - 𝟙_A η‖ ≤ (ε + d B) ‖Q‖ ‖η‖` under the hypotheses of
-`norm_jetOperator_cutoffL_sub_le`. -/
+/-- The error of one piece of the spliced inverse: let {lean}`Q` be a right inverse of the
+stabilized operator $`(\xi, \sigma) \mapsto D_N \xi + \iota \sigma` whose sections $`\iota \sigma`
+vanish off {lean}`A`, and let {lean}`β` be a cutoff equal to $`1` on {lean}`A`. Then
+$`(x, \sigma) = Q(𝟙_A \eta)` satisfies
+$`\|D_G (\beta x) + \iota \sigma - 𝟙_A \eta\| \le (\varepsilon + d B) \|Q\| \|\eta\|` under the
+hypotheses of {name}`norm_jetOperator_cutoffL_sub_le`. -/
 private theorem norm_jetOperator_cutoffL_add_sub_le {U : Type*} [NormedAddCommGroup U]
     [NormedSpace ℝ U] {G N : ℝ × ℝ → V × V × V →L[ℝ] W}
     (hG : MemLp G ∞ stripMeasure) (hN : MemLp N ∞ stripMeasure) {β : ℝ → ℝ}
@@ -337,7 +359,7 @@ private theorem norm_jetOperator_cutoffL_add_sub_le {U : Type*} [NormedAddCommGr
 
 /-! ### The glued coefficient field -/
 
-/-- On `s < 0` the glued coefficient field is `M₁` translated by `R`. -/
+/-- On $`s < 0` the glued coefficient field is {lean}`M₁` translated by {lean}`R`. -/
 theorem uncurry_gluedCoeff_of_neg (M₁ M₂ : ℝ × ℝ → V × V × V →L[ℝ] W) (R : ℝ)
     {z : ℝ × ℝ} (hz : z.1 < 0) :
     Function.uncurry (gluedCoeff (Function.curry M₁) (Function.curry M₂) R) z =
@@ -346,7 +368,7 @@ theorem uncurry_gluedCoeff_of_neg (M₁ M₂ : ℝ × ℝ → V × V × V →L[�
   congr 1
   simp
 
-/-- On `s ≥ 0` the glued coefficient field is `M₂` translated by `-R`. -/
+/-- On $`s \ge 0` the glued coefficient field is {lean}`M₂` translated by $`-R`. -/
 theorem uncurry_gluedCoeff_of_nonneg (M₁ M₂ : ℝ × ℝ → V × V × V →L[ℝ] W) (R : ℝ)
     {z : ℝ × ℝ} (hz : 0 ≤ z.1) :
     Function.uncurry (gluedCoeff (Function.curry M₁) (Function.curry M₂) R) z =
@@ -355,8 +377,8 @@ theorem uncurry_gluedCoeff_of_nonneg (M₁ M₂ : ℝ × ℝ → V × V × V →
   congr 1
   simp
 
-/-- The glued coefficient field is `M₁` translated by `R` on `s < 0` plus `M₂` translated by `-R`
-on `s ≥ 0`. -/
+/-- The glued coefficient field is {lean}`M₁` translated by {lean}`R` on $`s < 0` plus {lean}`M₂`
+translated by $`-R` on $`s \ge 0`. -/
 theorem uncurry_gluedCoeff_eq_indicator_add_indicator {X : Type*} [AddZeroClass X]
     (M₁ M₂ : ℝ × ℝ → X) (R : ℝ) :
     Function.uncurry (gluedCoeff (Function.curry M₁) (Function.curry M₂) R) =
@@ -406,9 +428,9 @@ theorem memLp_uncurry_gluedCoeff {M₁ M₂ : ℝ × ℝ → V × V × V →L[�
 
 /-! ### The error on the neck -/
 
-/-- On the support of the left cutoff `TauCeti.neckCutoff (-(2 / R))`, the glued coefficient field
-is within `2 ε` of `M₁(· + R, ·)`: they agree on `s < 0`, and on `[0, R / 2)` both are close to
-`M`. -/
+/-- On the support of the left cutoff {lean}`TauCeti.neckCutoff (-(2 / R))`, the glued coefficient
+field is within $`2 \varepsilon` of $`M_1(\cdot + R, \cdot)`: they agree on $`s < 0`, and on
+$`[0, R / 2)` both are close to {lean}`M`. -/
 theorem ae_norm_uncurry_gluedCoeff_sub_le_left {M₁ M₂ : ℝ × ℝ → V × V × V →L[ℝ] W}
     {M : ℝ → V × V × V →L[ℝ] W} {ε T₁ T₂ R : ℝ}
     (hT₁ : ∀ s ≥ T₁, ∀ t ∈ Icc (0 : ℝ) 1, dist (M t) (M₁ (s, t)) < ε)
@@ -431,9 +453,9 @@ theorem ae_norm_uncurry_gluedCoeff_sub_le_left {M₁ M₂ : ℝ × ℝ → V × 
   linarith [dist_triangle_left (M₂ (z.1 + -R, z.2)) (M₁ (z.1 + R, z.2)) (M z.2),
     hT₂ (z.1 + -R) (by linarith) _ hz.2, hT₁ (z.1 + R) (by linarith) _ hz.2]
 
-/-- On the support of the right cutoff `TauCeti.neckCutoff (2 / R)`, the glued coefficient field is
-within `2 ε` of `M₂(· - R, ·)`: they agree on `s ≥ 0`, and on `(-R / 2, 0)` both are close to
-`M`. -/
+/-- On the support of the right cutoff {lean}`TauCeti.neckCutoff (2 / R)`, the glued coefficient
+field is within $`2 \varepsilon` of $`M_2(\cdot - R, \cdot)`: they agree on $`s \ge 0`, and on
+$`(-R / 2, 0)` both are close to {lean}`M`. -/
 theorem ae_norm_uncurry_gluedCoeff_sub_le_right {M₁ M₂ : ℝ × ℝ → V × V × V →L[ℝ] W}
     {M : ℝ → V × V × V →L[ℝ] W} {ε T₁ T₂ R : ℝ}
     (hT₁ : ∀ s ≥ T₁, ∀ t ∈ Icc (0 : ℝ) 1, dist (M t) (M₁ (s, t)) < ε)
@@ -458,9 +480,9 @@ theorem ae_norm_uncurry_gluedCoeff_sub_le_right {M₁ M₂ : ℝ × ℝ → V ×
 
 /-! ### Perturbing the pieces -/
 
-/-- If the coefficient fields `M₁'` and `M₂'` are almost everywhere within `δ` of `M₁` and `M₂`,
-then for every neck length the glued field of `M₁'` and `M₂'` is almost everywhere within `δ` of
-the glued field of `M₁` and `M₂`. -/
+/-- If the coefficient fields {lean}`M₁'` and {lean}`M₂'` are almost everywhere within {lean}`δ` of
+{lean}`M₁` and {lean}`M₂`, then for every neck length the glued field of {lean}`M₁'` and {lean}`M₂'`
+is almost everywhere within {lean}`δ` of the glued field of {lean}`M₁` and {lean}`M₂`. -/
 theorem ae_norm_uncurry_gluedCoeff_sub_le {M₁ M₂ M₁' M₂' : ℝ × ℝ → V × V × V →L[ℝ] W} {δ : ℝ}
     (h₁ : ∀ᵐ z ∂stripMeasure, ‖M₁' z - M₁ z‖ ≤ δ) (h₂ : ∀ᵐ z ∂stripMeasure, ‖M₂' z - M₂ z‖ ≤ δ)
     (R : ℝ) :
@@ -474,10 +496,10 @@ theorem ae_norm_uncurry_gluedCoeff_sub_le {M₁ M₂ M₁' M₂' : ℝ × ℝ �
   · rwa [uncurry_gluedCoeff_of_neg _ _ _ h, uncurry_gluedCoeff_of_neg _ _ _ h]
   · rwa [uncurry_gluedCoeff_of_nonneg _ _ _ h, uncurry_gluedCoeff_of_nonneg _ _ _ h]
 
-/-- **Gluing is uniformly Lipschitz in the pieces.** If the coefficient fields `M₁'` and `M₂'`
-differ from `M₁` and `M₂` by measurable fields bounded by `δ` almost everywhere, then for every
-neck length the first-order operators of the two glued fields differ by at most `δ` in operator
-norm. None of the fields needs to be essentially bounded. -/
+/-- *Gluing is uniformly Lipschitz in the pieces.* If the coefficient fields {lean}`M₁'` and
+{lean}`M₂'` differ from {lean}`M₁` and {lean}`M₂` by measurable fields bounded by {lean}`δ` almost
+everywhere, then for every neck length the first-order operators of the two glued fields differ by
+at most {lean}`δ` in operator norm. None of the fields needs to be essentially bounded. -/
 theorem norm_jetOperator_uncurry_gluedCoeff_sub_le {M₁ M₂ M₁' M₂' : ℝ × ℝ → V × V × V →L[ℝ] W}
     (hD₁ : AEStronglyMeasurable (M₁' - M₁) stripMeasure)
     (hD₂ : AEStronglyMeasurable (M₂' - M₂) stripMeasure) {δ : ℝ} (hδ : 0 ≤ δ)
@@ -503,9 +525,9 @@ theorem norm_jetOperator_uncurry_gluedCoeff_sub_le {M₁ M₂ M₁' M₂' : ℝ 
 
 /-! ### The spliced right inverse -/
 
-/-- The norm of a spliced inverse: if `βᵢ` multiply norms by at most `2` and `χᵢ` do not increase
-them, then `η ↦ (β₁ x₁ + β₂ x₂, σ₁, σ₂)`, where `(xᵢ, σᵢ) = Qᵢ (χᵢ η)`, has norm at most
-`2 (‖Q₁‖ + ‖Q₂‖)`. -/
+/-- The norm of a spliced inverse: if $`\beta_i` multiply norms by at most $`2` and $`\chi_i` do not
+increase them, then $`\eta \mapsto (\beta_1 x_1 + \beta_2 x_2, \sigma_1, \sigma_2)`, where
+$`(x_i, \sigma_i) = Q_i(\chi_i \eta)`, has norm at most $`2 (\|Q_1\| + \|Q_2\|)`. -/
 private theorem norm_splice_le {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] {β₁ β₂ : E →L[ℝ] E} (hβ₁ : ∀ x, ‖β₁ x‖ ≤ 2 * ‖x‖)
     (hβ₂ : ∀ x, ‖β₂ x‖ ≤ 2 * ‖x‖) {χ₁ χ₂ : F →L[ℝ] F} (hχ₁ : ∀ η, ‖χ₁ η‖ ≤ ‖η‖)
@@ -531,13 +553,16 @@ private theorem norm_splice_le {E F : Type*} [NormedAddCommGroup E] [NormedSpace
     (norm_snd_le _).trans (hQ₁.trans (by linarith)),
     (norm_snd_le _).trans (hQ₂.trans (by linarith))⟩
 
-/-- **The spliced inverse.** Let `G` be glued from `N₁` on `s < 0` and `N₂` on `s ≥ 0`, in the
-sense that `G` is within `ε` of `Nᵢ` on the support of the cutoff `βᵢ`, let the sections `ι₁ σ₁`
-vanish on `s ≥ 0` and the sections `ι₂ σ₂` on `s < 0`, and let `Qᵢ` be right inverses of the
-stabilized operators `(ξ, σ) ↦ D_{Nᵢ} ξ + ιᵢ σ`. Write `(xᵢ, σᵢ) = Qᵢ (𝟙ᵢ η)` for the cut-offs
-`𝟙₁ η = 𝟙_{s < 0} η` and `𝟙₂ η = 𝟙_{s ≥ 0} η`. Then `Q₀ η = (β₁ x₁ + β₂ x₂, σ₁, σ₂)` has norm at
-most `2 (‖Q₁‖ + ‖Q₂‖)`, and the stabilized operator `(ξ, σ₁, σ₂) ↦ D_G ξ + ι₁ σ₁ + ι₂ σ₂` composed
-with `Q₀` is within `(ε + 2 L B / R) (‖Q₁‖ + ‖Q₂‖)` of the identity. -/
+/-- *The spliced inverse.* Let {lean}`G` be glued from {lean}`N₁` on $`s < 0` and {lean}`N₂` on
+$`s \ge 0`, in the sense that {lean}`G` is within {lean}`ε` of $`N_i` on the support of the cutoff
+$`\beta_i`, let the sections $`\iota_1 \sigma_1` vanish on $`s \ge 0` and the sections
+$`\iota_2 \sigma_2` on $`s < 0`, and let $`Q_i` be right inverses of the stabilized operators
+$`(\xi, \sigma) \mapsto D_{N_i} \xi + \iota_i \sigma`. Write $`(x_i, \sigma_i) = Q_i(𝟙_i \eta)` for
+the cut-offs $`𝟙_1 \eta = 𝟙_{s < 0} \eta` and $`𝟙_2 \eta = 𝟙_{s \ge 0} \eta`. Then
+$`Q_0 \eta = (\beta_1 x_1 + \beta_2 x_2, \sigma_1, \sigma_2)` has norm at most
+$`2 (\|Q_1\| + \|Q_2\|)`, and the stabilized operator
+$`(\xi, \sigma_1, \sigma_2) \mapsto D_G \xi + \iota_1 \sigma_1 + \iota_2 \sigma_2` composed with
+$`Q_0` is within $`(\varepsilon + 2 L B / R) (\|Q_1\| + \|Q_2\|)` of the identity. -/
 private theorem exists_splicedInverse {G N₁ N₂ : ℝ × ℝ → V × V × V →L[ℝ] W}
     (hG : MemLp G ∞ stripMeasure) (hN₁ : MemLp N₁ ∞ stripMeasure)
     (hN₂ : MemLp N₂ ∞ stripMeasure) {B ε L R : ℝ} (hB : ∀ᵐ z ∂stripMeasure, ‖G z‖ ≤ B)
@@ -610,16 +635,17 @@ private theorem exists_splicedInverse {G N₁ N₂ : ℝ × ℝ → V × V × V 
 
 /-! ### The stabilizers of the glued operator -/
 
-/-- **The stabilizers of the glued operator.** For stabilizers `ι₁ : S₁ → Lᵖ` and `ι₂ : S₂ → Lᵖ` of
-the operators of two coefficient fields `M₁` and `M₂`, the map
-`j_R (σ₁, σ₂) = (ι₁ σ₁)(· + R, ·) + (ι₂ σ₂)(· - R, ·)` translates them to the two ends of the neck
-of length `2 R`, where `TauCeti.gluedCoeff` places `M₁` and `M₂`. -/
+/-- *The stabilizers of the glued operator.* For stabilizers $`\iota_1 : S_1 \to L^p` and
+$`\iota_2 : S_2 \to L^p` of the operators of two coefficient fields $`M_1` and $`M_2`, the map
+$`j_R (\sigma_1, \sigma_2) = (\iota_1 \sigma_1)(\cdot + R, \cdot) + (\iota_2 \sigma_2)(\cdot - R, \cdot)`
+translates them to the two ends of the neck of length $`2 R`, where {name}`TauCeti.gluedCoeff`
+places $`M_1` and $`M_2`. -/
 def gluedStabilizer (ι₁ : S₁ →L[ℝ] Lp W p stripMeasure) (ι₂ : S₂ →L[ℝ] Lp W p stripMeasure)
     (R : ℝ) : S₁ × S₂ →L[ℝ] Lp W p stripMeasure :=
   ((translateLp (E := W) (p := p) R).toContinuousLinearEquiv.toContinuousLinearMap.comp ι₁).coprod
     ((translateLp (E := W) (p := p) (-R)).toContinuousLinearEquiv.toContinuousLinearMap.comp ι₂)
 
-/-- `TauCeti.StripSobolev.gluedStabilizer` is the sum of the translates of the two
+/-- {name}`TauCeti.StripSobolev.gluedStabilizer` is the sum of the translates of the two
 stabilizers. -/
 theorem gluedStabilizer_def (ι₁ : S₁ →L[ℝ] Lp W p stripMeasure)
     (ι₂ : S₂ →L[ℝ] Lp W p stripMeasure) (R : ℝ) :
@@ -630,7 +656,8 @@ theorem gluedStabilizer_def (ι₁ : S₁ →L[ℝ] Lp W p stripMeasure)
           ι₂) :=
   (rfl)
 
-/-- The glued stabilizer of `(σ₁, σ₂)` is `(ι₁ σ₁)(· + R, ·) + (ι₂ σ₂)(· - R, ·)`. -/
+/-- The glued stabilizer of $`(\sigma_1, \sigma_2)` is
+$`(\iota_1 \sigma_1)(\cdot + R, \cdot) + (\iota_2 \sigma_2)(\cdot - R, \cdot)`. -/
 @[simp]
 theorem gluedStabilizer_apply (ι₁ : S₁ →L[ℝ] Lp W p stripMeasure)
     (ι₂ : S₂ →L[ℝ] Lp W p stripMeasure) (R : ℝ) (σ : S₁ × S₂) :
@@ -644,18 +671,19 @@ theorem gluedStabilizer_zero (R : ℝ) :
       0 := by
   ext <;> simp
 
-/-- The sections of the zero stabilizer vanish, so it satisfies every support condition. This
-holds for any measure `μ` on `ℝ × ℝ`, such as `stripMeasure` or the restriction of the Lebesgue
-measure to a domain of the plane. -/
+/-- The sections of the zero stabilizer vanish, so it satisfies every support condition. This holds
+for any measure {lean}`μ` on $`\mathbb{R} \times \mathbb{R}`, such as {name}`stripMeasure` or the
+restriction of the Lebesgue measure to a domain of the plane. -/
 theorem ae_zero_apply_eq_zero {U : Type*} [NormedAddCommGroup U] [NormedSpace ℝ U]
     {μ : Measure (ℝ × ℝ)} {P : ℝ × ℝ → Prop} (σ : U) :
     ∀ᵐ z ∂μ, P z → (0 : U →L[ℝ] Lp W p μ) σ z = 0 :=
   (Lp.coeFn_zero W p μ).mono fun z hz _ ↦ by
     rw [zero_apply]; exact hz
 
-/-- **Dropping zero stabilizers.** If `A` stabilized by the glued stabilizer of the zero
-stabilizers on the zero space has a right inverse `Q` of norm at most `c (‖(Q₁, 0)‖ + ‖(Q₂, 0)‖)`,
-then the first component of `Q` is a right inverse of `A` of norm at most `c (‖Q₁‖ + ‖Q₂‖)`. -/
+/-- *Dropping zero stabilizers.* If {lean}`A` stabilized by the glued stabilizer of the zero
+stabilizers on the zero space has a right inverse $`Q` of norm at most
+$`c (\|(Q_1, 0)\| + \|(Q_2, 0)\|)`, then the first component of $`Q` is a right inverse of {lean}`A`
+of norm at most $`c (\|Q_1\| + \|Q_2\|)`. -/
 theorem exists_rightInverse_of_coprod_gluedStabilizer_zero {X Y : Type*} [NormedAddCommGroup X]
     [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y] {A : X →L[ℝ] Lp W p stripMeasure}
     {R c : ℝ} {Q₁ Q₂ : Lp W p stripMeasure →L[ℝ] Y}
@@ -671,8 +699,8 @@ theorem exists_rightInverse_of_coprod_gluedStabilizer_zero {X Y : Type*} [Normed
   · rw [← Q₁.opNorm_prod_zero (G := Unit), ← Q₂.opNorm_prod_zero (G := Unit)]
     exact Q.opNorm_fst_comp_le.trans hQn
 
-/-- If the sections `ι σ` vanish for `s > T`, then their translates `(ι σ)(· + a, ·)` vanish for
-`s > T - a`. -/
+/-- If the sections {lean}`ι σ` vanish for $`s > T`, then their translates
+$`(\iota \sigma)(\cdot + a, \cdot)` vanish for $`s > T - a`. -/
 theorem ae_translateLp_eq_zero_of_sub_lt {U : Type*} [NormedAddCommGroup U] [NormedSpace ℝ U]
     {ι : U →L[ℝ] Lp W p stripMeasure} {T : ℝ}
     (hι : ∀ σ, ∀ᵐ z ∂stripMeasure, T < z.1 → ι σ z = 0) (a : ℝ) (σ : U) :
@@ -682,8 +710,8 @@ theorem ae_translateLp_eq_zero_of_sub_lt {U : Type*} [NormedAddCommGroup U] [Nor
   rw [h₁]
   exact h₂ (by rw [Prod.fst_add]; linarith)
 
-/-- If the sections `ι σ` vanish for `s < -T`, then their translates `(ι σ)(· + a, ·)` vanish for
-`s < -T - a`. -/
+/-- If the sections {lean}`ι σ` vanish for $`s < -T`, then their translates
+$`(\iota \sigma)(\cdot + a, \cdot)` vanish for $`s < -T - a`. -/
 theorem ae_translateLp_eq_zero_of_lt_neg_sub {U : Type*} [NormedAddCommGroup U]
     [NormedSpace ℝ U] {ι : U →L[ℝ] Lp W p stripMeasure} {T : ℝ}
     (hι : ∀ σ, ∀ᵐ z ∂stripMeasure, z.1 < -T → ι σ z = 0) (a : ℝ) (σ : U) :
@@ -693,9 +721,11 @@ theorem ae_translateLp_eq_zero_of_lt_neg_sub {U : Type*} [NormedAddCommGroup U]
   rw [h₁]
   exact h₂ (by rw [Prod.fst_add]; linarith)
 
-/-- If the sections `ι σ` vanish where a coordinate `f` exceeds `T` and the sections `ι' σ'` where
-it exceeds `T'`, then the sums `(ι + ι') (σ, σ') = ι σ + ι' σ'` vanish where `f > max T T'`. Over
-the strip, `f` is the coordinate `s`; at an end of a surface it is the cylindrical coordinate. -/
+/-- If the sections $`\iota \sigma` vanish where a coordinate {lean}`f` exceeds {lean}`T` and the
+sections $`\iota' \sigma'` where it exceeds {lean}`T'`, then the sums
+$`(\iota + \iota') (\sigma, \sigma') = \iota \sigma + \iota' \sigma'` vanish where
+$`f > \max(T, T')`. Over the strip, {lean}`f` is the coordinate $`s`; at an end of a surface it is
+the cylindrical coordinate. -/
 theorem ae_coprod_apply_eq_zero_of_max_lt {α U U' : Type*} [MeasurableSpace α] {μ : Measure α}
     [NormedAddCommGroup U] [NormedSpace ℝ U] [NormedAddCommGroup U'] [NormedSpace ℝ U']
     {ι : U →L[ℝ] Lp W p μ} {ι' : U' →L[ℝ] Lp W p μ} {f : α → ℝ} {T T' : ℝ}
@@ -706,8 +736,9 @@ theorem ae_coprod_apply_eq_zero_of_max_lt {α U U' : Type*} [MeasurableSpace α]
   rw [ContinuousLinearMap.coprod_apply, hadd, Pi.add_apply, h ((le_max_left T T').trans_lt hz),
     h' ((le_max_right T T').trans_lt hz), add_zero]
 
-/-- If the sections `ι σ` vanish for `s < -T` and the sections `ι' σ'` for `s < -T'`, then the
-sums `(ι + ι') (σ, σ') = ι σ + ι' σ'` vanish for `s < -max T T'`. -/
+/-- If the sections $`\iota \sigma` vanish for $`s < -T` and the sections $`\iota' \sigma'` for
+$`s < -T'`, then the sums $`(\iota + \iota') (\sigma, \sigma') = \iota \sigma + \iota' \sigma'`
+vanish for {forward_lean}`s < -max T T'`. -/
 theorem ae_coprod_apply_eq_zero_of_lt_neg_max {U U' : Type*} [NormedAddCommGroup U]
     [NormedSpace ℝ U] [NormedAddCommGroup U'] [NormedSpace ℝ U']
     {ι : U →L[ℝ] Lp W p stripMeasure} {ι' : U' →L[ℝ] Lp W p stripMeasure} {T T' : ℝ}
@@ -721,8 +752,8 @@ theorem ae_coprod_apply_eq_zero_of_lt_neg_max {U U' : Type*} [NormedAddCommGroup
 
 /-! ### Cut-offs beyond the neck -/
 
-/-- Translating the cut-off of an `Lᵖ` class to `A` by `a` is cutting off its translate to the set
-`B` of the points that `z ↦ z + (a, 0)` maps into `A`. -/
+/-- Translating the cut-off of an $`L^p` class to {lean}`A` by {lean}`a` is cutting off its
+translate to the set {lean}`B` of the points that $`z \mapsto z + (a, 0)` maps into {lean}`A`. -/
 theorem translateLp_indicatorMultiplication {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {A B : Set (ℝ × ℝ)} (hA : MeasurableSet A) (hB : MeasurableSet B) (a : ℝ)
     (hAB : ∀ z, z ∈ B ↔ z + (a, 0) ∈ A) (f : Lp E p stripMeasure) :
@@ -738,9 +769,9 @@ theorem translateLp_indicatorMultiplication {E : Type*} [NormedAddCommGroup E]
   · rw [indicator_of_mem ((hAB z).1 hz), indicator_of_mem hz, h₃]
   · rw [indicator_of_notMem (mt (hAB z).2 hz), indicator_of_notMem hz]
 
-/-- **Uniformly small tails.** For a finite exponent `p`, the parts on `s ≥ R` and on `s ≤ -R` of
-the sections in a finite-dimensional space `K` of `Lᵖ` sections are, for large `R`, at most `θ`
-times the norms of the sections. -/
+/-- *Uniformly small tails.* For a finite exponent {lean}`p`, the parts on $`s \ge R` and on
+$`s \le -R` of the sections in a finite-dimensional space {lean}`K` of $`L^p` sections are, for
+large $`R`, at most {lean}`θ` times the norms of the sections. -/
 theorem eventually_forall_norm_indicatorMultiplication_le {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] (hp : p ≠ ∞) (K : Submodule ℝ (Lp E p stripMeasure)) [FiniteDimensional ℝ K]
     {θ : ℝ}
@@ -762,9 +793,9 @@ theorem eventually_forall_norm_indicatorMultiplication_le {E : Type*} [NormedAdd
     simp only [mem_ofPred_eq] at this
     linarith
 
-/-- The arithmetic of the gluing estimate: with `ε = 1 / (8 (K + 1))` and a neck parameter
-`R ≥ 8 L B (K + 1)`, the error `(2 ε + 2 L B / R) x` of the spliced inverse is at most `1 / 2`
-whenever `x ≤ K`. -/
+/-- The arithmetic of the gluing estimate: with $`\varepsilon = 1 / (8 (K + 1))` and a neck
+parameter $`R \ge 8 L B (K + 1)`, the error $`(2 \varepsilon + 2 L B / R) x` of the spliced inverse
+is at most $`1 / 2` whenever $`x \le K`. -/
 private theorem gluing_error_le_half {K L B ε R x : ℝ} (hK0 : 0 ≤ K) (hL0 : 0 ≤ L) (hB0 : 0 ≤ B)
     (hε : ε = 1 / (8 * (K + 1))) (hR : 0 < R) (hRL : 8 * L * B * (K + 1) ≤ R) (hx : x ≤ K) :
     (2 * ε + 2 / R * L * B) * x ≤ 1 / 2 := by
@@ -782,20 +813,22 @@ private theorem gluing_error_le_half {K L B ε R x : ℝ} (hK0 : 0 ≤ K) (hL0 :
 
 variable [CompleteSpace W] [IsTranslationInvariant S]
 
-/-- **Gluing stabilized first-order operators.** Let `S` be a space of sections over the strip
-invariant under translations and cutoffs in `s`, such as the test sections of the strip with
-boundary conditions or those of the cylinder. Let `M₁` and `M₂` be essentially bounded coefficient
-fields of first-order operators `D₁` and `D₂` from `jetClosure p S`, a Sobolev space `W^{1,p}`, to
-`Lᵖ`, with `M₁(s, t) → M(t)` as `s → +∞` and `M₂(s, t) → M(t)` as `s → -∞`, uniformly in
-`t ∈ [0, 1]`.
-Let `ι₁ : S₁ → Lᵖ` and `ι₂ : S₂ → Lᵖ` be bounded linear maps whose sections `ι₁ σ₁` vanish for
-`s > T` and `ι₂ σ₂` for `s < -T`, and suppose that the stabilized operators
-`(ξ, σ) ↦ Dᵢ ξ + ιᵢ σ` have bounded linear right inverses `Q₁` and `Q₂`. Then for every
-sufficiently large `R`, the stabilized operator `(ξ, σ₁, σ₂) ↦ D_R ξ + j_R (σ₁, σ₂)` of the glued
-coefficient field `M_R(s, t)`, equal to `M₁(s + R, t)` for `s < 0` and to `M₂(s - R, t)` for
-`s ≥ 0` (neck length `2 R`), with the stabilizers
-`j_R (σ₁, σ₂) = (ι₁ σ₁)(· + R, ·) + (ι₂ σ₂)(· - R, ·)` (`gluedStabilizer`), has a bounded linear
-right inverse of norm at most `4 (‖Q₁‖ + ‖Q₂‖)`. -/
+/-- *Gluing stabilized first-order operators.* Let {lean}`S` be a space of sections over the strip
+invariant under translations and cutoffs in $`s`, such as the test sections of the strip with
+boundary conditions or those of the cylinder. Let {lean}`M₁` and {lean}`M₂` be essentially bounded
+coefficient fields of first-order operators $`D_1` and $`D_2` from {lean}`jetClosure p S`, a Sobolev
+space $`W^{1,p}`, to $`L^p`, with $`M_1(s, t) \to M(t)` as $`s \to +\infty` and
+$`M_2(s, t) \to M(t)` as $`s \to -\infty`, uniformly in $`t \in [0, 1]`. Let
+$`\iota_1 : S_1 \to L^p` and $`\iota_2 : S_2 \to L^p` be bounded linear maps whose sections
+$`\iota_1 \sigma_1` vanish for $`s > T` and $`\iota_2 \sigma_2` for $`s < -T`, and suppose that the
+stabilized operators $`(\xi, \sigma) \mapsto D_i \xi + \iota_i \sigma` have bounded linear right
+inverses {lean}`Q₁` and {lean}`Q₂`. Then for every sufficiently large $`R`, the stabilized operator
+$`(\xi, \sigma_1, \sigma_2) \mapsto D_R \xi + j_R (\sigma_1, \sigma_2)` of the glued coefficient
+field $`M_R(s, t)`, equal to $`M_1(s + R, t)` for $`s < 0` and to $`M_2(s - R, t)` for $`s \ge 0`
+(neck length $`2 R`), with the stabilizers
+$`j_R (\sigma_1, \sigma_2) = (\iota_1 \sigma_1)(\cdot + R, \cdot) + (\iota_2 \sigma_2)(\cdot - R, \cdot)`
+({name}`gluedStabilizer`), has a bounded linear right inverse of norm at most
+$`4 (\|Q_1\| + \|Q_2\|)`. -/
 theorem exists_forall_ge_exists_rightInverse_coprod_jetOperator_gluedCoeff
     {M₁ M₂ : ℝ × ℝ → V × V × V →L[ℝ] W} {M : ℝ → V × V × V →L[ℝ] W}
     (hM₁ : MemLp M₁ ∞ stripMeasure) (hM₂ : MemLp M₂ ∞ stripMeasure)
@@ -852,15 +885,16 @@ theorem exists_forall_ge_exists_rightInverse_coprod_jetOperator_gluedCoeff
   rw [← hK]
   linarith
 
-/-- **Gluing first-order operators with surjective pieces.** Let `S` be a space of sections over
-the strip invariant under translations and cutoffs in `s`. Let `M₁` and `M₂` be essentially bounded
-coefficient fields of first-order operators, with `M₁(s, t) → M(t)` as `s → +∞` and
-`M₂(s, t) → M(t)` as `s → -∞`, uniformly in `t ∈ [0, 1]`, and suppose that the operators `D₁` and
-`D₂` of `M₁` and `M₂` from `jetClosure p S` to `Lᵖ` have bounded linear right inverses
-`Q₁` and `Q₂`. Then for every sufficiently large `R`, the operator of the glued coefficient field
-`M_R(s, t)`, equal to `M₁(s + R, t)` for `s < 0` and to `M₂(s - R, t)` for `s ≥ 0` (neck length
-`2 R`), has a bounded linear right inverse of norm at most `4 (‖Q₁‖ + ‖Q₂‖)`. This is the case of
-zero stabilizers in `exists_forall_ge_exists_rightInverse_coprod_jetOperator_gluedCoeff`. -/
+/-- *Gluing first-order operators with surjective pieces.* Let {lean}`S` be a space of sections over
+the strip invariant under translations and cutoffs in $`s`. Let {lean}`M₁` and {lean}`M₂` be
+essentially bounded coefficient fields of first-order operators, with $`M_1(s, t) \to M(t)` as
+$`s \to +\infty` and $`M_2(s, t) \to M(t)` as $`s \to -\infty`, uniformly in $`t \in [0, 1]`, and
+suppose that the operators $`D_1` and $`D_2` of {lean}`M₁` and {lean}`M₂` from
+{lean}`jetClosure p S` to $`L^p` have bounded linear right inverses {lean}`Q₁` and {lean}`Q₂`. Then
+for every sufficiently large $`R`, the operator of the glued coefficient field $`M_R(s, t)`, equal
+to $`M_1(s + R, t)` for $`s < 0` and to $`M_2(s - R, t)` for $`s \ge 0` (neck length $`2 R`), has a
+bounded linear right inverse of norm at most $`4 (\|Q_1\| + \|Q_2\|)`. This is the case of zero
+stabilizers in {name}`exists_forall_ge_exists_rightInverse_coprod_jetOperator_gluedCoeff`. -/
 theorem exists_forall_ge_exists_rightInverse_jetOperator_gluedCoeff
     {M₁ M₂ : ℝ × ℝ → V × V × V →L[ℝ] W} {M : ℝ → V × V × V →L[ℝ] W}
     (hM₁ : MemLp M₁ ∞ stripMeasure) (hM₂ : MemLp M₂ ∞ stripMeasure)

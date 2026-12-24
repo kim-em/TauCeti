@@ -11,6 +11,8 @@ import TauCeti.Analysis.Sobolev.WeakDeriv.AddHaar
 import TauCeti.MeasureTheory.Function.Gluing
 import Mathlib.MeasureTheory.Measure.Haar.Unique
 
+set_option doc.verso true
+
 /-!
 # Locality of weak derivatives on equality sets in one dimension
 
@@ -21,15 +23,15 @@ derivatives can be taken in any real direction. Neither continuity of the given 
 nor measurability of their equality set is required. The codomain can be any real Banach
 space; no finite-dimensionality or Radon–Nikodým assumption is used.
 
-The interval fundamental theorem supplies continuous representatives with the prescribed
-classical derivative almost everywhere. The classical level-set result in
-`TauCeti.Analysis.Calculus.Deriv.CountableLevels` then applies. Localizing to compact intervals
-inside the open domain removes any global integrability requirement. This is the
+The interval fundamental theorem supplies continuous representatives with the prescribed classical
+derivative almost everywhere. The classical level-set result in
+{module}`TauCeti.Analysis.Calculus.Deriv.CountableLevels` then applies. Localizing to compact
+intervals inside the open domain removes any global integrability requirement. This is the
 one-dimensional locality statement used in slicing arguments for weak derivatives.
 
 ## References
 
-* G. Leoni, *A First Course in Sobolev Spaces*, the absolute-continuity characterization of
+* G. Leoni, _A First Course in Sobolev Spaces_, the absolute-continuity characterization of
   one-dimensional Sobolev functions and locality of weak derivatives.
 -/
 
@@ -43,7 +45,7 @@ namespace TauCeti
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   {Ω : Opens ℝ} {u v u' v' : ℝ → F}
 
-/-- Localize countable-preimage vanishing for direction `1` and Lebesgue measure to intervals
+/-- Localize countable-preimage vanishing for direction $`1` and Lebesgue measure to intervals
 whose closures are contained in the domain. -/
 private theorem HasWeakLineDerivOn.ae_eq_zero_on_preimage_volume_one
     (hu : HasWeakLineDerivOn volume Ω u u' 1) {C : Set F} (hC : C.Countable) :

@@ -15,98 +15,112 @@ import TauCeti.Analysis.Sobolev.WeakDeriv.Classical
 import TauCeti.Analysis.Sobolev.Wkp.Embedding
 import TauCeti.MeasureTheory.Measure.OpenPos
 import TauCeti.Topology.Sets.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity and differentiability of Sobolev functions in the interior
 
-Let `Ω` be an open subset of a finite-dimensional real inner product space of dimension `n`, with
-an additive Haar measure, and let `u ∈ W^{2,p}(Ω)`, `1 ≤ p ≤ ∞`. Its precise representative `u*`,
-the limit of its averages over shrinking balls, agrees with `u` almost everywhere on `Ω`
-(`TauCeti.Wkp.ae_eq_preciseRepresentative`). This file proves the interior embeddings of
-`W^{2,p}(Ω)` into spaces of continuous and of continuously differentiable functions, and of
-`W^{k+1,p}(Ω)` into spaces of `Cᵏ` functions:
+Let $`\Omega` be an open subset of a finite-dimensional real inner product space of dimension $`n`,
+with an additive Haar measure, and let $`u \in W^{2,p}(\Omega)`, $`1 \le p \le \infty`. Its precise
+representative $`u^*`, the limit of its averages over shrinking balls, agrees with $`u` almost
+everywhere on $`\Omega` ({name}`TauCeti.Wkp.ae_eq_preciseRepresentative`). This file proves the
+interior embeddings of $`W^{2,p}(\Omega)` into spaces of continuous and of continuously
+differentiable functions, and of $`W^{k+1,p}(\Omega)` into spaces of $`C^k` functions:
 
-* for `p > n / 2`, `u*` is continuous on `Ω`; it is `(2 - n / p)`-Hölder continuous on every
-  compact subset of `Ω` when `n / 2 < p < n`, and `(1 - n / q)`-Hölder continuous there for every
-  finite `q > n` when `p ≥ n`;
-* for `p > n`, `u*` is `C¹` on `Ω`, its derivative in a direction `v` is the precise representative
-  of the weak derivative `∂ᵥu`, and its derivative is `(1 - n / p)`-Hölder continuous on every
-  compact subset of `Ω`;
-* more generally, for `p > n` the precise representative of `u ∈ W^{k+1,p}(Ω)` is `Cᵏ` on `Ω`, and
-  its `k`-th derivative is `(1 - n / p)`-Hölder continuous on every compact subset of `Ω`. At
-  `p = ∞` the exponent is `1`: the `k`-th derivative is Lipschitz on compact subsets.
+* for $`p > n / 2`, $`u^*` is continuous on $`\Omega`; it is $`(2 - n / p)`-Hölder continuous on
+  every compact subset of $`\Omega` when $`n / 2 < p < n`, and $`(1 - n / q)`-Hölder continuous
+  there for every finite $`q > n` when $`p \ge n`;
+* for $`p > n`, $`u^*` is $`C^1` on $`\Omega`, its derivative in a direction $`v` is the precise
+  representative of the weak derivative $`\partial_v u`, and its derivative is $`(1 - n / p)`-Hölder
+  continuous on every compact subset of $`\Omega`;
+* more generally, for $`p > n` the precise representative of $`u \in W^{k+1,p}(\Omega)` is $`C^k` on
+  $`\Omega`, and its $`k`-th derivative is $`(1 - n / p)`-Hölder continuous on every compact subset
+  of $`\Omega`. At $`p = \infty` the exponent is $`1`: the $`k`-th derivative is Lipschitz on
+  compact subsets.
 
-No regularity of `∂Ω` is needed. The bound `p > n / 2` cannot be lowered to `p = n / 2` once
-`n ≥ 3`: `log log (1 + 1 / |x|)` lies in `W^{2,n/2}` of the unit ball and is unbounded. (For
-`n = 2` and Lebesgue measure, `W^{2,1}(Ω)` is still continuous, by the critical embedding
-`TauCeti.Wkp.exists_continuousOn_ae_eq_of_finrank_le`.) For a `W^{2,p}` strong solution of a
-non-divergence-form equation, this is the sense in which it is a continuous, respectively `C¹`,
-function. The case `p = n` is the borderline one: `W^{1,n}` functions need not be continuous or
-even locally bounded once `n ≥ 2`, but one more derivative restores continuity, as used in the
-Krylov–Safonov theory.
+No regularity of $`\partial\Omega` is needed. The bound $`p > n / 2` cannot be lowered to
+$`p = n / 2` once $`n \ge 3`: $`\log \log (1 + 1 / |x|)` lies in $`W^{2,n/2}` of the unit ball and
+is unbounded. (For $`n = 2` and Lebesgue measure, $`W^{2,1}(\Omega)` is still continuous, by the
+critical embedding
+{name (scope := "TauCeti.Analysis.Sobolev.Wkp.ContDiffRepresentative")}`TauCeti.Wkp.exists_continuousOn_ae_eq_of_finrank_le`.)
+For a $`W^{2,p}` strong solution of a non-divergence-form equation, this is the sense in which it is
+a continuous, respectively $`C^1`, function. The case $`p = n` is the borderline one: $`W^{1,n}`
+functions need not be continuous or even locally bounded once $`n \ge 2`, but one more derivative
+restores continuity, as used in the Krylov–Safonov theory.
 
 ## The argument
 
-Let `V` be open with compact closure in `Ω`.
+Let $`V` be open with compact closure in $`\Omega`.
 
-* If `n / 2 < p < n`, the interior Sobolev embedding of order two
-  (`TauCeti.Wkp.exists_sobolevEmbeddingL_of_isCompact_closure`) puts `u` in `W^{1,p⋆}(V)`, where
-  `1 / p⋆ = 1 / p - 1 / n`
-  (`TauCeti.Wkp.exists_w1p_value_ae_eq_of_isCompact_closure_of_lt_finrank`). Then `p⋆ > n`
-  exactly because `p > n / 2`, and Morrey's exponent is `1 - n / p⋆ = 2 - n / p`.
-* If `n ≤ p`, every `W^{1,p}(Ω)` function lies in `L^q(V)` for every finite `q`
-  (`TauCeti.W1p.memLp_value_of_isCompact_closure_of_finrank_le`), and the first weak derivatives
-  `∂ᵥu` of `u` lie in `W^{1,p}(Ω)` (`TauCeti.Wkp.exists_hasWeakLineDerivOn_value`), so `u`
-  represents an element of `W^{1,q}(V)` (`TauCeti.Wkp.exists_w1p_value_ae_eq_of_isCompact_closure`).
+* If $`n / 2 < p < n`, the interior Sobolev embedding of order two
+  ({name}`TauCeti.Wkp.exists_sobolevEmbeddingL_of_isCompact_closure`) puts $`u` in
+  $`W^{1,p^\star}(V)`, where $`1 / p^\star = 1 / p - 1 / n`
+  ({forward}`TauCeti.Wkp.exists_w1p_value_ae_eq_of_isCompact_closure_of_lt_finrank`). Then
+  $`p^\star > n` exactly because $`p > n / 2`, and Morrey's exponent is
+  $`1 - n / p^\star = 2 - n / p`.
+* If $`n \le p`, every $`W^{1,p}(\Omega)` function lies in $`L^q(V)` for every finite $`q`
+  ({name}`TauCeti.W1p.memLp_value_of_isCompact_closure_of_finrank_le`), and the first weak
+  derivatives $`\partial_v u` of $`u` lie in $`W^{1,p}(\Omega)`
+  ({name}`TauCeti.Wkp.exists_hasWeakLineDerivOn_value`), so $`u` represents an element of
+  $`W^{1,q}(V)` ({forward}`TauCeti.Wkp.exists_w1p_value_ae_eq_of_isCompact_closure`).
 
-In both cases the interior Morrey embedding of `W^{1,q}(V)` for some `q > n`
-(`TauCeti.W1p.continuousOn_preciseRepresentative`,
-`TauCeti.W1p.exists_holderOnWith_preciseRepresentative_of_isCompact`) applies, and the precise
-representative only depends on `u` near each point (`preciseRepresentative_congr_ae_nhds`).
+In both cases the interior Morrey embedding of $`W^{1,q}(V)` for some $`q > n`
+({name}`TauCeti.W1p.continuousOn_preciseRepresentative`,
+{name}`TauCeti.W1p.exists_holderOnWith_preciseRepresentative_of_isCompact`) applies, and the precise
+representative only depends on $`u` near each point
+({name (full := TauCeti.MeasureTheory.preciseRepresentative_congr_ae_nhds)}`preciseRepresentative_congr_ae_nhds`).
 
-If `p > n`, Morrey's embedding applies to the derivatives `∂ᵢu ∈ W^{1,p}(Ω)` along an orthonormal
-basis themselves: their precise representatives are continuous weak derivatives of the continuous
-function `u*`, so `u*` is `C¹` (`TauCeti.contDiffOn_succ_of_forall_hasWeakLineDerivOn`), and its
-derivative is the sum of their `(1 - n / p)`-Hölder continuous coordinates. For `u ∈ W^{k+1,p}(Ω)`
-the same argument applies by induction on `k`, the derivatives `∂ᵢu` lying in `W^{k,p}(Ω)`: the
-derivative of `u*` is the sum `∑ᵢ (∂ᵢu)* ⟪bᵢ, ·⟫`, whose `(k - 1)`-th derivative, Hölder
-continuous by `TauCeti.holderOnWith_iteratedFDeriv_sum_smul_const`, is the `k`-th derivative of
-`u*`.
+If $`p > n`, Morrey's embedding applies to the derivatives $`\partial_i u \in W^{1,p}(\Omega)` along
+an orthonormal basis themselves: their precise representatives are continuous weak derivatives of
+the continuous function $`u^*`, so $`u^*` is $`C^1`
+({name}`TauCeti.contDiffOn_succ_of_forall_hasWeakLineDerivOn`), and its derivative is the sum of
+their $`(1 - n / p)`-Hölder continuous coordinates. For $`u \in W^{k+1,p}(\Omega)` the same argument
+applies by induction on $`k`, the derivatives $`\partial_i u` lying in $`W^{k,p}(\Omega)`: the
+derivative of $`u^*` is the sum $`\sum_i (\partial_i u)^* \langle b_i, \cdot \rangle`, whose
+$`(k - 1)`-th derivative, Hölder continuous by
+{name}`TauCeti.holderOnWith_iteratedFDeriv_sum_smul_const`, is the $`k`-th derivative of $`u^*`.
 
 ## Main declarations
 
-* `TauCeti.Wkp.exists_w1p_value_ae_eq_of_isCompact_closure`: `W^{2,p}(Ω) ⊆ W^{1,q}(V)` for every
-  finite `q ≥ 1`, when `n ≤ p` and `V` is open with compact closure in `Ω`.
-* `TauCeti.Wkp.exists_w1p_value_ae_eq_of_isCompact_closure_of_lt_finrank`:
-  `W^{2,p}(Ω) ⊆ W^{1,p⋆}(V)`, `1 / p⋆ = 1 / p - 1 / n`, when `p < n` and `V` is open with compact
-  closure in `Ω`.
-* `TauCeti.Wkp.continuousOn_preciseRepresentative`: the precise representative of
-  `u ∈ W^{2,p}(Ω)`, `n < 2 p`, is continuous on `Ω`.
-* `TauCeti.Wkp.abs_preciseRepresentative_le`: an almost-everywhere bound `|u| ≤ M` on an open
-  subset of `Ω` holds at every point for the precise representative.
-* `TauCeti.Wkp.le_preciseRepresentative`, `TauCeti.Wkp.le_preciseRepresentative_of_wkpLoc`: the
-  same for an almost-everywhere lower bound `M ≤ u`, also for functions only locally in `W^{2,p}`.
-* `TauCeti.Wkp.exists_holderOnWith_preciseRepresentative_of_isCompact_of_lt_finrank`: it is
-  `(2 - n / p)`-Hölder continuous on every compact subset of `Ω`, when `n < 2 p` and `p < n`.
-* `TauCeti.Wkp.exists_holderOnWith_preciseRepresentative_of_isCompact`: it is
-  `(1 - n / q)`-Hölder continuous on every compact subset of `Ω`, for every finite `q > n`, when
-  `n ≤ p`.
-* `TauCeti.Wkp.contDiffOn_preciseRepresentative`: for `p > n`, the precise representative of
-  `u ∈ W^{k+1,p}(Ω)` is `Cᵏ` on `Ω`.
-* `TauCeti.Wkp.exists_holderOnWith_iteratedFDeriv_preciseRepresentative_of_isCompact`: for
-  `p > n`, its `k`-th derivative is `(1 - n / p)`-Hölder continuous on every compact subset of `Ω`.
-* `TauCeti.Wkp.fderiv_preciseRepresentative_apply`: for `p > n` and `u ∈ W^{2,p}(Ω)`, the
-  derivative in the direction `v` is the precise representative of the weak derivative
-  `∂ᵥu = TauCeti.Wkp.lineDerivL v 1 u`.
-* `TauCeti.Wkp.exists_holderOnWith_fderiv_preciseRepresentative_of_isCompact`: for `p > n` and
-  `u ∈ W^{2,p}(Ω)`, the derivative is `(1 - n / p)`-Hölder continuous on every compact subset of
-  `Ω`.
+* {forward}`TauCeti.Wkp.exists_w1p_value_ae_eq_of_isCompact_closure`:
+  $`W^{2,p}(\Omega) \subseteq W^{1,q}(V)` for every finite $`q \ge 1`, when $`n \le p` and $`V` is
+  open with compact closure in $`\Omega`.
+* {forward}`TauCeti.Wkp.exists_w1p_value_ae_eq_of_isCompact_closure_of_lt_finrank`:
+  $`W^{2,p}(\Omega) \subseteq W^{1,p^\star}(V)`, $`1 / p^\star = 1 / p - 1 / n`, when $`p < n` and
+  $`V` is open with compact closure in $`\Omega`.
+* {forward}`TauCeti.Wkp.continuousOn_preciseRepresentative`: the precise representative of
+  $`u \in W^{2,p}(\Omega)`, $`n < 2 p`, is continuous on $`\Omega`.
+* {forward}`TauCeti.Wkp.abs_preciseRepresentative_le`: an almost-everywhere bound $`|u| \le M` on an
+  open subset of $`\Omega` holds at every point for the precise representative.
+* {forward}`TauCeti.Wkp.le_preciseRepresentative`,
+  {forward}`TauCeti.Wkp.le_preciseRepresentative_of_wkpLoc`: the same for an almost-everywhere lower
+  bound $`M \le u`, also for functions only locally in $`W^{2,p}`.
+* {forward}`TauCeti.Wkp.exists_holderOnWith_preciseRepresentative_of_isCompact_of_lt_finrank`: it is
+  $`(2 - n / p)`-Hölder continuous on every compact subset of $`\Omega`, when $`n < 2 p` and
+  $`p < n`.
+* {forward}`TauCeti.Wkp.exists_holderOnWith_preciseRepresentative_of_isCompact`: it is
+  $`(1 - n / q)`-Hölder continuous on every compact subset of $`\Omega`, for every finite $`q > n`,
+  when $`n \le p`.
+* {forward}`TauCeti.Wkp.contDiffOn_preciseRepresentative`: for $`p > n`, the precise representative
+  of $`u \in W^{k+1,p}(\Omega)` is $`C^k` on $`\Omega`.
+* {forward}`TauCeti.Wkp.exists_holderOnWith_iteratedFDeriv_preciseRepresentative_of_isCompact`: for
+  $`p > n`, its $`k`-th derivative is $`(1 - n / p)`-Hölder continuous on every compact subset of
+  $`\Omega`.
+* {forward}`TauCeti.Wkp.fderiv_preciseRepresentative_apply`: for $`p > n` and
+  $`u \in W^{2,p}(\Omega)`, the derivative in the direction $`v` is the precise representative of
+  the weak derivative $`\partial_v u`, that is, {name}`TauCeti.Wkp.lineDerivL` applied to $`v`, $`1`
+  and $`u`.
+* {forward}`TauCeti.Wkp.exists_holderOnWith_fderiv_preciseRepresentative_of_isCompact`: for $`p > n`
+  and $`u \in W^{2,p}(\Omega)`, the derivative is $`(1 - n / p)`-Hölder continuous on every compact
+  subset of $`\Omega`.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorems 7.10, 7.15, 7.17 and 7.26 and Corollary 7.11.
-* L. C. Evans, *Partial Differential Equations*, §5.6.3, Theorem 6.
+* L. C. Evans, _Partial Differential Equations_, §5.6.3, Theorem 6.
 -/
 
 public section
@@ -122,9 +136,10 @@ variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpa
   [FiniteDimensional ℝ E] [BorelSpace E] {mu : Measure E} [mu.IsAddHaarMeasure]
   {Omega : Opens E} {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **`W^{2,p}(Ω) ⊆ W^{1,q}(V)` for `n ≤ p`.** Let `n ≤ p ≤ ∞`, where `n` is the dimension, and let
-`V` be an open set with compact closure in `Ω`. Every `u ∈ W^{2,p}(Ω)` agrees almost everywhere
-on `V` with an element of `W^{1,q}(V)`, for every finite `q ≥ 1`. -/
+/-- *$`W^{2,p}(\Omega) \subseteq W^{1,q}(V)` for $`n \le p`.* Let $`n \le p \le \infty`, where $`n`
+is the dimension, and let {lean}`V` be an open set with compact closure in $`\Omega`. Every
+$`u \in W^{2,p}(\Omega)` agrees almost everywhere on {lean}`V` with an element of $`W^{1,q}(V)`, for
+every finite $`q \ge 1`. -/
 theorem Wkp.exists_w1p_value_ae_eq_of_isCompact_closure (hp : (finrank ℝ E : ℝ≥0∞) ≤ p)
     (u : Wkp mu Omega p 2) {V : Opens E} (hVc : IsCompact (closure (V : Set E)))
     (hVΩ : closure (V : Set E) ⊆ Omega) (q : ℝ≥0) [Fact (1 ≤ (q : ℝ≥0∞))] :
@@ -143,9 +158,10 @@ theorem Wkp.exists_w1p_value_ae_eq_of_isCompact_closure (hp : (finrank ℝ E : �
     fun v => (hd v).mono hV
   exact ⟨w, by simpa only [Wkp.value_one] using hw⟩
 
-/-- **`W^{2,p}(Ω) ⊆ W^{1,p⋆}(V)` for `p < n`.** Let `p < n`, where `n` is the dimension, let
-`1 / p⋆ = 1 / p - 1 / n`, and let `V` be an open set with compact closure in `Ω`. Then `1 ≤ p⋆`, and
-every `u ∈ W^{2,p}(Ω)` agrees almost everywhere on `V` with an element of `W^{1,p⋆}(V)`. -/
+/-- *$`W^{2,p}(\Omega) \subseteq W^{1,p^\star}(V)` for $`p < n`.* Let $`p < n`, where $`n` is the
+dimension, let $`1 / p^\star = 1 / p - 1 / n`, and let {lean}`V` be an open set with compact closure
+in $`\Omega`. Then $`1 \le p^\star`, and every $`u \in W^{2,p}(\Omega)` agrees almost everywhere on
+{lean}`V` with an element of $`W^{1,p^\star}(V)`. -/
 theorem Wkp.exists_w1p_value_ae_eq_of_isCompact_closure_of_lt_finrank
     (hpn : p < finrank ℝ E) (u : Wkp mu Omega p 2) {V : Opens E}
     (hVc : IsCompact (closure (V : Set E))) (hVΩ : closure (V : Set E) ⊆ Omega) :
@@ -160,8 +176,9 @@ theorem Wkp.exists_w1p_value_ae_eq_of_isCompact_closure_of_lt_finrank
     (ENNReal.inv_ne_top.2 (tsub_pos_of_lt hinv).ne') hexp hVc hVΩ 1
   exact ⟨inferInstance, T u, by simpa only [Wkp.value_one] using hT u⟩
 
-/-- The exponent bookkeeping below the dimension: if `n / 2 < p < n` and `1 / p⋆ = 1 / p - 1 / n`,
-then `p⋆` exceeds `n` and has Morrey exponent `1 - n / p⋆ = 2 - n / p`. -/
+/-- The exponent bookkeeping below the dimension: if $`n / 2 < p < n` and
+$`1 / p^\star = 1 / p - 1 / n`, then $`p^\star` exceeds {lean}`n` and has Morrey exponent
+$`1 - n / p^\star = 2 - n / p`. -/
 private theorem exponent_facts_of_lt {n : ℝ≥0∞} (hn : n ≠ ⊤) (hp2 : n < 2 * p) (hpn : p < n) :
     n < (p⁻¹ - n⁻¹)⁻¹ ∧
       ((1 : ℝ≥0∞) - n / (p⁻¹ - n⁻¹)⁻¹).toNNReal = ((2 : ℝ≥0∞) - n / p).toNNReal := by
@@ -188,8 +205,8 @@ private theorem exponent_facts_of_lt {n : ℝ≥0∞} (hn : n ≠ ⊤) (hp2 : n 
     rw [hnp, ← tsub_tsub_tsub_cancel_right h1 (a := 2), ← one_add_one_eq_two,
       ENNReal.add_sub_cancel_right ENNReal.one_ne_top]
 
-/-- For `n < 2 p`, on every open `V` with compact closure in `Ω`, an element of `W^{2,p}(Ω)` agrees
-almost everywhere with an element of `W^{1,q}(V)` for some `q > n`. -/
+/-- For $`n < 2 p`, on every open {lean}`V` with compact closure in $`\Omega`, an element of
+$`W^{2,p}(\Omega)` agrees almost everywhere with an element of $`W^{1,q}(V)` for some $`q > n`. -/
 private theorem Wkp.exists_w1p_value_ae_eq_of_lt_two_mul (hp : (finrank ℝ E : ℝ≥0∞) < 2 * p)
     (u : Wkp mu Omega p 2) {V : Opens E} (hVc : IsCompact (closure (V : Set E)))
     (hVΩ : closure (V : Set E) ⊆ Omega) :
@@ -203,8 +220,9 @@ private theorem Wkp.exists_w1p_value_ae_eq_of_lt_two_mul (hp : (finrank ℝ E : 
       Wkp.exists_w1p_value_ae_eq_of_isCompact_closure_of_lt_finrank hpn u hVc hVΩ
     exact ⟨_, inferInstance, (exponent_facts_of_lt (ENNReal.natCast_ne_top _) hp hpn).1, w, hw⟩
 
-/-- In dimension `n ≥ 1`, the exponent `n` exceeds half the dimension of `EuclideanSpace ℝ ι`: the
-hypothesis `n < 2 p` of `TauCeti.Wkp.continuousOn_preciseRepresentative` holds for `W^{2,n}`. -/
+/-- In dimension $`n \ge 1`, the exponent $`n` exceeds half the dimension of
+{lean}`EuclideanSpace ℝ ι`: the hypothesis $`n < 2 p` of
+{forward}`TauCeti.Wkp.continuousOn_preciseRepresentative` holds for $`W^{2,n}`. -/
 theorem finrank_euclideanSpace_lt_two_mul_card {ι : Type*} [Fintype ι]
     [Fact (1 ≤ (Fintype.card ι : ℝ≥0∞))] :
     (finrank ℝ (EuclideanSpace ℝ ι) : ℝ≥0∞) < 2 * Fintype.card ι := by
@@ -212,9 +230,10 @@ theorem finrank_euclideanSpace_lt_two_mul_card {ι : Type*} [Fintype ι]
   rw [finrank_euclideanSpace]
   exact_mod_cast (by omega : Fintype.card ι < 2 * Fintype.card ι)
 
-/-- **Continuity of `W^{2,p}` functions for `p` above half the dimension.** If `n < 2 p`, where `n`
-is the dimension, the precise representative of any `u ∈ W^{2,p}(Ω)`, which agrees with `u` almost
-everywhere on `Ω` (`TauCeti.Wkp.ae_eq_preciseRepresentative`), is continuous on `Ω`. -/
+/-- *Continuity of $`W^{2,p}` functions for {lean}`p` above half the dimension.* If $`n < 2 p`,
+where $`n` is the dimension, the precise representative of any $`u \in W^{2,p}(\Omega)`, which
+agrees with {lean}`u` almost everywhere on $`\Omega`
+({name}`TauCeti.Wkp.ae_eq_preciseRepresentative`), is continuous on $`\Omega`. -/
 theorem Wkp.continuousOn_preciseRepresentative (hp : (finrank ℝ E : ℝ≥0∞) < 2 * p)
     (u : Wkp mu Omega p 2) :
     ContinuousOn (preciseRepresentative mu (Wkp.value 2 u)) Omega := by
@@ -228,9 +247,10 @@ theorem Wkp.continuousOn_preciseRepresentative (hp : (finrank ℝ E : ℝ≥0∞
   exact (((W1p.continuousOn_preciseRepresentative hq w).congr heq.symm).continuousAt
     (V.isOpen.mem_nhds hxV)).continuousWithinAt
 
-/-- **Pointwise bounds on the continuous representative.** If `n < 2 p`, where `n` is the
-dimension, and `u ∈ W^{2,p}(Ω)` satisfies `|u| ≤ M` almost everywhere on an open set `U ⊆ Ω`, then
-its precise representative is bounded by `M` in absolute value at every point of `U`. -/
+/-- *Pointwise bounds on the continuous representative.* If $`n < 2 p`, where $`n` is the dimension,
+and $`u \in W^{2,p}(\Omega)` satisfies $`|u| \le M` almost everywhere on an open set
+$`U \subseteq \Omega`, then its precise representative is bounded by {lean}`M` in absolute value at
+every point of {lean}`U`. -/
 theorem Wkp.abs_preciseRepresentative_le (hp : (finrank ℝ E : ℝ≥0∞) < 2 * p)
     (u : Wkp mu Omega p 2) {U : Set E} (hU : IsOpen U) (hUΩ : U ⊆ Omega) {M : ℝ}
     (hM : ∀ᵐ x ∂mu.restrict U, |Wkp.value 2 u x| ≤ M) {x : E} (hx : x ∈ U) :
@@ -242,9 +262,10 @@ theorem Wkp.abs_preciseRepresentative_le (hp : (finrank ℝ E : ℝ≥0∞) < 2 
     (Wkp.ae_eq_preciseRepresentative 2 u)] with y hy hyū
   rwa [← hyū]
 
-/-- **Pointwise lower bounds on the continuous representative.** If `n < 2 p`, where `n` is the
-dimension, and `u ∈ W^{2,p}(Ω)` satisfies `M ≤ u` almost everywhere on an open set `U ⊆ Ω`, then
-its precise representative is at least `M` at every point of `U`. -/
+/-- *Pointwise lower bounds on the continuous representative.* If $`n < 2 p`, where $`n` is the
+dimension, and $`u \in W^{2,p}(\Omega)` satisfies $`M \le u` almost everywhere on an open set
+$`U \subseteq \Omega`, then its precise representative is at least {lean}`M` at every point of
+{lean}`U`. -/
 theorem Wkp.le_preciseRepresentative (hp : (finrank ℝ E : ℝ≥0∞) < 2 * p)
     (u : Wkp mu Omega p 2) {U : Set E} (hU : IsOpen U) (hUΩ : U ⊆ Omega) {M : ℝ}
     (hM : ∀ᵐ x ∂mu.restrict U, M ≤ Wkp.value 2 u x) {x : E} (hx : x ∈ U) :
@@ -255,10 +276,10 @@ theorem Wkp.le_preciseRepresentative (hp : (finrank ℝ E : ℝ≥0∞) < 2 * p)
     (Wkp.ae_eq_preciseRepresentative 2 u)] with y hy hyū
   rwa [← hyū]
 
-/-- **Lower bounds for locally `W^{2,p}` functions.** Let `n < 2 p`, where `n` is the dimension,
-and let `u` agree, near every compact subset of an open set `Ω`, with an element of `W^{2,p}`. If
-`M ≤ u` almost everywhere on `Ω`, then the precise representative of `u` is at least `M` at every
-point of `Ω`. -/
+/-- *Lower bounds for locally $`W^{2,p}` functions.* Let $`n < 2 p`, where $`n` is the dimension,
+and let {lean}`u` agree, near every compact subset of an open set {lean}`Ω`, with an element of
+$`W^{2,p}`. If $`M \le u` almost everywhere on {lean}`Ω`, then the precise representative of
+{lean}`u` is at least {lean}`M` at every point of {lean}`Ω`. -/
 theorem Wkp.le_preciseRepresentative_of_wkpLoc (hp : (finrank ℝ E : ℝ≥0∞) < 2 * p)
     {Ω : Set E} (hΩ : IsOpen Ω) {u : E → ℝ}
     (hloc : ∀ K ⊆ Ω, IsCompact K → ∃ (V : Opens E) (v : Wkp mu V p 2), K ⊆ V ∧
@@ -274,8 +295,8 @@ theorem Wkp.le_preciseRepresentative_of_wkpLoc (hp : (finrank ℝ E : ℝ≥0∞
     ae_restrict_of_ae_restrict_of_subset inter_subset_right hM] with x hx hx0
   rwa [hx]
 
-/-- Hölder continuity on a compact set transfers from a `W^{1,q}(V)` function to an element of
-`W^{2,p}(Ω)` agreeing with it almost everywhere on an open `V ⊇ K`. -/
+/-- Hölder continuity on a compact set transfers from a $`W^{1,q}(V)` function to an element of
+$`W^{2,p}(\Omega)` agreeing with it almost everywhere on an open $`V \supseteq K`. -/
 private theorem holderOnWith_preciseRepresentative_of_ae_eq {q : ℝ≥0∞} [Fact (1 ≤ q)]
     {u : Wkp mu Omega p 2} {V : Opens E} {w : W1p mu V q}
     (hw : W1p.value w =ᵐ[mu.restrict V] Wkp.value 2 u) {K : Set E} (hKV : K ⊆ V) {C α : ℝ≥0}
@@ -283,9 +304,9 @@ private theorem holderOnWith_preciseRepresentative_of_ae_eq {q : ℝ≥0∞} [Fa
     HolderOnWith C α (preciseRepresentative mu (Wkp.value 2 u)) K :=
   hC.congr fun _ hz => preciseRepresentative_congr_ae_nhds (V.isOpen.mem_nhds (hKV hz)) hw
 
-/-- **Hölder continuity of `W^{2,p}` functions for `n / 2 < p < n`.** If `n < 2 p` and `p < n`,
-where `n` is the dimension, the precise representative of any `u ∈ W^{2,p}(Ω)` is Hölder
-continuous with exponent `2 - n / p` on every compact subset of `Ω`. -/
+/-- *Hölder continuity of $`W^{2,p}` functions for $`n / 2 < p < n`.* If $`n < 2 p` and $`p < n`,
+where $`n` is the dimension, the precise representative of any $`u \in W^{2,p}(\Omega)` is Hölder
+continuous with exponent $`2 - n / p` on every compact subset of $`\Omega`. -/
 theorem Wkp.exists_holderOnWith_preciseRepresentative_of_isCompact_of_lt_finrank
     (hp : (finrank ℝ E : ℝ≥0∞) < 2 * p) (hpn : p < finrank ℝ E) (u : Wkp mu Omega p 2)
     {K : Set E} (hK : IsCompact K) (hKΩ : K ⊆ Omega) :
@@ -298,9 +319,10 @@ theorem Wkp.exists_holderOnWith_preciseRepresentative_of_isCompact_of_lt_finrank
   rw [hα] at hC
   exact ⟨C, holderOnWith_preciseRepresentative_of_ae_eq hw hKV hC⟩
 
-/-- **Hölder continuity of `W^{2,p}` functions for `p` at least the dimension.** If `n ≤ p ≤ ∞`,
-where `n` is the dimension, then for every finite `q > n` the precise representative of any
-`u ∈ W^{2,p}(Ω)` is Hölder continuous with exponent `1 - n / q` on every compact subset of `Ω`. -/
+/-- *Hölder continuity of $`W^{2,p}` functions for {lean}`p` at least the dimension.* If
+$`n \le p \le \infty`, where $`n` is the dimension, then for every finite $`q > n` the precise
+representative of any $`u \in W^{2,p}(\Omega)` is Hölder continuous with exponent $`1 - n / q` on
+every compact subset of $`\Omega`. -/
 theorem Wkp.exists_holderOnWith_preciseRepresentative_of_isCompact
     (hp : (finrank ℝ E : ℝ≥0∞) ≤ p) (u : Wkp mu Omega p 2) {q : ℝ≥0}
     (hq : (finrank ℝ E : ℝ≥0∞) < q) {K : Set E} (hK : IsCompact K) (hKΩ : K ⊆ Omega) :
@@ -314,10 +336,10 @@ theorem Wkp.exists_holderOnWith_preciseRepresentative_of_isCompact
   obtain ⟨C, hC⟩ := W1p.exists_holderOnWith_preciseRepresentative_of_isCompact hq w hK hKV
   exact ⟨C, holderOnWith_preciseRepresentative_of_ae_eq hw hKV hC⟩
 
-/-! ### Derivatives of every order for `p` above the dimension -/
+/-! ### Derivatives of every order for $`p` above the dimension -/
 
-/-- The precise representative of the weak derivative `∂ᵥu` of `u ∈ W^{k+1,p}(Ω)` is a weak
-derivative of the precise representative of `u` in the direction `v`. -/
+/-- The precise representative of the weak derivative $`\partial_v u` of $`u \in W^{k+1,p}(\Omega)`
+is a weak derivative of the precise representative of {lean}`u` in the direction {lean}`v`. -/
 private theorem Wkp.hasWeakLineDerivOn_preciseRepresentative_lineDerivL (v : E) (k : ℕ)
     (u : Wkp mu Omega p (k + 1)) :
     HasWeakLineDerivOn mu Omega (preciseRepresentative mu (Wkp.value (k + 1) u))
@@ -326,17 +348,17 @@ private theorem Wkp.hasWeakLineDerivOn_preciseRepresentative_lineDerivL (v : E) 
     (Wkp.ae_eq_preciseRepresentative (k + 1) u)).congr_ae_deriv
       (Wkp.ae_eq_preciseRepresentative k _)
 
-/-- For `p > n`, the precise representative of `u ∈ W^{k+1,p}(Ω)` is continuous on `Ω`, by
-Morrey's embedding for its first-order part. -/
+/-- For $`p > n`, the precise representative of $`u \in W^{k+1,p}(\Omega)` is continuous on
+$`\Omega`, by Morrey's embedding for its first-order part. -/
 private theorem Wkp.continuousOn_preciseRepresentative_of_finrank_lt
     (hp : (finrank ℝ E : ℝ≥0∞) < p) (k : ℕ) (u : Wkp mu Omega p (k + 1)) :
     ContinuousOn (preciseRepresentative mu (Wkp.value (k + 1) u)) Omega := by
   have h := W1p.continuousOn_preciseRepresentative hp (Wkp.toOrderL (Nat.le_add_left 1 k) u)
   rwa [← Wkp.value_one, Wkp.value_toOrderL] at h
 
-/-- **The interior Morrey embedding of every order.** For `n < p ≤ ∞`, the precise representative
-of `u ∈ W^{k+1,p}(Ω)` is `Cᵏ` on `Ω`, and its `k`-th derivative is `(1 - n / p)`-Hölder continuous
-on every compact subset of `Ω`. -/
+/-- *The interior Morrey embedding of every order.* For $`n < p \le \infty`, the precise
+representative of $`u \in W^{k+1,p}(\Omega)` is $`C^k` on $`\Omega`, and its {lean}`k`-th derivative
+is $`(1 - n / p)`-Hölder continuous on every compact subset of $`\Omega`. -/
 private theorem Wkp.contDiffOn_preciseRepresentative_and_holderOnWith
     (hp : (finrank ℝ E : ℝ≥0∞) < p) :
     ∀ (k : ℕ) (u : Wkp mu Omega p (k + 1)),
@@ -375,18 +397,18 @@ private theorem Wkp.contDiffOn_preciseRepresentative_and_holderOnWith
         (Omega.isOpen.mem_nhds (hKΩ hx)) fun y hy ↦
           hvD.fderiv_eq_of_continuousOn hu hD.continuousOn hy) k).eq_of_nhds).symm)⟩
 
-/-- **`W^{k+1,p}` functions are `Cᵏ` for `p` above the dimension.** If `n < p ≤ ∞`, where `n` is
-the dimension, the precise representative of any `u ∈ W^{k+1,p}(Ω)` is `k` times continuously
-differentiable on `Ω`. -/
+/-- *$`W^{k+1,p}` functions are $`C^k` for {lean}`p` above the dimension.* If $`n < p \le \infty`,
+where $`n` is the dimension, the precise representative of any $`u \in W^{k+1,p}(\Omega)` is
+{lean}`k` times continuously differentiable on $`\Omega`. -/
 theorem Wkp.contDiffOn_preciseRepresentative (hp : (finrank ℝ E : ℝ≥0∞) < p) (k : ℕ)
     (u : Wkp mu Omega p (k + 1)) :
     ContDiffOn ℝ k (preciseRepresentative mu (Wkp.value (k + 1) u)) Omega :=
   (Wkp.contDiffOn_preciseRepresentative_and_holderOnWith hp k u).1
 
-/-- **Hölder continuity of the top derivative of `W^{k+1,p}` functions for `p` above the
-dimension.** If `n < p ≤ ∞`, where `n` is the dimension, the `k`-th derivative of the precise
-representative of any `u ∈ W^{k+1,p}(Ω)` is Hölder continuous with exponent `1 - n / p` on every
-compact subset of `Ω`. -/
+/-- *Hölder continuity of the top derivative of $`W^{k+1,p}` functions for {lean}`p` above the
+dimension.* If $`n < p \le \infty`, where $`n` is the dimension, the {lean}`k`-th derivative of the
+precise representative of any $`u \in W^{k+1,p}(\Omega)` is Hölder continuous with exponent
+$`1 - n / p` on every compact subset of $`\Omega`. -/
 theorem Wkp.exists_holderOnWith_iteratedFDeriv_preciseRepresentative_of_isCompact
     (hp : (finrank ℝ E : ℝ≥0∞) < p) (k : ℕ) (u : Wkp mu Omega p (k + 1)) {K : Set E}
     (hK : IsCompact K) (hKΩ : K ⊆ Omega) :
@@ -394,10 +416,10 @@ theorem Wkp.exists_holderOnWith_iteratedFDeriv_preciseRepresentative_of_isCompac
       (iteratedFDeriv ℝ k (preciseRepresentative mu (Wkp.value (k + 1) u))) K :=
   (Wkp.contDiffOn_preciseRepresentative_and_holderOnWith hp k u).2 K hK hKΩ
 
-/-- **The classical derivative is the weak derivative.** If `n < p ≤ ∞`, where `n` is the
-dimension, the derivative of the precise representative of `u ∈ W^{2,p}(Ω)` in the direction `v`
-is, at every point of `Ω`, the precise representative of the weak derivative
-`∂ᵥu = TauCeti.Wkp.lineDerivL v 1 u`. -/
+/-- *The classical derivative is the weak derivative.* If $`n < p \le \infty`, where $`n` is the
+dimension, the derivative of the precise representative of $`u \in W^{2,p}(\Omega)` in the direction
+{lean}`v` is, at every point of $`\Omega`, the precise representative of the weak derivative
+$`\partial_v u`, that is, {name}`TauCeti.Wkp.lineDerivL` applied to $`v`, $`1` and $`u`. -/
 theorem Wkp.fderiv_preciseRepresentative_apply (hp : (finrank ℝ E : ℝ≥0∞) < p)
     (u : Wkp mu Omega p 2) (v : E) {x : E} (hx : x ∈ Omega) :
     fderiv ℝ (preciseRepresentative mu (Wkp.value 2 u)) x v =
@@ -414,9 +436,10 @@ theorem Wkp.fderiv_preciseRepresentative_apply (hp : (finrank ℝ E : ℝ≥0∞
     (h₁.ae_eq (Wkp.hasWeakLineDerivOn_preciseRepresentative_lineDerivL v 1 u)) Omega.isOpen hc₁
     hc₂ hx
 
-/-- **Hölder continuity of the derivative of `W^{2,p}` functions for `p` above the dimension.** If
-`n < p ≤ ∞`, where `n` is the dimension, the derivative of the precise representative of any
-`u ∈ W^{2,p}(Ω)` is Hölder continuous with exponent `1 - n / p` on every compact subset of `Ω`. -/
+/-- *Hölder continuity of the derivative of $`W^{2,p}` functions for {lean}`p` above the dimension.*
+If $`n < p \le \infty`, where $`n` is the dimension, the derivative of the precise representative of
+any $`u \in W^{2,p}(\Omega)` is Hölder continuous with exponent $`1 - n / p` on every compact subset
+of $`\Omega`. -/
 theorem Wkp.exists_holderOnWith_fderiv_preciseRepresentative_of_isCompact
     (hp : (finrank ℝ E : ℝ≥0∞) < p) (u : Wkp mu Omega p 2) {K : Set E} (hK : IsCompact K)
     (hKΩ : K ⊆ Omega) :

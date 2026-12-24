@@ -9,27 +9,32 @@ public import TauCeti.Analysis.Sobolev.WeakDeriv.Divergence.Trace
 public import TauCeti.MeasureTheory.Measure.Lebesgue.OrthogonalSlices
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
 import TauCeti.Analysis.Sobolev.WeakDeriv.Lipschitz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transverse divergence of line integrals
 
-Let `E` be a finite-dimensional real inner product space with its volume, `e` a unit vector, and
-`φ` a test vector field on the orthogonal hyperplane `(ℝ ∙ e)ᗮ`. For a compactly supported `C¹`
-function `w`, the line integrals `y ↦ ∫ w (y + t • e) dt` pair with the divergence of `φ` as
+Let $`E` be a finite-dimensional real inner product space with its volume, $`e` a unit vector, and
+$`\varphi` a test vector field on the orthogonal hyperplane $`(\mathbb{R} \cdot e)^\perp`. For a
+compactly supported $`C^1` function $`w`, the line integrals $`y \mapsto \int w(y + t \cdot e)\,dt`
+pair with the divergence of $`\varphi` as
 
-`∫ div φ (y) ∫ w (y + t • e) dt dy = -∫_E Dw (φ ∘ π)`,
+$`\int \operatorname{div} \varphi(y) \int w(y + t \cdot e)\,dt\,dy = -\int_E Dw(\varphi \circ \pi)`,
 
-where `π` is the orthogonal projection onto `(ℝ ∙ e)ᗮ`, so that `-∫_E Dw (φ ∘ π)` is the
-integral of `-Dw (y + t • e) (φ y)` over the orthogonal line coordinates `(y, t)`. This is
-integration by parts (`TauCeti.HasWeakFDerivOn.integral_divergenceCLM_smul_eq_neg_integral`) on
-each hyperplane `t = const`, combined with Fubini's theorem in orthogonal line coordinates
-(`TauCeti.integral_mul_integral_line_eq`). It computes the transverse variation of the line
+where $`\pi` is the orthogonal projection onto $`(\mathbb{R} \cdot e)^\perp`, so that
+$`-\int_E Dw(\varphi \circ \pi)` is the integral of $`-Dw(y + t \cdot e)(\varphi(y))` over the
+orthogonal line coordinates $`(y, t)`. This is integration by parts
+({name}`TauCeti.HasWeakFDerivOn.integral_divergenceCLM_smul_eq_neg_integral`) on each hyperplane
+$`t = \text{const}`, combined with Fubini's theorem in orthogonal line coordinates
+({name}`TauCeti.integral_mul_integral_line_eq`). It computes the transverse variation of the line
 integrals in the slicing theory of functions of bounded variation.
 
 ## Main results
 
-* `TauCeti.integral_divergence_mul_integral_line_eq`: the pairing of the line integrals of a
-  compactly supported `C¹` function with the divergence of a transverse test vector field.
+* {forward}`TauCeti.integral_divergence_mul_integral_line_eq`: the pairing of the line integrals of
+  a compactly supported $`C^1` function with the divergence of a transverse test vector field.
 -/
 
 public section
@@ -42,9 +47,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 namespace TauCeti
 
-/-- For a compactly supported `C¹` function `w`, the pairing of its line integrals with the
-divergence of a transverse test vector field `φ` is `-∫_E Dw (φ ∘ π)`, written in orthogonal line
-coordinates. -/
+/-- For a compactly supported $`C^1` function {lean}`w`, the pairing of its line integrals with the
+divergence of a transverse test vector field {lean}`φ` is $`-\int_E Dw(\varphi \circ \pi)`, written
+in orthogonal line coordinates. -/
 theorem integral_divergence_mul_integral_line_eq {w : E → ℝ} (hw : ContDiff ℝ 1 w)
     (hwc : HasCompactSupport w) (e : E) (he : ‖e‖ = 1) (φ : 𝓓(⊤, (ℝ ∙ e)ᗮ)) :
     ∫ y : (ℝ ∙ e)ᗮ, divergenceCLM φ y * ∫ t : ℝ, w ((y : E) + t • e) =

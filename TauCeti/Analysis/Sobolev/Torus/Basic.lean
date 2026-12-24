@@ -8,36 +8,44 @@ module
 public import TauCeti.Analysis.Fourier.Torus.FourierCoeff
 public import TauCeti.Analysis.InnerProductSpace.Euclidean.IntegerPoints
 import TauCeti.Analysis.Fourier.Torus.Multiplier
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Periodic Bessel-potential spaces
 
-On the torus `𝕋ᵈ = UnitAddTorus d` the Bessel potential `J^s` of order `s : ℝ` multiplies the
-Fourier coefficients by `⟨n⟩^s = (1 + ‖n‖²)^{s/2}`. For `1 ≤ p ≤ ∞`, a formal Fourier series
-`c : ℤᵈ → ℂ` lies in the **periodic Bessel-potential space** `H^{s,p}(𝕋ᵈ)`
-(`TauCeti.UnitAddTorus.MemSobolev s p c`) when `J^s c` is the Fourier series of a function in
-`Lᵖ(𝕋ᵈ)`: some `f ∈ Lᵖ(𝕋ᵈ)` has `f̂(n) = ⟨n⟩^s c(n)` for every `n`.
+On the torus $`\mathbb{T}^d` ({name}`UnitAddTorus` $`d`) the Bessel potential $`J^s` of order
+$`s : \mathbb{R}` multiplies the Fourier coefficients by
+$`\langle n\rangle^s = (1 + \|n\|^2)^{s/2}`. For $`1 \le p \le \infty`, a formal Fourier series
+$`c : \mathbb{Z}^d \to \mathbb{C}` lies in the *periodic Bessel-potential space*
+$`H^{s,p}(\mathbb{T}^d)` ({forward}`TauCeti.UnitAddTorus.MemSobolev` $`s`, $`p`, $`c`) when $`J^s c`
+is the Fourier series of a function in $`L^p(\mathbb{T}^d)`: some $`f \in L^p(\mathbb{T}^d)` has
+$`\hat{f}(n) = \langle n\rangle^s c(n)` for every $`n`.
 
-As in `TauCeti.UnitAddTorus.MemBesov`, `Lᵖ(𝕋ᵈ)` is taken for the product of the Haar probability
-measures on the circle factors.
+As in
+{name (scope := "TauCeti.Analysis.FunctionalSpaces.BesovSpace.Torus")}`TauCeti.UnitAddTorus.MemBesov`,
+$`L^p(\mathbb{T}^d)` is taken for the product of the Haar probability measures on the circle
+factors.
 
 ## Main declarations
 
-* `TauCeti.UnitAddTorus.MemSobolev`: the predicate `c ∈ H^{s,p}(𝕋ᵈ)`, closed under the linear
-  operations.
-* `TauCeti.UnitAddTorus.memSobolev_zero_iff`: `H^{0,p}(𝕋ᵈ)` consists of the coefficient sequences
-  of the functions in `Lᵖ(𝕋ᵈ)`.
-* `TauCeti.UnitAddTorus.hasSum_sq_mul_norm_sq_of_mFourierCoeff_eq` and
-  `TauCeti.UnitAddTorus.memSobolev_two_iff`: by Parseval's identity and the Riesz–Fischer theorem,
-  `H^{s,2}(𝕋ᵈ)` is the weighted `ℓ²` space of the `c` with
-  `∑ₙ ((1 + ‖n‖²)^{s/2})² ‖c(n)‖² < ∞`, this sum being `‖J^s c‖₂²`.
+* {forward}`TauCeti.UnitAddTorus.MemSobolev`: the predicate $`c \in H^{s,p}(\mathbb{T}^d)`, closed
+  under the linear operations.
+* {forward}`TauCeti.UnitAddTorus.memSobolev_zero_iff`: $`H^{0,p}(\mathbb{T}^d)` consists of the
+  coefficient sequences of the functions in $`L^p(\mathbb{T}^d)`.
+* {forward}`TauCeti.UnitAddTorus.hasSum_sq_mul_norm_sq_of_mFourierCoeff_eq` and
+  {forward}`TauCeti.UnitAddTorus.memSobolev_two_iff`: by Parseval's identity and the Riesz–Fischer
+  theorem, $`H^{s,2}(\mathbb{T}^d)` is the weighted $`\mathcal{l}^2` space of the $`c` with
+  $`\sum_n ((1 + \|n\|^2)^{s/2})^2 \|c(n)\|^2 < \infty`, this sum being $`\|J^s c\|_2^2`.
 
-The inclusions `B^s_{p,1}(𝕋ᵈ) ⊆ H^{s,p}(𝕋ᵈ) ⊆ B^s_{p,∞}(𝕋ᵈ)` and their consequences are in
-`TauCeti.Analysis.Sobolev.Torus.Besov`.
+The inclusions
+$`B^s_{p,1}(\mathbb{T}^d) \subseteq H^{s,p}(\mathbb{T}^d) \subseteq B^s_{p,\infty}(\mathbb{T}^d)`
+and their consequences are in {module -checked}`TauCeti.Analysis.Sobolev.Torus.Besov`.
 
 ## References
 
-* H.-J. Schmeisser and H. Triebel, *Topics in Fourier Analysis and Function Spaces*, Wiley, 1987,
+* H.-J. Schmeisser and H. Triebel, _Topics in Fourier Analysis and Function Spaces_, Wiley, 1987,
   Chapter 3 (the periodic Besov and Bessel-potential spaces).
 -/
 
@@ -59,9 +67,10 @@ variable {d : Type*} [Fintype d]
 -- here so that `H^{s,p}(𝕋ᵈ)` is built on that same space.
 attribute [local instance 2000] instMeasureSpaceUnitAddCircle
 
-/-- A formal Fourier series with coefficients `c : ℤᵈ → ℂ` lies in the **periodic
-Bessel-potential space** `H^{s,p}(𝕋ᵈ)` if multiplying its coefficients by the Bessel weight
-`(1 + ‖n‖²)^{s/2}` gives the Fourier coefficients of a function in `Lᵖ(𝕋ᵈ)`. -/
+/-- A formal Fourier series with coefficients $`c : \mathbb{Z}^d \to \mathbb{C}` lies in the
+*periodic Bessel-potential space* $`H^{s,p}(\mathbb{T}^d)` if multiplying its coefficients by the
+Bessel weight $`(1 + \|n\|^2)^{s/2}` gives the Fourier coefficients of a function in
+$`L^p(\mathbb{T}^d)`. -/
 def MemSobolev (s : ℝ) (p : ℝ≥0∞) (c : (d → ℤ) → ℂ) : Prop :=
   ∃ f : Lp ℂ p (volume : Measure (UnitAddTorus d)),
     ∀ n, mFourierCoeff f n = (((1 + ‖latticePoint n‖ ^ 2) ^ (s / 2) : ℝ) : ℂ) * c n
@@ -73,7 +82,8 @@ theorem memSobolev_def :
       ∀ n, mFourierCoeff f n = (((1 + ‖latticePoint n‖ ^ 2) ^ (s / 2) : ℝ) : ℂ) * c n :=
   Iff.rfl
 
-/-- `H^{0,p}(𝕋ᵈ)` consists of the coefficient sequences of the functions in `Lᵖ(𝕋ᵈ)`. -/
+/-- $`H^{0,p}(\mathbb{T}^d)` consists of the coefficient sequences of the functions in
+$`L^p(\mathbb{T}^d)`. -/
 theorem memSobolev_zero_iff :
     MemSobolev 0 p c ↔ ∃ f : Lp ℂ p (volume : Measure (UnitAddTorus d)), mFourierCoeff f = c := by
   simp [memSobolev_def, funext_iff]
@@ -114,16 +124,18 @@ end Linear
 
 section Hilbert
 
-/-- **Parseval's identity in `H^{s,2}(𝕋ᵈ)`.** If `f ∈ L²(𝕋ᵈ)` has the Fourier coefficients
-`f̂(n) = (1 + ‖n‖²)^{s/2} c(n)`, then `‖f‖² = ∑ₙ ((1 + ‖n‖²)^{s/2})² ‖c(n)‖²`. -/
+/-- *Parseval's identity in $`H^{s,2}(\mathbb{T}^d)`.* If $`f \in L^2(\mathbb{T}^d)` has the Fourier
+coefficients $`\hat{f}(n) = (1 + \|n\|^2)^{s/2} c(n)`, then
+$`\|f\|^2 = \sum_n ((1 + \|n\|^2)^{s/2})^2 \|c(n)\|^2`. -/
 theorem hasSum_sq_mul_norm_sq_of_mFourierCoeff_eq {f : Lp ℂ 2 (volume : Measure (UnitAddTorus d))}
     (hf : ∀ n, mFourierCoeff f n = (((1 + ‖latticePoint n‖ ^ 2) ^ (s / 2) : ℝ) : ℂ) * c n) :
     HasSum (fun n ↦ ((1 + ‖latticePoint n‖ ^ 2) ^ (s / 2)) ^ 2 * ‖c n‖ ^ 2) (‖f‖ ^ 2) :=
   (hasSum_norm_sq_mFourierCoeff f).congr_fun fun n ↦ by
     rw [hf n, norm_mul, mul_pow, Complex.norm_real, Real.norm_of_nonneg (by positivity)]
 
-/-- **`H^{s,2}(𝕋ᵈ)` is a weighted `ℓ²` space.** A formal Fourier series `c` lies in `H^{s,2}(𝕋ᵈ)`
-exactly when `∑ₙ ((1 + ‖n‖²)^{s/2})² ‖c(n)‖² < ∞`. -/
+/-- *$`H^{s,2}(\mathbb{T}^d)` is a weighted $`\mathcal{l}^2` space.* A formal Fourier series
+{lean}`c` lies in $`H^{s,2}(\mathbb{T}^d)` exactly when
+$`\sum_n ((1 + \|n\|^2)^{s/2})^2 \|c(n)\|^2 < \infty`. -/
 theorem memSobolev_two_iff :
     MemSobolev s 2 c ↔
       Summable fun n ↦ ((1 + ‖latticePoint n‖ ^ 2) ^ (s / 2)) ^ 2 * ‖c n‖ ^ 2 := by

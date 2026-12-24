@@ -10,31 +10,37 @@ public import Mathlib.Analysis.Calculus.BumpFunction.Normed
 public import Mathlib.MeasureTheory.Function.LpSeminorm.Indicator
 public import TauCeti.Analysis.Distribution.TestFunction.Approximation
 import Mathlib.MeasureTheory.Measure.Haar.Unique
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Interior mollification of domain Sobolev functions
 
-A function and its weak derivative in `Lᵖ(Ω)`, for `1 ≤ p ≤ ∞`, can be extended by zero
-and convolved with a smooth compactly supported kernel. Wherever the translated kernel
-support lies inside `Ω`, the classical derivative of the mollification is the mollification
-of the weak derivative. Zero extension need not preserve weak differentiability at the boundary;
-the support condition ensures that no boundary term enters the identity.
+A function and its weak derivative in $`L^p(\Omega)`, for $`1 \le p \le \infty`, can be extended by
+zero and convolved with a smooth compactly supported kernel. Wherever the translated kernel support
+lies inside $`\Omega`, the classical derivative of the mollification is the mollification of the
+weak derivative. Zero extension need not preserve weak differentiability at the boundary; the
+support condition ensures that no boundary term enters the identity.
 
-`HasWeakFDerivOn.hasFDerivAt_indicator_convolution_right` states this for arbitrary kernels.
-`HasWeakFDerivOn.hasFDerivAt_indicator_convolution_normed` specializes to normalized smooth bumps,
-with the geometric condition that the closed ball of the outer radius lies inside the domain.
-`HasWeakFDerivOn.fderiv_normed_convolution_indicator_apply` restates the derivative identity in a
-fixed direction, with the bump as the left factor of the convolution.
-The vector-valued formulation applies to successive weak derivative fields when constructing
-smooth local approximations in higher-order Sobolev spaces.
+{forward (full := TauCeti.HasWeakFDerivOn.hasFDerivAt_indicator_convolution_right)}`HasWeakFDerivOn.hasFDerivAt_indicator_convolution_right`
+states this for arbitrary kernels.
+{forward (full := TauCeti.HasWeakFDerivOn.hasFDerivAt_indicator_convolution_normed)}`HasWeakFDerivOn.hasFDerivAt_indicator_convolution_normed`
+specializes to normalized smooth bumps, with the geometric condition that the closed ball of the
+outer radius lies inside the domain.
+{forward (full := TauCeti.HasWeakFDerivOn.fderiv_normed_convolution_indicator_apply)}`HasWeakFDerivOn.fderiv_normed_convolution_indicator_apply`
+restates the derivative identity in a fixed direction, with the bump as the left factor of the
+convolution. The vector-valued formulation applies to successive weak derivative fields when
+constructing smooth local approximations in higher-order Sobolev spaces.
 
-`HasWeakFDerivOn.exists_testFunction_convolution_normed` packages the mollifications of a compactly
-supported field as test functions on `Ω` whose derivatives near the support are the mollifications
-of the weak derivative; this approximates Sobolev test fields by smooth ones.
+{forward (full := TauCeti.HasWeakFDerivOn.exists_testFunction_convolution_normed)}`HasWeakFDerivOn.exists_testFunction_convolution_normed`
+packages the mollifications of a compactly supported field as test functions on $`\Omega` whose
+derivatives near the support are the mollifications of the weak derivative; this approximates
+Sobolev test fields by smooth ones.
 
 ## References
 
-L. C. Evans, *Partial Differential Equations*, Chapter 5, §5.3.1.
+L. C. Evans, _Partial Differential Equations_, Chapter 5, §5.3.1.
 -/
 
 public section
@@ -49,10 +55,11 @@ variable {E F : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [NormedSpace �
   {mu : Measure E} [SFinite mu] [IsLocallyFiniteMeasure mu]
   {Omega : Opens E} {u : E → F} {U : E → E →L[ℝ] F} {p q : ℝ≥0∞}
 
-/-- If `U` is a weak derivative field of `u` on `Omega`, with `u ∈ Lᵖ(Omega)` and
-`U ∈ L^q(Omega)` for `1 ≤ p, q ≤ ∞`, the convolution of the zero extension of `u` with a
-smooth compactly supported kernel `rho` has derivative at `x` the convolution of the zero
-extension of `U` with `rho`, whenever `x - tsupport rho ⊆ Omega`. -/
+/-- If {lean}`U` is a weak derivative field of {lean}`u` on {lean}`Omega`, with $`u \in L^p(\Omega)`
+and $`U \in L^q(\Omega)` for $`1 \le p, q \le \infty`, the convolution of the zero extension of
+{lean}`u` with a smooth compactly supported kernel {lean}`rho` has derivative at {lean}`x` the
+convolution of the zero extension of {lean}`U` with {lean}`rho`, whenever
+{lean}`(fun y => x - y) '' tsupport rho ⊆ Omega`. -/
 theorem HasWeakFDerivOn.hasFDerivAt_indicator_convolution_right
     [mu.IsAddLeftInvariant] (h : HasWeakFDerivOn mu Omega u U)
     (hu : MemLp u p (mu.restrict Omega)) (hU : MemLp U q (mu.restrict Omega))
@@ -72,9 +79,10 @@ theorem HasWeakFDerivOn.hasFDerivAt_indicator_convolution_right
   exact h.indicator.hasFDerivAt_convolution_right (hu_ext.locallyIntegrable hp)
     (hU_ext.locallyIntegrable hq) rho hrho hrho_cpt x hx
 
-/-- Where `x - tsupport rho ⊆ Omega`, the Fréchet derivative of the convolution of the zero
-extension of `u` with `rho` equals the convolution of the zero extension of its weak derivative
-field `U` with `rho`. The fields may have different integrability exponents `1 ≤ p, q ≤ ∞`. -/
+/-- Where {lean}`(fun y => x - y) '' tsupport rho ⊆ Omega`, the Fréchet derivative of the
+convolution of the zero extension of {lean}`u` with {lean}`rho` equals the convolution of the zero
+extension of its weak derivative field {lean}`U` with {lean}`rho`. The fields may have different
+integrability exponents $`1 \le p, q \le \infty`. -/
 theorem HasWeakFDerivOn.fderiv_indicator_convolution_right
     [mu.IsAddLeftInvariant] (h : HasWeakFDerivOn mu Omega u U)
     (hu : MemLp u p (mu.restrict Omega)) (hU : MemLp U q (mu.restrict Omega))
@@ -90,9 +98,9 @@ theorem HasWeakFDerivOn.fderiv_indicator_convolution_right
   (h.hasFDerivAt_indicator_convolution_right hu hU hp hq rho hrho hrho_cpt x hx).fderiv
 
 omit [SFinite mu] [IsLocallyFiniteMeasure mu] in
-/-- At any point `x` whose closed ball of radius `phi.rOut` lies in `Omega`, the mollification
-of the zero extension of `u` by the normalized bump has derivative the mollification of the
-zero extension of its weak derivative field `U`. -/
+/-- At any point {lean}`x` whose closed ball of radius {lean}`phi.rOut` lies in {lean}`Omega`, the
+mollification of the zero extension of {lean}`u` by the normalized bump has derivative the
+mollification of the zero extension of its weak derivative field {lean}`U`. -/
 theorem HasWeakFDerivOn.hasFDerivAt_indicator_convolution_normed
     [FiniteDimensional ℝ E] [HasContDiffBump E] [mu.IsAddHaarMeasure]
     (h : HasWeakFDerivOn mu Omega u U)
@@ -114,9 +122,9 @@ theorem HasWeakFDerivOn.hasFDerivAt_indicator_convolution_normed
     sub_zero] using hy
 
 omit [SFinite mu] [IsLocallyFiniteMeasure mu] in
-/-- At a point `x` with `closedBall x phi.rOut ⊆ Omega`, the Fréchet derivative of the
-mollification of the zero extension of `u` by the normalized bump equals the mollification
-of the zero extension of its weak derivative field `U`. -/
+/-- At a point {lean}`x` with {lean}`Metric.closedBall x phi.rOut ⊆ Omega`, the Fréchet derivative
+of the mollification of the zero extension of {lean}`u` by the normalized bump equals the
+mollification of the zero extension of its weak derivative field {lean}`U`. -/
 theorem HasWeakFDerivOn.fderiv_indicator_convolution_normed
     [FiniteDimensional ℝ E] [HasContDiffBump E] [mu.IsAddHaarMeasure]
     (h : HasWeakFDerivOn mu Omega u U)
@@ -132,12 +140,13 @@ theorem HasWeakFDerivOn.fderiv_indicator_convolution_normed
   (h.hasFDerivAt_indicator_convolution_normed hu hU hp hq phi x hx).fderiv
 
 omit [SFinite mu] [IsLocallyFiniteMeasure mu] in
-/-- **Mollifications of compactly supported Sobolev fields are test functions.** Let `u` be a
-compactly supported `Lᵖ` field with weak derivative field `U ∈ L^q(Omega)`, `1 ≤ p, q`, and let
-the closed `δ`-balls around the points of `K = cthickening δ (tsupport u)` lie in `Omega`. Then
-for a normalized bump `phi` with `phi.rOut ≤ δ`, the mollification of `u` by `phi` is a test
-function on `Omega` supported in `K`, whose derivative on `K` is the mollification of the zero
-extension of `U`. -/
+/-- *Mollifications of compactly supported Sobolev fields are test functions.* Let {lean}`u` be a
+compactly supported $`L^p` field with weak derivative field $`U \in L^q(\Omega)`, $`1 \le p, q`, and
+let the closed {lean}`δ`-balls around the points of
+$`K = \operatorname{cthickening}(\delta, \operatorname{tsupport}(u))` lie in {lean}`Omega`. Then for
+a normalized bump {lean}`phi` with {lean}`phi.rOut ≤ δ`, the mollification of {lean}`u` by
+{lean}`phi` is a test function on {lean}`Omega` supported in $`K`, whose derivative on $`K` is the
+mollification of the zero extension of {lean}`U`. -/
 theorem HasWeakFDerivOn.exists_testFunction_convolution_normed
     [FiniteDimensional ℝ E] [HasContDiffBump E] [mu.IsAddHaarMeasure]
     (h : HasWeakFDerivOn mu Omega u U) (huc : HasCompactSupport u) (hu : MemLp u p mu)
@@ -163,9 +172,11 @@ theorem HasWeakFDerivOn.exists_testFunction_convolution_normed
   exact this
 
 omit [SFinite mu] in
-/-- At a point `x` with `closedBall x phi.rOut ⊆ Omega`, the derivative in a direction `e` of the
-mollification `phi.normed mu ⋆ u` of the zero extension of `u`, with the bump on the left, is the
-mollification of the zero extension of the weak directional derivative `fun y => U y e`. -/
+/-- At a point {lean}`x` with {lean}`Metric.closedBall x phi.rOut ⊆ Omega`, the derivative in a
+direction {lean}`e` of the mollification
+{lean}`phi.normed mu ⋆[ContinuousLinearMap.lsmul ℝ ℝ, mu] u` of the zero extension of {lean}`u`,
+with the bump on the left, is the mollification of the zero extension of the weak directional
+derivative {lean}`fun y => U y e`. -/
 theorem HasWeakFDerivOn.fderiv_normed_convolution_indicator_apply
     [FiniteDimensional ℝ E] [HasContDiffBump E] [mu.IsAddHaarMeasure] [mu.IsNegInvariant]
     (h : HasWeakFDerivOn mu Omega u U)

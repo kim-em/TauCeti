@@ -9,22 +9,24 @@ public import TauCeti.Analysis.Sobolev.Wkp.Restriction
 public import TauCeti.Analysis.Sobolev.GraphStep.LocalCompactness
 public import TauCeti.Analysis.Sobolev.Wkp.Compactness
 
+set_option doc.verso true
+
 /-!
 # Local Rellich compactness at every Sobolev order
 
 Restriction to a relatively compact open subdomain, followed by forgetting one derivative,
-is compact from `W^{k+1,p}` to `W^{k,p}` for every natural `k` and `1 ≤ p ≤ ∞`. Neither
+is compact from $`W^{k+1,p}` to $`W^{k,p}` for every natural $`k` and $`1 \le p \le \infty`. Neither
 boundedness nor boundary regularity of the ambient open domain is required.
 
 The first-order theorem supplies compactness of the values. At every further graph step,
 finite-dimensional vector-valued local Rellich supplies compactness of the highest retained
 derivative field. The preceding Sobolev component is compact by induction. The componentwise
-criterion `TauCeti.Wkp.isCompactOperator_of_isCompactOperator_lowerOrderL_iteratedGradientL`
+criterion {name}`TauCeti.Wkp.isCompactOperator_of_isCompactOperator_lowerOrderL_iteratedGradientL`
 combines the two, giving compactness in the full lower-order Sobolev norm.
 
 ## References
 
-* H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*,
+* H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_,
   Theorem 9.16; the higher-order local version follows by applying the first-order theorem
   to the weak derivative fields.
 -/
@@ -42,8 +44,8 @@ variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpa
   [FiniteDimensional ℝ E] [BorelSpace E] {mu : Measure E} [mu.IsAddHaarMeasure]
   {Omega V : Opens E} {p : ENNReal} [Fact (1 ≤ p)]
 
-/-- **Higher-order local Rellich compactness.** Restriction loses one derivative compactly
-on every relatively compact open subdomain for every `1 ≤ p ≤ ∞`. -/
+/-- *Higher-order local Rellich compactness.* Restriction loses one derivative compactly
+on every relatively compact open subdomain for every $`1 \le p \le \infty`. -/
 theorem isCompactOperator_restrictL_lowerOrderL
     (hVc : IsCompact (closure (V : Set E))) (hVO : closure (V : Set E) ⊆ Omega) :
     ∀ k : ℕ, IsCompactOperator
@@ -93,8 +95,8 @@ theorem isCompactOperator_restrictL_lowerOrderL
         rw [heq]
         exact WeakDerivStep.isCompactOperator_restrictBaseL base hVc hVO
 
-/-- A bounded sequence in `W^{k+1,p}(Ω)` has a subsequence whose restrictions converge in the
-actual `W^{k,p}(V)` norm on every fixed relatively compact open subdomain `V`. -/
+/-- A bounded sequence in $`W^{k+1,p}(\Omega)` has a subsequence whose restrictions converge in the
+actual $`W^{k,p}(V)` norm on every fixed relatively compact open subdomain {lean}`V`. -/
 theorem exists_subseq_tendsto_restrict_lowerOrder
     (hVc : IsCompact (closure (V : Set E))) (hVO : closure (V : Set E) ⊆ Omega)
     (k : ℕ) {u : ℕ → Wkp mu Omega p (k + 1)} {R : ℝ} (hu : ∀ n, ‖u n‖ ≤ R) :

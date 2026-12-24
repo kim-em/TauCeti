@@ -10,39 +10,43 @@ public import TauCeti.Analysis.Sobolev.Wkp.Mollification
 public import TauCeti.Analysis.Sobolev.Wkp.Zero
 import TauCeti.Analysis.Calculus.BumpFunction.Convolution
 import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local smooth approximation in higher-order Sobolev spaces
 
-On an open subdomain with compact closure inside `Ω`, restrictions of test functions on `Ω`
-approximate every `W^{k,p}(Ω)` function in the full Sobolev norm, for `1 ≤ p < ∞`.
-No regularity of the boundary is needed. The approximants control every weak derivative through
-order `k`, and are smooth on the entire larger domain. This is the local approximation step
-in the Meyers–Serrin theorem; it does not assert global density on an arbitrary open domain.
+On an open subdomain with compact closure inside $`\Omega`, restrictions of test functions on
+$`\Omega` approximate every $`W^{k,p}(\Omega)` function in the full Sobolev norm, for
+$`1 \le p < \infty`. No regularity of the boundary is needed. The approximants control every weak
+derivative through order $`k`, and are smooth on the entire larger domain. This is the local
+approximation step in the Meyers–Serrin theorem; it does not assert global density on an arbitrary
+open domain.
 
 The construction mollifies zero extensions at radii smaller than the distance to the boundary,
 then multiplies the smooth representative by a fixed test function equal to one near the
 smaller domain. Interior derivative identities identify all its derivatives with mollified
 weak derivative fields.
 
-The mollified fields `TauCeti.Wkp.smoothField` converge in `Lᵖ(Ω)` as the bump radii tend to
-zero (`TauCeti.Wkp.tendsto_eLpNorm_smoothField_sub`), so along a subsequence the gradients of the
-mollifications of a `W^{1,p}(Ω)` function converge to its weak gradient almost everywhere
-(`TauCeti.Wkp.exists_strictMono_ae_tendsto_gradient_smoothField`). For a `W^{2,p}(Ω)` function
-with a continuous representative `ū`, a single mollification is then a smooth function close to
-`ū` uniformly on a given compact subset `K` of `Ω` and with Hessian close to the weak Hessian in
-`Lᵖ(K)`
-(`TauCeti.Wkp.exists_contDiff_abs_sub_le_and_eLpNorm_fderiv_gradient_sub_le`). This is how
+The mollified fields {name}`TauCeti.Wkp.smoothField` converge in $`L^p(\Omega)` as the bump radii
+tend to zero ({forward}`TauCeti.Wkp.tendsto_eLpNorm_smoothField_sub`), so along a subsequence the
+gradients of the mollifications of a $`W^{1,p}(\Omega)` function converge to its weak gradient
+almost everywhere ({forward}`TauCeti.Wkp.exists_strictMono_ae_tendsto_gradient_smoothField`). For a
+$`W^{2,p}(\Omega)` function with a continuous representative {forward_lean}`ū`, a single
+mollification is then a smooth function close to {forward_lean}`ū` uniformly on a given compact
+subset $`K` of $`\Omega` and with Hessian close to the weak Hessian in $`L^p(K)`
+({forward}`TauCeti.Wkp.exists_contDiff_abs_sub_le_and_eLpNorm_fderiv_gradient_sub_le`). This is how
 estimates for classical solutions of second-order equations pass to strong solutions. For
-restrictions of test functions from a larger open set, `TauCeti.Wkp.restrictTestFunctionClosure`
-packages their Sobolev-norm closure as a submodule and
-`TauCeti.Wkp.range_restrictL_ofTestFunctionₗ_top` identifies the range of restricted whole-space
-test functions with smooth compactly supported representatives.
+restrictions of test functions from a larger open set,
+{forward}`TauCeti.Wkp.restrictTestFunctionClosure` packages their Sobolev-norm closure as a
+submodule and {forward}`TauCeti.Wkp.range_restrictL_ofTestFunctionₗ_top` identifies the range of
+restricted whole-space test functions with smooth compactly supported representatives.
 
 ## References
 
-L. C. Evans, *Partial Differential Equations*, Chapter 5, §5.3.1. The proof uses the
-interior convolution identities and the local `Lᵖ` approximate identity already in Tau Ceti.
+L. C. Evans, _Partial Differential Equations_, Chapter 5, §5.3.1. The proof uses the
+interior convolution identities and the local $`L^p` approximate identity already in Tau Ceti.
 -/
 
 public section
@@ -95,7 +99,7 @@ private theorem iteratedGradient_localTest (chi : 𝓓(Omega, ℝ))
     ((localTest_eventuallyEq chi hchi phi (k + 1) u x hx).iteratedGradientChain k).eq_of_nhds]
   exact iteratedGradientChain_smoothField_value k u phi x (hphi x hx)
 
-/-- The restricted `Lᵖ` class of a mollified zero extension used in the approximation. -/
+/-- The restricted $`L^p` class of a mollified zero extension used in the approximation. -/
 private def localAverage {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (hp : p ≠ ∞) (phi : ContDiffBump (0 : E))
     (f : Lp F p (mu.restrict Omega)) : Lp F p (mu.restrict U) :=
@@ -115,7 +119,7 @@ private theorem localAverage_ae {F : Type*} [NormedAddCommGroup F] [NormedSpace 
     simpa only [Measure.restrict_univ, smoothField_def] using he')
 
 /-- As the bump radii tend to zero, the mollifications of a zero-extended field
-`f ∈ Lᵖ(Ω; F)`, `p < ∞`, converge to `f` in `Lᵖ(Ω; F)`. -/
+$`f \in L^p(\Omega; F)`, $`p < \infty`, converge to {lean}`f` in $`L^p(\Omega; F)`. -/
 theorem tendsto_eLpNorm_smoothField_sub {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     [CompleteSpace F] (hp : p ≠ ∞) {I : Type*} {l : Filter I} {phi : I → ContDiffBump (0 : E)}
     (hphi : Tendsto (fun i => (phi i).rOut) l (𝓝 0)) (f : Lp F p (mu.restrict Omega)) :
@@ -129,9 +133,10 @@ theorem tendsto_eLpNorm_smoothField_sub {F : Type*} [NormedAddCommGroup F] [Norm
       (ν := mu.restrict (Omega : Set E)) (c := 1) (by simp) (by simp) f] with x h1 h2
   simp only [Pi.sub_apply, ← h1, h2, localAverage]
 
-/-- Along a subsequence, the gradients of the mollifications of `u ∈ W^{1,p}(Ω)`, `p < ∞`, with
-bump radii tending to zero converge to the weak gradient almost everywhere on `Ω`: near each point
-of `Ω` they are the mollified weak gradients, which converge to it in `Lᵖ(Ω)`. -/
+/-- Along a subsequence, the gradients of the mollifications of $`u \in W^{1,p}(\Omega)`,
+$`p < \infty`, with bump radii tending to zero converge to the weak gradient almost everywhere on
+$`\Omega`: near each point of $`\Omega` they are the mollified weak gradients, which converge to it
+in $`L^p(\Omega)`. -/
 theorem exists_strictMono_ae_tendsto_gradient_smoothField (hp : p ≠ ∞) (u : Wkp mu Omega p 1)
     {phi : ℕ → ContDiffBump (0 : E)} (hphi : Tendsto (fun k => (phi k).rOut) atTop (𝓝 0)) :
     ∃ ψ : ℕ → ℕ, StrictMono ψ ∧ ∀ᵐ y ∂mu, y ∈ Omega →
@@ -150,8 +155,8 @@ theorem exists_strictMono_ae_tendsto_gradient_smoothField (hp : p ≠ ∞) (u : 
   exact (gradient_smoothField u (phi (ψ j)) y
     ((Metric.closedBall_subset_ball hj).trans hρΩ)).symm
 
-/-- The restriction to `U` of the `W^{k,p}(Ω)` element of a test function is represented on `U`
-by that test function. -/
+/-- The restriction to {lean}`U` of the $`W^{k,p}(\Omega)` element of a test function is represented
+on {lean}`U` by that test function. -/
 theorem value_restrictL_ofTestFunctionₗ_ae (hU : U ≤ Omega) (k : ℕ) (phi : 𝓓(Omega, ℝ)) :
     (value k (restrictL hU k (ofTestFunctionₗ (mu := mu) (p := p) k phi)) : E → ℝ)
       =ᵐ[mu.restrict U] phi := by
@@ -161,9 +166,9 @@ theorem value_restrictL_ofTestFunctionₗ_ae (hU : U ≤ Omega) (k : ℕ) (phi :
     (testFunctionLp_apply_ae (mu := mu) p phi).filter_mono hmono] with x h1 h2
   rw [h1, value_ofTestFunctionₗ, h2]
 
-/-- An element of `W^{k,p}(Ω)` is the restriction of a test function on the whole space if and only
-if its value is represented almost everywhere on `Ω` by a smooth compactly supported function on
-`E`. -/
+/-- An element of $`W^{k,p}(\Omega)` is the restriction of a test function on the whole space if and
+only if its value is represented almost everywhere on $`\Omega` by a smooth compactly supported
+function on {lean}`E`. -/
 theorem range_restrictL_ofTestFunctionₗ_top (k : ℕ) :
     (range fun psi : 𝓓((⊤ : Opens E), ℝ) =>
       restrictL (le_top : Omega ≤ ⊤) k (ofTestFunctionₗ (mu := mu) (p := p) k psi)) =
@@ -179,15 +184,15 @@ theorem range_restrictL_ofTestFunctionₗ_top (k : ℕ) :
     exact ⟨psi, ext k (Lp.ext
       ((value_restrictL_ofTestFunctionₗ_ae (le_top : Omega ≤ ⊤) k psi).trans hu.symm))⟩
 
-/-- The closure in `W^{k,p}(U)` of the restrictions to `U` of test functions on `Ω`, as an
-`ℝ`-submodule of `W^{k,p}(U)`. -/
+/-- The closure in $`W^{k,p}(U)` of the restrictions to {lean}`U` of test functions on $`\Omega`, as
+an $`\mathbb{R}`-submodule of $`W^{k,p}(U)`. -/
 def restrictTestFunctionClosure (mu : Measure E) [mu.IsAddHaarMeasure] {Omega U : Opens E}
     (hU : U ≤ Omega) (p : ENNReal) [Fact (1 ≤ p)] (k : ℕ) : Submodule ℝ (Wkp mu U p k) :=
   (LinearMap.range ((restrictL hU k).toLinearMap ∘ₗ
     ofTestFunctionₗ (mu := mu) (p := p) k)).topologicalClosure
 
-/-- Membership in `TauCeti.Wkp.restrictTestFunctionClosure` is membership in the Sobolev-norm
-closure of the restrictions to `U` of test functions on `Ω`. -/
+/-- Membership in {name}`TauCeti.Wkp.restrictTestFunctionClosure` is membership in the Sobolev-norm
+closure of the restrictions to {lean}`U` of test functions on $`\Omega`. -/
 theorem mem_restrictTestFunctionClosure_iff (hU : U ≤ Omega) {k : ℕ} {u : Wkp mu U p k} :
     u ∈ restrictTestFunctionClosure mu hU p k ↔
       u ∈ closure (range fun psi : 𝓓(Omega, ℝ) =>
@@ -256,8 +261,8 @@ private theorem tendsto_restrict_localTest (hp : p ≠ ∞) (hU : U ≤ Omega)
       Wkp.tendsto_mollified_iteratedGradient hp hU hphi k u
     simpa only [← iteratedGradient_restrict_localTest hp hU chi hchi _ (hinterior _) k u] using h
 
-/-- On every open subdomain with compact closure inside `Ω`, restrictions of test functions
-on `Ω` approximate the restriction of a `W^{k,p}(Ω)` element in the full Sobolev norm.
+/-- On every open subdomain with compact closure inside $`\Omega`, restrictions of test functions
+on $`\Omega` approximate the restriction of a $`W^{k,p}(\Omega)` element in the full Sobolev norm.
 The order is arbitrary, and no boundary regularity is assumed. -/
 theorem exists_testFunction_approximation_restrictL (hp : p ≠ ∞)
     (hcompact : IsCompact (closure (U : Set E)))
@@ -281,8 +286,8 @@ theorem exists_testFunction_approximation_restrictL (hp : p ≠ ∞)
   exact (Metric.closedBall_subset_closedBall (ContDiffBump.rOut_shrinking_le hδ j)).trans
     ((Metric.closedBall_subset_cthickening (subset_closure hx) δ).trans hδO)
 
-/-- The restriction of a `W^{k,p}(Ω)` function to an open subdomain compactly contained in `Ω`
-is in the Sobolev-norm closure of restrictions of test functions on the larger domain. -/
+/-- The restriction of a $`W^{k,p}(\Omega)` function to an open subdomain compactly contained in
+$`\Omega` is in the Sobolev-norm closure of restrictions of test functions on the larger domain. -/
 theorem restrictL_mem_closure_range_ofTestFunctionₗ (hp : p ≠ ∞)
     (hcompact : IsCompact (closure (U : Set E)))
     (hclosure : closure (U : Set E) ⊆ Omega) (k : ℕ) (u : Wkp mu Omega p k) :
@@ -293,9 +298,9 @@ theorem restrictL_mem_closure_range_ofTestFunctionₗ (hp : p ≠ ∞)
   obtain ⟨psi, hpsi⟩ := exists_testFunction_approximation_restrictL hp hcompact hclosure k u
   exact mem_closure_of_tendsto hpsi (Eventually.of_forall fun j => ⟨psi j, rfl⟩)
 
-/-- The order-one case of `TauCeti.Wkp.restrictL_mem_closure_range_ofTestFunctionₗ`, stated with
-`W1p.restrictL` and `W1p.ofTestFunctionₗ` so that first-order callers need not rewrite through
-`Wkp.restrictL_one` and `Wkp.ofTestFunctionₗ_one`. -/
+/-- The order-one case of {name}`TauCeti.Wkp.restrictL_mem_closure_range_ofTestFunctionₗ`, stated
+with {name}`W1p.restrictL` and {name}`W1p.ofTestFunctionₗ` so that first-order callers need not
+rewrite through {name}`Wkp.restrictL_one` and {name}`Wkp.ofTestFunctionₗ_one`. -/
 theorem _root_.TauCeti.W1p.restrictL_mem_closure_range_ofTestFunctionₗ (hp : p ≠ ∞)
     (hcompact : IsCompact (closure (U : Set E)))
     (hclosure : closure (U : Set E) ⊆ Omega) (u : W1p mu Omega p) :
@@ -307,10 +312,11 @@ theorem _root_.TauCeti.W1p.restrictL_mem_closure_range_ofTestFunctionₗ (hp : p
   simp only [Wkp.restrictL_one, Wkp.ofTestFunctionₗ_one] at h
   exact h
 
-/-- **Smooth approximation of a `W^{2,p}` function on a compact set.** Let `u ∈ W^{2,p}(Ω)`,
-`p < ∞`, have a representative `ū` continuous on `Ω`, and let `K ⊆ Ω` be compact. For every
-`η > 0` there is a smooth function `v` on the whole space with `|v - ū| ≤ η` on `K` whose Hessian
-`D²v` is within `η` of the weak Hessian of `u` in `Lᵖ(K)`. -/
+/-- *Smooth approximation of a $`W^{2,p}` function on a compact set.* Let $`u \in W^{2,p}(\Omega)`,
+$`p < \infty`, have a representative {lean}`ū` continuous on $`\Omega`, and let
+$`K \subseteq \Omega` be compact. For every $`\eta > 0` there is a smooth function $`v` on the whole
+space with $`|v - \bar{u}| \le \eta` on {lean}`K` whose Hessian $`D^2v` is within {lean}`η` of the
+weak Hessian of {lean}`u` in $`L^p(K)`. -/
 theorem exists_contDiff_abs_sub_le_and_eLpNorm_fderiv_gradient_sub_le (hp : p ≠ ∞)
     (u : Wkp mu Omega p 2) {ū : E → ℝ} (hcont : ContinuousOn ū Omega)
     (hū : (value 2 u : E → ℝ) =ᵐ[mu.restrict Omega] ū) {K : Set E} (hK : IsCompact K)

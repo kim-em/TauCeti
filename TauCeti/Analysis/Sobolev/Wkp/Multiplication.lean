@@ -12,29 +12,32 @@ import Mathlib.Analysis.Calculus.ContDiff.Bounds
 import Mathlib.Analysis.Normed.Operator.Extend
 import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
 import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded smooth multiplication in zero-boundary Sobolev spaces
 
-Multiplication by a smooth scalar function whose derivatives through order `k` are bounded
-by `M` preserves `W^{k,p}_0(Ω)`, with operator norm at most `2^(k+1) M`. This holds for
-`1 ≤ p ≤ ∞` on any open domain, without boundary regularity. The estimate includes every
+Multiplication by a smooth scalar function whose derivatives through order $`k` are bounded
+by $`M` preserves $`W^{k,p}_0(\Omega)`, with operator norm at most $`2^{k+1} M`. This holds for
+$`1 \le p \le \infty` on any open domain, without boundary regularity. The estimate includes every
 recorded weak derivative in the iterated graph norm.
 
-The underlying estimate, `TauCeti.Wkp.norm_ofTestFunctionₗ_le_of_eqOn_mul`, needs only that the
-multiplied function be a `Cᵏ` representative `f` of some `u ∈ W^{k,p}(Ω)`: a test function equal
-to `ψ f` on `Ω` has norm at most `2^(k+1) M ‖u‖`. It controls the error when a smooth
-approximation is multiplied by a fixed cutoff. Extending the resulting map on test functions to
-their closure gives the zero-boundary operator. This file does not assert multiplication on all
-of `W^{k,p}(Ω)`.
+The underlying estimate, {forward}`TauCeti.Wkp.norm_ofTestFunctionₗ_le_of_eqOn_mul`, needs only that
+the multiplied function be a $`C^k` representative $`f` of some $`u \in W^{k,p}(\Omega)`: a test
+function equal to $`\psi f` on $`\Omega` has norm at most $`2^{k+1} M \|u\|`. It controls the error
+when a smooth approximation is multiplied by a fixed cutoff. Extending the resulting map on test
+functions to their closure gives the zero-boundary operator. This file does not assert
+multiplication on all of $`W^{k,p}(\Omega)`.
 
 ## References
 
-L. C. Evans, *Partial Differential Equations*, §5.2.3 and §5.3.2.
+L. C. Evans, _Partial Differential Equations_, §5.2.3 and §5.3.2.
 
 Adapted from Tau Ceti contribution
 [#12418](https://github.com/TauCetiProject/TauCeti/pull/12418),
-*Bound smooth multiplication in higher-order zero-boundary Sobolev spaces*.
+_Bound smooth multiplication in higher-order zero-boundary Sobolev spaces_.
 -/
 
 public section
@@ -143,9 +146,10 @@ private theorem norm_ofTestFunction_one_le_of_eqOn_mul {psi : E → ℝ}
   simp only [Wkp.ofTestFunctionₗ_one]
   convert h' using 1 <;> rfl
 
-/-- Let `u ∈ W^{k,p}(Ω)` have a representative `f` which is `Cᵏ` on `Ω`. If a test function
-`Phi` agrees on `Ω` with the product of `f` and a smooth scalar function whose derivatives through
-order `k` are bounded by `M`, then the full `W^{k,p}` norm of `Phi` is at most `2^(k+1) M ‖u‖`. -/
+/-- Let $`u \in W^{k,p}(\Omega)` have a representative {lean}`f` which is $`C^k` on $`\Omega`. If a
+test function {lean}`Phi` agrees on $`\Omega` with the product of {lean}`f` and a smooth scalar
+function whose derivatives through order {lean}`k` are bounded by {lean}`M`, then the full
+$`W^{k,p}` norm of {lean}`Phi` is at most $`2^{k+1} M \|u\|`. -/
 theorem Wkp.norm_ofTestFunctionₗ_le_of_eqOn_mul (k : ℕ) {psi : E → ℝ}
     (hpsi : ContDiff ℝ (⊤ : ℕ∞) psi) {M : ℝ}
     (hbound : ∀ i ≤ k, ∀ x ∈ Omega, ‖iteratedFDeriv ℝ i psi x‖ ≤ M)
@@ -199,7 +203,7 @@ theorem Wkp.norm_ofTestFunctionₗ_le_of_eqOn_mul (k : ℕ) {psi : E → ℝ}
         mul_nonneg (by positivity : 0 ≤ 2 ^ (k + 2) * M) (norm_nonneg u)]
 
 /-- Multiplying a test function by a smooth scalar function with derivatives through order
-`k` bounded by `M` increases its full `W^{k,p}` norm by at most `2^(k+1) M`. -/
+{lean}`k` bounded by {lean}`M` increases its full $`W^{k,p}` norm by at most $`2^{k+1} M`. -/
 theorem Wkp.norm_ofTestFunctionₗ_bilinLeftCLM_le (k : ℕ) {psi : E → ℝ}
     (hpsi : ContDiff ℝ (⊤ : ℕ∞) psi) {M : ℝ}
     (hbound : ∀ i ≤ k, ∀ x ∈ Omega, ‖iteratedFDeriv ℝ i psi x‖ ≤ M)
@@ -214,9 +218,9 @@ theorem Wkp.norm_ofTestFunctionₗ_bilinLeftCLM_le (k : ℕ) {psi : E → ℝ}
 
 namespace Wkp0
 
-/-- A continuous linear endomorphism associated to a smooth scalar function on
-`W^{k,p}_0(Ω)`. When the derivatives through order `k` are bounded on `Ω`, its action
-on test functions is characterized by `contDiffSMulL_apply_ofTestFunction`. -/
+/-- A continuous linear endomorphism associated to a smooth scalar function on $`W^{k,p}_0(\Omega)`.
+When the derivatives through order {lean}`k` are bounded on $`\Omega`, its action on test functions
+is characterized by {forward}`contDiffSMulL_apply_ofTestFunction`. -/
 def contDiffSMulL (k : ℕ) {psi : E → ℝ} (hpsi : ContDiff ℝ (⊤ : ℕ∞) psi) :
     Wkp0 mu Omega p k →L[ℝ] Wkp0 mu Omega p k :=
   ((Wkp0.ofTestFunctionₗ (mu := mu) (p := p) k).comp
@@ -241,7 +245,7 @@ theorem contDiffSMulL_apply_ofTestFunction (k : ℕ) {psi : E → ℝ}
             k hpsi hbound phi⟩ phi
 
 /-- Smooth multiplication commutes with forgetting the highest weak derivative when the
-derivatives through order `k + 1` are bounded on `Ω`. -/
+derivatives through order $`k + 1` are bounded on $`\Omega`. -/
 theorem lowerOrderL_contDiffSMulL (k : ℕ) {psi : E → ℝ}
     (hpsi : ContDiff ℝ (⊤ : ℕ∞) psi) {M : ℝ}
     (hbound : ∀ i ≤ k + 1, ∀ x ∈ Omega, ‖iteratedFDeriv ℝ i psi x‖ ≤ M)
@@ -261,7 +265,7 @@ theorem lowerOrderL_contDiffSMulL (k : ℕ) {psi : E → ℝ}
         (fun i hi x hx => hbound i (hi.trans (Nat.le_succ k)) x hx)]
   exact congrFun heq u
 
-/-- The norm of smooth multiplication on `W^{k,p}_0(Ω)` is bounded explicitly in terms
+/-- The norm of smooth multiplication on $`W^{k,p}_0(\Omega)` is bounded explicitly in terms
 of the Sobolev order and a common bound on the multiplier's derivatives. -/
 theorem norm_contDiffSMulL_le (k : ℕ) {psi : E → ℝ}
     (hpsi : ContDiff ℝ (⊤ : ℕ∞) psi) {M : ℝ} (hM : 0 ≤ M)
@@ -274,8 +278,9 @@ theorem norm_contDiffSMulL_le (k : ℕ) {psi : E → ℝ}
           Wkp.norm_ofTestFunctionₗ_bilinLeftCLM_le (mu := mu) (p := p)
             k hpsi hbound phi)
 
-/-- Any continuous linear endomorphism of `W^{k,p}_0(Ω)` acting as pointwise multiplication by
-`psi` on test functions equals `contDiffSMulL k hpsi`. -/
+/-- Any continuous linear endomorphism of $`W^{k,p}_0(\Omega)` acting as pointwise multiplication by
+{lean}`psi` on test functions equals
+{lean}`(contDiffSMulL k hpsi : Wkp0 mu Omega p k →L[ℝ] Wkp0 mu Omega p k)`. -/
 theorem contDiffSMulL_unique (k : ℕ) {psi : E → ℝ}
     (hpsi : ContDiff ℝ (⊤ : ℕ∞) psi)
     (T : Wkp0 mu Omega p k →L[ℝ] Wkp0 mu Omega p k)

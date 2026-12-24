@@ -8,41 +8,47 @@ module
 public import TauCeti.Analysis.Sobolev.W1p.Multiplication
 import Mathlib.MeasureTheory.Function.Holder
 import TauCeti.Analysis.Calculus.BumpFunction.AEEq
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Operators on `W^{1,p}(Ω)` commuting with smooth multiplication
+# Operators on $`W^{1,p}(\Omega)` commuting with smooth multiplication
 
-Let `T` be a bounded linear operator from `W^{1,p}(Ω)` to `L^q(σ)`, such as a boundary trace. This
-file proves two generic facts about such operators, which need nothing about the shape of `Ω`.
+Let $`T` be a bounded linear operator from $`W^{1,p}(\Omega)` to $`L^q(\sigma)`, such as a boundary
+trace. This file proves two generic facts about such operators, which need nothing about the shape
+of $`\Omega`.
 
-* If `T` sends every function continuous on `closure Ω` to itself, and restrictions of test
-  functions are dense in `W^{1,p}(Ω)`, then `T (ψ u) = ψ T u` for every smooth `ψ` bounded together
-  with its gradient on `Ω` (`TauCeti.W1p.apply_contDiffSMul_ae_of_denseRange`).
-* If `T (ψ u) = ψ T u` for all such `ψ`, then `T` is **local**, even without linearity: `T u` on
-  an open set `U` depends only on `u` on `Ω ∩ U` (`TauCeti.W1p.apply_ae_eq_of_value_ae_eq_inter`),
-  and if `T` moreover sends functions continuous on `closure Ω` to themselves, then `T u = f` on `U`
-  as soon as `u = f` on `Ω ∩ U` for some `f` continuous on `closure Ω ∩ U`
-  (`TauCeti.W1p.apply_ae_eq_of_continuousOn_inter`).
+* If $`T` sends every function continuous on $`\operatorname{closure}(\Omega)` to itself, and
+  restrictions of test functions are dense in $`W^{1,p}(\Omega)`, then $`T(\psi u) = \psi \, T(u)`
+  for every smooth $`\psi` bounded together with its gradient on $`\Omega`
+  ({forward}`TauCeti.W1p.apply_contDiffSMul_ae_of_denseRange`).
+* If $`T(\psi u) = \psi \, T(u)` for all such $`\psi`, then $`T` is *local*, even without linearity:
+  $`T(u)` on an open set $`U` depends only on $`u` on $`\Omega \cap U`
+  ({forward}`TauCeti.W1p.apply_ae_eq_of_value_ae_eq_inter`), and if $`T` moreover sends functions
+  continuous on $`\operatorname{closure}(\Omega)` to themselves, then $`T(u) = f` on $`U` as soon as
+  $`u = f` on $`\Omega \cap U` for some $`f` continuous on $`\operatorname{closure}(\Omega) \cap U`
+  ({forward}`TauCeti.W1p.apply_ae_eq_of_continuousOn_inter`).
 
-For the locality statements, choose near each point of `U` a smooth cutoff `ψ` with compact
-support in `U` that equals `1` near the point. Then `ψ u` depends only on `u` on `Ω ∩ U`
-(`TauCeti.W1p.value_contDiffSMul_ae_of_value_ae_eq_inter`), and so does `ψ T u = T (ψ u)`.
-Countably many such neighbourhoods cover `U`
-(`IsOpen.ae_eq_restrict_of_forall_contDiff_smul_ae_eq`).
+For the locality statements, choose near each point of $`U` a smooth cutoff $`\psi` with compact
+support in $`U` that equals $`1` near the point. Then $`\psi u` depends only on $`u` on
+$`\Omega \cap U` ({forward}`TauCeti.W1p.value_contDiffSMul_ae_of_value_ae_eq_inter`), and so does
+$`\psi \, T(u) = T(\psi u)`. Countably many such neighbourhoods cover $`U`
+({name}`IsOpen.ae_eq_restrict_of_forall_contDiff_smul_ae_eq`).
 
 ## Main declarations
 
-* `TauCeti.W1p.apply_contDiffSMul_ae_of_denseRange`: a bounded operator with the classical values
-  on functions continuous up to the boundary commutes with smooth bounded multiplication.
-* `TauCeti.W1p.value_contDiffSMul_ae_of_value_ae_eq_inter`: the product with a cutoff supported in
-  `U` depends only on the function on `Ω ∩ U`.
-* `TauCeti.W1p.apply_ae_eq_of_value_ae_eq_inter`,
-  `TauCeti.W1p.apply_ae_eq_of_continuousOn_inter`: locality of an operator commuting with smooth
-  bounded multiplication.
+* {forward}`TauCeti.W1p.apply_contDiffSMul_ae_of_denseRange`: a bounded operator with the classical
+  values on functions continuous up to the boundary commutes with smooth bounded multiplication.
+* {forward}`TauCeti.W1p.value_contDiffSMul_ae_of_value_ae_eq_inter`: the product with a cutoff
+  supported in $`U` depends only on the function on $`\Omega \cap U`.
+* {forward}`TauCeti.W1p.apply_ae_eq_of_value_ae_eq_inter`,
+  {forward}`TauCeti.W1p.apply_ae_eq_of_continuousOn_inter`: locality of an operator commuting with
+  smooth bounded multiplication.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §5.5, Theorem 1.
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §5.5, Theorem 1.
 -/
 
 public section
@@ -58,14 +64,16 @@ variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDim
   [MeasurableSpace F] [BorelSpace F] {mu : Measure F} [mu.IsAddHaarMeasure] {Ω : Opens F}
   {p q : ℝ≥0∞} [Fact (1 ≤ p)] {σ : Measure F} {ψ : F → ℝ} {M : ℝ} {U : Set F}
 
-/-- **A boundary-value operator commutes with smooth bounded multiplication.** Let `T` be a
-bounded linear operator from `W^{1,p}(Ω)` to `L^q(σ)`, for a measure `σ` carried by `closure Ω`,
-that sends every `u` represented by a function `f` continuous on `closure Ω` to `f`. If the
-restrictions to `Ω` of test functions on the whole space are dense in `W^{1,p}(Ω)`, then
-`T (ψ u) = ψ T u` almost everywhere for `σ`, for every smooth `ψ` bounded together with its gradient
-on `Ω`. The trace operators of bounded Lipschitz domains are such operators. The density argument
-is adapted from the flat version `TauCeti.W1p.hyperplaneTrace_contDiffSMul_ae` in
-`TauCeti.Analysis.Sobolev.Trace.Multiplication`. -/
+/-- *A boundary-value operator commutes with smooth bounded multiplication.* Let {lean}`T` be a
+bounded linear operator from $`W^{1,p}(\Omega)` to $`L^q(\sigma)`, for a measure {lean}`σ` carried
+by $`\operatorname{closure}(\Omega)`, that sends every {lean}`u` represented by a function $`f`
+continuous on $`\operatorname{closure}(\Omega)` to $`f`. If the restrictions to {lean}`Ω` of test
+functions on the whole space are dense in $`W^{1,p}(\Omega)`, then $`T(\psi u) = \psi \, T(u)`
+almost everywhere for {lean}`σ`, for every smooth {lean}`ψ` bounded together with its gradient on
+{lean}`Ω`. The trace operators of bounded Lipschitz domains are such operators. The density argument
+is adapted from the flat version
+{name (scope := "TauCeti.Analysis.Sobolev.Trace.Multiplication")}`TauCeti.W1p.hyperplaneTrace_contDiffSMul_ae`
+in {module -checked}`TauCeti.Analysis.Sobolev.Trace.Multiplication`. -/
 theorem W1p.apply_contDiffSMul_ae_of_denseRange [Fact (1 ≤ q)] {T : W1p mu Ω p →L[ℝ] Lp ℝ q σ}
     (hd : DenseRange fun φ : 𝓓((⊤ : Opens F), ℝ) =>
       W1p.restrictL (le_top : Ω ≤ ⊤) (W1p.ofTestFunctionₗ mu ⊤ p φ))
@@ -99,8 +107,9 @@ theorem W1p.apply_contDiffSMul_ae_of_denseRange [Fact (1 ≤ q)] {T : W1p mu Ω 
   exact (Filter.EventuallyEq.of_eq (congrArg (fun f : Lp ℝ q σ => (f : F → ℝ)) heq)).trans
     (hS _)
 
-/-- **Multiplication by a cutoff only sees the function on its support.** If `ψ` is supported in
-`U` and `u = g` almost everywhere on `Ω ∩ U`, then `ψ u = ψ g` almost everywhere on `Ω`. -/
+/-- *Multiplication by a cutoff only sees the function on its support.* If {lean}`ψ` is supported in
+{lean}`U` and $`u = g` almost everywhere on $`\Omega \cap U`, then $`\psi u = \psi g` almost
+everywhere on {lean}`Ω`. -/
 theorem W1p.value_contDiffSMul_ae_of_value_ae_eq_inter (hψ : ContDiff ℝ ∞ ψ) (hM : 0 ≤ M)
     (hψM : ∀ x ∈ Ω, |ψ x| ≤ M) (hgM : ∀ x ∈ Ω, ‖∇ ψ x‖ ≤ M) (hts : tsupport ψ ⊆ U)
     {u : W1p mu Ω p} {g : F → ℝ} (hu : W1p.value u =ᵐ[mu.restrict ((Ω : Set F) ∩ U)] g) :
@@ -117,10 +126,11 @@ theorem W1p.value_contDiffSMul_ae_of_value_ae_eq_inter (hψ : ContDiff ℝ ∞ �
   · rw [hx ⟨hxΩ, hxs⟩]
   · rw [image_eq_zero_of_notMem_tsupport hxs, zero_mul, zero_mul]
 
-/-- **Operators commuting with smooth multiplication are local.** Let `T` be a map, not
-necessarily linear, from `W^{1,p}(Ω)` to `L^q(σ)` with `T (ψ u) = ψ T u` for every smooth `ψ`
-bounded together with its gradient on `Ω`. If `u = v` almost everywhere on `Ω ∩ U`, for an open set
-`U`, then `T u = T v` almost everywhere on `U` for `σ`. -/
+/-- *Operators commuting with smooth multiplication are local.* Let {lean}`T` be a map, not
+necessarily linear, from $`W^{1,p}(\Omega)` to $`L^q(\sigma)` with $`T(\psi u) = \psi \, T(u)` for
+every smooth $`\psi` bounded together with its gradient on {lean}`Ω`. If $`u = v` almost everywhere
+on $`\Omega \cap U`, for an open set {lean}`U`, then {lean}`T u = T v` almost everywhere on
+{lean}`U` for {lean}`σ`. -/
 theorem W1p.apply_ae_eq_of_value_ae_eq_inter {T : W1p mu Ω p → Lp ℝ q σ}
     (hmul : ∀ (ψ : F → ℝ) (hψ : ContDiff ℝ ∞ ψ) (M : ℝ) (hM : 0 ≤ M)
       (hψM : ∀ x ∈ Ω, |ψ x| ≤ M) (hgM : ∀ x ∈ Ω, ‖∇ ψ x‖ ≤ M) (u : W1p mu Ω p),
@@ -141,11 +151,13 @@ theorem W1p.apply_ae_eq_of_value_ae_eq_inter {T : W1p mu Ω p → Lp ℝ q σ}
   exact (hmul ψ hψ M hM _ _ u).symm.trans
     ((EventuallyEq.of_eq (congrArg (fun w => (T w : F → ℝ)) heq)).trans (hmul ψ hψ M hM _ _ v))
 
-/-- **Local boundary values of continuous functions.** Let `T` be a map, not necessarily linear,
-from `W^{1,p}(Ω)` to `L^q(σ)` with `T (ψ u) = ψ T u` for every smooth `ψ` bounded together with its
-gradient on `Ω`, and sending every `u` represented by a function continuous on `closure Ω` to that
-function. If `u` agrees almost everywhere on `Ω ∩ U`, for an open set `U`, with a function `f`
-continuous on `closure Ω ∩ U`, then `T u = f` almost everywhere on `U` for `σ`. -/
+/-- *Local boundary values of continuous functions.* Let {lean}`T` be a map, not necessarily linear,
+from $`W^{1,p}(\Omega)` to $`L^q(\sigma)` with $`T(\psi u) = \psi \, T(u)` for every smooth $`\psi`
+bounded together with its gradient on {lean}`Ω`, and sending every {lean}`u` represented by a
+function continuous on $`\operatorname{closure}(\Omega)` to that function. If {lean}`u` agrees
+almost everywhere on $`\Omega \cap U`, for an open set {lean}`U`, with a function {lean}`f`
+continuous on {lean}`closure Ω ∩ U`, then {lean}`T u = f` almost everywhere on {lean}`U` for
+{lean}`σ`. -/
 theorem W1p.apply_ae_eq_of_continuousOn_inter {T : W1p mu Ω p → Lp ℝ q σ}
     (hmul : ∀ (ψ : F → ℝ) (hψ : ContDiff ℝ ∞ ψ) (M : ℝ) (hM : 0 ≤ M)
       (hψM : ∀ x ∈ Ω, |ψ x| ≤ M) (hgM : ∀ x ∈ Ω, ‖∇ ψ x‖ ≤ M) (u : W1p mu Ω p),

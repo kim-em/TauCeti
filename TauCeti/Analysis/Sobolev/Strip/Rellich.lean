@@ -13,53 +13,58 @@ import TauCeti.Analysis.Normed.Operator.Compact.Basic
 import TauCeti.Analysis.Sobolev.Trace.Interval
 import TauCeti.MeasureTheory.Function.Lp.FrechetKolmogorov
 import TauCeti.MeasureTheory.Measure.Haar.Prod.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rellich's theorem on the strip
 
-Let `V` be a finite-dimensional real normed space and `F₀`, `F₁` subspaces of `V`. This file
-proves that the value of an element of the Sobolev space `W^{1,2}_F(ℝ × [0, 1], V)` of the strip
-(`TauCeti.StripSobolev.H1 F₀ F₁`) on a compact piece `[-T, T] × [0, 1]` depends compactly on it:
-the restriction `TauCeti.StripSobolev.restrictValue 2 T`, composed with the inclusion of `H1 F₀ F₁`
-into `L²` jets, is a compact operator to `L²([-T, T] × [0, 1], V)`
-(`TauCeti.StripSobolev.isCompactOperator_restrictValue_comp_subtypeL`). This is the compactness
-behind Peetre's argument for operators `∂s + J ∂t + S` on strips with Lagrangian boundary
-conditions: a semi-Fredholm estimate with a compact error term on `[-T, T] × [0, 1]` gives a
-finite-dimensional kernel and a closed range.
+Let $`V` be a finite-dimensional real normed space and $`F_0`, $`F_1` subspaces of $`V`. This file
+proves that the value of an element of the Sobolev space $`W^{1,2}_F(\mathbb{R} \times [0, 1], V)`
+of the strip ({name}`TauCeti.StripSobolev.H1` applied to $`F_0` and $`F_1`) on a compact piece
+$`[-T, T] \times [0, 1]` depends compactly on it: the restriction
+{name}`TauCeti.StripSobolev.restrictValue` with exponent $`2` and length $`T`, composed
+with the inclusion of $`H_1 F_0 F_1` into $`L^2` jets, is a compact operator to
+$`L^2([-T, T] \times [0, 1], V)`
+({forward}`TauCeti.StripSobolev.isCompactOperator_restrictValue_comp_subtypeL`). This is the
+compactness behind Peetre's argument for operators $`\partial s + J \partial t + S` on strips with
+Lagrangian boundary conditions: a semi-Fredholm estimate with a compact error term on
+$`[-T, T] \times [0, 1]` gives a finite-dimensional kernel and a closed range.
 
 Unlike the cylinder, the strip has a boundary, so a section cannot be cut off near
-`[-T, T] × [0, 1]` inside the strip. The proof instead cuts it off near the smaller piece
-`[-T, T] × [δ, 1 - δ]`, inside the open strip, and controls the remaining layers
-`[-T, T] × ([0, δ) ∪ (1 - δ, 1])` along the boundary separately.
+$`[-T, T] \times [0, 1]` inside the strip. The proof instead cuts it off near the smaller piece
+$`[-T, T] \times [\delta, 1 - \delta]`, inside the open strip, and controls the remaining layers
+$`[-T, T] \times ([0, \delta) \cup (1 - \delta, 1])` along the boundary separately.
 
-* **Interior.** A smooth cutoff `χ` equal to `1` on `[-T, T] × [δ, 1 - δ]` and supported in a
-  bounded subset of the open strip turns a test section `ξ` into a `C¹` function `χ ξ` on the
-  plane, supported in a fixed bounded set, whose value and derivative are bounded in `L²(ℝ²)` by
-  the `W^{1,2}` norm of `ξ` on the strip (`TauCeti.eLpNorm_fderiv_smul_le_of_tsupport_subset`).
-  These form a totally bounded family by the Fréchet–Kolmogorov criterion, in the form
-  `TauCeti.totallyBounded_setOf_ae_eq_smul`.
-* **Boundary layers.** On every segment `{s} × [0, 1]` the squared norm of `ξ` is at most
-  `2 ∫₀¹ (‖ξ‖² + ‖∂t ξ‖²)`, by the fundamental theorem of calculus
-  (`TauCeti.ofReal_mul_eNorm_sq_le_lintegral_eNorm_sq_add_lintegral_eNorm_deriv_sq`). Integrating
-  over `s` and over a set `L ⊆ [0, 1]` of times bounds `∫_{ℝ × L} ‖ξ‖²` by `4 |L|` times the
-  squared `W^{1,2}` norm of `ξ`, which is small when `L` is the union of the two layers of
-  width `δ`.
+* *Interior.* A smooth cutoff $`\chi` equal to $`1` on $`[-T, T] \times [\delta, 1 - \delta]` and
+  supported in a bounded subset of the open strip turns a test section $`\xi` into a $`C^1` function
+  $`\chi \xi` on the plane, supported in a fixed bounded set, whose value and derivative are bounded
+  in $`L^2(\mathbb{R}^2)` by the $`W^{1,2}` norm of $`\xi` on the strip
+  ({name}`TauCeti.eLpNorm_fderiv_smul_le_of_tsupport_subset`). These form a totally bounded family
+  by the Fréchet–Kolmogorov criterion, in the form {name}`TauCeti.totallyBounded_setOf_ae_eq_smul`.
+* *Boundary layers.* On every segment $`\{s\} \times [0, 1]` the squared norm of $`\xi` is at most
+  $`2 \int_0^1 (\|\xi\|^2 + \|\partial_t \xi\|^2)`, by the fundamental theorem of calculus
+  ({name}`TauCeti.ofReal_mul_eNorm_sq_le_lintegral_eNorm_sq_add_lintegral_eNorm_deriv_sq`).
+  Integrating over $`s` and over a set $`L \subseteq [0, 1]` of times bounds
+  $`\int_{\mathbb{R} \times L} \|\xi\|^2` by $`4 |L|` times the squared $`W^{1,2}` norm of $`\xi`,
+  which is small when $`L` is the union of the two layers of width $`\delta`.
 
-Hence the restricted values of the jets of norm less than `1` lie within any `ε > 0` of a totally
-bounded set, and these jets are dense in `H1`, so the restricted value is compact
-(`isCompactOperator_of_denseRange_of_forall_exists_dist_le`). No boundary condition is used, so the
-theorem holds for every `F₀` and `F₁`.
+Hence the restricted values of the jets of norm less than $`1` lie within any $`\varepsilon > 0` of
+a totally bounded set, and these jets are dense in $`H_1`, so the restricted value is compact
+({name}`isCompactOperator_of_denseRange_of_forall_exists_dist_le`). No boundary condition is used,
+so the theorem holds for every $`F_0` and $`F_1`.
 
 ## Main results
 
-* `TauCeti.StripSobolev.isCompactOperator_restrictValue_comp_subtypeL`: **Rellich's theorem on the
-  strip.**
+* {forward}`TauCeti.StripSobolev.isCompactOperator_restrictValue_comp_subtypeL`: *Rellich's theorem
+  on the strip.*
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Appendix B,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Appendix B,
   on Sobolev spaces, Rellich's theorem and the semi-Fredholm estimate.
-* H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*,
+* H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_,
   Theorem 9.16 (Rellich–Kondrachov) and Theorem 4.26 (Fréchet–Kolmogorov).
 -/
 
@@ -76,8 +81,10 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
 /-! ### The boundary layers -/
 
-/-- **The boundary-layer estimate.** For a `C¹` map `ξ` and a measurable set `L ⊆ [0, 1]` of
-times, `∫_{ℝ × L} ‖ξ‖² ≤ 4 |L| ∫_{ℝ × [0, 1]} ‖jet ξ‖²`. -/
+/-- *The boundary-layer estimate.* For a $`C^1` map {lean}`ξ` and a measurable set
+$`L \subseteq [0, 1]` of times,
+$`\int_{\mathbb{R} \times L} \|\xi\|^2 \le 4 |L| \int_{\mathbb{R} \times [0, 1]} \|\operatorname{jet}(\xi)\|^2`.
+-/
 private theorem lintegral_enorm_sq_le {ξ : ℝ × ℝ → V} (hξ : ContDiff ℝ 1 ξ) {L : Set ℝ}
     (hL : MeasurableSet L) (hL₁ : L ⊆ Icc 0 1) :
     ∫⁻ z in univ ×ˢ L, ‖ξ z‖ₑ ^ 2 ≤ 4 * volume L * ∫⁻ z, ‖jet ξ z‖ₑ ^ 2 ∂stripMeasure := by
@@ -122,9 +129,10 @@ private theorem lintegral_enorm_sq_le {ξ : ℝ × ℝ → V} (hξ : ContDiff �
 
 /-! ### The interior cutoff -/
 
-/-- A smooth cutoff on `ℝ × ℝ`, equal to `1` on `[-T, T] × [δ, 1 - δ]` and supported in a bounded
-subset of the open strip, multiplies `C¹` maps into `C¹` maps whose value and derivative are
-bounded in `L²(ℝ × ℝ)` by the jet on the strip. -/
+/-- A smooth cutoff on $`\mathbb{R} \times \mathbb{R}`, equal to $`1` on
+$`[-T, T] \times [\delta, 1 - \delta]` and supported in a bounded subset of the open strip,
+multiplies $`C^1` maps into $`C^1` maps whose value and derivative are bounded in
+$`L^2(\mathbb{R} \times \mathbb{R})` by the jet on the strip. -/
 private theorem exists_cutoff (T : ℝ) {δ : ℝ} (hδ : 0 < δ) : ∃ (χ : ℝ × ℝ → ℝ) (A : ℝ),
     (∀ z ∈ Icc (-T) T ×ˢ Icc δ (1 - δ), χ z = 1) ∧ (∀ z, 0 ≤ χ z ∧ χ z ≤ 1) ∧ Continuous χ ∧
     (∀ z, χ z ≠ 0 → z ∈ Icc (-(|T| + 1)) (|T| + 1) ×ˢ Icc (0 : ℝ) 1) ∧
@@ -161,9 +169,10 @@ private theorem exists_cutoff (T : ℝ) {δ : ℝ} (hδ : 0 < δ) : ∃ (χ : �
 
 /-! ### Rellich's theorem -/
 
-/-- **Cutting off away from the boundary.** If `χ` takes values in `[0, 1]` and equals `1` on
-`[-T, T] × [δ, 1 - δ]`, then on `[-T, T] × [0, 1]` the map `ξ - χ ξ` lives on the two boundary
-layers of width `δ`, so its squared `L²` norm is at most `8 δ` times the squared `W^{1,2}` norm. -/
+/-- *Cutting off away from the boundary.* If {lean}`χ` takes values in $`[0, 1]` and equals $`1` on
+$`[-T, T] \times [\delta, 1 - \delta]`, then on $`[-T, T] \times [0, 1]` the map $`\xi - \chi \xi`
+lives on the two boundary layers of width {lean}`δ`, so its squared $`L^2` norm is at most
+$`8 \delta` times the squared $`W^{1,2}` norm. -/
 private theorem eLpNorm_sub_smul_sq_le {χ : ℝ × ℝ → ℝ} {T δ : ℝ} (hδ : 0 < δ) (hδ₁ : δ ≤ 1)
     (hχ1 : ∀ z ∈ Icc (-T) T ×ˢ Icc δ (1 - δ), χ z = 1) (hχ01 : ∀ z, 0 ≤ χ z ∧ χ z ≤ 1)
     (hχ : Continuous χ) {ξ : ℝ × ℝ → V} (hξ : ContDiff ℝ 1 ξ) :
@@ -216,8 +225,8 @@ private theorem eLpNorm_sub_smul_sq_le {χ : ℝ × ℝ → ℝ} {T δ : ℝ} (h
         rw [show (4 : ℝ≥0∞) = ENNReal.ofReal 4 by simp, ← ENNReal.ofReal_mul (by norm_num)]
         ring_nf
 
-/-- On `[-T, T] × [0, 1]`, the restricted value of a test section differs from the restriction of
-its cut-off by `ξ - χ ξ`. -/
+/-- On $`[-T, T] \times [0, 1]`, the restricted value of a test section differs from the restriction
+of its cut-off by $`\xi - \chi \xi`. -/
 private theorem restrictValue_sub_ae_eq {F₀ F₁ : Submodule ℝ V} {T : ℝ} {χ : ℝ × ℝ → ℝ}
     (ξ : testSection F₀ F₁) (hmem : MemLp (fun z ↦ χ z • (ξ : ℝ × ℝ → V) z) 2 volume) :
     (restrictValue 2 T (jetLp 2 (testSection F₀ F₁) ξ) -
@@ -242,9 +251,9 @@ private theorem restrictValue_sub_ae_eq {F₀ F₁ : Submodule ℝ V} {T : ℝ} 
     with z h₀ h₁ h₂ h₃ h₄
   rw [h₀, Pi.sub_apply, h₁, h₂, h₃, h₄, jet_apply]
 
-/-- **Rellich's theorem on the strip.** The value on the compact piece `[-T, T] × [0, 1]` is a
-compact operator from `W^{1,2}_F(ℝ × [0, 1], V)` to `L²`, for every pair of boundary conditions
-`F₀`, `F₁`. -/
+/-- *Rellich's theorem on the strip.* The value on the compact piece $`[-T, T] \times [0, 1]` is a
+compact operator from $`W^{1,2}_F(\mathbb{R} \times [0, 1], V)` to $`L^2`, for every pair of
+boundary conditions {lean}`F₀`, {lean}`F₁`. -/
 theorem isCompactOperator_restrictValue_comp_subtypeL [FiniteDimensional ℝ V]
     (F₀ F₁ : Submodule ℝ V) (T : ℝ) :
     IsCompactOperator ((restrictValue (V := V) 2 T).comp (H1 F₀ F₁).subtypeL) := by

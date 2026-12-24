@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Analysis.Sobolev.Wkp.Extension
 
+set_option doc.verso true
+
 /-!
 # The graph norm of extension by zero across an artificial boundary
 
@@ -44,7 +46,7 @@ private theorem norm_one_le_of_value_gradient_ae_eq_indicator {u : W1p μ Ω p} 
 
 /-- Extension by zero, restricted to an open set that crosses the boundary only off the
 closed support, does not increase the Sobolev graph norm. The estimate holds also for
-`p = ∞` and for open sets that intersect without either containing the other. -/
+$`p = \infty` and for open sets that intersect without either containing the other. -/
 theorem norm_le_of_value_ae_eq_indicator_of_isClosed (hK : IsClosed K)
     (hKV : (V : Set E) ∩ K ⊆ Ω) (k : ℕ) {u : Wkp μ Ω p k} {w : Wkp μ V p k}
     (hu : ∀ᵐ x ∂μ.restrict Ω, x ∉ K → value k u x = 0)

@@ -12,27 +12,30 @@ import TauCeti.Topology.MetricSpace.Pseudo.Defs
 import Mathlib.Analysis.Calculus.BumpFunction.Convolution
 import Mathlib.Analysis.Calculus.UniformLimitsDeriv
 
+set_option doc.verso true
+
 /-!
 # Continuous weak derivatives are classical derivatives
 
-A continuous function on an open domain with a continuous weak Fréchet derivative is `C¹`,
-and its classical derivative is the given weak derivative at every point of the domain.
-More generally, a `Cᵏ` weak derivative makes the function `Cᵏ⁺¹`; for weak derivatives along an
-orthonormal basis, the `(i + 1)`-th derivative of the function is then bounded by the `i`-th
-derivatives of its directional weak derivatives. These results turn continuous
-representatives of Sobolev derivative fields into classical regularity, without imposing any
-boundary regularity or global integrability assumption.
+A continuous function on an open domain with a continuous weak Fréchet derivative is $`C^1`, and its
+classical derivative is the given weak derivative at every point of the domain. More generally, a
+$`C^k` weak derivative makes the function $`C^{k+1}`; for weak derivatives along an orthonormal
+basis, the $`(i + 1)`-th derivative of the function is then bounded by the $`i`-th derivatives of
+its directional weak derivatives. These results turn continuous representatives of Sobolev
+derivative fields into classical regularity, without imposing any boundary regularity or global
+integrability assumption.
 
-The proof combines `HasWeakFDerivOn.hasFDerivAt_indicator_convolution_normed` with Mathlib's
-`ContDiffBump.convolution_tendsto_right` and `hasFDerivAt_of_tendstoUniformlyOnFilter`.
-The value converges pointwise, while the derivative converges uniformly near each point.
-Restriction to
-a relatively compact ball makes the zero extensions integrable; it does not assert a weak
-derivative identity across the boundary of that ball.
+The proof combines
+{name (full := TauCeti.HasWeakFDerivOn.hasFDerivAt_indicator_convolution_normed)}`HasWeakFDerivOn.hasFDerivAt_indicator_convolution_normed`
+with Mathlib's {name}`ContDiffBump.convolution_tendsto_right` and
+{name}`hasFDerivAt_of_tendstoUniformlyOnFilter`. The value converges pointwise, while the derivative
+converges uniformly near each point. Restriction to a relatively compact ball makes the zero
+extensions integrable; it does not assert a weak derivative identity across the boundary of that
+ball.
 
 ## References
 
-L. C. Evans, *Partial Differential Equations*, Chapter 5, Sections 5.3 and 5.6.
+L. C. Evans, _Partial Differential Equations_, Chapter 5, Sections 5.3 and 5.6.
 -/
 
 public section
@@ -126,7 +129,7 @@ theorem HasWeakFDerivOn.fderiv_eq_of_continuousOn
     (hU : ContinuousOn U Omega) {x : E} (hx : x ∈ Omega) : fderiv ℝ u x = U x :=
   (h.hasFDerivAt_of_continuousOn hu hU hx).fderiv
 
-/-- If a continuous function has a `Cᵏ` weak derivative on an open domain, then it is `Cᵏ⁺¹`
+/-- If a continuous function has a $`C^k` weak derivative on an open domain, then it is $`C^{k+1}`
 there. The index includes smoothness, but not analyticity. -/
 theorem HasWeakFDerivOn.contDiffOn_succ
     (h : HasWeakFDerivOn mu Omega u U) (hu : ContinuousOn u Omega) {n : ℕ∞}
@@ -140,15 +143,15 @@ section LineDeriv
 
 /-! ### Weak derivatives along an orthonormal basis
 
-Weak derivatives along an orthonormal basis assemble into a weak Fréchet derivative, so `Cⁿ`
-directional weak derivatives give `Cⁿ⁺¹` regularity and control the iterated derivatives. -/
+Weak derivatives along an orthonormal basis assemble into a weak Fréchet derivative, so $`C^n`
+directional weak derivatives give $`C^{n+1}` regularity and control the iterated derivatives. -/
 
 variable {H ι : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
   [MeasurableSpace H] [BorelSpace H] {μ : Measure H} [μ.IsAddHaarMeasure] {Ω : Opens H}
   [Fintype ι] {b : OrthonormalBasis ι ℝ H} {v : H → ℝ} {G : ι → H → ℝ}
 
-/-- A continuous function whose weak derivatives along an orthonormal basis are `Cⁿ` on an open
-domain is `Cⁿ⁺¹` there. -/
+/-- A continuous function whose weak derivatives along an orthonormal basis are $`C^n` on an open
+domain is $`C^{n+1}` there. -/
 theorem contDiffOn_succ_of_forall_hasWeakLineDerivOn (hv : ContinuousOn v Ω) {n : ℕ∞}
     (hG : ∀ l, ContDiffOn ℝ n (G l) Ω) (hdG : ∀ l, HasWeakLineDerivOn μ Ω v (G l) (b l)) :
     ContDiffOn ℝ ((n : ℕ∞ω) + 1) v Ω := by
@@ -156,9 +159,9 @@ theorem contDiffOn_succ_of_forall_hasWeakLineDerivOn (hv : ContinuousOn v Ω) {n
     (hv.locallyIntegrableOn Ω.isOpen.measurableSet) hdG
   exact hvD.contDiffOn_succ hv hD
 
-/-- If a continuous function `v` has `Cⁿ` weak derivatives `G l` along an orthonormal basis `b`
-on an open domain, then for `i ≤ n` its `(i + 1)`-th derivative is bounded there by the `i`-th
-derivatives of the `G l`: `‖D^{i+1} v x‖ ≤ ∑ₗ ‖D^i G_l x‖`. -/
+/-- If a continuous function {lean}`v` has $`C^n` weak derivatives $`G(l)` along an orthonormal
+basis {lean}`b` on an open domain, then for $`i \le n` its $`(i + 1)`-th derivative is bounded there
+by the {lean}`i`-th derivatives of the $`G(l)`: $`\|D^{i+1} v(x)\| \le \sum_l \|D^i G_l(x)\|`. -/
 theorem norm_iteratedFDeriv_succ_le_sum_of_forall_hasWeakLineDerivOn (hv : ContinuousOn v Ω)
     {n : ℕ∞} (hG : ∀ l, ContDiffOn ℝ n (G l) Ω) (hdG : ∀ l, HasWeakLineDerivOn μ Ω v (G l) (b l))
     {i : ℕ} (hi : (i : ℕ∞) ≤ n) {x : H} (hx : x ∈ Ω) :

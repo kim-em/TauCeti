@@ -22,106 +22,118 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Analysis.Convex.Integral
 import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
 import TauCeti.MeasureTheory.Integral.Average.Oscillation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak derivatives on an interval
 
-Let `F` be a Banach space and `u, u' : ℝ → F` locally integrable on the open interval `(a, b)`.
-This file proves that `u'` is the weak derivative of `u` on `(a, b)` exactly when `u` is, almost
-everywhere, a constant plus the primitive of `u'`:
+Let $`F` be a Banach space and $`u, u' : \mathbb{R} \to F` locally integrable on the open interval
+$`(a, b)`. This file proves that $`u'` is the weak derivative of $`u` on $`(a, b)` exactly when $`u`
+is, almost everywhere, a constant plus the primitive of $`u'`:
 
-`u t = c + ∫ s in t₀..t, u' s` for almost every `t ∈ (a, b)`,
+$`u(t) = c + \int_{t_0}^{t} u'(s)\,ds` for almost every $`t \in (a, b)`,
 
-for any base point `t₀ ∈ (a, b)`. When `u'` is integrable on the whole interval, `u` therefore has
-a representative `v` continuous on `[a, b]`, every such representative satisfies the fundamental
-theorem of calculus `v t - v s = ∫ r in s..t, u' r` on `[a, b]`, and, when `a < b`, it is bounded
-by
+for any base point $`t_0 \in (a, b)`. When $`u'` is integrable on the whole interval, $`u` therefore
+has a representative $`v` continuous on $`[a, b]`, every such representative satisfies the
+fundamental theorem of calculus $`v(t) - v(s) = \int_{s}^{t} u'(r)\,dr` on $`[a, b]`, and, when
+$`a < b`, it is bounded by
 
-`‖v t‖ ≤ ⨍ s in (a, b), ‖u s‖ + ∫ s in (a, b), ‖u' s‖`.
+$`\|v(t)\| \le \frac{1}{b - a}\int_{(a, b)} \|u(s)\|\,ds + \int_{(a, b)} \|u'(s)\|\,ds`.
 
-Since `v` oscillates by at most `∫ s in (a, b), ‖u' s‖` on `[a, b]`, Hölder's inequality gives the
-Poincaré–Wirtinger inequality `‖u - ⨍ s in (a, b), u s‖_{Lᵖ(a, b)} ≤ (b - a) ‖u'‖_{Lᵖ(a, b)}`
-for `1 ≤ p ≤ ∞` and complete `F`.
+Since $`v` oscillates by at most $`\int_{(a, b)} \|u'(s)\|\,ds` on $`[a, b]`, Hölder's inequality
+gives the Poincaré–Wirtinger inequality
+$`\left\|u - \frac{1}{b - a}\int_{(a, b)} u(s)\,ds\right\|_{L^p(a, b)} \le (b - a) \|u'\|_{L^p(a, b)}`
+for $`1 \le p \le \infty` and complete $`F`.
 
-For values in a real inner product space and `a ≤ b`, a continuous representative `v` on `[a, b]`
-of `u` with integrable weak derivative `u'` on `(a, b)` satisfies
+For values in a real inner product space and $`a \le b`, a continuous representative $`v` on
+$`[a, b]` of $`u` with integrable weak derivative $`u'` on $`(a, b)` satisfies
 
-`‖v b‖² - ‖v a‖² = ∫ t in a..b, 2 * ⟪v t, u' t⟫_ℝ`.
+$`\|v(b)\|^2 - \|v(a)\|^2 = \int_{a}^{b} 2 \langle v(t), u'(t) \rangle_{\mathbb{R}}\,dt`.
 
-This is the inner-product version of `integral_mul_eq_half_sq_sub` in PDEAtlas
-(https://github.com/lean-dojo/PDEAtlas), commit `69b65dd`,
-`PDE/Spaces/Sobolev/Calculus/Slicing/WeakQuadraticFTC.lean` (Apache-2.0).
+This is the inner-product version of [integral\_mul\_eq\_half\_sq\_sub][WeakQuadraticFTC-45]
+in PDEAtlas (https://github.com/lean-dojo/PDEAtlas), commit [69b65dd][PDEAtlas-69b65dd],
+[PDE/Spaces/Sobolev/Calculus/Slicing/WeakQuadraticFTC.lean][WeakQuadraticFTC] (Apache-2.0).
 The chain rule on the interval suffices; no global weak derivative is assumed.
 
-This is the theory of the vector-valued Sobolev space `W^{1,1}(a, b; F)`. It is the analytic
-input for evolution equations, whose solutions are functions of time `t ∈ (0, T)` with values in a
-function space `F`, and whose time derivatives are weak derivatives in this sense. The weak
-derivative is `TauCeti.HasWeakLineDerivOn` for Lebesgue measure on `ℝ`, the open set `(a, b)` and
-the direction `1`, so the test functions are the real smooth functions with compact support in
-`(a, b)`.
+This is the theory of the vector-valued Sobolev space $`W^{1,1}(a, b; F)`. It is the analytic input
+for evolution equations, whose solutions are functions of time $`t \in (0, T)` with values in a
+function space $`F`, and whose time derivatives are weak derivatives in this sense. The weak
+derivative is {name}`TauCeti.HasWeakLineDerivOn` for Lebesgue measure on $`\mathbb{R}`, the open set
+$`(a, b)` and the direction $`1`, so the test functions are the real smooth functions with compact
+support in $`(a, b)`.
 
 ## Proof
 
-The primitive `w t = ∫ s in t₀..t, u' s` has weak derivative `u'`: against a test function `φ`
-supported in `[α, β] ⊆ (a, b)`, the integration by parts
-`TauCeti.intervalIntegral.integral_deriv_smul_primitive_eq_sub_of_le`, proved with Fubini's
-theorem, turns `∫ φ' t • ∫ s in α..t, u' s` into `-∫ φ s • u' s`. Then
-`u - w` has weak derivative `0`, so it is almost everywhere constant by the du Bois-Reymond lemma
-`MeasureTheory.LocallyIntegrableOn.exists_ae_eq_const_Ioo_of_integral_deriv_smul_eq_zero`.
+The primitive $`w(t) = \int_{t_0}^{t} u'(s)\,ds` has weak derivative $`u'`: against a test function
+$`\varphi` supported in $`[\alpha, \beta] \subseteq (a, b)`, the integration by parts
+{name}`TauCeti.intervalIntegral.integral_deriv_smul_primitive_eq_sub_of_le`, proved with Fubini's
+theorem, turns $`\int \varphi'(t) \int_{\alpha}^{t} u'(s)\,ds\,dt` into
+$`-\int \varphi(s) u'(s)\,ds`. Then $`u - w` has weak derivative $`0`, so it is almost everywhere
+constant by the du Bois-Reymond lemma
+{name}`MeasureTheory.LocallyIntegrableOn.exists_ae_eq_const_Ioo_of_integral_deriv_smul_eq_zero`.
 
 ## Main declarations
 
-* `TauCeti.hasWeakLineDerivOn_intervalIntegral`: the primitive of a locally integrable function
-  is weakly differentiable, with weak derivative the function.
-* `TauCeti.hasWeakLineDerivOn_intervalIntegral_left`: the same for the primitive from the left
-  endpoint of the interval, when the function is integrable on the whole interval.
-* `TauCeti.hasWeakLineDerivOn_of_intervalIntegral_test`: interval integration against smooth
-  tests with support in the open interval gives the weak derivative there.
-* `TauCeti.HasWeakLineDerivOn.exists_ae_eq_const`: a function with weak derivative `0` on an
-  interval is almost everywhere constant there.
-* `TauCeti.HasWeakLineDerivOn.exists_ae_eq_add_intervalIntegral` and
-  `TauCeti.hasWeakLineDerivOn_Ioo_iff_exists_ae_eq_add_intervalIntegral`: a function is weakly
-  differentiable on an interval exactly when it is almost everywhere a constant plus the primitive
-  of its weak derivative.
-* `TauCeti.HasWeakLineDerivOn.exists_ae_eq_add_intervalIntegral_left`: the same with the primitive
-  taken from the left endpoint, when the weak derivative is integrable.
-* `TauCeti.HasWeakLineDerivOn.exists_ae_eq_add_intervalIntegral_top`: the same on the whole line.
-* `TauCeti.HasWeakLineDerivOn.exists_continuousOn_ae_eq`: if the weak derivative is integrable,
-  the function has a representative continuous on the closed interval.
-* `TauCeti.HasWeakLineDerivOn.eq_of_ae_eq_const_Ioo`: a weakly differentiable function has no
-  jump; if it is almost everywhere constant on each side of a point, the two constants agree.
-  `TauCeti.HasWeakLineDerivOn.eq_of_ae_eq_const_of_mem` is the same on any open set.
-* `TauCeti.HasWeakLineDerivOn.integral_eq_sub`: the fundamental theorem of calculus for such a
+* {forward}`TauCeti.hasWeakLineDerivOn_intervalIntegral`: the primitive of a locally integrable
+  function is weakly differentiable, with weak derivative the function.
+* {forward}`TauCeti.hasWeakLineDerivOn_intervalIntegral_left`: the same for the primitive from the
+  left endpoint of the interval, when the function is integrable on the whole interval.
+* {forward}`TauCeti.hasWeakLineDerivOn_of_intervalIntegral_test`: interval integration against
+  smooth tests with support in the open interval gives the weak derivative there.
+* {forward}`TauCeti.HasWeakLineDerivOn.exists_ae_eq_const`: a function with weak derivative $`0` on
+  an interval is almost everywhere constant there.
+* {forward}`TauCeti.HasWeakLineDerivOn.exists_ae_eq_add_intervalIntegral` and
+  {forward}`TauCeti.hasWeakLineDerivOn_Ioo_iff_exists_ae_eq_add_intervalIntegral`: a function is
+  weakly differentiable on an interval exactly when it is almost everywhere a constant plus the
+  primitive of its weak derivative.
+* {forward}`TauCeti.HasWeakLineDerivOn.exists_ae_eq_add_intervalIntegral_left`: the same with the
+  primitive taken from the left endpoint, when the weak derivative is integrable.
+* {forward}`TauCeti.HasWeakLineDerivOn.exists_ae_eq_add_intervalIntegral_top`: the same on the whole
+  line.
+* {forward}`TauCeti.HasWeakLineDerivOn.exists_continuousOn_ae_eq`: if the weak derivative is
+  integrable, the function has a representative continuous on the closed interval.
+* {forward}`TauCeti.HasWeakLineDerivOn.eq_of_ae_eq_const_Ioo`: a weakly differentiable function has
+  no jump; if it is almost everywhere constant on each side of a point, the two constants agree.
+  {forward}`TauCeti.HasWeakLineDerivOn.eq_of_ae_eq_const_of_mem` is the same on any open set.
+* {forward}`TauCeti.HasWeakLineDerivOn.integral_eq_sub`: the fundamental theorem of calculus for
+  such a continuous representative.
+* {forward}`TauCeti.HasWeakLineDerivOn.norm_sq_sub_norm_sq_eq_integral`: the change in $`\|v\|^2`
+  between the endpoints is the integral of $`2 \langle v, u' \rangle_{\mathbb{R}}`.
+* {forward}`TauCeti.HasWeakLineDerivOn.continuousOn_of_monotoneOn` and
+  {forward}`TauCeti.HasWeakLineDerivOn.continuousOn_of_antitoneOn`: a monotone or antitone real
+  function with a weak derivative on an open interval is continuous there, so it is its own
   continuous representative.
-* `TauCeti.HasWeakLineDerivOn.norm_sq_sub_norm_sq_eq_integral`: the change in `‖v‖²` between
-  the endpoints is the integral of `2 * ⟪v, u'⟫_ℝ`.
-* `TauCeti.HasWeakLineDerivOn.continuousOn_of_monotoneOn` and
-  `TauCeti.HasWeakLineDerivOn.continuousOn_of_antitoneOn`: a monotone or antitone real function
-  with a weak derivative on an open interval is continuous there, so it is its own continuous
-  representative.
-* `TauCeti.HasWeakLineDerivOn.absolutelyContinuousOnInterval` and
-  `TauCeti.HasWeakLineDerivOn.ae_hasDerivAt`: absolute continuity and identification of the
+* {forward}`TauCeti.HasWeakLineDerivOn.absolutelyContinuousOnInterval` and
+  {forward}`TauCeti.HasWeakLineDerivOn.ae_hasDerivAt`: absolute continuity and identification of the
   classical derivative of a continuous representative;
-  `TauCeti.HasWeakLineDerivOn.ae_hasDerivAt_top` is the identification on the whole line.
-* `TauCeti.HasWeakLineDerivOn.integral_eq_zero_iff_exists_absolutelyContinuousOnInterval`:
+  {forward}`TauCeti.HasWeakLineDerivOn.ae_hasDerivAt_top` is the identification on the whole line.
+* {forward}`TauCeti.HasWeakLineDerivOn.integral_eq_zero_iff_exists_absolutelyContinuousOnInterval`:
   zero integral of the weak derivative characterizes matching endpoint traces.
-* `TauCeti.HasWeakLineDerivOn.integral_deriv_smul_eq_sub`: integration by parts against a `C¹`
-  function for such a continuous representative.
-* `TauCeti.HasWeakLineDerivOn.norm_sub_le_integral_norm`: the oscillation bound
-  `‖v t - v s‖ ≤ ∫ r in (a, b), ‖u' r‖` of a continuous representative `v`.
-* `TauCeti.HasWeakLineDerivOn.norm_sub_le_rpow_mul_eLpNorm`: if `u' ∈ Lʳ(a, b)`, `1 ≤ r ≤ ∞`, a
-  continuous representative is Hölder continuous with exponent `1 - 1 / r`:
-  `‖v t - v s‖ ≤ |t - s| ^ (1 - 1 / r) ‖u'‖_{Lʳ(a, b)}`.
-* `TauCeti.HasWeakLineDerivOn.norm_le_setAverage_add_integral`: for `a < b`, the pointwise bound
-  `‖v t‖ ≤ ⨍ s in (a, b), ‖u s‖ + ∫ s in (a, b), ‖u' s‖` of a continuous representative `v`.
-* `TauCeti.HasWeakLineDerivOn.eLpNorm_sub_setAverage_le`: the Poincaré–Wirtinger inequality
-  `‖u - ⨍ s in (a, b), u s‖_{Lᵖ(a, b)} ≤ (b - a) ‖u'‖_{Lᵖ(a, b)}` for `1 ≤ p ≤ ∞`.
+* {forward}`TauCeti.HasWeakLineDerivOn.integral_deriv_smul_eq_sub`: integration by parts against a
+  $`C^1` function for such a continuous representative.
+* {forward}`TauCeti.HasWeakLineDerivOn.norm_sub_le_integral_norm`: the oscillation bound
+  $`\|v(t) - v(s)\| \le \int_{(a, b)} \|u'(r)\|\,dr` of a continuous representative $`v`.
+* {forward}`TauCeti.HasWeakLineDerivOn.norm_sub_le_rpow_mul_eLpNorm`: if $`u' \in L^r(a, b)`,
+  $`1 \le r \le \infty`, a continuous representative is Hölder continuous with exponent
+  $`1 - 1 / r`: $`\|v t - v s\| \le |t - s|^{1 - 1 / r} \|u'\|_{L^r(a, b)}`.
+* {forward}`TauCeti.HasWeakLineDerivOn.norm_le_setAverage_add_integral`: for $`a < b`, the pointwise
+  bound $`\|v(t)\| \le \frac{1}{b - a}\int_{(a, b)} \|u(s)\|\,ds + \int_{(a, b)} \|u'(s)\|\,ds` of a
+  continuous representative $`v`.
+* {forward}`TauCeti.HasWeakLineDerivOn.eLpNorm_sub_setAverage_le`: the Poincaré–Wirtinger inequality
+  $`\left\|u - \frac{1}{b - a}\int_{(a, b)} u(s)\,ds\right\|_{L^p(a, b)} \le (b - a) \|u'\|_{L^p(a, b)}`
+  for $`1 \le p \le \infty`.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §5.9.2, Theorem 2.
-* H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*, §8.2,
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §5.9.2, Theorem 2.
+* H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_, §8.2,
   Theorem 8.2 and Lemmas 8.1 and 8.2 (the scalar case).
+
+[PDEAtlas-69b65dd]: https://github.com/lean-dojo/PDEAtlas/tree/69b65dd04186182aa355898ce14a82f2ba3a8834
+[WeakQuadraticFTC]: https://github.com/lean-dojo/PDEAtlas/blob/69b65dd04186182aa355898ce14a82f2ba3a8834/PDE/Spaces/Sobolev/Calculus/Slicing/WeakQuadraticFTC.lean
+[WeakQuadraticFTC-45]: https://github.com/lean-dojo/PDEAtlas/blob/69b65dd04186182aa355898ce14a82f2ba3a8834/PDE/Spaces/Sobolev/Calculus/Slicing/WeakQuadraticFTC.lean#L45
 -/
 
 public section
@@ -139,9 +151,9 @@ section Primitive
 
 variable [CompleteSpace F]
 
-/-- **The primitive is weakly differentiable.** If `u'` is locally integrable on `Ioo a b` and
-`t₀ ∈ Ioo a b`, then `u'` is the weak derivative of its primitive `t ↦ ∫ s in t₀..t, u' s` on
-`Ioo a b`. -/
+/-- *The primitive is weakly differentiable.* If {lean}`u'` is locally integrable on {lean}`Ioo a b`
+and {lean}`t₀ ∈ Ioo a b`, then {lean}`u'` is the weak derivative of its primitive
+{lean}`fun t ↦ ∫ s in t₀..t, u' s` on {lean}`Ioo a b`. -/
 theorem hasWeakLineDerivOn_intervalIntegral (hu' : LocallyIntegrableOn u' (Ioo a b))
     (ht₀ : t₀ ∈ Ioo a b) :
     HasWeakLineDerivOn volume ⟨Ioo a b, isOpen_Ioo⟩ (fun t ↦ ∫ s in t₀..t, u' s) u' 1 := by
@@ -199,9 +211,9 @@ theorem hasWeakLineDerivOn_intervalIntegral (hu' : LocallyIntegrableOn u' (Ioo a
           TauCeti.intervalIntegral.integral_deriv_smul_primitive_eq_sub_of_le hle hφ hint]
     _ = -∫ t, (φ : ℝ → ℝ) t • u' t := by simp [hφ0 β (by simp), hR]
 
-/-- **The primitive from an endpoint is weakly differentiable.** If `u'` is integrable on
-`Ioo a b`, then `u'` is the weak derivative of its primitive `t ↦ ∫ s in a..t, u' s` on
-`Ioo a b`. -/
+/-- *The primitive from an endpoint is weakly differentiable.* If {lean}`u'` is integrable on
+{lean}`Ioo a b`, then {lean}`u'` is the weak derivative of its primitive
+{lean}`fun t ↦ ∫ s in a..t, u' s` on {lean}`Ioo a b`. -/
 theorem hasWeakLineDerivOn_intervalIntegral_left (hu' : IntegrableOn u' (Ioo a b)) :
     HasWeakLineDerivOn volume ⟨Ioo a b, isOpen_Ioo⟩ (fun t ↦ ∫ s in a..t, u' s) u' 1 := by
   rcases le_or_gt b a with hba | hab
@@ -255,8 +267,8 @@ end Tests
 
 /-! ### The fundamental theorem of calculus -/
 
-/-- **The du Bois-Reymond lemma for weak derivatives.** A function whose weak derivative on
-`Ioo a b` is `0` is almost everywhere equal to a constant on `Ioo a b`. -/
+/-- *The du Bois-Reymond lemma for weak derivatives.* A function whose weak derivative on
+{lean}`Ioo a b` is $`0` is almost everywhere equal to a constant on {lean}`Ioo a b`. -/
 theorem HasWeakLineDerivOn.exists_ae_eq_const
     (h : HasWeakLineDerivOn volume ⟨Ioo a b, isOpen_Ioo⟩ u 0 1) :
     ∃ c, u =ᵐ[volume.restrict (Ioo a b)] fun _ ↦ c := by
@@ -267,9 +279,9 @@ theorem HasWeakLineDerivOn.exists_ae_eq_const
     isCompact_Icc.of_isClosed_subset (isClosed_tsupport ψ) (hψs.trans Ioo_subset_Icc_self)
   simpa using h.integral_lineDeriv_smul_eq_neg_integral_smul ⟨ψ, hψ, hψc, hψs⟩
 
-/-- **The fundamental theorem of calculus for weak derivatives.** If `u'` is the weak derivative
-of `u` on `Ioo a b` and `t₀ ∈ Ioo a b`, then `u` is almost everywhere on `Ioo a b` equal to a
-constant plus the primitive `t ↦ ∫ s in t₀..t, u' s`. -/
+/-- *The fundamental theorem of calculus for weak derivatives.* If {lean}`u'` is the weak derivative
+of {lean}`u` on {lean}`Ioo a b` and {lean}`t₀ ∈ Ioo a b`, then {lean}`u` is almost everywhere on
+{lean}`Ioo a b` equal to a constant plus the primitive {lean}`fun t ↦ ∫ s in t₀..t, u' s`. -/
 theorem HasWeakLineDerivOn.exists_ae_eq_add_intervalIntegral
     (h : HasWeakLineDerivOn volume ⟨Ioo a b, isOpen_Ioo⟩ u u' 1) (ht₀ : t₀ ∈ Ioo a b) :
     ∃ c, u =ᵐ[volume.restrict (Ioo a b)] fun t ↦ c + ∫ s in t₀..t, u' s := by
@@ -281,9 +293,10 @@ theorem HasWeakLineDerivOn.exists_ae_eq_add_intervalIntegral
   filter_upwards [hc] with t ht
   rw [← ht, Pi.sub_apply, sub_add_cancel]
 
-/-- **The fundamental theorem of calculus for weak derivatives, from the left endpoint.** If `u'`
-is the weak derivative of `u` on `Ioo a b` and `u'` is integrable on `Ioo a b`, then `u` is almost
-everywhere on `Ioo a b` equal to a constant plus the primitive `t ↦ ∫ s in a..t, u' s`. -/
+/-- *The fundamental theorem of calculus for weak derivatives, from the left endpoint.* If
+{lean}`u'` is the weak derivative of {lean}`u` on {lean}`Ioo a b` and {lean}`u'` is integrable on
+{lean}`Ioo a b`, then {lean}`u` is almost everywhere on {lean}`Ioo a b` equal to a constant plus the
+primitive {lean}`fun t ↦ ∫ s in a..t, u' s`. -/
 theorem HasWeakLineDerivOn.exists_ae_eq_add_intervalIntegral_left
     (h : HasWeakLineDerivOn volume ⟨Ioo a b, isOpen_Ioo⟩ u u' 1) (hu' : IntegrableOn u' (Ioo a b)) :
     ∃ c, u =ᵐ[volume.restrict (Ioo a b)] fun t ↦ c + ∫ s in a..t, u' s := by
@@ -294,9 +307,10 @@ theorem HasWeakLineDerivOn.exists_ae_eq_add_intervalIntegral_left
   filter_upwards [hc] with t ht
   rw [← ht, Pi.sub_apply, sub_add_cancel]
 
-/-- **Weak derivatives on an interval.** For `u'` locally integrable on `Ioo a b` and
-`t₀ ∈ Ioo a b`, `u'` is the weak derivative of `u` on `Ioo a b` exactly when `u` is almost
-everywhere on `Ioo a b` a constant plus the primitive `t ↦ ∫ s in t₀..t, u' s`. -/
+/-- *Weak derivatives on an interval.* For {lean}`u'` locally integrable on {lean}`Ioo a b` and
+{lean}`t₀ ∈ Ioo a b`, {lean}`u'` is the weak derivative of {lean}`u` on {lean}`Ioo a b` exactly when
+{lean}`u` is almost everywhere on {lean}`Ioo a b` a constant plus the primitive
+{lean}`fun t ↦ ∫ s in t₀..t, u' s`. -/
 theorem hasWeakLineDerivOn_Ioo_iff_exists_ae_eq_add_intervalIntegral [CompleteSpace F]
     (hu' : LocallyIntegrableOn u' (Ioo a b)) (ht₀ : t₀ ∈ Ioo a b) :
     HasWeakLineDerivOn volume ⟨Ioo a b, isOpen_Ioo⟩ u u' 1 ↔
@@ -306,9 +320,9 @@ theorem hasWeakLineDerivOn_Ioo_iff_exists_ae_eq_add_intervalIntegral [CompleteSp
     (hasWeakLineDerivOn_intervalIntegral hu' ht₀)
   exact (h.congr_ae hc.symm).congr_ae_deriv (EventuallyEq.of_eq (zero_add u'))
 
-/-- **The fundamental theorem of calculus for weak derivatives on the line.** If `u'` is the weak
-derivative of `u` on all of `ℝ`, then `u` is almost everywhere equal to a constant plus the
-primitive `t ↦ ∫ s in t₀..t, u' s`, for any base point `t₀`. -/
+/-- *The fundamental theorem of calculus for weak derivatives on the line.* If {lean}`u'` is the
+weak derivative of {lean}`u` on all of $`\mathbb{R}`, then {lean}`u` is almost everywhere equal to a
+constant plus the primitive {lean}`fun t ↦ ∫ s in t₀..t, u' s`, for any base point {lean}`t₀`. -/
 theorem HasWeakLineDerivOn.exists_ae_eq_add_intervalIntegral_top
     (h : HasWeakLineDerivOn volume ⊤ u u' 1) (t₀ : ℝ) :
     ∃ c, u =ᵐ[volume] fun t ↦ c + ∫ s in t₀..t, u' s := by
@@ -334,9 +348,9 @@ theorem HasWeakLineDerivOn.exists_ae_eq_add_intervalIntegral_top
     exact h
   rwa [hU, Measure.restrict_univ] at hae
 
-/-- **A continuous representative.** If `u'` is the weak derivative of `u` on `Ioo a b` and `u'`
-is integrable on `Ioo a b`, then `u` agrees almost everywhere on `Ioo a b` with a function
-continuous on `Icc a b`. -/
+/-- *A continuous representative.* If {lean}`u'` is the weak derivative of {lean}`u` on
+{lean}`Ioo a b` and {lean}`u'` is integrable on {lean}`Ioo a b`, then {lean}`u` agrees almost
+everywhere on {lean}`Ioo a b` with a function continuous on {lean}`Icc a b`. -/
 theorem HasWeakLineDerivOn.exists_continuousOn_ae_eq
     (h : HasWeakLineDerivOn volume ⟨Ioo a b, isOpen_Ioo⟩ u u' 1)
     (hu' : IntegrableOn u' (Ioo a b)) :
@@ -349,10 +363,10 @@ theorem HasWeakLineDerivOn.exists_continuousOn_ae_eq
     (TauCeti.intervalIntegral.continuousOn_primitive_interval_of_integrableOn_Ioo hu'
       (Ioo_subset_Icc_self ht₀)), hc⟩
 
-/-- **A weakly differentiable function has no jump.** Let `u` have a weak derivative on `(a, b)`
-and let `a < c < b`. If `u` is almost everywhere equal to `y₀` on `(a, c)` and to `y₁` on
-`(c, b)`, then `y₀ = y₁`. In particular the indicator function of a subinterval `(a, c)` is not
-weakly differentiable on `(a, b)`. -/
+/-- *A weakly differentiable function has no jump.* Let {lean}`u` have a weak derivative on
+$`(a, b)` and let $`a < c < b`. If {lean}`u` is almost everywhere equal to {lean}`y₀` on $`(a, c)`
+and to {lean}`y₁` on $`(c, b)`, then $`y_0 = y_1`. In particular the indicator function of a
+subinterval $`(a, c)` is not weakly differentiable on $`(a, b)`. -/
 theorem HasWeakLineDerivOn.eq_of_ae_eq_const_Ioo
     (h : HasWeakLineDerivOn volume ⟨Ioo a b, isOpen_Ioo⟩ u u' 1) {c : ℝ} (hac : a < c)
     (hcb : c < b) {y₀ y₁ : F} (h₀ : ∀ᵐ t ∂volume.restrict (Ioo a c), u t = y₀)
@@ -389,9 +403,10 @@ theorem HasWeakLineDerivOn.eq_of_ae_eq_const_Ioo
   rw [← side hc' (Icc_subset_Icc_right hc''.le) hv₀ (right_mem_Icc.2 hc'.le),
     side hc'' (Icc_subset_Icc_left hc'.le) hv₁ (left_mem_Icc.2 hc''.le)]
 
-/-- **A weakly differentiable function has no jump, on any open set.** Let `u` have a weak
-derivative on an open set `Ω ⊆ ℝ` containing `c`, and let `δ > 0`. If `u` is almost everywhere
-equal to `y₀` on `(c - δ, c)` and to `y₁` on `(c, c + δ)`, then `y₀ = y₁`. -/
+/-- *A weakly differentiable function has no jump, on any open set.* Let {lean}`u` have a weak
+derivative on an open set $`\Omega \subseteq \mathbb{R}` containing {lean}`c`, and let
+$`\delta > 0`. If {lean}`u` is almost everywhere equal to {lean}`y₀` on $`(c - \delta, c)` and to
+{lean}`y₁` on $`(c, c + \delta)`, then $`y_0 = y_1`. -/
 theorem HasWeakLineDerivOn.eq_of_ae_eq_const_of_mem {Ω : Opens ℝ}
     (h : HasWeakLineDerivOn volume Ω u u' 1) {c : ℝ} (hc : c ∈ Ω) {δ : ℝ} (hδ : 0 < δ)
     {y₀ y₁ : F} (h₀ : ∀ᵐ t ∂volume.restrict (Ioo (c - δ) c), u t = y₀)
@@ -408,10 +423,10 @@ theorem HasWeakLineDerivOn.eq_of_ae_eq_const_of_mem {Ω : Opens ℝ}
   · exact ae_restrict_of_ae_restrict_of_subset (Ioo_subset_Ioo_left hl) h₀
   · exact ae_restrict_of_ae_restrict_of_subset (Ioo_subset_Ioo_right hr') h₁
 
-/-- **The fundamental theorem of calculus for a continuous representative.** Let `u'` be the weak
-derivative of `u` on `Ioo a b`, integrable on `Ioo a b`, and let `v` be continuous on `Icc a b`
-and equal to `u` almost everywhere on `Ioo a b`. Then `∫ r in s..t, u' r = v t - v s` for all
-`s, t ∈ Icc a b`. -/
+/-- *The fundamental theorem of calculus for a continuous representative.* Let {lean}`u'` be the
+weak derivative of {lean}`u` on {lean}`Ioo a b`, integrable on {lean}`Ioo a b`, and let {lean}`v` be
+continuous on {lean}`Icc a b` and equal to {lean}`u` almost everywhere on {lean}`Ioo a b`. Then
+{lean}`∫ r in s..t, u' r = v t - v s` for all {lean}`s ∈ Icc a b` and {lean}`t ∈ Icc a b`. -/
 theorem HasWeakLineDerivOn.integral_eq_sub
     (h : HasWeakLineDerivOn volume ⟨Ioo a b, isOpen_Ioo⟩ u u' 1)
     (hu' : IntegrableOn u' (Ioo a b)) (hv : ContinuousOn v (Icc a b))
@@ -455,7 +470,8 @@ theorem HasWeakLineDerivOn.absolutelyContinuousOnInterval
   rw [h.integral_eq_sub hu' hv hae (left_mem_Icc.2 hab) (uIcc_of_le hab ▸ ht)]
   exact add_sub_cancel _ _
 
-/-- The case of `HasWeakLineDerivOn.ae_hasDerivAt` where the weak derivative is integrable. -/
+/-- The case of {forward}`HasWeakLineDerivOn.ae_hasDerivAt` where the weak derivative is integrable.
+-/
 private theorem HasWeakLineDerivOn.ae_hasDerivAt_of_integrableOn
     (h : HasWeakLineDerivOn volume ⟨Ioo a b, isOpen_Ioo⟩ u u' 1)
     (hu' : IntegrableOn u' (Ioo a b)) (hv : ContinuousOn v (Icc a b))
@@ -523,7 +539,7 @@ theorem HasWeakLineDerivOn.ae_hasDerivAt_top (h : HasWeakLineDerivOn volume ⊤ 
   rw [uIoc_of_le (neg_le_self n.cast_nonneg)]
   exact ⟨neg_lt_of_abs_lt hn, (le_abs_self t).trans hn.le⟩
 
-/-- **A monotone weakly differentiable function is continuous.** A real function that is monotone
+/-- *A monotone weakly differentiable function is continuous.* A real function that is monotone
 on an open interval and has a weak derivative there is continuous on that interval. -/
 theorem HasWeakLineDerivOn.continuousOn_of_monotoneOn {w w' : ℝ → ℝ}
     (h : HasWeakLineDerivOn volume ⟨Ioo a b, isOpen_Ioo⟩ w w' 1) (hw : MonotoneOn w (Ioo a b)) :
@@ -542,7 +558,7 @@ theorem HasWeakLineDerivOn.continuousOn_of_monotoneOn {w w' : ℝ → ℝ}
   exact ((hv.continuousAt (Icc_mem_nhds hcr hrd)).congr
     (eventuallyEq_of_mem (Ioo_mem_nhds hcr hrd) heq).symm).continuousWithinAt
 
-/-- **An antitone weakly differentiable function is continuous.** A real function that is
+/-- *An antitone weakly differentiable function is continuous.* A real function that is
 antitone on an open interval and has a weak derivative there is continuous on that interval. -/
 theorem HasWeakLineDerivOn.continuousOn_of_antitoneOn {w w' : ℝ → ℝ}
     (h : HasWeakLineDerivOn volume ⟨Ioo a b, isOpen_Ioo⟩ w w' 1) (hw : AntitoneOn w (Ioo a b)) :
@@ -566,10 +582,12 @@ theorem HasWeakLineDerivOn.integral_eq_zero_iff_exists_absolutelyContinuousOnInt
     rw [h.integral_eq_sub hu' (uIcc_of_le hab ▸ hv.continuousOn) hae
       (left_mem_Icc.2 hab) (right_mem_Icc.2 hab), hvab, sub_self]
 
-/-- **Integration by parts for a continuous representative.** Let `u'` be the weak derivative of
-`u` on `Ioo a b`, `a ≤ b`, integrable on `Ioo a b`, and let `v` be continuous on `Icc a b` and
-equal to `u` almost everywhere on `Ioo a b`. Then for every `C¹` function `φ : ℝ → ℝ`,
-`∫ t in a..b, φ' t • v t = φ b • v b - φ a • v a - ∫ t in a..b, φ t • u' t`. -/
+/-- *Integration by parts for a continuous representative.* Let {lean}`u'` be the weak derivative of
+{lean}`u` on {lean}`Ioo a b`, $`a \le b`, integrable on {lean}`Ioo a b`, and let {lean}`v` be
+continuous on {lean}`Icc a b` and equal to {lean}`u` almost everywhere on {lean}`Ioo a b`. Then for
+every $`C^1` function $`\varphi : \mathbb{R} \to \mathbb{R}`,
+$`\int_{a}^{b} \varphi'(t) v(t)\,dt = \varphi(b) v(b) - \varphi(a) v(a) - \int_{a}^{b} \varphi(t) u'(t)\,dt`.
+-/
 theorem HasWeakLineDerivOn.integral_deriv_smul_eq_sub
     (h : HasWeakLineDerivOn volume ⟨Ioo a b, isOpen_Ioo⟩ u u' 1)
     (hu' : IntegrableOn u' (Ioo a b)) (hv : ContinuousOn v (Icc a b))
@@ -597,9 +615,10 @@ theorem HasWeakLineDerivOn.integral_deriv_smul_eq_sub
   simp only [sub_smul, smul_add]
   abel
 
-/-- **The oscillation bound.** Let `u'` be the weak derivative of `u` on `Ioo a b`, integrable on
-`Ioo a b`, and let `v` be continuous on `Icc a b` and equal to `u` almost everywhere on `Ioo a b`.
-Then `‖v t - v s‖ ≤ ∫ r in Ioo a b, ‖u' r‖` for all `s, t ∈ Icc a b`. -/
+/-- *The oscillation bound.* Let {lean}`u'` be the weak derivative of {lean}`u` on {lean}`Ioo a b`,
+integrable on {lean}`Ioo a b`, and let {lean}`v` be continuous on {lean}`Icc a b` and equal to
+{lean}`u` almost everywhere on {lean}`Ioo a b`. Then {lean}`‖v t - v s‖ ≤ ∫ r in Ioo a b, ‖u' r‖`
+for all {lean}`s ∈ Icc a b` and {lean}`t ∈ Icc a b`. -/
 theorem HasWeakLineDerivOn.norm_sub_le_integral_norm
     (h : HasWeakLineDerivOn volume ⟨Ioo a b, isOpen_Ioo⟩ u u' 1)
     (hu' : IntegrableOn u' (Ioo a b)) (hv : ContinuousOn v (Icc a b))
@@ -611,10 +630,12 @@ theorem HasWeakLineDerivOn.norm_sub_le_integral_norm
     (Eventually.of_forall fun _ ↦ norm_nonneg _) (Eventually.of_forall ?_))
   exact uIoc_subset_uIcc.trans (uIcc_subset_Icc hs ht)
 
-/-- **Hölder continuity of a continuous representative.** Let `u'` be the weak derivative of `u`
-on `Ioo a b`, with `u' ∈ Lʳ(a, b)` for some `1 ≤ r ≤ ∞`, and let `v` be continuous on `Icc a b`
-and equal to `u` almost everywhere on `Ioo a b`. Then `v` is Hölder continuous with exponent
-`1 - 1 / r`: `‖v t - v s‖ ≤ |t - s| ^ (1 - 1 / r) ‖u'‖_{Lʳ(a, b)}` for all `s, t ∈ Icc a b`. -/
+/-- *Hölder continuity of a continuous representative.* Let {lean}`u'` be the weak derivative of
+{lean}`u` on {lean}`Ioo a b`, with $`u' \in L^r(a, b)` for some $`1 \le r \le \infty`, and let
+{lean}`v` be continuous on {lean}`Icc a b` and equal to {lean}`u` almost everywhere on
+{lean}`Ioo a b`. Then {lean}`v` is Hölder continuous with exponent $`1 - 1 / r`:
+$`\|v t - v s\| \le |t - s|^{1 - 1 / r} \|u'\|_{L^r(a, b)}` for all {lean}`s ∈ Icc a b` and
+{lean}`t ∈ Icc a b`. -/
 theorem HasWeakLineDerivOn.norm_sub_le_rpow_mul_eLpNorm {r : ℝ≥0∞} (hr : 1 ≤ r)
     (h : HasWeakLineDerivOn volume ⟨Ioo a b, isOpen_Ioo⟩ u u' 1)
     (hu' : MemLp u' r (volume.restrict (Ioo a b))) (hv : ContinuousOn v (Icc a b))
@@ -636,10 +657,10 @@ theorem HasWeakLineDerivOn.norm_sub_le_rpow_mul_eLpNorm {r : ℝ≥0∞} (hr : 1
   exact mul_le_mul_of_nonneg_left (ENNReal.toReal_mono hu'.eLpNorm_ne_top
     (eLpNorm_mono_measure _ hrestr)) (Real.rpow_nonneg (abs_nonneg _) _)
 
-/-- **The `W^{1,1}` bound.** Let the weak derivative `u'` of `u` on `Ioo a b`, `a < b`, be
-integrable on `Ioo a b`, and let `v` be continuous on `Icc a b` and equal to `u` almost everywhere
-on `Ioo a b`. Then at every `t ∈ Icc a b`,
-`‖v t‖ ≤ ⨍ s in Ioo a b, ‖u s‖ + ∫ s in Ioo a b, ‖u' s‖`. -/
+/-- *The $`W^{1,1}` bound.* Let the weak derivative {lean}`u'` of {lean}`u` on {lean}`Ioo a b`,
+$`a < b`, be integrable on {lean}`Ioo a b`, and let {lean}`v` be continuous on {lean}`Icc a b` and
+equal to {lean}`u` almost everywhere on {lean}`Ioo a b`. Then at every {lean}`t ∈ Icc a b`,
+{lean}`‖v t‖ ≤ ⨍ s in Ioo a b, ‖u s‖ + ∫ s in Ioo a b, ‖u' s‖`. -/
 theorem HasWeakLineDerivOn.norm_le_setAverage_add_integral
     (h : HasWeakLineDerivOn volume ⟨Ioo a b, isOpen_Ioo⟩ u u' 1) (hab : a < b)
     (hu' : IntegrableOn u' (Ioo a b)) (hv : ContinuousOn v (Icc a b))
@@ -676,10 +697,12 @@ theorem HasWeakLineDerivOn.norm_le_setAverage_add_integral
     field_simp
   exact le_of_mul_le_mul_left (by rw [this]; exact key) hpos
 
-/-- **The Poincaré–Wirtinger inequality on an interval.** Let `u'` be the weak derivative of `u`
-on `Ioo a b`, with `u' ∈ Lᵖ(a, b)` for some `1 ≤ p ≤ ∞`. Then the deviation of `u` from its mean
-over `(a, b)` is bounded in `Lᵖ(a, b)` by the length of the interval times the `Lᵖ` norm of `u'`:
-`‖u - ⨍ s in (a, b), u s‖_{Lᵖ(a, b)} ≤ (b - a) ‖u'‖_{Lᵖ(a, b)}`. -/
+/-- *The Poincaré–Wirtinger inequality on an interval.* Let {lean}`u'` be the weak derivative of
+{lean}`u` on {lean}`Ioo a b`, with $`u' \in L^p(a, b)` for some $`1 \le p \le \infty`. Then the
+deviation of {lean}`u` from its mean over $`(a, b)` is bounded in $`L^p(a, b)` by the length of the
+interval times the $`L^p` norm of {lean}`u'`:
+$`\left\|u - \frac{1}{b - a}\int_{(a, b)} u(s)\,ds\right\|_{L^p(a, b)} \le (b - a) \|u'\|_{L^p(a, b)}`.
+-/
 theorem HasWeakLineDerivOn.eLpNorm_sub_setAverage_le [CompleteSpace F] {p : ℝ≥0∞} (hp : 1 ≤ p)
     (h : HasWeakLineDerivOn volume ⟨Ioo a b, isOpen_Ioo⟩ u u' 1)
     (hu' : MemLp u' p (volume.restrict (Ioo a b))) :

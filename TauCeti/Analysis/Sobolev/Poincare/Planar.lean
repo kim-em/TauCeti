@@ -16,58 +16,65 @@ import TauCeti.MeasureTheory.Function.Lp.Integral.Functional
 import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.MeasureTheory.Integral.Bochner.CauchySchwarz
 import TauCeti.Analysis.Real.Sqrt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# An `L²` bound for planar functions from the gradient and a linear-growth modular
+# An $`L^2` bound for planar functions from the gradient and a linear-growth modular
 
-Let `E` be a real normed space of dimension two with an additive Haar measure `μ`. For a
-compactly supported `C¹` function `w : E → ℝ` and a measurable set `s` of finite measure,
+Let $`E` be a real normed space of dimension two with an additive Haar measure $`\mu`. For a
+compactly supported $`C^1` function $`w : E \to \mathbb{R}` and a measurable set $`s` of finite
+measure,
 
-`∫ w² ≤ 2 k ∫_{sᶜ} (√(1 + w²) - 1) + k² μ(s)`,    `k = 2 + C (∫ ‖Dw‖²) ^ (1/2)`,
+$`\int w^2 \le 2 k \int_{s^c} (\sqrt{1 + w^2} - 1) + k^2 \mu(s)`,
+$`k = 2 + C \left(\int \|Dw\|^2\right)^{1/2}`,
 
-with a constant `C` depending only on `μ`
-(`TauCeti.exists_integral_sq_le_of_finrank_eq_two`). The modular `√(1 + t²) - 1` is
-comparable to `t²` for small `t` but grows only linearly for large `t`. So `w` is controlled in
-`L²` by its Dirichlet energy, by a quantity of linear growth in `|w|` outside `s`, and by the
-measure of `s`, where nothing is known about `w` beyond its energy. The bound is linear in the
-modular, and the gradient enters only through `k`, which grows like the square root of the
+with a constant $`C` depending only on $`\mu`
+({forward}`TauCeti.exists_integral_sq_le_of_finrank_eq_two`). The modular $`\sqrt{1 + t^2} - 1` is
+comparable to $`t^2` for small $`t` but grows only linearly for large $`t`. So $`w` is controlled in
+$`L^2` by its Dirichlet energy, by a quantity of linear growth in $`|w|` outside $`s`, and by the
+measure of $`s`, where nothing is known about $`w` beyond its energy. The bound is linear in the
+modular, and the gradient enters only through $`k`, which grows like the square root of the
 energy. This is what makes it useful for coercivity of convex functionals whose nonlinear part
 grows only linearly in one direction, such as the functional of Taubes for planar vortices,
-whose potential `exp (2w) - 1 - 2w` is linear for negative `w`.
+whose potential $`\exp (2w) - 1 - 2w` is linear for negative $`w`.
 
-The proof applies the Gagliardo–Nirenberg–Sobolev inequality `‖f‖₂ ≤ G ‖Df‖₁`, valid in
-dimension two (`MeasureTheory.lintegral_pow_le_pow_lintegral_fderiv`), to `f = r(w)³`, where
-`r(t) = t / √(1 + √(1 + t²))` is the smooth square root of `g(t) = √(1 + t²) - 1`. Since
-`|(r³)'| ≤ (3/2) |r|`, the Cauchy–Schwarz inequality bounds `∫ g(w)³` by `∫ g(w) · ∫ ‖Dw‖²`, and
-`∫ g(w)²` by the geometric mean of `∫ g(w)` and `∫ g(w)³`. As `w² = g(w)² + 2 g(w)`, this
-gives `∫ w² ≤ k ∫ g(w)`. Finally `g(t) ≤ |t|` bounds the part of `∫ g(w)` over `s` by
-`(μ(s) ∫ w²) ^ (1/2)`, which is absorbed.
+The proof applies the Gagliardo–Nirenberg–Sobolev inequality $`\|f\|_2 \le G \|Df\|_1`, valid in
+dimension two ({name}`MeasureTheory.lintegral_pow_le_pow_lintegral_fderiv`), to $`f = r(w)^3`, where
+$`r(t) = t / \sqrt{1 + \sqrt{1 + t^2}}` is the smooth square root of $`g(t) = \sqrt{1 + t^2} - 1`.
+Since $`|(r^3)'| \le (3/2) |r|`, the Cauchy–Schwarz inequality bounds $`\int g(w)^3` by
+$`\int g(w) \cdot \int \|Dw\|^2`, and $`\int g(w)^2` by the geometric mean of $`\int g(w)` and
+$`\int g(w)^3`. As $`w^2 = g(w)^2 + 2 g(w)`, this gives $`\int w^2 \le k \int g(w)`. Finally
+$`g(t) \le |t|` bounds the part of $`\int g(w)` over $`s` by $`\left(\mu(s) \int w^2\right)^{1/2}`,
+which is absorbed.
 
-When `E` is an inner product space, the same bound holds for every `u` in the Sobolev space
-`W^{1,2}(E)`, with `‖Du‖₂` the norm of its weak gradient
-(`TauCeti.W1p.exists_norm_value_sq_le_of_finrank_eq_two`). Both sides are
-continuous on `W^{1,2}(E)`: for the modular this is the local Lipschitz bound
-`|g(a) - g(b)| ≤ |a - b| (|a| + |b|)` of `g(t) = √(1 + t²) - 1` and the Cauchy–Schwarz inequality
-(`TauCeti.continuous_setIntegral_sqrt_one_add_sq_sub_one`). So the bound passes from test
-functions to their closure, which is all of `W^{1,2}(E)`.
+When $`E` is an inner product space, the same bound holds for every $`u` in the Sobolev space
+$`W^{1,2}(E)`, with $`\|Du\|_2` the norm of its weak gradient
+({forward}`TauCeti.W1p.exists_norm_value_sq_le_of_finrank_eq_two`). Both sides are continuous on
+$`W^{1,2}(E)`: for the modular this is the local Lipschitz bound
+$`|g(a) - g(b)| \le |a - b| (|a| + |b|)` of $`g(t) = \sqrt{1 + t^2} - 1` and the Cauchy–Schwarz
+inequality ({name}`TauCeti.continuous_setIntegral_sqrt_one_add_sq_sub_one`). So the bound passes
+from test functions to their closure, which is all of $`W^{1,2}(E)`.
 
 ## Main results
 
-* `TauCeti.integral_sq_le_mul_sq_integral_norm_fderiv`: the Gagliardo–Nirenberg–Sobolev
-  inequality `∫ f² ≤ G (∫ ‖Df‖)²` in dimension two, for Bochner integrals.
-* `TauCeti.exists_integral_sq_le_of_finrank_eq_two`: the `L²` bound above.
-* `TauCeti.W1p.exists_norm_value_sq_le_of_finrank_eq_two`: the `L²` bound on `W^{1,2}(E)`.
-* `TauCeti.W1p.exists_norm_value_sq_le_of_mul_norm_gradient_le`: its rescaled form
-  `‖u‖₂² ≤ 3 ∫_{sᶜ} u² + 9 μ(s) / c²` when `C c ‖∇u‖₂ ≤ 1`, `c ≥ 1`.
-* `TauCeti.W1p.tendsto_of_tendsto_norm_gradient_sub`: in dimension two, `u_i → u` in
-  `W^{1,2}(E)` as soon as `‖∇(u_i - u)‖₂ → 0` and `∫_{sᶜ} (u_i - u)² → 0` outside a set `s` of
-  finite measure.
+* {forward}`TauCeti.integral_sq_le_mul_sq_integral_norm_fderiv`: the Gagliardo–Nirenberg–Sobolev
+  inequality $`\int f^2 \le G \left(\int \|Df\|\right)^2` in dimension two, for Bochner integrals.
+* {forward}`TauCeti.exists_integral_sq_le_of_finrank_eq_two`: the $`L^2` bound above.
+* {forward}`TauCeti.W1p.exists_norm_value_sq_le_of_finrank_eq_two`: the $`L^2` bound on
+  $`W^{1,2}(E)`.
+* {forward}`TauCeti.W1p.exists_norm_value_sq_le_of_mul_norm_gradient_le`: its rescaled form
+  $`\|u\|_2^2 \le 3 \int_{s^c} u^2 + 9 \mu(s) / c^2` when $`C c \|\nabla u\|_2 \le 1`, $`c \ge 1`.
+* {forward}`TauCeti.W1p.tendsto_of_tendsto_norm_gradient_sub`: in dimension two, $`u_i \to u` in
+  $`W^{1,2}(E)` as soon as $`\|\nabla(u_i - u)\|_2 \to 0` and $`\int_{s^c} (u_i - u)^2 \to 0`
+  outside a set $`s` of finite measure.
 
 ## References
 
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III, Section 4.
-* L. Nirenberg, *On elliptic partial differential equations*, Ann. Scuola Norm. Sup. Pisa (3) 13
+* L. Nirenberg, _On elliptic partial differential equations_, Ann. Scuola Norm. Sup. Pisa (3) 13
   (1959), 115–162.
 -/
 
@@ -82,7 +89,8 @@ open scoped ENNReal
 
 /-! ### The smooth square root of the modular -/
 
-/-- The smooth function `r(t) = t / √(1 + √(1 + t²))`, whose square is `√(1 + t²) - 1`. -/
+/-- The smooth function $`r(t) = t / \sqrt{1 + \sqrt{1 + t^2}}`, whose square is
+$`\sqrt{1 + t^2} - 1`. -/
 private def modularRoot (t : ℝ) : ℝ := t / √(1 + √(1 + t ^ 2))
 
 private theorem modularRoot_sq (t : ℝ) : modularRoot t ^ 2 = √(1 + t ^ 2) - 1 := by
@@ -96,8 +104,8 @@ private theorem contDiff_modularRoot : ContDiff ℝ ⊤ modularRoot := by
     (contDiff_const.add Real.contDiff_sqrt_one_add_sq).sqrt fun t ↦ by positivity
   exact contDiff_id.div h2 fun t ↦ by positivity
 
-/-- The derivative of `r³` is `(3/2) r(t) t / √(1 + t²)`; its absolute value is at most
-`(3/2) |r(t)|`. -/
+/-- The derivative of $`r^3` is $`(3/2) r(t) t / \sqrt{1 + t^2}`; its absolute value is at most
+$`(3/2) |r(t)|`. -/
 private theorem hasDerivAt_modularRoot_pow_three (t : ℝ) :
     HasDerivAt (fun t ↦ modularRoot t ^ 3) (3 / 2 * modularRoot t * (t / √(1 + t ^ 2))) t := by
   have hd : HasDerivAt modularRoot (deriv modularRoot t) t :=
@@ -115,7 +123,7 @@ private theorem hasDerivAt_modularRoot_pow_three (t : ℝ) :
   rw [← heq]
   ring
 
-/-- Composition with `r` preserves continuity and compact support. -/
+/-- Composition with $`r` preserves continuity and compact support. -/
 private theorem continuous_hasCompactSupport_modularRoot_comp {X : Type*} [TopologicalSpace X]
     {w : X → ℝ} (hw : Continuous w) (hws : HasCompactSupport w) :
     (Continuous fun x ↦ modularRoot (w x)) ∧ HasCompactSupport fun x ↦ modularRoot (w x) :=
@@ -129,9 +137,10 @@ section Smooth
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] (μ : Measure E) [μ.IsAddHaarMeasure]
 
-/-- **The Gagliardo–Nirenberg–Sobolev inequality in dimension two**, `∫ f² ≤ G (∫ ‖Df‖)²` for
-compactly supported `C¹` real functions, as an inequality of Bochner integrals. The constant `G`
-is Mathlib's `lintegralPowLePowLIntegralFDerivConst μ 2`. -/
+/-- *The Gagliardo–Nirenberg–Sobolev inequality in dimension two*,
+$`\int f^2 \le G \left(\int \|Df\|\right)^2` for compactly supported $`C^1` real functions, as an
+inequality of Bochner integrals. The constant $`G` is Mathlib's
+$`\operatorname{lintegralPowLePowLIntegralFDerivConst}(\mu, 2)`. -/
 theorem integral_sq_le_mul_sq_integral_norm_fderiv (hE : finrank ℝ E = 2) {f : E → ℝ}
     (hf : ContDiff ℝ 1 f) (hfs : HasCompactSupport f) :
     ∫ x, f x ^ 2 ∂μ ≤
@@ -159,8 +168,9 @@ theorem integral_sq_le_mul_sq_integral_norm_fderiv (hE : finrank ℝ E = 2) {f :
     Real.rpow_two] at h
   exact (ENNReal.ofReal_le_ofReal_iff (by positivity)).mp h
 
-/-- Gagliardo–Nirenberg–Sobolev applied to `r(w)³`, whose derivative is at most
-`(3/2) |r(w)| ‖Dw‖`, followed by Cauchy–Schwarz: `∫ g(w)³ ≤ (9/4) G ∫ g(w) ∫ ‖Dw‖²`. -/
+/-- Gagliardo–Nirenberg–Sobolev applied to $`r(w)^3`, whose derivative is at most
+$`(3/2) |r(w)| \|Dw\|`, followed by Cauchy–Schwarz:
+$`\int g(w)^3 \le (9/4) G \int g(w) \int \|Dw\|^2`. -/
 private theorem integral_modularRoot_pow_three_sq_le (hE : finrank ℝ E = 2) {w : E → ℝ}
     (hw : ContDiff ℝ 1 w) (hws : HasCompactSupport w) :
     ∫ x, (modularRoot (w x) ^ 3) ^ 2 ∂μ ≤
@@ -206,10 +216,10 @@ private theorem integral_modularRoot_pow_three_sq_le (hE : finrank ℝ E = 2) {w
         gcongr
     _ = _ := by ring
 
-/-- The `L²` norm is controlled by the modular alone, with a factor depending on the energy:
-`∫ w² ≤ (2 + (3/2) √(G ∫ ‖Dw‖²)) ∫ (√(1 + w²) - 1)`. Since `w² = g(w)² + 2 g(w)` for
-`g(t) = √(1 + t²) - 1`, it suffices to bound `∫ g(w)²` by the geometric mean of `∫ g(w)` and
-`∫ g(w)³`. -/
+/-- The $`L^2` norm is controlled by the modular alone, with a factor depending on the energy:
+$`\int w^2 \le \left(2 + (3/2) \sqrt{G \int \|Dw\|^2}\right) \int \left(\sqrt{1 + w^2} - 1\right)`.
+Since $`w^2 = g(w)^2 + 2 g(w)` for $`g(t) = \sqrt{1 + t^2} - 1`, it suffices to bound $`\int g(w)^2`
+by the geometric mean of $`\int g(w)` and $`\int g(w)^3`. -/
 private theorem integral_sq_le_mul_integral_modular (hE : finrank ℝ E = 2) {w : E → ℝ}
     (hw : ContDiff ℝ 1 w) (hws : HasCompactSupport w) :
     ∫ x, w x ^ 2 ∂μ ≤
@@ -265,7 +275,7 @@ private theorem integral_sq_le_mul_integral_modular (hE : finrank ℝ E = 2) {w 
   rw [hW, integral_add hi1 (hi2.const_mul 2), integral_const_mul, ← hX]
   linarith
 
-/-- The absorption step: `W ≤ k (Q + Z)` and `Z² ≤ S W` give `W ≤ 2 k Q + k² S`. -/
+/-- The absorption step: $`W \le k (Q + Z)` and $`Z^2 \le S W` give $`W \le 2 k Q + k^2 S`. -/
 private theorem le_two_mul_add_sq_mul_of_le_mul_add {W k Q Z S : ℝ} (hk : 0 ≤ k) (hQ : 0 ≤ Q)
     (hS : 0 ≤ S) (hW : W ≤ k * (Q + Z)) (hZ : Z ^ 2 ≤ S * W) :
     W ≤ 2 * k * Q + k ^ 2 * S := by
@@ -281,14 +291,14 @@ private theorem le_two_mul_add_sq_mul_of_le_mul_add {W k Q Z S : ℝ} (hk : 0 �
     linarith [sq_nonneg (k * Q)]
   exact le_of_mul_le_mul_left h2 (hkQ.trans_lt h)
 
-/-- **An `L²` bound for planar functions.** In dimension two there is a constant `C`, depending
-only on the Haar measure `μ`, such that for every compactly supported `C¹` function `w` and every
-measurable set `s` of finite measure,
+/-- *An $`L^2` bound for planar functions.* In dimension two there is a constant $`C`, depending
+only on the Haar measure {lean}`μ`, such that for every compactly supported $`C^1` function $`w` and
+every measurable set $`s` of finite measure,
 
-`∫ w² ≤ 2 k ∫_{sᶜ} (√(1 + w²) - 1) + k² μ(s)`,    `k = 2 + C √(∫ ‖Dw‖²)`.
+$`\int w^2 \le 2 k \int_{s^c} (\sqrt{1 + w^2} - 1) + k^2 \mu(s)`, $`k = 2 + C \sqrt{\int \|Dw\|^2}`.
 
-The modular `√(1 + t²) - 1` grows only linearly in `|t|`, and outside `s` it is the only control
-on `w` apart from the Dirichlet energy. -/
+The modular $`\sqrt{1 + t^2} - 1` grows only linearly in $`|t|`, and outside $`s` it is the only
+control on $`w` apart from the Dirichlet energy. -/
 theorem exists_integral_sq_le_of_finrank_eq_two (hE : finrank ℝ E = 2) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ w : E → ℝ, ContDiff ℝ 1 w → HasCompactSupport w →
       ∀ s : Set E, MeasurableSet s → μ s ≠ ∞ →
@@ -341,15 +351,15 @@ section Sobolev
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] (μ : Measure E) [μ.IsAddHaarMeasure]
 
-/-- **An `L²` bound for planar Sobolev functions.** In dimension two there is a constant `C`,
-depending only on the Haar measure `μ`, such that every `u ∈ W^{1,2}(E)` and every measurable set
-`s` of finite measure satisfy
+/-- *An $`L^2` bound for planar Sobolev functions.* In dimension two there is a constant $`C`,
+depending only on the Haar measure {lean}`μ`, such that every $`u \in W^{1,2}(E)` and every
+measurable set $`s` of finite measure satisfy
 
-`‖u‖₂² ≤ 2 k ∫_{sᶜ} (√(1 + u²) - 1) + k² μ(s)`,    `k = 2 + C ‖∇u‖₂`.
+$`\|u\|_2^2 \le 2 k \int_{s^c} (\sqrt{1 + u^2} - 1) + k^2 \mu(s)`,    $`k = 2 + C \|\nabla u\|_2`.
 
-This extends `TauCeti.exists_integral_sq_le_of_finrank_eq_two` from compactly supported `C¹`
-functions to `W^{1,2}(E)`, by density of test functions, since both sides are continuous on
-`W^{1,2}(E)`. -/
+This extends {name}`TauCeti.exists_integral_sq_le_of_finrank_eq_two` from compactly supported $`C^1`
+functions to $`W^{1,2}(E)`, by density of test functions, since both sides are continuous on
+$`W^{1,2}(E)`. -/
 theorem W1p.exists_norm_value_sq_le_of_finrank_eq_two (hE : finrank ℝ E = 2) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ u : W1p μ ⊤ 2, ∀ s : Set E, MeasurableSet s → μ s ≠ ∞ →
       ‖W1p.value u‖ ^ 2 ≤
@@ -380,11 +390,11 @@ theorem W1p.exists_norm_value_sq_le_of_finrank_eq_two (hE : finrank ℝ E = 2) :
     rw [W1p.norm_value_ofTestFunctionₗ_top_sq, hgrad, hmod]
     exact h φ (φ.contDiff.of_le (by exact_mod_cast le_top)) φ.hasCompactSupport s hs hμs
 
-/-- **The rescaled planar `L²` bound.** In dimension two there is a constant `C`, depending only
-on the Haar measure `μ`, such that every `u ∈ W^{1,2}(E)`, every measurable set `s` of finite
-measure and every `c ≥ 1` with `C c ‖∇u‖₂ ≤ 1` satisfy
+/-- *The rescaled planar $`L^2` bound.* In dimension two there is a constant $`C`, depending only on
+the Haar measure {lean}`μ`, such that every $`u \in W^{1,2}(E)`, every measurable set $`s` of finite
+measure and every $`c \ge 1` with $`C c \|\nabla u\|_2 \le 1` satisfy
 
-`‖u‖₂² ≤ 3 ∫_{sᶜ} u² + 9 μ(s) / c²`. -/
+$`\|u\|_2^2 \le 3 \int_{s^c} u^2 + 9 \mu(s) / c^2`. -/
 theorem W1p.exists_norm_value_sq_le_of_mul_norm_gradient_le (hE : finrank ℝ E = 2) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (u : W1p μ ⊤ 2) (s : Set E), MeasurableSet s → μ s ≠ ∞ →
       ∀ c : ℝ, 1 ≤ c → C * c * ‖W1p.gradient u‖ ≤ 1 →
@@ -434,8 +444,9 @@ theorem W1p.exists_norm_value_sq_le_of_mul_norm_gradient_le (hE : finrank ℝ E 
   have hc2 : 0 < c ^ 2 := by positivity
   exact le_of_mul_le_mul_left hmain hc2
 
-/-- **Convergence from the gradient and an exterior.** In dimension two, if `s` has finite
-measure, `‖∇(u_i - u)‖₂ → 0` and `∫_{sᶜ} (u_i - u)² → 0`, then `u_i → u` in `W^{1,2}(E)`. -/
+/-- *Convergence from the gradient and an exterior.* In dimension two, if {lean}`s` has finite
+measure, $`\|\nabla(u_i - u)\|_2 \to 0` and $`\int_{s^c} (u_i - u)^2 \to 0`, then $`u_i \to u` in
+$`W^{1,2}(E)`. -/
 theorem W1p.tendsto_of_tendsto_norm_gradient_sub (hE : finrank ℝ E = 2) {ι : Type*}
     {l : Filter ι} {u : ι → W1p μ ⊤ 2} {v : W1p μ ⊤ 2} {s : Set E} (hs : MeasurableSet s)
     (hμs : μ s ≠ ∞) (hG : Tendsto (fun i ↦ ‖W1p.gradient (u i - v)‖) l (𝓝 0))

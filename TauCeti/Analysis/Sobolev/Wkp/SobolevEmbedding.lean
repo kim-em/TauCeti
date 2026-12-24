@@ -11,62 +11,68 @@ import TauCeti.Analysis.Calculus.IteratedFDeriv.Lp
 import TauCeti.Analysis.FunctionalSpaces.SobolevInequality
 import TauCeti.Analysis.Sobolev.Wkp.Density
 import TauCeti.MeasureTheory.Function.Lp.Integral.Functional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Higher-order Sobolev embeddings on the whole space and with zero boundary values
 
-Let `E` be a real inner product space of dimension `n`, with an additive Haar measure `μ`, let
-`1 ≤ p` and let `p⋆` be the Sobolev conjugate, `1/p⋆ + 1/n = 1/p`, with `p⋆ < ∞`. Every
-derivative of order at most `k` of a function in `W^{k+1,p}` lies in `W^{1,p}`, so a first-order
-embedding `W^{1,p} → L^{p⋆}` gives one of order `k + 1`, `W^{k+1,p} → W^{k,p⋆}`
-(`TauCeti.Wkp.exists_sobolevEmbeddingL_of_ae_eq`). This file supplies it in the two settings
+Let $`E` be a real inner product space of dimension $`n`, with an additive Haar measure $`\mu`, let
+$`1 \le p` and let $`p^\star` be the Sobolev conjugate, $`1/p^\star + 1/n = 1/p`, with $`p^\star < \infty`. Every
+derivative of order at most $`k` of a function in $`W^{k+1,p}` lies in $`W^{1,p}`, so a first-order
+embedding $`W^{1,p} \to L^{p^\star}` gives one of order $`k + 1`, $`W^{k+1,p} \to W^{k,p^\star}`
+({name}`TauCeti.Wkp.exists_sobolevEmbeddingL_of_ae_eq`). This file supplies it in the two settings
 where no boundary regularity is needed, with constants that do not depend on the domain.
 
-* **The whole space.** The first-order embedding is `TauCeti.W1p.sobolevEmbeddingTopL`, so
-  inclusion is a continuous linear map `W^{k+1,p}(E) → W^{k,p⋆}(E)`
-  (`TauCeti.Wkp.exists_sobolevEmbeddingL_top`).
-* **Zero boundary values.** On an arbitrary open set `Ω`, extension by zero
-  (`TauCeti.Wkp0.extendByZeroₗᵢ`) carries `W^{k+1,p}_0(Ω)` isometrically into
-  `W^{k+1,p}_0(E) = W^{k+1,p}(E)`, and restriction back to `Ω` carries the whole-space embedding
-  to a continuous linear map `W^{k+1,p}_0(Ω) → W^{k,p⋆}_0(Ω)`, whose norm is bounded by a
-  constant independent of `Ω` (`TauCeti.Wkp0.exists_sobolevEmbeddingL`). Its image has zero
-  boundary values because it sends test functions to themselves.
+* *The whole space.* The first-order embedding is {name}`TauCeti.W1p.sobolevEmbeddingTopL`, so
+  inclusion is a continuous linear map $`W^{k+1,p}(E) \to W^{k,p^\star}(E)`
+  ({forward}`TauCeti.Wkp.exists_sobolevEmbeddingL_top`).
+* *Zero boundary values.* On an arbitrary open set $`\Omega`, extension by zero
+  ({name}`TauCeti.Wkp0.extendByZeroₗᵢ`) carries $`W^{k+1,p}_0(\Omega)` isometrically into
+  $`W^{k+1,p}_0(E) = W^{k+1,p}(E)`, and restriction back to $`\Omega` carries the whole-space
+  embedding to a continuous linear map $`W^{k+1,p}_0(\Omega) \to W^{k,p^\star}_0(\Omega)`, whose norm is bounded by a
+  constant independent of $`\Omega` ({forward}`TauCeti.Wkp0.exists_sobolevEmbeddingL`). Its image
+  has zero boundary values because it sends test functions to themselves.
 
-Composing these maps `m` times reaches the exponent `q` with `1/q = 1/p - m/n`. At that exponent
-the full Sobolev norm is not needed: for every open `Ω` and every `u ∈ W^{m,p}_0(Ω)`, `m ≥ 1`,
+Composing these maps $`m` times reaches the exponent $`q` with $`1/q = 1/p - m/n`. At that exponent
+the full Sobolev norm is not needed: for every open $`\Omega` and every $`u \in W^{m,p}_0(\Omega)`,
+$`m \ge 1`,
 
-`‖u‖_{L^q(Ω)} ≤ C ‖D^m u‖_{L^p(Ω)}`,
+$`\|u\|_{L^q(\Omega)} \le C \|D^m u\|_{L^p(\Omega)}`,
 
-with `C` depending only on `μ`, `p` and `m`
-(`TauCeti.Wkp.exists_eLpNorm_value_le_mul_enorm_iteratedGradient_of_mem_wkp0Submodule`). This is
-the classical homogeneous inequality for test functions,
-`TauCeti.exists_eLpNorm_iteratedFDeriv_le_mul_of_inv_eq`, passed to the closure of the test
-functions. Passing to the closure does not need an embedding into `L^q(Ω)` to be established
-first: the right-hand side is continuous on `W^{m,p}(Ω)`, and `‖·‖_{L^q(Ω)}` is lower
-semicontinuous along convergence in `L^p(Ω)` (`TauCeti.lowerSemicontinuous_eLpNorm_Lp`), so the
-inequality defines a closed set. On the whole space every function has zero boundary values, so the
-inequality holds on all of `W^{m,p}(E)`
-(`TauCeti.Wkp.exists_eLpNorm_value_le_mul_enorm_iteratedGradient_top`).
+with $`C` depending only on $`\mu`, $`p` and $`m`
+({forward}`TauCeti.Wkp.exists_eLpNorm_value_le_mul_enorm_iteratedGradient_of_mem_wkp0Submodule`).
+This is the classical homogeneous inequality for test functions,
+{name}`TauCeti.exists_eLpNorm_iteratedFDeriv_le_mul_of_inv_eq`, passed to the closure of the test
+functions. Passing to the closure does not need an embedding into $`L^q(\Omega)` to be established
+first: the right-hand side is continuous on $`W^{m,p}(\Omega)`, and $`\|\cdot\|_{L^q(\Omega)}` is
+lower semicontinuous along convergence in $`L^p(\Omega)`
+({name}`TauCeti.lowerSemicontinuous_eLpNorm_Lp`), so the inequality defines a closed set. On the
+whole space every function has zero boundary values, so the inequality holds on all of $`W^{m,p}(E)`
+({forward}`TauCeti.Wkp.exists_eLpNorm_value_le_mul_enorm_iteratedGradient_top`).
 
-The zero boundary condition cannot be dropped: on a bounded `Ω` a nonzero constant lies in every
-`W^{m,p}(Ω)` and has vanishing derivatives.
+The zero boundary condition cannot be dropped: on a bounded $`\Omega` a nonzero constant lies in
+every $`W^{m,p}(\Omega)` and has vanishing derivatives.
 
 ## Main declarations
 
-* `TauCeti.Wkp.exists_sobolevEmbeddingL_top`: the embedding `W^{k+1,p}(E) →L[ℝ] W^{k,p⋆}(E)`.
-* `TauCeti.Wkp0.exists_sobolevEmbeddingL`: the embeddings `W^{k+1,p}_0(Ω) →L[ℝ] W^{k,p⋆}_0(Ω)`,
-  bounded uniformly in `Ω`.
-* `TauCeti.Wkp.exists_eLpNorm_value_le_mul_enorm_iteratedGradient_of_mem_wkp0Submodule`: the
-  higher-order Gagliardo–Nirenberg–Sobolev inequality `‖u‖_{L^q(Ω)} ≤ C ‖D^m u‖_{L^p(Ω)}` on
-  `W^{m,p}_0(Ω)`, uniformly in `Ω`, and `TauCeti.Wkp.memLp_value_of_mem_wkp0Submodule`, the
-  resulting integrability.
-* `TauCeti.Wkp.exists_eLpNorm_value_le_mul_enorm_iteratedGradient_top`: the same inequality on
-  `W^{m,p}(E)`.
+* {forward}`TauCeti.Wkp.exists_sobolevEmbeddingL_top`: the embedding
+  (a continuous $`\mathbb{R}`-linear map from $`W^{k+1,p}(E)` to $`W^{k,p^\star}(E)`).
+* {forward}`TauCeti.Wkp0.exists_sobolevEmbeddingL`: the embeddings
+  (continuous $`\mathbb{R}`-linear maps from $`W^{k+1,p}_0(\Omega)` to $`W^{k,p^\star}_0(\Omega)`), bounded uniformly in $`\Omega`.
+* {forward}`TauCeti.Wkp.exists_eLpNorm_value_le_mul_enorm_iteratedGradient_of_mem_wkp0Submodule`:
+  the higher-order Gagliardo–Nirenberg–Sobolev inequality
+  $`\|u\|_{L^q(\Omega)} \le C \|D^m u\|_{L^p(\Omega)}` on $`W^{m,p}_0(\Omega)`, uniformly in
+  $`\Omega`, and {forward}`TauCeti.Wkp.memLp_value_of_mem_wkp0Submodule`, the resulting
+  integrability.
+* {forward}`TauCeti.Wkp.exists_eLpNorm_value_le_mul_enorm_iteratedGradient_top`: the same inequality
+  on $`W^{m,p}(E)`.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §5.6.3, Theorem 6 (i).
-* R. A. Adams, J. J. F. Fournier, *Sobolev Spaces*, 2nd ed., Theorem 4.12, Part I, Case B.
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §5.6.3, Theorem 6 (i).
+* R. A. Adams, J. J. F. Fournier, _Sobolev Spaces_, 2nd ed., Theorem 4.12, Part I, Case B.
 -/
 
 public section
@@ -81,16 +87,16 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
 
-/-! ### The embedding of order `k + 1` -/
+/-! ### The embedding of order $`k + 1` -/
 
 section Embedding
 
 variable {p pstar : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **Higher-order Sobolev embedding on the whole space.** If `1 ≤ p` and `1/p⋆ + 1/n = 1/p`
-with `p⋆ < ∞`, where `n` is the dimension of `E`, then for every `k` inclusion is a continuous
-linear map `W^{k+1,p}(E) → W^{k,p⋆}(E)`, preserving the value and hence, by uniqueness of weak
-derivatives, every weak derivative of order at most `k`. -/
+/-- *Higher-order Sobolev embedding on the whole space.* If $`1 \le p` and $`1/p^\star + 1/n = 1/p` with
+$`p^\star < \infty`, where $`n` is the dimension of {lean}`E`, then for every {lean}`k` inclusion is a
+continuous linear map $`W^{k+1,p}(E) \to W^{k,p^\star}(E)`, preserving the value and hence, by uniqueness of
+weak derivatives, every weak derivative of order at most {lean}`k`. -/
 theorem Wkp.exists_sobolevEmbeddingL_top (hpstar : pstar ≠ ∞)
     (hexp : pstar⁻¹ + (finrank ℝ E : ℝ≥0∞)⁻¹ = p⁻¹) (k : ℕ) :
     letI := Fact.mk (one_le_of_inv_add_eq_inv hexp)
@@ -101,11 +107,11 @@ theorem Wkp.exists_sobolevEmbeddingL_top (hpstar : pstar ≠ ∞)
     Wkp.exists_sobolevEmbeddingL_of_ae_eq le_rfl (W1p.sobolevEmbeddingTopL hpstar hexp)
       (W1p.coeFn_sobolevEmbeddingTopL hpstar hexp) k
 
-/-- **Higher-order Sobolev embedding with zero boundary values.** If `1 ≤ p` and
-`1/p⋆ + 1/n = 1/p` with `p⋆ < ∞`, where `n` is the dimension of `E`, then for every `k` there is a
-constant `C` such that on every open set `Ω` inclusion is a continuous linear map
-`W^{k+1,p}_0(Ω) → W^{k,p⋆}_0(Ω)` of norm at most `C`, preserving the value. No boundedness or
-boundary regularity of `Ω` is assumed, and `C` does not depend on `Ω`. -/
+/-- *Higher-order Sobolev embedding with zero boundary values.* If $`1 \le p` and $`1/p^\star + 1/n = 1/p`
+with $`p^\star < \infty`, where $`n` is the dimension of {lean}`E`, then for every {lean}`k` there is a
+constant $`C` such that on every open set $`\Omega` inclusion is a continuous linear map
+$`W^{k+1,p}_0(\Omega) \to W^{k,p^\star}_0(\Omega)` of norm at most $`C`, preserving the value. No boundedness or
+boundary regularity of $`\Omega` is assumed, and $`C` does not depend on $`\Omega`. -/
 theorem Wkp0.exists_sobolevEmbeddingL (hpstar : pstar ≠ ∞)
     (hexp : pstar⁻¹ + (finrank ℝ E : ℝ≥0∞)⁻¹ = p⁻¹) (k : ℕ) :
     letI := Fact.mk (one_le_of_inv_add_eq_inv hexp)
@@ -159,16 +165,16 @@ section Homogeneous
 
 variable {p q : ℝ≥0} [Fact (1 ≤ (p : ℝ≥0∞))]
 
-/-- **The higher-order Gagliardo–Nirenberg–Sobolev inequality with zero boundary values.** Let
-`E` have dimension `n > 0`, let `1 ≤ p < ∞` and let `1/q = 1/p - (m + 1)/n`. There is a constant
-`C`, depending only on `μ`, `p` and `m`, such that for every open set `Ω` and every
-`u ∈ W^{m+1,p}_0(Ω)`,
+/-- *The higher-order Gagliardo–Nirenberg–Sobolev inequality with zero boundary values.* Let
+{lean}`E` have dimension $`n > 0`, let $`1 \le p < \infty` and let $`1/q = 1/p - (m + 1)/n`. There
+is a constant $`C`, depending only on {lean}`μ`, {lean}`p` and {lean}`m`, such that for every open
+set $`\Omega` and every $`u \in W^{m+1,p}_0(\Omega)`,
 
-`‖u‖_{L^q(Ω)} ≤ C ‖D^{m+1} u‖_{L^p(Ω)}`.
+$`\|u\|_{L^q(\Omega)} \le C \|D^{m+1} u\|_{L^p(\Omega)}`.
 
-Only the highest derivative appears on the right, and `Ω` need not be bounded. The statement has
-content only when `(m + 1) p < n`: when `(m + 1) p = n` the relation gives `q = 0` in `ℝ≥0`, and
-the inequality is trivial. -/
+Only the highest derivative appears on the right, and $`\Omega` need not be bounded. The statement
+has content only when $`(m + 1) p < n`: when $`(m + 1) p = n` the relation gives $`q = 0` in
+$`\mathbb{R}\ge0`, and the inequality is trivial. -/
 theorem Wkp.exists_eLpNorm_value_le_mul_enorm_iteratedGradient_of_mem_wkp0Submodule
     (hn : 0 < finrank ℝ E) (m : ℕ)
     (hq : (q : ℝ)⁻¹ = (p : ℝ)⁻¹ - (m + 1 : ℕ) / finrank ℝ E) :
@@ -200,10 +206,11 @@ theorem Wkp.exists_eLpNorm_value_le_mul_enorm_iteratedGradient_of_mem_wkp0Submod
     Wkp.enorm_iteratedGradient_ofTestFunctionₗ]
   exact (eLpNorm_restrict_le _ _ _ _).trans hφ
 
-/-- **Integrability at the Sobolev exponent with zero boundary values.** If `E` has dimension
-`n > 0`, `1 ≤ p < ∞` and `1/q = 1/p - (m + 1)/n`, then every `u ∈ W^{m+1,p}_0(Ω)` lies in
-`L^q(Ω)`, on every open set `Ω`. The statement has content only when `(m + 1) p < n`: when
-`(m + 1) p = n` the relation gives `q = 0` in `ℝ≥0`, which `hq0` excludes. -/
+/-- *Integrability at the Sobolev exponent with zero boundary values.* If {lean}`E` has dimension
+$`n > 0`, $`1 \le p < \infty` and $`1/q = 1/p - (m + 1)/n`, then every $`u \in W^{m+1,p}_0(\Omega)`
+lies in $`L^q(\Omega)`, on every open set {lean}`Ω`. The statement has content only when
+$`(m + 1) p < n`: when $`(m + 1) p = n` the relation gives $`q = 0` in $`\mathbb{R}\ge0`, which
+{lean}`hq0` excludes. -/
 theorem Wkp.memLp_value_of_mem_wkp0Submodule (hn : 0 < finrank ℝ E) {Ω : Opens E} {m : ℕ}
     (hq0 : q ≠ 0)
     (hq : (q : ℝ)⁻¹ = (p : ℝ)⁻¹ - (m + 1 : ℕ) / finrank ℝ E) {u : Wkp μ Ω p (m + 1)}
@@ -214,13 +221,13 @@ theorem Wkp.memLp_value_of_mem_wkp0Submodule (hn : 0 < finrank ℝ E) {Ω : Open
   exact (memLp_iff_eLpNorm_of_ne_zero (by exact_mod_cast hq0)).2
     ((hC Ω u hu).trans_lt (ENNReal.mul_lt_top ENNReal.coe_lt_top eNorm_lt_top))
 
-/-- **The higher-order Gagliardo–Nirenberg–Sobolev inequality on the whole space.** If `E` has
-dimension `n > 0`, `1 ≤ p < ∞` and `1/q = 1/p - (m + 1)/n`, there is a constant `C` with
+/-- *The higher-order Gagliardo–Nirenberg–Sobolev inequality on the whole space.* If {lean}`E` has
+dimension $`n > 0`, $`1 \le p < \infty` and $`1/q = 1/p - (m + 1)/n`, there is a constant $`C` with
 
-`‖u‖_{L^q(E)} ≤ C ‖D^{m+1} u‖_{L^p(E)}`
+$`\|u\|_{L^q(E)} \le C \|D^{m+1} u\|_{L^p(E)}`
 
-for every `u ∈ W^{m+1,p}(E)`. The statement has content only when `(m + 1) p < n`: when
-`(m + 1) p = n` the relation gives `q = 0` in `ℝ≥0`, and the inequality is trivial. -/
+for every $`u \in W^{m+1,p}(E)`. The statement has content only when $`(m + 1) p < n`: when
+$`(m + 1) p = n` the relation gives $`q = 0` in $`\mathbb{R}\ge0`, and the inequality is trivial. -/
 theorem Wkp.exists_eLpNorm_value_le_mul_enorm_iteratedGradient_top (hn : 0 < finrank ℝ E)
     (m : ℕ) (hq : (q : ℝ)⁻¹ = (p : ℝ)⁻¹ - (m + 1 : ℕ) / finrank ℝ E) :
     ∃ C : ℝ≥0, ∀ u : Wkp μ ⊤ p (m + 1),

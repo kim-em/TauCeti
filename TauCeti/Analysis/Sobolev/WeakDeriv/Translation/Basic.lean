@@ -10,18 +10,23 @@ public import TauCeti.MeasureTheory.Function.Lp.Translation
 import TauCeti.Analysis.Distribution.TestFunction.Translation
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import Mathlib.MeasureTheory.Group.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Translation of weak derivatives
 
-Weak differentiability is invariant under translations that stay inside the domain. If `u` has
-weak Fréchet derivative `U` on `Ω`, and `x + h ∈ Ω` for every `x ∈ V`, then `x ↦ u (x + h)` has
-weak derivative `x ↦ U (x + h)` on `V`. Consequently the difference quotient
+Weak differentiability is invariant under translations that stay inside the domain. If $`u` has weak
+Fréchet derivative $`U` on $`\Omega`, and $`x + h \in \Omega` for every $`x \in V`, then
+$`x \mapsto u (x + h)` has weak derivative $`x \mapsto U (x + h)` on $`V`. Consequently the
+difference quotient
 
-`x ↦ t⁻¹ • (u (x + t • w) - u x)`
+$`x \mapsto t^{-1} \cdot (u (x + t \cdot w) - u x)`
 
-has weak derivative `x ↦ t⁻¹ • (U (x + t • w) - U x)` wherever both terms are defined. This is
-the local translation rule used by difference-quotient proofs of interior Sobolev regularity.
+has weak derivative $`x \mapsto t^{-1} \cdot (U (x + t \cdot w) - U x)` wherever both terms are
+defined. This is the local translation rule used by difference-quotient proofs of interior Sobolev
+regularity.
 
 The proof translates each compactly supported test function in the opposite direction and uses
 translation invariance of the additive Haar measure. No regularity of the boundary of either
@@ -29,15 +34,18 @@ domain is needed.
 
 ## Main declarations
 
-* `TauCeti.HasWeakLineDerivOn.comp_add_right`: translation of a weak directional derivative.
-* `TauCeti.HasWeakFDerivOn.comp_add_right`: translation of a weak Fréchet derivative.
-* `TauCeti.HasWeakFDerivOn.translateLp`: whole-space translation of an `Lᵖ` weak derivative.
-* `TauCeti.HasWeakFDerivOn.differenceQuotient`: the weak derivative of a difference quotient.
+* {forward}`TauCeti.HasWeakLineDerivOn.comp_add_right`: translation of a weak directional
+  derivative.
+* {forward}`TauCeti.HasWeakFDerivOn.comp_add_right`: translation of a weak Fréchet derivative.
+* {forward}`TauCeti.HasWeakFDerivOn.translateLp`: whole-space translation of an $`L^p` weak
+  derivative.
+* {forward}`TauCeti.HasWeakFDerivOn.differenceQuotient`: the weak derivative of a difference
+  quotient.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, §5.8.2 and §6.3.1.
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* L. C. Evans, _Partial Differential Equations_, §5.8.2 and §6.3.1.
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Lemma 7.23 and §8.8.
 -/
 
@@ -95,7 +103,7 @@ theorem HasWeakFDerivOn.comp_add_right
   intro w
   exact (hu.hasWeakLineDerivOn w).comp_add_right hVO
 
-/-- On the whole space, translating an `Lᵖ` function and its weak Fréchet derivative by the
+/-- On the whole space, translating an $`L^p` function and its weak Fréchet derivative by the
 same vector preserves the weak-derivative identity. -/
 theorem HasWeakFDerivOn.translateLp {p : ENNReal} [Fact (1 ≤ p)]
     {f : Lp F p (mu.restrict ((⊤ : Opens E) : Set E))}
@@ -109,9 +117,10 @@ theorem HasWeakFDerivOn.translateLp {p : ENNReal} [Fact (1 ≤ p)]
   exact (htrans.congr_ae (Measure.coeFn_translateLp (mu := nu) h f).symm).congr_ae_deriv
     (Measure.coeFn_translateLp (mu := nu) h D).symm
 
-/-- The weak derivative of the difference quotient of `u` in direction `w` with step `t` is the
-corresponding difference quotient of its weak derivative. Both `V ⊆ Ω` and
-`V + t • w ⊆ Ω` are explicit because both values occur in the quotient. -/
+/-- The weak derivative of the difference quotient of {lean}`u` in direction {lean}`w` with step
+{lean}`t` is the corresponding difference quotient of its weak derivative. Both
+$`V \subseteq \Omega` and $`V + t \cdot w \subseteq \Omega` are explicit because both values occur
+in the quotient. -/
 theorem HasWeakFDerivOn.differenceQuotient
     (hu : HasWeakFDerivOn mu Omega u U) (hV : V ≤ Omega) {w : E} {t : ℝ}
     (hVO : MapsTo (· + t • w) V Omega) :

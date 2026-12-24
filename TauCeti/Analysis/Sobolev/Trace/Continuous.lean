@@ -12,26 +12,31 @@ import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
 import TauCeti.MeasureTheory.Measure.Haar.InnerProductSpace
 import Mathlib.Analysis.Calculus.BumpFunction.Convolution
 import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Traces of continuous Sobolev functions
 
-For `1 ≤ p < ∞`, the flat, half-space and graph traces of `W^{1,p}` functions are defined
+For $`1 \le p < \infty`, the flat, half-space and graph traces of $`W^{1,p}` functions are defined
 abstractly, as continuous extensions of restriction from test functions. This file proves that
 they are the classical boundary values whenever the function is continuous up to the boundary.
 
-* `TauCeti.W1p.hyperplaneTrace_apply_ae_of_continuous`: if `u ∈ W^{1,p}(ℝ × E)` has a continuous
-  representative `f`, its trace on `{a} × E` is `y ↦ f (a, y)` almost everywhere.
-* `TauCeti.W1p.halfSpaceTrace_apply_ae_of_continuousOn`: if `u ∈ W^{1,p}` of the half-space
-  `{a < t}` agrees almost everywhere with a function continuous on the closed half-space
-  `{a ≤ t}`, its trace is the restriction of that function to `{a} × E`.
-* `TauCeti.W1p.normalEpigraphTrace_apply_ae_of_continuousOn`: if `u ∈ W^{1,p}` of the region above
-  the graph of a Lipschitz function `φ` agrees almost everywhere with a function `f` continuous
-  on the closed region `{φ y ≤ t}`, its graph trace is `y ↦ f (φ y, y)`.
+* {forward}`TauCeti.W1p.hyperplaneTrace_apply_ae_of_continuous`: if
+  $`u \in W^{1,p}(\mathbb{R} \times E)` has a continuous representative $`f`, its trace on
+  $`\{a\} \times E` is $`y \mapsto f (a, y)` almost everywhere.
+* {forward}`TauCeti.W1p.halfSpaceTrace_apply_ae_of_continuousOn`: if $`u \in W^{1,p}` of the
+  half-space $`\{a < t\}` agrees almost everywhere with a function continuous on the closed
+  half-space $`\{a \le t\}`, its trace is the restriction of that function to $`\{a\} \times E`.
+* {forward}`TauCeti.W1p.normalEpigraphTrace_apply_ae_of_continuousOn`: if $`u \in W^{1,p}` of the
+  region above the graph of a Lipschitz function $`\varphi` agrees almost everywhere with a function
+  $`f` continuous on the closed region $`\{\varphi(y) \le t\}`, its graph trace is
+  $`y \mapsto f(\varphi(y), y)`.
 
 For a compactly supported continuous representative, mollification produces test functions
-converging to `u` in `W^{1,p}` and to `f` pointwise; their traces are their restrictions and
-converge in `Lᵖ`, so a subsequence converges almost everywhere and the two limits agree. The
+converging to $`u` in $`W^{1,p}` and to $`f` pointwise; their traces are their restrictions and
+converge in $`L^p`, so a subsequence converges almost everywhere and the two limits agree. The
 general whole-space case follows by multiplying with cutoffs, using that the trace commutes
 with smooth multipliers. On the half-space, the even reflection extension of a function
 continuous up to the boundary is continuous; on a graph domain, flattening is a homeomorphism
@@ -42,9 +47,9 @@ makes traces taken in overlapping boundary charts agree.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §5.5, Theorem 1 (the trace of a
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §5.5, Theorem 1 (the trace of a
   function continuous up to the boundary is its restriction).
-* H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*, §9.3.
+* H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_, §9.3.
 -/
 
 public section
@@ -68,9 +73,9 @@ local instance :
   rw [Opens.coe_top, Measure.restrict_univ]
   infer_instance
 
-/-- The flat trace of a whole-space `W^{1,p}` function with a continuous compactly supported
+/-- The flat trace of a whole-space $`W^{1,p}` function with a continuous compactly supported
 representative is its restriction. Mollifications are test functions whose traces are their
-restrictions; they converge to `u` in `W^{1,p}` and to `f` pointwise. -/
+restrictions; they converge to {lean}`u` in $`W^{1,p}` and to {lean}`f` pointwise. -/
 private theorem hyperplaneTrace_apply_ae_of_hasCompactSupport (hp : p ≠ ∞) (a : ℝ)
     {u : W1p (volume : Measure (WithLp 2 (ℝ × E))) ⊤ p} {f : WithLp 2 (ℝ × E) → ℝ}
     (hf : Continuous f) (hfc : HasCompactSupport f) (hu : W1p.value u =ᵐ[volume] f) :
@@ -126,9 +131,9 @@ private theorem hyperplaneTrace_apply_ae_of_hasCompactSupport (hp : p ≠ ∞) (
   exact (ContDiffBump.convolution_tendsto_right_of_continuous hphi hf _).comp
     hns.tendsto_atTop
 
-/-- **The flat trace of a continuous Sobolev function is its restriction.** If a whole-space
-`W^{1,p}` function `u` is represented almost everywhere by a continuous function `f`, then its trace
-on the hyperplane `{a} × E` is `y ↦ f (a, y)` almost everywhere. -/
+/-- *The flat trace of a continuous Sobolev function is its restriction.* If a whole-space
+$`W^{1,p}` function {lean}`u` is represented almost everywhere by a continuous function {lean}`f`,
+then its trace on the hyperplane $`\{a\} \times E` is $`y \mapsto f (a, y)` almost everywhere. -/
 theorem W1p.hyperplaneTrace_apply_ae_of_continuous (hp : p ≠ ∞) (a : ℝ)
     {u : W1p (volume : Measure (WithLp 2 (ℝ × E))) ⊤ p} {f : WithLp 2 (ℝ × E) → ℝ}
     (hf : Continuous f) (hu : W1p.value u =ᵐ[volume] f) :
@@ -155,10 +160,10 @@ theorem W1p.hyperplaneTrace_apply_ae_of_continuous (hp : p ≠ ∞) (a : ℝ)
 
 /-! ### The half-space trace -/
 
-/-- **The half-space trace of a function continuous up to the boundary is its restriction.** If
-`u ∈ W^{1,p}` of the half-space `{a < t}` agrees almost everywhere with a function `f` continuous on
-the closed half-space `{a ≤ t}`, then the trace of `u` on `{a} × E` is `y ↦ f (a, y)` almost
-everywhere. -/
+/-- *The half-space trace of a function continuous up to the boundary is its restriction.* If
+$`u \in W^{1,p}` of the half-space $`\{a < t\}` agrees almost everywhere with a function {lean}`f`
+continuous on the closed half-space $`\{a \le t\}`, then the trace of {lean}`u` on $`\{a\} \times E`
+is $`y \mapsto f (a, y)` almost everywhere. -/
 theorem W1p.halfSpaceTrace_apply_ae_of_continuousOn (hp : p ≠ ∞) (a : ℝ)
     {u : W1p (volume : Measure (WithLp 2 (ℝ × E))) (normalHalfSpace a) p}
     {f : WithLp 2 (ℝ × E) → ℝ} (hf : ContinuousOn f {x | a ≤ x.fst})
@@ -201,10 +206,11 @@ theorem W1p.halfSpaceTrace_apply_ae_of_continuousOn (hp : p ≠ ∞) (a : ℝ)
 
 /-! ### The trace on a Lipschitz graph -/
 
-/-- **The graph trace of a function continuous up to the graph is its restriction.** Let `φ` be
-Lipschitz and `1 ≤ p < ∞`. If `u ∈ W^{1,p}` of the region `{φ y < t}` above the graph agrees
-almost everywhere with a function `f` continuous on the closed region `{φ y ≤ t}`, then the trace
-of `u` is `y ↦ f (φ y, y)` almost everywhere. -/
+/-- *The graph trace of a function continuous up to the graph is its restriction.* Let {lean}`φ` be
+Lipschitz and $`1 \le p < \infty`. If $`u \in W^{1,p}` of the region $`\{\varphi(y) < t\}` above the
+graph agrees almost everywhere with a function {lean}`f` continuous on the closed region
+$`\{\varphi(y) \le t\}`, then the trace of {lean}`u` is $`y \mapsto f(\varphi(y), y)` almost
+everywhere. -/
 theorem W1p.normalEpigraphTrace_apply_ae_of_continuousOn {φ : C(E, ℝ)} {K : NNReal}
     (hp : p ≠ ∞) (hφ : LipschitzWith K φ)
     {u : W1p (volume : Measure (WithLp 2 (ℝ × E))) (normalEpigraph φ) p}

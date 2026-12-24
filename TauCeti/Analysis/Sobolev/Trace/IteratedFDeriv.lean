@@ -12,36 +12,39 @@ import TauCeti.Analysis.Calculus.IteratedFDeriv.CompLinear
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Lp
 import TauCeti.Analysis.InnerProductSpace.ProdL2
 import TauCeti.Analysis.Normed.Lp.ProdLp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Flat `L²` traces of the derivatives of a compactly supported function
+# Flat $`L^2` traces of the derivatives of a compactly supported function
 
-For a compactly supported `C¹` function `u` on `ℝ × E`, with the Euclidean norm of
-`WithLp 2 (ℝ × E)`, the flat trace inequality
-`∫ ‖u(a, y)‖² dy ≤ ∫ (‖u‖² + ‖Du‖²)`
-(`TauCeti.integral_hyperplane_norm_rpow_le_integral` with exponent two) gives, after taking square
-roots, the bound
+For a compactly supported $`C^1` function $`u` on $`\mathbb{R} \times E`, with the Euclidean norm of
+{forward_lean}`WithLp 2 (ℝ × E)`, the flat trace inequality
+$`\int \|u(a, y)\|^2 \, dy \le \int (\|u\|^2 + \|Du\|^2)`
+({name}`TauCeti.integral_hyperplane_norm_rpow_le_integral` with exponent two) gives, after taking
+square roots, the bound
 
-`‖u(a, ·)‖₂ ≤ ‖u‖₂ + ‖Du‖₂`
+$`\|u(a, \cdot)\|_2 \le \|u\|_2 + \|Du\|_2`
 
-on the `L²` norm of the restriction of `u` to the hyperplane `{a} × E`
-(`TauCeti.lpNorm_hyperplane_le`).
+on the $`L^2` norm of the restriction of $`u` to the hyperplane $`\{a\} \times E`
+({forward}`TauCeti.lpNorm_hyperplane_le`).
 
-The derivatives of the restriction are the derivatives of `u` along the hyperplane: the restriction
-is `u` composed with the isometric embedding `y ↦ (a, y)`, so the `i`-th derivative of the
-restriction at `y` is the `i`-th derivative of `u` at `(a, y)` restricted to the directions
-`(0, w)`, and its norm is at most `‖Dⁱ u(a, y)‖`. Applying the trace inequality to the compactly
-supported `C¹` function `Dⁱ u` therefore gives, for `u` of class `Cⁱ⁺¹`,
+The derivatives of the restriction are the derivatives of $`u` along the hyperplane: the restriction
+is $`u` composed with the isometric embedding $`y \mapsto (a, y)`, so the $`i`-th derivative of the
+restriction at $`y` is the $`i`-th derivative of $`u` at $`(a, y)` restricted to the directions
+$`(0, w)`, and its norm is at most $`\|D^i u(a, y)\|`. Applying the trace inequality to the
+compactly supported $`C^1` function $`D^i u` therefore gives, for $`u` of class $`C^{i+1}`,
 
-`‖Dⁱ(u(a, ·))‖₂ ≤ ‖Dⁱ u‖₂ + ‖Dⁱ⁺¹ u‖₂`
+$`\|D^i(u(a, \cdot))\|_2 \le \|D^i u\|_2 + \|D^{i+1} u\|_2`
 
-(`TauCeti.lpNorm_iteratedFDeriv_hyperplane_le`). Restriction to a hyperplane thus loses one
-derivative, with constants independent of `a`. These are the estimates behind the trace bounds for
-the semiclassical Sobolev norms in `TauCeti.Analysis.Sobolev.Semiclassical.Trace`.
+({forward}`TauCeti.lpNorm_iteratedFDeriv_hyperplane_le`). Restriction to a hyperplane thus loses one
+derivative, with constants independent of $`a`. These are the estimates behind the trace bounds for
+the semiclassical Sobolev norms in {module -checked}`TauCeti.Analysis.Sobolev.Semiclassical.Trace`.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., Graduate Studies in Mathematics 19,
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., Graduate Studies in Mathematics 19,
   American Mathematical Society, 2010, §5.5 (traces).
 -/
 
@@ -56,9 +59,10 @@ section General
 variable {F G : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [MeasurableSpace F]
   [OpensMeasurableSpace F] [NormedAddCommGroup G] [NormedSpace ℝ G] {μ : Measure F}
 
-/-- The square root of the integrated `L²` energy `‖u‖² + ‖Du‖²` of a compactly supported `C¹`
-function, written as on the right of `TauCeti.integral_hyperplane_norm_rpow_le_integral` with
-exponent two, is at most `‖u‖₂ + ‖Du‖₂`. -/
+/-- The square root of the integrated $`L^2` energy $`\|u\|^2 + \|Du\|^2` of a compactly supported
+$`C^1` function, written as on the right of
+{name}`TauCeti.integral_hyperplane_norm_rpow_le_integral` with exponent two, is at most
+$`\|u\|_2 + \|Du\|_2`. -/
 private theorem integral_energy_two_rpow_inv_le [IsFiniteMeasureOnCompacts μ] {u : F → G}
     (hu : ContDiff ℝ 1 u) (hsupp : HasCompactSupport u) :
     (∫ x, (2 - 1) * ‖u x‖ ^ (2 : ℝ) + ‖fderiv ℝ u x‖ ^ (2 : ℝ) ∂μ) ^ (2 : ℝ)⁻¹ ≤
@@ -84,9 +88,9 @@ end General
 variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [BorelSpace E] {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
 
-/-- **The flat `L²` trace inequality in norm form.** For a compactly supported `C¹` function `u` on
-`ℝ × E`, the restriction of `u` to the hyperplane `{a} × E` satisfies
-`‖u(a, ·)‖₂ ≤ ‖u‖₂ + ‖Du‖₂`. -/
+/-- *The flat $`L^2` trace inequality in norm form.* For a compactly supported $`C^1` function
+{lean}`u` on $`\mathbb{R} \times E`, the restriction of {lean}`u` to the hyperplane
+$`\{a\} \times E` satisfies $`\|u(a, \cdot)\|_2 \le \|u\|_2 + \|Du\|_2`. -/
 theorem lpNorm_hyperplane_le {u : WithLp 2 (ℝ × E) → G} (hu : ContDiff ℝ 1 u)
     (hsupp : HasCompactSupport u) (a : ℝ) :
     lpNorm (fun y : E ↦ u (WithLp.toLp 2 (a, y))) 2 volume ≤
@@ -99,9 +103,10 @@ theorem lpNorm_hyperplane_le {u : WithLp 2 (ℝ × E) → G} (hu : ContDiff ℝ 
     (integral_hyperplane_norm_rpow_le_integral hu hsupp a one_le_two) (by norm_num)).trans ?_
   exact integral_energy_two_rpow_inv_le hu hsupp
 
-/-- **Flat `L²` traces of the derivatives.** For a compactly supported function `u` of class
-`Cⁱ⁺¹` on `ℝ × E`, the `i`-th derivative of its restriction to the hyperplane `{a} × E`
-satisfies `‖Dⁱ(u(a, ·))‖₂ ≤ ‖Dⁱ u‖₂ + ‖Dⁱ⁺¹ u‖₂`. -/
+/-- *Flat $`L^2` traces of the derivatives.* For a compactly supported function {lean}`u` of class
+$`C^{i+1}` on $`\mathbb{R} \times E`, the {lean}`i`-th derivative of its restriction to the
+hyperplane $`\{a\} \times E` satisfies $`\|D^i(u(a, \cdot))\|_2 \le \|D^i u\|_2 + \|D^{i+1} u\|_2`.
+-/
 theorem lpNorm_iteratedFDeriv_hyperplane_le {i : ℕ} {u : WithLp 2 (ℝ × E) → G}
     (hu : ContDiff ℝ (i + 1) u) (hsupp : HasCompactSupport u) (a : ℝ) :
     lpNorm (iteratedFDeriv ℝ i fun y : E ↦ u (WithLp.toLp 2 (a, y))) 2 volume ≤

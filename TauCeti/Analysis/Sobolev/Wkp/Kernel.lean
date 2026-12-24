@@ -15,58 +15,69 @@ import TauCeti.Analysis.MvPolynomial.Poincare
 import TauCeti.Analysis.Sobolev.Poincare.Wirtinger.W1p
 import TauCeti.Analysis.Sobolev.WeakDeriv.Symmetry
 import TauCeti.Analysis.Sobolev.Wkp.LineDeriv.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Polynomial kernel of the top weak derivative on `W^{m+1,p}(Ω)`
+# Polynomial kernel of the top weak derivative on $`W^{m+1,p}(\Omega)`
 
-On a preconnected open subset `Ω` of `EuclideanSpace ℝ ι`, an element `u ∈ W^{m+1,p}(Ω)` has
-vanishing top weak derivative (`Wkp.iteratedGradient m u = 0`) if and only if its value agrees
-almost everywhere on `Ω` with a polynomial function of total degree at most `m`
-(`TauCeti.polynomialsDegLE ι m`). Neither boundedness nor boundary regularity of `Ω` is required,
-and every exponent `1 ≤ p ≤ ∞` is covered.
+On a preconnected open subset $`\Omega` of {forward_lean}`EuclideanSpace ℝ ι`, an element
+$`u \in W^{m+1,p}(\Omega)` has vanishing top weak derivative
+($`\operatorname{iteratedGradient}(m, u) = 0`) if and only if its value agrees almost everywhere on
+$`\Omega` with a polynomial function of total degree at most $`m`
+({forward_lean}`TauCeti.polynomialsDegLE ι m`). Neither boundedness nor boundary regularity of
+$`\Omega` is required, and every exponent $`1 \le p \le \infty` is covered.
 
-The reverse direction holds on arbitrary open sets: a polynomial of total degree at most `m` is
-smooth and its `(m + 1)`-st classical Fréchet derivative vanishes identically
-(`TauCeti.iteratedFDeriv_eq_zero_of_mem_polynomialsDegLE`), so
-`Wkp.iteratedGradient_ae_eq_of_contDiffOn` identifies the top weak derivative with `0`.
+The reverse direction holds on arbitrary open sets: a polynomial of total degree at most $`m` is
+smooth and its $`(m + 1)`-st classical Fréchet derivative vanishes identically
+({name}`TauCeti.iteratedFDeriv_eq_zero_of_mem_polynomialsDegLE`), so
+{name (full := TauCeti.Wkp.iteratedGradient_ae_eq_of_contDiffOn)}`Wkp.iteratedGradient_ae_eq_of_contDiffOn`
+identifies the top weak derivative with $`0`.
 
-The forward direction argues by induction on `m` along three basis-free steps followed by the
+The forward direction argues by induction on $`m` along three basis-free steps followed by the
 Euclidean polynomial Poincaré lemma:
 
 1. Commutativity of mixed weak derivatives passes directional differentiation through
-   `Wkp.iteratedGradient` (`TauCeti.Wkp.hasWeakLineDerivOn_iteratedGradient`), identifying
-   `Wkp.iteratedGradient j (Wkp.lineDerivL v (j + 1) u)` with evaluation of the outermost slot of
-   `Wkp.iteratedGradient (j + 1) u` at `v` (`TauCeti.Wkp.iteratedGradient_lineDerivL`).
-2. When `Wkp.iteratedGradient (m + 1) u = 0`, each coordinate directional derivative
-   `d i = Wkp.lineDerivL (single i 1) (m + 1) u` therefore has vanishing `m`-th iterated gradient,
-   and by the induction hypothesis agrees almost everywhere on `Ω` with a polynomial
-   `q i ∈ polynomialsDegLE ι m`. Mixed weak-derivative symmetry and open-set rigidity
-   (`TauCeti.eq_of_mem_polynomialsDegLE_of_ae_eq_isOpen`) upgrade `∂_j q_i = ∂_i q_j` from almost
-   everywhere on `Ω` to all of `EuclideanSpace ℝ ι`, so
-   `TauCeti.exists_mem_polynomialsDegLE_gradient_eq` produces `Q ∈ polynomialsDegLE ι (m + 1)`
-   whose classical gradient agrees almost everywhere on `Ω` with the weak gradient of `u`.
-3. Subtracting `Q` locally on compactly contained balls and gluing local constants on the
-   preconnected domain (`TauCeti.W1p.exists_value_ae_eq_add_const_of_gradient_ae_eq`) expresses
-   `u` almost everywhere as `Q + c`.
+   {name (full := TauCeti.Wkp.iteratedGradient)}`Wkp.iteratedGradient`
+   ({name}`TauCeti.Wkp.hasWeakLineDerivOn_iteratedGradient`), identifying
+   $`\operatorname{iteratedGradient}(j, \operatorname{lineDerivL}(v, j + 1, u))` with evaluation of
+   the outermost slot of $`\operatorname{iteratedGradient}(j + 1, u)` at $`v`
+   ({name}`TauCeti.Wkp.iteratedGradient_lineDerivL`).
+2. When $`\operatorname{iteratedGradient}(m + 1, u) = 0`, each coordinate directional derivative
+   $`d(i) = \operatorname{lineDerivL}(\operatorname{single}(i, 1), m + 1, u)` therefore has
+   vanishing $`m`-th iterated gradient, and by the induction hypothesis agrees almost everywhere on
+   $`\Omega` with a polynomial $`q(i) \in \operatorname{polynomialsDegLE}(\iota, m)`. Mixed
+   weak-derivative symmetry and open-set rigidity
+   ({name}`TauCeti.eq_of_mem_polynomialsDegLE_of_ae_eq_isOpen`) upgrade
+   $`\partial_j q_i = \partial_i q_j` from almost everywhere on $`\Omega` to all of
+   {forward_lean}`EuclideanSpace ℝ ι`, so {name}`TauCeti.exists_mem_polynomialsDegLE_gradient_eq`
+   produces {forward_lean (ns := TauCeti.Wkp)}`Q ∈ polynomialsDegLE ι (m + 1)` whose classical
+   gradient agrees almost everywhere on $`\Omega` with the weak gradient of $`u`.
+3. Subtracting $`Q` locally on compactly contained balls and gluing local constants on the
+   preconnected domain ({name}`TauCeti.W1p.exists_value_ae_eq_add_const_of_gradient_ae_eq`)
+   expresses $`u` almost everywhere as $`Q + c`.
 
 ## Main declarations
 
-* `TauCeti.iteratedGradientChain_eq_zero_of_mem_polynomialsDegLE`: every classical iterated
-  gradient field of order exceeding `m` vanishes on `polynomialsDegLE ι m`.
-* `TauCeti.Wkp.iteratedGradient_eq_zero_of_ae_eq_mem_polynomialsDegLE`: a Sobolev function
-  represented almost everywhere by a polynomial of degree at most `m ≤ k` has vanishing `(k + 1)`-st
+* {forward}`TauCeti.iteratedGradientChain_eq_zero_of_mem_polynomialsDegLE`: every classical iterated
+  gradient field of order exceeding $`m` vanishes on
+  {forward_lean (ns := TauCeti.Wkp)}`polynomialsDegLE ι m`.
+* {forward}`TauCeti.Wkp.iteratedGradient_eq_zero_of_ae_eq_mem_polynomialsDegLE`: a Sobolev function
+  represented almost everywhere by a polynomial of degree at most $`m \le k` has vanishing
+  $`(k + 1)`-st weak derivative.
+* {forward}`TauCeti.Wkp.exists_mem_polynomialsDegLE_value_ae_eq_of_iteratedGradient_eq_zero`: on a
+  preconnected domain, vanishing of $`\operatorname{iteratedGradient}(m, u)` implies
+  almost-everywhere agreement with a polynomial in
+  {forward_lean (ns := TauCeti.Wkp)}`polynomialsDegLE ι m`.
+* {forward}`TauCeti.Wkp.iteratedGradient_eq_zero_iff`: characterization of the kernel of the top
   weak derivative.
-* `TauCeti.Wkp.exists_mem_polynomialsDegLE_value_ae_eq_of_iteratedGradient_eq_zero`: on a
-  preconnected domain, vanishing of `Wkp.iteratedGradient m u` implies almost-everywhere agreement
-  with a polynomial in `polynomialsDegLE ι m`.
-* `TauCeti.Wkp.iteratedGradient_eq_zero_iff`: characterization of the kernel of the top weak
-  derivative.
 
 ## References
 
-* J. Deny, J.-L. Lions, *Les espaces du type de Beppo Levi*, Ann. Inst. Fourier 5 (1954),
+* J. Deny, J.-L. Lions, _Les espaces du type de Beppo Levi_, Ann. Inst. Fourier 5 (1954),
   305–370, Chapitre I, §2, Théorème 2.1.
-* S. C. Brenner, L. R. Scott, *The Mathematical Theory of Finite Element Methods*, 3rd ed.,
+* S. C. Brenner, L. R. Scott, _The Mathematical Theory of Finite Element Methods_, 3rd ed.,
   Springer (2008), §4.3.
 -/
 
@@ -79,15 +90,15 @@ namespace TauCeti
 open Filter MeasureTheory Metric Set TopologicalSpace
 open scoped ContDiff ENNReal Gradient InnerProductSpace Topology
 
-/-! ### Polynomial kernel of the top weak derivative on `EuclideanSpace ℝ ι` -/
+/-! ### Polynomial kernel of the top weak derivative on {forward_lean}`EuclideanSpace ℝ ι` -/
 
 section Euclidean
 
 variable {ι : Type*} [Fintype ι] {mu : Measure (EuclideanSpace ℝ ι)} [mu.IsAddHaarMeasure]
   {Omega : Opens (EuclideanSpace ℝ ι)} {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- Every classical iterated-gradient field of order exceeding `m` vanishes on
-`polynomialsDegLE ι m`. -/
+/-- Every classical iterated-gradient field of order exceeding {lean}`m` vanishes on
+{lean}`polynomialsDegLE ι m`. -/
 theorem iteratedGradientChain_eq_zero_of_mem_polynomialsDegLE {m k : ℕ} (hmk : m ≤ k)
     {q : EuclideanSpace ℝ ι → ℝ} (hq : q ∈ polynomialsDegLE ι m) :
     iteratedGradientChain q k = 0 := by
@@ -96,8 +107,9 @@ theorem iteratedGradientChain_eq_zero_of_mem_polynomialsDegLE {m k : ℕ} (hmk :
     iteratedFDeriv_eq_zero_of_mem_polynomialsDegLE (Nat.lt_succ_of_le hmk) hq, Pi.zero_apply,
     norm_zero]
 
-/-- If `u ∈ W^{k+1,p}(Ω)` agrees almost everywhere on `Ω` with a polynomial of total degree at most
-`m ≤ k`, then its `(k + 1)`-st weak derivative `Wkp.iteratedGradient k u` vanishes. -/
+/-- If $`u \in W^{k+1,p}(\Omega)` agrees almost everywhere on $`\Omega` with a polynomial of total
+degree at most $`m \le k`, then its $`(k + 1)`-st weak derivative {lean}`Wkp.iteratedGradient k u`
+vanishes. -/
 theorem Wkp.iteratedGradient_eq_zero_of_ae_eq_mem_polynomialsDegLE {m k : ℕ} (hmk : m ≤ k)
     {u : Wkp mu Omega p (k + 1)} {q : EuclideanSpace ℝ ι → ℝ} (hq : q ∈ polynomialsDegLE ι m)
     (hu : (Wkp.value (k + 1) u : EuclideanSpace ℝ ι → ℝ) =ᵐ[mu.restrict Omega] q) :
@@ -109,9 +121,10 @@ theorem Wkp.iteratedGradient_eq_zero_of_ae_eq_mem_polynomialsDegLE {m k : ℕ} (
   rw [iteratedGradientChain_eq_zero_of_mem_polynomialsDegLE hmk hq]
   exact (Lp.coeFn_zero _ _ _).symm
 
-/-- Symmetry of coordinate polynomial representatives of `Wkp.lineDerivL` on a nonempty open
-domain: if `Wkp.lineDerivL (single i 1) (m + 1) u` agrees almost everywhere on `Ω` with
-`q i ∈ polynomialsDegLE ι m`, then `∂_j (q i) = ∂_i (q j)` everywhere on `EuclideanSpace ℝ ι`. -/
+/-- Symmetry of coordinate polynomial representatives of {name}`Wkp.lineDerivL` on a nonempty open
+domain: if {lean}`Wkp.lineDerivL (EuclideanSpace.single i 1) (m + 1) u` agrees almost everywhere on
+$`\Omega` with {lean}`q i ∈ polynomialsDegLE ι m`, then $`\partial_j(q(i)) = \partial_i(q(j))`
+everywhere on {lean}`EuclideanSpace ℝ ι`. -/
 private theorem fderiv_single_comm_of_lineDerivL_ae_eq [DecidableEq ι] {m : ℕ}
     (hOne : (Omega : Set (EuclideanSpace ℝ ι)).Nonempty)
     (u : Wkp mu Omega p (m + 2)) {q : ι → EuclideanSpace ℝ ι → ℝ}
@@ -141,8 +154,9 @@ private theorem fderiv_single_comm_of_lineDerivL_ae_eq [DecidableEq ι] {m : ℕ
     (fderiv_apply_mem_polynomialsDegLE (hq j) ei)
     Omega.isOpen hOne hae) x
 
-/-- Inductive step of `Wkp.exists_mem_polynomialsDegLE_value_ae_eq_of_iteratedGradient_eq_zero`:
-integrate polynomial coordinate weak derivatives on a nonempty preconnected open set. -/
+/-- Inductive step of
+{forward}`Wkp.exists_mem_polynomialsDegLE_value_ae_eq_of_iteratedGradient_eq_zero`: integrate
+polynomial coordinate weak derivatives on a nonempty preconnected open set. -/
 private theorem exists_mem_polynomialsDegLE_succ_of_lineDerivL_ae_eq [DecidableEq ι] {m : ℕ}
     (hOmega : IsPreconnected (Omega : Set (EuclideanSpace ℝ ι)))
     (hOne : (Omega : Set (EuclideanSpace ℝ ι)).Nonempty)
@@ -178,10 +192,10 @@ private theorem exists_mem_polynomialsDegLE_succ_of_lineDerivL_ae_eq [DecidableE
     Submodule.add_mem _ hQdeg (const_mem_polynomialsDegLE ι (m + 1) c), ?_⟩
   simpa only [u₁, Wkp.value_firstOrder] using hc
 
-/-- **Polynomial kernel of the top weak derivative (forward direction).** On a preconnected open
-subset `Ω` of `EuclideanSpace ℝ ι`, if `u ∈ W^{m+1,p}(Ω)` has `Wkp.iteratedGradient m u = 0`, then
-`Wkp.value (m + 1) u` agrees almost everywhere on `Ω` with a polynomial of total degree at most
-`m`. -/
+/-- *Polynomial kernel of the top weak derivative (forward direction).* On a preconnected open
+subset $`\Omega` of {lean}`EuclideanSpace ℝ ι`, if $`u \in W^{m+1,p}(\Omega)` has
+{lean}`Wkp.iteratedGradient m u = 0`, then {lean}`Wkp.value (m + 1) u` agrees almost everywhere on
+$`\Omega` with a polynomial of total degree at most {lean}`m`. -/
 theorem Wkp.exists_mem_polynomialsDegLE_value_ae_eq_of_iteratedGradient_eq_zero
     (hOmega : IsPreconnected (Omega : Set (EuclideanSpace ℝ ι))) {m : ℕ}
     {u : Wkp mu Omega p (m + 1)} (hu : Wkp.iteratedGradient m u = 0) :
@@ -207,10 +221,10 @@ theorem Wkp.exists_mem_polynomialsDegLE_value_ae_eq_of_iteratedGradient_eq_zero
         choose q hq hdq using hd
         exact exists_mem_polynomialsDegLE_succ_of_lineDerivL_ae_eq hOmega hne u hq hdq
 
-/-- **Characterization of the kernel of the top weak derivative.** On a preconnected open subset
-`Ω` of `EuclideanSpace ℝ ι`, the highest weak derivative `Wkp.iteratedGradient m u` of
-`u ∈ W^{m+1,p}(Ω)` vanishes if and only if `u` agrees almost everywhere on `Ω` with a polynomial of
-total degree at most `m`. -/
+/-- *Characterization of the kernel of the top weak derivative.* On a preconnected open subset
+$`\Omega` of {lean}`EuclideanSpace ℝ ι`, the highest weak derivative
+{lean}`Wkp.iteratedGradient m u` of $`u \in W^{m+1,p}(\Omega)` vanishes if and only if {lean}`u`
+agrees almost everywhere on $`\Omega` with a polynomial of total degree at most {lean}`m`. -/
 theorem Wkp.iteratedGradient_eq_zero_iff
     (hOmega : IsPreconnected (Omega : Set (EuclideanSpace ℝ ι))) {m : ℕ}
     (u : Wkp mu Omega p (m + 1)) :
@@ -222,7 +236,7 @@ theorem Wkp.iteratedGradient_eq_zero_iff
 
 end Euclidean
 
-/-! ### Edge cases and sharpness of `IsPreconnected` -/
+/-! ### Edge cases and sharpness of {name}`IsPreconnected` -/
 
 -- On zero-dimensional Euclidean space `ℝ⁰`, every subset is subsingleton hence preconnected, and
 -- every positive-order Sobolev function has vanishing top weak derivative.

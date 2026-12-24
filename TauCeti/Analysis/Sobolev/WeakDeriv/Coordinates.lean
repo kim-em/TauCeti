@@ -9,30 +9,38 @@ public import TauCeti.Analysis.Sobolev.WeakDeriv.Basic
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 
 import Mathlib.Analysis.LocallyConvex.SeparatingDual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite-coordinate characterization of weak derivatives
 
-Weak differentiation of a function with finite-dimensional real normed codomain is equivalent
-to weak differentiation of its scalar coordinates in any finite basis. Each direction includes
-local integrability and the distributional identity for every scalar coordinate, for any measure
-and open set, including a zero-dimensional codomain. For an arbitrary complete codomain, a locally
-integrable candidate is a weak derivative as soon as its images under a point-separating family of
-continuous linear maps are (`hasWeakLineDerivOn_of_forall_clm_comp`), and in particular when its
-images under all continuous linear functionals are, since these separate points (Hahn–Banach).
+Weak differentiation of a function with finite-dimensional real normed codomain is equivalent to
+weak differentiation of its scalar coordinates in any finite basis. Each direction includes local
+integrability and the distributional identity for every scalar coordinate, for any measure and open
+set, including a zero-dimensional codomain. For an arbitrary complete codomain, a locally integrable
+candidate is a weak derivative as soon as its images under a point-separating family of continuous
+linear maps are
+({forward (full := TauCeti.hasWeakLineDerivOn_of_forall_clm_comp)}`hasWeakLineDerivOn_of_forall_clm_comp`),
+and in particular when its images under all continuous linear functionals are, since these separate
+points (Hahn–Banach).
 
 ## Main declarations
 
-* `hasWeakLineDerivOn_iff_coordinates`: directional weak derivatives in scalar coordinates.
-* `hasWeakFDerivOn_iff_coordinates`: the corresponding Fréchet weak derivative criterion.
-* `hasWeakLineDerivOn_of_forall_clm_comp`: the criterion by any point-separating family of
-  continuous linear maps, for any complete codomain.
-* `hasWeakLineDerivOn_of_forall_strongDual`, `hasWeakFDerivOn_of_forall_strongDual`: the
-  criteria by continuous linear functionals, for any complete codomain.
+* {forward (full := TauCeti.hasWeakLineDerivOn_iff_coordinates)}`hasWeakLineDerivOn_iff_coordinates`:
+  directional weak derivatives in scalar coordinates.
+* {forward (full := TauCeti.hasWeakFDerivOn_iff_coordinates)}`hasWeakFDerivOn_iff_coordinates`: the
+  corresponding Fréchet weak derivative criterion.
+* {forward (full := TauCeti.hasWeakLineDerivOn_of_forall_clm_comp)}`hasWeakLineDerivOn_of_forall_clm_comp`:
+  the criterion by any point-separating family of continuous linear maps, for any complete codomain.
+* {forward (full := TauCeti.hasWeakLineDerivOn_of_forall_strongDual)}`hasWeakLineDerivOn_of_forall_strongDual`,
+  {forward (full := TauCeti.hasWeakFDerivOn_of_forall_strongDual)}`hasWeakFDerivOn_of_forall_strongDual`:
+  the criteria by continuous linear functionals, for any complete codomain.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, Chapter 5, §5.2.
+* L. C. Evans, _Partial Differential Equations_, Chapter 5, §5.2.
 -/
 
 public noncomputable section
@@ -85,8 +93,9 @@ section StrongDual
 variable {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] [CompleteSpace G]
 
 /-- A point-separating family of continuous linear maps detects weak directional derivatives: for
-locally integrable `u` and `u'` with complete codomain `G`, it suffices that `L a ∘ u'` be a weak
-derivative of `L a ∘ u` for every `a`. No finite-dimensionality is needed. -/
+locally integrable {lean}`u` and {lean}`u'` with complete codomain {lean}`G`, it suffices that
+$`L a \circ u'` be a weak derivative of $`L a \circ u` for every $`a`. No finite-dimensionality is
+needed. -/
 theorem hasWeakLineDerivOn_of_forall_clm_comp {α H : Type*}
     [NormedAddCommGroup H] [NormedSpace ℝ H]
     {u u' : E → G} {v : E} (hu : LocallyIntegrableOn u Ω μ)
@@ -112,8 +121,9 @@ theorem hasWeakLineDerivOn_of_forall_clm_comp {α H : Type*}
           simpa only [Function.comp_def, map_smul] using h2
 
 /-- Continuous linear functionals detect weak directional derivatives: for locally integrable
-`u` and `u'` with complete codomain, it suffices that `ℓ ∘ u'` be a weak derivative of `ℓ ∘ u`
-for every `ℓ`. No finite-dimensionality is needed. -/
+{lean}`u` and {lean}`u'` with complete codomain, it suffices that $`\mathcal{l} \circ u'` be a weak
+derivative of $`\mathcal{l} \circ u` for every $`\mathcal{l}`. No finite-dimensionality is needed.
+-/
 theorem hasWeakLineDerivOn_of_forall_strongDual {u u' : E → G} {v : E}
     (hu : LocallyIntegrableOn u Ω μ) (hu' : LocallyIntegrableOn u' Ω μ)
     (h : ∀ ℓ : StrongDual ℝ G,

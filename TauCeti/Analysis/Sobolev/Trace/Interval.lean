@@ -17,38 +17,43 @@ import Mathlib.MeasureTheory.Function.Jacobian
 import Mathlib.MeasureTheory.Measure.Haar.Unique
 import TauCeti.Analysis.Calculus.Deriv.ContinuousLinearMap
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.DerivIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Pointwise `L²` Sobolev inequalities on closed intervals
+# Pointwise $`L^2` Sobolev inequalities on closed intervals
 
-This file proves the elementary one-dimensional scale-invariant pointwise `L²` inequality for
-functions valued in an arbitrary real seminormed space `E` at any point `t` of a closed interval
-`[a, b]` (`a < b`).
+This file proves the elementary one-dimensional scale-invariant pointwise $`L^2` inequality for
+functions valued in an arbitrary real seminormed space $`E` at any point $`t` of a closed interval
+$`[a, b]` ($`a < b`).
 
-For a real-valued function `g : ℝ → ℝ` continuous on `[a, b]` with derivative on `(a, b)` bounded in
-absolute value by `b_deriv`, applying the intermediate value theorem and the one-dimensional area
-formula (`MeasureTheory.addHaar_image_le_lintegral_abs_det_fderiv`) to
-`s ↦ g s ^ 2 * (s - b) / (b - a)` on `[t, b]` and symmetrically on `[a, t]` bounds `‖g t‖ₑ²` at
-every `t ∈ [a, b]` by the integral over `[a, b]` of
-`2 / (b - a) * (‖g s‖² + (b - a)² * b_deriv s²)`. Composing with a unit norming functional from the
-Hahn–Banach theorem (`exists_dual_vector`) extends this to any real seminormed space `E`
-(`TauCeti.eNorm_sq_le_setLIntegral_Icc_norm_sq_add_mul_sq`).
+For a real-valued function $`g : \mathbb{R} \to \mathbb{R}` continuous on $`[a, b]` with derivative
+on $`(a, b)` bounded in absolute value by $`b_{\operatorname{deriv}}`, applying the intermediate
+value theorem and the one-dimensional area formula
+({name}`MeasureTheory.addHaar_image_le_lintegral_abs_det_fderiv`) to
+$`s \mapsto g(s)^2 (s - b) / (b - a)` on $`[t, b]` and symmetrically on $`[a, t]` bounds
+$`\|g(t)\|_e^2` at every $`t \in [a, b]` by the integral over $`[a, b]` of
+$`\frac{2}{b - a} \left(\|g(s)\|^2 + (b - a)^2 b_{\operatorname{deriv}}(s)^2\right)`. Composing with
+a unit norming functional from the Hahn–Banach theorem ({name}`exists_dual_vector`) extends this to
+any real seminormed space $`E` ({forward}`TauCeti.eNorm_sq_le_setLIntegral_Icc_norm_sq_add_mul_sq`).
 
 ## Main results
 
-* `TauCeti.eNorm_sq_le_setLIntegral_Icc_norm_sq_add_mul_sq`: one-dimensional scale-invariant
-  pointwise `L²` bound at any point `t ∈ [a, b]` (`a < b`) for functions into any real seminormed
-  space `E`.
-* `TauCeti.ofReal_mul_eNorm_sq_le_lintegral_eNorm_sq_add_lintegral_eNorm_deriv_sq` and
-  `TauCeti.mul_norm_sq_le_integral_norm_sq_add_integral_norm_deriv_sq`: length-scaled bounds
-  for `C¹` curves in terms of their value and derivative energies, in extended and real form.
+* {forward}`TauCeti.eNorm_sq_le_setLIntegral_Icc_norm_sq_add_mul_sq`: one-dimensional
+  scale-invariant pointwise $`L^2` bound at any point $`t \in [a, b]` ($`a < b`) for functions into
+  any real seminormed space $`E`.
+* {forward}`TauCeti.ofReal_mul_eNorm_sq_le_lintegral_eNorm_sq_add_lintegral_eNorm_deriv_sq` and
+  {forward}`TauCeti.mul_norm_sq_le_integral_norm_sq_add_integral_norm_deriv_sq`: length-scaled
+  bounds for $`C^1` curves in terms of their value and derivative energies, in extended and real
+  form.
 
 ## Provenance
 
-Adapted from `New.sobolev_trace` in `src/Lib/General/Analysis/PackingAndSobolev.lean` of `grh-lean`
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), generalized from
-an endpoint in an inner product space to any interior point `t ∈ [a, b]` in any real seminormed
-space `E`.
+Adapted from the source's lemma New.sobolev\_trace in the source file PackingAndSobolev.lean of
+[grh-lean](https://github.com/lsernau/grh-lean) (Apache 2.0, Copyright 2026 Anthropic, PBC),
+generalized from an endpoint in an inner product space to any interior point $`t \in [a, b]` in any
+real seminormed space $`E`.
 -/
 
 public section
@@ -158,11 +163,12 @@ private theorem eNorm_sq_le_setLIntegral_Icc_norm_sq_add_mul_sq_real {g b_deriv 
         rw [← setLIntegral_congr Ico_ae_eq_Icc, ← lintegral_union measurableSet_Icc hdisj,
           Ico_union_Icc_eq_Icc ht.1 ht.2]
 
-/-- **One-dimensional pointwise `L²` Sobolev inequality on `[a, b]`.** Let `g : ℝ → E` take values
-in a real seminormed space `E`, let `a < b`, assume `g` is continuous on `[a, b]`, and suppose that
-at every `s ∈ (a, b)`, `g` has a derivative of norm at most `b_deriv s`. Then at every
-`t ∈ [a, b]`, `‖g t‖ₑ ^ 2` is at most
-`∫⁻ s in Icc a b, ENNReal.ofReal (2 / (b - a) * (‖g s‖ ^ 2 + (b - a) ^ 2 * b_deriv s ^ 2))`. -/
+/-- *One-dimensional pointwise $`L^2` Sobolev inequality on $`[a, b]`.* Let $`g : \mathbb{R} \to E`
+take values in a real seminormed space {lean}`E`, let $`a < b`, assume {lean}`g` is continuous on
+$`[a, b]`, and suppose that at every $`s \in (a, b)`, {lean}`g` has a derivative of norm at most
+$`b_{\operatorname{deriv}}(s)`. Then at every $`t \in [a, b]`, {lean}`‖g t‖ₑ ^ 2` is at most
+{lean}`∫⁻ s in Icc a b, ENNReal.ofReal (2 / (b - a) * (‖g s‖ ^ 2 + (b - a) ^ 2 * b_deriv s ^ 2))`.
+-/
 theorem eNorm_sq_le_setLIntegral_Icc_norm_sq_add_mul_sq {E : Type*} [SeminormedAddCommGroup E]
     [NormedSpace ℝ E] {g : ℝ → E} {b_deriv : ℝ → ℝ} {a b t : ℝ} (hab : a < b)
     (hcont : ContinuousOn g (Icc a b))
@@ -191,9 +197,10 @@ theorem eNorm_sq_le_setLIntegral_Icc_norm_sq_add_mul_sq {E : Type*} [SeminormedA
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- On a closed interval `[a, b]`, the squared norm of a continuously differentiable path at any
+/-- On a closed interval $`[a, b]`, the squared norm of a continuously differentiable path at any
 time is controlled by its value and speed energies:
-`(b - a) ‖v t‖² ≤ 2 ∫ ‖v‖² + 2 (b - a)² ∫ ‖v'‖²`. No boundary condition is needed. -/
+$`(b - a) \|v(t)\|^2 \le 2 \int \|v\|^2 + 2 (b - a)^2 \int \|v'\|^2`. No boundary condition is
+needed. -/
 theorem ofReal_mul_eNorm_sq_le_lintegral_eNorm_sq_add_lintegral_eNorm_deriv_sq {v : ℝ → V}
     {a b t : ℝ} (hv : ContDiffOn ℝ 1 v (Icc a b)) (ht : t ∈ Icc a b) :
     ENNReal.ofReal (b - a) * ‖v t‖ₑ ^ 2 ≤ 2 * (∫⁻ u in Icc a b, ‖v u‖ₑ ^ 2) +
@@ -228,8 +235,8 @@ theorem ofReal_mul_eNorm_sq_le_lintegral_eNorm_sq_add_lintegral_eNorm_deriv_sq {
         rw [lintegral_add_left' hv_meas, lintegral_const_mul' _ _ (by simp),
           lintegral_const_mul' _ _ (by finiteness)]
 
-/-- On `[a, b]`, the squared norm of a `C¹` curve at any time, multiplied by the interval
-length, is bounded by twice its value energy plus `2 * (b - a) ^ 2` times its speed energy. -/
+/-- On $`[a, b]`, the squared norm of a $`C^1` curve at any time, multiplied by the interval
+length, is bounded by twice its value energy plus $`2 \cdot (b - a)^2` times its speed energy. -/
 theorem mul_norm_sq_le_integral_norm_sq_add_integral_norm_deriv_sq {v : ℝ → V}
     {a b t : ℝ} (hv : ContDiffOn ℝ 1 v (Icc a b)) (ht : t ∈ Icc a b) :
     (b - a) * ‖v t‖ ^ 2 ≤ 2 * (∫ u in Icc a b, ‖v u‖ ^ 2) +

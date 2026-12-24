@@ -11,41 +11,48 @@ import Mathlib.MeasureTheory.Function.Holder
 import TauCeti.Analysis.Sobolev.WeakDeriv.AddHaar
 import TauCeti.Analysis.Sobolev.WeakDeriv.Local
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Leibniz rule on the line with an operator-valued factor
 
-Let `F` and `G` be real normed spaces, `G` complete, and let `Φ : ℝ → F →L[ℝ] G` be `C¹` on an
-open set `Ω ⊆ ℝ`. If `u : ℝ → F` has the weak derivative `u'` on `Ω`, then `t ↦ Φ t (u t)` has
-the weak derivative
+Let $`F` and $`G` be real normed spaces, $`G` complete, and let $`\Phi`, a map from $`\mathbb{R}` to
+the continuous $`\mathbb{R}`-linear maps from $`F` to $`G`, be $`C^1` on an open set
+$`\Omega \subseteq \mathbb{R}`. If $`u : \mathbb{R} \to F` has the weak derivative $`u'` on
+$`\Omega`, then $`t \mapsto \Phi(t)(u(t))` has the weak derivative
 
-`t ↦ Φ t (u' t) + Φ' t (u t)`
+$`t \mapsto \Phi(t)(u'(t)) + \Phi'(t)(u(t))`
 
-on `Ω`, for any additive Haar measure on `ℝ`
-(`TauCeti.HasWeakLineDerivOn.contDiffOn_clm_apply_deriv`). No finite-dimensionality is assumed:
-`F` and `G` may be infinite-dimensional Hilbert spaces, as for the changes of trivialization of
-the operator `∂ₛ + A(s)` over a common domain. The rule in arbitrary dimension of the domain, for
-finite-dimensional `F` and `G`, is `TauCeti.HasWeakLineDerivOn.contDiffOn_clm_apply_of_ne_zero`;
-its proof expands `Φ` in a basis of `F →L[ℝ] G`, which is not available here.
+on $`\Omega`, for any additive Haar measure on $`\mathbb{R}`
+({forward}`TauCeti.HasWeakLineDerivOn.contDiffOn_clm_apply_deriv`). No finite-dimensionality is
+assumed: $`F` and $`G` may be infinite-dimensional Hilbert spaces, as for the changes of
+trivialization of the operator $`\partial_s + A(s)` over a common domain. The rule in arbitrary
+dimension of the domain, for finite-dimensional $`F` and $`G`, is
+{name (scope := "TauCeti.Analysis.Sobolev.Leibniz")}`TauCeti.HasWeakLineDerivOn.contDiffOn_clm_apply_of_ne_zero`;
+its proof expands $`\Phi` in a basis of the space $`F \to_{L[\mathbb{R}]} G` of continuous
+ℝ-linear maps, which is not available here.
 
 ## Proof
 
-The rule is local (`TauCeti.hasWeakLineDerivOn_iff_locally`), so it suffices to prove it on an
-open interval `(a, b)` whose closure lies in `Ω`. There `u` has a continuous representative `v`
-on `[a, b]`, which is absolutely continuous with derivative `u'` almost everywhere
-(`TauCeti.HasWeakLineDerivOn.absolutelyContinuousOnInterval`,
-`TauCeti.HasWeakLineDerivOn.ae_hasDerivAt`). The product `w t = Φ t (v t)` is then absolutely
-continuous, as the image of the absolutely continuous pair `(Φ, v)` under the smooth evaluation
-map (`AbsolutelyContinuousOnInterval.clm_apply`), and has the derivative `g = Φ' v + Φ u'` almost
-everywhere. So `w` is `w a` plus the primitive of `g`
-(`AbsolutelyContinuousOnInterval.clm_apply_eq_add_intervalIntegral`, for complete `G`), and
-`Φ u` is almost everywhere a constant plus the primitive of `g`, which has
-the weak derivative `g` (`TauCeti.hasWeakLineDerivOn_intervalIntegral_left`).
+The rule is local ({name}`TauCeti.hasWeakLineDerivOn_iff_locally`), so it suffices to prove it on an
+open interval $`(a, b)` whose closure lies in $`\Omega`. There $`u` has a continuous representative
+$`v` on $`[a, b]`, which is absolutely continuous with derivative $`u'` almost everywhere
+({name}`TauCeti.HasWeakLineDerivOn.absolutelyContinuousOnInterval`,
+{name}`TauCeti.HasWeakLineDerivOn.ae_hasDerivAt`). The product $`w(t) = \Phi(t)(v(t))` is then
+absolutely continuous, as the image of the absolutely continuous pair $`(\Phi, v)` under the smooth
+evaluation map
+({name (scope := "TauCeti.MeasureTheory.Function.AbsolutelyContinuous.Comp")}`AbsolutelyContinuousOnInterval.clm_apply`),
+and has the derivative $`g = \Phi' v + \Phi u'` almost everywhere. So $`w` is $`w(a)` plus the
+primitive of $`g` ({name}`AbsolutelyContinuousOnInterval.clm_apply_eq_add_intervalIntegral`, for
+complete $`G`), and $`\Phi u` is almost everywhere a constant plus the primitive of $`g`, which has
+the weak derivative $`g` ({name}`TauCeti.hasWeakLineDerivOn_intervalIntegral_left`).
 
 ## References
 
-* H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*, Springer,
-  2011, Corollary 8.10 (the product rule in `W^{1,p}(I)`).
+* H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_, Springer,
+  2011, Corollary 8.10 (the product rule in $`W^{1,p}(I)`).
 -/
 
 public section
@@ -57,8 +64,8 @@ namespace TauCeti
 variable {F G : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup G]
   [NormedSpace ℝ G] [CompleteSpace G] {u u' : ℝ → F} {Φ : ℝ → F →L[ℝ] G}
 
-/-- The Leibniz rule with a `C¹` operator-valued factor on a bounded open interval whose closure
-lies in the open set on which the factor is `C¹`. -/
+/-- The Leibniz rule with a $`C^1` operator-valued factor on a bounded open interval whose closure
+lies in the open set on which the factor is $`C^1`. -/
 private theorem HasWeakLineDerivOn.contDiffOn_clm_apply_deriv_Ioo {Ω : Set ℝ} (hΩ : IsOpen Ω)
     {a b : ℝ} (hab : a < b) (hsub : Icc a b ⊆ Ω)
     (h : HasWeakLineDerivOn volume ⟨Ioo a b, isOpen_Ioo⟩ u u' 1)
@@ -92,10 +99,11 @@ private theorem HasWeakLineDerivOn.contDiffOn_clm_apply_deriv_Ioo {Ω : Set ℝ}
   · filter_upwards [hae] with t ht
     simp only [hg, ht, add_comm]
 
-/-- **The Leibniz rule on the line with a `C¹` operator-valued factor.** If `u'` is the weak
-derivative of `u : ℝ → F` on the open set `Ω ⊆ ℝ` and `Φ : ℝ → F →L[ℝ] G` is `C¹` on `Ω`, then
-`t ↦ Φ t (u t)` has the weak derivative `t ↦ Φ t (u' t) + Φ' t (u t)` on `Ω`, for an additive
-Haar measure. The spaces `F` and `G` need not be finite-dimensional. -/
+/-- *The Leibniz rule on the line with a $`C^1` operator-valued factor.* If {lean}`u'` is the weak
+derivative of $`u : \mathbb{R} \to F` on the open set $`\Omega \subseteq \mathbb{R}` and
+{lean}`Φ : ℝ → F →L[ℝ] G` is $`C^1` on {lean}`Ω`, then $`t \mapsto \Phi(t)(u(t))` has the weak
+derivative $`t \mapsto \Phi(t)(u'(t)) + \Phi'(t)(u(t))` on {lean}`Ω`, for an additive Haar measure.
+The spaces {lean}`F` and {lean}`G` need not be finite-dimensional. -/
 theorem HasWeakLineDerivOn.contDiffOn_clm_apply_deriv {μ : Measure ℝ} [μ.IsAddHaarMeasure]
     {Ω : Opens ℝ} (h : HasWeakLineDerivOn μ Ω u u' 1) (hΦ : ContDiffOn ℝ 1 Φ Ω) :
     HasWeakLineDerivOn μ Ω (fun t ↦ Φ t (u t)) (fun t ↦ Φ t (u' t) + deriv Φ t (u t)) 1 := by

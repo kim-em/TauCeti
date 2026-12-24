@@ -13,58 +13,62 @@ import TauCeti.Analysis.Sobolev.WeakDeriv.Lipschitz
 import TauCeti.Analysis.Sobolev.Mollification.Interior
 import TauCeti.MeasureTheory.Function.Lp.ApproximateIdentity.Basic
 import Mathlib.Analysis.Calculus.ContDiff.Convolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The weak chain rule for measure-preserving Lipschitz changes of variables
 
-Let `Φ : E → E'` be a measure-preserving map between finite-dimensional real normed spaces
-carrying additive Haar measures, locally Lipschitz on an open set `U ⊆ E`, with `Φ '' U ⊆ V` for
-an open set `V ⊆ E'`. If `u` has weak derivative `D` on `V`, then `u ∘ Φ` has
-weak derivative
+Let $`\Phi : E \to E'` be a measure-preserving map between finite-dimensional real normed spaces
+carrying additive Haar measures, locally Lipschitz on an open set $`U \subseteq E`, with
+$`\Phi '' U \subseteq V` for an open set $`V \subseteq E'`. If $`u` has weak derivative $`D` on
+$`V`, then $`u \circ \Phi` has weak derivative
 
-`x ↦ D (Φ x) ∘L fderiv ℝ Φ x`
+$`x \mapsto D(\Phi(x)) \circ \operatorname{fderiv}(\mathbb{R}, \Phi, x)`
 
-on `U`: the classical chain rule survives the passage to weak derivatives. By Rademacher's
-theorem `Φ` is differentiable almost everywhere on `U`, which is all the formula needs. No global
-bound on the derivative of `Φ` and no integrability of `u` beyond local integrability is needed,
+on $`U`: the classical chain rule survives the passage to weak derivatives. By Rademacher's theorem
+$`\Phi` is differentiable almost everywhere on $`U`, which is all the formula needs. No global bound
+on the derivative of $`\Phi` and no integrability of $`u` beyond local integrability is needed,
 because weak derivatives are detected on relatively compact subdomains.
 
-The typical change of variables of this kind is a shear `(t, y) ↦ (t - φ y, y)` of a product,
-which flattens the region above the graph of a Lipschitz function `φ` onto a half-space; it is
-measure-preserving by Fubini's theorem.
+The typical change of variables of this kind is a shear $`(t, y) \mapsto (t - \varphi y, y)` of a
+product, which flattens the region above the graph of a Lipschitz function $`\varphi` onto a
+half-space; it is measure-preserving by Fubini's theorem.
 
 ## The argument
 
-Fix an open `W` whose closure is compact and contained in `U`. The image `K = Φ '' closure W` is
-compact in `V`, so some open thickening `O` of `K` still lies in `V`, and `u`, `D` are integrable
-on `O`. Mollify the zero extensions of `u` and `D` from `O` by normalized bumps of radius less
-than the thickening. The mollified `u` is smooth with compact support, hence Lipschitz, and near
-`K` its derivative is the mollified `D`
-(`TauCeti.HasWeakFDerivOn.hasFDerivAt_indicator_convolution_normed`). Its composition with `Φ` is
-therefore Lipschitz on `W`, with derivative given by the classical chain rule wherever `Φ` is
-differentiable, so it is weakly differentiable (`LocallyLipschitzOn.hasWeakFDerivOn`). Since `Φ`
-is measure-preserving, the `L¹(W)` distances to `u ∘ Φ` and to the candidate derivative are
-bounded by the `L¹` distances of the mollifications to the zero extensions, the latter
-multiplied by a Lipschitz constant of `Φ` on `closure W`, and these tend to zero
-(`TauCeti.tendsto_eLpNorm_normed_convolution_sub`). Weak derivatives pass to such limits
-(`TauCeti.hasWeakFDerivOn_of_tendsto_lintegral_enorm_sub`).
+Fix an open $`W` whose closure is compact and contained in $`U`. The image
+$`K = \Phi '' \operatorname{closure}(W)` is compact in $`V`, so some open thickening $`O` of $`K`
+still lies in $`V`, and $`u`, $`D` are integrable on $`O`. Mollify the zero extensions of $`u` and
+$`D` from $`O` by normalized bumps of radius less than the thickening. The mollified $`u` is smooth
+with compact support, hence Lipschitz, and near $`K` its derivative is the mollified $`D`
+({name}`TauCeti.HasWeakFDerivOn.hasFDerivAt_indicator_convolution_normed`). Its composition with
+$`\Phi` is therefore Lipschitz on $`W`, with derivative given by the classical chain rule wherever
+$`\Phi` is differentiable, so it is weakly differentiable
+({name}`LocallyLipschitzOn.hasWeakFDerivOn`). Since $`\Phi` is measure-preserving, the $`L^1(W)`
+distances to $`u \circ \Phi` and to the candidate derivative are bounded by the $`L^1` distances of
+the mollifications to the zero extensions, the latter multiplied by a Lipschitz constant of $`\Phi`
+on $`\operatorname{closure}(W)`, and these tend to zero
+({name}`TauCeti.tendsto_eLpNorm_normed_convolution_sub`). Weak derivatives pass to such limits
+({name}`TauCeti.hasWeakFDerivOn_of_tendsto_lintegral_enorm_sub`).
 
 ## Main declarations
 
-* `TauCeti.HasWeakFDerivOn.comp_measurePreserving`: the weak chain rule.
-* `TauCeti.HasWeakFDerivOn.comp_continuousLinearEquiv`: the case of a measure-preserving
+* {forward}`TauCeti.HasWeakFDerivOn.comp_measurePreserving`: the weak chain rule.
+* {forward}`TauCeti.HasWeakFDerivOn.comp_continuousLinearEquiv`: the case of a measure-preserving
   continuous linear equivalence, such as a linear isometry between inner product spaces.
-* `TauCeti.HasWeakFDerivOn.comp_continuousLinearEquiv_of_isAddHaarMeasure`,
-  `ContinuousLinearEquiv.hasWeakFDerivOn_comp_iff_of_isAddHaarMeasure`: transport of weak
+* {forward}`TauCeti.HasWeakFDerivOn.comp_continuousLinearEquiv_of_isAddHaarMeasure`,
+  {forward}`ContinuousLinearEquiv.hasWeakFDerivOn_comp_iff_of_isAddHaarMeasure`: transport of weak
   derivatives along arbitrary continuous linear equivalences between finite-dimensional spaces with
   additive Haar measures.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §5.3 (smooth approximation).
-* H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*,
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §5.3 (smooth approximation).
+* H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_,
   Proposition 9.6.
-* W. P. Ziemer, *Weakly Differentiable Functions*, §2.2 (bi-Lipschitz changes of variables).
+* W. P. Ziemer, _Weakly Differentiable Functions_, §2.2 (bi-Lipschitz changes of variables).
 -/
 
 public section
@@ -81,11 +85,12 @@ variable {E E' F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDime
 variable [BorelSpace E] [μ.IsAddHaarMeasure] [BorelSpace E'] [ν.IsAddHaarMeasure]
 
 omit [BorelSpace E] [μ.IsAddHaarMeasure] [BorelSpace E'] [ν.IsAddHaarMeasure] in
-/-- **Passing the chain rule to the limit.** Let `Φ` be measure-preserving, with
-`‖fderiv ℝ Φ‖ ≤ M` on `W`. If each `f k ∘ Φ` has weak derivative `x ↦ G k (Φ x) ∘L fderiv ℝ Φ x`
-on `W`, and `f k → g`, `G k → H` in `L¹` (through a.e.-strongly measurable differences), with
-`g ∘ Φ` and `H ∘ Φ` integrable on `W`, then `g ∘ Φ` has weak derivative
-`x ↦ H (Φ x) ∘L fderiv ℝ Φ x` on `W`. -/
+/-- *Passing the chain rule to the limit.* Let {lean}`Φ` be measure-preserving, with
+$`\|\operatorname{fderiv}(\mathbb{R}, \Phi)\| \le M` on {lean}`W`. If each $`f k \circ \Phi` has
+weak derivative $`x \mapsto G(k, \Phi(x)) \circ \operatorname{fderiv}(\mathbb{R}, \Phi, x)` on
+{lean}`W`, and $`f k \to g`, $`G k \to H` in $`L^1` (through a.e.-strongly measurable differences),
+with $`g \circ \Phi` and $`H \circ \Phi` integrable on {lean}`W`, then $`g \circ \Phi` has weak
+derivative {lean}`fun x ↦ H (Φ x) ∘L fderiv ℝ Φ x` on {lean}`W`. -/
 private theorem hasWeakFDerivOn_comp_of_tendsto [OpensMeasurableSpace E] {W : Opens E}
     {Φ : E → E'} (hΦ : MeasurePreserving Φ μ ν) {M : ℝ}
     (hM : ∀ x ∈ (W : Set E), ‖fderiv ℝ Φ x‖ ≤ M)
@@ -130,12 +135,14 @@ private theorem hasWeakFDerivOn_comp_of_tendsto [OpensMeasurableSpace E] {W : Op
       _ ≤ _ := mul_le_mul_left ((setLIntegral_le_lintegral _ _).trans <|
           (hΦ.lintegral_comp' (hGm k).eNorm).le.trans lintegral_eNorm_le_eLpNorm_one) _
 
-/-- **Mollifying the pieces of the chain rule.** Let `u` have weak derivative `D` on `V`, let `Φ`
-be locally Lipschitz on `W` and Lipschitz on `W`, mapping `W` into a compact `K ⊆ V`, and let `O`
-be an open `δ`-neighbourhood of `K` inside `V` as in
-`TauCeti.HasWeakFDerivOn.exists_open_memLp_indicator`. Then mollifying the zero extensions of `u`
-and `D` from `O` by bumps of radius below `δ` gives continuous sequences `f k`, `G k` converging
-in `L¹` to them, such that `f k ∘ Φ` has weak derivative `x ↦ G k (Φ x) ∘L fderiv ℝ Φ x` on `W`. -/
+/-- *Mollifying the pieces of the chain rule.* Let {lean}`u` have weak derivative {lean}`D` on
+{lean}`V`, let {lean}`Φ` be locally Lipschitz on {lean}`W` and Lipschitz on {lean}`W`, mapping
+{lean}`W` into a compact $`K \subseteq V`, and let {lean}`O` be an open {lean}`δ`-neighbourhood of
+{lean}`K` inside {lean}`V` as in {name}`TauCeti.HasWeakFDerivOn.exists_open_memLp_indicator`. Then
+mollifying the zero extensions of {lean}`u` and {lean}`D` from {lean}`O` by bumps of radius below
+{lean}`δ` gives continuous sequences $`f k`, $`G k` converging in $`L^1` to them, such that
+$`f k \circ \Phi` has weak derivative
+$`x \mapsto G(k, \Phi(x)) \circ \operatorname{fderiv}(\mathbb{R}, \Phi, x)` on {lean}`W`. -/
 private theorem HasWeakFDerivOn.exists_mollified_comp {W : Opens E} {V : Opens E'} {u : E' → F}
     {D : E' → E' →L[ℝ] F} {Φ : E → E'} (h : HasWeakFDerivOn ν V u D)
     (hΦl : LocallyLipschitzOn (W : Set E) Φ) {C : NNReal} (hCW : LipschitzOnWith C Φ W)
@@ -187,9 +194,10 @@ private theorem HasWeakFDerivOn.exists_mollified_comp {W : Opens E} {V : Opens E
   · simpa only [G, convolution_flip] using
       tendsto_eLpNorm_normed_convolution_sub ENNReal.one_ne_top hφ hD'
 
-/-- **The weak chain rule.** If `u` has weak derivative `D` on the open set `V`, and `Φ` is a
-measure-preserving map, locally Lipschitz on the open set `U` and mapping `U` into `V`, then
-`u ∘ Φ` has weak derivative `x ↦ D (Φ x) ∘L fderiv ℝ Φ x` on `U`. -/
+/-- *The weak chain rule.* If {lean}`u` has weak derivative {lean}`D` on the open set {lean}`V`, and
+{lean}`Φ` is a measure-preserving map, locally Lipschitz on the open set {lean}`U` and mapping
+{lean}`U` into {lean}`V`, then $`u \circ \Phi` has weak derivative
+{lean}`fun x ↦ D (Φ x) ∘L fderiv ℝ Φ x` on {lean}`U`. -/
 theorem HasWeakFDerivOn.comp_measurePreserving {U : Opens E} {V : Opens E'} {u : E' → F}
     {D : E' → E' →L[ℝ] F} {Φ : E → E'} (h : HasWeakFDerivOn ν V u D)
     (hΦ : MeasurePreserving Φ μ ν) (hΦl : LocallyLipschitzOn U Φ)
@@ -229,11 +237,12 @@ theorem HasWeakFDerivOn.comp_measurePreserving {U : Opens E} {V : Opens E'} {u :
   rw [hx]
 
 
-/-- **The weak chain rule for linear changes of variables.** If `u` has weak derivative `D` on the
-open set `V`, and the continuous linear equivalence `e` carries `μ` to `ν` and maps `U` into `V`,
-then `u ∘ e` has weak derivative `x ↦ D (e x) ∘L e` on `U`. Linear isometries between
+/-- *The weak chain rule for linear changes of variables.* If {lean}`u` has weak derivative
+{lean}`D` on the open set {lean}`V`, and the continuous linear equivalence {lean}`e` carries
+{lean}`μ` to {lean}`ν` and maps {lean}`U` into {lean}`V`, then $`u \circ e` has weak derivative
+{lean}`fun x ↦ D (e x) ∘L (e : E →L[ℝ] E')` on {lean}`U`. Linear isometries between
 finite-dimensional real inner product spaces carry volume to volume
-(`LinearIsometryEquiv.measurePreserving`). -/
+({name}`LinearIsometryEquiv.measurePreserving`). -/
 theorem HasWeakFDerivOn.comp_continuousLinearEquiv {U : Opens E} {V : Opens E'} {u : E' → F}
     {D : E' → E' →L[ℝ] F} (h : HasWeakFDerivOn ν V u D) (e : E ≃L[ℝ] E')
     (he : MeasurePreserving e μ ν) (hUV : MapsTo e U V) :
@@ -241,10 +250,10 @@ theorem HasWeakFDerivOn.comp_continuousLinearEquiv {U : Opens E} {V : Opens E'} 
   simpa only [e.fderiv] using h.comp_measurePreserving he
     (e : E →L[ℝ] E').lipschitzWith.locallyLipschitz.locallyLipschitzOn hUV
 
-/-- **Weak chain rule for arbitrary continuous linear equivalences.** Any continuous linear
-equivalence `e : E ≃L[ℝ] E'` between finite-dimensional real normed spaces with additive Haar
-measures `μ` and `ν` transports weak Fréchet derivatives by `x ↦ D (e x) ∘L e`, with no
-measure-preserving restriction on `e`. -/
+/-- *Weak chain rule for arbitrary continuous linear equivalences.* Any continuous linear
+equivalence {lean}`e : E ≃L[ℝ] E'` between finite-dimensional real normed spaces with additive Haar
+measures {lean}`μ` and {lean}`ν` transports weak Fréchet derivatives by
+{lean}`fun x ↦ D (e x) ∘L (e : E →L[ℝ] E')`, with no measure-preserving restriction on {lean}`e`. -/
 theorem HasWeakFDerivOn.comp_continuousLinearEquiv_of_isAddHaarMeasure {U : Opens E}
     {V : Opens E'} {u : E' → F} {D : E' → E' →L[ℝ] F} (h : HasWeakFDerivOn ν V u D)
     (e : E ≃L[ℝ] E') (hUV : MapsTo e U V) :
@@ -253,7 +262,7 @@ theorem HasWeakFDerivOn.comp_continuousLinearEquiv_of_isAddHaarMeasure {U : Open
   exact (h.of_isAddHaarMeasure (μ.map e)).comp_continuousLinearEquiv
     e ⟨e.continuous.measurable, rfl⟩ hUV
 
-/-- **Two-sided weak chain rule for continuous linear equivalences** between finite-dimensional
+/-- *Two-sided weak chain rule for continuous linear equivalences* between finite-dimensional
 spaces with arbitrary additive Haar measures. -/
 theorem _root_.ContinuousLinearEquiv.hasWeakFDerivOn_comp_iff_of_isAddHaarMeasure {U : Opens E}
     {V : Opens E'} {u : E' → F} {D : E' → E' →L[ℝ] F} (e : E ≃L[ℝ] E')

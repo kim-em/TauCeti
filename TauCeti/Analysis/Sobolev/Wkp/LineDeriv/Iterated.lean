@@ -7,33 +7,37 @@ module
 
 public import TauCeti.Analysis.Sobolev.Wkp.LineDeriv.Basic
 import TauCeti.Data.Fin.Tuple.Perm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Iterated directional derivatives on `W^{k,p}`
+# Iterated directional derivatives on $`W^{k,p}`
 
-Iterating `TauCeti.Wkp.lineDerivL` along a tuple `m : Fin j → E` defines
-`TauCeti.Wkp.iteratedLineDerivL` and its order-zero specialisation
-`TauCeti.Wkp.iteratedLineDerivZeroL`. Both are multilinear in each direction slot, commute with
-order truncation (`TauCeti.Wkp.toOrderL_iteratedLineDerivL`), and are invariant under every
-permutation of the direction tuple (`TauCeti.Wkp.iteratedLineDerivL_comp_perm`,
-`TauCeti.Wkp.iteratedLineDerivZeroL_comp_perm`).
+Iterating {name}`TauCeti.Wkp.lineDerivL` along a tuple $`m : \operatorname{Fin}(j) \to E` defines
+{forward}`TauCeti.Wkp.iteratedLineDerivL` and its order-zero specialisation
+{forward}`TauCeti.Wkp.iteratedLineDerivZeroL`. Both are multilinear in each direction slot, commute
+with order truncation ({forward}`TauCeti.Wkp.toOrderL_iteratedLineDerivL`), and are invariant under
+every permutation of the direction tuple ({forward}`TauCeti.Wkp.iteratedLineDerivL_comp_perm`,
+{forward}`TauCeti.Wkp.iteratedLineDerivZeroL_comp_perm`).
 
-No boundedness or boundary regularity of `Ω` is assumed.
+No boundedness or boundary regularity of $`\Omega` is assumed.
 
 ## Main declarations
 
-* `TauCeti.Wkp.iteratedLineDerivL` and `TauCeti.Wkp.iteratedLineDerivZeroL`: iterated bundled
-  directional derivatives along a tuple `Fin j → E`.
-* `TauCeti.Wkp.toOrderL_iteratedLineDerivL` and
-  `TauCeti.Wkp.value_iteratedLineDerivL_eq_iteratedLineDerivZeroL`: compatibility with order
-  truncation and `Lᵖ` values.
-* `TauCeti.Wkp.iteratedLineDerivL_comp_perm` and `TauCeti.Wkp.iteratedLineDerivZeroL_comp_perm`:
-  permutation invariance of iterated directional derivatives.
+* {forward}`TauCeti.Wkp.iteratedLineDerivL` and {forward}`TauCeti.Wkp.iteratedLineDerivZeroL`:
+  iterated bundled directional derivatives along a tuple {forward_lean}`Fin j → E`.
+* {forward}`TauCeti.Wkp.toOrderL_iteratedLineDerivL` and
+  {forward}`TauCeti.Wkp.value_iteratedLineDerivL_eq_iteratedLineDerivZeroL`: compatibility with
+  order truncation and $`L^p` values.
+* {forward}`TauCeti.Wkp.iteratedLineDerivL_comp_perm` and
+  {forward}`TauCeti.Wkp.iteratedLineDerivZeroL_comp_perm`: permutation invariance of iterated
+  directional derivatives.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, §5.2.2.
-* S. C. Brenner and L. R. Scott, *The Mathematical Theory of Finite Element Methods*, §4.1.
+* L. C. Evans, _Partial Differential Equations_, §5.2.2.
+* S. C. Brenner and L. R. Scott, _The Mathematical Theory of Finite Element Methods_, §4.1.
 -/
 
 public section
@@ -55,8 +59,8 @@ variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpa
 
 /-! ### Iterated directional derivatives -/
 
-/-- **Iterated bundled directional derivative.** Differentiate an element of `W^{k+j,p}(Ω)`
-successively along `m 0, m 1, …, m (j - 1)`, landing in `W^{k,p}(Ω)`. -/
+/-- *Iterated bundled directional derivative.* Differentiate an element of $`W^{k+j,p}(\Omega)`
+successively along $`m 0, m 1, \ldots, m (j - 1)`, landing in $`W^{k,p}(\Omega)`. -/
 def iteratedLineDerivL (k : ℕ) :
     (j : ℕ) → (Fin j → E) → Wkp mu Omega p (k + j) →L[ℝ] Wkp mu Omega p k
   | 0, _ => ContinuousLinearMap.id ℝ (Wkp mu Omega p k)
@@ -79,8 +83,8 @@ theorem iteratedLineDerivL_one (k : ℕ) (m : Fin 1 → E) :
   rw [iteratedLineDerivL_succ, iteratedLineDerivL_zero]
   exact ContinuousLinearMap.id_comp _
 
-/-- Updating slot `i` of the direction tuple with `v₁ + v₂` splits `iteratedLineDerivL` as a
-sum. -/
+/-- Updating slot {lean}`i` of the direction tuple with $`v_1 + v_2` splits
+{name}`iteratedLineDerivL` as a sum. -/
 @[simp]
 theorem iteratedLineDerivL_update_add (k : ℕ) :
     ∀ (j : ℕ) (m : Fin j → E) (i : Fin j) (v₁ v₂ : E),
@@ -99,7 +103,8 @@ theorem iteratedLineDerivL_update_add (k : ℕ) :
             Fin.tail_update_succ, iteratedLineDerivL_update_add k j (Fin.tail m) i v₁ v₂,
             ContinuousLinearMap.add_comp]
 
-/-- Updating slot `i` of the direction tuple with `c • v` scales `iteratedLineDerivL` by `c`. -/
+/-- Updating slot {lean}`i` of the direction tuple with $`c \cdot v` scales
+{name}`iteratedLineDerivL` by {lean}`c`. -/
 @[simp]
 theorem iteratedLineDerivL_update_smul (k : ℕ) :
     ∀ (j : ℕ) (m : Fin j → E) (i : Fin j) (c : ℝ) (v : E),
@@ -117,15 +122,16 @@ theorem iteratedLineDerivL_update_smul (k : ℕ) :
             Fin.tail_update_succ, iteratedLineDerivL_update_smul k j (Fin.tail m) i c v,
             ContinuousLinearMap.smul_comp]
 
-/-- Evaluating `iteratedLineDerivL` at a tuple with zero in slot `i` gives the zero map. -/
+/-- Evaluating {name}`iteratedLineDerivL` at a tuple with zero in slot {lean}`i` gives the zero map.
+-/
 @[simp]
 theorem iteratedLineDerivL_update_zero (k j : ℕ) (m : Fin j → E) (i : Fin j) :
     iteratedLineDerivL (mu := mu) (Omega := Omega) (p := p) k j
         (Function.update m i 0) = 0 := by
   simpa using iteratedLineDerivL_update_smul (mu := mu) (Omega := Omega) (p := p) k j m i 0 0
 
-/-- The `Lᵖ` value of `iteratedLineDerivL` depends only on the `Lᵖ` value of the input,
-not on the target order `k`. -/
+/-- The $`L^p` value of {name}`iteratedLineDerivL` depends only on the $`L^p` value of the input,
+not on the target order $`k`. -/
 private theorem value_iteratedLineDerivL_eq_of_value_eq {k₁ k₂ : ℕ} :
     ∀ (j : ℕ) (m : Fin j → E)
       {u₁ : Wkp mu Omega p (k₁ + j)} {u₂ : Wkp mu Omega p (k₂ + j)},
@@ -138,8 +144,9 @@ private theorem value_iteratedLineDerivL_eq_of_value_eq {k₁ k₂ : ℕ} :
       exact value_iteratedLineDerivL_eq_of_value_eq j (Fin.tail m)
         (value_lineDerivL_eq_of_value_eq h (m 0))
 
-/-- **Order-zero iterated directional derivative.** Differentiate an element of `W^{j,p}(Ω)` along
-`j` directions `m : Fin j → E`, landing directly in `Lᵖ(Ω)` without arithmetic casts on `0 + j`. -/
+/-- *Order-zero iterated directional derivative.* Differentiate an element of $`W^{j,p}(\Omega)`
+along {lean}`j` directions {lean}`m : Fin j → E`, landing directly in $`L^p(\Omega)` without
+arithmetic casts on $`0 + j`. -/
 def iteratedLineDerivZeroL (j : ℕ) (m : Fin j → E) :
     Wkp mu Omega p j →L[ℝ] Lp ℝ p (mu.restrict Omega) :=
   (iteratedLineDerivL 0 j m).comp (toOrderL (Nat.zero_add j).le)
@@ -167,8 +174,8 @@ theorem iteratedLineDerivZeroL_one (m : Fin 1 → E) :
   rw [iteratedLineDerivZeroL_succ, iteratedLineDerivZeroL_zero]
   exact ContinuousLinearMap.id_comp _
 
-/-- Updating slot `i` of the direction tuple with `v₁ + v₂` splits `iteratedLineDerivZeroL` as
-a sum. -/
+/-- Updating slot {lean}`i` of the direction tuple with $`v_1 + v_2` splits
+{name}`iteratedLineDerivZeroL` as a sum. -/
 @[simp]
 theorem iteratedLineDerivZeroL_update_add (j : ℕ) (m : Fin j → E) (i : Fin j) (v₁ v₂ : E) :
     iteratedLineDerivZeroL (mu := mu) (Omega := Omega) (p := p) j
@@ -177,8 +184,8 @@ theorem iteratedLineDerivZeroL_update_add (j : ℕ) (m : Fin j → E) (i : Fin j
         iteratedLineDerivZeroL j (Function.update m i v₂) := by
   simp only [iteratedLineDerivZeroL, iteratedLineDerivL_update_add, ContinuousLinearMap.add_comp]
 
-/-- Updating slot `i` of the direction tuple with `c • v` scales `iteratedLineDerivZeroL` by
-`c`. -/
+/-- Updating slot {lean}`i` of the direction tuple with $`c \cdot v` scales
+{name}`iteratedLineDerivZeroL` by {lean}`c`. -/
 @[simp]
 theorem iteratedLineDerivZeroL_update_smul (j : ℕ) (m : Fin j → E) (i : Fin j) (c : ℝ) (v : E) :
     iteratedLineDerivZeroL (mu := mu) (Omega := Omega) (p := p) j
@@ -186,14 +193,15 @@ theorem iteratedLineDerivZeroL_update_smul (j : ℕ) (m : Fin j → E) (i : Fin 
       c • iteratedLineDerivZeroL j (Function.update m i v) := by
   simp only [iteratedLineDerivZeroL, iteratedLineDerivL_update_smul, ContinuousLinearMap.smul_comp]
 
-/-- Evaluating `iteratedLineDerivZeroL` at a tuple with zero in slot `i` gives the zero map. -/
+/-- Evaluating {name}`iteratedLineDerivZeroL` at a tuple with zero in slot {lean}`i` gives the zero
+map. -/
 @[simp]
 theorem iteratedLineDerivZeroL_update_zero (j : ℕ) (m : Fin j → E) (i : Fin j) :
     iteratedLineDerivZeroL (mu := mu) (Omega := Omega) (p := p) j
         (Function.update m i 0) = 0 := by
   rw [iteratedLineDerivZeroL, iteratedLineDerivL_update_zero, ContinuousLinearMap.zero_comp]
 
-/-- Order truncation commutes with `TauCeti.Wkp.iteratedLineDerivL`. -/
+/-- Order truncation commutes with {name}`TauCeti.Wkp.iteratedLineDerivL`. -/
 theorem toOrderL_iteratedLineDerivL {k₁ k₂ : ℕ} (h : k₁ ≤ k₂) (j : ℕ) (m : Fin j → E)
     (u : Wkp mu Omega p (k₂ + j)) :
     toOrderL h (iteratedLineDerivL k₂ j m u) =
@@ -202,8 +210,8 @@ theorem toOrderL_iteratedLineDerivL {k₁ k₂ : ℕ} (h : k₁ ≤ k₂) (j : �
     (value_iteratedLineDerivL_eq_of_value_eq j m
       (value_toOrderL (Nat.add_le_add_right h j) u).symm))
 
-/-- The `Lᵖ` value of `iteratedLineDerivL k j m u` agrees with
-`iteratedLineDerivZeroL j m (toOrderL _ u)`. -/
+/-- The $`L^p` value of {lean}`iteratedLineDerivL k j m u` agrees with
+$`\operatorname{iteratedLineDerivZeroL}(j, m, \operatorname{toOrderL}(\_, u))`. -/
 theorem value_iteratedLineDerivL_eq_iteratedLineDerivZeroL (k j : ℕ) (m : Fin j → E)
     (u : Wkp mu Omega p (k + j)) :
     value k (iteratedLineDerivL k j m u) =
@@ -211,8 +219,8 @@ theorem value_iteratedLineDerivL_eq_iteratedLineDerivZeroL (k j : ℕ) (m : Fin 
   rw [← toOrderL_zero_left_apply k (Nat.zero_le k), toOrderL_iteratedLineDerivL,
     iteratedLineDerivZeroL, ContinuousLinearMap.comp_apply, toOrderL_toOrderL]
 
-/-- **Permutation invariance of `iteratedLineDerivL`.** Reordering the tuple of directions by any
-permutation `σ : Equiv.Perm (Fin j)` leaves the operator unchanged. -/
+/-- *Permutation invariance of {name}`iteratedLineDerivL`.* Reordering the tuple of directions by
+any permutation {lean}`σ : Equiv.Perm (Fin j)` leaves the operator unchanged. -/
 @[simp]
 theorem iteratedLineDerivL_comp_perm (k : ℕ) (j : ℕ) (m : Fin j → E) (σ : Equiv.Perm (Fin j)) :
     iteratedLineDerivL (mu := mu) (Omega := Omega) (p := p) k j (m ∘ σ) =
@@ -229,7 +237,7 @@ theorem iteratedLineDerivL_comp_perm (k : ℕ) (j : ℕ) (m : Fin j → E) (σ :
     congr 1
     exact lineDerivL_comp_lineDerivL_comm (m' 0) (m' 1) (k + i)
 
-/-- **Permutation invariance of `iteratedLineDerivZeroL`.** -/
+/-- *Permutation invariance of {name}`iteratedLineDerivZeroL`.* -/
 @[simp]
 theorem iteratedLineDerivZeroL_comp_perm (j : ℕ) (m : Fin j → E) (σ : Equiv.Perm (Fin j)) :
     iteratedLineDerivZeroL (mu := mu) (Omega := Omega) (p := p) j (m ∘ σ) =

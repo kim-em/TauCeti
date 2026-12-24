@@ -7,31 +7,36 @@ module
 
 public import TauCeti.Analysis.Sobolev.Trace.HalfSpace
 public import TauCeti.Analysis.Sobolev.W1p.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hyperplane traces of zero-boundary Sobolev functions
 
-For `1 ≤ p < ∞`, a function in `W^{1,p}_0(Ω)` extends by zero to a whole-space `W^{1,p}`
-function. Composing that extension with the whole-space hyperplane trace gives a canonical trace of
-zero-boundary functions on every hyperplane. If the hyperplane misses `Ω`, this trace vanishes. In
-particular, `W^{1,p}_0` functions on a half-space have zero trace on its boundary hyperplane.
+For $`1 \le p < \infty`, a function in $`W^{1,p}_0(\Omega)` extends by zero to a whole-space
+$`W^{1,p}` function. Composing that extension with the whole-space hyperplane trace gives a
+canonical trace of zero-boundary functions on every hyperplane. If the hyperplane misses $`\Omega`,
+this trace vanishes. In particular, $`W^{1,p}_0` functions on a half-space have zero trace on its
+boundary hyperplane.
 
-This is the flat-model inclusion `W^{1,p}_0(Ω) ⊆ ker(trace)`. The reverse inclusion requires a
-trace defined on all of `W^{1,p}(Ω)` and an approximation argument near the boundary.
+This is the flat-model inclusion $`W^{1,p}_0(\Omega) \subseteq \ker(\operatorname{trace})`. The
+reverse inclusion requires a trace defined on all of $`W^{1,p}(\Omega)` and an approximation
+argument near the boundary.
 
 ## Main declarations
 
-* `TauCeti.W1p0.hyperplaneTrace`: trace after whole-space extension by zero;
-* `TauCeti.W1p0.norm_hyperplaneTrace_le`: its norm is at most `p ^ (1 / p)` times the
-  `W^{1,p}_0` norm, and `TauCeti.W1p0.norm_hyperplaneTrace_le_norm`: for `p = 2`, at most the
-  `H¹₀` norm;
-* `TauCeti.W1p0.hyperplaneTrace_apply_eq_zero_of_forall_not_mem` and
-  `TauCeti.W1p0.hyperplaneTrace_eq_zero_of_forall_not_mem`: the trace vanishes when the
+* {forward}`TauCeti.W1p0.hyperplaneTrace`: trace after whole-space extension by zero;
+* {forward}`TauCeti.W1p0.norm_hyperplaneTrace_le`: its norm is at most $`p^{1 / p}` times the
+  $`W^{1,p}_0` norm, and {forward}`TauCeti.W1p0.norm_hyperplaneTrace_le_norm`: for $`p = 2`, at most
+  the $`H^1_0` norm;
+* {forward}`TauCeti.W1p0.hyperplaneTrace_apply_eq_zero_of_forall_not_mem` and
+  {forward}`TauCeti.W1p0.hyperplaneTrace_eq_zero_of_forall_not_mem`: the trace vanishes when the
   hyperplane misses the domain.
 
 ## References
 
-L. C. Evans, *Partial Differential Equations*, Chapter 5, Section 5.5.
+L. C. Evans, _Partial Differential Equations_, Chapter 5, Section 5.5.
 -/
 
 public section
@@ -49,9 +54,9 @@ variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpa
 
 namespace W1p0
 
-/-- The `Lᵖ` trace on `{a} × E` of a zero-boundary Sobolev function, for `1 ≤ p < ∞`, obtained by
-extending the function by zero to the whole space before taking the whole-space hyperplane
-trace. -/
+/-- The $`L^p` trace on $`\{a\} \times E` of a zero-boundary Sobolev function, for
+$`1 \le p < \infty`, obtained by extending the function by zero to the whole space before taking the
+whole-space hyperplane trace. -/
 def hyperplaneTrace (hp : p ≠ ∞) (a : ℝ) :
     W1p0 (volume : Measure (WithLp 2 (ℝ × E))) Omega p →L[ℝ]
       Lp ℝ p (volume : Measure E) :=
@@ -70,7 +75,7 @@ theorem hyperplaneTrace_apply (hp : p ≠ ∞) (a : ℝ)
           W1p (volume : Measure (WithLp 2 (ℝ × E))) ⊤ p) :=
   (rfl)
 
-/-- The trace norm is at most `p ^ (1 / p)` times the zero-boundary `W^{1,p}` norm. -/
+/-- The trace norm is at most $`p^{1 / p}` times the zero-boundary $`W^{1,p}` norm. -/
 theorem norm_hyperplaneTrace_le (hp : p ≠ ∞) (a : ℝ)
     (u : W1p0 (volume : Measure (WithLp 2 (ℝ × E))) Omega p) :
     ‖hyperplaneTrace (Omega := Omega) hp a u‖ ≤ p.toReal ^ p.toReal⁻¹ * ‖u‖ := by
@@ -82,12 +87,12 @@ theorem norm_hyperplaneTrace_le (hp : p ≠ ∞) (a : ℝ)
     _ = p.toReal ^ p.toReal⁻¹ * ‖W1p0.extendByZeroL (Omega := Omega) le_top u‖ := rfl
     _ = p.toReal ^ p.toReal⁻¹ * ‖u‖ := by rw [W1p0.norm_extendByZeroL le_top u]
 
-/-- The operator norm of the zero-boundary hyperplane trace is at most `p ^ (1 / p)`. -/
+/-- The operator norm of the zero-boundary hyperplane trace is at most $`p^{1 / p}`. -/
 theorem opNorm_hyperplaneTrace_le (hp : p ≠ ∞) (a : ℝ) :
     ‖hyperplaneTrace (Omega := Omega) hp a‖ ≤ p.toReal ^ p.toReal⁻¹ :=
   ContinuousLinearMap.opNorm_le_bound _ (by positivity) (norm_hyperplaneTrace_le hp a)
 
-/-- The zero-boundary `H¹` trace norm is at most the `H¹₀` norm. -/
+/-- The zero-boundary $`H^1` trace norm is at most the $`H^1_0` norm. -/
 theorem norm_hyperplaneTrace_le_norm (a : ℝ)
     (u : W1p0 (volume : Measure (WithLp 2 (ℝ × E))) Omega 2) :
     ‖hyperplaneTrace (Omega := Omega) ENNReal.ofNat_ne_top a u‖ ≤ ‖u‖ := by
@@ -99,7 +104,7 @@ theorem norm_hyperplaneTrace_le_norm (a : ℝ)
     _ = ‖W1p0.extendByZeroL (Omega := Omega) le_top u‖ := rfl
     _ = ‖u‖ := W1p0.norm_extendByZeroL le_top u
 
-/-- The operator norm of the zero-boundary `H¹` trace is at most one. -/
+/-- The operator norm of the zero-boundary $`H^1` trace is at most one. -/
 theorem opNorm_hyperplaneTrace_le_one (a : ℝ) :
     ‖hyperplaneTrace (Omega := Omega) (p := 2) ENNReal.ofNat_ne_top a‖ ≤ 1 := by
   apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
@@ -132,8 +137,9 @@ private theorem hyperplaneTrace_ofTestFunction_eq_zero (hp : p ≠ ∞) (a : ℝ
   simpa only [psi, TestFunction.monoCLM_apply, le_rfl, le_top, and_self, ↓reduceIte,
     Pi.zero_apply] using hphi
 
-/-- If the hyperplane `{a} × E` misses `Ω`, a zero-boundary Sobolev function on `Ω` has zero trace
-there. This is the pointwise form of the flat-model inclusion `W^{1,p}_0(Ω) ⊆ ker(trace)`. -/
+/-- If the hyperplane $`\{a\} \times E` misses $`\Omega`, a zero-boundary Sobolev function on
+$`\Omega` has zero trace there. This is the pointwise form of the flat-model inclusion
+$`W^{1,p}_0(\Omega) \subseteq \ker(\operatorname{trace})`. -/
 theorem hyperplaneTrace_apply_eq_zero_of_forall_not_mem (hp : p ≠ ∞) (a : ℝ)
     (hOmega : ∀ y : E, WithLp.toLp 2 (a, y) ∉ Omega)
     (u : W1p0 (volume : Measure (WithLp 2 (ℝ × E))) Omega p) :
@@ -155,8 +161,8 @@ theorem hyperplaneTrace_apply_eq_zero_of_forall_not_mem (hp : p ≠ ∞) (a : �
     exact hv
   simpa only [T, hv_eq, zero_apply] using hv_zero
 
-/-- If the hyperplane `{a} × E` misses `Ω`, the hyperplane trace operator on `W^{1,p}_0(Ω)` is
-zero. -/
+/-- If the hyperplane $`\{a\} \times E` misses $`\Omega`, the hyperplane trace operator on
+$`W^{1,p}_0(\Omega)` is zero. -/
 theorem hyperplaneTrace_eq_zero_of_forall_not_mem (hp : p ≠ ∞) (a : ℝ)
     (hOmega : ∀ y : E, WithLp.toLp 2 (a, y) ∉ Omega) :
     hyperplaneTrace (Omega := Omega) hp a = 0 := by

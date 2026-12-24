@@ -19,137 +19,148 @@ import TauCeti.Analysis.Calculus.IteratedFDeriv.Postcomposition
 import TauCeti.MeasureTheory.Function.Lp.DominatedConvergence
 import TauCeti.MeasureTheory.Function.LpSeminorm.AddMeasure
 import TauCeti.MeasureTheory.Function.LpSeminorm.LpNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semiclassical Sobolev norms on the whole space
 
-Let `E` be a finite-dimensional real inner product space of dimension `n`, and let `h > 0` be a
-length scale. The **semiclassical Sobolev norm** of order `k` of a function `f` on `E` measures
-its derivatives in units of `h`, against the volume normalized by `h⁻ⁿ`:
+Let $`E` be a finite-dimensional real inner product space of dimension $`n`, and let $`h > 0` be a
+length scale. The *semiclassical Sobolev norm* of order $`k` of a function $`f` on $`E` measures
+its derivatives in units of $`h`, against the volume normalized by $`h^{-n}`:
 
-`‖f‖_{k,h} = h^(-n/2) ∑_{i ≤ k} hⁱ ‖Dⁱ f‖₂`
+$`\|f\|_{k,h} = h^{-n/2} \sum_{i \le k} h^i \|D^i f\|_2`
 
-(`TauCeti.semiclassicalSobolevNorm`). At `h = 1` it is the sum of the `L²` norms of the
-derivatives through order `k` (`TauCeti.semiclassicalSobolevNorm_one`), and for `f` of class `Cᵏ`
-and every `h > 0` it is that sum for the dilated function `f (h • ·)`
-(`TauCeti.semiclassicalSobolevNorm_eq_comp_smul`): the norm reads `f` in coordinates in which the
-scale `h` has unit size. It is invariant under translations
-(`TauCeti.semiclassicalSobolevNorm_comp_sub`), so a fixed profile `g` placed at scale `h` about
-any centre `x` has the unit-scale norm of `g`, `‖g (h⁻¹ • (· - x))‖_{k,h} = ‖g‖_{k,1}`
-(`TauCeti.semiclassicalSobolevNorm_comp_inv_smul_sub`). The weights are those of the natural
-norms of fields concentrating at scale `h`, such as the rescaled Seiberg–Witten fields of Taubes's
-large-parameter analysis, whose profiles vary on the scale `h = (2r)^(-1/2)` and whose deviation
-from the vacuum lives in tubes of volume comparable to `h²`.
+({forward}`TauCeti.semiclassicalSobolevNorm`). At $`h = 1` it is the sum of the $`L^2` norms of the
+derivatives through order $`k` ({forward}`TauCeti.semiclassicalSobolevNorm_one`), and for $`f` of
+class $`C^k` and every $`h > 0` it is that sum for the dilated function $`f (h \cdot \cdot)`
+({forward}`TauCeti.semiclassicalSobolevNorm_eq_comp_smul`): the norm reads $`f` in coordinates in
+which the scale $`h` has unit size. It is invariant under translations
+({forward}`TauCeti.semiclassicalSobolevNorm_comp_sub`), so a fixed profile $`g` placed at scale $`h`
+about any centre $`x` has the unit-scale norm of $`g`,
+$`\|g (h^{-1} \cdot (\cdot - x))\|_{k,h} = \|g\|_{k,1}`
+({forward}`TauCeti.semiclassicalSobolevNorm_comp_inv_smul_sub`). The weights are those of the
+natural norms of fields concentrating at scale $`h`, such as the rescaled Seiberg–Witten fields of
+Taubes's large-parameter analysis, whose profiles vary on the scale $`h = (2r)^{-1/2}` and whose
+deviation from the vacuum lives in tubes of volume comparable to $`h^2`.
 
 Since the dilation commutes with products and does not change sup norms, the two basic estimates
-of the unscaled norm, the Sobolev embedding and the algebra property for `2k > n`
-(`TauCeti.exists_norm_le_mul_sum_lpNorm_iteratedFDeriv`,
-`TauCeti.exists_sum_lpNorm_iteratedFDeriv_mul_le`), hold for the semiclassical norms **with
-constants independent of `h`**:
+of the unscaled norm, the Sobolev embedding and the algebra property for $`2k > n`
+({name}`TauCeti.exists_norm_le_mul_sum_lpNorm_iteratedFDeriv`,
+{name}`TauCeti.exists_sum_lpNorm_iteratedFDeriv_mul_le`), hold for the semiclassical norms *with
+constants independent of $`h`*:
 
-* `‖f(x)‖ ≤ C ‖f‖_{k,h}` (`TauCeti.exists_norm_le_mul_semiclassicalSobolevNorm`), for functions
-  with values in any real normed space;
-* `‖f g‖_{k,h} ≤ C ‖f‖_{k,h} ‖g‖_{k,h}` (`TauCeti.exists_semiclassicalSobolevNorm_mul_le`).
+* $`\|f(x)\| \le C \|f\|_{k,h}` ({forward}`TauCeti.exists_norm_le_mul_semiclassicalSobolevNorm`),
+  for functions with values in any real normed space;
+* $`\|f g\|_{k,h} \le C \|f\|_{k,h} \|g\|_{k,h}`
+  ({forward}`TauCeti.exists_semiclassicalSobolevNorm_mul_le`).
 
-The algebra estimate extends to every continuous bilinear map `L` with finite-dimensional source
-spaces, `‖L (f, g)‖_{k,h} ≤ C ‖L‖ ‖f‖_{k,h} ‖g‖_{k,h}` with `C` independent of `h` and `L`
-(`TauCeti.exists_semiclassicalSobolevNorm_bilinear_le`), by expanding `f` and `g` in bases of the
-two sources into finitely many products of scalar coordinates and composing with fixed linear
-maps, which does not increase the norm by more than their operator norm
-(`TauCeti.semiclassicalSobolevNorm_clm_comp_le`). This covers the nonlinear terms of field
+The algebra estimate extends to every continuous bilinear map $`L` with finite-dimensional source
+spaces, $`\|L (f, g)\|_{k,h} \le C \|L\| \|f\|_{k,h} \|g\|_{k,h}` with $`C` independent of $`h` and
+$`L` ({forward}`TauCeti.exists_semiclassicalSobolevNorm_bilinear_le`), by expanding $`f` and $`g` in
+bases of the two sources into finitely many products of scalar coordinates and composing with fixed
+linear maps, which does not increase the norm by more than their operator norm
+({forward}`TauCeti.semiclassicalSobolevNorm_clm_comp_le`). This covers the nonlinear terms of field
 equations, such as Clifford multiplication of a spinor by a one-form.
 
-These give pointwise control of nonlinear terms at the microscopic scale without any loss in `h`.
-The unscaled norms behave quite differently: on a function concentrated at scale `h`, the sum of
-the unscaled `L²` norms of the derivatives through order `k > n / 2` grows like `h^(n/2 - k)`
+These give pointwise control of nonlinear terms at the microscopic scale without any loss in $`h`.
+The unscaled norms behave quite differently: on a function concentrated at scale $`h`, the sum of
+the unscaled $`L^2` norms of the derivatives through order $`k > n / 2` grows like $`h^{n/2 - k}`
 relative to its sup norm.
 
-**Multipliers.** Multiplication by a scalar function `g` whose derivatives obey the semiclassical
-bounds `hⁱ ‖Dⁱ g‖ ≤ B` for `i ≤ k`, such as a gauge transformation or a cutoff varying on the scale
-`h`, is bounded on the semiclassical norms, with a constant depending only on `k` and `B`:
-`‖g • f‖_{k,h} ≤ (k + 1) 2ᵏ B ‖f‖_{k,h}`
-(`TauCeti.semiclassicalSobolevNorm_smul_le_of_le_left`). The same bound holds with the roles
-reversed, for a vector-valued `f` with these bounds and a square-integrable scalar `g`
-(`TauCeti.semiclassicalSobolevNorm_smul_le_of_le_right`). Both follow from the Leibniz rule, in
-which each derivative is weighted by the power of `h` matching its order
-(`ContDiff.pow_mul_norm_iteratedFDeriv_smul_le_of_le_left`,
-`ContDiff.pow_mul_norm_iteratedFDeriv_smul_le_of_le_right`). Unlike the algebra estimate they need
-no Sobolev embedding, so they hold for every order `k` and in every dimension.
+*Multipliers.* Multiplication by a scalar function $`g` whose derivatives obey the semiclassical
+bounds $`h^i \|D^i g\| \le B` for $`i \le k`, such as a gauge transformation or a cutoff varying on
+the scale $`h`, is bounded on the semiclassical norms, with a constant depending only on $`k` and
+$`B`: $`\|g \cdot f\|_{k,h} \le (k + 1) 2^k B \|f\|_{k,h}`
+({forward}`TauCeti.semiclassicalSobolevNorm_smul_le_of_le_left`). The same bound holds with the
+roles reversed, for a vector-valued $`f` with these bounds and a square-integrable scalar $`g`
+({forward}`TauCeti.semiclassicalSobolevNorm_smul_le_of_le_right`). Both follow from the Leibniz
+rule, in which each derivative is weighted by the power of $`h` matching its order
+({name}`ContDiff.pow_mul_norm_iteratedFDeriv_smul_le_of_le_left`,
+{name}`ContDiff.pow_mul_norm_iteratedFDeriv_smul_le_of_le_right`). Unlike the algebra estimate they
+need no Sobolev embedding, so they hold for every order $`k` and in every dimension.
 
-When the support of the multiplier `g` of the first bound lies in a set `s`, only the derivatives
-of `f` on `s` enter: `‖g • f‖_{k,h} ≤ (k + 1) 2ᵏ B ‖f‖_{k,h,s}`
-(`TauCeti.semiclassicalSobolevNorm_smul_le_of_le_left_of_tsupport_subset`). Here `‖·‖_{k,h,s}` is
-the semiclassical norm over the set `s`, with the `L²` norms of the derivatives taken over `s`
-(`TauCeti.semiclassicalSobolevNormOn`). When `Dⁱ f` is square integrable for `i ≤ k`, the norm of
-`f` over the complement of the ball of radius `r` about a point tends to zero as `r → ∞`
-(`TauCeti.tendsto_semiclassicalSobolevNormOn_compl_ball`).
+When the support of the multiplier $`g` of the first bound lies in a set $`s`, only the derivatives
+of $`f` on $`s` enter: $`\|g \cdot f\|_{k,h} \le (k + 1) 2^k B \|f\|_{k,h,s}`
+({forward}`TauCeti.semiclassicalSobolevNorm_smul_le_of_le_left_of_tsupport_subset`). Here
+$`\|\cdot\|_{k,h,s}` is the semiclassical norm over the set $`s`, with the $`L^2` norms of the
+derivatives taken over $`s` ({forward}`TauCeti.semiclassicalSobolevNormOn`). When $`D^i f` is square
+integrable for $`i \le k`, the norm of $`f` over the complement of the ball of radius $`r` about a
+point tends to zero as $`r \to \infty`
+({forward}`TauCeti.tendsto_semiclassicalSobolevNormOn_compl_ball`).
 
-The bound `‖g • f‖_{k,h} ≤ (k + 1) 2ᵏ B ‖f‖_{k,h}` also holds for an operator-valued multiplier
-`A : E → F →L[ℝ] G`, such as a change of frame of a vector bundle, acting by `y ↦ A y (f y)`
-(`TauCeti.semiclassicalSobolevNorm_clm_apply_le_of_le_left`, from
-`ContDiff.pow_mul_norm_iteratedFDeriv_clm_apply_le_of_le_left`).
+The bound $`\|g \cdot f\|_{k,h} \le (k + 1) 2^k B \|f\|_{k,h}` also holds for an operator-valued
+multiplier $`A`, a function from $`E` to the continuous $`\mathbb{R}`-linear maps from $`F` to $`G`,
+such as a change of frame of a vector bundle, acting by $`y \mapsto A(y)(f(y))`
+({forward}`TauCeti.semiclassicalSobolevNorm_clm_apply_le_of_le_left`, from
+{name}`ContDiff.pow_mul_norm_iteratedFDeriv_clm_apply_le_of_le_left`).
 
-**Square sums.** The norm is a sum of the scaled `L²` norms `hⁱ ‖Dⁱ f‖₂`; the Hilbert-type
-square sum `∑_{i ≤ k} (hⁱ ‖Dⁱ f‖₂)²` lies between `hⁿ ‖f‖_{k,h}² / (k + 1)` and `hⁿ ‖f‖_{k,h}²`
-(`TauCeti.sum_sq_le_rpow_mul_semiclassicalSobolevNorm_sq`,
-`TauCeti.rpow_mul_semiclassicalSobolevNorm_sq_le`), so every bound
-`‖φ‖_{k,h} ≤ C ‖u‖_{k,h}` gives one between square sums with the constant `(k + 1) C²`
-(`TauCeti.sum_sq_le_mul_sum_sq_of_semiclassicalSobolevNorm_le`).
+*Square sums.* The norm is a sum of the scaled $`L^2` norms $`h^i \|D^i f\|_2`; the Hilbert-type
+square sum $`\sum_{i \le k} (h^i \|D^i f\|_2)^2` lies between $`h^n \|f\|_{k,h}^2 / (k + 1)` and
+$`h^n \|f\|_{k,h}^2` ({forward}`TauCeti.sum_sq_le_rpow_mul_semiclassicalSobolevNorm_sq`,
+{forward}`TauCeti.rpow_mul_semiclassicalSobolevNorm_sq_le`), so every bound
+$`\|\varphi\|_{k,h} \le C \|u\|_{k,h}` gives one between square sums with the constant
+$`(k + 1) C^2` ({forward}`TauCeti.sum_sq_le_mul_sum_sq_of_semiclassicalSobolevNorm_le`).
 
-**The scaled jet.** For `h > 0` and `f` with square-integrable derivatives through order `k`, the
-squared norm is comparable, with constant `k + 1` in both directions, to
-`h⁻ⁿ ∫ (∑_{i ≤ k} hⁱ ‖Dⁱ f (y)‖)² dy`, the integral of the square of the pointwise scaled jet
-(`TauCeti.sq_semiclassicalSobolevNorm_le_integral`,
-`TauCeti.integral_le_sq_semiclassicalSobolevNorm`), so pointwise estimates of the scaled jet
-integrate to estimates of the norm.
+*The scaled jet.* For $`h > 0` and $`f` with square-integrable derivatives through order $`k`, the
+squared norm is comparable, with constant $`k + 1` in both directions, to
+$`h^{-n} \int (\sum_{i \le k} h^i \|D^i f(y)\|)^2 \, dy`, the integral of the square of the
+pointwise scaled jet ({forward}`TauCeti.sq_semiclassicalSobolevNorm_le_integral`,
+{forward}`TauCeti.integral_le_sq_semiclassicalSobolevNorm`), so pointwise estimates of the scaled
+jet integrate to estimates of the norm.
 
-The norms at different scales compare as follows. A derivative costs one factor of `h`:
-`h ‖Df‖_{k,h} ≤ ‖f‖_{k+1,h}` (`TauCeti.mul_semiclassicalSobolevNorm_fderiv_le`). For `0 < h ≤ 1`
-the semiclassical and unscaled norms satisfy
-`hᵏ ‖f‖_{k,1} ≤ h^(n/2) ‖f‖_{k,h} ≤ ‖f‖_{k,1}`
-(`TauCeti.pow_mul_semiclassicalSobolevNorm_one_le`,
-`TauCeti.rpow_mul_semiclassicalSobolevNorm_le_semiclassicalSobolevNorm_one`).
+The norms at different scales compare as follows. A derivative costs one factor of $`h`:
+$`h \|Df\|_{k,h} \le \|f\|_{k+1,h}` ({forward}`TauCeti.mul_semiclassicalSobolevNorm_fderiv_le`). For
+$`0 < h \le 1` the semiclassical and unscaled norms satisfy
+$`h^k \|f\|_{k,1} \le h^{n/2} \|f\|_{k,h} \le \|f\|_{k,1}`
+({forward}`TauCeti.pow_mul_semiclassicalSobolevNorm_one_le`,
+{forward}`TauCeti.rpow_mul_semiclassicalSobolevNorm_le_semiclassicalSobolevNorm_one`).
 
 ## Main definitions
 
-* `TauCeti.semiclassicalSobolevNorm k h f`: the norm `h^(-n/2) ∑_{i ≤ k} hⁱ ‖Dⁱ f‖₂`.
-* `TauCeti.semiclassicalSobolevNormOn k h s f`: the same norm with the `L²` norms taken over `s`.
+* {forward}`TauCeti.semiclassicalSobolevNorm` applied to $`k`, $`h` and $`f`: the norm
+  $`h^{-n/2} \sum_{i \le k} h^i \|D^i f\|_2`.
+* {forward}`TauCeti.semiclassicalSobolevNormOn` applied to $`k`, $`h`, $`s` and $`f`: the same norm
+  with the $`L^2` norms taken over $`s`.
 
 ## Main results
 
-* `TauCeti.semiclassicalSobolevNorm_eq_comp_smul`: the semiclassical norm is the unscaled norm of
-  the dilated function.
-* `TauCeti.semiclassicalSobolevNorm_comp_inv_smul_sub`: a profile placed at scale `h` has the
-  unit-scale norm of the profile.
-* `TauCeti.semiclassicalSobolevNorm_sum_le`: the triangle inequality for finite sums.
-* `TauCeti.exists_norm_le_mul_semiclassicalSobolevNorm`: the Sobolev embedding, uniformly in `h`.
-* `TauCeti.exists_semiclassicalSobolevNorm_mul_le`: the algebra estimate, uniformly in `h`.
-* `TauCeti.exists_semiclassicalSobolevNorm_bilinear_le`: the same for bilinear maps.
-* `TauCeti.semiclassicalSobolevNorm_clm_comp_le`: composition with a continuous linear map.
-* `TauCeti.mul_semiclassicalSobolevNorm_fderiv_le`: `h D` is bounded from order `k + 1` to
-  order `k`.
-* `TauCeti.mul_semiclassicalSobolevNorm_clm_comp_fderiv_le`: the same for a first-order operator
-  `T ∘ D` with constant coefficients.
-* `TauCeti.exists_semiclassicalSobolevNorm_sq_smul_clm_comp_fderiv_add_clm_apply_apply_le`:
-  `h² T (D f) + L (g, u)`, for a multiplier `g` with semiclassical `Cᵏ` bounds, is bounded by
-  `h ‖f‖_{k+1,h} + ‖u‖_{k,h}`, uniformly in `h`.
-* `TauCeti.semiclassicalSobolevNorm_smul_le_of_le_left`: multipliers with semiclassical `Cᵏ`
-  bounds are bounded, uniformly in `h`.
-* `TauCeti.semiclassicalSobolevNorm_clm_apply_le_of_le_left`: the same for operator-valued
+* {forward}`TauCeti.semiclassicalSobolevNorm_eq_comp_smul`: the semiclassical norm is the unscaled
+  norm of the dilated function.
+* {forward}`TauCeti.semiclassicalSobolevNorm_comp_inv_smul_sub`: a profile placed at scale $`h` has
+  the unit-scale norm of the profile.
+* {forward}`TauCeti.semiclassicalSobolevNorm_sum_le`: the triangle inequality for finite sums.
+* {forward}`TauCeti.exists_norm_le_mul_semiclassicalSobolevNorm`: the Sobolev embedding, uniformly
+  in $`h`.
+* {forward}`TauCeti.exists_semiclassicalSobolevNorm_mul_le`: the algebra estimate, uniformly in
+  $`h`.
+* {forward}`TauCeti.exists_semiclassicalSobolevNorm_bilinear_le`: the same for bilinear maps.
+* {forward}`TauCeti.semiclassicalSobolevNorm_clm_comp_le`: composition with a continuous linear map.
+* {forward}`TauCeti.mul_semiclassicalSobolevNorm_fderiv_le`: $`h D` is bounded from order $`k + 1`
+  to order $`k`.
+* {forward}`TauCeti.mul_semiclassicalSobolevNorm_clm_comp_fderiv_le`: the same for a first-order
+  operator $`T \circ D` with constant coefficients.
+* {forward}`TauCeti.exists_semiclassicalSobolevNorm_sq_smul_clm_comp_fderiv_add_clm_apply_apply_le`:
+  $`h^2 T(D f) + L(g, u)`, for a multiplier $`g` with semiclassical $`C^k` bounds, is bounded by
+  $`h \|f\|_{k+1,h} + \|u\|_{k,h}`, uniformly in $`h`.
+* {forward}`TauCeti.semiclassicalSobolevNorm_smul_le_of_le_left`: multipliers with semiclassical
+  $`C^k` bounds are bounded, uniformly in $`h`.
+* {forward}`TauCeti.semiclassicalSobolevNorm_clm_apply_le_of_le_left`: the same for operator-valued
   multipliers.
-* `TauCeti.semiclassicalSobolevNorm_smul_le_of_le_left_of_tsupport_subset`: scalar multipliers
-  with semiclassical `Cᵏ` bounds supported in a set are bounded by the norm of the factor over
-  that set.
-* `TauCeti.tendsto_semiclassicalSobolevNormOn_compl_ball`: the norm over the complement of a
-  ball tends to zero as the radius grows, for square-integrable derivatives.
-* `TauCeti.sum_sq_le_rpow_mul_semiclassicalSobolevNorm_sq`,
-  `TauCeti.rpow_mul_semiclassicalSobolevNorm_sq_le`: comparison with the square sums.
+* {forward}`TauCeti.semiclassicalSobolevNorm_smul_le_of_le_left_of_tsupport_subset`: scalar
+  multipliers with semiclassical $`C^k` bounds supported in a set are bounded by the norm of the
+  factor over that set.
+* {forward}`TauCeti.tendsto_semiclassicalSobolevNormOn_compl_ball`: the norm over the complement of
+  a ball tends to zero as the radius grows, for square-integrable derivatives.
+* {forward}`TauCeti.sum_sq_le_rpow_mul_semiclassicalSobolevNorm_sq`,
+  {forward}`TauCeti.rpow_mul_semiclassicalSobolevNorm_sq_le`: comparison with the square sums.
 
 ## References
 
-* M. Zworski, *Semiclassical Analysis*, Graduate Studies in Mathematics 138, American
+* M. Zworski, _Semiclassical Analysis_, Graduate Studies in Mathematics 138, American
   Mathematical Society, 2012 (semiclassical Sobolev spaces).
-* C. H. Taubes, *Gr ⇒ SW: from pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: from pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
 -/
 
@@ -166,28 +177,30 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- The **semiclassical Sobolev norm** of order `k` at scale `h` of a function `f` on `E`,
-`‖f‖_{k,h} = h^(-n/2) ∑_{i ≤ k} hⁱ ‖Dⁱ f‖₂` with `n = dim E`: the `L²` norms of the derivatives
-through order `k`, each weighted by the power of `h` matching its order, against the volume
-normalized by `h⁻ⁿ`. For a function `f` of class `Cᵏ` and `h > 0` it is the sum of the `L²` norms of
-the derivatives of `f (h • ·)` (`TauCeti.semiclassicalSobolevNorm_eq_comp_smul`).
+/-- The *semiclassical Sobolev norm* of order {lean}`k` at scale {lean}`h` of a function {lean}`f`
+on {lean}`E`, $`\|f\|_{k,h} = h^{-n/2} \sum_{i \le k} h^i \|D^i f\|_2` with $`n = \dim E`: the
+$`L^2` norms of the derivatives through order {lean}`k`, each weighted by the power of {lean}`h`
+matching its order, against the volume normalized by $`h^{-n}`. For a function {lean}`f` of class
+$`C^k` and $`h > 0` it is the sum of the $`L^2` norms of the derivatives of $`f (h \cdot \cdot)`
+({forward}`TauCeti.semiclassicalSobolevNorm_eq_comp_smul`).
 
-The value is meaningful only when `Dⁱ f ∈ L²` for all `i ≤ k`: `lpNorm` is `0` on a function
-outside `L²` (`MeasureTheory.lpNorm_of_not_memLp`), so such a derivative contributes `0`. -/
+The value is meaningful only when $`D^i f \in L^2` for all $`i \le k`:
+{name (full := MeasureTheory.lpNorm)}`lpNorm` is $`0` on a function outside $`L^2`
+({name}`MeasureTheory.lpNorm_of_not_memLp`), so such a derivative contributes $`0`. -/
 def semiclassicalSobolevNorm (k : ℕ) (h : ℝ) (f : E → F) : ℝ :=
   h ^ (-(finrank ℝ E : ℝ) / 2) *
     ∑ i ∈ Finset.range (k + 1), h ^ i * lpNorm (iteratedFDeriv ℝ i f) 2 volume
 
 /-- The defining formula of the semiclassical norm,
-`‖f‖_{k,h} = h^(-n/2) ∑_{i ≤ k} hⁱ ‖Dⁱ f‖₂`, valid at every scale `h`. -/
+$`\|f\|_{k,h} = h^{-n/2} \sum_{i \le k} h^i \|D^i f\|_2`, valid at every scale {lean}`h`. -/
 theorem semiclassicalSobolevNorm_def (k : ℕ) (h : ℝ) (f : E → F) :
     semiclassicalSobolevNorm k h f =
       h ^ (-(finrank ℝ E : ℝ) / 2) *
         ∑ i ∈ Finset.range (k + 1), h ^ i * lpNorm (iteratedFDeriv ℝ i f) 2 volume :=
   (rfl)
 
-/-- At scale one the semiclassical norm is the sum of the `L²` norms of the derivatives through
-order `k`. -/
+/-- At scale one the semiclassical norm is the sum of the $`L^2` norms of the derivatives through
+order {lean}`k`. -/
 @[simp]
 theorem semiclassicalSobolevNorm_one (k : ℕ) (f : E → F) :
     semiclassicalSobolevNorm k 1 f =
@@ -206,7 +219,7 @@ theorem semiclassicalSobolevNorm_neg (k : ℕ) (h : ℝ) (f : E → F) :
     semiclassicalSobolevNorm k h (-f) = semiclassicalSobolevNorm k h f := by
   simp [semiclassicalSobolevNorm, iteratedFDeriv_neg]
 
-/-- **Homogeneity of the semiclassical norm.** `‖c f‖_{k,h} = |c| ‖f‖_{k,h}`. -/
+/-- *Homogeneity of the semiclassical norm.* $`\|c f\|_{k,h} = |c| \|f\|_{k,h}`. -/
 theorem semiclassicalSobolevNorm_const_smul (k : ℕ) (h c : ℝ) (f : E → F) :
     semiclassicalSobolevNorm k h (c • f) = |c| * semiclassicalSobolevNorm k h f := by
   rcases eq_or_ne c 0 with rfl | hc
@@ -220,8 +233,9 @@ theorem semiclassicalSobolevNorm_const_smul (k : ℕ) (h c : ℝ) (f : E → F) 
       (ContinuousLinearEquiv.smulLeft (R₁ := ℝ) (Units.mk0 c hc)).iteratedFDeriv_comp_left
   rw [hD, lpNorm_const_smul, coe_nnNorm, Real.norm_eq_abs, mul_left_comm]
 
-/-- **The triangle inequality for the semiclassical norm.** For `f` and `g` of class `Cᵏ`, with
-`Dⁱ f ∈ L²` for `i ≤ k`, and `h ≥ 0`, `‖f + g‖_{k,h} ≤ ‖f‖_{k,h} + ‖g‖_{k,h}`. -/
+/-- *The triangle inequality for the semiclassical norm.* For {lean}`f` and {lean}`g` of class
+$`C^k`, with $`D^i f \in L^2` for $`i \le k`, and $`h \ge 0`,
+$`\|f + g\|_{k,h} \le \|f\|_{k,h} + \|g\|_{k,h}`. -/
 theorem semiclassicalSobolevNorm_add_le {k : ℕ} {f g : E → F} (hf : ContDiff ℝ k f)
     (hg : ContDiff ℝ k g) (hfm : ∀ i ≤ k, MemLp (iteratedFDeriv ℝ i f) 2) {h : ℝ} (hh : 0 ≤ h) :
     semiclassicalSobolevNorm k h (f + g) ≤
@@ -234,10 +248,10 @@ theorem semiclassicalSobolevNorm_add_le {k : ℕ} {f g : E → F} (hf : ContDiff
     (hg.of_le (by exact_mod_cast hi))]
   exact mul_le_mul_of_nonneg_left (lpNorm_add_le (hfm i hi) one_le_two) (pow_nonneg hh i)
 
-/-- The triangle inequality for the semiclassical norm with bounds on the summands: for `f` and `g`
-of class `Cᵏ` with square-integrable derivatives through order `k`, `‖f‖_{k,h} ≤ A`,
-`‖g‖_{k,h} ≤ B` and `h ≥ 0`, the sum `f + g` is of class `Cᵏ` with square-integrable derivatives
-through order `k` and `‖f + g‖_{k,h} ≤ A + B`. -/
+/-- The triangle inequality for the semiclassical norm with bounds on the summands: for {lean}`f`
+and {lean}`g` of class $`C^k` with square-integrable derivatives through order {lean}`k`,
+$`\|f\|_{k,h} \le A`, $`\|g\|_{k,h} \le B` and $`h \ge 0`, the sum $`f + g` is of class $`C^k` with
+square-integrable derivatives through order {lean}`k` and $`\|f + g\|_{k,h} \le A + B`. -/
 theorem semiclassicalSobolevNorm_add_le_of_le {k : ℕ} {h A B : ℝ} {f g : E → F} (hh : 0 ≤ h)
     (hf : ContDiff ℝ k f) (hfm : ∀ i ≤ k, MemLp (iteratedFDeriv ℝ i f) 2)
     (hfle : semiclassicalSobolevNorm k h f ≤ A) (hg : ContDiff ℝ k g)
@@ -252,8 +266,8 @@ theorem semiclassicalSobolevNorm_nonneg (k : ℕ) {h : ℝ} (hh : 0 ≤ h) (f : 
   mul_nonneg (Real.rpow_nonneg hh _)
     (Finset.sum_nonneg fun i _ ↦ mul_nonneg (pow_nonneg hh i) lpNorm_nonneg)
 
-/-- **The semiclassical norms increase with the order.** For `h ≥ 0` and `k ≤ l`,
-`‖f‖_{k,h} ≤ ‖f‖_{l,h}`. -/
+/-- *The semiclassical norms increase with the order.* For $`h \ge 0` and $`k \le l`,
+$`\|f\|_{k,h} \le \|f\|_{l,h}`. -/
 theorem semiclassicalSobolevNorm_le_semiclassicalSobolevNorm_of_le {k l : ℕ} (hkl : k ≤ l)
     {h : ℝ} (hh : 0 ≤ h) (f : E → F) :
     semiclassicalSobolevNorm k h f ≤ semiclassicalSobolevNorm l h f :=
@@ -261,9 +275,9 @@ theorem semiclassicalSobolevNorm_le_semiclassicalSobolevNorm_of_le {k l : ℕ} (
     (Finset.range_mono (Nat.succ_le_succ hkl)) fun i _ _ ↦
       mul_nonneg (pow_nonneg hh i) lpNorm_nonneg) (Real.rpow_nonneg hh _)
 
-/-- **Splitting off the order zero.** The semiclassical norm of order `k + 1` is the norm of order
-`0` plus the weighted `L²` norms of the derivatives of orders `1, …, k + 1`,
-`‖f‖_{k+1,h} = ‖f‖_{0,h} + h^(-n/2) ∑_{i ≤ k} h^(i+1) ‖D^(i+1) f‖₂`. -/
+/-- *Splitting off the order zero.* The semiclassical norm of order $`k + 1` is the norm of order
+$`0` plus the weighted $`L^2` norms of the derivatives of orders $`1, \ldots, k + 1`,
+$`\|f\|_{k+1,h} = \|f\|_{0,h} + h^{-n/2} \sum_{i \le k} h^{i+1} \|D^{i+1} f\|_2`. -/
 theorem semiclassicalSobolevNorm_succ_eq (k : ℕ) (h : ℝ) (f : E → F) :
     semiclassicalSobolevNorm (k + 1) h f =
       semiclassicalSobolevNorm 0 h f + h ^ (-(finrank ℝ E : ℝ) / 2) *
@@ -271,8 +285,9 @@ theorem semiclassicalSobolevNorm_succ_eq (k : ℕ) (h : ℝ) (f : E → F) :
   rw [semiclassicalSobolevNorm_def, semiclassicalSobolevNorm_def, Finset.sum_range_succ' _ (k + 1),
     mul_add, add_comm, zero_add, Finset.sum_range_one]
 
-/-- **The triangle inequality for finite sums.** For functions `fⱼ` of class `Cᵏ`, with
-`Dⁱ fⱼ ∈ L²` for `i ≤ k`, and `h ≥ 0`, `‖∑ⱼ fⱼ‖_{k,h} ≤ ∑ⱼ ‖fⱼ‖_{k,h}`. -/
+/-- *The triangle inequality for finite sums.* For functions $`f_j` of class $`C^k`, with
+$`D^i f_j \in L^2` for $`i \le k`, and $`h \ge 0`, $`\|\sum_j f_j\|_{k,h} \le \sum_j \|f_j\|_{k,h}`.
+-/
 theorem semiclassicalSobolevNorm_sum_le {ι : Type*} (s : Finset ι) {k : ℕ} {f : ι → E → F}
     (hf : ∀ j ∈ s, ContDiff ℝ k (f j))
     (hfm : ∀ j ∈ s, ∀ i ≤ k, MemLp (iteratedFDeriv ℝ i (f j)) 2) {h : ℝ} (hh : 0 ≤ h) :
@@ -287,22 +302,22 @@ theorem semiclassicalSobolevNorm_sum_le {ι : Type*} (s : Finset ι) {k : ℕ} {
   exact mul_le_mul_of_nonneg_left (lpNorm_sum_le (fun j hj ↦ hfm j hj i hi) one_le_two)
     (pow_nonneg hh i)
 
-/-- **Translation invariance of the semiclassical norm.** `‖f (· - a)‖_{k,h} = ‖f‖_{k,h}`. -/
+/-- *Translation invariance of the semiclassical norm.* $`\|f (\cdot - a)\|_{k,h} = \|f\|_{k,h}`. -/
 @[simp]
 theorem semiclassicalSobolevNorm_comp_sub (k : ℕ) (h : ℝ) (f : E → F) (a : E) :
     semiclassicalSobolevNorm k h (fun x ↦ f (x - a)) = semiclassicalSobolevNorm k h f := by
   simp only [semiclassicalSobolevNorm, iteratedFDeriv_comp_sub', lpNorm_comp_sub_right]
 
-/-- Multiplying the semiclassical norm by `h^(n/2)` removes the volume normalization:
-`h^(n/2) ‖f‖_{k,h} = ∑_{i ≤ k} hⁱ ‖Dⁱ f‖₂`. -/
+/-- Multiplying the semiclassical norm by $`h^{n/2}` removes the volume normalization:
+$`h^{n/2} \|f\|_{k,h} = \sum_{i \le k} h^i \|D^i f\|_2`. -/
 theorem rpow_mul_semiclassicalSobolevNorm (k : ℕ) {h : ℝ} (hh : 0 < h) (f : E → F) :
     h ^ ((finrank ℝ E : ℝ) / 2) * semiclassicalSobolevNorm k h f =
       ∑ i ∈ Finset.range (k + 1), h ^ i * lpNorm (iteratedFDeriv ℝ i f) 2 volume := by
   rw [semiclassicalSobolevNorm, ← mul_assoc, ← Real.rpow_add hh]
   simp [neg_div]
 
-/-- **The semiclassical norm is the norm of the dilated function.** For `f` of class `Cᵏ` and
-`h > 0`, `‖f‖_{k,h} = ∑_{i ≤ k} ‖Dⁱ(f (h • ·))‖₂`. -/
+/-- *The semiclassical norm is the norm of the dilated function.* For {lean}`f` of class $`C^k` and
+$`h > 0`, $`\|f\|_{k,h} = \sum_{i \le k} \|D^i(f(h \cdot \cdot))\|_2`. -/
 theorem semiclassicalSobolevNorm_eq_comp_smul {k : ℕ} {f : E → F} (hf : ContDiff ℝ k f) {h : ℝ}
     (hh : 0 < h) :
     semiclassicalSobolevNorm k h f = semiclassicalSobolevNorm k 1 fun x ↦ f (h • x) := by
@@ -315,8 +330,9 @@ theorem semiclassicalSobolevNorm_eq_comp_smul {k : ℕ} {f : E → F} (hf : Cont
   simp only [ENNReal.toReal_ofNat]
   ring
 
-/-- **A profile placed at scale `h` has the unit-scale norm of the profile.** For `g` of class `Cᵏ`,
-`h > 0` and any centre `x`, `‖g (h⁻¹ • (· - x))‖_{k,h} = ‖g‖_{k,1}`. -/
+/-- *A profile placed at scale {lean}`h` has the unit-scale norm of the profile.* For {lean}`g` of
+class $`C^k`, $`h > 0` and any centre {lean}`x`,
+$`\|g (h^{-1} \cdot (\cdot - x))\|_{k,h} = \|g\|_{k,1}`. -/
 theorem semiclassicalSobolevNorm_comp_inv_smul_sub {k : ℕ} {g : E → F} (hg : ContDiff ℝ k g)
     {h : ℝ} (hh : 0 < h) (x : E) :
     semiclassicalSobolevNorm k h (fun y ↦ g (h⁻¹ • (y - x))) = semiclassicalSobolevNorm k 1 g := by
@@ -326,10 +342,10 @@ theorem semiclassicalSobolevNorm_comp_inv_smul_sub {k : ℕ} {g : E → F} (hg :
     rw [smul_sub, inv_smul_smul₀ hh.ne']
   rw [this, semiclassicalSobolevNorm_comp_sub]
 
-/-- **Composition with a fixed continuous linear map.** For `f` of class `Cᵏ` with
-square-integrable derivatives through order `k`, a continuous linear map `L` and `h ≥ 0`, the
-derivatives of `L ∘ f` through order `k` are square integrable and
-`‖L ∘ f‖_{k,h} ≤ ‖L‖ ‖f‖_{k,h}`. -/
+/-- *Composition with a fixed continuous linear map.* For {lean}`f` of class $`C^k` with
+square-integrable derivatives through order {lean}`k`, a continuous linear map {lean}`L` and
+$`h \ge 0`, the derivatives of $`L \circ f` through order {lean}`k` are square integrable and
+$`\|L \circ f\|_{k,h} \le \|L\| \|f\|_{k,h}`. -/
 theorem semiclassicalSobolevNorm_clm_comp_le {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     (L : F →L[ℝ] G) {k : ℕ} {f : E → F} (hf : ContDiff ℝ k f)
     (hfm : ∀ i ≤ k, MemLp (iteratedFDeriv ℝ i f) 2) {h : ℝ} (hh : 0 ≤ h) :
@@ -347,9 +363,9 @@ theorem semiclassicalSobolevNorm_clm_comp_le {G : Type*} [NormedAddCommGroup G] 
         mul_le_mul_of_nonneg_left hL (pow_nonneg hh i)
     _ = ‖L‖ * (h ^ i * lpNorm (iteratedFDeriv ℝ i f) 2 volume) := by ring
 
-/-- For `f` of class `Cᵏ` with square-integrable derivatives through order `k`, the dilated
-function `f (h • ·)`, `h ≠ 0`, is of class `Cᵏ` with square-integrable derivatives through
-order `k`. -/
+/-- For {lean}`f` of class $`C^k` with square-integrable derivatives through order {lean}`k`, the
+dilated function $`f (h \cdot \cdot)`, $`h \ne 0`, is of class $`C^k` with square-integrable
+derivatives through order {lean}`k`. -/
 private theorem contDiff_comp_smul_and_memLp {k : ℕ} {f : E → F} (hf : ContDiff ℝ k f)
     (hm : ∀ i ≤ k, MemLp (iteratedFDeriv ℝ i f) 2) {h : ℝ} (hh : h ≠ 0) :
     ContDiff ℝ k (fun x ↦ f (h • x)) ∧
@@ -357,10 +373,10 @@ private theorem contDiff_comp_smul_and_memLp {k : ℕ} {f : E → F} (hf : ContD
   ⟨hf.comp (contDiff_const_smul h), fun i hi ↦
     (hm i hi).iteratedFDeriv_comp_smul (hf.of_le (by exact_mod_cast hi)) hh⟩
 
-/-- **The Sobolev embedding, uniformly in the scale.** If `2k > dim E`, there is a constant `C ≥ 0`
-such that for every `h > 0` and every function `f` of class `Cᵏ` with square-integrable
-derivatives through order `k`, `‖f(x)‖ ≤ C ‖f‖_{k,h}` at every point. The function may take values
-in any real normed space `F`. -/
+/-- *The Sobolev embedding, uniformly in the scale.* If $`2k > \dim E`, there is a constant
+$`C \ge 0` such that for every $`h > 0` and every function $`f` of class $`C^k` with
+square-integrable derivatives through order {lean}`k`, $`\|f(x)\| \le C \|f\|_{k,h}` at every point.
+The function may take values in any real normed space {lean}`F`. -/
 theorem exists_norm_le_mul_semiclassicalSobolevNorm {k : ℕ} (hk : finrank ℝ E < 2 * k) :
     ∃ C, 0 ≤ C ∧ ∀ h : ℝ, 0 < h → ∀ f : E → F, ContDiff ℝ k f →
       (∀ i ≤ k, MemLp (iteratedFDeriv ℝ i f) 2) →
@@ -386,10 +402,10 @@ theorem exists_norm_le_mul_semiclassicalSobolevNorm {k : ℕ} (hk : finrank ℝ 
           (semiclassicalSobolevNorm_nonneg k hh.le f))) (le_max_right C 0)
     _ = max C 0 * semiclassicalSobolevNorm k h f := by rw [one_mul]
 
-/-- **The algebra estimate, uniformly in the scale.** If `2k > dim E`, there is a constant `C ≥ 0`
-such that for every `h > 0` and all functions `f` and `g` of class `Cᵏ` with square-integrable
-derivatives through order `k`, the derivatives of `f g` through order `k` are square integrable
-and `‖f g‖_{k,h} ≤ C ‖f‖_{k,h} ‖g‖_{k,h}`. -/
+/-- *The algebra estimate, uniformly in the scale.* If $`2k > \dim E`, there is a constant
+$`C \ge 0` such that for every $`h > 0` and all functions $`f` and $`g` of class $`C^k` with
+square-integrable derivatives through order {lean}`k`, the derivatives of $`f g` through order
+{lean}`k` are square integrable and $`\|f g\|_{k,h} \le C \|f\|_{k,h} \|g\|_{k,h}`. -/
 theorem exists_semiclassicalSobolevNorm_mul_le {k : ℕ} (hk : finrank ℝ E < 2 * k) :
     ∃ C, 0 ≤ C ∧ ∀ h : ℝ, 0 < h → ∀ f g : E → ℝ, ContDiff ℝ k f → ContDiff ℝ k g →
       (∀ i ≤ k, MemLp (iteratedFDeriv ℝ i f) 2) → (∀ i ≤ k, MemLp (iteratedFDeriv ℝ i g) 2) →
@@ -415,9 +431,9 @@ theorem exists_semiclassicalSobolevNorm_mul_le {k : ℕ} (hk : finrank ℝ E < 2
     (semiclassicalSobolevNorm_nonneg k zero_le_one _))
   simpa only [semiclassicalSobolevNorm_one] using (hC _ _ hf' hg' hfm' hgm').2
 
-/-- **A derivative costs one factor of the scale.** For `h ≥ 0`,
-`h ‖Df‖_{k,h} ≤ ‖f‖_{k+1,h}`: the operator `h D` is bounded, with norm at most one, from order
-`k + 1` to order `k`. -/
+/-- *A derivative costs one factor of the scale.* For $`h \ge 0`,
+$`h \|Df\|_{k,h} \le \|f\|_{k+1,h}`: the operator $`h D` is bounded, with norm at most one, from
+order $`k + 1` to order {lean}`k`. -/
 theorem mul_semiclassicalSobolevNorm_fderiv_le {k : ℕ} {f : E → F} {h : ℝ} (hh : 0 ≤ h) :
     h * semiclassicalSobolevNorm k h (fderiv ℝ f) ≤ semiclassicalSobolevNorm (k + 1) h f := by
   -- The derivatives of `Df` have the norms of the derivatives of `f` of one order higher: the
@@ -452,8 +468,8 @@ theorem mul_semiclassicalSobolevNorm_fderiv_le {k : ℕ} {f : E → F} {h : ℝ}
         refine mul_le_mul_of_nonneg_left (le_add_of_nonneg_right ?_) (Real.rpow_nonneg hh _)
         exact mul_nonneg (pow_nonneg hh 0) lpNorm_nonneg
 
-/-- **Comparison with the unscaled norm from above.** For `0 ≤ h ≤ 1`,
-`h^(n/2) ‖f‖_{k,h} ≤ ‖f‖_{k,1}`. -/
+/-- *Comparison with the unscaled norm from above.* For $`0 \le h \le 1`,
+$`h^{n/2} \|f\|_{k,h} \le \|f\|_{k,1}`. -/
 theorem rpow_mul_semiclassicalSobolevNorm_le_semiclassicalSobolevNorm_one (k : ℕ) {h : ℝ}
     (hh : 0 ≤ h) (hh₁ : h ≤ 1) (f : E → F) :
     h ^ ((finrank ℝ E : ℝ) / 2) * semiclassicalSobolevNorm k h f ≤
@@ -471,9 +487,9 @@ theorem rpow_mul_semiclassicalSobolevNorm_le_semiclassicalSobolevNorm_one (k : �
   · rw [Real.zero_rpow (by positivity), zero_mul, semiclassicalSobolevNorm_one]
     exact Finset.sum_nonneg fun i _ ↦ lpNorm_nonneg
 
-/-- **Comparison with the unscaled norm from below.** For `0 < h ≤ 1`,
-`hᵏ ‖f‖_{k,1} ≤ h^(n/2) ‖f‖_{k,h}`: the derivative of order `i ≤ k` loses at most `hᵏ⁻ⁱ ≤ 1`
-relative to the top order. -/
+/-- *Comparison with the unscaled norm from below.* For $`0 < h \le 1`,
+$`h^k \|f\|_{k,1} \le h^{n/2} \|f\|_{k,h}`: the derivative of order $`i \le k` loses at most
+$`h^{k-i} \le 1` relative to the top order. -/
 theorem pow_mul_semiclassicalSobolevNorm_one_le (k : ℕ) {h : ℝ} (hh : 0 < h) (hh₁ : h ≤ 1)
     (f : E → F) :
     h ^ k * semiclassicalSobolevNorm k 1 f ≤
@@ -484,7 +500,8 @@ theorem pow_mul_semiclassicalSobolevNorm_one_le (k : ℕ) {h : ℝ} (hh : 0 < h)
     (pow_le_pow_of_le_one hh.le hh₁ (Nat.lt_succ_iff.1 (Finset.mem_range.1 hi))) lpNorm_nonneg
 
 /-- The square of the semiclassical norm, with the volume normalization removed, is the square of
-the sum `∑_{i ≤ k} hⁱ ‖Dⁱ f‖₂`: `hⁿ ‖f‖_{k,h}² = (∑_{i ≤ k} hⁱ ‖Dⁱ f‖₂)²`. -/
+the sum $`\sum_{i \le k} h^i \|D^i f\|_2`:
+$`h^n \|f\|_{k,h}^2 = (\sum_{i \le k} h^i \|D^i f\|_2)^2`. -/
 theorem rpow_mul_semiclassicalSobolevNorm_sq (k : ℕ) {h : ℝ} (hh : 0 < h) (f : E → F) :
     h ^ (finrank ℝ E : ℝ) * semiclassicalSobolevNorm k h f ^ 2 =
       (∑ i ∈ Finset.range (k + 1), h ^ i * lpNorm (iteratedFDeriv ℝ i f) 2 volume) ^ 2 := by
@@ -493,8 +510,8 @@ theorem rpow_mul_semiclassicalSobolevNorm_sq (k : ℕ) {h : ℝ} (hh : 0 < h) (f
   rw [← Real.rpow_natCast (h ^ _) 2, ← Real.rpow_mul hh.le]
   norm_num
 
-/-- **The Hilbert sum below the semiclassical norm.** The sum of squares
-`∑_{i ≤ k} (hⁱ ‖Dⁱ f‖₂)²` is at most `hⁿ ‖f‖_{k,h}²`. -/
+/-- *The Hilbert sum below the semiclassical norm.* The sum of squares
+$`\sum_{i \le k} (h^i \|D^i f\|_2)^2` is at most $`h^n \|f\|_{k,h}^2`. -/
 theorem sum_sq_le_rpow_mul_semiclassicalSobolevNorm_sq (k : ℕ) {h : ℝ} (hh : 0 < h)
     (f : E → F) :
     ∑ i ∈ Finset.range (k + 1), (h ^ i * lpNorm (iteratedFDeriv ℝ i f) 2 volume) ^ 2 ≤
@@ -502,8 +519,8 @@ theorem sum_sq_le_rpow_mul_semiclassicalSobolevNorm_sq (k : ℕ) {h : ℝ} (hh :
   rw [rpow_mul_semiclassicalSobolevNorm_sq k hh]
   exact Finset.sum_sq_le_sq_sum_of_nonneg fun i _ ↦ mul_nonneg (pow_nonneg hh.le i) lpNorm_nonneg
 
-/-- **The Hilbert sum above the semiclassical norm.** `hⁿ ‖f‖_{k,h}²` is at most `k + 1` times
-the sum of squares `∑_{i ≤ k} (hⁱ ‖Dⁱ f‖₂)²`, by the Cauchy–Schwarz inequality. -/
+/-- *The Hilbert sum above the semiclassical norm.* $`h^n \|f\|_{k,h}^2` is at most $`k + 1` times
+the sum of squares $`\sum_{i \le k} (h^i \|D^i f\|_2)^2`, by the Cauchy–Schwarz inequality. -/
 theorem rpow_mul_semiclassicalSobolevNorm_sq_le (k : ℕ) {h : ℝ} (hh : 0 < h) (f : E → F) :
     h ^ (finrank ℝ E : ℝ) * semiclassicalSobolevNorm k h f ^ 2 ≤
       (k + 1) * ∑ i ∈ Finset.range (k + 1),
@@ -512,8 +529,9 @@ theorem rpow_mul_semiclassicalSobolevNorm_sq_le (k : ℕ) {h : ℝ} (hh : 0 < h)
   simpa using sq_sum_le_card_mul_sum_sq (s := Finset.range (k + 1))
     (f := fun i ↦ h ^ i * lpNorm (iteratedFDeriv ℝ i f) 2 volume)
 
-/-- **Square sums under a semiclassical bound.** If `‖φ‖_{k,h} ≤ C ‖u‖_{k,h}` and `h > 0`, then the
-square sum `∑_{j ≤ k} (hʲ ‖Dʲ φ‖₂)²` is at most `(k + 1) C²` times that of `u`. -/
+/-- *Square sums under a semiclassical bound.* If $`\|\varphi\|_{k,h} \le C \|u\|_{k,h}` and
+$`h > 0`, then the square sum $`\sum_{j \le k} (h^j \|D^j \varphi\|_2)^2` is at most $`(k + 1) C^2`
+times that of {lean}`u`. -/
 theorem sum_sq_le_mul_sum_sq_of_semiclassicalSobolevNorm_le {G : Type*} [NormedAddCommGroup G]
     [NormedSpace ℝ G] (k : ℕ) {h C : ℝ} (hh : 0 < h) {φ : E → G} {u : E → F}
     (hle : semiclassicalSobolevNorm k h φ ≤ C * semiclassicalSobolevNorm k h u) :
@@ -535,14 +553,15 @@ theorem sum_sq_le_mul_sum_sq_of_semiclassicalSobolevNorm_le {G : Type*} [NormedA
 
 /-! ### The squared norm and the scaled jet -/
 
-/-- The square of the semiclassical norm, `‖g‖²_{k,h} = h⁻ⁿ (∑_{i ≤ k} hⁱ ‖Dⁱ g‖₂)²`. -/
+/-- The square of the semiclassical norm,
+$`\|g\|^2_{k,h} = h^{-n} (\sum_{i \le k} h^i \|D^i g\|_2)^2`. -/
 theorem sq_semiclassicalSobolevNorm {k : ℕ} {h : ℝ} (hh : 0 ≤ h) (g : E → F) :
     semiclassicalSobolevNorm k h g ^ 2 = h ^ (-(finrank ℝ E : ℝ)) *
       (∑ i ∈ Finset.range (k + 1), h ^ i * lpNorm (iteratedFDeriv ℝ i g) 2 volume) ^ 2 := by
   rw [semiclassicalSobolevNorm_def, mul_pow, ← Real.rpow_natCast, ← Real.rpow_mul hh]
   norm_num
 
-/-- The square of a weighted `L²` norm of a derivative is the integral of the square of the
+/-- The square of a weighted $`L^2` norm of a derivative is the integral of the square of the
 weighted pointwise norm. -/
 private theorem sq_pow_mul_lpNorm_iteratedFDeriv {g : E → F} {i : ℕ}
     (hm : MemLp (iteratedFDeriv ℝ i g) 2) (h : ℝ) :
@@ -559,17 +578,17 @@ private theorem integrable_sq_pow_mul_norm_iteratedFDeriv {g : E → F} {i : ℕ
     Integrable fun y ↦ (h ^ i * ‖iteratedFDeriv ℝ i g y‖) ^ 2 :=
   (hm.norm.const_mul (h ^ i)).integrable_sq
 
-/-- The square of the scaled jet `y ↦ ∑_{i ≤ k} hⁱ ‖Dⁱ g y‖` of a function with square-integrable
-derivatives through order `k` is integrable. -/
+/-- The square of the scaled jet $`y \mapsto \sum_{i \le k} h^i \|D^i g y\|` of a function with
+square-integrable derivatives through order {lean}`k` is integrable. -/
 theorem integrable_sq_sum_pow_mul_norm_iteratedFDeriv {k : ℕ} {g : E → F}
     (hm : ∀ i ≤ k, MemLp (iteratedFDeriv ℝ i g) 2) (h : ℝ) :
     Integrable fun y ↦ (∑ i ∈ Finset.range (k + 1), h ^ i * ‖iteratedFDeriv ℝ i g y‖) ^ 2 :=
   (memLp_finsetSum _ fun i hi ↦
     ((hm i (Nat.lt_succ_iff.1 (Finset.mem_range.1 hi))).norm.const_mul (h ^ i))).integrable_sq
 
-/-- **The norm from the scaled jet.** For `g` with square-integrable derivatives through order `k`
-and `h ≥ 0`, the squared semiclassical norm is at most `k + 1` times `h⁻ⁿ` times the integral of
-the square of the scaled jet `y ↦ ∑_{i ≤ k} hⁱ ‖Dⁱ g y‖`. -/
+/-- *The norm from the scaled jet.* For {lean}`g` with square-integrable derivatives through order
+{lean}`k` and $`h \ge 0`, the squared semiclassical norm is at most $`k + 1` times $`h^{-n}` times
+the integral of the square of the scaled jet $`y \mapsto \sum_{i \le k} h^i \|D^i g y\|`. -/
 theorem sq_semiclassicalSobolevNorm_le_integral {k : ℕ} {h : ℝ} {g : E → F}
     (hm : ∀ i ≤ k, MemLp (iteratedFDeriv ℝ i g) 2) (hh : 0 ≤ h) :
     semiclassicalSobolevNorm k h g ^ 2 ≤ (k + 1) * (h ^ (-(finrank ℝ E : ℝ)) *
@@ -587,9 +606,10 @@ theorem sq_semiclassicalSobolevNorm_le_integral {k : ℕ} {h : ℝ} {g : E → F
     (integrable_sq_sum_pow_mul_norm_iteratedFDeriv hm h)
     fun y ↦ Finset.sum_sq_le_sq_sum_of_nonneg fun i _ ↦ by positivity
 
-/-- **The scaled jet from the norm.** For `g` with square-integrable derivatives through order `k`
-and `h ≥ 0`, `h⁻ⁿ` times the integral of the square of the scaled jet
-`y ↦ ∑_{i ≤ k} hⁱ ‖Dⁱ g y‖` is at most `k + 1` times the squared semiclassical norm. -/
+/-- *The scaled jet from the norm.* For {lean}`g` with square-integrable derivatives through order
+{lean}`k` and $`h \ge 0`, $`h^{-n}` times the integral of the square of the scaled jet
+$`y \mapsto \sum_{i \le k} h^i \|D^i g y\|` is at most $`k + 1` times the squared semiclassical
+norm. -/
 theorem integral_le_sq_semiclassicalSobolevNorm {k : ℕ} {h : ℝ} {g : E → F}
     (hm : ∀ i ≤ k, MemLp (iteratedFDeriv ℝ i g) 2) (hh : 0 ≤ h) :
     h ^ (-(finrank ℝ E : ℝ)) *
@@ -615,18 +635,19 @@ theorem integral_le_sq_semiclassicalSobolevNorm {k : ℕ} {h : ℝ} {g : E → F
 
 /-! ### The semiclassical norm over a set -/
 
-/-- The **semiclassical Sobolev norm over a set** `s` of order `k` at scale `h`,
-`‖f‖_{k,h,s} = h^(-n/2) ∑_{i ≤ k} hⁱ ‖Dⁱ f‖_{L²(s)}` with `n = dim E`: the semiclassical norm
-(`TauCeti.semiclassicalSobolevNorm`) with the `L²` norms of the derivatives taken over `s` only.
-It reads the derivatives of `f` at the points of `s` alone, so it measures a field that is
-controlled on `s`, such as a ball, and arbitrary elsewhere. Over `Set.univ` it is the
-semiclassical norm (`TauCeti.semiclassicalSobolevNormOn_univ`). -/
+/-- The *semiclassical Sobolev norm over a set* {lean}`s` of order {lean}`k` at scale {lean}`h`,
+$`\|f\|_{k,h,s} = h^{-n/2} \sum_{i \le k} h^i \|D^i f\|_{L^2(s)}` with $`n = \dim E`: the
+semiclassical norm ({name}`TauCeti.semiclassicalSobolevNorm`) with the $`L^2` norms of the
+derivatives taken over {lean}`s` only. It reads the derivatives of {lean}`f` at the points of
+{lean}`s` alone, so it measures a field that is controlled on {lean}`s`, such as a ball, and
+arbitrary elsewhere. Over {name}`Set.univ` it is the semiclassical norm
+({forward}`TauCeti.semiclassicalSobolevNormOn_univ`). -/
 def semiclassicalSobolevNormOn (k : ℕ) (h : ℝ) (s : Set E) (f : E → F) : ℝ :=
   h ^ (-(finrank ℝ E : ℝ) / 2) *
     ∑ i ∈ Finset.range (k + 1), h ^ i * lpNorm (iteratedFDeriv ℝ i f) 2 (volume.restrict s)
 
 /-- The defining formula of the semiclassical norm over a set,
-`‖f‖_{k,h,s} = h^(-n/2) ∑_{i ≤ k} hⁱ ‖Dⁱ f‖_{L²(s)}`. -/
+$`\|f\|_{k,h,s} = h^{-n/2} \sum_{i \le k} h^i \|D^i f\|_{L^2(s)}`. -/
 theorem semiclassicalSobolevNormOn_def (k : ℕ) (h : ℝ) (s : Set E) (f : E → F) :
     semiclassicalSobolevNormOn k h s f =
       h ^ (-(finrank ℝ E : ℝ) / 2) *
@@ -644,8 +665,8 @@ theorem semiclassicalSobolevNormOn_nonneg (k : ℕ) {h : ℝ} (hh : 0 ≤ h) (s 
   mul_nonneg (Real.rpow_nonneg hh _)
     (Finset.sum_nonneg fun i _ ↦ mul_nonneg (pow_nonneg hh i) lpNorm_nonneg)
 
-/-- **The semiclassical norm over a set increases with the set.** For `h ≥ 0`, `s ⊆ t` and
-`Dⁱ f ∈ L²(t)` for `i ≤ k`, `‖f‖_{k,h,s} ≤ ‖f‖_{k,h,t}`. -/
+/-- *The semiclassical norm over a set increases with the set.* For $`h \ge 0`, $`s \subseteq t` and
+$`D^i f \in L^2(t)` for $`i \le k`, $`\|f\|_{k,h,s} \le \|f\|_{k,h,t}`. -/
 theorem semiclassicalSobolevNormOn_mono_set {k : ℕ} {h : ℝ} (hh : 0 ≤ h) {s t : Set E}
     (hst : s ⊆ t) {f : E → F} (hf : ∀ i ≤ k, MemLp (iteratedFDeriv ℝ i f) 2 (volume.restrict t)) :
     semiclassicalSobolevNormOn k h s f ≤ semiclassicalSobolevNormOn k h t f :=
@@ -653,8 +674,8 @@ theorem semiclassicalSobolevNormOn_mono_set {k : ℕ} {h : ℝ} (hh : 0 ≤ h) {
     (lpNorm_mono_measure (hf i (Nat.lt_succ_iff.1 (Finset.mem_range.1 hi)))
       (Measure.restrict_mono_set volume hst)) (pow_nonneg hh i)) (Real.rpow_nonneg hh _)
 
-/-- The semiclassical norm over a set is at most the semiclassical norm, for `h ≥ 0` and
-`Dⁱ f ∈ L²` for `i ≤ k`. -/
+/-- The semiclassical norm over a set is at most the semiclassical norm, for $`h \ge 0` and
+$`D^i f \in L^2` for $`i \le k`. -/
 theorem semiclassicalSobolevNormOn_le_semiclassicalSobolevNorm {k : ℕ} {h : ℝ} (hh : 0 ≤ h)
     (s : Set E) {f : E → F} (hf : ∀ i ≤ k, MemLp (iteratedFDeriv ℝ i f) 2) :
     semiclassicalSobolevNormOn k h s f ≤ semiclassicalSobolevNorm k h f := by
@@ -662,8 +683,9 @@ theorem semiclassicalSobolevNormOn_le_semiclassicalSobolevNorm {k : ℕ} {h : �
     (by simpa only [Measure.restrict_univ] using hf)
 
 open Filter Topology in
-/-- **The tail of the semiclassical norm.** If `Dⁱ f ∈ L²` for `i ≤ k`, the semiclassical norm of
-`f` outside the ball of radius `r` about `x` tends to zero as `r → ∞`, at every scale `h`. -/
+/-- *The tail of the semiclassical norm.* If $`D^i f \in L^2` for $`i \le k`, the semiclassical norm
+of {lean}`f` outside the ball of radius $`r` about {lean}`x` tends to zero as $`r \to \infty`, at
+every scale {lean}`h`. -/
 theorem tendsto_semiclassicalSobolevNormOn_compl_ball {k : ℕ} (h : ℝ) {f : E → F}
     (hf : ∀ i ≤ k, MemLp (iteratedFDeriv ℝ i f) 2) (x : E) :
     Tendsto (fun r ↦ semiclassicalSobolevNormOn k h (Metric.ball x r)ᶜ f) atTop (𝓝 0) := by
@@ -677,16 +699,16 @@ theorem tendsto_semiclassicalSobolevNormOn_compl_ball {k : ℕ} (h : ℝ) {f : E
   simpa [semiclassicalSobolevNormOn] using
     (tendsto_finsetSum _ key).const_mul (h ^ (-(finrank ℝ E : ℝ) / 2))
 
-/-! ### Multipliers with semiclassical `Cᵏ` bounds -/
+/-! ### Multipliers with semiclassical $`C^k` bounds -/
 
 section Multiplier
 
 variable {k : ℕ} {h B : ℝ}
 
-/-- If `Dⁿ φ` vanishes off a null measurable set `s` for `n ≤ k`, the pointwise bound
-`hⁿ ‖Dⁿ φ‖ ≤ 2ᵏ B ∑_{j ≤ k} hʲ ‖Dʲ u‖` holds for `n ≤ k`, and `Dʲ u ∈ L²(s)` for `j ≤ k`, then the
-derivatives of `φ` through order `k` are square integrable and
-`‖φ‖_{k,h} ≤ (k + 1) 2ᵏ B ‖u‖_{k,h,s}`. -/
+/-- If $`D^n \varphi` vanishes off a null measurable set {lean}`s` for $`n \le k`, the pointwise
+bound $`h^n \|D^n \varphi\| \le 2^k B \sum_{j \le k} h^j \|D^j u\|` holds for $`n \le k`, and
+$`D^j u \in L^2(s)` for $`j \le k`, then the derivatives of {lean}`φ` through order {lean}`k` are
+square integrable and $`\|\varphi\|_{k,h} \le (k + 1) 2^k B \|u\|_{k,h,s}`. -/
 private theorem memLp_and_semiclassicalSobolevNorm_le_of_le_on {G G' : Type*}
     [NormedAddCommGroup G] [NormedSpace ℝ G] [NormedAddCommGroup G'] [NormedSpace ℝ G']
     {u : E → G} {φ : E → G'} {s : Set E} (hs : NullMeasurableSet s) (hφ : ContDiff ℝ k φ)
@@ -747,9 +769,9 @@ private theorem memLp_and_semiclassicalSobolevNorm_le_of_le_on {G G' : Type*}
         push_cast
         ring
 
-/-- If the pointwise bound `hⁿ ‖Dⁿ φ‖ ≤ 2ᵏ B ∑_{j ≤ k} hʲ ‖Dʲ u‖` holds for `n ≤ k` and
-`Dʲ u ∈ L²` for `j ≤ k`, then the derivatives of `φ` through order `k` are square integrable
-and `‖φ‖_{k,h} ≤ (k + 1) 2ᵏ B ‖u‖_{k,h}`. -/
+/-- If the pointwise bound $`h^n \|D^n \varphi\| \le 2^k B \sum_{j \le k} h^j \|D^j u\|` holds for
+$`n \le k` and $`D^j u \in L^2` for $`j \le k`, then the derivatives of {lean}`φ` through order
+{lean}`k` are square integrable and $`\|\varphi\|_{k,h} \le (k + 1) 2^k B \|u\|_{k,h}`. -/
 private theorem memLp_and_semiclassicalSobolevNorm_le_of_le {G G' : Type*} [NormedAddCommGroup G]
     [NormedSpace ℝ G] [NormedAddCommGroup G'] [NormedSpace ℝ G'] {u : E → G} {φ : E → G'}
     (hφ : ContDiff ℝ k φ) (hum : ∀ i ≤ k, MemLp (iteratedFDeriv ℝ i u) 2) (hh : 0 < h)
@@ -765,14 +787,16 @@ private theorem memLp_and_semiclassicalSobolevNorm_le_of_le {G G' : Type*} [Norm
 variable {𝕜 : Type*} [NormedField 𝕜] [NormedAlgebra ℝ 𝕜] [NormedSpace 𝕜 F] [IsScalarTower ℝ 𝕜 F]
   {g : E → 𝕜} {f : E → F}
 
-/-- **Multipliers supported in a set.** Let `g` be a scalar function of class `Cᵏ` with
-`hⁱ ‖Dⁱ g‖ ≤ B` everywhere for `i ≤ k`, whose topological support lies in a null measurable set `s`,
-such as a cutoff equal to zero off a ball. For `h > 0` and `f` of class `Cᵏ` with `Dⁱ f ∈ L²(s)`
-for `i ≤ k`, the derivatives of `g • f` through order `k` are square integrable and
+/-- *Multipliers supported in a set.* Let {lean}`g` be a scalar function of class $`C^k` with
+$`h^i \|D^i g\| \le B` everywhere for $`i \le k`, whose topological support lies in a null
+measurable set {lean}`s`, such as a cutoff equal to zero off a ball. For $`h > 0` and {lean}`f` of
+class $`C^k` with $`D^i f \in L^2(s)` for $`i \le k`, the derivatives of $`g \cdot f` through order
+{lean}`k` are square integrable and
 
-`‖g • f‖_{k,h} ≤ (k + 1) 2ᵏ B ‖f‖_{k,h,s}`.
+$`\|g \cdot f\|_{k,h} \le (k + 1) 2^k B \|f\|_{k,h,s}`.
 
-Only the derivatives of `f` on `s` enter: `f` need not be square integrable off `s`. -/
+Only the derivatives of {lean}`f` on {lean}`s` enter: {lean}`f` need not be square integrable off
+{lean}`s`. -/
 theorem semiclassicalSobolevNorm_smul_le_of_le_left_of_tsupport_subset {s : Set E}
     (hs : NullMeasurableSet s) (hgs : tsupport g ⊆ s) (hg : ContDiff ℝ k g) (hf : ContDiff ℝ k f)
     (hfm : ∀ i ≤ k, MemLp (iteratedFDeriv ℝ i f) 2 (volume.restrict s)) (hh : 0 < h)
@@ -786,14 +810,16 @@ theorem semiclassicalSobolevNorm_smul_le_of_le_left_of_tsupport_subset {s : Set 
       hx (hgs (tsupport_smul_subset_left g f (support_iteratedFDeriv_subset n hx'))))
     fun _n hn ↦ hg.pow_mul_norm_iteratedFDeriv_smul_le_of_le_left hf hh.le hB hn
 
-/-- **Multipliers with semiclassical `Cᵏ` bounds.** Let `g` be a scalar function of class `Cᵏ`
-with `hⁱ ‖Dⁱ g‖ ≤ B` everywhere for `i ≤ k`, such as a gauge transformation or a cutoff varying on
-the scale `h`. For `h > 0` and `f` of class `Cᵏ` with square-integrable derivatives through
-order `k`, the derivatives of `g • f` through order `k` are square integrable and
+/-- *Multipliers with semiclassical $`C^k` bounds.* Let {lean}`g` be a scalar function of class
+$`C^k` with $`h^i \|D^i g\| \le B` everywhere for $`i \le k`, such as a gauge transformation or a
+cutoff varying on the scale {lean}`h`. For $`h > 0` and {lean}`f` of class $`C^k` with
+square-integrable derivatives through order {lean}`k`, the derivatives of $`g \cdot f` through order
+{lean}`k` are square integrable and
 
-`‖g • f‖_{k,h} ≤ (k + 1) 2ᵏ B ‖f‖_{k,h}`.
+$`\|g \cdot f\|_{k,h} \le (k + 1) 2^k B \|f\|_{k,h}`.
 
-The constant depends only on `k` and `B`, not on `h`, the dimension or the target. -/
+The constant depends only on {lean}`k` and {lean}`B`, not on {lean}`h`, the dimension or the target.
+-/
 theorem semiclassicalSobolevNorm_smul_le_of_le_left (hg : ContDiff ℝ k g) (hf : ContDiff ℝ k f)
     (hfm : ∀ i ≤ k, MemLp (iteratedFDeriv ℝ i f) 2) (hh : 0 < h)
     (hB : ∀ i ≤ k, ∀ x, h ^ i * ‖iteratedFDeriv ℝ i g x‖ ≤ B) :
@@ -803,10 +829,11 @@ theorem semiclassicalSobolevNorm_smul_le_of_le_left (hg : ContDiff ℝ k g) (hf 
   simpa using semiclassicalSobolevNorm_smul_le_of_le_left_of_tsupport_subset nullMeasurableSet_univ
     (Set.subset_univ _) hg hf (by simpa only [Measure.restrict_univ] using hfm) hh hB
 
-/-- **Multiplication by a function with semiclassical `Cᵏ` bounds.** Let `f` be of class `Cᵏ` with
-`hⁱ ‖Dⁱ f‖ ≤ B` everywhere for `i ≤ k`. For `h > 0` and a scalar function `g` of class `Cᵏ` with
-square-integrable derivatives through order `k`, the derivatives of `g • f` through order `k` are
-square integrable and `‖g • f‖_{k,h} ≤ (k + 1) 2ᵏ B ‖g‖_{k,h}`. -/
+/-- *Multiplication by a function with semiclassical $`C^k` bounds.* Let {lean}`f` be of class
+$`C^k` with $`h^i \|D^i f\| \le B` everywhere for $`i \le k`. For $`h > 0` and a scalar function
+{lean}`g` of class $`C^k` with square-integrable derivatives through order {lean}`k`, the
+derivatives of $`g \cdot f` through order {lean}`k` are square integrable and
+$`\|g \cdot f\|_{k,h} \le (k + 1) 2^k B \|g\|_{k,h}`. -/
 theorem semiclassicalSobolevNorm_smul_le_of_le_right (hg : ContDiff ℝ k g) (hf : ContDiff ℝ k f)
     (hgm : ∀ i ≤ k, MemLp (iteratedFDeriv ℝ i g) 2) (hh : 0 < h)
     (hB : ∀ i ≤ k, ∀ x, h ^ i * ‖iteratedFDeriv ℝ i f x‖ ≤ B) :
@@ -817,15 +844,16 @@ theorem semiclassicalSobolevNorm_smul_le_of_le_right (hg : ContDiff ℝ k g) (hf
     (nonneg_of_forall_pow_mul_norm_iteratedFDeriv_le hB 0)
     fun _n hn ↦ hg.pow_mul_norm_iteratedFDeriv_smul_le_of_le_right hf hh.le hB hn
 
-/-- **Operator-valued multipliers with semiclassical `Cᵏ` bounds.** Let `A : E → F →L[ℝ] G` be of
-class `Cᵏ` with `hⁱ ‖Dⁱ A‖ ≤ B` everywhere for `i ≤ k`, such as a change of frame of a vector
-bundle varying on the scale `h`. For `h > 0` and `f` of class `Cᵏ` with square-integrable
-derivatives through order `k`, the derivatives of `y ↦ A y (f y)` through order `k` are square
-integrable and
+/-- *Operator-valued multipliers with semiclassical $`C^k` bounds.* Let {lean}`A : E → F →L[ℝ] G` be
+of class $`C^k` with $`h^i \|D^i A\| \le B` everywhere for $`i \le k`, such as a change of frame of
+a vector bundle varying on the scale {lean}`h`. For $`h > 0` and {lean}`f` of class $`C^k` with
+square-integrable derivatives through order {lean}`k`, the derivatives of $`y \mapsto A(y)(f(y))`
+through order {lean}`k` are square integrable and
 
-`‖A f‖_{k,h} ≤ (k + 1) 2ᵏ B ‖f‖_{k,h}`.
+$`\|A f\|_{k,h} \le (k + 1) 2^k B \|f\|_{k,h}`.
 
-The constant depends only on `k` and `B`, not on `h`, the dimension or the spaces. -/
+The constant depends only on {lean}`k` and {lean}`B`, not on {lean}`h`, the dimension or the spaces.
+-/
 theorem semiclassicalSobolevNorm_clm_apply_le_of_le_left {G : Type*} [NormedAddCommGroup G]
     [NormedSpace ℝ G] {A : E → F →L[ℝ] G} {f : E → F} (hA : ContDiff ℝ k A)
     (hf : ContDiff ℝ k f) (hfm : ∀ i ≤ k, MemLp (iteratedFDeriv ℝ i f) 2) (hh : 0 < h)
@@ -837,16 +865,17 @@ theorem semiclassicalSobolevNorm_clm_apply_le_of_le_left {G : Type*} [NormedAddC
     (nonneg_of_forall_pow_mul_norm_iteratedFDeriv_le hB 0)
     fun _n hn ↦ hA.pow_mul_norm_iteratedFDeriv_clm_apply_le_of_le_left hf hh.le hB hn
 
-/-- **Bilinear products with one factor under semiclassical `Cᵏ` bounds.** Let
-`L : F' →L[ℝ] F →L[ℝ] G` be a continuous bilinear map and `g : E → F'` of class `Cᵏ` with
-`hⁱ ‖Dⁱ g‖ ≤ B` everywhere for `i ≤ k`, such as a background field varying on the scale `h`. For
-`h > 0` and `f` of class `Cᵏ` with square-integrable derivatives through order `k`, the
-derivatives of `y ↦ L (g y) (f y)` through order `k` are square integrable and
+/-- *Bilinear products with one factor under semiclassical $`C^k` bounds.* Let
+{lean}`L : F' →L[ℝ] F →L[ℝ] G` be a continuous bilinear map and $`g : E \to F'` of class $`C^k` with
+$`h^i \|D^i g\| \le B` everywhere for $`i \le k`, such as a background field varying on the scale
+{lean}`h`. For $`h > 0` and {lean}`f` of class $`C^k` with square-integrable derivatives through
+order {lean}`k`, the derivatives of {lean}`fun y ↦ L (g y) (f y)` through order {lean}`k` are square
+integrable and
 
-`‖L (g, f)‖_{k,h} ≤ (k + 1) 2ᵏ ‖L‖ B ‖f‖_{k,h}`.
+$`\|L (g, f)\|_{k,h} \le (k + 1) 2^k \|L\| B \|f\|_{k,h}`.
 
-This is `TauCeti.semiclassicalSobolevNorm_clm_apply_le_of_le_left` for the multiplier
-`y ↦ L (g y)`. -/
+This is {name}`TauCeti.semiclassicalSobolevNorm_clm_apply_le_of_le_left` for the multiplier
+{lean}`fun y ↦ L (g y)`. -/
 theorem semiclassicalSobolevNorm_clm_apply_apply_le_of_le_left {F' G : Type*}
     [NormedAddCommGroup F'] [NormedSpace ℝ F'] [NormedAddCommGroup G] [NormedSpace ℝ G]
     (L : F' →L[ℝ] F →L[ℝ] G) {g : E → F'} {f : E → F} (hg : ContDiff ℝ k g)
@@ -865,9 +894,9 @@ theorem semiclassicalSobolevNorm_clm_apply_apply_le_of_le_left {F' G : Type*}
         _ = ‖L‖ * (h ^ i * ‖iteratedFDeriv ℝ i g x‖) := by ring
         _ ≤ ‖L‖ * B := mul_le_mul_of_nonneg_left (hB i hi x) (norm_nonneg L)
 
-/-- `TauCeti.semiclassicalSobolevNorm_clm_apply_apply_le_of_le_left` with the constant
-`(k + 1) 2ᵏ ‖L‖` hidden, uniformly in the scale `h`, the bound `B` and the two factors, together
-with the regularity of the product: `‖L (g, f)‖_{k,h} ≤ C B ‖f‖_{k,h}`. -/
+/-- {name}`TauCeti.semiclassicalSobolevNorm_clm_apply_apply_le_of_le_left` with the constant
+$`(k + 1) 2^k \|L\|` hidden, uniformly in the scale $`h`, the bound $`B` and the two factors,
+together with the regularity of the product: $`\|L (g, f)\|_{k,h} \le C B \|f\|_{k,h}`. -/
 theorem exists_semiclassicalSobolevNorm_clm_apply_apply_le_of_le_left {F' G : Type*}
     [NormedAddCommGroup F'] [NormedSpace ℝ F'] [NormedAddCommGroup G] [NormedSpace ℝ G]
     (L : F' →L[ℝ] F →L[ℝ] G) (k : ℕ) :
@@ -888,15 +917,16 @@ end Multiplier
 
 section Bilinear
 
-/-- **First-order operators with constant coefficients.** For a continuous linear map
-`T : (E →L[ℝ] F) →L[ℝ] G`, such as a divergence, an exterior derivative or a Dirac operator with
-constant symbol, `f` of class `Cᵏ⁺¹` with square-integrable derivatives through order `k + 1` and
-`h ≥ 0`, the derivatives of `y ↦ T (D f y)` through order `k` are square integrable and
+/-- *First-order operators with constant coefficients.* For a continuous linear map
+{lean}`T : (E →L[ℝ] F) →L[ℝ] G`, such as a divergence, an exterior derivative or a Dirac operator
+with constant symbol, {lean}`f` of class $`C^{k+1}` with square-integrable derivatives through order
+$`k + 1` and $`h \ge 0`, the derivatives of $`y \mapsto T(D f(y))` through order {lean}`k` are
+square integrable and
 
-`h ‖T ∘ Df‖_{k,h} ≤ ‖T‖ ‖f‖_{k+1,h}`:
+$`h \|T \circ Df\|_{k,h} \le \|T\| \|f\|_{k+1,h}`:
 
-the operator `h T D` is bounded from order `k + 1` to order `k`, uniformly in `h`
-(`TauCeti.mul_semiclassicalSobolevNorm_fderiv_le`). -/
+the operator $`h T D` is bounded from order $`k + 1` to order {lean}`k`, uniformly in {lean}`h`
+({name}`TauCeti.mul_semiclassicalSobolevNorm_fderiv_le`). -/
 theorem mul_semiclassicalSobolevNorm_clm_comp_fderiv_le {G : Type*} [NormedAddCommGroup G]
     [NormedSpace ℝ G] (T : (E →L[ℝ] F) →L[ℝ] G) {k : ℕ} {f : E → F} (hf : ContDiff ℝ (k + 1) f)
     (hfm : ∀ i ≤ k + 1, MemLp (iteratedFDeriv ℝ i f) 2) {h : ℝ} (hh : 0 ≤ h) :
@@ -913,9 +943,9 @@ theorem mul_semiclassicalSobolevNorm_clm_comp_fderiv_le {G : Type*} [NormedAddCo
     _ ≤ ‖T‖ * semiclassicalSobolevNorm (k + 1) h f :=
         mul_le_mul_of_nonneg_left (mul_semiclassicalSobolevNorm_fderiv_le hh) (norm_nonneg T)
 
-/-- `TauCeti.mul_semiclassicalSobolevNorm_clm_comp_fderiv_le` with the constant `‖T‖` hidden,
-uniformly in the scale `h` and the field, together with the regularity of `y ↦ T (D f y)`:
-`h ‖T ∘ Df‖_{k,h} ≤ C ‖f‖_{k+1,h}`. -/
+/-- {name}`TauCeti.mul_semiclassicalSobolevNorm_clm_comp_fderiv_le` with the constant $`\|T\|`
+hidden, uniformly in the scale $`h` and the field, together with the regularity of
+$`y \mapsto T(D f(y))`: $`h \|T \circ Df\|_{k,h} \le C \|f\|_{k+1,h}`. -/
 theorem exists_mul_semiclassicalSobolevNorm_clm_comp_fderiv_le {G : Type*} [NormedAddCommGroup G]
     [NormedSpace ℝ G] (T : (E →L[ℝ] F) →L[ℝ] G) (k : ℕ) :
     ∃ C, 0 ≤ C ∧ ∀ h : ℝ, 0 ≤ h → ∀ f : E → F, ContDiff ℝ (k + 1) f →
@@ -928,18 +958,19 @@ theorem exists_mul_semiclassicalSobolevNorm_clm_comp_fderiv_le {G : Type*} [Norm
     have hT := mul_semiclassicalSobolevNorm_clm_comp_fderiv_le T hf hfm hh
     ⟨T.contDiff.comp (hf.fderiv_right le_rfl), hT.1, hT.2⟩⟩
 
-/-- **A weighted first-order operator plus a multiplication.** Let `T : (E →L[ℝ] F) →L[ℝ] G` be a
-first-order operator with constant coefficients and `L : F' →L[ℝ] F'' →L[ℝ] G` a continuous
-bilinear map. There is `C ≥ 0` such that for `h > 0`, `f` of class `Cᵏ⁺¹` with square-integrable
-derivatives through order `k + 1`, `g` of class `Cᵏ` with `hⁱ ‖Dⁱ g‖ ≤ B` everywhere for `i ≤ k`,
-and `u` of class `Cᵏ` with square-integrable derivatives through order `k`, the field
-`h² T (D f) + L (g, u)` is of class `Cᵏ` with square-integrable derivatives through order `k` and
+/-- *A weighted first-order operator plus a multiplication.* Let {lean}`T : (E →L[ℝ] F) →L[ℝ] G` be
+a first-order operator with constant coefficients and {lean}`L : F' →L[ℝ] F'' →L[ℝ] G` a continuous
+bilinear map. There is $`C \ge 0` such that for $`h > 0`, $`f` of class $`C^{k+1}` with
+square-integrable derivatives through order $`k + 1`, $`g` of class $`C^k` with
+$`h^i \|D^i g\| \le B` everywhere for $`i \le k`, and $`u` of class $`C^k` with square-integrable
+derivatives through order {lean}`k`, the field $`h^2 T(D f) + L(g, u)` is of class $`C^k` with
+square-integrable derivatives through order {lean}`k` and
 
-`‖h² T (D f) + L (g, u)‖_{k,h} ≤ C (h ‖f‖_{k+1,h} + ‖u‖_{k,h})`.
+$`\|h^2 T (D f) + L (g, u)\|_{k,h} \le C (h \|f\|_{k+1,h} + \|u\|_{k,h})`.
 
-The weight `h²` absorbs the factor `h⁻¹` that the derivative costs
-(`TauCeti.mul_semiclassicalSobolevNorm_clm_comp_fderiv_le`), and the multiplication is bounded by
-`TauCeti.semiclassicalSobolevNorm_clm_apply_apply_le_of_le_left`. -/
+The weight $`h^2` absorbs the factor $`h^{-1}` that the derivative costs
+({name}`TauCeti.mul_semiclassicalSobolevNorm_clm_comp_fderiv_le`), and the multiplication is bounded
+by {name}`TauCeti.semiclassicalSobolevNorm_clm_apply_apply_le_of_le_left`. -/
 theorem exists_semiclassicalSobolevNorm_sq_smul_clm_comp_fderiv_add_clm_apply_apply_le
     {F' F'' G : Type*} [NormedAddCommGroup F'] [NormedSpace ℝ F'] [NormedAddCommGroup F'']
     [NormedSpace ℝ F''] [NormedAddCommGroup G] [NormedSpace ℝ G] (T : (E →L[ℝ] F) →L[ℝ] G)
@@ -977,10 +1008,10 @@ theorem exists_semiclassicalSobolevNorm_sq_smul_clm_comp_fderiv_add_clm_apply_ap
         have := mul_nonneg (mul_nonneg hC₂ hB) hf0
         linarith
 
-/-- **Fields with values in a submodule.** For a field `f` with values in a submodule `p` of `F`,
-of class `Cᵏ` with square-integrable derivatives through order `k`, and `h ≥ 0`, the field read in
-`F` is of class `Cᵏ` with square-integrable derivatives through order `k` and has at most the
-semiclassical norm of `f`. -/
+/-- *Fields with values in a submodule.* For a field {lean}`f` with values in a submodule {lean}`p`
+of {lean}`F`, of class $`C^k` with square-integrable derivatives through order {lean}`k`, and
+$`h \ge 0`, the field read in {lean}`F` is of class $`C^k` with square-integrable derivatives
+through order {lean}`k` and has at most the semiclassical norm of {lean}`f`. -/
 theorem semiclassicalSobolevNorm_coe_le {𝕜 : Type*} [NontriviallyNormedField 𝕜]
     [NormedAlgebra ℝ 𝕜] [NormedSpace 𝕜 F] [IsScalarTower ℝ 𝕜 F] {p : Submodule 𝕜 F} {k : ℕ}
     {h : ℝ} {f : E → p} (hf : ContDiff ℝ k f) (hfm : ∀ i ≤ k, MemLp (iteratedFDeriv ℝ i f) 2)
@@ -994,9 +1025,10 @@ theorem semiclassicalSobolevNorm_coe_le {𝕜 : Type*} [NontriviallyNormedField 
   exact ⟨S.contDiff.comp hf, hm, hle.trans (mul_le_of_le_one_left
     (semiclassicalSobolevNorm_nonneg k hh f) hS)⟩
 
-/-- **Pairing two fields.** For `f` and `g` of class `Cᵏ` with square-integrable derivatives
-through order `k` and `h ≥ 0`, the derivatives of `y ↦ (f y, g y)` through order `k` are square
-integrable and `‖(f, g)‖_{k,h} ≤ ‖f‖_{k,h} + ‖g‖_{k,h}`. -/
+/-- *Pairing two fields.* For {lean}`f` and {lean}`g` of class $`C^k` with square-integrable
+derivatives through order {lean}`k` and $`h \ge 0`, the derivatives of $`y \mapsto (f y, g y)`
+through order {lean}`k` are square integrable and $`\|(f, g)\|_{k,h} \le \|f\|_{k,h} + \|g\|_{k,h}`.
+-/
 theorem semiclassicalSobolevNorm_prodMk_le {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     {k : ℕ} {h : ℝ} {f : E → F} {g : E → G} (hf : ContDiff ℝ k f) (hg : ContDiff ℝ k g)
     (hfm : ∀ i ≤ k, MemLp (iteratedFDeriv ℝ i f) 2) (hgm : ∀ i ≤ k, MemLp (iteratedFDeriv ℝ i g) 2)
@@ -1020,10 +1052,10 @@ theorem semiclassicalSobolevNorm_prodMk_le {G : Type*} [NormedAddCommGroup G] [N
   rw [hfun]
   exact ⟨hm, hle⟩
 
-/-- One term of the expansion of a bilinear product in bases: if the scalar algebra estimate
-holds with the constant `C₀`, then `y ↦ (a (f y) b (g y)) • w` for fixed linear functionals `a`
-and `b` and a fixed vector `w` satisfies
-`‖(a f) (b g) • w‖_{k,h} ≤ ‖w‖ C₀ ‖a‖ ‖f‖_{k,h} ‖b‖ ‖g‖_{k,h}`. -/
+/-- One term of the expansion of a bilinear product in bases: if the scalar algebra estimate holds
+with the constant {lean}`C₀`, then $`y \mapsto (a(f(y)) \, b(g(y))) \cdot w` for fixed linear
+functionals {lean}`a` and {lean}`b` and a fixed vector {lean}`w` satisfies
+$`\|(a f) (b g) \cdot w\|_{k,h} \le \|w\| C_0 \|a\| \|f\|_{k,h} \|b\| \|g\|_{k,h}`. -/
 private theorem term_semiclassicalSobolevNorm_le {G H : Type*} [NormedAddCommGroup G]
     [NormedSpace ℝ G] [NormedAddCommGroup H] [NormedSpace ℝ H] {k : ℕ} {C₀ : ℝ} (hC₀ : 0 ≤ C₀)
     (hmul : ∀ h : ℝ, 0 < h → ∀ f g : E → ℝ, ContDiff ℝ k f → ContDiff ℝ k g →
@@ -1054,17 +1086,19 @@ private theorem term_semiclassicalSobolevNorm_le {G H : Type*} [NormedAddCommGro
   exact mul_le_mul_of_nonneg_left (hφ.trans (mul_le_mul (mul_le_mul_of_nonneg_left hf'.2 hC₀)
     hg'.2 hgc₀ (mul_nonneg hC₀ (mul_nonneg (norm_nonneg _) hf₀)))) (norm_nonneg w)
 
-/-- **The algebra estimate for bilinear products, uniformly in the scale.** Let `F` and `G` be
-finite-dimensional. If `2k > dim E`, there is a constant `C ≥ 0` such that for every `h > 0`,
-every continuous bilinear map `L : F →L[ℝ] G →L[ℝ] H` and all functions `f : E → F` and
-`g : E → G` of class `Cᵏ` with square-integrable derivatives through order `k`, the derivatives
-of `x ↦ L (f x) (g x)` through order `k` are square integrable and
+/-- *The algebra estimate for bilinear products, uniformly in the scale.* Let {lean}`F` and
+{lean}`G` be finite-dimensional. If $`2k > \dim E`, there is a constant $`C \ge 0` such that for
+every $`h > 0`, every continuous bilinear map $`L` in {lean}`F →L[ℝ] G →L[ℝ] H` and all functions
+$`f : E \to F` and $`g : E \to G` of class $`C^k` with square-integrable derivatives through order
+{lean}`k`, the derivatives of $`x \mapsto L(f(x))(g(x))` through order {lean}`k` are square
+integrable and
 
-`‖L (f, g)‖_{k,h} ≤ C ‖L‖ ‖f‖_{k,h} ‖g‖_{k,h}`.
+$`\|L (f, g)\|_{k,h} \le C \|L\| \|f\|_{k,h} \|g\|_{k,h}`.
 
-This is the form in which quadratic nonlinearities, such as Clifford multiplication of a spinor
-by a connection form or the quadratic map of a spinor, are controlled at the microscopic scale.
-The constant depends on `E`, `F`, `G` and `k`, but not on `h`, `L`, `f` or `g`. -/
+This is the form in which quadratic nonlinearities, such as Clifford multiplication of a spinor by a
+connection form or the quadratic map of a spinor, are controlled at the microscopic scale. The
+constant depends on {lean}`E`, {lean}`F`, {lean}`G` and {lean}`k`, but not on $`h`, $`L`, $`f` or
+$`g`. -/
 theorem exists_semiclassicalSobolevNorm_bilinear_le {k : ℕ} (hk : finrank ℝ E < 2 * k)
     (G H : Type*) [NormedAddCommGroup G] [NormedSpace ℝ G] [NormedAddCommGroup H]
     [NormedSpace ℝ H] [FiniteDimensional ℝ F] [FiniteDimensional ℝ G] :
@@ -1129,8 +1163,8 @@ theorem exists_semiclassicalSobolevNorm_bilinear_le {k : ℕ} (hk : finrank ℝ 
         rw [Finset.mul_sum, Finset.sum_mul, Finset.sum_mul, Finset.sum_mul]
         exact Finset.sum_congr rfl fun p _ ↦ by ring
 
-/-- The algebra estimate `TauCeti.exists_semiclassicalSobolevNorm_bilinear_le` for one fixed
-continuous bilinear map `L`, with its operator norm absorbed into the constant. -/
+/-- The algebra estimate {name}`TauCeti.exists_semiclassicalSobolevNorm_bilinear_le` for one fixed
+continuous bilinear map {lean}`L`, with its operator norm absorbed into the constant. -/
 theorem exists_semiclassicalSobolevNorm_apply_apply_le {G H : Type*} [NormedAddCommGroup G]
     [NormedSpace ℝ G] [NormedAddCommGroup H] [NormedSpace ℝ H] [FiniteDimensional ℝ F]
     [FiniteDimensional ℝ G] {k : ℕ} (hk : finrank ℝ E < 2 * k) (L : F →L[ℝ] G →L[ℝ] H) :

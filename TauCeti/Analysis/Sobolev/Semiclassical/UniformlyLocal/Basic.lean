@@ -10,88 +10,97 @@ import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 import TauCeti.Analysis.Calculus.BumpFunction.Translates
 import TauCeti.Analysis.Calculus.ContDiff.Bounds
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Lp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniformly local semiclassical Sobolev norms
 
-Let `E` be a finite-dimensional real inner product space of dimension `n`, `h > 0` a length
-scale and `η` a compactly supported real cutoff on `E`. Localizing a function `f` with values in a
-real normed space to the ball of radius comparable to `h` about a point `x` gives
-`y ↦ η (h⁻¹ • (y - x)) f(y)`, and the
-**uniformly local semiclassical Sobolev norm** of `f` is the supremum over all centres `x` of the
-semiclassical norms `‖·‖_{k,h}` (`TauCeti.semiclassicalSobolevNorm`) of these localizations:
+Let $`E` be a finite-dimensional real inner product space of dimension $`n`, $`h > 0` a length scale
+and $`\eta` a compactly supported real cutoff on $`E`. Localizing a function $`f` with values in a
+real normed space to the ball of radius comparable to $`h` about a point $`x` gives
+$`y \mapsto \eta (h^{-1} \cdot (y - x)) f(y)`, and the *uniformly local semiclassical Sobolev norm*
+of $`f` is the supremum over all centres $`x` of the semiclassical norms $`\|\cdot\|_{k,h}`
+({name}`TauCeti.semiclassicalSobolevNorm`) of these localizations:
 
-`‖f‖_{k,h,η} = sup_x ‖η (h⁻¹ • (· - x)) f‖_{k,h}`
+$`\|f\|_{k,h,\eta} = \sup_x \|\eta (h^{-1} \cdot (\cdot - x)) f\|_{k,h}`
 
-(`TauCeti.uniformlyLocalSemiclassicalSobolevNorm`). It measures the size of `f` on every ball of
-radius comparable to `h`, in units of `h`, against the volume normalized by `h⁻ⁿ`, and it does
-not see how many such balls `f` occupies. This is the norm of the rescaled linear and nonlinear
-estimates near a pseudoholomorphic curve in Taubes's analysis of the large-parameter
-Seiberg–Witten equations, at the scale `h = (2r)^(-1/2)`: there the fields are close to plane
-vortices on every ball of radius comparable to `h` along the curve, while the curve has length of
+({forward}`TauCeti.uniformlyLocalSemiclassicalSobolevNorm`). It measures the size of $`f` on every
+ball of radius comparable to $`h`, in units of $`h`, against the volume normalized by $`h^{-n}`, and
+it does not see how many such balls $`f` occupies. This is the norm of the rescaled linear and
+nonlinear estimates near a pseudoholomorphic curve in Taubes's analysis of the large-parameter
+Seiberg–Witten equations, at the scale $`h = (2r)^{-1/2}`: there the fields are close to plane
+vortices on every ball of radius comparable to $`h` along the curve, while the curve has length of
 order one.
 
 The norm is invariant under negation, homogeneous and, when the localizations are bounded above,
-subadditive (`TauCeti.uniformlyLocalSemiclassicalSobolevNorm_neg`,
-`TauCeti.uniformlyLocalSemiclassicalSobolevNorm_const_smul`,
-`TauCeti.uniformlyLocalSemiclassicalSobolevNorm_add_le`). It is invariant under translations of
-`f` (`TauCeti.uniformlyLocalSemiclassicalSobolevNorm_comp_sub`), and at scale `h` it is the norm at
-scale one of `f (h • ·)` (`TauCeti.uniformlyLocalSemiclassicalSobolevNorm_eq_comp_smul`). For
-`2k > n` and real-valued functions it has the following properties, all with constants independent
-of `h` and of the centre:
+subadditive ({forward}`TauCeti.uniformlyLocalSemiclassicalSobolevNorm_neg`,
+{forward}`TauCeti.uniformlyLocalSemiclassicalSobolevNorm_const_smul`,
+{forward}`TauCeti.uniformlyLocalSemiclassicalSobolevNorm_add_le`). It is invariant under
+translations of $`f` ({forward}`TauCeti.uniformlyLocalSemiclassicalSobolevNorm_comp_sub`), and at
+scale $`h` it is the norm at scale one of $`f (h \cdot \cdot)`
+({forward}`TauCeti.uniformlyLocalSemiclassicalSobolevNorm_eq_comp_smul`). For $`2k > n` and
+real-valued functions it has the following properties, all with constants independent of $`h` and of
+the centre:
 
-* **Evaluation.** `|η(0)| |f(x)| ≤ C ‖η (h⁻¹ • (· - x)) f‖_{k,h}`, hence
-  `|η(0)| |f(x)| ≤ C ‖f‖_{k,h,η}` (`TauCeti.exists_norm_mul_norm_le_mul_semiclassicalSobolevNorm`,
-  `TauCeti.exists_norm_mul_norm_le_mul_uniformlyLocalSemiclassicalSobolevNorm`).
-* **Equivalence of cutoffs.** If `η ≠ 0`, then for every compactly supported `χ` of class `Cᵏ`
-  the localizations by `χ` are bounded by `C` times a bound for the localizations by `η`
-  (`TauCeti.exists_forall_semiclassicalSobolevNorm_le_mul`), so `‖f‖_{k,h,χ} ≤ C ‖f‖_{k,h,η}`
-  (`TauCeti.exists_uniformlyLocalSemiclassicalSobolevNorm_le_mul`). Any two nonzero compactly
-  supported cutoffs of class `Cᵏ` thus define equivalent norms.
-* **Multiplication.** `‖η (h⁻¹ • (· - x)) f g‖_{k,h} ≤ C ‖η (h⁻¹ • (· - x)) f‖_{k,h} M` whenever
-  `M` bounds all localizations of `g` by `η`
-  (`TauCeti.exists_forall_semiclassicalSobolevNorm_mul_le_mul`), hence
-  `‖f g‖_{k,h,η} ≤ C ‖f‖_{k,h,η} ‖g‖_{k,h,η}`
-  (`TauCeti.exists_uniformlyLocalSemiclassicalSobolevNorm_mul_le`).
+* *Evaluation.* $`|\eta(0)| |f(x)| \le C \|\eta (h^{-1} \cdot (\cdot - x)) f\|_{k,h}`, hence
+  $`|\eta(0)| |f(x)| \le C \|f\|_{k,h,\eta}`
+  ({forward}`TauCeti.exists_norm_mul_norm_le_mul_semiclassicalSobolevNorm`,
+  {forward}`TauCeti.exists_norm_mul_norm_le_mul_uniformlyLocalSemiclassicalSobolevNorm`).
+* *Equivalence of cutoffs.* If $`\eta \ne 0`, then for every compactly supported $`\chi` of class
+  $`C^k` the localizations by $`\chi` are bounded by $`C` times a bound for the localizations by
+  $`\eta` ({forward}`TauCeti.exists_forall_semiclassicalSobolevNorm_le_mul`), so
+  $`\|f\|_{k,h,\chi} \le C \|f\|_{k,h,\eta}`
+  ({forward}`TauCeti.exists_uniformlyLocalSemiclassicalSobolevNorm_le_mul`). Any two nonzero
+  compactly supported cutoffs of class $`C^k` thus define equivalent norms.
+* *Multiplication.*
+  $`\|\eta (h^{-1} \cdot (\cdot - x)) f g\|_{k,h} \le C \|\eta (h^{-1} \cdot (\cdot - x)) f\|_{k,h} M`
+  whenever $`M` bounds all localizations of $`g` by $`\eta`
+  ({forward}`TauCeti.exists_forall_semiclassicalSobolevNorm_mul_le_mul`), hence
+  $`\|f g\|_{k,h,\eta} \le C \|f\|_{k,h,\eta} \|g\|_{k,h,\eta}`
+  ({forward}`TauCeti.exists_uniformlyLocalSemiclassicalSobolevNorm_mul_le`).
 
-Multiplication by a scalar function `g` with the semiclassical bounds `hⁱ ‖Dⁱ g‖ ≤ B` for `i ≤ k`
-commutes with the localizations, so it is bounded on the uniformly local norm for every `k`,
-`‖g • f‖_{k,h,η} ≤ (k + 1) 2ᵏ B ‖f‖_{k,h,η}`
-(`TauCeti.uniformlyLocalSemiclassicalSobolevNorm_smul_le`). A function `f` with these bounds itself
-has localizations bounded independently of `h` and of the centre,
-`‖f‖_{k,h,η} ≤ (k + 1) 2ᵏ B ‖η‖_{k,1}`
-(`TauCeti.semiclassicalSobolevNorm_smul_le_mul_semiclassicalSobolevNorm_one`,
-`TauCeti.uniformlyLocalSemiclassicalSobolevNorm_le_mul_semiclassicalSobolevNorm_one`). For a
-**gauge transformation**, a function `u` with values in `ℝ` or `ℂ` and `‖u‖ = 1`, the inverse `ū`
-has derivatives of the same norms, so `u` and `ū` both act boundedly and the uniformly local norms
-of `f` and `u • f` are equivalent with constant `(k + 1) 2ᵏ B`
-(`TauCeti.uniformlyLocalSemiclassicalSobolevNorm_le_mul_smul_of_norm_eq_one`).
+Multiplication by a scalar function $`g` with the semiclassical bounds $`h^i \|D^i g\| \le B` for
+$`i \le k` commutes with the localizations, so it is bounded on the uniformly local norm for every
+$`k`, $`\|g \cdot f\|_{k,h,\eta} \le (k + 1) 2^k B \|f\|_{k,h,\eta}`
+({forward}`TauCeti.uniformlyLocalSemiclassicalSobolevNorm_smul_le`). A function $`f` with these
+bounds itself has localizations bounded independently of $`h` and of the centre,
+$`\|f\|_{k,h,\eta} \le (k + 1) 2^k B \|\eta\|_{k,1}`
+({forward}`TauCeti.semiclassicalSobolevNorm_smul_le_mul_semiclassicalSobolevNorm_one`,
+{forward}`TauCeti.uniformlyLocalSemiclassicalSobolevNorm_le_mul_semiclassicalSobolevNorm_one`). For
+a *gauge transformation*, a function $`u` with values in $`\mathbb{R}` or $`\mathbb{C}` and
+$`\|u\| = 1`, the inverse {forward_lean}`ū` has derivatives of the same norms, so $`u` and
+{forward_lean}`ū` both act boundedly and the uniformly local norms of $`f` and $`u \cdot f` are
+equivalent with constant $`(k + 1) 2^k B`
+({forward}`TauCeti.uniformlyLocalSemiclassicalSobolevNorm_le_mul_smul_of_norm_eq_one`).
 
-The equivalence of cutoffs writes `χ` as a finite combination `∑ₐ gₐ η(· - a)` of translates of
-`η` with compactly supported coefficients (`TauCeti.exists_finset_forall_eq_sum_mul_comp_sub`).
-Placed at scale `h` about `x`, the translate `η(· - a)` becomes the cutoff about `x + h a`, and
-each coefficient becomes a profile `gₐ (h⁻¹ • (· - x))` whose semiclassical norm is `‖gₐ‖_{k,1}`
-for every `h` and `x` (`TauCeti.semiclassicalSobolevNorm_comp_inv_smul_sub`). The algebra estimate
-for the semiclassical norms (`TauCeti.exists_semiclassicalSobolevNorm_mul_le`) then bounds each
-product. For the multiplication estimate, `η` is the product of itself and a cutoff `χ` equal to
-one on its support, so the localization of `f g` by `η` is the product of the localizations of `f`
-by `η` and of `g` by `χ`.
+The equivalence of cutoffs writes $`\chi` as a finite combination $`\sum_a g_a \eta(\cdot - a)` of
+translates of $`\eta` with compactly supported coefficients
+({name}`TauCeti.exists_finset_forall_eq_sum_mul_comp_sub`). Placed at scale $`h` about $`x`, the
+translate $`\eta(\cdot - a)` becomes the cutoff about $`x + h a`, and each coefficient becomes a
+profile $`g_a (h^{-1} \cdot (\cdot - x))` whose semiclassical norm is $`\|g_a\|_{k,1}` for every
+$`h` and $`x` ({name}`TauCeti.semiclassicalSobolevNorm_comp_inv_smul_sub`). The algebra estimate for
+the semiclassical norms ({name}`TauCeti.exists_semiclassicalSobolevNorm_mul_le`) then bounds each
+product. For the multiplication estimate, $`\eta` is the product of itself and a cutoff $`\chi`
+equal to one on its support, so the localization of $`f g` by $`\eta` is the product of the
+localizations of $`f` by $`\eta` and of $`g` by $`\chi`.
 
 The norms are real-valued suprema: a supremum over centres is only meaningful when the
-localized norms are bounded above, which the statements about `‖·‖_{k,h,η}` assume.
+localized norms are bounded above, which the statements about $`\|\cdot\|_{k,h,\eta}` assume.
 
 ## Main definitions
 
-* `TauCeti.uniformlyLocalSemiclassicalSobolevNorm k h η f`: the norm
-  `sup_x ‖η (h⁻¹ • (· - x)) f‖_{k,h}`.
+* {forward}`TauCeti.uniformlyLocalSemiclassicalSobolevNorm` applied to $`k`, $`h`, $`\eta` and $`f`
+  (k, h, η, f): the norm $`\sup_x \|\eta (h^{-1} \cdot (\cdot - x)) f\|_{k,h}`.
 
 ## References
 
-* M. Zworski, *Semiclassical Analysis*, Graduate Studies in Mathematics 138, American
+* M. Zworski, _Semiclassical Analysis_, Graduate Studies in Mathematics 138, American
   Mathematical Society, 2012 (semiclassical Sobolev spaces).
-* T. Kato, *The Cauchy problem for quasi-linear symmetric hyperbolic systems*, Arch. Rational
+* T. Kato, _The Cauchy problem for quasi-linear symmetric hyperbolic systems_, Arch. Rational
   Mech. Anal. 58 (1975), 181–205 (uniformly local Sobolev spaces).
-* C. H. Taubes, *Gr ⇒ SW: from pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: from pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
 -/
 
@@ -108,10 +117,11 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E] {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   {k : ℕ} {h : ℝ} {η : E → ℝ} {f g : E → F}
 
-/-- The **uniformly local semiclassical Sobolev norm** of order `k` at scale `h` with cutoff `η`:
-the supremum over all centres `x` of the semiclassical norms `‖η (h⁻¹ • (· - x)) • f‖_{k,h}` of the
-localizations of `f` to the balls of radius comparable to `h`. It is meaningful when these norms
-are bounded above, and is then their least upper bound; otherwise it is `0`. -/
+/-- The *uniformly local semiclassical Sobolev norm* of order {lean}`k` at scale {lean}`h` with
+cutoff {lean}`η`: the supremum over all centres $`x` of the semiclassical norms
+$`\|\eta (h^{-1} \cdot (\cdot - x)) \cdot f\|_{k,h}` of the localizations of {lean}`f` to the balls
+of radius comparable to {lean}`h`. It is meaningful when these norms are bounded above, and is then
+their least upper bound; otherwise it is $`0`. -/
 def uniformlyLocalSemiclassicalSobolevNorm (k : ℕ) (h : ℝ) (η : E → ℝ) (f : E → F) : ℝ :=
   ⨆ x : E, semiclassicalSobolevNorm k h fun y ↦ η (h⁻¹ • (y - x)) • f y
 
@@ -141,7 +151,7 @@ theorem uniformlyLocalSemiclassicalSobolevNorm_neg (k : ℕ) (h : ℝ) (η : E �
   ext y
   simp only [Pi.neg_apply, smul_neg]
 
-/-- **Homogeneity of the uniformly local norm.** `‖c f‖_{k,h,η} = |c| ‖f‖_{k,h,η}`. -/
+/-- *Homogeneity of the uniformly local norm.* $`\|c f\|_{k,h,\eta} = |c| \|f\|_{k,h,\eta}`. -/
 @[simp]
 theorem uniformlyLocalSemiclassicalSobolevNorm_const_smul (k : ℕ) (h c : ℝ) (η : E → ℝ)
     (f : E → F) :
@@ -171,7 +181,7 @@ theorem uniformlyLocalSemiclassicalSobolevNorm_le {M : ℝ}
     uniformlyLocalSemiclassicalSobolevNorm k h η f ≤ M :=
   ciSup_le hM
 
-/-- **Translation invariance.** The uniformly local norm of `f (· - a)` is that of `f`. -/
+/-- *Translation invariance.* The uniformly local norm of $`f (\cdot - a)` is that of {lean}`f`. -/
 @[simp]
 theorem uniformlyLocalSemiclassicalSobolevNorm_comp_sub (k : ℕ) (h : ℝ) (η : E → ℝ) (f : E → F)
     (a : E) :
@@ -187,8 +197,9 @@ theorem uniformlyLocalSemiclassicalSobolevNorm_comp_sub (k : ℕ) (h : ℝ) (η 
   exact (Equiv.subRight a).iSup_comp (g := fun x ↦
     semiclassicalSobolevNorm k h fun y ↦ η (h⁻¹ • (y - x)) • f y)
 
-/-- **The uniformly local norm at scale `h` is the norm at scale one of the dilated function.**
-For `η` and `f` of class `Cᵏ` and `h > 0`, `‖f‖_{k,h,η} = ‖f (h • ·)‖_{k,1,η}`. -/
+/-- *The uniformly local norm at scale {lean}`h` is the norm at scale one of the dilated function.*
+For {lean}`η` and {lean}`f` of class $`C^k` and $`h > 0`,
+$`\|f\|_{k,h,\eta} = \|f (h \cdot \cdot)\|_{k,1,\eta}`. -/
 theorem uniformlyLocalSemiclassicalSobolevNorm_eq_comp_smul (hη : ContDiff ℝ k η)
     (hf : ContDiff ℝ k f) (hh : 0 < h) :
     uniformlyLocalSemiclassicalSobolevNorm k h η f =
@@ -207,15 +218,15 @@ theorem uniformlyLocalSemiclassicalSobolevNorm_eq_comp_smul (hη : ContDiff ℝ 
 
 /-! ### Localizations -/
 
-/-- A compactly supported function of class `Cᵏ` lies in the domain of the semiclassical norms:
-its derivatives through order `k` are square integrable. -/
+/-- A compactly supported function of class $`C^k` lies in the domain of the semiclassical norms:
+its derivatives through order {lean}`k` are square integrable. -/
 private theorem contDiff_and_memLp_of_hasCompactSupport {u : E → F} (hu : ContDiff ℝ k u)
     (hc : HasCompactSupport u) : ContDiff ℝ k u ∧ ∀ i ≤ k, MemLp (iteratedFDeriv ℝ i u) 2 :=
   ⟨hu, fun _ hi ↦ hu.memLp_iteratedFDeriv_of_hasCompactSupport (by exact_mod_cast hi) hc⟩
 
-/-- For a compactly supported cutoff `η` of class `Cᵏ`, `f` of class `Cᵏ` and `h ≠ 0`, each
-localization `y ↦ η (h⁻¹ • (y - x)) • f y` is of class `Cᵏ` with square-integrable derivatives
-through order `k`. -/
+/-- For a compactly supported cutoff {lean}`η` of class $`C^k`, {lean}`f` of class $`C^k` and
+$`h \ne 0`, each localization $`y \mapsto \eta (h^{-1} \cdot (y - x)) \cdot f y` is of class $`C^k`
+with square-integrable derivatives through order {lean}`k`. -/
 private theorem contDiff_and_memLp_localization (hη : ContDiff ℝ k η)
     (hηc : HasCompactSupport η) (hf : ContDiff ℝ k f) (hh : h ≠ 0) (x : E) :
     ContDiff ℝ k (fun y ↦ η (h⁻¹ • (y - x)) • f y) ∧
@@ -223,9 +234,10 @@ private theorem contDiff_and_memLp_localization (hη : ContDiff ℝ k η)
   contDiff_and_memLp_of_hasCompactSupport ((hη.comp_inv_smul_sub h x).smul hf)
     (hηc.comp_inv_smul_sub hh x).smul_right
 
-/-- **The triangle inequality for the uniformly local norm.** For a compactly supported cutoff `η`
-of class `Cᵏ`, `h > 0` and `f`, `g` of class `Cᵏ` whose localizations are bounded above, the
-localizations of `f + g` are bounded above and `‖f + g‖_{k,h,η} ≤ ‖f‖_{k,h,η} + ‖g‖_{k,h,η}`. -/
+/-- *The triangle inequality for the uniformly local norm.* For a compactly supported cutoff
+{lean}`η` of class $`C^k`, $`h > 0` and {lean}`f`, {lean}`g` of class $`C^k` whose localizations are
+bounded above, the localizations of $`f + g` are bounded above and
+$`\|f + g\|_{k,h,\eta} \le \|f\|_{k,h,\eta} + \|g\|_{k,h,\eta}`. -/
 theorem uniformlyLocalSemiclassicalSobolevNorm_add_le (hη : ContDiff ℝ k η)
     (hηc : HasCompactSupport η) (hf : ContDiff ℝ k f) (hg : ContDiff ℝ k g) (hh : 0 < h)
     (hbf : BddAbove (range fun x ↦ semiclassicalSobolevNorm k h fun y ↦ η (h⁻¹ • (y - x)) • f y))
@@ -252,9 +264,10 @@ theorem uniformlyLocalSemiclassicalSobolevNorm_add_le (hη : ContDiff ℝ k η)
 
 /-! ### Evaluation -/
 
-/-- **Evaluation, uniformly in the scale.** If `2k > dim E`, there is a constant `C ≥ 0` such that
-for every `h > 0`, every compactly supported cutoff `η` of class `Cᵏ`, every `f` of class `Cᵏ` and
-every point `x`, `|η(0)| |f(x)| ≤ C ‖η (h⁻¹ • (· - x)) f‖_{k,h}`. -/
+/-- *Evaluation, uniformly in the scale.* If $`2k > \dim E`, there is a constant $`C \ge 0` such
+that for every $`h > 0`, every compactly supported cutoff $`\eta` of class $`C^k`, every $`f` of
+class $`C^k` and every point $`x`,
+$`|\eta(0)| |f(x)| \le C \|\eta (h^{-1} \cdot (\cdot - x)) f\|_{k,h}`. -/
 theorem exists_norm_mul_norm_le_mul_semiclassicalSobolevNorm (hk : finrank ℝ E < 2 * k) :
     ∃ C, 0 ≤ C ∧ ∀ h : ℝ, 0 < h → ∀ η f : E → ℝ, ContDiff ℝ k η → HasCompactSupport η →
       ContDiff ℝ k f → ∀ x,
@@ -264,9 +277,10 @@ theorem exists_norm_mul_norm_le_mul_semiclassicalSobolevNorm (hk : finrank ℝ E
   obtain ⟨hloc, hm⟩ := contDiff_and_memLp_localization hη hηc hf hh.ne' x
   simpa [norm_mul] using hC h hh _ hloc hm x
 
-/-- **Evaluation by the uniformly local norm.** If `2k > dim E`, there is a constant `C ≥ 0` such
-that for every `h > 0`, every compactly supported cutoff `η` of class `Cᵏ` and every `f` of class
-`Cᵏ` whose localizations are bounded above, `|η(0)| |f(x)| ≤ C ‖f‖_{k,h,η}` at every point. -/
+/-- *Evaluation by the uniformly local norm.* If $`2k > \dim E`, there is a constant $`C \ge 0` such
+that for every $`h > 0`, every compactly supported cutoff $`\eta` of class $`C^k` and every $`f` of
+class $`C^k` whose localizations are bounded above, $`|\eta(0)| |f(x)| \le C \|f\|_{k,h,\eta}` at
+every point. -/
 theorem exists_norm_mul_norm_le_mul_uniformlyLocalSemiclassicalSobolevNorm
     (hk : finrank ℝ E < 2 * k) :
     ∃ C, 0 ≤ C ∧ ∀ h : ℝ, 0 < h → ∀ η f : E → ℝ, ContDiff ℝ k η → HasCompactSupport η →
@@ -280,10 +294,11 @@ theorem exists_norm_mul_norm_le_mul_uniformlyLocalSemiclassicalSobolevNorm
 
 /-! ### Equivalence of cutoffs -/
 
-/-- **Equivalence of cutoffs.** Let `2k > dim E`, and let `η ≠ 0` and `χ` be compactly supported
-cutoffs of class `Cᵏ`. There is a constant `C ≥ 0` such that for every `h > 0` and every `f` of
-class `Cᵏ`, if `M` bounds all localizations `‖η (h⁻¹ • (· - x)) f‖_{k,h}`, then `C M` bounds all
-localizations `‖χ (h⁻¹ • (· - x)) f‖_{k,h}`. -/
+/-- *Equivalence of cutoffs.* Let $`2k > \dim E`, and let $`\eta \ne 0` and {lean}`χ` be compactly
+supported cutoffs of class $`C^k`. There is a constant $`C \ge 0` such that for every $`h > 0` and
+every $`f` of class $`C^k`, if $`M` bounds all localizations
+$`\|\eta (h^{-1} \cdot (\cdot - x)) f\|_{k,h}`, then $`C M` bounds all localizations
+$`\|\chi (h^{-1} \cdot (\cdot - x)) f\|_{k,h}`. -/
 theorem exists_forall_semiclassicalSobolevNorm_le_mul (hk : finrank ℝ E < 2 * k)
     (hη : ContDiff ℝ k η) (hηc : HasCompactSupport η) (hη0 : η ≠ 0) {χ : E → ℝ}
     (hχ : ContDiff ℝ k χ) (hχc : HasCompactSupport χ) :
@@ -325,10 +340,10 @@ theorem exists_forall_semiclassicalSobolevNorm_le_mul (hk : finrank ℝ E < 2 * 
         rw [hua]
         exact mul_le_mul_of_nonneg_left (hM (x + h • a)) (hg0 a)
 
-/-- **Equivalence of uniformly local norms.** Let `2k > dim E`, and let `η ≠ 0` and `χ` be
-compactly supported cutoffs of class `Cᵏ`. There is a constant `C ≥ 0` such that for every `h > 0`
-and every `f` of class `Cᵏ` whose localizations by `η` are bounded above, the localizations by `χ`
-are bounded above and `‖f‖_{k,h,χ} ≤ C ‖f‖_{k,h,η}`. -/
+/-- *Equivalence of uniformly local norms.* Let $`2k > \dim E`, and let $`\eta \ne 0` and {lean}`χ`
+be compactly supported cutoffs of class $`C^k`. There is a constant $`C \ge 0` such that for every
+$`h > 0` and every $`f` of class $`C^k` whose localizations by {lean}`η` are bounded above, the
+localizations by {lean}`χ` are bounded above and $`\|f\|_{k,h,\chi} \le C \|f\|_{k,h,\eta}`. -/
 theorem exists_uniformlyLocalSemiclassicalSobolevNorm_le_mul (hk : finrank ℝ E < 2 * k)
     (hη : ContDiff ℝ k η) (hηc : HasCompactSupport η) (hη0 : η ≠ 0) {χ : E → ℝ}
     (hχ : ContDiff ℝ k χ) (hχc : HasCompactSupport χ) :
@@ -344,12 +359,13 @@ theorem exists_uniformlyLocalSemiclassicalSobolevNorm_le_mul (hk : finrank ℝ E
 
 /-! ### Multiplication -/
 
-/-- **Multiplication, uniformly in the scale.** Let `2k > dim E` and let `η` be a compactly
-supported cutoff of class `Cᵏ`. There is a constant `C ≥ 0` such that for every `h > 0` and all
-`f` and `g` of class `Cᵏ`, if `M` bounds all localizations `‖η (h⁻¹ • (· - x)) g‖_{k,h}`, then at
-every centre `x`
+/-- *Multiplication, uniformly in the scale.* Let $`2k > \dim E` and let {lean}`η` be a compactly
+supported cutoff of class $`C^k`. There is a constant $`C \ge 0` such that for every $`h > 0` and
+all $`f` and $`g` of class $`C^k`, if $`M` bounds all localizations
+$`\|\eta (h^{-1} \cdot (\cdot - x)) g\|_{k,h}`, then at every centre $`x`
 
-`‖η (h⁻¹ • (· - x)) f g‖_{k,h} ≤ C ‖η (h⁻¹ • (· - x)) f‖_{k,h} M`. -/
+$`\|\eta (h^{-1} \cdot (\cdot - x)) f g\|_{k,h} \le C \|\eta (h^{-1} \cdot (\cdot - x)) f\|_{k,h} M`.
+-/
 theorem exists_forall_semiclassicalSobolevNorm_mul_le_mul (hk : finrank ℝ E < 2 * k)
     (hη : ContDiff ℝ k η) (hηc : HasCompactSupport η) :
     ∃ C, 0 ≤ C ∧ ∀ h : ℝ, 0 < h → ∀ f g : E → ℝ, ContDiff ℝ k f → ContDiff ℝ k g → ∀ M : ℝ,
@@ -388,10 +404,11 @@ theorem exists_forall_semiclassicalSobolevNorm_mul_le_mul (hk : finrank ℝ E < 
     _ = C₀ * C₁ * semiclassicalSobolevNorm k h (fun y ↦ η (h⁻¹ • (y - x)) • f y) * M := by
         ring
 
-/-- **The uniformly local norms form an algebra, uniformly in the scale.** Let `2k > dim E` and
-let `η` be a compactly supported cutoff of class `Cᵏ`. There is a constant `C ≥ 0` such that for
-every `h > 0` and all `f` and `g` of class `Cᵏ` whose localizations by `η` are bounded above, the
-localizations of `f g` are bounded above and `‖f g‖_{k,h,η} ≤ C ‖f‖_{k,h,η} ‖g‖_{k,h,η}`. -/
+/-- *The uniformly local norms form an algebra, uniformly in the scale.* Let $`2k > \dim E` and let
+{lean}`η` be a compactly supported cutoff of class $`C^k`. There is a constant $`C \ge 0` such that
+for every $`h > 0` and all $`f` and $`g` of class $`C^k` whose localizations by {lean}`η` are
+bounded above, the localizations of $`f g` are bounded above and
+$`\|f g\|_{k,h,\eta} \le C \|f\|_{k,h,\eta} \|g\|_{k,h,\eta}`. -/
 theorem exists_uniformlyLocalSemiclassicalSobolevNorm_mul_le (hk : finrank ℝ E < 2 * k)
     (hη : ContDiff ℝ k η) (hηc : HasCompactSupport η) :
     ∃ C, 0 ≤ C ∧ ∀ h : ℝ, 0 < h → ∀ f g : E → ℝ, ContDiff ℝ k f → ContDiff ℝ k g →
@@ -421,15 +438,15 @@ section Multiplier
 variable {𝕜 : Type*} [NormedField 𝕜] [NormedAlgebra ℝ 𝕜] [NormedSpace 𝕜 F] [IsScalarTower ℝ 𝕜 F]
   {B : ℝ}
 
-/-- **Multipliers with semiclassical `Cᵏ` bounds on the uniformly local norm.** Let `η` be a
-compactly supported cutoff of class `Cᵏ`, `h > 0`, and `g` a scalar function of class `Cᵏ` with
-`hⁱ ‖Dⁱ g‖ ≤ B` everywhere for `i ≤ k`, such as a gauge transformation or a cutoff varying on the
-scale `h`. For `f` of class `Cᵏ` whose localizations are bounded above, the localizations of
-`g • f` are bounded above and
+/-- *Multipliers with semiclassical $`C^k` bounds on the uniformly local norm.* Let {lean}`η` be a
+compactly supported cutoff of class $`C^k`, $`h > 0`, and {lean}`g` a scalar function of class
+$`C^k` with $`h^i \|D^i g\| \le B` everywhere for $`i \le k`, such as a gauge transformation or a
+cutoff varying on the scale {lean}`h`. For {lean}`f` of class $`C^k` whose localizations are bounded
+above, the localizations of $`g \cdot f` are bounded above and
 
-`‖g • f‖_{k,h,η} ≤ (k + 1) 2ᵏ B ‖f‖_{k,h,η}`.
+$`\|g \cdot f\|_{k,h,\eta} \le (k + 1) 2^k B \|f\|_{k,h,\eta}`.
 
-The constant depends only on `k` and `B`. -/
+The constant depends only on {lean}`k` and {lean}`B`. -/
 theorem uniformlyLocalSemiclassicalSobolevNorm_smul_le {g : E → 𝕜} (hη : ContDiff ℝ k η)
     (hηc : HasCompactSupport η) (hg : ContDiff ℝ k g) (hf : ContDiff ℝ k f) (hh : 0 < h)
     (hB : ∀ i ≤ k, ∀ x, h ^ i * ‖iteratedFDeriv ℝ i g x‖ ≤ B)
@@ -452,13 +469,13 @@ theorem uniformlyLocalSemiclassicalSobolevNorm_smul_le {g : E → 𝕜} (hη : C
         (semiclassicalSobolevNorm_le_uniformlyLocalSemiclassicalSobolevNorm hb x) hB0)
   exact ⟨⟨_, forall_mem_range.2 hle⟩, uniformlyLocalSemiclassicalSobolevNorm_le hle⟩
 
-/-- **The localizations of a function with semiclassical `Cᵏ` bounds.** Let `η` be a compactly
-supported cutoff of class `Cᵏ` and `h > 0`. If `f` is of class `Cᵏ` with `hⁱ ‖Dⁱ f‖ ≤ B`
-everywhere for `i ≤ k`, then at every centre `x`
+/-- *The localizations of a function with semiclassical $`C^k` bounds.* Let {lean}`η` be a compactly
+supported cutoff of class $`C^k` and $`h > 0`. If {lean}`f` is of class $`C^k` with
+$`h^i \|D^i f\| \le B` everywhere for $`i \le k`, then at every centre {lean}`x`
 
-`‖η (h⁻¹ • (· - x)) f‖_{k,h} ≤ (k + 1) 2ᵏ B ‖η‖_{k,1}`,
+$`\|\eta (h^{-1} \cdot (\cdot - x)) f\|_{k,h} \le (k + 1) 2^k B \|\eta\|_{k,1}`,
 
-a bound independent of `h` and of the centre. -/
+a bound independent of {lean}`h` and of the centre. -/
 theorem semiclassicalSobolevNorm_smul_le_mul_semiclassicalSobolevNorm_one (hη : ContDiff ℝ k η)
     (hηc : HasCompactSupport η) (hf : ContDiff ℝ k f) (hh : 0 < h)
     (hB : ∀ i ≤ k, ∀ x, h ^ i * ‖iteratedFDeriv ℝ i f x‖ ≤ B) (x : E) :
@@ -469,10 +486,10 @@ theorem semiclassicalSobolevNorm_smul_le_mul_semiclassicalSobolevNorm_one (hη :
   rw [← semiclassicalSobolevNorm_comp_inv_smul_sub hη hh x]
   exact (semiclassicalSobolevNorm_smul_le_of_le_right hηx hf hηm hh hB).2
 
-/-- **The uniformly local norm of a function with semiclassical `Cᵏ` bounds.** Let `η` be a
-compactly supported cutoff of class `Cᵏ` and `h > 0`. If `f` is of class `Cᵏ` with
-`hⁱ ‖Dⁱ f‖ ≤ B` everywhere for `i ≤ k`, then the localizations of `f` are bounded above and
-`‖f‖_{k,h,η} ≤ (k + 1) 2ᵏ B ‖η‖_{k,1}`, a bound independent of `h`. -/
+/-- *The uniformly local norm of a function with semiclassical $`C^k` bounds.* Let {lean}`η` be a
+compactly supported cutoff of class $`C^k` and $`h > 0`. If {lean}`f` is of class $`C^k` with
+$`h^i \|D^i f\| \le B` everywhere for $`i \le k`, then the localizations of {lean}`f` are bounded
+above and $`\|f\|_{k,h,\eta} \le (k + 1) 2^k B \|\eta\|_{k,1}`, a bound independent of {lean}`h`. -/
 theorem uniformlyLocalSemiclassicalSobolevNorm_le_mul_semiclassicalSobolevNorm_one
     (hη : ContDiff ℝ k η) (hηc : HasCompactSupport η) (hf : ContDiff ℝ k f) (hh : 0 < h)
     (hB : ∀ i ≤ k, ∀ x, h ^ i * ‖iteratedFDeriv ℝ i f x‖ ≤ B) :
@@ -488,17 +505,18 @@ section Gauge
 
 variable {𝕜 : Type*} [RCLike 𝕜] [NormedSpace 𝕜 F] [IsScalarTower ℝ 𝕜 F] {B : ℝ}
 
-/-- **Gauge equivalence of the uniformly local norms.** Let `η` be a compactly supported cutoff of
-class `Cᵏ`, `h > 0`, and `u` a gauge transformation of class `Cᵏ`, a function with `‖u‖ = 1`
-everywhere, with `hⁱ ‖Dⁱ u‖ ≤ B` for `i ≤ k`. For `f` of class `Cᵏ` such that the localizations of
-`u • f` are bounded above, the localizations of `f` are bounded above and
+/-- *Gauge equivalence of the uniformly local norms.* Let {lean}`η` be a compactly supported cutoff
+of class $`C^k`, $`h > 0`, and {lean}`u` a gauge transformation of class $`C^k`, a function with
+$`\|u\| = 1` everywhere, with $`h^i \|D^i u\| \le B` for $`i \le k`. For {lean}`f` of class $`C^k`
+such that the localizations of $`u \cdot f` are bounded above, the localizations of {lean}`f` are
+bounded above and
 
-`‖f‖_{k,h,η} ≤ (k + 1) 2ᵏ B ‖u • f‖_{k,h,η}`.
+$`\|f\|_{k,h,\eta} \le (k + 1) 2^k B \|u \cdot f\|_{k,h,\eta}`.
 
-Together with the bound `‖u • f‖_{k,h,η} ≤ (k + 1) 2ᵏ B ‖f‖_{k,h,η}`
-(`TauCeti.uniformlyLocalSemiclassicalSobolevNorm_smul_le`), gauge transformations with
-semiclassical `Cᵏ` bounds preserve the uniformly local norms up to a constant depending only on
-`k` and `B`. -/
+Together with the bound $`\|u \cdot f\|_{k,h,\eta} \le (k + 1) 2^k B \|f\|_{k,h,\eta}`
+({name}`TauCeti.uniformlyLocalSemiclassicalSobolevNorm_smul_le`), gauge transformations with
+semiclassical $`C^k` bounds preserve the uniformly local norms up to a constant depending only on
+{lean}`k` and {lean}`B`. -/
 theorem uniformlyLocalSemiclassicalSobolevNorm_le_mul_smul_of_norm_eq_one {u : E → 𝕜}
     (hη : ContDiff ℝ k η) (hηc : HasCompactSupport η) (hu : ContDiff ℝ k u)
     (hu1 : ∀ x, ‖u x‖ = 1) (hf : ContDiff ℝ k f) (hh : 0 < h)

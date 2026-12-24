@@ -14,64 +14,74 @@ import TauCeti.Analysis.Distribution.TemperateGrowth
 import TauCeti.Analysis.Distribution.TestFunction.LineDeriv
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Symmetric
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Iterated weak directional derivatives
 
-For directions `v : Fin n → E`, a locally integrable `u' : E → F` is a weak derivative of `u`
-along `v` on an open set `Ω` (`TauCeti.HasWeakIteratedLineDerivOn`) when
+For directions $`v : \operatorname{Fin}(n) \to E`, a locally integrable $`u' : E \to F` is a weak
+derivative of $`u` along $`v` on an open set $`\Omega`
+({forward}`TauCeti.HasWeakIteratedLineDerivOn`) when
 
-`∫ (∂_{v 0} ⋯ ∂_{v (n-1)} φ) • u ∂μ = (-1)ⁿ ∫ φ • u' ∂μ`
+$`\int (\partial_{v(0)} \cdots \partial_{v(n-1)} \varphi) \cdot u \, d\mu = (-1)^n \int \varphi \cdot u' \, d\mu`
 
-for every real test function `φ` on `Ω`. Taking coordinate vectors with multiplicities, this is
-the weak partial derivative `∂ᵅu` for a multi-index `α` of order `n`. It concerns one derivative of
-order `n` at a time: unlike an iteration of `TauCeti.HasWeakLineDerivOn`, it assumes nothing about
-the intermediate derivatives. The fibre `F` is an arbitrary real Banach space.
+for every real test function $`\varphi` on $`\Omega`. Taking coordinate vectors with multiplicities,
+this is the weak partial derivative $`\partial^\alpha u` for a multi-index $`\alpha` of order $`n`.
+It concerns one derivative of order $`n` at a time: unlike an iteration of
+{name}`TauCeti.HasWeakLineDerivOn`, it assumes nothing about the intermediate derivatives. The fibre
+$`F` is an arbitrary real Banach space.
 
-The definition follows `TauCeti.HasWeakLineDerivOn`, the case `n = 1`: completeness of `F` and
-local integrability are part of the definition, and `μ` is an arbitrary measure. Iterated weak
-derivatives are unique almost everywhere on `Ω` (`TauCeti.HasWeakIteratedLineDerivOn.ae_eq`),
-linear, commute with continuous linear maps and finite sums
-(`TauCeti.HasWeakIteratedLineDerivOn.clm_comp`, `TauCeti.HasWeakIteratedLineDerivOn.sum`), and
-compose with first-order weak derivatives on either side
-(`TauCeti.HasWeakIteratedLineDerivOn.cons`, `TauCeti.HasWeakIteratedLineDerivOn.snoc`). Conversely,
-the first direction can be peeled off using `TauCeti.HasWeakIteratedLineDerivOn.of_cons`. They are
-multilinear in the directions: those along the words in a finite basis of `E` determine all of them
-(`Module.Basis.hasWeakIteratedLineDerivOn_of_forall`). For an
-additive Haar measure, a `Cⁿ` function on `Ω` has its classical iterated derivative as iterated weak
-derivative (`ContDiffOn.hasWeakIteratedLineDerivOn_iteratedFDeriv`).
+The definition follows {name}`TauCeti.HasWeakLineDerivOn`, the case $`n = 1`: completeness of $`F`
+and local integrability are part of the definition, and $`\mu` is an arbitrary measure. Iterated
+weak derivatives are unique almost everywhere on $`\Omega`
+({forward}`TauCeti.HasWeakIteratedLineDerivOn.ae_eq`), linear, commute with continuous linear maps
+and finite sums ({forward}`TauCeti.HasWeakIteratedLineDerivOn.clm_comp`,
+{forward}`TauCeti.HasWeakIteratedLineDerivOn.sum`), and compose with first-order weak derivatives on
+either side ({forward}`TauCeti.HasWeakIteratedLineDerivOn.cons`,
+{forward}`TauCeti.HasWeakIteratedLineDerivOn.snoc`). Conversely, the first direction can be peeled
+off using {forward}`TauCeti.HasWeakIteratedLineDerivOn.of_cons`. They are multilinear in the
+directions: those along the words in a finite basis of $`E` determine all of them
+({forward}`Module.Basis.hasWeakIteratedLineDerivOn_of_forall`). For an additive Haar measure, a
+$`C^n` function on $`\Omega` has its classical iterated derivative as iterated weak derivative
+({forward}`ContDiffOn.hasWeakIteratedLineDerivOn_iteratedFDeriv`).
 
-On the whole space, for `u ∈ Lᵖ` and `u' ∈ L^q` with `1 ≤ p, q ≤ ∞` and a measure of temperate
-growth on a finite-dimensional space, testing against compactly supported smooth functions is
-equivalent to testing against all real Schwartz functions
-(`TauCeti.hasWeakIteratedLineDerivOn_top_iff_schwartzMap`). Both sides of the identity are
+On the whole space, for $`u \in L^p` and $`u' \in L^q` with $`1 \le p, q \le \infty` and a measure
+of temperate growth on a finite-dimensional space, testing against compactly supported smooth
+functions is equivalent to testing against all real Schwartz functions
+({forward}`TauCeti.hasWeakIteratedLineDerivOn_top_iff_schwartzMap`). Both sides of the identity are
 continuous in the Schwartz topology and compactly supported Schwartz functions are dense. This is
-how weak derivatives of Bochner functions on `ℝᵈ` are compared with derivatives of tempered
-distributions and Fourier multipliers.
+how weak derivatives of Bochner functions on $`\mathbb{R}^d` are compared with derivatives of
+tempered distributions and Fourier multipliers.
 
 ## Main declarations
 
-* `TauCeti.HasWeakIteratedLineDerivOn`: the iterated weak derivative along `v : Fin n → E`.
-* `TauCeti.hasWeakIteratedLineDerivOn_iff`: the defining identity for unbundled test functions,
-  with the iterated Fréchet derivative `iteratedFDeriv ℝ n φ x v`.
-* `TauCeti.hasWeakIteratedLineDerivOn_fin_zero_iff` and
-  `TauCeti.hasWeakIteratedLineDerivOn_one_iff`: orders zero and one.
-* `TauCeti.HasWeakIteratedLineDerivOn.ae_eq`: uniqueness almost everywhere on `Ω`.
-* `TauCeti.HasWeakIteratedLineDerivOn.cons`, `TauCeti.HasWeakIteratedLineDerivOn.snoc`:
-  composition with a first-order weak derivative.
-* `TauCeti.HasWeakIteratedLineDerivOn.of_cons` and
-  `TauCeti.HasWeakIteratedLineDerivOn.hasWeakLineDerivOn_of_snoc`: the respective converses,
-  peeling off the first or last direction.
-* `Module.Basis.hasWeakIteratedLineDerivOn_of_forall`: the iterated weak derivatives along the words
-  in a finite basis give those along all directions.
-* `ContDiffOn.hasWeakIteratedLineDerivOn_iteratedFDeriv`: a `Cⁿ` function has its classical
-  iterated derivative as iterated weak derivative.
-* `TauCeti.hasWeakIteratedLineDerivOn_top_iff_schwartzMap`: Schwartz tests on the whole space.
+* {forward}`TauCeti.HasWeakIteratedLineDerivOn`: the iterated weak derivative along
+  $`v : \operatorname{Fin}(n) \to E`.
+* {forward}`TauCeti.hasWeakIteratedLineDerivOn_iff`: the defining identity for unbundled test
+  functions, with the iterated Fréchet derivative
+  $`\operatorname{iteratedFDeriv}(\mathbb{R}, n, \varphi, x, v)`.
+* {forward}`TauCeti.hasWeakIteratedLineDerivOn_fin_zero_iff` and
+  {forward}`TauCeti.hasWeakIteratedLineDerivOn_one_iff`: orders zero and one.
+* {forward}`TauCeti.HasWeakIteratedLineDerivOn.ae_eq`: uniqueness almost everywhere on $`\Omega`.
+* {forward}`TauCeti.HasWeakIteratedLineDerivOn.cons`,
+  {forward}`TauCeti.HasWeakIteratedLineDerivOn.snoc`: composition with a first-order weak
+  derivative.
+* {forward}`TauCeti.HasWeakIteratedLineDerivOn.of_cons` and
+  {forward}`TauCeti.HasWeakIteratedLineDerivOn.hasWeakLineDerivOn_of_snoc`: the respective
+  converses, peeling off the first or last direction.
+* {forward}`Module.Basis.hasWeakIteratedLineDerivOn_of_forall`: the iterated weak derivatives along
+  the words in a finite basis give those along all directions.
+* {forward}`ContDiffOn.hasWeakIteratedLineDerivOn_iteratedFDeriv`: a $`C^n` function has its
+  classical iterated derivative as iterated weak derivative.
+* {forward}`TauCeti.hasWeakIteratedLineDerivOn_top_iff_schwartzMap`: Schwartz tests on the whole
+  space.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, Section 5.2.1.
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces, Volume I*,
+* L. C. Evans, _Partial Differential Equations_, Section 5.2.1.
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces, Volume I_,
   Section 2.5 (weak derivatives of Bochner functions).
 -/
 
@@ -89,26 +99,28 @@ section Defs
 
 variable [MeasurableSpace E] {μ : Measure E} {u u' : E → F}
 
-/-- `HasWeakIteratedLineDerivOn μ Ω u u' v` says that `u'` is a **weak derivative** of `u` along
-the directions `v : Fin n → E` on the open set `Ω`, relative to `μ`: the codomain `F` is complete,
-`u` and `u'` are locally integrable on `Ω`, and
+/-- {lean}`HasWeakIteratedLineDerivOn μ Ω u u' v` says that {lean}`u'` is a *weak derivative* of
+{lean}`u` along the directions {lean}`v : Fin n → E` on the open set {lean}`Ω`, relative to
+{lean}`μ`: the codomain {lean}`F` is complete, {lean}`u` and {lean}`u'` are locally integrable on
+{lean}`Ω`, and
 
-`∫ (∂^{v} φ) • u ∂μ = (-1)ⁿ ∫ φ • u' ∂μ`
+$`\int (\partial^{v} \varphi) \cdot u \, d\mu = (-1)^n \int \varphi \cdot u' \, d\mu`
 
-for every test function `φ : 𝓓(Ω, ℝ)`, where `∂^{v} φ = ∂_{v 0} ⋯ ∂_{v (n-1)} φ`. For coordinate
-directions with multiplicities this is the weak partial derivative `∂ᵅu` of order `n`. The
-intermediate derivatives are not required to exist.
+for every test function $`\varphi : \mathcal{D}(\Omega, \mathbb{R})`, where
+$`\partial^{v} \varphi = \partial_{v(0)} \cdots \partial_{v(n-1)} \varphi`. For coordinate
+directions with multiplicities this is the weak partial derivative $`\partial^\alpha u` of order
+{lean}`n`. The intermediate derivatives are not required to exist.
 
-As in `TauCeti.HasWeakLineDerivOn`, which is the case `n = 1`
-(`TauCeti.hasWeakIteratedLineDerivOn_one_iff`), completeness and local integrability are part of
-the definition so that the identity is not satisfied through junk values of the integral. -/
+As in {name}`TauCeti.HasWeakLineDerivOn`, which is the case $`n = 1`
+({forward}`TauCeti.hasWeakIteratedLineDerivOn_one_iff`), completeness and local integrability are
+part of the definition so that the identity is not satisfied through junk values of the integral. -/
 def HasWeakIteratedLineDerivOn (μ : Measure E) (Ω : Opens E) (u u' : E → F) (v : Fin n → E) :
     Prop :=
   CompleteSpace F ∧ LocallyIntegrableOn u Ω μ ∧ LocallyIntegrableOn u' Ω μ ∧
     ∀ φ : 𝓓(Ω, ℝ), ∫ x, (∂^{v} φ : 𝓓(Ω, ℝ)) x • u x ∂μ =
       (-1 : ℝ) ^ n • ∫ x, (φ : E → ℝ) x • u' x ∂μ
 
-/-- The constructor-and-eliminator form of `TauCeti.HasWeakIteratedLineDerivOn`, using bundled
+/-- The constructor-and-eliminator form of {name}`TauCeti.HasWeakIteratedLineDerivOn`, using bundled
 test functions. The definition is sealed by the module system, so downstream modules use this
 theorem rather than unfolding it. -/
 theorem hasWeakIteratedLineDerivOn_iff_testFunction :
@@ -118,15 +130,16 @@ theorem hasWeakIteratedLineDerivOn_iff_testFunction :
           (-1 : ℝ) ^ n • ∫ x, (φ : E → ℝ) x • u' x ∂μ :=
   Iff.rfl
 
-/-- The codomain of an iterated weak derivative is complete; use as `have := h.completeSpace`. -/
+/-- The codomain of an iterated weak derivative is complete; use as
+{tactic}`have := h.completeSpace`. -/
 theorem HasWeakIteratedLineDerivOn.completeSpace (h : HasWeakIteratedLineDerivOn μ Ω u u' v) :
     CompleteSpace F := h.1
 
-/-- A function with an iterated weak derivative on `Ω` is locally integrable on `Ω`. -/
+/-- A function with an iterated weak derivative on {lean}`Ω` is locally integrable on {lean}`Ω`. -/
 theorem HasWeakIteratedLineDerivOn.locallyIntegrableOn
     (h : HasWeakIteratedLineDerivOn μ Ω u u' v) : LocallyIntegrableOn u Ω μ := h.2.1
 
-/-- An iterated weak derivative on `Ω` is locally integrable on `Ω`. -/
+/-- An iterated weak derivative on {lean}`Ω` is locally integrable on {lean}`Ω`. -/
 theorem HasWeakIteratedLineDerivOn.locallyIntegrableOn_deriv
     (h : HasWeakIteratedLineDerivOn μ Ω u u' v) : LocallyIntegrableOn u' Ω μ := h.2.2.1
 
@@ -137,9 +150,9 @@ theorem HasWeakIteratedLineDerivOn.integral_iteratedLineDerivOp_smul_eq_neg_one_
   h.2.2.2 φ
 
 /-- The defining identity of an iterated weak derivative, stated for unbundled test functions and
-the iterated Fréchet derivative: for a complete `F` and locally integrable `u` and `u'`, `u'` is the
-weak derivative of `u` along `v` exactly when the identity holds for every smooth compactly
-supported function with support inside `Ω`. -/
+the iterated Fréchet derivative: for a complete {lean}`F` and locally integrable {lean}`u` and
+{lean}`u'`, {lean}`u'` is the weak derivative of {lean}`u` along {lean}`v` exactly when the identity
+holds for every smooth compactly supported function with support inside {lean}`Ω`. -/
 theorem hasWeakIteratedLineDerivOn_iff [CompleteSpace F] (hu : LocallyIntegrableOn u Ω μ)
     (hu' : LocallyIntegrableOn u' Ω μ) :
     HasWeakIteratedLineDerivOn μ Ω u u' v ↔
@@ -150,7 +163,7 @@ theorem hasWeakIteratedLineDerivOn_iff [CompleteSpace F] (hu : LocallyIntegrable
   exact ⟨fun h φ hφ hφc hφs => h.2.2.2 ⟨φ, hφ, hφc, hφs⟩,
     fun h => ⟨‹_›, hu, hu', fun φ => h φ φ.contDiff φ.hasCompactSupport φ.tsupport_subset⟩⟩
 
-/-- An iterated weak derivative on `Ω` is one on every smaller open set. -/
+/-- An iterated weak derivative on {lean}`Ω` is one on every smaller open set. -/
 theorem HasWeakIteratedLineDerivOn.mono {Ω' : Opens E} (h : HasWeakIteratedLineDerivOn μ Ω u u' v)
     (hΩ : Ω' ≤ Ω) : HasWeakIteratedLineDerivOn μ Ω' u u' v := by
   have := h.completeSpace
@@ -171,9 +184,10 @@ theorem hasWeakIteratedLineDerivOn_one_iff (v : Fin 1 → E) :
   simp [hasWeakIteratedLineDerivOn_iff_testFunction, hasWeakLineDerivOn_iff_testFunction,
     TestFunction.lineDerivOp_apply]
 
-/-- **A weak directional derivative followed by an iterated one.** If `u₁` is the weak derivative
-of `u` in the direction `w` and `u₂` is the weak derivative of `u₁` along `v`, then `u₂` is the
-weak derivative of `u` along `Fin.cons w v`. -/
+/-- *A weak directional derivative followed by an iterated one.* If {lean}`u₁` is the weak
+derivative of {lean}`u` in the direction {lean}`w` and {lean}`u₂` is the weak derivative of
+{lean}`u₁` along {lean}`v`, then {lean}`u₂` is the weak derivative of {lean}`u` along
+{forward_lean}`Fin.cons w v`. -/
 theorem HasWeakIteratedLineDerivOn.cons {u₁ u₂ : E → F} {w : E}
     (h₁ : HasWeakLineDerivOn μ Ω u u₁ w) (h₂ : HasWeakIteratedLineDerivOn μ Ω u₁ u₂ v) :
     HasWeakIteratedLineDerivOn μ Ω u u₂ (Fin.cons w v) := by
@@ -183,9 +197,10 @@ theorem HasWeakIteratedLineDerivOn.cons {u₁ u₂ : E → F} {w : E}
   rw [h₁.integral_lineDeriv_smul_eq_neg_integral_smul,
     h₂.integral_iteratedLineDerivOp_smul_eq_neg_one_pow_smul, pow_succ, mul_neg_one, neg_smul]
 
-/-- **Peeling off the first direction.** If `u₁` is the weak derivative of `u` in direction
-`w`, an iterated weak derivative of `u` along `Fin.cons w v` is an iterated weak derivative of
-`u₁` along `v`. No intermediate derivatives along `v` are required. -/
+/-- *Peeling off the first direction.* If {lean}`u₁` is the weak derivative of {lean}`u` in
+direction {lean}`w`, an iterated weak derivative of {lean}`u` along {forward_lean}`Fin.cons w v` is
+an iterated weak derivative of {lean}`u₁` along {lean}`v`. No intermediate derivatives along
+{lean}`v` are required. -/
 theorem HasWeakIteratedLineDerivOn.of_cons {u₁ u₂ : E → F} {w : E}
     (h₂ : HasWeakIteratedLineDerivOn μ Ω u u₂ (Fin.cons w v))
     (h₁ : HasWeakLineDerivOn μ Ω u u₁ w) :
@@ -217,9 +232,10 @@ theorem HasWeakIteratedLineDerivOn.clm_comp {G : Type*} [NormedAddCommGroup G]
         rw [map_smul, ← L.integral_comp_comm (φ.integrable_smul h.locallyIntegrableOn_deriv)]
         simp
 
-/-- **An iterated weak derivative followed by a weak directional one.** If `u₁` is the weak
-derivative of `u` along `v` and `u₂` is the weak derivative of `u₁` in the direction `w`, then
-`u₂` is the weak derivative of `u` along `Fin.snoc v w`. -/
+/-- *An iterated weak derivative followed by a weak directional one.* If {lean}`u₁` is the weak
+derivative of {lean}`u` along {lean}`v` and {lean}`u₂` is the weak derivative of {lean}`u₁` in the
+direction {lean}`w`, then {lean}`u₂` is the weak derivative of {lean}`u` along
+{forward_lean}`Fin.snoc v w`. -/
 theorem HasWeakIteratedLineDerivOn.snoc {u₁ u₂ : E → F} {w : E}
     (h₁ : HasWeakIteratedLineDerivOn μ Ω u u₁ v) (h₂ : HasWeakLineDerivOn μ Ω u₁ u₂ w) :
     HasWeakIteratedLineDerivOn μ Ω u u₂ (Fin.snoc v w) := by
@@ -229,9 +245,10 @@ theorem HasWeakIteratedLineDerivOn.snoc {u₁ u₂ : E → F} {w : E}
   simp_rw [TestFunction.lineDerivOp_apply]
   rw [h₂.integral_lineDeriv_smul_eq_neg_integral_smul, pow_succ, mul_neg_one, neg_smul, smul_neg]
 
-/-- **Peeling off the last direction.** If `u₁` is the weak derivative of `u` along `v` and `u₂`
-is the weak derivative of `u` along `Fin.snoc v w`, then `u₂` is the weak derivative of `u₁` in the
-direction `w`. This is the converse of `TauCeti.HasWeakIteratedLineDerivOn.snoc`. -/
+/-- *Peeling off the last direction.* If {lean}`u₁` is the weak derivative of {lean}`u` along
+{lean}`v` and {lean}`u₂` is the weak derivative of {lean}`u` along {forward_lean}`Fin.snoc v w`,
+then {lean}`u₂` is the weak derivative of {lean}`u₁` in the direction {lean}`w`. This is the
+converse of {name}`TauCeti.HasWeakIteratedLineDerivOn.snoc`. -/
 theorem HasWeakIteratedLineDerivOn.hasWeakLineDerivOn_of_snoc {u₁ u₂ : E → F} {w : E}
     (h₁ : HasWeakIteratedLineDerivOn μ Ω u u₁ v)
     (h₂ : HasWeakIteratedLineDerivOn μ Ω u u₂ (Fin.snoc v w)) :
@@ -245,8 +262,8 @@ theorem HasWeakIteratedLineDerivOn.hasWeakLineDerivOn_of_snoc {u₁ u₂ : E →
   simpa only [TestFunction.lineDerivOp_apply] using
     smul_right_injective F (pow_ne_zero n (neg_ne_zero.2 one_ne_zero)) e₂
 
-/-- **The order of the directions does not matter.** An iterated weak derivative along `v` is one
-along every reordering `v ∘ σ`. -/
+/-- *The order of the directions does not matter.* An iterated weak derivative along {lean}`v` is
+one along every reordering $`v \circ \sigma`. -/
 theorem HasWeakIteratedLineDerivOn.comp_perm (h : HasWeakIteratedLineDerivOn μ Ω u u' v)
     (σ : Equiv.Perm (Fin n)) : HasWeakIteratedLineDerivOn μ Ω u u' (v ∘ σ) := by
   have := h.completeSpace
@@ -262,7 +279,7 @@ theorem hasWeakIteratedLineDerivOn_comp_perm_iff (σ : Equiv.Perm (Fin n)) :
     HasWeakIteratedLineDerivOn μ Ω u u' (v ∘ σ) ↔ HasWeakIteratedLineDerivOn μ Ω u u' v :=
   ⟨fun h => by simpa [Function.comp_assoc] using h.comp_perm σ.symm, fun h => h.comp_perm σ⟩
 
-/-- Weak differentiation along `v` commutes with multiplication by a scalar. -/
+/-- Weak differentiation along {lean}`v` commutes with multiplication by a scalar. -/
 theorem HasWeakIteratedLineDerivOn.const_smul {𝕜 : Type*} [NormedDivisionRing 𝕜] [Module 𝕜 F]
     [NormSMulClass 𝕜 F] [SMulCommClass ℝ 𝕜 F] (h : HasWeakIteratedLineDerivOn μ Ω u u' v)
     (c : 𝕜) : HasWeakIteratedLineDerivOn μ Ω (c • u) (c • u') v := by
@@ -271,12 +288,12 @@ theorem HasWeakIteratedLineDerivOn.const_smul {𝕜 : Type*} [NormedDivisionRing
   simp only [Pi.smul_apply, smul_comm _ c, integral_smul,
     h.integral_iteratedLineDerivOp_smul_eq_neg_one_pow_smul φ]
 
-/-- Weak differentiation along `v` commutes with negation. -/
+/-- Weak differentiation along {lean}`v` commutes with negation. -/
 theorem HasWeakIteratedLineDerivOn.neg (h : HasWeakIteratedLineDerivOn μ Ω u u' v) :
     HasWeakIteratedLineDerivOn μ Ω (-u) (-u') v := by
   simpa only [neg_one_smul] using h.const_smul (-1 : ℝ)
 
-/-- The zero function has iterated weak derivative `0` along every family of directions. -/
+/-- The zero function has iterated weak derivative $`0` along every family of directions. -/
 @[simp]
 theorem hasWeakIteratedLineDerivOn_zero [CompleteSpace F] :
     HasWeakIteratedLineDerivOn μ Ω (0 : E → F) (0 : E → F) v :=
@@ -288,7 +305,7 @@ section Integrability
 
 variable [MeasurableSpace E] [OpensMeasurableSpace E] {μ : Measure E} {u u' : E → F}
 
-/-- Weak differentiation along `v` is additive. -/
+/-- Weak differentiation along {lean}`v` is additive. -/
 theorem HasWeakIteratedLineDerivOn.add {u₁ u₁' u₂ u₂' : E → F}
     (h₁ : HasWeakIteratedLineDerivOn μ Ω u₁ u₁' v) (h₂ : HasWeakIteratedLineDerivOn μ Ω u₂ u₂' v) :
     HasWeakIteratedLineDerivOn μ Ω (u₁ + u₂) (u₁' + u₂') v := by
@@ -302,7 +319,7 @@ theorem HasWeakIteratedLineDerivOn.add {u₁ u₁' u₂ u₂' : E → F}
     h₁.integral_iteratedLineDerivOp_smul_eq_neg_one_pow_smul,
     h₂.integral_iteratedLineDerivOp_smul_eq_neg_one_pow_smul, smul_add]
 
-/-- Weak differentiation along `v` is compatible with subtraction. -/
+/-- Weak differentiation along {lean}`v` is compatible with subtraction. -/
 theorem HasWeakIteratedLineDerivOn.sub {u₁ u₁' u₂ u₂' : E → F}
     (h₁ : HasWeakIteratedLineDerivOn μ Ω u₁ u₁' v) (h₂ : HasWeakIteratedLineDerivOn μ Ω u₂ u₂' v) :
     HasWeakIteratedLineDerivOn μ Ω (u₁ - u₂) (u₁' - u₂') v := by
@@ -321,15 +338,17 @@ theorem HasWeakIteratedLineDerivOn.sum {ι : Type*} [CompleteSpace F] {w w' : ι
     simpa only [Finset.sum_insert ha] using
       (h a (Finset.mem_insert_self a s)).add (ih fun i hi => h i (Finset.mem_insert_of_mem hi))
 
-/-- **Iterated weak derivatives along words in a basis give all of them.** Let `b` be a finite
-basis of `E` and, for every word `i : Fin n → ι`, let `g i` be the weak derivative of `u` along the
-basis directions `b ∘ i`. Then for all directions `v`, expanding each `v j` in the basis gives the
-weak derivative of `u` along `v`:
+/-- *Iterated weak derivatives along words in a basis give all of them.* Let {lean}`b` be a finite
+basis of {lean}`E` and, for every word $`i : \operatorname{Fin}(n) \to \iota`, let $`g(i)` be the
+weak derivative of {lean}`u` along the basis directions $`b \circ i`. Then for all directions
+{lean}`v`, expanding each $`v(j)` in the basis gives the weak derivative of {lean}`u` along
+{lean}`v`:
 
-`∂^{v} u = ∑ᵢ (∏ⱼ b.repr (v j) (i j)) • g i`.
+$`\partial^{v} u = \sum_i \bigl(\prod_j \operatorname{repr}_b(v(j))(i(j))\bigr) \cdot g(i)`, i.e.
+{lean}`fun x => ∑ i, (∏ j, b.repr (v j) (i j)) • g i x`.
 
-Local integrability of `u` is a separate hypothesis because it is not implied by the basis words
-when `E` is trivial and `n > 0`. -/
+Local integrability of {lean}`u` is a separate hypothesis because it is not implied by the basis
+words when {lean}`E` is trivial and $`n > 0`. -/
 theorem _root_.Module.Basis.hasWeakIteratedLineDerivOn_of_forall {ι : Type*} [Fintype ι]
     [CompleteSpace F] (b : Module.Basis ι ℝ E) {g : (Fin n → ι) → E → F}
     (hu : LocallyIntegrableOn u Ω μ) (h : ∀ i, HasWeakIteratedLineDerivOn μ Ω u (g i) (b ∘ i))
@@ -361,8 +380,8 @@ theorem _root_.Module.Basis.hasWeakIteratedLineDerivOn_of_forall {ι : Type*} [F
     smul_comm]
 
 omit [OpensMeasurableSpace E] in
-/-- Replacing `u` by a function agreeing with it almost everywhere on `Ω` preserves its iterated
-weak derivatives. -/
+/-- Replacing {lean}`u` by a function agreeing with it almost everywhere on {lean}`Ω` preserves its
+iterated weak derivatives. -/
 theorem HasWeakIteratedLineDerivOn.congr_ae {w : E → F} (h : HasWeakIteratedLineDerivOn μ Ω u u' v)
     (hw : u =ᵐ[μ.restrict Ω] w) : HasWeakIteratedLineDerivOn μ Ω w u' v := by
   refine ⟨h.completeSpace, h.locallyIntegrableOn.congr hw, h.locallyIntegrableOn_deriv,
@@ -376,8 +395,8 @@ theorem HasWeakIteratedLineDerivOn.congr_ae {w : E → F} (h : HasWeakIteratedLi
       zero_smul]
 
 omit [OpensMeasurableSpace E] in
-/-- Replacing `u'` by a function agreeing with it almost everywhere on `Ω` preserves the iterated
-weak derivative. -/
+/-- Replacing {lean}`u'` by a function agreeing with it almost everywhere on {lean}`Ω` preserves the
+iterated weak derivative. -/
 theorem HasWeakIteratedLineDerivOn.congr_ae_deriv {w : E → F}
     (h : HasWeakIteratedLineDerivOn μ Ω u u' v) (hw : u' =ᵐ[μ.restrict Ω] w) :
     HasWeakIteratedLineDerivOn μ Ω u w v := by
@@ -401,8 +420,8 @@ section Uniqueness
 variable [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ E] {μ : Measure E}
   {u u' : E → F}
 
-/-- **An iterated weak derivative is unique almost everywhere.** Two weak derivatives of `u` along
-the same directions on `Ω` agree almost everywhere on `Ω`. -/
+/-- *An iterated weak derivative is unique almost everywhere.* Two weak derivatives of {lean}`u`
+along the same directions on {lean}`Ω` agree almost everywhere on {lean}`Ω`. -/
 theorem HasWeakIteratedLineDerivOn.ae_eq {u₁' u₂' : E → F}
     (h₁ : HasWeakIteratedLineDerivOn μ Ω u u₁' v) (h₂ : HasWeakIteratedLineDerivOn μ Ω u u₂' v) :
     u₁' =ᵐ[μ.restrict Ω] u₂' := by
@@ -416,8 +435,8 @@ theorem HasWeakIteratedLineDerivOn.ae_eq {u₁' u₂' : E → F}
     ((h₁.integral_iteratedLineDerivOp_smul_eq_neg_one_pow_smul φ).symm.trans
       (h₂.integral_iteratedLineDerivOp_smul_eq_neg_one_pow_smul φ))
 
-/-- An order-zero weak derivative of `u` is a function agreeing with `u` almost everywhere on
-`Ω`. -/
+/-- An order-zero weak derivative of {lean}`u` is a function agreeing with {lean}`u` almost
+everywhere on {lean}`Ω`. -/
 theorem hasWeakIteratedLineDerivOn_fin_zero_iff (v : Fin 0 → E) :
     HasWeakIteratedLineDerivOn μ Ω u u' v ↔
       CompleteSpace F ∧ LocallyIntegrableOn u Ω μ ∧ u' =ᵐ[μ.restrict Ω] u :=
@@ -435,9 +454,9 @@ section Classical
 variable [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ E] [CompleteSpace F]
   {μ : Measure E} [μ.IsAddHaarMeasure]
 
-/-- **A `Cⁿ` function is weakly differentiable to order `n`**, with iterated weak derivative along
-`v` its classical one `x ↦ iteratedFDeriv ℝ n u x v`, for an additive Haar measure `μ`. Only
-smoothness inside the open set `Ω` is used. -/
+/-- *A $`C^n` function is weakly differentiable to order {lean}`n`*, with iterated weak derivative
+along {lean}`v` its classical one {lean}`fun x => iteratedFDeriv ℝ n u x v`, for an additive Haar
+measure {lean}`μ`. Only smoothness inside the open set {lean}`Ω` is used. -/
 theorem _root_.ContDiffOn.hasWeakIteratedLineDerivOn_iteratedFDeriv {u : E → F}
     (hu : ContDiffOn ℝ n u Ω) (v : Fin n → E) :
     HasWeakIteratedLineDerivOn μ Ω u (fun x => iteratedFDeriv ℝ n u x v) v := by
@@ -477,11 +496,11 @@ open scoped ENNReal
 variable [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ E] {μ : Measure E}
   [μ.HasTemperateGrowth] {u u' : E → F}
 
-/-- **Schwartz tests detect iterated weak derivatives on the whole space.** For `u ∈ Lᵖ(μ)` and
-`u' ∈ L^q(μ)`, `1 ≤ p, q ≤ ∞`, with `μ` of temperate growth on a finite-dimensional space, `u'` is
-the weak derivative of `u` along `v` on the whole space exactly when the integration-by-parts
-identity holds for every real Schwartz function. No intermediate derivative is assumed to
-exist. -/
+/-- *Schwartz tests detect iterated weak derivatives on the whole space.* For $`u \in L^p(\mu)` and
+$`u' \in L^q(\mu)`, $`1 \le p, q \le \infty`, with {lean}`μ` of temperate growth on a
+finite-dimensional space, {lean}`u'` is the weak derivative of {lean}`u` along {lean}`v` on the
+whole space exactly when the integration-by-parts identity holds for every real Schwartz function.
+No intermediate derivative is assumed to exist. -/
 theorem hasWeakIteratedLineDerivOn_top_iff_schwartzMap [CompleteSpace F] {p q : ℝ≥0∞}
     (hp : 1 ≤ p) (hq : 1 ≤ q) (hu : MemLp u p μ) (hu' : MemLp u' q μ) :
     HasWeakIteratedLineDerivOn μ ⊤ u u' v ↔

@@ -7,33 +7,38 @@ module
 
 public import TauCeti.Analysis.Sobolev.W1p.BoundaryPart
 import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Membership in `W^{1,p}_Γ(Ω)` is a local property
+# Membership in $`W^{1,p}_{\Gamma}(\Omega)` is a local property
 
-Let `Ω` be a bounded open subset of a finite-dimensional real inner product space, `Γ` a set and
-`1 ≤ p ≤ ∞`. This file proves that membership in the space `W^{1,p}_Γ(Ω)` of Sobolev functions
-vanishing on `Γ` (`TauCeti.w1pVanishingOnSubmodule`) can be checked near each point of
-`closure Ω`: if every such point has a neighbourhood `U` with `ψ u ∈ W^{1,p}_Γ(Ω)` for every
-smooth `ψ`, bounded together with its gradient on `Ω`, whose support lies in `U`, then
-`u ∈ W^{1,p}_Γ(Ω)` (`TauCeti.mem_w1pVanishingOnSubmodule_of_forall_mem_closure`).
+Let $`\Omega` be a bounded open subset of a finite-dimensional real inner product space, $`\Gamma` a
+set and $`1 \le p \le \infty`. This file proves that membership in the space
+$`W^{1,p}_{\Gamma}(\Omega)` of Sobolev functions vanishing on $`\Gamma`
+({name}`TauCeti.w1pVanishingOnSubmodule`) can be checked near each point of
+$`\operatorname{closure}(\Omega)`: if every such point has a neighbourhood $`U` with
+$`\psi u \in W^{1,p}_{\Gamma}(\Omega)` for every smooth $`\psi`, bounded together with its gradient
+on $`\Omega`, whose support lies in $`U`, then $`u \in W^{1,p}_{\Gamma}(\Omega)`
+({forward}`TauCeti.mem_w1pVanishingOnSubmodule_of_forall_mem_closure`).
 
 This is how boundary conditions are verified chart by chart. For instance, the trace
-characterization of `W^{1,p}_Γ(Ω)` on a Lipschitz domain is local in this sense: it reduces to
-showing `ψ u ∈ W^{1,p}_Γ(Ω)` for cutoffs `ψ` supported in single boundary charts, where `Ω` and `Γ`
-can be flattened.
+characterization of $`W^{1,p}_{\Gamma}(\Omega)` on a Lipschitz domain is local in this sense: it
+reduces to showing $`\psi u \in W^{1,p}_{\Gamma}(\Omega)` for cutoffs $`\psi` supported in single
+boundary charts, where $`\Omega` and $`\Gamma` can be flattened.
 
 ## The argument
 
-The closure of `Ω` is compact, so finitely many of the interiors of the neighbourhoods cover it,
-and a smooth partition of unity `∑ᵢ χᵢ = 1` on `closure Ω` subordinate to them exists
-(`IsCompact.exists_contDiff_tsupport_subset_finset_sum_eq_one`). Each `χᵢ` has compact support, so
-it is bounded together with its gradient, and `u = ∑ᵢ χᵢ u` is a finite sum of elements of the
-subspace `W^{1,p}_Γ(Ω)`.
+The closure of $`\Omega` is compact, so finitely many of the interiors of the neighbourhoods cover
+it, and a smooth partition of unity $`\sum_i \chi_i = 1` on $`\operatorname{closure}(\Omega)`
+subordinate to them exists ({name}`IsCompact.exists_contDiff_tsupport_subset_finset_sum_eq_one`).
+Each $`\chi_i` has compact support, so it is bounded together with its gradient, and
+$`u = \sum_i \chi_i u` is a finite sum of elements of the subspace $`W^{1,p}_{\Gamma}(\Omega)`.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §5.5 (localization of boundary
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §5.5 (localization of boundary
   conditions by a partition of unity subordinate to boundary charts).
 -/
 
@@ -50,9 +55,10 @@ variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpa
   [FiniteDimensional ℝ E] [BorelSpace E] {mu : Measure E} [mu.IsAddHaarMeasure]
   {Omega : Opens E} {p : ℝ≥0∞} [Fact (1 ≤ p)] {Γ : Set E}
 
-/-- **Membership in `W^{1,p}_Γ(Ω)` is local.** Let `Ω` be bounded. If every point of `closure Ω`
-has a neighbourhood `U` such that `ψ u ∈ W^{1,p}_Γ(Ω)` for every smooth `ψ` bounded together with
-its gradient on `Ω` and supported in `U`, then `u ∈ W^{1,p}_Γ(Ω)`. -/
+/-- *Membership in $`W^{1,p}_{\Gamma}(\Omega)` is local.* Let $`\Omega` be bounded. If every point
+of $`\operatorname{closure}(\Omega)` has a neighbourhood $`U` such that
+$`\psi u \in W^{1,p}_{\Gamma}(\Omega)` for every smooth $`\psi` bounded together with its gradient
+on $`\Omega` and supported in $`U`, then $`u \in W^{1,p}_{\Gamma}(\Omega)`. -/
 theorem mem_w1pVanishingOnSubmodule_of_forall_mem_closure
     (hb : Bornology.IsBounded (Omega : Set E)) {u : W1p mu Omega p}
     (h : ∀ x ∈ closure (Omega : Set E), ∃ U ∈ 𝓝 x, ∀ (psi : E → ℝ) (hpsi : ContDiff ℝ ∞ psi)

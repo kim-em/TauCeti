@@ -12,51 +12,56 @@ import Mathlib.MeasureTheory.Integral.Prod
 import TauCeti.Analysis.Convex.Star
 import TauCeti.MeasureTheory.Integral.Dilation
 import TauCeti.MeasureTheory.Measure.OpenPos
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Sobolev representation formula
 
-Let `ψ` be a continuous compactly supported cutoff of integral one on a finite-dimensional real
-normed space `E` of dimension `n`, and let `u` be `C^(m+1)` on an open set `Ω` such that the
-segment from `x` to every point of `tsupport ψ` lies in `Ω`. Averaging the Taylor polynomials
-`T^m_y u` against `ψ` leaves an error at `x` which is an integral of the top derivative of `u`
-against an explicit kernel:
+Let $`\psi` be a continuous compactly supported cutoff of integral one on a finite-dimensional real
+normed space $`E` of dimension $`n`, and let $`u` be $`C^{m+1}` on an open set $`\Omega` such that
+the segment from $`x` to every point of $`\operatorname{tsupport}(\psi)` lies in $`\Omega`.
+Averaging the Taylor polynomials $`T^m_y u` against $`\psi` leaves an error at $`x` which is an
+integral of the top derivative of $`u` against an explicit kernel:
 
-`u x - ∫ ψ(y) T^m_y u (x) dy = (1/m!) ∫_Ω k_ψ(x, z) D^(m+1) u(z) (x - z, …, x - z) dz`,
+$`u(x) - \int \psi(y) T^m_y u(x) \, dy = \frac{1}{m!} \int_\Omega k_\psi(x, z) D^{m+1} u(z)(x - z, \ldots, x - z) \, dz`,
 
-where the **representation kernel** is
+where the *representation kernel* is
 
-`k_ψ(x, z) = ∫₀¹ t^(-(n+1)) ψ (x + t⁻¹ (z - x)) dt`.
+$`k_\psi(x, z) = \int_0^1 t^{-(n+1)} \psi(x + t^{-1}(z - x)) \, dt`.
 
-The kernel `k_ψ(x, z)` vanishes unless `z` lies on a segment from `x` to a point of the support of
-`ψ`, and if `|ψ| ≤ M` with the support of `ψ` in the closed ball of radius `R` about `x`, then
-`|k_ψ(x, z)| ≤ M R^n / (n ‖x - z‖^n)` for `z ≠ x`. So the integrand of the formula at `z` is at
-most `M R^n / n · ‖x - z‖^(m+1-n)` times the norm of the top derivative at `z`. For the
-normalized ball bump of radius `ρ` on a domain containing that ball and of diameter at most
-`γ ρ`, the constant depends only on `n`, `γ` and the Haar measure of the unit ball.
+The kernel $`k_{\psi}(x, z)` vanishes unless $`z` lies on a segment from $`x` to a point of the
+support of $`\psi`, and if $`|\psi| \le M` with the support of $`\psi` in the closed ball of radius
+$`R` about $`x`, then $`|k_{\psi}(x, z)| \le M R^n / (n \|x - z\|^n)` for $`z \ne x`. So the
+integrand of the formula at $`z` is at most $`M R^n / n \cdot \|x - z\|^{m+1-n}` times the norm of
+the top derivative at $`z`. For the normalized ball bump of radius $`\rho` on a domain containing
+that ball and of diameter at most $`\gamma \rho`, the constant depends only on $`n`, $`\gamma` and
+the Haar measure of the unit ball.
 
-On Euclidean space, the averaged Taylor polynomial of an `Lᵖ` class with a `C^(m+1)`
-representative is the average of the Taylor polynomials, so the formula expresses its error.
-Its extension to every Sobolev function, almost everywhere, is
-`TauCeti.Wkp.value_sub_averagedTaylorPolynomialLp_ae_eq_setIntegral_representationKernel`.
+On Euclidean space, the averaged Taylor polynomial of an $`L^p` class with a $`C^{m+1}`
+representative is the average of the Taylor polynomials, so the formula expresses its error. Its
+extension to every Sobolev function, almost everywhere, is
+{name (scope := "TauCeti.Analysis.Sobolev.Wkp.Representation")}`TauCeti.Wkp.value_sub_averagedTaylorPolynomialLp_ae_eq_setIntegral_representationKernel`.
 
 ## Main declarations
 
-* `TauCeti.representationKernel`: the kernel `k_ψ(x, z)`, jointly strongly measurable for
-  measurable `ψ` (`TauCeti.stronglyMeasurable_uncurry_representationKernel`).
-* `TauCeti.representationKernel_eq_zero_of_forall_notMem_segment`: its support.
-* `TauCeti.abs_representationKernel_le`, `TauCeti.norm_representationKernel_smul_apply_le`: the
-  bounds on the kernel and on the integrand of the formula.
-* `TauCeti.abs_representationKernel_normed_ballBump_le`: the kernel bound for the normalized ball
-  bump in terms of the chunkiness.
-* `TauCeti.sub_integral_smul_taylorPolynomial_eq_setIntegral_representationKernel`: the
+* {forward}`TauCeti.representationKernel`: the kernel $`k_{\psi}(x, z)`, jointly strongly measurable
+  for measurable $`\psi` ({forward}`TauCeti.stronglyMeasurable_uncurry_representationKernel`).
+* {forward}`TauCeti.representationKernel_eq_zero_of_forall_notMem_segment`: its support.
+* {forward}`TauCeti.abs_representationKernel_le`,
+  {forward}`TauCeti.norm_representationKernel_smul_apply_le`: the bounds on the kernel and on the
+  integrand of the formula.
+* {forward}`TauCeti.abs_representationKernel_normed_ballBump_le`: the kernel bound for the
+  normalized ball bump in terms of the chunkiness.
+* {forward}`TauCeti.sub_integral_smul_taylorPolynomial_eq_setIntegral_representationKernel`: the
   representation formula.
-* `TauCeti.sub_averagedTaylorPolynomialLp_eq_setIntegral_representationKernel`: the formula for the
-  averaged Taylor polynomial on Euclidean space.
+* {forward}`TauCeti.sub_averagedTaylorPolynomialLp_eq_setIntegral_representationKernel`: the formula
+  for the averaged Taylor polynomial on Euclidean space.
 
 ## References
 
-* S. C. Brenner, L. R. Scott, *The Mathematical Theory of Finite Element Methods*, 3rd ed.,
+* S. C. Brenner, L. R. Scott, _The Mathematical Theory of Finite Element Methods_, 3rd ed.,
   Springer (2008), Proposition 4.2.8.
 -/
 
@@ -73,8 +78,8 @@ section Kernel
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- The **representation kernel** of a cutoff `ψ` on a real normed space of dimension `n`:
-`k_ψ(x, z) = ∫₀¹ t^(-(n+1)) ψ (x + t⁻¹ (z - x)) dt`. It is the kernel of the Sobolev
+/-- The *representation kernel* of a cutoff {lean}`ψ` on a real normed space of dimension $`n`:
+$`k_\psi(x, z) = \int_0^1 t^{-(n+1)} \psi(x + t^{-1}(z - x)) \, dt`. It is the kernel of the Sobolev
 representation formula for the error of the averaged Taylor polynomial. -/
 def representationKernel (ψ : E → ℝ) (x z : E) : ℝ :=
   ∫ t in Ioc (0 : ℝ) 1, (t ^ (finrank ℝ E + 1))⁻¹ * ψ (x + t⁻¹ • (z - x))
@@ -84,7 +89,7 @@ theorem representationKernel_def (ψ : E → ℝ) (x z : E) :
       ∫ t in Ioc (0 : ℝ) 1, (t ^ (finrank ℝ E + 1))⁻¹ * ψ (x + t⁻¹ • (z - x)) :=
   (rfl)
 
-/-- The representation kernel of a measurable cutoff is jointly strongly measurable in `(x, z)`. -/
+/-- The representation kernel of a measurable cutoff is jointly strongly measurable in $`(x, z)`. -/
 theorem stronglyMeasurable_uncurry_representationKernel [MeasurableSpace E] [BorelSpace E]
     [SecondCountableTopology E] {ψ : E → ℝ} (hψ : Measurable ψ) :
     StronglyMeasurable (uncurry (representationKernel ψ)) := by
@@ -93,8 +98,8 @@ theorem stronglyMeasurable_uncurry_representationKernel [MeasurableSpace E] [Bor
     Measurable.stronglyMeasurable (by fun_prop)
   exact hF.integral_prod_right' (ν := volume.restrict (Ioc (0 : ℝ) 1))
 
-/-- The representation kernel `k_ψ(x, z)` vanishes unless `z` lies on a segment from `x` to a
-point of the support of `ψ`. -/
+/-- The representation kernel $`k_{\psi}(x, z)` vanishes unless {lean}`z` lies on a segment from
+{lean}`x` to a point of the support of {lean}`ψ`. -/
 theorem representationKernel_eq_zero_of_forall_notMem_segment {ψ : E → ℝ} {x z : E}
     (hz : ∀ y ∈ support ψ, z ∉ segment ℝ x y) : representationKernel ψ x z = 0 := by
   rw [representationKernel_def]
@@ -104,8 +109,9 @@ theorem representationKernel_eq_zero_of_forall_notMem_segment {ψ : E → ℝ} {
   rw [segment_eq_image']
   exact ⟨t, Ioc_subset_Icc_self ht, by simp [smul_smul, mul_inv_cancel₀ ht.1.ne']⟩
 
-/-- If the support of `ψ` lies in the closed ball of radius `R` about `x`, a nonzero value of the
-integrand of `representationKernel ψ x z` at the parameter `t > 0` forces `‖x - z‖ ≤ t R`. -/
+/-- If the support of {lean}`ψ` lies in the closed ball of radius {lean}`R` about {lean}`x`, a
+nonzero value of the integrand of {lean}`representationKernel ψ x z` at the parameter $`t > 0`
+forces $`\|x - z\| \le t R`. -/
 private theorem norm_sub_le_mul_of_apply_ne_zero {ψ : E → ℝ} {R : ℝ} {x z : E}
     (hsupp : support ψ ⊆ closedBall x R) {t : ℝ} (ht : 0 < t) (h : ψ (x + t⁻¹ • (z - x)) ≠ 0) :
     ‖x - z‖ ≤ t * R := by
@@ -113,8 +119,8 @@ private theorem norm_sub_le_mul_of_apply_ne_zero {ψ : E → ℝ} {R : ℝ} {x z
   rwa [dist_eq_norm, add_sub_cancel_left, norm_smul, norm_inv, Real.norm_of_nonneg ht.le,
     norm_sub_rev, inv_mul_le_iff₀ ht] at hmem
 
-/-- The integrand of `representationKernel ψ x z` is at most `M t^(-(n+1))` for
-`t ≥ ‖x - z‖ / R`, and vanishes below. -/
+/-- The integrand of {lean}`representationKernel ψ x z` is at most $`M t^{-(n+1)}` for
+$`t \ge \|x - z\| / R`, and vanishes below. -/
 private theorem norm_representationKernel_integrand_le {ψ : E → ℝ} {M R : ℝ} {x z : E}
     (hM : ∀ y, ‖ψ y‖ ≤ M) (hR : 0 < R) (hsupp : support ψ ⊆ closedBall x R) {t : ℝ}
     (ht : 0 < t) :
@@ -134,9 +140,10 @@ private theorem norm_representationKernel_integrand_le {ψ : E → ℝ} {M R : �
 
 variable [FiniteDimensional ℝ E] [Nontrivial E]
 
-/-- **Size of the representation kernel.** If `|ψ| ≤ M` and the support of `ψ` lies in the closed
-ball of radius `R` about `x`, then `|k_ψ(x, z)| ≤ M R^n / (n ‖x - z‖^n)` for `z ≠ x`, where
-`n ≥ 1` is the dimension. -/
+/-- *Size of the representation kernel.* If $`|\psi| \le M` and the support of {lean}`ψ` lies in the
+closed ball of radius {lean}`R` about {lean}`x`, then
+$`|k_{\psi}(x, z)| \le M R^n / (n \|x - z\|^n)` for $`z \ne x`, where $`n \ge 1` is the dimension.
+-/
 theorem abs_representationKernel_le {ψ : E → ℝ} {M R : ℝ} {x z : E} (hM : ∀ y, ‖ψ y‖ ≤ M)
     (hR : 0 ≤ R) (hsupp : support ψ ⊆ closedBall x R) (hz : z ≠ x) :
     |representationKernel ψ x z| ≤
@@ -181,9 +188,9 @@ theorem abs_representationKernel_le {ψ : E → ℝ} {M R : ℝ} {x z : E} (hM :
         Real.rpow_natCast]
       field_simp
 
-/-- **Size of the integrand of the representation formula.** Under the hypotheses of
-`TauCeti.abs_representationKernel_le`, the kernel applied to an `(m+1)`-linear map `G` at
-`x - z` is at most `M R^n / n · ‖x - z‖^(m+1-n) · ‖G‖` for `z ≠ x`. -/
+/-- *Size of the integrand of the representation formula.* Under the hypotheses of
+{name}`TauCeti.abs_representationKernel_le`, the kernel applied to an $`(m+1)`-linear map {lean}`G`
+at $`x - z` is at most $`M R^n / n \cdot \|x - z\|^{m+1-n} \cdot \|G\|` for $`z \ne x`. -/
 theorem norm_representationKernel_smul_apply_le {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] {ψ : E → ℝ} {M R : ℝ} {x z : E} {m : ℕ} (hM : ∀ y, ‖ψ y‖ ≤ M)
     (hR : 0 ≤ R) (hsupp : support ψ ⊆ closedBall x R) (hz : z ≠ x)
@@ -204,10 +211,11 @@ theorem norm_representationKernel_smul_apply_le {F : Type*} [NormedAddCommGroup 
 
 variable [MeasurableSpace E] [BorelSpace E] (μ : Measure E) [μ.IsAddHaarMeasure]
 
-/-- **The representation kernel of the normalized ball bump.** Let `Ω` be bounded and contain the
-ball of radius `ρ > 0` about `x₀`, with `diam Ω ≤ γ ρ`. For `x ∈ Ω` and `z ≠ x`, the kernel of
-`(ballBump x₀ hρ).normed μ` satisfies
-`|k(x, z)| ≤ (4 γ)^n / (n μ(B(0, 1))) · ‖x - z‖^(-n)`, where `n ≥ 1` is the dimension. -/
+/-- *The representation kernel of the normalized ball bump.* Let {lean}`Ω` be bounded and contain
+the ball of radius $`\rho > 0` about {lean}`x₀`, with $`\operatorname{diam} \Omega \le \gamma \rho`.
+For $`x \in \Omega` and $`z \ne x`, the kernel of {lean}`(ballBump x₀ hρ).normed μ` satisfies
+$`|k(x, z)| \le (4 \gamma)^n / (n \mu(B(0, 1))) \cdot \|x - z\|^{-n}`, where $`n \ge 1` is the
+dimension. -/
 theorem abs_representationKernel_normed_ballBump_le {Ω : Set E} (hb : Bornology.IsBounded Ω)
     {x₀ : E} {ρ γ : ℝ} (hρ : 0 < ρ) (hball : ball x₀ ρ ⊆ Ω)
     (hdiam : diam Ω ≤ γ * ρ) {x z : E} (hx : x ∈ Ω) (hz : z ≠ x) :
@@ -239,20 +247,20 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddComm
   [NormedSpace ℝ F] {Ω : Set E} {u : E → F} {ψ : E → ℝ} {x : E} {m : ℕ}
   {D : E → ContinuousMultilinearMap ℝ (fun _ : Fin (m + 1) ↦ E) F}
 
-/-- The integrand of the averaged Taylor remainder: the weight `ψ y` times the top-order term at
-the point of parameter `t` on the segment from `x` to the centre `y`. -/
+/-- The integrand of the averaged Taylor remainder: the weight {lean}`ψ y` times the top-order term
+at the point of parameter {lean}`t` on the segment from {lean}`x` to the centre {lean}`y`. -/
 private def segmentIntegrand (D : E → ContinuousMultilinearMap ℝ (fun _ : Fin (m + 1) ↦ E) F)
     (ψ : E → ℝ) (x y : E) (t : ℝ) : F :=
   ψ y • (t ^ m • D (x + t • (y - x)) (fun _ ↦ x - y))
 
-/-- The integrand of the representation formula before integrating out `t`: the integrand of
-`representationKernel ψ x w` times the top-order term at `w`. -/
+/-- The integrand of the representation formula before integrating out {lean}`t`: the integrand of
+{lean}`representationKernel ψ x w` times the top-order term at {lean}`w`. -/
 private def kernelIntegrand (D : E → ContinuousMultilinearMap ℝ (fun _ : Fin (m + 1) ↦ E) F)
     (ψ : E → ℝ) (x : E) (t : ℝ) (w : E) : F :=
   ((t ^ (finrank ℝ E + 1))⁻¹ * ψ (x + t⁻¹ • (w - x))) • D w (fun _ ↦ x - w)
 
-/-- The substitution `w = x + t • (y - x)`, of Jacobian `t ^ n`, carries `segmentIntegrand` to
-`kernelIntegrand`. -/
+/-- The substitution $`w = x + t \cdot (y - x)`, of Jacobian $`t^n`, carries
+{name}`segmentIntegrand` to {name}`kernelIntegrand`. -/
 private theorem segmentIntegrand_eq (D : E → ContinuousMultilinearMap ℝ (fun _ : Fin (m + 1) ↦ E) F)
     (ψ : E → ℝ) (x y : E) {t : ℝ} (ht : t ≠ 0) :
     segmentIntegrand D ψ x y t = t ^ finrank ℝ E • kernelIntegrand D ψ x t (x + t • (y - x)) := by
@@ -265,8 +273,8 @@ private theorem segmentIntegrand_eq (D : E → ContinuousMultilinearMap ℝ (fun
   field_simp
   ring
 
-/-- At a nonzero parameter `t`, `kernelIntegrand` vanishes off the image of `tsupport ψ` under the
-homothety of ratio `t` about `x`. -/
+/-- At a nonzero parameter {lean}`t`, {name}`kernelIntegrand` vanishes off the image of
+{lean}`tsupport ψ` under the homothety of ratio {lean}`t` about {lean}`x`. -/
 private theorem kernelIntegrand_eq_zero {t : ℝ} (ht : t ≠ 0) {w : E}
     (hw : w ∉ (fun y ↦ x + t • (y - x)) '' tsupport ψ) : kernelIntegrand D ψ x t w = 0 := by
   by_contra h
@@ -301,8 +309,9 @@ private theorem integrable_segmentIntegrand (hD : ContinuousOn D Ω) (hψ : Cont
   exact (hcont.integrableOn_compact (hc.isCompact.prod isCompact_Icc)).mono_set
     (prod_mono le_rfl Ioc_subset_Icc_self)
 
-/-- For each `t ∈ (0, 1]`, the substitution `w = x + t • (y - x)` carries the integral of
-`segmentIntegrand` over the centres to the integral of `kernelIntegrand` over `Ω`. -/
+/-- For each $`t \in (0, 1]`, the substitution $`w = x + t \cdot (y - x)` carries the integral of
+{name}`segmentIntegrand` over the centres to the integral of {name}`kernelIntegrand` over {lean}`Ω`.
+-/
 private theorem setIntegral_segmentIntegrand_eq
     (hseg : ∀ y ∈ tsupport ψ, ∀ t ∈ Icc (0 : ℝ) 1, x + t • (y - x) ∈ Ω) {t : ℝ}
     (ht : t ∈ Ioc (0 : ℝ) 1) :
@@ -314,7 +323,7 @@ private theorem setIntegral_segmentIntegrand_eq
     ← Measure.integral_pow_finrank_smul_comp_add_smul_sub μ (kernelIntegrand D ψ x t) x ht0]
   exact integral_congr_ae (Eventually.of_forall fun y ↦ segmentIntegrand_eq D ψ x y ht0.ne')
 
-/-- The norm version of `setIntegral_segmentIntegrand_eq`. -/
+/-- The norm version of {name}`setIntegral_segmentIntegrand_eq`. -/
 private theorem setIntegral_norm_segmentIntegrand_eq
     (hseg : ∀ y ∈ tsupport ψ, ∀ t ∈ Icc (0 : ℝ) 1, x + t • (y - x) ∈ Ω) {t : ℝ}
     (ht : t ∈ Ioc (0 : ℝ) 1) :
@@ -370,11 +379,11 @@ private theorem integrable_kernelIntegrand (hΩ : IsOpen Ω) (hD : ContinuousOn 
 
 variable [CompleteSpace F]
 
-/-- **The Sobolev representation formula.** Let `ψ` be a continuous compactly supported cutoff
-of integral one, and let `u` be `C^(m+1)` on an open set `Ω` containing the segment from `x` to
-every point of `tsupport ψ`. Then the error at `x` of averaging the Taylor polynomials of degree
-`m` of `u` against `ψ` is
-`(1/m!) ∫_Ω k_ψ(x, z) D^(m+1) u(z) (x - z, …, x - z) dz`. -/
+/-- *The Sobolev representation formula.* Let {lean}`ψ` be a continuous compactly supported cutoff
+of integral one, and let {lean}`u` be $`C^{m+1}` on an open set {lean}`Ω` containing the segment
+from {lean}`x` to every point of {lean}`tsupport ψ`. Then the error at {lean}`x` of averaging the
+Taylor polynomials of degree {lean}`m` of {lean}`u` against {lean}`ψ` is
+$`(1/m!) \int_{\Omega} k_{\psi}(x, z) D^{m+1} u(z) (x - z, \ldots, x - z) dz`. -/
 theorem sub_integral_smul_taylorPolynomial_eq_setIntegral_representationKernel
     (hΩ : IsOpen Ω) (hu : ContDiffOn ℝ (m + 1) u Ω) (hψ : Continuous ψ)
     (hc : HasCompactSupport ψ)
@@ -431,11 +440,12 @@ variable {ι : Type*} [Fintype ι] {μ : Measure (EuclideanSpace ℝ ι)} [μ.Is
   {Ω : Set (EuclideanSpace ℝ ι)} {u ψ : EuclideanSpace ℝ ι → ℝ} {p : ℝ≥0∞} [Fact (1 ≤ p)]
   {m : ℕ}
 
-/-- **The representation formula for the averaged Taylor polynomial.** On an open domain `Ω`,
-star-convex about each point in the topological support of a compactly supported `C^m` cutoff `ψ`
-of integral one, let the `Lᵖ` class `f` have a `C^(m+1)` representative `u`. Then at every
-`x ∈ Ω` the error of the degree-`m` averaged Taylor polynomial of `f` is
-`(1/m!) ∫_Ω k_ψ(x, z) D^(m+1) u(z) (x - z, …, x - z) dz`. -/
+/-- *The representation formula for the averaged Taylor polynomial.* On an open domain {lean}`Ω`,
+star-convex about each point in the topological support of a compactly supported $`C^m` cutoff
+{lean}`ψ` of integral one, let the $`L^p` class {lean}`f` have a $`C^{m+1}` representative
+{lean}`u`. Then at every $`x \in \Omega` the error of the degree-{lean}`m` averaged Taylor
+polynomial of {lean}`f` is
+$`(1/m!) \int_{\Omega} k_{\psi}(x, z) D^{m+1} u(z) (x - z, \ldots, x - z) dz`. -/
 theorem sub_averagedTaylorPolynomialLp_eq_setIntegral_representationKernel
     (hΩ : IsOpen Ω) (hu : ContDiffOn ℝ (m + 1) u Ω) (hψ : ContDiff ℝ m ψ)
     (hc : HasCompactSupport ψ) (hstar : ∀ y ∈ tsupport ψ, StarConvex ℝ y Ω)

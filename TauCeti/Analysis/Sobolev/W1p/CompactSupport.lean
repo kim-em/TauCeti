@@ -9,78 +9,89 @@ public import TauCeti.Analysis.Sobolev.CompactSupport
 public import TauCeti.Analysis.Sobolev.W1p.Density
 public import TauCeti.Analysis.Sobolev.W1p.Extension
 public import TauCeti.Analysis.Sobolev.W1p.Restriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactly supported Sobolev functions have zero boundary values
 
-`W^{1,p}_0(Ω)` is the closure of the test functions `C_c^∞(Ω)` in `W^{1,p}(Ω)`, the Sobolev form
-of the homogeneous Dirichlet condition.  Deciding that a given function lies in it is, in
-general, a boundary question.  This file settles the case in which there is no boundary to
-answer for: if `u ∈ W^{1,p}(Ω)` vanishes almost everywhere outside a **compact** `K ⊆ Ω`, then
+$`W^{1,p}_0(\Omega)` is the closure of the test functions $`C_c^{\infty}(\Omega)` in
+$`W^{1,p}(\Omega)`, the Sobolev form of the homogeneous Dirichlet condition. Deciding that a given
+function lies in it is, in general, a boundary question. This file settles the case in which there
+is no boundary to answer for: if $`u \in W^{1,p}(\Omega)` vanishes almost everywhere outside a
+*compact* $`K \subseteq \Omega`, then
 
-`u ∈ W^{1,p}_0(Ω)`.
+$`u \in W^{1,p}_0(\Omega)`.
 
-Only the value component is assumed to vanish; the gradient then vanishes off `K` by itself,
+Only the value component is assumed to vanish; the gradient then vanishes off $`K` by itself,
 because a Sobolev function that vanishes on an open set has vanishing weak gradient there
-(`TauCeti.W1p.gradient_ae_eq_zero_of_value_ae_eq_zero`).
+({name}`TauCeti.W1p.gradient_ae_eq_zero_of_value_ae_eq_zero`).
 
 ## The argument
 
-Extending `u` by zero gives a genuine element of `W^{1,p}(ℝⁿ)`
-(`TauCeti.HasWeakFDerivOn.indicator_of_isCompact`), which is where the compact support is used:
-for a general `u ∈ W^{1,p}(Ω)` the zero-extension need not be weakly differentiable at all.  On
-the whole space every Sobolev function is a limit of test functions
-(`TauCeti.W1p.mem_w1p0Submodule_top`), but those test functions are supported anywhere in `ℝⁿ`,
-so they do not exhibit `u` as a limit of test functions *on `Ω`*.  Multiplying by a cutoff `χ`
-which is `1` on `K` and compactly supported inside `Ω` repairs that: it leaves the extension of
-`u` unchanged, while carrying every test function on `ℝⁿ` to a test function on `Ω`.  Since
-`W^{1,p}_0(Ω)` is closed, the limit stays in it, and restricting the extension back to `Ω` gives
-`u` itself.  This step uses only that the cutoff is bounded, with bounded gradient, and supported
-in `Ω` (`TauCeti.W1p.restrictL_contDiffSMul_mem_w1p0Submodule`).
+Extending $`u` by zero gives a genuine element of $`W^{1,p}(\mathbb{R}^n)`
+({name}`TauCeti.HasWeakFDerivOn.indicator_of_isCompact`), which is where the compact support is
+used: for a general $`u \in W^{1,p}(\Omega)` the zero-extension need not be weakly differentiable at
+all. On the whole space every Sobolev function is a limit of test functions
+({name}`TauCeti.W1p.mem_w1p0Submodule_top`), but those test functions are supported anywhere in
+$`\mathbb{R}^n`, so they do not exhibit $`u` as a limit of test functions _on $`\Omega`_.
+Multiplying by a cutoff $`\chi` which is $`1` on $`K` and compactly supported inside $`\Omega`
+repairs that: it leaves the extension of $`u` unchanged, while carrying every test function on
+$`\mathbb{R}^n` to a test function on $`\Omega`. Since $`W^{1,p}_0(\Omega)` is closed, the limit
+stays in it, and restricting the extension back to $`\Omega` gives $`u` itself. This step uses only
+that the cutoff is bounded, with bounded gradient, and supported in $`\Omega`
+({forward}`TauCeti.W1p.restrictL_contDiffSMul_mem_w1p0Submodule`).
 
 ## Consequences
 
-`TauCeti.W1p.contDiffSMul_mem_w1p0Submodule_of_hasCompactSupport` is the form localization
-arguments use: multiplying *any* `u ∈ W^{1,p}(Ω)` by a smooth cutoff compactly supported in `Ω`
-produces an element of `W^{1,p}_0(Ω)`.  The companion
-`TauCeti.W1p.contDiffSMul_mem_w1p0Submodule` needs `u` to lie in `W^{1,p}_0(Ω)` already, which is
-exactly what the compact support replaces here.  This is the localization step of Meyers--Serrin
-density and of interior estimates.
+{forward}`TauCeti.W1p.contDiffSMul_mem_w1p0Submodule_of_hasCompactSupport` is the form localization
+arguments use: multiplying _any_ $`u \in W^{1,p}(\Omega)` by a smooth cutoff compactly supported in
+$`\Omega` produces an element of $`W^{1,p}_0(\Omega)`. The companion
+{name}`TauCeti.W1p.contDiffSMul_mem_w1p0Submodule` needs $`u` to lie in $`W^{1,p}_0(\Omega)`
+already, which is exactly what the compact support replaces here. This is the localization step of
+Meyers--Serrin density and of interior estimates.
 
-`TauCeti.W1p.restrictL_contDiffSMul_mem_w1p0Submodule` needs no compact support, only a function
-given on the whole space: for `w ∈ W^{1,p}(ℝⁿ)` and a bounded smooth `ψ` with
-bounded gradient and `tsupport ψ ⊆ Ω`, the restriction of `ψ w` to `Ω` lies in `W^{1,p}_0(Ω)`.
-Neither `ψ` nor `w` need have compact support, so it applies to unbounded `Ω` such as a half-space.
+{forward}`TauCeti.W1p.restrictL_contDiffSMul_mem_w1p0Submodule` needs no compact support, only a
+function given on the whole space: for $`w \in W^{1,p}(\mathbb{R}^n)` and a bounded smooth $`\psi`
+with bounded gradient and $`\operatorname{tsupport}(\psi) \subseteq \Omega`, the restriction of
+$`\psi w` to $`\Omega` lies in $`W^{1,p}_0(\Omega)`. Neither $`\psi` nor $`w` need have compact
+support, so it applies to unbounded $`\Omega` such as a half-space.
 
 ## Main declarations
 
-* `TauCeti.W1p.mem_w1p0Submodule_of_isCompact`: a compactly supported Sobolev function has zero
-  boundary values.
-* `TauCeti.W1p.contDiffSMul_mem_w1p0Submodule_of_hasCompactSupport`: multiplication by a
-  compactly supported cutoff lands in `W^{1,p}_0(Ω)`.
-* `TauCeti.W1p.exists_clm_w1p0_apply_eq_contDiffSMul`: multiplication by a compactly supported
-  cutoff inside `Ω` is a continuous linear map `W^{1,p}(Ω) → W^{1,p}_0(Ω)`.
-* `TauCeti.W1p.value_comp_restrictL_eq_comp_cutoff`: restricting to `V` and taking values agrees
-  with cutting off by a function equal to one on `V`, taking values on `Ω` and restricting in `Lᵖ`.
-* `TauCeti.W1p.testFunctionSMulComp_mem_w1p0Submodule`: the product `φ G(u)` of a test function
-  with a composition lands in `W^{1,p}_0(Ω)`.
-* `TauCeti.W1p.restrictL_contDiffSMul_mem_w1p0Submodule`: a whole-space Sobolev function times a
-  bounded cutoff supported in `Ω`, restricted to `Ω`, lies in `W^{1,p}_0(Ω)`.
-* `TauCeti.W1p.value_extendByZeroL_contDiffSMul_ae` and
-  `TauCeti.W1p.gradient_extendByZeroL_contDiffSMul_ae`: the value and weak gradient of a cutoff
-  product extended by zero to a larger open set.
-* `TauCeti.W1p.exists_top_value_gradient_ae_eq_on_of_isCompact`: near a compact subset of `Ω`,
-  a function in `W^{1,p}(Ω)` agrees in value and gradient with one in `W^{1,p}(ℝⁿ)`.
-* `TauCeti.W1p.exists_isCompact_tendsto_ofTestFunctionₗ`: a whole-space Sobolev function
-  vanishing outside a compact set `K` is a limit of test functions supported in a fixed compact
-  subset of any open neighbourhood of `K`.
-* `TauCeti.W1p.exists_top_value_gradient_ae_eq_mul_sub_const`: for a smooth `ψ` compactly
-  supported in `Ω` and a constant `m`, the function `ψ (u - m)` extends by zero to `W^{1,p}(ℝⁿ)`
-  with weak gradient `ψ ∇u + (u - m) ∇ψ`; value and gradient are both stated.
+* {forward}`TauCeti.W1p.mem_w1p0Submodule_of_isCompact`: a compactly supported Sobolev function has
+  zero boundary values.
+* {forward}`TauCeti.W1p.contDiffSMul_mem_w1p0Submodule_of_hasCompactSupport`: multiplication by a
+  compactly supported cutoff lands in $`W^{1,p}_0(\Omega)`.
+* {forward}`TauCeti.W1p.exists_clm_w1p0_apply_eq_contDiffSMul`: multiplication by a compactly
+  supported cutoff inside $`\Omega` is a continuous linear map
+  $`W^{1,p}(\Omega) \to W^{1,p}_0(\Omega)`.
+* {forward}`TauCeti.W1p.value_comp_restrictL_eq_comp_cutoff`: restricting to $`V` and taking values
+  agrees with cutting off by a function equal to one on $`V`, taking values on $`\Omega` and
+  restricting in $`L^p`.
+* {forward}`TauCeti.W1p.testFunctionSMulComp_mem_w1p0Submodule`: the product $`\varphi G(u)` of a
+  test function with a composition lands in $`W^{1,p}_0(\Omega)`.
+* {forward}`TauCeti.W1p.restrictL_contDiffSMul_mem_w1p0Submodule`: a whole-space Sobolev function
+  times a bounded cutoff supported in $`\Omega`, restricted to $`\Omega`, lies in
+  $`W^{1,p}_0(\Omega)`.
+* {forward}`TauCeti.W1p.value_extendByZeroL_contDiffSMul_ae` and
+  {forward}`TauCeti.W1p.gradient_extendByZeroL_contDiffSMul_ae`: the value and weak gradient of a
+  cutoff product extended by zero to a larger open set.
+* {forward}`TauCeti.W1p.exists_top_value_gradient_ae_eq_on_of_isCompact`: near a compact subset of
+  $`\Omega`, a function in $`W^{1,p}(\Omega)` agrees in value and gradient with one in
+  $`W^{1,p}(\mathbb{R}^n)`.
+* {forward}`TauCeti.W1p.exists_isCompact_tendsto_ofTestFunctionₗ`: a whole-space Sobolev function
+  vanishing outside a compact set $`K` is a limit of test functions supported in a fixed compact
+  subset of any open neighbourhood of $`K`.
+* {forward}`TauCeti.W1p.exists_top_value_gradient_ae_eq_mul_sub_const`: for a smooth $`\psi`
+  compactly supported in $`\Omega` and a constant $`m`, the function $`\psi (u - m)` extends by zero
+  to $`W^{1,p}(\mathbb{R}^n)` with weak gradient $`\psi \nabla u + (u - m) \nabla\psi`; value and
+  gradient are both stated.
 
 ## References
 
-L. C. Evans, *Partial Differential Equations*, §5.3.3; H. Brezis, *Functional Analysis,
+L. C. Evans, _Partial Differential Equations_, §5.3.3; H. Brezis, *Functional Analysis,
 Sobolev Spaces and Partial Differential Equations*, Lemma 9.5.
 -/
 
@@ -100,12 +111,13 @@ variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpa
 
 /-! ### Zero boundary values -/
 
-/-- **A whole-space Sobolev function cut off inside `Ω` has zero boundary values on `Ω`.**  Let
-`w ∈ W^{1,p}(ℝⁿ)`, `1 ≤ p < ∞`, and let `ψ` be smooth with `|ψ| ≤ M`, `‖∇ψ‖ ≤ M` and
-`tsupport ψ ⊆ Ω`.  Then the restriction of `ψ w` to `Ω` lies in `W^{1,p}_0(Ω)`.
+/-- *A whole-space Sobolev function cut off inside $`\Omega` has zero boundary values on $`\Omega`.*
+Let $`w \in W^{1,p}(\mathbb{R}^n)`, $`1 \le p < \infty`, and let $`\psi` be smooth with
+$`|\psi| \le M`, $`\|\nabla\psi\| \le M` and $`\operatorname{tsupport}(\psi) \subseteq \Omega`. Then
+the restriction of $`\psi w` to $`\Omega` lies in $`W^{1,p}_0(\Omega)`.
 
-Neither `ψ` nor `w` is assumed compactly supported: `w` is a limit of test functions on the whole
-space, and the cutoff carries each of them to a test function on `Ω`. -/
+Neither $`\psi` nor {lean}`w` is assumed compactly supported: {lean}`w` is a limit of test functions
+on the whole space, and the cutoff carries each of them to a test function on $`\Omega`. -/
 theorem W1p.restrictL_contDiffSMul_mem_w1p0Submodule (hp : p ≠ (∞ : ℝ≥0∞)) {psi : E → ℝ}
     (hpsi : ContDiff ℝ ∞ psi) {M : ℝ} (hM : 0 ≤ M)
     (hpsiM : ∀ x ∈ (⊤ : Opens E), |psi x| ≤ M) (hgradM : ∀ x ∈ (⊤ : Opens E), ‖∇ psi x‖ ≤ M)
@@ -145,12 +157,12 @@ theorem W1p.restrictL_contDiffSMul_mem_w1p0Submodule (hp : p ≠ (∞ : ℝ≥0�
     hres]
   exact W1p.ofTestFunctionₗ_mem_w1p0Submodule Psi
 
-/-- **A compactly supported Sobolev function lies in `W^{1,p}_0(Ω)`.**  If `u ∈ W^{1,p}(Ω)`
-vanishes almost everywhere outside a compact `K ⊆ Ω`, then `u` is a `W^{1,p}`-limit of test
-functions on `Ω`.
+/-- *A compactly supported Sobolev function lies in $`W^{1,p}_0(\Omega)`.* If
+$`u \in W^{1,p}(\Omega)` vanishes almost everywhere outside a compact $`K \subseteq \Omega`, then
+{lean}`u` is a $`W^{1,p}`-limit of test functions on $`\Omega`.
 
-No regularity of `∂Ω` is assumed, and none is needed: the hypothesis keeps `u` away from the
-boundary, so a cutoff can separate it from `∂Ω`. -/
+No regularity of $`\partial\Omega` is assumed, and none is needed: the hypothesis keeps {lean}`u`
+away from the boundary, so a cutoff can separate it from $`\partial\Omega`. -/
 theorem W1p.mem_w1p0Submodule_of_isCompact (hp : p ≠ (∞ : ℝ≥0∞)) {u : W1p mu Omega p}
     (hK : IsCompact K) (hKO : K ⊆ (Omega : Set E))
     (hu : ∀ᵐ x ∂mu.restrict (Omega : Set E), x ∉ K → W1p.value u x = 0) :
@@ -215,10 +227,11 @@ theorem W1p.mem_w1p0Submodule_of_isCompact (hp : p ≠ (∞ : ℝ≥0∞)) {u : 
 
 /-! ### Multiplication by a compactly supported cutoff -/
 
-/-- **Multiplying by a cutoff compactly supported in `Ω` lands in `W^{1,p}_0(Ω)`.**  Unlike
-`TauCeti.W1p.contDiffSMul_mem_w1p0Submodule`, nothing is assumed about the boundary behaviour of
-`u`: the support of `ψ` keeps the product away from `∂Ω`.  This is the localization device that
-turns a statement about `W^{1,p}(Ω)` into one about the test-function closure. -/
+/-- *Multiplying by a cutoff compactly supported in $`\Omega` lands in $`W^{1,p}_0(\Omega)`.* Unlike
+{name}`TauCeti.W1p.contDiffSMul_mem_w1p0Submodule`, nothing is assumed about the boundary behaviour
+of {lean}`u`: the support of $`\psi` keeps the product away from $`\partial\Omega`. This is the
+localization device that turns a statement about $`W^{1,p}(\Omega)` into one about the test-function
+closure. -/
 theorem W1p.contDiffSMul_mem_w1p0Submodule_of_hasCompactSupport (hp : p ≠ (∞ : ℝ≥0∞))
     {psi : E → ℝ}
     (hpsi : ContDiff ℝ ∞ psi) {M : ℝ} (hM : 0 ≤ M) (hpsiM : ∀ x ∈ Omega, |psi x| ≤ M)
@@ -229,8 +242,8 @@ theorem W1p.contDiffSMul_mem_w1p0Submodule_of_hasCompactSupport (hp : p ≠ (∞
   filter_upwards [W1p.value_contDiffSMul_ae hpsi hM hpsiM hgradM u] with x hx hxK
   rw [hx, image_eq_zero_of_notMem_tsupport hxK, zero_smul]
 
-/-- Multiplication by a smooth compactly supported cutoff inside `Ω` is a continuous linear map
-`W^{1,p}(Ω) → W^{1,p}_0(Ω)`, with the expected underlying function. -/
+/-- Multiplication by a smooth compactly supported cutoff inside $`\Omega` is a continuous linear
+map $`W^{1,p}(\Omega) \to W^{1,p}_0(\Omega)`, with the expected underlying function. -/
 theorem W1p.exists_clm_w1p0_apply_eq_contDiffSMul (hp : p ≠ (∞ : ℝ≥0∞)) {psi : E → ℝ}
     (hpsi : ContDiff ℝ (⊤ : ℕ∞) psi) {M : ℝ} (hM : 0 ≤ M) (hpsiM : ∀ x ∈ Omega, |psi x| ≤ M)
     (hgradM : ∀ x ∈ Omega, ‖∇ psi x‖ ≤ M) (hcpt : HasCompactSupport psi)
@@ -244,8 +257,8 @@ theorem W1p.exists_clm_w1p0_apply_eq_contDiffSMul (hp : p ≠ (∞ : ℝ≥0∞)
       hcpt hts u
   · simp only [ContinuousLinearMap.coe_codRestrict_apply, W1p.contDiffSMulL_apply]
 
-/-- Restricting to `V ≤ Ω` and taking values agrees with cutting off by a function equal to one
-on `V`, taking values on `Ω` and restricting to `V` in `Lᵖ`. -/
+/-- Restricting to $`V \le \Omega` and taking values agrees with cutting off by a function equal to
+one on {lean}`V`, taking values on $`\Omega` and restricting to {lean}`V` in $`L^p`. -/
 theorem W1p.value_comp_restrictL_eq_comp_cutoff {V : Opens E} (hV : V ≤ Omega) {psi : E → ℝ}
     (hpsi : ContDiff ℝ (⊤ : ℕ∞) psi) {M : ℝ} (hM : 0 ≤ M) (hpsiM : ∀ x ∈ Omega, |psi x| ≤ M)
     (hgradM : ∀ x ∈ Omega, ‖∇ psi x‖ ≤ M) (hOne : ∀ x ∈ (V : Set E), psi x = 1)
@@ -269,9 +282,10 @@ theorem W1p.value_comp_restrictL_eq_comp_cutoff {V : Opens E} (hV : V ≤ Omega)
     W1p0.valueL_apply, hres']
   rw [cutoff_apply u, hmul, hOne x hx, one_smul]
 
-/-- **The product of a test function with a composition lies in `W^{1,p}_0(Ω)`.**  The product
-`φ G(u)` of a test function `φ ∈ C_c^∞(Ω)` with the composition `G(u)` of any
-`u ∈ W^{1,p}(Ω)` vanishes off the support of `φ`, so it has zero boundary values. -/
+/-- *The product of a test function with a composition lies in $`W^{1,p}_0(\Omega)`.* The product
+$`\varphi G(u)` of a test function $`\varphi \in C_c^{\infty}(\Omega)` with the composition $`G(u)`
+of any $`u \in W^{1,p}(\Omega)` vanishes off the support of $`\varphi`, so it has zero boundary
+values. -/
 theorem W1p.testFunctionSMulComp_mem_w1p0Submodule (hp : p ≠ (∞ : ℝ≥0∞)) (phi : 𝓓(Omega, ℝ))
     {G : ℝ → ℝ} (hG : ContDiff ℝ 1 G) {N : NNReal} (hN : ∀ t, ‖deriv G t‖₊ ≤ N)
     (u : W1p mu Omega p) :
@@ -282,9 +296,9 @@ theorem W1p.testFunctionSMulComp_mem_w1p0Submodule (hp : p ≠ (∞ : ℝ≥0∞
 
 /-! ### Localisation to the whole space -/
 
-/-- **The value of an extended cutoff product.** For `ψ` smooth and `u ∈ W^{1,p}(Ω)` with
-`ψ u ∈ W^{1,p}_0(Ω)`, the extension of `ψ u` by zero to an open `Ω' ⊇ Ω` is `ψ u` on `Ω` and
-vanishes off `Ω`. -/
+/-- *The value of an extended cutoff product.* For $`\psi` smooth and $`u \in W^{1,p}(\Omega)` with
+$`\psi u \in W^{1,p}_0(\Omega)`, the extension of $`\psi u` by zero to an open
+$`\Omega' \supseteq \Omega` is $`\psi u` on $`\Omega` and vanishes off $`\Omega`. -/
 theorem W1p.value_extendByZeroL_contDiffSMul_ae (hsub : Omega ≤ Omega') {psi : E → ℝ}
     (hpsi : ContDiff ℝ ∞ psi) {M : ℝ}
     (hM : 0 ≤ M) (hpsiM : ∀ x ∈ Omega, |psi x| ≤ M) (hgradM : ∀ x ∈ Omega, ‖∇ psi x‖ ≤ M)
@@ -303,9 +317,10 @@ theorem W1p.value_extendByZeroL_contDiffSMul_ae (hsub : Omega ≤ Omega') {psi :
   · rw [indicator_of_mem hxO, indicator_of_mem hxO, hx3 hxO, smul_eq_mul]
   · rw [indicator_of_notMem hxO, indicator_of_notMem hxO]
 
-/-- **The Leibniz rule for an extended cutoff product.** For `ψ` smooth and `u ∈ W^{1,p}(Ω)`
-with `ψ u ∈ W^{1,p}_0(Ω)`, the extension of `ψ u` by zero to an open `Ω' ⊇ Ω` has weak gradient
-`ψ ∇u + u ∇ψ` on `Ω` and `0` off `Ω`. -/
+/-- *The Leibniz rule for an extended cutoff product.* For $`\psi` smooth and
+$`u \in W^{1,p}(\Omega)` with $`\psi u \in W^{1,p}_0(\Omega)`, the extension of $`\psi u` by zero to
+an open $`\Omega' \supseteq \Omega` has weak gradient $`\psi \nabla u + u \nabla\psi` on $`\Omega`
+and $`0` off $`\Omega`. -/
 theorem W1p.gradient_extendByZeroL_contDiffSMul_ae (hsub : Omega ≤ Omega') {psi : E → ℝ}
     (hpsi : ContDiff ℝ ∞ psi)
     {M : ℝ} (hM : 0 ≤ M) (hpsiM : ∀ x ∈ Omega, |psi x| ≤ M)
@@ -325,10 +340,11 @@ theorem W1p.gradient_extendByZeroL_contDiffSMul_ae (hsub : Omega ≤ Omega') {ps
   · rw [indicator_of_mem hxO, indicator_of_mem hxO, hx3 hxO]
   · rw [indicator_of_notMem hxO, indicator_of_notMem hxO]
 
-/-- **Localisation to the whole space.** For `1 ≤ p < ∞`, a Sobolev function `u ∈ W^{1,p}(Ω)`
-agrees, in value and in gradient, almost everywhere on any compact `S ⊆ Ω` with some
-`w ∈ W^{1,p}(ℝⁿ)`. One may take for `w` the product of `u` with a smooth cutoff equal to one near
-`S` and compactly supported in `Ω`, extended by zero. -/
+/-- *Localisation to the whole space.* For $`1 \le p < \infty`, a Sobolev function
+$`u \in W^{1,p}(\Omega)` agrees, in value and in gradient, almost everywhere on any compact
+$`S \subseteq \Omega` with some $`w \in W^{1,p}(\mathbb{R}^n)`. One may take for $`w` the product of
+{lean}`u` with a smooth cutoff equal to one near {lean}`S` and compactly supported in $`\Omega`,
+extended by zero. -/
 theorem W1p.exists_top_value_gradient_ae_eq_on_of_isCompact (hp : p ≠ (∞ : ENNReal))
     (u : W1p mu Omega p) {S : Set E}
     (hS : IsCompact S) (hSO : S ⊆ Omega) :
@@ -358,11 +374,12 @@ theorem W1p.exists_top_value_gradient_ae_eq_on_of_isCompact (hp : p ≠ (∞ : E
     rw [hx, indicator_of_mem (hSO hxS), (hchi_S x hxS).1, (hchi_S x hxS).2, one_smul,
       smul_zero, add_zero]
 
-/-- **A cutoff of a Sobolev function minus a constant extends to the whole space.** For
-`u ∈ W^{1,p}(Ω)`, `1 ≤ p < ∞`, a smooth `ψ` with compact support in `Ω` and a constant `m`, the
-function `ψ (u - m)`, extended by zero, lies in `W^{1,p}(ℝⁿ)`, with weak gradient
-`ψ ∇u + (u - m) ∇ψ`: some `v ∈ W^{1,p}(ℝⁿ)` has value `ψ (u - m)` and this weak gradient almost
-everywhere. Both vanish off `Ω`, since `ψ` does. -/
+/-- *A cutoff of a Sobolev function minus a constant extends to the whole space.* For
+$`u \in W^{1,p}(\Omega)`, $`1 \le p < \infty`, a smooth $`\psi` with compact support in $`\Omega`
+and a constant {lean}`m`, the function $`\psi (u - m)`, extended by zero, lies in
+$`W^{1,p}(\mathbb{R}^n)`, with weak gradient $`\psi \nabla u + (u - m) \nabla\psi`: some
+$`v \in W^{1,p}(\mathbb{R}^n)` has value $`\psi (u - m)` and this weak gradient almost everywhere.
+Both vanish off $`\Omega`, since $`\psi` does. -/
 theorem W1p.exists_top_value_gradient_ae_eq_mul_sub_const (hp : p ≠ (∞ : ℝ≥0∞))
     (u : W1p mu Omega p) {psi : E → ℝ} (hpsi : ContDiff ℝ ∞ psi) (hcpt : HasCompactSupport psi)
     (hts : tsupport psi ⊆ (Omega : Set E)) (m : ℝ) :
@@ -404,12 +421,12 @@ theorem W1p.exists_top_value_gradient_ae_eq_mul_sub_const (hp : p ≠ (∞ : ℝ
         gradient_of_notMem_tsupport hxK]
       simp
 
-/-- **Test functions with supports in a fixed compact set approximate a compactly supported
-Sobolev function.** Let `1 ≤ p < ∞`, let `v ∈ W^{1,p}(ℝⁿ)` have value vanishing almost
-everywhere outside a compact set `K`, and let `U ⊇ K` be open. There are a compact set `S ⊆ U`
-and test functions `φₙ`, all supported in `S`, converging to `v` in `W^{1,p}`. They are the
-products of arbitrary approximating test functions with a cutoff equal to `1` near `K` and
-supported in `S`. -/
+/-- *Test functions with supports in a fixed compact set approximate a compactly supported Sobolev
+function.* Let $`1 \le p < \infty`, let $`v \in W^{1,p}(\mathbb{R}^n)` have value vanishing almost
+everywhere outside a compact set {lean}`K`, and let $`U \supseteq K` be open. There are a compact
+set $`S \subseteq U` and test functions $`\varphi_n`, all supported in $`S`, converging to {lean}`v`
+in $`W^{1,p}`. They are the products of arbitrary approximating test functions with a cutoff equal
+to $`1` near {lean}`K` and supported in $`S`. -/
 theorem W1p.exists_isCompact_tendsto_ofTestFunctionₗ (hp : p ≠ (∞ : ℝ≥0∞)) (v : W1p mu ⊤ p)
     (hK : IsCompact K) {U : Set E} (hU : IsOpen U) (hKU : K ⊆ U)
     (hv : ∀ᵐ x ∂mu, x ∉ K → W1p.value v x = 0) :

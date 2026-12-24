@@ -10,60 +10,65 @@ public import TauCeti.Analysis.Sobolev.FiniteMeasure
 import Mathlib.Analysis.MeanInequalities
 import TauCeti.Analysis.Sobolev.W1p.Localization
 import TauCeti.MeasureTheory.Measure.OpenPos
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The borderline Sobolev embedding `p = n` and Trudinger's inequality
+# The borderline Sobolev embedding $`p = n` and Trudinger's inequality
 
-Let `E` be a real normed space of dimension `n ≥ 1` with an additive Haar measure `μ`, and let
-`ω = μ(B(0, 1))`. In the borderline case `p = n` of the Sobolev embedding, `W^{1,n}_0(Ω)` does not
-embed in `L^∞(Ω)` once `n ≥ 2`, but on a set `Ω` of finite measure it embeds in `L^q(Ω)` for every
-finite `q`, with the explicit bound
+Let $`E` be a real normed space of dimension $`n \ge 1` with an additive Haar measure $`\mu`, and
+let $`\omega = \mu(B(0, 1))`. In the borderline case $`p = n` of the Sobolev embedding,
+$`W^{1,n}_0(\Omega)` does not embed in $`L^{\infty}(\Omega)` once $`n \ge 2`, but on a set $`\Omega`
+of finite measure it embeds in $`L^q(\Omega)` for every finite $`q`, with the explicit bound
 
-`‖u‖_{L^q} ≤ n⁻¹ ω ^ (-1/n) (q (1 - 1/n) + 1) ^ (1 - 1/n + 1/q) μ(Ω) ^ (1/q) ‖Du‖_{Lⁿ}`
+$`\|u\|_{L^q} \le n^{-1} \omega^{-1/n} (q (1 - 1/n) + 1)^{1 - 1/n + 1/q} \mu(\Omega)^{1/q} \|Du\|_{L^n}`
 
-for every `q ≥ n`. For `n = 1` the constant is bounded in `q`, in line with the embedding of
-`W^{1,1}_0` in `L^∞`. For `n ≥ 2` it grows like `q ^ (1 - 1/n)` as `q → ∞`, and summing these
-bounds in the exponential series gives **Trudinger's inequality**
+for every $`q \ge n`. For $`n = 1` the constant is bounded in $`q`, in line with the embedding of
+$`W^{1,1}_0` in $`L^{\infty}`. For $`n \ge 2` it grows like $`q^{1 - 1/n}` as $`q \to \infty`, and
+summing these bounds in the exponential series gives *Trudinger's inequality*
 
-`∫_Ω exp ((|u| / (c ‖Du‖_{Lⁿ})) ^ (n / (n - 1))) ≤ e (nⁿ + 5) μ(Ω)`,
-`c = (2e) ^ (1 - 1/n) n⁻¹ ω ^ (-1/n)`.
+$`\int_\Omega \exp ((|u| / (c \|Du\|_{L^n}))^{n / (n - 1)}) \le e (n^n + 5) \mu(\Omega)`,
+$`c = (2e)^{1 - 1/n} n^{-1} \omega^{-1/n}`.
 
-This inequality in `ℝ≥0∞` needs no finiteness assumption on `μ(Ω)`, and is trivial when
-`μ(Ω) = ∞`. When `μ(Ω) < ∞` it makes `|u| ^ (n / (n - 1))` exponentially integrable on `Ω`, so on
-sets of finite measure the substitute for the failed embedding in `L^∞` is an embedding in an
-exponential Orlicz space.
+This inequality in $`\mathbb{R}\ge0\infty` needs no finiteness assumption on $`\mu(\Omega)`, and is
+trivial when $`\mu(\Omega) = \infty`. When $`\mu(\Omega) < \infty` it makes $`|u|^{n / (n - 1)}`
+exponentially integrable on $`\Omega`, so on sets of finite measure the substitute for the failed
+embedding in $`L^{\infty}` is an embedding in an exponential Orlicz space.
 
 The proof of the moment bound is that of Gilbarg–Trudinger, Theorem 7.15: the bound is the case
-`p = n`, `δ = 1/n - 1/q` of the Sobolev inequality on sets of finite measure,
-`TauCeti.eLpNorm_le_mul_measure_rpow_mul_eLpNorm_fderiv_of_lt`, which rests on the Riesz potential
-of `‖Du‖` of order one, and on `W^{1,n}_0(Ω)` it is the same case of
-`TauCeti.W1p.eLpNorm_value_le_mul_measure_rpow_mul_enorm_gradient_of_lt`.
+$`p = n`, $`\delta = 1/n - 1/q` of the Sobolev inequality on sets of finite measure,
+{name}`TauCeti.eLpNorm_le_mul_measure_rpow_mul_eLpNorm_fderiv_of_lt`, which rests on the Riesz
+potential of $`\|Du\|` of order one, and on $`W^{1,n}_0(\Omega)` it is the same case of
+{name}`TauCeti.W1p.eLpNorm_value_le_mul_measure_rpow_mul_enorm_gradient_of_lt`.
 
-For Trudinger's inequality, the moment bound at `q = n k / (n - 1)`, `k ≥ n - 1`, reads
-`∫_Ω (|u| / (c ‖Du‖_{Lⁿ})) ^ (n k / (n - 1)) ≤ (k + 1) ^ (k + 1) (2e) ^ (-k) μ(Ω)`, and
-`(k + 1) ^ (k + 1) / k! ≤ (k + 1) e ^ (k + 1)` makes the `k`-th term of the exponential series at
-most `e (k + 1) 2 ^ (-k) μ(Ω)`. The finitely many terms with `k < n - 1` are bounded by the term
-`k = n - 1`, using `t ^ k ≤ 1 + t ^ (n - 1)`.
+For Trudinger's inequality, the moment bound at $`q = n k / (n - 1)`, $`k \ge n - 1`, reads
+$`\int_\Omega (|u| / (c \|Du\|_{L^n}))^{n k / (n - 1)} \le (k + 1)^{k + 1} (2e)^{-k} \mu(\Omega)`,
+and $`(k + 1)^{k + 1} / k! \le (k + 1) e^{k + 1}` makes the $`k`-th term of the exponential series
+at most $`e (k + 1) 2^{-k} \mu(\Omega)`. The finitely many terms with $`k < n - 1` are bounded by
+the term $`k = n - 1`, using $`t^k \le 1 + t^{n - 1}`.
 
 ## Main declarations
 
-* `TauCeti.eLpNorm_le_mul_measure_rpow_mul_eLpNorm_fderiv`: the bound for compactly supported
-  `C¹` functions.
-* `TauCeti.W1p.eLpNorm_value_le_mul_measure_rpow_mul_enorm_gradient`: the bound on
-  `W^{1,n}_0(Ω)`.
-* `TauCeti.setLIntegral_exp_norm_div_rpow_le`: Trudinger's inequality for compactly supported
-  `C¹` functions, and `TauCeti.setLIntegral_exp_norm_div_rpow_le_of_eLpNorm_fderiv_le`, its form
-  with an upper bound for `‖Du‖_{Lⁿ}` in place of the norm itself.
-* `TauCeti.W1p.setLIntegral_exp_abs_value_div_rpow_le`: Trudinger's inequality on
-  `W^{1,n}_0(Ω)`.
-* `TauCeti.W1p.integrableOn_exp_mul_abs_value`: its local form on `W^{1,n}(Ω)`, without boundary
-  condition: `exp (c |u|)` is integrable on every compact subset of `Ω`, for every `c`.
+* {forward}`TauCeti.eLpNorm_le_mul_measure_rpow_mul_eLpNorm_fderiv`: the bound for compactly
+  supported $`C^1` functions.
+* {forward}`TauCeti.W1p.eLpNorm_value_le_mul_measure_rpow_mul_enorm_gradient`: the bound on
+  $`W^{1,n}_0(\Omega)`.
+* {forward}`TauCeti.setLIntegral_exp_norm_div_rpow_le`: Trudinger's inequality for compactly
+  supported $`C^1` functions, and
+  {forward}`TauCeti.setLIntegral_exp_norm_div_rpow_le_of_eLpNorm_fderiv_le`, its form with an upper
+  bound for $`\|Du\|_{L^n}` in place of the norm itself.
+* {forward}`TauCeti.W1p.setLIntegral_exp_abs_value_div_rpow_le`: Trudinger's inequality on
+  $`W^{1,n}_0(\Omega)`.
+* {forward}`TauCeti.W1p.integrableOn_exp_mul_abs_value`: its local form on $`W^{1,n}(\Omega)`,
+  without boundary condition: $`\exp (c |u|)` is integrable on every compact subset of $`\Omega`,
+  for every $`c`.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 7.15 and its proof.
-* N. S. Trudinger, *On imbeddings into Orlicz spaces and some applications*, J. Math. Mech. 17
+* N. S. Trudinger, _On imbeddings into Orlicz spaces and some applications_, J. Math. Mech. 17
   (1967), 473–483.
 -/
 
@@ -81,7 +86,7 @@ open scoped Distributions ENNReal NNReal Nat
 section Exponential
 
 /-- The exponential series bound behind Trudinger's inequality:
-`(k + 1) ^ (k + 1) / (k! (2e) ^ k) ≤ e (k + 1) / 2 ^ k`. -/
+$`(k + 1)^{k + 1} / (k! (2e)^k) \le e (k + 1) / 2^k`. -/
 private theorem add_one_pow_div_factorial_mul_le (k : ℕ) :
     ((k : ℝ) + 1) ^ (k + 1) / (2 * Real.exp 1) ^ k / k ! ≤
       Real.exp 1 * (((k : ℝ) + 1) * (1 / 2) ^ k) := by
@@ -95,15 +100,15 @@ private theorem add_one_pow_div_factorial_mul_le (k : ℕ) :
 variable {X F : Type*} [MeasurableSpace X] [NormedAddCommGroup F] {ν : Measure X} {f : X → F}
   {n : ℕ} {S : ℝ≥0∞}
 
-/-- The moment exponent `q = n k / (n - 1)` of Trudinger's inequality satisfies
-`q (1 - 1/n) = k`. -/
+/-- The moment exponent $`q = n k / (n - 1)` of Trudinger's inequality satisfies
+$`q(1 - 1/n) = k`. -/
 private theorem div_sub_one_mul_mul_one_sub_inv (hn : (1 : ℝ) < n) (k : ℕ) :
     (n : ℝ) / (n - 1) * k * (1 - (n : ℝ)⁻¹) = k := by
   have : (n : ℝ) - 1 ≠ 0 := by linarith
   field_simp
 
-/-- The constants of the moment bound at `q = r` with `r (1 - 1/n) = k` combine to
-`(k + 1) ^ (k + 1) (2e) ^ (-k)`. -/
+/-- The constants of the moment bound at $`q = r` with $`r(1 - 1/n) = k` combine to
+$`(k + 1)^{k + 1} (2e)^{-k}`. -/
 private theorem add_one_rpow_rpow_mul_rpow_mul_rpow_neg {k : ℕ} {r s : ℝ} (hr : 0 < r)
     (hs : 0 < s) (hrk : r * (1 - (n : ℝ)⁻¹) = k) :
     (((k : ℝ) + 1) ^ (1 - (n : ℝ)⁻¹ + r⁻¹)) ^ r * s ^ r *
@@ -118,9 +123,10 @@ private theorem add_one_rpow_rpow_mul_rpow_mul_rpow_neg {k : ℕ} {r s : ℝ} (h
     Real.rpow_neg hs.le, Real.rpow_natCast]
   field_simp
 
-/-- The moments behind Trudinger's inequality. If `‖f‖_q ≤ (q (1 - 1/n) + 1) ^ (1 - 1/n + 1/q)
-ν(X) ^ (1/q) S` for every `q ≥ n`, then for `c = (2e) ^ (1 - 1/n) S` and `k ≥ n - 1`,
-`∫ (‖f‖ / c) ^ (n k / (n - 1)) ≤ (k + 1) ^ (k + 1) (2e) ^ (-k) ν(X)`. -/
+/-- The moments behind Trudinger's inequality. If
+$`\|f\|_q \le (q (1 - 1/n) + 1)^{1 - 1/n + 1/q} \nu(X)^{1/q} S` for every $`q \ge n`, then for
+$`c = (2e)^{1 - 1/n} S` and $`k \ge n - 1`,
+$`\int (\|f\| / c)^{n k / (n - 1)} \le (k + 1)^{k + 1} (2e)^{-k} \nu(X)`. -/
 private theorem lintegral_ofReal_norm_div_rpow_pow_le (hf : AEStronglyMeasurable f ν)
     (hn : 2 ≤ n) (hS : S ≠ ∞)
     (h : ∀ q : ℝ≥0, (n : ℝ≥0) ≤ q → eLpNorm f q ν ≤
@@ -171,8 +177,9 @@ private theorem lintegral_ofReal_norm_div_rpow_pow_le (hf : AEStronglyMeasurable
       ring
 
 /-- The terms of the exponential series in Trudinger's inequality: under the moment bounds,
-`(∫ (‖f‖ / c) ^ (n k / (n - 1))) / k! ≤ ((1 + nⁿ) / k! + e (k + 1) / 2ᵏ) ν(X)`. The first term
-covers `k < n - 1`, where `t ^ k ≤ 1 + t ^ (n - 1)`, and the second covers `k ≥ n - 1`. -/
+$`\left(\int (\|f\| / c)^{n k / (n - 1)}\right) / k! \le ((1 + n^n) / k! + e (k + 1) / 2^k) \nu(X)`.
+The first term covers $`k < n - 1`, where $`t^k \le 1 + t^{n - 1}`, and the second covers
+$`k \ge n - 1`. -/
 private theorem lintegral_ofReal_norm_div_rpow_pow_mul_le (hf : AEStronglyMeasurable f ν)
     (hn : 2 ≤ n) (hS : S ≠ ∞)
     (h : ∀ q : ℝ≥0, (n : ℝ≥0) ≤ q → eLpNorm f q ν ≤
@@ -224,9 +231,9 @@ private theorem lintegral_ofReal_norm_div_rpow_pow_mul_le (hf : AEStronglyMeasur
           gcongr
           exact le_add_of_nonneg_right (by positivity)
 
-/-- **Trudinger's inequality from its moment bounds.** If `f` satisfies the bounds
-`‖f‖_q ≤ (q (1 - 1/n) + 1) ^ (1 - 1/n + 1/q) ν(X) ^ (1/q) S` for every `q ≥ n`, then
-`∫ exp ((‖f‖ / c) ^ (n / (n - 1))) ≤ e (nⁿ + 5) ν(X)` with `c = (2e) ^ (1 - 1/n) S`. -/
+/-- *Trudinger's inequality from its moment bounds.* If {lean}`f` satisfies the bounds
+$`\|f\|_q \le (q (1 - 1/n) + 1)^{1 - 1/n + 1/q} \nu(X)^{1/q} S` for every $`q \ge n`, then
+$`\int \exp ((\|f\| / c)^{n / (n - 1)}) \le e (n^n + 5) \nu(X)` with $`c = (2e)^{1 - 1/n} S`. -/
 private theorem lintegral_exp_norm_div_rpow_le_of_eLpNorm_le (hf : AEStronglyMeasurable f ν)
     (hn : 2 ≤ n)
     (h : ∀ q : ℝ≥0, (n : ℝ≥0) ≤ q → eLpNorm f q ν ≤
@@ -290,11 +297,12 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [Nontrivial E] [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup F] [NormedSpace ℝ F]
   {μ : Measure E} [μ.IsAddHaarMeasure] {u : E → F} {Ω : Set E}
 
-/-- **The borderline Sobolev inequality for compactly supported functions.** Let `n` be the
-dimension and `ω = μ(B(0, 1))`. If `u` is `C¹` with compact support inside a set `Ω`,
-then for every `q ≥ n`,
+/-- *The borderline Sobolev inequality for compactly supported functions.* Let $`n` be the dimension
+and $`\omega = \mu(B(0, 1))`. If {lean}`u` is $`C^1` with compact support inside a set {lean}`Ω`,
+then for every $`q \ge n`,
 
-`‖u‖_{L^q} ≤ n⁻¹ ω ^ (-1/n) (q (1 - 1/n) + 1) ^ (1 - 1/n + 1/q) μ(Ω) ^ (1/q) ‖Du‖_{Lⁿ}`. -/
+$`\|u\|_{L^q} \le n^{-1} \omega^{-1/n} (q (1 - 1/n) + 1)^{1 - 1/n + 1/q} \mu(\Omega)^{1/q} \|Du\|_{L^n}`.
+-/
 theorem eLpNorm_le_mul_measure_rpow_mul_eLpNorm_fderiv (hu : ContDiff ℝ 1 u)
     (h2u : HasCompactSupport u) (hsupp : tsupport u ⊆ Ω) {q : ℝ≥0}
     (hq : (finrank ℝ E : ℝ≥0) ≤ q) :
@@ -318,12 +326,12 @@ theorem eLpNorm_le_mul_measure_rpow_mul_eLpNorm_fderiv (hu : ContDiff ℝ 1 u)
     ring, ENNReal.coe_natCast] at h
 
 omit [Nontrivial E] in
-/-- **Trudinger's inequality for compactly supported functions.** Let `n ≥ 2` be the dimension
-and `ω = μ(B(0, 1))`. If `u` is `C¹` with compact support inside a set `Ω`, then
+/-- *Trudinger's inequality for compactly supported functions.* Let $`n \ge 2` be the dimension and
+$`\omega = \mu(B(0, 1))`. If {lean}`u` is $`C^1` with compact support inside a set {lean}`Ω`, then
 
-`∫_Ω exp ((‖u‖ / (c ‖Du‖_{Lⁿ})) ^ (n / (n - 1))) ≤ e (nⁿ + 5) μ(Ω)`,
+$`\int_\Omega \exp ((\|u\| / (c \|Du\|_{L^n}))^{n / (n - 1)}) \le e (n^n + 5) \mu(\Omega)`,
 
-where `c = (2e) ^ (1 - 1/n) n⁻¹ ω ^ (-1/n)`. -/
+where $`c = (2e)^{1 - 1/n} n^{-1} \omega^{-1/n}`. -/
 theorem setLIntegral_exp_norm_div_rpow_le (hu : ContDiff ℝ 1 u) (h2u : HasCompactSupport u)
     (hsupp : tsupport u ⊆ Ω) (hn : 2 ≤ finrank ℝ E) :
     ∫⁻ x in Ω, ENNReal.ofReal (Real.exp ((‖u x‖ /
@@ -347,13 +355,14 @@ theorem setLIntegral_exp_norm_div_rpow_le (hu : ContDiff ℝ 1 u) (h2u : HasComp
   simpa only [K, mul_assoc] using h
 
 omit [Nontrivial E] in
-/-- **Trudinger's inequality with a bound on the derivative.** Let `n ≥ 2` be the dimension. If
-`u` is `C¹` with compact support inside a set `Ω` and `‖Du‖_{Lⁿ} ≤ A` for some `A > 0`, then
+/-- *Trudinger's inequality with a bound on the derivative.* Let $`n \ge 2` be the dimension. If
+{lean}`u` is $`C^1` with compact support inside a set {lean}`Ω` and $`\|Du\|_{L^n} \le A` for some
+$`A > 0`, then
 
-`∫_Ω exp ((‖u‖ / (c A)) ^ (n / (n - 1))) ≤ e (nⁿ + 5) μ(Ω)`,
+$`\int_{\Omega} \exp ((\|u\| / (c A))^{n / (n - 1)}) \le e (n^n + 5) \mu(\Omega)`,
 
-with `c` as in `TauCeti.setLIntegral_exp_norm_div_rpow_le`. Since the bound `A` need not be the
-norm of `Du` itself, a single exponent serves a whole family of functions. -/
+with $`c` as in {name}`TauCeti.setLIntegral_exp_norm_div_rpow_le`. Since the bound {lean}`A` need
+not be the norm of $`Du` itself, a single exponent serves a whole family of functions. -/
 theorem setLIntegral_exp_norm_div_rpow_le_of_eLpNorm_fderiv_le (hu : ContDiff ℝ 1 u)
     (h2u : HasCompactSupport u) (hsupp : tsupport u ⊆ Ω)
     (hn : 2 ≤ finrank ℝ E) {A : ℝ} (hA : 0 < A)
@@ -399,13 +408,13 @@ variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpa
   [FiniteDimensional ℝ E] [BorelSpace E] {mu : Measure E} [mu.IsAddHaarMeasure]
   {Omega : Opens E} {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **The borderline Sobolev inequality on `W^{1,n}_0(Ω)`.** Let `n` be the dimension and
-`ω = μ(B(0, 1))`. If `Ω` has finite measure, then every `u ∈ W^{1,n}_0(Ω)` lies in `L^q(Ω)` for
-every finite `q ≥ n`, with
+/-- *The borderline Sobolev inequality on $`W^{1,n}_0(\Omega)`.* Let $`n` be the dimension and
+$`\omega = \mu(B(0, 1))`. If $`\Omega` has finite measure, then every $`u \in W^{1,n}_0(\Omega)`
+lies in $`L^q(\Omega)` for every finite $`q \ge n`, with
 
-`‖u‖_{L^q} ≤ n⁻¹ ω ^ (-1/n) (q (1 - 1/n) + 1) ^ (1 - 1/n + 1/q) μ(Ω) ^ (1/q) ‖∇u‖_{Lⁿ}`.
+$`\|u\|_{L^q} \le n^{-1} \omega^{-1/n} (q (1 - 1/n) + 1)^{1 - 1/n + 1/q} \mu(\Omega)^{1/q} \|\nabla u\|_{L^n}`.
 
-No regularity of `Ω` is assumed. -/
+No regularity of $`\Omega` is assumed. -/
 theorem W1p.eLpNorm_value_le_mul_measure_rpow_mul_enorm_gradient (hp : p = finrank ℝ E)
     (hOmega : mu Omega ≠ ∞) {q : ℝ≥0} (hq : (finrank ℝ E : ℝ≥0) ≤ q)
     {u : W1p mu Omega p} (hu : u ∈ w1p0Submodule mu Omega p) :
@@ -431,14 +440,15 @@ theorem W1p.eLpNorm_value_le_mul_measure_rpow_mul_enorm_gradient (hp : p = finra
   rwa [hbase, sub_sub_cancel, show 1 - ((n : ℝ)⁻¹ - (q : ℝ)⁻¹) = 1 - (n : ℝ)⁻¹ + (q : ℝ)⁻¹ by
     ring] at h
 
-/-- **Trudinger's inequality on `W^{1,n}_0(Ω)`.** Let `n ≥ 2` be the dimension and
-`ω = μ(B(0, 1))`. Every `u ∈ W^{1,n}_0(Ω)` satisfies
+/-- *Trudinger's inequality on $`W^{1,n}_0(\Omega)`.* Let $`n \ge 2` be the dimension and
+$`\omega = \mu(B(0, 1))`. Every $`u \in W^{1,n}_0(\Omega)` satisfies
 
-`∫_Ω exp ((|u| / (c ‖∇u‖_{Lⁿ})) ^ (n / (n - 1))) ≤ e (nⁿ + 5) μ(Ω)`,
+$`\int_{\Omega} \exp ((|u| / (c \|\nabla u\|_{L^n}))^{n / (n - 1)}) \le e (n^n + 5) \mu(\Omega)`,
 
-where `c = (2e) ^ (1 - 1/n) n⁻¹ ω ^ (-1/n)`. So if `μ(Ω) < ∞` and `∇u ≠ 0`, then
-`exp (σ |u| ^ (n / (n - 1)))` is integrable on `Ω` for `σ = (c ‖∇u‖_{Lⁿ}) ^ (-n / (n - 1))`,
-although `u` need not be bounded. No regularity of `Ω` is assumed. -/
+where $`c = (2e)^{1 - 1/n} n^{-1} \omega^{-1/n}`. So if $`\mu(\Omega) < \infty` and
+$`\nabla u \ne 0`, then $`\exp (\sigma |u|^{n / (n - 1)})` is integrable on $`\Omega` for
+$`\sigma = (c \|\nabla u\|_{L^n})^{-n / (n - 1)}`, although {lean}`u` need not be bounded. No
+regularity of $`\Omega` is assumed. -/
 theorem W1p.setLIntegral_exp_abs_value_div_rpow_le (hp : p = finrank ℝ E)
     (hn : 2 ≤ finrank ℝ E) {u : W1p mu Omega p} (hu : u ∈ w1p0Submodule mu Omega p) :
     ∫⁻ x in Omega, ENNReal.ofReal (Real.exp ((|W1p.value u x| /
@@ -462,14 +472,16 @@ theorem W1p.setLIntegral_exp_abs_value_div_rpow_le (hp : p = finrank ℝ E)
     toReal_eNorm] at h
   simpa only [K, Real.norm_eq_abs, mul_assoc] using h
 
-/-- **Local exponential integrability of `W^{1,n}(Ω)`.** Let `n ≥ 2` be the dimension. For every
-`u ∈ W^{1,n}(Ω)`, every compact `K ⊆ Ω` and every real `c`, the function `exp (c |u|)` is
-integrable on `K`. No boundary condition on `u` and no regularity of `Ω` is assumed.
+/-- *Local exponential integrability of $`W^{1,n}(\Omega)`.* Let $`n \ge 2` be the dimension. For
+every $`u \in W^{1,n}(\Omega)`, every compact $`K \subseteq \Omega` and every real {lean}`c`, the
+function $`\exp (c |u|)` is integrable on {lean}`K`. No boundary condition on {lean}`u` and no
+regularity of $`\Omega` is assumed.
 
 This is the local form of Trudinger's inequality
-`TauCeti.W1p.setLIntegral_exp_abs_value_div_rpow_le`: a cutoff of `u` lies in `W^{1,n}_0(U)` for
-an open `U ⊇ K` of finite measure, and by Young's inequality `exp (c |u|)` is bounded by a constant
-times `exp ((|u| / A) ^ (n / (n - 1)))` for every rate `c`, because `n / (n - 1) > 1`. -/
+{name}`TauCeti.W1p.setLIntegral_exp_abs_value_div_rpow_le`: a cutoff of {lean}`u` lies in
+$`W^{1,n}_0(U)` for an open $`U \supseteq K` of finite measure, and by Young's inequality
+$`\exp (c |u|)` is bounded by a constant times $`\exp ((|u| / A)^{n / (n - 1)})` for every rate
+{lean}`c`, because $`n / (n - 1) > 1`. -/
 theorem W1p.integrableOn_exp_mul_abs_value (hp : p = finrank ℝ E) (hn : 2 ≤ finrank ℝ E)
     (u : W1p mu Omega p) {K : Set E} (hK : IsCompact K) (hKO : K ⊆ Omega) (c : ℝ) :
     IntegrableOn (fun x ↦ Real.exp (c * |W1p.value u x|)) K mu := by

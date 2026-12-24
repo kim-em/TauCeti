@@ -9,35 +9,42 @@ public import TauCeti.Analysis.Sobolev.GraphStep.ScalarProjection
 public import TauCeti.Analysis.Sobolev.W1p.SobolevEmbedding
 public import TauCeti.Analysis.Sobolev.Wkp.Basic
 import TauCeti.Analysis.Sobolev.Wkp.LineDeriv.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Higher-order embeddings from a first-order embedding
 
-Let `U ⊆ Ω` be open and let `S : W^{1,p}(Ω) → L^{p⋆}(U)` be a bounded linear map representing
-the values on `U`, such as a first-order Sobolev embedding (`U = Ω`) or an interior one (`U`
-relatively compact in `Ω`). Every derivative of order at most `k` of a function in `W^{k+1,p}(Ω)`
-lies in `W^{1,p}(Ω)`, so applying `S` to it lands in `L^{p⋆}(U)`. Keeping all the weak
-derivatives, restriction to `U` is therefore a continuous linear map
-`W^{k+1,p}(Ω) → W^{k,p⋆}(U)`. No hypothesis on `Ω` or `U` is needed beyond the existence of `S`.
+Let $`U \subseteq \Omega` be open and let $`S : W^{1,p}(\Omega) \to L^{p^\star}(U)` be a bounded
+linear map representing the values on $`U`, such as a first-order Sobolev embedding ($`U = \Omega`)
+or an interior one ($`U` relatively compact in $`\Omega`). Every derivative of order at most $`k` of
+a function in $`W^{k+1,p}(\Omega)` lies in $`W^{1,p}(\Omega)`, so applying $`S` to it lands in
+$`L^{p^\star}(U)`. Keeping all the weak derivatives, restriction to $`U` is therefore a continuous
+linear map $`W^{k+1,p}(\Omega) \to W^{k,p^\star}(U)`. No hypothesis on $`\Omega` or $`U` is needed
+beyond the existence of $`S`.
 
 The vector-valued derivative fields are embedded coordinatewise
-(`TauCeti.WeakDerivStep.exists_lpEmbeddingL_of_ae_eq`). The higher-order space is then reassembled
-one weak derivative at a time with `TauCeti.Wkp.mk`; its continuity follows from that of the
-lower-order component and the highest derivative separately.
+({name}`TauCeti.WeakDerivStep.exists_lpEmbeddingL_of_ae_eq`). The higher-order space is then
+reassembled one weak derivative at a time with {name}`TauCeti.Wkp.mk`; its continuity follows from
+that of the lower-order component and the highest derivative separately.
 
 ## Main declarations
 
-* `TauCeti.Wkp.exists_sobolevEmbeddingL_succ_of_ae_eq`: the embedding
-  `W^{k+2,p}(Ω) →L[ℝ] W^{k+1,p⋆}(U)`, preserving the value and the highest weak derivative.
-* `TauCeti.Wkp.exists_sobolevEmbeddingL_of_ae_eq`: the embedding
-  `W^{k+1,p}(Ω) →L[ℝ] W^{k,p⋆}(U)`, preserving the value.
-* `TauCeti.Wkp.exists_sobolevEmbeddingL_of_isCompact_closure`: the interior embedding
-  `W^{k+1,p}(Ω) →L[ℝ] W^{k,p⋆}(U)` for `U` with compact closure in `Ω`, from the first-order
-  interior embedding `TauCeti.W1p.exists_sobolevEmbeddingL_of_isCompact_closure`.
+* {forward}`TauCeti.Wkp.exists_sobolevEmbeddingL_succ_of_ae_eq`: the embedding
+  $`W^{k+2,p}(\Omega) \to W^{k+1,p^\star}(U)` as a continuous $`\mathbb{R}`-linear map, preserving
+  the value and the highest weak derivative.
+* {forward}`TauCeti.Wkp.exists_sobolevEmbeddingL_of_ae_eq`: the embedding
+  $`W^{k+1,p}(\Omega) \to W^{k,p^\star}(U)` as a continuous $`\mathbb{R}`-linear map, preserving the
+  value.
+* {forward}`TauCeti.Wkp.exists_sobolevEmbeddingL_of_isCompact_closure`: the interior embedding
+  $`W^{k+1,p}(\Omega) \to W^{k,p^\star}(U)` as a continuous $`\mathbb{R}`-linear map for $`U` with
+  compact closure in $`\Omega`, from the first-order interior embedding
+  {name}`TauCeti.W1p.exists_sobolevEmbeddingL_of_isCompact_closure`.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §5.6.3, Theorem 6 (i).
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §5.6.3, Theorem 6 (i).
 -/
 
 public section
@@ -58,8 +65,8 @@ section FirstOrder
 
 variable [Fact (1 ≤ pstar)]
 
-/-- The highest derivative of the order-`k + 1` part of `u ∈ W^{k+2,p}(Ω)` lies in
-`L^{p⋆}(U)`, continuously in `u`. -/
+/-- The highest derivative of the order-$`k + 1` part of $`u \in W^{k+2,p}(\Omega)` lies in
+$`L^{p^\star}(U)`, continuously in $`u`. -/
 private theorem exists_iteratedGradientL_of_ae_eq (hU : U ≤ Omega)
     (S : W1p mu Omega p →L[ℝ] Lp ℝ pstar (mu.restrict U))
     (hS : ∀ u, S u =ᵐ[mu.restrict U] W1p.value u) (k : ℕ) :
@@ -71,8 +78,8 @@ private theorem exists_iteratedGradientL_of_ae_eq (hU : U ≤ Omega)
   rw [iteratedGradient_eq_sobolevStage_iteratedGradientL, lowerOrder_succ]
   exact hV u
 
-/-- The embedding `W^{2,p}(Ω) → W^{1,p⋆}(U)`, preserving the value and the gradient, built from
-`S`. -/
+/-- The embedding $`W^{2,p}(\Omega) \to W^{1,p^\star}(U)`, preserving the value and the gradient,
+built from {lean}`S`. -/
 private theorem exists_sobolevEmbeddingL_two_of_ae_eq (hU : U ≤ Omega)
     (S : W1p mu Omega p →L[ℝ] Lp ℝ pstar (mu.restrict U))
     (hS : ∀ u, S u =ᵐ[mu.restrict U] W1p.value u) :
@@ -120,8 +127,9 @@ private theorem exists_sobolevEmbeddingL_two_of_ae_eq (hU : U ≤ Omega)
   · rw [iteratedGradient_zero]
     exact (hG u).symm ▸ hV u
 
-/-- One step of the reassembly: an embedding `W^{k+2,p}(Ω) → W^{k+1,p⋆}(U)` preserving the value
-and the highest derivative extends to `W^{k+3,p}(Ω) → W^{k+2,p⋆}(U)` with the same properties. -/
+/-- One step of the reassembly: an embedding $`W^{k+2,p}(\Omega) \to W^{k+1,p^\star}(U)` preserving
+the value and the highest derivative extends to $`W^{k+3,p}(\Omega) \to W^{k+2,p^\star}(U)` with the
+same properties. -/
 private theorem exists_sobolevEmbeddingL_step_of_ae_eq (hU : U ≤ Omega)
     (S : W1p mu Omega p →L[ℝ] Lp ℝ pstar (mu.restrict U))
     (hS : ∀ u, S u =ᵐ[mu.restrict U] W1p.value u) (k : ℕ)
@@ -171,11 +179,12 @@ private theorem exists_sobolevEmbeddingL_step_of_ae_eq (hU : U ≤ Omega)
   · rw [ContinuousLinearMap.coe_mk', LinearMap.coe_mk, AddHom.coe_mk, hG]
     exact hV u
 
-/-- **Higher-order embedding from a first-order embedding.** Let `U ⊆ Ω` be open. If
-`S : W^{1,p}(Ω) → L^{p⋆}(U)` is a bounded linear map representing the values on `U`, then for every
-`k` restriction to `U` is a continuous linear map `W^{k+2,p}(Ω) → W^{k+1,p⋆}(U)`. It preserves the
-value and the highest weak derivative of the target, the order-`k + 1` derivative; by uniqueness of
-weak derivatives it therefore preserves every weak derivative of order at most `k + 1`. -/
+/-- *Higher-order embedding from a first-order embedding.* Let $`U \subseteq \Omega` be open. If
+$`S : W^{1,p}(\Omega) \to L^{p^\star}(U)` is a bounded linear map representing the values on
+{lean}`U`, then for every {lean}`k` restriction to {lean}`U` is a continuous linear map
+$`W^{k+2,p}(\Omega) \to W^{k+1,p^\star}(U)`. It preserves the value and the highest weak derivative
+of the target, the order-$`k + 1` derivative; by uniqueness of weak derivatives it therefore
+preserves every weak derivative of order at most $`k + 1`. -/
 theorem exists_sobolevEmbeddingL_succ_of_ae_eq (hU : U ≤ Omega)
     (S : W1p mu Omega p →L[ℝ] Lp ℝ pstar (mu.restrict U))
     (hS : ∀ u, S u =ᵐ[mu.restrict U] W1p.value u) (k : ℕ) :
@@ -189,11 +198,12 @@ theorem exists_sobolevEmbeddingL_succ_of_ae_eq (hU : U ≤ Omega)
     obtain ⟨T₀, hT₀⟩ := ih
     exact exists_sobolevEmbeddingL_step_of_ae_eq hU S hS k T₀ hT₀
 
-/-- **Higher-order embedding from a first-order embedding.** Let `U ⊆ Ω` be open. If
-`S : W^{1,p}(Ω) → L^{p⋆}(U)` is a bounded linear map representing the values on `U`, then for every
-`k` restriction to `U` is a continuous linear map `W^{k+1,p}(Ω) → W^{k,p⋆}(U)`, preserving the
-value. At positive target order the highest derivative is preserved as well
-(`TauCeti.Wkp.exists_sobolevEmbeddingL_succ_of_ae_eq`). -/
+/-- *Higher-order embedding from a first-order embedding.* Let $`U \subseteq \Omega` be open. If
+$`S : W^{1,p}(\Omega) \to L^{p^\star}(U)` is a bounded linear map representing the values on
+{lean}`U`, then for every {lean}`k` restriction to {lean}`U` is a continuous linear map
+$`W^{k+1,p}(\Omega) \to W^{k,p^\star}(U)`, preserving the value. At positive target order the
+highest derivative is preserved as well
+({name}`TauCeti.Wkp.exists_sobolevEmbeddingL_succ_of_ae_eq`). -/
 theorem exists_sobolevEmbeddingL_of_ae_eq (hU : U ≤ Omega)
     (S : W1p mu Omega p →L[ℝ] Lp ℝ pstar (mu.restrict U))
     (hS : ∀ u, S u =ᵐ[mu.restrict U] W1p.value u) (k : ℕ) :
@@ -211,10 +221,11 @@ theorem exists_sobolevEmbeddingL_of_ae_eq (hU : U ≤ Omega)
 end FirstOrder
 
 open Module in
-/-- **Interior higher-order Sobolev embedding.** Let `E` have dimension `n`, `1 ≤ p` and
-`1/p⋆ + 1/n = 1/p` with `p⋆ < ∞`. If `U` has compact closure inside the open set `Ω`, then for
-every `k` restriction to `U` is a continuous linear map `W^{k+1,p}(Ω) → W^{k,p⋆}(U)` preserving the
-value. No boundedness or boundary regularity of `Ω` is needed. -/
+/-- *Interior higher-order Sobolev embedding.* Let {lean}`E` have dimension $`n`, $`1 \le p` and
+$`1/p^\star + 1/n = 1/p` with $`p^\star < \infty`. If {lean}`U` has compact closure inside the open
+set $`\Omega`, then for every {lean}`k` restriction to {lean}`U` is a continuous linear map
+$`W^{k+1,p}(\Omega) \to W^{k,p^\star}(U)` preserving the value. No boundedness or boundary
+regularity of $`\Omega` is needed. -/
 theorem exists_sobolevEmbeddingL_of_isCompact_closure (hpstar : pstar ≠ ⊤)
     (hexp : pstar⁻¹ + (finrank ℝ E : ENNReal)⁻¹ = p⁻¹) (hUc : IsCompact (closure (U : Set E)))
     (hUO : closure (U : Set E) ⊆ Omega) (k : ℕ) :

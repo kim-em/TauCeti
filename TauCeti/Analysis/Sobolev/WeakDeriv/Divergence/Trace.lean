@@ -22,71 +22,86 @@ import TauCeti.Analysis.InnerProductSpace.Laplacian.Trace
 import TauCeti.Analysis.Sobolev.WeakDeriv.Laplacian
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.Topology.Algebra.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The weak divergence of a weakly differentiable vector field
 
-Let `g : E → E` be a vector field on an open set `Ω` of a finite-dimensional real inner product
-space, with weak derivative `G : E → E →L[ℝ] E`. Its divergence is the trace of its derivative,
-and this holds in the weak sense: for every test function `φ` on `Ω`,
+Let $`g : E \to E` be a vector field on an open set $`\Omega` of a finite-dimensional real inner
+product space, with weak derivative $`G`, which sends each point to a continuous
+$`\mathbb{R}`-linear map from $`E` to $`E`. Its divergence is the trace of its derivative, and this
+holds in the weak sense: for every test function $`\varphi` on $`\Omega`,
 
-`∫ ⟪∇φ, g⟫ = -∫ φ • tr G`.
+$`\int \langle \nabla\varphi, g\rangle = -\int \varphi \cdot \operatorname{tr} G`.
 
-Applied to the weak gradient `g` of a scalar function `u`, together with
-`TauCeti.HasWeakFDerivOn.integral_laplacian_smul_eq_neg_integral_inner`, this gives the pairing
-`∫ Δφ • u = ∫ φ • tr G`. For an additive Haar measure, it says that the distributional Laplacian
-of a twice weakly differentiable function is the trace of its weak Hessian. This identity is what
-makes the weak formulation `∫ Δφ • u = ∫ φ • f` of Poisson's equation `Δu = f` agree with the
-strong one, `tr G = f` almost everywhere, for twice weakly differentiable `u`.
+Applied to the weak gradient $`g` of a scalar function $`u`, together with
+{name}`TauCeti.HasWeakFDerivOn.integral_laplacian_smul_eq_neg_integral_inner`, this gives the
+pairing $`\int \Delta\varphi \cdot u = \int \varphi \cdot \operatorname{tr} G`. For an additive Haar
+measure, it says that the distributional Laplacian of a twice weakly differentiable function is the
+trace of its weak Hessian. This identity is what makes the weak formulation
+$`\int \Delta\varphi \cdot u = \int \varphi \cdot f` of Poisson's equation $`\Delta u = f` agree
+with the strong one, $`\operatorname{tr} G = f` almost everywhere, for twice weakly differentiable
+$`u`.
 
-Dually, a weakly differentiable function `u : E → F` with weak derivative `U` pairs with the
-divergence of a test vector field `φ` as `∫ div φ • u = -∫ U φ`. This identity only needs a
-finite-dimensional real normed domain and a real normed codomain. For scalar `u`, it is the
-identity behind total variation, a supremum of the left-hand side over `‖φ‖ ≤ 1`. Against an
-additive Haar measure, taking `u = 1` gives `∫ div φ = 0`.
+Dually, a weakly differentiable function $`u : E \to F` with weak derivative $`U` pairs with the
+divergence of a test vector field $`\varphi` as
+$`\int \operatorname{div} \varphi \cdot u = -\int U \varphi`. This identity only needs a
+finite-dimensional real normed domain and a real normed codomain. For scalar $`u`, it is the
+identity behind total variation, a supremum of the left-hand side over $`\|\varphi\| \le 1`. Against
+an additive Haar measure, taking $`u = 1` gives $`\int \operatorname{div} \varphi = 0`.
 
-Applied to the test vector field `φ ∇χ` for a smooth cutoff `χ` compactly supported in `Ω`, whose
-divergence is `⟪∇φ, ∇χ⟫ + φ Δχ`, the pairing localizes Poisson's equation: if `v` has weak
-gradient `g` and solves `Δv = f` on `Ω`, then `Δ(χ v) = χ f + 2 ⟪∇χ, g⟫ + v Δχ` against every
-smooth function on the whole space.
+Applied to the test vector field $`\varphi \nabla\chi` for a smooth cutoff $`\chi` compactly
+supported in $`\Omega`, whose divergence is
+$`\langle \nabla\varphi, \nabla\chi\rangle + \varphi \Delta\chi`, the pairing localizes Poisson's
+equation: if $`v` has weak gradient $`g` and solves $`\Delta v = f` on $`\Omega`, then
+$`\Delta(\chi v) = \chi f + 2 \langle \nabla\chi, g\rangle + v \Delta\chi` against every smooth
+function on the whole space.
 
-No boundedness or boundary regularity of `Ω` is used. Except for `∫ div φ = 0`, which needs an
-additive Haar measure, the measure need not be a Haar measure: the trace identity, the Laplacian
-identity and the pairing `∫ div φ • u = -∫ U φ` all come from the defining integration-by-parts
-identities of weak derivatives. For a general measure these are adjoint identities relative to
-`μ`; their usual distributional interpretation requires an additive Haar measure.
+No boundedness or boundary regularity of $`\Omega` is used. Except for
+$`\int \operatorname{div} \varphi = 0`, which needs an additive Haar measure, the measure need not
+be a Haar measure: the trace identity, the Laplacian identity and the pairing
+$`\int \operatorname{div} \varphi \cdot u = -\int U \varphi` all come from the defining
+integration-by-parts identities of weak derivatives. For a general measure these are adjoint
+identities relative to $`\mu`; their usual distributional interpretation requires an additive Haar
+measure.
 
 ## Main declarations
 
-* `TauCeti.HasWeakFDerivOn.integral_inner_gradient_eq_neg_integral_smul_trace`: the weak
+* {forward}`TauCeti.HasWeakFDerivOn.integral_inner_gradient_eq_neg_integral_smul_trace`: the weak
   divergence of a weakly differentiable vector field is the trace of its weak derivative.
-* `TauCeti.HasWeakFDerivOn.integral_laplacian_smul_eq_integral_smul_trace`: the Laplacian
+* {forward}`TauCeti.HasWeakFDerivOn.integral_laplacian_smul_eq_integral_smul_trace`: the Laplacian
   pairing of a twice weakly differentiable function is given by the trace of its weak Hessian.
-* `TauCeti.integral_inner_gradient_sum_eq_neg_integral_trace`: integration by parts for the
-  divergence `∑ₖ ∂ₖ(F eₖ)` of a matrix field `F` with weak derivatives in the directions of an
-  orthonormal basis.
-* `TauCeti.HasWeakFDerivOn.integral_divergenceCLM_smul_eq_neg_integral`: a weakly differentiable
-  function pairs with the divergence of a test vector field through its weak derivative.
-* `TestFunction.integral_divergenceCLM_eq_zero`: the divergence of a test vector field has
+* {forward}`TauCeti.integral_inner_gradient_sum_eq_neg_integral_trace`: integration by parts for the
+  divergence $`\sum_k \partial_k(F e_k)` of a matrix field $`F` with weak derivatives in the
+  directions of an orthonormal basis.
+* {forward}`TauCeti.HasWeakFDerivOn.integral_divergenceCLM_smul_eq_neg_integral`: a weakly
+  differentiable function pairs with the divergence of a test vector field through its weak
+  derivative.
+* {forward}`TestFunction.integral_divergenceCLM_eq_zero`: the divergence of a test vector field has
   integral zero against an additive Haar measure.
-* `TauCeti.HasWeakFDerivOn.integral_inner_gradient_add_mul_laplacian_mul_eq`: integration by
-  parts against the divergence `⟪∇φ, ∇χ⟫ + φ Δχ` of a cutoff gradient field `φ ∇χ`.
-* `TauCeti.HasWeakFDerivOn.integral_laplacian_mul_cutoff_mul_eq`: the weak Leibniz rule
-  `Δ(χ v) = χ f + 2 ⟪∇χ, g⟫ + v Δχ` for a cutoff `χ` of a weak solution `v` of `Δv = f`.
-* `TauCeti.dist_integral_trace_fderiv_mul_le`: the pairing `∫ div φ * u` of `C¹` vector fields
-  supported in a fixed set `K` with a function integrable on `K` depends continuously on
-  `Dφ` in the uniform norm.
-* `TauCeti.exists_testFunction_norm_le_and_integral_trace_fderiv_fun_smul_mul_le`,
-  `TauCeti.ofReal_integral_trace_fderiv_fun_smul_mul_le_iSup`: in the pairing `∫ tr D(g X) * u` with
-  a `C¹` multiplier `g`, a `C¹` vector field `X` with compact support in `Ω` and `‖X‖ ≤ ρ` is
-  approximated from below by test vector fields obeying the same bound.
-* `TauCeti.continuousOn_trace_fderiv`, `TauCeti.integrable_mul_trace_fderiv`: the divergence
-  `tr (DV)` of a `C¹` vector field is continuous, and integrable against a compactly supported
-  continuous weight.
+* {forward}`TauCeti.HasWeakFDerivOn.integral_inner_gradient_add_mul_laplacian_mul_eq`: integration
+  by parts against the divergence $`\langle \nabla\varphi, \nabla\chi\rangle + \varphi \Delta\chi`
+  of a cutoff gradient field $`\varphi \nabla\chi`.
+* {forward}`TauCeti.HasWeakFDerivOn.integral_laplacian_mul_cutoff_mul_eq`: the weak Leibniz rule
+  $`\Delta(\chi v) = \chi f + 2 \langle \nabla\chi, g\rangle + v \Delta\chi` for a cutoff $`\chi` of
+  a weak solution $`v` of $`\Delta v = f`.
+* {forward}`TauCeti.dist_integral_trace_fderiv_mul_le`: the pairing
+  $`\int \operatorname{div} \varphi \cdot u` of $`C^1` vector fields supported in a fixed set $`K`
+  with a function integrable on $`K` depends continuously on $`D\varphi` in the uniform norm.
+* {forward}`TauCeti.exists_testFunction_norm_le_and_integral_trace_fderiv_fun_smul_mul_le`,
+  {forward}`TauCeti.ofReal_integral_trace_fderiv_fun_smul_mul_le_iSup`: in the pairing
+  $`\int \operatorname{tr} D(g X) \cdot u` with a $`C^1` multiplier $`g`, a $`C^1` vector field $`X`
+  with compact support in $`\Omega` and $`\|X\| \le \rho` is approximated from below by test vector
+  fields obeying the same bound.
+* {forward}`TauCeti.continuousOn_trace_fderiv`, {forward}`TauCeti.integrable_mul_trace_fderiv`: the
+  divergence $`\operatorname{tr}(DV)` of a $`C^1` vector field is continuous, and integrable against
+  a compactly supported continuous weight.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §5.2.1 and §6.3.
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §5.2.1 and §6.3.
 -/
 
 public section
@@ -102,9 +117,10 @@ section InnerProductSpace
 
 variable [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- **The weak divergence is the trace of the weak derivative.** If the vector field `g` has weak
-derivative `G` on `Ω`, then for every test function `φ` on `Ω`,
-`∫ ⟪∇φ, g⟫ ∂μ = -∫ φ • tr G ∂μ`. -/
+/-- *The weak divergence is the trace of the weak derivative.* If the vector field {lean}`g` has
+weak derivative {lean}`G` on {lean}`Ω`, then for every test function {lean}`φ` on {lean}`Ω`,
+$`\int \langle \nabla\varphi, g\rangle \, d\mu = -\int \varphi \cdot \operatorname{tr} G \, d\mu`.
+-/
 theorem HasWeakFDerivOn.integral_inner_gradient_eq_neg_integral_smul_trace
     [OpensMeasurableSpace E] {g : E → E} {G : E → E →L[ℝ] E} (h : HasWeakFDerivOn μ Ω g G)
     (φ : 𝓓(Ω, ℝ)) :
@@ -134,10 +150,12 @@ theorem HasWeakFDerivOn.integral_inner_gradient_eq_neg_integral_smul_trace
         refine integral_congr_ae (ae_of_all _ fun x => ?_)
         simp [LinearMap.trace_eq_sum_inner _ b, Finset.mul_sum]
 
-/-- **The Laplacian pairing is given by the trace of the weak Hessian.** If `u` has weak
-gradient `g` on `Ω` and `g` has weak derivative `G` there, then for every test function `φ` on
-`Ω`, `∫ Δφ • u ∂μ = ∫ φ • tr G ∂μ`. For an additive Haar measure, this identifies the
-distributional Laplacian of `u` with the trace of its weak Hessian. -/
+/-- *The Laplacian pairing is given by the trace of the weak Hessian.* If {lean}`u` has weak
+gradient {lean}`g` on {lean}`Ω` and {lean}`g` has weak derivative {lean}`G` there, then for every
+test function {lean}`φ` on {lean}`Ω`,
+$`\int \Delta\varphi \cdot u \, d\mu = \int \varphi \cdot \operatorname{tr} G \, d\mu`. For an
+additive Haar measure, this identifies the distributional Laplacian of {lean}`u` with the trace of
+its weak Hessian. -/
 theorem HasWeakFDerivOn.integral_laplacian_smul_eq_integral_smul_trace [OpensMeasurableSpace E]
     {u : E → ℝ} {g : E → E} {G : E → E →L[ℝ] E}
     (hu : HasWeakFDerivOn μ Ω u fun x => innerSL ℝ (g x)) (hg : HasWeakFDerivOn μ Ω g G)
@@ -146,10 +164,11 @@ theorem HasWeakFDerivOn.integral_laplacian_smul_eq_integral_smul_trace [OpensMea
   rw [hu.integral_laplacian_smul_eq_neg_integral_inner φ,
     hg.integral_inner_gradient_eq_neg_integral_smul_trace φ, neg_neg]
 
-/-- **Integration by parts for the divergence of a matrix field.** If `F` has weak derivatives
-`F' k` on `Ω` in the directions `eₖ` of an orthonormal basis, then
-`∫ ⟪∇χ, div F⟫ ∂μ = -∫ tr (D(∇χ) F) ∂μ` for every test function `χ` on `Ω`, where
-`div F = ∑ₖ F' k eₖ` is the divergence of `F` in its second index. -/
+/-- *Integration by parts for the divergence of a matrix field.* If {lean}`F` has weak derivatives
+$`F'(k)` on {lean}`Ω` in the directions $`e_k` of an orthonormal basis, then
+$`\int \langle \nabla\chi, \operatorname{div} F\rangle \, d\mu = -\int \operatorname{tr}(D(\nabla\chi) F) \, d\mu`
+for every test function {lean}`χ` on {lean}`Ω`, where $`\operatorname{div} F = \sum_k F'(k)(e_k)` is
+the divergence of {lean}`F` in its second index. -/
 theorem integral_inner_gradient_sum_eq_neg_integral_trace [OpensMeasurableSpace E] {ι : Type*}
     [Fintype ι] (b : OrthonormalBasis ι ℝ E) {F : E → E →L[ℝ] E} {F' : ι → E → E →L[ℝ] E}
     (hF : ∀ k, HasWeakLineDerivOn μ Ω F (F' k) (b k)) (χ : 𝓓(Ω, ℝ)) :
@@ -180,8 +199,9 @@ section NormedSpace
 
 variable [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- **Integration by parts against a divergence.** If `u : E → F` has weak derivative `U` on
-`Ω`, then for every test vector field `φ` on `Ω`, `∫ div φ • u ∂μ = -∫ U φ ∂μ`. -/
+/-- *Integration by parts against a divergence.* If $`u : E \to F` has weak derivative {lean}`U` on
+{lean}`Ω`, then for every test vector field {lean}`φ` on {lean}`Ω`,
+$`\int \operatorname{div} \varphi \cdot u \, d\mu = -\int U \varphi \, d\mu`. -/
 theorem HasWeakFDerivOn.integral_divergenceCLM_smul_eq_neg_integral [OpensMeasurableSpace E]
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {u : E → F} {U : E → E →L[ℝ] F} (h : HasWeakFDerivOn μ Ω u U) (φ : 𝓓(Ω, E)) :
@@ -210,7 +230,7 @@ theorem HasWeakFDerivOn.integral_divergenceCLM_smul_eq_neg_integral [OpensMeasur
         simpa only [map_sum, map_smul] using congrArg (U x) (b.sum_repr (φ x))
 
 /-- The divergence of a test vector field has integral zero against an additive Haar measure:
-`∫ div φ ∂μ = 0`. -/
+$`\int \operatorname{div} \varphi \, d\mu = 0`. -/
 theorem _root_.TestFunction.integral_divergenceCLM_eq_zero [BorelSpace E] [μ.IsAddHaarMeasure]
     (φ : 𝓓(Ω, E)) : ∫ x, TestFunction.divergenceCLM φ x ∂μ = 0 := by
   have h : HasWeakFDerivOn μ Ω (fun _ => (1 : ℝ)) 0 := hasWeakFDerivOn_iff.mpr fun v => by
@@ -218,18 +238,19 @@ theorem _root_.TestFunction.integral_divergenceCLM_eq_zero [BorelSpace E] [μ.Is
   simpa using h.integral_divergenceCLM_smul_eq_neg_integral φ
 
 omit [MeasurableSpace E] [FiniteDimensional ℝ E] in
-/-- The trace of the derivative of a vector field `V` is continuous on a set where `V` is `C¹`. In
-infinite dimension the trace is `0` by Mathlib's convention, so this is a constant. -/
+/-- The trace of the derivative of a vector field {lean}`V` is continuous on a set where {lean}`V`
+is $`C^1`. In infinite dimension the trace is $`0` by Mathlib's convention, so this is a constant.
+-/
 theorem continuousOn_trace_fderiv {V : E → E} {s : Set E} (hV : ∀ x ∈ s, ContDiffAt ℝ 1 V x) :
     ContinuousOn (fun x => LinearMap.trace ℝ E (fderiv ℝ V x : E →ₗ[ℝ] E)) s := fun x hx =>
   (TauCeti.continuous_trace.continuousAt.comp
     ((hV x hx).fderiv_right (m := 0) le_rfl).continuousAt).continuousWithinAt
 
 omit [FiniteDimensional ℝ E] in
-/-- If `χ` is continuous with compact support inside a set `U` on which the vector field `V` is
-`C¹`, then `χ tr (DV)` is integrable. This is the integrability of the right-hand side of the
-weak divergence identity for a classical derivative. The set `U` need not be open, since the set
-where `V` is `C¹` is open. -/
+/-- If {lean}`χ` is continuous with compact support inside a set {lean}`U` on which the vector field
+{lean}`V` is $`C^1`, then $`\chi \operatorname{tr}(DV)` is integrable. This is the integrability of
+the right-hand side of the weak divergence identity for a classical derivative. The set {lean}`U`
+need not be open, since the set where {lean}`V` is $`C^1` is open. -/
 theorem integrable_mul_trace_fderiv [OpensMeasurableSpace E] [IsFiniteMeasureOnCompacts μ]
     {U : Set E} {χ : E → ℝ} {V : E → E} (hχ : Continuous χ)
     (hχc : HasCompactSupport χ) (hχU : tsupport χ ⊆ U) (hV : ∀ x ∈ U, ContDiffAt ℝ 1 V x) :
@@ -241,9 +262,10 @@ theorem integrable_mul_trace_fderiv [OpensMeasurableSpace E] [IsFiniteMeasureOnC
     hopen (tsupport_mul_subset_left.trans (hχU.trans hV))).integrable_of_hasCompactSupport
       hχc.mul_right
 
-/-- Vector fields supported in a fixed set `K` whose derivatives are uniformly close have
-close divergence pairings `∫ div φ * u dμ` with a function `u` integrable on `K`. The constant is
-the norm of the trace times `∫_K |u| dμ`. (If the two pairings are not integrable, both are `0`.) -/
+/-- Vector fields supported in a fixed set {lean}`K` whose derivatives are uniformly close have
+close divergence pairings $`\int \operatorname{div} \varphi \cdot u \, d\mu` with a function
+{lean}`u` integrable on {lean}`K`. The constant is the norm of the trace times
+$`\int_K |u| \, d\mu`. (If the two pairings are not integrable, both are $`0`.) -/
 theorem dist_integral_trace_fderiv_mul_le [OpensMeasurableSpace E] {u : E → ℝ} {K : Set E}
     (hu : IntegrableOn u K μ) {f g : E → E} (hf : ContDiff ℝ 1 f)
     (hg : ContDiff ℝ 1 g) (hfK : tsupport f ⊆ K) (hgK : tsupport g ⊆ K) {ε : ℝ}
@@ -297,12 +319,13 @@ theorem dist_integral_trace_fderiv_mul_le [OpensMeasurableSpace E] {u : E → �
     positivity
 
 omit [FiniteDimensional ℝ E] in
-/-- **Bounded approximation in the divergence pairing.** Let `X` be a `C¹` vector field with
-compact support in `Ω` and `‖X x‖ ≤ ρ x` everywhere, for a function `ρ` bounded below by a
-positive constant near every point of the support of `X`, and let `u` be locally integrable on
-`Ω`. For a `C¹` multiplier `g` and every `ε > 0` there is a test vector field `φ` on `Ω` with
-`‖φ x‖ ≤ ρ x` everywhere whose pairing `∫ tr D(g φ) * u dμ` is at least
-`∫ tr D(g X) * u dμ - ε`. -/
+/-- *Bounded approximation in the divergence pairing.* Let {lean}`X` be a $`C^1` vector field with
+compact support in {lean}`Ω` and $`\|X x\| \le \rho x` everywhere, for a function {lean}`ρ` bounded
+below by a positive constant near every point of the support of {lean}`X`, and let {lean}`u` be
+locally integrable on {lean}`Ω`. For a $`C^1` multiplier {lean}`g` and every $`\varepsilon > 0`
+there is a test vector field $`\varphi` on {lean}`Ω` with $`\|\varphi x\| \le \rho x` everywhere
+whose pairing $`\int \operatorname{tr} D(g \varphi) \cdot u \, d\mu` is at least
+$`\int \operatorname{tr} D(g X) \cdot u \, d\mu - \varepsilon`. -/
 theorem exists_testFunction_norm_le_and_integral_trace_fderiv_fun_smul_mul_le
     [OpensMeasurableSpace E] {u : E → ℝ} (hu : LocallyIntegrableOn u Ω μ) {g : E → ℝ}
     (hg : ContDiff ℝ 1 g) {ρ : E → ℝ} {X : E → E} (hX : ContDiff ℝ 1 X)
@@ -363,11 +386,13 @@ theorem exists_testFunction_norm_le_and_integral_trace_fderiv_fun_smul_mul_le
   linarith [(abs_sub_le_iff.1 hdist).1]
 
 omit [FiniteDimensional ℝ E] in
-/-- **Bounded approximation in the divergence pairing, supremum form.** For `u` locally integrable
-on `Ω` and a `C¹` multiplier `g`, the pairing `∫ tr D(g X) * u dμ` of a `C¹` vector field `X` with
-compact support in `Ω` and `‖X x‖ ≤ ρ x` everywhere, for a function `ρ` bounded below by a
-positive constant near every point of the support of `X`, is at most the supremum of the same
-pairings over test vector fields `φ` on `Ω` with `‖φ x‖ ≤ ρ x` everywhere. -/
+/-- *Bounded approximation in the divergence pairing, supremum form.* For {lean}`u` locally
+integrable on {lean}`Ω` and a $`C^1` multiplier {lean}`g`, the pairing
+$`\int \operatorname{tr} D(g X) \cdot u \, d\mu` of a $`C^1` vector field {lean}`X` with compact
+support in {lean}`Ω` and $`\|X x\| \le \rho x` everywhere, for a function {lean}`ρ` bounded below by
+a positive constant near every point of the support of {lean}`X`, is at most the supremum of the
+same pairings over test vector fields $`\varphi` on {lean}`Ω` with $`\|\varphi x\| \le \rho x`
+everywhere. -/
 theorem ofReal_integral_trace_fderiv_fun_smul_mul_le_iSup [OpensMeasurableSpace E] {u : E → ℝ}
     (hu : LocallyIntegrableOn u Ω μ) {g : E → ℝ} (hg : ContDiff ℝ 1 g) {ρ : E → ℝ} {X : E → E}
     (hX : ContDiff ℝ 1 X) (hXc : HasCompactSupport X) (hXΩ : tsupport X ⊆ Ω)
@@ -395,10 +420,12 @@ section Cutoff
 
 variable [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [OpensMeasurableSpace E]
 
-/-- **Integration by parts against a cutoff gradient.** Let `v` have weak gradient `g` on `Ω` and
-let `χ` be smooth with compact support in `Ω`. Then for every smooth `φ`,
-`∫ (⟪∇φ, ∇χ⟫ + φ Δχ) v ∂μ = -∫ φ ⟪∇χ, g⟫ ∂μ`: the left side pairs `v` with `div (φ ∇χ)`, and
-`φ ∇χ` is a test vector field on `Ω`. -/
+/-- *Integration by parts against a cutoff gradient.* Let {lean}`v` have weak gradient {lean}`g` on
+{lean}`Ω` and let {lean}`χ` be smooth with compact support in {lean}`Ω`. Then for every smooth
+{lean}`φ`,
+$`\int (\langle \nabla\varphi, \nabla\chi\rangle + \varphi \Delta\chi) v \, d\mu = -\int \varphi \langle \nabla\chi, g\rangle \, d\mu`:
+the left side pairs {lean}`v` with $`\operatorname{div}(\varphi \nabla\chi)`, and
+$`\varphi \nabla\chi` is a test vector field on {lean}`Ω`. -/
 theorem HasWeakFDerivOn.integral_inner_gradient_add_mul_laplacian_mul_eq {v : E → ℝ}
     {g : E → E} (hv : HasWeakFDerivOn μ Ω v fun x ↦ innerSL ℝ (g x)) {χ φ : E → ℝ}
     (hχ : ContDiff ℝ ∞ χ) (hχc : HasCompactSupport χ) (hχΩ : tsupport χ ⊆ Ω)
@@ -419,10 +446,12 @@ theorem HasWeakFDerivOn.integral_inner_gradient_add_mul_laplacian_mul_eq {v : E 
   simpa only [hdiv, hΦ, smul_eq_mul, innerSL_apply_apply, real_inner_smul_right,
     real_inner_comm (g _)] using hv.integral_divergenceCLM_smul_eq_neg_integral Φ
 
-/-- **The Laplacian of a cutoff of a solution.** Let `v` have weak gradient `g` on `Ω` and solve
-`Δv = f` against the test functions on `Ω`, and let `χ` be smooth with compact support in `Ω`.
-Then `Δ(χ v) = χ f + 2 ⟪∇χ, g⟫ + v Δχ` against every smooth function on the whole space; no
-support condition is needed on it, since `χ` has compact support. -/
+/-- *The Laplacian of a cutoff of a solution.* Let {lean}`v` have weak gradient {lean}`g` on
+{lean}`Ω` and solve $`\Delta v = f` against the test functions on {lean}`Ω`, and let {lean}`χ` be
+smooth with compact support in {lean}`Ω`. Then
+$`\Delta(\chi v) = \chi f + 2 \langle \nabla\chi, g\rangle + v \Delta\chi` against every smooth
+function on the whole space; no support condition is needed on it, since {lean}`χ` has compact
+support. -/
 theorem HasWeakFDerivOn.integral_laplacian_mul_cutoff_mul_eq {v f : E → ℝ} {g : E → E}
     (hv : HasWeakFDerivOn μ Ω v fun x ↦ innerSL ℝ (g x)) (hf : LocallyIntegrableOn f Ω μ)
     (h : ∀ φ : 𝓓(Ω, ℝ), ∫ x, Δ (φ : E → ℝ) x • v x ∂μ = ∫ x, (φ : E → ℝ) x • f x ∂μ)

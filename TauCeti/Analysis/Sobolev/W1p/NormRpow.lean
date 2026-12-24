@@ -12,44 +12,49 @@ import TauCeti.Analysis.InnerProductSpace.NormPow
 import TauCeti.Analysis.Sobolev.Embedding
 import TauCeti.Analysis.Sobolev.WeakDeriv.NormRpow
 import TauCeti.MeasureTheory.Integral.NormRpow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Norm powers in `W^{1,p}` and the sharpness of the Sobolev exponent
+# Norm powers in $`W^{1,p}` and the sharpness of the Sobolev exponent
 
-Let `E` be a real inner product space of finite dimension `n ≥ 1` with an additive Haar measure,
-and let `Ω` be a bounded open neighbourhood of the origin, such as the unit ball. This file
-decides exactly when the norm power `x ↦ ‖x‖ ^ s` lies in `W^{1,p}(Ω)`, `1 ≤ p < ∞`, and uses
-it to show that the Sobolev exponent `p⋆ = np / (n - p)` of the embedding
-`W^{1,p} ↪ L^{p⋆}` cannot be improved.
+Let $`E` be a real inner product space of finite dimension $`n \ge 1` with an additive Haar measure,
+and let $`\Omega` be a bounded open neighbourhood of the origin, such as the unit ball. This file
+decides exactly when the norm power $`x \mapsto \|x\|^s` lies in $`W^{1,p}(\Omega)`,
+$`1 \le p < \infty`, and uses it to show that the Sobolev exponent $`p^\star = np / (n - p)` of the
+embedding $`W^{1,p} \hookrightarrow L^{p^\star}` cannot be improved.
 
-For `s ≠ 0`, `‖x‖ ^ s` is in `W^{1,p}(Ω)` exactly when `(s - 1) p > -n`
-(`TauCeti.exists_w1p_value_ae_eq_norm_rpow_iff`). Its weak gradient is then the classical one,
-`s ‖x‖ ^ (s - 2) x`, of norm `|s| ‖x‖ ^ (s - 1)` (`TauCeti.exists_w1p_value_ae_eq_norm_rpow`);
-conversely a weak gradient agrees with the classical one away from the origin, so it cannot be
-`p`-integrable when `(s - 1) p ≤ -n` (`TauCeti.not_exists_w1p_value_ae_eq_norm_rpow`, from
-`TauCeti.HasWeakFDerivOn.neg_finrank_lt_sub_one_mul_of_integrableOn`). With
-`s = -a`, `a > 0`, the condition reads `(a + 1) p < n`.
+For $`s \ne 0`, $`\|x\|^s` is in $`W^{1,p}(\Omega)` exactly when $`(s - 1) p > -n`
+({forward}`TauCeti.exists_w1p_value_ae_eq_norm_rpow_iff`). Its weak gradient is then the classical
+one, $`s \|x\|^{s - 2} x`, of norm $`|s| \|x\|^{s - 1}`
+({forward}`TauCeti.exists_w1p_value_ae_eq_norm_rpow`); conversely a weak gradient agrees with the
+classical one away from the origin, so it cannot be $`p`-integrable when $`(s - 1) p \le -n`
+({forward}`TauCeti.not_exists_w1p_value_ae_eq_norm_rpow`, from
+{name}`TauCeti.HasWeakFDerivOn.neg_finrank_lt_sub_one_mul_of_integrableOn`). With $`s = -a`,
+$`a > 0`, the condition reads $`(a + 1) p < n`.
 
-On the other hand `‖x‖ ^ s` is in `L^{p⋆}(Ω)` exactly when `s p⋆ > -n`
-(`Bornology.IsBounded.memLp_norm_rpow_restrict_iff`). When `1 / p⋆ + 1 / n = 1 / p` the two
-conditions agree, so for every real `s` the norm power lies in `W^{1,p}(Ω)` exactly when it lies in
-`L^{p⋆}(Ω)` (`TauCeti.exists_w1p_value_ae_eq_norm_rpow_iff_memLp`). For each `q > p⋆`, taking
-`s = -n / r` with `p⋆ < r ≤ q` gives a function of `W^{1,p}(Ω)` outside `L^r(Ω)`, hence outside
-`L^q(Ω)`: no Sobolev embedding of `W^{1,p}(Ω)` reaches past `p⋆`
-(`TauCeti.exists_w1p_not_memLp_value`).
+On the other hand $`\|x\|^s` is in $`L^{p^\star}(\Omega)` exactly when $`s p^\star > -n`
+({name}`Bornology.IsBounded.memLp_norm_rpow_restrict_iff`). When $`1 / p^\star + 1 / n = 1 / p` the
+two conditions agree, so for every real $`s` the norm power lies in $`W^{1,p}(\Omega)` exactly when
+it lies in $`L^{p^\star}(\Omega)` ({forward}`TauCeti.exists_w1p_value_ae_eq_norm_rpow_iff_memLp`).
+For each $`q > p^\star`, taking $`s = -n / r` with $`p^\star < r \le q` gives a function of
+$`W^{1,p}(\Omega)` outside $`L^r(\Omega)`, hence outside $`L^q(\Omega)`: no Sobolev embedding of
+$`W^{1,p}(\Omega)` reaches past $`p^\star` ({forward}`TauCeti.exists_w1p_not_memLp_value`).
 
 ## Main declarations
 
-* `TauCeti.exists_w1p_value_ae_eq_norm_rpow_iff`: `‖x‖ ^ s ∈ W^{1,p}(Ω)` if and only if
-  `(s - 1) p > -n`, for `s ≠ 0`.
-* `TauCeti.exists_w1p_value_ae_eq_norm_rpow_iff_memLp`: `‖x‖ ^ s ∈ W^{1,p}(Ω)` if and only if
-  `‖x‖ ^ s ∈ L^{p⋆}(Ω)`.
-* `TauCeti.exists_w1p_not_memLp_value`: for `q > p⋆` some `u ∈ W^{1,p}(Ω)` is not in `L^q(Ω)`.
+* {forward}`TauCeti.exists_w1p_value_ae_eq_norm_rpow_iff`: $`\|x\|^s \in W^{1,p}(\Omega)` if and
+  only if $`(s - 1) p > -n`, for $`s \ne 0`.
+* {forward}`TauCeti.exists_w1p_value_ae_eq_norm_rpow_iff_memLp`: $`\|x\|^s \in W^{1,p}(\Omega)` if
+  and only if $`\|x\|^s \in L^{p^\star}(\Omega)`.
+* {forward}`TauCeti.exists_w1p_not_memLp_value`: for $`q > p^\star` some $`u \in W^{1,p}(\Omega)` is
+  not in $`L^q(\Omega)`.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, second edition, Section 5.2 (the example
-  `|x| ^ (-α)` on the unit ball).
+* L. C. Evans, _Partial Differential Equations_, second edition, Section 5.2 (the example
+  $`|x|^{-\alpha}` on the unit ball).
 -/
 
 public section
@@ -66,9 +71,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
   {Ω : Opens E} {p : ℝ≥0∞} [Fact (1 ≤ p)] {s : ℝ}
 
-/-- For `1 ≤ p < ∞` and a bounded open set `Ω`, the norm power `x ↦ ‖x‖ ^ s` lies in
-`W^{1,p}(Ω)` when `(s - 1) p > -n`, and its weak gradient is the classical gradient
-`s ‖x‖ ^ (s - 2) x`. -/
+/-- For $`1 \le p < \infty` and a bounded open set {lean}`Ω`, the norm power $`x \mapsto \|x\|^s`
+lies in $`W^{1,p}(\Omega)` when $`(s - 1) p > -n`, and its weak gradient is the classical gradient
+$`s \|x\|^{s - 2} x`. -/
 theorem exists_w1p_value_ae_eq_norm_rpow (hp : p ≠ ∞) (hb : Bornology.IsBounded (Ω : Set E))
     (hs : -(Module.finrank ℝ E : ℝ) < (s - 1) * p.toReal) :
     ∃ u : W1p μ Ω p, W1p.value u =ᵐ[μ.restrict Ω] (fun x => ‖x‖ ^ s) ∧
@@ -88,8 +93,8 @@ theorem exists_w1p_value_ae_eq_norm_rpow (hp : p ≠ ∞) (hb : Bornology.IsBoun
   refine ⟨u, hval, hgrad.trans (ae_of_all _ fun x => ?_)⟩
   simp only [map_smul, InnerProductSpace.toDual_symm_innerSL]
 
-/-- For `1 ≤ p` and `s ≠ 0`, if `(s - 1) p ≤ -n` then the norm power `x ↦ ‖x‖ ^ s` is not in
-`W^{1,p}(Ω)` for any open neighbourhood `Ω` of the origin. -/
+/-- For $`1 \le p` and $`s \ne 0`, if $`(s - 1) p \le -n` then the norm power $`x \mapsto \|x\|^s`
+is not in $`W^{1,p}(\Omega)` for any open neighbourhood {lean}`Ω` of the origin. -/
 theorem not_exists_w1p_value_ae_eq_norm_rpow [Nontrivial E]
     (hΩ : (Ω : Set E) ∈ 𝓝 (0 : E)) (hs0 : s ≠ 0)
     (hs : (s - 1) * p.toReal ≤ -(Module.finrank ℝ E : ℝ)) :
@@ -109,9 +114,9 @@ theorem not_exists_w1p_value_ae_eq_norm_rpow [Nontrivial E]
   exact hs.not_gt (((W1p.hasWeakFDerivOn u).congr_ae hu).neg_finrank_lt_sub_one_mul_of_integrableOn
     hs0 hr hrΩ hint)
 
-/-- **Norm powers in `W^{1,p}`.** For `1 ≤ p < ∞`, `s ≠ 0` and a bounded open neighbourhood `Ω`
-of the origin, `x ↦ ‖x‖ ^ s` lies in `W^{1,p}(Ω)` exactly when `(s - 1) p > -n`. For `s = -a`
-with `a > 0` this reads `(a + 1) p < n`. -/
+/-- *Norm powers in $`W^{1,p}`.* For $`1 \le p < \infty`, $`s \ne 0` and a bounded open
+neighbourhood {lean}`Ω` of the origin, $`x \mapsto \|x\|^s` lies in $`W^{1,p}(\Omega)` exactly when
+$`(s - 1) p > -n`. For $`s = -a` with $`a > 0` this reads $`(a + 1) p < n`. -/
 theorem exists_w1p_value_ae_eq_norm_rpow_iff [Nontrivial E] (hp : p ≠ ∞)
     (hb : Bornology.IsBounded (Ω : Set E)) (hΩ : (Ω : Set E) ∈ 𝓝 (0 : E)) (hs0 : s ≠ 0) :
     (∃ u : W1p μ Ω p, W1p.value u =ᵐ[μ.restrict Ω] fun x => ‖x‖ ^ s) ↔
@@ -121,10 +126,10 @@ theorem exists_w1p_value_ae_eq_norm_rpow_iff [Nontrivial E] (hp : p ≠ ∞)
 
 variable {pstar : ℝ≥0∞}
 
-/-- **The Sobolev exponent of norm powers.** Let `1 ≤ p` and let `p⋆ < ∞` be the Sobolev
-exponent, `1 / p⋆ + 1 / n = 1 / p`, so that `p < n`. On a bounded open neighbourhood `Ω` of the
-origin, the norm power `x ↦ ‖x‖ ^ s` lies in `W^{1,p}(Ω)` exactly when it lies in `L^{p⋆}(Ω)`,
-for every real `s`. -/
+/-- *The Sobolev exponent of norm powers.* Let $`1 \le p` and let $`p^\star < \infty` be the Sobolev
+exponent, $`1 / p^\star + 1 / n = 1 / p`, so that $`p < n`. On a bounded open neighbourhood
+{lean}`Ω` of the origin, the norm power $`x \mapsto \|x\|^s` lies in $`W^{1,p}(\Omega)` exactly when
+it lies in $`L^{p^\star}(\Omega)`, for every real {lean}`s`. -/
 theorem exists_w1p_value_ae_eq_norm_rpow_iff_memLp (hpstar : pstar ≠ ∞)
     (hexp : pstar⁻¹ + (Module.finrank ℝ E : ℝ≥0∞)⁻¹ = p⁻¹)
     (hb : Bornology.IsBounded (Ω : Set E)) (hΩ : (Ω : Set E) ∈ 𝓝 (0 : E)) (s : ℝ) :
@@ -145,10 +150,10 @@ theorem exists_w1p_value_ae_eq_norm_rpow_iff_memLp (hpstar : pstar ≠ ∞)
   · rw [← neg_natCast_lt_sub_one_mul_iff_of_inv_add_inv_eq_inv hp0 hpstar hexp]
     exact exists_w1p_value_ae_eq_norm_rpow_iff hp hb hΩ hs0
 
-/-- **The Sobolev exponent is sharp.** Let `1 ≤ p` and let `p⋆` be the Sobolev exponent,
-`1 / p⋆ + 1 / n = 1 / p`. On a bounded open neighbourhood `Ω` of the origin, for every `q > p⋆`
-(so that `p⋆ < ∞` and `p < n`) there is `u ∈ W^{1,p}(Ω)` which is not in `L^q(Ω)`: a norm power
-`‖x‖ ^ (-n / r)` with `p⋆ < r ≤ q`. -/
+/-- *The Sobolev exponent is sharp.* Let $`1 \le p` and let $`p^\star` be the Sobolev exponent,
+$`1 / p^\star + 1 / n = 1 / p`. On a bounded open neighbourhood {lean}`Ω` of the origin, for every
+$`q > p^\star` (so that $`p^\star < \infty` and $`p < n`) there is $`u \in W^{1,p}(\Omega)` which is
+not in $`L^q(\Omega)`: a norm power $`\|x\|^{-n / r}` with $`p^\star < r \le q`. -/
 theorem exists_w1p_not_memLp_value
     (hexp : pstar⁻¹ + (Module.finrank ℝ E : ℝ≥0∞)⁻¹ = p⁻¹)
     (hb : Bornology.IsBounded (Ω : Set E)) (hΩ : (Ω : Set E) ∈ 𝓝 (0 : E)) {q : ℝ≥0∞}

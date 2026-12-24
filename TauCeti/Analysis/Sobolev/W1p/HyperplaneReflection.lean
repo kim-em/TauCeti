@@ -17,75 +17,91 @@ import TauCeti.Analysis.Sobolev.W1p.VanishingBoundary
 import TauCeti.MeasureTheory.Function.LpSeminorm.Indicator
 import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.MeasureTheory.Measure.Haar.InnerProductSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sobolev functions under the reflection in a hyperplane
 
-Let `ρ = TauCeti.hyperplaneReflection ν c` be the reflection in the hyperplane `{x | ⟪x, ν⟫ = c}`
-of a finite-dimensional real inner product space, and let `U` be an open set with `ρ U ⊆ U`. For
-`1 ≤ p < ∞`, precomposition with `ρ` is a bounded operator `W1p.compHyperplaneReflectionL` on
-`W^{1,p}(U)`, an involution, with value `u ∘ ρ` and weak gradient `R (∇u ∘ ρ)`, where
-`R = (ℝ ∙ ν)ᗮ.reflection` is the linear part of `ρ`.
+Let $`\rho` = {name}`TauCeti.hyperplaneReflection` $`\nu` $`c` be the reflection in the hyperplane
+$`\{x \mid \langle x, \nu \rangle = c\}` of a finite-dimensional real inner product space, and let
+$`U` be an open set with $`\rho U \subseteq U`. For $`1 \le p < \infty`, precomposition with $`\rho`
+is a bounded operator
+{forward (full := TauCeti.W1p.compHyperplaneReflectionL)}`W1p.compHyperplaneReflectionL` on
+$`W^{1,p}(U)`, an involution, with value $`u \circ \rho` and weak gradient
+$`R (\nabla u \circ \rho)`, where $`R`, the reflection ({name}`Submodule.reflection`) in
+$`(\mathbb{R} \nu)^\perp`, is the linear part of $`\rho`.
 
-Let `H = {x | c < ⟪x, ν⟫}` be the open half-space on one side of the hyperplane. For
-`φ ∈ W^{1,p}_0(U)` the restriction of `φ - φ ∘ ρ` to `U ∩ H` lies in `W^{1,p}_0(U ∩ H)`
-(`TauCeti.W1p.restrictL_sub_compHyperplaneReflectionL_mem_w1p0Submodule`): it vanishes on the
-hyperplane, which `ρ` fixes, and on the rest of the boundary of `U ∩ H` because `φ` does. This is
-what makes the odd reflection of a solution of a divergence-form equation on `U ∩ H` with zero
-boundary values on the flat part a solution on all of `U`: the reflected equation tested against
-`φ` is the original equation tested against `φ - φ ∘ ρ`. The bounded operator
-`W1p0.restrictSubCompHyperplaneReflectionL` packages this map
-`W^{1,p}_0(U) → W^{1,p}_0(U ∩ H)`.
+Let $`H = \{x \mid c < \langle x, \nu \rangle\}` be the open half-space on one side of the
+hyperplane. For $`\varphi \in W^{1,p}_0(U)` the restriction of $`\varphi - \varphi \circ \rho` to
+$`U \cap H` lies in $`W^{1,p}_0(U \cap H)`
+({forward}`TauCeti.W1p.restrictL_sub_compHyperplaneReflectionL_mem_w1p0Submodule`): it vanishes on
+the hyperplane, which $`\rho` fixes, and on the rest of the boundary of $`U \cap H` because
+$`\varphi` does. This is what makes the odd reflection of a solution of a divergence-form equation
+on $`U \cap H` with zero boundary values on the flat part a solution on all of $`U`: the reflected
+equation tested against $`\varphi` is the original equation tested against
+$`\varphi - \varphi \circ \rho`. The bounded operator
+{forward (full := TauCeti.W1p0.restrictSubCompHyperplaneReflectionL)}`W1p0.restrictSubCompHyperplaneReflectionL`
+packages this map $`W^{1,p}_0(U) \to W^{1,p}_0(U \cap H)`.
 
 ## The argument
 
-The set of `φ ∈ W^{1,p}(U)` whose image lies in `W^{1,p}_0(U ∩ H)` is closed, so it suffices to
-treat test functions `φ`. Then `g = φ - φ ∘ ρ` is continuous and vanishes outside the compact set
-`K = tsupport φ ∪ ρ (tsupport φ) ⊆ U`. On the bounded open set `U ∩ H ∩ B`, for a ball `B ⊇ K`,
-it vanishes on the frontier: frontier points outside `U ∩ B` lie outside `K`, and those inside
-lie on the hyperplane, where `g x = φ x - φ (ρ x) = 0`. So the restriction of `g` lies in
-`W^{1,p}_0(U ∩ H ∩ B)` (`TauCeti.W1p.mem_w1p0Submodule_of_continuousOn_closure`), and since it
-vanishes near `∂B` its extension by zero lies in `W^{1,p}_0(U ∩ H)`
-(`TauCeti.W1p.mem_w1p0Submodule_of_inter_eq_of_isCompact`).
+The set of $`\varphi \in W^{1,p}(U)` whose image lies in $`W^{1,p}_0(U \cap H)` is closed, so it
+suffices to treat test functions $`\varphi`. Then $`g = \varphi - \varphi \circ \rho` is continuous
+and vanishes outside the compact set
+$`K = \operatorname{tsupport}(\varphi) \cup \rho(\operatorname{tsupport}(\varphi)) \subseteq U`. On
+the bounded open set $`U \cap H \cap B`, for a ball $`B \supseteq K`, it vanishes on the frontier:
+frontier points outside $`U \cap B` lie outside $`K`, and those inside lie on the hyperplane, where
+$`g(x) = \varphi(x) - \varphi(\rho(x)) = 0`. So the restriction of $`g` lies in
+$`W^{1,p}_0(U \cap H \cap B)` ({name}`TauCeti.W1p.mem_w1p0Submodule_of_continuousOn_closure`), and
+since it vanishes near $`\partial B` its extension by zero lies in $`W^{1,p}_0(U \cap H)`
+({name}`TauCeti.W1p.mem_w1p0Submodule_of_inter_eq_of_isCompact`).
 
 ## Main declarations
 
-* `TauCeti.W1p.compHyperplaneReflectionL`: precomposition with the hyperplane reflection.
-* `TauCeti.W1p.compHyperplaneReflectionL_compHyperplaneReflectionL`: it is an involution, and
-  `TauCeti.W1p.norm_gradient_compHyperplaneReflectionL`: it preserves the `Lᵖ` norm of the weak
-  gradient.
-* `TauCeti.W1p.value_sub_compHyperplaneReflectionL_ae`: the odd reflection `u - u ∘ ρ` of a
-  function vanishing off `H` agrees with it on `U ∩ H`, and
-  `TauCeti.W1p.gradient_sub_compHyperplaneReflectionL_ae_of_value_ae_eq_zero`: so does its weak
-  gradient.
-* `TauCeti.W1p.restrictL_sub_compHyperplaneReflectionL_mem_w1p0Submodule`: the restriction of
-  `φ - φ ∘ ρ` to `U ∩ H` has zero boundary values when `φ` does.
-* `TauCeti.W1p.restrictL_mem_w1p0Submodule_of_odd`: a whole-space function odd with respect to
-  `ρ` restricts to a function with zero boundary values on `H`.
-* `TauCeti.W1p0.restrictSubCompHyperplaneReflectionL`: the bounded operator
-  `φ ↦ (φ - φ ∘ ρ)|_{U ∩ H}` from `W^{1,p}_0(U)` to `W^{1,p}_0(U ∩ H)`, and
-  `TauCeti.W1p.value_restrictL_sub_compHyperplaneReflectionL_ae` and
-  `TauCeti.W1p.gradient_restrictL_sub_compHyperplaneReflectionL_ae`: the value of
-  `(u - u ∘ ρ)|_{U ∩ H}` is `u - u ∘ ρ`, and its gradient is `∇u - R (∇u ∘ ρ)`.
-* `TauCeti.W1p.gradient_sub_compHyperplaneReflectionL_ae`: the gradient of the odd reflection
-  `u - u ∘ ρ` is `∇u - R (∇u ∘ ρ)`.
-* `TauCeti.W1p.gradient_sub_compHyperplaneReflectionL_restrictL_ae`: on a reflection-invariant
-  open `V ⊆ U`, the odd reflection of `u|_V` has the gradient of the odd reflection of `u`.
-* `TauCeti.W1p0.setIntegral_mul_value_restrictSubCompHyperplaneReflectionL`: integrating a
-  function `f` against `(φ - φ ∘ ρ)|_{U ∩ H}` is integrating its odd reflection against `φ`.
-* `TauCeti.W1p0.setIntegral_inner_gradient_restrictSubCompHyperplaneReflectionL`: pairing a
-  vector field `F` with the gradient of `(φ - φ ∘ ρ)|_{U ∩ H}` is pairing its reflection
-  `1_H F - 1_H (R F) ∘ ρ` with the gradient of `φ`.
-* `TauCeti.W1p.setIntegral_norm_gradient_sub_compHyperplaneReflectionL_sub_smul_sq_le`: for `u`
-  vanishing off `H`, the `L²(U)` distance of the gradient of the odd reflection from a multiple
-  `t ν` of the normal is at most `√2` times that of `∇u` on `U ∩ H`, and
-  `TauCeti.W1p.norm_gradient_sub_compHyperplaneReflectionL_sq_le`: in particular the `L²(U)` norm
-  of the gradient of the odd reflection is at most `√2` times that of the gradient of `u|_{U ∩ H}`.
-* `TauCeti.W1p.memLp_sub_compHyperplaneReflectionL`: if the value and the gradient of `u` lie in
-  `L^q(U ∩ H)`, those of the odd reflection lie in `L^q(U)`, with
-  `‖∇(u - u ∘ ρ)‖_{L^q(U)} ≤ 2 ‖∇u‖_{L^q(U ∩ H)}`.
-* `TauCeti.W1p.exists_value_eq_zero_and_value_ae_eq`: a `C¹` function vanishing on the hyperplane,
-  cut off near a compact set, extends by zero across the hyperplane to a Sobolev function.
+* {forward}`TauCeti.W1p.compHyperplaneReflectionL`: precomposition with the hyperplane reflection.
+* {forward}`TauCeti.W1p.compHyperplaneReflectionL_compHyperplaneReflectionL`: it is an involution,
+  and {forward}`TauCeti.W1p.norm_gradient_compHyperplaneReflectionL`: it preserves the $`L^p` norm
+  of the weak gradient.
+* {forward}`TauCeti.W1p.value_sub_compHyperplaneReflectionL_ae`: the odd reflection
+  $`u - u \circ \rho` of a function vanishing off $`H` agrees with it on $`U \cap H`, and
+  {forward}`TauCeti.W1p.gradient_sub_compHyperplaneReflectionL_ae_of_value_ae_eq_zero`: so does its
+  weak gradient.
+* {forward}`TauCeti.W1p.restrictL_sub_compHyperplaneReflectionL_mem_w1p0Submodule`: the restriction
+  of $`\varphi - \varphi \circ \rho` to $`U \cap H` has zero boundary values when $`\varphi` does.
+* {forward}`TauCeti.W1p.restrictL_mem_w1p0Submodule_of_odd`: a whole-space function odd with respect
+  to $`\rho` restricts to a function with zero boundary values on $`H`.
+* {forward}`TauCeti.W1p0.restrictSubCompHyperplaneReflectionL`: the bounded operator
+  $`\varphi \mapsto (\varphi - \varphi \circ \rho)|_{U \cap H}` from $`W^{1,p}_0(U)` to
+  $`W^{1,p}_0(U \cap H)`, and
+  {forward}`TauCeti.W1p.value_restrictL_sub_compHyperplaneReflectionL_ae` and
+  {forward}`TauCeti.W1p.gradient_restrictL_sub_compHyperplaneReflectionL_ae`: the value of
+  $`(u - u \circ \rho)|_{U \cap H}` is $`u - u \circ \rho`, and its gradient is
+  $`\nabla u - R (\nabla u \circ \rho)`.
+* {forward}`TauCeti.W1p.gradient_sub_compHyperplaneReflectionL_ae`: the gradient of the odd
+  reflection $`u - u \circ \rho` is $`\nabla u - R (\nabla u \circ \rho)`.
+* {forward}`TauCeti.W1p.gradient_sub_compHyperplaneReflectionL_restrictL_ae`: on a
+  reflection-invariant open $`V \subseteq U`, the odd reflection of $`u|_V` has the gradient of the
+  odd reflection of $`u`.
+* {forward}`TauCeti.W1p0.setIntegral_mul_value_restrictSubCompHyperplaneReflectionL`: integrating a
+  function $`f` against $`(\varphi - \varphi \circ \rho)|_{U \cap H}` is integrating its odd
+  reflection against $`\varphi`.
+* {forward}`TauCeti.W1p0.setIntegral_inner_gradient_restrictSubCompHyperplaneReflectionL`: pairing a
+  vector field $`F` with the gradient of $`(\varphi - \varphi \circ \rho)|_{U \cap H}` is pairing
+  its reflection $`1_H F - 1_H (R F) \circ \rho` with the gradient of $`\varphi`.
+* {forward}`TauCeti.W1p.setIntegral_norm_gradient_sub_compHyperplaneReflectionL_sub_smul_sq_le`: for
+  $`u` vanishing off $`H`, the $`L^2(U)` distance of the gradient of the odd reflection from a
+  multiple $`t \nu` of the normal is at most $`\sqrt{2}` times that of $`\nabla u` on $`U \cap H`,
+  and {forward}`TauCeti.W1p.norm_gradient_sub_compHyperplaneReflectionL_sq_le`: in particular the
+  $`L^2(U)` norm of the gradient of the odd reflection is at most $`\sqrt{2}` times that of the
+  gradient of $`u|_{U \cap H}`.
+* {forward}`TauCeti.W1p.memLp_sub_compHyperplaneReflectionL`: if the value and the gradient of $`u`
+  lie in $`L^q(U \cap H)`, those of the odd reflection lie in $`L^q(U)`, with
+  $`\|\nabla(u - u \circ \rho)\|_{L^q(U)} \le 2 \|\nabla u\|_{L^q(U \cap H)}`.
+* {forward}`TauCeti.W1p.exists_value_eq_zero_and_value_ae_eq`: a $`C^1` function vanishing on the
+  hyperplane, cut off near a compact set, extends by zero across the hyperplane to a Sobolev
+  function.
 -/
 
 public section
@@ -101,10 +117,11 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E] {mu : Measure E} [mu.IsAddHaarMeasure]
   {U H : Opens E} {p : ENNReal} [Fact (1 ≤ p)] {ν : E} {c : ℝ}
 
-/-- **Precomposition with the reflection in a hyperplane**, as a bounded operator on
-`W^{1,p}(U)` for an open set `U` mapped into itself by the reflection. Its value is `u ∘ ρ`
-(`TauCeti.W1p.value_compHyperplaneReflectionL_ae`) and its weak gradient is `R (∇u ∘ ρ)`, where
-`R` is the linear part of `ρ` (`TauCeti.W1p.gradient_compHyperplaneReflectionL_ae`). -/
+/-- *Precomposition with the reflection in a hyperplane*, as a bounded operator on $`W^{1,p}(U)` for
+an open set {lean}`U` mapped into itself by the reflection. Its value is $`u \circ \rho`
+({forward}`TauCeti.W1p.value_compHyperplaneReflectionL_ae`) and its weak gradient is
+$`R (\nabla u \circ \rho)`, where $`R` is the linear part of $`\rho`
+({forward}`TauCeti.W1p.gradient_compHyperplaneReflectionL_ae`). -/
 def W1p.compHyperplaneReflectionL (hp : p ≠ ⊤) (ν : E) (c : ℝ)
     (hU : MapsTo (hyperplaneReflection ν c) U U) : W1p mu U p →L[ℝ] W1p mu U p :=
   W1p.compL (hyperplaneReflection ν c) hp
@@ -113,7 +130,7 @@ def W1p.compHyperplaneReflectionL (hp : p ≠ ⊤) (ν : E) (c : ℝ)
     (fun x _ => AffineIsometryEquiv.norm_fderiv_le _ x) one_pos
     (fun x _ => (abs_det_fderiv_hyperplaneReflection ν c x).ge)
 
-/-- Precomposition with the hyperplane reflection is the change of variables `W1p.compL` along
+/-- Precomposition with the hyperplane reflection is the change of variables {name}`W1p.compL` along
 the reflection, which is differentiable and injective with derivative of norm at most one and
 determinant of absolute value one. -/
 theorem W1p.compHyperplaneReflectionL_eq_compL (hp : p ≠ ⊤)
@@ -126,7 +143,7 @@ theorem W1p.compHyperplaneReflectionL_eq_compL (hp : p ≠ ⊤)
         (fun x _ => (abs_det_fderiv_hyperplaneReflection ν c x).ge) := by
   rw [W1p.compHyperplaneReflectionL]
 
-/-- The value of `u ∘ ρ` is the composition of the value of `u` with `ρ`. -/
+/-- The value of $`u \circ \rho` is the composition of the value of {lean}`u` with $`\rho`. -/
 theorem W1p.value_compHyperplaneReflectionL_ae (hp : p ≠ ⊤)
     (hU : MapsTo (hyperplaneReflection ν c) U U) (u : W1p mu U p) :
     W1p.value (W1p.compHyperplaneReflectionL hp ν c hU u) =ᵐ[mu.restrict U]
@@ -134,8 +151,8 @@ theorem W1p.value_compHyperplaneReflectionL_ae (hp : p ≠ ⊤)
   rw [W1p.compHyperplaneReflectionL]
   exact W1p.value_compL_ae _ _ _ _ _ _ _ _ u
 
-/-- The weak gradient of `u ∘ ρ` is the gradient of `u` at `ρ x`, reflected by the linear part
-`(ℝ ∙ ν)ᗮ.reflection` of `ρ`. -/
+/-- The weak gradient of $`u \circ \rho` is the gradient of {lean}`u` at $`\rho x`, reflected by the
+linear part {lean}`(ℝ ∙ ν)ᗮ.reflection` of $`\rho`. -/
 theorem W1p.gradient_compHyperplaneReflectionL_ae (hp : p ≠ ⊤)
     (hU : MapsTo (hyperplaneReflection ν c) U U) (u : W1p mu U p) :
     W1p.gradient (W1p.compHyperplaneReflectionL hp ν c hU u) =ᵐ[mu.restrict U]
@@ -145,7 +162,7 @@ theorem W1p.gradient_compHyperplaneReflectionL_ae (hp : p ≠ ⊤)
   rw [hx, fderiv_hyperplaneReflection,
     (Submodule.isSelfAdjoint_reflection _).adjoint_eq, LinearIsometryEquiv.coe_coe'']
 
-/-- Precomposition with the hyperplane reflection preserves the `Lᵖ` norm of the weak gradient. -/
+/-- Precomposition with the hyperplane reflection preserves the $`L^p` norm of the weak gradient. -/
 @[simp]
 theorem W1p.norm_gradient_compHyperplaneReflectionL (hp : p ≠ ⊤)
     (hU : MapsTo (hyperplaneReflection ν c) U U) (u : W1p mu U p) :
@@ -167,8 +184,9 @@ theorem W1p.compHyperplaneReflectionL_compHyperplaneReflectionL (hp : p ≠ ⊤)
   exact W1p.compL_compL_of_leftInvOn _ _ _ _ _ _ _ _ _ _ _ _ _ _
     (fun x _ => hyperplaneReflection_hyperplaneReflection ν c x) u
 
-/-- **The odd reflection extends a function vanishing off the half-space.** If `u ∈ W^{1,p}(U)`
-vanishes on `U ∖ H`, where `H = {x | c < ⟪x, ν⟫}`, then `u - u ∘ ρ` agrees with `u` on `U ∩ H`. -/
+/-- *The odd reflection extends a function vanishing off the half-space.* If $`u \in W^{1,p}(U)`
+vanishes on $`U \setminus H`, where $`H = \{x \mid c < \langle x, \nu \rangle\}`, then
+$`u - u \circ \rho` agrees with {lean}`u` on $`U \cap H`. -/
 theorem W1p.value_sub_compHyperplaneReflectionL_ae (hp : p ≠ ⊤) (hν : ν ≠ 0)
     (hH : ∀ x, x ∈ H ↔ c < ⟪x, ν⟫_ℝ) (hU : MapsTo (hyperplaneReflection ν c) U U)
     {u : W1p mu U p} (hu0 : ∀ᵐ x ∂mu.restrict U, x ∉ H → W1p.value u x = 0) :
@@ -187,9 +205,9 @@ theorem W1p.value_sub_compHyperplaneReflectionL_ae (hp : p ≠ ⊤) (hν : ν �
     ae_restrict_mem (U ⊓ H).isOpen.measurableSet] with x hx hxUH
   exact hx (Opens.mem_inf.1 hxUH).2
 
-/-- **The odd reflection keeps the gradient on the half-space.** If `u ∈ W^{1,p}(U)` vanishes
-on `U ∖ H`, where `H = {x | c < ⟪x, ν⟫}`, then the weak gradient of `u - u ∘ ρ` agrees with that
-of `u` on `U ∩ H`. -/
+/-- *The odd reflection keeps the gradient on the half-space.* If $`u \in W^{1,p}(U)` vanishes on
+$`U \setminus H`, where $`H = \{x \mid c < \langle x, \nu \rangle\}`, then the weak gradient of
+$`u - u \circ \rho` agrees with that of {lean}`u` on $`U \cap H`. -/
 theorem W1p.gradient_sub_compHyperplaneReflectionL_ae_of_value_ae_eq_zero (hp : p ≠ ⊤)
     (hν : ν ≠ 0) (hH : ∀ x, x ∈ H ↔ c < ⟪x, ν⟫_ℝ) (hU : MapsTo (hyperplaneReflection ν c) U U)
     {u : W1p mu U p} (hu0 : ∀ᵐ x ∂mu.restrict U, x ∉ H → W1p.value u x = 0) :
@@ -218,7 +236,7 @@ theorem W1p.gradient_sub_compHyperplaneReflectionL_ae_of_value_ae_eq_zero (hp : 
     ae_restrict_mem (U ⊓ H).isOpen.measurableSet] with x hx hxUH
   exact hx (Opens.mem_inf.1 hxUH).2
 
-/-- The restriction of `u - u ∘ ρ` to `U ∩ H` has value `u - u ∘ ρ`. -/
+/-- The restriction of $`u - u \circ \rho` to $`U \cap H` has value $`u - u \circ \rho`. -/
 theorem W1p.value_restrictL_sub_compHyperplaneReflectionL_ae (hp : p ≠ ⊤)
     (hU : MapsTo (hyperplaneReflection ν c) U U) (u : W1p mu U p) :
     W1p.value (W1p.restrictL (inf_le_left : U ⊓ H ≤ U)
@@ -234,8 +252,9 @@ theorem W1p.value_restrictL_sub_compHyperplaneReflectionL_ae (hp : p ≠ ⊤)
     ae_restrict_of_ae_restrict_of_subset (SetLike.coe_subset_coe.2 inf_le_left) hU'] with x h1 h2
   rw [h1, h2]
 
-/-- The restriction of `u - u ∘ ρ` to `U ∩ H` has weak gradient `∇u - R (∇u ∘ ρ)`, where `R` is
-the linear part `(ℝ ∙ ν)ᗮ.reflection` of `ρ`. -/
+/-- The restriction of $`u - u \circ \rho` to $`U \cap H` has weak gradient
+$`\nabla u - R (\nabla u \circ \rho)`, where $`R` is the linear part {lean}`(ℝ ∙ ν)ᗮ.reflection` of
+$`\rho`. -/
 theorem W1p.gradient_restrictL_sub_compHyperplaneReflectionL_ae (hp : p ≠ ⊤)
     (hU : MapsTo (hyperplaneReflection ν c) U U) (u : W1p mu U p) :
     W1p.gradient (W1p.restrictL (inf_le_left : U ⊓ H ≤ U)
@@ -255,8 +274,8 @@ theorem W1p.gradient_restrictL_sub_compHyperplaneReflectionL_ae (hp : p ≠ ⊤)
     ae_restrict_of_ae_restrict_of_subset (SetLike.coe_subset_coe.2 inf_le_left) hU'] with x h1 h2
   rw [h1, h2]
 
-/-- The gradient of the odd reflection of `u|_V`, for a reflection-invariant open `V ⊆ U`, is
-the gradient of the odd reflection of `u` on `V`. -/
+/-- The gradient of the odd reflection of $`u|_V`, for a reflection-invariant open $`V \subseteq U`,
+is the gradient of the odd reflection of {lean}`u` on {lean}`V`. -/
 theorem W1p.gradient_sub_compHyperplaneReflectionL_restrictL_ae (hp : p ≠ ⊤) {V : Opens E}
     (hU : MapsTo (hyperplaneReflection ν c) U U) (hV : MapsTo (hyperplaneReflection ν c) V V)
     (hVU : V ≤ U) (u : W1p mu U p) :
@@ -284,7 +303,8 @@ theorem W1p.gradient_sub_compHyperplaneReflectionL_restrictL_ae (hp : p ≠ ⊤)
     with x h1 h2 h3 h4 h5 h6
   simp only [h1, h2, Pi.sub_apply, h3, h4, h5, h6]
 
-/-- For a test function `φ`, the restriction of `φ - φ ∘ ρ` to `U ∩ H` has value `φ - φ ∘ ρ`. -/
+/-- For a test function {lean}`φ`, the restriction of $`\varphi - \varphi \circ \rho` to $`U \cap H`
+has value $`\varphi - \varphi \circ \rho`. -/
 private theorem value_restrictL_sub_compHyperplaneReflectionL_ofTestFunction_ae (hp : p ≠ ⊤)
     (hU : MapsTo (hyperplaneReflection ν c) U U) (φ : 𝓓(U, ℝ)) :
     W1p.value (W1p.restrictL (inf_le_left : U ⊓ H ≤ U) (W1p.ofTestFunctionₗ mu U p φ -
@@ -302,8 +322,8 @@ private theorem value_restrictL_sub_compHyperplaneReflectionL_ofTestFunction_ae 
     with x h1 h2 h3
   rw [h1, h2, h3]
 
-/-- For a test function `φ`, the restriction of `φ - φ ∘ ρ` to `U ∩ H` lies in
-`W^{1,p}_0(U ∩ H)`. -/
+/-- For a test function {lean}`φ`, the restriction of $`\varphi - \varphi \circ \rho` to $`U \cap H`
+lies in $`W^{1,p}_0(U \cap H)`. -/
 private theorem restrictL_sub_compHyperplaneReflectionL_ofTestFunction_mem (hp : p ≠ ⊤)
     (hH : ∀ x, x ∈ H ↔ c < ⟪x, ν⟫_ℝ) (hU : MapsTo (hyperplaneReflection ν c) U U)
     (φ : 𝓓(U, ℝ)) :
@@ -366,10 +386,11 @@ private theorem restrictL_sub_compHyperplaneReflectionL_ofTestFunction_mem (hp :
     · rw [hx, hg0 x fun hxK => hxB (hKB hxK),
         indicator_of_notMem fun (h : x ∈ (Ω : Set E)) => hxB h.2]
 
-/-- **Zero boundary values of the reflected difference.** Let `H = {x | c < ⟪x, ν⟫}` and let `U`
-be an open set mapped into itself by the reflection `ρ` in the hyperplane `∂H`. For
-`φ ∈ W^{1,p}_0(U)`, `p < ∞`, the restriction of `φ - φ ∘ ρ` to `U ∩ H` lies in
-`W^{1,p}_0(U ∩ H)`. -/
+/-- *Zero boundary values of the reflected difference.* Let
+$`H = \{x \mid c < \langle x, \nu \rangle\}` and let {lean}`U` be an open set mapped into itself by
+the reflection $`\rho` in the hyperplane $`\partial H`. For $`\varphi \in W^{1,p}_0(U)`,
+$`p < \infty`, the restriction of $`\varphi - \varphi \circ \rho` to $`U \cap H` lies in
+$`W^{1,p}_0(U \cap H)`. -/
 theorem W1p.restrictL_sub_compHyperplaneReflectionL_mem_w1p0Submodule (hp : p ≠ ⊤)
     (hH : ∀ x, x ∈ H ↔ c < ⟪x, ν⟫_ℝ) (hU : MapsTo (hyperplaneReflection ν c) U U)
     {φ : W1p mu U p} (hφ : φ ∈ w1p0Submodule mu U p) :
@@ -381,10 +402,11 @@ theorem W1p.restrictL_sub_compHyperplaneReflectionL_mem_w1p0Submodule (hp : p �
     ((w1p0Submodule mu (U ⊓ H) p).isClosed.preimage T.continuous)
     (restrictL_sub_compHyperplaneReflectionL_ofTestFunction_mem hp hH hU) hφ
 
-/-- **An odd whole-space Sobolev function has zero boundary values on a half-space.** Let
-`H = {x | c < ⟪x, ν⟫}` and let `ρ` be the reflection in its boundary hyperplane. If
-`w ∈ W^{1,p}(E)`, `p < ∞`, is odd with respect to `ρ`, that is `w (ρ x) = -w x` almost everywhere,
-then its restriction to `H` lies in `W^{1,p}_0(H)`. -/
+/-- *An odd whole-space Sobolev function has zero boundary values on a half-space.* Let
+$`H = \{x \mid c < \langle x, \nu \rangle\}` and let $`\rho` be the reflection in its boundary
+hyperplane. If $`w \in W^{1,p}(E)`, $`p < \infty`, is odd with respect to $`\rho`, that is
+$`w(\rho(x)) = -w(x)` almost everywhere, then its restriction to {lean}`H` lies in $`W^{1,p}_0(H)`.
+-/
 theorem W1p.restrictL_mem_w1p0Submodule_of_odd (hp : p ≠ ⊤) (hH : ∀ x, x ∈ H ↔ c < ⟪x, ν⟫_ℝ)
     (w : W1p mu ⊤ p) (hw : ∀ᵐ x ∂mu, W1p.value w (hyperplaneReflection ν c x) = -W1p.value w x) :
     W1p.restrictL (le_top : H ≤ ⊤) w ∈ w1p0Submodule mu H p := by
@@ -410,10 +432,11 @@ theorem W1p.restrictL_mem_w1p0Submodule_of_odd (hp : p ≠ ⊤) (hH : ∀ x, x �
     top_inf_eq H ▸ key
   simpa using (w1p0Submodule mu H p).smul_mem (2⁻¹ : ℝ) key'
 
-/-- The bounded operator `φ ↦ (φ - φ ∘ ρ)|_{U ∩ H}` from `W^{1,p}_0(U)` to `W^{1,p}_0(U ∩ H)`,
-where `ρ` is the reflection in the boundary hyperplane of the half-space
-`H = {x | c < ⟪x, ν⟫}` and `U` is mapped into itself by `ρ`
-(`TauCeti.W1p.restrictL_sub_compHyperplaneReflectionL_mem_w1p0Submodule`). -/
+/-- The bounded operator $`\varphi \mapsto (\varphi - \varphi \circ \rho)|_{U \cap H}` from
+$`W^{1,p}_0(U)` to $`W^{1,p}_0(U \cap H)`, where $`\rho` is the reflection in the boundary
+hyperplane of the half-space $`H = \{x \mid c < \langle x, \nu \rangle\}` and {lean}`U` is mapped
+into itself by $`\rho`
+({name}`TauCeti.W1p.restrictL_sub_compHyperplaneReflectionL_mem_w1p0Submodule`). -/
 def W1p0.restrictSubCompHyperplaneReflectionL (hp : p ≠ ⊤) (hH : ∀ x, x ∈ H ↔ c < ⟪x, ν⟫_ℝ)
     (hU : MapsTo (hyperplaneReflection ν c) U U) : W1p0 mu U p →L[ℝ] W1p0 mu (U ⊓ H) p :=
   ContinuousLinearMap.codRestrict
@@ -424,7 +447,7 @@ def W1p0.restrictSubCompHyperplaneReflectionL (hp : p ≠ ⊤) (hH : ∀ x, x �
     fun φ => by
       simpa using W1p.restrictL_sub_compHyperplaneReflectionL_mem_w1p0Submodule hp hH hU φ.property
 
-/-- The underlying Sobolev function of `(φ - φ ∘ ρ)|_{U ∩ H}`. -/
+/-- The underlying Sobolev function of $`(\varphi - \varphi \circ \rho)|_{U \cap H}`. -/
 theorem W1p0.coe_restrictSubCompHyperplaneReflectionL (hp : p ≠ ⊤)
     (hH : ∀ x, x ∈ H ↔ c < ⟪x, ν⟫_ℝ) (hU : MapsTo (hyperplaneReflection ν c) U U)
     (φ : W1p0 mu U p) :
@@ -433,16 +456,17 @@ theorem W1p0.coe_restrictSubCompHyperplaneReflectionL (hp : p ≠ ⊤)
         ((φ : W1p mu U p) - W1p.compHyperplaneReflectionL hp ν c hU φ) := by
   simp [W1p0.restrictSubCompHyperplaneReflectionL]
 
-/-- **Testing against the reflected difference.** Let `H = {x | c < ⟪x, ν⟫}` and let `U` be an
-open set mapped into itself by the reflection `ρ` in the hyperplane `∂H`. For `φ ∈ W^{1,p}_0(U)`,
-`p < ∞`, and `f ∈ L^q(U ∩ H)` with `1/q + 1/p = 1`, integrating `f` against the restriction of
-`φ - φ ∘ ρ` to `U ∩ H` is integrating the odd reflection `x ↦ 1_H f x - 1_H f (ρ x)` of `f`
-against `φ` on `U`:
+/-- *Testing against the reflected difference.* Let $`H = \{x \mid c < \langle x, \nu \rangle\}` and
+let {lean}`U` be an open set mapped into itself by the reflection $`\rho` in the hyperplane
+$`\partial H`. For $`\varphi \in W^{1,p}_0(U)`, $`p < \infty`, and $`f \in L^q(U \cap H)` with
+$`1/q + 1/p = 1`, integrating {lean}`f` against the restriction of $`\varphi - \varphi \circ \rho`
+to $`U \cap H` is integrating the odd reflection $`x \mapsto 1_H f(x) - 1_H f(\rho(x))` of {lean}`f`
+against {lean}`φ` on {lean}`U`:
 
-`∫_{U ∩ H} f (φ - φ ∘ ρ) = ∫_U (1_H f - 1_H f ∘ ρ) φ`.
+$`\int_{U \cap H} f (\varphi - \varphi \circ \rho) = \int_U (1_H f - 1_H f \circ \rho) \varphi`.
 
-This turns a right-hand side `f` of an equation on `U ∩ H` into the right-hand side of the
-reflected equation on `U`. -/
+This turns a right-hand side {lean}`f` of an equation on $`U \cap H` into the right-hand side of the
+reflected equation on {lean}`U`. -/
 theorem W1p0.setIntegral_mul_value_restrictSubCompHyperplaneReflectionL (hp : p ≠ ⊤)
     (hH : ∀ x, x ∈ H ↔ c < ⟪x, ν⟫_ℝ) (hU : MapsTo (hyperplaneReflection ν c) U U)
     {q : ENNReal} [q.HolderTriple p 1] {f : E → ℝ} (hf : MemLp f q (mu.restrict (U ⊓ H)))
@@ -492,17 +516,19 @@ theorem W1p0.setIntegral_mul_value_restrictSubCompHyperplaneReflectionL (hp : p 
           ((hg.comp_measurePreserving hρ).integrable_mul hv)]
         simp_rw [sub_mul]
 
-/-- **Testing a vector field against the reflected difference.** Let `H = {x | c < ⟪x, ν⟫}` and
-let `U` be an open set mapped into itself by the reflection `ρ` in the hyperplane `∂H`, with
-linear part `R = (ℝ ∙ ν)ᗮ.reflection`. For `φ ∈ W^{1,p}_0(U)`, `p < ∞`, and a vector field
-`F ∈ L^q(U ∩ H)` with `1/q + 1/p = 1`, pairing `F` with the gradient of the restriction of
-`φ - φ ∘ ρ` to `U ∩ H` is pairing the reflected field `x ↦ 1_H F x - 1_H (R F) (ρ x)` with the
-gradient of `φ` on `U`:
+/-- *Testing a vector field against the reflected difference.* Let
+$`H = \{x \mid c < \langle x, \nu \rangle\}` and let {lean}`U` be an open set mapped into itself by
+the reflection $`\rho` in the hyperplane $`\partial H`, with linear part $`R`, the reflection
+({name}`Submodule.reflection`) in $`(\mathbb{R} \nu)^\perp`,. For $`\varphi \in W^{1,p}_0(U)`,
+$`p < \infty`, and a vector field $`F \in L^q(U \cap H)` with $`1/q + 1/p = 1`, pairing {lean}`F`
+with the gradient of the restriction of $`\varphi - \varphi \circ \rho` to $`U \cap H` is pairing
+the reflected field $`x \mapsto 1_H F(x) - 1_H (R F)(\rho(x))` with the gradient of {lean}`φ` on
+{lean}`U`:
 
-`∫_{U ∩ H} ⟪F, ∇(φ - φ ∘ ρ)⟫ = ∫_U ⟪1_H F - 1_H (R F) ∘ ρ, ∇φ⟫`.
+$`\int_{U \cap H} \langle F, \nabla(\varphi - \varphi \circ \rho) \rangle = \int_U \langle 1_H F - 1_H (R F) \circ \rho, \nabla \varphi \rangle`.
 
-This turns a divergence datum `∂ᵢFⁱ` of an equation on `U ∩ H` into the divergence datum of the
-reflected equation on `U`. -/
+This turns a divergence datum $`\partial_i F^i` of an equation on $`U \cap H` into the divergence
+datum of the reflected equation on {lean}`U`. -/
 theorem W1p0.setIntegral_inner_gradient_restrictSubCompHyperplaneReflectionL (hp : p ≠ ⊤)
     (hH : ∀ x, x ∈ H ↔ c < ⟪x, ν⟫_ℝ) (hU : MapsTo (hyperplaneReflection ν c) U U)
     {q : ENNReal} [q.HolderTriple p 1] {F : E → E} (hF : MemLp F q (mu.restrict (U ⊓ H)))
@@ -561,8 +587,9 @@ theorem W1p0.setIntegral_inner_gradient_restrictSubCompHyperplaneReflectionL (hp
 
 /-! ### The gradient of the odd reflection -/
 
-/-- If `u ∈ W^{1,p}(U)` vanishes on `U ∖ H`, where `H = {x | c < ⟪x, ν⟫}`, then its weak
-gradient vanishes almost everywhere on the open half-space `{x | ⟪x, ν⟫ < c}`. -/
+/-- If $`u \in W^{1,p}(U)` vanishes on $`U \setminus H`, where
+$`H = \{x \mid c < \langle x, \nu \rangle\}`, then its weak gradient vanishes almost everywhere on
+the open half-space $`\{x \mid \langle x, \nu \rangle < c\}`. -/
 theorem W1p.gradient_ae_eq_zero_of_value_ae_eq_zero_of_inner_lt (hH : ∀ x, x ∈ H ↔ c < ⟪x, ν⟫_ℝ)
     {u : W1p mu U p} (hu0 : ∀ᵐ x ∂mu.restrict U, x ∉ H → W1p.value u x = 0) :
     ∀ᵐ x ∂mu.restrict U, ⟪x, ν⟫_ℝ < c → W1p.gradient u x = 0 := by
@@ -573,9 +600,9 @@ theorem W1p.gradient_ae_eq_zero_of_value_ae_eq_zero_of_inner_lt (hH : ∀ x, x �
       hx fun hxH => hxK ((hH x).1 hxH).le)] with x hx hlt
   exact hx (not_le.2 hlt)
 
-/-- **The gradient of the odd reflection.** For `u ∈ W^{1,p}(U)`, the weak gradient of the odd
-reflection `u - u ∘ ρ` is `∇u - R (∇u ∘ ρ)` almost everywhere on `U`, where `R` is the linear part
-of the reflection `ρ`. -/
+/-- *The gradient of the odd reflection.* For $`u \in W^{1,p}(U)`, the weak gradient of the odd
+reflection $`u - u \circ \rho` is $`\nabla u - R (\nabla u \circ \rho)` almost everywhere on
+{lean}`U`, where $`R` is the linear part of the reflection $`\rho`. -/
 theorem W1p.gradient_sub_compHyperplaneReflectionL_ae (hp : p ≠ ⊤)
     (hU : MapsTo (hyperplaneReflection ν c) U U) (u : W1p mu U p) :
     W1p.gradient (u - W1p.compHyperplaneReflectionL hp ν c hU u) =ᵐ[mu.restrict U]
@@ -586,9 +613,9 @@ theorem W1p.gradient_sub_compHyperplaneReflectionL_ae (hp : p ≠ ⊤)
     W1p.gradient_compHyperplaneReflectionL_ae hp hU u] with x h1 h2
   rw [map_sub, h1, Pi.sub_apply, h2]
 
-/-- **The gradient of the odd reflection is odd.** For `u ∈ W^{1,p}(U)`, the weak gradient of
-the odd reflection `w = u - u ∘ ρ` satisfies `∇w ∘ ρ = -R ∘ ∇w` almost everywhere on `U`, where
-`R` is the linear part of the reflection `ρ`. -/
+/-- *The gradient of the odd reflection is odd.* For $`u \in W^{1,p}(U)`, the weak gradient of the
+odd reflection $`w = u - u \circ \rho` satisfies $`\nabla w \circ \rho = -R \circ \nabla w` almost
+everywhere on {lean}`U`, where $`R` is the linear part of the reflection $`\rho`. -/
 theorem W1p.gradient_sub_compHyperplaneReflectionL_hyperplaneReflection_ae (hp : p ≠ ⊤)
     (hU : MapsTo (hyperplaneReflection ν c) U U) (u : W1p mu U p) :
     ∀ᵐ x ∂mu.restrict U,
@@ -600,12 +627,12 @@ theorem W1p.gradient_sub_compHyperplaneReflectionL_hyperplaneReflection_ae (hp :
   rw [h2, h1, hyperplaneReflection_hyperplaneReflection, map_sub, Submodule.reflection_reflection,
     neg_sub]
 
-/-- **The gradient of the odd reflection, pointwise.** Let `u ∈ W^{1,p}(U)`, `p < ∞`, vanish on
-`U ∖ H`, where `H = {x | c < ⟪x, ν⟫}`, `ν ≠ 0`, and let `G = 1_H ‖∇u - t ν‖²` for a real `t`.
-Then almost everywhere on `U` the odd reflection `w = u - u ∘ ρ` satisfies
-`‖∇w - t ν‖² ≤ G + G ∘ ρ`. Above
-the hyperplane `∇w = ∇u`; below it `∇w = -R (∇u ∘ ρ)`, and the linear part `R` of `ρ` is an
-isometry sending `ν` to `-ν`. -/
+/-- *The gradient of the odd reflection, pointwise.* Let $`u \in W^{1,p}(U)`, $`p < \infty`, vanish
+on $`U \setminus H`, where $`H = \{x \mid c < \langle x, \nu \rangle\}`, $`\nu \ne 0`, and let
+$`G = 1_H \|\nabla u - t \nu\|^2` for a real {lean}`t`. Then almost everywhere on {lean}`U` the odd
+reflection $`w = u - u \circ \rho` satisfies $`\|\nabla w - t \nu\|^2 \le G + G \circ \rho`. Above
+the hyperplane $`\nabla w = \nabla u`; below it $`\nabla w = -R (\nabla u \circ \rho)`, and the
+linear part $`R` of $`\rho` is an isometry sending {lean}`ν` to $`-\nu`. -/
 theorem W1p.ae_norm_gradient_sub_compHyperplaneReflectionL_sub_smul_sq_le (hp : p ≠ ⊤)
     (hν : ν ≠ 0) (hH : ∀ x, x ∈ H ↔ c < ⟪x, ν⟫_ℝ) (hU : MapsTo (hyperplaneReflection ν c) U U)
     {u : W1p mu U p} (hu0 : ∀ᵐ x ∂mu.restrict U, x ∉ H → W1p.value u x = 0) (t : ℝ) :
@@ -641,11 +668,13 @@ theorem W1p.ae_norm_gradient_sub_compHyperplaneReflectionL_sub_smul_sq_le (hp : 
       indicator_of_mem (SetLike.mem_coe.2 ((hH x).2 hgt))]
     linarith [hG0 (ρ x)]
 
-/-- **The gradient of the odd reflection, measured from a normal vector.** Let `U` have finite
-measure, let `u ∈ W^{1,2}(U)` vanish on `U ∖ H`, where `H = {x | c < ⟪x, ν⟫}`, `ν ≠ 0`, and let
-`t` be real. Then the odd reflection `w = u - u ∘ ρ` satisfies
-`∫_U ‖∇w - t ν‖² ≤ 2 ∫_{U ∩ H} ‖∇u - t ν‖²`. Multiples of `ν` are the gradients of the linear
-functions `t (⟪x, ν⟫ - c)`, which vanish on the hyperplane and are their own odd reflections. -/
+/-- *The gradient of the odd reflection, measured from a normal vector.* Let {lean}`U` have finite
+measure, let $`u \in W^{1,2}(U)` vanish on $`U \setminus H`, where
+$`H = \{x \mid c < \langle x, \nu \rangle\}`, $`\nu \ne 0`, and let {lean}`t` be real. Then the odd
+reflection $`w = u - u \circ \rho` satisfies
+$`\int_U \|\nabla w - t \nu\|^2 \le 2 \int_{U \cap H} \|\nabla u - t \nu\|^2`. Multiples of
+{lean}`ν` are the gradients of the linear functions $`t (\langle x, \nu \rangle - c)`, which vanish
+on the hyperplane and are their own odd reflections. -/
 theorem W1p.setIntegral_norm_gradient_sub_compHyperplaneReflectionL_sub_smul_sq_le (hν : ν ≠ 0)
     (hH : ∀ x, x ∈ H ↔ c < ⟪x, ν⟫_ℝ) (hU : MapsTo (hyperplaneReflection ν c) U U)
     (hUfin : mu U ≠ ⊤) {u : W1p mu U 2}
@@ -674,10 +703,11 @@ theorem W1p.setIntegral_norm_gradient_sub_compHyperplaneReflectionL_sub_smul_sq_
           ← hG, setIntegral_indicator H.isOpen.measurableSet]
         ring
 
-/-- **The norm of the gradient of the odd reflection.** Let `U` have finite measure and let
-`u ∈ W^{1,2}(U)` vanish on `U ∖ H`, where `H = {x | c < ⟪x, ν⟫}`, `ν ≠ 0`. Then the odd reflection
-`w = u - u ∘ ρ` satisfies `‖∇w‖² ≤ 2 ‖∇(u|_{U ∩ H})‖²`, the norms being those of `L²(U)` and
-`L²(U ∩ H)`. -/
+/-- *The norm of the gradient of the odd reflection.* Let {lean}`U` have finite measure and let
+$`u \in W^{1,2}(U)` vanish on $`U \setminus H`, where $`H = \{x \mid c < \langle x, \nu \rangle\}`,
+$`\nu \ne 0`. Then the odd reflection $`w = u - u \circ \rho` satisfies
+$`\|\nabla w\|^2 \le 2 \|\nabla(u|_{U \cap H})\|^2`, the norms being those of $`L^2(U)` and
+$`L^2(U \cap H)`. -/
 theorem W1p.norm_gradient_sub_compHyperplaneReflectionL_sq_le (hν : ν ≠ 0)
     (hH : ∀ x, x ∈ H ↔ c < ⟪x, ν⟫_ℝ) (hU : MapsTo (hyperplaneReflection ν c) U U)
     (hUfin : mu U ≠ ⊤) {u : W1p mu U 2}
@@ -695,10 +725,11 @@ theorem W1p.norm_gradient_sub_compHyperplaneReflectionL_sq_le (hν : ν ≠ 0)
   filter_upwards [W1p.gradient_restrictL_ae (inf_le_left : U ⊓ H ≤ U) u] with x hx
   rw [hx]
 
-/-- **The odd reflection in `L^q`.** Let `u ∈ W^{1,p}(U)`, `p < ∞`, vanish on `U ∖ H`, where
-`H = {x | c < ⟪x, ν⟫}`, `ν ≠ 0`. If the value and the weak gradient of `u` lie in `L^q(U ∩ H)`,
-`1 ≤ q`, then those of the odd reflection `w = u - u ∘ ρ` lie in `L^q(U)`, and
-`‖∇w‖_{L^q(U)} ≤ 2 ‖∇u‖_{L^q(U ∩ H)}`. -/
+/-- *The odd reflection in $`L^q`.* Let $`u \in W^{1,p}(U)`, $`p < \infty`, vanish on
+$`U \setminus H`, where $`H = \{x \mid c < \langle x, \nu \rangle\}`, $`\nu \ne 0`. If the value and
+the weak gradient of {lean}`u` lie in $`L^q(U \cap H)`, $`1 \le q`, then those of the odd reflection
+$`w = u - u \circ \rho` lie in $`L^q(U)`, and
+$`\|\nabla w\|_{L^q(U)} \le 2 \|\nabla u\|_{L^q(U \cap H)}`. -/
 theorem W1p.memLp_sub_compHyperplaneReflectionL (hp : p ≠ ⊤) (hν : ν ≠ 0)
     (hH : ∀ x, x ∈ H ↔ c < ⟪x, ν⟫_ℝ) (hU : MapsTo (hyperplaneReflection ν c) U U) {q : ENNReal}
     (hq : 1 ≤ q) {u : W1p mu U p} (hu0 : ∀ᵐ x ∂mu.restrict U, x ∉ H → W1p.value u x = 0)
@@ -738,10 +769,11 @@ theorem W1p.memLp_sub_compHyperplaneReflectionL (hp : p ≠ ⊤) (hν : ν ≠ 0
   exact ⟨(memLp_indicator_sub_indicator_comp_hyperplaneReflection hHm hUm hU hv hv).ae_eq
       hval.symm, hgp.ae_eq hgrad.symm, (eLpNorm_congr_ae hgrad).trans_le hgle⟩
 
-/-- **Extension by zero across the hyperplane.** Let `H = {x | c < ⟪x, ν⟫}`, let `d` be `C¹` on an
-open set `U₀` and vanish on the part of the hyperplane `∂H` in `U₀`. Let `V` be bounded and open
-with `closure V ∩ {x | c ≤ ⟪x, ν⟫} ⊆ U₀`, and let `K ⊆ V` be compact. On every open `U₁` with
-`U₁ ∩ H ⊆ K` there is `w ∈ W^{1,p}(U₁)` vanishing on `U₁ ∖ H` and equal to `d` on `U₁ ∩ H`. -/
+/-- *Extension by zero across the hyperplane.* Let $`H = \{x \mid c < \langle x, \nu \rangle\}`, let
+{lean}`d` be $`C^1` on an open set {lean}`U₀` and vanish on the part of the hyperplane $`\partial H`
+in {lean}`U₀`. Let {lean}`V` be bounded and open with {lean}`closure V ∩ {x | c ≤ ⟪x, ν⟫_ℝ} ⊆ U₀`,
+and let $`K \subseteq V` be compact. On every open {lean}`U₁` with $`U_1 \cap H \subseteq K` there
+is $`w \in W^{1,p}(U_1)` vanishing on $`U_1 \setminus H` and equal to {lean}`d` on $`U_1 \cap H`. -/
 theorem W1p.exists_value_eq_zero_and_value_ae_eq (hp : p ≠ ⊤) (hH : ∀ x, x ∈ H ↔ c < ⟪x, ν⟫_ℝ)
     {U₀ : Set E} {d : E → ℝ} (hU₀ : IsOpen U₀) (hd : ContDiffOn ℝ 1 d U₀)
     (hd0 : ∀ x ∈ U₀, ⟪x, ν⟫_ℝ = c → d x = 0) {V : Set E} (hV : IsOpen V)

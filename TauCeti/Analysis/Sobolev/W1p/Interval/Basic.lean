@@ -11,46 +11,50 @@ import TauCeti.Analysis.Sobolev.W1p.Extension
 import TauCeti.Analysis.Sobolev.W1p.VanishingBoundary
 import TauCeti.Analysis.Sobolev.WeakDeriv.Interval
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Primitive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `W^{1,p}_0` on a bounded interval
+# $`W^{1,p}_0` on a bounded interval
 
-On an interval `(a, b)` of the real line, a function `u ∈ W^{1,p}(a, b)` with weak derivative `u'`
-lies in `W^{1,p}_0(a, b)` exactly when it is the primitive of `u'` from the left endpoint and
-`u'` has integral zero:
+On an interval $`(a, b)` of the real line, a function $`u \in W^{1,p}(a, b)` with weak derivative
+$`u'` lies in $`W^{1,p}_0(a, b)` exactly when it is the primitive of $`u'` from the left endpoint
+and $`u'` has integral zero:
 
-`u t = ∫ s in a..t, u' s` for almost every `t ∈ (a, b)`, and `∫ s in a..b, u' s = 0`.
+$`u(t) = \int_a^t u'(s)\,ds` for almost every $`t \in (a, b)`, and $`\int_a^b u'(s)\,ds = 0`.
 
-So the continuous representative `t ↦ ∫ s in a..t, u' s` of `u` vanishes at both endpoints: on
-the line, the closure of the test functions is cut out by the two classical boundary conditions
-`u a = 0` and `u b = 0`. The forward direction holds for every `1 ≤ p ≤ ∞`; the converse needs
-`p < ∞`, since for `p = ∞` the closure of the test functions is smaller.
+So the continuous representative $`t \mapsto \int_a^t u'(s)\,ds` of $`u` vanishes at both endpoints:
+on the line, the closure of the test functions is cut out by the two classical boundary conditions
+$`u(a) = 0` and $`u(b) = 0`. The forward direction holds for every $`1 \le p \le \infty`; the
+converse needs $`p < \infty`, since for $`p = \infty` the closure of the test functions is smaller.
 
 This is the form of the zero boundary condition used for the one-dimensional Dirichlet problem,
 whose solutions are written down by integrating twice.
 
 ## The argument
 
-The zero-extension `u₀` of `u ∈ W^{1,p}_0(a, b)` is weakly differentiable on all of `ℝ`, with weak
-derivative the zero-extension of `u'` (`TauCeti.W1p0.hasWeakFDerivOn_indicator`), so by the
-fundamental theorem of calculus for weak derivatives `u₀ t = c + ∫ s in a..t, u₀' s` almost
-everywhere on `ℝ`. To the left of `a` both `u₀` and the integral vanish, which forces `c = 0`.
-The integral of `u'` vanishes by `TauCeti.W1p0.setIntegral_inner_gradient_eq_zero`. Conversely
-the primitive is continuous on `[a, b]` and vanishes at `a` and `b`, so
-`TauCeti.W1p.mem_w1p0Submodule_of_continuousOn_closure` applies.
+The zero-extension $`u_0` of $`u \in W^{1,p}_0(a, b)` is weakly differentiable on all of
+$`\mathbb{R}`, with weak derivative the zero-extension of $`u'`
+({name}`TauCeti.W1p0.hasWeakFDerivOn_indicator`), so by the fundamental theorem of calculus for weak
+derivatives $`u_0(t) = c + \int_a^t u_0'(s)\,ds` almost everywhere on $`\mathbb{R}`. To the left of
+$`a` both $`u_0` and the integral vanish, which forces $`c = 0`. The integral of $`u'` vanishes by
+{name}`TauCeti.W1p0.setIntegral_inner_gradient_eq_zero`. Conversely the primitive is continuous on
+$`[a, b]` and vanishes at $`a` and $`b`, so
+{name}`TauCeti.W1p.mem_w1p0Submodule_of_continuousOn_closure` applies.
 
 ## Main declarations
 
-* `TauCeti.W1p.value_ae_eq_intervalIntegral_gradient_of_mem_w1p0Submodule`: a function of
-  `W^{1,p}_0(a, b)` is the primitive from `a` of its weak derivative.
-* `TauCeti.W1p.intervalIntegral_gradient_eq_zero_of_mem_w1p0Submodule`: the weak derivative of a
-  function of `W^{1,p}_0(a, b)` has integral zero.
-* `TauCeti.W1p.mem_w1p0Submodule_Ioo_iff`: for `p < ∞`, these two properties characterize
-  `W^{1,p}_0(a, b)`.
+* {forward}`TauCeti.W1p.value_ae_eq_intervalIntegral_gradient_of_mem_w1p0Submodule`: a function of
+  $`W^{1,p}_0(a, b)` is the primitive from $`a` of its weak derivative.
+* {forward}`TauCeti.W1p.intervalIntegral_gradient_eq_zero_of_mem_w1p0Submodule`: the weak derivative
+  of a function of $`W^{1,p}_0(a, b)` has integral zero.
+* {forward}`TauCeti.W1p.mem_w1p0Submodule_Ioo_iff`: for $`p < \infty`, these two properties
+  characterize $`W^{1,p}_0(a, b)`.
 
 ## References
 
-* H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*,
+* H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_,
   Theorem 8.12.
 -/
 
@@ -62,9 +66,9 @@ namespace TauCeti
 
 variable {a b : ℝ} {p : ENNReal} [Fact (1 ≤ p)]
 
-/-- **A function of `W^{1,p}_0(a, b)` is the primitive of its weak derivative from `a`.** If
-`u ∈ W^{1,p}_0(a, b)`, then `u t = ∫ s in a..t, u' s` for almost every `t ∈ (a, b)`, where `u'`
-is the weak derivative `TauCeti.W1p.gradient u`. -/
+/-- *A function of $`W^{1,p}_0(a, b)` is the primitive of its weak derivative from {lean}`a`.* If
+$`u \in W^{1,p}_0(a, b)`, then $`u(t) = \int_a^t u'(s)\,ds` for almost every $`t \in (a, b)`, where
+$`u'` is the weak derivative {lean}`TauCeti.W1p.gradient u`. -/
 theorem W1p.value_ae_eq_intervalIntegral_gradient_of_mem_w1p0Submodule
     {u : W1p volume ⟨Ioo a b, isOpen_Ioo⟩ p}
     (hu : u ∈ w1p0Submodule volume ⟨Ioo a b, isOpen_Ioo⟩ p) :
@@ -95,7 +99,7 @@ theorem W1p.value_ae_eq_intervalIntegral_gradient_of_mem_w1p0Submodule
   rw [uIoc_of_le htI.1.le] at hs
   exact indicator_of_mem (⟨hs.1, hs.2.trans_lt htI.2⟩ : s ∈ Ioo a b) _
 
-/-- **The weak derivative of a function of `W^{1,p}_0(a, b)` has integral zero.** -/
+/-- *The weak derivative of a function of $`W^{1,p}_0(a, b)` has integral zero.* -/
 theorem W1p.intervalIntegral_gradient_eq_zero_of_mem_w1p0Submodule (hab : a ≤ b)
     {u : W1p volume ⟨Ioo a b, isOpen_Ioo⟩ p}
     (hu : u ∈ w1p0Submodule volume ⟨Ioo a b, isOpen_Ioo⟩ p) :
@@ -105,10 +109,10 @@ theorem W1p.intervalIntegral_gradient_eq_zero_of_mem_w1p0Submodule (hab : a ≤ 
   rw [integral_of_le hab, integral_Ioc_eq_integral_Ioo]
   simpa using h
 
-/-- **`W^{1,p}_0` on an interval.** For `a < b` and `p < ∞`, a function `u ∈ W^{1,p}(a, b)` with
-weak derivative `u'` lies in `W^{1,p}_0(a, b)` exactly when `u t = ∫ s in a..t, u' s` for almost
-every `t ∈ (a, b)` and `∫ s in a..b, u' s = 0`: its continuous representative vanishes at both
-endpoints. -/
+/-- *$`W^{1,p}_0` on an interval.* For $`a < b` and $`p < \infty`, a function $`u \in W^{1,p}(a, b)`
+with weak derivative $`u'` lies in $`W^{1,p}_0(a, b)` exactly when $`u(t) = \int_a^t u'(s)\,ds` for
+almost every $`t \in (a, b)` and $`\int_a^b u'(s)\,ds = 0`: its continuous representative vanishes
+at both endpoints. -/
 theorem W1p.mem_w1p0Submodule_Ioo_iff (hp : p ≠ ⊤) (hab : a < b)
     (u : W1p volume ⟨Ioo a b, isOpen_Ioo⟩ p) :
     u ∈ w1p0Submodule volume ⟨Ioo a b, isOpen_Ioo⟩ p ↔

@@ -12,39 +12,44 @@ import TauCeti.Analysis.Sobolev.WeakDeriv.Symmetry
 import TauCeti.Data.ENNReal.Holder
 import TauCeti.MeasureTheory.Function.Lp.ApproximateIdentity.Basic
 import TauCeti.Topology.MetricSpace.Thickening
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Approximating Sobolev test fields by test functions
 
-Let `ψ` be a compactly supported field on an open set `Ω` of a finite-dimensional space, with a
-weak derivative `Dψ ∈ Lˢ(Ω)`. Mollifying `ψ` by normalized bumps of shrinking radius gives test
-functions `φ n` on `Ω`, supported in a fixed compact set `K' ⊆ Ω` containing the support of `ψ`,
-whose derivatives on `K'` are the mollifications of `Dψ`
-(`TauCeti.HasWeakFDerivOn.exists_seq_testFunction_convolution_normed`). Pairings of these
-derivatives with a fixed field in the conjugate exponent converge to the pairings with `Dψ`
-(`TauCeti.tendsto_integral_inner_fderiv_mollify`), and for a bounded `ψ`, pairings of the
-mollifications themselves with an integrable field converge to the pairings with `ψ`
-(`TauCeti.tendsto_integral_inner_mollify`). This is how an identity tested against smooth
-test functions extends to Sobolev test fields such as `ψ`.
+Let $`\psi` be a compactly supported field on an open set $`\Omega` of a finite-dimensional space,
+with a weak derivative $`D\psi \in L^s(\Omega)`. Mollifying $`\psi` by normalized bumps of shrinking
+radius gives test functions $`\varphi n` on $`\Omega`, supported in a fixed compact set
+$`K' \subseteq \Omega` containing the support of $`\psi`, whose derivatives on $`K'` are the
+mollifications of $`D\psi`
+({forward}`TauCeti.HasWeakFDerivOn.exists_seq_testFunction_convolution_normed`). Pairings of these
+derivatives with a fixed field in the conjugate exponent converge to the pairings with $`D\psi`
+({forward}`TauCeti.tendsto_integral_inner_fderiv_mollify`), and for a bounded $`\psi`, pairings of
+the mollifications themselves with an integrable field converge to the pairings with $`\psi`
+({forward}`TauCeti.tendsto_integral_inner_mollify`). This is how an identity tested against smooth
+test functions extends to Sobolev test fields such as $`\psi`.
 
-As an application, the symmetry `∫ ⟪∂_v φ, Dξ w⟫ = ∫ ⟪∂_w φ, Dξ v⟫` of the weak derivative of
-a field `ξ`, tested against test functions `φ`
-(`TauCeti.HasWeakLineDerivOn.integral_inner_lineDeriv_comm`), extends to such `ψ`
-(`TauCeti.HasWeakFDerivOn.setIntegral_inner_apply_comm`).
+As an application, the symmetry
+$`\int \langle \partial_v \varphi, D\xi(w) \rangle = \int \langle \partial_w \varphi, D\xi(v) \rangle`
+of the weak derivative of a field $`\xi`, tested against test functions $`\varphi`
+({name}`TauCeti.HasWeakLineDerivOn.integral_inner_lineDeriv_comm`), extends to such $`\psi`
+({forward}`TauCeti.HasWeakFDerivOn.setIntegral_inner_apply_comm`).
 
 ## Main results
 
-* `TauCeti.HasWeakFDerivOn.exists_seq_testFunction_convolution_normed`: the mollifications of a
-  compactly supported Sobolev field, as test functions on `Ω`.
-* `TauCeti.tendsto_integral_inner_mollify`: for a bounded field, pairings of the mollifications
-  converge.
-* `TauCeti.tendsto_integral_inner_fderiv_mollify`: pairings of their derivatives converge.
-* `TauCeti.HasWeakFDerivOn.setIntegral_inner_apply_comm`: mixed weak derivatives of a
-  `W^{1,q}_loc` field commute when tested against a compactly supported Sobolev field.
+* {forward}`TauCeti.HasWeakFDerivOn.exists_seq_testFunction_convolution_normed`: the mollifications
+  of a compactly supported Sobolev field, as test functions on $`\Omega`.
+* {forward}`TauCeti.tendsto_integral_inner_mollify`: for a bounded field, pairings of the
+  mollifications converge.
+* {forward}`TauCeti.tendsto_integral_inner_fderiv_mollify`: pairings of their derivatives converge.
+* {forward}`TauCeti.HasWeakFDerivOn.setIntegral_inner_apply_comm`: mixed weak derivatives of a
+  $`W^{1,q}_{\mathrm{loc}}` field commute when tested against a compactly supported Sobolev field.
 
 ## References
 
-L. C. Evans, *Partial Differential Equations*, Chapter 5, §5.3.1.
+L. C. Evans, _Partial Differential Equations_, Chapter 5, §5.3.1.
 -/
 
 public section
@@ -59,11 +64,12 @@ variable {E V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [NormedAddCommGroup V] [InnerProductSpace ℝ V] {Ω : Opens E} {s : ℝ≥0∞}
   {ψ : E → V} {Dψ : E → E →L[ℝ] V}
 
-/-- **Mollifying a compactly supported Sobolev field.** Let `ψ ∈ Lᵖ` be supported in a compact
-subset of `Ω`, with a weak derivative `Dψ ∈ Lˢ(Ω)`, `1 ≤ p, s`. Then there are a compact
-measurable set `K' ⊆ Ω` containing the support of `ψ`, normalized bumps `ρ n` with radii tending
-to zero, and test functions `φ n = ρ n ⋆ ψ` on `Ω`, supported in `K'`, whose derivatives on `K'`
-are the mollifications `ρ n ⋆ Dψ` of the zero extension of `Dψ`. -/
+/-- *Mollifying a compactly supported Sobolev field.* Let $`\psi \in L^p` be supported in a compact
+subset of {lean}`Ω`, with a weak derivative $`D\psi \in L^s(\Omega)`, $`1 \le p, s`. Then there are
+a compact measurable set $`K' \subseteq \Omega` containing the support of {lean}`ψ`, normalized
+bumps $`\rho n` with radii tending to zero, and test functions $`\varphi n = \rho n \star \psi` on
+{lean}`Ω`, supported in $`K'`, whose derivatives on $`K'` are the mollifications
+$`\rho n \star D\psi` of the zero extension of {lean}`Dψ`. -/
 theorem HasWeakFDerivOn.exists_seq_testFunction_convolution_normed
     (hψ : HasWeakFDerivOn μ Ω ψ Dψ) (hψc : HasCompactSupport ψ) (hψΩ : tsupport ψ ⊆ Ω)
     {p : ℝ≥0∞} (hψp : MemLp ψ p μ) (hp : 1 ≤ p) (hDψ : MemLp Dψ s (μ.restrict Ω)) (hs : 1 ≤ s) :
@@ -81,10 +87,10 @@ theorem HasWeakFDerivOn.exists_seq_testFunction_convolution_normed
     fun z hz => hball z hz (mem_closedBall_self hδ.le), self_subset_cthickening _,
     _, φ, ContDiffBump.tendsto_rOut_shrinking hδ, hφ, hφs, hderiv⟩
 
-/-- **Pairings of mollifications converge.** Let `φ n = ρ n ⋆ ψ` be test functions on `Ω`, the
-mollifications of a bounded field `ψ` by normalized bumps `ρ n` with radii tending to zero,
-supported in a measurable set `K'`. Then for every field `a` integrable on `K'`,
-`∫ ⟪φ n, a⟫ → ∫_{K'} ⟪ψ, a⟫`. -/
+/-- *Pairings of mollifications converge.* Let $`\varphi n = \rho n \star \psi` be test functions on
+{lean}`Ω`, the mollifications of a bounded field {lean}`ψ` by normalized bumps $`\rho n` with radii
+tending to zero, supported in a measurable set {lean}`K'`. Then for every field {lean}`a` integrable
+on {lean}`K'`, $`\int \langle \varphi n, a \rangle \to \int_{K'} \langle \psi, a \rangle`. -/
 theorem tendsto_integral_inner_mollify [CompleteSpace V] {K' : Set E} (hK'm : MeasurableSet K')
     {ρ : ℕ → ContDiffBump (0 : E)} (hρ : Tendsto (fun n => (ρ n).rOut) atTop (𝓝 0))
     {φ : ℕ → 𝓓(Ω, V)} (hφ : ∀ n, ⇑(φ n) = (ρ n).normed μ ⋆[ContinuousLinearMap.lsmul ℝ ℝ, μ] ψ)
@@ -114,11 +120,12 @@ theorem tendsto_integral_inner_mollify [CompleteSpace V] {K' : Set E} (hK'm : Me
     · rw [indicator_of_mem hz, indicator_of_mem hz, real_inner_comm]
     · rw [indicator_of_notMem hz, indicator_of_notMem hz, inner_zero_left]
 
-/-- **Pairings of mollified derivatives converge.** Let `φ n` be test functions on `Ω` supported in
-a measurable set `K' ⊆ Ω`, whose derivatives on `K'` are the mollifications of the zero extension
-of a field `Dψ ∈ Lˢ(Ω)` by normalized bumps `ρ n` with radii tending to zero. Then for every
-direction `c` and every field `a` in the conjugate exponent on `K'`,
-`∫ ⟪∂_c φ n, a⟫ → ∫_{K'} ⟪Dψ c, a⟫`. -/
+/-- *Pairings of mollified derivatives converge.* Let $`\varphi n` be test functions on {lean}`Ω`
+supported in a measurable set $`K' \subseteq \Omega`, whose derivatives on {lean}`K'` are the
+mollifications of the zero extension of a field $`D\psi \in L^s(\Omega)` by normalized bumps
+$`\rho n` with radii tending to zero. Then for every direction {lean}`c` and every field {lean}`a`
+in the conjugate exponent on {lean}`K'`,
+$`\int \langle \partial_c \varphi n, a \rangle \to \int_{K'} \langle D\psi(c), a \rangle`. -/
 theorem tendsto_integral_inner_fderiv_mollify [CompleteSpace V] {K' : Set E}
     (hK'm : MeasurableSet K') (hK'Ω : K' ⊆ Ω) [Fact (1 ≤ s)] {ρ : ℕ → ContDiffBump (0 : E)}
     (hρ : Tendsto (fun n => (ρ n).rOut) atTop (𝓝 0)) {φ : ℕ → 𝓓(Ω, V)}
@@ -154,14 +161,16 @@ theorem tendsto_integral_inner_fderiv_mollify [CompleteSpace V] {K' : Set E}
     · rw [indicator_of_notMem hz, indicator_of_notMem hz, map_zero,
         zero_apply]
 
-/-- **Mixed weak derivatives commute against Sobolev test fields.** Let `ξ` have a weak derivative
-`Dξ` on `Ω` that is `L^q` on compact subsets of `Ω`. Let `ψ` be compactly supported in `Ω`, with a
-weak derivative `Dψ ∈ Lˢ(Ω)`, where `1/s + 1/q ≤ 1`. Then for all directions `v` and `w`,
+/-- *Mixed weak derivatives commute against Sobolev test fields.* Let {lean}`ξ` have a weak
+derivative {lean}`Dξ` on {lean}`Ω` that is $`L^q` on compact subsets of {lean}`Ω`. Let {lean}`ψ` be
+compactly supported in {lean}`Ω`, with a weak derivative $`D\psi \in L^s(\Omega)`, where
+$`1/s + 1/q \le 1`. Then for all directions {lean}`v` and {lean}`w`,
 
-`∫_Ω ⟪Dψ v, Dξ w⟫ = ∫_Ω ⟪Dψ w, Dξ v⟫`.
+$`\int_\Omega \langle D\psi(v), D\xi(w) \rangle = \int_\Omega \langle D\psi(w), D\xi(v) \rangle`.
 
-For a test function `ψ` both sides are `-∫ ⟪∂_w ∂_v ψ, ξ⟫`; no second derivative of `ξ` or `ψ`
-is assumed to exist. -/
+For a test function {lean}`ψ` both sides are
+$`-\int \langle \partial_w \partial_v \psi, \xi \rangle`; no second derivative of {lean}`ξ` or
+{lean}`ψ` is assumed to exist. -/
 theorem HasWeakFDerivOn.setIntegral_inner_apply_comm [FiniteDimensional ℝ V] {q : ℝ≥0∞}
     {ξ : E → V} {Dξ : E → E →L[ℝ] V} (hξ : HasWeakFDerivOn μ Ω ξ Dξ)
     (hDξ : ∀ K, IsCompact K → K ⊆ Ω → MemLp Dξ q (μ.restrict K))

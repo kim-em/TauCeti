@@ -8,27 +8,31 @@ module
 public import TauCeti.Analysis.Sobolev.WeakDeriv.Divergence.Trace
 import Mathlib.Analysis.InnerProductSpace.Trace
 import TauCeti.Analysis.Sobolev.WeakDeriv.Bilinear.Gradient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The weak Leibniz rule for the Laplacian
 
-Let `f` and `g` be real-valued functions on an open set `Ω` of a finite-dimensional real inner
-product space, with weak gradients `a` and `b` whose weak derivatives are `A` and `B`, and with
-`f`, `g`, `a`, `b`, `A`, `B` locally square-integrable on `Ω`, as for elements of
-`H²(Ω) = W^{2,2}(Ω)`. Then the distributional Laplacian of `f g` is
+Let $`f` and $`g` be real-valued functions on an open set $`\Omega` of a finite-dimensional real
+inner product space, with weak gradients $`a` and $`b` whose weak derivatives are $`A` and $`B`, and
+with $`f`, $`g`, $`a`, $`b`, $`A`, $`B` locally square-integrable on $`\Omega`, as for elements of
+$`H^2(\Omega) = W^{2,2}(\Omega)`. Then the distributional Laplacian of $`f g` is
 
-`Δ (f g) = f tr B + g tr A + 2 ⟪a, b⟫`
+$`\Delta(f g) = f \operatorname{tr} B + g \operatorname{tr} A + 2 \langle a, b \rangle`
 
-(`TauCeti.HasWeakFDerivOn.integral_laplacian_smul_mul_eq`), the weak form of the classical rule
-`ContDiffAt.laplacian_fun_mul`. The weak gradient of `f g` is `f b + g a`
-(`TauCeti.HasWeakFDerivOn.mul_innerSL_of_memLp`), its weak derivative is
-`b ⊗ a + f B + a ⊗ b + g A` by the bilinear weak Leibniz rule
-`TauCeti.HasWeakFDerivOn.bilin_of_memLp`, and the distributional Laplacian is the trace of the
-weak Hessian (`TauCeti.HasWeakFDerivOn.integral_laplacian_smul_eq_integral_smul_trace`).
+({forward}`TauCeti.HasWeakFDerivOn.integral_laplacian_smul_mul_eq`), the weak form of the classical
+rule
+{name (scope := "TauCeti.Analysis.InnerProductSpace.Laplacian.Basic")}`ContDiffAt.laplacian_fun_mul`.
+The weak gradient of $`f g` is $`f b + g a` ({name}`TauCeti.HasWeakFDerivOn.mul_innerSL_of_memLp`),
+its weak derivative is $`b \otimes a + f B + a \otimes b + g A` by the bilinear weak Leibniz rule
+{name}`TauCeti.HasWeakFDerivOn.bilin_of_memLp`, and the distributional Laplacian is the trace of the
+weak Hessian ({name}`TauCeti.HasWeakFDerivOn.integral_laplacian_smul_eq_integral_smul_trace`).
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §5.2.3 (weak product rules).
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §5.2.3 (weak product rules).
 -/
 
 public section
@@ -41,11 +45,15 @@ open scoped Distributions ENNReal InnerProductSpace Laplacian
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
 
-/-- **The weak Leibniz rule for the Laplacian.** Let `f` and `g` have weak gradients `a` and `b`
-on `Ω`, and let `a` and `b` have weak derivatives `A` and `B` there, with `f`, `g`, `a`, `b`, `A`
-and `B` locally square-integrable on `Ω`, as for elements of `H²(Ω) = W^{2,2}(Ω)`. Then the
-distributional Laplacian of `f g` is `f tr B + g tr A + 2 ⟪a, b⟫`: for every test function `φ`
-on `Ω`, `∫ Δφ • (f g) = ∫ φ • (f tr B + (g tr A + 2 ⟪a, b⟫))`. -/
+/-- *The weak Leibniz rule for the Laplacian.* Let {lean}`f` and {lean}`g` have weak gradients
+{lean}`a` and {lean}`b` on {lean}`Ω`, and let {lean}`a` and {lean}`b` have weak derivatives
+{lean}`A` and {lean}`B` there, with {lean}`f`, {lean}`g`, {lean}`a`, {lean}`b`, {lean}`A` and
+{lean}`B` locally square-integrable on {lean}`Ω`, as for elements of
+$`H^2(\Omega) = W^{2,2}(\Omega)`. Then the distributional Laplacian of $`f g` is
+$`f \operatorname{tr} B + g \operatorname{tr} A + 2 \langle a, b \rangle`: for every test function
+{lean}`φ` on {lean}`Ω`,
+$`\int \Delta\varphi \cdot (f g) = \int \varphi \cdot (f \operatorname{tr} B + (g \operatorname{tr} A + 2 \langle a, b \rangle))`.
+-/
 theorem HasWeakFDerivOn.integral_laplacian_smul_mul_eq {μ : Measure E} [μ.IsAddHaarMeasure]
     {Ω : Opens E} {f g : E → ℝ} {a b : E → E} {A B : E → E →L[ℝ] E}
     (hf : HasWeakFDerivOn μ Ω f fun x ↦ innerSL ℝ (a x)) (ha : HasWeakFDerivOn μ Ω a A)

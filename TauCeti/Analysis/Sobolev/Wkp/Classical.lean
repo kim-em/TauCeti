@@ -16,39 +16,45 @@ import TauCeti.Analysis.Calculus.Morse.Linearization
 import TauCeti.Analysis.Sobolev.Wkp.Restriction
 import TauCeti.MeasureTheory.Measure.Restrict
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Classical derivatives of smooth Sobolev representatives
 
-A smooth representative of a weak Sobolev function has classical derivatives equal almost
-everywhere to its recorded weak derivatives. The nested iterated-gradient fields have exactly
-the same pointwise norms as Mathlib's multilinear derivatives. Consequently smooth Sobolev
-representatives satisfy the integrability hypotheses of classical higher-order cutoff estimates.
-Conversely, a function that is `Cᵏ` on the domain and whose classical derivatives through order
-`k` lie in `Lᵖ` represents an element of `W^{k,p}` (`TauCeti.Wkp.exists_value_ae_eq_of_contDiffOn`),
-whose norm is at most the sum of the `Lᵖ` seminorms of these derivatives
-(`TauCeti.Wkp.norm_le_sum_lpNorm_iteratedFDeriv_of_contDiffOn`); on the whole space the two
-combine into `TauCeti.Wkp.exists_value_ae_eq_and_norm_le`. So a `Cᵏ` function on the domain is a
-Sobolev function exactly when these derivatives lie in `Lᵖ`
-(`TauCeti.Wkp.exists_value_ae_eq_iff_of_contDiffOn`). In particular every constant `c` lies in
-`W^{k,∞}(Ω)` with norm at most `|c|` (`TauCeti.Wkp.exists_value_ae_eq_const`), while for finite
-`p` no nonzero constant lies in `W^{k,p}` of a space of positive dimension
-(`TauCeti.Wkp.not_value_ae_eq_const_top_of_ne_top`). On a domain in `ℝⁿ`, the weak
-Hessian of a `W^{2,p}` function with a `C²` representative `f` has entries `∂ᵢ∂ⱼf` almost
-everywhere (`TauCeti.Wkp.iteratedGradient_one_single_apply_ae_eq_of_contDiffOn`). Consequently,
-for `u ∈ W^{2,p}(U)` and a function `w` that is `C²` near the closure of a bounded open `Ω ⊆ U`,
-`w - u` is an element of `W^{2,p}(Ω)` with weak Hessian `∇²w - ∇²u`
-(`TauCeti.Wkp.exists_value_ae_eq_sub_of_contDiffOn`). A function of class `C^k` on a compact
-domain closure also represents an element of `W^{k,p}` for every standard exponent
-(`TauCeti.Wkp.exists_value_ae_eq_of_contDiffOn_closure`).
+A smooth representative of a weak Sobolev function has classical derivatives equal almost everywhere
+to its recorded weak derivatives. The nested iterated-gradient fields have exactly the same
+pointwise norms as Mathlib's multilinear derivatives. Consequently smooth Sobolev representatives
+satisfy the integrability hypotheses of classical higher-order cutoff estimates. Conversely, a
+function that is $`C^k` on the domain and whose classical derivatives through order $`k` lie in
+$`L^p` represents an element of $`W^{k,p}`
+({forward}`TauCeti.Wkp.exists_value_ae_eq_of_contDiffOn`), whose norm is at most the sum of the
+$`L^p` seminorms of these derivatives
+({forward}`TauCeti.Wkp.norm_le_sum_lpNorm_iteratedFDeriv_of_contDiffOn`); on the whole space the two
+combine into {forward}`TauCeti.Wkp.exists_value_ae_eq_and_norm_le`. So a $`C^k` function on the
+domain is a Sobolev function exactly when these derivatives lie in $`L^p`
+({forward}`TauCeti.Wkp.exists_value_ae_eq_iff_of_contDiffOn`). In particular every constant $`c`
+lies in $`W^{k,\infty}(\Omega)` with norm at most $`|c|`
+({forward}`TauCeti.Wkp.exists_value_ae_eq_const`), while for finite $`p` no nonzero constant lies in
+$`W^{k,p}` of a space of positive dimension
+({forward}`TauCeti.Wkp.not_value_ae_eq_const_top_of_ne_top`). On a domain in $`\mathbb{R}^n`, the
+weak Hessian of a $`W^{2,p}` function with a $`C^2` representative $`f` has entries
+$`\partial_i \partial_j f` almost everywhere
+({forward}`TauCeti.Wkp.iteratedGradient_one_single_apply_ae_eq_of_contDiffOn`). Consequently, for
+$`u \in W^{2,p}(U)` and a function $`w` that is $`C^2` near the closure of a bounded open
+$`\Omega \subseteq U`, $`w - u` is an element of $`W^{2,p}(\Omega)` with weak Hessian
+$`\nabla^2 w - \nabla^2 u` ({forward}`TauCeti.Wkp.exists_value_ae_eq_sub_of_contDiffOn`). A function
+of class $`C^k` on a compact domain closure also represents an element of $`W^{k,p}` for every
+standard exponent ({forward}`TauCeti.Wkp.exists_value_ae_eq_of_contDiffOn_closure`).
 
-The weak-to-classical identification uses `TauCeti.HasWeakFDerivOn.ae_eq_fderiv`; the norm
-comparison uses Mathlib's `norm_iteratedFDeriv_fderiv` and the Riesz isometry. These are the
-identifications used in smooth approximation in Evans, *Partial Differential Equations*, §5.3.1.
+The weak-to-classical identification uses {name}`TauCeti.HasWeakFDerivOn.ae_eq_fderiv`; the norm
+comparison uses Mathlib's {name}`norm_iteratedFDeriv_fderiv` and the Riesz isometry. These are the
+identifications used in smooth approximation in Evans, _Partial Differential Equations_, §5.3.1.
 
 The classical derivative norm comparisons are adapted from Tau Ceti contribution
 [#12418](https://github.com/TauCetiProject/TauCeti/pull/12418),
-*Bound smooth multiplication in higher-order zero-boundary Sobolev spaces*.
+_Bound smooth multiplication in higher-order zero-boundary Sobolev spaces_.
 -/
 
 public section
@@ -66,7 +72,7 @@ variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpa
   [FiniteDimensional ℝ E] [BorelSpace E] {mu : Measure E} [mu.IsAddHaarMeasure]
   {Omega : Opens E} {p : ENNReal} [Fact (1 ≤ p)]
 
-/-- The highest recorded weak derivative of a Sobolev representative that is `C^{k+1}` on the
+/-- The highest recorded weak derivative of a Sobolev representative that is $`C^{k+1}` on the
 domain is its classical iterated-gradient field almost everywhere there. -/
 theorem Wkp.iteratedGradient_ae_eq_of_contDiffOn (k : ℕ) (u : Wkp mu Omega p (k + 1))
     {f : E → ℝ} (hf : ContDiffOn ℝ (k + 1) f Omega)
@@ -99,9 +105,10 @@ theorem Wkp.iteratedGradient_ae_eq_of_contDiffOn (k : ℕ) (u : Wkp mu Omega p (
         (fun x hx => (hs.contDiffAt (Omega.isOpen.mem_nhds hx)).differentiableAt (by simp))
       simpa only [iteratedGradientChain_succ] using hd
 
-/-- For any `u ∈ W^{k,p}(Ω)` represented almost everywhere on `Ω` by a `C^{j+1}` function `f` with
-`j + 1 ≤ k`, the order-`(j + 1)` weak derivative `iteratedGradient j (toOrderL h u)` agrees almost
-everywhere on `Ω` with the classical iterated gradient `iteratedGradientChain f j`. -/
+/-- For any $`u \in W^{k,p}(\Omega)` represented almost everywhere on $`\Omega` by a $`C^{j+1}`
+function {lean}`f` with $`j + 1 \le k`, the order-$`(j + 1)` weak derivative
+$`\operatorname{iteratedGradient}(j, \operatorname{toOrderL}(h, u))` agrees almost everywhere on
+$`\Omega` with the classical iterated gradient {lean}`iteratedGradientChain f j`. -/
 theorem Wkp.iteratedGradient_toOrderL_ae_eq_of_contDiffOn {j k : ℕ} (h : j + 1 ≤ k)
     (u : Wkp mu Omega p k) {f : E → ℝ} (hf : ContDiffOn ℝ (j + 1) f Omega)
     (hu : (value k u : E → ℝ) =ᵐ[mu.restrict Omega] f) :
@@ -109,8 +116,8 @@ theorem Wkp.iteratedGradient_toOrderL_ae_eq_of_contDiffOn {j k : ℕ} (h : j + 1
       iteratedGradientChain f j :=
   iteratedGradient_ae_eq_of_contDiffOn j (toOrderL h u) hf (by rwa [value_toOrderL])
 
-/-- The `Lᵖ` norm of the highest weak derivative agrees with the classical derivative
-seminorm for a representative that is `C^{k+1}` on the domain. -/
+/-- The $`L^p` norm of the highest weak derivative agrees with the classical derivative
+seminorm for a representative that is $`C^{k+1}` on the domain. -/
 theorem Wkp.norm_iteratedGradient_eq_lpNorm_of_contDiffOn (k : ℕ)
     (u : Wkp mu Omega p (k + 1)) {f : E → ℝ}
     (hf : ContDiffOn ℝ (k + 1) f Omega)
@@ -124,8 +131,8 @@ theorem Wkp.norm_iteratedGradient_eq_lpNorm_of_contDiffOn (k : ℕ)
   filter_upwards [iteratedGradient_ae_eq_of_contDiffOn k u hf hu] with x hx
   rw [hx, norm_iteratedGradientChain]
 
-/-- The full Sobolev norm controls the `Lᵖ` seminorm of each classical derivative through
-order `k` of a representative that is `C^k` on the domain. -/
+/-- The full Sobolev norm controls the $`L^p` seminorm of each classical derivative through
+order {lean}`k` of a representative that is $`C^k` on the domain. -/
 theorem Wkp.lpNorm_iteratedFDeriv_le_of_contDiffOn (k : ℕ) (u : Wkp mu Omega p k)
     {f : E → ℝ} (hf : ContDiffOn ℝ k f Omega)
     (hu : (value k u : E → ℝ) =ᵐ[mu.restrict Omega] f) :
@@ -150,8 +157,8 @@ theorem Wkp.lpNorm_iteratedFDeriv_le_of_contDiffOn (k : ℕ) (u : Wkp mu Omega p
         rw [← norm_iteratedGradient_eq_lpNorm_of_contDiffOn k u hf hu]
         exact norm_iteratedGradient_le k u
 
-/-- Every classical derivative through order `k` of a `W^{k,p}` representative that is `C^k`
-on the domain belongs to `Lᵖ` there. -/
+/-- Every classical derivative through order {lean}`k` of a $`W^{k,p}` representative that is $`C^k`
+on the domain belongs to $`L^p` there. -/
 theorem Wkp.memLp_iteratedFDeriv_of_contDiffOn (k : ℕ) (u : Wkp mu Omega p k)
     {f : E → ℝ} (hf : ContDiffOn ℝ k f Omega)
     (hu : (value k u : E → ℝ) =ᵐ[mu.restrict Omega] f) :
@@ -175,9 +182,9 @@ theorem Wkp.memLp_iteratedFDeriv_of_contDiffOn (k : ℕ) (u : Wkp mu Omega p k)
             (by simp)).aestronglyMeasurable Omega.isOpen.measurableSet) ?_
         exact .of_forall fun x => norm_iteratedGradientChain f k x
 
-/-- The full Sobolev norm controls the `Lᵖ` seminorm of each classical derivative through order `k`
-of a representative that is `C^k` on the domain: the extended-real form of
-`TauCeti.Wkp.lpNorm_iteratedFDeriv_le_of_contDiffOn`. -/
+/-- The full Sobolev norm controls the $`L^p` seminorm of each classical derivative through order
+{lean}`k` of a representative that is $`C^k` on the domain: the extended-real form of
+{name}`TauCeti.Wkp.lpNorm_iteratedFDeriv_le_of_contDiffOn`. -/
 theorem Wkp.eLpNorm_iteratedFDeriv_le_of_contDiffOn (k : ℕ) (u : Wkp mu Omega p k)
     {f : E → ℝ} (hf : ContDiffOn ℝ k f Omega)
     (hu : (value k u : E → ℝ) =ᵐ[mu.restrict Omega] f) :
@@ -187,16 +194,16 @@ theorem Wkp.eLpNorm_iteratedFDeriv_le_of_contDiffOn (k : ℕ) (u : Wkp mu Omega 
     (memLp_iteratedFDeriv_of_contDiffOn k u hf hu i hi).eLpNorm_ne_top (norm_nonneg u)).2
       (lpNorm_iteratedFDeriv_le_of_contDiffOn k u hf hu i hi)
 
-/-- The `Lᵖ` norm of the value of a Sobolev function agrees with the order-zero classical
+/-- The $`L^p` norm of the value of a Sobolev function agrees with the order-zero classical
 derivative seminorm for any almost-everywhere representative on the domain. -/
 theorem Wkp.norm_value_eq_lpNorm_iteratedFDeriv_zero (k : ℕ) (u : Wkp mu Omega p k)
     {f : E → ℝ} (hu : (value k u : E → ℝ) =ᵐ[mu.restrict Omega] f) :
     ‖value k u‖ = lpNorm (iteratedFDeriv ℝ 0 f) p (mu.restrict Omega) := by
   rw [lpNorm_iteratedFDeriv_zero, Lp.norm_def, lpNorm, eLpNorm_congr_ae hu]
 
-/-- **The Sobolev norm of a `Cᵏ` representative.** If `u ∈ W^{k,p}(Ω)` is represented by a
-function `f` that is `Cᵏ` on `Ω`, then `‖u‖` is at most the sum of the `Lᵖ` seminorms of the
-classical derivatives of `f` of orders `0` through `k`. -/
+/-- *The Sobolev norm of a $`C^k` representative.* If $`u \in W^{k,p}(\Omega)` is represented by a
+function {lean}`f` that is $`C^k` on $`\Omega`, then $`\|u\|` is at most the sum of the $`L^p`
+seminorms of the classical derivatives of {lean}`f` of orders $`0` through {lean}`k`. -/
 theorem Wkp.norm_le_sum_lpNorm_iteratedFDeriv_of_contDiffOn :
     ∀ (k : ℕ) (u : Wkp mu Omega p k) {f : E → ℝ}, ContDiffOn ℝ k f Omega →
       (value k u : E → ℝ) =ᵐ[mu.restrict Omega] f →
@@ -218,9 +225,10 @@ theorem Wkp.norm_le_sum_lpNorm_iteratedFDeriv_of_contDiffOn :
       rw [Finset.sum_range_succ _ (k + 2)]
       linarith
 
-/-- **`Cᵏ` functions with `Lᵖ` derivatives are Sobolev functions.** If `f` is `Cᵏ` on the open set
-`Ω` and its classical derivatives of orders `0` through `k` lie in `Lᵖ(Ω)`, then `f` represents an
-element of `W^{k,p}(Ω)`. Nothing is assumed about `f` at the boundary of `Ω`. -/
+/-- *$`C^k` functions with $`L^p` derivatives are Sobolev functions.* If {lean}`f` is $`C^k` on the
+open set $`\Omega` and its classical derivatives of orders $`0` through {lean}`k` lie in
+$`L^p(\Omega)`, then {lean}`f` represents an element of $`W^{k,p}(\Omega)`. Nothing is assumed about
+{lean}`f` at the boundary of $`\Omega`. -/
 theorem Wkp.exists_value_ae_eq_of_contDiffOn :
     ∀ (k : ℕ) {f : E → ℝ}, ContDiffOn ℝ k f Omega →
       (∀ i ≤ k, MemLp (iteratedFDeriv ℝ i f) p (mu.restrict Omega)) →
@@ -266,8 +274,8 @@ theorem Wkp.exists_value_ae_eq_of_contDiffOn :
           (by rw [← iteratedGradientChain_succ]; exact hD.coeFn_toLp.symm)
       exact ⟨mk k u _ hweak, by rw [value_mk]; exact hu⟩
 
-/-- A function that is `Cᵏ` on the open set `Ω` represents an element of `W^{k,p}(Ω)` if and only
-if its classical derivatives of orders `0` through `k` lie in `Lᵖ(Ω)`. -/
+/-- A function that is $`C^k` on the open set $`\Omega` represents an element of $`W^{k,p}(\Omega)`
+if and only if its classical derivatives of orders $`0` through {lean}`k` lie in $`L^p(\Omega)`. -/
 theorem Wkp.exists_value_ae_eq_iff_of_contDiffOn {k : ℕ} {f : E → ℝ}
     (hf : ContDiffOn ℝ k f Omega) :
     (∃ u : Wkp mu Omega p k, (value k u : E → ℝ) =ᵐ[mu.restrict Omega] f) ↔
@@ -275,8 +283,8 @@ theorem Wkp.exists_value_ae_eq_iff_of_contDiffOn {k : ℕ} {f : E → ℝ}
   ⟨fun ⟨u, hu⟩ => memLp_iteratedFDeriv_of_contDiffOn k u hf hu,
     exists_value_ae_eq_of_contDiffOn k hf⟩
 
-/-- **Constants are `W^{k,∞}` functions.** On every open set `Ω`, the constant function `c`
-represents an element of `W^{k,∞}(Ω)` of norm at most `|c|`. -/
+/-- *Constants are $`W^{k,\infty}` functions.* On every open set $`\Omega`, the constant function
+{lean}`c` represents an element of $`W^{k,\infty}(\Omega)` of norm at most $`|c|`. -/
 theorem Wkp.exists_value_ae_eq_const (k : ℕ) (c : ℝ) :
     ∃ u : Wkp mu Omega ∞ k, (value k u : E → ℝ) =ᵐ[mu.restrict Omega] (fun _ ↦ c) ∧ ‖u‖ ≤ |c| := by
   have hf : ContDiffOn ℝ k (fun _ : E ↦ c) Omega := contDiffOn_const
@@ -305,9 +313,9 @@ theorem Wkp.exists_value_ae_eq_const (k : ℕ) (c : ℝ) :
   refine (Wkp.norm_le_sum_lpNorm_iteratedFDeriv_of_contDiffOn k u hf hu).trans_eq ?_
   simp [hjet, Finset.sum_ite_eq']
 
-/-- **For finite `p` no nonzero constant is a Sobolev function on the whole space.** In a space of
-positive dimension, no `u ∈ W^{k,p}(E)` with `p < ∞` is represented by a constant `c ≠ 0`, since
-the Haar measure of `E` is infinite. -/
+/-- *For finite {lean}`p` no nonzero constant is a Sobolev function on the whole space.* In a space
+of positive dimension, no $`u \in W^{k,p}(E)` with $`p < \infty` is represented by a constant
+$`c \ne 0`, since the Haar measure of {lean}`E` is infinite. -/
 theorem Wkp.not_value_ae_eq_const_top_of_ne_top [Nontrivial E] {k : ℕ} (hp : p ≠ ⊤)
     (u : Wkp mu ⊤ p k) {c : ℝ} (hc : c ≠ 0) : ¬(value k u : E → ℝ) =ᵐ[mu] fun _ ↦ c :=
   fun hu ↦ by
@@ -315,10 +323,10 @@ theorem Wkp.not_value_ae_eq_const_top_of_ne_top [Nontrivial E] {k : ℕ} (hp : p
     rw [memLp_const_iff hp] at hmem
     simp [hc, measure_univ_of_isAddLeftInvariant mu] at hmem
 
-/-- **`Cᵏ` functions on the whole space with `Lᵖ` derivatives are Sobolev functions.** If `f` is
-`Cᵏ` on `E` and its classical derivatives of orders `0` through `k` lie in `Lᵖ`, then `f` represents
-an element of `W^{k,p}(E)` whose norm is at most the sum of the `Lᵖ` seminorms of these
-derivatives. -/
+/-- *$`C^k` functions on the whole space with $`L^p` derivatives are Sobolev functions.* If
+{lean}`f` is $`C^k` on {lean}`E` and its classical derivatives of orders $`0` through {lean}`k` lie
+in $`L^p`, then {lean}`f` represents an element of $`W^{k,p}(E)` whose norm is at most the sum of
+the $`L^p` seminorms of these derivatives. -/
 theorem Wkp.exists_value_ae_eq_and_norm_le {k : ℕ} {f : E → ℝ} (hf : ContDiff ℝ k f)
     (hmem : ∀ i ≤ k, MemLp (iteratedFDeriv ℝ i f) p mu) :
     ∃ u : Wkp mu ⊤ p k, (value k u : E → ℝ) =ᵐ[mu] f ∧
@@ -329,9 +337,10 @@ theorem Wkp.exists_value_ae_eq_and_norm_le {k : ℕ} {f : E → ℝ} (hf : ContD
   refine ⟨u, by simpa only [hres] using hu, ?_⟩
   simpa only [hres] using norm_le_sum_lpNorm_iteratedFDeriv_of_contDiffOn k u hf.contDiffOn hu
 
-/-- **A `Cᵏ` function is a Sobolev function on compactly contained subdomains.** If `f` is `Cᵏ` on
-an open set `U` and `Ω` lies in a compact subset `K` of `U`, then `f` represents an element of
-`W^{k,p}(Ω)`: its derivatives through order `k` are continuous on `K`, hence bounded on `Ω`. -/
+/-- *A $`C^k` function is a Sobolev function on compactly contained subdomains.* If {lean}`f` is
+$`C^k` on an open set {lean}`U` and $`\Omega` lies in a compact subset {lean}`K` of {lean}`U`, then
+{lean}`f` represents an element of $`W^{k,p}(\Omega)`: its derivatives through order {lean}`k` are
+continuous on {lean}`K`, hence bounded on $`\Omega`. -/
 theorem Wkp.exists_value_ae_eq_of_contDiffOn_of_isCompact (k : ℕ) {f : E → ℝ} {U K : Set E}
     (hU : IsOpen U) (hf : ContDiffOn ℝ k f U) (hK : IsCompact K) (hΩK : (Omega : Set E) ⊆ K)
     (hKU : K ⊆ U) :
@@ -340,8 +349,8 @@ theorem Wkp.exists_value_ae_eq_of_contDiffOn_of_isCompact (k : ℕ) {f : E → �
     ((ContinuousOn.continuousOn_iteratedFDeriv hf hU (by exact_mod_cast hi)).mono
       hKU).memLp_restrict_of_subset_isCompact hK Omega.isOpen.measurableSet hΩK p
 
-/-- A function of class `C^k` on a compact closure represents an element of the
-order-`k` Sobolev space on the open domain for every standard exponent and Haar measure. -/
+/-- A function of class $`C^k` on a compact closure represents an element of the
+order-{lean}`k` Sobolev space on the open domain for every standard exponent and Haar measure. -/
 theorem Wkp.exists_value_ae_eq_of_contDiffOn_closure {g : E → ℝ}
     (hΩc : IsCompact (closure (Omega : Set E))) (k : ℕ)
     (hg : ContDiffOn ℝ k g (closure (Omega : Set E))) :
@@ -365,9 +374,10 @@ section Euclidean
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {mu : Measure (EuclideanSpace ℝ ι)}
   [mu.IsAddHaarMeasure] {Omega : Opens (EuclideanSpace ℝ ι)} {p : ENNReal} [Fact (1 ≤ p)]
 
-/-- **The weak Hessian of a `C²` representative in coordinates.** If `u ∈ W^{2,p}(Ω)` on a domain
-`Ω ⊆ ℝⁿ` has a representative `f` that is `C²` on `Ω`, then the entries `(D²u eⱼ)ᵢ` of its weak
-Hessian are the second partial derivatives `∂ᵢ∂ⱼf` almost everywhere on `Ω`. -/
+/-- *The weak Hessian of a $`C^2` representative in coordinates.* If $`u \in W^{2,p}(\Omega)` on a
+domain $`\Omega \subseteq \mathbb{R}^n` has a representative {lean}`f` that is $`C^2` on $`\Omega`,
+then the entries $`(D^2u e_j)_i` of its weak Hessian are the second partial derivatives
+$`\partial_i \partial_j f` almost everywhere on $`\Omega`. -/
 theorem Wkp.iteratedGradient_one_single_apply_ae_eq_of_contDiffOn (u : Wkp mu Omega p 2)
     {f : EuclideanSpace ℝ ι → ℝ} (hf : ContDiffOn ℝ 2 f Omega)
     (hu : (value 2 u : EuclideanSpace ℝ ι → ℝ) =ᵐ[mu.restrict Omega] f) :
@@ -379,10 +389,11 @@ theorem Wkp.iteratedGradient_one_single_apply_ae_eq_of_contDiffOn (u : Wkp mu Om
   rw [hx, iteratedGradientChain_succ, iteratedGradientChain_zero, fderiv_gradient,
     hessianOperator_single_apply (hf.contDiffAt (Omega.isOpen.mem_nhds hxΩ))]
 
-/-- **A `C²` function minus a strong function.** Let `u ∈ W^{2,p}(U)` have the representative
-`ū`, let `Ω ⊆ U` be open and bounded, and let `w` be `C²` on an open set containing the closure of
-`Ω`. Then `w - ū` represents an element `V` of `W^{2,p}(Ω)` whose weak Hessian is `∇²w - ∇²u`
-almost everywhere on `Ω`. -/
+/-- *A $`C^2` function minus a strong function.* Let $`u \in W^{2,p}(U)` have the representative
+{lean}`ū`, let $`\Omega \subseteq U` be open and bounded, and let {lean}`w` be $`C^2` on an open set
+containing the closure of $`\Omega`. Then {lean}`w - ū` represents an element $`V` of
+$`W^{2,p}(\Omega)` whose weak Hessian is $`\nabla^2 w - \nabla^2 u` almost everywhere on $`\Omega`.
+-/
 theorem Wkp.exists_value_ae_eq_sub_of_contDiffOn {U : Opens (EuclideanSpace ℝ ι)}
     (hΩU : Omega ≤ U) (hΩ : Bornology.IsBounded (Omega : Set (EuclideanSpace ℝ ι)))
     (u : Wkp mu U p 2) {ū w : EuclideanSpace ℝ ι → ℝ}

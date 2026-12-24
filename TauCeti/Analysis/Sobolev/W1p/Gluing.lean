@@ -9,28 +9,31 @@ public import TauCeti.Analysis.Sobolev.W1p.Restriction
 import TauCeti.Analysis.Sobolev.WeakDeriv.Local
 import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.Topology.Sets.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing first-order Sobolev functions along finite open covers
 
-Let `V i` be a finite family of open sets lying in an open set `Ω` and covering it. Sobolev
-functions `w i ∈ W^{1,p}(V i)` whose values agree almost everywhere with one function `u` come
-from a single `v ∈ W^{1,p}(Ω)` with value `u`, which restricts to `w i` on each `V i` and
-satisfies `‖v‖ ≤ ∑ᵢ ‖w i‖` (`TauCeti.W1p.exists_glue`). No boundary regularity of the sets is
-used.
+Let $`V(i)` be a finite family of open sets lying in an open set $`\Omega` and covering it. Sobolev
+functions $`w i \in W^{1,p}(V i)` whose values agree almost everywhere with one function $`u` come
+from a single $`v \in W^{1,p}(\Omega)` with value $`u`, which restricts to $`w(i)` on each $`V(i)`
+and satisfies $`\|v\| \le \sum_i \|w(i)\|` ({forward}`TauCeti.W1p.exists_glue`). No boundary
+regularity of the sets is used.
 
-The weak gradients are glued with `TauCeti.exists_hasWeakFDerivOn_iSup`. The norm of `W^{1,p}`
-is the `Lᵖ` norm of the pointwise Euclidean norm of the value-gradient jet, so the norm bound is
-a single estimate for gluing `Lᵖ` classes along a finite cover
-(`MeasureTheory.Lp.exists_ae_eq_norm_le_sum_of_subset_iUnion`), applied to the jets.
+The weak gradients are glued with {name}`TauCeti.exists_hasWeakFDerivOn_iSup`. The norm of
+$`W^{1,p}` is the $`L^p` norm of the pointwise Euclidean norm of the value-gradient jet, so the norm
+bound is a single estimate for gluing $`L^p` classes along a finite cover
+({name}`MeasureTheory.Lp.exists_ae_eq_norm_le_sum_of_subset_iUnion`), applied to the jets.
 
 ## Main results
 
-* `TauCeti.W1p.exists_glue`: gluing along a finite open cover with prescribed value.
+* {forward}`TauCeti.W1p.exists_glue`: gluing along a finite open cover with prescribed value.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, Chapter 5, §5.3.1 (localization of Sobolev
+* L. C. Evans, _Partial Differential Equations_, Chapter 5, §5.3.1 (localization of Sobolev
   functions with a finite cover).
 -/
 
@@ -46,10 +49,11 @@ variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpa
   [FiniteDimensional ℝ E] [BorelSpace E] {mu : Measure E} [mu.IsAddHaarMeasure]
   {Omega : Opens E} {p : ENNReal} [Fact (1 ≤ p)] {ι : Type*}
 
-/-- **Gluing first-order Sobolev functions along a finite open cover.** Let the open sets `V i`,
-finitely many, cover `Ω` and lie in `Ω`. If `w i ∈ W^{1,p}(V i)` has value `u` almost everywhere
-on `V i` for every `i`, then some `v ∈ W^{1,p}(Ω)` has value `u` almost everywhere on `Ω`,
-restricts to `w i` on each `V i`, and satisfies `‖v‖ ≤ ∑ᵢ ‖w i‖`. -/
+/-- *Gluing first-order Sobolev functions along a finite open cover.* Let the open sets $`V(i)`,
+finitely many, cover $`\Omega` and lie in $`\Omega`. If $`w i \in W^{1,p}(V i)` has value {lean}`u`
+almost everywhere on $`V(i)` for every $`i`, then some $`v \in W^{1,p}(\Omega)` has value {lean}`u`
+almost everywhere on $`\Omega`, restricts to $`w(i)` on each $`V(i)`, and satisfies
+$`\|v\| \le \sum_i \|w(i)\|`. -/
 theorem W1p.exists_glue [Fintype ι] {V : ι → Opens E} (hle : ∀ i, V i ≤ Omega)
     (hcov : Omega ≤ ⨆ i, V i) (w : ∀ i, W1p mu (V i) p) {u : E → ℝ}
     (hw : ∀ i, W1p.value (w i) =ᵐ[mu.restrict (V i : Set E)] u) :

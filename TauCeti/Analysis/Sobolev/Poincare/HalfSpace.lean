@@ -14,36 +14,40 @@ import TauCeti.Analysis.Sobolev.Poincare.TransverseBoundary
 import TauCeti.MeasureTheory.Function.Lp.LIntegralRpow
 import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.MeasureTheory.Measure.Haar.Slab
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Poincaré inequality near a hyperplane
 
-Let `ν` be a unit vector of a finite-dimensional real inner product space `E`, let `x ∈ E`, and
-write `h(z) = ⟪z - x, ν⟫` for the signed distance to the hyperplane through `x` normal to `ν`. If a
-function vanishes on the part of a ball `B(x, ρ + (b - a))` below the level `h = a`, then on the
-part of the smaller ball `B(x, ρ)` below the level `h = b` it is controlled by its gradient: for
-`1 ≤ p < ∞`,
+Let $`\nu` be a unit vector of a finite-dimensional real inner product space $`E`, let $`x \in E`,
+and write $`h(z) = \langle z - x, \nu \rangle` for the signed distance to the hyperplane through
+$`x` normal to $`\nu`. If a function vanishes on the part of a ball $`B(x, \rho + (b - a))` below
+the level $`h = a`, then on the part of the smaller ball $`B(x, \rho)` below the level $`h = b` it
+is controlled by its gradient: for $`1 \le p < \infty`,
 
-`‖f‖_{Lᵖ(B(x, ρ) ∩ {h < b})} ≤ (b - a) ‖Df‖_{Lᵖ(B(x, ρ + (b - a)) ∩ {h < b})}`.
+$`\|f\|_{L^p(B(x, \rho) \cap \{h < b\})} \le (b - a) \|Df\|_{L^p(B(x, \rho + (b - a)) \cap \{h < b\})}`.
 
-Only the width `b - a` of the layer `{a < h < b}` enters the constant, and nothing is assumed about
-`f` above the level `b`: this is a one-sided Poincaré inequality for a function with zero boundary
-values on a flat piece of boundary. For `C¹` functions it is
-`TauCeti.eLpNorm_ball_inter_le_eLpNorm_fderiv_of_eq_zero`. For `u ∈ W^{1,p}_0(Ω)` with
-`Ω ∩ B(x, ρ + (b - a)) ⊆ {h > a}`, so that the zero extension of `u` vanishes below the level `a`,
-it is `TauCeti.W1p.eLpNorm_value_le_eLpNorm_gradient_of_forall_lt_inner_sub`, with the squared
-integral form for `p = 2` in
-`TauCeti.W1p.setIntegral_inter_ball_value_sq_le_of_forall_lt_inner_sub`.
+Only the width $`b - a` of the layer $`\{a < h < b\}` enters the constant, and nothing is assumed
+about $`f` above the level $`b`: this is a one-sided Poincaré inequality for a function with zero
+boundary values on a flat piece of boundary. For $`C^1` functions it is
+{forward}`TauCeti.eLpNorm_ball_inter_le_eLpNorm_fderiv_of_eq_zero`. For $`u \in W^{1,p}_0(\Omega)`
+with $`\Omega \cap B(x, \rho + (b - a)) \subseteq \{h > a\}`, so that the zero extension of $`u`
+vanishes below the level $`a`, it is
+{forward}`TauCeti.W1p.eLpNorm_value_le_eLpNorm_gradient_of_forall_lt_inner_sub`, with the squared
+integral form for $`p = 2` in
+{forward}`TauCeti.W1p.setIntegral_inter_ball_value_sq_le_of_forall_lt_inner_sub`.
 
-The proof is the classical one-dimensional argument along the lines parallel to `ν`. For `z` with
-`a < h(z) < b`, the point `z - (h(z) - a) ν` lies on the level `h = a`, where `f` vanishes, and the
-whole segment between them lies in `B(x, ρ + (b - a)) ∩ {h < b}`. The fundamental theorem of
-calculus and Hölder's inequality (`TauCeti.eNorm_sub_rpow_le_lintegral_eNorm_deriv_rpow`) give
-`‖f z‖ᵖ ≤ (b - a)^{p - 1} ∫_0^{b - a} 1_{B(x, ρ + (b - a)) ∩ {h < b}} ‖Df‖ᵖ(z - s ν) ds`, and
-integrating in `z`, exchanging the integrals and using the translation invariance of the measure
-gives the estimate. The Sobolev form follows by density of the test functions in `W^{1,p}_0(Ω)`.
-See
-L. C. Evans, *Partial Differential Equations*, Section 5.6.
+The proof is the classical one-dimensional argument along the lines parallel to $`\nu`. For $`z`
+with $`a < h(z) < b`, the point $`z - (h(z) - a) \nu` lies on the level $`h = a`, where $`f`
+vanishes, and the whole segment between them lies in $`B(x, \rho + (b - a)) \cap \{h < b\}`. The
+fundamental theorem of calculus and Hölder's inequality
+({name}`TauCeti.eNorm_sub_rpow_le_lintegral_eNorm_deriv_rpow`) give
+$`\|f(z)\|^p \le (b - a)^{p - 1} \int_0^{b - a} 1_{B(x, \rho + (b - a)) \cap \{h < b\}} \|Df\|^p(z - s \nu) \, ds`,
+and integrating in $`z`, exchanging the integrals and using the translation invariance of the
+measure gives the estimate. The Sobolev form follows by density of the test functions in
+$`W^{1,p}_0(\Omega)`. See L. C. Evans, _Partial Differential Equations_, Section 5.6.
 -/
 
 public section
@@ -57,10 +61,11 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- **The one-dimensional step.** Let `1 ≤ r`. If `f` is `C¹`, vanishes on `B(x, ρ + (b - a))`
-below the level `a` of `h(z) = ⟪z - x, ν⟫`, and `z ∈ B(x, ρ)` has `h(z) < b`, then
-`‖f z‖^r ≤ (b - a)^{r - 1} ∫_0^{b - a} g(z - s ν) ds`, where
-`g = 1_{B(x, ρ + (b - a)) ∩ {h < b}} ‖Df‖^r`. -/
+/-- *The one-dimensional step.* Let $`1 \le r`. If {lean}`f` is $`C^1`, vanishes on
+$`B(x, \rho + (b - a))` below the level {lean}`a` of $`h(z) = \langle z - x, \nu \rangle`, and
+$`z \in B(x, \rho)` has $`h(z) < b`, then
+$`\|f z\|^r \le (b - a)^{r - 1} \int_0^{b - a} g(z - s \nu) ds`, where
+$`g = 1_{B(x, \rho + (b - a)) \cap \{h < b\}} \|Df\|^r`. -/
 private theorem enorm_rpow_le_lintegral_indicator {V : Type*} [NormedAddCommGroup V]
     [NormedSpace ℝ V] {f : E → V} (hf : ContDiff ℝ 1 f) {ν : E} (hν : ‖ν‖ = 1) {x : E}
     {ρ a b r : ℝ} (hab : a ≤ b) (hr : 1 ≤ r)
@@ -118,11 +123,11 @@ private theorem enorm_rpow_le_lintegral_indicator {V : Type*} [NormedAddCommGrou
         have hν' : ‖ν‖ₑ = 1 := by rw [← ofReal_norm, hν, ENNReal.ofReal_one]
         rw [eNorm_neg, one_smul, hν', mul_one]
 
-/-- **The Poincaré inequality near a hyperplane, for `C¹` functions.** Let `ν` be a unit vector,
-`h(z) = ⟪z - x, ν⟫`, `a ≤ b` and `1 ≤ p < ∞`. If a `C¹` function `f` vanishes on the part of the
-ball `B(x, ρ + (b - a))` where `h ≤ a`, then
+/-- *The Poincaré inequality near a hyperplane, for $`C^1` functions.* Let {lean}`ν` be a unit
+vector, $`h(z) = \langle z - x, \nu \rangle`, $`a \le b` and $`1 \le p < \infty`. If a $`C^1`
+function {lean}`f` vanishes on the part of the ball $`B(x, \rho + (b - a))` where $`h \le a`, then
 
-`‖f‖_{Lᵖ(B(x, ρ) ∩ {h < b})} ≤ (b - a) ‖Df‖_{Lᵖ(B(x, ρ + (b - a)) ∩ {h < b})}`
+$`\|f\|_{L^p(B(x, \rho) \cap \{h < b\})} \le (b - a) \|Df\|_{L^p(B(x, \rho + (b - a)) \cap \{h < b\})}`
 
 for every additive Haar measure. -/
 theorem eLpNorm_ball_inter_le_eLpNorm_fderiv_of_eq_zero {V : Type*} [NormedAddCommGroup V]
@@ -169,8 +174,9 @@ theorem eLpNorm_ball_inter_le_eLpNorm_fderiv_of_eq_zero {V : Type*} [NormedAddCo
 
 variable {Omega : Opens E} {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- The Poincaré inequality near a hyperplane for a test function on `Ω`, when `Ω` lies above
-the level `a` near `x`: the `Lᵖ` norms are taken on the parts of `Ω` below the level `b`. -/
+/-- The Poincaré inequality near a hyperplane for a test function on $`\Omega`, when $`\Omega` lies
+above the level {lean}`a` near {lean}`x`: the $`L^p` norms are taken on the parts of $`\Omega` below
+the level {lean}`b`. -/
 private theorem eLpNorm_inter_le_eLpNorm_fderiv_of_testFunction {ν : E} (hν : ‖ν‖ = 1) {x : E}
     {ρ a b : ℝ} (hab : a ≤ b) (hp : p ≠ ∞)
     (hΩ : ∀ z ∈ (Omega : Set E) ∩ ball x (ρ + (b - a)), a < ⟪z - x, ν⟫_ℝ) (phi : 𝓓(Omega, ℝ)) :
@@ -192,9 +198,10 @@ private theorem eLpNorm_inter_le_eLpNorm_fderiv_of_testFunction {ν : E} (hν : 
       (phi.contDiff.continuous_fderiv (by simp)).aestronglyMeasurable
       ((support_fderiv_subset ℝ).trans phi.tsupport_subset)]
 
-/-- The Poincaré inequality near a hyperplane on `W^{1,p}_0(Ω)`, between the norms of the
-restrictions of `u` to the open sets `Ω ∩ B(x, ρ) ∩ {h < b}` and `Ω ∩ B(x, ρ + (b - a)) ∩ {h < b}`:
-a closed condition on `u` that holds for the test functions. -/
+/-- The Poincaré inequality near a hyperplane on $`W^{1,p}_0(\Omega)`, between the norms of the
+restrictions of {lean}`u` to the open sets $`\Omega \cap B(x, \rho) \cap \{h < b\}` and
+$`\Omega \cap B(x, \rho + (b - a)) \cap \{h < b\}`: a closed condition on {lean}`u` that holds for
+the test functions. -/
 private theorem norm_value_restrictL_le_mul_norm_gradient_restrictL {ν : E} (hν : ‖ν‖ = 1)
     {x : E} {ρ a b : ℝ} (hab : a ≤ b) (hp : p ≠ ∞)
     (hΩ : ∀ z ∈ (Omega : Set E) ∩ ball x (ρ + (b - a)), a < ⟪z - x, ν⟫_ℝ)
@@ -227,12 +234,13 @@ private theorem norm_value_restrictL_le_mul_norm_gradient_restrictL {ν : E} (h�
   exact ENNReal.toReal_mono (ENNReal.mul_ne_top ENNReal.ofReal_ne_top hfin)
     (eLpNorm_inter_le_eLpNorm_fderiv_of_testFunction hν hab hp hΩ phi)
 
-/-- **The Poincaré inequality near a hyperplane on `W^{1,p}_0(Ω)`.** Let `ν` be a unit vector,
-`h(z) = ⟪z - x, ν⟫`, `a ≤ b` and `1 ≤ p < ∞`, and suppose that `Ω` lies above the level `a` inside
-the ball `B(x, ρ + (b - a))`: `a < h(z)` for `z ∈ Ω ∩ B(x, ρ + (b - a))`. Then every
-`u ∈ W^{1,p}_0(Ω)` satisfies
+/-- *The Poincaré inequality near a hyperplane on $`W^{1,p}_0(\Omega)`.* Let {lean}`ν` be a unit
+vector, $`h(z) = \langle z - x, \nu \rangle`, $`a \le b` and $`1 \le p < \infty`, and suppose that
+$`\Omega` lies above the level {lean}`a` inside the ball $`B(x, \rho + (b - a))`: $`a < h(z)` for
+$`z \in \Omega \cap B(x, \rho + (b - a))`. Then every $`u \in W^{1,p}_0(\Omega)` satisfies
 
-`‖u‖_{Lᵖ(Ω ∩ B(x, ρ) ∩ {h < b})} ≤ (b - a) ‖∇u‖_{Lᵖ(Ω ∩ B(x, ρ + (b - a)) ∩ {h < b})}`. -/
+$`\|u\|_{L^p(\Omega \cap B(x, \rho) \cap \{h < b\})} \le (b - a) \|\nabla u\|_{L^p(\Omega \cap B(x, \rho + (b - a)) \cap \{h < b\})}`.
+-/
 theorem W1p.eLpNorm_value_le_eLpNorm_gradient_of_forall_lt_inner_sub {ν : E} (hν : ‖ν‖ = 1)
     {x : E} {ρ a b : ℝ} (hab : a ≤ b) (hp : p ≠ ∞)
     (hΩ : ∀ z ∈ (Omega : Set E) ∩ ball x (ρ + (b - a)), a < ⟪z - x, ν⟫_ℝ)
@@ -249,12 +257,13 @@ theorem W1p.eLpNorm_value_le_eLpNorm_gradient_of_forall_lt_inner_sub {ν : E} (h
     eLpNorm_congr_ae (W1p.gradient_restrictL_ae _ u)] at h'
   simpa only [Opens.coe_inf, Opens.coe_mk] using h'
 
-/-- **The Poincaré inequality near a hyperplane on `W^{1,2}_0(Ω)`, in squared form.** Let `ν` be a
-unit vector, `h(z) = ⟪z - x, ν⟫` and `a ≤ b`, and suppose that `Ω` lies above the level `a` inside
-the ball `B(x, ρ + (b - a))`: `a < h(z)` for `z ∈ Ω ∩ B(x, ρ + (b - a))`. Then every
-`u ∈ W^{1,2}_0(Ω)` satisfies
+/-- *The Poincaré inequality near a hyperplane on $`W^{1,2}_0(\Omega)`, in squared form.* Let
+{lean}`ν` be a unit vector, $`h(z) = \langle z - x, \nu \rangle` and $`a \le b`, and suppose that
+$`\Omega` lies above the level {lean}`a` inside the ball $`B(x, \rho + (b - a))`: $`a < h(z)` for
+$`z \in \Omega \cap B(x, \rho + (b - a))`. Then every $`u \in W^{1,2}_0(\Omega)` satisfies
 
-`∫_{Ω ∩ B(x, ρ) ∩ {h < b}} u² ≤ (b - a)² ∫_{Ω ∩ B(x, ρ + (b - a)) ∩ {h < b}} ‖∇u‖²`. -/
+$`\int_{\Omega \cap B(x, \rho) \cap \{h < b\}} u^2 \le (b - a)^2 \int_{\Omega \cap B(x, \rho + (b - a)) \cap \{h < b\}} \|\nabla u\|^2`.
+-/
 theorem W1p.setIntegral_inter_ball_value_sq_le_of_forall_lt_inner_sub {ν : E} (hν : ‖ν‖ = 1)
     {x : E} {ρ a b : ℝ} (hab : a ≤ b)
     (hΩ : ∀ z ∈ (Omega : Set E) ∩ ball x (ρ + (b - a)), a < ⟪z - x, ν⟫_ℝ)

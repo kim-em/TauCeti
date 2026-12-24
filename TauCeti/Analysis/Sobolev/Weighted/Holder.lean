@@ -8,25 +8,27 @@ module
 public import TauCeti.Analysis.Sobolev.Weighted
 public import Mathlib.MeasureTheory.Function.Holder
 
+set_option doc.verso true
+
 /-!
 # Hölder multiplication for Bartnik weighted Lebesgue classes
 
-For a Hölder triple `p⁻¹ + q⁻¹ = r⁻¹`, multiplication adds Bartnik weights:
-`Lᵖ_δ × Lᵠ_ε → Lʳ_(δ+ε)`. More generally, every bounded real bilinear map acts
-between these classes with the same operator-norm bound as in the unweighted inequality.
-The exponents include `∞`. The product, integrability and integral norm estimates require
-neither finite-dimensionality nor completeness. For weighted `Lᵖ` inputs and a complete target,
-the integral estimate bounds the weighted Bochner volume pairing. For an incomplete target,
-Mathlib defines the Bochner integral to be zero, so that estimate is trivial.
-The norm inequality has positive output exponent; product membership also covers exponent zero.
+For a Hölder triple $`p^{-1} + q^{-1} = r^{-1}`, multiplication adds Bartnik weights:
+$`L^p_\delta \times L^q_\varepsilon \to L^r_{\delta+\varepsilon}`. More generally, every bounded
+real bilinear map acts between these classes with the same operator-norm bound as in the unweighted
+inequality. The exponents include $`\infty`. The product, integrability and integral norm estimates
+require neither finite-dimensionality nor completeness. For weighted $`L^p` inputs and a complete
+target, the integral estimate bounds the weighted Bochner volume pairing. For an incomplete target,
+Mathlib defines the Bochner integral to be zero, so that estimate is trivial. The norm inequality
+has positive output exponent; product membership also covers exponent zero.
 
 The reference measure must give no mass to the origin, where the radius weight can vanish.
 This includes the intended exterior-domain measures. The result also gives the weighted
-dual pairing `Lᵖ_δ × Lᵠ_(-n-δ) → L¹` for conjugate exponents.
+dual pairing $`L^p_\delta \times L^q_{-n-\delta} \to L^1` for conjugate exponents.
 
 ## References
 
-* J. M. Lee and T. H. Parker, *The Yamabe problem*, Bull. Amer. Math. Soc. 17 (1987), Lemma 9.1.
+* J. M. Lee and T. H. Parker, _The Yamabe problem_, Bull. Amer. Math. Soc. 17 (1987), Lemma 9.1.
 -/
 
 public section
@@ -96,7 +98,7 @@ theorem _root_.ContinuousLinearMap.weightedELpNorm_bilin_le [ENNReal.HolderTripl
     (B · ·) ‖B‖ₑ B.continuous₂.comp_aestronglyMeasurable₂
     (.of_forall fun _ ↦ B.le_opENorm₂ ..) hr
 
-/-- A bounded bilinear map sends weighted `Lᵖ` and `Lᵠ` functions into weighted `Lʳ`,
+/-- A bounded bilinear map sends weighted $`L^p` and $`L^q` functions into weighted $`L^r`,
 adding the Bartnik weights. -/
 theorem MemWeightedLp.bilin [ENNReal.HolderTriple p q r]
     {δ ε : ℝ} {f : E → F} {g : E → G}
@@ -183,8 +185,8 @@ theorem MemWeightedLp.integrable_bilin [ENNReal.HolderConjugate p q]
 
 omit [OpensMeasurableSpace E] in
 /-- The norm of the totalized Bochner integral is bounded by the weighted Hölder product.
-For weighted `Lᵖ` inputs and a complete target, this bounds the weighted volume pairing;
-`MemWeightedLp.integrable_bilin` supplies integrability. The inequality itself needs no
+For weighted $`L^p` inputs and a complete target, this bounds the weighted volume pairing;
+{name}`MemWeightedLp.integrable_bilin` supplies integrability. The inequality itself needs no
 measurability or finiteness hypotheses on the functions. For an incomplete target,
 Mathlib defines the integral to be zero and the bound is trivial. -/
 theorem _root_.ContinuousLinearMap.eNorm_integral_bilin_le_weightedELpNorm

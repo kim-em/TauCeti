@@ -10,31 +10,36 @@ public import TauCeti.Analysis.Sobolev.WeakDeriv.Interval
 public import Mathlib.Topology.ContinuousMap.Compact
 import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous representatives and endpoint traces on an interval
 
-For every `1 ≤ p ≤ ∞`, a real Sobolev class on `(a,b)`, with `a < b`, has a unique
-continuous representative on `[a,b]`. The map `W1p.intervalRepresentativeL` into the
-supremum-normed continuous functions is bounded, with an explicit constant depending only
-on the interval length and `p`; in particular the Sobolev value is essentially bounded. Its
-representative is absolutely continuous and its classical derivative agrees almost everywhere
-with the weak gradient. In particular, evaluating it at the two endpoints defines the bounded
-trace `W1p.intervalTraceL`.
+For every $`1 \le p \le \infty`, a real Sobolev class on $`(a,b)`, with $`a < b`, has a unique
+continuous representative on $`[a,b]`. The map
+{forward (full := TauCeti.W1p.intervalRepresentativeL)}`W1p.intervalRepresentativeL` into the
+supremum-normed continuous functions is bounded, with an explicit constant depending only on the
+interval length and $`p`; in particular the Sobolev value is essentially bounded. Its representative
+is absolutely continuous and its classical derivative agrees almost everywhere with the weak
+gradient. In particular, evaluating it at the two endpoints defines the bounded trace
+{forward (full := TauCeti.W1p.intervalTraceL)}`W1p.intervalTraceL`.
 
 The construction uses the weak fundamental theorem of calculus in
-`TauCeti.Analysis.Sobolev.WeakDeriv.Interval`, not smooth density, so it also applies at
-`p = ∞`. Bounds on the weak gradient give mean-value bounds on the representative, and
+{module}`TauCeti.Analysis.Sobolev.WeakDeriv.Interval`, not smooth density, so it also applies at
+$`p = \infty`. Bounds on the weak gradient give mean-value bounds on the representative, and
 integration by parts is stated for two Sobolev representatives. By Hölder's inequality the
-representative is Hölder continuous of exponent `1 - 1/p`,
-`|u(t) - u(s)| ≤ |t - s|^{1 - 1/p} ‖u'‖_{Lᵖ(a,b)}` (`W1p.abs_intervalRepresentativeL_sub_le`),
-which is the Lipschitz bound at `p = ∞`.
+representative is Hölder continuous of exponent $`1 - 1/p`,
+$`|u(t) - u(s)| \le |t - s|^{1 - 1/p} \|u'\|_{L^p(a,b)}`
+({forward (full := TauCeti.W1p.abs_intervalRepresentativeL_sub_le)}`W1p.abs_intervalRepresentativeL_sub_le`),
+which is the Lipschitz bound at $`p = \infty`.
 
 ## References
 
-* H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*,
+* H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_,
   Theorems 8.2 and 8.3, and the proof of Theorem 8.8 (the Hölder estimate).
-* G. Leoni, *A First Course in Sobolev Spaces*, Theorem 7.13.
+* G. Leoni, _A First Course in Sobolev Spaces_, Theorem 7.13.
 -/
 
 public section
@@ -131,8 +136,8 @@ private theorem norm_intervalRepresentativeₗ_le (hab : a < b)
     _ ≤ (b - a)⁻¹ * (A * ‖u‖) + A * ‖u‖ := by gcongr
     _ = (((b - a)⁻¹ + 1) * A) * ‖u‖ := by ring
 
-/-- The bounded linear map taking a Sobolev class on `(a,b)` to its unique continuous
-representative on `[a,b]`, for every `1 ≤ p ≤ ∞`. -/
+/-- The bounded linear map taking a Sobolev class on $`(a,b)` to its unique continuous
+representative on $`[a,b]`, for every $`1 \le p \le \infty`. -/
 def intervalRepresentativeL (hab : a < b) :
     W1p volume ⟨Ioo a b, isOpen_Ioo⟩ p →L[ℝ] C(Icc a b, ℝ) :=
   (intervalRepresentativeₗ (p := p) hab).mkContinuous _ (norm_intervalRepresentativeₗ_le hab)
@@ -145,7 +150,7 @@ theorem value_ae_eq_intervalRepresentativeL (hab : a < b)
       fun t ↦ intervalRepresentativeL hab u (projIcc a b hab.le t) :=
   intervalRepresentative_ae hab u
 
-/-- The representative, extended to `ℝ` by projection onto `[a,b]`, is continuous. -/
+/-- The representative, extended to $`\mathbb{R}` by projection onto $`[a,b]`, is continuous. -/
 theorem continuous_intervalRepresentativeL_projIcc (hab : a < b)
     (u : W1p volume ⟨Ioo a b, isOpen_Ioo⟩ p) :
     Continuous fun t ↦ intervalRepresentativeL hab u (projIcc a b hab.le t) :=
@@ -200,8 +205,8 @@ theorem intervalRepresentativeL_const (hab : a < b) (c : ℝ) :
   filter_upwards [h] with t ht
   simpa only [ContinuousMap.const_apply] using ht
 
-/-- An explicit bound for the supremum norm of the interval representative. At `p = ∞`,
-`1 / p.toReal` is interpreted as zero. -/
+/-- An explicit bound for the supremum norm of the interval representative. At $`p = \infty`,
+{lean}`1 / p.toReal` is interpreted as zero. -/
 theorem norm_intervalRepresentativeL_le (hab : a < b)
     (u : W1p volume ⟨Ioo a b, isOpen_Ioo⟩ p) :
     ‖intervalRepresentativeL hab u‖ ≤
@@ -224,7 +229,7 @@ theorem memLp_top_value (u : W1p volume ⟨Ioo a b, isOpen_Ioo⟩ p) :
   · simp [Ioo_eq_empty_of_le hab]
   exact memLp_top_of_bound (Lp.memLp (value u)).aestronglyMeasurable _ (ae_norm_value_le hab u)
 
-/-- The representative is absolutely continuous on the closed interval, also at `p = ∞`. -/
+/-- The representative is absolutely continuous on the closed interval, also at $`p = \infty`. -/
 theorem absolutelyContinuousOnInterval_intervalRepresentativeL (hab : a < b)
     (u : W1p volume ⟨Ioo a b, isOpen_Ioo⟩ p) :
     AbsolutelyContinuousOnInterval
@@ -248,7 +253,7 @@ theorem integral_gradient_eq_intervalRepresentativeL_sub (hab : a < b)
       (value_ae_eq_intervalRepresentativeL hab u) s.property t.property
 
 /-- The fundamental theorem of calculus for the interval representative, as a set integral over
-`(s, t)` for `s ≤ t`. -/
+$`(s, t)` for $`s \le t`. -/
 theorem setIntegral_Ioo_gradient_eq_intervalRepresentativeL_sub (hab : a < b)
     (u : W1p volume ⟨Ioo a b, isOpen_Ioo⟩ p) {s t : Icc a b} (hst : (s : ℝ) ≤ t) :
     ∫ r in Ioo (s : ℝ) t, gradient u r =
@@ -256,13 +261,14 @@ theorem setIntegral_Ioo_gradient_eq_intervalRepresentativeL_sub (hab : a < b)
   rw [← integral_Ioc_eq_integral_Ioo, ← intervalIntegral.integral_of_le hst,
     integral_gradient_eq_intervalRepresentativeL_sub]
 
-/-- The weak gradient is interval integrable between any two points of `[a,b]`. -/
+/-- The weak gradient is interval integrable between any two points of $`[a,b]`. -/
 theorem intervalIntegrable_gradient (u : W1p volume ⟨Ioo a b, isOpen_Ioo⟩ p) {s t : ℝ}
     (hs : s ∈ Icc a b) (ht : t ∈ Icc a b) : IntervalIntegrable (gradient u) volume s t :=
   IntegrableOn.intervalIntegrable_of_mem_Icc ((Lp.memLp _).integrable (by exact Fact.out)) hs ht
 
-/-- **Mean-value lower bound.** If the weak gradient is at least `σ` almost everywhere on
-`(s, t)`, then the representative increases by at least `(t - s) σ` from `s` to `t`. -/
+/-- *Mean-value lower bound.* If the weak gradient is at least {lean}`σ` almost everywhere on
+$`(s, t)`, then the representative increases by at least $`(t - s) \sigma` from {lean}`s` to
+{lean}`t`. -/
 theorem mul_le_intervalRepresentativeL_sub_of_le_gradient (hab : a < b)
     (u : W1p volume ⟨Ioo a b, isOpen_Ioo⟩ p) {s t : Icc a b} (hst : (s : ℝ) ≤ t) {σ : ℝ}
     (hσ : ∀ᵐ r, r ∈ Ioo (s : ℝ) t → σ ≤ gradient u r) :
@@ -274,8 +280,9 @@ theorem mul_le_intervalRepresentativeL_sub_of_le_gradient (hab : a < b)
   rwa [intervalIntegral.integral_const, smul_eq_mul,
     integral_gradient_eq_intervalRepresentativeL_sub hab u s t] at h
 
-/-- **Mean-value upper bound.** If the weak gradient is at most `σ` almost everywhere on
-`(s, t)`, then the representative increases by at most `(t - s) σ` from `s` to `t`. -/
+/-- *Mean-value upper bound.* If the weak gradient is at most {lean}`σ` almost everywhere on
+$`(s, t)`, then the representative increases by at most $`(t - s) \sigma` from {lean}`s` to
+{lean}`t`. -/
 theorem intervalRepresentativeL_sub_le_mul_of_gradient_le (hab : a < b)
     (u : W1p volume ⟨Ioo a b, isOpen_Ioo⟩ p) {s t : Icc a b} (hst : (s : ℝ) ≤ t) {σ : ℝ}
     (hσ : ∀ᵐ r, r ∈ Ioo (s : ℝ) t → gradient u r ≤ σ) :
@@ -288,9 +295,10 @@ theorem intervalRepresentativeL_sub_le_mul_of_gradient_le (hab : a < b)
   rwa [intervalIntegral.integral_const, smul_eq_mul,
     integral_gradient_eq_intervalRepresentativeL_sub hab u s t] at h
 
-/-- **Hölder continuity of exponent `1 - 1/p`.** The continuous representative of
-`u ∈ W^{1,p}(a, b)` satisfies `|u(t) - u(s)| ≤ |t - s|^{1 - 1/p} ‖u'‖_{Lᵖ(a,b)}` for
-`s, t ∈ [a, b]`. At `p = ∞`, `1 / p.toReal` is zero and this is the Lipschitz bound. -/
+/-- *Hölder continuity of exponent $`1 - 1/p`.* The continuous representative of
+$`u \in W^{1,p}(a, b)` satisfies $`|u(t) - u(s)| \le |t - s|^{1 - 1/p} \|u'\|_{L^p(a,b)}` for
+$`s, t \in [a, b]`. At $`p = \infty`, {lean}`1 / p.toReal` is zero and this is the Lipschitz bound.
+-/
 theorem abs_intervalRepresentativeL_sub_le (hab : a < b) (u : W1p volume ⟨Ioo a b, isOpen_Ioo⟩ p)
     (s t : Icc a b) :
     |intervalRepresentativeL hab u t - intervalRepresentativeL hab u s| ≤
@@ -332,7 +340,7 @@ def intervalTraceL (hab : a < b) :
       ((ContinuousMap.evalCLM ℝ (⟨b, right_mem_Icc.2 hab.le⟩ : Icc a b)).comp
         (intervalRepresentativeL hab))
 
-/-- The endpoint trace is evaluation of the continuous representative at `a` and `b`. -/
+/-- The endpoint trace is evaluation of the continuous representative at {lean}`a` and {lean}`b`. -/
 -- Rewrite before simplification of the open-set coercion inside the Sobolev carrier.
 @[simp↓]
 theorem intervalTraceL_apply (hab : a < b)
@@ -353,7 +361,7 @@ theorem norm_intervalTraceL_le (hab : a < b)
     (norm_intervalRepresentativeL_le hab u)
 
 /-- Integration by parts for two interval Sobolev representatives, allowing different
-integrability exponents. The projections extend the representatives outside `[a,b]` only. -/
+integrability exponents. The projections extend the representatives outside $`[a,b]` only. -/
 theorem integral_intervalRepresentativeL_mul_gradient_eq_sub {q : ℝ≥0∞} [Fact (1 ≤ q)]
     (hab : a < b) (u : W1p volume ⟨Ioo a b, isOpen_Ioo⟩ p)
     (v : W1p volume ⟨Ioo a b, isOpen_Ioo⟩ q) :

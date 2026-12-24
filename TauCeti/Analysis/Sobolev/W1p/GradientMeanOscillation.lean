@@ -14,31 +14,40 @@ import TauCeti.MeasureTheory.Integral.Average
 import TauCeti.MeasureTheory.Integral.Average.InnerProduct
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
 import TauCeti.MeasureTheory.Measure.OpenPos
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mean oscillation of the weak gradient on balls
 
-Let `u ∈ H¹(Ω)` on an open set `Ω ⊆ ℝ^{n+1}`, and write `B_t = ball z t` for balls inside `Ω`.
-This file collects the elementary facts about the square mean oscillation
-`ψ(t) = ∫_{B_t} ‖∇u - (∇u)_{B_t}‖²` of the weak gradient that Campanato's method uses, together
-with their conversion into bounds on the mean oscillation and the averages of `∇u` over closed
-balls, the form taken by Campanato's theorem
-(`TauCeti.MeasureTheory.holderOnWith_preciseRepresentative_of_setAverage_norm_sub_le`). None of
-them uses an equation for `u`.
+Let $`u \in H^1(\Omega)` on an open set $`\Omega \subseteq \mathbb{R}^{n+1}`, and write
+$`B_t = \operatorname{ball}(z, t)` for balls inside $`\Omega`. This file collects the elementary
+facts about the square mean oscillation $`\psi(t) = \int_{B_t} \|\nabla u - (\nabla u)_{B_t}\|^2` of
+the weak gradient that Campanato's method uses, together with their conversion into bounds on the
+mean oscillation and the averages of $`\nabla u` over closed balls, the form taken by Campanato's
+theorem
+({name}`TauCeti.MeasureTheory.holderOnWith_preciseRepresentative_of_setAverage_norm_sub_le`). None
+of them uses an equation for $`u`.
 
 ## Main declarations
 
-All in the `TauCeti.W1p` namespace.
+All in the {name}`TauCeti.W1p` namespace.
 
-* `setIntegral_norm_gradient_sub_setAverage_sq_le`: `ψ(t) ≤ ∫_{B_t} ‖∇u‖²`.
-* `monotoneOn_setIntegral_norm_gradient_sub_setAverage_sq`: `ψ` is nondecreasing.
-* `integrableOn_closedBall_gradient`: `∇u` is integrable on closed balls inside `Ω`.
-* `setAverage_closedBall_norm_gradient_sub_le` and
-  `setAverage_closedBall_norm_gradient_sub_le_mul_rpow`: power decay of `ψ` bounds the mean
-  oscillation of `∇u` on closed balls.
-* `sq_norm_setAverage_closedBall_gradient_mul_le` and
-  `norm_setAverage_closedBall_gradient_le_div`: the `L²` mass of `∇u` on a ball bounds its
-  average over the closed ball.
+* {forward (full := TauCeti.W1p.setIntegral_norm_gradient_sub_setAverage_sq_le)}`setIntegral_norm_gradient_sub_setAverage_sq_le`:
+  $`\psi(t) \le \int_{B_t} \|\nabla u\|^2`.
+* {forward (full := TauCeti.W1p.monotoneOn_setIntegral_norm_gradient_sub_setAverage_sq)}`monotoneOn_setIntegral_norm_gradient_sub_setAverage_sq`:
+  $`\psi` is nondecreasing.
+* {forward (full := TauCeti.W1p.integrableOn_closedBall_gradient)}`integrableOn_closedBall_gradient`:
+  $`\nabla u` is integrable on closed balls inside $`\Omega`.
+* {forward (full := TauCeti.W1p.setAverage_closedBall_norm_gradient_sub_le)}`setAverage_closedBall_norm_gradient_sub_le`
+  and
+  {forward (full := TauCeti.W1p.setAverage_closedBall_norm_gradient_sub_le_mul_rpow)}`setAverage_closedBall_norm_gradient_sub_le_mul_rpow`:
+  power decay of $`\psi` bounds the mean oscillation of $`\nabla u` on closed balls.
+* {forward (full := TauCeti.W1p.sq_norm_setAverage_closedBall_gradient_mul_le)}`sq_norm_setAverage_closedBall_gradient_mul_le`
+  and
+  {forward (full := TauCeti.W1p.norm_setAverage_closedBall_gradient_le_div)}`norm_setAverage_closedBall_gradient_le_div`:
+  the $`L^2` mass of $`\nabla u` on a ball bounds its average over the closed ball.
 -/
 
 public section
@@ -51,7 +60,7 @@ namespace TauCeti
 
 variable {n : ℕ}
 
-/-- The square mean oscillation of the gradient on `B_t` is at most its `L²` mass on `B_t`. -/
+/-- The square mean oscillation of the gradient on $`B_t` is at most its $`L^2` mass on $`B_t`. -/
 theorem W1p.setIntegral_norm_gradient_sub_setAverage_sq_le
     {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))} (u : W1p volume Omega 2)
     {z : EuclideanSpace ℝ (Fin (n + 1))} {t : ℝ} (hball : ball z t ⊆ Omega) :
@@ -63,8 +72,8 @@ theorem W1p.setIntegral_norm_gradient_sub_setAverage_sq_le
       measure_ball_lt_top.ne 0)
   simpa only [sub_zero] using h
 
-/-- The square mean oscillation `∫_{B_t} ‖∇u - (∇u)_{B_t}‖²` is nondecreasing in the radius,
-since the average is the best constant in square mean. -/
+/-- The square mean oscillation $`\int_{B_t} \|\nabla u - (\nabla u)_{B_t}\|^2` is nondecreasing in
+the radius, since the average is the best constant in square mean. -/
 theorem W1p.monotoneOn_setIntegral_norm_gradient_sub_setAverage_sq
     {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))} (u : W1p volume Omega 2)
     {z : EuclideanSpace ℝ (Fin (n + 1))} {R : ℝ} (hball : ball z R ⊆ Omega) :
@@ -81,8 +90,9 @@ theorem W1p.monotoneOn_setIntegral_norm_gradient_sub_setAverage_sq
       measure_ball_lt_top.ne _) (ae_of_all _ fun _ => by positivity)
       (ball_subset_ball hst).eventuallySubset)
 
-/-- The gradient is integrable on `closedBall z t` whenever `ball z R ⊆ Ω` and `t ≤ R`; for
-`t = R` because `closedBall z R` and `ball z R` differ by a null set. -/
+/-- The gradient is integrable on {lean}`closedBall z t` whenever
+$`\operatorname{ball}(z, R) \subseteq \Omega` and $`t \le R`; for $`t = R` because
+{lean}`closedBall z R` and {lean}`ball z R` differ by a null set. -/
 theorem W1p.integrableOn_closedBall_gradient {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
     (u : W1p volume Omega 2) {z : EuclideanSpace ℝ (Fin (n + 1))} {R t : ℝ}
     (hball : ball z R ⊆ Omega) (ht : t ≤ R) :
@@ -93,8 +103,8 @@ theorem W1p.integrableOn_closedBall_gradient {Omega : Opens (EuclideanSpace ℝ 
   · exact ((Lp.memLp (W1p.gradient u)).integrableOn_of_subset one_le_two hball
       measure_ball_lt_top.ne).congr_set_ae (volume.addHaar_closedBall_ae_eq_ball z t)
 
-/-- The squared norm of the average of `∇u` over `closedBall z t`, times the volume of the ball,
-is at most `∫_{B_t} ‖∇u‖²`. -/
+/-- The squared norm of the average of $`\nabla u` over {lean}`closedBall z t`, times the volume of
+the ball, is at most $`\int_{B_t} \|\nabla u\|^2`. -/
 theorem W1p.sq_norm_setAverage_closedBall_gradient_mul_le
     {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))} (u : W1p volume Omega 2)
     {z : EuclideanSpace ℝ (Fin (n + 1))} {t : ℝ} (hball : ball z t ⊆ Omega) :
@@ -104,10 +114,11 @@ theorem W1p.sq_norm_setAverage_closedBall_gradient_mul_le
   exact measureReal_mul_sq_norm_setAverage_le measure_ball_lt_top.ne
     ((Lp.memLp (W1p.gradient u)).mono_measure (Measure.restrict_mono hball le_rfl))
 
-/-- **Mean oscillation from square mean oscillation.** If
-`∫_{B_r} ‖∇u - (∇u)_{B_r}‖² ≤ C V (r / R)^{n+1} (r / R)^{2κ}`, then the mean oscillation of `∇u`
-on `closedBall z r` is at most `√(C V / (ω R^{n+1})) R^{-κ} r^κ`, where `ω` is the volume of the
-unit ball. -/
+/-- *Mean oscillation from square mean oscillation.* If
+$`\int_{B_r} \|\nabla u - (\nabla u)_{B_r}\|^2 \le C V (r / R)^{n+1} (r / R)^{2\kappa}`, then the
+mean oscillation of $`\nabla u` on {lean}`closedBall z r` is at most
+$`\sqrt{C V / (\omega R^{n+1})} R^{-\kappa} r^\kappa`, where $`\omega` is the volume of the unit
+ball. -/
 theorem W1p.setAverage_closedBall_norm_gradient_sub_le
     {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))} (u : W1p volume Omega 2)
     {z : EuclideanSpace ℝ (Fin (n + 1))} {r R C V κ : ℝ} (hball : ball z r ⊆ Omega) (hr : 0 < r)
@@ -124,9 +135,9 @@ theorem W1p.setAverage_closedBall_norm_gradient_sub_le
   rwa [Measure.restrict_univ, Measure.addHaar_real_ball_of_pos _ z hR, finrank_euclideanSpace_fin,
     NNReal.coe_one, div_one, mul_comm (R ^ (n + 1))] at h
 
-/-- If `∫_{B_t} ‖∇u - (∇u)_{B_t}‖² ≤ C (R^{(n+1)/2+a} Q)² (t / R)^{n+1+2a}`, then the mean
-oscillation of `∇u` on `closedBall z t` is at most `√(C / ω) Q t^a`, where `ω` is the volume of
-the unit ball. -/
+/-- If $`\int_{B_t} \|\nabla u - (\nabla u)_{B_t}\|^2 \le C (R^{(n+1)/2+a} Q)^2 (t / R)^{n+1+2a}`,
+then the mean oscillation of $`\nabla u` on {lean}`closedBall z t` is at most
+$`\sqrt{C / \omega} Q t^a`, where $`\omega` is the volume of the unit ball. -/
 theorem W1p.setAverage_closedBall_norm_gradient_sub_le_mul_rpow
     {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))} (u : W1p volume Omega 2)
     {z : EuclideanSpace ℝ (Fin (n + 1))} {t R Q C a : ℝ} (hball : ball z t ⊆ Omega) (ht : 0 < t)
@@ -153,8 +164,9 @@ theorem W1p.setAverage_closedBall_norm_gradient_sub_le_mul_rpow
     rw [hV, hC, Real.sqrt_mul' _ (sq_nonneg _), Real.sqrt_sq (by positivity), Real.rpow_neg hR.le]
     field_simp
 
-/-- If `∫_{B_{θR}} ‖∇u‖² ≤ R^{n+1} (R^a Q)²`, then the average of `∇u` over `closedBall z (θ R)`
-is at most `R^a Q / √(ω θ^{n+1})`, where `ω` is the volume of the unit ball. -/
+/-- If $`\int_{B_{\theta R}} \|\nabla u\|^2 \le R^{n+1} (R^a Q)^2`, then the average of $`\nabla u`
+over $`\operatorname{closedBall}(z, \theta(R))` is at most $`R^a Q / \sqrt{\omega \theta^{n+1}}`,
+where $`\omega` is the volume of the unit ball. -/
 theorem W1p.norm_setAverage_closedBall_gradient_le_div
     {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))} (u : W1p volume Omega 2)
     {z : EuclideanSpace ℝ (Fin (n + 1))} {θ R Q a : ℝ} (hball : ball z (θ * R) ⊆ Omega)

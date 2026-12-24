@@ -7,16 +7,20 @@ module
 
 public import TauCeti.Analysis.Sobolev.W1p.Interval.Representative
 import TauCeti.Analysis.Sobolev.Poincare.Wirtinger.W1p
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Dirichlet energy on an interval
 
-On a bounded interval `(a, b)`, the Dirichlet form of two classes `u, v ∈ H¹(a, b)` is
-`∫_a^b u' v'`, the `L²` inner product of their weak gradients
-(`TauCeti.W1p.setIntegral_gradient_mul_gradient_eq_inner`). A class of zero energy,
-`∫_a^b w'² = 0`, is constant: its continuous representative equals its value at `a` on all of
-`[a, b]` (`TauCeti.W1p.intervalRepresentativeL_eq_of_setIntegral_gradient_mul_self_eq_zero`). This
-is the uniqueness step of the weak Neumann and mixed problems for `-u''` on an interval.
+On a bounded interval $`(a, b)`, the Dirichlet form of two classes $`u, v \in H^1(a, b)` is
+$`\int_a^b u' v'`, the $`L^2` inner product of their weak gradients
+({name}`TauCeti.W1p.setIntegral_gradient_mul_gradient_eq_inner`). A class of zero energy,
+$`\int_a^b w'^2 = 0`, is constant: its continuous representative equals its value at $`a` on all of
+$`[a, b]`
+({forward}`TauCeti.W1p.intervalRepresentativeL_eq_of_setIntegral_gradient_mul_self_eq_zero`). This
+is the uniqueness step of the weak Neumann and mixed problems for $`-u''` on an interval.
 -/
 
 public section
@@ -33,8 +37,8 @@ variable {a b : ℝ}
 local instance instIsFiniteMeasureRestrictVolumeIooEnergy : IsFiniteMeasure (volume.restrict
     ((⟨Ioo a b, isOpen_Ioo⟩ : Opens ℝ) : Set ℝ)) := ⟨by simp⟩
 
-/-- **Zero energy, constant function.** If `∫_a^b w'² = 0`, the continuous representative of `w`
-is constant on `[a, b]`, equal to its value at `a`. -/
+/-- *Zero energy, constant function.* If $`\int_a^b w'^2 = 0`, the continuous representative of
+{lean}`w` is constant on $`[a, b]`, equal to its value at {lean}`a`. -/
 theorem intervalRepresentativeL_eq_of_setIntegral_gradient_mul_self_eq_zero
     (hab : a < b) {w : W1p volume ⟨Ioo a b, isOpen_Ioo⟩ 2}
     (hw : ∫ t in Ioo a b, gradient w t * gradient w t = 0) (t : Icc a b) :

@@ -8,24 +8,27 @@ module
 public import TauCeti.Analysis.Sobolev.W1p.Lipschitz.Representative
 public import TauCeti.Analysis.Sobolev.W1p.Restriction
 import TauCeti.MeasureTheory.Function.Lp.BoundedContinuous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Bounded continuous representatives of whole-space `W^{1,∞}` functions
+# Bounded continuous representatives of whole-space $`W^{1,\infty}` functions
 
-The precise representative of a whole-space `W^{1,∞}` class is bounded and Lipschitz.
-`W1p.boundedContinuousRepresentativeL` packages it as a continuous linear map into bounded
-continuous functions. Its supremum norm equals the essential supremum norm of the value
-component, and it is Lipschitz with constant at most the essential supremum norm of the weak
-gradient.
-This permits restriction to boundary sets after extending a Sobolev function to the whole space:
-on an open set `Ω` with a bounded linear extension operator `X : W^{1,∞}(Ω) → W^{1,∞}(E)`, every
-`u ∈ W^{1,∞}(Ω)` agrees almost everywhere on `Ω` with a function on `E` which is Lipschitz with
-constant `‖X‖ ‖u‖` and bounded by `‖X‖ ‖u‖`
-(`TauCeti.W1p.exists_lipschitzWith_ae_eq_of_restrictL_comp_eq_id`).
+The precise representative of a whole-space $`W^{1,\infty}` class is bounded and Lipschitz.
+{forward (full := TauCeti.W1p.boundedContinuousRepresentativeL)}`W1p.boundedContinuousRepresentativeL`
+packages it as a continuous linear map into bounded continuous functions. Its supremum norm equals
+the essential supremum norm of the value component, and it is Lipschitz with constant at most the
+essential supremum norm of the weak gradient. This permits restriction to boundary sets after
+extending a Sobolev function to the whole space: on an open set $`\Omega` with a bounded linear
+extension operator $`X : W^{1,\infty}(\Omega) \to W^{1,\infty}(E)`, every
+$`u \in W^{1,\infty}(\Omega)` agrees almost everywhere on $`\Omega` with a function on $`E` which is
+Lipschitz with constant $`\|X\| \|u\|` and bounded by $`\|X\| \|u\|`
+({forward}`TauCeti.W1p.exists_lipschitzWith_ae_eq_of_restrictL_comp_eq_id`).
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §5.8.2.
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §5.8.2.
 -/
 
 public section
@@ -41,7 +44,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
   {μ : Measure E} [μ.IsAddHaarMeasure]
 
-/-- The bounded Lipschitz representative of a whole-space `W^{1,∞}` function, as a continuous
+/-- The bounded Lipschitz representative of a whole-space $`W^{1,\infty}` function, as a continuous
 linear map. Its norm is controlled by the value component alone. -/
 def boundedContinuousRepresentativeL : W1p μ (⊤ : Opens E) ∞ →L[ℝ] (E →ᵇ ℝ) :=
   (BoundedContinuousFunction.compContinuousCLM ℝ ℝ
@@ -115,10 +118,10 @@ section Extension
 
 variable {Ω : Opens E} {X : W1p μ Ω ∞ →L[ℝ] W1p μ (⊤ : Opens E) ∞}
 
-/-- **Lipschitz representatives from an extension operator.** If `X` is a bounded linear extension
-operator from `W^{1,∞}(Ω)` to `W^{1,∞}` of the whole space, then every `u ∈ W^{1,∞}(Ω)` agrees
-almost everywhere on `Ω` with a function on the whole space which is Lipschitz with constant
-`‖X‖ ‖u‖` and bounded by `‖X‖ ‖u‖`. -/
+/-- *Lipschitz representatives from an extension operator.* If {lean}`X` is a bounded linear
+extension operator from $`W^{1,\infty}(\Omega)` to $`W^{1,\infty}` of the whole space, then every
+$`u \in W^{1,\infty}(\Omega)` agrees almost everywhere on {lean}`Ω` with a function on the whole
+space which is Lipschitz with constant $`\|X\| \|u\|` and bounded by $`\|X\| \|u\|`. -/
 theorem exists_lipschitzWith_ae_eq_of_restrictL_comp_eq_id
     (hX : (restrictL le_top).comp X = ContinuousLinearMap.id ℝ (W1p μ Ω ∞))
     (u : W1p μ Ω ∞) :

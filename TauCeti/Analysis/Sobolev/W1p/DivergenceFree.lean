@@ -7,20 +7,24 @@ module
 
 public import TauCeti.Analysis.Sobolev.W1p.Multiplication
 import TauCeti.Analysis.Sobolev.W1p.CompactSupport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Pairing `H¹` functions with a divergence-free field
+# Pairing $`H^1` functions with a divergence-free field
 
-Let `σ` be an essentially bounded vector field on `Ω` whose weak divergence vanishes when tested
-against `H¹₀(Ω)`: `∫_Ω ⟪σ, ∇ψ⟫ = 0` for every `ψ ∈ H¹₀(Ω)`. Then for `w ∈ H¹(Ω)` and
-`φ ∈ H¹₀(Ω)`,
+Let $`\sigma` be an essentially bounded vector field on $`\Omega` whose weak divergence vanishes
+when tested against $`H^1_0(\Omega)`: $`\int_\Omega \langle \sigma, \nabla \psi \rangle = 0` for
+every $`\psi \in H^1_0(\Omega)`. Then for $`w \in H^1(\Omega)` and $`\varphi \in H^1_0(\Omega)`,
 
-`∫_Ω w ⟪σ, ∇φ⟫ + ∫_Ω ⟪σ, ∇w⟫ φ = 0`
+$`\int_\Omega w \langle \sigma, \nabla \varphi \rangle + \int_\Omega \langle \sigma, \nabla w \rangle \varphi = 0`
 
-(in the namespace `TauCeti.W1p`,
-`setIntegral_value_mul_inner_gradient_add_setIntegral_inner_gradient_mul_value_eq_zero`), which is
-`∫_Ω ⟪σ, ∇(w φ)⟫ = 0` although `w φ` need not lie in `H¹₀(Ω)`. Such fields arise from a change of
-unknown that absorbs a flux term `div (e u)` into the principal part of a divergence-form equation.
+(in the namespace {name}`TauCeti.W1p`,
+{forward (full := TauCeti.W1p.setIntegral_value_mul_inner_gradient_add_setIntegral_inner_gradient_mul_value_eq_zero)}`setIntegral_value_mul_inner_gradient_add_setIntegral_inner_gradient_mul_value_eq_zero`),
+which is $`\int_\Omega \langle \sigma, \nabla (w \varphi) \rangle = 0` although $`w \varphi` need
+not lie in $`H^1_0(\Omega)`. Such fields arise from a change of unknown that absorbs a flux term
+$`\operatorname{div}(e(u))` into the principal part of a divergence-form equation.
 -/
 
 public section
@@ -36,11 +40,13 @@ variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpa
   [FiniteDimensional ℝ E] [BorelSpace E] {mu : Measure E} [mu.IsAddHaarMeasure]
   {Omega : Opens E}
 
-/-- **Pairing with a divergence-free field.** Let `σ` be an essentially bounded vector field on
-`Ω` with weak divergence zero, tested against `H¹₀(Ω)`: `∫_Ω ⟪σ, ∇ψ⟫ = 0` for every
-`ψ ∈ H¹₀(Ω)`. Then for every `w ∈ H¹(Ω)` and `φ ∈ H¹₀(Ω)`,
-`∫_Ω w ⟪σ, ∇φ⟫ + ∫_Ω ⟪σ, ∇w⟫ φ = 0`, which is `∫_Ω ⟪σ, ∇(w φ)⟫ = 0` although `w φ` need not lie
-in `H¹₀(Ω)`. -/
+/-- *Pairing with a divergence-free field.* Let {lean}`σ` be an essentially bounded vector field on
+$`\Omega` with weak divergence zero, tested against $`H^1_0(\Omega)`:
+$`\int_\Omega \langle \sigma, \nabla \psi \rangle = 0` for every $`\psi \in H^1_0(\Omega)`. Then for
+every $`w \in H^1(\Omega)` and $`\varphi \in H^1_0(\Omega)`,
+$`\int_\Omega w \langle \sigma, \nabla \varphi \rangle + \int_\Omega \langle \sigma, \nabla w \rangle \varphi = 0`,
+which is $`\int_\Omega \langle \sigma, \nabla (w \varphi) \rangle = 0` although $`w \varphi` need
+not lie in $`H^1_0(\Omega)`. -/
 theorem W1p.setIntegral_value_mul_inner_gradient_add_setIntegral_inner_gradient_mul_value_eq_zero
     {σ : E → E} (hσ : MemLp σ ⊤ (mu.restrict Omega))
     (hdiv : ∀ ψ : W1p0 mu Omega 2,

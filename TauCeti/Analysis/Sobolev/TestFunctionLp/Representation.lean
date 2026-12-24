@@ -13,33 +13,39 @@ import TauCeti.Analysis.Sobolev.WeakDeriv.Coordinates
 import TauCeti.MeasureTheory.Function.Lp.FiniteDimensional
 import Mathlib.Analysis.Normed.Module.HahnBanach
 import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Weak derivatives from `Lᵠ` test bounds
+# Weak derivatives from $`L^q` test bounds
 
-For conjugate exponents `p` and `1 ≤ q < ∞`, a distributional directional derivative bounded by
-`C ≥ 0` times the `Lᵠ` norm of test functions is represented by an `Lᵖ` weak derivative of norm
-at most `C`. This applies to locally integrable functions without assuming differentiability or a
-weak derivative in advance. For a finite-dimensional real codomain the same holds
-coordinatewise for a finite bound `M < ∞` in place of `C`, with a constant depending only on
-the codomain. The proof extends the distributional functional from the image of test functions
-in `Lᵠ` by Hahn–Banach, then uses the integral representation of the dual.
+For conjugate exponents $`p` and $`1 \le q < \infty`, a distributional directional derivative
+bounded by $`C \ge 0` times the $`L^q` norm of test functions is represented by an $`L^p` weak
+derivative of norm at most $`C`. This applies to locally integrable functions without assuming
+differentiability or a weak derivative in advance. For a finite-dimensional real codomain the same
+holds coordinatewise for a finite bound $`M < \infty` in place of $`C`, with a constant depending
+only on the codomain. The proof extends the distributional functional from the image of test
+functions in $`L^q` by Hahn–Banach, then uses the integral representation of the dual.
 
 The result assumes σ-finiteness on the open domain. The Hilbert-space theorem in
-`TestFunctionLp/Basic` remains available without that measure hypothesis.
+{module}`TauCeti.Analysis.Sobolev.TestFunctionLp.Basic` remains available without that measure
+hypothesis.
 
-On a finite-dimensional real inner product space `E` of dimension `d`, the same duality represents
-functionals bounded by the gradient: a linear functional `ℓ` on the test functions of `Ω` with
-`|ℓ φ| ≤ M ‖∇φ‖_{Lᵠ}`, `M ≥ 0`, is `φ ↦ ∫_Ω ⟪H, ∇φ⟫` for a field `H ∈ Lᵖ(Ω; E)` with
-`‖H‖_{Lᵖ} ≤ d² M`
-(`TauCeti.exists_memLp_forall_eq_integral_inner_gradient_of_abs_le`), that is, `ℓ = -div H` in the
-sense of distributions. The functional extends by Hahn–Banach through the partial derivatives
-`φ ↦ (⟪bᵢ, ∇φ⟫)ᵢ` into `(Lᵠ(Ω))ᵈ`, and the dual of `(Lᵠ(Ω))ᵈ` is `(Lᵖ(Ω))ᵈ`.
+On a finite-dimensional real inner product space $`E` of dimension $`d`, the same duality represents
+functionals bounded by the gradient: a linear functional $`\mathcal{l}` on the test functions of
+$`\Omega` with $`|\mathcal{l}(\varphi)| \le M \|\nabla\varphi\|_{L^q}`, $`M \ge 0`, is
+$`\varphi \mapsto \int_\Omega \langle H, \nabla\varphi\rangle` for a field $`H \in L^p(\Omega; E)`
+with $`\|H\|_{L^p} \le d^2 M`
+({forward}`TauCeti.exists_memLp_forall_eq_integral_inner_gradient_of_abs_le`), that is,
+$`\mathcal{l} = -\operatorname{div}(H)` in the sense of distributions. The functional extends by
+Hahn–Banach through the partial derivatives $`\varphi \mapsto (\langle b_i, \nabla\varphi\rangle)_i`
+into $`(L^q(\Omega))^d`, and the dual of $`(L^q(\Omega))^d` is $`(L^p(\Omega))^d`.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, second edition, §5.8.2.
-* G. P. Galdi, *An Introduction to the Mathematical Theory of the Navier–Stokes Equations*, 2nd ed.,
+* L. C. Evans, _Partial Differential Equations_, second edition, §5.8.2.
+* G. P. Galdi, _An Introduction to the Mathematical Theory of the Navier–Stokes Equations_, 2nd ed.,
   Springer, 2011, Section III.3.
 -/
 
@@ -60,8 +66,8 @@ variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [NormedSpace ℝ
   [SigmaFinite (μ.restrict Ω)] {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)]
   [p.HolderConjugate q]
 
-/-- A distributional directional derivative bounded by `C ≥ 0` times the conjugate `Lᵠ` test
-norm is an `Lᵖ` weak derivative of norm at most `C`. No regularity of `u` beyond local
+/-- A distributional directional derivative bounded by $`C \ge 0` times the conjugate $`L^q` test
+norm is an $`L^p` weak derivative of norm at most {lean}`C`. No regularity of {lean}`u` beyond local
 integrability is needed. -/
 theorem exists_norm_le_hasWeakLineDerivOn_of_abs_integral_lineDeriv_mul_le_eLpNorm {u : E → ℝ}
     (hq_top : q ≠ ⊤) (hu : LocallyIntegrableOn u Ω μ) (v : E)
@@ -91,10 +97,9 @@ theorem exists_norm_le_hasWeakLineDerivOn_of_abs_integral_lineDeriv_mul_le_eLpNo
     rw [hrepr, neg_neg]
     simp only [smul_eq_mul]
 
-/-- **Vector-valued `Lᵖ` representation.** For a finite-dimensional real codomain, a
-distributional directional derivative bounded by a finite `M < ∞` times the conjugate `Lᵠ` test
-norm is an `Lᵖ` weak derivative of norm at most `C * M`. The constant depends only on the
-codomain. -/
+/-- *Vector-valued $`L^p` representation.* For a finite-dimensional real codomain, a distributional
+directional derivative bounded by a finite $`M < \infty` times the conjugate $`L^q` test norm is an
+$`L^p` weak derivative of norm at most $`C \cdot M`. The constant depends only on the codomain. -/
 theorem exists_eLpNorm_le_hasWeakLineDerivOn_of_enorm_integral_lineDeriv_smul_le {G : Type*}
     [NormedAddCommGroup G] [NormedSpace ℝ G] [FiniteDimensional ℝ G]
     (hq_top : q ≠ ⊤) :
@@ -168,8 +173,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 variable [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [IsFiniteMeasureOnCompacts μ]
   {p q : ℝ≥0∞}
 
-/-- The partial derivatives `⟪bᵢ, ∇φ⟫` of a test function along an orthonormal basis, as a linear
-map into `(Lᵠ(Ω))ᵈ`. -/
+/-- The partial derivatives $`\langle b_i, \nabla\varphi\rangle` of a test function along an
+orthonormal basis, as a linear map into $`(L^q(\Omega))^d`. -/
 private def partialDerivativesLp (b : OrthonormalBasis (Fin (finrank ℝ E)) ℝ E) :
     𝓓(Ω, ℝ) →ₗ[ℝ] (Fin (finrank ℝ E) → Lp ℝ q (μ.restrict Ω)) :=
   LinearMap.pi fun i => (testFunctionLpₗ μ Ω q).comp
@@ -185,8 +190,8 @@ private theorem partialDerivativesLp_apply_ae (b : OrthonormalBasis (Fin (finran
     testFunctionLpₗ_apply, ContinuousLinearMap.coe_coe]
   rw [hx, TestFunction.lineDerivCLM_apply_eq_inner _ le_top]
 
-/-- The `Lᵠ` norm of the gradient of a test function is at most `d` times the norm of its
-partial derivatives in `(Lᵠ(Ω))ᵈ`. -/
+/-- The $`L^q` norm of the gradient of a test function is at most $`d` times the norm of its
+partial derivatives in $`(L^q(\Omega))^d`. -/
 private theorem toReal_eLpNorm_gradient_le [Fact (1 ≤ q)]
     (b : OrthonormalBasis (Fin (finrank ℝ E)) ℝ E) (φ : 𝓓(Ω, ℝ)) :
     (eLpNorm (∇ (φ : E → ℝ)) q μ).toReal ≤
@@ -217,9 +222,9 @@ private theorem toReal_eLpNorm_gradient_le [Fact (1 ≤ q)]
     _ ≤ ∑ _i : Fin (finrank ℝ E), ‖T φ‖ := Finset.sum_le_sum fun i _ => norm_le_pi_norm (T φ) i
     _ = finrank ℝ E * ‖T φ‖ := by simp
 
-/-- **Hahn–Banach for gradient bounds.** A linear functional on test functions bounded by `M`
-times the `Lᵠ` norm of the gradient extends to a continuous functional on `(Lᵠ(Ω))ᵈ`, of norm at
-most `d M`, through the partial derivatives. -/
+/-- *Hahn–Banach for gradient bounds.* A linear functional on test functions bounded by {lean}`M`
+times the $`L^q` norm of the gradient extends to a continuous functional on $`(L^q(\Omega))^d`, of
+norm at most $`d M`, through the partial derivatives. -/
 private theorem exists_dual_comp_partialDerivativesLp_eq [Fact (1 ≤ q)]
     (b : OrthonormalBasis (Fin (finrank ℝ E)) ℝ E) (ℓ : 𝓓(Ω, ℝ) →ₗ[ℝ] ℝ) {M : ℝ} (hM : 0 ≤ M)
     (hℓ : ∀ φ : 𝓓(Ω, ℝ), |ℓ φ| ≤ M * (eLpNorm (∇ (φ : E → ℝ)) q μ).toReal) :
@@ -250,11 +255,13 @@ private theorem exists_dual_comp_partialDerivativesLp_eq [Fact (1 ≤ q)]
   have h := hΛ (T.rangeRestrict φ)
   simpa only [LinearMap.codRestrict_apply, LinearMap.mkContinuous_apply, hf₀_apply] using h
 
-/-- **Functionals bounded by the gradient are divergences.** Let `1 ≤ q < ∞` and let `p` be its
-conjugate exponent. If a linear functional `ℓ` on the test functions of `Ω` satisfies
-`|ℓ φ| ≤ M ‖∇φ‖_{L^q}` for some `M ≥ 0`, then `ℓ φ = ∫_Ω ⟪H, ∇φ⟫` for a field `H ∈ Lᵖ(Ω; E)` with
-`‖H‖_{Lᵖ(Ω)} ≤ d² M`, where `d` is the dimension. In other words `ℓ = -div H` in the sense of
-distributions. -/
+/-- *Functionals bounded by the gradient are divergences.* Let $`1 \le q < \infty` and let {lean}`p`
+be its conjugate exponent. If a linear functional {lean}`ℓ` on the test functions of {lean}`Ω`
+satisfies $`|\mathcal{l} \varphi| \le M \|\nabla\varphi\|_{L^q}` for some $`M \ge 0`, then
+$`\mathcal{l}(\varphi) = \int_\Omega \langle H, \nabla\varphi\rangle` for a field
+$`H \in L^p(\Omega; E)` with $`\|H\|_{L^p(\Omega)} \le d^2 M`, where $`d` is the dimension. In other
+words $`\mathcal{l} = -\operatorname{div}(H)` in the sense of distributions.
+-/
 theorem exists_memLp_forall_eq_integral_inner_gradient_of_abs_le [SigmaFinite (μ.restrict Ω)]
     [Fact (1 ≤ p)] [Fact (1 ≤ q)] [p.HolderConjugate q] (hq_top : q ≠ ⊤)
     (ℓ : 𝓓(Ω, ℝ) →ₗ[ℝ] ℝ) {M : ℝ} (hM : 0 ≤ M)

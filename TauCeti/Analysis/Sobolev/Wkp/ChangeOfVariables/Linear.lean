@@ -13,45 +13,53 @@ import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import TauCeti.Analysis.InnerProductSpace.Adjoint
 import TauCeti.MeasureTheory.Function.Lp.Dilation
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Linear changes of variables in `W^{2,p}`
+# Linear changes of variables in $`W^{2,p}`
 
-Let `e : E ≃L[ℝ] E` be a continuous linear automorphism of a finite-dimensional real inner product
-space `E`, and let `U = e⁻¹(W)` for open sets `U, W ⊆ E`. For every exponent `1 ≤ p ≤ ∞`,
-precomposition with `e` maps `W^{2,p}(W)` to `W^{2,p}(U)` with weak Hessian
-`D²(u ∘ e)(x) = e† ∘ D²u(e x) ∘ e` almost everywhere on `U`, and preserves zero boundary values of
-the first-order part (`TauCeti.Wkp.exists_value_ae_eq_comp_continuousLinearEquiv`). When
-`e e† = A` and `‖e⁻¹ x‖ ≤ ‖x‖ / √λ`, this transfers an `Lᵖ` Hessian bound by the Laplacian to
-solutions of `tr (A D²u) = f` (`TauCeti.Wkp.norm_iteratedGradient_le_of_ae_eq_adjoint_comp_comp`).
+Let $`e` be a continuous linear automorphism of a finite-dimensional real inner product space $`E`,
+and let $`U = e^{-1}(W)` for open sets $`U, W \subseteq E`. For every exponent
+$`1 \le p \le \infty`, precomposition with $`e` maps $`W^{2,p}(W)` to $`W^{2,p}(U)` with weak
+Hessian $`D^2(u \circ e)(x) = e^\dagger \circ D^2u(e(x)) \circ e` almost everywhere on $`U`, and
+preserves zero boundary values of the first-order part
+({forward}`TauCeti.Wkp.exists_value_ae_eq_comp_continuousLinearEquiv`). When $`e e^\dagger = A` and
+$`\|e^{-1}(x)\| \le \|x\| / \sqrt{\lambda}`, this transfers an $`L^p` Hessian bound by the Laplacian
+to solutions of $`\operatorname{tr}(A D^2u) = f`
+({forward}`TauCeti.Wkp.norm_iteratedGradient_le_of_ae_eq_adjoint_comp_comp`).
 
-General `Cᵏ` changes of variables in `W^{k,p}` are treated in
-`TauCeti.Analysis.Sobolev.Wkp.ChangeOfVariables`.
+General $`C^k` changes of variables in $`W^{k,p}` are treated in
+{module -checked}`TauCeti.Analysis.Sobolev.Wkp.ChangeOfVariables`.
 
 ## The argument
 
-The first-order part of `u ∘ e` comes from `TauCeti.W1p.compContinuousLinearEquivL`, each
-gradient component `⟪∇u, e c⟫` lies in `W^{1,p}(W)`
-(`TauCeti.Wkp.exists_w1p_value_eq_inner_gradient`), and precomposing those components with `e`
-places `u ∘ e` in `W^{2,p}(U)` via `TauCeti.W1p.exists_lowerOrder_eq_of_forall_hasWeakLineDerivOn`.
-Uniqueness of weak derivatives identifies the entries `⟪D²(u ∘ e) f, c⟫ = ⟪D²u(e ·) (e f), e c⟫`.
-Zero boundary values are preserved because `e` is a homeomorphism
-(`TauCeti.W1p.compContinuousLinearEquivL_mem_w1p0Submodule`).
+The first-order part of $`u \circ e` comes from {name}`TauCeti.W1p.compContinuousLinearEquivL`, each
+gradient component $`\langle \nabla u, e(c) \rangle` lies in $`W^{1,p}(W)`
+({forward}`TauCeti.Wkp.exists_w1p_value_eq_inner_gradient`), and precomposing those components with
+$`e` places $`u \circ e` in $`W^{2,p}(U)` via
+{name}`TauCeti.W1p.exists_lowerOrder_eq_of_forall_hasWeakLineDerivOn`. Uniqueness of weak
+derivatives identifies the entries
+$`\langle D^2(u \circ e) f, c \rangle = \langle D^2u(e(\cdot))(e(f)), e(c) \rangle`. Zero boundary
+values are preserved because $`e` is a homeomorphism
+({name}`TauCeti.W1p.compContinuousLinearEquivL_mem_w1p0Submodule`).
 
 ## Main declarations
 
-* `TauCeti.Wkp.exists_w1p_value_eq_inner_gradient`: each gradient component of `u ∈ W^{2,p}` is a
-  `W^{1,p}` function whose weak gradient is given by the weak Hessian of `u`.
-* `TauCeti.Wkp.exists_value_ae_eq_comp_continuousLinearEquiv`: precomposition with a linear
-  automorphism in `W^{2,p}`, and the chain rule for the weak Hessian.
-* `TauCeti.Wkp.exists_value_ae_eq_of_value_ae_eq_comp_continuousLinearEquiv`: if `u ∘ e` lies in
-  `W^{2,p}(e⁻¹(W))`, then `u` lies in `W^{2,p}(W)`.
-* `TauCeti.Wkp.norm_iteratedGradient_le_of_ae_eq_adjoint_comp_comp`: transferring a Hessian
+* {forward}`TauCeti.Wkp.exists_w1p_value_eq_inner_gradient`: each gradient component of
+  $`u \in W^{2,p}` is a $`W^{1,p}` function whose weak gradient is given by the weak Hessian of
+  $`u`.
+* {forward}`TauCeti.Wkp.exists_value_ae_eq_comp_continuousLinearEquiv`: precomposition with a linear
+  automorphism in $`W^{2,p}`, and the chain rule for the weak Hessian.
+* {forward}`TauCeti.Wkp.exists_value_ae_eq_of_value_ae_eq_comp_continuousLinearEquiv`: if
+  $`u \circ e` lies in $`W^{2,p}(e^{-1}(W))`, then $`u` lies in $`W^{2,p}(W)`.
+* {forward}`TauCeti.Wkp.norm_iteratedGradient_le_of_ae_eq_adjoint_comp_comp`: transferring a Hessian
   estimate for the Laplacian to a constant-coefficient operator along a linear change of variables.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §5.2–§5.4.
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §5.2–§5.4.
 -/
 
 public section
@@ -82,10 +90,11 @@ private theorem abs_det_le (e : E ≃L[ℝ] E) (x : E) :
     |(e : E →L[ℝ] E).det| ≤ |(fderiv ℝ e x).det| := by
   rw [e.fderiv]
 
-/-! ### Precomposition with a linear automorphism in `W^{2,p}` -/
+/-! ### Precomposition with a linear automorphism in $`W^{2,p}` -/
 
-/-- Each component `⟪∇u, c⟫` of the weak gradient of `u ∈ W^{2,p}(W)` is the value of a function
-`d ∈ W^{1,p}(W)` whose weak gradient has the components `⟪D²u f, c⟫`. -/
+/-- Each component $`\langle \nabla u, c \rangle` of the weak gradient of $`u \in W^{2,p}(W)` is the
+value of a function $`d \in W^{1,p}(W)` whose weak gradient has the components
+$`\langle D^2u\, f, c \rangle`. -/
 theorem Wkp.exists_w1p_value_eq_inner_gradient (u : Wkp mu W p 2) (c : E) :
     ∃ d : W1p mu W p,
       W1p.value d =ᵐ[mu.restrict W]
@@ -112,8 +121,9 @@ theorem Wkp.exists_w1p_value_eq_inner_gradient (u : Wkp mu W p 2) (c : E) :
       ((W1p.hasWeakFDerivOn d).hasWeakLineDerivOn f).congr_ae hvd
   exact h3.ae_eq h2
 
-/-- If the weak gradient of `d ∈ W^{1,p}(W)` has components `⟪D²u f, e c⟫`, then the weak gradient
-of `d ∘ e` has components `⟪(e† ∘ D²u(e ·) ∘ e) f, c⟫`. -/
+/-- If the weak gradient of $`d \in W^{1,p}(W)` has components $`\langle D^2u\, f, e(c) \rangle`,
+then the weak gradient of $`d \circ e` has components
+$`\langle (e^\dagger \circ D^2u(e(\cdot)) \circ e) f, c \rangle`. -/
 private theorem inner_gradient_compContinuousLinearEquivL_ae (e : E ≃L[ℝ] E)
     (hUW : (U : Set E) = e ⁻¹' W) (u : Wkp mu W p 2) (c : E) (d : W1p mu W p)
     (hd : ∀ f : E, (fun y => ⟪W1p.gradient d y, f⟫_ℝ) =ᵐ[mu.restrict W]
@@ -129,11 +139,12 @@ private theorem inner_gradient_compContinuousLinearEquivL_ae (e : E ≃L[ℝ] E)
     ContinuousLinearMap.adjoint_inner_left, ContinuousLinearMap.comp_apply,
     ContinuousLinearEquiv.coe_coe, h2]
 
-/-- **Linear changes of variables in `W^{2,p}`.** Let `e` be a continuous linear automorphism of
-`E` and `U = e⁻¹(W)`. For every exponent `1 ≤ p ≤ ∞` and `u ∈ W^{2,p}(W)`, the composition
-`u ∘ e` lies in `W^{2,p}(U)`, with weak Hessian `e† ∘ D²u(e x) ∘ e`, where `e†` is the adjoint of
-`e` and `D²u` is the weak Hessian `TauCeti.Wkp.iteratedGradient 1 u`. If the first-order part of
-`u` lies in `W^{1,p}_0(W)`, then that of `u ∘ e` lies in `W^{1,p}_0(U)`. -/
+/-- *Linear changes of variables in $`W^{2,p}`.* Let {lean}`e` be a continuous linear automorphism
+of {lean}`E` and $`U = e^{-1}(W)`. For every exponent $`1 \le p \le \infty` and $`u \in W^{2,p}(W)`,
+the composition $`u \circ e` lies in $`W^{2,p}(U)`, with weak Hessian
+$`e^\dagger \circ D^2u(e(x)) \circ e`, where $`e^\dagger` is the adjoint of {lean}`e` and $`D^2u` is
+the weak Hessian {lean}`TauCeti.Wkp.iteratedGradient 1 u`. If the first-order part of {lean}`u` lies
+in $`W^{1,p}_0(W)`, then that of $`u \circ e` lies in $`W^{1,p}_0(U)`. -/
 theorem Wkp.exists_value_ae_eq_comp_continuousLinearEquiv (e : E ≃L[ℝ] E)
     (hUW : (U : Set E) = e ⁻¹' W) (u : Wkp mu W p 2) :
     ∃ w : Wkp mu U p 2,
@@ -193,8 +204,8 @@ theorem Wkp.exists_value_ae_eq_comp_continuousLinearEquiv (e : E ≃L[ℝ] E)
   · rw [Wkp.firstOrder_one, hw]
     exact W1p.compContinuousLinearEquivL_mem_w1p0Submodule e hUW hu
 
-/-- **Transporting back along a linear automorphism.** Let `U = e⁻¹(W)`. If `v' ∈ W^{2,p}(U)` has
-the value of `g ∘ e`, then some `v ∈ W^{2,p}(W)` has the value of `g`. -/
+/-- *Transporting back along a linear automorphism.* Let $`U = e^{-1}(W)`. If $`v' \in W^{2,p}(U)`
+has the value of $`g \circ e`, then some $`v \in W^{2,p}(W)` has the value of {lean}`g`. -/
 theorem Wkp.exists_value_ae_eq_of_value_ae_eq_comp_continuousLinearEquiv (e : E ≃L[ℝ] E)
     (hUW : (U : Set E) = e ⁻¹' W) {g : E → ℝ} {v' : Wkp mu U p 2}
     (hv' : Wkp.value 2 v' =ᵐ[mu.restrict U] fun y => g (e y)) :
@@ -212,10 +223,11 @@ theorem Wkp.exists_value_ae_eq_of_value_ae_eq_comp_continuousLinearEquiv (e : E 
 
 /-! ### Transferring Hessian estimates along a linear change of variables -/
 
-/-- **Transferring the estimate along a linear change of variables.** Let `e e† = A` with
-`‖e⁻¹ x‖ ≤ ‖x‖ / √λ`, let `U = e⁻¹(W)`, and let `v ∈ W^{2,p}(U)` have weak Hessian
-`e† ∘ D²u(e ·) ∘ e`. If `u` solves `tr (A D²u) = f` on `W` and the Hessian of `v` is bounded by
-`C` times the norm of its trace, then `‖D²u‖ ≤ (C / λ) ‖f‖`. -/
+/-- *Transferring the estimate along a linear change of variables.* Let $`e e^\dagger = A` with
+$`\|e^{-1}(x)\| \le \|x\| / \sqrt{\lambda}`, let $`U = e^{-1}(W)`, and let $`v \in W^{2,p}(U)` have
+weak Hessian $`e^\dagger \circ D^2u(e(\cdot)) \circ e`. If {lean}`u` solves
+$`\operatorname{tr}(A D^2u) = f` on {lean}`W` and the Hessian of {lean}`v` is bounded by {lean}`C`
+times the norm of its trace, then $`\|D^2u\| \le (C / \lambda) \|f\|`. -/
 theorem Wkp.norm_iteratedGradient_le_of_ae_eq_adjoint_comp_comp {A : E →L[ℝ] E} (e : E ≃L[ℝ] E)
     (hee : (e : E →L[ℝ] E) ∘L (e : E →L[ℝ] E).adjoint = A) {lam : ℝ}
     (he : ∀ x, ‖e.symm x‖ ≤ (√lam)⁻¹ * ‖x‖) (hUW : (U : Set E) = e ⁻¹' W)

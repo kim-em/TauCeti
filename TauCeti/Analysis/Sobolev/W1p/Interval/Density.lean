@@ -13,45 +13,52 @@ import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
 import TauCeti.Analysis.Sobolev.WeakDeriv.Interval
 import TauCeti.Analysis.Sobolev.WeakDeriv.Lipschitz
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Primitive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Smooth functions are dense in `W^{1,p}(a, b)`
+# Smooth functions are dense in $`W^{1,p}(a, b)`
 
-On a bounded open interval `(a, b)` and for `1 ≤ p < ∞`, the restrictions to `(a, b)` of smooth
-functions on `ℝ` are dense in the first-order Sobolev space `W^{1,p}(a, b)`. No boundary
-condition is imposed, so the approximants are smooth up to the boundary: they are restrictions of
-functions smooth on a neighbourhood of `[a, b]`. This is stronger than the interior smoothness of
-Meyers–Serrin (`TauCeti.Wkp.dense_contDiffOn_representatives`), and differs from density of test
-functions with compact support in `(a, b)`, whose closure is the strictly smaller space
-`W^{1,p}_0(a, b)`. At `p = 2` it says that such restrictions are dense in `H¹(a, b)`, the domain of
-the derivative `D f = f'` on `L²(a, b)` without boundary condition (`TauCeti.weakGradientPMap`).
+On a bounded open interval $`(a, b)` and for $`1 \le p < \infty`, the restrictions to $`(a, b)` of
+smooth functions on $`\mathbb{R}` are dense in the first-order Sobolev space $`W^{1,p}(a, b)`. No
+boundary condition is imposed, so the approximants are smooth up to the boundary: they are
+restrictions of functions smooth on a neighbourhood of $`[a, b]`. This is stronger than the interior
+smoothness of Meyers–Serrin
+({name (scope := "TauCeti.Analysis.Sobolev.Wkp.MeyersSerrin")}`TauCeti.Wkp.dense_contDiffOn_representatives`),
+and differs from density of test functions with compact support in $`(a, b)`, whose closure is the
+strictly smaller space $`W^{1,p}_0(a, b)`. At $`p = 2` it says that such restrictions are dense in
+$`H^1(a, b)`, the domain of the derivative $`D f = f'` on $`L^2(a, b)` without boundary condition
+({name (scope := "TauCeti.Analysis.Sobolev.W1p.ClosedOperator")}`TauCeti.weakGradientPMap`).
 
-An element `u` of `W^{1,p}(a, b)` is almost everywhere a constant `c` plus the primitive of its
-weak derivative `g` (`TauCeti.HasWeakLineDerivOn.exists_ae_eq_add_intervalIntegral`). If `h` is
-a smooth function close to `g` in `Lᵖ(a, b)`, then `c + ∫ h` is a smooth function on `ℝ` whose
-derivative is close to `g` and whose value differs from `u` by the primitive of `h - g`, of
-`Lᵖ(a, b)` norm at most `(b - a) ‖h - g‖_p`
-(`TauCeti.intervalIntegral.eLpNorm_primitive_le_mul_eLpNorm`).
+An element $`u` of $`W^{1,p}(a, b)` is almost everywhere a constant $`c` plus the primitive of its
+weak derivative $`g` ({name}`TauCeti.HasWeakLineDerivOn.exists_ae_eq_add_intervalIntegral`). If $`h`
+is a smooth function close to $`g` in $`L^p(a, b)`, then $`c + \int h` is a smooth function on
+$`\mathbb{R}` whose derivative is close to $`g` and whose value differs from $`u` by the primitive
+of $`h - g`, of $`L^p(a, b)` norm at most $`(b - a) \|h - g\|_p`
+({name}`TauCeti.intervalIntegral.eLpNorm_primitive_le_mul_eLpNorm`).
 
-The restriction `p < ∞` cannot be dropped. Every corner function `|x - t|` lies in
-`W^{1,p}(a, b)` for every `p`, with a shifted sign as weak derivative. When `a < 0 < b`, the
-sign stays at `L^∞` distance at least `1` from every continuous derivative.
+The restriction $`p < \infty` cannot be dropped. Every corner function $`|x - t|` lies in
+$`W^{1,p}(a, b)` for every $`p`, with a shifted sign as weak derivative. When $`a < 0 < b`, the
+sign stays at $`L^{\infty}` distance at least $`1` from every continuous derivative.
 
 ## Main declarations
 
-* `TauCeti.W1p.dense_contDiff_representatives_Ioo`: for `1 ≤ p < ∞`, the elements of
-  `W^{1,p}(a, b)` represented by smooth functions on `ℝ` are dense.
-* `TauCeti.W1p.exists_value_gradient_ae_eq_abs_sub`: `|x - t|` is an element of `W^{1,p}(a, b)`
-  whose weak derivative is the sign of `x - t`.
-* `TauCeti.W1p.one_le_dist_of_gradient_ae_eq_sign`: for `a < 0 < b`, such an element of
-  `W^{1,∞}(a, b)` is at distance at least `1` from every element with a `C¹` representative.
-* `TauCeti.W1p.not_dense_contDiff_representatives_Ioo_top`: hence smooth functions are not dense in
-  `W^{1,∞}(a, b)`.
+* {forward}`TauCeti.W1p.dense_contDiff_representatives_Ioo`: for $`1 \le p < \infty`, the elements
+  of $`W^{1,p}(a, b)` represented by smooth functions on $`\mathbb{R}` are dense.
+* {forward}`TauCeti.W1p.exists_value_gradient_ae_eq_abs_sub`: $`|x - t|` is an element of
+  $`W^{1,p}(a, b)` whose weak derivative is the sign of $`x - t`.
+* {forward}`TauCeti.W1p.one_le_dist_of_gradient_ae_eq_sign`: for $`a < 0 < b`, such an element of
+  $`W^{1,\infty}(a, b)` is at distance at least $`1` from every element with a $`C^1`
+  representative.
+* {forward}`TauCeti.W1p.not_dense_contDiff_representatives_Ioo_top`: hence smooth functions are not
+  dense in $`W^{1,\infty}(a, b)`.
 
 ## References
 
-* H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*, Theorem 8.7
-  (density of the restrictions of `C_c^∞(ℝ)` in `W^{1,p}(I)` for `1 ≤ p < ∞`).
+* H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_, Theorem 8.7
+  (density of the restrictions of $`C_c^{\infty}(\mathbb{R})` in $`W^{1,p}(I)` for
+  $`1 \le p < \infty`).
 -/
 
 public section
@@ -65,10 +72,10 @@ namespace W1p
 
 variable {a b : ℝ} {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- Write `u ∈ W^{1,p}(a, b)` as `c + ∫ s in t₀..t, g s` with `g` its weak derivative. Replacing
-`g` by a smooth `h` gives an element `w` represented by the smooth function `c + ∫ h`, whose weak
-derivative is `h` and whose value differs from that of `u` by at most `(b - a) ‖g - h‖_p` in
-`Lᵖ`. -/
+/-- Write $`u \in W^{1,p}(a, b)` as $`c + \int_{t_0}^{t} g(s)\, ds` with $`g` its weak derivative.
+Replacing $`g` by a smooth {lean}`h` gives an element $`w` represented by the smooth function
+$`c + \int h`, whose weak derivative is {lean}`h` and whose value differs from that of {lean}`u` by
+at most $`(b - a) \|g - h\|_p` in $`L^p`. -/
 private theorem exists_contDiff_eLpNorm_sub_le (u : W1p volume ⟨Ioo a b, isOpen_Ioo⟩ p)
     {c t₀ : ℝ} (ht₀ : t₀ ∈ Ioo a b)
     (hc : W1p.value u =ᵐ[volume.restrict (Ioo a b)]
@@ -114,9 +121,10 @@ private theorem exists_contDiff_eLpNorm_sub_le (u : W1p volume ⟨Ioo a b, isOpe
     filter_upwards [hwg] with t ht
     simp [g, ht, gradient_eq_deriv', hderiv]
 
-/-- **Smooth functions are dense in `W^{1,p}(a, b)`** for `1 ≤ p < ∞`: every element of the
-Sobolev space on the interval `(a, b)` is a `W^{1,p}`-limit of elements represented on `(a, b)` by
-functions smooth on all of `ℝ`. No boundary condition is imposed on the approximants. -/
+/-- *Smooth functions are dense in $`W^{1,p}(a, b)`* for $`1 \le p < \infty`: every element of the
+Sobolev space on the interval $`(a, b)` is a $`W^{1,p}`-limit of elements represented on $`(a, b)`
+by functions smooth on all of $`\mathbb{R}`. No boundary condition is imposed on the approximants.
+-/
 theorem dense_contDiff_representatives_Ioo (hp : p ≠ ⊤) :
     Dense {u : W1p volume ⟨Ioo a b, isOpen_Ioo⟩ p |
       ∃ f : ℝ → ℝ, ContDiff ℝ ∞ f ∧ W1p.value u =ᵐ[volume.restrict (Ioo a b)] f} := by
@@ -146,8 +154,9 @@ theorem dense_contDiff_representatives_Ioo (hp : p ≠ ⊤) :
     tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hδ
     (fun _ ↦ zero_le) fun n ↦ (hwg n).trans_le (hhg n)⟩
 
-/-- Every corner function `|x - t|` is an element of `W^{1,p}(a, b)` for `1 ≤ p ≤ ∞` on every
-bounded interval. Its weak derivative is the sign of `x - t`, normalised to `-1` at `x = t`. -/
+/-- Every corner function $`|x - t|` is an element of $`W^{1,p}(a, b)` for $`1 \le p \le \infty` on
+every bounded interval. Its weak derivative is the sign of $`x - t`, normalised to $`-1` at
+$`x = t`. -/
 theorem exists_value_gradient_ae_eq_abs_sub (a b t : ℝ) :
     ∃ u : W1p volume ⟨Ioo a b, isOpen_Ioo⟩ p,
       W1p.value u =ᵐ[volume.restrict (Ioo a b)] (fun x ↦ |x - t|) ∧
@@ -188,10 +197,10 @@ theorem exists_value_gradient_ae_eq_abs_sub (a b t : ℝ) :
   filter_upwards [hg.coeFn_toLp] with x hx
   rw [hx]
 
-/-- In `W^{1,∞}(a, b)` with `a < 0 < b`, an element whose weak derivative is the sign of `x`,
-such as `|x|` (`TauCeti.W1p.exists_value_gradient_ae_eq_abs_sub` at `t = 0`), is at distance at
-least `1` from every element represented by a `C¹` function: a continuous derivative cannot be
-uniformly close to the jump of the sign at `0`. -/
+/-- In $`W^{1,\infty}(a, b)` with $`a < 0 < b`, an element whose weak derivative is the sign of
+$`x`, such as $`|x|` ({name}`TauCeti.W1p.exists_value_gradient_ae_eq_abs_sub` at $`t = 0`), is at
+distance at least $`1` from every element represented by a $`C^1` function: a continuous derivative
+cannot be uniformly close to the jump of the sign at $`0`. -/
 theorem one_le_dist_of_gradient_ae_eq_sign {a b : ℝ} (ha : a < 0) (hb : 0 < b)
     {u : W1p volume ⟨Ioo a b, isOpen_Ioo⟩ ⊤}
     (hu : W1p.gradient u =ᵐ[volume.restrict (Ioo a b)] fun x ↦ if 0 < x then 1 else -1)
@@ -239,8 +248,8 @@ theorem one_le_dist_of_gradient_ae_eq_sign {a b : ℝ} (ha : a < 0) (hb : 0 < b)
   rw [Real.dist_eq] at hc₁ hc₂
   linarith [(abs_le.1 h₁).2, (abs_le.1 h₂).1, (abs_lt.1 hc₁).2, (abs_lt.1 hc₂).1]
 
-/-- Smooth density fails in `W^{1,∞}(a, b)` whenever `a < 0 < b`: the class of `|x|` is not in the
-closure of the elements represented by smooth functions on `ℝ`. -/
+/-- Smooth density fails in $`W^{1,\infty}(a, b)` whenever $`a < 0 < b`: the class of $`|x|` is not
+in the closure of the elements represented by smooth functions on $`\mathbb{R}`. -/
 theorem not_dense_contDiff_representatives_Ioo_top {a b : ℝ} (ha : a < 0) (hb : 0 < b) :
     ¬ Dense {u : W1p volume ⟨Ioo a b, isOpen_Ioo⟩ ⊤ |
       ∃ f : ℝ → ℝ, ContDiff ℝ ∞ f ∧ W1p.value u =ᵐ[volume.restrict (Ioo a b)] f} := by
