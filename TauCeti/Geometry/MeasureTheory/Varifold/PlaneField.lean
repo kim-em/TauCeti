@@ -7,27 +7,32 @@ module
 
 public import TauCeti.Geometry.MeasureTheory.Varifold.Euclidean
 public import TauCeti.MeasureTheory.OptimalTransport.GraphPlan.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Euclidean varifolds from measurable plane fields
 
-The varifold of a plane field `P` over a position measure `μ` on an open set `W` is the image of
-`μ` under `x ↦ (x, P x)`, that is, `TauCeti.graphPlan P μ`. Its evaluation, integral, marginal,
-linearity and restriction formulas, and its finiteness on compact sets, are those of
-`TauCeti.graphPlan`. This module computes its weight and its restriction to an open subset.
+The varifold of a plane field $`P` over a position measure $`\mu` on an open set $`W` is the image
+of $`\mu` under $`x \mapsto (x, P x)`, that is, $`\operatorname{graphPlan}(P, \mu)`. Its evaluation,
+integral, marginal, linearity and restriction formulas, and its finiteness on compact sets, are
+those of {name}`TauCeti.graphPlan`. This module computes its weight and its restriction to an open
+subset.
 
 The plane-field and rectifiable-varifold constructions are adapted from Riccardo Brasca's
 [ColdingMinicozziTheory](https://github.com/riccardobrasca/ColdingMinicozziTheory/blob/9345c162f51f890d33c595777a7136b9092dad5f/ForTauCeti/Geometry/MeasureTheory/Varifold/RectifiablePlane.lean).
 
 ## Main results
 
-* `Euclidean.weight_graphPlan`: the weight of a plane field's varifold is its position measure.
-* `Euclidean.restrictOpens_graphPlan`: restricting a plane field's varifold to an open subset
-  restricts its position measure and its plane field.
+* {forward}`Euclidean.weight_graphPlan`: the weight of a plane field's varifold is its position
+  measure.
+* {forward}`Euclidean.restrictOpens_graphPlan`: restricting a plane field's varifold to an open
+  subset restricts its position measure and its plane field.
 
 ## References
 
-* L. Simon, *Lectures on Geometric Measure Theory*, §38.
+* L. Simon, _Lectures on Geometric Measure Theory_, §38.
 -/
 
 public section
@@ -39,7 +44,7 @@ namespace Euclidean
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
   [MeasurableSpace E] {k : ℕ} {W : Opens E}
 
-/-- The weight of an a.e. measurable plane field's varifold is its position measure on `E`. -/
+/-- The weight of an a.e. measurable plane field's varifold is its position measure on {lean}`E`. -/
 @[simp]
 theorem weight_graphPlan {μ : Measure W} {P : W → grassmannian ℝ E k} (hP : AEMeasurable P μ) :
     weight (graphPlan P μ) = μ.map Subtype.val := by

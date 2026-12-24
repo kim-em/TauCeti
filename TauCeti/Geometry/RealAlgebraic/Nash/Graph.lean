@@ -14,6 +14,8 @@ import TauCeti.Topology.Algebra.MvPolynomial.Nonvanishing
 import TauCeti.Topology.ContinuousOn.ClosedGraph
 import TauCeti.Topology.Constructions.SumProd
 
+set_option doc.verso true
+
 /-!
 # The local Nash graph criterion
 
@@ -31,8 +33,8 @@ graph over this locus. In particular, no arbitrary values can be assigned on a n
 
 ## References
 
-* J. Bochnak, M. Coste, M.-F. Roy, *Real Algebraic Geometry*, Springer, 1998, Section 8.1.
-* S. Basu, R. Pollack, M.-F. Roy, *Algorithms in Real Algebraic Geometry*, second edition,
+* J. Bochnak, M. Coste, M.-F. Roy, _Real Algebraic Geometry_, Springer, 1998, Section 8.1.
+* S. Basu, R. Pollack, M.-F. Roy, _Algorithms in Real Algebraic Geometry_, second edition,
   Chapters 10 and 11 (Collins projection and delineability).
 -/
 
@@ -158,7 +160,7 @@ theorem isSemialgebraicOn_of_polynomial_relation {σ : Type*} [Finite σ]
   rw [mem_preimage_sumArrowEquivProdArrow_scalar_graphOn]
   simpa only [← he, mem_preimage, mem_inter_iff, mem_prod, mem_univ, and_true, hfst] using hz.symm
 
-/-- **The local Nash graph criterion.** A scalar function is a Nash germ at `x` exactly when
+/-- *The local Nash graph criterion.* A scalar function is a Nash germ at {lean}`x` exactly when
 it is analytic there and its graph is semialgebraic on some open semialgebraic neighbourhood. -/
 theorem isNashAt_iff_exists_isSemialgebraicOn {σ : Type*} [Fintype σ]
     {f : (σ → ℝ) → ℝ} {x : σ → ℝ} :
@@ -186,9 +188,9 @@ theorem exists_isSemialgebraicOn_of_forall_isNashAt {σ ι : Type*} [Fintype σ]
     .iInter hU, fun i ↦ ?_⟩
   exact (hG i).mono (.iInter hU) (iInter_subset U i)
 
-/-- **The local Nash graph criterion for maps.** The coordinates of a map between
-finite-dimensional coordinate spaces are Nash germs at `x` exactly when the map is analytic at `x`
-and its graph is semialgebraic on some open semialgebraic neighbourhood of `x`. -/
+/-- *The local Nash graph criterion for maps.* The coordinates of a map between finite-dimensional
+coordinate spaces are Nash germs at {lean}`x` exactly when the map is analytic at {lean}`x` and its
+graph is semialgebraic on some open semialgebraic neighbourhood of {lean}`x`. -/
 theorem forall_isNashAt_apply_iff_exists_isSemialgebraicOn {σ τ : Type*} [Fintype σ] [Fintype τ]
     {g : (σ → ℝ) → (τ → ℝ)} {x : σ → ℝ} :
     (∀ i, IsNashAt (fun y ↦ g y i) x) ↔

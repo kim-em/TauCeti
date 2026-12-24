@@ -15,28 +15,35 @@ import TauCeti.Geometry.Convex.PolyhedralCochain.Complex
 import TauCeti.Geometry.ScatteringDiagram.Path.Crossing.SingleCrossing
 import TauCeti.LinearAlgebra.AffineSpace.Simplex.Basic
 
+set_option doc.verso true
+
 /-!
 # The coboundary of the chamber-defect cochain
 
-For a directed diagram consistent through order `k` and a chamber trivialization at order
-`k + 1`, the logarithmic path defect of any admissible path in the adapted complex equals
-its intersection pairing with the finite presentation of the chamber-defect cochain `A_k`.
+For a directed diagram consistent through order $`k` and a chamber trivialization at order
+$`k + 1`, the logarithmic path defect of any admissible path in the adapted complex equals
+its intersection pairing with the finite presentation of the chamber-defect cochain $`A_k`.
 Consequently, on sufficiently small positively oriented triangular meridians at the joints of
-the adapted complex, local Stokes identifies the joint loop cochain `ζ_k` with `dA_k`, and in
-particular `dζ_k = 0`.
+the adapted complex, local Stokes identifies the joint loop cochain $`\zeta_k` with $`dA_k`, and in
+particular $`d\zeta_k = 0`.
 
-See T. Mandel, *Scattering diagrams, theta functions, and refined tropical curve counts*,
+See T. Mandel, _Scattering diagrams, theta functions, and refined tropical curve counts_,
 [arXiv:1503.06183v5](https://arxiv.org/abs/1503.06183v5), Theorem 2.6, and
-Gross–Hacking–Keel–Kontsevich, *Canonical bases for cluster algebras*,
+Gross–Hacking–Keel–Kontsevich, _Canonical bases for cluster algebras_,
 [arXiv:1411.1394v2](https://arxiv.org/abs/1411.1394v2), Appendix C.1.
 
 The segment and path pairing formulas follow
-`Mei/Geometry/ScatteringDiagram/DirectedDiagram/DefectCochain/Path.lean` and
-`Mei/Geometry/Convex/PolyhedralCochain/Crossing.lean`, and the coboundary assembly follows
-`Mei/Geometry/ScatteringDiagram/DirectedDiagram/Obstruction/Coboundary.lean`, in
+[Mei/Geometry/ScatteringDiagram/DirectedDiagram/DefectCochain/Path.lean][Path] and
+[Mei/Geometry/Convex/PolyhedralCochain/Crossing.lean][Crossing], and the coboundary assembly follows
+[Mei/Geometry/ScatteringDiagram/DirectedDiagram/Obstruction/Coboundary.lean][Coboundary], in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei),
-commit `b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0).
+commit [b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0).
 Original copyright (c) 2026 Mei contributors.
+
+[Path]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/ScatteringDiagram/DirectedDiagram/DefectCochain/Path.lean
+[Crossing]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Convex/PolyhedralCochain/Crossing.lean
+[Coboundary]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/ScatteringDiagram/DirectedDiagram/Obstruction/Coboundary.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section
@@ -201,8 +208,9 @@ theorem exists_ball_logPathDefect_eq_sum_incident {J : Set V} (hJ : J ∈ C.join
   obtain ⟨-, -, hpair⟩ := hstokes s hqs hcompl hsball hv
   rw [T.logPathDefect_triangle_eq_sum_succAbove s p hvert σ hσ, hpair]
 
-/-- From the `K`-valued coboundary identity on joint meridians, derive the `d.truncatedLie`
-form `ζ_k = dA_k` and closedness `dζ_k = 0`. -/
+/-- From the $`K`-valued coboundary identity on joint meridians, derive the
+{name (scope := "TauCeti.Algebra.Lie.Graded.Truncation")}`TauCeti.GradedLie.truncatedLie` of $`d`
+form $`\zeta_k = dA_k` and closedness $`d\zeta_k = 0`. -/
 theorem jointLoopCochain_eq_coboundary_defectCochain_of_coboundary_eq
     (σ : C.joints → OrientedCell h 2)
     {x : C.joints → WallComplement (fun Q : C.walls => (Q : Set V))}
@@ -223,8 +231,8 @@ theorem jointLoopCochain_eq_coboundary_defectCochain_of_coboundary_eq
   exact ⟨hzeta, by rw [hzeta, PolyhedralCochain.coboundary_coboundary]⟩
 
 /-- For sufficiently small positively oriented complementary triangles at the joints of an adapted
-complex, the joint loop cochain equals the coboundary of the chamber-defect cochain (`ζ_k = dA_k`),
-and in particular `dζ_k = 0`. -/
+complex, the joint loop cochain equals the coboundary of the chamber-defect cochain
+($`\zeta_k = dA_k`), and in particular $`d\zeta_k = 0`. -/
 theorem exists_radius_coboundary_defectCochain_eq
     (σ : C.joints → OrientedCell h 2) (hσ : ∀ j : C.joints, (σ j).carrier = (j : Set V))
     (q : C.joints → V) (hq : ∀ j : C.joints, q j ∈ intrinsicInterior ℝ (j : Set V)) :

@@ -7,40 +7,48 @@ module
 
 public import TauCeti.Geometry.MeasureTheory.Rectifiable.TangentialFDeriv
 import TauCeti.Geometry.Euclidean.Volume.Density
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Approximate tangent planes and tangential derivatives along a subspace
 
-A `k`-dimensional subspace `S` of a finite-dimensional real inner product space `V` is its own
-approximate tangent `k`-plane at each of its points, and no other subspace is
-(`Submodule.isApproximateTangentPlane_iff`, `Submodule.approximateTangentPlane_eq`): `S` is the
-image of the isometric inclusion `S → V`, so this is
-`HasFDerivWithinAt.isApproximateTangentPlane_image_iff`. Consequently a map `g` with derivative
-`L` within `S` at `x ∈ S` has tangential derivative `L ∘L π_S` along `S` at `x`, the extension by
-zero of the restriction of `L` to `S` (`Submodule.hasTangentialFDerivAt_of_hasFDerivWithinAt`),
-and its tangential Jacobian along `S` is the norm determinant of that restriction
-(`Submodule.tangentialJacobian_eq_of_hasFDerivWithinAt`). For a continuous linear map `f`, the
-tangential derivative is the restriction of `f` itself, and the tangential area formula is the
-linear area formula `LinearMap.euclideanHausdorffMeasure_image_eq_normDet_mul_volume` for that
-restriction (`ContinuousLinearMap.euclideanHausdorffMeasure_image_eq_tangentialJacobian_mul`).
+A $`k`-dimensional subspace $`S` of a finite-dimensional real inner product space $`V` is its own
+approximate tangent $`k`-plane at each of its points, and no other subspace is
+({forward}`Submodule.isApproximateTangentPlane_iff`,
+{forward}`Submodule.approximateTangentPlane_eq`): $`S` is the image of the isometric inclusion
+$`S \to V`, so this is {name}`HasFDerivWithinAt.isApproximateTangentPlane_image_iff`. Consequently a
+map $`g` with derivative $`L` within $`S` at $`x \in S` has tangential derivative $`L \circ \pi_S`
+along $`S` at $`x`, the extension by zero of the restriction of $`L` to $`S`
+({forward}`Submodule.hasTangentialFDerivAt_of_hasFDerivWithinAt`), and its tangential Jacobian along
+$`S` is the norm determinant of that restriction
+({forward}`Submodule.tangentialJacobian_eq_of_hasFDerivWithinAt`). For a continuous linear map $`f`,
+the tangential derivative is the restriction of $`f` itself, and the tangential area formula is the
+linear area formula {name}`LinearMap.euclideanHausdorffMeasure_image_eq_normDet_mul_volume` for that
+restriction
+({forward}`ContinuousLinearMap.euclideanHausdorffMeasure_image_eq_tangentialJacobian_mul`).
 
 ## Main results
 
-* `Submodule.isApproximateTangentPlane_iff`, `Submodule.approximateTangentPlane_eq`,
-  `Submodule.approximateTangentProjection_eq`: the approximate tangent plane of `S` at `x ∈ S`.
-* `Submodule.hasTangentialFDerivAt_of_hasFDerivWithinAt`,
-  `Submodule.tangentialFDeriv_eq_of_hasFDerivWithinAt`,
-  `Submodule.tangentialJacobian_eq_of_hasFDerivWithinAt`: the tangential derivative and Jacobian
-  along `S` of a map differentiable within `S`.
-* `ContinuousLinearMap.hasTangentialFDerivAt_submodule`,
-  `ContinuousLinearMap.tangentialFDeriv_submodule`,
-  `ContinuousLinearMap.tangentialJacobian_submodule`: the case of a continuous linear map.
-* `ContinuousLinearMap.euclideanHausdorffMeasure_image_eq_tangentialJacobian_mul`: the tangential
-  area formula for a continuous linear map along `S`, in its linear form; no injectivity is needed.
+* {forward}`Submodule.isApproximateTangentPlane_iff`,
+  {forward}`Submodule.approximateTangentPlane_eq`,
+  {forward}`Submodule.approximateTangentProjection_eq`: the approximate tangent plane of $`S` at
+  $`x \in S`.
+* {forward}`Submodule.hasTangentialFDerivAt_of_hasFDerivWithinAt`,
+  {forward}`Submodule.tangentialFDeriv_eq_of_hasFDerivWithinAt`,
+  {forward}`Submodule.tangentialJacobian_eq_of_hasFDerivWithinAt`: the tangential derivative and
+  Jacobian along $`S` of a map differentiable within $`S`.
+* {forward}`ContinuousLinearMap.hasTangentialFDerivAt_submodule`,
+  {forward}`ContinuousLinearMap.tangentialFDeriv_submodule`,
+  {forward}`ContinuousLinearMap.tangentialJacobian_submodule`: the case of a continuous linear map.
+* {forward}`ContinuousLinearMap.euclideanHausdorffMeasure_image_eq_tangentialJacobian_mul`: the
+  tangential area formula for a continuous linear map along $`S`, in its linear form; no injectivity
+  is needed.
 
 ## References
 
-* L. Simon, *Lectures on Geometric Measure Theory*, §12.
+* L. Simon, _Lectures on Geometric Measure Theory_, §12.
 -/
 
 public section
@@ -55,8 +63,8 @@ open TauCeti
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   [MeasurableSpace V] [BorelSpace V] (S : Submodule ℝ V) {x : V}
 
-/-- A subspace `S` is, at each of its points, an approximate tangent plane of itself of dimension
-`dim S`, and the only one. -/
+/-- A subspace {lean}`S` is, at each of its points, an approximate tangent plane of itself of
+dimension $`\dim S`, and the only one. -/
 theorem isApproximateTangentPlane_iff (hx : x ∈ S) {Q : Submodule ℝ V} :
     IsApproximateTangentPlane (finrank ℝ S) (S : Set V) x Q ↔ Q = S := by
   have hf : HasFDerivWithinAt (S.subtypeL : S → V) S.subtypeL univ ⟨x, hx⟩ :=
@@ -91,15 +99,17 @@ section Deriv
 
 variable {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W] {g : V → W} {L : V →L[ℝ] W}
 
-/-- Along a subspace `S`, a map `g` with derivative `L` within `S` at `x ∈ S` has tangential
-derivative `L ∘L π_S` at `x`: the restriction of `L` to `S`, extended by zero on `Sᗮ`. -/
+/-- Along a subspace {lean}`S`, a map {lean}`g` with derivative {lean}`L` within {lean}`S` at
+$`x \in S` has tangential derivative $`L \circ \pi_S` at {lean}`x`: the restriction of {lean}`L` to
+{lean}`S`, extended by zero on {lean}`Sᗮ`. -/
 theorem hasTangentialFDerivAt_of_hasFDerivWithinAt (hx : x ∈ S)
     (hg : HasFDerivWithinAt g L (S : Set V) x) :
     HasTangentialFDerivAt (finrank ℝ S) (S : Set V) g (L ∘L S.starProjection) x := by
   simpa only [S.approximateTangentProjection_eq hx] using
     HasTangentialFDerivAt.of_hasFDerivWithinAt (S.existsUnique_isApproximateTangentPlane hx) hg
 
-/-- The tangential derivative along a subspace `S` of a map with derivative `L` within `S`. -/
+/-- The tangential derivative along a subspace {lean}`S` of a map with derivative {lean}`L` within
+{lean}`S`. -/
 theorem tangentialFDeriv_eq_of_hasFDerivWithinAt (hx : x ∈ S)
     (hg : HasFDerivWithinAt g L (S : Set V) x) :
     tangentialFDeriv (finrank ℝ S) (S : Set V) g x = L ∘L S.starProjection :=
@@ -109,8 +119,8 @@ end Deriv
 
 variable {W : Type*} [NormedAddCommGroup W] [InnerProductSpace ℝ W] {g : V → W} {L : V →L[ℝ] W}
 
-/-- The tangential Jacobian along a subspace `S` of a map with derivative `L` within `S` is the
-norm determinant of the restriction of `L` to `S`. -/
+/-- The tangential Jacobian along a subspace {lean}`S` of a map with derivative {lean}`L` within
+{lean}`S` is the norm determinant of the restriction of {lean}`L` to {lean}`S`. -/
 theorem tangentialJacobian_eq_of_hasFDerivWithinAt (hx : x ∈ S)
     (hg : HasFDerivWithinAt g L (S : Set V) x) :
     tangentialJacobian (finrank ℝ S) (S : Set V) g x = (L.toLinearMap.domRestrict S).normDet := by
@@ -130,8 +140,9 @@ section NormedSpace
 
 variable [NormedAddCommGroup W] [NormedSpace ℝ W] (f : V →L[ℝ] W)
 
-/-- Along a subspace `S`, a continuous linear map `f` has tangential derivative `f ∘L π_S` at each
-point of `S`: the restriction of `f` to `S`, extended by zero on `Sᗮ`. -/
+/-- Along a subspace {lean}`S`, a continuous linear map {lean}`f` has tangential derivative
+$`f \circ \pi_S` at each point of {lean}`S`: the restriction of {lean}`f` to {lean}`S`, extended by
+zero on {lean}`Sᗮ`. -/
 theorem hasTangentialFDerivAt_submodule (hx : x ∈ S) :
     HasTangentialFDerivAt (finrank ℝ S) (S : Set V) f (f ∘L S.starProjection) x :=
   S.hasTangentialFDerivAt_of_hasFDerivWithinAt hx f.hasFDerivAt.hasFDerivWithinAt
@@ -145,17 +156,17 @@ end NormedSpace
 
 variable [NormedAddCommGroup W] [InnerProductSpace ℝ W] (f : V →L[ℝ] W)
 
-/-- The tangential Jacobian of a continuous linear map along a subspace `S` is the norm
-determinant of its restriction to `S`. -/
+/-- The tangential Jacobian of a continuous linear map along a subspace {lean}`S` is the norm
+determinant of its restriction to {lean}`S`. -/
 theorem tangentialJacobian_submodule (hx : x ∈ S) :
     tangentialJacobian (finrank ℝ S) (S : Set V) f x = (f.toLinearMap.domRestrict S).normDet :=
   S.tangentialJacobian_eq_of_hasFDerivWithinAt hx f.hasFDerivAt.hasFDerivWithinAt
 
-/-- **The tangential area formula along a subspace, in linear form.** For a continuous linear map
-`f` and `A ⊆ S`, the `dim S`-dimensional measure of `f '' A` is the tangential Jacobian of `f` along
-`S` times the measure of `A`, which is the linear area formula
-`LinearMap.euclideanHausdorffMeasure_image_eq_normDet_mul_volume` for the restriction of `f`
-to `S`. -/
+/-- *The tangential area formula along a subspace, in linear form.* For a continuous linear map
+{lean}`f` and $`A \subseteq S`, the $`\dim S`-dimensional measure of $`f '' A` is the tangential
+Jacobian of {lean}`f` along {lean}`S` times the measure of {lean}`A`, which is the linear area
+formula {name}`LinearMap.euclideanHausdorffMeasure_image_eq_normDet_mul_volume` for the restriction
+of {lean}`f` to {lean}`S`. -/
 theorem euclideanHausdorffMeasure_image_eq_tangentialJacobian_mul [MeasurableSpace W]
     [BorelSpace W] (hx : x ∈ S) {A : Set V} (hA : A ⊆ S) :
     μHE[finrank ℝ S] (f '' A) =

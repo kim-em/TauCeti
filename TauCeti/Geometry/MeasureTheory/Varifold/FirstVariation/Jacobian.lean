@@ -9,6 +9,8 @@ public import TauCeti.Topology.Grassmannian.StarProjection.NormDet
 public import TauCeti.Analysis.Calculus.ParametricFDeriv
 public import TauCeti.Geometry.MeasureTheory.Varifold.FirstVariation.Basic
 
+set_option doc.verso true
+
 /-!
 # Euclidean tangential Jacobians
 
@@ -17,15 +19,16 @@ tangential divergence of its velocity.
 
 ## References
 
-* L. Simon, *Lectures on Geometric Measure Theory*, Proceedings of the Centre for Mathematical
+* L. Simon, _Lectures on Geometric Measure Theory_, Proceedings of the Centre for Mathematical
   Analysis, Australian National University 3, 1983, §39.
 
 Adapted from Riccardo Brasca's
-[ColdingMinicozziTheory](https://github.com/riccardobrasca/ColdingMinicozziTheory)
-formalization, commits
-`2decfffcae50e5accd553d9ae986520ab2437a1a`,
-`c796522d2e5923ab88447ab34cccab03995f048e`, and
-`c6842a2473492459cd0b601de59a96c63c76f998`.
+[ColdingMinicozziTheory](https://github.com/riccardobrasca/ColdingMinicozziTheory) formalization,
+commits
+[2decfffcae50e5accd553d9ae986520ab2437a1a](https://github.com/riccardobrasca/ColdingMinicozziTheory/commit/2decfffcae50e5accd553d9ae986520ab2437a1a),
+[c796522d2e5923ab88447ab34cccab03995f048e](https://github.com/riccardobrasca/ColdingMinicozziTheory/commit/c796522d2e5923ab88447ab34cccab03995f048e),
+and
+[c6842a2473492459cd0b601de59a96c63c76f998](https://github.com/riccardobrasca/ColdingMinicozziTheory/commit/c6842a2473492459cd0b601de59a96c63c76f998).
 -/
 
 public section

@@ -13,17 +13,19 @@ import TauCeti.Geometry.Manifold.Riemannian.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
 import TauCeti.Topology.VectorBundle.GrassmannBundle.Degenerate
 
+set_option doc.verso true
+
 /-!
 # Tangential divergence and weak first variation on a Riemannian manifold
 
-At a tangent plane represented by its orthogonal projector `P`, the tangential divergence
-of a vector field `X` is the trace of `P ∘ ∇X`, where `∇` is the Levi-Civita connection.
-For compactly supported `C¹` fields this gives a compactly supported continuous test on the
-Grassmann bundle. Its integral against a varifold is the weak first variation.
+At a tangent plane represented by its orthogonal projector $`P`, the tangential divergence of a
+vector field $`X` is the trace of $`P \circ \nabla X`, where $`\nabla` is the Levi-Civita
+connection. For compactly supported $`C^1` fields this gives a compactly supported continuous test
+on the Grassmann bundle. Its integral against a varifold is the weak first variation.
 
 ## References
 
-* L. Simon, *Lectures on Geometric Measure Theory*, Proceedings of the Centre for Mathematical
+* L. Simon, _Lectures on Geometric Measure Theory_, Proceedings of the Centre for Mathematical
   Analysis, Australian National University 3, 1983, §39.
 -/
 
@@ -278,7 +280,7 @@ theorem firstVariation_smul_measure (V : Measure (G k)) (c : ℝ≥0)
     firstVariation I (c • V) X = c • firstVariation I V X := by
   simp only [firstVariation, integral_smul_nnreal_measure]
 
-/-- Tangential divergence of a compactly supported `C¹` field is integrable against a varifold
+/-- Tangential divergence of a compactly supported $`C^1` field is integrable against a varifold
 finite on compact sets. -/
 theorem integrable_tangentialDivergence (V : Measure (G k)) [IsFiniteMeasureOnCompacts V]
     {X : (x : M) → TangentSpace I x}
@@ -304,7 +306,7 @@ theorem firstVariation_finrank [MeasurableSpace M] [BorelSpace M]
     ((projHomeomorphFinrank E (TangentSpace I : M → Type _)).measurableEmbedding.integral_map
     (μ := V) (Manifold.divergence I X)).symm
 
-/-- Weak first variation is additive in compactly supported `C¹` vector fields. -/
+/-- Weak first variation is additive in compactly supported $`C^1` vector fields. -/
 theorem firstVariation_add (V : Measure (G k)) [IsFiniteMeasureOnCompacts V]
     {X Y : (x : M) → TangentSpace I x}
     (hX : ContMDiff I I.tangent 1 (fun x ↦ (⟨x, X x⟩ : TangentBundle I M)))
@@ -316,7 +318,7 @@ theorem firstVariation_add (V : Measure (G k)) [IsFiniteMeasureOnCompacts V]
   exact integral_add (integrable_tangentialDivergence I V hX hXc)
     (integrable_tangentialDivergence I V hY hYc)
 
-/-- Weak first variation preserves subtraction of compactly supported `C¹` vector fields. -/
+/-- Weak first variation preserves subtraction of compactly supported $`C^1` vector fields. -/
 theorem firstVariation_sub (V : Measure (G k)) [IsFiniteMeasureOnCompacts V]
     {X Y : (x : M) → TangentSpace I x}
     (hX : ContMDiff I I.tangent 1 (fun x ↦ (⟨x, X x⟩ : TangentBundle I M)))
@@ -328,7 +330,7 @@ theorem firstVariation_sub (V : Measure (G k)) [IsFiniteMeasureOnCompacts V]
   exact integral_sub (integrable_tangentialDivergence I V hX hXc)
     (integrable_tangentialDivergence I V hY hYc)
 
-/-- First variation against a compactly supported `C¹` vector field is additive in measures
+/-- First variation against a compactly supported $`C^1` vector field is additive in measures
 finite on compact sets. -/
 theorem firstVariation_add_measure (V W : Measure (G k))
     [IsFiniteMeasureOnCompacts V] [IsFiniteMeasureOnCompacts W]
@@ -339,7 +341,7 @@ theorem firstVariation_add_measure (V W : Measure (G k))
   exact integral_add_measure (integrable_tangentialDivergence I V hX hXc)
     (integrable_tangentialDivergence I W hX hXc)
 
-/-- First variations against compactly supported `C¹` vector fields converge under vague
+/-- First variations against compactly supported $`C^1` vector fields converge under vague
 convergence of Riemannian varifolds. -/
 theorem tendsto_firstVariation {V : ℕ → Measure (G k)} {W : Measure (G k)}
     (hVW : VarifoldTendsto V W) {X : (x : M) → TangentSpace I x}
@@ -349,13 +351,13 @@ theorem tendsto_firstVariation {V : ℕ → Measure (G k)} {W : Measure (G k)}
   hVW.tendsto_integral (tangentialDivergenceCc I hX hXc)
 
 /-- A Riemannian varifold is stationary if its first variation vanishes on all compactly
-supported `C¹` vector fields. -/
+supported $`C^1` vector fields. -/
 def IsStationary (V : Measure (G k)) : Prop :=
   ∀ (X : (x : M) → TangentSpace I x),
     ContMDiff I I.tangent 1 (fun x ↦ (⟨x, X x⟩ : TangentBundle I M)) →
     HasCompactSupport (β := E) X → firstVariation I V X = 0
 
-/-- Stationarity means vanishing first variation on compactly supported `C¹` fields. -/
+/-- Stationarity means vanishing first variation on compactly supported $`C^1` fields. -/
 theorem isStationary_iff (V : Measure (G k)) :
     IsStationary I V ↔ ∀ (X : (x : M) → TangentSpace I x),
       ContMDiff I I.tangent 1 (fun x ↦ (⟨x, X x⟩ : TangentBundle I M)) →

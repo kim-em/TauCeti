@@ -8,21 +8,24 @@ module
 public import TauCeti.Geometry.Symplectic.AlmostComplex
 public import Mathlib.LinearAlgebra.Determinant
 import TauCeti.Geometry.Symplectic.Finrank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The determinant of an almost complex structure
 
-An almost complex structure `J` of a real vector space `V` has determinant one
-(`TauCeti.AlmostComplexStructure.det_toLinearMap`). Since `J` squares to `-1`,
-`(det J)² = det (-1) = (-1) ^ dim V = 1`, the dimension of `V` being even, and since
-`(1 + J)² = 2 J`, `2 ^ dim V * det J = det (1 + J) ^ 2 ≥ 0`.
+An almost complex structure $`J` of a real vector space $`V` has determinant one
+({forward}`TauCeti.AlmostComplexStructure.det_toLinearMap`). Since $`J` squares to $`-1`,
+$`(\det J)^2 = \det(-1) = (-1)^{\dim V} = 1`, the dimension of $`V` being even, and since
+$`(1 + J)^2 = 2 J`, $`2^{\dim V} \det J = \det(1 + J)^2 \ge 0`.
 
-Integrating by parts against an almost complex structure moves `J` from one factor of a wedge
+Integrating by parts against an almost complex structure moves $`J` from one factor of a wedge
 product to the other at the cost of its determinant, which this makes trivial.
 
 ## Main results
 
-* `TauCeti.AlmostComplexStructure.det_toLinearMap`: `det J = 1`.
+* {forward}`TauCeti.AlmostComplexStructure.det_toLinearMap`: $`\det J = 1`.
 -/
 
 public section
@@ -31,9 +34,9 @@ namespace TauCeti.AlmostComplexStructure
 
 variable {V : Type*} [AddCommGroup V] [Module ℝ V]
 
-/-- **The determinant of an almost complex structure is one.** For every almost complex
-structure `J` of a real vector space `V`, of any dimension, `det J = 1`. No finiteness hypothesis
-is needed: in infinite dimension `LinearMap.det` is `1` by definition. -/
+/-- *The determinant of an almost complex structure is one.* For every almost complex structure
+{lean}`J` of a real vector space {lean}`V`, of any dimension, $`\det J = 1`. No finiteness
+hypothesis is needed: in infinite dimension {name}`LinearMap.det` is $`1` by definition. -/
 @[simp]
 theorem det_toLinearMap (J : AlmostComplexStructure V) : LinearMap.det J.toLinearMap = 1 := by
   have hev := J.even_finrank_real

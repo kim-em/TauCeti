@@ -8,6 +8,9 @@ module
 public import TauCeti.Geometry.MeasureTheory.Varifold.Bundle.FirstVariation
 public import TauCeti.Geometry.Manifold.Riemannian.Immersion.FirstVariation.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.Immersion.Projection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tangent-plane measure of an immersed sheet
@@ -15,44 +18,45 @@ public import TauCeti.Geometry.Manifold.Riemannian.Immersion.Projection
 At a source point where a map has injective differential, the map lifts to the ambient
 Grassmann bundle by taking the range of its differential. For an immersion, the scaled
 pushforward of a source measure by this lift is the measure of the immersed sheet with a
-constant natural multiplicity `m`. Its weight is `m` times the ambient pushforward of the
-source measure. For a proper `C¹` immersion and a source measure finite on compact sets, the
+constant natural multiplicity $`m`. Its weight is $`m` times the ambient pushforward of the
+source measure. For a proper $`C^1` immersion and a source measure finite on compact sets, the
 immersed-sheet measure is finite on compact sets.
 
 At an interior source point, the derivative of the relative volume density of a family of
 immersions is the tangential divergence of an ambient field agreeing with the velocity near
-that point. For a jointly `C^(n+1)` family of immersions, `n ≥ 1`, fixed outside a compact set
-of interior points near the initial time, the derivative of `m` times the relative volume is
-the weak first variation of the lifted volume measure. The ambient field is `C¹` and agrees
+that point. For a jointly $`C^{n+1}` family of immersions, $`n \ge 1`, fixed outside a compact set
+of interior points near the initial time, the derivative of $`m` times the relative volume is
+the weak first variation of the lifted volume measure. The ambient field is $`C^1` and agrees
 with the family velocity at the initial time. This identifies the classical first variation
 of volume with the Grassmann-bundle varifold first variation, including multiplicity.
 
 ## Main results
 
-* `TauCeti.grassmannBundle.immersionLift`: the tangent plane of a map at a point where its
+* {forward}`TauCeti.grassmannBundle.immersionLift`: the tangent plane of a map at a point where its
   differential is injective.
-* `TauCeti.grassmannBundle.continuous_immersionLift`: the lift of a `C¹` immersion is continuous.
-* `TauCeti.grassmannBundle.immersionMeasure`: the measure of an immersed sheet with
+* {forward}`TauCeti.grassmannBundle.continuous_immersionLift`: the lift of a $`C^1` immersion is
+  continuous.
+* {forward}`TauCeti.grassmannBundle.immersionMeasure`: the measure of an immersed sheet with
   multiplicity.
-* `TauCeti.grassmannBundle.weight_immersionMeasure`: its weight is the multiplicity times the
-  ambient pushforward of the source measure.
-* `TauCeti.grassmannBundle.isFiniteMeasureOnCompacts_immersionMeasure`: for a proper `C¹`
+* {forward}`TauCeti.grassmannBundle.weight_immersionMeasure`: its weight is the multiplicity times
+  the ambient pushforward of the source measure.
+* {forward}`TauCeti.grassmannBundle.isFiniteMeasureOnCompacts_immersionMeasure`: for a proper $`C^1`
   immersion and a source measure finite on compact sets, it is finite on compact sets.
-* `TauCeti.grassmannBundle.firstVariation_immersionMeasure`: its first variation is the
+* {forward}`TauCeti.grassmannBundle.firstVariation_immersionMeasure`: its first variation is the
   multiplicity times the integral over the source of the tangential divergence at the lift.
-* `hasDerivAt_relativeVolumeDensity_pullback_family_tangentialDivergence`, in
-  `Bundle.ContMDiffRiemannianMetric`: the derivative of the relative volume density at an
+* {forward (full := Bundle.ContMDiffRiemannianMetric.hasDerivAt_relativeVolumeDensity_pullback_family_tangentialDivergence)}`hasDerivAt_relativeVolumeDensity_pullback_family_tangentialDivergence`,
+  in {name}`Bundle.ContMDiffRiemannianMetric`: the derivative of the relative volume density at an
   interior point equals the tangential divergence at the lift.
-* `hasDerivAt_relativeVolume_pullback_firstVariation_immersionMeasure`, in
-  `Bundle.ContMDiffRiemannianMetric`: the derivative of the multiplicity times the relative
+* {forward (full := Bundle.ContMDiffRiemannianMetric.hasDerivAt_relativeVolume_pullback_firstVariation_immersionMeasure)}`hasDerivAt_relativeVolume_pullback_firstVariation_immersionMeasure`,
+  in {name}`Bundle.ContMDiffRiemannianMetric`: the derivative of the multiplicity times the relative
   volume equals the first variation of the immersed-sheet measure.
 
 ## References
 
-* L. Simon, *Lectures on Geometric Measure Theory*, Proceedings of the Centre for Mathematical
+* L. Simon, _Lectures on Geometric Measure Theory_, Proceedings of the Centre for Mathematical
   Analysis, Australian National University 3, 1983, §9 (first variation of area),
   §38 (varifolds), and §39 (first variation of varifolds).
-* W. K. Allard, *On the first variation of a varifold*, Annals of Mathematics (2) 95
+* W. K. Allard, _On the first variation of a varifold_, Annals of Mathematics (2) 95
   (1972), 417–491, §4.
 -/
 
@@ -117,16 +121,16 @@ private theorem exists_basis_mfderiv_eq (hx : Injective (mfderiv I J f x))
 
 variable [IsManifold J 1 N]
 
-/-- The lift is continuous for a `C¹` immersion. -/
+/-- The lift is continuous for a $`C^1` immersion. -/
 theorem continuous_immersionLift [IsManifold I 1 M]
     [IsContMDiffRiemannianBundle J 1 F (fun y : N ↦ TangentSpace J y)]
     (hf : ∀ x, Injective (mfderiv I J f x)) (hC : ContMDiff I J 1 f) :
     Continuous fun x ↦ immersionLift I J (hf x) :=
   (hC.starProjection_range_mfderiv (n := 0) (by norm_num) hf).continuous.subtype_mk _
 
-/-- If a field `W` along `f` agrees near `x` with an ambient field `X`, the tangential divergence
-of `X` at the lift is the sum of the diagonal covariant derivatives of `W` along a source basis
-whose image under the differential is orthonormal. -/
+/-- If a field {lean}`W` along {lean}`f` agrees near {lean}`x` with an ambient field {lean}`X`, the
+tangential divergence of {lean}`X` at the lift is the sum of the diagonal covariant derivatives of
+{lean}`W` along a source basis whose image under the differential is orthonormal. -/
 private theorem exists_basis_tangentialDivergence_immersionLift_eq_sum [IsManifold J 2 N]
     [IsContMDiffRiemannianBundle J 1 F (fun y : N ↦ TangentSpace J y)]
     (hx : Injective (mfderiv I J f x)) (hf : MDifferentiableAt I J f x)
@@ -156,12 +160,12 @@ private theorem exists_basis_tangentialDivergence_immersionLift_eq_sum [IsManifo
 
 variable [MeasurableSpace M]
 
-/-- The measure of an immersed sheet with a source measure and a constant natural
-multiplicity `m`: the pushforward of the source measure by the lift, scaled by `m`.
-When the lift is measurable, it gives the planes over a set `m` times the source measure of
-their preimage (`immersionMeasure_apply`; Simon, §38). For a proper `C¹` immersion and a source
-measure finite on compact sets, it is finite on compact sets
-(`isFiniteMeasureOnCompacts_immersionMeasure`). -/
+/-- The measure of an immersed sheet with a source measure and a constant natural multiplicity
+{lean}`m`: the pushforward of the source measure by the lift, scaled by {lean}`m`. When the lift is
+measurable, it gives the planes over a set {lean}`m` times the source measure of their preimage
+({forward}`immersionMeasure_apply`; Simon, §38). For a proper $`C^1` immersion and a source measure
+finite on compact sets, it is finite on compact sets
+({forward}`isFiniteMeasureOnCompacts_immersionMeasure`). -/
 def immersionMeasure (hf : ∀ x, Injective (mfderiv I J f x)) (μ : Measure M) (m : ℕ) :
     Measure P :=
   (m : ℝ≥0∞) • μ.map fun x ↦ immersionLift I J (hf x)
@@ -200,7 +204,7 @@ pushforward on the base. -/
     AEMeasurable.map_map_of_aemeasurable measurable_proj.aemeasurable hlift]
   simp only [Function.comp_def, proj_immersionLift]
 
-/-- A proper `C¹` immersion sends a source measure finite on compact sets to an immersed-sheet
+/-- A proper $`C^1` immersion sends a source measure finite on compact sets to an immersed-sheet
 measure finite on compact sets. -/
 theorem isFiniteMeasureOnCompacts_immersionMeasure [OpensMeasurableSpace M] [T2Space N]
     [IsManifold I 1 M] [IsContMDiffRiemannianBundle J 1 F (fun y : N ↦ TangentSpace J y)]
@@ -268,11 +272,11 @@ theorem hasDerivAt_relativeVolumeDensity_pullback_family_tangentialDivergence
   rw [hdiv]
   exact g.hasDerivAt_relativeVolumeDensity_pullback_family hg hcov ht hn hΦ hi hx a ha
 
-/-- **First variation of an immersed sheet.** The first variation of the lifted volume measure
-of a smooth sheet with constant multiplicity `m` is the derivative of `m` times its relative
-volume. The family of immersions may have noncompact source with boundary, provided it is
-constant outside one compact set of interior points near the initial time. This is the
-classical first-variation comparison of Simon, §§9 and 39, and Allard, §4. -/
+/-- *First variation of an immersed sheet.* The first variation of the lifted volume measure of a
+smooth sheet with constant multiplicity {lean}`m` is the derivative of {lean}`m` times its relative
+volume. The family of immersions may have noncompact source with boundary, provided it is constant
+outside one compact set of interior points near the initial time. This is the classical
+first-variation comparison of Simon, §§9 and 39, and Allard, §4. -/
 theorem hasDerivAt_relativeVolume_pullback_firstVariation_immersionMeasure
     [LindelofSpace M] [T2Space M] [MeasurableSpace M] [BorelSpace M]
     (g : ContMDiffRiemannianMetric J n F (fun y : N ↦ TangentSpace J y)) (hn : 1 ≤ n)

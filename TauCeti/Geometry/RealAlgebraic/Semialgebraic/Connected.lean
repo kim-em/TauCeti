@@ -9,14 +9,18 @@ public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 public import Mathlib.Topology.Connected.Basic
 public import TauCeti.Geometry.RealAlgebraic.Semialgebraic.Basic
 import TauCeti.Geometry.RealAlgebraic.CAD.Existence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Decomposing semialgebraic sets into connected pieces
 
-Every semialgebraic subset of a finite-dimensional real coordinate space `σ → ℝ` is the union of
-finitely many pairwise disjoint connected semialgebraic sets
-(`TauCeti.IsSemialgebraic.exists_finite_isConnected_partition`). The pieces are the cells, contained
-in the set, of a cylindrical algebraic decomposition adapted to polynomials describing the set.
+Every semialgebraic subset of a finite-dimensional real coordinate space $`\sigma \to \mathbb{R}` is
+the union of finitely many pairwise disjoint connected semialgebraic sets
+({forward}`TauCeti.IsSemialgebraic.exists_finite_isConnected_partition`). The pieces are the cells,
+contained in the set, of a cylindrical algebraic decomposition adapted to polynomials describing the
+set.
 
 Such a decomposition reduces statements about a semialgebraic set to statements about connected
 sets, for instance identity-theorem arguments for analytic functions defined near the set.
@@ -34,7 +38,7 @@ open Function MvPolynomial Set
 
 namespace TauCeti
 
-/-- A semialgebraic subset of `ℝ ^ n` is the union of the cells of a cylindrical algebraic
+/-- A semialgebraic subset of $`\mathbb{R}^n` is the union of the cells of a cylindrical algebraic
 decomposition that it contains. -/
 private theorem IsSemialgebraic.exists_finite_isConnected_partition_fin {n : ℕ}
     {s : Set (Fin n → ℝ)} (hs : IsSemialgebraic s) :
@@ -45,9 +49,9 @@ private theorem IsSemialgebraic.exists_finite_isConnected_partition_fin {n : ℕ
     h𝒟.isPartition.pairwiseDisjoint.subset (sep_subset _ _),
     fun E hE ↦ ⟨h𝒟.isConnected hE.1, h𝒟.isSemialgebraic hE.1⟩, h𝒟.sUnion_sep_subset hsub⟩
 
-/-- **Connected decomposition of semialgebraic sets.** A semialgebraic subset of `σ → ℝ`, for a
-finite index type `σ`, is the union of finitely many pairwise disjoint connected semialgebraic
-sets. -/
+/-- *Connected decomposition of semialgebraic sets.* A semialgebraic subset of
+$`\sigma \to \mathbb{R}`, for a finite index type {lean}`σ`, is the union of finitely many pairwise
+disjoint connected semialgebraic sets. -/
 theorem IsSemialgebraic.exists_finite_isConnected_partition {σ : Type*} [Finite σ]
     {s : Set (σ → ℝ)} (hs : IsSemialgebraic s) :
     ∃ 𝒞 : Set (Set (σ → ℝ)), 𝒞.Finite ∧ 𝒞.PairwiseDisjoint id ∧

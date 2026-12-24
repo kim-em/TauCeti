@@ -10,19 +10,21 @@ public import TauCeti.Geometry.Manifold.Riemannian.Scaling
 public import TauCeti.Geometry.Manifold.Riemannian.WithMetric.Distance
 public import TauCeti.Geometry.RicciFlow.Equation
 
+set_option doc.verso true
+
 /-!
 # Parabolic rescaling of a metric family
 
-A positive factor `Q` multiplies the metric by `Q` and replaces the time parameter
-`s` by `t₀ + s / Q`. The rescaled pairing is multiplied by `Q`, and terminal
+A positive factor $`Q` multiplies the metric by $`Q` and replaces the time parameter
+$`s` by $`t_0 + s / Q`. The rescaled pairing is multiplied by $`Q`, and terminal
 distances by its square root. The Ricci tensor is unchanged, and scalar and
-sectional curvatures are divided by `Q`. The affine change of time cancels the metric
+sectional curvatures are divided by $`Q`. The affine change of time cancels the metric
 factor in the Ricci-flow equation, including for derivatives within a prescribed time set.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Chapters 6–7.
-* B. Kleiner and J. Lott, *Notes on Perelman's papers*, Corollary 44.1.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Chapters 6–7.
+* B. Kleiner and J. Lott, _Notes on Perelman's papers_, Corollary 44.1.
 * [frenzymath/lean-eval-submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [frenzymath/PoincareConjecture](https://github.com/frenzymath/PoincareConjecture)
 -/
@@ -39,7 +41,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   {g : ℝ → ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)}
 
-/-- The rescaled metric family `g_Q(s) = Q g(t₀ + s / Q)`. -/
+/-- The rescaled metric family $`g_Q(s) = Q g(t_0 + s / Q)`. -/
 def parabolicRescale (g : ℝ → ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
     (t₀ : ℝ) {Q : ℝ} (hQ : 0 < Q) (s : ℝ) :
     ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x) :=
@@ -52,7 +54,8 @@ theorem parabolicRescale_def (t₀ : ℝ) {Q : ℝ} (hQ : 0 < Q) (s : ℝ) :
       (g (t₀ + s / Q)).rescale (fun _ ↦ Q) contMDiff_const (fun _ ↦ hQ) := by
   rw [parabolicRescale]
 
-/-- The rescaled metric pairing is the original pairing at the corresponding time times `Q`. -/
+/-- The rescaled metric pairing is the original pairing at the corresponding time times {lean}`Q`.
+-/
 @[simp] theorem parabolicRescale_inner (t₀ : ℝ) {Q : ℝ} (hQ : 0 < Q) (s : ℝ)
     (x : M) (v w : TangentSpace I x) :
     (parabolicRescale g t₀ hQ s).inner x v w = Q * (g (t₀ + s / Q)).inner x v w := by
@@ -112,7 +115,7 @@ theorem ricciTensor_leviCivitaConnection_parabolicRescale (t₀ : ℝ) {Q : ℝ}
     (ricciTensor_leviCivitaConnection_parabolicRescale (g := g) t₀ hQ s x)
 
 /-- The sectional curvature of the rescaled slice is the sectional curvature at the
-corresponding original time divided by `Q`. -/
+corresponding original time divided by {lean}`Q`. -/
 theorem sectionalCurvature_leviCivitaConnection_parabolicRescale (t₀ : ℝ) {Q : ℝ}
     (hQ : 0 < Q) (s : ℝ) (x : M) (u v : TangentSpace I x) :
     (letI : RiemannianBundle (TangentSpace I : M → Type _) :=
@@ -144,9 +147,10 @@ theorem sectionalCurvature_leviCivitaConnection_parabolicRescale (t₀ : ℝ) {Q
       Q⁻¹ * (g (t₀ + s / Q)).riemannCurvatureNorm x := by
   rw [parabolicRescale_def, ContMDiffRiemannianMetric.riemannCurvatureNorm_rescale_const _ hQ]
 
-/-- A terminal scalar bound `C / d²` at a point of finite terminal distance `d ≥ R`
-gives a rescaled curvature norm bound `C / b²` at rescaled terminal distance at least `b > 0`,
-provided `√Q * R ≤ b` and the original curvature norm is bounded by the terminal scalar value. -/
+/-- A terminal scalar bound $`C / d^2` at a point of finite terminal distance $`d \ge R` gives a
+rescaled curvature norm bound $`C / b^2` at rescaled terminal distance at least $`b > 0`, provided
+$`\sqrt{Q} \cdot R \le b` and the original curvature norm is bounded by the terminal scalar value.
+-/
 theorem riemannCurvatureNorm_parabolicRescale_le_of_scalarCurvature_mul_sq_le
     {t₀ : ℝ} {p : M} {Q b C R s : ℝ} {x : M} (hQ : 0 < Q) (hb : 0 < b)
     (hscale : Real.sqrt Q * R ≤ b)

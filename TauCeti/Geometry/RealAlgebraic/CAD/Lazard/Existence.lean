@@ -8,24 +8,27 @@ module
 public import TauCeti.Data.Fin.Tuple.Basic
 public import TauCeti.Geometry.RealAlgebraic.CAD.Lazard.Basic
 public import TauCeti.Geometry.RealAlgebraic.Projection.Lazard.Lifting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cylindrical algebraic decomposition by recursive Lazard projection
 
-Every finite family of real polynomials in `n` variables has a cylindrical algebraic
-decomposition of `ℝ ^ n` into analytic submanifolds on each cell of which every member has
+Every finite family of real polynomials in $`n` variables has a cylindrical algebraic
+decomposition of $`\mathbb{R}^n` into analytic submanifolds on each cell of which every member has
 constant Lazard valuation, and hence constant sign. No well-orientedness or nonnullification
 hypothesis is needed: this is the validity of Lazard's projection-and-lifting method.
 
-In the ambient convention of `TauCeti.IsCAD`, coordinate zero is the coordinate added by the
-last lifting step and `Fin.tail` projects to the base. The coordinate added first is therefore
-coordinate `n - 1`. The Lazard valuation is taken in the order in which Lazard evaluation
+In the ambient convention of {name}`TauCeti.IsCAD`, coordinate zero is the coordinate added by the
+last lifting step and {name}`Fin.tail` projects to the base. The coordinate added first is therefore
+coordinate $`n - 1`. The Lazard valuation is taken in the order in which Lazard evaluation
 treats the coordinates during the recursion, from the coordinate added first to the one added
-last: this is the reversed coordinate order `Fin.revPerm`, in which coordinate `n - 1` is the
+last: this is the reversed coordinate order {name}`Fin.revPerm`, in which coordinate $`n - 1` is the
 most significant. Lazard valuation is not invariant under permutations of the coordinates, so
 this order is part of the statement.
 
-The construction is the recursion of McCallum–Parusiński–Paunescu. A family in `n + 1`
+The construction is the recursion of McCallum–Parusiński–Paunescu. A family in $`n + 1`
 variables is rewritten with its coordinates reversed and its new coordinate as distinguished
 variable, and an irreducible basis of the result is chosen. The recursion is applied to its
 Lazard projection with the base coordinates reversed back. On each base cell, read with its
@@ -36,13 +39,13 @@ Sign-invariance follows from valuation-invariance on the connected cells.
 
 ## Main results
 
-* `TauCeti.exists_isCAD_lazardValuationReindex_eq`: every finite family has an analytic
+* {forward}`TauCeti.exists_isCAD_lazardValuationReindex_eq`: every finite family has an analytic
   cylindrical algebraic decomposition on whose cells each member is Lazard valuation-invariant
   in the reversed coordinate order and sign-invariant.
 
 ## References
 
-* D. Lazard, *An improved projection for cylindrical algebraic decomposition*, in *Algebraic
+* D. Lazard, _An improved projection for cylindrical algebraic decomposition_, in *Algebraic
   Geometry and its Applications*, Springer (1994), 467–476.
 * S. McCallum, A. Parusiński, L. Paunescu, *Validity proof of Lazard's method for CAD
   construction*, Journal of Symbolic Computation 92 (2019), 52–69, Section 5 and Theorem 5.1.
@@ -56,8 +59,8 @@ namespace TauCeti
 
 variable {n : ℕ}
 
-/-- The valuation part of `TauCeti.exists_isCAD_lazardValuationReindex_eq`, proved by induction
-on the number of variables through the Lazard projection. -/
+/-- The valuation part of {forward}`TauCeti.exists_isCAD_lazardValuationReindex_eq`, proved by
+induction on the number of variables through the Lazard projection. -/
 private theorem exists_isCAD_analytic_lazardValuationReindex_eq
     (F : Finset (MvPolynomial (Fin n) ℝ)) :
     ∃ 𝓒, IsCAD n 𝓒 ∧ (∀ E ∈ 𝓒, ∃ d, IsAnalyticSubmanifold d E) ∧
@@ -111,8 +114,8 @@ private theorem exists_isCAD_analytic_lazardValuationReindex_eq
     rw [hG, hsnoc, hsnoc] at h
     rwa [lazardValuationReindex_def, lazardValuationReindex_def]
 
-/-- **Validity of Lazard's projection.** Every finite family of real polynomials in `n`
-variables has a cylindrical algebraic decomposition of `ℝ ^ n` into analytic submanifolds on
+/-- *Validity of Lazard's projection.* Every finite family of real polynomials in {lean}`n`
+variables has a cylindrical algebraic decomposition of $`\mathbb{R}^n` into analytic submanifolds on
 each cell of which every member has constant Lazard valuation, when the coordinates are read in
 reverse order, from the coordinate added first by the cylindrical structure to the one added
 last. Every member is also sign-invariant on each cell. No well-orientedness hypothesis is

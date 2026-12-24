@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Geometry.RicciFlow.Curvature.Selection.Basic
 
+set_option doc.verso true
+
 /-!
 # Expanding curvature-controlled regions in normalized ancient families
 
@@ -19,7 +21,7 @@ for their terminal volumes at the small radii tested by the curvature bound.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Corollary 9.62
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Corollary 9.62
   and Lemma 9.65.
 * [frenzymath/lean-eval-submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [frenzymath/PoincareConjecture](https://github.com/frenzymath/PoincareConjecture)

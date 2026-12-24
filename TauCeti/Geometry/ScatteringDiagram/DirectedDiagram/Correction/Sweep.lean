@@ -10,31 +10,38 @@ public import TauCeti.Geometry.ScatteringDiagram.DirectedDiagram.Obstruction
 public import TauCeti.Geometry.ScatteringDiagram.DirectedWall.Sweep
 import TauCeti.Geometry.Convex.PolyhedralCochain.Sweep.Homotopy
 import TauCeti.Geometry.Toric.Algebraic.Lattice.Dual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite families of swept joint correction walls
 
-For a diagram consistent through order `k`, the nonzero homogeneous components
-of joint meridian logarithms truncated at order `k + 1` have degree `k + 1`.
-When the linear terms in that degree come from full hyperplanes, each such component
-is transverse to its joint and gives a pure birth wall on the cooriented sweep.
-The family keeps one index for each joint and actual degree, including when several
-sweeps have the same support.
-The swept walls with their logarithms form a finite oriented-wall presentation
-(`DirectedDiagram.JointSweepCorrection.presentation`), whose polyhedral cochain is the
-correction cochain (`DirectedDiagram.JointSweepCorrection.cochain`).
-If the joint cochain is closed, the coboundary of the swept wall logarithms is
-the original joint cochain. Positive crossings use inverse labels, so this is
-the signed cochain identity needed for cancellation. To apply it to corrected
-path products, identify the joint loop cochain with the chamber-defect coboundary.
+For a diagram consistent through order $`k`, the nonzero homogeneous components of joint meridian
+logarithms truncated at order $`k + 1` have degree $`k + 1`. When the linear terms in that degree
+come from full hyperplanes, each such component is transverse to its joint and gives a pure birth
+wall on the cooriented sweep. The family keeps one index for each joint and actual degree, including
+when several sweeps have the same support. The swept walls with their logarithms form a finite
+oriented-wall presentation
+({forward (full := TauCeti.DirectedDiagram.JointSweepCorrection.presentation)}`DirectedDiagram.JointSweepCorrection.presentation`),
+whose polyhedral cochain is the correction cochain
+({forward (full := TauCeti.DirectedDiagram.JointSweepCorrection.cochain)}`DirectedDiagram.JointSweepCorrection.cochain`).
+If the joint cochain is closed, the coboundary of the swept wall logarithms is the original joint
+cochain. Positive crossings use inverse labels, so this is the signed cochain identity needed for
+cancellation. To apply it to corrected path products, identify the joint loop cochain with the
+chamber-defect coboundary.
 
-Adapted from `Mei/Geometry/ScatteringDiagram/DirectedDiagram/Correction/Wall.lean`,
-`Family.lean`, and `Boundary.lean` in
-[yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei),
-commit `b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache-2.0).
-Original copyright (c) 2026 Mei contributors. Original author: Codex.
-The construction follows Mandel, *Scattering diagrams, theta functions, and refined
-tropical curve counts*, Theorem 2.6.
+Adapted from [Mei/Geometry/ScatteringDiagram/DirectedDiagram/Correction/Wall.lean][Wall],
+[Family.lean](https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/ScatteringDiagram/DirectedDiagram/Correction/Family.lean),
+and
+[Boundary.lean](https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/ScatteringDiagram/DirectedDiagram/Correction/Boundary.lean)
+in [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache-2.0). Original copyright (c) 2026
+Mei contributors. Original author: Codex. The construction follows Mandel, *Scattering diagrams,
+theta functions, and refined tropical curve counts*, Theorem 2.6.
+
+[Wall]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/ScatteringDiagram/DirectedDiagram/Correction/Wall.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section
@@ -98,12 +105,12 @@ end Sweep
 variable {k : ℕ} {x : J → WallComplement (D.levelSupport (k + 1))}
   (p : ∀ j, AdmissiblePLPath (x j) (x j))
 
-/-- The joint and degree pairs with a nonzero meridian logarithm component at order `k + 1`. -/
+/-- The joint and degree pairs with a nonzero meridian logarithm component at order $`k + 1`. -/
 abbrev JointCorrectionIndex :=
   Σ n : d.cutoff (k + 1), {j : J // D.jointLoopComponent p j n.val ≠ 0}
 
 /-- A swept correction family has one oriented, outgoing wall with a pure birth label
-for each nonzero homogeneous component of the given joint loop logarithms at order `k + 1`. -/
+for each nonzero homogeneous component of the given joint loop logarithms at order $`k + 1`. -/
 @[ext]
 structure JointSweepCorrection (σ : J → OrientedCell h 2) where
   /-- The correction diagram, with its completed labels. -/
@@ -135,7 +142,7 @@ attribute [simp] JointSweepCorrection.support_eq JointSweepCorrection.sign_norma
   JointSweepCorrection.log_projection
 
 variable {D p} in
-/-- Every wall in the correction diagram first becomes active at order `k + 1`. -/
+/-- Every wall in the correction diagram first becomes active at order $`k + 1`. -/
 @[simp high]
 theorem JointSweepCorrection.mem_active {σ : J → OrientedCell h 2}
     (E : D.JointSweepCorrection p σ) (a : D.JointCorrectionIndex p) (l : ℕ) :
@@ -158,9 +165,9 @@ theorem JointSweepCorrection.ext_wall_data {σ : J → OrientedCell h 2}
       (F.isPrimitive_normal a) (fun v => (E.sign_normal a v).trans (F.sign_normal a v).symm)
   · exact (E.support_eq a).trans (F.support_eq a).symm
 
-/-- For a diagram consistent through order `k` and finitely many joints with
+/-- For a diagram consistent through order {lean}`k` and finitely many joints with
 isolating loops, construct one cooriented swept wall per nonzero homogeneous
-obstruction component at order `k + 1`. The linear terms of degree `k + 1`
+obstruction component at order $`k + 1`. The linear terms of degree $`k + 1`
 must come from full hyperplanes. -/
 theorem nonempty_jointSweepCorrection [Finite J] [Module.Free ℤ Γ]
     (hk : D.IsLevelConsistent k) (σ : J → OrientedCell h 2)

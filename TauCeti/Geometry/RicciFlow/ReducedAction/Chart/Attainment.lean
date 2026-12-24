@@ -17,6 +17,8 @@ import TauCeti.MeasureTheory.Integral.IntervalIntegral.Primitive
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic
 import TauCeti.Topology.Algebra.Module.BilinearForm
 
+set_option doc.verso true
+
 /-!
 # Attainment of reduced action on compact chart constraints
 
@@ -26,15 +28,18 @@ square-integrable chart velocities and coordinates in a compact subset of the ch
 provided an admissible path exists. Positivity of the chart metric gives uniform coercivity on
 the time interval and compact constraint.
 
-For a convex constraint and `a < b`, `intervalIntegral.affine_primitive_mapsTo_of_convex`
-provides the four admissibility facts for the explicit line segment and constant velocity.
-Together with these two functions as witnesses, those facts supply the `hpath` argument.
+For a convex constraint and $`a < b`,
+{name (full := TauCeti.intervalIntegral.affine_primitive_mapsTo_of_convex)}`intervalIntegral.affine_primitive_mapsTo_of_convex`
+provides the four admissibility facts for the explicit line segment and constant velocity. Together
+with these two functions as witnesses, those facts supply the path-existence hypothesis of
+{forward}`TauCeti.Manifold.exists_regularizedReducedAction_minimizer_of_isCompact`.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, proof of Lemma 7.2.
-* The reduced-action developments in `frenzymath/lean-eval-submissions` and
-  `frenzymath/PoincareConjecture`.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, proof of Lemma 7.2.
+* The reduced-action developments in
+  [frenzymath/lean-eval-submissions](https://github.com/frenzymath/lean-eval-submissions) and
+  [frenzymath/PoincareConjecture](https://github.com/frenzymath/PoincareConjecture).
 -/
 
 public section

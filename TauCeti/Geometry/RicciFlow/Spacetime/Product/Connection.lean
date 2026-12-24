@@ -10,16 +10,18 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCiv
 public import TauCeti.Geometry.Manifold.VectorField.Prod
 import TauCeti.Geometry.Manifold.IsManifold.Basic
 
+set_option doc.verso true
+
 /-!
 # The Levi-Civita connection of an ordinary product spacetime
 
-For the metric `dt² + g(t)`, the horizontal component of the covariant derivative of
+For the metric $`dt^2 + g(t)`, the horizontal component of the covariant derivative of
 time-independent horizontal lifts agrees with the Levi-Civita derivative of the time slice.
 Its time component is minus one half of the time derivative of the spatial metric pairing.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Chapter 14.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Chapter 14.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/

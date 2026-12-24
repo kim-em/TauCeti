@@ -6,31 +6,39 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.ScatteringDiagram.KS.Completion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coefficient maps of finite and completed KS diagrams
 
-A degree-preserving graded Lie homomorphism `f : GradedLieHom (PositiveDegreeMap.id d) ℒ ℳ`
-pushes forward the wall labels of a finite Kontsevich–Soibelman complex `KSComplex` while keeping
-the underlying polyhedral complex and wall coorientations unchanged (`TauCeti.KSComplex.map`).
-Because `f` preserves homogeneous degrees, each order-`k` label subgroup maps into the
+A degree-preserving graded Lie homomorphism $`f`, a {name}`TauCeti.GradedLieHom` over
+{name}`TauCeti.PositiveDegreeMap.id` $`d` from $`\mathcal{L}` to $`\mathcal{M}` pushes forward the
+wall labels of a finite Kontsevich–Soibelman complex {name}`TauCeti.KSComplex` while keeping the
+underlying polyhedral complex and wall coorientations unchanged ({forward}`TauCeti.KSComplex.map`).
+Because $`f` preserves homogeneous degrees, each order-$`k` label subgroup maps into the
 corresponding target label subgroup without assuming injectivity or surjectivity.
 
-Applying `KSComplex.map` at every cutoff defines `TauCeti.CompletedDiagram.mapDiagram` on
-completed KS diagrams, preserving compatibility across cutoffs even for nonstabilizing sequences
-of polyhedral complexes. Both finite and completed coefficient maps satisfy identity and
-composition laws, commute with truncation, path products, and transport, and preserve consistency
-and equivalence.
+Applying {forward (full := TauCeti.KSComplex.map)}`KSComplex.map` at every cutoff defines
+{forward}`TauCeti.CompletedDiagram.mapDiagram` on completed KS diagrams, preserving compatibility
+across cutoffs even for nonstabilizing sequences of polyhedral complexes. Both finite and completed
+coefficient maps satisfy identity and composition laws, commute with truncation, path products, and
+transport, and preserve consistency and equivalence.
 
 ## References
 
-* T. Bridgeland, *Scattering diagrams, Hall algebras and stability conditions*, §2,
+* T. Bridgeland, _Scattering diagrams, Hall algebras and stability conditions_, §2,
   [arXiv:1603.00416v4](https://arxiv.org/abs/1603.00416v4).
-* Adapted from `Mei/Geometry/ScatteringDiagram/KS/Map.lean` and
-  `Mei/Geometry/ScatteringDiagram/KS/Completion/Map.lean` in
+* Adapted from [Mei/Geometry/ScatteringDiagram/KS/Map.lean][Map] and
+  [Mei/Geometry/ScatteringDiagram/KS/Completion/Map.lean][Map-2] in
   [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-  `89e818a8131530bb5a695081c1a5b01653ff6fea` (Apache 2.0).
+  [89e818a8131530bb5a695081c1a5b01653ff6fea][Mei-89e818a] (Apache 2.0).
   Original copyright (c) 2026 Mei contributors. Original author: Codex.
+
+[Map]: https://github.com/yuma-mizuno-lean/Mei/blob/89e818a8131530bb5a695081c1a5b01653ff6fea/Mei/Geometry/ScatteringDiagram/KS/Map.lean
+[Map-2]: https://github.com/yuma-mizuno-lean/Mei/blob/89e818a8131530bb5a695081c1a5b01653ff6fea/Mei/Geometry/ScatteringDiagram/KS/Completion/Map.lean
+[Mei-89e818a]: https://github.com/yuma-mizuno-lean/Mei/tree/89e818a8131530bb5a695081c1a5b01653ff6fea
 -/
 
 public section
@@ -53,7 +61,7 @@ variable {N V R L L' L'' : Type*} [AddCommGroup N] [DecidableEq N]
 
 namespace KSSpace
 
-/-- A degree-preserving graded Lie homomorphism carries order-`k` label subgroups into target
+/-- A degree-preserving graded Lie homomorphism carries order-{lean}`k` label subgroups into target
 label subgroups on the same support. -/
 theorem map_labelSubgroup_le (s : KSSpace h)
     (f : GradedLieHom (PositiveDegreeMap.id d) ℒ ℳ) (S : Set V) (k : ℕ) :
@@ -95,7 +103,7 @@ theorem map_degree (D : KSComplex s d ℒ C k)
     (f : GradedLieHom (PositiveDegreeMap.id d) ℒ ℳ) :
     (D.map f).degree = D.degree := by simp [map]
 
-/-- Each wall label is mapped by the induced homomorphism of order-`k` BCH groups. -/
+/-- Each wall label is mapped by the induced homomorphism of order-{lean}`k` BCH groups. -/
 @[simp]
 theorem map_label (D : KSComplex s d ℒ C k)
     (f : GradedLieHom (PositiveDegreeMap.id d) ℒ ℳ) (P : C.walls) :
@@ -153,7 +161,8 @@ theorem truncate_map (D : KSComplex s d ℒ C l)
     exact f.truncationMap_comp_truncatedMap_of_le hkl hkl
       (PositiveDegreeMap.id_modulus k).le (PositiveDegreeMap.id_modulus l).le
 
-/-- Coefficient change applies the induced order-`k` BCH homomorphism to every path product. -/
+/-- Coefficient change applies the induced order-{lean}`k` BCH homomorphism to every path product.
+-/
 @[simp]
 theorem pathProduct_map (D : KSComplex s d ℒ C k)
     (f : GradedLieHom (PositiveDegreeMap.id d) ℒ ℳ)
@@ -189,8 +198,8 @@ end KSComplex
 namespace CompletedDiagram
 
 /-- Push forward a completed KS diagram along a degree-preserving graded Lie homomorphism by
-mapping each finite level. The body is exposed so that `(D.mapDiagram f).complex` and
-`(D.mapDiagram f).Point` compute definitionally to `D.complex` and `D.Point`. -/
+mapping each finite level. The body is exposed so that {lean}`(D.mapDiagram f).complex` and
+{lean}`(D.mapDiagram f).Point` compute definitionally to {lean}`D.complex` and {lean}`D.Point`. -/
 @[expose]
 def mapDiagram (D : CompletedDiagram s d ℒ)
     (f : GradedLieHom (PositiveDegreeMap.id d) ℒ ℳ) : CompletedDiagram s d ℳ where
@@ -206,7 +215,7 @@ theorem mapDiagram_complex (D : CompletedDiagram s d ℒ)
     (f : GradedLieHom (PositiveDegreeMap.id d) ℒ ℳ) :
     (D.mapDiagram f).complex = D.complex := (rfl)
 
-/-- Each finite level of `mapDiagram` is the mapped finite KS complex. -/
+/-- Each finite level of {name}`mapDiagram` is the mapped finite KS complex. -/
 @[simp]
 theorem mapDiagram_level (D : CompletedDiagram s d ℒ)
     (f : GradedLieHom (PositiveDegreeMap.id d) ℒ ℳ) (k : ℕ) :
@@ -247,7 +256,8 @@ theorem mapDiagram_mapDiagram (D : CompletedDiagram s d ℒ)
   · refine heq_of_eq (funext fun k => ?_)
     exact (D.level k).map_map f g fg hfg
 
-/-- Completed path products commute with coefficient change via `GradedLieHom.completedMap`. -/
+/-- Completed path products commute with coefficient change via {name}`GradedLieHom.completedMap`.
+-/
 @[simp]
 theorem pathProduct_mapDiagram (D : CompletedDiagram s d ℒ)
     (f : GradedLieHom (PositiveDegreeMap.id d) ℒ ℳ)

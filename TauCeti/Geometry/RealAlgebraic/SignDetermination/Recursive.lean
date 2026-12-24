@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Geometry.RealAlgebraic.SignDetermination.Adapted
 import Mathlib.Data.Fin.Tuple.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-! # Recursive sign determination with adapted queries
 
@@ -16,12 +19,14 @@ by the three possible signs. These candidate columns are distinct, so an adapted
 query matrix is invertible. Its inverse computes the new counts; words whose old tail
 was absent have count zero.
 
-`refineCounts` performs this step using a polynomial sign-sum oracle. `determineSigns`
-iterates it by structural recursion on the number of polynomials, starting with the
-oracle's value on `1`. Both are noncomputable: independent query rows are chosen by
-classical choice. No assumption of realizability is used to choose rows or candidates.
-When the oracle supplies exact sign sums, the resulting rational entries are the exact
-natural counts, so positive entries characterize all realized sign conditions.
+{forward (full := TauCeti.SignDetermination.refineCounts)}`refineCounts` performs this step using a
+polynomial sign-sum oracle.
+{forward (full := TauCeti.SignDetermination.determineSigns)}`determineSigns` iterates it by
+structural recursion on the number of polynomials, starting with the oracle's value on $`1`. Both
+are noncomputable: independent query rows are chosen by classical choice. No assumption of
+realizability is used to choose rows or candidates. When the oracle supplies exact sign sums, the
+resulting rational entries are the exact natural counts, so positive entries characterize all
+realized sign conditions.
 
 The root specialization uses Tarski queries and counts distinct roots with arbitrary
 multiplicities. A zero root polynomial gives an empty sample, not its infinite zero set.
@@ -29,10 +34,10 @@ multiplicities. A zero root polynomial gives an empty sample, not its infinite z
 ## References
 
 C. Cordwell, Y. K. Tan, A. Platzer,
-[*A Verified Decision Procedure for Univariate Real Arithmetic with the BKR Algorithm*]
+\[_A Verified Decision Procedure for Univariate Real Arithmetic with the BKR Algorithm_\]
 (https://doi.org/10.4230/LIPIcs.ITP.2021.14), ITP 2021, for recursive query adaptation.
 S. Basu, R. Pollack, M.-F. Roy,
-[*Algorithms in Real Algebraic Geometry*, second edition]
+\[_Algorithms in Real Algebraic Geometry_, second edition\]
 (https://doi.org/10.1007/3-540-33099-2), Chapter 10.
 -/
 
@@ -78,7 +83,7 @@ variable {R : Type*} [CommSemiring R]
 open scoped Classical in
 /-- Recover candidate extension counts from adapted polynomial queries, with zero for
 words whose tail has no positive old count. Correctness requires an exact sign-sum oracle
-and a correct old table, as stated in `refineCounts_eq_signCount`. -/
+and a correct old table, as stated in {forward}`refineCounts_eq_signCount`. -/
 noncomputable def refineCounts (query : R[X] → ℚ) (Q : Fin n → R[X]) (q : R[X])
     (c : (Fin n → SignType) → ℚ) (σ : Fin (n + 1) → SignType) : ℚ :=
   if h : 0 < c (Fin.tail σ) then

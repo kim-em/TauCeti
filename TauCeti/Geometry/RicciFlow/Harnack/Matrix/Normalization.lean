@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.RicciFlow.Harnack.Matrix.Positivity
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 
+set_option doc.verso true
+
 /-!
 # Normalized Hamilton test directions
 
@@ -16,7 +18,7 @@ and vector coefficients suffices to test positivity of the full Hamilton block.
 
 ## References
 
-* B. Chow et al., *The Ricci Flow: Techniques and Applications, Part II*, §15.4.5.
+* B. Chow et al., _The Ricci Flow: Techniques and Applications, Part II_, §15.4.5.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/
@@ -29,9 +31,9 @@ namespace TauCeti.RicciFlow.Harnack
 
 variable {I : Type*} [Fintype I]
 
-/-- If `R` has pair symmetry and first-pair skew symmetry, `P` is skew in its first two slots,
-and `M` is symmetric, nonnegativity on unit skew directions implies positive semidefiniteness
-of the full Hamilton block. -/
+/-- If {lean}`R` has pair symmetry and first-pair skew symmetry, {lean}`P` is skew in its first two
+slots, and {lean}`M` is symmetric, nonnegativity on unit skew directions implies positive
+semidefiniteness of the full Hamilton block. -/
 theorem hamiltonBlock_posSemidef_of_unit_skew_quadratic_nonneg
     (R : I → I → I → I → ℝ) (P : I → I → I → ℝ) (M : I → I → ℝ)
     (hR : ∀ a b c d, R a b c d = R c d a b)

@@ -10,19 +10,25 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvatu
 import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Sublevel
 import TauCeti.Geometry.RicciFlow.Soliton.Regularity
 import TauCeti.Geometry.RicciFlow.Soliton.Surface.PotentialVolume
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rigidity of compact gradient shrinking surfaces
 
-For a compact preconnected boundaryless gradient Ricci soliton surface with a `C²`
-potential and positive shrinking rate `ρ`, the following results give the compact
+For a compact preconnected boundaryless gradient Ricci soliton surface with a $`C^2`
+potential and positive shrinking rate $`\rho`, the following results give the compact
 rigidity step in the classification of two-dimensional shrinkers.
 
 ## Main results
 
-* `exists_const_potential_of_compact_surface_soliton` proves that the soliton potential is constant.
-* `scalarCurvature_eq_two_mul_of_compact_surface_soliton` gives scalar curvature `2 * ρ`.
-* `hasSectionalCurvatureAt_of_compact_surface_soliton` gives sectional curvature `ρ` at every point.
+* {forward (full := TauCeti.Manifold.exists_const_potential_of_compact_surface_soliton)}`exists_const_potential_of_compact_surface_soliton`
+  proves that the soliton potential is constant.
+* {forward (full := TauCeti.Manifold.scalarCurvature_eq_two_mul_of_compact_surface_soliton)}`scalarCurvature_eq_two_mul_of_compact_surface_soliton`
+  gives scalar curvature $`2 \cdot \rho`.
+* {forward (full := TauCeti.Manifold.hasSectionalCurvatureAt_of_compact_surface_soliton)}`hasSectionalCurvatureAt_of_compact_surface_soliton`
+  gives sectional curvature $`\rho` at every point.
 
 ## Proof sketch
 
@@ -34,7 +40,7 @@ inequality at distinct critical levels.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Corollary 9.50.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Corollary 9.50.
 * [LeanEval submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture)
 -/

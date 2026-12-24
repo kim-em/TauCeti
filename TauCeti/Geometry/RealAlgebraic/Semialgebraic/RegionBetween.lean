@@ -9,6 +9,8 @@ public import TauCeti.Geometry.RealAlgebraic.Semialgebraic.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 
+set_option doc.verso true
+
 /-!
 # Semialgebraic band interpolation constraints
 

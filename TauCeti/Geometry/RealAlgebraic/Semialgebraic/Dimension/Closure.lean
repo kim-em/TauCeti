@@ -7,34 +7,39 @@ module
 
 public import TauCeti.Geometry.RealAlgebraic.Semialgebraic.Dimension.Projection
 import TauCeti.Geometry.RealAlgebraic.Semialgebraic.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dimension of the closure of a semialgebraic set
 
 The closure of a semialgebraic set has the same dimension as the set
-(`TauCeti.IsSemialgebraic.semialgebraicDim_closure`).
+({forward}`TauCeti.IsSemialgebraic.semialgebraicDim_closure`).
 
-The top-dimensional case is that a semialgebraic subset of `ℝ ^ n` with empty interior is nowhere
-dense (`TauCeti.IsSemialgebraic.isNowhereDense_iff`), which fails for arbitrary sets, as the
-rationals in `ℝ` show. The general case reduces to it through the characterization of dimension
-by coordinate projections. If the closure of `s` has dimension `d`, some projection onto `d`
-coordinates maps it onto a set with nonempty interior. That image lies in the closure of the
-projection of `s`, which is semialgebraic, so the projection of `s` itself has nonempty interior
-and `s` has dimension at least `d`.
+The top-dimensional case is that a semialgebraic subset of $`\mathbb{R}^n` with empty interior is
+nowhere dense ({name}`TauCeti.IsSemialgebraic.isNowhereDense_iff`), which fails for arbitrary sets,
+as the rationals in $`\mathbb{R}` show. The general case reduces to it through the characterization
+of dimension by coordinate projections. If the closure of $`s` has dimension $`d`, some projection
+onto $`d` coordinates maps it onto a set with nonempty interior. That image lies in the closure of
+the projection of $`s`, which is semialgebraic, so the projection of $`s` itself has nonempty
+interior and $`s` has dimension at least $`d`.
 
-Semialgebraic sets are semianalytic (`TauCeti.IsSemialgebraic.isSemianalytic`), and the same
-statement holds for semianalytic sets (`TauCeti.IsSemianalytic.semialgebraicDim_closure`). That
-proof uses local normal decompositions of semianalytic germs, which are built on the semialgebraic
-dimension theory, so the semialgebraic case is kept here with its direct proof.
+Semialgebraic sets are semianalytic
+({name (scope := "TauCeti.Geometry.RealAnalytic.Semianalytic.Basic")}`TauCeti.IsSemialgebraic.isSemianalytic`),
+and the same statement holds for semianalytic sets
+({name (scope := "TauCeti.Geometry.RealAnalytic.Semianalytic.Dimension")}`TauCeti.IsSemianalytic.semialgebraicDim_closure`).
+That proof uses local normal decompositions of semianalytic germs, which are built on the
+semialgebraic dimension theory, so the semialgebraic case is kept here with its direct proof.
 
 ## Main declarations
 
-* `TauCeti.IsSemialgebraic.semialgebraicDim_closure`: the closure of a semialgebraic set has the
-  same dimension.
+* {forward}`TauCeti.IsSemialgebraic.semialgebraicDim_closure`: the closure of a semialgebraic set
+  has the same dimension.
 
 ## References
 
-* J. Bochnak, M. Coste, M.-F. Roy, *Real Algebraic Geometry*, Ergebnisse der Mathematik und ihrer
+* J. Bochnak, M. Coste, M.-F. Roy, _Real Algebraic Geometry_, Ergebnisse der Mathematik und ihrer
   Grenzgebiete 36, Springer, 1998, Section 2.8.
 -/
 
@@ -46,7 +51,7 @@ namespace TauCeti
 
 variable {n : ℕ} {s : Set (Fin n → ℝ)}
 
-/-- **Dimension of the closure.** The closure of a semialgebraic set has the same dimension as
+/-- *Dimension of the closure.* The closure of a semialgebraic set has the same dimension as
 the set. -/
 @[simp]
 theorem IsSemialgebraic.semialgebraicDim_closure (hs : IsSemialgebraic s) :

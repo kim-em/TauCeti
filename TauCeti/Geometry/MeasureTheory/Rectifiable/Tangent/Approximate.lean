@@ -7,30 +7,35 @@ module
 
 public import TauCeti.Geometry.MeasureTheory.Rectifiable.Tangent.Measurable
 import TauCeti.Geometry.Euclidean.Volume.Measure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Approximate tangent planes of rectifiable sets
 
-A countably `k`-rectifiable set with locally finite normalized Euclidean Hausdorff measure
-has, almost everywhere, a `k`-plane outside whose every cone the set has density zero.
-Together with the density-one theorem in `Rectifiable.Density`, this proves existence of
+A countably $`k`-rectifiable set with locally finite normalized Euclidean Hausdorff measure
+has, almost everywhere, a $`k`-plane outside whose every cone the set has density zero.
+Together with the density-one theorem in the rectifiable density module, this proves existence of
 approximate tangent planes. Their almost-everywhere uniqueness is proved in
-`Rectifiable.Tangent.Uniqueness`; measurability of the plane field is not asserted here.
+the tangent-plane uniqueness module; measurability of the plane field is not asserted here.
 
-The distinction from pointwise tangent cones is important: a rectifiable set can have other
-patches accumulating at a point, so the whole set need not lie in a narrow cone. We use the
-measurable approximate tangent projection field from `Rectifiable.Tangent.Measurable`,
-forgetting the projection data. Its construction uses a countable Borel cover with patchwise
-cone containment and measure differentiation for the part outside each patch.
-No Borel representative of the original set is required.
+The distinction from pointwise tangent cones is important: a rectifiable set can have other patches
+accumulating at a point, so the whole set need not lie in a narrow cone. We use the measurable
+approximate tangent projection field from
+{module}`TauCeti.Geometry.MeasureTheory.Rectifiable.Tangent.Measurable`, forgetting the projection
+data. Its construction uses a countable Borel cover with patchwise cone containment and measure
+differentiation for the part outside each patch. No Borel representative of the original set is
+required.
 
-All densities use `μHE[k]` and the volume of a ball in `EuclideanSpace ℝ (Fin k)`; there is
-no change to raw Hausdorff normalization. The result includes `k = 0`.
+All densities use $`\mu_{\mathrm{HE}}[k]` and the volume of a ball in
+{forward_lean}`EuclideanSpace ℝ (Fin k)`; there is no change to raw Hausdorff normalization. The
+result includes $`k = 0`.
 
 ## References
 
-* L. Simon, *Lectures on Geometric Measure Theory*, §11 (approximate tangents).
-* P. Mattila, *Geometry of Sets and Measures in Euclidean Spaces*, Theorem 15.19.
+* L. Simon, _Lectures on Geometric Measure Theory_, §11 (approximate tangents).
+* P. Mattila, _Geometry of Sets and Measures in Euclidean Spaces_, Theorem 15.19.
 -/
 
 public section
@@ -43,11 +48,11 @@ namespace TauCeti
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   [MeasurableSpace V] [BorelSpace V] {k : ℕ} {E : Set V}
 
-/-- **Existence of approximate tangent planes.** At almost every point of a null-measurable,
-countably `k`-rectifiable set with locally finite `μHE[k]` measure, there is a `k`-plane such
-that the part of the set outside every cone about that plane has `k`-dimensional density
-zero. The density-one theorem supplies the nonzero density required for an approximate
-tangent plane. This theorem does not assert uniqueness of the plane. -/
+/-- *Existence of approximate tangent planes.* At almost every point of a null-measurable, countably
+{lean}`k`-rectifiable set with locally finite $`\mu_{\mathrm{HE}}[k]` measure, there is a
+{lean}`k`-plane such that the part of the set outside every cone about that plane has
+{lean}`k`-dimensional density zero. The density-one theorem supplies the nonzero density required
+for an approximate tangent plane. This theorem does not assert uniqueness of the plane. -/
 theorem CountablyRectifiable.ae_exists_submodule_densityZeroOutsideCones
     (hE : CountablyRectifiable k E) (hEm : NullMeasurableSet E μHE[k])
     [IsLocallyFiniteMeasure (μHE[k].restrict E)] :

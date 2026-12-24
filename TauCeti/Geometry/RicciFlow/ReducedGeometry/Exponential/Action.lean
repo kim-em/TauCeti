@@ -9,17 +9,19 @@ public import TauCeti.Geometry.Manifold.Riemannian.ReducedPhase
 public import TauCeti.Geometry.RicciFlow.ReducedGeometry.Distance
 import TauCeti.Analysis.Calculus.IntervalIntegral.ParametricPrimitive
 
+set_option doc.verso true
+
 /-!
 # Short-time action of the local reduced Euler family
 
 The square-time action of the local reduced Euler family, divided by twice the signed square
 time, extends smoothly across zero. Its value there is the squared initial metric norm of the
-initial parameter `Z`, whose corresponding curve has initial velocity `2Z`. At positive time
+initial parameter $`Z`, whose corresponding curve has initial velocity $`2Z`. At positive time
 the same curves give local competitors for reduced distance.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Chapter 6.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Chapter 6.
 * [LeanEval submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture)
 -/

@@ -18,18 +18,21 @@ import TauCeti.Geometry.Manifold.VectorBundle.NondegenerateMetric.Trace
 import TauCeti.Geometry.RicciFlow.ConnectionVariation
 import TauCeti.Analysis.InnerProductSpace.Trace.Inverse
 import TauCeti.Topology.Algebra.Module.BilinearForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Laplacian evolution under Ricci flow
 
 Contracted Bianchi makes the metric trace of the connection variation vanish
-(`sum_deriv_difference_eq_zero_of_ricciFlow`).
-The Laplacian derivative is then the Laplacian of the function's time derivative
-plus twice the Ricci–Hessian contraction.
+({forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetricFamily.sum_deriv_difference_eq_zero_of_ricciFlow)}`sum_deriv_difference_eq_zero_of_ricciFlow`).
+The Laplacian derivative is then the Laplacian of the function's time derivative plus twice the
+Ricci–Hessian contraction.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Lemma 9.33.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Lemma 9.33.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/
@@ -178,9 +181,9 @@ private theorem hasDerivAt_hessianForm_apply
   let : RiemannianBundle (TangentSpace I : M → Type _) := ⟨(r s).toRiemannianMetric⟩
   exact I.hessianForm_apply (f s) x u v
 
-/-- Under the Ricci-flow equation at `t`, the derivative of the moving Laplacian is
-`Δ(∂ₜ f) + 2 ⟨Ric, Hess f⟩`. The contraction is expressed in any orthonormal basis
-for the metric at `t`. -/
+/-- Under the Ricci-flow equation at {lean}`t`, the derivative of the moving Laplacian is
+$`\Delta(\partial_t f) + 2 \langle \operatorname{Ric}, \operatorname{Hess} f \rangle`. The
+contraction is expressed in any orthonormal basis for the metric at {lean}`t`. -/
 theorem hasDerivAt_laplaceBeltrami_of_ricciFlow
     (hcov : ∀ᶠ s in 𝓝 t, (g.metric s).IsLeviCivitaConnection (cov s))
     (hflow : ∀ (y : M) (u v : TangentSpace I y),

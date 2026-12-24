@@ -10,10 +10,12 @@ public import TauCeti.Algebra.Lie.Graded.Orthogonal
 public import TauCeti.Geometry.ScatteringDiagram.KS.Space
 public import TauCeti.Geometry.Convex.PolyhedralComplex.Basic
 
+set_option doc.verso true
+
 /-!
 # Finite Kontsevich–Soibelman complexes
 
-At order `k` a KS complex is a finite rational conical complex in the real dual of a degree
+At order $`k` a KS complex is a finite rational conical complex in the real dual of a degree
 lattice. Each wall has a coorienting positive degree whose evaluation vanishes on the wall and a
 BCH label. The logarithm of the label lies in the sum of the retained homogeneous pieces whose
 degrees annihilate the entire wall.
@@ -23,12 +25,17 @@ the labels.
 
 ## References
 
-* T. Bridgeland, *Scattering diagrams, Hall algebras and stability conditions*, §2,
+* T. Bridgeland, _Scattering diagrams, Hall algebras and stability conditions_, §2,
   [arXiv:1603.00416v4](https://arxiv.org/abs/1603.00416v4).
-* Adapted from `Mei/Geometry/ScatteringDiagram/KS/{Basic,Orthogonal}.lean` in
-  [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-  `b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0).
-  Original copyright (c) 2026 Mei contributors. Original author: Codex.
+* Adapted from
+  [Mei/Geometry/ScatteringDiagram/KS/Basic.lean](https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/ScatteringDiagram/KS/Basic.lean)
+  and
+  [Mei/Geometry/ScatteringDiagram/KS/Orthogonal.lean](https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/ScatteringDiagram/KS/Orthogonal.lean)
+  in [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
+  [b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0). Original copyright (c) 2026
+  Mei contributors. Original author: Codex.
+
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section
@@ -49,21 +56,22 @@ variable {N V R L : Type*} [AddCommGroup N] [DecidableEq N]
 
 namespace KSSpace
 
-/-- Labels supported on `S` at order `k` are exponentials of elements of the truncated Lie
-algebra orthogonal to the characters in `S`. The BCH multiplication uses rational scalars, so
-the orthogonal Lie subalgebra is viewed as a rational Lie subalgebra, the range of its inclusion
+/-- Labels supported on {lean}`S` at order {lean}`k` are exponentials of elements of the truncated
+Lie algebra orthogonal to the characters in {lean}`S`. The BCH multiplication uses rational scalars,
+so the orthogonal Lie subalgebra is viewed as a rational Lie subalgebra, the range of its inclusion
 with restricted scalars. -/
 def labelSubgroup (S : Set V) (k : ℕ) : Subgroup (BCHGroup (d.truncatedLie ℒ k)) :=
   ((orthogonalLieSubalgebra (d.truncatedGrading ℒ k) (s.evaluation '' S)).incl.restrictScalars
     ℚ).range.bchSubgroup
 
-/-- A label on `S` is a group element whose logarithm is orthogonal to the characters in `S`. -/
+/-- A label on {lean}`S` is a group element whose logarithm is orthogonal to the characters in
+{lean}`S`. -/
 theorem mem_labelSubgroup_iff_log_mem {S : Set V} {k : ℕ} {a : BCHGroup (d.truncatedLie ℒ k)} :
     a ∈ s.labelSubgroup d ℒ S k ↔
       BCHGroup.log a ∈ orthogonalLieSubalgebra (d.truncatedGrading ℒ k) (s.evaluation '' S) := by
   simp [labelSubgroup]
 
-/-- The order-`k` logarithm of a label has zero component at every degree detected by
+/-- The order-{lean}`k` logarithm of a label has zero component at every degree detected by
 an evaluation on its support. -/
 @[simp]
 theorem mem_labelSubgroup_iff {S : Set V} {k : ℕ} {a : BCHGroup (d.truncatedLie ℒ k)} :
@@ -88,7 +96,8 @@ theorem mem_labelSubgroup_iff_exists {S : Set V} {k : ℕ} {a : BCHGroup (d.trun
   rw [mem_labelSubgroup_iff_log_mem, ← d.map_mkQ_orthogonalLieSubalgebra ℒ (s.evaluation '' S) k,
     LieSubalgebra.mem_map]
 
-/-- The BCH transition maps each order-`l` label subgroup onto its order-`k` counterpart. -/
+/-- The BCH transition maps each order-{lean}`l` label subgroup onto its order-{lean}`k`
+counterpart. -/
 @[simp]
 theorem map_labelSubgroup (S : Set V) {k l : ℕ} (hkl : k ≤ l) :
     (s.labelSubgroup d ℒ S l).map (BCHGroup.truncationMap d ℒ hkl) =
@@ -101,7 +110,8 @@ theorem map_labelSubgroup (S : Set V) {k l : ℕ} (hkl : k ≤ l) :
 
 end KSSpace
 
-/-- The order-`k` KS labels and coorientations on a finite rational conical complex `C`. -/
+/-- The order-{lean}`k` KS labels and coorientations on a finite rational conical complex {lean}`C`.
+-/
 @[ext]
 structure KSComplex (C : FinitePolyhedralComplex h) (k : ℕ) where
   /-- All cells are cones with apex zero. -/
@@ -110,7 +120,7 @@ structure KSComplex (C : FinitePolyhedralComplex h) (k : ℕ) where
   degree : C.walls → {n : N // n ∈ d.monoid ∧ n ≠ 0}
   /-- Each wall is contained in the hyperplane of its coorienting degree. -/
   normal_eq_zero (P : C.walls) (x : V) (hx : x ∈ (P : Set V)) : s.normal (degree P) x = 0
-  /-- The order-`k` BCH label of each wall. -/
+  /-- The order-{lean}`k` BCH label of each wall. -/
   label : C.walls → BCHGroup (d.truncatedLie ℒ k)
   /-- Each label is supported on homogeneous degrees annihilated by every point of the wall. -/
   label_mem (P : C.walls) : label P ∈ s.labelSubgroup d ℒ (P : Set V) k

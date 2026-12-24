@@ -10,35 +10,38 @@ public import TauCeti.Geometry.Manifold.MFDeriv.Chart.Variation
 import TauCeti.Analysis.Calculus.BumpFunction.IntervalIntegral
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.SmoothVariation
 
+set_option doc.verso true
+
 /-!
 # Stationary reduced actions and the intrinsic Euler equation
 
-A `Cⁿ` curve is stationary for the regularized reduced action when the action has derivative zero
-along every actual `Cⁿ` variation with fixed endpoints. When `n ≥ 2`, joint `C¹` regularity of
-the metric and scalar curvature and the contracted Ricci identity along each variation yield the
-weak Euler characterization, including on manifolds with boundary. On a boundaryless manifold
-the all-direction Ricci identity gives the pointwise characterization
-`g(V, D_s α') + 4s Ric(V, α') - 2s² dScal(V) = 0` at every interior time
-`s ∈ uIoo a b` and for every tangent vector `V` at `γ s`.
-The Ricci identity specifies the time derivative of the metric paired with the test direction
-and the curve velocity.
+A $`C^n` curve is stationary for the regularized reduced action when the action has derivative zero
+along every actual $`C^n` variation with fixed endpoints. When $`n \ge 2`, joint $`C^1` regularity
+of the metric and scalar curvature and the contracted Ricci identity along each variation yield the
+weak Euler characterization, including on manifolds with boundary. On a boundaryless manifold the
+all-direction Ricci identity gives the pointwise characterization
+$`g(V, D_s \alpha') + 4s \operatorname{Ric}(V, \alpha') - 2s^2 \, d\operatorname{Scal}(V) = 0` at
+every interior time $`s \in \operatorname{uIoo}(a, b)` and for every tangent vector $`V` at
+$`\gamma s`. The Ricci identity specifies the time derivative of the metric paired with the test
+direction and the curve velocity.
 
 The converse variational argument constructs chart bump variations. Continuity of the pairing
 is obtained from the moving-metric integration-by-parts calculation, so no regularity of an
 unspecified Euler source is assumed. Square-root transport of stationarity to the backward
-action holds for `n ≥ 1` and nonnegative ordered square times, including zero. For `n ≥ 2`,
-joint `C¹` regularity of the metric and scalar curvature gives stationarity of `Cⁿ` minimizers
-among `Cⁿ` curves, including on manifolds with boundary. The intrinsic equation then follows
+action holds for $`n \ge 1` and nonnegative ordered square times, including zero. For $`n \ge 2`,
+joint $`C^1` regularity of the metric and scalar curvature gives stationarity of $`C^n` minimizers
+among $`C^n` curves, including on manifolds with boundary. The intrinsic equation then follows
 on a boundaryless manifold with the all-direction contracted Ricci identity.
 
 The localization by chart bump variations adapts
-`TauCeti.Manifold.IsEnergyCritical.isGeodesicCurveOn`.
+{name (scope := "TauCeti.Geometry.Manifold.Riemannian.Geodesic.FirstVariation")}`TauCeti.Manifold.IsEnergyCritical.isGeodesicCurveOn`.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Lemma 6.4 and equation 6.5.
-* The reduced-action development in `frenzymath/lean-eval-submissions` and
-  `frenzymath/PoincareConjecture`.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Lemma 6.4 and equation 6.5.
+* The reduced-action development in
+  [frenzymath/lean-eval-submissions](https://github.com/frenzymath/lean-eval-submissions) and
+  [frenzymath/PoincareConjecture](https://github.com/frenzymath/PoincareConjecture).
 -/
 
 public section
@@ -57,13 +60,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {γ : ℝ → M} {a b T : ℝ} {n : ℕ∞}
 
 variable (I) in
-/-- A `C^n` curve is stationary for the regularized reduced action when every actual `C^n`
+/-- A $`C^n` curve is stationary for the regularized reduced action when every actual $`C^n`
 variation with fixed endpoints has action derivative zero. Regularity of the central curve is
 included, since a nonsmooth curve may admit no such variations. -/
 structure IsRegularizedReducedActionStationary (n : ℕ∞)
     (g : ℝ → ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
     (T : ℝ) (γ : ℝ → M) (a b : ℝ) : Prop where
-  /-- The central curve is `C^n` along the compact parameter interval. -/
+  /-- The central curve is $`C^n` along the compact parameter interval. -/
   contMDiffAt : ∀ s ∈ uIcc a b, ContMDiffAt 𝓘(ℝ, ℝ) I n γ s
   /-- The derivative of the actual action vanishes along every fixed-endpoint variation. -/
   hasDerivAt : ∀ {F : ℝ → ℝ → M}, F 0 = γ → IsFixedEndpointVariation I n F a b →
@@ -118,7 +121,7 @@ private theorem integral_regularizedReducedEulerCovector_eq_zero_and_continuousO
   · exact continuousOn_regularizedReducedEulerCovector_variationField hF₂.contMDiffAt hg hR hflowF
 
 include hg hR in
-/-- Under joint `C¹` regularity of the metric and scalar curvature and the contracted Ricci
+/-- Under joint $`C^1` regularity of the metric and scalar curvature and the contracted Ricci
 identity in the supplied variation direction, stationarity implies that its weak Euler pairing
 integrates to zero. This applies on manifolds with boundary. -/
 theorem IsRegularizedReducedActionStationary.integral_regularizedReducedEulerCovector_eq_zero
@@ -135,8 +138,8 @@ theorem IsRegularizedReducedActionStationary.integral_regularizedReducedEulerCov
   (integral_regularizedReducedEulerCovector_eq_zero_and_continuousOn hg hR h hn hF0 hF hflowF).1
 
 include hg hR in
-/-- With joint `C¹` regularity and the contracted Ricci identity along each supplied variation,
-a `Cⁿ` curve (`n ≥ 2`) is stationary exactly when all its actual fixed-endpoint variations
+/-- With joint $`C^1` regularity and the contracted Ricci identity along each supplied variation,
+a $`C^n` curve ($`n \ge 2`) is stationary exactly when all its actual fixed-endpoint variations
 have zero weak Euler pairing integral. This applies on manifolds with boundary. -/
 theorem isRegularizedReducedActionStationary_iff_integral_regularizedReducedEulerCovector_eq_zero
     (hn : 2 ≤ n) (hγ : ∀ s ∈ uIcc a b, ContMDiffAt 𝓘(ℝ, ℝ) I n γ s)
@@ -205,8 +208,8 @@ private theorem integral_mul_regularizedReducedEulerCovector_eq_zero
       (hflowF _ hF0)
 
 include hg hR hflow in
-/-- Under joint `C¹` regularity and the all-direction contracted Ricci identity, stationarity
-under `Cⁿ` fixed-endpoint variations (`n ≥ 2`) forces the pointwise intrinsic reduced Euler
+/-- Under joint $`C^1` regularity and the all-direction contracted Ricci identity, stationarity
+under $`C^n` fixed-endpoint variations ($`n \ge 2`) forces the pointwise intrinsic reduced Euler
 equation throughout the interval interior on a boundaryless manifold. -/
 theorem IsRegularizedReducedActionStationary.regularizedReducedEulerCovector_eq_zero
     [I.Boundaryless]
@@ -223,8 +226,8 @@ theorem IsRegularizedReducedActionStationary.regularizedReducedEulerCovector_eq_
     φ.contDiff hφ e
 
 include hg hR in
-/-- Under joint `C¹` regularity and the Ricci identity in each variation direction, a `Cⁿ` curve
-(`n ≥ 2`) satisfying the intrinsic Euler equation is stationary for the regularized reduced
+/-- Under joint $`C^1` regularity and the Ricci identity in each variation direction, a $`C^n` curve
+($`n \ge 2`) satisfying the intrinsic Euler equation is stationary for the regularized reduced
 action. This implication permits manifolds with boundary. -/
 theorem isRegularizedReducedActionStationary_of_regularizedReducedEulerCovector_eq_zero
     (hflowV : ∀ {F : ℝ → ℝ → M}, F 0 = γ → IsFixedEndpointVariation I n F a b →
@@ -251,8 +254,8 @@ theorem isRegularizedReducedActionStationary_of_regularizedReducedEulerCovector_
   simpa only [neg_eq_zero] using hz
 
 include hg hR hflow in
-/-- Under joint `C¹` regularity and the all-direction contracted Ricci identity on a boundaryless
-manifold, a `Cⁿ` curve (`n ≥ 2`) is stationary for the regularized reduced action exactly when
+/-- Under joint $`C^1` regularity and the all-direction contracted Ricci identity on a boundaryless
+manifold, a $`C^n` curve ($`n \ge 2`) is stationary for the regularized reduced action exactly when
 the intrinsic Euler covector vanishes throughout the interval interior. -/
 theorem isRegularizedReducedActionStationary_iff_regularizedReducedEulerCovector_eq_zero
     [I.Boundaryless]
@@ -288,8 +291,8 @@ theorem isRegularizedReducedActionStationary_iff_backwardReducedAction_comp_sqrt
       (h F hF0 hF).congr_of_eventuallyEq (heq F hF).symm⟩
 
 include hg hR hflow in
-/-- Under joint `C¹` regularity and the all-direction contracted Ricci identity, the backward
-action is stationary under `Cⁿ` fixed-endpoint variations of the square-time curve (`n ≥ 2`)
+/-- Under joint $`C^1` regularity and the all-direction contracted Ricci identity, the backward
+action is stationary under $`C^n` fixed-endpoint variations of the square-time curve ($`n \ge 2`)
 exactly when the intrinsic Euler covector vanishes in the interval interior. The manifold is
 boundaryless and the square times are nonnegative and ordered, with zero allowed. -/
 theorem backwardReducedAction_comp_sqrt_stationary_iff_regularizedReducedEulerCovector_eq_zero
@@ -385,9 +388,9 @@ private theorem isRegularizedReducedActionStationary_of_minimizing_fin
   exact hderiv.congr_deriv (hlocal.hasDerivAt_eq_zero hderiv)
 
 include hg hR in
-/-- Under joint `C¹` regularity of the metric and scalar curvature, a `Cⁿ` minimizer (`n ≥ 2`)
-of the regularized reduced action among `Cⁿ` curves with its endpoints is stationary. This
-applies on manifolds with boundary and for `n = ∞`. -/
+/-- Under joint $`C^1` regularity of the metric and scalar curvature, a $`C^n` minimizer
+($`n \ge 2`) of the regularized reduced action among $`C^n` curves with its endpoints is stationary.
+This applies on manifolds with boundary and for $`n = \infty`. -/
 theorem isRegularizedReducedActionStationary_of_minimizing
     (hn : 2 ≤ n) (hγ : ∀ s ∈ uIcc a b, ContMDiffAt 𝓘(ℝ, ℝ) I n γ s)
     (hmin : ∀ α : ℝ → M,
@@ -411,8 +414,9 @@ theorem isRegularizedReducedActionStationary_of_minimizing
       (by exact_mod_cast hn) hγ hmin
 
 include hg hR hflow in
-/-- Under joint `C¹` regularity and the all-direction contracted Ricci identity, a `Cⁿ` minimizer
-on a boundaryless manifold satisfies the intrinsic reduced Euler equation in the interior. -/
+/-- Under joint $`C^1` regularity and the all-direction contracted Ricci identity, a $`C^n`
+minimizer on a boundaryless manifold satisfies the intrinsic reduced Euler equation in the interior.
+-/
 theorem regularizedReducedEulerCovector_eq_zero_of_minimizing [I.Boundaryless]
     (hn : 2 ≤ n)
     (hγ : ∀ s ∈ uIcc a b, ContMDiffAt 𝓘(ℝ, ℝ) I n γ s)
@@ -424,8 +428,8 @@ theorem regularizedReducedEulerCovector_eq_zero_of_minimizing [I.Boundaryless]
     |>.regularizedReducedEulerCovector_eq_zero hg hR hflow hn
 
 include hg hR in
-/-- Under joint `C¹` regularity of the metric and scalar curvature, a `Cⁿ` minimizer (`n ≥ 2`)
-of the backward action among square-time competitors is stationary for the regularized
+/-- Under joint $`C^1` regularity of the metric and scalar curvature, a $`C^n` minimizer
+($`n \ge 2`) of the backward action among square-time competitors is stationary for the regularized
 action. This applies on manifolds with boundary and at initial square time zero. -/
 theorem isRegularizedReducedActionStationary_of_minimizing_backwardReducedAction_comp_sqrt
     (ha : 0 ≤ a) (hab : a ≤ b) (hn : 2 ≤ n)
@@ -448,7 +452,7 @@ theorem isRegularizedReducedActionStationary_of_minimizing_backwardReducedAction
   exact hmin α hα hαa hαb
 
 include hg hR hflow in
-/-- Under joint `C¹` regularity and the all-direction Ricci identity, a `Cⁿ` minimizer of the
+/-- Under joint $`C^1` regularity and the all-direction Ricci identity, a $`C^n` minimizer of the
 backward action among square-time competitors satisfies the intrinsic Euler equation in the
 interval interior on a boundaryless manifold. Initial square time zero is permitted. -/
 theorem regularizedReducedEulerCovector_eq_zero_of_minimizing_backwardReducedAction_comp_sqrt

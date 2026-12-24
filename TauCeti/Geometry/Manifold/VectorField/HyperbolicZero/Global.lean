@@ -11,53 +11,60 @@ public import TauCeti.Geometry.Manifold.IntegralCurve.GlobalFlow
 public import TauCeti.Geometry.Manifold.VectorField.HyperbolicZero
 import TauCeti.Geometry.Manifold.ExtChartAt
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Slice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Global stable and unstable manifolds at a hyperbolic zero of a vector field
 
-Let `V` be a complete `C^n` vector field, `n ≥ 1`, on a Hausdorff `C^n` manifold `M` with a
-boundaryless model on a finite-dimensional real space `E`, and let `x` be a hyperbolic zero of `V`:
-the chart derivative `A` of `V` at `x` admits an exponential dichotomy with projection `P`. Write
-`Φ` for the flow of `V` (`TauCeti.globalFlow`) and `φ` for the extended chart at `x`. The local
-stable manifold at `x` is the image of a graph slice `ψ z = φ.symm (φ x + (z + g z))` over a ball
-in the stable subspace `range P` of `A`
-(`ContinuousLinearMap.exists_localStableGraph_of_contMDiffAt`). This file passes from it to the
-global stable set `Flow.stableSet Φ x`, the points whose trajectories tend to `x`.
+Let $`V` be a complete $`C^n` vector field, $`n \ge 1`, on a Hausdorff $`C^n` manifold $`M` with a
+boundaryless model on a finite-dimensional real space $`E`, and let $`x` be a hyperbolic zero of
+$`V`: the chart derivative $`A` of $`V` at $`x` admits an exponential dichotomy with projection
+$`P`. Write $`\Phi` for the flow of $`V` ({name}`TauCeti.globalFlow`) and $`\varphi` for the
+extended chart at $`x`. The local stable manifold at $`x` is the image of a graph slice
+$`\psi(z) = \varphi^{-1}(\varphi(x) + (z + g(z)))` over a ball in the stable subspace
+$`\operatorname{range} P` of $`A`
+({name}`ContinuousLinearMap.exists_localStableGraph_of_contMDiffAt`). This file passes from it to
+the global stable set $`\operatorname{stableSet}(\Phi, x)`, the points whose trajectories tend to
+$`x`.
 
-**Local to global.** Every point of the local stable manifold has a forward integral curve
-staying near `x`, which by uniqueness of integral curves is its trajectory, so it lies in the
-stable set. Conversely, a trajectory tending to `x` eventually stays in any given neighbourhood
-of `x`, and a point whose forward trajectory stays in a small enough chart ball around `x` lies on
-the local stable manifold. So the stable set is the union, over all times `t`, of the images
-`Φ t (ψ (ball 0 ρ))` of the open ball of radius `ρ` in `range P`
-(`Flow.stableSet_eq_iUnion_image_of_subset`).
+*Local to global.* Every point of the local stable manifold has a forward integral curve staying
+near $`x`, which by uniqueness of integral curves is its trajectory, so it lies in the stable set.
+Conversely, a trajectory tending to $`x` eventually stays in any given neighbourhood of $`x`, and a
+point whose forward trajectory stays in a small enough chart ball around $`x` lies on the local
+stable manifold. So the stable set is the union, over all times $`t`, of the images
+$`\Phi(t, \psi(\operatorname{ball}(0, \rho)))` of the open ball of radius $`\rho` in
+$`\operatorname{range} P` ({name}`Flow.stableSet_eq_iUnion_image_of_subset`).
 
-**The pieces.** Each piece `z ↦ Φ t (ψ z)` is a `C^n` immersion at every point of the closed ball
-of radius `ρ` in `range P`: the slice `ψ` is an immersion there
-(`TauCeti.isDiffImmersionAt_extChartAt_symm_add_add`), and the time map `Φ t` is a
-diffeomorphism. Restricted to the closed ball, which is compact, each piece is a closed
-embedding, since it is injective and `M` is Hausdorff. At `0`, the piece `ψ` passes through `x`
-with derivative the inclusion of `range P`, so the stable set is tangent at `x` to the stable
-subspace. The unstable statements are the same, for backward time and `range (1 - P)`.
+*The pieces.* Each piece $`z \mapsto \Phi(t, \psi(z))` is a $`C^n` immersion at every point of the
+closed ball of radius $`\rho` in $`\operatorname{range} P`: the slice $`\psi` is an immersion there
+({name}`TauCeti.isDiffImmersionAt_extChartAt_symm_add_add`), and the time map $`\Phi t` is a
+diffeomorphism. Restricted to the closed ball, which is compact, each piece is a closed embedding,
+since it is injective and $`M` is Hausdorff. At $`0`, the piece $`\psi` passes through $`x` with
+derivative the inclusion of $`\operatorname{range} P`, so the stable set is tangent at $`x` to the
+stable subspace. The unstable statements are the same, for backward time and
+$`\operatorname{range}(1 - P)`.
 
 So the global stable set is covered by injectively immersed open balls of dimension
-`dim (range P)`, the images of one of them under the time maps, each with compact embedded closure
-pieces. No Lyapunov function is assumed, so the global stable set is not claimed to be embedded.
+$`\dim(\operatorname{range} P)`, the images of one of them under the time maps, each with compact
+embedded closure pieces. No Lyapunov function is assumed, so the global stable set is not claimed to
+be embedded.
 
 ## Main results
 
-* `ContinuousLinearMap.exists_stableSet_globalFlow_eq_iUnion_image`: the global stable set at a
-  hyperbolic zero is the union of the images under the time maps of the flow of one injectively
-  immersed `C^n` ball in the stable subspace, tangent at `x` to that subspace.
-* `ContinuousLinearMap.exists_unstableSet_globalFlow_eq_iUnion_image`: the same for the global
-  unstable set and the unstable subspace.
+* {forward}`ContinuousLinearMap.exists_stableSet_globalFlow_eq_iUnion_image`: the global stable set
+  at a hyperbolic zero is the union of the images under the time maps of the flow of one injectively
+  immersed $`C^n` ball in the stable subspace, tangent at $`x` to that subspace.
+* {forward}`ContinuousLinearMap.exists_unstableSet_globalFlow_eq_iUnion_image`: the same for the
+  global unstable set and the unstable subspace.
 
 ## References
 
-* C. Chicone, *Ordinary Differential Equations with Applications*, second edition, Springer,
+* C. Chicone, _Ordinary Differential Equations with Applications_, second edition, Springer,
   2006, §4.3 (the stable-manifold theorem at a hyperbolic rest point and its globalization along
   the flow).
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   §2.1 (stable and unstable manifolds of a critical point on a manifold).
 -/
 
@@ -76,9 +83,10 @@ section Chart
 
 variable {x : M}
 
-/-- If the closed ball of radius `r` about `φ x` lies in the chart target, then every point of the
-image under `φ.symm` of the closed ball of radius `min r (ρ / (2 (‖Q‖ + 1)))` about `φ x` has
-`Q`-coordinate `Q (φ p - φ x)` of norm less than `ρ`. -/
+/-- If the closed ball of radius {lean}`r` about $`\varphi x` lies in the chart target, then every
+point of the image under $`\varphi^{-1}` of the closed ball of radius
+$`\min r (\rho / (2 (\|Q\| + 1)))` about $`\varphi x` has {lean}`Q`-coordinate
+$`Q(\varphi(p) - \varphi(x))` of norm less than {lean}`ρ`. -/
 private theorem norm_apply_extChartAt_sub_lt {Q : E →L[ℝ] E} {r ρ : ℝ} (hρ : 0 < ρ)
     (hrt : closedBall (extChartAt I x x) r ⊆ (extChartAt I x).target) {p : M}
     (hp : p ∈ (extChartAt I x).symm ''
@@ -94,11 +102,12 @@ private theorem norm_apply_extChartAt_sub_lt {Q : E →L[ℝ] E} {r ρ : ℝ} (h
         rw [mul_div_assoc', div_lt_iff₀ (by positivity)]
         nlinarith [norm_nonneg Q]
 
-/-- **Local manifold inside a global set.** Suppose that the points `p` with an integral curve of
-`V` on `S` staying in `φ.symm '' closedBall (φ x) r`, truncated by `‖Q (φ p - φ x)‖ ≤ ρ`, are the
-graph slice `z ↦ φ.symm (φ x + (z + g z))` over `range Q ∩ closedBall 0 ρ`, and that the time-zero
-point of every such curve lies in `T`. Then the slice maps the open ball of radius `ρ` in the range
-of `Q` into `T`. -/
+/-- *Local manifold inside a global set.* Suppose that the points $`p` with an integral curve of
+{lean}`V` on {lean}`S` staying in $`\varphi^{-1}(\operatorname{closedBall}(\varphi(x), r))`,
+truncated by $`\|Q (\varphi p - \varphi x)\| \le \rho`, are the graph slice
+$`z \mapsto \varphi^{-1}(\varphi(x) + (z + g(z)))` over {lean}`range Q ∩ closedBall 0 ρ`, and that
+the time-zero point of every such curve lies in {lean}`T`. Then the slice maps the open ball of
+radius {lean}`ρ` in the range of {lean}`Q` into {lean}`T`. -/
 private theorem image_ball_subset_of_setOf_eq_image {V : (x : M) → TangentSpace I x}
     {S : Set ℝ} {Q : E →L[ℝ] E} {g : E → E} {r ρ : ℝ} {T : Set M}
     (hset : {p : M | (∃ γ : ℝ → M, IsMIntegralCurveOn γ V S ∧ γ 0 = p ∧
@@ -120,11 +129,12 @@ private theorem image_ball_subset_of_setOf_eq_image {V : (x : M) → TangentSpac
   obtain ⟨⟨γ, hγ, hγ0, hγB⟩, -⟩ := h
   simpa only [hγ0] using hT γ hγ hγB
 
-/-- **Trajectories staying near `x` start on the local manifold.** Under the graph description
-`hset` of `TauCeti.image_ball_subset_of_setOf_eq_image`, with the slice landing in the chart
-target, a point `p = γ 0` with an integral curve `γ` of `V` on `S ∋ 0` staying in the image under
-`φ.symm` of the closed ball of radius `min r (ρ / (2 (‖Q‖ + 1)))` about `φ x` is the image under the
-slice of a point of the open ball of radius `ρ` in the range of `Q`. -/
+/-- *Trajectories staying near {lean}`x` start on the local manifold.* Under the graph description
+{lean}`hset` of {name}`TauCeti.image_ball_subset_of_setOf_eq_image`, with the slice landing in the
+chart target, a point {lean}`p = γ 0` with an integral curve {lean}`γ` of {lean}`V` on $`S \ni 0`
+staying in the image under $`\varphi^{-1}` of the closed ball of radius
+$`\min r (\rho / (2 (\|Q\| + 1)))` about $`\varphi x` is the image under the slice of a point of the
+open ball of radius {lean}`ρ` in the range of {lean}`Q`. -/
 private theorem mem_image_ball_of_setOf_eq_image {V : (x : M) → TangentSpace I x}
     {S : Set ℝ} (hS : (0 : ℝ) ∈ S) {Q : E →L[ℝ] E} (hQ : IsIdempotentElem Q) {g : E → E}
     (hQg : ∀ z, Q (g z) = 0) {r ρ : ℝ} (hρ : 0 < ρ)
@@ -160,8 +170,8 @@ variable [T2Space M] [IsManifold I 1 M] [BoundarylessManifold I M] [CompleteSpac
   {hv : ContMDiff I I.tangent 1 (fun y ↦ (⟨y, V y⟩ : TangentBundle I M))}
   {hc : IsCompleteVectorField V} {x : M} {B : Set M}
 
-/-- A point with a forward integral curve staying in `B` lies in the stable set of `x` when every
-such curve tends to `x`. -/
+/-- A point with a forward integral curve staying in {lean}`B` lies in the stable set of {lean}`x`
+when every such curve tends to {lean}`x`. -/
 private theorem mem_stableSet_globalFlow_of_isMIntegralCurveOn
     (htend : ∀ γ : ℝ → M, IsMIntegralCurveOn γ V (Ici 0) → MapsTo γ (Ici 0) B →
       Tendsto γ atTop (𝓝 x))
@@ -171,8 +181,8 @@ private theorem mem_stableSet_globalFlow_of_isMIntegralCurveOn
   exact (Flow.tendsto_atTop_iff_mem_stableSet_of_eqOn (b := 0) fun s hs ↦ by
     simpa only [sub_zero] using heq hs).1 (htend γ hγ hγB)
 
-/-- A point with a backward integral curve staying in `B` lies in the unstable set of `x` when
-every such curve tends to `x` in backward time. -/
+/-- A point with a backward integral curve staying in {lean}`B` lies in the unstable set of
+{lean}`x` when every such curve tends to {lean}`x` in backward time. -/
 private theorem mem_unstableSet_globalFlow_of_isMIntegralCurveOn
     (htend : ∀ γ : ℝ → M, IsMIntegralCurveOn γ V (Iic 0) → MapsTo γ (Iic 0) B →
       Tendsto γ atBot (𝓝 x))
@@ -186,12 +196,13 @@ section Pieces
 
 variable [FiniteDimensional ℝ E] [I.Boundaryless] {n : ℕ} [IsManifold I n M]
 
-/-- **The flowed graph pieces.** Let `g` be a map valued in the kernel of a projection `Q`, `C^n`
-on the closed ball of radius `ρ`, vanishing with derivative zero at `0`, such that the graph slice
-`ψ z = φ.symm (φ x + (z + g z))` over `range Q ∩ closedBall 0 ρ` lands in the chart target and is
-injective there. Then, for every time `t`, the map `z ↦ Φ t (ψ z)` on the closed ball of radius `ρ`
-in the range of `Q` is a closed embedding and, at every point of that ball, a `C^n` immersion, and
-`ψ` has at `0` the derivative of the inclusion of the range of `Q`. -/
+/-- *The flowed graph pieces.* Let {lean}`g` be a map valued in the kernel of a projection
+{lean}`Q`, $`C^n` on the closed ball of radius {lean}`ρ`, vanishing with derivative zero at $`0`,
+such that the graph slice $`\psi(z) = \varphi^{-1}(\varphi(x) + (z + g(z)))` over
+{lean}`range Q ∩ closedBall 0 ρ` lands in the chart target and is injective there. Then, for every
+time $`t`, the map $`z \mapsto \Phi(t, \psi(z))` on the closed ball of radius {lean}`ρ` in the range
+of {lean}`Q` is a closed embedding and, at every point of that ball, a $`C^n` immersion, and $`\psi`
+has at $`0` the derivative of the inclusion of the range of {lean}`Q`. -/
 private theorem graphPieces (hn : 1 ≤ n)
     (hV : ContMDiff I I.tangent n (fun y ↦ (⟨y, V y⟩ : TangentBundle I M)))
     (hc : IsCompleteVectorField V) {Q : E →L[ℝ] E} (hQ : IsIdempotentElem Q) {ρ : ℝ}
@@ -277,20 +288,20 @@ variable [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] [IsManifold I 1 
 
 include hs hu hα hP hAP hx hA
 
-/-- **Global stable manifold at a hyperbolic zero of a vector field on a manifold.** Let `V` be a
-complete `C^n` vector field, `n ≥ 1`, on a Hausdorff `C^n` manifold with a boundaryless
-finite-dimensional model, vanishing at `x`, and let its chart derivative `A` at `x` have an
-exponential dichotomy with commuting stable projection `P`. Write `Φ` for the flow of `V` and `φ`
-for the extended chart at `x`. There are `ρ > 0` and a map `g` with values in `ker P` and
-`g 0 = 0` such that, for the graph slice `ψ z = φ.symm (φ x + (z + g z))` on the stable subspace
-`range P`:
+/-- *Global stable manifold at a hyperbolic zero of a vector field on a manifold.* Let {lean}`V` be
+a complete $`C^n` vector field, $`n \ge 1`, on a Hausdorff $`C^n` manifold with a boundaryless
+finite-dimensional model, vanishing at {lean}`x`, and let its chart derivative {lean}`A` at
+{lean}`x` have an exponential dichotomy with commuting stable projection {lean}`P`. Write $`\Phi`
+for the flow of {lean}`V` and $`\varphi` for the extended chart at {lean}`x`. There are $`\rho > 0`
+and a map $`g` with values in $`\ker P` and $`g(0) = 0` such that, for the graph slice
+$`\psi(z) = \varphi^{-1}(\varphi(x) + (z + g(z)))` on the stable subspace {lean}`range P`:
 
-* the stable set of `x` is the union over all times `t` of the images of the open ball of radius
-  `ρ` in `range P` under `z ↦ Φ t (ψ z)`;
-* for every `t`, the map `z ↦ Φ t (ψ z)` restricted to the closed ball of radius `ρ` is a closed
-  embedding, and it is a `C^n` immersion at every point of that ball;
-* `ψ` has at `0` the derivative of the inclusion of `range P`, so the stable set is tangent at
-  `x = ψ 0` to the stable subspace. -/
+* the stable set of {lean}`x` is the union over all times $`t` of the images of the open ball of
+  radius $`\rho` in {lean}`range P` under $`z \mapsto \Phi(t, \psi(z))`;
+* for every $`t`, the map $`z \mapsto \Phi(t, \psi(z))` restricted to the closed ball of radius
+  $`\rho` is a closed embedding, and it is a $`C^n` immersion at every point of that ball;
+* $`\psi` has at $`0` the derivative of the inclusion of {lean}`range P`, so the stable set is
+  tangent at $`x = \psi 0` to the stable subspace. -/
 theorem exists_stableSet_globalFlow_eq_iUnion_image :
     ∃ ρ > 0, ∃ g : E → E, g 0 = 0 ∧ (∀ z, P (g z) = 0) ∧
       Flow.stableSet (TauCeti.globalFlow V (hV.of_le (by exact_mod_cast hn)) hc) x =
@@ -329,17 +340,18 @@ theorem exists_stableSet_globalFlow_eq_iUnion_image :
       (Flow.map_zero_apply _ _) fun t ht ↦ hp t ht]
   simp only [image_image]
 
-/-- **Global unstable manifold at a hyperbolic zero of a vector field on a manifold.** Under the
-hypotheses of `ContinuousLinearMap.exists_stableSet_globalFlow_eq_iUnion_image`, there are `ρ > 0`
-and a map `g` with values in `range P` and `g 0 = 0` such that, for the graph slice
-`ψ z = φ.symm (φ x + (z + g z))` on the unstable subspace `range (1 - P)`:
+/-- *Global unstable manifold at a hyperbolic zero of a vector field on a manifold.* Under the
+hypotheses of {name}`ContinuousLinearMap.exists_stableSet_globalFlow_eq_iUnion_image`, there are
+$`\rho > 0` and a map $`g` with values in {lean}`range P` and $`g(0) = 0` such that, for the graph
+slice $`\psi(z) = \varphi^{-1}(\varphi(x) + (z + g(z)))` on the unstable subspace
+$`\operatorname{range}(1 - P)`:
 
-* the unstable set of `x` is the union over all times `t` of the images of the open ball of radius
-  `ρ` in `range (1 - P)` under `z ↦ Φ t (ψ z)`;
-* for every `t`, the map `z ↦ Φ t (ψ z)` restricted to the closed ball of radius `ρ` is a closed
-  embedding, and it is a `C^n` immersion at every point of that ball;
-* `ψ` has at `0` the derivative of the inclusion of `range (1 - P)`, so the unstable set is
-  tangent at `x = ψ 0` to the unstable subspace. -/
+* the unstable set of {lean}`x` is the union over all times $`t` of the images of the open ball of
+  radius $`\rho` in $`\operatorname{range}(1 - P)` under $`z \mapsto \Phi(t, \psi(z))`;
+* for every $`t`, the map $`z \mapsto \Phi(t, \psi(z))` restricted to the closed ball of radius
+  $`\rho` is a closed embedding, and it is a $`C^n` immersion at every point of that ball;
+* $`\psi` has at $`0` the derivative of the inclusion of $`\operatorname{range}(1 - P)`, so the
+  unstable set is tangent at $`x = \psi 0` to the unstable subspace. -/
 theorem exists_unstableSet_globalFlow_eq_iUnion_image :
     ∃ ρ > 0, ∃ g : E → E, g 0 = 0 ∧ (∀ z, (ContinuousLinearMap.id ℝ E - P) (g z) = 0) ∧
       Flow.unstableSet (TauCeti.globalFlow V (hV.of_le (by exact_mod_cast hn)) hc) x =

@@ -13,6 +13,8 @@ public import TauCeti.AlgebraicTopology.UniversalCover.Circle.NotSimplyConnected
 import TauCeti.AlgebraicTopology.Sphere.SimplyConnected
 import TauCeti.Geometry.Sphere.Connected
 
+set_option doc.verso true
+
 /-!
 # Classification of simply connected surgery factors
 
@@ -23,7 +25,7 @@ the bundles and makes every quotient projection a diffeomorphism.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Corollary 15.4.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Corollary 15.4.
 * [LeanEval submissions](https://github.com/frenzymath/lean-eval-submissions).
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture).
 -/

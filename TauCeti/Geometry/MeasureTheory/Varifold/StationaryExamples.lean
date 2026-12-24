@@ -11,40 +11,47 @@ import TauCeti.MeasureTheory.Constructions.BorelSpace.Basic
 import TauCeti.MeasureTheory.Measure.Subtype
 import TauCeti.Topology.Algebra.Module.Trace
 import TauCeti.Topology.Maps.Proper.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stationary varifolds: planes and constant plane fields
 
-Let `E` be a finite-dimensional real inner product space. This file checks that a family of
-`k`-varifolds carried by affine planes have vanishing first variation
-`δV(X) = ∫ tr (P ∘ DX(x)) dV(x, P)` (`Euclidean.firstVariation`), that is, are stationary.
+Let $`E` be a finite-dimensional real inner product space. This file checks that a family of
+$`k`-varifolds carried by affine planes have vanishing first variation
+$`\delta V(X) = \int \operatorname{tr}(P \circ DX(x)) \, dV(x, P)`
+({name}`Euclidean.firstVariation`), that is, are stationary.
 
-For a subspace `S`, `a ∈ E`, an additive Haar measure `ν` on `S`, an open `W ⊆ E` and a fixed
-plane `P ∈ G(E, k)` contained in `S`, let `ρ` be the image of `ν` under `s ↦ a + s`. The varifold
-`ρ⌞W ⊗ δ_P`, the image of `ρ` on `W` under `x ↦ (x, P)`, is stationary
-(`Euclidean.firstVariation_map_affinePlane_eq_zero`). Since `X` vanishes off `W`, its first
-variation is `∫_S tr (P ∘ DX(a + s)) dν(s) = ∫_S tr (Dg(s)) dν(s) = 0`, with
-`g = P ∘ X ∘ (a + ·) : S → S` compactly supported, by the cyclicity of the trace.
+For a subspace $`S`, $`a \in E`, an additive Haar measure $`\nu` on $`S`, an open $`W \subseteq E`
+and a fixed plane $`P \in G(E, k)` contained in $`S`, let $`\rho` be the image of $`\nu` under
+$`s \mapsto a + s`. The varifold $`\rho \llcorner W \otimes \delta_P`, the image of $`\rho` on $`W`
+under $`x \mapsto (x, P)`, is stationary
+({forward}`Euclidean.firstVariation_map_affinePlane_eq_zero`). Since $`X` vanishes off $`W`, its
+first variation is
+$`\int_S \operatorname{tr}(P \circ DX(a + s)) \, d\nu(s) = \int_S \operatorname{tr}(Dg(s)) \, d\nu(s) = 0`,
+with $`g = P \circ X \circ (a + \cdot) : S \to S` compactly supported, by the cyclicity of the
+trace.
 
-* *An affine plane.* For `P = P_S`, the orthogonal projection onto a `k`-dimensional `S`, this is
-  the varifold of the affine plane `a + S` in `W` with constant multiplicity. Multiplicity one is
-  `ν = volume`; for `k = 1` this is the varifold of a line.
-* *A measure with a constant plane field.* For `S = E`, `ρ` is any additive Haar measure `μ` on
-  `E`, and `μ⌞W ⊗ δ_P` is stationary for every plane `P`
-  (`Euclidean.firstVariation_map_prodMk_right_eq_zero`). For `k = dim E` the only plane is `E`,
-  and this is the volume of `W`; for `E = ℝ²` and `k = 1` it is Lebesgue measure lifted with a
-  constant line.
+* _An affine plane._ For $`P = P_S`, the orthogonal projection onto a $`k`-dimensional $`S`, this is
+  the varifold of the affine plane $`a + S` in $`W` with constant multiplicity. Multiplicity one is
+  $`\nu = \operatorname{volume}`; for $`k = 1` this is the varifold of a line.
+* _A measure with a constant plane field._ For $`S = E`, $`\rho` is any additive Haar measure $`\mu`
+  on $`E`, and $`\mu \llcorner W \otimes \delta_P` is stationary for every plane $`P`
+  ({forward}`Euclidean.firstVariation_map_prodMk_right_eq_zero`). For $`k = \dim E` the only plane
+  is $`E`, and this is the volume of $`W`; for $`E = \mathbb{R}^2` and $`k = 1` it is Lebesgue
+  measure lifted with a constant line.
 
 ## Main results
 
-* `Euclidean.firstVariation_map_affinePlane_eq_zero`: a Haar measure on an affine plane, with a
-  constant plane field contained in it, is stationary.
-* `Euclidean.firstVariation_map_prodMk_right_eq_zero`: a Haar measure with a constant plane field
-  is stationary.
+* {forward}`Euclidean.firstVariation_map_affinePlane_eq_zero`: a Haar measure on an affine plane,
+  with a constant plane field contained in it, is stationary.
+* {forward}`Euclidean.firstVariation_map_prodMk_right_eq_zero`: a Haar measure with a constant plane
+  field is stationary.
 
 ## References
 
-* L. Simon, *Lectures on Geometric Measure Theory*, §39.
+* L. Simon, _Lectures on Geometric Measure Theory_, §39.
 -/
 
 public section
@@ -60,8 +67,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E] {k : ℕ}
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- The tangential divergence along a map `P` with range in `S` is the trace on `S` of the
-derivative of `g = P ∘ X ∘ (a + ·) : S → S`. -/
+/-- The tangential divergence along a map {lean}`P` with range in {lean}`S` is the trace on
+{lean}`S` of the derivative of $`g = P \circ X \circ (a + \cdot) : S \to S`. -/
 private theorem tangentialDivergence_eq_traceCLM_fderiv (S : Submodule ℝ E) {P : E →L[ℝ] E}
     (hP : ∀ x, P x ∈ S) {X : E → E} (hX : Differentiable ℝ X) (a : E) (s : S) :
     tangentialDivergence X (a + s) P = TauCeti.traceCLM ℝ S
@@ -75,11 +82,12 @@ private theorem tangentialDivergence_eq_traceCLM_fderiv (S : Submodule ℝ E) {P
   simpa only [Q, ContinuousLinearMap.toLinearMap_comp, LinearMap.comp_assoc] using
     (LinearMap.trace_comp_comm' (S.subtypeL : S →ₗ[ℝ] E) (Q ∘L fderiv ℝ X (a + s))).symm
 
-/-- **A plane field tangent to an affine plane is stationary.** For a subspace `S`, `a ∈ E`, an
-additive Haar measure `ν` on `S`, an open set `W` and a plane `P ∈ G(E, k)` contained in `S`, the
-varifold `ρ⌞W ⊗ δ_P`, where `ρ` is the image of `ν` under `s ↦ a + s`, has first variation zero.
-With `P = P_S` and `k = dim S` this is the varifold of the affine plane `a + S` in `W` with
-constant multiplicity; multiplicity one is `ν = volume`. -/
+/-- *A plane field tangent to an affine plane is stationary.* For a subspace {lean}`S`, $`a \in E`,
+an additive Haar measure {lean}`ν` on {lean}`S`, an open set {lean}`W` and a plane $`P \in G(E, k)`
+contained in {lean}`S`, the varifold $`\rho \llcorner W \otimes \delta_P`, where $`\rho` is the
+image of {lean}`ν` under $`s \mapsto a + s`, has first variation zero. With $`P = P_S` and
+$`k = \dim S` this is the varifold of the affine plane $`a + S` in {lean}`W` with constant
+multiplicity; multiplicity one is {lean}`ν = volume`. -/
 theorem firstVariation_map_affinePlane_eq_zero (S : Submodule ℝ E) (a : E) (ν : Measure S)
     [ν.IsAddHaarMeasure] (W : Opens E) (P : grassmannian ℝ E k)
     (hP : ∀ x, (P : E →L[ℝ] E) x ∈ S) :
@@ -109,8 +117,9 @@ theorem firstVariation_map_affinePlane_eq_zero (S : Submodule ℝ E) (a : E) (ν
     |>.integrable_of_hasCompactSupport (hgc.fderiv (𝕜 := ℝ))),
     TauCeti.integral_fderiv_eq_zero_of_hasCompactSupport hgd hgc, map_zero]
 
-/-- **A Haar measure with a constant plane field is stationary.** For an additive Haar measure `μ`,
-an open set `W` and a plane `P ∈ G(E, k)`, the varifold `μ⌞W ⊗ δ_P` has first variation zero. -/
+/-- *A Haar measure with a constant plane field is stationary.* For an additive Haar measure
+{lean}`μ`, an open set {lean}`W` and a plane $`P \in G(E, k)`, the varifold
+$`\mu \llcorner W \otimes \delta_P` has first variation zero. -/
 theorem firstVariation_map_prodMk_right_eq_zero (μ : Measure E) [μ.IsAddHaarMeasure]
     (W : Opens E) (P : grassmannian ℝ E k) :
     firstVariation ((μ.comap ((↑) : W → E)).map fun x => (x, P)) = 0 := by

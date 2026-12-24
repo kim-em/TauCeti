@@ -9,27 +9,36 @@ public import TauCeti.Geometry.RealAlgebraic.SignDetermination.Moments
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.Basic.Sign.Basic
 import TauCeti.LinearAlgebra.Matrix.Determinant.Rectangular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-! # Sign moments of a finite sample of monoid homomorphisms
 
-Let `S` be a finite sample, and let each sample point `a` evaluate a commutative monoid `B`
-of query inputs by a monoid homomorphism `ev a : B →* R` into a linearly ordered commutative
-ring. For a tuple of tests `q : J → B`, the point `a` has the sign word
-`fun j => SignType.sign (ev a (q j))`. Sign is multiplicative, so the sum over the sample of
-the signs of a product `∏ j, q j ^ e j` is a moment of the occurrence counts of these sign
-words (`sum_sign_prod_pow`, `mulVec_occCount_sign`). An invertible square restriction of
-`fullMatrix` to covering columns therefore recovers the counts from the sign sums
-(`inv_fullMatrix_submatrix_mulVec_sign`).
+Let $`S` be a finite sample, and let each sample point $`a` evaluate a commutative monoid $`B` of
+query inputs by a monoid homomorphism $`\operatorname{ev}(a)` from $`B` to $`R` into a linearly
+ordered commutative ring. For a tuple of tests $`q : J \to B`, the point $`a` has the sign word
+$`j \mapsto \operatorname{sign}(\operatorname{ev}(a)(q(j)))`. Sign is multiplicative, so the sum
+over the sample of the signs of a product $`\prod_j q(j)^{e(j)}` is a moment of the occurrence
+counts of these sign words
+({forward (full := TauCeti.SignDetermination.sum_sign_prod_pow)}`sum_sign_prod_pow`,
+{forward (full := TauCeti.SignDetermination.mulVec_occCount_sign)}`mulVec_occCount_sign`). An
+invertible square restriction of {forward_lean (ns := TauCeti.SignDetermination)}`fullMatrix` to
+covering columns therefore recovers the counts from the sign sums
+({forward (full := TauCeti.SignDetermination.inv_fullMatrix_submatrix_mulVec_sign)}`inv_fullMatrix_submatrix_mulVec_sign`).
 
-The points of a finite set of an ordered ring evaluating polynomials, and the algebra maps
-from a finite-dimensional algebra to a real closed field, are both such samples. The
-polynomial forms, such as `Finset.mulVec_signCount` and
-`Finset.inv_fullMatrix_submatrix_mulVec_signSum`, are specializations of these statements.
+The points of a finite set of an ordered ring evaluating polynomials, and the algebra maps from a
+finite-dimensional algebra to a real closed field, are both such samples. The polynomial forms, such
+as
+{name (scope := "TauCeti.Geometry.RealAlgebraic.SignDetermination.Polynomial")}`Finset.mulVec_signCount`
+and
+{name (scope := "TauCeti.Geometry.RealAlgebraic.SignDetermination.Adapted")}`Finset.inv_fullMatrix_submatrix_mulVec_signSum`,
+are specializations of these statements.
 
 ## References
 
 S. Basu, R. Pollack, M.-F. Roy,
-[*Algorithms in Real Algebraic Geometry*, second edition]
+\[_Algorithms in Real Algebraic Geometry_, second edition\]
 (https://doi.org/10.1007/3-540-33099-2), Proposition 10.59 and Algorithm 10.11.
 -/
 
@@ -55,9 +64,9 @@ theorem sum_sign_prod_pow {K : Type*} [CommRing K] (ev : S → B →* R) (q : J 
   simp only [MonoidHom.comp_apply, map_pow] at h
   exact h
 
-/-- **The finite-sample moment identity.** Distinct candidate columns containing every
+/-- *The finite-sample moment identity.* Distinct candidate columns containing every
 attained sign word satisfy the moment equations for any exponent rows: the matrix with
-entries `∏ j, σ_j ^ e_j` maps the vector of counts to the sums of signs of products. -/
+entries $`\prod_j \sigma_j^{e_j}` maps the vector of counts to the sums of signs of products. -/
 theorem mulVec_occCount_sign {C I K : Type*} [Fintype C] [CommRing K] (ev : S → B →* R)
     (q : J → B) (columns : C → J → SignType) (rows : I → J → ℕ)
     (hinj : Function.Injective columns)
@@ -68,7 +77,7 @@ theorem mulVec_occCount_sign {C I K : Type*} [Fintype C] [CommRing K] (ev : S �
   simp_rw [sum_sign_prod_pow]
   exact Function.mulVec_occCount _ columns hinj cover fun i σ => ∏ j, (σ j : K) ^ rows i j
 
-/-- An invertible square restriction of `fullMatrix` to columns containing every attained
+/-- An invertible square restriction of {name}`fullMatrix` to columns containing every attained
 sign word recovers their counts from the sums of signs on its rows. -/
 theorem inv_fullMatrix_submatrix_mulVec_sign {C : Type*} [Fintype C] [DecidableEq C]
     (ev : S → B →* R) (q : J → B) (columns : C → J → SignType) (rows : C → J → Fin 3)

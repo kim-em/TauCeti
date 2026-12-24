@@ -9,90 +9,95 @@ public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.Data.Fin.Tuple.Take
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.Logic.Equiv.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The closing defect of broken orbits of a chain of strip maps
 
-Let `F_0, F_1, …, F_(n-1)` be maps of the plane, with components `F_k = (X_k, Y_k)`, for instance
-the twist factors of a lift of an area-preserving diffeomorphism of the annulus
-`(ℝ / ℤ) × [0, 1]` to the strip `ℝ × [0, 1]`. A **broken orbit** of the chain starts at a
-position `x_0` and is driven by freely chosen incoming momenta `y_0, …, y_(n-1)`: its successive
-positions are
+Let $`F_0, F_1, \ldots, F_{n-1}` be maps of the plane, with components $`F_k = (X_k, Y_k)`, for
+instance the twist factors of a lift of an area-preserving diffeomorphism of the annulus
+$`(\mathbb{R} / \mathbb{Z}) \times [0, 1]` to the strip $`\mathbb{R} \times [0, 1]`. A *broken
+orbit* of the chain starts at a position $`x_0` and is driven by freely chosen incoming momenta
+$`y_0, \ldots, y_{n-1}`: its successive positions are
 
-`x_(k+1) = X_k(x_k, y_k)`
+$`x_{k+1} = X_k(x_k, y_k)`
 
-(`TauCeti.stripBrokenOrbitEnd F n x y` is the last position `x_n`). The momenta need not match the
-outgoing momenta `Y_k(x_k, y_k)` of the previous factor, so the broken orbit is not an orbit of the
-chain in general. When they do match, it is one, and its last position is that of the orbit
-(`TauCeti.stripBrokenOrbitEnd_eq_of_orbit`). The **closing defect**
+({forward_lean}`TauCeti.stripBrokenOrbitEnd F n x y` is the last position $`x_n`). The momenta need
+not match the outgoing momenta $`Y_k(x_k, y_k)` of the previous factor, so the broken orbit is not
+an orbit of the chain in general. When they do match, it is one, and its last position is that of
+the orbit ({forward}`TauCeti.stripBrokenOrbitEnd_eq_of_orbit`). The *closing defect*
 
-`G(x_0, y) = x_n - x_0`
+$`G(x_0, y) = x_n - x_0`
 
-(`TauCeti.stripClosingDefect F n x y`) measures how far the broken orbit is from returning to its
-starting position. Its zero set is the set of broken orbits closing up, which is the configuration
-space of the finite-action proof of the Poincaré–Birkhoff theorem in the coordinates
-`(x_0, y_0, …, y_(n-1))`.
+({forward_lean}`TauCeti.stripClosingDefect F n x y`) measures how far the broken orbit is from
+returning to its starting position. Its zero set is the set of broken orbits closing up, which is
+the configuration space of the finite-action proof of the Poincaré–Birkhoff theorem in the
+coordinates $`(x_0, y_0, \ldots, y_{n-1})`.
 
-Suppose that on a set `J` of heights every `X_k` is increasing in `x`, and increasing in `y` for
-the factors `k` in a set `P` of *positive* indices, decreasing for the others. Then the end of a
-broken orbit is monotone in its starting position and in its inputs with these signs, and so is
-the defect in its inputs: if `y ≤ y'` in the coordinates of `P` and `y' ≤ y` in the others, then
-`G(x, y) ≤ G(x, y')` (`TauCeti.stripClosingDefect_le_stripClosingDefect`). When the monotonicity of
-the factors is strict, so is that of the defect unless `y = y'`
-(`TauCeti.stripClosingDefect_lt_stripClosingDefect`). In particular, with the momenta of the
-negative factors held fixed, it is strictly increasing in the momenta of the positive ones
-(`TauCeti.strictMonoOn_stripClosingDefect`).
+Suppose that on a set $`J` of heights every $`X_k` is increasing in $`x`, and increasing in $`y` for
+the factors $`k` in a set $`P` of _positive_ indices, decreasing for the others. Then the end of a
+broken orbit is monotone in its starting position and in its inputs with these signs, and so is the
+defect in its inputs: if $`y \le y'` in the coordinates of $`P` and $`y' \le y` in the others, then
+$`G(x, y) \le G(x, y')` ({forward}`TauCeti.stripClosingDefect_le_stripClosingDefect`). When the
+monotonicity of the factors is strict, so is that of the defect unless $`y = y'`
+({forward}`TauCeti.stripClosingDefect_lt_stripClosingDefect`). In particular, with the momenta of
+the negative factors held fixed, it is strictly increasing in the momenta of the positive ones
+({forward}`TauCeti.strictMonoOn_stripClosingDefect`).
 
-If every factor maps a line `y = c` into itself, the broken orbit with all inputs `c` is the orbit
-of `(x, c)` under the chain (`TauCeti.stripBrokenOrbitEnd_const_eq_of_orbit`), so its defect is the
-displacement `F^x(x, c) - x` of the composite `F = F_(n-1) ∘ ⋯ ∘ F_0` along that line. For a lift
-with strictly negative displacement on the lower boundary line and strictly positive displacement
-on the upper one, the signs of the defect therefore propagate to the faces of the cube of inputs:
-`G < 0` where the positive inputs take the lower value and `G > 0` where they take the upper
-value, whatever the negative inputs are (`TauCeti.stripClosingDefect_neg`,
-`TauCeti.stripClosingDefect_pos`). So for fixed `x` and fixed negative inputs, the defect is
-strictly increasing along the diagonal of the cube of positive inputs, negative at its lower
-vertex and positive at its upper one.
+If every factor maps a line $`y = c` into itself, the broken orbit with all inputs $`c` is the orbit
+of $`(x, c)` under the chain ({forward}`TauCeti.stripBrokenOrbitEnd_const_eq_of_orbit`), so its
+defect is the displacement $`F^x(x, c) - x` of the composite $`F = F_{n-1} \circ \cdots \circ F_0`
+along that line. For a lift with strictly negative displacement on the lower boundary line and
+strictly positive displacement on the upper one, the signs of the defect therefore propagate to the
+faces of the cube of inputs: $`G < 0` where the positive inputs take the lower value and $`G > 0`
+where they take the upper value, whatever the negative inputs are
+({forward}`TauCeti.stripClosingDefect_neg`, {forward}`TauCeti.stripClosingDefect_pos`). So for fixed
+$`x` and fixed negative inputs, the defect is strictly increasing along the diagonal of the cube of
+positive inputs, negative at its lower vertex and positive at its upper one.
 
-The defect is invariant under translating the starting position by a deck translation commuting
-with every factor (`TauCeti.stripClosingDefect_add`), and it is jointly `C^m` in the starting
-position and the inputs when every `X_k` is (`TauCeti.contDiffOn_stripClosingDefect`). None of the
-statements needs the factors to preserve area.
+The defect is invariant under translating the starting position by a deck translation commuting with
+every factor ({forward}`TauCeti.stripClosingDefect_add`), and it is jointly $`C^m` in the starting
+position and the inputs when every $`X_k` is ({forward}`TauCeti.contDiffOn_stripClosingDefect`).
+None of the statements needs the factors to preserve area.
 
-The positions `x_0, …, x_(n-1)` of a broken orbit form a configuration indexed by `ℤ/n`
-(`TauCeti.stripBrokenOrbitConfig F n x y`). When the broken orbit closes up, they satisfy the chain
-equations `X_k(x_k, y_k) = x_(k+1)` for every `k ∈ ℤ/n`, including the closing step
-(`TauCeti.fst_apply_stripBrokenOrbitConfig`). Conversely, a configuration `q` with momenta `y`,
-`X_k(q_k, y_k) = q_(k+1)` for every `k`, is the configuration of the broken orbit starting at `q_0`
-with these momenta (`TauCeti.stripBrokenOrbitConfig_eq_of_forall_fst_apply_eq`), which closes up
-(`TauCeti.stripClosingDefect_eq_zero_of_forall_fst_apply_eq`).
+The positions $`x_0, \ldots, x_{n-1}` of a broken orbit form a configuration indexed by
+$`\mathbb{Z}/n` (`TauCeti.stripBrokenOrbitConfig F n x y`). When the broken orbit closes up, they
+satisfy the chain equations $`X_k(x_k, y_k) = x_{k+1}` for every $`k \in \mathbb{Z}/n`, including
+the closing step ({forward}`TauCeti.fst_apply_stripBrokenOrbitConfig`). Conversely, a configuration
+$`q` with momenta $`y`, $`X_k(q_k, y_k) = q_{k+1}` for every $`k`, is the configuration of the
+broken orbit starting at $`q_0` with these momenta
+({forward}`TauCeti.stripBrokenOrbitConfig_eq_of_forall_fst_apply_eq`), which closes up
+({forward}`TauCeti.stripClosingDefect_eq_zero_of_forall_fst_apply_eq`).
 
 ## Main definitions
 
-* `TauCeti.stripBrokenOrbitEnd F n x y`: the last position of the broken orbit.
-* `TauCeti.stripClosingDefect F n x y`: the closing defect `x_n - x_0`.
+* {forward_lean}`TauCeti.stripBrokenOrbitEnd F n x y`: the last position of the broken orbit.
+* {forward_lean}`TauCeti.stripClosingDefect F n x y`: the closing defect $`x_n - x_0`.
 * `TauCeti.stripBrokenOrbitConfig F n x y`: the positions of the broken orbit as a configuration.
 
 ## Main results
 
-* `TauCeti.stripBrokenOrbitEnd_eq_of_orbit`: an unbroken orbit ends where the orbit does.
-* `TauCeti.stripBrokenOrbitEnd_le_stripBrokenOrbitEnd`,
-  `TauCeti.stripBrokenOrbitEnd_lt_stripBrokenOrbitEnd`: signed monotonicity of the end of a broken
-  orbit in its starting position and its inputs.
-* `TauCeti.stripClosingDefect_le_stripClosingDefect`,
-  `TauCeti.stripClosingDefect_lt_stripClosingDefect`: signed monotonicity of the defect in the
-  inputs.
-* `TauCeti.strictMonoOn_stripClosingDefect`: strict monotonicity in the positive inputs.
-* `TauCeti.stripClosingDefect_neg`, `TauCeti.stripClosingDefect_pos`: the signs on the lower and
-  upper faces of the cube of positive inputs.
-* `TauCeti.stripClosingDefect_add`: invariance under deck translations.
-* `TauCeti.contDiffOn_stripClosingDefect`: joint smoothness.
-* `TauCeti.fst_apply_stripBrokenOrbitConfig`,
-  `TauCeti.stripBrokenOrbitConfig_eq_of_forall_fst_apply_eq`: the positions of a closing broken
-  orbit satisfy the chain equations, and every solution of the chain equations arises this way.
-* `TauCeti.stripClosingDefect_affineShear_shear`: the defect `u - (6 v + 1) / 8` of the chain of
-  the affine shear `(x, y) ↦ (x - (6 y + 1) / 8, y)` followed by the shear `(x, y) ↦ (x + y, y)`,
-  whose composite is `(x, y) ↦ (x + (2 y - 1) / 8, y)`.
+* {forward}`TauCeti.stripBrokenOrbitEnd_eq_of_orbit`: an unbroken orbit ends where the orbit does.
+* {forward}`TauCeti.stripBrokenOrbitEnd_le_stripBrokenOrbitEnd`,
+  {forward}`TauCeti.stripBrokenOrbitEnd_lt_stripBrokenOrbitEnd`: signed monotonicity of the end of a
+  broken orbit in its starting position and its inputs.
+* {forward}`TauCeti.stripClosingDefect_le_stripClosingDefect`,
+  {forward}`TauCeti.stripClosingDefect_lt_stripClosingDefect`: signed monotonicity of the defect in
+  the inputs.
+* {forward}`TauCeti.strictMonoOn_stripClosingDefect`: strict monotonicity in the positive inputs.
+* {forward}`TauCeti.stripClosingDefect_neg`, {forward}`TauCeti.stripClosingDefect_pos`: the signs on
+  the lower and upper faces of the cube of positive inputs.
+* {forward}`TauCeti.stripClosingDefect_add`: invariance under deck translations.
+* {forward}`TauCeti.contDiffOn_stripClosingDefect`: joint smoothness.
+* {forward}`TauCeti.fst_apply_stripBrokenOrbitConfig`,
+  {forward}`TauCeti.stripBrokenOrbitConfig_eq_of_forall_fst_apply_eq`: the positions of a closing
+  broken orbit satisfy the chain equations, and every solution of the chain equations arises this
+  way.
+* {forward}`TauCeti.stripClosingDefect_affineShear_shear`: the defect `u - (6 v + 1) / 8` of the
+  chain of the affine shear $`(x, y) \mapsto (x - (6 y + 1) / 8, y)` followed by the shear
+  $`(x, y) \mapsto (x + y, y)`, whose composite is $`(x, y) \mapsto (x + (2 y - 1) / 8, y)`.
 
 ## References
 
@@ -106,17 +111,17 @@ open Set
 
 namespace TauCeti
 
-/-- The last position of a **broken orbit** of the chain of maps `F 0, F 1, …, F (n - 1)` of the
-plane. Starting from the position `x`, the incoming momentum `y k` at step `k` is chosen freely,
-and the next position is the first component of `F k (x_k, y k)`; the result is the position `x_n`
-after `n` steps. -/
+/-- The last position of a *broken orbit* of the chain of maps $`F 0, F 1, \ldots, F (n - 1)` of the
+plane. Starting from the position $`x`, the incoming momentum `y k` at step $`k` is chosen freely,
+and the next position is the first component of `F k (x_k, y k)`; the result is the position $`x_n`
+after {lean}`n` steps. -/
 def stripBrokenOrbitEnd (F : ℕ → ℝ × ℝ → ℝ × ℝ) : (n : ℕ) → ℝ → (Fin n → ℝ) → ℝ
   | 0, x, _ => x
   | n + 1, x, y => (F n (stripBrokenOrbitEnd F n x (Fin.init y), y (Fin.last n))).1
 
-/-- The **closing defect** `x_n - x_0` of the broken orbit of the chain `F 0, …, F (n - 1)` which
-starts at the position `x` and has incoming momenta `y`. It vanishes exactly when the broken orbit
-returns to its starting position. -/
+/-- The *closing defect* $`x_n - x_0` of the broken orbit of the chain $`F 0, \ldots, F (n - 1)`
+which starts at the position {lean}`x` and has incoming momenta {lean}`y`. It vanishes exactly when
+the broken orbit returns to its starting position. -/
 def stripClosingDefect (F : ℕ → ℝ × ℝ → ℝ × ℝ) (n : ℕ) (x : ℝ) (y : Fin n → ℝ) : ℝ :=
   stripBrokenOrbitEnd F n x y - x
 
@@ -149,9 +154,9 @@ theorem stripClosingDefect_eq_zero_iff {y : Fin n → ℝ} :
 
 /-! ### Unbroken orbits -/
 
-/-- **An unbroken orbit ends where the orbit does.** If `z` is an orbit of the chain,
-`z (k + 1) = F k (z k)` for `k < n`, then the broken orbit starting at the position of `z 0` with
-the momenta of `z` as inputs ends at the position of `z n`. -/
+/-- *An unbroken orbit ends where the orbit does.* If {lean}`z` is an orbit of the chain,
+`z (k + 1) = F k (z k)` for $`k < n`, then the broken orbit starting at the position of {lean}`z 0`
+with the momenta of {lean}`z` as inputs ends at the position of {lean}`z n`. -/
 theorem stripBrokenOrbitEnd_eq_of_orbit {z : ℕ → ℝ × ℝ}
     (hz : ∀ k < n, z (k + 1) = F k (z k)) :
     stripBrokenOrbitEnd F n (z 0).1 (fun i ↦ (z i).2) = (z n).1 := by
@@ -164,8 +169,8 @@ theorem stripBrokenOrbitEnd_eq_of_orbit {z : ℕ → ℝ × ℝ}
     rw [stripBrokenOrbitEnd_succ, hinit, ih fun k hk ↦ hz k (by omega), Fin.val_last,
       hz n n.lt_succ_self]
 
-/-- If every factor maps the line `y = c` into itself, the broken orbit with all inputs `c` is the
-orbit of `(x, c)`: it ends at the position of the image of `(x, c)` under the chain. -/
+/-- If every factor maps the line $`y = c` into itself, the broken orbit with all inputs {lean}`c`
+is the orbit of $`(x, c)`: it ends at the position of the image of $`(x, c)` under the chain. -/
 theorem stripBrokenOrbitEnd_const_eq_of_orbit {c : ℝ} (hc : ∀ k < n, ∀ x, (F k (x, c)).2 = c)
     {z : ℕ → ℝ × ℝ} (hz : ∀ k < n, z (k + 1) = F k (z k)) (hz0 : z 0 = (x, c)) :
     stripBrokenOrbitEnd F n x (fun _ ↦ c) = (z n).1 := by
@@ -185,11 +190,12 @@ theorem stripBrokenOrbitEnd_const_eq_of_orbit {c : ℝ} (hc : ∀ k < n, ∀ x, 
 
 /-! ### Monotonicity -/
 
-/-- **Signed monotonicity of the end of a broken orbit.** Suppose that on the set `J` of heights
-every factor is increasing in the position, and increasing in the momentum for the factors in `P`,
-decreasing for the others. If the starting position `x'` dominates `x`, and the inputs `y'`
-dominate `y` in the coordinates of `P` and are dominated by `y` in the others, then the broken
-orbit from `x` with inputs `y` ends at most where the one from `x'` with inputs `y'` does. -/
+/-- *Signed monotonicity of the end of a broken orbit.* Suppose that on the set {lean}`J` of heights
+every factor is increasing in the position, and increasing in the momentum for the factors in
+{lean}`P`, decreasing for the others. If the starting position {lean}`x'` dominates {lean}`x`, and
+the inputs {lean}`y'` dominate {lean}`y` in the coordinates of {lean}`P` and are dominated by
+{lean}`y` in the others, then the broken orbit from {lean}`x` with inputs {lean}`y` ends at most
+where the one from {lean}`x'` with inputs {lean}`y'` does. -/
 theorem stripBrokenOrbitEnd_le_stripBrokenOrbitEnd
     (hx : ∀ k < n, ∀ t ∈ J, Monotone fun x ↦ (F k (x, t)).1)
     (hP : ∀ k < n, k ∈ P → ∀ x, MonotoneOn (fun t ↦ (F k (x, t)).1) J)
@@ -212,9 +218,9 @@ theorem stripBrokenOrbitEnd_le_stripBrokenOrbitEnd
     · exact hP n n.lt_succ_self hn _ (hy _) (hy' _) (hlast.1 hn)
     · exact hN n n.lt_succ_self hn _ (hy' _) (hy _) (hlast.2 hn)
 
-/-- **Strict signed monotonicity of the end of a broken orbit.** Under the hypotheses of
-`TauCeti.stripBrokenOrbitEnd_le_stripBrokenOrbitEnd` with strict monotonicity of the factors, the
-inequality is strict as soon as the starting positions or the families of inputs differ. -/
+/-- *Strict signed monotonicity of the end of a broken orbit.* Under the hypotheses of
+{name}`TauCeti.stripBrokenOrbitEnd_le_stripBrokenOrbitEnd` with strict monotonicity of the factors,
+the inequality is strict as soon as the starting positions or the families of inputs differ. -/
 theorem stripBrokenOrbitEnd_lt_stripBrokenOrbitEnd
     (hx : ∀ k < n, ∀ t ∈ J, StrictMono fun x ↦ (F k (x, t)).1)
     (hP : ∀ k < n, k ∈ P → ∀ x, StrictMonoOn (fun t ↦ (F k (x, t)).1) J)
@@ -252,10 +258,11 @@ theorem stripBrokenOrbitEnd_lt_stripBrokenOrbitEnd
       · exact hP n n.lt_succ_self hn _ (hy _) (hy' _) ((hlast.1 hn).lt_of_ne heq)
       · exact hN n n.lt_succ_self hn _ (hy' _) (hy _) ((hlast.2 hn).lt_of_ne (Ne.symm heq))
 
-/-- **Signed monotonicity of the closing defect.** Suppose that on the set `J` of heights every
-factor is increasing in the position, and increasing in the momentum for the factors in `P`,
-decreasing for the others. If the inputs `y'` dominate `y` in the coordinates of `P` and are
-dominated by `y` in the others, then the closing defect at `y` is at most that at `y'`. -/
+/-- *Signed monotonicity of the closing defect.* Suppose that on the set {lean}`J` of heights every
+factor is increasing in the position, and increasing in the momentum for the factors in {lean}`P`,
+decreasing for the others. If the inputs {lean}`y'` dominate {lean}`y` in the coordinates of
+{lean}`P` and are dominated by {lean}`y` in the others, then the closing defect at {lean}`y` is at
+most that at {lean}`y'`. -/
 theorem stripClosingDefect_le_stripClosingDefect
     (hx : ∀ k < n, ∀ t ∈ J, Monotone fun x ↦ (F k (x, t)).1)
     (hP : ∀ k < n, k ∈ P → ∀ x, MonotoneOn (fun t ↦ (F k (x, t)).1) J)
@@ -265,9 +272,9 @@ theorem stripClosingDefect_le_stripClosingDefect
     stripClosingDefect F n x y ≤ stripClosingDefect F n x y' :=
   sub_le_sub_right (stripBrokenOrbitEnd_le_stripBrokenOrbitEnd hx hP hN le_rfl hy hy' hyy') x
 
-/-- **Strict signed monotonicity of the closing defect.** Under the hypotheses of
-`TauCeti.stripClosingDefect_le_stripClosingDefect` with strict monotonicity of the factors, the
-inequality is strict as soon as the two families of inputs differ. -/
+/-- *Strict signed monotonicity of the closing defect.* Under the hypotheses of
+{name}`TauCeti.stripClosingDefect_le_stripClosingDefect` with strict monotonicity of the factors,
+the inequality is strict as soon as the two families of inputs differ. -/
 theorem stripClosingDefect_lt_stripClosingDefect
     (hx : ∀ k < n, ∀ t ∈ J, StrictMono fun x ↦ (F k (x, t)).1)
     (hP : ∀ k < n, k ∈ P → ∀ x, StrictMonoOn (fun t ↦ (F k (x, t)).1) J)
@@ -279,9 +286,10 @@ theorem stripClosingDefect_lt_stripClosingDefect
   sub_lt_sub_right (stripBrokenOrbitEnd_lt_stripBrokenOrbitEnd hx hP hN le_rfl hy hy' hyy'
     (.inr hne)) x
 
-/-- **The closing defect is strictly increasing in the positive inputs.** Split the inputs into
-those `u` of the factors in `P` and those `v` of the others, and hold `v` fixed in `J`. Then the
-closing defect is strictly increasing in `u` on the inputs with values in `J`. -/
+/-- *The closing defect is strictly increasing in the positive inputs.* Split the inputs into those
+$`u` of the factors in {lean}`P` and those {lean}`v` of the others, and hold {lean}`v` fixed in
+{lean}`J`. Then the closing defect is strictly increasing in $`u` on the inputs with values in
+{lean}`J`. -/
 theorem strictMonoOn_stripClosingDefect [DecidablePred (· ∈ P)]
     (hx : ∀ k < n, ∀ t ∈ J, StrictMono fun x ↦ (F k (x, t)).1)
     (hP : ∀ k < n, k ∈ P → ∀ x, StrictMonoOn (fun t ↦ (F k (x, t)).1) J)
@@ -313,11 +321,11 @@ theorem strictMonoOn_stripClosingDefect [DecidablePred (· ∈ P)]
 
 /-! ### The signs on the faces of the cube of inputs -/
 
-/-- **The closing defect is negative on the lower face.** Suppose every factor maps the line
-`y = c` into itself, and the chain displaces `(x, c)` strictly to the left. Then the closing
-defect is negative at every family of inputs in `J` whose positive inputs are at most `c` and
-whose negative inputs are at least `c`, for instance with `c` the lower boundary height, positive
-inputs `c` and arbitrary negative inputs. -/
+/-- *The closing defect is negative on the lower face.* Suppose every factor maps the line $`y = c`
+into itself, and the chain displaces $`(x, c)` strictly to the left. Then the closing defect is
+negative at every family of inputs in {lean}`J` whose positive inputs are at most {lean}`c` and
+whose negative inputs are at least {lean}`c`, for instance with {lean}`c` the lower boundary height,
+positive inputs {lean}`c` and arbitrary negative inputs. -/
 theorem stripClosingDefect_neg
     (hx : ∀ k < n, ∀ t ∈ J, Monotone fun x ↦ (F k (x, t)).1)
     (hP : ∀ k < n, k ∈ P → ∀ x, MonotoneOn (fun t ↦ (F k (x, t)).1) J)
@@ -331,11 +339,11 @@ theorem stripClosingDefect_neg
   rw [stripClosingDefect_def, stripBrokenOrbitEnd_const_eq_of_orbit hc hz hz0, sub_neg]
   exact hzn
 
-/-- **The closing defect is positive on the upper face.** Suppose every factor maps the line
-`y = c` into itself, and the chain displaces `(x, c)` strictly to the right. Then the closing
-defect is positive at every family of inputs in `J` whose positive inputs are at least `c` and
-whose negative inputs are at most `c`, for instance with `c` the upper boundary height, positive
-inputs `c` and arbitrary negative inputs. -/
+/-- *The closing defect is positive on the upper face.* Suppose every factor maps the line $`y = c`
+into itself, and the chain displaces $`(x, c)` strictly to the right. Then the closing defect is
+positive at every family of inputs in {lean}`J` whose positive inputs are at least {lean}`c` and
+whose negative inputs are at most {lean}`c`, for instance with {lean}`c` the upper boundary height,
+positive inputs {lean}`c` and arbitrary negative inputs. -/
 theorem stripClosingDefect_pos
     (hx : ∀ k < n, ∀ t ∈ J, Monotone fun x ↦ (F k (x, t)).1)
     (hP : ∀ k < n, k ∈ P → ∀ x, MonotoneOn (fun t ↦ (F k (x, t)).1) J)
@@ -352,9 +360,9 @@ theorem stripClosingDefect_pos
 
 /-! ### Deck translations and smoothness -/
 
-/-- If every factor commutes with the translation by `a` in the position, at the heights in `J`,
-then translating the starting position of a broken orbit with inputs in `J` translates its last
-position. -/
+/-- If every factor commutes with the translation by {lean}`a` in the position, at the heights in
+{lean}`J`, then translating the starting position of a broken orbit with inputs in {lean}`J`
+translates its last position. -/
 theorem stripBrokenOrbitEnd_add {a : ℝ}
     (hF : ∀ k < n, ∀ x, ∀ t ∈ J, (F k (x + a, t)).1 = (F k (x, t)).1 + a)
     {y : Fin n → ℝ} (hy : ∀ i, y i ∈ J) :
@@ -366,10 +374,10 @@ theorem stripBrokenOrbitEnd_add {a : ℝ}
       ih (y := Fin.init y) (fun k hk ↦ hF k (by omega)) (fun i ↦ hy i.castSucc)]
     exact hF n n.lt_succ_self _ _ (hy _)
 
-/-- **The closing defect is invariant under deck translations.** If every factor commutes with
-the translation by `a` in the position, at the heights in `J`, as the lifts of maps of the annulus
-do for `a = 1`, then the closing defect at inputs in `J` is invariant under translating the
-starting position by `a`. -/
+/-- *The closing defect is invariant under deck translations.* If every factor commutes with the
+translation by {lean}`a` in the position, at the heights in {lean}`J`, as the lifts of maps of the
+annulus do for $`a = 1`, then the closing defect at inputs in {lean}`J` is invariant under
+translating the starting position by {lean}`a`. -/
 theorem stripClosingDefect_add {a : ℝ}
     (hF : ∀ k < n, ∀ x, ∀ t ∈ J, (F k (x + a, t)).1 = (F k (x, t)).1 + a)
     {y : Fin n → ℝ} (hy : ∀ i, y i ∈ J) :
@@ -377,8 +385,9 @@ theorem stripClosingDefect_add {a : ℝ}
   rw [stripClosingDefect_def, stripClosingDefect_def, stripBrokenOrbitEnd_add hF hy]
   ring
 
-/-- The last position of a broken orbit is jointly `C^m` in the starting position and the inputs
-in `J`, when the first component of every factor is `C^m` on the strip `ℝ × J`. -/
+/-- The last position of a broken orbit is jointly $`C^m` in the starting position and the inputs in
+{lean}`J`, when the first component of every factor is $`C^m` on the strip $`\mathbb{R} \times J`.
+-/
 theorem contDiffOn_stripBrokenOrbitEnd {m : WithTop ℕ∞}
     (hF : ∀ k < n, ContDiffOn ℝ m (fun q ↦ (F k q).1) (univ ×ˢ J)) :
     ContDiffOn ℝ m (fun p : ℝ × (Fin n → ℝ) ↦ stripBrokenOrbitEnd F n p.1 p.2)
@@ -403,8 +412,9 @@ theorem contDiffOn_stripBrokenOrbitEnd {m : WithTop ℕ∞}
     exact (hF n n.lt_succ_self).comp (hend.prodMk hlast)
       fun p hp ↦ ⟨trivial, hp.2 (Fin.last n) trivial⟩
 
-/-- **The closing defect is jointly smooth.** It is `C^m` in the starting position and the inputs
-in `J`, when the first component of every factor is `C^m` on the strip `ℝ × J`. -/
+/-- *The closing defect is jointly smooth.* It is $`C^m` in the starting position and the inputs in
+{lean}`J`, when the first component of every factor is $`C^m` on the strip $`\mathbb{R} \times J`.
+-/
 theorem contDiffOn_stripClosingDefect {m : WithTop ℕ∞}
     (hF : ∀ k < n, ContDiffOn ℝ m (fun q ↦ (F k q).1) (univ ×ˢ J)) :
     ContDiffOn ℝ m (fun p : ℝ × (Fin n → ℝ) ↦ stripClosingDefect F n p.1 p.2)
@@ -418,14 +428,14 @@ section Config
 variable [NeZero n]
 
 variable (F n) in
-/-- The positions `x_0, …, x_(n-1)` of the broken orbit of the chain `F 0, …, F (n - 1)` starting
-at `x` with incoming momenta `y`, as a configuration indexed by `ℤ/n`: its value at `k` is the
-position `x_k` after the first `k` steps. -/
+/-- The positions $`x_0, \ldots, x_{n-1}` of the broken orbit of the chain $`F 0, \ldots, F (n - 1)`
+starting at {lean}`x` with incoming momenta {lean}`y`, as a configuration indexed by
+$`\mathbb{Z}/n`: its value at $`k` is the position $`x_k` after the first $`k` steps. -/
 def stripBrokenOrbitConfig (x : ℝ) (y : Fin n → ℝ) : ZMod n → ℝ :=
   fun k ↦ stripBrokenOrbitEnd F k.val x (Fin.take k.val (ZMod.val_lt k).le y)
 
 omit [NeZero n] in
-/-- Taking the first `m` momenta only depends on `m`. -/
+/-- Taking the first {lean}`m` momenta only depends on {lean}`m`. -/
 private theorem stripBrokenOrbitEnd_take_congr {x : ℝ} {y : Fin n → ℝ} {m m' : ℕ} (h : m = m')
     (hm : m ≤ n) (hm' : m' ≤ n) :
     stripBrokenOrbitEnd F m x (Fin.take m hm y) = stripBrokenOrbitEnd F m' x (Fin.take m' hm' y) :=
@@ -438,7 +448,7 @@ private theorem stripBrokenOrbitEnd_take_succ {x : ℝ} {y : Fin n → ℝ} {k :
       (F k (stripBrokenOrbitEnd F k x (Fin.take k hk.le y), y ⟨k, hk⟩)).1 := by
   rw [stripBrokenOrbitEnd_succ, Fin.take_succ_eq_snoc, Fin.init_snoc, Fin.snoc_last]
 
-/-- The position `x_k`, `k < n`, of a broken orbit is the end of its first `k` steps. -/
+/-- The position $`x_k`, $`k < n`, of a broken orbit is the end of its first {lean}`k` steps. -/
 theorem stripBrokenOrbitConfig_natCast {x : ℝ} {y : Fin n → ℝ} {k : ℕ} (hk : k < n) :
     stripBrokenOrbitConfig F n x y k = stripBrokenOrbitEnd F k x (Fin.take k hk.le y) :=
   stripBrokenOrbitEnd_take_congr (ZMod.val_cast_of_lt hk) _ _
@@ -449,9 +459,9 @@ theorem stripBrokenOrbitConfig_zero (x : ℝ) (y : Fin n → ℝ) :
     stripBrokenOrbitConfig F n x y 0 = x := by
   simpa using stripBrokenOrbitConfig_natCast (F := F) (x := x) (y := y) (k := 0) n.pos_of_neZero
 
-/-- **The chain equations of a closing broken orbit.** If the broken orbit starting at `x` with
-momenta `y` closes up, its positions satisfy `X_k(x_k, y_k) = x_(k+1)` for every `k ∈ ℤ/n`,
-including the closing step `X_(n-1)(x_(n-1), y_(n-1)) = x_0`. -/
+/-- *The chain equations of a closing broken orbit.* If the broken orbit starting at {lean}`x` with
+momenta {lean}`y` closes up, its positions satisfy $`X_k(x_k, y_k) = x_{k+1}` for every
+$`k \in \mathbb{Z}/n`, including the closing step $`X_{n-1}(x_{n-1}, y_{n-1}) = x_0`. -/
 theorem fst_apply_stripBrokenOrbitConfig {x : ℝ} {y : Fin n → ℝ}
     (h₀ : stripClosingDefect F n x y = 0) (k : Fin n) :
     (F k (stripBrokenOrbitConfig F n x y k, y k)).1 = stripBrokenOrbitConfig F n x y (k + 1) := by
@@ -473,9 +483,9 @@ private theorem stripBrokenOrbitEnd_take_eq_of_forall_fst_apply_eq {q : ZMod n �
       stripBrokenOrbitEnd_take_eq_of_forall_fst_apply_eq hy k (Nat.le_of_succ_le hk),
       Nat.cast_succ, ← hy, ZMod.val_cast_of_lt hk]
 
-/-- **Block configurations are broken orbits.** If `y : ℤ/n → ℝ` are momenta of the configuration
-`q`, `X_k(q_k, y_k) = q_(k+1)` for every `k`, then `q` is the configuration of the broken orbit
-starting at `q_0` with these momenta. -/
+/-- *Block configurations are broken orbits.* If $`y : \mathbb{Z}/n \to \mathbb{R}` are momenta of
+the configuration {lean}`q`, $`X_k(q_k, y_k) = q_{k+1}` for every $`k`, then {lean}`q` is the
+configuration of the broken orbit starting at $`q_0` with these momenta. -/
 theorem stripBrokenOrbitConfig_eq_of_forall_fst_apply_eq {q : ZMod n → ℝ} {y : ZMod n → ℝ}
     (hy : ∀ k : ZMod n, (F k.val (q k, y k)).1 = q (k + 1)) :
     stripBrokenOrbitConfig F n (q 0) (fun k ↦ y k) = q := by
@@ -491,17 +501,18 @@ theorem stripClosingDefect_eq_zero_of_forall_fst_apply_eq {q : ZMod n → ℝ} {
   rw [stripClosingDefect_def, ← Fin.take_eq_self (fun k : Fin n ↦ y k),
     stripBrokenOrbitEnd_take_eq_of_forall_fst_apply_eq hy n le_rfl, ZMod.natCast_self, sub_self]
 
-/-- **Deck translations of broken orbits.** If every factor commutes with the translation by `a`
-in the position, at the heights in `J`, then translating the starting position of a broken orbit
-with momenta in `J` translates all its positions. -/
+/-- *Deck translations of broken orbits.* If every factor commutes with the translation by {lean}`a`
+in the position, at the heights in {lean}`J`, then translating the starting position of a broken
+orbit with momenta in {lean}`J` translates all its positions. -/
 theorem stripBrokenOrbitConfig_add {a : ℝ}
     (hF : ∀ k < n, ∀ x, ∀ t ∈ J, (F k (x + a, t)).1 = (F k (x, t)).1 + a) {x : ℝ}
     {y : Fin n → ℝ} (hy : ∀ i, y i ∈ J) (k : ZMod n) :
     stripBrokenOrbitConfig F n (x + a) y k = stripBrokenOrbitConfig F n x y k + a :=
   stripBrokenOrbitEnd_add (fun j hj ↦ hF j (hj.trans (ZMod.val_lt k))) fun _ ↦ hy _
 
-/-- The positions of a broken orbit are jointly continuous in the starting position and the
-momenta in `J`, when the first component of every factor is continuous on the strip `ℝ × J`. -/
+/-- The positions of a broken orbit are jointly continuous in the starting position and the momenta
+in {lean}`J`, when the first component of every factor is continuous on the strip
+$`\mathbb{R} \times J`. -/
 theorem continuousOn_stripBrokenOrbitConfig
     (hc : ∀ k < n, ContinuousOn (fun q ↦ (F k q).1) (univ ×ˢ J)) :
     ContinuousOn (fun p : ℝ × (Fin n → ℝ) ↦ stripBrokenOrbitConfig F n p.1 p.2)
@@ -518,10 +529,11 @@ end Config
 
 /-! ### A chain of two shears -/
 
-/-- **The closing defect of a chain of two shears.** For the chain of the affine shear
-`(x, y) ↦ (x - (6 y + 1) / 8, y)`, with negative twist `-3/4`, followed by the shear
-`(x, y) ↦ (x + y, y)`, with positive twist `1`, the closing defect with incoming momenta `v` and
-`u` is `u - (6 v + 1) / 8`. The composite of the chain is `(x, y) ↦ (x + (2 y - 1) / 8, y)`. -/
+/-- *The closing defect of a chain of two shears.* For the chain of the affine shear
+$`(x, y) \mapsto (x - (6 y + 1) / 8, y)`, with negative twist $`-3/4`, followed by the shear
+$`(x, y) \mapsto (x + y, y)`, with positive twist $`1`, the closing defect with incoming momenta
+{lean}`v` and {lean}`u` is `u - (6 v + 1) / 8`. The composite of the chain is
+$`(x, y) \mapsto (x + (2 y - 1) / 8, y)`. -/
 theorem stripClosingDefect_affineShear_shear (x u v : ℝ) :
     stripClosingDefect
       (fun k q ↦ if k = 0 then (q.1 - (6 * q.2 + 1) / 8, q.2) else (q.1 + q.2, q.2))

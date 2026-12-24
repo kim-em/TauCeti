@@ -9,35 +9,40 @@ public import Mathlib.Geometry.Manifold.VectorField.LieBracket
 public import TauCeti.Geometry.Manifold.LieAlgebroid.Tangent
 public import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Restriction
 import TauCeti.Geometry.Manifold.VectorField.Related
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lie bracket of vector fields restricted to an open subset
 
-Let `U` be an open subset of a manifold `M`. A vector field `X` on `M` restricts to the vector
-field `X|_U : y ↦ X y` on `U`, read through the canonical identification
-`TauCeti.Manifold.tangentSpaceOpenEquiv` of the tangent spaces of `U` and `M`. The Lie bracket is
-local, so restriction commutes with it: `[X|_U, Y|_U] = [X, Y]|_U` at every point of `U` where `X`
-and `Y` are `C¹` (`TauCeti.Manifold.mlieBracket_restrictOpen_vectorField`).
+Let $`U` be an open subset of a manifold $`M`. A vector field $`X` on $`M` restricts to the vector
+field $`X|_U : y \mapsto X y` on $`U`, read through the canonical identification
+{name}`TauCeti.Manifold.tangentSpaceOpenEquiv` of the tangent spaces of $`U` and $`M`. The Lie
+bracket is local, so restriction commutes with it: $`[X|_U, Y|_U] = [X, Y]|_U` at every point of
+$`U` where $`X` and $`Y` are $`C^1`
+({forward}`TauCeti.Manifold.mlieBracket_restrictOpen_vectorField`).
 
-This is the naturality of the Lie bracket (`TauCeti.mfderiv_mlieBracket_of_eventually_related`)
-for the inclusion `U → M`, whose differential is the identity of the common tangent space. So
-restriction of smooth vector fields, as sections of the tangent Lie algebroids of `M` and `U`, is a
-morphism of Lie algebras (`TopologicalSpace.Opens.restrictVectorFieldLieHom`). This is what lets
-constructions defined from Lie brackets, such as the vector fields preserving a distribution, be
-restricted to open subsets.
+This is the naturality of the Lie bracket
+({name}`TauCeti.mfderiv_mlieBracket_of_eventually_related`) for the inclusion $`U \to M`, whose
+differential is the identity of the common tangent space. So restriction of smooth vector fields, as
+sections of the tangent Lie algebroids of $`M` and $`U`, is a morphism of Lie algebras
+({forward}`TopologicalSpace.Opens.restrictVectorFieldLieHom`). This is what lets constructions
+defined from Lie brackets, such as the vector fields preserving a distribution, be restricted to
+open subsets.
 
 ## Main definitions
 
-* `TopologicalSpace.Opens.restrictVectorFieldLieHom`: restriction of smooth vector fields to an
-  open subset, as a morphism of Lie algebras.
+* {forward}`TopologicalSpace.Opens.restrictVectorFieldLieHom`: restriction of smooth vector fields
+  to an open subset, as a morphism of Lie algebras.
 
 ## Main results
 
-* `TauCeti.Manifold.mlieBracket_restrictOpen_vectorField`: `[X|_U, Y|_U] = [X, Y]|_U`.
+* {forward}`TauCeti.Manifold.mlieBracket_restrictOpen_vectorField`: $`[X|_U, Y|_U] = [X, Y]|_U`.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013), Chapter 8
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013), Chapter 8
   (restrictions of vector fields and naturality of the Lie bracket).
 -/
 
@@ -53,9 +58,10 @@ variable {𝕜 E H M : Type*} [NontriviallyNormedField 𝕜]
   {I : ModelWithCorners 𝕜 E H} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I (minSmoothness 𝕜 2) M]
 
-/-- **Restriction to an open subset commutes with the Lie bracket.** For vector fields `X` and `Y`
-on `M` which are `C¹` at a point `x` of an open subset `U`, the Lie bracket of their restrictions
-to `U` at `x` is the Lie bracket of `X` and `Y` at `x`, read in the tangent space of `U`. -/
+/-- *Restriction to an open subset commutes with the Lie bracket.* For vector fields {lean}`X` and
+{lean}`Y` on {lean}`M` which are $`C^1` at a point {lean}`x` of an open subset {lean}`U`, the Lie
+bracket of their restrictions to {lean}`U` at {lean}`x` is the Lie bracket of {lean}`X` and
+{lean}`Y` at {lean}`x`, read in the tangent space of {lean}`U`. -/
 theorem mlieBracket_restrictOpen_vectorField {X Y : Π x : M, TangentSpace I x} {U : Opens M}
     {x : U} (hX : ContMDiffAt I I.tangent 1 (T% X) (x : M))
     (hY : ContMDiffAt I I.tangent 1 (T% Y) (x : M)) :
@@ -83,10 +89,10 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpa
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] (U : Opens M)
 
-/-- **Restriction of smooth vector fields to an open subset is a morphism of Lie algebras.** It
-sends a smooth vector field `X` on `M`, as a section of the tangent Lie algebroid of `M`, to its
-restriction `X|_U : y ↦ X y` (`TopologicalSpace.Opens.restrictVectorField`), a section of the
-tangent Lie algebroid of `U`; restriction commutes with the Lie bracket. -/
+/-- *Restriction of smooth vector fields to an open subset is a morphism of Lie algebras.* It sends
+a smooth vector field $`X` on {lean}`M`, as a section of the tangent Lie algebroid of {lean}`M`, to
+its restriction $`X|_U : y \mapsto X y` ({name}`TopologicalSpace.Opens.restrictVectorField`), a
+section of the tangent Lie algebroid of {lean}`U`; restriction commutes with the Lie bracket. -/
 noncomputable def restrictVectorFieldLieHom :
     (LieAlgebroid.tangent I M).Sections →ₗ⁅ℝ⁆ (LieAlgebroid.tangent I U).Sections where
   toFun X := (LieAlgebroid.tangent I U).sectionsEquiv.symm
@@ -111,8 +117,8 @@ noncomputable def restrictVectorFieldLieHom :
       (((LieAlgebroid.tangent I M).sectionsEquiv X).contMDiff.of_le (by simp) _)
       (((LieAlgebroid.tangent I M).sectionsEquiv Y).contMDiff.of_le (by simp) _)).symm
 
-/-- The restriction of a smooth vector field to an open subset `U` takes the value of the field at
-each point of `U`. -/
+/-- The restriction of a smooth vector field to an open subset {lean}`U` takes the value of the
+field at each point of {lean}`U`. -/
 @[simp]
 theorem sectionsEquiv_restrictVectorFieldLieHom_apply (X : (LieAlgebroid.tangent I M).Sections)
     (x : U) :

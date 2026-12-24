@@ -9,6 +9,8 @@ public import TauCeti.Geometry.RicciFlow.ReducedAction.Rescaling
 public import TauCeti.Geometry.RicciFlow.ReducedGeometry.Distance
 import TauCeti.Algebra.Order.Group.Pointwise.Interval
 
+set_option doc.verso true
+
 /-!
 # Parabolic invariance of reduced distance
 
@@ -19,7 +21,7 @@ slabs, so the distance equality applies outside the allowed domain as well.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Chapters 6–7.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Chapters 6–7.
 * [LeanEval submissions](https://github.com/frenzymath/lean-eval-submissions).
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture).
 -/
@@ -76,7 +78,8 @@ theorem isReducedActionPath_parabolicRescale_iff (t₀ : ℝ) {Q : ℝ} (hQ : 0 
       h.contMDiffOn.comp (hdiv.of_le (by norm_num)).contMDiff.contMDiffOn hopen',
       hi.mpr h.intervalIntegrable⟩
 
-/-- The sets of admissible square-time action values are related by multiplication by `√Q`. -/
+/-- The sets of admissible square-time action values are related by multiplication by $`\sqrt{Q}`.
+-/
 theorem reducedActionValues_parabolicRescale (t₀ : ℝ) {Q : ℝ} (hQ : 0 < Q) :
     reducedActionValues I (parabolicRescale g t₀ hQ) (Q * (T - t₀)) (Real.sqrt Q * b) p q =
       (fun r ↦ Real.sqrt Q * r) '' reducedActionValues I g T b p q := by

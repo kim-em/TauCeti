@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.RealAnalytic.Semianalytic.Real.Basic
 public import TauCeti.Topology.ConnectedComponents
 
+set_option doc.verso true
+
 /-!
 # Components of semianalytic subsets of the real line
 
@@ -18,16 +20,17 @@ components meet any compact set at whose points the set is semianalytic. Indepen
 semianalyticity of the original set, each real-line component is preconnected and therefore
 semianalytic.
 
-The finiteness arguments use `Set.Finite.image_connectedComponentIn_sUnion`; no closedness or
-boundedness of the original set is needed. For a globally semianalytic set, local finiteness of
-the component family and finiteness on compact sets hold in every finite-dimensional real normed
-space (`TauCeti.IsSemianalytic.locallyFinite_connectedComponentIn`,
-`TauCeti.IsSemianalytic.finite_image_connectedComponentIn_of_isCompact`). These results provide
-the interval-shaped component calculus for one-dimensional local semianalytic decompositions.
+The finiteness arguments use {name}`Set.Finite.image_connectedComponentIn_sUnion`; no closedness or
+boundedness of the original set is needed. For a globally semianalytic set, local finiteness of the
+component family and finiteness on compact sets hold in every finite-dimensional real normed space
+({name (scope := "TauCeti.Geometry.RealAnalytic.Semianalytic.Components")}`TauCeti.IsSemianalytic.locallyFinite_connectedComponentIn`,
+{name (scope := "TauCeti.Geometry.RealAnalytic.Semianalytic.Components")}`TauCeti.IsSemianalytic.finite_image_connectedComponentIn_of_isCompact`).
+These results provide the interval-shaped component calculus for one-dimensional local semianalytic
+decompositions.
 
 ## References
 
-S. Łojasiewicz, *Triangulation of semi-analytic sets*, Annali della Scuola Normale Superiore
+S. Łojasiewicz, _Triangulation of semi-analytic sets_, Annali della Scuola Normale Superiore
 di Pisa (3) 18 (1964), 449–474, §1.
 -/
 

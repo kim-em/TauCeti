@@ -7,14 +7,16 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.DeligneTorus.Hodge.Adjoint
 
+set_option doc.verso true
+
 /-!
 # Shimura axiom SV1
 
 Shimura axiom SV1 requires the adjoint Hodge components of a Deligne torus homomorphism
-to vanish outside `{(-1, 1), (0, 0), (1, -1)}`. This condition is invariant under real
+to vanish outside $`\{(-1, 1), (0, 0), (1, -1)\}`. This condition is invariant under real
 conjugation, gives a Hodge decomposition of weight zero and holds for commutative targets.
 
-See J. S. Milne, *Introduction to Shimura varieties*, Definition 5.5.
+See J. S. Milne, _Introduction to Shimura varieties_, Definition 5.5.
 -/
 
 public section
@@ -28,12 +30,12 @@ variable {H : CommHopfAlgCat ℝ} [Module.Finite ℝ (Bialgebra.CotangentSpace �
 local notation "𝔤" => Module.Dual ℝ (Bialgebra.CotangentSpace ℝ H)
 
 /-- Shimura axiom SV1 for a homomorphism from the Deligne torus. The only permitted adjoint
-Hodge types are `(-1,1)`, `(0,0)` and `(1,-1)`. -/
+Hodge types are $`(-1,1)`, $`(0,0)` and $`(1,-1)`. -/
 def HasShimuraAdjointHodgeTypes (h : H ⟶ CommHopfAlgCat.of ℝ S) : Prop :=
   ∀ p q, p + q ≠ 0 ∨ p < -1 ∨ 1 < p → adjointHodgeComponent h p q = ⊥
 
 /-- The adjoint Hodge condition is the vanishing of the components outside weight zero and
-first index between `-1` and `1`. -/
+first index between $`-1` and $`1`. -/
 theorem hasShimuraAdjointHodgeTypes_iff (h : H ⟶ CommHopfAlgCat.of ℝ S) :
     HasShimuraAdjointHodgeTypes h ↔
       ∀ p q, p + q ≠ 0 ∨ p < -1 ∨ 1 < p → adjointHodgeComponent h p q = ⊥ :=

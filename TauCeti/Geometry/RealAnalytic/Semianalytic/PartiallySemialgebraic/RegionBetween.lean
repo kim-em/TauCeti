@@ -9,24 +9,26 @@ public import TauCeti.Geometry.RealAlgebraic.Semialgebraic.RegionBetween
 public import TauCeti.Geometry.RealAnalytic.Semianalytic.PartiallySemialgebraic.Projection
 public import TauCeti.Topology.Order.RegionBetween
 
+set_option doc.verso true
+
 /-!
 # Partial semialgebraicity of band interpolation
 
 The graph of affine interpolation between two pairs of endpoints is partially semialgebraic
 if the base map and source endpoints have partially semialgebraic graphs and the target
 endpoints have semialgebraic graphs. The analytic base variables are the entire source point
-`(u, t)`; only the target variables are polynomial variables. Thus this is the inverse-graph
+$`(u, t)`; only the target variables are polynomial variables. Thus this is the inverse-graph
 condition used in transferring triangulations by band maps, not global semialgebraicity.
 
 Endpoint values are introduced as four auxiliary real variables and eliminated by projection.
 At a collapsed source fibre the interpolation formula selects the lower target endpoint.
 The graph conclusion itself needs neither continuity nor agreement of the target endpoints
 there. Continuity on the closed band additionally requires the collapsed-endpoint condition,
-as in `TauCeti.continuousOn_regionBetweenMap`.
+as in {name}`TauCeti.continuousOn_regionBetweenMap`.
 
 ## References
 
-S. Łojasiewicz, *Triangulation of semi-analytic sets*, Annali della Scuola Normale Superiore
+S. Łojasiewicz, _Triangulation of semi-analytic sets_, Annali della Scuola Normale Superiore
 di Pisa (3) 18 (1964), 449–474, §2, Lemma 14.
 -/
 
@@ -40,7 +42,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {ι : Type*}
   {g : E → ι → ℝ} {φ φ' : E → ℝ} {ψ ψ' : (ι → ℝ) → ℝ}
   {U : Set E} {T : Set (ι → ℝ)}
 
-/-- **Partial semialgebraicity of a closed-band interpolation graph.** The base map and source
+/-- *Partial semialgebraicity of a closed-band interpolation graph.* The base map and source
 endpoints may have merely partially semialgebraic graphs. The target endpoints are
 semialgebraic on a set containing the image of the base. The source height is part of the
 analytic base, and the target base and height are the polynomial coordinates.

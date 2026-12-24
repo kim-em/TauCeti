@@ -9,6 +9,8 @@ public import TauCeti.Geometry.RealAlgebraic.Semialgebraic.Connected
 public import TauCeti.Geometry.RealAlgebraic.Semialgebraic.Local
 public import TauCeti.Topology.ConnectedComponents
 
+set_option doc.verso true
+
 /-!
 # Connected components of locally semialgebraic sets
 
@@ -25,7 +27,7 @@ not necessarily one component of the local restriction.
 
 ## References
 
-* J. Bochnak, M. Coste, M.-F. Roy, *Real Algebraic Geometry*, Springer, 1998,
+* J. Bochnak, M. Coste, M.-F. Roy, _Real Algebraic Geometry_, Springer, 1998,
   Sections 2.4 and 8.1 (connected components and locally semialgebraic sets).
 -/
 

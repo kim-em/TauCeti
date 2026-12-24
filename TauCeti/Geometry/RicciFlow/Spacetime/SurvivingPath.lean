@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.RicciFlow.Spacetime.ReducedAction
 public import TauCeti.Order.Interval.Set.ProjIcc
 
+set_option doc.verso true
+
 /-!
 # Surviving backward paths in the ordinary product
 
@@ -19,7 +21,7 @@ on its closed interval and preserves its action.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Definition 14.8.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Definition 14.8.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/

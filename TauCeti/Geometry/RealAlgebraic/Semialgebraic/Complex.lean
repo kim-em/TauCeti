@@ -8,28 +8,33 @@ module
 public import TauCeti.Algebra.MvPolynomial.Complex
 public import TauCeti.Analysis.Complex.Euclidean.Space
 public import TauCeti.Geometry.RealAlgebraic.Semialgebraic.Function
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complex polynomial equations in real coordinates
 
-A complex polynomial equation in complex coordinates `z` and their conjugates `star z` becomes two
-real polynomial equations, its real and imaginary parts, in the real coordinates `Re z` and `Im z`.
-So the subsets of complex coordinate spaces cut out by such equations are semialgebraic once
-complex coordinates are split into their real and imaginary parts. This is how complex algebraic
-sets, and sets such as the Hermitian matrices that also involve conjugation, enter real algebraic
-geometry.
+A complex polynomial equation in complex coordinates $`z` and their conjugates
+$`\operatorname{star}(z)` becomes two real polynomial equations, its real and imaginary parts, in
+the real coordinates $`\operatorname{Re} z` and $`\operatorname{Im} z`. So the subsets of complex
+coordinate spaces cut out by such equations are semialgebraic once complex coordinates are split
+into their real and imaginary parts. This is how complex algebraic sets, and sets such as the
+Hermitian matrices that also involve conjugation, enter real algebraic geometry.
 
-The real coordinates of `z : κ → ℂ` are indexed by `κ ⊕ κ`: `Sum.inl k` is the real part and
-`Sum.inr k` the imaginary part of `z k`, as in `TauCeti.complexToRealEuclidean`.
+The real coordinates of $`z : \kappa \to \mathbb{C}` are indexed by $`\kappa \oplus \kappa`:
+{forward_lean}`Sum.inl k` is the real part and {forward_lean}`Sum.inr k` the imaginary part of
+$`z(k)`, as in {name}`TauCeti.complexToRealEuclidean`.
 
 ## Main results
 
-* `TauCeti.isSemialgebraic_setOf_eval_ofReal_eq_zero`: the real points of a complex polynomial
-  equation form a semialgebraic set.
-* `TauCeti.isSemialgebraic_setOf_eval_sumElim_star_eq_zero`: the zero set of a polynomial in
-  complex coordinates and their conjugates is semialgebraic in the real coordinates.
-* `TauCeti.isSemialgebraicOn_complexToRealPi_of_forall_eq_iff`: a map between complex coordinate
-  spaces whose graph is cut out by such equations is semialgebraic in the real coordinates.
+* {forward}`TauCeti.isSemialgebraic_setOf_eval_ofReal_eq_zero`: the real points of a complex
+  polynomial equation form a semialgebraic set.
+* {forward}`TauCeti.isSemialgebraic_setOf_eval_sumElim_star_eq_zero`: the zero set of a polynomial
+  in complex coordinates and their conjugates is semialgebraic in the real coordinates.
+* {forward}`TauCeti.isSemialgebraicOn_complexToRealPi_of_forall_eq_iff`: a map between complex
+  coordinate spaces whose graph is cut out by such equations is semialgebraic in the real
+  coordinates.
 -/
 
 public section
@@ -40,9 +45,9 @@ namespace TauCeti
 
 variable {σ κ : Type*}
 
-/-- The real points `a : σ → ℝ` of a complex polynomial equation `r(a) = 0` form a semialgebraic
-set: it is cut out by the real polynomials whose coefficients are the real and the imaginary parts
-of the coefficients of `r`. -/
+/-- The real points $`a : \sigma \to \mathbb{R}` of a complex polynomial equation $`r(a) = 0` form a
+semialgebraic set: it is cut out by the real polynomials whose coefficients are the real and the
+imaginary parts of the coefficients of {lean}`r`. -/
 theorem isSemialgebraic_setOf_eval_ofReal_eq_zero (r : MvPolynomial σ ℂ) :
     IsSemialgebraic {a : σ → ℝ | eval (fun s ↦ (a s : ℂ)) r = 0} := by
   -- At a real point every monomial is real, so the real and imaginary parts of `r(a)` are the
@@ -55,9 +60,10 @@ theorem isSemialgebraic_setOf_eval_ofReal_eq_zero (r : MvPolynomial σ ℂ) :
   rw [h]
   exact (isSemialgebraic_eval_eq_zero _).inter (isSemialgebraic_eval_eq_zero _)
 
-/-- The zero set of a polynomial `q(z, star z)` in complex coordinates `z : κ → ℂ` and their
-conjugates is semialgebraic in the real coordinates `a : κ ⊕ κ → ℝ`, where
-`z k = a (Sum.inl k) + a (Sum.inr k) * I`. -/
+/-- The zero set of a polynomial $`q(z, \operatorname{star}(z))` in complex coordinates
+$`z : \kappa \to \mathbb{C}` and their conjugates is semialgebraic in the real coordinates
+$`a : \kappa \oplus \kappa \to \mathbb{R}`, where
+$`z_k = a(\operatorname{inl}(k)) + a(\operatorname{inr}(k)) \cdot i`. -/
 theorem isSemialgebraic_setOf_eval_sumElim_star_eq_zero (q : MvPolynomial (κ ⊕ κ) ℂ) :
     IsSemialgebraic {a : κ ⊕ κ → ℝ |
       eval (Sum.elim (fun k ↦ (a (.inl k) : ℂ) + a (.inr k) * I)
@@ -81,10 +87,11 @@ theorem isSemialgebraic_setOf_eval_sumElim_star_eq_zero (q : MvPolynomial (κ �
   simp only [h]
   exact isSemialgebraic_setOf_eval_ofReal_eq_zero _
 
-/-- A map `g` between complex coordinate spaces, read in the real coordinates given by
-`TauCeti.complexToRealPi`, is semialgebraic on a semialgebraic domain `s` when its graph over `s`
-is cut out by finitely many polynomial equations in the input and output coordinates and their
-conjugates: for `z ∈ s`, `g z = w` exactly when every `R k` vanishes at `(z, w)`. -/
+/-- A map {lean}`g` between complex coordinate spaces, read in the real coordinates given by
+{name}`TauCeti.complexToRealPi`, is semialgebraic on a semialgebraic domain {lean}`s` when its graph
+over {lean}`s` is cut out by finitely many polynomial equations in the input and output coordinates
+and their conjugates: for $`z \in s`, $`g(z) = w` exactly when every $`R(k)` vanishes at $`(z, w)`.
+-/
 theorem isSemialgebraicOn_complexToRealPi_of_forall_eq_iff {σ τ ι : Type*} [Fintype σ]
     [Fintype τ] [Finite ι] {g : (σ → ℂ) → (τ → ℂ)} {s : Set (σ → ℂ)}
     (hs : IsSemialgebraic ((complexToRealPi σ).symm ⁻¹' s))

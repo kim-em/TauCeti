@@ -24,72 +24,82 @@ import TauCeti.Geometry.RealAlgebraic.Semialgebraic.Complex
 import TauCeti.Geometry.RealAlgebraic.Semialgebraic.Derivative
 import TauCeti.RingTheory.Polynomial.Monic.Roots
 import TauCeti.Topology.Algebra.Module.Equiv.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Nash Weierstrass preparation and division theorems
 
-Let `f : (σ ⊕ Unit → ℝ) → ℝ` be a Nash germ at `p₀ = Sum.elim x₀ (fun _ ↦ t₀)`, with `σ` finite,
-and suppose that the vertical slice `t ↦ f (Sum.elim x₀ (fun _ ↦ t))` vanishes to finite order `d`
-at `t₀`. By the real analytic Weierstrass preparation theorem
-(`AnalyticAt.exists_weierstrassPreparation_real`), near `p₀` one has
-`f (x, t) = P_x (t - t₀) * u (x, t)` where `P_x = TauCeti.Polynomial.monicOfCoeff (c · x)` is a
-monic polynomial of degree `d` with real analytic coefficients vanishing at `x₀` and `u` is a
-nonvanishing real analytic unit. This file proves that the coefficient germs `c i` at `x₀` and the
-unit germ `u` at `p₀` are in fact *Nash germs* (`TauCeti.IsNashAt.exists_weierstrassPreparation`),
-and deduces the Nash Weierstrass division theorems
-(`TauCeti.IsNashAt.exists_weierstrassDivision_monicOfCoeff` and
-`TauCeti.IsNashAt.exists_weierstrassDivision`) together with general-position linear coordinate
-changes (`TauCeti.IsNashAt.exists_continuousLinearEquiv_analyticOrderAt_ne_top`).
+Let {forward_lean (ns := TauCeti)}`f : (σ ⊕ Unit → ℝ) → ℝ` be a Nash germ at
+{forward_lean}`p₀ = Sum.elim x₀ (fun _ ↦ t₀)`, with $`\sigma` finite, and suppose that the vertical
+slice {forward_lean}`fun t ↦ (f : (σ ⊕ Unit → ℝ) → ℝ) (Sum.elim x₀ (fun _ ↦ t))` vanishes to
+finite order $`d` at $`t_0`. By the real analytic Weierstrass preparation theorem
+({name}`AnalyticAt.exists_weierstrassPreparation_real`), near $`p_0` one has
+$`f(x, t) = P_x(t - t_0) \cdot u(x, t)` where $`P_x`, defined as
+{name}`TauCeti.Polynomial.monicOfCoeff` of $`i \mapsto c_i(x)`, is a monic polynomial of degree $`d`
+with real analytic coefficients vanishing at $`x_0` and $`u` is a nonvanishing real analytic unit.
+This file proves that the coefficient germs $`c_i` at $`x_0` and the unit germ $`u` at $`p_0` are in
+fact _Nash germs_ ({forward}`TauCeti.IsNashAt.exists_weierstrassPreparation`), and deduces the Nash
+Weierstrass division theorems ({forward}`TauCeti.IsNashAt.exists_weierstrassDivision_monicOfCoeff`
+and {forward}`TauCeti.IsNashAt.exists_weierstrassDivision`) together with general-position linear
+coordinate changes
+({forward}`TauCeti.IsNashAt.exists_continuousLinearEquiv_analyticOrderAt_ne_top`).
 
 ## Proof outline
 
-1. **Nashness of the preparation coefficients and unit.** Let `F` be a holomorphic extension of `f`
-   on an open neighborhood `V` whose realification has semialgebraic domain and graph
-   (`TauCeti.IsNashAt.exists_complexification`). Differentiating in the real vertical direction
-   shows by induction on `k` that every complex vertical derivative of `F` also has semialgebraic
-   real and imaginary parts on `V` (`TauCeti.IsSemialgebraicOn.iteratedDerivInr_scalar`). Shrinking
-   to a polydisc `ball x₀ δ × ball t₀ R` inside `V` on which the complexified Weierstrass unit `U`
-   is nonvanishing and all `d` complex roots of `P_x` lie in `ball 0 R`, a tuple `c' : Fin d → ℝ`
-   equals `fun i ↦ c i x` if and only if there exist `r ≤ d` pairwise distinct points `z l` in
-   `ball 0 R` with multiplicities `m l` summing to `d` such that `w ↦ F (x, w)` vanishes to exact
-   order `m l` at `t₀ + z l` (characterized by vanishing of the first `m l` vertical derivatives
-   and nonvanishing of the `m l`-th) and `c'` gives the coefficients of
-   `∏ l, (X - C (z l)) ^ m l`. Eliminating the root coordinates via Tarski–Seidenberg
-   (`TauCeti.IsSemialgebraic.setOf_exists_sumElim`) makes the graph of `x ↦ fun i ↦ c i x`
-   semialgebraic on `ball x₀ δ`, so each `c i` is Nash at `x₀` by the local Nash graph criterion.
-   Exact division of Nash germs (`TauCeti.IsNashAt.of_eventuallyEq_mul_left`) then makes the unit
-   `u` Nash at `p₀`.
+1. *Nashness of the preparation coefficients and unit.* Let $`F` be a holomorphic extension of $`f`
+   on an open neighborhood $`V` whose realification has semialgebraic domain and graph
+   ({name}`TauCeti.IsNashAt.exists_complexification`). Differentiating in the real vertical
+   direction shows by induction on $`k` that every complex vertical derivative of $`F` also has
+   semialgebraic real and imaginary parts on $`V`
+   ({name}`TauCeti.IsSemialgebraicOn.iteratedDerivInr_scalar`). Shrinking to a polydisc
+   $`\operatorname{ball}(x_0, \delta) \times \operatorname{ball}(t_0, R)` inside $`V` on which the
+   complexified Weierstrass unit $`U` is nonvanishing and all $`d` complex roots of $`P_x` lie in
+   $`\operatorname{ball}(0, R)`, a tuple $`c' : \operatorname{Fin}(d) \to \mathbb{R}` equals
+   $`i \mapsto c_i(x)` if and only if there exist $`r \le d` pairwise distinct points $`z_l` in
+   $`\operatorname{ball}(0, R)` with multiplicities $`m_l` summing to $`d` such that
+   $`w \mapsto F (x, w)` vanishes to exact order $`m_l` at $`t_0 + z l` (characterized by vanishing
+   of the first $`m_l` vertical derivatives and nonvanishing of the $`m_l`-th) and $`c'` gives the
+   coefficients of $`\prod_l (X - C(z_l))^{m_l}`. Eliminating the root coordinates via
+   Tarski–Seidenberg ({name}`TauCeti.IsSemialgebraic.setOf_exists_sumElim`) makes the graph of
+   $`x \mapsto (i \mapsto c_i(x))` semialgebraic on $`\operatorname{ball}(x_0, \delta)`, so each
+   $`c_i` is Nash at $`x_0` by the local Nash graph criterion. Exact division of Nash germs
+   ({name}`TauCeti.IsNashAt.of_eventuallyEq_mul_left`) then makes the unit $`u` Nash at $`p_0`.
 
-2. **Nash Weierstrass division.** Rather than repeating root-cluster elimination for Hermite
-   interpolation, division by a Nash Weierstrass polynomial `P_x` is deduced from preparation by
+2. *Nash Weierstrass division.* Rather than repeating root-cluster elimination for Hermite
+   interpolation, division by a Nash Weierstrass polynomial $`P_x` is deduced from preparation by
    Nirenberg's perturbation argument (Bochnak–Coste–Roy, Proposition 8.2.2): introducing one
-   auxiliary real parameter `ε`, the Nash germ `H (x, ε, t) = P_x (t - t₀) - ε * g (x, t)` has
-   vertical slice `(t - t₀) ^ d` at `(x₀, 0)`, hence admits a Nash Weierstrass preparation
-   `P_{A (x, ε)} (t - t₀) * U (x, ε, t)`. At `ε = 0`, uniqueness of the real Weierstrass
-   preparation (`TauCeti.eventuallyEq_of_weierstrassPreparation_sumElim_real`) identifies
-   `A (x, 0) = c x` and `U (x, 0, t) = 1`; differentiating the factorization with respect to `ε`
-   at `ε = 0` (`TauCeti.IsNashAt.fderiv_apply`) yields
-   `g = P_x * (-∂_ε U) + ∑ i, (-∂_ε A_i) * (t - t₀) ^ i` with Nash quotient and remainder
-   coefficients.
+   auxiliary real parameter $`\varepsilon`, the Nash germ
+   $`H(x, \varepsilon, t) = P_x(t - t_0) - \varepsilon \cdot g(x, t)` has vertical slice
+   $`(t - t_0)^d` at $`(x_0, 0)`, hence admits a Nash Weierstrass preparation
+   $`P_{A(x, \varepsilon)}(t - t_0) \cdot U(x, \varepsilon, t)`. At $`\varepsilon = 0`, uniqueness
+   of the real Weierstrass preparation
+   ({name}`TauCeti.eventuallyEq_of_weierstrassPreparation_sumElim_real`) identifies
+   $`A(x, 0) = c(x)` and $`U(x, 0, t) = 1`; differentiating the factorization with respect to
+   $`\varepsilon` at $`\varepsilon = 0` ({name}`TauCeti.IsNashAt.fderiv_apply`) yields
+   $`g = P_x \cdot (-\partial_\varepsilon U) + \sum_i (-\partial_\varepsilon A_i) \cdot (t - t_0)^i`
+   with Nash quotient and remainder coefficients.
 
 ## Main declarations
 
-* `TauCeti.IsNashAt.exists_continuousLinearEquiv_analyticOrderAt_ne_top`: general-position linear
-  change of coordinates making a non-identically-zero Nash germ regular in the vertical variable.
-* `TauCeti.isNashAt_weierstrassPreparation_coeff`: the coefficients of any real analytic
+* {forward}`TauCeti.IsNashAt.exists_continuousLinearEquiv_analyticOrderAt_ne_top`: general-position
+  linear change of coordinates making a non-identically-zero Nash germ regular in the vertical
+  variable.
+* {forward}`TauCeti.isNashAt_weierstrassPreparation_coeff`: the coefficients of any real analytic
   Weierstrass preparation of a Nash germ are Nash germs.
-* `TauCeti.IsNashAt.exists_weierstrassPreparation`: **Nash Weierstrass preparation theorem.**
-* `TauCeti.IsNashAt.exists_weierstrassDivision_monicOfCoeff`,
-  `TauCeti.IsNashAt.exists_weierstrassDivision`: **Nash Weierstrass division theorems.**
+* {forward}`TauCeti.IsNashAt.exists_weierstrassPreparation`: *Nash Weierstrass preparation theorem.*
+* {forward}`TauCeti.IsNashAt.exists_weierstrassDivision_monicOfCoeff`,
+  {forward}`TauCeti.IsNashAt.exists_weierstrassDivision`: *Nash Weierstrass division theorems.*
 
 ## References
 
-* J. Bochnak, M. Coste, M.-F. Roy, *Real Algebraic Geometry*, Ergebnisse der Mathematik und ihrer
+* J. Bochnak, M. Coste, M.-F. Roy, _Real Algebraic Geometry_, Ergebnisse der Mathematik und ihrer
   Grenzgebiete (3) 36, Springer, 1998, Sections 8.1 and 8.2.
-* J. M. Ruiz, *The Basic Theory of Power Series*, Advanced Lectures in Mathematics, Vieweg, 1993,
+* J. M. Ruiz, _The Basic Theory of Power Series_, Advanced Lectures in Mathematics, Vieweg, 1993,
   Chapter III.
-* S. Łojasiewicz, *Introduction to Complex Analytic Geometry*, Birkhäuser, 1991.
-* S. G. Krantz, H. R. Parks, *A Primer of Real Analytic Functions*, second edition, Birkhäuser,
+* S. Łojasiewicz, _Introduction to Complex Analytic Geometry_, Birkhäuser, 1991.
+* S. G. Krantz, H. R. Parks, _A Primer of Real Analytic Functions_, second edition, Birkhäuser,
   2002, Section 6.1.
 -/
 
@@ -105,11 +115,12 @@ section LinearCoordinates
 
 variable {σ : Type*} [Fintype σ]
 
-/-- **General position in the vertical variable for Nash germs.** Let `f : (σ ⊕ Unit → ℝ) → ℝ` be
-a Nash germ at `p` that does not vanish on a neighborhood of `p`. Then there exist a continuous
-linear automorphism `L` of `σ ⊕ Unit → ℝ` and coordinates `(x₀, t₀)` with
-`L (Sum.elim x₀ (fun _ ↦ t₀)) = p` such that `f ∘ L` is a Nash germ at `Sum.elim x₀ (fun _ ↦ t₀)`
-and its vertical slice `t ↦ f (L (Sum.elim x₀ (fun _ ↦ t)))` has finite analytic order at `t₀`. -/
+/-- *General position in the vertical variable for Nash germs.* Let {lean}`f : (σ ⊕ Unit → ℝ) → ℝ`
+be a Nash germ at {lean}`p` that does not vanish on a neighborhood of {lean}`p`. Then there exist a
+continuous linear automorphism $`L` of {lean}`σ ⊕ Unit → ℝ` and coordinates $`(x_0, t_0)` with
+{forward_lean}`(L : (σ ⊕ Unit → ℝ) ≃L[ℝ] (σ ⊕ Unit → ℝ)) (Sum.elim x₀ (fun _ ↦ t₀)) = p` such that
+$`f \circ L` is a Nash germ at {forward_lean}`Sum.elim x₀ (fun _ ↦ t₀)` and its vertical slice
+{forward_lean}`fun t ↦ (f ∘ L) (Sum.elim x₀ (fun _ ↦ t))` has finite analytic order at $`t_0`. -/
 theorem IsNashAt.exists_continuousLinearEquiv_analyticOrderAt_ne_top
     {f : (σ ⊕ Unit → ℝ) → ℝ} {p : σ ⊕ Unit → ℝ} (hf : IsNashAt f p) (hf0 : ¬ f =ᶠ[𝓝 p] 0) :
     ∃ (L : (σ ⊕ Unit → ℝ) ≃L[ℝ] (σ ⊕ Unit → ℝ)) (x₀ : σ → ℝ) (t₀ : ℝ),
@@ -138,9 +149,9 @@ section Preparation
 
 variable {σ : Type*} [Fintype σ]
 
-/-- By the holomorphic identity principle on real points, any holomorphic extension `F` of `f` near
-`p₀ = Sum.elim x₀ (fun _ ↦ t₀)` agrees as a germ with the complexified Weierstrass factorization of
-`f`. -/
+/-- By the holomorphic identity principle on real points, any holomorphic extension {lean}`F` of
+{lean}`f` near {forward_lean}`p₀ = Sum.elim x₀ (fun _ ↦ t₀)` agrees as a germ with the complexified
+Weierstrass factorization of {lean}`f`. -/
 private theorem eventuallyEq_complexification_weierstrassPreparation {d : ℕ}
     {f : (σ ⊕ Unit → ℝ) → ℝ} {x₀ : σ → ℝ} {t₀ : ℝ}
     {c : Fin d → (σ → ℝ) → ℝ} {u : (σ → ℝ) × ℝ → ℝ}
@@ -197,13 +208,17 @@ private theorem eventuallyEq_complexification_weierstrassPreparation {d : ℕ}
   congr 1
   exact Finset.sum_congr rfl fun i _ ↦ congrArg (· * _) (hpC i).symm
 
-/-- For a Nash germ `f` with real Weierstrass preparation `(c, u)` at `(x₀, t₀)`, there exist an
-open set `V`, a holomorphic extension `F` of `f` on `V` with semialgebraic realified graph on `V`,
-and radii `R, δ > 0` such that for all `x ∈ ball x₀ δ`, every root of
-`monicOfCoeff (fun i ↦ (c i x : ℂ))` lies in `ball 0 R`, and for every `ζ ∈ ball 0 R`,
-`Sum.elim (fun i ↦ (x i : ℂ)) (fun _ ↦ t₀ + ζ) ∈ V` and the analytic order of
-`w ↦ F (Sum.elim (fun i ↦ (x i : ℂ)) (fun _ ↦ w))` at `t₀ + ζ` equals the root multiplicity of
-`ζ` in `monicOfCoeff (fun i ↦ (c i x : ℂ))`. -/
+/-- For a Nash germ {lean}`f` with real Weierstrass preparation $`(c, u)` at $`(x_0, t_0)`, there
+exist an open set $`V`, a holomorphic extension $`F` of {lean}`f` on $`V` with semialgebraic
+realified graph on $`V`, and radii $`R, \delta > 0` such that for all
+$`x \in \operatorname{ball}(x_0, \delta)`, every root of
+$`\operatorname{monicOfCoeff}(i \mapsto c_i(x))` lies in {forward_lean}`ball 0 R`, and for every
+{forward_lean}`ζ ∈ ball 0 R`,
+{forward_lean}`Sum.elim (fun i ↦ ((x : σ → ℝ) i : ℂ)) (fun _ ↦ t₀ + ζ) ∈ (V : Set (σ ⊕ Unit → ℂ))`
+and the analytic order of
+{forward_lean}`fun w ↦ (F : (σ ⊕ Unit → ℂ) → ℂ) (Sum.elim (fun i ↦ ((x : σ → ℝ) i : ℂ)) fun _ ↦ w)`
+at $`t_0 + \zeta` equals the root multiplicity of $`\zeta` in
+$`\operatorname{monicOfCoeff}(i \mapsto c_i(x))`. -/
 private theorem exists_polydisc_weierstrass_rootMultiplicity {d : ℕ}
     {f : (σ ⊕ Unit → ℝ) → ℝ} {x₀ : σ → ℝ} {t₀ : ℝ}
     {c : Fin d → (σ → ℝ) → ℝ} {u : (σ → ℝ) × ℝ → ℝ}
@@ -290,7 +305,7 @@ private theorem exists_polydisc_weierstrass_rootMultiplicity {d : ℕ}
     Polynomial.analyticOrderAt_eval_sub_mul_of_ne_zero (Polynomial.monic_monicOfCoeff _).ne_zero
       (t₀ : ℂ) hU_slice_an (hballZ hz₀_pt).2.1
 
-/-- The locus where `r` complex coordinates encoded as real and imaginary parts are pairwise
+/-- The locus where {lean}`r` complex coordinates encoded as real and imaginary parts are pairwise
 distinct is semialgebraic. -/
 private theorem isSemialgebraic_rootCluster_pairwise_ne {α : Type*} {r : ℕ} :
     let ν := α ⊕ (Fin r ⊕ Fin r)
@@ -314,8 +329,8 @@ private theorem isSemialgebraic_rootCluster_pairwise_ne {α : Type*} {r : ℕ} :
   by_cases hll : l ≠ l' <;> simp [hll, Z, sub_eq_zero]
 
 omit [Fintype σ] in
-/-- The locus where `d` real polynomial-coefficient variables match the lower coefficients of
-`∏ l, (X - C (z l)) ^ (m l : ℕ)` for complex roots `z l` encoded as real and imaginary parts is
+/-- The locus where {lean}`d` real polynomial-coefficient variables match the lower coefficients of
+$`\prod_l (X - C(z_l))^{m_l}` for complex roots $`z_l` encoded as real and imaginary parts is
 semialgebraic. -/
 private theorem isSemialgebraic_rootCluster_coeff {d r : ℕ} (m : Fin r → ℕ) :
     let ν := (σ ⊕ Fin d) ⊕ (Fin r ⊕ Fin r)
@@ -342,8 +357,8 @@ private theorem isSemialgebraic_rootCluster_coeff {d r : ℕ} (m : Fin r → ℕ
   simpa only [Polynomial.coeff_map] using
     (congrArg (fun p : ℂ[X] ↦ p.coeff (i : ℕ)) hmap).symm
 
-/-- On `ball x₀ δ`, each fixed root-cluster shape `(r, m)` defines a semialgebraic relation on
-`(x, c')` after projecting out the `r` complex root coordinates. -/
+/-- On {lean}`ball x₀ δ`, each fixed root-cluster shape $`(r, m)` defines a semialgebraic relation
+on $`(x, c')` after projecting out the {lean}`r` complex root coordinates. -/
 private theorem isSemialgebraic_rootCluster_branch {d : ℕ} {V : Set (σ ⊕ Unit → ℂ)}
     {F : (σ ⊕ Unit → ℂ) → ℂ} (hVo : IsOpen V) (hFV : AnalyticOnNhd ℂ F V)
     (hFS : IsSemialgebraicOn
@@ -422,10 +437,10 @@ private theorem isSemialgebraic_rootCluster_branch {d : ℕ} {V : Set (σ ⊕ Un
     fun ⟨hx, y, ⟨⟨⟨h1, h2⟩, h3⟩, h4⟩⟩ ↦ ⟨hx, y, h1, h2, h3, h4⟩⟩
 
 /-- The lower coefficients of every real analytic Weierstrass preparation of a Nash germ are Nash
-germs: if a Nash germ `f` at `(x₀, t₀)` agrees near that point with `P_x (t - t₀) * u (x, t)`, where
-`P_x = TauCeti.Polynomial.monicOfCoeff (c · x)` has coefficients analytic at `x₀` and vanishing
-there, and `u` is analytic and nonvanishing at `(x₀, t₀)`, then each `c i` is a Nash germ at
-`x₀`. -/
+germs: if a Nash germ {lean}`f` at $`(x_0, t_0)` agrees near that point with
+$`P_x(t - t_0) \cdot u(x, t)`, where $`P_x`, defined as {name}`TauCeti.Polynomial.monicOfCoeff` of
+$`i \mapsto c_i(x)`, has coefficients analytic at {lean}`x₀` and vanishing there, and {lean}`u` is
+analytic and nonvanishing at $`(x_0, t_0)`, then each {lean}`c i` is a Nash germ at {lean}`x₀`. -/
 theorem isNashAt_weierstrassPreparation_coeff {d : ℕ}
     {f : (σ ⊕ Unit → ℝ) → ℝ} {x₀ : σ → ℝ} {t₀ : ℝ}
     {c : Fin d → (σ → ℝ) → ℝ} {u : (σ → ℝ) × ℝ → ℝ}
@@ -504,12 +519,14 @@ theorem isNashAt_weierstrassPreparation_coeff {d : ℕ}
     rw [← hP_coeff j, hP_eq]
     exact (hcoeff j).symm
 
-/-- **Nash Weierstrass preparation theorem.** Let `f : (σ ⊕ Unit → ℝ) → ℝ` be a Nash germ at
-`Sum.elim x₀ (fun _ ↦ t₀)`, with `σ` finite, and suppose the vertical slice
-`t ↦ f (Sum.elim x₀ (fun _ ↦ t))` vanishes to finite order `d` at `t₀`. Then there exist Nash
-coefficient germs `c : Fin d → (σ → ℝ) → ℝ` at `x₀` vanishing at `x₀` and a Nash germ `u` at
-`Sum.elim x₀ (fun _ ↦ t₀)` nonvanishing there such that near `Sum.elim x₀ (fun _ ↦ t₀)`,
-`f p = (Polynomial.monicOfCoeff (fun i ↦ c i (p ∘ Sum.inl))).eval (p (Sum.inr ()) - t₀) * u p`. -/
+/-- *Nash Weierstrass preparation theorem.* Let {lean}`f : (σ ⊕ Unit → ℝ) → ℝ` be a Nash germ at
+{lean}`Sum.elim x₀ (fun _ ↦ t₀)`, with {lean}`σ` finite, and suppose the vertical slice
+{lean}`fun t ↦ f (Sum.elim x₀ (fun _ ↦ t))` vanishes to finite order {lean}`d` at {lean}`t₀`. Then
+there exist Nash coefficient germs {forward_lean}`c : Fin d → (σ → ℝ) → ℝ` at {lean}`x₀` vanishing
+at {lean}`x₀` and a Nash germ $`u` at {lean}`Sum.elim x₀ (fun _ ↦ t₀)` nonvanishing there such that
+near {lean}`Sum.elim x₀ (fun _ ↦ t₀)`,
+$`f(p) = \operatorname{eval}(p(\operatorname{inr}()) - t_0, \operatorname{monicOfCoeff}(i \mapsto c_i(p \circ \operatorname{inl}))) \cdot u(p)`.
+-/
 theorem IsNashAt.exists_weierstrassPreparation {f : (σ ⊕ Unit → ℝ) → ℝ}
     {x₀ : σ → ℝ} {t₀ : ℝ} {d : ℕ} (hf : IsNashAt f (Sum.elim x₀ (fun _ ↦ t₀)))
     (hd : analyticOrderAt (fun t ↦ f (Sum.elim x₀ (fun _ ↦ t))) t₀ = d) :
@@ -568,7 +585,8 @@ section Division
 
 variable {σ : Type*} [Fintype σ]
 
-/-- Continuous linear map embedding `x : σ → ℝ` at `ε = 0` into `σ ⊕ Unit → ℝ`. -/
+/-- Continuous linear map embedding $`x : \sigma \to \mathbb{R}` at $`\varepsilon = 0` into
+{lean}`σ ⊕ Unit → ℝ`. -/
 private def embedZero (σ : Type*) : (σ → ℝ) →L[ℝ] (σ ⊕ Unit → ℝ) :=
   ContinuousLinearMap.pi fun j ↦ match j with
     | .inl i => ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : σ ↦ ℝ) i
@@ -579,8 +597,8 @@ private theorem embedZero_apply {σ : Type*} (x : σ → ℝ) :
     embedZero σ x = Sum.elim x (fun _ ↦ 0) := by
   ext (i | ⟨⟩) <;> simp [embedZero]
 
-/-- Continuous linear map embedding `(x, t) : σ ⊕ Unit → ℝ` at `ε = 0` into
-`(σ ⊕ Unit) ⊕ Unit → ℝ`. -/
+/-- Continuous linear map embedding $`(x, t)` of type {lean}`σ ⊕ Unit → ℝ` at $`\varepsilon = 0`
+into {lean}`(σ ⊕ Unit) ⊕ Unit → ℝ`. -/
 private def embedZeroProd (σ : Type*) : (σ ⊕ Unit → ℝ) →L[ℝ] ((σ ⊕ Unit) ⊕ Unit → ℝ) :=
   ContinuousLinearMap.pi fun j ↦ match j with
     | .inl (.inl i) => ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : σ ⊕ Unit ↦ ℝ) (.inl i)
@@ -593,8 +611,8 @@ private theorem embedZeroProd_apply {σ : Type*} (p : σ ⊕ Unit → ℝ) :
       Sum.elim (Sum.elim (p ∘ Sum.inl) (fun _ ↦ 0)) (fun _ ↦ p (Sum.inr ())) := by
   ext ((i | ⟨⟩) | ⟨⟩) <;> simp [embedZeroProd]
 
-/-- Continuous linear projection forgetting the perturbation coordinate `ε` from
-`((σ ⊕ Unit) ⊕ Unit) → ℝ` to `σ ⊕ Unit → ℝ`. -/
+/-- Continuous linear projection forgetting the perturbation coordinate $`\varepsilon` from
+{lean}`((σ ⊕ Unit) ⊕ Unit) → ℝ` to {lean}`σ ⊕ Unit → ℝ`. -/
 private def projDropMiddle (σ : Type*) : ((σ ⊕ Unit) ⊕ Unit → ℝ) →L[ℝ] (σ ⊕ Unit → ℝ) :=
   ContinuousLinearMap.pi fun j ↦ match j with
     | .inl i =>
@@ -609,8 +627,9 @@ private theorem projDropMiddle_apply {σ : Type*} (q : (σ ⊕ Unit) ⊕ Unit �
 
 omit [Fintype σ] in
 /-- Differentiating the perturbed preparation
-`P_x (t - t₀) - ε * g (x, t) = P_{A (x, ε)} (t - t₀) * U (x, ε, t)` with respect to `ε` at `ε = 0`,
-where `A (x, 0) = c x` and `U (x, 0, t) = 1`, yields the Weierstrass division identity for `g`. -/
+$`P_x(t - t_0) - \varepsilon \cdot g(x, t) = P_{A(x, \varepsilon)}(t - t_0) \cdot U(x, \varepsilon, t)`
+with respect to $`\varepsilon` at $`\varepsilon = 0`, where $`A(x, 0) = c(x)` and $`U(x, 0, t) = 1`,
+yields the Weierstrass division identity for {lean}`g`. -/
 private theorem weierstrassDivision_eq_of_perturbed_preparation [Finite σ] {d : ℕ}
     {c : Fin d → (σ → ℝ) → ℝ} {g : (σ ⊕ Unit → ℝ) → ℝ}
     {A : Fin d → ((σ ⊕ Unit) → ℝ) → ℝ} {U : ((σ ⊕ Unit) ⊕ Unit → ℝ) → ℝ}
@@ -681,10 +700,10 @@ private theorem weierstrassDivision_eq_of_perturbed_preparation [Finite σ] {d :
   rw [hgp, neg_add, add_comm, ← Finset.sum_neg_distrib]
   simp only [mul_neg, neg_mul, x, t, y₀, q₀, vA, vU]
 
-/-- From a real analytic Weierstrass preparation `(A, U)` of the perturbed germ
-`P_x (t - t₀) - ε * g (x, t)`, uniqueness at `ε = 0` identifies `A (x, 0) = c x` and
-`U (x, 0, t) = 1`, and differentiating in `ε` at `0` produces the germ-level Weierstrass division
-identity for `g`. -/
+/-- From a real analytic Weierstrass preparation $`(A, U)` of the perturbed germ
+$`P_x(t - t_0) - \varepsilon \cdot g(x, t)`, uniqueness at $`\varepsilon = 0` identifies
+$`A(x, 0) = c(x)` and $`U(x, 0, t) = 1`, and differentiating in $`\varepsilon` at $`0` produces the
+germ-level Weierstrass division identity for {lean}`g`. -/
 private theorem weierstrassDivision_eventuallyEq_of_perturbed_preparation {d : ℕ}
     {c : Fin d → (σ → ℝ) → ℝ} {g : (σ ⊕ Unit → ℝ) → ℝ} {x₀ : σ → ℝ} {t₀ : ℝ}
     {A : Fin d → ((σ ⊕ Unit) → ℝ) → ℝ} {U : ((σ ⊕ Unit) ⊕ Unit → ℝ) → ℝ}
@@ -757,13 +776,14 @@ private theorem weierstrassDivision_eventuallyEq_of_perturbed_preparation {d : �
     (by simpa [ιQ] using hUd.differentiableAt) (by simpa [ιY] using hAc)
     (by simpa [ιQ] using hU1) hline_ev
 
-/-- **Nash Weierstrass division by a Nash Weierstrass polynomial.** Let `c : Fin d → (σ → ℝ) → ℝ`
-be Nash germs at `x₀` vanishing at `x₀`, with `σ` finite, and let `g : (σ ⊕ Unit → ℝ) → ℝ` be a
-Nash germ at `Sum.elim x₀ (fun _ ↦ t₀)`. Then there exist a Nash germ `q` at
-`Sum.elim x₀ (fun _ ↦ t₀)` and Nash germs `r : Fin d → (σ → ℝ) → ℝ` at `x₀` such that near
-`Sum.elim x₀ (fun _ ↦ t₀)`,
-`g p = (Polynomial.monicOfCoeff (fun i ↦ c i (p ∘ Sum.inl))).eval (p (Sum.inr ()) - t₀) * q p +
-  ∑ i : Fin d, r i (p ∘ Sum.inl) * (p (Sum.inr ()) - t₀) ^ (i : ℕ)`. -/
+/-- *Nash Weierstrass division by a Nash Weierstrass polynomial.* Let
+{lean}`c : Fin d → (σ → ℝ) → ℝ` be Nash germs at {lean}`x₀` vanishing at {lean}`x₀`, with {lean}`σ`
+finite, and let {lean}`g : (σ ⊕ Unit → ℝ) → ℝ` be a Nash germ at {lean}`Sum.elim x₀ (fun _ ↦ t₀)`.
+Then there exist a Nash germ $`q` at {lean}`Sum.elim x₀ (fun _ ↦ t₀)` and Nash germs
+{forward_lean}`r : Fin d → (σ → ℝ) → ℝ` at {lean}`x₀` such that near
+{lean}`Sum.elim x₀ (fun _ ↦ t₀)`,
+$`g(p) = \operatorname{eval}(p(\operatorname{inr}()) - t_0, \operatorname{monicOfCoeff}(i \mapsto c_i(p \circ \operatorname{inl}))) \cdot q(p) + \sum_{i : \operatorname{Fin}(d)} r_i(p \circ \operatorname{inl}) \cdot (p(\operatorname{inr}()) - t_0)^{i}`.
+-/
 theorem IsNashAt.exists_weierstrassDivision_monicOfCoeff {d : ℕ}
     {c : Fin d → (σ → ℝ) → ℝ} {g : (σ ⊕ Unit → ℝ) → ℝ} {x₀ : σ → ℝ} {t₀ : ℝ}
     (hg : IsNashAt g (Sum.elim x₀ (fun _ ↦ t₀))) (hc : ∀ i, IsNashAt (c i) x₀)
@@ -810,12 +830,14 @@ theorem IsNashAt.exists_weierstrassDivision_monicOfCoeff {d : ℕ}
   exact weierstrassDivision_eventuallyEq_of_perturbed_preparation
     (fun i ↦ (hc i).analyticAt) hc0 (fun i ↦ (hA i).analyticAt) hU.analyticAt hU0 hH_prep
 
-/-- **Nash Weierstrass division theorem.** Let `f, g : (σ ⊕ Unit → ℝ) → ℝ` be Nash germs at
-`Sum.elim x₀ (fun _ ↦ t₀)`, with `σ` finite, and suppose the vertical slice
-`t ↦ f (Sum.elim x₀ (fun _ ↦ t))` vanishes to finite order `d` at `t₀`. Then there exist a Nash
-germ `q` at `Sum.elim x₀ (fun _ ↦ t₀)` and Nash germs `r : Fin d → (σ → ℝ) → ℝ` at `x₀` such that
-near `Sum.elim x₀ (fun _ ↦ t₀)`,
-`g p = f p * q p + ∑ i : Fin d, r i (p ∘ Sum.inl) * (p (Sum.inr ()) - t₀) ^ (i : ℕ)`. -/
+/-- *Nash Weierstrass division theorem.* Let {lean}`f` and {lean}`g` of type
+{lean}`(σ ⊕ Unit → ℝ) → ℝ` be Nash germs at {lean}`Sum.elim x₀ (fun _ ↦ t₀)`, with {lean}`σ` finite,
+and suppose the vertical slice {lean}`fun t ↦ f (Sum.elim x₀ (fun _ ↦ t))` vanishes to finite order
+{lean}`d` at {lean}`t₀`. Then there exist a Nash germ $`q` at {lean}`Sum.elim x₀ (fun _ ↦ t₀)` and
+Nash germs {forward_lean}`r : Fin d → (σ → ℝ) → ℝ` at {lean}`x₀` such that near
+{lean}`Sum.elim x₀ (fun _ ↦ t₀)`,
+$`g(p) = f(p) \cdot q(p) + \sum_{i : \operatorname{Fin}(d)} r_i(p \circ \operatorname{inl}) \cdot (p(\operatorname{inr}()) - t_0)^{i}`.
+-/
 theorem IsNashAt.exists_weierstrassDivision {f g : (σ ⊕ Unit → ℝ) → ℝ}
     {x₀ : σ → ℝ} {t₀ : ℝ} {d : ℕ} (hg : IsNashAt g (Sum.elim x₀ (fun _ ↦ t₀)))
     (hf : IsNashAt f (Sum.elim x₀ (fun _ ↦ t₀)))

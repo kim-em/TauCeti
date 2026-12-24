@@ -10,6 +10,8 @@ public import TauCeti.Geometry.RicciFlow.ReducedGeometry.Distance
 public import TauCeti.Geometry.Manifold.MFDeriv.Curve
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.VectorSpace
 
+set_option doc.verso true
+
 /-!
 # Identification of the Euclidean backward action
 
@@ -19,7 +21,7 @@ variational model with the metric used by the geodesic and curvature APIs.
 The reduced distance of the static standard metric equals the Euclidean reduced length
 at positive backward times on slabs contained in the allowed time set.
 
-For the action convention see J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*
+For the action convention see J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_
 (2007), Definitions 6.1–6.2. Related formalizations:
 https://github.com/frenzymath/lean-eval-submissions and
 https://github.com/frenzymath/PoincareConjecture.

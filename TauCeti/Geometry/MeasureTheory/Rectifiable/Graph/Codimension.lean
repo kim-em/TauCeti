@@ -10,30 +10,34 @@ public import TauCeti.Analysis.Calculus.FDeriv.WithLp
 public import Mathlib.Analysis.Normed.Lp.MeasurableSpace
 import Mathlib.Analysis.Calculus.Rademacher
 import TauCeti.Geometry.Euclidean.Volume.Density
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Approximate tangent planes of graphs in every codimension
 
-Let `E` and `F` be finite-dimensional real inner product spaces and `φ : E → F`, with graph
-parametrization `G(x) = (x, φ x)` into the `L²` product `WithLp 2 (E × F)`. At every point `x`
-where `φ` is differentiable, the approximate tangent `(dim E)`-plane of the graph `G(E)` at `G(x)`
-exists, is unique, and is the graph `{(v, Dφ(x) v)}` of the derivative
-(`HasFDerivAt.approximateTangentPlane_range_graph_eq`); the same holds for the graph over any
-neighbourhood of `x`, and, for differentiability within a set `s`, over `s` at points of Lebesgue
-density one of `s`. Hence for a Lipschitz `φ` this holds at almost every point, by Rademacher's
-theorem (`LipschitzWith.ae_approximateTangentPlane_range_graph_eq`), and for a differentiable `φ`,
-for instance a `C¹` one, at every point
-(`DifferentiableAt.approximateTangentPlane_range_graph_eq`).
+Let $`E` and $`F` be finite-dimensional real inner product spaces and $`\varphi : E \to F`, with
+graph parametrization $`G(x) = (x, \varphi x)` into the $`L^2` product
+{forward_lean}`WithLp 2 (E × F)`. At every point $`x` where $`\varphi` is differentiable, the
+approximate tangent $`(\dim E)`-plane of the graph $`G(E)` at $`G(x)` exists, is unique, and is the
+graph $`\{(v, D\varphi(x) v)\}` of the derivative
+({forward}`HasFDerivAt.approximateTangentPlane_range_graph_eq`); the same holds for the graph over
+any neighbourhood of $`x`, and, for differentiability within a set $`s`, over $`s` at points of
+Lebesgue density one of $`s`. Hence for a Lipschitz $`\varphi` this holds at almost every point, by
+Rademacher's theorem ({forward}`LipschitzWith.ae_approximateTangentPlane_range_graph_eq`), and for a
+differentiable $`\varphi`, for instance a $`C^1` one, at every point
+({forward}`DifferentiableAt.approximateTangentPlane_range_graph_eq`).
 
-The graph parametrization is `1`-antilipschitz (`TauCeti.antilipschitzWith_graph`) and its
-derivative is the injective linear graph `ContinuousLinearMap.graphL`, so this is
-`HasFDerivWithinAt.approximateTangentPlane_image_eq_range`. For `F = ℝ` and the normal graph
-`x ↦ (φ x, x)` the corresponding statements are in
-`TauCeti.Geometry.MeasureTheory.Rectifiable.Graph.Basic`.
+The graph parametrization is $`1`-antilipschitz ({name}`TauCeti.antilipschitzWith_graph`) and its
+derivative is the injective linear graph {name}`ContinuousLinearMap.graphL`, so this is
+{name}`HasFDerivWithinAt.approximateTangentPlane_image_eq_range`. For $`F = \mathbb{R}` and the
+normal graph $`x \mapsto (\varphi x, x)` the corresponding statements are in
+{module -checked}`TauCeti.Geometry.MeasureTheory.Rectifiable.Graph.Basic`.
 
 ## References
 
-* L. Simon, *Lectures on Geometric Measure Theory*, §11 (approximate tangent planes).
+* L. Simon, _Lectures on Geometric Measure Theory_, §11 (approximate tangent planes).
 -/
 
 public section
@@ -54,17 +58,18 @@ variable (hφ : HasFDerivWithinAt φ A s x) (hx : x ∈ s)
     (𝓝[>] 0) (𝓝 1))
 include hφ hx hdens
 
-/-- **Uniqueness of the approximate tangent plane of a graph.** If `φ` is differentiable within
-`s` at a point `x ∈ s` of Lebesgue density one of `s`, the only approximate tangent `(dim E)`-plane
-of the graph of `φ` over `s` at `(x, φ x)` is the graph of the derivative. -/
+/-- *Uniqueness of the approximate tangent plane of a graph.* If {lean}`φ` is differentiable within
+{lean}`s` at a point $`x \in s` of Lebesgue density one of {lean}`s`, the only approximate tangent
+$`(\dim E)`-plane of the graph of {lean}`φ` over {lean}`s` at {lean}`(x, φ x)` is the graph of the
+derivative. -/
 theorem isApproximateTangentPlane_graph_image_iff :
     IsApproximateTangentPlane (finrank ℝ E) ((fun y => WithLp.toLp 2 (y, φ y)) '' s)
         (WithLp.toLp 2 (x, φ x)) Q ↔ Q = LinearMap.range A.graphL.toLinearMap :=
   hφ.graph.isApproximateTangentPlane_image_iff A.injective_graphL
     ((antilipschitzWith_graph φ).domRestrict s) hx hdens
 
-/-- **The approximate tangent plane of a graph** over `s`, at a point `x ∈ s` of density one where
-`φ` is differentiable within `s`, is the graph of the derivative. -/
+/-- *The approximate tangent plane of a graph* over {lean}`s`, at a point $`x \in s` of density one
+where {lean}`φ` is differentiable within {lean}`s`, is the graph of the derivative. -/
 theorem approximateTangentPlane_graph_image_eq :
     approximateTangentPlane (finrank ℝ E) ((fun y => WithLp.toLp 2 (y, φ y)) '' s)
         (WithLp.toLp 2 (x, φ x)) = LinearMap.range A.graphL.toLinearMap :=
@@ -78,24 +83,25 @@ namespace HasFDerivAt
 variable (hφ : HasFDerivAt φ A x)
 include hφ
 
-/-- Over a neighbourhood `s` of a point of differentiability `x`, the only approximate tangent
-`(dim E)`-plane of the graph of `φ` at `(x, φ x)` is the graph of the derivative. -/
+/-- Over a neighbourhood {lean}`s` of a point of differentiability {lean}`x`, the only approximate
+tangent $`(\dim E)`-plane of the graph of {lean}`φ` at {lean}`(x, φ x)` is the graph of the
+derivative. -/
 theorem isApproximateTangentPlane_graph_image_iff (hs : s ∈ 𝓝 x) :
     IsApproximateTangentPlane (finrank ℝ E) ((fun y => WithLp.toLp 2 (y, φ y)) '' s)
         (WithLp.toLp 2 (x, φ x)) Q ↔ Q = LinearMap.range A.graphL.toLinearMap :=
   hφ.hasFDerivWithinAt.isApproximateTangentPlane_graph_image_iff (mem_of_mem_nhds hs)
     (tendsto_volume_inter_closedBall_div_of_mem_nhds hs)
 
-/-- The approximate tangent plane of the graph of `φ` over a neighbourhood `s` of a point of
-differentiability `x` is the graph of the derivative. -/
+/-- The approximate tangent plane of the graph of {lean}`φ` over a neighbourhood {lean}`s` of a
+point of differentiability {lean}`x` is the graph of the derivative. -/
 theorem approximateTangentPlane_graph_image_eq (hs : s ∈ 𝓝 x) :
     approximateTangentPlane (finrank ℝ E) ((fun y => WithLp.toLp 2 (y, φ y)) '' s)
         (WithLp.toLp 2 (x, φ x)) = LinearMap.range A.graphL.toLinearMap :=
   hφ.hasFDerivWithinAt.approximateTangentPlane_graph_image_eq (mem_of_mem_nhds hs)
     (tendsto_volume_inter_closedBall_div_of_mem_nhds hs)
 
-/-- **The approximate tangent plane of the whole graph** at a point of differentiability is the
-graph of the derivative, and it is the only approximate tangent `(dim E)`-plane there. -/
+/-- *The approximate tangent plane of the whole graph* at a point of differentiability is the
+graph of the derivative, and it is the only approximate tangent $`(\dim E)`-plane there. -/
 theorem isApproximateTangentPlane_range_graph_iff :
     IsApproximateTangentPlane (finrank ℝ E) (range fun y => WithLp.toLp 2 (y, φ y))
         (WithLp.toLp 2 (x, φ x)) Q ↔ Q = LinearMap.range A.graphL.toLinearMap := by
@@ -112,17 +118,17 @@ theorem approximateTangentPlane_range_graph_eq :
 
 end HasFDerivAt
 
-/-- If `φ` is differentiable at `x`, the approximate tangent plane of the graph at `(x, φ x)` is
-the graph of `Dφ(x)`. For a differentiable `φ`, for instance a `C¹` one, this holds at every
-point. -/
+/-- If {lean}`φ` is differentiable at {lean}`x`, the approximate tangent plane of the graph at
+{lean}`(x, φ x)` is the graph of $`D\varphi(x)`. For a differentiable {lean}`φ`, for instance a
+$`C^1` one, this holds at every point. -/
 theorem DifferentiableAt.approximateTangentPlane_range_graph_eq (hφ : DifferentiableAt ℝ φ x) :
     approximateTangentPlane (finrank ℝ E) (range fun y => WithLp.toLp 2 (y, φ y))
         (WithLp.toLp 2 (x, φ x)) = LinearMap.range (fderiv ℝ φ x).graphL.toLinearMap :=
   hφ.hasFDerivAt.approximateTangentPlane_range_graph_eq
 
-/-- **Graphs of Lipschitz maps in every codimension.** For a Lipschitz `φ : E → F`, at almost every
-`x` the approximate tangent `(dim E)`-plane of the graph of `φ` at `(x, φ x)` is the graph of
-`Dφ(x)`. -/
+/-- *Graphs of Lipschitz maps in every codimension.* For a Lipschitz $`\varphi : E \to F`, at almost
+every $`x` the approximate tangent $`(\dim E)`-plane of the graph of {lean}`φ` at $`(x, \varphi x)`
+is the graph of $`D\varphi(x)`. -/
 theorem LipschitzWith.ae_approximateTangentPlane_range_graph_eq {K : NNReal}
     (hφ : LipschitzWith K φ) :
     ∀ᵐ x, approximateTangentPlane (finrank ℝ E) (range fun y => WithLp.toLp 2 (y, φ y))

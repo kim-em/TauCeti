@@ -14,31 +14,53 @@ import TauCeti.Algebra.MonoidAlgebra.Basic
 import TauCeti.Algebra.MonoidAlgebra.Grading
 import TauCeti.Algebra.MonoidAlgebra.MapDomain
 import TauCeti.Algebra.Polynomial.Laurent.Binomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chamber Laurent maps and graded correspondences for nodal slab algebras
 
-Across a codimension-one slab with algebra `NodeAlgebra B q = B[x, y] / (x y - q)`, the two
-adjacent chambers carry Laurent algebras `B[T;T⁻¹]` linked by `B`-algebra homomorphisms:
-* `NodeAlgebra.leftChamberMap q`: `coord q 0 ↦ T 1`, `coord q 1 ↦ C q * T (-1)`,
-  sending `Z q n ↦ C (q ^ n.toNat) * T (-n)`;
-* `NodeAlgebra.rightChamberMap q`: `coord q 0 ↦ C q * T (-1)`, `coord q 1 ↦ T 1`,
-  sending `Z q n ↦ C (q ^ (-n).toNat) * T n`.
+Across a codimension-one slab with algebra
+$`\operatorname{NodeAlgebra}(B, q) = B[x, y] / (x y - q)`, the two adjacent chambers carry Laurent
+algebras $`B[T; T^{-1}]` linked by $`B`-algebra homomorphisms:
+* {forward (full := TauCeti.NodeAlgebra.leftChamberMap)}`NodeAlgebra.leftChamberMap` $`q`:
+  $`\operatorname{coord}(q, 0) \mapsto T(1)`,
+  $`\operatorname{coord}(q, 1) \mapsto C(q) \cdot T(-1)`, sending
+  $`Z(q, n) \mapsto C(q^{\operatorname{toNat}(n)}) \cdot T(-n)`;
+* {forward (full := TauCeti.NodeAlgebra.rightChamberMap)}`NodeAlgebra.rightChamberMap` $`q`:
+  $`\operatorname{coord}(q, 0) \mapsto C(q) \cdot T(-1)`,
+  $`\operatorname{coord}(q, 1) \mapsto T(1)`, sending
+  $`Z(q, n) \mapsto C(q^{\operatorname{toNat}(-n)}) \cdot T(n)`.
 
-From the Laurent coefficients (`coeff_leftChamberMap`, `coeff_rightChamberMap`) we obtain:
-* joint injectivity of `(leftChamberMap q, rightChamberMap q)` for arbitrary `B` and `q`
-  (`NodeAlgebra.chamberProd_injective`), individual injectivity when `IsRegular q`, and the
-  binomial expansion for `q = C t * (1 + T 1)` (`NodeAlgebra.rightChamberMap_binomial`);
-* the `B`-linear `GradedCorrespondence` `NodeAlgebra.slabCorrespondence` with multiplicative
-  lifts, explicit transfers (`slabCorrespondence_transfer_C_mul_T`,
-  `slabCorrespondence_symm_transfer_C_mul_T`), and functoriality (`slabCorrespondenceHom`);
-* for `B = S[Λ]`, full-exponent chamber maps (`leftTangentialMap`, `rightTangentialMap`) and the
-  graded correspondence `tangentialSlabCorrespondence` on `S[ℤ × Λ]` with lift multiplicativity,
-  explicit transfers (`tangentialSlabCorrespondence_transfer_single`), and functoriality.
+From the Laurent coefficients
+({forward (full := TauCeti.NodeAlgebra.coeff_leftChamberMap)}`coeff_leftChamberMap`,
+{forward (full := TauCeti.NodeAlgebra.coeff_rightChamberMap)}`coeff_rightChamberMap`) we obtain:
+* joint injectivity of $`(\operatorname{leftChamberMap}(q), \operatorname{rightChamberMap}(q))` for
+  arbitrary $`B` and $`q`
+  ({forward (full := TauCeti.NodeAlgebra.chamberProd_injective)}`NodeAlgebra.chamberProd_injective`),
+  individual injectivity when {name}`IsRegular` $`q`, and the binomial expansion for
+  $`q = C(t) \cdot (1 + T(1))`
+  ({forward (full := TauCeti.NodeAlgebra.rightChamberMap_binomial)}`NodeAlgebra.rightChamberMap_binomial`);
+* the $`B`-linear {name (full := TauCeti.GradedCorrespondence)}`GradedCorrespondence`
+  {forward (full := TauCeti.NodeAlgebra.slabCorrespondence)}`NodeAlgebra.slabCorrespondence` with
+  multiplicative lifts, explicit transfers
+  ({forward (full := TauCeti.NodeAlgebra.slabCorrespondence_transfer_C_mul_T)}`slabCorrespondence_transfer_C_mul_T`,
+  {forward (full := TauCeti.NodeAlgebra.slabCorrespondence_symm_transfer_C_mul_T)}`slabCorrespondence_symm_transfer_C_mul_T`),
+  and functoriality
+  ({forward (full := TauCeti.NodeAlgebra.slabCorrespondenceHom)}`slabCorrespondenceHom`);
+* for $`B = S[\Lambda]`, full-exponent chamber maps
+  ({forward (full := TauCeti.NodeAlgebra.leftTangentialMap)}`leftTangentialMap`,
+  {forward (full := TauCeti.NodeAlgebra.rightTangentialMap)}`rightTangentialMap`) and the graded
+  correspondence
+  {forward (full := TauCeti.NodeAlgebra.tangentialSlabCorrespondence)}`tangentialSlabCorrespondence`
+  on $`S[\mathbb{Z} \times \Lambda]` with lift multiplicativity, explicit transfers
+  ({forward (full := TauCeti.NodeAlgebra.tangentialSlabCorrespondence_transfer_single)}`tangentialSlabCorrespondence_transfer_single`),
+  and functoriality.
 
 ## References
 
-* M. Gross and B. Siebert, *An Invitation to Toric Degenerations*, §2.3, arXiv:0808.2749v2.
+* M. Gross and B. Siebert, _An Invitation to Toric Degenerations_, §2.3, arXiv:0808.2749v2.
 * M. Gross, P. Hacking, and B. Siebert, *Theta functions on varieties with effective
   anti-canonical class*, Definitions 3.1–3.3, arXiv:1601.07081v4.
 -/
@@ -58,14 +80,16 @@ variable {R B B' : Type*} [CommRing B] [CommRing B']
 
 /-! ### Left and right chamber Laurent homomorphisms -/
 
-/-- Left chamber homomorphism `NodeAlgebra B q →ₐ[B] B[T;T⁻¹]` sending
-`coord q 0 ↦ T 1` and `coord q 1 ↦ C q * T (-1)`. -/
+/-- Left chamber homomorphism {lean}`NodeAlgebra B q →ₐ[B] B[T;T⁻¹]` sending
+$`\operatorname{coord}(q, 0) \mapsto T(1)` and
+$`\operatorname{coord}(q, 1) \mapsto C(q) \cdot T(-1)`. -/
 def leftChamberMap (q : B) : NodeAlgebra B q →ₐ[B] B[T;T⁻¹] :=
   lift q (T 1) (C q * T (-1)) (by
     rw [mul_left_comm, ← T_add, add_neg_cancel, T_zero, mul_one, C_eq_algebraMap])
 
-/-- Right chamber homomorphism `NodeAlgebra B q →ₐ[B] B[T;T⁻¹]` sending
-`coord q 0 ↦ C q * T (-1)` and `coord q 1 ↦ T 1`. -/
+/-- Right chamber homomorphism {lean}`NodeAlgebra B q →ₐ[B] B[T;T⁻¹]` sending
+$`\operatorname{coord}(q, 0) \mapsto C(q) \cdot T(-1)` and
+$`\operatorname{coord}(q, 1) \mapsto T(1)`. -/
 def rightChamberMap (q : B) : NodeAlgebra B q →ₐ[B] B[T;T⁻¹] :=
   lift q (C q * T (-1)) (T 1) (by
     rw [mul_assoc, ← T_add, neg_add_cancel, T_zero, mul_one, C_eq_algebraMap])
@@ -79,7 +103,7 @@ def rightChamberMap (q : B) : NodeAlgebra B q →ₐ[B] B[T;T⁻¹] :=
 @[simp] theorem rightChamberMap_coord_one (q : B) : rightChamberMap q (coord q 1) = T 1 :=
   lift_coord_one _ _ _ _
 
-/-- In the left chamber, `Z q n` maps to `C (q ^ n.toNat) * T (-n)`. -/
+/-- In the left chamber, {lean}`Z q n` maps to {lean}`C (q ^ n.toNat) * T (-n)`. -/
 @[simp] theorem leftChamberMap_Z (q : B) (n : ℤ) :
     leftChamberMap q (Z q n) = C (q ^ n.toNat) * T (-n) := by
   rw [leftChamberMap, lift_Z]
@@ -91,7 +115,7 @@ def rightChamberMap (q : B) : NodeAlgebra B q →ₐ[B] B[T;T⁻¹] :=
     have hcast : (n.toNat : ℤ) = n := by omega
     simp [mul_pow, ← map_pow, T_pow, hnat, hcast]
 
-/-- In the right chamber, `Z q n` maps to `C (q ^ (-n).toNat) * T n`. -/
+/-- In the right chamber, {lean}`Z q n` maps to {lean}`C (q ^ (-n).toNat) * T n`. -/
 @[simp] theorem rightChamberMap_Z (q : B) (n : ℤ) :
     rightChamberMap q (Z q n) = C (q ^ (-n).toNat) * T n := by
   rw [rightChamberMap, lift_Z]
@@ -118,15 +142,15 @@ private theorem coeff_chamberMap_aux (q : B) (f : NodeAlgebra B q →ₗ[B] B[T;
     · simp
     · simp [Equiv.symm_apply_eq, h.symm]
 
-/-- The `k`-th Laurent coefficient of `leftChamberMap q u` is the `(-k)`-th slab basis coordinate
-multiplied by `q ^ (-k).toNat`. -/
+/-- The {lean}`k`-th Laurent coefficient of {lean}`leftChamberMap q u` is the $`(-k)`-th slab basis
+coordinate multiplied by {lean}`q ^ (-k).toNat`. -/
 theorem coeff_leftChamberMap (q : B) (u : NodeAlgebra B q) (k : ℤ) :
     (leftChamberMap q u).coeff k = ((slabBasis q).repr u (-k)) * q ^ (-k).toNat :=
   coeff_chamberMap_aux q (leftChamberMap q).toLinearMap (Equiv.neg ℤ)
     (fun n => q ^ n.toNat) (leftChamberMap_Z q) u k
 
-/-- The `k`-th Laurent coefficient of `rightChamberMap q u` is the `k`-th slab basis coordinate
-multiplied by `q ^ (-k).toNat`. -/
+/-- The {lean}`k`-th Laurent coefficient of {lean}`rightChamberMap q u` is the {lean}`k`-th slab
+basis coordinate multiplied by {lean}`q ^ (-k).toNat`. -/
 theorem coeff_rightChamberMap (q : B) (u : NodeAlgebra B q) (k : ℤ) :
     (rightChamberMap q u).coeff k = ((slabBasis q).repr u k) * q ^ (-k).toNat :=
   coeff_chamberMap_aux q (rightChamberMap q).toLinearMap (Equiv.refl ℤ)
@@ -140,9 +164,9 @@ theorem coeff_rightChamberMap (q : B) (u : NodeAlgebra B q) (k : ℤ) :
     (rightChamberMap q u).coeff (a : ℤ) = (slabBasis q).repr u (a : ℤ) := by
   rw [coeff_rightChamberMap, Int.toNat_of_nonpos (by omega), pow_zero, mul_one]
 
-/-- **Joint injectivity of the chamber maps**: for every commutative ring `B` and every `q : B`,
-an element of `NodeAlgebra B q` is uniquely determined by its left and right chamber Laurent
-expansions. -/
+/-- *Joint injectivity of the chamber maps*: for every commutative ring {lean}`B` and every
+$`q : B`, an element of {lean}`NodeAlgebra B q` is uniquely determined by its left and right chamber
+Laurent expansions. -/
 theorem chamberProd_injective (q : B) :
     Function.Injective ((leftChamberMap q).toLinearMap.prod (rightChamberMap q).toLinearMap) := by
   intro u v huv
@@ -155,37 +179,37 @@ theorem chamberProd_injective (q : B) :
   · rw [← Int.natAbs_of_nonneg hn, ← coeff_rightChamberMap_natCast,
       ← coeff_rightChamberMap_natCast, hR]
 
-/-- When `q` is regular in `B`, `leftChamberMap q` is individually injective. -/
+/-- When {lean}`q` is regular in {lean}`B`, {lean}`leftChamberMap q` is individually injective. -/
 theorem leftChamberMap_injective_of_isRegular {q : B} (hq : IsRegular q) :
     Function.Injective (leftChamberMap q) := fun _ _ huv =>
   (slabBasis q).repr.injective <| Finsupp.ext fun n => (hq.pow n.toNat).right <| by
     simpa [coeff_leftChamberMap] using congrArg (fun p : B[T;T⁻¹] => p.coeff (-n)) huv
 
-/-- When `q` is regular in `B`, `rightChamberMap q` is individually injective. -/
+/-- When {lean}`q` is regular in {lean}`B`, {lean}`rightChamberMap q` is individually injective. -/
 theorem rightChamberMap_injective_of_isRegular {q : B} (hq : IsRegular q) :
     Function.Injective (rightChamberMap q) := fun _ _ huv =>
   (slabBasis q).repr.injective <| Finsupp.ext fun n => (hq.pow (-n).toNat).right <| by
     simpa [coeff_rightChamberMap] using congrArg (fun p : B[T;T⁻¹] => p.coeff n) huv
 
-/-- Naturality of `leftChamberMap` along a coefficient `R`-algebra homomorphism
-`φ : B →ₐ[R] B'` sending `q` to `q'`. -/
+/-- Naturality of {name}`leftChamberMap` along a coefficient {lean}`R`-algebra homomorphism
+{lean}`φ : B →ₐ[R] B'` sending {lean}`q` to {lean}`q'`. -/
 theorem mapAlgHom_comp_leftChamberMap [CommSemiring R] [Algebra R B] [Algebra R B']
     (φ : B →ₐ[R] B') {q : B} {q' : B'} (hq : φ q = q') :
     (AddMonoidAlgebra.mapAlgHom ℤ φ).comp ((leftChamberMap q).restrictScalars R) =
       ((leftChamberMap q').restrictScalars R).comp (mapAlgHom φ hq) :=
   algHom_ext_of_algebra (fun _ => by simp [← C_eq_algebraMap]) (by simp) (by simp [hq])
 
-/-- Naturality of `rightChamberMap` along a coefficient `R`-algebra homomorphism
-`φ : B →ₐ[R] B'` sending `q` to `q'`. -/
+/-- Naturality of {name}`rightChamberMap` along a coefficient {lean}`R`-algebra homomorphism
+{lean}`φ : B →ₐ[R] B'` sending {lean}`q` to {lean}`q'`. -/
 theorem mapAlgHom_comp_rightChamberMap [CommSemiring R] [Algebra R B] [Algebra R B']
     (φ : B →ₐ[R] B') {q : B} {q' : B'} (hq : φ q = q') :
     (AddMonoidAlgebra.mapAlgHom ℤ φ).comp ((rightChamberMap q).restrictScalars R) =
       ((rightChamberMap q').restrictScalars R).comp (mapAlgHom φ hq) :=
   algHom_ext_of_algebra (fun _ => by simp [← C_eq_algebraMap]) (by simp [hq]) (by simp)
 
-/-- In `S[w, w⁻¹][x, y] / (x y - t (1 + w))` (with `w = T 1` in `S[T;T⁻¹]` and `y = T 1` in
-`(S[T;T⁻¹])[T;T⁻¹]`), `x^a w^b` maps in the right chamber to
-`t^a y^{-a} ∑_{j=0}^a binom(a, j) w^{b + j}`. -/
+/-- In $`S[w, w^{-1}][x, y] / (x y - t (1 + w))` (with $`w = T(1)` in {lean}`S[T;T⁻¹]` and
+$`y = T(1)` in {lean}`(S[T;T⁻¹])[T;T⁻¹]`), $`x^a w^b` maps in the right chamber to
+$`t^a y^{-a} \sum_{j=0}^a \binom{a}{j} w^{b + j}`. -/
 theorem rightChamberMap_binomial {S : Type*} [CommRing S] (t : S) (a : ℕ) (b : ℤ) :
     let q : S[T;T⁻¹] := C t * (1 + T 1)
     rightChamberMap q (coord q 0 ^ a * algebraMap S[T;T⁻¹] (NodeAlgebra S[T;T⁻¹] q) (T b)) =
@@ -201,9 +225,10 @@ theorem rightChamberMap_binomial {S : Type*} [CommRing S] (t : S) (a : ℕ) (b :
         rw [LaurentPolynomial.one_add_T_pow_mul_T, map_mul, map_sum, mul_right_comm]
         exact congrArg _ (Finset.sum_congr rfl fun _ _ => by rw [mul_one, map_mul, map_natCast])
 
-/-! ### `B`-linear graded correspondence across a slab -/
+/-! ### $`B`-linear graded correspondence across a slab -/
 
-/-- Auxiliary `B`-linear map reading the `k`-th Laurent coefficient and scaling a slab element. -/
+/-- Auxiliary {lean}`B`-linear map reading the {lean}`k`-th Laurent coefficient and scaling a slab
+element. -/
 private def coeffLiftLinearMap (q : B) (k : ℤ) (z : NodeAlgebra B q) :
     AddMonoidAlgebra.grade B k →ₗ[B] NodeAlgebra B q :=
   ((LinearMap.smulRight (1 : B →ₗ[B] B) z).comp
@@ -221,13 +246,13 @@ private theorem chamberMap_coeffLiftLinearMap (q : B) (f : NodeAlgebra B q →�
     simp [hz, Algebra.smul_def, ← C_eq_algebraMap, ← single_eq_C_mul_T,
       AddMonoidAlgebra.single_coeff_eq_of_mem_grade a.property]
 
-/-- The `B`-linear `GradedCorrespondence` across `NodeAlgebra B q` for incoming degree sets
-`I, J ⊆ Set.Ici (0 : ℤ)` (such as `Set.Ici 0` for all nonnegative incoming powers or `Set.Ioi 0`
-for strictly transverse incoming powers):
-* on `i ∈ I` (`i ≥ 0`), `C b * T i` lifts from the left to
-  `b • coord q 0 ^ i.natAbs = b • Z q (-i)`;
-* on `j ∈ J` (`j ≥ 0`), `C b * T j` lifts from the right to
-  `b • coord q 1 ^ j.natAbs = b • Z q j`. -/
+/-- The {lean}`B`-linear {name}`GradedCorrespondence` across {lean}`NodeAlgebra B q` for incoming
+degree sets {lean}`I ⊆ Set.Ici (0 : ℤ)` and {lean}`J ⊆ Set.Ici (0 : ℤ)` (such as {lean}`Set.Ici 0`
+for all nonnegative incoming powers or {lean}`Set.Ioi 0` for strictly transverse incoming powers):
+* on $`i \in I` ($`i \ge 0`), $`C(b) \cdot T(i)` lifts from the left to
+  $`b \cdot \operatorname{coord}(q, 0)^{|i|} = b \cdot Z(q, -i)`;
+* on $`j \in J` ($`j \ge 0`), $`C(b) \cdot T(j)` lifts from the right to
+  $`b \cdot \operatorname{coord}(q, 1)^{|j|} = b \cdot Z(q, j)`. -/
 def slabCorrespondence (q : B) {I J : Set ℤ} (hI : I ⊆ Set.Ici 0) (hJ : J ⊆ Set.Ici 0) :
     GradedCorrespondence (B := NodeAlgebra B q)
       (AddMonoidAlgebra.grade B) (AddMonoidAlgebra.grade B) I J where
@@ -261,8 +286,10 @@ def slabCorrespondence (q : B) {I J : Set ℤ} (hI : I ⊆ Set.Ici 0) (hJ : J �
       ((a : B[T;T⁻¹]).coeff (j : ℤ)) • coord q 1 ^ (j : ℤ).natAbs := by
   rw [slabCorrespondence, coeffLiftLinearMap_apply, Z_of_nonneg q (hJ j.property)]
 
-/-- Admissible left lifts of `slabCorrespondence` preserve products, supplying the multiplicativity
-hypothesis of `GradedCorrespondence.transfer_mul`. -/
+/-- Admissible left lifts of {name}`slabCorrespondence` preserve products, supplying the
+multiplicativity hypothesis of
+{name (scope := "TauCeti.LinearAlgebra.GradedCorrespondence.Multiplication")}`TauCeti.GradedCorrespondence.transfer_mul`.
+-/
 theorem slabCorrespondence_liftLeft_mul (q : B) {I J : Set ℤ}
     (hI : I ⊆ Set.Ici 0) (hJ : J ⊆ Set.Ici 0) (i₁ i₂ : I)
     (hi : (i₁ : ℤ) + (i₂ : ℤ) ∈ I)
@@ -276,7 +303,7 @@ theorem slabCorrespondence_liftLeft_mul (q : B) {I J : Set ℤ}
     AddMonoidAlgebra.coeff_mul_of_mem_grade a₁.property a₂.property,
     Int.natAbs_add_of_nonneg (hI i₁.property) (hI i₂.property), pow_add, smul_mul_smul_comm]
 
-/-- Admissible right lifts of `slabCorrespondence` preserve products, supplying the parallel
+/-- Admissible right lifts of {name}`slabCorrespondence` preserve products, supplying the parallel
 multiplicativity hypothesis for reverse crossing. -/
 theorem slabCorrespondence_liftRight_mul (q : B) {I J : Set ℤ}
     (hI : I ⊆ Set.Ici 0) (hJ : J ⊆ Set.Ici 0) (j₁ j₂ : J)
@@ -308,8 +335,8 @@ private theorem slab_transfer_C_mul_T_aux (q : B) {I J : Set ℤ}
     AddMonoidAlgebra.grade.decompose_single, DirectSum.coe_of_apply]
   split_ifs with h <;> simp [h, single_eq_C_mul_T]
 
-/-- Explicit right-chamber transfer of an incoming left monomial `C b * T i` across
-`slabCorrespondence`. -/
+/-- Explicit right-chamber transfer of an incoming left monomial {lean}`C b * T i` across
+{name}`slabCorrespondence`. -/
 theorem slabCorrespondence_transfer_C_mul_T (q : B) {I J : Set ℤ}
     (hI : I ⊆ Set.Ici 0) (hJ : J ⊆ Set.Ici 0) (i : I) (b : B) (k : ℤ) :
     ((slabCorrespondence q hI hJ).transfer i k
@@ -320,8 +347,8 @@ theorem slabCorrespondence_transfer_C_mul_T (q : B) {I J : Set ℤ}
   slab_transfer_C_mul_T_aux q (slabCorrespondence q hI hJ) i (hI i.property) b k _ <| by
     simp [slabCorrespondence_liftLeft_apply, ← single_eq_C_mul_T]
 
-/-- Explicit left-chamber reverse transfer of an incoming right monomial `C b * T j` across
-`(slabCorrespondence q hI hJ).symm`. -/
+/-- Explicit left-chamber reverse transfer of an incoming right monomial {lean}`C b * T j` across
+{lean}`(slabCorrespondence q hI hJ).symm`. -/
 theorem slabCorrespondence_symm_transfer_C_mul_T (q : B) {I J : Set ℤ}
     (hI : I ⊆ Set.Ici 0) (hJ : J ⊆ Set.Ici 0) (j : J) (b : B) (k : ℤ) :
     ((slabCorrespondence q hI hJ).symm.transfer j k
@@ -344,8 +371,9 @@ private theorem mapAlgHom_coeffLiftLinearMap [CommSemiring R] [Algebra R B] [Alg
   rw [Algebra.smul_def ((a : B[T;T⁻¹]).coeff k) z, map_mul, mapAlgHom_algebraMap, hz,
     ← Algebra.smul_def (φ ((a : B[T;T⁻¹]).coeff k)) z']
 
-/-- Functorial `R`-linear morphism of slab correspondences along an `R`-algebra homomorphism
-`φ : B →ₐ[R] B'` sending `q` to `q'`, compatible with scalar extension and quotient towers. -/
+/-- Functorial {lean}`R`-linear morphism of slab correspondences along an {lean}`R`-algebra
+homomorphism {lean}`φ : B →ₐ[R] B'` sending {lean}`q` to {lean}`q'`, compatible with scalar
+extension and quotient towers. -/
 def slabCorrespondenceHom [CommSemiring R] [Algebra R B] [Algebra R B']
     (φ : B →ₐ[R] B') {q : B} {q' : B'} (hq : φ q = q')
     {I J I' J' : Set ℤ} (hI : I ⊆ Set.Ici 0) (hJ : J ⊆ Set.Ici 0)
@@ -375,22 +403,25 @@ def slabCorrespondenceHom [CommSemiring R] [Algebra R B] [Algebra R B']
       AlgHom.toLinearMap_apply, _root_.id]
     exact mapAlgHom_coeffLiftLinearMap φ hq (j : ℤ) _ _ (mapAlgHom_Z φ hq _) a
 
-/-! ### Tangential monoid algebras `S[Λ]` and full-exponent correspondences on `S[ℤ × Λ]` -/
+/-! ### Tangential monoid algebras $`S[\Lambda]` and full-exponent correspondences on
+$`S[\mathbb{Z} \times \Lambda]` -/
 
 section Tangential
 
 variable {S S' Λ : Type*} [CommRing S] [CommRing S'] [AddCommMonoid Λ]
 
 /-- Left full-exponent chamber homomorphism
-`NodeAlgebra (AddMonoidAlgebra S Λ) q →ₐ[S] AddMonoidAlgebra S (ℤ × Λ)` sending
-`single m s ↦ single (0, m) s` and `coord q 0 ↦ single (1, 0) 1`. -/
+{lean}`NodeAlgebra (AddMonoidAlgebra S Λ) q →ₐ[S] AddMonoidAlgebra S (ℤ × Λ)` sending
+$`\operatorname{single}(m, s) \mapsto \operatorname{single}((0, m), s)` and
+$`\operatorname{coord}(q, 0) \mapsto \operatorname{single}((1, 0), 1)`. -/
 def leftTangentialMap (q : AddMonoidAlgebra S Λ) :
     NodeAlgebra (AddMonoidAlgebra S Λ) q →ₐ[S] AddMonoidAlgebra S (ℤ × Λ) :=
   (AddMonoidAlgebra.curryAlgEquiv S).symm.toAlgHom.comp ((leftChamberMap q).restrictScalars S)
 
 /-- Right full-exponent chamber homomorphism
-`NodeAlgebra (AddMonoidAlgebra S Λ) q →ₐ[S] AddMonoidAlgebra S (ℤ × Λ)` sending
-`single m s ↦ single (0, m) s` and `coord q 1 ↦ single (1, 0) 1`. -/
+{lean}`NodeAlgebra (AddMonoidAlgebra S Λ) q →ₐ[S] AddMonoidAlgebra S (ℤ × Λ)` sending
+$`\operatorname{single}(m, s) \mapsto \operatorname{single}((0, m), s)` and
+$`\operatorname{coord}(q, 1) \mapsto \operatorname{single}((1, 0), 1)`. -/
 def rightTangentialMap (q : AddMonoidAlgebra S Λ) :
     NodeAlgebra (AddMonoidAlgebra S Λ) q →ₐ[S] AddMonoidAlgebra S (ℤ × Λ) :=
   (AddMonoidAlgebra.curryAlgEquiv S).symm.toAlgHom.comp ((rightChamberMap q).restrictScalars S)
@@ -454,7 +485,8 @@ theorem rightTangentialMap_algebraMap_single_mul_Z
     map_mul, AlgHom.commutes, rightChamberMap_Z, ← C_eq_algebraMap, ← mul_assoc, ← map_mul,
     ← single_eq_C_mul_T]
 
-/-- Joint injectivity of the full-exponent chamber maps into `S[ℤ × Λ]` for arbitrary `q`. -/
+/-- Joint injectivity of the full-exponent chamber maps into $`S[\mathbb{Z} \times \Lambda]` for
+arbitrary {lean}`q`. -/
 theorem tangentialChamberProd_injective (q : AddMonoidAlgebra S Λ) :
     Function.Injective
       ((leftTangentialMap q).toLinearMap.prod (rightTangentialMap q).toLinearMap) :=
@@ -462,8 +494,8 @@ theorem tangentialChamberProd_injective (q : AddMonoidAlgebra S Λ) :
     ((AddMonoidAlgebra.curryAlgEquiv S).symm.injective (congrArg Prod.fst huv))
     ((AddMonoidAlgebra.curryAlgEquiv S).symm.injective (congrArg Prod.snd huv))
 
-/-- Naturality of `leftTangentialMap` along a coefficient `R`-algebra homomorphism
-`φ : S →ₐ[R] S'` sending `q` to `q'`. -/
+/-- Naturality of {name}`leftTangentialMap` along a coefficient {lean}`R`-algebra homomorphism
+{lean}`φ : S →ₐ[R] S'` sending {lean}`q` to {lean}`q'`. -/
 theorem mapAlgHom_comp_leftTangentialMap [CommSemiring R] [Algebra R S] [Algebra R S']
     (φ : S →ₐ[R] S') {q : AddMonoidAlgebra S Λ} {q' : AddMonoidAlgebra S' Λ}
     (hq : AddMonoidAlgebra.mapAlgHom Λ φ q = q') :
@@ -477,8 +509,8 @@ theorem mapAlgHom_comp_leftTangentialMap [CommSemiring R] [Algebra R S] [Algebra
     | zero => simp | add x y hx hy => simp [map_add, hx, hy] | single m s => simp
   · subst hq; simp [AddMonoidAlgebra.mapAlgHom_mapDomain]
 
-/-- Naturality of `rightTangentialMap` along a coefficient `R`-algebra homomorphism
-`φ : S →ₐ[R] S'` sending `q` to `q'`. -/
+/-- Naturality of {name}`rightTangentialMap` along a coefficient {lean}`R`-algebra homomorphism
+{lean}`φ : S →ₐ[R] S'` sending {lean}`q` to {lean}`q'`. -/
 theorem mapAlgHom_comp_rightTangentialMap [CommSemiring R] [Algebra R S] [Algebra R S']
     (φ : S →ₐ[R] S') {q : AddMonoidAlgebra S Λ} {q' : AddMonoidAlgebra S' Λ}
     (hq : AddMonoidAlgebra.mapAlgHom Λ φ q = q') :
@@ -492,8 +524,8 @@ theorem mapAlgHom_comp_rightTangentialMap [CommSemiring R] [Algebra R S] [Algebr
     | zero => simp | add x y hx hy => simp [map_add, hx, hy] | single m s => simp
   · subst hq; simp [AddMonoidAlgebra.mapAlgHom_mapDomain]
 
-/-- Auxiliary `S`-linear lift reading the `p`-th coefficient in `S[ℤ × Λ]` and scaling a
-tangential monomial times a slab basis element. -/
+/-- Auxiliary {lean}`S`-linear lift reading the {lean}`p`-th coefficient in
+$`S[\mathbb{Z} \times \Lambda]` and scaling a tangential monomial times a slab basis element. -/
 private def tangentialLiftLinearMap (q : AddMonoidAlgebra S Λ) (p : ℤ × Λ)
     (z : NodeAlgebra (AddMonoidAlgebra S Λ) q) :
     AddMonoidAlgebra.grade S p →ₗ[S] NodeAlgebra (AddMonoidAlgebra S Λ) q :=
@@ -525,9 +557,10 @@ private theorem tangentialMap_tangentialLiftLinearMap (q : AddMonoidAlgebra S Λ
     simp [tangentialLiftLinearMap_apply, hz,
       AddMonoidAlgebra.single_coeff_eq_of_mem_grade a.property]
 
-/-- The `S`-linear full-exponent `GradedCorrespondence` across `NodeAlgebra S[Λ] q` on the monoid
-algebras `S[ℤ × Λ]` graded by `AddMonoidAlgebra.grade S`, for admissible exponent sets
-`I, J ⊆ {p : ℤ × Λ | 0 ≤ p.1}`. -/
+/-- The {lean}`S`-linear full-exponent {name}`GradedCorrespondence` across
+$`\operatorname{NodeAlgebra}(S[\Lambda], q)` on the monoid algebras $`S[\mathbb{Z} \times \Lambda]`
+graded by {lean}`AddMonoidAlgebra.grade S`, for admissible exponent sets
+$`I, J \subseteq \{p \in \mathbb{Z} \times \Lambda \mid 0 \le p_1\}`. -/
 def tangentialSlabCorrespondence (q : AddMonoidAlgebra S Λ)
     {I J : Set (ℤ × Λ)} (hI : ∀ p ∈ I, 0 ≤ p.1) (hJ : ∀ p ∈ J, 0 ≤ p.1) :
     GradedCorrespondence (B := NodeAlgebra (AddMonoidAlgebra S Λ) q)
@@ -571,8 +604,10 @@ def tangentialSlabCorrespondence (q : AddMonoidAlgebra S Λ)
         Z q (j : ℤ × Λ).1 :=
   tangentialLiftLinearMap_apply q j (Z q (j : ℤ × Λ).1) a
 
-/-- Admissible left lifts of `tangentialSlabCorrespondence` preserve products, supplying the
-multiplicativity hypothesis of `GradedCorrespondence.transfer_mul`. -/
+/-- Admissible left lifts of {name}`tangentialSlabCorrespondence` preserve products, supplying the
+multiplicativity hypothesis of
+{name (scope := "TauCeti.LinearAlgebra.GradedCorrespondence.Multiplication")}`TauCeti.GradedCorrespondence.transfer_mul`.
+-/
 theorem tangentialSlabCorrespondence_liftLeft_mul (q : AddMonoidAlgebra S Λ)
     {I J : Set (ℤ × Λ)} (hI : ∀ p ∈ I, 0 ≤ p.1) (hJ : ∀ p ∈ J, 0 ≤ p.1)
     (i₁ i₂ : I) (hi : (i₁ : ℤ × Λ) + (i₂ : ℤ × Λ) ∈ I)
@@ -590,7 +625,7 @@ theorem tangentialSlabCorrespondence_liftLeft_mul (q : AddMonoidAlgebra S Λ)
   rw [Z_add_eq_mul_of_same_sign q (Or.inr ⟨neg_nonpos.mpr (hI i₁.val i₁.property),
     neg_nonpos.mpr (hI i₂.val i₂.property)⟩)]; ring
 
-/-- Admissible right lifts of `tangentialSlabCorrespondence` preserve products, supplying the
+/-- Admissible right lifts of {name}`tangentialSlabCorrespondence` preserve products, supplying the
 parallel multiplicativity hypothesis for reverse crossing. -/
 theorem tangentialSlabCorrespondence_liftRight_mul (q : AddMonoidAlgebra S Λ)
     {I J : Set (ℤ × Λ)} (hI : ∀ p ∈ I, 0 ≤ p.1) (hJ : ∀ p ∈ J, 0 ≤ p.1)
@@ -626,10 +661,11 @@ private theorem tangential_transfer_single_aux {G : Type*} [AddCommGroup G] [Dec
     AddMonoidAlgebra.decompose_grade_curryAlgEquiv_symm_single]
   split_ifs with hk <;> [simp [sub_eq_neg_add]; rfl]
 
-/-- Explicit homogeneous transfer of an incoming left monomial `single (d, m) s` across
-`tangentialSlabCorrespondence`, expressed in terms of the tangential expansion of `q ^ d.natAbs`:
-when `Λ` is an additive commutative group, the `(k, m')`-transfer is
-`single (-d, m') (s * (q ^ d.natAbs).coeff (m' - m))` for `k = -d` and `0` otherwise. -/
+/-- Explicit homogeneous transfer of an incoming left monomial $`\operatorname{single}((d, m), s)`
+across {name}`tangentialSlabCorrespondence`, expressed in terms of the tangential expansion of
+$`q^{|d|}`: when $`\Lambda` is an additive commutative group, the $`(k, m')`-transfer is
+$`\operatorname{single}((-d, m'), s \cdot \operatorname{coeff}(q^{|d|}, m' - m))` for $`k = -d` and
+$`0` otherwise. -/
 theorem tangentialSlabCorrespondence_transfer_single
     {G : Type*} [AddCommGroup G] [DecidableEq G] (q : AddMonoidAlgebra S G)
     {I J : Set (ℤ × G)} (hI : ∀ p ∈ I, 0 ≤ p.1) (hJ : ∀ p ∈ J, 0 ≤ p.1)
@@ -644,8 +680,8 @@ theorem tangentialSlabCorrespondence_transfer_single
       have := hI i.val i.property; omega
     simp [rightTangentialMap_algebraMap_single_mul_Z, hi]
 
-/-- Explicit left-chamber reverse transfer of an incoming right monomial `single (d, m) s` across
-`(tangentialSlabCorrespondence q hI hJ).symm`. -/
+/-- Explicit left-chamber reverse transfer of an incoming right monomial
+$`\operatorname{single}((d, m), s)` across {lean}`(tangentialSlabCorrespondence q hI hJ).symm`. -/
 theorem tangentialSlabCorrespondence_symm_transfer_single
     {G : Type*} [AddCommGroup G] [DecidableEq G] (q : AddMonoidAlgebra S G)
     {I J : Set (ℤ × G)} (hI : ∀ p ∈ I, 0 ≤ p.1) (hJ : ∀ p ∈ J, 0 ≤ p.1)
@@ -675,8 +711,9 @@ private theorem mapAlgHom_tangentialLiftLinearMap [CommSemiring R] [Algebra R S]
   rw [tangentialLiftLinearMap_apply, tangentialLiftLinearMap_apply,
     AddMonoidAlgebra.coeff_mapAlgHom, map_mul, mapAlgHom_algebraMap, hz]; simp
 
-/-- Functorial `R`-linear morphism of full-exponent tangential slab correspondences along an
-`R`-algebra homomorphism `φ : S →ₐ[R] S'` (covering scalar extensions and quotient towers). -/
+/-- Functorial {lean}`R`-linear morphism of full-exponent tangential slab correspondences along an
+{lean}`R`-algebra homomorphism {lean}`φ : S →ₐ[R] S'` (covering scalar extensions and quotient
+towers). -/
 def tangentialSlabCorrespondenceHom [CommSemiring R] [Algebra R S] [Algebra R S']
     (φ : S →ₐ[R] S') {q : AddMonoidAlgebra S Λ} {q' : AddMonoidAlgebra S' Λ}
     (hq : AddMonoidAlgebra.mapAlgHom Λ φ q = q')

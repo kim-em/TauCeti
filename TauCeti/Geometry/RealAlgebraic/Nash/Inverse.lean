@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Analytic.Inverse
 public import TauCeti.Geometry.RealAlgebraic.Nash.Graph
 public import TauCeti.Geometry.RealAlgebraic.Semialgebraic.PartialEquiv
 
+set_option doc.verso true
+
 /-!
 # The Nash inverse function theorem
 
@@ -25,8 +27,8 @@ neighbourhood; exchanging graph coordinates then proves Nashness of the analytic
 
 ## References
 
-* J. Bochnak, M. Coste, M.-F. Roy, *Real Algebraic Geometry*, Springer, 1998, Section 8.1.
-* S. G. Krantz, H. R. Parks, *A Primer of Real Analytic Functions*, second edition,
+* J. Bochnak, M. Coste, M.-F. Roy, _Real Algebraic Geometry_, Springer, 1998, Section 8.1.
+* S. G. Krantz, H. R. Parks, _A Primer of Real Analytic Functions_, second edition,
   Birkhäuser, 2002, Chapter 2.
 -/
 
@@ -39,8 +41,8 @@ namespace TauCeti
 variable {σ τ : Type*} [Fintype σ] [Fintype τ]
   {f : (σ → ℝ) → (τ → ℝ)} {a : σ → ℝ}
 
-/-- **The Nash inverse function theorem.** A map with Nash coordinate germs and invertible
-Fréchet derivative at `a` restricts, inside any prescribed neighbourhood, to a local
+/-- *The Nash inverse function theorem.* A map with Nash coordinate germs and invertible
+Fréchet derivative at {lean}`a` restricts, inside any prescribed neighbourhood, to a local
 homeomorphism with open semialgebraic source and target and semialgebraic graphs in both
 directions. Every coordinate of the map and its inverse is Nash throughout those domains.
 Empty coordinate index types are allowed. -/

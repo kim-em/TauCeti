@@ -13,46 +13,52 @@ import TauCeti.Analysis.InnerProductSpace.Projection.OrthogonalVector
 import TauCeti.Geometry.Euclidean.Volume.Measure
 import TauCeti.MeasureTheory.Measure.Haar.InnerProductSpace
 import TauCeti.MeasureTheory.Measure.Lebesgue.EqHaar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniqueness of approximate tangent planes of rectifiable sets
 
-A `k`-plane `P` is an approximate tangent plane of a set `E` at `x` if `E` has positive upper
-`k`-dimensional density at `x` and, for every `ε > 0`, the part of `E` outside the cone
-`{z | infDist (z - x) P ≤ ε dist z x}` has `k`-dimensional density zero at `x`: its `μHE[k]`
-measure in `closedBall x r`, divided by the volume of the ball of radius `r` in
-`EuclideanSpace ℝ (Fin k)`, tends to zero as `r → 0⁺`. The results below use only the second
-condition.
+A $`k`-plane $`P` is an approximate tangent plane of a set $`E` at $`x` if $`E` has positive upper
+$`k`-dimensional density at $`x` and, for every $`\varepsilon > 0`, the part of $`E` outside the
+cone $`\{z \mid \operatorname{infDist}(z - x, P) \le \varepsilon \operatorname{dist}(z, x)\}` has
+$`k`-dimensional density zero at $`x`: its $`\mu\mathrm{HE}[k]` measure in
+$`\operatorname{closedBall}(x, r)`, divided by the volume of the ball of radius $`r` in
+{forward_lean}`EuclideanSpace ℝ (Fin k)`, tends to zero as $`r \to 0^+`. The results below use only
+the second condition.
 
-Let `E` be a countably `k`-rectifiable set that is `μHE[k]`-null-measurable and whose restricted
-measure `μHE[k].restrict E` is locally finite. Approximate tangent `k`-planes of such a set exist
-almost everywhere on it
-(`TauCeti.CountablyRectifiable.ae_exists_submodule_densityZeroOutsideCones`). This file
-proves that they are almost everywhere unique.
+Let $`E` be a countably $`k`-rectifiable set that is $`\mu\mathrm{HE}[k]`-null-measurable and whose
+restricted measure the restriction of $`\mu\mathrm{HE}[k]` to $`E` is locally finite. Approximate
+tangent $`k`-planes of such a set exist almost everywhere on it
+({name (scope := "TauCeti.Geometry.MeasureTheory.Rectifiable.Tangent.Approximate")}`TauCeti.CountablyRectifiable.ae_exists_submodule_densityZeroOutsideCones`).
+This file proves that they are almost everywhere unique.
 
-At almost every point `x` of such a set `E`, the set has density one, and `x = f u₀` lies on a
-bi-Lipschitz patch `f '' A` whose complement in `E` has density zero at `x`, with `f`
-differentiable at `u₀` and the derivative range `D` of dimension `k`. If an approximate tangent
-plane `P` differed from `D`, a vector `w` orthogonal to `P` but not to `D` would make the linear
-form `ψ = ⟪w, f' u₀ ·⟫` nonzero. Points of the patch inside a narrow cone about `P` have parameters
-in a thin cone `{v | |ψ v| ≤ t ‖v‖}` about the kernel of `ψ`, whose volume in the unit ball tends
-to zero with `t`. Since `f` is Lipschitz and inverse-Lipschitz on `A`, the patch then carries
-density less than one inside the cone, contradicting density one. Hence `P = D`.
+At almost every point $`x` of such a set $`E`, the set has density one, and $`x = f u_0` lies on a
+bi-Lipschitz patch $`f '' A` whose complement in $`E` has density zero at $`x`, with $`f`
+differentiable at $`u_0` and the derivative range $`D` of dimension $`k`. If an approximate tangent
+plane $`P` differed from $`D`, a vector $`w` orthogonal to $`P` but not to $`D` would make the
+linear form $`\psi = \langle w, f'(u_0)\,\cdot\,\rangle` nonzero. Points of the patch inside a
+narrow cone about $`P` have parameters in a thin cone $`\{v \mid |\psi(v)| \le t \|v\|\}` about the
+kernel of $`\psi`, whose volume in the unit ball tends to zero with $`t`. Since $`f` is Lipschitz
+and inverse-Lipschitz on $`A`, the patch then carries density less than one inside the cone,
+contradicting density one. Hence $`P = D`.
 
 ## Main results
 
-* `LipschitzOnWith.eq_range_of_densityZeroOutsideCones`: let `f` be Lipschitz and
-  inverse-Lipschitz on `A` in a `k`-dimensional space, with derivative `D` within `A` at `u₀ ∈ A`
-  whose range has dimension `k`. At `f u₀`, if `E` has density one and `E \ f '' A` has density
-  zero, every approximate tangent `k`-plane of `E` is the range of `D`.
-* `TauCeti.CountablyRectifiable.ae_eq_of_densityZeroOutsideCones`: approximate tangent
-  `k`-planes of a null-measurable, countably `k`-rectifiable set with locally finite `μHE[k]`
-  measure are unique at almost every point.
+* {forward}`LipschitzOnWith.eq_range_of_densityZeroOutsideCones`: let $`f` be Lipschitz and
+  inverse-Lipschitz on $`A` in a $`k`-dimensional space, with derivative $`D` within $`A` at
+  $`u_0 \in A` whose range has dimension $`k`. At $`f u_0`, if $`E` has density one and
+  {forward_lean}`E \ f '' A` has density zero, every approximate tangent $`k`-plane of $`E` is the
+  range of $`D`.
+* {forward}`TauCeti.CountablyRectifiable.ae_eq_of_densityZeroOutsideCones`: approximate tangent
+  $`k`-planes of a null-measurable, countably $`k`-rectifiable set with locally finite
+  $`\mu\mathrm{HE}[k]` measure are unique at almost every point.
 
 ## References
 
-* P. Mattila, *Geometry of Sets and Measures in Euclidean Spaces*, Theorem 15.19.
-* L. Simon, *Lectures on Geometric Measure Theory*, §11.
+* P. Mattila, _Geometry of Sets and Measures in Euclidean Spaces_, Theorem 15.19.
+* L. Simon, _Lectures on Geometric Measure Theory_, §11.
 -/
 
 public section
@@ -70,11 +76,11 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
 variable {U : Type*} [NormedAddCommGroup U] [InnerProductSpace ℝ U]
 
 omit [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] in
-/-- Near `f u₀`, a set `E` is covered by its part outside a cone of aperture `ε` about `P`, its
-part off the patch `f '' A`, and the image of the parameters `u ∈ A` with `u - u₀` in a thin cone
-`|⟪w, D (u - u₀)⟫| ≤ t ‖u - u₀‖`, where `w ⊥ P`. This holds at radii `r` whose parameter
-radius `(L + 1) r` is within the radius `ρ` on which `f` is `η`-close on `A` to its linearization
-`D`. -/
+/-- Near {lean}`f u₀`, a set {lean}`E` is covered by its part outside a cone of aperture {lean}`ε`
+about {lean}`P`, its part off the patch $`f '' A`, and the image of the parameters $`u \in A` with
+$`u - u_0` in a thin cone $`|\langle w, D(u - u_0)\rangle| \le t \|u - u_0\|`, where $`w \bot P`.
+This holds at radii {lean}`r` whose parameter radius {lean}`((L : ℝ) + 1) * r` is within the radius
+{lean}`ρ` on which {lean}`f` is {lean}`η`-close on {lean}`A` to its linearization {lean}`D`. -/
 private theorem subset_union_image_of_forall_dist_lt {f : U → V} {A : Set U} {D : U →L[ℝ] V}
     {K L : ℝ≥0} (hf : LipschitzOnWith K f A) (hA : AntilipschitzWith L (A.domRestrict f))
     {u₀ : U} (hu₀ : u₀ ∈ A) {P : Submodule ℝ V} {w : V} (hwP : w ∈ Pᗮ)
@@ -124,11 +130,11 @@ private theorem subset_union_image_of_forall_dist_lt {f : U → V} {A : Set U} {
     _ = ‖w‖ * (ε * K + η) * ‖u - u₀‖ := by ring
     _ ≤ t * ‖u - u₀‖ := by gcongr
 
-/-- **The approximate tangent plane on a patch.** Let `U` be a `k`-dimensional real inner product
-space and `f : U → V` be Lipschitz and inverse-Lipschitz on `A`, with derivative `D` within `A` at
-`u₀ ∈ A` whose range has dimension `k`. If a set `E` has density one at `x = f u₀` and `E \ f '' A`
-has density zero there, then every approximate tangent `k`-plane of `E` at `x` is the range of
-`D`. -/
+/-- *The approximate tangent plane on a patch.* Let {lean}`U` be a {lean}`k`-dimensional real inner
+product space and $`f : U \to V` be Lipschitz and inverse-Lipschitz on {lean}`A`, with derivative
+{lean}`D` within {lean}`A` at $`u_0 \in A` whose range has dimension {lean}`k`. If a set {lean}`E`
+has density one at $`x = f u_0` and {lean}`E \ f '' A` has density zero there, then every
+approximate tangent {lean}`k`-plane of {lean}`E` at $`x` is the range of {lean}`D`. -/
 theorem _root_.LipschitzOnWith.eq_range_of_densityZeroOutsideCones
     [FiniteDimensional ℝ U] [MeasurableSpace U] [BorelSpace U] (hU : Module.finrank ℝ U = k)
     {f : U → V} {A : Set U} {D : U →L[ℝ] V} {K L : ℝ≥0} (hf : LipschitzOnWith K f A)
@@ -217,11 +223,11 @@ theorem _root_.LipschitzOnWith.eq_range_of_densityZeroOutsideCones
   simp only [zero_add] at hlim
   exact absurd hm (not_lt.mpr hlim)
 
-/-- **Uniqueness of approximate tangent planes.** At almost every point of a null-measurable,
-countably `k`-rectifiable set with locally finite `μHE[k]` measure, any two `k`-planes outside
-every cone about which the set has density zero are equal. Together with
-`CountablyRectifiable.ae_exists_submodule_densityZeroOutsideCones`, the set has a unique
-approximate tangent plane almost everywhere. -/
+/-- *Uniqueness of approximate tangent planes.* At almost every point of a null-measurable,
+countably {lean}`k`-rectifiable set with locally finite $`\mu\mathrm{HE}[k]` measure, any two
+{lean}`k`-planes outside every cone about which the set has density zero are equal. Together with
+{name (scope := "TauCeti.Geometry.MeasureTheory.Rectifiable.Tangent.Approximate") (full := TauCeti.CountablyRectifiable.ae_exists_submodule_densityZeroOutsideCones)}`CountablyRectifiable.ae_exists_submodule_densityZeroOutsideCones`,
+the set has a unique approximate tangent plane almost everywhere. -/
 theorem CountablyRectifiable.ae_eq_of_densityZeroOutsideCones {E : Set V}
     (hE : CountablyRectifiable k E) (hEm : NullMeasurableSet E μHE[k])
     [IsLocallyFiniteMeasure (μHE[k].restrict E)] :

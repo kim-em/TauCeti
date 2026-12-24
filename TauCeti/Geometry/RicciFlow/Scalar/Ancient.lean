@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Geometry.RicciFlow.Scalar.Positivity
 
+set_option doc.verso true
+
 /-!
 # Scalar curvature on compact ancient and eternal Ricci flows
 
@@ -17,8 +19,8 @@ and that its metric is independent of time.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Proposition 4.1.
-* P. Topping, *Lectures on the Ricci Flow*, Chapter 3.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Proposition 4.1.
+* P. Topping, _Lectures on the Ricci Flow_, Chapter 3.
 * [LeanEval submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture)
 -/

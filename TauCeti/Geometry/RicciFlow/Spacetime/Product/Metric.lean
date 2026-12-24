@@ -11,16 +11,18 @@ public import TauCeti.Geometry.Manifold.Riemannian.Prod.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.Pullback.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Prod.WarpedBilinear
 
+set_option doc.verso true
+
 /-!
 # The Riemannian metric of an ordinary product spacetime
 
-A jointly smooth family `g(t)` defines the metric `dt² + g(t)` on `ℝ × M`. Its time vector
-has unit length and is orthogonal to the horizontal tangent space. Pulling the metric back
-along a time slice gives the original metric of that slice.
+A jointly smooth family $`g(t)` defines the metric $`dt^2 + g(t)` on $`\mathbb{R} \times M`. Its
+time vector has unit length and is orthogonal to the horizontal tangent space. Pulling the metric
+back along a time slice gives the original metric of that slice.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Chapter 14.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Chapter 14.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/
@@ -61,7 +63,7 @@ private theorem contMDiff_productSpacetimeMetric_inner (hg : IsSmoothMetricFamil
       one_pow, one_mul]
   simpa only [heq] using h
 
-/-- The metric `dt² + g(t)` on the ordinary product spacetime. -/
+/-- The metric $`dt^2 + g(t)` on the ordinary product spacetime. -/
 def productSpacetimeMetric (hg : IsSmoothMetricFamilyOn g univ) :
     ContMDiffRiemannianMetric J ∞ (ℝ × E) (TangentSpace J : ℝ × M → Type _) where
   inner p := (RiemannianMetric.prodTangentSpace gℝ (g p.1).toRiemannianMetric).inner p

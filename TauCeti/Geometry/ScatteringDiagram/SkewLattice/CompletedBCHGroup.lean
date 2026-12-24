@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Lie.Graded.ChangeDegree
 public import TauCeti.Geometry.ScatteringDiagram.SkewLattice.Cone
 
+set_option doc.verso true
+
 /-!
 # Completed BCH groups of a skew lattice datum
 
@@ -26,8 +28,8 @@ namespace TauCeti.SkewLatticeDatum.AdaptedBasis
 variable {N I : Type*} [AddCommGroup N] [Module.Finite ℤ N] [Module.Free ℤ N]
   {d : SkewLatticeDatum N} (B : d.AdaptedBasis I)
 
-/-- Canonical equivalence of completed BCH groups between `B.positiveDegrees` and any cone
-grading on `B.posCone`. -/
+/-- Canonical equivalence of completed BCH groups between {lean}`B.positiveDegrees` and any cone
+grading on {lean}`B.posCone`. -/
 def completedBCHGroupEquivOfCone [DecidableEq N] {L : Type*} [LieRing L] [LieAlgebra ℚ L]
     (ℒ : N → Submodule ℚ L) [GradedLieAlgebra ℒ] [IsPositiveGrading B.positiveDegrees ℒ]
     (δ : N →+ ℤ) (hδ : ∀ {n}, (1 ⊗ₜ[ℤ] n : ℝ ⊗[ℤ] N) ∈ B.posCone → n ≠ 0 → 0 < δ n) :
@@ -40,8 +42,9 @@ def completedBCHGroupEquivOfCone [DecidableEq N] {L : Type*} [LieRing L] [LieAlg
     (PositiveDegrees.ofCone B.isLatticeRational_posCone Toric.isIntegralLattice_mk_one δ hδ) ℒ
     (B.positiveDegrees_monoid_eq_ofCone δ hδ)
 
-/-- `B.completedBCHGroupEquivOfCone` is the change-of-degree equivalence along the equality of
-allowed monoids `B.positiveDegrees_monoid_eq_ofCone`. -/
+/-- {name}`TauCeti.SkewLatticeDatum.AdaptedBasis.completedBCHGroupEquivOfCone` of $`B` is the
+change-of-degree equivalence along the equality of allowed monoids
+{lean}`B.positiveDegrees_monoid_eq_ofCone`. -/
 theorem completedBCHGroupEquivOfCone_def [DecidableEq N] {L : Type*} [LieRing L] [LieAlgebra ℚ L]
     (ℒ : N → Submodule ℚ L) [GradedLieAlgebra ℒ] [IsPositiveGrading B.positiveDegrees ℒ]
     (δ : N →+ ℤ) (hδ : ∀ {n}, (1 ⊗ₜ[ℤ] n : ℝ ⊗[ℤ] N) ∈ B.posCone → n ≠ 0 → 0 < δ n) :

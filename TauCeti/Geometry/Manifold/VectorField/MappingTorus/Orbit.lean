@@ -9,55 +9,63 @@ public import TauCeti.Geometry.Manifold.Instances.MappingTorus.IntervalChart
 public import TauCeti.Geometry.Manifold.MFDeriv.Constancy
 public import TauCeti.Geometry.Manifold.VectorField.MappingTorus
 import TauCeti.Geometry.Manifold.Morse.CriticalPoints
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps tangent to the suspension vector field of a mapping torus
 
-Let `φ : M ≃ₘ⟮I, I⟯ M` be a diffeomorphism of a locally compact Hausdorff smooth manifold and
-`Y_φ = (ℝ × M) / ((t, x) ∼ (t + 1, φ⁻¹ x))` its smooth mapping torus, with suspension flow
-`[t, x] ↦ [t + s, x]` and vector field `T = ∂_t`. The line field `ℝ T` is integrable, and its
-leaves are the orbits of the suspension flow: in an interval chart `[t, x] ↦ (t, x)`, the field `T`
-is the coordinate field `∂_t`, so the curves tangent to it keep their fibre coordinate `x`.
+Let $`\varphi : M \simeq_{\mathrm{m}\langle I, I \rangle} M` be a diffeomorphism of a locally
+compact Hausdorff smooth manifold and
+$`Y_{\varphi} = (\mathbb{R} \times M) / ((t, x) \sim (t + 1, \varphi^{-1} x))` its smooth mapping
+torus, with suspension flow $`[t, x] \mapsto [t + s, x]` and vector field $`T = \partial_t`. The
+line field $`\mathbb{R} T` is integrable, and its leaves are the orbits of the suspension flow: in
+an interval chart $`[t, x] \mapsto (t, x)`, the field $`T` is the coordinate field $`\partial_t`, so
+the curves tangent to it keep their fibre coordinate $`x`.
 
-This file proves the global form of that statement. Let `v : C → Y_φ` be a differentiable map from
-a preconnected manifold `C`, possibly with boundary or corners, whose differential takes values in
-the line `ℝ T` at every point. In an interval chart the fibre coordinate of `v` has zero
-differential, so it is locally constant; hence `v` is locally inside one orbit of the suspension
-flow. Since these orbits partition `Y_φ` and `C` is preconnected, `v` lies inside a single orbit
-(`TauCeti.SmoothMappingTorus.range_subset_orbit_flow_of_mfderiv_mem_span`).
+This file proves the global form of that statement. Let $`v : C \to Y_{\varphi}` be a differentiable
+map from a preconnected manifold $`C`, possibly with boundary or corners, whose differential takes
+values in the line $`\mathbb{R} T` at every point. In an interval chart the fibre coordinate of $`v`
+has zero differential, so it is locally constant; hence $`v` is locally inside one orbit of the
+suspension flow. Since these orbits partition $`Y_{\varphi}` and $`C` is preconnected, $`v` lies
+inside a single orbit
+({forward}`TauCeti.SmoothMappingTorus.range_subset_orbit_flow_of_mfderiv_mem_span`).
 
-No compactness of `M` or of `C` is needed, and the orbit may be closed or not. Applied to the
-mapping torus component of a map into `(ℝ / ℤ) × Y_φ` whose tangent images lie in the horizontal
-plane `span(∂_s, T)`, this shows that a connected horizontal curve lies in a single product
-`(ℝ / ℤ) × γ` of the circle with one orbit `γ` of the suspension flow.
+No compactness of $`M` or of $`C` is needed, and the orbit may be closed or not. Applied to the
+mapping torus component of a map into $`(\mathbb{R} / \mathbb{Z}) \times Y_{\varphi}` whose tangent
+images lie in the horizontal plane $`\operatorname{span}(\partial_s, T)`, this shows that a
+connected horizontal curve lies in a single product $`(\mathbb{R} / \mathbb{Z}) \times \gamma` of
+the circle with one orbit $`\gamma` of the suspension flow.
 
-When `C` is compact and boundaryless, the orbit is closed as soon as the differential of `v`
-vanishes nowhere. On an orbit `{[τ, x]}` through a point `x` that is not periodic for `φ`, the
-time `τ` is unique, and it depends continuously on the source point, since nearby points of `v`
-differ by small flow times. Near each point it is the real coordinate of `v` in an interval chart,
-so it is as regular as `v`
-(`TauCeti.SmoothMappingTorus.exists_contMDiff_eq_mk_of_minimalPeriod_eq_zero`). A continuous
-function on a compact space attains its maximum, where, read in an interval chart, it has zero
-differential by Fermat's theorem; there, `v` has zero differential as well
-(`TauCeti.SmoothMappingTorus.exists_mfderiv_eq_zero_of_minimalPeriod_eq_zero`).
+When $`C` is compact and boundaryless, the orbit is closed as soon as the differential of $`v`
+vanishes nowhere. On an orbit $`\{[\tau, x]\}` through a point $`x` that is not periodic for
+$`\varphi`, the time $`\tau` is unique, and it depends continuously on the source point, since
+nearby points of $`v` differ by small flow times. Near each point it is the real coordinate of $`v`
+in an interval chart, so it is as regular as $`v`
+({forward}`TauCeti.SmoothMappingTorus.exists_contMDiff_eq_mk_of_minimalPeriod_eq_zero`). A
+continuous function on a compact space attains its maximum, where, read in an interval chart, it has
+zero differential by Fermat's theorem; there, $`v` has zero differential as well
+({forward}`TauCeti.SmoothMappingTorus.exists_mfderiv_eq_zero_of_minimalPeriod_eq_zero`).
 
 ## Main results
 
-* `TauCeti.SmoothMappingTorus.eventually_exists_abs_lt_flow_eq_of_mfderiv_mem_span`: near each
-  point, a map tangent to `T` moves its value at that point by arbitrarily small flow times.
-* `TauCeti.SmoothMappingTorus.eventually_mem_orbit_flow_of_mfderiv_mem_span`: near each point,
-  a map tangent to `T` stays in the orbit of its value at that point.
-* `TauCeti.SmoothMappingTorus.range_subset_orbit_flow_of_mfderiv_mem_span`: a map from a
-  preconnected manifold tangent to `T` lies in a single orbit of the suspension flow.
-* `TauCeti.SmoothMappingTorus.exists_contMDiff_eq_mk_of_minimalPeriod_eq_zero`: along an orbit
-  `{[τ, x]}` that is not closed, a `C^n` map tangent to `T` has a `C^n` time coordinate `τ`.
-* `TauCeti.SmoothMappingTorus.minimalPeriod_pos_of_mfderiv_ne_zero`: a map from a compact
-  connected boundaryless manifold tangent to `T`, with nowhere vanishing differential, lies in a
-  closed orbit: the fibre coordinates of its values are periodic points of `φ`.
+* {forward}`TauCeti.SmoothMappingTorus.eventually_exists_abs_lt_flow_eq_of_mfderiv_mem_span`: near
+  each point, a map tangent to $`T` moves its value at that point by arbitrarily small flow times.
+* {forward}`TauCeti.SmoothMappingTorus.eventually_mem_orbit_flow_of_mfderiv_mem_span`: near each
+  point, a map tangent to $`T` stays in the orbit of its value at that point.
+* {forward}`TauCeti.SmoothMappingTorus.range_subset_orbit_flow_of_mfderiv_mem_span`: a map from a
+  preconnected manifold tangent to $`T` lies in a single orbit of the suspension flow.
+* {forward}`TauCeti.SmoothMappingTorus.exists_contMDiff_eq_mk_of_minimalPeriod_eq_zero`: along an
+  orbit $`\{[\tau, x]\}` that is not closed, a $`C^n` map tangent to $`T` has a $`C^n` time
+  coordinate $`\tau`.
+* {forward}`TauCeti.SmoothMappingTorus.minimalPeriod_pos_of_mfderiv_ne_zero`: a map from a compact
+  connected boundaryless manifold tangent to $`T`, with nowhere vanishing differential, lies in a
+  closed orbit: the fibre coordinates of its values are periodic points of $`\varphi`.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, second edition, Graduate Texts in
+* John M. Lee, _Introduction to Smooth Manifolds_, second edition, Graduate Texts in
   Mathematics 218, Springer, 2013, Chapter 19 (integral manifolds of a distribution and the
   leaves of a foliation).
 -/
@@ -80,10 +88,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {H : Type*} [Top
   [TopologicalSpace H'] {I' : ModelWithCorners ℝ E' H'} {C : Type*} [TopologicalSpace C]
   [ChartedSpace H' C] [IsManifold I' 1 C] {v : C → SmoothMappingTorus φ}
 
-/-- **Maps tangent to `T` locally move by small flow times.** Let `v` be a differentiable map into
-the mapping torus whose differential takes values in the line spanned by the vector field `T = ∂_t`.
-Then for every `ε > 0`, every point `c₀` has a neighbourhood whose points `c` satisfy
-`v c = flow s (v c₀)` for some time `s` with `|s| < ε`. -/
+/-- *Maps tangent to $`T` locally move by small flow times.* Let {lean}`v` be a differentiable map
+into the mapping torus whose differential takes values in the line spanned by the vector field
+$`T = \partial_t`. Then for every $`\varepsilon > 0`, every point {lean}`c₀` has a neighbourhood
+whose points $`c` satisfy $`v(c) = \operatorname{flow}(s, v(c_0))` for some time $`s` with
+$`|s| < \varepsilon`. -/
 theorem eventually_exists_abs_lt_flow_eq_of_mfderiv_mem_span
     (hv : MDifferentiable I' (𝓘(ℝ).prod I) v)
     (hT : ∀ c (w : TangentSpace I' c),
@@ -157,10 +166,10 @@ theorem eventually_exists_abs_lt_flow_eq_of_mfderiv_mem_span
   rw [← hvw c₀ hsrc, ← hvw c hcU, uncurry_apply_pair, uncurry_apply_pair, flow_mk, hc,
     add_sub_cancel]
 
-/-- **Maps tangent to `T` locally stay in one orbit.** Let `v` be a differentiable map into the
-mapping torus whose differential takes values in the line spanned by the vector field `T = ∂_t`.
-Then every point `c₀` has a neighbourhood that `v` maps into the orbit of `v c₀` under the
-suspension flow. -/
+/-- *Maps tangent to $`T` locally stay in one orbit.* Let {lean}`v` be a differentiable map into the
+mapping torus whose differential takes values in the line spanned by the vector field
+$`T = \partial_t`. Then every point {lean}`c₀` has a neighbourhood that {lean}`v` maps into the
+orbit of {lean}`v c₀` under the suspension flow. -/
 theorem eventually_mem_orbit_flow_of_mfderiv_mem_span
     (hv : MDifferentiable I' (𝓘(ℝ).prod I) v)
     (hT : ∀ c (w : TangentSpace I' c),
@@ -169,10 +178,10 @@ theorem eventually_mem_orbit_flow_of_mfderiv_mem_span
   (eventually_exists_abs_lt_flow_eq_of_mfderiv_mem_span hv hT c₀ one_pos).mono
     fun _ ⟨s, _, hs⟩ ↦ (flow φ).mem_orbit_iff.2 ⟨s, hs⟩
 
-/-- **Maps tangent to `T` lie in one orbit.** Let `v` be a differentiable map from a preconnected
-manifold into the mapping torus whose differential takes values in the line spanned by the vector
-field `T = ∂_t`. Then the image of `v` lies in a single orbit of the suspension flow, the orbit
-of any of its values. -/
+/-- *Maps tangent to $`T` lie in one orbit.* Let {lean}`v` be a differentiable map from a
+preconnected manifold into the mapping torus whose differential takes values in the line spanned by
+the vector field $`T = \partial_t`. Then the image of {lean}`v` lies in a single orbit of the
+suspension flow, the orbit of any of its values. -/
 theorem range_subset_orbit_flow_of_mfderiv_mem_span [PreconnectedSpace C]
     (hv : MDifferentiable I' (𝓘(ℝ).prod I) v)
     (hT : ∀ c (w : TangentSpace I' c),
@@ -190,10 +199,10 @@ theorem range_subset_orbit_flow_of_mfderiv_mem_span [PreconnectedSpace C]
   rw [hloc.apply_eq_of_preconnectedSpace c c']
   exact (flow φ).mem_orbit_self (v c')
 
-/-- On an orbit `{[τ, x]}` through a point `x` that is not periodic for `φ`, a map tangent to `T`
-has a unique time coordinate: `v c = [τ c, x]`. It is continuous, since nearby points of `v` differ
-by small flow times, and near each point `c₁` it is the real coordinate of `v` in the interval
-chart over `(τ c₁ - 1 / 2, τ c₁ + 1 / 2)`. -/
+/-- On an orbit $`\{[\tau, x]\}` through a point {lean}`x` that is not periodic for {lean}`φ`, a map
+tangent to $`T` has a unique time coordinate: $`v c = [\tau c, x]`. It is continuous, since nearby
+points of {lean}`v` differ by small flow times, and near each point $`c_1` it is the real coordinate
+of {lean}`v` in the interval chart over $`(\tau c_1 - 1 / 2, \tau c_1 + 1 / 2)`. -/
 private theorem exists_eq_mk_of_minimalPeriod_eq_zero [Nonempty M] [PreconnectedSpace C]
     (hv : MDifferentiable I' (𝓘(ℝ).prod I) v)
     (hT : ∀ c (w : TangentSpace I' c),
@@ -223,11 +232,11 @@ private theorem exists_eq_mk_of_minimalPeriod_eq_zero [Nonempty M] [Preconnected
     (show τ c₁ ∈ Ioo (τ c₁ - 1 / 2) (τ c₁ + 1 / 2) from ⟨by linarith, by linarith⟩))] with c' hc'
   rw [hτ c', intervalChart_mk φ _ hc']
 
-/-- **The time coordinate along an orbit that is not closed.** Let `v` be a `C^n` map,
-`1 ≤ n ≤ ∞`,
-from a preconnected manifold into the mapping torus, whose differential takes values in the line
-spanned by `T = ∂_t`, and let `[t, x]` be one of its values, where `x` is not a periodic point of
-`φ`. Then `v c = [τ c, x]` for a `C^n` real function `τ`. -/
+/-- *The time coordinate along an orbit that is not closed.* Let {lean}`v` be a $`C^n` map,
+$`1 \le n \le \infty`, from a preconnected manifold into the mapping torus, whose differential takes
+values in the line spanned by $`T = \partial_t`, and let $`[t, x]` be one of its values, where
+{lean}`x` is not a periodic point of {lean}`φ`. Then $`v c = [\tau c, x]` for a $`C^n` real function
+$`\tau`. -/
 theorem exists_contMDiff_eq_mk_of_minimalPeriod_eq_zero [PreconnectedSpace C] {n : ℕ∞ω}
     [ENat.LEInfty n] (hv : ContMDiff I' (𝓘(ℝ).prod I) n v) (hn : n ≠ 0)
     (hT : ∀ c (w : TangentSpace I' c),
@@ -247,11 +256,11 @@ theorem exists_contMDiff_eq_mk_of_minimalPeriod_eq_zero [PreconnectedSpace C] {n
     (e.open_source.mem_nhds hsrc)).of_le ENat.LEInfty.out).comp c₁ (hv c₁))).congr_of_eventuallyEq
     (hchart c₁)
 
-/-- **A compact curve tangent to `T` along an orbit that is not closed has a critical point.** Let
-`v` be a differentiable map from a nonempty compact connected boundaryless manifold into the mapping
-torus whose differential takes values in the line spanned by `T = ∂_t`, and let `[t, x]` be one of
-its values. If `x` is not a periodic point of `φ`, then the differential of `v` vanishes
-somewhere. -/
+/-- *A compact curve tangent to $`T` along an orbit that is not closed has a critical point.* Let
+{lean}`v` be a differentiable map from a nonempty compact connected boundaryless manifold into the
+mapping torus whose differential takes values in the line spanned by $`T = \partial_t`, and let
+$`[t, x]` be one of its values. If {lean}`x` is not a periodic point of {lean}`φ`, then the
+differential of {lean}`v` vanishes somewhere. -/
 theorem exists_mfderiv_eq_zero_of_minimalPeriod_eq_zero [I'.Boundaryless] [CompactSpace C]
     [PreconnectedSpace C] (hv : MDifferentiable I' (𝓘(ℝ).prod I) v)
     (hT : ∀ c (w : TangentSpace I' c),
@@ -286,11 +295,11 @@ theorem exists_mfderiv_eq_zero_of_minimalPeriod_eq_zero [I'.Boundaryless] [Compa
   ext _
   exact map_zero (mfderiv (𝓘(ℝ).prod I) (𝓘(ℝ).prod I) (uncurry (mk φ)) (τ c₁, x))
 
-/-- **Compact immersed curves tangent to `T` lie on closed orbits.** Let `v` be a differentiable
-map from a nonempty compact connected boundaryless manifold into the mapping torus whose
-differential takes values in the line spanned by `T = ∂_t` and vanishes nowhere. Then for every
-value `[t, x]` of `v`, the point `x` is periodic for `φ`: its least period is positive. So the
-image of `v` lies in a closed orbit of the suspension flow. -/
+/-- *Compact immersed curves tangent to $`T` lie on closed orbits.* Let {lean}`v` be a
+differentiable map from a nonempty compact connected boundaryless manifold into the mapping torus
+whose differential takes values in the line spanned by $`T = \partial_t` and vanishes nowhere. Then
+for every value $`[t, x]` of {lean}`v`, the point {lean}`x` is periodic for {lean}`φ`: its least
+period is positive. So the image of {lean}`v` lies in a closed orbit of the suspension flow. -/
 theorem minimalPeriod_pos_of_mfderiv_ne_zero [I'.Boundaryless] [CompactSpace C]
     [PreconnectedSpace C] (hv : MDifferentiable I' (𝓘(ℝ).prod I) v)
     (hT : ∀ c (w : TangentSpace I' c),

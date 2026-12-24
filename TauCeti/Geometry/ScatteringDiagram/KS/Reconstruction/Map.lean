@@ -7,32 +7,43 @@ module
 
 public import TauCeti.Geometry.ScatteringDiagram.KS.Map
 public import TauCeti.Geometry.ScatteringDiagram.KS.Reconstruction.Equiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of KS reconstruction under coefficient maps
 
-A degree-preserving graded Lie homomorphism `f : GradedLieHom (PositiveDegreeMap.id d) ℒ ℳ`
-commutes with finite sign factorization (`TauCeti.KSSpace.map_signFactor`), with finite
-middle-factor reconstruction (`TauCeti.PositiveDegrees.map_reconstructFinite`), and with
-completed reconstruction (`TauCeti.PositiveDegrees.mapDiagram_reconstruct`). Both reconstruction
-identities hold as exact equalities of diagrams on the same bounded-degree hyperplane
-arrangements, not merely up to equivalence.
+A degree-preserving graded Lie homomorphism $`f` of type
+{forward_lean (ns := TauCeti)}`GradedLieHom (PositiveDegreeMap.id d) ℒ ℳ` commutes with finite sign
+factorization ({forward}`TauCeti.KSSpace.map_signFactor`), with finite middle-factor reconstruction
+({forward}`TauCeti.PositiveDegrees.map_reconstructFinite`), and with completed reconstruction
+({forward}`TauCeti.PositiveDegrees.mapDiagram_reconstruct`). Both reconstruction identities hold as
+exact equalities of diagrams on the same bounded-degree hyperplane arrangements, not merely up to
+equivalence.
 
-On equivalence classes of consistent finite complexes and consistent completed diagrams, the
-induced actions `TauCeti.KSComplex.mapClass` and `TauCeti.CompletedDiagram.mapClass` intertwine
-the classification bijections `TauCeti.PositiveDegrees.finiteReconstructionEquiv` and
-`TauCeti.PositiveDegrees.reconstructionEquiv` with the induced finite and completed BCH group
-homomorphisms.
+On equivalence classes of consistent finite complexes and consistent completed diagrams, the induced
+actions {forward}`TauCeti.KSComplex.mapClass` and {forward}`TauCeti.CompletedDiagram.mapClass`
+intertwine the classification bijections {name}`TauCeti.PositiveDegrees.finiteReconstructionEquiv`
+and {name}`TauCeti.PositiveDegrees.reconstructionEquiv` with the induced finite and completed BCH
+group homomorphisms.
 
 ## References
 
-* T. Bridgeland, *Scattering diagrams, Hall algebras and stability conditions*, §3.4,
+* T. Bridgeland, _Scattering diagrams, Hall algebras and stability conditions_, §3.4,
   [arXiv:1603.00416v4](https://arxiv.org/abs/1603.00416v4).
-* Adapted from `Mei/Geometry/ScatteringDiagram/KS/Reconstruction/{Basic,Map,Heisenberg}.lean` and
-  `Mei/Algebra/Lie/BCH/Sign/Map.lean` in
+* Adapted from Mei/Geometry/ScatteringDiagram/KS/Reconstruction/[Basic.lean][Recon-Basic],
+  [Map.lean][Recon-Map] and [Heisenberg.lean][Recon-Heisenberg], and
+  [Mei/Algebra/Lie/BCH/Sign/Map.lean][Map] in
   [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-  `89e818a8131530bb5a695081c1a5b01653ff6fea` (Apache 2.0).
+  [89e818a8131530bb5a695081c1a5b01653ff6fea][Mei-89e818a] (Apache 2.0).
   Original copyright (c) 2026 Mei contributors. Original authors: Claude, Codex.
+
+[Map]: https://github.com/yuma-mizuno-lean/Mei/blob/89e818a8131530bb5a695081c1a5b01653ff6fea/Mei/Algebra/Lie/BCH/Sign/Map.lean
+[Mei-89e818a]: https://github.com/yuma-mizuno-lean/Mei/tree/89e818a8131530bb5a695081c1a5b01653ff6fea
+[Recon-Basic]: https://github.com/yuma-mizuno-lean/Mei/blob/89e818a8131530bb5a695081c1a5b01653ff6fea/Mei/Geometry/ScatteringDiagram/KS/Reconstruction/Basic.lean
+[Recon-Map]: https://github.com/yuma-mizuno-lean/Mei/blob/89e818a8131530bb5a695081c1a5b01653ff6fea/Mei/Geometry/ScatteringDiagram/KS/Reconstruction/Map.lean
+[Recon-Heisenberg]: https://github.com/yuma-mizuno-lean/Mei/blob/89e818a8131530bb5a695081c1a5b01653ff6fea/Mei/Geometry/ScatteringDiagram/KS/Reconstruction/Heisenberg.lean
 -/
 
 public section
@@ -77,20 +88,20 @@ end KSSpace
 namespace KSComplex
 
 /-- The action of a degree-preserving coefficient map on equivalence classes of consistent
-order-`k` KS complexes. -/
+order-{lean}`k` KS complexes. -/
 def mapClass {k : ℕ} (f : GradedLieHom (PositiveDegreeMap.id d) ℒ ℳ) :
     Quotient (consistentSetoid s d ℒ k) → Quotient (consistentSetoid s d ℳ k) :=
   Quotient.map (fun D => ⟨⟨D.val.fst, D.val.snd.map f⟩, D.property.map f⟩)
     fun _ _ he => consistentSetoid_apply.mpr ((consistentSetoid_apply.mp he).map f)
 
-/-- On a represented class, `mapClass` maps the representative complex. -/
+/-- On a represented class, {name}`mapClass` maps the representative complex. -/
 @[simp]
 theorem mapClass_mk {k : ℕ} (f : GradedLieHom (PositiveDegreeMap.id d) ℒ ℳ)
     (D : {D : Σ C : FinitePolyhedralComplex h, KSComplex s d ℒ C k // D.snd.IsConsistent}) :
     mapClass f (Quotient.mk _ D) =
       Quotient.mk _ ⟨⟨D.val.fst, D.val.snd.map f⟩, D.property.map f⟩ := (rfl)
 
-/-- The identity graded Lie homomorphism acts trivially on consistent order-`k` classes. -/
+/-- The identity graded Lie homomorphism acts trivially on consistent order-{lean}`k` classes. -/
 @[simp]
 theorem mapClass_id {k : ℕ} (D : Quotient (consistentSetoid s d ℒ k)) :
     mapClass (GradedLieHom.id ℒ) D = D := by
@@ -98,8 +109,8 @@ theorem mapClass_id {k : ℕ} (D : Quotient (consistentSetoid s d ℒ k)) :
   | h D =>
     simp only [mapClass_mk, map_id]
 
-/-- Successive coefficient changes on consistent order-`k` classes agree with any degree-preserving
-graded Lie homomorphism acting as their composite. -/
+/-- Successive coefficient changes on consistent order-{lean}`k` classes agree with any
+degree-preserving graded Lie homomorphism acting as their composite. -/
 theorem mapClass_mapClass {k : ℕ}
     (f : GradedLieHom (PositiveDegreeMap.id d) ℒ ℳ)
     (g : GradedLieHom (PositiveDegreeMap.id d) ℳ ℋ)
@@ -121,7 +132,7 @@ def mapClass (f : GradedLieHom (PositiveDegreeMap.id d) ℒ ℳ) :
   Quotient.map (fun D => ⟨D.val.mapDiagram f, D.property.mapDiagram f⟩)
     fun _ _ he => consistentSetoid_apply.mpr ((consistentSetoid_apply.mp he).mapDiagram f)
 
-/-- On a represented class, `mapClass` maps the representative completed diagram. -/
+/-- On a represented class, {name}`mapClass` maps the representative completed diagram. -/
 @[simp]
 theorem mapClass_mk (f : GradedLieHom (PositiveDegreeMap.id d) ℒ ℳ)
     (D : {D : CompletedDiagram s d ℒ // D.IsConsistent}) :
@@ -148,7 +159,7 @@ theorem mapClass_mapClass
   | h D =>
     simp only [mapClass_mk, D.val.mapDiagram_mapDiagram f g fg hfg]
 
-/-- Passing to the order-`k` class commutes with changing coefficients. -/
+/-- Passing to the order-{lean}`k` class commutes with changing coefficients. -/
 @[simp]
 theorem levelClass_mapClass (k : ℕ)
     (f : GradedLieHom (PositiveDegreeMap.id d) ℒ ℳ)

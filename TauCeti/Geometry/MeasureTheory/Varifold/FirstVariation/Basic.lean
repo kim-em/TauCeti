@@ -14,69 +14,86 @@ import Mathlib.MeasureTheory.Integral.Bochner.Set
 import TauCeti.Analysis.InnerProductSpace.Trace.OpNorm
 import TauCeti.MeasureTheory.Constructions.BorelSpace.Basic
 import TauCeti.MeasureTheory.Measure.Typeclasses.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first variation of a varifold on an open subset of a Euclidean space
 
-Let `E` be a finite-dimensional real inner product space, `W ⊆ E` open and `k : ℕ`. A `k`-varifold
-on `W` is a Radon measure `V` on `W × G(E, k)`, where `G(E, k)` is the Grassmannian
-`Euclidean.grassmannian ℝ E k` of orthogonal projections onto the `k`-planes of `E`; in Lean, a
-`Measure (W × grassmannian ℝ E k)` with `IsFiniteMeasureOnCompacts`.
+Let $`E` be a finite-dimensional real inner product space, $`W \subseteq E` open and
+$`k : \mathbb{N}`. A $`k`-varifold on $`W` is a Radon measure $`V` on $`W \times G(E, k)`, where
+$`G(E, k)` is the Grassmannian $`\operatorname{grassmannian}(\mathbb{R}, E, k)` of orthogonal
+projections onto the $`k`-planes of $`E`; in Lean, a {name}`MeasureTheory.Measure` on
+$`W \times \operatorname{grassmannian}(\mathbb{R}, E, k)` (for ℝ, $`E`, $`k`) with
+{name}`MeasureTheory.IsFiniteMeasureOnCompacts`.
 
-For a vector field `X : E → E` and a plane recorded by its orthogonal projection `P`, the
-**tangential divergence** of `X` at `x` along `P` is `div_P X (x) = tr (P ∘ DX(x))`
-(`Euclidean.tangentialDivergence`). The **first variation** of `V` is the linear functional
+For a vector field $`X : E \to E` and a plane recorded by its orthogonal projection $`P`, the
+*tangential divergence* of $`X` at $`x` along $`P` is
+$`\operatorname{div}_P X(x) = \operatorname{tr}(P \circ DX(x))`
+({forward}`Euclidean.tangentialDivergence`). The *first variation* of $`V` is the linear functional
 
-`δV(X) = ∫ div_P X (x) dV(x, P)`
+$`\delta V(X) = \int \operatorname{div}_P X(x) \, dV(x, P)`
 
-on the `C¹` vector fields `X` with compact support in `W` (`Euclidean.firstVariation`), bundled as
-a continuous linear map on the test functions `𝓓^{1}(W, E)`. Classically `δV(X)` is the derivative
-at `t = 0` of the mass of `V` moved by the flow of `X`, and the stationary varifolds, those with
-`δV = 0`, generalise minimal submanifolds. This file defines the functional and proves its basic
-properties; the characterisation through flows is not proved here.
+on the $`C^1` vector fields $`X` with compact support in $`W` ({forward}`Euclidean.firstVariation`),
+bundled as a continuous linear map on the test functions $`\mathcal{D}^1(W, E)`. Classically
+$`\delta V(X)` is the derivative at $`t = 0` of the mass of $`V` moved by the flow of $`X`, and the
+stationary varifolds, those with $`\delta V = 0`, generalise minimal submanifolds. This file defines
+the functional and proves its basic properties; the characterisation through flows is not proved
+here.
 
-The integrand `(x, P) ↦ div_P X (x)` is continuous with compact support in `W × G(E, k)`, so
-`δV(X)` is finite. It satisfies `|div_P X (x)| ≤ k ‖DX(x)‖` for `P ∈ G(E, k)`, which gives the bound
-`|δV(X)| ≤ k V(π⁻¹ K) sup ‖DX‖` for `X` supported in a compact `K ⊆ W`; the order-one bound makes
-`δV` continuous on `𝓓^{1}(W, E)`. The first variation is additive and positively homogeneous in
-`V`, and it passes to limits under varifold convergence (convergence against every compactly
-supported continuous function on `W × G(E, k)`). In the degenerate dimensions, `δV = 0` for
-`k = 0`, and for `k = dim E` the only plane is `E` itself, so that `δV(X) = ∫ tr (DX(x)) dV`.
+The integrand $`(x, P) \mapsto \operatorname{div}_P X(x)` is continuous with compact support in
+$`W \times G(E, k)`, so $`\delta V(X)` is finite. It satisfies
+$`|\operatorname{div}_P X(x)| \le k \|DX(x)\|` for $`P \in G(E, k)`, which gives the bound
+$`|\delta V(X)| \le k V(\pi^{-1} K) \sup \|DX\|` for $`X` supported in a compact $`K \subseteq W`;
+the order-one bound makes $`\delta V` continuous on $`\mathcal{D}^1(W, E)`. The first variation is
+additive and positively homogeneous in $`V`, and it passes to limits under varifold convergence
+(convergence against every compactly supported continuous function on $`W \times G(E, k)`). In the
+degenerate dimensions, $`\delta V = 0` for $`k = 0`, and for $`k = \dim E` the only plane is $`E`
+itself, so that $`\delta V(X) = \int \operatorname{tr}(DX(x)) \, dV`.
 
 ## Main definitions
 
-* `Euclidean.tangentialDivergence X x P`: the tangential divergence `tr (P ∘ DX(x))`.
-* `Euclidean.tangentialDivergenceCc X`: the integrand `(x, P) ↦ div_P X (x)` of a `C¹` test
-  vector field, as a compactly supported continuous function on `W × G(E, k)`.
-* `Euclidean.firstVariation V`: the first variation `δV : 𝓓^{1}(W, E) →L[ℝ] ℝ` of a varifold `V`
-  on `W`. It is `0` by convention when `V` is not finite on compact sets.
+* {forward}`Euclidean.tangentialDivergence` X x P: the tangential divergence
+  $`\operatorname{tr}(P \circ DX(x))`.
+* {forward}`Euclidean.tangentialDivergenceCc` X: the integrand
+  $`(x, P) \mapsto \operatorname{div}_P X(x)` of a $`C^1` test vector field, as a compactly
+  supported continuous function on $`W \times G(E, k)`.
+* {forward}`Euclidean.firstVariation` V: the first variation $`\delta V`, a continuous
+  $`\mathbb{R}`-linear map from $`\mathcal{D}^1(W, E)` to $`\mathbb{R}`, of a varifold $`V` on $`W`.
+  It is $`0` by convention when $`V` is not finite on compact sets.
 
 ## Main results
 
-* `Euclidean.abs_tangentialDivergence_le`: `|div_P X (x)| ≤ k ‖DX(x)‖` for `P ∈ G(E, k)`.
-* `Euclidean.tangentialDivergence_spanLine`: along the line `span {w}` of a unit vector `w`,
-  `div_P X (x) = ⟪w, DX(x) w⟫`.
-* `Euclidean.tangentialDivergence_comp_sub`, `Euclidean.tangentialDivergence_comp_smul`: the
-  tangential divergence of a translated or rescaled vector field.
-* `Euclidean.tangentialDivergence_smul`: the product rule
-  `div_P (g X) (x) = g(x) div_P X (x) + Dg(x) (P X(x))`.
-* `Euclidean.tangentialDivergence_sub_const`: the position field `y ↦ y - a` has tangential
-  divergence `k` along every plane of `G(E, k)`.
-* `Euclidean.firstVariation_apply`: `δV(X) = ∫ div_P X (x) dV(x, P)`.
-* `Euclidean.firstVariation_map_apply`: the first variation of the image `ν.map f` of a measure
-  under a proper map `f`, as an integral against `ν`.
-* `Euclidean.abs_firstVariation_le`: `|δV(X)| ≤ k V(π⁻¹ K) sup ‖DX‖` for `X` supported in a
-  compact `K ⊆ W`.
-* `Euclidean.firstVariation_add_measure`, `Euclidean.firstVariation_smul_measure`: additivity and
-  positive homogeneity in `V`.
-* `Euclidean.tendsto_firstVariation`: varifold convergence `V_i → V` implies `δV_i(X) → δV(X)`.
-* `Euclidean.firstVariation_zero_dim`, `Euclidean.firstVariation_apply_finrank`: the cases
-  `k = 0` and `k = dim E`.
+* {forward}`Euclidean.abs_tangentialDivergence_le`: $`|\operatorname{div}_P X(x)| \le k \|DX(x)\|`
+  for $`P \in G(E, k)`.
+* {forward}`Euclidean.tangentialDivergence_spanLine`: along the line $`\operatorname{span}\{w\}` of
+  a unit vector $`w`, $`\operatorname{div}_P X(x) = \langle w, DX(x) w \rangle`.
+* {forward}`Euclidean.tangentialDivergence_comp_sub`,
+  {forward}`Euclidean.tangentialDivergence_comp_smul`: the tangential divergence of a translated or
+  rescaled vector field.
+* {forward}`Euclidean.tangentialDivergence_smul`: the product rule
+  $`\operatorname{div}_P (g X)(x) = g(x) \operatorname{div}_P X(x) + Dg(x)(P X(x))`.
+* {forward}`Euclidean.tangentialDivergence_sub_const`: the position field $`y \mapsto y - a` has
+  tangential divergence $`k` along every plane of $`G(E, k)`.
+* {forward}`Euclidean.firstVariation_apply`:
+  $`\delta V(X) = \int \operatorname{div}_P X(x) \, dV(x, P)`.
+* {forward}`Euclidean.firstVariation_map_apply`: the first variation of the image
+  {name}`MeasureTheory.Measure.map` f ν of a measure under a proper map $`f`, as an integral against
+  $`\nu`.
+* {forward}`Euclidean.abs_firstVariation_le`: $`|\delta V(X)| \le k V(\pi^{-1} K) \sup \|DX\|` for
+  $`X` supported in a compact $`K \subseteq W`.
+* {forward}`Euclidean.firstVariation_add_measure`, {forward}`Euclidean.firstVariation_smul_measure`:
+  additivity and positive homogeneity in $`V`.
+* {forward}`Euclidean.tendsto_firstVariation`: varifold convergence $`V_i \to V` implies
+  $`\delta V_i(X) \to \delta V(X)`.
+* {forward}`Euclidean.firstVariation_zero_dim`, {forward}`Euclidean.firstVariation_apply_finrank`:
+  the cases $`k = 0` and $`k = \dim E`.
 
 ## References
 
-* W. K. Allard, *On the first variation of a varifold*, Ann. of Math. 95 (1972), Section 4.
-* L. Simon, *Lectures on Geometric Measure Theory*, §39.
+* W. K. Allard, _On the first variation of a varifold_, Ann. of Math. 95 (1972), Section 4.
+* L. Simon, _Lectures on Geometric Measure Theory_, §39.
 -/
 
 public section
@@ -92,26 +109,26 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {k : ℕ}
 
 /-! ### The tangential divergence -/
 
-/-- The **tangential divergence** `div_P X (x) = tr (P ∘ DX(x))` of a vector field `X : E → E` at
-`x` along a continuous endomorphism `P` of `E`. When `P` is the orthogonal projection onto a
-`k`-plane `S`, a point of `G(E, k)`, this is the divergence of `X` along `S` (Simon, *Lectures on
-Geometric Measure Theory*, §39). -/
+/-- The *tangential divergence* $`\operatorname{div}_P X(x) = \operatorname{tr}(P \circ DX(x))` of a
+vector field $`X : E \to E` at {lean}`x` along a continuous endomorphism {lean}`P` of {lean}`E`.
+When {lean}`P` is the orthogonal projection onto a $`k`-plane $`S`, a point of $`G(E, k)`, this is
+the divergence of {lean}`X` along $`S` (Simon, *Lectures on Geometric Measure Theory*, §39). -/
 def tangentialDivergence (X : E → E) (x : E) (P : E →L[ℝ] E) : ℝ :=
   LinearMap.trace ℝ E ((P ∘L fderiv ℝ X x : E →L[ℝ] E) : E →ₗ[ℝ] E)
 
-/-- The tangential divergence unfolds to the trace of `P ∘ DX(x)`. -/
+/-- The tangential divergence unfolds to the trace of $`P \circ DX(x)`. -/
 theorem tangentialDivergence_def (X : E → E) (x : E) (P : E →L[ℝ] E) :
     tangentialDivergence X x P =
       LinearMap.trace ℝ E ((P ∘L fderiv ℝ X x : E →L[ℝ] E) : E →ₗ[ℝ] E) :=
   (rfl)
 
-/-- The zero vector field has tangential divergence `0`. -/
+/-- The zero vector field has tangential divergence $`0`. -/
 @[simp]
 theorem tangentialDivergence_zero (x : E) (P : E →L[ℝ] E) :
     tangentialDivergence (0 : E → E) x P = 0 := by
   simp [tangentialDivergence_def]
 
-/-- The tangential divergence of `-X` is the negative of that of `X`. -/
+/-- The tangential divergence of $`-X` is the negative of that of {lean}`X`. -/
 @[simp]
 theorem tangentialDivergence_neg (X : E → E) (x : E) (P : E →L[ℝ] E) :
     tangentialDivergence (-X) x P = -tangentialDivergence X x P := by
@@ -124,8 +141,8 @@ theorem tangentialDivergence_add {X Y : E → E} {x : E} (hX : DifferentiableAt 
     tangentialDivergence (X + Y) x P = tangentialDivergence X x P + tangentialDivergence Y x P := by
   simp [tangentialDivergence_def, fderiv_add hX hY]
 
-/-- The tangential divergence of `X - Y` is the difference of those of `X` and `Y`, at a point where
-both fields are differentiable. -/
+/-- The tangential divergence of $`X - Y` is the difference of those of {lean}`X` and {lean}`Y`, at
+a point where both fields are differentiable. -/
 theorem tangentialDivergence_sub {X Y : E → E} {x : E} (hX : DifferentiableAt ℝ X x)
     (hY : DifferentiableAt ℝ Y x) (P : E →L[ℝ] E) :
     tangentialDivergence (X - Y) x P = tangentialDivergence X x P - tangentialDivergence Y x P := by
@@ -137,15 +154,15 @@ theorem tangentialDivergence_const_smul (c : ℝ) (X : E → E) (x : E) (P : E �
     tangentialDivergence (c • X) x P = c * tangentialDivergence X x P := by
   simp [tangentialDivergence_def, fderiv_const_smul_field]
 
-/-- The tangential divergence of a translated vector field `y ↦ X (y - a)` at `x` is that of `X`
-at `x - a`. -/
+/-- The tangential divergence of a translated vector field $`y \mapsto X (y - a)` at {lean}`x` is
+that of {lean}`X` at $`x - a`. -/
 @[simp]
 theorem tangentialDivergence_comp_sub (X : E → E) (a x : E) (P : E →L[ℝ] E) :
     tangentialDivergence (fun y ↦ X (y - a)) x P = tangentialDivergence X (x - a) P := by
   simp [tangentialDivergence_def, fderiv_comp_sub]
 
-/-- The tangential divergence of a rescaled vector field `y ↦ X (c • y)` at `x` is `c` times that
-of `X` at `c • x`. -/
+/-- The tangential divergence of a rescaled vector field $`y \mapsto X (c \cdot y)` at {lean}`x` is
+{lean}`c` times that of {lean}`X` at $`c \cdot x`. -/
 @[simp]
 theorem tangentialDivergence_comp_smul (X : E → E) (c : ℝ) (x : E) (P : E →L[ℝ] E) :
     tangentialDivergence (fun y ↦ X (c • y)) x P = c * tangentialDivergence X (c • x) P := by
@@ -160,7 +177,7 @@ theorem tangentialDivergence_eq_zero_of_notMem_tsupport {X : E → E} {x : E} (h
 
 variable [FiniteDimensional ℝ E]
 
-/-- For a `C¹` vector field, the tangential divergence is jointly continuous in the point and the
+/-- For a $`C^1` vector field, the tangential divergence is jointly continuous in the point and the
 endomorphism. -/
 theorem continuous_tangentialDivergence {X : E → E} (hX : ContDiff ℝ 1 X) :
     Continuous fun q : E × (E →L[ℝ] E) ↦ tangentialDivergence X q.1 q.2 := by
@@ -168,28 +185,28 @@ theorem continuous_tangentialDivergence {X : E → E} (hX : ContDiff ℝ 1 X) :
   exact (TauCeti.traceCLM ℝ E).continuous.comp
     (continuous_snd.clm_comp ((hX.continuous_fderiv one_ne_zero).comp continuous_fst))
 
-/-- Along a plane of `G(E, k)`, the tangential divergence is bounded by `k` times the operator norm
-of the derivative: `|div_P X (x)| ≤ k ‖DX(x)‖`. -/
+/-- Along a plane of $`G(E, k)`, the tangential divergence is bounded by {lean}`k` times the
+operator norm of the derivative: $`|\operatorname{div}_P X(x)| \le k \|DX(x)\|`. -/
 theorem abs_tangentialDivergence_le {P : E →L[ℝ] E} (hP : P ∈ grassmannian ℝ E k) (X : E → E)
     (x : E) : |tangentialDivergence X x P| ≤ k * ‖fderiv ℝ X x‖ := by
   rw [tangentialDivergence_def, ← Real.norm_eq_abs]
   exact grassmannian.norm_trace_comp_le hP _
 
-/-- Along the zero plane, the only point of `G(E, 0)`, the tangential divergence vanishes. -/
+/-- Along the zero plane, the only point of $`G(E, 0)`, the tangential divergence vanishes. -/
 theorem tangentialDivergence_eq_zero_of_mem_grassmannian_zero {P : E →L[ℝ] E}
     (hP : P ∈ grassmannian ℝ E 0) (X : E → E) (x : E) : tangentialDivergence X x P = 0 := by
   simpa using abs_tangentialDivergence_le hP X x
 
-/-- Along the whole space, the only point of `G(E, dim E)`, the tangential divergence is the
-divergence `tr (DX(x))`. -/
+/-- Along the whole space, the only point of $`G(E, \dim E)`, the tangential divergence is the
+divergence $`\operatorname{tr}(DX(x))`. -/
 theorem tangentialDivergence_of_mem_grassmannian_finrank {P : E →L[ℝ] E}
     (hP : P ∈ grassmannian ℝ E (finrank ℝ E)) (X : E → E) (x : E) :
     tangentialDivergence X x P = LinearMap.trace ℝ E (fderiv ℝ X x : E →ₗ[ℝ] E) := by
   have hP1 : P = 1 := by rwa [grassmannian_finrank, mem_singleton_iff] at hP
   simp [tangentialDivergence_def, hP1, Module.End.one_eq_id]
 
-/-- Along the line `span {w}` of a unit vector `w`, the tangential divergence is
-`⟪w, DX(x) w⟫`. -/
+/-- Along the line $`\operatorname{span}\{w\}` of a unit vector {lean}`w`, the tangential divergence
+is $`\langle w, DX(x) w \rangle`. -/
 theorem tangentialDivergence_spanLine (X : E → E) (x : E) {w : E} (hw : w ≠ 0) (h : ‖w‖ = 1) :
     tangentialDivergence X x (grassmannian.spanLine ℝ w hw) = ⟪w, fderiv ℝ X x w⟫_ℝ := by
   rw [tangentialDivergence_def, grassmannian.coe_spanLine_of_norm_eq_one hw h,
@@ -197,8 +214,9 @@ theorem tangentialDivergence_spanLine (X : E → E) (x : E) {w : E} (hw : w ≠ 
     ← ContinuousLinearMap.toLinearMap_comp, InnerProductSpace.comp_rankOne,
     InnerProductSpace.trace_rankOne]
 
-/-- **The product rule for the tangential divergence**: for a scalar function `g` and a vector
-field `X`, both differentiable at `x`, `div_P (g X) (x) = g(x) div_P X (x) + Dg(x) (P X(x))`. -/
+/-- *The product rule for the tangential divergence*: for a scalar function {lean}`g` and a vector
+field {lean}`X`, both differentiable at {lean}`x`,
+$`\operatorname{div}_P (g X)(x) = g(x) \operatorname{div}_P X(x) + Dg(x)(P X(x))`. -/
 theorem tangentialDivergence_smul {g : E → ℝ} {X : E → E} {x : E} (hg : DifferentiableAt ℝ g x)
     (hX : DifferentiableAt ℝ X x) (P : E →L[ℝ] E) :
     tangentialDivergence (fun y ↦ g y • X y) x P =
@@ -211,7 +229,8 @@ theorem tangentialDivergence_smul {g : E → ℝ} {X : E → E} {x : E} (hg : Di
   rw [h]
   simp
 
-/-- Along a plane of `G(E, k)`, the position field `y ↦ y - a` has tangential divergence `k`. -/
+/-- Along a plane of $`G(E, k)`, the position field $`y \mapsto y - a` has tangential divergence
+{lean}`k`. -/
 theorem tangentialDivergence_sub_const {P : E →L[ℝ] E} (hP : P ∈ grassmannian ℝ E k) (a x : E) :
     tangentialDivergence (fun y ↦ y - a) x P = k := by
   rw [tangentialDivergence_def, fderiv_sub_const, fderiv_fun_id, ContinuousLinearMap.comp_id,
@@ -225,8 +244,8 @@ variable [MeasurableSpace E] [BorelSpace E] {W : Opens E}
   {V V₁ V₂ : Measure (W × grassmannian ℝ E k)}
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- For a vector field with compact support in `W`, the tangential divergence has compact support
-as a function on `W × G(E, k)`. -/
+/-- For a vector field with compact support in {lean}`W`, the tangential divergence has compact
+support as a function on $`W \times G(E, k)`. -/
 theorem hasCompactSupport_tangentialDivergence {X : E → E} (hX : HasCompactSupport X)
     (hXW : tsupport X ⊆ W) :
     HasCompactSupport fun p : W × grassmannian ℝ E k ↦ tangentialDivergence X p.1 p.2 :=
@@ -234,9 +253,9 @@ theorem hasCompactSupport_tangentialDivergence {X : E → E} (hX : HasCompactSup
     (Topology.IsInducing.subtypeVal.isCompact_preimage' hX (by simpa using hXW))) fun _ hp ↦
     tangentialDivergence_eq_zero_of_notMem_tsupport hp _
 
-/-- The tangential divergence of a `C¹` test vector field, as a compactly supported continuous
-function on `W × G(E, k)`, the test function through which varifold convergence acts on the first
-variation. -/
+/-- The tangential divergence of a $`C^1` test vector field, as a compactly supported continuous
+function on $`W \times G(E, k)`, the test function through which varifold convergence acts on the
+first variation. -/
 def tangentialDivergenceCc (X : 𝓓^{1}(W, E)) : C_c(W × grassmannian ℝ E k, ℝ) where
   toFun p := tangentialDivergence X p.1 p.2
   continuous_toFun := (continuous_tangentialDivergence X.contDiff).comp
@@ -245,13 +264,14 @@ def tangentialDivergenceCc (X : 𝓓^{1}(W, E)) : C_c(W × grassmannian ℝ E k,
   hasCompactSupport' := hasCompactSupport_tangentialDivergence X.hasCompactSupport X.tsupport_subset
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- The compactly supported function `tangentialDivergenceCc X` is `(x, P) ↦ div_P X (x)`. -/
+/-- The compactly supported function {lean}`tangentialDivergenceCc X` is
+$`(x, P) \mapsto \operatorname{div}_P X(x)`. -/
 @[simp]
 theorem coe_tangentialDivergenceCc (X : 𝓓^{1}(W, E)) :
     ⇑(tangentialDivergenceCc (k := k) X) = fun p ↦ tangentialDivergence X p.1 p.2 :=
   (rfl)
 
-/-- The integrand of the first variation of a `C¹` test vector field is integrable. -/
+/-- The integrand of the first variation of a $`C^1` test vector field is integrable. -/
 theorem integrable_tangentialDivergence [IsFiniteMeasureOnCompacts V] (X : 𝓓^{1}(W, E)) :
     Integrable (fun p : W × grassmannian ℝ E k ↦ tangentialDivergence X p.1 p.2) V := by
   simpa only [coe_tangentialDivergenceCc] using
@@ -294,8 +314,8 @@ private theorem firstVariationLinearMap_apply (V : Measure (W × grassmannian �
     firstVariationLinearMap V X = ∫ p, tangentialDivergence X p.1 p.2 ∂V :=
   rfl
 
-/-- The first variation is continuous on `𝓓^{1}(W, E)`: on the tests supported in a compact `K`
-it is bounded by the seminorm `sup ‖DX‖`. -/
+/-- The first variation is continuous on $`\mathcal{D}^1(W, E)`: on the tests supported in a compact
+$`K` it is bounded by the seminorm $`\sup \|DX\|`. -/
 private theorem continuous_firstVariationLinearMap (V : Measure (W × grassmannian ℝ E k))
     [IsFiniteMeasureOnCompacts V] : Continuous (firstVariationLinearMap V) := by
   refine (TestFunction.continuous_iff_continuous_comp _).2 fun K hK ↦ ?_
@@ -313,10 +333,11 @@ private theorem continuous_firstVariationLinearMap (V : Measure (W × grassmanni
     ⟨{1}, ⟨C, by positivity⟩, hL⟩
 
 open scoped Classical in
-/-- The **first variation** `δV(X) = ∫ div_P X (x) dV(x, P)` of a varifold `V` on an open set `W`
-of a Euclidean space, as a continuous linear functional on the `C¹` vector fields with compact
-support in `W` (Allard, *On the first variation of a varifold*, Section 4; Simon, *Lectures on
-Geometric Measure Theory*, §39). It is `0` by convention when `V` is not finite on compact sets. -/
+/-- The *first variation* $`\delta V(X) = \int \operatorname{div}_P X(x) \, dV(x, P)` of a varifold
+{lean}`V` on an open set {lean}`W` of a Euclidean space, as a continuous linear functional on the
+$`C^1` vector fields with compact support in {lean}`W` (Allard, _On the first variation of a
+varifold_, Section 4; Simon, *Lectures on Geometric Measure Theory*, §39). It is $`0` by convention
+when {lean}`V` is not finite on compact sets. -/
 def firstVariation (V : Measure (W × grassmannian ℝ E k)) : 𝓓^{1}(W, E) →L[ℝ] ℝ :=
   if _ : IsFiniteMeasureOnCompacts V then
     ⟨firstVariationLinearMap V, continuous_firstVariationLinearMap V⟩
@@ -328,8 +349,8 @@ theorem firstVariation_apply [IsFiniteMeasureOnCompacts V] (X : 𝓓^{1}(W, E)) 
     firstVariation V X = ∫ p, tangentialDivergence X p.1 p.2 ∂V := by
   rw [firstVariation, dite_eq_left ‹_›, ContinuousLinearMap.coe_mk', firstVariationLinearMap_apply]
 
-/-- The first variation of the image of a measure `ν` that is finite on compact sets under a proper
-map `f` is `∫ div_{(f a).2} X ((f a).1) dν(a)`. -/
+/-- The first variation of the image of a measure {lean}`ν` that is finite on compact sets under a
+proper map {lean}`f` is $`\int \operatorname{div}_{f(a)_2} X(f(a)_1) \, d\nu(a)`. -/
 theorem firstVariation_map_apply {α : Type*} [TopologicalSpace α] [MeasurableSpace α]
     [OpensMeasurableSpace α] (ν : Measure α) [IsFiniteMeasureOnCompacts ν]
     {f : α → W × grassmannian ℝ E k} (hf : IsProperMap f) (X : 𝓓^{1}(W, E)) :
@@ -338,13 +359,13 @@ theorem firstVariation_map_apply {α : Type*} [TopologicalSpace α] [MeasurableS
   rw [firstVariation_apply, integral_map hf.continuous.aemeasurable
     (integrable_tangentialDivergence X).aestronglyMeasurable]
 
-/-- A measure that is not finite on compact sets has first variation `0` by convention. -/
+/-- A measure that is not finite on compact sets has first variation $`0` by convention. -/
 theorem firstVariation_of_not_isFiniteMeasureOnCompacts (hV : ¬IsFiniteMeasureOnCompacts V) :
     firstVariation V = 0 :=
   dite_eq_right hV
 
-/-- **The first variation is a distribution of order one.** If `X` is supported in a compact
-`K ⊆ W` and `‖DX‖ ≤ c`, then `|δV(X)| ≤ k V(π⁻¹ K) c`. -/
+/-- *The first variation is a distribution of order one.* If {lean}`X` is supported in a compact
+$`K \subseteq W` and $`\|DX\| \le c`, then $`|\delta V(X)| \le k V(\pi^{-1} K) c`. -/
 theorem abs_firstVariation_le [IsFiniteMeasureOnCompacts V] (X : 𝓓^{1}(W, E)) {K : Set E}
     (hK : IsCompact K) (hKW : K ⊆ W) (hXK : tsupport X ⊆ K) {c : ℝ}
     (hc : ∀ x, ‖fderiv ℝ X x‖ ≤ c) :
@@ -372,13 +393,13 @@ theorem firstVariation_smul_measure (c : ℝ≥0) (V : Measure (W × grassmannia
         (by rwa [isFiniteMeasureOnCompacts_smul_nnreal_iff hc]),
       firstVariation_of_not_isFiniteMeasureOnCompacts hV, smul_zero]
 
-/-- The zero varifold has first variation `0`. -/
+/-- The zero varifold has first variation $`0`. -/
 @[simp]
 theorem firstVariation_zero_measure :
     firstVariation (0 : Measure (W × grassmannian ℝ E k)) = 0 := by
   simpa using firstVariation_smul_measure 0 (0 : Measure (W × grassmannian ℝ E k))
 
-/-- A varifold of `0`-planes has first variation `0`. -/
+/-- A varifold of $`0`-planes has first variation $`0`. -/
 @[simp]
 theorem firstVariation_zero_dim (V : Measure (W × grassmannian ℝ E 0)) : firstVariation V = 0 := by
   by_cases hV : IsFiniteMeasureOnCompacts V
@@ -388,8 +409,8 @@ theorem firstVariation_zero_dim (V : Measure (W × grassmannian ℝ E 0)) : firs
       tangentialDivergence_eq_zero_of_mem_grassmannian_zero p.2.property _ _)
   · exact firstVariation_of_not_isFiniteMeasureOnCompacts hV
 
-/-- For a varifold of `(dim E)`-planes, every plane is `E` itself and the first variation
-integrates the divergence: `δV(X) = ∫ tr (DX(x)) dV(x, P)`. -/
+/-- For a varifold of $`(\dim E)`-planes, every plane is {lean}`E` itself and the first variation
+integrates the divergence: $`\delta V(X) = \int \operatorname{tr}(DX(x)) \, dV(x, P)`. -/
 theorem firstVariation_apply_finrank (V : Measure (W × grassmannian ℝ E (finrank ℝ E)))
     [IsFiniteMeasureOnCompacts V] (X : 𝓓^{1}(W, E)) :
     firstVariation V X = ∫ p, LinearMap.trace ℝ E (fderiv ℝ X p.1 : E →ₗ[ℝ] E) ∂V := by
@@ -397,9 +418,10 @@ theorem firstVariation_apply_finrank (V : Measure (W × grassmannian ℝ E (finr
   exact integral_congr_ae (Eventually.of_forall fun p ↦
     tangentialDivergence_of_mem_grassmannian_finrank p.2.property _ _)
 
-/-- **Continuity of the first variation under varifold convergence.** If `∫ f dV_i → ∫ f dV` for
-every compactly supported continuous function `f` on `W × G(E, k)`, then `δV_i(X) → δV(X)` for every
-`C¹` vector field `X` with compact support in `W`. -/
+/-- *Continuity of the first variation under varifold convergence.* If
+$`\int f \, dV_i \to \int f \, dV` for every compactly supported continuous function $`f` on
+$`W \times G(E, k)`, then $`\delta V_i(X) \to \delta V(X)` for every $`C^1` vector field {lean}`X`
+with compact support in {lean}`W`. -/
 theorem tendsto_firstVariation {ι : Type*} {l : Filter ι} {V : ι → Measure (W × grassmannian ℝ E k)}
     {V₀ : Measure (W × grassmannian ℝ E k)} [∀ i, IsFiniteMeasureOnCompacts (V i)]
     [IsFiniteMeasureOnCompacts V₀]

@@ -15,19 +15,22 @@ import Mathlib.FieldTheory.IsRealClosed.Real
 import TauCeti.FieldTheory.RealClosure.AbstractRolle
 import TauCeti.RingTheory.Polynomial.Roots
 import TauCeti.Topology.Algebra.Polynomial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Delineations of families of real polynomials
 
-Let `P k x`, for `k` in an index type `ι`, be real polynomials depending on a parameter `x` in a
-base `X`. A *delineation* of `P` is a common stack for the whole family: finitely many
-continuous functions `θ₀ < θ₁ < ⋯ < θₘ₋₁` on `X` such that
+Let $`P(k, x)`, for $`k` in an index type $`\iota`, be real polynomials depending on a parameter
+$`x` in a base $`X`. A _delineation_ of $`P` is a common stack for the whole family: finitely many
+continuous functions $`\theta_0 < \theta_1 < \cdots < \theta_{m-1}` on $`X` such that
 
 * each member is either the zero polynomial at every point of the base or at none, and has the
   same degree at every point;
-* at every point, the roots of every nonzero member are among the values `θᵢ x`, every `θᵢ x` is
-  a root of some member, and the multiplicity of `θᵢ x` as a root of `P k x` does not depend on
-  `x`;
+* at every point, the roots of every nonzero member are among the values $`\theta_i x`, every
+  $`\theta_i x` is a root of some member, and the multiplicity of $`\theta_i x` as a root of
+  $`P(k, x)` does not depend on $`x`;
 * every member is sign-invariant on each section and each sector of the stack.
 
 This is the conclusion of Collins' delineability theorem, the step that lifts a cylindrical
@@ -38,52 +41,56 @@ enumeration of the real roots of the nonzero members, so a delineation is unique
 restrict along continuous maps of bases and reindex along maps of polynomial labels under which
 every root function is still a root of some member.
 
-The main theorem `TauCeti.nonempty_delineation` constructs a delineation over a preconnected base
-from invariant algebraic data: if the coefficients of every member are continuous, every member is
-nullified everywhere or nowhere, and the degree of every member, its number of distinct complex
-roots and the degree of the gcd of every pair of distinct members are constant on the base, then
-the family has a delineation. Its root functions are the common ordered real roots given by the
-family matching lemma `Polynomial.exists_continuous_ordered_common_roots_of_preconnectedSpace`.
+The main theorem {forward}`TauCeti.nonempty_delineation` constructs a delineation over a
+preconnected base from invariant algebraic data: if the coefficients of every member are continuous,
+every member is nullified everywhere or nowhere, and the degree of every member, its number of
+distinct complex roots and the degree of the gcd of every pair of distinct members are constant on
+the base, then the family has a delineation. Its root functions are the common ordered real roots
+given by the family matching lemma
+{name}`Polynomial.exists_continuous_ordered_common_roots_of_preconnectedSpace`.
 
 When the derivative of every member is zero or a member, Thom's lemma shows that two points of
 one fiber at which all members have the same signs lie in the same section or sector. So the cells
 of the stack are cut out by sign conditions on the members.
 
-For a family obtained from polynomials `f` in `n + 1` variables by singling out the first one with
-`MvPolynomial.finSuccEquiv`, every `f` is sign-invariant on each cell of the stack in
-`ℝ^(n + 1)`, the cells being the images of the sections and sectors under `TauCeti.cylinder`.
+For a family obtained from polynomials $`f` in $`n + 1` variables by singling out the first one with
+{name}`MvPolynomial.finSuccEquiv`, every $`f` is sign-invariant on each cell of the stack in
+$`\mathbb{R}^{n + 1}`, the cells being the images of the sections and sectors under
+{name}`TauCeti.cylinder`.
 
 ## Main declarations
 
-* `TauCeti.Delineation`: a common stack of the roots of a family of real polynomials.
-* `TauCeti.Delineation.range_root`: the root functions enumerate the real roots of the nonzero
-  members.
-* `TauCeti.Delineation.isRoot_iff`: the roots of a nonzero member are the sections in which it has
-  positive multiplicity.
-* `TauCeti.Delineation.instSubsingleton`: over a nonempty base a family has at most one
+* {forward}`TauCeti.Delineation`: a common stack of the roots of a family of real polynomials.
+* {forward}`TauCeti.Delineation.range_root`: the root functions enumerate the real roots of the
+  nonzero members.
+* {forward}`TauCeti.Delineation.isRoot_iff`: the roots of a nonzero member are the sections in which
+  it has positive multiplicity.
+* {forward}`TauCeti.Delineation.instSubsingleton`: over a nonempty base a family has at most one
   delineation.
-* `TauCeti.Delineation.comp`: restriction of a delineation along a continuous map of bases.
-* `TauCeti.Delineation.reindex`: reindexing a delineation along a map of polynomial labels under
-  which every root function is still a root of some member.
-* `TauCeti.Delineation.nonempty_of_forall_exists_eq`: a family whose members agree pointwise with
-  those of a delineated family, and conversely, has a delineation.
-* `TauCeti.nonempty_delineation`: existence of a delineation over a preconnected base from
+* {forward}`TauCeti.Delineation.comp`: restriction of a delineation along a continuous map of bases.
+* {forward}`TauCeti.Delineation.reindex`: reindexing a delineation along a map of polynomial labels
+  under which every root function is still a root of some member.
+* {forward}`TauCeti.Delineation.nonempty_of_forall_exists_eq`: a family whose members agree
+  pointwise with those of a delineated family, and conversely, has a delineation.
+* {forward}`TauCeti.nonempty_delineation`: existence of a delineation over a preconnected base from
   constant degrees, numbers of distinct complex roots and pairwise gcd degrees.
-* `TauCeti.exists_delineation_of_isRoot_iff`: an ordered continuous enumeration of the real roots
-  of a single nowhere-zero family, with constant multiplicities, is a delineation.
-* `TauCeti.exists_delineation_ball_of_isRoot_iff`: the local version on a ball in a real normed
-  space, for families that are nonzero, of constant degree and with continuous coefficients near
-  the center.
-* `TauCeti.Delineation.root_notMem_uIcc_of_sign_eval_eq`,
-  `TauCeti.Delineation.mk_mem_sectionSet_iff_of_sign_eval_eq`,
-  `TauCeti.Delineation.mk_mem_sectorSet_iff_of_sign_eval_eq`: when the derivative of every
+* {forward}`TauCeti.exists_delineation_of_isRoot_iff`: an ordered continuous enumeration of the real
+  roots of a single nowhere-zero family, with constant multiplicities, is a delineation.
+* {forward}`TauCeti.exists_delineation_ball_of_isRoot_iff`: the local version on a ball in a real
+  normed space, for families that are nonzero, of constant degree and with continuous coefficients
+  near the center.
+* {forward}`TauCeti.Delineation.root_notMem_uIcc_of_sign_eval_eq`,
+  {forward}`TauCeti.Delineation.mk_mem_sectionSet_iff_of_sign_eval_eq`,
+  {forward}`TauCeti.Delineation.mk_mem_sectorSet_iff_of_sign_eval_eq`: when the derivative of every
   member is zero or a member, points of one fiber with the same signs are not separated by the
   stack.
-* `TauCeti.Delineation.signInvariant_of_mem_stackCells`,
-  `TauCeti.Delineation.signInvariant_eval_of_mem_stackCells`: every function agreeing on
-  `cylinder S` with the evaluations of a delineated family (in particular
-  `y ↦ (F k (Fin.tail y)).eval (y 0)`) is sign-invariant on every ambient stack cell in `ℝ^(n + 1)`.
-* `TauCeti.Delineation.signInvariant_eval₂_of_mem_stackCells`: the polynomials in `n + 1`
+* {forward}`TauCeti.Delineation.signInvariant_of_mem_stackCells`,
+  {forward}`TauCeti.Delineation.signInvariant_eval_of_mem_stackCells`: every function agreeing on
+  {forward_lean (ns := TauCeti.Delineation)}`cylinder S` with the evaluations of a delineated family
+  (in particular
+  {forward_lean (ns := TauCeti.Delineation)}`fun y : Fin (n + 1) → ℝ ↦ ((F : ι → (Fin n → ℝ) → Polynomial ℝ) k (Fin.tail y)).eval (y 0)`)
+  is sign-invariant on every ambient stack cell in $`\mathbb{R}^{n + 1}`.
+* {forward}`TauCeti.Delineation.signInvariant_eval₂_of_mem_stackCells`: the polynomials in $`n + 1`
   variables behind a family are sign-invariant on every ambient cell of a delineation.
 
 ## References
@@ -101,12 +108,14 @@ namespace TauCeti
 
 variable {X Y ι : Type*} [TopologicalSpace X] [TopologicalSpace Y] {P : ι → X → ℝ[X]}
 
-/-- A *delineation* of a family `P k x` of real polynomials over a base `X` is a common stack of
-their roots: continuous functions `root 0 < ⋯ < root (count - 1)` on `X` such that each member is
-zero everywhere or nowhere and has constant degree, the roots of each nonzero member are among
-the `root i x`, each `root i` is a root of some member, the multiplicity of `root i x` as a root of
-`P k x` is a constant `multiplicity k i`, and each member is sign-invariant on every section and
-every sector of the stack. -/
+/-- A _delineation_ of a family $`P(k, x)` of real polynomials over a base {name}`X` is a common
+stack of their roots: continuous functions
+$`\operatorname{root}(0) < \cdots < \operatorname{root}(\operatorname{count} - 1)` on {name}`X` such
+that each member is zero everywhere or nowhere and has constant degree, the roots of each nonzero
+member are among the $`\operatorname{root}(i, x)`, each $`\operatorname{root}(i)` is a root of some
+member, the multiplicity of $`\operatorname{root}(i, x)` as a root of $`P(k, x)` is a constant
+$`\operatorname{multiplicity}(k, i)`, and each member is sign-invariant on every section and every
+sector of the stack. -/
 structure Delineation (P : ι → X → ℝ[X]) where
   /-- The number of sections of the stack. -/
   count : ℕ
@@ -116,9 +125,10 @@ structure Delineation (P : ι → X → ℝ[X]) where
   continuous_root (i : Fin count) : Continuous (root i)
   /-- At each point the root functions are strictly increasing in their index. -/
   strictMono_root (x : X) : StrictMono fun i ↦ root i x
-  /-- The multiplicity of the `i`-th root function as a root of the `k`-th member. -/
+  /-- The multiplicity of the $`i`-th root function as a root of the $`k`-th member. -/
   multiplicity : ι → Fin count → ℕ
-  /-- The multiplicity of `root i x` as a root of `P k x` is `multiplicity k i` at every `x`. -/
+  /-- The multiplicity of $`\operatorname{root}(i, x)` as a root of {lean}`P k x` is
+  $`\operatorname{multiplicity}(k, i)` at every {lean}`x`. -/
   rootMultiplicity_root (k : ι) (i : Fin count) (x : X) :
     (P k x).rootMultiplicity (root i x) = multiplicity k i
   /-- Every root of a nonzero member is the value of a root function. -/
@@ -296,9 +306,9 @@ instance instSubsingleton [Nonempty X] : Subsingleton (Delineation P) where
     obtain rfl : m = m' := funext fun k ↦ funext fun i ↦ (hm k i x).symm.trans (hm' k i x)
     rfl
 
-/-- Reindex a delineation along a map `f` of polynomial labels such that every root function
+/-- Reindex a delineation along a map {lean}`f` of polynomial labels such that every root function
 still has positive multiplicity in some member of the reindexed family; this holds for instance
-when `f` is surjective. -/
+when {lean}`f` is surjective. -/
 def reindex {κ : Type*} (f : κ → ι) (hf : ∀ i, ∃ l, 0 < D.multiplicity (f l) i) :
     Delineation fun k x ↦ P (f k) x where
   count := D.count
@@ -367,9 +377,9 @@ theorem comp_multiplicity (f : Y → X) (hf : Continuous f) (k : ι) (i : Fin (D
     (D.comp f hf).multiplicity k i = D.multiplicity k (Fin.cast (D.comp_count f hf) i) := (rfl)
 
 include D in
-/-- **Transfer to a family with the same members.** If every member of a family `Q` agrees at
-every point with some member of `P`, and every member of `P` with some member of `Q`, then `Q` has
-a delineation. -/
+/-- *Transfer to a family with the same members.* If every member of a family {lean}`Q` agrees at
+every point with some member of {lean}`P`, and every member of {lean}`P` with some member of
+{lean}`Q`, then {lean}`Q` has a delineation. -/
 theorem nonempty_of_forall_exists_eq {κ : Type*} {Q : κ → X → ℝ[X]}
     (hQP : ∀ l, ∃ k, ∀ x, Q l x = P k x) (hPQ : ∀ k, ∃ l, ∀ x, Q l x = P k x) :
     Nonempty (Delineation Q) := by
@@ -389,11 +399,11 @@ theorem nonempty_of_forall_exists_eq {κ : Type*} {Q : κ → X → ℝ[X]}
 
 end Delineation
 
-/-- **Delineability from invariant fiber data.** Let `P k x`, for `k` in a finite index type, be
-real polynomials whose coefficients depend continuously on a parameter `x` in a preconnected
+/-- *Delineability from invariant fiber data.* Let $`P(k, x)`, for $`k` in a finite index type, be
+real polynomials whose coefficients depend continuously on a parameter $`x` in a preconnected
 space. Suppose that each member is zero everywhere or nowhere, and that the degree of each member,
 its number of distinct complex roots and the degree of the gcd of every pair of distinct members
-do not depend on `x`. Then the family has a delineation. -/
+do not depend on $`x`. Then the family has a delineation. -/
 theorem nonempty_delineation [Finite ι] [PreconnectedSpace X]
     (hcoeff : ∀ k i, Continuous fun x ↦ (P k x).coeff i)
     (hnull : ∀ k, (∀ x, P k x = 0) ∨ ∀ x, P k x ≠ 0)
@@ -428,11 +438,11 @@ theorem nonempty_delineation [Finite ι] [PreconnectedSpace X]
   obtain ⟨⟨k, hk⟩, hki⟩ := (hroot x₀ (r x₀ i)).2 ⟨i, rfl⟩
   exact ⟨k, (rootMultiplicity_pos (hk x₀)).2 hki⟩
 
-/-- **Delineation from an ordered root enumeration.** Let `F x` be real polynomials
-of constant degree whose coefficients depend continuously on a parameter `x` in a preconnected
-space. If continuous, pointwise strictly increasing functions `θ i` enumerate the real roots of
-every `F x`, each with a multiplicity independent of `x`, then the `θ i` are the root functions
-of a delineation of `F`. -/
+/-- *Delineation from an ordered root enumeration.* Let $`F(x)` be real polynomials of constant
+degree whose coefficients depend continuously on a parameter $`x` in a preconnected space. If
+continuous, pointwise strictly increasing functions $`\theta i` enumerate the real roots of every
+$`F(x)`, each with a multiplicity independent of $`x`, then the $`\theta i` are the root functions
+of a delineation of {lean}`F`. -/
 theorem exists_delineation_of_isRoot_iff [PreconnectedSpace X] {F : X → ℝ[X]} {k : ℕ}
     {θ : Fin k → X → ℝ} (hcoeff : ∀ j, Continuous fun x ↦ (F x).coeff j)
     (hdeg : ∀ x y, (F x).natDegree = (F y).natDegree) (hθ : ∀ i, Continuous (θ i))
@@ -458,12 +468,12 @@ theorem exists_delineation_of_isRoot_iff [PreconnectedSpace X] {F : X → ℝ[X]
     (fun i ↦ ⟨(), hpos i⟩), fun i ↦ ⟨i, rfl⟩⟩
 
 open Filter Metric Topology in
-/-- **Local delineation from local root data.** Let `F b` be real polynomials over a real
-normed space, of constant degree near `b₀`, whose coefficients are continuous near
-`b₀`. Suppose that on a neighborhood `U` of `b₀`, continuous and pointwise strictly increasing
-functions `s i` enumerate the real roots of `F b`, with multiplicities independent of `b`. Then
-on some ball around `b₀` inside `U` the restrictions of the `s i` are the root functions of a
-delineation of `F`. -/
+/-- *Local delineation from local root data.* Let $`F(b)` be real polynomials over a real normed
+space, of constant degree near {lean}`b₀`, whose coefficients are continuous near {lean}`b₀`.
+Suppose that on a neighborhood {lean}`U` of {lean}`b₀`, continuous and pointwise strictly increasing
+functions $`s(i)` enumerate the real roots of $`F(b)`, with multiplicities independent of $`b`. Then
+on some ball around {lean}`b₀` inside {lean}`U` the restrictions of the $`s(i)` are the root
+functions of a delineation of {lean}`F`. -/
 theorem exists_delineation_ball_of_isRoot_iff {B : Type*} [NormedAddCommGroup B]
     [NormedSpace ℝ B] {F : B → ℝ[X]} {b₀ : B} {d k : ℕ} {s : Fin k → B → ℝ} {U : Set B}
     (hcoeff : ∀ᶠ b in 𝓝 b₀, ∀ j, ContinuousAt (fun b ↦ (F b).coeff j) b)
@@ -497,9 +507,10 @@ namespace Delineation
 
 variable (D : Delineation P)
 
-/-- **Thom's lemma for delineations.** Suppose that at a point `x` of the base the derivative of
+/-- *Thom's lemma for delineations.* Suppose that at a point {lean}`x` of the base the derivative of
 every member of the family is zero or a member. If every member has the same sign at two distinct
-points `t ≠ t'` of the fiber over `x`, then no root function takes a value in `[t, t']` at `x`. -/
+points $`t \ne t'` of the fiber over {lean}`x`, then no root function takes a value in $`[t, t']` at
+{lean}`x`. -/
 theorem root_notMem_uIcc_of_sign_eval_eq {x : X}
     (hder : ∀ k, derivative (P k x) = 0 ∨ ∃ l, P l x = derivative (P k x))
     {t t' : ℝ} (htt' : t ≠ t')
@@ -525,9 +536,9 @@ theorem root_notMem_uIcc_of_sign_eval_eq {x : X}
   exact fun hi ↦ eval_ne_zero_of_derivativeSign_eq _
     (RealClosure.polynomialRolle_of_isRealClosed (R := ℝ)) hk0 htt' hsign hi hroot.eq_zero
 
-/-- Suppose that at a point `x` of the base the derivative of every member of the family is zero
-or a member. Then two points of the fiber over `x` at which every member has the same sign lie in
-the same sections. -/
+/-- Suppose that at a point {lean}`x` of the base the derivative of every member of the family is
+zero or a member. Then two points of the fiber over {lean}`x` at which every member has the same
+sign lie in the same sections. -/
 theorem mk_mem_sectionSet_iff_of_sign_eval_eq
     {x : X} (hder : ∀ k, derivative (P k x) = 0 ∨ ∃ l, P l x = derivative (P k x)) {t t' : ℝ}
     (h : ∀ k, SignType.sign ((P k x).eval t) = SignType.sign ((P k x).eval t'))
@@ -538,9 +549,9 @@ theorem mk_mem_sectionSet_iff_of_sign_eval_eq
   simp only [mem_sectionSet]
   exact iff_of_false (fun he ↦ hi (he ▸ left_mem_uIcc)) fun he ↦ hi (he ▸ right_mem_uIcc)
 
-/-- Suppose that at a point `x` of the base the derivative of every member of the family is zero
-or a member. Then two points of the fiber over `x` at which every member has the same sign lie in
-the same sectors. -/
+/-- Suppose that at a point {lean}`x` of the base the derivative of every member of the family is
+zero or a member. Then two points of the fiber over {lean}`x` at which every member has the same
+sign lie in the same sectors. -/
 theorem mk_mem_sectorSet_iff_of_sign_eval_eq
     {x : X} (hder : ∀ k, derivative (P k x) = 0 ∨ ∃ l, P l x = derivative (P k x)) {t t' : ℝ}
     (h : ∀ k, SignType.sign ((P k x).eval t) = SignType.sign ((P k x).eval t'))
@@ -556,8 +567,9 @@ theorem mk_mem_sectorSet_iff_of_sign_eval_eq
 
 end Delineation
 
-/-- Any function on `Fin (n + 1) → ℝ` agreeing on `cylinder S` with the evaluations of a member of
-a delineated family `P : ι → S → ℝ[X]` is sign-invariant on each ambient stack cell. -/
+/-- Any function on {lean}`Fin (n + 1) → ℝ` agreeing on {lean}`cylinder S` with the evaluations of a
+member of a delineated family $`P : \iota \to S \to \mathbb{R}[X]` is sign-invariant on each ambient
+stack cell. -/
 theorem Delineation.signInvariant_of_mem_stackCells {n : ℕ} {S : Set (Fin n → ℝ)}
     {P : ι → S → ℝ[X]} (D : Delineation P) (k : ι) {g : (Fin (n + 1) → ℝ) → ℝ}
     (hg : ∀ (x : S) (t : ℝ), g (Fin.cons t x.val) = (P k x).eval t)
@@ -568,8 +580,9 @@ theorem Delineation.signInvariant_of_mem_stackCells {n : ℕ} {S : Set (Fin n �
   rcases mem_stackCells.1 hE with ⟨i, rfl⟩ | ⟨j, rfl⟩ <;> rw [signInvariant_image, hcomp]
   exacts [D.signInvariant_sectionSet k i, D.signInvariant_sectorSet k j]
 
-/-- Every member of a delineated family `F : ι → (Fin n → ℝ) → ℝ[X]` is sign-invariant along
-`y ↦ (F k (Fin.tail y)).eval (y 0)` on each ambient stack cell in `ℝ^(n + 1)`. -/
+/-- Every member of a delineated family {lean}`F : ι → (Fin n → ℝ) → ℝ[X]` is sign-invariant along
+{lean}`fun y : Fin (n + 1) → ℝ ↦ (F k (Fin.tail y)).eval (y 0)` on each ambient stack cell in
+$`\mathbb{R}^{n + 1}`. -/
 theorem Delineation.signInvariant_eval_of_mem_stackCells {n : ℕ} {S : Set (Fin n → ℝ)}
     {F : ι → (Fin n → ℝ) → ℝ[X]} (D : Delineation fun k (x : S) ↦ F k x) (k : ι)
     {E : Set (Fin (n + 1) → ℝ)} (hE : E ∈ stackCells S D.root) :
@@ -581,9 +594,9 @@ section MvPolynomial
 variable {A : Type*} [CommRing A] {n : ℕ} {φ : A →+* ℝ}
   {F : Finset (MvPolynomial (Fin n) A)[X]} {S : Set (Fin n → ℝ)}
 
-/-- For a delineation of the fibers of `MvPolynomial.finSuccEquiv A n f` over `S`, the polynomial
-`f` in `n + 1` variables, evaluated along `φ`, is sign-invariant on every cell of the stack in
-`ℝ^(n + 1)`. -/
+/-- For a delineation of the fibers of {lean}`MvPolynomial.finSuccEquiv A n f` over {lean}`S`, the
+polynomial {lean}`f` in $`n + 1` variables, evaluated along {lean}`φ`, is sign-invariant on every
+cell of the stack in $`\mathbb{R}^{n + 1}`. -/
 theorem Delineation.signInvariant_eval₂_of_mem_stackCells
     (D : Delineation fun (p : F) (x : S) ↦ p.val.map (MvPolynomial.eval₂Hom φ x.val))
     {f : MvPolynomial (Fin (n + 1)) A} (hf : MvPolynomial.finSuccEquiv A n f ∈ F)

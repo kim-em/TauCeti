@@ -10,29 +10,35 @@ public import TauCeti.Geometry.Neuromanifold.Polynomial.Map
 public import Mathlib.Basic.Complex.Basic
 -- The coefficient calculations inspect layer polynomials and the zero-bias substitution.
 import all TauCeti.Geometry.Neuromanifold.MLP.Polynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar transport of multilayer perceptrons
 
-`mapParameters` and `mapWeights` map the actual parameter products of an MLP to a
-specification with the same widths and chosen target activations. If these activations
-commute with the scalar homomorphism, `realize_map` and `realizeWeights_map` compare
-evaluation. The output head remains affine. The bias-free comparison uses the zero-bias
-embedding, not an enlarged parameter space.
+{forward (full := TauCeti.Neuromanifold.MLPSpec.mapParameters)}`mapParameters` and
+{forward (full := TauCeti.Neuromanifold.MLPSpec.mapWeights)}`mapWeights` map the actual parameter
+products of an MLP to a specification with the same widths and chosen target activations. If these
+activations commute with the scalar homomorphism,
+{forward (full := TauCeti.Neuromanifold.MLPSpec.realize_map)}`realize_map` and
+{forward (full := TauCeti.Neuromanifold.MLPSpec.realizeWeights_map)}`realizeWeights_map` compare
+evaluation. The output head remains affine. The bias-free comparison uses the zero-bias embedding,
+not an enlarged parameter space.
 
 For polynomial MLPs, mapping the hidden activation coefficients gives the required
 compatibility. The results apply to homomorphisms of semirings, in particular field
 embeddings. The real-to-complex comparison is stated explicitly. It only compares mapped
 inputs and parameters: it does not identify real and complex realized images or fibres.
 
-The joint polynomial tuples also transport coefficientwise, on both the affine and
-weight-only parameter spaces. Over an infinite integral domain, an injective scalar
-homomorphism preserves and reflects equality of realized functions at mapped parameters.
-This comparison uses `polynomialRealization_map_eq_iff`, based on Mathlib's polynomial
-extensionality over infinite domains.
+The joint polynomial tuples also transport coefficientwise, on both the affine and weight-only
+parameter spaces. Over an infinite integral domain, an injective scalar homomorphism preserves and
+reflects equality of realized functions at mapped parameters. This comparison uses
+{name (full := TauCeti.Neuromanifold.polynomialRealization_map_eq_iff)}`polynomialRealization_map_eq_iff`,
+based on Mathlib's polynomial extensionality over infinite domains.
 
 The polynomial architecture convention follows Marchetti–Shahverdi–Mereta–Trager–Kohn,
-*Algebra Unveils Deep Learning — An Invitation to Neuroalgebraic Geometry*,
+_Algebra Unveils Deep Learning — An Invitation to Neuroalgebraic Geometry_,
 [arXiv:2501.18915v2](https://arxiv.org/abs/2501.18915v2), §3.1, with the affine output head of
 Finkel–Rodriguez–Wu–Yahl, *Activation degree thresholds and expressiveness of polynomial
 neural networks*, [arXiv:2408.04569v4](https://arxiv.org/abs/2408.04569v4), Definition 1.
@@ -207,7 +213,7 @@ theorem realizeWeights_polynomial_map (φ : K →+* K') (w : (polynomial d p).We
   realizeWeights_map (polynomial d p) _ φ (fun _ t => Polynomial.eval_map_apply φ t) w x
 
 /-- A real polynomial MLP evaluated at real parameters and inputs has the same outputs
-as its complexification, viewed in `ℂ`. -/
+as its complexification, viewed in $`\mathbb{C}`. -/
 theorem realize_polynomial_map_ofReal (d : Fin (L + 1) → ℕ)
     (p : Fin (L - 1) → Polynomial ℝ) (θ : (polynomial d p).Parameters)
     (x : Fin (d 0) → ℝ) :
@@ -244,7 +250,7 @@ variable {K K' : Type*} {L : ℕ} [CommSemiring K] [CommSemiring K']
 variable (φ : K →+* K') (d : Fin (L + 1) → ℕ) (q : Fin (L - 1) → Polynomial K)
 
 /-- Mapping hidden activation polynomials also maps the layer polynomials, including the
-unchanged polynomial `X` of the output head. -/
+unchanged polynomial {name}`X` of the output head. -/
 @[simp] theorem map_layerPolynomial (i : Fin L) :
     (layerPolynomial q i).map φ = layerPolynomial (fun j => (q j).map φ) i := by
   unfold layerPolynomial

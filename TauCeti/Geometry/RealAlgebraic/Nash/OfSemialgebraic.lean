@@ -11,6 +11,8 @@ import TauCeti.Geometry.RealAlgebraic.Semialgebraic.AlgebraicDependence
 import TauCeti.Topology.Constructions.SumProd
 import Mathlib.Algebra.MvPolynomial.Equiv
 
+set_option doc.verso true
+
 /-!
 # Analytic functions with semialgebraic graphs are Nash
 
@@ -19,15 +21,15 @@ nonzero polynomial relation on that entire domain. Neither continuity nor openne
 domain is needed for this algebraic assertion. In particular, if the function is analytic at
 a point and its graph is semialgebraic on a neighbourhood, it is a Nash germ there.
 
-The scalar output is encoded as `Unit → ℝ` in `IsSemialgebraicOn`, in accordance with its
-finite-coordinate graph convention. The resulting relation is a polynomial in the value
-variable with coefficients in the coordinate polynomial ring, as used by `IsNashAt`.
-The empty domain and the zero-dimensional input space are included. No nonsingularity of
-the relation at a graph point is asserted or needed.
+The scalar output is encoded as {lean}`Unit → ℝ` in {name}`TauCeti.IsSemialgebraicOn`, in accordance
+with its finite-coordinate graph convention. The resulting relation is a polynomial in the value
+variable with coefficients in the coordinate polynomial ring, as used by {name}`TauCeti.IsNashAt`.
+The empty domain and the zero-dimensional input space are included. No nonsingularity of the
+relation at a graph point is asserted or needed.
 
 ## References
 
-* J. Bochnak, M. Coste, M.-F. Roy, *Real Algebraic Geometry*, Springer, 1998,
+* J. Bochnak, M. Coste, M.-F. Roy, _Real Algebraic Geometry_, Springer, 1998,
   Section 8.1 (the semialgebraic graph criterion for Nash functions).
 -/
 
@@ -37,8 +39,8 @@ open Filter MvPolynomial Set Topology
 
 namespace TauCeti
 
-/-- A scalar function with semialgebraic graph on `s` satisfies one nonzero polynomial
-relation on all of `s`, without continuity or openness assumptions. -/
+/-- A scalar function with semialgebraic graph on {lean}`s` satisfies one nonzero polynomial
+relation on all of {lean}`s`, without continuity or openness assumptions. -/
 theorem IsSemialgebraicOn.exists_ne_zero_polynomial_relation {σ : Type*}
     {f : (σ → ℝ) → ℝ} {s : Set (σ → ℝ)}
     (hf : IsSemialgebraicOn (fun x (_ : Unit) ↦ f x) s) :
@@ -63,8 +65,8 @@ theorem IsSemialgebraicOn.exists_ne_zero_polynomial_relation {σ : Type*}
       rw [mem_preimage_sumArrowEquivProdArrow_graphOn]
       exact ⟨hx, rfl⟩)
 
-/-- An analytic function whose graph is semialgebraic on a neighbourhood of `x` is a Nash
-germ at `x`. The neighbourhood need not itself be open. -/
+/-- An analytic function whose graph is semialgebraic on a neighbourhood of {lean}`x` is a Nash
+germ at {lean}`x`. The neighbourhood need not itself be open. -/
 theorem IsSemialgebraicOn.isNashAt {σ : Type*} [Fintype σ]
     {f : (σ → ℝ) → ℝ} {s : Set (σ → ℝ)} {x : σ → ℝ}
     (hf : IsSemialgebraicOn (fun y (_ : Unit) ↦ f y) s)

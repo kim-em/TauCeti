@@ -11,59 +11,71 @@ public import TauCeti.Geometry.RealAlgebraic.Semialgebraic.Simplex
 import TauCeti.Algebra.Order.Field.Basic
 import TauCeti.Analysis.Analytic.Submanifold.Affine
 import TauCeti.Analysis.Convex.OpenSimplex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semialgebraicity and Nashness of simplex extensions and barycentric coordinates
 
-When a cylindrical algebraic decomposition of `ℝⁿ` is lifted to a semialgebraic triangulation
-whose open simplices are Nash submanifolds (Łojasiewicz 1964; Bochnak–Coste–Roy 1998, §9.2),
-induction over the dimension of a base simplex extends boundary section heights into the simplex by
-the rational barycentric formulas `TauCeti.stdSimplexExtension` and
-`TauCeti.stdSimplexGapExtension` of `TauCeti.Analysis.Convex.StdSimplex.BoundaryExtension`. Two
-regularity properties are needed alongside continuity and strict ordering:
+When a cylindrical algebraic decomposition of $`\mathbb{R}^n` is lifted to a semialgebraic
+triangulation whose open simplices are Nash submanifolds (Łojasiewicz 1964; Bochnak–Coste–Roy 1998,
+§9.2), induction over the dimension of a base simplex extends boundary section heights into the
+simplex by the rational barycentric formulas {name}`TauCeti.stdSimplexExtension` and
+{name}`TauCeti.stdSimplexGapExtension` of
+{module}`TauCeti.Analysis.Convex.StdSimplex.BoundaryExtension`. Two regularity properties are needed
+alongside continuity and strict ordering:
 
-1. **Semialgebraicity on the closed simplex:** if the boundary data `g` are semialgebraic on
-   `TauCeti.stdSimplexBoundary ℝ ι`, then `stdSimplexExtension α g` is semialgebraic on the whole
-   closed standard simplex (`TauCeti.isSemialgebraicOn_stdSimplexExtension`); likewise, if `a` and
-   `b` are semialgebraic on the closed standard simplex and `c` is semialgebraic on its boundary,
-   then `stdSimplexGapExtension a b c α` is semialgebraic on the closed standard simplex without
-   any non-collapse hypothesis (`TauCeti.isSemialgebraicOn_stdSimplexGapExtension`).
-2. **Nashness on the open simplex:** for every `m : ℕ`, if `g` is a Nash function in dimension
-   `m - 2` on each open facet `TauCeti.openStdSimplexFacet ℝ i` of the standard simplex in
-   `Fin m → ℝ` (with no regularity required on faces of codimension at least two), then
-   `stdSimplexExtension α g` is a Nash function in dimension `m - 1` on the open standard simplex
-   `TauCeti.openStdSimplex ℝ (Fin m)` (`TauCeti.nashOnSubmanifold_stdSimplexExtension`).
-   Consequently, if `a` and `b` are Nash on `TauCeti.openStdSimplex ℝ (Fin m)` and `a`, `b`, `c`
-   are Nash on each open facet `TauCeti.openStdSimplexFacet ℝ i` with `a ≠ b` on open facets —
-   allowing the gap `a ≤ b` to collapse on faces of codimension at least two as well as inside the
-   open simplex — then `stdSimplexGapExtension a b c α` is Nash in dimension `m - 1` on
-   `TauCeti.openStdSimplex ℝ (Fin m)` (`TauCeti.nashOnSubmanifold_stdSimplexGapExtension`).
+1. *Semialgebraicity on the closed simplex:* if the boundary data $`g` are semialgebraic on
+   {forward_lean}`TauCeti.stdSimplexBoundary ℝ ι`, then
+   $`\operatorname{stdSimplexExtension}(\alpha, g)` is semialgebraic on the whole closed standard
+   simplex ({forward}`TauCeti.isSemialgebraicOn_stdSimplexExtension`); likewise, if $`a` and $`b`
+   are semialgebraic on the closed standard simplex and $`c` is semialgebraic on its boundary, then
+   $`\operatorname{stdSimplexGapExtension}(a, b, c, \alpha)` is semialgebraic on the closed standard
+   simplex without any non-collapse hypothesis
+   ({forward}`TauCeti.isSemialgebraicOn_stdSimplexGapExtension`).
+2. *Nashness on the open simplex:* for every $`m : \mathbb{N}`, if $`g` is a Nash function in
+   dimension $`m - 2` on each open facet {forward_lean}`TauCeti.openStdSimplexFacet ℝ i` of the
+   standard simplex in {forward_lean}`Fin m → ℝ` (with no regularity required on faces of
+   codimension at least two), then $`\operatorname{stdSimplexExtension}(\alpha, g)` is a Nash
+   function in dimension $`m - 1` on the open standard simplex
+   {forward_lean}`TauCeti.openStdSimplex ℝ (Fin m)`
+   ({forward}`TauCeti.nashOnSubmanifold_stdSimplexExtension`). Consequently, if $`a` and $`b` are
+   Nash on {forward_lean}`TauCeti.openStdSimplex ℝ (Fin m)` and $`a`, $`b`, $`c` are Nash on each
+   open facet {forward_lean}`TauCeti.openStdSimplexFacet ℝ i` with $`a \ne b` on open facets —
+   allowing the gap $`a \le b` to collapse on faces of codimension at least two as well as inside
+   the open simplex — then $`\operatorname{stdSimplexGapExtension}(a, b, c, \alpha)` is Nash in
+   dimension $`m - 1` on {forward_lean}`TauCeti.openStdSimplex ℝ (Fin m)`
+   ({forward}`TauCeti.nashOnSubmanifold_stdSimplexGapExtension`).
 
-To transport Nash regularity between `TauCeti.openStdSimplex ℝ (Fin m)` and an arbitrary open
-geometric simplex `intrinsicInterior ℝ (convexHull ℝ (range p))` in `Fin n → ℝ`, we also
-characterize Nash maps on an open geometric simplex via pullback along `w ↦ ∑ i, w i • p i` to the
-open standard simplex (`AffineIndependent.nashOnSubmanifold_intrinsicInterior_convexHull_iff`).
+To transport Nash regularity between {forward_lean}`TauCeti.openStdSimplex ℝ (Fin m)` and an
+arbitrary open geometric simplex
+{forward_lean (ns := TauCeti)}`intrinsicInterior ℝ (convexHull ℝ (Set.range (p : Fin m → Fin n → ℝ)))`
+in {forward_lean}`Fin n → ℝ`, we also characterize Nash maps on an open geometric simplex via
+pullback along $`w \mapsto \sum_i w(i) \cdot p(i)` to the open standard simplex
+({forward}`AffineIndependent.nashOnSubmanifold_intrinsicInterior_convexHull_iff`).
 
 ## Main results
 
-* `AffineIndependent.nashOnSubmanifold_intrinsicInterior_convexHull_iff`: a map on an open
+* {forward}`AffineIndependent.nashOnSubmanifold_intrinsicInterior_convexHull_iff`: a map on an open
   geometric simplex is Nash if and only if its barycentric pullback to the open standard simplex is
   Nash.
-* `TauCeti.isSemialgebraicMap_stdSimplexFacetProjection`,
-  `TauCeti.nashOnSubmanifold_stdSimplexFacetProjection`: central projection onto a facet of the
-  standard simplex is globally semialgebraic, and Nash on the open standard simplex (`m ≥ 2`).
-* `TauCeti.isSemialgebraicOn_stdSimplexExtension`,
-  `TauCeti.nashOnSubmanifold_stdSimplexExtension`: semialgebraicity on the closed simplex and
-  Nashness on the open simplex for `TauCeti.stdSimplexExtension`.
-* `TauCeti.isSemialgebraicOn_stdSimplexGapExtension`,
-  `TauCeti.nashOnSubmanifold_stdSimplexGapExtension`: semialgebraicity on the closed simplex and
-  Nashness on the open simplex for `TauCeti.stdSimplexGapExtension`.
+* {forward}`TauCeti.isSemialgebraicMap_stdSimplexFacetProjection`,
+  {forward}`TauCeti.nashOnSubmanifold_stdSimplexFacetProjection`: central projection onto a facet of
+  the standard simplex is globally semialgebraic, and Nash on the open standard simplex
+  ($`m \ge 2`).
+* {forward}`TauCeti.isSemialgebraicOn_stdSimplexExtension`,
+  {forward}`TauCeti.nashOnSubmanifold_stdSimplexExtension`: semialgebraicity on the closed simplex
+  and Nashness on the open simplex for {name}`TauCeti.stdSimplexExtension`.
+* {forward}`TauCeti.isSemialgebraicOn_stdSimplexGapExtension`,
+  {forward}`TauCeti.nashOnSubmanifold_stdSimplexGapExtension`: semialgebraicity on the closed
+  simplex and Nashness on the open simplex for {name}`TauCeti.stdSimplexGapExtension`.
 
 ## References
 
-* J. Bochnak, M. Coste, M.-F. Roy, *Real Algebraic Geometry*, Ergebnisse der Mathematik und ihrer
+* J. Bochnak, M. Coste, M.-F. Roy, _Real Algebraic Geometry_, Ergebnisse der Mathematik und ihrer
   Grenzgebiete 36, Springer, 1998, §9.2 (semialgebraic triangulation and Nash open simplices).
-* S. Łojasiewicz, *Triangulation of semi-analytic sets*, Annali della Scuola Normale Superiore di
+* S. Łojasiewicz, _Triangulation of semi-analytic sets_, Annali della Scuola Normale Superiore di
   Pisa (3) 18 (1964), 449–474.
 -/
 
@@ -77,10 +89,11 @@ section Barycentric
 
 variable {n m : ℕ} {τ : Type*} [Fintype τ]
 
-/-- **Barycentric characterization of Nash maps on an open simplex.** For `m ≥ 1` and affinely
-independent vertices `p : Fin m → Fin n → ℝ`, a map `g : (Fin n → ℝ) → τ → ℝ` is Nash in dimension
-`m - 1` on `intrinsicInterior ℝ (convexHull ℝ (range p))` if and only if its barycentric pullback
-`w ↦ g (∑ i, w i • p i)` is Nash in dimension `m - 1` on `TauCeti.openStdSimplex ℝ (Fin m)`. -/
+/-- *Barycentric characterization of Nash maps on an open simplex.* For $`m \ge 1` and affinely
+independent vertices {lean}`p : Fin m → Fin n → ℝ`, a map {lean}`g : (Fin n → ℝ) → τ → ℝ` is Nash in
+dimension $`m - 1` on {lean}`intrinsicInterior ℝ (convexHull ℝ (range p))` if and only if its
+barycentric pullback {lean}`fun w : Fin m → ℝ => g (∑ i, w i • p i)` is Nash in dimension $`m - 1`
+on {lean}`TauCeti.openStdSimplex ℝ (Fin m)`. -/
 theorem AffineIndependent.nashOnSubmanifold_intrinsicInterior_convexHull_iff [NeZero m]
     {p : Fin m → Fin n → ℝ} (hp : AffineIndependent ℝ p) {g : (Fin n → ℝ) → τ → ℝ} :
     TauCeti.NashOnSubmanifold (m - 1) g (intrinsicInterior ℝ (convexHull ℝ (range p))) ↔
@@ -110,9 +123,9 @@ namespace TauCeti
 
 section FacetProjection
 
-/-- Central projection `stdSimplexFacetProjection i` onto the facet opposite `i` is globally a
-semialgebraic map on `ι → ℝ` (`Finite ι`), including along the hyperplane `x i = 1` where Lean's
-division by zero sends it to `0`. -/
+/-- Central projection {lean}`stdSimplexFacetProjection i` onto the facet opposite {lean}`i` is
+globally a semialgebraic map on $`\iota \to \mathbb{R}` ({lean}`Finite ι`), including along the
+hyperplane $`x(i) = 1` where Lean's division by zero sends it to $`0`. -/
 theorem isSemialgebraicMap_stdSimplexFacetProjection {ι : Type*} [Finite ι] [DecidableEq ι]
     (i : ι) : IsSemialgebraicMap (stdSimplexFacetProjection i) := by
   have hnum : IsSemialgebraicMap (fun x : ι → ℝ => x - x i • Pi.single i (1 : ℝ)) :=
@@ -127,8 +140,9 @@ theorem isSemialgebraicMap_stdSimplexFacetProjection {ι : Type*} [Finite ι] [D
   · simp
   · simp [hj]
 
-/-- Away from the hyperplane `x i = 1`, the facet projection `stdSimplexFacetProjection i` is a
-Nash map on any `d`-dimensional semialgebraic analytic submanifold `S ⊆ Fin m → ℝ`. -/
+/-- Away from the hyperplane $`x(i) = 1`, the facet projection {lean}`stdSimplexFacetProjection i`
+is a Nash map on any {lean}`d`-dimensional semialgebraic analytic submanifold
+{lean}`S : Set (Fin m → ℝ)`. -/
 theorem nashOnSubmanifold_stdSimplexFacetProjection_of_ne_one {m d : ℕ} {S : Set (Fin m → ℝ)}
     (i : Fin m) (hS : IsAnalyticSubmanifold d S) (hS' : IsSemialgebraic S)
     (hne : ∀ x ∈ S, x i ≠ 1) :
@@ -149,8 +163,8 @@ theorem nashOnSubmanifold_stdSimplexFacetProjection_of_ne_one {m d : ℕ} {S : S
   · simp
   · simp [hj]
 
-/-- For `m ≥ 2`, the facet projection `stdSimplexFacetProjection i` is a Nash map in dimension
-`m - 1` on `openStdSimplex ℝ (Fin m)`. -/
+/-- For $`m \ge 2`, the facet projection {lean}`stdSimplexFacetProjection i` is a Nash map in
+dimension $`m - 1` on {lean}`openStdSimplex ℝ (Fin m)`. -/
 theorem nashOnSubmanifold_stdSimplexFacetProjection {m : ℕ} [Nontrivial (Fin m)] (i : Fin m) :
     NashOnSubmanifold (m - 1) (stdSimplexFacetProjection i) (openStdSimplex ℝ (Fin m)) := by
   have : NeZero m := i.neZero
@@ -163,7 +177,7 @@ theorem nashOnSubmanifold_stdSimplexFacetProjection {m : ℕ} [Nontrivial (Fin m
 
 end FacetProjection
 
-/-! ### Semialgebraicity and Nashness of `stdSimplexExtension` -/
+/-! ### Semialgebraicity and Nashness of {name}`stdSimplexExtension` -/
 
 section Extension
 
@@ -178,9 +192,9 @@ private theorem isSemialgebraicOn_stdSimplexExtension_of_subsingleton {ι : Type
     exact (isSemialgebraicOn_const (fun _ : Unit => stdSimplexExtension α g (fun _ => 1))
       (isSemialgebraic_singleton _)).congr fun x hx => by rw [mem_singleton_iff.1 hx]
 
-/-- **Semialgebraicity of the rational simplex extension.** If `g` is semialgebraic on the
-relative boundary `stdSimplexBoundary ℝ ι` of the standard simplex (`Fintype ι`), then
-`stdSimplexExtension α g` is semialgebraic on the whole closed standard simplex. -/
+/-- *Semialgebraicity of the rational simplex extension.* If {lean}`g` is semialgebraic on the
+relative boundary {lean}`stdSimplexBoundary ℝ ι` of the standard simplex ({lean}`Fintype ι`), then
+{lean}`stdSimplexExtension α g` is semialgebraic on the whole closed standard simplex. -/
 theorem isSemialgebraicOn_stdSimplexExtension {ι : Type*} [Fintype ι] [DecidableEq ι]
     {g : (ι → ℝ) → ℝ} (α : ℝ)
     (hg : IsSemialgebraicOn (fun x (_ : Unit) => g x) (stdSimplexBoundary ℝ ι)) :
@@ -239,11 +253,11 @@ private theorem nashOnSubmanifold_stdSimplexExtension_of_subsingleton {m : ℕ}
       (isAnalyticSubmanifold_singleton _) (isSemialgebraic_singleton _)).congr
       fun x hx => by rw [mem_singleton_iff.1 hx]
 
-/-- **Nashness of the rational simplex extension on the open simplex.** For any `m : ℕ`, if the
-boundary data `g` restrict to a Nash map in dimension `m - 2` on each open facet
-`openStdSimplexFacet ℝ i` of the standard simplex in `Fin m → ℝ` (requiring no regularity on faces
-of codimension at least two), then `stdSimplexExtension α g` is a Nash map in dimension `m - 1` on
-`openStdSimplex ℝ (Fin m)`. -/
+/-- *Nashness of the rational simplex extension on the open simplex.* For any $`m : \mathbb{N}`, if
+the boundary data {lean}`g` restrict to a Nash map in dimension $`m - 2` on each open facet
+{forward_lean}`openStdSimplexFacet ℝ i` of the standard simplex in {lean}`Fin m → ℝ` (requiring no
+regularity on faces of codimension at least two), then {lean}`stdSimplexExtension α g` is a Nash map
+in dimension $`m - 1` on {lean}`openStdSimplex ℝ (Fin m)`. -/
 theorem nashOnSubmanifold_stdSimplexExtension {m : ℕ} {g : (Fin m → ℝ) → ℝ} (α : ℝ)
     (hg : ∀ i : Fin m, NashOnSubmanifold (m - 2) (fun x (_ : Unit) => g x)
       (openStdSimplexFacet ℝ i)) :
@@ -283,14 +297,14 @@ theorem nashOnSubmanifold_stdSimplexExtension {m : ℕ} {g : (Fin m → ℝ) →
 
 end Extension
 
-/-! ### Semialgebraicity and Nashness of `stdSimplexGapExtension` -/
+/-! ### Semialgebraicity and Nashness of {name}`stdSimplexGapExtension` -/
 
 section GapExtension
 
-/-- **Semialgebraicity of gap-height extensions.** If `a` and `b` are semialgebraic on the closed
-standard simplex (`Fintype ι`) and `c` is semialgebraic on `stdSimplexBoundary ℝ ι`, then
-`stdSimplexGapExtension a b c α` is semialgebraic on the closed standard simplex. No non-collapse
-hypothesis on `a` and `b` is needed. -/
+/-- *Semialgebraicity of gap-height extensions.* If {lean}`a` and {lean}`b` are semialgebraic on the
+closed standard simplex ({lean}`Fintype ι`) and {lean}`c` is semialgebraic on
+{lean}`stdSimplexBoundary ℝ ι`, then {lean}`stdSimplexGapExtension a b c α` is semialgebraic on the
+closed standard simplex. No non-collapse hypothesis on {lean}`a` and {lean}`b` is needed. -/
 theorem isSemialgebraicOn_stdSimplexGapExtension {ι : Type*} [Fintype ι] [DecidableEq ι]
     {a b c : (ι → ℝ) → ℝ} (α : ℝ)
     (ha : IsSemialgebraicOn (fun x (_ : Unit) => a x) (range fun s : StdSimplex ℝ ι => ⇑s.weights))
@@ -306,12 +320,12 @@ theorem isSemialgebraicOn_stdSimplexGapExtension {ι : Type*} [Fintype ι] [Deci
   exact (ha.add ((hb.sub ha).mul (isSemialgebraicOn_stdSimplexExtension α hr))).congr
     fun x _ => by ext; simp [stdSimplexGapExtension_def]
 
-/-- **Nashness of gap-height extensions on the open simplex.** Let `a` and `b` be Nash functions in
-dimension `m - 1` on `openStdSimplex ℝ (Fin m)`, and on each open facet `openStdSimplexFacet ℝ i`
-let `a`, `b`, and `c` be Nash functions in dimension `m - 2` with `a y ≠ b y`. Then
-`stdSimplexGapExtension a b c α` is a Nash function in dimension `m - 1` on
-`openStdSimplex ℝ (Fin m)`; the gap `a ≤ b` may collapse on faces of codimension at least two as
-well as inside the open simplex. -/
+/-- *Nashness of gap-height extensions on the open simplex.* Let {lean}`a` and {lean}`b` be Nash
+functions in dimension $`m - 1` on {lean}`openStdSimplex ℝ (Fin m)`, and on each open facet
+{forward_lean}`openStdSimplexFacet ℝ i` let {lean}`a`, {lean}`b`, and {lean}`c` be Nash functions in
+dimension $`m - 2` with $`a y \ne b y`. Then {lean}`stdSimplexGapExtension a b c α` is a Nash
+function in dimension $`m - 1` on {lean}`openStdSimplex ℝ (Fin m)`; the gap $`a \le b` may collapse
+on faces of codimension at least two as well as inside the open simplex. -/
 theorem nashOnSubmanifold_stdSimplexGapExtension {m : ℕ} {a b c : (Fin m → ℝ) → ℝ} (α : ℝ)
     (ha : NashOnSubmanifold (m - 1) (fun x (_ : Unit) => a x) (openStdSimplex ℝ (Fin m)))
     (hb : NashOnSubmanifold (m - 1) (fun x (_ : Unit) => b x) (openStdSimplex ℝ (Fin m)))

@@ -7,56 +7,61 @@ module
 
 public import TauCeti.Geometry.RealAlgebraic.Nash.Comp
 public import TauCeti.Geometry.RealAlgebraic.Semialgebraic.Local
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Locally semialgebraic sets and Nash germs
 
-Locally semialgebraic sets (`TauCeti.IsLocallySemialgebraic`) are the sets of the Nash category:
-near every point they are cut out by sign conditions on Nash germs, and their preimages under Nash
-maps are again locally semialgebraic. This file proves both facts.
+Locally semialgebraic sets ({name}`TauCeti.IsLocallySemialgebraic`) are the sets of the Nash
+category: near every point they are cut out by sign conditions on Nash germs, and their preimages
+under Nash maps are again locally semialgebraic. This file proves both facts.
 
-A map `g : (σ → ℝ) → (τ → ℝ)` is treated as a Nash map germ at `x` when each of its coordinates is
-a Nash germ at `x` (`TauCeti.IsNashAt`). The preimage of a set semialgebraic at `g x` under such a
-map is semialgebraic at `x`, since the graph of `g` is semialgebraic on a neighbourhood of `x`.
-Consequently global Nash bijections between coordinate spaces, whose inverses are also Nash,
-transport locally semialgebraic sets.
+A map $`g : (\sigma \to \mathbb{R}) \to (\tau \to \mathbb{R})` is treated as a Nash map germ at $`x`
+when each of its coordinates is a Nash germ at $`x` ({name}`TauCeti.IsNashAt`). The preimage of a
+set semialgebraic at $`g(x)` under such a map is semialgebraic at $`x`, since the graph of $`g` is
+semialgebraic on a neighbourhood of $`x`. Consequently global Nash bijections between coordinate
+spaces, whose inverses are also Nash, transport locally semialgebraic sets.
 
-We record the finite Boolean combinations of zero sets `{y | f y = 0}` and positivity sets
-`{y | 0 < f y}` of functions `f` that are Nash germs at every point of `U` as
-`TauCeti.IsNashBooleanCombination U t`, in the same way as
-`TauCeti.IsAnalyticBooleanCombination` for analytic functions. A set is semialgebraic at `x`
-exactly when, on a neighbourhood `U` of `x`, it agrees with such a combination, and every such
+We record the finite Boolean combinations of zero sets $`\{y \mid f(y) = 0\}` and positivity sets
+$`\{y \mid 0 < f(y)\}` of functions $`f` that are Nash germs at every point of $`U` as
+{forward}`TauCeti.IsNashBooleanCombination` $`U` $`t`, in the same way as
+{name}`TauCeti.IsAnalyticBooleanCombination` for analytic functions. A set is semialgebraic at $`x`
+exactly when, on a neighbourhood $`U` of $`x`, it agrees with such a combination, and every such
 combination is described by a condition on the signs of finitely many such functions. One direction
 holds because polynomials are Nash germs everywhere; for the other, every Nash germ has
 semialgebraic graph near its point, so its zero and positivity sets are semialgebraic at that point.
 
 ## Main declarations
 
-* `TauCeti.IsNashBooleanCombination U t`: `t` is a finite Boolean combination of zero sets and
-  positivity sets of functions that are Nash germs at every point of `U`.
+* {forward}`TauCeti.IsNashBooleanCombination` $`U` $`t`: $`t` is a finite Boolean combination of
+  zero sets and positivity sets of functions that are Nash germs at every point of $`U`.
 
 ## Main results
 
-* `TauCeti.SemialgebraicAt.preimage`, `TauCeti.IsLocallySemialgebraic.preimage`: preimages under
-  maps with Nash coordinates.
-* `Equiv.semialgebraicAt_image_iff`, `Equiv.isLocallySemialgebraic_image_iff`: invariance under
-  bijections that are Nash with Nash inverses.
-* `TauCeti.IsNashAt.semialgebraicAt_setOf_eq_zero`, `TauCeti.IsNashAt.semialgebraicAt_setOf_pos`:
-  the zero and positivity sets of a Nash germ at `x` are semialgebraic at `x`.
-* `TauCeti.IsNashBooleanCombination.exists_eq_setOf_sign`: the sign-condition normal form of a
-  Boolean combination of Nash sign conditions.
-* `TauCeti.semialgebraicAt_iff_exists_isNashBooleanCombination`: a set is semialgebraic at `x` if
-  and only if near `x` it agrees with a finite Boolean combination of sign conditions on functions
-  that are Nash germs on a neighbourhood of `x`.
-* `TauCeti.IsNashBooleanCombination.preimage`: preimages of these combinations under maps with
-  Nash coordinates, and `TauCeti.IsNashBooleanCombination.isAnalyticBooleanCombination`: they are in
-  particular Boolean combinations of analytic sign conditions.
+* {forward}`TauCeti.SemialgebraicAt.preimage`, {forward}`TauCeti.IsLocallySemialgebraic.preimage`:
+  preimages under maps with Nash coordinates.
+* {forward}`Equiv.semialgebraicAt_image_iff`, {forward}`Equiv.isLocallySemialgebraic_image_iff`:
+  invariance under bijections that are Nash with Nash inverses.
+* {forward}`TauCeti.IsNashAt.semialgebraicAt_setOf_eq_zero`,
+  {forward}`TauCeti.IsNashAt.semialgebraicAt_setOf_pos`: the zero and positivity sets of a Nash germ
+  at $`x` are semialgebraic at $`x`.
+* {forward}`TauCeti.IsNashBooleanCombination.exists_eq_setOf_sign`: the sign-condition normal form
+  of a Boolean combination of Nash sign conditions.
+* {forward}`TauCeti.semialgebraicAt_iff_exists_isNashBooleanCombination`: a set is semialgebraic at
+  $`x` if and only if near $`x` it agrees with a finite Boolean combination of sign conditions on
+  functions that are Nash germs on a neighbourhood of $`x`.
+* {forward}`TauCeti.IsNashBooleanCombination.preimage`: preimages of these combinations under maps
+  with Nash coordinates, and
+  {forward}`TauCeti.IsNashBooleanCombination.isAnalyticBooleanCombination`: they are in particular
+  Boolean combinations of analytic sign conditions.
 
 ## References
 
-* S. Łojasiewicz, *Triangulation of semi-analytic sets*, Annali della Scuola Normale Superiore di
+* S. Łojasiewicz, _Triangulation of semi-analytic sets_, Annali della Scuola Normale Superiore di
   Pisa (3) 18 (1964), 449–474, §1.
-* J. Bochnak, M. Coste, M.-F. Roy, *Real Algebraic Geometry*, Ergebnisse der Mathematik und ihrer
+* J. Bochnak, M. Coste, M.-F. Roy, _Real Algebraic Geometry_, Ergebnisse der Mathematik und ihrer
   Grenzgebiete (3) 36, Springer, 1998, Section 8.1 (Nash functions).
 -/
 
@@ -70,8 +75,8 @@ variable {σ τ : Type*} [Fintype σ]
 
 /-! ### Preimages under Nash maps -/
 
-/-- **Nash preimages.** The preimage of a set semialgebraic at `g x` under a map `g` whose
-coordinates are Nash germs at `x` is semialgebraic at `x`. -/
+/-- *Nash preimages.* The preimage of a set semialgebraic at {lean}`g x` under a map {lean}`g` whose
+coordinates are Nash germs at {lean}`x` is semialgebraic at {lean}`x`. -/
 theorem SemialgebraicAt.preimage [Finite τ] {s : Set (τ → ℝ)} {g : (σ → ℝ) → (τ → ℝ)} {x : σ → ℝ}
     (hs : SemialgebraicAt s (g x)) (hg : ∀ i, IsNashAt (fun y ↦ g y i) x) :
     SemialgebraicAt (g ⁻¹' s) x := by
@@ -87,16 +92,16 @@ theorem SemialgebraicAt.preimage [Finite τ] {s : Set (τ → ℝ)} {g : (σ →
   exact ⟨fun ⟨hy, hyε⟩ ↦ ⟨⟨(hεV hyε).1, hy, (hεV hyε).2⟩, hyε⟩,
     fun ⟨⟨_, hy, _⟩, hyε⟩ ↦ ⟨hy, hyε⟩⟩
 
-/-- **Nash preimages.** The preimage of a locally semialgebraic set under a map whose coordinates
+/-- *Nash preimages.* The preimage of a locally semialgebraic set under a map whose coordinates
 are Nash germs at every point is locally semialgebraic. -/
 theorem IsLocallySemialgebraic.preimage [Finite τ] {s : Set (τ → ℝ)} (hs : IsLocallySemialgebraic s)
     {g : (σ → ℝ) → (τ → ℝ)} (hg : ∀ x i, IsNashAt (fun y ↦ g y i) x) :
     IsLocallySemialgebraic (g ⁻¹' s) :=
   isLocallySemialgebraic_iff.mpr fun x ↦ (hs.semialgebraicAt (g x)).preimage (hg x)
 
-/-- **Nash isomorphisms, locally.** For a bijection `e` whose coordinates are Nash germs at `x`
-and whose inverse has coordinates that are Nash germs at `e x`, the image `e '' s` is semialgebraic
-at `e x` if and only if `s` is semialgebraic at `x`. -/
+/-- *Nash isomorphisms, locally.* For a bijection {lean}`e` whose coordinates are Nash germs at
+{lean}`x` and whose inverse has coordinates that are Nash germs at {lean}`e x`, the image $`e '' s`
+is semialgebraic at {lean}`e x` if and only if {lean}`s` is semialgebraic at {lean}`x`. -/
 theorem _root_.Equiv.semialgebraicAt_image_iff [Fintype τ] {s : Set (σ → ℝ)} {x : σ → ℝ}
     (e : (σ → ℝ) ≃ (τ → ℝ)) (he : ∀ i, IsNashAt (fun y ↦ e y i) x)
     (he' : ∀ i, IsNashAt (fun y ↦ e.symm y i) (e x)) :
@@ -105,9 +110,9 @@ theorem _root_.Equiv.semialgebraicAt_image_iff [Fintype τ] {s : Set (σ → ℝ
   refine ⟨fun hs ↦ ?_, fun hs ↦ .preimage (by rwa [e.symm_apply_apply]) he'⟩
   simpa [preimage_preimage] using hs.preimage he
 
-/-- **Nash isomorphisms.** For a bijection `e` whose coordinates and whose inverse's coordinates
-are Nash germs at every point, the image `e '' s` is locally semialgebraic if and only if `s` is
-locally semialgebraic. -/
+/-- *Nash isomorphisms.* For a bijection {lean}`e` whose coordinates and whose inverse's coordinates
+are Nash germs at every point, the image $`e '' s` is locally semialgebraic if and only if {lean}`s`
+is locally semialgebraic. -/
 theorem _root_.Equiv.isLocallySemialgebraic_image_iff [Fintype τ] {s : Set (σ → ℝ)}
     (e : (σ → ℝ) ≃ (τ → ℝ)) (he : ∀ x i, IsNashAt (fun y ↦ e y i) x)
     (he' : ∀ x i, IsNashAt (fun y ↦ e.symm y i) x) :
@@ -118,13 +123,13 @@ theorem _root_.Equiv.isLocallySemialgebraic_image_iff [Fintype τ] {s : Set (σ 
 
 /-! ### Sign conditions on Nash germs -/
 
-/-- The zero set of a Nash germ at `x` is semialgebraic at `x`. -/
+/-- The zero set of a Nash germ at {lean}`x` is semialgebraic at {lean}`x`. -/
 theorem IsNashAt.semialgebraicAt_setOf_eq_zero {f : (σ → ℝ) → ℝ} {x : σ → ℝ}
     (hf : IsNashAt f x) : SemialgebraicAt {y | f y = 0} x := by
   simpa using ((isSemialgebraic_eval_eq_zero (X () : MvPolynomial Unit ℝ)).semialgebraicAt _
     ).preimage (g := fun y _ ↦ f y) fun _ ↦ hf
 
-/-- The positivity set of a Nash germ at `x` is semialgebraic at `x`. -/
+/-- The positivity set of a Nash germ at {lean}`x` is semialgebraic at {lean}`x`. -/
 theorem IsNashAt.semialgebraicAt_setOf_pos {f : (σ → ℝ) → ℝ} {x : σ → ℝ}
     (hf : IsNashAt f x) : SemialgebraicAt {y | 0 < f y} x := by
   simpa using ((isSemialgebraic_eval_pos (X () : MvPolynomial Unit ℝ)).semialgebraicAt _
@@ -132,44 +137,45 @@ theorem IsNashAt.semialgebraicAt_setOf_pos {f : (σ → ℝ) → ℝ} {x : σ �
 
 /-! ### Finite Boolean combinations of Nash sign conditions -/
 
-/-- A set `t ⊆ σ → ℝ` is a *finite Boolean combination of Nash sign conditions on `U`* if it
-belongs to the algebra of sets generated by the zero sets `{y | f y = 0}` and the positivity sets
-`{y | 0 < f y}` of the real functions `f` that are Nash germs at every point of `U`. Only the part
-of `t` inside `U` is meaningful for local semialgebraicity. -/
+/-- A set $`t \subseteq \sigma \to \mathbb{R}` is a _finite Boolean combination of Nash sign
+conditions on {lean}`U`_ if it belongs to the algebra of sets generated by the zero sets
+$`\{y \mid f(y) = 0\}` and the positivity sets $`\{y \mid 0 < f(y)\}` of the real functions $`f`
+that are Nash germs at every point of {lean}`U`. Only the part of {lean}`t` inside {lean}`U` is
+meaningful for local semialgebraicity. -/
 def IsNashBooleanCombination (U t : Set (σ → ℝ)) : Prop :=
   t ∈ generateSetAlgebra
     ({t | ∃ f : (σ → ℝ) → ℝ, (∀ y ∈ U, IsNashAt f y) ∧ t = {y | f y = 0}} ∪
       {t | ∃ f : (σ → ℝ) → ℝ, (∀ y ∈ U, IsNashAt f y) ∧ t = {y | 0 < f y}})
 
-/-- A set is a finite Boolean combination of Nash sign conditions on `U` if and only if it belongs
-to the algebra of sets generated by the zero sets and positivity sets of the functions that are
-Nash germs at every point of `U`. -/
+/-- A set is a finite Boolean combination of Nash sign conditions on {lean}`U` if and only if it
+belongs to the algebra of sets generated by the zero sets and positivity sets of the functions that
+are Nash germs at every point of {lean}`U`. -/
 theorem isNashBooleanCombination_def {U t : Set (σ → ℝ)} :
     IsNashBooleanCombination U t ↔ t ∈ generateSetAlgebra
       ({t | ∃ f : (σ → ℝ) → ℝ, (∀ y ∈ U, IsNashAt f y) ∧ t = {y | f y = 0}} ∪
         {t | ∃ f : (σ → ℝ) → ℝ, (∀ y ∈ U, IsNashAt f y) ∧ t = {y | 0 < f y}}) :=
   Iff.rfl
 
-/-- The zero set of a function that is a Nash germ at every point of `U` is a Boolean combination
-of Nash sign conditions on `U`. -/
+/-- The zero set of a function that is a Nash germ at every point of {lean}`U` is a Boolean
+combination of Nash sign conditions on {lean}`U`. -/
 theorem isNashBooleanCombination_setOf_eq_zero {U : Set (σ → ℝ)} {f : (σ → ℝ) → ℝ}
     (hf : ∀ y ∈ U, IsNashAt f y) : IsNashBooleanCombination U {y | f y = 0} :=
   self_subset_generateSetAlgebra (Or.inl ⟨f, hf, rfl⟩)
 
-/-- The positivity set of a function that is a Nash germ at every point of `U` is a Boolean
-combination of Nash sign conditions on `U`. -/
+/-- The positivity set of a function that is a Nash germ at every point of {lean}`U` is a Boolean
+combination of Nash sign conditions on {lean}`U`. -/
 theorem isNashBooleanCombination_setOf_pos {U : Set (σ → ℝ)} {f : (σ → ℝ) → ℝ}
     (hf : ∀ y ∈ U, IsNashAt f y) : IsNashBooleanCombination U {y | 0 < f y} :=
   self_subset_generateSetAlgebra (Or.inr ⟨f, hf, rfl⟩)
 
-/-- The finite Boolean combinations of Nash sign conditions on `U` form an algebra of sets. -/
+/-- The finite Boolean combinations of Nash sign conditions on {lean}`U` form an algebra of sets. -/
 theorem isSetAlgebra_setOf_isNashBooleanCombination (U : Set (σ → ℝ)) :
     IsSetAlgebra {t : Set (σ → ℝ) | IsNashBooleanCombination U t} :=
   isSetAlgebra_generateSetAlgebra
 
-/-- The finite Boolean combinations of Nash sign conditions on `U` form the smallest algebra of
-sets containing the zero set and the positivity set of every function that is a Nash germ at every
-point of `U`. -/
+/-- The finite Boolean combinations of Nash sign conditions on {lean}`U` form the smallest algebra
+of sets containing the zero set and the positivity set of every function that is a Nash germ at
+every point of {lean}`U`. -/
 theorem setOf_isNashBooleanCombination_subset {U : Set (σ → ℝ)} {ℬ : Set (Set (σ → ℝ))}
     (hℬ : IsSetAlgebra ℬ)
     (eq_zero : ∀ f : (σ → ℝ) → ℝ, (∀ y ∈ U, IsNashAt f y) → {y | f y = 0} ∈ ℬ)
@@ -190,8 +196,8 @@ theorem isNashBooleanCombination_univ (U : Set (σ → ℝ)) :
     IsNashBooleanCombination U (univ : Set (σ → ℝ)) :=
   (isSetAlgebra_setOf_isNashBooleanCombination U).univ_mem
 
-/-- A semialgebraic set is a Boolean combination of Nash sign conditions on every set `U`, since
-polynomial functions are Nash germs everywhere. -/
+/-- A semialgebraic set is a Boolean combination of Nash sign conditions on every set {lean}`U`,
+since polynomial functions are Nash germs everywhere. -/
 theorem IsSemialgebraic.isNashBooleanCombination {t : Set (σ → ℝ)} (ht : IsSemialgebraic t)
     (U : Set (σ → ℝ)) : IsNashBooleanCombination U t :=
   setOf_isSemialgebraic_subset (isSetAlgebra_setOf_isNashBooleanCombination U)
@@ -247,17 +253,17 @@ protected theorem iInter {ι : Type*} [Finite ι] {t : ι → Set (σ → ℝ)}
     IsNashBooleanCombination U (⋂ i, t i) := by
   simpa using IsNashBooleanCombination.biInter finite_univ fun i (_ : i ∈ univ) ↦ ht i
 
-/-- A Boolean combination of sign conditions of functions that are Nash germs on `U` is also one
-for any smaller set `V ⊆ U`. -/
+/-- A Boolean combination of sign conditions of functions that are Nash germs on {lean}`U` is also
+one for any smaller set $`V \subseteq U`. -/
 theorem mono (ht : IsNashBooleanCombination U t) (hVU : V ⊆ U) :
     IsNashBooleanCombination V t :=
   setOf_isNashBooleanCombination_subset (isSetAlgebra_setOf_isNashBooleanCombination V)
     (fun _ hf ↦ isNashBooleanCombination_setOf_eq_zero fun y hy ↦ hf y (hVU hy))
     (fun _ hf ↦ isNashBooleanCombination_setOf_pos fun y hy ↦ hf y (hVU hy)) ht
 
-/-- The preimage of a Boolean combination of Nash sign conditions on `U` under a map `g` whose
-coordinates are Nash germs at every point of `V`, and which maps `V` into `U`, is a Boolean
-combination of Nash sign conditions on `V`. -/
+/-- The preimage of a Boolean combination of Nash sign conditions on {lean}`U` under a map {lean}`g`
+whose coordinates are Nash germs at every point of {lean}`V`, and which maps {lean}`V` into
+{lean}`U`, is a Boolean combination of Nash sign conditions on {lean}`V`. -/
 theorem preimage [Fintype τ] {U t : Set (τ → ℝ)} (ht : IsNashBooleanCombination U t)
     {g : (σ → ℝ) → (τ → ℝ)} (hg : ∀ y ∈ V, ∀ i, IsNashAt (fun z ↦ g z i) y)
     (hgVU : MapsTo g V U) : IsNashBooleanCombination V (g ⁻¹' t) :=
@@ -266,16 +272,16 @@ theorem preimage [Fintype τ] {U t : Set (τ → ℝ)} (ht : IsNashBooleanCombin
     (fun _ hf ↦ isNashBooleanCombination_setOf_eq_zero fun y hy ↦ (hf _ (hgVU hy)).comp (hg y hy))
     (fun _ hf ↦ isNashBooleanCombination_setOf_pos fun y hy ↦ (hf _ (hgVU hy)).comp (hg y hy)) ht
 
-/-- A Boolean combination of Nash sign conditions on `U` is a Boolean combination of analytic sign
-conditions on `U`. -/
+/-- A Boolean combination of Nash sign conditions on {lean}`U` is a Boolean combination of analytic
+sign conditions on {lean}`U`. -/
 theorem isAnalyticBooleanCombination (ht : IsNashBooleanCombination U t) :
     IsAnalyticBooleanCombination U t :=
   setOf_isNashBooleanCombination_subset (isSetAlgebra_setOf_isAnalyticBooleanCombination U)
     (fun _ hf ↦ isAnalyticBooleanCombination_setOf_eq_zero fun y hy ↦ (hf y hy).analyticAt)
     (fun _ hf ↦ isAnalyticBooleanCombination_setOf_pos fun y hy ↦ (hf y hy).analyticAt) ht
 
-/-- A Boolean combination of Nash sign conditions on `U` is semialgebraic at every point of
-`U`. -/
+/-- A Boolean combination of Nash sign conditions on {lean}`U` is semialgebraic at every point of
+{lean}`U`. -/
 theorem semialgebraicAt (ht : IsNashBooleanCombination U t) {x : σ → ℝ} (hx : x ∈ U) :
     SemialgebraicAt t x :=
   setOf_isNashBooleanCombination_subset (isSetAlgebra_setOf_semialgebraicAt x)
@@ -284,8 +290,8 @@ theorem semialgebraicAt (ht : IsNashBooleanCombination U t) {x : σ → ℝ} (hx
 
 end IsNashBooleanCombination
 
-/-- The set where a function that is a Nash germ at every point of `U` has a prescribed sign is a
-Boolean combination of Nash sign conditions on `U`. -/
+/-- The set where a function that is a Nash germ at every point of {lean}`U` has a prescribed sign
+is a Boolean combination of Nash sign conditions on {lean}`U`. -/
 theorem isNashBooleanCombination_setOf_sign_eq {U : Set (σ → ℝ)} {f : (σ → ℝ) → ℝ}
     (hf : ∀ y ∈ U, IsNashAt f y) (ε : SignType) :
     IsNashBooleanCombination U {y | SignType.sign (f y) = ε} := by
@@ -297,8 +303,8 @@ theorem isNashBooleanCombination_setOf_sign_eq {U : Set (σ → ℝ)} {f : (σ �
   · simpa only [SignType.pos_eq_one, sign_eq_one_iff] using
       isNashBooleanCombination_setOf_pos hf
 
-/-- A condition on the signs of finitely many functions that are Nash germs at every point of `U`
-defines a Boolean combination of Nash sign conditions on `U`. -/
+/-- A condition on the signs of finitely many functions that are Nash germs at every point of
+{lean}`U` defines a Boolean combination of Nash sign conditions on {lean}`U`. -/
 theorem isNashBooleanCombination_setOf_sign {U : Set (σ → ℝ)} {ι : Type*} [Finite ι]
     {f : ι → (σ → ℝ) → ℝ} (hf : ∀ i, ∀ y ∈ U, IsNashAt (f i) y) (Φ : (ι → SignType) → Prop) :
     IsNashBooleanCombination U {y | Φ fun i ↦ SignType.sign (f i y)} := by
@@ -306,18 +312,18 @@ theorem isNashBooleanCombination_setOf_sign {U : Set (σ → ℝ)} {ι : Type*} 
   exact .biUnion (toFinite _) fun ε _ ↦
     .iInter fun i ↦ isNashBooleanCombination_setOf_sign_eq (hf i) (ε i)
 
-/-- **Sign-condition normal form.** A Boolean combination of Nash sign conditions on `U` is
+/-- *Sign-condition normal form.* A Boolean combination of Nash sign conditions on {lean}`U` is
 described by a condition on the signs of finitely many functions that are Nash germs at every
-point of `U`. -/
+point of {lean}`U`. -/
 theorem IsNashBooleanCombination.exists_eq_setOf_sign {U t : Set (σ → ℝ)}
     (ht : IsNashBooleanCombination U t) :
     ∃ (m : ℕ) (f : Fin m → (σ → ℝ) → ℝ), (∀ i, ∀ y ∈ U, IsNashAt (f i) y) ∧
       ∃ Φ : (Fin m → SignType) → Prop, t = {y | Φ fun i ↦ SignType.sign (f i y)} :=
   exists_eq_setOf_sign_of_mem_generateSetAlgebra ht
 
-/-- **Nash presentations of locally semialgebraic sets.** A set is semialgebraic at `x` if and only
-if on some neighbourhood `U` of `x` it agrees with a finite Boolean combination of zero sets and
-positivity sets of functions that are Nash germs at every point of `U`. -/
+/-- *Nash presentations of locally semialgebraic sets.* A set is semialgebraic at {lean}`x` if and
+only if on some neighbourhood $`U` of {lean}`x` it agrees with a finite Boolean combination of zero
+sets and positivity sets of functions that are Nash germs at every point of $`U`. -/
 theorem semialgebraicAt_iff_exists_isNashBooleanCombination {s : Set (σ → ℝ)} {x : σ → ℝ} :
     SemialgebraicAt s x ↔
       ∃ U ∈ 𝓝 x, ∃ t, IsNashBooleanCombination U t ∧ s ∩ U = t ∩ U := by

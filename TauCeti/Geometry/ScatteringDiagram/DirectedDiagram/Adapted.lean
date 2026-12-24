@@ -15,6 +15,8 @@ import TauCeti.Combinatorics.Quiver.Symmetric
 import TauCeti.LinearAlgebra.Dual.Lemmas
 import TauCeti.Geometry.ScatteringDiagram.WallSubcomplex
 
+set_option doc.verso true
+
 /-!
 # Ambient complexes adapted to directed diagrams
 
@@ -27,14 +29,19 @@ the active supports containing that cell. The construction gives small positivel
 isolating joint meridians for use in local transport arguments.
 More generally, a complex adapted at a cutoff covers the ambient space and subdivides
 each active support into wall cells; its allowed points lie in unique chambers, and its
-admissible paths carry order-`k` wall products, which are unchanged by subdivision.
+admissible paths carry order-$`k` wall products, which are unchanged by subdivision.
 
-Adapted from `Mei/Geometry/ScatteringDiagram/DirectedDiagram/Adapted.lean`,
-`Mei/Geometry/ScatteringDiagram/DirectedDiagram/CellCrossing.lean`, and
-`Mei/Geometry/ScatteringDiagram/DirectedDiagram/Meridian.lean` in
+Adapted from [Mei/Geometry/ScatteringDiagram/DirectedDiagram/Adapted.lean][Adapted],
+[Mei/Geometry/ScatteringDiagram/DirectedDiagram/CellCrossing.lean][CellCrossing], and
+[Mei/Geometry/ScatteringDiagram/DirectedDiagram/Meridian.lean][Meridian] in
 [Mei](https://github.com/yuma-mizuno-lean/Mei) at commit
-`b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0).
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0).
 Original copyright (c) 2026 Mei contributors.
+
+[Adapted]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/ScatteringDiagram/DirectedDiagram/Adapted.lean
+[CellCrossing]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/ScatteringDiagram/DirectedDiagram/CellCrossing.lean
+[Meridian]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/ScatteringDiagram/DirectedDiagram/Meridian.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section
@@ -369,7 +376,7 @@ theorem pathProduct_eq_of_isSubdivision
     (fun j => CompletedGroup.projection k (D.wall j).label)
     (D.commute_projection_of_affineSpan_eq k)
 
-/-- Reversing the path inverts its order-`k` product. -/
+/-- Reversing the path inverts its order-{lean}`k` product. -/
 @[simp]
 theorem pathProduct_reverse {x y : WallComplement (fun Q : C.walls => (Q : Set V))}
     (p : AdmissiblePLPath x y) : A.pathProduct p.reverse = (A.pathProduct p)⁻¹ := by

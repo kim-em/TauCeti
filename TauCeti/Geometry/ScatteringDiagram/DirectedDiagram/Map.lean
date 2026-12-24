@@ -12,6 +12,8 @@ public import TauCeti.Geometry.ScatteringDiagram.DirectedWall.Map
 import all TauCeti.Geometry.ScatteringDiagram.DirectedWall.Map
 import TauCeti.Geometry.ScatteringDiagram.Path.Restriction.Consistency
 
+set_option doc.verso true
+
 /-!
 # Changing the coefficients of directed scattering diagrams
 
@@ -21,12 +23,17 @@ transport. Its transport along a path for the original diagram is the image of t
 transport. This gives functoriality and preservation of consistency, transport equivalence and
 outgoing completions.
 
-Adapted from `Mei/Geometry/ScatteringDiagram/DirectedDiagram/Map/Basic.lean` and
-`DirectedDiagram/Map/Equivalence.lean` in
-[yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commits
-`b8e87a259d4a511370e5f8365cc9bc604614d979` and `89e818a8131530bb5a695081c1a5b01653ff6fea`
-(Apache 2.0).
-Original copyright (c) 2026 Mei contributors. Original author: Codex.
+Adapted from
+[Mei/Geometry/ScatteringDiagram/DirectedDiagram/Map/Basic.lean](https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/ScatteringDiagram/DirectedDiagram/Map/Basic.lean)
+and
+[DirectedDiagram/Map/Equivalence.lean](https://github.com/yuma-mizuno-lean/Mei/blob/89e818a8131530bb5a695081c1a5b01653ff6fea/Mei/Geometry/ScatteringDiagram/DirectedDiagram/Map/Equivalence.lean)
+in [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commits
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] and
+[89e818a8131530bb5a695081c1a5b01653ff6fea][Mei-89e818a] (Apache 2.0). Original copyright (c) 2026
+Mei contributors. Original author: Codex.
+
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
+[Mei-89e818a]: https://github.com/yuma-mizuno-lean/Mei/tree/89e818a8131530bb5a695081c1a5b01653ff6fea
 -/
 
 public section
@@ -81,7 +88,7 @@ theorem map_map (g : GradedLieHom (PositiveDegreeMap.id d) ℳ ℋ)
   funext j
   simpa only [map_wall] using (D.wall j).map_map f hf g hg k hk
 
-/-- The order-`k` image of a label is obtained by mapping the order-`k` source label. -/
+/-- The order-{lean}`k` image of a label is obtained by mapping the order-{lean}`k` source label. -/
 theorem projection_map_wall (k : ℕ) (j : ι) :
     projection k ((D.map f hf).wall j).label =
       BCHGroup.map ((f.restrictScalars ℚ).truncatedMap k (PositiveDegreeMap.id_modulus k).le)

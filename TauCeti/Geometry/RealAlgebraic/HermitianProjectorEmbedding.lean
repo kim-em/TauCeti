@@ -13,62 +13,71 @@ public import TauCeti.Geometry.RealAlgebraic.Semialgebraic.Image
 public import TauCeti.LinearAlgebra.Projectivization.HermitianProjector
 public import TauCeti.LinearAlgebra.Projectivization.ZeroLocus
 public import TauCeti.Topology.Algebra.Projectivization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complex projective space as a compact real algebraic set of matrices
 
-The Hermitian projector map `Projectivization.hermitianProjector : ℙ 𝕜 (ι → 𝕜) → Matrix ι ι 𝕜`
-sends the line spanned by `x` to the matrix `x x* / (x* x)`, and over `ℝ` or `ℂ` it is a bijection
-onto the *Hermitian projector locus* `TauCeti.hermitianProjectorLocus ι 𝕜` of star projections of
-trace one (`Projectivization.range_hermitianProjector`). Here we add its topological and
-semialgebraic properties.
+The Hermitian projector map {name}`Projectivization.hermitianProjector`, from
+$`\mathbb{P} \mathbb{k} (\iota \to \mathbb{k})` to the $`\iota \times \iota` matrices over
+$`\mathbb{k}`, sends the line spanned by $`x` to the matrix $`x x^* / (x^* x)`, and over
+$`\mathbb{R}` or $`\mathbb{C}` it is a bijection onto the _Hermitian projector locus_
+{name}`TauCeti.hermitianProjectorLocus` of star projections of trace one
+({name}`Projectivization.range_hermitianProjector`). Here we add its topological and semialgebraic
+properties.
 
 The Hermitian projector map is continuous for the quotient topology on projective space, which is
-compact, so it is a closed embedding: a homeomorphism from `ℙ 𝕜 (ι → 𝕜)` onto the locus, which is
-compact. In the real and imaginary parts of the matrix entries, the complex locus is cut out by
-real polynomial equations, hence is semialgebraic. The same holds for the image of every
-projective zero locus of homogeneous polynomials: a line lies on the zero locus exactly when every
-column of its Hermitian projector, a multiple of a spanning vector, is a common zero. This exhibits
-complex projective space, and each of its projective algebraic subsets, as compact semialgebraic
-subsets of a real affine space, the form in which triangulation theorems for compact
-semialgebraic sets apply to them.
+compact, so it is a closed embedding: a homeomorphism from
+$`\mathbb{P} \mathbb{k} (\iota \to \mathbb{k})` onto the locus, which is compact. In the real and
+imaginary parts of the matrix entries, the complex locus is cut out by real polynomial equations,
+hence is semialgebraic. The same holds for the image of every projective zero locus of homogeneous
+polynomials: a line lies on the zero locus exactly when every column of its Hermitian projector, a
+multiple of a spanning vector, is a common zero. This exhibits complex projective space, and each of
+its projective algebraic subsets, as compact semialgebraic subsets of a real affine space, the form
+in which triangulation theorems for compact semialgebraic sets apply to them.
 
-The real coordinates of a complex `ι × ι` matrix are indexed by `(ι × ι) ⊕ (ι × ι)`: the matrix
-with entries `(TauCeti.complexToRealPi (ι × ι)).symm a (i, j)`, that is
-`a (Sum.inl (i, j)) + a (Sum.inr (i, j)) * I`.
+The real coordinates of a complex $`\iota \times \iota` matrix are indexed by
+$`(\iota \times \iota) \oplus (\iota \times \iota)`: the matrix with entries the inverse of
+{name}`TauCeti.complexToRealPi` for $`\iota \times \iota`, applied to $`a` at $`(i, j)`, that is
+$`a(\operatorname{inl}(i, j)) + a(\operatorname{inr}(i, j)) \cdot I`.
 
-The standard affine charts of complex projective space are compatible with this model. In these
-real coordinates, the inverse chart at `i` followed by the Hermitian projector map is a
-semialgebraic map from `ℝ²ⁿ`, the image of the affine open `{x_i ≠ 0}` is a semialgebraic set, and
-the chart at `i` read in the model, `A ↦ (A (i.succAbove k) i / A i i)_k`, is semialgebraic on
-it. Composing the two, every transition map between standard affine charts
-is semialgebraic on its domain. These comparisons transfer semialgebraic statements between the
-compact matrix model, where compact semialgebraic triangulation applies, and the affine charts,
-where projective algebraic sets are affine algebraic sets.
+The standard affine charts of complex projective space are compatible with this model. In these real
+coordinates, the inverse chart at $`i` followed by the Hermitian projector map is a semialgebraic
+map from $`\mathbb{R}^{2n}`, the image of the affine open $`\{x_i \ne 0\}` is a semialgebraic set,
+and the chart at $`i` read in the model,
+$`A \mapsto (A(\operatorname{succAbove}_i(k), i) / A(i, i))_k`, is semialgebraic on it. Composing
+the two, every transition map between standard affine charts is semialgebraic on its domain. These
+comparisons transfer semialgebraic statements between the compact matrix model, where compact
+semialgebraic triangulation applies, and the affine charts, where projective algebraic sets are
+affine algebraic sets.
 
 ## Main results
 
-* `Projectivization.continuous_hermitianProjector`: the Hermitian projector map is continuous.
-* `Projectivization.isClosedEmbedding_hermitianProjector`: over `ℝ` or `ℂ` the Hermitian projector
-  map is a closed embedding.
-* `TauCeti.isClosed_hermitianProjectorLocus` and `TauCeti.isCompact_hermitianProjectorLocus`: the
-  Hermitian projector locus is closed, and compact over `ℝ` or `ℂ`.
-* `TauCeti.isSemialgebraic_hermitianProjectorLocus`: the complex Hermitian projector locus is
-  semialgebraic in the real and imaginary parts of the matrix entries.
-* `TauCeti.image_hermitianProjector_complexProjectiveZeroLocus` and
-  `TauCeti.isSemialgebraic_image_hermitianProjector_complexProjectiveZeroLocus`: the image of a
-  projective zero locus of homogeneous polynomials is the part of the locus whose columns are
+* {forward}`Projectivization.continuous_hermitianProjector`: the Hermitian projector map is
+  continuous.
+* {forward}`Projectivization.isClosedEmbedding_hermitianProjector`: over $`\mathbb{R}` or
+  $`\mathbb{C}` the Hermitian projector map is a closed embedding.
+* {forward}`TauCeti.isClosed_hermitianProjectorLocus` and
+  {forward}`TauCeti.isCompact_hermitianProjectorLocus`: the Hermitian projector locus is closed, and
+  compact over $`\mathbb{R}` or $`\mathbb{C}`.
+* {forward}`TauCeti.isSemialgebraic_hermitianProjectorLocus`: the complex Hermitian projector locus
+  is semialgebraic in the real and imaginary parts of the matrix entries.
+* {forward}`TauCeti.image_hermitianProjector_complexProjectiveZeroLocus` and
+  {forward}`TauCeti.isSemialgebraic_image_hermitianProjector_complexProjectiveZeroLocus`: the image
+  of a projective zero locus of homogeneous polynomials is the part of the locus whose columns are
   common zeros, and is semialgebraic.
-* `TauCeti.isSemialgebraicMap_hermitianProjector_affineChart_symm`,
-  `TauCeti.isSemialgebraic_image_hermitianProjector_affineOpen` and
-  `TauCeti.isSemialgebraicOn_hermitianProjector_affineChart`: the standard affine charts and their
-  inverses, read in the Hermitian projector model, are semialgebraic.
-* `TauCeti.isSemialgebraicOn_affineChart_symm_trans`: the transition maps between the standard
-  affine charts are semialgebraic.
+* {forward}`TauCeti.isSemialgebraicMap_hermitianProjector_affineChart_symm`,
+  {forward}`TauCeti.isSemialgebraic_image_hermitianProjector_affineOpen` and
+  {forward}`TauCeti.isSemialgebraicOn_hermitianProjector_affineChart`: the standard affine charts
+  and their inverses, read in the Hermitian projector model, are semialgebraic.
+* {forward}`TauCeti.isSemialgebraicOn_affineChart_symm_trans`: the transition maps between the
+  standard affine charts are semialgebraic.
 
 ## References
 
-J. Bochnak, M. Coste and M.-F. Roy, *Real Algebraic Geometry*, Ergebnisse der Mathematik und
+J. Bochnak, M. Coste and M.-F. Roy, _Real Algebraic Geometry_, Ergebnisse der Mathematik und
 ihrer Grenzgebiete (3) 36, Springer, 1998, §3.4, for projective spaces as affine real algebraic
 sets of projection matrices.
 -/
@@ -96,8 +105,9 @@ theorem continuous_hermitianProjector :
     dotProduct_star_self_eq_zero.not.mpr x.property).smul
     (continuous_subtypeVal.matrix_vecMulVec continuous_subtypeVal.star)
 
-/-- Over `ℝ` or `ℂ` the Hermitian projector map is a closed embedding, hence a homeomorphism from
-projective space onto the Hermitian projector locus `TauCeti.hermitianProjectorLocus ι 𝕜`. -/
+/-- Over $`\mathbb{R}` or $`\mathbb{C}` the Hermitian projector map is a closed embedding, hence a
+homeomorphism from projective space onto the Hermitian projector locus
+{lean}`TauCeti.hermitianProjectorLocus ι 𝕜`. -/
 theorem isClosedEmbedding_hermitianProjector :
     IsClosedEmbedding (hermitianProjector : ℙ 𝕜 (ι → 𝕜) → Matrix ι ι 𝕜) :=
   continuous_hermitianProjector.isClosedEmbedding hermitianProjector_injective
@@ -121,17 +131,17 @@ theorem isClosed_hermitianProjectorLocus {K : Type*} [Field K] [StarRing K] [Top
     (isClosed_eq continuous_star continuous_id)).inter
     (isClosed_eq continuous_id.matrix_trace continuous_const)
 
-/-- Over `ℝ` or `ℂ` the Hermitian projector locus is compact, being the image of compact projective
-space. -/
+/-- Over $`\mathbb{R}` or $`\mathbb{C}` the Hermitian projector locus is compact, being the image of
+compact projective space. -/
 theorem isCompact_hermitianProjectorLocus {𝕜 : Type*} [RCLike 𝕜] :
     IsCompact (hermitianProjectorLocus ι 𝕜) :=
   Projectivization.range_hermitianProjector (ι := ι) (𝕜 := 𝕜) ▸
     isCompact_range Projectivization.continuous_hermitianProjector
 
 /-- The complex Hermitian projector locus is semialgebraic in the real and imaginary parts
-`a (Sum.inl (i, j))` and `a (Sum.inr (i, j))` of the matrix entries, recombined by
-`TauCeti.complexToRealPi`: it is cut out by the polynomial equations, in the entries and their
-conjugates, expressing self-adjointness, idempotence and trace one. -/
+$`a(\operatorname{inl}(i, j))` and $`a(\operatorname{inr}(i, j))` of the matrix entries, recombined
+by {name}`TauCeti.complexToRealPi`: it is cut out by the polynomial equations, in the entries and
+their conjugates, expressing self-adjointness, idempotence and trace one. -/
 theorem isSemialgebraic_hermitianProjectorLocus :
     IsSemialgebraic {a : (ι × ι) ⊕ (ι × ι) → ℝ |
       Matrix.of (fun i j ↦ (complexToRealPi (ι × ι)).symm a (i, j)) ∈
@@ -216,10 +226,10 @@ open Projectivization
 
 variable {n : ℕ}
 
-/-- In real coordinates, the inverse of the standard affine chart at `i` followed by the Hermitian
-projector map is a semialgebraic map: it sends `z ∈ ℂⁿ` to the Hermitian projector
-`v v* / (v* v)` of `v = Fin.insertNth i 1 z`, whose graph is cut out by the polynomial equations
-`(v* v) A = v v*`. -/
+/-- In real coordinates, the inverse of the standard affine chart at {lean}`i` followed by the
+Hermitian projector map is a semialgebraic map: it sends $`z \in \mathbb{C}^n` to the Hermitian
+projector $`v v^* / (v^* v)` of {forward_lean}`v = Fin.insertNth i 1 z`, whose graph is cut out by
+the polynomial equations $`(v^* v) A = v v^*`. -/
 theorem isSemialgebraicMap_hermitianProjector_affineChart_symm (i : Fin (n + 1)) :
     IsSemialgebraicMap fun a : Fin n ⊕ Fin n → ℝ ↦
       complexToRealPi (Fin (n + 1) × Fin (n + 1)) fun q ↦
@@ -249,9 +259,9 @@ theorem isSemialgebraicMap_hermitianProjector_affineChart_symm (i : Fin (n + 1))
     sub_eq_zero, eq_comm]
   simp [v, dotProduct, mul_comm]
 
-/-- In real coordinates, the image of the standard affine open `{x_i ≠ 0}` under the Hermitian
+/-- In real coordinates, the image of the standard affine open $`\{x_i \ne 0\}` under the Hermitian
 projector map is semialgebraic: it is the part of the Hermitian projector locus with nonzero
-`i`-th diagonal entry. -/
+{lean}`i`-th diagonal entry. -/
 theorem isSemialgebraic_image_hermitianProjector_affineOpen {ι : Type*} [Fintype ι] (i : ι) :
     IsSemialgebraic {b : (ι × ι) ⊕ (ι × ι) → ℝ |
       Matrix.of (fun r s ↦ (complexToRealPi (ι × ι)).symm b (r, s)) ∈
@@ -263,9 +273,10 @@ theorem isSemialgebraic_image_hermitianProjector_affineOpen {ι : Type*} [Fintyp
   ext b
   simp
 
-/-- In real coordinates, the standard affine chart at `i` read in the Hermitian projector model is
-semialgebraic on the image of its domain: it sends a matrix `A` of the image of `{x_i ≠ 0}` to the
-ratios `A (i.succAbove k) i / A i i` (`Projectivization.affineChart_eq_hermitianProjector_div`). -/
+/-- In real coordinates, the standard affine chart at {lean}`i` read in the Hermitian projector
+model is semialgebraic on the image of its domain: it sends a matrix $`A` of the image of
+$`\{x_i \ne 0\}` to the ratios $`A(\operatorname{succAbove}_i(k), i) / A(i, i)`
+({name}`Projectivization.affineChart_eq_hermitianProjector_div`). -/
 theorem isSemialgebraicOn_hermitianProjector_affineChart (i : Fin (n + 1)) :
     IsSemialgebraicOn (fun b ↦ complexToRealPi (Fin n) fun k ↦
         (complexToRealPi _).symm b (i.succAbove k, i) / (complexToRealPi _).symm b (i, i))
@@ -285,10 +296,10 @@ theorem isSemialgebraicOn_hermitianProjector_affineChart (i : Fin (n + 1)) :
   rw [div_eq_iff hii, eq_comm, ← sub_eq_zero]
   simp [mul_comm]
 
-/-- **Semialgebraicity of the chart changes.** In real coordinates, the transition map from the
-standard affine chart of complex projective space at `i` to the one at `j` is semialgebraic on its
-domain. It factors through the Hermitian projector model, as the inverse chart at `i` followed by
-the chart at `j` read in that model. -/
+/-- *Semialgebraicity of the chart changes.* In real coordinates, the transition map from the
+standard affine chart of complex projective space at {lean}`i` to the one at {lean}`j` is
+semialgebraic on its domain. It factors through the Hermitian projector model, as the inverse chart
+at {lean}`i` followed by the chart at {lean}`j` read in that model. -/
 theorem isSemialgebraicOn_affineChart_symm_trans (i j : Fin (n + 1)) :
     IsSemialgebraicOn (fun a ↦ complexToRealPi (Fin n)
         ((affineChart i).symm.trans (affineChart j) ((complexToRealPi (Fin n)).symm a)))

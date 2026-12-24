@@ -10,6 +10,8 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvatu
 import TauCeti.Geometry.RicciFlow.ConnectionVariation
 import TauCeti.Topology.Algebra.Module.BilinearForm
 
+set_option doc.verso true
+
 /-!
 # Gradient-energy evolution under Ricci flow
 
@@ -19,7 +21,7 @@ gradient pair.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Lemma 9.33.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Lemma 9.33.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/
@@ -39,8 +41,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {cov : CovariantDerivative I E (TangentSpace I : M → Type _)}
   [ContMDiffCovariantDerivative cov ∞] {f : ℝ → M → ℝ} {t : ℝ}
 
-/-- The Ricci-flow equation at `(t, x)` gives the derivative of the squared gradient norm.
-The two metric families need only agree for times near `t`. -/
+/-- The Ricci-flow equation at $`(t, x)` gives the derivative of the squared gradient norm.
+The two metric families need only agree for times near {lean}`t`. -/
 theorem hasDerivAt_gradientNormSq_of_ricciFlow (x : M)
     (hr : ∀ᶠ s in 𝓝 t, g.metric s = (r s).toNondegenerateMetric)
     (hflow : ∀ (u v : TangentSpace I x),

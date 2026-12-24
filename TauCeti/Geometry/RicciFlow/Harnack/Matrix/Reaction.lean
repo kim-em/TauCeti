@@ -14,6 +14,8 @@ import TauCeti.LinearAlgebra.Matrix.Gram.Contraction
 import TauCeti.LinearAlgebra.Matrix.Trace.TransposeMul
 import TauCeti.Algebra.BigOperators.Finset.SumComm
 
+set_option doc.verso true
+
 /-!
 # Reaction contractions for Hamilton's quadratic form
 
@@ -24,7 +26,7 @@ pair symmetry and gives nonnegativity of the contraction.
 
 ## References
 
-* B. Chow et al., *The Ricci Flow: Techniques and Applications, Part II*, §15.
+* B. Chow et al., _The Ricci Flow: Techniques and Applications, Part II_, §15.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/

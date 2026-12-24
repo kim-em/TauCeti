@@ -9,19 +9,24 @@ public import TauCeti.Algebra.Lie.TropicalVertex.Basic
 public import TauCeti.Geometry.ScatteringDiagram.WallSpace.Basic
 public import Mathlib.Algebra.Algebra.Rat
 
+set_option doc.verso true
+
 /-!
 # Tropical vertex wall spaces
 
 An integral normal annihilating the geometric direction of an allowed positive degree defines
 its line of homogeneous logarithmic fields. Brackets of such lines contract the integral normals
-and vanish when the contracted normal is zero. When `ρ n = 0`, every integral normal
-satisfies tangency, and its wall space in the allowed positive degree `n` is the span of
+and vanish when the contracted normal is zero. When $`\rho n = 0`, every integral normal
+satisfies tangency, and its wall space in the allowed positive degree $`n` is the span of
 the field given by that normal.
 
 Adapted from [Mei](https://github.com/yuma-mizuno-lean/Mei),
-`Mei/Geometry/ScatteringDiagram/WallSpace/Logarithmic/Basic.lean` at commit
-`b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0).
+[Mei/Geometry/ScatteringDiagram/WallSpace/Logarithmic/Basic.lean][Basic] at commit
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0).
 Original notice: Copyright (c) 2026 Mei contributors. All rights reserved. Authors: Codex.
+
+[Basic]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/ScatteringDiagram/WallSpace/Logarithmic/Basic.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section

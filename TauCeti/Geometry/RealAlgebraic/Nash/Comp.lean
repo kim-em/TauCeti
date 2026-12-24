@@ -8,34 +8,38 @@ module
 public import TauCeti.Geometry.RealAlgebraic.Nash.Graph
 public import TauCeti.Geometry.RealAlgebraic.Semialgebraic.Image
 import TauCeti.Geometry.RealAlgebraic.CAD.Existence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composition of Nash germs
 
-A map `g : (σ → ℝ) → (τ → ℝ)` between finite-dimensional coordinate spaces is regarded as a Nash
-map germ at `x` when each of its coordinates `fun y ↦ g y i` is a Nash germ at `x`
-(`TauCeti.IsNashAt`). This file deduces from the map form of the local Nash graph criterion
-(`TauCeti.forall_isNashAt_apply_iff_exists_isSemialgebraicOn`) that Nash germs compose.
+A map $`g : (\sigma \to \mathbb{R}) \to (\tau \to \mathbb{R})` between finite-dimensional coordinate
+spaces is regarded as a Nash map germ at $`x` when each of its coordinates $`y \mapsto g(y)(i)` is a
+Nash germ at $`x` ({name}`TauCeti.IsNashAt`). This file deduces from the map form of the local Nash
+graph criterion ({name}`TauCeti.forall_isNashAt_apply_iff_exists_isSemialgebraicOn`) that Nash germs
+compose.
 
-The proof of composition goes through semialgebraic graphs rather than through polynomial
-relations. Nash coordinates of `g` have semialgebraic graphs on one open semialgebraic
-neighbourhood `U` of `x`, and a Nash germ `f` at `g x` has semialgebraic graph on an open
-semialgebraic neighbourhood `V` of `g x`. By the Tarski–Seidenberg theorem the part of `U` mapped
-into `V` is semialgebraic and `f ∘ g` has semialgebraic graph there; it is a neighbourhood of `x`
-because `g` is continuous at `x`. Since `f ∘ g` is analytic at `x`, the graph criterion makes it a
-Nash germ.
+The proof of composition goes through semialgebraic graphs rather than through polynomial relations.
+Nash coordinates of $`g` have semialgebraic graphs on one open semialgebraic neighbourhood $`U` of
+$`x`, and a Nash germ $`f` at $`g(x)` has semialgebraic graph on an open semialgebraic neighbourhood
+$`V` of $`g(x)`. By the Tarski–Seidenberg theorem the part of $`U` mapped into $`V` is semialgebraic
+and $`f \circ g` has semialgebraic graph there; it is a neighbourhood of $`x` because $`g` is
+continuous at $`x`. Since $`f \circ g` is analytic at $`x`, the graph criterion makes it a Nash
+germ.
 
 ## Main results
 
-* `TauCeti.IsNashAt.comp`: if `f` is a Nash germ at `g x` and the coordinates of `g` are Nash germs
-  at `x`, then `f ∘ g` is a Nash germ at `x`.
-* `TauCeti.IsNashAt.comp_linearMap`, `TauCeti.IsNashAt.comp_continuousLinearMap`,
-  `LinearEquiv.isNashAt_comp_iff`, `ContinuousLinearEquiv.isNashAt_comp_iff`: closure of Nash germs
-  under precomposition with linear maps and linear equivalences.
+* {forward}`TauCeti.IsNashAt.comp`: if $`f` is a Nash germ at {forward_lean (ns := TauCeti)}`g x`
+  and the coordinates of $`g` are Nash germs at $`x`, then $`f \circ g` is a Nash germ at $`x`.
+* {forward}`TauCeti.IsNashAt.comp_linearMap`, {forward}`TauCeti.IsNashAt.comp_continuousLinearMap`,
+  {forward}`LinearEquiv.isNashAt_comp_iff`, {forward}`ContinuousLinearEquiv.isNashAt_comp_iff`:
+  closure of Nash germs under precomposition with linear maps and linear equivalences.
 
 ## References
 
-* J. Bochnak, M. Coste, M.-F. Roy, *Real Algebraic Geometry*, Ergebnisse der Mathematik und ihrer
+* J. Bochnak, M. Coste, M.-F. Roy, _Real Algebraic Geometry_, Ergebnisse der Mathematik und ihrer
   Grenzgebiete (3) 36, Springer, 1998, Section 8.1 (Nash functions).
 -/
 
@@ -47,8 +51,8 @@ namespace TauCeti
 
 variable {σ τ : Type*} [Fintype σ] [Fintype τ] {g : (σ → ℝ) → (τ → ℝ)} {x : σ → ℝ}
 
-/-- **Composition of Nash germs.** If `f` is a Nash germ at `g x` and every coordinate of `g` is a
-Nash germ at `x`, then `f ∘ g` is a Nash germ at `x`. -/
+/-- *Composition of Nash germs.* If {lean}`f` is a Nash germ at {lean}`g x` and every coordinate of
+{lean}`g` is a Nash germ at {lean}`x`, then $`f \circ g` is a Nash germ at {lean}`x`. -/
 theorem IsNashAt.comp {f : (τ → ℝ) → ℝ} (hf : IsNashAt f (g x))
     (hg : ∀ i, IsNashAt (fun y ↦ g y i) x) : IsNashAt (f ∘ g) x := by
   obtain ⟨hga, U, hUo, hxU, hgU⟩ := forall_isNashAt_apply_iff_exists_isSemialgebraicOn.mp hg

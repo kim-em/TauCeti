@@ -11,33 +11,39 @@ public import Mathlib.Geometry.Manifold.VectorField.Pullback
 import TauCeti.Geometry.Manifold.IntegralCurve.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.IsInvertible
 import TauCeti.Geometry.Manifold.VectorField.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral curves read in a chart
 
-On a manifold with a boundaryless model, a vector field `V` reads in the extended chart `φ` at a
-point `x` as the coordinate field `mpullback 𝓘(ℝ, E) I φ.symm V : E → E`, which at `φ p` is the
-image `dφ_p (V p)` of `V p` (`VectorField.mpullback_extChartAt_symm_apply_eq_mfderiv`). A curve
-staying in the chart domain is an integral curve of `V` on a set of times exactly when its image in
-the chart solves the ordinary differential equation of the coordinate field on that set, and a
-solution of that equation staying in the chart target is carried back by `φ.symm` to an integral
-curve of `V`. This reduces statements about the integral curves of `V` near `x`, such as the local
-stable and unstable manifolds at a zero, to the corresponding statements in the model space.
+On a manifold with a boundaryless model, a vector field $`V` reads in the extended chart $`\varphi`
+at a point $`x` as the coordinate field
+$`\operatorname{mpullback}(\mathcal{I}(\mathbb{R}, E), I, \varphi^{-1}, V) : E \to E`, which at
+$`\varphi p` is the image $`d\varphi_p(V(p))` of $`V(p)`
+({name}`VectorField.mpullback_extChartAt_symm_apply_eq_mfderiv`). A curve staying in the chart
+domain is an integral curve of $`V` on a set of times exactly when its image in the chart solves the
+ordinary differential equation of the coordinate field on that set, and a solution of that equation
+staying in the chart target is carried back by $`\varphi^{-1}` to an integral curve of $`V`. This
+reduces statements about the integral curves of $`V` near $`x`, such as the local stable and
+unstable manifolds at a zero, to the corresponding statements in the model space.
 
 ## Main results
 
-* `IsMIntegralCurveOn.isIntegralCurveOn_extChartAt_comp`: an integral curve in the chart domain
-  becomes a solution of the coordinate equation.
-* `IsIntegralCurveOn.isMIntegralCurveOn_extChartAt_symm_comp`: a solution of the coordinate
+* {forward}`IsMIntegralCurveOn.isIntegralCurveOn_extChartAt_comp`: an integral curve in the chart
+  domain becomes a solution of the coordinate equation.
+* {forward}`IsIntegralCurveOn.isMIntegralCurveOn_extChartAt_symm_comp`: a solution of the coordinate
   equation in the chart target becomes an integral curve.
-* `TauCeti.isMIntegralCurveOn_iff_isIntegralCurveOn_extChartAt_comp`: the two notions agree for
-  curves in the chart domain.
-* `TauCeti.exists_isMIntegralCurveOn_mapsTo_iff`: in displacement coordinates around a point `c`
-  of the model space, such as `φ x`, the integral curves staying in the image under the inverse
-  chart of a closed ball around `c` inside the chart target are exactly the solutions of the
-  coordinate equation staying in the centred ball.
-* `TauCeti.tendsto_of_isMIntegralCurveOn_mapsTo`: if the confined solutions of the coordinate
-  equation around `c` tend to `0`, the confined integral curves tend to `φ.symm c`.
+* {forward}`TauCeti.isMIntegralCurveOn_iff_isIntegralCurveOn_extChartAt_comp`: the two notions agree
+  for curves in the chart domain.
+* {forward}`TauCeti.exists_isMIntegralCurveOn_mapsTo_iff`: in displacement coordinates around a
+  point $`c` of the model space, such as $`\varphi x`, the integral curves staying in the image
+  under the inverse chart of a closed ball around $`c` inside the chart target are exactly the
+  solutions of the coordinate equation staying in the centred ball.
+* {forward}`TauCeti.tendsto_of_isMIntegralCurveOn_mapsTo`: if the confined solutions of the
+  coordinate equation around $`c` tend to $`0`, the confined integral curves tend to
+  $`\varphi^{-1}(c)`.
 -/
 
 public section
@@ -50,9 +56,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M]
   {V : (x : M) → TangentSpace I x} {x : M} {s : Set ℝ}
 
-/-- An integral curve of `V` on a set of times, with values in the domain of the extended chart at
-`x`, is read in that chart as a solution of the ordinary differential equation of the coordinate
-field of `V`. -/
+/-- An integral curve of {lean}`V` on a set of times, with values in the domain of the extended
+chart at {lean}`x`, is read in that chart as a solution of the ordinary differential equation of the
+coordinate field of {lean}`V`. -/
 theorem IsMIntegralCurveOn.isIntegralCurveOn_extChartAt_comp {γ : ℝ → M}
     (hγ : IsMIntegralCurveOn γ V s) (hγs : MapsTo γ s (extChartAt I x).source) :
     IsIntegralCurveOn (extChartAt I x ∘ γ)
@@ -63,9 +69,9 @@ theorem IsMIntegralCurveOn.isIntegralCurveOn_extChartAt_comp {γ : ℝ → M}
   · exact (mpullback_extChartAt_symm_apply_eq_mfderiv V (hγs ht)
       (by simp only [I.range_eq_univ, Filter.univ_mem])).symm
 
-/-- A solution of the ordinary differential equation of the coordinate field of `V` in the
-extended chart at `x`, with values in the chart target on a set of times, is carried by the
-inverse chart to an integral curve of `V` on that set. -/
+/-- A solution of the ordinary differential equation of the coordinate field of {lean}`V` in the
+extended chart at {lean}`x`, with values in the chart target on a set of times, is carried by the
+inverse chart to an integral curve of {lean}`V` on that set. -/
 theorem IsIntegralCurveOn.isMIntegralCurveOn_extChartAt_symm_comp {y : ℝ → E}
     (hy : IsIntegralCurveOn y (fun _ ↦ mpullback 𝓘(ℝ, E) I (extChartAt I x).symm V) s)
     (hys : MapsTo y s (extChartAt I x).target) :
@@ -81,9 +87,9 @@ theorem IsIntegralCurveOn.isMIntegralCurveOn_extChartAt_symm_comp {y : ℝ → E
 
 namespace TauCeti
 
-/-- **Integral curves in a chart.** A curve with values in the domain of the extended chart at
-`x` on a set of times is an integral curve of `V` on that set exactly when its image in the chart
-solves there the ordinary differential equation of the coordinate field of `V`. -/
+/-- *Integral curves in a chart.* A curve with values in the domain of the extended chart at
+{lean}`x` on a set of times is an integral curve of {lean}`V` on that set exactly when its image in
+the chart solves there the ordinary differential equation of the coordinate field of {lean}`V`. -/
 theorem isMIntegralCurveOn_iff_isIntegralCurveOn_extChartAt_comp {γ : ℝ → M}
     (hγs : MapsTo γ s (extChartAt I x).source) :
     IsMIntegralCurveOn γ V s ↔
@@ -97,10 +103,10 @@ section Ball
 
 variable {r : ℝ} {c : E}
 
-/-- An integral curve of `V` on `s` staying in the image under the inverse chart of a closed ball
-`closedBall c r` inside the chart target stays in the chart domain, and its displacement
-`t ↦ φ (γ t) - c` in the chart solves the shifted coordinate equation and stays in
-`closedBall 0 r`. -/
+/-- An integral curve of {lean}`V` on {lean}`s` staying in the image under the inverse chart of a
+closed ball {lean}`closedBall c r` inside the chart target stays in the chart domain, and its
+displacement $`t \mapsto \varphi(\gamma(t)) - c` in the chart solves the shifted coordinate equation
+and stays in {lean}`closedBall 0 r`. -/
 private theorem isIntegralCurveOn_extChartAt_sub_of_mapsTo
     (hr : closedBall c r ⊆ (extChartAt I x).target) {γ : ℝ → M}
     (hγ : IsMIntegralCurveOn γ V s)
@@ -120,11 +126,11 @@ private theorem isIntegralCurveOn_extChartAt_sub_of_mapsTo
   · obtain ⟨w, hw, hwt⟩ := hγB ht
     rwa [mem_closedBall_zero_iff, ← mem_closedBall_iff_norm, ← hwt, φ.right_inv (hr hw)]
 
-/-- Read in the extended chart at `x`, with displacement coordinates around a point `c` of the
-model space, the integral curves of `V` on a set of times containing `0` that stay in the image
-under the inverse chart of a closed ball `closedBall c r` inside the chart target are exactly the
-solutions of the coordinate equation that stay in `closedBall 0 r`. The centre `c` is typically
-`φ x`, or the chart image of a zero of `V` near `x`. -/
+/-- Read in the extended chart at {lean}`x`, with displacement coordinates around a point {lean}`c`
+of the model space, the integral curves of {lean}`V` on a set of times containing $`0` that stay in
+the image under the inverse chart of a closed ball {lean}`closedBall c r` inside the chart target
+are exactly the solutions of the coordinate equation that stay in {lean}`closedBall 0 r`. The centre
+{lean}`c` is typically $`\varphi x`, or the chart image of a zero of {lean}`V` near {lean}`x`. -/
 theorem exists_isMIntegralCurveOn_mapsTo_iff
     (hr : closedBall c r ⊆ (extChartAt I x).target) (h0 : (0 : ℝ) ∈ s) (p : M) :
     (∃ γ : ℝ → M, IsMIntegralCurveOn γ V s ∧ γ 0 = p ∧
@@ -146,11 +152,11 @@ theorem exists_isMIntegralCurveOn_mapsTo_iff
     exact IsIntegralCurveOn.isMIntegralCurveOn_extChartAt_symm_comp
       (fun t ht ↦ (hy t ht).const_add c) (hball.mono_right hr)
 
-/-- If the solutions of the coordinate equation in displacement coordinates around a point `c` of
-the model space that stay in `closedBall 0 r` tend to `0` along a filter, then the integral curves
-of `V` staying in the image under the inverse chart of `closedBall c r`, a ball inside the chart
-target, tend to `φ.symm c` along it. The centre `c` is typically `φ x`, or the chart image of a zero
-of `V` near `x`. -/
+/-- If the solutions of the coordinate equation in displacement coordinates around a point {lean}`c`
+of the model space that stay in {lean}`closedBall 0 r` tend to $`0` along a filter, then the
+integral curves of {lean}`V` staying in the image under the inverse chart of {lean}`closedBall c r`,
+a ball inside the chart target, tend to $`\varphi^{-1}(c)` along it. The centre {lean}`c` is
+typically $`\varphi x`, or the chart image of a zero of {lean}`V` near {lean}`x`. -/
 theorem tendsto_of_isMIntegralCurveOn_mapsTo
     (hr : closedBall c r ⊆ (extChartAt I x).target)
     {l : Filter ℝ} (hs : s ∈ l)

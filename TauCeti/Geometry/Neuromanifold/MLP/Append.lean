@@ -9,53 +9,72 @@ public import TauCeti.Geometry.Neuromanifold.Composition
 public import TauCeti.Geometry.Neuromanifold.MLP.Congr
 public import Mathlib.Data.Fin.Tuple.Take
 public import Mathlib.Logic.Equiv.Fin.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Concatenation of MLP specifications
 
-An MLP specification `C` of depth `(L + 1) + (M + 1)` splits at its hidden layer `L + 1` into
+An MLP specification $`C` of depth $`(L + 1) + (M + 1)` splits at its hidden layer $`L + 1` into
 two MLP specifications of positive depth:
 
-* `C.lowerLayers`, of depth `L + 1`, formed by the layers `0, …, L + 1` of `C`;
-* `C.upperLayers`, of depth `M + 1`, formed by the layers `L + 1, …, L + M + 2` of `C`;
+* {forward}`TauCeti.Neuromanifold.MLPSpec.lowerLayers` of $`C`, of depth $`L + 1`, formed by the
+  layers $`0, \ldots, L + 1` of $`C`;
+* {forward}`TauCeti.Neuromanifold.MLPSpec.upperLayers` of $`C`, of depth $`M + 1`, formed by the
+  layers $`L + 1, \ldots, L + M + 2` of $`C`;
 
-joined by the activation `C.junctionActivation` of the hidden layer `L + 1`. Since an MLP
-specification has no activation on its output layer, the output layer of `C.lowerLayers` is
-affine, and `C` applies the junction activation to it before passing it to `C.upperLayers`.
+joined by the activation {forward}`TauCeti.Neuromanifold.MLPSpec.junctionActivation` of $`C` at the
+hidden layer $`L + 1`. Since an MLP specification has no activation on its output layer, the output
+layer of {forward}`TauCeti.Neuromanifold.MLPSpec.lowerLayers` of $`C` is affine,
+and $`C` applies the junction activation to it before passing it to
+{forward}`TauCeti.Neuromanifold.MLPSpec.upperLayers` of $`C`.
 
-The parameter spaces split accordingly: `C.splitParameters` identifies the affine parameters of
-`C` with pairs of affine parameters of the two parts, and `C.splitWeights` does the same for
-the bias-free parameters. Both send the parameters of a layer to the parameters of the same layer
-in the corresponding part, with no reindexing of matrices. Under these identifications the
-realization of `C` at the parameters joined from `θ₁` and `θ₂` is the composite
-`C.upperLayers.realize θ₂ ∘ Pi.map (fun _ => σ) ∘ C.lowerLayers.realize θ₁`, where `σ` is the
-junction activation (`realize_splitParameters_symm`). The realized functions of `C` are the
-corresponding composites of realized functions of the parts (`realizedFunctions_realize`).
+The parameter spaces split accordingly: {forward}`TauCeti.Neuromanifold.MLPSpec.splitParameters` of
+$`C` identifies the affine parameters of $`C` with pairs of affine parameters of the two parts, and
+{forward}`TauCeti.Neuromanifold.MLPSpec.splitWeights` of $`C` does the same for the bias-free
+parameters. Both send the parameters of a layer to the parameters of the same layer in the
+corresponding part, with no reindexing of matrices. Under these identifications the realization of
+$`C` at the parameters joined from $`\theta_1` and $`\theta_2` is the composite
+$`\operatorname{realize}_{C.\mathrm{upperLayers}}(\theta_2)
+\circ \operatorname{Pi.map}(\lambda\,\_ \mapsto \sigma) \circ
+\operatorname{realize}_{C.\mathrm{lowerLayers}}(\theta_1)`, where $`\sigma` is the junction
+activation
+({forward (full := TauCeti.Neuromanifold.MLPSpec.realize_splitParameters_symm)}`realize_splitParameters_symm`).
+The realized functions of $`C` are the corresponding composites of realized functions of the parts
+({forward (full := TauCeti.Neuromanifold.MLPSpec.realizedFunctions_realize)}`realizedFunctions_realize`).
 
-Conversely, `MLPSpec.append A B σ` concatenates two specifications of positive depth, joining
-them with the activation `σ`. Its upper part is `B` and its junction activation is `σ`; its
-lower part is `A` exactly when the output width of `A` is the input width of `B`
-(`lowerLayers_append`); otherwise the concatenation uses the input width of `B` at the junction,
-and its lower part still has the other widths and all the hidden activations of `A`. Below the
-junction the widths and hidden activations of the concatenation are those of `A`, and from the
-junction on those of `B` (`append_width_castAdd`, `append_activation_natAdd`, …).
-Every specification of depth `(L + 1) + (M + 1)` is the concatenation of its two parts
-(`append_lowerLayers_upperLayers`).
+Conversely, {forward_lean (ns := TauCeti.Neuromanifold.MLPSpec)}`MLPSpec.append A B σ` concatenates
+two specifications of positive depth, joining them with the activation $`\sigma`. Its upper part is
+$`B` and its junction activation is $`\sigma`; its lower part is $`A` exactly when the output width
+of $`A` is the input width of $`B`
+({forward (full := TauCeti.Neuromanifold.MLPSpec.lowerLayers_append)}`lowerLayers_append`);
+otherwise the concatenation uses the input width of $`B` at the junction, and its lower part still
+has the other widths and all the hidden activations of $`A`. Below the junction the widths and
+hidden activations of the concatenation are those of $`A`, and from the junction on those of $`B`
+({forward (full := TauCeti.Neuromanifold.MLPSpec.append_width_castAdd)}`append_width_castAdd`,
+{forward (full := TauCeti.Neuromanifold.MLPSpec.append_activation_natAdd)}`append_activation_natAdd`,
+…). Every specification of depth $`(L + 1) + (M + 1)` is the concatenation of its two parts
+({forward (full := TauCeti.Neuromanifold.MLPSpec.append_lowerLayers_upperLayers)}`append_lowerLayers_upperLayers`).
 
-For matching boundary widths, `appendParameterEquiv` and `appendWeightEquiv` identify the
-parameters of a concatenation with the complete parameter products of its two original factors.
-The weight-only identification introduces no bias coordinates. The realization laws
-`realize_appendParameterEquiv_symm` and `realizeWeights_appendWeightEquiv_symm` evaluate joined
-parameters directly in those factors, applying the junction activation and preserving the affine
-or linear output head of the second factor. The finite index casts identify equal widths without
-changing coordinate values.
+For matching boundary widths,
+{forward (full := TauCeti.Neuromanifold.MLPSpec.appendParameterEquiv)}`appendParameterEquiv` and
+{forward (full := TauCeti.Neuromanifold.MLPSpec.appendWeightEquiv)}`appendWeightEquiv` identify the
+parameters of a concatenation with the complete parameter products of its two original factors. The
+weight-only identification introduces no bias coordinates. The realization laws
+{forward (full := TauCeti.Neuromanifold.MLPSpec.realize_appendParameterEquiv_symm)}`realize_appendParameterEquiv_symm`
+and
+{forward (full := TauCeti.Neuromanifold.MLPSpec.realizeWeights_appendWeightEquiv_symm)}`realizeWeights_appendWeightEquiv_symm`
+evaluate joined parameters directly in those factors, applying the junction activation and
+preserving the affine or linear output head of the second factor. The finite index casts identify
+equal widths without changing coordinate values.
 
 A part of depth zero would realize the identity, and there is no hidden layer at which to join
 it, so both parts are required to have positive depth.
 
 The layer-by-layer reading of a network as a composite of realization maps follows
 Marchetti–Shahverdi–Mereta–Trager–Kohn,
-*Algebra Unveils Deep Learning — An Invitation to Neuroalgebraic Geometry*,
+_Algebra Unveils Deep Learning — An Invitation to Neuroalgebraic Geometry_,
 [arXiv:2501.18915v2](https://arxiv.org/abs/2501.18915v2), §3, equation (2).
 -/
 
@@ -69,30 +88,30 @@ namespace MLPSpec
 
 variable {K : Type*} {L M : ℕ}
 
-/-! ### The two parts of a specification -/
+/-! ## The two parts of a specification -/
 
-/-- The lower part of an MLP specification of depth `(L + 1) + (M + 1)`: the layers
-`0, …, L + 1`, with the hidden activations below layer `L + 1`. Its output layer `L + 1` carries
-no activation. Its body is exposed so that its parameter spaces are definitionally the families
-of parameters of the first layers, as used by `splitParameters`. -/
+/-- The lower part of an MLP specification of depth $`(L + 1) + (M + 1)`: the layers
+$`0, \ldots, L + 1`, with the hidden activations below layer $`L + 1`. Its output layer $`L + 1`
+carries no activation. Its body is exposed so that its parameter spaces are definitionally the
+families of parameters of the first layers, as used by {forward}`splitParameters`. -/
 @[expose] def lowerLayers (C : MLPSpec K (L + 1 + (M + 1))) : MLPSpec K (L + 1) where
   width := Fin.take (L + 2) (by omega) C.width
   activation := Fin.take L (by omega) C.activation
 
-/-- The upper part of an MLP specification of depth `(L + 1) + (M + 1)`: the layers
-`L + 1, …, L + M + 2`, with the hidden activations above layer `L + 1`. Its body is exposed so
-that its parameter spaces are definitionally the families of parameters of the last layers, as
-used by `splitParameters`. -/
+/-- The upper part of an MLP specification of depth $`(L + 1) + (M + 1)`: the layers
+$`L + 1, \ldots, L + M + 2`, with the hidden activations above layer $`L + 1`. Its body is exposed
+so that its parameter spaces are definitionally the families of parameters of the last layers, as
+used by {forward}`splitParameters`. -/
 @[expose] def upperLayers (C : MLPSpec K (L + 1 + (M + 1))) : MLPSpec K (M + 1) where
   width i := C.width (Fin.natAdd (L + 1) i)
   activation j := C.activation (Fin.natAdd (L + 1) j)
 
-/-- The activation of the hidden layer `L + 1` of an MLP specification of depth
-`(L + 1) + (M + 1)`, at which it splits into `lowerLayers` and `upperLayers`. -/
+/-- The activation of the hidden layer $`L + 1` of an MLP specification of depth
+$`(L + 1) + (M + 1)`, at which it splits into {name}`lowerLayers` and {name}`upperLayers`. -/
 def junctionActivation (C : MLPSpec K (L + 1 + (M + 1))) : K → K :=
   C.activation (Fin.castAdd M (Fin.last L))
 
-/-- The junction activation is the hidden activation at index `L` of the specification. -/
+/-- The junction activation is the hidden activation at index {lean}`L` of the specification. -/
 theorem junctionActivation_def (C : MLPSpec K (L + 1 + (M + 1))) :
     C.junctionActivation = C.activation (Fin.castAdd M (Fin.last L)) := (rfl)
 
@@ -156,7 +175,7 @@ theorem layerActivation_natAdd (C : MLPSpec K (L + 1 + (M + 1))) (i : Fin (M + 1
 
 /-! ### Splitting the parameters -/
 
-/-- The affine parameters of a specification of depth `(L + 1) + (M + 1)` are the pairs of
+/-- The affine parameters of a specification of depth $`(L + 1) + (M + 1)` are the pairs of
 affine parameters of its lower and upper parts. -/
 def splitParameters (C : MLPSpec K (L + 1 + (M + 1))) :
     C.Parameters ≃ C.lowerLayers.Parameters × C.upperLayers.Parameters :=
@@ -186,7 +205,7 @@ theorem splitParameters_symm_apply_natAdd (C : MLPSpec K (L + 1 + (M + 1)))
     C.splitParameters.symm p (Fin.natAdd (L + 1) i) = p.2 i :=
   congrFun (congrArg Prod.snd (C.splitParameters.apply_symm_apply p)) i
 
-/-- The bias-free parameters of a specification of depth `(L + 1) + (M + 1)` are the pairs of
+/-- The bias-free parameters of a specification of depth $`(L + 1) + (M + 1)` are the pairs of
 bias-free parameters of its lower and upper parts. -/
 def splitWeights (C : MLPSpec K (L + 1 + (M + 1))) :
     C.Weights ≃ C.lowerLayers.Weights × C.upperLayers.Weights :=
@@ -229,9 +248,9 @@ theorem splitParameters_zeroBias [Zero K] (C : MLPSpec K (L + 1 + (M + 1))) (w :
 
 /-! ### Realization of a split specification
 
-The prefix types of a specification depend on the layer index, so indices of `C` and of its parts
+The prefix types of a specification depend on the layer index, so indices of $`C` and of its parts
 that agree definitionally cannot be rewritten into each other. The proofs below therefore compose
-the prefix recursions of `C` and of its parts with `Eq.trans`, which compares them up to
+the prefix recursions of $`C` and of its parts with {name}`Eq.trans`, which compares them up to
 definitional equality. -/
 
 section Evaluation
@@ -278,7 +297,7 @@ theorem evalPrefix_natAdd (C : MLPSpec K (L + 1 + (M + 1))) (θ : C.Parameters)
     rw [layerActivation_natAdd, ih'] at h
     exact h.trans (C.upperLayers.evalPrefix_succ (C.splitParameters θ).2 _ i).symm
 
-/-- The realization of a specification of depth `(L + 1) + (M + 1)` is the realization of its
+/-- The realization of a specification of depth $`(L + 1) + (M + 1)` is the realization of its
 upper part applied, after the junction activation, to the realization of its lower part. -/
 theorem realize_eq_upperLayers_realize (C : MLPSpec K (L + 1 + (M + 1))) (θ : C.Parameters)
     (x : Fin (C.width 0) → K) :
@@ -301,7 +320,7 @@ theorem realize_splitParameters_symm (C : MLPSpec K (L + 1 + (M + 1)))
   -- The two sides agree after unfolding `Function.comp` and `Pi.map`.
   rfl
 
-/-- The bias-free realization of a specification of depth `(L + 1) + (M + 1)` is the bias-free
+/-- The bias-free realization of a specification of depth $`(L + 1) + (M + 1)` is the bias-free
 realization of its upper part applied, after the junction activation, to the bias-free
 realization of its lower part. -/
 theorem realizeWeights_eq_upperLayers_realizeWeights (C : MLPSpec K (L + 1 + (M + 1)))
@@ -325,7 +344,7 @@ theorem realizeWeights_splitWeights_symm (C : MLPSpec K (L + 1 + (M + 1)))
   -- The two sides agree after unfolding `Function.comp` and `Pi.map`.
   rfl
 
-/-- The functions realized by a specification of depth `(L + 1) + (M + 1)` are the composites of
+/-- The functions realized by a specification of depth $`(L + 1) + (M + 1)` are the composites of
 functions realized by its parts, joined by the junction activation. -/
 theorem realizedFunctions_realize (C : MLPSpec K (L + 1 + (M + 1))) :
     realizedFunctions C.realize =
@@ -333,7 +352,7 @@ theorem realizedFunctions_realize (C : MLPSpec K (L + 1 + (M + 1))) :
         (realizedFunctions C.lowerLayers.realize) (realizedFunctions C.upperLayers.realize) :=
   realizedFunctions_eq_image2_of_equiv C.splitParameters _ C.realize_splitParameters_symm
 
-/-- The functions realized by a specification of depth `(L + 1) + (M + 1)` on bias-free
+/-- The functions realized by a specification of depth $`(L + 1) + (M + 1)` on bias-free
 parameters are the composites of functions realized by its parts on bias-free parameters, joined
 by the junction activation. -/
 theorem realizedFunctions_realizeWeights (C : MLPSpec K (L + 1 + (M + 1))) :
@@ -347,11 +366,11 @@ end Evaluation
 
 /-! ### Concatenation -/
 
-/-- The concatenation of MLP specifications `A` and `B` of positive depths, joined by the
-activation `σ`: its layers are those of `A` followed by those of `B`, the output layer of `A`
-becoming the hidden layer with activation `σ` and the input layer of `B`. The width of that layer
-is the input width of `B`; it agrees with `A` when the output width of `A` is the input width of
-`B`. -/
+/-- The concatenation of MLP specifications {lean}`A` and {lean}`B` of positive depths, joined by
+the activation {lean}`σ`: its layers are those of {lean}`A` followed by those of {lean}`B`, the
+output layer of {lean}`A` becoming the hidden layer with activation {lean}`σ` and the input layer of
+{lean}`B`. The width of that layer is the input width of {lean}`B`; it agrees with {lean}`A` when
+the output width of {lean}`A` is the input width of {lean}`B`. -/
 def append (A : MLPSpec K (L + 1)) (B : MLPSpec K (M + 1)) (σ : K → K) :
     MLPSpec K (L + 1 + (M + 1)) where
   width := (Fin.append (fun i => A.width i.castSucc) B.width : Fin (L + 1 + (M + 2)) → ℕ)
@@ -444,7 +463,7 @@ theorem lowerLayers_append (h : A.width (Fin.last (L + 1)) = B.width 0) :
   | last => exact (lowerLayers_append_width_last A B σ).trans h.symm
   | cast i => exact lowerLayers_append_width_castSucc A B σ i
 
-/-- Every specification of depth `(L + 1) + (M + 1)` is the concatenation of its lower and upper
+/-- Every specification of depth $`(L + 1) + (M + 1)` is the concatenation of its lower and upper
 parts, joined by its junction activation. -/
 @[simp]
 theorem append_lowerLayers_upperLayers (C : MLPSpec K (L + 1 + (M + 1))) :
@@ -481,7 +500,7 @@ theorem appendParameterEquiv_apply
         ((A.append B σ).splitParameters θ).2) := (rfl)
 
 /-- Joining affine parameters first transports them to the extracted parts, then joins those
-parts using `splitParameters`. -/
+parts using {name}`splitParameters`. -/
 theorem appendParameterEquiv_symm_apply
     (h : A.width (Fin.last (L + 1)) = B.width 0) (p : A.Parameters × B.Parameters) :
     (A.appendParameterEquiv B σ h).symm p =
@@ -538,7 +557,7 @@ section Evaluation
 
 variable [NonUnitalNonAssocSemiring K]
 
-/-- Joined affine parameters realize `B` after the junction activation and `A`, with the
+/-- Joined affine parameters realize {lean}`B` after the junction activation and {lean}`A`, with the
 canonical identifications of equal boundary, input, and output widths. -/
 @[simp] theorem realize_appendParameterEquiv_symm
     (h : A.width (Fin.last (L + 1)) = B.width 0) (θ : A.Parameters) (η : B.Parameters)

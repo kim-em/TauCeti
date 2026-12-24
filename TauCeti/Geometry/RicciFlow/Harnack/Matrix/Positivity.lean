@@ -17,6 +17,8 @@ import TauCeti.LinearAlgebra.Matrix.PosSemidef
 import TauCeti.LinearAlgebra.Matrix.Trace.TransposeMul
 import TauCeti.LinearAlgebra.Matrix.Vec
 
+set_option doc.verso true
+
 /-!
 # The matrix of Hamilton's quadratic form
 
@@ -28,7 +30,7 @@ positive semidefiniteness. At a null direction both rows of a positive semidefin
 
 ## References
 
-* B. Chow et al., *The Ricci Flow: Techniques and Applications, Part II*, §15.
+* B. Chow et al., _The Ricci Flow: Techniques and Applications, Part II_, §15.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/
@@ -403,8 +405,8 @@ lemma hamiltonBlock_rows_eq_zero_of_quadratic_eq_zero
     simpa only [z, Matrix.mulVec, dotProduct, Fintype.sum_prod_type, Sum.elim_inl,
       Sum.elim_inr, Matrix.of_apply, Function.comp_def, Pi.add_apply, Pi.zero_apply] using h
 
-/-- For a null direction `(U, W)` of a positive semidefinite Hamilton block, the contractions
-`∑ a, ∑ b, M a b * W a * W b` and `∑ a, ∑ b, ∑ c, P a b c * U a b * W c` sum to zero. -/
+/-- For a null direction $`(U, W)` of a positive semidefinite Hamilton block, the contractions
+{lean}`∑ a, ∑ b, M a b * W a * W b` and {lean}`∑ a, ∑ b, ∑ c, P a b c * U a b * W c` sum to zero. -/
 lemma hamiltonBlock_vector_contraction_eq_zero_of_quadratic_eq_zero
     (R : I → I → I → I → ℝ) (P : I → I → I → ℝ)
     (M U : I → I → ℝ) (W : I → ℝ)

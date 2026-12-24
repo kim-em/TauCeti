@@ -9,56 +9,66 @@ public import TauCeti.Geometry.RealAlgebraic.Stack.Sectors
 import TauCeti.Analysis.Analytic.Submanifold.Dimension
 import TauCeti.Order.Fin.Basic
 import TauCeti.Topology.Constructions.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Boundary closures and frontier condition for stacks
 
-Let `C` and `B` be subsets of `ℝⁿ` with `B ⊆ closure C`, carrying strictly ordered stacks
-`θ : Fin k → C → ℝ` and `η : Fin m → B → ℝ`. Suppose each section `θ i` converges along `C` at
-every point of `B` to a section `η (σ i)` of the boundary stack. Then:
+Let $`C` and $`B` be subsets of $`\mathbb{R}^n` with $`B \subseteq \operatorname{closure}(C)`,
+carrying strictly ordered stacks $`\theta : \operatorname{Fin}(k) \to C \to \mathbb{R}` and
+$`\eta : \operatorname{Fin}(m) \to B \to \mathbb{R}`. Suppose each section $`\theta i` converges
+along $`C` at every point of $`B` to a section $`\eta(\sigma(i))` of the boundary stack. Then:
 
-* the closure of the `i`-th ambient section over `C`, intersected with the cylinder over `B`, is
-  exact: it equals the `(σ i)`-th ambient section over `B`;
-* the closure of the `j`-th ambient sector over `C`, intersected with the cylinder over `B`, is
-  cut out by the weak inequalities `η (σ i) x ≤ t` for `i < j` and `t ≤ η (σ i) x` for `j ≤ i`,
-  and decomposes into an explicit union of sections and sectors of `stackCells B η`. Both root
-  coalescence (`σ i = σ (i + 1)`, collapsing a bounded sector to a single boundary section) and
-  additional boundary roots (`σ` non-surjective, splitting a sector closure across several
+* the closure of the $`i`-th ambient section over $`C`, intersected with the cylinder over $`B`, is
+  exact: it equals the $`(\sigma i)`-th ambient section over $`B`;
+* the closure of the $`j`-th ambient sector over $`C`, intersected with the cylinder over $`B`, is
+  cut out by the weak inequalities $`\eta(\sigma(i), x) \le t` for $`i < j` and
+  $`t \le \eta(\sigma(i), x)` for $`j \le i`, and decomposes into an explicit union of sections and
+  sectors of $`\operatorname{stackCells}(B, \eta)`. Both root coalescence
+  ($`\sigma i = \sigma (i + 1)`, collapsing a bounded sector to a single boundary section) and
+  additional boundary roots ($`\sigma` non-surjective, splitting a sector closure across several
   boundary cells) are handled uniformly;
-* every cell `E' ∈ stackCells B η` meeting `closure E` for `E ∈ stackCells C θ` is contained in
-  `closure E`, and when `B` and `C` are analytic submanifolds with `dim B < dim C` and analytic
-  sections (or `B = C` with `E' ≠ E`), `dim E' < dim E`.
+* every cell $`E' \in \operatorname{stackCells}(B, \eta)` meeting $`\operatorname{closure}(E)` for
+  $`E \in \operatorname{stackCells}(C, \theta)` is contained in $`\operatorname{closure}(E)`, and
+  when $`B` and $`C` are analytic submanifolds with $`\dim B < \dim C` and analytic sections (or
+  $`B = C` with $`E' \ne E`), $`\dim E' < \dim E`.
 
-See `TauCeti.Geometry.RealAlgebraic.Stack.Frontier.Lifting` for the lifting of preconnected
-approach regions, root matching for polynomial delineations, and inductive partition lifting.
+See {module -checked}`TauCeti.Geometry.RealAlgebraic.Stack.Frontier.Lifting` for the lifting of
+preconnected approach regions, root matching for polynomial delineations, and inductive partition
+lifting.
 
 ## Main declarations
 
-* `TauCeti.tail_mem_closure_of_mem_closure_stackCells`: base-closure projection of stack cells.
-* `TauCeti.closure_image_cylinder_sectionSet_inter_eq`,
-  `TauCeti.eq_image_cylinder_sectionSet_of_nonempty_inter_closure`,
-  `TauCeti.mem_closure_image_cylinder_sectorSet_iff`,
-  `TauCeti.closure_image_cylinder_sectorSet_inter_eq`,
-  `TauCeti.mem_closure_image_cylinder_sectorSet_iff_of_mem_image_cylinder_sectionSet`,
-  `TauCeti.mem_closure_image_cylinder_sectorSet_iff_of_mem_image_cylinder_sectorSet`,
-  `TauCeti.closure_image_cylinder_sectorSet_inter_eq_union`: exact trace of section and sector
-  closures over `B ⊆ closure C`.
-* `TauCeti.subset_closure_of_mem_stackCells_of_nonempty_inter`,
-  `TauCeti.subset_closure_of_mem_stackCells_self_of_nonempty_inter`: first part of the frontier
-  condition (`E' ∩ closure E ≠ ∅ → E' ⊆ closure E`).
-* `TauCeti.image_cylinder_sectionSet_subset_closure_image_cylinder_sectorSet_iff`,
-  `TauCeti.image_cylinder_sectorSet_subset_closure_image_cylinder_sectorSet_iff`,
-  `exists_eq_image_cylinder_sectionSet_and_eq_image_cylinder_sectorSet_of_subset_closure_of_ne`:
+* {forward}`TauCeti.tail_mem_closure_of_mem_closure_stackCells`: base-closure projection of stack
+  cells.
+* {forward}`TauCeti.closure_image_cylinder_sectionSet_inter_eq`,
+  {forward}`TauCeti.eq_image_cylinder_sectionSet_of_nonempty_inter_closure`,
+  {forward}`TauCeti.mem_closure_image_cylinder_sectorSet_iff`,
+  {forward}`TauCeti.closure_image_cylinder_sectorSet_inter_eq`,
+  {forward}`TauCeti.mem_closure_image_cylinder_sectorSet_iff_of_mem_image_cylinder_sectionSet`,
+  {forward}`TauCeti.mem_closure_image_cylinder_sectorSet_iff_of_mem_image_cylinder_sectorSet`,
+  {forward}`TauCeti.closure_image_cylinder_sectorSet_inter_eq_union`: exact trace of section and
+  sector closures over $`B \subseteq \operatorname{closure}(C)`.
+* {forward}`TauCeti.subset_closure_of_mem_stackCells_of_nonempty_inter`,
+  {forward}`TauCeti.subset_closure_of_mem_stackCells_self_of_nonempty_inter`: first part of the
+  frontier condition
+  ($`E' \cap \operatorname{closure}(E) \ne \emptyset \to E' \subseteq \operatorname{closure}(E)`).
+* {forward}`TauCeti.image_cylinder_sectionSet_subset_closure_image_cylinder_sectorSet_iff`,
+  {forward}`TauCeti.image_cylinder_sectorSet_subset_closure_image_cylinder_sectorSet_iff`,
+  {forward (full := TauCeti.exists_eq_image_cylinder_sectionSet_and_eq_image_cylinder_sectorSet_of_subset_closure_of_ne)}`exists_eq_image_cylinder_sectionSet_and_eq_image_cylinder_sectorSet_of_subset_closure_of_ne`:
   same-base closure incidence characterization between sections and sectors.
-* `TauCeti.dim_lt_of_mem_stackCells_of_subset_closure`,
-  `TauCeti.dim_lt_of_mem_stackCells_self_of_subset_closure`: second part of the frontier
-  condition (`E' ⊆ closure E, E' ≠ E → dim E' < dim E`) for analytic submanifold cells.
+* {forward}`TauCeti.dim_lt_of_mem_stackCells_of_subset_closure`,
+  {forward}`TauCeti.dim_lt_of_mem_stackCells_self_of_subset_closure`: second part of the frontier
+  condition ($`E' \subseteq \operatorname{closure}(E), E' \ne E \to \dim E' < \dim E`) for analytic
+  submanifold cells.
 
 ## References
 
-* J. Bochnak, M. Coste, and M.-F. Roy, *Real Algebraic Geometry*, Springer, 1998, Sections 2.3
+* J. Bochnak, M. Coste, and M.-F. Roy, _Real Algebraic Geometry_, Springer, 1998, Sections 2.3
   and 9.1–9.2.
-* S. Łojasiewicz, *Triangulation of semi-analytic sets*, Annali della Scuola Normale Superiore
+* S. Łojasiewicz, _Triangulation of semi-analytic sets_, Annali della Scuola Normale Superiore
   di Pisa (3) 18 (1964), 449–474, §1.
 -/
 
@@ -79,8 +89,8 @@ section Topological
 variable {α : Type*} [TopologicalSpace α] {C B : Set (Fin n → α)}
   {θ : Fin k → C → α} {η : Fin m → B → α} {σ : Fin k → Fin m}
 
-/-- If a point `v` lies in the closure of a cell of a stack over `C`, its base projection
-`Fin.tail v` lies in `closure C`. -/
+/-- If a point {lean}`v` lies in the closure of a cell of a stack over {lean}`C`, its base
+projection {lean}`Fin.tail v` lies in {lean}`closure C`. -/
 theorem tail_mem_closure_of_mem_closure_stackCells [LinearOrder α]
     {E : Set (Fin (n + 1) → α)} (hE : E ∈ stackCells C θ)
     {v : Fin (n + 1) → α} (hv : v ∈ closure E) :
@@ -91,8 +101,8 @@ theorem tail_mem_closure_of_mem_closure_stackCells [LinearOrder α]
     exact tail_mem_of_mem_stackCells hE hw
   exact closure_mono hsub (image_closure_subset_closure_image htail (mem_image_of_mem Fin.tail hv))
 
-/-- The closure of the `i`-th ambient section over `C`, intersected with the cylinder over
-`B ⊆ closure C`, is exactly the `(σ i)`-th ambient section over `B`. -/
+/-- The closure of the {lean}`i`-th ambient section over {lean}`C`, intersected with the cylinder
+over {lean}`B ⊆ closure C`, is exactly the {lean}`(σ i)`-th ambient section over {lean}`B`. -/
 theorem closure_image_cylinder_sectionSet_inter_eq [T2Space α] (hBC : B ⊆ closure C)
     (hlim : ∀ i (x : B), Tendsto (θ i) (comap Subtype.val (𝓝 x.val)) (𝓝 (η (σ i) x)))
     (i : Fin k) :
@@ -131,8 +141,9 @@ theorem closure_image_cylinder_sectionSet_inter_eq [T2Space α] (hBC : B ⊆ clo
     rw [← hrange]
     exact mem_closure_of_tendsto hq_lim (Eventually.of_forall fun y ↦ mem_range_self y)
 
-/-- Any boundary stack cell `E' ∈ stackCells B η` meeting the closure of the `i`-th ambient
-section over `C` must equal the matched `(σ i)`-th boundary section over `B`. -/
+/-- Any boundary stack cell {lean}`E' ∈ stackCells B η` meeting the closure of the {lean}`i`-th
+ambient section over {lean}`C` must equal the matched {lean}`(σ i)`-th boundary section over
+{lean}`B`. -/
 theorem eq_image_cylinder_sectionSet_of_nonempty_inter_closure [LinearOrder α] [T2Space α]
     (hBC : B ⊆ closure C) (hη : ∀ x : B, Injective fun l ↦ η l x)
     (hlim : ∀ i (x : B), Tendsto (θ i) (comap Subtype.val (𝓝 x.val)) (𝓝 (η (σ i) x)))
@@ -271,9 +282,10 @@ private lemma mem_closure_image_cylinder_sectorSet_of_le {L : Fin k → ℝ}
           (hlow i₀.castSucc Fin.castSucc_lt_succ) (hhigh i₀.succ le_rfl)
           (hlim i₀.castSucc) (hlim i₀.succ)
 
-/-- When every section `θ i` converges along `C` at `Fin.tail v` to `L i`, the point `v` belongs
-to the closure of the `j`-th ambient sector over `C` if and only if `Fin.tail v ∈ closure C` and
-`v 0` lies weakly above `L i` for `i < j` and weakly below `L i` for `j ≤ i`. -/
+/-- When every section $`\theta i` converges along {lean}`C` at {lean}`Fin.tail v` to $`L(i)`, the
+point {lean}`v` belongs to the closure of the {lean}`j`-th ambient sector over {lean}`C` if and only
+if {lean}`Fin.tail v ∈ closure C` and {lean}`v 0` lies weakly above $`L(i)` for $`i < j` and weakly
+below $`L(i)` for $`j \le i`. -/
 theorem mem_closure_image_cylinder_sectorSet_iff {L : Fin k → ℝ}
     (hθ : ∀ y : C, StrictMono fun i ↦ θ i y) {j : Fin (k + 1)} {v : Fin (n + 1) → ℝ}
     (hlim : ∀ i, Tendsto (θ i) (comap Subtype.val (𝓝 (Fin.tail v))) (𝓝 (L i))) :
@@ -310,9 +322,9 @@ theorem mem_closure_image_cylinder_sectorSet_iff {L : Fin k → ℝ}
   · rintro ⟨hx_cl, hlow, hhigh⟩
     exact mem_closure_image_cylinder_sectorSet_of_le hθ hx_cl hlim hlow hhigh
 
-/-- The closure of the `j`-th ambient sector over `C`, intersected with the cylinder over
-`B ⊆ closure C`, consists of the points over `B` lying weakly above `η (σ i)` for `i < j` and
-weakly below `η (σ i)` for `j ≤ i`. -/
+/-- The closure of the {lean}`j`-th ambient sector over {lean}`C`, intersected with the cylinder
+over {lean}`B ⊆ closure C`, consists of the points over {lean}`B` lying weakly above
+$`\eta(\sigma(i))` for $`i < j` and weakly below $`\eta(\sigma(i))` for $`j \le i`. -/
 theorem closure_image_cylinder_sectorSet_inter_eq (hBC : B ⊆ closure C)
     (hθ : ∀ y : C, StrictMono fun i ↦ θ i y)
     (hlim : ∀ i (x : B), Tendsto (θ i) (comap Subtype.val (𝓝 x.val)) (𝓝 (η (σ i) x)))
@@ -328,9 +340,10 @@ theorem closure_image_cylinder_sectorSet_inter_eq (hBC : B ⊆ closure C)
     fun ⟨hx, h⟩ ↦ ⟨(mem_closure_image_cylinder_sectorSet_iff hθ
       fun i ↦ hlim i ⟨Fin.tail v, hx⟩).mpr ⟨hBC hx, h⟩, hx⟩⟩
 
-/-- A point on the `l`-th ambient boundary section over `B` belongs to the closure of the `j`-th
-ambient sector over `C` if and only if the index `l` lies weakly between `σ i` for `i < j` and
-`σ i` for `j ≤ i`, a condition independent of the base point in `B`. -/
+/-- A point on the {lean}`l`-th ambient boundary section over {lean}`B` belongs to the closure of
+the {lean}`j`-th ambient sector over {lean}`C` if and only if the index {lean}`l` lies weakly
+between $`\sigma i` for $`i < j` and $`\sigma i` for $`j \le i`, a condition independent of the base
+point in {lean}`B`. -/
 theorem mem_closure_image_cylinder_sectorSet_iff_of_mem_image_cylinder_sectionSet
     (hBC : B ⊆ closure C) (hθ : ∀ y : C, StrictMono fun i ↦ θ i y)
     (hη : ∀ x : B, StrictMono fun l ↦ η l x)
@@ -345,9 +358,10 @@ theorem mem_closure_image_cylinder_sectorSet_iff_of_mem_image_cylinder_sectionSe
   rw [mem_closure_image_cylinder_sectorSet_iff hθ fun i ↦ hlim i ⟨Fin.tail v, hxB⟩]
   simp only [hBC hxB, true_and, ← hvl, (hη ⟨Fin.tail v, hxB⟩).le_iff_le]
 
-/-- A point in the `r`-th ambient boundary sector over `B` belongs to the closure of the `j`-th
-ambient sector over `C` if and only if `(σ i).castSucc < r` for `i < j` and `r ≤ (σ i).castSucc`
-for `j ≤ i`, a condition independent of the point in the boundary sector. -/
+/-- A point in the {lean}`r`-th ambient boundary sector over {lean}`B` belongs to the closure of the
+{lean}`j`-th ambient sector over {lean}`C` if and only if $`\operatorname{castSucc}(\sigma(i)) < r`
+for $`i < j` and $`r \le \operatorname{castSucc}(\sigma(i))` for $`j \le i`, a condition independent
+of the point in the boundary sector. -/
 theorem mem_closure_image_cylinder_sectorSet_iff_of_mem_image_cylinder_sectorSet
     (hBC : B ⊆ closure C) (hθ : ∀ y : C, StrictMono fun i ↦ θ i y)
     (hlim : ∀ i (x : B), Tendsto (θ i) (comap Subtype.val (𝓝 x.val)) (𝓝 (η (σ i) x)))
@@ -366,9 +380,9 @@ theorem mem_closure_image_cylinder_sectorSet_iff_of_mem_image_cylinder_sectorSet
   · exact ⟨fun hle ↦ not_lt.mp fun hlt ↦ (hvr.1 (σ i) hlt).not_ge hle,
       fun hge ↦ (hvr.2 (σ i) hge).le⟩
 
-/-- Over `B ⊆ closure C`, the closure of a sector of `stackCells C θ` is the explicit union of
-those boundary sections and boundary sectors of `stackCells B η` whose indices lie between the
-matched boundary indices of the lower and upper bounding sections of the sector. -/
+/-- Over {lean}`B ⊆ closure C`, the closure of a sector of {lean}`stackCells C θ` is the explicit
+union of those boundary sections and boundary sectors of {lean}`stackCells B η` whose indices lie
+between the matched boundary indices of the lower and upper bounding sections of the sector. -/
 theorem closure_image_cylinder_sectorSet_inter_eq_union (hBC : B ⊆ closure C)
     (hθ : ∀ y : C, StrictMono fun i ↦ θ i y) (hη : ∀ x : B, StrictMono fun l ↦ η l x)
     (hlim : ∀ i (x : B), Tendsto (θ i) (comap Subtype.val (𝓝 x.val)) (𝓝 (η (σ i) x)))
@@ -411,9 +425,9 @@ section FrontierCondition
 variable {n k m : ℕ} {C B : Set (Fin n → ℝ)}
   {θ : Fin k → C → ℝ} {η : Fin m → B → ℝ} {σ : Fin k → Fin m}
 
-/-- **Frontier condition, part 1 (across strata).** Under section boundary matching from `C` to
-`B ⊆ closure C`, any cell `E' ∈ stackCells B η` meeting `closure E` for `E ∈ stackCells C θ` is
-contained in `closure E`. -/
+/-- *Frontier condition, part 1 (across strata).* Under section boundary matching from {lean}`C` to
+{lean}`B ⊆ closure C`, any cell {lean}`E' ∈ stackCells B η` meeting {lean}`closure E` for
+{lean}`E ∈ stackCells C θ` is contained in {lean}`closure E`. -/
 theorem subset_closure_of_mem_stackCells_of_nonempty_inter (hBC : B ⊆ closure C)
     (hθ : ∀ y : C, StrictMono fun i ↦ θ i y) (hη : ∀ x : B, StrictMono fun l ↦ η l x)
     (hlim : ∀ i (x : B), Tendsto (θ i) (comap Subtype.val (𝓝 x.val)) (𝓝 (η (σ i) x)))
@@ -434,9 +448,9 @@ theorem subset_closure_of_mem_stackCells_of_nonempty_inter (hBC : B ⊆ closure 
       exact fun w hw ↦ (mem_closure_image_cylinder_sectorSet_iff_of_mem_image_cylinder_sectorSet
         hBC hθ hlim hw).mpr hr
 
-/-- **Frontier condition, part 1 (same base).** Over a single base `C`, any cell `E'` of a
-continuous strictly ordered stack meeting `closure E` for another cell `E` of the same stack is
-contained in `closure E`. -/
+/-- *Frontier condition, part 1 (same base).* Over a single base {lean}`C`, any cell {lean}`E'` of a
+continuous strictly ordered stack meeting {lean}`closure E` for another cell {lean}`E` of the same
+stack is contained in {lean}`closure E`. -/
 theorem subset_closure_of_mem_stackCells_self_of_nonempty_inter
     (hc : ∀ i, Continuous (θ i)) (hθ : ∀ y : C, StrictMono fun i ↦ θ i y)
     {E E' : Set (Fin (n + 1) → ℝ)} (hE : E ∈ stackCells C θ) (hE' : E' ∈ stackCells C θ)
@@ -444,9 +458,9 @@ theorem subset_closure_of_mem_stackCells_self_of_nonempty_inter
   subset_closure_of_mem_stackCells_of_nonempty_inter (σ := id) subset_closure hθ hθ
     (fun i ↦ (hc i).tendsto_comap_val) hE hE' hne
 
-/-- Over a nonempty base `C`, the `i`-th ambient section of a continuous strictly ordered stack lies
-in the closure of the `j`-th ambient sector if and only if it is the lower (`i.succ = j`) or upper
-(`i.castSucc = j`) bounding section of that sector. -/
+/-- Over a nonempty base {lean}`C`, the {lean}`i`-th ambient section of a continuous strictly
+ordered stack lies in the closure of the {lean}`j`-th ambient sector if and only if it is the lower
+({lean}`i.succ = j`) or upper ({lean}`i.castSucc = j`) bounding section of that sector. -/
 theorem image_cylinder_sectionSet_subset_closure_image_cylinder_sectorSet_iff (hC : C.Nonempty)
     (hc : ∀ i, Continuous (θ i)) (hθ : ∀ y : C, StrictMono fun i ↦ θ i y)
     {i : Fin k} {j : Fin (k + 1)} :
@@ -462,8 +476,8 @@ theorem image_cylinder_sectionSet_subset_closure_image_cylinder_sectorSet_iff (h
       (mem_closure_image_cylinder_sectorSet_iff_of_mem_image_cylinder_sectionSet (σ := id)
         subset_closure hθ hθ (fun i' ↦ (hc i').tendsto_comap_val) hw).mpr h⟩
 
-/-- Over a nonempty base `C`, one ambient sector of a continuous strictly ordered stack lies in the
-closure of another if and only if the two sectors are equal. -/
+/-- Over a nonempty base {lean}`C`, one ambient sector of a continuous strictly ordered stack lies
+in the closure of another if and only if the two sectors are equal. -/
 theorem image_cylinder_sectorSet_subset_closure_image_cylinder_sectorSet_iff (hC : C.Nonempty)
     (hc : ∀ i, Continuous (θ i)) (hθ : ∀ y : C, StrictMono fun i ↦ θ i y)
     {r j : Fin (k + 1)} :
@@ -475,9 +489,9 @@ theorem image_cylinder_sectorSet_subset_closure_image_cylinder_sectorSet_iff (hC
         subset_closure hθ (fun i' ↦ (hc i').tendsto_comap_val) hv).mp (hsub hv)),
     by rintro rfl; exact subset_closure⟩
 
-/-- Over a nonempty base `C`, if two distinct cells `E' ≠ E` of a continuous strictly ordered
-stack satisfy `E' ⊆ closure E`, then `E` is a sector and `E'` is either its lower or its upper
-bounding section. -/
+/-- Over a nonempty base {lean}`C`, if two distinct cells $`E' \ne E` of a continuous strictly
+ordered stack satisfy {lean}`E' ⊆ closure E`, then {lean}`E` is a sector and {lean}`E'` is either
+its lower or its upper bounding section. -/
 theorem exists_eq_image_cylinder_sectionSet_and_eq_image_cylinder_sectorSet_of_subset_closure_of_ne
     (hC : C.Nonempty) (hc : ∀ i, Continuous (θ i)) (hθ : ∀ y : C, StrictMono fun i ↦ θ i y)
     {E E' : Set (Fin (n + 1) → ℝ)} (hE : E ∈ stackCells C θ) (hE' : E' ∈ stackCells C θ)
@@ -505,10 +519,11 @@ private lemma continuous_of_exists_analyticOnSubmanifold {d : ℕ} {S : Set (Fin
   obtain ⟨r, hr, har⟩ := hf
   exact (continuousOn_iff_continuous_domRestrict.mp har.continuousOn).congr hr
 
-/-- **Frontier condition, part 2 (across lower-dimensional strata).** Let `C` and `B` be analytic
-submanifolds with `B ⊆ closure C` and `dB < dC`, carrying strictly ordered stacks whose sections
-are analytic on their bases and match along `B`. If `E ∈ stackCells C θ` and
-`E' ∈ stackCells B η` satisfy `E' ⊆ closure E`, then `dim E' < dim E`. -/
+/-- *Frontier condition, part 2 (across lower-dimensional strata).* Let {lean}`C` and {lean}`B` be
+analytic submanifolds with {lean}`B ⊆ closure C` and {lean}`dB < dC`, carrying strictly ordered
+stacks whose sections are analytic on their bases and match along {lean}`B`. If
+{lean}`E ∈ stackCells C θ` and {lean}`E' ∈ stackCells B η` satisfy {lean}`E' ⊆ closure E`, then
+$`\dim E' < \dim E`. -/
 theorem dim_lt_of_mem_stackCells_of_subset_closure {dC dB e e' : ℕ}
     (hC : IsAnalyticSubmanifold dC C) (hB : IsAnalyticSubmanifold dB B)
     (hBC : B ⊆ closure C) (hd : dB < dC)
@@ -542,9 +557,9 @@ theorem dim_lt_of_mem_stackCells_of_subset_closure {dC dB e e' : ℕ}
       hE_sub.dim_eq (isAnalyticSubmanifold_image_cylinder_sectorSet hC hcC hθ j)
     rcases he' with rfl | rfl <;> omega
 
-/-- **Frontier condition, part 2 (same base).** Over an analytic submanifold `C`, if two distinct
-cells `E' ≠ E` of an analytic-section stack satisfy `E' ⊆ closure E`, then `dim E' < dim E`
-(`dim E' = dC < dC + 1 = dim E`). -/
+/-- *Frontier condition, part 2 (same base).* Over an analytic submanifold {lean}`C`, if two
+distinct cells $`E' \ne E` of an analytic-section stack satisfy {lean}`E' ⊆ closure E`, then
+$`\dim E' < \dim E` ($`\dim E' = dC < dC + 1 = \dim E`). -/
 theorem dim_lt_of_mem_stackCells_self_of_subset_closure {dC e e' : ℕ}
     (hC : IsAnalyticSubmanifold dC C)
     (haC : ∀ i, ∃ r, (∀ y : C, r y = θ i y) ∧ AnalyticOnSubmanifold dC r C)

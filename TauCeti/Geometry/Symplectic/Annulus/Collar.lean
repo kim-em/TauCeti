@@ -14,64 +14,71 @@ import TauCeti.Analysis.Calculus.InverseFunctionTheorem
 import TauCeti.Analysis.Calculus.InverseFunctionTheorem.DomRestrict
 import TauCeti.Analysis.Calculus.PeriodicDeriv
 import TauCeti.Topology.MetricSpace.Thickening
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Collars of diffeomorphisms of the closed strip
 
-A smooth diffeomorphism `f` of the closed annulus `(ℝ / ℤ) × [0, 1]` lifts to a map of the closed
-strip `ℝ × [0, 1]` commuting with the deck translation `(x, y) ↦ (x + 1, y)`. Such a lift is only
-defined, and only smooth, on the closed strip, while the inverse function theorem, flows and the
-predicate `TauCeti.IsPoincareBirkhoffLift` work with diffeomorphisms between open subsets of the
-plane. This file extends the lift across the two boundary lines to an open collar.
+A smooth diffeomorphism $`f` of the closed annulus $`(\mathbb{R} / \mathbb{Z}) \times [0, 1]` lifts
+to a map of the closed strip $`\mathbb{R} \times [0, 1]` commuting with the deck translation
+$`(x, y) \mapsto (x + 1, y)`. Such a lift is only defined, and only smooth, on the closed strip,
+while the inverse function theorem, flows and the predicate {name}`TauCeti.IsPoincareBirkhoffLift`
+work with diffeomorphisms between open subsets of the plane. This file extends the lift across the
+two boundary lines to an open collar.
 
-Let `f, g : ℝ × ℝ → ℝ × ℝ` map the closed strip `S = ℝ × [0, 1]` into itself and be mutually
-inverse there, with `f` of class `Cⁿ` (`n ≥ 1`) and `g` differentiable on `S`, and let `f` commute
-with the deck translation on `S`. Then there are `ε > 0` and an open partial homeomorphism `F` of
-the plane with source the open band `ℝ × (-ε, 1 + ε)`, which agrees with `f` on `S`, whose inverse
-agrees with `g` on `S`, which is `Cⁿ` with `Cⁿ` inverse, and which commutes with the deck
-translation on its whole source
-(`TauCeti.exists_openPartialHomeomorph_eqOn_univ_prod_Icc`).
+Let $`f, g : \mathbb{R} \times \mathbb{R} \to \mathbb{R} \times \mathbb{R}` map the closed strip
+$`S = \mathbb{R} \times [0, 1]` into itself and be mutually inverse there, with $`f` of class $`C^n`
+($`n \ge 1`) and $`g` differentiable on $`S`, and let $`f` commute with the deck translation on
+$`S`. Then there are $`\varepsilon > 0` and an open partial homeomorphism $`F` of the plane with
+source the open band $`\mathbb{R} \times (-\varepsilon, 1 + \varepsilon)`, which agrees with $`f` on
+$`S`, whose inverse agrees with $`g` on $`S`, which is $`C^n` with $`C^n` inverse, and which
+commutes with the deck translation on its whole source
+({forward}`TauCeti.exists_openPartialHomeomorph_eqOn_univ_prod_Icc`).
 
 The construction has three steps.
 
-* *Extension.* The displacement `f - id` has period one in `x` on `S`, so it extends to a `Cⁿ`
-  map on the plane of period one in `x` everywhere
-  (`TauCeti.exists_contDiff_periodic_eqOn_univ_prod_Icc`: Seeley's extension, then periodizing in
-  `x`). So the extension `Φ = id + u` of `f` commutes with the deck translation on the whole
-  plane (`TauCeti.exists_contDiff_add_eqOn_univ_prod_Icc`).
-* *Invertible differential.* Differentiating `g ∘ f = id` and `f ∘ g = id` within `S`, which has
-  unique derivatives (`HasFDerivWithinAt.isInvertible_of_invOn`), shows that the differential of
-  `Φ` is invertible at every point of `S`. Invertibility is an open condition, so it holds on a
-  thickening of the compact square `[0, 1] × [0, 1]`, and by periodicity on a band
-  `ℝ × (-ε, 1 + ε)`.
-* *Injectivity.* By the inverse function theorem `Φ` is injective near each point of `S`, and it is
-  injective on `S`; so it is injective on an open neighbourhood of a compact rectangle
-  `[-R, R] × [0, 1]` (`Set.InjOn.exists_isOpen_superset`), hence on a thickening of it. Two points
-  of a thin band with the same image, translated by the same integer so that the first one lies in
-  `[0, 1] × [-1, 2]`, lie in that thickening, because `Φ` moves points a bounded distance. So `Φ`
-  is injective on a band `ℝ × (-ε, 1 + ε)`. There `Φ` is an injective local diffeomorphism, hence
-  an open partial homeomorphism with `Cⁿ` inverse.
+* _Extension._ The displacement $`f - \operatorname{id}` has period one in $`x` on $`S`, so it
+  extends to a $`C^n` map on the plane of period one in $`x` everywhere
+  ({name}`TauCeti.exists_contDiff_periodic_eqOn_univ_prod_Icc`: Seeley's extension, then periodizing
+  in $`x`). So the extension $`\Phi = id + u` of $`f` commutes with the deck translation on the
+  whole plane ({forward}`TauCeti.exists_contDiff_add_eqOn_univ_prod_Icc`).
+* _Invertible differential._ Differentiating $`g \circ f = id` and $`f \circ g = id` within $`S`,
+  which has unique derivatives ({name}`HasFDerivWithinAt.isInvertible_of_invOn`), shows that the
+  differential of $`\Phi` is invertible at every point of $`S`. Invertibility is an open condition,
+  so it holds on a thickening of the compact square $`[0, 1] \times [0, 1]`, and by periodicity on a
+  band $`\mathbb{R} \times (-\varepsilon, 1 + \varepsilon)`.
+* _Injectivity._ By the inverse function theorem $`\Phi` is injective near each point of $`S`, and
+  it is injective on $`S`; so it is injective on an open neighbourhood of a compact rectangle
+  $`[-R, R] \times [0, 1]` ({name}`Set.InjOn.exists_isOpen_superset`), hence on a thickening of it.
+  Two points of a thin band with the same image, translated by the same integer so that the first
+  one lies in $`[0, 1] \times [-1, 2]`, lie in that thickening, because $`\Phi` moves points a
+  bounded distance. So $`\Phi` is injective on a band
+  $`\mathbb{R} \times (-\varepsilon, 1 + \varepsilon)`. There $`\Phi` is an injective local
+  diffeomorphism, hence an open partial homeomorphism with $`C^n` inverse.
 
-For a diffeomorphism of the closed strip preserving a smooth positive density `ρ dx ∧ dy`,
+For a diffeomorphism of the closed strip preserving a smooth positive density $`\rho dx \land dy`,
 preserving both boundary lines and twisting them in opposite directions, the collar extension is a
-Poincaré–Birkhoff lift for `ρ` (`TauCeti.exists_isPoincareBirkhoffLift_eqOn_univ_prod_Icc`), the
-hypothesis on which the strict annulus fixed-point theorem is to be stated.
+Poincaré–Birkhoff lift for $`\rho`
+({forward}`TauCeti.exists_isPoincareBirkhoffLift_eqOn_univ_prod_Icc`), the hypothesis on which the
+strict annulus fixed-point theorem is to be stated.
 
 ## Main results
 
-* `TauCeti.exists_contDiff_add_eqOn_univ_prod_Icc`: a map smooth on the strip and commuting with
-  the deck translation there extends to a smooth map of the plane commuting with every deck
+* {forward}`TauCeti.exists_contDiff_add_eqOn_univ_prod_Icc`: a map smooth on the strip and commuting
+  with the deck translation there extends to a smooth map of the plane commuting with every deck
   translation.
-* `TauCeti.exists_openPartialHomeomorph_eqOn_univ_prod_Icc`: the collar extension of a
+* {forward}`TauCeti.exists_openPartialHomeomorph_eqOn_univ_prod_Icc`: the collar extension of a
   diffeomorphism of the closed strip commuting with the deck translation.
-* `TauCeti.exists_isPoincareBirkhoffLift_eqOn_univ_prod_Icc`: the collar extension of a twist map
-  of the closed strip preserving `ρ dx ∧ dy` is a Poincaré–Birkhoff lift.
+* {forward}`TauCeti.exists_isPoincareBirkhoffLift_eqOn_univ_prod_Icc`: the collar extension of a
+  twist map of the closed strip preserving $`\rho dx \land dy` is a Poincaré–Birkhoff lift.
 
 ## References
 
 * C. Conley and E. Zehnder, *The Birkhoff–Lewis fixed point theorem and a conjecture of
   V. I. Arnold*, Invent. Math. 73 (1983), 33–49.
-* R. T. Seeley, *Extension of `C^∞` functions defined in a half space*,
+* R. T. Seeley, _Extension of $`C^{\infty}` functions defined in a half space_,
   Proc. Amer. Math. Soc. 15 (1964), 625–626.
 -/
 
@@ -86,22 +93,23 @@ namespace TauCeti
 
 /-! ### Bands around the strip -/
 
-/-- The bands `(-ε, 1 + ε)` around `[0, 1]` grow with `ε`. -/
+/-- The bands $`(-\varepsilon, 1 + \varepsilon)` around $`[0, 1]` grow with {lean}`ε`. -/
 private theorem Ioo_neg_subset_Ioo_neg {ε ε' : ℝ} (h : ε ≤ ε') :
     Ioo (-ε) (1 + ε) ⊆ Ioo (-ε') (1 + ε') :=
   Ioo_subset_Ioo (neg_le_neg h) (add_le_add_right h 1)
 
-/-- The band `(-ε, 1 + ε)` contains `[0, 1]` for `ε > 0`. -/
+/-- The band $`(-\varepsilon, 1 + \varepsilon)` contains $`[0, 1]` for $`\varepsilon > 0`. -/
 private theorem Icc_zero_one_subset_Ioo_neg {ε : ℝ} (hε : 0 < ε) :
     Icc (0 : ℝ) 1 ⊆ Ioo (-ε) (1 + ε) :=
   Icc_subset_Ioo (neg_lt_zero.2 hε) (lt_add_of_pos_right 1 hε)
 
-/-- The band `(-min ε 1, 1 + min ε 1)` lies in `[-1, 2]`. -/
+/-- The band {lean}`(-min ε 1, 1 + min ε 1)` lies in $`[-1, 2]`. -/
 private theorem Ioo_neg_min_one_subset_Icc (ε : ℝ) :
     Ioo (-min ε 1) (1 + min ε 1) ⊆ Icc (-1 : ℝ) 2 := fun _ hy ↦
   ⟨by linarith [hy.1, min_le_right ε 1], by linarith [hy.2, min_le_right ε 1]⟩
 
-/-- A point of `[a, b] × (-δ, 1 + δ)` lies in the `δ`-thickening of `[a, b] × [0, 1]`. -/
+/-- A point of $`[a, b] \times (-\delta, 1 + \delta)` lies in the {lean}`δ`-thickening of
+$`[a, b] \times [0, 1]`. -/
 private theorem mem_thickening_Icc_prod_Icc {a b δ : ℝ} (hδ : 0 < δ) {q : ℝ × ℝ}
     (hq₁ : q.1 ∈ Icc a b) (hq₂ : q.2 ∈ Ioo (-δ) (1 + δ)) :
     q ∈ Metric.thickening δ (Icc a b ×ˢ Icc (0 : ℝ) 1) := by
@@ -111,15 +119,17 @@ private theorem mem_thickening_Icc_prod_Icc {a b δ : ℝ} (hδ : 0 < δ) {q : �
   rw [Prod.dist_eq, dist_self]
   exact max_lt hδ hqz
 
-/-- Translating `p` by `-⌊p.1⌋` in `x` moves it into `[0, 1] × [-1, 2]` when `p.2 ∈ [-1, 2]`. -/
+/-- Translating {lean}`p` by {lean}`-⌊p.1⌋` in $`x` moves it into $`[0, 1] \times [-1, 2]` when
+{lean}`p.2 ∈ [-1, 2]`. -/
 private theorem add_neg_floor_mem {p : ℝ × ℝ} (hp : p.2 ∈ Icc (-1 : ℝ) 2) :
     p + (((-⌊p.1⌋ : ℤ) : ℝ), 0) ∈ Icc (0 : ℝ) 1 ×ˢ Icc (-1 : ℝ) 2 :=
   ⟨fst_add_neg_floor_mem p, by simpa using hp⟩
 
 /-! ### A periodic extension of a lift -/
 
-/-- A map `Cⁿ` on the strip `ℝ × [0, 1]` and commuting with the deck translation there agrees on
-the strip with `p ↦ p + u p` for a `Cⁿ` map `u` of period one in `x` on the whole plane. -/
+/-- A map $`C^n` on the strip $`\mathbb{R} \times [0, 1]` and commuting with the deck translation
+there agrees on the strip with $`p \mapsto p + u p` for a $`C^n` map $`u` of period one in $`x` on
+the whole plane. -/
 theorem exists_contDiff_add_eqOn_univ_prod_Icc {n : ℕ∞} {f : ℝ × ℝ → ℝ × ℝ}
     (hf : ContDiffOn ℝ n f (univ ×ˢ Icc 0 1))
     (hdeck : ∀ p ∈ univ ×ˢ Icc (0 : ℝ) 1, f (p + (1, 0)) = f p + (1, 0)) :
@@ -141,8 +151,8 @@ section Band
 
 variable {Φ : ℝ × ℝ → ℝ × ℝ}
 
-/-- If a `C¹` map commuting with the deck translation has invertible differential on the strip,
-it has invertible differential on a band `ℝ × (-ε, 1 + ε)`. -/
+/-- If a $`C^1` map commuting with the deck translation has invertible differential on the strip,
+it has invertible differential on a band $`\mathbb{R} \times (-\varepsilon, 1 + \varepsilon)`. -/
 private theorem exists_band_isInvertible_fderiv (hΦ : ContDiff ℝ 1 Φ)
     (hper : ∀ (p : ℝ × ℝ) (k : ℤ), Φ (p + ((k : ℝ), 0)) = Φ p + ((k : ℝ), 0))
     (hinv : ∀ p ∈ univ ×ˢ Icc (0 : ℝ) 1, (fderiv ℝ Φ p).IsInvertible) :
@@ -156,7 +166,7 @@ private theorem exists_band_isInvertible_fderiv (hΦ : ContDiff ℝ 1 Φ)
     hsub ⟨mem_univ _, by rwa [Real.thickening_Icc hδ zero_le_one, zero_sub]⟩⟩
 
 /-- A continuous map commuting with the deck translation moves the points of the band
-`ℝ × [-1, 2]` a bounded distance. -/
+$`\mathbb{R} \times [-1, 2]` a bounded distance. -/
 private theorem exists_norm_sub_le (hΦ : Continuous Φ)
     (hper : ∀ (p : ℝ × ℝ) (k : ℤ), Φ (p + ((k : ℝ), 0)) = Φ p + ((k : ℝ), 0)) :
     ∃ M, ∀ q : ℝ × ℝ, q.2 ∈ Icc (-1 : ℝ) 2 → ‖Φ q - q‖ ≤ M := by
@@ -166,8 +176,9 @@ private theorem exists_norm_sub_le (hΦ : Continuous Φ)
   have h := hM _ (add_neg_floor_mem hq)
   rwa [hper, add_sub_add_right_eq_sub] at h
 
-/-- If a `C¹` map commuting with the deck translation is injective on the strip and has invertible
-differential there, it is injective on a band `ℝ × (-ε, 1 + ε)`. -/
+/-- If a $`C^1` map commuting with the deck translation is injective on the strip and has invertible
+differential there, it is injective on a band $`\mathbb{R} \times (-\varepsilon, 1 + \varepsilon)`.
+-/
 private theorem exists_band_injOn (hΦ : ContDiff ℝ 1 Φ)
     (hper : ∀ (p : ℝ × ℝ) (k : ℤ), Φ (p + ((k : ℝ), 0)) = Φ p + ((k : ℝ), 0))
     (hinv : ∀ p ∈ univ ×ˢ Icc (0 : ℝ) 1, (fderiv ℝ Φ p).IsInvertible)
@@ -216,12 +227,13 @@ end Band
 
 /-! ### The collar extension -/
 
-/-- **Collar extension of a diffeomorphism of the closed strip.** Let `f` and `g` be mutually
-inverse maps of the closed strip `ℝ × [0, 1]` into itself, with `f` of class `Cⁿ`, `n ≥ 1`, and
-`g` differentiable on the strip, and let `f` commute with the deck translation
-`(x, y) ↦ (x + 1, y)` on the strip. Then for some `ε > 0`, `f` extends to an open partial
-homeomorphism `F` of the plane with source the band `ℝ × (-ε, 1 + ε)`, whose target contains the
-strip, which is `Cⁿ` with `Cⁿ` inverse, whose inverse extends `g`, and which commutes with the deck
+/-- *Collar extension of a diffeomorphism of the closed strip.* Let {lean}`f` and {lean}`g` be
+mutually inverse maps of the closed strip $`\mathbb{R} \times [0, 1]` into itself, with {lean}`f` of
+class $`C^n`, $`n \ge 1`, and {lean}`g` differentiable on the strip, and let {lean}`f` commute with
+the deck translation $`(x, y) \mapsto (x + 1, y)` on the strip. Then for some $`\varepsilon > 0`,
+{lean}`f` extends to an open partial homeomorphism $`F` of the plane with source the band
+$`\mathbb{R} \times (-\varepsilon, 1 + \varepsilon)`, whose target contains the strip, which is
+$`C^n` with $`C^n` inverse, whose inverse extends {lean}`g`, and which commutes with the deck
 translation on its source. -/
 theorem exists_openPartialHomeomorph_eqOn_univ_prod_Icc {n : ℕ∞} (hn : 1 ≤ n)
     {f g : ℝ × ℝ → ℝ × ℝ} (hf : ContDiffOn ℝ n f (univ ×ˢ Icc 0 1))
@@ -274,14 +286,14 @@ theorem exists_openPartialHomeomorph_eqOn_univ_prod_Icc {n : ℕ∞} (hn : 1 ≤
   · have h := F.left_inv (hFsource ▸ hSB (hgS hq))
     rwa [hFcoe, huf (hgS hq), hinv.2 hq] at h
 
-/-- **Closed-strip twist maps are Poincaré–Birkhoff lifts.** Let `f` and `g` be mutually inverse
-maps of the closed strip `ℝ × [0, 1]` into itself, with `f` smooth and `g` differentiable on the
-strip, such that `f` commutes with the deck translation on the strip, preserves the area form
-`ρ dx ∧ dy` of a smooth positive density `ρ` of period one in `x`, in the sense
-`ρ(f p) det Df_p = ρ(p)` for the derivative `Df_p` within the strip, and preserves both boundary
-lines, moving the lower one strictly to the left and the upper one strictly to the right. Then the
-collar extension of `f` is a Poincaré–Birkhoff lift for `ρ` which agrees with `f` on the strip
-and whose inverse agrees with `g` there. -/
+/-- *Closed-strip twist maps are Poincaré–Birkhoff lifts.* Let {lean}`f` and {lean}`g` be mutually
+inverse maps of the closed strip $`\mathbb{R} \times [0, 1]` into itself, with {lean}`f` smooth and
+{lean}`g` differentiable on the strip, such that {lean}`f` commutes with the deck translation on the
+strip, preserves the area form $`\rho dx \land dy` of a smooth positive density {lean}`ρ` of period
+one in $`x`, in the sense `ρ(f p) det Df_p = ρ(p)` for the derivative `Df_p` within the strip, and
+preserves both boundary lines, moving the lower one strictly to the left and the upper one strictly
+to the right. Then the collar extension of {lean}`f` is a Poincaré–Birkhoff lift for {lean}`ρ` which
+agrees with {lean}`f` on the strip and whose inverse agrees with {lean}`g` there. -/
 theorem exists_isPoincareBirkhoffLift_eqOn_univ_prod_Icc {ρ : ℝ × ℝ → ℝ}
     (hρ : ContDiffOn ℝ ∞ ρ (univ ×ˢ Icc 0 1)) (hρpos : ∀ x, ∀ y ∈ Icc (0 : ℝ) 1, 0 < ρ (x, y))
     (hρper : ∀ x, ∀ y ∈ Icc (0 : ℝ) 1, ρ (x + 1, y) = ρ (x, y))

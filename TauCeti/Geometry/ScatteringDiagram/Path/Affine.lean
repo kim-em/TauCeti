@@ -7,24 +7,29 @@ module
 
 public import TauCeti.Geometry.ScatteringDiagram.Path.Basic
 
+set_option doc.verso true
+
 /-!
 # Affine transport of admissible polygonal paths
 
 A continuous affine equivalence sends an admissible segment to an admissible
 segment for the image wall family. The resulting quiver prefunctor transports
-polygonal paths using Mathlib's `Prefunctor.mapPath`. Wall indices, affine
+polygonal paths using Mathlib's {name}`Prefunctor.mapPath`. Wall indices, affine
 crossing parameters and edge indices are retained, including repeated visits
 and simultaneous crossings. No finiteness, closedness, codimension or lattice
 hypothesis on the wall family is needed.
 
 The construction uses Mathlib's affine-span transport and
-`ContinuousAffineEquiv.intrinsicFrontier_image` to transport singular support.
+{name}`ContinuousAffineEquiv.intrinsicFrontier_image` to transport singular support.
 It provides the geometric part of coordinate transport for wall crossings.
 
-Adapted from `Mei/Geometry/Convex/Polyhedron/AffinePath.lean` in
+Adapted from [Mei/Geometry/Convex/Polyhedron/AffinePath.lean][AffinePath] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`a79c57178cc83666fc244ca6e6eeaa722e9b8bc7` (Apache 2.0).
+[a79c57178cc83666fc244ca6e6eeaa722e9b8bc7][Mei-a79c571] (Apache 2.0).
 Original copyright (c) 2026 Mei contributors; original author: Codex.
+
+[AffinePath]: https://github.com/yuma-mizuno-lean/Mei/blob/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7/Mei/Geometry/Convex/Polyhedron/AffinePath.lean
+[Mei-a79c571]: https://github.com/yuma-mizuno-lean/Mei/tree/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7
 -/
 
 public section

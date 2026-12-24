@@ -10,61 +10,73 @@ public import Mathlib.Geometry.Manifold.IntegralCurve.Basic
 public import TauCeti.Geometry.Manifold.DifferentialForm.Interior
 public import TauCeti.Geometry.Manifold.DifferentialForm.MappingTorus
 public import TauCeti.LinearAlgebra.Projection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The suspension vector field of a smooth mapping torus
 
-Let `φ : M ≃ₘ⟮I, I⟯ M` be a diffeomorphism of a locally compact Hausdorff smooth manifold and
-`Y_φ = (ℝ × M) / ((t, x) ∼ (t + 1, φ⁻¹ x))` its smooth mapping torus
-(`TauCeti.SmoothMappingTorus φ`), with projection `p : Y_φ → ℝ / ℤ`, `[t, x] ↦ [t]`, and
-suspension flow `[t, x] ↦ [t + s, x]`. This file constructs the vector field `T = ∂_t` of `Y_φ`,
-the descent of the coordinate field `∂_t` of `ℝ × M`, and splits each tangent space of `Y_φ` as
-`T Y_φ = ℝ T ⊕ V` into the line spanned by `T` and the vertical tangent space `V = ker dp`.
+Let $`\varphi : M \to M` be a diffeomorphism of a locally compact Hausdorff smooth manifold and
+$`Y_{\varphi} = (\mathbb{R} \times M) / ((t, x) \sim (t + 1, \varphi^{-1} x))` its smooth mapping
+torus ({name}`TauCeti.SmoothMappingTorus` of $`\varphi`), with projection
+$`p : Y_{\varphi} \to \mathbb{R} / \mathbb{Z}`, $`[t, x] \mapsto [t]`, and suspension flow
+$`[t, x] \mapsto [t + s, x]`. This file constructs the vector field $`T = \partial_t` of
+$`Y_{\varphi}`, the descent of the coordinate field $`\partial_t` of $`\mathbb{R} \times M`, and
+splits each tangent space of $`Y_{\varphi}` as $`T Y_{\varphi} = \mathbb{R} T \oplus V` into the
+line spanned by $`T` and the vertical tangent space $`V = \ker dp`.
 
-The field `T` (`TauCeti.SmoothMappingTorus.timeVectorField φ`) is defined as the velocity at time
-zero of the suspension flow. So it is intrinsic to `Y_φ`, and no choice of representative `(t, x)`
-enters its definition. Through the local diffeomorphism `(t, x) ↦ [t, x]` it is the image of the
-unit vector `(1, 0)` of `ℝ × M` (`TauCeti.SmoothMappingTorus.timeVectorField_mk`). It is a smooth
-section of the tangent bundle, and the orbits of the suspension flow are integral curves of `T`
-defined for all time.
+The field $`T` ({forward}`TauCeti.SmoothMappingTorus.timeVectorField` of $`\varphi`) is defined
+as the velocity at time zero of the suspension flow. So it is intrinsic to $`Y_{\varphi}`, and no
+choice of representative $`(t, x)` enters its definition. Through the local diffeomorphism
+$`(t, x) \mapsto [t, x]` it is the image of the unit vector $`(1, 0)` of $`\mathbb{R} \times M`
+({forward}`TauCeti.SmoothMappingTorus.timeVectorField_mk`). It is a smooth section of the tangent
+bundle, and the orbits of the suspension flow are integral curves of $`T` defined for all time.
 
-The time form `dt` is the differential of the projection `p`, read in the real tangent lines of
-the circle (`TauCeti.SmoothMappingTorus.timeForm_apply`), and the field `T` is dual to it:
-`dt(T) = dp(T) = 1`. At `[t, x]` the vertical tangent space `ker dp` is the tangent space of the
-fiber, the image of the differential of the inclusion `x ↦ [t, x]`
-(`TauCeti.SmoothMappingTorus.range_mfderiv_mk`). Finally, `T` is in the kernel of every fiber
-form: `ι_T σ_v = 0` for every form `σ` on `M` preserved by `φ`.
+The time form $`dt` is the differential of the projection $`p`, read in the real tangent lines of
+the circle ({name}`TauCeti.SmoothMappingTorus.timeForm_apply`), and the field $`T` is dual to it:
+$`\operatorname{dt}(T) = \operatorname{dp}(T) = 1`. At $`[t, x]` the vertical tangent space
+$`\ker dp` is the tangent space of the fiber, the image of the differential of the inclusion
+$`x \mapsto [t, x]` ({name}`TauCeti.SmoothMappingTorus.range_mfderiv_mk`). Finally, $`T` is in the
+kernel of every fiber form: $`\iota_T \sigma_v = 0` for every form $`\sigma` on $`M` preserved by
+$`\varphi`.
 
 ## Main definitions
 
-* `TauCeti.SmoothMappingTorus.timeVectorField φ`: the vector field `T = ∂_t` of the mapping torus.
+* {forward}`TauCeti.SmoothMappingTorus.timeVectorField`: the vector field $`T = \partial_t` of the
+  mapping torus.
 
 ## Main results
 
-* `TauCeti.SmoothMappingTorus.timeVectorField_mk`: at `[t, x]`, `T` is the image of the unit
-  vector `(1, 0)` of `ℝ × M` under the differential of `(t, x) ↦ [t, x]`.
-* `TauCeti.SmoothMappingTorus.contMDiff_timeVectorField`: `T` is a `C^n` vector field for every
-  `n ≤ ∞`.
-* `TauCeti.SmoothMappingTorus.isMIntegralCurve_flow`: the orbits of the suspension flow are
-  integral curves of `T`.
-* `TauCeti.SmoothMappingTorus.timeForm_timeVectorField`,
-  `TauCeti.SmoothMappingTorus.mfderiv_proj_timeVectorField`: `dt(T) = 1` and `dp(T) = 1`.
-* `TauCeti.SmoothMappingTorus.timeVectorField_ne_zero`: `T` vanishes nowhere.
-* `TauCeti.SmoothMappingTorus.timeVectorField_notMem_ker_mfderiv_proj`: `T` is nowhere vertical.
-* `TauCeti.SmoothMappingTorus.isCompl_span_timeVectorField_ker_mfderiv_proj`: the splitting
-  `T Y_φ = ℝ T ⊕ ker dp`.
-* `TauCeti.SmoothMappingTorus.projection_ker_mfderiv_proj_apply`: the projection onto `ker dp`
-  along `T` is `w ↦ w - dt(w) T`.
-* `TauCeti.SmoothMappingTorus.mfderiv_map_timeVectorField`: the map `[t, x] ↦ [t, g x]` induced
-  by a smooth map `g` intertwining `φ` and `ψ` sends the field `T` of `Y_φ` to that of `Y_ψ`.
-* `TauCeti.SmoothMappingTorus.interior_timeVectorField_fiberForm`,
-  `TauCeti.SmoothMappingTorus.fiberForm_apply_vecCons_timeVectorField`,
-  `TauCeti.SmoothMappingTorus.eval₂_fiberForm_timeVectorField_left`: `ι_T σ_v = 0`.
+* {forward}`TauCeti.SmoothMappingTorus.timeVectorField_mk`: at $`[t, x]`, $`T` is the image of the
+  unit vector $`(1, 0)` of $`\mathbb{R} \times M` under the differential of
+  $`(t, x) \mapsto [t, x]`.
+* {forward}`TauCeti.SmoothMappingTorus.contMDiff_timeVectorField`: $`T` is a $`C^n` vector field for
+  every $`n \le \infty`.
+* {forward}`TauCeti.SmoothMappingTorus.isMIntegralCurve_flow`: the orbits of the suspension flow are
+  integral curves of $`T`.
+* {forward}`TauCeti.SmoothMappingTorus.timeForm_timeVectorField`,
+  {forward}`TauCeti.SmoothMappingTorus.mfderiv_proj_timeVectorField`: $`\operatorname{dt}(T) = 1`
+  and $`\operatorname{dp}(T) = 1`.
+* {forward}`TauCeti.SmoothMappingTorus.timeVectorField_ne_zero`: $`T` vanishes nowhere.
+* {forward}`TauCeti.SmoothMappingTorus.timeVectorField_notMem_ker_mfderiv_proj`: $`T` is nowhere
+  vertical.
+* {forward}`TauCeti.SmoothMappingTorus.isCompl_span_timeVectorField_ker_mfderiv_proj`: the splitting
+  $`T Y_{\varphi} = \mathbb{R} T \oplus \ker dp`.
+* {forward}`TauCeti.SmoothMappingTorus.projection_ker_mfderiv_proj_apply`: the projection onto
+  $`\ker dp` along $`T` is $`w \mapsto w - dt(w) T`.
+* {forward}`TauCeti.SmoothMappingTorus.mfderiv_map_timeVectorField`: the map
+  $`[t, x] \mapsto [t, g x]` induced by a smooth map $`g` intertwining $`\varphi` and $`\psi` sends
+  the field $`T` of $`Y_{\varphi}` to that of $`Y_{\psi}`.
+* {forward}`TauCeti.SmoothMappingTorus.interior_timeVectorField_fiberForm`,
+  {forward}`TauCeti.SmoothMappingTorus.fiberForm_apply_vecCons_timeVectorField`,
+  {forward}`TauCeti.SmoothMappingTorus.eval₂_fiberForm_timeVectorField_left`:
+  $`\iota_T \sigma_v = 0`.
 
 ## References
 
-* Michael Hutchings and Michael Sullivan, *The periodic Floer homology of a Dehn twist*, Algebraic
-  & Geometric Topology 5 (2005), 301–354 (the vector field `∂_t` of a mapping torus and the
+* Michael Hutchings and Michael Sullivan, _The periodic Floer homology of a Dehn twist_, Algebraic
+  & Geometric Topology 5 (2005), 301–354 (the vector field $`\partial_t` of a mapping torus and the
   kernel of its fiber form).
 -/
 
@@ -84,21 +96,24 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {H : Type*} [Top
   [IsManifold I ∞ M] [T2Space M] [LocallyCompactSpace M]
   (φ : M ≃ₘ⟮I, I⟯ M)
 
-/-- The vector field `T = ∂_t` of the mapping torus `Y_φ`: its value at `y` is the velocity at
-time zero of the orbit `s ↦ [t + s, x]` of the suspension flow through `y = [t, x]`. At `[t, x]`
-it is the image of the unit vector `(1, 0)` of `ℝ × M` under the differential of
-`(t, x) ↦ [t, x]` (`TauCeti.SmoothMappingTorus.timeVectorField_mk`). -/
+/-- The vector field $`T = \partial_t` of the mapping torus $`Y_{\varphi}`: its value at {lean}`y`
+is the velocity at time zero of the orbit $`s \mapsto [t + s, x]` of the suspension flow through
+$`y = [t, x]`. At $`[t, x]` it is the image of the unit vector $`(1, 0)` of $`\mathbb{R} \times M`
+under the differential of $`(t, x) \mapsto [t, x]`
+({forward}`TauCeti.SmoothMappingTorus.timeVectorField_mk`). -/
 def timeVectorField (y : SmoothMappingTorus φ) : TangentSpace (𝓘(ℝ).prod I) y :=
   mfderiv 𝓘(ℝ) (𝓘(ℝ).prod I) (fun s : ℝ ↦ flow φ s y) 0 (1 : ℝ)
 
 omit [IsManifold I ∞ M] in
-/-- The field `T` at `y` is the velocity at time zero of the suspension flow through `y`. -/
+/-- The field $`T` at {lean}`y` is the velocity at time zero of the suspension flow through
+{lean}`y`. -/
 theorem timeVectorField_def (y : SmoothMappingTorus φ) :
     timeVectorField φ y = mfderiv 𝓘(ℝ) (𝓘(ℝ).prod I) (fun s : ℝ ↦ flow φ s y) 0 (1 : ℝ) :=
   (rfl)
 
-/-- The orbit `r ↦ [t + r, x]` of the suspension flow through `[t, x]` has velocity at `s` the
-image of the unit vector `(1, 0)` at `(t + s, x)` under the differential of `(t, x) ↦ [t, x]`. -/
+/-- The orbit $`r \mapsto [t + r, x]` of the suspension flow through $`[t, x]` has velocity at
+{lean}`s` the image of the unit vector $`(1, 0)` at $`(t + s, x)` under the differential of
+$`(t, x) \mapsto [t, x]`. -/
 private theorem hasMFDerivAt_flow_mk (t : ℝ) (x : M) (s : ℝ) :
     HasMFDerivAt 𝓘(ℝ) (𝓘(ℝ).prod I) (fun r : ℝ ↦ flow φ r (mk φ t x)) s
       ((1 : ℝ →L[ℝ] ℝ).smulRight
@@ -119,8 +134,8 @@ private theorem hasMFDerivAt_flow_mk (t : ℝ) (x : M) (s : ℝ) :
   -- Both sides send `1` to the differential of `(t, x) ↦ [t, x]` applied to `(1, 0)`.
   exact (one_smul ℝ _).symm
 
-/-- At `[t, x]`, the field `T` is the image of the unit vector `(1, 0)` of `ℝ × M` under the
-differential of `(t, x) ↦ [t, x]`. -/
+/-- At $`[t, x]`, the field $`T` is the image of the unit vector $`(1, 0)` of $`\mathbb{R} \times M`
+under the differential of $`(t, x) \mapsto [t, x]`. -/
 theorem timeVectorField_mk (t : ℝ) (x : M) :
     timeVectorField φ (mk φ t x) =
       mfderiv (𝓘(ℝ).prod I) (𝓘(ℝ).prod I) (uncurry (mk φ)) (t, x)
@@ -130,7 +145,7 @@ theorem timeVectorField_mk (t : ℝ) (x : M) :
   refine (one_smul ℝ _).trans ?_
   rw [add_zero]
 
-/-- The orbits of the suspension flow are integral curves of the field `T`, defined for all
+/-- The orbits of the suspension flow are integral curves of the field $`T`, defined for all
 time. -/
 theorem isMIntegralCurve_flow (y : SmoothMappingTorus φ) :
     IsMIntegralCurve (fun s ↦ flow φ s y) (timeVectorField φ) := by
@@ -143,8 +158,8 @@ theorem isMIntegralCurve_flow (y : SmoothMappingTorus φ) :
   rw [uncurry_apply_pair, hT]
   exact hasMFDerivAt_flow_mk φ t x s
 
-/-- The field `T` is a `C^n` section of the tangent bundle of the mapping torus, for every
-`n ≤ ∞`. -/
+/-- The field $`T` is a $`C^n` section of the tangent bundle of the mapping torus, for every
+$`n \le \infty`. -/
 theorem contMDiff_timeVectorField {n : ℕ∞ω} [ENat.LEInfty n] :
     ContMDiff (𝓘(ℝ).prod I) (𝓘(ℝ).prod I).tangent n
       (fun y ↦
@@ -184,7 +199,7 @@ theorem contMDiff_timeVectorField {n : ℕ∞ω} [ENat.LEInfty n] :
 
 /-! ### The time form and the vertical bundle -/
 
-/-- The field `T` is dual to the time form: `dt(T) = 1`. -/
+/-- The field $`T` is dual to the time form: $`\operatorname{dt}(T) = 1`. -/
 @[simp]
 theorem timeForm_timeVectorField (y : SmoothMappingTorus φ) :
     (timeForm φ).val y ![timeVectorField φ y] = 1 := by
@@ -194,7 +209,8 @@ theorem timeForm_timeVectorField (y : SmoothMappingTorus φ) :
   -- The real component of `(1, 0)` is `1`.
   rfl
 
-/-- The projection to the circle has derivative `1` along the field `T`: `dp(T) = 1`. -/
+/-- The projection to the circle has derivative $`1` along the field $`T`:
+$`\operatorname{dp}(T) = 1`. -/
 @[simp]
 theorem mfderiv_proj_timeVectorField (y : SmoothMappingTorus φ) :
     mfderiv (𝓘(ℝ).prod I) 𝓘(ℝ) (proj φ) y (timeVectorField φ y) = (1 : ℝ) := by
@@ -203,7 +219,7 @@ theorem mfderiv_proj_timeVectorField (y : SmoothMappingTorus φ) :
   -- `![T y] 0` is `T y`.
   exact h.symm
 
-/-- The field `T` vanishes nowhere, since `dp(T) = 1`. -/
+/-- The field $`T` vanishes nowhere, since $`\operatorname{dp}(T) = 1`. -/
 theorem timeVectorField_ne_zero (y : SmoothMappingTorus φ) : timeVectorField φ y ≠ 0 := by
   intro hT
   refine one_ne_zero (α := ℝ) ?_
@@ -211,15 +227,15 @@ theorem timeVectorField_ne_zero (y : SmoothMappingTorus φ) : timeVectorField φ
   -- The zero of the tangent line `TangentSpace 𝓘(ℝ) _` is the real number `0`.
   rfl
 
-/-- The field `T` is nowhere vertical: `T y ∉ ker dp`, since `dp(T) = 1`. -/
+/-- The field $`T` is nowhere vertical: $`T y \notin \ker dp`, since $`\operatorname{dp}(T) = 1`. -/
 theorem timeVectorField_notMem_ker_mfderiv_proj (y : SmoothMappingTorus φ) :
     timeVectorField φ y ∉ (mfderiv (𝓘(ℝ).prod I) 𝓘(ℝ) (proj φ) y).ker := by
   intro h
   rw [LinearMap.mem_ker, ContinuousLinearMap.coe_coe, mfderiv_proj_timeVectorField] at h
   exact one_ne_zero (α := ℝ) h
 
-/-- The splitting `T Y_φ = ℝ T ⊕ V` of the tangent space of the mapping torus into the line
-spanned by the field `T` and the vertical tangent space `V = ker dp`. -/
+/-- The splitting $`T Y_{\varphi} = \mathbb{R} T \oplus V` of the tangent space of the mapping torus
+into the line spanned by the field $`T` and the vertical tangent space $`V = \ker dp`. -/
 theorem isCompl_span_timeVectorField_ker_mfderiv_proj (y : SmoothMappingTorus φ) :
     IsCompl (ℝ ∙ timeVectorField φ y)
       (mfderiv (𝓘(ℝ).prod I) 𝓘(ℝ) (proj φ) y).ker := by
@@ -236,8 +252,8 @@ theorem isCompl_span_timeVectorField_ker_mfderiv_proj (y : SmoothMappingTorus φ
   · exact LinearMap.span_singleton_sup_ker_eq_top f.toLinearMap
       (by rw [f.coe_coe, hT]; exact one_ne_zero)
 
-/-- The projection of a tangent vector `w` of the mapping torus onto the vertical space `V = ker dp`
-along the suspension vector field `T` is `w - dt(w) T`. -/
+/-- The projection of a tangent vector {lean}`w` of the mapping torus onto the vertical space
+$`V = \ker dp` along the suspension vector field $`T` is $`w - dt(w) T`. -/
 @[simp]
 theorem projection_ker_mfderiv_proj_apply (y : SmoothMappingTorus φ)
     (w : TangentSpace (𝓘(ℝ).prod I) y) :
@@ -254,8 +270,9 @@ theorem projection_ker_mfderiv_proj_apply (y : SmoothMappingTorus φ)
 
 /-! ### Maps of mapping tori -/
 
-/-- The map `[t, x] ↦ [t, g x]` induced by a smooth map `g` intertwining `φ` and `ψ` sends the
-field `T` of `Y_φ` to the field `T` of `Y_ψ`, because it intertwines the suspension flows. -/
+/-- The map $`[t, x] \mapsto [t, g x]` induced by a smooth map {lean}`g` intertwining {lean}`φ` and
+{lean}`ψ` sends the field $`T` of $`Y_{\varphi}` to the field $`T` of $`Y_{\psi}`, because it
+intertwines the suspension flows. -/
 @[simp]
 theorem mfderiv_map_timeVectorField {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
     {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'} {N : Type*}
@@ -276,8 +293,8 @@ theorem mfderiv_map_timeVectorField {E' : Type*} [NormedAddCommGroup E'] [Normed
 
 /-! ### Fiber forms -/
 
-/-- The field `T` lies in the kernel of every fiber form: `ι_T σ_v = 0` for every form `σ` on
-`M` preserved by `φ`. -/
+/-- The field $`T` lies in the kernel of every fiber form: $`\iota_T \sigma_v = 0` for every form
+{lean}`σ` on {lean}`M` preserved by {lean}`φ`. -/
 @[simp]
 theorem interior_timeVectorField_fiberForm {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {k : ℕ} {σ : SmoothForm I M F (k + 1)} {hσ : SmoothForm.mpullback φ φ.contMDiff σ = σ} :
@@ -296,8 +313,8 @@ theorem interior_timeVectorField_fiberForm {F : Type*} [NormedAddCommGroup F] [N
         (Manifold.tangentSpaceProdEquiv_symm_apply p ((1 : ℝ), (0 : TangentSpace I p.2))),
     RoughForm.interior_zero_field, map_zero, map_zero]
 
-/-- A fiber form vanishes whenever `T` fills its first slot:
-`σ_v(T, v₁, …, v_k) = 0` for every form `σ` on `M` preserved by `φ`. -/
+/-- A fiber form vanishes whenever $`T` fills its first slot: $`\sigma_v(T, v_1, \ldots, v_k) = 0`
+for every form {lean}`σ` on {lean}`M` preserved by {lean}`φ`. -/
 @[simp]
 theorem fiberForm_apply_vecCons_timeVectorField {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] {k : ℕ} {σ : SmoothForm I M F (k + 1)}
@@ -307,8 +324,8 @@ theorem fiberForm_apply_vecCons_timeVectorField {F : Type*} [NormedAddCommGroup 
   rw [← RoughForm.interior_apply (F := F), interior_timeVectorField_fiberForm]
   rfl
 
-/-- The field `T` lies in the kernel of the fiber form of every two-form `σ` preserved by `φ`:
-`σ_v(T, w) = 0`. -/
+/-- The field $`T` lies in the kernel of the fiber form of every two-form {lean}`σ` preserved by
+{lean}`φ`: $`\sigma_v(T, w) = 0`. -/
 theorem eval₂_fiberForm_timeVectorField_left {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] {σ : SmoothForm I M F 2} {hσ : SmoothForm.mpullback φ φ.contMDiff σ = σ}
     (y : SmoothMappingTorus φ) (w : TangentSpace (𝓘(ℝ).prod I) y) :

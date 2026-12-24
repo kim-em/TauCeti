@@ -6,13 +6,17 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.RealAlgebraic.Semialgebraic.Dimension.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dimension of products of semialgebraic sets
 
 The dimension of a product is the sum of the dimensions of its factors. Products are read in
-`Fin (m + n) → ℝ` through `Fin.appendEquiv`, as in the semialgebraic product API. The formula
-includes empty factors: the dimension of the empty set is `⊥`, which is absorbing for addition.
+{forward_lean}`Fin (m + n) → ℝ` through {name}`Fin.appendEquiv`, as in the semialgebraic product
+API. The formula includes empty factors: the dimension of the empty set is {lean}`(⊥ : WithBot ℕ∞)`,
+which is absorbing for addition.
 
 The proof uses finite decompositions into locally closed Euclidean cells. The product of two
 cells has the sum of their dimensions, and a cell of maximal dimension in each factor realizes
@@ -20,7 +24,7 @@ the lower bound. This gives the product calculus needed to compare dimensions in
 
 ## References
 
-* J. Bochnak, M. Coste, M.-F. Roy, *Real Algebraic Geometry*, Section 2.8.
+* J. Bochnak, M. Coste, M.-F. Roy, _Real Algebraic Geometry_, Section 2.8.
 -/
 
 public section
@@ -44,7 +48,7 @@ theorem semialgebraicDim_image_appendEquiv_prod_of_isOpenEmbedding
     ((hs.prod ht).image _) (((Fin.appendHomeomorph a b).isOpenEmbedding.comp
       (hf.prodMap hg)).comp e.isOpenEmbedding)
 
-/-- **Dimension of products.** The dimension of a product of semialgebraic sets is the sum
+/-- *Dimension of products.* The dimension of a product of semialgebraic sets is the sum
 of their dimensions, including when either factor is empty. -/
 theorem IsSemialgebraic.semialgebraicDim_image_appendEquiv_prod
     (hs : IsSemialgebraic s) (ht : IsSemialgebraic t) :

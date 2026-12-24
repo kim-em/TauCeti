@@ -8,23 +8,31 @@ module
 public import TauCeti.Geometry.ScatteringDiagram.DirectedWall.Basic
 public import TauCeti.Geometry.ScatteringDiagram.Path.Consistency
 public import TauCeti.Geometry.ScatteringDiagram.Path.Restriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Directed scattering diagrams
 
 A directed diagram is an indexed family of affine walls with only finitely many
-nonidentity projected labels at each order. Admissibility at order `k` tests just those
+nonidentity projected labels at each order. Admissibility at order $`k` tests just those
 active walls. The path product multiplies simultaneous coplanar crossing factors
 without ordering them, using commutation in the wall groups. For successive crossings
 the earlier factors are on the right, so the products act on the left.
 
-Adapted from `Mei/Geometry/ScatteringDiagram/DirectedDiagram/Basic.lean` in
-[yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei),
-commit `b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0).
-The label mask comes from `Mei/Geometry/ScatteringDiagram/DirectedDiagram/Uniqueness.lean`
-at the same commit (original copyright 2026 Mei contributors). The disjoint union
-`DirectedDiagram.sum` follows the append construction of
-`Mei/Geometry/ScatteringDiagram/DirectedDiagram/Append.lean` at the same commit.
+Adapted from [Mei/Geometry/ScatteringDiagram/DirectedDiagram/Basic.lean][Basic] in
+[yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0). The label mask comes from
+[Mei/Geometry/ScatteringDiagram/DirectedDiagram/Uniqueness.lean][Uniqueness] at the same commit
+(original copyright 2026 Mei contributors). The disjoint union
+{forward (full := TauCeti.DirectedDiagram.sum)}`DirectedDiagram.sum` follows the append construction
+of [Mei/Geometry/ScatteringDiagram/DirectedDiagram/Append.lean][Append] at the same commit.
+
+[Basic]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/ScatteringDiagram/DirectedDiagram/Basic.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
+[Uniqueness]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/ScatteringDiagram/DirectedDiagram/Uniqueness.lean
+[Append]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/ScatteringDiagram/DirectedDiagram/Append.lean
 -/
 
 public section
@@ -61,7 +69,7 @@ private def projectedLabel (F : ι → DirectedWall (d := d) h H) (k : ℕ) (j :
     BCHGroup (d.truncatedLie (fun n => (ℒ n).restrictScalars ℚ) k) :=
   projection k (F j).label
 
-/-- Project the labels of a directed wall family to order `k`, using the identity outside
+/-- Project the labels of a directed wall family to order {lean}`k`, using the identity outside
 the selected indices. -/
 def subsetLabel (F : ι → DirectedWall (d := d) h H) (s : Set ι) (k : ℕ) :
     ι → BCHGroup (d.truncatedLie (fun n => (ℒ n).restrictScalars ℚ) k) :=
@@ -134,7 +142,7 @@ theorem sum_wall_inr {κ : Type*} (D : DirectedDiagram (d := d) h H ι)
     (E : DirectedDiagram (d := d) h H κ) (j : κ) :
     (D.sum E).wall (Sum.inr j) = E.wall j := (rfl)
 
-/-- The indices whose labels are nonidentity at order `k`. -/
+/-- The indices whose labels are nonidentity at order {lean}`k`. -/
 def active (k : ℕ) : Set ι :=
   Function.mulSupport (fun j => projection k (D.wall j).label)
 
@@ -193,7 +201,7 @@ theorem active_mono : Monotone D.active := by
   rw [← CompletedGroup.map_projection k l hkl, hlabel]
   exact ((d.bchTower (fun n => (ℒ n).restrictScalars ℚ)).map (homOfLE hkl).op).hom.map_one
 
-/-- The active walls' supports at order `k`, retaining their original indices. -/
+/-- The active walls' supports at order {lean}`k`, retaining their original indices. -/
 abbrev levelSupport (k : ℕ) (j : D.active k) : Set V := (D.wall j).support
 
 /-- The affine span of each active support is a proper subspace. -/
@@ -213,7 +221,7 @@ theorem commute_projection_of_affineSpan_eq (k : ℕ) (a b : D.active k)
   ((D.wall a).commute_label_of_direction_eq (D.wall b)
     (congrArg AffineSubspace.direction hab)).map (projection k)
 
-/-- Any two points off the active supports admit an order-`k` polygonal path. -/
+/-- Any two points off the active supports admit an order-{lean}`k` polygonal path. -/
 theorem exists_levelPath (k : ℕ) (x y : WallComplement (D.levelSupport k)) :
     Nonempty (AdmissiblePLPath x y) := by
   let := h.finiteDimensional
@@ -221,7 +229,7 @@ theorem exists_levelPath (k : ℕ) (x y : WallComplement (D.levelSupport k)) :
     (fun j : D.active k => (D.wall j).isConvexPolyhedron)
     (fun j => (D.wall j).finrank_direction_add_one) x y
 
-/-- The order-`k` ordered product of signed active labels crossed by an admissible path. -/
+/-- The order-{lean}`k` ordered product of signed active labels crossed by an admissible path. -/
 def levelPathProduct (k : ℕ) {x y : WallComplement (D.levelSupport k)}
     (p : AdmissiblePLPath x y) :
     (d.bchTower (fun n => (ℒ n).restrictScalars ℚ)).obj (op k) :=
@@ -279,7 +287,8 @@ theorem truncationMap_levelPathProduct {k l : ℕ} (hkl : k ≤ l)
   exact (p.wallPathProduct_restrict_congr (Set.inclusion_injective (D.active_mono hkl)) rfl
     (funext fun j => (hproj j).symm) hone).symm
 
-/-- A directed diagram is consistent at order `k` if transport depends only on the endpoints. -/
+/-- A directed diagram is consistent at order {lean}`k` if transport depends only on the endpoints.
+-/
 def IsLevelConsistent (k : ℕ) : Prop :=
   ∀ ⦃x y : WallComplement (D.levelSupport k)⦄ (p q : AdmissiblePLPath x y),
     D.levelPathProduct k p = D.levelPathProduct k q
@@ -306,7 +315,7 @@ theorem IsLevelConsistent.levelPathProduct_eq_of_endpoints_eq
   subst x' y'
   exact hD.levelPathProduct_eq p q
 
-/-- Order-`k` consistency is equivalent to identity transport on every admissible loop. -/
+/-- Order-{lean}`k` consistency is equivalent to identity transport on every admissible loop. -/
 theorem isLevelConsistent_iff_levelPathProduct_eq_one (k : ℕ) :
     D.IsLevelConsistent k ↔
       ∀ (x : WallComplement (D.levelSupport k)) (p : AdmissiblePLPath x x),
@@ -328,7 +337,7 @@ theorem isConsistent_iff_levelPathProduct_eq_one :
       D.levelPathProduct k p = 1 := by
   simp only [IsConsistent, isLevelConsistent_iff_levelPathProduct_eq_one]
 
-/-- Two diagrams have equivalent transport at order `k` if their products agree for any
+/-- Two diagrams have equivalent transport at order {lean}`k` if their products agree for any
 admissible paths with the same ambient endpoints. -/
 def LevelTransportEquiv {κ : Type*} (E : DirectedDiagram (d := d) h H κ) (k : ℕ) : Prop :=
   ∀ ⦃x y : WallComplement (D.levelSupport k)⦄ ⦃x' y' : WallComplement (E.levelSupport k)⦄
@@ -351,7 +360,7 @@ theorem levelTransportEquiv_iff {κ : Type*} (E : DirectedDiagram (d := d) h H �
 theorem transportEquiv_iff {κ : Type*} (E : DirectedDiagram (d := d) h H κ) :
     D.TransportEquiv E ↔ ∀ k, D.LevelTransportEquiv E k := (Iff.rfl)
 
-/-- Order-`k` transport equivalence is symmetric. -/
+/-- Order-{lean}`k` transport equivalence is symmetric. -/
 theorem LevelTransportEquiv.symm {κ : Type*} {k : ℕ}
     {D : DirectedDiagram (d := d) h H ι} {E : DirectedDiagram (d := d) h H κ}
     (he : D.LevelTransportEquiv E k) : E.LevelTransportEquiv D k := by
@@ -417,7 +426,7 @@ theorem exists_levelTransportShift {κ μ : Type*} [Finite κ]
   obtain ⟨q, hq⟩ := F.exists_levelPathProduct_eq_one_of_ball k hF (y := v) hx' hz
   exact ⟨⟨z, fun j hzj => hzE j (subset_affineSpan ℝ _ hzj)⟩, u, v, p, q, rfl, rfl, hp, hq⟩
 
-/-- Order-`k` transport equivalence is transitive, including at common endpoints of the
+/-- Order-{lean}`k` transport equivalence is transitive, including at common endpoints of the
 outer diagrams that lie on an active wall of the middle diagram. -/
 theorem LevelTransportEquiv.trans {κ μ : Type*} {k : ℕ}
     {D : DirectedDiagram (d := d) h H ι} {E : DirectedDiagram (d := d) h H κ}
@@ -445,7 +454,8 @@ theorem TransportEquiv.trans {κ μ : Type*}
   (D.transportEquiv_iff F).mpr fun k =>
     ((D.transportEquiv_iff E).mp hDE k).trans ((E.transportEquiv_iff F).mp hEF k)
 
-/-- A diagram is equivalent to itself at order `k` exactly when it is consistent at that order. -/
+/-- A diagram is equivalent to itself at order {lean}`k` exactly when it is consistent at that
+order. -/
 @[simp]
 theorem levelTransportEquiv_self_iff (k : ℕ) : D.LevelTransportEquiv D k ↔ D.IsLevelConsistent k :=
   ⟨fun he ⦃_ _⦄ p q => he p q rfl rfl,

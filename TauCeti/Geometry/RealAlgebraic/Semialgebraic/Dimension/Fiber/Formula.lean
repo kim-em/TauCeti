@@ -8,15 +8,17 @@ module
 public import TauCeti.Geometry.RealAlgebraic.Semialgebraic.Dimension.Projection
 public import TauCeti.Geometry.RealAlgebraic.Semialgebraic.Dimension.Stack
 
+set_option doc.verso true
+
 /-!
 # The dimension formula for a one-coordinate projection
 
-For a semialgebraic subset `s` of `ℝ ^ (n + 1)`, let `B` be the set of base points where the
-fiber of `Fin.tail` is infinite. Then
-`dim s = max (dim (Fin.tail '' s)) (dim B + 1)`.
-A fiber of a semialgebraic subset of the real line is either finite or contains an interval,
-so this separates the contributions of zero-dimensional and one-dimensional fibers. Empty
-sets and empty fibers are included using the bottom value of dimension.
+For a semialgebraic subset $`s` of $`\mathbb{R}^{n + 1}`, let $`B` be the set of base points where
+the fiber of {name}`Fin.tail` is infinite. Then
+$`\dim s = \max(\dim \operatorname{Fin.tail}(s), \dim B + 1)`. A fiber of a semialgebraic subset of
+the real line is either finite or contains an interval, so this separates the contributions of
+zero-dimensional and one-dimensional fibers. Empty sets and empty fibers are included using the
+bottom value of dimension.
 
 The formula is the one-coordinate induction step in dimension calculations for projections.
 It follows from the actual section and sector cells of an adapted cylindrical algebraic
@@ -24,7 +26,7 @@ decomposition, without assuming continuity of a map or constant dimension of its
 
 ## References
 
-* J. Bochnak, M. Coste, M.-F. Roy, *Real Algebraic Geometry*, Section 2.8.
+* J. Bochnak, M. Coste, M.-F. Roy, _Real Algebraic Geometry_, Section 2.8.
 -/
 
 public section
@@ -68,9 +70,9 @@ theorem IsCAD.setOf_infinite_setOf_cons_mem_eq_biUnion_image_tail
       hE.1.1 hE.2
     exact ((hsector.2 x).mpr hxE).mono fun _ ht ↦ hE.1.2 ht
 
-/-- **The fiber-dimension formula for forgetting one coordinate.** The total dimension is the
+/-- *The fiber-dimension formula for forgetting one coordinate.* The total dimension is the
 larger of the image dimension and one plus the dimension of the locus of infinite fibers.
-Both sides are `⊥` for the empty set. -/
+Both sides are {lean}`(⊥ : WithBot ℕ∞)` for the empty set. -/
 theorem IsSemialgebraic.semialgebraicDim_eq_max_image_tail_infinite_setOf_cons_mem
     (hs : IsSemialgebraic s) :
     semialgebraicDim s = max (semialgebraicDim (Fin.tail '' s))

@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.RealAlgebraic.Stack.Delineation
 public import TauCeti.RingTheory.MvPolynomial.SquarefreeBasis.Basic
 
+set_option doc.verso true
+
 /-!
 # Ambient polynomial orders on sectors
 

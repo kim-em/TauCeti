@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Neuromanifold.MLP.Composition
 public import TauCeti.Topology.Algebra.Module.Matrix
 public import TauCeti.Topology.PL.Map
 
+set_option doc.verso true
+
 /-!
 # Piecewise-affine multilayer perceptrons
 

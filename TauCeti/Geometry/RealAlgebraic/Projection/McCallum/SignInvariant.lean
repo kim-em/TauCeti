@@ -11,6 +11,9 @@ public import TauCeti.Geometry.RealAlgebraic.Stack.Semialgebraic
 
 import TauCeti.Algebra.Squarefree
 import TauCeti.RingTheory.Derivation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sign-invariant McCallum lifting with nullified members
@@ -27,24 +30,24 @@ order-invariance on the lifted cells, which nullified members need not satisfy, 
 cannot replace order-invariant lifting at intermediate levels.
 
 Nor can its hypothesis be weakened to sign-invariance of the projection. For the squarefree cubic
-`(T - 1)² (T - 1 - x₀²) + x₁` over the line `x₁ = 0`, the McCallum projection is sign-invariant,
-its discriminant vanishing identically there, but the two fibre roots `1` and `1 + x₀²` merge at
-the origin, and no stack over the line makes the cubic sign-invariant
-(`TauCeti.exists_signInvariant_mcCallumProjection_stackCells_not_signInvariant`). So on the lower
-levels of a CAD built by McCallum projection, sign-invariance cannot replace order-invariance.
+$`(T - 1)^2 (T - 1 - x_0^2) + x_1` over the line $`x_1 = 0`, the McCallum projection is
+sign-invariant, its discriminant vanishing identically there, but the two fibre roots $`1` and
+$`1 + x_0^2` merge at the origin, and no stack over the line makes the cubic sign-invariant
+({forward}`TauCeti.exists_signInvariant_mcCallumProjection_stackCells_not_signInvariant`). So on the
+lower levels of a CAD built by McCallum projection, sign-invariance cannot replace order-invariance.
 
 ## Main results
 
-* `Finset.IsSquarefreeBasis.exists_isSemialgebraicStack_signInvariant_of_mcCallumProjection`:
+* {forward}`Finset.IsSquarefreeBasis.exists_isSemialgebraicStack_signInvariant_of_mcCallumProjection`:
   sign-invariant lifting over a base on which the McCallum projection is order-invariant.
-* `TauCeti.exists_signInvariant_mcCallumProjection_stackCells_not_signInvariant`: sign-invariance
-  of the McCallum projection does not suffice.
+* {forward}`TauCeti.exists_signInvariant_mcCallumProjection_stackCells_not_signInvariant`:
+  sign-invariance of the McCallum projection does not suffice.
 
 ## References
 
-* S. McCallum, *An improved projection operation for cylindrical algebraic decomposition*,
+* S. McCallum, _An improved projection operation for cylindrical algebraic decomposition_,
   Springer (1998), Sections 2–3.
-* C. W. Brown, *The McCallum projection, lifting, and order-invariance* (2005).
+* C. W. Brown, _The McCallum projection, lifting, and order-invariance_ (2005).
 -/
 
 public section
@@ -56,7 +59,7 @@ namespace Finset.IsSquarefreeBasis
 variable {n d : ℕ} [NormalizedGCDMonoid (MvPolynomial (Fin n) ℝ)]
   {F B : Finset (Polynomial (MvPolynomial (Fin n) ℝ))} {S : Set (Fin n → ℝ)}
 
-/-- **Final sign-invariant McCallum lifting.** Order-invariance of the projection on a
+/-- *Final sign-invariant McCallum lifting.* Order-invariance of the projection on a
 preconnected semialgebraic analytic submanifold gives a semialgebraic stack with analytic
 cells on which every input is sign-invariant. Basis members may be nullified, even on a
 positive-dimensional base; no ambient-order conclusion is asserted for the lifted inputs. -/
@@ -118,9 +121,9 @@ namespace TauCeti
 
 section SignInvariantProjection
 
-/-- The cubic `(T - 1)² (T - 1 - x₀²) + x₁` in the distinguished variable `T` over `ℝ[x₀, x₁]`.
-Over the line `x₁ = 0` its fibre `(T - 1)² (T - 1 - x₀²)` has the two roots `1` and `1 + x₀²`,
-which merge into a triple root at `x₀ = 0`. -/
+/-- The cubic $`(T - 1)^2 (T - 1 - x_0^2) + x_1` in the distinguished variable $`T` over
+$`\mathbb{R}[x_0, x_1]`. Over the line $`x_1 = 0` its fibre $`(T - 1)^2 (T - 1 - x_0^2)` has the two
+roots $`1` and $`1 + x_0^2`, which merge into a triple root at $`x_0 = 0`. -/
 private noncomputable def signInvariantExample : (MvPolynomial (Fin 2) ℝ)[X] :=
   (Polynomial.X - 1) ^ 2 * (Polynomial.X - Polynomial.C (1 + MvPolynomial.X 0 ^ 2)) +
     Polynomial.C (MvPolynomial.X 1)
@@ -152,8 +155,8 @@ private lemma eval_cons_signInvariantExample (t : ℝ) (x : Fin 2 → ℝ) :
   rw [eval_eq_eval_mv_eval', AlgEquiv.apply_symm_apply, map_eval_signInvariantExample]
   simp
 
-/-- The example is `(X₀ - 1)² (X₀ - 1 - X₁²) + X₂` in the ambient variables, whose partial
-derivative in `X₂` is `1`; so it is squarefree. -/
+/-- The example is $`(X_0 - 1)^2 (X_0 - 1 - X_1^2) + X_2` in the ambient variables, whose partial
+derivative in $`X_2` is $`1`; so it is squarefree. -/
 private lemma squarefree_signInvariantExample : Squarefree signInvariantExample := by
   have h : finSuccEquiv ℝ 2 ((MvPolynomial.X 0 - 1) ^ 2 *
       (MvPolynomial.X 0 - 1 - MvPolynomial.X 1 ^ 2) + MvPolynomial.X 2) =
@@ -166,7 +169,8 @@ private lemma squarefree_signInvariantExample : Squarefree signInvariantExample 
   refine (pderiv 2).squarefree_of_isUnit ?_
   simp [pderiv_X]
 
-/-- The line `x₁ = 0` in `ℝ ^ 2`, written as the coordinate subspace of the first coordinate. -/
+/-- The line $`x_1 = 0` in $`\mathbb{R}^2`, written as the coordinate subspace of the first
+coordinate. -/
 private def signInvariantExampleLine : Set (Fin 2 → ℝ) :=
   {x | ∀ i : Fin 2, 1 ≤ i.val → x i = 0}
 
@@ -185,8 +189,8 @@ private lemma isSquarefreeBasis_signInvariantExample :
   · exact (hne (Finset.mem_singleton.1 hb').symm).elim
   · simp
 
-/-- The coefficients `-(1 + x₀²)`, `3 + 2 x₀²`, `-(3 + x₀²)` and `1` of the example have
-constant signs on the line `x₁ = 0`. -/
+/-- The coefficients $`-(1 + x_0^2)`, $`3 + 2 x_0^2`, $`-(3 + x_0^2)` and $`1` of the example have
+constant signs on the line $`x_1 = 0`. -/
 private lemma exists_sign_eval_coeff_signInvariantExample {i : ℕ} (hi : i ≤ 3) :
     ∃ σ : SignType, ∀ y ∈ signInvariantExampleLine,
       SignType.sign (MvPolynomial.eval y (signInvariantExample.coeff i)) = σ := by
@@ -204,8 +208,8 @@ private lemma exists_sign_eval_coeff_signInvariantExample {i : ℕ} (hi : i ≤ 
     nlinarith [sq_nonneg (y 0)]
   · exact ⟨1, fun y _ ↦ sign_pos (by norm_num)⟩
 
-/-- The discriminant of the example vanishes on the line `x₁ = 0`, where each fibre
-`(T - 1)² (T - 1 - x₀²)` has a double root. -/
+/-- The discriminant of the example vanishes on the line $`x_1 = 0`, where each fibre
+$`(T - 1)^2 (T - 1 - x_0^2)` has a double root. -/
 private lemma eval_discr_signInvariantExample {x : Fin 2 → ℝ}
     (hx : x ∈ signInvariantExampleLine) :
     MvPolynomial.eval x signInvariantExample.discr = 0 := by
@@ -215,8 +219,8 @@ private lemma eval_discr_signInvariantExample {x : Fin 2 → ℝ}
   intro hsep
   exact not_isUnit_X_sub_C (1 : ℝ) (hsep.squarefree _ ⟨_, by rw [map_one, sq, mul_assoc]⟩)
 
-/-- Over a point of the line `x₁ = 0`, a cell of a stack containing a zero of the example contains
-its only zero `(T, x₀, x₁) = (1, 0, 0)` over the origin, since every cell lies over the whole
+/-- Over a point of the line $`x_1 = 0`, a cell of a stack containing a zero of the example contains
+its only zero $`(T, x_0, x_1) = (1, 0, 0)` over the origin, since every cell lies over the whole
 line. -/
 private lemma cons_mem_of_mem_stackCells_signInvariantExample {k : ℕ}
     {θ : Fin k → signInvariantExampleLine → ℝ} (hθ : ∀ x, StrictMono fun i ↦ θ i x)
@@ -239,9 +243,9 @@ private lemma cons_mem_of_mem_stackCells_signInvariantExample {k : ℕ}
     linarith [pow_eq_zero_iff (n := 3) (by norm_num) |>.1 this]
   rwa [← h1, hyc]
 
-/-- No stack over the line `x₁ = 0` has the example sign-invariant on each of its cells. The
-cells through the zeros `(1, 1, 0)` and `(2, 1, 0)` both contain `(1, 0, 0)`, so they coincide,
-and then contain `(3 / 2, 1, 0)`, where the example is negative. -/
+/-- No stack over the line $`x_1 = 0` has the example sign-invariant on each of its cells. The
+cells through the zeros $`(1, 1, 0)` and $`(2, 1, 0)` both contain $`(1, 0, 0)`, so they coincide,
+and then contain $`(3 / 2, 1, 0)`, where the example is negative. -/
 private lemma exists_not_signInvariant_stackCells_signInvariantExample (k : ℕ)
     (θ : Fin k → signInvariantExampleLine → ℝ) (hθ : ∀ x, StrictMono fun i ↦ θ i x) :
     ∃ E ∈ stackCells signInvariantExampleLine θ, ¬ SignInvariant
@@ -267,8 +271,8 @@ private lemma exists_not_signInvariant_stackCells_signInvariantExample (k : ℕ)
   rw [hv, hv] at h
   norm_num at h
 
-/-- The McCallum projection of the example, its content `1`, its coefficients and its
-discriminant, is sign-invariant on the line `x₁ = 0`. -/
+/-- The McCallum projection of the example, its content $`1`, its coefficients and its
+discriminant, is sign-invariant on the line $`x_1 = 0`. -/
 private lemma signInvariant_mcCallumProjection_signInvariantExample
     (polynomialGCD : NormalizedGCDMonoid (MvPolynomial (Fin 2) ℝ))
     {q : MvPolynomial (Fin 2) ℝ} :
@@ -286,25 +290,26 @@ private lemma signInvariant_mcCallumProjection_signInvariantExample
   · exact ⟨0, fun y hy ↦ by simp [eval_discr_signInvariantExample hy]⟩
   · exact (hne (Finset.mem_singleton.1 hb').symm).elim
 
-/-- **Sign-invariance of the McCallum projection does not suffice for lifting.** In
-`Finset.IsSquarefreeBasis.exists_isSemialgebraicStack_signInvariant_of_mcCallumProjection`, the
-hypothesis that the McCallum projection is order-invariant on the base cannot be weakened to
-sign-invariance, even for a nonnullified squarefree basis over a connected semialgebraic
-analytic submanifold. So a lower level of a CAD that is merely sign-invariant for the projection
-cannot replace an order-invariant one.
+/-- *Sign-invariance of the McCallum projection does not suffice for lifting.* In
+{name}`Finset.IsSquarefreeBasis.exists_isSemialgebraicStack_signInvariant_of_mcCallumProjection`,
+the hypothesis that the McCallum projection is order-invariant on the base cannot be weakened to
+sign-invariance, even for a nonnullified squarefree basis over a connected semialgebraic analytic
+submanifold. So a lower level of a CAD that is merely sign-invariant for the projection cannot
+replace an order-invariant one.
 
-Explicitly, let `f = (T - 1)² (T - 1 - x₀²) + x₁`, a monic cubic in the distinguished variable
-`T` over `ℝ[x₀, x₁]`, and let `S ⊆ ℝ ^ 2` be the line `x₁ = 0`. As `f` is squarefree, it is its
-own squarefree basis. Over `S` its coefficients `1`, `-(3 + x₀²)`, `3 + 2 x₀²` and `-(1 + x₀²)`
-have constant signs, its content is `1`, and its discriminant vanishes, because each fibre
-`(T - 1)² (T - 1 - x₀²)` has a double root. So the McCallum projection of `{f}` is sign-invariant
-on `S`, and some member of it has nonconstant order on `S`; since the other members do not vanish
-on `S`, this is the discriminant. But the fibre has the two roots `1` and `2` over `(1, 0)` and
-the single root `1` over the origin. In the coordinates `(T, x₀, x₁)`, every cell of a stack over
-`S` lies over all of `S`, so the cells through the zeros `(1, 1, 0)` and `(2, 1, 0)` of `f` would
-both contain its only zero `(1, 0, 0)` over the origin, hence coincide, and then also contain
-`(3 / 2, 1, 0)`, where `f` is negative. So no stack over `S`, given by pointwise strictly
-increasing functions, continuous or not, has `f` sign-invariant on each cell. -/
+Explicitly, let $`f = (T - 1)^2 (T - 1 - x_0^2) + x_1`, a monic cubic in the distinguished variable
+$`T` over $`\mathbb{R}[x_0, x_1]`, and let $`S \subseteq \mathbb{R}^2` be the line $`x_1 = 0`. As
+$`f` is squarefree, it is its own squarefree basis. Over $`S` its coefficients $`1`,
+$`-(3 + x_0^2)`, $`3 + 2 x_0^2` and $`-(1 + x_0^2)` have constant signs, its content is $`1`, and
+its discriminant vanishes, because each fibre $`(T - 1)^2 (T - 1 - x_0^2)` has a double root. So the
+McCallum projection of $`\{f\}` is sign-invariant on $`S`, and some member of it has nonconstant
+order on $`S`; since the other members do not vanish on $`S`, this is the discriminant. But the
+fibre has the two roots $`1` and $`2` over $`(1, 0)` and the single root $`1` over the origin. In
+the coordinates $`(T, x_0, x_1)`, every cell of a stack over $`S` lies over all of $`S`, so the
+cells through the zeros $`(1, 1, 0)` and $`(2, 1, 0)` of $`f` would both contain its only zero
+$`(1, 0, 0)` over the origin, hence coincide, and then also contain $`(3 / 2, 1, 0)`, where $`f` is
+negative. So no stack over $`S`, given by pointwise strictly increasing functions, continuous or
+not, has $`f` sign-invariant on each cell. -/
 theorem exists_signInvariant_mcCallumProjection_stackCells_not_signInvariant
     (polynomialGCD : NormalizedGCDMonoid (MvPolynomial (Fin 2) ℝ)) :
     letI := polynomialGCD

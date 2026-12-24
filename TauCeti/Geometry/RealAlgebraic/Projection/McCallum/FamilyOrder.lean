@@ -9,6 +9,8 @@ public import TauCeti.Geometry.RealAlgebraic.Stack.Order
 public import TauCeti.Geometry.RealAlgebraic.OrderInvariant
 public import TauCeti.Topology.Algebra.MvPolynomial.OrderAt
 
+set_option doc.verso true
+
 /-!
 # Ambient order in a McCallum family stack
 
@@ -27,7 +29,7 @@ original inputs may vanish.
 
 ## References
 
-S. McCallum, *An improved projection operation for cylindrical algebraic decomposition*,
+S. McCallum, _An improved projection operation for cylindrical algebraic decomposition_,
 Springer (1998), Sections 2–3.
 -/
 

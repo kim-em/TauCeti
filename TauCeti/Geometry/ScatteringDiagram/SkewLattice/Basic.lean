@@ -12,32 +12,43 @@ public import TauCeti.LinearAlgebra.Submodule.Primitive
 public import TauCeti.LinearAlgebra.Quotient.Basic
 
 import Mathlib.LinearAlgebra.Dual.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Skew lattice data for scattering diagrams
 
-A skew lattice datum packages a finite free integral lattice `N` together with a saturated
-unfrozen sublattice `N_uf`, a finite-index dual sublattice `N°`, and a rational skew-symmetric
-bilinear form `{-, -} : N × N → ℚ` satisfying the two integrality conditions `{N_uf, N°} ⊆ ℤ`
-and `{N, N_uf ∩ N°} ⊆ ℤ`.
+A skew lattice datum packages a finite free integral lattice $`N` together with a saturated unfrozen
+sublattice $`N_{\mathrm{uf}}`, a finite-index dual sublattice $`N^\circ`, and a rational
+skew-symmetric bilinear form $`\{-, -\} : N \times N \to \mathbb{Q}` satisfying the two integrality
+conditions $`\{N_{\mathrm{uf}}, N^\circ\} \subseteq \mathbb{Z}` and
+$`\{N, N_{\mathrm{uf}} \cap N^\circ\} \subseteq \mathbb{Z}`.
 
-The finite-index inclusion `N° ≤ N` induces an embedding of the linear dual `Hom(N, ℤ)`
-into `M° := Hom(N°, ℤ)` (see `Submodule.dualRestrict_injective_of_finiteIndex`).
-The rational pairing `N × M° → ℚ` (`SkewLatticeDatum.pair`) extends evaluation on `N°`.
-The skew form determines the linear map `p₁* : N_uf → M°` given by `n ↦ {n, -}|_{N°}`
-(`SkewLatticeDatum.skewMap`) and its negative, the directed normal `n ↦ {-, n}|_{N°}`
-(`SkewLatticeDatum.directedNormal`). For `y ∈ N_uf ∩ N°` the form gives the integral functional
-`{-, y} : N → ℤ` (`SkewLatticeDatum.integralFlip`).
+The finite-index inclusion $`N^\circ \le N` induces an embedding of the linear dual
+$`\operatorname{Hom}(N, \mathbb{Z})` into $`M^\circ := \operatorname{Hom}(N^\circ, \mathbb{Z})` (see
+{name}`Submodule.dualRestrict_injective_of_finiteIndex`). The rational pairing
+$`N \times M^\circ \to \mathbb{Q}`
+({forward (full := TauCeti.SkewLatticeDatum.pair)}`SkewLatticeDatum.pair`) extends evaluation on
+$`N^\circ`. The skew form determines the linear map $`p_1^* : N_{\mathrm{uf}} \to M^\circ` given by
+$`n \mapsto \{n, -\}|_{N^\circ}`
+({forward (full := TauCeti.SkewLatticeDatum.skewMap)}`SkewLatticeDatum.skewMap`) and its negative,
+the directed normal $`n \mapsto \{-, n\}|_{N^\circ}`
+({forward (full := TauCeti.SkewLatticeDatum.directedNormal)}`SkewLatticeDatum.directedNormal`). For
+$`y \in N_{\mathrm{uf}} \cap N^\circ` the form gives the integral functional
+$`\{-, y\} : N \to \mathbb{Z}`
+({forward (full := TauCeti.SkewLatticeDatum.integralFlip)}`SkewLatticeDatum.integralFlip`).
 
-Morphisms of skew lattice data (`SkewLatticeDatum.Hom`) are integral linear maps preserving
-both sublattices and pulling back the skew form, and `SkewLatticeDatum.Equiv` packages
-isomorphisms.
+Morphisms of skew lattice data
+({forward (full := TauCeti.SkewLatticeDatum.Hom)}`SkewLatticeDatum.Hom`) are integral linear maps
+preserving both sublattices and pulling back the skew form, and
+{forward (full := TauCeti.SkewLatticeDatum.Equiv)}`SkewLatticeDatum.Equiv` packages isomorphisms.
 
 ## References
 
-* M. Gross, P. Hacking, S. Keel, and M. Kontsevich, *Canonical bases for cluster algebras*,
+* M. Gross, P. Hacking, S. Keel, and M. Kontsevich, _Canonical bases for cluster algebras_,
   J. Amer. Math. Soc. 31 (2018), 497–608, §1 and Appendix B.
-* T. Nakanishi, *Cluster algebras and scattering diagrams*, MSJ Memoirs 41, Mathematical
+* T. Nakanishi, _Cluster algebras and scattering diagrams_, MSJ Memoirs 41, Mathematical
   Society of Japan, 2023, §§1–3.
 -/
 
@@ -47,27 +58,29 @@ noncomputable section
 
 namespace TauCeti
 
-/-- A skew lattice datum consists of a finite free lattice `N`, a saturated unfrozen sublattice
-`N_uf`, a finite-index sublattice `N°`, and a rational skew-symmetric bilinear form `{-, -}` with
-`{N_uf, N°} ⊆ ℤ` and `{N, N_uf ∩ N°} ⊆ ℤ`. -/
+/-- A skew lattice datum consists of a finite free lattice {lean}`N`, a saturated unfrozen
+sublattice $`N_{\mathrm{uf}}`, a finite-index sublattice $`N^\circ`, and a rational skew-symmetric
+bilinear form $`\{-, -\}` with $`\{N_{\mathrm{uf}}, N^\circ\} \subseteq \mathbb{Z}` and
+$`\{N, N_{\mathrm{uf}} \cap N^\circ\} \subseteq \mathbb{Z}`. -/
 structure SkewLatticeDatum (N : Type*) [AddCommGroup N] [Module.Finite ℤ N]
     [Module.Free ℤ N] where
-  /-- The saturated unfrozen sublattice `N_uf`. -/
+  /-- The saturated unfrozen sublattice $`N_{\mathrm{uf}}`. -/
   unfrozen : Submodule ℤ N
-  /-- `N_uf` is saturated: `c • n ∈ N_uf` with `c ≠ 0` implies `n ∈ N_uf`. -/
+  /-- $`N_{\mathrm{uf}}` is saturated: $`c \cdot n \in N_{\mathrm{uf}}` with $`c \ne 0` implies
+  $`n \in N_{\mathrm{uf}}`. -/
   unfrozen_saturated : (Submodule.saturation (nonZeroDivisors ℤ)).IsClosed unfrozen
-  /-- The finite-index dual sublattice `N°`. -/
+  /-- The finite-index dual sublattice $`N^\circ`. -/
   dualSublattice : Submodule ℤ N
-  /-- `N°` has finite index in `N`. -/
+  /-- $`N^\circ` has finite index in {lean}`N`. -/
   dualSublattice_finiteIndex : dualSublattice.toAddSubgroup.FiniteIndex
-  /-- The rational skew-symmetric bilinear form `{-, -}`. -/
+  /-- The rational skew-symmetric bilinear form $`\{-, -\}`. -/
   form : N →ₗ[ℤ] N →ₗ[ℤ] ℚ
-  /-- Skew-symmetry of `{-, -}`. -/
+  /-- Skew-symmetry of $`\{-, -\}`. -/
   form_skew : ∀ x y, form x y = -form y x
-  /-- Integrality `{N_uf, N°} ⊆ ℤ`. -/
+  /-- Integrality $`\{N_{\mathrm{uf}}, N^\circ\} \subseteq \mathbb{Z}`. -/
   form_unfrozen_dualSublattice_den_eq_one :
     ∀ {x y}, x ∈ unfrozen → y ∈ dualSublattice → (form x y).den = 1
-  /-- Integrality `{N, N_uf ∩ N°} ⊆ ℤ`. -/
+  /-- Integrality $`\{N, N_{\mathrm{uf}} \cap N^\circ\} \subseteq \mathbb{Z}`. -/
   form_unfrozen_inf_dualSublattice_den_eq_one :
     ∀ (x : N) {y}, y ∈ unfrozen ⊓ dualSublattice → (form x y).den = 1
 
@@ -79,7 +92,7 @@ section Basic
 
 variable {N : Type*} [AddCommGroup N] [Module.Finite ℤ N] [Module.Free ℤ N]
 
-/-- Two skew lattice data on `N` are equal if they have the same unfrozen sublattice,
+/-- Two skew lattice data on {lean}`N` are equal if they have the same unfrozen sublattice,
 dual sublattice, and skew form. -/
 @[ext]
 theorem ext {d₁ d₂ : SkewLatticeDatum N} (hu : d₁.unfrozen = d₂.unfrozen)
@@ -93,7 +106,7 @@ theorem ext {d₁ d₂ : SkewLatticeDatum N} (hu : d₁.unfrozen = d₂.unfrozen
 
 variable (d : SkewLatticeDatum N)
 
-/-- Skew-symmetry forces `{x, x} = 0`. -/
+/-- Skew-symmetry forces $`\{x, x\} = 0`. -/
 @[simp]
 theorem form_self (x : N) : d.form x x = 0 := by
   have h := d.form_skew x x
@@ -110,29 +123,30 @@ theorem mem_unfrozen_of_nsmul_mem {c : ℕ} (hc : c ≠ 0) {n : N}
     (h : c • n ∈ d.unfrozen) : n ∈ d.unfrozen :=
   d.mem_unfrozen_of_zsmul_mem (Int.natCast_ne_zero.mpr hc) (by simpa using h)
 
-/-- The quotient `N ⧸ N_uf` is torsion-free because `N_uf` is saturated. -/
+/-- The quotient $`N / N_{\mathrm{uf}}` is torsion-free because $`N_{\mathrm{uf}}` is saturated. -/
 instance isTorsionFree_quotient_unfrozen : Module.IsTorsionFree ℤ (N ⧸ d.unfrozen) :=
   Submodule.isTorsionFree_quotient_iff.mpr fun c x hc hcx ↦
     Submodule.isClosed_saturation_iff.mp d.unfrozen_saturated c
       (mem_nonZeroDivisors_of_ne_zero hc.ne_zero) x hcx
 
-/-- The saturated unfrozen sublattice admits a complementary submodule in `N`. -/
+/-- The saturated unfrozen sublattice admits a complementary submodule in {lean}`N`. -/
 theorem exists_isCompl_unfrozen : ∃ T : Submodule ℤ N, IsCompl d.unfrozen T :=
   d.unfrozen.exists_isCompl_iff_isTorsionFree_quotient.mpr d.isTorsionFree_quotient_unfrozen
 
-/-- `{N°, N_uf} ⊆ ℤ` by skew-symmetry. -/
+/-- $`\{N^\circ, N_{\mathrm{uf}}\} \subseteq \mathbb{Z}` by skew-symmetry. -/
 theorem form_dualSublattice_unfrozen_den_eq_one {x y : N} (hx : x ∈ d.dualSublattice)
     (hy : y ∈ d.unfrozen) : (d.form x y).den = 1 := by
   rw [d.form_skew, Rat.neg_den]
   exact d.form_unfrozen_dualSublattice_den_eq_one hy hx
 
-/-- `{N_uf ∩ N°, N} ⊆ ℤ` by skew-symmetry. -/
+/-- $`\{N_{\mathrm{uf}} \cap N^\circ, N\} \subseteq \mathbb{Z}` by skew-symmetry. -/
 theorem form_unfrozen_inf_dualSublattice_left_den_eq_one {x : N}
     (hx : x ∈ d.unfrozen ⊓ d.dualSublattice) (y : N) : (d.form x y).den = 1 := by
   rw [d.form_skew, Rat.neg_den]
   exact d.form_unfrozen_inf_dualSublattice_den_eq_one y hx
 
-/-- If `k • y ∈ N°` and either `x` or `y` lies in `N_uf`, then `{x, y} * k` is an integer. -/
+/-- If $`k \cdot y \in N^\circ` and either {lean}`x` or {lean}`y` lies in $`N_{\mathrm{uf}}`, then
+$`\{x, y\} \cdot k` is an integer. -/
 theorem form_mul_intCast_den_eq_one_of_zsmul_mem {x y : N} {k : ℤ}
     (hk : k • y ∈ d.dualSublattice) (h : x ∈ d.unfrozen ∨ y ∈ d.unfrozen) :
     (d.form x y * k).den = 1 := by
@@ -141,30 +155,32 @@ theorem form_mul_intCast_den_eq_one_of_zsmul_mem {x y : N} {k : ℤ}
   · exact d.form_unfrozen_dualSublattice_den_eq_one hx hk
   · exact d.form_unfrozen_inf_dualSublattice_den_eq_one x ⟨d.unfrozen.smul_mem k hy, hk⟩
 
-/-- On `N_uf × N°`, the skew form equals the integer cast of its numerator. -/
+/-- On $`N_{\mathrm{uf}} \times N^\circ`, the skew form equals the integer cast of its numerator. -/
 theorem intCast_form_num_of_mem_unfrozen_of_mem_dualSublattice {x y : N}
     (hx : x ∈ d.unfrozen) (hy : y ∈ d.dualSublattice) : ((d.form x y).num : ℚ) = d.form x y :=
   Rat.intCast_num_of_den_eq_one (d.form_unfrozen_dualSublattice_den_eq_one hx hy)
 
-/-- On `N × (N_uf ∩ N°)`, the skew form equals the integer cast of its numerator. -/
+/-- On $`N \times (N_{\mathrm{uf}} \cap N^\circ)`, the skew form equals the integer cast of its
+numerator. -/
 theorem intCast_form_num_of_mem_unfrozen_inf_dualSublattice (x : N) {y : N}
     (hy : y ∈ d.unfrozen ⊓ d.dualSublattice) : ((d.form x y).num : ℚ) = d.form x y :=
   Rat.intCast_num_of_den_eq_one (d.form_unfrozen_inf_dualSublattice_den_eq_one x hy)
 
-/-- For `y ∈ N_uf ∩ N°`, the integral linear functional `{-, y} : N → ℤ`. -/
+/-- For $`y \in N_{\mathrm{uf}} \cap N^\circ`, the integral linear functional
+$`\{-, y\} : N \to \mathbb{Z}`. -/
 def integralFlip (y : ↥(d.unfrozen ⊓ d.dualSublattice)) : Module.Dual ℤ N :=
   (d.form.flip y.val).codRestrictOfInjective (Int.castAddHom ℚ).toIntLinearMap
     (Int.cast_injective (α := ℚ)) fun x ↦
       ⟨_, d.intCast_form_num_of_mem_unfrozen_inf_dualSublattice x y.property⟩
 
-/-- Casting `integralFlip y x` to `ℚ` recovers the skew form `{x, y}`. -/
+/-- Casting {lean}`d.integralFlip y x` to $`\mathbb{Q}` recovers the skew form $`\{x, y\}`. -/
 @[simp]
 theorem intCast_integralFlip_apply (y : ↥(d.unfrozen ⊓ d.dualSublattice)) (x : N) :
     (d.integralFlip y x : ℚ) = d.form x y :=
   LinearMap.codRestrictOfInjective_comp_apply (d.form.flip y.val)
     (Int.castAddHom ℚ).toIntLinearMap _ _ x
 
-/-- The functional `{-, y}` annihilates `y`. -/
+/-- The functional $`\{-, y\}` annihilates {lean}`y`. -/
 @[simp]
 theorem integralFlip_apply_self (y : ↥(d.unfrozen ⊓ d.dualSublattice)) :
     d.integralFlip y y = 0 :=
@@ -180,7 +196,8 @@ variable {N : Type*} [AddCommGroup N] [Module.Finite ℤ N] [Module.Free ℤ N]
 private theorem index_cast_ne_zero : (d.dualSublattice.toAddSubgroup.index : ℚ) ≠ 0 :=
   Nat.cast_ne_zero.mpr AddSubgroup.index_ne_zero
 
-/-- The rational pairing `N × M° → ℚ` extending the integer pairing on `N° × M°`. -/
+/-- The rational pairing $`N \times M^\circ \to \mathbb{Q}` extending the integer pairing on
+$`N^\circ \times M^\circ`. -/
 def pair : N →ₗ[ℤ] Module.Dual ℤ d.dualSublattice →ₗ[ℤ] ℚ :=
   let idx := d.dualSublattice.toAddSubgroup.index
   let scale := (DistribSMul.toLinearMap ℤ N idx).codRestrict d.dualSublattice
@@ -202,7 +219,9 @@ private theorem pair_apply (n : N) (φ : Module.Dual ℤ d.dualSublattice) :
   exact LinearMap.codRestrict_apply d.dualSublattice
     (DistribSMul.toLinearMap ℤ N d.dualSublattice.toAddSubgroup.index) n
 
-/-- The pairing can be computed using any nonzero natural multiple of `n` that lies in `N°`. -/
+/-- The pairing can be computed using any nonzero natural multiple of {lean}`n` that lies in
+$`N^\circ`.
+-/
 theorem pair_eq_div_of_nsmul_mem {n : N} {k : ℕ} (hk : k ≠ 0) (hkn : k • n ∈ d.dualSublattice)
     (φ : Module.Dual ℤ d.dualSublattice) :
     d.pair n φ = (φ ⟨k • n, hkn⟩ : ℚ) / (k : ℚ) := by
@@ -221,29 +240,32 @@ theorem pair_eq_div_of_nsmul_mem {n : N} {k : ℕ} (hk : k ≠ 0) (hkn : k • n
   rw [pair_apply, div_eq_div_iff d.index_cast_ne_zero hk']
   linarith
 
-/-- On `N° × M°`, `pair` agrees with the canonical integer evaluation. -/
+/-- On $`N^\circ \times M^\circ`, {name}`pair` agrees with the canonical integer evaluation. -/
 @[simp]
 theorem pair_of_mem {n : N} (hn : n ∈ d.dualSublattice)
     (φ : Module.Dual ℤ d.dualSublattice) : d.pair n φ = (φ ⟨n, hn⟩ : ℚ) := by
   have h := d.pair_eq_div_of_nsmul_mem one_ne_zero (by simpa using hn) φ
   simpa using h
 
-/-- The pairing can be computed using any nonzero integer multiple of `n` that lies in `N°`. -/
+/-- The pairing can be computed using any nonzero integer multiple of {lean}`n` that lies in
+$`N^\circ`.
+-/
 theorem pair_eq_div_of_zsmul_mem {n : N} {k : ℤ} (hk : k ≠ 0) (hkn : k • n ∈ d.dualSublattice)
     (φ : Module.Dual ℤ d.dualSublattice) :
     d.pair n φ = (φ ⟨k • n, hkn⟩ : ℚ) / (k : ℚ) := by
   rw [← d.pair_of_mem hkn, map_zsmul, LinearMap.smul_apply, zsmul_eq_mul,
     mul_div_cancel_left₀ _ (Int.cast_ne_zero.mpr hk)]
 
-/-- Pairing `n ∈ N` with a functional from `M = Hom(N, ℤ)` agrees with direct evaluation. -/
+/-- Pairing $`n \in N` with a functional from $`M = \operatorname{Hom}(N, \mathbb{Z})` agrees with
+direct evaluation. -/
 @[simp]
 theorem pair_dualRestrict (n : N) (ψ : Module.Dual ℤ N) :
     d.pair n (d.dualSublattice.dualRestrict ψ) = (ψ n : ℚ) := by
   rw [pair_apply, Submodule.dualRestrict_apply, map_nsmul, nsmul_eq_mul, Int.cast_mul,
     Int.cast_natCast, mul_div_cancel_left₀ _ d.index_cast_ne_zero]
 
-/-- Any `ℚ`-valued bilinear pairing on `N × M°` that restricts to evaluation on `N° × M°`
-equals `pair`. -/
+/-- Any $`\mathbb{Q}`-valued bilinear pairing on $`N \times M^\circ` that restricts to evaluation on
+$`N^\circ \times M^\circ` equals {name}`pair`. -/
 theorem eq_pair_of_restrict {B : N →ₗ[ℤ] Module.Dual ℤ d.dualSublattice →ₗ[ℤ] ℚ}
     (hB : ∀ (y : d.dualSublattice) (φ : Module.Dual ℤ d.dualSublattice), B y.val φ = (φ y : ℚ)) :
     B = d.pair := by
@@ -258,7 +280,7 @@ theorem eq_pair_of_restrict {B : N →ₗ[ℤ] Module.Dual ℤ d.dualSublattice 
   have hn := d.dualSublattice.toAddSubgroup.nsmul_index_mem n
   rw [h1, h2, hB ⟨_, hn⟩ φ, d.pair_of_mem hn φ]
 
-/-- The pairing detects zero in `M°`. -/
+/-- The pairing detects zero in $`M^\circ`. -/
 theorem forall_pair_eq_zero_iff_right (φ : Module.Dual ℤ d.dualSublattice) :
     (∀ n : N, d.pair n φ = 0) ↔ φ = 0 := by
   refine ⟨fun h ↦ ?_, fun h n ↦ by simp [h]⟩
@@ -267,20 +289,20 @@ theorem forall_pair_eq_zero_iff_right (φ : Module.Dual ℤ d.dualSublattice) :
   rw [d.pair_of_mem y.property φ, Int.cast_eq_zero] at hy
   exact hy
 
-/-- The pairing detects zero in `N`. -/
+/-- The pairing detects zero in {lean}`N`. -/
 theorem forall_pair_eq_zero_iff_left (n : N) :
     (∀ φ : Module.Dual ℤ d.dualSublattice, d.pair n φ = 0) ↔ n = 0 := by
   refine ⟨fun h ↦ ?_, fun h φ ↦ by simp [h]⟩
   exact (Module.forall_dual_apply_eq_zero_iff ℤ n).mp fun ψ ↦ by
     simpa using h (d.dualSublattice.dualRestrict ψ)
 
-/-- The map `p₁* : N_uf → M°` sending `n` to `{n, -}|_{N°}`. -/
+/-- The map $`p_1^* : N_{\mathrm{uf}} \to M^\circ` sending $`n` to $`\{n, -\}|_{N^\circ}`. -/
 def skewMap : d.unfrozen →ₗ[ℤ] Module.Dual ℤ d.dualSublattice :=
   ((d.form.domRestrict₁₂ d.unfrozen d.dualSublattice).codRestrict₂
     (Int.castAddHom ℚ).toIntLinearMap (Int.cast_injective (α := ℚ))) fun n y ↦
       ⟨_, d.intCast_form_num_of_mem_unfrozen_of_mem_dualSublattice n.property y.property⟩
 
-/-- Evaluating `p₁*(n)` on `y ∈ N°` recovers `{n, y}` as an integer. -/
+/-- Evaluating $`p_1\cdot(n)` on $`y \in N^\circ` recovers $`\{n, y\}` as an integer. -/
 @[simp]
 theorem intCast_skewMap_apply (n : d.unfrozen) (y : d.dualSublattice) :
     (d.skewMap n y : ℚ) = d.form n.val y.val := by
@@ -288,7 +310,7 @@ theorem intCast_skewMap_apply (n : d.unfrozen) (y : d.dualSublattice) :
   exact LinearMap.codRestrict₂_apply (d.form.domRestrict₁₂ d.unfrozen d.dualSublattice)
     (Int.castAddHom ℚ).toIntLinearMap _ _ n y
 
-/-- For `x ∈ N` and `n ∈ N_uf`, `⟨x, p₁*(n)⟩ = {n, x}`. -/
+/-- For $`x \in N` and $`n \in N_{\mathrm{uf}}`, $`\langle x, p_1^*(n)\rangle = \{n, x\}`. -/
 @[simp]
 theorem pair_skewMap (x : N) (n : d.unfrozen) :
     d.pair x (d.skewMap n) = d.form n.val x := by
@@ -296,31 +318,33 @@ theorem pair_skewMap (x : N) (n : d.unfrozen) :
     (d.dualSublattice.toAddSubgroup.nsmul_index_mem x),
     d.intCast_skewMap_apply, map_nsmul, nsmul_eq_mul, mul_div_cancel_left₀ _ d.index_cast_ne_zero]
 
-/-- `p₁*(n)` annihilates `n`. -/
+/-- $`p_1\cdot(n)` annihilates {lean}`n`. -/
 theorem pair_self_skewMap (n : d.unfrozen) : d.pair n.val (d.skewMap n) = 0 := by
   simp
 
-/-- The directed normal of `n ∈ N_uf`, namely `y ↦ {y, n}` (`-p₁*(n)`). -/
+/-- The directed normal of $`n \in N_{\mathrm{uf}}`, namely $`y \mapsto \{y, n\}` ($`-p_1\cdot(n)`).
+-/
 def directedNormal : d.unfrozen →ₗ[ℤ] Module.Dual ℤ d.dualSublattice :=
   -d.skewMap
 
-/-- `directedNormal` is the negative of `skewMap`. -/
+/-- {name}`directedNormal` is the negative of {name}`skewMap`. -/
 theorem directedNormal_def (n : d.unfrozen) : d.directedNormal n = -d.skewMap n := (rfl)
 
-/-- Evaluating the directed normal of `n` on `y ∈ N°` gives `{y, n}`. -/
+/-- Evaluating the directed normal of {lean}`n` on $`y \in N^\circ` gives $`\{y, n\}`. -/
 @[simp]
 theorem intCast_directedNormal_apply (n : d.unfrozen) (y : d.dualSublattice) :
     (d.directedNormal n y : ℚ) = d.form y.val n.val := by
   rw [directedNormal_def, LinearMap.neg_apply, Int.cast_neg, d.intCast_skewMap_apply,
     d.form_skew, neg_neg]
 
-/-- For `x ∈ N` and `n ∈ N_uf`, pairing `x` with the directed normal of `n` gives `{x, n}`. -/
+/-- For $`x \in N` and $`n \in N_{\mathrm{uf}}`, pairing {lean}`x` with the directed normal of
+{lean}`n` gives $`\{x, n\}`. -/
 @[simp]
 theorem pair_directedNormal (x : N) (n : d.unfrozen) :
     d.pair x (d.directedNormal n) = d.form x n.val := by
   rw [directedNormal_def, map_neg, d.pair_skewMap, d.form_skew, neg_neg]
 
-/-- The directed normal of `n` annihilates `n`. -/
+/-- The directed normal of {lean}`n` annihilates {lean}`n`. -/
 theorem pair_self_directedNormal (n : d.unfrozen) :
     d.pair n.val (d.directedNormal n) = 0 := by
   simp
@@ -332,7 +356,7 @@ section DirectedNormal
 variable {N : Type*} [AddCommGroup N] [Module.Finite ℤ N] [Module.Free ℤ N]
   {d : SkewLatticeDatum N}
 
-/-- Pairing with a directed normal expands the skew form along any finite basis of `N`. -/
+/-- Pairing with a directed normal expands the skew form along any finite basis of {lean}`N`. -/
 theorem pair_directedNormal_eq_sum (d : SkewLatticeDatum N) {I : Type*} [Fintype I]
     (b : Module.Basis I ℤ N) (x : N) (n : d.unfrozen) :
     d.pair x (d.directedNormal n) = ∑ j, (b.repr n.val j : ℚ) * d.form x (b j) := by
@@ -340,14 +364,14 @@ theorem pair_directedNormal_eq_sum (d : SkewLatticeDatum N) {I : Type*} [Fintype
   conv_lhs => rw [← b.sum_repr n.val]
   simp only [map_sum, map_zsmul, zsmul_eq_mul]
 
-/-- In a rank-two basis `b`, the directed normal `-p₁^*(n)` pairs with `b 0` to give
-`n_1 * {e_0, e_1}`. -/
+/-- In a rank-two basis {lean}`b`, the directed normal $`-p_1^*(n)` pairs with {lean}`b 0` to give
+$`n_1 \cdot \{e_0, e_1\}`. -/
 theorem pair_basis_zero_directedNormal (b : Module.Basis (Fin 2) ℤ N) (n : d.unfrozen) :
     d.pair (b 0) (d.directedNormal n) = (b.repr n.val 1 : ℚ) * d.form (b 0) (b 1) := by
   simp only [d.pair_directedNormal_eq_sum b, Fin.sum_univ_two, d.form_self, mul_zero, zero_add]
 
-/-- In a rank-two basis `b`, the directed normal `-p₁^*(n)` pairs with `b 1` to give
-`-n_0 * {e_0, e_1}`. -/
+/-- In a rank-two basis {lean}`b`, the directed normal $`-p_1^*(n)` pairs with {lean}`b 1` to give
+$`-n_0 \cdot \{e_0, e_1\}`. -/
 theorem pair_basis_one_directedNormal (b : Module.Basis (Fin 2) ℤ N) (n : d.unfrozen) :
     d.pair (b 1) (d.directedNormal n) = -(b.repr n.val 0 : ℚ) * d.form (b 0) (b 1) := by
   rw [d.pair_directedNormal_eq_sum b, Fin.sum_univ_two, d.form_self, mul_zero, add_zero,
@@ -362,10 +386,10 @@ variable {N₁ N₂ N₃ : Type*}
   [AddCommGroup N₂] [Module.Finite ℤ N₂] [Module.Free ℤ N₂]
   [AddCommGroup N₃] [Module.Finite ℤ N₃] [Module.Free ℤ N₃]
 
-/-- A morphism of skew lattice data is an integral linear map carrying `N_uf` and `N°` into
-their counterparts and preserving the rational skew form. -/
+/-- A morphism of skew lattice data is an integral linear map carrying $`N_{\mathrm{uf}}` and
+$`N^\circ` into their counterparts and preserving the rational skew form. -/
 structure Hom (d₁ : SkewLatticeDatum N₁) (d₂ : SkewLatticeDatum N₂) where
-  /-- The underlying `ℤ`-linear map between ambient lattices. -/
+  /-- The underlying $`\mathbb{Z}`-linear map between ambient lattices. -/
   toLinearMap : N₁ →ₗ[ℤ] N₂
   /-- The unfrozen sublattice maps into the target unfrozen sublattice. -/
   map_unfrozen : ∀ {x}, x ∈ d₁.unfrozen → toLinearMap x ∈ d₂.unfrozen
@@ -395,7 +419,7 @@ instance : LinearMapClass (d₁.Hom d₂) ℤ N₁ N₂ where
 theorem ext {f g : d₁.Hom d₂} (h : ∀ x, f x = g x) : f = g :=
   DFunLike.ext f g h
 
-/-- Coercion to `FunLike` agrees with `toLinearMap`. -/
+/-- Coercion to {name}`FunLike` agrees with {name}`toLinearMap`. -/
 @[simp]
 theorem toLinearMap_apply (f : d₁.Hom d₂) (x : N₁) : f.toLinearMap x = f x := (rfl)
 
@@ -445,7 +469,7 @@ theorem comp_assoc {N₄ : Type*} [AddCommGroup N₄] [Module.Finite ℤ N₄] [
 def restrictUnfrozen (f : d₁.Hom d₂) : d₁.unfrozen →ₗ[ℤ] d₂.unfrozen :=
   f.toLinearMap.restrict fun _ h ↦ f.map_unfrozen h
 
-/-- Evaluation of `restrictUnfrozen`. -/
+/-- Evaluation of {name}`restrictUnfrozen`. -/
 @[simp]
 theorem restrictUnfrozen_apply (f : d₁.Hom d₂) (x : d₁.unfrozen) :
     (f.restrictUnfrozen x : N₂) = f x.val := (rfl)
@@ -454,17 +478,17 @@ theorem restrictUnfrozen_apply (f : d₁.Hom d₂) (x : d₁.unfrozen) :
 def restrictDualSublattice (f : d₁.Hom d₂) : d₁.dualSublattice →ₗ[ℤ] d₂.dualSublattice :=
   f.toLinearMap.restrict fun _ h ↦ f.map_dualSublattice h
 
-/-- Evaluation of `restrictDualSublattice`. -/
+/-- Evaluation of {name}`restrictDualSublattice`. -/
 @[simp]
 theorem restrictDualSublattice_apply (f : d₁.Hom d₂) (y : d₁.dualSublattice) :
     (f.restrictDualSublattice y : N₂) = f y.val := (rfl)
 
-/-- Contravariant map `M₂° → M₁°` induced on dual lattices. -/
+/-- Contravariant map $`M_2^\circ \to M_1^\circ` induced on dual lattices. -/
 def dualMap (f : d₁.Hom d₂) :
     Module.Dual ℤ d₂.dualSublattice →ₗ[ℤ] Module.Dual ℤ d₁.dualSublattice :=
   f.restrictDualSublattice.dualMap
 
-/-- Evaluation of `Hom.dualMap`. -/
+/-- Evaluation of {name}`Hom.dualMap`. -/
 @[simp]
 theorem dualMap_apply (f : d₁.Hom d₂) (φ : Module.Dual ℤ d₂.dualSublattice)
     (y : d₁.dualSublattice) : f.dualMap φ y = φ (f.restrictDualSublattice y) := (rfl)
@@ -484,7 +508,7 @@ theorem pair_dualMap (f : d₁.Hom d₂) (x : N₁) (φ : Module.Dual ℤ d₂.d
     rw [restrictDualSublattice_apply, map_nsmul]
   rw [dualMap_apply, hsub]
 
-/-- Morphisms intertwine `p₁*` contravariantly on `M°`. -/
+/-- Morphisms intertwine $`p_1^*` contravariantly on $`M^\circ`. -/
 theorem dualMap_skewMap (f : d₁.Hom d₂) (n : d₁.unfrozen) :
     f.dualMap (d₂.skewMap (f.restrictUnfrozen n)) = d₁.skewMap n := by
   ext y
@@ -492,7 +516,7 @@ theorem dualMap_skewMap (f : d₁.Hom d₂) (n : d₁.unfrozen) :
   rw [dualMap_apply, d₂.intCast_skewMap_apply, d₁.intCast_skewMap_apply,
     restrictUnfrozen_apply, restrictDualSublattice_apply, form_apply_apply]
 
-/-- Morphisms intertwine directed normals contravariantly on `M°`. -/
+/-- Morphisms intertwine directed normals contravariantly on $`M^\circ`. -/
 theorem dualMap_directedNormal (f : d₁.Hom d₂) (n : d₁.unfrozen) :
     f.dualMap (d₂.directedNormal (f.restrictUnfrozen n)) = d₁.directedNormal n := by
   rw [directedNormal_def, directedNormal_def, map_neg, f.dualMap_skewMap]
@@ -502,7 +526,7 @@ end Hom
 /-- An isomorphism of skew lattice data is an integral linear equivalence preserving both
 sublattices and the rational skew form. -/
 structure Equiv (d₁ : SkewLatticeDatum N₁) (d₂ : SkewLatticeDatum N₂) where
-  /-- The underlying `ℤ`-linear equivalence between ambient lattices. -/
+  /-- The underlying $`\mathbb{Z}`-linear equivalence between ambient lattices. -/
   toLinearEquiv : N₁ ≃ₗ[ℤ] N₂
   /-- Preservation and reflection of the unfrozen sublattice. -/
   map_unfrozen_iff : ∀ x, toLinearEquiv x ∈ d₂.unfrozen ↔ x ∈ d₁.unfrozen
@@ -535,7 +559,7 @@ instance : LinearEquivClass (d₁.Equiv d₂) ℤ N₁ N₂ where
 theorem ext {e₁ e₂ : d₁.Equiv d₂} (h : ∀ x, e₁ x = e₂ x) : e₁ = e₂ :=
   DFunLike.ext e₁ e₂ h
 
-/-- Coercion to `EquivLike` agrees with `toLinearEquiv`. -/
+/-- Coercion to {name}`EquivLike` agrees with {name}`toLinearEquiv`. -/
 @[simp]
 theorem toLinearEquiv_apply (e : d₁.Equiv d₂) (x : N₁) : e.toLinearEquiv x = e x := (rfl)
 
@@ -557,14 +581,14 @@ theorem form_apply_apply (e : d₁.Equiv d₂) (x y : N₁) :
     d₂.form (e x) (e y) = d₁.form x y :=
   e.map_form x y
 
-/-- Forget invertibility to obtain a `SkewLatticeDatum.Hom`. -/
+/-- Forget invertibility to obtain a {name}`SkewLatticeDatum.Hom`. -/
 def toHom (e : d₁.Equiv d₂) : d₁.Hom d₂ where
   toLinearMap := e.toLinearEquiv.toLinearMap
   map_unfrozen h := (e.map_unfrozen_iff _).mpr h
   map_dualSublattice h := (e.map_dualSublattice_iff _).mpr h
   map_form := e.map_form
 
-/-- Evaluation of `Equiv.toHom`. -/
+/-- Evaluation of {name}`Equiv.toHom`. -/
 @[simp]
 theorem toHom_apply (e : d₁.Equiv d₂) (x : N₁) : e.toHom x = e x := (rfl)
 
@@ -632,13 +656,13 @@ theorem toHom_trans (e₁ : d₁.Equiv d₂) (e₂ : d₂.Equiv d₃) :
     (e₁.trans e₂).toHom = e₂.toHom.comp e₁.toHom :=
   Hom.ext fun _ ↦ rfl
 
-/-- Composing `toHom` with `symm.toHom` on the right gives the identity morphism. -/
+/-- Composing {name}`toHom` with {lean}`e.symm.toHom` on the right gives the identity morphism. -/
 @[simp]
 theorem toHom_comp_symm (e : d₁.Equiv d₂) : e.toHom.comp e.symm.toHom = Hom.id d₂ := by
   ext y
   simp
 
-/-- Composing `symm.toHom` with `toHom` on the left gives the identity morphism. -/
+/-- Composing {lean}`e.symm.toHom` with {name}`toHom` on the left gives the identity morphism. -/
 @[simp]
 theorem symm_comp_toHom (e : d₁.Equiv d₂) : e.symm.toHom.comp e.toHom = Hom.id d₁ := by
   ext x

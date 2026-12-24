@@ -12,34 +12,40 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The reduced action and its intrinsic first variation
 
-For a smooth family `g(t)` and terminal time `T`, the backward action of `γ` is
-`∫ √τ (Scal_(g(T - τ))(γ(τ)) + g(T - τ)(γ'(τ), γ'(τ))) dτ`.
-Under `τ = s²` and `γ = α ∘ sqrt`, it equals the regularized action
-`∫ [g(T - s²)(α', α') / 2 + 2s² Scal_(g(T - s²))(α)] ds`.
+For a smooth family $`g(t)` and terminal time $`T`, the backward action of $`\gamma` is
+$`\int \sqrt{\tau}\,\left(\operatorname{Scal}_{g(T - \tau)}(\gamma(\tau)) + g(T - \tau)(\gamma'(\tau), \gamma'(\tau))\right)\,d\tau`.
+Under $`\tau = s^2` and $`\gamma = \alpha \circ \operatorname{sqrt}`, it equals the regularized
+action
+$`\int \left[g(T - s^2)(\alpha', \alpha') / 2 + 2s^2 \operatorname{Scal}_{g(T - s^2)}(\alpha)\right]\,ds`.
 This law permits initial square time zero; it uses differentiability only in the open segment.
 
-The first variation has endpoint momentum `g(V, α')` and the interior
-`regularizedReducedMetricEulerPairing`, which uses the square-time metric derivative
-evaluated on the fixed central point, variation vector and velocity. The fixed-endpoint
-formula retains only the interior integral. Under the contracted forward Ricci equation,
-the square-time derivative contributes `4s Ric(V, α')` and the pairing agrees with
-`regularizedReducedEulerCovector`. The metric and scalar curvature have explicit joint
-`C¹` regularity along the central path.
+The first variation has endpoint momentum $`g(V, \alpha')` and the interior
+{forward (full := TauCeti.Manifold.regularizedReducedMetricEulerPairing)}`regularizedReducedMetricEulerPairing`,
+which uses the square-time metric derivative evaluated on the fixed central point, variation vector
+and velocity. The fixed-endpoint formula retains only the interior integral. Under the contracted
+forward Ricci equation, the square-time derivative contributes $`4s \operatorname{Ric}(V, \alpha')`
+and the pairing agrees with
+{forward (full := TauCeti.Manifold.regularizedReducedEulerCovector)}`regularizedReducedEulerCovector`.
+The metric and scalar curvature have explicit joint $`C^1` regularity along the central path.
 
-The same derivative and integral stationarity at a local minimum hold for the backward action
-of the reparametrized variation `F u ∘ sqrt` on `a²..b²`, for `0 ≤ a ≤ b`. These are statements
-for smooth path segments and a supplied variation; they do not assert minimizer existence or a
-pointwise Euler–Lagrange equation.
+The same derivative and integral stationarity at a local minimum hold for the backward action of the
+reparametrized variation $`F(u) \circ \operatorname{sqrt}` on $`a^2..b^2`, for $`0 \le a \le b`.
+These are statements for smooth path segments and a supplied variation; they do not assert minimizer
+existence or a pointwise Euler–Lagrange equation.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Chapters 6–7.
-* The reduced-action development in `frenzymath/lean-eval-submissions` and
-  `frenzymath/PoincareConjecture`.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Chapters 6–7.
+* The reduced-action development in
+  [frenzymath/lean-eval-submissions](https://github.com/frenzymath/lean-eval-submissions) and
+  [frenzymath/PoincareConjecture](https://github.com/frenzymath/PoincareConjecture).
 -/
 
 public section
@@ -73,7 +79,7 @@ theorem backwardReducedActionDensity_def (T : ℝ) (γ : ℝ → M) (s : ℝ) :
         (g (T - s)).inner (γ s) (curveVelocity I γ s) (curveVelocity I γ s)) := (rfl)
 
 variable (I g) in
-/-- Perelman's backward path action, with the metric evaluated at `T - τ`. -/
+/-- Perelman's backward path action, with the metric evaluated at $`T - \tau`. -/
 def backwardReducedAction (T : ℝ) (γ : ℝ → M) (a b : ℝ) : ℝ :=
   ∫ τ in a..b, backwardReducedActionDensity g T γ τ
 
@@ -237,7 +243,7 @@ private theorem regularized_family_regularity {u s T : ℝ}
     (contMDiffAt_const.mul (contMDiffAt_fst.pow 2)).mul
       (hR.comp (s, F u s) (htime (s, F u s)))⟩
 
-/-- The square-time action density is jointly `C¹` at a variation point. -/
+/-- The square-time action density is jointly $`C^1` at a variation point. -/
 theorem _root_.ContMDiffAt.contDiffAt_regularizedReducedActionDensity {u s T : ℝ}
     (hF : ContMDiffAt 𝓘(ℝ, ℝ × ℝ) I 2 (fun z : ℝ × ℝ ↦ F z.1 z.2) (u, s))
     (hg : ContMDiffAt (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) 1
@@ -333,7 +339,7 @@ theorem regularizedReducedMetricEulerPairing_smul (T : ℝ) (γ : ℝ → M) (s 
   ring
 
 /-- The contracted forward Ricci derivative pulls back under square time with coefficient
-`4s`, at the fixed point and tangent vectors. -/
+$`4s`, at the fixed point and tangent vectors. -/
 private theorem hasDerivAt_inner_comp_squareTime {T s : ℝ} {x : M}
     (V W : TangentSpace I x)
     (hflow : HasDerivAt (fun r ↦ (g r).inner x V W)
@@ -520,8 +526,8 @@ theorem continuousOn_regularizedReducedEulerCovector_variationField {a b T : ℝ
   exact (continuousOn_regularizedReducedMetricEulerPairing_variationField hF hg hR).congr fun s hs ↦
     (regularizedReducedMetricEulerPairing_eq_regularizedReducedEulerCovector _ (hflow s hs)).symm
 
-/-- Square-time substitution identifies the backward action of `α ∘ sqrt` on `a²..b²`
-with the regularized action of `α` on `a..b`, allowing `a = 0`. -/
+/-- Square-time substitution identifies the backward action of {lean}`α ∘ Real.sqrt` on $`a^2..b^2`
+with the regularized action of {lean}`α` on $`a..b`, allowing $`a = 0`. -/
 theorem backwardReducedAction_comp_sqrt {α : ℝ → M} {a b T : ℝ}
     (ha : 0 ≤ a) (hab : a ≤ b)
     (hα : ∀ s ∈ Ioo a b, MDifferentiableAt 𝓘(ℝ, ℝ) I α s) :
@@ -564,7 +570,7 @@ theorem backwardReducedAction_comp_sqrt {α : ℝ → M} {a b T : ℝ}
   field_simp [ne_of_gt hspos]
   ring
 
-/-- Joint `C¹` regularity along the central slice gives the square-time action identity for
+/-- Joint $`C^1` regularity along the central slice gives the square-time action identity for
 all nearby variations, including initial square time zero. -/
 theorem eventuallyEq_backwardReducedAction_comp_sqrt {a b T : ℝ}
     (ha : 0 ≤ a) (hab : a ≤ b)
@@ -678,8 +684,8 @@ theorem hasDerivAt_backwardReducedAction_comp_sqrt {a b T : ℝ}
   exact eventuallyEq_backwardReducedAction_comp_sqrt ha hab
     (fun s hs ↦ (hF s hs).of_le (by norm_num))
 
-/-- At a local minimum of the backward action of `F u ∘ sqrt`, the intrinsic reduced
-Euler–Lagrange pairing integrates to zero against the supplied fixed-endpoint variation. -/
+/-- At a local minimum of the backward action of $`F(u) \circ \operatorname{sqrt}`, the intrinsic
+reduced Euler–Lagrange pairing integrates to zero against the supplied fixed-endpoint variation. -/
 theorem IsFixedEndpointVariation.integral_eq_zero_of_isLocalMin_backwardReducedAction_comp_sqrt
     {a b T : ℝ}
     (ha : 0 ≤ a) (hab : a ≤ b)

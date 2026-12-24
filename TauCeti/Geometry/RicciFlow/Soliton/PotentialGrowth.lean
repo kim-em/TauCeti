@@ -15,6 +15,8 @@ import TauCeti.Geometry.Manifold.Riemannian.IndexForm.RicciIntegral
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Topology.Maps.Proper.CompactlyGenerated
 
+set_option doc.verso true
+
 /-!
 # Growth of gradient Ricci soliton potentials
 
@@ -25,7 +27,7 @@ shrinker potential is proper and attains its minimum.
 
 ## References
 
-* B. Chow et al., *The Ricci Flow: Techniques and Applications*, Part I.
+* B. Chow et al., _The Ricci Flow: Techniques and Applications_, Part I.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/
@@ -140,8 +142,8 @@ private theorem radial_slope_lower_bound
 variable [I.Boundaryless] [CompleteSpace M]
 
 /-- The potential of a complete gradient Ricci soliton with Ricci curvature bounded above
-is bounded below by a quadratic in the distance with leading coefficient `c / 2`.
-For a shrinker `0 < c`, this gives quadratic growth. -/
+is bounded below by a quadratic in the distance with leading coefficient $`c / 2`.
+For a shrinker $`0 < c`, this gives quadratic growth. -/
 theorem exists_quadratic_lower_bound
     (hsol : SatisfiesGradientRicciSolitonEquation (I := I) f c)
     (hf : ContMDiff I 𝓘(ℝ) 2 f)

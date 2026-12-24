@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.RicciFlow.StandardCap.CylindricalEnd
 import TauCeti.LinearAlgebra.Dimension.FactFinrank
 
+set_option doc.verso true
+
 /-!
 # Curvature bounds of a standard cap
 
@@ -17,7 +19,7 @@ bound. In every finite dimension the full curvature norm has a uniform upper bou
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Definition 12.1 and Lemma 12.3.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Definition 12.1 and Lemma 12.3.
 * [LeanEval Poincaré submissions](https://github.com/frenzymath/lean-eval-submissions).
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture).
 -/

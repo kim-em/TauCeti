@@ -11,36 +11,40 @@ public import TauCeti.Geometry.RealAlgebraic.Semialgebraic.Basic
 public import TauCeti.ModelTheory.OMinimal.Basic
 import Mathlib.FieldTheory.IsRealClosed.Real
 import TauCeti.Geometry.RealAlgebraic.CAD.Existence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The semialgebraic o-minimal structure
 
-Over a real closed field `R` whose semialgebraic sets are closed under coordinate projection, the
+Over a real closed field $`R` whose semialgebraic sets are closed under coordinate projection, the
 semialgebraic sets are the definable sets of an o-minimal structure,
-`TauCeti.OMinimalStructure.semialgebraic R`. For `R = ℝ` projection closure is the
-Tarski–Seidenberg theorem, the instance `TauCeti.HasSemialgebraicProjections ℝ` proved by
-cylindrical algebraic decomposition, so the semialgebraic sets form an o-minimal structure on `ℝ`.
+{forward}`TauCeti.OMinimalStructure.semialgebraic` applied to $`R`. For $`R = \mathbb{R}` projection
+closure is the Tarski–Seidenberg theorem, the instance {lean}`TauCeti.HasSemialgebraicProjections ℝ`
+proved by cylindrical algebraic decomposition, so the semialgebraic sets form an o-minimal structure
+on $`\mathbb{R}`.
 
-The one-variable condition is `TauCeti.isSemialgebraic_fin_one_iff`: a subset of `R` is
+The one-variable condition is {forward}`TauCeti.isSemialgebraic_fin_one_iff`: a subset of $`R` is
 semialgebraic exactly when it is a finite union of points and open intervals with endpoints in
-`R ∪ {±∞}`. A semialgebraic subset of `R` is a sign condition on finitely many polynomials, and
-between consecutive roots of these polynomials their signs are constant. Over `ℚ` the
-one-variable condition fails: `{x | x ^ 2 < 2}` is semialgebraic but its endpoints `±√2` are not
-rational.
+$`R \cup \{\pm\infty\}`. A semialgebraic subset of $`R` is a sign condition on finitely many
+polynomials, and between consecutive roots of these polynomials their signs are constant. Over
+$`\mathbb{Q}` the one-variable condition fails: {lean}`{x | x ^ 2 < 2}` is semialgebraic but its
+endpoints $`\pm\sqrt{2}` are not rational.
 
 ## Main results
 
-* `TauCeti.isSemialgebraic_fin_one_iff`: the semialgebraic subsets of `Fin 1 → R` are the finite
-  unions of points and open intervals.
-* `TauCeti.OMinimalStructure.semialgebraic`: the o-minimal structure of semialgebraic sets.
-* `TauCeti.OMinimalStructure.definable_semialgebraic_iff`: its definable sets are the semialgebraic
-  sets.
-* `TauCeti.exists_oMinimalStructure_isSemialgebraic`: over `ℝ`, Tarski–Seidenberg gives an
-  o-minimal structure whose definable sets are exactly the semialgebraic sets.
+* {forward}`TauCeti.isSemialgebraic_fin_one_iff`: the semialgebraic subsets of
+  {forward_lean}`Fin 1 → R` are the finite unions of points and open intervals.
+* {forward}`TauCeti.OMinimalStructure.semialgebraic`: the o-minimal structure of semialgebraic sets.
+* {forward}`TauCeti.OMinimalStructure.definable_semialgebraic_iff`: its definable sets are the
+  semialgebraic sets.
+* {forward}`TauCeti.exists_oMinimalStructure_isSemialgebraic`: over $`\mathbb{R}`, Tarski–Seidenberg
+  gives an o-minimal structure whose definable sets are exactly the semialgebraic sets.
 
 ## References
 
-L. van den Dries, *Tame Topology and o-minimal Structures*, London Mathematical Society Lecture
+L. van den Dries, _Tame Topology and o-minimal Structures_, London Mathematical Society Lecture
 Note Series 248, Cambridge University Press, 1998, Chapter 2.
 -/
 
@@ -52,8 +56,8 @@ namespace TauCeti
 
 variable {R : Type*}
 
-/-- A finite union of points and open intervals of `R`, with endpoints in `R ∪ {±∞}`, is a
-semialgebraic subset of `Fin 1 → R`. -/
+/-- A finite union of points and open intervals of {lean}`R`, with endpoints in
+$`R \cup \{\pm\infty\}`, is a semialgebraic subset of {lean}`Fin 1 → R`. -/
 theorem isSemialgebraic_setOf_mem_or_exists_lt_lt [CommRing R] [LinearOrder R]
     [IsOrderedAddMonoid R] (F : Finset R) (J : Finset (WithBot R × WithTop R)) :
     IsSemialgebraic {x : Fin 1 → R |
@@ -82,9 +86,9 @@ section RealClosed
 
 variable [Field R] [LinearOrder R] [IsStrictOrderedRing R] [IsRealClosed R]
 
-/-- **Semialgebraic subsets of `R`.** Over a real closed field, a subset of `Fin 1 → R` is
+/-- *Semialgebraic subsets of {lean}`R`.* Over a real closed field, a subset of {lean}`Fin 1 → R` is
 semialgebraic if and only if it is a finite union of points and open intervals with endpoints in
-`R ∪ {−∞}` and `R ∪ {+∞}`. -/
+$`R \cup \{-\infty\}` and $`R \cup \{+\infty\}`. -/
 theorem isSemialgebraic_fin_one_iff {s : Set (Fin 1 → R)} :
     IsSemialgebraic s ↔ ∃ (F : Finset R) (J : Finset (WithBot R × WithTop R)),
       s = {x | x 0 ∈ F ∨ ∃ p ∈ J, p.1 < (x 0 : WithBot R) ∧ (x 0 : WithTop R) < p.2} := by
@@ -132,8 +136,8 @@ namespace OMinimalStructure
 variable (R) [Field R] [LinearOrder R] [IsStrictOrderedRing R] [IsRealClosed R]
   [HasSemialgebraicProjections R]
 
-/-- **The semialgebraic o-minimal structure.** Over a real closed field whose semialgebraic sets
-are closed under coordinate projection, such as `ℝ` by the Tarski–Seidenberg theorem, the
+/-- *The semialgebraic o-minimal structure.* Over a real closed field whose semialgebraic sets
+are closed under coordinate projection, such as $`\mathbb{R}` by the Tarski–Seidenberg theorem, the
 semialgebraic sets form an o-minimal structure. -/
 noncomputable def semialgebraic : OMinimalStructure R where
   Definable' _ s := IsSemialgebraic s
@@ -154,8 +158,8 @@ theorem definable_semialgebraic_iff {n : ℕ} {s : Set (Fin n → R)} :
 
 end OMinimalStructure
 
-/-- The semialgebraic sets in every finite power of `ℝ` are exactly the definable sets of
-an o-minimal structure on `ℝ` (van den Dries, Chapter 2). -/
+/-- The semialgebraic sets in every finite power of $`\mathbb{R}` are exactly the definable sets of
+an o-minimal structure on $`\mathbb{R}` (van den Dries, Chapter 2). -/
 theorem exists_oMinimalStructure_isSemialgebraic :
     ∃ S : OMinimalStructure ℝ, ∀ (n : ℕ) (s : Set (Fin n → ℝ)),
       S.Definable n s ↔ IsSemialgebraic s := by

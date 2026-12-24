@@ -8,23 +8,29 @@ module
 public import TauCeti.Geometry.ScatteringDiagram.DirectedDiagram.Adapted
 public import TauCeti.Geometry.ScatteringDiagram.DirectedDiagram.Correction.Sweep
 
+set_option doc.verso true
+
 /-!
 # Sweep corrections from positive meridians
 
-For a diagram consistent through order `k`, choose a small positive triangle
-at each joint of a complex adapted at order `k + 1`. Its order-`k + 1` path
+For a diagram consistent through order $`k`, choose a small positive triangle
+at each joint of a complex adapted at order $`k + 1`. Its order-$`k + 1` path
 product gives the obstruction coefficient via the logarithm. The linear terms
-in degree `k + 1` come from full hyperplanes. At a correction stage this follows
+in degree $`k + 1` come from full hyperplanes. At a correction stage this follows
 from full initial supports and pure lower-order birth logarithms on other walls.
 The resulting correction family uses the same conormal orientations for the triangles
 and for the negative-ray sweeps. The radii can be prescribed independently at each joint.
 
 This uses the directed meridians from
-`Mei/Geometry/ScatteringDiagram/DirectedDiagram/Meridian.lean` and the joint sweep family from
-`Mei/Geometry/ScatteringDiagram/DirectedDiagram/Correction/Boundary.lean` in
-[yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei),
-commit `b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache-2.0).
-Original copyright (c) 2026 Mei contributors. Original author: Codex.
+[Mei/Geometry/ScatteringDiagram/DirectedDiagram/Meridian.lean][Meridian] and the joint sweep family
+from [Mei/Geometry/ScatteringDiagram/DirectedDiagram/Correction/Boundary.lean][Boundary] in
+[yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache-2.0). Original copyright (c) 2026
+Mei contributors. Original author: Codex.
+
+[Meridian]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/ScatteringDiagram/DirectedDiagram/Meridian.lean
+[Boundary]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/ScatteringDiagram/DirectedDiagram/Correction/Boundary.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section
@@ -45,11 +51,11 @@ variable {Γ Λ R V ι L : Type*}
 
 local notation "ℒℚ" => (fun n => Submodule.restrictScalars ℚ (ℒ n))
 
-/-- For a diagram consistent through order `k` whose degree-`k + 1` linear terms
-come from full hyperplanes, an adapted complex at order `k + 1` supplies arbitrarily
+/-- For a diagram consistent through order {lean}`k` whose degree-$`k + 1` linear terms
+come from full hyperplanes, an adapted complex at order $`k + 1` supplies arbitrarily
 small positive triangular meridians and outgoing sweep corrections. Choose the
 radii within the local Stokes bound for any compatible wall presentation to compute
-the joint logarithms from the order-`k + 1` path products of the mapped boundaries.
+the joint logarithms from the order-$`k + 1` path products of the mapped boundaries.
 Each triangle uses the prescribed complementary direction and conormal orientation. -/
 theorem exists_jointSweepCorrection
     (A : D.IsAdapted (k + 1) C) (hk : D.IsLevelConsistent k)

@@ -8,18 +8,20 @@ module
 public import TauCeti.Geometry.RicciFlow.Volume.Density
 import TauCeti.Geometry.Manifold.ContMDiff.ParametricIntegral.Deriv
 
+set_option doc.verso true
+
 /-!
 # Volume variation along Ricci flow
 
-On a compact manifold, a jointly `C¹` integrand differentiates against
-the evolving volume as `d/dt ∫ u dV = ∫ (∂ₜu - Scal u) dV`. The integral identity
-allows manifolds with boundary and requires the Ricci equation only at the base time. It also
-applies to integrands with fixed compact spatial support near the base time.
+On a compact manifold, a jointly $`C^1` integrand differentiates against the evolving volume as
+$`\frac{d}{dt} \int u \, dV = \int (\partial_t u - \operatorname{Scal} \cdot u) \, dV`. The integral
+identity allows manifolds with boundary and requires the Ricci equation only at the base time. It
+also applies to integrands with fixed compact spatial support near the base time.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture* (2007), Chapter 13.
-* P. Topping, *Lectures on the Ricci Flow* (2006), Section 2.3.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_ (2007), Chapter 13.
+* P. Topping, _Lectures on the Ricci Flow_ (2006), Section 2.3.
 
 Formalization references: https://github.com/frenzymath/lean-eval-submissions and
 https://github.com/frenzymath/PoincareConjecture.
@@ -112,9 +114,10 @@ end CompactSupport
 
 variable [CompactSpace M]
 
-/-- **Differentiation against a Ricci-flow volume measure.** A jointly `C¹` integrand has
-derivative `∫ (∂ₜu - Scal u) dV` when the metric satisfies the Ricci equation at the base time.
-The metric and integrand need only be jointly `C¹` along that time slice. -/
+/-- *Differentiation against a Ricci-flow volume measure.* A jointly $`C^1` integrand has derivative
+$`\int (\partial_t u - \operatorname{Scal} \cdot u) \, dV` when the metric satisfies the Ricci
+equation at the base time. The metric and integrand need only be jointly $`C^1` along that time
+slice. -/
 theorem hasDerivAt_integral_riemannianVolume_of_ricciFlow
     (hg : ∀ x : M, ContMDiffAt (𝓘(ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) 1
       (fun p : ℝ × M ↦ TotalSpace.mk' (E →L[ℝ] E →L[ℝ] ℝ)

@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.PositiveDegrees.Basic
 public import TauCeti.Geometry.Toric.Algebraic.Lattice.Dual
 
+set_option doc.verso true
+
 /-!
 # Real dual spaces for scattering diagrams
 
@@ -19,12 +21,15 @@ For a finite free degree group, an integral lattice indexed by its dual determin
 
 ## References
 
-* T. Bridgeland, *Scattering diagrams, Hall algebras and stability conditions*, §2,
+* T. Bridgeland, _Scattering diagrams, Hall algebras and stability conditions_, §2,
   [arXiv:1603.00416v4](https://arxiv.org/abs/1603.00416v4).
-* Adapted from `Mei/Geometry/ScatteringDiagram/KS/Space.lean` in
+* Adapted from [Mei/Geometry/ScatteringDiagram/KS/Space.lean][Space] in
   [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-  `b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0).
+  [b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0).
   Original copyright (c) 2026 Mei contributors. Original author: Codex.
+
+[Space]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/ScatteringDiagram/KS/Space.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section

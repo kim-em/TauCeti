@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.ScatteringDiagram.Path.Crossing.Events
 import TauCeti.Geometry.ScatteringDiagram.Path.Subdivision
 
+set_option doc.verso true
+
 /-!
 # Isolation of signed wall crossings
 
@@ -24,10 +26,11 @@ namespace TauCeti.WallComplement
 variable {V ι : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [Finite ι]
   {W : ι → Set V} {x y : WallComplement W} (ν : ι → V →ₗ[ℝ] ℝ)
 
-/-- A simultaneous crossing event can be isolated by restricting the original segment to
-parameters `t - ε` and `t + ε`, with `ε` below any given positive bound. The new segment
-crosses the same walls with the same signs at its midpoint and has no other crossings. Adapted from
-[Mei's LocalCrossing](https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Convex/Polyhedron/Path/LocalCrossing.lean)
+/-- A simultaneous crossing event can be isolated by restricting the original segment to parameters
+$`t - \varepsilon` and $`t + \varepsilon`, with $`\varepsilon` below any given positive bound. The
+new segment crosses the same walls with the same signs at its midpoint and has no other crossings.
+Adapted from [Mei's
+LocalCrossing](https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Convex/Polyhedron/Path/LocalCrossing.lean)
 (Apache-2.0, copyright 2026 Mei contributors). -/
 theorem exists_segmentCrossingEvents_eq_singleton (e : x ⟶ y) {t r : ℝ}
     (ht : t ∈ orderedCrossingTimes e) (hr : 0 < r) :

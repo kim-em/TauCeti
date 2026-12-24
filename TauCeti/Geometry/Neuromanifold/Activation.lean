@@ -7,27 +7,32 @@ module
 
 public import TauCeti.Geometry.Neuromanifold.Basic
 public import Mathlib.Analysis.Complex.Trigonometric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinatewise activation layers
 
-`activation σ` is a realization map with singleton parameter space: it applies the fixed
-scalar function `σ` to every coordinate. Thus activations can be used with the same
-realized-function and fibre interface as layers with trainable parameters. The coordinate
-type is arbitrary, including empty types; finite coordinate types give the usual layers.
-The reindexing law includes compatibility with every permutation of neurons.
+{forward_lean (ns := TauCeti.Neuromanifold)}`activation σ` is a realization map with singleton
+parameter space: it applies the fixed scalar function $`\sigma` to every coordinate. Thus
+activations can be used with the same realized-function and fibre interface as layers with trainable
+parameters. The coordinate type is arbitrary, including empty types; finite coordinate types give
+the usual layers. The reindexing law includes compatibility with every permutation of neurons.
 
-`powerActivation`, `reluActivation`, and `tanhActivation` instantiate the construction.
-The power exponent may be zero, in which case every output coordinate is one.
-No polynomiality is claimed for the real ReLU or hyperbolic tangent layers.
+{forward (full := TauCeti.Neuromanifold.powerActivation)}`powerActivation`,
+{forward (full := TauCeti.Neuromanifold.reluActivation)}`reluActivation`, and
+{forward (full := TauCeti.Neuromanifold.tanhActivation)}`tanhActivation` instantiate the
+construction. The power exponent may be zero, in which case every output coordinate is one. No
+polynomiality is claimed for the real ReLU or hyperbolic tangent layers.
 
 The coordinatewise convention follows Marchetti–Shahverdi–Mereta–Trager–Kohn,
-*Algebra Unveils Deep Learning — An Invitation to Neuroalgebraic Geometry*,
+_Algebra Unveils Deep Learning — An Invitation to Neuroalgebraic Geometry_,
 [arXiv:2501.18915v2](https://arxiv.org/abs/2501.18915v2), §3, equation (2).
 The power specialization is that of Finkel–Rodriguez–Wu–Yahl,
-*Activation degree thresholds and expressiveness of polynomial neural networks*,
+_Activation degree thresholds and expressiveness of polynomial neural networks_,
 [arXiv:2408.04569v4](https://arxiv.org/abs/2408.04569v4), Definition 1.
-The construction uses Mathlib's `Pi.map`, rather than a separate coordinate-map API.
+The construction uses Mathlib's {name}`Pi.map`, rather than a separate coordinate-map API.
 -/
 
 public section
@@ -52,7 +57,7 @@ theorem activation_def (σ : K → K') :
 @[simp] theorem activation_id : activation (ι := ι) (@id K) = fun _ => id := (rfl)
 
 /-- Activation commutes with coordinate reindexing, in particular with permutations.
-For a permutation, take `a` to be the underlying function of an equivalence. -/
+For a permutation, take {lean}`a` to be the underlying function of an equivalence. -/
 theorem activation_reindex (σ : K → K') (a : κ → ι) (p : PUnit) (x : ι → K) :
     activation σ p (x ∘ a) = activation σ p x ∘ a := (rfl)
 
@@ -89,7 +94,7 @@ theorem powerActivation_def [Pow K ℕ] (r : ℕ) :
 def reluActivation : PUnit → (ι → ℝ) → (ι → ℝ) :=
   activation fun t => max 0 t
 
-/-- ReLU is the activation associated to the scalar function `t ↦ max 0 t`. -/
+/-- ReLU is the activation associated to the scalar function $`t \mapsto \max 0 t`. -/
 theorem reluActivation_def :
     reluActivation (ι := ι) = activation (fun t : ℝ => max 0 t) := (rfl)
 
@@ -100,7 +105,7 @@ theorem reluActivation_def :
 /-- Hyperbolic tangent as a fixed real coordinatewise layer. -/
 noncomputable def tanhActivation : PUnit → (ι → ℝ) → (ι → ℝ) := activation Real.tanh
 
-/-- The hyperbolic tangent layer is the activation associated to `Real.tanh`. -/
+/-- The hyperbolic tangent layer is the activation associated to {name}`Real.tanh`. -/
 theorem tanhActivation_def :
     tanhActivation (ι := ι) = activation Real.tanh := (rfl)
 

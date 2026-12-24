@@ -6,30 +6,37 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.MvPolynomial.ZariskiClosure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Neurovarieties and algebraic coefficient images
 
-A coefficient parametrization `c : W → (σ → K)` sends parameters to coordinates in a specified
-coordinate space `K^σ`; its realized image is the coefficient image `Set.range c`. The
-`neurovariety` of `c` is the Zariski closure of this image, with equations over `K` and points
-in `K^σ`, and `IsAlgebraicImage c` says that the image is already Zariski closed. These are
-kept separate: a polynomial parametrization need not have a Zariski closed image, so the
-neurovariety is defined for every parametrization without assuming closedness.
+A coefficient parametrization $`c : W \to (\sigma \to K)` sends parameters to coordinates in a
+specified coordinate space $`K^{\sigma}`; its realized image is the coefficient image
+{forward_lean}`Set.range c`. The
+{forward (full := TauCeti.Neuromanifold.neurovariety)}`neurovariety` of $`c` is the Zariski closure
+of this image, with equations over $`K` and points in $`K^{\sigma}`, and
+{forward (full := TauCeti.Neuromanifold.IsAlgebraicImage)}`IsAlgebraicImage` of $`c` says that the
+image is already Zariski closed. These are kept separate: a polynomial parametrization need not have
+a Zariski closed image, so the neurovariety is defined for every parametrization without assuming
+closedness.
 
-The parametrization lands in its neurovariety (`toNeurovariety`); its image there is exactly
-the coefficient image, so it is surjective onto the neurovariety exactly when the image is
-algebraic. Corestriction to the coefficient image itself is Mathlib's `Set.rangeFactorization`,
-which is always surjective. Over finitely many coordinates, the neurovariety and the closedness
-of the image do not depend on the choice of linear coordinates. More generally, two faithful
-linear presentations `E₁ (c₁ w) = F w = E₂ (c₂ w)` of the same map in finitely many coordinates
-have coefficient maps related by a linear map which restricts to a bijection between their
-neurovarieties, and their coefficient images are algebraic simultaneously
-(`exists_linearMap_comp_eq_bijOn_neurovariety`,
-`isAlgebraicImage_iff_isAlgebraicImage_of_injective`).
-Zero-padding the coordinates, as when the degree bound of a polynomial coefficient presentation
-is raised, transports the neurovariety along the padding, preserves and reflects algebraicity of
-the image, and the padding coordinates vanish on the neurovariety.
+The parametrization lands in its neurovariety
+({forward (full := TauCeti.Neuromanifold.toNeurovariety)}`toNeurovariety`); its image there is
+exactly the coefficient image, so it is surjective onto the neurovariety exactly when the image is
+algebraic. Corestriction to the coefficient image itself is Mathlib's
+{name}`Set.rangeFactorization`, which is always surjective. Over finitely many coordinates, the
+neurovariety and the closedness of the image do not depend on the choice of linear coordinates. More
+generally, two faithful linear presentations $`E_1(c_1(w)) = F(w) = E_2(c_2(w))` of the same map in
+finitely many coordinates have coefficient maps related by a linear map which restricts to a
+bijection between their neurovarieties, and their coefficient images are algebraic simultaneously
+({forward (full := TauCeti.Neuromanifold.exists_linearMap_comp_eq_bijOn_neurovariety)}`exists_linearMap_comp_eq_bijOn_neurovariety`,
+{forward (full := TauCeti.Neuromanifold.isAlgebraicImage_iff_isAlgebraicImage_of_injective)}`isAlgebraicImage_iff_isAlgebraicImage_of_injective`).
+Zero-padding the coordinates, as when the degree bound of a polynomial coefficient presentation is
+raised, transports the neurovariety along the padding, preserves and reflects algebraicity of the
+image, and the padding coordinates vanish on the neurovariety.
 
 The closure convention follows Finkel–Rodriguez–Wu–Yahl, *Activation degree thresholds and
 expressiveness of polynomial neural networks*,
@@ -37,7 +44,8 @@ expressiveness of polynomial neural networks*,
 neurovariety is the Zariski closure of the neuromanifold. Shahverdi, *Algebraic Complexity and
 Neurovariety of Linear Convolutional Networks*,
 [arXiv:2401.16613v1](https://arxiv.org/abs/2401.16613v1), §2.2, instead uses the word for a
-neuromanifold that is already closed; that situation is `IsAlgebraicImage` here.
+neuromanifold that is already closed; that situation is
+{forward (full := TauCeti.Neuromanifold.IsAlgebraicImage)}`IsAlgebraicImage` here.
 -/
 
 public section
@@ -48,8 +56,8 @@ open MvPolynomial
 
 variable {W σ τ K : Type*} [Field K]
 
-/-- The neurovariety of a coefficient parametrization `c : W → (σ → K)`: the Zariski closure,
-for equations over `K`, of its coefficient image. -/
+/-- The neurovariety of a coefficient parametrization $`c : W \to (\sigma \to K)`: the Zariski
+closure, for equations over {lean}`K`, of its coefficient image. -/
 def neurovariety (c : W → σ → K) : Set (σ → K) := zariskiClosure K (Set.range c)
 
 /-- The neurovariety is the Zariski closure of the coefficient image. -/
@@ -57,7 +65,7 @@ theorem neurovariety_def (c : W → σ → K) :
     neurovariety c = zariskiClosure K (Set.range c) := (rfl)
 
 /-- A point lies in the neurovariety exactly when it satisfies every polynomial equation over
-`K` satisfied by all parametrized coefficient vectors. -/
+{lean}`K` satisfied by all parametrized coefficient vectors. -/
 theorem mem_neurovariety_iff {c : W → σ → K} {z : σ → K} :
     z ∈ neurovariety c ↔
       ∀ p : MvPolynomial σ K, (∀ w, eval (c w) p = 0) → eval z p = 0 := by
@@ -81,8 +89,8 @@ theorem neurovariety_subset_zeroLocus_iff {c : W → σ → K} {I : Ideal (MvPol
     neurovariety c ⊆ zeroLocus K I ↔ Set.range c ⊆ zeroLocus K I :=
   zariskiClosure_le_zeroLocus_iff
 
-/-- The coefficient image of `c` is algebraic when it coincides with the neurovariety, that is,
-when it is Zariski closed. -/
+/-- The coefficient image of {lean}`c` is algebraic when it coincides with the neurovariety, that
+is, when it is Zariski closed. -/
 def IsAlgebraicImage (c : W → σ → K) : Prop := neurovariety c = Set.range c
 
 /-- The image is algebraic exactly when the neurovariety is the coefficient image. -/
@@ -117,7 +125,7 @@ theorem isAlgebraicImage_of_surjective {c : W → σ → K} (hc : Function.Surje
     IsAlgebraicImage c := by
   rw [isAlgebraicImage_iff, neurovariety_eq_univ_of_surjective hc, hc.range_eq]
 
-/-- The parametrization `c`, regarded as a map into its neurovariety. -/
+/-- The parametrization {lean}`c`, regarded as a map into its neurovariety. -/
 def toNeurovariety (c : W → σ → K) : W → neurovariety c :=
   Set.codRestrict c _ (apply_mem_neurovariety c)
 
@@ -136,7 +144,7 @@ theorem surjective_toNeurovariety_iff {c : W → σ → K} :
     Function.Surjective (toNeurovariety c) ↔ IsAlgebraicImage c :=
   (Set.surjective_codRestrict _).trans eq_comm
 
-/-- Changing finitely many linear coordinates by an invertible `K`-linear map transports the
+/-- Changing finitely many linear coordinates by an invertible {lean}`K`-linear map transports the
 neurovariety along that map. -/
 theorem neurovariety_linearEquiv_comp [Finite σ] (e : (σ → K) ≃ₗ[K] (τ → K))
     (c : W → σ → K) : neurovariety (e ∘ c) = e '' neurovariety c := by
@@ -150,38 +158,38 @@ theorem isAlgebraicImage_linearEquiv_comp_iff [Finite σ]
   rw [isAlgebraicImage_iff_isClosed, isAlgebraicImage_iff_isClosed, Set.range_comp,
     zariskiClosure_isClosed_image_linearEquiv_iff]
 
-/-- Let `f : K^σ → K^τ` and `g : K^τ → K^σ` be `K`-linear maps over finitely many coordinates
-with `g (f (c w)) = c w` for every parameter `w`. Then `f` transports the neurovariety of `c` onto
-the neurovariety of `f ∘ c`. -/
+/-- Let $`f : K^{\sigma} \to K^{\tau}` and $`g : K^{\tau} \to K^{\sigma}` be {lean}`K`-linear maps
+over finitely many coordinates with {lean}`∀ w, g (f (c w)) = c w` for every parameter $`w`. Then
+{lean}`f` transports the neurovariety of {lean}`c` onto the neurovariety of $`f \circ c`. -/
 theorem neurovariety_linearMap_comp [Finite σ] [Finite τ] (f : (σ → K) →ₗ[K] (τ → K))
     (g : (τ → K) →ₗ[K] (σ → K)) {c : W → σ → K} (h : ∀ w, g (f (c w)) = c w) :
     neurovariety (f ∘ c) = f '' neurovariety c := by
   rw [neurovariety_def, neurovariety_def, Set.range_comp,
     zariskiClosure_image_linearMap_of_leftInvOn f g (by rintro _ ⟨w, rfl⟩; exact h w)]
 
-/-- Let `f : K^σ → K^τ` and `g : K^τ → K^σ` be `K`-linear maps over finitely many coordinates
-with `g (f (c w)) = c w` for every parameter `w`. Then `f ∘ c` has algebraic image exactly when
-`c` does. -/
+/-- Let $`f : K^{\sigma} \to K^{\tau}` and $`g : K^{\tau} \to K^{\sigma}` be {lean}`K`-linear maps
+over finitely many coordinates with {lean}`∀ w, g (f (c w)) = c w` for every parameter $`w`. Then
+$`f \circ c` has algebraic image exactly when {lean}`c` does. -/
 theorem isAlgebraicImage_linearMap_comp_iff [Finite σ] [Finite τ] (f : (σ → K) →ₗ[K] (τ → K))
     (g : (τ → K) →ₗ[K] (σ → K)) {c : W → σ → K} (h : ∀ w, g (f (c w)) = c w) :
     IsAlgebraicImage (f ∘ c) ↔ IsAlgebraicImage c := by
   rw [isAlgebraicImage_iff_isClosed, isAlgebraicImage_iff_isClosed, Set.range_comp,
     zariskiClosure_isClosed_image_linearMap_iff_of_leftInvOn f g (by rintro _ ⟨w, rfl⟩; exact h w)]
 
-/-! ### Independence of the faithful linear presentation
+/-! ## Independence of the faithful linear presentation
 
-A map `F : W → M` into a `K`-vector space, such as the realization map of a model with
-`M = X → Y`, may be presented by coefficient maps `c₁ : W → K^σ` and `c₂ : W → K^τ` with injective
-linear evaluations `E₁` and `E₂`, so that `E₁ (c₁ w) = F w = E₂ (c₂ w)`. Then each coefficient map
-is a linear function of the other, and the two neurovarieties and the algebraicity of the two
-coefficient images agree. -/
+A map $`F : W \to M` into a $`K`-vector space, such as the realization map of a model with
+$`M = X \to Y`, may be presented by coefficient maps $`c_1 : W \to K^{\sigma}` and
+$`c_2 : W \to K^{\tau}` with injective linear evaluations $`E_1` and $`E_2`, so that
+$`E_1(c_1(w)) = F(w) = E_2(c_2(w))`. Then each coefficient map is a linear function of the other,
+and the two neurovarieties and the algebraicity of the two coefficient images agree. -/
 
 section Presentation
 
 variable {M : Type*} [AddCommGroup M] [Module K M] {F : W → M}
   {E₁ : (σ → K) →ₗ[K] M} {E₂ : (τ → K) →ₗ[K] M} {c₁ : W → σ → K} {c₂ : W → τ → K}
 
-/-- Two faithful linear presentations of the same map `F` in finitely many coordinates are
+/-- Two faithful linear presentations of the same map {lean}`F` in finitely many coordinates are
 related by a linear map which sends the first coefficient map to the second and restricts to a
 bijection between their neurovarieties. -/
 theorem exists_linearMap_comp_eq_bijOn_neurovariety [Finite σ] [Finite τ]
@@ -223,13 +231,13 @@ end Presentation
 
 Raising the degree bound of a polynomial coefficient presentation embeds the old coordinates into
 the new ones and pads the extra coordinates with zero. This is extension by zero along an
-injective map of coordinate types `s : σ → τ`. -/
+injective map of coordinate types $`s : \sigma \to \tau`. -/
 
 section ExtendByZero
 
 variable {s : σ → τ}
 
-/-- Zero-padding the coordinates along an injective `s` transports the neurovariety along the
+/-- Zero-padding the coordinates along an injective {lean}`s` transports the neurovariety along the
 padding. No finiteness of the coordinates is needed. -/
 theorem neurovariety_extendByZero_comp (hs : Function.Injective s) (c : W → σ → K) :
     neurovariety (Function.ExtendByZero.linearMap K K s ∘ c) =
@@ -237,7 +245,7 @@ theorem neurovariety_extendByZero_comp (hs : Function.Injective s) (c : W → σ
   rw [neurovariety_def, neurovariety_def, Set.range_comp, zariskiClosure_image_extendByZero hs]
 
 /-- Whether the coefficient image is algebraic does not change under zero-padding the coordinates
-along an injective `s`. -/
+along an injective {lean}`s`. -/
 theorem isAlgebraicImage_extendByZero_comp_iff (hs : Function.Injective s) {c : W → σ → K} :
     IsAlgebraicImage (Function.ExtendByZero.linearMap K K s ∘ c) ↔ IsAlgebraicImage c := by
   rw [isAlgebraicImage_iff_isClosed, isAlgebraicImage_iff_isClosed, Set.range_comp,

@@ -16,33 +16,43 @@ import TauCeti.Geometry.Euclidean.Volume.Density
 import TauCeti.MeasureTheory.Function.AreaFormula.Lipschitz
 import TauCeti.MeasureTheory.Function.Jacobian.Decomposition
 import TauCeti.MeasureTheory.Measure.Haar.Lipschitz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Canonical approximate tangent planes and projections
 
-A countably `k`-rectifiable set with locally finite normalized Euclidean Hausdorff measure has,
-almost everywhere, a unique approximate tangent `k`-plane: a `k`-plane with positive upper
-`k`-dimensional density and `TauCeti.DensityZeroOutsideCones` (`IsApproximateTangentPlane`,
-Mattila 15.17). Combining existence (`Rectifiable.Tangent.Approximate`), uniqueness
-(`Rectifiable.Tangent.Uniqueness`), and the density-one theorem (`Rectifiable.Density`) yields
+A countably $`k`-rectifiable set with locally finite normalized Euclidean Hausdorff measure has,
+almost everywhere, a unique approximate tangent $`k`-plane: a $`k`-plane with positive upper
+$`k`-dimensional density and {name}`TauCeti.DensityZeroOutsideCones`
+({forward (full := TauCeti.IsApproximateTangentPlane)}`IsApproximateTangentPlane`, Mattila 15.17).
+Combining existence ({module}`TauCeti.Geometry.MeasureTheory.Rectifiable.Tangent.Approximate`),
+uniqueness ({module}`TauCeti.Geometry.MeasureTheory.Rectifiable.Tangent.Uniqueness`), and the
+density-one theorem ({module}`TauCeti.Geometry.MeasureTheory.Rectifiable.Density`) yields
 almost-everywhere existence and uniqueness
-(`CountablyRectifiable.ae_existsUnique_isApproximateTangentPlane`) and defines the canonical plane
-`approximateTangentPlane` (defaulting to `⊥` where none exists) and its orthogonal projection
-`approximateTangentProjection` (defaulting to `0`), which is `μHE[k].restrict E`-a.e. measurable.
+({forward (full := TauCeti.CountablyRectifiable.ae_existsUnique_isApproximateTangentPlane)}`CountablyRectifiable.ae_existsUnique_isApproximateTangentPlane`)
+and defines the canonical plane
+{forward (full := TauCeti.approximateTangentPlane)}`approximateTangentPlane` (defaulting to $`\bot`
+where none exists) and its orthogonal projection
+{forward (full := TauCeti.approximateTangentProjection)}`approximateTangentProjection` (defaulting
+to $`0`), which is $`\mu_{HE}[k]|_E`-a.e. measurable.
 
-For inverse-Lipschitz parametrizations `f : U → V` differentiable within `s` at a Lebesgue
-density-one point `x₀ ∈ s` (without assuming `f` is Lipschitz on `s`), any subspace with
-cone-density zero contains `range A` (`HasFDerivWithinAt.range_le_of_densityZeroOutsideCones`),
-identifying `approximateTangentPlane` on both general patches and differentiable normal graphs.
-In particular, a set containing a line through `x` not contained in `P` fails
-`TauCeti.DensityZeroOutsideCones 1` at `x` for `P` (`not_densityZeroOutsideCones_of_not_le`).
+For inverse-Lipschitz parametrizations $`f : U \to V` differentiable within $`s` at a Lebesgue
+density-one point $`x_0 \in s` (without assuming $`f` is Lipschitz on $`s`), any subspace with
+cone-density zero contains $`\operatorname{range}(A)`
+({forward}`HasFDerivWithinAt.range_le_of_densityZeroOutsideCones`), identifying
+{forward (full := TauCeti.approximateTangentPlane)}`approximateTangentPlane` on both general patches
+and differentiable normal graphs. In particular, a set containing a line through $`x` not contained
+in $`P` fails {name}`TauCeti.DensityZeroOutsideCones` with parameter $`1` at $`x` for $`P`
+({forward (full := TauCeti.not_densityZeroOutsideCones_of_not_le)}`not_densityZeroOutsideCones_of_not_le`).
 The canonical plane and projection provide the linear domain for tangential derivatives and
-Jacobians in `Rectifiable.TangentialFDeriv`.
+Jacobians in the tangential derivative file.
 
 ## References
 
-* L. Simon, *Lectures on Geometric Measure Theory*, §11 (approximate tangents).
-* P. Mattila, *Geometry of Sets and Measures in Euclidean Spaces*, Def. 15.17 and Thm. 15.19.
+* L. Simon, _Lectures on Geometric Measure Theory_, §11 (approximate tangents).
+* P. Mattila, _Geometry of Sets and Measures in Euclidean Spaces_, Def. 15.17 and Thm. 15.19.
 -/
 
 public section
@@ -103,8 +113,8 @@ private lemma image_shifted_closedBall_subset_outside_cone {u : U} (hu : ‖u‖
     (mul_le_mul_of_nonneg_left hfx_dist (by positivity)).trans_eq (by field_simp)
   linarith [neg_le_of_abs_le hlip, mul_pos hd0 hρ0]
 
-/-- Patchwise lower bound `range A ≤ Q` on any cone-density-zero subspace `Q ≤ V`, without
-requiring `f` to be Lipschitz on `s`. -/
+/-- Patchwise lower bound {lean}`range A ≤ Q` on any cone-density-zero subspace $`Q \le V`, without
+requiring {lean}`f` to be Lipschitz on {lean}`s`. -/
 theorem range_le_of_densityZeroOutsideCones (hf : HasFDerivWithinAt f A s x₀)
     (hi : AntilipschitzWith L (s.domRestrict f)) (hsub : f '' s ⊆ E)
     (hdens : Tendsto (fun r => volume (s ∩ cb x₀ r) / volume (cb (0 : U) r)) 𝓝₊ (𝓝 1))
@@ -129,7 +139,8 @@ theorem range_le_of_densityZeroOutsideCones (hf : HasFDerivWithinAt f A s x₀)
   exact image_shifted_closedBall_subset_outside_cone hu hd_def hd0 hsub hρ0
     fun y hy => hδb y (mem_ball.mpr (hy.trans_lt hρδ))
 
-/-- Patchwise uniqueness `Q = range A` when `A` is injective and `finrank ℝ Q ≤ finrank ℝ U`. -/
+/-- Patchwise uniqueness {lean}`Q = range A` when {lean}`A` is injective and
+{lean}`finrank ℝ Q ≤ finrank ℝ U`. -/
 theorem eq_range_of_densityZeroOutsideCones (hf : HasFDerivWithinAt f A s x₀) (hinj : Injective A)
     (hi : AntilipschitzWith L (s.domRestrict f)) (hsub : f '' s ⊆ E)
     (hdens : Tendsto (fun r => volume (s ∩ cb x₀ r) / volume (cb (0 : U) r)) 𝓝₊ (𝓝 1))
@@ -139,7 +150,8 @@ theorem eq_range_of_densityZeroOutsideCones (hf : HasFDerivWithinAt f A s x₀) 
     (hQdim.trans_eq (LinearMap.finrank_range_of_inj hinj).symm)).symm
 
 omit [FiniteDimensional ℝ V] in
-/-- Positive upper `(dim U)`-density of `E` at `f x₀` on an inverse-Lipschitz patch. -/
+/-- Positive upper $`(\dim U)`-density of {lean}`E` at {lean}`f x₀` on an inverse-Lipschitz patch.
+-/
 theorem limsup_euclideanHausdorffMeasure_inter_closedBall_div_pos (hf : HasFDerivWithinAt f A s x₀)
     (hi : AntilipschitzWith L (s.domRestrict f)) (hsub : f '' s ⊆ E)
     (hdens : Tendsto (fun r => volume (s ∩ cb x₀ r) / volume (cb (0 : U) r)) 𝓝₊ (𝓝 1)) :
@@ -157,7 +169,8 @@ theorem limsup_euclideanHausdorffMeasure_inter_closedBall_div_pos (hf : HasFDeri
       (mul_le_mul_of_nonneg_left (mem_closedBall.mp hxB) (by positivity))⟩
 
 omit [FiniteDimensional ℝ U] [FiniteDimensional ℝ V] [MeasurableSpace U] [BorelSpace U] in
-/-- Zero `(dim U)`-density outside every cone around `range A` on an inverse-Lipschitz patch. -/
+/-- Zero $`(\dim U)`-density outside every cone around {lean}`range A` on an inverse-Lipschitz
+patch. -/
 theorem densityZeroOutsideCones_range (hf : HasFDerivWithinAt f A s x₀)
     (hi : AntilipschitzWith L (s.domRestrict f)) (hx₀ : x₀ ∈ s)
     (hdiff : Tendsto (fun r => μHE[finrank ℝ U] ((E \ f '' s) ∩ cb (f x₀) r) /
@@ -179,9 +192,9 @@ namespace TauCeti
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
     [MeasurableSpace V] [BorelSpace V] {k : ℕ} {E E₁ E₂ : Set V}
 
-/-- Almost everywhere on a measurable parameter domain, a plane with density zero outside
-its cones on the image equals the derivative range, provided the Jacobian is nonzero and the
-plane has dimension at most that of the domain. The predicate `P` localizes the cone hypothesis. -/
+/-- Almost everywhere on a measurable parameter domain, a plane with density zero outside its cones
+on the image equals the derivative range, provided the Jacobian is nonzero and the plane has
+dimension at most that of the domain. The predicate {lean}`P` localizes the cone hypothesis. -/
 theorem ae_eq_range_fderiv_of_densityZeroOutsideCones
     {B : Set (EuclideanSpace ℝ (Fin k))} {f : EuclideanSpace ℝ (Fin k) → V}
     (hB : MeasurableSet B) {Q : V → Submodule ℝ V} {P : V → Prop}
@@ -221,8 +234,9 @@ theorem ae_eq_range_fderiv_of_densityZeroOutsideCones
   obtain ⟨i, hi⟩ := mem_iUnion.mp (hcov.symm.subset ⟨hu, hd, hJ⟩)
   exact h i hi
 
-/-- If a set `E` contains the affine subspace `x + L`, where `L` is not contained in a subspace
-`P`, then `E` does not have `1`-dimensional density zero outside the cones about `P` at `x`. -/
+/-- If a set {lean}`E` contains the affine subspace $`x + L`, where {lean}`L` is not contained in a
+subspace {lean}`P`, then {lean}`E` does not have $`1`-dimensional density zero outside the cones
+about {lean}`P` at {lean}`x`. -/
 theorem not_densityZeroOutsideCones_of_not_le {x : V} {L P : Submodule ℝ V}
     (hLE : ∀ z ∈ L, x + z ∈ E) (hLP : ¬ L ≤ P) : ¬ DensityZeroOutsideCones 1 E x P := by
   -- Apply `HasFDerivWithinAt.range_le_of_densityZeroOutsideCones` to the parametrization
@@ -246,18 +260,20 @@ theorem not_densityZeroOutsideCones_of_not_le {x : V} {L P : Submodule ℝ V}
     (tendsto_volume_inter_closedBall_div_of_mem_nhds univ_mem) (by simpa using h)
   exact hvP (hle ⟨1, by simp [A]⟩)
 
-/-- `P` is an approximate tangent `k`-plane to `E` at `x` (Mattila, Definition 15.17). -/
+/-- {lean}`P` is an approximate tangent {lean}`k`-plane to {lean}`E` at {lean}`x` (Mattila,
+Definition 15.17). -/
 structure IsApproximateTangentPlane (k : ℕ) (E : Set V) (x : V) (P : Submodule ℝ V) : Prop where
-  /-- `P` has dimension `k`. -/
+  /-- {lean}`P` has dimension {lean}`k`. -/
   finrank_eq : finrank ℝ P = k
-  /-- `E` has positive upper `k`-dimensional density at `x`. -/
+  /-- {lean}`E` has positive upper {lean}`k`-dimensional density at {lean}`x`. -/
   limsup_pos : 0 < limsup (fun r => μHE[k] (E ∩ cb x r) / ω[k](r)) 𝓝₊
-  /-- Outside every cone around `P`, `E` has `k`-dimensional density zero at `x`. -/
+  /-- Outside every cone around {lean}`P`, {lean}`E` has {lean}`k`-dimensional density zero at
+  {lean}`x`. -/
   densityZeroOutsideCones : DensityZeroOutsideCones k E x P
 
 namespace IsApproximateTangentPlane
 
-/-- In dimension zero, any approximate tangent plane is `⊥`. -/
+/-- In dimension zero, any approximate tangent plane is $`\bot`. -/
 theorem eq_bot {x : V} {P : Submodule ℝ V} (h : IsApproximateTangentPlane 0 E x P) : P = ⊥ := by
   have := finrank_zero_iff.mp h.finrank_eq; exact Submodule.eq_bot_of_subsingleton
 
@@ -275,7 +291,8 @@ private lemma of_eventually_eq_measure {x : V} {P : Submodule ℝ V}
         ((hc ε).mono fun _ hr => by rw [hr])⟩
 
 omit [FiniteDimensional ℝ V] in
-/-- Modifying `E` by a `μHE[k]`-null set preserves approximate tangent planes at `x`. -/
+/-- Modifying $`E` by a $`\mu_{HE}[k]`-null set preserves approximate tangent planes at {lean}`x`.
+-/
 theorem congr_ae (h : E₁ =ᵐ[μHE[k]] E₂) {x : V} {P : Submodule ℝ V} :
     IsApproximateTangentPlane k E₁ x P ↔ IsApproximateTangentPlane k E₂ x P :=
   have go {A B : Set V} (hab : A =ᵐ[μHE[k]] B) := of_eventually_eq_measure (x := x) (P := P)
@@ -284,7 +301,7 @@ theorem congr_ae (h : E₁ =ᵐ[μHE[k]] E₂) {x : V} {P : Submodule ℝ V} :
   ⟨go h, go h.symm⟩
 
 omit [FiniteDimensional ℝ V] in
-/-- Approximate tangent planes depend only on the germ of `E` at `x`. -/
+/-- Approximate tangent planes depend only on the germ of $`E` at {lean}`x`. -/
 theorem congr_nhds {x : V} (h : E₁ =ᶠ[𝓝 x] E₂) {P : Submodule ℝ V} :
     IsApproximateTangentPlane k E₁ x P ↔ IsApproximateTangentPlane k E₂ x P := by
   obtain ⟨δ, hδ, hδeq⟩ := Metric.eventually_nhds_iff.mp h
@@ -298,20 +315,21 @@ theorem congr_nhds {x : V} (h : E₁ =ᶠ[𝓝 x] E₂) {P : Submodule ℝ V} :
 end IsApproximateTangentPlane
 
 open Classical in
-/-- Canonical approximate tangent `k`-plane to `E` at `x` (`⊥` if none exists). -/
+/-- Canonical approximate tangent {lean}`k`-plane to {lean}`E` at {lean}`x` ($`\bot` if none
+exists). -/
 noncomputable def approximateTangentPlane (k : ℕ) (E : Set V) (x : V) : Submodule ℝ V :=
   if h : ∃ P : Submodule ℝ V, IsApproximateTangentPlane k E x P then h.choose else ⊥
 
-/-- Orthogonal projection onto `TauCeti.approximateTangentPlane k E x`. -/
+/-- Orthogonal projection onto {lean}`TauCeti.approximateTangentPlane k E x`. -/
 noncomputable def approximateTangentProjection (k : ℕ) (E : Set V) (x : V) : V →L[ℝ] V :=
   (approximateTangentPlane k E x).starProjection
 
-/-- Unfolding lemma for `approximateTangentProjection k E x`. -/
+/-- Unfolding lemma for {lean}`approximateTangentProjection k E x`. -/
 theorem approximateTangentProjection_eq (k : ℕ) (E : Set V) (x : V) :
     approximateTangentProjection k E x = (approximateTangentPlane k E x).starProjection := by rfl
 
 omit [FiniteDimensional ℝ V] in
-/-- Uniqueness identifies `approximateTangentPlane k E x` with `P`. -/
+/-- Uniqueness identifies {lean}`approximateTangentPlane k E x` with {lean}`P`. -/
 theorem IsApproximateTangentPlane.approximateTangentPlane_eq {x : V} {P : Submodule ℝ V}
     (hP : IsApproximateTangentPlane k E x P)
     (huniq : ∀ Q, IsApproximateTangentPlane k E x Q → Q = P) :
@@ -319,7 +337,8 @@ theorem IsApproximateTangentPlane.approximateTangentPlane_eq {x : V} {P : Submod
   have hex : ∃ Q, IsApproximateTangentPlane k E x Q := ⟨P, hP⟩
   simp only [approximateTangentPlane, hex, ↓reduceDIte]; exact huniq _ hex.choose_spec
 
-/-- Uniqueness identifies `approximateTangentProjection k E x` with `P.starProjection`. -/
+/-- Uniqueness identifies {lean}`approximateTangentProjection k E x` with {lean}`P.starProjection`.
+-/
 theorem IsApproximateTangentPlane.approximateTangentProjection_eq {x : V} {P : Submodule ℝ V}
     (hP : IsApproximateTangentPlane k E x P)
     (huniq : ∀ Q, IsApproximateTangentPlane k E x Q → Q = P) :
@@ -327,30 +346,32 @@ theorem IsApproximateTangentPlane.approximateTangentProjection_eq {x : V} {P : S
   simp only [approximateTangentProjection, hP.approximateTangentPlane_eq huniq]
 
 omit [FiniteDimensional ℝ V] in
-/-- Specification of `approximateTangentPlane k E x` when a plane exists. -/
+/-- Specification of {lean}`approximateTangentPlane k E x` when a plane exists. -/
 theorem isApproximateTangentPlane_approximateTangentPlane {x : V}
     (h : ∃ P : Submodule ℝ V, IsApproximateTangentPlane k E x P) :
     IsApproximateTangentPlane k E x (approximateTangentPlane k E x) := by
   simp only [approximateTangentPlane, h, ↓reduceDIte]; exact h.choose_spec
 
 omit [FiniteDimensional ℝ V] in
-/-- When no approximate tangent `k`-plane exists at `x`, `approximateTangentPlane k E x = ⊥`. -/
+/-- When no approximate tangent {lean}`k`-plane exists at {lean}`x`,
+{lean}`approximateTangentPlane k E x = ⊥`. -/
 @[simp] theorem approximateTangentPlane_eq_bot_of_not_exists {x : V}
     (h : ¬ ∃ P : Submodule ℝ V, IsApproximateTangentPlane k E x P) :
     approximateTangentPlane k E x = ⊥ := by simp [approximateTangentPlane, h]
 
-/-- If no approximate tangent `k`-plane exists at `x`, `approximateTangentProjection k E x = 0`. -/
+/-- If no approximate tangent {lean}`k`-plane exists at {lean}`x`,
+{lean}`approximateTangentProjection k E x = 0`. -/
 @[simp] theorem approximateTangentProjection_eq_zero_of_not_exists {x : V}
     (h : ¬ ∃ P : Submodule ℝ V, IsApproximateTangentPlane k E x P) :
     approximateTangentProjection k E x = 0 := by simp [approximateTangentProjection, h]
 
-/-- In dimension zero, `approximateTangentPlane 0 E x = ⊥`. -/
+/-- In dimension zero, {lean}`approximateTangentPlane 0 E x = ⊥`. -/
 @[simp] theorem approximateTangentPlane_zero (E : Set V) (x : V) :
     approximateTangentPlane 0 E x = ⊥ := by
   by_cases h : ∃ P : Submodule ℝ V, IsApproximateTangentPlane 0 E x P
   exacts [(isApproximateTangentPlane_approximateTangentPlane h).eq_bot, by simp [h]]
 
-/-- In dimension zero, `approximateTangentProjection 0 E x = 0`. -/
+/-- In dimension zero, {lean}`approximateTangentProjection 0 E x = 0`. -/
 @[simp] theorem approximateTangentProjection_zero (E : Set V) (x : V) :
     approximateTangentProjection 0 E x = 0 := by simp [approximateTangentProjection]
 
@@ -362,23 +383,23 @@ private lemma approximateTangentPlane_eq_of_iff {x : V}
   rw [funext fun P => propext (hiff P)]
 
 omit [FiniteDimensional ℝ V] in
-/-- Null-set invariance of `approximateTangentPlane`. -/
+/-- Null-set invariance of {name}`approximateTangentPlane`. -/
 theorem approximateTangentPlane_congr_ae (h : E₁ =ᵐ[μHE[k]] E₂) (x : V) :
     approximateTangentPlane k E₁ x = approximateTangentPlane k E₂ x :=
   approximateTangentPlane_eq_of_iff fun _ => IsApproximateTangentPlane.congr_ae h
 
-/-- Null-set invariance of `approximateTangentProjection`. -/
+/-- Null-set invariance of {name}`approximateTangentProjection`. -/
 theorem approximateTangentProjection_congr_ae (h : E₁ =ᵐ[μHE[k]] E₂) (x : V) :
     approximateTangentProjection k E₁ x = approximateTangentProjection k E₂ x := by
   simp only [approximateTangentProjection, approximateTangentPlane_congr_ae h]
 
 omit [FiniteDimensional ℝ V] in
-/-- Germ invariance of `approximateTangentPlane`. -/
+/-- Germ invariance of {name}`approximateTangentPlane`. -/
 theorem approximateTangentPlane_congr_nhds {x : V} (h : E₁ =ᶠ[𝓝 x] E₂) :
     approximateTangentPlane k E₁ x = approximateTangentPlane k E₂ x :=
   approximateTangentPlane_eq_of_iff fun _ => IsApproximateTangentPlane.congr_nhds h
 
-/-- Germ invariance of `approximateTangentProjection`. -/
+/-- Germ invariance of {name}`approximateTangentProjection`. -/
 theorem approximateTangentProjection_congr_nhds {x : V} (h : E₁ =ᶠ[𝓝 x] E₂) :
     approximateTangentProjection k E₁ x = approximateTangentProjection k E₂ x := by
   simp only [approximateTangentProjection, approximateTangentPlane_congr_nhds h]
@@ -388,7 +409,7 @@ variable (hE : CountablyRectifiable k E) (hEm : NullMeasurableSet E μHE[k])
   [IsLocallyFiniteMeasure (μHE[k].restrict E)]
 include hE hEm
 
-/-- Almost-everywhere existence and uniqueness of approximate tangent `k`-planes. -/
+/-- Almost-everywhere existence and uniqueness of approximate tangent {lean}`k`-planes. -/
 theorem CountablyRectifiable.ae_existsUnique_isApproximateTangentPlane :
     ∀ᵐ x ∂μHE[k], x ∈ E → ∃! P : Submodule ℝ V, IsApproximateTangentPlane k E x P := by
   filter_upwards [hE.ae_exists_submodule_densityZeroOutsideCones hEm,
@@ -398,13 +419,15 @@ theorem CountablyRectifiable.ae_existsUnique_isApproximateTangentPlane :
   exact ⟨P, ⟨hPdim, by rw [(hdens hxE).limsup_eq]; exact zero_lt_one, hPcone⟩,
     fun Q hQ => huniq hxE Q P hQ.finrank_eq hPdim hQ.densityZeroOutsideCones hPcone⟩
 
-/-- Almost everywhere on `E`, `approximateTangentPlane k E x` is an approximate tangent plane. -/
+/-- Almost everywhere on {lean}`E`, {lean}`approximateTangentPlane k E` at $`x` is an approximate
+tangent plane.
+-/
 theorem CountablyRectifiable.ae_isApproximateTangentPlane_approximateTangentPlane :
     ∀ᵐ x ∂μHE[k], x ∈ E → IsApproximateTangentPlane k E x (approximateTangentPlane k E x) :=
   (hE.ae_existsUnique_isApproximateTangentPlane hEm).mono fun _ hx hxE =>
     isApproximateTangentPlane_approximateTangentPlane (hx hxE).exists
 
-/-- `μHE[k].restrict E`-a.e. measurability of `approximateTangentProjection k E`. -/
+/-- {lean}`μHE[k].restrict E`-a.e. measurability of {lean}`approximateTangentProjection k E`. -/
 theorem CountablyRectifiable.aemeasurable_approximateTangentProjection :
     AEMeasurable (approximateTangentProjection k E) (μHE[k].restrict E) := by
   obtain ⟨Q, hQm, hQ⟩ := hE.exists_measurable_approximate_tangent_projection hEm
@@ -434,7 +457,9 @@ variable (hsub : f '' s ⊆ E)
     ω[finrank ℝ U](r)) 𝓝₊ (𝓝 0))
 include hsub hdens hdiff
 
-/-- Characterization `IsApproximateTangentPlane (dim U) E (f x₀) Q ↔ Q = range A` on a patch. -/
+/-- Characterization
+$`\operatorname{IsApproximateTangentPlane}(\dim U, E, f(x_0), Q) \iff Q = \operatorname{range}(A)`
+on a patch. -/
 theorem isApproximateTangentPlane_iff :
     IsApproximateTangentPlane (finrank ℝ U) E (f x₀) Q ↔ Q = LinearMap.range A.toLinearMap :=
   ⟨fun hQ => hf.eq_range_of_densityZeroOutsideCones hinj hi hsub hdens hQ.finrank_eq.le
@@ -443,7 +468,8 @@ theorem isApproximateTangentPlane_iff :
       hf.limsup_euclideanHausdorffMeasure_inter_closedBall_div_pos hi hsub hdens,
       hf.densityZeroOutsideCones_range hi hx₀ hdiff⟩⟩
 
-/-- Formula `approximateTangentPlane (dim U) E (f x₀) = range A` on an inverse-Lipschitz patch. -/
+/-- Formula $`\operatorname{approximateTangentPlane}(\dim U, E, f(x_0)) = \operatorname{range}(A)`
+on an inverse-Lipschitz patch. -/
 theorem approximateTangentPlane_eq_range :
     approximateTangentPlane (finrank ℝ U) E (f x₀) = LinearMap.range A.toLinearMap := by
   have hiff := fun Q => hf.isApproximateTangentPlane_iff hinj hi hx₀ hsub hdens hdiff (Q := Q)
@@ -455,13 +481,14 @@ section ImageOnly
 variable (hdens : Tendsto (fun r => volume (s ∩ cb x₀ r) / volume (cb (0 : U) r)) 𝓝₊ (𝓝 1))
 include hdens
 
-/-- Characterization of approximate tangent planes to `f '' s` at `f x₀`. -/
+/-- Characterization of approximate tangent planes to $`f '' s` at {lean}`f x₀`. -/
 theorem isApproximateTangentPlane_image_iff :
     IsApproximateTangentPlane (finrank ℝ U) (f '' s) (f x₀) Q ↔
       Q = LinearMap.range A.toLinearMap :=
   hf.isApproximateTangentPlane_iff hinj hi hx₀ Subset.rfl hdens (by simp)
 
-/-- Formula `approximateTangentPlane (dim U) (f '' s) (f x₀) = range A`. -/
+/-- Formula
+$`\operatorname{approximateTangentPlane}(\dim U, f(s), f(x_0)) = \operatorname{range}(A)`. -/
 theorem approximateTangentPlane_image_eq_range :
     approximateTangentPlane (finrank ℝ U) (f '' s) (f x₀) = LinearMap.range A.toLinearMap :=
   hf.approximateTangentPlane_eq_range hinj hi hx₀ Subset.rfl hdens (by simp)

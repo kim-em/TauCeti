@@ -12,53 +12,62 @@ import TauCeti.Topology.Algebra.Polynomial.Root.Extension
 import TauCeti.Topology.Constructions.Basic
 import TauCeti.Topology.ContinuousOn.Extension
 import TauCeti.Topology.Order.OrderClosed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Approach-region lifting and frontier compatibility for delineated stacks
 
 This module builds on the boundary-closure and frontier-condition results in
-`TauCeti.Geometry.RealAlgebraic.Stack.Frontier.Basic` to lift frontier compatibility and
+{module}`TauCeti.Geometry.RealAlgebraic.Stack.Frontier.Basic` to lift frontier compatibility and
 preconnected approach regions across inductive stack constructions:
 
-* preconnected approach regions (`TauCeti.IsPreconnectedApproachAt`) lift from a base `C` to
-  every cell of `stackCells C θ` at any point whose base projection has finite section limits
-  along `C`;
-* combining `TauCeti.continuousOn_extendFrom_of_isRoot_of_subset_closure` with
-  `TauCeti.Delineation.exists_eq_root_of_continuous` and `TauCeti.monotone_of_tendsto_section`
-  discharges the monotone root-matching hypothesis `σ` for polynomial delineations over connected
-  boundary strata `B ⊆ closure C` whenever `C` has preconnected approach regions along `B` and
-  each root section of `C` is witnessed by a family member that remains nonzero and of
-  non-increasing degree at `B`;
+* preconnected approach regions ({name}`TauCeti.IsPreconnectedApproachAt`) lift from a base $`C` to
+  every cell of $`\operatorname{stackCells}(C, \theta)` at any point whose base projection has
+  finite section limits along $`C`;
+* combining {name}`TauCeti.continuousOn_extendFrom_of_isRoot_of_subset_closure` with
+  {name}`TauCeti.Delineation.exists_eq_root_of_continuous` and
+  {name}`TauCeti.monotone_of_tendsto_section` discharges the monotone root-matching hypothesis
+  $`\sigma` for polynomial delineations over connected boundary strata
+  $`B \subseteq \operatorname{closure}(C)` whenever $`C` has preconnected approach regions along
+  $`B` and each root section of $`C` is witnessed by a family member that remains nonzero and of
+  non-increasing degree at $`B`;
 * together with approach-region lifting, this propagates both parts of the frontier condition and
   the frontier local-connectedness invariant across inductive coordinate liftings on cylinders;
-* when all section values of a stack over a connected base lie in `Ioo a b`, intersecting any cell
-  with the open slab `{v | v 0 ∈ Ioo a b}` preserves connectedness.
+* when all section values of a stack over a connected base lie in
+  {forward_lean (ns := TauCeti)}`Set.Ioo (a : ℝ) b`, intersecting any cell with the open slab
+  {forward_lean (ns := TauCeti)}`{v : Fin (n + 1) → ℝ | v 0 ∈ Set.Ioo a b}` preserves connectedness.
 
 ## Main declarations
 
-* `TauCeti.isPreconnectedApproachAt_image_cylinder_sectionSet`,
-  `TauCeti.isPreconnectedApproachAt_image_cylinder_sectorSet`,
-  `TauCeti.isPreconnectedApproachAt_of_mem_stackCells`,
-  `TauCeti.isPreconnectedApproachAt_of_mem_stackCells_of_tail_mem`: lifting of preconnected
+* {forward}`TauCeti.isPreconnectedApproachAt_image_cylinder_sectionSet`,
+  {forward}`TauCeti.isPreconnectedApproachAt_image_cylinder_sectorSet`,
+  {forward}`TauCeti.isPreconnectedApproachAt_of_mem_stackCells`,
+  {forward}`TauCeti.isPreconnectedApproachAt_of_mem_stackCells_of_tail_mem`: lifting of preconnected
   approach regions from the base to stack cells.
-* `TauCeti.Delineation.exists_root_tendsto_of_subset_closure`,
-  `TauCeti.Delineation.subset_closure_of_mem_stackCells_of_nonempty_inter`,
-  `TauCeti.Delineation.dim_lt_of_mem_stackCells_of_subset_closure`: existence of the monotone root
-  matching `σ : Fin D_C.count → Fin D_B.count` and both parts of the frontier condition between
-  delineations on `C` and `B ⊆ closure C`.
-* `TauCeti.subset_closure_of_mem_biUnion_stackCells`,
-  `TauCeti.inter_closure_eq_biUnion_of_mem_biUnion_stackCells`,
-  `TauCeti.dim_lt_of_mem_biUnion_stackCells`,
-  `TauCeti.isPreconnectedApproachAt_of_mem_biUnion_stackCells`: lifting of frontier-compatible
-  partitions and approach-region invariants to cylinders.
-* `TauCeti.isConnected_inter_Ioo_of_mem_stackCells`: connectedness of a stack cell intersected
-  with the open slab `{v | v 0 ∈ Ioo a b}` when all section values lie in `Ioo a b`.
+* {forward}`TauCeti.Delineation.exists_root_tendsto_of_subset_closure`,
+  {forward}`TauCeti.Delineation.subset_closure_of_mem_stackCells_of_nonempty_inter`,
+  {forward}`TauCeti.Delineation.dim_lt_of_mem_stackCells_of_subset_closure`: existence of the
+  monotone root matching
+  $`\sigma : \operatorname{Fin}(\operatorname{count}(D_C)) \to \operatorname{Fin}(\operatorname{count}(D_B))`
+  and both parts of the frontier condition between delineations on $`C` and
+  $`B \subseteq \operatorname{closure}(C)`.
+* {forward}`TauCeti.subset_closure_of_mem_biUnion_stackCells`,
+  {forward}`TauCeti.inter_closure_eq_biUnion_of_mem_biUnion_stackCells`,
+  {forward}`TauCeti.dim_lt_of_mem_biUnion_stackCells`,
+  {forward}`TauCeti.isPreconnectedApproachAt_of_mem_biUnion_stackCells`: lifting of
+  frontier-compatible partitions and approach-region invariants to cylinders.
+* {forward}`TauCeti.isConnected_inter_Ioo_of_mem_stackCells`: connectedness of a stack cell
+  intersected with the open slab
+  {forward_lean (ns := TauCeti)}`{v : Fin (n + 1) → ℝ | v 0 ∈ Set.Ioo a b}` when all section values
+  lie in {forward_lean (ns := TauCeti)}`Set.Ioo (a : ℝ) b`.
 
 ## References
 
-* J. Bochnak, M. Coste, and M.-F. Roy, *Real Algebraic Geometry*, Springer, 1998, Sections 2.3
+* J. Bochnak, M. Coste, and M.-F. Roy, _Real Algebraic Geometry_, Springer, 1998, Sections 2.3
   and 9.1–9.2.
-* S. Łojasiewicz, *Triangulation of semi-analytic sets*, Annali della Scuola Normale Superiore
+* S. Łojasiewicz, _Triangulation of semi-analytic sets_, Annali della Scuola Normale Superiore
   di Pisa (3) 18 (1964), 449–474, §1.
 -/
 
@@ -156,9 +165,9 @@ private lemma eq_apply_zero_of_mem_closure_sectionSet (i : Fin k) {v₀ : Fin (n
     exact ⟨hv₀, rfl⟩
   exact mem_sectionSet.mp (mem_image_cylinder.mp hv_in).2
 
-/-- An ambient section of a continuous function `θ i` inherits preconnected approach regions at
-`v₀` whenever the base `C` has preconnected approach regions at `Fin.tail v₀` and `θ i` has a
-limit along `C` at `Fin.tail v₀`. -/
+/-- An ambient section of a continuous function {lean}`θ i` inherits preconnected approach regions
+at {lean}`v₀` whenever the base {name}`C` has preconnected approach regions at {lean}`Fin.tail v₀`
+and {lean}`θ i` has a limit along {name}`C` at {lean}`Fin.tail v₀`. -/
 theorem isPreconnectedApproachAt_image_cylinder_sectionSet (i : Fin k) (hc : Continuous (θ i))
     {v₀ : Fin (n + 1) → ℝ} (hconn : IsPreconnectedApproachAt C (Fin.tail v₀))
     (hlim : ∃ L, Tendsto (θ i) (comap Subtype.val (𝓝 (Fin.tail v₀))) (𝓝 L)) :
@@ -236,10 +245,10 @@ private lemma exists_continuous_Ioo_eq_sectorSet_inter
         · simp only [mem_Ioo, max_lt_iff, lt_min_iff, sectorSet_castSucc_succ hm, mem_ofPred_eq]
           tauto
 
-/-- An ambient sector of a continuous strictly ordered stack inherits preconnected approach
-regions at `v₀` whenever the base `C` has preconnected approach regions at `Fin.tail v₀` and all
-sections `θ i` have finite limits along `C` at `Fin.tail v₀`. Coalescing limits at `Fin.tail v₀`
-are allowed. -/
+/-- An ambient sector of a continuous strictly ordered stack inherits preconnected approach regions
+at {lean}`v₀` whenever the base {name}`C` has preconnected approach regions at {lean}`Fin.tail v₀`
+and all sections $`\theta i` have finite limits along {name}`C` at {lean}`Fin.tail v₀`. Coalescing
+limits at {lean}`Fin.tail v₀` are allowed. -/
 theorem isPreconnectedApproachAt_image_cylinder_sectorSet (hc : ∀ i, Continuous (θ i))
     (hθ : ∀ y : C, StrictMono fun i ↦ θ i y) (j : Fin (k + 1))
     {v₀ : Fin (n + 1) → ℝ} (hconn : IsPreconnectedApproachAt C (Fin.tail v₀))
@@ -259,9 +268,10 @@ theorem isPreconnectedApproachAt_image_cylinder_sectorSet (hc : ∀ i, Continuou
         (fun y hy ↦ hlt_G₁ y (hUG₁ hy)) hIoo_eq⟩
   · exact isPreconnectedApproachAt_of_notMem_closure hv₀
 
-/-- Every ambient cell of a continuous strictly ordered stack over `C` inherits preconnected
-approach regions at `v₀` whenever `C` has preconnected approach regions at `Fin.tail v₀` and
-every section `θ i` has a finite limit along `C` at `Fin.tail v₀`. -/
+/-- Every ambient cell of a continuous strictly ordered stack over {name}`C` inherits preconnected
+approach regions at {lean}`v₀` whenever {name}`C` has preconnected approach regions at
+{lean}`Fin.tail v₀` and every section $`\theta i` has a finite limit along {name}`C` at
+{lean}`Fin.tail v₀`. -/
 theorem isPreconnectedApproachAt_of_mem_stackCells (hc : ∀ i, Continuous (θ i))
     (hθ : ∀ y : C, StrictMono fun i ↦ θ i y) {E : Set (Fin (n + 1) → ℝ)}
     (hE : E ∈ stackCells C θ) {v₀ : Fin (n + 1) → ℝ}
@@ -272,9 +282,9 @@ theorem isPreconnectedApproachAt_of_mem_stackCells (hc : ∀ i, Continuous (θ i
   · exact isPreconnectedApproachAt_image_cylinder_sectionSet i (hc i) hconn (hlim i)
   · exact isPreconnectedApproachAt_image_cylinder_sectorSet hc hθ j hconn hlim
 
-/-- At any point `v₀` whose base projection already lies in `C`, continuity of the sections
-supplies their limits automatically, so `IsPreconnectedApproachAt` lifts directly from `C` to
-every cell of `stackCells C θ`. -/
+/-- At any point {lean}`v₀` whose base projection already lies in {name}`C`, continuity of the
+sections supplies their limits automatically, so {name}`IsPreconnectedApproachAt` lifts directly
+from {name}`C` to every cell of {lean}`stackCells C θ`. -/
 theorem isPreconnectedApproachAt_of_mem_stackCells_of_tail_mem (hc : ∀ i, Continuous (θ i))
     (hθ : ∀ y : C, StrictMono fun i ↦ θ i y) {E : Set (Fin (n + 1) → ℝ)}
     (hE : E ∈ stackCells C θ) {v₀ : Fin (n + 1) → ℝ} (hx : Fin.tail v₀ ∈ C)
@@ -292,13 +302,14 @@ namespace Delineation
 
 variable {n : ℕ} {ι : Type*} {C B : Set (Fin n → ℝ)} {P : ι → (Fin n → ℝ) → ℝ[X]}
 
-/-- **Frontier root matching for delineations.** Let `D_C` and `D_B` be delineations of `P` over
-`C` and over a connected boundary set `B ⊆ closure C` along which `C` has preconnected approach
-regions. Suppose each root section `i` of `D_C` has positive multiplicity in some member `P k`
-that does not vanish on `B` and whose coefficients up to `(P k x).natDegree` converge along
-`𝓝[C] x` without degree increase. Then there exists a monotone map
-`σ : Fin D_C.count → Fin D_B.count` matching the boundary limits of every root section of `D_C`
-to a root section of `D_B`. -/
+/-- *Frontier root matching for delineations.* Let {lean}`D_C` and {lean}`D_B` be delineations of
+{lean}`P` over {name}`C` and over a connected boundary set {lean}`B ⊆ closure C` along which
+{name}`C` has preconnected approach regions. Suppose each root section $`i` of {lean}`D_C` has
+positive multiplicity in some member $`P(k)` that does not vanish on {lean}`B` and whose
+coefficients up to {name}`Polynomial.natDegree` of $`P(k, x)` converge along $`\mathcal{N}[C] x`
+without degree increase. Then there exists a monotone map $`\sigma` of type
+{lean}`Fin D_C.count → Fin D_B.count` matching the boundary limits of every root section of
+{lean}`D_C` to a root section of {lean}`D_B`. -/
 theorem exists_root_tendsto_of_subset_closure
     (D_C : Delineation fun k (y : C) ↦ P k y)
     (D_B : Delineation fun k (x : B) ↦ P k x)
@@ -346,9 +357,10 @@ theorem exists_root_tendsto_of_subset_closure
   exact ⟨σ, monotone_of_tendsto_section (hB_conn.nonempty.mono (subset_inter subset_rfl hBC))
     (fun y ↦ (D_C.strictMono_root y).monotone) D_B.strictMono_root hσ, hσ⟩
 
-/-- **Frontier containment for delineations.** Under the hypotheses of
-`TauCeti.Delineation.exists_root_tendsto_of_subset_closure`, any cell `E'` of `D_B` meeting
-`closure E` for a cell `E` of `D_C` is contained in `closure E`. -/
+/-- *Frontier containment for delineations.* Under the hypotheses of
+{name}`TauCeti.Delineation.exists_root_tendsto_of_subset_closure`, any cell {lean}`E'` of
+{lean}`D_B` meeting {lean}`closure E` for a cell {lean}`E` of {lean}`D_C` is contained in
+{lean}`closure E`. -/
 theorem subset_closure_of_mem_stackCells_of_nonempty_inter
     (D_C : Delineation fun k (y : C) ↦ P k y)
     (D_B : Delineation fun k (x : B) ↦ P k x)
@@ -365,9 +377,10 @@ theorem subset_closure_of_mem_stackCells_of_nonempty_inter
   exact TauCeti.subset_closure_of_mem_stackCells_of_nonempty_inter hBC
     D_C.strictMono_root D_B.strictMono_root hσ hE hE' hne
 
-/-- **Strict dimension drop for delineations.** Over analytic submanifolds `C` and `B` with
-`B ⊆ closure C` and `dB < dC`, if `D_C` and `D_B` have intrinsically analytic coefficients and
-satisfy the frontier root-matching hypotheses, then `E' ⊆ closure E` implies `dim E' < dim E`. -/
+/-- *Strict dimension drop for delineations.* Over analytic submanifolds {name}`C` and {lean}`B`
+with {lean}`B ⊆ closure C` and {lean}`dB < dC`, if {lean}`D_C` and {lean}`D_B` have intrinsically
+analytic coefficients and satisfy the frontier root-matching hypotheses, then {lean}`E' ⊆ closure E`
+implies $`\dim E' < \dim E`. -/
 theorem dim_lt_of_mem_stackCells_of_subset_closure {dC dB e e' : ℕ}
     (D_C : Delineation fun k (y : C) ↦ P k y)
     (D_B : Delineation fun k (x : B) ↦ P k x)
@@ -401,10 +414,11 @@ section PartitionLifting
 variable {n : ℕ} {W : Set (Fin n → ℝ)} {ℬ : Set (Set (Fin n → ℝ))}
   {k : Set (Fin n → ℝ) → ℕ} {θ : ∀ C : Set (Fin n → ℝ), Fin (k C) → C → ℝ}
 
-/-- **Lifting the first part of the frontier condition.** If `ℬ` satisfies the frontier
-containment condition and boundary section matching holds whenever `B ⊆ closure C` (`B ≠ C`),
-then the lifted cell family `⋃ C ∈ ℬ, stackCells C (θ C)` also satisfies
-`(E' ∩ closure E).Nonempty → E' ⊆ closure E`. -/
+/-- *Lifting the first part of the frontier condition.* If {lean}`ℬ` satisfies the frontier
+containment condition and boundary section matching holds whenever
+$`B \subseteq \operatorname{closure}(C)` ($`B \ne C`), then the lifted cell family
+{lean}`⋃ C ∈ ℬ, stackCells C (θ C)` also satisfies
+{lean}`(E' ∩ closure E).Nonempty → E' ⊆ closure E`. -/
 theorem subset_closure_of_mem_biUnion_stackCells
     (hfront₁ : ∀ B ∈ ℬ, ∀ C ∈ ℬ, (B ∩ closure C).Nonempty → B ⊆ closure C)
     (hc : ∀ C ∈ ℬ, ∀ i, Continuous (θ C i))
@@ -430,8 +444,8 @@ theorem subset_closure_of_mem_biUnion_stackCells
     exact subset_closure_of_mem_stackCells_of_nonempty_inter hBC (hθ C hC) (hθ B hB) hσ hEC hE'B
       ⟨v, hvE', hvcl⟩
 
-/-- Inside `{v | Fin.tail v ∈ W}`, the closure of every lifted cell is the union of the lifted
-cells contained in its closure. -/
+/-- Inside {lean}`{v : Fin (n + 1) → ℝ | Fin.tail v ∈ W}`, the closure of every lifted cell is the
+union of the lifted cells contained in its closure. -/
 theorem inter_closure_eq_biUnion_of_mem_biUnion_stackCells (hcover : ⋃₀ ℬ = W)
     (hfront₁ : ∀ B ∈ ℬ, ∀ C ∈ ℬ, (B ∩ closure C).Nonempty → B ⊆ closure C)
     (hc : ∀ C ∈ ℬ, ∀ i, Continuous (θ C i))
@@ -458,10 +472,11 @@ theorem inter_closure_eq_biUnion_of_mem_biUnion_stackCells (hcover : ⋃₀ ℬ 
     rw [sUnion_biUnion_stackCells fun C hC y ↦ (hθ C hC y).monotone, hcover] at hv_cov
     exact ⟨hv_cov, hsub hvE'⟩
 
-/-- **Lifting the second part of the frontier condition.** If `ℬ` is a family of analytic
-submanifolds satisfying both parts of the frontier condition, and each stack `θ C` has
-intrinsically analytic sections and boundary section matching, then `E' ⊆ closure E` and `E' ≠ E`
-imply `dim E' < dim E` for any lifted cells `E', E ∈ ⋃ C ∈ ℬ, stackCells C (θ C)`. -/
+/-- *Lifting the second part of the frontier condition.* If {lean}`ℬ` is a family of analytic
+submanifolds satisfying both parts of the frontier condition, and each stack $`\theta C` has
+intrinsically analytic sections and boundary section matching, then {lean}`E' ⊆ closure E` and
+$`E' \ne E` imply $`\dim E' < \dim E` for any lifted cells $`E'`, $`E` in
+{lean}`⋃ C ∈ ℬ, stackCells C (θ C)`. -/
 theorem dim_lt_of_mem_biUnion_stackCells {d : Set (Fin n → ℝ) → ℕ} {e' e : ℕ}
     (hsubm : ∀ C ∈ ℬ, IsAnalyticSubmanifold (d C) C)
     (hfront₁ : ∀ B ∈ ℬ, ∀ C ∈ ℬ, (B ∩ closure C).Nonempty → B ⊆ closure C)
@@ -491,10 +506,11 @@ theorem dim_lt_of_mem_biUnion_stackCells {d : Set (Fin n → ℝ) → ℕ} {e' e
       (hfront₂ B hB C hC hBC hBC_eq) (ha C hC) (ha B hB) (hθ C hC) (hθ B hB) hσ
       hEC hE'B hE_sub hE'_sub hsub
 
-/-- **Lifting the preconnected-approach induction invariant.** If `ℬ` covers `W`, satisfies
-frontier containment, and every `C ∈ ℬ` has preconnected approach regions at all points of
-`W ∩ closure C`, then under boundary section matching every lifted cell `E` has preconnected
-approach regions at every point `v₀` with `Fin.tail v₀ ∈ W`. -/
+/-- *Lifting the preconnected-approach induction invariant.* If {lean}`ℬ` covers {lean}`W`,
+satisfies frontier containment, and every $`C \in \mathcal{B}` has preconnected approach regions at
+all points of $`W \cap \operatorname{closure}(C)`, then under boundary section matching every lifted
+cell {lean}`E` has preconnected approach regions at every point {lean}`v₀` with
+{lean}`Fin.tail v₀ ∈ W`. -/
 theorem isPreconnectedApproachAt_of_mem_biUnion_stackCells (hcover : ⋃₀ ℬ = W)
     (hfront₁ : ∀ B ∈ ℬ, ∀ C ∈ ℬ, (B ∩ closure C).Nonempty → B ⊆ closure C)
     (hconn : ∀ C ∈ ℬ, ∀ x ∈ W ∩ closure C, IsPreconnectedApproachAt C x)
@@ -554,9 +570,11 @@ private lemma exists_continuous_Ioo_eq_sectorSet_inter_of_mem_Ioo {k : ℕ} {C :
         exact ⟨fun h ↦ ⟨h, (hbnd i₀.castSucc y).1.trans h.1, h.2.trans (hbnd i₀.succ y).2⟩,
           fun h ↦ h.1⟩
 
-/-- When all section values of a continuous strictly ordered stack over a connected base `C` lie
-strictly inside an open interval `Ioo a b` (`a < b`), intersecting any cell `E ∈ stackCells C θ`
-with the open slab `{v | v 0 ∈ Ioo a b}` yields a connected (hence nonempty) set. -/
+/-- When all section values of a continuous strictly ordered stack over a connected base {name}`C`
+lie strictly inside an open interval {lean}`Ioo a b` ($`a < b`), intersecting any cell
+{lean}`E ∈ stackCells C θ` with the open slab
+{forward_lean (ns := TauCeti)}`{v : Fin (n + 1) → ℝ | v 0 ∈ Set.Ioo a b}` yields a connected (hence
+nonempty) set. -/
 theorem isConnected_inter_Ioo_of_mem_stackCells {k : ℕ} {C : Set (Fin n → ℝ)} {θ : Fin k → C → ℝ}
     {a b : ℝ} (hC : IsConnected C) (hc : ∀ i, Continuous (θ i))
     (hθ : ∀ y : C, StrictMono fun i ↦ θ i y) (hab : a < b)

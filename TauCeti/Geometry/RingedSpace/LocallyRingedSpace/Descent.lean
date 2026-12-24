@@ -8,46 +8,53 @@ module
 public import TauCeti.Geometry.RingedSpace.LocallyRingedSpace.Basic
 import TauCeti.Geometry.RingedSpace.PresheafedSpace.Basic
 import TauCeti.CategoryTheory.Thin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Descent of morphisms of locally ringed spaces along contractions
 
-Let `c : X ⟶ Y` be a morphism of locally ringed spaces which is a topological quotient map and
-for which `𝒪_Y → c_* 𝒪_X` is an isomorphism, that is, every `Γ(Y, U) ⟶ Γ(X, c⁻¹ U)` is an
-isomorphism. Then `c` is a categorical quotient for maps which are constant on its fibres: a
-morphism `h : X ⟶ Z` to an arbitrary locally ringed space `Z` whose underlying map is constant on
-the fibres of `c` factors uniquely through `c`.
+Let $`c : X \longrightarrow Y` be a morphism of locally ringed spaces which is a topological
+quotient map and for which $`\mathcal{O}_Y \to c_* \mathcal{O}_X` is an isomorphism, that is, every
+$`\Gamma(Y, U) \longrightarrow \Gamma(X, c^{-1} U)` is an isomorphism. Then $`c` is a categorical
+quotient for maps which are constant on its fibres: a morphism $`h : X \longrightarrow Z` to an
+arbitrary locally ringed space $`Z` whose underlying map is constant on the fibres of $`c` factors
+uniquely through $`c`.
 
-The underlying continuous map of the descended morphism `g : Y ⟶ Z` is the map induced by the
-quotient map `c`. On sections over an open `W ⊆ Z`, it is the composite
-`Γ(Z, W) ⟶ Γ(X, h⁻¹ W) ⟶ Γ(X, c⁻¹ g⁻¹ W) ≅ Γ(Y, g⁻¹ W)`, using `c⁻¹ g⁻¹ W ⊆ h⁻¹ W` and the
-inverse of `c` on sections. The composite `c ≫ g` is then `h` as a morphism of presheafed spaces.
-Every point of `Y` is `c x` for some `x`, and the stalk map of `h` at `x` is the stalk map of `g`
-at `c x` followed by that of `c` at `x`, so the stalk maps of `g` are local because those of `h`
-are. Uniqueness holds because `c` is surjective and injective on sections, hence an epimorphism.
+The underlying continuous map of the descended morphism $`g : Y \longrightarrow Z` is the map
+induced by the quotient map $`c`. On sections over an open $`W \subseteq Z`, it is the composite
+$`\Gamma(Z, W) \longrightarrow \Gamma(X, h^{-1} W) \longrightarrow \Gamma(X, c^{-1} g^{-1} W) \cong \Gamma(Y, g^{-1} W)`,
+using $`c^{-1} g^{-1} W \subseteq h^{-1} W` and the inverse of $`c` on sections. The composite
+$`c \gg g` is then $`h` as a morphism of presheafed spaces. Every point of $`Y` is $`c(x)` for some
+$`x`, and the stalk map of $`h` at $`x` is the stalk map of $`g` at $`c(x)` followed by that of $`c`
+at $`x`, so the stalk maps of $`g` are local because those of $`h` are. Uniqueness holds because
+$`c` is surjective and injective on sections, hence an epimorphism.
 
 The construction is compatible with any commutative square, in particular with base change: if
-`c' : X' ⟶ Y'` has the same two properties and `u ≫ c = c' ≫ v`, then the descent of `u ≫ h`
-along `c'` is `v` followed by the descent of `h` along `c`. The scheme versions of these results,
-which apply to contractions of curves, are in `TauCeti.AlgebraicGeometry.Descent.Contraction`.
+$`c' : X' \longrightarrow Y'` has the same two properties and $`u \gg c = c' \gg v`, then the
+descent of $`u \gg h` along $`c'` is $`v` followed by the descent of $`h` along $`c`. The scheme
+versions of these results, which apply to contractions of curves, are in
+{module -checked}`TauCeti.AlgebraicGeometry.Descent.Contraction`.
 
 ## Main definitions
 
-* `AlgebraicGeometry.LocallyRingedSpace.Hom.descOfIsQuotientMap`: the morphism `Y ⟶ Z` of locally
-  ringed spaces induced by a morphism `X ⟶ Z` which is constant on the fibres of `c`.
+* {forward}`AlgebraicGeometry.LocallyRingedSpace.Hom.descOfIsQuotientMap`: the morphism
+  $`Y \longrightarrow Z` of locally ringed spaces induced by a morphism $`X \longrightarrow Z` which
+  is constant on the fibres of $`c`.
 
 ## Main results
 
-* `AlgebraicGeometry.LocallyRingedSpace.Hom.comp_descOfIsQuotientMap`: the descended morphism
-  factors `h`.
-* `AlgebraicGeometry.LocallyRingedSpace.Hom.eq_descOfIsQuotientMap`: it is the only such
+* {forward}`AlgebraicGeometry.LocallyRingedSpace.Hom.comp_descOfIsQuotientMap`: the descended
+  morphism factors $`h`.
+* {forward}`AlgebraicGeometry.LocallyRingedSpace.Hom.eq_descOfIsQuotientMap`: it is the only such
   factorization.
-* `AlgebraicGeometry.LocallyRingedSpace.Hom.existsUnique_comp_eq_of_isQuotientMap`: the universal
-  property.
-* `AlgebraicGeometry.LocallyRingedSpace.Hom.descOfIsQuotientMap_comp_eq`: descent preserves
-  morphisms over a base `S`.
-* `AlgebraicGeometry.LocallyRingedSpace.Hom.descOfIsQuotientMap_of_commSq`: compatibility with
-  commutative squares, and so with base change.
+* {forward}`AlgebraicGeometry.LocallyRingedSpace.Hom.existsUnique_comp_eq_of_isQuotientMap`: the
+  universal property.
+* {forward}`AlgebraicGeometry.LocallyRingedSpace.Hom.descOfIsQuotientMap_comp_eq`: descent preserves
+  morphisms over a base $`S`.
+* {forward}`AlgebraicGeometry.LocallyRingedSpace.Hom.descOfIsQuotientMap_of_commSq`: compatibility
+  with commutative squares, and so with base change.
 
 ## References
 
@@ -70,7 +77,7 @@ section Desc
 variable (c : X ⟶ Y) (hq : IsQuotientMap c.base) (hc : ∀ U, IsIso (c.c.app U)) (h : X ⟶ Z)
   (hh : Function.FactorsThrough h.base c.base)
 
-/-- The continuous map `Y → Z` induced by `h` along the quotient map `c`. -/
+/-- The continuous map $`Y \to Z` induced by {lean}`h` along the quotient map {lean}`c`. -/
 private noncomputable def descBase : Y.toTopCat ⟶ Z.toTopCat :=
   TopCat.ofHom (hq.lift h.base.hom hh)
 
@@ -83,8 +90,9 @@ private theorem preimage_descBase_le (W : Opens Z) :
   intro x hx
   simpa [← comp_descBase c hq h hh] using hx
 
-/-- The descended morphism as a morphism of presheafed spaces: on sections over `W` it maps
-`Γ(Z, W)` to `Γ(X, c⁻¹ g⁻¹ W)` by `h`, and then back to `Γ(Y, g⁻¹ W)` by the inverse of `c`. -/
+/-- The descended morphism as a morphism of presheafed spaces: on sections over $`W` it maps
+$`\Gamma(Z, W)` to $`\Gamma(X, c^{-1} g^{-1} W)` by {lean}`h`, and then back to
+$`\Gamma(Y, g^{-1} W)` by the inverse of {lean}`c`. -/
 private noncomputable def descPsh : Y.toPresheafedSpace ⟶ Z.toPresheafedSpace where
   base := descBase c hq h hh
   c :=
@@ -95,8 +103,9 @@ private noncomputable def descPsh : Y.toPresheafedSpace ⟶ Z.toPresheafedSpace 
         simp [← Functor.map_comp]
         congr 2 }
 
-/-- On sections over `W`, the composite `c ≫ g` is the restriction of `h` from `h⁻¹ W` to
-`c⁻¹ g⁻¹ W`, since the inverse of `c` on sections cancels against `c`. -/
+/-- On sections over {lean}`W`, the composite $`c \gg g` is the restriction of {lean}`h` from
+$`h^{-1} W` to $`c^{-1} g^{-1} W`, since the inverse of {lean}`c` on sections cancels against
+{lean}`c`. -/
 private theorem comp_descPsh_c_app (W : Opens Z) :
     (c.toHom ≫ descPsh c hq hc h hh).c.app (op W) =
       h.c.app (op W) ≫ X.presheaf.map (homOfLE (preimage_descBase_le c hq h hh W)).op := by
@@ -114,46 +123,50 @@ private theorem isLocalHom_stalkMap_descPsh (y : Y) :
   exact LocallyRingedSpace.isLocalHom_stalkMap_of_comp_eq c (descPsh c hq hc h hh) h
     (comp_descPsh c hq hc h hh) hx
 
-/-- **Descent along a contraction.** Let `c : X ⟶ Y` be a topological quotient map for which
-`𝒪_Y → c_* 𝒪_X` is an isomorphism. A morphism `h : X ⟶ Z` of locally ringed spaces whose
-underlying map is constant on the fibres of `c` induces the morphism `Y ⟶ Z` through which it
-factors (`AlgebraicGeometry.LocallyRingedSpace.Hom.comp_descOfIsQuotientMap`). -/
+/-- *Descent along a contraction.* Let $`c : X \longrightarrow Y` be a topological quotient map for
+which $`\mathcal{O}_Y \to c_* \mathcal{O}_X` is an isomorphism. A morphism
+$`h : X \longrightarrow Z` of locally ringed spaces whose underlying map is constant on the fibres
+of {lean}`c` induces the morphism $`Y \longrightarrow Z` through which it factors
+({forward}`AlgebraicGeometry.LocallyRingedSpace.Hom.comp_descOfIsQuotientMap`). -/
 noncomputable def descOfIsQuotientMap : Y ⟶ Z :=
   ⟨descPsh c hq hc h hh, isLocalHom_stalkMap_descPsh c hq hc h hh⟩
 
-/-- The morphism descended along `c` factors the original morphism. -/
+/-- The morphism descended along {lean}`c` factors the original morphism. -/
 @[reassoc (attr := simp)]
 theorem comp_descOfIsQuotientMap : c ≫ c.descOfIsQuotientMap hq hc h hh = h :=
   LocallyRingedSpace.Hom.ext' (comp_descPsh c hq hc h hh)
 
-/-- On points, the morphism descended along `c` sends `c x` to `h x`. -/
+/-- On points, the morphism descended along {lean}`c` sends $`c(x)` to {lean}`h.base x`. -/
 @[simp]
 theorem descOfIsQuotientMap_base_apply (x : X) :
     (c.descOfIsQuotientMap hq hc h hh).base (c.base x) = h.base x := by
   rw [← ConcreteCategory.comp_apply, ← LocallyRingedSpace.comp_base, comp_descOfIsQuotientMap]
 
-/-- The morphism descended along `c` is the only morphism through which `h` factors. -/
+/-- The morphism descended along {lean}`c` is the only morphism through which {lean}`h` factors. -/
 theorem eq_descOfIsQuotientMap {g : Y ⟶ Z} (hg : c ≫ g = h) :
     g = c.descOfIsQuotientMap hq hc h hh := by
   have := epi_of_base_surjective_of_c_app_mono c hq.surjective fun U ↦ (hc U).mono_of_iso
   rw [← cancel_epi c, hg, comp_descOfIsQuotientMap]
 
-/-- Descending a morphism already expressed as a composite through `c` recovers that morphism. -/
+/-- Descending a morphism already expressed as a composite through {lean}`c` recovers that morphism.
+-/
 @[simp]
 theorem descOfIsQuotientMap_comp (g : Y ⟶ Z) (hh' : Function.FactorsThrough (c ≫ g).base c.base) :
     c.descOfIsQuotientMap hq hc (c ≫ g) hh' = g :=
   (eq_descOfIsQuotientMap c hq hc (c ≫ g) hh' rfl).symm
 
 include hq hc hh in
-/-- **The universal property of a contraction.** If `c : X ⟶ Y` is a topological quotient map for
-which `𝒪_Y → c_* 𝒪_X` is an isomorphism, then every morphism of locally ringed spaces
-`h : X ⟶ Z` whose underlying map is constant on the fibres of `c` factors uniquely through `c`. -/
+/-- *The universal property of a contraction.* If $`c : X \longrightarrow Y` is a topological
+quotient map for which $`\mathcal{O}_Y \to c_* \mathcal{O}_X` is an isomorphism, then every morphism
+of locally ringed spaces $`h : X \longrightarrow Z` whose underlying map is constant on the fibres
+of {lean}`c` factors uniquely through {lean}`c`. -/
 theorem existsUnique_comp_eq_of_isQuotientMap : ∃! g : Y ⟶ Z, c ≫ g = h :=
   ⟨c.descOfIsQuotientMap hq hc h hh, comp_descOfIsQuotientMap c hq hc h hh,
     fun _ ↦ eq_descOfIsQuotientMap c hq hc h hh⟩
 
-/-- Descent along `c` preserves morphisms over a base: if `h` lies over `S` through `Z ⟶ S` and
-`c` lies over `S` through `Y ⟶ S`, then so does the descended morphism. -/
+/-- Descent along {lean}`c` preserves morphisms over a base: if {lean}`h` lies over {lean}`S`
+through $`Z \longrightarrow S` and {lean}`c` lies over {lean}`S` through $`Y \longrightarrow S`,
+then so does the descended morphism. -/
 @[reassoc]
 theorem descOfIsQuotientMap_comp_eq {S : LocallyRingedSpace.{u}} {p : Y ⟶ S} {q : Z ⟶ S}
     (e : h ≫ q = c ≫ p) : c.descOfIsQuotientMap hq hc h hh ≫ q = p := by
@@ -161,8 +174,8 @@ theorem descOfIsQuotientMap_comp_eq {S : LocallyRingedSpace.{u}} {p : Y ⟶ S} {
   rw [← cancel_epi c, comp_descOfIsQuotientMap_assoc, e]
 
 include hh in
-/-- Given a commutative square `u ≫ c = c' ≫ v`, if `h` is constant on the fibres of `c`, then
-`u ≫ h` is constant on the fibres of `c'`. -/
+/-- Given a commutative square $`u \gg c = c' \gg v`, if {lean}`h` is constant on the fibres of
+{lean}`c`, then $`u \gg h` is constant on the fibres of {lean}`c'`. -/
 theorem factorsThrough_comp_of_commSq {X' Y' : LocallyRingedSpace.{u}} {c' : X' ⟶ Y'}
     {u : X' ⟶ X} {v : Y' ⟶ Y} (sq : CommSq u c' c v) :
     Function.FactorsThrough (u ≫ h).base c'.base := fun a b e ↦ by
@@ -171,9 +184,9 @@ theorem factorsThrough_comp_of_commSq {X' Y' : LocallyRingedSpace.{u}} {c' : X' 
   simpa only [← ConcreteCategory.comp_apply, ← LocallyRingedSpace.comp_base, sq.w]
     using congr(v.base $e)
 
-/-- **Descent commutes with base change.** Given a commutative square `u ≫ c = c' ≫ v` in which
-`c'` is also a topological quotient map that is an isomorphism on sections, the descent of
-`u ≫ h` along `c'` is `v` followed by the descent of `h` along `c`. -/
+/-- *Descent commutes with base change.* Given a commutative square $`u \gg c = c' \gg v` in which
+{lean}`c'` is also a topological quotient map that is an isomorphism on sections, the descent of
+$`u \gg h` along {lean}`c'` is {lean}`v` followed by the descent of {lean}`h` along {lean}`c`. -/
 theorem descOfIsQuotientMap_of_commSq {X' Y' : LocallyRingedSpace.{u}} {c' : X' ⟶ Y'}
     {u : X' ⟶ X} {v : Y' ⟶ Y} (sq : CommSq u c' c v) (hq' : IsQuotientMap c'.base)
     (hc' : ∀ U, IsIso (c'.c.app U)) :

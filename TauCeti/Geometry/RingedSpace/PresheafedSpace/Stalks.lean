@@ -7,19 +7,23 @@ module
 
 public import Mathlib.Geometry.RingedSpace.Stalks
 public import Mathlib.Topology.Sheaves.LocallySurjective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Surjectivity of stalk maps of presheafed spaces
 
-The stalk map of a morphism `f : X ⟶ Y` of presheafed spaces at `x` is the stalk at `f x` of the
-sheaf map `f.c : 𝒪_Y ⟶ f_* 𝒪_X`, followed by the comparison `(f_* 𝒪_X)_{f x} ⟶ 𝒪_{X,x}`. When
-`f` is inducing, this comparison is an isomorphism, so the stalk maps of `f` are surjective as soon
-as `f.c` is locally surjective. This covers closed embeddings cut out by a quotient sheaf, such as
-the quotient of a locally ringed space by an ideal sheaf.
+The stalk map of a morphism $`f : X \longrightarrow Y` of presheafed spaces at $`x` is the stalk at
+$`f(x)` of the sheaf map $`f.c : \mathcal{O}_Y \longrightarrow f_* \mathcal{O}_X`, followed by the
+comparison $`(f_* \mathcal{O}_X)_{f(x)} \longrightarrow \mathcal{O}_{X,x}`. When $`f` is inducing,
+this comparison is an isomorphism, so the stalk maps of $`f` are surjective as soon as the sheaf map
+$`c` of $`f` is locally surjective. This covers closed embeddings cut out by a quotient sheaf, such
+as the quotient of a locally ringed space by an ideal sheaf.
 
 ## Main results
 
-* `AlgebraicGeometry.PresheafedSpace.stalkMap_surjective_of_isInducing_of_isLocallySurjective`:
+* {forward}`AlgebraicGeometry.PresheafedSpace.stalkMap_surjective_of_isInducing_of_isLocallySurjective`:
   an inducing morphism with locally surjective sheaf map is surjective on stalks.
 -/
 

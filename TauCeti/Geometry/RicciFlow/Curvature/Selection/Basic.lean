@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.Riemannian.Curvature.Bounds
 public import TauCeti.Geometry.RicciFlow.Noncollapsing.Basic
 import TauCeti.Geometry.Manifold.Riemannian.Curvature.PointPicking
 
+set_option doc.verso true
+
 /-!
 # Curvature selection for backward parabolic rescaling
 
@@ -26,7 +28,7 @@ within this radius at scales small enough for the noncollapse test.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Corollary 9.62
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Corollary 9.62
   and Lemma 9.65.
 * [frenzymath/lean-eval-submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [frenzymath/PoincareConjecture](https://github.com/frenzymath/PoincareConjecture)
@@ -47,7 +49,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 variable {g : ℝ → ContMDiffRiemannianMetric I ∞ E (TangentSpace I : M → Type _)}
 
 /-- Scalar normalization at a center picked on the terminal slice. On the ball of rescaled
-radius `L`, both scalar curvature and the full curvature norm are at most four throughout
+radius $`L`, both scalar curvature and the full curvature norm are at most four throughout
 the past. The hypotheses are needed on the original search ball. -/
 theorem exists_parabolicRescale_scalarCurvature_eq_one_le
     [PreconnectedSpace M] (b : ℝ) (x : M) {r : ℝ} (hr : 0 < r)

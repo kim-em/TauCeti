@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Geometry.RealAlgebraic.Stack.Invariant
 public import TauCeti.Analysis.Analytic.Submanifold.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Global delineations from analytic chart coordinates
@@ -16,16 +19,16 @@ transfers to an open neighborhood in the submanifold. Quantities constant along 
 sections transfer with it. Such chart-local stacks glue over a preconnected submanifold to
 a global delineation carrying the same sectionwise constancy.
 
-This connects local polynomial root constructions along analytic parametrizations to global
-stacks on their base. For example, take the section quantity to be the ambient order of a
-multivariate polynomial at `Fin.cons t x`: the gluing conclusion is then constancy of ambient
-order along each global section, rather than constancy of the order of a restricted function.
-The chart-coordinate open sets need not be connected, and no global root labelling or common
-root count is assumed.
+This connects local polynomial root constructions along analytic parametrizations to global stacks
+on their base. For example, take the section quantity to be the ambient order of a multivariate
+polynomial at {forward_lean}`Fin.cons t x`: the gluing conclusion is then constancy of ambient order
+along each global section, rather than constancy of the order of a restricted function. The
+chart-coordinate open sets need not be connected, and no global root labelling or common root count
+is assumed.
 
 ## References
 
-S. McCallum, *An improved projection operation for cylindrical algebraic decomposition*,
+S. McCallum, _An improved projection operation for cylindrical algebraic decomposition_,
 Springer (1998), 242–268, Sections 2–3 (analytic delineability and order-invariance).
 -/
 
@@ -81,8 +84,10 @@ theorem IsAnalyticChart.exists_delineation_of_const_on_sections (he : IsAnalytic
 quantities constant along their sections. The root counts and the constants may vary between
 the chart-local constructions; the conclusion identifies and globalizes them.
 
-For ambient polynomial order, instantiate `q` with `fun x t ↦ p.orderAt (Fin.cons t x)`.
-No regularity of `q`, finiteness of the family, or coefficient continuity is required. -/
+For ambient polynomial order, instantiate {lean}`q` with
+$`(x, t) \mapsto \operatorname{orderAt}(p, (t, x))`, the order of a polynomial $`p` at the point
+obtained by prepending $`t` to $`x`.
+No regularity of {lean}`q`, finiteness of the family, or coefficient continuity is required. -/
 theorem exists_delineation_of_locally_chart (hS : IsPreconnected S)
     (hlocal : ∀ x ∈ S,
       ∃ e : OpenPartialHomeomorph (Fin n → ℝ) (Fin n → ℝ),

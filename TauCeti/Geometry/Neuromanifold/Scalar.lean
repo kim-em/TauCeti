@@ -12,23 +12,32 @@ public import Mathlib.Basic.Real.Basic
 public import Mathlib.LinearAlgebra.Pi
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Order.Interval.Set.Infinite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar models and a non-closed polynomial image
 
-A scalar model `w ↦ (x ↦ φ w * x)` on the line has a single coefficient `φ w`. Its finite
-function presentation is the one-coordinate space `K^Unit` together with the evaluation
-`scalarEvaluation K : (Unit → K) →ₗ[K] (K → K)`, `a ↦ (x ↦ a () * x)`. This evaluation is
-injective, so coefficients and functions have the same image and the same parameter fibres.
+A scalar model $`w \mapsto (x \mapsto \varphi w \cdot x)` on the line has a single coefficient
+$`\varphi w`. Its finite function presentation is the one-coordinate space
+$`K^{\operatorname{Unit}}` together with the evaluation
+{forward (full := TauCeti.Neuromanifold.scalarEvaluation)}`scalarEvaluation`, the $`K`-linear map
+$`K^{\operatorname{Unit}} \to (K \to K)`, $`a \mapsto (x \mapsto a() \cdot x)`. This evaluation
+is injective, so coefficients and functions have the same image and the same parameter fibres.
 
 Two instances show how the coefficient image compares with its neurovariety.
 
-* For `f_w(x) = w x` the coefficient map `w ↦ w` is onto `K^Unit`, so its image is the whole
-  coordinate space and equals its neurovariety (`isAlgebraicImage_const`).
-* Over `ℝ`, for `g_w(x) = w² x` the coefficient image is the closed half-line
-  `{z | 0 ≤ z ()}` (`range_const_sq`). Only the zero polynomial vanishes on it, so its
-  neurovariety is all of `ℝ^Unit` (`neurovariety_const_sq`), and the image is not algebraic
-  (`not_isAlgebraicImage_const_sq`).
+* For $`f_w(x) = w x` the coefficient map $`w \mapsto w` is onto $`K^{\operatorname{Unit}}`, so its
+  image is the whole coordinate space and equals its neurovariety
+  ({forward (full := TauCeti.Neuromanifold.isAlgebraicImage_const)}`isAlgebraicImage_const`).
+* Over $`\mathbb{R}`, for $`g_w(x) = w^2 x` the coefficient image is the closed half-line
+  {lean}`{z : Unit → ℝ | 0 ≤ z ()}`
+  ({forward (full := TauCeti.Neuromanifold.range_const_sq)}`range_const_sq`). Only the zero
+  polynomial vanishes on it, so its neurovariety is all of $`\mathbb{R}^{\operatorname{Unit}}`
+  ({forward (full := TauCeti.Neuromanifold.neurovariety_const_sq)}`neurovariety_const_sq`), and the
+  image is not algebraic
+  ({forward (full := TauCeti.Neuromanifold.not_isAlgebraicImage_const_sq)}`not_isAlgebraicImage_const_sq`).
 
 The second example shows that a polynomial parametrization need not have a Zariski closed
 coefficient image, which is why the neurovariety and the algebraic-image property are kept
@@ -48,8 +57,8 @@ section Evaluation
 
 variable (K : Type*) [CommSemiring K]
 
-/-- The faithful evaluation of a single coefficient `a : Unit → K` as the scalar function
-`x ↦ a () * x`. -/
+/-- The faithful evaluation of a single coefficient $`a` of type {lean}`Unit → K` as the scalar
+function $`x \mapsto a() \cdot x`. -/
 def scalarEvaluation : (Unit → K) →ₗ[K] K → K :=
   (LinearMap.proj ()).smulRight id
 
@@ -66,7 +75,8 @@ theorem scalarEvaluation_injective : Function.Injective (scalarEvaluation K) := 
   funext _
   simpa using congrFun h 1
 
-/-- Evaluating the coefficients `φ w` gives the scalar model `w ↦ (x ↦ φ w * x)`. -/
+/-- Evaluating the coefficients $`\varphi w` gives the scalar model
+$`w \mapsto (x \mapsto \varphi w \cdot x)`. -/
 theorem scalarEvaluation_comp_const (φ : W → K) :
     scalarEvaluation K ∘ (fun w => Function.const Unit (φ w)) = fun w x => φ w * x := by
   funext w x
@@ -94,14 +104,14 @@ section Linear
 
 variable {K : Type*} [Field K]
 
-/-- The coefficient map `w ↦ w` of the scalar model `f_w(x) = w x` is onto `K^Unit`, so its
-neurovariety is the whole coordinate space. -/
+/-- The coefficient map $`w \mapsto w` of the scalar model $`f_w(x) = w x` is onto
+$`K^{\operatorname{Unit}}`, so its neurovariety is the whole coordinate space. -/
 @[simp] theorem neurovariety_const :
     neurovariety (Function.const Unit : K → Unit → K) = Set.univ :=
   neurovariety_eq_univ_of_surjective fun a => ⟨a (), funext fun _ => rfl⟩
 
-/-- The coefficient image of the scalar model `f_w(x) = w x` is algebraic: it is the whole
-coordinate space `K^Unit`. -/
+/-- The coefficient image of the scalar model $`f_w(x) = w x` is algebraic: it is the whole
+coordinate space $`K^{\operatorname{Unit}}`. -/
 theorem isAlgebraicImage_const : IsAlgebraicImage (Function.const Unit : K → Unit → K) :=
   isAlgebraicImage_of_surjective fun a => ⟨a (), funext fun _ => rfl⟩
 
@@ -109,7 +119,7 @@ end Linear
 
 section Square
 
-/-- The coefficient image of the real scalar model `g_w(x) = w² x` is the closed half-line. -/
+/-- The coefficient image of the real scalar model $`g_w(x) = w^2 x` is the closed half-line. -/
 theorem range_const_sq :
     Set.range (fun w : ℝ => Function.const Unit (w ^ 2)) = {z | 0 ≤ z ()} := by
   ext z
@@ -117,14 +127,14 @@ theorem range_const_sq :
   rintro ⟨w, rfl⟩
   exact sq_nonneg w
 
-/-- The real scalar model `g_w(x) = w² x` realizes exactly the functions `x ↦ a * x` with
-`0 ≤ a`. -/
+/-- The real scalar model $`g_w(x) = w^2 x` realizes exactly the functions $`x \mapsto a \cdot x`
+with $`0 \le a`. -/
 theorem realizedFunctions_sq_mul :
     realizedFunctions (fun w x : ℝ => w ^ 2 * x) = scalarEvaluation ℝ '' {z | 0 ≤ z ()} := by
   rw [realizedFunctions_mul, range_const_sq]
 
-/-- The neurovariety of the coefficient map `w ↦ w²` over `ℝ` is the whole line: only the zero
-polynomial vanishes on the closed half-line, which is infinite. -/
+/-- The neurovariety of the coefficient map $`w \mapsto w^2` over $`\mathbb{R}` is the whole line:
+only the zero polynomial vanishes on the closed half-line, which is infinite. -/
 @[simp] theorem neurovariety_const_sq :
     neurovariety (fun w : ℝ => Function.const Unit (w ^ 2)) = Set.univ := by
   have h : {z : Unit → ℝ | 0 ≤ z ()} = Set.univ.pi fun _ => Set.Ici 0 := by
@@ -133,8 +143,8 @@ polynomial vanishes on the closed half-line, which is infinite. -/
   rw [neurovariety_def, range_const_sq, h,
     MvPolynomial.zariskiClosure_pi_eq_univ fun _ => Set.Ici_infinite 0]
 
-/-- The coefficient image of the real scalar model `g_w(x) = w² x` is not algebraic: its
-neurovariety contains the coefficient `-1`, which is not a square. -/
+/-- The coefficient image of the real scalar model $`g_w(x) = w^2 x` is not algebraic: its
+neurovariety contains the coefficient $`-1`, which is not a square. -/
 theorem not_isAlgebraicImage_const_sq :
     ¬IsAlgebraicImage (fun w : ℝ => Function.const Unit (w ^ 2)) := by
   rw [isAlgebraicImage_iff, neurovariety_const_sq, range_const_sq]

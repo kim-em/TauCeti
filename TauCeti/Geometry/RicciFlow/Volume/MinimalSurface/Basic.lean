@@ -16,6 +16,8 @@ import TauCeti.Geometry.Manifold.Riemannian.GaussBonnet.Closed.OrientationCover
 import TauCeti.Geometry.Manifold.Riemannian.Immersion.TangentialTrace.Ricci
 import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.WithMetric
 
+set_option doc.verso true
+
 /-!
 # Area decay of compact minimal surfaces under Ricci flow
 
@@ -24,15 +26,15 @@ its fixed-map area derivative is bounded above by minus half the intrinsic scala
 and minus half the ambient scalar lower bound times its area. This is the smooth immersion
 part of the least-sphere area comparison.
 
-For a closed oriented surface, Gauss–Bonnet gives the upper bound
-`-2πχ - (ρ / 2) A` for the derivative of `immersionVolume`, with Euler characteristic
-`χ` and ambient scalar lower bound `ρ`. If a smooth minimal member attains the area
-infimum of a fixed `C¹` family, the forward slopes of the infimum are eventually
-strictly below the corresponding expression at its area plus any positive error.
+For a closed oriented surface, Gauss–Bonnet gives the upper bound $`-2\pi\chi - (\rho / 2) A` for
+the derivative of {name}`TauCeti.immersionVolume`, with Euler characteristic $`\chi` and ambient
+scalar lower bound $`\rho`. If a smooth minimal member attains the area infimum of a fixed $`C^1`
+family, the forward slopes of the infimum are eventually strictly below the corresponding expression
+at its area plus any positive error.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Lemma 18.11 and Claim 18.12.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Lemma 18.11 and Claim 18.12.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/
@@ -135,8 +137,8 @@ variable {E M : Type} {F K N : Type*}
   {S : Set ℝ} {t : ℝ}
 
 /-- At an interior time when a closed oriented immersed surface is minimal,
-its area derivative is at most `-2πχ - (ρ / 2) A`, where `ρ` is a lower bound for the
-ambient scalar curvature along the surface and `χ` is the Euler characteristic. -/
+its area derivative is at most $`-2\pi\chi - (\rho / 2) A`, where {lean}`ρ` is a lower bound for the
+ambient scalar curvature along the surface and $`\chi` is the Euler characteristic. -/
 theorem exists_hasDerivAt_immersionVolume_le_of_forall_immersionMeanCurvatureVector_eq_zero
     {f : M → N} (hf : ContMDiff 𝓘(ℝ, E) J ∞ f)
     (hinj : ∀ x, Function.Injective (mfderiv 𝓘(ℝ, E) J f x))
@@ -181,9 +183,9 @@ theorem exists_hasDerivAt_immersionVolume_le_of_forall_immersionMeanCurvatureVec
       ρ / 2 * riemannianTotalVolume 𝓘(ℝ, E) (WithMetric (lower t)) := hle
   rwa [neg_div, hcurv, congrFun hA t] at hle'
 
-/-- If a smooth minimal immersion attains the area infimum of a fixed `C¹` family at an
+/-- If a smooth minimal immersion attains the area infimum of a fixed $`C^1` family at an
 interior time, the forward slopes of the infimum are eventually below
-`-2πχ - (ρ / 2) A + ε` for every `ε > 0`. -/
+$`-2\pi\chi - (\rho / 2) A + \varepsilon` for every $`\varepsilon > 0`. -/
 theorem eventually_slope_iInf_immersionVolume_lt_of_forall_immersionMeanCurvatureVector_eq_zero
     {ι : Type*} (f : ι → M → N) (hf : ∀ i, ContMDiff 𝓘(ℝ, E) J 1 (f i))
     (hinj : ∀ i x, Function.Injective (mfderiv 𝓘(ℝ, E) J (f i) x))

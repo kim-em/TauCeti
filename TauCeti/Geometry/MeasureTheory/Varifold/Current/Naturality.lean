@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.MeasureTheory.Varifold.Current.Basic
 import TauCeti.Analysis.Distribution.Mass.Restriction
 
+set_option doc.verso true
+
 /-!
 # Naturality of the varifold of a Euclidean current
 

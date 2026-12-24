@@ -9,19 +9,23 @@ public import TauCeti.Geometry.RealAnalytic.Semianalytic.NonsingularDirection
 public import TauCeti.Geometry.RealAnalytic.Semianalytic.PartiallySemialgebraic
 import TauCeti.Analysis.Analytic.Complexification.Weierstrass
 import TauCeti.Geometry.RealAlgebraic.Semialgebraic.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sets with a nonsingular vertical direction are partially semialgebraic
 
-Write points of the cylinder `(ι → ℝ) × (Unit → ℝ)` as `(x, t)`, with base point `x` and height
-`t`, and let `(0, 1)` be the vertical direction. If a function `f` analytic at `p` does not vanish
-identically on the vertical line through `p`, the real Weierstrass preparation theorem writes it
-near `p` as a monic polynomial in the height, with coefficients analytic in the base point, times a
-nonvanishing analytic unit. Hence near `p` the function `f` has the same signs as a polynomial in
-the height with analytic coefficients (`AnalyticAt.exists_isAnalyticCoeffPolynomialOn_sign_eq`),
-and a set for which the vertical direction is nonsingular at `p` agrees near `p` with a Boolean
-combination of analytic-coefficient polynomial sign conditions
-(`TauCeti.IsNonsingularDirectionAt.exists_isAnalyticCoeffBooleanCombination`).
+Write points of the cylinder $`(\iota \to \mathbb{R}) \times (\operatorname{Unit} \to \mathbb{R})`
+as $`(x, t)`, with base point $`x` and height $`t`, and let $`(0, 1)` be the vertical direction. If
+a function $`f` analytic at $`p` does not vanish identically on the vertical line through $`p`, the
+real Weierstrass preparation theorem writes it near $`p` as a monic polynomial in the height, with
+coefficients analytic in the base point, times a nonvanishing analytic unit. Hence near $`p` the
+function $`f` has the same signs as a polynomial in the height with analytic coefficients
+({forward}`AnalyticAt.exists_isAnalyticCoeffPolynomialOn_sign_eq`), and a set for which the vertical
+direction is nonsingular at $`p` agrees near $`p` with a Boolean combination of analytic-coefficient
+polynomial sign conditions
+({forward}`TauCeti.IsNonsingularDirectionAt.exists_isAnalyticCoeffBooleanCombination`).
 
 These descriptions only hold near a point, while partial semialgebraicity asks for a description
 over the whole vertical cylinder above a neighbourhood of a base point. When the heights of the set
@@ -29,22 +33,22 @@ are bounded, finitely many of the local descriptions cover the relevant part of 
 base point, by compactness of a bounded interval of heights, and they patch together into a single
 description. This is Lemma 5 of Łojasiewicz's triangulation of semianalytic sets: a bounded set for
 which the vertical direction is nonsingular is partially semialgebraic in the vertical coordinate
-(`TauCeti.IsNonsingularDirection.isPartiallySemialgebraic`).
+({forward}`TauCeti.IsNonsingularDirection.isPartiallySemialgebraic`).
 
 ## Main results
 
-* `AnalyticAt.exists_isAnalyticCoeffPolynomialOn_sign_eq`: an analytic function not vanishing
-  identically on a vertical line has, near a point of that line, the signs of a polynomial in the
-  height with analytic coefficients.
-* `TauCeti.partiallySemialgebraicAt_of_isNonsingularDirectionAt`: a set with bounded heights is
-  partially semialgebraic over a base point if the vertical direction is nonsingular for it at
-  every point above that base point.
-* `TauCeti.IsNonsingularDirection.isPartiallySemialgebraic`: a set with bounded heights for which
-  the vertical direction is nonsingular is partially semialgebraic.
+* {forward}`AnalyticAt.exists_isAnalyticCoeffPolynomialOn_sign_eq`: an analytic function not
+  vanishing identically on a vertical line has, near a point of that line, the signs of a polynomial
+  in the height with analytic coefficients.
+* {forward}`TauCeti.partiallySemialgebraicAt_of_isNonsingularDirectionAt`: a set with bounded
+  heights is partially semialgebraic over a base point if the vertical direction is nonsingular for
+  it at every point above that base point.
+* {forward}`TauCeti.IsNonsingularDirection.isPartiallySemialgebraic`: a set with bounded heights for
+  which the vertical direction is nonsingular is partially semialgebraic.
 
 ## References
 
-S. Łojasiewicz, *Triangulation of semi-analytic sets*, Annali della Scuola Normale Superiore di Pisa
+S. Łojasiewicz, _Triangulation of semi-analytic sets_, Annali della Scuola Normale Superiore di Pisa
 (3) 18 (1964), 449–474, §2, Lemma 5.
 -/
 
@@ -54,10 +58,11 @@ open Filter MeasureTheory MvPolynomial Set Topology
 
 variable {ι : Type} [Fintype ι]
 
-/-- **Local polynomial signs along a nonsingular vertical direction.** Let `f` be analytic at a
-point `p` of the cylinder `(ι → ℝ) × (Unit → ℝ)`, and not identically zero on the vertical line
-through `p` near `p`. Then, near `p`, the function `f` has the same signs as a polynomial in the
-height whose coefficients are analytic on a neighbourhood of the base point `p.1`. -/
+/-- *Local polynomial signs along a nonsingular vertical direction.* Let {lean}`f` be analytic at a
+point {lean}`p` of the cylinder {lean}`(ι → ℝ) × (Unit → ℝ)`, and not identically zero on the
+vertical line through {lean}`p` near {lean}`p`. Then, near {lean}`p`, the function {lean}`f` has the
+same signs as a polynomial in the height whose coefficients are analytic on a neighbourhood of the
+base point {lean}`p.1`. -/
 theorem AnalyticAt.exists_isAnalyticCoeffPolynomialOn_sign_eq
     {f : (ι → ℝ) × (Unit → ℝ) → ℝ} {p : (ι → ℝ) × (Unit → ℝ)} (hf : AnalyticAt ℝ f p)
     (hv : ¬ ∀ᶠ ξ in 𝓝 (0 : ℝ), f (p + ξ • (0, 1)) = 0) :
@@ -100,9 +105,10 @@ theorem AnalyticAt.exists_isAnalyticCoeffPolynomialOn_sign_eq
 
 namespace TauCeti
 
-/-- Near a point `p` of the cylinder `(ι → ℝ) × (Unit → ℝ)` at which the vertical direction is
-nonsingular for `s`, the set `s` agrees with a Boolean combination of polynomial sign conditions in
-the height, with coefficients analytic on a neighbourhood of the base point `p.1`. -/
+/-- Near a point {lean}`p` of the cylinder {lean}`(ι → ℝ) × (Unit → ℝ)` at which the vertical
+direction is nonsingular for {lean}`s`, the set {lean}`s` agrees with a Boolean combination of
+polynomial sign conditions in the height, with coefficients analytic on a neighbourhood of the base
+point {lean}`p.1`. -/
 theorem IsNonsingularDirectionAt.exists_isAnalyticCoeffBooleanCombination
     {s : Set ((ι → ℝ) × (Unit → ℝ))} {p : (ι → ℝ) × (Unit → ℝ)}
     (hs : IsNonsingularDirectionAt s (0, 1) p) :
@@ -132,9 +138,10 @@ theorem IsNonsingularDirectionAt.exists_isAnalyticCoeffBooleanCombination
       eventuallyEqSet_iff.2 (hfg.mono fun q hq => ?_)⟩
     rw [mem_ofPred_eq, mem_ofPred_eq, ← sign_eq_one_iff, hq, sign_eq_one_iff]
 
-/-- **Łojasiewicz's Lemma 5, over a base point.** Let `s` be a subset of the cylinder
-`(ι → ℝ) × (Unit → ℝ)` with bounded heights. If the vertical direction is nonsingular for `s` at
-every point above the base point `x₀`, then `s` is partially semialgebraic over `x₀`. -/
+/-- *Łojasiewicz's Lemma 5, over a base point.* Let {lean}`s` be a subset of the cylinder
+{lean}`(ι → ℝ) × (Unit → ℝ)` with bounded heights. If the vertical direction is nonsingular for
+{lean}`s` at every point above the base point {lean}`x₀`, then {lean}`s` is partially semialgebraic
+over {lean}`x₀`. -/
 theorem partiallySemialgebraicAt_of_isNonsingularDirectionAt {s : Set ((ι → ℝ) × (Unit → ℝ))}
     {x₀ : ι → ℝ} (hb : Bornology.IsBounded (Prod.snd '' s))
     (hs : ∀ y, IsNonsingularDirectionAt s (0, 1) (x₀, y)) : PartiallySemialgebraicAt s x₀ := by
@@ -162,9 +169,9 @@ theorem partiallySemialgebraicAt_of_isNonsingularDirectionAt {s : Set ((ι → �
   · rintro ⟨⟨y, hyT, hqt, hy⟩, hqV⟩
     exact ⟨(key y (hqV y hyT).2 hy).2 hqt, hqV⟩
 
-/-- **Łojasiewicz's Lemma 5.** A subset of the cylinder `(ι → ℝ) × (Unit → ℝ)` with bounded heights,
-for which the vertical direction is nonsingular, is partially semialgebraic. This applies in
-particular to bounded sets, by `Bornology.IsBounded.image_snd`. -/
+/-- *Łojasiewicz's Lemma 5.* A subset of the cylinder {lean}`(ι → ℝ) × (Unit → ℝ)` with bounded
+heights, for which the vertical direction is nonsingular, is partially semialgebraic. This applies
+in particular to bounded sets, by {name}`Bornology.IsBounded.image_snd`. -/
 theorem IsNonsingularDirection.isPartiallySemialgebraic {s : Set ((ι → ℝ) × (Unit → ℝ))}
     (hs : IsNonsingularDirection s (0, 1)) (hb : Bornology.IsBounded (Prod.snd '' s)) :
     IsPartiallySemialgebraic s :=

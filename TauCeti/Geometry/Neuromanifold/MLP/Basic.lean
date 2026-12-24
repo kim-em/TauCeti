@@ -7,32 +7,46 @@ module
 
 public import Mathlib.Algebra.Polynomial.Eval.Defs
 public import Mathlib.Data.Matrix.Mul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multilayer perceptron specifications
 
-An MLP specification of depth `L` over a scalar type `K` records widths `d₀, …, d_L` and one
-scalar activation `σᵢ` for each hidden layer `1 ≤ i ≤ L - 1`. It is one concrete way of
-supplying a realization map to the neuromanifold API of
-`TauCeti.Geometry.Neuromanifold.Basic`; it is not a universal description of architectures.
+An MLP specification of depth $`L` over a scalar type $`K` records widths $`d_0, \ldots, d_L` and
+one scalar activation $`\sigma_i` for each hidden layer $`1 \le i \le L - 1`. It is one concrete way
+of supplying a realization map to the neuromanifold API of
+{module -checked}`TauCeti.Geometry.Neuromanifold.Basic`; it is not a universal description of
+architectures.
 
-For a fixed specification `A`, the affine parameter space `A.Parameters` consists of a weight
-matrix `Wᵢ ∈ K^{dᵢ × dᵢ₋₁}` and a bias `bᵢ ∈ K^{dᵢ}` for every layer `1 ≤ i ≤ L`, and the
-bias-free parameter space `A.Weights` consists of the weight matrices alone. Layers are indexed
-from zero in Lean: the parameters at `i : Fin L` produce layer `i + 1`. The prefix evaluation
-`A.evalPrefix θ x` is defined by `h₀ = x` and `hᵢ₊₁ = σᵢ₊₁ (Wᵢ₊₁ hᵢ + bᵢ₊₁)` coordinatewise,
-where the output layer has no activation, following Finkel's convention: `σ_L = id`, so the
-output layer is affine. The realization `A.realize θ` is the final prefix `h_L`. The bias-free
-realization `A.realizeWeights` restricts it along the zero-bias embedding `A.zeroBias`, so its
-fibres contain no bias coordinates.
+For a fixed specification $`A`, the affine parameter space
+{forward}`TauCeti.Neuromanifold.MLPSpec.Parameters` of $`A` consists of a weight matrix
+$`W_i \in K^{d_i \times d_{i-1}}` and a bias $`b_i \in K^{d_i}` for every layer $`1 \le i \le L`,
+and the bias-free parameter space {forward}`TauCeti.Neuromanifold.MLPSpec.Weights` of $`A` consists
+of the weight matrices alone. Layers are indexed from zero in Lean: the parameters at
+{forward_lean}`(i : Fin L)` produce layer $`i + 1`. The prefix evaluation
+$`\operatorname{evalPrefix}_A(\theta, x)` is defined by $`h_0 = x` and
+$`h_{i+1} = \sigma_{i+1}(W_{i+1} h_i + b_{i+1})` coordinatewise, where the output layer has no
+activation, following Finkel's convention: $`\sigma_L = id`, so the output layer is affine. The
+realization $`\operatorname{realize}_A(\theta)` is the final prefix $`h_L`. The bias-free
+realization {forward}`TauCeti.Neuromanifold.MLPSpec.realizeWeights` of $`A` restricts it along the
+zero-bias embedding {forward}`TauCeti.Neuromanifold.MLPSpec.zeroBias` of $`A`, so its fibres contain
+no bias coordinates.
 
 Changing the depth, widths, or activations changes the specification and hence the model; the
-parameter space of a fixed specification never grows. Dropping layer `0` of a positive-depth
-specification `A : MLPSpec K (L + 1)` gives `A.tail : MLPSpec K L`. The constructors
-`MLPSpec.linear`, `MLPSpec.polynomial`, and `MLPSpec.monomial` give identity, layerwise polynomial,
-and layerwise monomial hidden activations `t ↦ t ^ rᵢ`. With a constant exponent `r` and depth
-`L + 1`, the bias-free monomial realization is the polynomial network
-`W_{L+1} ∘ σ_r ∘ W_L ∘ ⋯ ∘ σ_r ∘ W₁` of Finkel–Rodriguez–Wu–Yahl.
+parameter space of a fixed specification never grows. Dropping layer $`0` of a positive-depth
+specification
+{forward_lean (ns := TauCeti.Neuromanifold)}`∀ {K : Type} [NonUnitalNonAssocSemiring K] {L : ℕ} (A : MLPSpec K (L + 1)), True`
+gives {forward}`TauCeti.Neuromanifold.MLPSpec.tail` of $`A`, of type
+$`\operatorname{MLPSpec}(K, L)`. The constructors
+{forward (full := TauCeti.Neuromanifold.MLPSpec.linear)}`MLPSpec.linear`,
+{forward (full := TauCeti.Neuromanifold.MLPSpec.polynomial)}`MLPSpec.polynomial`, and
+{forward (full := TauCeti.Neuromanifold.MLPSpec.monomial)}`MLPSpec.monomial` give identity,
+layerwise polynomial, and layerwise monomial hidden activations $`t \mapsto t^r_i`. With a constant
+exponent $`r` and depth $`L + 1`, the bias-free monomial realization is the polynomial network
+$`W_{L+1} \circ \sigma_r \circ W_L \circ \cdots \circ \sigma_r \circ W_1` of
+Finkel–Rodriguez–Wu–Yahl.
 
 ## References
 
@@ -40,7 +54,7 @@ and layerwise monomial hidden activations `t ↦ t ^ rᵢ`. With a constant expo
   thresholds and expressiveness of polynomial neural networks*,
   [arXiv:2408.04569v4](https://arxiv.org/abs/2408.04569v4), Definition 1.
 * Giovanni Luca Marchetti, Vahid Shahverdi, Stefano Mereta, Matthew Trager, and Kathlén Kohn,
-  *Algebra Unveils Deep Learning — An Invitation to Neuroalgebraic Geometry*,
+  _Algebra Unveils Deep Learning — An Invitation to Neuroalgebraic Geometry_,
   [arXiv:2501.18915v2](https://arxiv.org/abs/2501.18915v2), §3.
 -/
 
@@ -50,26 +64,29 @@ open Matrix
 
 namespace TauCeti.Neuromanifold
 
-/-- A multilayer perceptron specification of depth `L`: widths `width i` for the layers
-`0 ≤ i ≤ L`, and an activation `activation j` for the hidden layer `j + 1`, for `j < L - 1`.
-The output layer carries no activation. -/
+/-- A multilayer perceptron specification of depth {lean}`L`: widths
+{forward_lean (ns := TauCeti.Neuromanifold.MLPSpec)}`width i` for the layers $`0 \le i \le L`, and
+an activation {forward_lean (ns := TauCeti.Neuromanifold.MLPSpec)}`activation j` for the hidden
+layer $`j + 1`, for $`j < L - 1`. The output layer carries no activation. -/
 @[ext]
 structure MLPSpec (K : Type*) (L : ℕ) where
-  /-- The width of layer `i`, for `0 ≤ i ≤ L`. -/
+  /-- The width of layer $`i`, for $`0 \le i \le L`. -/
   width : Fin (L + 1) → ℕ
-  /-- The scalar activation of the hidden layer `j + 1`, for `j < L - 1`. -/
+  /-- The scalar activation of the hidden layer $`j + 1`, for $`j < L - 1`. -/
   activation : Fin (L - 1) → K → K
 
 namespace MLPSpec
 
 variable {K : Type*} {L : ℕ}
 
-/-- The bias-free parameter space: a weight matrix `K^{dᵢ₊₁ × dᵢ}` for each `i : Fin L`. -/
+/-- The bias-free parameter space: a weight matrix $`K^{d_{i+1} \times d_i}` for each
+{forward_lean}`(i : Fin L)`.
+-/
 abbrev Weights (A : MLPSpec K L) : Type _ :=
   (i : Fin L) → Matrix (Fin (A.width i.succ)) (Fin (A.width i.castSucc)) K
 
-/-- The affine parameter space: a weight matrix `K^{dᵢ₊₁ × dᵢ}` and a bias `K^{dᵢ₊₁}` for
-each `i : Fin L`. -/
+/-- The affine parameter space: a weight matrix $`K^{d_{i+1} \times d_i}` and a bias $`K^{d_{i+1}}`
+for each {forward_lean}`(i : Fin L)`. -/
 abbrev Parameters (A : MLPSpec K L) : Type _ :=
   (i : Fin L) → Matrix (Fin (A.width i.succ)) (Fin (A.width i.castSucc)) K ×
     (Fin (A.width i.succ) → K)
@@ -93,8 +110,8 @@ theorem zeroBias_apply [Zero K] (A : MLPSpec K L) (w : A.Weights) (i : Fin L) :
 theorem zeroBias_injective [Zero K] (A : MLPSpec K L) : Function.Injective A.zeroBias :=
   fun _ _ h => funext fun i => congrArg Prod.fst (congrFun h i)
 
-/-- The activation applied by the layer with parameters at `i : Fin L`, which produces layer
-`i + 1`: the hidden activation when `i + 1 < L`, and the identity on the output layer. -/
+/-- The activation applied by the layer with parameters at {lean}`i : Fin L`, which produces layer
+$`i + 1`: the hidden activation when $`i + 1 < L`, and the identity on the output layer. -/
 def layerActivation (A : MLPSpec K L) (i : Fin L) : K → K :=
   if h : i.val + 1 < L then A.activation ⟨i.val, by omega⟩ else id
 
@@ -108,26 +125,27 @@ theorem layerActivation_of_val_add_one_eq (A : MLPSpec K L) (i : Fin L) (h : i.v
     A.layerActivation i = id := by
   simp [layerActivation, h]
 
-/-- In depth `L + 1`, the layer at `i : Fin L` is hidden and applies `activation i`. -/
+/-- In depth $`L + 1`, the layer at {lean}`i : Fin L` is hidden and applies
+{forward_lean}`activation i`. -/
 @[simp]
 theorem layerActivation_castSucc (A : MLPSpec K (L + 1)) (i : Fin L) :
     A.layerActivation i.castSucc = A.activation i :=
   A.layerActivation_of_lt _ (by simp)
 
-/-- In depth `L + 1`, the last layer is the output layer and applies the identity. -/
+/-- In depth $`L + 1`, the last layer is the output layer and applies the identity. -/
 @[simp]
 theorem layerActivation_last (A : MLPSpec K (L + 1)) : A.layerActivation (Fin.last L) = id :=
   A.layerActivation_of_val_add_one_eq _ (by simp)
 
-/-- When every hidden activation of `A` is the identity, every layer, hidden or output, applies
-the identity activation. -/
+/-- When every hidden activation of {lean}`A` is the identity, every layer, hidden or output,
+applies the identity activation. -/
 theorem layerActivation_eq_id_of_activation_eq_id (A : MLPSpec K L)
     (h : ∀ j, A.activation j = id) (i : Fin L) : A.layerActivation i = id := by
   by_cases hi : i.val + 1 < L
   · exact (A.layerActivation_of_lt i hi).trans (h ⟨i.val, by omega⟩)
   · exact A.layerActivation_of_val_add_one_eq i (by omega)
 
-/-- When every hidden activation of `A` is monotone, so is the activation of every layer, the
+/-- When every hidden activation of {lean}`A` is monotone, so is the activation of every layer, the
 output layer applying the identity. -/
 theorem monotone_layerActivation [Preorder K] (A : MLPSpec K L)
     (h : ∀ j, Monotone (A.activation j)) (i : Fin L) : Monotone (A.layerActivation i) := by
@@ -139,7 +157,7 @@ section Evaluation
 
 variable [NonUnitalNonAssocSemiring K]
 
-/-- The prefix evaluation of an MLP: `h₀ = x` and `hᵢ₊₁ = σᵢ₊₁ (Wᵢ₊₁ hᵢ + bᵢ₊₁)`
+/-- The prefix evaluation of an MLP: $`h_0 = x` and $`h_{i+1} = \sigma_{i+1}(W_{i+1} h_i + b_{i+1})`
 coordinatewise, where the output layer uses the identity activation. -/
 def evalPrefix (A : MLPSpec K L) (θ : A.Parameters) (x : Fin (A.width 0) → K) :
     (i : Fin (L + 1)) → Fin (A.width i) → K :=
@@ -175,8 +193,8 @@ theorem evalPrefix_congr (A : MLPSpec K L) {θ θ' : A.Parameters} (x : Fin (A.w
     rw [evalPrefix_succ, evalPrefix_succ, h i (Fin.castSucc_lt_succ ..),
       ih fun j hj => h j (hj.trans (Fin.castSucc_lt_succ ..))]
 
-/-- Prefixes from layer `k` on depend only on the prefix at `k` and on the parameters of the
-layers above it. -/
+/-- Prefixes from layer {lean}`k` on depend only on the prefix at {lean}`k` and on the parameters of
+the layers above it. -/
 theorem evalPrefix_congr_of_le (A : MLPSpec K L) {θ θ' : A.Parameters}
     {x x' : Fin (A.width 0) → K} {k : Fin (L + 1)}
     (hk : A.evalPrefix θ x k = A.evalPrefix θ' x' k)
@@ -219,7 +237,7 @@ theorem realize_depth_one (A : MLPSpec K 1) (θ : A.Parameters) (x : Fin (A.widt
   simp [realize_succ]
 
 /-- The realization of an MLP specification on bias-free parameters: the restriction of
-`MLPSpec.realize` along the zero-bias embedding. -/
+{name}`MLPSpec.realize` along the zero-bias embedding. -/
 def realizeWeights (A : MLPSpec K L) (w : A.Weights) (x : Fin (A.width 0) → K) :
     Fin (A.width (Fin.last L)) → K :=
   A.realize (A.zeroBias w) x
@@ -262,18 +280,18 @@ def linear (d : Fin (L + 1) → ℕ) : MLPSpec K L where
 @[simp]
 theorem linear_width (d : Fin (L + 1) → ℕ) : (linear d : MLPSpec K L).width = d := (rfl)
 
-/-- Every hidden activation of `MLPSpec.linear` is the identity. -/
+/-- Every hidden activation of {name}`MLPSpec.linear` is the identity. -/
 @[simp]
 theorem linear_activation (d : Fin (L + 1) → ℕ) (j : Fin (L - 1)) :
     (linear d : MLPSpec K L).activation j = id := (rfl)
 
-/-- Every layer of `MLPSpec.linear`, hidden or output, applies the identity. -/
+/-- Every layer of {name}`MLPSpec.linear`, hidden or output, applies the identity. -/
 @[simp]
 theorem layerActivation_linear (d : Fin (L + 1) → ℕ) (i : Fin L) :
     (linear d : MLPSpec K L).layerActivation i = id :=
   layerActivation_eq_id_of_activation_eq_id _ (linear_activation d) i
 
-/-- The MLP specification whose hidden layer `j + 1` evaluates the polynomial `p j`.
+/-- The MLP specification whose hidden layer $`j + 1` evaluates the polynomial {lean}`p` at $`j`.
 Its body is exposed so scalar transport can compute the common widths in dependent
 parameter and input types, independently of the coefficient semiring. -/
 @[expose]
@@ -287,12 +305,12 @@ def polynomial [Semiring K] (d : Fin (L + 1) → ℕ) (p : Fin (L - 1) → Polyn
 theorem polynomial_width [Semiring K] (d : Fin (L + 1) → ℕ) (p : Fin (L - 1) → Polynomial K) :
     (polynomial d p).width = d := (rfl)
 
-/-- The hidden activation `j` of `MLPSpec.polynomial` evaluates `p j`. -/
+/-- The hidden activation {lean}`j` of {name}`MLPSpec.polynomial` evaluates {lean}`p j`. -/
 @[simp]
 theorem polynomial_activation [Semiring K] (d : Fin (L + 1) → ℕ) (p : Fin (L - 1) → Polynomial K)
     (j : Fin (L - 1)) (t : K) : (polynomial d p).activation j t = (p j).eval t := (rfl)
 
-/-- The MLP specification whose hidden layer `j + 1` applies the monomial `t ↦ t ^ r j`. -/
+/-- The MLP specification whose hidden layer $`j + 1` applies the monomial $`t \mapsto t^r j`. -/
 def monomial [Monoid K] (d : Fin (L + 1) → ℕ) (r : Fin (L - 1) → ℕ) : MLPSpec K L where
   width := d
   activation j t := t ^ r j
@@ -302,12 +320,12 @@ def monomial [Monoid K] (d : Fin (L + 1) → ℕ) (r : Fin (L - 1) → ℕ) : ML
 theorem monomial_width [Monoid K] (d : Fin (L + 1) → ℕ) (r : Fin (L - 1) → ℕ) :
     (monomial d r : MLPSpec K L).width = d := (rfl)
 
-/-- The hidden activation `j` of `MLPSpec.monomial` is `t ↦ t ^ r j`. -/
+/-- The hidden activation {lean}`j` of {name}`MLPSpec.monomial` is $`t \mapsto t^r j`. -/
 @[simp]
 theorem monomial_activation [Monoid K] (d : Fin (L + 1) → ℕ) (r : Fin (L - 1) → ℕ)
     (j : Fin (L - 1)) (t : K) : (monomial d r : MLPSpec K L).activation j t = t ^ r j := (rfl)
 
-/-- Monomial activations are the polynomial activations given by powers of `X`. -/
+/-- Monomial activations are the polynomial activations given by powers of $`X`. -/
 theorem polynomial_X_pow [Semiring K] (d : Fin (L + 1) → ℕ) (r : Fin (L - 1) → ℕ) :
     polynomial d (fun j => Polynomial.X ^ r j) = (monomial d r : MLPSpec K L) := by
   ext <;> simp [Polynomial.eval_X_pow]
@@ -317,8 +335,8 @@ theorem monomial_one [Monoid K] (d : Fin (L + 1) → ℕ) :
     monomial d (fun _ => 1) = (linear d : MLPSpec K L) := by
   ext <;> simp
 
-/-- The bias-free hidden recursion of a monomial MLP: hidden layer `i + 1` raises each
-coordinate of `Wᵢ₊₁ hᵢ` to the power `r i`. -/
+/-- The bias-free hidden recursion of a monomial MLP: hidden layer $`i + 1` raises each
+coordinate of $`W_{i+1} h_i` to the power {lean}`r i`. -/
 theorem monomial_evalPrefix_zeroBias_castSucc_succ [Semiring K] (d : Fin (L + 2) → ℕ)
     (r : Fin L → ℕ) (w : (monomial d r : MLPSpec K (L + 1)).Weights)
     (x : Fin ((monomial d r : MLPSpec K (L + 1)).width 0) → K) (i : Fin L) :
@@ -329,32 +347,33 @@ theorem monomial_evalPrefix_zeroBias_castSucc_succ [Semiring K] (d : Fin (L + 2)
 
 /-! ### Dropping the first layer -/
 
-/-- The specification obtained from `A : MLPSpec K (L + 1)` by dropping layer `0`: its widths are
-`A.width 1, …, A.width (L + 1)` and its hidden activations are those of `A` above layer `1`.
-Its body is exposed so that `A.tail.Parameters` and `A.tail.Weights` are definitionally the tails
-of `A.Parameters` and `A.Weights`. -/
+/-- The specification obtained from {lean}`A : MLPSpec K (L + 1)` by dropping layer $`0`: its widths
+are $`d_1, \ldots, d_{L+1}` (the widths of $`A`) and its hidden activations are those of {lean}`A`
+above layer $`1`. Its body is exposed so that {lean}`A.tail.Parameters` and {lean}`A.tail.Weights`
+are definitionally the tails of {lean}`A.Parameters` and {lean}`A.Weights`. -/
 @[expose] def tail (A : MLPSpec K (L + 1)) : MLPSpec K L where
   width i := A.width i.succ
   activation j := A.activation ⟨j.val + 1, by omega⟩
 
-/-- The widths of `A.tail` are the widths of `A` shifted up by one layer. -/
+/-- The widths of {lean}`A.tail` are the widths of {lean}`A` shifted up by one layer. -/
 @[simp]
 theorem tail_width (A : MLPSpec K (L + 1)) (i : Fin (L + 1)) :
     A.tail.width i = A.width i.succ := (rfl)
 
-/-- The hidden activations of `A.tail` are those of `A` shifted up by one hidden layer. -/
+/-- The hidden activations of {lean}`A.tail` are those of {lean}`A` shifted up by one hidden layer.
+-/
 theorem tail_activation (A : MLPSpec K (L + 1)) (j : Fin (L - 1)) :
     A.tail.activation j = A.activation ⟨j.val + 1, by omega⟩ := (rfl)
 
-/-- In depth at least two, hidden activation `j` of `A.tail` is hidden activation `j.succ` of
-`A`. -/
+/-- In depth at least two, hidden activation {lean}`j` of {lean}`A.tail` is hidden activation
+{lean}`j.succ` of {lean}`A`. -/
 @[simp]
 theorem tail_activation_succ (A : MLPSpec K (L + 2)) (j : Fin L) :
     A.tail.activation j = A.activation j.succ :=
   congrArg A.activation (Fin.ext rfl)
 
-/-- Each layer of `A.tail` applies the same scalar activation as the corresponding shifted layer of
-`A`. -/
+/-- Each layer of {lean}`A.tail` applies the same scalar activation as the corresponding shifted
+layer of {lean}`A`. -/
 @[simp]
 theorem layerActivation_tail (A : MLPSpec K (L + 1)) (i : Fin L) :
     A.tail.layerActivation i = A.layerActivation i.succ := by
@@ -365,21 +384,21 @@ theorem layerActivation_tail (A : MLPSpec K (L + 1)) (i : Fin L) :
   · rw [A.tail.layerActivation_of_val_add_one_eq i (by omega),
       A.layerActivation_of_val_add_one_eq i.succ (by simp; omega)]
 
-/-- Dropping the first layer of `MLPSpec.linear` drops the first width. -/
+/-- Dropping the first layer of {name}`MLPSpec.linear` drops the first width. -/
 @[simp]
 theorem tail_linear (d : Fin (L + 2) → ℕ) :
     (linear d : MLPSpec K (L + 1)).tail = linear (Fin.tail d) := by
   ext <;> simp [Fin.tail, tail_activation]
 
-/-- Dropping the first layer of `MLPSpec.polynomial` in depth `L + 2` drops the first width and the
-first hidden polynomial. -/
+/-- Dropping the first layer of {name}`MLPSpec.polynomial` in depth $`L + 2` drops the first width
+and the first hidden polynomial. -/
 @[simp]
 theorem tail_polynomial [Semiring K] (d : Fin (L + 3) → ℕ) (p : Fin (L + 1) → Polynomial K) :
     (polynomial d p : MLPSpec K (L + 2)).tail = polynomial (Fin.tail d) (Fin.tail p) := by
   ext <;> simp [Fin.tail]
 
-/-- Dropping the first layer of `MLPSpec.monomial` in depth `L + 2` drops the first width and the
-first hidden exponent. -/
+/-- Dropping the first layer of {name}`MLPSpec.monomial` in depth $`L + 2` drops the first width and
+the first hidden exponent. -/
 @[simp]
 theorem tail_monomial [Monoid K] (d : Fin (L + 3) → ℕ) (r : Fin (L + 1) → ℕ) :
     (monomial d r : MLPSpec K (L + 2)).tail = monomial (Fin.tail d) (Fin.tail r) := by

@@ -11,17 +11,19 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvatu
 public import TauCeti.Geometry.Manifold.VectorField.Constant
 public import TauCeti.Geometry.Manifold.VectorField.Prod
 
+set_option doc.verso true
+
 /-!
 # The ordinary product spacetime
 
-The time function on `ℝ × M` is the first projection. Its horizontal tangent space is the
-kernel of the time differential, and the second projection identifies that kernel with the
-tangent space of the slice. Translation in time identifies the horizontal spaces along a
-worldline and compares the horizontal Ricci equation with the ordinary slice equation.
+The time function on $`\mathbb{R} \times M` is the first projection. Its horizontal tangent space is
+the kernel of the time differential, and the second projection identifies that kernel with the
+tangent space of the slice. Translation in time identifies the horizontal spaces along a worldline
+and compares the horizontal Ricci equation with the ordinary slice equation.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Definition 14.1.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Definition 14.1.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/
@@ -275,8 +277,8 @@ theorem productHorizontalRicciTensor_def (p : ℝ × M) (u v : productHorizontal
       (g p.1).ricciTensor p.2
         (productHorizontalEquiv I p u) (productHorizontalEquiv I p v) := (rfl)
 
-/-- At time `t` and point `x`, the horizontal Ricci equation for transported vectors,
-differentiated within `J`, is equivalent to the slice Ricci equation at `(t, x)`. -/
+/-- At time {lean}`t` and point {lean}`x`, the horizontal Ricci equation for transported vectors,
+differentiated within {lean}`J`, is equivalent to the slice Ricci equation at $`(t, x)`. -/
 theorem hasDerivWithinAt_productHorizontalInner_neg_two_mul_ricciTensor_iff
     {J : Set ℝ} (t : ℝ) (x : M) :
     (∀ u v : productHorizontal I (t, x),

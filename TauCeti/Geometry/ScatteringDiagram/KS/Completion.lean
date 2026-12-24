@@ -12,6 +12,8 @@ public import TauCeti.Geometry.ScatteringDiagram.Path.Common
 import TauCeti.Combinatorics.Quiver.Symmetric
 import TauCeti.Geometry.ScatteringDiagram.Path.Crossing.Perturbation
 
+set_option doc.verso true
+
 /-!
 # Completed Kontsevich–Soibelman diagrams
 
@@ -23,14 +25,19 @@ transport between any two points off every wall. Equivalence and consistency of 
 diagrams are both imposed at every cutoff; equivalence is characterized by equality of
 all-order path products on matching vertex lists.
 
-This follows T. Bridgeland, *Scattering diagrams, Hall algebras and stability conditions*,
-Definition 2.3 and §§2.9–2.11, [arXiv:1603.00416v4](https://arxiv.org/abs/1603.00416v4).
-Adapted from `Mei/Geometry/ScatteringDiagram/KS/Completion.lean` and
-`Mei/Geometry/ScatteringDiagram/KS/Equivalence.lean` in
-[yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commits
-`b8e87a259d4a511370e5f8365cc9bc604614d979` and
-`89e818a8131530bb5a695081c1a5b01653ff6fea` (Apache 2.0).
-Original copyright (c) 2026 Mei contributors. Original author: Codex.
+This follows T. Bridgeland, _Scattering diagrams, Hall algebras and stability conditions_,
+Definition 2.3 and §§2.9–2.11, [arXiv:1603.00416v4](https://arxiv.org/abs/1603.00416v4). Adapted
+from
+[Mei/Geometry/ScatteringDiagram/KS/Completion.lean](https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/ScatteringDiagram/KS/Completion.lean)
+and
+[Mei/Geometry/ScatteringDiagram/KS/Equivalence.lean](https://github.com/yuma-mizuno-lean/Mei/blob/89e818a8131530bb5a695081c1a5b01653ff6fea/Mei/Geometry/ScatteringDiagram/KS/Equivalence.lean)
+in [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commits
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] and
+[89e818a8131530bb5a695081c1a5b01653ff6fea][Mei-89e818a] (Apache 2.0). Original copyright (c) 2026
+Mei contributors. Original author: Codex.
+
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
+[Mei-89e818a]: https://github.com/yuma-mizuno-lean/Mei/tree/89e818a8131530bb5a695081c1a5b01653ff6fea
 -/
 
 public section
@@ -86,12 +93,14 @@ def negDegreePoint : D.Point :=
 @[simp]
 theorem negDegreePoint_val : D.negDegreePoint.val = -s.degreePoint d := (rfl)
 
-/-- The projected positive degree point is the positive degree point of the order-`k` complex. -/
+/-- The projected positive degree point is the positive degree point of the order-{lean}`k` complex.
+-/
 @[simp]
 theorem degreePoint_project (k : ℕ) : D.degreePoint.project k = (D.level k).degreePoint :=
   WallComplement.ext (by simp)
 
-/-- The projected negative degree point is the negative degree point of the order-`k` complex. -/
+/-- The projected negative degree point is the negative degree point of the order-{lean}`k` complex.
+-/
 @[simp]
 theorem negDegreePoint_project (k : ℕ) :
     D.negDegreePoint.project k = (D.level k).negDegreePoint :=
@@ -246,8 +255,8 @@ theorem IsConsistent.pathProduct_eq_transport (p : Quiver.Path x y) :
     D.pathProduct p = hD.transport x y :=
   (hD.existsUnique_pathProduct x y).exists.choose_spec p
 
-/-- The order-`k` transport is computed by any path between the given endpoints
-admissible at order `k`. -/
+/-- The order-{lean}`k` transport is computed by any path between the given endpoints
+admissible at order {lean}`k`. -/
 theorem IsConsistent.projection_transport (k : ℕ)
     (p : AdmissiblePLPath (x.project k) (y.project k)) :
     CompletedGroup.projection k (hD.transport x y) = (D.level k).pathProduct p := by
@@ -300,9 +309,9 @@ theorem Equivalent.pathProduct_eq {E : CompletedDiagram s d ℒ} (he : D.Equival
 
 variable (D) in
 omit hD in
-/-- Matching order-`k` admissible paths in two completed diagrams can be uniformly translated by
-an arbitrarily small vector to matching all-order paths whose order-`k` projections retain both
-finite path products. -/
+/-- Matching order-{lean}`k` admissible paths in two completed diagrams can be uniformly translated
+by an arbitrarily small vector to matching all-order paths whose order-{lean}`k` projections retain
+both finite path products. -/
 theorem exists_translate_projection_pathProduct_eq (E : CompletedDiagram s d ℒ) (k : ℕ)
     {ε : ℝ} (hε : 0 < ε)
     {x y : WallComplement (fun P : (D.complex k).walls => (P : Set V))}

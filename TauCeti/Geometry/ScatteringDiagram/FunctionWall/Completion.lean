@@ -8,6 +8,8 @@ module
 public import TauCeti.RingTheory.FilteredAlgebra.Action.Algebra
 public import TauCeti.Geometry.ScatteringDiagram.FunctionWall.Exp
 
+set_option doc.verso true
+
 /-!
 # Function walls on completed coefficient algebras
 
@@ -15,24 +17,29 @@ Compatible weight-zero units in graded quotient algebras act on the coefficient 
 algebra automorphisms. The action is computed at each finite order, preserves the completion
 filtration, and multiplies an element of fixed normal weight by the corresponding integer power of
 the completed wall function. If the wall function is one at order zero, every finite action is the
-exponential of its logarithmic normal derivation, with nilpotency bound `k + 1` at order `k`.
+exponential of its logarithmic normal derivation, with nilpotency bound $`k + 1` at order $`k`.
 
-The quotient gradings need only be preserved by the transition maps; the completion itself need
-not have an internal direct-sum grading. The construction uses
-`AlgFiltration.completedAlgebraAction` and the finite `GradedAlgebra.functionWallAction`,
+The quotient gradings need only be preserved by the transition maps; the completion itself need not
+have an internal direct-sum grading. The construction uses
+{name (full := TauCeti.AlgFiltration.completedAlgebraAction)}`AlgFiltration.completedAlgebraAction`
+and the finite
+{name (full := TauCeti.GradedAlgebra.functionWallAction)}`GradedAlgebra.functionWallAction`,
 including its naturality and exponential comparison.
 
-References: T. Mandel, *Scattering diagrams, theta functions, and refined tropical curve counts*,
+References: T. Mandel, _Scattering diagrams, theta functions, and refined tropical curve counts_,
 Example 2.1(i), [arXiv:1503.06183v5](https://arxiv.org/abs/1503.06183v5); M. Gross, P. Hacking,
-S. Keel, and M. Kontsevich, *Canonical bases for cluster algebras*, §1.1,
+S. Keel, and M. Kontsevich, _Canonical bases for cluster algebras_, §1.1,
 [arXiv:1411.1394v2](https://arxiv.org/abs/1411.1394v2); M. Carl, M. Pumperla, and B. Siebert,
-*A tropical view on Landau–Ginzburg models*,
+_A tropical view on Landau–Ginzburg models_,
 [arXiv:2205.07753v2](https://arxiv.org/abs/2205.07753v2).
 
-Adapted from `Mei/RingTheory/GradedAlgebra/FunctionWall/Completion.lean` in
+Adapted from [Mei/RingTheory/GradedAlgebra/FunctionWall/Completion.lean][Completion] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei) at commit
-`89e818a8131530bb5a695081c1a5b01653ff6fea` (Apache 2.0).
+[89e818a8131530bb5a695081c1a5b01653ff6fea][Mei-89e818a] (Apache 2.0).
 Original copyright (c) 2026 Mei contributors. Original author: Codex.
+
+[Completion]: https://github.com/yuma-mizuno-lean/Mei/blob/89e818a8131530bb5a695081c1a5b01653ff6fea/Mei/RingTheory/GradedAlgebra/FunctionWall/Completion.lean
+[Mei-89e818a]: https://github.com/yuma-mizuno-lean/Mei/tree/89e818a8131530bb5a695081c1a5b01653ff6fea
 -/
 
 public section

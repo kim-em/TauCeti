@@ -13,6 +13,8 @@ import TauCeti.Geometry.Manifold.LocalDiffeomorph.Composition
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Constructions
 import TauCeti.Topology.Covering.Homeomorph
 
+set_option doc.verso true
+
 /-!
 # Reduced distance under spatial pullback
 
@@ -25,7 +27,7 @@ the reduced distance downstairs is the infimum over that fibre of the distances 
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Chapters 6–7.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Chapters 6–7.
 * [LeanEval submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture)
 -/
@@ -143,8 +145,8 @@ theorem _root_.Diffeomorph.reducedDistance_pullback (e : M ≃ₘ^(∞ + 1)⟮I,
       reducedDistance_eq_iInf_of_pos_of_subset ht.1 ht.2, e.reducedActionValues_pullback]
   · simp only [reducedDistance_eq_top_of_invalid_slab ht]
 
-/-- Through a smooth covering, the reduced distance from the projected starting point to `y`
-is the infimum of the reduced distances from the chosen lift `p` to points over `y`. -/
+/-- Through a smooth covering, the reduced distance from the projected starting point to {lean}`y`
+is the infimum of the reduced distances from the chosen lift {lean}`p` to points over {lean}`y`. -/
 theorem _root_.IsCoveringMap.reducedDistance_eq_iInf (hcov : IsCoveringMap f)
     (hlocal : IsLocalDiffeomorph I J (∞ + 1) f) (y : N) {S : Set ℝ} {τ : ℝ} :
     reducedDistance J g S T (f p) y τ =

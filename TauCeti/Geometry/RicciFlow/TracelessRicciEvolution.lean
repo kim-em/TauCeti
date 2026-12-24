@@ -10,16 +10,18 @@ public import TauCeti.Geometry.RicciFlow.Scalar.Evolution
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.Nondegenerate.Family
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.RoughLaplacian.Bilinear
 
+set_option doc.verso true
+
 /-!
 # Traceless Ricci evolution with spatially constant metric forcing
 
-For the velocity `-2 Ric + a g`, the scalar trace subtraction cancels the forcing term in
-the fixed-input equation for the covariant traceless Ricci tensor. The heat operator is the
+For the velocity $`-2 \operatorname{Ric} + a g`, the scalar trace subtraction cancels the forcing
+term in the fixed-input equation for the covariant traceless Ricci tensor. The heat operator is the
 negative of the positive rough Laplacian.
 
 ## References
 
-* P. Topping, *Lectures on the Ricci Flow*, CUP (2006), §2.5.
+* P. Topping, _Lectures on the Ricci Flow_, CUP (2006), §2.5.
 * [Poincaré Conjecture](https://github.com/frenzymath/PoincareConjecture).
 * [Lean evaluation submissions](https://github.com/frenzymath/lean-eval-submissions).
 -/
@@ -43,10 +45,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 /-- The topology on the tangent dual makes addition continuous. -/
 local instance (y : M) : ContinuousAdd (TangentSpace I y →L[ℝ] ℝ) := inferInstance
 
-/-- For the metric equation `∂ₜ g = -2 Ric + a g` with spatially constant `a`, the
-fixed-input covariant traceless Ricci tensor evolves by the negative rough Laplacian
-and the displayed curvature and Ricci contractions. This includes volume normalization
-when `a` is twice the average scalar curvature divided by dimension. -/
+/-- For the metric equation $`\partial_t g = -2 \operatorname{Ric} + a g` with spatially constant
+{lean}`a`, the fixed-input covariant traceless Ricci tensor evolves by the negative rough Laplacian
+and the displayed curvature and Ricci contractions. This includes volume normalization when
+{lean}`a` is twice the average scalar curvature divided by dimension. -/
 theorem hasDerivAt_tracelessRicciTensor_of_ricciFlow_add_metric
     (a : ℝ) (r : ℝ → ContMDiffRiemannianMetric I ∞ E (TangentSpace I : M → Type _))
     (hr : ∀ᶠ s in 𝓝 t, g.metric s = (r s).toNondegenerateMetric)

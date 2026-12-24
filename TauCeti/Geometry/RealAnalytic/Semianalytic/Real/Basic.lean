@@ -10,6 +10,9 @@ public import TauCeti.Geometry.RealAnalytic.Semianalytic.Basic
 public import Mathlib.Topology.DiscreteSubset
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 import Mathlib.Topology.Order.IntermediateValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semianalytic subsets of the real line
@@ -22,11 +25,11 @@ assumption on the analytic functions defining the set.
 In particular the frontier is locally contained in the center point. A set that is semianalytic
 at every point therefore has discrete frontier, meeting each compact set in finitely many points,
 and the same holds in every finite-dimensional real normed space of dimension at most one
-(`TauCeti.IsSemianalytic.finite_frontier_inter_of_finrank_le_one`).
+({forward}`TauCeti.IsSemianalytic.finite_frontier_inter_of_finrank_le_one`).
 
 ## References
 
-S. Łojasiewicz, *Triangulation of semi-analytic sets*, Annali della Scuola Normale Superiore
+S. Łojasiewicz, _Triangulation of semi-analytic sets_, Annali della Scuola Normale Superiore
 di Pisa (3) 18 (1964), 449–474, §1.
 -/
 

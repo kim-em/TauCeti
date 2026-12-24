@@ -7,42 +7,48 @@ module
 
 public import TauCeti.Geometry.RealAlgebraic.Stack.Delineation
 public import TauCeti.Geometry.RealAlgebraic.Stack.Lazard.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lazard delineations of families without nullification
 
-Let `F k` be real polynomials in `X₀, …, Xₙ` with the last variable distinguished, and let
-`S ⊆ ℝⁿ`. The ordinary fibre of `F k` over `x ∈ S` is the univariate polynomial
-`(optionEquivLeft ℝ (Fin n) (rename finSuccEquivLast (F k))).map (eval x)`, whose value at `t` is
-`F k` at `Fin.snoc x t`. A *delineation* (`TauCeti.Delineation`) is a common stack of the roots
-of these fibres, and a *Lazard delineation* (`TauCeti.LazardDelineation`) a common stack of the
-roots of the Lazard evaluations of the `F k` over the points of `S`.
+Let $`F(k)` be real polynomials in $`X_0, \ldots, X_n` with the last variable distinguished, and let
+$`S \subseteq \mathbb{R}^n`. The ordinary fibre of $`F(k)` over $`x \in S` is the univariate
+polynomial obtained from {name}`MvPolynomial.optionEquivLeft` applied to {name}`MvPolynomial.rename`
+of $`F(k)` along {name}`finSuccEquivLast`, with coefficients mapped by {name}`MvPolynomial.eval` at
+$`x`, whose value at $`t` is $`F(k)` at {forward_lean}`Fin.snoc x t`. A _delineation_
+({name}`TauCeti.Delineation`) is a common stack of the roots of these fibres, and a _Lazard
+delineation_ ({name}`TauCeti.LazardDelineation`) a common stack of the roots of the Lazard
+evaluations of the $`F(k)` over the points of $`S`.
 
 The two notions differ only through nullification and degree drops. Where the ordinary fibre is
 nonzero it is the Lazard evaluation, and no base exponent is removed
-(`MvPolynomial.lazardEval_optionEquivRight_rename_finSuccEquivLast_eq_map`). So if no nonzero
-member is nullified over `S`, the fibres and the Lazard evaluations coincide:
+({name}`MvPolynomial.lazardEval_optionEquivRight_rename_finSuccEquivLast_eq_map`). So if no nonzero
+member is nullified over $`S`, the fibres and the Lazard evaluations coincide:
 
-* a delineation of the fibres over a nonempty `S` is a Lazard delineation with the same root
-  functions and multiplicities, and with removed base exponents `0`;
-* conversely, over a preconnected `S`, a Lazard delineation is a delineation of the fibres when
-  every fibre has constant degree on `S`.
+* a delineation of the fibres over a nonempty $`S` is a Lazard delineation with the same root
+  functions and multiplicities, and with removed base exponents $`0`;
+* conversely, over a preconnected $`S`, a Lazard delineation is a delineation of the fibres when
+  every fibre has constant degree on $`S`.
 
-The degree hypothesis cannot be dropped: over `S = [0, ∞) ⊆ ℝ`, the fibres of `X₀ X₁² + 1` have
-no real roots and are nowhere zero, so the empty stack is a Lazard delineation, but their degree
-drops from `2` to `0` at the origin, which a delineation forbids. Where members are nullified,
-Lazard delineations exist even when the ordinary fibres vanish identically
-(`TauCeti.lazardDelineationNullifiedExample`).
+The degree hypothesis cannot be dropped: over $`S = [0, \infty) \subseteq \mathbb{R}`, the fibres of
+$`X_0 X_1^2 + 1` have no real roots and are nowhere zero, so the empty stack is a Lazard
+delineation, but their degree drops from $`2` to $`0` at the origin, which a delineation forbids.
+Where members are nullified, Lazard delineations exist even when the ordinary fibres vanish
+identically
+({name (scope := "TauCeti.Geometry.RealAlgebraic.Stack.Lazard.Nullified")}`TauCeti.lazardDelineationNullifiedExample`).
 
 ## Main results
 
-* `TauCeti.Delineation.toLazardDelineation`: a delineation of the ordinary fibres of a family
-  without nullified nonzero members is a Lazard delineation.
-* `TauCeti.LazardDelineation.toDelineation`: over a preconnected base, a Lazard delineation of a
-  family without nullified nonzero members and with fibres of constant degree is a delineation of
-  the ordinary fibres.
-* `TauCeti.nonempty_delineation_iff_nonempty_lazardDelineation`: under these hypotheses, the
-  ordinary fibres are delineable exactly when the family is Lazard delineable.
+* {forward}`TauCeti.Delineation.toLazardDelineation`: a delineation of the ordinary fibres of a
+  family without nullified nonzero members is a Lazard delineation.
+* {forward}`TauCeti.LazardDelineation.toDelineation`: over a preconnected base, a Lazard delineation
+  of a family without nullified nonzero members and with fibres of constant degree is a delineation
+  of the ordinary fibres.
+* {forward}`TauCeti.nonempty_delineation_iff_nonempty_lazardDelineation`: under these hypotheses,
+  the ordinary fibres are delineable exactly when the family is Lazard delineable.
 
 ## References
 
@@ -77,10 +83,10 @@ private theorem eq_zero_of_map_eq_zero {k : ι} {x : S}
 
 include hS hnull
 
-/-- **A delineation without nullification is a Lazard delineation.** Let `S` be nonempty, and
-suppose every member of the family whose ordinary fibres all vanish on `S` is zero. Then a
-delineation of the ordinary fibres is a Lazard delineation of the family over `S`, with the same
-root functions and multiplicities, and with no base exponent removed. -/
+/-- *A delineation without nullification is a Lazard delineation.* Let {lean}`S` be nonempty, and
+suppose every member of the family whose ordinary fibres all vanish on {lean}`S` is zero. Then a
+delineation of the ordinary fibres is a Lazard delineation of the family over {lean}`S`, with the
+same root functions and multiplicities, and with no base exponent removed. -/
 def toLazardDelineation : LazardDelineation F S where
   nonempty := hS
   count := D.count
@@ -138,7 +144,7 @@ variable (D : LazardDelineation F S) (hS : IsPreconnected S)
     ((optionEquivLeft ℝ (Fin n) (rename finSuccEquivLast (F k))).map (eval x.val)).natDegree =
       ((optionEquivLeft ℝ (Fin n) (rename finSuccEquivLast (F k))).map (eval y.val)).natDegree)
 
-/-- **A Lazard delineation without nullification is a delineation.** Over a preconnected base on
+/-- *A Lazard delineation without nullification is a delineation.* Over a preconnected base on
 which no nonzero member of the family is nullified and every ordinary fibre has constant degree,
 a Lazard delineation of the family is a delineation of its ordinary fibres, with the same root
 functions and multiplicities. -/
@@ -186,7 +192,7 @@ theorem toDelineation_multiplicity (k : ι) (i : Fin (D.toDelineation hS hnull h
 
 end LazardDelineation
 
-/-- **Lazard delineability without nullification.** Over a nonempty preconnected base on which no
+/-- *Lazard delineability without nullification.* Over a nonempty preconnected base on which no
 nonzero member of the family is nullified and every ordinary fibre has constant degree, the
 ordinary fibres have a delineation exactly when the family has a Lazard delineation. -/
 theorem nonempty_delineation_iff_nonempty_lazardDelineation (hne : S.Nonempty)

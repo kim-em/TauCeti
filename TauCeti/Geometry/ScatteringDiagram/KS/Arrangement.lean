@@ -10,6 +10,8 @@ public import TauCeti.Geometry.Convex.PolyhedralComplex.AmbientSubdivision
 import TauCeti.Analysis.Convex.Polyhedron.SignCell.Interior
 import TauCeti.Geometry.Convex.PolyhedralComplex.LocalSigns
 
+set_option doc.verso true
+
 /-!
 # Bounded-degree hyperplane arrangements
 
@@ -21,12 +23,17 @@ factorization. The cells may have lineality, and the degree monoid may be nonsat
 
 ## References
 
-* T. Bridgeland, *Scattering diagrams, Hall algebras and stability conditions*, §§2–3,
+* T. Bridgeland, _Scattering diagrams, Hall algebras and stability conditions_, §§2–3,
   [arXiv:1603.00416v4](https://arxiv.org/abs/1603.00416v4).
-* Adapted from `Mei/Geometry/ScatteringDiagram/KS/{Arrangement,LocalSigns}.lean` in
-  [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-  `b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0).
-  Original copyright (c) 2026 Mei contributors. Original author: Codex.
+* Adapted from
+  [Mei/Geometry/ScatteringDiagram/KS/Arrangement.lean](https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/ScatteringDiagram/KS/Arrangement.lean)
+  and
+  [Mei/Geometry/ScatteringDiagram/KS/LocalSigns.lean](https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/ScatteringDiagram/KS/LocalSigns.lean)
+  in [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
+  [b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0). Original copyright (c) 2026
+  Mei contributors. Original author: Codex.
+
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section
@@ -70,7 +77,8 @@ private theorem arrangementRows_toLinearMap_ne_zero (k : ℕ) (n : ↥(d.cutoff 
     h.realCharacter_apply, AddMonoidHom.eval_apply_apply, LinearMap.zero_apply] at hzero
   exact (Int.cast_pos.mpr hpos : (0 : ℝ) < d.degree n).ne' hzero
 
-/-- The finite conical complex cut out by evaluation at the nonzero degrees through order `k`. -/
+/-- The finite conical complex cut out by evaluation at the nonzero degrees through order {lean}`k`.
+-/
 noncomputable def arrangementComplex (k : ℕ) : FinitePolyhedralComplex h :=
   ofArrangement (fun n => (d.arrangementRows h k n).toContinuousAffineMap)
     (fun n => by
@@ -266,8 +274,8 @@ theorem arrangementComplex_walls_zero : (d.arrangementComplex h 0).walls = ∅ :
   obtain ⟨n, hn, _⟩ := d.exists_subset_ker_of_mem_arrangementComplex_walls h hP
   simp at hn
 
-/-- In a one-dimensional ambient space, once a nonzero degree survives the cutoff, `{0}` is the
-unique wall. -/
+/-- In a one-dimensional ambient space, once a nonzero degree survives the cutoff,
+{lean}`({0} : Set V)` is the unique wall. -/
 theorem arrangementComplex_walls_eq_singleton_of_finrank_eq_one
     (hdim : Module.finrank ℝ V = 1) {k : ℕ} (hne : (d.cutoff k \ {0}).Nonempty) :
     (d.arrangementComplex h k).walls = {{0}} := by
@@ -280,8 +288,8 @@ section RankOneInt
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   {i : (ℤ →+ ℤ) →+ V} (d : PositiveDegrees ℤ) (h : Toric.IsIntegralLattice i)
 
-/-- For the standard nonnegative integer grading, `{0}` is the unique wall at every positive
-cutoff and there are no walls at order zero. -/
+/-- For the standard nonnegative integer grading, {lean}`({0} : Set V)` is the unique wall at every
+positive cutoff and there are no walls at order zero. -/
 @[simp]
 theorem nonnegIntegers_arrangementComplex_walls (k : ℕ) :
     (nonnegIntegers.arrangementComplex h k).walls = if k = 0 then ∅ else {{0}} := by

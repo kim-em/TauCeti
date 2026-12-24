@@ -13,19 +13,22 @@ import TauCeti.Geometry.Manifold.MFDeriv.Constancy
 import TauCeti.Geometry.Manifold.IsManifold.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
 
+set_option doc.verso true
+
 /-!
 # Conservation and normalization for gradient Ricci solitons
 
-The equation `Ric + Hess f = c g` implies `dR = 2 Ric(·, grad f)`. Consequently Hamilton's
-quantity `R + |grad f|² - 2 c f` is constant on each connected component. On a preconnected
-carrier, a smooth potential with nonzero `c` admits one global constant shift giving the
-normalization `R + |grad f|² = 2 c f`.
+The equation $`\operatorname{Ric} + \operatorname{Hess} f = c g` implies
+$`dR = 2 \operatorname{Ric}(\cdot, \operatorname{grad} f)`. Consequently Hamilton's quantity
+$`R + |\operatorname{grad} f|^2 - 2 c f` is constant on each connected component. On a preconnected
+carrier, a smooth potential with nonzero $`c` admits one global constant shift giving the
+normalization $`R + |\operatorname{grad} f|^2 = 2 c f`.
 
 The identities hold in every finite dimension, with no completeness or curvature-sign premise.
 
 ## References
 
-* P. Topping, *Lectures on the Ricci Flow*, §1.2.
+* P. Topping, _Lectures on the Ricci Flow_, §1.2.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/
@@ -83,7 +86,7 @@ theorem inner_secondCovariantDerivative_mgradient (hf : ContMDiff I 𝓘(ℝ) �
   linarith [hs x (∇ V x u) (W x), hs x (V x) (∇ W x u)]
 
 /-- The scalar curvature differential of a smooth gradient Ricci soliton is
-`dR(v) = 2 Ric(v, grad f)`. -/
+$`dR(v) = 2 \operatorname{Ric}(v, \operatorname{grad} f)`. -/
 theorem mvfderiv_scalarCurvature (hf : ContMDiff I 𝓘(ℝ) ∞ f) (x : M)
     (v : TangentSpace I x) :
     mvfderiv I ∇.scalarCurvature x v = 2 * ∇.ricciTensor x v (mgradient I f x) := by
@@ -102,7 +105,7 @@ theorem mvfderiv_scalarCurvature (hf : ContMDiff I 𝓘(ℝ) ∞ f) (x : M)
   simp only [mvfderiv_const, zero_sub, neg_apply] at hG
   linarith
 
-/-- Hamilton's scalar quantity `R + |grad f|² - 2cf` has zero differential. -/
+/-- Hamilton's scalar quantity $`R + |\operatorname{grad} f|^2 - 2cf` has zero differential. -/
 theorem mvfderiv_hamilton (hf : ContMDiff I 𝓘(ℝ) ∞ f)
     (x : M) (v : TangentSpace I x) :
     mvfderiv I (fun y ↦ ∇.scalarCurvature y + ‖mgradient I f y‖ ^ 2 - 2 * c * f y)
@@ -150,8 +153,9 @@ theorem hamilton_eq [PreconnectedSpace M]
   ext v
   exact hsol.mvfderiv_hamilton hf y v
 
-/-- A smooth soliton potential on a preconnected carrier with nonzero soliton constant admits
-a global constant shift with `R + |grad f|² = 2 c f`. The equation and gradient are preserved. -/
+/-- A smooth soliton potential on a preconnected carrier with nonzero soliton constant admits a
+global constant shift with $`R + |\operatorname{grad} f|^2 = 2 c f`. The equation and gradient are
+preserved. -/
 theorem exists_add_const_normalized [PreconnectedSpace M]
     (hf : ContMDiff I 𝓘(ℝ) ∞ f) (hc : c ≠ 0) :
     ∃ a : ℝ, SatisfiesGradientRicciSolitonEquation (I := I) (fun x ↦ f x + a) c ∧

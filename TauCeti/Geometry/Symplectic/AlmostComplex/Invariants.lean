@@ -7,17 +7,20 @@ module
 
 public import Mathlib.RepresentationTheory.Invariants
 public import TauCeti.Geometry.Symplectic.AlmostComplex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fixed vectors of representations by complex-linear maps
 
 If a group acts on a real vector space by maps complex linear for an almost complex structure
-`J`, the subspace of fixed vectors is stable under `J`.
+$`J`, the subspace of fixed vectors is stable under $`J`.
 
 ## Main results
 
-* `TauCeti.AlmostComplexStructure.invariants_mem_invtSubmodule`: the invariants of a
-  representation by maps complex linear for an almost complex structure `J` are `J`-stable.
+* {forward}`TauCeti.AlmostComplexStructure.invariants_mem_invtSubmodule`: the invariants of a
+  representation by maps complex linear for an almost complex structure $`J` are $`J`-stable.
 -/
 
 public section
@@ -27,7 +30,7 @@ namespace TauCeti.AlmostComplexStructure
 variable {V : Type*} [AddCommGroup V] [Module ℝ V]
 
 /-- The vectors fixed by a representation of a group by maps complex linear for an almost complex
-structure `J` form a `J`-stable subspace. -/
+structure {lean}`J` form a {lean}`J`-stable subspace. -/
 theorem invariants_mem_invtSubmodule (J : AlmostComplexStructure V) {G : Type*} [Group G]
     {ρ : Representation ℝ G V} (hρ : ∀ g, IsComplexLinearMap J J (ρ g)) :
     ρ.invariants ∈ Module.End.invtSubmodule J.toLinearMap :=

@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.Instances.ClosedBall.Inclusion
 public import TauCeti.Geometry.RicciFlow.StandardCap.Metric
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 
+set_option doc.verso true
+
 /-!
 # Compact truncations of a standard cap
 
@@ -19,7 +21,7 @@ tangent-space pairing.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Chapter 15.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Chapter 15.
 * [LeanEval Poincaré submissions](https://github.com/frenzymath/lean-eval-submissions).
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture).
 -/
@@ -35,7 +37,7 @@ section NormedSpace
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- The inclusion of the radius-`R` cap core, in unit closed-ball coordinates. -/
+/-- The inclusion of the radius-{lean}`R` cap core, in unit closed-ball coordinates. -/
 def truncationMap (R : ℝ) (x : closedBall (0 : V) 1) : V :=
   R • (x : V)
 
@@ -106,7 +108,7 @@ open StandardCap
 variable {n : ℕ} {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   [Fact (finrank ℝ V = n + 1)] {f : ℝ → ℝ} (hf : IsStandardCapProfile f)
 
-/-- The cap metric on the compact radius-`R` core in unit closed-ball coordinates. -/
+/-- The cap metric on the compact radius-{lean}`R` core in unit closed-ball coordinates. -/
 def truncationMetric {R : ℝ} (hR : 0 < R) :
     ContMDiffRiemannianMetric (𝓡∂ (n + 1)) ∞ (EuclideanSpace ℝ (Fin (n + 1)))
       (fun x : closedBall (0 : V) 1 ↦ TangentSpace (𝓡∂ (n + 1)) x) :=

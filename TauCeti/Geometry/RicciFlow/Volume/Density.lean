@@ -8,16 +8,18 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Relative.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Variation
 
+set_option doc.verso true
+
 /-!
 # Relative volume density along Ricci flow
 
-At a fixed point the relative volume density satisfies `J' = -Scal J` for any fixed
-reference metric.
+At a fixed point the relative volume density satisfies $`J' = -\operatorname{Scal} \, J` for any
+fixed reference metric.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture* (2007), Chapter 13.
-* P. Topping, *Lectures on the Ricci Flow* (2006), Section 2.3.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_ (2007), Chapter 13.
+* P. Topping, _Lectures on the Ricci Flow_ (2006), Section 2.3.
 
 Formalization references: https://github.com/frenzymath/lean-eval-submissions and
 https://github.com/frenzymath/PoincareConjecture.
@@ -36,7 +38,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 namespace Bundle.ContMDiffRiemannianMetric
 
 /-- Along the native Ricci equation the relative volume density satisfies
-`J' = -Scal(g) J`, for an arbitrary fixed reference metric. -/
+$`J' = -\operatorname{Scal}(g) \, J`, for an arbitrary fixed reference metric. -/
 theorem hasDerivWithinAt_relativeVolumeDensity_of_ricciFlow
     {n : ℕ∞ω} (g₀ : ContMDiffRiemannianMetric I n E (fun x : M ↦ TangentSpace I x))
     {s : Set ℝ} {t : ℝ} (x : M)

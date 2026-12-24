@@ -7,16 +7,20 @@ module
 
 public import TauCeti.Geometry.Neuromanifold.Convolution.Polynomial
 public import TauCeti.Geometry.Neuromanifold.Polynomial.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar transport of polynomial convolutional networks
 
-`ConvolutionSpec.polynomial` retains a convolutional specification's lengths, filters and
-strides and replaces its hidden activations by polynomial evaluation, possibly over another
-scalar semiring. Mapping these polynomials along a scalar homomorphism maps the joint
-polynomial tuple coefficientwise. Consequently, evaluating the transported network at mapped
-filters, shared biases and inputs gives the mapped original output. Both affine and bias-free
-parameter spaces are retained, with no extra coordinates.
+{forward (full := TauCeti.Neuromanifold.ConvolutionSpec.polynomial)}`ConvolutionSpec.polynomial`
+retains a convolutional specification's lengths, filters and strides and replaces its hidden
+activations by polynomial evaluation, possibly over another scalar semiring. Mapping these
+polynomials along a scalar homomorphism maps the joint polynomial tuple coefficientwise.
+Consequently, evaluating the transported network at mapped filters, shared biases and inputs gives
+the mapped original output. Both affine and bias-free parameter spaces are retained, with no extra
+coordinates.
 
 The prefix and final polynomial comparisons connect concrete convolutional architectures to
 coefficient transport for arbitrary jointly polynomial models. They include empty chains,
@@ -26,9 +30,9 @@ Over an infinite integral domain, an injective scalar homomorphism preserves and
 all-input function equality at mapped parameters, for both affine and bias-free chains.
 
 The polynomial viewpoint follows Marchetti–Shahverdi–Mereta–Trager–Kohn,
-*Algebra Unveils Deep Learning — An Invitation to Neuroalgebraic Geometry*,
+_Algebra Unveils Deep Learning — An Invitation to Neuroalgebraic Geometry_,
 [arXiv:2501.18915v2](https://arxiv.org/abs/2501.18915v2), §3.1. The convolution convention is
-Shahverdi's, *Algebraic Complexity and Neurovariety of Linear Convolutional Networks*,
+Shahverdi's, _Algebraic Complexity and Neurovariety of Linear Convolutional Networks_,
 [arXiv:2401.16613v1](https://arxiv.org/abs/2401.16613v1), §2.1.
 -/
 
@@ -40,10 +44,10 @@ namespace TauCeti.Neuromanifold.ConvolutionSpec
 
 variable {S K R : Type*} {L : ℕ}
 
-/-- Keep the geometric data of `A` and use `q` as the hidden activation polynomials over `K`.
-The original scalar type and activations of `A` are used only as a shape template.
-The body is exposed so that parameter and input index types compute to the same types as
-those of `A`, independently of the new coefficient semiring. -/
+/-- Keep the geometric data of {lean}`A` and use {lean}`q` as the hidden activation polynomials over
+{lean}`K`. The original scalar type and activations of {lean}`A` are used only as a shape template.
+The body is exposed so that parameter and input index types compute to the same types as those of
+{lean}`A`, independently of the new coefficient semiring. -/
 @[expose] def polynomial [Semiring K] (A : ConvolutionSpec S L)
     (q : Fin (L - 1) → Polynomial K) : ConvolutionSpec K L where
   width := A.width

@@ -10,22 +10,25 @@ public import TauCeti.Geometry.RealAlgebraic.Nash.Basic
 public import TauCeti.Geometry.RealAlgebraic.Semialgebraic.Basic
 import TauCeti.Analysis.Analytic.Polynomial.Basic
 import TauCeti.Geometry.RealAlgebraic.Semialgebraic.Connected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A single polynomial relation for a Nash function
 
-A Nash germ satisfies a nonzero polynomial relation `P (y, f y) = 0` near its point, and both
+A Nash germ satisfies a nonzero polynomial relation $`P(y, f(y)) = 0` near its point, and both
 the relation and the neighbourhood may change from point to point. This file shows that a
 function which is a Nash germ at every point of a semialgebraic set satisfies one nonzero
 relation on the whole set. Such a global relation is where the classical proof that a Nash
 function on an open semialgebraic set has a semialgebraic graph begins.
 
-* `IsPreconnected.exists_ne_zero_polynomial_relation_of_isNashAt`: a function that is a Nash
-  germ at every point of a preconnected set satisfies a single nonzero relation on that set, by
-  analytic continuation (`AnalyticOnNhd.eval_map_eval_eq_zero_of_isPreconnected`).
-* `Set.Finite.exists_ne_zero_polynomial_relation_of_isNashAt_of_sUnion`: the same on a union of
-  finitely many preconnected sets, with the product of the relations of the pieces.
-* `TauCeti.IsSemialgebraic.exists_ne_zero_polynomial_relation_of_isNashAt`: the same on a
+* {forward}`IsPreconnected.exists_ne_zero_polynomial_relation_of_isNashAt`: a function that is a
+  Nash germ at every point of a preconnected set satisfies a single nonzero relation on that set, by
+  analytic continuation ({name}`AnalyticOnNhd.eval_map_eval_eq_zero_of_isPreconnected`).
+* {forward}`Set.Finite.exists_ne_zero_polynomial_relation_of_isNashAt_of_sUnion`: the same on a
+  union of finitely many preconnected sets, with the product of the relations of the pieces.
+* {forward}`TauCeti.IsSemialgebraic.exists_ne_zero_polynomial_relation_of_isNashAt`: the same on a
   semialgebraic set, which is a finite union of connected semialgebraic sets.
 
 The set need not be open: being a Nash germ at a point already involves a whole neighbourhood
@@ -33,7 +36,7 @@ of it.
 
 ## References
 
-* J. Bochnak, M. Coste, M.-F. Roy, *Real Algebraic Geometry*, Ergebnisse der Mathematik und ihrer
+* J. Bochnak, M. Coste, M.-F. Roy, _Real Algebraic Geometry_, Ergebnisse der Mathematik und ihrer
   Grenzgebiete (3) 36, Springer, 1998, Section 8.1 (Nash functions).
 -/
 
@@ -44,7 +47,7 @@ open Filter Polynomial Set Topology
 variable {σ : Type*} [Fintype σ] {f : (σ → ℝ) → ℝ} {s : Set (σ → ℝ)}
 
 /-- A function that is a Nash germ at every point of a preconnected set satisfies a single
-nonzero polynomial relation `P (y, f y) = 0` at every point of the set. -/
+nonzero polynomial relation $`P(y, f(y)) = 0` at every point of the set. -/
 theorem IsPreconnected.exists_ne_zero_polynomial_relation_of_isNashAt (hs : IsPreconnected s)
     (hf : ∀ x ∈ s, TauCeti.IsNashAt f x) :
     ∃ P : (MvPolynomial σ ℝ)[X], P ≠ 0 ∧ ∀ y ∈ s, (P.map (MvPolynomial.eval y)).eval (f y) = 0 := by
@@ -55,7 +58,7 @@ theorem IsPreconnected.exists_ne_zero_polynomial_relation_of_isNashAt (hs : IsPr
   exact ⟨P, hP0, hfa.eval_map_eval_eq_zero_of_isPreconnected hs hx hP⟩
 
 /-- A function that is a Nash germ at every point of a union of finitely many preconnected sets
-satisfies a single nonzero polynomial relation `P (y, f y) = 0` on the union. -/
+satisfies a single nonzero polynomial relation $`P(y, f(y)) = 0` on the union. -/
 theorem Set.Finite.exists_ne_zero_polynomial_relation_of_isNashAt_of_sUnion
     {𝒞 : Set (Set (σ → ℝ))} (h𝒞 : 𝒞.Finite) (hc : ∀ t ∈ 𝒞, IsPreconnected t)
     (hf : ∀ x ∈ ⋃₀ 𝒞, TauCeti.IsNashAt f x) :
@@ -72,7 +75,7 @@ theorem Set.Finite.exists_ne_zero_polynomial_relation_of_isNashAt_of_sUnion
 namespace TauCeti
 
 /-- A function that is a Nash germ at every point of a semialgebraic set satisfies a single
-nonzero polynomial relation `P (y, f y) = 0` at every point of the set. In particular, a Nash
+nonzero polynomial relation $`P(y, f(y)) = 0` at every point of the set. In particular, a Nash
 function on an open semialgebraic set satisfies one nonzero polynomial relation on all of it. -/
 theorem IsSemialgebraic.exists_ne_zero_polynomial_relation_of_isNashAt (hs : IsSemialgebraic s)
     (hf : ∀ x ∈ s, IsNashAt f x) :

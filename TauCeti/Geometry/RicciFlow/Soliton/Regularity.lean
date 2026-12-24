@@ -14,20 +14,22 @@ import TauCeti.Geometry.Manifold.Riemannian.Hessian.Isometry
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Bilinear
 import TauCeti.Geometry.Manifold.VectorField.Constant
 
+set_option doc.verso true
+
 /-!
 # Smoothness of gradient Ricci soliton potentials
 
-On a smooth Hausdorff Riemannian manifold, a `C²` solution of `Ric + Hess f = a g` is smooth
-wherever
-`a` is smooth and the manifold has no boundary. The local version requires that the
-selected point is an interior point. Constant `a` gives the ordinary gradient Ricci soliton
-potential in any finite dimension, with no compactness or shrinking assumption.
+On a smooth Hausdorff Riemannian manifold, a $`C^2` solution of
+$`\operatorname{Ric} + \operatorname{Hess} f = a g` is smooth wherever $`a` is smooth and the
+manifold has no boundary. The local version requires that the selected point is an interior point.
+Constant $`a` gives the ordinary gradient Ricci soliton potential in any finite dimension, with no
+compactness or shrinking assumption.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Corollary 9.50.
-* `PoincareMT.GradientShrinkingSolitonData.potential_smooth` in the public formalizations
-  https://github.com/frenzymath/lean-eval-submissions and
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Corollary 9.50.
+* The potential smoothness field of the gradient shrinking soliton data structure in the public
+  formalizations https://github.com/frenzymath/lean-eval-submissions and
   https://github.com/frenzymath/PoincareConjecture.
 -/
 
@@ -42,7 +44,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [RiemannianBundle (fun x : E ↦ TangentSpace 𝓘(ℝ, E) x)]
   [IsContMDiffRiemannianBundle 𝓘(ℝ, E) ∞ E (fun x : E ↦ TangentSpace 𝓘(ℝ, E) x)]
 
-/-- A `C²` model-space potential satisfying `Ric + Hess f = a g` with smooth `a` is smooth. -/
+/-- A $`C^2` model-space potential satisfying $`\operatorname{Ric} + \operatorname{Hess} f = a g`
+with smooth {lean}`a` is smooth.
+-/
 theorem contDiffOn_of_ricciTensor_add_hessian_eq_mul_inner_model_space {U : Set E} (hU : IsOpen U)
     {f a : E → ℝ} (hf : ContDiffOn ℝ 2 f U) (ha : ContDiffOn ℝ ∞ a U)
     (heq : ∀ x ∈ U, ∀ v w : TangentSpace 𝓘(ℝ, E) x,
@@ -76,9 +80,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
 
-/-- On a Hausdorff manifold, a `C²` solution of `Ric + Hess u = a g` is smooth at each interior
-point of an open set `U` on which `a` is smooth and the equation holds. The metric and its Ricci
-tensor are the native Levi-Civita constructions. -/
+/-- On a Hausdorff manifold, a $`C^2` solution of
+$`\operatorname{Ric} + \operatorname{Hess} u = a g` is smooth at each interior point of an open set
+{lean}`U` on which {lean}`a` is smooth and the equation holds. The metric and its Ricci tensor are
+the native Levi-Civita constructions. -/
 theorem contMDiffAt_of_ricciTensor_add_hessian_eq_mul_inner [T2Space M] {U : Set M}
     (hU : IsOpen U) {u a : M → ℝ} {x : M} (hx : x ∈ U) (hxi : I.IsInteriorPoint x)
     (hu : ContMDiffOn I 𝓘(ℝ) 2 u U) (ha : ContMDiffOn I 𝓘(ℝ) ∞ a U)
@@ -97,8 +102,9 @@ theorem contMDiffAt_of_ricciTensor_add_hessian_eq_mul_inner [T2Space M] {U : Set
       ← hfiso.hessian_comp (hu.contMDiffAt (hU.mem_nhds hz))] at h
     exact h)
 
-/-- On a Hausdorff boundaryless manifold a `C²` solution of `Ric + Hess u = a g` is smooth on every
-open domain where the scalar coefficient is smooth. -/
+/-- On a Hausdorff boundaryless manifold a $`C^2` solution of
+$`\operatorname{Ric} + \operatorname{Hess} u = a g` is smooth on every open domain where the scalar
+coefficient is smooth. -/
 theorem contMDiffOn_of_ricciTensor_add_hessian_eq_mul_inner [T2Space M] [BoundarylessManifold I M]
     {U : Set M} (hU : IsOpen U) {u a : M → ℝ} (hu : ContMDiffOn I 𝓘(ℝ) 2 u U)
     (ha : ContMDiffOn I 𝓘(ℝ) ∞ a U)
@@ -109,7 +115,7 @@ theorem contMDiffOn_of_ricciTensor_add_hessian_eq_mul_inner [T2Space M] [Boundar
   fun _ hx ↦ (contMDiffAt_of_ricciTensor_add_hessian_eq_mul_inner hU hx
     BoundarylessManifold.isInteriorPoint hu ha heq).contMDiffWithinAt
 
-/-- Every `C²` gradient Ricci soliton potential for a smooth metric on a
+/-- Every $`C^2` gradient Ricci soliton potential for a smooth metric on a
 Hausdorff boundaryless manifold is smooth. No completeness or sign condition is required. -/
 theorem SatisfiesGradientRicciSolitonEquation.contMDiff [T2Space M] [BoundarylessManifold I M]
     {f : M → ℝ} {c : ℝ} (hsol : SatisfiesGradientRicciSolitonEquation (I := I) f c)

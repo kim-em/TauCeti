@@ -7,28 +7,33 @@ module
 
 public import TauCeti.Geometry.Neuromanifold.Neurovariety
 public import TauCeti.Geometry.Neuromanifold.Polynomial.Homogeneous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Neurovarieties of polynomial models do not depend on the presentation
 
-A jointly polynomial model `P` has finite coefficient coordinates
-`polynomialCoefficientCoordinates P`, indexed by an output and an input exponent of degree at most
-the uniform input-degree bound. Its neurovariety and the algebraicity of its coefficient image are
-defined in these coordinates. This file shows that they do not depend on that choice.
+A jointly polynomial model $`P` has finite coefficient coordinates
+$`\operatorname{polynomialCoefficientCoordinates}(P)`, indexed by an output and an input exponent of
+degree at most the uniform input-degree bound. Its neurovariety and the algebraicity of its
+coefficient image are defined in these coordinates. This file shows that they do not depend on that
+choice.
 
 * Raising the degree bound zero-pads the coordinates. For any parametrization in bounded-degree
   coordinates, the padding transports the neurovariety and preserves and reflects algebraicity
-  (`neurovariety_boundedCoefficientPadding_comp`,
-  `isAlgebraicImage_boundedCoefficientPadding_comp_iff`).
-* When every input polynomial is homogeneous of degree `d`, the homogeneous coordinates
-  `polynomialHomogeneousCoefficientCoordinates P hP` give the same neurovariety up to extension by
-  zero, and the same algebraicity of the image.
+  ({forward (full := TauCeti.Neuromanifold.neurovariety_boundedCoefficientPadding_comp)}`neurovariety_boundedCoefficientPadding_comp`,
+  {forward (full := TauCeti.Neuromanifold.isAlgebraicImage_boundedCoefficientPadding_comp_iff)}`isAlgebraicImage_boundedCoefficientPadding_comp_iff`).
+* When every input polynomial is homogeneous of degree $`d`, the homogeneous coordinates
+  {forward}`TauCeti.Neuromanifold.polynomialHomogeneousCoefficientCoordinates` of $`P` and the
+  homogeneity hypothesis $`hP` give the same neurovariety up to extension by zero, and the same
+  algebraicity of the image.
 * Over an infinite field, any faithful linear presentation of the realization map in finitely many
   coordinates, for instance one obtained by a change of basis, is a linear function of the monomial
   coordinates which restricts to a bijection between the two neurovarieties
-  (`exists_linearMap_comp_eq_bijOn_neurovariety_polynomialCoefficientCoordinates`), and has
-  algebraic coefficient image exactly when the monomial coordinates do
-  (`isAlgebraicImage_polynomialCoefficientCoordinates_iff_of_injective`).
+  ({forward (full := TauCeti.Neuromanifold.exists_linearMap_comp_eq_bijOn_neurovariety_polynomialCoefficientCoordinates)}`exists_linearMap_comp_eq_bijOn_neurovariety_polynomialCoefficientCoordinates`),
+  and has algebraic coefficient image exactly when the monomial coordinates do
+  ({forward (full := TauCeti.Neuromanifold.isAlgebraicImage_polynomialCoefficientCoordinates_iff_of_injective)}`isAlgebraicImage_polynomialCoefficientCoordinates_iff_of_injective`).
 
 The first two items hold over every field. The last needs the realization map to determine its
 coefficients, which is why the field is infinite there; over a finite field evaluation need not be
@@ -39,7 +44,7 @@ Finkel–Rodriguez–Wu–Yahl, *Activation degree thresholds and expressiveness
 networks*, [arXiv:2408.04569v4](https://arxiv.org/abs/2408.04569v4), §1.1, equations (3)–(4);
 the finite coefficient space of a jointly polynomial model is that of
 Marchetti–Shahverdi–Mereta–Trager–Kohn,
-*Algebra Unveils Deep Learning — An Invitation to Neuroalgebraic Geometry*,
+_Algebra Unveils Deep Learning — An Invitation to Neuroalgebraic Geometry_,
 [arXiv:2501.18915v2](https://arxiv.org/abs/2501.18915v2), §3.1.
 -/
 
@@ -82,9 +87,9 @@ section Homogeneous
 
 variable {d : ℕ}
 
-/-- For a model whose input polynomials are homogeneous of degree `d`, padding the neurovariety
-in bounded-degree coordinates up to the bound `d` gives the neurovariety in homogeneous
-coordinates, extended by zero. -/
+/-- For a model whose input polynomials are homogeneous of degree {lean}`d`, padding the
+neurovariety in bounded-degree coordinates up to the bound {lean}`d` gives the neurovariety in
+homogeneous coordinates, extended by zero. -/
 theorem
   image_boundedCoefficientPadding_neurovariety_polynomialCoefficientCoordinates_of_isHomogeneous
     (P : J → MvPolynomial (W ⊕ X) K) (hP : ∀ j, (inputPolynomial P j).IsHomogeneous d) :
@@ -99,9 +104,9 @@ theorem
   exact congrArg neurovariety <| _root_.funext
     (boundedCoefficientPadding_polynomialCoefficientCoordinates_of_isHomogeneous P hP)
 
-/-- For a model whose input polynomials are homogeneous of degree `d`, the coefficient image is
-algebraic in bounded-degree coordinates exactly when it is algebraic in homogeneous
-coordinates. -/
+/-- For a model whose input polynomials are homogeneous of degree {lean}`d`, the coefficient image
+is algebraic in bounded-degree coordinates exactly when it is algebraic in homogeneous coordinates.
+-/
 theorem isAlgebraicImage_polynomialCoefficientCoordinates_iff_of_isHomogeneous
     (P : J → MvPolynomial (W ⊕ X) K) (hP : ∀ j, (inputPolynomial P j).IsHomogeneous d) :
     IsAlgebraicImage (polynomialCoefficientCoordinates P) ↔
@@ -126,9 +131,9 @@ variable [Infinite K] {τ : Type*} [Finite τ] {E : (τ → K) →ₗ[K] (X → 
   {c : (W → K) → τ → K}
 
 /-- Over an infinite field, every faithful linear presentation
-`E (c w) = polynomialRealization P w` of a polynomial model in finitely many coordinates is the
-image of the monomial coefficient coordinates under a linear map, which restricts to a bijection
-between the two neurovarieties. -/
+$`E(c(w)) = \operatorname{polynomialRealization}(P, w)` of a polynomial model in finitely many
+coordinates is the image of the monomial coefficient coordinates under a linear map, which restricts
+to a bijection between the two neurovarieties. -/
 theorem exists_linearMap_comp_eq_bijOn_neurovariety_polynomialCoefficientCoordinates
     (P : J → MvPolynomial (W ⊕ X) K) (hE : Function.Injective E)
     (h : ∀ w, E (c w) = polynomialRealization P w) :
@@ -140,9 +145,9 @@ theorem exists_linearMap_comp_eq_bijOn_neurovariety_polynomialCoefficientCoordin
     ((tupleEvaluation_injective _).comp (LinearEquiv.injective _)) hE
     (tupleEvaluation_boundedCoefficientEquiv_symm_polynomialCoefficientCoordinates P) h
 
-/-- Over an infinite field, a faithful linear presentation `E (c w) = polynomialRealization P w`
-of a polynomial model in finitely many coordinates has algebraic coefficient image exactly when
-the monomial coefficient coordinates do. -/
+/-- Over an infinite field, a faithful linear presentation
+$`E(c(w)) = \operatorname{polynomialRealization}(P, w)` of a polynomial model in finitely many
+coordinates has algebraic coefficient image exactly when the monomial coefficient coordinates do. -/
 theorem isAlgebraicImage_polynomialCoefficientCoordinates_iff_of_injective
     (P : J → MvPolynomial (W ⊕ X) K) (hE : Function.Injective E)
     (h : ∀ w, E (c w) = polynomialRealization P w) :

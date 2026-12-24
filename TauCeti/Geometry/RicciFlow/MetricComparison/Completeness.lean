@@ -12,6 +12,8 @@ import Mathlib.Topology.MetricSpace.Isometry
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # Completeness of Ricci flow slices under local curvature control
 
@@ -21,7 +23,7 @@ manifold topology. Bounds are required on the same spatial set throughout the ti
 
 ## References
 
-* P. Topping, *Remarks on Hamilton's Compactness Theorem*, Theorem 1.7.
+* P. Topping, _Remarks on Hamilton's Compactness Theorem_, Theorem 1.7.
 * [LeanEval submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture)
 -/

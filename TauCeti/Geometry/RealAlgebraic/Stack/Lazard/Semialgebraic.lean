@@ -11,6 +11,8 @@ import TauCeti.Geometry.RealAlgebraic.Semialgebraic.SharedRoots
 import TauCeti.Geometry.RealAlgebraic.Stack.Root.Count
 import Mathlib.FieldTheory.IsRealClosed.Real
 
+set_option doc.verso true
+
 /-!
 # Semialgebraicity of Lazard stacks
 
@@ -30,7 +32,7 @@ using Lazard evaluations rather than ordinary specialization.
 
 S. McCallum, A. Parusiński, L. Paunescu, *Validity proof of Lazard's method for CAD
 construction*, Journal of Symbolic Computation 92 (2019), 52–69, Sections 2 and 5.
-S. Basu, R. Pollack, M.-F. Roy, *Algorithms in Real Algebraic Geometry*, second edition,
+S. Basu, R. Pollack, M.-F. Roy, _Algorithms in Real Algebraic Geometry_, second edition,
 Chapters 10–11 (uniform sign descriptions of ordered roots).
 -/
 

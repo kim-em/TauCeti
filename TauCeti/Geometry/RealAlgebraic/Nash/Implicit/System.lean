@@ -8,29 +8,32 @@ module
 public import TauCeti.Geometry.RealAlgebraic.Nash.Graph
 public import TauCeti.Analysis.Analytic.Inverse
 import TauCeti.Analysis.Analytic.Constructions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nash implicit functions for finite systems
 
-A finite system of Nash equations with invertible derivative in the unknown variables has a
-Nash implicit solution. The equations are expressed on `σ ⊕ τ → ℝ`, with parameter coordinates
-`σ` and unknown coordinates `τ`; the differential uses the corresponding product space.
-The equation coordinates may have any finite index type `ρ`.
+A finite system of Nash equations with invertible derivative in the unknown variables has a Nash
+implicit solution. The equations are expressed on $`\sigma \oplus \tau \to \mathbb{R}`, with
+parameter coordinates $`\sigma` and unknown coordinates $`\tau`; the differential uses the
+corresponding product space. The equation coordinates may have any finite index type $`\rho`.
 
-`HasStrictFDerivAt.isNashAt_implicitFunctionOfProdDomain` identifies Mathlib's chosen implicit
-function as Nash, coordinatewise. The existence theorem also retains its local level-set
-characterization. Finally, any continuous solution through the same point agrees with this
-implicit function as a germ, so it is Nash without a separate analyticity assumption.
-These results supply implicit coordinate changes for Nash charts, not just scalar root sections.
+{forward}`HasStrictFDerivAt.isNashAt_implicitFunctionOfProdDomain` identifies Mathlib's chosen
+implicit function as Nash, coordinatewise. The existence theorem also retains its local level-set
+characterization. Finally, any continuous solution through the same point agrees with this implicit
+function as a germ, so it is Nash without a separate analyticity assumption. These results supply
+implicit coordinate changes for Nash charts, not just scalar root sections.
 
 ## References
 
-* J. Bochnak, M. Coste, M.-F. Roy, *Real Algebraic Geometry*, Springer, 1998, Section 8.1.
-* S. G. Krantz, H. R. Parks, *A Primer of Real Analytic Functions*, second edition,
+* J. Bochnak, M. Coste, M.-F. Roy, _Real Algebraic Geometry_, Springer, 1998, Section 8.1.
+* S. G. Krantz, H. R. Parks, _A Primer of Real Analytic Functions_, second edition,
   Birkhäuser, 2002, Chapter 2.
 
 The analytic solution and local uniqueness are those of
-`HasStrictFDerivAt.implicitFunctionOfProdDomain`; Nashness follows from the local Nash graph
+{name}`HasStrictFDerivAt.implicitFunctionOfProdDomain`; Nashness follows from the local Nash graph
 criterion by identifying its graph with a level set on a smaller semialgebraic neighborhood.
 -/
 
@@ -97,9 +100,9 @@ private theorem isSemialgebraicOn_implicit_system [Finite ρ]
   · rintro ⟨⟨hzB, hzF⟩, hzU⟩
     exact ⟨hzU, (hball hzB).2.mp hzF⟩
 
-/-- **Nash implicit function theorem for systems.** If the coordinates of a finite system are
-Nash at `u` and its partial derivative in the unknown variables is invertible, every coordinate
-of Mathlib's chosen implicit function is a Nash germ at the parameter point. -/
+/-- *Nash implicit function theorem for systems.* If the coordinates of a finite system are Nash at
+{lean}`u` and its partial derivative in the unknown variables is invertible, every coordinate of
+Mathlib's chosen implicit function is a Nash germ at the parameter point. -/
 theorem _root_.HasStrictFDerivAt.isNashAt_implicitFunctionOfProdDomain
     {D : ((σ → ℝ) × (τ → ℝ)) →L[ℝ] (ρ → ℝ)}
     (hD : HasStrictFDerivAt (fun p ↦ F (Sum.elim p.1 p.2)) D u)

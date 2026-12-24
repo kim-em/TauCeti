@@ -17,6 +17,8 @@ import TauCeti.Geometry.Manifold.Riemannian.Hessian.Geodesic
 import TauCeti.Geometry.Manifold.Riemannian.MaximumPrinciple
 import TauCeti.Topology.MetricSpace.RadialCutoff
 
+set_option doc.verso true
+
 /-!
 # Scalar nonnegativity of complete gradient shrinking solitons
 
@@ -25,7 +27,7 @@ lower bound which tends to zero as the cutoff balls expand.
 
 ## References
 
-* B.-L. Chen, *Strong uniqueness of the Ricci flow*, J. Differential Geom. 82 (2009),
+* B.-L. Chen, _Strong uniqueness of the Ricci flow_, J. Differential Geom. 82 (2009),
   363–382, Proposition 2.1.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture

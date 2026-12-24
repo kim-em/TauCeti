@@ -8,6 +8,9 @@ module
 public import TauCeti.Geometry.MeasureTheory.Varifold.Bundle.FirstVariation
 import TauCeti.MeasureTheory.Integral.Bochner.Support
 import TauCeti.Geometry.Manifold.Riemannian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak barriers on Grassmann-bundle varifolds
@@ -18,16 +21,20 @@ point. If the test is integrable against a varifold, has nonpositive integral, a
 nonnegative almost everywhere for the varifold, that point lies outside the support of the weight.
 
 For a stationary varifold finite on compact sets and a compactly supported C¹ field, apply
-`notMem_support_weight_of_firstVariation_nonpos` with integrability supplied by
-`integrable_tangentialDivergence I V hX hXc` and the sign premise supplied by
-`((isStationary_iff I V).1 hV X hX hXc).le`.
+{forward (full := TauCeti.grassmannBundle.notMem_support_weight_of_firstVariation_nonpos)}`notMem_support_weight_of_firstVariation_nonpos`
+with integrability supplied by
+{name (full := TauCeti.grassmannBundle.integrable_tangentialDivergence)}`integrable_tangentialDivergence`
+applied to $`I`, $`V`, $`hX` and $`hXc`, and the sign premise supplied by the forward direction of
+the stationarity characterization
+{name (full := TauCeti.grassmannBundle.isStationary_iff)}`isStationary_iff` for $`I` and $`V`,
+applied to $`hV`, $`X`, $`hX` and $`hXc` and weakened to an inequality (le).
 
 ## References
 
-* B. White, *The maximum principle for minimal varieties of arbitrary codimension*,
+* B. White, _The maximum principle for minimal varieties of arbitrary codimension_,
   Comm. Anal. Geom. 18 (2010), 421–432, proof of Theorem 1.
-* Riccardo Brasca, *ColdingMinicozziTheory*,
-  [staged Grassmann-bundle barrier](https://github.com/riccardobrasca/ColdingMinicozziTheory/blob/25b939dc/ForTauCeti/Geometry/MeasureTheory/Varifold/BarrierBundle.lean),
+* Riccardo Brasca, _ColdingMinicozziTheory_, [staged Grassmann-bundle
+  barrier](https://github.com/riccardobrasca/ColdingMinicozziTheory/blob/25b939dc/ForTauCeti/Geometry/MeasureTheory/Varifold/BarrierBundle.lean),
   the source of this port.
 -/
 
@@ -53,7 +60,7 @@ local instance : IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)
 
 local notation "G" => grassmannBundle E (TangentSpace I : M → Type _)
 
-/-- **Weak tangential-divergence barrier.** Suppose a C¹ vector field has integrable tangential
+/-- *Weak tangential-divergence barrier.* Suppose a C¹ vector field has integrable tangential
 divergence, nonpositive first variation, and nonnegative tangential divergence almost everywhere
 for the varifold. Then its weight support excludes every point at which the divergence is
 positive on every tangent plane. This applies when only the tested direction is admissible. -/

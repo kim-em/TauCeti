@@ -8,6 +8,8 @@ module
 public import Mathlib.LinearAlgebra.Matrix.PosDef
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # Hamilton's block matrix and quadratic form
 
@@ -16,7 +18,7 @@ the curvature and two-tensor, and its off-diagonal blocks are the mixed three-te
 
 ## References
 
-* B. Chow et al., *The Ricci Flow: Techniques and Applications, Part II*, §15.
+* B. Chow et al., _The Ricci Flow: Techniques and Applications, Part II_, §15.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/
@@ -31,7 +33,7 @@ namespace TauCeti.RicciFlow.Harnack
 variable {I : Type*}
 
 /-- Hamilton's block matrix on ordered pair and vector coordinates. The curvature block
-uses the convention `Ric a b = ∑ c, R a c b c`. -/
+uses the convention $`\operatorname{Ric}(a, b) = \sum_c R(a, c, b, c)`. -/
 def hamiltonBlock (R : I → I → I → I → ℝ) (P : I → I → I → ℝ)
     (M : I → I → ℝ) : Matrix ((I × I) ⊕ I) ((I × I) ⊕ I) ℝ :=
   Matrix.fromBlocks (Matrix.of fun ac bd ↦ R ac.1 ac.2 bd.1 bd.2)

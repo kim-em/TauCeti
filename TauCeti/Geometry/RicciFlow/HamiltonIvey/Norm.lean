@@ -9,17 +9,19 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvatu
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import TauCeti.Geometry.RicciFlow.HamiltonIvey
 
+set_option doc.verso true
+
 /-!
 # Full curvature bounds from Hamilton–Ivey pinching
 
 At a point of a three-dimensional Riemannian manifold, assume the Hamilton–Ivey inequality
-for the least sectional curvature and a nonnegative real parameter `t`. This gives
+for the least sectional curvature and a nonnegative real parameter $`t`. This gives
 a pointwise bound on the full curvature norm in terms of an upper scalar curvature bound.
-The explicit estimate here is `13 * max R₀ (exp 4)` for a scalar upper bound `R₀`.
+The explicit estimate here is $`13 \cdot \max(R_0, \exp 4)` for a scalar upper bound $`R_0`.
 
 ## References
 
-* J. W. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Clay Mathematics
+* J. W. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Clay Mathematics
   Monographs 3 (2007), Theorem 4.26 for the pinching inequality. Corollary 4.33 illustrates
   the passage from pinching to a norm bound.
 * [LeanEval Poincaré formalization](https://github.com/frenzymath/lean-eval-submissions).
@@ -47,8 +49,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (V := fun y : M ↦ TangentSpace I y) cov)
 
 include hcov in
-/-- The logarithmic Hamilton–Ivey inequality and an upper scalar curvature bound `R₀`
-give the pointwise full-norm bound `13 * max R₀ (exp 4)`. -/
+/-- The logarithmic Hamilton–Ivey inequality and an upper scalar curvature bound {lean}`R₀`
+give the pointwise full-norm bound $`13 \cdot \max(R_0, \exp 4)`. -/
 theorem riemannCurvatureNorm_le_of_hamiltonIvey
     (hzero : cov.torsion = 0) (x : M) (hd : finrank ℝ (TangentSpace I x) = 3)
     {t R₀ : ℝ} (ht : 0 ≤ t) (hR : cov.scalarCurvature x ≤ R₀)

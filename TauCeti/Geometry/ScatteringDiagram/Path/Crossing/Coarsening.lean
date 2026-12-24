@@ -10,6 +10,8 @@ public import TauCeti.Geometry.ScatteringDiagram.Path.Crossing.Word
 import TauCeti.Algebra.Order.Ring.Basic
 import TauCeti.LinearAlgebra.Dual.Lemmas
 
+set_option doc.verso true
+
 /-!
 # Crossing words under subdivision of the wall complex
 
@@ -21,13 +23,17 @@ The ordered path product is preserved when a fine wall inherits the label of its
 wall, inverted if their coorientations disagree, and walls with no coarse wall carry the
 identity. The label group may be noncommutative.
 
-Adapted from `Mei/Geometry/Convex/PolyhedralComplex/Subdivision.lean` and
-`Mei/Geometry/ScatteringDiagram/Refinement/Basic.lean` in
+Adapted from [Mei/Geometry/Convex/PolyhedralComplex/Subdivision.lean][Subdivision] and
+[Mei/Geometry/ScatteringDiagram/Refinement/Basic.lean][Basic] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0).
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0).
 Original copyright (c) 2026 Mei contributors. Original author: Claude.
 The path-product comparison is the equivalence on common paths in
 [Bridgeland, §2](https://arxiv.org/abs/1603.00416v4).
+
+[Subdivision]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Convex/PolyhedralComplex/Subdivision.lean
+[Basic]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/ScatteringDiagram/Refinement/Basic.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section

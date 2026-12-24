@@ -8,16 +8,21 @@ module
 public import TauCeti.Algebra.Lie.BCHGroup.Abelianization
 public import TauCeti.Geometry.ScatteringDiagram.Path.Crossing.Sum
 
+set_option doc.verso true
+
 /-!
 # Logarithms of wall path products
 
 Modulo the brackets of a Lie subalgebra containing the crossed logarithms, the
 logarithm of transport is the signed sum of the crossed logarithms.
 
-Adapted from `Mei/Geometry/Convex/Polyhedron/Path/Logarithm.lean` in
+Adapted from [Mei/Geometry/Convex/Polyhedron/Path/Logarithm.lean][Logarithm] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`b8e87a259d4a511370e5f8365cc9bc604614d979`
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2]
 (Apache 2.0, original copyright 2026 Mei contributors).
+
+[Logarithm]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Convex/Polyhedron/Path/Logarithm.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section

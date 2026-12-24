@@ -10,6 +10,8 @@ public import TauCeti.Analysis.SpecialFunctions.SmoothTransition
 import Mathlib.Analysis.Calculus.ContDiff.Deriv
 import TauCeti.Analysis.SpecialFunctions.Exp.Bounds
 
+set_option doc.verso true
+
 /-!
 # The conformal profile for a surgery neck
 
@@ -20,7 +22,7 @@ from height three onwards. For nonnegative amplitude it controls the squared-len
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, §13.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, §13.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/
@@ -31,8 +33,8 @@ open scoped ContDiff
 
 namespace TauCeti
 
-/-- For `0 < q`, the neck conformal profile vanishes at nonpositive heights and equals
-`C * ε * exp (-q / s)` at a positive height `s`. -/
+/-- For $`0 < q`, the neck conformal profile vanishes at nonpositive heights and equals
+$`C \cdot \varepsilon \cdot \exp (-q / s)` at a positive height {lean}`s`. -/
 def neckConformalProfile (C q ε s : ℝ) : ℝ :=
   C * ε * expNegInvGlue (s / q)
 
@@ -47,7 +49,8 @@ theorem neckConformalProfile_eq_zero {C q ε s : ℝ} (hq : 0 < q) (hs : s ≤ 0
   rw [neckConformalProfile, expNegInvGlue.zero_of_nonpos
     (div_nonpos_of_nonpos_of_nonneg hs hq.le), mul_zero]
 
-/-- The profile at positive height is the scaled exponential `C * ε * exp (-q / s)`. -/
+/-- The profile at positive height is the scaled exponential
+$`C \cdot \varepsilon \cdot \exp (-q / s)`. -/
 theorem neckConformalProfile_eq_exp {C q ε s : ℝ} (hq : 0 < q) (hs : 0 < s) :
     neckConformalProfile C q ε s = C * ε * Real.exp (-q / s) := by
   have hsq : ¬ s / q ≤ 0 := not_le.mpr (div_pos hs hq)
@@ -86,7 +89,7 @@ private theorem deriv_neckConformalProfile_comp (C q ε s : ℝ) :
       rw [(expNegInvGlue.hasDerivAt (s / q)).deriv]
       ring
 
-/-- The derivative of the conformal profile is `q / s ^ 2` times its value. -/
+/-- The derivative of the conformal profile is $`q / s^2` times its value. -/
 theorem hasDerivAt_neckConformalProfile {C q ε : ℝ} (hq : 0 < q) (s : ℝ) :
     HasDerivAt (neckConformalProfile C q ε)
       (q / s ^ 2 * neckConformalProfile C q ε s) s := by
@@ -255,10 +258,11 @@ private theorem neckConformalProfile_strict_absorption {K q C ε t : ℝ}
   have h := (mul_lt_mul_of_pos_right hlarge hε).trans_le htransition
   nlinarith only [h]
 
-/-- For positive `K`, `q ≥ 8`, and `C > 128 * K * exp q / q ^ 2`, sufficiently small positive
-`ε` gives nonnegative profile value `f`, first derivative `p` and second derivative `t`
-on `0 < s ≤ 2`. There `2 * (K * ε) * p + 2 * p ^ 2` is at most `t / 4` and strictly
-below `1 / 8`, `2 * (K * ε) * f ≤ t / 4`, and `K * ε < t / 4` when `1 ≤ s`. -/
+/-- For positive {lean}`K`, $`q \ge 8`, and $`C > 128 \cdot K \cdot \exp q / q^2`, sufficiently
+small positive $`\varepsilon` gives nonnegative profile value $`f`, first derivative $`p` and second
+derivative $`t` on $`0 < s \le 2`. There $`2 \cdot (K \cdot \varepsilon) \cdot p + 2 \cdot p^2` is
+at most $`t / 4` and strictly below $`1 / 8`, $`2 \cdot (K \cdot \varepsilon) \cdot f \le t / 4`,
+and $`K \cdot \varepsilon < t / 4` when $`1 \le s`. -/
 theorem exists_neckConformalProfile_absorption_threshold {K q C : ℝ}
     (hK : 0 < K) (hq : 8 ≤ q)
     (hgain : 128 * K * Real.exp q / q ^ 2 < C) :
@@ -333,7 +337,7 @@ theorem neckMetricExponent_eq_neckConformalProfile {C q ε s : ℝ} (hs : s ≤ 
     neckMetricExponent C q ε s = neckConformalProfile C q ε s := by
   rw [neckMetricExponent_def, neckCutoff_eq_one (by linarith : 0 ≤ -1 * (s - 2)), one_mul]
 
-/-- For `0 < q`, the retained neck has zero conformal exponent. -/
+/-- For $`0 < q`, the retained neck has zero conformal exponent. -/
 theorem neckMetricExponent_eq_zero_of_nonpos {C q ε s : ℝ} (hq : 0 < q) (hs : s ≤ 0) :
     neckMetricExponent C q ε s = 0 := by
   rw [neckMetricExponent_eq_neckConformalProfile (hs.trans (by norm_num)),

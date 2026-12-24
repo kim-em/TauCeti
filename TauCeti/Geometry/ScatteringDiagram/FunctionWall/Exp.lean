@@ -10,29 +10,34 @@ public import TauCeti.RingTheory.GradedAlgebra.Derivation
 public import TauCeti.Geometry.ScatteringDiagram.FunctionWall.Basic
 public import TauCeti.RingTheory.Nilpotent.Log
 
+set_option doc.verso true
+
 /-!
 # Function walls as finite exponentials
 
-For an integer-graded commutative algebra with a rational module structure, a weight-zero unit `f`
-with nilpotent `f - 1` defines a nilpotent derivation `log(f) D`, where `D` multiplies weight `i`
-by `i`. Its finite exponential is the function-wall automorphism, on positive and negative weights
-alike. This identifies multiplicative wall functions with exponential derivation actions in
+For an integer-graded commutative algebra with a rational module structure, a weight-zero unit $`f`
+with nilpotent $`f - 1` defines a nilpotent derivation $`\log(f) D`, where $`D` multiplies weight
+$`i` by $`i`. Its finite exponential is the function-wall automorphism, on positive and negative
+weights alike. This identifies multiplicative wall functions with exponential derivation actions in
 nilpotent coefficient quotients.
 
-The comparison uses `Derivation.exp_smul_toLinearMap_apply_of_mul`, Mathlib's finite exponential,
-and Tau Ceti's finite logarithm and exponential one-parameter group.
+The comparison uses {name}`Derivation.exp_smul_toLinearMap_apply_of_mul`, Mathlib's finite
+exponential, and Tau Ceti's finite logarithm and exponential one-parameter group.
 
-References: T. Mandel, *Scattering diagrams, theta functions, and refined tropical curve counts*,
+References: T. Mandel, _Scattering diagrams, theta functions, and refined tropical curve counts_,
 Example 2.1(i), [arXiv:1503.06183v5](https://arxiv.org/abs/1503.06183v5); M. Gross, P. Hacking,
-S. Keel, and M. Kontsevich, *Canonical bases for cluster algebras*, §1.1,
+S. Keel, and M. Kontsevich, _Canonical bases for cluster algebras_, §1.1,
 [arXiv:1411.1394v2](https://arxiv.org/abs/1411.1394v2); M. Carl, M. Pumperla, and B. Siebert,
-*A tropical view on Landau–Ginzburg models*,
+_A tropical view on Landau–Ginzburg models_,
 [arXiv:2205.07753v2](https://arxiv.org/abs/2205.07753v2).
 
-Adapted from `Mei/RingTheory/GradedAlgebra/FunctionWall/Exp.lean` in
+Adapted from [Mei/RingTheory/GradedAlgebra/FunctionWall/Exp.lean][Exp] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei) at commit
-`89e818a8131530bb5a695081c1a5b01653ff6fea` (Apache 2.0).
+[89e818a8131530bb5a695081c1a5b01653ff6fea][Mei-89e818a] (Apache 2.0).
 Original copyright (c) 2026 Mei contributors. Original author: Codex.
+
+[Exp]: https://github.com/yuma-mizuno-lean/Mei/blob/89e818a8131530bb5a695081c1a5b01653ff6fea/Mei/RingTheory/GradedAlgebra/FunctionWall/Exp.lean
+[Mei-89e818a]: https://github.com/yuma-mizuno-lean/Mei/tree/89e818a8131530bb5a695081c1a5b01653ff6fea
 -/
 
 public section
@@ -44,8 +49,8 @@ namespace TauCeti.GradedAlgebra
 variable {R A : Type*} [CommSemiring R] [CommRing A] [Algebra R A] [Module ℚ A]
   (𝒜 : ℤ → Submodule R A) [GradedAlgebra 𝒜]
 
-/-- The logarithmic function-wall derivation `log(f) D`, where `D` is the integer degree
-derivation. Its exponential is meaningful when `f - 1` is nilpotent. -/
+/-- The logarithmic function-wall derivation $`\log(f) D`, where $`D` is the integer degree
+derivation. Its exponential is meaningful when $`f - 1` is nilpotent. -/
 def functionWallDerivation (f : (𝒜 0)ˣ) : Derivation R A A :=
   IsNilpotent.log (algebraMap (𝒜 0) A (f : 𝒜 0)) •
     degreeDerivation 𝒜 (AddMonoidHom.id ℤ)
@@ -78,7 +83,7 @@ private theorem degreeDerivation_log (f : (𝒜 0)ˣ) :
   rw [IsNilpotent.log_def]
   simp [map_rat_smul, Derivation.leibniz_pow]
 
-/-- A vanishing power of `f - 1` bounds the nilpotency of the logarithmic function-wall
+/-- A vanishing power of $`f - 1` bounds the nilpotency of the logarithmic function-wall
 derivation. Thus no finite-rank assumption on the algebra is needed. -/
 theorem functionWallDerivation_pow_eq_zero (f : (𝒜 0)ˣ) {k : ℕ}
     (hf : (algebraMap (𝒜 0) A (f : 𝒜 0) - 1) ^ k = 0) :

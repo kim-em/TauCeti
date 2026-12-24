@@ -9,6 +9,8 @@ public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.CocharacterClass.Bas
 public import TauCeti.Algebra.AlgebraicGroup.DeligneTorus.Cocharacter
 public import TauCeti.Geometry.Shimura.ShimuraData.ConjugacyClass
 
+set_option doc.verso true
+
 /-!
 # The cocharacter class of a Deligne torus conjugacy class
 
@@ -16,7 +18,7 @@ A real conjugacy class of homomorphisms from the Deligne torus determines a comp
 class of cocharacters. This is the class whose field of definition is the reflex field for
 a Shimura datum. The construction is natural under real group homomorphisms.
 
-See J. S. Milne, *Introduction to Shimura Varieties*, §12.
+See J. S. Milne, _Introduction to Shimura Varieties_, §12.
 -/
 
 public section
@@ -30,7 +32,7 @@ namespace ConjugacyClass
 
 variable {H K : CommHopfAlgCat ℝ}
 
-/-- The complex conjugacy class containing the cocharacter of each member of `X`. -/
+/-- The complex conjugacy class containing the cocharacter of each member of {lean}`X`. -/
 noncomputable def cocharacterClass (X : ConjugacyClass H) :
     CocharacterClass (baseChange (K := ℂ) H) :=
   Quotient.lift (fun h ↦ CocharacterClass.ofHom (DeligneTorus.cocharacter h)) (by
@@ -38,7 +40,7 @@ noncomputable def cocharacterClass (X : ConjugacyClass H) :
     obtain ⟨g, hg⟩ := MulAction.orbitRel_apply.mp hh'
     rw [← hg, DeligneTorus.cocharacter_smul, CocharacterClass.ofHom_innerConjugation]) X
 
-/-- The cocharacter attached to any member of `X` represents its cocharacter class. -/
+/-- The cocharacter attached to any member of {lean}`X` represents its cocharacter class. -/
 theorem cocharacterClass_eq_of_mem_orbit {X : ConjugacyClass H}
     {h : H ⟶ CommHopfAlgCat.of ℝ DeligneTorus.S} (hh : h ∈ X.orbit) :
     X.cocharacterClass = CocharacterClass.ofHom (DeligneTorus.cocharacter h) := by

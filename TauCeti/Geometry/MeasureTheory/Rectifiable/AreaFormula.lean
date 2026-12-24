@@ -12,28 +12,34 @@ import TauCeti.MeasureTheory.Function.LusinN.Hausdorff
 import TauCeti.MeasureTheory.Integral.FiberCardinality
 import TauCeti.Topology.Algebra.InfiniteSum.Extend
 
+set_option doc.verso true
+
 /-!
 # The tangential area formula on countably rectifiable sets
 
-Let `E ⊆ V` be a countably `k`-rectifiable, `μHE[k]`-null-measurable set with locally finite
-restricted measure `μHE[k].restrict E`, and let `g : V → W` be locally Lipschitz on `E`. The
-tangential area formula transports `k`-dimensional Euclidean Hausdorff measure along `g` via
-`tangentialJacobian k E g`: for every `μHE[k].restrict E`-a.e. measurable weight `w : V → ℝ≥0∞`,
-`∫⁻ x in E, ofReal (tangentialJacobian k E g x) * w x ∂μHE[k]` equals the `μHE[k]`-integral of
-the fiber sums `y ↦ ∑' x : ↥(E ∩ g ⁻¹' {y}), w x` (with `encard` multiplicity when `w = 1`, and
-real-valued `∫` and `ncard` versions under `IntegrableOn`).
+Let $`E \subseteq V` be a countably $`k`-rectifiable, $`\mu\mathrm{HE}[k]`-null-measurable set with
+locally finite restricted measure $`\mu\mathrm{HE}[k]` restricted to $`E`, and let $`g : V \to W` be
+locally Lipschitz on $`E`. The tangential area formula transports $`k`-dimensional Euclidean
+Hausdorff measure along $`g` via $`\operatorname{tangentialJacobian}(k, E, g)`: for every
+$`\mu\mathrm{HE}[k]` restricted to $`E`-a.e. measurable weight $`w : V \to \mathbb{R}\ge0\infty`,
+$`\int^{-}_{x \in E} \operatorname{ofReal}(\operatorname{tangentialJacobian}(k, E, g, x)) \cdot w(x) \, \partial\mu\mathrm{HE}[k]`
+equals the $`\mu\mathrm{HE}[k]`-integral of the fiber sums
+$`y \mapsto \sum'_{x \in E \cap g^{-1}(\{y\})} w(x)` (with {name}`Set.encard` multiplicity when
+$`w = 1`, and real-valued $`\int` and {name}`Set.ncard` versions under
+{name}`MeasureTheory.IntegrableOn`).
 
-Each Borel bi-Lipschitz patch reduces the integral to the Euclidean area formula with
-multiplicity (`MeasureTheory.Function.AreaFormula.Multiplicity`) via the tangential Jacobian
-chain rule from `Rectifiable.Rademacher`, and summing over a disjoint cover gives both the
-weighted multiplicity formula and the unweighted injective change-of-variables formula (without
-measurability on the target weight). In particular, if `tangentialFDeriv k E g` has rank `< k`
-almost everywhere on `E`, then `μHE[k] (g '' E) = 0`.
+Each Borel bi-Lipschitz patch reduces the integral to the Euclidean area formula with multiplicity
+({module}`TauCeti.MeasureTheory.Function.AreaFormula.Multiplicity`) via the tangential
+Jacobian chain rule from {module}`TauCeti.Geometry.MeasureTheory.Rectifiable.Rademacher`, and
+summing over a disjoint cover gives both the weighted multiplicity formula and the unweighted
+injective change-of-variables formula (without measurability on the target weight). In particular,
+if $`\operatorname{tangentialFDeriv}(k, E, g)` has rank $`< k` almost everywhere on $`E`, then
+$`\mu\mathrm{HE}[k](g(E)) = 0`.
 
 ## References
 
-* H. Federer, *Geometric Measure Theory*, 3.2.20 (area formula for rectifiable sets).
-* L. Simon, *Lectures on Geometric Measure Theory*, §12 (area formula).
+* H. Federer, _Geometric Measure Theory_, 3.2.20 (area formula for rectifiable sets).
+* L. Simon, _Lectures on Geometric Measure Theory_, §12 (area formula).
 -/
 
 public section
@@ -121,24 +127,24 @@ private lemma aemeasurable_and_lintegral_tsum_fiber {w : V → ℝ≥0∞}
   simp_rw [fun n => (hp n).2]; rw [← lintegral_tsum fun n => (hp n).1]
   exact (lintegral_congr fun y => (hunion y).symm).trans
     ((lintegral_congr_ae hcov_w).trans (lintegral_congr_ae hw_ae.symm))
-/-- Measurability of weighted fiber sums for `LocallyLipschitzOn`. -/
+/-- Measurability of weighted fiber sums for {name}`LocallyLipschitzOn`. -/
 theorem aemeasurable_tsum_fiber {w : V → ℝ≥0∞} (hw : AEMeasurable w (μHE[k].restrict E)) :
     AEMeasurable (fun y => ∑' x : ↥(E ∩ g ⁻¹' {y}), w x) μHE[k] :=
   (hg.aemeasurable_and_lintegral_tsum_fiber hE hEm hw).1
-/-- Weighted tangential area formula with multiplicity for `LocallyLipschitzOn`. -/
+/-- Weighted tangential area formula with multiplicity for {name}`LocallyLipschitzOn`. -/
 theorem lintegral_tangentialJacobian_mul_eq_lintegral_tsum {w : V → ℝ≥0∞}
     (hw : AEMeasurable w (μHE[k].restrict E)) :
     (∫⁻ x in E, ofReal (J x) * w x ∂μHE[k]) = ∫⁻ y, ∑' x : ↥(E ∩ g ⁻¹' {y}), w x ∂μHE[k] :=
   (hg.aemeasurable_and_lintegral_tsum_fiber hE hEm hw).2
-/-- Measurability of extended fiber cardinalities for `LocallyLipschitzOn`. -/
+/-- Measurability of extended fiber cardinalities for {name}`LocallyLipschitzOn`. -/
 theorem aemeasurable_encard_fiber : AEMeasurable (fun y => ((E ∩ g ⁻¹' {y}).encard : ℝ≥0∞)) μHE[k]
     := by simpa only [ENNReal.tsum_set_one] using
       hg.aemeasurable_tsum_fiber hE hEm (w := fun _ => 1) aemeasurable_const
-/-- Unweighted tangential area formula with multiplicity for `LocallyLipschitzOn`. -/
+/-- Unweighted tangential area formula with multiplicity for {name}`LocallyLipschitzOn`. -/
 theorem lintegral_tangentialJacobian_eq_lintegral_encard : (∫⁻ x in E, ofReal (J x) ∂μHE[k]) = ∫⁻ y,
     ((E ∩ g ⁻¹' {y}).encard : ℝ≥0∞) ∂μHE[k] := by simpa only [mul_one, ENNReal.tsum_set_one] using
   hg.lintegral_tangentialJacobian_mul_eq_lintegral_tsum hE hEm (w := fun _ => 1) aemeasurable_const
-/-- Weighted injective tangential area formula for `LocallyLipschitzOn`. -/
+/-- Weighted injective tangential area formula for {name}`LocallyLipschitzOn`. -/
 theorem lintegral_image_eq_lintegral_tangentialJacobian_mul (hinj : InjOn g E) (w : W → ℝ≥0∞) : (∫⁻
     y in g '' E, w y ∂μHE[k]) = ∫⁻ x in E, ofReal (J x) * w (g x) ∂μHE[k] := by
   obtain ⟨B, f, gExt, _, _, _, hBm, hTm, hbi, hgExt, hdisj, hsubE, hcover_ae⟩ :=
@@ -162,11 +168,12 @@ theorem lintegral_image_eq_lintegral_tangentialJacobian_mul (hinj : InjOn g E) (
     n).1).lintegral_image_eq_lintegral_normDet_fderiv_mul (hBm n) (hinj_gf n) w : _ = ∫⁻ u in B n,
     ofReal (fderiv ℝ (gExt n ∘ f n) u).normDet * w (gExt n (f n u))).trans (setLIntegral_congr_fun
     (hBm n) fun u huB => by simp only [(hgExt n).2 (mem_image_of_mem (f n) huB)])
-/-- Injective tangential area formula for `LocallyLipschitzOn`. -/
+/-- Injective tangential area formula for {name}`LocallyLipschitzOn`. -/
 theorem lintegral_tangentialJacobian_eq_euclideanHausdorffMeasure_image (hinj : InjOn g E) : (∫⁻ x
     in E, ofReal (J x) ∂μHE[k]) = μHE[k] (g '' E) := by
   simpa using (hg.lintegral_image_eq_lintegral_tangentialJacobian_mul hE hEm hinj 1).symm
-/-- Null-image theorem when `tangentialJacobian` vanishes `μHE[k]`-a.e. on `E`. -/
+/-- Null-image theorem when {name}`tangentialJacobian` vanishes $`\mu\mathrm{HE}[k]`-a.e. on
+{lean}`E`. -/
 theorem euclideanHausdorffMeasure_image_eq_zero_of_tangentialJacobian_ae_zero (hzero : ∀ᵐ x
     ∂μHE[k], x ∈ E → J x = 0) : μHE[k] (g '' E) = 0 := by
   refine measure_mono_null ?_
@@ -176,12 +183,13 @@ theorem euclideanHausdorffMeasure_image_eq_zero_of_tangentialJacobian_ae_zero (h
   rw [← hg.lintegral_tangentialJacobian_eq_lintegral_encard hE hEm]
   exact (lintegral_congr_ae ((ae_restrict_iff'₀ hEm).mpr <|
     hzero.mono fun _ hx hxE => by simp [hx hxE])).trans lintegral_zero
-/-- Rank-deficient tangential derivatives have `μHE[k]`-null images (`LocallyLipschitzOn`). -/
+/-- Rank-deficient tangential derivatives have $`\mu\mathrm{HE}[k]`-null images
+({name}`LocallyLipschitzOn`). -/
 theorem euclideanHausdorffMeasure_image_eq_zero_of_finrank_range_tangentialFDeriv_lt (hrank : ∀ᵐ x
     ∂μHE[k], x ∈ E → finrank ℝ (LinearMap.range (D x).toLinearMap) < k) : μHE[k] (g '' E) = 0 :=
   hg.euclideanHausdorffMeasure_image_eq_zero_of_tangentialJacobian_ae_zero hE hEm
     (hrank.mono fun _ hlt hxE => tangentialJacobian_eq_zero_of_finrank_range_lt (hlt hxE))
-/-- Finiteness of the `μHE[k]` integral of extended weighted fiber sums. -/
+/-- Finiteness of the $`\mu\mathrm{HE}[k]` integral of extended weighted fiber sums. -/
 theorem lintegral_tsum_fiber_ne_top {w : V → ℝ≥0} (hw : AEMeasurable w (μHE[k].restrict E)) (hint :
     IntegrableOn (fun x => J x * (w x : ℝ)) E μHE[k]) :
     (∫⁻ y, ∑' x : ↥(E ∩ g ⁻¹' {y}), (w x : ℝ≥0∞) ∂μHE[k]) ≠ ∞ := by
@@ -195,7 +203,7 @@ theorem ae_summable_fiber {w : V → ℝ≥0} (hw : AEMeasurable w (μHE[k].rest
   (ae_lt_top' (hg.aemeasurable_tsum_fiber hE hEm hw.coe_nnreal_ennreal)
     (hg.lintegral_tsum_fiber_ne_top hE hEm hw hint)).mono fun _ hy =>
     ENNReal.tsum_coe_ne_top_iff_summable_coe.mp hy.ne
-/-- Integrability of the real weighted fiber sum on `W`. -/
+/-- Integrability of the real weighted fiber sum on {lean}`W`. -/
 theorem integrable_tsum_fiber {w : V → ℝ≥0} (hw : AEMeasurable w (μHE[k].restrict E)) (hint :
     IntegrableOn (fun x => J x * (w x : ℝ)) E μHE[k]) :
     Integrable (fun y => ∑' x : ↥(E ∩ g ⁻¹' {y}), (w x : ℝ)) μHE[k] :=
@@ -205,7 +213,7 @@ theorem integrable_tsum_fiber {w : V → ℝ≥0} (hw : AEMeasurable w (μHE[k].
       simpa only [ENNReal.coe_toReal] using
         ENNReal.tsum_toReal_eq (f := fun x : ↥(E ∩ g ⁻¹' {y}) => (w x : ℝ≥0∞))
           fun _ => ENNReal.coe_ne_top
-/-- Real weighted tangential area formula with multiplicity for `LocallyLipschitzOn`. -/
+/-- Real weighted tangential area formula with multiplicity for {name}`LocallyLipschitzOn`. -/
 theorem integral_tangentialJacobian_mul_eq_integral_tsum {w : V → ℝ≥0}
     (hw : AEMeasurable w (μHE[k].restrict E)) (hint : IntegrableOn (fun x => J x * (w x : ℝ)) E
     μHE[k]) :
@@ -223,16 +231,18 @@ theorem integral_tangentialJacobian_mul_eq_integral_tsum {w : V → ℝ≥0}
     simpa only [ENNReal.coe_toReal] using
       ENNReal.tsum_toReal_eq (f := fun x : ↥(E ∩ g ⁻¹' {y}) => (w x : ℝ≥0∞))
         fun _ => ENNReal.coe_ne_top
-/-- Almost-everywhere finiteness of fibers when `tangentialJacobian` is integrable on `E`. -/
+/-- Almost-everywhere finiteness of fibers when {name}`tangentialJacobian` is integrable on
+{lean}`E`. -/
 theorem ae_finite_fiber (hint : IntegrableOn (J) E μHE[k]) : ∀ᵐ y ∂μHE[k], (E ∩ g ⁻¹' {y}).Finite :=
   (hg.ae_summable_fiber hE hEm (w := fun _ => 1) aemeasurable_const (by simpa using hint)).mono
     fun _ hy => Set.finite_coe_iff.mp (Finite.of_summable_const zero_lt_one hy)
-/-- Integrability of `ncard` of fibers when `tangentialJacobian` is integrable on `E`. -/
+/-- Integrability of {name}`ncard` of fibers when {name}`tangentialJacobian` is integrable on
+{lean}`E`. -/
 theorem integrable_ncard_fiber (hint : IntegrableOn (J) E μHE[k]) : Integrable (fun y => ((E ∩ g ⁻¹'
     {y}).ncard : ℝ)) μHE[k] := (hg.integrable_tsum_fiber hE hEm (w := fun _ => 1) aemeasurable_const
     (by simpa using hint)).congr ((hg.ae_finite_fiber hE hEm hint).mono fun y hy => by
       let _ : Finite ↥(E ∩ g ⁻¹' {y}) := Set.finite_coe_iff.mpr hy; simp)
-/-- Real unweighted tangential area formula for `LocallyLipschitzOn`. -/
+/-- Real unweighted tangential area formula for {name}`LocallyLipschitzOn`. -/
 theorem integral_tangentialJacobian_eq_integral_ncard (hint : IntegrableOn (J) E μHE[k]) : (∫ x in
     E, J x ∂μHE[k]) = ∫ y, ((E ∩ g ⁻¹' {y}).ncard : ℝ) ∂μHE[k] := by
   refine (?_ : _ = ∫ y, ∑' _ : ↥(E ∩ g ⁻¹' {y}), (1 : ℝ) ∂μHE[k]).trans (integral_congr_ae <|

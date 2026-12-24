@@ -10,6 +10,9 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvatu
 import TauCeti.Algebra.BigOperators.Finset.WeightedCauchySchwarz
 import TauCeti.Algebra.Order.BigOperators.Ring.Finset
 import TauCeti.Algebra.QuadraticDiscriminant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounds for Hamilton's Harnack quadratic
@@ -21,7 +24,7 @@ which can be absorbed by positive quadratic penalties in a barrier argument.
 
 ## References
 
-* B. Chow et al., *The Ricci Flow: Techniques and Applications, Part II*, §15.4.5.
+* B. Chow et al., _The Ricci Flow: Techniques and Applications, Part II_, §15.4.5.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/
@@ -34,7 +37,7 @@ open scoped ContDiff Manifold RealInnerProductSpace
 namespace TauCeti
 
 /-- The coefficient controlling the vector and mixed terms of Hamilton's quadratic
-in dimension `n` under a common curvature and derivative bound `K`. -/
+in dimension {lean}`n` under a common curvature and derivative bound {lean}`K`. -/
 def harnackAbsorptionConst (n : ℕ) (K : ℝ) : ℝ :=
   (3 * K / 2 + 3 * (n : ℝ) ^ 2 * K ^ 2) * n + 4 * K * n * √(n : ℝ)
 
@@ -69,10 +72,11 @@ local notation "A" => cov.ricciEndomorphism g
 variable {cov}
 
 /-- Under a nonnegative curvature operator and nonnegative elapsed time, pointwise bounds at
-`x` on curvature and on the orthonormal-basis evaluations of the first Ricci derivative, the
+{lean}`x` on curvature and on the orthonormal-basis evaluations of the first Ricci derivative, the
 raised-Ricci rough Laplacian and the scalar Hessian bound the Harnack quadratic from below by
-`-C ‖W‖² - C ‖U‖ ‖W‖`, where the norms are Euclidean and `C = harnackAbsorptionConst n K`
-for the frame size `n`. The lower bound is independent of the inverse elapsed time. -/
+$`-C \|W\|^2 - C \|U\| \|W\|`, where the norms are Euclidean and
+{forward_lean (ns := TauCeti)}`C = harnackAbsorptionConst n K` for the frame size $`n`. The lower
+bound is independent of the inverse elapsed time. -/
 theorem IsMetricCompatible.le_harnackMatrix_quadratic
     (hcov : CovariantDerivative.IsMetricCompatible (V := fun y : M ↦ TangentSpace I y) cov)
     {τ : ℝ} (hτ : 0 ≤ τ) (x : M)
@@ -141,10 +145,11 @@ theorem IsMetricCompatible.le_harnackMatrix_quadratic
   nlinarith only [hBlower, hPlower, hMextra, hPextra, hRicTime, hR]
 
 /-- Under a nonnegative curvature operator, nonnegative elapsed time and the pointwise coefficient
-bound `K`, the penalized Harnack quadratic is strictly positive for nonzero test coefficients.
-The penalty `δ` on the full ordered-pair sum of squares, including its symmetric part,
-is positive and the vector penalty `α` exceeds
-`harnackAbsorptionConst n K + harnackAbsorptionConst n K ^ 2 / (4 * δ)`. -/
+bound {lean}`K`, the penalized Harnack quadratic is strictly positive for nonzero test coefficients.
+The penalty {lean}`δ` on the full ordered-pair sum of squares, including its symmetric part, is
+positive and the vector penalty {lean}`α` exceeds
+{forward_lean (ns := TauCeti)}`harnackAbsorptionConst n K + harnackAbsorptionConst n K ^ 2 / (4 * δ)`.
+-/
 theorem IsMetricCompatible.harnackMatrix_quadratic_add_mul_sum_sq_add_mul_sum_sq_pos
     (hcov : CovariantDerivative.IsMetricCompatible (V := fun y : M ↦ TangentSpace I y) cov)
     {τ : ℝ} (hτ : 0 ≤ τ) (x : M)

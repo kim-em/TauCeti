@@ -9,29 +9,33 @@ public import Mathlib.Geometry.Manifold.VectorField.LieBracket
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.VectorField.LieBracket
 import TauCeti.Geometry.Manifold.VectorField.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lie brackets of related vector fields
 
-Let `f : N → M` be a map of manifolds. A vector field `V` on `N` and a vector field `V'` on `M` are
-*`f`-related* when `df_z (V z) = V' (f z)` for every `z`. The Lie bracket is natural for this
-relation: if `V, V'` and `W, W'` are `f`-related, then so are `[V, W]` and `[V', W']`. This file
-proves the pointwise form of this statement, with the relations only assumed near the point.
+Let $`f : N \to M` be a map of manifolds. A vector field $`V` on $`N` and a vector field $`V'` on
+$`M` are _$`f`-related_ when $`df_z(V(z)) = V'(f(z))` for every $`z`. The Lie bracket is natural for
+this relation: if $`V, V'` and $`W, W'` are $`f`-related, then so are $`[V, W]` and $`[V', W']`.
+This file proves the pointwise form of this statement, with the relations only assumed near the
+point.
 
-Unlike Mathlib's `VectorField.mpullback_mlieBracket`, no invertibility of the derivative of `f` is
-assumed, so the statement applies to maps that are neither immersions nor submersions. The basic
-example is the orbit map `g ↦ g • x` of a Lie group action, which relates the right-invariant
-vector fields of the group to the fundamental vector fields of the action.
+Unlike Mathlib's {name}`VectorField.mpullback_mlieBracket`, no invertibility of the derivative of
+$`f` is assumed, so the statement applies to maps that are neither immersions nor submersions. The
+basic example is the orbit map $`g \mapsto g \cdot x` of a Lie group action, which relates the
+right-invariant vector fields of the group to the fundamental vector fields of the action.
 
 ## Main results
 
-* `TauCeti.mfderiv_mlieBracket_of_eventually_related`: if `V, V'` and `W, W'` are `f`-related near
-  `y`, then `df_y ([V, W] y) = [V', W'] (f y)`.
+* {forward}`TauCeti.mfderiv_mlieBracket_of_eventually_related`: if $`V, V'` and $`W, W'` are
+  $`f`-related near $`y`, then $`df_y ([V, W] y) = [V', W'] (f y)`.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, second edition, Graduate Texts in Mathematics
-  218, Springer, 2013, Chapter 8 (naturality of the Lie bracket for `F`-related vector fields).
+* John M. Lee, _Introduction to Smooth Manifolds_, second edition, Graduate Texts in Mathematics
+  218, Springer, 2013, Chapter 8 (naturality of the Lie bracket for $`F`-related vector fields).
 -/
 
 public section
@@ -51,10 +55,10 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {n : ℕ∞ω}
 
 namespace TauCeti
 
-/-- **Naturality of the Lie bracket.** Let `f : N → M` be `C²` at `y`, and let the differentiable
-vector fields `V, W` on `N` be `f`-related near `y` to the vector fields `V', W'` on `M`, which are
-differentiable at `f y`: `df_z (V z) = V' (f z)` and `df_z (W z) = W' (f z)` for `z` near `y`. Then
-`df_y ([V, W] y) = [V', W'] (f y)`. -/
+/-- *Naturality of the Lie bracket.* Let $`f : N \to M` be $`C^2` at {lean}`y`, and let the
+differentiable vector fields $`V, W` on {lean}`N` be {lean}`f`-related near {lean}`y` to the vector
+fields $`V', W'` on {lean}`M`, which are differentiable at {lean}`f y`: $`df_z(V(z)) = V'(f(z))` and
+$`df_z(W(z)) = W'(f(z))` for $`z` near {lean}`y`. Then $`df_y ([V, W] y) = [V', W'] (f y)`. -/
 theorem mfderiv_mlieBracket_of_eventually_related {f : N → M} {V W : Π y : N, TangentSpace J y}
     {V' W' : Π x : M, TangentSpace I x} {y : N}
     (hf : CMDiffAt n f y) (hn : minSmoothness 𝕜 2 ≤ n)

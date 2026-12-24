@@ -10,6 +10,8 @@ public import TauCeti.Geometry.Manifold.VectorField.Regularity
 import TauCeti.Geometry.Manifold.Exhaustion
 import Mathlib.Geometry.Manifold.Algebra.Structures
 
+set_option doc.verso true
+
 /-!
 # Slowing vector fields along an exhaustion
 
@@ -25,9 +27,9 @@ does not assert existence of integral curves at boundary points.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Chapters 8–9, for rescaling vector
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Chapters 8–9, for rescaling vector
   fields and inward-pointing flows. The rescaling here uses the explicit positive factor
-  `2 * ε / (1 + df(X)^2)` and applies to arbitrary models with corners.
+  $`2 \cdot \varepsilon / (1 + df(X)^2)` and applies to arbitrary models with corners.
 -/
 
 public section
@@ -40,8 +42,8 @@ namespace TauCeti
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
 
-/-- A `C^m` vector field admits a strictly positive `C^m` multiplier that bounds its speed
-along any prescribed `C^n` real function when `m + 1 ≤ n`. No compactness or boundarylessness
+/-- A $`C^m` vector field admits a strictly positive $`C^m` multiplier that bounds its speed
+along any prescribed $`C^n` real function when $`m + 1 \le n`. No compactness or boundarylessness
 is needed. -/
 theorem _root_.ContMDiff.exists_pos_contMDiffMap_abs_mvfderiv_smul_le [IsManifold I 1 M]
     {n m : ℕ∞ω} {f : M → ℝ}
@@ -69,7 +71,7 @@ theorem _root_.ContMDiff.exists_pos_contMDiffMap_abs_mvfderiv_smul_le [IsManifol
 
 /-- There are a nonnegative smooth proper exhaustion and a smooth strictly inward field whose
 exhaustion speed is uniformly bounded by a prescribed positive constant. In particular, the
-bound may be chosen to be `1 / 2`. -/
+bound may be chosen to be $`1 / 2`. -/
 theorem exists_isProperMap_mem_strictInwardTangentCone_abs_mvfderiv_le [IsManifold I ∞ M]
     [FiniteDimensional ℝ E] [T2Space M]
     [SigmaCompactSpace M] {ε : ℝ} (hε : 0 < ε) :

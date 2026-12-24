@@ -12,20 +12,23 @@ import TauCeti.Analysis.InnerProductSpace.ExteriorPower.NormDet
 import TauCeti.LinearAlgebra.Basis.Basic
 import TauCeti.MeasureTheory.Function.SpecialFunctions.FrameSign
 import TauCeti.MeasureTheory.Function.SpecialFunctions.GramSchmidt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Signed pullbacks of orthonormal tangent frames
 
-On a measurable parameter domain, comparison of an orthonormal tangent frame with the derivative
-of a parametrization produces a measurable signed integer multiplicity preserving absolute value.
-The resulting identity for alternating forms includes the Jacobian factor and holds simultaneously
-for all forms at almost every parameter
-(`TauCeti.exists_integer_multiplicity_pullback_of_tangent_frame`). It supplies the orientation
-comparison used in signed chart integrals for integer-rectifiable currents.
+On a measurable parameter domain, comparison of an orthonormal tangent frame with the derivative of
+a parametrization produces a measurable signed integer multiplicity preserving absolute value. The
+resulting identity for alternating forms includes the Jacobian factor and holds simultaneously for
+all forms at almost every parameter
+({forward}`TauCeti.exists_integer_multiplicity_pullback_of_tangent_frame`). It supplies the
+orientation comparison used in signed chart integrals for integer-rectifiable currents.
 
 ## References
 
-* H. Federer, *Geometric Measure Theory*, §§3.2.19, 4.1.28.
+* H. Federer, _Geometric Measure Theory_, §§3.2.19, 4.1.28.
 -/
 
 public noncomputable section
@@ -40,11 +43,11 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
 
 local notation "D" => EuclideanSpace ℝ (Fin k)
 
-/-- On a measurable parameter domain, the Jacobian times the multiplicity-weighted evaluation on
-an orthonormal tangent frame equals a measurable integer multiplicity `m` times evaluation on the
-derivative of the parametrization, with `|m| = |θ ∘ f|`. The tangent-cone hypothesis requires
-density zero outside cones about the span of the frame wherever the multiplicity is nonzero.
-The identity holds simultaneously for all alternating forms at almost every parameter. -/
+/-- On a measurable parameter domain, the Jacobian times the multiplicity-weighted evaluation on an
+orthonormal tangent frame equals a measurable integer multiplicity $`m` times evaluation on the
+derivative of the parametrization, with $`|m| = |\theta \circ f|`. The tangent-cone hypothesis
+requires density zero outside cones about the span of the frame wherever the multiplicity is
+nonzero. The identity holds simultaneously for all alternating forms at almost every parameter. -/
 theorem exists_integer_multiplicity_pullback_of_tangent_frame
     {θ : V → ℤ} {τ : V → Fin k → V} {B : Set D} {f : D → V}
     (hθ : Measurable (θ ∘ f)) (hτ : Measurable (τ ∘ f)) (hB : MeasurableSet B)

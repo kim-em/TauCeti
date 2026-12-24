@@ -10,6 +10,8 @@ public import TauCeti.Geometry.ScatteringDiagram.Path.Crossing.Word
 import TauCeti.Geometry.ScatteringDiagram.Path.PolyhedralComplex
 import TauCeti.Geometry.ScatteringDiagram.Path.Crossing.Perturbation
 
+set_option doc.verso true
+
 /-!
 # Path products of KS complexes
 
@@ -24,11 +26,15 @@ Both path products and transport commute with cutoff changes.
 The transport is the group-valued path product in T. Bridgeland, *Scattering diagrams, Hall
 algebras and stability conditions*, Definition 2.2,
 [arXiv:1603.00416v4](https://arxiv.org/abs/1603.00416v4).
-Adapted from `Mei/Geometry/ScatteringDiagram/KS/Basic.lean` and
-`Mei/Geometry/ScatteringDiagram/Finite.lean` in
+Adapted from [Mei/Geometry/ScatteringDiagram/KS/Basic.lean][Basic] and
+[Mei/Geometry/ScatteringDiagram/Finite.lean][Finite] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0).
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0).
 Original copyright (c) 2026 Mei contributors. Original author: Codex.
+
+[Basic]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/ScatteringDiagram/KS/Basic.lean
+[Finite]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/ScatteringDiagram/Finite.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section
@@ -64,7 +70,7 @@ def negDegreePoint : WallComplement (fun P : C.walls => (P : Set V)) :=
 @[simp]
 theorem negDegreePoint_val : D.negDegreePoint.val = -s.degreePoint d := (rfl)
 
-/-- The product obtained by evaluating a path's signed crossing word in the order-`k`
+/-- The product obtained by evaluating a path's signed crossing word in the order-{lean}`k`
 BCH group. The first crossing contributes the rightmost factor. -/
 def pathProduct (p : AdmissiblePLPath x y) : BCHGroup (d.truncatedLie ℒ k) :=
   FreeGroup.lift D.label (p.crossingWord fun P => s.normal (D.degree P))

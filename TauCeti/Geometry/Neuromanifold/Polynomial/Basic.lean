@@ -10,48 +10,59 @@ public import TauCeti.Algebra.MvPolynomial.Sum
 public import TauCeti.RingTheory.MvPolynomial.DegreePadding
 import TauCeti.RingTheory.MvPolynomial.Homogeneous.Basic
 import TauCeti.RingTheory.MvPolynomial.LineRestriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomial realization maps and input coefficients
 
 A tuple of polynomials in parameter and input variables supplies a realization map
-`polynomialRealization P`. Taking the variable types to be `Fin p` and `Fin n` gives
+{forward (full := TauCeti.Neuromanifold.polynomialRealization)}`polynomialRealization` of $`P`.
+Taking the variable types to be {forward_lean}`Fin p` and {forward_lean}`Fin n` gives
 finite-dimensional polynomial models without prescribing a neural architecture.
 
-`inputPolynomial P j` collects the input variables of output `j`, with coefficients
-that are polynomials in the parameters. Its fixed finite support gives a reconstruction
-formula for every parameter, including specializations at which coefficients vanish.
-For finitely many outputs, `polynomialInputDegree P` is a uniform input-degree bound,
-independent of the parameters. `polynomialCoefficientMap P` therefore takes values in
-a product of bounded-degree polynomial submodules, ready for finite coefficient coordinates.
-Zero outputs and constant polynomials are included; the degree bound need not be minimal.
+{forward (full := TauCeti.Neuromanifold.inputPolynomial)}`inputPolynomial` of $`P` and $`j` collects
+the input variables of output $`j`, with coefficients that are polynomials in the parameters. Its
+fixed finite support gives a reconstruction formula for every parameter, including specializations
+at which coefficients vanish. For finitely many outputs,
+{forward (full := TauCeti.Neuromanifold.polynomialInputDegree)}`polynomialInputDegree` of $`P` is a
+uniform input-degree bound, independent of the parameters.
+{forward (full := TauCeti.Neuromanifold.polynomialCoefficientMap)}`polynomialCoefficientMap` of $`P`
+therefore takes values in a product of bounded-degree polynomial submodules, ready for finite
+coefficient coordinates. Zero outputs and constant polynomials are included; the degree bound need
+not be minimal.
 
 A tuple of bounded-degree polynomials has finite coordinates:
-`MvPolynomial.boundedCoefficientEquiv` identifies it with functions on the pairs of an output and
-an exponent of degree at most `d`, by taking monomial coefficients. Its evaluation
-`MvPolynomial.tupleEvaluation J (restrictTotalDegree X K d)` is a linear map to vector-valued
-functions on inputs, injective over an infinite integral domain, and
-`tupleEvaluation_comp_polynomialCoefficientMap` recovers the realization map from the
-coefficient presentation. Composing with the coordinates gives
-`polynomialCoefficientCoordinates P`, whose coordinates are polynomial in the parameters.
-Raising the degree bound zero-pads these coordinates, and the padded coordinates are given by the
-same coefficient formula, so the coordinates for different bounds correspond under zero-padding.
-`tupleEvaluation_padding_polynomialCoefficientCoordinates` shows that evaluating the padded
-coordinates still recovers exactly the same realization.
-Over an infinite integral domain, two parameters realize the same function exactly when they
-give the same specialized coefficients (`polynomialRealization_eq_iff`).
-In the same way, an output's collected input polynomial is homogeneous of degree `n` exactly when
-every realized function scales that output by `c ^ n` when the input is scaled by `c`
-(`isHomogeneous_inputPolynomial_iff`); the scaling law holds over any commutative semiring
-(`polynomialRealization_smul_of_isHomogeneous`).
+{name}`MvPolynomial.boundedCoefficientEquiv` identifies it with functions on the pairs of an output
+and an exponent of degree at most $`d`, by taking monomial coefficients. Its evaluation
+{name}`MvPolynomial.tupleEvaluation` over $`J` applied to {name}`MvPolynomial.restrictTotalDegree`
+of $`X`, $`K` and $`d` is a linear map to vector-valued functions on inputs, injective over an
+infinite integral domain, and
+{forward (full := TauCeti.Neuromanifold.tupleEvaluation_comp_polynomialCoefficientMap)}`tupleEvaluation_comp_polynomialCoefficientMap`
+recovers the realization map from the coefficient presentation. Composing with the coordinates gives
+{forward (full := TauCeti.Neuromanifold.polynomialCoefficientCoordinates)}`polynomialCoefficientCoordinates`
+of $`P`, whose coordinates are polynomial in the parameters. Raising the degree bound zero-pads
+these coordinates, and the padded coordinates are given by the same coefficient formula, so the
+coordinates for different bounds correspond under zero-padding.
+{forward (full := TauCeti.Neuromanifold.tupleEvaluation_padding_polynomialCoefficientCoordinates)}`tupleEvaluation_padding_polynomialCoefficientCoordinates`
+shows that evaluating the padded coordinates still recovers exactly the same realization. Over an
+infinite integral domain, two parameters realize the same function exactly when they give the same
+specialized coefficients
+({forward (full := TauCeti.Neuromanifold.polynomialRealization_eq_iff)}`polynomialRealization_eq_iff`).
+In the same way, an output's collected input polynomial is homogeneous of degree $`n` exactly when
+every realized function scales that output by $`c^n` when the input is scaled by $`c`
+({forward (full := TauCeti.Neuromanifold.isHomogeneous_inputPolynomial_iff)}`isHomogeneous_inputPolynomial_iff`);
+the scaling law holds over any commutative semiring
+({forward (full := TauCeti.Neuromanifold.polynomialRealization_smul_of_isHomogeneous)}`polynomialRealization_smul_of_isHomogeneous`).
 
 The jointly polynomial setting and the coefficient/function viewpoint follow
 Marchetti–Shahverdi–Mereta–Trager–Kohn,
-*Algebra Unveils Deep Learning — An Invitation to Neuroalgebraic Geometry*,
+_Algebra Unveils Deep Learning — An Invitation to Neuroalgebraic Geometry_,
 [arXiv:2501.18915v2](https://arxiv.org/abs/2501.18915v2), §3.1.
-The extraction uses Mathlib's `MvPolynomial.sumAlgEquiv` and coefficient mapping;
-the bounded spaces are Mathlib's `MvPolynomial.restrictTotalDegree`, with coordinates given by
-its monomial basis, and faithfulness of evaluation is Mathlib's `MvPolynomial.funext`.
+The extraction uses Mathlib's {name}`MvPolynomial.sumAlgEquiv` and coefficient mapping;
+the bounded spaces are Mathlib's {name}`MvPolynomial.restrictTotalDegree`, with coordinates given by
+its monomial basis, and faithfulness of evaluation is Mathlib's {name}`MvPolynomial.funext`.
 -/
 
 public section
@@ -208,7 +219,7 @@ theorem tupleEvaluation_comp_polynomialCoefficientMap [Fintype J]
 variable [Fintype J] [Finite X]
 
 /-- The polynomial coefficient presentation in finite coordinates, indexed by an output and
-an input exponent of degree at most `polynomialInputDegree P`. -/
+an input exponent of degree at most {lean}`polynomialInputDegree P`. -/
 def polynomialCoefficientCoordinates (P : J → MvPolynomial (W ⊕ X) K) (w : W → K) :
     J × {s : X →₀ ℕ // s.degree ≤ polynomialInputDegree P} → K :=
   boundedCoefficientEquiv X K J _ (polynomialCoefficientMap P w)
@@ -241,10 +252,10 @@ theorem tupleEvaluation_padding_polynomialCoefficientCoordinates
   rw [tupleEvaluation_padding, polynomialCoefficientCoordinates, LinearEquiv.symm_apply_apply]
   exact congrFun (tupleEvaluation_comp_polynomialCoefficientMap P) w
 
-/-- Raising the degree bound to any `d ≥ polynomialInputDegree P` zero-pads the finite coefficient
-coordinates, and the padded coordinates are given by the same formula: each is the evaluation at
-the parameters of the corresponding input coefficient. The padding is thus independent of the
-parameters, and the coefficients it introduces vanish identically. -/
+/-- Raising the degree bound to any {lean}`d ≥ polynomialInputDegree P` zero-pads the finite
+coefficient coordinates, and the padded coordinates are given by the same formula: each is the
+evaluation at the parameters of the corresponding input coefficient. The padding is thus independent
+of the parameters, and the coefficients it introduces vanish identically. -/
 theorem extendByZero_polynomialCoefficientCoordinates_apply (P : J → MvPolynomial (W ⊕ X) K)
     {d : ℕ} (h : polynomialInputDegree P ≤ d) (w : W → K)
     (i : J × {s : X →₀ ℕ // s.degree ≤ d}) :
@@ -276,8 +287,8 @@ end Fibres
 
 section Homogeneity
 
-/-- If an output's collected input polynomial is homogeneous of degree `n`, then scaling the
-input by `c` scales that output by `c ^ n`, for every parameter. -/
+/-- If an output's collected input polynomial is homogeneous of degree {lean}`n`, then scaling the
+input by {lean}`c` scales that output by $`c^n`, for every parameter. -/
 theorem polynomialRealization_smul_of_isHomogeneous {P : J → MvPolynomial (W ⊕ X) K} {j : J}
     {n : ℕ} (h : (inputPolynomial P j).IsHomogeneous n) (w : W → K) (c : K) (x : X → K) :
     polynomialRealization P w (c • x) j = c ^ n • polynomialRealization P w x j := by
@@ -286,8 +297,9 @@ theorem polynomialRealization_smul_of_isHomogeneous {P : J → MvPolynomial (W �
 
 variable {R : Type*} [CommRing R] [IsDomain R] [Infinite R]
 
-/-- Over an infinite domain, an output's collected input polynomial is homogeneous of degree `n`
-exactly when, for every parameter, scaling the input by `c` scales that output by `c ^ n`. -/
+/-- Over an infinite domain, an output's collected input polynomial is homogeneous of degree
+{lean}`n` exactly when, for every parameter, scaling the input by $`c` scales that output by $`c^n`.
+-/
 theorem isHomogeneous_inputPolynomial_iff {P : J → MvPolynomial (W ⊕ X) R} {j : J} {n : ℕ} :
     (inputPolynomial P j).IsHomogeneous n ↔
       ∀ (w : W → R) (c : R) (x : X → R),

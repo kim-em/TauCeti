@@ -8,66 +8,72 @@ module
 public import TauCeti.Dynamics.Flow.ExitTime.CupLength
 public import TauCeti.Geometry.Symplectic.Annulus.Block.ClosingBlock
 public import TauCeti.Geometry.Symplectic.Annulus.Block.QuotientFlow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Two critical points of the cyclic action in the block of a chain of twist maps
 
-Let `F_0, …, F_(n-1)` be maps of the strip `ℝ × [0, 1]` whose first components commute with the deck
-translation and are strictly increasing in the position, strictly increasing in the momentum for the
-positive factors `k ∈ P` and strictly decreasing for the negative ones, whose chain displaces the
-lower boundary line to the left and the upper one to the right. Let `S_k` generate `F_k` in the
-convention `y = -∂₁ S_k(x, X)`, `Y = ∂₂ S_k(x, X)` (`TauCeti.IsStripGenerating`), and let
-`W(q) = Σ_k S_k(q_k, q_(k+1))` be their cyclic action, descended to the quotient of the
-configuration space `ℤ/n → ℝ` by the diagonal integers (`TauCeti.quotientCyclicAction`). The block
-`K` of configurations whose every edge lies in the band of its factor
-(`TauCeti.quotientCyclicBlock`) is compact.
+Let $`F_0, \ldots, F_{n-1}` be maps of the strip $`\mathbb{R} \times [0, 1]` whose first components
+commute with the deck translation and are strictly increasing in the position, strictly increasing
+in the momentum for the positive factors $`k \in P` and strictly decreasing for the negative ones,
+whose chain displaces the lower boundary line to the left and the upper one to the right. Let $`S_k`
+generate $`F_k` in the convention $`y = -\partial_1 S_k(x, X)`, $`Y = \partial_2 S_k(x, X)`
+({name}`TauCeti.IsStripGenerating`), and let $`W(q) = \Sigma_k S_k(q_k, q_{k+1})` be their cyclic
+action, descended to the quotient of the configuration space $`\mathbb{Z}/n \to \mathbb{R}` by the
+diagonal integers ({name}`TauCeti.quotientCyclicAction`). The block $`K` of configurations whose
+every edge lies in the band of its factor ({name}`TauCeti.quotientCyclicBlock`) is compact.
 
-This file proves the count of the generating-function proof of the Poincaré–Birkhoff theorem:
-**`W` has at least two critical points in `K`**
-(`TauCeti.two_le_encard_setOf_mem_quotientCyclicBlock_and_mvfderiv_eq_zero`). Consequently the
-chain has two periodic orbits whose initial points are distinct points of the annulus
-`(ℝ / ℤ) × [0, 1]` (`TauCeti.exists_periodic_prodMap_coe_ne_of_stripClosingDefect`), that is, two
-fixed points of the composite `F_(n-1) ∘ ⋯ ∘ F_0` which are not deck translates of each other.
+This file proves the count of the generating-function proof of the Poincaré–Birkhoff theorem: *$`W`
+has at least two critical points in $`K`*
+({forward}`TauCeti.two_le_encard_setOf_mem_quotientCyclicBlock_and_mvfderiv_eq_zero`). Consequently
+the chain has two periodic orbits whose initial points are distinct points of the annulus
+$`(\mathbb{R} / \mathbb{Z}) \times [0, 1]`
+({forward}`TauCeti.exists_periodic_prodMap_coe_ne_of_stripClosingDefect`), that is, two fixed points
+of the composite $`F_{n-1} \circ \cdots \circ F_0` which are not deck translates of each other.
 
 The proof applies the Conley–Zehnder count of rest points
-(`Flow.two_le_encard_setOf_mem_and_forall_apply_eq_of_angleClass_ne_zero`) to the cut-off negative
-gradient flow `ϕ` of `W` on the diagonal quotient
-(`TauCeti.exists_isCompleteVectorField_eventuallyEq_neg_mgradient_quotientCyclicAction`), which is
-the negative gradient flow near `K`. Its four inputs are assembled from earlier files.
+({name}`Flow.two_le_encard_setOf_mem_and_forall_apply_eq_of_angleClass_ne_zero`) to the cut-off
+negative gradient flow $`\phi` of $`W` on the diagonal quotient
+({name}`TauCeti.exists_isCompleteVectorField_eventuallyEq_neg_mgradient_quotientCyclicAction`),
+which is the negative gradient flow near $`K`. Its four inputs are assembled from earlier files.
 
-* **The exit time.** The exit time of `ϕ` from `K` is continuous on `K` and vanishes exactly when
-  the momentum of some negative factor is on a face (`TauCeti.continuousOn_exitTime_globalFlow`,
-  `TauCeti.exitTime_globalFlow_coe_eq_zero_iff`), computed through the lift of `ϕ` to the
+* *The exit time.* The exit time of $`\phi` from $`K` is continuous on $`K` and vanishes exactly
+  when the momentum of some negative factor is on a face
+  ({name}`TauCeti.continuousOn_exitTime_globalFlow`,
+  {name}`TauCeti.exitTime_globalFlow_coe_eq_zero_iff`), computed through the lift of $`\phi` to the
   configuration space.
-* **The shifted cup module.** The exit set is the preimage of `(ℝ / ℤ) × ∂[0, 1]^(n ∖ P)` under the
-  fibre homotopy equivalence of `K` with `(ℝ / ℤ) × [0, 1]^(n ∖ P)`
-  (`TauCeti.annulusQuotientCyclicBlockProj_mem_iff`,
-  `TauCeti.annulusQuotientCyclicBlockFiberHomotopyEquiv`), so cup product with the pulled-back
-  class of the cube pair is injective on the cohomology of `K`
-  (`TauCeti.exists_bijective_relativeCohomologyCup_quotientCyclicBlock`).
-* **The circle class.** The starting point `q_0 mod 1` maps `K` to the circle with a continuous
+* *The shifted cup module.* The exit set is the preimage of
+  $`(\mathbb{R} / \mathbb{Z}) \times \partial[0, 1]^{n \setminus P}` under the fibre homotopy
+  equivalence of $`K` with $`(\mathbb{R} / \mathbb{Z}) \times [0, 1]^{n \setminus P}`
+  ({name}`TauCeti.annulusQuotientCyclicBlockProj_mem_iff`,
+  {name}`TauCeti.annulusQuotientCyclicBlockFiberHomotopyEquiv`), so cup product with the pulled-back
+  class of the cube pair is injective on the cohomology of $`K`
+  ({name}`TauCeti.exists_bijective_relativeCohomologyCup_quotientCyclicBlock`).
+* *The circle class.* The starting point $`q_0 \bmod 1` maps $`K` to the circle with a continuous
   section, so it has nonzero angle class
-  (`TauCeti.angleClass_fst_comp_annulusQuotientCyclicBlockProj_ne_zero`).
-* **The Lyapunov function.** `W` strictly decreases along every nonconstant trajectory of `ϕ`
-  (`TauCeti.quotientCyclicAction_globalFlow_lt`).
+  ({name}`TauCeti.angleClass_fst_comp_annulusQuotientCyclicBlockProj_ne_zero`).
+* *The Lyapunov function.* $`W` strictly decreases along every nonconstant trajectory of $`\phi`
+  ({name}`TauCeti.quotientCyclicAction_globalFlow_lt`).
 
-The rest points of `ϕ` in `K` are the zeros of the cut-off field there, which are the critical
-points of `W`. The pointwise hypotheses on the momenta and second derivatives of the `S_k` along the
-block are those under which the block is an isolating block for the negative gradient flow, as in
-`TauCeti.Geometry.Symplectic.Annulus.Block.ExitTime`.
+The rest points of $`\phi` in $`K` are the zeros of the cut-off field there, which are the critical
+points of $`W`. The pointwise hypotheses on the momenta and second derivatives of the $`S_k` along
+the block are those under which the block is an isolating block for the negative gradient flow, as
+in {module}`TauCeti.Geometry.Symplectic.Annulus.Block.ExitTime`.
 
 ## Main results
 
-* `TauCeti.two_le_encard_setOf_mem_quotientCyclicBlock_and_mvfderiv_eq_zero`: the descended cyclic
-  action has at least two critical points in the block.
-* `TauCeti.exists_periodic_prodMap_coe_ne_of_stripClosingDefect`: the chain has two periodic orbits
-  with distinct initial points of the annulus.
+* {forward}`TauCeti.two_le_encard_setOf_mem_quotientCyclicBlock_and_mvfderiv_eq_zero`: the descended
+  cyclic action has at least two critical points in the block.
+* {forward}`TauCeti.exists_periodic_prodMap_coe_ne_of_stripClosingDefect`: the chain has two
+  periodic orbits with distinct initial points of the annulus.
 
 ## References
 
 * C. Conley and E. Zehnder, *The Birkhoff–Lewis fixed point theorem and a conjecture of
   V. I. Arnold*, Invent. Math. 73 (1983), 33–49.
-* P. Le Calvez and J. Wang, *Some remarks on the Poincaré–Birkhoff theorem*, Proc. Amer. Math.
+* P. Le Calvez and J. Wang, _Some remarks on the Poincaré–Birkhoff theorem_, Proc. Amer. Math.
   Soc. 138 (2010), 703–715.
 -/
 
@@ -120,11 +126,12 @@ variable (hc : ∀ k < n, ContinuousOn (fun q ↦ (F k q).1) (univ ×ˢ Icc 0 1)
     ∀ c ∈ ({0, 1} : Set ℝ), ∃ k, (stripGeneratingSource (S k) (q k, q (k + 1))).2 ≠ c)
 
 include hc hF hP hN hU hSU hWU hgen hUW htgt hiff hface hpos hneg hPP hfull in
-/-- **The exit time of the cut-off flow from the block.** Let `V` be a complete `C¹` vector field
-on the diagonal quotient, equal to the negative gradient of the descended cyclic action on an
-open set `O` containing the block `K`. Then the exit time of its flow from `K` is continuous on
-`K`, and it vanishes exactly on the preimage of `(ℝ / ℤ) × ∂[0, 1]^(n ∖ P)` under the projection
-of `K` recording the starting point and the negative momenta. -/
+/-- *The exit time of the cut-off flow from the block.* Let {lean}`V` be a complete $`C^1` vector
+field on the diagonal quotient, equal to the negative gradient of the descended cyclic action on an
+open set {lean}`O` containing the block $`K`. Then the exit time of its flow from $`K` is continuous
+on $`K`, and it vanishes exactly on the preimage of
+$`(\mathbb{R} / \mathbb{Z}) \times \partial[0, 1]^{n \setminus P}` under the projection of $`K`
+recording the starting point and the negative momenta. -/
 private theorem continuousOn_exitTime_and_exitTime_eq_zero_iff
     {V : (y : (ZMod n → ℝ) ⧸ AddSubgroup.zmultiples (1 : ZMod n → ℝ)) →
       TangentSpace 𝓘(ℝ, ZMod n → ℝ) y}
@@ -185,10 +192,10 @@ private theorem continuousOn_exitTime_and_exitTime_eq_zero_iff
 
 omit [DecidablePred (· ∈ P)] in
 include hc hF hx hP hN h₀ h₁ hU hSU hWU hgen hUW htgt hiff hface hpos hneg hPP hfull in
-/-- **The cyclic action has two critical points in the block.** For a chain of twist maps of the
-strip, increasing in the momentum for the positive factors `k ∈ P` and decreasing for the others,
+/-- *The cyclic action has two critical points in the block.* For a chain of twist maps of the
+strip, increasing in the momentum for the positive factors $`k \in P` and decreasing for the others,
 whose first components commute with the deck translation, displacing the lower boundary line to the
-left and the upper one to the right, generated by functions `S_k` along which the block of
+left and the upper one to the right, generated by functions $`S_k` along which the block of
 configurations is an isolating block for the negative gradient flow, the descended cyclic action
 has at least two critical points in the block. -/
 theorem two_le_encard_setOf_mem_quotientCyclicBlock_and_mvfderiv_eq_zero :
@@ -237,11 +244,12 @@ theorem two_le_encard_setOf_mem_quotientCyclicBlock_and_mvfderiv_eq_zero :
 
 omit [DecidablePred (· ∈ P)] in
 include hc hF hx hP hN h₀ h₁ hS hU hSU hWU hgen hUW htgt hiff hface hpos hneg hPP hfull in
-/-- **Two periodic orbits of the chain.** Under the hypotheses of
-`TauCeti.two_le_encard_setOf_mem_quotientCyclicBlock_and_mvfderiv_eq_zero`, the chain of twist maps
-has two periodic orbits `z`, `z'` in the strip, `F_k(z_k) = z_(k+1)`, whose initial points are
-distinct points of the annulus `(ℝ / ℤ) × [0, 1]`. Their initial points are fixed points of the
-composite `F_(n-1) ∘ ⋯ ∘ F_0` which are not deck translates of each other. -/
+/-- *Two periodic orbits of the chain.* Under the hypotheses of
+{name}`TauCeti.two_le_encard_setOf_mem_quotientCyclicBlock_and_mvfderiv_eq_zero`, the chain of twist
+maps has two periodic orbits $`z`, $`z'` in the strip, $`F_k(z_k) = z_{k+1}`, whose initial points
+are distinct points of the annulus $`(\mathbb{R} / \mathbb{Z}) \times [0, 1]`. Their initial points
+are fixed points of the composite $`F_{n-1} \circ \cdots \circ F_0` which are not deck translates of
+each other. -/
 theorem exists_periodic_prodMap_coe_ne_of_stripClosingDefect :
     ∃ z z' : ZMod n → ℝ × ℝ,
       (∀ k, z k ∈ Prod.snd ⁻¹' Icc 0 1 ∧ F k.val (z k) = z (k + 1)) ∧

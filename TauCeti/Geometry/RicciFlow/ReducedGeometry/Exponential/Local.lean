@@ -10,6 +10,8 @@ public import TauCeti.Geometry.Manifold.Riemannian.ReducedPhase
 import TauCeti.Analysis.Calculus.InverseFunctionTheorem
 import TauCeti.Topology.OpenPartialHomeomorph.Constructions
 
+set_option doc.verso true
+
 /-!
 # Local reduced exponential coordinates
 
@@ -20,7 +22,7 @@ through zero when the endpoint is parametrized by its normalized displacement.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Chapter 6.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Chapter 6.
 * [LeanEval submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture)
 -/
@@ -37,7 +39,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 section Inverse
 
 /-- The normalized endpoint displacement, paired with time, has a smooth local inverse around
-`(0, 2 • Z₀)` whenever the smooth phase chart has the prescribed initial velocity. -/
+$`(0, 2 \cdot Z_0)` whenever the smooth phase chart has the prescribed initial velocity. -/
 theorem exists_openPartialHomeomorph_reducedEndpointDisplacement [CompleteSpace E]
     {β : E → ℝ → E × E} {n : ℕ∞} (hn : 1 ≤ n)
     {W : Set E} {a b : ℝ} {Z₀ : E} (hW : IsOpen W) (hZ₀ : Z₀ ∈ W) (h0 : 0 ∈ Ioo a b)
@@ -70,10 +72,11 @@ variable {H : Type*} [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M] [T2Space M]
   [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- Smooth local reduced Euler branches can be parametrized by signed square-root time `s`
-and normalized coordinate endpoint displacement `w`. They start at `x`, finish at the inverse
-chart of `extChartAt I x x + s • w`, and solve the native reduced phase equation. The endpoint
-coordinate in initial velocities is a smooth local homeomorphism at `(0,Z₀)`. -/
+/-- Smooth local reduced Euler branches can be parametrized by signed square-root time $`s` and
+normalized coordinate endpoint displacement $`w`. They start at {lean}`x`, finish at the inverse
+chart of $`\operatorname{extChartAt}(I, x, x) + s \cdot w`, and solve the native reduced phase
+equation. The endpoint coordinate in initial velocities is a smooth local homeomorphism at
+$`(0,Z_0)`. -/
 theorem exists_reducedEulerEndpointChart
     [FiniteDimensional ℝ E]
     (g : ℝ → ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))

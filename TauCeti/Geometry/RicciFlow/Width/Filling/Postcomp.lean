@@ -9,25 +9,27 @@ public import TauCeti.Geometry.RicciFlow.Width.Filling.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.Constancy
 import TauCeti.Geometry.Manifold.Riemannian.ParametricArea.Filling.Postcomp
 
+set_option doc.verso true
+
 /-!
 # Postcomposition of filling widths
 
 For a locally Lipschitz differentiable comparison map with differential norm
-everywhere at most `C`, the family and homotopy-class filling widths of continuous
-null-loop families are bounded by `C ^ 2` times their original widths. At `C = 0`,
+everywhere at most $`C`, the family and homotopy-class filling widths of continuous
+null-loop families are bounded by $`C^2` times their original widths. At $`C = 0`,
 the family comparison assumes fillability of the given loops and the class
 comparison assumes a representative with fillable loops. When the target is
-a `C¹` manifold, a differentiable map with zero differential everywhere sends
+a $`C^1` manifold, a differentiable map with zero differential everywhere sends
 each loop to a constant loop, whose constant disk has zero area. In particular,
 if a locally Lipschitz differentiable comparison map has differential norm
-everywhere at most `1 + δ`, the additive width error at a finite reference width
-`w` is at most `(2 * δ + δ ^ 2) * w` for the image homotopy class.
+everywhere at most $`1 + \delta`, the additive width error at a finite reference width
+$`w` is at most $`(2 \cdot \delta + \delta^2) \cdot w` for the image homotopy class.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, §18.3.
-* [`m67_family_width_transport_exact`](https://github.com/frenzymath/lean-eval-submissions/blob/4e26ba44d2a12aea8ab6b676307e8ef99c51298e/submissions/poincare_3d_smooth/Submission/PoincareLib/Geometry/RicciFlow/Extinction/Width/Transport/EventWidthTransport.lean#L73).
-* [`m67_based_width_transport_of_rebased_family`](https://github.com/frenzymath/lean-eval-submissions/blob/4e26ba44d2a12aea8ab6b676307e8ef99c51298e/submissions/poincare_3d_smooth/Submission/PoincareLib/Geometry/RicciFlow/Extinction/Width/Transport/BasedEventTransport.lean#L19).
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, §18.3.
+* [Source lemma m67\_family\_width\_transport\_exact](https://github.com/frenzymath/lean-eval-submissions/blob/4e26ba44d2a12aea8ab6b676307e8ef99c51298e/submissions/poincare_3d_smooth/Submission/PoincareLib/Geometry/RicciFlow/Extinction/Width/Transport/EventWidthTransport.lean#L73).
+* [Source lemma m67\_based\_width\_transport\_of\_rebased\_family](https://github.com/frenzymath/lean-eval-submissions/blob/4e26ba44d2a12aea8ab6b676307e8ef99c51298e/submissions/poincare_3d_smooth/Submission/PoincareLib/Geometry/RicciFlow/Extinction/Width/Transport/BasedEventTransport.lean#L19).
 * [LeanEval Poincaré submissions](https://github.com/frenzymath/lean-eval-submissions).
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture).
 -/
@@ -86,9 +88,9 @@ variable [FiniteDimensional ℝ E] [PseudoEMetricSpace M] [ChartedSpace H M] [Is
   [RiemannianBundle (TangentSpace I : M → Type _)] [IsRiemannianManifold I M]
   [IsContinuousRiemannianBundle E (TangentSpace I : M → Type _)]
 
-/-- A locally Lipschitz differentiable map with differential norm everywhere at most `C`
-bounds the filling width of the image family by `C ^ 2` times its original width.
-When `C = 0`, each source loop needs a Lipschitz filling. -/
+/-- A locally Lipschitz differentiable map with differential norm everywhere at most {name}`C`
+bounds the filling width of the image family by $`C^2` times its original width.
+When $`C = 0`, each source loop needs a Lipschitz filling. -/
 theorem familyFillingWidth_postcompContractibleLoops_comp_le (g : C(M, N)) {C : ℝ≥0}
     (hLip : LocallyLipschitz g) (hg : MDifferentiable I J g)
     (hC : ∀ x, ‖mfderiv I J g x‖ ≤ (C : ℝ)) (F : C(P, contractibleLoops M))
@@ -109,8 +111,8 @@ theorem familyFillingWidth_postcompContractibleLoops_comp_le (g : C(M, N)) {C : 
       gcongr
       exact fillingArea_le_familyFillingWidth F p
 
-/-- For a locally Lipschitz differentiable map with differential norm everywhere at most `C`,
-the image class width is at most `C ^ 2` times the source class width. When `C = 0`, a source
+/-- For a locally Lipschitz differentiable map with differential norm everywhere at most {name}`C`,
+the image class width is at most $`C^2` times the source class width. When $`C = 0`, a source
 representative with Lipschitz fillings suffices. -/
 theorem classFillingWidth_postcompContractibleLoops_comp_le (g : C(M, N)) {C : ℝ≥0}
     (hLip : LocallyLipschitz g) (hg : MDifferentiable I J g)
@@ -143,9 +145,9 @@ section IsManifoldTarget
 
 variable [IsManifold J 1 N]
 
-/-- For a locally Lipschitz differentiable map into a `C¹` manifold with differential norm
-everywhere at most `C`, the image family has filling width at most `C ^ 2` times its original
-width. At `C = 0`, every image loop has a constant filling. -/
+/-- For a locally Lipschitz differentiable map into a $`C^1` manifold with differential norm
+everywhere at most {name}`C`, the image family has filling width at most $`C^2` times its original
+width. At $`C = 0`, every image loop has a constant filling. -/
 theorem familyFillingWidth_postcompContractibleLoops_comp_le_of_isManifold (g : C(M, N)) {C : ℝ≥0}
     (hLip : LocallyLipschitz g) (hg : MDifferentiable I J g)
     (hC : ∀ x, ‖mfderiv I J g x‖ ≤ (C : ℝ)) (F : C(P, contractibleLoops M)) :
@@ -161,9 +163,9 @@ theorem familyFillingWidth_postcompContractibleLoops_comp_le_of_isManifold (g : 
     exact zero_le
   · exact familyFillingWidth_postcompContractibleLoops_comp_le g hLip hg hC F fun h ↦ (hzero h).elim
 
-/-- For a locally Lipschitz differentiable map into a `C¹` manifold with differential norm
-everywhere at most `C`, the image class width is at most `C ^ 2` times its original width.
-At `C = 0`, the given image family already has width zero. -/
+/-- For a locally Lipschitz differentiable map into a $`C^1` manifold with differential norm
+everywhere at most {name}`C`, the image class width is at most $`C^2` times its original width.
+At $`C = 0`, the given image family already has width zero. -/
 theorem classFillingWidth_postcompContractibleLoops_comp_le_of_isManifold (g : C(M, N)) {C : ℝ≥0}
     (hLip : LocallyLipschitz g) (hg : MDifferentiable I J g)
     (hC : ∀ x, ‖mfderiv I J g x‖ ≤ (C : ℝ)) (F : C(P, contractibleLoops M)) :
@@ -176,10 +178,10 @@ theorem classFillingWidth_postcompContractibleLoops_comp_le_of_isManifold (g : C
 
 end IsManifoldTarget
 
-/-- A locally Lipschitz differentiable map with differential norm everywhere at most `1 + δ` sends a
-finite-width class to a finite-width class, with the
-explicit nonnegative additive error `(2 * δ + δ ^ 2) * w`, where `w` is the
-pre-event class width in real numbers. For `δ = 0` this gives nonincrease. -/
+/-- A locally Lipschitz differentiable map with differential norm everywhere at most $`1 + \delta`
+sends a finite-width class to a finite-width class, with the explicit nonnegative additive error
+$`(2 \cdot \delta + \delta^2) \cdot w`, where $`w` is the pre-event class width in real numbers. For
+$`\delta = 0` this gives nonincrease. -/
 theorem classFillingWidth_ne_top_and_toReal_le_add_of_homotopic_postcompContractibleLoops_comp
     (g : C(M, N)) {δ : ℝ≥0}
     (hLip : LocallyLipschitz g) (hg : MDifferentiable I J g)
@@ -202,10 +204,11 @@ theorem classFillingWidth_ne_top_and_toReal_le_add_of_homotopic_postcompContract
   push_cast [C]
   ring
 
-/-- Let the comparison map be locally Lipschitz and differentiable with differential norm
-everywhere at most `1 + δ`. Suppose `W` tends from the left to the finite source class width
-`w` and `W b` equals the width of a class homotopic to the image. For every `η > 0`, frequently
-as `s → b⁻`, `W b` is at most `W s + (2 * δ + δ ^ 2) * w + η`. -/
+/-- Let the comparison map be locally Lipschitz and differentiable with differential norm everywhere
+at most $`1 + \delta`. Suppose {lean}`W` tends from the left to the finite source class width $`w`
+and {lean}`W b` equals the width of a class homotopic to the image. For every $`\eta > 0`,
+frequently as $`s \to b^-`, {lean}`W b` is at most
+$`W(s) + (2 \cdot \delta + \delta^2) \cdot w + \eta`. -/
 theorem frequently_width_le_add_of_tendsto_left_of_homotopic_postcompContractibleLoops_comp
     (g : C(M, N)) {δ : ℝ≥0} (hLip : LocallyLipschitz g) (hg : MDifferentiable I J g)
     (hδ : ∀ x, ‖mfderiv I J g x‖ ≤ 1 + (δ : ℝ))

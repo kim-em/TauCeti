@@ -10,6 +10,8 @@ public import TauCeti.Geometry.Manifold.Instances.OpenBall.Double
 public import TauCeti.Geometry.Manifold.Riemannian.WithMetric.Basic
 public import TauCeti.Geometry.RicciFlow.StandardCap.Metric
 
+set_option doc.verso true
+
 /-!
 # Doubles of standard caps
 
@@ -19,7 +21,7 @@ The doubled cap is complete in a finite-dimensional model space when the collar 
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Theorem 12.5.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Theorem 12.5.
 * [LeanEval Poincaré submissions](https://github.com/frenzymath/lean-eval-submissions).
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture).
 -/

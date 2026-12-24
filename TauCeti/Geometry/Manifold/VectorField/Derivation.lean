@@ -15,46 +15,50 @@ import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 import Mathlib.Geometry.Manifold.Algebra.Monoid
 import TauCeti.Geometry.Manifold.ContMDiffMap.ExtChartAt
 import TauCeti.Geometry.Manifold.VectorField.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivations of smooth functions are smooth vector fields
 
-Differentiating along a smooth vector field `X` is a derivation `f ↦ (x ↦ df_x (X x))` of the
-algebra of smooth scalar functions. On a finite-dimensional, Hausdorff, boundaryless real
-manifold every derivation of `C^∞(M, ℝ)` arises this way from a unique smooth vector field. No
-continuity of the derivation is assumed: at each point it is a point derivation, hence a tangent
-vector, and smoothness of the resulting field is read off from the values of the derivation on
-bump-localized coordinate functions.
+Differentiating along a smooth vector field $`X` is a derivation $`f \mapsto (x \mapsto df_x(X(x)))`
+of the algebra of smooth scalar functions. On a finite-dimensional, Hausdorff, boundaryless real
+manifold every derivation of $`C^{\infty}(M, \mathbb{R})` arises this way from a unique smooth
+vector field. No continuity of the derivation is assumed: at each point it is a point derivation,
+hence a tangent vector, and smoothness of the resulting field is read off from the values of the
+derivation on bump-localized coordinate functions.
 
 ## Main definitions
 
-* `TauCeti.vectorFieldDerivation`: the derivation of smooth functions given by differentiation
-  along a smooth vector field, as a linear map in the vector field.
-* `TauCeti.lineDerivation`: on a normed space, differentiation of smooth functions in a fixed
-  direction, the derivation of a constant vector field.
-* `Derivation.vectorField`: the tangent vector field of a derivation, read pointwise
-  through `pointDerivationEquivTangentSpace`.
-* `TauCeti.derivationEquivSmoothVectorField`: the `C^∞(M, ℝ)`-linear equivalence between
-  derivations of `C^∞(M, ℝ)` and smooth vector fields.
+* {forward}`TauCeti.vectorFieldDerivation`: the derivation of smooth functions given by
+  differentiation along a smooth vector field, as a linear map in the vector field.
+* {forward}`TauCeti.lineDerivation`: on a normed space, differentiation of smooth functions in a
+  fixed direction, the derivation of a constant vector field.
+* {forward}`Derivation.vectorField`: the tangent vector field of a derivation, read pointwise
+  through {name}`pointDerivationEquivTangentSpace`.
+* {forward}`TauCeti.derivationEquivSmoothVectorField`: the $`C^{\infty}(M, \mathbb{R})`-linear
+  equivalence between derivations of $`C^{\infty}(M, \mathbb{R})` and smooth vector fields.
 
 ## Main results
 
-* `TauCeti.commute_lineDerivation`: directional derivatives of smooth functions commute.
-* `Module.Basis.lineDerivation_smoothCoord`: the partial derivatives along a basis are dual to
-  its coordinate functions.
-* `Derivation.mvfderiv_vectorField`: the inverse evaluation equation `δ f x = df_x (X x)`.
-* `Derivation.contMDiff_vectorField`: the vector field of a derivation is smooth.
-* `TauCeti.exists_derivationEquivSmoothVectorField`: derivations of `C^∞(M, ℝ)` are
-  `C^∞(M, ℝ)`-linearly equivalent to smooth vector fields, compatibly with the evaluation
-  equation.
-* `Derivation.vectorField_smul`: multiplying a derivation by a smooth function multiplies
+* {forward}`TauCeti.commute_lineDerivation`: directional derivatives of smooth functions commute.
+* {forward}`Module.Basis.lineDerivation_smoothCoord`: the partial derivatives along a basis are dual
+  to its coordinate functions.
+* {forward}`Derivation.mvfderiv_vectorField`: the inverse evaluation equation
+  $`\delta(f)(x) = df_x(X(x))`.
+* {forward}`Derivation.contMDiff_vectorField`: the vector field of a derivation is smooth.
+* {forward}`TauCeti.exists_derivationEquivSmoothVectorField`: derivations of
+  $`C^{\infty}(M, \mathbb{R})` are $`C^{\infty}(M, \mathbb{R})`-linearly equivalent to smooth vector
+  fields, compatibly with the evaluation equation.
+* {forward}`Derivation.vectorField_smul`: multiplying a derivation by a smooth function multiplies
   its vector field pointwise.
-* `Derivation.vectorField_lie`: the commutator of derivations corresponds to the manifold
+* {forward}`Derivation.vectorField_lie`: the commutator of derivations corresponds to the manifold
   Lie bracket of vector fields.
 
 ## References
 
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*, Springer,
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_, Springer,
   1993, Lemma 3.3, p. 16.
 -/
 
@@ -74,8 +78,8 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- Differentiation of smooth scalar functions along a smooth vector field `X` is a derivation:
-it sends `f` to the smooth function `x ↦ df_x (X x)`. -/
+/-- Differentiation of smooth scalar functions along a smooth vector field $`X` is a derivation:
+it sends $`f` to the smooth function $`x \mapsto df_x(X(x))`. -/
 def vectorFieldDerivation :
     Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ →ₗ[𝕜] Derivation 𝕜 C^∞⟮I, M; 𝕜⟯ C^∞⟮I, M; 𝕜⟯ where
   toFun X :=
@@ -164,9 +168,9 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [NormedAddCom
   [NormedSpace 𝕜 E]
 
 variable (𝕜) in
-/-- Differentiation of smooth functions on `E` in the direction `v`, `f ↦ (x ↦ df_x v)`, as a
-derivation of `C^∞(E)`: the derivation `TauCeti.vectorFieldDerivation` of the constant vector
-field `v`. -/
+/-- Differentiation of smooth functions on {lean}`E` in the direction {lean}`v`,
+$`f \mapsto (x \mapsto df_x v)`, as a derivation of $`C^{\infty}(E)`: the derivation
+{name}`TauCeti.vectorFieldDerivation` of the constant vector field {lean}`v`. -/
 def lineDerivation (v : E) : Derivation 𝕜 C^∞⟮𝓘(𝕜, E), E; 𝕜⟯ C^∞⟮𝓘(𝕜, E), E; 𝕜⟯ :=
   vectorFieldDerivation
     ⟨fun _ ↦ v, contMDiff_tangentBundleModelSpaceHomeomorph_symm_prodMk_const 𝓘(𝕜, E) v ∞⟩
@@ -176,7 +180,7 @@ theorem lineDerivation_apply_apply (v : E) (f : C^∞⟮𝓘(𝕜, E), E; 𝕜�
     lineDerivation 𝕜 v f x = fderiv 𝕜 f x v :=
   (ContMDiffSection.vectorFieldDerivation_apply_apply _ f x).trans (mvfderiv_eq_fderiv_apply f x v)
 
-/-- On the scalar field, differentiation in the direction `1` is the derivative `deriv`. -/
+/-- On the scalar field, differentiation in the direction $`1` is the derivative {name}`deriv`. -/
 theorem lineDerivation_one_apply_eq_deriv (f : C^∞⟮𝓘(𝕜), 𝕜; 𝕜⟯) (x : 𝕜) :
     lineDerivation 𝕜 (1 : 𝕜) f x = deriv f x := by
   rw [lineDerivation_apply_apply, fderiv_apply_one_eq_deriv]
@@ -236,14 +240,14 @@ namespace Derivation
 
 open TauCeti
 
-/-- The tangent vector field of a derivation of smooth functions: at each point `x`, the
-derivation followed by evaluation at `x` is a point derivation, hence a tangent vector. -/
+/-- The tangent vector field of a derivation of smooth functions: at each point {lean}`x`, the
+derivation followed by evaluation at {lean}`x` is a point derivation, hence a tangent vector. -/
 def vectorField (δ : Derivation ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯) (x : M) :
     TangentSpace I x :=
   pointDerivationEquivTangentSpace x BoundarylessManifold.isInteriorPoint (Derivation.evalAt x δ)
 
-/-- **Inverse evaluation.** A derivation differentiates every smooth function along its vector
-field: `δ f x = df_x (X x)`. -/
+/-- *Inverse evaluation.* A derivation differentiates every smooth function along its vector
+field: $`\delta(f)(x) = df_x(X(x))`. -/
 theorem mvfderiv_vectorField (δ : Derivation ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯)
     (f : C^∞⟮I, M; ℝ⟯) (x : M) :
     mvfderiv I f x (δ.vectorField x) = δ f x := by
@@ -252,7 +256,7 @@ theorem mvfderiv_vectorField (δ : Derivation ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I
       BoundarylessManifold.isInteriorPoint (Derivation.evalAt x δ))
   simpa only [vectorField, tangentToPointDerivation_apply, Derivation.evalAt_apply] using h
 
-/-- The inverse evaluation equation in the `mfderiv` normal form. -/
+/-- The inverse evaluation equation in the {name}`mfderiv` normal form. -/
 @[simp]
 theorem mfderiv_vectorField (δ : Derivation ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯)
     (f : C^∞⟮I, M; ℝ⟯) (x : M) :
@@ -260,8 +264,8 @@ theorem mfderiv_vectorField (δ : Derivation ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I,
   rw [mfderiv_apply_eq_fromTangentSpace_symm_mvfderiv_apply, mvfderiv_vectorField]
   exact NormedSpace.fromTangentSpace_symm_apply _ _
 
-/-- The value of the vector field of a derivation at `x` is the unique tangent vector along which
-every smooth function is differentiated by the derivation at `x`. -/
+/-- The value of the vector field of a derivation at {lean}`x` is the unique tangent vector along
+which every smooth function is differentiated by the derivation at {lean}`x`. -/
 theorem eq_vectorField_iff {δ : Derivation ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯} {x : M}
     {v : TangentSpace I x} :
     v = δ.vectorField x ↔ ∀ f : C^∞⟮I, M; ℝ⟯, mvfderiv I f x v = δ f x := by
@@ -303,9 +307,9 @@ theorem vectorField_const_smul (r : ℝ) (δ : Derivation ℝ C^∞⟮I, M; ℝ�
     LinearMap.map_smul_of_tower _ r δ
   simp only [vectorField, h, _root_.map_smul]
 
-/-- **Smoothness of the vector field of a derivation.** In the chart at `x₀`, the coordinates of
-`δ.vectorField` are the values of `δ` on bump-localized coordinate functions, which are
-smooth because `δ` takes values in smooth functions. -/
+/-- *Smoothness of the vector field of a derivation.* In the chart at $`x_0`, the coordinates of
+{lean}`δ.vectorField` are the values of {lean}`δ` on bump-localized coordinate functions, which are
+smooth because {lean}`δ` takes values in smooth functions. -/
 theorem contMDiff_vectorField (δ : Derivation ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯) :
     ContMDiff I I.tangent ∞ (T% δ.vectorField) := by
   intro x₀
@@ -357,7 +361,7 @@ theorem vectorField_smul (g : C^∞⟮I, M; ℝ⟯)
   rw [_root_.map_smul, mvfderiv_vectorField, _root_.smul_apply, smul_eq_mul,
     smul_eq_mul, ContMDiffMap.coe_mul, Pi.mul_apply]
 
-/-- **Commutators of derivations are Lie brackets.** The vector field of the commutator of two
+/-- *Commutators of derivations are Lie brackets.* The vector field of the commutator of two
 derivations is the manifold Lie bracket of their vector fields. -/
 theorem vectorField_lie (δ₁ δ₂ : Derivation ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯) (x : M) :
     ⁅δ₁, δ₂⁆.vectorField x = mlieBracket I δ₁.vectorField δ₂.vectorField x := by
@@ -392,7 +396,7 @@ end ContMDiffSection
 
 namespace TauCeti
 
-/-- The vector field of the directional derivative `∂_w` is the constant field `w`. -/
+/-- The vector field of the directional derivative $`\partial_w` is the constant field {lean}`w`. -/
 @[simp]
 theorem vectorField_lineDerivation (w x : E) : (lineDerivation ℝ w).vectorField x = w :=
   ContMDiffSection.vectorField_vectorFieldDerivation _ x
@@ -401,10 +405,10 @@ end TauCeti
 
 namespace TauCeti
 
-/-- **Derivations are smooth vector fields.** On a finite-dimensional, Hausdorff, boundaryless
-real manifold, sending a derivation of `C^∞(M, ℝ)` to its vector field is a `C^∞(M, ℝ)`-linear
-equivalence onto the smooth sections of the tangent bundle; its inverse differentiates along the
-field. No continuity of the derivations is assumed. -/
+/-- *Derivations are smooth vector fields.* On a finite-dimensional, Hausdorff, boundaryless real
+manifold, sending a derivation of $`C^{\infty}(M, \mathbb{R})` to its vector field is a
+$`C^{\infty}(M, \mathbb{R})`-linear equivalence onto the smooth sections of the tangent bundle; its
+inverse differentiates along the field. No continuity of the derivations is assumed. -/
 def derivationEquivSmoothVectorField :
     Derivation ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ ≃ₗ[C^∞⟮I, M; ℝ⟯]
       Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ where
@@ -419,9 +423,9 @@ def derivationEquivSmoothVectorField :
     ext x
     exact X.vectorField_vectorFieldDerivation x
 
-/-- **Derivations and smooth vector fields.** On a finite-dimensional, Hausdorff, boundaryless real
-manifold there is a `C^∞(M, ℝ)`-linear equivalence between derivations of `C^∞(M, ℝ)` and smooth
-vector fields under which `δ f x = df_x (X x)`. -/
+/-- *Derivations and smooth vector fields.* On a finite-dimensional, Hausdorff, boundaryless real
+manifold there is a $`C^{\infty}(M, \mathbb{R})`-linear equivalence between derivations of
+$`C^{\infty}(M, \mathbb{R})` and smooth vector fields under which $`\delta(f)(x) = df_x(X(x))`. -/
 theorem exists_derivationEquivSmoothVectorField :
     ∃ e : Derivation ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ ≃ₗ[C^∞⟮I, M; ℝ⟯]
       Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯,

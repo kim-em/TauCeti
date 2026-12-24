@@ -18,14 +18,15 @@ set_option doc.verso true
 # Vector fields read in a chart
 
 A vector field $`w` on the model space $`E` of a manifold $`M`, read in the extended chart at a
-point $`x` and extended by zero outside the chart domain, is a vector field `chartField x w` on
-$`M`. It is smooth when $`w` is smooth and supported in a compact subset of the chart target, and a
-straight segment in the chart along which $`w` is constant is an integral curve of it.
+point $`x` and extended by zero outside the chart domain, is a vector field
+{forward}`TauCeti.chartField` of $`x` and $`w` on $`M`. It is smooth when $`w` is smooth and
+supported in a compact subset of the chart target, and a straight segment in the chart along which
+$`w` is constant is an integral curve of it.
 
 The basic case is a constant field $`v` cut off by a bump function $`\rho` in the chart at $`x`: the
-field `bumpChartField x ρ v` is compactly supported, and near $`x` its flow lines are the straight
-lines in direction $`v`. These are the coordinate motions used to move points of a manifold, as in
-Milnor's proof of the homogeneity lemma.
+field {forward_lean (ns := TauCeti)}`bumpChartField x ρ v` is compactly supported, and near $`x`
+its flow lines are the straight lines in direction $`v`. These are the coordinate motions used to
+move points of a manifold, as in Milnor's proof of the homogeneity lemma.
 
 ## Main declarations
 
@@ -224,8 +225,8 @@ theorem bumpChartField_extChartAt_symm_of_mem_ball
     (hρ (closedBall_subset_closedBall ρ.rIn_lt_rOut.le (ball_subset_closedBall hp))),
     ρ.one_of_mem_closedBall (ball_subset_closedBall hp), one_smul]
 
-/-- The cut-off field `bumpChartField x ρ v` is $`C^m` when {lean}`M` is $`C^{m + 1}` and the closed
-outer ball of {lean}`ρ` lies in the chart target. -/
+/-- The cut-off field {name}`bumpChartField` of {lean}`ρ` and {lean}`v` is $`C^m` when {lean}`M` is
+$`C^{m + 1}` and the closed outer ball of {lean}`ρ` lies in the chart target. -/
 theorem contMDiff_bumpChartField [T2Space M] {n : ℕ∞ω} {m : ℕ∞} [IsManifold I n M]
     (hmn : (m : ℕ∞ω) + 1 ≤ n)
     (hρ : closedBall (extChartAt I x x) ρ.rOut ⊆ (extChartAt I x).target) :
@@ -252,8 +253,8 @@ theorem isMIntegralCurveOn_bumpChartField
 
 /-- Near the centre of {lean}`ρ`, the maximal integral curve of the cut-off field
 {lean}`bumpChartField x ρ v` through {lean}`(extChartAt I x).symm c` is the straight line
-`t ↦ (extChartAt I x).symm (c + t • v)` in the chart, for every time {lean}`t` with
-{lean}`‖c - extChartAt I x x‖ + |t| * ‖v‖ < ρ.rIn` (so the segment from {lean}`c` to
+$`t \mapsto (\operatorname{extChartAt}(I, x))^{-1}(c + t \cdot v)` in the chart, for every time
+{lean}`t` with {lean}`‖c - extChartAt I x x‖ + |t| * ‖v‖ < ρ.rIn` (so the segment from {lean}`c` to
 $`c + t \cdot v` stays in the inner ball of {lean}`ρ`). -/
 theorem maximalIntegralCurve_bumpChartField_extChartAt_symm [T2Space M]
     [BoundarylessManifold I M] {n : ℕ∞ω} {m : ℕ∞} [IsManifold I n M] (hm : 1 ≤ m)

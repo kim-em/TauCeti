@@ -10,41 +10,52 @@ public import Mathlib.Topology.Algebra.Module.FiniteDimensionBilinear
 public import TauCeti.Analysis.InnerProductSpace.Positive.MetricChange.Basic
 public import TauCeti.Geometry.Symplectic.AlmostComplex
 import TauCeti.Analysis.Normed.Operator.ComplexSmulI
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unitary normalization of complex-linear frames
 
-Let `(V, ω)` be a real vector space with a symplectic form and an `ω`-compatible complex
-structure `J`, so that `g(v, w) = ω(v, J w)` is an inner product and `h = g + i ω` is a Hermitian
-inner product on the complex vector space `(V, J)`. Let `G` be a finite-dimensional complex inner
-product space, such as `ℂⁿ`. A **unitary frame** of `V` is a real-linear map `φ : G → V` with
-`J φ = φ i` that carries the inner product of `G` to `h`:
+Let $`(V, \omega)` be a real vector space with a symplectic form and an $`\omega`-compatible complex
+structure $`J`, so that $`g(v, w) = \omega(v, J w)` is an inner product and $`h = g + i \omega` is a
+Hermitian inner product on the complex vector space $`(V, J)`. Let $`G` be a finite-dimensional
+complex inner product space, such as $`\mathbb{C}^n`. A *unitary frame* of $`V` is a real-linear map
+$`\varphi : G \to V` with $`J \varphi = \varphi i` that carries the inner product of $`G` to $`h`:
 
-`ω(φ v, J φ w) = Re ⟪v, w⟫` and `ω(φ v, φ w) = Im ⟪v, w⟫`.
+$`\omega(\varphi v, J \varphi w) = \operatorname{Re} \langle v, w \rangle` and
+$`\omega(\varphi v, \varphi w) = \operatorname{Im} \langle v, w \rangle`.
 
-The second identity says that `φ` carries the standard symplectic form `Im ⟪·, ·⟫` of `G` to `ω`,
-so a unitary frame is a symplectic frame that is complex linear.
+The second identity says that $`\varphi` carries the standard symplectic form
+$`\operatorname{Im} \langle \cdot, \cdot \rangle` of $`G` to $`\omega`, so a unitary frame is a
+symplectic frame that is complex linear.
 
-A complex-linear frame `φ` that is not unitary is normalized by the metric change transport
-`T = H ^ (-1/2)` of the metric `k(v, w) = ω(φ v, J φ w)` that `φ` pulls back to `G`
-(`TauCeti.SymplecticForm.frameMetric`), for the real inner product `Re ⟪·, ·⟫` of `G`; here `H` is
-the Riesz operator of `k`. The **unitarization** of `φ` is `φ ∘ T`
-(`TauCeti.SymplecticForm.unitarization`). Since `k` is invariant under multiplication by `i`, so is
-`T`, by naturality of the metric change transport under the isometry `v ↦ i v`. Hence:
+A complex-linear frame $`\varphi` that is not unitary is normalized by the metric change transport
+$`T = H^{-1/2}` of the metric $`k(v, w) = \omega(\varphi v, J \varphi w)` that $`\varphi` pulls back
+to $`G` ({forward}`TauCeti.SymplecticForm.frameMetric`), for the real inner product
+$`\operatorname{Re} \langle \cdot, \cdot \rangle` of $`G`; here $`H` is the Riesz operator of $`k`.
+The *unitarization* of $`\varphi` is $`\varphi \circ T`
+({forward}`TauCeti.SymplecticForm.unitarization`). Since $`k` is invariant under multiplication by
+$`i`, so is $`T`, by naturality of the metric change transport under the isometry $`v \mapsto i v`.
+Hence:
 
-* the unitarization is complex linear (`TauCeti.SymplecticForm.Compatible.unitarization_I_smul`);
-* it is unitary (`TauCeti.SymplecticForm.Compatible.apply_unitarization_apply_unitarization`,
-  `TauCeti.SymplecticForm.Compatible.apply_unitarization_unitarization`);
-* it is injective (`TauCeti.SymplecticForm.Compatible.unitarization_injective`), and a frame that is
-  already unitary is its own unitarization (`TauCeti.SymplecticForm.unitarization_eq_self`);
-* it is natural: a linear map carrying `ω` and `J` to `ω'` and `J'` carries the unitarization of
-  `φ` to that of its composite with `φ` (`TauCeti.SymplecticForm.unitarization_comp`).
+* the unitarization is complex linear
+  ({forward}`TauCeti.SymplecticForm.Compatible.unitarization_I_smul`);
+* it is unitary
+  ({forward}`TauCeti.SymplecticForm.Compatible.apply_unitarization_apply_unitarization`,
+  {forward}`TauCeti.SymplecticForm.Compatible.apply_unitarization_unitarization`);
+* it is injective ({forward}`TauCeti.SymplecticForm.Compatible.unitarization_injective`), and a
+  frame that is already unitary is its own unitarization
+  ({forward}`TauCeti.SymplecticForm.unitarization_eq_self`);
+* it is natural: a linear map carrying $`\omega` and $`J` to $`\omega'` and $`J'` carries the
+  unitarization of $`\varphi` to that of its composite with $`\varphi`
+  ({forward}`TauCeti.SymplecticForm.unitarization_comp`).
 
-Two unitary frames onto the same space differ by a unitary automorphism of `G`
-(`TauCeti.SymplecticForm.inner_symm_apply_symm_apply_of_unitary`).
+Two unitary frames onto the same space differ by a unitary automorphism of $`G`
+({forward}`TauCeti.SymplecticForm.inner_symm_apply_symm_apply_of_unitary`).
 
-The construction involves no choices, and `T` depends continuously on `k`
-(`ContinuousLinearMap.continuousOn_metricChangeTransport`). So a continuous family of
+The construction involves no choices, and $`T` depends continuously on $`k`
+({name}`ContinuousLinearMap.continuousOn_metricChangeTransport`). So a continuous family of
 complex-linear frames, for instance a frame of the tangent bundle of a symplectic manifold along a
 map from a contractible space, is normalized to a continuous family of unitary frames. These are
 the symplectic trivializations in which the linearized flow along a capped Hamiltonian orbit
@@ -52,9 +63,9 @@ becomes a path of symplectic matrices, whose Conley–Zehnder index grades the c
 
 ## References
 
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, third edition, Oxford (2017),
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, third edition, Oxford (2017),
   Section 2.6 (compatible complex structures and unitary frames of symplectic vector bundles).
-* J. Milnor and J. Stasheff, *Characteristic Classes*, Princeton University Press (1974), §2 (the
+* J. Milnor and J. Stasheff, _Characteristic Classes_, Princeton University Press (1974), §2 (the
   orthonormalization of frames of a Euclidean vector bundle).
 -/
 
@@ -80,8 +91,8 @@ variable {V : Type*} [AddCommGroup V] [Module ℝ V] {ω : SymplecticForm V}
   {φ : G →ₗ[ℝ] V}
 
 variable (ω J) in
-/-- The metric `k(v, w) = ω(φ v, J φ w)` of `J` pulled back along a real-linear map `φ : G → V`,
-as a continuous bilinear form on `G`. -/
+/-- The metric $`k(v, w) = \omega(\varphi v, J \varphi w)` of {lean}`J` pulled back along a
+real-linear map $`\varphi : G \to V`, as a continuous bilinear form on {lean}`G`. -/
 def frameMetric (φ : G →ₗ[ℝ] V) : G →L[ℝ] G →L[ℝ] ℝ :=
   ((ω.associatedBilinForm J).compl₁₂ φ φ).toContinuousBilinearMap
 
@@ -91,11 +102,13 @@ theorem frameMetric_apply (φ : G →ₗ[ℝ] V) (v w : G) :
   (rfl)
 
 variable (ω J) in
-/-- The **unitarization** of a real-linear map `φ : G → V`: its composite `φ ∘ T` with the metric
-change transport `T` of the metric `ω(φ ·, J φ ·)` it pulls back to `G`, for the real inner product
-`Re ⟪·, ·⟫` of `G`. For an `ω`-compatible `J` and an injective complex-linear `φ` it is a unitary
-frame (`TauCeti.SymplecticForm.Compatible.apply_unitarization_apply_unitarization`,
-`TauCeti.SymplecticForm.Compatible.apply_unitarization_unitarization`). -/
+/-- The *unitarization* of a real-linear map $`\varphi : G \to V`: its composite $`\varphi \circ T`
+with the metric change transport $`T` of the metric $`\omega(\varphi \cdot, J \varphi \cdot)` it
+pulls back to {lean}`G`, for the real inner product
+$`\operatorname{Re} \langle \cdot, \cdot \rangle` of {lean}`G`. For an {lean}`ω`-compatible
+{lean}`J` and an injective complex-linear {lean}`φ` it is a unitary frame
+({forward}`TauCeti.SymplecticForm.Compatible.apply_unitarization_apply_unitarization`,
+{forward}`TauCeti.SymplecticForm.Compatible.apply_unitarization_unitarization`). -/
 def unitarization (φ : G →ₗ[ℝ] V) : G →ₗ[ℝ] V :=
   φ ∘ₗ ((ω.frameMetric J φ).metricChangeTransport : G →ₗ[ℝ] G)
 
@@ -103,9 +116,9 @@ theorem unitarization_apply (φ : G →ₗ[ℝ] V) (v : G) :
     ω.unitarization J φ v = φ ((ω.frameMetric J φ).metricChangeTransport v) :=
   (rfl)
 
-/-- **Naturality of the unitarization.** A linear map `e` carrying `ω` to `ω'` and `J` to `J'`
-carries the unitarization of `φ` for `ω` and `J` to the unitarization of `e ∘ φ` for `ω'` and
-`J'`. -/
+/-- *Naturality of the unitarization.* A linear map {lean}`e` carrying {lean}`ω` to {lean}`ω'` and
+{lean}`J` to {lean}`J'` carries the unitarization of {lean}`φ` for {lean}`ω` and {lean}`J` to the
+unitarization of $`e \circ \varphi` for {lean}`ω'` and {lean}`J'`. -/
 theorem unitarization_comp {V' : Type*} [AddCommGroup V'] [Module ℝ V'] {ω' : SymplecticForm V'}
     {J' : AlmostComplexStructure V'} (e : V →ₗ[ℝ] V') (he : ∀ a b, ω' (e a) (e b) = ω a b)
     (heJ : ∀ a, e (J a) = J' (e a)) (φ : G →ₗ[ℝ] V) (v : G) :
@@ -126,7 +139,7 @@ theorem Compatible.isStrictlyPositive_frameMetric (hJ : ω.Compatible J)
         exact hJ.associated_pos fun h0 ↦ hv (hφ (h0.trans φ.map_zero.symm))⟩
 
 /-- The metric change transport of the pulled-back metric of a complex-linear map commutes with
-multiplication by `i`. -/
+multiplication by $`i`. -/
 theorem Compatible.metricChangeTransport_frameMetric_I_smul (hJ : ω.Compatible J)
     (hφ : Function.Injective φ) (hφJ : ∀ v, φ (Complex.I • v) = J (φ v)) (v : G) :
     (ω.frameMetric J φ).metricChangeTransport (Complex.I • v) =
@@ -149,15 +162,16 @@ theorem Compatible.metricChangeTransport_frameMetric_I_smul (hJ : ω.Compatible 
   rw [hk] at h
   rw [← he, ← he, h, LinearIsometryEquiv.apply_symm_apply]
 
-/-- **The unitarization is complex linear.** -/
+/-- *The unitarization is complex linear.* -/
 theorem Compatible.unitarization_I_smul (hJ : ω.Compatible J) (hφ : Function.Injective φ)
     (hφJ : ∀ v, φ (Complex.I • v) = J (φ v)) (v : G) :
     ω.unitarization J φ (Complex.I • v) = J (ω.unitarization J φ v) := by
   rw [unitarization_apply, hJ.metricChangeTransport_frameMetric_I_smul hφ hφJ, hφJ,
     unitarization_apply]
 
-/-- **The unitarization is an isometry** from the real inner product `Re ⟪·, ·⟫` of `G` to the
-metric `ω(·, J ·)`. -/
+/-- *The unitarization is an isometry* from the real inner product
+$`\operatorname{Re} \langle \cdot, \cdot \rangle` of {lean}`G` to the metric
+$`\omega(\cdot, J \cdot)`. -/
 theorem Compatible.apply_unitarization_apply_unitarization (hJ : ω.Compatible J)
     (hφ : Function.Injective φ) (v w : G) :
     ω (ω.unitarization J φ v) (J (ω.unitarization J φ w)) = (inner ℂ v w).re := by
@@ -165,8 +179,8 @@ theorem Compatible.apply_unitarization_apply_unitarization (hJ : ω.Compatible J
     (hJ.isStrictlyPositive_frameMetric hφ) v w
   rwa [frameMetric_apply, real_inner_eq_re_inner ℂ, RCLike.re_to_complex] at h
 
-/-- **The unitarization is symplectic**: it carries the standard symplectic form `Im ⟪·, ·⟫` of
-`G` to `ω`. -/
+/-- *The unitarization is symplectic*: it carries the standard symplectic form
+$`\operatorname{Im} \langle \cdot, \cdot \rangle` of {lean}`G` to {lean}`ω`. -/
 theorem Compatible.apply_unitarization_unitarization (hJ : ω.Compatible J)
     (hφ : Function.Injective φ) (hφJ : ∀ v, φ (Complex.I • v) = J (φ v)) (v w : G) :
     ω (ω.unitarization J φ v) (ω.unitarization J φ w) = (inner ℂ v w).im := by
@@ -188,9 +202,9 @@ theorem Compatible.unitarization_injective (hJ : ω.Compatible J) (hφ : Functio
     (ContinuousLinearMap.isStrictlyPositive_metricChangeTransport
       (hJ.isStrictlyPositive_frameMetric hφ)).isUnit).1
 
-/-- **A unitary frame is its own unitarization.** If `φ` already carries `Re ⟪·, ·⟫` to the metric
-`ω(·, J ·)`, its pulled-back metric is the real inner product of `G`, whose transport is the
-identity. -/
+/-- *A unitary frame is its own unitarization.* If {lean}`φ` already carries
+$`\operatorname{Re} \langle \cdot, \cdot \rangle` to the metric $`\omega(\cdot, J \cdot)`, its
+pulled-back metric is the real inner product of {lean}`G`, whose transport is the identity. -/
 theorem unitarization_eq_self (hu : ∀ v w, ω (φ v) (J (φ w)) = (inner ℂ v w).re) :
     ω.unitarization J φ = φ := by
   have hk : ω.frameMetric J φ = innerSL ℝ := by
@@ -200,8 +214,9 @@ theorem unitarization_eq_self (hu : ∀ v w, ω (φ v) (J (φ w)) = (inner ℂ v
   rw [unitarization_apply, hk, ContinuousLinearMap.metricChangeTransport_innerSL, one_apply_eq_self]
 
 omit [FiniteDimensional ℂ G] in
-/-- **Two unitary frames differ by a unitary automorphism.** If `ψ₁ : G → V` is unitary and
-`ψ₂ : G ≃ V` is a unitary isomorphism, then `ψ₂⁻¹ ∘ ψ₁` preserves the inner product of `G`. -/
+/-- *Two unitary frames differ by a unitary automorphism.* If $`\psi_1 : G \to V` is unitary and
+$`\psi_2 : G \simeq V` is a unitary isomorphism, then $`\psi_2^{-1} \circ \psi_1` preserves the
+inner product of {lean}`G`. -/
 theorem inner_symm_apply_symm_apply_of_unitary {ψ₁ : G →ₗ[ℝ] V} {ψ₂ : G ≃ₗ[ℝ] V}
     (hψ₁ : ∀ v w, ω (ψ₁ v) (J (ψ₁ w)) = (inner ℂ v w).re)
     (hψ₁' : ∀ v w, ω (ψ₁ v) (ψ₁ w) = (inner ℂ v w).im)

@@ -12,29 +12,44 @@ public import TauCeti.Geometry.ScatteringDiagram.DirectedWall.RestrictScalars
 import all TauCeti.Geometry.ScatteringDiagram.DirectedDiagram.Map
 import all TauCeti.Geometry.ScatteringDiagram.DirectedWall.Map
 import all TauCeti.Geometry.ScatteringDiagram.DirectedWall.RestrictScalars
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction of scalars for directed scattering diagrams
 
-Restricting scalars in every wall of a directed diagram `D` over a commutative `ℚ`-algebra `R`
-to a smaller `ℚ`-algebra `K` yields `D.restrictScalars K` for `H.restrictScalars K` with the
-same active walls at every cutoff (`active_restrictScalars`) and path products transported by
-the inverse finite scalar-tower comparison (`levelPathProduct_restrictScalars`). Hence scalar
-restriction preserves and reflects consistency, transport equivalence and outgoing completions.
+Restricting scalars in every wall of a directed diagram $`D` over a commutative
+$`\mathbb{Q}`-algebra $`R` to a smaller $`\mathbb{Q}`-algebra $`K` yields
+{forward (full := TauCeti.DirectedDiagram.restrictScalars)}`restrictScalars` applied to $`D` and
+$`K`, over the wall spaces of $`H` restricted to $`K`
+({name (full := TauCeti.DirectedWallSpaces.restrictScalars)}`DirectedWallSpaces.restrictScalars`),
+with the same active walls at every cutoff
+({forward (full := TauCeti.DirectedDiagram.active_restrictScalars)}`active_restrictScalars`) and
+path products transported by the inverse finite scalar-tower comparison
+({forward (full := TauCeti.DirectedDiagram.levelPathProduct_restrictScalars)}`levelPathProduct_restrictScalars`).
+Hence scalar restriction preserves and reflects consistency, transport equivalence and outgoing
+completions.
 
-Composing with `DirectedDiagram.map` and `ofRestrictScalars` yields cross-ring coefficient
-changes (`mapRestrictScalars`), preserving consistency, transport equivalence and outgoing
-completions even when projected labels vanish and for noncommuting successive crossings.
+Composing with {name (full := TauCeti.DirectedDiagram.map)}`DirectedDiagram.map` and
+{forward (full := TauCeti.DirectedDiagram.ofRestrictScalars)}`ofRestrictScalars` yields cross-ring
+coefficient changes
+({forward (full := TauCeti.DirectedDiagram.mapRestrictScalars)}`mapRestrictScalars`), preserving
+consistency, transport equivalence and outgoing completions even when projected labels vanish and
+for noncommuting successive crossings.
 
 For the wall-crossing formalism see Kontsevich and Soibelman,
 [arXiv:1303.3253v2](https://arxiv.org/abs/1303.3253v2), §2.1.
 
-Adapted from `Mei/Geometry/ScatteringDiagram/DirectedDiagram/RestrictScalars.lean` in
-[yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei),
-commit `89e818a8131530bb5a695081c1a5b01653ff6fea` (Apache 2.0, copyright 2026 Mei contributors,
-author: Claude Code). Coefficient ring changes follow T. Mandel, *Scattering diagrams, theta
-functions, and refined tropical curve counts*,
+Adapted from [Mei/Geometry/ScatteringDiagram/DirectedDiagram/RestrictScalars.lean][RestrictScalars]
+in [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
+[89e818a8131530bb5a695081c1a5b01653ff6fea][Mei-89e818a] (Apache 2.0, copyright 2026 Mei
+contributors, author: Claude Code). Coefficient ring changes follow T. Mandel, *Scattering diagrams,
+theta functions, and refined tropical curve counts*,
 [arXiv:1503.06183v5](https://arxiv.org/abs/1503.06183v5), Example 2.1(i).
+
+[RestrictScalars]: https://github.com/yuma-mizuno-lean/Mei/blob/89e818a8131530bb5a695081c1a5b01653ff6fea/Mei/Geometry/ScatteringDiagram/DirectedDiagram/RestrictScalars.lean
+[Mei-89e818a]: https://github.com/yuma-mizuno-lean/Mei/tree/89e818a8131530bb5a695081c1a5b01653ff6fea
 -/
 
 public section
@@ -97,14 +112,16 @@ variable (D : DirectedDiagram (d := d) h H ι)
   rw [← active_restrictScalars (K := K), restrictScalars_ofRestrictScalars]
 
 variable (K) in
-/-- Paths avoiding the active walls of `D` avoid those of its restriction, keeping vertices. -/
+/-- Paths avoiding the active walls of {lean}`D` avoid those of its restriction, keeping vertices.
+-/
 def restrictScalarsLevelPath (k : ℕ) :
     WallComplement (D.levelSupport k) ⥤q WallComplement ((D.restrictScalars K).levelSupport k) :=
   WallComplement.restrictPrefunctor (D.levelSupport k)
     (Set.equivOfEq (D.active_restrictScalars (K := K) k))
 
 variable (K) in
-/-- Paths avoiding the active walls of the restriction avoid those of `D`, keeping vertices. -/
+/-- Paths avoiding the active walls of the restriction avoid those of {lean}`D`, keeping vertices.
+-/
 def ofRestrictScalarsLevelPath (k : ℕ) :
     WallComplement ((D.restrictScalars K).levelSupport k) ⥤q WallComplement (D.levelSupport k) :=
   WallComplement.restrictPrefunctor ((D.restrictScalars K).levelSupport k)
@@ -135,7 +152,7 @@ theorem levelPathProduct_restrictScalars (k : ℕ)
   -- The equivalence of active sets preserves the underlying wall index by definition.
   rfl
 
-/-- A finite path product of the restriction is computed by the corresponding path of `D`. -/
+/-- A finite path product of the restriction is computed by the corresponding path of {lean}`D`. -/
 theorem levelPathProduct_restrictScalars_eq (k : ℕ)
     {x y : WallComplement ((D.restrictScalars K).levelSupport k)} (p : AdmissiblePLPath x y) :
     (D.restrictScalars K).levelPathProduct k p =
@@ -211,8 +228,8 @@ variable {S L' : Type*} [CommRing S] [Algebra ℚ S] [SMul K S]
   (hf : ∀ n m, ∀ x ∈ (H.restrictScalars K).wall n m, f x ∈ (H'.restrictScalars K).wall n m)
   (D : DirectedDiagram (d := d) h H ι)
 
-/-- Change the coefficient ring of every wall along a `K`-linear fixed-degree graded Lie
-homomorphism `f` preserving the restricted wall spaces. -/
+/-- Change the coefficient ring of every wall along a {lean}`K`-linear fixed-degree graded Lie
+homomorphism {lean}`f` preserving the restricted wall spaces. -/
 def mapRestrictScalars : DirectedDiagram (d := d) h H' ι :=
   ((D.restrictScalars K).map f hf).ofRestrictScalars
 
@@ -245,7 +262,8 @@ theorem active_mapRestrictScalars_subset (k : ℕ) :
     restrictScalars_mapRestrictScalars, ← active_restrictScalars (K := K) (D := D)]
   exact (D.restrictScalars K).active_map_subset f hf k
 
-/-- A path for `D` gives one for `D.mapRestrictScalars f hf` by forgetting killed walls. -/
+/-- A path for {lean}`D` gives one for {lean}`D.mapRestrictScalars f hf` by forgetting killed walls.
+-/
 def mapRestrictScalarsLevelPath (k : ℕ) :
     WallComplement (D.levelSupport k) ⥤q
       WallComplement ((D.mapRestrictScalars f hf).levelSupport k) :=

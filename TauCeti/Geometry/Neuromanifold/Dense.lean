@@ -7,26 +7,33 @@ module
 
 public import Mathlib.Data.Matrix.Mul
 public import TauCeti.Geometry.Neuromanifold.Composition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dense layers
 
-A dense affine layer with finite input index type `ι` and output index type `ο` has as
-parameters a weight matrix `A : Matrix ο ι R` and a bias vector `b : ο → R`, and realizes
-`x ↦ A *ᵥ x + b`. Setting the bias to zero recovers the bias-free (linear) layer, which as
-a realization map is Mathlib's `Matrix.mulVec` itself.
+A dense affine layer with finite input index type $`\iota` and output index type {forward_lean}`ο`
+has as parameters a weight matrix {forward_lean}`(A : Matrix ο ι R)` and a bias vector
+{forward_lean}`(b : ο → R)`, and realizes $`x \mapsto A \cdot x + b`. Setting the bias to zero
+recovers the bias-free (linear) layer, which as a realization map is Mathlib's {name}`Matrix.mulVec`
+itself.
 
-For presenting these layers with parameters indexed by a single type, `linearParameterEquiv`
-identifies `ο × ι → R` with the weight matrices and `denseParameterEquiv` identifies
-`ο × ι ⊕ ο → R` with the weight-bias pairs.
+For presenting these layers with parameters indexed by a single type,
+{forward (full := TauCeti.Neuromanifold.linearParameterEquiv)}`linearParameterEquiv` identifies
+{forward_lean}`ο × ι → R` with the weight matrices and
+{forward (full := TauCeti.Neuromanifold.denseParameterEquiv)}`denseParameterEquiv` identifies
+{forward_lean}`ο × ι ⊕ ο → R` with the weight-bias pairs.
 
-As a first application of `compose`, two bias-free dense layers with identity activation
-realize `x ↦ (B * A) *ᵥ x`, so their neuromanifold is the image of the matrix products
-`B * A` under matrix evaluation. The parameter space is the full product of the two weight
-spaces; no claim is made that distinct weight pairs realize distinct functions.
+As a first application of {forward_lean (ns := TauCeti.Neuromanifold)}`compose`, two bias-free dense
+layers with identity activation realize $`x \mapsto (B \cdot A) \cdot x`, so their neuromanifold is
+the image of the matrix products $`B \cdot A` under matrix evaluation. The parameter space is the
+full product of the two weight spaces; no claim is made that distinct weight pairs realize distinct
+functions.
 
 This is the two-layer linear network of Marchetti–Shahverdi–Mereta–Trager–Kohn,
-*Algebra Unveils Deep Learning — An Invitation to Neuroalgebraic Geometry*,
+_Algebra Unveils Deep Learning — An Invitation to Neuroalgebraic Geometry_,
 [arXiv:2501.18915v2](https://arxiv.org/abs/2501.18915v2), Appendix A.
 -/
 
@@ -80,7 +87,7 @@ section Dense
 
 variable [NonUnitalNonAssocSemiring R] [Fintype ι]
 
-/-- The dense affine layer: the parameters `(A, b)` realize `x ↦ A *ᵥ x + b`. -/
+/-- The dense affine layer: the parameters $`(A, b)` realize $`x \mapsto A \cdot x + b`. -/
 def dense : Matrix ο ι R × (ο → R) → (ι → R) → ο → R := fun p x => p.1 *ᵥ x + p.2
 
 /-- A dense layer applies its weight matrix and adds its bias. -/
@@ -92,7 +99,7 @@ theorem dense_apply_apply (A : Matrix ο ι R) (b : ο → R) (x : ι → R) (i 
     dense (A, b) x i = ∑ j, A i j * x j + b i := by
   simp [mulVec, dotProduct]
 
-/-- A dense layer with zero bias is the linear layer `Matrix.mulVec`. -/
+/-- A dense layer with zero bias is the linear layer {name}`Matrix.mulVec`. -/
 @[simp] theorem dense_mk_zero (A : Matrix ο ι R) : dense (A, 0) = A.mulVec := by
   funext x
   simp
@@ -111,7 +118,7 @@ theorem compose_mulVec_mulVec (A : Matrix κ ι R) (B : Matrix ο κ R) :
   simp [mulVec_mulVec]
 
 /-- The neuromanifold of two bias-free dense layers with identity activation is the image
-under matrix evaluation of the products `B * A` of their weight matrices. -/
+under matrix evaluation of the products $`B \cdot A` of their weight matrices. -/
 theorem realizedFunctions_compose_mulVec_mulVec :
     realizedFunctions (compose (Matrix.mulVec : Matrix κ ι R → (ι → R) → κ → R)
         (Matrix.mulVec : Matrix ο κ R → (κ → R) → ο → R)) =

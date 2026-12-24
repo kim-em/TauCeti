@@ -12,6 +12,8 @@ public import TauCeti.Algebra.DirectSum.Supported
 import Mathlib.LinearAlgebra.DFinsupp
 import TauCeti.Algebra.Lie.Basic
 
+set_option doc.verso true
+
 /-!
 # Wall spaces at a joint
 
@@ -26,15 +28,19 @@ lattice. The algebraic statement also applies to an arbitrary set of tangent
 vectors. It uses the contracted-bracket law and the existing vanishing
 criterion for a homogeneous bracket.
 
-Adapted from `Mei/Geometry/ScatteringDiagram/WallSpace/Joint.lean` in
-[yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`bf3986029ff4d3eb4025d4067489511b0724374e` (Apache 2.0).
-The supported-ray inclusion and homogeneous membership results follow the same
-file at `b8e87a259d4a511370e5f8365cc9bc604614d979`.
+Adapted from
+[Mei/Geometry/ScatteringDiagram/WallSpace/Joint.lean](https://github.com/yuma-mizuno-lean/Mei/blob/bf3986029ff4d3eb4025d4067489511b0724374e/Mei/Geometry/ScatteringDiagram/WallSpace/Joint.lean)
+in [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
+[bf3986029ff4d3eb4025d4067489511b0724374e][Mei-bf39860] (Apache 2.0). The supported-ray inclusion
+and homogeneous membership results follow the same file at
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2].
 
 For the joint calculation in the directed setting, see Travis Mandel,
-*Scattering diagrams, theta functions, and refined tropical curve counts*,
+_Scattering diagrams, theta functions, and refined tropical curve counts_,
 Theorem 2.6.
+
+[Mei-bf39860]: https://github.com/yuma-mizuno-lean/Mei/tree/bf3986029ff4d3eb4025d4067489511b0724374e
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section
@@ -160,8 +166,8 @@ section Decomposition
 variable [DecidableEq Γ] [_root_.DirectSum.Decomposition ℒ]
 
 variable {W} in
-/-- The degree-`n` component of a transverse joint element lies in the sum of
-degree-`n` wall spaces whose normals annihilate the tangent set. -/
+/-- The degree-{lean}`n` component of a transverse joint element lies in the sum of
+degree-{lean}`n` wall spaces whose normals annihilate the tangent set. -/
 theorem homogeneousComponent_mem_iSup_wall_of_mem_transverseJointSubmodule {x : L}
     (hx : x ∈ H.transverseJointSubmodule W) (n : Γ) :
     homogeneousComponent ℒ n x ∈

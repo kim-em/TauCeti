@@ -8,26 +8,33 @@ module
 public import TauCeti.Geometry.RealAlgebraic.Semialgebraic.Uniform.TarskiQuery
 import TauCeti.Algebra.MvPolynomial.Equiv
 import TauCeti.Geometry.RealAlgebraic.SignDetermination.WholeLine
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform projection over real closed fields
 
-`isUniformlySemialgebraic_exists_sign_eval_map_eq` tests whether a sign condition on a
-parametric family is realizable on the line. First fix which polynomials specialize to
-zero. The product of the others then specializes to the sampling polynomial. The test
-`SignDetermination.exists_sign_eval_eq_iff_tarskiQuery` uses Tarski queries at roots of
-the sampling polynomial times its derivative, together with signs at both ends of the line.
+{forward (full := TauCeti.isUniformlySemialgebraic_exists_sign_eval_map_eq)}`isUniformlySemialgebraic_exists_sign_eval_map_eq`
+tests whether a sign condition on a parametric family is realizable on the line. First fix which
+polynomials specialize to zero. The product of the others then specializes to the sampling
+polynomial. The test
+{name (full := TauCeti.SignDetermination.exists_sign_eval_eq_iff_tarskiQuery)}`SignDetermination.exists_sign_eval_eq_iff_tarskiQuery`
+uses Tarski queries at roots of the sampling polynomial times its derivative, together with signs at
+both ends of the line.
 
-`IsUniformlySemialgebraic.exists_optionElim` and `IsUniformlySemialgebraic.exists_sumElim`
-eliminate one variable and a finite block of variables, respectively. The resulting
-integer polynomials and the condition on their signs are independent of the field.
+{forward (full := TauCeti.IsUniformlySemialgebraic.exists_optionElim)}`IsUniformlySemialgebraic.exists_optionElim`
+and
+{forward (full := TauCeti.IsUniformlySemialgebraic.exists_sumElim)}`IsUniformlySemialgebraic.exists_sumElim`
+eliminate one variable and a finite block of variables, respectively. The resulting integer
+polynomials and the condition on their signs are independent of the field.
 
 ## References
 
-* J. Bochnak, M. Coste and M.-F. Roy, *Real Algebraic Geometry*, Theorem 1.4.2.
-* S. Basu, R. Pollack and M.-F. Roy, *Algorithms in Real Algebraic Geometry*, second
+* J. Bochnak, M. Coste and M.-F. Roy, _Real Algebraic Geometry_, Theorem 1.4.2.
+* S. Basu, R. Pollack and M.-F. Roy, _Algorithms in Real Algebraic Geometry_, second
   edition, Theorem 2.76. Here signed subresultant coefficients compute the Tarski queries.
-* B. Braams, `lean-POLY` (ee86ee8), `POLY/Semialgebraic/Projection.lean`, for a prior
+* B. Braams, lean-POLY (ee86ee8), file POLY/Semialgebraic/Projection.lean, for a prior
   formalization of uniform realizability and one-coordinate projection.
 -/
 
@@ -84,7 +91,7 @@ theorem isUniformlySemialgebraic_exists_sign_eval_map_eq [Finite ι]
 
 namespace IsUniformlySemialgebraic
 
-/-- Existential quantification over the coordinate `none` preserves uniform
+/-- Existential quantification over the coordinate {name}`none` preserves uniform
 semialgebraicity. The other coordinates are arbitrary parameters. -/
 theorem exists_optionElim {S : RealClosedPred.{u} (Option σ)} (hS : IsUniformlySemialgebraic S) :
     IsUniformlySemialgebraic fun R _ _ _ _ x => ∃ t : R, S R fun o => o.elim t x := by

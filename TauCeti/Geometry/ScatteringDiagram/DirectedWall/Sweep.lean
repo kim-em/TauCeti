@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Convex.PolyhedralCochain.Coorientation
 public import TauCeti.Geometry.Convex.PolyhedralCochain.Sweep.Basic
 public import TauCeti.Geometry.ScatteringDiagram.DirectedWall.PureBirth
 
+set_option doc.verso true
+
 /-!
 # Outgoing walls from swept joints
 
@@ -16,12 +18,17 @@ A nonzero homogeneous obstruction coefficient at a transverse joint gives a wall
 the negative-ray sweep. Its coorientation is the contracted joint orientation, and
 the logarithm of its label at the birth order is the negative of the coefficient.
 
-Adapted from `Mei/Geometry/ScatteringDiagram/DirectedWall/Sweep.lean` and
-`WallSpace/Coorientation.lean` in [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei),
-commit `b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0, original copyright 2026
-Mei contributors, original author Codex). The construction follows Mandel,
-*Scattering diagrams, theta functions, and refined tropical curve counts*, Theorem 2.6,
-and Gross–Hacking–Keel–Kontsevich, *Canonical bases for cluster algebras*, Appendix C.
+Adapted from [Mei/Geometry/ScatteringDiagram/DirectedWall/Sweep.lean][Sweep] and
+[WallSpace/Coorientation.lean][Coorientation] in
+[yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0, original copyright 2026 Mei
+contributors, original author Codex). The construction follows Mandel, _Scattering diagrams, theta
+functions, and refined tropical curve counts_, Theorem 2.6, and Gross–Hacking–Keel–Kontsevich,
+_Canonical bases for cluster algebras_, Appendix C.
+
+[Sweep]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/ScatteringDiagram/DirectedWall/Sweep.lean
+[Coorientation]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/ScatteringDiagram/WallSpace/Coorientation.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section

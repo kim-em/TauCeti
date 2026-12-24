@@ -7,35 +7,39 @@ module
 
 public import TauCeti.Geometry.MeasureTheory.Rectifiable.Tangent.Approximate
 public import TauCeti.Geometry.MeasureTheory.Rectifiable.Tangent.Uniqueness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Approximate tangent planes in an open set
 
 Existence and almost-everywhere uniqueness of approximate tangent planes
-(`Tangent/Approximate.lean`, `Tangent/Uniqueness.lean`) are stated for sets of locally finite
-measure in the whole space. This file localizes them to a countably rectifiable set whose
-intersections with the compact subsets of an open set `Ω` have finite measure, by covering `Ω` with
-countably many balls compactly contained in `Ω`
-(`TauCeti.CountablyRectifiable.ae_existsUnique_densityZeroOutsideCones`). As a consequence, at
-almost every point of a null-measurable subset of such a set, the plane of the subset is the unique
-plane of the larger set (`TauCeti.CountablyRectifiable.ae_densityZeroOutsideCones_of_subset`).
-Applied to the union of two such sets, this shows that at almost every common point their planes
-agree, and are planes of the union
-(`TauCeti.CountablyRectifiable.ae_densityZeroOutsideCones_union`).
+({module}`TauCeti.Geometry.MeasureTheory.Rectifiable.Tangent.Approximate`,
+{module}`TauCeti.Geometry.MeasureTheory.Rectifiable.Tangent.Uniqueness`) are stated for sets of
+locally finite measure in the whole space. This file localizes them to a countably rectifiable set
+whose intersections with the compact subsets of an open set $`\Omega` have finite measure, by
+covering $`\Omega` with countably many balls compactly contained in $`\Omega`
+({forward}`TauCeti.CountablyRectifiable.ae_existsUnique_densityZeroOutsideCones`). As a consequence,
+at almost every point of a null-measurable subset of such a set, the plane of the subset is the
+unique plane of the larger set
+({forward}`TauCeti.CountablyRectifiable.ae_densityZeroOutsideCones_of_subset`). Applied to the union
+of two such sets, this shows that at almost every common point their planes agree, and are planes of
+the union ({forward}`TauCeti.CountablyRectifiable.ae_densityZeroOutsideCones_union`).
 
 ## Main declarations
 
-* `TauCeti.CountablyRectifiable.ae_existsUnique_densityZeroOutsideCones`: approximate tangent
-  planes exist and are unique almost everywhere on a countably rectifiable set of locally finite
-  measure in an open set.
-* `TauCeti.CountablyRectifiable.ae_densityZeroOutsideCones_of_subset`: the plane of a
+* {forward}`TauCeti.CountablyRectifiable.ae_existsUnique_densityZeroOutsideCones`: approximate
+  tangent planes exist and are unique almost everywhere on a countably rectifiable set of locally
+  finite measure in an open set.
+* {forward}`TauCeti.CountablyRectifiable.ae_densityZeroOutsideCones_of_subset`: the plane of a
   null-measurable subset of such a set is almost everywhere the unique plane of the larger set.
-* `TauCeti.CountablyRectifiable.ae_densityZeroOutsideCones_union`: the planes of two such sets
-  agree almost everywhere where the sets meet.
+* {forward}`TauCeti.CountablyRectifiable.ae_densityZeroOutsideCones_union`: the planes of two such
+  sets agree almost everywhere where the sets meet.
 
 ## References
 
-* L. Simon, *Introduction to Geometric Measure Theory*, Chapter 3, §1 (approximate tangent planes).
+* L. Simon, _Introduction to Geometric Measure Theory_, Chapter 3, §1 (approximate tangent planes).
 -/
 
 public section
@@ -50,10 +54,10 @@ namespace TauCeti
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   [MeasurableSpace V] [BorelSpace V] {k : ℕ}
 
-/-- **Approximate tangent planes in an open set.** Let `S` be a null-measurable, countably
-`k`-rectifiable set whose intersections with the compact subsets of an open set `Ω` have finite
-`μHE[k]` measure. At almost every point of `S` in `Ω` there is a unique `k`-plane outside every
-cone about which `S` has density zero. -/
+/-- *Approximate tangent planes in an open set.* Let {lean}`S` be a null-measurable, countably
+{lean}`k`-rectifiable set whose intersections with the compact subsets of an open set {lean}`Ω` have
+finite $`\mu_{\mathrm{HE}}[k]` measure. At almost every point of {lean}`S` in {lean}`Ω` there is a
+unique {lean}`k`-plane outside every cone about which {lean}`S` has density zero. -/
 theorem CountablyRectifiable.ae_existsUnique_densityZeroOutsideCones {Ω S : Set V} (hΩ : IsOpen Ω)
     (hS : CountablyRectifiable k S) (hSm : NullMeasurableSet S μHE[k])
     (hfin : ∀ K, IsCompact K → K ⊆ Ω → μHE[k] (S ∩ K) ≠ ∞) :
@@ -94,11 +98,11 @@ theorem CountablyRectifiable.ae_existsUnique_densityZeroOutsideCones {Ω S : Set
   obtain ⟨c, hcT, hxc⟩ := mem_iUnion₂.1 hxT
   exact hx ⟨c, hcT⟩ hxc hxS
 
-/-- Let `U` be a null-measurable, countably `k`-rectifiable set whose intersections with the compact
-subsets of an open set `Ω` have finite `μHE[k]` measure, and let `S ⊆ U` be null-measurable. If at
-almost every point `x` of `S` in `Ω` the set `S` has density zero outside every cone about the
-`k`-plane `P x`, then at almost every such point `P x` is also the unique `k`-plane with this
-property for `U`. -/
+/-- Let {lean}`U` be a null-measurable, countably {lean}`k`-rectifiable set whose intersections with
+the compact subsets of an open set {lean}`Ω` have finite $`\mu_{\mathrm{HE}}[k]` measure, and let
+$`S \subseteq U` be null-measurable. If at almost every point $`x` of {lean}`S` in {lean}`Ω` the set
+{lean}`S` has density zero outside every cone about the {lean}`k`-plane $`P(x)`, then at almost
+every such point $`P(x)` is also the unique {lean}`k`-plane with this property for {lean}`U`. -/
 theorem CountablyRectifiable.ae_densityZeroOutsideCones_of_subset {Ω S U : Set V} (hΩ : IsOpen Ω)
     (hU : CountablyRectifiable k U) (hUm : NullMeasurableSet U μHE[k])
     (hfin : ∀ K, IsCompact K → K ⊆ Ω → μHE[k] (U ∩ K) ≠ ∞)
@@ -118,10 +122,11 @@ theorem CountablyRectifiable.ae_densityZeroOutsideCones_of_subset {Ω S U : Set 
     (hSuniq _ (hP x hxS) (hPx hxΩ hxS)).trans (hSuniq Q hQ (hQc.mono hsub)).symm
   simpa only [heq] using And.intro hQc hQuniq
 
-/-- Let `S₁` and `S₂` be null-measurable, countably `k`-rectifiable sets whose intersections with
-the compact subsets of an open set `Ω` have finite `μHE[k]` measure. At almost every point of their
-union in `Ω`, the plane outside whose cones either set has density zero is one for the union. In
-particular, where the two sets meet, their planes agree. -/
+/-- Let {lean}`S₁` and {lean}`S₂` be null-measurable, countably {lean}`k`-rectifiable sets whose
+intersections with the compact subsets of an open set {lean}`Ω` have finite $`\mu_{\mathrm{HE}}[k]`
+measure. At almost every point of their union in {lean}`Ω`, the plane outside whose cones either set
+has density zero is one for the union. In particular, where the two sets meet, their planes agree.
+-/
 theorem CountablyRectifiable.ae_densityZeroOutsideCones_union {Ω S₁ S₂ : Set V} (hΩ : IsOpen Ω)
     (hS₁ : CountablyRectifiable k S₁) (hS₁m : NullMeasurableSet S₁ μHE[k])
     (hfin₁ : ∀ K, IsCompact K → K ⊆ Ω → μHE[k] (S₁ ∩ K) ≠ ∞)

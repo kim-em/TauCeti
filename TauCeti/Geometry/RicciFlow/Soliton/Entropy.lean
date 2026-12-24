@@ -16,20 +16,23 @@ import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.Non
 import TauCeti.Geometry.Manifold.VectorBundle.NondegenerateMetric.Family
 import TauCeti.Geometry.RicciFlow.Scalar.Evolution
 
+set_option doc.verso true
+
 /-!
 # Pointwise entropy and gradient Ricci solitons
 
 Along Ricci flow with a smooth conjugate-heat potential, the entropy factor
-`W = τ (2 Δf - |grad f|² + R) + f - dim M` satisfies a pointwise identity for
-`∂ₜ W + Δ W - 2 dW(∇f)` at nonzero time. The identity gives twice `τ = -t`
-times the sum of squared coefficients of `Ric + Hess f - g / (2τ)` in any
-orthonormal basis at that time. Vanishing of the evolution expression on the slice yields
-the gradient soliton equation, with a positive soliton constant when `t < 0`.
-Local vanishing of the entropy factor in time at each point implies this criterion.
+$`W = \tau (2 \Delta f - |\operatorname{grad} f|^2 + R) + f - \dim M` satisfies a pointwise identity
+for $`\partial_t W + \Delta W - 2\, dW(\nabla f)` at nonzero time. The identity gives twice
+$`\tau = -t` times the sum of squared coefficients of
+$`\operatorname{Ric} + \operatorname{Hess} f - g / (2\tau)` in any orthonormal basis at that time.
+Vanishing of the evolution expression on the slice yields the gradient soliton equation, with a
+positive soliton constant when $`t < 0`. Local vanishing of the entropy factor in time at each point
+implies this criterion.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Proposition 9.32 and Lemma 9.33.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Proposition 9.32 and Lemma 9.33.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/
@@ -47,7 +50,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [IsManifold I ∞ M]
 
-/-- Perelman's entropy factor for the potential `f` and backward time `τ`. -/
+/-- Perelman's entropy factor for the potential {lean}`f` and backward time {lean}`τ`. -/
 def entropyFactor
     (r : ContMDiffRiemannianMetric I ∞ E (TangentSpace I : M → Type _))
     (τ : ℝ) (f : M → ℝ) (x : M) : ℝ :=
@@ -66,7 +69,7 @@ theorem entropyFactor_def
         f x - (Module.finrank ℝ E : ℝ) := by
   simp only [entropyFactor]
 
-/-- A `C^(n+2)` potential has a `C^n` spatial entropy factor. -/
+/-- A $`C^{n+2}` potential has a $`C^n` spatial entropy factor. -/
 theorem contMDiff_entropyFactor {n : ℕ∞}
     (r : ContMDiffRiemannianMetric I ∞ E (TangentSpace I : M → Type _))
     (τ : ℝ) {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) ((n : ℕ∞ω) + 2) f) :
@@ -105,7 +108,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [IsManifold I ∞ M]
 
-/-- The time derivative of the entropy factor at backward time `-t`, expressed in terms
+/-- The time derivative of the entropy factor at backward time $`-t`, expressed in terms
 of derivatives of its four scalar components. -/
 theorem hasDerivAt_entropyFactor
     (r : ℝ → ContMDiffRiemannianMetric I ∞ E (TangentSpace I : M → Type _))
@@ -128,9 +131,9 @@ theorem hasDerivAt_entropyFactor
     rfl
   · simp only [Pi.neg_apply, Pi.add_apply, Pi.sub_apply, id_eq, neg_one_mul]
 
-/-- The quantity `∂ₜ W + ΔW - 2 dW(∇f)` at `(t, x)`, where `W` is the entropy factor
-of `r s` and `f s` at backward time `τ = -s`. The Laplacian and gradient use the metric
-`r t`, and the drift uses the gradient of `f t`. -/
+/-- The quantity $`\partial_t W + \Delta W - 2\, dW(\nabla f)` at $`(t, x)`, where $`W` is the
+entropy factor of $`r(s)` and $`f(s)` at backward time $`\tau = -s`. The Laplacian and gradient use
+the metric {lean}`r t`, and the drift uses the gradient of {lean}`f t`. -/
 def entropyFactorEvolution
     (r : ℝ → ContMDiffRiemannianMetric I ∞ E (TangentSpace I : M → Type _))
     (f : ℝ → M → ℝ) (t : ℝ) (x : M) : ℝ :=
@@ -310,9 +313,10 @@ private theorem entropyFactor_laplaceBeltrami_and_mvfderiv (τ : ℝ) {φ : M �
     and_self]
 
 /-- Along Ricci flow with Levi-Civita connections, a smooth potential satisfying the conjugate-heat
-potential equation at a nonzero time `t` has `∂ₜ W + ΔW - 2 dW(∇f)` equal to `2τ` times the
-sum of squared coefficients of `Ric + Hess f - g / (2τ)` in any orthonormal basis, where
-`τ = -t`. -/
+potential equation at a nonzero time {lean}`t` has $`\partial_t W + \Delta W - 2\, dW(\nabla f)`
+equal to $`2\tau` times the sum of squared coefficients of
+$`\operatorname{Ric} + \operatorname{Hess} f - g / (2\tau)` in any orthonormal basis, where
+$`\tau = -t`. -/
 theorem entropyFactorEvolution_eq_two_mul_neg_mul_sum_sq
     (hr : ∀ s, g.metric s = (r s).toNondegenerateMetric)
     (hcov : ∀ s, (g.metric s).IsLeviCivitaConnection (cov s))
@@ -377,8 +381,8 @@ theorem entropyFactorEvolution_eq_two_mul_neg_mul_sum_sq
   ring
 
 /-- At a nonzero time of a Ricci flow with a smooth conjugate-heat potential, vanishing of
-`∂ₜ W + ΔW - 2 dW(∇f)` throughout the slice gives the gradient Ricci soliton equation with
-constant `1 / (2τ)`, where `τ = -t`. -/
+$`\partial_t W + \Delta W - 2\, dW(\nabla f)` throughout the slice gives the gradient Ricci soliton
+equation with constant $`1 / (2\tau)`, where $`\tau = -t`. -/
 theorem satisfiesGradientRicciSolitonEquation_of_entropyFactorEvolution_eq_zero
     (hr : ∀ s, g.metric s = (r s).toNondegenerateMetric)
     (hcov : ∀ s, (g.metric s).IsLeviCivitaConnection (cov s))
@@ -429,7 +433,7 @@ theorem satisfiesGradientRicciSolitonEquation_of_entropyFactorEvolution_eq_zero
   exact sub_eq_zero.mp huv
 
 /-- Local vanishing in time of the entropy factor at each point gives the gradient Ricci
-soliton equation on the slice with constant `1 / (2τ)`, where `τ = -t`. -/
+soliton equation on the slice with constant $`1 / (2\tau)`, where $`\tau = -t`. -/
 theorem satisfiesGradientRicciSolitonEquation_of_entropyFactor_eventually_eq_zero
     (hr : ∀ s, g.metric s = (r s).toNondegenerateMetric)
     (hcov : ∀ s, (g.metric s).IsLeviCivitaConnection (cov s))

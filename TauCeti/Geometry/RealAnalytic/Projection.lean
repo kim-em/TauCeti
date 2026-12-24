@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.Analytic.Polynomial
 public import TauCeti.Geometry.RealAlgebraic.Projection.Delineability
 
+set_option doc.verso true
+
 /-!
 # Analytic projection families for delineation
 
@@ -29,7 +31,7 @@ Neither finite-dimensionality nor completeness of the real parameter space is re
 
 * G. E. Collins, *Quantifier elimination for real closed fields by cylindrical algebraic
   decomposition*, Lecture Notes in Computer Science 33 (1975), 134–183.
-* S. Basu, R. Pollack, and M.-F. Roy, *Algorithms in Real Algebraic Geometry*, second edition,
+* S. Basu, R. Pollack, and M.-F. Roy, _Algorithms in Real Algebraic Geometry_, second edition,
   Section 5.1 and Chapter 11.
 -/
 
@@ -42,11 +44,11 @@ namespace TauCeti
 variable {E ι : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Finite ι]
   {F : ι → E → ℝ[X]} {U : Set E} {d : ι → ℕ}
 
-/-- A bounded-degree analytic polynomial family has a finite analytic projection family.
-On every preconnected subset of the domain where the projection functions have a constant zero
-pattern, the original family has a delineation. No fixed-degree, squarefree or nonvanishing
-assumptions are imposed on the original family. Each projection function is a real polynomial
-expression in the coefficients `(F i x).coeff j`, `j ≤ d i`, so it inherits any regularity of the
+/-- A bounded-degree analytic polynomial family has a finite analytic projection family. On every
+preconnected subset of the domain where the projection functions have a constant zero pattern, the
+original family has a delineation. No fixed-degree, squarefree or nonvanishing assumptions are
+imposed on the original family. Each projection function is a real polynomial expression in the
+coefficients $`\operatorname{coeff}(F(i, x), j)`, $`j \le d i`, so it inherits any regularity of the
 coefficients that is preserved by polynomial operations, such as being a Nash germ. -/
 theorem exists_analyticOnNhd_projection_delineation
     (hF : ∀ i j, j ≤ d i → AnalyticOnNhd ℝ (fun x ↦ (F i x).coeff j) U)

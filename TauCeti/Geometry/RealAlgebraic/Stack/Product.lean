@@ -9,6 +9,8 @@ public import TauCeti.Geometry.RealAlgebraic.Stack.Delineation
 import TauCeti.Topology.Algebra.Polynomial.Root.Multiplicity
 import TauCeti.RingTheory.Polynomial.Roots
 
+set_option doc.verso true
+
 /-!
 # Recovering a family delineation from its product
 
@@ -29,7 +31,7 @@ product is one and the stack has no sections.
 
 ## References
 
-S. McCallum, *An improved projection operation for cylindrical algebraic decomposition*,
+S. McCallum, _An improved projection operation for cylindrical algebraic decomposition_,
 Springer (1998), Sections 2–3 (delineability of a polynomial basis).
 -/
 
@@ -108,7 +110,7 @@ theorem ofProd_root (i : Fin (D.ofProd hc hn hd).count) (x : X) :
 
 /-- A factor's multiplicity in the recovered delineation is its root multiplicity
 along the corresponding product section, at any point of the base.
-Supply the point `x` explicitly when using this equality as a rewrite rule:
+Supply the point {lean}`x` explicitly when using this equality as a rewrite rule:
 the multiplicity projection does not determine a point of the base. -/
 theorem ofProd_multiplicity (k : ι) (i : Fin (D.ofProd hc hn hd).count) (x : X) :
     (D.ofProd hc hn hd).multiplicity k i =

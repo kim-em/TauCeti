@@ -8,16 +8,18 @@ module
 public import TauCeti.Geometry.RicciFlow.DeTurck.Tensor
 public import TauCeti.Geometry.RicciFlow.Einstein
 
+set_option doc.verso true
+
 /-!
 # Einstein solutions to the Ricci–DeTurck equation
 
-At a point `x` and a time `t` with `2 * c * t < 1`, the Einstein family `(1 - 2 c t) g₀`
-satisfies the Ricci–DeTurck equation at `x` with background metric `g₀` if and only if
-`Ric(g₀) = c g₀` at `x`.
+At a point $`x` and a time $`t` with $`2 \cdot c \cdot t < 1`, the Einstein family
+$`(1 - 2 c t) g_0` satisfies the Ricci–DeTurck equation at $`x` with background metric $`g_0` if and
+only if $`\operatorname{Ric}(g_0) = c\, g_0` at $`x`.
 
 ## References
 
-* Peter Topping, *Lectures on the Ricci Flow*, §5.2.
+* Peter Topping, _Lectures on the Ricci Flow_, §5.2.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/
@@ -35,8 +37,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   (g₀ : ContMDiffRiemannianMetric I ∞ E (TangentSpace I : M → Type _))
   {c t : ℝ}
 
-/-- At a time `t` with `2 * c * t < 1`, the Einstein family satisfies the Ricci–DeTurck
-equation at `x` if and only if `Ric(g₀) = c g₀` at `x`. -/
+/-- At a time {lean}`t` with $`2 \cdot c \cdot t < 1`, the Einstein family satisfies the
+Ricci–DeTurck equation at {lean}`x` if and only if $`\operatorname{Ric}(g_0) = c\, g_0` at
+{lean}`x`. -/
 theorem hasDerivAt_inner_einsteinFlow_ricciDeTurck_iff (ht : 2 * c * t < 1) (x : M) :
     (∀ u v : TangentSpace I x, HasDerivAt (fun τ ↦ (g₀.einsteinFlow c τ).inner x u v)
       (((g₀.einsteinFlow c t).ricciDeTurckTensor g₀ x :

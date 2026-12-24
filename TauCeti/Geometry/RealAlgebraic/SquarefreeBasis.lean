@@ -11,6 +11,8 @@ import TauCeti.Algebra.MvPolynomial.Equiv
 import Mathlib.Algebra.MvPolynomial.Nilpotent
 import Mathlib.Basic.Sign.Basic
 
+set_option doc.verso true
+
 /-!
 # Reconstructing signs from a squarefree basis
 
@@ -19,15 +21,15 @@ as its content, a unit, and a product of powers of basis members. Over a polynom
 coefficient ring over an ordered domain, that unit is a nonzero scalar. Thus the signs of the
 content and the basis, together with the scalar sign, determine the sign of the input.
 
-The distinguished variable is coordinate zero, through `MvPolynomial.finSuccEquiv`.
+The distinguished variable is coordinate zero, through {name}`MvPolynomial.finSuccEquiv`.
 The content is evaluated at the remaining coordinates. Constant signs for the basis and
 contents transfer to the original family. The statements include zero inputs, vanishing
 contents, and empty bases. The corresponding ambient-order reconstruction and transfer
-are in `TauCeti.RingTheory.MvPolynomial.SquarefreeBasis.Basic`.
+are in {module}`TauCeti.RingTheory.MvPolynomial.SquarefreeBasis.Basic`.
 
 ## References
 
-S. McCallum, *An improved projection operation for cylindrical algebraic decomposition*,
+S. McCallum, _An improved projection operation for cylindrical algebraic decomposition_,
 Springer (1998), 242–268, Sections 2–3 (basis preprocessing and order-invariance).
 -/
 

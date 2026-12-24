@@ -7,26 +7,38 @@ module
 
 public import TauCeti.Geometry.Neuromanifold.Convolution.Basic
 public import TauCeti.Geometry.Neuromanifold.MLP.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite convolutional networks
 
-`ConvolutionSpec` specifies a finite chain of single-channel valid convolutions. It reuses
-`MLPSpec` for the lengths and hidden activations, adding filter lengths, strides, and the
-valid-convolution length equations. The output head has no activation. Parameters contain
-one filter and one shared scalar bias per layer; bias-free parameters contain only filters.
-`ConvolutionSpec.parameterEquiv` and `ConvolutionSpec.weightEquiv` reassemble them from
-scalar coordinates indexed by the finite types `ParameterIndex` and `WeightIndex`, which have
-`∑ i, (kᵢ + 1)` and `∑ i, kᵢ` elements for filter lengths `kᵢ`, so `Fintype.equivFin` numbers
-them as `Fin p` for that count `p`.
+{forward (full := TauCeti.Neuromanifold.ConvolutionSpec)}`ConvolutionSpec` specifies a finite chain
+of single-channel valid convolutions. It reuses
+{forward_lean (ns := TauCeti.Neuromanifold.ConvolutionSpec)}`MLPSpec` for the lengths and hidden
+activations, adding filter lengths, strides, and the valid-convolution length equations. The output
+head has no activation. Parameters contain one filter and one shared scalar bias per layer;
+bias-free parameters contain only filters.
+{forward (full := TauCeti.Neuromanifold.ConvolutionSpec.parameterEquiv)}`ConvolutionSpec.parameterEquiv`
+and
+{forward (full := TauCeti.Neuromanifold.ConvolutionSpec.weightEquiv)}`ConvolutionSpec.weightEquiv`
+reassemble them from scalar coordinates indexed by the finite types
+{forward (full := TauCeti.Neuromanifold.ConvolutionSpec.ParameterIndex)}`ParameterIndex` and
+{forward (full := TauCeti.Neuromanifold.ConvolutionSpec.WeightIndex)}`WeightIndex`, which have
+$`\sum_i (k_i + 1)` and $`\sum_i k_i` elements for filter lengths $`k_i`, so
+{name}`Fintype.equivFin` numbers them as {forward_lean}`Fin p` for that count $`p`.
 
-Evaluation reuses the MLP prefix evaluator through the structured convolution matrices.
-The prefix recursion is expressed as a filter sum, and the comparison with dense evaluation
-retains the complete parameter product without claiming that different filters realize
-different functions. These realization maps instantiate the neuromanifold and fibre API
-directly. Empty chains realize the identity, one-layer chains are the existing valid
-convolution constructors, and dropping layer `0` of `A : ConvolutionSpec K (L + 1)` gives
-`A.tail : ConvolutionSpec K L` over `A.toMLPSpec.tail`.
+Evaluation reuses the MLP prefix evaluator through the structured convolution matrices. The prefix
+recursion is expressed as a filter sum, and the comparison with dense evaluation retains the
+complete parameter product without claiming that different filters realize different functions.
+These realization maps instantiate the neuromanifold and fibre API directly. Empty chains realize
+the identity, one-layer chains are the existing valid convolution constructors, and dropping layer
+$`0` of {forward_lean (ns := TauCeti.Neuromanifold)}`(A : ConvolutionSpec K (L + 1))` gives
+{forward}`TauCeti.Neuromanifold.ConvolutionSpec.tail` of $`A`, of type
+{forward_lean (ns := TauCeti.Neuromanifold)}`ConvolutionSpec K L` over
+{name}`TauCeti.Neuromanifold.MLPSpec.tail` of
+{forward}`TauCeti.Neuromanifold.ConvolutionSpec.toMLPSpec` of $`A`.
 
 The convention follows Vahid Shahverdi, *Algebraic Complexity and Neurovariety of Linear
 Convolutional Networks*, [arXiv:2401.16613v1](https://arxiv.org/abs/2401.16613v1), §2.1,
@@ -69,12 +81,13 @@ abbrev ParameterIndex (A : ConvolutionSpec K L) :=
 /-- One coordinate per filter entry, with no bias coordinates. -/
 abbrev WeightIndex (A : ConvolutionSpec K L) := (i : Fin L) × Fin (A.filterLength i)
 
-/-- The number of affine parameters of `A`: every filter entry and one shared bias per layer. -/
+/-- The number of affine parameters of {lean}`A`: every filter entry and one shared bias per layer.
+-/
 theorem card_parameterIndex (A : ConvolutionSpec K L) :
     Fintype.card A.ParameterIndex = ∑ i : Fin L, (A.filterLength i + 1) := by
   simp
 
-/-- The number of bias-free parameters of `A`: every filter entry. -/
+/-- The number of bias-free parameters of {lean}`A`: every filter entry. -/
 theorem card_weightIndex (A : ConvolutionSpec K L) :
     Fintype.card A.WeightIndex = ∑ i : Fin L, A.filterLength i := by
   simp
@@ -251,8 +264,8 @@ theorem realizeWeights_eq_mlp (A : ConvolutionSpec K L) :
     A.realizeWeights w = id := by
   simp [realizeWeights_def]
 
-/-- Setting the shared bias to zero at layer `i` turns `affineConvolution` into bias-free
-`convolution`. -/
+/-- Setting the shared bias to zero at layer {lean}`i` turns {name}`affineConvolution` into
+bias-free {name}`convolution`. -/
 theorem affineConvolution_zeroBias (A : ConvolutionSpec K L) (w : A.Weights) (i : Fin L) :
     affineConvolution (A.length_eq i) (A.zeroBias w i) = convolution (A.length_eq i) (w i) := by
   rw [zeroBias_apply, affineConvolution_zero_bias]
@@ -271,29 +284,30 @@ theorem realizeWeights_succ (A : ConvolutionSpec K (L + 1)) (w : A.Weights)
 
 end Evaluation
 
-/-! ### Dropping the first layer -/
+/-! ## Dropping the first layer -/
 
-/-- The convolutional specification obtained from `A : ConvolutionSpec K (L + 1)` by dropping
-layer `0`: its underlying MLP specification is `A.toMLPSpec.tail`, and its filter lengths and
-strides are shifted up by one layer. Its body is exposed so that `A.tail.Parameters` and
-`A.tail.Weights` are definitionally the tails of `A.Parameters` and `A.Weights`. -/
+/-- The convolutional specification obtained from {lean}`A : ConvolutionSpec K (L + 1)` by dropping
+layer $`0`: its underlying MLP specification is {lean}`A.toMLPSpec.tail`, and its filter lengths and
+strides are shifted up by one layer. Its body is exposed so that {lean}`A.tail.Parameters` and
+{lean}`A.tail.Weights` are definitionally the tails of {lean}`A.Parameters` and {lean}`A.Weights`.
+-/
 @[expose] def tail (A : ConvolutionSpec K (L + 1)) : ConvolutionSpec K L where
   toMLPSpec := A.toMLPSpec.tail
   filterLength i := A.filterLength i.succ
   stride i := A.stride i.succ
   length_eq i := A.length_eq i.succ
 
-/-- The underlying MLP specification of `A.tail` is `A.toMLPSpec.tail`. -/
+/-- The underlying MLP specification of {lean}`A.tail` is {lean}`A.toMLPSpec.tail`. -/
 @[simp]
 theorem toMLPSpec_tail (A : ConvolutionSpec K (L + 1)) :
     A.tail.toMLPSpec = A.toMLPSpec.tail := (rfl)
 
-/-- The filter lengths of `A.tail` are those of `A` shifted up by one layer. -/
+/-- The filter lengths of {lean}`A.tail` are those of {lean}`A` shifted up by one layer. -/
 @[simp]
 theorem tail_filterLength (A : ConvolutionSpec K (L + 1)) (i : Fin L) :
     A.tail.filterLength i = A.filterLength i.succ := (rfl)
 
-/-- The strides of `A.tail` are those of `A` shifted up by one layer. -/
+/-- The strides of {lean}`A.tail` are those of {lean}`A` shifted up by one layer. -/
 @[simp]
 theorem tail_stride (A : ConvolutionSpec K (L + 1)) (i : Fin L) :
     A.tail.stride i = A.stride i.succ := (rfl)

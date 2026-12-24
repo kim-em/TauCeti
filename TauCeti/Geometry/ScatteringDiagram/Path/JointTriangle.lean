@@ -13,6 +13,8 @@ import TauCeti.Analysis.Convex.Intrinsic
 import TauCeti.Geometry.ScatteringDiagram.WallSubcomplex
 import TauCeti.LinearAlgebra.AffineSpace.Transverse
 
+set_option doc.verso true
+
 /-!
 # Admissible triangles meeting a joint
 
@@ -22,10 +24,13 @@ plane would force a boundary encounter with the joint. On a sufficiently small b
 the filled triangle therefore meets the codimension-two skeleton at one relative
 interior point and meets only cells incident to the joint.
 
-Adapted from `Mei/Geometry/Convex/PolyhedralComplex/Star.lean` in
+Adapted from [Mei/Geometry/Convex/PolyhedralComplex/Star.lean][Star] in
 [Mei](https://github.com/yuma-mizuno-lean/Mei) at commit
-`b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0).
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0).
 Original copyright (c) 2026 Mei contributors. Original author: Codex.
+
+[Star]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Convex/PolyhedralComplex/Star.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section
@@ -96,9 +101,9 @@ theorem isCompl_of_admissible_triangle_inter_joint (hJ : J ∈ C.joints)
   have hsing := C.subset_singularSupport_of_joint_subset_wall hJ hJP hzJ
   exact WallComplement.notMem_triangle_edges_of_mem_singularSupport e f g hsing hz
 
-/-- Around a relative interior point of a joint `J` contained in a wall, a ball isolates
-`J` in the codimension-two skeleton. A filled triangle in that ball with admissible edges
-that meets `J` is an isolating meridian. -/
+/-- Around a relative interior point of a joint {lean}`J` contained in a wall, a ball isolates
+{lean}`J` in the codimension-two skeleton. A filled triangle in that ball with admissible edges
+that meets {lean}`J` is an isolating meridian. -/
 theorem exists_ball_admissible_triangle_inter_joint (hJ : J ∈ C.joints)
     {P : C.walls} (hJP : J ⊆ (P : Set V)) {x : V} (hx : x ∈ intrinsicInterior ℝ J) :
     ∃ r > 0, Metric.ball x r ∩ (C.codimensionGE 2).support = Metric.ball x r ∩ J ∧

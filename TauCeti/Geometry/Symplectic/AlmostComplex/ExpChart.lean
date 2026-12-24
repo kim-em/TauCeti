@@ -9,81 +9,89 @@ public import TauCeti.Geometry.Symplectic.AlmostComplex.StructureVariation
 public import TauCeti.Geometry.Symplectic.Duality
 public import TauCeti.Analysis.Normed.Algebra.Logarithm.Inverse
 import TauCeti.Analysis.Normed.Algebra.Exponential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The exponential chart of tame and compatible complex structures
 
-Let `J` be a linear complex structure on a finite-dimensional real normed space `V`. For an
-endomorphism `A` anticommuting with `J` (an element of
-`TauCeti.AlmostComplexStructure.tangentSpace`), the conjugate `J(A) = exp(A) J exp(-A)`
-(`TauCeti.AlmostComplexStructure.expConj`) equals `exp(2A) J`
-(`TauCeti.AlmostComplexStructure.toContinuousLinearMap_expConj_of_mem_tangentSpace`). This file
-shows that `A ↦ J(A)` is a local chart of the complex structures near `J`, defined on the
-anticommuting endomorphisms, and that it restricts to a chart of the compatible structures; and it
-gives explicit tameness bounds on balls of the chart, uniform over compact families of tame
+Let $`J` be a linear complex structure on a finite-dimensional real normed space $`V`. For an
+endomorphism $`A` anticommuting with $`J` (an element of
+{name}`TauCeti.AlmostComplexStructure.tangentSpace`), the conjugate $`J(A) = \exp(A) J \exp(-A)`
+({name}`TauCeti.AlmostComplexStructure.expConj`) equals $`\exp(2A) J`
+({forward}`TauCeti.AlmostComplexStructure.toContinuousLinearMap_expConj_of_mem_tangentSpace`). This
+file shows that $`A \mapsto J(A)` is a local chart of the complex structures near $`J`, defined on
+the anticommuting endomorphisms, and that it restricts to a chart of the compatible structures; and
+it gives explicit tameness bounds on balls of the chart, uniform over compact families of tame
 structures. These are the coordinates in which perturbations of almost complex structures are
 written in Floer theory.
 
-The inverse of the chart is the *exponential coordinate*
-`TauCeti.AlmostComplexStructure.expCoord J J' = ½ log(-J' J)`. Near `J` it anticommutes with `J`
-(`TauCeti.AlmostComplexStructure.eventually_expCoord_mem_tangentSpace`): conjugation by `J` sends
-`-J' J` to its inverse `-J J'`, so it sends the logarithm to its negative, as the exponential is
-injective near zero. The two maps are inverse near `J` and near `0`
-(`TauCeti.AlmostComplexStructure.eventually_expConj_expCoord`,
-`TauCeti.AlmostComplexStructure.eventually_expCoord_expConj`), and both are continuous there
-(`TauCeti.AlmostComplexStructure.continuous_expConj`,
-`TauCeti.AlmostComplexStructure.eventually_continuousAt_expCoord`).
+The inverse of the chart is the _exponential coordinate_
+$`\operatorname{expCoord}(J, J') = \tfrac{1}{2} \log(-J' J)`. Near $`J` it anticommutes with $`J`
+({forward}`TauCeti.AlmostComplexStructure.eventually_expCoord_mem_tangentSpace`): conjugation by
+$`J` sends $`-J' J` to its inverse $`-J J'`, so it sends the logarithm to its negative, as the
+exponential is injective near zero. The two maps are inverse near $`J` and near $`0`
+({forward}`TauCeti.AlmostComplexStructure.eventually_expConj_expCoord`,
+{forward}`TauCeti.AlmostComplexStructure.eventually_expCoord_expConj`), and both are continuous
+there ({name}`TauCeti.AlmostComplexStructure.continuous_expConj`,
+{forward}`TauCeti.AlmostComplexStructure.eventually_continuousAt_expCoord`).
 
-If `ω` is a symplectic form and `J` and `J'` are `ω`-invariant, then `-J' J` is a linear
-symplectomorphism, so its `ω`-transpose is its inverse. The same argument with the `ω`-transpose,
-which reverses products and commutes with the exponential
-(`TauCeti.SymplecticForm.leftAdjointL_exp`), shows that the exponential coordinate is
-skew-adjoint for `ω`
-(`TauCeti.SymplecticForm.Invariant.eventually_expCoord_mem_compatibleTangentSpace`). Conversely, the
-exponential of an `ω`-skew-adjoint endomorphism is symplectic. So near `0` the chart sends an
-anticommuting `A` to an `ω`-compatible structure exactly when `A` is moreover `ω`-skew-adjoint
-(`TauCeti.SymplecticForm.Compatible.eventually_compatible_expConj_iff`).
+If $`\omega` is a symplectic form and $`J` and $`J'` are $`\omega`-invariant, then $`-J' J` is a
+linear symplectomorphism, so its $`\omega`-transpose is its inverse. The same argument with the
+$`\omega`-transpose, which reverses products and commutes with the exponential
+({name}`TauCeti.SymplecticForm.leftAdjointL_exp`), shows that the exponential coordinate is
+skew-adjoint for $`\omega`
+({forward}`TauCeti.SymplecticForm.Invariant.eventually_expCoord_mem_compatibleTangentSpace`).
+Conversely, the exponential of an $`\omega`-skew-adjoint endomorphism is symplectic. So near $`0`
+the chart sends an anticommuting $`A` to an $`\omega`-compatible structure exactly when $`A` is
+moreover $`\omega`-skew-adjoint
+({forward}`TauCeti.SymplecticForm.Compatible.eventually_compatible_expConj_iff`).
 
-Tameness needs neither skew-adjointness nor anticommutation. For every endomorphism `A`,
-`exp(A) J exp(-A) - J = (exp A - 1) J exp(-A) + J (exp(-A) - 1)` has operator norm at most
-`‖J‖ (exp(2 ‖A‖) - 1)`
-(`TauCeti.AlmostComplexStructure.norm_toContinuousLinearMap_expConj_sub_le`).
-So if `c ‖v‖² ≤ ω(v, J v)`, then
+Tameness needs neither skew-adjointness nor anticommutation. For every endomorphism $`A`,
+$`\exp(A) J \exp(-A) - J = (\exp(A) - 1) J \exp(-A) + J (\exp(-A) - 1)` has operator norm at most
+$`\|J\| (\exp(2 \|A\|) - 1)`
+({forward}`TauCeti.AlmostComplexStructure.norm_toContinuousLinearMap_expConj_sub_le`).
+So if $`c \|v\|^2 \le \omega(v, J v)`, then
 
-`(c - ‖ω‖ ‖J‖ (exp(2 ‖A‖) - 1)) ‖v‖² ≤ ω(v, J(A) v)`
+$`(c - \|\omega\| \|J\| (\exp(2 \|A\|) - 1)) \|v\|^2 \le \omega(v, J(A) v)`
 
-(`TauCeti.SymplecticForm.mul_norm_sq_le_apply_expConj`), and
-`ω(v, J(A) v) ≤ ‖ω‖ ‖J‖ exp(2 ‖A‖) ‖v‖²` (`TauCeti.SymplecticForm.apply_expConj_le_mul_norm_sq`).
-Over a compact family of tame structures these give a single radius `δ > 0` and constants
-`0 < a` and `b` with `a ‖v‖² ≤ ω(v, J(A) v) ≤ b ‖v‖²` whenever `‖A‖ ≤ δ`
-(`TauCeti.SymplecticForm.exists_forall_mul_norm_sq_le_apply_expConj`).
+({forward}`TauCeti.SymplecticForm.mul_norm_sq_le_apply_expConj`), and
+$`\omega(v, J(A) v) \le \|\omega\| \|J\| \exp(2 \|A\|) \|v\|^2`
+({forward}`TauCeti.SymplecticForm.apply_expConj_le_mul_norm_sq`). Over a compact family of tame
+structures these give a single radius $`\delta > 0` and constants $`0 < a` and $`b` with
+$`a \|v\|^2 \le \omega(v, J(A) v) \le b \|v\|^2` whenever $`\|A\| \le \delta`
+({forward}`TauCeti.SymplecticForm.exists_forall_mul_norm_sq_le_apply_expConj`).
 
 ## Main results
 
-* `TauCeti.AlmostComplexStructure.toContinuousLinearMap_expConj_of_mem_tangentSpace`:
-  `exp(A) J exp(-A) = exp(2A) J` for `A` anticommuting with `J`.
-* `TauCeti.AlmostComplexStructure.expCoord`: the exponential coordinate `½ log(-J' J)`, with
-  `TauCeti.AlmostComplexStructure.tendsto_expCoord` (it tends to `0` at `J`) and
-  `TauCeti.AlmostComplexStructure.eventually_exp_two_smul_expCoord` (`exp (2 A) = -J' J` near `J`).
-* `TauCeti.AlmostComplexStructure.eventually_expCoord_mem_tangentSpace`,
-  `TauCeti.AlmostComplexStructure.eventually_expConj_expCoord`,
-  `TauCeti.AlmostComplexStructure.eventually_expCoord_expConj`: the exponential coordinate inverts
-  the chart near `J`.
-* `TauCeti.SymplecticForm.Invariant.eventually_expCoord_mem_compatibleTangentSpace`,
-  `TauCeti.SymplecticForm.Invariant.eventually_invariant_expConj_iff`,
-  `TauCeti.SymplecticForm.Compatible.eventually_compatible_expConj_iff`: the compatible chart.
-* `TauCeti.AlmostComplexStructure.norm_toContinuousLinearMap_expConj_sub_le`,
-  `TauCeti.SymplecticForm.mul_norm_sq_le_apply_expConj`,
-  `TauCeti.SymplecticForm.apply_expConj_le_mul_norm_sq`: quantified bounds on chart balls.
-* `TauCeti.SymplecticForm.exists_forall_mul_norm_sq_le_apply_expConj`: uniform tameness on a ball
-  of the chart over a compact family of tame structures.
+* {forward}`TauCeti.AlmostComplexStructure.toContinuousLinearMap_expConj_of_mem_tangentSpace`:
+  $`\exp(A) J \exp(-A) = \exp(2A) J` for $`A` anticommuting with $`J`.
+* {forward}`TauCeti.AlmostComplexStructure.expCoord`: the exponential coordinate
+  $`\tfrac{1}{2} \log(-J' J)`, with {forward}`TauCeti.AlmostComplexStructure.tendsto_expCoord` (it
+  tends to $`0` at $`J`) and
+  {forward}`TauCeti.AlmostComplexStructure.eventually_exp_two_smul_expCoord` ($`\exp(2 A) = -J' J`
+  near $`J`).
+* {forward}`TauCeti.AlmostComplexStructure.eventually_expCoord_mem_tangentSpace`,
+  {forward}`TauCeti.AlmostComplexStructure.eventually_expConj_expCoord`,
+  {forward}`TauCeti.AlmostComplexStructure.eventually_expCoord_expConj`: the exponential coordinate
+  inverts the chart near $`J`.
+* {forward}`TauCeti.SymplecticForm.Invariant.eventually_expCoord_mem_compatibleTangentSpace`,
+  {forward}`TauCeti.SymplecticForm.Invariant.eventually_invariant_expConj_iff`,
+  {forward}`TauCeti.SymplecticForm.Compatible.eventually_compatible_expConj_iff`: the compatible
+  chart.
+* {forward}`TauCeti.AlmostComplexStructure.norm_toContinuousLinearMap_expConj_sub_le`,
+  {forward}`TauCeti.SymplecticForm.mul_norm_sq_le_apply_expConj`,
+  {forward}`TauCeti.SymplecticForm.apply_expConj_le_mul_norm_sq`: quantified bounds on chart balls.
+* {forward}`TauCeti.SymplecticForm.exists_forall_mul_norm_sq_le_apply_expConj`: uniform tameness on
+  a ball of the chart over a compact family of tame structures.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
   Colloquium Publications 52, 2012, Section 3.2 (local charts of the space of compatible almost
   complex structures).
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford University
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford University
   Press, 2017, Section 2.5.
 -/
 
@@ -101,8 +109,8 @@ attribute [local instance] TauCeti.normedAlgebraRatOfReal
 
 namespace AlmostComplexStructure
 
-/-- **The chart in closed form.** For `A` anticommuting with `J`, `exp(A) J exp(-A) = exp(2A) J`
-in operator-norm coordinates. -/
+/-- *The chart in closed form.* For {lean}`A` anticommuting with {lean}`J`,
+$`\exp(A) J \exp(-A) = \exp(2A) J` in operator-norm coordinates. -/
 theorem toContinuousLinearMap_expConj_of_mem_tangentSpace {J : AlmostComplexStructure V}
     {A : V →L[ℝ] V} (hA : (A : Module.End ℝ V) ∈ J.tangentSpace) :
     LinearMap.toContinuousLinearMap (J.expConj A).toLinearMap =
@@ -116,8 +124,8 @@ theorem toContinuousLinearMap_expConj_of_mem_tangentSpace {J : AlmostComplexStru
   rw [toContinuousLinearMap_expConj, mul_assoc, hsemi.eq, ← mul_assoc,
     ← exp_add_of_commute (Commute.refl A), two_smul]
 
-/-- **The chart moves `J` by at most `‖J‖ (exp(2 ‖A‖) - 1)`** in operator norm, for every
-endomorphism `A`: `exp(A) J exp(-A) - J = (exp A - 1) J exp(-A) + J (exp(-A) - 1)`. -/
+/-- *The chart moves {lean}`J` by at most $`\|J\| (\exp(2 \|A\|) - 1)`* in operator norm, for every
+endomorphism {lean}`A`: $`\exp(A) J \exp(-A) - J = (\exp(A) - 1) J \exp(-A) + J (\exp(-A) - 1)`. -/
 theorem norm_toContinuousLinearMap_expConj_sub_le (J : AlmostComplexStructure V)
     (A : V →L[ℝ] V) :
     ‖LinearMap.toContinuousLinearMap (J.expConj A).toLinearMap -
@@ -139,39 +147,40 @@ theorem norm_toContinuousLinearMap_expConj_sub_le (J : AlmostComplexStructure V)
         · exact (norm_mul_le _ _).trans (by gcongr)
     _ = ‖j‖ * (Real.exp (2 * ‖A‖) - 1) := by rw [two_mul, Real.exp_add]; ring
 
-/-- The exponential coordinate `½ log(-J' J)` of a complex structure `J'` at `J`. Near `J` it
-anticommutes with `J` (`TauCeti.AlmostComplexStructure.eventually_expCoord_mem_tangentSpace`) and
-inverts the chart: `J.expConj (J.expCoord J') = J'`
-(`TauCeti.AlmostComplexStructure.eventually_expConj_expCoord`). -/
+/-- The exponential coordinate $`\tfrac{1}{2} \log(-J' J)` of a complex structure {lean}`J'` at
+{lean}`J`. Near {lean}`J` it anticommutes with {lean}`J`
+({forward}`TauCeti.AlmostComplexStructure.eventually_expCoord_mem_tangentSpace`) and inverts the
+chart: {lean}`J.expConj (J.expCoord J') = J'`
+({forward}`TauCeti.AlmostComplexStructure.eventually_expConj_expCoord`). -/
 def expCoord (J J' : AlmostComplexStructure V) : V →L[ℝ] V :=
   (2⁻¹ : ℝ) • log (-(LinearMap.toContinuousLinearMap J'.toLinearMap *
     LinearMap.toContinuousLinearMap J.toLinearMap))
 
-/-- The exponential coordinate is `½ log(-J' J)`, by definition. -/
+/-- The exponential coordinate is $`\tfrac{1}{2} \log(-J' J)`, by definition. -/
 theorem expCoord_def (J J' : AlmostComplexStructure V) :
     J.expCoord J' = (2⁻¹ : ℝ) • log (-(LinearMap.toContinuousLinearMap J'.toLinearMap *
       LinearMap.toContinuousLinearMap J.toLinearMap)) :=
   (rfl)
 
-/-- The exponential coordinate of `J` at itself is `0`. -/
+/-- The exponential coordinate of {lean}`J` at itself is $`0`. -/
 @[simp]
 theorem expCoord_self (J : AlmostComplexStructure V) : J.expCoord J = 0 := by
   simp [expCoord]
 
-/-- The operator `-J' J` depends continuously on `J'`. -/
+/-- The operator $`-J' J` depends continuously on $`J'`. -/
 private theorem continuous_neg_mul (J : AlmostComplexStructure V) :
     Continuous fun J' : AlmostComplexStructure V ↦
       -(LinearMap.toContinuousLinearMap J'.toLinearMap *
         LinearMap.toContinuousLinearMap J.toLinearMap) :=
   (isEmbedding_toContinuousLinearMap.continuous.mul continuous_const).neg
 
-/-- The operator `-J' J` tends to `1` as `J'` tends to `J`. -/
+/-- The operator $`-J' J` tends to $`1` as $`J'` tends to {lean}`J`. -/
 private theorem tendsto_neg_mul (J : AlmostComplexStructure V) :
     Tendsto (fun J' : AlmostComplexStructure V ↦ -(LinearMap.toContinuousLinearMap J'.toLinearMap *
       LinearMap.toContinuousLinearMap J.toLinearMap)) (𝓝 J) (𝓝 1) := by
   simpa using (continuous_neg_mul J).tendsto J
 
-/-- The exponential coordinate is continuous near `J`. -/
+/-- The exponential coordinate is continuous near {lean}`J`. -/
 theorem eventually_continuousAt_expCoord (J : AlmostComplexStructure V) :
     ∀ᶠ J' in 𝓝 J, ContinuousAt J.expCoord J' := by
   filter_upwards [(tendsto_neg_mul J).eventually
@@ -182,18 +191,18 @@ theorem eventually_continuousAt_expCoord (J : AlmostComplexStructure V) :
       LinearMap.toContinuousLinearMap J.toLinearMap)) hJ'.continuousAt
         (continuous_neg_mul J).continuousAt).const_smul (2⁻¹ : ℝ)
 
-/-- The exponential coordinate tends to `0` at `J`: structures near `J` have small exponential
-coordinates. -/
+/-- The exponential coordinate tends to $`0` at {lean}`J`: structures near {lean}`J` have small
+exponential coordinates. -/
 theorem tendsto_expCoord (J : AlmostComplexStructure V) :
     Tendsto J.expCoord (𝓝 J) (𝓝 0) := by
   simpa using (eventually_continuousAt_expCoord J).self_of_nhds.tendsto
 
-/-- Twice the exponential coordinate tends to `0` at `J`. -/
+/-- Twice the exponential coordinate tends to $`0` at {lean}`J`. -/
 private theorem tendsto_two_smul_expCoord (J : AlmostComplexStructure V) :
     Tendsto (fun J' ↦ (2 : ℝ) • J.expCoord J') (𝓝 J) (𝓝 0) := by
   simpa using (tendsto_expCoord J).const_smul (2 : ℝ)
 
-/-- Near `J`, the exponential of twice the exponential coordinate is `-J' J`. -/
+/-- Near {lean}`J`, the exponential of twice the exponential coordinate is $`-J' J`. -/
 theorem eventually_exp_two_smul_expCoord (J : AlmostComplexStructure V) :
     ∀ᶠ J' in 𝓝 J, exp ((2 : ℝ) • J.expCoord J') =
       -(LinearMap.toContinuousLinearMap J'.toLinearMap *
@@ -201,8 +210,8 @@ theorem eventually_exp_two_smul_expCoord (J : AlmostComplexStructure V) :
   filter_upwards [(tendsto_neg_mul J).eventually (eventually_exp_log _)] with J' hJ'
   rwa [expCoord_def, smul_inv_smul₀ two_ne_zero]
 
-/-- Near `J`, the exponential of minus twice the exponential coordinate is `-J J'`, the inverse
-of `-J' J`. -/
+/-- Near {lean}`J`, the exponential of minus twice the exponential coordinate is $`-J J'`, the
+inverse of $`-J' J`. -/
 theorem eventually_exp_neg_two_smul_expCoord (J : AlmostComplexStructure V) :
     ∀ᶠ J' in 𝓝 J, exp (-((2 : ℝ) • J.expCoord J')) =
       -(LinearMap.toContinuousLinearMap J.toLinearMap *
@@ -222,9 +231,9 @@ theorem eventually_exp_neg_two_smul_expCoord (J : AlmostComplexStructure V) :
     _ = exp (-X) * exp X * -(j * j') := by rw [hJ', mul_assoc]
     _ = -(j * j') := by rw [hinv, one_mul]
 
-/-- Near `J`, a continuous linear map `f` of endomorphisms whose exponential relation
-`exp (f X) = exp (-X)` holds at `X = 2 A`, for `A` the exponential coordinate, sends `A` to `-A`:
-both `f X` and `-X` are close to `0`, where the exponential is injective. -/
+/-- Near {lean}`J`, a continuous linear map {lean}`f` of endomorphisms whose exponential relation
+$`\exp(f(X)) = \exp(-X)` holds at $`X = 2 A`, for $`A` the exponential coordinate, sends $`A` to
+$`-A`: both $`f(X)` and $`-X` are close to $`0`, where the exponential is injective. -/
 private theorem eventually_map_expCoord_eq_neg (J : AlmostComplexStructure V)
     (f : (V →L[ℝ] V) →L[ℝ] V →L[ℝ] V) :
     ∀ᶠ J' in 𝓝 J, exp (f ((2 : ℝ) • J.expCoord J')) = exp (-((2 : ℝ) • J.expCoord J')) →
@@ -240,15 +249,15 @@ private theorem eventually_map_expCoord_eq_neg (J : AlmostComplexStructure V)
   rw [map_smul, ← smul_neg] at h
   exact smul_right_injective _ two_ne_zero h
 
-/-- Right multiplication by `J` twice is multiplication by `-1`, so `-(X J J) = X`. -/
+/-- Right multiplication by {lean}`J` twice is multiplication by $`-1`, so $`-(X J J) = X`. -/
 private theorem neg_mul_toContinuousLinearMap_mul_self (J : AlmostComplexStructure V)
     (X : V →L[ℝ] V) :
     -(X * LinearMap.toContinuousLinearMap J.toLinearMap *
       LinearMap.toContinuousLinearMap J.toLinearMap) = X := by
   rw [mul_assoc, J.toContinuousLinearMap_mul_self, mul_neg_one, neg_neg]
 
-/-- **The exponential coordinate anticommutes with `J`** near `J`: conjugation by `J` sends
-`-J' J` to its inverse, hence its logarithm to its negative. -/
+/-- *The exponential coordinate anticommutes with {lean}`J`* near {lean}`J`: conjugation by
+{lean}`J` sends $`-J' J` to its inverse, hence its logarithm to its negative. -/
 theorem eventually_expCoord_mem_tangentSpace (J : AlmostComplexStructure V) :
     ∀ᶠ J' in 𝓝 J, (J.expCoord J' : Module.End ℝ V) ∈ J.tangentSpace := by
   set j := LinearMap.toContinuousLinearMap J.toLinearMap
@@ -281,8 +290,8 @@ theorem eventually_expCoord_mem_tangentSpace (J : AlmostComplexStructure V) :
   rw [mem_tangentSpace]
   exact congrArg ContinuousLinearMap.toLinearMap hanti
 
-/-- **The exponential coordinate inverts the chart near `J`**: `exp(A) J exp(-A) = J'` for
-`A = ½ log(-J' J)`. -/
+/-- *The exponential coordinate inverts the chart near {lean}`J`*: $`\exp(A) J \exp(-A) = J'` for
+$`A = \tfrac{1}{2} \log(-J' J)`. -/
 theorem eventually_expConj_expCoord (J : AlmostComplexStructure V) :
     ∀ᶠ J' in 𝓝 J, J.expConj (J.expCoord J') = J' := by
   filter_upwards [eventually_expCoord_mem_tangentSpace J, eventually_exp_two_smul_expCoord J]
@@ -291,8 +300,8 @@ theorem eventually_expConj_expCoord (J : AlmostComplexStructure V) :
   rw [toContinuousLinearMap_expConj_of_mem_tangentSpace hT, hE, neg_mul,
     neg_mul_toContinuousLinearMap_mul_self]
 
-/-- **The chart is inverted by the exponential coordinate near `0`**: for `A` anticommuting with
-`J` and close to `0`, the exponential coordinate of `exp(A) J exp(-A)` is `A`. -/
+/-- *The chart is inverted by the exponential coordinate near $`0`*: for $`A` anticommuting with
+{lean}`J` and close to $`0`, the exponential coordinate of $`\exp(A) J \exp(-A)` is $`A`. -/
 theorem eventually_expCoord_expConj (J : AlmostComplexStructure V) :
     ∀ᶠ A : V →L[ℝ] V in 𝓝 0, (A : Module.End ℝ V) ∈ J.tangentSpace →
       J.expCoord (J.expConj A) = A := by
@@ -310,9 +319,9 @@ open AlmostComplexStructure
 
 variable {ω : SymplecticForm V} {J : AlmostComplexStructure V}
 
-/-- **The exponential coordinate of an invariant structure is skew-adjoint**: if `ω` is invariant
-under `J` and `J'`, with `J'` close to `J`, then the exponential coordinate of `J'` at `J` lies in
-the compatible tangent space at `J`. -/
+/-- *The exponential coordinate of an invariant structure is skew-adjoint*: if {lean}`ω` is
+invariant under {lean}`J` and $`J'`, with $`J'` close to {lean}`J`, then the exponential coordinate
+of $`J'` at {lean}`J` lies in the compatible tangent space at {lean}`J`. -/
 theorem Invariant.eventually_expCoord_mem_compatibleTangentSpace (hJ : ω.Invariant J) :
     ∀ᶠ J' in 𝓝 J, ω.Invariant J' →
       (J.expCoord J' : Module.End ℝ V) ∈ ω.compatibleTangentSpace J := by
@@ -333,9 +342,9 @@ theorem Invariant.eventually_expCoord_mem_compatibleTangentSpace (hJ : ω.Invari
     linarith
   simpa only [ContinuousLinearMap.coe_coe] using h
 
-/-- **The compatible chart, invariance form.** For `ω` invariant under `J` and `A` anticommuting
-with `J` and close to `0`, `ω` is invariant under `exp(A) J exp(-A)` exactly when `A` is
-`ω`-skew-adjoint. -/
+/-- *The compatible chart, invariance form.* For {lean}`ω` invariant under {lean}`J` and $`A`
+anticommuting with {lean}`J` and close to $`0`, {lean}`ω` is invariant under $`\exp(A) J \exp(-A)`
+exactly when $`A` is {lean}`ω`-skew-adjoint. -/
 theorem Invariant.eventually_invariant_expConj_iff (hJ : ω.Invariant J) :
     ∀ᶠ A : V →L[ℝ] V in 𝓝 0, (A : Module.End ℝ V) ∈ J.tangentSpace →
       (ω.Invariant (J.expConj A) ↔ (A : Module.End ℝ V) ∈ ω.compatibleTangentSpace J) := by
@@ -347,9 +356,9 @@ theorem Invariant.eventually_invariant_expConj_iff (hJ : ω.Invariant J) :
   exact hJ.expConj
     ((LinearMap.mem_skewAdjointSubmodule _).1 (compatibleTangentSpace_le_skewAdjointSubmodule hA))
 
-/-- **The compatible chart.** For an `ω`-compatible `J` and `A` anticommuting with `J` and close
-to `0`, the structure `exp(A) J exp(-A)` is `ω`-compatible exactly when `A` is
-`ω`-skew-adjoint. -/
+/-- *The compatible chart.* For an {lean}`ω`-compatible {lean}`J` and $`A` anticommuting with
+{lean}`J` and close to $`0`, the structure $`\exp(A) J \exp(-A)` is {lean}`ω`-compatible exactly
+when $`A` is {lean}`ω`-skew-adjoint. -/
 theorem Compatible.eventually_compatible_expConj_iff (hJ : ω.Compatible J) :
     ∀ᶠ A : V →L[ℝ] V in 𝓝 0, (A : Module.End ℝ V) ∈ J.tangentSpace →
       (ω.Compatible (J.expConj A) ↔ (A : Module.End ℝ V) ∈ ω.compatibleTangentSpace J) := by
@@ -357,10 +366,10 @@ theorem Compatible.eventually_compatible_expConj_iff (hJ : ω.Compatible J) :
   exact ⟨fun h ↦ (hA hT).1 h.invariant, fun h ↦ hJ.expConj
     ((LinearMap.mem_skewAdjointSubmodule _).1 (compatibleTangentSpace_le_skewAdjointSubmodule h))⟩
 
-/-- **Quantified tameness on a ball of the chart.** If `c ‖v‖² ≤ ω(v, J v)` for every `v`, then
-for every endomorphism `A`,
-`(c - ‖ω‖ ‖J‖ (exp(2 ‖A‖) - 1)) ‖v‖² ≤ ω(v, exp(A) J exp(-A) v)`. The endomorphism `A` need
-neither anticommute with `J` nor be `ω`-skew-adjoint. -/
+/-- *Quantified tameness on a ball of the chart.* If $`c \|v\|^2 \le \omega(v, J v)` for every
+{lean}`v`, then for every endomorphism {lean}`A`,
+$`(c - \|\omega\| \|J\| (\exp(2 \|A\|) - 1)) \|v\|^2 \le \omega(v, \exp(A) J \exp(-A) v)`. The
+endomorphism {lean}`A` need neither anticommute with {lean}`J` nor be {lean}`ω`-skew-adjoint. -/
 theorem mul_norm_sq_le_apply_expConj {c : ℝ} (hc : ∀ v, c * ‖v‖ ^ 2 ≤ ω v (J v))
     (A : V →L[ℝ] V) (v : V) :
     (c - ‖ω.toBilinForm.toContinuousBilinearMap‖ *
@@ -385,8 +394,8 @@ theorem mul_norm_sq_le_apply_expConj {c : ℝ} (hc : ∀ v, c * ‖v‖ ^ 2 ≤ 
   have := (abs_le.1 herr).1
   nlinarith [hc v]
 
-/-- **Upper metric bound on the chart.** For every endomorphism `A`,
-`ω(v, exp(A) J exp(-A) v) ≤ ‖ω‖ ‖J‖ exp(2 ‖A‖) ‖v‖²`. -/
+/-- *Upper metric bound on the chart.* For every endomorphism {lean}`A`,
+$`\omega(v, \exp(A) J \exp(-A) v) \le \|\omega\| \|J\| \exp(2 \|A\|) \|v\|^2`. -/
 theorem apply_expConj_le_mul_norm_sq (ω : SymplecticForm V) (J : AlmostComplexStructure V)
     (A : V →L[ℝ] V) (v : V) :
     ω v (J.expConj A v) ≤ ‖ω.toBilinForm.toContinuousBilinearMap‖ *
@@ -406,10 +415,12 @@ theorem apply_expConj_le_mul_norm_sq (ω : SymplecticForm V) (J : AlmostComplexS
         exact (J'.le_opNorm v).trans (by gcongr)
     _ = K * ‖j‖ * Real.exp (2 * ‖A‖) * ‖v‖ ^ 2 := by ring
 
-/-- **Uniform tameness on a ball of the chart.** Let the complex structures `J x` be continuous in
-the operator norm on a compact set `K` and `ω`-tame there. Then there are a radius `δ > 0` and
-constants `a > 0` and `b` such that for every `x ∈ K`, every endomorphism `A` with `‖A‖ ≤ δ` and
-every vector `v`, `a ‖v‖² ≤ ω(v, exp(A) J_x exp(-A) v) ≤ b ‖v‖²`. -/
+/-- *Uniform tameness on a ball of the chart.* Let the complex structures $`J(x)` be continuous in
+the operator norm on a compact set {lean}`K` and {lean}`ω`-tame there. Then there are a radius
+$`\delta > 0` and constants $`a > 0` and $`b` such that for every $`x \in K`, every endomorphism
+$`A` with $`\|A\| \le \delta` and every vector $`v`,
+$`a \|v\|^2 \le \omega(v, \exp(A) J_x \exp(-A) v) \le b \|v\|^2`.
+-/
 theorem exists_forall_mul_norm_sq_le_apply_expConj (ω : SymplecticForm V) {X : Type*}
     [TopologicalSpace X] {J : X → AlmostComplexStructure V} {K : Set X} (hK : IsCompact K)
     (hJ : ContinuousOn (fun x ↦ LinearMap.toContinuousLinearMap (J x).toLinearMap) K)

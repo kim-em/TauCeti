@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.RealAlgebraic.Stack.Delineation
 import Mathlib.Topology.Connected.Clopen
 
+set_option doc.verso true
+
 /-!
 # Continuous selections from a delineation
 
@@ -18,7 +20,7 @@ This is the root-selection step for semialgebraicity of continuous algebraic fun
 
 ## References
 
-* J. Bochnak, M. Coste, M.-F. Roy, *Real Algebraic Geometry*, Springer, 1998, Section 8.1.
+* J. Bochnak, M. Coste, M.-F. Roy, _Real Algebraic Geometry_, Springer, 1998, Section 8.1.
 -/
 
 public section

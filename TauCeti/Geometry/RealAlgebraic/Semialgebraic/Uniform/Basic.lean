@@ -9,6 +9,9 @@ public import TauCeti.FieldTheory.RealClosure.Hom
 public import TauCeti.Geometry.RealAlgebraic.Semialgebraic.Basic
 public import Mathlib.Algebra.Polynomial.Degree.Lemmas
 import Mathlib.Basic.Finite.Sum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniformly semialgebraic families
@@ -17,14 +20,15 @@ A single test on the signs of integer polynomials describes a uniformly semialge
 property in every ordered real closed field of a given universe. The parameters may be
 indexed by an infinite type. Only finitely many appear in the test.
 
-`IsUniformlySemialgebraic.combine` and `IsUniformlySemialgebraic.comp_aeval` give Boolean
-operations and substitution. For a polynomial in one more variable, we can split a test
-according to the degree after specialization. This makes the signs at both ends of the
-line accessible even when the formal leading coefficient vanishes.
+{forward (full := TauCeti.IsUniformlySemialgebraic.combine)}`IsUniformlySemialgebraic.combine` and
+{forward (full := TauCeti.IsUniformlySemialgebraic.comp_aeval)}`IsUniformlySemialgebraic.comp_aeval`
+give Boolean operations and substitution. For a polynomial in one more variable, we can split a test
+according to the degree after specialization. This makes the signs at both ends of the line
+accessible even when the formal leading coefficient vanishes.
 
-See J. Bochnak, M. Coste and M.-F. Roy, *Real Algebraic Geometry*, §1.4, for Boolean
-combinations with integer coefficients. For a prior Lean formalization see B. Braams,
-`lean-POLY` (ee86ee8), `POLY/Semialgebraic/Uniform.lean`.
+See J. Bochnak, M. Coste and M.-F. Roy, _Real Algebraic Geometry_, §1.4, for Boolean combinations
+with integer coefficients. For a prior Lean formalization see B. Braams, the lean-POLY project
+(ee86ee8), its file on uniform semialgebraic sets (POLY/Semialgebraic/Uniform.lean).
 -/
 
 public section
@@ -39,7 +43,8 @@ universe u
 
 variable {σ τ : Type*}
 
-/-- A predicate on points indexed by `σ` in each ordered real closed field of universe `u`. -/
+/-- A predicate on points indexed by {lean}`σ` in each ordered real closed field of universe $`u`.
+-/
 abbrev RealClosedPred (σ : Type*) : Type _ :=
   ∀ (R : Type u) [Field R] [LinearOrder R] [IsStrictOrderedRing R] [IsRealClosed R],
     (σ → R) → Prop
@@ -184,7 +189,7 @@ theorem _root_.Polynomial.isUniformlySemialgebraic_natDegree_map_eq
         omega
 
 /-- To describe a property uniformly, one may work separately at each possible degree of a
-specialization of `P`. -/
+specialization of {lean}`P`. -/
 theorem _root_.Polynomial.isUniformlySemialgebraic_of_natDegree_map
     {S : RealClosedPred.{u} σ} (P : (MvPolynomial σ ℤ)[X])
     (h : ∀ d ≤ P.natDegree, ∃ T : RealClosedPred.{u} σ, IsUniformlySemialgebraic T ∧

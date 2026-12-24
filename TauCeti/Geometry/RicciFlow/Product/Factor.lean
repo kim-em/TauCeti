@@ -12,6 +12,8 @@ import TauCeti.Geometry.RicciFlow.Pullback
 import TauCeti.Geometry.Manifold.Riemannian.Pullback.Family
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 
+set_option doc.verso true
+
 /-!
 # Ricci flow on a fixed product factor
 

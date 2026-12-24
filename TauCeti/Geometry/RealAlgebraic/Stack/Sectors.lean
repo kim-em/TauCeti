@@ -7,18 +7,20 @@ module
 
 public import TauCeti.Geometry.RealAlgebraic.Stack.Analytic
 
+set_option doc.verso true
+
 /-!
 # Analytic submanifolds in polynomial stacks
 
-Every sector of a continuous ordered stack over a `d`-dimensional real analytic
-submanifold is an analytic submanifold of dimension `d + 1`. Only continuity of
+Every sector of a continuous ordered stack over a $`d`-dimensional real analytic
+submanifold is an analytic submanifold of dimension $`d + 1`. Only continuity of
 the boundaries is needed: the sector is relatively open in the ambient cylinder.
 This includes the two unbounded sectors and the whole cylinder of a stack without
 sections.
 
 Together with the analytic section theorem, this proves that every cell of a
-delineation with intrinsically analytic coefficients has dimension either `d` or
-`d + 1` and is an analytic submanifold. These are the bases needed for successive
+delineation with intrinsically analytic coefficients has dimension either $`d` or
+$`d + 1` and is an analytic submanifold. These are the bases needed for successive
 analytic polynomial liftings.
 
 ## References
@@ -67,8 +69,8 @@ variable {ι : Type*} {P : ι → (Fin n → ℝ) → ℝ[X]}
   (D : Delineation fun i (x : S) ↦ P i x)
 
 /-- Every cell of a delineation with intrinsically analytic coefficients over
-a `d`-dimensional analytic submanifold is an analytic submanifold. Sections have
-dimension `d`, while sectors have dimension `d + 1`. -/
+a {lean}`d`-dimensional analytic submanifold is an analytic submanifold. Sections have
+dimension {lean}`d`, while sectors have dimension $`d + 1`. -/
 theorem exists_isAnalyticSubmanifold_of_mem_stackCells
     (hS : IsAnalyticSubmanifold d S)
     (hcoeff : ∀ i j, AnalyticOnSubmanifold d (fun x ↦ (P i x).coeff j) S)

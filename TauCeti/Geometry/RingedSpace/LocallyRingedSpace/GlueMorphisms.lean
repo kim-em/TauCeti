@@ -9,16 +9,22 @@ public import TauCeti.Geometry.RingedSpace.LocallyRingedSpace.Restrict
 public import TauCeti.Geometry.RingedSpace.PresheafedSpace.GlueMorphisms
 
 import TauCeti.Geometry.RingedSpace.LocallyRingedSpace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing morphisms of locally ringed spaces along open covers
 
-For locally ringed spaces `X`, `Y` and an open cover `U : ι → Opens X` (`⨆ i, U i = ⊤`), a family
-`f i : X|_{U i} ⟶ Y` agreeing on intersections `U i ⊓ U j` glues via
-`AlgebraicGeometry.PresheafedSpace.glueMorphisms` to a unique morphism `glueMorphisms : X ⟶ Y`
-restricting to `f i` on each `U i` (`ofRestrict_glueMorphisms`, `hom_ext_of_ofRestrict`,
-`existsUnique_glueMorphisms`; EGA I, Ch. I, 2.2.4 and 10.4.6), with stalk locality checked on the
-cover.
+For locally ringed spaces $`X`, $`Y` and an open cover $`U : \iota \to \operatorname{Opens}(X)`
+($`\bigsqcup_i U(i) = \top`), a family $`f i : X|_{U i} \longrightarrow Y` agreeing on intersections
+$`U i \sqcap U j` glues via {name}`AlgebraicGeometry.PresheafedSpace.glueMorphisms` to a unique
+morphism {forward (full := AlgebraicGeometry.LocallyRingedSpace.glueMorphisms)}`glueMorphisms`
+$`\colon X \longrightarrow Y` restricting to $`f(i)` on each $`U(i)`
+({forward (full := AlgebraicGeometry.LocallyRingedSpace.ofRestrict_glueMorphisms)}`ofRestrict_glueMorphisms`,
+{forward (full := AlgebraicGeometry.LocallyRingedSpace.hom_ext_of_ofRestrict)}`hom_ext_of_ofRestrict`,
+{forward (full := AlgebraicGeometry.LocallyRingedSpace.existsUnique_glueMorphisms)}`existsUnique_glueMorphisms`;
+EGA I, Ch. I, 2.2.4 and 10.4.6), with stalk locality checked on the cover.
 -/
 
 public section
@@ -31,8 +37,9 @@ variable {X Y : LocallyRingedSpace.{u}} {ι : Type w} (U : ι → Opens X) (hU :
     X.restrictHomOfLE inf_le_right ≫ f j)
 
 include hf in
-/-- Transporting overlap compatibility of restricted locally ringed-space morphisms on `U i ⊓ U j`
-to the presheafed-space pullback of `ofRestrict (U i)` and `ofRestrict (U j)`. -/
+/-- Transporting overlap compatibility of restricted locally ringed-space morphisms on
+{lean}`U i ⊓ U j` to the presheafed-space pullback of $`\operatorname{ofRestrict}(U(i))` and
+$`\operatorname{ofRestrict}(U(j))`. -/
 theorem pullback_toHom_of_restrictHomOfLE (i j : ι) :
     pullback.fst (X.toPresheafedSpace.ofRestrict (U i).isOpenEmbedding)
         (X.toPresheafedSpace.ofRestrict (U j).isOpenEmbedding) ≫ (f i).toHom =
@@ -54,21 +61,21 @@ private theorem isLocalHom_stalkMap_gluePsh (x : X) :
     (f i) (PresheafedSpace.ofRestrict_glueMorphisms X.IsSheaf U hU _ _ i)
     (rfl : (X.ofRestrict (U i).isOpenEmbedding).base ⟨x, hx⟩ = x)
 
-/-- **Gluing morphisms of locally ringed spaces along an open cover.** Given an open cover
-`U : ι → Opens X` with `⨆ i, U i = ⊤` and morphisms `f i : X|_{U i} ⟶ Y` agreeing on every
-intersection `U i ⊓ U j`, `glueMorphisms` is the unique morphism `X ⟶ Y` restricting to `f i` on
-each `U i`. -/
+/-- *Gluing morphisms of locally ringed spaces along an open cover.* Given an open cover
+{lean}`U : ι → Opens X` with {lean}`⨆ i, U i = ⊤` and morphisms $`f i : X|_{U i} \longrightarrow Y`
+agreeing on every intersection $`U i \sqcap U j`, {name}`glueMorphisms` is the unique morphism
+$`X \longrightarrow Y` restricting to $`f(i)` on each $`U(i)`. -/
 noncomputable def glueMorphisms : X ⟶ Y :=
   ⟨gluePsh U hU f hf, isLocalHom_stalkMap_gluePsh U hU f hf⟩
 
-/-- The underlying morphism of presheafed spaces of `glueMorphisms` is
-`PresheafedSpace.glueMorphisms`. -/
+/-- The underlying morphism of presheafed spaces of {name}`glueMorphisms` is
+{name}`PresheafedSpace.glueMorphisms`. -/
 @[simp] theorem glueMorphisms_toHom :
     (glueMorphisms U hU f hf).toHom =
       PresheafedSpace.glueMorphisms X.IsSheaf U hU (fun i ↦ (f i).toHom)
         (pullback_toHom_of_restrictHomOfLE U f hf) := (rfl)
 
-/-- The glued morphism restricts to `f i` on each member `U i` of the open cover. -/
+/-- The glued morphism restricts to {lean}`f i` on each member {lean}`U i` of the open cover. -/
 @[reassoc (attr := simp)] theorem ofRestrict_glueMorphisms (i : ι) :
     X.ofRestrict (U i).isOpenEmbedding ≫ glueMorphisms U hU f hf = f i :=
   Hom.ext' (PresheafedSpace.ofRestrict_glueMorphisms X.IsSheaf U hU _ _ i)
@@ -82,8 +89,8 @@ theorem hom_ext_of_ofRestrict {g g' : X ⟶ Y}
   Hom.ext' <| PresheafedSpace.hom_ext_of_ofRestrict X.IsSheaf U hU fun i ↦ congrArg Hom.toHom (h i)
 
 include hU hf in
-/-- **Universal property of open-cover morphism gluing** for locally ringed spaces: there is a
-unique morphism `X ⟶ Y` restricting to `f i` on each `U i`. -/
+/-- *Universal property of open-cover morphism gluing* for locally ringed spaces: there is a
+unique morphism $`X \longrightarrow Y` restricting to $`f(i)` on each $`U(i)`. -/
 theorem existsUnique_glueMorphisms :
     ∃! g : X ⟶ Y, ∀ i, X.ofRestrict (U i).isOpenEmbedding ≫ g = f i :=
   ⟨glueMorphisms U hU f hf, ofRestrict_glueMorphisms U hU f hf, fun _ hg ↦

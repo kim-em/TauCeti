@@ -13,72 +13,81 @@ import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.Calculus.Deriv.Prod
 import TauCeti.Analysis.Calculus.PeriodicDeriv
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The boundary interpolation isotopy of the annulus strip
 
-Let `b₀, b₁ : ℝ → ℝ` be lifts of degree one circle maps (`CircleDeg1Lift`), for instance the lifts
-of the two boundary maps of a diffeomorphism of the closed annulus `(ℝ / ℤ) × [0, 1]` preserving
-each boundary component. This file constructs the explicit isotopy
+Let $`b_0, b_1 : \mathbb{R} \to \mathbb{R}` be lifts of degree one circle maps
+({name}`CircleDeg1Lift`), for instance the lifts of the two boundary maps of a diffeomorphism of the
+closed annulus $`(\mathbb{R} / \mathbb{Z}) \times [0, 1]` preserving each boundary component. This
+file constructs the explicit isotopy
 
-`B_t(x, y) = ((1 - t) x + t ((1 - y) b₀(x) + y b₁(x)), y)`
+$`B_t(x, y) = ((1 - t) x + t ((1 - y) b_0(x) + y b_1(x)), y)`
 
-(`TauCeti.stripBoundaryInterpolation`) of the strip `ℝ × [0, 1]`, which covers the annulus. It
-preserves every horizontal line, commutes with the deck translation `T(x, y) = (x + 1, y)`, is the
-identity at `t = 0`, and at `t = 1` it restricts to `b₀` on the lower boundary line and to `b₁` on
-the upper one. When `b₀` and `b₁` have positive derivatives, composing the inverse of `B_1` with a
-lift `F` of an annulus diffeomorphism whose boundary maps lift to `b₀` and `b₁` gives a map fixing
-both boundary lines pointwise
-(`TauCeti.stripBoundaryInterpolationPartialDiffeomorph_symm_apply_one_mk_zero` and
-`TauCeti.stripBoundaryInterpolationPartialDiffeomorph_symm_apply_one_mk_one`). This is the first
-reduction in the proof that every diffeomorphism of the closed annulus preserving orientation and
-each boundary component is isotopic to the identity through such diffeomorphisms.
+({forward}`TauCeti.stripBoundaryInterpolation`) of the strip $`\mathbb{R} \times [0, 1]`, which
+covers the annulus. It preserves every horizontal line, commutes with the deck translation
+$`T(x, y) = (x + 1, y)`, is the identity at $`t = 0`, and at $`t = 1` it restricts to $`b_0` on the
+lower boundary line and to $`b_1` on the upper one. When $`b_0` and $`b_1` have positive
+derivatives, composing the inverse of $`B_1` with a lift $`F` of an annulus diffeomorphism whose
+boundary maps lift to $`b_0` and $`b_1` gives a map fixing both boundary lines pointwise
+({forward}`TauCeti.stripBoundaryInterpolationPartialDiffeomorph_symm_apply_one_mk_zero` and
+{forward}`TauCeti.stripBoundaryInterpolationPartialDiffeomorph_symm_apply_one_mk_one`). This is the
+first reduction in the proof that every diffeomorphism of the closed annulus preserving orientation
+and each boundary component is isotopic to the identity through such diffeomorphisms.
 
-The `x`-derivative of the first component of `B_t` at `(x, y)` is the slope
+The $`x`-derivative of the first component of $`B_t` at $`(x, y)` is the slope
 
-`(1 - t) + t ((1 - y) b₀'(x) + y b₁'(x))`  (`TauCeti.stripBoundaryInterpolationSlope`),
+$`(1 - t) + t ((1 - y) b_0'(x) + y b_1'(x))`  ({forward}`TauCeti.stripBoundaryInterpolationSlope`),
 
-a convex combination of `1`, `b₀'(x)` and `b₁'(x)` when `t, y ∈ [0, 1]`; it is positive there as
-soon as `b₀' > 0` and `b₁' > 0`. Let `D` be the set of parameters `(t, (x, y))` at which this slope
-is positive for every `x` (`TauCeti.stripBoundaryInterpolationDomain`). Since the slope is
-`1`-periodic in `x` (`TauCeti.periodic_deriv_of_apply_add_eq_add`), this is an open set when the
-derivatives of `b₀` and `b₁` are continuous, and it contains `[0, 1] × ℝ × [0, 1]` when the
-derivatives of `b₀` and `b₁` are positive. On each horizontal line
-over a parameter in `D`, the first component of `B_t` is a strictly increasing continuous lift, so a
-homeomorphism of the line. The Jacobian of the track `(t, p) ↦ (t, B_t(p))` is invertible on `D`,
-so by the inverse function theorem the track is a `C^n` partial diffeomorphism of `ℝ × ℝ × ℝ` with
-source and target `D` (`TauCeti.stripBoundaryInterpolationPartialDiffeomorph`). Its inverse is
-`C^n` jointly in `t` and `p`, so when `b₀' > 0` and `b₁' > 0` the family `B_t`, `t ∈ [0, 1]`, is a
-`C^n` isotopy of diffeomorphisms of a neighbourhood of the strip. The inverse commutes with the
+a convex combination of $`1`, $`b_0'(x)` and $`b_1'(x)` when $`t, y \in [0, 1]`; it is positive
+there as soon as $`b_0' > 0` and $`b_1' > 0`. Let $`D` be the set of parameters $`(t, (x, y))` at
+which this slope is positive for every $`x` ({forward}`TauCeti.stripBoundaryInterpolationDomain`).
+Since the slope is $`1`-periodic in $`x` ({name}`TauCeti.periodic_deriv_of_apply_add_eq_add`), this
+is an open set when the derivatives of $`b_0` and $`b_1` are continuous, and it contains
+$`[0, 1] \times \mathbb{R} \times [0, 1]` when the derivatives of $`b_0` and $`b_1` are positive. On
+each horizontal line over a parameter in $`D`, the first component of $`B_t` is a strictly
+increasing continuous lift, so a homeomorphism of the line. The Jacobian of the track
+$`(t, p) \mapsto (t, B_t(p))` is invertible on $`D`, so by the inverse function theorem the track is
+a $`C^n` partial diffeomorphism of $`\mathbb{R} \times \mathbb{R} \times \mathbb{R}` with source and
+target $`D` ({forward}`TauCeti.stripBoundaryInterpolationPartialDiffeomorph`). Its inverse is $`C^n`
+jointly in $`t` and $`p`, so when $`b_0' > 0` and $`b_1' > 0` the family $`B_t`, $`t \in [0, 1]`, is
+a $`C^n` isotopy of diffeomorphisms of a neighbourhood of the strip. The inverse commutes with the
 deck translations as well
-(`TauCeti.stripBoundaryInterpolationPartialDiffeomorph_symm_apply_mk_add_int`).
+({forward}`TauCeti.stripBoundaryInterpolationPartialDiffeomorph_symm_apply_mk_add_int`).
 
 ## Main definitions
 
-* `TauCeti.stripBoundaryInterpolation b₀ b₁ t`: the map `B_t` of the plane.
-* `TauCeti.stripBoundaryInterpolationSlope b₀ b₁ t y x`: the `x`-derivative of `B_t` at `(x, y)`.
-* `TauCeti.stripBoundaryInterpolationDomain b₀ b₁`: the parameters at which that slope is
-  positive along the whole horizontal line.
-* `TauCeti.stripBoundaryInterpolationPartialDiffeomorph`: the track `(t, p) ↦ (t, B_t(p))` as a
-  `C^n` partial diffeomorphism with source and target the domain.
+* {forward_lean}`TauCeti.stripBoundaryInterpolation b₀ b₁ t`: the map $`B_t` of the plane.
+* {forward_lean}`TauCeti.stripBoundaryInterpolationSlope b₀ b₁ t y x`: the $`x`-derivative of $`B_t`
+  at $`(x, y)`.
+* {forward_lean}`TauCeti.stripBoundaryInterpolationDomain b₀ b₁`: the parameters at which that slope
+  is positive along the whole horizontal line.
+* {forward}`TauCeti.stripBoundaryInterpolationPartialDiffeomorph`: the track
+  $`(t, p) \mapsto (t, B_t(p))` as a $`C^n` partial diffeomorphism with source and target the
+  domain.
 
 ## Main results
 
-* `TauCeti.stripBoundaryInterpolation_zero`, `TauCeti.stripBoundaryInterpolation_one_mk_zero`,
-  `TauCeti.stripBoundaryInterpolation_one_mk_one`: `B_0 = id`, and `B_1` restricts to `b₀` and
-  `b₁` on the boundary lines.
-* `TauCeti.stripBoundaryInterpolation_mk_add_int`: `B_t` commutes with the deck translations.
-* `TauCeti.isOpen_stripBoundaryInterpolationDomain`,
-  `TauCeti.Icc_prod_subset_stripBoundaryInterpolationDomain`: the domain is open and contains
-  `[0, 1] × ℝ × [0, 1]`.
-* `TauCeti.strictMono_stripBoundaryInterpolation_fst`,
-  `TauCeti.bijOn_stripBoundaryInterpolation`: for `t ∈ [0, 1]` and continuous strictly increasing
-  `b₀`, `b₁`, the map `B_t` is strictly increasing along horizontal lines and a bijection of the
-  strip.
+* {forward}`TauCeti.stripBoundaryInterpolation_zero`,
+  {forward}`TauCeti.stripBoundaryInterpolation_one_mk_zero`,
+  {forward}`TauCeti.stripBoundaryInterpolation_one_mk_one`: $`B_0 = id`, and $`B_1` restricts to
+  $`b_0` and $`b_1` on the boundary lines.
+* {forward}`TauCeti.stripBoundaryInterpolation_mk_add_int`: $`B_t` commutes with the deck
+  translations.
+* {forward}`TauCeti.isOpen_stripBoundaryInterpolationDomain`,
+  {forward}`TauCeti.Icc_prod_subset_stripBoundaryInterpolationDomain`: the domain is open and
+  contains $`[0, 1] \times \mathbb{R} \times [0, 1]`.
+* {forward}`TauCeti.strictMono_stripBoundaryInterpolation_fst`,
+  {forward}`TauCeti.bijOn_stripBoundaryInterpolation`: for $`t \in [0, 1]` and continuous strictly
+  increasing $`b_0`, $`b_1`, the map $`B_t` is strictly increasing along horizontal lines and a
+  bijection of the strip.
 
 ## References
 
-* D. B. A. Epstein, *Curves on 2-manifolds and isotopies*, Acta Math. 115 (1966), 83–107
+* D. B. A. Epstein, _Curves on 2-manifolds and isotopies_, Acta Math. 115 (1966), 83–107
   (isotopies of surface diffeomorphisms to the identity).
 * C. Conley and E. Zehnder, *The Birkhoff–Lewis fixed point theorem and a conjecture of
   V. I. Arnold*, Invent. Math. 73 (1983), 33–49.
@@ -97,12 +106,13 @@ variable (b₀ b₁ : CircleDeg1Lift)
 
 /-! ### The interpolation -/
 
-/-- The **boundary interpolation** `B_t(x, y) = ((1 - t) x + t ((1 - y) b₀(x) + y b₁(x)), y)` of
-the plane. It is the identity at `t = 0`, and at `t = 1` it restricts to the lifts `b₀` and `b₁` on
-the two boundary lines. When `b₀` and `b₁` are continuous and strictly increasing, for `t ∈ [0, 1]`
-it is a bijection of the strip `ℝ × [0, 1]` (`TauCeti.bijOn_stripBoundaryInterpolation`). For `C^n`
-lifts with `b₀' > 0` and `b₁' > 0`, `TauCeti.stripBoundaryInterpolationPartialDiffeomorph` makes
-the family `B_t` an isotopy. -/
+/-- The *boundary interpolation* $`B_t(x, y) = ((1 - t) x + t ((1 - y) b_0(x) + y b_1(x)), y)` of
+the plane. It is the identity at $`t = 0`, and at $`t = 1` it restricts to the lifts {lean}`b₀` and
+{lean}`b₁` on the two boundary lines. When {lean}`b₀` and {lean}`b₁` are continuous and strictly
+increasing, for $`t \in [0, 1]` it is a bijection of the strip $`\mathbb{R} \times [0, 1]`
+({forward}`TauCeti.bijOn_stripBoundaryInterpolation`). For $`C^n` lifts with $`b_0' > 0` and
+$`b_1' > 0`, {forward}`TauCeti.stripBoundaryInterpolationPartialDiffeomorph` makes the family $`B_t`
+an isotopy. -/
 def stripBoundaryInterpolation (t : ℝ) (p : ℝ × ℝ) : ℝ × ℝ :=
   ((1 - t) * p.1 + t * ((1 - p.2) * b₀ p.1 + p.2 * b₁ p.1), p.2)
 
@@ -119,36 +129,36 @@ theorem stripBoundaryInterpolation_snd (t : ℝ) (p : ℝ × ℝ) :
     (stripBoundaryInterpolation b₀ b₁ t p).2 = p.2 :=
   (rfl)
 
-/-- At time `0` the boundary interpolation is the identity. -/
+/-- At time $`0` the boundary interpolation is the identity. -/
 @[simp]
 theorem stripBoundaryInterpolation_zero : stripBoundaryInterpolation b₀ b₁ 0 = id := by
   ext p <;> simp
 
 /-- On the lower boundary line the boundary interpolation interpolates from the identity to
-`b₀`. -/
+{lean}`b₀`. -/
 theorem stripBoundaryInterpolation_mk_zero (t x : ℝ) :
     stripBoundaryInterpolation b₀ b₁ t (x, 0) = ((1 - t) * x + t * b₀ x, 0) := by
   ext <;> simp
 
 /-- On the upper boundary line the boundary interpolation interpolates from the identity to
-`b₁`. -/
+{lean}`b₁`. -/
 theorem stripBoundaryInterpolation_mk_one (t x : ℝ) :
     stripBoundaryInterpolation b₀ b₁ t (x, 1) = ((1 - t) * x + t * b₁ x, 1) := by
   ext <;> simp
 
-/-- At time `1` the boundary interpolation restricts to `b₀` on the lower boundary line. -/
+/-- At time $`1` the boundary interpolation restricts to {lean}`b₀` on the lower boundary line. -/
 @[simp]
 theorem stripBoundaryInterpolation_one_mk_zero (x : ℝ) :
     stripBoundaryInterpolation b₀ b₁ 1 (x, 0) = (b₀ x, 0) := by
   simp [stripBoundaryInterpolation_mk_zero]
 
-/-- At time `1` the boundary interpolation restricts to `b₁` on the upper boundary line. -/
+/-- At time $`1` the boundary interpolation restricts to {lean}`b₁` on the upper boundary line. -/
 @[simp]
 theorem stripBoundaryInterpolation_one_mk_one (x : ℝ) :
     stripBoundaryInterpolation b₀ b₁ 1 (x, 1) = (b₁ x, 1) := by
   simp [stripBoundaryInterpolation_mk_one]
 
-/-- The boundary interpolation commutes with the deck translations `(x, y) ↦ (x + m, y)`. -/
+/-- The boundary interpolation commutes with the deck translations $`(x, y) \mapsto (x + m, y)`. -/
 theorem stripBoundaryInterpolation_mk_add_int (t x y : ℝ) (m : ℤ) :
     stripBoundaryInterpolation b₀ b₁ t (x + m, y) =
       stripBoundaryInterpolation b₀ b₁ t (x, y) + ((m : ℝ), 0) := by
@@ -157,14 +167,14 @@ theorem stripBoundaryInterpolation_mk_add_int (t x y : ℝ) (m : ℤ) :
     ring
   · simp
 
-/-- The boundary interpolation commutes with the deck translation `T(x, y) = (x + 1, y)`. -/
+/-- The boundary interpolation commutes with the deck translation $`T(x, y) = (x + 1, y)`. -/
 theorem stripBoundaryInterpolation_mk_add_one (t x y : ℝ) :
     stripBoundaryInterpolation b₀ b₁ t (x + 1, y) =
       stripBoundaryInterpolation b₀ b₁ t (x, y) + (1, 0) := by
   simpa using stripBoundaryInterpolation_mk_add_int b₀ b₁ t x y 1
 
-/-- The boundary interpolation is `C^n` jointly in the time and the point when `b₀` and `b₁`
-are. -/
+/-- The boundary interpolation is $`C^n` jointly in the time and the point when {lean}`b₀` and
+{lean}`b₁` are. -/
 theorem contDiff_stripBoundaryInterpolation {n : WithTop ℕ∞} (hb₀ : ContDiff ℝ n b₀)
     (hb₁ : ContDiff ℝ n b₁) :
     ContDiff ℝ n fun q : ℝ × ℝ × ℝ ↦ stripBoundaryInterpolation b₀ b₁ q.1 q.2 := by
@@ -173,9 +183,9 @@ theorem contDiff_stripBoundaryInterpolation {n : WithTop ℕ∞} (hb₀ : ContDi
 
 /-! ### The slope along horizontal lines -/
 
-/-- The **slope** `(1 - t) + t ((1 - y) b₀'(x) + y b₁'(x))`: the derivative in `x` of the first
-component of the boundary interpolation `B_t` at `(x, y)`
-(`TauCeti.hasDerivAt_stripBoundaryInterpolation_fst`). -/
+/-- The *slope* $`(1 - t) + t ((1 - y) b_0'(x) + y b_1'(x))`: the derivative in {lean}`x` of the
+first component of the boundary interpolation $`B_t` at $`(x, y)`
+({forward}`TauCeti.hasDerivAt_stripBoundaryInterpolation_fst`). -/
 def stripBoundaryInterpolationSlope (t y x : ℝ) : ℝ :=
   1 - t + t * ((1 - y) * deriv b₀ x + y * deriv b₁ x)
 
@@ -185,7 +195,8 @@ theorem stripBoundaryInterpolationSlope_def (t y x : ℝ) :
       1 - t + t * ((1 - y) * deriv b₀ x + y * deriv b₁ x) :=
   (rfl)
 
-/-- The slope is the derivative in `x` of the first component of the boundary interpolation. -/
+/-- The slope is the derivative in {lean}`x` of the first component of the boundary interpolation.
+-/
 theorem hasDerivAt_stripBoundaryInterpolation_fst {x : ℝ} (hb₀ : DifferentiableAt ℝ b₀ x)
     (hb₁ : DifferentiableAt ℝ b₁ x) (t y : ℝ) :
     HasDerivAt (fun x ↦ (stripBoundaryInterpolation b₀ b₁ t (x, y)).1)
@@ -198,14 +209,14 @@ theorem hasDerivAt_stripBoundaryInterpolation_fst {x : ℝ} (hb₀ : Differentia
   · rw [stripBoundaryInterpolationSlope_def]
     ring
 
-/-- The slope is `1`-periodic along every horizontal line. -/
+/-- The slope is $`1`-periodic along every horizontal line. -/
 theorem stripBoundaryInterpolationSlope_periodic (t y : ℝ) :
     Periodic (stripBoundaryInterpolationSlope b₀ b₁ t y) 1 := fun x ↦ by
   simp [stripBoundaryInterpolationSlope_def, periodic_deriv_of_apply_add_eq_add b₀.map_add_one x,
     periodic_deriv_of_apply_add_eq_add b₁.map_add_one x]
 
-/-- For `t, y ∈ [0, 1]` the slope is a convex combination of `1`, `b₀'(x)` and `b₁'(x)`, so it is
-positive when the derivatives of `b₀` and `b₁` are. -/
+/-- For $`t, y \in [0, 1]` the slope is a convex combination of $`1`, $`b_0'(x)` and $`b_1'(x)`, so
+it is positive when the derivatives of {lean}`b₀` and {lean}`b₁` are. -/
 theorem stripBoundaryInterpolationSlope_pos (h₀ : ∀ x, 0 < deriv b₀ x)
     (h₁ : ∀ x, 0 < deriv b₁ x) {t y : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) (hy : y ∈ Icc (0 : ℝ) 1)
     (x : ℝ) : 0 < stripBoundaryInterpolationSlope b₀ b₁ t y x := by
@@ -215,8 +226,8 @@ theorem stripBoundaryInterpolationSlope_pos (h₀ : ∀ x, 0 < deriv b₀ x)
 
 /-! ### The domain of positive slope -/
 
-/-- The set of parameters `(t, (x, y))` at which the slope of the boundary interpolation `B_t` is
-positive along the whole horizontal line through `(x, y)`. It depends only on `t` and `y`. -/
+/-- The set of parameters $`(t, (x, y))` at which the slope of the boundary interpolation $`B_t` is
+positive along the whole horizontal line through $`(x, y)`. It depends only on $`t` and $`y`. -/
 def stripBoundaryInterpolationDomain : Set (ℝ × ℝ × ℝ) :=
   {q | ∀ x, 0 < stripBoundaryInterpolationSlope b₀ b₁ q.1 q.2.2 x}
 
@@ -226,9 +237,9 @@ theorem mem_stripBoundaryInterpolationDomain {q : ℝ × ℝ × ℝ} :
       ∀ x, 0 < stripBoundaryInterpolationSlope b₀ b₁ q.1 q.2.2 x :=
   Iff.rfl
 
-/-- The domain of positive slope is open when the derivatives of `b₀` and `b₁` are continuous: by
-periodicity of the slope, positivity along a whole horizontal line is positivity over the compact
-period `[0, 1]`. -/
+/-- The domain of positive slope is open when the derivatives of {lean}`b₀` and {lean}`b₁` are
+continuous: by periodicity of the slope, positivity along a whole horizontal line is positivity over
+the compact period $`[0, 1]`. -/
 theorem isOpen_stripBoundaryInterpolationDomain (h₀ : Continuous (deriv b₀))
     (h₁ : Continuous (deriv b₁)) : IsOpen (stripBoundaryInterpolationDomain b₀ b₁) := by
   have hD : Continuous fun z : (ℝ × ℝ × ℝ) × ℝ ↦
@@ -248,8 +259,8 @@ theorem isOpen_stripBoundaryInterpolationDomain (h₀ : Continuous (deriv b₀))
   rw [hxx']
   exact hq' x' (Ico_subset_Icc_self hx')
 
-/-- When the derivatives of `b₀` and `b₁` are positive, the domain of positive slope contains
-`[0, 1] × ℝ × [0, 1]`, the times `t ∈ [0, 1]` over the strip. -/
+/-- When the derivatives of {lean}`b₀` and {lean}`b₁` are positive, the domain of positive slope
+contains $`[0, 1] \times \mathbb{R} \times [0, 1]`, the times $`t \in [0, 1]` over the strip. -/
 theorem Icc_prod_subset_stripBoundaryInterpolationDomain (h₀ : ∀ x, 0 < deriv b₀ x)
     (h₁ : ∀ x, 0 < deriv b₁ x) :
     Icc (0 : ℝ) 1 ×ˢ (univ ×ˢ Icc (0 : ℝ) 1) ⊆ stripBoundaryInterpolationDomain b₀ b₁ :=
@@ -257,11 +268,11 @@ theorem Icc_prod_subset_stripBoundaryInterpolationDomain (h₀ : ∀ x, 0 < deri
 
 /-! ### The track of the isotopy -/
 
-/-- The track `(t, p) ↦ (t, B_t(p))` of the boundary interpolation. -/
+/-- The track $`(t, p) \mapsto (t, B_t(p))` of the boundary interpolation. -/
 private def track (q : ℝ × ℝ × ℝ) : ℝ × ℝ × ℝ :=
   (q.1, stripBoundaryInterpolation b₀ b₁ q.1 q.2)
 
-/-- Over a parameter in the domain, the first component of `B_t` along the horizontal line is a
+/-- Over a parameter in the domain, the first component of $`B_t` along the horizontal line is a
 strictly increasing lift of a degree one circle map. -/
 private theorem strictMono_fst_of_mem (hb₀ : Differentiable ℝ b₀) (hb₁ : Differentiable ℝ b₁)
     {t y : ℝ} (h : ∀ x, 0 < stripBoundaryInterpolationSlope b₀ b₁ t y x) :
@@ -269,7 +280,7 @@ private theorem strictMono_fst_of_mem (hb₀ : Differentiable ℝ b₀) (hb₁ :
   strictMono_of_deriv_pos fun x ↦
     (hasDerivAt_stripBoundaryInterpolation_fst b₀ b₁ (hb₀ x) (hb₁ x) t y).deriv ▸ h x
 
-/-- When it is strictly increasing, the first component of `B_t` along a horizontal line is a
+/-- When it is strictly increasing, the first component of $`B_t` along a horizontal line is a
 continuous lift of a degree one circle map, so it maps the line onto itself. -/
 private theorem surjective_fst_of_strictMono (hb₀ : Continuous b₀) (hb₁ : Continuous b₁)
     {t y : ℝ} (h : StrictMono fun x ↦ (stripBoundaryInterpolation b₀ b₁ t (x, y)).1) :
@@ -306,7 +317,7 @@ private theorem image_track (hb₀ : Differentiable ℝ b₀) (hb₁ : Different
   exact ⟨(t, x', y), hq, Prod.ext rfl (Prod.ext hx' rfl)⟩
 
 /-- The derivative of the track is injective at every point of the domain: it fixes the time and
-height components and acts on the `x`-direction by the positive slope. -/
+height components and acts on the $`x`-direction by the positive slope. -/
 private theorem injective_fderiv_track (hb₀ : Differentiable ℝ b₀) (hb₁ : Differentiable ℝ b₁)
     {q : ℝ × ℝ × ℝ} (hq : q ∈ stripBoundaryInterpolationDomain b₀ b₁) :
     Injective (fderiv ℝ (track b₀ b₁) q) := by
@@ -363,12 +374,12 @@ private theorem isLocalDiffeomorphOn_track {n : WithTop ℕ∞} (hb₀ : ContDif
     (e := (LinearEquiv.ofInjectiveEndo _ hinj).toContinuousLinearEquiv)
     (ContinuousLinearMap.ext fun v ↦ by simp)
 
-/-- The track `(t, p) ↦ (t, B_t(p))` of the boundary interpolation, as a `C^n` partial
-diffeomorphism of `ℝ × ℝ × ℝ` whose source and target are both the domain of positive slope.
-Its inverse is `C^n` jointly in the time and the point. When `b₀' > 0` and `b₁' > 0`, the source
-contains `[0, 1] × ℝ × [0, 1]` (`TauCeti.Icc_prod_subset_stripBoundaryInterpolationDomain`), so for
-`t ∈ [0, 1]` the maps `B_t` form a `C^n` isotopy of diffeomorphisms of a neighbourhood of the
-strip. -/
+/-- The track $`(t, p) \mapsto (t, B_t(p))` of the boundary interpolation, as a $`C^n` partial
+diffeomorphism of $`\mathbb{R} \times \mathbb{R} \times \mathbb{R}` whose source and target are both
+the domain of positive slope. Its inverse is $`C^n` jointly in the time and the point. When
+$`b_0' > 0` and $`b_1' > 0`, the source contains $`[0, 1] \times \mathbb{R} \times [0, 1]`
+({name}`TauCeti.Icc_prod_subset_stripBoundaryInterpolationDomain`), so for $`t \in [0, 1]` the maps
+$`B_t` form a $`C^n` isotopy of diffeomorphisms of a neighbourhood of the strip. -/
 def stripBoundaryInterpolationPartialDiffeomorph {n : WithTop ℕ∞} (hb₀ : ContDiff ℝ n b₀)
     (hb₁ : ContDiff ℝ n b₁) (hn : 1 ≤ n) :
     PartialDiffeomorph 𝓘(ℝ, ℝ × ℝ × ℝ) 𝓘(ℝ, ℝ × ℝ × ℝ) (ℝ × ℝ × ℝ) (ℝ × ℝ × ℝ) n :=
@@ -422,7 +433,8 @@ theorem stripBoundaryInterpolationPartialDiffeomorph_symm_mem {q : ℝ × ℝ ×
   simpa only [PartialDiffeomorph.symm_toPartialEquiv] using
     (stripBoundaryInterpolationPartialDiffeomorph b₀ b₁ hb₀ hb₁ hn).map_target hq
 
-/-- On the domain, the inverse of the track undoes the track: `symm (t, B_t p) = (t, p)`. -/
+/-- On the domain, the inverse of the track undoes the track:
+$`\operatorname{symm}(t, B_t(p)) = (t, p)`. -/
 theorem stripBoundaryInterpolationPartialDiffeomorph_symm_apply_apply {q : ℝ × ℝ × ℝ}
     (hq : q ∈ stripBoundaryInterpolationDomain b₀ b₁) :
     (stripBoundaryInterpolationPartialDiffeomorph b₀ b₁ hb₀ hb₁ hn).symm
@@ -448,7 +460,7 @@ theorem stripBoundaryInterpolationPartialDiffeomorph_symm_apply_snd_snd {q : ℝ
   conv_rhs => rw [← h]
   simp
 
-/-- The inverse of the track commutes with the deck translations `(x, y) ↦ (x + m, y)`. -/
+/-- The inverse of the track commutes with the deck translations $`(x, y) \mapsto (x + m, y)`. -/
 theorem stripBoundaryInterpolationPartialDiffeomorph_symm_apply_mk_add_int {t x y : ℝ}
     (hq : (t, x, y) ∈ stripBoundaryInterpolationDomain b₀ b₁) (m : ℤ) :
     (stripBoundaryInterpolationPartialDiffeomorph b₀ b₁ hb₀ hb₁ hn).symm (t, x + m, y) =
@@ -476,8 +488,9 @@ theorem stripBoundaryInterpolationPartialDiffeomorph_symm_apply_mk_add_int {t x 
   exact (stripBoundaryInterpolationPartialDiffeomorph_symm_apply_apply hb₀ hb₁ hn hs').trans
     (by ext <;> simp)
 
-/-- At time `1` the inverse of the track undoes `b₀` on the lower boundary line. Hence if a lift
-`F` of an annulus map sends `(x, 0)` to `(b₀ x, 0)`, then `B_1⁻¹ ∘ F` fixes `(x, 0)`. -/
+/-- At time $`1` the inverse of the track undoes {lean}`b₀` on the lower boundary line. Hence if a
+lift $`F` of an annulus map sends $`(x, 0)` to {lean}`(b₀ x, 0)`, then $`B_1^{-1} \circ F` fixes
+$`(x, 0)`. -/
 theorem stripBoundaryInterpolationPartialDiffeomorph_symm_apply_one_mk_zero
     (h₀ : ∀ x, 0 < deriv b₀ x) (x : ℝ) :
     (stripBoundaryInterpolationPartialDiffeomorph b₀ b₁ hb₀ hb₁ hn).symm (1, b₀ x, 0) =
@@ -486,8 +499,9 @@ theorem stripBoundaryInterpolationPartialDiffeomorph_symm_apply_one_mk_zero
     simpa [stripBoundaryInterpolationSlope_def] using h₀ x'
   simpa using stripBoundaryInterpolationPartialDiffeomorph_symm_apply_apply hb₀ hb₁ hn hq
 
-/-- At time `1` the inverse of the track undoes `b₁` on the upper boundary line. Hence if a lift
-`F` of an annulus map sends `(x, 1)` to `(b₁ x, 1)`, then `B_1⁻¹ ∘ F` fixes `(x, 1)`. -/
+/-- At time $`1` the inverse of the track undoes {lean}`b₁` on the upper boundary line. Hence if a
+lift $`F` of an annulus map sends $`(x, 1)` to {lean}`(b₁ x, 1)`, then $`B_1^{-1} \circ F` fixes
+$`(x, 1)`. -/
 theorem stripBoundaryInterpolationPartialDiffeomorph_symm_apply_one_mk_one
     (h₁ : ∀ x, 0 < deriv b₁ x) (x : ℝ) :
     (stripBoundaryInterpolationPartialDiffeomorph b₀ b₁ hb₀ hb₁ hn).symm (1, b₁ x, 1) =
@@ -498,8 +512,8 @@ theorem stripBoundaryInterpolationPartialDiffeomorph_symm_apply_one_mk_one
 
 end PartialDiffeomorph
 
-/-- For `t, y ∈ [0, 1]`, the first component of `B_t` along the horizontal line at height `y` is
-strictly increasing when `b₀` and `b₁` are. -/
+/-- For $`t, y \in [0, 1]`, the first component of $`B_t` along the horizontal line at height
+{lean}`y` is strictly increasing when {lean}`b₀` and {lean}`b₁` are. -/
 theorem strictMono_stripBoundaryInterpolation_fst (h₀ : StrictMono b₀) (h₁ : StrictMono b₁)
     {t y : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) (hy : y ∈ Icc (0 : ℝ) 1) :
     StrictMono fun x ↦ (stripBoundaryInterpolation b₀ b₁ t (x, y)).1 := fun x x' hxx' ↦ by
@@ -510,8 +524,9 @@ theorem strictMono_stripBoundaryInterpolation_fst (h₀ : StrictMono b₀) (h₁
   simp only [stripBoundaryInterpolation_fst]
   linarith
 
-/-- For `t ∈ [0, 1]`, the boundary interpolation `B_t` maps the strip `ℝ × [0, 1]` bijectively
-onto itself, when `b₀` and `b₁` are continuous and strictly increasing. -/
+/-- For $`t \in [0, 1]`, the boundary interpolation $`B_t` maps the strip
+$`\mathbb{R} \times [0, 1]` bijectively onto itself, when {lean}`b₀` and {lean}`b₁` are continuous
+and strictly increasing. -/
 theorem bijOn_stripBoundaryInterpolation (hb₀ : Continuous b₀) (hb₁ : Continuous b₁)
     (h₀ : StrictMono b₀) (h₁ : StrictMono b₁) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
     BijOn (stripBoundaryInterpolation b₀ b₁ t) (univ ×ˢ Icc (0 : ℝ) 1)

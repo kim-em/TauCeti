@@ -8,11 +8,13 @@ module
 public import TauCeti.Geometry.ScatteringDiagram.Path.Product
 import TauCeti.Combinatorics.Quiver.Vertices
 
+set_option doc.verso true
+
 /-!
 # Products along refined wall families
 
-Let a finite wall family `W'` refine a finite wall family `W` along an index map `f`:
-each wall `W' j` lies in `W (f j)`, every wall `W i` is covered by the walls assigned
+Let a finite wall family $`W'` refine a finite wall family $`W` along an index map $`f`:
+each wall $`W'(j)` lies in $`W(f(j))`, every wall $`W(i)` is covered by the walls assigned
 to it, and walls assigned to the same index have pairwise disjoint relative interiors.
 If the refined walls carry the normals and labels of the walls they are assigned to,
 then a segment admissible for both families has the same crossing times for both, and
@@ -21,20 +23,24 @@ combined simultaneous crossing label, each segment product and each polygonal pr
 is unchanged.
 
 The two families need not be related by an injective restriction, so this complements
-`Quiver.Path.wallPathProduct_restrict`. Coincident coarse walls may be refined separately,
-and a refined wall may carry an arbitrary polyhedral support inside its coarse wall.
-Bijectivity on events uses that an admissible segment crosses each wall in its relative
-interior (`WallComplement.AdmissibleSegment.crossing_mem_intrinsicInterior`).
+{name (scope := "TauCeti.Geometry.ScatteringDiagram.Path.Restriction")}`Quiver.Path.wallPathProduct_restrict`.
+Coincident coarse walls may be refined separately, and a refined wall may carry an arbitrary
+polyhedral support inside its coarse wall. Bijectivity on events uses that an admissible segment
+crosses each wall in its relative interior
+({name (full := TauCeti.WallComplement.AdmissibleSegment.crossing_mem_intrinsicInterior)}`WallComplement.AdmissibleSegment.crossing_mem_intrinsicInterior`).
 
 ## Attribution
 
-Adapted from `Mei/Geometry/Convex/Polyhedron/Path/Refinement.lean` in
+Adapted from [Mei/Geometry/Convex/Polyhedron/Path/Refinement.lean][Refinement] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`89e818a8131530bb5a695081c1a5b01653ff6fea` (Apache 2.0).
+[89e818a8131530bb5a695081c1a5b01653ff6fea][Mei-89e818a] (Apache 2.0).
 Original copyright (c) 2026 Mei contributors; original author: Claude Code.
 The path-ordered product comparison follows Travis Mandel, *Scattering diagrams,
 theta functions, and refined tropical curve counts*,
 [arXiv:1503.06183v5](https://arxiv.org/abs/1503.06183v5), §2.
+
+[Refinement]: https://github.com/yuma-mizuno-lean/Mei/blob/89e818a8131530bb5a695081c1a5b01653ff6fea/Mei/Geometry/Convex/Polyhedron/Path/Refinement.lean
+[Mei-89e818a]: https://github.com/yuma-mizuno-lean/Mei/tree/89e818a8131530bb5a695081c1a5b01653ff6fea
 -/
 
 public section

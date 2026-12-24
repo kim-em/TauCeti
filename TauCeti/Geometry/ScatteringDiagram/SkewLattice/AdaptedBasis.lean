@@ -10,25 +10,32 @@ public import TauCeti.Algebra.PositiveDegrees.FinitelyGenerated
 public import TauCeti.Geometry.ScatteringDiagram.SkewLattice.Ray
 
 import TauCeti.Algebra.PositiveDegrees.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adapted bases of a skew lattice datum
 
-An adapted basis for a `TauCeti.SkewLatticeDatum` consists of a `ℤ`-basis `e` of `N`, a subset
-`I_uf ⊆ I` whose image spans `N_uf`, and positive natural multipliers `(d_i)_{i ∈ I}` such that
-`d_i • e_i` span `N°`. Both `I_uf` and `d_i` are uniquely determined by the underlying basis `e`
-(`e_i ∈ N_uf ↔ i ∈ I_uf` and `d_i = κ(e_i)`), giving extensionality on `basis` alone.
+An adapted basis for a {name}`TauCeti.SkewLatticeDatum` consists of a $`\mathbb{Z}`-basis $`e` of
+$`N`, a subset $`I_{\mathrm{uf}} \subseteq I` whose image spans $`N_{\mathrm{uf}}`, and positive
+natural multipliers $`(d_i)_{i \in I}` such that $`d_i \cdot e_i` span $`N^{\circ}`. Both
+$`I_{\mathrm{uf}}` and $`d_i` are uniquely determined by the underlying basis $`e`
+($`e_i \in N_{\mathrm{uf}} \leftrightarrow i \in I_{\mathrm{uf}}` and $`d_i = \kappa(e_i)`), giving
+extensionality on {forward (full := TauCeti.SkewLatticeDatum.AdaptedBasis.basis)}`basis` alone.
 
-An adapted basis induces `ℤ`-bases on `N_uf` and `N°`. The basis of `N°` has a dual basis on
-`M° = Hom(N°, ℤ)`. The vectors `(e_i)_{i ∈ I_uf}` generate the positive monoid `N_B^+`, with its
-`PositiveDegrees` structure. The corresponding lattice-rational cone in `ℝ ⊗[ℤ] N` is in
-`TauCeti.Geometry.ScatteringDiagram.SkewLattice.Cone`.
+An adapted basis induces $`\mathbb{Z}`-bases on $`N_{\mathrm{uf}}` and $`N^{\circ}`. The basis of
+$`N^{\circ}` has a dual basis on $`M^{\circ} = \operatorname{Hom}(N^{\circ}, \mathbb{Z})`. The
+vectors $`(e_i)_{i \in I_{\mathrm{uf}}}` generate the positive monoid $`N_B^+`, with its
+{forward_lean (ns := TauCeti.SkewLatticeDatum.AdaptedBasis)}`PositiveDegrees` structure. The
+corresponding lattice-rational cone in $`\mathbb{R} \otimes_{\mathbb{Z}} N` is in
+{module -checked}`TauCeti.Geometry.ScatteringDiagram.SkewLattice.Cone`.
 
 ## References
 
-* M. Gross, P. Hacking, S. Keel, and M. Kontsevich, *Canonical bases for cluster algebras*,
+* M. Gross, P. Hacking, S. Keel, and M. Kontsevich, _Canonical bases for cluster algebras_,
   J. Amer. Math. Soc. 31 (2018), 497–608, §1.1.
-* T. Nakanishi, *Cluster algebras and scattering diagrams*, MSJ Memoirs 41, Mathematical
+* T. Nakanishi, _Cluster algebras and scattering diagrams_, MSJ Memoirs 41, Mathematical
   Society of Japan, 2023, §§1–3.
 -/
 
@@ -42,20 +49,22 @@ namespace TauCeti.SkewLatticeDatum
 
 variable {N : Type*} [AddCommGroup N] [Module.Finite ℤ N] [Module.Free ℤ N]
 
-/-- A `ℤ`-basis of `N` adapted to the unfrozen sublattice `N_uf` and dual sublattice `N°` of a
-`SkewLatticeDatum`. -/
+/-- A $`\mathbb{Z}`-basis of {lean}`N` adapted to the unfrozen sublattice $`N_{\mathrm{uf}}` and
+dual sublattice $`N^{\circ}` of a {name}`SkewLatticeDatum`. -/
 structure AdaptedBasis (d : SkewLatticeDatum N) (I : Type*) where
-  /-- The underlying `ℤ`-basis of `N`. -/
+  /-- The underlying $`\mathbb{Z}`-basis of {lean}`N`. -/
   basis : Module.Basis I ℤ N
   /-- The index subset of unfrozen basis vectors. -/
   unfrozenIndex : Set I
-  /-- The unfrozen basis vectors span `N_uf`. -/
+  /-- The unfrozen basis vectors span $`N_{\mathrm{uf}}`. -/
   span_unfrozen : Submodule.span ℤ (basis '' unfrozenIndex) = d.unfrozen
-  /-- Positive integer multipliers scaling the basis vectors to a basis of `N°`. -/
+  /-- Positive integer multipliers scaling the basis vectors to a basis of $`N^{\circ}`. -/
   weight : I → ℕ
-  /-- Positivity of the multipliers `weight`. -/
+  /-- Positivity of the multipliers
+  {name (full := TauCeti.SkewLatticeDatum.AdaptedBasis.weight)}`weight`. -/
   weight_pos : ∀ i, 0 < weight i
-  /-- The rescaled basis vectors `(weight i) • (basis i)` span `N°`. -/
+  /-- The rescaled basis vectors $`(\operatorname{weight}(i)) \cdot (\operatorname{basis}(i))` span
+  $`N^{\circ}`. -/
   span_dualSublattice :
     Submodule.span ℤ (Set.range fun i ↦ weight i • basis i) = d.dualSublattice
 
@@ -68,25 +77,27 @@ include B in
 theorem finite_index : Finite I :=
   Module.Finite.finite_basis B.basis
 
-/-- A vector lies in `N_uf` if and only if its support in `B.basis` lies in `B.unfrozenIndex`. -/
+/-- A vector lies in $`N_{\mathrm{uf}}` if and only if its support in {lean}`B.basis` lies in
+{lean}`B.unfrozenIndex`. -/
 theorem mem_unfrozen_iff {n : N} :
     n ∈ d.unfrozen ↔ ∀ i, B.basis.repr n i ≠ 0 → i ∈ B.unfrozenIndex := by
   rw [← B.span_unfrozen, B.basis.mem_span_image]
   simp [Set.subset_def]
 
-/-- A basis vector `B.basis i` lies in `N_uf` if and only if `i ∈ B.unfrozenIndex`. -/
+/-- A basis vector {lean}`B.basis i` lies in $`N_{\mathrm{uf}}` if and only if
+{lean}`i ∈ B.unfrozenIndex`. -/
 @[simp]
 theorem basis_mem_unfrozen_iff (i : I) : B.basis i ∈ d.unfrozen ↔ i ∈ B.unfrozenIndex := by
   rw [← B.span_unfrozen]
   exact B.basis.self_mem_span_image
 
-/-- A rescaled basis vector `B.weight i • B.basis i` lies in `N°`. -/
+/-- A rescaled basis vector {lean}`B.weight i • B.basis i` lies in $`N^{\circ}`. -/
 @[simp]
 theorem weight_smul_basis_mem (i : I) : B.weight i • B.basis i ∈ d.dualSublattice := by
   rw [← B.span_dualSublattice]
   exact Submodule.subset_span ⟨i, rfl⟩
 
-/-- The `ℤ`-basis of `N_uf` formed by the unfrozen vectors of `B`. -/
+/-- The $`\mathbb{Z}`-basis of $`N_{\mathrm{uf}}` formed by the unfrozen vectors of {lean}`B`. -/
 def unfrozenBasis : Module.Basis B.unfrozenIndex ℤ d.unfrozen :=
   have hli : LinearIndependent ℤ (fun i : B.unfrozenIndex ↦ B.basis i.val) :=
     B.basis.linearIndependent.comp _ Subtype.val_injective
@@ -98,12 +109,14 @@ def unfrozenBasis : Module.Basis B.unfrozenIndex ℤ d.unfrozen :=
     simp
   (Module.Basis.span hli).map (LinearEquiv.ofEq _ _ hspan)
 
-/-- The underlying vector in `N` of `B.unfrozenBasis i` is `B.basis i`. -/
+/-- The underlying vector in {lean}`N` of {lean}`B.unfrozenBasis i` is {lean}`B.basis i`. -/
 @[simp]
 theorem unfrozenBasis_apply (i : B.unfrozenIndex) : (B.unfrozenBasis i : N) = B.basis i.val := by
   simp [unfrozenBasis, Module.Basis.span_apply]
 
-/-- Coordinates of `x ∈ N_uf` in `B.unfrozenBasis` agree with coordinates in `B.basis`. -/
+/-- Coordinates of $`x \in N_{\mathrm{uf}}` in {lean}`B.unfrozenBasis` agree with coordinates in
+{lean}`B.basis`.
+-/
 @[simp]
 theorem unfrozenBasis_repr (x : d.unfrozen) (i : B.unfrozenIndex) :
     B.unfrozenBasis.repr x i = B.basis.repr x.val i.val := by
@@ -113,7 +126,8 @@ theorem unfrozenBasis_repr (x : d.unfrozen) (i : B.unfrozenIndex) :
     simp [Module.Basis.coord_apply, Finsupp.single_apply, Subtype.val_injective.eq_iff]
   simpa [Module.Basis.coord_apply] using DFunLike.congr_fun hcoord x
 
-/-- The `ℤ`-basis of `N°` given by the rescaled vectors `B.weight i • B.basis i`. -/
+/-- The $`\mathbb{Z}`-basis of $`N^{\circ}` given by the rescaled vectors
+{lean}`fun i ↦ B.weight i • B.basis i`. -/
 def dualSublatticeBasis : Module.Basis I ℤ d.dualSublattice :=
   have hli : LinearIndependent ℤ (fun i ↦ B.weight i • B.basis i) := by
     have hreg : ∀ i : I, IsRightRegular (B.weight i : ℤ) := fun i a b h ↦
@@ -123,21 +137,22 @@ def dualSublatticeBasis : Module.Basis I ℤ d.dualSublattice :=
     simp [natCast_zsmul]
   (Module.Basis.span hli).map (LinearEquiv.ofEq _ _ B.span_dualSublattice)
 
-/-- The underlying vector in `N` of `B.dualSublatticeBasis i` is `B.weight i • B.basis i`. -/
+/-- The underlying vector in {lean}`N` of {lean}`B.dualSublatticeBasis i` is
+{lean}`B.weight i • B.basis i`. -/
 @[simp]
 theorem dualSublatticeBasis_apply (i : I) :
     (B.dualSublatticeBasis i : N) = B.weight i • B.basis i := by
   simp [dualSublatticeBasis, Module.Basis.span_apply]
 
-/-- The rescaled basis vector, regarded as an element of `N°`, is the corresponding
-vector of `dualSublatticeBasis`. -/
+/-- The rescaled basis vector, regarded as an element of $`N^{\circ}`, is the corresponding
+vector of {name}`dualSublatticeBasis`. -/
 theorem mk_weight_smul_basis_eq_dualSublatticeBasis (i : I) :
     (⟨B.weight i • B.basis i, B.weight_smul_basis_mem i⟩ : d.dualSublattice) =
       B.dualSublatticeBasis i :=
   Subtype.ext (B.dualSublatticeBasis_apply i).symm
 
-/-- The `i`-th coordinate of `x ∈ N°` in `B.basis` is `B.weight i` times its coordinate in
-`B.dualSublatticeBasis`. -/
+/-- The {lean}`i`-th coordinate of $`x \in N^{\circ}` in {lean}`B.basis` is {lean}`B.weight i` times
+its coordinate in {lean}`B.dualSublatticeBasis`. -/
 theorem weight_mul_dualSublatticeBasis_repr (x : d.dualSublattice) (i : I) :
     (B.weight i : ℤ) * B.dualSublatticeBasis.repr x i = B.basis.repr x.val i := by
   classical
@@ -150,8 +165,8 @@ theorem weight_mul_dualSublatticeBasis_repr (x : d.dualSublattice) (i : I) :
     split_ifs with h <;> simp [h]
   simpa [Module.Basis.coord_apply, smul_eq_mul] using DFunLike.congr_fun hcoord x
 
-/-- A vector `n ∈ N` lies in `N°` if and only if each coordinate `B.basis.repr n i` is divisible
-by `B.weight i`. -/
+/-- A vector $`n \in N` lies in $`N^{\circ}` if and only if each coordinate {lean}`B.basis.repr n`
+evaluated at $`i` is divisible by $`\operatorname{weight}(i)`. -/
 theorem mem_dualSublattice_iff {n : N} :
     n ∈ d.dualSublattice ↔ ∀ i, (B.weight i : ℤ) ∣ B.basis.repr n i := by
   constructor
@@ -167,7 +182,7 @@ theorem mem_dualSublattice_iff {n : N} :
     rw [hq i, mul_comm, ← smul_smul, natCast_zsmul]
     exact d.dualSublattice.smul_mem (q i) (B.weight_smul_basis_mem i)
 
-/-- The ray multiplier `κ(e_i)` equals `B.weight i`. -/
+/-- The ray multiplier $`\kappa(e_i)` equals {lean}`B.weight i`. -/
 @[simp]
 theorem rayMultiplier_basis (i : I) : d.rayMultiplier (B.basis i) = B.weight i := by
   refine d.rayMultiplier_eq_of_isPrimitive_of_isLeast (B.basis.isPrimitive i)
@@ -178,7 +193,7 @@ theorem rayMultiplier_basis (i : I) : d.rayMultiplier (B.basis i) = B.weight i :
     mul_one, Int.natCast_dvd_natCast] at hdvd
   exact Nat.le_of_dvd hm hdvd
 
-/-- The ray generator of `B.basis i` is `B.weight i • B.basis i`. -/
+/-- The ray generator of {lean}`B.basis i` is {lean}`B.weight i • B.basis i`. -/
 @[simp]
 theorem rayGenerator_basis (i : I) :
     (d.rayGenerator (B.basis i) : N) = B.weight i • B.basis i := by
@@ -186,7 +201,7 @@ theorem rayGenerator_basis (i : I) :
   have heq : k = B.weight i := Nat.cast_injective (R := ℚ) (hk.symm.trans (B.rayMultiplier_basis i))
   rwa [heq] at hgen
 
-/-- An adapted basis is uniquely determined by its underlying `ℤ`-basis of `N`. -/
+/-- An adapted basis is uniquely determined by its underlying $`\mathbb{Z}`-basis of {lean}`N`. -/
 @[ext]
 theorem ext {B₁ B₂ : d.AdaptedBasis I} (h : B₁.basis = B₂.basis) : B₁ = B₂ := by
   have huf : B₁.unfrozenIndex = B₂.unfrozenIndex := by
@@ -202,7 +217,8 @@ theorem ext {B₁ B₂ : d.AdaptedBasis I} (h : B₁.basis = B₂.basis) : B₁ 
   subst h huf hw
   rfl
 
-/-- If either `i` or `j` is unfrozen, then `{B.basis i, B.basis j} * B.weight j` is an integer. -/
+/-- If either {lean}`i` or {lean}`j` is unfrozen, then
+{lean}`d.form (B.basis i) (B.basis j) * (B.weight j : ℚ)` is an integer. -/
 theorem form_basis_mul_weight_den_eq_one {i j : I}
     (h : i ∈ B.unfrozenIndex ∨ j ∈ B.unfrozenIndex) :
     (d.form (B.basis i) (B.basis j) * (B.weight j : ℚ)).den = 1 := by
@@ -212,8 +228,9 @@ theorem form_basis_mul_weight_den_eq_one {i j : I}
 
 section DualBasis
 
-/-- Pairing `B.basis i` with the `j`th dual basis vector of `B.dualSublatticeBasis` gives
-`(B.weight i)⁻¹` on the diagonal and `0` off the diagonal. -/
+/-- Pairing {lean}`B.basis i` with the {lean}`j`th dual basis vector of
+{lean}`B.dualSublatticeBasis` gives {lean}`(B.weight i : ℚ)⁻¹` on the diagonal and $`0` off the
+diagonal. -/
 theorem pair_basis_dualBasis_dualSublatticeBasis [DecidableEq I] (i j : I) :
     letI : Finite I := B.finite_index
     d.pair (B.basis i) (B.dualSublatticeBasis.dualBasis j) =
@@ -225,7 +242,7 @@ theorem pair_basis_dualBasis_dualSublatticeBasis [DecidableEq I] (i j : I) :
   · rw [Int.cast_one, one_div]
   · simp
 
-/-- Explicit expansion of `d.pair n φ` in the adapted basis `B` and its dual basis. -/
+/-- Explicit expansion of {lean}`d.pair n φ` in the adapted basis {lean}`B` and its dual basis. -/
 theorem pair_eq_sum [Fintype I] (n : N) (φ : Module.Dual ℤ d.dualSublattice) :
     d.pair n φ =
       ∑ i, (B.basis.repr n i : ℚ) * (φ (B.dualSublatticeBasis i) : ℚ) / B.weight i := by
@@ -239,26 +256,26 @@ end DualBasis
 
 section PositiveDegrees
 
-/-- The positive monoid `N_B^+` of nonnegative integer combinations of the unfrozen basis vectors
-of `B`. -/
+/-- The positive monoid $`N_B^+` of nonnegative integer combinations of the unfrozen basis vectors
+of {lean}`B`. -/
 def posMonoid : AddSubmonoid N where
   carrier := {n | (∀ i, 0 ≤ B.basis.repr n i) ∧ (∀ i, i ∉ B.unfrozenIndex → B.basis.repr n i = 0)}
   add_mem' {a b} ha hb := ⟨fun i ↦ by simp [add_nonneg (ha.1 i) (hb.1 i)],
     fun i hi ↦ by simp [ha.2 i hi, hb.2 i hi]⟩
   zero_mem' := ⟨fun _ ↦ by simp, fun _ _ ↦ by simp⟩
 
-/-- Membership in `B.posMonoid`. -/
+/-- Membership in {lean}`B.posMonoid`. -/
 @[simp]
 theorem mem_posMonoid_iff {n : N} :
     n ∈ B.posMonoid ↔
       (∀ i, 0 ≤ B.basis.repr n i) ∧ (∀ i, i ∉ B.unfrozenIndex → B.basis.repr n i = 0) :=
   Iff.rfl
 
-/-- Every element of `B.posMonoid` lies in the unfrozen sublattice `N_uf`. -/
+/-- Every element of {lean}`B.posMonoid` lies in the unfrozen sublattice $`N_{\mathrm{uf}}`. -/
 theorem mem_unfrozen_of_mem_posMonoid {n : N} (hn : n ∈ B.posMonoid) : n ∈ d.unfrozen :=
   B.mem_unfrozen_iff.mpr fun i hni ↦ by_contra fun hi ↦ hni (hn.2 i hi)
 
-/-- `B.posMonoid` is the additive submonoid generated by the unfrozen basis vectors. -/
+/-- {lean}`B.posMonoid` is the additive submonoid generated by the unfrozen basis vectors. -/
 theorem posMonoid_eq_closure :
     B.posMonoid = AddSubmonoid.closure (B.basis '' B.unfrozenIndex) := by
   classical
@@ -287,16 +304,16 @@ theorem posMonoid_eq_closure :
   congr 1
   simp [Function.comp_def, ← Set.image_eq_range]
 
-/-- The set `N_B^+ \ {0}` of nonzero positive lattice vectors. -/
+/-- The set $`N_B^+ \setminus \{0\}` of nonzero positive lattice vectors. -/
 def posSet : Set N :=
   {n | n ∈ B.posMonoid ∧ n ≠ 0}
 
-/-- Membership in `B.posSet`. -/
+/-- Membership in {lean}`B.posSet`. -/
 @[simp]
 theorem mem_posSet_iff {n : N} : n ∈ B.posSet ↔ n ∈ B.posMonoid ∧ n ≠ 0 :=
   Iff.rfl
 
-/-- On `B.posMonoid`, the indicator functional sums all `B.basis` coordinates. -/
+/-- On {lean}`B.posMonoid`, the indicator functional sums all {lean}`B.basis` coordinates. -/
 private theorem constr_indicator_eq_sum_of_mem_posMonoid [Fintype I] {n : N}
     (hn : n ∈ B.posMonoid) :
     (B.basis.constr ℤ (Set.indicator B.unfrozenIndex (fun _ ↦ (1 : ℤ)))) n =
@@ -326,13 +343,13 @@ private theorem constr_indicator_pos {n : N} (hn : n ∈ B.posMonoid) (hn0 : n �
   exact Finset.sum_pos' (fun j _ ↦ hn.1 j)
     ⟨i, Finset.mem_univ i, lt_of_le_of_ne (hn.1 i) hi.symm⟩
 
-/-- Total unfrozen coordinate degree on `B.posMonoid`, making it `PositiveDegrees N`. -/
+/-- Total unfrozen coordinate degree on {lean}`B.posMonoid`, making it {lean}`PositiveDegrees N`. -/
 def positiveDegrees : PositiveDegrees N :=
   PositiveDegrees.ofFG B.fg_posMonoid
     (B.basis.constr ℤ (Set.indicator B.unfrozenIndex (fun _ ↦ (1 : ℤ)))).toAddMonoidHom
     (fun hn hn0 ↦ B.constr_indicator_pos hn hn0)
 
-/-- The allowed monoid of `B.positiveDegrees` is `B.posMonoid`. -/
+/-- The allowed monoid of {lean}`B.positiveDegrees` is {lean}`B.posMonoid`. -/
 @[simp]
 theorem positiveDegrees_monoid : B.positiveDegrees.monoid = B.posMonoid :=
   PositiveDegrees.ofFG_monoid B.fg_posMonoid _ (fun hn hn0 ↦ B.constr_indicator_pos hn hn0)
@@ -342,21 +359,21 @@ private theorem positiveDegrees_degree :
       (B.basis.constr ℤ (Set.indicator B.unfrozenIndex (fun _ ↦ (1 : ℤ)))).toAddMonoidHom :=
   PositiveDegrees.ofFG_degree B.fg_posMonoid _ (fun hn hn0 ↦ B.constr_indicator_pos hn hn0)
 
-/-- On an unfrozen basis vector, `B.positiveDegrees.degree` is `1`. -/
+/-- On an unfrozen basis vector, {lean}`B.positiveDegrees.degree` is $`1`. -/
 @[simp]
 theorem positiveDegrees_degree_basis_of_mem {i : I} (hi : i ∈ B.unfrozenIndex) :
     B.positiveDegrees.degree (B.basis i) = 1 := by
   rw [B.positiveDegrees_degree]
   simp [Module.Basis.constr_basis, Set.indicator_of_mem hi]
 
-/-- On a frozen basis vector, `B.positiveDegrees.degree` is `0`. -/
+/-- On a frozen basis vector, {lean}`B.positiveDegrees.degree` is $`0`. -/
 @[simp]
 theorem positiveDegrees_degree_basis_of_notMem {i : I} (hi : i ∉ B.unfrozenIndex) :
     B.positiveDegrees.degree (B.basis i) = 0 := by
   rw [B.positiveDegrees_degree]
   simp [Module.Basis.constr_basis, Set.indicator_of_notMem hi]
 
-/-- Formula for `B.positiveDegrees.degree n` as the sum of the unfrozen basis coordinates. -/
+/-- Formula for {lean}`B.positiveDegrees.degree n` as the sum of the unfrozen basis coordinates. -/
 theorem positiveDegrees_degree_eq_sum [Fintype I] [DecidablePred (· ∈ B.unfrozenIndex)] (n : N) :
     B.positiveDegrees.degree n =
       ∑ i with i ∈ B.unfrozenIndex, B.basis.repr n i := by

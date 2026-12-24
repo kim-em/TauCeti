@@ -10,6 +10,8 @@ public import TauCeti.Analysis.Analytic.Submanifold.Transport
 import Mathlib.Topology.Algebra.Module.Equiv.Pi
 import Mathlib.Topology.Algebra.Module.Equiv.Prod
 
+set_option doc.verso true
+
 /-!
 # Changing the base of a cylindrical stack
 
@@ -63,9 +65,9 @@ theorem IsSemialgebraicStack.comp {C : Set (Fin n → ℝ)} {θ : Fin k → C �
     ext y
     simp only [mem_preimage, hq, f]
 
-/-- Restricting a semialgebraic stack over `C` to a semialgebraic subset `D ⊆ C` gives a
-semialgebraic stack over `D`. Its cells are the parts of the original cells lying over `D`
-(`TauCeti.stackCells_inclusion`). -/
+/-- Restricting a semialgebraic stack over {name}`C` to a semialgebraic subset $`D \subseteq C`
+gives a semialgebraic stack over {lean}`D`. Its cells are the parts of the original cells lying over
+{lean}`D` ({name}`TauCeti.stackCells_inclusion`). -/
 theorem IsSemialgebraicStack.restrict {C D : Set (Fin n → ℝ)} {θ : Fin k → C → ℝ}
     (hθ : IsSemialgebraicStack C θ) (hD : IsSemialgebraic D) (h : D ⊆ C) :
     IsSemialgebraicStack D fun i ↦ θ i ∘ inclusion h where

@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.RealAlgebraic.Stack.Delineation
 public import TauCeti.Analysis.Polynomial.Puiseux.RealRoots
 
+set_option doc.verso true
+
 /-!
 # Local delineations from prepared complex splittings
 
@@ -25,7 +27,7 @@ This is the local passage from a prepared Puiseux splitting to a real stack. The
 splitting and its discriminant identity are inputs; ambient order on sections is a separate
 conclusion requiring additional information. The final step, from a local ordered enumeration of
 the real roots with constant multiplicities to a delineation on a ball, is
-`TauCeti.exists_delineation_ball_of_isRoot_iff`.
+{name}`TauCeti.exists_delineation_ball_of_isRoot_iff`.
 
 ## References
 

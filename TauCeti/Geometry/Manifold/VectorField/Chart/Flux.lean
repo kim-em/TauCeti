@@ -10,14 +10,18 @@ public import TauCeti.Geometry.Manifold.VectorField.CoordinateFrame
 import Mathlib.Geometry.Manifold.Algebra.Structures
 import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 import TauCeti.Geometry.Manifold.ExtChartAt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Density-weighted chart fluxes of a vector field
 
-Given a `C²` manifold `M` modeled on `I : ModelWithCorners 𝕜 E H`, a basis `b` of `E`, a scalar
-density `ρ : M → 𝕜`, and a vector field `X`, the `i`-th **chart flux** at `α : M` is the scalar
-function `E → 𝕜` obtained by taking `ρ` times the `i`-th local-frame coefficient of `X` in the
-canonical tangent-bundle trivialization at `α`, read in the extended chart `extChartAt I α` and
+Given a $`C^2` manifold $`M` modeled on $`I`, a {name}`ModelWithCorners` for $`\mathbb{k}`, $`E` and
+$`H`, a basis $`b` of $`E`, a scalar density $`\rho : M \to \mathbb{k}`, and a vector field $`X`,
+the $`i`-th *chart flux* at $`\alpha : M` is the scalar function $`E \to \mathbb{k}` obtained by
+taking $`\rho` times the $`i`-th local-frame coefficient of $`X` in the canonical tangent-bundle
+trivialization at $`\alpha`, read in the extended chart $`\operatorname{extChartAt}(I, \alpha)` and
 extended by zero outside its target.
 
 This module is purely differential-topological (metric-independent) and applies equally to
@@ -25,15 +29,17 @@ manifolds with or without boundary.
 
 ## Main definitions and results
 
-* `Module.Basis.chartFlux`: the density-weighted chart-frame flux in coordinates, extended by
-  zero off the extended chart target.
-* `Module.Basis.chartFlux_apply_of_mem` and `Module.Basis.chartFlux_apply_of_notMem`: evaluation
-  inside and outside the extended chart target.
-* `Module.Basis.chartFlux_eq_zero` and `Module.Basis.chartFlux_eventuallyEq_zero`: vanishing outside
-  the chart image of `tsupport X`.
-* `Module.Basis.contDiffOn_chartFlux`: `C^k` regularity of `chartFlux` on `range I` when the chart
-  image of `tsupport X` is compact and contained in the chart target.
-* `Module.Basis.sum_chartFlux_mul_fderivWithin_eq_mul_mvfderiv`: the weighted differential
+* {forward}`Module.Basis.chartFlux`: the density-weighted chart-frame flux in coordinates, extended
+  by zero off the extended chart target.
+* {forward}`Module.Basis.chartFlux_apply_of_mem` and
+  {forward}`Module.Basis.chartFlux_apply_of_notMem`: evaluation inside and outside the extended
+  chart target.
+* {forward}`Module.Basis.chartFlux_eq_zero` and {forward}`Module.Basis.chartFlux_eventuallyEq_zero`:
+  vanishing outside the chart image of $`\operatorname{tsupport}(X)`.
+* {forward}`Module.Basis.contDiffOn_chartFlux`: $`C^k` regularity of
+  {forward (full := Module.Basis.chartFlux)}`chartFlux` on {name}`Set.range` of $`I` when the chart
+  image of $`\operatorname{tsupport}(X)` is compact and contained in the chart target.
+* {forward}`Module.Basis.sum_chartFlux_mul_fderivWithin_eq_mul_mvfderiv`: the weighted differential
   pairing in coordinates.
 
 ## References
@@ -55,8 +61,9 @@ variable {𝕜 ι E : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup 
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 2 M]
 
-/-- The `i`-th density-weighted flux of a vector field `X` in the extended chart at `α` relative to
-a basis `b` of the model space and a scalar density `ρ`, extended by zero off the chart target. -/
+/-- The {lean}`i`-th density-weighted flux of a vector field {lean}`X` in the extended chart at
+{lean}`α` relative to a basis {lean}`b` of the model space and a scalar density {lean}`ρ`, extended
+by zero off the chart target. -/
 noncomputable def chartFlux (b : Module.Basis ι 𝕜 E) (ρ : M → 𝕜) (α : M)
     (X : (x : M) → TangentSpace I x) (i : ι) : E → 𝕜 :=
   (extChartAt I α).target.indicator fun z ↦ ρ ((extChartAt I α).symm z) *
@@ -65,11 +72,13 @@ noncomputable def chartFlux (b : Module.Basis ι 𝕜 E) (ρ : M → 𝕜) (α :
 
 variable {α : M} {X : (x : M) → TangentSpace I x}
 
-/-- On the extended chart target at `α`, `chartFlux` evaluates to the density times the local-frame
-coefficient of `X` at `(extChartAt I α).symm z`.
+/-- On the extended chart target at {lean}`α`, {name}`chartFlux` evaluates to the density times the
+local-frame coefficient of {lean}`X` at {lean}`(extChartAt I α).symm z`.
 
-Not `@[simp]`: Mathlib marks `extChartAt` `@[simp]`, so `simp` unfolds `z ∈ (extChartAt I α).target`
-and the `simpNF` linter rejects this lemma with `@[simp]`. -/
+Not {attr}`@[simp]`: Mathlib marks {name}`extChartAt` {attr}`@[simp]`, so {tactic}`simp` unfolds
+{lean}`z ∈ (extChartAt I α).target` and the
+{name (full := Batteries.Linter.simpNF)}`simpNF` linter rejects this lemma with {attr}`@[simp]`.
+-/
 theorem chartFlux_apply_of_mem (b : Module.Basis ι 𝕜 E) (ρ : M → 𝕜) (i : ι) {z : E}
     (hz : z ∈ (extChartAt I α).target) :
     chartFlux b ρ α X i z = ρ ((extChartAt I α).symm z) *
@@ -111,15 +120,17 @@ theorem sum_chartFlux_mul_fderivWithin_eq_mul_mvfderiv [Fintype ι] (b : Module.
   rw [b.chartFlux_apply_of_mem ρ k hz, b.fderivWithin_comp_extChartAt_symm_apply α hz f k]
   exact mul_assoc _ _ _
 
-/-- Outside the extended chart target at `α`, `chartFlux` vanishes.
+/-- Outside the extended chart target at {lean}`α`, {name}`chartFlux` vanishes.
 
-Not `@[simp]`: Mathlib marks `extChartAt` `@[simp]`, so `simp` unfolds `z ∉ (extChartAt I α).target`
-and the `simpNF` linter rejects this lemma with `@[simp]`. -/
+Not {attr}`@[simp]`: Mathlib marks {name}`extChartAt` {attr}`@[simp]`, so {tactic}`simp` unfolds
+{lean}`z ∉ (extChartAt I α).target` and the
+{name (full := Batteries.Linter.simpNF)}`simpNF` linter rejects this lemma with {attr}`@[simp]`.
+-/
 theorem chartFlux_apply_of_notMem (b : Module.Basis ι 𝕜 E) (ρ : M → 𝕜) (i : ι) {z : E}
     (hz : z ∉ (extChartAt I α).target) : chartFlux b ρ α X i z = 0 := by
   exact indicator_of_notMem hz _
 
-/-- The chart flux vanishes outside the chart image of `tsupport X`. -/
+/-- The chart flux vanishes outside the chart image of {lean}`tsupport X`. -/
 theorem chartFlux_eq_zero (b : Module.Basis ι 𝕜 E) (ρ : M → 𝕜) (i : ι) {z : E}
     (hz : z ∉ extChartAt I α '' tsupport (α := E) X) : chartFlux b ρ α X i z = 0 := by
   by_cases ht : z ∈ (extChartAt I α).target
@@ -128,28 +139,29 @@ theorem chartFlux_eq_zero (b : Module.Basis ι 𝕜 E) (ρ : M → 𝕜) (i : ι
     rw [chartFlux_apply_of_mem b ρ i ht, hX0, map_zero, mul_zero]
   · exact chartFlux_apply_of_notMem b ρ i ht
 
-/-- When the chart image of `tsupport X` is compact, the chart flux vanishes near any point outside
-it. -/
+/-- When the chart image of {lean}`tsupport X` is compact, the chart flux vanishes near any point
+outside it. -/
 theorem chartFlux_eventuallyEq_zero (b : Module.Basis ι 𝕜 E) (ρ : M → 𝕜)
     (hKc : IsCompact (extChartAt I α '' tsupport (α := E) X)) (i : ι) {z : E}
     (hz : z ∉ extChartAt I α '' tsupport (α := E) X) : chartFlux b ρ α X i =ᶠ[𝓝 z] 0 :=
   Filter.eventually_of_mem (hKc.isClosed.isOpen_compl.mem_nhds hz) fun _ h ↦
     chartFlux_eq_zero b ρ i h
 
-/-- When the chart image of `tsupport X` is closed, it contains `tsupport` of each chart flux. -/
+/-- When the chart image of {lean}`tsupport X` is closed, it contains {name}`tsupport` of each chart
+flux. -/
 theorem tsupport_chartFlux_subset (b : Module.Basis ι 𝕜 E) (ρ : M → 𝕜)
     (hclosed : IsClosed (extChartAt I α '' tsupport (α := E) X)) (i : ι) :
     tsupport (chartFlux b ρ α X i) ⊆ extChartAt I α '' tsupport (α := E) X :=
   closure_minimal (fun _ h ↦ by_contra fun hz ↦ h (chartFlux_eq_zero b ρ i hz)) hclosed
 
-/-- When the chart image of `tsupport X` is compact, each chart flux has compact support. -/
+/-- When the chart image of {lean}`tsupport X` is compact, each chart flux has compact support. -/
 theorem hasCompactSupport_chartFlux (b : Module.Basis ι 𝕜 E) (ρ : M → 𝕜)
     (hKc : IsCompact (extChartAt I α '' tsupport (α := E) X)) (i : ι) :
     HasCompactSupport (chartFlux b ρ α X i) :=
   hKc.of_isClosed_subset isClosed_closure (tsupport_chartFlux_subset b ρ hKc.isClosed i)
 
-/-- When the chart image of `tsupport X` is compact and contained in the chart target, each chart
-flux is `C^k` on `range I`. -/
+/-- When the chart image of {lean}`tsupport X` is compact and contained in the chart target, each
+chart flux is $`C^k` on {lean}`range I`. -/
 theorem contDiffOn_chartFlux [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E] {k : ℕ∞ω}
     [IsManifold I (k + 1) M] (b : Module.Basis ι 𝕜 E) {ρ : M → 𝕜}
     (hρ : ContMDiffOn I 𝓘(𝕜) k ρ (chartAt H α).source)
@@ -179,8 +191,8 @@ theorem contDiffOn_chartFlux [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E] {k 
   · exact (contDiffAt_const.congr_of_eventuallyEq
       (chartFlux_eventuallyEq_zero b ρ hKc i fun h ↦ hz (himage h))).contDiffWithinAt
 
-/-- A `C^k` field compactly supported in the chart, with a `C^k` weight on the chart source,
-has `C^k` weighted fluxes on the model range. Each flux has compact support contained in
+/-- A $`C^k` field compactly supported in the chart, with a $`C^k` weight on the chart source,
+has $`C^k` weighted fluxes on the model range. Each flux has compact support contained in
 the image of the field's topological support. -/
 theorem contDiffOn_hasCompactSupport_chartFlux [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E]
     {k : ℕ∞ω} [IsManifold I (k + 1) M] (b : Module.Basis ι 𝕜 E) {ρ : M → 𝕜}

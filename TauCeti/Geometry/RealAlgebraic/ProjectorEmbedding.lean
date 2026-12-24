@@ -8,54 +8,61 @@ module
 public import TauCeti.Geometry.RealAlgebraic.Nash.Basic
 public import TauCeti.Geometry.RealAlgebraic.Semialgebraic.Image
 public import TauCeti.LinearAlgebra.Projectivization.Projector
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real projective space as a compact real algebraic set of matrices
 
-The projector map `Projectivization.projector : ℙ K (ι → K) → Matrix ι ι K` sends a line spanned
-by `x` to the matrix `x xᵀ / (xᵀ x)`, and is a bijection onto the *projector locus*
-`TauCeti.projectorLocus ι K` of symmetric idempotent matrices of trace one
-(`Projectivization.range_projector`). Its topological properties (continuity, closed embedding,
-closedness, and real compactness of the locus) live in
-`TauCeti.Topology.Algebra.Projectivization.Projector`. Here we add its semialgebraic and Nash
-properties.
+The projector map {name}`Projectivization.projector`,
+$`\mathbb{P}(K^\iota) \to \operatorname{Matrix}(\iota, \iota, K)`, sends a line spanned by
+$`x` to the matrix $`x x^T / (x^T x)`, and is a bijection onto the _projector locus_
+$`\operatorname{projectorLocus}(\iota, K)` of symmetric idempotent matrices of trace one
+({name}`Projectivization.range_projector`). Its topological properties (continuity, closed
+embedding, closedness, and real compactness of the locus) live in
+{module -checked}`TauCeti.Topology.Algebra.Projectivization.Projector`. Here we add its
+semialgebraic and Nash properties.
 
-The locus is cut out by polynomial equations in the matrix entries, hence is semialgebraic.
-Together with real compactness from `TauCeti.Topology.Algebra.Projectivization.Projector`, this
-exhibits real projective space as a compact real algebraic subset of an affine space, which is the
-reduction used to transport triangulations of compact semialgebraic sets to real projective spaces.
+The locus is cut out by polynomial equations in the matrix entries, hence is semialgebraic. Together
+with real compactness from {module -checked}`TauCeti.Topology.Algebra.Projectivization.Projector`,
+this exhibits real projective space as a compact real algebraic subset of an affine space, which is
+the reduction used to transport triangulations of compact semialgebraic sets to real projective
+spaces.
 
 Over an ordered field the standard affine charts of projective space are semialgebraic in this
-model. The inverse chart at `i` followed by the projector map is a semialgebraic map from `Kⁿ`,
-the image of the affine open `{x_i ≠ 0}` is a semialgebraic set, and the chart at `i` read in the
-model, `A ↦ (A (i.succAbove k) i / A i i)_k`, is semialgebraic on it. Consequently, over `ℝ` and
-any other ordered field with semialgebraic projections, a subset of projective space has
-semialgebraic image in the model exactly when it is semialgebraic in every standard affine
-chart. The analyticity of the same maps is in
-`TauCeti.Geometry.Manifold.Projectivization.Projector`. Over `ℝ`, the entries of the inverse chart
-at `i` followed by the projector map are the rational functions `w a * w b / (wᵀ w)` of
-`w = Fin.insertNth i 1 z`, whose denominator never vanishes, so they are Nash functions.
+model. The inverse chart at $`i` followed by the projector map is a semialgebraic map from $`K^n`,
+the image of the affine open $`\{x_i \neq 0\}` is a semialgebraic set, and the chart at $`i` read in
+the model, $`A \mapsto \left(A_{\operatorname{succAbove}_i(k),\, i} / A_{i, i}\right)_k`, is
+semialgebraic on it. Consequently, over $`\mathbb{R}` and any other ordered field with semialgebraic
+projections, a subset of projective space has semialgebraic image in the model exactly when it is
+semialgebraic in every standard affine chart. The analyticity of the same maps is in
+{module -checked}`TauCeti.Geometry.Manifold.Projectivization.Projector`. Over $`\mathbb{R}`, the
+entries of the inverse chart at $`i` followed by the projector map are the rational functions
+$`w(a) \cdot w(b) / (w^T(w))` of {forward_lean}`w = Fin.insertNth i 1 z`, whose denominator never
+vanishes, so they are Nash functions.
 
 ## Main results
 
-* `TauCeti.isSemialgebraic_projectorLocus`: the projector locus is semialgebraic in the matrix
-  entries.
-* `TauCeti.isSemialgebraicMap_projector_affineChart_symm`,
-  `TauCeti.isSemialgebraic_image_projector_affineOpen` and
-  `TauCeti.isSemialgebraicOn_projector_affineChart`: the standard affine charts and their inverses,
-  read in the projector model, are semialgebraic.
-* `TauCeti.isSemialgebraic_image_projector_iff`: a subset of projective space has semialgebraic
-  image in the projector model if and only if it is semialgebraic in every standard affine chart.
-* `TauCeti.isNashAt_projector_affineChart_symm`: read in a standard affine chart of real projective
-  space, the entries of the projector are Nash functions.
+* {forward}`TauCeti.isSemialgebraic_projectorLocus`: the projector locus is semialgebraic in the
+  matrix entries.
+* {forward}`TauCeti.isSemialgebraicMap_projector_affineChart_symm`,
+  {forward}`TauCeti.isSemialgebraic_image_projector_affineOpen` and
+  {forward}`TauCeti.isSemialgebraicOn_projector_affineChart`: the standard affine charts and their
+  inverses, read in the projector model, are semialgebraic.
+* {forward}`TauCeti.isSemialgebraic_image_projector_iff`: a subset of projective space has
+  semialgebraic image in the projector model if and only if it is semialgebraic in every standard
+  affine chart.
+* {forward}`TauCeti.isNashAt_projector_affineChart_symm`: read in a standard affine chart of real
+  projective space, the entries of the projector are Nash functions.
 
 ## References
 
-S. Łojasiewicz, *Triangulation of semi-analytic sets*, Annali della Scuola Normale Superiore di Pisa
+S. Łojasiewicz, _Triangulation of semi-analytic sets_, Annali della Scuola Normale Superiore di Pisa
 (3) 18 (1964), 449–474, §3, p. 464.
 
 The affine-chart results are adapted from their complex counterparts for the Hermitian projector
-model in `TauCeti.Geometry.RealAlgebraic.HermitianProjectorEmbedding`.
+model in {module -checked}`TauCeti.Geometry.RealAlgebraic.HermitianProjectorEmbedding`.
 -/
 
 public section
@@ -67,7 +74,7 @@ namespace TauCeti
 
 variable {ι K : Type*} [Fintype ι] [Field K]
 
-/-- The projector locus is semialgebraic: in the matrix entries `a (i, j)` it is cut out by the
+/-- The projector locus is semialgebraic: in the matrix entries $`a(i, j)` it is cut out by the
 polynomial equations expressing symmetry, idempotence and trace one. -/
 theorem isSemialgebraic_projectorLocus [LinearOrder K] :
     IsSemialgebraic {a : ι × ι → K | Matrix.of (Function.curry a) ∈ projectorLocus ι K} := by
@@ -91,9 +98,10 @@ open Projectivization
 
 variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] {n : ℕ}
 
-/-- The inverse of the standard affine chart at `i` followed by the projector map is a
-semialgebraic map into the matrix entries: it sends `z ∈ Kⁿ` to the projector `v vᵀ / (vᵀ v)` of
-`v = Fin.insertNth i 1 z`, whose graph is cut out by the polynomial equations `(vᵀ v) A = v vᵀ`. -/
+/-- The inverse of the standard affine chart at {lean}`i` followed by the projector map is a
+semialgebraic map into the matrix entries: it sends $`z \in K^n` to the projector $`v v^T / (v^T v)`
+of {forward_lean}`v = Fin.insertNth i 1 z`, whose graph is cut out by the polynomial equations
+$`(v^T v) A = v v^T`. -/
 theorem isSemialgebraicMap_projector_affineChart_symm (i : Fin (n + 1)) :
     IsSemialgebraicMap fun z : Fin n → K ↦
       fun q : Fin (n + 1) × Fin (n + 1) ↦ projector ((affineChart i).symm z) q.1 q.2 := by
@@ -113,8 +121,10 @@ theorem isSemialgebraicMap_projector_affineChart_symm (i : Fin (n + 1)) :
     eq_comm]
   simp [v, dotProduct, mul_comm]
 
-/-- The image of the standard affine open `{x_i ≠ 0}` under the projector map is semialgebraic in
-the matrix entries: it is the part of the projector locus with nonzero `i`-th diagonal entry. -/
+/-- The image of the standard affine open $`\{x_i \neq 0\}` under the projector map is semialgebraic
+in the matrix entries: it is the part of the projector locus with nonzero {lean}`i`-th diagonal
+entry.
+-/
 theorem isSemialgebraic_image_projector_affineOpen {ι : Type*} [Fintype ι] (i : ι) :
     IsSemialgebraic {a : ι × ι → K | Matrix.of (Function.curry a) ∈ projector '' affineOpen i} := by
   rw [image_projector_affineOpen]
@@ -123,9 +133,10 @@ theorem isSemialgebraic_image_projector_affineOpen {ι : Type*} [Fintype ι] (i 
   ext a
   simp
 
-/-- The standard affine chart at `i` read in the projector model is semialgebraic on the image of
-its domain: it sends a matrix `A` of the image of `{x_i ≠ 0}` to the ratios
-`A (i.succAbove k) i / A i i` (`Projectivization.affineChart_eq_projector_div`). -/
+/-- The standard affine chart at {lean}`i` read in the projector model is semialgebraic on the image
+of its domain: it sends a matrix $`A` of the image of $`\{x_i \neq 0\}` to the ratios
+$`A_{\operatorname{succAbove}_i(k),\, i} / A_{i, i}`
+({name}`Projectivization.affineChart_eq_projector_div`). -/
 theorem isSemialgebraicOn_projector_affineChart (i : Fin (n + 1)) :
     IsSemialgebraicOn (fun a : Fin (n + 1) × Fin (n + 1) → K ↦
         fun k ↦ a (i.succAbove k, i) / a (i, i))
@@ -140,10 +151,11 @@ theorem isSemialgebraicOn_projector_affineChart (i : Fin (n + 1)) :
   rw [div_eq_iff hii, eq_comm, ← sub_eq_zero]
   simp [mul_comm]
 
-/-- **Semialgebraic subsets of projective space.** Over an ordered field with semialgebraic
-projections, such as `ℝ`, a subset `S` of projective space has semialgebraic image in the
-projector model exactly when it is semialgebraic in every standard affine chart, that is, when
-each image `affineChart i '' (S ∩ affineOpen i)` is semialgebraic. -/
+/-- *Semialgebraic subsets of projective space.* Over an ordered field with semialgebraic
+projections, such as $`\mathbb{R}`, a subset {lean}`S` of projective space has semialgebraic image
+in the projector model exactly when it is semialgebraic in every standard affine chart, that is,
+when each image $`\operatorname{affineChart}(i) '' (S \cap \operatorname{affineOpen}(i))` is
+semialgebraic. -/
 theorem isSemialgebraic_image_projector_iff [HasSemialgebraicProjections K]
     {S : Set (ℙ K (Fin (n + 1) → K))} :
     IsSemialgebraic {a : Fin (n + 1) × Fin (n + 1) → K |
@@ -185,10 +197,10 @@ theorem isSemialgebraic_image_projector_iff [HasSemialgebraicProjections K]
       ext j k
       simp only [Matrix.of_apply, Function.curry_apply]
 
-/-- **The projector map is Nash in the affine charts.** The entries of the projector, read in the
-standard affine chart at `i` of real projective space, are Nash functions of the affine
-coordinates `z`. With `w = Fin.insertNth i 1 z`, the `(a, b)` entry is the rational function
-`w a * w b / (wᵀ w)`, whose denominator never vanishes. -/
+/-- *The projector map is Nash in the affine charts.* The entries of the projector, read in the
+standard affine chart at {lean}`i` of real projective space, are Nash functions of the affine
+coordinates {lean}`z`. With {forward_lean}`w = Fin.insertNth i 1 z`, the $`(a, b)` entry is the
+rational function $`w(a) \cdot w(b) / (w^T(w))`, whose denominator never vanishes. -/
 theorem isNashAt_projector_affineChart_symm (i a b : Fin (n + 1)) (z : Fin n → ℝ) :
     IsNashAt (fun z ↦ projector ((affineChart i).symm z) a b) z := by
   have hw (l : Fin (n + 1)) :

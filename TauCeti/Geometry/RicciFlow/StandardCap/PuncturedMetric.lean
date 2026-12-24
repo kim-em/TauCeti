@@ -9,14 +9,16 @@ public import TauCeti.Geometry.RicciFlow.StandardCap.Profile
 public import TauCeti.Geometry.Manifold.Cone
 public import TauCeti.Geometry.Manifold.Riemannian.Sphere.WarpedProd
 
+set_option doc.verso true
+
 /-!
 # The standard cap away from its tip
 
-A standard cap profile `f` gives a smooth positive definite metric
-`dr² + f(r)² g_(Sⁿ)` on `(0, ∞) × Sⁿ`. We construct this metric using the native
+A standard cap profile $`f` gives a smooth positive definite metric
+$`dr^2 + f(r)^2 g_{S^n}` on $`(0, \infty) \times S^n`. We construct this metric using the native
 warped-product construction and compute its scalar curvature from the native
 Levi-Civita connection. It is nonnegative, and on the cylindrical end equals
-`n(n-1)/2`, hence equals one when `n = 2`.
+$`n(n-1)/2`, hence equals one when $`n = 2`.
 
 This is the punctured cap: the origin has not been added, and no completeness
 assertion is made. The same formula will identify the restriction of a smooth
@@ -24,9 +26,9 @@ cap metric in polar coordinates.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Clay Mathematics
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Clay Mathematics
   Monographs 3 (2007), Definition 12.1.
-* B. O'Neill, *Semi-Riemannian Geometry*, Academic Press (1983), Chapter 7,
+* B. O'Neill, _Semi-Riemannian Geometry_, Academic Press (1983), Chapter 7,
   Proposition 42 and Corollary 43 (warped-product curvature).
 -/
 
@@ -43,8 +45,8 @@ variable {f : ℝ → ℝ} (hf : TauCeti.IsStandardCapProfile f)
   (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V] {n : ℕ}
   [Fact (Module.finrank ℝ V = n + 1)]
 
-/-- The standard cap metric `dr² + f(r)² g_(Sⁿ)` away from the tip, with the
-radial coordinate first. The sphere is the unit sphere in `V`. -/
+/-- The standard cap metric $`dr^2 + f(r)^2 g_{S^n}` away from the tip, with the
+radial coordinate first. The sphere is the unit sphere in {lean}`V`. -/
 def puncturedMetric :
     ContMDiffRiemannianMetric (𝓘(ℝ).prod (𝓡 n)) ∞ (ℝ × EuclideanSpace ℝ (Fin n))
       (fun p : radiusDomain × Metric.sphere (0 : V) 1 ↦
@@ -58,7 +60,7 @@ def puncturedMetric :
 variable {V}
 
 /-- The punctured metric is the warped product of the radial half-line with the round sphere,
-with warping function `f`. -/
+with warping function {lean}`f`. -/
 theorem puncturedMetric_def :
     hf.puncturedMetric (n := n) V =
       (((riemannianMetricVectorSpace ℝ).ofLE (m := ∞) le_top).restrictOpenTangentSpace
@@ -69,7 +71,7 @@ theorem puncturedMetric_def :
   (rfl)
 
 /-- The punctured metric is the orthogonal sum of the radial metric and the
-round sphere metric multiplied by `f(r)²`. -/
+round sphere metric multiplied by $`f(r)^2`. -/
 @[simp]
 theorem puncturedMetric_inner
     (p : radiusDomain × Metric.sphere (0 : V) 1)
@@ -84,7 +86,7 @@ theorem puncturedMetric_inner
 
 /-- Scalar curvature of the punctured standard cap, using ordinary radial derivatives.
 For a two-dimensional sphere fibre the two terms are
-`2(1-f'²)/f² - 4f''/f`. -/
+$`2(1-f'^2)/f^2 - 4f''/f`. -/
 theorem scalarCurvature_puncturedMetric
     (p : radiusDomain × Metric.sphere (0 : V) 1) :
     (hf.puncturedMetric (n := n) V).scalarCurvature p =
@@ -136,7 +138,7 @@ theorem scalarCurvature_puncturedMetric_pos
     div_pos (mul_pos (mul_pos (by linarith) (by linarith)) ht) (pow_pos (hf.apply_pos hr) _)
   exact hterm.trans_le (hf.tangentialTerm_le_scalarCurvature_puncturedMetric p)
 
-/-- On a sufficiently far cylindrical end, scalar curvature is `n(n-1)/2`.
+/-- On a sufficiently far cylindrical end, scalar curvature is $`n(n-1)/2`.
 In particular it is one for the punctured three-dimensional cap. -/
 theorem exists_scalarCurvature_puncturedMetric_eq_cylinder :
     ∃ R > 0, ∀ p : radiusDomain × Metric.sphere (0 : V) 1,
@@ -154,8 +156,8 @@ theorem exists_scalarCurvature_puncturedMetric_eq_cylinder :
     hd.deriv_eq, deriv_const, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
   ring
 
-/-- Near its missing tip, the punctured metric has scalar curvature `n(n+1)/4`,
-the scalar curvature of a round sphere of sectional curvature `1/4`. -/
+/-- Near its missing tip, the punctured metric has scalar curvature $`n(n+1)/4`,
+the scalar curvature of a round sphere of sectional curvature $`1/4`. -/
 theorem exists_scalarCurvature_puncturedMetric_eq_round :
     ∃ r₀ > 0, ∀ p : radiusDomain × Metric.sphere (0 : V) 1,
       (p.1 : ℝ) < r₀ →

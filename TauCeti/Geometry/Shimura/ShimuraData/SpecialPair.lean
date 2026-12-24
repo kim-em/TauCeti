@@ -13,6 +13,8 @@ import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Image.FaithfullyFlat
 import TauCeti.Algebra.AlgebraicGroup.MultiplicativeType.ClosedSubgroup
 import TauCeti.Algebra.AlgebraicGroup.Smooth.CharZero
 
+set_option doc.verso true
+
 /-!
 # Special pairs in pure Shimura data
 
@@ -21,13 +23,13 @@ which it factors. We record the subtorus by its defining Hopf ideal, so equality
 is independent of a presentation of the subtorus. The lift of the point is unique.
 
 Under a morphism of data the composite from the torus need no longer be an immersion.
-We take its image via `TauCeti.CommHopfAlgCat.imageι` and retain the induced map
+We take its image via {name}`TauCeti.CommHopfAlgCat.imageι` and retain the induced map
 of torus data. This is the map needed to compare reciprocity laws at special points.
 
 The Mumford–Tate criterion identifies the smallest possible torus
 using the connectedness of the Mumford–Tate group and Cartier’s smoothness theorem.
 
-See J. S. Milne, *Introduction to Shimura varieties*, Definition 12.5 and §13.
+See J. S. Milne, _Introduction to Shimura varieties_, Definition 12.5 and §13.
 -/
 
 public section

@@ -7,40 +7,47 @@ module
 
 public import TauCeti.Geometry.RealAlgebraic.Semialgebraic.Dimension.Basic
 public import TauCeti.Geometry.RealAlgebraic.Semialgebraic.Image
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dimension of semialgebraic sets under coordinate projections
 
-A change of coordinates `x ↦ x ∘ ι`, for any `ι : Fin m → Fin n` and in particular for a
-coordinate projection, does not increase the dimension of a semialgebraic subset of `ℝ ^ n`
-(`TauCeti.IsSemialgebraic.semialgebraicDim_image_comp_le`). For the projection `Fin.tail`
-forgetting coordinate `0` this is read off a cylindrical algebraic decomposition adapted to the
-set: each of its cells contains the graph of a continuous function over the projected cell, so the
-projected cell embeds into the cell. When `ι` is surjective, `x ↦ x ∘ ι` is an embedding of the
-ambient space and preserves dimension; otherwise it is a coordinate permutation, followed by
-forgetting coordinate `0`, followed by a change of coordinates with one coordinate fewer. Without
-semialgebraicity the bound fails: the graph of the indicator function of the rationals contains
-no arc, so it has dimension `0`, but it projects onto `ℝ`.
+A change of coordinates $`x \mapsto x \circ \iota`, for any
+$`\iota : \operatorname{Fin}(m) \to \operatorname{Fin}(n)` and in particular for a coordinate
+projection, does not increase the dimension of a semialgebraic subset of $`\mathbb{R}^n`
+({forward}`TauCeti.IsSemialgebraic.semialgebraicDim_image_comp_le`). For the projection
+{name}`Fin.tail` forgetting coordinate $`0` this is read off a cylindrical algebraic decomposition
+adapted to the set: each of its cells contains the graph of a continuous function over the projected
+cell, so the projected cell embeds into the cell. When $`\iota` is surjective,
+$`x \mapsto x \circ \iota` is an embedding of the ambient space and preserves dimension; otherwise
+it is a coordinate permutation, followed by forgetting coordinate $`0`, followed by a change of
+coordinates with one coordinate fewer. Without semialgebraicity the bound fails: the graph of the
+indicator function of the rationals contains no arc, so it has dimension $`0`, but it projects onto
+$`\mathbb{R}`.
 
 Conversely, every cell of such a decomposition is mapped homeomorphically onto an open subset of
-`ℝ ^ d` by a projection onto `d` of its coordinates. Together these give a characterization of
-dimension by coordinate projections (`TauCeti.IsSemialgebraic.natCast_le_semialgebraicDim_iff`):
-a semialgebraic set has dimension at least `d` exactly when some projection onto `d` distinct
-coordinates maps it onto a set with nonempty interior.
+$`\mathbb{R}^d` by a projection onto $`d` of its coordinates. Together these give a characterization
+of dimension by coordinate projections
+({forward}`TauCeti.IsSemialgebraic.natCast_le_semialgebraicDim_iff`): a semialgebraic set has
+dimension at least $`d` exactly when some projection onto $`d` distinct coordinates maps it onto a
+set with nonempty interior.
 
 ## Main declarations
 
-* `TauCeti.semialgebraicDim_image_comp_of_surjective`: changes of coordinates `x ↦ x ∘ ι` with
-  `ι` surjective, such as coordinate permutations, preserve dimension.
-* `TauCeti.IsSemialgebraic.semialgebraicDim_image_tail_le`,
-  `TauCeti.IsSemialgebraic.semialgebraicDim_image_comp_le`: coordinate projections do not
+* {forward}`TauCeti.semialgebraicDim_image_comp_of_surjective`: changes of coordinates
+  $`x \mapsto x \circ \iota` with $`\iota` surjective, such as coordinate permutations, preserve
+  dimension.
+* {forward}`TauCeti.IsSemialgebraic.semialgebraicDim_image_tail_le`,
+  {forward}`TauCeti.IsSemialgebraic.semialgebraicDim_image_comp_le`: coordinate projections do not
   increase the dimension of semialgebraic sets.
-* `TauCeti.IsSemialgebraic.natCast_le_semialgebraicDim_iff`: dimension by coordinate
+* {forward}`TauCeti.IsSemialgebraic.natCast_le_semialgebraicDim_iff`: dimension by coordinate
   projections with nonempty interior.
 
 ## References
 
-* J. Bochnak, M. Coste, M.-F. Roy, *Real Algebraic Geometry*, Ergebnisse der Mathematik und ihrer
+* J. Bochnak, M. Coste, M.-F. Roy, _Real Algebraic Geometry_, Ergebnisse der Mathematik und ihrer
   Grenzgebiete 36, Springer, 1998, Section 2.8.
 -/
 
@@ -52,14 +59,15 @@ namespace TauCeti
 
 variable {m n : ℕ}
 
-/-- A change of coordinates `x ↦ x ∘ ι` with `ι` surjective, such as a coordinate permutation,
-does not change the dimension: it embeds `ℝ ^ n` into `ℝ ^ m`. -/
+/-- A change of coordinates $`x \mapsto x \circ \iota` with {lean}`ι` surjective, such as a
+coordinate permutation, does not change the dimension: it embeds $`\mathbb{R}^n` into
+$`\mathbb{R}^m`. -/
 @[simp]
 theorem semialgebraicDim_image_comp_of_surjective {ι : Fin m → Fin n} (hι : Surjective ι)
     (s : Set (Fin n → ℝ)) : semialgebraicDim ((fun x ↦ x ∘ ι) '' s) = semialgebraicDim s :=
   semialgebraicDim_image_of_isEmbedding (hι.isEmbedding_comp ι) s
 
-/-- **Projection does not increase dimension.** Forgetting coordinate `0` does not increase the
+/-- *Projection does not increase dimension.* Forgetting coordinate $`0` does not increase the
 dimension of a semialgebraic set. -/
 theorem IsSemialgebraic.semialgebraicDim_image_tail_le {s : Set (Fin (n + 1) → ℝ)}
     (hs : IsSemialgebraic s) : semialgebraicDim (Fin.tail '' s) ≤ semialgebraicDim s := by
@@ -84,8 +92,8 @@ theorem IsSemialgebraic.semialgebraicDim_image_tail_le {s : Set (Fin (n + 1) →
   rintro _ ⟨x, rfl⟩
   exact hgE x
 
-/-- **Coordinate projections do not increase dimension.** For every `ι : Fin m → Fin n`, the image
-of a semialgebraic set under `x ↦ x ∘ ι` has at most its dimension. -/
+/-- *Coordinate projections do not increase dimension.* For every {lean}`ι : Fin m → Fin n`, the
+image of a semialgebraic set under $`x \mapsto x \circ \iota` has at most its dimension. -/
 theorem IsSemialgebraic.semialgebraicDim_image_comp_le {s : Set (Fin n → ℝ)}
     (hs : IsSemialgebraic s) (ι : Fin m → Fin n) :
     semialgebraicDim ((fun x ↦ x ∘ ι) '' s) ≤ semialgebraicDim s := by
@@ -111,9 +119,9 @@ theorem IsSemialgebraic.semialgebraicDim_image_comp_le {s : Set (Fin n → ℝ)}
       _ ≤ semialgebraicDim ((fun x ↦ x ∘ σ) '' s) := hσ.semialgebraicDim_image_tail_le
       _ = semialgebraicDim s := semialgebraicDim_image_comp_of_surjective σ.surjective s
 
-/-- **Dimension by coordinate projections.** A semialgebraic subset of `ℝ ^ n` has dimension at
-least `d` exactly when its projection `x ↦ x ∘ ι` onto some `d` distinct coordinates has nonempty
-interior in `ℝ ^ d`. -/
+/-- *Dimension by coordinate projections.* A semialgebraic subset of $`\mathbb{R}^n` has dimension
+at least {lean}`d` exactly when its projection $`x \mapsto x \circ \iota` onto some {lean}`d`
+distinct coordinates has nonempty interior in $`\mathbb{R}^d`. -/
 theorem IsSemialgebraic.natCast_le_semialgebraicDim_iff {s : Set (Fin n → ℝ)}
     (hs : IsSemialgebraic s) {d : ℕ} :
     (d : WithBot ℕ∞) ≤ semialgebraicDim s ↔

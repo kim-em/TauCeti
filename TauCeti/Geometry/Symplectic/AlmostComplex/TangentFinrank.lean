@@ -11,67 +11,71 @@ public import TauCeti.Geometry.Symplectic.AlmostComplex
 public import TauCeti.Geometry.Symplectic.Finrank
 public import TauCeti.LinearAlgebra.BilinearForm.Symmetric
 public import TauCeti.LinearAlgebra.Dimension.Submodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dimensions of the tame and compatible tangent spaces
 
-Let `J` be a linear complex structure on a real vector space `V` of complex dimension `n`, and
-`ω` a symplectic form on `V`. Varying `J` through tame structures moves it in the directions of
-the tangent space `TauCeti.AlmostComplexStructure.tangentSpace J`, the endomorphisms `Y` with
-`Y J + J Y = 0`; varying it through `ω`-compatible structures moves it in the smaller compatible
-tangent space `TauCeti.SymplecticForm.compatibleTangentSpace ω J`, where `Y` is moreover
-skew-adjoint for `ω`. This file computes their dimensions:
+Let $`J` be a linear complex structure on a real vector space $`V` of complex dimension $`n`, and
+$`\omega` a symplectic form on $`V`. Varying $`J` through tame structures moves it in the directions
+of the tangent space {name}`TauCeti.AlmostComplexStructure.tangentSpace` of $`J`, the endomorphisms
+$`Y` with $`Y J + J Y = 0`; varying it through $`\omega`-compatible structures moves it in the
+smaller compatible tangent space {name}`TauCeti.SymplecticForm.compatibleTangentSpace` of ω and
+$`J`, where $`Y` is moreover skew-adjoint for $`\omega`. This file computes their dimensions:
 
-* the tame tangent space has real dimension `2 n²`
-  (`TauCeti.AlmostComplexStructure.finrank_tangentSpace`);
-* for a `J`-invariant `ω`, the compatible tangent space has real dimension `n (n + 1)`
-  (`TauCeti.SymplecticForm.Invariant.finrank_compatibleTangentSpace`), the dimension of the
-  complex symmetric `n × n` matrices, which is the dimension of Siegel's upper half space;
-* so the two agree exactly when `n ≤ 1`
-  (`TauCeti.SymplecticForm.Invariant.compatibleTangentSpace_eq_tangentSpace_iff`). In real
+* the tame tangent space has real dimension $`2 n^2`
+  ({forward}`TauCeti.AlmostComplexStructure.finrank_tangentSpace`);
+* for a $`J`-invariant $`\omega`, the compatible tangent space has real dimension $`n(n + 1)`
+  ({forward}`TauCeti.SymplecticForm.Invariant.finrank_compatibleTangentSpace`), the dimension of the
+  complex symmetric $`n \times n` matrices, which is the dimension of Siegel's upper half space;
+* so the two agree exactly when $`n \le 1`
+  ({forward}`TauCeti.SymplecticForm.Invariant.compatibleTangentSpace_eq_tangentSpace_iff`). In real
   dimension at most two every tame structure is compatible
-  (`TauCeti.SymplecticForm.Tames.compatible_of_finrank_le_two`), while from complex dimension two
-  on the compatible variations form a proper subspace of the tame ones, so that a transversality
-  argument varying the structure has to be carried out separately for tame and for compatible
-  structures.
+  ({forward}`TauCeti.SymplecticForm.Tames.compatible_of_finrank_le_two`), while from complex
+  dimension two on the compatible variations form a proper subspace of the tame ones, so that a
+  transversality argument varying the structure has to be carried out separately for tame and for
+  compatible structures.
 
-The tame count is the case `V = W` of a general one
-(`TauCeti.AlmostComplexStructure.finrank_complexAntilinearMaps` and
-`TauCeti.AlmostComplexStructure.finrank_complexLinearMaps`): the complex-linear and the
-complex-antilinear real maps between complex vector spaces of complex dimensions `n` and `m` both
-form spaces of real dimension `2 n m`. They are complementary
-(`TauCeti.isCompl_complexLinearMaps_complexAntilinearMaps`), and precomposition with a
-conjugation of the source (`TauCeti.AlmostComplexStructure.exists_conjugation`), a real-linear
-involution anticommuting with `J`, exchanges them.
+The tame count is the case $`V = W` of a general one
+({forward}`TauCeti.AlmostComplexStructure.finrank_complexAntilinearMaps` and
+{forward}`TauCeti.AlmostComplexStructure.finrank_complexLinearMaps`): the complex-linear and the
+complex-antilinear real maps between complex vector spaces of complex dimensions $`n` and $`m` both
+form spaces of real dimension $`2 n m`. They are complementary
+({name}`TauCeti.isCompl_complexLinearMaps_complexAntilinearMaps`), and precomposition with a
+conjugation of the source ({name}`TauCeti.AlmostComplexStructure.exists_conjugation`), a real-linear
+involution anticommuting with $`J`, exchanges them.
 
-For the compatible count, `Y ↦ ω(Y ·, ·)` identifies endomorphisms with bilinear forms. It takes
-the `ω`-skew-adjoint endomorphisms to the symmetric forms, of dimension `2n (2n + 1) / 2`, and,
-when `ω` is `J`-invariant, the variations of `J` to the forms `B` with `B (J v) w = B v (J w)` and
-the complex-linear endomorphisms to those with `B (J v) w = -B v (J w)`. The symmetric forms split
-along these two conditions, and on the second condition `B ↦ B(·, J ·)` exchanges symmetric and
-alternating forms, so the symmetric forms of the second kind have dimension `n²`, half of `2n²`.
-This leaves `2n² + n - n² = n (n + 1)` for the compatible variations.
+For the compatible count, $`Y \mapsto \omega(Y \cdot, \cdot)` identifies endomorphisms with bilinear
+forms. It takes the $`\omega`-skew-adjoint endomorphisms to the symmetric forms, of dimension
+$`2n (2n + 1) / 2`, and, when $`\omega` is $`J`-invariant, the variations of $`J` to the forms $`B`
+with $`B(J v, w) = B(v, J w)` and the complex-linear endomorphisms to those with
+$`B(J v, w) = -B(v, J w)`. The symmetric forms split along these two conditions, and on the second
+condition $`B \mapsto B(\cdot, J \cdot)` exchanges symmetric and alternating forms, so the symmetric
+forms of the second kind have dimension $`n^2`, half of $`2n^2`. This leaves
+$`2n^2 + n - n^2 = n (n + 1)` for the compatible variations.
 
 ## Main results
 
-* `TauCeti.AlmostComplexStructure.finrank_complexLinearMaps`,
-  `TauCeti.AlmostComplexStructure.finrank_complexAntilinearMaps`: both have real dimension
-  `2 n m`.
-* `TauCeti.AlmostComplexStructure.finrank_tangentSpace`: the tame tangent space has real
-  dimension `2 n²`.
-* `TauCeti.SymplecticForm.Invariant.finrank_compatibleTangentSpace`: the compatible tangent space
-  has real dimension `n (n + 1)`.
-* `TauCeti.SymplecticForm.Invariant.compatibleTangentSpace_eq_tangentSpace_iff`: the two tangent
-  spaces agree exactly in complex dimension at most one.
-* `TauCeti.SymplecticForm.Tames.compatible_of_finrank_le_two`: in real dimension at most two,
-  tameness implies compatibility.
+* {forward}`TauCeti.AlmostComplexStructure.finrank_complexLinearMaps`,
+  {forward}`TauCeti.AlmostComplexStructure.finrank_complexAntilinearMaps`: both have real dimension
+  $`2 n m`.
+* {forward}`TauCeti.AlmostComplexStructure.finrank_tangentSpace`: the tame tangent space has real
+  dimension $`2 n^2`.
+* {forward}`TauCeti.SymplecticForm.Invariant.finrank_compatibleTangentSpace`: the compatible tangent
+  space has real dimension $`n(n + 1)`.
+* {forward}`TauCeti.SymplecticForm.Invariant.compatibleTangentSpace_eq_tangentSpace_iff`: the two
+  tangent spaces agree exactly in complex dimension at most one.
+* {forward}`TauCeti.SymplecticForm.Tames.compatible_of_finrank_le_two`: in real dimension at most
+  two, tameness implies compatibility.
 
 ## References
 
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford University
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford University
   Press, 2017, Sections 2.5 and 2.6 (the spaces of tame and compatible complex structures and
   Siegel's upper half space).
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
   Colloquium Publications 52, 2012, Section 3.2.
 -/
 
@@ -128,8 +132,8 @@ private theorem finrank_complexLinearMaps_add_finrank_complexAntilinearMaps :
     (isCompl_complexLinearMaps_complexAntilinearMaps J.square_neg J'.square_neg),
     Module.finrank_linearMap]
 
-/-- The complex-linear maps between complex vector spaces of complex dimensions `n` and `m` form a
-real vector space of dimension `2 n m`. -/
+/-- The complex-linear maps between complex vector spaces of complex dimensions $`n` and $`m` form a
+real vector space of dimension $`2 n m`. -/
 theorem finrank_complexLinearMaps :
     finrank ℝ (complexLinearMaps J.toLinearMap J'.toLinearMap) =
       2 * J.complexFinrank * J'.complexFinrank := by
@@ -139,15 +143,15 @@ theorem finrank_complexLinearMaps :
   rw [finrank_complexLinearMaps_eq_finrank_complexAntilinearMaps]
   linarith
 
-/-- The complex-antilinear real maps between complex vector spaces of complex dimensions `n` and
-`m` form a real vector space of dimension `2 n m`. -/
+/-- The complex-antilinear real maps between complex vector spaces of complex dimensions $`n` and
+$`m` form a real vector space of dimension $`2 n m`. -/
 theorem finrank_complexAntilinearMaps :
     finrank ℝ (complexAntilinearMaps J.toLinearMap J'.toLinearMap) =
       2 * J.complexFinrank * J'.complexFinrank := by
   rw [← finrank_complexLinearMaps_eq_finrank_complexAntilinearMaps, finrank_complexLinearMaps]
 
-/-- **The tame tangent space has real dimension `2 n²`**: the endomorphisms anticommuting with a
-complex structure on a space of complex dimension `n`. -/
+/-- *The tame tangent space has real dimension $`2 n^2`*: the endomorphisms anticommuting with a
+complex structure on a space of complex dimension $`n`. -/
 theorem finrank_tangentSpace :
     finrank ℝ J.tangentSpace = 2 * J.complexFinrank ^ 2 := by
   rw [tangentSpace_eq_complexAntilinearMaps, finrank_complexAntilinearMaps]
@@ -161,11 +165,11 @@ open LinearMap (BilinForm)
 
 variable {ω : SymplecticForm V} {J : AlmostComplexStructure V}
 
-/-! ### Bilinear forms with a symmetry under `J` -/
+/-! ### Bilinear forms with a symmetry under $`J` -/
 
 variable (J) in
-/-- The bilinear forms `B` with `B (J v) w = B v (J w)`. For a `J`-invariant `ω`, these are the
-forms `ω(Y ·, ·)` of the variations `Y` of `J`. -/
+/-- The bilinear forms $`B` with $`B(J v, w) = B(v, J w)`. For a {lean}`J`-invariant $`\omega`,
+these are the forms $`\omega(Y \cdot, \cdot)` of the variations $`Y` of {lean}`J`. -/
 private def jCommForms : Submodule ℝ (BilinForm ℝ V) where
   carrier := {B | ∀ v w, B (J v) w = B v (J w)}
   zero_mem' _ _ := by simp
@@ -173,8 +177,8 @@ private def jCommForms : Submodule ℝ (BilinForm ℝ V) where
   smul_mem' c B hB v w := by simp [hB v w]
 
 variable (J) in
-/-- The bilinear forms `B` with `B (J v) w = -B v (J w)`. For a `J`-invariant `ω`, these are the
-forms `ω(Y ·, ·)` of the complex-linear endomorphisms `Y`. -/
+/-- The bilinear forms $`B` with $`B(J v, w) = -B(v, J w)`. For a {lean}`J`-invariant $`\omega`,
+these are the forms $`\omega(Y \cdot, \cdot)` of the complex-linear endomorphisms $`Y`. -/
 private def jAntiForms : Submodule ℝ (BilinForm ℝ V) where
   carrier := {B | ∀ v w, B (J v) w = -B v (J w)}
   zero_mem' _ _ := by simp
@@ -189,7 +193,7 @@ private theorem mem_jCommForms {B : BilinForm ℝ V} :
 private theorem mem_jAntiForms {B : BilinForm ℝ V} :
     B ∈ jAntiForms J ↔ ∀ v w, B (J v) w = -B v (J w) := Iff.rfl
 
-/-- A bilinear form satisfying both symmetries under `J` vanishes. -/
+/-- A bilinear form satisfying both symmetries under {lean}`J` vanishes. -/
 private theorem disjoint_jCommForms_jAntiForms : Disjoint (jCommForms J) (jAntiForms J) := by
   refine Submodule.disjoint_def.2 fun B hB hB' ↦ LinearMap.ext₂ fun v w ↦ ?_
   have h := (hB v (-J w)).symm.trans (hB' v (-J w))
@@ -197,8 +201,8 @@ private theorem disjoint_jCommForms_jAntiForms : Disjoint (jCommForms J) (jAntiF
   rw [LinearMap.zero_apply, LinearMap.zero_apply]
   linarith
 
-/-- A symmetric bilinear form splits into a symmetric form in `jCommForms J` and one in
-`jAntiForms J`, the halves of `B ∓ B (J ·, J ·)`. -/
+/-- A symmetric bilinear form splits into a symmetric form in {lean}`jCommForms J` and one in
+{lean}`jAntiForms J`, the halves of $`B \mp B (J \cdot, J \cdot)`. -/
 private theorem finrank_symm_inf_jCommForms_add [FiniteDimensional ℝ V] :
     finrank ℝ (BilinForm.symmSubmodule ℝ V ⊓ jCommForms J : Submodule ℝ (BilinForm ℝ V)) +
         finrank ℝ (BilinForm.symmSubmodule ℝ V ⊓ jAntiForms J : Submodule ℝ (BilinForm ℝ V)) =
@@ -229,7 +233,7 @@ private theorem finrank_symm_inf_jCommForms_add [FiniteDimensional ℝ V] :
   exact Submodule.finrank_inf_add_finrank_inf_eq (E := BilinForm ℝ V)
     disjoint_jCommForms_jAntiForms hs
 
-/-- Inside `jAntiForms J`, the bilinear forms split into symmetric and alternating ones. -/
+/-- Inside {lean}`jAntiForms J`, the bilinear forms split into symmetric and alternating ones. -/
 private theorem finrank_jAntiForms_inf_symm_add [FiniteDimensional ℝ V] :
     finrank ℝ (jAntiForms J ⊓ BilinForm.symmSubmodule ℝ V : Submodule ℝ (BilinForm ℝ V)) +
         finrank ℝ (jAntiForms J ⊓ BilinForm.altSubmodule ℝ V : Submodule ℝ (BilinForm ℝ V)) =
@@ -252,8 +256,8 @@ private theorem finrank_jAntiForms_inf_symm_add [FiniteDimensional ℝ V] :
   exact Submodule.finrank_inf_add_finrank_inf_eq (E := BilinForm ℝ V)
     BilinForm.disjoint_symmSubmodule_altSubmodule hs
 
-/-- On `jAntiForms J`, the map `B ↦ B (·, J ·)` exchanges symmetric and alternating forms, so
-the two have the same dimension. -/
+/-- On {lean}`jAntiForms J`, the map $`B \mapsto B (\cdot, J \cdot)` exchanges symmetric and
+alternating forms, so the two have the same dimension. -/
 private theorem finrank_jAntiForms_inf_symm_eq :
     finrank ℝ (jAntiForms J ⊓ BilinForm.symmSubmodule ℝ V : Submodule ℝ (BilinForm ℝ V)) =
       finrank ℝ (jAntiForms J ⊓ BilinForm.altSubmodule ℝ V : Submodule ℝ (BilinForm ℝ V)) := by
@@ -289,8 +293,8 @@ private theorem finrank_jAntiForms_inf_symm_eq :
 variable [FiniteDimensional ℝ V]
 
 variable (ω) in
-/-- Endomorphisms as bilinear forms: `Y ↦ ω(Y ·, ·)`, a linear isomorphism since `ω` is
-nondegenerate. -/
+/-- Endomorphisms as bilinear forms: $`Y \mapsto \omega(Y \cdot, \cdot)`, a linear isomorphism since
+{lean}`ω` is nondegenerate. -/
 private noncomputable def leftBilinEquiv : Module.End ℝ V ≃ₗ[ℝ] BilinForm ℝ V :=
   LinearEquiv.congrRight (ω.toBilinForm.toDual ω.nondegenerate)
 
@@ -299,8 +303,8 @@ private theorem leftBilinEquiv_apply (Y : Module.End ℝ V) (v w : V) :
   BilinForm.toDual_def ω.nondegenerate
 
 omit [FiniteDimensional ℝ V] in
-/-- For a `J`-invariant `ω`, the variations `Y` of `J` are the endomorphisms with
-`ω (Y (J v)) w = ω (Y v) (J w)`. -/
+/-- For a {lean}`J`-invariant {lean}`ω`, the variations {lean}`Y` of {lean}`J` are the endomorphisms
+with {lean}`∀ v w, ω (Y (J v)) w = ω (Y v) (J w)`. -/
 private theorem Invariant.mem_tangentSpace_iff (h : ω.Invariant J) {Y : Module.End ℝ V} :
     Y ∈ J.tangentSpace ↔ ∀ v w, ω (Y (J v)) w = ω (Y v) (J w) := by
   rw [AlmostComplexStructure.mem_tangentSpace_iff_apply]
@@ -313,8 +317,8 @@ private theorem Invariant.mem_tangentSpace_iff (h : ω.Invariant J) {Y : Module.
     beta_reduce at h₁ h₂ ⊢
     rw [map_neg, LinearMap.neg_apply, h₁, neg_neg, h₂]
 
-/-- For a `J`-invariant `ω`, the complex-linear endomorphisms are the forms in
-`jAntiForms J`. -/
+/-- For a {lean}`J`-invariant {lean}`ω`, the complex-linear endomorphisms are the forms in
+{lean}`jAntiForms J`. -/
 private theorem Invariant.complexLinearMaps_eq_comap (h : ω.Invariant J) :
     complexLinearMaps J.toLinearMap J.toLinearMap =
       (jAntiForms J).comap (ω.leftBilinEquiv : Module.End ℝ V →ₗ[ℝ] BilinForm ℝ V) := by
@@ -331,8 +335,9 @@ private theorem Invariant.complexLinearMaps_eq_comap (h : ω.Invariant J) :
     beta_reduce at h₁ ⊢
     rw [hY, h₁]
 
-/-- For a `J`-invariant `ω`, the compatible variations of `J` are the endomorphisms `Y` for which
-`ω(Y ·, ·)` is symmetric and lies in `jCommForms J`. -/
+/-- For a {lean}`J`-invariant {lean}`ω`, the compatible variations of {lean}`J` are the
+endomorphisms $`Y` for which $`\omega(Y \cdot, \cdot)` is symmetric and lies in
+{lean}`jCommForms J`. -/
 private theorem Invariant.compatibleTangentSpace_eq_comap (h : ω.Invariant J) :
     ω.compatibleTangentSpace J =
       (BilinForm.symmSubmodule ℝ V ⊓ jCommForms J).comap
@@ -349,10 +354,10 @@ private theorem Invariant.compatibleTangentSpace_eq_comap (h : ω.Invariant J) :
 
 /-! ### The dimension of the compatible tangent space -/
 
-/-- **The compatible tangent space has real dimension `n (n + 1)`.** For a symplectic form `ω`
-invariant under a complex structure `J` on a space of complex dimension `n`, the variations of
-`J` that are skew-adjoint for `ω` form a real vector space of dimension `n (n + 1)`, the dimension
-of the complex symmetric `n × n` matrices. -/
+/-- *The compatible tangent space has real dimension $`n(n + 1)`.* For a symplectic form {lean}`ω`
+invariant under a complex structure {lean}`J` on a space of complex dimension $`n`, the variations
+of {lean}`J` that are skew-adjoint for {lean}`ω` form a real vector space of dimension $`n(n + 1)`,
+the dimension of the complex symmetric $`n \times n` matrices. -/
 theorem Invariant.finrank_compatibleTangentSpace (h : ω.Invariant J) :
     finrank ℝ (ω.compatibleTangentSpace J) = J.complexFinrank * (J.complexFinrank + 1) := by
   set n := J.complexFinrank
@@ -374,9 +379,10 @@ theorem Invariant.finrank_compatibleTangentSpace (h : ω.Invariant J) :
   rw [hCT]
   nlinarith
 
-/-- **Tame and compatible variations agree exactly in complex dimension at most one.** For a
-symplectic form `ω` invariant under `J`, the compatible tangent space equals the tangent space of
-`J` if and only if `J.complexFinrank ≤ 1`: from complex dimension two on, `n (n + 1) < 2 n²`. -/
+/-- *Tame and compatible variations agree exactly in complex dimension at most one.* For a
+symplectic form {lean}`ω` invariant under {lean}`J`, the compatible tangent space equals the tangent
+space of {lean}`J` if and only if {lean}`J.complexFinrank ≤ 1`: from complex dimension two on,
+$`n (n + 1) < 2 n^2`. -/
 theorem Invariant.compatibleTangentSpace_eq_tangentSpace_iff (h : ω.Invariant J) :
     ω.compatibleTangentSpace J = J.tangentSpace ↔ J.complexFinrank ≤ 1 := by
   have hT := J.finrank_tangentSpace
@@ -388,8 +394,9 @@ theorem Invariant.compatibleTangentSpace_eq_tangentSpace_iff (h : ω.Invariant J
   · rw [hT, hC]
     interval_cases J.complexFinrank <;> rfl
 
-/-- **In real dimension at most two, tame structures are compatible**: every complex structure
-preserves an alternating form there, so `ω`-tameness of `J` already gives `ω`-compatibility. -/
+/-- *In real dimension at most two, tame structures are compatible*: every complex structure
+preserves an alternating form there, so {lean}`ω`-tameness of {lean}`J` already gives
+{lean}`ω`-compatibility. -/
 theorem Tames.compatible_of_finrank_le_two (h : ω.Tames J) (hV : finrank ℝ V ≤ 2) :
     ω.Compatible J :=
   Compatible.of_tames ((ω.invariant_iff J).2 (J.bilin_apply_apply_eq_of_finrank_le_two hV ω.isAlt))

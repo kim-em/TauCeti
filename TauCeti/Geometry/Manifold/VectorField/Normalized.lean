@@ -8,21 +8,25 @@ module
 public import TauCeti.Geometry.Manifold.VectorField.Regularity
 import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 import TauCeti.Geometry.Manifold.PartitionOfUnity.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normalizing a descending vector field near a compact set
 
-Let `f` be a smooth real function on a Hausdorff manifold `M` modelled on a finite-dimensional real
-space, and let `Y` be a smooth vector field along which `f` strictly decreases on a compact set
-`K`, that is `df(Y) < 0` on `K`. Rescaling `Y` by the positive function `1 / (-df(Y))` gives a
-field along which `f` decreases at unit speed. Cut off away from `K`, this is a smooth vector field
-`X` with compact support, a nonnegative multiple of `Y` at every point, which equals `Y / (-df(Y))`
-near `K` (`TauCeti.exists_vectorField_eq_inv_smul_of_mvfderiv_lt_zero`).
+Let $`f` be a smooth real function on a Hausdorff manifold $`M` modelled on a finite-dimensional
+real space, and let $`Y` be a smooth vector field along which $`f` strictly decreases on a compact
+set $`K`, that is $`\operatorname{df}(Y) < 0` on $`K`. Rescaling $`Y` by the positive function
+$`1 / (-\operatorname{df}(Y))` gives a field along which $`f` decreases at unit speed. Cut off away
+from $`K`, this is a smooth vector field $`X` with compact support, a nonnegative multiple of $`Y`
+at every point, which equals $`Y / (-\operatorname{df}(Y))` near $`K`
+({forward}`TauCeti.exists_vectorField_eq_inv_smul_of_mvfderiv_lt_zero`).
 
 ## Main results
 
-* `TauCeti.exists_vectorField_eq_inv_smul_of_mvfderiv_lt_zero`: the cut-off normalized field
-  `Y / (-df(Y))` near a compact set on which `df(Y) < 0`.
+* {forward}`TauCeti.exists_vectorField_eq_inv_smul_of_mvfderiv_lt_zero`: the cut-off normalized
+  field $`Y / (-\operatorname{df}(Y))` near a compact set on which $`\operatorname{df}(Y) < 0`.
 -/
 
 public section
@@ -37,11 +41,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [IsManifold I ∞ M]
   {f : M → ℝ} {Y : (x : M) → TangentSpace I x}
 
-/-- **Normalizing a descending field near a compact set.** Let `f` be smooth and `Y` a smooth
-vector field with `df(Y) < 0` on a compact set `K`. Then there is a smooth vector field `X`,
-vanishing outside a compact set, which is a nonnegative multiple of `Y` at every point, along which
-`f` never increases, and which equals the normalized field `Y / (-df(Y))` on an open neighbourhood
-`U` of `K` on which `df(Y) < 0`. In particular `df(X) = -1` on `U`. -/
+/-- *Normalizing a descending field near a compact set.* Let {lean}`f` be smooth and {lean}`Y` a
+smooth vector field with $`\operatorname{df}(Y) < 0` on a compact set {lean}`K`. Then there is a
+smooth vector field $`X`, vanishing outside a compact set, which is a nonnegative multiple of
+{lean}`Y` at every point, along which {lean}`f` never increases, and which equals the normalized
+field $`Y / (-\operatorname{df}(Y))` on an open neighbourhood $`U` of {lean}`K` on which
+$`\operatorname{df}(Y) < 0`. In particular $`\operatorname{df}(X) = -1` on $`U`. -/
 theorem exists_vectorField_eq_inv_smul_of_mvfderiv_lt_zero (hf : ContMDiff I 𝓘(ℝ) ∞ f)
     (hY : ContMDiff I I.tangent ∞ (fun x ↦ (⟨x, Y x⟩ : TangentBundle I M)))
     {K : Set M} (hK : IsCompact K) (hKY : ∀ x ∈ K, mvfderiv I f x (Y x) < 0) :

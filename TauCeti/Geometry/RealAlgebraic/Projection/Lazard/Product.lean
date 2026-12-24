@@ -8,23 +8,25 @@ module
 public import TauCeti.Geometry.RealAlgebraic.Projection.Lazard.Basic
 public import TauCeti.RingTheory.MvPolynomial.Discriminant.Lazard
 
+set_option doc.verso true
+
 /-!
 # Lazard projection conditions for products
 
-Constant Lazard valuations on a projection set give constant valuations of the leading
-coefficient, trailing coefficient and discriminant of the product of any subfamily of a basis;
-for the discriminant, the members of the subfamily must have positive degree. Together with
-`Finset.IsSquarefreeBasis.discr_prod_ne_zero`, these are the formal-polynomial conditions needed
-to apply a single-polynomial Lazard lifting theorem to the product, without requiring
+Constant Lazard valuations on a projection set give constant valuations of the leading coefficient,
+trailing coefficient and discriminant of the product of any subfamily of a basis; for the
+discriminant, the members of the subfamily must have positive degree. Together with
+{name}`Finset.IsSquarefreeBasis.discr_prod_ne_zero`, these are the formal-polynomial conditions
+needed to apply a single-polynomial Lazard lifting theorem to the product, without requiring
 nonvanishing of its ordinary fibers.
 
-The coefficient of degree zero also has constant valuation. It agrees with the trailing
-coefficient when it is a nonzero formal polynomial; otherwise its valuation is everywhere
-infinite. A lifting theorem requiring a nonzero constant coefficient must therefore separate
-factors divisible by the distinguished variable before using this constancy result. Over the
-reals, `TauCeti.lazardDelineationCMulLastCoordinate` in
-`TauCeti.Geometry.RealAlgebraic.Stack.Lazard.Coordinate` supplies the separate Lazard
-delineation of that coordinate factor.
+The coefficient of degree zero also has constant valuation. It agrees with the trailing coefficient
+when it is a nonzero formal polynomial; otherwise its valuation is everywhere infinite. A lifting
+theorem requiring a nonzero constant coefficient must therefore separate factors divisible by the
+distinguished variable before using this constancy result. Over the reals,
+{name (scope := "TauCeti.Geometry.RealAlgebraic.Stack.Lazard.Coordinate")}`TauCeti.lazardDelineationCMulLastCoordinate`
+in {module -checked}`TauCeti.Geometry.RealAlgebraic.Stack.Lazard.Coordinate` supplies the separate
+Lazard delineation of that coordinate factor.
 
 ## References
 

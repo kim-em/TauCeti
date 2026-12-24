@@ -9,48 +9,52 @@ public import TauCeti.Geometry.Polygon.DeltaMove
 public import TauCeti.Geometry.Polygon.Subdivision
 public import TauCeti.Topology.Homotopy.Isotopy.Push
 import Mathlib.Analysis.LocallyConvex.HahnBanach
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Δ-moves are realized by ambient isotopies
 
-A Δ-move (`Polygon.IsDeltaMove`) replaces an edge `u = [a, b]` of a polygonal knot by the other
-two sides `[a, c]` and `[c, b]` of a triangle `D` that meets the knot only in `u`. By Burde and
-Zieschang (Proposition 1.10) such a move is realized by an ambient isotopy: an isotopy of the
-ambient space through homeomorphisms carries the knot onto the moved one. This file proves this
+A Δ-move ({name}`Polygon.IsDeltaMove`) replaces an edge $`u = [a, b]` of a polygonal knot by the
+other two sides $`[a, c]` and $`[c, b]` of a triangle $`D` that meets the knot only in $`u`. By
+Burde and Zieschang (Proposition 1.10) such a move is realized by an ambient isotopy: an isotopy of
+the ambient space through homeomorphisms carries the knot onto the moved one. This file proves this
 for simple polygons in any real normed affine space, respecting the traversals of the polygons
-(`Polygon.IsDeltaMove.exists_ambientIsotopy_boundaryParam`). Consequently combinatorially
+({forward}`Polygon.IsDeltaMove.exists_ambientIsotopy_boundaryParam`). Consequently combinatorially
 equivalent polygonal knots are ambient isotopic
-(`TauCeti.SimplePolygon.CombinatoriallyEquivalent.exists_ambientIsotopy_image_boundary`). The
-converse, that ambient isotopic polygonal knots in `ℝ³` are combinatorially equivalent, is not
-proved here.
+({forward}`TauCeti.SimplePolygon.CombinatoriallyEquivalent.exists_ambientIsotopy_image_boundary`).
+The converse, that ambient isotopic polygonal knots in $`\mathbb{R}^3` are combinatorially
+equivalent, is not proved here.
 
-The ambient isotopy is a push (`TauCeti.AmbientIsotopy.push`) moving the midpoint `m` of `u` to
-`c`. In coordinates centred at `m`, write `α = a - m` and `γ = c - m`, and let `f`, `g` be
-continuous linear functionals reading off the coefficients of `α` and `γ`. The push is weighted
-by the sublinear function
+The ambient isotopy is a push ({name}`TauCeti.AmbientIsotopy.push`) moving the midpoint $`m` of $`u`
+to $`c`. In coordinates centred at $`m`, write $`\alpha = a - m` and $`\gamma = c - m`, and let
+$`f`, $`g` be continuous linear functionals reading off the coefficients of $`\alpha` and $`\gamma`.
+The push is weighted by the sublinear function
 
-`μ_ε w = |f w| + max ((1 - ε) * g w) (-g w / ε) + ‖w - f w • α - g w • γ‖ / ε`.
+$`\mu_{\varepsilon}(w) = |f(w)| + \max((1 - \varepsilon) g(w), -g(w) / \varepsilon) + \|w - f(w) \alpha - g(w) \gamma\| / \varepsilon`.
 
-It takes the value `|s|` at `s • α` and the value `1 - ε < 1` at `γ`. So the push carries
-`[a, m]` affinely onto `[a, c]` and `[m, b]` onto `[c, b]`. As `ε → 0` the sublevel sets
-`{μ_ε ≤ 1}` shrink to the triangle `D - m`, and for small `ε` every other edge of the polygon
-lies where `μ_ε ≥ 1`, so the push fixes it. For the edges away from `u` this follows by
-compactness. The two edges adjacent to `u` leave `D` at `a` and at `b`, so `μ_ε` increases along
-them for small `ε`.
+It takes the value $`|s|` at $`s \cdot \alpha` and the value $`1 - \varepsilon < 1` at $`\gamma`. So
+the push carries $`[a, m]` affinely onto $`[a, c]` and $`[m, b]` onto $`[c, b]`. As
+$`\varepsilon \to 0` the sublevel sets $`\{\mu_{\varepsilon} \le 1\}` shrink to the triangle
+$`D - m`, and for small $`\varepsilon` every other edge of the polygon lies where
+$`\mu_{\varepsilon} \ge 1`, so the push fixes it. For the edges away from $`u` this follows by
+compactness. The two edges adjacent to $`u` leave $`D` at $`a` and at $`b`, so $`\mu_{\varepsilon}`
+increases along them for small $`\varepsilon`.
 
 ## Main results
 
-* `Polygon.IsDeltaMove.exists_ambientIsotopy_boundaryParam`: a Δ-move on a simple polygon is
-  realized by an ambient isotopy carrying the traversal of the polygon onto the traversal of the
+* {forward}`Polygon.IsDeltaMove.exists_ambientIsotopy_boundaryParam`: a Δ-move on a simple polygon
+  is realized by an ambient isotopy carrying the traversal of the polygon onto the traversal of the
   moved polygon, after an increasing change of time.
-* `Polygon.IsDeltaMove.exists_ambientIsotopy_image_boundary`: the same, for the boundaries as
-  sets.
-* `TauCeti.SimplePolygon.CombinatoriallyEquivalent.exists_ambientIsotopy_image_boundary`:
+* {forward}`Polygon.IsDeltaMove.exists_ambientIsotopy_image_boundary`: the same, for the boundaries
+  as sets.
+* {forward}`TauCeti.SimplePolygon.CombinatoriallyEquivalent.exists_ambientIsotopy_image_boundary`:
   combinatorially equivalent simple polygons are ambient isotopic.
 
 ## References
 
-* G. Burde, H. Zieschang, *Knots*, 2nd ed., De Gruyter Studies in Mathematics 5 (2003),
+* G. Burde, H. Zieschang, _Knots_, 2nd ed., De Gruyter Studies in Mathematics 5 (2003),
   Chapter 1 §B, Definitions 1.6 and 1.7 and Proposition 1.10.
 -/
 
@@ -62,8 +66,9 @@ namespace Polygon
 
 section Frame
 
-/-- Coordinates adapted to a triangle with vertices `α`, `-α` and `γ` in `V`: continuous linear
-functionals `f`, `g` reading off the coefficients of `α` and `γ`. -/
+/-- Coordinates adapted to a triangle with vertices $`\alpha`, $`-\alpha` and $`\gamma` in
+{lean}`V`: continuous linear functionals $`f`, $`g` reading off the coefficients of $`\alpha` and
+$`\gamma`. -/
 private structure Frame (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] where
   α : V
   γ : V
@@ -78,7 +83,7 @@ namespace Frame
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] (F : Frame V)
 
-/-- The component of `w` off the plane spanned by `α` and `γ`. -/
+/-- The component of {lean}`w` off the plane spanned by {name}`α` and {name}`γ`. -/
 private noncomputable def proj (w : V) : V :=
   w - F.f w • F.α - F.g w • F.γ
 
@@ -99,13 +104,14 @@ private theorem continuous_proj : Continuous F.proj := by
   unfold proj
   fun_prop
 
-/-- The sublinear function whose sublevel set `{gauge ε ≤ 1}` is a thickening of the triangle
-`{a α + b γ | 0 ≤ b, |a| + b ≤ 1}` with vertices `α`, `-α`, `γ`, which shrinks to the triangle
-as `ε → 0`: it contains `γ` in its interior and has `±α` on its boundary. -/
+/-- The sublinear function whose sublevel set $`\{\operatorname{gauge}(\varepsilon) \le 1\}` is a
+thickening of the triangle $`\{a \alpha + b \gamma \mid 0 \le b, |a| + b \le 1\}` with vertices
+{name}`α`, $`-\alpha`, {name}`γ`, which shrinks to the triangle as $`\varepsilon \to 0`: it contains
+{name}`γ` in its interior and has $`\pm\alpha` on its boundary. -/
 private noncomputable def gauge (ε : ℝ) (w : V) : ℝ :=
   |F.f w| + max ((1 - ε) * F.g w) (-F.g w / ε) + ‖F.proj w‖ / ε
 
-/-- The closed triangle with vertices `α`, `-α` and `γ`. -/
+/-- The closed triangle with vertices {name}`α`, $`-\alpha` and {name}`γ`. -/
 private def Mem (w : V) : Prop :=
   F.proj w = 0 ∧ 0 ≤ F.g w ∧ |F.f w| + F.g w ≤ 1
 
@@ -157,7 +163,7 @@ private theorem gauge_γ (hε : 0 < ε) (hε₁ : ε ≤ 1) : F.gauge ε F.γ = 
     linarith [div_pos one_pos hε]
   simp [gauge, F.f_γ, F.g_γ, proj_γ, this]
 
-/-- The gauges increase as `ε` decreases. -/
+/-- The gauges increase as {lean}`ε` decreases. -/
 private theorem gauge_anti {ε' : ℝ} (hε : 0 < ε) (hεε' : ε ≤ ε') (hε' : ε' ≤ 1) (w : V) :
     F.gauge ε' w ≤ F.gauge ε w := by
   have hε'₀ : 0 < ε' := hε.trans_le hεε'
@@ -175,7 +181,8 @@ private theorem gauge_anti {ε' : ℝ} (hε : 0 < ε) (hεε' : ε ≤ ε') (hε
   unfold gauge
   linarith
 
-/-- A point with `gauge ε w ≤ 1` for all `ε ∈ (0, 1)` lies in the triangle. -/
+/-- A point with $`\operatorname{gauge}(\varepsilon, w) \le 1` for all $`\varepsilon \in (0, 1)`
+lies in the triangle. -/
 private theorem mem_of_forall_gauge_le_one {w : V} (h : ∀ ε ∈ Ioo (0 : ℝ) 1, F.gauge ε w ≤ 1) :
     F.Mem w := by
   have hmax := fun ε (hε : ε ∈ Ioo (0 : ℝ) 1) => max_nonneg hε.1 hε.2.le (F.g w)
@@ -231,7 +238,8 @@ private theorem proj_α : F.proj F.α = 0 := by
 private theorem gauge_α : F.gauge ε F.α = 1 := by
   simpa using F.gauge_smul_α (ε := ε) 1
 
-/-- Near `α`, the gauge grows linearly along the ray from `α` in the direction `w`. -/
+/-- Near {name}`α`, the gauge grows linearly along the ray from {name}`α` in the direction
+{lean}`w`. -/
 private theorem gauge_add_smul {w : V} (ε : ℝ) {τ : ℝ} (hτ : 0 ≤ τ) (h1 : 0 ≤ 1 + τ * F.f w) :
     F.gauge ε (F.α + τ • w) =
       1 + τ * (F.f w + max ((1 - ε) * F.g w) (-F.g w / ε) + ‖F.proj w‖ / ε) := by
@@ -241,8 +249,8 @@ private theorem gauge_add_smul {w : V} (ε : ℝ) {τ : ℝ} (hτ : 0 ≤ τ) (h
     show -(τ * F.g w) / ε = τ * (-F.g w / ε) by ring, ← mul_max_of_nonneg _ _ hτ]
   ring
 
-/-- Along a direction `w` leaving the triangle at the vertex `α`, the rate of growth of the gauge
-at `α` is eventually nonnegative as `ε → 0`. -/
+/-- Along a direction {lean}`w` leaving the triangle at the vertex {name}`α`, the rate of growth of
+the gauge at {name}`α` is eventually nonnegative as $`\varepsilon \to 0`. -/
 private theorem eventually_rate_nonneg {w : V}
     (hw : ∀ᶠ τ in 𝓝[>] (0 : ℝ), ¬F.Mem (F.α + τ • w)) :
     ∀ᶠ ε in 𝓝[>] (0 : ℝ), 0 ≤ F.f w + max ((1 - ε) * F.g w) (-F.g w / ε) + ‖F.proj w‖ / ε := by
@@ -297,9 +305,9 @@ private theorem eventually_rate_nonneg {w : V}
     have : ‖F.proj w‖ / ε = ‖F.proj w‖ * ε⁻¹ := div_eq_mul_inv _ _
     linarith [le_max_left ((1 - ε) * F.g w) (-F.g w / ε), neg_abs_le (F.f w)]
 
-/-- Along a direction `w` leaving the triangle at the vertex `α`, the gauges are eventually at
-least `1` on the whole ray from `α`: the triangle meets the ray from `α` only at `α`, and the
-sublevel sets of the gauges shrink to the triangle. -/
+/-- Along a direction {lean}`w` leaving the triangle at the vertex {name}`α`, the gauges are
+eventually at least $`1` on the whole ray from {name}`α`: the triangle meets the ray from {name}`α`
+only at {name}`α`, and the sublevel sets of the gauges shrink to the triangle. -/
 private theorem eventually_one_le_gauge_add_smul {w : V}
     (hw : ∀ᶠ τ in 𝓝[>] (0 : ℝ), ¬F.Mem (F.α + τ • w)) :
     ∀ᶠ ε in 𝓝[>] (0 : ℝ), ∀ τ : ℝ, 0 ≤ τ → 1 ≤ F.gauge ε (F.α + τ • w) := by
@@ -329,8 +337,8 @@ private theorem eventually_one_le_gauge_add_smul {w : V}
     have hq : 0 < τ₀ / τ := div_pos hτ₀pos hτpos
     nlinarith
 
-/-- The same frame with `α` and its coordinate negated: it describes the same triangle, with the
-vertices `α` and `-α` exchanged. -/
+/-- The same frame with {name}`α` and its coordinate negated: it describes the same triangle, with
+the vertices {name}`α` and $`-\alpha` exchanged. -/
 private def neg : Frame V where
   α := -F.α
   γ := F.γ
@@ -350,7 +358,7 @@ private theorem gauge_neg : F.neg.gauge ε = F.gauge ε := by
 private theorem mem_neg {w : V} : F.neg.Mem w ↔ F.Mem w := by
   simp [Mem, proj, neg]
 
-/-- The gauges are eventually at least `1` on a compact set disjoint from the triangle. -/
+/-- The gauges are eventually at least $`1` on a compact set disjoint from the triangle. -/
 private theorem eventually_forall_one_le_gauge {K : Set V} (hK : IsCompact K)
     (h : ∀ w ∈ K, ¬F.Mem w) : ∀ᶠ ε in 𝓝[>] (0 : ℝ), ∀ w ∈ K, 1 ≤ F.gauge ε w := by
   have : Nonempty (Ioo (0 : ℝ) 1) := ⟨⟨1 / 2, by norm_num, by norm_num⟩⟩
@@ -410,7 +418,7 @@ private theorem exists_frame_of_linearIndependent {α γ : V}
     ?_, ?_, ?_, ?_⟩, rfl, rfl⟩ <;>
   simp [show L α = Pi.single 0 1 from hL' 0, show L γ = Pi.single 1 1 from hL' 1]
 
-/-- The vectors from the midpoint `m` of the replaced edge to its start and to the new vertex of a
+/-- The vectors from the midpoint $`m` of the replaced edge to its start and to the new vertex of a
 Δ-move are linearly independent. -/
 private theorem IsDeltaMove.linearIndependent_vsub_midpoint (h : poly.IsDeltaMove ℝ i c) :
     LinearIndependent ℝ ![poly i -ᵥ midpoint ℝ (poly i) (poly (finRotate n i)),
@@ -444,8 +452,8 @@ private theorem IsDeltaMove.exists_frame (h : poly.IsDeltaMove ℝ i c) :
       F.γ = c -ᵥ midpoint ℝ (poly i) (poly (finRotate n i)) :=
   exists_frame_of_linearIndependent h.linearIndependent_vsub_midpoint
 
-/-- The point `w +ᵥ m`, for `w` in the triangle of a frame of a Δ-move centred at the midpoint `m`
-of the replaced edge, lies in the triangle of the Δ-move. -/
+/-- The point $`w +_v m`, for {lean}`w` in the triangle of a frame of a Δ-move centred at the
+midpoint $`m` of the replaced edge, lies in the triangle of the Δ-move. -/
 private theorem IsDeltaMove.vadd_mem_closedInterior (h : poly.IsDeltaMove ℝ i c) {F : Frame V}
     (hα : F.α = poly i -ᵥ midpoint ℝ (poly i) (poly (finRotate n i)))
     (hγ : F.γ = c -ᵥ midpoint ℝ (poly i) (poly (finRotate n i))) {w : V} (hw : F.Mem w) :
@@ -472,9 +480,9 @@ private theorem IsDeltaMove.vadd_mem_closedInterior (h : poly.IsDeltaMove ℝ i 
     conv_rhs => rw [hwe]
     module
 
-/-- Along a segment `[v, v']` leaving the triangle at the vertex `v` of a frame `G`, the gauges
-of `G` are eventually at least `1`, when the segment meets the triangle only at `v` and at another
-vertex `u`. -/
+/-- Along a segment $`[v, v']` leaving the triangle at the vertex {lean}`v` of a frame {lean}`G`,
+the gauges of {lean}`G` are eventually at least $`1`, when the segment meets the triangle only at
+{lean}`v` and at another vertex {lean}`u`. -/
 private theorem Frame.eventually_one_le_gauge_affineSegment (G : Frame V) {m v v' u : P}
     {D : Set P} (hG : ∀ w, G.Mem w → w +ᵥ m ∈ D) (hv : G.α = v -ᵥ m) (hvv' : v ≠ v')
     (hvu : v ≠ u) (hD : ∀ x ∈ affineSegment ℝ v v', x ∈ D → x = v ∨ x = u) :
@@ -504,8 +512,8 @@ private theorem Frame.eventually_one_le_gauge_affineSegment (G : Frame V) {m v v
   rw [hpt]
   exact hε τ hτ.1
 
-/-- On a compact set disjoint from the image of the triangle of a frame `G`, the gauges of `G` are
-eventually at least `1`. -/
+/-- On a compact set disjoint from the image of the triangle of a frame {lean}`G`, the gauges of
+{lean}`G` are eventually at least $`1`. -/
 private theorem Frame.eventually_one_le_gauge_of_disjoint (G : Frame V) {m : P} {D K : Set P}
     (hG : ∀ w, G.Mem w → w +ᵥ m ∈ D) (hK : IsCompact K) (hKD : Disjoint K D) :
     ∀ᶠ ε in 𝓝[>] (0 : ℝ), ∀ x ∈ K, 1 ≤ G.gauge ε (x -ᵥ m) := by
@@ -519,7 +527,7 @@ private theorem Frame.eventually_one_le_gauge_of_disjoint (G : Frame V) {m : P} 
   exact hε _ ⟨x, hx, rfl⟩
 
 /-- On every edge of a simple polygon other than the one replaced by a Δ-move, the gauges of the
-frame of the move are eventually at least `1`. -/
+frame of the move are eventually at least $`1`. -/
 private theorem IsDeltaMove.eventually_one_le_gauge_edgeSet (hp : poly.IsSimple ℝ)
     (h : poly.IsDeltaMove ℝ i c) {F : Frame V}
     (hα : F.α = poly i -ᵥ midpoint ℝ (poly i) (poly (finRotate n i)))
@@ -569,10 +577,10 @@ private theorem IsDeltaMove.eventually_one_le_gauge_edgeSet (hp : poly.IsSimple 
       exact isCompact_Icc.image (AffineMap.lineMap_continuous)
     exact F.eventually_one_le_gauge_of_disjoint hG hK hdisj
 
-/-- **The push of a Δ-move.** For a Δ-move on a simple polygon, there is an ambient isotopy whose
-final map carries each edge of the polygon subdivided at the midpoint `m` of the replaced edge onto
-the corresponding edge of the moved polygon, parameter by parameter. It is the push from `m` to
-the new vertex `c` weighted by the gauge of a thickening of the triangle of the move: it fixes the
+/-- *The push of a Δ-move.* For a Δ-move on a simple polygon, there is an ambient isotopy whose
+final map carries each edge of the polygon subdivided at the midpoint $`m` of the replaced edge onto
+the corresponding edge of the moved polygon, parameter by parameter. It is the push from $`m` to the
+new vertex {lean}`c` weighted by the gauge of a thickening of the triangle of the move: it fixes the
 other edges and drags the two halves of the replaced edge onto the two new edges. -/
 private theorem IsDeltaMove.exists_ambientIsotopy_edgePath (hp : poly.IsSimple ℝ)
     (h : poly.IsDeltaMove ℝ i c) :
@@ -642,12 +650,12 @@ namespace Polygon
 variable {V P : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [MetricSpace P]
   [NormedAddTorsor V P] {n : ℕ} {poly : Polygon P n} {i : Fin n} {c : P}
 
-/-- **A Δ-move is realized by an ambient isotopy.** For a Δ-move on a simple polygon, there is an
-ambient isotopy of the ambient space whose final homeomorphism respects the traversals: the
-boundary parametrization of the polygon, followed by the final homeomorphism, is the boundary
-parametrization of the moved polygon after an increasing change of time `φ`, which maps one
-period `[0, n)` into `[0, n + 1)`. The final homeomorphism maps the boundary of the polygon onto
-the boundary of the moved polygon (`Polygon.IsDeltaMove.exists_ambientIsotopy_image_boundary`). -/
+/-- *A Δ-move is realized by an ambient isotopy.* For a Δ-move on a simple polygon, there is an
+ambient isotopy of the ambient space whose final homeomorphism respects the traversals: the boundary
+parametrization of the polygon, followed by the final homeomorphism, is the boundary parametrization
+of the moved polygon after an increasing change of time $`\varphi`, which maps one period $`[0, n)`
+into $`[0, n + 1)`. The final homeomorphism maps the boundary of the polygon onto the boundary of
+the moved polygon ({forward}`Polygon.IsDeltaMove.exists_ambientIsotopy_image_boundary`). -/
 theorem IsDeltaMove.exists_ambientIsotopy_boundaryParam [NeZero n] (hp : poly.IsSimple ℝ)
     (h : poly.IsDeltaMove ℝ i c) :
     ∃ Φ : TauCeti.AmbientIsotopy P, ∃ φ : ℝ → ℝ, StrictMono φ ∧ ∀ t ∈ Ico (0 : ℝ) n,
@@ -664,7 +672,7 @@ theorem IsDeltaMove.exists_ambientIsotopy_boundaryParam [NeZero n] (hp : poly.Is
     boundaryParam_eq_edgePath_edgeIndexAt]
   exact hΦ _ _ ⟨Int.fract_nonneg _, (Int.fract_lt_one _).le⟩
 
-/-- **A Δ-move is realized by an ambient isotopy**, on the level of sets: for a Δ-move on a simple
+/-- *A Δ-move is realized by an ambient isotopy*, on the level of sets: for a Δ-move on a simple
 polygon, there is an ambient isotopy of the ambient space whose final homeomorphism carries the
 boundary of the polygon onto the boundary of the moved polygon. -/
 theorem IsDeltaMove.exists_ambientIsotopy_image_boundary (hp : poly.IsSimple ℝ)
@@ -696,7 +704,7 @@ namespace SimplePolygon
 variable {V P : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [MetricSpace P]
   [NormedAddTorsor V P]
 
-/-- **Combinatorially equivalent polygonal knots are ambient isotopic** (Burde–Zieschang,
+/-- *Combinatorially equivalent polygonal knots are ambient isotopic* (Burde–Zieschang,
 Proposition 1.10, one direction): if two simple polygons are related by a sequence of Δ-moves,
 their inverses and relabellings, some ambient isotopy of the ambient space carries the boundary of
 the first onto the boundary of the second. -/

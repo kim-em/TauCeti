@@ -10,14 +10,16 @@ public import TauCeti.Geometry.ScatteringDiagram.Path.Basic
 import TauCeti.LinearAlgebra.AffineSpace.Ordered
 import TauCeti.LinearAlgebra.AffineSpace.Span
 
+set_option doc.verso true
+
 /-!
 # Chambers of an isolated wall crossing
 
-The first wall crossed in its relative interior is a face of the source chamber. The
-corresponding last-wall statement follows by reversing the segment. In particular a segment
-with a single crossing determines the incident chambers on each side. For the related local
-incidence construction, see
-[Mei's chamber incidence construction](https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Convex/PolyhedralComplex/Incidence.lean)
+The first wall crossed in its relative interior is a face of the source chamber. The corresponding
+last-wall statement follows by reversing the segment. In particular a segment with a single crossing
+determines the incident chambers on each side. For the related local incidence construction, see
+[Mei's chamber incidence
+construction](https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Convex/PolyhedralComplex/Incidence.lean)
 (Apache-2.0, copyright 2026 Mei contributors, original author Codex).
 -/
 

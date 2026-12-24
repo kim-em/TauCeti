@@ -10,18 +10,20 @@ public import TauCeti.Geometry.RicciFlow.Surgery.Conformal.Profile
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.Convex.Basic
 
+set_option doc.verso true
+
 /-!
 # A metric interpolating from a surgery neck to a cap
 
 On a cap domain with a smooth height, pull back the old metric by a local immersion
 on the retained neck. Interpolate with the cap metric and apply the conformal profile.
-For `0 < q`, the metric agrees with the pullback on the retained region. It agrees with the
+For $`0 < q`, the metric agrees with the pullback on the retained region. It agrees with the
 cap metric past the transition. On the intermediate neck, the exponent is the flat exponential
 profile used in the conformal curvature estimate.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, §13.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, §13.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/
@@ -83,7 +85,7 @@ theorem surgeryNeckMetric_inner (x : M) (v w : TangentSpace I x) :
             old.inner (f x) (mfderiv I J f x v) (mfderiv I J f x w)) := by
   simp [surgeryNeckMetric]
 
-/-- For `0 < q`, where the height is nonpositive, the surgery metric is exactly the old metric
+/-- For $`0 < q`, where the height is nonpositive, the surgery metric is exactly the old metric
 in neck coordinates. -/
 theorem surgeryNeckMetric_inner_of_nonpos (hq : 0 < q) {x : M} (hx : s x ≤ 0)
     (v w : TangentSpace I x) :
@@ -100,9 +102,9 @@ theorem surgeryNeckMetric_inner_of_three_le {x : M} (hx : 3 ≤ s x) (v w : Tang
     neckCutoff_eq_zero (by linarith : 1 + -2 * (s x - 5 / 4) ≤ 0)]
   simp
 
-/-- For nonnegative amplitude, assume each squared length lies between `L` and `U`
+/-- For nonnegative amplitude, assume each squared length lies between {lean}`L` and {lean}`U`
 where its weight is nonzero. The new squared length lies between the conformally
-contracted lower bound and `U`. -/
+contracted lower bound and {lean}`U`. -/
 theorem surgeryNeckMetric_inner_self_bounds {x : M} (v : TangentSpace I x) {L U : ℝ}
     (hCε : 0 ≤ C * ε)
     (hcap : neckCutoff (-2) (s x - 5 / 4) ≠ 1 → L ≤ cap.inner x v v ∧ cap.inner x v v ≤ U)

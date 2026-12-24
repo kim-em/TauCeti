@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Geometry.RealAlgebraic.Stack.Delineation
 
+set_option doc.verso true
+
 /-!
 # Gluing local delineations
 
@@ -17,7 +19,7 @@ The resulting continuous root functions form one global delineation. No finitene
 on the family or continuity assumption on its coefficients is needed: local delineations
 already provide finite root lists and local sign-invariance.
 
-The gluing of the ordered root lists uses `TauCeti.exists_roots_of_locally` from the earlier
+The gluing of the ordered root lists uses {name}`TauCeti.exists_roots_of_locally` from the earlier
 real-root API. It applies to local continuous increasing enumerations of any intrinsic root set,
 so it also glues the root functions of local Lazard delineations.
 
@@ -26,7 +28,7 @@ of its root functions can then be obtained from the analytic root-section API.
 
 ## References
 
-S. McCallum, *An improved projection operation for cylindrical algebraic decomposition*,
+S. McCallum, _An improved projection operation for cylindrical algebraic decomposition_,
 Springer (1998), 242–268 (globalization of local delineability).
 -/
 

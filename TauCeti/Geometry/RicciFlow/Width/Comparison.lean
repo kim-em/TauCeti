@@ -8,30 +8,32 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 
+set_option doc.verso true
+
 /-!
 # The scalar comparison for Ricci-flow extinction
 
 The width inequality in a smooth epoch of three-dimensional Ricci flow has the form
-`D⁺W(t) ≤ -2π + 3W(t)/(1+4t)`. We prove its regular-slab comparison for continuous
+$`D^+W(t) \le -2\pi + 3W(t)/(1+4t)`. We prove its regular-slab comparison for continuous
 functions, using the upper forward-difference formulation, not assuming differentiability
 of the width. The comparison restarts at any nonnegative time. Multiplication by
-`(1+4t)^(-3/4)` gives the normalized bound used to propagate estimates across epochs.
+$`(1+4t)^{-3/4}` gives the normalized bound used to propagate estimates across epochs.
 
 The explicit comparison profile eventually becomes negative for every finite initial value.
 Consequently a nonnegative continuous function cannot satisfy this width inequality for all
 nonnegative times. These are scalar statements: no existence of a geometric flow or width
 estimate is asserted here.
 
-Surgery events interrupt the comparison. At an event time `tⱼ` the width may exceed its upper
-limit from the left by an error `eⱼ`. Chaining the normalized estimates through finitely many
-events, each error enters with the weight `(1+4tⱼ)^(-3/4)`, which gives
-`(1+4T)^(-3/4) W(T) ≤ W(0) + Σⱼ (1+4tⱼ)^(-3/4) eⱼ - 2π((1+4T)^(1/4)-1)` when the first epoch
-starts at time zero. A bound `E` on the weighted error sum then bounds every time at which the
-width is still nonnegative, explicitly in terms of the normalized initial width and `E`.
+Surgery events interrupt the comparison. At an event time $`t_j` the width may exceed its upper
+limit from the left by an error $`e_j`. Chaining the normalized estimates through finitely many
+events, each error enters with the weight $`(1+4t_j)^{-3/4}`, which gives
+$`(1+4T)^{-3/4} W(T) \le W(0) + \Sigma_j (1+4t_j)^{-3/4} e_j - 2\pi((1+4T)^{1/4}-1)` when the first
+epoch starts at time zero. A bound $`E` on the weighted error sum then bounds every time at which
+the width is still nonnegative, explicitly in terms of the normalized initial width and $`E`.
 
-The argument follows Morgan–Tian, *Ricci Flow and the Poincaré Conjecture* (2007),
+The argument follows Morgan–Tian, _Ricci Flow and the Poincaré Conjecture_ (2007),
 Proposition 18.18 and the proof of Theorem 18.1. The comparison uses Mathlib's
-`image_le_of_liminf_slope_right_lt_deriv_boundary'` with a strict perturbation of the barrier.
+{name}`image_le_of_liminf_slope_right_lt_deriv_boundary'` with a strict perturbation of the barrier.
 -/
 
 public section
@@ -41,7 +43,7 @@ open scoped Topology
 
 namespace TauCeti
 
-/-- The zero-event-error width profile with initial value `w` at time zero. -/
+/-- The zero-event-error width profile with initial value {lean}`w` at time zero. -/
 noncomputable def ricciWidthProfile (w t : ℝ) : ℝ :=
   (w + 2 * Real.pi) * (1 + 4 * t) ^ (3 / 4 : ℝ) - 2 * Real.pi * (1 + 4 * t)
 
@@ -56,7 +58,7 @@ theorem ricciWidthProfile_def (w t : ℝ) :
 theorem ricciWidthProfile_zero (w : ℝ) : ricciWidthProfile w 0 = w := by
   simp [ricciWidthProfile]
 
-/-- The profile solves the scalar equation with forcing term `-2π`. -/
+/-- The profile solves the scalar equation with forcing term $`-2\pi`. -/
 theorem hasDerivAt_ricciWidthProfile (w : ℝ) {t : ℝ} (ht : 0 ≤ t) :
     HasDerivAt (ricciWidthProfile w)
       (-2 * Real.pi + 3 * ricciWidthProfile w t / (1 + 4 * t)) t := by
@@ -70,7 +72,7 @@ theorem hasDerivAt_ricciWidthProfile (w : ℝ) {t : ℝ} (ht : 0 ≤ t) :
     field_simp
     ring
 
-/-- The integrating factor converts the profile to an affine function of `(1+4t)^(1/4)`. -/
+/-- The integrating factor converts the profile to an affine function of $`(1+4t)^{1/4}`. -/
 theorem mul_ricciWidthProfile (w : ℝ) {t : ℝ} (ht : 0 ≤ t) :
     (1 + 4 * t) ^ (-3 / 4 : ℝ) * ricciWidthProfile w t =
       w + 2 * Real.pi - 2 * Real.pi * (1 + 4 * t) ^ (1 / 4 : ℝ) := by
@@ -131,8 +133,8 @@ theorem le_ricciWidthProfile_of_forward_le {W : ℝ → ℝ} {a b w : ℝ} (ha :
   have h := continuousWithinAt_const.closure_le (by simp) hc (fun ε hε ↦ hperturb ε hε t ht)
   simpa using h
 
-/-- The normalized regular-slab comparison, restarted at any nonnegative time `a`.
-No sign assumption on `W` is needed for comparison. -/
+/-- The normalized regular-slab comparison, restarted at any nonnegative time {lean}`a`.
+No sign assumption on {lean}`W` is needed for comparison. -/
 theorem ricciWidth_normalized_le_of_forward_le {W : ℝ → ℝ} {a b : ℝ} (ha : 0 ≤ a)
     (hW : ContinuousOn W (Icc a b))
     (hforward : ∀ t ∈ Ico a b, ∀ η > 0, ∃ δ > 0, ∀ h, 0 < h → h < δ → t + h ≤ b →
@@ -189,8 +191,8 @@ theorem not_forall_ricciWidth_forward_le {W : ℝ → ℝ}
       exact ⟨δ, hδ, fun h hh hhδ _ ↦ hb h hh hhδ⟩) t ⟨ht, le_rfl⟩
   linarith [hnonneg t ht]
 
-/-- The normalized restart estimate on a half-open epoch `[a, b)`, whose forward inequality is
-only required for increments staying strictly before `b`. -/
+/-- The normalized restart estimate on a half-open epoch $`[a, b)`, whose forward inequality is
+only required for increments staying strictly before {lean}`b`. -/
 private theorem ricciWidth_normalized_le_of_forward_lt {W : ℝ → ℝ} {a b : ℝ} (ha : 0 ≤ a)
     (hW : ContinuousOn W (Ico a b))
     (hforward : ∀ t ∈ Ico a b, ∀ η > 0, ∃ δ > 0, ∀ h, 0 < h → h < δ → t + h < b →
@@ -204,8 +206,9 @@ private theorem ricciWidth_normalized_le_of_forward_lt {W : ℝ → ℝ} {a b : 
   obtain ⟨δ, hδ, hb⟩ := hforward s ⟨hs.1, hs.2.trans ht.2⟩ η hη
   exact ⟨δ, hδ, fun h h0 hhδ hle ↦ hb h h0 hhδ (hle.trans_lt ht.2)⟩
 
-/-- A normalized upper barrier on `[a, b)` passes to the event time `b`, up to the weighted
-jump `e`, when `W b - e` is at most the upper limit of `W` from the left at `b`. -/
+/-- A normalized upper barrier on $`[a, b)` passes to the event time {lean}`b`, up to the weighted
+jump {lean}`e`, when {lean}`W b - e` is at most the upper limit of {lean}`W` from the left at
+{lean}`b`. -/
 private theorem ricciWidth_normalized_le_of_frequently_le {W : ℝ → ℝ} {a b e C : ℝ}
     (ha : 0 ≤ a) (hab : a < b)
     (hbound : ∀ t ∈ Ico a b,
@@ -234,13 +237,13 @@ private theorem ricciWidth_normalized_le_of_frequently_le {W : ℝ → ℝ} {a b
   rw [mul_sub, mul_div_cancel₀ _ hpos.ne'] at h
   linarith
 
-/-- **Finite-event propagation of the width comparison.** Let `τ 0 < τ 1 < ⋯ < τ n` be event
-times, with `0 ≤ τ 0`, and let `τ (n + 1)` bound the final epoch. On each epoch
-`[τ k, τ (k + 1))` the function `W` is continuous and satisfies the upper forward width
-inequality. At the event time `τ (k + 1)` its value exceeds the upper limit of `W` from the left
-by at most `e k`. Then every later value obeys the normalized bound in which each event error
-enters with the weight `(1 + 4 τ (k + 1)) ^ (-3/4)`. With no events (`n = 0`) this is the
-regular-slab comparison on `[τ 0, τ 1)`. -/
+/-- *Finite-event propagation of the width comparison.* Let $`\tau 0 < \tau 1 < \cdots < \tau n` be
+event times, with {lean}`0 ≤ τ 0`, and let {lean}`τ (n + 1)` bound the final epoch. On each epoch
+$`[\tau k, \tau (k + 1))` the function {lean}`W` is continuous and satisfies the upper forward width
+inequality. At the event time $`\tau (k + 1)` its value exceeds the upper limit of {lean}`W` from
+the left by at most $`e k`. Then every later value obeys the normalized bound in which each event
+error enters with the weight $`(1 + 4 \tau (k + 1))^{-3/4}`. With no events ($`n = 0`) this is the
+regular-slab comparison on $`[\tau 0, \tau 1)`. -/
 theorem ricciWidth_normalized_le_of_forward_le_of_jump_le {W : ℝ → ℝ} {τ e : ℕ → ℝ} {n : ℕ}
     (hτ₀ : 0 ≤ τ 0) (hτ : ∀ k < n, τ k < τ (k + 1))
     (hW : ∀ k ≤ n, ContinuousOn W (Ico (τ k) (τ (k + 1))))
@@ -284,10 +287,10 @@ theorem ricciWidth_normalized_le_of_forward_le_of_jump_le {W : ℝ → ℝ} {τ 
   obtain ⟨hτn, hn⟩ := hevent n le_rfl
   exact hepoch n le_rfl hτn hn
 
-/-- **Extinction-time bound.** Under the hypotheses of finite-event propagation, suppose the
-total weighted event error is at most `E`. Then every time `t` of the final epoch at which the
-width is still nonnegative satisfies `t ≤ ((q₀ + (N₀ W(τ 0) + E) / (2π))^4 - 1) / 4`, where
-`q₀ = (1 + 4 τ 0)^(1/4)` and `N₀ = (1 + 4 τ 0)^(-3/4)`. -/
+/-- *Extinction-time bound.* Under the hypotheses of finite-event propagation, suppose the total
+weighted event error is at most {lean}`E`. Then every time {lean}`t` of the final epoch at which the
+width is still nonnegative satisfies $`t \le ((q_0 + (N_0 W(\tau 0) + E) / (2\pi))^4 - 1) / 4`,
+where $`q_0 = (1 + 4 \tau 0)^{1/4}` and $`N_0 = (1 + 4 \tau 0)^{-3/4}`. -/
 theorem ricciWidth_time_le_of_forward_le_of_jump_le {W : ℝ → ℝ} {τ e : ℕ → ℝ} {n : ℕ}
     {E : ℝ} (hτ₀ : 0 ≤ τ 0) (hτ : ∀ k < n, τ k < τ (k + 1))
     (hW : ∀ k ≤ n, ContinuousOn W (Ico (τ k) (τ (k + 1))))

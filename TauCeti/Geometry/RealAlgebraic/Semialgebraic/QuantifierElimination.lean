@@ -6,55 +6,62 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.RealAlgebraic.Semialgebraic.Formula
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quantifier elimination from projection closure
 
-Let `R` be a commutative ring with a compatible linear order, regarded as a structure in the
-first-order language of ordered rings `Language.ring.sum Language.order`. Suppose that semialgebraic
-sets are closed under projection: for every semialgebraic `s ⊆ R ^ (n + 1)`, the image
-`Fin.tail '' s ⊆ R ^ n` forgetting coordinate `0` is semialgebraic
-(`TauCeti.HasSemialgebraicProjections R`). For `ℝ` this is the Tarski–Seidenberg theorem, an
-instance proved in `TauCeti.Geometry.RealAlgebraic.CAD.Existence`, so every result below holds
-over `ℝ` unconditionally. This file shows that projection closure gives quantifier elimination in
-the language of ordered rings, with parameters from `R`.
+Let $`R` be a commutative ring with a compatible linear order, regarded as a structure in the
+first-order language of ordered rings
+{forward_lean (ns := FirstOrder.Language.Formula)}`Language.ring.sum Language.order`. Suppose that
+semialgebraic sets are closed under projection: for every semialgebraic $`s \subseteq R^{n + 1}`,
+the image {name}`Fin.tail` of $`s`, a subset of $`R^n`, forgetting coordinate $`0` is semialgebraic
+({name}`TauCeti.HasSemialgebraicProjections` for $`R`). For $`\mathbb{R}` this is the
+Tarski–Seidenberg theorem, an instance proved in
+{module -checked}`TauCeti.Geometry.RealAlgebraic.CAD.Existence`, so every result below holds over
+$`\mathbb{R}` unconditionally. This file shows that projection closure gives quantifier elimination
+in the language of ordered rings, with parameters from $`R`.
 
 The argument is by induction on formulas. Atomic formulas define semialgebraic sets, and so do
 implications of semialgebraic conditions. An existential quantifier over the last bound variable
 is a projection of a semialgebraic set; a universal quantifier is the complement of the existential
-quantifier of the complement. The projection hypothesis concerns `R ^ (n + 1)` only, but formulas
-may have infinitely many free variables (the parameters are free variables indexed by `R`). Since
+quantifier of the complement. The projection hypothesis concerns $`R^{n + 1}` only, but formulas
+may have infinitely many free variables (the parameters are free variables indexed by $`R`). Since
 membership in a semialgebraic set depends on only finitely many coordinates
-(`TauCeti.IsSemialgebraic.exists_finset_mem_iff_of_eqOn`), projections in arbitrary dimension
+({name}`TauCeti.IsSemialgebraic.exists_finset_mem_iff_of_eqOn`), projections in arbitrary dimension
 reduce to the finite-dimensional case.
 
 ## Main results
 
-All results but the last assume projection closure, `[TauCeti.HasSemialgebraicProjections R]`.
+All results but the last assume projection closure, {name}`TauCeti.HasSemialgebraicProjections` for
+$`R`.
 
-* `TauCeti.IsSemialgebraic.image_comp_some`: semialgebraic subsets of `Option σ → R` have
-  semialgebraic projections to `σ → R`, for every index type `σ`.
-* `FirstOrder.Language.BoundedFormula.isSemialgebraic_setOf_realize`,
-  `FirstOrder.Language.Formula.isSemialgebraic_setOf_realize`: every formula of ordered rings
-  defines a semialgebraic set, and so does every formula whose free variables `Sum.inl a` are
-  assigned parameters from `R`
-  (`FirstOrder.Language.Formula.isSemialgebraic_setOf_realize_sumElim`).
-* `Set.Definable.isSemialgebraic`: every set definable with parameters is semialgebraic, and so
-  `TauCeti.isSemialgebraic_iff_definable` identifies the semialgebraic sets with the sets
-  definable with parameters from `R`.
-* `TauCeti.exists_isQF_realize_iff`: **quantifier elimination**. Every formula of ordered rings
-  with parameters from `R` is equivalent, under every assignment of its free variables, to a
+* {forward}`TauCeti.IsSemialgebraic.image_comp_some`: semialgebraic subsets of
+  {forward_lean}`Option σ → R` have semialgebraic projections to $`\sigma \to R`, for every index
+  type $`\sigma`.
+* {forward}`FirstOrder.Language.BoundedFormula.isSemialgebraic_setOf_realize`,
+  {forward}`FirstOrder.Language.Formula.isSemialgebraic_setOf_realize`: every formula of ordered
+  rings defines a semialgebraic set, and so does every formula whose free variables
+  {forward_lean}`Sum.inl a` are assigned parameters from $`R`
+  ({forward}`FirstOrder.Language.Formula.isSemialgebraic_setOf_realize_sumElim`).
+* {forward}`Set.Definable.isSemialgebraic`: every set definable with parameters is semialgebraic,
+  and so {forward}`TauCeti.isSemialgebraic_iff_definable` identifies the semialgebraic sets with the
+  sets definable with parameters from $`R`.
+* {forward}`TauCeti.exists_isQF_realize_iff`: *quantifier elimination*. Every formula of ordered
+  rings with parameters from $`R` is equivalent, under every assignment of its free variables, to a
   quantifier-free formula with parameters.
-* `TauCeti.hasSemialgebraicProjections_iff_forall_definable_isSemialgebraic`: conversely, if every
-  definable subset of `R ^ n` is semialgebraic then semialgebraic sets are closed under projection.
-  So the projection hypothesis is exactly what quantifier elimination needs.
+* {forward}`TauCeti.hasSemialgebraicProjections_iff_forall_definable_isSemialgebraic`: conversely,
+  if every definable subset of $`R^n` is semialgebraic then semialgebraic sets are closed under
+  projection. So the projection hypothesis is exactly what quantifier elimination needs.
 
 ## References
 
 * S. Basu, R. Pollack, and M.-F. Roy,
   [Algorithms in Real Algebraic Geometry](https://doi.org/10.1007/3-540-33099-2),
   second edition, Sections 2.3 and 2.4: Tarski–Seidenberg and quantifier elimination.
-* D. Marker, *Model Theory: An Introduction*, Graduate Texts in Mathematics 217, Springer (2002),
+* D. Marker, _Model Theory: An Introduction_, Graduate Texts in Mathematics 217, Springer (2002),
   Section 3.3.
 -/
 
@@ -68,9 +75,9 @@ variable {R : Type*} [CommRing R] [LinearOrder R] [HasSemialgebraicProjections R
 
 namespace TauCeti
 
-/-- **Projection in arbitrary dimension.** If semialgebraic subsets of `R ^ (n + 1)` have
-semialgebraic projections to `R ^ n`, then for every index type `σ` the projection of a
-semialgebraic subset of `Option σ → R`, forgetting the coordinate `none`, is semialgebraic. -/
+/-- *Projection in arbitrary dimension.* If semialgebraic subsets of $`R^{n + 1}` have semialgebraic
+projections to $`R^n`, then for every index type {lean}`σ` the projection of a semialgebraic subset
+of {lean}`Option σ → R`, forgetting the coordinate {name}`none`, is semialgebraic. -/
 theorem IsSemialgebraic.image_comp_some
     {σ : Type*} {s : Set (Option σ → R)} (hs : IsSemialgebraic s) :
     IsSemialgebraic ((fun x : Option σ → R => x ∘ some) '' s) := by
@@ -106,7 +113,7 @@ theorem IsSemialgebraic.image_comp_some
 
 end TauCeti
 
-/-- The existential quantifier over the last of `n + 1` bound variables preserves
+/-- The existential quantifier over the last of $`n + 1` bound variables preserves
 semialgebraicity, given projection closure. -/
 private theorem TauCeti.IsSemialgebraic.setOf_exists_sumElim_snoc
     {α : Type*} {n : ℕ} {S : Set (α ⊕ Fin (n + 1) → R)} (hS : IsSemialgebraic S) :
@@ -135,8 +142,8 @@ variable {R : Type*} [CommRing R] [Ring.CompatibleRing R] [Language.order.Struct
 
 namespace FirstOrder.Language.BoundedFormula
 
-/-- Given projection closure, a formula of ordered rings with free variables `α` and `n` bound
-variables defines a semialgebraic subset of `α ⊕ Fin n → R`. -/
+/-- Given projection closure, a formula of ordered rings with free variables {lean}`α` and {lean}`n`
+bound variables defines a semialgebraic subset of {lean}`α ⊕ Fin n → R`. -/
 theorem isSemialgebraic_setOf_realize
     {α : Type*} {n : ℕ} (φ : (Language.ring.sum Language.order).BoundedFormula α n) :
     IsSemialgebraic {x : α ⊕ Fin n → R | φ.Realize (x ∘ Sum.inl) (x ∘ Sum.inr)} := by
@@ -154,8 +161,8 @@ theorem isSemialgebraic_setOf_realize
 
 end FirstOrder.Language.BoundedFormula
 
-/-- Given projection closure, a formula of ordered rings with free variables `α` defines a
-semialgebraic subset of `α → R`. -/
+/-- Given projection closure, a formula of ordered rings with free variables {lean}`α` defines a
+semialgebraic subset of $`\alpha \to R`. -/
 theorem FirstOrder.Language.Formula.isSemialgebraic_setOf_realize
     {α : Type*} (φ : (Language.ring.sum Language.order).Formula α) :
     IsSemialgebraic {v : α → R | φ.Realize v} := by
@@ -166,8 +173,9 @@ theorem FirstOrder.Language.Formula.isSemialgebraic_setOf_realize
     Sum.elim_comp_inl, Function.comp_id]
   exact iff_of_eq (congrArg _ (Subsingleton.elim _ _))
 
-/-- Given projection closure, a formula of ordered rings with free variables `A ⊕ σ` defines a
-semialgebraic subset of `σ → R` once the variables `Sum.inl a` are assigned parameters `f a`. -/
+/-- Given projection closure, a formula of ordered rings with free variables $`A \oplus \sigma`
+defines a semialgebraic subset of $`\sigma \to R` once the variables {forward_lean}`Sum.inl a` are
+assigned parameters $`f(a)`. -/
 theorem FirstOrder.Language.Formula.isSemialgebraic_setOf_realize_sumElim
     {A σ : Type*} (φ : (Language.ring.sum Language.order).Formula (A ⊕ σ)) (f : A → R) :
     IsSemialgebraic {v : σ → R | φ.Realize (Sum.elim f v)} := by
@@ -179,8 +187,8 @@ theorem FirstOrder.Language.Formula.isSemialgebraic_setOf_realize_sumElim
     ext v (a | i) <;> simp
   rwa [hf] at h
 
-/-- Given projection closure, a subset of `σ → R` definable with parameters from a set `A ⊆ R` in
-the language of ordered rings is semialgebraic. -/
+/-- Given projection closure, a subset of $`\sigma \to R` definable with parameters from a set
+$`A \subseteq R` in the language of ordered rings is semialgebraic. -/
 theorem Set.Definable.isSemialgebraic
     {σ : Type*} {A : Set R} {s : Set (σ → R)}
     (hs : A.Definable (Language.ring.sum Language.order) s) : IsSemialgebraic s := by
@@ -189,15 +197,15 @@ theorem Set.Definable.isSemialgebraic
 
 namespace TauCeti
 
-/-- Given projection closure, a subset of `σ → R` is semialgebraic if and only if it is definable
-in the language of ordered rings with parameters from `R`. -/
+/-- Given projection closure, a subset of $`\sigma \to R` is semialgebraic if and only if it is
+definable in the language of ordered rings with parameters from {lean}`R`. -/
 theorem isSemialgebraic_iff_definable {σ : Type*} {s : Set (σ → R)} :
     IsSemialgebraic s ↔ (Set.univ : Set R).Definable (Language.ring.sum Language.order) s :=
   ⟨IsSemialgebraic.definable, Set.Definable.isSemialgebraic⟩
 
-/-- **Quantifier elimination**, given projection closure. Every formula of ordered rings whose
-free variables `Sum.inl r` are assigned the parameters `r ∈ R` is equivalent, for every
-assignment `v` of the remaining free variables, to a quantifier-free formula with parameters. -/
+/-- *Quantifier elimination*, given projection closure. Every formula of ordered rings whose free
+variables {forward_lean}`Sum.inl r` are assigned the parameters $`r \in R` is equivalent, for every
+assignment $`v` of the remaining free variables, to a quantifier-free formula with parameters. -/
 theorem exists_isQF_realize_iff {σ : Type*}
     (φ : (Language.ring.sum Language.order).Formula (R ⊕ σ)) :
     ∃ ψ : (Language.ring.sum Language.order).Formula (R ⊕ σ), ψ.IsQF ∧
@@ -207,9 +215,9 @@ theorem exists_isQF_realize_iff {σ : Type*}
   exact ⟨ψ, hψ, fun v => Set.ext_iff.1 hs v⟩
 
 omit [HasSemialgebraicProjections R] in
-/-- **Projection closure is equivalent to quantifier elimination.** Semialgebraic subsets of
-`R ^ (n + 1)` have semialgebraic projections to `R ^ n`, for every `n`, if and only if every
-subset of every `R ^ n` definable with parameters in the language of ordered rings is
+/-- *Projection closure is equivalent to quantifier elimination.* Semialgebraic subsets of
+$`R^{n + 1}` have semialgebraic projections to $`R^n`, for every $`n`, if and only if every
+subset of every $`R^n` definable with parameters in the language of ordered rings is
 semialgebraic. -/
 theorem hasSemialgebraicProjections_iff_forall_definable_isSemialgebraic :
     HasSemialgebraicProjections R ↔ ∀ (n : ℕ) (s : Set (Fin n → R)),

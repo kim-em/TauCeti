@@ -10,22 +10,24 @@ import TauCeti.Analysis.Calculus.FDeriv.Norm
 import TauCeti.Analysis.InnerProductSpace.Symmetric.Projection
 public import TauCeti.Analysis.Distribution.TestFunction.Divergence
 
+set_option doc.verso true
+
 /-!
 # Radial first variation on Euclidean varifolds
 
-For a scalar test profile `φ`, the tangential divergence of `x ↦ φ(x) (x - a)` is
-`k φ(x) + Dφ(x)[P(x - a)]`, with `P` the projection onto the tangent `k`-plane. Integrating gives
-an identity for the first variation in terms of the weight and the projected radial derivative.
-For a profile of the squared radius, the derivative term is twice the scalar derivative times the
-squared length of the projected position. This is the radial test used in Euclidean mass-ratio
-monotonicity.
+For a scalar test profile $`\varphi`, the tangential divergence of $`x \mapsto \varphi(x) (x - a)`
+is $`k \varphi(x) + D\varphi(x)[P(x - a)]`, with $`P` the projection onto the tangent $`k`-plane.
+Integrating gives an identity for the first variation in terms of the weight and the projected
+radial derivative. For a profile of the squared radius, the derivative term is twice the scalar
+derivative times the squared length of the projected position. This is the radial test used in
+Euclidean mass-ratio monotonicity.
 
 ## References
 
-* L. Simon, *Lectures on Geometric Measure Theory*, §40.
-* Adapted from Riccardo Brasca's `FirstVariationRadial.lean`,
-  `FirstVariationRadialStationary.lean`, and `Monotonicity/SquaredProfile.lean`
-  in ColdingMinicozziTheory at commit `8e1333be2e7d`.
+* L. Simon, _Lectures on Geometric Measure Theory_, §40.
+* Adapted from Riccardo Brasca's FirstVariationRadial.lean,
+  FirstVariationRadialStationary.lean, and Monotonicity/SquaredProfile.lean
+  in ColdingMinicozziTheory at commit 8e1333be2e7d.
   https://github.com/riccardobrasca/ColdingMinicozziTheory/commit/8e1333be2e7d
 -/
 
@@ -41,7 +43,7 @@ namespace Euclidean
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {k : ℕ} {W : Opens E}
 
-/-- The tangential divergence of the radial field `y ↦ φ(y) (y - a)`. -/
+/-- The tangential divergence of the radial field $`y \mapsto \varphi(y) (y - a)`. -/
 theorem tangentialDivergence_smul_sub {φ : E → ℝ} {x : E} (hφ : DifferentiableAt ℝ φ x)
     (a : E) (P : grassmannian ℝ E k) :
     tangentialDivergence (fun y ↦ φ y • (y - a)) x P =
@@ -51,7 +53,7 @@ theorem tangentialDivergence_smul_sub {φ : E → ℝ} {x : E} (hφ : Differenti
   simp [tangentialDivergence_def, fderiv_sub_const, grassmannian.trace_eq P.property, mul_comm]
 
 /-- For a function of squared distance, the tangential divergence involves the squared length of
-`P (x - a)`. Squared distance is differentiable at the center as well. -/
+$`P(x - a)`. Squared distance is differentiable at the center as well. -/
 theorem tangentialDivergence_comp_norm_sub_sq_smul_sub (a x : E) (P : grassmannian ℝ E k)
     {c : ℝ → ℝ}
     (hc : DifferentiableAt ℝ c (‖x - a‖ ^ 2)) :

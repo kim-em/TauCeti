@@ -9,19 +9,23 @@ public import TauCeti.Geometry.RicciFlow.DeTurck.Principal
 import TauCeti.Analysis.Calculus.FDeriv.Matrix
 import TauCeti.Analysis.Calculus.FDeriv.Inv
 import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivatives of the coordinate Ricci–DeTurck coefficients
 
-`Module.Basis.modelDeTurckVector` is the model-space contraction of the difference
-between the two Christoffel maps with the inverse of the current metric.
-At a point where both metric fields are differentiable and have symmetric values, its value is
-`deTurckVectorOfJet` of the coordinate metric jets. If both fields are also `C²` there and their
-values are nondegenerate, its first derivative is `deTurckVectorDerivOfJet` of those jets.
+{forward}`Module.Basis.modelDeTurckVector` is the model-space contraction of the difference between
+the two Christoffel maps with the inverse of the current metric. At a point where both metric fields
+are differentiable and have symmetric values, its value is
+{name}`TauCeti.RicciDeTurck.deTurckVectorOfJet` of the coordinate metric jets. If both fields are
+also $`C^2` there and their values are nondegenerate, its first derivative is
+{name}`TauCeti.RicciDeTurck.deTurckVectorDerivOfJet` of those jets.
 
 ## References
 
-* Peter Topping, *Lectures on the Ricci Flow*, §5.2.
+* Peter Topping, _Lectures on the Ricci Flow_, §5.2.
 * [LeanEval submissions](https://github.com/frenzymath/lean-eval-submissions).
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture).
 -/
@@ -77,9 +81,9 @@ theorem modelDeTurckVector_eq_deTurckVectorOfJet
     coordinateMetricJet_value, coordinateMetricJet_first, ← LinearMap.toMatrix₂Aux_eq,
     LinearMap.toMatrix₂Aux_apply, ContinuousLinearMap.toBilinForm_apply]
 
-/-- For two bilinear-form fields that are `C²` at `x` and symmetric and nondegenerate at `x`,
-the derivative of `modelDeTurckVector` in the direction `b a`, in coordinate `k`, equals
-`deTurckVectorDerivOfJet` of their coordinate two-jets. -/
+/-- For two bilinear-form fields that are $`C^2` at {lean}`x` and symmetric and nondegenerate at
+{lean}`x`, the derivative of {name}`modelDeTurckVector` in the direction {lean}`b a`, in coordinate
+{lean}`k`, equals {name}`deTurckVectorDerivOfJet` of their coordinate two-jets. -/
 theorem fderiv_modelDeTurckVector_apply (hg : ContDiffAt ℝ 2 g x) (hbar : ContDiffAt ℝ 2 gbar x)
     (hs : LinearMap.IsSymm (g x).toBilinForm)
     (hbars : LinearMap.IsSymm (gbar x).toBilinForm)

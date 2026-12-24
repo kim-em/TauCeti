@@ -7,20 +7,22 @@ module
 
 public import TauCeti.Geometry.RicciFlow.Scalar.QuadraticScalarCurvatureDecay
 
+set_option doc.verso true
+
 /-!
 # Curvature and volume at zero asymptotic scalar curvature ratio
 
 As the positive parabolic rescaling factors tend to zero, the full curvature norm
-tends uniformly to zero at finite rescaled terminal distance at least `b > 0`.
+tends uniformly to zero at finite rescaled terminal distance at least $`b > 0`.
 This uses zero terminal asymptotic scalar curvature ratio and domination of the
 past curvature norm by terminal scalar curvature.
 
-At centers whose finite terminal distance is at least `b + ρ`, the curvature
-estimate holds on the ball of radius `ρ`. All-scale noncollapse then gives a
-uniform lower volume bound on the ball of radius `0 < r ≤ ρ`. These are inputs
+At centers whose finite terminal distance is at least $`b + \rho`, the curvature
+estimate holds on the ball of radius $`\rho`. All-scale noncollapse then gives a
+uniform lower volume bound on the ball of radius $`0 < r \le \rho`. These are inputs
 for uniform normal charts in the exterior blow-down.
 
-* B. Kleiner and J. Lott, *Notes on Perelman's papers*, Theorem 41.2, Case 2.
+* B. Kleiner and J. Lott, _Notes on Perelman's papers_, Theorem 41.2, Case 2.
 * [LeanEval submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture)
 -/
@@ -40,7 +42,7 @@ variable {E H M ι : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 /-- As positive rescaling factors tend to zero, zero terminal asymptotic scalar curvature ratio
 gives uniform decay of the full curvature norm at finite rescaled terminal distance at least
-`b > 0`. The norm bound by the terminal scalar curvature supplies control over the past. -/
+$`b > 0`. The norm bound by the terminal scalar curvature supplies control over the past. -/
 theorem
     eventually_riemannCurvatureNorm_parabolicRescale_lt_of_zero_asymptotic_scalar_curvature_ratio
     {L : Filter ι} {Q : ι → ℝ} (hQ : ∀ i, 0 < Q i) (hQzero : Tendsto Q L (𝓝 0))
@@ -64,9 +66,9 @@ theorem
 
 variable [T3Space M] [LindelofSpace M]
 
-/-- For centers at finite terminal distance at least `b + ρ`, curvature is eventually small
-on the ball of radius `ρ` throughout the rescaled past. The ball of radius `r ≤ ρ` has a lower
-volume bound with the original all-scale noncollapse constant. These estimates supply the
+/-- For centers at finite terminal distance at least $`b + \rho`, curvature is eventually small on
+the ball of radius {lean}`ρ` throughout the rescaled past. The ball of radius $`r \le \rho` has a
+lower volume bound with the original all-scale noncollapse constant. These estimates supply the
 curvature and volume inputs for uniform normal charts in the exterior blow-down. -/
 theorem eventually_exterior_curvature_and_volume_bounds_of_zero_asymptotic_scalar_curvature_ratio
     {L : Filter ι} {Q : ι → ℝ} (hQ : ∀ i, 0 < Q i) (hQzero : Tendsto Q L (𝓝 0))

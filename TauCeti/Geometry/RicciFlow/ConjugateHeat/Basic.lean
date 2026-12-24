@@ -13,16 +13,18 @@ import TauCeti.Geometry.Manifold.ContMDiff.Prod
 import TauCeti.Analysis.Calculus.FDeriv.Prod
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 
+set_option doc.verso true
+
 /-!
 # Integration of the conjugate heat equation along Ricci flow
 
-On a manifold without boundary, a test function with common compact spatial support
-has an evolving-volume pairing derivative that moves the Laplacian to the test
-function and retains the conjugate-heat residual. For a solution of
-`∂ₜu = -Δu + Scal u`, the pairing against `v` has derivative `∫ (∂ₜv - Δv) u dV`.
-On a compact manifold this gives conservation of total mass and constant pairing with
-a forward heat solution. Pairing with a forward heat subsolution is nonincreasing
-when the conjugate-heat density is nonnegative.
+On a manifold without boundary, a test function with common compact spatial support has an
+evolving-volume pairing derivative that moves the Laplacian to the test function and retains the
+conjugate-heat residual. For a solution of $`\partial_t u = -\Delta u + \operatorname{Scal} u`, the
+pairing against $`v` has derivative $`\int (\partial_t v - \Delta v)\, u \, dV`. On a compact
+manifold this gives conservation of total mass and constant pairing with a forward heat solution.
+Pairing with a forward heat subsolution is nonincreasing when the conjugate-heat density is
+nonnegative.
 
 All integrals use the native Riemannian volume at the corresponding time.
 Only the monotonicity statement requires a nonnegative density. Time-set conclusions assume
@@ -31,7 +33,7 @@ No orientation is needed.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Chapters 6–7.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Chapters 6–7.
 
 Formalization references: https://github.com/frenzymath/lean-eval-submissions and
 https://github.com/frenzymath/PoincareConjecture.
@@ -168,10 +170,10 @@ theorem hasDerivAt_integral_mul_riemannianVolume_of_ricciFlow_of_common_compact_
   rw [hpair] at h
   exact h
 
-/-- **Duality for the heat and conjugate-heat operators.** Pairing a conjugate-heat
-solution `u` with a test function `v` moves the spatial Laplacian onto `v`:
-`d/dt ∫ v u dV = ∫ (∂ₜv - Δv) u dV`. The test has common compact spatial support near the base
-time. -/
+/-- *Duality for the heat and conjugate-heat operators.* Pairing a conjugate-heat solution {lean}`u`
+with a test function {lean}`v` moves the spatial Laplacian onto {lean}`v`:
+$`\frac{d}{dt} \int v\, u \, dV = \int (\partial_t v - \Delta v)\, u \, dV`. The test has common
+compact spatial support near the base time. -/
 theorem hasDerivAt_integral_mul_riemannianVolume_of_conjugateHeat_of_common_compact_support
     {K : Set M} {v : ℝ → M → ℝ} (hK : IsCompact K)
     (hzero : ∀ᶠ t in 𝓝 t₀, ∀ x ∉ K, v t x = 0)
@@ -212,7 +214,7 @@ variable [CompactSpace M]
 
 /-- On a compact manifold, the pairing derivative along Ricci flow is the forward heat
 pairing plus the test function paired with the conjugate-heat residual.
-Only the base-time slices need be `C²`. -/
+Only the base-time slices need be $`C^2`. -/
 theorem hasDerivAt_integral_mul_riemannianVolume_of_ricciFlow [I.Boundaryless]
     {v : ℝ → M → ℝ}
     (hg : ∀ x : M, ContMDiffAt (𝓘(ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) 1
@@ -236,10 +238,10 @@ theorem hasDerivAt_integral_mul_riemannianVolume_of_ricciFlow [I.Boundaryless]
     isCompact_univ (Eventually.of_forall fun _ _ hx ↦ (hx trivial).elim)
     (fun x _ ↦ hg x) (fun x _ ↦ hflow.hasDerivAt x) (fun x _ ↦ hu x) (fun x _ ↦ hv x) hu₂ hv₂
 
-/-- **Duality for the heat and conjugate-heat operators.** Pairing a conjugate-heat
-solution `u` with a test function `v` moves the spatial Laplacian onto `v`:
-`d/dt ∫ v u dV = ∫ (∂ₜv - Δv) u dV`. The manifold is compact and only the base-time
-slices need be `C²`. -/
+/-- *Duality for the heat and conjugate-heat operators.* Pairing a conjugate-heat solution {lean}`u`
+with a test function {lean}`v` moves the spatial Laplacian onto {lean}`v`:
+$`\frac{d}{dt} \int v\, u \, dV = \int (\partial_t v - \Delta v)\, u \, dV`. The manifold is compact
+and only the base-time slices need be $`C^2`. -/
 theorem hasDerivAt_integral_mul_riemannianVolume_of_conjugateHeat [I.Boundaryless]
     {v : ℝ → M → ℝ}
     (hg : ∀ x : M, ContMDiffAt (𝓘(ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) 1

@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.Harnack.Curvature
 public import TauCeti.Geometry.RicciFlow.Noncollapsing.Basic
 
+set_option doc.verso true
+
 /-!
 # Volume bounds of earlier balls
 
@@ -19,7 +21,7 @@ admissible radius. The manifolds and centers may vary in the family.
 
 ## References
 
-* B. Kleiner and J. Lott, *Notes on Perelman's papers*, Section 41.
+* B. Kleiner and J. Lott, _Notes on Perelman's papers_, Section 41.
 * [Lean evaluation submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [Poincaré Conjecture](https://github.com/frenzymath/PoincareConjecture)
 -/

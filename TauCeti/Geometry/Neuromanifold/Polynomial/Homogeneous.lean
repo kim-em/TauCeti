@@ -7,34 +7,45 @@ module
 
 public import TauCeti.Geometry.Neuromanifold.Polynomial.Constructors
 public import TauCeti.Geometry.Neuromanifold.Polynomial.Presentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homogeneous coefficient presentations of polynomial models
 
-A jointly polynomial tuple `P : J → MvPolynomial (W ⊕ X) K` is homogeneous of degree `d` in its
-inputs when every collected input polynomial `inputPolynomial P j` is homogeneous of degree `d`,
-in Mathlib's sense `MvPolynomial.IsHomogeneous`, with coefficients polynomial in the parameters.
-Specializing the parameters keeps this homogeneity, so the coefficient presentation of such a
-model takes values in a product of homogeneous submodules:
+A jointly polynomial tuple $`P : J \to \operatorname{MvPolynomial}(W \oplus X, K)` is homogeneous of
+degree $`d` in its inputs when every collected input polynomial
+$`\operatorname{inputPolynomial}(P, j)` is homogeneous of degree $`d`, in Mathlib's sense
+{name}`MvPolynomial.IsHomogeneous`, with coefficients polynomial in the parameters. Specializing the
+parameters keeps this homogeneity, so the coefficient presentation of such a model takes values in a
+product of homogeneous submodules:
 
-* `polynomialHomogeneousCoefficientMap P hP` is this coefficient map, and
-  `MvPolynomial.tupleEvaluation` recovers the realization map from it. Over an infinite
-  integral domain the evaluation is faithful, so coefficients and functions give the same fibres.
-* `polynomialHomogeneousCoefficientCoordinates P hP` gives finite coordinates in the monomial
-  basis `homogeneousMonomialBasis d`, indexed by an output and an input exponent of degree exactly
-  `d`; each is polynomial in the parameters.
-* The homogeneous presentation includes into the bounded-degree one with bound `d`:
-  `inclusion_comp_polynomialHomogeneousCoefficientMap` compares the coefficient maps and
-  `boundedCoefficientPadding_polynomialCoefficientCoordinates_of_isHomogeneous` shows that the
-  zero-padded bounded-degree coordinates are the homogeneous coordinates extended by zero.
+* {forward (full := TauCeti.Neuromanifold.polynomialHomogeneousCoefficientMap)}`polynomialHomogeneousCoefficientMap`
+  applied to $`P` and $`hP` is this coefficient map, and {name}`MvPolynomial.tupleEvaluation`
+  recovers the realization map from it. Over an infinite integral domain the evaluation is faithful,
+  so coefficients and functions give the same fibres.
+* {forward (full := TauCeti.Neuromanifold.polynomialHomogeneousCoefficientCoordinates)}`polynomialHomogeneousCoefficientCoordinates`
+  applied to $`P` and $`hP` gives finite coordinates in the monomial basis
+  $`\operatorname{homogeneousMonomialBasis}(d)`, indexed by an output and an input exponent of
+  degree exactly $`d`; each is polynomial in the parameters.
+* The homogeneous presentation includes into the bounded-degree one with bound $`d`:
+  {forward (full := TauCeti.Neuromanifold.inclusion_comp_polynomialHomogeneousCoefficientMap)}`inclusion_comp_polynomialHomogeneousCoefficientMap`
+  compares the coefficient maps and
+  {forward (full := TauCeti.Neuromanifold.boundedCoefficientPadding_polynomialCoefficientCoordinates_of_isHomogeneous)}`boundedCoefficientPadding_polynomialCoefficientCoordinates_of_isHomogeneous`
+  shows that the zero-padded bounded-degree coordinates are the homogeneous coordinates extended by
+  zero.
 
 Input homogeneity is preserved by the polynomial constructors used to build bias-free networks,
-using the computations of their collected input polynomials in `Polynomial/Constructors.lean`.
-Substituting polynomials for the parameters keeps the input degree
-(`isHomogeneous_inputPolynomial_polynomialReparametrize`), and substituting a model homogeneous of
-degree `a` into one homogeneous of degree `b` gives degree `a * b`
-(`isHomogeneous_inputPolynomial_polynomialCompose`). The linear layer has degree one and the
-monomial activation `t ↦ t ^ r` has degree `r`. Zero outputs are homogeneous of every degree.
+using the computations of their collected input polynomials in
+{module}`TauCeti.Geometry.Neuromanifold.Polynomial.Constructors`. Substituting polynomials for the
+parameters keeps the input degree
+({forward (full := TauCeti.Neuromanifold.isHomogeneous_inputPolynomial_polynomialReparametrize)}`isHomogeneous_inputPolynomial_polynomialReparametrize`),
+and substituting a model homogeneous of degree $`a` into one homogeneous of degree $`b` gives degree
+$`a \cdot b`
+({forward (full := TauCeti.Neuromanifold.isHomogeneous_inputPolynomial_polynomialCompose)}`isHomogeneous_inputPolynomial_polynomialCompose`).
+The linear layer has degree one and the monomial activation $`t \mapsto t^r` has degree $`r`. Zero
+outputs are homogeneous of every degree.
 
 Homogeneous polynomial networks and their coefficient spaces follow
 Finkel–Rodriguez–Wu–Yahl, *Activation degree thresholds and expressiveness of polynomial neural
@@ -55,14 +66,14 @@ section Presentation
 
 variable {X : Type*} {d : ℕ}
 
-/-- If every collected input polynomial is homogeneous of degree `d`, the uniform input-degree
-bound is at most `d`. -/
+/-- If every collected input polynomial is homogeneous of degree {lean}`d`, the uniform input-degree
+bound is at most {lean}`d`. -/
 theorem polynomialInputDegree_le_of_isHomogeneous [Fintype J] {P : J → MvPolynomial (W ⊕ X) K}
     (hP : ∀ j, (inputPolynomial P j).IsHomogeneous d) : polynomialInputDegree P ≤ d :=
   (polynomialInputDegree_le_iff _).2 fun j => (hP j).totalDegree_le
 
 /-- The coefficient presentation of a model whose input polynomials are homogeneous of degree
-`d`, with values in a product of homogeneous submodules. -/
+{lean}`d`, with values in a product of homogeneous submodules. -/
 def polynomialHomogeneousCoefficientMap (P : J → MvPolynomial (W ⊕ X) K)
     (hP : ∀ j, (inputPolynomial P j).IsHomogeneous d) (w : W → K) :
     J → homogeneousSubmodule X K d :=
@@ -83,8 +94,8 @@ theorem tupleEvaluation_comp_polynomialHomogeneousCoefficientMap
   simp [eval_map]
 
 /-- The homogeneous coefficient presentation includes into the bounded-degree presentation
-with degree bound `d`: including the homogeneous coefficients gives the bounded coefficients,
-included from the uniform input-degree bound into the bound `d`. -/
+with degree bound {lean}`d`: including the homogeneous coefficients gives the bounded coefficients,
+included from the uniform input-degree bound into the bound {lean}`d`. -/
 theorem inclusion_comp_polynomialHomogeneousCoefficientMap [Fintype J]
     (P : J → MvPolynomial (W ⊕ X) K) (hP : ∀ j, (inputPolynomial P j).IsHomogeneous d) (w : W → K) :
     Submodule.inclusion (homogeneousSubmodule_le_restrictTotalDegree X K le_rfl) ∘
@@ -111,7 +122,7 @@ section Coordinates
 variable [Finite X]
 
 /-- The homogeneous coefficient presentation in finite coordinates, indexed by an output and an
-input exponent of degree `d`. -/
+input exponent of degree {lean}`d`. -/
 def polynomialHomogeneousCoefficientCoordinates (P : J → MvPolynomial (W ⊕ X) K)
     (hP : ∀ j, (inputPolynomial P j).IsHomogeneous d) (w : W → K) :
     J × {s : X →₀ ℕ // s.degree = d} → K :=
@@ -126,8 +137,8 @@ polynomial in the parameters. -/
       eval w ((inputPolynomial P i.1).coeff i.2) := by
   simp [polynomialHomogeneousCoefficientCoordinates, coeff_map]
 
-/-- Zero-padding the bounded-degree coordinates up to the bound `d` gives the homogeneous
-coordinates extended by zero: every coordinate at an exponent of degree below `d` vanishes. -/
+/-- Zero-padding the bounded-degree coordinates up to the bound {lean}`d` gives the homogeneous
+coordinates extended by zero: every coordinate at an exponent of degree below {lean}`d` vanishes. -/
 theorem boundedCoefficientPadding_polynomialCoefficientCoordinates_of_isHomogeneous [Fintype J]
     (P : J → MvPolynomial (W ⊕ X) K) (hP : ∀ j, (inputPolynomial P j).IsHomogeneous d)
     (w : W → K) :
@@ -161,7 +172,7 @@ theorem polynomialHomogeneousCoefficientMap_eq_iff (P : J → MvPolynomial (W �
     (tupleEvaluation_injective _).eq_iff]
 
 /-- Over an infinite integral domain, the realization fibre of a model with homogeneous input
-polynomials over the evaluation of `q` is the homogeneous coefficient fibre over `q`. -/
+polynomials over the evaluation of {lean}`q` is the homogeneous coefficient fibre over {lean}`q`. -/
 theorem fiber_polynomialRealization_tupleEvaluation_of_isHomogeneous
     (P : J → MvPolynomial (W ⊕ X) K)
     (hP : ∀ j, (inputPolynomial P j).IsHomogeneous d) (q : J → homogeneousSubmodule X K d) :
@@ -185,9 +196,9 @@ theorem isHomogeneous_inputPolynomial_polynomialReparametrize (R : W → MvPolyn
   rw [inputPolynomial_polynomialReparametrize]
   exact (hP j).map _
 
-/-- Substituting a model whose input polynomials are homogeneous of degree `a` into one whose
-input polynomials are homogeneous of degree `b` gives input polynomials homogeneous of degree
-`a * b`. -/
+/-- Substituting a model whose input polynomials are homogeneous of degree {lean}`a` into one whose
+input polynomials are homogeneous of degree {lean}`b` gives input polynomials homogeneous of degree
+$`a \cdot b`. -/
 theorem isHomogeneous_inputPolynomial_polynomialCompose {P : J → MvPolynomial (W ⊕ I) K}
     {Q : L → MvPolynomial (V ⊕ J) K} {a b : ℕ} (hP : ∀ j, (inputPolynomial P j).IsHomogeneous a)
     (hQ : ∀ l, (inputPolynomial Q l).IsHomogeneous b) (l : L) :
@@ -205,7 +216,7 @@ theorem isHomogeneous_inputPolynomial_polynomialLinear [Fintype ι] (o : ο) :
   rw [inputPolynomial_polynomialLinear]
   exact IsHomogeneous.sum _ _ _ fun i _ => isHomogeneous_C_mul_X _ i
 
-/-- The monomial activation `t ↦ t ^ r` is homogeneous of degree `r` in its inputs. -/
+/-- The monomial activation $`t \mapsto t^r` is homogeneous of degree {lean}`r` in its inputs. -/
 theorem isHomogeneous_inputPolynomial_polynomialActivation_X_pow (r : ℕ) (i : ι) :
     IsHomogeneous
       (inputPolynomial (polynomialActivation (W := W) (Polynomial.X ^ r : Polynomial K)) i) r := by

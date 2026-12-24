@@ -11,21 +11,24 @@ public import
 import TauCeti.Analysis.Calculus.FDeriv.ContinuousLinearMap
 import Mathlib.Analysis.Calculus.ContDiff.Deriv
 
+set_option doc.verso true
+
 /-!
 # Moving-frame transport for Ricci flow
 
-On a closed time interval, a metric family with `C¹` time pairings satisfying `∂ₜ g = -2 Ric`
-admits invertible transport on every fixed tangent fibre solving `P' = Ric♯ P`. This preserves the
-evolving metric and hence transports any initial orthonormal family to orthonormal families.
-The coefficient is the actual native Ricci tensor with one index raised by the metric.
+On a closed time interval, a metric family with $`C^1` time pairings satisfying
+$`\partial_t g = -2 \operatorname{Ric}` admits invertible transport on every fixed tangent fibre
+solving $`P' = \operatorname{Ric}^\sharp P`. This preserves the evolving metric and hence transports
+any initial orthonormal family to orthonormal families. The coefficient is the actual native Ricci
+tensor with one index raised by the metric.
 
-Continuity of the coefficient in time follows from the `C¹` metric pairings and the flow
+Continuity of the coefficient in time follows from the $`C^1` metric pairings and the flow
 equation; no curvature evolution equation is assumed. The construction is fibrewise and makes
 no assertion about smooth dependence on the spatial point.
 
 ## References
 
-* B. Cook and B. Kotschwar, *The full holonomy group under the Ricci flow*, Section 2.1.
+* B. Cook and B. Kotschwar, _The full holonomy group under the Ricci flow_, Section 2.1.
 * Formalization references: https://github.com/frenzymath/lean-eval-submissions and
   https://github.com/frenzymath/PoincareConjecture.
 -/
@@ -45,7 +48,7 @@ variable {g : ℝ → ContMDiffRiemannianMetric I ∞ E (TangentSpace I : M → 
   {cov : ℝ → CovariantDerivative I E (TangentSpace I : M → Type _)}
   [∀ t, ContMDiffCovariantDerivative (cov t) ∞] {a b t₀ : ℝ}
 
-/-- For a metric family with `C¹` time pairings solving the Ricci flow equation, the raised Ricci
+/-- For a metric family with $`C^1` time pairings solving the Ricci flow equation, the raised Ricci
 tensor is continuous in time on each tangent fibre, including empty and singleton
 closed slabs. -/
 theorem continuousOn_ricciEndomorphism_of_ricciFlow
@@ -104,9 +107,9 @@ theorem continuousOn_ricciEndomorphism_of_ricciFlow
   exact ContinuousWithinAt.clm_comp (𝕜 := ℝ) (E := TangentSpace I x)
     (F := TangentSpace I x →L[ℝ] ℝ) (G := TangentSpace I x) hc (hR t ht)
 
-/-- Fibrewise moving-frame transport for the native Ricci tensor. Starting at any included
-time, it solves `P' = Ric♯ P`, is invertible, and preserves the evolving metric throughout the
-closed slab. No choice of background Riemannian norm is part of the statement. -/
+/-- Fibrewise moving-frame transport for the native Ricci tensor. Starting at any included time, it
+solves $`P' = \operatorname{Ric}^\sharp P`, is invertible, and preserves the evolving metric
+throughout the closed slab. No choice of background Riemannian norm is part of the statement. -/
 theorem exists_ricciTransport_Icc (ht₀ : t₀ ∈ Icc a b)
     (x : M) (hg : ∀ v w : TangentSpace I x, ContDiffOn ℝ 1 (fun t ↦ (g t).inner x v w) (Icc a b))
     (hflow : ∀ t ∈ Icc a b, ∀ v w : TangentSpace I x,

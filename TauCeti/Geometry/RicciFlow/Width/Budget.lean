@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.RicciFlow.Width.Comparison
 public import TauCeti.Analysis.SpecificLimits.ErrorBudget
 
+set_option doc.verso true
+
 /-!
 # Accuracy schedules and the scalar extinction contradiction
 
@@ -22,7 +24,7 @@ weighted error sums forces a negative width at some event time. This combines th
 comparison with cofinality; no geometric surgery flow, or geometric estimate of a jump in terms
 of accuracy, is assumed to have been constructed here.
 
-The scalar argument follows Morgan–Tian, *Ricci Flow and the Poincaré Conjecture* (2007),
+The scalar argument follows Morgan–Tian, _Ricci Flow and the Poincaré Conjecture_ (2007),
 Proposition 18.18 and the proof of Theorem 18.1.
 -/
 
@@ -35,7 +37,7 @@ namespace TauCeti
 
 /-- Choose accuracies meeting prescribed controls and a weighted event-error budget, without
 knowing the future nonnegative event times. Every further positive reduction remains valid.
-The error bound at index `k` is `|f k (d k)|`; the theorem does not assert a geometric jump
+The error bound at index $`k` is $`|f(k, d(k))|`; the theorem does not assert a geometric jump
 estimate. Errors may be negative, since negative jumps only improve the upper comparison. -/
 theorem exists_ricciWidth_errorBudget {f : ℕ → ℝ → ℝ} {b : ℕ → ℝ} {E : ℝ}
     (hf : ∀ n, Tendsto (f n) (𝓝[>] 0) (𝓝 0)) (hb : ∀ n, 0 < b n) (hE : 0 < E) :

@@ -9,6 +9,8 @@ public import TauCeti.Geometry.RicciFlow.Equation
 public import TauCeti.Geometry.Manifold.Riemannian.WithMetric.Distance
 import TauCeti.Geometry.Manifold.Riemannian.RicciFlow.MetricComparison
 
+set_option doc.verso true
+
 /-!
 # Local distance comparison along Ricci flow
 
@@ -17,13 +19,13 @@ in any other slice, provided short paths joining the endpoints stay in the ball.
 Nonnegative Ricci curvature gives monotonicity of distance across the time interval.
 
 An upper Ricci bound on an initial reference ball also controls evolving balls.
-If the initial closed ball of radius `R` about their center fits within the reference ball
-by the distance budget and `exp (K * (b - a)) * L ≤ R`, the closure of the union of
-the evolving open `L`-balls lies in that initial closed ball.
+If the initial closed ball of radius $`R` about their center fits within the reference ball
+by the distance budget and $`\exp (K \cdot (b - a)) \cdot L \le R`, the closure of the union of
+the evolving open $`L`-balls lies in that initial closed ball.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Lemma 3.15.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Lemma 3.15.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/

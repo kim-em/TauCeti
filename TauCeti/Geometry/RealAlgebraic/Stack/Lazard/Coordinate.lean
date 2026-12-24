@@ -8,36 +8,40 @@ module
 public import TauCeti.Geometry.RealAlgebraic.Stack.Lazard.Basic
 import TauCeti.Geometry.RealAlgebraic.Stack.Lazard.Product
 import TauCeti.Geometry.RealAlgebraic.Stack.Sign
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lazard delineation of the distinguished coordinate
 
 Every nonzero constant multiple of the last coordinate polynomial has one constant root section,
 at zero, over every nonempty base. Its Lazard evaluation in the base variables is the corresponding
-constant multiple of the univariate polynomial `X`: no base power is removed, and its root has
+constant multiple of the univariate polynomial $`X`: no base power is removed, and its root has
 multiplicity one. This supplies the exceptional coordinate factor in Lazard lifting, for which the
 usual nonzero-trailing-coefficient preparation does not apply.
 
 Such coordinate members can be adjoined to a Lazard delineation of the remaining members over a
-preconnected base, provided that for each remaining member, `0` is a root of its Lazard
-evaluations either over every base point or over none. Then either some root function vanishes
-identically, and the root list is kept, or `0` lies in one fixed sector over every base point
-(since no root function changes sign), and the zero section is inserted there. Without the
-hypothesis on the root `0`, a root function could cross zero, as for `Xₙ - X₀` over `ℝ`.
-The hypothesis holds for every member whose formal constant coefficient has constant Lazard
-valuation on the base. In particular, a Lazard delineation of `q` gives one of `X * q` when the
-constant coefficient of `q` has constant Lazard valuation.
+preconnected base, provided that for each remaining member, $`0` is a root of its Lazard evaluations
+either over every base point or over none. Then either some root function vanishes identically, and
+the root list is kept, or $`0` lies in one fixed sector over every base point (since no root
+function changes sign), and the zero section is inserted there. Without the hypothesis on the root
+$`0`, a root function could cross zero, as for $`X_n - X_0` over $`\mathbb{R}`. The hypothesis holds
+for every member whose formal constant coefficient has constant Lazard valuation on the base. In
+particular, a Lazard delineation of $`q` gives one of $`X \cdot q` when the constant coefficient of
+$`q` has constant Lazard valuation.
 
 ## Main results
 
-* `TauCeti.lazardDelineationCMulLastCoordinate`: the one-section Lazard delineation of a
+* {forward}`TauCeti.lazardDelineationCMulLastCoordinate`: the one-section Lazard delineation of a
   nonzero constant multiple of the last coordinate polynomial.
-* `TauCeti.nonempty_lazardDelineation_lastCoordinate`: the specialization to the monic coordinate.
-* `TauCeti.nonempty_lazardDelineation_of_comp`: adjoining nonzero multiples of the last
+* {forward}`TauCeti.nonempty_lazardDelineation_lastCoordinate`: the specialization to the monic
+  coordinate.
+* {forward}`TauCeti.nonempty_lazardDelineation_of_comp`: adjoining nonzero multiples of the last
   coordinate to a family with a Lazard delineation.
-* `TauCeti.LazardDelineation.isRoot_zero_of_lazardValuation_coeff_zero_eq`: constant valuation
-  of the constant coefficient decides the root `0` uniformly.
-* `TauCeti.nonempty_lazardDelineation_X_mul`: multiplying a delineated polynomial by the
+* {forward}`TauCeti.LazardDelineation.isRoot_zero_of_lazardValuation_coeff_zero_eq`: constant
+  valuation of the constant coefficient decides the root $`0` uniformly.
+* {forward}`TauCeti.nonempty_lazardDelineation_X_mul`: multiplying a delineated polynomial by the
   distinguished coordinate.
 
 ## References
@@ -60,14 +64,16 @@ private theorem optionEquivRight_C_mul_lastCoordinate (a : ℝ) :
       MvPolynomial.C (Polynomial.C a * Polynomial.X) := by
   simp
 
-/-- Over every base point, the Lazard evaluation of `a` times the last coordinate is `a * X`. -/
+/-- Over every base point, the Lazard evaluation of {lean}`a` times the last coordinate is
+$`a \cdot X`. -/
 private theorem lazardEval_C_mul_lastCoordinate (a : ℝ) (x : Fin n → ℝ) :
     (optionEquivRight ℝ (Fin n)
         (rename finSuccEquivLast (MvPolynomial.C a * X (Fin.last n)))).lazardEval
       (Polynomial.C ∘ x) = Polynomial.C a * Polynomial.X := by
   rw [optionEquivRight_C_mul_lastCoordinate, MvPolynomial.lazardEval_C]
 
-/-- For `a ≠ 0`, Lazard evaluation of `a` times the last coordinate removes no base power. -/
+/-- For $`a \ne 0`, Lazard evaluation of {lean}`a` times the last coordinate removes no base power.
+-/
 private theorem lazardExponent_C_mul_lastCoordinate {a : ℝ} (ha : a ≠ 0) (x : Fin n → ℝ) :
     (optionEquivRight ℝ (Fin n)
         (rename finSuccEquivLast (MvPolynomial.C a * X (Fin.last n)))).lazardExponent
@@ -75,8 +81,8 @@ private theorem lazardExponent_C_mul_lastCoordinate {a : ℝ} (ha : a ≠ 0) (x 
   rw [optionEquivRight_C_mul_lastCoordinate]
   exact lazardExponent_eq_zero_of_eval_ne_zero (by simp [ha])
 
-/-- For `a ≠ 0`, the Lazard evaluation of `a` times the last coordinate has the single root `0`,
-which is simple. -/
+/-- For $`a \ne 0`, the Lazard evaluation of {lean}`a` times the last coordinate has the single root
+$`0`, which is simple. -/
 private theorem rootMultiplicity_lazardEval_C_mul_lastCoordinate {a : ℝ} (ha : a ≠ 0)
     (x : Fin n → ℝ) (t : ℝ) :
     ((optionEquivRight ℝ (Fin n)
@@ -97,7 +103,7 @@ private theorem isRoot_lazardEval_C_mul_lastCoordinate {a : ℝ} (ha : a ≠ 0) 
 /-- A nonzero constant multiple of the distinguished (last) coordinate polynomial has the
 constant root section zero as its Lazard delineation over every nonempty base. No base-variable
 powers are removed, and the root has multiplicity one. This includes every associate of the
-coordinate polynomial over `ℝ`. -/
+coordinate polynomial over $`\mathbb{R}`. -/
 noncomputable def lazardDelineationCMulLastCoordinate (hS : S.Nonempty) {a : ℝ} (ha : a ≠ 0) :
     LazardDelineation (fun _ : Unit ↦ MvPolynomial.C a * X (Fin.last n)) S :=
     { nonempty := hS
@@ -148,9 +154,9 @@ section Adjoin
 
 variable {ι κ : Type*} {F : ι → MvPolynomial (Fin (n + 1)) ℝ} {f : κ → ι}
 
-/-- If the members outside the range of `f` are nonzero multiples of the last coordinate, every
-member of `F` has the same removed base exponents over all points of the base of a Lazard
-delineation of `F ∘ f`. -/
+/-- If the members outside the range of {lean}`f` are nonzero multiples of the last coordinate,
+every member of {lean}`F` has the same removed base exponents over all points of the base of a
+Lazard delineation of $`F \circ f`. -/
 private theorem lazardExponent_eq_of_comp (D : LazardDelineation (F ∘ f) S)
     (hcoord : ∀ k, k ∉ range f → ∃ a ≠ 0, F k = MvPolynomial.C a * X (Fin.last n)) (k : ι)
     (x y : S) :
@@ -165,7 +171,7 @@ private theorem lazardExponent_eq_of_comp (D : LazardDelineation (F ∘ f) S)
     rw [hF, lazardExponent_C_mul_lastCoordinate ha, lazardExponent_C_mul_lastCoordinate ha]
 
 /-- The root multiplicities of a nonzero multiple of the last coordinate depend only on whether
-the point is `0`. -/
+the point is $`0`. -/
 private theorem rootMultiplicity_eq_of_eq_C_mul_lastCoordinate
     {p : MvPolynomial (Fin (n + 1)) ℝ} (hp : ∃ a ≠ 0, p = MvPolynomial.C a * X (Fin.last n))
     (x y : Fin n → ℝ) {t t' : ℝ} (h : t = 0 ↔ t' = 0) :
@@ -178,8 +184,8 @@ private theorem rootMultiplicity_eq_of_eq_C_mul_lastCoordinate
     rootMultiplicity_lazardEval_C_mul_lastCoordinate ha]
   simp only [h]
 
-/-- Adjoining coordinate members when each of them has `0` as a root function of `D`, which then
-already delineates the whole family. -/
+/-- Adjoining coordinate members when each of them has $`0` as a root function of {lean}`D`, which
+then already delineates the whole family. -/
 private theorem nonempty_lazardDelineation_of_comp_of_forall_eq_zero
     (D : LazardDelineation (F ∘ f) S)
     (hcoord : ∀ k, k ∉ range f → ∃ a ≠ 0, F k = MvPolynomial.C a * X (Fin.last n))
@@ -253,8 +259,8 @@ private theorem rootMultiplicity_insertNth_zero_eq (D : LazardDelineation (F ∘
     exact rootMultiplicity_eq_of_eq_C_mul_lastCoordinate (hcoord k hk) x.val x₀.val
       (iff_of_false (hne i x) (hne i x₀))
 
-/-- Adjoining coordinate members when `0` lies in the sector `p` of `D` over every base point:
-the zero section is inserted at position `p`. -/
+/-- Adjoining coordinate members when $`0` lies in the sector {lean}`p` of {lean}`D` over every base
+point: the zero section is inserted at position {lean}`p`. -/
 private theorem nonempty_lazardDelineation_of_comp_of_mem_sectorSet
     (D : LazardDelineation (F ∘ f) S)
     (hcoord : ∀ k, k ∉ range f → ∃ a ≠ 0, F k = MvPolynomial.C a * X (Fin.last n))
@@ -305,14 +311,14 @@ private theorem nonempty_lazardDelineation_of_comp_of_mem_sectorSet
       rw [hroot_succAbove]
       exact (D.rootMultiplicity_root j i x₀).symm ▸ hj
 
-/-- **Adjoining the distinguished coordinate.** Let `D` be a Lazard delineation of the members
-`F ∘ f` of a family over a preconnected base, and suppose every member of `F` outside the range
-of `f` is a nonzero constant multiple of the last coordinate polynomial. If, for each member of
-`F ∘ f`, whether `0` is a root of its Lazard evaluation does not depend on the base point, then
-the whole family `F` has a Lazard delineation over the base.
+/-- *Adjoining the distinguished coordinate.* Let {lean}`D` be a Lazard delineation of the members
+$`F \circ f` of a family over a preconnected base, and suppose every member of {lean}`F` outside the
+range of {lean}`f` is a nonzero constant multiple of the last coordinate polynomial. If, for each
+member of $`F \circ f`, whether $`0` is a root of its Lazard evaluation does not depend on the base
+point, then the whole family {lean}`F` has a Lazard delineation over the base.
 
-Its root functions are those of `D`, together with the zero section when coordinate members
-occur and `0` is not already a root function of `D`. -/
+Its root functions are those of {lean}`D`, together with the zero section when coordinate members
+occur and $`0` is not already a root function of {lean}`D`. -/
 theorem nonempty_lazardDelineation_of_comp (D : LazardDelineation (F ∘ f) S)
     (hS : IsPreconnected S)
     (hcoord : ∀ k, k ∉ range f → ∃ a ≠ 0, F k = MvPolynomial.C a * X (Fin.last n))
@@ -341,11 +347,11 @@ theorem nonempty_lazardDelineation_of_comp (D : LazardDelineation (F ∘ f) S)
   · exact nonempty_lazardDelineation_of_comp_of_forall_eq_zero D hcoord fun k hk ↦
       absurd ⟨k, hk⟩ hc
 
-/-- **The root `0` from the constant coefficient.** Let `F k` be the polynomial in `n + 1`
-variables corresponding to a polynomial `f` in the distinguished variable. Over the base of a
-Lazard delineation of `F`, if the formal constant coefficient of `f` has constant Lazard
-valuation, then `0` is a root of the Lazard evaluations of `F k` over every base point or over
-none. -/
+/-- *The root $`0` from the constant coefficient.* Let {lean}`F k` be the polynomial in $`n + 1`
+variables corresponding to a polynomial {lean}`f` in the distinguished variable. Over the base of a
+Lazard delineation of {lean}`F`, if the formal constant coefficient of {lean}`f` has constant Lazard
+valuation, then $`0` is a root of the Lazard evaluations of {lean}`F k` over every base point or
+over none. -/
 theorem LazardDelineation.isRoot_zero_of_lazardValuation_coeff_zero_eq
     (D : LazardDelineation F S) {k : ι} {f : Polynomial (MvPolynomial (Fin n) ℝ)}
     (hf : F k = rename finSuccEquivLast.symm ((optionEquivLeft ℝ (Fin n)).symm f))
@@ -370,10 +376,11 @@ theorem LazardDelineation.isRoot_zero_of_lazardValuation_coeff_zero_eq
 
 end Adjoin
 
-/-- **Multiplying by the distinguished coordinate.** Let `q` be a polynomial in the
+/-- *Multiplying by the distinguished coordinate.* Let {lean}`q` be a polynomial in the
 distinguished variable whose formal constant coefficient has constant Lazard valuation on a
-preconnected base. A Lazard delineation of `q` over the base gives one of `X * q`: the zero
-section is adjoined unless `0` is already a root function. (For `q = 0` the two families agree.) -/
+preconnected base. A Lazard delineation of {lean}`q` over the base gives one of $`X \cdot q`: the
+zero section is adjoined unless $`0` is already a root function. (For $`q = 0` the two families
+agree.) -/
 theorem nonempty_lazardDelineation_X_mul {q : Polynomial (MvPolynomial (Fin n) ℝ)}
     (D : LazardDelineation
       (fun _ : Unit ↦ rename finSuccEquivLast.symm ((optionEquivLeft ℝ (Fin n)).symm q)) S)

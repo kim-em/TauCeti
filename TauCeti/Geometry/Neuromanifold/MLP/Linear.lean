@@ -7,38 +7,46 @@ module
 
 public import TauCeti.Geometry.Neuromanifold.Dense
 public import TauCeti.Geometry.Neuromanifold.MLP.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear networks
 
-An MLP specification with identity activations, `MLPSpec.linear d`, is a finite chain of dense
+An MLP specification with identity activations,
+{forward_lean (ns := TauCeti.Neuromanifold.MLPSpec)}`MLPSpec.linear d`, is a finite chain of dense
 layers with nothing between them. Its bias-free realizations are linear networks: the weights
-`W₁, …, W_L` realize `x ↦ W_L ⋯ W₁ x`. This file records that identification for every depth.
+$`W_1, \ldots, W_L` realize $`x \mapsto W_L \cdots W_1 x`. This file records that identification for
+every depth.
 
-For bias-free parameters `w` of any specification, `MLPSpec.weightProduct A w i` is the product
-`Wᵢ ⋯ W₁` of the first `i` weight matrices, with the identity matrix at layer `0`. It depends only
-on the widths of `A`. The two prefix formulas below, and the affine formula for the realization
-that follows from them, hold for every specification whose hidden activations are all `id`, and
-are specialised to `MLPSpec.linear d`. For `MLPSpec.linear d`:
+For bias-free parameters $`w` of any specification,
+{forward}`TauCeti.Neuromanifold.MLPSpec.weightProduct` applied to $`A`, $`w` and $`i` is the product
+$`W_i \cdots W_1` of the first $`i` weight matrices, with the identity matrix at layer $`0`. It
+depends only on the widths of $`A`. The two prefix formulas below, and the affine formula for the
+realization that follows from them, hold for every specification whose hidden activations are all
+{name}`id`, and are specialised to
+{forward_lean (ns := TauCeti.Neuromanifold.MLPSpec)}`MLPSpec.linear d`. For
+{forward_lean (ns := TauCeti.Neuromanifold.MLPSpec)}`MLPSpec.linear d`:
 
-* the bias-free prefix at layer `i` is `x ↦ (Wᵢ ⋯ W₁) x`, so the bias-free realization is
-  `Matrix.mulVec` of the full weight product, and the bias-free neuromanifold is the image of
-  the weight products under matrix evaluation;
+* the bias-free prefix at layer $`i` is $`x \mapsto (W_i \cdots W_1) x`, so the bias-free
+  realization is {name}`Matrix.mulVec` of the full weight product, and the bias-free neuromanifold
+  is the image of the weight products under matrix evaluation;
 * with biases, every prefix is affine: its linear part is the weight product and its
   translation is the prefix at the zero input;
 * in positive depth the output bias is free, so the affine neuromanifold consists of exactly
-  the dense layers `x ↦ M x + b` with `M` a weight product and `b` arbitrary.
+  the dense layers $`x \mapsto M x + b` with $`M` a weight product and $`b` arbitrary.
 
-In depth two the weight product is `W₂ W₁`, so the bias-free neuromanifold is that of the
+In depth two the weight product is $`W_2 W_1`, so the bias-free neuromanifold is that of the
 two-layer linear network obtained by composing two bias-free dense layers in
-`TauCeti.Geometry.Neuromanifold.Dense`. The parameter space is always the full product of
+{module}`TauCeti.Geometry.Neuromanifold.Dense`. The parameter space is always the full product of
 the weight spaces: no claim is made that distinct weights realize distinct functions, and no
 rank or dimension description of the neuromanifold is asserted.
 
 ## References
 
 * Giovanni Luca Marchetti, Vahid Shahverdi, Stefano Mereta, Matthew Trager, and Kathlén Kohn,
-  *Algebra Unveils Deep Learning — An Invitation to Neuroalgebraic Geometry*,
+  _Algebra Unveils Deep Learning — An Invitation to Neuroalgebraic Geometry_,
   [arXiv:2501.18915v2](https://arxiv.org/abs/2501.18915v2), §3 and Appendix A.
 -/
 
@@ -54,8 +62,9 @@ variable {K : Type*} {L : ℕ} [Semiring K]
 
 /-! ### Products of weight matrices -/
 
-/-- The product `Wᵢ ⋯ W₁` of the first `i` weight matrices of bias-free parameters `w`, a
-matrix from the input layer to layer `i`. At layer `0` it is the identity matrix. -/
+/-- The product $`W_i \cdots W_1` of the first {lean}`i` weight matrices of bias-free parameters
+{lean}`w`, a matrix from the input layer to layer {lean}`i`. At layer $`0` it is the identity
+matrix. -/
 def weightProduct (A : MLPSpec K L) (w : A.Weights) :
     (i : Fin (L + 1)) → Matrix (Fin (A.width i)) (Fin (A.width 0)) K :=
   Fin.induction 1 fun i M => w i * M
@@ -65,8 +74,8 @@ def weightProduct (A : MLPSpec K L) (w : A.Weights) :
 theorem weightProduct_zero (A : MLPSpec K L) (w : A.Weights) : A.weightProduct w 0 = 1 :=
   Fin.induction_zero ..
 
-/-- The weight product up to layer `i + 1` multiplies the product up to layer `i` by `Wᵢ₊₁` on
-the left. -/
+/-- The weight product up to layer $`i + 1` multiplies the product up to layer {lean}`i` by
+$`W_{i+1}` on the left. -/
 @[simp]
 theorem weightProduct_succ (A : MLPSpec K L) (w : A.Weights) (i : Fin L) :
     A.weightProduct w i.succ = w i * A.weightProduct w i.castSucc :=
@@ -99,7 +108,7 @@ theorem evalPrefix_eq_mulVec_add_of_activation_eq_id (A : MLPSpec K L)
     simp [A.layerActivation_eq_id_of_activation_eq_id h, ih, mulVec_add, mulVec_mulVec, add_assoc]
 
 /-- With identity hidden activations, the realization is affine: its linear part is the full
-weight product `W_L ⋯ W_1`, and its translation is the realization at the zero input. -/
+weight product $`W_L \cdots W_1`, and its translation is the realization at the zero input. -/
 theorem realize_eq_mulVec_add_of_activation_eq_id (A : MLPSpec K L)
     (h : ∀ j, A.activation j = id) (θ : A.Parameters) (x : Fin (A.width 0) → K) :
     A.realize θ x = A.weightProduct (fun j => (θ j).1) (Fin.last L) *ᵥ x + A.realize θ 0 := by

@@ -11,18 +11,20 @@ public import TauCeti.Geometry.RicciFlow.ReducedGeometry.Homothetic
 import TauCeti.Analysis.SpecialFunctions.Integrals.InvQuadratic
 import Mathlib.Topology.Instances.EReal.Lemmas
 
+set_option doc.verso true
+
 /-!
 # Reduced distance for shrinking Einstein metrics
 
-For a reference Einstein metric with Einstein constant `c > 0`, the shrinking flow is
-`(1 - 2 c t) g₀`. At terminal time `T` the square-time metric factor is
-`A + 2 c s²`, with `A = 1 - 2 c T`. Integrating its reciprocal gives an arctangent.
+For a reference Einstein metric with Einstein constant $`c > 0`, the shrinking flow is
+$`(1 - 2 c t) g_0`. At terminal time $`T` the square-time metric factor is
+$`A + 2 c s^2`, with $`A = 1 - 2 c T`. Integrating its reciprocal gives an arctangent.
 The scalar potential integral is the dimension times the difference between the square-time
-interval length and `A` times the reciprocal-scale integral.
+interval length and $`A` times the reciprocal-scale integral.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Chapter 6.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Chapter 6.
 * [LeanEval submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture)
 -/
@@ -34,15 +36,17 @@ open scoped ContDiff ENNReal Manifold Topology
 
 namespace TauCeti.Manifold
 
-/-- The arctangent expression `(2c√(A/(2c)))⁻¹ * arctan(b/√(A/(2c)))`,
-where `A = 1 - 2*c*T`. When `0 < c` and `2*c*T < 1`, it equals
-`∫ s in 0..b, (A + 2*c*s²)⁻¹`, the reciprocal metric scale of the shrinking
-Einstein flow integrated to the square-time endpoint `b`. -/
+/-- The arctangent expression
+$`\left(2c\sqrt{A/(2c)}\right)^{-1} \cdot \arctan\left(b/\sqrt{A/(2c)}\right)`, where
+$`A = 1 - 2\cdot c\cdot T`. When $`0 < c` and $`2\cdot c\cdot T < 1`, it equals
+$`\int_0^b (A + 2 c s^2)^{-1} \, ds`, the reciprocal metric scale of the shrinking Einstein flow
+integrated to the square-time endpoint {lean}`b`. -/
 def einsteinFlowReciprocalScaleIntegral (c T b : ℝ) : ℝ :=
   (2 * c * Real.sqrt ((1 - 2 * c * T) / (2 * c)))⁻¹ *
     Real.arctan (b / Real.sqrt ((1 - 2 * c * T) / (2 * c)))
 
-/-- The defining equation for the arctangent expression `einsteinFlowReciprocalScaleIntegral`. -/
+/-- The defining equation for the arctangent expression {name}`einsteinFlowReciprocalScaleIntegral`.
+-/
 theorem einsteinFlowReciprocalScaleIntegral_def (c T b : ℝ) :
     einsteinFlowReciprocalScaleIntegral c T b =
       (2 * c * Real.sqrt ((1 - 2 * c * T) / (2 * c)))⁻¹ *
@@ -51,7 +55,7 @@ theorem einsteinFlowReciprocalScaleIntegral_def (c T b : ℝ) :
   rfl
 
 /-- The reciprocal metric scale of the shrinking Einstein flow integrates to its arctangent
-expression on the oriented square-time interval from `0` to `b`. -/
+expression on the oriented square-time interval from $`0` to {lean}`b`. -/
 theorem integral_inv_eq_einsteinFlowReciprocalScaleIntegral {c T : ℝ} (b : ℝ)
     (hc : 0 < c) (hT : 2 * c * T < 1) :
     (∫ s in 0..b, (1 - 2 * c * T + 2 * c * s ^ 2)⁻¹) =
@@ -71,8 +75,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 /-- For endpoints at finite reference distance on a shrinking Einstein flow, the reduced distance
 is obtained by integrating the reciprocal metric scale and the scalar potential.
-Here `A = 1 - 2 c T`, `b = √τ`, and
-`W = arctan (b / √(A / (2 c))) / (2 c √(A / (2 c)))`. -/
+Here $`A = 1 - 2 c T`, $`b = \sqrt{\tau}`, and
+$`W = \arctan\left(b / \sqrt{A / (2 c)}\right) / \left(2 c \sqrt{A / (2 c)}\right)`. -/
 theorem reducedDistance_einsteinFlow_of_pos {c T τ : ℝ} {p q : M}
     (hc : 0 < c) (hT : 2 * c * T < 1) (hτ : 0 < τ) (hpq : edist p q < ⊤)
     (hreference : ∀ (x : M) (v : TangentSpace I x), g₀.inner x v v = ‖v‖ ^ 2)

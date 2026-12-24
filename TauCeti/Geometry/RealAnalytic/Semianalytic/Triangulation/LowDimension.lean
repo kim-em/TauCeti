@@ -13,40 +13,44 @@ import TauCeti.Analysis.Analytic.Submanifold.Affine
 import TauCeti.Analysis.Convex.SimplicialComplex.Carrier
 import TauCeti.Analysis.Convex.SimplicialComplex.Line
 import TauCeti.Geometry.RealAnalytic.Semianalytic.Real.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Łojasiewicz's triangulation theorem in dimension at most one
 
-Łojasiewicz's triangulation theorem in affine space says that for a locally finite family `(B ν)`
-of semianalytic subsets of `ℝⁿ` there are a locally finite simplicial complex `K` with `|K| = ℝⁿ`
-and a homeomorphism `τ` of `ℝⁿ` with property (A) (its graph `{(y, x) | y = τ x}` is partially
-semialgebraic, with the target as base) mapping every open simplex of `K` analytically
-isomorphically onto an analytic submanifold of the same dimension, contained in or disjoint from
-each `B ν`. It is proved by induction on `n`, and the dimensions `0` and `1` are handled directly.
-This file proves these two cases.
+Łojasiewicz's triangulation theorem in affine space says that for a locally finite family $`(B \nu)`
+of semianalytic subsets of $`\mathbb{R}^n` there are a locally finite simplicial complex $`K` with
+$`|K| = \mathbb{R}^n` and a homeomorphism $`\tau` of $`\mathbb{R}^n` with property (A) (its graph
+$`\{(y, x) \mid y = \tau(x)\}` is partially semialgebraic, with the target as base) mapping every
+open simplex of $`K` analytically isomorphically onto an analytic submanifold of the same dimension,
+contained in or disjoint from each $`B \nu`. It is proved by induction on $`n`, and the dimensions
+$`0` and $`1` are handled directly. This file proves these two cases.
 
-In dimension at most one no homeomorphism is needed. A semianalytic subset of the line has
-discrete frontier (`TauCeti.IsSemianalytic.finite_frontier_inter`), so the frontiers of a locally
-finite family of semianalytic sets form a set meeting every compact set in finitely many points.
-A locally finite triangulation of the line having all these points as vertices
-(`TauCeti.exists_simplicialComplex_space_eq_univ_subset_vertices`) is then compatible with every
-member of the family: an open simplex is a vertex or an open interval missing all the frontiers
-(`TauCeti.exists_simplicialComplex_forall_subset_or_subset_compl_of_finrank_le_one`). With the
-identity as `τ`, the open simplices are open intervals or points of `ℝⁿ`, which are analytic
-submanifolds, and the graph of the identity is partially semialgebraic
-(`TauCeti.exists_affine_semianalytic_triangulation_of_le_one`).
+In dimension at most one no homeomorphism is needed. A semianalytic subset of the line has discrete
+frontier ({name}`TauCeti.IsSemianalytic.finite_frontier_inter`), so the frontiers of a locally
+finite family of semianalytic sets form a set meeting every compact set in finitely many points. A
+locally finite triangulation of the line having all these points as vertices
+({name}`TauCeti.exists_simplicialComplex_space_eq_univ_subset_vertices`) is then compatible with
+every member of the family: an open simplex is a vertex or an open interval missing all the
+frontiers
+({forward}`TauCeti.exists_simplicialComplex_forall_subset_or_subset_compl_of_finrank_le_one`). With
+the identity as $`\tau`, the open simplices are open intervals or points of $`\mathbb{R}^n`, which
+are analytic submanifolds, and the graph of the identity is partially semialgebraic
+({forward}`TauCeti.exists_affine_semianalytic_triangulation_of_le_one`).
 
 ## Main results
 
-* `TauCeti.exists_simplicialComplex_forall_subset_or_subset_compl_of_finrank_le_one`: a locally
-  finite family of semianalytic subsets of a real normed space of dimension at most one has a
-  compatible locally finite triangulation.
-* `TauCeti.exists_affine_semianalytic_triangulation_of_le_one`: Łojasiewicz's triangulation
-  theorem in `ℝⁿ` for `n ≤ 1`.
+* {forward}`TauCeti.exists_simplicialComplex_forall_subset_or_subset_compl_of_finrank_le_one`: a
+  locally finite family of semianalytic subsets of a real normed space of dimension at most one has
+  a compatible locally finite triangulation.
+* {forward}`TauCeti.exists_affine_semianalytic_triangulation_of_le_one`: Łojasiewicz's triangulation
+  theorem in $`\mathbb{R}^n` for $`n \le 1`.
 
 ## References
 
-* S. Łojasiewicz, *Triangulation of semi-analytic sets*, Annali della Scuola Normale Superiore di
+* S. Łojasiewicz, _Triangulation of semi-analytic sets_, Annali della Scuola Normale Superiore di
   Pisa (3) 18 (1964), 449–474, §3, Theorem 1, and §4.
 -/
 
@@ -58,10 +62,10 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- **Compatible triangulations in dimension at most one.** A locally finite family `B` of
-semianalytic subsets of a real normed space `E` of dimension at most one has a compatible locally
-finite triangulation: a geometric simplicial complex with underlying space `E` each of whose open
-simplices lies in `B ν` or in its complement, for every `ν`. -/
+/-- *Compatible triangulations in dimension at most one.* A locally finite family {lean}`B` of
+semianalytic subsets of a real normed space {lean}`E` of dimension at most one has a compatible
+locally finite triangulation: a geometric simplicial complex with underlying space {lean}`E` each of
+whose open simplices lies in $`B \nu` or in its complement, for every $`\nu`. -/
 theorem exists_simplicialComplex_forall_subset_or_subset_compl_of_finrank_le_one
     (hE : Module.finrank ℝ E ≤ 1) {ι : Type*} {B : ι → Set E} (hB : ∀ ν, IsSemianalytic (B ν))
     (hlf : LocallyFinite B) :
@@ -81,12 +85,13 @@ theorem exists_simplicialComplex_forall_subset_or_subset_compl_of_finrank_le_one
     SimplicialComplex.intrinsicInterior_subset_or_subset_compl_of_frontier_subset_vertices
       ((subset_iUnion (fun ν => frontier (B ν)) ν).trans hKS) hs⟩
 
-/-- **Łojasiewicz's triangulation theorem in dimension at most one.** For `n ≤ 1` and a locally
-finite family `B` of semianalytic subsets of `ℝⁿ`, there are a locally finite simplicial complex
-`K` in `ℝⁿ` with `|K| = ℝⁿ` and a homeomorphism `τ` of `ℝⁿ` whose graph `{(y, x) | y = τ x}`,
-with base the target and fibre the source, is partially semialgebraic, such that `τ` maps every
-open simplex of `K` analytically isomorphically onto an analytic submanifold of the same dimension,
-contained in or disjoint from each `B ν`. The identity serves as `τ`. -/
+/-- *Łojasiewicz's triangulation theorem in dimension at most one.* For $`n \le 1` and a locally
+finite family {lean}`B` of semianalytic subsets of $`\mathbb{R}^n`, there are a locally finite
+simplicial complex $`K` in $`\mathbb{R}^n` with $`|K| = \mathbb{R}^n` and a homeomorphism $`\tau` of
+$`\mathbb{R}^n` whose graph $`\{(y, x) \mid y = \tau(x)\}`, with base the target and fibre the
+source, is partially semialgebraic, such that $`\tau` maps every open simplex of $`K` analytically
+isomorphically onto an analytic submanifold of the same dimension, contained in or disjoint from
+each $`B \nu`. The identity serves as $`\tau`. -/
 theorem exists_affine_semianalytic_triangulation_of_le_one {n : ℕ} (hn : n ≤ 1) {ι : Type*}
     (B : ι → Set (Fin n → ℝ)) (hB : ∀ ν, IsSemianalytic (B ν)) (hlf : LocallyFinite B) :
     ∃ (K : SimplicialComplex ℝ (Fin n → ℝ)) (τ : (Fin n → ℝ) ≃ₜ (Fin n → ℝ)),

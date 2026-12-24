@@ -10,35 +10,39 @@ public import TauCeti.Geometry.Manifold.IntegralCurve.Interval
 import Mathlib.Geometry.Manifold.IntegralCurve.ExistUnique
 import TauCeti.Geometry.Manifold.Boundary.InwardFlow
 import TauCeti.Geometry.Manifold.IntegralCurve.Monotone
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Worldlines in a spacetime with initial boundary
 
 The time function and time vector field of a Ricci flow spacetime suffice to define
 worldlines, independently of the spatial metric. We bundle these data in
-`TauCeti.SpacetimeClock`, allowing arbitrary spatial dimension and an empty initial slice.
+{forward}`TauCeti.SpacetimeClock`, allowing arbitrary spatial dimension and an empty initial slice.
 
 A point survives to an absolute time if an integral curve reaches that time.
-`SpacetimeClock.worldline` chooses the endpoint of such a curve separately at each
-survival time. When the spacetime is Hausdorff (`[T2Space M]`), these values form
-the unique maximal worldline parametrized by absolute time. Its interval is
-relatively open in the nonnegative half-line and may include zero. In particular
-`maximalIntegralCurveInterval`, which uses open intervals in the real line, would
-miss worldlines starting on the initial boundary.
+{forward (full := TauCeti.SpacetimeClock.worldline)}`SpacetimeClock.worldline` chooses the endpoint
+of such a curve separately at each survival time. When the spacetime is Hausdorff ({name}`T2Space`
+on $`M`), these values form the unique maximal worldline parametrized by absolute time. Its interval
+is relatively open in the nonnegative half-line and may include zero. In particular the maximal
+integral curve interval, which uses open intervals in the real line, would miss worldlines starting
+on the initial boundary.
 
-The construction uses `IsMIntegralCurveOn.eqOn_of_isPreconnected` for uniqueness up
-to endpoints and `TauCeti.exists_contMDiffOn_localFlow_of_isOutwardPointing_neg`
+The construction uses {name}`IsMIntegralCurveOn.eqOn_of_isPreconnected` for uniqueness up
+to endpoints and {name}`TauCeti.exists_contMDiffOn_localFlow_of_isOutwardPointing_neg`
 for existence at time zero.
 
-A bad worldline misses some positive time before its base time. In a Hausdorff spacetime,
-worldlines identify any one slice of a product domain times its interval bijectively with the
-domain. The common survival interval of a prescribed slice determines the greatest
-such domain in a given time window (`SpacetimeClock.isGreatest_productDomain`).
+A bad worldline misses some positive time before its base time. In a Hausdorff spacetime, worldlines
+identify any one slice of a product domain times its interval bijectively with the domain. The
+common survival interval of a prescribed slice determines the greatest such domain in a given time
+window
+({forward (full := TauCeti.SpacetimeClock.isGreatest_productDomain)}`SpacetimeClock.isGreatest_productDomain`).
 
 ## References
 
-* B. Kleiner and J. Lott, *Singular Ricci flows I*, Definitions 1.2, 1.11 and 1.12.
-* R. H. Bamler and B. Kleiner, *Ricci flow and diffeomorphism groups of 3-manifolds*,
+* B. Kleiner and J. Lott, _Singular Ricci flows I_, Definitions 1.2, 1.11 and 1.12.
+* R. H. Bamler and B. Kleiner, _Ricci flow and diffeomorphism groups of 3-manifolds_,
   Definitions 2.7 and 2.8.
 -/
 
@@ -49,14 +53,14 @@ open scoped ContDiff Manifold Topology
 
 namespace TauCeti
 
-/-- The temporal data of a spacetime of spatial dimension `n`. Time is nonnegative,
+/-- The temporal data of a spacetime of spatial dimension {lean}`n`. Time is nonnegative,
 vanishes precisely on the boundary, and advances at unit speed along the time field. -/
 @[ext]
 structure SpacetimeClock (n : ℕ) (M : Type*) [TopologicalSpace M]
     [ChartedSpace (EuclideanHalfSpace (n + 1)) M] [IsManifold (𝓡∂ (n + 1)) ∞ M] where
   /-- Absolute time. -/
   time : M → ℝ
-  /-- The vector field denoted by `∂ₜ`. -/
+  /-- The vector field denoted by $`\partial_t`. -/
   timeVector : (x : M) → TangentSpace (𝓡∂ (n + 1)) x
   /-- Time is smooth up to the initial slice. -/
   contMDiff_time : ContMDiff (𝓡∂ (n + 1)) 𝓘(ℝ) ∞ time
@@ -99,7 +103,7 @@ theorem isOutwardPointing_neg_timeVector (hx : x ∈ (𝓡∂ (n + 1)).boundary 
     (mem_univ x) hx, C.mvfderiv_time_timeVector]
   exact one_pos
 
-/-- The set of absolute times to which `x` survives. Closed segments allow the initial
+/-- The set of absolute times to which {lean}`x` survives. Closed segments allow the initial
 endpoint to be on the boundary and treat forward and backward survival uniformly. -/
 def worldlineInterval (x : M) : Set ℝ :=
   {t | ∃ γ : ℝ → M, γ (C.time x) = x ∧ IsMIntegralCurveOn γ C.timeVector (uIcc (C.time x) t)}
@@ -110,7 +114,7 @@ theorem mem_worldlineInterval_iff :
       ∃ γ : ℝ → M, γ (C.time x) = x ∧ IsMIntegralCurveOn γ C.timeVector (uIcc (C.time x) t) :=
   Iff.rfl
 
-/-- Every interval supporting a solution through `x` lies in its survival interval. -/
+/-- Every interval supporting a solution through {lean}`x` lies in its survival interval. -/
 theorem subset_worldlineInterval (hJ : J.OrdConnected) (hx : C.time x ∈ J)
     (hγ : IsMIntegralCurveOn γ C.timeVector J) (hbase : γ (C.time x) = x) :
     J ⊆ C.worldlineInterval x :=
@@ -145,9 +149,10 @@ theorem worldlineInterval_mem_nhdsWithin (x : M) :
 theorem time_mem_worldlineInterval (x : M) : C.time x ∈ C.worldlineInterval x :=
   mem_of_mem_nhdsWithin (C.time_nonneg x) (C.worldlineInterval_mem_nhdsWithin x)
 
-/-- At each survival time `t`, choose the value at `t` of an integral curve through `x`
-on the segment from `C.time x` to `t`. With `[T2Space M]`, these pointwise choices form
-the unique maximal worldline through `x`. Outside the survival interval, return `x`. -/
+/-- At each survival time {lean}`t`, choose the value at {lean}`t` of an integral curve through
+{lean}`x` on the segment from {lean}`C.time x` to {lean}`t`. With {lean}`[T2Space M]`, these
+pointwise choices form the unique maximal worldline through {lean}`x`. Outside the survival
+interval, return {lean}`x`. -/
 def worldline (x : M) (t : ℝ) : M := by
   classical
   exact if h : t ∈ C.worldlineInterval x then (C.mem_worldlineInterval_iff.mp h).choose t else x
@@ -157,7 +162,7 @@ def worldline (x : M) (t : ℝ) : M := by
 theorem worldline_of_notMem (ht : t ∉ C.worldlineInterval x) : C.worldline x t = x := by
   simp [worldline, ht]
 
-/-- At a survival time, the chosen value is reached by an integral curve through `x`
+/-- At a survival time, the chosen value is reached by an integral curve through {lean}`x`
 on the intervening closed segment, even without a Hausdorff assumption. -/
 theorem exists_isMIntegralCurveOn_worldline_eq (ht : t ∈ C.worldlineInterval x) :
     ∃ γ : ℝ → M, γ (C.time x) = x ∧ IsMIntegralCurveOn γ C.timeVector (uIcc (C.time x) t) ∧
@@ -340,8 +345,8 @@ theorem isBadWorldline_worldline [T2Space M] (x : M) (s : ℝ) :
 
 variable {S X : Set M}
 
-/-- The points reached from `S` at times in `J`, following each worldline only as long
-as it survives. Taking `S` to be a spatial ball gives the set used for a parabolic
+/-- The points reached from {lean}`S` at times in {lean}`J`, following each worldline only as long
+as it survives. Taking {lean}`S` to be a spatial ball gives the set used for a parabolic
 neighbourhood. -/
 def worldlineImage (S : Set M) (J : Set ℝ) : Set M :=
   {y | ∃ x ∈ S, ∃ t ∈ J ∩ C.worldlineInterval x, C.worldline x t = y}
@@ -368,7 +373,7 @@ theorem mapsTo_time_worldlineImage (S : Set M) (J : Set ℝ) :
 theorem subset_worldlineImage (h : MapsTo C.time S J) : S ⊆ C.worldlineImage S J :=
   fun x hx ↦ ⟨x, hx, C.time x, ⟨h hx, C.time_mem_worldlineInterval x⟩, C.worldline_time x⟩
 
-/-- A product domain over an interval `J` consists of whole worldline segments over `J`.
+/-- A product domain over an interval {lean}`J` consists of whole worldline segments over {lean}`J`.
 Each point survives to every time in the interval and remains in the domain. -/
 structure IsProductDomain (X : Set M) (J : Set ℝ) : Prop where
   /-- The time window is an interval. -/
@@ -435,7 +440,7 @@ theorem IsProductDomain.worldlineImage_inter_time_eq (h : C.IsProductDomain X J)
     C.time x, ⟨h.mapsTo_time hx, ?_⟩, ?_⟩ <;> simp
 
 /-- The worldline parametrization is a bijection from any slice times the interval
-onto the product domain. Its inverse records the point at time `s` and the absolute time. -/
+onto the product domain. Its inverse records the point at time {lean}`s` and the absolute time. -/
 theorem IsProductDomain.bijOn_worldline (h : C.IsProductDomain X J) (hs : s ∈ J) :
     BijOn (fun p : M × ℝ ↦ C.worldline p.1 p.2) ((X ∩ C.time ⁻¹' {s}) ×ˢ J) X := by
   apply InvOn.bijOn (f' := fun x ↦ (C.worldline x s, C.time x))
@@ -452,10 +457,11 @@ theorem IsProductDomain.bijOn_worldline (h : C.IsProductDomain X J) (hs : s ∈ 
 
 variable (C)
 
-/-- **Maximal product domain with a prescribed slice.** Inside a time window `K` containing
-`s`, the largest product domain with slice `S` at time `s` is obtained by following every
-point of `S` over the common survival interval in `K`. Taking `K = Ici s` gives the forward
-domain with initial slice `S`. This is maximality as a set, without any metric hypotheses. -/
+/-- *Maximal product domain with a prescribed slice.* Inside a time window {lean}`K` containing
+{lean}`s`, the largest product domain with slice {lean}`S` at time {lean}`s` is obtained by
+following every point of {lean}`S` over the common survival interval in {lean}`K`. Taking
+{lean}`K = Ici s` gives the forward domain with initial slice {lean}`S`. This is maximality as a
+set, without any metric hypotheses. -/
 theorem isGreatest_productDomain {K : Set ℝ} (hK : K.OrdConnected) (hs : s ∈ K)
     (hS : ∀ x ∈ S, C.time x = s) :
     IsGreatest {X | ∃ J ⊆ K, s ∈ J ∧ C.IsProductDomain X J ∧ X ∩ C.time ⁻¹' {s} = S}

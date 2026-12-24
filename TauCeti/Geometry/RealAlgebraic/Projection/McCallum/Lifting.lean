@@ -12,6 +12,8 @@ public import TauCeti.Geometry.RealAlgebraic.Stack.Chart
 public import TauCeti.Geometry.RealAlgebraic.Stack.Discriminant.Global
 public import TauCeti.Geometry.RealAlgebraic.Stack.Sectors
 
+set_option doc.verso true
+
 /-!
 # McCallum lifting over an order-invariant base
 
@@ -28,7 +30,7 @@ delineating polynomials.
 
 ## References
 
-S. McCallum, *An improved projection operation for cylindrical algebraic decomposition*,
+S. McCallum, _An improved projection operation for cylindrical algebraic decomposition_,
 Springer (1998), Sections 2–3.
 -/
 
@@ -87,7 +89,7 @@ variable {n d : ℕ} [NormalizedGCDMonoid (MvPolynomial (Fin n) ℝ)]
   {F B : Finset (Polynomial (MvPolynomial (Fin n) ℝ))}
   {S : Set (Fin n → ℝ)}
 
-/-- **McCallum lifting over an order-invariant base.** If a squarefree basis has no
+/-- *McCallum lifting over an order-invariant base.* If a squarefree basis has no
 nullified fiber over a connected analytic submanifold and every member of its McCallum
 projection has constant ambient order there, then the basis has a common delineation.
 Every stack cell is an analytic submanifold, and every original input has constant ambient

@@ -10,17 +10,19 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Bilinear.Symmetric
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Ricci
 public import TauCeti.Geometry.RicciFlow.DeTurck
 
+set_option doc.verso true
+
 /-!
 # The Ricci–DeTurck tensor
 
-For a smooth metric and a background metric, the Ricci–DeTurck tensor is the symmetric
-bilinear section `-2 Ric(g) + 𝓛_W g`, where `W` is the DeTurck field of `g` relative to the
-background. The tensor reduces to `-2 Ric(g)` when both metrics agree and when `g` is a positive
-constant multiple of the background.
+For a smooth metric and a background metric, the Ricci–DeTurck tensor is the symmetric bilinear
+section $`-2 \operatorname{Ric}(g) + \mathcal{L}_W g`, where $`W` is the DeTurck field of $`g`
+relative to the background. The tensor reduces to $`-2 \operatorname{Ric}(g)` when both metrics
+agree and when $`g` is a positive constant multiple of the background.
 
 ## References
 
-* Peter Topping, *Lectures on the Ricci Flow*, §5.2.
+* Peter Topping, _Lectures on the Ricci Flow_, §5.2.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/

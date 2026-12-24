@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.ParametricArea.Filling.Reparametrization
 public import TauCeti.Geometry.RicciFlow.Width.Filling.Basic
 
+set_option doc.verso true
+
 /-!
 # Reparametrization of filling width
 
@@ -16,7 +18,7 @@ filling width and the infimum over its homotopy class.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, §18.3.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, §18.3.
 * [LeanEval submissions](https://github.com/frenzymath/lean-eval-submissions).
 * [PoincareConjecture](https://github.com/frenzymath/PoincareConjecture).
 -/

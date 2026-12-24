@@ -10,6 +10,8 @@ import TauCeti.Geometry.ScatteringDiagram.Path.Crossing.Isolation
 import TauCeti.Geometry.ScatteringDiagram.Path.Crossing.SingleCrossing
 import TauCeti.Combinatorics.Quiver.Vertices
 
+set_option doc.verso true
+
 /-!
 # Path products from local crossing formulas
 
@@ -18,12 +20,15 @@ the path product as the target value times the inverse source value if it satisf
 formula at short crossings of regular wall points. In Kontsevich–Soibelman reconstruction,
 the function is the negative factor of the element being reconstructed.
 
-Adapted from `Mei/Geometry/ScatteringDiagram/LocalProduct.lean` in
+Adapted from [Mei/Geometry/ScatteringDiagram/LocalProduct.lean][LocalProduct] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0).
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0).
 Original copyright (c) 2026 Mei contributors. Original author: Claude.
-See also Tom Bridgeland, *Scattering diagrams, Hall algebras and stability conditions*,
+See also Tom Bridgeland, _Scattering diagrams, Hall algebras and stability conditions_,
 [arXiv:1603.00416](https://arxiv.org/abs/1603.00416), §3.4.
+
+[LocalProduct]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/ScatteringDiagram/LocalProduct.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section

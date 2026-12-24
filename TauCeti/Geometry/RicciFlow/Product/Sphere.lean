@@ -9,19 +9,22 @@ public import TauCeti.Geometry.RicciFlow.Product.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.Sphere.Radius
 import TauCeti.Algebra.Order.Field.Basic
 
+set_option doc.verso true
+
 /-!
 # Ricci flow on a product of round two-spheres
 
-The product of round two-spheres of initial radii `r₁` and `r₂` evolves by the independent
-squared radii `r₁² - 2t` and `r₂² - 2t`. Its scalar curvature is
-`2 / (r₁² - 2t) + 2 / (r₂² - 2t)`. This tends to infinity at the smaller factor lifetime.
+The product of round two-spheres of initial radii $`r_1` and $`r_2` evolves by the independent
+squared radii $`r_1^2 - 2t` and $`r_2^2 - 2t`. Its scalar curvature is
+$`2 / (r_1^2 - 2t) + 2 / (r_2^2 - 2t)`. This tends to infinity at the smaller factor lifetime.
 When the initial radii are unequal, the other factor remains nondegenerate there.
 
 ## References
 
-* P. Topping, *Lectures on the Ricci Flow* (2006), §1.2.1.
-* Public formalizations: [lean-eval-submissions](https://github.com/frenzymath/lean-eval-submissions)
-  and [PoincareConjecture](https://github.com/frenzymath/PoincareConjecture).
+* P. Topping, _Lectures on the Ricci Flow_ (2006), §1.2.1.
+* Public formalizations:
+  [lean-eval-submissions](https://github.com/frenzymath/lean-eval-submissions) and
+  [PoincareConjecture](https://github.com/frenzymath/PoincareConjecture).
 -/
 
 public noncomputable section
@@ -127,7 +130,7 @@ theorem scalarCurvature_sphereProductFlow (ht₁ : t < r₁ ^ 2 / 2) (ht₂ : t 
   field_simp
   ring
 
-/-- When the first radius is no larger, scalar curvature blows up at its lifetime `r₁² / 2`.
+/-- When the first radius is no larger, scalar curvature blows up at its lifetime $`r_1^2 / 2`.
 For strictly smaller radius the second factor still has positive radius there. -/
 theorem tendsto_scalarCurvature_sphereProductFlow_nhdsLT_atTop (hrr : r₁ ≤ r₂)
     (p : sphere (0 : E) 1 × sphere (0 : F) 1) :

@@ -9,6 +9,8 @@ public import TauCeti.Geometry.RealAlgebraic.Stack.Delineation
 public import TauCeti.Analysis.Polynomial.MultipleRoots.Submanifold
 public import TauCeti.Analysis.Analytic.Submanifold.Graph
 
+set_option doc.verso true
+
 /-!
 # Analytic root sections of delineations
 
@@ -17,13 +19,13 @@ submanifold has intrinsically analytic root functions. Multiplicities may be gre
 constant positive multiplicity, already part of a delineation, suffices. Consequently every
 ambient section of the stack is an analytic submanifold of the same dimension as the base.
 
-The analyticity statement is expressed using any ambient function agreeing with the root
-function on the base. This matches `AnalyticOnSubmanifold`, which depends only on values on the
+The analyticity statement is expressed using any ambient function agreeing with the root function on
+the base. This matches {name}`TauCeti.AnalyticOnSubmanifold`, which depends only on values on the
 submanifold, and imposes no regularity on the function away from the base.
 
 ## References
 
-S. McCallum, *An improved projection operation for cylindrical algebraic decomposition*,
+S. McCallum, _An improved projection operation for cylindrical algebraic decomposition_,
 Springer (1998), 242–268 (analytic delineability and lifting).
 -/
 

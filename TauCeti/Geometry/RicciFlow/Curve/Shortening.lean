@@ -11,6 +11,8 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvatu
 import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Basic
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 
+set_option doc.verso true
+
 /-!
 # Speed and length evolution under curve shortening in Ricci flow
 
@@ -20,8 +22,8 @@ with respect to arclength.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, §19.2.
-* J. Morgan and G. Tian, *Correction to Section 19.2 of Ricci Flow and the Poincare Conjecture*,
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, §19.2.
+* J. Morgan and G. Tian, _Correction to Section 19.2 of Ricci Flow and the Poincare Conjecture_,
   [arXiv:1512.00699](https://arxiv.org/abs/1512.00699).
 * [LeanEval submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture)
@@ -41,9 +43,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {c : ℝ → ℝ → M} {t u : ℝ}
 
 /-- Along curve shortening in a Ricci flow, the speed derivative is the negative of the sum of
-squared curvature times speed and `Ric(v,v) / ‖v‖` for velocity `v`. The latter is the Ricci
-curvature of the unit tangent times speed. The flow equations hold at the indicated time, with
-the curve equation holding locally in the curve parameter. -/
+squared curvature times speed and $`\operatorname{Ric}(v,v) / \|v\|` for velocity $`v`. The latter
+is the Ricci curvature of the unit tangent times speed. The flow equations hold at the indicated
+time, with the curve equation holding locally in the curve parameter. -/
 theorem hasDerivAt_speed_of_curveShortening
     (hc : ContMDiffAt 𝓘(ℝ, ℝ × ℝ) I 2 (fun z : ℝ × ℝ ↦ c z.1 z.2) (t, u))
     (hg : ContMDiffAt (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) 1

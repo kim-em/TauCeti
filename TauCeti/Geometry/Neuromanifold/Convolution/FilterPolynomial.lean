@@ -11,31 +11,41 @@ import Mathlib.Algebra.Polynomial.BigOperators
 import Mathlib.Algebra.Polynomial.Degree.Lemmas
 import TauCeti.Algebra.BigOperators.Fin
 import TauCeti.Algebra.Polynomial.OfFn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A linear convolutional network is one convolution
 
-The filter `w : Fin k → K` of a valid convolution has the *filter polynomial*
-`Polynomial.ofFn k w = Σ_j w_j X^j`. Composing two valid convolutions multiplies filter
-polynomials after a substitution: if the first layer has filter `v` and stride `s` and the second
-has filter `w` and stride `t`, the composite is the valid convolution with stride `s * t` whose
-filter polynomial is `v(X) · w(X^s)` (`convolution_comp_convolution`). This is an identity over
-every commutative semiring, and holds for zero strides as well.
+The filter {forward_lean}`(w : Fin k → K)` of a valid convolution has the _filter polynomial_
+$`\sum_j w_j X^j`, which is {name}`Polynomial.ofFn` applied to $`k` and $`w`. Composing two valid
+convolutions multiplies filter polynomials after a substitution: if the first layer has
+filter $`v` and stride $`s` and the second has filter $`w` and stride $`t`, the composite is the
+valid convolution with stride $`s \cdot t` whose filter polynomial is $`v(X) \cdot w(X^s)`
+({forward (full := TauCeti.Neuromanifold.convolution_comp_convolution)}`convolution_comp_convolution`).
+This is an identity over every commutative semiring, and holds for zero strides as well.
 
-For a convolutional specification `A : ConvolutionSpec K L` and bias-free filters `w : A.Weights`,
-writing `S_i = s_0 ⋯ s_(i-1)` for the product of the strides below layer `i`:
+For a convolutional specification
+{forward_lean (ns := TauCeti.Neuromanifold)}`(A : ConvolutionSpec K L)` and bias-free filters $`w`
+of type {name (full := TauCeti.Neuromanifold.ConvolutionSpec.Weights)}`ConvolutionSpec.Weights` of
+$`A`, writing $`S_i = s_0 \cdots s_{i-1}` for the product of the strides below layer $`i`:
 
-* `ConvolutionSpec.compositeLength A = 1 + Σ_i (k_i - 1) S_i` is the end-to-end filter length;
-* `ConvolutionSpec.compositeFilterPoly A w = Π_i (ofFn k_i (w i))(X^(S_i))` is the end-to-end
-  filter polynomial; its degree is less than `compositeLength A`
-  (`ConvolutionSpec.natDegree_compositeFilterPoly_lt`), so its first `compositeLength A`
+* $`\operatorname{compositeLength}(A) = 1 + \sum_i (k_i - 1) S_i` is the end-to-end filter length;
+* $`\operatorname{compositeFilterPoly}(A, w) = \prod_i \operatorname{ofFn}(k_i, w(i))(X^{S_i})` is
+  the end-to-end filter polynomial; its degree is less than
+  {forward_lean (ns := TauCeti.Neuromanifold.ConvolutionSpec)}`compositeLength A`
+  ({forward (full := TauCeti.Neuromanifold.ConvolutionSpec.natDegree_compositeFilterPoly_lt)}`ConvolutionSpec.natDegree_compositeFilterPoly_lt`),
+  so its first {forward_lean (ns := TauCeti.Neuromanifold.ConvolutionSpec)}`compositeLength A`
   coefficients determine it.
 
-When every hidden activation is the identity, every filter length is positive and the output
-length is positive, the input length is `(Π_i s_i) (d_L - 1) + compositeLength A`
-(`ConvolutionSpec.width_zero_eq_compositeLength`) and the bias-free realization is the single
-valid convolution with stride `Π_i s_i` and filter the first `compositeLength A` coefficients of
-`compositeFilterPoly A w` (`ConvolutionSpec.realizeWeights_eq_convolution`).
+When every hidden activation is the identity, every filter length is positive and the output length
+is positive, the input length is $`(\Pi_i(s_i))(d_L - 1) + \operatorname{compositeLength}(A)`
+({forward (full := TauCeti.Neuromanifold.ConvolutionSpec.width_zero_eq_compositeLength)}`ConvolutionSpec.width_zero_eq_compositeLength`)
+and the bias-free realization is the single valid convolution with stride $`\Pi_i s_i` and filter
+the first {forward_lean (ns := TauCeti.Neuromanifold.ConvolutionSpec)}`compositeLength A`
+coefficients of $`\operatorname{compositeFilterPoly}(A, w)`
+({forward (full := TauCeti.Neuromanifold.ConvolutionSpec.realizeWeights_eq_convolution)}`ConvolutionSpec.realizeWeights_eq_convolution`).
 
 ## References
 
@@ -52,10 +62,11 @@ namespace TauCeti.Neuromanifold
 
 variable {K : Type*} [CommSemiring K] [DecidableEq K]
 
-/-- Composing two valid convolutions gives a valid convolution: stride `s` with filter `v`
-followed by stride `t` with filter `w` is stride `s * t` with filter polynomial `v(X) · w(X^s)`
-(Kohn–Merkh–Montúfar–Trager, Proposition 2.2 and Remark 2.8). Any length equation `h` for the
-composite may be used; when `w` is nonempty it forces the filter length `r = s * (l - 1) + k`. -/
+/-- Composing two valid convolutions gives a valid convolution: stride {lean}`s` with filter
+{lean}`v` followed by stride {lean}`t` with filter {lean}`w` is stride $`s \cdot t` with filter
+polynomial $`v(X) \cdot w(X^s)` (Kohn–Merkh–Montúfar–Trager, Proposition 2.2 and Remark 2.8). Any
+length equation {lean}`h` for the composite may be used; when {lean}`w` is nonempty it forces the
+filter length $`r = s \cdot (l - 1) + k`. -/
 theorem convolution_comp_convolution {n m p k l s t r : ℕ} (h₁ : n = s * (m - 1) + k)
     (h₂ : m = t * (p - 1) + l) (h : n = s * t * (p - 1) + r) (v : Fin k → K)
     (w : Fin l → K) :
@@ -93,8 +104,8 @@ section Length
 
 variable {R : Type*}
 
-/-- The end-to-end filter length `1 + Σ_i (k_i - 1) s_0 ⋯ s_(i-1)` of a convolutional
-specification with filter lengths `k_i` and strides `s_i`. -/
+/-- The end-to-end filter length $`1 + \Sigma_i (k_i - 1) s_0 \cdots s_{i-1}` of a convolutional
+specification with filter lengths $`k_i` and strides $`s_i`. -/
 def compositeLength (A : ConvolutionSpec R L) : ℕ :=
   1 + ∑ i, (A.filterLength i - 1) * ∏ j ∈ Finset.Iio i, A.stride j
 
@@ -103,7 +114,7 @@ theorem compositeLength_def (A : ConvolutionSpec R L) :
     A.compositeLength = 1 + ∑ i, (A.filterLength i - 1) * ∏ j ∈ Finset.Iio i, A.stride j :=
   (rfl)
 
-/-- The end-to-end filter length of the empty network is `1`. -/
+/-- The end-to-end filter length of the empty network is $`1`. -/
 @[simp]
 theorem compositeLength_depth_zero (A : ConvolutionSpec R 0) : A.compositeLength = 1 := by
   simp [compositeLength_def]
@@ -113,9 +124,9 @@ theorem compositeLength_pos (A : ConvolutionSpec R L) : 0 < A.compositeLength :=
   rw [compositeLength_def]
   omega
 
-/-- Splitting off layer `0`: the end-to-end filter length of `A` is
-`s_0 (compositeLength A.tail - 1) + (k_0 - 1) + 1`, which is
-`s_0 (compositeLength A.tail - 1) + k_0` when `k_0 ≥ 1`. -/
+/-- Splitting off layer $`0`: the end-to-end filter length of {lean}`A` is
+$`s_0` times {lean}`compositeLength A.tail - 1`, plus $`(k_0 - 1) + 1`, which is
+$`s_0` times {lean}`compositeLength A.tail - 1`, plus $`k_0` when $`k_0 \ge 1`. -/
 theorem compositeLength_succ (A : ConvolutionSpec R (L + 1)) :
     A.compositeLength =
       A.stride 0 * (A.tail.compositeLength - 1) + (A.filterLength 0 - 1) + 1 := by
@@ -126,7 +137,7 @@ theorem compositeLength_succ (A : ConvolutionSpec R (L + 1)) :
   omega
 
 /-- For positive filter lengths and a nonempty output, the input length of a convolutional
-specification is `(Π_i s_i) (d_L - 1) + compositeLength A`
+specification is $`(\Pi_i(s_i))(d_L - 1) + \operatorname{compositeLength}(A)`
 (Kohn–Merkh–Montúfar–Trager, Proposition 2.2). -/
 theorem width_zero_eq_compositeLength (A : ConvolutionSpec R L)
     (hk : ∀ i, 0 < A.filterLength i) (hm : 0 < A.width (Fin.last L)) :
@@ -159,9 +170,9 @@ section FilterPolynomial
 
 variable {K : Type*} [CommSemiring K] [DecidableEq K]
 
-/-- The end-to-end filter polynomial `Π_i (ofFn k_i (w i))(X^(s_0 ⋯ s_(i-1)))` of the filters
-`w` of a convolutional specification (Kohn–Merkh–Montúfar–Trager, Proposition 2.6 and
-Remark 2.8). -/
+/-- The end-to-end filter polynomial
+$`\prod_i \operatorname{ofFn}(k_i, w(i))(X^{s_0 \cdots s_{i-1}})` of the filters {lean}`w` of a
+convolutional specification (Kohn–Merkh–Montúfar–Trager, Proposition 2.6 and Remark 2.8). -/
 noncomputable def compositeFilterPoly (A : ConvolutionSpec K L) (w : A.Weights) : K[X] :=
   ∏ i, (ofFn (A.filterLength i) (w i)).comp (X ^ ∏ j ∈ Finset.Iio i, A.stride j)
 
@@ -171,14 +182,15 @@ theorem compositeFilterPoly_def (A : ConvolutionSpec K L) (w : A.Weights) :
       ∏ i, (ofFn (A.filterLength i) (w i)).comp (X ^ ∏ j ∈ Finset.Iio i, A.stride j) :=
   (rfl)
 
-/-- The end-to-end filter polynomial of the empty network is `1`. -/
+/-- The end-to-end filter polynomial of the empty network is $`1`. -/
 @[simp]
 theorem compositeFilterPoly_depth_zero (A : ConvolutionSpec K 0) (w : A.Weights) :
     A.compositeFilterPoly w = 1 := by
   simp [compositeFilterPoly_def]
 
-/-- Splitting off layer `0`: the end-to-end filter polynomial of `A` is
-`(ofFn k_0 (w 0)) · P(X^(s_0))`, where `P` is the end-to-end filter polynomial of `A.tail`. -/
+/-- Splitting off layer $`0`: the end-to-end filter polynomial of {lean}`A` is
+$`(\operatorname{ofFn}(k_0, w(0))) \cdot P(X^{s_0})`, where $`P` is the end-to-end filter polynomial
+of {lean}`A.tail`. -/
 theorem compositeFilterPoly_succ (A : ConvolutionSpec K (L + 1)) (w : A.Weights) :
     A.compositeFilterPoly w =
       ofFn (A.filterLength 0) (w 0) * (A.tail.compositeFilterPoly (Fin.tail w)).comp
@@ -194,7 +206,7 @@ theorem compositeFilterPoly_succ (A : ConvolutionSpec K (L + 1)) (w : A.Weights)
   rw [comp_assoc, X_pow_comp, ← pow_mul, Fin.prod_Iio_succ]
 
 /-- The end-to-end filter polynomial has degree less than the end-to-end filter length, so the
-first `compositeLength A` coefficients determine it. -/
+first {lean}`compositeLength A` coefficients determine it. -/
 theorem natDegree_compositeFilterPoly_lt (A : ConvolutionSpec K L) (w : A.Weights) :
     (A.compositeFilterPoly w).natDegree < A.compositeLength := by
   induction L with
@@ -213,9 +225,9 @@ theorem natDegree_compositeFilterPoly_lt (A : ConvolutionSpec K L) (w : A.Weight
     exact (natDegree_mul_le).trans_lt (by omega)
 
 /-- A linear convolutional network is one valid convolution: if every hidden activation is the
-identity, every filter length is positive and the output is nonempty, the bias-free realization
-is the valid convolution with stride `Π_i s_i`, filter length `compositeLength A` and filter the
-coefficients of `compositeFilterPoly A w` (Kohn–Merkh–Montúfar–Trager, Proposition 2.2,
+identity, every filter length is positive and the output is nonempty, the bias-free realization is
+the valid convolution with stride $`\Pi_i s_i`, filter length {lean}`compositeLength A` and filter
+the coefficients of {lean}`compositeFilterPoly A w` (Kohn–Merkh–Montúfar–Trager, Proposition 2.2,
 Proposition 2.6 and Remark 2.8). -/
 theorem realizeWeights_eq_convolution (A : ConvolutionSpec K L) (hact : ∀ j, A.activation j = id)
     (hk : ∀ i, 0 < A.filterLength i) (hm : 0 < A.width (Fin.last L)) (w : A.Weights) :

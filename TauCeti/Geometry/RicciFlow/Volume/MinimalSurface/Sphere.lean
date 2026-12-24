@@ -8,18 +8,20 @@ module
 public import TauCeti.Geometry.RicciFlow.Volume.MinimalSurface.Basic
 import TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.Sphere
 
+set_option doc.verso true
+
 /-!
 # Area decay of a smooth minimal sphere under Ricci flow
 
 At an interior time, the area derivative of a smooth minimal immersion of a two-sphere
-is at most `-4π - (ρ / 2) A`, where `ρ` is a lower bound on ambient scalar curvature
-along the sphere. If this map achieves the infimum of a fixed family of `C¹` immersed
-spheres, then for every `ε > 0` the forward slopes of the family infimum are eventually
-below `-4π - (ρ / 2) W(t) + ε`.
+is at most $`-4\pi - (\rho / 2) A`, where $`\rho` is a lower bound on ambient scalar curvature
+along the sphere. If this map achieves the infimum of a fixed family of $`C^1` immersed
+spheres, then for every $`\varepsilon > 0` the forward slopes of the family infimum are eventually
+below $`-4\pi - (\rho / 2) W(t) + \varepsilon`.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Lemma 18.11.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Lemma 18.11.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/
@@ -32,7 +34,7 @@ open scoped ContDiff Manifold Topology
 namespace TauCeti.IsRicciFlowOn
 
 /-- For a manifold homeomorphic to the two-sphere, the Gauss–Bonnet contribution
-to minimal area variation is `-4π`. -/
+to minimal area variation is $`-4\pi`. -/
 private theorem eulerTerm_eq_neg_four_pi {M : Type} [TopologicalSpace M] [FiniteCWType M]
     (e : M ≃ₜ sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :
     -(2 * Real.pi * (eulerChar M : ℝ)) = -4 * Real.pi := by
@@ -50,7 +52,7 @@ variable {E M : Type} {F K N : Type*}
   {S : Set ℝ} {t : ℝ}
 
 /-- At an interior time of Ricci flow, a smooth minimal immersion of a two-sphere has
-area derivative at most `-4π - (ρ / 2) A`. The source may be any manifold homeomorphic
+area derivative at most $`-4\pi - (\rho / 2) A`. The source may be any manifold homeomorphic
 to the unit two-sphere. -/
 theorem exists_hasDerivAt_immersionVolume_le_of_homeomorph_sphere
     {f : M → N} (hf : ContMDiff 𝓘(ℝ, E) J ∞ f)
@@ -73,9 +75,9 @@ theorem exists_hasDerivAt_immersionVolume_le_of_homeomorph_sphere
       hf hinj hflow ht o hF hmin hρ
   simpa only [A, eulerTerm_eq_neg_four_pi e] using h
 
-/-- When a smooth minimal sphere attains the area infimum `W` of a fixed `C¹` family at
-an interior time `t`, the forward slopes of `W` are eventually less than
-`-4π - (ρ / 2) W(t) + ε` for every `ε > 0`. -/
+/-- When a smooth minimal sphere attains the area infimum $`W` of a fixed $`C^1` family at
+an interior time {lean}`t`, the forward slopes of $`W` are eventually less than
+$`-4\pi - (\rho / 2) W(t) + \varepsilon` for every $`\varepsilon > 0`. -/
 theorem eventually_slope_iInf_immersionVolume_lt_of_homeomorph_sphere
     {ι : Type*} (f : ι → M → N) (hf : ∀ i, ContMDiff 𝓘(ℝ, E) J 1 (f i))
     (hinj : ∀ i x, Function.Injective (mfderiv 𝓘(ℝ, E) J (f i) x))

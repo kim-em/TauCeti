@@ -12,6 +12,9 @@ import TauCeti.Algebra.MvPolynomial.Rename
 import TauCeti.FieldTheory.RealClosure.AbstractRolle
 import TauCeti.Geometry.RealAlgebraic.SignDetermination.Specialization
 import TauCeti.RingTheory.Polynomial.Subresultant.TarskiQuery
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semialgebraic Thom encodings and ordered-root regions in polynomial families
@@ -22,43 +25,44 @@ parameters. Consequently any condition on finitely many such queries is semialge
 
 The monic case reads the query off signed principal subresultant coefficients of a remainder,
 since remainder by a monic polynomial commutes with every coefficient specialization. An
-arbitrary root family agrees on each stratum of specialized degree `d` with its reductum
-below degree `d + 1`. In positive degree the leading coefficient of the reductum specializes
-to a nonzero element, and `Polynomial.integralNormalization` clears that coefficient.
+arbitrary root family agrees on each stratum of specialized degree $`d` with its reductum
+below degree $`d + 1`. In positive degree the leading coefficient of the reductum specializes
+to a nonzero element, and {name}`Polynomial.integralNormalization` clears that coefficient.
 In degree zero every query vanishes, including at zero specializations.
 
 Applying the Ben-Or–Kozen–Reif sign-moment inverse to the products of consecutive derivatives gives
 a uniform coefficient-sign description of each realized Thom encoding, of its position in the order
-of distinct roots, and of the strict comparisons (`<`, `>`) between a polynomial threshold `T(x)`
+of distinct roots, and of the strict comparisons ($`<`, $`>`) between a polynomial threshold $`T(x)`
 and the root with a prescribed Thom encoding or a prescribed root index. Equality with a
-Thom-encoded root follows directly from polynomial sign conditions. Equality with a prescribed
-root index is given by `TauCeti.isSemialgebraic_setOf_mem_roots_card_roots_lt_and_eval_eq` in
-`TauCeti.Geometry.RealAlgebraic.Semialgebraic.RootCount`. In cylinder coordinates over `R ^ n`,
-this file describes the regions strictly below and strictly above the `i`-th distinct root.
+Thom-encoded root follows directly from polynomial sign conditions. Equality with a prescribed root
+index is given by {name}`TauCeti.isSemialgebraic_setOf_mem_roots_card_roots_lt_and_eval_eq` in
+{module}`TauCeti.Geometry.RealAlgebraic.Semialgebraic.RootCount`. In cylinder coordinates over
+$`R^n`, this file describes the regions strictly below and strictly above the $`i`-th distinct root.
 
 ## Main declarations
 
-* `TauCeti.isSemialgebraic_setOf_tarskiQuery_map_eval_eq`: one Tarski-query fiber is semialgebraic.
-* `TauCeti.isSemialgebraic_setOf_tarskiQuery_map_eval`: any condition on finitely many Tarski
-  queries is semialgebraic.
-* `TauCeti.isSemialgebraic_setOf_exists_root_derivative_signs_eq`: realization of a prescribed
-  derivative-sign word by a root of the specialization.
-* `TauCeti.isSemialgebraic_setOf_mem_roots_derivative_signs_eq_and_eval_eq`,
-  `TauCeti.isSemialgebraic_setOf_mem_roots_derivative_signs_eq_and_eval_lt`,
-  `TauCeti.isSemialgebraic_setOf_mem_roots_derivative_signs_eq_and_lt_eval`: comparison of a
-  polynomial evaluation `T(x)` with a Thom-encoded root.
-* `TauCeti.isSemialgebraic_setOf_mem_roots_derivative_signs_eq_and_card_roots_lt`: realization of a
-  Thom encoding by the `i`-th distinct root.
-* `TauCeti.isSemialgebraic_setOf_mem_roots_card_roots_lt_and_eval_lt`,
-  `TauCeti.isSemialgebraic_setOf_mem_roots_card_roots_lt_and_lt_eval`,
-  `TauCeti.isSemialgebraic_setOf_lt_root_card_roots_lt`,
-  `TauCeti.isSemialgebraic_setOf_gt_root_card_roots_lt`: the regions strictly below
-  and strictly above the `i`-th distinct root.
+* {forward}`TauCeti.isSemialgebraic_setOf_tarskiQuery_map_eval_eq`: one Tarski-query fiber is
+  semialgebraic.
+* {forward}`TauCeti.isSemialgebraic_setOf_tarskiQuery_map_eval`: any condition on finitely many
+  Tarski queries is semialgebraic.
+* {forward}`TauCeti.isSemialgebraic_setOf_exists_root_derivative_signs_eq`: realization of a
+  prescribed derivative-sign word by a root of the specialization.
+* {forward}`TauCeti.isSemialgebraic_setOf_mem_roots_derivative_signs_eq_and_eval_eq`,
+  {forward}`TauCeti.isSemialgebraic_setOf_mem_roots_derivative_signs_eq_and_eval_lt`,
+  {forward}`TauCeti.isSemialgebraic_setOf_mem_roots_derivative_signs_eq_and_lt_eval`: comparison of
+  a polynomial evaluation $`T(x)` with a Thom-encoded root.
+* {forward}`TauCeti.isSemialgebraic_setOf_mem_roots_derivative_signs_eq_and_card_roots_lt`:
+  realization of a Thom encoding by the $`i`-th distinct root.
+* {forward}`TauCeti.isSemialgebraic_setOf_mem_roots_card_roots_lt_and_eval_lt`,
+  {forward}`TauCeti.isSemialgebraic_setOf_mem_roots_card_roots_lt_and_lt_eval`,
+  {forward}`TauCeti.isSemialgebraic_setOf_lt_root_card_roots_lt`,
+  {forward}`TauCeti.isSemialgebraic_setOf_gt_root_card_roots_lt`: the regions strictly below
+  and strictly above the $`i`-th distinct root.
 
 ## References
 
 S. Basu, R. Pollack, and M.-F. Roy,
-[*Algorithms in Real Algebraic Geometry*](https://doi.org/10.1007/3-540-33099-2),
+[_Algorithms in Real Algebraic Geometry_](https://doi.org/10.1007/3-540-33099-2),
 second edition, Chapters 4 and 10.
 -/
 
@@ -73,9 +77,11 @@ section Domain
 
 variable {σ R : Type*} [CommRing R] [IsDomain R] [LinearOrder R]
 
-/-- **Equality with a Thom-encoded root.** For a polynomial `T` and sign word `τ`, the parameters
-`x` at which `P.map (MvPolynomial.eval x)` has a root `r ∈ roots.toFinset` with derivative signs
-`τ` and `MvPolynomial.eval x T = r` form a semialgebraic set. -/
+/-- *Equality with a Thom-encoded root.* For a polynomial {lean}`T` and sign word {lean}`τ`, the
+parameters $`x` at which the image of {lean}`P` under {name}`Polynomial.map` along
+{name}`MvPolynomial.eval` at $`x` has a root $`r` in the distinct roots ({name}`Polynomial.roots`,
+{name}`Multiset.toFinset`) with derivative signs {lean}`τ` and $`\operatorname{eval}(x, T) = r`
+(with {name}`MvPolynomial.eval`) form a semialgebraic set. -/
 theorem isSemialgebraic_setOf_mem_roots_derivative_signs_eq_and_eval_eq
     (P : (MvPolynomial σ R)[X]) (T : MvPolynomial σ R) (τ : Fin P.natDegree → SignType) :
     IsSemialgebraic {x : σ → R | ∃ r ∈ (P.map (MvPolynomial.eval x)).roots.toFinset,
@@ -191,9 +197,10 @@ theorem isSemialgebraic_setOf_tarskiQuery_map_eval
   exact .biUnion (toFinite _) fun v _ => .iInter fun i =>
     isSemialgebraic_setOf_tarskiQuery_map_eval_eq P (Q i) (v i)
 
-/-- At any specialization `P.map (MvPolynomial.eval x)`, the `τ`-entry of the BKR sign-moment
-inverse applied to the Tarski queries of products of consecutive derivatives equals `1` exactly
-when `P.map (MvPolynomial.eval x)` has a distinct root with derivative signs `τ`. -/
+/-- At any specialization {lean}`P.map (MvPolynomial.eval x)`, the {lean}`τ`-entry of the BKR
+sign-moment inverse applied to the Tarski queries of products of consecutive derivatives equals $`1`
+exactly when {lean}`P.map (MvPolynomial.eval x)` has a distinct root with derivative signs
+{lean}`τ`. -/
 private theorem fullInverse_mulVec_tarskiQuery_derivative_eq_one_iff
     (P : (MvPolynomial σ R)[X]) (x : σ → R) (τ : Fin P.natDegree → SignType) :
     (SignDetermination.fullInverse (Fin P.natDegree) *ᵥ
@@ -214,10 +221,11 @@ private theorem fullInverse_mulVec_tarskiQuery_derivative_eq_one_iff
     simp only [Multiset.mem_toFinset, Polynomial.mem_roots hp, IsRoot.def,
       ite_eq_left_iff, zero_ne_one, imp_false, not_not]
 
-/-- **Uniform Thom-encoding realization.** For a prescribed sign word on the derivatives of orders
-`1, …, P.natDegree`, the parameters at which the specialized polynomial has a root with those
-derivative signs form a semialgebraic set. The family need not be monic. Where it specializes to
-zero, every point is a root and every derivative vanishes, so only the zero word is realized. -/
+/-- *Uniform Thom-encoding realization.* For a prescribed sign word on the derivatives of orders
+$`1, \ldots, \operatorname{natDegree}(P)`, the parameters at which the specialized polynomial has a
+root with those derivative signs form a semialgebraic set. The family need not be monic. Where it
+specializes to zero, every point is a root and every derivative vanishes, so only the zero word is
+realized. -/
 theorem isSemialgebraic_setOf_exists_root_derivative_signs_eq
     (P : (MvPolynomial σ R)[X]) (τ : Fin P.natDegree → SignType) :
     IsSemialgebraic {x : σ → R | ∃ r : R,
@@ -254,8 +262,8 @@ theorem isSemialgebraic_setOf_exists_root_derivative_signs_eq
       (isSemialgebraic_setOf_tarskiQuery_map_eval P Q Φ))
   by_cases hτ : τ = 0 <;> simp [hτ]
 
-/-- Two roots of `P.map (MvPolynomial.eval x)` with the same consecutive derivative signs
-of orders `1, …, P.natDegree` are equal. -/
+/-- Two roots of {lean}`P.map (MvPolynomial.eval x)` with the same consecutive derivative signs
+of orders $`1, \ldots, \operatorname{natDegree}(P)` are equal. -/
 private theorem eq_of_mem_roots_derivative_signs_eq {P : (MvPolynomial σ R)[X]} {x : σ → R}
     {τ : Fin P.natDegree → SignType} {r r' : R}
     (hr : r ∈ (P.map (MvPolynomial.eval x)).roots.toFinset)
@@ -311,9 +319,11 @@ private theorem isSemialgebraic_setOf_mem_roots_derivative_signs_eq_and
     have hr' := Multiset.mem_toFinset.mpr ((Polynomial.mem_roots hp).mpr hr)
     exact ⟨r, hr', hτ, (hcmp hr' hτ).mpr h⟩
 
-/-- **Strict inequality below a Thom-encoded root.** For a polynomial `T` and sign word `τ`, the
-parameters `x` at which `P.map (MvPolynomial.eval x)` has a root `r ∈ roots.toFinset` with
-derivative signs `τ` and `MvPolynomial.eval x T < r` form a semialgebraic set. -/
+/-- *Strict inequality below a Thom-encoded root.* For a polynomial {lean}`T` and sign word
+{lean}`τ`, the parameters $`x` at which the image of {lean}`P` under {name}`Polynomial.map` along
+{name}`MvPolynomial.eval` at $`x` has a root $`r` in the distinct roots ({name}`Polynomial.roots`,
+{name}`Multiset.toFinset`) with derivative signs {lean}`τ` and $`\operatorname{eval}(x, T) < r`
+(with {name}`MvPolynomial.eval`) form a semialgebraic set. -/
 theorem isSemialgebraic_setOf_mem_roots_derivative_signs_eq_and_eval_lt
     (P : (MvPolynomial σ R)[X]) (T : MvPolynomial σ R) (τ : Fin P.natDegree → SignType) :
     IsSemialgebraic {x : σ → R | ∃ r ∈ (P.map (MvPolynomial.eval x)).roots.toFinset,
@@ -326,9 +336,11 @@ theorem isSemialgebraic_setOf_mem_roots_derivative_signs_eq_and_eval_lt
       Polynomial.lt_iff_thomLT_cons_derivativeSign_of_eval_eq_zero_right hd
         RealClosure.polynomialRolle_of_isRealClosed hp hr)
 
-/-- **Strict inequality above a Thom-encoded root.** For a polynomial `T` and sign word `τ`, the
-parameters `x` at which `P.map (MvPolynomial.eval x)` has a root `r ∈ roots.toFinset` with
-derivative signs `τ` and `r < MvPolynomial.eval x T` form a semialgebraic set. -/
+/-- *Strict inequality above a Thom-encoded root.* For a polynomial {lean}`T` and sign word
+{lean}`τ`, the parameters $`x` at which the image of {lean}`P` under {name}`Polynomial.map` along
+{name}`MvPolynomial.eval` at $`x` has a root $`r` in the distinct roots ({name}`Polynomial.roots`,
+{name}`Multiset.toFinset`) with derivative signs {lean}`τ` and $`r < \operatorname{eval}(x, T)`
+(with {name}`MvPolynomial.eval`) form a semialgebraic set. -/
 theorem isSemialgebraic_setOf_mem_roots_derivative_signs_eq_and_lt_eval
     (P : (MvPolynomial σ R)[X]) (T : MvPolynomial σ R) (τ : Fin P.natDegree → SignType) :
     IsSemialgebraic {x : σ → R | ∃ r ∈ (P.map (MvPolynomial.eval x)).roots.toFinset,
@@ -341,10 +353,11 @@ theorem isSemialgebraic_setOf_mem_roots_derivative_signs_eq_and_lt_eval
       Polynomial.lt_iff_thomLT_cons_derivativeSign_of_eval_eq_zero_left hd
         RealClosure.polynomialRolle_of_isRealClosed hp hr)
 
-/-- **Thom-encoding realization with prescribed root index.** For a sign word `τ` and index `i`,
-the parameters `x` at which `P.map (MvPolynomial.eval x)` has a root `r ∈ roots.toFinset` with
-derivative signs `τ` and with exactly `i` distinct roots strictly below `r` form a semialgebraic
-set. -/
+/-- *Thom-encoding realization with prescribed root index.* For a sign word {lean}`τ` and index
+{lean}`i`, the parameters $`x` at which the image of {lean}`P` under {name}`Polynomial.map` along
+{name}`MvPolynomial.eval` at $`x` has a root $`r` in the distinct roots ({name}`Polynomial.roots`,
+{name}`Multiset.toFinset`) with derivative signs {lean}`τ` and with exactly {lean}`i` distinct roots
+strictly below $`r` form a semialgebraic set. -/
 theorem isSemialgebraic_setOf_mem_roots_derivative_signs_eq_and_card_roots_lt
     (P : (MvPolynomial σ R)[X]) (τ : Fin P.natDegree → SignType) (i : ℕ) :
     IsSemialgebraic {x : σ → R | ∃ r ∈ (P.map (MvPolynomial.eval x)).roots.toFinset,
@@ -407,10 +420,11 @@ private theorem isSemialgebraic_setOf_mem_roots_card_roots_lt_and
     fun ⟨_, ⟨r, hr, hτ, hcard⟩, ⟨r', hr', hτ', hΦ⟩⟩ =>
       ⟨r, hr, hcard, eq_of_mem_roots_derivative_signs_eq hr hr' hτ hτ' ▸ hΦ⟩⟩
 
-/-- **Region where a polynomial lies strictly below the `i`-th distinct root.** For polynomials `P`
-and `T`, the parameters `x` at which `P.map (MvPolynomial.eval x)` has an `i`-th distinct root `r`
-(with `i` distinct roots strictly below `r`, so `i = 0` is the smallest root)
-and `MvPolynomial.eval x T < r` form a semialgebraic set. -/
+/-- *Region where a polynomial lies strictly below the {lean}`i`-th distinct root.* For polynomials
+{lean}`P` and {lean}`T`, the parameters $`x` at which the image of {lean}`P` under
+{name}`Polynomial.map` along {name}`MvPolynomial.eval` at $`x` has an {lean}`i`-th distinct root
+$`r` (with {lean}`i` distinct roots strictly below $`r`, so $`i = 0` is the smallest root) and
+$`\operatorname{eval}(x, T) < r` (with {name}`MvPolynomial.eval`) form a semialgebraic set. -/
 theorem isSemialgebraic_setOf_mem_roots_card_roots_lt_and_eval_lt
     (P : (MvPolynomial σ R)[X]) (T : MvPolynomial σ R) (i : ℕ) :
     IsSemialgebraic {x : σ → R | ∃ r ∈ (P.map (MvPolynomial.eval x)).roots.toFinset,
@@ -420,10 +434,11 @@ theorem isSemialgebraic_setOf_mem_roots_card_roots_lt_and_eval_lt
     (fun x r => MvPolynomial.eval x T < r)
     (isSemialgebraic_setOf_mem_roots_derivative_signs_eq_and_eval_lt P T)
 
-/-- **Region where a polynomial lies strictly above the `i`-th distinct root.** For polynomials `P`
-and `T`, the parameters `x` at which `P.map (MvPolynomial.eval x)` has an `i`-th distinct root `r`
-(with `i` distinct roots strictly below `r`, so `i = 0` is the smallest root)
-and `r < MvPolynomial.eval x T` form a semialgebraic set. -/
+/-- *Region where a polynomial lies strictly above the {lean}`i`-th distinct root.* For polynomials
+{lean}`P` and {lean}`T`, the parameters $`x` at which the image of {lean}`P` under
+{name}`Polynomial.map` along {name}`MvPolynomial.eval` at $`x` has an {lean}`i`-th distinct root
+$`r` (with {lean}`i` distinct roots strictly below $`r`, so $`i = 0` is the smallest root) and
+$`r < \operatorname{eval}(x, T)` (with {name}`MvPolynomial.eval`) form a semialgebraic set. -/
 theorem isSemialgebraic_setOf_mem_roots_card_roots_lt_and_lt_eval
     (P : (MvPolynomial σ R)[X]) (T : MvPolynomial σ R) (i : ℕ) :
     IsSemialgebraic {x : σ → R | ∃ r ∈ (P.map (MvPolynomial.eval x)).roots.toFinset,
@@ -435,10 +450,10 @@ theorem isSemialgebraic_setOf_mem_roots_card_roots_lt_and_lt_eval
 
 variable {n : ℕ}
 
-/-- **The region strictly below the `i`-th distinct root in cylinder coordinates.** The points of
-`R ^ (n + 1)` whose coordinate `0` lies strictly below the `i`-th distinct root of the
-specialization of `P` at the remaining coordinates form a semialgebraic set. Here `i` counts
-distinct roots strictly below that root, so `i = 0` is the smallest root. -/
+/-- *The region strictly below the {lean}`i`-th distinct root in cylinder coordinates.* The points
+of $`R^{n + 1}` whose coordinate $`0` lies strictly below the {lean}`i`-th distinct root of the
+specialization of {lean}`P` at the remaining coordinates form a semialgebraic set. Here {lean}`i`
+counts distinct roots strictly below that root, so $`i = 0` is the smallest root. -/
 theorem isSemialgebraic_setOf_lt_root_card_roots_lt
     (P : (MvPolynomial (Fin n) R)[X]) (i : ℕ) :
     IsSemialgebraic {y : Fin (n + 1) → R |
@@ -451,10 +466,10 @@ theorem isSemialgebraic_setOf_lt_root_card_roots_lt
   simp only [mem_ofPred_eq, Q, map_eval_map_rename, MvPolynomial.eval_X, Fin.tail_def,
     Function.comp_def]
 
-/-- **The region strictly above the `i`-th distinct root in cylinder coordinates.** The points of
-`R ^ (n + 1)` whose coordinate `0` lies strictly above the `i`-th distinct root of the
-specialization of `P` at the remaining coordinates form a semialgebraic set. Here `i` counts
-distinct roots strictly below that root, so `i = 0` is the smallest root. -/
+/-- *The region strictly above the {lean}`i`-th distinct root in cylinder coordinates.* The points
+of $`R^{n + 1}` whose coordinate $`0` lies strictly above the {lean}`i`-th distinct root of the
+specialization of {lean}`P` at the remaining coordinates form a semialgebraic set. Here {lean}`i`
+counts distinct roots strictly below that root, so $`i = 0` is the smallest root. -/
 theorem isSemialgebraic_setOf_gt_root_card_roots_lt
     (P : (MvPolynomial (Fin n) R)[X]) (i : ℕ) :
     IsSemialgebraic {y : Fin (n + 1) → R |

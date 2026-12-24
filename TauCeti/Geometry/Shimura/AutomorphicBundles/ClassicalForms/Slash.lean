@@ -10,34 +10,40 @@ public import TauCeti.Algebra.Group.AutomorphyFactor.Basic
 
 import TauCeti.Analysis.Complex.UpperHalfPlane.MoebiusAction
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The slash action of an automorphy factor
 
-Let a monoid `G` act on the left on `X`, let a group `H` act distributively on an additive monoid
-`V`, and let `J : β → AutomorphyFactor G X H` be a family of automorphy factors indexed by weights
-`k : β`. This file constructs the slash action of `J` on functions `X → V`,
+Let a monoid $`G` act on the left on $`X`, let a group $`H` act distributively on an additive monoid
+$`V`, and let $`J : \beta \to \operatorname{AutomorphyFactor}(G, X, H)` be a family of automorphy
+factors indexed by weights $`k : \beta`. This file constructs the slash action of $`J` on functions
+$`X \to V`,
 
-`(f ∣[k] g) x = (J k g x)⁻¹ • f (g • x)`,
+$`(f \mid[k] g) x = (J k g x)^{-1} \cdot f (g \cdot x)`,
 
-as an instance of Mathlib's `SlashAction`
-(`TauCeti.AutomorphicBundles.slashActionOfAutomorphyFactor`). It is a right action,
-`f ∣[k] (g * h) = (f ∣[k] g) ∣[k] h`, which is where the shifted base point of the cocycle law is
-needed. A function is invariant under the weight-`k` slash action exactly when it
-satisfies the transformation law `f (g • x) = J k g x • f x`, that is, when it is a section of
-`J k`. Changing the frame of every `J k` by `u` intertwines the two slash actions with
-multiplication by `u`.
+as an instance of Mathlib's {name}`SlashAction`
+({forward}`TauCeti.AutomorphicBundles.slashActionOfAutomorphyFactor`). It is a right action,
+$`f \mid_k (g * h) = (f \mid_k g) \mid_k h`, which is where the shifted base point of the cocycle
+law is needed. A function is invariant under the weight-$`k` slash action exactly when it satisfies
+the transformation law $`f (g \cdot x) = J k g x \cdot f x`, that is, when it is a section of
+$`J(k)`. Changing the frame of every $`J(k)` by $`u` intertwines the two slash actions with
+multiplication by $`u`.
 
-For the scalar factor `J g τ = c τ + d` of `g = [a, b; c, d] ∈ SL(2, R)` acting on the upper
-half-plane, with values in `ℂˣ` (`TauCeti.AutomorphicBundles.denomAutomorphyFactor`), the slash
-action of its powers `k ↦ J ^ k` on `ℍ → ℂ` is Mathlib's weight-`k` slash action of `SL(2, ℤ)`
-(`TauCeti.AutomorphicBundles.slashActionOfAutomorphyFactor_denom`). The slash action of the full
-group `GL(2, ℝ)` is not of this form: for matrices of negative determinant it involves complex
-conjugation, which no `ℂ`-linear factor reproduces.
+For the scalar factor $`J g \tau = c \tau + d` of $`g = [a, b; c, d] \in \operatorname{SL}(2, R)`
+acting on the upper half-plane, with values in $`\mathbb{C}^x`
+({forward}`TauCeti.AutomorphicBundles.denomAutomorphyFactor`), the slash action of its powers
+$`k \mapsto J^k` on $`\mathbb{H} \to \mathbb{C}` is Mathlib's weight-$`k` slash action of
+$`\operatorname{SL}(2, \mathbb{Z})`
+({forward}`TauCeti.AutomorphicBundles.slashActionOfAutomorphyFactor_denom`). The slash action of the
+full group $`\operatorname{GL}(2, \mathbb{R})` is not of this form: for matrices of negative
+determinant it involves complex conjugation, which no $`\mathbb{C}`-linear factor reproduces.
 
 ## References
 
-* Kai-Wen Lan, *An example-based introduction to Shimura varieties*, §4.2.7, p. 49.
+* Kai-Wen Lan, _An example-based introduction to Shimura varieties_, §4.2.7, p. 49.
 -/
 
 public section
@@ -51,8 +57,8 @@ section Slash
 variable {β G X H V : Type*} [Monoid G] [MulAction G X] [Group H] [AddMonoid V]
   [DistribMulAction H V]
 
-/-- The slash action `(f ∣[k] g) x = (J k g x)⁻¹ • f (g • x)` of a family `J` of automorphy factors,
-indexed by weights `k : β`, on functions `X → V`. -/
+/-- The slash action $`(f \mid[k] g) x = (J k g x)^{-1} \cdot f (g \cdot x)` of a family {lean}`J`
+of automorphy factors, indexed by weights $`k : \beta`, on functions $`X \to V`. -/
 @[instance_reducible]
 def slashActionOfAutomorphyFactor (J : β → AutomorphyFactor G X H) :
     SlashAction β G (X → V) where
@@ -67,16 +73,16 @@ theorem slashActionOfAutomorphyFactor_map_apply (J : β → AutomorphyFactor G X
     (f : X → V) (x : X) :
     (slashActionOfAutomorphyFactor J).map k g f x = (J k g x)⁻¹ • f (g • x) := (rfl)
 
-/-- A function is fixed by the weight-`k` slash action of `g` if and only if it satisfies the
-transformation law `f (g • x) = J k g x • f x` at every point. -/
+/-- A function is fixed by the weight-{lean}`k` slash action of {lean}`g` if and only if it
+satisfies the transformation law $`f (g \cdot x) = J k g x \cdot f x` at every point. -/
 theorem slashActionOfAutomorphyFactor_map_eq_self_iff (J : β → AutomorphyFactor G X H) (k : β)
     (g : G) (f : X → V) :
     (slashActionOfAutomorphyFactor J).map k g f = f ↔ ∀ x, f (g • x) = J k g x • f x := by
   simp only [funext_iff, slashActionOfAutomorphyFactor_map_apply, inv_smul_eq_iff]
 
-/-- A function is invariant under the weight-`k` slash action if and only if it satisfies the
-transformation law `f (g • x) = J k g x • f x`, that is, if it is a section of `J k`
-(`TauCeti.AutomorphicBundles.AutomorphyFactor.mem_sections_iff`). -/
+/-- A function is invariant under the weight-{lean}`k` slash action if and only if it satisfies the
+transformation law $`f (g \cdot x) = J k g x \cdot f x`, that is, if it is a section of {lean}`J k`
+({name}`TauCeti.AutomorphicBundles.AutomorphyFactor.mem_sections_iff`). -/
 theorem slashActionOfAutomorphyFactor_invariant_iff (J : β → AutomorphyFactor G X H) (k : β)
     (f : X → V) :
     (∀ g, (slashActionOfAutomorphyFactor J).map k g f = f) ↔
@@ -84,7 +90,8 @@ theorem slashActionOfAutomorphyFactor_invariant_iff (J : β → AutomorphyFactor
   forall_congr' fun g ↦ slashActionOfAutomorphyFactor_map_eq_self_iff J k g f
 
 /-- The slash action commutes with every scalar action on the coefficients that commutes with the
-action of `H`; for `H = V ≃ₗ[R] V` it is `R`-linear. -/
+action of {lean}`H`; for $`H` the group of $`R`-linear automorphisms of $`V` it is {lean}`R`-linear.
+-/
 theorem slashActionOfAutomorphyFactor_map_smul {R : Type*} [SMul R V] [SMulCommClass H R V]
     (J : β → AutomorphyFactor G X H) (k : β) (g : G) (r : R) (f : X → V) :
     (slashActionOfAutomorphyFactor J).map k g (r • f) =
@@ -97,9 +104,9 @@ theorem slashActionOfAutomorphyFactor_map_of_eq_one {J : β → AutomorphyFactor
     (slashActionOfAutomorphyFactor J).map k g f = fun x ↦ f (g • x) :=
   funext fun x ↦ by simp [slashActionOfAutomorphyFactor_map_apply, hJ]
 
-/-- Changing the frame of each factor `J k` by `u k` intertwines the two slash actions with
-multiplication by `u k`: slashing `x ↦ u k x • f x` for the frame-changed family gives
-`x ↦ u k x • (f ∣[k] g) x`. -/
+/-- Changing the frame of each factor {lean}`J k` by {lean}`u k` intertwines the two slash actions
+with multiplication by {lean}`u k`: slashing $`x \mapsto u k x \cdot f x` for the frame-changed
+family gives $`x \mapsto u k x \cdot (f \mid[k] g) x`. -/
 theorem slashActionOfAutomorphyFactor_changeFrame_map (J : β → AutomorphyFactor G X H)
     (u : β → X → H) (k : β) (g : G) (f : X → V) :
     (slashActionOfAutomorphyFactor fun k ↦ (J k).changeFrame (u k)).map k g
@@ -115,8 +122,9 @@ section Modular
 
 open _root_.UpperHalfPlane Matrix.SpecialLinearGroup
 
-/-- The scalar automorphy factor `(g, τ) ↦ c τ + d` of `g = [a, b; c, d] ∈ SL(2, R)` acting on the
-upper half-plane, with values in `ℂˣ`. -/
+/-- The scalar automorphy factor $`(g, \tau) \mapsto c \tau + d` of
+$`g = [a, b; c, d] \in \operatorname{SL}(2, R)` acting on the upper half-plane, with values in
+$`\mathbb{C}^x`. -/
 noncomputable def denomAutomorphyFactor (R : Type*) [CommRing R] [Algebra R ℝ] :
     AutomorphyFactor SL(2, R) ℍ ℂˣ where
   toFun g τ := Units.mk0 (denom (mapGL ℝ g) τ) (denom_ne_zero _ _)
@@ -127,8 +135,8 @@ noncomputable def denomAutomorphyFactor (R : Type*) [CommRing R] [Algebra R ℝ]
 theorem coe_denomAutomorphyFactor_apply (R : Type*) [CommRing R] [Algebra R ℝ] (g : SL(2, R))
     (τ : ℍ) : (denomAutomorphyFactor R g τ : ℂ) = denom (mapGL ℝ g) τ := (rfl)
 
-/-- The slash action of the powers of the modular factor `c τ + d` is Mathlib's weight-`k` slash
-action of `SL(2, ℤ)` on `ℍ → ℂ`. -/
+/-- The slash action of the powers of the modular factor $`c \tau + d` is Mathlib's weight-{lean}`k`
+slash action of $`\operatorname{SL}(2, \mathbb{Z})` on $`\mathbb{H} \to \mathbb{C}`. -/
 theorem slashActionOfAutomorphyFactor_denom (k : ℤ) (g : SL(2, ℤ)) (f : ℍ → ℂ) :
     (slashActionOfAutomorphyFactor fun k : ℤ ↦ denomAutomorphyFactor ℤ ^ k).map k g f =
       f ∣[k] g := by

@@ -15,57 +15,66 @@ import TauCeti.Analysis.InnerProductSpace.NormPow
 import TauCeti.Analysis.InnerProductSpace.Symmetric.Projection
 import TauCeti.MeasureTheory.Function.L1Space.Integrable
 import TauCeti.Topology.MetricSpace.SeparatedBalls
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The weighted monotonicity identity for Euclidean varifolds
 
-Let `E` be a finite-dimensional real inner product space, `W ⊆ E` open, `V` a `k`-varifold on `W`
-and `x ∈ E`. The monotonicity formula compares the mass ratios `ρ⁻ᵏ ‖V‖(B_ρ(x))` at different
-radii by testing the first variation of `V` with radial vector fields. This file proves its
-differential form for a smooth cut-off of the ball and a weight.
+Let $`E` be a finite-dimensional real inner product space, $`W \subseteq E` open, $`V` a
+$`k`-varifold on $`W` and $`x \in E`. The monotonicity formula compares the mass ratios
+$`\rho^{-k} \|V\|(B_{\rho}(x))` at different radii by testing the first variation of $`V` with
+radial vector fields. This file proves its differential form for a smooth cut-off of the ball and a
+weight.
 
-Let `φ : ℝ → ℝ` be a `C¹` profile, constant near `0` and vanishing on `[1, ∞)`, `h : E → ℝ` a
-weight that is `C¹` on `W` and `ρ > 0` with the closed ball of radius `ρ` about `x` in `W`. Write
-`r = ‖y - x‖`. The **radial cut-off field** `X_ρ(y) = φ(r / ρ) h(y) (y - x)` is a `C¹` test vector
-field on `W` (`Euclidean.radialCutoffField`). Along a plane `P ∈ G(E, k)` its tangential divergence
+Let $`\varphi : \mathbb{R} \to \mathbb{R}` be a $`C^1` profile, constant near $`0` and vanishing on
+$`[1, \infty)`, $`h : E \to \mathbb{R}` a weight that is $`C^1` on $`W` and $`\rho > 0` with the
+closed ball of radius $`\rho` about $`x` in $`W`. Write $`r = \|y - x\|`. The *radial cut-off field*
+$`X_{\rho}(y) = \varphi(r / \rho) h(y) (y - x)` is a $`C^1` test vector field on $`W`
+({forward}`Euclidean.radialCutoffField`). Along a plane $`P \in G(E, k)` its tangential divergence
 is
 
-`div_P X_ρ (y) = k φ(r / ρ) h(y) + (r / ρ) φ'(r / ρ) h(y) (1 - |P^⊥(y - x)|² / r²)
-  + φ(r / ρ) ⟪P(y - x), ∇h(y)⟫`
+$`\operatorname{div}_P X_{\rho}(y) = k \varphi(r / \rho) h(y) + (r / \rho) \varphi'(r / \rho) h(y) (1 - |P^{\perp}(y - x)|^2 / r^2) + \varphi(r / \rho) \langle P(y - x), \nabla h(y) \rangle`
 
-(`Euclidean.tangentialDivergence_comp_norm_sub_div_mul_smul_sub`), where `P^⊥ = 1 - P` is the
-projection onto the orthogonal complement of the plane; integrating against `V` computes
-`δV(X_ρ)` (`Euclidean.firstVariation_radialCutoffField`). Since `(r / ρ) φ'(r / ρ)` is `-ρ`
-times the derivative of `φ(r / ρ)` in `ρ`, differentiating under the integral sign
-(`Euclidean.hasDerivAt_integral_comp_norm_sub_div_mul`) turns this into the **weighted
-monotonicity identity** (`Euclidean.hasDerivAt_zpow_neg_mul_integral_comp_norm_sub_div_mul`): for
-`I(ρ) = ∫ φ(r / ρ) h d‖V‖` and `J(ρ) = ∫ φ(r / ρ) h |P^⊥(y - x)|² r⁻² dV(y, P)`,
+({forward}`Euclidean.tangentialDivergence_comp_norm_sub_div_mul_smul_sub`), where
+{forward_lean}`P^⊥ = 1 - P` is the projection onto the orthogonal complement of the plane;
+integrating against $`V` computes $`\delta V(X_{\rho})`
+({forward}`Euclidean.firstVariation_radialCutoffField`). Since $`(r / \rho) \varphi'(r / \rho)` is
+$`-\rho` times the derivative of $`\varphi(r / \rho)` in $`\rho`, differentiating under the integral
+sign ({forward}`Euclidean.hasDerivAt_integral_comp_norm_sub_div_mul`) turns this into the *weighted
+monotonicity identity*
+({forward}`Euclidean.hasDerivAt_zpow_neg_mul_integral_comp_norm_sub_div_mul`): for
+$`I(\rho) = \int \varphi(r / \rho) h \, d\|V\|` and
+$`J(\rho) = \int \varphi(r / \rho) h |P^{\perp}(y - x)|^2 r^{-2} \, dV(y, P)`,
 
-`d/dρ (ρ⁻ᵏ I(ρ)) = ρ⁻ᵏ J'(ρ) + ρ⁻ᵏ⁻¹ (∫ φ(r / ρ) ⟪P(y - x), ∇h(y)⟫ dV(y, P) - δV(X_ρ))`.
+$`\frac{d}{d\rho} (\rho^{-k} I(\rho)) = \rho^{-k} J'(\rho) + \rho^{-k-1} \left(\int \varphi(r / \rho) \langle P(y - x), \nabla h(y) \rangle \, dV(y, P) - \delta V(X_{\rho})\right)`.
 
-For `h = 1` and profiles `φ` increasing to the indicator of `(-∞, 1)`, `I(ρ)` tends to
-`‖V‖(B_ρ(x))`; this is how the identity leads to the monotonicity identity for the mass ratios,
-a passage to the limit not carried out in this file.
+For $`h = 1` and profiles $`\varphi` increasing to the indicator of $`(-\infty, 1)`, $`I(\rho)`
+tends to $`\|V\|(B_{\rho}(x))`; this is how the identity leads to the monotonicity identity for the
+mass ratios, a passage to the limit not carried out in this file.
 
 ## Main definitions
 
-* `Euclidean.radialCutoffField`: the test vector field `y ↦ φ(‖y - x‖ / ρ) h(y) (y - x)`.
+* {forward}`Euclidean.radialCutoffField`: the test vector field
+  $`y \mapsto \varphi(\|y - x\| / \rho) h(y) (y - x)`.
 
 ## Main results
 
-* `Euclidean.tangentialDivergence_comp_norm_sub_div_mul_smul_sub`: the tangential divergence of
-  the radial cut-off field.
-* `Euclidean.firstVariation_radialCutoffField`: the first variation of the radial cut-off field.
-* `Euclidean.hasDerivAt_integral_comp_norm_sub_div_mul`: the derivative in the radius of
-  `ρ ↦ ∫ φ(‖y - x‖ / ρ) c(y, P) dV(y, P)` for a measurable `c` bounded on a closed ball of
-  radius `R > ρ` about `x` contained in `W`.
-* `Euclidean.hasDerivAt_zpow_neg_mul_integral_comp_norm_sub_div_mul`: the weighted monotonicity
-  identity.
+* {forward}`Euclidean.tangentialDivergence_comp_norm_sub_div_mul_smul_sub`: the tangential
+  divergence of the radial cut-off field.
+* {forward}`Euclidean.firstVariation_radialCutoffField`: the first variation of the radial cut-off
+  field.
+* {forward}`Euclidean.hasDerivAt_integral_comp_norm_sub_div_mul`: the derivative in the radius of
+  $`\rho \mapsto \int \varphi(\|y - x\| / \rho) c(y, P) \, dV(y, P)` for a measurable $`c` bounded
+  on a closed ball of radius $`R > \rho` about $`x` contained in $`W`.
+* {forward}`Euclidean.hasDerivAt_zpow_neg_mul_integral_comp_norm_sub_div_mul`: the weighted
+  monotonicity identity.
 
 ## References
 
-* W. K. Allard, *On the first variation of a varifold*, Ann. of Math. 95 (1972), Section 5.
-* L. Simon, *Lectures on Geometric Measure Theory*, §17, §18 and §40.
+* W. K. Allard, _On the first variation of a varifold_, Ann. of Math. 95 (1972), Section 5.
+* L. Simon, _Lectures on Geometric Measure Theory_, §17, §18 and §40.
 -/
 
 public section
@@ -82,14 +91,14 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 /-! ### The tangential divergence of a radial cut-off field -/
 
-/-- **The tangential divergence of a radial cut-off field.** For a profile `φ` constant near `0` and
-a weight `h`, differentiable at the relevant points, the field
-`X(z) = φ(‖z - x‖ / ρ) h(z) (z - x)` has, along a plane `P ∈ G(E, k)` and with `r = ‖y - x‖`,
+/-- *The tangential divergence of a radial cut-off field.* For a profile {lean}`φ` constant near
+$`0` and a weight {lean}`h`, differentiable at the relevant points, the field
+$`X(z) = \varphi(\|z - x\| / \rho) h(z) (z - x)` has, along a plane $`P \in G(E, k)` and with
+$`r = \|y - x\|`,
 
-`div_P X (y) = k φ(r / ρ) h(y) + (r / ρ) φ'(r / ρ) h(y) (1 - ‖P^⊥(y - x)‖² / r²)
-  + φ(r / ρ) Dh(y) (P (y - x))`,
+$`\operatorname{div}_P X(y) = k \varphi(r / \rho) h(y) + (r / \rho) \varphi'(r / \rho) h(y) (1 - \|P^{\perp}(y - x)\|^2 / r^2) + \varphi(r / \rho) Dh(y)(P(y - x))`,
 
-where `P^⊥(y - x) = (y - x) - P (y - x)`. At `y = x` the middle term is `0`. -/
+where $`P^{\perp}(y - x) = (y - x) - P(y - x)`. At $`y = x` the middle term is $`0`. -/
 theorem tangentialDivergence_comp_norm_sub_div_mul_smul_sub {P : E →L[ℝ] E}
     (hP : P ∈ grassmannian ℝ E k) (hφ : DifferentiableAt ℝ φ (‖y - x‖ / ρ))
     (hφ0 : φ =ᶠ[𝓝 0] fun _ ↦ φ 0) (hh : DifferentiableAt ℝ h y) :
@@ -121,14 +130,16 @@ theorem tangentialDivergence_comp_norm_sub_div_mul_smul_sub {P : E →L[ℝ] E}
 /-! ### The radial cut-off test field -/
 
 omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] in
-/-- The radial profile `z ↦ φ (‖z - x‖ / ρ)` vanishes off the closed ball of radius `ρ`. -/
+/-- The radial profile $`z \mapsto \varphi (\|z - x\| / \rho)` vanishes off the closed ball of
+radius {lean}`ρ`. -/
 private theorem comp_norm_sub_div_eq_zero (hφ1 : ∀ t, 1 ≤ t → φ t = 0) (hρ : 0 < ρ)
     {z : E} (hz : ρ ≤ ‖z - x‖) : φ (‖z - x‖ / ρ) = 0 :=
   hφ1 _ ((one_le_div hρ).2 hz)
 
 omit [FiniteDimensional ℝ E] in
-/-- The radial cut-off field `z ↦ φ(‖z - x‖ / ρ) h(z) (z - x)` is `C¹` when `h` is `C¹` on an open
-set containing the closed ball of radius `ρ` about `x`. -/
+/-- The radial cut-off field $`z \mapsto \varphi(\|z - x\| / \rho) h(z) (z - x)` is $`C^1` when
+{lean}`h` is $`C^1` on an open set containing the closed ball of radius {lean}`ρ` about {lean}`x`.
+-/
 private theorem contDiff_comp_norm_sub_div_mul_smul_sub {W : Opens E} (hφ : ContDiff ℝ 1 φ)
     (hφ0 : φ =ᶠ[𝓝 0] fun _ ↦ φ 0) (hφ1 : ∀ t, 1 ≤ t → φ t = 0) (hh : ContDiffOn ℝ 1 h W)
     (hρ : 0 < ρ) (hρW : closedBall x ρ ⊆ W) :
@@ -144,10 +155,11 @@ private theorem contDiff_comp_norm_sub_div_mul_smul_sub {W : Opens E} (hφ : Con
       (not_le.1 hz)] with w hw
     simp [comp_norm_sub_div_eq_zero hφ1 hρ (le_of_lt hw)]
 
-/-- The **radial cut-off field** `X_ρ(y) = φ(‖y - x‖ / ρ) h(y) (y - x)` about `x`, for a `C¹`
-profile `φ` that is constant near `0` and vanishes on `[1, ∞)` and a weight `h` that is `C¹` on
-`W`, as a `C¹` test vector field on `W` when the closed ball of radius `ρ` about `x` lies in `W`.
-These are the fields whose first variation gives the monotonicity formula. -/
+/-- The *radial cut-off field* $`X_{\rho}(y) = \varphi(\|y - x\| / \rho) h(y) (y - x)` about
+{lean}`x`, for a $`C^1` profile {lean}`φ` that is constant near $`0` and vanishes on $`[1, \infty)`
+and a weight {lean}`h` that is $`C^1` on {lean}`W`, as a $`C^1` test vector field on {lean}`W` when
+the closed ball of radius {lean}`ρ` about {lean}`x` lies in {lean}`W`. These are the fields whose
+first variation gives the monotonicity formula. -/
 def radialCutoffField {W : Opens E} (φ : ℝ → ℝ) (h : E → ℝ) (x : E) (ρ : ℝ)
     (hφ : ContDiff ℝ 1 φ) (hφ0 : φ =ᶠ[𝓝 0] fun _ ↦ φ 0) (hφ1 : ∀ t, 1 ≤ t → φ t = 0)
     (hh : ContDiffOn ℝ 1 h W) (hρ : 0 < ρ) (hρW : closedBall x ρ ⊆ W) : 𝓓^{1}(W, E) where
@@ -162,7 +174,7 @@ def radialCutoffField {W : Opens E} (φ : ℝ → ℝ) (h : E → ℝ) (x : E) (
     rw [mem_closedBall, dist_eq_norm, not_le] at hzb
     exact hz (by simp [comp_norm_sub_div_eq_zero hφ1 hρ hzb.le])
 
-/-- The radial cut-off field is `y ↦ φ(‖y - x‖ / ρ) h(y) (y - x)`. -/
+/-- The radial cut-off field is $`y \mapsto \varphi(\|y - x\| / \rho) h(y) (y - x)`. -/
 @[simp]
 theorem coe_radialCutoffField {W : Opens E} {hφ : ContDiff ℝ 1 φ}
     {hφ0 : φ =ᶠ[𝓝 0] fun _ ↦ φ 0} {hφ1 : ∀ t, 1 ≤ t → φ t = 0} {hh : ContDiffOn ℝ 1 h W}
@@ -175,9 +187,9 @@ theorem coe_radialCutoffField {W : Opens E} {hφ : ContDiff ℝ 1 φ}
 
 variable [MeasurableSpace E] [BorelSpace E] {W : Opens E} {V : Measure (W × grassmannian ℝ E k)}
 
-/-- **The first variation of a radial cut-off field**: `δV(X_ρ)` is the integral against `V` of the
-tangential divergence computed in
-`Euclidean.tangentialDivergence_comp_norm_sub_div_mul_smul_sub`. -/
+/-- *The first variation of a radial cut-off field*: $`\delta V(X_{\rho})` is the integral against
+{lean}`V` of the tangential divergence computed in
+{name}`Euclidean.tangentialDivergence_comp_norm_sub_div_mul_smul_sub`. -/
 theorem firstVariation_radialCutoffField [IsFiniteMeasureOnCompacts V] (hφ : ContDiff ℝ 1 φ)
     (hφ0 : φ =ᶠ[𝓝 0] fun _ ↦ φ 0) (hφ1 : ∀ t, 1 ≤ t → φ t = 0) (hh : ContDiffOn ℝ 1 h W)
     (hρ : 0 < ρ) (hρW : closedBall x ρ ⊆ W) :
@@ -195,8 +207,9 @@ theorem firstVariation_radialCutoffField [IsFiniteMeasureOnCompacts V] (hφ : Co
 
 /-! ### Differentiation in the radius -/
 
-/-- A measurable function on `W × G(E, k)` that is bounded over the closed ball of radius `R`
-about `x` and vanishes outside it is integrable, when that ball lies in `W`. -/
+/-- A measurable function on $`W \times G(E, k)` that is bounded over the closed ball of radius
+{lean}`R` about {lean}`x` and vanishes outside it is integrable, when that ball lies in {lean}`W`.
+-/
 private theorem integrable_of_abs_le_of_eq_zero [IsFiniteMeasureOnCompacts V]
     {f : W × grassmannian ℝ E k → ℝ} (hf : AEStronglyMeasurable f V) {R B : ℝ}
     (hRW : closedBall x R ⊆ W) (hB : ∀ p : W × grassmannian ℝ E k, ‖(p.1 : E) - x‖ ≤ R → |f p| ≤ B)
@@ -210,8 +223,8 @@ private theorem integrable_of_abs_le_of_eq_zero [IsFiniteMeasureOnCompacts V]
     (fun p hp ↦ h0 p (not_le.1 (by simpa [K, dist_eq_norm] using hp)))
     (fun p hp ↦ by rw [Real.norm_eq_abs]; exact hB p (by simpa [K, dist_eq_norm] using hp))
 
-/-- A radial cut-off `φ(‖y - x‖ / ρ) c(y, P)` of a function `c` bounded over a closed ball of
-radius at least `ρ` in `W` is integrable. -/
+/-- A radial cut-off $`\varphi(\|y - x\| / \rho) c(y, P)` of a function {lean}`c` bounded over a
+closed ball of radius at least {lean}`ρ` in {lean}`W` is integrable. -/
 private theorem integrable_comp_norm_sub_div_mul [IsFiniteMeasureOnCompacts V]
     (hφ : Continuous φ) (hφ1 : ∀ t, 1 ≤ t → φ t = 0) {R B : ℝ} (hρ : 0 < ρ) (hρR : ρ ≤ R)
     (hRW : closedBall x R ⊆ W) {c : W × grassmannian ℝ E k → ℝ} (hc : AEStronglyMeasurable c V)
@@ -232,8 +245,8 @@ private theorem integrable_comp_norm_sub_div_mul [IsFiniteMeasureOnCompacts V]
     exact mul_nonneg hM₀0 ((abs_nonneg _).trans (hcB p hp))
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- The derivative in the radius `s ∈ (ρ / 2, R)` of a radial cut-off is dominated by a constant
-over the closed ball of radius `R` and vanishes outside it. -/
+/-- The derivative in the radius $`s \in (\rho / 2, R)` of a radial cut-off is dominated by a
+constant over the closed ball of radius {lean}`R` and vanishes outside it. -/
 private theorem norm_deriv_comp_norm_sub_div_mul_le (hφ1 : ∀ t, 1 ≤ t → φ t = 0) {M R B s : ℝ}
     (hM : ∀ t ∈ Icc (0 : ℝ) 1, ‖deriv φ t‖ ≤ M)
     (hρ : 0 < ρ) (hs : ρ / 2 < s) (hsR : s < R) {c : W × grassmannian ℝ E k → ℝ}
@@ -269,7 +282,7 @@ private theorem norm_deriv_comp_norm_sub_div_mul_le (hφ1 : ∀ t, 1 ≤ t → �
     · rw [indicator_of_notMem (by exact hpR)]
 
 /-- The radial cut-off integrand and its derivative in the radius are integrable, and
-`s ↦ ∫ φ(‖y - x‖ / s) c(y, P) dV(y, P)` is differentiable at `ρ`. -/
+$`s \mapsto \int \varphi(\|y - x\| / s) c(y, P) \, dV(y, P)` is differentiable at {lean}`ρ`. -/
 private theorem integrable_and_hasDerivAt_integral_comp_norm_sub_div_mul
     [IsFiniteMeasureOnCompacts V]
     (hφ : ContDiff ℝ 1 φ) (hφ1 : ∀ t, 1 ≤ t → φ t = 0) {R B : ℝ} (hρ : 0 < ρ) (hρR : ρ < R)
@@ -318,10 +331,11 @@ private theorem integrable_and_hasDerivAt_integral_comp_norm_sub_div_mul
   · field_simp
   · simpa only [neg_mul, integral_neg, integral_const_mul] using key.2
 
-/-- **Differentiating a radial cut-off integral in the radius.** Let `φ` be a `C¹` profile vanishing
-on `[1, ∞)` and `c` a measurable function on `W × G(E, k)` bounded by `B` over the closed ball of
-radius `R > ρ` about `x`, a ball lying in `W`. Then `s ↦ ∫ φ(‖y - x‖ / s) c(y, P) dV(y, P)` is
-differentiable at `ρ > 0`, with derivative `-ρ⁻¹ ∫ (‖y - x‖ / ρ) φ'(‖y - x‖ / ρ) c(y, P) dV`. -/
+/-- *Differentiating a radial cut-off integral in the radius.* Let {lean}`φ` be a $`C^1` profile
+vanishing on $`[1, \infty)` and {lean}`c` a measurable function on $`W \times G(E, k)` bounded by
+{lean}`B` over the closed ball of radius $`R > \rho` about {lean}`x`, a ball lying in {lean}`W`.
+Then $`s \mapsto \int \varphi(\|y - x\| / s) c(y, P) \, dV(y, P)` is differentiable at $`\rho > 0`,
+with derivative $`-\rho^{-1} \int (\|y - x\| / \rho) \varphi'(\|y - x\| / \rho) c(y, P) \, dV`. -/
 theorem hasDerivAt_integral_comp_norm_sub_div_mul [IsFiniteMeasureOnCompacts V]
     (hφ : ContDiff ℝ 1 φ) (hφ1 : ∀ t, 1 ≤ t → φ t = 0) {R B : ℝ} (hρ : 0 < ρ) (hρR : ρ < R)
     (hRW : closedBall x R ⊆ W) {c : W × grassmannian ℝ E k → ℝ} (hc : AEStronglyMeasurable c V)
@@ -333,7 +347,7 @@ theorem hasDerivAt_integral_comp_norm_sub_div_mul [IsFiniteMeasureOnCompacts V]
 /-! ### The weighted monotonicity identity -/
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- For `P ∈ G(E, k)`, `0 ≤ ‖v - P v‖² / ‖v‖² ≤ 1`. -/
+/-- For $`P \in G(E, k)`, $`0 \le \|v - P(v)\|^2 / \|v\|^2 \le 1`. -/
 private theorem abs_norm_sub_apply_sq_div_le_one {P : E →L[ℝ] E} (hP : P ∈ grassmannian ℝ E k)
     (v : E) : |‖v - P v‖ ^ 2 / ‖v‖ ^ 2| ≤ 1 := by
   rw [abs_of_nonneg (by positivity)]
@@ -343,7 +357,7 @@ private theorem abs_norm_sub_apply_sq_div_le_one {P : E →L[ℝ] E} (hP : P ∈
   gcongr
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- For `P ∈ G(E, k)` and a linear form `L`, `|L (P v)| ≤ ‖L‖ ‖v‖`. -/
+/-- For $`P \in G(E, k)` and a linear form {lean}`L`, $`|L (P v)| \le \|L\| \|v\|`. -/
 private theorem abs_apply_apply_le (L : E →L[ℝ] ℝ) {P : E →L[ℝ] E} (hP : P ∈ grassmannian ℝ E k)
     (v : E) : |L (P v)| ≤ ‖L‖ * ‖v‖ := by
   have h : ‖P v‖ ≤ ‖v‖ := (ContinuousLinearMap.isStarProjection_iff_isSymmetricProjection.1
@@ -351,7 +365,8 @@ private theorem abs_apply_apply_le (L : E →L[ℝ] ℝ) {P : E →L[ℝ] E} (hP
   rw [← Real.norm_eq_abs]
   exact (L.le_opNorm _).trans (mul_le_mul_of_nonneg_left h (norm_nonneg _))
 
-/-- A radial cut-off integral against the weight `‖V‖` is the corresponding integral against `V`. -/
+/-- A radial cut-off integral against the weight $`\|V\|` is the corresponding integral against
+{lean}`V`. -/
 private theorem integral_weight_comp_norm_sub_div_mul (hφ : Continuous φ) (hh : ContinuousOn h W)
     (s : ℝ) : ∫ y, φ (‖y - x‖ / s) * h y ∂weight V = ∫ p, φ (‖(p.1 : E) - x‖ / s) * h p.1 ∂V := by
   refine integral_weight ?_
@@ -381,17 +396,18 @@ private theorem firstVariation_radialCutoffField_eq_add [IsFiniteMeasureOnCompac
     ← integral_add ((hI₁.const_mul _).fun_add (hI₂.sub' hJ₂)) hD₁]
   exact integral_congr_ae (ae_of_all _ fun p ↦ by ring)
 
-/-- **The weighted monotonicity identity.** Let `V` be a varifold on `W`, `x ∈ E` and `ρ > 0` with
-the closed ball of radius `ρ` about `x` in `W`. Let `φ` be a `C¹` profile, constant near `0` and
-vanishing on `[1, ∞)`, and `h` a weight that is `C¹` on `W`; put `r = ‖y - x‖`,
-`I(s) = ∫ φ(r / s) h d‖V‖` and `J(s) = ∫ φ(r / s) h |P^⊥(y - x)|² r⁻² dV(y, P)`, where
-`P^⊥ = 1 - P` is the projection onto the orthogonal complement of the plane. With `X_ρ` the radial
-cut-off field `y ↦ φ(r / ρ) h(y) (y - x)`,
+/-- *The weighted monotonicity identity.* Let {lean}`V` be a varifold on {lean}`W`, $`x \in E` and
+$`\rho > 0` with the closed ball of radius {lean}`ρ` about {lean}`x` in {lean}`W`. Let {lean}`φ` be
+a $`C^1` profile, constant near $`0` and vanishing on $`[1, \infty)`, and {lean}`h` a weight that is
+$`C^1` on {lean}`W`; put $`r = \|y - x\|`, $`I(s) = \int \varphi(r / s) h \, d\|V\|` and
+$`J(s) = \int \varphi(r / s) h |P^{\perp}(y - x)|^2 r^{-2} \, dV(y, P)`, where
+{forward_lean}`P^⊥ = 1 - P` is the projection onto the orthogonal complement of the plane. With
+$`X_{\rho}` the radial cut-off field $`y \mapsto \varphi(r / \rho) h(y) (y - x)`,
 
-`d/dρ (ρ⁻ᵏ I(ρ)) = ρ⁻ᵏ J'(ρ) + ρ⁻ᵏ⁻¹ (∫ φ(r / ρ) ⟪P(y - x), ∇h(y)⟫ dV - δV(X_ρ))`
+$`\frac{d}{d\rho} (\rho^{-k} I(\rho)) = \rho^{-k} J'(\rho) + \rho^{-k-1} \left(\int \varphi(r / \rho) \langle P(y - x), \nabla h(y) \rangle \, dV - \delta V(X_{\rho})\right)`
 
-(Simon, *Lectures on Geometric Measure Theory*, 18.1 and 40.4). The function `J` is differentiable
-at `ρ` by `Euclidean.hasDerivAt_integral_comp_norm_sub_div_mul`. -/
+(Simon, _Lectures on Geometric Measure Theory_, 18.1 and 40.4). The function $`J` is differentiable
+at {lean}`ρ` by {name}`Euclidean.hasDerivAt_integral_comp_norm_sub_div_mul`. -/
 theorem hasDerivAt_zpow_neg_mul_integral_comp_norm_sub_div_mul [IsFiniteMeasureOnCompacts V]
     (hφ : ContDiff ℝ 1 φ) (hφ0 : φ =ᶠ[𝓝 0] fun _ ↦ φ 0) (hφ1 : ∀ t, 1 ≤ t → φ t = 0)
     (hh : ContDiffOn ℝ 1 h W) (hρ : 0 < ρ) (hρW : closedBall x ρ ⊆ W) :

@@ -10,41 +10,52 @@ import Mathlib.Basic.Sign.Basic
 import Mathlib.Data.Fin.Tuple.Basic
 import TauCeti.LinearAlgebra.Matrix.Determinant.Rectangular
 import TauCeti.LinearAlgebra.Matrix.Rank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-! # Sparse reconstruction of sign counts
 
-A finite family `obs : X → (Fin (s + 1) → SignType)` of observed sign words has a tail
-family `fun x => Fin.tail (obs x)`, obtained by forgetting the first coordinate. Suppose
-the distinct tail words are covered by columns `cols` which, together with rows `rows`, give
-an invertible square restriction of `fullMatrix`. The candidate columns
-`Fin.cons σ (cols c)` and candidate rows `Fin.cons e (rows c)` give a candidate matrix which
-is the Kronecker product of `signMatrix` with the old square matrix
-(`fullMatrix_submatrix_cons`, in `Moments.lean`). Hence it has the explicit left inverse
-`signInverse ⊗ₖ M⁻¹`, and applied to the candidate moments that left inverse recovers the new
-counts on all candidates (`signInverse_kronecker_inv_mulVec_moments`). Every other word has
-count zero, so the candidate moments determine the whole new count table
-(`occCount_eq_of_moments_cons_eq`).
+A finite family
+$`\operatorname{obs} : X \to (\operatorname{Fin}(s + 1) \to \operatorname{SignType})` of observed
+sign words has a tail family $`x \mapsto \operatorname{Fin.tail}(\operatorname{obs}(x))`,
+obtained by forgetting the first coordinate. Suppose the distinct tail words are covered by
+columns $`\operatorname{cols}` which, together with rows $`\operatorname{rows}`, give an invertible
+square restriction of {forward_lean (ns := TauCeti.SignDetermination)}`fullMatrix`. The candidate
+columns $`\operatorname{Fin.cons}(\sigma, \operatorname{cols}(c))` and candidate rows
+$`\operatorname{Fin.cons}(e, \operatorname{rows}(c))` give a candidate matrix which is the Kronecker
+product of {forward_lean (ns := TauCeti.SignDetermination)}`signMatrix` with the old square matrix
+({name (full := TauCeti.SignDetermination.fullMatrix_submatrix_cons)}`fullMatrix_submatrix_cons`, in
+{module}`TauCeti.Geometry.RealAlgebraic.SignDetermination.Moments`). Hence it has the explicit left
+inverse $`\operatorname{signInverse} \otimes_k M^{-1}`, and applied to the candidate moments that
+left inverse recovers the new counts on all candidates
+({forward (full := TauCeti.SignDetermination.signInverse_kronecker_inv_mulVec_moments)}`signInverse_kronecker_inv_mulVec_moments`).
+Every other word has count zero, so the candidate moments determine the whole new count table
+({forward (full := TauCeti.SignDetermination.occCount_eq_of_moments_cons_eq)}`occCount_eq_of_moments_cons_eq`).
 
-The candidate columns are linearly independent. Any distinct subfamily of them, such as the
-realized new words, therefore admits square invertible rows chosen among the candidate rows
-(`exists_adapted_rows_succ`). Iterating along the suffixes of a tuple of length `s`, the count
-table of a family indexed by `r` points is determined by the moments on a set of at most
-`1 + 2sr` exponent words (`exists_finset_card_le_forall_occCount_eq`): one for the empty
-word, and at each step two nonzero extensions of each of at most `r` adapted rows, since the
-zero extension of a row repeats a moment of the tail.
+The candidate columns are linearly independent. Any distinct subfamily of them, such as the realized
+new words, therefore admits square invertible rows chosen among the candidate rows
+({forward (full := TauCeti.SignDetermination.exists_adapted_rows_succ)}`exists_adapted_rows_succ`).
+Iterating along the suffixes of a tuple of length $`s`, the count table of a family indexed by $`r`
+points is determined by the moments on a set of at most $`1 + 2sr` exponent words
+({forward (full := TauCeti.SignDetermination.exists_finset_card_le_forall_occCount_eq)}`exists_finset_card_le_forall_occCount_eq`):
+one for the empty word, and at each step two nonzero extensions of each of at most $`r` adapted
+rows, since the zero extension of a row repeats a moment of the tail.
 
-For a finite sample of monoid homomorphisms `ev : S → B →* R` into an ordered ring and `s`
-tests, the same bound determines the counts of the sign words from integer sums of signs
-(`exists_finset_card_le_forall_occCount_sign_eq`), by the moment identity
-`sum_sign_prod_pow`.
+For a finite sample of monoid homomorphisms $`\operatorname{ev}`, assigning to each point of $`S` a
+monoid homomorphism from $`B` to $`R`, into an ordered ring and $`s` tests, the same bound
+determines the counts of the sign words from integer sums of signs
+({forward (full := TauCeti.SignDetermination.exists_finset_card_le_forall_occCount_sign_eq)}`exists_finset_card_le_forall_occCount_sign_eq`),
+by the moment identity
+{name (full := TauCeti.SignDetermination.sum_sign_prod_pow)}`sum_sign_prod_pow`.
 
 ## References
 
 S. Basu, R. Pollack, M.-F. Roy,
-[*Algorithms in Real Algebraic Geometry*, second edition]
+\[_Algorithms in Real Algebraic Geometry_, second edition\]
 (https://doi.org/10.1007/3-540-33099-2), Proposition 10.59 and Algorithm 10.11.
 C. Cordwell, Y. K. Tan, A. Platzer,
-[*A Verified Decision Procedure for Univariate Real Arithmetic with the BKR Algorithm*]
+\[_A Verified Decision Procedure for Univariate Real Arithmetic with the BKR Algorithm_\]
 (https://doi.org/10.4230/LIPIcs.ITP.2021.14), ITP 2021, §§2.3.1–2.3.4, for the combination
 and reduction steps.
 -/
@@ -59,8 +70,8 @@ namespace TauCeti.SignDetermination
 variable {s : ℕ} {C : Type*}
 variable [Fintype C] [DecidableEq C]
 
-/-- If the old square restriction `M` is invertible, then `signInverse ⊗ₖ M⁻¹` is a left
-inverse of the candidate matrix. -/
+/-- If the old square restriction $`M` is invertible, then
+$`\operatorname{signInverse} \otimes_k M^{-1}` is a left inverse of the candidate matrix. -/
 theorem signInverse_kronecker_inv_mul_fullMatrix_submatrix_cons
     (rows : C → Fin s → Fin 3) (cols : C → Fin s → SignType)
     (hE : IsUnit ((fullMatrix (Fin s)).submatrix rows cols)) :
@@ -85,9 +96,9 @@ theorem linearIndependent_fullMatrix_submatrix_cons_col
   simpa only [Matrix.mulVec_mulVec, signInverse_kronecker_inv_mul_fullMatrix_submatrix_cons rows
     cols hE, Matrix.one_mulVec] using h'
 
-/-- **Recovery of the new counts.** Let the old square restriction `M` be invertible and let
-its columns cover the tails of all observed words. Then `signInverse ⊗ₖ M⁻¹`, applied to the
-moments on the candidate rows, gives the count of every candidate column. -/
+/-- *Recovery of the new counts.* Let the old square restriction $`M` be invertible and let its
+columns cover the tails of all observed words. Then $`\operatorname{signInverse} \otimes_k M^{-1}`,
+applied to the moments on the candidate rows, gives the count of every candidate column. -/
 theorem signInverse_kronecker_inv_mulVec_moments {X : Type*} [Fintype X]
     (obs : X → Fin (s + 1) → SignType) (rows : C → Fin s → Fin 3) (cols : C → Fin s → SignType)
     (hE : IsUnit ((fullMatrix (Fin s)).submatrix rows cols))
@@ -115,7 +126,7 @@ theorem signInverse_kronecker_inv_mulVec_moments {X : Type*} [Fintype X]
   rw [← hm, of_prod_pow_eq_fullMatrix_submatrix, Matrix.mulVec_mulVec,
     signInverse_kronecker_inv_mul_fullMatrix_submatrix_cons rows cols hE, Matrix.one_mulVec]
 
-/-- **The step of sparse sign determination.** Let the old square restriction be invertible,
+/-- *The step of sparse sign determination.* Let the old square restriction be invertible,
 and let its columns cover the tails of two finite families of sign words. If the families
 have the same moments on all candidate rows, they have the same count table. -/
 theorem occCount_eq_of_moments_cons_eq {X Y : Type*} [Fintype X] [Fintype Y]
@@ -139,7 +150,7 @@ theorem occCount_eq_of_moments_cons_eq {X Y : Type*} [Fintype X] [Fintype Y]
     rw [Function.occCount_of_notMem_range obs' σ fun ⟨y, hy⟩ => hσ (hy ▸ cover' y),
       Function.occCount_of_notMem_range obs σ fun ⟨x, hx⟩ => hσ (hx ▸ cover x)]
 
-/-- **Adapted rows within the candidate rows.** Let the old square restriction be
+/-- *Adapted rows within the candidate rows.* Let the old square restriction be
 invertible. Distinct new sign words whose tails are old columns admit square invertible
 rows, each an extension of an old row by a new first exponent. -/
 theorem exists_adapted_rows_succ {C' : Type*} [Fintype C'] [DecidableEq C']
@@ -184,7 +195,7 @@ private theorem sum_prod_pow_cons_zero {X : Type*} [Fintype X]
 
 universe u in
 open scoped Classical in
-/-- The inductive form of `exists_finset_card_le_forall_occCount_eq`, which also carries
+/-- The inductive form of {forward}`exists_finset_card_le_forall_occCount_eq`, which also carries
 adapted rows of the realized words inside the selected exponent words. -/
 private theorem exists_finset_card_le_adapted (X : Type*) [Fintype X] (s : ℕ)
     (obs : X → Fin s → SignType) :
@@ -245,8 +256,8 @@ private theorem exists_finset_card_le_adapted (X : Type*) [Fintype X] (s : ℕ)
       · exact ⟨⟨_, (Function.occCount_pos _ _).mpr ⟨x, rfl⟩⟩, rfl⟩
       · exact ⟨⟨_, htail ▸ (Function.occCount_pos _ _).mpr ⟨y, rfl⟩⟩, rfl⟩
 
-/-- **The `1 + 2sr` query bound.** For a family of sign words of length `s` indexed by `r`
-points, there is a set of at most `1 + 2sr` exponent words such that every finite family with
+/-- *The $`1 + 2sr` query bound.* For a family of sign words of length {lean}`s` indexed by $`r`
+points, there is a set of at most $`1 + 2sr` exponent words such that every finite family with
 the same moments on that set has the same count table. -/
 theorem exists_finset_card_le_forall_occCount_eq {X : Type*} [Fintype X]
     (obs : X → Fin s → SignType) :
@@ -262,8 +273,8 @@ section Sample
 variable {S B R : Type*} [Fintype S] [CommMonoid B] [CommRing R] [LinearOrder R]
   [IsStrictOrderedRing R]
 
-/-- **The `1 + 2sr` query bound for samples.** For `s` tests on `r` sample points, there is a
-set of at most `1 + 2sr` exponent words such that every finite sample of monoid homomorphisms
+/-- *The $`1 + 2sr` query bound for samples.* For {lean}`s` tests on $`r` sample points, there is a
+set of at most $`1 + 2sr` exponent words such that every finite sample of monoid homomorphisms
 and tests with the same sums of signs at these words has the same sign word counts. -/
 theorem exists_finset_card_le_forall_occCount_sign_eq (ev : S → B →* R) (q : Fin s → B) :
     ∃ T : Finset (Fin s → Fin 3), T.card ≤ 1 + 2 * s * Fintype.card S ∧

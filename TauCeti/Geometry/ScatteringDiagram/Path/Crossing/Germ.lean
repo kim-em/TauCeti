@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.ScatteringDiagram.Path.Basic
 import Mathlib.LinearAlgebra.AffineSpace.MidpointZero
 
+set_option doc.verso true
+
 /-!
 # Regular wall crossings
 

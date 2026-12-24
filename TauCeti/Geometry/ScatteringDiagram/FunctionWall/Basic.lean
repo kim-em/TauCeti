@@ -8,28 +8,34 @@ module
 public import Mathlib.RingTheory.GradedAlgebra.RingHom
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # Function walls on graded algebras
 
-A unit `f` in the degree-zero semiring of an integer-graded commutative algebra defines an algebra
-automorphism sending a homogeneous element `a` of degree `d` to `a * f ^ d`. These automorphisms
-describe function walls in scattering diagrams: the grading is the weight of a wall normal, so
-negative weights require genuine units. They preserve the grading, compose by multiplication of
-units, and are natural under graded ring maps, including maps between different scalar rings.
+A unit $`f` in the degree-zero semiring of an integer-graded commutative algebra defines an algebra
+automorphism sending a homogeneous element $`a` of degree $`d` to $`a \cdot f^d`. These
+automorphisms describe function walls in scattering diagrams: the grading is the weight of a wall
+normal, so negative weights require genuine units. They preserve the grading, compose by
+multiplication of units, and are natural under graded ring maps, including maps between different
+scalar rings.
 
-The construction uses Mathlib's `DirectSum.toAlgebra` and `DirectSum.decomposeAlgEquiv`.
+The construction uses Mathlib's {name}`DirectSum.toAlgebra` and {name}`DirectSum.decomposeAlgEquiv`.
 
-References: T. Mandel, *Scattering diagrams, theta functions, and refined tropical curve counts*,
+References: T. Mandel, _Scattering diagrams, theta functions, and refined tropical curve counts_,
 Example 2.1(i), [arXiv:1503.06183v5](https://arxiv.org/abs/1503.06183v5); M. Gross, P. Hacking,
-S. Keel, and M. Kontsevich, *Canonical bases for cluster algebras*, §1.1,
+S. Keel, and M. Kontsevich, _Canonical bases for cluster algebras_, §1.1,
 [arXiv:1411.1394v2](https://arxiv.org/abs/1411.1394v2); M. Carl, M. Pumperla, and B. Siebert,
-*A tropical view on Landau–Ginzburg models*,
+_A tropical view on Landau–Ginzburg models_,
 [arXiv:2205.07753v2](https://arxiv.org/abs/2205.07753v2).
 
-Adapted from `Mei/RingTheory/GradedAlgebra/FunctionWall/Basic.lean` in
+Adapted from [Mei/RingTheory/GradedAlgebra/FunctionWall/Basic.lean][Basic] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei) at commit
-`89e818a8131530bb5a695081c1a5b01653ff6fea` (Apache 2.0).
+[89e818a8131530bb5a695081c1a5b01653ff6fea][Mei-89e818a] (Apache 2.0).
 Original copyright (c) 2026 Mei contributors. Original author: Codex.
+
+[Basic]: https://github.com/yuma-mizuno-lean/Mei/blob/89e818a8131530bb5a695081c1a5b01653ff6fea/Mei/RingTheory/GradedAlgebra/FunctionWall/Basic.lean
+[Mei-89e818a]: https://github.com/yuma-mizuno-lean/Mei/tree/89e818a8131530bb5a695081c1a5b01653ff6fea
 -/
 
 public section
@@ -79,7 +85,7 @@ private theorem functionWallHom_one (a : A) : functionWallHom 𝒜 1 a = a := by
   | homogeneous a => simp [functionWallHom_apply 𝒜 1 a.property]
   | add a b ha hb => simp [ha, hb]
 
-/-- The function-wall automorphism multiplying weight `d` by the `d`-th power of a unit of the
+/-- The function-wall automorphism multiplying weight $`d` by the $`d`-th power of a unit of the
 weight-zero ring. Scalars have weight zero, so it is an algebra automorphism. -/
 noncomputable def functionWallAction (f : (𝒜 0)ˣ) : A ≃ₐ[R] A :=
   AlgEquiv.ofAlgHom (functionWallHom 𝒜 f) (functionWallHom 𝒜 f⁻¹)
@@ -193,7 +199,7 @@ section Ring
 variable {R A : Type*} [CommSemiring R] [CommRing A] [Algebra R A] (𝒜 : ℤ → Submodule R A)
   [GradedAlgebra 𝒜]
 
-/-- The function wall `1 - z` sends an element of weight one `a` to `a - a * z`. -/
+/-- The function wall $`1 - z` sends an element of weight one {lean}`a` to $`a - a \cdot z`. -/
 theorem functionWallAction_apply_of_mem_one_sub {a z : A} (f : (𝒜 0)ˣ) (hf : (f : A) = 1 - z)
     (ha : a ∈ 𝒜 1) : functionWallAction 𝒜 f a = a - a * z := by
   rw [functionWallAction_apply_of_mem 𝒜 f ha, zpow_one]

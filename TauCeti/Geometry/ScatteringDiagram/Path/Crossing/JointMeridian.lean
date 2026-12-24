@@ -16,6 +16,8 @@ import TauCeti.Geometry.ScatteringDiagram.Path.JointTriangle
 import TauCeti.Geometry.ScatteringDiagram.Path.Meridian
 import TauCeti.Geometry.ScatteringDiagram.Path.TriangleFilling
 
+set_option doc.verso true
+
 /-!
 # Generation of crossing words by joint meridians
 
@@ -30,11 +32,17 @@ meridian words. Every relative interior point of a joint in an open region is th
 such a positive meridian. Evaluation on arbitrary group labels is independent of the path in a
 convex open region exactly when it kills that region's meridian words.
 
-Adapted from `Filling/Joint.lean`, `Filling/Regular.lean` and `Star.lean` under
-`Mei/Geometry/Convex/PolyhedralComplex/` in
-[yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0).
-Original copyright (c) 2026 Mei contributors. Original authors: Claude and Codex.
+Adapted from [Filling/Joint.lean][Joint], [Filling/Regular.lean][Regular] and [Star.lean][Star]
+under
+[Mei/Geometry/Convex/PolyhedralComplex/](https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Convex/PolyhedralComplex)
+in [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0). Original copyright (c) 2026
+Mei contributors. Original authors: Claude and Codex.
+
+[Joint]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Convex/PolyhedralComplex/Filling/Joint.lean
+[Regular]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Convex/PolyhedralComplex/Filling/Regular.lean
+[Star]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Convex/PolyhedralComplex/Star.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section
@@ -48,7 +56,7 @@ variable {N V : Type*} [AddCommGroup N] [NormedAddCommGroup V] [NormedSpace ℝ 
 
 variable (C)
 
-/-- The crossing words of admissible triangular meridians filled inside `U`. -/
+/-- The crossing words of admissible triangular meridians filled inside {lean}`U`. -/
 def jointMeridianWords (ν : C.walls → V →ₗ[ℝ] ℝ) (U : Set V) : Set (FreeGroup C.walls) :=
   {w | ∃ (J : C.joints) (x y z : WallComplement (fun P : C.walls => (P : Set V)))
       (e : x ⟶ y) (f : y ⟶ z) (r : z ⟶ x),

@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.ScatteringDiagram.Path.Product
 import TauCeti.Algebra.Order.Ring.Basic
 
+set_option doc.verso true
+
 /-!
 # Changes of coorientation for wall transport
 

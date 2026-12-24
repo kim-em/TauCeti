@@ -11,17 +11,19 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvatu
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.IsManifold.Basic
 
+set_option doc.verso true
+
 /-!
 # The gradient Ricci soliton equation
 
-The native soliton equation is `Ric + Hess f = c g`. Potential regularity is supplied separately
-when constructing its flow. Adding a constant to the potential leaves the equation unchanged;
-a constant potential gives the Einstein equation. Tracing the equation gives
-`R + Δf = n c`, with no regularity assumption on the potential.
+The native soliton equation is $`\operatorname{Ric} + \operatorname{Hess} f = c g`. Potential
+regularity is supplied separately when constructing its flow. Adding a constant to the potential
+leaves the equation unchanged; a constant potential gives the Einstein equation. Tracing the
+equation gives $`R + \Delta f = n c`, with no regularity assumption on the potential.
 
 ## References
 
-* P. Topping, *Lectures on the Ricci flow*, §1.2.
+* P. Topping, _Lectures on the Ricci flow_, §1.2.
 * The public formalizations https://github.com/frenzymath/lean-eval-submissions and
   https://github.com/frenzymath/PoincareConjecture.
 -/
@@ -41,7 +43,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
 
-/-- The gradient Ricci soliton equation `Ric + Hess f = c g` for the ambient metric. -/
+/-- The gradient Ricci soliton equation $`\operatorname{Ric} + \operatorname{Hess} f = c g` for the
+ambient metric. -/
 def SatisfiesGradientRicciSolitonEquation (f : M → ℝ) (c : ℝ) : Prop :=
   ∀ (x : M) (v w : TangentSpace I x),
     (leviCivitaConnection I M).ricciTensor x v w + hessian I f x v w = c * inner ℝ v w
@@ -75,7 +78,7 @@ variable {f : M → ℝ} {c : ℝ} (hsol : SatisfiesGradientRicciSolitonEquation
 
 include hsol
 
-/-- Tracing the soliton equation gives `R + Δf = n c`. -/
+/-- Tracing the soliton equation gives $`R + \Delta f = n c`. -/
 theorem scalarCurvature_add_laplaceBeltrami (x : M) :
     ∇.scalarCurvature x + laplaceBeltrami I f x = (Module.finrank ℝ E : ℝ) * c := by
   let b := stdOrthonormalBasis ℝ (TangentSpace I x)

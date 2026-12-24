@@ -9,6 +9,8 @@ public import TauCeti.Geometry.RealAnalytic.Semianalytic.PartiallySemialgebraic.
 public import TauCeti.Geometry.RealAlgebraic.Semialgebraic.SharedRoots
 import Mathlib.FieldTheory.IsRealClosed.Real
 
+set_option doc.verso true
+
 /-!
 # Shared root regions of analytic polynomial families
 
@@ -18,14 +20,15 @@ is uniform along the entire height fiber. Roots shared by several members, and r
 are counted once. Nullified members contribute no roots, and the empty family is allowed.
 
 The coefficient-space formulas come from
-`Finset.isSemialgebraic_setOf_mem_biUnion_roots_map_eval` and
-`Finset.isSemialgebraic_setOf_card_biUnion_roots_map_eval_lt`; analytic coefficient substitution
-then gives the same formulas for analytic families. These descriptions make the sections and
-sectors of analytic-coefficient delineations semianalytic, even at their frontier points.
+{name}`Finset.isSemialgebraic_setOf_mem_biUnion_roots_map_eval` and
+{name}`Finset.isSemialgebraic_setOf_card_biUnion_roots_map_eval_lt`; analytic coefficient
+substitution then gives the same formulas for analytic families. These descriptions make the
+sections and sectors of analytic-coefficient delineations semianalytic, even at their frontier
+points.
 
 ## References
 
-S. Basu, R. Pollack, and M.-F. Roy, *Algorithms in Real Algebraic Geometry*, second edition,
+S. Basu, R. Pollack, and M.-F. Roy, _Algorithms in Real Algebraic Geometry_, second edition,
 Chapters 10 and 11 (uniform shared-root descriptions).
 -/
 
@@ -56,7 +59,7 @@ private lemma isSemialgebraic_sharedRoots_ofFn (d : κ → ℕ)
   simp only [Finset.image_biUnion, P, Polynomial.ofFn_eq_sum_monomial,
     Polynomial.map_sum, Polynomial.map_monomial, MvPolynomial.eval_X, mem_ofPred_eq]
 
-/-- The locus of the `i`-th shared distinct root of a finite analytic polynomial family is
+/-- The locus of the {lean}`i`-th shared distinct root of a finite analytic polynomial family is
 partially semialgebraic. Root indexing starts at zero; zero polynomials contribute no roots. -/
 theorem partiallySemialgebraicAt_setOf_mem_biUnion_roots_card_lt
     (hF : ∀ k i, i ≤ d k → AnalyticAt ℝ (fun x ↦ (F k x).coeff i) x₀)
@@ -75,9 +78,9 @@ theorem partiallySemialgebraicAt_setOf_mem_biUnion_roots_card_lt
     (G.isSemialgebraic_setOf_mem_biUnion_roots_map_eval (MvPolynomial.X (.inr ()))).inter
       (G.isSemialgebraic_setOf_card_biUnion_roots_map_eval_lt (MvPolynomial.X (.inr ())) i)
 
-/-- The locus of the `i`-th shared-root sector is partially semialgebraic. It consists of
-non-roots with exactly `i` shared distinct roots below them. If there are no roots, sector zero
-is the whole height fiber, including for an empty or entirely nullified family. -/
+/-- The locus of the {lean}`i`-th shared-root sector is partially semialgebraic. It consists of
+non-roots with exactly {lean}`i` shared distinct roots below them. If there are no roots, sector
+zero is the whole height fiber, including for an empty or entirely nullified family. -/
 theorem partiallySemialgebraicAt_setOf_notMem_biUnion_roots_card_lt
     (hF : ∀ k i, i ≤ d k → AnalyticAt ℝ (fun x ↦ (F k x).coeff i) x₀)
     (hdeg : ∀ k, ∀ᶠ x in 𝓝 x₀, (F k x).natDegree ≤ d k) (i : ℕ) :

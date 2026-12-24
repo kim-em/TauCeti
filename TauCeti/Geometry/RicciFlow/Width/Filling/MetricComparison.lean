@@ -9,6 +9,8 @@ public import TauCeti.Geometry.RicciFlow.Width.Filling.Basic
 import TauCeti.Geometry.Manifold.Riemannian.ParametricArea.Filling.MetricComparison
 import TauCeti.Topology.Instances.ENNReal
 
+set_option doc.verso true
+
 /-!
 # Metric comparison for filling widths
 
@@ -22,11 +24,13 @@ upper comparison, which also gives continuity of its real projection.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Section 18.4.1,
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Section 18.4.1,
   Claim 18.21.
-* [LeanEval filling-width continuity](https://github.com/frenzymath/lean-eval-submissions/blob/4e26ba44d2a12aea8ab6b676307e8ef99c51298e/submissions/poincare_3d_smooth/Submission/PoincareLib/Geometry/RicciFlow/Extinction/Width/SmoothTime/Continuity/Main.lean),
-  in particular `m66_familyWidth_le_of_metric_le`, `m66_freeClassWidth_le_of_metric_le`,
-  and `m66Width_continuousAt`.
+* [LeanEval filling-width
+  continuity](https://github.com/frenzymath/lean-eval-submissions/blob/4e26ba44d2a12aea8ab6b676307e8ef99c51298e/submissions/poincare_3d_smooth/Submission/PoincareLib/Geometry/RicciFlow/Extinction/Width/SmoothTime/Continuity/Main.lean),
+  in particular the source's lemma comparing family widths under a metric inequality, the source's
+  lemma comparing free-class widths under a metric inequality, and the source's continuity lemma for
+  the width.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/

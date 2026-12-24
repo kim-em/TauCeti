@@ -14,25 +14,27 @@ import TauCeti.Geometry.Manifold.Riemannian.Distance.Energy
 import TauCeti.Topology.ContinuousMap.Ascoli
 import TauCeti.Topology.MetricSpace.Holder
 
+set_option doc.verso true
+
 /-!
 # Reduced action bounds and compactness of paths
 
-A scalar-curvature lower bound controls the negative potential in Perelman's square-time
-reduced action. Comparison with a fixed Riemannian metric then bounds the reference kinetic
-energy. The reference norm is supplied by `RiemannianBundle`, and
-`IsRiemannianManifold` ties its length distance to the ambient distance. The comparison
+A scalar-curvature lower bound controls the negative potential in Perelman's square-time reduced
+action. Comparison with a fixed Riemannian metric then bounds the reference kinetic energy. The
+reference norm is supplied by {name (full := Bundle.RiemannianBundle)}`RiemannianBundle`, and
+{name}`IsRiemannianManifold` ties its length distance to the ambient distance. The comparison
 hypothesis explicitly relates this reference norm to the evolving metric. This gives a common
-square-root modulus for continuous paths which are `C¹` only in the interior of their interval.
-On a complete reference manifold, a sequence with fixed endpoints, bounded action, these
-curvature and metric comparisons, and integrable action density has a subsequence converging
-uniformly on the closed interval with the same Hölder bound.
+square-root modulus for continuous paths which are $`C^1` only in the interior of their interval. On
+a complete reference manifold, a sequence with fixed endpoints, bounded action, these curvature and
+metric comparisons, and integrable action density has a subsequence converging uniformly on the
+closed interval with the same Hölder bound.
 
 The limit retains prescribed endpoints. Lower semicontinuity and regularity of a minimizing
 limit are separate steps in the direct method.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Lemma 7.2.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Lemma 7.2.
 * Formalization references: https://github.com/frenzymath/lean-eval-submissions and
   https://github.com/frenzymath/PoincareConjecture.
 -/

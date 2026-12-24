@@ -10,6 +10,8 @@ public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Local
 import TauCeti.Geometry.Manifold.Riemannian.Isometry.BallVolume
 import TauCeti.Geometry.Manifold.Riemannian.WithMetric.Curvature
 
+set_option doc.verso true
+
 /-!
 # Transport of parabolic curvature and noncollapse by isometries
 

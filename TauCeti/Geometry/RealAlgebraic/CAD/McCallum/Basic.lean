@@ -11,63 +11,68 @@ public import TauCeti.Geometry.RealAlgebraic.Projection.McCallum.Lifting
 public import TauCeti.Geometry.RealAlgebraic.Stack.Semialgebraic
 
 import Mathlib.Algebra.MvPolynomial.Division
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Order-invariant cylindrical algebraic decompositions by McCallum projection
 
 McCallum's projection replaces the Collins projection by the contents, coefficients,
 discriminants and pairwise resultants of a squarefree basis
-(`Finset.mcCallumProjection`). It is correct under a well-orientedness assumption, and it then
+({name}`Finset.mcCallumProjection`). It is correct under a well-orientedness assumption, and it then
 produces a cylindrical algebraic decomposition whose cells are analytic submanifolds and on
-whose cells every input polynomial is *order-invariant*: its ambient order of vanishing
-`MvPolynomial.orderAt` is constant on each cell. Order-invariance implies sign-invariance on
-connected cells (`IsPreconnected.signInvariant_eval_of_orderAt_eq`).
+whose cells every input polynomial is _order-invariant_: its ambient order of vanishing
+{name}`MvPolynomial.orderAt` is constant on each cell. Order-invariance implies sign-invariance on
+connected cells ({name}`IsPreconnected.signInvariant_eval_of_orderAt_eq`).
 
-The lifting step works with any squarefree, pairwise relatively prime primitive basis. It takes
-a CAD of `ℝ ^ n` with analytic submanifold cells, on which the McCallum projection of the family
-is order-invariant. Over a cell with more than one point, no basis
-polynomial may be nullified; the cell then carries a common delineation of the basis
-(`Finset.IsSquarefreeBasis.exists_delineation_orderAt_eq_of_mcCallumProjection`). Over a
+The lifting step works with any squarefree, pairwise relatively prime primitive basis. It takes a
+CAD of $`\mathbb{R}^n` with analytic submanifold cells, on which the McCallum projection of the
+family is order-invariant. Over a cell with more than one point, no basis polynomial may be
+nullified; the cell then carries a common delineation of the basis
+({name}`Finset.IsSquarefreeBasis.exists_delineation_orderAt_eq_of_mcCallumProjection`). Over a
 single point, basis polynomials may be nullified, and the line over the point is refined by the
 roots of the delineating polynomials of the inputs
-(`Finset.exists_isSemialgebraicStack_orderAt_eq`). In both cases every input is order-invariant
-on the resulting cells, which are again analytic submanifolds.
+({name}`Finset.exists_isSemialgebraicStack_orderAt_eq`). In both cases every input is
+order-invariant on the resulting cells, which are again analytic submanifolds.
 
 The hypothesis excluding nullification over cells with more than one point cannot be dropped
-(`TauCeti.exists_nullified_mcCallumProjection_orderAt_ne`). Over the line `x₁ = x₂ = 0` of `ℝ ^ 3`,
-the polynomial `X₂ (X₀ + 1) + X₃ X₁` is nullified, while its McCallum projection is
-order-invariant. Above the line its order is one except at the single point `(-1, 0, 0, 0)`, where
-it is at least two. Every cell of a stack lies over the whole line, so no stack over the line makes
-it order-invariant. This is the failure condition of McCallum's lifting.
+({forward}`TauCeti.exists_nullified_mcCallumProjection_orderAt_ne`). Over the line $`x_1 = x_2 = 0`
+of $`\mathbb{R}^3`, the polynomial $`X_2 (X_0 + 1) + X_3 X_1` is nullified, while its McCallum
+projection is order-invariant. Above the line its order is one except at the single point
+$`(-1, 0, 0, 0)`, where it is at least two. Every cell of a stack lies over the whole line, so no
+stack over the line makes it order-invariant. This is the failure condition of McCallum's lifting.
 
-A finite family is *well-oriented* in McCallum's sense (`TauCeti.IsMcCallumWellOriented`) when,
-at every level of the recursive projection, it has a squarefree basis each of whose members is
-nullified at only finitely many points. On a cell where the projection is order-invariant, a
-basis polynomial nullified at one point is nullified on the whole cell, because the projection
-contains its coefficients. A connected cell inside a finite set is a point, so over a cell with
-more than one point no basis polynomial is nullified, and the lifting step applies at every
-level. Every family of polynomials in at most two variables is well-oriented.
+A finite family is _well-oriented_ in McCallum's sense ({forward}`TauCeti.IsMcCallumWellOriented`)
+when, at every level of the recursive projection, it has a squarefree basis each of whose members is
+nullified at only finitely many points. On a cell where the projection is order-invariant, a basis
+polynomial nullified at one point is nullified on the whole cell, because the projection contains
+its coefficients. A connected cell inside a finite set is a point, so over a cell with more than one
+point no basis polynomial is nullified, and the lifting step applies at every level. Every family of
+polynomials in at most two variables is well-oriented.
 
 ## Main definitions and results
 
-* `TauCeti.exists_isSemialgebraicStack_orderAt_eq_of_mcCallumProjection`: lifting over one cell.
-* `TauCeti.IsCAD.exists_isCAD_orderAt_eq_of_mcCallumProjection`: lifting a CAD of `ℝ ^ n`
-  adapted to the McCallum projection to a CAD of `ℝ ^ (n + 1)` adapted to the family.
-* `TauCeti.exists_nullified_mcCallumProjection_orderAt_ne`: lifting fails in general over a cell
-  with more than one point on which a basis polynomial is nullified.
-* `TauCeti.IsMcCallumWellOriented`: McCallum's well-orientedness condition.
-* `TauCeti.exists_isCAD_orderAt_eq_of_isMcCallumWellOriented`: **correctness of McCallum's
-  projection**. A well-oriented family has a CAD into analytic submanifolds on whose cells every
+* {forward}`TauCeti.exists_isSemialgebraicStack_orderAt_eq_of_mcCallumProjection`: lifting over one
+  cell.
+* {forward}`TauCeti.IsCAD.exists_isCAD_orderAt_eq_of_mcCallumProjection`: lifting a CAD of
+  $`\mathbb{R}^n` adapted to the McCallum projection to a CAD of $`\mathbb{R}^{n + 1}` adapted to
+  the family.
+* {forward}`TauCeti.exists_nullified_mcCallumProjection_orderAt_ne`: lifting fails in general over a
+  cell with more than one point on which a basis polynomial is nullified.
+* {forward}`TauCeti.IsMcCallumWellOriented`: McCallum's well-orientedness condition.
+* {forward}`TauCeti.exists_isCAD_orderAt_eq_of_isMcCallumWellOriented`: *correctness of McCallum's
+  projection*. A well-oriented family has a CAD into analytic submanifolds on whose cells every
   member is order-invariant.
-* `TauCeti.isMcCallumWellOriented_one`, `TauCeti.isMcCallumWellOriented_two`: every family in
-  one or two variables is well-oriented.
+* {forward}`TauCeti.isMcCallumWellOriented_one`, {forward}`TauCeti.isMcCallumWellOriented_two`:
+  every family in one or two variables is well-oriented.
 
 ## References
 
-* S. McCallum, *An improved projection operation for cylindrical algebraic decomposition*, in
-  *Quantifier Elimination and Cylindrical Algebraic Decomposition*, Springer (1998), 242–268,
+* S. McCallum, _An improved projection operation for cylindrical algebraic decomposition_, in
+  _Quantifier Elimination and Cylindrical Algebraic Decomposition_, Springer (1998), 242–268,
   Section 5 (well-orientedness and the recursive algorithm).
-* C. W. Brown, *The McCallum projection, lifting, and order-invariance*, technical report
+* C. W. Brown, _The McCallum projection, lifting, and order-invariance_, technical report
   USNA-CS-TR-2005-02, U.S. Naval Academy (2005).
 -/
 
@@ -84,12 +89,13 @@ section Lifting
 variable [NormalizedGCDMonoid (MvPolynomial (Fin n) ℝ)]
   {F : Finset (MvPolynomial (Fin (n + 1)) ℝ)} {B : Finset (MvPolynomial (Fin n) ℝ)[X]}
 
-/-- **McCallum lifting over one cell.** Let `B` be a squarefree basis of a finite family `F` of
-real polynomials in `n + 1` variables, with the distinguished variable `X 0` singled out, and let
-`C ⊆ ℝ ^ n` be a semialgebraic, preconnected analytic submanifold on which every element of the
-McCallum projection is order-invariant. If no member of `B` is nullified over `C` whenever `C` has
-more than one point, then there is a semialgebraic stack over `C` whose cells are analytic
-submanifolds, on each of which every member of `F` is order-invariant. -/
+/-- *McCallum lifting over one cell.* Let {lean}`B` be a squarefree basis of a finite family
+{lean}`F` of real polynomials in $`n + 1` variables, with the distinguished variable
+{lean}`(X 0 : MvPolynomial (Fin (n + 1)) ℝ)` singled out, and let $`C \subseteq \mathbb{R}^n` be a
+semialgebraic, preconnected analytic submanifold on which every element of the McCallum projection
+is order-invariant. If no member of {lean}`B` is nullified over {lean}`C` whenever {lean}`C` has
+more than one point, then there is a semialgebraic stack over {lean}`C` whose cells are analytic
+submanifolds, on each of which every member of {lean}`F` is order-invariant. -/
 theorem exists_isSemialgebraicStack_orderAt_eq_of_mcCallumProjection
     (hB : (F.map (finSuccEquiv ℝ n).toEquiv.toEmbedding).IsSquarefreeBasis B)
     {C : Set (Fin n → ℝ)} {d : ℕ} (hC : IsSemialgebraic C) (hCa : IsAnalyticSubmanifold d C)
@@ -114,12 +120,13 @@ theorem exists_isSemialgebraicStack_orderAt_eq_of_mcCallumProjection
       ⟨(hD E hE).1.imp fun _ h ↦ h.2, fun f hf ↦ ?_⟩⟩
     simpa using ((hD E hE).2 (finSuccEquiv ℝ n f) (by simpa using hf)).1
 
-/-- **McCallum lifting of a cylindrical algebraic decomposition.** Let `B` be a squarefree basis
-of a finite family `F` of real polynomials in `n + 1` variables, with the distinguished variable
-`X 0` singled out. Let `𝒟` be a CAD of `ℝ ^ n` into analytic submanifolds, on whose cells every
-element of the McCallum projection is order-invariant, such that no member of `B` is nullified
-over a cell with more than one point. Then `𝒟` lifts to a CAD of `ℝ ^ (n + 1)` into analytic
-submanifolds, on whose cells every member of `F` is order-invariant. -/
+/-- *McCallum lifting of a cylindrical algebraic decomposition.* Let {lean}`B` be a squarefree basis
+of a finite family {lean}`F` of real polynomials in $`n + 1` variables, with the distinguished
+variable {lean}`(X 0 : MvPolynomial (Fin (n + 1)) ℝ)` singled out. Let {lean}`𝒟` be a CAD of
+$`\mathbb{R}^n` into analytic submanifolds, on whose cells every element of the McCallum projection
+is order-invariant, such that no member of {lean}`B` is nullified over a cell with more than one
+point. Then {lean}`𝒟` lifts to a CAD of $`\mathbb{R}^{n + 1}` into analytic submanifolds, on whose
+cells every member of {lean}`F` is order-invariant. -/
 theorem IsCAD.exists_isCAD_orderAt_eq_of_mcCallumProjection {𝒟 : Set (Set (Fin n → ℝ))}
     (h𝒟 : IsCAD n 𝒟) (hB : (F.map (finSuccEquiv ℝ n).toEquiv.toEmbedding).IsSquarefreeBasis B)
     (hanalytic : ∀ C ∈ 𝒟, ∃ d, IsAnalyticSubmanifold d C)
@@ -154,7 +161,7 @@ end Lifting
 
 section Nullification
 
-/-- The order of `X₂ (X₀ + 1) + X₃ X₁` is at least two at `(-1, 0, 0, 0)`, where all its first
+/-- The order of $`X_2 (X_0 + 1) + X_3 X_1` is at least two at $`(-1, 0, 0, 0)`, where all its first
 partial derivatives vanish. -/
 private lemma two_le_orderAt_nullificationExample {y : Fin 4 → ℝ} (h0 : y 0 = -1) (h1 : y 1 = 0)
     (h2 : y 2 = 0) (h3 : y 3 = 0) :
@@ -165,8 +172,8 @@ private lemma two_le_orderAt_nullificationExample {y : Fin 4 → ℝ} (h0 : y 0 
   simp only [pderiv_X, Pi.single_apply, map_add, Derivation.leibniz]
   split_ifs <;> simp [h0, h1, h2, h3]
 
-/-- The order of `X₂ (X₀ + 1) + X₃ X₁` is one at its zeros with `y₁ ≠ 0`, where its partial
-derivative in `X₃` does not vanish. -/
+/-- The order of $`X_2 (X_0 + 1) + X_3 X_1` is one at its zeros with $`y_1 \ne 0`, where its partial
+derivative in $`X_3` does not vanish. -/
 private lemma orderAt_nullificationExample_eq_one {y : Fin 4 → ℝ} (h1 : y 1 ≠ 0) (h2 : y 2 = 0)
     (h3 : y 3 = 0) :
     (X 2 * (X 0 + 1) + X 3 * X 1 : MvPolynomial (Fin 4) ℝ).orderAt y = 1 :=
@@ -182,7 +189,7 @@ private lemma finSuccEquiv_nullificationExample :
   simp only [map_add, map_mul, finSuccEquiv_X_zero, finSuccEquiv_X_succ, map_one]
   ring
 
-/-- The linear polynomial `X₁ T + (X₁ + X₂ X₀)` is irreducible, since its coefficients are
+/-- The linear polynomial $`X_1 T + (X_1 + X_2 X_0)` is irreducible, since its coefficients are
 coprime, so it is its own irreducible basis. -/
 private lemma isIrreducibleBasis_nullificationExample :
     ({Polynomial.C (X 1) * Polynomial.X + Polynomial.C (X 1 + X 2 * X 0)} :
@@ -201,9 +208,9 @@ private lemma isIrreducibleBasis_nullificationExample :
   · rw [Finset.mem_singleton.1 hb]
     exact hirr.ne_zero
 
-/-- Every element of the McCallum projection of the nullification example has the same order at
-the points of the line `{X₁ = X₂ = 0}`: the content `1`, the two coefficients, each of order one
-along the line, and the discriminant `1`. -/
+/-- Every element of the McCallum projection of the nullification example has the same order at the
+points of the line $`\{X_1 = X_2 = 0\}`: the content $`1`, the two coefficients, each of order one
+along the line, and the discriminant $`1`. -/
 private lemma orderAt_mcCallumProjection_nullificationExample
     (polynomialGCD : NormalizedGCDMonoid (MvPolynomial (Fin 3) ℝ)) :
     let := polynomialGCD
@@ -238,21 +245,21 @@ private lemma orderAt_mcCallumProjection_nullificationExample
       orderAt_one, orderAt_one]
   · exact (hne ((Finset.mem_singleton.1 hb).trans (Finset.mem_singleton.1 hb').symm)).elim
 
-/-- **McCallum lifting fails over positive-dimensional nullifying cells.** The hypothesis of
-`TauCeti.exists_isSemialgebraicStack_orderAt_eq_of_mcCallumProjection` that no basis member is
+/-- *McCallum lifting fails over positive-dimensional nullifying cells.* The hypothesis of
+{name}`TauCeti.exists_isSemialgebraicStack_orderAt_eq_of_mcCallumProjection` that no basis member is
 nullified over a cell with more than one point cannot be dropped, even over a connected
 semialgebraic analytic submanifold on which the McCallum projection is order-invariant.
 
-Explicitly, let `f = X₂ (X₀ + 1) + X₃ X₁`, a polynomial in the distinguished variable `X₀` and the
-base coordinates `X₁, X₂, X₃`, and let `C ⊆ ℝ ^ 3` be the line of base points `x` with
-`x₁ = x₂ = 0`. As a polynomial in `X₀`, `f` is linear with coprime coefficients `X₂` and
-`X₂ + X₃ X₁`, each of which vanishes to order one at every point of `C`; its content and
-discriminant are units. So for every irreducible basis `B` of `{f}`, every element of the McCallum
-projection has constant order on `C`, while every member of `B` is nullified over `C`. But `f` has
-order at least two at the point `(-1, 0, 0, 0)` above `C`, and order one at every point above
-`C` where `X₀ ≠ -1` or `X₁ ≠ 0`. Since every cell of a stack over `C` lies over the whole of `C`,
-no stack over `C`, given by pointwise strictly increasing functions, continuous or not, has `f`
-order-invariant on each cell. -/
+Explicitly, let $`f = X_2 (X_0 + 1) + X_3 X_1`, a polynomial in the distinguished variable $`X_0`
+and the base coordinates $`X_1, X_2, X_3`, and let $`C \subseteq \mathbb{R}^3` be the line of base
+points $`x` with $`x_1 = x_2 = 0`. As a polynomial in $`X_0`, $`f` is linear with coprime
+coefficients $`X_2` and $`X_2 + X_3 X_1`, each of which vanishes to order one at every point of
+$`C`; its content and discriminant are units. So for every irreducible basis $`B` of $`\{f\}`, every
+element of the McCallum projection has constant order on $`C`, while every member of $`B` is
+nullified over $`C`. But $`f` has order at least two at the point $`(-1, 0, 0, 0)` above $`C`, and
+order one at every point above $`C` where $`X_0 \ne -1` or $`X_1 \ne 0`. Since every cell of a stack
+over $`C` lies over the whole of $`C`, no stack over $`C`, given by pointwise strictly increasing
+functions, continuous or not, has $`f` order-invariant on each cell. -/
 theorem exists_nullified_mcCallumProjection_orderAt_ne
     (polynomialGCD : NormalizedGCDMonoid (MvPolynomial (Fin 3) ℝ)) :
     let := polynomialGCD
@@ -313,11 +320,12 @@ section WellOriented
 variable (polynomialGCD : ∀ m, NormalizedGCDMonoid (MvPolynomial (Fin m) ℝ))
 
 
-/-- A finite family `F` of real polynomials in `n` variables is *well-oriented* in McCallum's
-sense if, when `n` is positive, singling out the distinguished variable `X 0` gives a family with
-a squarefree basis `B` such that each member of `B` is nullified at only finitely many points of
-`ℝ ^ (n - 1)`, and the McCallum projection of the family with respect to `B` is again
-well-oriented. Every family of constants is well-oriented. -/
+/-- A finite family $`F` of real polynomials in {lean}`n` variables is _well-oriented_ in McCallum's
+sense if, when {lean}`n` is positive, singling out the distinguished variable
+{lean}`(X 0 : MvPolynomial (Fin (n + 1)) ℝ)` gives a family with a squarefree basis $`B` such that
+each member of $`B` is nullified at only finitely many points of $`\mathbb{R}^{n - 1}`, and the
+McCallum projection of the family with respect to $`B` is again well-oriented. Every family of
+constants is well-oriented. -/
 def IsMcCallumWellOriented (polynomialGCD : ∀ m,
     NormalizedGCDMonoid (MvPolynomial (Fin m) ℝ)) : (n : ℕ) → Finset (MvPolynomial (Fin n) ℝ) → Prop
   | 0, _ => True
@@ -334,9 +342,9 @@ theorem isMcCallumWellOriented_zero (F : Finset (MvPolynomial (Fin 0) ℝ)) :
     letI := polynomialGCD; IsMcCallumWellOriented polynomialGCD 0 F :=
   trivial
 
-/-- A family of polynomials in `n + 1` variables is well-oriented exactly when it has a
-squarefree basis in the distinguished variable `X 0` whose members are nullified at finitely
-many points, and whose McCallum projection is well-oriented. -/
+/-- A family of polynomials in $`n + 1` variables is well-oriented exactly when it has a squarefree
+basis in the distinguished variable {lean}`(X 0 : MvPolynomial (Fin (n + 1)) ℝ)` whose members are
+nullified at finitely many points, and whose McCallum projection is well-oriented. -/
 theorem isMcCallumWellOriented_succ_iff {F : Finset (MvPolynomial (Fin (n + 1)) ℝ)} :
     letI := polynomialGCD; IsMcCallumWellOriented polynomialGCD (n + 1) F ↔
       ∃ B, (F.map (finSuccEquiv ℝ n).toEquiv.toEmbedding).IsSquarefreeBasis B ∧
@@ -346,7 +354,7 @@ theorem isMcCallumWellOriented_succ_iff {F : Finset (MvPolynomial (Fin (n + 1)) 
   Iff.rfl
 
 /-- Every family of polynomials in one variable is well-oriented: its basis polynomials are
-nullified at most at the single point of `ℝ ^ 0`. -/
+nullified at most at the single point of $`\mathbb{R}^0`. -/
 @[simp]
 theorem isMcCallumWellOriented_one (F : Finset (MvPolynomial (Fin 1) ℝ)) :
     letI := polynomialGCD; IsMcCallumWellOriented polynomialGCD 1 F := by
@@ -376,7 +384,7 @@ theorem isMcCallumWellOriented_two (F : Finset (MvPolynomial (Fin 2) ℝ)) :
   rw [Polynomial.eval₂_id, MvPolynomial.eval₂_id, hx0] at h
   exact IsRoot.def.2 h
 
-/-- **Correctness of McCallum's projection.** A finite family of real polynomials that is
+/-- *Correctness of McCallum's projection.* A finite family of real polynomials that is
 well-oriented in McCallum's sense has a cylindrical algebraic decomposition into analytic
 submanifolds, on each cell of which every member of the family has constant ambient order. -/
 theorem exists_isCAD_orderAt_eq_of_isMcCallumWellOriented {F : Finset (MvPolynomial (Fin n) ℝ)}

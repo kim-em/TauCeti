@@ -8,13 +8,17 @@ module
 public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 public import Mathlib.Geometry.Manifold.VectorField.LieBracket
 import TauCeti.Geometry.Manifold.VectorField.LieBracket
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Constant vector fields on a normed model space
 
-Defines the constant vector field `TauCeti.constVectorField` on a real normed space `E`, its
-smoothness, differentiability, vanishing Lie bracket (`TauCeti.mlieBracket_constVectorField`), and
-the bundled `C^n` section `TauCeti.constVectorFieldSection`.
+Defines the constant vector field {forward}`TauCeti.constVectorField` on a real normed space $`E`,
+its smoothness, differentiability, vanishing Lie bracket
+({forward}`TauCeti.mlieBracket_constVectorField`), and the bundled $`C^n` section
+{forward}`TauCeti.constVectorFieldSection`.
 -/
 
 public section
@@ -25,15 +29,15 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- The constant vector field with value `v` on the model space. -/
+/-- The constant vector field with value {lean}`v` on the model space. -/
 noncomputable def constVectorField (v : E) : (z : E) → TangentSpace 𝓘(ℝ, E) z := fun _ ↦ v
-/-- Under `NormedSpace.fromTangentSpace`, `constVectorField` evaluates to `v`. -/
+/-- Under {name}`NormedSpace.fromTangentSpace`, {name}`constVectorField` evaluates to {lean}`v`. -/
 theorem constVectorField_apply (v z : E) :
     constVectorField v z = (NormedSpace.fromTangentSpace z).symm v := (rfl)
-/-- The constant vector field with value `v` is the constant function `v`, each tangent space of
-`E` being `E` itself. -/
+/-- The constant vector field with value {lean}`v` is the constant function {lean}`v`, each tangent
+space of {lean}`E` being {lean}`E` itself. -/
 theorem constVectorField_eq (v : E) : constVectorField v = fun _ ↦ v := (rfl)
-/-- The section `z ↦ ⟨z, v⟩` of `T E` is smooth (bare-pair form). -/
+/-- The section $`z \mapsto \langle z, v\rangle` of $`T E` is smooth (bare-pair form). -/
 theorem contMDiff_tangentBundle_mk_const (v : E) {n : WithTop ℕ∞} :
     ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E).tangent n (fun z ↦ (⟨z, v⟩ : TangentBundle 𝓘(ℝ, E) E)) :=
   contMDiff_vectorSpace_iff_contDiff.2 contDiff_const
@@ -56,11 +60,13 @@ theorem mdifferentiable_constVectorField (v : E) :
     VectorField.mlieBracket 𝓘(ℝ, E) (constVectorField v) (constVectorField w) = 0 := by
   rw [constVectorField_eq, constVectorField_eq]
   exact funext (VectorField.mlieBracket_const_model_space v w)
-/-- The constant vector field with value `v` on the model space, bundled as a `C^n` section. -/
+/-- The constant vector field with value {lean}`v` on the model space, bundled as a $`C^n` section.
+-/
 noncomputable def constVectorFieldSection (n : ℕ∞ω) (v : E) :
     Cₛ^n⟮𝓘(ℝ, E); E, (TangentSpace 𝓘(ℝ, E) : E → Type _)⟯ :=
   ⟨constVectorField v, contMDiff_constVectorField v⟩
-/-- Under `NormedSpace.fromTangentSpace`, `constVectorFieldSection` evaluates to `v`. -/
+/-- Under {name}`NormedSpace.fromTangentSpace`, {name}`constVectorFieldSection` evaluates to
+{lean}`v`. -/
 @[simp] theorem constVectorFieldSection_apply {n : ℕ∞ω} (v z : E) :
     constVectorFieldSection n v z = (NormedSpace.fromTangentSpace z).symm v := (rfl)
 end TauCeti

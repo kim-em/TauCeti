@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Neuromanifold.Activation
 public import TauCeti.Topology.PL.Map
 
+set_option doc.verso true
+
 /-!
 # Piecewise affineness of the coordinatewise rectifier
 

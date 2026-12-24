@@ -14,25 +14,29 @@ public import TauCeti.Geometry.RealAlgebraic.Semialgebraic.PartialEquiv
 import Mathlib.Analysis.Analytic.Polynomial
 import TauCeti.Algebra.MvPolynomial.AffineMap
 import TauCeti.Analysis.Analytic.Constructions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nash maps on semialgebraic analytic submanifolds
 
-A map `f : ℝⁿ → (τ → ℝ)` is a *Nash map* on a set `S ⊆ ℝⁿ` in dimension `d`
-(`TauCeti.NashOnSubmanifold d f S`) when it is analytic on `S` in the `d`-dimensional analytic
-charts of `S` (`TauCeti.AnalyticOnSubmanifold`) and its graph over `S` is semialgebraic
-(`TauCeti.IsSemialgebraicOn`); in particular `S` is semialgebraic. On semialgebraic analytic
-submanifolds these are the morphisms of the Nash category, read in finite affine coordinates.
-They are the maps used to compare analytic simplices with semialgebraic data, for instance in
-Łojasiewicz's triangulation of bounded semialgebraic sets, where the analytic open-simplex maps
-also have semialgebraic graphs.
+A map $`f : \mathbb{R}^n \to (\tau \to \mathbb{R})` is a _Nash map_ on a set
+$`S \subseteq \mathbb{R}^n` in dimension $`d` ({forward}`TauCeti.NashOnSubmanifold` $`d`, $`f`,
+$`S`) when it is analytic on $`S` in the $`d`-dimensional analytic charts of $`S`
+({name}`TauCeti.AnalyticOnSubmanifold`) and its graph over $`S` is semialgebraic
+({name}`TauCeti.IsSemialgebraicOn`); in particular $`S` is semialgebraic. On semialgebraic analytic
+submanifolds these are the morphisms of the Nash category, read in finite affine coordinates. They
+are the maps used to compare analytic simplices with semialgebraic data, for instance in
+Łojasiewicz's triangulation of bounded semialgebraic sets, where the analytic open-simplex maps also
+have semialgebraic graphs.
 
-On an open set `U` the notion is the classical one: `f` is a Nash map on `U` exactly when `U` is
-semialgebraic and every coordinate of `f` is a Nash germ (`TauCeti.IsNashAt`) at every point of
-`U` (`IsOpen.nashOnSubmanifold_iff`). The converse direction uses that a function which is a Nash
-germ along a semialgebraic set satisfies a single polynomial relation there, and the local graph
-criterion. Consequently the restriction of an ambient Nash map defined on an open semialgebraic
-neighbourhood of a semialgebraic analytic submanifold is a Nash map on it.
+On an open set $`U` the notion is the classical one: $`f` is a Nash map on $`U` exactly when $`U` is
+semialgebraic and every coordinate of $`f` is a Nash germ ({name}`TauCeti.IsNashAt`) at every point
+of $`U` ({forward}`IsOpen.nashOnSubmanifold_iff`). The converse direction uses that a function which
+is a Nash germ along a semialgebraic set satisfies a single polynomial relation there, and the local
+graph criterion. Consequently the restriction of an ambient Nash map defined on an open
+semialgebraic neighbourhood of a semialgebraic analytic submanifold is a Nash map on it.
 
 The class is closed under the operations of the category:
 
@@ -41,33 +45,36 @@ The class is closed under the operations of the category:
   reciprocals and quotients of nonvanishing maps, and polynomial postcomposition;
 * pairing, and products of maps on products of submanifolds;
 * composition;
-* analytic left inverses: if `g` is analytic and inverts a Nash map `f` on `S`, then `g` is a Nash
-  map on the analytic submanifold `f '' S`;
-* chart transport along open partial homeomorphisms that are Nash maps with analytic inverses,
-  such as the local Nash inverses provided by
-  `TauCeti.exists_openPartialHomeomorph_of_forall_isNashAt`; their inverses are again Nash.
+* analytic left inverses: if $`g` is analytic and inverts a Nash map $`f` on $`S`, then $`g` is a
+  Nash map on the analytic submanifold $`f '' S`;
+* chart transport along open partial homeomorphisms that are Nash maps with analytic inverses, such
+  as the local Nash inverses provided by
+  {name (scope := "TauCeti.Geometry.RealAlgebraic.Nash.Inverse")}`TauCeti.exists_openPartialHomeomorph_of_forall_isNashAt`;
+  their inverses are again Nash.
 
 ## Main declarations
 
-* `TauCeti.NashOnSubmanifold d f S`: `f` is a Nash map on `S` in dimension `d`.
-* `IsOpen.nashOnSubmanifold_iff`: on open sets, Nash maps are the maps with Nash coordinate germs.
-* `TauCeti.nashOnSubmanifold_of_forall_isNashAt`: restrictions of ambient Nash maps.
-* `AffineMap.nashOnSubmanifold`: affine maps on semialgebraic analytic submanifolds.
-* `Finset.nashOnSubmanifold_sum`, `TauCeti.NashOnSubmanifold.inv`,
-  `TauCeti.NashOnSubmanifold.div`: finite sums, and pointwise reciprocals and quotients where no
-  denominator coordinate vanishes.
-* `TauCeti.NashOnSubmanifold.comp`: composition.
-* `TauCeti.NashOnSubmanifold.prodMap`: products.
-* `TauCeti.NashOnSubmanifold.of_leftInvOn`: analytic inverses of Nash maps are Nash.
-* `OpenPartialHomeomorph.nashOnSubmanifold_symm`: inverses of Nash charts are Nash.
-* `TauCeti.NashOnSubmanifold.comp_openPartialHomeomorph`,
-  `TauCeti.NashOnSubmanifold.comp_symm_openPartialHomeomorph`: transport along Nash charts.
+* {forward}`TauCeti.NashOnSubmanifold` $`d`, $`f`, $`S`: $`f` is a Nash map on $`S` in dimension
+  $`d`.
+* {forward}`IsOpen.nashOnSubmanifold_iff`: on open sets, Nash maps are the maps with Nash coordinate
+  germs.
+* {forward}`TauCeti.nashOnSubmanifold_of_forall_isNashAt`: restrictions of ambient Nash maps.
+* {forward}`AffineMap.nashOnSubmanifold`: affine maps on semialgebraic analytic submanifolds.
+* {forward}`Finset.nashOnSubmanifold_sum`, {forward}`TauCeti.NashOnSubmanifold.inv`,
+  {forward}`TauCeti.NashOnSubmanifold.div`: finite sums, and pointwise reciprocals and quotients
+  where no denominator coordinate vanishes.
+* {forward}`TauCeti.NashOnSubmanifold.comp`: composition.
+* {forward}`TauCeti.NashOnSubmanifold.prodMap`: products.
+* {forward}`TauCeti.NashOnSubmanifold.of_leftInvOn`: analytic inverses of Nash maps are Nash.
+* {forward}`OpenPartialHomeomorph.nashOnSubmanifold_symm`: inverses of Nash charts are Nash.
+* {forward}`TauCeti.NashOnSubmanifold.comp_openPartialHomeomorph`,
+  {forward}`TauCeti.NashOnSubmanifold.comp_symm_openPartialHomeomorph`: transport along Nash charts.
 
 ## References
 
-* J. Bochnak, M. Coste, M.-F. Roy, *Real Algebraic Geometry*, Ergebnisse der Mathematik und ihrer
+* J. Bochnak, M. Coste, M.-F. Roy, _Real Algebraic Geometry_, Ergebnisse der Mathematik und ihrer
   Grenzgebiete (3) 36, Springer, 1998, Sections 2.9 and 8.1 (Nash manifolds and Nash maps).
-* S. Łojasiewicz, *Triangulation of semi-analytic sets*, Annali della Scuola Normale Superiore di
+* S. Łojasiewicz, _Triangulation of semi-analytic sets_, Annali della Scuola Normale Superiore di
   Pisa (3) 18 (1964), 449–474, §3.
 -/
 
@@ -80,16 +87,17 @@ namespace TauCeti
 variable {n m d d' e : ℕ} {τ τ' υ : Type*} [Fintype τ] [Fintype τ'] [Fintype υ]
   {S T U : Set (Fin n → ℝ)} {f g : (Fin n → ℝ) → τ → ℝ}
 
-/-- A map `f : ℝⁿ → (τ → ℝ)` is a *Nash map* on `S ⊆ ℝⁿ` in dimension `d` if it is analytic on
-`S` in the `d`-dimensional analytic charts of `S` and its graph over `S` is semialgebraic; in
-particular `S` itself is semialgebraic. Only the values of `f` on `S` matter. -/
+/-- A map $`f : \mathbb{R}^n \to (\tau \to \mathbb{R})` is a _Nash map_ on
+$`S \subseteq \mathbb{R}^n` in dimension {lean}`d` if it is analytic on {lean}`S` in the
+{lean}`d`-dimensional analytic charts of {lean}`S` and its graph over {lean}`S` is semialgebraic; in
+particular {lean}`S` itself is semialgebraic. Only the values of {lean}`f` on {lean}`S` matter. -/
 structure NashOnSubmanifold (d : ℕ) (f : (Fin n → ℝ) → τ → ℝ) (S : Set (Fin n → ℝ)) : Prop where
   /-- A Nash map is analytic in the analytic charts of its domain. -/
   analyticOnSubmanifold : AnalyticOnSubmanifold d f S
   /-- A Nash map has a semialgebraic graph over its semialgebraic domain. -/
   isSemialgebraicOn : IsSemialgebraicOn f S
 
-/-- Unfolding `TauCeti.NashOnSubmanifold`. -/
+/-- Unfolding {name}`TauCeti.NashOnSubmanifold`. -/
 theorem nashOnSubmanifold_iff :
     NashOnSubmanifold d f S ↔ AnalyticOnSubmanifold d f S ∧ IsSemialgebraicOn f S :=
   ⟨fun h ↦ ⟨h.analyticOnSubmanifold, h.isSemialgebraicOn⟩, fun h ↦ ⟨h.1, h.2⟩⟩
@@ -104,7 +112,7 @@ theorem isSemialgebraic (hf : NashOnSubmanifold d f S) : IsSemialgebraic S :=
 theorem continuousOn (hf : NashOnSubmanifold d f S) : ContinuousOn f S :=
   hf.analyticOnSubmanifold.continuousOn
 
-/-- Being a Nash map on `S` only depends on the values on `S`. -/
+/-- Being a Nash map on {lean}`S` only depends on the values on {lean}`S`. -/
 theorem congr (hf : NashOnSubmanifold d f S) (hfg : EqOn f g S) : NashOnSubmanifold d g S :=
   ⟨hf.analyticOnSubmanifold.congr hfg, hf.isSemialgebraicOn.congr hfg⟩
 
@@ -124,15 +132,16 @@ theorem mono (hf : NashOnSubmanifold d f S) (hTS : T ⊆ S) (hT : IsAnalyticSubm
 
 end NashOnSubmanifold
 
-/-- Being a Nash map on `S` only depends on the values on `S`. -/
+/-- Being a Nash map on {lean}`S` only depends on the values on {lean}`S`. -/
 theorem nashOnSubmanifold_congr (hfg : EqOn f g S) :
     NashOnSubmanifold d f S ↔ NashOnSubmanifold d g S :=
   ⟨fun hf ↦ hf.congr hfg, fun hg ↦ hg.congr hfg.symm⟩
 
 /-! ### Nash maps on open sets and restrictions of ambient Nash maps -/
 
-/-- On an open subset `U` of `ℝⁿ`, a map is a Nash map in dimension `n` exactly when `U` is
-semialgebraic and every coordinate of the map is a Nash germ at every point of `U`. -/
+/-- On an open subset {lean}`U` of $`\mathbb{R}^n`, a map is a Nash map in dimension {lean}`n`
+exactly when {lean}`U` is semialgebraic and every coordinate of the map is a Nash germ at every
+point of {lean}`U`. -/
 theorem _root_.IsOpen.nashOnSubmanifold_iff (hU : IsOpen U) :
     NashOnSubmanifold n f U ↔ IsSemialgebraic U ∧ ∀ x ∈ U, ∀ i, IsNashAt (fun y ↦ f y i) x := by
   constructor
@@ -152,9 +161,9 @@ theorem _root_.IsOpen.nashOnSubmanifold_iff (hU : IsOpen U) :
       (fun x hx ↦ (hf x hx i).analyticAt.continuousAt.continuousWithinAt) P hP
       fun x hx ↦ Polynomial.IsRoot.def.2 (hrel x hx)
 
-/-- **Restriction of ambient Nash maps.** A map whose coordinates are Nash germs at every point of
-an open semialgebraic neighbourhood `U` of a semialgebraic analytic submanifold `S` is a Nash map
-on `S`. -/
+/-- *Restriction of ambient Nash maps.* A map whose coordinates are Nash germs at every point of an
+open semialgebraic neighbourhood {lean}`U` of a semialgebraic analytic submanifold {lean}`S` is a
+Nash map on {lean}`S`. -/
 theorem nashOnSubmanifold_of_forall_isNashAt (hU : IsOpen U) (hU' : IsSemialgebraic U)
     (hf : ∀ x ∈ U, ∀ i, IsNashAt (fun y ↦ f y i) x) (hSU : S ⊆ U)
     (hS : IsAnalyticSubmanifold d S) (hS' : IsSemialgebraic S) : NashOnSubmanifold d f S :=
@@ -179,8 +188,8 @@ theorem nashOnSubmanifold_id (hS : IsAnalyticSubmanifold d S) (hS' : IsSemialgeb
     NashOnSubmanifold d id S :=
   (nashOnSubmanifold_eval (fun i ↦ X i) hS hS').congr fun _ _ ↦ by ext; simp
 
-/-- Every affine map `A : (Fin n → ℝ) →ᵃ[ℝ] (τ → ℝ)` is a Nash map on every `d`-dimensional
-semialgebraic analytic submanifold `S ⊆ Fin n → ℝ`. -/
+/-- Every affine map {lean}`A : (Fin n → ℝ) →ᵃ[ℝ] (τ → ℝ)` is a Nash map on every
+{lean}`d`-dimensional semialgebraic analytic submanifold {lean}`(S : Set (Fin n → ℝ))`. -/
 theorem _root_.AffineMap.nashOnSubmanifold (A : (Fin n → ℝ) →ᵃ[ℝ] (τ → ℝ))
     (hS : IsAnalyticSubmanifold d S) (hS' : IsSemialgebraic S) :
     NashOnSubmanifold d A S := by
@@ -233,7 +242,8 @@ theorem _root_.Finset.nashOnSubmanifold_sum {ι : Type*} {F : ι → (Fin n → 
   Finset.sum_induction _ (NashOnSubmanifold d · S) (fun _ _ ↦ .add)
     (nashOnSubmanifold_const 0 hS hS') hF
 
-/-- The pointwise reciprocal of a Nash map whose coordinates never vanish on `S` is a Nash map. -/
+/-- The pointwise reciprocal of a Nash map whose coordinates never vanish on {lean}`S` is a Nash
+map. -/
 theorem inv (hf : NashOnSubmanifold d f S) (h0 : ∀ x ∈ S, ∀ i, f x i ≠ 0) :
     NashOnSubmanifold d f⁻¹ S := by
   refine ⟨AnalyticOnNhd.comp_analyticOnSubmanifold (g := Inv.inv)
@@ -243,7 +253,7 @@ theorem inv (hf : NashOnSubmanifold d f S) (h0 : ∀ x ∈ S, ∀ i, f x i ≠ 0
     ((ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : τ ↦ ℝ) i).analyticAt y).fun_inv (hy i)
 
 /-- The pointwise quotient of Nash maps is a Nash map when no coordinate of the denominator
-vanishes on `S`. -/
+vanishes on {lean}`S`. -/
 theorem div (hf : NashOnSubmanifold d f S) (hg : NashOnSubmanifold d g S)
     (h0 : ∀ x ∈ S, ∀ i, g x i ≠ 0) : NashOnSubmanifold d (f / g) S := by
   simpa only [div_eq_mul_inv] using hf.mul (hg.inv h0)
@@ -258,9 +268,9 @@ theorem sumElim {g : (Fin n → ℝ) → τ' → ℝ} (hf : NashOnSubmanifold d 
       (hf.analyticOnSubmanifold.prod hg.analyticOnSubmanifold) (mapsTo_univ _ _),
     hf.isSemialgebraicOn.sumElim hg.isSemialgebraicOn⟩
 
-/-- **Products.** Nash maps on two semialgebraic sets combine into a Nash map on their product,
-represented in `ℝⁿ⁺ᵐ` by concatenating coordinates, with the values of the two maps placed in the
-disjoint union of their coordinates. Only dimension bounds are needed. -/
+/-- *Products.* Nash maps on two semialgebraic sets combine into a Nash map on their product,
+represented in $`\mathbb{R}^{n+m}` by concatenating coordinates, with the values of the two maps
+placed in the disjoint union of their coordinates. Only dimension bounds are needed. -/
 theorem prodMap {T : Set (Fin m → ℝ)} {g : (Fin m → ℝ) → τ' → ℝ} (hf : NashOnSubmanifold d f S)
     (hg : NashOnSubmanifold e g T) (hd : d ≤ n) (he : e ≤ m) :
     NashOnSubmanifold (d + e)
@@ -298,8 +308,8 @@ namespace NashOnSubmanifold
 
 /-! ### Composition -/
 
-/-- **Composition.** If `f` is a Nash map on `S` with values in `T`, and `g` is a Nash map on `T`,
-then `g ∘ f` is a Nash map on `S`. -/
+/-- *Composition.* If {lean}`f` is a Nash map on {lean}`S` with values in {lean}`T`, and {lean}`g`
+is a Nash map on {lean}`T`, then $`g \circ f` is a Nash map on {lean}`S`. -/
 theorem comp {T : Set (Fin m → ℝ)} {g : (Fin m → ℝ) → υ → ℝ} {f : (Fin n → ℝ) → Fin m → ℝ}
     (hg : NashOnSubmanifold d' g T) (hf : NashOnSubmanifold d f S) (h : MapsTo f S T) :
     NashOnSubmanifold d (g ∘ f) S :=
@@ -308,10 +318,11 @@ theorem comp {T : Set (Fin m → ℝ)} {g : (Fin m → ℝ) → υ → ℝ} {f :
 
 /-! ### Inverses -/
 
-/-- **Nash inverses.** Let `f` be a Nash map on a `d`-dimensional analytic submanifold `S` with
-values in `T`, and let `g` be analytic on `T` with `g ∘ f = id` on `S`. Then `g` is a Nash map on
-`f '' S`, in dimension `d`. The image `f '' S` is itself a `d`-dimensional analytic submanifold
-by `TauCeti.IsAnalyticSubmanifold.image_of_leftInvOn`. -/
+/-- *Nash inverses.* Let {lean}`f` be a Nash map on a {lean}`d`-dimensional analytic submanifold
+{lean}`S` with values in {lean}`T`, and let {lean}`g` be analytic on {lean}`T` with
+$`g \circ f = id` on {lean}`S`. Then {lean}`g` is a Nash map on $`f '' S`, in dimension {lean}`d`.
+The image $`f '' S` is itself a {lean}`d`-dimensional analytic submanifold by
+{name}`TauCeti.IsAnalyticSubmanifold.image_of_leftInvOn`. -/
 theorem of_leftInvOn {T : Set (Fin m → ℝ)} {f : (Fin n → ℝ) → Fin m → ℝ}
     {g : (Fin m → ℝ) → Fin n → ℝ} (hf : NashOnSubmanifold d f S) (hS : IsAnalyticSubmanifold d S)
     (hg : AnalyticOnSubmanifold d' g T) (hfT : MapsTo f S T) (hgf : LeftInvOn g f S) :
@@ -347,9 +358,9 @@ theorem _root_.OpenPartialHomeomorph.nashOnSubmanifold_symm
     (hφs : AnalyticOnNhd ℝ φ.symm φ.target) : NashOnSubmanifold n' φ.symm φ.target :=
   ⟨φ.open_target.analyticOnSubmanifold_iff.2 hφs, φ.toPartialEquiv.isSemialgebraicOn_symm hφ⟩
 
-/-- **Chart transport.** Precomposing a Nash map on `T` with an open partial homeomorphism `φ`
-which is a Nash map on its source with analytic inverse gives a Nash map on `S`, when
-`S ⊆ φ.source` and `φ` maps `S` onto the part of `T` in its target. -/
+/-- *Chart transport.* Precomposing a Nash map on {lean}`T` with an open partial homeomorphism
+{lean}`φ` which is a Nash map on its source with analytic inverse gives a Nash map on {lean}`S`,
+when {lean}`S ⊆ φ.source` and {lean}`φ` maps {lean}`S` onto the part of {lean}`T` in its target. -/
 theorem comp_openPartialHomeomorph {T : Set (Fin n' → ℝ)} {f : (Fin n' → ℝ) → τ → ℝ}
     (hf : NashOnSubmanifold d f T) (hφ : NashOnSubmanifold n φ φ.source)
     (hφs : AnalyticOnNhd ℝ φ.symm φ.target) (hS : S ⊆ φ.source) (hST : φ.IsImage S T) :
@@ -363,9 +374,9 @@ theorem comp_openPartialHomeomorph {T : Set (Fin n' → ℝ)} {f : (Fin n' → �
       (hφ.analyticOnSubmanifold.analyticOnNhd_of_isOpen φ.open_source) hφs hS hST,
     hf.isSemialgebraicOn.comp (hφ.isSemialgebraicOn.mono hSs hS) hφT⟩
 
-/-- **Chart transport.** Pushing a Nash map on `S` forward along an open partial homeomorphism
-`φ` which is a Nash map on its source with analytic inverse gives a Nash map on
-`φ '' (S ∩ φ.source)`. -/
+/-- *Chart transport.* Pushing a Nash map on {lean}`S` forward along an open partial homeomorphism
+{lean}`φ` which is a Nash map on its source with analytic inverse gives a Nash map on
+{lean}`φ '' (S ∩ φ.source)`. -/
 theorem comp_symm_openPartialHomeomorph (hf : NashOnSubmanifold d f S)
     (hφ : NashOnSubmanifold n φ φ.source) (hφs : AnalyticOnNhd ℝ φ.symm φ.target) :
     NashOnSubmanifold d (f ∘ φ.symm) (φ '' (S ∩ φ.source)) := by

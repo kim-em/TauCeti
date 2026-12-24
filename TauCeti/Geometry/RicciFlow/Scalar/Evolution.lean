@@ -16,34 +16,38 @@ import TauCeti.Topology.Algebra.Module.BilinearForm
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.Nondegenerate.Family
 import TauCeti.Geometry.RicciFlow.ConnectionVariation
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.BilinearTensor.SMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar curvature evolution under Ricci flow
 
-For a smooth family of positive metrics, suppose the velocity at `t` is `-2 Ric + a g`
-with spatially constant `a`. The scalar curvature satisfies
+For a smooth family of positive metrics, suppose the velocity at $`t` is
+$`-2 \operatorname{Ric} + a g` with spatially constant $`a`. The scalar curvature satisfies
 
-`∂ₜ R = ΔR + 2|Ric|² - aR`.
+$`\partial_t R = \Delta R + 2|\operatorname{Ric}|^2 - aR`.
 
 The reaction norm is expressed as the trace of the square of raised Ricci. For unforced
-Ricci flow, `a = 0`, it is also written as a coefficient-square sum in any orthonormal basis.
+Ricci flow, $`a = 0`, it is also written as a coefficient-square sum in any orthonormal basis.
 
 The proof specializes the first variation of scalar curvature
-`∂ₜ R = div (div h) - Δ (tr_g h) - ⟨h, Ric⟩`
-to `h = -2 Ric + a g`. Contracted Bianchi gives `div (div h) = -ΔR`, and the constant
-`tr_g(a g) = a·dim` gives `-Δ (tr_g h) = 2ΔR`. The pairing with Ricci gives
-`2|Ric|² - aR`. The metric equation is needed at `t` for all spatial points.
+$`\partial_t R = \operatorname{div}(\operatorname{div}(h)) - \Delta(\operatorname{tr}_g(h)) - \langle h, \operatorname{Ric}\rangle`
+to $`h = -2 \operatorname{Ric} + a g`. Contracted Bianchi gives
+$`\operatorname{div}(\operatorname{div}(h)) = -\Delta R`, and the constant $`tr_g(a g) = a\cdot\dim`
+gives $`-\Delta(\operatorname{tr}_g(h)) = 2\Delta R`. The pairing with Ricci gives
+$`2|\operatorname{Ric}|^2 - aR`. The metric equation is needed at $`t` for all spatial points.
 
-`TauCeti.IsRicciFlowOn.hasDerivAt_scalarCurvature_sum` derives the coefficient-square formula
-at interior times of a Ricci flow on a time set `s`. The flow hypothesis supplies joint metric
-smoothness within `s` and the within-set metric equation. The theorem uses the canonical
+{forward}`TauCeti.IsRicciFlowOn.hasDerivAt_scalarCurvature_sum` derives the coefficient-square
+formula at interior times of a Ricci flow on a time set $`s`. The flow hypothesis supplies joint
+metric smoothness within $`s` and the within-set metric equation. The theorem uses the canonical
 Levi-Civita connections, so no connection family is an input.
-`TauCeti.IsRicciFlowOn.hasDerivAt_scalarCurvature_sum_of_mem_Ioo` specializes this result to
-flows on `Icc a b` and times in `Ioo a b`.
+{forward}`TauCeti.IsRicciFlowOn.hasDerivAt_scalarCurvature_sum_of_mem_Ioo` specializes this result
+to flows on $`[a, b]` and times in $`(a, b)`.
 
 ## References
 
-* P. Topping, *Lectures on the Ricci Flow*, CUP (2006), Proposition 2.5.4, equation (2.5.5), p.42.
+* P. Topping, _Lectures on the Ricci Flow_, CUP (2006), Proposition 2.5.4, equation (2.5.5), p.42.
 * [Poincaré Conjecture](https://github.com/frenzymath/PoincareConjecture).
 * [Lean evaluation submissions](https://github.com/frenzymath/lean-eval-submissions).
 -/
@@ -64,7 +68,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
   (g : ContMDiffNondegenerateMetricFamily I M 𝓘(ℝ) ℝ)
 
-/-- For the metric velocity `h = -2 Ric`, contracted Bianchi gives `div (div h) = -Δ Scal`. -/
+/-- For the metric velocity $`h = -2 \operatorname{Ric}`, contracted Bianchi gives
+$`\operatorname{div}(\operatorname{div}(h)) = -\Delta \operatorname{Scal}`. -/
 private theorem divergence_rieszDual_divergenceBilinearTensor_neg_two_ricciTensor (x : M) :
     divergence I (fun y ↦ Riemannian.Tensor.rieszDual y
       ((leviCivitaConnection I M).divergenceBilinearTensor ((-2 : ℝ) • fun z ↦
@@ -83,7 +88,8 @@ private theorem divergence_rieszDual_divergenceBilinearTensor_neg_two_ricciTenso
       (((leviCivitaConnection I M).contMDiff_scalarCurvature (n := ⊤)).of_le (by simp))]
   norm_num
 
-/-- For the metric velocity `h = -2 Ric`, `Δ (tr_g h) = -2 Δ Scal`. -/
+/-- For the metric velocity $`h = -2 \operatorname{Ric}`,
+$`\Delta(\operatorname{tr}_g(h)) = -2 \Delta \operatorname{Scal}`. -/
 private theorem laplaceBeltrami_metricTrace_neg_two_ricciTensor (x : M) :
     laplaceBeltrami I (fun y ↦ LinearMap.BilinMap.metricTrace (ContinuousLinearMap.toLinearMap₁₂
       (((-2 : ℝ) • fun z ↦
@@ -197,8 +203,8 @@ private theorem traceCLM_inverse_variation_ricci_of_ricciFlow_add_metric
     ContinuousLinearMap.comp_smul, ContinuousLinearMap.smul_comp, hAG,
     ContinuousLinearMap.id_comp, map_add, map_smul, smul_eq_mul]
 
-/-- Spatially constant metric forcing adds `-a Scal` to scalar curvature evolution.
-Only the smooth Levi-Civita connection of the metric at `t` enters the equation. -/
+/-- Spatially constant metric forcing adds $`-a \operatorname{Scal}` to scalar curvature evolution.
+Only the smooth Levi-Civita connection of the metric at {lean}`t` enters the equation. -/
 theorem hasDerivAt_scalarCurvature_of_ricciFlow_add_metric
     (a : ℝ) (r : ℝ → ContMDiffRiemannianMetric I ∞ E (TangentSpace I : M → Type _))
     (hr : ∀ᶠ s in 𝓝 t, g.metric s = (r s).toNondegenerateMetric)
@@ -239,10 +245,11 @@ theorem hasDerivAt_scalarCurvature_of_ricciFlow_add_metric
       2 * traceCLM ℝ E ((A ∘L R) ∘L (A ∘L R)) - a * (r t).scalarCurvature x
   linarith only [hTrace, hL]
 
-/-- **Scalar curvature evolution under Ricci flow.** For a smooth family of native metrics
-with metric velocity `-2 Ric` at `t`, the existing scalar curvature has derivative
-`ΔR + 2 tr((Ric♯)²)`. The installed fibre inner product is the metric at `t`.
-The following orthonormal-basis formula identifies the reaction trace with `|Ric|²`. -/
+/-- *Scalar curvature evolution under Ricci flow.* For a smooth family of native metrics with metric
+velocity $`-2 \operatorname{Ric}` at {lean}`t`, the existing scalar curvature has derivative
+$`\Delta R + 2 \operatorname{tr}((\operatorname{Ric}^\sharp)^2)`. The installed fibre inner product
+is the metric at {lean}`t`. The following orthonormal-basis formula identifies the reaction trace
+with $`|\operatorname{Ric}|^2`. -/
 theorem hasDerivAt_scalarCurvature_of_ricciFlow
     (r : ℝ → ContMDiffRiemannianMetric I ∞ E (TangentSpace I : M → Type _))
     (hr : ∀ᶠ s in 𝓝 t, g.metric s = (r s).toNondegenerateMetric)
@@ -259,9 +266,10 @@ theorem hasDerivAt_scalarCurvature_of_ricciFlow
     (g.hasDerivAt_add_zero_mul_metric_of_ricciFlow hflow) x |>.congr_deriv
       (by simp only [zero_mul, sub_zero])
 
-/-- **Scalar curvature evolution in any orthonormal basis.** Under the Ricci-flow metric
-equation at `t`, the derivative of the actual scalar curvature is `ΔR + 2|Ric|²`,
-where `|Ric|² = ∑ i j, Ric(bᵢ,bⱼ)²` in any orthonormal basis of the metric at `t`. -/
+/-- *Scalar curvature evolution in any orthonormal basis.* Under the Ricci-flow metric equation at
+{lean}`t`, the derivative of the actual scalar curvature is $`\Delta R + 2|\operatorname{Ric}|^2`,
+where $`|\operatorname{Ric}|^2 = \sum_{i, j} \operatorname{Ric}(b_i, b_j)^2` in any orthonormal
+basis of the metric at {lean}`t`. -/
 theorem hasDerivAt_scalarCurvature_sum_of_ricciFlow
     (r : ℝ → ContMDiffRiemannianMetric I ∞ E (TangentSpace I : M → Type _))
     (hr : ∀ᶠ s in 𝓝 t, g.metric s = (r s).toNondegenerateMetric)

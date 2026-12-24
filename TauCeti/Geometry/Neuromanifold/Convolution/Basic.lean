@@ -6,22 +6,34 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Data.Matrix.Mul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Valid one-dimensional convolution layers
 
-`convolution h` is a single-channel convolution with filter length `k`, stride `s`,
-input length `n`, and output length `m`, where `h : n = s * (m - 1) + k`.
-It uses zero-based indices, no padding, and no filter reversal. `convolutionMatrix h w`
-is its sparse matrix: row `i` places `w j` in column `s * i + j`.
-`convolutionMatrix_mulVec` identifies matrix evaluation with the filter-sum definition.
-`affineConvolution` adds one scalar bias shared by every output position.
+{forward (full := TauCeti.Neuromanifold.convolution)}`convolution` applied to $`h` is a
+single-channel convolution with filter length $`k`, stride $`s`, input length $`n`, and output
+length $`m`, where $`h : n = s \cdot (m - 1) + k`. It uses zero-based indices, no padding, and no
+filter reversal. {forward (full := TauCeti.Neuromanifold.convolutionMatrix)}`convolutionMatrix`
+applied to $`h` and $`w` is its sparse matrix: row $`i` places $`w(j)` in column $`s \cdot i + j`.
+{forward (full := TauCeti.Neuromanifold.convolutionMatrix_mulVec)}`convolutionMatrix_mulVec`
+identifies matrix evaluation with the filter-sum definition.
+{forward (full := TauCeti.Neuromanifold.affineConvolution)}`affineConvolution` adds one scalar bias
+shared by every output position.
 
-These are realization maps, so the `realizedFunctions`, `parametrization`, `fiber`, and
-`parameterSetoid` APIs from `TauCeti.Geometry.Neuromanifold.Basic` apply directly.
-The bias-free parameters are exactly `Fin k → K`; the affine parameters are
-`(Fin k → K) × K`; `affineConvolutionParameterEquiv` identifies these with
-`Fin k ⊕ Unit → K`, one parameter per filter position and one for the shared bias.
+These are realization maps, so the
+{name (scope := "TauCeti.Geometry.Neuromanifold.Basic")}`TauCeti.Neuromanifold.realizedFunctions`,
+{name (scope := "TauCeti.Geometry.Neuromanifold.Basic")}`TauCeti.Neuromanifold.parametrization`,
+{name (scope := "TauCeti.Geometry.Neuromanifold.Basic")}`TauCeti.Neuromanifold.fiber`, and
+{name (scope := "TauCeti.Geometry.Neuromanifold.Basic")}`TauCeti.Neuromanifold.parameterSetoid` APIs
+from {module -checked}`TauCeti.Geometry.Neuromanifold.Basic` apply directly. The bias-free
+parameters are exactly {forward_lean}`Fin k → K`; the affine parameters are
+{forward_lean}`(Fin k → K) × K`;
+{forward (full := TauCeti.Neuromanifold.affineConvolutionParameterEquiv)}`affineConvolutionParameterEquiv`
+identifies these with {forward_lean}`Fin k ⊕ Unit → K`, one parameter per filter position and one
+for the shared bias.
 
 The convention follows Vahid Shahverdi, *Algebraic Complexity and Neurovariety of
 Linear Convolutional Networks*, [arXiv:2401.16613v1](https://arxiv.org/abs/2401.16613v1),
@@ -36,7 +48,7 @@ namespace TauCeti.Neuromanifold
 
 variable {n k s m : ℕ}
 
-/-- The input position read by filter coordinate `j` at output position `i`. -/
+/-- The input position read by filter coordinate {lean}`j` at output position {lean}`i`. -/
 def convolutionIndex (h : n = s * (m - 1) + k) (i : Fin m) (j : Fin k) : Fin n :=
   ⟨s * i.val + j.val, by
     have hi : i.val ≤ m - 1 := by omega
@@ -44,7 +56,7 @@ def convolutionIndex (h : n = s * (m - 1) + k) (i : Fin m) (j : Fin k) : Fin n :
     have hj := j.isLt
     omega⟩
 
-/-- The convolution index is the unreversed, unpadded position `s * i + j`. -/
+/-- The convolution index is the unreversed, unpadded position $`s \cdot i + j`. -/
 @[simp] theorem convolutionIndex_val (h : n = s * (m - 1) + k)
     (i : Fin m) (j : Fin k) : (convolutionIndex h i j).val = s * i.val + j.val := (rfl)
 

@@ -9,32 +9,49 @@ public import Mathlib.Geometry.RingedSpace.LocallyRingedSpace
 public import Mathlib.Geometry.RingedSpace.OpenImmersion
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.Ideal.Quotient
 public import TauCeti.Geometry.RingedSpace.PresheafedSpace.Stalks
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quotient of a locally ringed space by an ideal sheaf
 
-Let `X` be a locally ringed space and `𝒥 ⊆ O_X` an ideal sheaf which is a proper ideal over every
-nonempty open set. Then the quotient sheaf `O_X ⧸ 𝒥` (`SheafOfModules.Submodule.quotient`) on the
-underlying space of `X` has local stalks, and `X.quotient 𝒥 h𝒥 = (X, O_X ⧸ 𝒥)` is a locally ringed
-space with a morphism `X.quotientι 𝒥 h𝒥 : X.quotient 𝒥 h𝒥 ⟶ X` which
+Let $`X` be a locally ringed space and $`\mathcal{J} \subseteq O_X` an ideal sheaf which is a proper
+ideal over every nonempty open set. Then the quotient sheaf $`O_X / \mathcal{J}`
+({name}`SheafOfModules.Submodule.quotient`) on the underlying space of $`X` has local stalks, and
+$`(X, O_X / \mathcal{J})`
+({forward_lean (ns := AlgebraicGeometry.LocallyRingedSpace)}`quotient X 𝒥 h`)
+is a locally ringed space with a morphism
+{forward_lean (ns := AlgebraicGeometry.LocallyRingedSpace)}`quotientι X 𝒥 h : quotient X 𝒥 h ⟶ X`
+which
 
-* is the identity on underlying spaces (`quotientι_base_apply`);
-* has kernel `𝒥`: a section of `O_X` maps to zero exactly when it is a section of `𝒥`
-  (`quotientι_c_app_eq_zero_iff`);
-* is surjective on stalks (`quotientι_stalkMap_surjective`).
+* is the identity on underlying spaces
+  ({forward (full := AlgebraicGeometry.LocallyRingedSpace.quotientι_base_apply)}`quotientι_base_apply`);
+* has kernel $`\mathcal{J}`: a section of $`O_X` maps to zero exactly when it is a section of
+  $`\mathcal{J}`
+  ({forward (full := AlgebraicGeometry.LocallyRingedSpace.quotientι_c_app_eq_zero_iff)}`quotientι_c_app_eq_zero_iff`);
+* is surjective on stalks
+  ({forward (full := AlgebraicGeometry.LocallyRingedSpace.quotientι_stalkMap_surjective)}`quotientι_stalkMap_surjective`).
 
-It is the closed subspace of `X` cut out by `𝒥`, whose support is all of `X`: a morphism of locally
-ringed spaces `g : T ⟶ X` whose sheaf map kills `𝒥` factors uniquely through `X.quotientι 𝒥 h𝒥`
-(`quotientLift`, `quotientLift_quotientι`, `quotientι_hom_ext`). These three properties determine
-the quotient: a morphism `g : T ⟶ X` which is a homeomorphism on underlying spaces, is surjective
-on stalks and has kernel exactly `𝒥` induces an isomorphism `T ≅ X.quotient 𝒥 h𝒥`
-(`isIso_quotientLift`). For an ideal of definition `𝒥` of a formal scheme `X` this is the space
-`X_𝒥 = (X, O_X ⧸ 𝒥)` underlying the thickenings of `X`.
+It is the closed subspace of $`X` cut out by $`\mathcal{J}`, whose support is all of $`X`: a
+morphism of locally ringed spaces $`g : T \longrightarrow X` whose sheaf map kills $`\mathcal{J}`
+factors uniquely through
+{forward_lean (ns := AlgebraicGeometry.LocallyRingedSpace)}`quotientι X 𝒥 h`
+({forward (full := AlgebraicGeometry.LocallyRingedSpace.quotientLift)}`quotientLift`,
+{forward (full := AlgebraicGeometry.LocallyRingedSpace.quotientLift_quotientι)}`quotientLift_quotientι`,
+{forward (full := AlgebraicGeometry.LocallyRingedSpace.quotientι_hom_ext)}`quotientι_hom_ext`).
+These three properties determine the quotient: a morphism $`g : T \longrightarrow X` which is a
+homeomorphism on underlying spaces, is surjective on stalks and has kernel exactly $`\mathcal{J}`
+induces an isomorphism $`T \cong X_{\mathcal{J}}` with $`X_{\mathcal{J}}` the quotient
+{forward}`AlgebraicGeometry.LocallyRingedSpace.quotient`
+({forward (full := AlgebraicGeometry.LocallyRingedSpace.isIso_quotientLift)}`isIso_quotientLift`).
+For an ideal of definition $`\mathcal{J}` of a formal scheme $`X` this is the space
+$`X_{\mathcal{J}} = (X, O_X / \mathcal{J})` underlying the thickenings of $`X`.
 
 ## References
 
-* A. Grothendieck and J. Dieudonné, *Éléments de géométrie algébrique I*, Ch. I, 10.5.2.
-* K. Fujiwara and F. Kato, *Foundations of Rigid Geometry I*, Ch. I, 1.1.19–1.1.20.
+* A. Grothendieck and J. Dieudonné, _Éléments de géométrie algébrique I_, Ch. I, 10.5.2.
+* K. Fujiwara and F. Kato, _Foundations of Rigid Geometry I_, Ch. I, 1.1.19–1.1.20.
 -/
 
 public section
@@ -50,7 +67,7 @@ variable (X : LocallyRingedSpace.{u}) (𝒥 : (SheafOfModules.unit (ringCatSheaf
 
 /-! ### Stalks of the quotient sheaf -/
 
-/-- The projection `O_X ⟶ O_X ⧸ 𝒥` is surjective on every stalk. -/
+/-- The projection $`O_X \longrightarrow O_X / \mathcal{J}` is surjective on every stalk. -/
 theorem stalkFunctor_map_toQuotient_surjective (x : X) :
     Function.Surjective ((TopCat.Presheaf.stalkFunctor CommRingCat x).map 𝒥.toQuotient.hom) :=
   (TopCat.Presheaf.locally_surjective_iff_surjective_on_stalks _).mp
@@ -58,7 +75,8 @@ theorem stalkFunctor_map_toQuotient_surjective (x : X) :
 
 variable {X 𝒥}
 
-/-- The stalks of `O_X ⧸ 𝒥` are nonzero when `𝒥` is a proper ideal over every nonempty open set. -/
+/-- The stalks of $`O_X / \mathcal{J}` are nonzero when {lean}`𝒥` is a proper ideal over every
+nonempty open set. -/
 theorem nontrivial_stalk_quotient (h𝒥 : ∀ U : Opens X, 𝒥.sections (op U) = ⊤ → U = ⊥)
     (x : X) :
     Nontrivial (TopCat.Presheaf.stalk (C := CommRingCat) 𝒥.quotient.obj x) := by
@@ -74,8 +92,8 @@ theorem nontrivial_stalk_quotient (h𝒥 : ∀ U : Opens X, 𝒥.sections (op U)
   subst hW'
   exact hxW
 
-/-- The stalks of `O_X ⧸ 𝒥` are local rings: they are nonzero quotients of the local rings
-`O_{X,x}`. -/
+/-- The stalks of $`O_X / \mathcal{J}` are local rings: they are nonzero quotients of the local
+rings $`O_{X,x}`. -/
 theorem isLocalRing_stalk_quotient (h𝒥 : ∀ U : Opens X, 𝒥.sections (op U) = ⊤ → U = ⊥)
     (x : X) :
     IsLocalRing (TopCat.Presheaf.stalk (C := CommRingCat) 𝒥.quotient.obj x) :=
@@ -88,9 +106,9 @@ theorem isLocalRing_stalk_quotient (h𝒥 : ∀ U : Opens X, 𝒥.sections (op U
 
 variable (X 𝒥)
 
-/-- The quotient `(X, O_X ⧸ 𝒥)` of a locally ringed space by an ideal sheaf `𝒥` which is a proper
-ideal over every nonempty open set: the closed subspace of `X` cut out by `𝒥`, with the same
-underlying space as `X`. -/
+/-- The quotient $`(X, O_X / \mathcal{J})` of a locally ringed space by an ideal sheaf {lean}`𝒥`
+which is a proper ideal over every nonempty open set: the closed subspace of {lean}`X` cut out by
+{lean}`𝒥`, with the same underlying space as {lean}`X`. -/
 @[expose] noncomputable def quotient (h𝒥 : ∀ U : Opens X, 𝒥.sections (op U) = ⊤ → U = ⊥) :
     LocallyRingedSpace.{u} where
   carrier := X.carrier
@@ -100,32 +118,32 @@ underlying space as `X`. -/
 
 variable (h𝒥 : ∀ U : Opens X, 𝒥.sections (op U) = ⊤ → U = ⊥)
 
-/-- The underlying space of the quotient is that of `X`. -/
+/-- The underlying space of the quotient is that of {lean}`X`. -/
 @[simp]
 theorem quotient_carrier : (X.quotient 𝒥 h𝒥).carrier = X.carrier :=
   (rfl)
 
-/-- The structure sheaf of the quotient is `O_X ⧸ 𝒥`. -/
+/-- The structure sheaf of the quotient is $`O_X / \mathcal{J}`. -/
 @[simp]
 theorem quotient_presheaf : (X.quotient 𝒥 h𝒥).presheaf = 𝒥.quotient.obj :=
   (rfl)
 
-/-- The morphism of presheafed spaces underlying `quotientι`: the identity of the underlying space,
-with the projection `O_X ⟶ O_X ⧸ 𝒥` as sheaf map. -/
+/-- The morphism of presheafed spaces underlying {forward}`quotientι`: the identity of the
+underlying space, with the projection $`O_X \longrightarrow O_X / \mathcal{J}` as sheaf map. -/
 private noncomputable def quotientιHom :
     (X.quotient 𝒥 h𝒥).toPresheafedSpace ⟶ X.toPresheafedSpace where
   base := 𝟙 (X.quotient 𝒥 h𝒥).carrier
   c := 𝒥.toQuotient.hom
 
-/-- The stalk maps of `quotientιHom` are surjective: it is the identity on spaces and its sheaf
-map, the projection `O_X ⟶ O_X ⧸ 𝒥`, is locally surjective. -/
+/-- The stalk maps of {name}`quotientιHom` are surjective: it is the identity on spaces and its
+sheaf map, the projection $`O_X \longrightarrow O_X / \mathcal{J}`, is locally surjective. -/
 private theorem stalkMap_surjective_aux (x : X.quotient 𝒥 h𝒥) :
     Function.Surjective ((quotientιHom X 𝒥 h𝒥).stalkMap x) :=
   PresheafedSpace.stalkMap_surjective_of_isInducing_of_isLocallySurjective _
     Topology.IsInducing.id (SheafOfModules.Submodule.isLocallySurjective_toQuotient 𝒥) x
 
-/-- The canonical morphism `X.quotient 𝒥 h𝒥 ⟶ X`: the identity on underlying spaces, with the
-projection `O_X ⟶ O_X ⧸ 𝒥` as sheaf map. -/
+/-- The canonical morphism {lean}`X.quotient 𝒥 h𝒥 ⟶ X`: the identity on underlying spaces, with the
+projection $`O_X \longrightarrow O_X / \mathcal{J}` as sheaf map. -/
 @[expose] noncomputable def quotientι : X.quotient 𝒥 h𝒥 ⟶ X where
   base := 𝟙 (X.quotient 𝒥 h𝒥).carrier
   c := 𝒥.toQuotient.hom
@@ -133,27 +151,28 @@ projection `O_X ⟶ O_X ⧸ 𝒥` as sheaf map. -/
     have := nontrivial_stalk_quotient h𝒥 x
     exact IsLocalHom.of_surjective _ (stalkMap_surjective_aux X 𝒥 h𝒥 x)
 
-/-- The morphism of presheafed spaces underlying `quotientι` is `quotientιHom`. -/
+/-- The morphism of presheafed spaces underlying {name}`quotientι` is {name}`quotientιHom`. -/
 private theorem quotientι_toHom : (X.quotientι 𝒥 h𝒥).toHom = quotientιHom X 𝒥 h𝒥 :=
   (rfl)
 
-/-- The canonical morphism to `X` is the identity on underlying points. -/
+/-- The canonical morphism to {lean}`X` is the identity on underlying points. -/
 @[simp]
 theorem quotientι_base_apply (x : X.quotient 𝒥 h𝒥) : (X.quotientι 𝒥 h𝒥).base x = x :=
   (rfl)
 
-/-- The sheaf map of the canonical morphism to `X` is the projection `O_X ⟶ O_X ⧸ 𝒥`. -/
+/-- The sheaf map of the canonical morphism to {lean}`X` is the projection
+$`O_X \longrightarrow O_X / \mathcal{J}`. -/
 @[simp]
 theorem quotientι_c : (X.quotientι 𝒥 h𝒥).c = 𝒥.toQuotient.hom :=
   (rfl)
 
-/-- **The kernel of the quotient map.** A section of `O_X` maps to zero in `O_X ⧸ 𝒥` exactly when it
-is a section of `𝒥`. -/
+/-- *The kernel of the quotient map.* A section of $`O_X` maps to zero in $`O_X / \mathcal{J}`
+exactly when it is a section of {lean}`𝒥`. -/
 theorem quotientι_c_app_eq_zero_iff {U : Opens X} {s : X.presheaf.obj (op U)} :
     (X.quotientι 𝒥 h𝒥).c.app (op U) s = 0 ↔ s ∈ 𝒥.sections (op U) :=
   SheafOfModules.Submodule.toQuotient_app_eq_zero_iff 𝒥
 
-/-- The canonical morphism to `X` is surjective on stalks. -/
+/-- The canonical morphism to {lean}`X` is surjective on stalks. -/
 theorem quotientι_stalkMap_surjective (x : X.quotient 𝒥 h𝒥) :
     Function.Surjective ((X.quotientι 𝒥 h𝒥).stalkMap x) := by
   dsimp only [Hom.stalkMap, Hom.toShHom, InducedCategory.homMk_hom]
@@ -164,7 +183,8 @@ theorem quotientι_stalkMap_surjective (x : X.quotient 𝒥 h𝒥) :
 
 variable {X 𝒥 h𝒥} {T : LocallyRingedSpace.{u}}
 
-/-- A morphism whose sheaf map kills the sections of `𝒥` has ideal kernel containing `𝒥`. -/
+/-- A morphism whose sheaf map kills the sections of {lean}`𝒥` has ideal kernel containing
+{lean}`𝒥`. -/
 theorem le_idealKernel_c (g : T ⟶ X)
     (hg : ∀ (U : Opens X) (s : X.presheaf.obj (op U)), s ∈ 𝒥.sections (op U) →
       g.c.app (op U) s = 0) :
@@ -174,7 +194,7 @@ theorem le_idealKernel_c (g : T ⟶ X)
     (⟨g.c⟩ : X.sheaf ⟶ (TopCat.Sheaf.pushforward CommRingCat g.base).obj T.sheaf) 𝒥).mpr
     fun U s hs ↦ hg U.unop s ((SheafOfModules.Submodule.mem_sections (R := X.sheaf)).mpr hs)
 
-/-- The morphism of presheafed spaces underlying `quotientLift`. -/
+/-- The morphism of presheafed spaces underlying {forward}`quotientLift`. -/
 private noncomputable def quotientLiftHom (g : T ⟶ X)
     (hg : ∀ (U : Opens X) (s : X.presheaf.obj (op U)), s ∈ 𝒥.sections (op U) →
       g.c.app (op U) s = 0) :
@@ -182,11 +202,12 @@ private noncomputable def quotientLiftHom (g : T ⟶ X)
   base := g.base
   c := (𝒥.quotientLift _ (le_idealKernel_c g hg)).hom
 
-/-- A composite with `quotientιHom`, which is the identity on underlying spaces, has the same
-underlying map, and its sheaf map is the projection `O_X ⟶ O_X ⧸ 𝒥` followed by the sheaf map of
-the first factor. This holds by definition: the composite `f.base ≫ 𝟙` in `TopCat` is `f.base`, and
-pushforward along it agrees with pushforward along `f.base` on objects. All later identifications of
-composites with `quotientιHom` go through this lemma. -/
+/-- A composite with {name}`quotientιHom`, which is the identity on underlying spaces, has the same
+underlying map, and its sheaf map is the projection $`O_X \longrightarrow O_X / \mathcal{J}`
+followed by the sheaf map of the first factor. This holds by definition: the composite
+{lean}`f.base ≫ 𝟙 _` in {name}`TopCat` is {lean}`f.base`, and pushforward along it agrees with
+pushforward along {lean}`f.base` on objects. All later identifications of composites with
+{name}`quotientιHom` go through this lemma. -/
 private theorem comp_quotientιHom (f : T.toPresheafedSpace ⟶ (X.quotient 𝒥 h𝒥).toPresheafedSpace) :
     f ≫ quotientιHom X 𝒥 h𝒥 = { base := f.base, c := 𝒥.toQuotient.hom ≫ f.c } :=
   (rfl)
@@ -201,9 +222,9 @@ private theorem quotientLiftHom_comp_quotientιHom (g : T ⟶ X)
   rw [comp_quotientιHom]
   exact congrArg (PresheafedSpace.Hom.mk g.base) hc
 
-/-- **The universal property of the quotient.** A morphism of locally ringed spaces `g : T ⟶ X`
-whose sheaf map kills `𝒥` factors through `X.quotient 𝒥 h𝒥` (`quotientLift_quotientι`), uniquely
-(`quotientι_hom_ext`). -/
+/-- *The universal property of the quotient.* A morphism of locally ringed spaces
+$`g : T \longrightarrow X` whose sheaf map kills {lean}`𝒥` factors through {lean}`X.quotient 𝒥 h𝒥`
+({forward}`quotientLift_quotientι`), uniquely ({forward}`quotientι_hom_ext`). -/
 @[expose] noncomputable def quotientLift (g : T ⟶ X)
     (hg : ∀ (U : Opens X) (s : X.presheaf.obj (op U)), s ∈ 𝒥.sections (op U) →
       g.c.app (op U) s = 0) :
@@ -221,7 +242,7 @@ whose sheaf map kills `𝒥` factors through `X.quotient 𝒥 h𝒥` (`quotientL
     obtain ⟨b, rfl⟩ := stalkMap_surjective_aux X 𝒥 h𝒥 ((quotientLiftHom g hg).base x) a
     exact (hg'.map_nonunit b ha).map _
 
-/-- The morphism of presheafed spaces underlying `quotientLift` is `quotientLiftHom`. -/
+/-- The morphism of presheafed spaces underlying {name}`quotientLift` is {name}`quotientLiftHom`. -/
 private theorem quotientLift_toHom (g : T ⟶ X)
     (hg : ∀ (U : Opens X) (s : X.presheaf.obj (op U)), s ∈ 𝒥.sections (op U) →
       g.c.app (op U) s = 0) :
@@ -237,7 +258,7 @@ theorem quotientLift_base (g : T ⟶ X)
   (rfl)
 
 /-- The sheaf map of the lift is the morphism out of the quotient sheaf induced by the sheaf map
-of `g`. -/
+of {lean}`g`. -/
 @[simp]
 theorem quotientLift_c (g : T ⟶ X)
     (hg : ∀ (U : Opens X) (s : X.presheaf.obj (op U)), s ∈ 𝒥.sections (op U) →
@@ -245,7 +266,7 @@ theorem quotientLift_c (g : T ⟶ X)
     (quotientLift (h𝒥 := h𝒥) g hg).c = (𝒥.quotientLift _ (le_idealKernel_c g hg)).hom :=
   (rfl)
 
-/-- The lift composed with the canonical morphism to `X` is the given morphism. -/
+/-- The lift composed with the canonical morphism to {lean}`X` is the given morphism. -/
 @[reassoc (attr := simp)]
 theorem quotientLift_quotientι (g : T ⟶ X)
     (hg : ∀ (U : Opens X) (s : X.presheaf.obj (op U)), s ∈ 𝒥.sections (op U) →
@@ -255,7 +276,7 @@ theorem quotientLift_quotientι (g : T ⟶ X)
     rw [comp_toHom, quotientLift_toHom, quotientι_toHom]
     exact quotientLiftHom_comp_quotientιHom g hg)
 
-/-- Morphisms into the quotient agree when they agree after the canonical morphism to `X`. -/
+/-- Morphisms into the quotient agree when they agree after the canonical morphism to {lean}`X`. -/
 theorem quotientι_hom_ext {f₁ f₂ : T ⟶ X.quotient 𝒥 h𝒥}
     (h : f₁ ≫ X.quotientι 𝒥 h𝒥 = f₂ ≫ X.quotientι 𝒥 h𝒥) : f₁ = f₂ := by
   obtain ⟨⟨b₁, c₁⟩, _⟩ := f₁
@@ -272,14 +293,15 @@ theorem quotientι_hom_ext {f₁ f₂ : T ⟶ X.quotient 𝒥 h𝒥}
   cases this
   rfl
 
-/-- The canonical morphism from the quotient to `X` is a monomorphism. -/
+/-- The canonical morphism from the quotient to {lean}`X` is a monomorphism. -/
 instance : Mono (X.quotientι 𝒥 h𝒥) :=
   ⟨fun _ _ h ↦ quotientι_hom_ext h⟩
 
 /-! ### Uniqueness of the quotient -/
 
-/-- If `g : T ⟶ X` is a homeomorphism on underlying spaces whose kernel is contained in `𝒥`, then a
-germ killed by the stalk map of `g` is killed by the stalk map of the quotient morphism. -/
+/-- If $`g : T \longrightarrow X` is a homeomorphism on underlying spaces whose kernel is contained
+in {lean}`𝒥`, then a germ killed by the stalk map of {lean}`g` is killed by the stalk map of the
+quotient morphism. -/
 private theorem quotientι_stalkMap_eq_zero_of_stalkMap_eq_zero (g : T ⟶ X)
     (hg : ∀ (U : Opens X) (s : X.presheaf.obj (op U)), g.c.app (op U) s = 0 →
       s ∈ 𝒥.sections (op U))
@@ -308,9 +330,9 @@ private theorem quotientι_stalkMap_eq_zero_of_stalkMap_eq_zero (g : T ⟶ X)
   refine (stalkMap_germ_apply (X.quotientι 𝒥 h𝒥) W' (g.base x) ⟨x, hxV, rfl⟩ _).trans ?_
   rw [(quotientι_c_app_eq_zero_iff X 𝒥 h𝒥).mpr (hg W' _ hs'), map_zero]
 
-/-- **Uniqueness of the quotient.** A morphism of locally ringed spaces `g : T ⟶ X` which is a
-homeomorphism on underlying spaces, is surjective on stalks, and whose sheaf map has kernel exactly
-`𝒥`, induces an isomorphism `T ≅ X.quotient 𝒥 h𝒥` over `X`. -/
+/-- *Uniqueness of the quotient.* A morphism of locally ringed spaces $`g : T \longrightarrow X`
+which is a homeomorphism on underlying spaces, is surjective on stalks, and whose sheaf map has
+kernel exactly {lean}`𝒥`, induces an isomorphism {lean}`T ≅ X.quotient 𝒥 h𝒥` over {lean}`X`. -/
 theorem isIso_quotientLift (g : T ⟶ X)
     (hg : ∀ (U : Opens X) (s : X.presheaf.obj (op U)), s ∈ 𝒥.sections (op U) ↔
       g.c.app (op U) s = 0)

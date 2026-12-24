@@ -8,42 +8,50 @@ module
 public import Mathlib.LinearAlgebra.Basis.Fin
 public import TauCeti.Algebra.PositiveDegrees.Basis
 public import TauCeti.Geometry.ScatteringDiagram.DirectedWall.HalfSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Incoming walls with affine supports
 
-A directed wall with supported ray `w` is incoming when the geometric degree direction `i(ρ w)` is
-a recession direction of its support. Two examples show what this definition does and does not
-require. Both use the positive quadrant `P = ℕ²` of `ℤ²` (`Module.Basis.positiveDegrees` of the
-standard basis), arbitrary wall spaces, and labels anywhere in the relevant wall group.
+A directed wall with supported ray $`w` is incoming when the geometric degree direction $`i(\rho w)`
+is a recession direction of its support. Two examples show what this definition does and does not
+require. Both use the positive quadrant $`P = \mathbb{N}^2` of $`\mathbb{Z}^2`
+({name}`Module.Basis.positiveDegrees` of the standard basis), arbitrary wall spaces, and labels
+anywhere in the relevant wall group.
 
-* Take `ρ = id`, the plane `ℝ²` with lattice `ℤ²`, the ray `w = e₁` and the normal `m = e₂*`.
-  The half-line `𝔡 = ℝ_{≥0} e₁` and its translate `𝔡 + 2e₁` are supports of incoming walls
-  (see `TauCeti.DirectedWall.Examples.horizontalHalfLine_two_support_eq_vadd` and
-  `TauCeti.DirectedWall.Examples.incoming_horizontalHalfLine`), since translation does not change
-  the recession cone. Yet `e₁ ∈ 𝔡` and `e₁ ∉ 𝔡 + 2e₁`
-  (`TauCeti.DirectedWall.Examples.geometricDirection_mem_horizontalHalfLine_zero`,
-  `TauCeti.DirectedWall.Examples.geometricDirection_notMem_horizontalHalfLine_two`). Incomingness
-  is a condition on the recession cone of the support, not on whether the support contains the
-  direction.
-* Take `ρ(a, b) = a` to `ℤ`, with `ℝ` as the spatial space. The degree `(0, 1)` has zero geometric
-  direction, so every wall on its ray is incoming
-  (`TauCeti.DirectedWall.incoming_of_int`). This includes the walls whose
-  support is the single point `{c}`, the hyperplanes of the normal `id : ℤ → ℤ`
-  (`TauCeti.DirectedWall.Examples.pointWall_support`,
-  `TauCeti.DirectedWall.Examples.incoming_pointWall`).
+* Take $`\rho = id`, the plane $`\mathbb{R}^2` with lattice $`\mathbb{Z}^2`, the ray $`w = e_1` and
+  the normal $`m = e_2^*`. The half-line $`\mathfrak{d} = \mathbb{R}_{\ge0} e_1` and its translate
+  $`\mathfrak{d} + 2e_1` are supports of incoming walls (see
+  {forward}`TauCeti.DirectedWall.Examples.horizontalHalfLine_two_support_eq_vadd` and
+  {forward}`TauCeti.DirectedWall.Examples.incoming_horizontalHalfLine`), since translation does not
+  change the recession cone. Yet $`e_1 \in \mathfrak{d}` and $`e_1 \notin \mathfrak{d} + 2e_1`
+  ({forward}`TauCeti.DirectedWall.Examples.geometricDirection_mem_horizontalHalfLine_zero`,
+  {forward}`TauCeti.DirectedWall.Examples.geometricDirection_notMem_horizontalHalfLine_two`).
+  Incomingness is a condition on the recession cone of the support, not on whether the support
+  contains the direction.
+* Take $`\rho(a, b) = a` to $`\mathbb{Z}`, with $`\mathbb{R}` as the spatial space. The degree
+  $`(0, 1)` has zero geometric direction, so every wall on its ray is incoming
+  ({name}`TauCeti.DirectedWall.incoming_of_int`). This includes the walls whose support is the
+  single point $`\{c\}`, the hyperplanes of the normal $`id : \mathbb{Z} \to \mathbb{Z}`
+  ({forward}`TauCeti.DirectedWall.Examples.pointWall_support`,
+  {forward}`TauCeti.DirectedWall.Examples.incoming_pointWall`).
 
-The walls are `TauCeti.DirectedWall.ofAffineHyperplane` and its half-space cuts
-`TauCeti.DirectedWall.cutHalfSpace`. The directed walls and their incomingness follow T. Mandel,
-*Scattering diagrams, theta functions, and refined tropical curve counts*,
-[arXiv:1503.06183v5](https://arxiv.org/abs/1503.06183v5), §2.2 (Definition 2.2 and Remark 2.3),
-with affine supports, alongside M. Gross, P. Hacking, S. Keel and M. Kontsevich, *Canonical bases
-for cluster algebras*, [arXiv:1411.1394v2](https://arxiv.org/abs/1411.1394v2).
+The walls are {name}`TauCeti.DirectedWall.ofAffineHyperplane` and its half-space cuts
+{name}`TauCeti.DirectedWall.cutHalfSpace`. The directed walls and their incomingness follow T.
+Mandel, _Scattering diagrams, theta functions, and refined tropical curve counts_,
+[arXiv:1503.06183v5](https://arxiv.org/abs/1503.06183v5), §2.2 (Definition 2.2 and Remark 2.3), with
+affine supports, alongside M. Gross, P. Hacking, S. Keel and M. Kontsevich, *Canonical bases for
+cluster algebras*, [arXiv:1411.1394v2](https://arxiv.org/abs/1411.1394v2).
 
-Adapted from `Mei/Geometry/ScatteringDiagram/DirectedWall/Examples.lean` in
+Adapted from [Mei/Geometry/ScatteringDiagram/DirectedWall/Examples.lean][Examples] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`89e818a8131530bb5a695081c1a5b01653ff6fea` (Apache 2.0, original copyright 2026 Mei contributors,
-original author Claude).
+[89e818a8131530bb5a695081c1a5b01653ff6fea][Mei-89e818a] (Apache 2.0, original copyright 2026 Mei
+contributors, original author Claude).
+
+[Examples]: https://github.com/yuma-mizuno-lean/Mei/blob/89e818a8131530bb5a695081c1a5b01653ff6fea/Mei/Geometry/ScatteringDiagram/DirectedWall/Examples.lean
+[Mei-89e818a]: https://github.com/yuma-mizuno-lean/Mei/tree/89e818a8131530bb5a695081c1a5b01653ff6fea
 -/
 
 public section
@@ -58,26 +66,26 @@ open scoped Pointwise
 /-- The positive quadrant `ℕ²` of `ℤ²`, with coordinate-sum degree. -/
 local notation "ℕ²" => Module.Basis.positiveDegrees (Module.Basis.finTwoProd ℤ)
 
-/-- The supported ray through `e₁ = (1, 0)` in the positive quadrant `ℕ²`. -/
+/-- The supported ray through $`e_1 = (1, 0)` in the positive quadrant $`\mathbb{N}^2`. -/
 def horizontalRay : SupportedRay ℕ² :=
   SupportedRay.ofMem (1, 0)
     (((Module.Basis.finTwoProd ℤ).mem_positiveDegrees_monoid (1, 0)).mpr
       fun j => by fin_cases j <;> simp)
     (isPrimitive_def.mpr ⟨LinearMap.fst ℤ ℤ ℤ, rfl⟩)
 
-/-- The generator of `horizontalRay` is `(1, 0)`. -/
+/-- The generator of {name}`horizontalRay` is $`(1, 0)`. -/
 @[simp]
 theorem horizontalRay_generator : horizontalRay.generator = (1, 0) := by
   simp [horizontalRay]
 
-/-- The supported ray through `e₂ = (0, 1)` in the positive quadrant `ℕ²`. -/
+/-- The supported ray through $`e_2 = (0, 1)` in the positive quadrant $`\mathbb{N}^2`. -/
 def verticalRay : SupportedRay ℕ² :=
   SupportedRay.ofMem (0, 1)
     (((Module.Basis.finTwoProd ℤ).mem_positiveDegrees_monoid (0, 1)).mpr
       fun j => by fin_cases j <;> simp)
     (isPrimitive_def.mpr ⟨LinearMap.snd ℤ ℤ ℤ, rfl⟩)
 
-/-- The generator of `verticalRay` is `(0, 1)`. -/
+/-- The generator of {name}`verticalRay` is $`(0, 1)`. -/
 @[simp]
 theorem verticalRay_generator : verticalRay.generator = (0, 1) := by
   simp [verticalRay]
@@ -91,7 +99,8 @@ section HalfLine
 variable {H : DirectedWallSpaces (AddMonoidHom.id (ℤ × ℤ)) ℒ}
   (g : (H.restrictScalars ℚ).wallGroup ℕ² horizontalRay (AddMonoidHom.snd ℤ ℤ))
 
-/-- The horizontal axis `{y = 0}` of `ℝ²` as a wall on the ray `e₁`, with normal `e₂*`. -/
+/-- The horizontal axis $`\{y = 0\}` of $`\mathbb{R}^2` as a wall on the ray $`e_1`, with normal
+$`e_2^*`. -/
 def horizontalAxis :
     DirectedWall (d := ℕ²)
       (isIntegralLattice_castAddHom.prod isIntegralLattice_castAddHom) H :=
@@ -99,15 +108,15 @@ def horizontalAxis :
     (AddMonoidHom.snd ℤ ℤ)
     (fun he => by simpa using DFunLike.congr_fun he (0, 1)) 0 horizontalRay (by simp) g
 
-/-- The ray of `horizontalAxis`. -/
+/-- The ray of {name}`horizontalAxis`. -/
 @[simp] theorem horizontalAxis_ray :
     (horizontalAxis g).ray = horizontalRay := by simp [horizontalAxis]
 
-/-- The normal of `horizontalAxis`. -/
+/-- The normal of {name}`horizontalAxis`. -/
 @[simp] theorem horizontalAxis_normal :
     (horizontalAxis g).normal = AddMonoidHom.snd ℤ ℤ := by simp [horizontalAxis]
 
-/-- The label of `horizontalAxis`. -/
+/-- The label of {name}`horizontalAxis`. -/
 @[simp] theorem horizontalAxis_label :
     (horizontalAxis g).label = g := by simp [horizontalAxis]
 
@@ -116,27 +125,27 @@ def horizontalAxis :
 theorem horizontalAxis_support : (horizontalAxis g).support = {x | x.2 = 0} := by
   simp [horizontalAxis]
 
-/-- The half-line `{(t, 0) | a ≤ t}` of the horizontal axis, as a wall on the ray `e₁` with
-normal `e₂*`: the horizontal axis cut by the half-plane `{a ≤ x}`. -/
+/-- The half-line {lean}`{p : ℝ × ℝ | ∃ t, a ≤ t ∧ (t, 0) = p}` of the horizontal axis, as a wall on
+the ray $`e_1` with normal $`e_2^*`: the horizontal axis cut by the half-plane $`\{a \le x\}`. -/
 def horizontalHalfLine (a : ℝ) :
     DirectedWall (d := ℕ²)
       (isIntegralLattice_castAddHom.prod isIntegralLattice_castAddHom) H :=
   (horizontalAxis g).cutHalfSpace (AddMonoidHom.fst ℤ ℤ) a
     ⟨(a + 1, 0), by simp [horizontalAxis_support], by simp⟩
 
-/-- The ray of `horizontalHalfLine`. -/
+/-- The ray of {name}`horizontalHalfLine`. -/
 @[simp] theorem horizontalHalfLine_ray (a : ℝ) :
     (horizontalHalfLine g a).ray = horizontalRay := by simp [horizontalHalfLine]
 
-/-- The normal of `horizontalHalfLine`. -/
+/-- The normal of {name}`horizontalHalfLine`. -/
 @[simp] theorem horizontalHalfLine_normal (a : ℝ) :
     (horizontalHalfLine g a).normal = AddMonoidHom.snd ℤ ℤ := by simp [horizontalHalfLine]
 
-/-- The label of `horizontalHalfLine`. -/
+/-- The label of {name}`horizontalHalfLine`. -/
 @[simp] theorem horizontalHalfLine_label (a : ℝ) :
     (horizontalHalfLine g a).label = g := by simp [horizontalHalfLine]
 
-/-- The half-line wall is supported on `{(t, 0) | a ≤ t}`. -/
+/-- The half-line wall is supported on {lean}`{p : ℝ × ℝ | ∃ t, a ≤ t ∧ (t, 0) = p}`. -/
 @[simp]
 theorem horizontalHalfLine_support (a : ℝ) :
     (horizontalHalfLine g a).support = (fun t : ℝ => (t, (0 : ℝ))) '' Set.Ici a := by
@@ -150,7 +159,8 @@ theorem horizontalHalfLine_support (a : ℝ) :
   · rintro ⟨t, ht, rfl, rfl⟩
     exact ⟨rfl, ht⟩
 
-/-- The half-line starting at `2e₁` is the translate `𝔡 + 2e₁` of `𝔡 = ℝ_{≥0} e₁`. -/
+/-- The half-line starting at $`2e_1` is the translate $`\mathfrak{d} + 2e_1` of
+$`\mathfrak{d} = \mathbb{R}_{\ge0} e_1`. -/
 theorem horizontalHalfLine_two_support_eq_vadd :
     (horizontalHalfLine g 2).support =
       ((2 : ℝ), (0 : ℝ)) +ᵥ (horizontalHalfLine g 0).support := by
@@ -160,22 +170,25 @@ theorem horizontalHalfLine_two_support_eq_vadd :
     Set.image_image, Set.image_image]
   simp [vadd_eq_add]
 
-/-- Every half-line wall `{(t, 0) | a ≤ t}` on the ray `e₁` is incoming: the cut of the
-incoming horizontal axis by `{a ≤ x}` is incoming since `e₁*(e₁) = 1 ≥ 0`. In particular both
-`𝔡 = ℝ_{≥0} e₁` and its translate `𝔡 + 2e₁` are incoming. -/
+/-- Every half-line wall {lean}`{(t, 0) | a ≤ t}` on the ray $`e_1` is incoming: the cut of the
+incoming horizontal axis by $`\{a \le x\}` is incoming since $`e_1\cdot(e_1) = 1 \ge 0`. In
+particular both $`\mathfrak{d} = \mathbb{R}_{\ge0} e_1` and its translate $`\mathfrak{d} + 2e_1` are
+incoming.
+-/
 theorem incoming_horizontalHalfLine (a : ℝ) : (horizontalHalfLine g a).Incoming :=
   ((horizontalAxis g).incoming_cutHalfSpace_iff _ a _ (incoming_ofAffineHyperplane ..)).mpr
     (by simp [horizontalAxis])
 
-/-- The geometric degree direction `e₁` of the ray lies in the support `𝔡 = ℝ_{≥0} e₁`. -/
+/-- The geometric degree direction $`e_1` of the ray lies in the support
+$`\mathfrak{d} = \mathbb{R}_{\ge0} e_1`. -/
 theorem geometricDirection_mem_horizontalHalfLine_zero :
     (Int.castAddHom ℝ).prodMap (Int.castAddHom ℝ)
         ((horizontalHalfLine g 0).ray.generator) ∈ (horizontalHalfLine g 0).support := by
   rw [horizontalHalfLine_support]
   exact ⟨1, zero_le_one, by simp [horizontalHalfLine, horizontalAxis]⟩
 
-/-- The geometric degree direction `e₁` of the ray does not lie in the translated support
-`𝔡 + 2e₁`, although that wall is incoming. -/
+/-- The geometric degree direction $`e_1` of the ray does not lie in the translated support
+$`\mathfrak{d} + 2e_1`, although that wall is incoming. -/
 theorem geometricDirection_notMem_horizontalHalfLine_two :
     (Int.castAddHom ℝ).prodMap (Int.castAddHom ℝ)
         ((horizontalHalfLine g 2).ray.generator) ∉ (horizontalHalfLine g 2).support := by
@@ -194,31 +207,31 @@ variable {H : DirectedWallSpaces (AddMonoidHom.fst ℤ ℤ) ℒ}
 
 variable (g : (H.restrictScalars ℚ).wallGroup ℕ² verticalRay (AddMonoidHom.id ℤ)) (c : ℝ)
 
-/-- The wall on the ray of `(0, 1)` supported on the hyperplane `{c}` of `ℝ` cut out by the
-normal `id : ℤ → ℤ`. -/
+/-- The wall on the ray of $`(0, 1)` supported on the hyperplane $`\{c\}` of $`\mathbb{R}` cut out
+by the normal $`id : \mathbb{Z} \to \mathbb{Z}`. -/
 def pointWall : DirectedWall (d := ℕ²) isIntegralLattice_castAddHom H :=
   ofAffineHyperplane isIntegralLattice_castAddHom H (AddMonoidHom.id ℤ)
     (fun he => by simpa using DFunLike.congr_fun he 1) c verticalRay (by simp) g
 
-/-- The ray of `pointWall`. -/
+/-- The ray of {name}`pointWall`. -/
 @[simp] theorem pointWall_ray :
     (pointWall g c).ray = verticalRay := by simp [pointWall]
 
-/-- The normal of `pointWall`. -/
+/-- The normal of {name}`pointWall`. -/
 @[simp] theorem pointWall_normal :
     (pointWall g c).normal = AddMonoidHom.id ℤ := by simp [pointWall]
 
-/-- The label of `pointWall`. -/
+/-- The label of {name}`pointWall`. -/
 @[simp] theorem pointWall_label :
     (pointWall g c).label = g := by simp [pointWall]
 
-/-- The wall `pointWall` is supported on the single point `c`. -/
+/-- The wall {name}`pointWall` is supported on the single point {lean}`c`. -/
 @[simp]
 theorem pointWall_support : (pointWall g c).support = {c} := by
   ext x
   simp [pointWall]
 
-/-- The point wall is incoming, because its degree `(0, 1)` has zero geometric direction. -/
+/-- The point wall is incoming, because its degree $`(0, 1)` has zero geometric direction. -/
 theorem incoming_pointWall : (pointWall g c).Incoming :=
   (pointWall g c).incoming_of_int
 

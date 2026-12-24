@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Geometry.ScatteringDiagram.WallSpace.Ray
 
+set_option doc.verso true
+
 /-!
 # Finite-order directed wall spaces
 
@@ -15,15 +17,20 @@ and bracket laws. Lowering the cutoff sends each wall space onto its lower-order
 image. Thus the finite-order spaces are compatible with the Lie truncation tower,
 without a freeness or flatness assumption. The quotient maps preserve the original wall spaces.
 
-Degree quotients and cutoff transitions also commute with forming `raySubmodule` and
-`wallRayLieSubalgebra`. The construction uses `DirectedWallSpaces.map` on the canonical
-quotient maps.
+Degree quotients and cutoff transitions also commute with forming
+{name (full := TauCeti.DirectedWallSpaces.raySubmodule)}`DirectedWallSpaces.raySubmodule` and
+{name (full := TauCeti.DirectedWallSpaces.wallRayLieSubalgebra)}`DirectedWallSpaces.wallRayLieSubalgebra`.
+The construction uses {name (full := TauCeti.DirectedWallSpaces.map)}`DirectedWallSpaces.map` on the
+canonical quotient maps.
 
-Adapted from `Mei/Geometry/ScatteringDiagram/WallSpace/Truncation.lean` in
+Adapted from [Mei/Geometry/ScatteringDiagram/WallSpace/Truncation.lean][Truncation] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`a79c57178cc83666fc244ca6e6eeaa722e9b8bc7` (Apache 2.0).
+[a79c57178cc83666fc244ca6e6eeaa722e9b8bc7][Mei-a79c571] (Apache 2.0).
 Original notice: Copyright (c) 2026 Mei contributors. All rights reserved.
 Authors: Codex.
+
+[Truncation]: https://github.com/yuma-mizuno-lean/Mei/blob/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7/Mei/Geometry/ScatteringDiagram/WallSpace/Truncation.lean
+[Mei-a79c571]: https://github.com/yuma-mizuno-lean/Mei/tree/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7
 -/
 
 public section
@@ -36,7 +43,7 @@ variable {Γ Λ R L : Type*} [AddCommMonoid Γ] [AddCommMonoid Λ]
   [DecidableEq Γ] [GradedLieAlgebra ℒ]
   (d : PositiveDegrees Γ) [IsPositiveGrading d ℒ]
 
-/-- Wall spaces at order `k` are the actual quotient images of the original spaces. -/
+/-- Wall spaces at order {lean}`k` are the actual quotient images of the original spaces. -/
 def truncated (k : ℕ) : DirectedWallSpaces ρ (d.truncatedGrading ℒ k) :=
   H.map (d.degreeIdeal ℒ k).mkQ (d.truncatedGrading ℒ k)
     (by intro n; rw [LieIdeal.coe_mkQ, PositiveDegrees.truncatedGrading_eq])

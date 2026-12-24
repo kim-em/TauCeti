@@ -10,6 +10,8 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvatu
 import TauCeti.Geometry.Manifold.Riemannian.Laplacian.ChainRule
 import TauCeti.Geometry.Manifold.Riemannian.Gradient.ChainRule
 
+set_option doc.verso true
+
 /-!
 # Conformal curvature comparison on a surgery neck
 
@@ -18,7 +20,7 @@ the rescaled metric. The estimate is pointwise and uses the germ of the height f
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, §13.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, §13.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/
@@ -213,15 +215,15 @@ open TauCeti.Manifold Bundle.ContMDiffRiemannianMetric
 
 universe uE uH uM
 
-/-- For positive `K`, `q ≥ 8`, large `C` and then small positive `ε`, the neck profile
-preserves or increases scalar curvature at heights `0 < s x ≤ 2` with nonnegative initial
-scalar curvature. The height gradient squared lies in `[1 / 2, 2]`. The Laplacian, the
-Hessian on unit vectors and sectional curvature are bounded below by `-(K * ε)`.
-Planes with squared height derivatives summing to at most `1 / 2` have initial sectional
-curvature at least `1 / 8`. Under these bounds the negative part of sectional curvature
-does not increase, positive planes stay positive, and all planes are positive for `1 ≤ s x`.
+/-- For positive {lean}`K`, $`q \ge 8`, large $`C` and then small positive $`\varepsilon`, the neck
+profile preserves or increases scalar curvature at heights $`0 < s x \le 2` with nonnegative initial
+scalar curvature. The height gradient squared lies in $`[1 / 2, 2]`. The Laplacian, the Hessian on
+unit vectors and sectional curvature are bounded below by $`-(K \cdot \varepsilon)`. Planes with
+squared height derivatives summing to at most $`1 / 2` have initial sectional curvature at least
+$`1 / 8`. Under these bounds the negative part of sectional curvature does not increase, positive
+planes stay positive, and all planes are positive for $`1 \le s x`.
 
-The choices of `C₀` and `δ` precede the choice of the three-dimensional manifold and metric.
+The choices of $`C_0` and $`\delta` precede the choice of the three-dimensional manifold and metric.
 The height needs second-order regularity at the point, and the smooth exponent only needs to
 agree locally with the profile. -/
 theorem exists_neckConformalProfile_scalarCurvature_le_and_min_sectionalCurvature_le

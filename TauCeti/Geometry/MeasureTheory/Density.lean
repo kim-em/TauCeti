@@ -15,48 +15,54 @@ import TauCeti.Geometry.Euclidean.Volume.Measure
 import TauCeti.MeasureTheory.Measure.InterBall
 import TauCeti.Topology.Algebra.Order.Field
 import TauCeti.Topology.Instances.ENNReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `k`-dimensional densities of a measure
+# $`k`-dimensional densities of a measure
 
-Let `μ` be a measure on an extended metric space `X`, `k : ℕ` and `x : X`. The `k`-dimensional
-**density ratio** of `μ` at `x` and radius `ρ > 0` is `μ (B_ρ(x)) / (ω_k ρ ^ k)`, where `B_ρ(x)`
-is the open ball and `ω_k` is the volume of the unit ball of `ℝ ^ k`
-(`TauCeti.unitBallVolume`, with `ω_1 = 2` and `ω_2 = π`). Its upper and lower limits as `ρ → 0⁺`
-are the **upper and lower densities** `Θ^{*k}(μ, x)` and `Θ^k_*(μ, x)` in `[0, ∞]`, and the
-**density** `Θ^k(μ, x)` exists and equals `θ` when the density ratio tends to `θ`
-(`MeasureTheory.Measure.HasDensity`). These are the densities of geometric measure theory: the
-`k`-dimensional Lebesgue measure has density `1` at every point
-(`MeasureTheory.Measure.hasDensity_volume`), an atom has density `∞` for `k ≥ 1`
-(`MeasureTheory.Measure.hasDensity_dirac_self`), and densities of the weight of a varifold
+Let $`\mu` be a measure on an extended metric space $`X`, $`k : \mathbb{N}` and $`x : X`. The
+$`k`-dimensional *density ratio* of $`\mu` at $`x` and radius $`\rho > 0` is
+$`\mu (B_{\rho}(x)) / (\omega_k \rho^k)`, where $`B_{\rho}(x)` is the open ball and $`\omega_k` is
+the volume of the unit ball of $`\mathbb{R}^k` ({name}`TauCeti.unitBallVolume`, with $`\omega_1 = 2`
+and $`\omega_2 = \pi`). Its upper and lower limits as $`\rho \to 0^+` are the *upper and lower
+densities* $`\Theta^{\cdot k}(\mu, x)` and $`\Theta^k_{*}(\mu, x)` in $`[0, \infty]`, and the
+*density* $`\Theta^k(\mu, x)` exists and equals $`\theta` when the density ratio tends to $`\theta`
+({forward}`MeasureTheory.Measure.HasDensity`). These are the densities of geometric measure theory:
+the $`k`-dimensional Lebesgue measure has density $`1` at every point
+({forward}`MeasureTheory.Measure.hasDensity_volume`), an atom has density $`\infty` for $`k \ge 1`
+({forward}`MeasureTheory.Measure.hasDensity_dirac_self`), and densities of the weight of a varifold
 appear in the monotonicity formula and the rectifiability and compactness theorems.
 
 This file proves:
 
 * open and closed balls give the same upper density, the same lower density and the same density
-  (`MeasureTheory.Measure.upperDensity_eq_limsup_closedEBall`,
-  `MeasureTheory.Measure.lowerDensity_eq_liminf_closedEBall`,
-  `MeasureTheory.Measure.hasDensity_iff_tendsto_closedEBall`);
+  ({forward}`MeasureTheory.Measure.upperDensity_eq_limsup_closedEBall`,
+  {forward}`MeasureTheory.Measure.lowerDensity_eq_liminf_closedEBall`,
+  {forward}`MeasureTheory.Measure.hasDensity_iff_tendsto_closedEBall`);
 * the density exists exactly when the lower and upper densities agree, densities are additive
   and positively homogeneous in the measure, and they only depend on the measure near the point;
-* `x ↦ Θ^{*k}(μ, x)` is Borel measurable for every measure `μ`
-  (`MeasureTheory.Measure.measurable_upperDensity`), since `x ↦ μ (B_r(x))` is lower
-  semicontinuous (`MeasureTheory.Measure.lowerSemicontinuous_measure_eball`);
-* in a metric space, the comparison of densities with the Euclidean Hausdorff measure `μHE[k]`:
-  if `Θ^{*k}(μ, x) ≥ c` on `A`, then `c μHE[k] A ≤ μ U` for every open `U ⊇ A`
-  (`MeasureTheory.Measure.mul_euclideanHausdorffMeasure_le_measure_of_isOpen_of_le_upperDensity`);
-  if `Θ^{*k}(μ, x) < c` on `A`, then `μ A ≤ 2 ^ k c μHE[k] A`
-  (`MeasureTheory.Measure.measure_le_mul_euclideanHausdorffMeasure_of_upperDensity_lt`); and an
-  outer regular measure has upper density `0` at `μHE[k]`-almost every point of a `μ`-null set
-  (`MeasureTheory.Measure.ae_upperDensity_eq_zero_of_measure_eq_zero`). Applied to
-  `μ = θ μHE[k]⌞Γ` and the complement of `Γ`, the last statement says that such a measure, when it
-  is outer regular (for instance, when it is locally finite on a Euclidean space), has upper
-  density zero at `μHE[k]`-almost every point off its carrier.
+* $`x \mapsto \Theta^{\cdot k}(\mu, x)` is Borel measurable for every measure $`\mu`
+  ({forward}`MeasureTheory.Measure.measurable_upperDensity`), since $`x \mapsto \mu (B_r(x))` is
+  lower semicontinuous ({name}`MeasureTheory.Measure.lowerSemicontinuous_measure_eball`);
+* in a metric space, the comparison of densities with the Euclidean Hausdorff measure
+  $`\mu\mathrm{HE}[k]`: if $`\Theta^{\cdot k}(\mu, x) \ge c` on $`A`, then
+  $`c \, \mu\mathrm{HE}[k](A) \le \mu(U)` for every open $`U \supseteq A`
+  ({forward}`MeasureTheory.Measure.mul_euclideanHausdorffMeasure_le_measure_of_isOpen_of_le_upperDensity`);
+  if $`\Theta^{\cdot k}(\mu, x) < c` on $`A`, then $`\mu(A) \le 2^k c \, \mu\mathrm{HE}[k](A)`
+  ({forward}`MeasureTheory.Measure.measure_le_mul_euclideanHausdorffMeasure_of_upperDensity_lt`);
+  and an outer regular measure has upper density $`0` at $`\mu\mathrm{HE}[k]`-almost every point of
+  a $`\mu`-null set ({forward}`MeasureTheory.Measure.ae_upperDensity_eq_zero_of_measure_eq_zero`).
+  Applied to $`\mu = \theta \, \mu\mathrm{HE}[k] \llcorner \Gamma` and the complement of $`\Gamma`,
+  the last statement says that such a measure, when it is outer regular (for instance, when it is
+  locally finite on a Euclidean space), has upper density zero at $`\mu\mathrm{HE}[k]`-almost every
+  point off its carrier.
 
 ## References
 
-* H. Federer, *Geometric Measure Theory*, 2.10.19.
-* L. Simon, *Lectures on Geometric Measure Theory*, §3.
+* H. Federer, _Geometric Measure Theory_, 2.10.19.
+* L. Simon, _Lectures on Geometric Measure Theory_, §3.
 -/
 
 public section
@@ -74,24 +80,25 @@ section PseudoEMetricSpace
 
 variable {X : Type*} [PseudoEMetricSpace X] [MeasurableSpace X]
 
-/-- The `k`-dimensional **density ratio** `μ (B_ρ(x)) / (ω_k ρ ^ k)` of `μ` at `x` and radius `ρ`,
-in `[0, ∞]`, where `B_ρ(x)` is the open ball of radius `ρ` about `x` and `ω_k` is
-`TauCeti.unitBallVolume k`. -/
+/-- The {lean}`k`-dimensional *density ratio* $`\mu (B_{\rho}(x)) / (\omega_k \rho^k)` of {lean}`μ`
+at {lean}`x` and radius {lean}`ρ`, in $`[0, \infty]`, where $`B_{\rho}(x)` is the open ball of
+radius {lean}`ρ` about {lean}`x` and $`\omega_k` is {lean}`TauCeti.unitBallVolume k`. -/
 def densityRatio (μ : Measure X) (k : ℕ) (x : X) (ρ : ℝ) : ℝ≥0∞ :=
   μ (eball x (ENNReal.ofReal ρ)) / (unitBallVolume k * ENNReal.ofReal ρ ^ k)
 
-/-- The `k`-dimensional **density** `Θ^k(μ, x)` of `μ` at `x` exists and equals `θ ∈ [0, ∞]`: the
-density ratio `μ (B_ρ(x)) / (ω_k ρ ^ k)` tends to `θ` as `ρ → 0⁺`. -/
+/-- The {lean}`k`-dimensional *density* $`\Theta^k(\mu, x)` of {lean}`μ` at {lean}`x` exists and
+equals $`\theta \in [0, \infty]`: the density ratio $`\mu (B_{\rho}(x)) / (\omega_k \rho^k)` tends
+to {lean}`θ` as $`\rho \to 0^+`. -/
 def HasDensity (μ : Measure X) (k : ℕ) (x : X) (θ : ℝ≥0∞) : Prop :=
   Tendsto (μ.densityRatio k x) (𝓝[>] 0) (𝓝 θ)
 
-/-- The `k`-dimensional **upper density** `Θ^{*k}(μ, x)`: the upper limit of the density ratio
-`μ (B_ρ(x)) / (ω_k ρ ^ k)` as `ρ → 0⁺`. -/
+/-- The {lean}`k`-dimensional *upper density* $`\Theta^{\cdot k}(\mu, x)`: the upper limit of the
+density ratio $`\mu (B_{\rho}(x)) / (\omega_k \rho^k)` as $`\rho \to 0^+`. -/
 def upperDensity (μ : Measure X) (k : ℕ) (x : X) : ℝ≥0∞ :=
   limsup (μ.densityRatio k x) (𝓝[>] 0)
 
-/-- The `k`-dimensional **lower density** `Θ^k_*(μ, x)`: the lower limit of the density ratio
-`μ (B_ρ(x)) / (ω_k ρ ^ k)` as `ρ → 0⁺`. -/
+/-- The {lean}`k`-dimensional *lower density* $`\Theta^k_{*}(\mu, x)`: the lower limit of the
+density ratio $`\mu (B_{\rho}(x)) / (\omega_k \rho^k)` as $`\rho \to 0^+`. -/
 def lowerDensity (μ : Measure X) (k : ℕ) (x : X) : ℝ≥0∞ :=
   liminf (μ.densityRatio k x) (𝓝[>] 0)
 
@@ -154,8 +161,8 @@ theorem lowerDensity_le_upperDensity (μ : Measure X) (k : ℕ) (x : X) :
     μ.lowerDensity k x ≤ μ.upperDensity k x :=
   liminf_le_limsup
 
-/-- The density exists and equals `θ` exactly when the lower and upper densities both equal
-`θ`. -/
+/-- The density exists and equals {lean}`θ` exactly when the lower and upper densities both equal
+{lean}`θ`. -/
 theorem hasDensity_iff_lowerDensity_eq_and_upperDensity_eq :
     μ.HasDensity k x θ ↔ μ.lowerDensity k x = θ ∧ μ.upperDensity k x = θ :=
   ⟨fun h ↦ ⟨h.lowerDensity_eq, h.upperDensity_eq⟩,
@@ -168,14 +175,14 @@ theorem hasDensity_upperDensity_iff :
   rw [hasDensity_iff_lowerDensity_eq_and_upperDensity_eq, and_iff_left rfl]
   exact ⟨fun h ↦ h.ge, fun h ↦ (lowerDensity_le_upperDensity μ k x).antisymm h⟩
 
-/-- Densities add: for instance, two lines crossing at `x` give density `2` at `x`. -/
+/-- Densities add: for instance, two lines crossing at {lean}`x` give density $`2` at {lean}`x`. -/
 theorem HasDensity.add_measure (hμ : μ.HasDensity k x θ) (hν : ν.HasDensity k x θ') :
     (μ + ν).HasDensity k x (θ + θ') := by
   rw [hasDensity_iff, funext (densityRatio_add_measure μ ν k x)]
   exact Tendsto.add hμ hν
 
-/-- Densities scale with the measure. The case `c = ∞`, `θ = 0` is excluded: `∞` times a positive
-density ratio is `∞`. -/
+/-- Densities scale with the measure. The case $`c = \infty`, $`\theta = 0` is excluded: $`\infty`
+times a positive density ratio is $`\infty`. -/
 theorem HasDensity.smul_measure (h : μ.HasDensity k x θ) {c : ℝ≥0∞} (hc : θ ≠ 0 ∨ c ≠ ∞) :
     (c • μ).HasDensity k x (c * θ) := by
   rw [hasDensity_iff, funext (densityRatio_smul_measure c μ k x)]
@@ -221,8 +228,8 @@ section Restrict
 
 variable {U : Set X}
 
-/-- Near `0`, the density ratios at `x` of `μ` restricted to a neighbourhood of `x` are those of
-`μ`. -/
+/-- Near $`0`, the density ratios at {lean}`x` of {lean}`μ` restricted to a neighbourhood of
+{lean}`x` are those of {lean}`μ`. -/
 theorem densityRatio_restrict_eventuallyEq (hU : U ∈ 𝓝 x) (k : ℕ) :
     (μ.restrict U).densityRatio k x =ᶠ[𝓝[>] 0] μ.densityRatio k x := by
   obtain ⟨ε, hε, hεU⟩ := EMetric.mem_nhds_iff.1 hU
@@ -233,17 +240,17 @@ theorem densityRatio_restrict_eventuallyEq (hU : U ∈ 𝓝 x) (k : ℕ) :
   rw [densityRatio_def, densityRatio_def,
     restrict_eq_self _ ((eball_subset_eball hρ.le).trans hεU)]
 
-/-- The density at `x` only depends on the measure near `x`. -/
+/-- The density at {lean}`x` only depends on the measure near {lean}`x`. -/
 theorem hasDensity_restrict_iff (hU : U ∈ 𝓝 x) :
     (μ.restrict U).HasDensity k x θ ↔ μ.HasDensity k x θ :=
   tendsto_congr' (densityRatio_restrict_eventuallyEq hU k)
 
-/-- The upper density at `x` only depends on the measure near `x`. -/
+/-- The upper density at {lean}`x` only depends on the measure near {lean}`x`. -/
 theorem upperDensity_restrict (hU : U ∈ 𝓝 x) (k : ℕ) :
     (μ.restrict U).upperDensity k x = μ.upperDensity k x :=
   limsup_congr (densityRatio_restrict_eventuallyEq hU k)
 
-/-- The lower density at `x` only depends on the measure near `x`. -/
+/-- The lower density at {lean}`x` only depends on the measure near {lean}`x`. -/
 theorem lowerDensity_restrict (hU : U ∈ 𝓝 x) (k : ℕ) :
     (μ.restrict U).lowerDensity k x = μ.lowerDensity k x :=
   liminf_congr (densityRatio_restrict_eventuallyEq hU k)
@@ -254,8 +261,8 @@ end Restrict
 
 section ClosedBall
 
-/-- Enlarging the radius by a factor `c > 1`: the closed ball of radius `ρ` lies in the open ball
-of radius `c ρ`, so its ratio is at most `c ^ k` times the density ratio at `c ρ`. -/
+/-- Enlarging the radius by a factor $`c > 1`: the closed ball of radius {lean}`ρ` lies in the open
+ball of radius $`c \rho`, so its ratio is at most $`c^k` times the density ratio at $`c \rho`. -/
 private lemma measure_closedEBall_div_le (μ : Measure X) (k : ℕ) (x : X) {c ρ : ℝ} (hc : 1 < c)
     (hρ : 0 < ρ) :
     μ (closedEBall x (ENNReal.ofReal ρ)) / (unitBallVolume k * ENNReal.ofReal ρ ^ k) ≤
@@ -326,8 +333,8 @@ end ClosedBall
 
 section Measurability
 
-/-- The density ratio at a radius `ρ` is at most the supremum of the density ratios at
-rational radii in `(0, ρ)`, because the open ball is the union of the smaller ones. -/
+/-- The density ratio at a radius {lean}`ρ` is at most the supremum of the density ratios at
+rational radii in $`(0, \rho)`, because the open ball is the union of the smaller ones. -/
 private lemma densityRatio_le_iSup_rat (μ : Measure X) (k : ℕ) (x : X) (ρ : ℝ) :
     μ.densityRatio k x ρ ≤ ⨆ (q : ℚ) (_ : (q : ℝ) ∈ Ioo 0 ρ), μ.densityRatio k x q := by
   rw [densityRatio_def, measure_eball_eq_iSup_lt]
@@ -363,7 +370,8 @@ theorem measurable_densityRatio (μ : Measure X) (k : ℕ) (ρ : ℝ) :
     Measurable fun x ↦ μ.densityRatio k x ρ :=
   (lowerSemicontinuous_measure_eball μ _).measurable.div_const _
 
-/-- The upper density `x ↦ Θ^{*k}(μ, x)` is Borel measurable, for every measure `μ`. -/
+/-- The upper density $`x \mapsto \Theta^{\cdot k}(\mu, x)` is Borel measurable, for every measure
+{lean}`μ`. -/
 @[fun_prop]
 theorem measurable_upperDensity (μ : Measure X) (k : ℕ) :
     Measurable fun x ↦ μ.upperDensity k x := by
@@ -372,8 +380,8 @@ theorem measurable_upperDensity (μ : Measure X) (k : ℕ) :
 
 end Measurability
 
-/-- An atom has `k`-dimensional density `∞` for `k ≥ 1`: the density ratio of the Dirac mass at
-`x` is `1 / (ω_k ρ ^ k)`. -/
+/-- An atom has {lean}`k`-dimensional density $`\infty` for $`k \ge 1`: the density ratio of the
+Dirac mass at {lean}`x` is $`1 / (\omega_k \rho^k)`. -/
 theorem hasDensity_dirac_self (x : X) (hk : k ≠ 0) : (dirac x).HasDensity k x ∞ := by
   have hlim : Tendsto (fun ρ : ℝ ↦ unitBallVolume k * ENNReal.ofReal ρ ^ k) (𝓝[>] 0) (𝓝 0) := by
     have := ENNReal.Tendsto.const_mul (a := unitBallVolume k)
@@ -386,14 +394,14 @@ theorem hasDensity_dirac_self (x : X) (hk : k ≠ 0) : (dirac x).HasDensity k x 
   rw [densityRatio_def, dirac_apply_of_mem (mem_eball_self (ENNReal.ofReal_pos.2 hρ)),
     ENNReal.div_eq_inv_mul, mul_one]
 
-/-- An atom has upper density `∞` for `k ≥ 1`. -/
+/-- An atom has upper density $`\infty` for $`k \ge 1`. -/
 theorem upperDensity_dirac_self (x : X) (hk : k ≠ 0) : (dirac x).upperDensity k x = ∞ :=
   (hasDensity_dirac_self x hk).upperDensity_eq
 
 end PseudoEMetricSpace
 
-/-- Lebesgue measure on a real inner product space of dimension `k` has `k`-dimensional density
-`1` at every point. -/
+/-- Lebesgue measure on a real inner product space of dimension $`k` has $`k`-dimensional density
+$`1` at every point. -/
 theorem hasDensity_volume {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] (x : E) :
     (volume : Measure E).HasDensity (finrank ℝ E) x 1 := by
@@ -408,8 +416,9 @@ section Hausdorff
 
 variable {X : Type*} [MetricSpace X] [MeasurableSpace X] [BorelSpace X]
 
-/-- For `ρ > 0`, a lower bound `a ≤ m / (ω_k ρ ^ k)` on a density ratio is a lower bound
-`a * volume (closedBall 0 ρ) ≤ m` in terms of the volume of a closed ball of `ℝ ^ k`. -/
+/-- For $`\rho > 0`, a lower bound $`a \le m / (\omega_k \rho^k)` on a density ratio is a lower
+bound $`a \cdot \operatorname{volume}(\operatorname{closedBall}(0, \rho)) \le m` in terms of the
+volume of a closed ball of $`\mathbb{R}^k`. -/
 private lemma le_div_unitBallVolume_mul_iff (k : ℕ) {a m : ℝ≥0∞} {ρ : ℝ} (hρ : 0 < ρ) :
     a ≤ m / (unitBallVolume k * ENNReal.ofReal ρ ^ k) ↔
       a * volume (closedBall (0 : EuclideanSpace ℝ (Fin k)) ρ) ≤ m := by
@@ -418,8 +427,9 @@ private lemma le_div_unitBallVolume_mul_iff (k : ℕ) {a m : ℝ≥0∞} {ρ : �
       (Or.inl (unitBallVolume_mul_ofReal_pow_ne_zero k hρ))
       (Or.inl (unitBallVolume_mul_ofReal_pow_ne_top k ρ))]
 
-/-- For `ρ > 0`, an upper bound `m / (ω_k ρ ^ k) ≤ a` on a density ratio is an upper bound
-`m ≤ a * volume (closedBall 0 ρ)` in terms of the volume of a closed ball of `ℝ ^ k`. -/
+/-- For $`\rho > 0`, an upper bound $`m / (\omega_k \rho^k) \le a` on a density ratio is an upper
+bound $`m \le a \cdot \operatorname{volume}(\operatorname{closedBall}(0, \rho))` in terms of the
+volume of a closed ball of $`\mathbb{R}^k`. -/
 private lemma div_unitBallVolume_mul_le_iff (k : ℕ) {a m : ℝ≥0∞} {ρ : ℝ} (hρ : 0 < ρ) :
     m / (unitBallVolume k * ENNReal.ofReal ρ ^ k) ≤ a ↔
       m ≤ a * volume (closedBall (0 : EuclideanSpace ℝ (Fin k)) ρ) := by
@@ -428,8 +438,9 @@ private lemma div_unitBallVolume_mul_le_iff (k : ℕ) {a m : ℝ≥0∞} {ρ : �
       (Or.inl (unitBallVolume_mul_ofReal_pow_ne_zero k hρ))
       (Or.inl (unitBallVolume_mul_ofReal_pow_ne_top k ρ))]
 
-/-- **Lower density bound, open-set form.** If the upper density of `μ` is at least `c` at every
-point of `A`, then `c * μHE[k] A ≤ μ U` for every open set `U` containing `A`. -/
+/-- *Lower density bound, open-set form.* If the upper density of {lean}`μ` is at least {lean}`c` at
+every point of {lean}`A`, then {lean}`c * μHE[k] A ≤ μ U` for every open set {lean}`U` containing
+{lean}`A`. -/
 theorem mul_euclideanHausdorffMeasure_le_measure_of_isOpen_of_le_upperDensity (μ : Measure X)
     (k : ℕ) {c : ℝ≥0∞} {A U : Set X} (hU : IsOpen U) (hAU : A ⊆ U)
     (h : ∀ x ∈ A, c ≤ μ.upperDensity k x) :
@@ -442,8 +453,8 @@ theorem mul_euclideanHausdorffMeasure_le_measure_of_isOpen_of_le_upperDensity (�
   rw [densityRatio_def, eball_ofReal] at hlt
   exact ((le_div_unitBallVolume_mul_iff k hρ).1 hlt.le).trans (measure_mono ball_subset_closedBall)
 
-/-- **Lower density bound.** If `μ` is outer regular and its upper density is at least `c` at
-every point of `A`, then `c * μHE[k] A ≤ μ A`. -/
+/-- *Lower density bound.* If {lean}`μ` is outer regular and its upper density is at least {lean}`c`
+at every point of {lean}`A`, then {lean}`c * μHE[k] A ≤ μ A`. -/
 theorem mul_euclideanHausdorffMeasure_le_measure_of_le_upperDensity (μ : Measure X)
     [μ.OuterRegular] (k : ℕ) {c : ℝ≥0∞} {A : Set X} (h : ∀ x ∈ A, c ≤ μ.upperDensity k x) :
     c * μHE[k] A ≤ μ A := by
@@ -452,7 +463,7 @@ theorem mul_euclideanHausdorffMeasure_le_measure_of_le_upperDensity (μ : Measur
   exact (mul_euclideanHausdorffMeasure_le_measure_of_isOpen_of_le_upperDensity μ k hU hAU
     h).trans_lt hUb
 
-/-- The upper density bound for a finite constant `c`. -/
+/-- The upper density bound for a finite constant {lean}`c`. -/
 private lemma measure_le_mul_euclideanHausdorffMeasure_of_upperDensity_lt_of_ne_top
     (μ : Measure X) (k : ℕ) {c : ℝ≥0∞} (hc : c ≠ ∞) {A : Set X}
     (h : ∀ x ∈ A, μ.upperDensity k x < c) :
@@ -468,9 +479,9 @@ private lemma measure_le_mul_euclideanHausdorffMeasure_of_upperDensity_lt_of_ne_
   rw [closedEBall_ofReal hρ.le] at hρc
   exact (div_unitBallVolume_mul_le_iff k hρ).1 hρc.le
 
-/-- **Upper density bound.** If the upper density of `μ` is less than `c` at every point of `A`,
-then `μ A ≤ 2 ^ k * c * μHE[k] A`. For `c = ∞` this says that a `μHE[k]`-null set on which
-the upper density is finite is `μ`-null. -/
+/-- *Upper density bound.* If the upper density of {lean}`μ` is less than {lean}`c` at every point
+of {lean}`A`, then {lean}`μ A ≤ 2 ^ k * c * μHE[k] A`. For $`c = \infty` this says that a
+$`\mu\mathrm{HE}[k]`-null set on which the upper density is finite is {lean}`μ`-null. -/
 theorem measure_le_mul_euclideanHausdorffMeasure_of_upperDensity_lt (μ : Measure X) (k : ℕ)
     {c : ℝ≥0∞} {A : Set X} (h : ∀ x ∈ A, μ.upperDensity k x < c) :
     μ A ≤ 2 ^ k * c * μHE[k] A := by
@@ -491,12 +502,13 @@ theorem measure_le_mul_euclideanHausdorffMeasure_of_upperDensity_lt (μ : Measur
   rw [measure_mono_null hcover (measure_iUnion_null hB)]
   exact zero_le
 
-/-- **Zero upper density on a null set.** If `μ` is outer regular, then at `μHE[k]`-almost every
-point of a `μ`-null set `A`, the upper density of `μ` is `0`. When `μ = θ μHE[k]⌞Γ` is outer
-regular (for instance, locally finite on a Euclidean space), taking `A` to be the complement of `Γ`
-gives the vanishing of the upper density off the carrier `Γ`. Outer regularity can fail for such
-measures: for `θ = 1`, `Γ = ℝ ^ n` and `k < n`, a point has measure `0` while every nonempty open
-set has infinite measure. -/
+/-- *Zero upper density on a null set.* If {lean}`μ` is outer regular, then at
+$`\mu\mathrm{HE}[k]`-almost every point of a {lean}`μ`-null set {lean}`A`, the upper density of
+{lean}`μ` is $`0`. When $`\mu = \theta \, \mu\mathrm{HE}[k] \llcorner \Gamma` is outer regular (for
+instance, locally finite on a Euclidean space), taking {lean}`A` to be the complement of $`\Gamma`
+gives the vanishing of the upper density off the carrier $`\Gamma`. Outer regularity can fail for
+such measures: for $`\theta = 1`, $`\Gamma = \mathbb{R}^n` and $`k < n`, a point has measure $`0`
+while every nonempty open set has infinite measure. -/
 theorem ae_upperDensity_eq_zero_of_measure_eq_zero (μ : Measure X) [μ.OuterRegular] (k : ℕ)
     {A : Set X} (hA : μ A = 0) :
     ∀ᵐ x ∂μHE[k], x ∈ A → μ.upperDensity k x = 0 := by

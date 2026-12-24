@@ -10,63 +10,72 @@ public import TauCeti.Geometry.Euclidean.Volume.Measure
 import Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import TauCeti.MeasureTheory.Measure.Vague
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Approximate tangent spaces of measures
 
-Let `μ` be a locally finite measure on a finite-dimensional real inner product space `E`, let
-`x ∈ E` and `k : ℕ`. The `k`-dimensional **blow-up** of `μ` at `x` at scale `r > 0` is the measure
+Let $`\mu` be a locally finite measure on a finite-dimensional real inner product space $`E`, let
+$`x \in E` and $`k : \mathbb{N}`. The $`k`-dimensional *blow-up* of $`\mu` at $`x` at scale $`r > 0`
+is the measure
 
-`μ_{x,r}(A) = r ^ (-k) μ (x + r • A)`,
+$`\mu_{x,r}(A) = r^{-k} \mu (x + r \cdot A)`,
 
-the push-forward of `μ` by the dilation `y ↦ r⁻¹ • (y - x)`, multiplied by `r ^ (-k)`
-(`MeasureTheory.Measure.blowUp`). A `k`-dimensional subspace `T` is the **approximate tangent
-space** of `μ` at `x` with multiplicity `θ ∈ (0, ∞)` when the blow-ups `μ_{x,r}` converge to
-`θ μHE[k]⌞T` against every compactly supported continuous function as `r → 0⁺`
-(`MeasureTheory.Measure.HasApproxTangentSpace`). Approximate tangent spaces of measures are the
-notion of tangent plane used for rectifiable and integral varifolds: by the rectifiability
-criterion (Simon, Theorem 11.8, not proved here), a locally finite measure with a `k`-dimensional
-approximate tangent space of positive multiplicity at `μ`-almost every point is `θ μHE[k]⌞Γ` for a
-countably `k`-rectifiable set `Γ`, that is, the weight of a rectifiable `k`-varifold.
+the push-forward of $`\mu` by the dilation $`y \mapsto r^{-1} \cdot (y - x)`, multiplied by
+$`r^{-k}` ({forward}`MeasureTheory.Measure.blowUp`). A $`k`-dimensional subspace $`T` is the
+*approximate tangent space* of $`\mu` at $`x` with multiplicity $`\theta \in (0, \infty)` when the
+blow-ups $`\mu_{x,r}` converge to $`\theta \, \mu\mathrm{HE}[k] \llcorner T` against every compactly
+supported continuous function as $`r \to 0^+`
+({forward}`MeasureTheory.Measure.HasApproxTangentSpace`). Approximate tangent spaces of measures are
+the notion of tangent plane used for rectifiable and integral varifolds: by the rectifiability
+criterion (Simon, Theorem 11.8, not proved here), a locally finite measure with a $`k`-dimensional
+approximate tangent space of positive multiplicity at $`\mu`-almost every point is
+$`\theta \, \mu\mathrm{HE}[k] \llcorner \Gamma` for a countably $`k`-rectifiable set $`\Gamma`, that
+is, the weight of a rectifiable $`k`-varifold.
 
 ## Main results
 
-* `MeasureTheory.Measure.blowUp_apply_vadd_smul`: `μ_{x,r}(A) = r ^ (-k) μ (x + r • A)` for
-  `r > 0`.
-* `MeasureTheory.Measure.blowUp_euclideanHausdorffMeasure`: the blow-ups of `μHE[k]` are `μHE[k]`.
-* `AffineSubspace.blowUp_euclideanHausdorffMeasure_restrict`: at a point `x` of an affine subspace
-  `A`, the blow-ups of `μHE[k]⌞A` are `μHE[k]⌞A.direction`.
-* `AffineSubspace.hasApproxTangentSpace_smul_euclideanHausdorffMeasure_restrict`: hence
-  `θ μHE[k]⌞A`, with `k` the dimension of `A`, has approximate tangent space `A.direction` with
-  multiplicity `θ` at every point of `A`.
-* `MeasureTheory.Measure.HasApproxTangentSpace.tendsto_blowUp_apply`: the blow-up masses of a
-  bounded measurable set whose frontier the limit measure does not charge converge to its mass
+* {forward}`MeasureTheory.Measure.blowUp_apply_vadd_smul`:
+  $`\mu_{x,r}(A) = r^{-k} \mu (x + r \cdot A)` for $`r > 0`.
+* {forward}`MeasureTheory.Measure.blowUp_euclideanHausdorffMeasure`: the blow-ups of
+  $`\mu\mathrm{HE}[k]` are $`\mu\mathrm{HE}[k]`.
+* {forward}`AffineSubspace.blowUp_euclideanHausdorffMeasure_restrict`: at a point $`x` of an affine
+  subspace $`A`, the blow-ups of $`\mu\mathrm{HE}[k] \llcorner A` are
+  $`\mu\mathrm{HE}[k] \llcorner \operatorname{direction}(A)`.
+* {forward}`AffineSubspace.hasApproxTangentSpace_smul_euclideanHausdorffMeasure_restrict`: hence
+  $`\theta \, \mu\mathrm{HE}[k] \llcorner A`, with $`k` the dimension of $`A`, has approximate
+  tangent space {name}`AffineSubspace.direction` of $`A` with multiplicity $`\theta` at every point
+  of $`A`.
+* {forward}`MeasureTheory.Measure.HasApproxTangentSpace.tendsto_blowUp_apply`: the blow-up masses of
+  a bounded measurable set whose frontier the limit measure does not charge converge to its mass
   under the limit measure.
-* `MeasureTheory.Measure.HasApproxTangentSpace.tendsto_measure_closedBall_div` and
-  `MeasureTheory.Measure.HasApproxTangentSpace.tendsto_measure_ball_div`: the multiplicity is the
-  density, `μ (B_r(x)) / (ω_k r ^ k) → θ`, for closed and for open balls.
-* `MeasureTheory.Measure.HasApproxTangentSpace.unique`: the approximate tangent space and its
-  multiplicity are unique.
-* `MeasureTheory.Measure.hasApproxTangentSpace_congr_restrict`: locality, approximate tangent
-  spaces at `x` depend only on the restriction of the measure to a neighbourhood of `x`.
+* {forward}`MeasureTheory.Measure.HasApproxTangentSpace.tendsto_measure_closedBall_div` and
+  {forward}`MeasureTheory.Measure.HasApproxTangentSpace.tendsto_measure_ball_div`: the multiplicity
+  is the density, $`\mu (B_r(x)) / (\omega_k r^k) \to \theta`, for closed and for open balls.
+* {forward}`MeasureTheory.Measure.HasApproxTangentSpace.unique`: the approximate tangent space and
+  its multiplicity are unique.
+* {forward}`MeasureTheory.Measure.hasApproxTangentSpace_congr_restrict`: locality, approximate
+  tangent spaces at $`x` depend only on the restriction of the measure to a neighbourhood of $`x`.
 
 ## Implementation notes
 
-The blow-up is defined for every real `r`, but only positive scales are meaningful; the lemmas
-computing it from `μ` assume `r ≠ 0` or `r > 0`. The dimension of the approximate tangent space
-is that of the subspace `T`, so it is not a separate parameter of `HasApproxTangentSpace`. The
+The blow-up is defined for every real $`r`, but only positive scales are meaningful; the lemmas
+computing it from $`\mu` assume $`r \ne 0` or $`r > 0`. The dimension of the approximate tangent
+space is that of the subspace $`T`, so it is not a separate parameter of
+{forward (full := MeasureTheory.Measure.HasApproxTangentSpace)}`HasApproxTangentSpace`. The
 convergence of the blow-ups is tested with Bochner integrals of compactly supported continuous
-functions, and is meant for locally finite measures `μ`; the results about it assume that `μ` is
-locally finite.
-Since the limit measure gives the unit sphere measure zero, the vague convergence implies the
-convergence of the masses of the unit ball
-(`MeasureTheory.Measure.tendsto_measure_of_null_frontier_of_tendsto_integral_compactlySupported`),
+functions, and is meant for locally finite measures $`\mu`; the results about it assume that $`\mu`
+is locally finite. Since the limit measure gives the unit sphere measure zero, the vague convergence
+implies the convergence of the masses of the unit ball
+({name}`MeasureTheory.Measure.tendsto_measure_of_null_frontier_of_tendsto_integral_compactlySupported`),
 which is the density statement. Uniqueness compares these masses in two dimensions, and then the
 limit measures, which determine their subspace.
 
 ## References
 
-* L. Simon, *Lectures on Geometric Measure Theory*, §11 (approximate tangent spaces of measures
+* L. Simon, _Lectures on Geometric Measure Theory_, §11 (approximate tangent spaces of measures
   and the rectifiability criterion 11.8).
 -/
 
@@ -82,27 +91,27 @@ section BlowUp
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E]
   {μ : Measure E} {k : ℕ} {x : E} {r : ℝ}
 
-/-- The `k`-dimensional blow-up `μ_{x,r}` of a measure `μ` at `x` at scale `r`: the push-forward of
-`μ` by the dilation `y ↦ r⁻¹ • (y - x)`, multiplied by `(ENNReal.ofReal r)⁻¹ ^ k`, which is
-`r ^ (-k)` for `r > 0`. For `r > 0` it gives a set `A` the mass `r ^ (-k) μ (x + r • A)`. Only
-positive scales are meaningful. -/
+/-- The {lean}`k`-dimensional blow-up $`\mu_{x,r}` of a measure {lean}`μ` at {lean}`x` at scale
+{lean}`r`: the push-forward of {lean}`μ` by the dilation $`y \mapsto r^{-1} \cdot (y - x)`,
+multiplied by {lean}`(ENNReal.ofReal r)⁻¹ ^ k`, which is $`r^{-k}` for $`r > 0`. For $`r > 0` it
+gives a set $`A` the mass $`r^{-k} \mu (x + r \cdot A)`. Only positive scales are meaningful. -/
 noncomputable def blowUp (μ : Measure E) (k : ℕ) (x : E) (r : ℝ) : Measure E :=
   (ENNReal.ofReal r)⁻¹ ^ k • μ.map fun y ↦ r⁻¹ • (y - x)
 
 omit [BorelSpace E] in
-/-- A blow-up is the push-forward of `μ` by the dilation `y ↦ r⁻¹ • (y - x)`, multiplied by
-`(ENNReal.ofReal r)⁻¹ ^ k`. -/
+/-- A blow-up is the push-forward of {lean}`μ` by the dilation $`y \mapsto r^{-1} \cdot (y - x)`,
+multiplied by {lean}`(ENNReal.ofReal r)⁻¹ ^ k`. -/
 theorem blowUp_def : μ.blowUp k x r = (ENNReal.ofReal r)⁻¹ ^ k • μ.map fun y ↦ r⁻¹ • (y - x) :=
   (rfl)
 
-/-- The mass of a measurable set `s` under a blow-up is `(ENNReal.ofReal r)⁻¹ ^ k` times the mass
-of its preimage under the dilation; for `r > 0` the factor is `r ^ (-k)`. -/
+/-- The mass of a measurable set {lean}`s` under a blow-up is {lean}`(ENNReal.ofReal r)⁻¹ ^ k` times
+the mass of its preimage under the dilation; for $`r > 0` the factor is $`r^{-k}`. -/
 theorem blowUp_apply {s : Set E} (hs : MeasurableSet s) :
     μ.blowUp k x r s = (ENNReal.ofReal r)⁻¹ ^ k * μ ((fun y ↦ r⁻¹ • (y - x)) ⁻¹' s) := by
   rw [blowUp_def, smul_apply, map_apply (by fun_prop) hs, smul_eq_mul]
 
-/-- A blow-up gives the closed ball of radius `ρ` about `0` the mass
-`r ^ (-k) μ (closedBall x (r ρ))`. -/
+/-- A blow-up gives the closed ball of radius {lean}`ρ` about $`0` the mass
+$`r^{-k} \mu(\operatorname{closedBall}(x, r \rho))`. -/
 theorem blowUp_apply_closedBall (hr : 0 < r) (ρ : ℝ) :
     μ.blowUp k x r (closedBall 0 ρ) = (ENNReal.ofReal r)⁻¹ ^ k * μ (closedBall x (r * ρ)) := by
   rw [blowUp_apply measurableSet_closedBall]
@@ -110,7 +119,8 @@ theorem blowUp_apply_closedBall (hr : 0 < r) (ρ : ℝ) :
   ext y
   simp [norm_smul, abs_of_pos hr, dist_eq_norm, inv_mul_le_iff₀ hr]
 
-/-- A blow-up gives the open ball of radius `ρ` about `0` the mass `r ^ (-k) μ (ball x (r ρ))`. -/
+/-- A blow-up gives the open ball of radius {lean}`ρ` about $`0` the mass
+$`r^{-k} \mu(\operatorname{ball}(x, r \rho))`. -/
 theorem blowUp_apply_ball (hr : 0 < r) (ρ : ℝ) :
     μ.blowUp k x r (ball 0 ρ) = (ENNReal.ofReal r)⁻¹ ^ k * μ (ball x (r * ρ)) := by
   rw [blowUp_apply measurableSet_ball]
@@ -119,8 +129,10 @@ theorem blowUp_apply_ball (hr : 0 < r) (ρ : ℝ) :
   simp [norm_smul, abs_of_pos hr, dist_eq_norm, inv_mul_lt_iff₀ hr]
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- For `r ≠ 0`, the dilation `y ↦ r⁻¹ • (y - x)` along which `μ.blowUp k x r` pushes `μ` forward,
-as a homeomorphism of `E`; its inverse is `z ↦ r • z + x`. -/
+/-- For $`r \ne 0`, the dilation $`y \mapsto r^{-1} \cdot (y - x)` along which $`\mu_{x,r}`
+({name}`MeasureTheory.Measure.blowUp` of $`\mu` with parameters $`k`, $`x`, $`r`) pushes $`\mu`
+forward, as a homeomorphism of {lean}`E`; its inverse is $`z \mapsto r \cdot z + x`.
+-/
 noncomputable def blowUpDilation (x : E) {r : ℝ} (hr : r ≠ 0) : E ≃ₜ E :=
   (Homeomorph.subRight x).trans (Homeomorph.smulOfNeZero r⁻¹ (inv_ne_zero hr))
 
@@ -136,8 +148,9 @@ theorem coe_blowUpDilation_symm (hr : r ≠ 0) :
   ext z
   simp [blowUpDilation]
 
-/-- **The defining identity of blow-ups.** For `r ≠ 0`, a blow-up gives a measurable set `s` the
-mass `(ENNReal.ofReal r)⁻¹ ^ k * μ (x + r • s)`, that is `r ^ (-k) μ (x + r • s)` for `r > 0`. -/
+/-- *The defining identity of blow-ups.* For $`r \ne 0`, a blow-up gives a measurable set {lean}`s`
+the mass {lean}`(ENNReal.ofReal r)⁻¹ ^ k * μ (x +ᵥ r • s)`, that is $`r^{-k} \mu (x + r \cdot s)`
+for $`r > 0`. -/
 theorem blowUp_apply_vadd_smul (hr : r ≠ 0) {s : Set E} (hs : MeasurableSet s) :
     μ.blowUp k x r s = (ENNReal.ofReal r)⁻¹ ^ k * μ (x +ᵥ r • s) := by
   rw [blowUp_apply hs]
@@ -147,7 +160,7 @@ theorem blowUp_apply_vadd_smul (hr : r ≠ 0) {s : Set E} (hs : MeasurableSet s)
   ext y
   simp [mem_vadd_set_iff_neg_vadd_mem, sub_eq_neg_add]
 
-/-- Integrals against a blow-up are `r ^ (-k)` times integrals of the dilated function. -/
+/-- Integrals against a blow-up are $`r^{-k}` times integrals of the dilated function. -/
 theorem integral_blowUp {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] (hr : 0 < r)
     (f : E → G) :
     ∫ y, f y ∂μ.blowUp k x r = (r ^ k)⁻¹ • ∫ y, f (r⁻¹ • (y - x)) ∂μ := by
@@ -200,8 +213,8 @@ section Hausdorff
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E]
   {k : ℕ} {x : E} {r : ℝ}
 
-/-- The `k`-dimensional Euclidean Hausdorff measure is invariant under its own `k`-dimensional
-blow-ups. -/
+/-- The {lean}`k`-dimensional Euclidean Hausdorff measure is invariant under its own
+{lean}`k`-dimensional blow-ups. -/
 theorem blowUp_euclideanHausdorffMeasure (hr : 0 < r) :
     (μHE[k] : Measure E).blowUp k x r = μHE[k] := by
   ext s hs
@@ -220,8 +233,8 @@ open MeasureTheory.Measure
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E]
   {k : ℕ} {x : E} {r : ℝ} {A : AffineSubspace ℝ E}
 
-/-- At a point `x` of an affine subspace `A`, the `k`-dimensional blow-ups of `μHE[k]⌞A` are
-`μHE[k]⌞A.direction`. -/
+/-- At a point {lean}`x` of an affine subspace {lean}`A`, the {lean}`k`-dimensional blow-ups of
+$`\mu\mathrm{HE}[k] \llcorner A` are $`\mu\mathrm{HE}[k] \llcorner \operatorname{direction}(A)`. -/
 theorem blowUp_euclideanHausdorffMeasure_restrict (hx : x ∈ A) (hr : 0 < r) :
     (μHE[k].restrict (A : Set E)).blowUp k x r = μHE[k].restrict (A.direction : Set E) := by
   rw [blowUp_restrict hr.ne', blowUp_euclideanHausdorffMeasure hr]
@@ -240,16 +253,19 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} {x : E} {T T₁ T₂ : Submodule ℝ E}
   {θ θ₁ θ₂ : ℝ≥0}
 
-/-- A subspace `T` of dimension `k` is the **approximate tangent space** of the measure `μ` at `x`
-with multiplicity `θ ∈ (0, ∞)` when the `k`-dimensional blow-ups `μ.blowUp k x r` converge to
-`θ μHE[k]⌞T` against every compactly supported continuous function as `r → 0⁺`.
+/-- A subspace {lean}`T` of dimension $`k` is the *approximate tangent space* of the measure
+{lean}`μ` at {lean}`x` with multiplicity $`\theta \in (0, \infty)` when the $`k`-dimensional
+blow-ups $`\mu_{x,r}` ({name}`MeasureTheory.Measure.blowUp` of $`\mu` with parameters $`k`, $`x`,
+$`r`) converge to $`\theta \, \mu\mathrm{HE}[k] \llcorner T` against every compactly supported
+continuous function as $`r \to 0^+`.
 
-This is meant for locally finite measures `μ`. -/
+This is meant for locally finite measures {lean}`μ`. -/
 @[mk_iff]
 structure HasApproxTangentSpace (μ : Measure E) (x : E) (T : Submodule ℝ E) (θ : ℝ≥0) : Prop where
   /-- The multiplicity is positive. -/
   ne_zero : θ ≠ 0
-  /-- The blow-ups converge to `θ μHE[k]⌞T` against compactly supported continuous functions. -/
+  /-- The blow-ups converge to $`\theta \, \mu\mathrm{HE}[k] \llcorner T` against compactly
+  supported continuous functions. -/
   tendsto_integral (f : C_c(E, ℝ)) :
     Tendsto (fun r ↦ ∫ y, f y ∂μ.blowUp (finrank ℝ T) x r) (𝓝[>] 0)
       (𝓝 (θ * ∫ y, f y ∂μHE[finrank ℝ T].restrict (T : Set E)))
@@ -263,9 +279,9 @@ namespace HasApproxTangentSpace
 
 variable [IsLocallyFiniteMeasure μ]
 
-/-- If `μ` has approximate tangent space `T` with multiplicity `θ` at `x`, then the blow-up masses
-of a bounded measurable set `s` whose frontier is not charged by `μHE[k]⌞T` converge to
-`θ μHE[k]⌞T (s)`. -/
+/-- If {lean}`μ` has approximate tangent space {lean}`T` with multiplicity {lean}`θ` at {lean}`x`,
+then the blow-up masses of a bounded measurable set {lean}`s` whose frontier is not charged by
+$`\mu\mathrm{HE}[k] \llcorner T` converge to $`\theta \, (\mu\mathrm{HE}[k] \llcorner T)(s)`. -/
 theorem tendsto_blowUp_apply (h : μ.HasApproxTangentSpace x T θ) {s : Set E}
     (hs : MeasurableSet s) (hsb : Bornology.IsBounded s)
     (hfr : μHE[finrank ℝ T].restrict (T : Set E) (frontier s) = 0) :
@@ -300,16 +316,16 @@ private theorem tendsto_blowUp_ball (h : μ.HasApproxTangentSpace x T θ) :
       (measure_mono_null frontier_ball_subset_sphere
         (Submodule.euclideanHausdorffMeasure_restrict_apply_sphere T.zero_mem one_ne_zero))
 
-/-- `r ^ (-k) m / ω = m / (r ^ k ω)`, the conversion between the mass of a blow-up and a density
-ratio. -/
+/-- $`r^{-k} m / \omega = m / (r^k \omega)`, the conversion between the mass of a blow-up and a
+density ratio. -/
 private theorem inv_pow_mul_div_eq {r : ℝ} (hr : 0 < r) (k : ℕ) (m ω : ℝ≥0∞) :
     (ENNReal.ofReal r)⁻¹ ^ k * m / ω = m / (ENNReal.ofReal (r ^ k) * ω) := by
   rw [ENNReal.ofReal_pow hr.le, div_eq_mul_inv, div_eq_mul_inv,
     ENNReal.mul_inv (Or.inl (pow_ne_zero _ (by simp [hr]))) (Or.inl (by simp)), ENNReal.inv_pow]
   ring
 
-/-- If the blow-up masses `r ^ (-k) m r` tend to `θ ω`, then the density ratios `m r / V r` tend to
-`θ`, where `V r = r ^ k ω`. -/
+/-- If the blow-up masses $`r^{-k} m r` tend to $`\theta \omega`, then the density ratios
+$`m(r) / V(r)` tend to {lean}`θ`, where $`V r = r^k \omega`. -/
 private theorem tendsto_div_of_tendsto_inv_pow_mul {k : ℕ} {m V : ℝ → ℝ≥0∞} {ω : ℝ≥0∞}
     (hω : ω ≠ 0) (hω' : ω ≠ ∞)
     (hlim : Tendsto (fun r ↦ (ENNReal.ofReal r)⁻¹ ^ k * m r) (𝓝[>] 0) (𝓝 (θ * ω)))
@@ -321,9 +337,10 @@ private theorem tendsto_div_of_tendsto_inv_pow_mul {k : ℕ} {m V : ℝ → ℝ�
   filter_upwards [self_mem_nhdsWithin] with r (hr : 0 < r)
   rw [hV r hr, inv_pow_mul_div_eq hr]
 
-/-- **The multiplicity is the density.** If `μ` has approximate tangent space `T` of dimension `k`
-with multiplicity `θ` at `x`, then `μ (closedBall x r) / (ω_k r ^ k) → θ` as `r → 0⁺`, where
-`ω_k r ^ k` is the volume of a ball of radius `r` in `k`-dimensional Euclidean space. -/
+/-- *The multiplicity is the density.* If {lean}`μ` has approximate tangent space {lean}`T` of
+dimension $`k` with multiplicity {lean}`θ` at {lean}`x`, then
+$`\mu(\operatorname{closedBall}(x, r)) / (\omega_k(r)^k) \to \theta` as $`r \to 0^+`, where
+$`\omega_k r^k` is the volume of a ball of radius $`r` in $`k`-dimensional Euclidean space. -/
 theorem tendsto_measure_closedBall_div (h : μ.HasApproxTangentSpace x T θ) :
     Tendsto (fun r ↦ μ (closedBall x r) /
       volume (closedBall (0 : EuclideanSpace ℝ (Fin (finrank ℝ T))) r)) (𝓝[>] 0) (𝓝 θ) := by
@@ -333,9 +350,9 @@ theorem tendsto_measure_closedBall_div (h : μ.HasApproxTangentSpace x T θ) :
   filter_upwards [self_mem_nhdsWithin] with r (hr : 0 < r)
   rw [blowUp_apply_closedBall hr, mul_one]
 
-/-- **The multiplicity is the density**, for open balls: if `μ` has approximate tangent space `T`
-of dimension `k` with multiplicity `θ` at `x`, then `μ (ball x r) / (ω_k r ^ k) → θ` as
-`r → 0⁺`. -/
+/-- *The multiplicity is the density*, for open balls: if {lean}`μ` has approximate tangent space
+{lean}`T` of dimension $`k` with multiplicity {lean}`θ` at {lean}`x`, then
+$`\mu(\operatorname{ball}(x, r)) / (\omega_k(r)^k) \to \theta` as $`r \to 0^+`. -/
 theorem tendsto_measure_ball_div (h : μ.HasApproxTangentSpace x T θ) :
     Tendsto (fun r ↦ μ (ball x r) /
       volume (ball (0 : EuclideanSpace ℝ (Fin (finrank ℝ T))) r)) (𝓝[>] 0) (𝓝 θ) := by
@@ -345,8 +362,8 @@ theorem tendsto_measure_ball_div (h : μ.HasApproxTangentSpace x T θ) :
   filter_upwards [self_mem_nhdsWithin] with r (hr : 0 < r)
   rw [blowUp_apply_ball hr, mul_one]
 
-/-- An approximate tangent space at `x` has at most the dimension of any other one: blowing up in
-a higher dimension would multiply the masses of the unit ball by a factor tending to infinity. -/
+/-- An approximate tangent space at {lean}`x` has at most the dimension of any other one: blowing up
+in a higher dimension would multiply the masses of the unit ball by a factor tending to infinity. -/
 private theorem finrank_le (h₁ : μ.HasApproxTangentSpace x T₁ θ₁)
     (h₂ : μ.HasApproxTangentSpace x T₂ θ₂) : finrank ℝ T₁ ≤ finrank ℝ T₂ := by
   by_contra! hlt
@@ -370,7 +387,7 @@ private theorem finrank_le (h₁ : μ.HasApproxTangentSpace x T₁ θ₁)
   have := tendsto_nhds_unique (h₁.tendsto_blowUp_ball.congr' heq) hprod
   exact ENNReal.mul_ne_top ENNReal.coe_ne_top measure_ball_lt_top.ne this
 
-/-- **Uniqueness of approximate tangent spaces.** A locally finite measure has at most one
+/-- *Uniqueness of approximate tangent spaces.* A locally finite measure has at most one
 approximate tangent space at a point, with at most one multiplicity. -/
 theorem unique (h₁ : μ.HasApproxTangentSpace x T₁ θ₁) (h₂ : μ.HasApproxTangentSpace x T₂ θ₂) :
     T₁ = T₂ ∧ θ₁ = θ₂ := by
@@ -397,10 +414,10 @@ theorem unique (h₁ : μ.HasApproxTangentSpace x T₁ θ₁) (h₂ : μ.HasAppr
   exact ⟨Submodule.eq_of_euclideanHausdorffMeasure_restrict_eq hν hk rfl, rfl⟩
 
 omit [FiniteDimensional ℝ E] [IsLocallyFiniteMeasure μ] in
-/-- **Locality.** Approximate tangent spaces depend only on the restriction of the measure to a
-neighbourhood of the point: if `μ` and `ν` agree on a neighbourhood `U` of `x`, then every
-approximate tangent space of `μ` at `x` is one of `ν`, with the same multiplicity. At small
-scales the blow-ups only see `U`. -/
+/-- *Locality.* Approximate tangent spaces depend only on the restriction of the measure to a
+neighbourhood of the point: if {lean}`μ` and {lean}`ν` agree on a neighbourhood {lean}`U` of
+{lean}`x`, then every approximate tangent space of {lean}`μ` at {lean}`x` is one of {lean}`ν`, with
+the same multiplicity. At small scales the blow-ups only see {lean}`U`. -/
 theorem congr_restrict {ν : Measure E} {U : Set E} (hU : U ∈ 𝓝 x)
     (hμν : μ.restrict U = ν.restrict U) (h : μ.HasApproxTangentSpace x T θ) :
     ν.HasApproxTangentSpace x T θ := by
@@ -428,8 +445,8 @@ theorem congr_restrict {ν : Measure E} {U : Set E} (hU : U ∈ 𝓝 x)
 end HasApproxTangentSpace
 
 omit [FiniteDimensional ℝ E] in
-/-- **Locality.** Measures that agree on a neighbourhood of `x` have the same approximate tangent
-spaces at `x`, with the same multiplicities. -/
+/-- *Locality.* Measures that agree on a neighbourhood of {lean}`x` have the same approximate
+tangent spaces at {lean}`x`, with the same multiplicities. -/
 theorem hasApproxTangentSpace_congr_restrict {ν : Measure E} {U : Set E} (hU : U ∈ 𝓝 x)
     (hμν : μ.restrict U = ν.restrict U) :
     μ.HasApproxTangentSpace x T θ ↔ ν.HasApproxTangentSpace x T θ :=
@@ -446,8 +463,9 @@ open MeasureTheory.Measure
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [MeasurableSpace E]
   [BorelSpace E] {x : E} {A : AffineSubspace ℝ E} {θ : ℝ≥0}
 
-/-- For an affine subspace `A` of dimension `k` and `θ ≠ 0`, the measure `θ μHE[k]⌞A` has
-approximate tangent space `A.direction` with multiplicity `θ` at every point of `A`. -/
+/-- For an affine subspace {lean}`A` of dimension $`k` and $`\theta \ne 0`, the measure
+$`\theta \, \mu\mathrm{HE}[k] \llcorner A` has approximate tangent space {lean}`A.direction` with
+multiplicity {lean}`θ` at every point of {lean}`A`. -/
 theorem hasApproxTangentSpace_smul_euclideanHausdorffMeasure_restrict (hx : x ∈ A) (hθ : θ ≠ 0) :
     (θ • μHE[finrank ℝ A.direction].restrict (A : Set E)).HasApproxTangentSpace x A.direction
       θ := by

@@ -10,6 +10,8 @@ public import TauCeti.Geometry.ScatteringDiagram.Path.Pairing
 public import Mathlib.Combinatorics.Quiver.Path.Weight
 import TauCeti.Combinatorics.Quiver.Path.Weight
 
+set_option doc.verso true
+
 /-!
 # Endpoint Stokes along admissible polygonal paths
 
@@ -18,10 +20,13 @@ pairings along an admissible polygonal path sum to the difference of the endpoin
 values of the potential. In particular, its pairing vanishes around admissible
 loops. The wall family can include extra walls or repeated supports.
 
-Adapted from `Mei/Geometry/Convex/PolyhedralCochain/Stokes/Path.lean` in
+Adapted from [Mei/Geometry/Convex/PolyhedralCochain/Stokes/Path.lean][Path] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache-2.0).
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache-2.0).
 Original author: Codex. Original copyright: Mei contributors.
+
+[Path]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Convex/PolyhedralCochain/Stokes/Path.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section

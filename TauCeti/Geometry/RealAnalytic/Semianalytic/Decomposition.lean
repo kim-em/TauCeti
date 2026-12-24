@@ -27,111 +27,120 @@ import TauCeti.Geometry.RealAnalytic.Projection
 import TauCeti.Geometry.RealAnalytic.Semianalytic.Stack
 import TauCeti.Topology.Closure
 import TauCeti.Topology.ContinuousOn.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local normal decomposition of real analytic germs and semianalytic sets
 
-Given finitely many real functions analytic at a point `x₀` of a finite-dimensional real normed
-space and a prescribed neighborhood `V` of `x₀`, there exists an open semianalytic neighborhood
-`U ⊆ V` of `x₀` partitioned into finitely many pairwise disjoint connected semianalytic sets on
-each of which every function of the family has constant sign, and each having `x₀` in its closure
-(`TauCeti.exists_isConnected_partition_signInvariant`).
-In coordinate space `Fin n → ℝ`, every piece of the partition is also a real analytic submanifold of
-some dimension `d ≤ n` (`TauCeti.exists_isAnalyticSubmanifold_partition_signInvariant`), so in any
-finite-dimensional normed space each piece is locally closed.
+Given finitely many real functions analytic at a point $`x_0` of a finite-dimensional real normed
+space and a prescribed neighborhood $`V` of $`x_0`, there exists an open semianalytic neighborhood
+$`U \subseteq V` of $`x_0` partitioned into finitely many pairwise disjoint connected semianalytic
+sets on each of which every function of the family has constant sign, and each having $`x_0` in its
+closure ({forward}`TauCeti.exists_isConnected_partition_signInvariant`). In coordinate space
+{forward_lean}`Fin n → ℝ`, every piece of the partition is also a real analytic submanifold of some
+dimension $`d \le n` ({forward}`TauCeti.exists_isAnalyticSubmanifold_partition_signInvariant`), so
+in any finite-dimensional normed space each piece is locally closed.
 
 In coordinate space the partition moreover satisfies both parts of the frontier condition: if a
-piece `B` meets the closure of a piece `C`, then `B ⊆ closure C`, and if in addition `B ≠ C`, then
-the dimension of `B` is strictly smaller than that of `C`. Since the pieces cover `U`, the trace
-`U ∩ closure C` of the closure of a piece is the union of the pieces it contains. Every piece also
-has preconnected approach regions (`TauCeti.IsPreconnectedApproachAt`) at every point of `U`: the
-piece is locally connected near each of its frontier points in `U`.
+piece $`B` meets the closure of a piece $`C`, then $`B \subseteq \operatorname{closure}(C)`, and if
+in addition $`B \ne C`, then the dimension of $`B` is strictly smaller than that of $`C`. Since the
+pieces cover $`U`, the trace $`U \cap \operatorname{closure}(C)` of the closure of a piece is the
+union of the pieces it contains. Every piece also has preconnected approach regions
+({name}`TauCeti.IsPreconnectedApproachAt`) at every point of $`U`: the piece is locally connected
+near each of its frontier points in $`U`.
 
-That `x₀` lies in the closure of every piece makes the pieces a description of the germ at `x₀`:
-the largest dimension of a piece inside a set `A` compatible with the partition is then the local
-dimension of `A` at `x₀` (`TauCeti.analyticDimAt_eq_iSup_of_subset_iUnion`), whereas a piece away
-from `x₀` would make it depend on the size of `U`. Discarding such pieces costs nothing: by the
-frontier condition, the pieces having `x₀` in their closure have open union
-(`TauCeti.isOpen_sUnion_sep_mem_closure`).
+That $`x_0` lies in the closure of every piece makes the pieces a description of the germ at $`x_0`:
+the largest dimension of a piece inside a set $`A` compatible with the partition is then the local
+dimension of $`A` at $`x_0`
+({name (scope := "TauCeti.Analysis.Analytic.Submanifold.Dimension")}`TauCeti.analyticDimAt_eq_iSup_of_subset_iUnion`),
+whereas a piece away from $`x_0` would make it depend on the size of $`U`. Discarding such pieces
+costs nothing: by the frontier condition, the pieces having $`x_0` in their closure have open union
+({name}`TauCeti.isOpen_sUnion_sep_mem_closure`).
 
 Applying this decomposition to the analytic functions appearing in local sign-condition descriptions
 of semianalytic germs yields simultaneous local partitions compatible with any finite family of
-germs semianalytic at `x₀` (`TauCeti.exists_isAnalyticSubmanifold_partition_subset_or_disjoint`,
-`TauCeti.exists_isConnected_partition_subset_or_disjoint`), and in particular writes the trace
-`s ∩ U` of a germ semianalytic at `x₀` on an arbitrarily small open semianalytic neighborhood `U`
-as a finite disjoint union of connected semianalytic pieces
-(`TauCeti.SemianalyticAt.exists_isAnalyticSubmanifold_partition_inter`,
-`TauCeti.SemianalyticAt.exists_isConnected_partition_inter`).
+germs semianalytic at $`x_0`
+({forward}`TauCeti.exists_isAnalyticSubmanifold_partition_subset_or_disjoint`,
+{forward}`TauCeti.exists_isConnected_partition_subset_or_disjoint`), and in particular writes the
+trace $`s \cap U` of a germ semianalytic at $`x_0` on an arbitrarily small open semianalytic
+neighborhood $`U` as a finite disjoint union of connected semianalytic pieces
+({forward}`TauCeti.SemianalyticAt.exists_isAnalyticSubmanifold_partition_inter`,
+{forward}`TauCeti.SemianalyticAt.exists_isConnected_partition_inter`).
 
-The decomposition refines to the Nash category. For finitely many Nash germs (`TauCeti.IsNashAt`)
-at `x₀ : Fin n → ℝ`, the neighborhood `U` and every piece can be taken semialgebraic
-(`TauCeti.exists_isAnalyticSubmanifold_partition_signInvariant_of_isNashAt`); the pieces are then
-semialgebraic analytic submanifolds, so their closures and frontiers are semialgebraic
-(`TauCeti.IsSemialgebraic.closure`, `TauCeti.IsSemialgebraic.frontier`) and their dimension labels
-are their semialgebraic dimensions (`TauCeti.IsAnalyticSubmanifold.semialgebraicDim_eq`).
-Likewise the partition can be chosen compatible with finitely many sets semialgebraic at `x₀`
-(`TauCeti.exists_isAnalyticSubmanifold_partition_subset_or_disjoint_of_semialgebraicAt`).
+The decomposition refines to the Nash category. For finitely many Nash germs
+({name}`TauCeti.IsNashAt`) at {forward_lean (ns := TauCeti)}`(x₀ : Fin n → ℝ)`, the neighborhood
+$`U` and every piece can be taken semialgebraic
+({forward}`TauCeti.exists_isAnalyticSubmanifold_partition_signInvariant_of_isNashAt`); the pieces
+are then semialgebraic analytic submanifolds, so their closures and frontiers are semialgebraic
+({name}`TauCeti.IsSemialgebraic.closure`, {name}`TauCeti.IsSemialgebraic.frontier`) and their
+dimension labels are their semialgebraic dimensions
+({name (scope := "TauCeti.Geometry.RealAnalytic.Semianalytic.Dimension")}`TauCeti.IsAnalyticSubmanifold.semialgebraicDim_eq`).
+Likewise the partition can be chosen compatible with finitely many sets semialgebraic at $`x_0`
+({forward}`TauCeti.exists_isAnalyticSubmanifold_partition_subset_or_disjoint_of_semialgebraicAt`).
 
-The proof inducts on the ambient dimension `n`, following the same projection-and-lifting scheme as
-the semialgebraic CAD construction `TauCeti.exists_isCAD_signInvariant`: after discarding the germs
-vanishing near `x₀` and applying a continuous linear change of coordinates
-(`TauCeti.exists_continuousLinearEquiv_finSucc_forall_analyticOrderAt_ne_top`) to put the remaining
-germs into simultaneous Weierstrass general position along the `0`-th coordinate, the real
-Weierstrass preparation theorem (`AnalyticAt.exists_weierstrassPreparation_real`) replaces each germ
-on a cylindrical slab `(t₀ - ε, t₀ + ε) × B₀` up to a constant unit sign by a shifted Weierstrass
-polynomial. Adjoining the two slab-boundary linear factors `X - C (t₀ ∓ ε)` to that polynomial
-family, taking its analytic Collins projection on the base
-(`TauCeti.exists_analyticOnNhd_projection_delineation`), decomposing the base by the induction
-hypothesis inside a closed ball contained in `B₀`, lifting along the resulting delineations
-(`TauCeti.Delineation.isSemianalytic_of_mem_stackCells`,
-`TauCeti.Delineation.exists_isAnalyticSubmanifold_of_mem_stackCells`), and selecting the stack cells
-contained in the open slab produces a partition of the slab whose pushforward under the linear
-equivalence partitions an open semianalytic neighborhood of `x₀`. The frontier condition and the
+The proof inducts on the ambient dimension $`n`, following the same projection-and-lifting scheme as
+the semialgebraic CAD construction {name}`TauCeti.exists_isCAD_signInvariant`: after discarding the
+germs vanishing near $`x_0` and applying a continuous linear change of coordinates
+({name}`TauCeti.exists_continuousLinearEquiv_finSucc_forall_analyticOrderAt_ne_top`) to put the
+remaining germs into simultaneous Weierstrass general position along the $`0`-th coordinate, the
+real Weierstrass preparation theorem ({name}`AnalyticAt.exists_weierstrassPreparation_real`)
+replaces each germ on a cylindrical slab $`(t_0 - \varepsilon, t_0 + \varepsilon) \times B_0` up to
+a constant unit sign by a shifted Weierstrass polynomial. Adjoining the two slab-boundary linear
+factors $`X - C (t_0 \mp \varepsilon)` to that polynomial family, taking its analytic Collins
+projection on the base ({name}`TauCeti.exists_analyticOnNhd_projection_delineation`), decomposing
+the base by the induction hypothesis inside a closed ball contained in $`B_0`, lifting along the
+resulting delineations ({name}`TauCeti.Delineation.isSemianalytic_of_mem_stackCells`,
+{name}`TauCeti.Delineation.exists_isAnalyticSubmanifold_of_mem_stackCells`), and selecting the stack
+cells contained in the open slab produces a partition of the slab whose pushforward under the linear
+equivalence partitions an open semianalytic neighborhood of $`x_0`. The frontier condition and the
 preconnected approach regions are carried through the same induction: the members of the lifted
-polynomial family are monic of constant degree, so over a base piece `B ⊆ closure C` the roots of
-the delineation over `C` converge to roots of the delineation over `B`
-(`TauCeti.Delineation.exists_root_tendsto_of_subset_closure`), and the stack frontier lemmas
-(`TauCeti.subset_closure_of_mem_biUnion_stackCells`, `TauCeti.dim_lt_of_mem_biUnion_stackCells`,
-`TauCeti.isPreconnectedApproachAt_of_mem_biUnion_stackCells`) lift both properties from the base.
-Semialgebraicity in the Nash case is carried through the same induction: the Weierstrass
-coefficients of Nash germs are Nash (`TauCeti.isNashAt_weierstrassPreparation_coeff`), the slab is
-taken over a ball, the projection functions are polynomials in the slab coefficients, and a
+polynomial family are monic of constant degree, so over a base piece
+$`B \subseteq \operatorname{closure}(C)` the roots of the delineation over $`C` converge to roots of
+the delineation over $`B` ({name}`TauCeti.Delineation.exists_root_tendsto_of_subset_closure`), and
+the stack frontier lemmas ({name}`TauCeti.subset_closure_of_mem_biUnion_stackCells`,
+{name}`TauCeti.dim_lt_of_mem_biUnion_stackCells`,
+{name}`TauCeti.isPreconnectedApproachAt_of_mem_biUnion_stackCells`) lift both properties from the
+base. Semialgebraicity in the Nash case is carried through the same induction: the Weierstrass
+coefficients of Nash germs are Nash ({name}`TauCeti.isNashAt_weierstrassPreparation_coeff`), the
+slab is taken over a ball, the projection functions are polynomials in the slab coefficients, and a
 delineation with Nash coefficients over a semialgebraic base has semialgebraic cells
-(`TauCeti.Delineation.isSemialgebraicStack_of_isNashAt`).
+({name}`TauCeti.Delineation.isSemialgebraicStack_of_isNashAt`).
 
 ## Main results
 
-* `TauCeti.exists_isAnalyticSubmanifold_partition_signInvariant`: local partition of an open
-  semianalytic neighborhood in `Fin n → ℝ` into finitely many connected semianalytic real analytic
-  submanifolds having `x₀` in their closures, on which finitely many analytic germs are
-  sign-invariant, satisfying the frontier condition.
-* `TauCeti.exists_isAnalyticSubmanifold_partition_subset_or_disjoint`: the same for a partition
-  compatible with finitely many semianalytic germs.
-* `TauCeti.SemianalyticAt.exists_isAnalyticSubmanifold_partition_inter`: a local analytic
-  submanifold partition of a single semianalytic germ in `Fin n → ℝ`.
-* `TauCeti.exists_isAnalyticSubmanifold_partition_signInvariant_of_isNashAt`,
-  `TauCeti.exists_isAnalyticSubmanifold_partition_subset_or_disjoint_of_semialgebraicAt`: the Nash
-  normal decomposition, with an open semialgebraic neighborhood and semialgebraic pieces, for
-  finitely many Nash germs and for finitely many semialgebraic germs.
-* `TauCeti.exists_isConnected_partition_signInvariant`,
-  `TauCeti.exists_isConnected_partition_subset_or_disjoint`,
-  `TauCeti.SemianalyticAt.exists_isConnected_partition_inter`: coordinate-free versions in any
-  finite-dimensional real normed space.
+* {forward}`TauCeti.exists_isAnalyticSubmanifold_partition_signInvariant`: local partition of an
+  open semianalytic neighborhood in {forward_lean}`Fin n → ℝ` into finitely many connected
+  semianalytic real analytic submanifolds having $`x_0` in their closures, on which finitely many
+  analytic germs are sign-invariant, satisfying the frontier condition.
+* {forward}`TauCeti.exists_isAnalyticSubmanifold_partition_subset_or_disjoint`: the same for a
+  partition compatible with finitely many semianalytic germs.
+* {forward}`TauCeti.SemianalyticAt.exists_isAnalyticSubmanifold_partition_inter`: a local analytic
+  submanifold partition of a single semianalytic germ in {forward_lean}`Fin n → ℝ`.
+* {forward}`TauCeti.exists_isAnalyticSubmanifold_partition_signInvariant_of_isNashAt`,
+  {forward}`TauCeti.exists_isAnalyticSubmanifold_partition_subset_or_disjoint_of_semialgebraicAt`:
+  the Nash normal decomposition, with an open semialgebraic neighborhood and semialgebraic pieces,
+  for finitely many Nash germs and for finitely many semialgebraic germs.
+* {forward}`TauCeti.exists_isConnected_partition_signInvariant`,
+  {forward}`TauCeti.exists_isConnected_partition_subset_or_disjoint`,
+  {forward}`TauCeti.SemianalyticAt.exists_isConnected_partition_inter`: coordinate-free versions in
+  any finite-dimensional real normed space.
 
 ## References
 
-* S. Łojasiewicz, *Ensembles semi-analytiques*, IHÉS, 1965, §15–17.
-* S. Łojasiewicz, *Triangulation of semi-analytic sets*, Annali della Scuola Normale Superiore di
+* S. Łojasiewicz, _Ensembles semi-analytiques_, IHÉS, 1965, §15–17.
+* S. Łojasiewicz, _Triangulation of semi-analytic sets_, Annali della Scuola Normale Superiore di
   Pisa (3) 18 (1964), 449–474, §1–2.
-* E. Bierstone and P. D. Milman, *Semianalytic and subanalytic sets*, Publications Mathématiques de
+* E. Bierstone and P. D. Milman, _Semianalytic and subanalytic sets_, Publications Mathématiques de
   l'IHÉS 67 (1988), 5–42, §2.
 * G. E. Collins, *Quantifier elimination for real closed fields by cylindrical algebraic
   decomposition*, Lecture Notes in Computer Science 33 (1975), 134–183.
-* S. Basu, R. Pollack, and M.-F. Roy, *Algorithms in Real Algebraic Geometry*, second edition,
+* S. Basu, R. Pollack, and M.-F. Roy, _Algorithms in Real Algebraic Geometry_, second edition,
   Section 5.1 and Chapters 10–11.
-* S. McCallum, *An improved projection operation for cylindrical algebraic decomposition*,
+* S. McCallum, _An improved projection operation for cylindrical algebraic decomposition_,
   Springer (1998), 242–268 (analytic delineability and lifting).
-* J. Bochnak, M. Coste, M.-F. Roy, *Real Algebraic Geometry*, Ergebnisse der Mathematik und ihrer
+* J. Bochnak, M. Coste, M.-F. Roy, _Real Algebraic Geometry_, Ergebnisse der Mathematik und ihrer
   Grenzgebiete (3) 36, Springer, 1998, Sections 8.1–8.2 (Nash functions and Nash Weierstrass
   preparation).
 -/
@@ -148,16 +157,17 @@ section SlabHelpers
 
 variable {n : ℕ} {ι₁ : Type*} {d : ι₁ → ℕ}
 
-/-- Family of univariate polynomials over `Fin n → ℝ` pairing shifted Weierstrass polynomials
-`(monicOfCoeff (c j · z)).comp (X - C t₀)` with the two slab-boundary factors `X - C (t₀ ∓ ε)`. -/
+/-- Family of univariate polynomials over {lean}`Fin n → ℝ` pairing shifted Weierstrass polynomials
+{lean}`fun j z ↦ (TauCeti.Polynomial.monicOfCoeff (c j · z)).comp (X - C t₀)` with the two
+slab-boundary factors $`X - C (t_0 \mp \varepsilon)`. -/
 private noncomputable def slabPoly (c : ∀ j : ι₁, Fin (d j) → (Fin n → ℝ) → ℝ) (t₀ ε : ℝ) :
     (ι₁ ⊕ Bool) → (Fin n → ℝ) → ℝ[X]
   | .inl j, z => (TauCeti.Polynomial.monicOfCoeff (fun k ↦ c j k z)).comp (X - C t₀)
   | .inr false, _ => X - C (t₀ - ε)
   | .inr true, _ => X - C (t₀ + ε)
 
-/-- The coefficients of a shifted Weierstrass member of `slabPoly c t₀ ε` are affine functions of
-the Weierstrass coefficients `c j k`. -/
+/-- The coefficients of a shifted Weierstrass member of {lean}`slabPoly c t₀ ε` are affine functions
+of the Weierstrass coefficients {lean}`fun j k ↦ c j k`. -/
 private theorem coeff_slabPoly_inl (c : ∀ j : ι₁, Fin (d j) → (Fin n → ℝ) → ℝ) (t₀ ε : ℝ)
     (j : ι₁) (m : ℕ) (z : Fin n → ℝ) :
     (slabPoly c t₀ ε (.inl j) z).coeff m =
@@ -180,8 +190,8 @@ private theorem analyticOnNhd_coeff_slabPoly {c : ∀ j : ι₁, Fin (d j) → (
   · exact analyticOnNhd_const
   · exact analyticOnNhd_const
 
-/-- The coefficients of `slabPoly c t₀ ε` are Nash germs wherever the Weierstrass coefficients
-`c j k` are. -/
+/-- The coefficients of {lean}`slabPoly c t₀ ε` are Nash germs wherever the Weierstrass coefficients
+{lean}`fun j k ↦ c j k` are. -/
 private theorem isNashAt_coeff_slabPoly {c : ∀ j : ι₁, Fin (d j) → (Fin n → ℝ) → ℝ}
     {z : Fin n → ℝ} (hc : ∀ j k, IsNashAt (c j k) z) (t₀ ε : ℝ) (a : ι₁ ⊕ Bool) (m : ℕ) :
     IsNashAt (fun z ↦ (slabPoly c t₀ ε a z).coeff m) z := by
@@ -211,10 +221,10 @@ private theorem natDegree_slabPoly (c : ∀ j : ι₁, Fin (d j) → (Fin n → 
   · exact natDegree_X_sub_C _
   · exact natDegree_X_sub_C _
 
-/-- **Frontier root matching for slab delineations.** The members of `slabPoly c t₀ ε` are monic
-of constant degree with continuous coefficients on `B₀`, so the roots of a delineation over `C`
-converge, along `C`, to roots of a delineation over a connected `B ⊆ B₀ ∩ closure C` at which `C`
-has preconnected approach regions. -/
+/-- *Frontier root matching for slab delineations.* The members of {lean}`slabPoly c t₀ ε` are monic
+of constant degree with continuous coefficients on {lean}`B₀`, so the roots of a delineation over
+{name}`C` converge, along {name}`C`, to roots of a delineation over a connected
+{lean}`B ⊆ B₀ ∩ closure C` at which {name}`C` has preconnected approach regions. -/
 private theorem exists_slabPoly_root_tendsto {B₀ B C : Set (Fin n → ℝ)}
     {c : ∀ j : ι₁, Fin (d j) → (Fin n → ℝ) → ℝ} {t₀ ε : ℝ}
     (hc : ∀ j k, AnalyticOnNhd ℝ (c j k) B₀)
@@ -232,9 +242,9 @@ private theorem exists_slabPoly_root_tendsto {B₀ B C : Set (Fin n → ℝ)}
       fun x _ ↦ .of_forall fun y ↦ by rw [natDegree_slabPoly, natDegree_slabPoly]⟩
   exact ⟨σ, hσ⟩
 
-/-- Because `X - C (t₀ - ε)` and `X - C (t₀ + ε)` belong to `slabPoly c t₀ ε`, every ambient cell of
-a delineation of `slabPoly c t₀ ε` lies either inside or outside the open slab
-`{y | y 0 ∈ Ioo (t₀ - ε) (t₀ + ε)}`. -/
+/-- Because {lean}`X - C (t₀ - ε)` and {lean}`X - C (t₀ + ε)` belong to {lean}`slabPoly c t₀ ε`,
+every ambient cell of a delineation of {lean}`slabPoly c t₀ ε` lies either inside or outside the
+open slab {lean}`{y : Fin (n + 1) → ℝ | y 0 ∈ Ioo (t₀ - ε) (t₀ + ε)}`. -/
 private theorem subset_or_disjoint_slab_of_mem_stackCells {S : Set (Fin n → ℝ)}
     {c : ∀ j : ι₁, Fin (d j) → (Fin n → ℝ) → ℝ} {t₀ ε : ℝ}
     (D : Delineation fun a (x : S) ↦ slabPoly c t₀ ε a x)
@@ -252,8 +262,9 @@ private theorem subset_or_disjoint_slab_of_mem_stackCells {S : Set (Fin n → �
     (fun b ↦ D.signInvariant_eval_of_mem_stackCells (.inr b) hE)
     (fun σ : Bool → SignType ↦ σ false = 1 ∧ σ true = -1)
 
-/-- `TauCeti.isNashAt_weierstrassPreparation_coeff` for a Nash germ on `Fin (n + 1) → ℝ` prepared in
-the coordinates `(Fin.tail y, y 0)`: the Weierstrass coefficients are Nash germs. -/
+/-- {name}`TauCeti.isNashAt_weierstrassPreparation_coeff` for a Nash germ on {lean}`Fin (n + 1) → ℝ`
+prepared in the coordinates {forward_lean}`(Fin.tail y, y 0)`: the Weierstrass coefficients are Nash
+germs. -/
 private theorem isNashAt_weierstrassPreparation_coeff_cons {d : ℕ} {g : (Fin (n + 1) → ℝ) → ℝ}
     {z₀ : Fin n → ℝ} {t₀ : ℝ} {c : Fin d → (Fin n → ℝ) → ℝ} {u : (Fin n → ℝ) × ℝ → ℝ}
     (hg : IsNashAt g (Fin.cons t₀ z₀)) (hc : ∀ k, AnalyticAt ℝ (c k) z₀) (hc0 : ∀ k, c k z₀ = 0)
@@ -270,10 +281,11 @@ private theorem isNashAt_weierstrassPreparation_coeff_cons {d : ℕ} {g : (Fin (
   | zero => simpa using isNashAt_apply (Sum.inr ())
   | succ m => simpa using isNashAt_apply (Sum.inl m)
 
-/-- Simultaneous real Weierstrass preparation on an open cylindrical slab `(t₀ - ε, t₀ + ε) × B₀`:
-each germ `g j` with finite `0`-th coordinate analytic order has the sign of its shifted Weierstrass
-polynomial times a constant sign `u₀ j`. If every `g j` is a Nash germ, the base `B₀` is
-semialgebraic and the Weierstrass coefficients are Nash germs at each of its points. -/
+/-- Simultaneous real Weierstrass preparation on an open cylindrical slab
+$`(t_0 - \varepsilon, t_0 + \varepsilon) \times B_0`: each germ $`g(j)` with finite $`0`-th
+coordinate analytic order has the sign of its shifted Weierstrass polynomial times a constant sign
+$`u_0 j`. If every $`g(j)` is a Nash germ, the base $`B_0` is semialgebraic and the Weierstrass
+coefficients are Nash germs at each of its points. -/
 private theorem exists_slab_weierstrass_sign [Finite ι₁]
     {g : ι₁ → (Fin (n + 1) → ℝ) → ℝ} {y₀ : Fin (n + 1) → ℝ} {V₂ : Set (Fin (n + 1) → ℝ)}
     (hg : ∀ j, AnalyticAt ℝ (g j) y₀)
@@ -340,10 +352,11 @@ private theorem exists_slab_weierstrass_sign [Finite ι₁]
   refine ⟨hyV, fun j ↦ ?_⟩
   simpa [slabPoly, Polynomial.eval_comp] using hysign j
 
-/-- Lifting a base partition `𝒟` of `U'` satisfying the frontier condition along delineations
-`Θ S` of `slabPoly c t₀ ε` gives a cell family `⋃ S ∈ 𝒟, stackCells S (Θ S).2` satisfying both
-parts of the frontier condition, whose cells have preconnected approach regions at every point
-over `U'`, provided the base cells have preconnected approach regions at every point of `U'`. -/
+/-- Lifting a base partition {lean}`𝒟` of {lean}`U'` satisfying the frontier condition along
+delineations $`\Theta S` of {lean}`slabPoly c t₀ ε` gives a cell family
+{lean}`⋃ S ∈ 𝒟, stackCells S (Θ S).2` satisfying both parts of the frontier condition, whose cells
+have preconnected approach regions at every point over {lean}`U'`, provided the base cells have
+preconnected approach regions at every point of {lean}`U'`. -/
 private theorem frontierCondition_biUnion_slabPoly_stackCells {B₀ U' : Set (Fin n → ℝ)}
     {𝒟 : Set (Set (Fin n → ℝ))} {c : ∀ j : ι₁, Fin (d j) → (Fin n → ℝ) → ℝ} {t₀ ε : ℝ}
     (hc : ∀ j k, AnalyticOnNhd ℝ (c j k) B₀) (h𝒟cov : ⋃₀ 𝒟 = U') (hU'B₀ : U' ⊆ B₀)
@@ -395,13 +408,14 @@ private theorem frontierCondition_biUnion_slabPoly_stackCells {B₀ U' : Set (Fi
       (k := fun S ↦ (Θ S).1) (θ := fun S ↦ (Θ S).2) h𝒟cov h𝒟front
       (fun S hS x hx ↦ h𝒟conn S hS x hx.1) hcont hmono hmatch hE hv⟩
 
-/-- Lifting a base partition `𝒟` of `U'` inside `B₀` along delineations `Θ S` of `slabPoly c t₀ ε`
-and keeping the stack cells contained in `H = {y | y 0 ∈ Ioo (t₀ - ε) (t₀ + ε)}` partitions the
-open slab `(Fin.tail ⁻¹' U') ∩ H` into connected semianalytic real analytic submanifolds on which
-each shifted Weierstrass polynomial is sign-invariant. If the base partition satisfies the frontier
-condition and its cells have preconnected approach regions at all points of `U'`, the same holds
-for the partition of the slab. Every property `Q` shared by all stack cells of all delineations
-over the base cells holds for the cells of the slab partition. -/
+/-- Lifting a base partition {lean}`𝒟` of {lean}`U'` inside {lean}`B₀` along delineations
+$`\Theta S` of {lean}`slabPoly c t₀ ε` and keeping the stack cells contained in
+$`H` = {lean}`{y : Fin (n + 1) → ℝ | y 0 ∈ Ioo (t₀ - ε) (t₀ + ε)}` partitions the open slab
+{forward_lean}`(Fin.tail ⁻¹' U') ∩ H` into connected semianalytic real analytic submanifolds on
+which each shifted Weierstrass polynomial is sign-invariant. If the base partition satisfies the
+frontier condition and its cells have preconnected approach regions at all points of {lean}`U'`, the
+same holds for the partition of the slab. Every property {lean}`Q` shared by all stack cells of all
+delineations over the base cells holds for the cells of the slab partition. -/
 private theorem lift_slab_partition [Finite ι₁] {B₀ U' : Set (Fin n → ℝ)}
     {𝒟 : Set (Set (Fin n → ℝ))} {c : ∀ j : ι₁, Fin (d j) → (Fin n → ℝ) → ℝ} {t₀ ε : ℝ}
     (hc : ∀ j k, AnalyticOnNhd ℝ (c j k) B₀) (h𝒟fin : 𝒟.Finite) (h𝒟disj : 𝒟.PairwiseDisjoint id)
@@ -474,7 +488,7 @@ private theorem lift_slab_partition [Finite ι₁] {B₀ U' : Set (Fin n → ℝ
   rw [sUnion_sep_subset_eq_inter fun E hE ↦ (hcell E hE).1,
     sUnion_biUnion_stackCells fun S hS y ↦ (hmono S hS y).monotone, h𝒟cov, inter_comm]
 
-/-- The open slab of heights `(a, b)` over a semialgebraic base `U'` is semialgebraic. -/
+/-- The open slab of heights $`(a, b)` over a semialgebraic base {lean}`U'` is semialgebraic. -/
 private theorem isSemialgebraic_slab {U' : Set (Fin n → ℝ)} (hU' : IsSemialgebraic U') (a b : ℝ) :
     IsSemialgebraic ((Fin.tail ⁻¹' U') ∩ {y : Fin (n + 1) → ℝ | y 0 ∈ Ioo a b}) := by
   have hslab : {y : Fin (n + 1) → ℝ | y 0 ∈ Ioo a b} =
@@ -485,9 +499,9 @@ private theorem isSemialgebraic_slab {U' : Set (Fin n → ℝ)} (hU' : IsSemialg
   rw [hslab]
   exact hU'.preimage_tail.inter ((isSemialgebraic_eval_pos _).inter (isSemialgebraic_eval_pos _))
 
-/-- Pushing forward a finite partition `𝒞₀` of an open set `W` along a continuous linear equivalence
-`L` of `Fin n → ℝ` preserves both parts of the frontier condition and preconnected approach regions
-at the points of `W`. -/
+/-- Pushing forward a finite partition {lean}`𝒞₀` of an open set {lean}`W` along a continuous linear
+equivalence {lean}`L` of {lean}`Fin n → ℝ` preserves both parts of the frontier condition and
+preconnected approach regions at the points of {lean}`W`. -/
 private theorem frontierCondition_image_continuousLinearEquiv {n : ℕ}
     (L : (Fin n → ℝ) ≃L[ℝ] (Fin n → ℝ)) {W : Set (Fin n → ℝ)} {𝒞₀ : Set (Set (Fin n → ℝ))}
     (h₁ : ∀ B ∈ 𝒞₀, ∀ C ∈ 𝒞₀, (B ∩ closure C).Nonempty → B ⊆ closure C)
@@ -513,9 +527,10 @@ private theorem frontierCondition_image_continuousLinearEquiv {n : ℕ}
     exact (h₃ C hC x hx).image L.continuous.continuousAt L.continuous.continuousOn
       L.symm.continuous.continuousAt (L.symm_apply_apply x) fun y _ ↦ L.symm_apply_apply y
 
-/-- Pushing forward a finite partition `𝒞₀` of an open set `W` containing `e.symm x₀` along a
-continuous linear equivalence `e : E₁ ≃L[ℝ] E₂` produces a partition of the open semianalytic
-neighborhood `e '' W` of `x₀` into connected semianalytic pieces carrying any extra property `Q`. -/
+/-- Pushing forward a finite partition {lean}`𝒞₀` of an open set {lean}`W` containing
+{lean}`e.symm x₀` along a continuous linear equivalence {lean}`e : E₁ ≃L[ℝ] E₂` produces a partition
+of the open semianalytic neighborhood $`e '' W` of {lean}`x₀` into connected semianalytic pieces
+carrying any extra property {lean}`Q`. -/
 private theorem image_continuousLinearEquiv_partition {E₁ E₂ : Type*}
     [NormedAddCommGroup E₁] [NormedSpace ℝ E₁] [NormedAddCommGroup E₂] [NormedSpace ℝ E₂]
     {Q : Set E₂ → Prop} (e : E₁ ≃L[ℝ] E₂) {x₀ : E₂} {V : Set E₂} {W : Set E₁}
@@ -539,8 +554,8 @@ private theorem image_continuousLinearEquiv_partition {E₁ E₂ : Type*}
   · rintro _ ⟨E₁, hE₁, rfl⟩ _ ⟨E₂, hE₂, rfl⟩ hne
     exact (disjoint_image_iff e.injective).2 (h𝒞₀disj hE₁ hE₂ fun h ↦ hne (h ▸ rfl))
 
-/-- Sign invariance of a family `f` on the pushforward `L '' E` of a slab cell `E`, separating the
-germs vanishing on `V₁` from the Weierstrass-prepared germs. -/
+/-- Sign invariance of a family {lean}`f` on the pushforward $`L '' E` of a slab cell {lean}`E`,
+separating the germs vanishing on {lean}`V₁` from the Weierstrass-prepared germs. -/
 private theorem signInvariant_image_of_slab {n : ℕ} {ι : Type*}
     {f : ι → (Fin (n + 1) → ℝ) → ℝ} {x₀ : Fin (n + 1) → ℝ} {V₁ : Set (Fin (n + 1) → ℝ)}
     (hV₁zero : ∀ x ∈ V₁, ∀ i, f i =ᶠ[𝓝 x₀] 0 → f i x = 0)
@@ -561,10 +576,10 @@ private theorem signInvariant_image_of_slab {n : ℕ} {ι : Type*}
 
 end SlabHelpers
 
-/-! ### Local sign-invariant decomposition in coordinate space `Fin n → ℝ` -/
+/-! ### Local sign-invariant decomposition in coordinate space {forward_lean}`Fin n → ℝ` -/
 
-/-- The local normal decomposition of real analytic germs in `Fin n → ℝ`, together with its Nash
-refinement: if every `f i` is a Nash germ at `x₀`, the neighborhood and all pieces are
+/-- The local normal decomposition of real analytic germs in {lean}`Fin n → ℝ`, together with its
+Nash refinement: if every $`f(i)` is a Nash germ at {lean}`x₀`, the neighborhood and all pieces are
 semialgebraic. -/
 private theorem exists_partition_signInvariant_aux.{u} {n : ℕ} {ι : Type u} [Finite ι]
     {f : ι → (Fin n → ℝ) → ℝ} {x₀ : Fin n → ℝ} {V : Set (Fin n → ℝ)}
@@ -685,9 +700,9 @@ private theorem exists_partition_signInvariant_aux.{u} {n : ℕ} {ι : Type u} [
           L.toLinearEquiv.toAffineEquiv,
         fun C hC ↦ (h𝒞cell C hC).2.2.2.2 hN⟩⟩
 
-/-- `TauCeti.exists_partition_signInvariant_aux` with `x₀` in the closure of every piece: by the
-frontier condition, the pieces having `x₀` in their closure partition an open neighborhood of `x₀`
-(`TauCeti.isOpen_sUnion_sep_mem_closure`). -/
+/-- {name}`TauCeti.exists_partition_signInvariant_aux` with {lean}`x₀` in the closure of every
+piece: by the frontier condition, the pieces having {lean}`x₀` in their closure partition an open
+neighborhood of {lean}`x₀` ({name}`TauCeti.isOpen_sUnion_sep_mem_closure`). -/
 private theorem exists_partition_signInvariant_mem_closure_aux {n : ℕ} {ι : Type*} [Finite ι]
     {f : ι → (Fin n → ℝ) → ℝ} {x₀ : Fin n → ℝ} {V : Set (Fin n → ℝ)}
     (hf : ∀ i, AnalyticAt ℝ (f i) x₀) (hV : V ∈ 𝓝 x₀) :
@@ -718,14 +733,14 @@ private theorem exists_partition_signInvariant_mem_closure_aux {n : ℕ} {ι : T
   · rw [sUnion_eq_biUnion]
     exact .biUnion h𝒩fin fun C hC ↦ (h𝒞N hN).2 C hC.1
 
-/-- **Local normal decomposition of real analytic germs in `Fin n → ℝ`.** Given a finite family of
-functions `f i` analytic at `x₀ : Fin n → ℝ` and a neighborhood `V` of `x₀`, there exists an open
-semianalytic neighborhood `U ⊆ V` of `x₀` partitioned into finitely many pairwise disjoint connected
-semianalytic sets `C ∈ 𝒞`, each a real analytic submanifold of some dimension `d ≤ n`, on which
-every `f i` is sign-invariant. Every piece has `x₀` in its closure. The partition satisfies the
-frontier condition: a piece `B` meeting the closure of a piece `C` lies in it, and then has
-strictly smaller dimension unless `B = C`. Every piece has preconnected approach regions at every
-point of `U`. -/
+/-- *Local normal decomposition of real analytic germs in {lean}`Fin n → ℝ`.* Given a finite family
+of functions $`f(i)` analytic at {lean}`x₀ : Fin n → ℝ` and a neighborhood {lean}`V` of {lean}`x₀`,
+there exists an open semianalytic neighborhood $`U \subseteq V` of {lean}`x₀` partitioned into
+finitely many pairwise disjoint connected semianalytic sets $`C \in \mathcal{C}`, each a real
+analytic submanifold of some dimension $`d \le n`, on which every $`f(i)` is sign-invariant. Every
+piece has {lean}`x₀` in its closure. The partition satisfies the frontier condition: a piece $`B`
+meeting the closure of a piece {name}`C` lies in it, and then has strictly smaller dimension unless
+$`B = C`. Every piece has preconnected approach regions at every point of $`U`. -/
 theorem exists_isAnalyticSubmanifold_partition_signInvariant {n : ℕ} {ι : Type*} [Finite ι]
     {f : ι → (Fin n → ℝ) → ℝ} {x₀ : Fin n → ℝ} {V : Set (Fin n → ℝ)}
     (hf : ∀ i, AnalyticAt ℝ (f i) x₀) (hV : V ∈ 𝓝 x₀) :
@@ -743,14 +758,14 @@ theorem exists_isAnalyticSubmanifold_partition_signInvariant {n : ℕ} {ι : Typ
   exact ⟨U, 𝒞, hUo, hx₀U, hUV, hUsa, h𝒞fin, h𝒞disj, h𝒞cov, h𝒞x₀, h𝒞cell, h𝒞front, h𝒞dim,
     h𝒞conn⟩
 
-/-- **Local normal decomposition of Nash germs in `Fin n → ℝ`.** Given a finite family of Nash
-germs `f i` at `x₀ : Fin n → ℝ` and a neighborhood `V` of `x₀`, there exists an open semialgebraic
-neighborhood `U ⊆ V` of `x₀` partitioned into finitely many pairwise disjoint connected
-semialgebraic sets `C ∈ 𝒞`, each a real analytic submanifold of some dimension `d ≤ n`, on which
-every `f i` is sign-invariant. Every piece has `x₀` in its closure. The partition satisfies the
-frontier condition: a piece `B` meeting the closure of a piece `C` lies in it, and then has
-strictly smaller dimension unless `B = C`. Every piece has preconnected approach regions at every
-point of `U`. -/
+/-- *Local normal decomposition of Nash germs in {lean}`Fin n → ℝ`.* Given a finite family of Nash
+germs $`f(i)` at {lean}`x₀ : Fin n → ℝ` and a neighborhood {lean}`V` of {lean}`x₀`, there exists an
+open semialgebraic neighborhood $`U \subseteq V` of {lean}`x₀` partitioned into finitely many
+pairwise disjoint connected semialgebraic sets $`C \in \mathcal{C}`, each a real analytic
+submanifold of some dimension $`d \le n`, on which every $`f(i)` is sign-invariant. Every piece has
+{lean}`x₀` in its closure. The partition satisfies the frontier condition: a piece $`B` meeting the
+closure of a piece {name}`C` lies in it, and then has strictly smaller dimension unless $`B = C`.
+Every piece has preconnected approach regions at every point of $`U`. -/
 theorem exists_isAnalyticSubmanifold_partition_signInvariant_of_isNashAt {n : ℕ} {ι : Type*}
     [Finite ι] {f : ι → (Fin n → ℝ) → ℝ} {x₀ : Fin n → ℝ} {V : Set (Fin n → ℝ)}
     (hf : ∀ i, IsNashAt (f i) x₀) (hV : V ∈ 𝓝 x₀) :
@@ -770,14 +785,14 @@ theorem exists_isAnalyticSubmanifold_partition_signInvariant_of_isNashAt {n : �
   obtain ⟨hCc, -, hCsub, hCsign⟩ := h𝒞cell C hC
   exact ⟨hCc, (hsa hf).2 C hC, hCsub, hCsign⟩
 
-/-- **Simultaneous local normal decomposition for semianalytic germs in `Fin n → ℝ`.**
-Given finitely many sets `s i` semianalytic at `x₀ : Fin n → ℝ` and a neighborhood `V` of `x₀`,
-there exists an open semianalytic neighborhood `U ⊆ V` of `x₀` partitioned into finitely many
-pairwise disjoint connected semianalytic real analytic submanifolds, each lying either inside or
-outside every `s i`. Every piece has `x₀` in its closure. The partition satisfies the
-frontier condition: a piece `B` meeting the closure of a piece `C` lies in it, and then has
-strictly smaller dimension unless `B = C`. Every piece has preconnected approach regions at every
-point of `U`. -/
+/-- *Simultaneous local normal decomposition for semianalytic germs in {lean}`Fin n → ℝ`.* Given
+finitely many sets $`s(i)` semianalytic at {lean}`x₀ : Fin n → ℝ` and a neighborhood {lean}`V` of
+{lean}`x₀`, there exists an open semianalytic neighborhood $`U \subseteq V` of {lean}`x₀`
+partitioned into finitely many pairwise disjoint connected semianalytic real analytic submanifolds,
+each lying either inside or outside every $`s(i)`. Every piece has {lean}`x₀` in its closure. The
+partition satisfies the frontier condition: a piece $`B` meeting the closure of a piece {name}`C`
+lies in it, and then has strictly smaller dimension unless $`B = C`. Every piece has preconnected
+approach regions at every point of $`U`. -/
 theorem exists_isAnalyticSubmanifold_partition_subset_or_disjoint {n : ℕ} {ι : Type*} [Finite ι]
     {s : ι → Set (Fin n → ℝ)} {x₀ : Fin n → ℝ} {V : Set (Fin n → ℝ)}
     (hs : ∀ i, SemianalyticAt (s i) x₀) (hV : V ∈ 𝓝 x₀) :
@@ -814,14 +829,14 @@ theorem exists_isAnalyticSubmanifold_partition_subset_or_disjoint {n : ℕ} {ι 
     have hmem := Set.ext_iff.1 (hst i) y
     exact ht_eq i ▸ (hmem.1 ⟨hys, hCU hyC⟩).1
 
-/-- **Simultaneous local normal decomposition for semialgebraic germs in `Fin n → ℝ`.**
-Given finitely many sets `s i` semialgebraic at `x₀ : Fin n → ℝ` and a neighborhood `V` of `x₀`,
-there exists an open semialgebraic neighborhood `U ⊆ V` of `x₀` partitioned into finitely many
-pairwise disjoint connected semialgebraic real analytic submanifolds, each lying either inside or
-outside every `s i`. Every piece has `x₀` in its closure. The partition satisfies the
-frontier condition: a piece `B` meeting the closure of a piece `C` lies in it, and then has
-strictly smaller dimension unless `B = C`. Every piece has preconnected approach regions at every
-point of `U`. -/
+/-- *Simultaneous local normal decomposition for semialgebraic germs in {lean}`Fin n → ℝ`.* Given
+finitely many sets $`s(i)` semialgebraic at {lean}`x₀ : Fin n → ℝ` and a neighborhood {lean}`V` of
+{lean}`x₀`, there exists an open semialgebraic neighborhood $`U \subseteq V` of {lean}`x₀`
+partitioned into finitely many pairwise disjoint connected semialgebraic real analytic submanifolds,
+each lying either inside or outside every $`s(i)`. Every piece has {lean}`x₀` in its closure. The
+partition satisfies the frontier condition: a piece $`B` meeting the closure of a piece {name}`C`
+lies in it, and then has strictly smaller dimension unless $`B = C`. Every piece has preconnected
+approach regions at every point of $`U`. -/
 theorem exists_isAnalyticSubmanifold_partition_subset_or_disjoint_of_semialgebraicAt {n : ℕ}
     {ι : Type*} [Finite ι] {s : ι → Set (Fin n → ℝ)} {x₀ : Fin n → ℝ} {V : Set (Fin n → ℝ)}
     (hs : ∀ i, SemialgebraicAt (s i) x₀) (hV : V ∈ 𝓝 x₀) :
@@ -855,10 +870,11 @@ theorem exists_isAnalyticSubmanifold_partition_subset_or_disjoint_of_semialgebra
   · exact .inr (disjoint_left.2 fun y hy hys ↦
       disjoint_left.1 hdisj hy ((Set.ext_iff.1 (hΦ i) y).1 ⟨hys, hCW hy⟩))
 
-/-- **Local connected analytic submanifold partition of a semianalytic germ in `Fin n → ℝ`.** If `s`
-is semianalytic at `x₀ : Fin n → ℝ` and `V ∈ 𝓝 x₀`, there is an open semianalytic neighborhood
-`U ⊆ V` of `x₀` such that `s ∩ U` is globally semianalytic and partitioned into finitely many
-pairwise disjoint connected semianalytic real analytic submanifolds. -/
+/-- *Local connected analytic submanifold partition of a semianalytic germ in {lean}`Fin n → ℝ`.* If
+{lean}`s` is semianalytic at {lean}`x₀ : Fin n → ℝ` and {lean}`V ∈ 𝓝 x₀`, there is an open
+semianalytic neighborhood $`U \subseteq V` of {lean}`x₀` such that $`s \cap U` is globally
+semianalytic and partitioned into finitely many pairwise disjoint connected semianalytic real
+analytic submanifolds. -/
 theorem SemianalyticAt.exists_isAnalyticSubmanifold_partition_inter {n : ℕ}
     {s V : Set (Fin n → ℝ)} {x₀ : Fin n → ℝ} (hs : SemianalyticAt s x₀) (hV : V ∈ 𝓝 x₀) :
     ∃ (U : Set (Fin n → ℝ)) (𝒞 : Set (Set (Fin n → ℝ))),
@@ -883,8 +899,8 @@ section FiniteDimensional
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
 omit [FiniteDimensional ℝ E] in
-/-- If every member of `𝒞₀` has `φ x₀` in its closure, every member of its pushforward along
-`φ.symm` has `x₀` in its closure. -/
+/-- If every member of {lean}`𝒞₀` has {lean}`φ x₀` in its closure, every member of its pushforward
+along {lean}`φ.symm` has {lean}`x₀` in its closure. -/
 private theorem mem_closure_image_continuousLinearEquiv_symm {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] (φ : E ≃L[ℝ] F) {x₀ : E} {𝒞₀ : Set (Set F)}
     (h𝒞₀ : ∀ C₀ ∈ 𝒞₀, φ x₀ ∈ closure C₀) : ∀ C ∈ image φ.symm '' 𝒞₀, x₀ ∈ closure C := by
@@ -892,11 +908,12 @@ private theorem mem_closure_image_continuousLinearEquiv_symm {F : Type*} [Normed
   exact image_closure_subset_closure_image φ.symm.continuous
     ⟨φ x₀, h𝒞₀ C₀ hC₀, φ.symm_apply_apply x₀⟩
 
-/-- **Local sign-invariant decomposition of real analytic germs.** Given finitely many real
-functions `f i` analytic at a point `x₀` of a finite-dimensional real normed space `E` and a
-neighborhood `V` of `x₀`, there exists an open semianalytic neighborhood `U ⊆ V` of `x₀` partitioned
-into finitely many pairwise disjoint connected, semianalytic, locally closed sets, each having `x₀`
-in its closure, on each of which every `f i` is sign-invariant. -/
+/-- *Local sign-invariant decomposition of real analytic germs.* Given finitely many real functions
+$`f(i)` analytic at a point {lean}`x₀` of a finite-dimensional real normed space {lean}`E` and a
+neighborhood {lean}`V` of {lean}`x₀`, there exists an open semianalytic neighborhood
+$`U \subseteq V` of {lean}`x₀` partitioned into finitely many pairwise disjoint connected,
+semianalytic, locally closed sets, each having {lean}`x₀` in its closure, on each of which every
+$`f(i)` is sign-invariant. -/
 theorem exists_isConnected_partition_signInvariant {ι : Type*} [Finite ι]
     {f : ι → E → ℝ} {x₀ : E} {V : Set E}
     (hf : ∀ i, AnalyticAt ℝ (f i) x₀) (hV : V ∈ 𝓝 x₀) :
@@ -923,11 +940,11 @@ theorem exists_isConnected_partition_signInvariant {ι : Type*} [Finite ι]
   exact ⟨_, _, hUo, hx₀U, hUV, hUsa, h𝒞fin, h𝒞disj, h𝒞cov,
     mem_closure_image_continuousLinearEquiv_symm φ h𝒞₀x₀, h𝒞cell⟩
 
-/-- **Simultaneous local connected partition for semianalytic germs.** Given finitely many sets
-`s i` semianalytic at a point `x₀` of a finite-dimensional real normed space `E` and `V ∈ 𝓝 x₀`,
-there exists an open semianalytic neighborhood `U ⊆ V` of `x₀` partitioned into finitely many
-pairwise disjoint connected, semianalytic, locally closed sets, each having `x₀` in its closure and
-lying inside or outside every `s i`. -/
+/-- *Simultaneous local connected partition for semianalytic germs.* Given finitely many sets
+$`s(i)` semianalytic at a point {lean}`x₀` of a finite-dimensional real normed space {lean}`E` and
+{lean}`V ∈ 𝓝 x₀`, there exists an open semianalytic neighborhood $`U \subseteq V` of {lean}`x₀`
+partitioned into finitely many pairwise disjoint connected, semianalytic, locally closed sets, each
+having {lean}`x₀` in its closure and lying inside or outside every $`s(i)`. -/
 theorem exists_isConnected_partition_subset_or_disjoint {ι : Type*} [Finite ι]
     {s : ι → Set E} {x₀ : E} {V : Set E}
     (hs : ∀ i, SemianalyticAt (s i) x₀) (hV : V ∈ 𝓝 x₀) :
@@ -959,10 +976,11 @@ theorem exists_isConnected_partition_subset_or_disjoint {ι : Type*} [Finite ι]
   exact ⟨_, _, hUo, hx₀U, hUV, hUsa, h𝒞fin, h𝒞disj, h𝒞cov,
     mem_closure_image_continuousLinearEquiv_symm φ h𝒞₀x₀, h𝒞cell⟩
 
-/-- **Local connected partition of a semianalytic germ.** If `s` is semianalytic at a point `x₀` of
-a finite-dimensional real normed space `E` and `V ∈ 𝓝 x₀`, there exists an open semianalytic
-neighborhood `U ⊆ V` of `x₀` such that `s ∩ U` is globally semianalytic and partitioned into
-finitely many pairwise disjoint connected, semianalytic, locally closed sets. -/
+/-- *Local connected partition of a semianalytic germ.* If {lean}`s` is semianalytic at a point
+{lean}`x₀` of a finite-dimensional real normed space {lean}`E` and {lean}`V ∈ 𝓝 x₀`, there exists an
+open semianalytic neighborhood $`U \subseteq V` of {lean}`x₀` such that $`s \cap U` is globally
+semianalytic and partitioned into finitely many pairwise disjoint connected, semianalytic, locally
+closed sets. -/
 theorem SemianalyticAt.exists_isConnected_partition_inter {s V : Set E} {x₀ : E}
     (hs : SemianalyticAt s x₀) (hV : V ∈ 𝓝 x₀) :
     ∃ (U : Set E) (𝒞 : Set (Set E)),

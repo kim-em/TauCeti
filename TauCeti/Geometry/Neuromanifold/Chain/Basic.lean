@@ -8,22 +8,27 @@ module
 public import Batteries.Data.Fin.Fold
 public import Mathlib.Data.Fin.Tuple.Basic
 public import TauCeti.Geometry.Neuromanifold.Composition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite chains of realization maps
 
-`chain f` composes a finite family of supplied realization maps, allowing both the intermediate
-spaces and the layer parameter types to vary. Its parameter space is the full dependent product;
-no injectivity or nonemptiness is assumed. The empty chain realizes the identity, and a chain of
-length one realizes its single layer, under `Equiv.piUnique` on parameters.
+{forward_lean (ns := TauCeti.Neuromanifold)}`chain f` composes a finite family of supplied
+realization maps, allowing both the intermediate spaces and the layer parameter types to vary. Its
+parameter space is the full dependent product; no injectivity or nonemptiness is assumed. The empty
+chain realizes the identity, and a chain of length one realizes its single layer, under
+{name}`Equiv.piUnique` on parameters.
 
-Evaluation is Mathlib/Batteries' `Fin.dfoldl`, not a separate recursion. Splitting off either end
-identifies the parameter product with the parameters of a binary `compose`. Accordingly, the
-neuromanifold is the set of composites of functions realized by the two pieces. These formulas
-can be iterated even when some layer has an empty parameter space.
+Evaluation is Mathlib/Batteries' {name}`Fin.dfoldl`, not a separate recursion. Splitting off either
+end identifies the parameter product with the parameters of a binary
+{forward_lean (ns := TauCeti.Neuromanifold)}`compose`. Accordingly, the neuromanifold is the set of
+composites of functions realized by the two pieces. These formulas can be iterated even when some
+layer has an empty parameter space.
 
 The layer-composition convention follows Marchetti–Shahverdi–Mereta–Trager–Kohn,
-*Algebra Unveils Deep Learning — An Invitation to Neuroalgebraic Geometry*,
+_Algebra Unveils Deep Learning — An Invitation to Neuroalgebraic Geometry_,
 [arXiv:2501.18915v2](https://arxiv.org/abs/2501.18915v2), §3, equation (2).
 -/
 
@@ -36,7 +41,7 @@ universe u v t
 variable {n : ℕ} {X : Fin (n + 1) → Type u} {W : Fin n → Type v}
 
 /-- Compose supplied layer models in increasing index order, retaining every layer's parameters.
-The intermediate value is computed by `Fin.dfoldl`. -/
+The intermediate value is computed by {name}`Fin.dfoldl`. -/
 def chain (f : ∀ i, W i → X i.castSucc → X i.succ) (w : ∀ i, W i) :
     X 0 → X (Fin.last n) :=
   Fin.dfoldl n X (fun i => f i (w i))
@@ -78,7 +83,7 @@ theorem chain_comp_consEquiv {X : Fin (n + 2) → Type u} {W : Fin (n + 1) → T
     compose_apply] using chain_succ f (Fin.cons p.1 p.2)
 
 /-- The canonical last-layer parameter split turns a chain into binary model composition.
-`Fin.snocEquiv` lists the last parameter first, so the pair is swapped before composition. -/
+{name}`Fin.snocEquiv` lists the last parameter first, so the pair is swapped before composition. -/
 theorem chain_comp_snocEquiv {X : Fin (n + 2) → Type u} {W : Fin (n + 1) → Type v}
     (f : ∀ i, W i → X i.castSucc → X i.succ) :
     chain f ∘ Fin.snocEquiv W =
@@ -90,7 +95,7 @@ theorem chain_comp_snocEquiv {X : Fin (n + 2) → Type u} {W : Fin (n + 1) → T
     using chain_succ_last f (Fin.snoc p.2 p.1)
 
 /-- A chain of length one is its single layer, once its parameter product is identified with the
-parameter type of that layer by Mathlib's `Equiv.piUnique`. -/
+parameter type of that layer by Mathlib's {name}`Equiv.piUnique`. -/
 theorem chain_comp_piUnique_symm {X : Fin 2 → Type u} {W : Fin 1 → Type v}
     (f : ∀ i, W i → X i.castSucc → X i.succ) :
     chain f ∘ (Equiv.piUnique W).symm = f 0 := by

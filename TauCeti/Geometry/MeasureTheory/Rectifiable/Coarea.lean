@@ -11,62 +11,68 @@ import Mathlib.Analysis.Normed.Module.ContinuousInverse
 import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
 import TauCeti.Analysis.Calculus.ApproximatesLinearOn.Basic
 import TauCeti.Topology.EMetricSpace.Lipschitz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Countable rectifiability of fibres in the coarea setting
 
-Let `E` and `F` be finite-dimensional real normed spaces of dimensions `n` and `m`. This file proves
-the fibre-rectifiability statements accompanying the coarea formula:
+Let $`E` and $`F` be finite-dimensional real normed spaces of dimensions $`n` and $`m`. This file
+proves the fibre-rectifiability statements accompanying the coarea formula:
 
-* **Near a surjective linear map.** If `f` is approximated on `s` up to `δ` by a continuous linear
-  map `L` with a continuous linear right inverse `M` satisfying `δ ‖M‖ < 1`, then every fibre
-  `s ∩ f ⁻¹' {y}` is countably `(n - m)`-rectifiable: the straightening map from
-  `TauCeti.Analysis.Calculus.ApproximatesLinearOn.Basic` exhibits `s ∩ f ⁻¹' {y}` as a Lipschitz
-  image of a slice of the linear fibre `L ⁻¹' {y}`.
-* **On the regular locus.** If `f` has a surjective derivative within `s` at every point of `s`,
-  then every fibre `s ∩ f ⁻¹' {y}` is countably `(n - m)`-rectifiable, without any measurability or
-  Lipschitz assumption on `s`.
-* **Almost everywhere for Lipschitz and locally Lipschitz maps.** If `f : E → F` is locally
-  Lipschitz on an arbitrary subset `s ⊆ E` (in particular, if `f` is `LipschitzOnWith`,
-  `LipschitzWith`, or `LocallyLipschitz`), then for `μ`-almost every `y : F` the fibre
-  `s ∩ f ⁻¹' {y}` is countably `(n - m)`-rectifiable, for every additive Haar measure `μ` on `F`.
-  Neither openness nor measurability of `s`, nor an inner product on `E` or `F`, is required.
+* *Near a surjective linear map.* If $`f` is approximated on $`s` up to $`\delta` by a continuous
+  linear map $`L` with a continuous linear right inverse $`M` satisfying $`\delta \|M\| < 1`, then
+  every fibre {forward_lean}`s ∩ f ⁻¹' {y}` is countably $`(n - m)`-rectifiable: the straightening
+  map from {module}`TauCeti.Analysis.Calculus.ApproximatesLinearOn.Basic` exhibits
+  {forward_lean}`s ∩ f ⁻¹' {y}` as a Lipschitz image of a slice of the linear fibre
+  {forward_lean}`L ⁻¹' {y}`.
+* *On the regular locus.* If $`f` has a surjective derivative within $`s` at every point of $`s`,
+  then every fibre {forward_lean}`s ∩ f ⁻¹' {y}` is countably $`(n - m)`-rectifiable, without any
+  measurability or Lipschitz assumption on $`s`.
+* *Almost everywhere for Lipschitz and locally Lipschitz maps.* If $`f : E \to F` is locally
+  Lipschitz on an arbitrary subset $`s \subseteq E` (in particular, if $`f` is
+  {name}`LipschitzOnWith`, {name}`LipschitzWith`, or {name}`LocallyLipschitz`), then for
+  $`\mu`-almost every $`y : F` the fibre {forward_lean}`s ∩ f ⁻¹' {y}` is countably
+  $`(n - m)`-rectifiable, for every additive Haar measure $`\mu` on $`F`. Neither openness nor
+  measurability of $`s`, nor an inner product on $`E` or $`F`, is required.
 
 ## The argument
 
-To use the inner-product coarea theory of `TauCeti.MeasureTheory.Function.Coarea.Lipschitz`,
-continuous linear equivalences first transport `E` and `F` to Euclidean spaces (preserving
+To use the inner-product coarea theory of {module}`TauCeti.MeasureTheory.Function.Coarea.Lipschitz`,
+continuous linear equivalences first transport $`E` and $`F` to Euclidean spaces (preserving
 countable rectifiability and additive-Haar-null sets). There,
-`LipschitzOnWith.extend_finite_dimension` (Lipschitz extension into a finite-dimensional real normed
-space, which enlarges the Lipschitz constant by a dimension-dependent factor) extends a map that is
-Lipschitz on `s` to a globally Lipschitz map `g`. Splitting each fibre `g ⁻¹' {y}` into its regular
-part—countably `(n - m)`-rectifiable for every `y`—and its complement—`μHE[n - m]`-null for almost
-every `y` by
-`LipschitzWith.ae_euclideanHausdorffMeasure_compl_setOf_regular_inter_preimage_eq_zero`—makes almost
-every fibre of `g`, hence of `f` on `s`, countably `(n - m)`-rectifiable. Second countability then
-extends the result to locally Lipschitz maps on arbitrary sets.
+{name}`LipschitzOnWith.extend_finite_dimension` (Lipschitz extension into a finite-dimensional real
+normed space, which enlarges the Lipschitz constant by a dimension-dependent factor) extends a map
+that is Lipschitz on $`s` to a globally Lipschitz map $`g`. Splitting each fibre
+{forward_lean}`g ⁻¹' {y}` into its regular part—countably $`(n - m)`-rectifiable for every $`y`—and
+its complement—$`\mu\mathrm{HE}[n - m]`-null for almost every $`y` by
+{name}`LipschitzWith.ae_euclideanHausdorffMeasure_compl_setOf_regular_inter_preimage_eq_zero`—makes
+almost every fibre of $`g`, hence of $`f` on $`s`, countably $`(n - m)`-rectifiable. Second
+countability then extends the result to locally Lipschitz maps on arbitrary sets.
 
 ## Main statements
 
-* `ApproximatesLinearOn.countablyRectifiable_inter_preimage`: every fibre of a map sufficiently
-  well approximated by a linear map with a right inverse is countably `(dim E - dim F)`-rectifiable.
-* `TauCeti.countablyRectifiable_inter_preimage_of_hasFDerivWithinAt`,
-  `TauCeti.countablyRectifiable_inter_preimage_of_surjective_fderiv`: every fibre over a set with
-  surjective derivative is countably `(dim E - dim F)`-rectifiable.
-* `LipschitzOnWith.ae_countablyRectifiable_inter_preimage`: almost every fibre of a map Lipschitz on
-  an arbitrary set is countably `(dim E - dim F)`-rectifiable.
-* `LipschitzWith.ae_countablyRectifiable_preimage`,
-  `LipschitzWith.ae_countablyRectifiable_inter_preimage`: almost every fibre of a Lipschitz map is
-  countably `(dim E - dim F)`-rectifiable.
-* `LocallyLipschitzOn.ae_countablyRectifiable_inter_preimage`,
-  `LocallyLipschitz.ae_countablyRectifiable_preimage`: almost every fibre of a locally Lipschitz map
-  is countably `(dim E - dim F)`-rectifiable.
+* {forward}`ApproximatesLinearOn.countablyRectifiable_inter_preimage`: every fibre of a map
+  sufficiently well approximated by a linear map with a right inverse is countably
+  $`(\dim E - \dim F)`-rectifiable.
+* {forward}`TauCeti.countablyRectifiable_inter_preimage_of_hasFDerivWithinAt`,
+  {forward}`TauCeti.countablyRectifiable_inter_preimage_of_surjective_fderiv`: every fibre over a
+  set with surjective derivative is countably $`(\dim E - \dim F)`-rectifiable.
+* {forward}`LipschitzOnWith.ae_countablyRectifiable_inter_preimage`: almost every fibre of a map
+  Lipschitz on an arbitrary set is countably $`(\dim E - \dim F)`-rectifiable.
+* {forward}`LipschitzWith.ae_countablyRectifiable_preimage`,
+  {forward}`LipschitzWith.ae_countablyRectifiable_inter_preimage`: almost every fibre of a Lipschitz
+  map is countably $`(\dim E - \dim F)`-rectifiable.
+* {forward}`LocallyLipschitzOn.ae_countablyRectifiable_inter_preimage`,
+  {forward}`LocallyLipschitz.ae_countablyRectifiable_preimage`: almost every fibre of a locally
+  Lipschitz map is countably $`(\dim E - \dim F)`-rectifiable.
 
 ## References
 
-* L. C. Evans, R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, revised edition,
+* L. C. Evans, R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, revised edition,
   §3.4 (rectifiability of level sets of Lipschitz maps).
-* H. Federer, *Geometric Measure Theory*, Theorem 3.2.11 and Theorem 3.2.15.
+* H. Federer, _Geometric Measure Theory_, Theorem 3.2.11 and Theorem 3.2.15.
 -/
 
 public section
@@ -78,9 +84,9 @@ open scoped NNReal Topology
 
 namespace ApproximatesLinearOn
 
-/-- If `f` is approximated on `s` up to `δ` by a continuous linear map `L` with a continuous linear
-right inverse `M` satisfying `δ ‖M‖ < 1`, then every fibre `s ∩ f ⁻¹' {y}` is countably
-`(dim E - dim F)`-rectifiable. -/
+/-- If {lean}`f` is approximated on {lean}`s` up to {lean}`δ` by a continuous linear map {lean}`L`
+with a continuous linear right inverse {lean}`M` satisfying $`\delta \|M\| < 1`, then every fibre
+{lean}`s ∩ f ⁻¹' {y}` is countably $`(\dim E - \dim F)`-rectifiable. -/
 theorem countablyRectifiable_inter_preimage {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup F]
     [NormedSpace ℝ F] {f : E → F} {L : E →L[ℝ] F} {M : F →L[ℝ] E}
@@ -102,9 +108,9 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup F] [NormedSpace ℝ F]
   [FiniteDimensional ℝ F] {f : E → F} {s : Set E}
 
-/-- If `f` has a surjective derivative within `s` at every point of `s`, then every fibre
-`s ∩ f ⁻¹' {y}` is countably `(dim E - dim F)`-rectifiable. Neither measurability of `s` nor a
-Lipschitz hypothesis is needed. -/
+/-- If {lean}`f` has a surjective derivative within {lean}`s` at every point of {lean}`s`, then
+every fibre {lean}`s ∩ f ⁻¹' {y}` is countably $`(\dim E - \dim F)`-rectifiable. Neither
+measurability of {lean}`s` nor a Lipschitz hypothesis is needed. -/
 theorem countablyRectifiable_inter_preimage_of_hasFDerivWithinAt {f' : E → E →L[ℝ] F}
     (hd : ∀ x ∈ s, HasFDerivWithinAt f (f' x) s x) (hsurj : ∀ x ∈ s, Surjective (f' x)) (y : F) :
     CountablyRectifiable (finrank ℝ E - finrank ℝ F) (s ∩ f ⁻¹' {y}) := by
@@ -131,8 +137,8 @@ theorem countablyRectifiable_inter_preimage_of_hasFDerivWithinAt {f' : E → E �
   rw [← inter_eq_left.2 hcover, inter_iUnion, iUnion_inter]
   exact CountablyRectifiable.iUnion hpiece
 
-/-- If `f` is differentiable at every point of `s` with surjective derivative, then every fibre
-`s ∩ f ⁻¹' {y}` is countably `(dim E - dim F)`-rectifiable. -/
+/-- If {lean}`f` is differentiable at every point of {lean}`s` with surjective derivative, then
+every fibre {lean}`s ∩ f ⁻¹' {y}` is countably $`(\dim E - \dim F)`-rectifiable. -/
 theorem countablyRectifiable_inter_preimage_of_surjective_fderiv
     (hd : ∀ x ∈ s, DifferentiableAt ℝ f x) (hsurj : ∀ x ∈ s, Surjective (fderiv ℝ f x)) (y : F) :
     CountablyRectifiable (finrank ℝ E - finrank ℝ F) (s ∩ f ⁻¹' {y}) :=
@@ -150,8 +156,9 @@ section InnerProduct
 open TauCeti
 
 /-- On finite-dimensional real inner product spaces, almost every fibre of a globally Lipschitz map
-is countably `(dim E - dim F)`-rectifiable: the regular part is countably rectifiable on every
-fibre, while its complement has `μHE[dim E - dim F]`-null fibre for almost every `y`. -/
+is countably $`(\dim E - \dim F)`-rectifiable: the regular part is countably rectifiable on every
+fibre, while its complement has $`\mu\mathrm{HE}[\dim E - \dim F]`-null fibre for almost every $`y`.
+-/
 private theorem ae_countablyRectifiable_preimage_of_innerProductSpace {E F : Type*}
     [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
     [MeasurableSpace E] [BorelSpace E]
@@ -180,10 +187,11 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   [MeasurableSpace F] [BorelSpace F] (μ : Measure F) [μ.IsAddHaarMeasure]
 
-/-- **Almost every fibre of a map Lipschitz on a set is countably rectifiable.** Let `E` and `F` be
-finite-dimensional real normed spaces, `μ` an additive Haar measure on `F`, and `f : E → F`
-Lipschitz on an arbitrary subset `s ⊆ E`. Then for `μ`-almost every `y : F`, the fibre
-`s ∩ f ⁻¹' {y}` is countably `(dim E - dim F)`-rectifiable. No measurability of `s` is needed. -/
+/-- *Almost every fibre of a map Lipschitz on a set is countably rectifiable.* Let {lean}`E` and
+{lean}`F` be finite-dimensional real normed spaces, {lean}`μ` an additive Haar measure on {lean}`F`,
+and $`f : E \to F` Lipschitz on an arbitrary subset $`s \subseteq E`. Then for {lean}`μ`-almost
+every $`y : F`, the fibre {forward_lean}`s ∩ f ⁻¹' {y}` is countably
+$`(\dim E - \dim F)`-rectifiable. No measurability of {lean}`s` is needed. -/
 theorem ae_countablyRectifiable_inter_preimage {f : E → F} {s : Set E} {K : ℝ≥0}
     (hf : LipschitzOnWith K f s) :
     ∀ᵐ y ∂μ, CountablyRectifiable (finrank ℝ E - finrank ℝ F) (s ∩ f ⁻¹' {y}) := by
@@ -240,14 +248,15 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   [MeasurableSpace F] [BorelSpace F] (μ : Measure F) [μ.IsAddHaarMeasure]
 
-/-- For a Lipschitz map between finite-dimensional real normed spaces and any subset `s ⊆ E`,
-almost every fibre `s ∩ f ⁻¹' {y}` is countably `(dim E - dim F)`-rectifiable. -/
+/-- For a Lipschitz map between finite-dimensional real normed spaces and any subset
+$`s \subseteq E`, almost every fibre {forward_lean}`s ∩ f ⁻¹' {y}` is countably
+$`(\dim E - \dim F)`-rectifiable. -/
 theorem ae_countablyRectifiable_inter_preimage {f : E → F} {K : ℝ≥0} (hf : LipschitzWith K f)
     (s : Set E) :
     ∀ᵐ y ∂μ, CountablyRectifiable (finrank ℝ E - finrank ℝ F) (s ∩ f ⁻¹' {y}) :=
   hf.lipschitzOnWith.ae_countablyRectifiable_inter_preimage μ
 
-/-- **Almost every fibre of a Lipschitz map is countably `(dim E - dim F)`-rectifiable.** -/
+/-- *Almost every fibre of a Lipschitz map is countably $`(\dim E - \dim F)`-rectifiable.* -/
 theorem ae_countablyRectifiable_preimage {f : E → F} {K : ℝ≥0} (hf : LipschitzWith K f) :
     ∀ᵐ y ∂μ, CountablyRectifiable (finrank ℝ E - finrank ℝ F) (f ⁻¹' {y}) := by
   simpa only [univ_inter] using hf.ae_countablyRectifiable_inter_preimage μ univ
@@ -263,8 +272,8 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   [MeasurableSpace F] [BorelSpace F] (μ : Measure F) [μ.IsAddHaarMeasure]
 
-/-- **Almost every fibre of a map locally Lipschitz on a set is countably rectifiable.** Neither
-openness nor measurability of `s` is required. -/
+/-- *Almost every fibre of a map locally Lipschitz on a set is countably rectifiable.* Neither
+openness nor measurability of {lean}`s` is required. -/
 theorem ae_countablyRectifiable_inter_preimage {f : E → F} {s : Set E}
     (hf : LocallyLipschitzOn s f) :
     ∀ᵐ y ∂μ, CountablyRectifiable (finrank ℝ E - finrank ℝ F) (s ∩ f ⁻¹' {y}) := by
@@ -285,12 +294,14 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [MeasurableSpace F] [BorelSpace F] (μ : Measure F) [μ.IsAddHaarMeasure]
 
 /-- For a locally Lipschitz map between finite-dimensional real normed spaces and any subset
-`s ⊆ E`, almost every fibre `s ∩ f ⁻¹' {y}` is countably `(dim E - dim F)`-rectifiable. -/
+$`s \subseteq E`, almost every fibre {forward_lean}`s ∩ f ⁻¹' {y}` is countably
+$`(\dim E - \dim F)`-rectifiable. -/
 theorem ae_countablyRectifiable_inter_preimage {f : E → F} (hf : LocallyLipschitz f) (s : Set E) :
     ∀ᵐ y ∂μ, CountablyRectifiable (finrank ℝ E - finrank ℝ F) (s ∩ f ⁻¹' {y}) :=
   hf.locallyLipschitzOn.ae_countablyRectifiable_inter_preimage μ
 
-/-- **Almost every fibre of a locally Lipschitz map is countably `(dim E - dim F)`-rectifiable.** -/
+/-- *Almost every fibre of a locally Lipschitz map is countably $`(\dim E - \dim F)`-rectifiable.*
+-/
 theorem ae_countablyRectifiable_preimage {f : E → F} (hf : LocallyLipschitz f) :
     ∀ᵐ y ∂μ, CountablyRectifiable (finrank ℝ E - finrank ℝ F) (f ⁻¹' {y}) := by
   simpa only [univ_inter] using hf.ae_countablyRectifiable_inter_preimage μ univ

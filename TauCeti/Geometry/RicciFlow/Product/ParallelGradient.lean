@@ -9,6 +9,8 @@ public import TauCeti.Geometry.RicciFlow.Product.Factor
 public import TauCeti.Geometry.Manifold.Riemannian.Gradient.Flow
 public import TauCeti.Geometry.Manifold.Riemannian.Pullback.Basic
 
+set_option doc.verso true
+
 /-!
 # Ricci flow on the zero level of a persistent parallel gradient
 
@@ -18,7 +20,7 @@ then satisfy the Ricci-flow equation.
 
 ## References
 
-* Kleiner and Lott, [*Notes on Perelman's papers*](https://arxiv.org/abs/math/0605667),
+* Kleiner and Lott, [_Notes on Perelman's papers_](https://arxiv.org/abs/math/0605667),
   Proposition 41.13. Its product splitting motivates the passage to the lower-dimensional
   Ricci flow once a common complete unit parallel gradient is supplied.
 * [LeanEval submissions](https://github.com/frenzymath/lean-eval-submissions)

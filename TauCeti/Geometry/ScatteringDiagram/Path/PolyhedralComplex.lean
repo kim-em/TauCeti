@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Convex.PolyhedralComplex.Basic
 public import TauCeti.Geometry.ScatteringDiagram.Path.Basic
 import TauCeti.Geometry.ScatteringDiagram.Path.Common
 
+set_option doc.verso true
+
 /-!
 # Admissible paths through a finite polyhedral complex
 

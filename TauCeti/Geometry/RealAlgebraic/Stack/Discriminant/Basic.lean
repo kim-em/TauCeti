@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Polynomial.Puiseux.Discriminant
 public import TauCeti.Geometry.RealAlgebraic.Stack.Delineation
 
+set_option doc.verso true
+
 /-!
 # Local delineability from constant discriminant order
 
@@ -26,8 +28,8 @@ delineability conclusion, not a theorem about ambient order on the root sections
 
 ## References
 
-* S. McCallum, *An improved projection operation for cylindrical algebraic decomposition*,
-  in *Quantifier Elimination and Cylindrical Algebraic Decomposition*, Springer (1998).
+* S. McCallum, _An improved projection operation for cylindrical algebraic decomposition_,
+  in _Quantifier Elimination and Cylindrical Algebraic Decomposition_, Springer (1998).
 * S. McCallum, A. Parusiński, L. Paunescu, *Validity proof of Lazard's method for CAD
   construction*, Journal of Symbolic Computation 92 (2019), Section 4.
 -/
@@ -40,14 +42,15 @@ namespace Polynomial
 
 variable {σ ι : Type*} [Fintype σ] [Fintype ι]
 
-/-- **Local delineability from constant discriminant order.** Let `p` be a polynomial whose
-coefficients are real polynomials, specialized along a real analytic parametrization `φ`. If the
-fiber at `a` is nonzero, the fibers near `a` have constant degree, and the formal discriminant of
-`p` has constant finite ambient order near `a`, then the fibers have a delineation on some
-positive-radius ball around `a`, and all root sections admit analytic extensions to that ball.
+/-- *Local delineability from constant discriminant order.* Let {lean}`p` be a polynomial whose
+coefficients are real polynomials, specialized along a real analytic parametrization {lean}`φ`. If
+the fiber at {lean}`a` is nonzero, the fibers near {lean}`a` have constant degree, and the formal
+discriminant of {lean}`p` has constant finite ambient order near {lean}`a`, then the fibers have a
+delineation on some positive-radius ball around {lean}`a`, and all root sections admit analytic
+extensions to that ball.
 
-The formal leading coefficient of `p` may vanish at `a`, so the constant degree of the fibers can
-be smaller than the formal degree at which the discriminant is taken. -/
+The formal leading coefficient of {lean}`p` may vanish at {lean}`a`, so the constant degree of the
+fibers can be smaller than the formal degree at which the discriminant is taken. -/
 theorem exists_delineation_of_orderAt_discr_eq
     (p : Polynomial (MvPolynomial σ ℝ)) {φ : (ι → ℝ) → σ → ℝ} {a : ι → ℝ} {d m : ℕ}
     (hφ : AnalyticAt ℝ φ a) (hp : p.map (MvPolynomial.eval₂Hom (RingHom.id ℝ) (φ a)) ≠ 0)

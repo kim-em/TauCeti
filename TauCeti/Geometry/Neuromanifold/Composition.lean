@@ -8,26 +8,31 @@ module
 public import Mathlib.Data.Set.NAry
 public import Mathlib.Logic.Equiv.Prod
 public import TauCeti.Geometry.Neuromanifold.Transport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composition of realization maps
 
-Two supplied realization maps `f : W → X → Y` and `g : V → Y → Z` compose to the model
-`compose f g : W × V → X → Z`, whose parameters are pairs and which realizes `g v ∘ f w`.
-This is the layer-by-layer reading of a network: each layer is itself a realization map, and
-the network realizes the composite of the functions realized by its layers. No architecture
-record is involved; the parameter space of the composite is the full product, and distinct
-parameter pairs may realize the same function.
+Two supplied realization maps $`f : W \to X \to Y` and $`g : V \to Y \to Z` compose to the model
+{forward_lean (ns := TauCeti.Neuromanifold)}`(compose f g : W × V → X → Z)`, whose parameters are
+pairs and which realizes $`g v \circ f w`. This is the layer-by-layer reading of a network: each
+layer is itself a realization map, and the network realizes the composite of the functions realized
+by its layers. No architecture record is involved; the parameter space of the composite is the full
+product, and distinct parameter pairs may realize the same function.
 
 The realized functions of a composite are the pairwise composites of realized functions
-(`realizedFunctions_compose`); more generally, so are those of any model whose parameters
-are identified with pairs realizing such composites, possibly joined by a fixed map
-(`realizedFunctions_eq_image2_of_equiv`). Composition is associative up to the canonical
-reassociation `Equiv.prodAssoc` of parameter products, and the parameter-free identity
-model `Function.const PUnit id` is a unit on both sides up to the product projections.
+({forward (full := TauCeti.Neuromanifold.realizedFunctions_compose)}`realizedFunctions_compose`);
+more generally, so are those of any model whose parameters are identified with pairs realizing such
+composites, possibly joined by a fixed map
+({forward (full := TauCeti.Neuromanifold.realizedFunctions_eq_image2_of_equiv)}`realizedFunctions_eq_image2_of_equiv`).
+Composition is associative up to the canonical reassociation {name}`Equiv.prodAssoc` of parameter
+products, and the parameter-free identity model {lean}`Function.const PUnit id` is a unit on both
+sides up to the product projections.
 
 The composite follows Marchetti–Shahverdi–Mereta–Trager–Kohn,
-*Algebra Unveils Deep Learning — An Invitation to Neuroalgebraic Geometry*,
+_Algebra Unveils Deep Learning — An Invitation to Neuroalgebraic Geometry_,
 [arXiv:2501.18915v2](https://arxiv.org/abs/2501.18915v2), §3, equation (2).
 -/
 
@@ -39,8 +44,8 @@ universe u v w z t
 
 variable {W : Type u} {X : Type v} {Y : Type w} {Z : Type z} {V U T : Type*}
 
-/-- The composite of two realization maps: a parameter pair `(w, v)` realizes the function
-`g v ∘ f w`, so that `f` is applied first. -/
+/-- The composite of two realization maps: a parameter pair $`(w, v)` realizes the function
+$`g v \circ f w`, so that {lean}`f` is applied first. -/
 def compose (f : W → X → Y) (g : V → Y → Z) : W × V → X → Z := fun p => g p.2 ∘ f p.1
 
 /-- A parameter pair of the composite realizes the composite of the realized functions. -/
@@ -51,16 +56,17 @@ def compose (f : W → X → Y) (g : V → Y → Z) : W × V → X → Z := fun 
 @[simp] theorem compose_apply_apply (f : W → X → Y) (g : V → Y → Z) (p : W × V) (x : X) :
     compose f g p x = g p.2 (f p.1 x) := (rfl)
 
-/-- The functions realized by a composite model are exactly the composites `b ∘ a` of a
-function `a` realized by the first model and a function `b` realized by the second. -/
+/-- The functions realized by a composite model are exactly the composites $`b \circ a` of a
+function $`a` realized by the first model and a function $`b` realized by the second. -/
 theorem realizedFunctions_compose (f : W → X → Y) (g : V → Y → Z) :
     realizedFunctions (compose f g) =
       Set.image2 (fun a b => b ∘ a) (realizedFunctions f) (realizedFunctions g) := by
   simp only [realizedFunctions_def, Set.image2_range, ← compose_apply]
 
 /-- A model that, after an identification of its parameters with pairs, realizes the composites
-`g p₂ ∘ a ∘ f p₁` realizes the composites of functions realized by `f` and `g` joined by `a`. This
-is `realizedFunctions_compose` for the composite of `f` with `g` precomposed with `a`. -/
+$`g p_2 \circ a \circ f p_1` realizes the composites of functions realized by {lean}`f` and
+{lean}`g` joined by {lean}`a`. This is {name}`realizedFunctions_compose` for the composite of
+{lean}`f` with {lean}`g` precomposed with {lean}`a`. -/
 theorem realizedFunctions_eq_image2_of_equiv {P Y' : Type*} {F : P → X → Z} (e : P ≃ W × V)
     {f : W → X → Y} {g : V → Y' → Z} (a : Y → Y')
     (h : ∀ p₁ p₂, F (e.symm (p₁, p₂)) = g p₂ ∘ a ∘ f p₁) :

@@ -12,39 +12,46 @@ import Mathlib.Analysis.Calculus.AddTorsor.AffineMap
 import Mathlib.Geometry.Manifold.VectorField.Pullback
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.MFDeriv
 import TauCeti.Geometry.Manifold.VectorField.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vector fields through partial diffeomorphisms
 
-Let `Φ` be a partial diffeomorphism from a manifold `M` to a manifold `M'`, such as a chart, and
-let it carry a vector field `X` on `M` to a vector field `Y` on `M'` on its source:
-`dΦ_x (X x) = Y (Φ x)` for `x ∈ Φ.source`. Then `Φ⁻¹` carries `Y` back to `X` on the target
-(`PartialDiffeomorph.mfderiv_symm_apply_eq_of_mfderiv_apply_eq`).
+Let $`\Phi` be a partial diffeomorphism from a manifold $`M` to a manifold $`M'`, such as a chart,
+and let it carry a vector field $`X` on $`M` to a vector field $`Y` on $`M'` on its source:
+$`d\Phi_x(X(x)) = Y(\Phi(x))` for $`x` in the source of $`\Phi`. Then $`\Phi^{-1}` carries $`Y` back
+to $`X` on the target ({forward}`PartialDiffeomorph.mfderiv_symm_apply_eq_of_mfderiv_apply_eq`).
 
-Vector fields built in a normed space are carried to the manifold this way: a `C^m` field `W₀`
-with compact support in the target of a `C^n` partial diffeomorphism `Φ` onto an open subset of a
-normed space, with `m + 1 ≤ n`, is the image under `Φ` of a `C^m` field on the manifold which
-vanishes outside `Φ⁻¹ (tsupport W₀)` (`PartialDiffeomorph.exists_contMDiff_mfderiv_apply_eq`). On
-the source of `Φ` it is the pullback `VectorField.mpullback` of `W₀`, extended by zero. For the
-extended chart at a point, possibly with boundary, this is `TauCeti.chartField`; here `Φ` is any
-partial diffeomorphism onto an open subset of the normed space, such as a straightening chart.
+Vector fields built in a normed space are carried to the manifold this way: a $`C^m` field $`W_0`
+with compact support in the target of a $`C^n` partial diffeomorphism $`\Phi` onto an open subset of
+a normed space, with $`m + 1 \le n`, is the image under $`\Phi` of a $`C^m` field on the manifold
+which vanishes outside $`\Phi^{-1}(\operatorname{tsupport}(W_0))`
+({forward}`PartialDiffeomorph.exists_contMDiff_mfderiv_apply_eq`). On the source of $`\Phi` it is
+the pullback {name}`VectorField.mpullback` of $`W_0`, extended by zero. For the extended chart at a
+point, possibly with boundary, this is
+{name (scope := "TauCeti.Geometry.Manifold.VectorField.Chart.Basic")}`TauCeti.chartField`; here
+$`\Phi` is any partial diffeomorphism onto an open subset of the normed space, such as a
+straightening chart.
 
-For a parametrization `Φ : F → M`, a constant vector `v` gives the coordinate field
-`dΦ_{Φ⁻¹ x} v` on the target. The field is nonzero for nonzero `v` and is `C^m` when
-`m + 1 ≤ n`. Along an affine segment the curve velocity is the coordinate field for its
+For a parametrization $`\Phi : F \to M`, a constant vector $`v` gives the coordinate field
+$`d\Phi_{\Phi^{-1}(x)}(v)` on the target. The field is nonzero for nonzero $`v` and is $`C^m` when
+$`m + 1 \le n`. Along an affine segment the curve velocity is the coordinate field for its
 edge vector.
 
 ## Main results
 
-* `PartialDiffeomorph.exists_contMDiff_mfderiv_apply_eq`: a compactly supported vector field on
-  the target of a partial diffeomorphism into a normed space is the image of a vector field on the
-  manifold, of the same regularity, vanishing off the preimage of its support.
-* `PartialDiffeomorph.exists_contMDiff_mfderiv_apply_apply_eq`: the same for a compactly supported
-  linear family of vector fields, transplanted to a linear family.
-* `PartialDiffeomorph.mfderiv_symm_apply_eq_of_mfderiv_apply_eq`: the inverse of a partial
-  diffeomorphism carrying `X` to `Y` carries `Y` to `X` on its target.
-* `PartialDiffeomorph.coordinateVectorField`: the differential applied to a constant vector.
-* `PartialDiffeomorph.contMDiffOn_coordinateVectorField`: smoothness of a coordinate field.
+* {forward}`PartialDiffeomorph.exists_contMDiff_mfderiv_apply_eq`: a compactly supported vector
+  field on the target of a partial diffeomorphism into a normed space is the image of a vector field
+  on the manifold, of the same regularity, vanishing off the preimage of its support.
+* {forward}`PartialDiffeomorph.exists_contMDiff_mfderiv_apply_apply_eq`: the same for a compactly
+  supported linear family of vector fields, transplanted to a linear family.
+* {forward}`PartialDiffeomorph.mfderiv_symm_apply_eq_of_mfderiv_apply_eq`: the inverse of a partial
+  diffeomorphism carrying $`X` to $`Y` carries $`Y` to $`X` on its target.
+* {forward}`PartialDiffeomorph.coordinateVectorField`: the differential applied to a constant
+  vector.
+* {forward}`PartialDiffeomorph.contMDiffOn_coordinateVectorField`: smoothness of a coordinate field.
 -/
 
 public section
@@ -135,7 +142,7 @@ theorem coordinateVectorField_ne_zero (Φ : PartialDiffeomorph 𝓘(ℝ, F) I F 
   rw [h, map_zero] at h'
   exact h'.symm
 
-/-- The coordinate fields of a `C^(m+1)` parametrization are `C^m` on its target. -/
+/-- The coordinate fields of a $`C^{m+1}` parametrization are $`C^m` on its target. -/
 theorem contMDiffOn_coordinateVectorField [IsManifold I 1 M]
     (Φ : PartialDiffeomorph 𝓘(ℝ, F) I F M n)
     (hmn : m + 1 ≤ n) (v : F) : CMDiff[Φ.target] m (T% (Φ.coordinateVectorField v)) := by
@@ -148,7 +155,7 @@ theorem contMDiffOn_coordinateVectorField [IsManifold I 1 M]
   exact congrArg (fun y : M ↦ (TotalSpace.mk' E y (mfderiv 𝓘(ℝ, F) I Φ (Φ.symm x) v) :
     TangentBundle I M)) (Φ.right_inv hx).symm
 
-/-- Composing a `C^n` parametrization with an affine segment preserves `C^n` regularity at
+/-- Composing a $`C^n` parametrization with an affine segment preserves $`C^n` regularity at
 parameters whose segment points lie in the source of the parametrization. -/
 theorem contMDiffAt_comp_lineMap (Φ : PartialDiffeomorph 𝓘(ℝ, F) I F M n)
     {a b : F} {t : ℝ} (ht : AffineMap.lineMap a b t ∈ Φ.source) :
@@ -174,11 +181,12 @@ section Transplant
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   [CompleteSpace E] [T2Space M] [IsManifold I 1 M]
 
-/-- **Transplanting a vector field through a partial diffeomorphism.** Let `Φ` be a `C^n` partial
-diffeomorphism from `M` onto an open subset of a normed space `V`, and let `W₀` be a
-`C^m` vector field on `V` with compact support in the target of `Φ`, where `m + 1 ≤ n`. Then there
-is a `C^m` vector field `W` on `M`, vanishing outside the compact set `Φ⁻¹ (tsupport W₀)`, which
-`Φ` carries to `W₀`: `dΦ_x (W x) = W₀ (Φ x)` for `x ∈ Φ.source`. -/
+/-- *Transplanting a vector field through a partial diffeomorphism.* Let {lean}`Φ` be a $`C^n`
+partial diffeomorphism from {lean}`M` onto an open subset of a normed space {lean}`V`, and let
+{lean}`W₀` be a $`C^m` vector field on {lean}`V` with compact support in the target of {lean}`Φ`,
+where $`m + 1 \le n`. Then there is a $`C^m` vector field $`W` on {lean}`M`, vanishing outside the
+compact set $`\Phi^{-1}(\operatorname{tsupport}(W_0))`, which {lean}`Φ` carries to {lean}`W₀`:
+$`d\Phi_x(W(x)) = W_0(\Phi(x))` for $`x` in the source of $`\Phi`. -/
 theorem exists_contMDiff_mfderiv_apply_eq {m : ℕ∞ω} (Φ : PartialDiffeomorph I 𝓘(ℝ, V) M V n)
     (hmn : m + 1 ≤ n) {W₀ : V → V} (hW₀ : ContDiff ℝ m W₀) (hc : HasCompactSupport W₀)
     (hsupp : tsupport W₀ ⊆ Φ.target) :
@@ -226,13 +234,15 @@ theorem exists_contMDiff_mfderiv_apply_eq {m : ℕ∞ω} (Φ : PartialDiffeomorp
     rw [VectorField.mpullback_apply]
     exact (Φ.isInvertible_mfderiv hn hx).self_apply_inverse _
 
-/-- **Transplanting a linear family of vector fields through a partial diffeomorphism.** Let `Φ` be
-a `C^n` partial diffeomorphism from `M` onto an open subset of a normed space `V`, and let
-`Z : V → (F →L[ℝ] V)` be a `C^m` family of linear maps with compact support in the target of `Φ`,
-where `m + 1 ≤ n`. Then there is a family `W x : F →L[ℝ] T_x M`, linear in the parameter `w ∈ F`,
-such that every `x ↦ W x w` is a `C^m` vector field on `M` which `Φ` carries to `z ↦ Z z w`, and
-`W` vanishes outside the compact set `Φ⁻¹ (tsupport Z)`. On the source of `Φ` it is
-`W x = (dΦ_x)⁻¹ ∘ Z (Φ x)`. -/
+/-- *Transplanting a linear family of vector fields through a partial diffeomorphism.* Let {lean}`Φ`
+be a $`C^n` partial diffeomorphism from {lean}`M` onto an open subset of a normed space {lean}`V`,
+and let {lean}`Z : V → (F →L[ℝ] V)` be a $`C^m` family of linear maps with compact support in the
+target of {lean}`Φ`, where $`m + 1 \le n`. Then there is a family of continuous
+$`\mathbb{R}`-linear maps $`W(x) \colon F \to T_x M`, linear in the parameter $`w \in F`, such that
+every $`x \mapsto W x w` is a $`C^m` vector field on {lean}`M` which {lean}`Φ` carries to
+$`z \mapsto Z z w`, and $`W` vanishes outside the compact set
+$`\Phi^{-1}(\operatorname{tsupport}(Z))`. On the source of {lean}`Φ` it is
+$`W(x) = (d\Phi_x)^{-1} \circ Z(\Phi(x))`. -/
 theorem exists_contMDiff_mfderiv_apply_apply_eq {m : ℕ∞ω} (Φ : PartialDiffeomorph I 𝓘(ℝ, V) M V n)
     (hmn : m + 1 ≤ n) {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {Z : V → F →L[ℝ] V}
     (hZ : ContDiff ℝ m Z) (hc : HasCompactSupport Z) (hsupp : tsupport Z ⊆ Φ.target) :
@@ -284,8 +294,8 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
 
 include hn
 
-/-- If a partial diffeomorphism carries the vector field `X` to `Y` on its source, its inverse
-carries `Y` to `X` on its target. -/
+/-- If a partial diffeomorphism carries the vector field {lean}`X` to {lean}`Y` on its source, its
+inverse carries {lean}`Y` to {lean}`X` on its target. -/
 theorem mfderiv_symm_apply_eq_of_mfderiv_apply_eq
     (hXY : ∀ x ∈ Φ.source, mfderiv I I' Φ x (X x) = Y (Φ x)) {y : M'} (hy : y ∈ Φ.target) :
     mfderiv I' I Φ.symm y (Y y) = X (Φ.symm y) := by

@@ -6,44 +6,47 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.RealAlgebraic.Stack.Lazard.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A nullified polynomial with a nonzero Lazard evaluation
 
 This file works out the basic example of Lazard's treatment of nullification. Let
-`f = x₁ (z + 1) + x₀ x₂` in the base variables `x₀, x₁, x₂` and the distinguished last variable
-`z`, and let `L ⊆ ℝ³` be the line `x₀ = x₁ = 0`. Over every point of `L` the ordinary fibre of
-`f` is the zero polynomial in `z`, so ordinary specialization, on which the Collins and McCallum
-lifting steps rely, carries no information about `f` above `L`: every point of the cylinder is a
-root of the fibre. Over the point `(0, 0, s)`, Lazard evaluation instead divides out the largest
-power of `x₀` (none), sets `x₀ = 0`, divides out the largest power of `x₁` (one), and sets
-`x₁ = 0` and `x₂ = s`: it removes the base exponent `(0, 1, 0)` and leaves the nonzero
-polynomial `z + 1`.
+$`f = x_1 (z + 1) + x_0 x_2` in the base variables $`x_0, x_1, x_2` and the distinguished last
+variable $`z`, and let $`L \subseteq \mathbb{R}^3` be the line $`x_0 = x_1 = 0`. Over every point of
+$`L` the ordinary fibre of $`f` is the zero polynomial in $`z`, so ordinary specialization, on which
+the Collins and McCallum lifting steps rely, carries no information about $`f` above $`L`: every
+point of the cylinder is a root of the fibre. Over the point $`(0, 0, s)`, Lazard evaluation instead
+divides out the largest power of $`x_0` (none), sets $`x_0 = 0`, divides out the largest power of
+$`x_1` (one), and sets $`x_1 = 0` and $`x_2 = s`: it removes the base exponent $`(0, 1, 0)` and
+leaves the nonzero polynomial $`z + 1`.
 
-Accordingly `f` has a Lazard delineation over `L` with the single constant section `z = -1`. On
-that section the Lazard valuation of `f` is `(0, 1, 0, 1)`, and on the two sectors it is
-`(0, 1, 0, 0)`; so the Lazard valuation of `f`, although not constant on the cylinder over `L`,
-is constant on each cell of this stack, as `TauCeti.LazardDelineation` guarantees in general.
+Accordingly $`f` has a Lazard delineation over $`L` with the single constant section $`z = -1`. On
+that section the Lazard valuation of $`f` is $`(0, 1, 0, 1)`, and on the two sectors it is
+$`(0, 1, 0, 0)`; so the Lazard valuation of $`f`, although not constant on the cylinder over $`L`,
+is constant on each cell of this stack, as {name}`TauCeti.LazardDelineation` guarantees in general.
 
 The Lazard computations reduce to the ultrametric rule for sums
-(`MvPolynomial.lazardEval_add_of_lazardValuation_lt`): after moving `z` into the coefficients, the
-summand `x₁ (z + 1)` has strictly smaller Lazard valuation over `L` than `x₀ x₂`, so it alone
-determines the Lazard evaluation and the removed exponents.
+({name}`MvPolynomial.lazardEval_add_of_lazardValuation_lt`): after moving $`z` into the
+coefficients, the summand $`x_1 (z + 1)` has strictly smaller Lazard valuation over $`L` than
+$`x_0 x_2`, so it alone determines the Lazard evaluation and the removed exponents.
 
 ## Main declarations
 
-* `TauCeti.lazardNullifiedExample`: the polynomial `x₁ (z + 1) + x₀ x₂`.
-* `TauCeti.eval_optionEquivRight_rename_lazardNullifiedExample`: its ordinary fibres over `L`
-  vanish.
-* `TauCeti.lazardEval_optionEquivRight_rename_lazardNullifiedExample`,
-  `TauCeti.lazardExponent_optionEquivRight_rename_lazardNullifiedExample`: over `L` its Lazard
-  evaluation is `z + 1`, with removed base exponent `(0, 1, 0)`.
-* `TauCeti.lazardDelineationNullifiedExample`: its Lazard delineation over `L`.
-* `TauCeti.lazardValuation_lazardNullifiedExample_snoc`: its Lazard valuations above `L`.
+* {forward}`TauCeti.lazardNullifiedExample`: the polynomial $`x_1 (z + 1) + x_0 x_2`.
+* {forward}`TauCeti.eval_optionEquivRight_rename_lazardNullifiedExample`: its ordinary fibres over
+  $`L` vanish.
+* {forward}`TauCeti.lazardEval_optionEquivRight_rename_lazardNullifiedExample`,
+  {forward}`TauCeti.lazardExponent_optionEquivRight_rename_lazardNullifiedExample`: over $`L` its
+  Lazard evaluation is $`z + 1`, with removed base exponent $`(0, 1, 0)`.
+* {forward}`TauCeti.lazardDelineationNullifiedExample`: its Lazard delineation over $`L`.
+* {forward}`TauCeti.lazardValuation_lazardNullifiedExample_snoc`: its Lazard valuations above $`L`.
 
 ## References
 
-* D. Lazard, *An improved projection for cylindrical algebraic decomposition*, in *Algebraic
+* D. Lazard, _An improved projection for cylindrical algebraic decomposition_, in *Algebraic
   Geometry and its Applications*, Springer (1994), 467–476.
 * S. McCallum, A. Parusiński, L. Paunescu, *Validity proof of Lazard's method for CAD
   construction*, Journal of Symbolic Computation 92 (2019), 52–69, Sections 2 and 5.
@@ -57,18 +60,18 @@ open scoped Polynomial
 
 namespace TauCeti
 
-/-- The polynomial `x₁ (z + 1) + x₀ x₂` in the base variables `x₀, x₁, x₂` and the last variable
-`z`. Its ordinary fibres over the line `x₀ = x₁ = 0` vanish identically, while its Lazard
-evaluations there are `z + 1`. -/
+/-- The polynomial $`x_1 (z + 1) + x_0 x_2` in the base variables $`x_0, x_1, x_2` and the last
+variable $`z`. Its ordinary fibres over the line $`x_0 = x_1 = 0` vanish identically, while its
+Lazard evaluations there are $`z + 1`. -/
 noncomputable def lazardNullifiedExample : MvPolynomial (Fin 4) ℝ :=
   X 1 * (X 3 + 1) + X 0 * X 2
 
 theorem lazardNullifiedExample_def :
     lazardNullifiedExample = X 1 * (X 3 + 1) + X 0 * X 2 := (rfl)
 
-/-- Moving the last variable into the coefficients turns `x₁ (z + 1) + x₀ x₂` into a polynomial
-in the base variables over `ℝ[z]`; over a point with `x₁ = 0` its first summand is
-`(x₁ - x₁(α)) (z + 1)`. -/
+/-- Moving the last variable into the coefficients turns $`x_1 (z + 1) + x_0 x_2` into a polynomial
+in the base variables over $`\mathbb{R}[z]`; over a point with $`x_1 = 0` its first summand is
+$`(x_1 - x_1(\alpha)) (z + 1)`. -/
 private theorem optionEquivRight_rename_lazardNullifiedExample {x : Fin 3 → ℝ} (h1 : x 1 = 0) :
     optionEquivRight ℝ (Fin 3) (rename finSuccEquivLast lazardNullifiedExample) =
       (X 1 - C ((Polynomial.C ∘ x) 1)) * C (Polynomial.X + 1) + X 0 * X 2 := by
@@ -78,7 +81,8 @@ private theorem optionEquivRight_rename_lazardNullifiedExample {x : Fin 3 → �
   have e3 : finSuccEquivLast (3 : Fin 4) = none := (rfl)
   simp [lazardNullifiedExample_def, e0, e1, e2, e3, h1]
 
-/-- The Lazard valuation of the first summand `(x₁ - x₁(α)) (z + 1)` at `α` is `(0, 1, 0)`. -/
+/-- The Lazard valuation of the first summand $`(x_1 - x_1(\alpha)) (z + 1)` at $`\alpha` is
+$`(0, 1, 0)`. -/
 private theorem lazardValuation_X_sub_C_mul_C (x : Fin 3 → ℝ) :
     ((X 1 - C ((Polynomial.C ∘ x) 1)) * C (Polynomial.X + 1) :
       MvPolynomial (Fin 3) ℝ[X]).lazardValuation (Polynomial.C ∘ x) =
@@ -86,8 +90,8 @@ private theorem lazardValuation_X_sub_C_mul_C (x : Fin 3 → ℝ) :
   rw [lazardValuation_mul, lazardValuation_X_sub_C,
     lazardValuation_C_of_ne_zero (Polynomial.X_add_C_ne_zero 1), add_zero]
 
-/-- Over a point with `x₀ = 0`, the second summand `x₀ x₂` has Lazard valuation above `(0, 1, 0)`,
-since it is divisible by `x₀ - 0`. -/
+/-- Over a point with $`x_0 = 0`, the second summand $`x_0 x_2` has Lazard valuation above
+$`(0, 1, 0)`, since it is divisible by $`x_0 - 0`. -/
 private theorem lt_lazardValuation_X_mul_X {x : Fin 3 → ℝ} (h0 : x 0 = 0) :
     ↑(toLex (Finsupp.single (1 : Fin 3) 1)) <
       (X 0 * X 2 : MvPolynomial (Fin 3) ℝ[X]).lazardValuation (Polynomial.C ∘ x) := by
@@ -101,14 +105,15 @@ private theorem lt_lazardValuation_X_mul_X {x : Fin 3 → ℝ} (h0 : x 0 = 0) :
         exact le_add_of_nonneg_right (zero_le_lazardValuation _ _)
     _ ≤ _ := le_lazardValuation_mul _ _ _
 
-/-- The polynomial `x₁ (z + 1) + x₀ x₂` is nonzero: it takes the value `1` at `(0, 1, 0, 0)`. -/
+/-- The polynomial $`x_1 (z + 1) + x_0 x_2` is nonzero: it takes the value $`1` at $`(0, 1, 0, 0)`.
+-/
 theorem lazardNullifiedExample_ne_zero : lazardNullifiedExample ≠ 0 := by
   intro h
   have := congrArg (eval ![0, 1, 0, 0]) h
   simp [lazardNullifiedExample_def] at this
 
-/-- **Nullification.** Over every point of the line `x₀ = x₁ = 0`, the ordinary fibre of
-`x₁ (z + 1) + x₀ x₂` is the zero polynomial in `z`. -/
+/-- *Nullification.* Over every point of the line $`x_0 = x_1 = 0`, the ordinary fibre of
+$`x_1 (z + 1) + x_0 x_2` is the zero polynomial in $`z`. -/
 theorem eval_optionEquivRight_rename_lazardNullifiedExample {x : Fin 3 → ℝ} (h0 : x 0 = 0)
     (h1 : x 1 = 0) :
     eval (Polynomial.C ∘ x)
@@ -116,9 +121,9 @@ theorem eval_optionEquivRight_rename_lazardNullifiedExample {x : Fin 3 → ℝ} 
   rw [optionEquivRight_rename_lazardNullifiedExample h1]
   simp [h0]
 
-/-- Over every point of the line `x₀ = x₁ = 0`, the Lazard evaluation of `x₁ (z + 1) + x₀ x₂`
-is `z + 1`, although its ordinary fibre vanishes
-(`TauCeti.eval_optionEquivRight_rename_lazardNullifiedExample`). -/
+/-- Over every point of the line $`x_0 = x_1 = 0`, the Lazard evaluation of $`x_1 (z + 1) + x_0 x_2`
+is $`z + 1`, although its ordinary fibre vanishes
+({name}`TauCeti.eval_optionEquivRight_rename_lazardNullifiedExample`). -/
 theorem lazardEval_optionEquivRight_rename_lazardNullifiedExample {x : Fin 3 → ℝ}
     (h0 : x 0 = 0) (h1 : x 1 = 0) :
     (optionEquivRight ℝ (Fin 3) (rename finSuccEquivLast lazardNullifiedExample)).lazardEval
@@ -127,8 +132,8 @@ theorem lazardEval_optionEquivRight_rename_lazardNullifiedExample {x : Fin 3 →
     ((lazardValuation_X_sub_C_mul_C x).trans_lt (lt_lazardValuation_X_mul_X h0)),
     lazardEval_mul, lazardEval_X_sub_C, lazardEval_C, one_mul]
 
-/-- Over every point of the line `x₀ = x₁ = 0`, Lazard evaluation of `x₁ (z + 1) + x₀ x₂`
-removes exactly one power of `x₁`, and no power of `x₀` or `x₂`. -/
+/-- Over every point of the line $`x_0 = x_1 = 0`, Lazard evaluation of $`x_1 (z + 1) + x_0 x_2`
+removes exactly one power of $`x_1`, and no power of $`x_0` or $`x_2`. -/
 theorem lazardExponent_optionEquivRight_rename_lazardNullifiedExample {x : Fin 3 → ℝ}
     (h0 : x 0 = 0) (h1 : x 1 = 0) :
     (optionEquivRight ℝ (Fin 3) (rename finSuccEquivLast lazardNullifiedExample)).lazardExponent
@@ -140,10 +145,10 @@ theorem lazardExponent_optionEquivRight_rename_lazardNullifiedExample {x : Fin 3
     ((lazardValuation_X_sub_C_mul_C x).trans_lt (lt_lazardValuation_X_mul_X h0)),
     lazardExponent_mul hX1 (C_ne_zero.2 hX), lazardExponent_X_sub_C, lazardExponent_C, add_zero]
 
-/-- **The Lazard delineation of a nullified polynomial.** Over the line `x₀ = x₁ = 0`, where all
-ordinary fibres of `x₁ (z + 1) + x₀ x₂` vanish, the polynomial has the Lazard delineation with
-the single constant section `z = -1`, of multiplicity one, and removed base exponent
-`(0, 1, 0)`. -/
+/-- *The Lazard delineation of a nullified polynomial.* Over the line $`x_0 = x_1 = 0`, where all
+ordinary fibres of $`x_1 (z + 1) + x_0 x_2` vanish, the polynomial has the Lazard delineation with
+the single constant section $`z = -1`, of multiplicity one, and removed base exponent
+$`(0, 1, 0)`. -/
 noncomputable def lazardDelineationNullifiedExample :
     LazardDelineation (fun _ : Unit ↦ lazardNullifiedExample)
       {x : Fin 3 → ℝ | x 0 = 0 ∧ x 1 = 0} where
@@ -189,9 +194,9 @@ theorem lazardDelineationNullifiedExample_multiplicity (k : Unit)
     lazardDelineationNullifiedExample.multiplicity k i = 1 :=
   (rfl)
 
-/-- **Lazard valuations above the nullified line.** At a point `(x, t)` with `x₀ = x₁ = 0`, the
-Lazard valuation of `x₁ (z + 1) + x₀ x₂` is `(0, 1, 0, 1)` when `t = -1`, on the section of
-`TauCeti.lazardDelineationNullifiedExample`, and `(0, 1, 0, 0)` otherwise, on its sectors. -/
+/-- *Lazard valuations above the nullified line.* At a point $`(x, t)` with $`x_0 = x_1 = 0`, the
+Lazard valuation of $`x_1 (z + 1) + x_0 x_2` is $`(0, 1, 0, 1)` when $`t = -1`, on the section of
+{name}`TauCeti.lazardDelineationNullifiedExample`, and $`(0, 1, 0, 0)` otherwise, on its sectors. -/
 theorem lazardValuation_lazardNullifiedExample_snoc {x : Fin 3 → ℝ} (h0 : x 0 = 0)
     (h1 : x 1 = 0) (t : ℝ) :
     lazardNullifiedExample.lazardValuation (Fin.snoc x t) =

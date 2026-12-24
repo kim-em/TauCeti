@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Lie.Basic
 public import TauCeti.Algebra.Group.Hom.Int
 public import TauCeti.Algebra.Lie.CharacterBracket
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homogeneous directed wall spaces
@@ -19,8 +22,9 @@ vanish. These conditions force commutation for proportional normals, for normals
 annihilate each other's geometric direction, and vanishing of brackets whose total direction
 is annihilated by both normals.
 
-Pulling normals back along an additive homomorphism of tangent monoids relabels the
-tangent directions of a wall space (`DirectedWallSpaces.mapTangent`).
+Pulling normals back along an additive homomorphism of tangent monoids relabels the tangent
+directions of a wall space
+({forward (full := TauCeti.DirectedWallSpaces.mapTangent)}`DirectedWallSpaces.mapTangent`).
 
 The degree and tangent monoids are independent. No lattice basis, coefficient
 characteristic or positivity assumption is needed for these algebraic identities.
@@ -30,28 +34,32 @@ The wall-space laws follow Definition 1.2 of Leung, Ma and Young,
 Maurer-Cartan equations*
 ([2019 preprint](https://archive.mpim-bonn.mpg.de/id/eprint/1320/1/preprint_2019_5.pdf#page=9)).
 Here the complex vector spaces are generalized to submodules over any commutative
-ring, with independent degree and tangent monoids related by `ρ`. We extend the
+ring, with independent degree and tangent monoids related by $`\rho`. We extend the
 spaces by zero at nontangent indices. The definition retains the zero-normal,
 rescaling and contracted-bracket laws, but omits the paper's condition (3) on an
 action on a graded algebra: no such action is needed for these Lie identities.
 
-A geometric direction `ρ n` is transverse here when it lies outside `f.ker ⊓ g.ker`.
-The common-kernel calculation uses the contracted normal `f (ρ n) • g - g (ρ n) • f`.
-It is the wall-space calculation for transverse joint corrections in Mandel,
-*Scattering diagrams, theta functions, and refined tropical curve counts*,
-proof of Theorem 2.6.
+A geometric direction $`\rho n` is transverse here when it lies outside $`\ker f \sqcap \ker g`. The
+common-kernel calculation uses the contracted normal $`f(\rho(n)) \bullet g - g(\rho(n)) \bullet f`.
+It is the wall-space calculation for transverse joint corrections in Mandel, _Scattering diagrams,
+theta functions, and refined tropical curve counts_, proof of Theorem 2.6.
 
 ## Attribution
 
-Adapted from `Mei/Geometry/ScatteringDiagram/WallSpace/Basic.lean`
-in Mei at commit
-`7f1e4c7714fb020473694755ad8748c8f15d0e7f`. Original copyright and author credit are retained.
+Adapted from [Mei/Geometry/ScatteringDiagram/WallSpace/Basic.lean][Basic] in Mei at commit
+[7f1e4c7714fb020473694755ad8748c8f15d0e7f][Mei-7f1e4c7]. Original copyright and author credit are
+retained.
 
-Source: https://github.com/yuma-mizuno-lean/Mei/blob/7f1e4c7714fb020473694755ad8748c8f15d0e7f/Mei/Geometry/ScatteringDiagram/WallSpace/Basic.lean
+Source:
+https://github.com/yuma-mizuno-lean/Mei/blob/7f1e4c7714fb020473694755ad8748c8f15d0e7f/Mei/Geometry/ScatteringDiagram/WallSpace/Basic.lean
 
 The transverse common-kernel results are adapted from
-`Mei/Geometry/ScatteringDiagram/WallSpace/Normal.lean` at Mei commit
-`bf3986029ff4d3eb4025d4067489511b0724374e` (Apache 2.0).
+the Mei file Mei/Geometry/ScatteringDiagram/WallSpace/Normal.lean at Mei commit
+[bf3986029ff4d3eb4025d4067489511b0724374e][Mei-bf39860] (Apache 2.0).
+
+[Basic]: https://github.com/yuma-mizuno-lean/Mei/blob/7f1e4c7714fb020473694755ad8748c8f15d0e7f/Mei/Geometry/ScatteringDiagram/WallSpace/Basic.lean
+[Mei-7f1e4c7]: https://github.com/yuma-mizuno-lean/Mei/tree/7f1e4c7714fb020473694755ad8748c8f15d0e7f
+[Mei-bf39860]: https://github.com/yuma-mizuno-lean/Mei/tree/bf3986029ff4d3eb4025d4067489511b0724374e
 -/
 
 public section
@@ -109,8 +117,8 @@ theorem wall_eq_of_ker_eq (n : Γ) {m m' : Λ →+ ℤ} (hker : m.ker = m'.ker) 
     H.wall n m = H.wall n m' :=
   le_antisymm (H.wall_le_wall_of_ker_ge n hker.ge) (H.wall_le_wall_of_ker_ge n hker.le)
 
-/-- If `ρ n` lies outside `f.ker ⊓ g.ker`, any wall space with normal annihilating the common kernel
-is contained in the wall space with the contracted normal. -/
+/-- If {lean}`ρ n` lies outside {lean}`f.ker ⊓ g.ker`, any wall space with normal annihilating the
+common kernel is contained in the wall space with the contracted normal. -/
 theorem wall_le_wall_bracketCharacter_of_inf_ker_le (f g m : Λ →+ ℤ) {n : Γ}
     (hn : ρ n ∉ f.ker ⊓ g.ker) (hm : f.ker ⊓ g.ker ≤ m.ker) :
     H.wall n m ≤ H.wall n (bracketCharacter ρ n n f g) := by
@@ -120,8 +128,8 @@ theorem wall_le_wall_bracketCharacter_of_inf_ker_le (f g m : Λ →+ ℤ) {n : �
     exact f.ker_zsmul_sub_zsmul_le_of_inf_ker_le g m (ρ n) hn hm hmn
   · simp [hmn]
 
-/-- If `ρ n` lies outside `f.ker ⊓ g.ker`, the sum of the wall spaces
-with normals vanishing on the common kernel `f.ker ⊓ g.ker`
+/-- If {lean}`ρ n` lies outside {lean}`f.ker ⊓ g.ker`, the sum of the wall spaces
+with normals vanishing on the common kernel {lean}`f.ker ⊓ g.ker`
 is the wall space with the contracted normal. -/
 theorem iSup_wall_eq_wall_bracketCharacter_of_notMem_inf_ker (f g : Λ →+ ℤ) {n : Γ}
     (hn : ρ n ∉ f.ker ⊓ g.ker) :
@@ -151,7 +159,7 @@ theorem normal_apply_eq_zero {n : Γ} {m : Λ →+ ℤ} {x : L}
   exact hx0 hx
 
 /-- Wall elements commute if each normal annihilates the geometric degree of the other element,
-`m(ρ(n')) = 0` and `m'(ρ(n)) = 0`: their bracket normal vanishes. The normals need not be
+$`m(\rho(n')) = 0` and $`m'(\rho(n)) = 0`: their bracket normal vanishes. The normals need not be
 proportional. -/
 theorem lie_eq_zero_of_apply_eq_zero {n n' : Γ} {m m' : Λ →+ ℤ} {x y : L}
     (hx : x ∈ H.wall n m) (hy : y ∈ H.wall n' m')
@@ -198,9 +206,9 @@ section Tangent
 
 variable {Λ' : Type*} [AddCommMonoid Λ']
 
-/-- Relabel the tangent directions of a directed wall space along an additive homomorphism,
-leaving the degrees and the Lie algebra untouched. The geometric direction becomes
-`T ∘ ρ` and the wall space with normal `m` is that of the original with normal `m ∘ T`. -/
+/-- Relabel the tangent directions of a directed wall space along an additive homomorphism, leaving
+the degrees and the Lie algebra untouched. The geometric direction becomes $`T \circ \rho` and the
+wall space with normal $`m` is that of the original with normal $`m \circ T`. -/
 def mapTangent (T : Λ →+ Λ') :
     DirectedWallSpaces (T.comp ρ) ℒ where
   wall n m := H.wall n (m.comp T)
@@ -219,7 +227,7 @@ def mapTangent (T : Λ →+ Λ') :
 theorem mapTangent_wall (T : Λ →+ Λ') (n : Γ) (m : Λ' →+ ℤ) :
     (H.mapTangent T).wall n m = H.wall n (m.comp T) := (rfl)
 
-/-- Transporting a normal along `T` and pulling it back along `T⁻¹` returns the original
+/-- Transporting a normal along {lean}`T` and pulling it back along $`T^{-1}` returns the original
 wall space. -/
 theorem mapTangent_wall_comp_symm (T : Λ ≃+ Λ') (n : Γ)
     (m : Λ →+ ℤ) :

@@ -7,27 +7,32 @@ module
 
 public import TauCeti.Geometry.Manifold.VectorField.Regularity
 import TauCeti.Geometry.Manifold.MFDeriv.IsInvertible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivatives along a family of vector fields
 
-For a family of vector fields `V : ι → Π x, TangentSpace I x` on a manifold `M` and a function
-`f : M → F` into a normed space, the *frame derivative* `L_j f x = df_x (V j x)` is the derivative
-of `f` along `V j`. Iterating along a word `w = [j₁, …, jₙ]` in `ι` gives
-`L_w f = L_{j₁} ⋯ L_{jₙ} f`. When `f` and the `V j` are smooth, so are all the `L_w f`.
+For a family of vector fields $`V : \iota \to \prod_x \operatorname{TangentSpace}(I, x)` on a
+manifold $`M` and a function $`f : M \to F` into a normed space, the _frame derivative_
+$`L_j f(x) = df_x(V(j, x))` is the derivative of $`f` along $`V(j)`. Iterating along a word
+$`w = [j_1, \ldots, j_n]` in $`\iota` gives $`L_w f = L_{j_1} \cdots L_{j_n} f`. When $`f` and the
+$`V(j)` are smooth, so are all the $`L_w f`.
 
 ## Main definitions
 
-* `TauCeti.frameDeriv V j f`: the derivative `x ↦ df_x (V j x)` of `f` along the vector field
-  `V j`.
-* `TauCeti.frameDerivWord V w f`: the iterated derivative along a word `w`.
+* {forward}`TauCeti.frameDeriv` applied to $`V`, $`j` and $`f`: the derivative
+  $`x \mapsto df_x(V(j, x))` of $`f` along the vector field $`V(j)`.
+* {forward}`TauCeti.frameDerivWord` applied to $`V`, $`w` and $`f`: the iterated derivative along a
+  word $`w`.
 
 ## Main results
 
-* `ContMDiff.frameDeriv`, `ContMDiff.frameDerivWord`, `ContMDiffOn.frameDeriv`,
-  `ContMDiffOn.frameDerivWord`: frame derivatives of smooth functions along smooth vector fields
-  are smooth, globally or on an open set.
-* `TauCeti.fderiv_comp_extChartAt_symm_mpullback_eq_frameDeriv`: read in a chart, the frame
+* {forward}`ContMDiff.frameDeriv`, {forward}`ContMDiff.frameDerivWord`,
+  {forward}`ContMDiffOn.frameDeriv`, {forward}`ContMDiffOn.frameDerivWord`: frame derivatives of
+  smooth functions along smooth vector fields are smooth, globally or on an open set.
+* {forward}`TauCeti.fderiv_comp_extChartAt_symm_mpullback_eq_frameDeriv`: read in a chart, the frame
   derivative is the derivative along the inverse-chart pullback of the vector field.
 -/
 
@@ -47,7 +52,8 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {ι : Type*}
 
 variable (I) in
-/-- The derivative `x ↦ df_x (V j x)` of a function `f : M → F` along the vector field `V j`. -/
+/-- The derivative $`x \mapsto df_x(V(j, x))` of a function $`f : M \to F` along the vector field
+{lean}`V j`. -/
 def frameDeriv (V : ι → Π x : M, TangentSpace I x) (j : ι) (f : M → F) : M → F :=
   fun x ↦ mvfderiv I f x (V j x)
 
@@ -56,8 +62,8 @@ theorem frameDeriv_apply (V : ι → Π x : M, TangentSpace I x) (j : ι) (f : M
   (rfl)
 
 variable (I) in
-/-- The iterated derivative `L_w f = L_{j₁} (⋯ (L_{jₙ} f))` along a word `w = [j₁, …, jₙ]`;
-the empty word gives `f`. -/
+/-- The iterated derivative $`L_w f = L_{j_1} (\cdots (L_{j_n} f))` along a word
+$`w = [j_1, \ldots, j_n]`; the empty word gives $`f`. -/
 def frameDerivWord (V : ι → Π x : M, TangentSpace I x) : List ι → (M → F) → M → F
   | [] => fun f ↦ f
   | j :: w => fun f ↦ frameDeriv I V j (frameDerivWord V w f)
@@ -119,8 +125,8 @@ theorem _root_.ContMDiffOn.frameDerivWord {V : ι → Π x : M, TangentSpace I x
   | nil => exact hf
   | cons j w ih => exact ih.frameDeriv hs hV j
 
-/-- Differentiating along a word of length `k` preserves `C^n` regularity on an open set
-when the function and the vector fields are `C^(n + k)` there. -/
+/-- Differentiating along a word of length $`k` preserves $`C^n` regularity on an open set
+when the function and the vector fields are $`C^{n + k}` there. -/
 theorem _root_.ContMDiffOn.frameDerivWord_finite
     {W : ι → Π z : M, TangentSpace I z} {S : Set M} (hS : IsOpen S)
     (w : List ι) (n : ℕ)
@@ -140,9 +146,9 @@ theorem _root_.ContMDiffOn.frameDerivWord_finite
       (hin.contMDiffOn_mvfderiv_apply hS hfield (by simp)).congr
         (fun z _ ↦ frameDeriv_apply W j (frameDerivWord I W w f) z)
 
-/-- **Frame derivatives in a chart.** On a boundaryless manifold, in the chart `ψ = extChartAt I x`
-the derivative of `f ∘ ψ⁻¹` at `y` along the inverse-chart pullback of `V j` is the frame
-derivative `L_j f (ψ⁻¹ y)`. -/
+/-- *Frame derivatives in a chart.* On a boundaryless manifold, in the chart
+$`\psi = \operatorname{extChartAt}(I, x)` the derivative of $`f \circ \psi^{-1}` at {lean}`y` along
+the inverse-chart pullback of {lean}`V j` is the frame derivative $`L_j f(\psi^{-1}(y))`. -/
 theorem fderiv_comp_extChartAt_symm_mpullback_eq_frameDeriv [I.Boundaryless]
     (V : ι → Π x : M, TangentSpace I x) (j : ι) {f : M → F} {x : M} {y : E}
     (hy : y ∈ (extChartAt I x).target)

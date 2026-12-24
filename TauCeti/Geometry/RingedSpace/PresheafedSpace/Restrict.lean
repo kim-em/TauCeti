@@ -10,32 +10,38 @@ public import TauCeti.Geometry.RingedSpace.PresheafedSpace.Basic
 public import TauCeti.Topology.Category.TopCat.Opens
 
 import TauCeti.CategoryTheory.Thin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inclusions between restrictions of a presheafed space to nested opens
 
-For opens `V ≤ W` of a presheafed space `X`, the restriction of `X` to `V` includes into its
-restriction to `W`, compatibly with the inclusions into `X`. This is the presheafed-space analogue
-of Mathlib's `AlgebraicGeometry.Scheme.homOfLE`.
+For opens $`V \le W` of a presheafed space $`X`, the restriction of $`X` to $`V` includes into its
+restriction to $`W`, compatibly with the inclusions into $`X`. This is the presheafed-space analogue
+of Mathlib's
+{name (scope := "Mathlib.AlgebraicGeometry.Restrict")}`AlgebraicGeometry.Scheme.homOfLE`.
 
 ## Main definitions
 
-* `AlgebraicGeometry.PresheafedSpace.restrictHomOfLE`: the inclusion `X|_V ⟶ X|_W` for `V ≤ W`.
-* `AlgebraicGeometry.PresheafedSpace.pullbackRestrictIso`:
-  `pullback (X.ofRestrict U) (X.ofRestrict V) ≅ X|_{U ⊓ V}`.
-* `AlgebraicGeometry.PresheafedSpace.restrictTopSectionsIso`: `Γ(X, U) ≅ Γ(X|_U, ⊤)`.
+* {forward}`AlgebraicGeometry.PresheafedSpace.restrictHomOfLE`: the inclusion
+  $`X|_V \longrightarrow X|_W` for $`V \le W`.
+* {forward}`AlgebraicGeometry.PresheafedSpace.pullbackRestrictIso`:
+  $`\operatorname{pullback}(\operatorname{ofRestrict}_U, \operatorname{ofRestrict}_V) \cong X|_{U \sqcap V}`.
+* {forward}`AlgebraicGeometry.PresheafedSpace.restrictTopSectionsIso`:
+  $`\Gamma(X, U) \cong \Gamma(X|_U, \top)`.
 
 ## Main results
 
-* `AlgebraicGeometry.PresheafedSpace.restrictHomOfLE_ofRestrict`: composing with the inclusion
-  `X|_W ⟶ X` gives the inclusion `X|_V ⟶ X`.
-* `AlgebraicGeometry.PresheafedSpace.restrictHomOfLE_refl`,
-  `AlgebraicGeometry.PresheafedSpace.restrictHomOfLE_comp`: the inclusions are functorial.
-* `AlgebraicGeometry.PresheafedSpace.pullback_comp_iff_restrictHomOfLE`: pullback vs intersection
-  compatibility.
-* `AlgebraicGeometry.PresheafedSpace.ofRestrict_appLE`,
-  `AlgebraicGeometry.PresheafedSpace.comp_ofRestrict_appLE`,
-  `AlgebraicGeometry.PresheafedSpace.restrictTopSectionsIso_hom_c_app_top_of_fac`:
+* {forward}`AlgebraicGeometry.PresheafedSpace.restrictHomOfLE_ofRestrict`: composing with the
+  inclusion $`X|_W \longrightarrow X` gives the inclusion $`X|_V \longrightarrow X`.
+* {forward}`AlgebraicGeometry.PresheafedSpace.restrictHomOfLE_refl`,
+  {forward}`AlgebraicGeometry.PresheafedSpace.restrictHomOfLE_comp`: the inclusions are functorial.
+* {forward}`AlgebraicGeometry.PresheafedSpace.pullback_comp_iff_restrictHomOfLE`: pullback vs
+  intersection compatibility.
+* {forward}`AlgebraicGeometry.PresheafedSpace.ofRestrict_appLE`,
+  {forward}`AlgebraicGeometry.PresheafedSpace.comp_ofRestrict_appLE`,
+  {forward}`AlgebraicGeometry.PresheafedSpace.restrictTopSectionsIso_hom_c_app_top_of_fac`:
   section-restriction and factorization rules.
 -/
 
@@ -49,13 +55,15 @@ universe w v u
 
 variable {C : Type u} [Category.{v} C] (X : PresheafedSpace.{v, u, w} C)
 
-/-- Restriction maps of `X.restrict h` are restriction maps of `X` between the image opens. -/
+/-- Restriction maps of {lean}`X.restrict h` are restriction maps of {lean}`X` between the image
+opens. -/
 theorem restrict_presheaf_map {U : TopCat} {f : U ⟶ (X : TopCat)} (h : Topology.IsOpenEmbedding f)
     {V W : (Opens U)ᵒᵖ} (i : V ⟶ W) :
     (X.restrict h).presheaf.map i = X.presheaf.map (h.functor.map i.unop).op := (rfl)
 
-/-- For opens `V ≤ W` of `X`, the inclusion of the restriction of `X` to `V` into its restriction
-to `W`. Its components are restriction maps of the presheaf of `X`. -/
+/-- For opens $`V \le W` of {lean}`X`, the inclusion of the restriction of {lean}`X` to {lean}`V`
+into its restriction to {lean}`W`. Its components are restriction maps of the presheaf of {lean}`X`.
+-/
 @[expose, simps]
 def restrictHomOfLE {V W : Opens X} (h : V ≤ W) :
     X.restrict V.isOpenEmbedding ⟶ X.restrict W.isOpenEmbedding where
@@ -67,8 +75,8 @@ def restrictHomOfLE {V W : Opens X} (h : V ≤ W) :
           (Functor.map_comp_map_eq_map_comp_map X.presheaf _ _ _ _).trans <|
             congrArg (_ ≫ ·) (X.restrict_presheaf_map V.isOpenEmbedding _).symm }
 
-/-- The inclusion `X|_V ⟶ X|_W` followed by the inclusion `X|_W ⟶ X` is the inclusion
-`X|_V ⟶ X`. -/
+/-- The inclusion $`X|_V \longrightarrow X|_W` followed by the inclusion $`X|_W \longrightarrow X`
+is the inclusion $`X|_V \longrightarrow X`. -/
 @[reassoc (attr := simp)]
 theorem restrictHomOfLE_ofRestrict {V W : Opens X} (h : V ≤ W) :
     X.restrictHomOfLE h ≫ X.ofRestrict W.isOpenEmbedding = X.ofRestrict V.isOpenEmbedding := by
@@ -107,8 +115,8 @@ private theorem range_pullback_fst_subset (U V : Opens X) :
     congrArg (fun k ↦ k.base p) (pullback.condition : pullback.fst ιU ιV ≫ ιU =
       pullback.snd ιU ιV ≫ ιV) ▸ ((pullback.snd ιU ιV).base p).property⟩, rfl⟩
 
-/-- The pullback of two open inclusions `X|_U ⟶ X` and `X|_V ⟶ X` is canonically isomorphic to
-the restriction `X|_{U ⊓ V}`. -/
+/-- The pullback of two open inclusions $`X|_U \longrightarrow X` and $`X|_V \longrightarrow X` is
+canonically isomorphic to the restriction $`X|_{U \sqcap V}`. -/
 noncomputable def pullbackRestrictIso (U V : Opens X) :
     pullback (X.ofRestrict U.isOpenEmbedding) (X.ofRestrict V.isOpenEmbedding) ≅
       X.restrict (U ⊓ V).isOpenEmbedding where
@@ -125,32 +133,36 @@ noncomputable def pullbackRestrictIso (U V : Opens X) :
   inv_hom_id := (cancel_mono (X.ofRestrict (U ⊓ V).isOpenEmbedding)).mp <| by
     simp [IsOpenImmersion.lift_fac]
 
-/-- Composing `pullbackRestrictIso.hom` with the left inclusion gives `pullback.fst`. -/
+/-- Composing {lean}`(X.pullbackRestrictIso U V).hom` with the left inclusion gives
+{name}`pullback.fst`. -/
 @[reassoc (attr := simp)] theorem pullbackRestrictIso_hom_restrictHomOfLE_left (U V : Opens X) :
     (X.pullbackRestrictIso U V).hom ≫ X.restrictHomOfLE inf_le_left =
       pullback.fst (X.ofRestrict U.isOpenEmbedding) (X.ofRestrict V.isOpenEmbedding) :=
   (cancel_mono (X.ofRestrict U.isOpenEmbedding)).mp <| by
     simp [pullbackRestrictIso, IsOpenImmersion.lift_fac]
 
-/-- Composing `pullbackRestrictIso.hom` with the right inclusion gives `pullback.snd`. -/
+/-- Composing {lean}`(X.pullbackRestrictIso U V).hom` with the right inclusion gives
+{name}`pullback.snd`. -/
 @[reassoc (attr := simp)] theorem pullbackRestrictIso_hom_restrictHomOfLE_right (U V : Opens X) :
     (X.pullbackRestrictIso U V).hom ≫ X.restrictHomOfLE inf_le_right =
       pullback.snd (X.ofRestrict U.isOpenEmbedding) (X.ofRestrict V.isOpenEmbedding) :=
   (cancel_mono (X.ofRestrict V.isOpenEmbedding)).mp <| by
     simp [pullbackRestrictIso, IsOpenImmersion.lift_fac, pullback.condition]
 
-/-- Composing `pullbackRestrictIso.inv` with `pullback.fst` gives the left inclusion. -/
+/-- Composing {lean}`(X.pullbackRestrictIso U V).inv` with {name}`pullback.fst` gives the left
+inclusion. -/
 @[reassoc (attr := simp)] theorem pullbackRestrictIso_inv_fst (U V : Opens X) :
     (X.pullbackRestrictIso U V).inv ≫ pullback.fst (X.ofRestrict U.isOpenEmbedding)
         (X.ofRestrict V.isOpenEmbedding) = X.restrictHomOfLE inf_le_left := pullback.lift_fst _ _ _
 
-/-- Composing `pullbackRestrictIso.inv` with `pullback.snd` gives the right inclusion. -/
+/-- Composing {lean}`(X.pullbackRestrictIso U V).inv` with {name}`pullback.snd` gives the right
+inclusion. -/
 @[reassoc (attr := simp)] theorem pullbackRestrictIso_inv_snd (U V : Opens X) :
     (X.pullbackRestrictIso U V).inv ≫ pullback.snd (X.ofRestrict U.isOpenEmbedding)
         (X.ofRestrict V.isOpenEmbedding) = X.restrictHomOfLE inf_le_right := pullback.lift_snd _ _ _
 
-/-- Agreement on the pullback of two open restrictions `X|_U` and `X|_V` is equivalent to
-agreement on the intersection `X|_{U ⊓ V}`. -/
+/-- Agreement on the pullback of two open restrictions $`X|_U` and $`X|_V` is equivalent to
+agreement on the intersection $`X|_{U \sqcap V}`. -/
 theorem pullback_comp_iff_restrictHomOfLE {Y : PresheafedSpace.{v, u, w} C} {U V : Opens X}
     (f : X.restrict U.isOpenEmbedding ⟶ Y) (g : X.restrict V.isOpenEmbedding ⟶ Y) :
     pullback.fst (X.ofRestrict U.isOpenEmbedding) (X.ofRestrict V.isOpenEmbedding) ≫ f =
@@ -161,8 +173,8 @@ theorem pullback_comp_iff_restrictHomOfLE {Y : PresheafedSpace.{v, u, w} C} {U V
     Category.assoc, h], fun h ↦ by rw [← pullbackRestrictIso_hom_restrictHomOfLE_left,
     ← pullbackRestrictIso_hom_restrictHomOfLE_right, Category.assoc, Category.assoc, h]⟩
 
-/-- The canonical identification `Γ(X, U) ≅ Γ(X|_U, ⊤)` between sections over an open `U` and
-global sections of the restricted presheafed space `X|_U`. -/
+/-- The canonical identification $`\Gamma(X, U) \cong \Gamma(X|_U, \top)` between sections over an
+open {lean}`U` and global sections of the restricted presheafed space $`X|_U`. -/
 def restrictTopSectionsIso (U : Opens X) :
     X.presheaf.obj (op U) ≅ (X.restrict U.isOpenEmbedding).presheaf.obj (op ⊤) :=
   X.presheaf.mapIso (eqToIso (congrArg op U.isOpenEmbedding_obj_top.symm))
@@ -172,8 +184,9 @@ theorem restrictTopSectionsIso_hom (U : Opens X) : (X.restrictTopSectionsIso U).
 theorem restrictTopSectionsIso_inv (U : Opens X) : (X.restrictTopSectionsIso U).inv =
     X.presheaf.map (eqToHom (congrArg op U.isOpenEmbedding_obj_top)) := (rfl)
 
-/-- Restricting a section over `W` along `X|_V ⟶ X` (for `V ≤ W`) and then to `⊤` on `X|_V`
-is the presheaf restriction `Γ(X, W) ⟶ Γ(X, V)` followed by `restrictTopSectionsIso`. -/
+/-- Restricting a section over {lean}`W` along $`X|_V \longrightarrow X` (for $`V \le W`) and then
+to $`\top` on $`X|_V` is the presheaf restriction $`\Gamma(X, W) \longrightarrow \Gamma(X, V)`
+followed by {name}`restrictTopSectionsIso`. -/
 @[reassoc] theorem ofRestrict_appLE {V W : Opens X} (h : V ≤ W)
     (hle : (⊤ : Opens _) ≤ (Opens.map (X.ofRestrict V.isOpenEmbedding).base).obj W :=
       fun x _ ↦ h x.property) :
@@ -183,16 +196,17 @@ is the presheaf restriction `Γ(X, W) ⟶ Γ(X, V)` followed by `restrictTopSect
   exact (congrArg (_ ≫ ·) (X.restrict_presheaf_map V.isOpenEmbedding (homOfLE hle).op)).trans
     (Functor.map_comp_map_eq_map_comp_map X.presheaf _ _ _ _)
 
-/-- Restricting a section over `U` along `X|_U ⟶ X` and then to `⊤` on `X|_U` is
-`restrictTopSectionsIso`. -/
+/-- Restricting a section over {lean}`U` along $`X|_U \longrightarrow X` and then to $`\top` on
+$`X|_U` is {name}`restrictTopSectionsIso`. -/
 @[reassoc] theorem ofRestrict_appLE_self (U : Opens X)
     (hle : (⊤ : Opens _) ≤ (Opens.map (X.ofRestrict U.isOpenEmbedding).base).obj U :=
       fun x _ ↦ x.property) :
     (X.ofRestrict U.isOpenEmbedding).appLE U ⊤ hle = (X.restrictTopSectionsIso U).hom := by
   simpa using X.ofRestrict_appLE (le_refl U) hle
 
-/-- Restricting a global section along `X|_U ⟶ X` at `op ⊤` is the presheaf restriction
-`Γ(X, ⊤) ⟶ Γ(X, U)` followed by `restrictTopSectionsIso`. -/
+/-- Restricting a global section along $`X|_U \longrightarrow X` at $`op \top` is the presheaf
+restriction $`\Gamma(X, \top) \longrightarrow \Gamma(X, U)` followed by
+{name}`restrictTopSectionsIso`. -/
 @[reassoc] theorem ofRestrict_c_app_top (U : Opens X) :
     ((X.ofRestrict U.isOpenEmbedding).c.app (op ⊤) :
         X.presheaf.obj (op ⊤) ⟶ (X.restrict U.isOpenEmbedding).presheaf.obj (op ⊤)) =
@@ -201,8 +215,8 @@ is the presheaf restriction `Γ(X, W) ⟶ Γ(X, V)` followed by `restrictTopSect
   exact (Functor.map_comp_map_eq X.presheaf (homOfLE (le_top : U ≤ ⊤)).op
     (eqToHom (congrArg op U.isOpenEmbedding_obj_top.symm)) _).symm
 
-/-- Under `restrictTopSectionsIso`, the global-section map of `X|_V ⟶ X|_W` is the presheaf
-restriction `Γ(X, W) ⟶ Γ(X, V)`. -/
+/-- Under {name}`restrictTopSectionsIso`, the global-section map of $`X|_V \longrightarrow X|_W` is
+the presheaf restriction $`\Gamma(X, W) \longrightarrow \Gamma(X, V)`. -/
 @[reassoc]
 theorem restrictTopSectionsIso_hom_restrictHomOfLE_c_app_top {V W : Opens X} (h : V ≤ W) :
     (X.restrictTopSectionsIso W).hom ≫ (X.restrictHomOfLE h).c.app (op ⊤) =
@@ -210,9 +224,10 @@ theorem restrictTopSectionsIso_hom_restrictHomOfLE_c_app_top {V W : Opens X} (h 
   rw [restrictTopSectionsIso_hom, restrictHomOfLE_c_app]
   exact Functor.map_comp_map_eq_map_comp_map X.presheaf _ _ _ _
 
-/-- For `k : Z ⟶ X|_U` and opens `U ≤ W`, restricting a section over `W` along
-`k ≫ X.ofRestrict U` and then to `⊤` on `Z` factors as
-`Γ(X, W) ⟶ Γ(X, U) ≅ Γ(X|_U, ⊤) ⟶ Γ(Z, ⊤)`. -/
+/-- For $`k : Z \longrightarrow X|_U` and opens $`U \le W`, restricting a section over {lean}`W`
+along {lean}`k ≫ X.ofRestrict U.isOpenEmbedding` and then to $`\top` on {lean}`Z` factors as
+$`\Gamma(X, W) \longrightarrow \Gamma(X, U) \cong \Gamma(X|_U, \top) \longrightarrow \Gamma(Z, \top)`.
+-/
 @[reassoc] theorem comp_ofRestrict_appLE {X Z : PresheafedSpace.{v, u, w} C} {U W : Opens X}
     (hUW : U ≤ W) (k : Z ⟶ X.restrict U.isOpenEmbedding)
     (hleZ : (⊤ : Opens Z) ≤ (Opens.map (k ≫ X.ofRestrict U.isOpenEmbedding).base).obj W :=
@@ -233,8 +248,8 @@ theorem restrictTopSectionsIso_hom_restrictHomOfLE_c_app_top {V W : Opens X} (h 
       ((Hom.appLE_def _ _ _ _).symm.trans (X.ofRestrict_appLE hUW hleU))).trans
       (Category.assoc _ _ _)
 
-/-- Compatibility of `restrictTopSectionsIso` with factorizations `l ≫ Y|_V = h ≫ X|_U ≫ f`
-for opens `V ≤ W` and `U ≤ f⁻¹ W`. -/
+/-- Compatibility of {name}`restrictTopSectionsIso` with factorizations
+$`l \gg Y|_V = h \gg X|_U \gg f` for opens $`V \le W` and $`U \le f^{-1} W`. -/
 @[reassoc] theorem restrictTopSectionsIso_hom_c_app_top_of_fac_le
     {X Y Z : PresheafedSpace.{v, u, w} C} (f : X ⟶ Y) {V W : Opens Y} (hVW : V ≤ W)
     {U : Opens X} (hUW : U ≤ (Opens.map f.base).obj W)
@@ -255,7 +270,8 @@ for opens `V ≤ W` and `U ≤ f⁻¹ W`. -/
   -- which is definitionally equal to `⊤` (`Opens.map_top`).
   rfl
 
-/-- Compatibility of `restrictTopSectionsIso` with a restriction `fUV ≫ Y|_V = X|_U ≫ f`. -/
+/-- Compatibility of {name}`restrictTopSectionsIso` with a restriction
+$`\mathit{fUV} \gg Y|_V = X|_U \gg f`. -/
 @[reassoc] theorem restrictTopSectionsIso_hom_c_app_top_of_fac {X Y : PresheafedSpace.{v, u, w} C}
     (f : X ⟶ Y) {V : Opens Y} {U : Opens X} (hUV : U ≤ (Opens.map f.base).obj V)
     (fUV : X.restrict U.isOpenEmbedding ⟶ Y.restrict V.isOpenEmbedding)

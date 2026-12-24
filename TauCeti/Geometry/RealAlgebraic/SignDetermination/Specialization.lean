@@ -9,6 +9,8 @@ public import TauCeti.Geometry.RealAlgebraic.SignDetermination.Defs
 public import TauCeti.RingTheory.Polynomial.Reductum
 import TauCeti.Algebra.Polynomial.Eval.Sign
 
+set_option doc.verso true
+
 /-!
 # Normalizing Tarski queries under specialization
 
@@ -19,7 +21,7 @@ preserves its sign at the corresponding roots.
 This generalizes the fixed-field calculation for semialgebraic Thom encodings.
 The normalization follows C. Cohen and A. Mahboubi, *Formal proofs in real algebraic geometry:
 from ordered fields to quantifier elimination*, §5.2. For a prior Lean formalization see
-B. Braams, `lean-POLY` (ee86ee8), `POLY/Semialgebraic/UniformTarskiQuery.lean`.
+B. Braams, lean-POLY (ee86ee8), the file POLY/Semialgebraic/UniformTarskiQuery.lean.
 -/
 
 public section

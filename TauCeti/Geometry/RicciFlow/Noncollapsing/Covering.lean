@@ -12,6 +12,8 @@ import TauCeti.Geometry.Manifold.Riemannian.Covering.Distance
 import TauCeti.Geometry.Manifold.Riemannian.WithMetric.Covering
 import TauCeti.Geometry.Manifold.Riemannian.WithMetric.Curvature
 
+set_option doc.verso true
+
 /-!
 # Parabolic noncollapse under finite Riemannian quotients
 
@@ -23,7 +25,7 @@ divided by the covering degree, on the same time domain and scales.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Chapters 8 and 9.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Chapters 8 and 9.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/

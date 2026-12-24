@@ -6,23 +6,29 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.ScatteringDiagram.SkewLattice.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The category of skew lattice data
 
-`TauCeti.SkewLatticeDatumCat` bundles a finite free integral lattice together with a
-`TauCeti.SkewLatticeDatum` so that skew lattice data and their morphisms form a category,
-equipped with a faithful forgetful functor to `AddCommGrpCat`.
+{forward}`TauCeti.SkewLatticeDatumCat` bundles a finite free integral lattice together with a
+{name}`TauCeti.SkewLatticeDatum` so that skew lattice data and their morphisms form a category,
+equipped with a faithful forgetful functor to {name}`AddCommGrpCat`.
 
 ## Main definitions
 
-* `TauCeti.SkewLatticeDatumCat`: bundled skew lattice data, with object constructor
-  `SkewLatticeDatumCat.of`.
-* `TauCeti.SkewLatticeDatumCat.Hom.hom` and `TauCeti.SkewLatticeDatumCat.ofHom`: conversions
-  between categorical morphisms and `SkewLatticeDatum.Hom`.
-* `TauCeti.SkewLatticeDatumCat.isoOfEquiv` and `TauCeti.SkewLatticeDatumCat.equivOfIso`:
-  correspondence between categorical isomorphisms and `SkewLatticeDatum.Equiv`.
-* `TauCeti.SkewLatticeDatumCat.forgetLattice`: the faithful forgetful functor to `AddCommGrpCat`.
+* {forward}`TauCeti.SkewLatticeDatumCat`: bundled skew lattice data, with object constructor
+  {forward (full := TauCeti.SkewLatticeDatumCat.of)}`SkewLatticeDatumCat.of`.
+* {forward}`TauCeti.SkewLatticeDatumCat.Hom.hom` and {forward}`TauCeti.SkewLatticeDatumCat.ofHom`:
+  conversions between categorical morphisms and
+  {name (full := TauCeti.SkewLatticeDatum.Hom)}`SkewLatticeDatum.Hom`.
+* {forward}`TauCeti.SkewLatticeDatumCat.isoOfEquiv` and
+  {forward}`TauCeti.SkewLatticeDatumCat.equivOfIso`: correspondence between categorical isomorphisms
+  and {name (full := TauCeti.SkewLatticeDatum.Equiv)}`SkewLatticeDatum.Equiv`.
+* {forward}`TauCeti.SkewLatticeDatumCat.forgetLattice`: the faithful forgetful functor to
+  {name}`AddCommGrpCat`.
 -/
 
 public section
@@ -39,11 +45,11 @@ structure SkewLatticeDatumCat where
   carrier : Type u
   /-- The additive group structure on the lattice. -/
   [addCommGroup : AddCommGroup carrier]
-  /-- Finiteness of the lattice over `ℤ`. -/
+  /-- Finiteness of the lattice over $`\mathbb{Z}`. -/
   [moduleFinite : Module.Finite ℤ carrier]
-  /-- Freeness of the lattice over `ℤ`. -/
+  /-- Freeness of the lattice over $`\mathbb{Z}`. -/
   [moduleFree : Module.Free ℤ carrier]
-  /-- The skew lattice datum on `carrier`. -/
+  /-- The skew lattice datum on {name (full := TauCeti.SkewLatticeDatumCat.carrier)}`carrier`. -/
   datum : SkewLatticeDatum carrier
 
 attribute [instance] SkewLatticeDatumCat.addCommGroup SkewLatticeDatumCat.moduleFinite
@@ -53,13 +59,13 @@ namespace SkewLatticeDatumCat
 
 variable {N : Type u} [AddCommGroup N] [Module.Finite ℤ N] [Module.Free ℤ N]
 
-/-- Bundle a skew lattice datum as an object of `SkewLatticeDatumCat`. -/
+/-- Bundle a skew lattice datum as an object of {name}`SkewLatticeDatumCat`. -/
 abbrev of (d : SkewLatticeDatum N) : SkewLatticeDatumCat.{u} := ⟨N, d⟩
 
 /-- A morphism of bundled skew lattice data. -/
 @[ext]
 structure Hom (X Y : SkewLatticeDatumCat.{u}) where
-  /-- The underlying `SkewLatticeDatum.Hom`. Use `Hom.hom` to access it. -/
+  /-- The underlying {name}`SkewLatticeDatum.Hom`. Use {forward}`Hom.hom` to access it. -/
   hom' : X.datum.Hom Y.datum
 
 instance : Category SkewLatticeDatumCat.{u} where
@@ -69,10 +75,10 @@ instance : Category SkewLatticeDatumCat.{u} where
 
 variable {X Y Z : SkewLatticeDatumCat.{u}}
 
-/-- The `SkewLatticeDatum.Hom` underlying a categorical morphism. -/
+/-- The {name}`SkewLatticeDatum.Hom` underlying a categorical morphism. -/
 def Hom.hom (f : X ⟶ Y) : X.datum.Hom Y.datum := Hom.hom' f
 
-/-- Regard a `SkewLatticeDatum.Hom` as a categorical morphism. -/
+/-- Regard a {name}`SkewLatticeDatum.Hom` as a categorical morphism. -/
 def ofHom (f : X.datum.Hom Y.datum) : X ⟶ Y := ⟨f⟩
 
 /-- The underlying morphism of the identity is the identity. -/
@@ -128,7 +134,7 @@ theorem hom_inv_id_apply (e : X ≅ Y) (x : X.carrier) :
 theorem inv_hom_id_apply (e : X ≅ Y) (y : Y.carrier) :
     e.hom.hom (e.inv.hom y) = y := hom_inv_id_apply e.symm y
 
-/-- A categorical isomorphism induces a `SkewLatticeDatum.Equiv`. -/
+/-- A categorical isomorphism induces a {name}`SkewLatticeDatum.Equiv`. -/
 def equivOfIso (e : X ≅ Y) : X.datum.Equiv Y.datum where
   toLinearEquiv :=
     { e.hom.hom.toLinearMap with
@@ -162,7 +168,7 @@ def forgetLattice : SkewLatticeDatumCat.{u} ⥤ AddCommGrpCat.{u} where
   obj X := AddCommGrpCat.of X.carrier
   map f := AddCommGrpCat.ofHom f.hom.toLinearMap.toAddMonoidHom
 
-/-- The forgetful functor to `AddCommGrpCat` is faithful. -/
+/-- The forgetful functor to {name}`AddCommGrpCat` is faithful. -/
 instance : forgetLattice.Faithful where
   map_injective {X Y f g} h := by
     ext x

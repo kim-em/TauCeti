@@ -11,6 +11,8 @@ import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.Non
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.Nondegenerate.Family
 import TauCeti.Analysis.Calculus.FDeriv.ContinuousLinearMap
 
+set_option doc.verso true
+
 /-!
 # Metric-lowered curvature variation in Ricci flow
 
@@ -19,7 +21,7 @@ forcing, and the resulting variation of the metric-lowered Riemann tensor on fix
 
 ## References
 
-* P. Topping, *Lectures on the Ricci Flow*, CUP (2006), Section 2.5.
+* P. Topping, _Lectures on the Ricci Flow_, CUP (2006), Section 2.5.
 * [Poincaré Conjecture](https://github.com/frenzymath/PoincareConjecture).
 * [Lean evaluation submissions](https://github.com/frenzymath/lean-eval-submissions).
 -/
@@ -41,8 +43,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 
 omit [∀ s, CovariantDerivative.ContMDiffCovariantDerivative (cov s) ∞] in
-/-- The spatial derivative of the connection velocity for metric velocity `-2 Ric + a₀ g`,
-with spatially constant `a₀`, is the corresponding combination of second Ricci derivatives. -/
+/-- The spatial derivative of the connection velocity for metric velocity
+$`-2 \operatorname{Ric} + a_0 g`, with spatially constant {lean}`a₀`, is the corresponding
+combination of second Ricci derivatives. -/
 theorem inner_hom_deriv_difference_of_ricciFlow_add_metric
     [CovariantDerivative.ContMDiffCovariantDerivative (cov t) ∞]
     (a₀ : ℝ)
@@ -82,8 +85,9 @@ theorem inner_hom_deriv_difference_of_ricciFlow_add_metric
     hLC.torsion x a w u v] at hh
   exact hh
 
-/-- The variation of the metric-lowered curvature tensor on fixed tangent inputs for metric
-velocity `-2 Ric + a₀ g`. The constant metric forcing contributes only to the moving metric. -/
+/-- The variation of the metric-lowered curvature tensor on fixed tangent inputs for metric velocity
+$`-2 \operatorname{Ric} + a_0 g`. The constant metric forcing contributes only to the moving metric.
+-/
 theorem hasDerivAt_metric_apply_curvatureTensor_secondDerivatives_of_ricciFlow_add_metric
     (a₀ : ℝ)
     (hcov : ∀ᶠ s in 𝓝 t, (g.metric s).IsLeviCivitaConnection (cov s))

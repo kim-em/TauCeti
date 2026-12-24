@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.ScatteringDiagram.Path.Product
 import TauCeti.Combinatorics.Quiver.Path.Weight
 
+set_option doc.verso true
+
 /-!
 # Additive crossing sums
 
@@ -16,10 +18,13 @@ by summing the signed coefficient of each crossing. A full affine hyperplane
 contributes the drop in its positive half-space indicator, so a loop pairs to
 zero whenever the walls with nonzero coefficients are full hyperplanes.
 
-Adapted from `Mei/Geometry/Convex/Polyhedron/Path/Sum.lean` in
+Adapted from [Mei/Geometry/Convex/Polyhedron/Path/Sum.lean][Sum] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`b8e87a259d4a511370e5f8365cc9bc604614d979`
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2]
 (Apache 2.0, original copyright 2026 Mei contributors).
+
+[Sum]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Convex/Polyhedron/Path/Sum.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section

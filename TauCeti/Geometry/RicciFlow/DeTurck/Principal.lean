@@ -8,25 +8,33 @@ module
 public import Mathlib.Analysis.Calculus.ContDiff.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Jet.TwoJet
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinate principal part of the Ricci–DeTurck operator
 
-On metric two-jets, `deTurckVectorOfJet` contracts the difference between the current and
-background Christoffel symbols against the inverse current metric.
-`deTurckVectorDerivOfJet` gives its first derivative, `lieDerivativeOfJet` gives the coordinate Lie
-derivative `L_W g`, and `ricciDeTurckOfJet` gives `-2 Ric + L_W g`. When the current and background
-jets agree, the DeTurck vector and its derivative vanish.
+On metric two-jets, {forward (full := TauCeti.RicciDeTurck.deTurckVectorOfJet)}`deTurckVectorOfJet`
+contracts the difference between the current and background Christoffel symbols against the inverse
+current metric.
+{forward (full := TauCeti.RicciDeTurck.deTurckVectorDerivOfJet)}`deTurckVectorDerivOfJet` gives its
+first derivative, {forward (full := TauCeti.RicciDeTurck.lieDerivativeOfJet)}`lieDerivativeOfJet`
+gives the coordinate Lie derivative $`L_W g`, and
+{forward (full := TauCeti.RicciDeTurck.ricciDeTurckOfJet)}`ricciDeTurckOfJet` gives
+$`-2 \operatorname{Ric} + L_W g`. When the current and background jets agree, the DeTurck vector and
+its derivative vanish.
 
-For a symmetric current metric and both symmetries of the current second jet, the Ricci and
-gauge terms combine into the inverse-metric contraction of that jet. For arbitrary jets,
-the source is affine in the current second jet, as expressed by
-`ricciDeTurckOfJet_split`. The remainder retains the background two-jet and
-involves only the current metric and its first derivatives.
+For a symmetric current metric and both symmetries of the current second jet, the Ricci and gauge
+terms combine into the inverse-metric contraction of that jet. For arbitrary jets, the source is
+affine in the current second jet, as expressed by
+{forward (full := TauCeti.RicciDeTurck.ricciDeTurckOfJet_split)}`ricciDeTurckOfJet_split`. The
+remainder retains the background two-jet and involves only the current metric and its first
+derivatives.
 
 ## References
 
-* Peter Topping, *Lectures on the Ricci Flow*, §5.2.
+* Peter Topping, _Lectures on the Ricci Flow_, §5.2.
 * [LeanEval submissions](https://github.com/frenzymath/lean-eval-submissions).
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture).
 -/
@@ -116,7 +124,7 @@ theorem lieDerivativeOfJet_def (background q : MetricTwoJet ι) (i j : ι) :
     lieDerivativeOfJet q q i j = 0 := by
   simp [lieDerivativeOfJet_def]
 
-/-- The complete coordinate Ricci--DeTurck source `-2 Ric + L_W g`. -/
+/-- The complete coordinate Ricci--DeTurck source $`-2 \operatorname{Ric} + L_W g`. -/
 def ricciDeTurckOfJet (background q : MetricTwoJet ι)
     (i j : ι) : ℝ :=
   -2 * ricciOfJet q i j + lieDerivativeOfJet background q i j
@@ -133,7 +141,7 @@ theorem ricciDeTurckOfJet_def (background q : MetricTwoJet ι)
     ricciDeTurckOfJet q q i j = -2 * ricciOfJet q i j := by
   simp [ricciDeTurckOfJet_def]
 
-/-- The contribution of the current metric's second jet to `-2 Ric + L_W g`.
+/-- The contribution of the current metric's second jet to $`-2 \operatorname{Ric} + L_W g`.
 For a symmetric metric, both symmetries of its second derivatives give the scalar contraction. -/
 def _root_.Matrix.ricciDeTurckSecondJet (G : Matrix ι ι ℝ)
     (H : ι → ι → Matrix ι ι ℝ)
@@ -253,7 +261,7 @@ theorem ricciDeTurckOfJet_eq_principal_add
         ricciDeTurckOfJet background (eraseSecondJet q) i j := by
   rw [ricciDeTurckOfJet_split background q, q.value.ricciDeTurckSecondJet_eq hG q.second hHm hHd]
 
-/-- The coordinate source of a `C²` symmetric matrix field has scalar principal part. -/
+/-- The coordinate source of a $`C^2` symmetric matrix field has scalar principal part. -/
 theorem ricciDeTurckOfJet_coordinateMetricJet_eq_principal_add
     {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     (e : ι → V) (background : MetricTwoJet ι)

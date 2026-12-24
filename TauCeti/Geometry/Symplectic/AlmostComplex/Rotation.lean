@@ -10,30 +10,36 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 public import TauCeti.Geometry.Symplectic.AlmostComplex
 public import TauCeti.Geometry.Symplectic.AlmostComplex.Topology
 public import TauCeti.Analysis.ODE.DysonSeries
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rotations along the complex lines of an almost complex structure
 
-An almost complex structure `J` on a real vector space `V` makes each plane spanned by a nonzero
-vector `x` and `J x` a complex line, on which `cos θ • x + sin θ • J x` is the multiple of `x` by
-`e^{iθ}`. This file treats the rotations `t ↦ cos (θ t) x + sin (θ t) J x` as the flow of the
-linear vector field `θ J`:
+An almost complex structure $`J` on a real vector space $`V` makes each plane spanned by a nonzero
+vector $`x` and $`J x` a complex line, on which $`\cos \theta \cdot x + \sin \theta \cdot J x` is
+the multiple of $`x` by $`e^{i\theta}`. This file treats the rotations
+$`t \mapsto \cos(\theta t) x + \sin(\theta t) J x` as the flow of the linear vector field
+$`\theta J`:
 
-* the rotation solves the linear differential equation `γ' = θ J γ`
-  (`TauCeti.AlmostComplexStructure.hasDerivAt_cos_smul_add_sin_smul`), as do the rotation
-  operators `cos (θ t) + sin (θ t) J` themselves
-  (`TauCeti.AlmostComplexStructure.hasDerivAt_rotation_cos_sin`), so that they are the
-  propagator (`TauCeti.dysonSeriesLeft`) of the constant generator `θ J`
-  (`TauCeti.AlmostComplexStructure.dysonSeriesLeft_smul_eq_rotation`); the path of rotations is
-  smooth (`TauCeti.AlmostComplexStructure.contDiff_rotation_cos_sin`) with derivative bounded by
-  `|θ| ‖J‖ (1 + ‖J‖)` (`TauCeti.AlmostComplexStructure.norm_deriv_rotation_cos_sin_le`), and on a
+* the rotation solves the linear differential equation $`\gamma' = \theta J \gamma`
+  ({forward}`TauCeti.AlmostComplexStructure.hasDerivAt_cos_smul_add_sin_smul`), as do the rotation
+  operators $`\cos(\theta(t)) + \sin(\theta(t), J)` themselves
+  ({forward}`TauCeti.AlmostComplexStructure.hasDerivAt_rotation_cos_sin`), so that they are the
+  propagator ({name}`TauCeti.dysonSeriesLeft`) of the constant generator $`\theta J`
+  ({forward}`TauCeti.AlmostComplexStructure.dysonSeriesLeft_smul_eq_rotation`); the path of
+  rotations is smooth ({forward}`TauCeti.AlmostComplexStructure.contDiff_rotation_cos_sin`) with
+  derivative bounded by $`|\theta| \|J\| (1 + \|J\|)`
+  ({forward}`TauCeti.AlmostComplexStructure.norm_deriv_rotation_cos_sin_le`), and on a
   finite-dimensional space every solution is the rotation of its initial value
-  (`TauCeti.AlmostComplexStructure.eq_cos_smul_add_sin_smul_of_hasDerivAt`);
-* for `x ≠ 0`, the rotation has period `T` exactly when `θ T` is an integer multiple of `2π`
-  (`TauCeti.AlmostComplexStructure.periodic_cos_smul_add_sin_smul_iff`), since `x` and `J x` are
-  linearly independent (`TauCeti.AlmostComplexStructure.linearIndependent_pair`).
+  ({forward}`TauCeti.AlmostComplexStructure.eq_cos_smul_add_sin_smul_of_hasDerivAt`);
+* for $`x \ne 0`, the rotation has period $`T` exactly when $`\theta T` is an integer multiple of
+  $`2\pi` ({forward}`TauCeti.AlmostComplexStructure.periodic_cos_smul_add_sin_smul_iff`), since $`x`
+  and $`J x` are linearly independent
+  ({name}`TauCeti.AlmostComplexStructure.linearIndependent_pair`).
 
-These rotations are the Hamiltonian flows of the quadratic Hamiltonians `a ‖x‖²` on a symplectic
+These rotations are the Hamiltonian flows of the quadratic Hamiltonians $`a \|x\|^2` on a symplectic
 vector space with a compatible complex structure, and the Reeb flow of its unit sphere.
 -/
 
@@ -49,10 +55,11 @@ section Periodic
 
 variable [AddCommGroup V] [Module ℝ V] (J : AlmostComplexStructure V)
 
-/-- **Periods of a rotation.** For `x ≠ 0`, the rotation `t ↦ cos (θ t) x + sin (θ t) J x` along
-the complex line through `x` has period `T` exactly when `θ T` is an integer multiple of `2 π`:
-the vectors `x` and `J x` are linearly independent, so the rotation returns to `x` only when
-`cos (θ T) = 1`. -/
+/-- *Periods of a rotation.* For $`x \ne 0`, the rotation
+$`t \mapsto \cos(\theta t) x + \sin(\theta t) J x` along the complex line through {lean}`x` has
+period {lean}`T` exactly when $`\theta T` is an integer multiple of $`2 \pi`: the vectors {lean}`x`
+and {lean}`J x` are linearly independent, so the rotation returns to {lean}`x` only when
+$`\cos(\theta(T)) = 1`. -/
 theorem periodic_cos_smul_add_sin_smul_iff {x : V} (hx : x ≠ 0) (θ T : ℝ) :
     Periodic (fun t ↦ cos (θ * t) • x + sin (θ * t) • J x) T ↔
       ∃ k : ℤ, θ * T = k * (2 * π) := by
@@ -77,8 +84,9 @@ section Derivative
 
 variable [NormedAddCommGroup V] [NormedSpace ℝ V] (J : AlmostComplexStructure V)
 
-/-- **A rotation solves `γ' = θ J γ`.** The rotation `t ↦ cos (θ t) x + sin (θ t) J x` along the
-complex line through `x` is a solution of the linear differential equation `γ' = θ J γ`. -/
+/-- *A rotation solves $`\gamma' = \theta J \gamma`.* The rotation
+$`t \mapsto \cos(\theta t) x + \sin(\theta t) J x` along the complex line through {lean}`x` is a
+solution of the linear differential equation $`\gamma' = \theta J \gamma`. -/
 theorem hasDerivAt_cos_smul_add_sin_smul (θ : ℝ) (x : V) (t : ℝ) :
     HasDerivAt (fun t ↦ cos (θ * t) • x + sin (θ * t) • J x)
       (θ • J (cos (θ * t) • x + sin (θ * t) • J x)) t := by
@@ -88,9 +96,10 @@ theorem hasDerivAt_cos_smul_add_sin_smul (θ : ℝ) (x : V) (t : ℝ) :
   rw [J.apply_add, J.apply_smul, J.apply_smul, J.apply_apply]
   module
 
-/-- **The solutions of `γ' = θ J γ` are rotations.** On a finite-dimensional space, a curve
-solving the linear differential equation `γ' = θ J γ` is the rotation
-`t ↦ cos (θ t) γ(0) + sin (θ t) J γ(0)` of its initial value along the complex line through it. -/
+/-- *The solutions of $`\gamma' = \theta J \gamma` are rotations.* On a finite-dimensional space, a
+curve solving the linear differential equation $`\gamma' = \theta J \gamma` is the rotation
+$`t \mapsto \cos(\theta t) \gamma(0) + \sin(\theta t) J \gamma(0)` of its initial value along the
+complex line through it. -/
 theorem eq_cos_smul_add_sin_smul_of_hasDerivAt [FiniteDimensional ℝ V] {θ : ℝ} {γ : ℝ → V}
     (hγ : ∀ t, HasDerivAt γ (θ • J (γ t)) t) (t : ℝ) :
     γ t = cos (θ * t) • γ 0 + sin (θ * t) • J (γ 0) := by
@@ -103,9 +112,10 @@ theorem eq_cos_smul_add_sin_smul_of_hasDerivAt [FiniteDimensional ℝ V] {θ : �
     (by simp)
   exact congrFun h t
 
-/-- **The rotation operators solve `Γ' = θ J Γ`.** On a finite-dimensional space, the path of
-rotations `t ↦ cos (θ t) + sin (θ t) J` (`TauCeti.AlmostComplexStructure.rotation`) of `V` solves
-the linear differential equation `Γ' = θ J Γ` in the bounded operators. -/
+/-- *The rotation operators solve $`\Gamma' = \theta J \Gamma`.* On a finite-dimensional space, the
+path of rotations $`t \mapsto \cos(\theta t) + \sin(\theta t) J`
+({name}`TauCeti.AlmostComplexStructure.rotation`) of {lean}`V` solves the linear differential
+equation $`\Gamma' = \theta J \Gamma` in the bounded operators. -/
 theorem hasDerivAt_rotation_cos_sin [FiniteDimensional ℝ V] (θ t : ℝ) :
     HasDerivAt (fun t ↦ J.rotation (cos (θ * t), sin (θ * t)))
       (θ • (LinearMap.toContinuousLinearMap J.toLinearMap).comp
@@ -119,15 +129,15 @@ theorem hasDerivAt_rotation_cos_sin [FiniteDimensional ℝ V] (θ t : ℝ) :
   simp [J.apply_add, J.apply_smul, J.apply_apply]
   module
 
-/-- The path of rotations `t ↦ cos (θ t) + sin (θ t) J` is smooth. -/
+/-- The path of rotations $`t \mapsto \cos(\theta t) + \sin(\theta t) J` is smooth. -/
 theorem contDiff_rotation_cos_sin [FiniteDimensional ℝ V] (θ : ℝ) {n : WithTop ℕ∞} :
     ContDiff ℝ n fun t ↦ J.rotation (cos (θ * t), sin (θ * t)) := by
   simp only [rotation_def]
   exact ((contDiff_cos.comp (contDiff_const.mul contDiff_id)).smul contDiff_const).add
     ((contDiff_sin.comp (contDiff_const.mul contDiff_id)).smul contDiff_const)
 
-/-- The derivative `θ J (cos (θ t) + sin (θ t) J)` of the path of rotations is bounded by
-`|θ| ‖J‖ (1 + ‖J‖)`. -/
+/-- The derivative $`\theta J (\cos(\theta t) + \sin(\theta t) J)` of the path of rotations is
+bounded by $`|\theta| \|J\| (1 + \|J\|)`. -/
 theorem norm_deriv_rotation_cos_sin_le [FiniteDimensional ℝ V] (θ t : ℝ) :
     ‖deriv (fun t ↦ J.rotation (cos (θ * t), sin (θ * t))) t‖ ≤
       |θ| * (‖LinearMap.toContinuousLinearMap J.toLinearMap‖ *
@@ -137,9 +147,9 @@ theorem norm_deriv_rotation_cos_sin_le [FiniteDimensional ℝ V] (θ t : ℝ) :
   exact (ContinuousLinearMap.opNorm_comp_le _ _).trans
     (mul_le_mul_of_nonneg_left (J.norm_rotation_le (cos_sq_add_sin_sq _)) (norm_nonneg _))
 
-/-- **The propagator of `Γ' = θ J Γ` is the path of rotations.** On a finite-dimensional space,
-the Dyson series (`TauCeti.dysonSeriesLeft`) of the constant generator `θ J` is the path of
-rotations `t ↦ cos (θ t) + sin (θ t) J`. -/
+/-- *The propagator of $`\Gamma' = \theta J \Gamma` is the path of rotations.* On a
+finite-dimensional space, the Dyson series ({name}`TauCeti.dysonSeriesLeft`) of the constant
+generator $`\theta J` is the path of rotations $`t \mapsto \cos(\theta t) + \sin(\theta t) J`. -/
 theorem dysonSeriesLeft_smul_eq_rotation [FiniteDimensional ℝ V] (θ t : ℝ) :
     dysonSeriesLeft (fun _ ↦ θ • LinearMap.toContinuousLinearMap J.toLinearMap) t =
       J.rotation (cos (θ * t), sin (θ * t)) := by

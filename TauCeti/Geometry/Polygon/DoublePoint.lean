@@ -10,87 +10,96 @@ public import TauCeti.Geometry.Polygon.Simple
 public import TauCeti.Combinatorics.Enumerative.PerfectMatching
 import TauCeti.Analysis.Convex.Segment
 import TauCeti.LinearAlgebra.AffineSpace.AffineMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Double points of regular projections of polygons
 
-The crossings of a knot diagram obtained by projecting a polygonal knot `k ⊆ ℝ³` to a plane sit
-over the *double points* of the projection: the points of `k` that have the same image as another
-point of `k`. This file defines them, `Polygon.doublePoints R poly π`, for a polygon
-`poly : Polygon P n` and an arbitrary map `π` out of its ambient affine space, and proves two
-basic facts about them for a regular projection (`Polygon.IsRegularProjection`).
+The crossings of a knot diagram obtained by projecting a polygonal knot $`k \subseteq \mathbb{R}^3`
+to a plane sit over the _double points_ of the projection: the points of $`k` that have the same
+image as another point of $`k`. This file defines them,
+{forward}`Polygon.doublePoints` $`R` $`\mathit{poly}` $`\pi`, for a polygon $`\mathit{poly}`, a
+{name}`Polygon` in $`P` with $`n` vertices and an arbitrary map $`\pi` out of its ambient affine
+space, and proves two basic facts about them for a regular projection
+({name}`Polygon.IsRegularProjection`).
 
-First, the double points come in pairs. Every double point `x` has a *partner*
-`Polygon.doublePointPartner R poly π x`, another point of the polygon with the same image. For a
-regular projection the partner is unique (`Polygon.IsRegularProjection.eq_doublePointPartner`),
-so the partner map is an involution (`Polygon.IsRegularProjection.involutive_doublePointPartner`)
-whose non-fixed points on the polygon are exactly the double points; no vertex is a double
-point. The natural cardinality of the double points is even: it is zero when the set is infinite,
-and the perfect matching gives an even cardinality when it is finite.
+First, the double points come in pairs. Every double point $`x` has a _partner_
+{forward}`Polygon.doublePointPartner` $`R` $`\mathit{poly}` $`\pi` $`x`, another point of the
+polygon with the same image. For a regular projection the partner is unique
+({forward}`Polygon.IsRegularProjection.eq_doublePointPartner`), so the partner map is an involution
+({forward}`Polygon.IsRegularProjection.involutive_doublePointPartner`) whose non-fixed points on the
+polygon are exactly the double points; no vertex is a double point. The natural cardinality of the
+double points is even: it is zero when the set is infinite, and the perfect matching gives an even
+cardinality when it is finite.
 
-Second, for an affine regular projection over a linearly ordered field, there are only finitely
-many double points (`Polygon.IsRegularProjection.finite_doublePoints`). Each double point has a
+Second, for an affine regular projection over a linearly ordered field, there are only finitely many
+double points ({forward}`Polygon.IsRegularProjection.finite_doublePoints`). Each double point has a
 distinct partner, and for any two edges there is at most one pair of distinct points with the same
 image. If their projected edges overlap along a nontrivial segment, regularity forces the overlap
-endpoints to be common points of the edges, so the matching points throughout the overlap
-coincide. The projection along a direction,
-`TauCeti.projAlong`, is affine, so these results apply to it.
+endpoints to be common points of the edges, so the matching points throughout the overlap coincide.
+The projection along a direction, {name}`TauCeti.projAlong`, is affine, so these results apply to
+it.
 
-Third, for a simple real polygon and the projection along a direction `d`, the crossings are
-transverse: at a double point and its partner, the directions of the two edges through them and
-`d` are linearly independent
-(`Polygon.IsRegularProjection.linearIndependent_of_projAlong_eq`). This is what makes the sign of
-a crossing of the knot diagram well defined.
+Third, for a simple real polygon and the projection along a direction $`d`, the crossings are
+transverse: at a double point and its partner, the directions of the two edges through them and $`d`
+are linearly independent ({forward}`Polygon.IsRegularProjection.linearIndependent_of_projAlong_eq`).
+This is what makes the sign of a crossing of the knot diagram well defined.
 
-Inserting a vertex `c` after vertex `i` replaces edge `i` by two segments through `c`. If
-edge `i` carries no double point before and the two new segments carry none after, the double
-points are the same for both polygons (`Polygon.doublePoints_insertVertex_of_disjoint`). This is the
+Inserting a vertex $`c` after vertex $`i` replaces edge $`i` by two segments through $`c`. If edge
+$`i` carries no double point before and the two new segments carry none after, the double points are
+the same for both polygons ({forward}`Polygon.doublePoints_insertVertex_of_disjoint`). This is the
 situation of a Δ-move whose triangle has no crossing of the diagram on its sides.
 
-Finally, an injective affine map `f` carries the double points of `poly` for `π ∘ f` onto the
-double points of `poly.map f` for `π` (`Polygon.doublePoints_map`); in particular the double
-points of the projection of `poly.map f` along `f.linear d` are the images of those of the
-projection of `poly` along `d` (`Polygon.doublePoints_map_projAlong`).
+Finally, an injective affine map $`f` carries the double points of $`\mathit{poly}` for
+$`\pi \circ f` onto the double points of {name}`Polygon.map` $`f` applied to $`\mathit{poly}` for
+$`\pi` ({forward}`Polygon.doublePoints_map`); in particular the double points of the projection of
+{name}`Polygon.map` $`f` applied to $`\mathit{poly}` along {name}`AffineMap.linear` of $`f` applied
+to $`d` are the images of those of the projection of $`\mathit{poly}` along $`d`
+({forward}`Polygon.doublePoints_map_projAlong`).
 
 ## Main definitions
 
-* `Polygon.doublePoints R poly π`: the points of the polygon with the same image under `π` as
-  another point of the polygon.
-* `Polygon.doublePointPartner R poly π`: the map sending a double point to another point of the
-  polygon with the same image, and fixing every other point.
-* `Polygon.doublePointPartnerOnDoublePoints R poly π`: the partner map on the subtype of double
-  points.
-* `Polygon.IsRegularProjection.perfectMatchingDoublePoints`: the partner map as a perfect matching.
+* {forward}`Polygon.doublePoints` $`R` $`\mathit{poly}` $`\pi`: the points of the polygon with the
+  same image under $`\pi` as another point of the polygon.
+* {forward}`Polygon.doublePointPartner` $`R` $`\mathit{poly}` $`\pi`: the map sending a double
+  point to another point of the polygon with the same image, and fixing every other point.
+* {forward}`Polygon.doublePointPartnerOnDoublePoints` $`R` $`\mathit{poly}` $`\pi`: the partner
+  map on the subtype of double points.
+* {forward}`Polygon.IsRegularProjection.perfectMatchingDoublePoints`: the partner map as a perfect
+  matching.
 
 ## Main results
 
-* `Polygon.doublePoints_insertVertex_of_disjoint`: inserting a vertex away from the double points
-  does not change them.
-* `Polygon.IsRegularProjection.eq_doublePointPartner`: for a regular projection, the partner is
-  the only other point of the polygon with the same image.
-* `Polygon.IsRegularProjection.involutive_doublePointPartner`: for a regular projection, the
-  partner map is an involution.
-* `Polygon.IsRegularProjection.apply_notMem_doublePoints`: no vertex is a double point.
-* `Polygon.doublePoints_map`, `Polygon.doublePoints_map_projAlong`: the double points of the image
-  of a polygon under an injective affine map.
-* `Polygon.IsRegularProjection.subsingleton_setOf_mem_edgeSet`: two distinct edges of a simple
-  polygon contain at most one pair of points with the same image under an affine regular
+* {forward}`Polygon.doublePoints_insertVertex_of_disjoint`: inserting a vertex away from the double
+  points does not change them.
+* {forward}`Polygon.IsRegularProjection.eq_doublePointPartner`: for a regular projection, the
+  partner is the only other point of the polygon with the same image.
+* {forward}`Polygon.IsRegularProjection.involutive_doublePointPartner`: for a regular projection,
+  the partner map is an involution.
+* {forward}`Polygon.IsRegularProjection.apply_notMem_doublePoints`: no vertex is a double point.
+* {forward}`Polygon.doublePoints_map`, {forward}`Polygon.doublePoints_map_projAlong`: the double
+  points of the image of a polygon under an injective affine map.
+* {forward}`Polygon.IsRegularProjection.subsingleton_setOf_mem_edgeSet`: two distinct edges of a
+  simple polygon contain at most one pair of points with the same image under an affine regular
   projection.
-* `Polygon.IsRegularProjection.finite_doublePoints`: an affine regular projection has finitely
-  many double points.
-* `Polygon.IsRegularProjection.perfectMatchingDoublePoints_val_apply`: the matching sends each
-  double point to its partner.
-* `Polygon.doublePointPartnerOnDoublePoints_val`: the restricted partner agrees with the ambient
-  partner after coercion.
-* `Polygon.IsRegularProjection.even_ncard_doublePoints`: the `ncard` of the double points is even.
-* `Polygon.IsRegularProjection.linearIndependent_of_projAlong_eq`: the crossings of a regular
-  projection along a direction are transverse.
+* {forward}`Polygon.IsRegularProjection.finite_doublePoints`: an affine regular projection has
+  finitely many double points.
+* {forward}`Polygon.IsRegularProjection.perfectMatchingDoublePoints_val_apply`: the matching sends
+  each double point to its partner.
+* {forward}`Polygon.doublePointPartnerOnDoublePoints_val`: the restricted partner agrees with the
+  ambient partner after coercion.
+* {forward}`Polygon.IsRegularProjection.even_ncard_doublePoints`: the
+  {name (full := Set.ncard)}`ncard` of the double points is even.
+* {forward}`Polygon.IsRegularProjection.linearIndependent_of_projAlong_eq`: the crossings of a
+  regular projection along a direction are transverse.
 
 ## References
 
-* R. H. Crowell, R. H. Fox, *Introduction to Knot Theory*, Springer GTM 57 (1977), Chapter I,
+* R. H. Crowell, R. H. Fox, _Introduction to Knot Theory_, Springer GTM 57 (1977), Chapter I,
   for regular projections and their double points.
-* G. Burde, H. Zieschang, *Knots*, 2nd ed., De Gruyter Studies in Mathematics 5 (2003),
+* G. Burde, H. Zieschang, _Knots_, 2nd ed., De Gruyter Studies in Mathematics 5 (2003),
   Chapter 1, for regular projections of polygonal knots.
 -/
 
@@ -108,9 +117,9 @@ variable [Ring R] [PartialOrder R] [AddCommGroup V] [Module R V] [AddTorsor V P]
   {poly : Polygon P n} {π : P → Q} {x y : P}
 
 variable (R) in
-/-- The **double points** of the polygon `poly` under a map `π`: the points of the polygon that
-have the same image under `π` as another point of the polygon. For a regular projection of a
-polygonal knot to a plane, these are the points of the knot lying over the crossings of the
+/-- The *double points* of the polygon {lean}`poly` under a map {lean}`π`: the points of the polygon
+that have the same image under {lean}`π` as another point of the polygon. For a regular projection
+of a polygonal knot to a plane, these are the points of the knot lying over the crossings of the
 diagram. -/
 def doublePoints (poly : Polygon P n) (π : P → Q) : Set P :=
   {x | x ∈ poly.boundary R ∧ ∃ y ∈ poly.boundary R, y ≠ x ∧ π y = π x}
@@ -129,8 +138,9 @@ theorem doublePoints_eq_of_boundary_eq {m : ℕ} {poly' : Polygon P m}
   ext x
   simp only [mem_doublePoints, hb]
 
-/-- If an injective map `g` carries the boundary of `poly` onto that of `poly'`, it carries the
-double points of `poly` under `π ∘ g` onto the double points of `poly'` under `π`. -/
+/-- If an injective map {lean}`g` carries the boundary of {lean}`poly` onto that of {lean}`poly'`,
+it carries the double points of {lean}`poly` under $`\pi \circ g` onto the double points of
+{lean}`poly'` under {lean}`π`. -/
 theorem doublePoints_eq_image_of_boundary_eq_image {V' P' : Type*} [AddCommGroup V'] [Module R V']
     [AddTorsor V' P'] {m : ℕ} {poly' : Polygon P' m} {g : P → P'} (hg : Injective g)
     (hb : poly'.boundary R = g '' poly.boundary R) (π : P' → Q) :
@@ -156,11 +166,11 @@ theorem doublePoints_congr {Q' : Type*} {π' : P → Q'}
 theorem doublePoints_subset_boundary : poly.doublePoints R π ⊆ poly.boundary R :=
   fun _ hx ↦ hx.1
 
-/-- **Inserting a vertex away from the double points.** Inserting a vertex `c` after vertex `i`
-replaces edge `i` by the segments from vertex `i` to `c` and from `c` to the next vertex. If edge
-`i` carries no double point of `π` before, and the two new segments carry none after, then the
-double points of `π` are the same for both polygons: they all lie on the edges the two polygons
-share. -/
+/-- *Inserting a vertex away from the double points.* Inserting a vertex {lean}`c` after vertex
+{lean}`i` replaces edge {lean}`i` by the segments from vertex {lean}`i` to {lean}`c` and from
+{lean}`c` to the next vertex. If edge {lean}`i` carries no double point of {lean}`π` before, and the
+two new segments carry none after, then the double points of {lean}`π` are the same for both
+polygons: they all lie on the edges the two polygons share. -/
 theorem doublePoints_insertVertex_of_disjoint {i : Fin n} {c : P}
     (hu : Disjoint (poly.edgeSet R i) (poly.doublePoints R π))
     (hvw : Disjoint (affineSegment R (poly i) c ∪ affineSegment R c (poly (finRotate n i)))
@@ -193,10 +203,10 @@ theorem doublePoints_insertVertex_of_disjoint {i : Fin n} {c : P}
 
 open Classical in
 variable (R) in
-/-- The **partner** of a double point `x` of `poly` under `π`: a point of the polygon other than
-`x` with the same image under `π`. It is unique when `π` is a regular projection
-(`IsRegularProjection.eq_doublePointPartner`). Points that are not double points are their own
-partner. -/
+/-- The *partner* of a double point {lean}`x` of {lean}`poly` under {lean}`π`: a point of the
+polygon other than {lean}`x` with the same image under {lean}`π`. It is unique when {lean}`π` is a
+regular projection ({forward}`IsRegularProjection.eq_doublePointPartner`). Points that are not
+double points are their own partner. -/
 noncomputable def doublePointPartner (poly : Polygon P n) (π : P → Q) (x : P) : P :=
   if hx : x ∈ poly.doublePoints R π then hx.2.choose else x
 
@@ -256,8 +266,8 @@ noncomputable def doublePointPartnerOnDoublePoints (poly : Polygon P n) (π : P 
 theorem doublePointPartnerOnDoublePoints_val (x : poly.doublePoints R π) :
     (poly.doublePointPartnerOnDoublePoints R π x : P) = poly.doublePointPartner R π x := (rfl)
 
-/-- For a regular projection, the partner of `x` is the only point of the polygon other than `x`
-with the same image as `x`. -/
+/-- For a regular projection, the partner of {lean}`x` is the only point of the polygon other than
+{lean}`x` with the same image as {lean}`x`. -/
 theorem IsRegularProjection.eq_doublePointPartner (hπ : poly.IsRegularProjection R π)
     (hx : x ∈ poly.boundary R) (hy : y ∈ poly.boundary R) (hne : y ≠ x) (h : π y = π x) :
     y = poly.doublePointPartner R π x := by
@@ -298,7 +308,7 @@ theorem IsRegularProjection.perfectMatchingDoublePoints_val_apply
     (hπ.perfectMatchingDoublePoints).val x = poly.doublePointPartnerOnDoublePoints R π x := by
   simp [perfectMatchingDoublePoints]
 
-/-- The `ncard` of the double points under a regular projection is even. -/
+/-- The {name}`ncard` of the double points under a regular projection is even. -/
 theorem IsRegularProjection.even_ncard_doublePoints (hπ : poly.IsRegularProjection R π) :
     Even (poly.doublePoints R π).ncard := by
   classical
@@ -323,14 +333,14 @@ section Map
 variable {V' P' : Type*} [Ring R] [PartialOrder R] [AddCommGroup V] [Module R V] [AddTorsor V P]
   [AddCommGroup V'] [Module R V'] [AddTorsor V' P'] {f : P →ᵃ[R] P'} {poly : Polygon P n}
 
-/-- The double points of the image of a polygon under an injective affine map `f`, for a map `π`,
-are the images of the double points of the polygon for `π ∘ f`. -/
+/-- The double points of the image of a polygon under an injective affine map {lean}`f`, for a map
+{lean}`π`, are the images of the double points of the polygon for $`\pi \circ f`. -/
 theorem doublePoints_map (hf : Injective f) (π : P' → Q) :
     (poly.map f).doublePoints R π = f '' poly.doublePoints R (π ∘ f) :=
   doublePoints_eq_image_of_boundary_eq_image hf (boundary_map f poly) π
 
 /-- The double points of the projection of the image of a polygon along the image of a direction
-`d` are the images of the double points of its projection along `d`. -/
+{lean}`d` are the images of the double points of its projection along {lean}`d`. -/
 theorem doublePoints_map_projAlong (hf : Injective f.linear) (q₀ : P') (p₀ : P) (d : V) :
     (poly.map f).doublePoints R (projAlong R q₀ (f.linear d)) =
       f '' poly.doublePoints R (projAlong R p₀ d) := by
@@ -468,9 +478,9 @@ private theorem IsRegularProjection.subsingleton_setOf_mem_edgeSet_of_ne
   by_contra hne
   exact hxy_ne (hπ.eq_of_two_edgePairs hx hy hxy hx' hy' hxy' hne).1
 
-/-- **Two distinct edges cross at most once.** For an affine regular projection `π` of a simple
-polygon, two distinct edges contain at most one pair of points with the same image under `π`. For
-consecutive edges this pair is their common vertex, taken twice. -/
+/-- *Two distinct edges cross at most once.* For an affine regular projection {lean}`π` of a simple
+polygon, two distinct edges contain at most one pair of points with the same image under {lean}`π`.
+For consecutive edges this pair is their common vertex, taken twice. -/
 theorem IsRegularProjection.subsingleton_setOf_mem_edgeSet (hs : poly.IsSimple R)
     (hπ : poly.IsRegularProjection R π) {i j : Fin n} (hij : i ≠ j) :
     {p : P × P | p.1 ∈ poly.edgeSet R i ∧ p.2 ∈ poly.edgeSet R j ∧ π p.1 = π p.2}.Subsingleton := by
@@ -483,7 +493,7 @@ theorem IsRegularProjection.subsingleton_setOf_mem_edgeSet (hs : poly.IsSimple R
     exact False.elim (hxx (hs.subsingleton_edgeSet_inter hij
       ⟨hx, hxy₀ ▸ hy⟩ ⟨hx', hxy₁ ▸ hy'⟩))
 
-/-- **An affine regular projection has finitely many double points.** Each double point has a
+/-- *An affine regular projection has finitely many double points.* Each double point has a
 distinct partner, and for any two edges there is at most one pair of distinct points with the same
 image. -/
 theorem IsRegularProjection.finite_doublePoints (hπ : poly.IsRegularProjection R π) :
@@ -503,10 +513,10 @@ open Filter Topology
 
 variable [AddCommGroup V] [Module ℝ V] [AddTorsor V P] {poly : Polygon P n} {p₀ : P} {d : V}
 
-/-- For a simple polygon with a regular projection along `d`, distinct edges `i ≠ j` and interior
-points `s`, `t` of them whose edge points have the same projection, any linear relation
-`g 0 • eᵢ + g 1 • eⱼ + g 2 • d = 0` between the directions `eᵢ`, `eⱼ` of the edges and `d` has
-`g 0 = 0`: the assumption `g 0 ≠ 0` is contradictory. -/
+/-- For a simple polygon with a regular projection along {lean}`d`, distinct edges $`i \ne j` and
+interior points {lean}`s`, {lean}`t` of them whose edge points have the same projection, any linear
+relation $`g 0 \cdot e_i + g 1 \cdot e_j + g 2 \cdot d = 0` between the directions $`e_i`, $`e_j` of
+the edges and {lean}`d` has {lean}`g 0 = 0`: the assumption {lean}`g 0 ≠ 0` is contradictory. -/
 private theorem false_of_edgePath_move (hs : poly.IsSimple ℝ)
     (hπ : poly.IsRegularProjection ℝ (projAlong ℝ p₀ d)) {i j : Fin n} (hij : i ≠ j) {s t : ℝ}
     (hsI : s ∈ Ioo (0 : ℝ) 1) (htI : t ∈ Ioo (0 : ℝ) 1)
@@ -548,11 +558,11 @@ private theorem false_of_edgePath_move (hs : poly.IsSimple ℝ)
   rw [smul_eq_zero, vsub_eq_zero_iff_eq] at hv
   exact hv.elim (mul_ne_zero hl₀ h0) fun hx ↦ hs.hasNondegenerateEdges i hx.symm
 
-/-- **Crossings of a regular projection are transverse.** Let `x` and `y` be distinct points in
-the interiors of edges `i` and `j` of a simple polygon with the same projection along `d`, a
-regular projection. Then the directions of the two edges and `d` are linearly independent:
-otherwise either an edge would be parallel to `d`, or moving `x` and `y` along their edges would
-give a second pair of points of the two edges with the same projection. -/
+/-- *Crossings of a regular projection are transverse.* Let $`x` and $`y` be distinct points in the
+interiors of edges {lean}`i` and {lean}`j` of a simple polygon with the same projection along
+{lean}`d`, a regular projection. Then the directions of the two edges and {lean}`d` are linearly
+independent: otherwise either an edge would be parallel to {lean}`d`, or moving $`x` and $`y` along
+their edges would give a second pair of points of the two edges with the same projection. -/
 theorem IsRegularProjection.linearIndependent_of_projAlong_eq (hs : poly.IsSimple ℝ)
     (hπ : poly.IsRegularProjection ℝ (projAlong ℝ p₀ d)) {i j : Fin n} {s t : ℝ}
     (hsI : s ∈ Ioo (0 : ℝ) 1) (htI : t ∈ Ioo (0 : ℝ) 1)

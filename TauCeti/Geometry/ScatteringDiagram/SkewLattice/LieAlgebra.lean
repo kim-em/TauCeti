@@ -8,11 +8,13 @@ module
 public import TauCeti.Algebra.Lie.SkewForm.Radical
 public import TauCeti.Geometry.ScatteringDiagram.SkewLattice.Basic
 
+set_option doc.verso true
+
 /-!
 # The Lie algebra of a skew lattice datum
 
 A rational skew lattice form gives a coefficient-valued alternating form on the
-unfrozen sublattice over every commutative `ℚ`-algebra. Its skew Lie algebra
+unfrozen sublattice over every commutative $`\mathbb{Q}`-algebra. Its skew Lie algebra
 retains a free generator at every unfrozen exponent, including radical degrees.
 The generic positive grading and abelian-ray instances apply to any positive
 degree datum on this sublattice; no adapted basis or nondegeneracy is required.
@@ -21,16 +23,19 @@ every positive part is abelian and the Poisson action vanishes.
 
 ## References
 
-* M. Gross, P. Hacking, S. Keel, and M. Kontsevich, *Canonical bases for cluster algebras*,
+* M. Gross, P. Hacking, S. Keel, and M. Kontsevich, _Canonical bases for cluster algebras_,
   J. Amer. Math. Soc. 31 (2018), 497–608, §1.1 and Appendix B, arXiv:1411.1394v2.
 * M. Kontsevich and Y. Soibelman, *Stability structures, motivic Donaldson–Thomas invariants
   and cluster transformations*, arXiv:0811.2435v2; *Wall-crossing structures in Donaldson–Thomas
   invariants, integrable systems and mirror symmetry*, arXiv:1303.3253v2.
 
-Adapted from `Mei/Geometry/ScatteringDiagram/Skew/LieAlgebra.lean` in
+Adapted from [Mei/Geometry/ScatteringDiagram/Skew/LieAlgebra.lean][LieAlgebra] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`89e818a8131530bb5a695081c1a5b01653ff6fea` (Apache 2.0).
+[89e818a8131530bb5a695081c1a5b01653ff6fea][Mei-89e818a] (Apache 2.0).
 Original notice: Copyright (c) 2026 Mei contributors. All rights reserved. Authors: Codex.
+
+[LieAlgebra]: https://github.com/yuma-mizuno-lean/Mei/blob/89e818a8131530bb5a695081c1a5b01653ff6fea/Mei/Geometry/ScatteringDiagram/Skew/LieAlgebra.lean
+[Mei-89e818a]: https://github.com/yuma-mizuno-lean/Mei/tree/89e818a8131530bb5a695081c1a5b01653ff6fea
 -/
 
 public section
@@ -56,7 +61,7 @@ theorem isAlt_coefficientForm : (D.coefficientForm R).IsAlt := by
   simp
 
 /-- The formal skew Lie algebra of the unfrozen lattice over the coefficient algebra.
-Its positive part is `SkewLieAlgebra.positiveLieAlgebra` for the chosen positive degrees. -/
+Its positive part is {name}`SkewLieAlgebra.positiveLieAlgebra` for the chosen positive degrees. -/
 abbrev skewLieAlgebra := SkewLieAlgebra (D.coefficientForm R) (D.isAlt_coefficientForm R)
 
 /-- Vanishing on the unfrozen lattice persists after extending coefficients. -/

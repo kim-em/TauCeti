@@ -10,19 +10,22 @@ public import TauCeti.Geometry.RicciFlow.ParabolicRescale
 import TauCeti.Geometry.Manifold.ContMDiff.AddSmul
 import TauCeti.Geometry.Manifold.Riemannian.Curve.Reparametrization
 
+set_option doc.verso true
+
 /-!
 # Parabolic rescaling of the reduced action
 
-For a positive factor `Q`, the metric family `g_Q(s) = Q g(t₀ + s / Q)` scales backward
-time by `Q` and square time by `√Q`. Both path actions scale by `√Q`, so division by
-`2 √τ` at backward time `τ` gives the same normalized action on the rescaled path.
+For a positive factor $`Q`, the metric family $`g_Q(s) = Q g(t_0 + s / Q)` scales backward
+time by $`Q` and square time by $`\sqrt{Q}`. Both path actions scale by $`\sqrt{Q}`, so division by
+$`2 \sqrt{\tau}` at backward time $`\tau` gives the same normalized action on the rescaled path.
 For square-time curves with fixed endpoints, the sets of normalized action values coincide.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Chapters 6–7.
-* The Ricci-flow formalizations in `frenzymath/lean-eval-submissions` and
-  `frenzymath/PoincareConjecture`.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Chapters 6–7.
+* The Ricci-flow formalizations in
+  [frenzymath/lean-eval-submissions](https://github.com/frenzymath/lean-eval-submissions) and
+  [frenzymath/PoincareConjecture](https://github.com/frenzymath/PoincareConjecture).
 -/
 
 public noncomputable section
@@ -39,7 +42,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 variable [FiniteDimensional ℝ E] [T2Space M]
 
-/-- Parabolic rescaling multiplies the backward action by `√Q`. -/
+/-- Parabolic rescaling multiplies the backward action by $`\sqrt{Q}`. -/
 theorem backwardReducedAction_parabolicRescale (t₀ T : ℝ) {Q : ℝ} (hQ : 0 < Q)
     (γ : ℝ → M) (a b : ℝ) :
     backwardReducedAction I (parabolicRescale g t₀ hQ) (Q * (T - t₀))
@@ -110,7 +113,7 @@ theorem intervalIntegrable_regularizedReducedActionDensity_parabolicRescale_iff
         (Q * (T - t₀)) (fun s ↦ α (s / Real.sqrt Q)))
       (a := Real.sqrt Q * a) (b := Real.sqrt Q * b) hc).symm
 
-/-- Parabolic rescaling multiplies the square-time action by `√Q`. -/
+/-- Parabolic rescaling multiplies the square-time action by $`\sqrt{Q}`. -/
 theorem regularizedReducedAction_parabolicRescale (t₀ T : ℝ) {Q : ℝ} (hQ : 0 < Q)
     (α : ℝ → M) (a b : ℝ) :
     regularizedReducedAction I (parabolicRescale g t₀ hQ) (Q * (T - t₀))

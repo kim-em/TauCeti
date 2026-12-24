@@ -10,6 +10,8 @@ public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.FreeLoop.Length
 public import TauCeti.Geometry.RicciFlow.Width.Filling.Basic
 import TauCeti.Geometry.Manifold.Riemannian.ParametricArea.Filling.RiemannianExpCone
 
+set_option doc.verso true
+
 /-!
 # Filling width bounds for short loop families
 
@@ -18,7 +20,7 @@ family of C¹ short loops less than a prescribed positive area budget.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Corollary 18.28.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Corollary 18.28.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/

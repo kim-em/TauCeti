@@ -8,49 +8,55 @@ module
 public import TauCeti.Geometry.Manifold.Distribution.VectorBundle
 public import TauCeti.Geometry.Manifold.Instances.MappingTorus.Submersion
 import TauCeti.Geometry.Manifold.VectorBundle.Complementary.Subbundle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The splitting of the tangent bundle of a mapping torus
 
-Let `φ : M ≃ₘ⟮I, I⟯ M` be a diffeomorphism of a locally compact Hausdorff smooth manifold modelled
-on a finite-dimensional space `E`, and let `Y_φ = (ℝ × M) / ((t, x) ∼ (t + 1, φ⁻¹ x))` be its smooth
-mapping torus, with projection `p : Y_φ → ℝ / ℤ`, time form `dt` and suspension vector field
-`T = ∂_t`. At each point the tangent space splits as `T Y_φ = ℝ T ⊕ V` into the line spanned by `T`
-and the vertical tangent space `V = ker dp`
-(`TauCeti.SmoothMappingTorus.isCompl_span_timeVectorField_ker_mfderiv_proj`). This file proves the
-splitting at the level of smooth vector bundles.
+Let $`\varphi : M \to M` (smooth with respect to the model with corners $`I`) be a diffeomorphism of
+a locally compact Hausdorff smooth manifold modelled on a finite-dimensional space $`E`, and let
+$`Y_{\varphi} = (\mathbb{R} \times M) / ((t, x) \sim (t + 1, \varphi^{-1} x))` be its smooth mapping
+torus, with projection $`p : Y_{\varphi} \to \mathbb{R} / \mathbb{Z}`, time form $`dt` and
+suspension vector field $`T = \partial_t`. At each point the tangent space splits as
+$`T Y_{\varphi} = \mathbb{R} T \oplus V` into the line spanned by $`T` and the vertical tangent
+space $`V = \ker dp`
+({name}`TauCeti.SmoothMappingTorus.isCompl_span_timeVectorField_ker_mfderiv_proj`). This file proves
+the splitting at the level of smooth vector bundles.
 
-The two summands are already smooth distributions: the lines `ℝ T` form a smooth distribution
-of rank one with global frame `T`
-(`TauCeti.SmoothMappingTorus.isContMDiffDistribution_span_timeVectorField`, in
-`TauCeti.Geometry.Manifold.Instances.MappingTorus.Submersion`), a trivial line bundle, and the
-vertical spaces `V` form a smooth distribution of rank `dim E`
-(`TauCeti.SmoothMappingTorus.isContMDiffDistribution_ker_mfderiv_proj`), the vertical tangent
+The two summands are already smooth distributions: the lines $`\mathbb{R} T` form a smooth
+distribution of rank one with global frame $`T`
+({name}`TauCeti.SmoothMappingTorus.isContMDiffDistribution_span_timeVectorField`, in
+{module}`TauCeti.Geometry.Manifold.Instances.MappingTorus.Submersion`), a trivial line bundle, and
+the vertical spaces $`V` form a smooth distribution of rank $`\dim E`
+({name}`TauCeti.SmoothMappingTorus.isContMDiffDistribution_ker_mfderiv_proj`), the vertical tangent
 bundle.
 
-* Adding the two components, `(y, a, v) ↦ (y, a + v)`, is a smooth diffeomorphism from the total
-  space of the direct-sum bundle `ℝ T ×ᵇ V` onto the tangent bundle of `Y_φ`
-  (`TauCeti.SmoothMappingTorus.exists_bundleDiffeomorph_prod_tangentBundle`): the tangent bundle
-  of the mapping torus is the Whitney sum of the line bundle spanned by `T` and the vertical
+* Adding the two components, $`(y, a, v) \mapsto (y, a + v)`, is a smooth diffeomorphism from the
+  total space of the direct-sum bundle $`\mathbb{R} T \times^{\mathrm{b}} V` onto the tangent bundle
+  of $`Y_{\varphi}`
+  ({forward}`TauCeti.SmoothMappingTorus.exists_bundleDiffeomorph_prod_tangentBundle`): the tangent
+  bundle of the mapping torus is the Whitney sum of the line bundle spanned by $`T` and the vertical
   tangent bundle. This is the splitting of a vector bundle by two complementary smooth subbundles
-  (`TauCeti.HasLocalContMDiffSubbundleFrames.exists_bundleDiffeomorph_prod_of_isCompl`).
-* The projection of `T Y_φ` onto `V` along `T`, which sends `w` to `w - dt(w) T`
-  (`TauCeti.SmoothMappingTorus.projection_ker_mfderiv_proj_apply`), is a smooth map of
+  ({name}`TauCeti.HasLocalContMDiffSubbundleFrames.exists_bundleDiffeomorph_prod_of_isCompl`).
+* The projection of $`T Y_{\varphi}` onto $`V` along $`T`, which sends $`w` to $`w - dt(w)\, T`
+  ({name}`TauCeti.SmoothMappingTorus.projection_ker_mfderiv_proj_apply`), is a smooth map of
   total spaces from the tangent bundle to the vertical tangent bundle
-  (`TauCeti.SmoothMappingTorus.contMDiff_totalSpace_projectionOnto_ker_mfderiv_proj`).
+  ({forward}`TauCeti.SmoothMappingTorus.contMDiff_totalSpace_projectionOnto_ker_mfderiv_proj`).
 
-No compactness of `M` is needed.
+No compactness of $`M` is needed.
 
 ## Main results
 
-* `TauCeti.SmoothMappingTorus.exists_bundleDiffeomorph_prod_tangentBundle`: the splitting
-  `T Y_φ = ℝ T ⊕ V` as a diffeomorphism of total spaces.
-* `TauCeti.SmoothMappingTorus.contMDiff_totalSpace_projectionOnto_ker_mfderiv_proj`: the
-  vertical projection `w ↦ w - dt(w) T` is smooth.
+* {forward}`TauCeti.SmoothMappingTorus.exists_bundleDiffeomorph_prod_tangentBundle`: the splitting
+  $`T Y_{\varphi} = \mathbb{R} T \oplus V` as a diffeomorphism of total spaces.
+* {forward}`TauCeti.SmoothMappingTorus.contMDiff_totalSpace_projectionOnto_ker_mfderiv_proj`: the
+  vertical projection $`w \mapsto w - dt(w) T` is smooth.
 
 ## References
 
-* Michael Hutchings and Michael Sullivan, *The periodic Floer homology of a Dehn twist*, Algebraic
+* Michael Hutchings and Michael Sullivan, _The periodic Floer homology of a Dehn twist_, Algebraic
   & Geometric Topology 5 (2005), 301–354, Section 2 (the vertical tangent bundle of a mapping
   torus).
 -/
@@ -69,12 +75,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {H : Type*} [Top
   [IsManifold I ∞ M] [T2Space M] [LocallyCompactSpace M]
   (φ : M ≃ₘ⟮I, I⟯ M) [FiniteDimensional ℝ E]
 
-/-- **The splitting `T Y_φ = ℝ T ⊕ V` of the tangent bundle of a mapping torus.** Adding a
-multiple of the suspension vector field `T` to a vertical vector, `(y, a, v) ↦ (y, a + v)`, is a
-smooth diffeomorphism from the total space of the direct-sum bundle `ℝ T ×ᵇ V` of the line bundle
-spanned by `T` and the vertical tangent bundle `V = ker dp` onto the tangent bundle of `Y_φ`. Both
-summands carry their structures as smooth subbundles of the tangent bundle
-(`TauCeti.HasLocalContMDiffSubbundleFrames.fiberBundle`). -/
+/-- *The splitting $`T Y_{\varphi} = \mathbb{R} T \oplus V` of the tangent bundle of a mapping
+torus.* Adding a multiple of the suspension vector field $`T` to a vertical vector,
+$`(y, a, v) \mapsto (y, a + v)`, is a smooth diffeomorphism from the total space of the direct-sum
+bundle $`\mathbb{R} T \times^{\mathrm{b}} V` of the line bundle spanned by $`T` and the vertical
+tangent bundle $`V = \ker dp` onto the tangent bundle of $`Y_{\varphi}`. Both summands carry their
+structures as smooth subbundles of the tangent bundle
+({name}`TauCeti.HasLocalContMDiffSubbundleFrames.fiberBundle`). -/
 theorem exists_bundleDiffeomorph_prod_tangentBundle :
     letI := subbundleTopology (ℝ × E) (F' := Fin 1 → ℝ)
       fun y : SmoothMappingTorus φ ↦ ℝ ∙ timeVectorField φ y
@@ -99,10 +106,10 @@ theorem exists_bundleDiffeomorph_prod_tangentBundle :
         (by simp)).hasLocalContMDiffSubbundleFrames
       (isCompl_span_timeVectorField_ker_mfderiv_proj φ)
 
-/-- **The vertical projection of a mapping torus is smooth.** The projection of the tangent bundle
-onto the vertical tangent bundle `V = ker dp` along the suspension vector field `T`, which sends `w`
-to `w - dt(w) T` (`TauCeti.SmoothMappingTorus.projection_ker_mfderiv_proj_apply`), is a
-smooth map of total spaces. -/
+/-- *The vertical projection of a mapping torus is smooth.* The projection of the tangent bundle
+onto the vertical tangent bundle $`V = \ker dp` along the suspension vector field $`T`, which sends
+$`w` to $`w - dt(w)\, T` ({name}`TauCeti.SmoothMappingTorus.projection_ker_mfderiv_proj_apply`), is
+a smooth map of total spaces. -/
 theorem contMDiff_totalSpace_projectionOnto_ker_mfderiv_proj :
     letI := subbundleTopology (ℝ × E) (F' := Fin (finrank ℝ E) → ℝ)
       fun y : SmoothMappingTorus φ ↦ (mfderiv (𝓘(ℝ).prod I) 𝓘(ℝ) (proj φ) y).ker

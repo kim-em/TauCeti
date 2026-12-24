@@ -6,37 +6,43 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.RingedSpace.PresheafedSpace.Restrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing morphisms out of a presheafed space with a sheaf structure presheaf
 
-Let `X` be a presheafed space whose structure presheaf is a sheaf, and let `U i` be a family of
-opens covering `X`. A family of morphisms of presheafed spaces `f i : X|_{U i} ⟶ Y` which agree on
-the overlaps glues to a unique morphism `X ⟶ Y` restricting to each `f i`.
+Let $`X` be a presheafed space whose structure presheaf is a sheaf, and let $`U i` be a family of
+opens covering $`X`. A family of morphisms of presheafed spaces $`f i : X|_{U i} \longrightarrow Y`
+which agree on the overlaps glues to a unique morphism $`X \longrightarrow Y` restricting to each
+$`f i`.
 
-The continuous maps glue because the `U i` are open and cover `X`
-(`ContinuousMap.liftCover`). For an open `W` of `Y`, the components
-`(f i).c.app W : 𝒪_Y(W) ⟶ 𝒪_X(U i ∩ f_i⁻¹ W)` form a compatible family over the cover of the
-preimage of `W` by the opens `U i ∩ f_i⁻¹ W`, so they amalgamate in the sheaf `𝒪_X`
-(`CategoryTheory.Presheaf.IsSheaf.amalgamateOfArrows`). No assumption is made on the category of
-coefficients: the sheaf condition is used in the form that maps into it from a fixed object glue.
+The continuous maps glue because the $`U i` are open and cover $`X`
+({name}`ContinuousMap.liftCover`). For an open $`W` of $`Y`, the components
+$`(f_i)_W : \mathcal{O}_Y(W) \longrightarrow \mathcal{O}_X(U i \cap f_i^{-1} W)` of $`f i` at $`W`
+form a compatible family over the cover of the preimage of $`W` by the opens $`U i \cap f_i^{-1} W`,
+so they amalgamate in the sheaf $`\mathcal{O}_X`
+({name}`CategoryTheory.Presheaf.IsSheaf.amalgamateOfArrows`). No assumption is made on the category
+of coefficients: the sheaf condition is used in the form that maps into it from a fixed object glue.
 
-Mathlib glues morphisms of schemes (`AlgebraicGeometry.Scheme.Cover.glueMorphisms`) by
-identifying a scheme with the scheme glued from an open cover, a comparison checked on stalks.
+Mathlib glues morphisms of schemes
+({name (scope := "Mathlib.AlgebraicGeometry.Gluing")}`AlgebraicGeometry.Scheme.Cover.glueMorphisms`)
+by identifying a scheme with the scheme glued from an open cover, a comparison checked on stalks.
 That check is not available for coefficients, such as topological rings, in which a bijective
 morphism need not be an isomorphism, so the argument here works directly with the sections.
 
 ## Main definitions
 
-* `AlgebraicGeometry.PresheafedSpace.glueMorphisms`: the morphism glued from a family of
-  morphisms out of the restrictions of `X` to an open cover, agreeing on the overlaps.
+* {forward}`AlgebraicGeometry.PresheafedSpace.glueMorphisms`: the morphism glued from a family of
+  morphisms out of the restrictions of $`X` to an open cover, agreeing on the overlaps.
 
 ## Main results
 
-* `AlgebraicGeometry.PresheafedSpace.ofRestrict_glueMorphisms`: the glued morphism restricts to
-  the given morphism on each open of the cover.
-* `AlgebraicGeometry.PresheafedSpace.hom_ext_of_ofRestrict`: two morphisms out of `X` agreeing on
-  every open of a cover are equal.
+* {forward}`AlgebraicGeometry.PresheafedSpace.ofRestrict_glueMorphisms`: the glued morphism
+  restricts to the given morphism on each open of the cover.
+* {forward}`AlgebraicGeometry.PresheafedSpace.hom_ext_of_ofRestrict`: two morphisms out of $`X`
+  agreeing on every open of a cover are equal.
 -/
 
 public section
@@ -55,7 +61,7 @@ variable (hX : X.presheaf.IsSheaf) {ι : Type w} (U : ι → Opens X) (hU : ⨆ 
     (X.ofRestrict (U j).isOpenEmbedding) ≫ f i = pullback.snd _ _ ≫ f j)
 
 include hf in
-/-- The morphisms `f i` agree on every open contained in two members of the cover. -/
+/-- The morphisms {lean}`f i` agree on every open contained in two members of the cover. -/
 private theorem restrictHomOfLE_comp_eq {V : Opens X} {i j : ι} (hi : V ≤ U i) (hj : V ≤ U j) :
     restrictHomOfLE X hi ≫ f i = restrictHomOfLE X hj ≫ f j := by
   have w : restrictHomOfLE X hi ≫ X.ofRestrict (U i).isOpenEmbedding =
@@ -64,7 +70,7 @@ private theorem restrictHomOfLE_comp_eq {V : Opens X} {i j : ι} (hi : V ≤ U i
   rw [← pullback.lift_fst _ _ w, Category.assoc, hf, pullback.lift_snd_assoc]
 
 include hf in
-/-- The continuous maps underlying the `f i` agree on the overlaps. -/
+/-- The continuous maps underlying the {lean}`f i` agree on the overlaps. -/
 private theorem base_eq_base {i j : ι} (x : X) (hi : x ∈ U i) (hj : x ∈ U j) :
     (f i).base ⟨x, hi⟩ = (f j).base ⟨x, hj⟩ :=
   congrArg (fun g ↦ g.base (⟨x, hi, hj⟩ : (U i ⊓ U j : Opens X)))
@@ -74,7 +80,7 @@ include hU in
 private theorem exists_mem (x : X) : ∃ i, x ∈ U i :=
   Opens.mem_iSup.mp (hU.symm ▸ trivial)
 
-/-- The continuous map glued from the `f i`. -/
+/-- The continuous map glued from the $`f i`. -/
 private noncomputable def glueBase : X.carrier ⟶ Y.carrier :=
   TopCat.ofHom (ContinuousMap.liftCover (fun i ↦ (U i : Set X)) (fun i ↦ (f i).base.hom)
     (fun _ _ x hi hj ↦ base_eq_base U f hf x hi hj)
@@ -91,7 +97,7 @@ private theorem ofRestrict_base_glueBase (i : ι) :
   ext x
   exact glueBase_apply U hU f hf x
 
-/-- The open `U i ∩ f_i⁻¹ W` of `X`, on which `f i` provides sections. -/
+/-- The open $`U i \cap f_i^{-1} W` of {lean}`X`, on which {lean}`f i` provides sections. -/
 private abbrev piece (W : Opens Y) (i : ι) : Opens X :=
   (U i).isOpenEmbedding.functor.obj ((Opens.map (f i).base).obj W)
 
@@ -124,7 +130,8 @@ by `rfl`, `Opens X` being a preorder. For the same reason some rewrites by assoc
 replaced by `Category.assoc` used as a term. -/
 
 include hf in
-/-- The components of the `f i` at `W` agree on every open contained in two of the pieces. -/
+/-- The components of the {lean}`f i` at {lean}`W` agree on every open contained in two of the
+pieces. -/
 private theorem c_app_map_eq (W : Opens Y) ⦃V : Opens X⦄ ⦃i j : ι⦄ (a : V ⟶ piece U f W i)
     (b : V ⟶ piece U f W j) :
     (f i).c.app (op W) ≫ X.presheaf.map a.op = (f j).c.app (op W) ≫ X.presheaf.map b.op := by
@@ -152,7 +159,7 @@ private theorem c_app_map_eq (W : Opens Y) ⦃V : Opens X⦄ ⦃i j : ι⦄ (a :
     erw [← X.presheaf.map_comp, ← X.presheaf.map_comp]
     rfl
 
-/-- The component at `W` of the glued morphism, amalgamated from those of the `f i`. -/
+/-- The component at {lean}`W` of the glued morphism, amalgamated from those of the $`f i`. -/
 private noncomputable def glueApp (W : Opens Y) :
     Y.presheaf.obj (op W) ⟶ X.presheaf.obj (op ((Opens.map (glueBase U hU f hf)).obj W)) :=
   Presheaf.IsSheaf.amalgamateOfArrows hX _ (ofArrows_piece_mem U hU f hf W)
@@ -163,10 +170,11 @@ private theorem glueApp_map (W : Opens Y) (i : ι) :
       (f i).c.app (op W) :=
   Presheaf.IsSheaf.amalgamateOfArrows_map _ _ _ _ _ i
 
-/-- **Gluing morphisms out of a presheafed space with a sheaf structure presheaf.** If the
-structure presheaf of `X` is a sheaf, the opens `U i` cover `X`, and the morphisms
-`f i : X|_{U i} ⟶ Y` agree on the overlaps, then they glue to a morphism `X ⟶ Y`
-(`ofRestrict_glueMorphisms`), which is unique (`hom_ext_of_ofRestrict`). -/
+/-- *Gluing morphisms out of a presheafed space with a sheaf structure presheaf.* If the structure
+presheaf of {lean}`X` is a sheaf, the opens $`U i` cover {lean}`X`, and the morphisms
+$`f i : X|_{U i} \longrightarrow Y` agree on the overlaps, then they glue to a morphism
+$`X \longrightarrow Y` ({forward}`ofRestrict_glueMorphisms`), which is unique
+({forward}`hom_ext_of_ofRestrict`). -/
 noncomputable def glueMorphisms : X ⟶ Y where
   base := glueBase U hU f hf
   c :=
@@ -187,7 +195,7 @@ noncomputable def glueMorphisms : X ⟶ Y where
         rw [Category.assoc, Category.assoc, glueApp_map, h, reassoc_of% glueApp_map]
         exact (f i).c.naturality e }
 
-/-- The glued morphism restricts to `f i` on `U i`. -/
+/-- The glued morphism restricts to {lean}`f i` on {lean}`U i`. -/
 @[reassoc (attr := simp)]
 theorem ofRestrict_glueMorphisms (i : ι) :
     X.ofRestrict (U i).isOpenEmbedding ≫ glueMorphisms hX U hU f hf = f i := by
@@ -200,8 +208,9 @@ theorem ofRestrict_glueMorphisms (i : ι) :
   rfl
 
 include hU hX in
-/-- **Morphisms out of a presheafed space with a sheaf structure presheaf are determined
-locally.** Two morphisms `X ⟶ Y` agreeing on every member of an open cover of `X` are equal. -/
+/-- *Morphisms out of a presheafed space with a sheaf structure presheaf are determined locally.*
+Two morphisms $`X \longrightarrow Y` agreeing on every member of an open cover of {lean}`X` are
+equal. -/
 theorem hom_ext_of_ofRestrict {g g' : X ⟶ Y}
     (h : ∀ i, X.ofRestrict (U i).isOpenEmbedding ≫ g = X.ofRestrict (U i).isOpenEmbedding ≫ g') :
     g = g' := by

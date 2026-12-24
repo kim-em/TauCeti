@@ -8,45 +8,51 @@ module
 public import TauCeti.Algebra.Order.Floor.Ring
 public import TauCeti.Geometry.Polygon.DoublePoint
 public import TauCeti.Geometry.Polygon.Simple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Subdividing an edge of a polygon
 
-Subdividing edge `i` of a polygon `poly` at one of its points `c = poly.edgePath R i s`, with
-`s ∈ [0, 1]`, inserts `c` as a new vertex after vertex `i` (`Polygon.insertVertex`). This is the
-degenerate Δ-move `TauCeti.SimplePolygon.IsElementaryMove.subdivide`. It does not move the polygon:
-the boundary is unchanged (`Polygon.boundary_insertVertex_edgePath`), and so are the double points
-of every map out of the ambient space (`Polygon.doublePoints_insertVertex_edgePath`). A projection
-stays regular exactly when the new vertex is not a double point
-(`Polygon.isRegularProjection_insertVertex_edgePath_iff`).
+Subdividing edge $`i` of a polygon $`\mathit{poly}` at one of its points
+$`c = \operatorname{edgePath}_{\mathit{poly}}(R, i, s)`, with $`s \in [0, 1]`, inserts $`c` as a new
+vertex after vertex $`i` ({name}`Polygon.insertVertex`). This is the degenerate Δ-move
+{forward}`TauCeti.SimplePolygon.IsElementaryMove.subdivide`. It does not move the polygon: the
+boundary is unchanged ({name}`Polygon.boundary_insertVertex_edgePath`), and so are the double points
+of every map out of the ambient space ({forward}`Polygon.doublePoints_insertVertex_edgePath`). A
+projection stays regular exactly when the new vertex is not a double point
+({forward}`Polygon.isRegularProjection_insertVertex_edgePath_iff`).
 
 Over the reals, the boundary parametrizations before and after subdividing at an interior point of
 an edge differ by an increasing change of time
-(`Polygon.exists_strictMono_boundaryParam_insertVertex_edgePath`): the traversal of the subdivided
-polygon passes through the same points in the same order, and at each time it runs along an edge
-pointing in the same direction as the edge of the original polygon at the corresponding time. This
-is what keeps the diagram read off from a projection of a polygonal knot unchanged by subdivision.
-The same change of time works away from edge `i` when any vertex `c` is inserted after vertex `i`
-(`Polygon.exists_strictMono_boundaryParam_insertVertex`), as in a Δ-move: off the moved edge the two
-traversals pass through the same points, along edges with the same directions.
+({forward}`Polygon.exists_strictMono_boundaryParam_insertVertex_edgePath`): the traversal of the
+subdivided polygon passes through the same points in the same order, and at each time it runs along
+an edge pointing in the same direction as the edge of the original polygon at the corresponding
+time. This is what keeps the diagram read off from a projection of a polygonal knot unchanged by
+subdivision. The same change of time works away from edge $`i` when any vertex $`c` is inserted
+after vertex $`i` ({forward}`Polygon.exists_strictMono_boundaryParam_insertVertex`), as in a Δ-move:
+off the moved edge the two traversals pass through the same points, along edges with the same
+directions.
 
 ## Main results
 
-* `Polygon.IsSimple.insertVertex_edgePath`: an interior subdivision preserves simplicity.
-* `Polygon.doublePoints_insertVertex_edgePath`: subdividing an edge does not change the double
-  points.
-* `Polygon.isRegularProjection_insertVertex_edgePath_iff`: a projection is regular for the
+* {forward}`Polygon.IsSimple.insertVertex_edgePath`: an interior subdivision preserves simplicity.
+* {forward}`Polygon.doublePoints_insertVertex_edgePath`: subdividing an edge does not change the
+  double points.
+* {forward}`Polygon.isRegularProjection_insertVertex_edgePath_iff`: a projection is regular for the
   subdivided polygon exactly when it is regular for the original one and the new vertex is not a
   double point.
-* `Polygon.exists_strictMono_boundaryParam_insertVertex_edgePath`: the boundary parametrizations
-  before and after subdividing differ by an increasing change of time preserving edge directions.
-* `Polygon.exists_strictMono_boundaryParam_insertVertex`: inserting any vertex changes the boundary
-  parametrization away from the moved edge by an increasing change of time preserving edge
+* {forward}`Polygon.exists_strictMono_boundaryParam_insertVertex_edgePath`: the boundary
+  parametrizations before and after subdividing differ by an increasing change of time preserving
+  edge directions.
+* {forward}`Polygon.exists_strictMono_boundaryParam_insertVertex`: inserting any vertex changes the
+  boundary parametrization away from the moved edge by an increasing change of time preserving edge
   directions.
 
 ## References
 
-* G. Burde, H. Zieschang, *Knots*, 2nd ed., De Gruyter Studies in Mathematics 5 (2003),
+* G. Burde, H. Zieschang, _Knots_, 2nd ed., De Gruyter Studies in Mathematics 5 (2003),
   Chapter 1 §B, for subdivision as a degenerate Δ-move.
 -/
 
@@ -64,8 +70,8 @@ section Parameter
 
 variable [Ring R] [AddCommGroup V] [Module R V] [AddTorsor V P] (poly : Polygon P n) (i : Fin n)
 
-/-- If subdividing edge `i` at parameter `s ∈ [0, 1]` leaves the edges nondegenerate, then the
-new vertex is neither end point of the edge: `s ∈ (0, 1)`. -/
+/-- If subdividing edge {lean}`i` at parameter $`s \in [0, 1]` leaves the edges nondegenerate, then
+the new vertex is neither end point of the edge: $`s \in (0, 1)`. -/
 theorem mem_Ioo_of_hasNondegenerateEdges_insertVertex_edgePath [PartialOrder R] {s : R}
     (hs : s ∈ Icc (0 : R) 1)
     (h : (poly.insertVertex i (poly.edgePath R i s)).HasNondegenerateEdges) :
@@ -158,9 +164,9 @@ variable [AddCommGroup V] [Module ℝ V] [AddTorsor V P] [NeZero n] (poly : Poly
   (i : Fin n) {s : ℝ}
 
 /-- The change of time from the boundary parametrization of a polygon to that of the polygon with
-edge `i` subdivided at parameter `s`: the identity before time `a = i`, the affine maps of
-`[a, a + s]` onto `[a, a + 1]` and of `[a + s, a + 1]` onto `[a + 1, a + 2]`, and the shift by `1`
-after time `a + 1`. -/
+edge $`i` subdivided at parameter {lean}`s`: the identity before time $`a = i`, the affine maps of
+$`[a, a + s]` onto $`[a, a + 1]` and of $`[a + s, a + 1]` onto $`[a + 1, a + 2]`, and the shift by
+$`1` after time $`a + 1`. -/
 private noncomputable def subdivisionTime (a s t : ℝ) : ℝ :=
   t + (s⁻¹ - 1) * min (max (t - a) 0) s + ((1 - s)⁻¹ - 1) * min (max (t - a - s) 0) (1 - s)
 
@@ -176,9 +182,10 @@ private theorem strictMono_subdivisionTime (a : ℝ) (hs : s ∈ Ioo (0 : ℝ) 1
   nlinarith [mul_le_mul_of_nonneg_left k₁ h₁, mul_le_mul_of_nonneg_left k₂ h₂]
 
 omit [NeZero n] in
-/-- On each edge `j ≠ i` of `poly`, at parameter `u`, the change of time `subdivisionTime` lands on
-the same edge of the polygon with any vertex `c` inserted after vertex `i`, at the same parameter,
-so at the same point and with the same edge direction. -/
+/-- On each edge $`j \ne i` of {lean}`poly`, at parameter {lean}`u`, the change of time
+{name}`subdivisionTime` lands on the same edge of the polygon with any vertex {lean}`c` inserted
+after vertex {lean}`i`, at the same parameter, so at the same point and with the same edge
+direction. -/
 private theorem exists_subdivisionTime_eq_of_ne (hs : s ∈ Ioo (0 : ℝ) 1) (c : P) {j : Fin n}
     (hj : j ≠ i) {u : ℝ} (hu : u ∈ Ico (0 : ℝ) 1) :
     ∃ j' : Fin (n + 1), subdivisionTime ((i : ℕ) : ℝ) s ((j : ℕ) + u) = (j' : ℕ) + u ∧
@@ -209,9 +216,9 @@ private theorem exists_subdivisionTime_eq_of_ne (hs : s ∈ Ioo (0 : ℝ) 1) (c 
       insertVertex_apply_succAbove]
 
 omit [NeZero n] in
-/-- On each edge `j` of `poly`, at parameter `u`, the change of time `subdivisionTime` lands on an
-edge `j'` of the subdivided polygon, at a parameter `u'`, at the same point and with the edge
-direction rescaled by a positive factor. -/
+/-- On each edge {lean}`j` of {lean}`poly`, at parameter {lean}`u`, the change of time
+{name}`subdivisionTime` lands on an edge $`j'` of the subdivided polygon, at a parameter $`u'`, at
+the same point and with the edge direction rescaled by a positive factor. -/
 private theorem exists_subdivisionTime_eq (hs : s ∈ Ioo (0 : ℝ) 1) (j : Fin n) {u : ℝ}
     (hu : u ∈ Ico (0 : ℝ) 1) :
     ∃ j' : Fin (n + 1), ∃ u' ∈ Ico (0 : ℝ) 1, ∃ r : ℝ, 0 < r ∧
@@ -253,11 +260,11 @@ private theorem exists_subdivisionTime_eq (hs : s ∈ Ioo (0 : ℝ) 1) (j : Fin 
   · obtain ⟨j', hφ, hpath, hdir⟩ := exists_subdivisionTime_eq_of_ne poly i hs _ hji hu
     exact ⟨j', u, hu, 1, one_pos, hφ, hpath, by rw [hdir, one_smul]⟩
 
-/-- **Subdividing an edge reparametrizes the boundary.** Subdividing edge `i` of a polygon at an
-interior point changes its boundary parametrization by an increasing change of time `φ`, mapping
-one period `[0, n)` into `[0, n + 1)`. At each time `t` the subdivided polygon runs along an edge
-whose direction is a positive multiple of the direction of the edge along which `poly` runs at
-time `t`. -/
+/-- *Subdividing an edge reparametrizes the boundary.* Subdividing edge {lean}`i` of a polygon at an
+interior point changes its boundary parametrization by an increasing change of time $`\varphi`,
+mapping one period $`[0, n)` into $`[0, n + 1)`. At each time $`t` the subdivided polygon runs along
+an edge whose direction is a positive multiple of the direction of the edge along which {lean}`poly`
+runs at time $`t`. -/
 theorem exists_strictMono_boundaryParam_insertVertex_edgePath (hs : s ∈ Ioo (0 : ℝ) 1) :
     ∃ φ : ℝ → ℝ, StrictMono φ ∧ ∀ t ∈ Ico (0 : ℝ) n, φ t ∈ Ico (0 : ℝ) (n + 1 : ℕ) ∧
       (poly.insertVertex i (poly.edgePath ℝ i s)).boundaryParam (φ t) = poly.boundaryParam t ∧
@@ -275,12 +282,13 @@ theorem exists_strictMono_boundaryParam_insertVertex_edgePath (hs : s ∈ Ioo (0
   have hj' : ((j' : ℕ) : ℝ) + 1 ≤ ((n + 1 : ℕ) : ℝ) := by exact_mod_cast j'.isLt
   linarith [hu'.2]
 
-/-- **Inserting a vertex reparametrizes the boundary away from the moved edge.** Inserting any
-vertex `c` after vertex `i` of a polygon changes its boundary parametrization, away from edge `i`,
-by an increasing change of time `φ`. At each time `t ∈ [0, n)` at which `poly` does not run along
-edge `i`, the time `φ t` lies in `[0, n + 1)`, and the new polygon is at the same point at time
-`φ t`, running along an edge with the same direction. Explicitly, `φ` is the identity up to the
-time `i`, at which edge `i` begins, and the shift by `1` from the time `i + 1`, at which it ends. -/
+/-- *Inserting a vertex reparametrizes the boundary away from the moved edge.* Inserting any vertex
+{lean}`c` after vertex {lean}`i` of a polygon changes its boundary parametrization, away from edge
+{lean}`i`, by an increasing change of time $`\varphi`. At each time $`t \in [0, n)` at which
+{lean}`poly` does not run along edge {lean}`i`, the time $`\varphi t` lies in $`[0, n + 1)`, and the
+new polygon is at the same point at time $`\varphi t`, running along an edge with the same
+direction. Explicitly, $`\varphi` is the identity up to the time {lean}`i`, at which edge {lean}`i`
+begins, and the shift by $`1` from the time $`i + 1`, at which it ends. -/
 theorem exists_strictMono_boundaryParam_insertVertex (c : P) :
     ∃ φ : ℝ → ℝ, StrictMono φ ∧ (∀ t ∈ Ico (0 : ℝ) n, edgeIndexAt n t ≠ i →
       φ t ∈ Ico (0 : ℝ) (n + 1 : ℕ) ∧

@@ -10,6 +10,8 @@ import TauCeti.Geometry.ScatteringDiagram.Path.Graph
 import TauCeti.Geometry.ScatteringDiagram.Path.Realization
 import TauCeti.Topology.ContinuousMap.Subdivision
 
+set_option doc.verso true
+
 /-!
 # Admissible square fillings with fixed boundary
 
@@ -20,11 +22,15 @@ times, are avoided. Each original patch and the convex hull of its new corners l
 common cover member. This enables local relations for wall crossings to be assembled along
 a homotopy.
 
-Adapted from `Mei/Geometry/Convex/Polyhedron/Filling.lean` and
-`Mei/Geometry/Convex/PolyhedralComplex/Filling/Local.lean` in
+Adapted from [Mei/Geometry/Convex/Polyhedron/Filling.lean][Filling] and
+[Mei/Geometry/Convex/PolyhedralComplex/Filling/Local.lean][Local] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei),
-commit `b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0).
+commit [b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0).
 Original copyright (c) 2026 Mei contributors.
+
+[Filling]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Convex/Polyhedron/Filling.lean
+[Local]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Convex/PolyhedralComplex/Filling/Local.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section
@@ -37,7 +43,7 @@ namespace TauCeti.WallComplement
 variable {V ι : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   {W : ι → Set V}
 
-/-- A vertex of the boundary of the `n` by `n` grid is on one of its four sides. -/
+/-- A vertex of the boundary of the {lean}`n` by {lean}`n` grid is on one of its four sides. -/
 private def IsGridBoundary {n : ℕ} (p : Fin (n + 1) × Fin (n + 1)) : Prop :=
   p.1 = 0 ∨ p.1 = Fin.last n ∨ p.2 = 0 ∨ p.2 = Fin.last n
 
@@ -94,11 +100,11 @@ private theorem exists_admissible_grid_placement [Countable ι]
   · simpa only [hvfix p ((hfree p).mp hp), dist_self] using hε
 
 /-- Subdivide a continuous square under a cover by neighbourhoods of its image points.
-On all four sides, times outside the countable set `S` must give allowed vertices.
-Two such times must give an admissible segment whenever no element of the finite set `T`
+On all four sides, times outside the countable set {lean}`S` must give allowed vertices.
+Two such times must give an admissible segment whenever no element of the finite set {lean}`T`
 lies strictly between them.
 
-The mesh retains every time in `T` and avoids `S`. Boundary vertices stay fixed.
+The mesh retains every time in {lean}`T` and avoids {lean}`S`. Boundary vertices stay fixed.
 Each interior vertex can be perturbed by less than any positive tolerance, with all grid
 edges admissible. The image of each original patch and the convex hull of its perturbed
 corners lie in the same cover member. -/

@@ -14,32 +14,42 @@ import TauCeti.Geometry.Manifold.Riemannian.LieDerivative.Gradient
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.Regularity
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Self-similar flows of gradient Ricci solitons
 
-For a smooth potential satisfying `Ric + Hess f = c g` with complete gradient, construct the
-metric obtained by pulling back along its gradient flow at time `-log (1 - 2 c t) / (2 c)`
-and multiplying by `1 - 2 c t`. For `c = 0` use autonomous time `t`. On `2 c t < 1` the smooth
-metric slices satisfy the pointwise Ricci flow equation, and their initial metric is `g`.
-Conversely, satisfying the Ricci equation at time zero forces the soliton equation.
+For a smooth potential satisfying $`\operatorname{Ric} + \operatorname{Hess} f = c g` with complete
+gradient, construct the metric obtained by pulling back along its gradient flow at time
+$`-\log(1 - 2 c t) / (2 c)` and multiplying by $`1 - 2 c t`. For $`c = 0` use autonomous time $`t`.
+On $`2 c t < 1` the smooth metric slices satisfy the pointwise Ricci flow equation, and their
+initial metric is $`g`. Conversely, satisfying the Ricci equation at time zero forces the soliton
+equation.
 
 The flow is defined using the original metric outside the positive-scale interval. All time
 PDE statements concern its interior; no joint smoothness of the metric family is asserted.
 
 ## Main results
 
-* `SatisfiesGradientRicciSolitonEquation`: the native soliton equation;
-  `satisfiesGradientRicciSolitonEquation_add_const_iff` shows invariance under potential shifts.
-* `gradientSolitonDiffeomorph` and `gradientSolitonFlow`: the reparametrized gradient flow and
-  the rescaled pullback metric.
-* `ricciTensor_gradientSolitonFlow`: Ricci naturality for this construction.
-* `hasDerivAt_inner_gradientSolitonFlow`: its pointwise Ricci flow equation.
-* `hasDerivAt_inner_gradientSolitonFlow_zero_iff`: the converse at the initial time.
+* {name (full := TauCeti.Manifold.SatisfiesGradientRicciSolitonEquation)}`SatisfiesGradientRicciSolitonEquation`:
+  the native soliton equation;
+  {name (full := TauCeti.Manifold.satisfiesGradientRicciSolitonEquation_add_const_iff)}`satisfiesGradientRicciSolitonEquation_add_const_iff`
+  shows invariance under potential shifts.
+* {forward (full := TauCeti.Manifold.gradientSolitonDiffeomorph)}`gradientSolitonDiffeomorph` and
+  {forward (full := TauCeti.Manifold.gradientSolitonFlow)}`gradientSolitonFlow`: the reparametrized
+  gradient flow and the rescaled pullback metric.
+* {forward (full := TauCeti.Manifold.ricciTensor_gradientSolitonFlow)}`ricciTensor_gradientSolitonFlow`:
+  Ricci naturality for this construction.
+* {forward (full := TauCeti.Manifold.hasDerivAt_inner_gradientSolitonFlow)}`hasDerivAt_inner_gradientSolitonFlow`:
+  its pointwise Ricci flow equation.
+* {forward (full := TauCeti.Manifold.hasDerivAt_inner_gradientSolitonFlow_zero_iff)}`hasDerivAt_inner_gradientSolitonFlow_zero_iff`:
+  the converse at the initial time.
 
 ## References
 
-* P. Topping, *Lectures on the Ricci flow*, §1.2.
+* P. Topping, _Lectures on the Ricci flow_, §1.2.
 * The public formalizations https://github.com/frenzymath/lean-eval-submissions and
   https://github.com/frenzymath/PoincareConjecture.
 -/
@@ -53,7 +63,7 @@ open scoped ContDiff Manifold Topology
 
 namespace TauCeti
 
-/-- The autonomous time of the soliton flow with metric scale `1 - 2 c t`. -/
+/-- The autonomous time of the soliton flow with metric scale $`1 - 2 c t`. -/
 def ricciSolitonTime (c t : ℝ) : ℝ :=
   if c = 0 then t else -Real.log (1 - 2 * c * t) / (2 * c)
 

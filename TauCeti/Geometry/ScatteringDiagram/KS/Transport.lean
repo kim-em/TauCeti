@@ -10,6 +10,8 @@ public import TauCeti.Geometry.ScatteringDiagram.KS.Completion
 import TauCeti.Analysis.Convex.Polyhedron.SignCell.Basic
 import TauCeti.Geometry.ScatteringDiagram.Path.Meridian
 
+set_option doc.verso true
+
 /-!
 # Sign factorization of KS transport
 
@@ -24,12 +26,15 @@ agree.
 
 ## References
 
-* T. Bridgeland, *Scattering diagrams, Hall algebras and stability conditions*, §3,
+* T. Bridgeland, _Scattering diagrams, Hall algebras and stability conditions_, §3,
   [arXiv:1603.00416v4](https://arxiv.org/abs/1603.00416v4).
-* Adapted from `Mei/Geometry/ScatteringDiagram/KS/Transport.lean` in
+* Adapted from [Mei/Geometry/ScatteringDiagram/KS/Transport.lean][Transport] in
   [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-  `b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0).
+  [b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0).
   Original copyright (c) 2026 Mei contributors. Original author: Claude Code.
+
+[Transport]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/ScatteringDiagram/KS/Transport.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section
@@ -48,8 +53,8 @@ variable {N V R L : Type*} [AddCommGroup N] [DecidableEq N]
 
 namespace KSSpace
 
-/-- A label supported on a set containing `x` belongs to the sign subgroup of sign `σ`
-for `φ` if every retained degree annihilated by `x` has that sign for `φ`. -/
+/-- A label supported on a set containing {lean}`x` belongs to the sign subgroup of sign {lean}`σ`
+for {lean}`φ` if every retained degree annihilated by {lean}`x` has that sign for {lean}`φ`. -/
 theorem labelSubgroup_le_truncatedSignSubgroup {S : Set V} {x : V} (hx : x ∈ S)
     {k : ℕ} {φ : N →+ ℝ} {σ : SignType}
     (hφ : ∀ n ∈ d.cutoff k \ {0}, s.evaluation x n = 0 → sign (φ n) = σ) :
@@ -109,9 +114,9 @@ private theorem sign_evaluation_right_of_crossing
   simpa only [sign_mul, Left.sign_neg, sign_pos ht'.1, sign_pos (sub_pos.mpr ht'.2), one_mul, hx]
     using congrArg (sign : ℝ → SignType) hmul
 
-/-- If all retained nonzero degrees have sign `σ ≠ 0` at the source, only degrees of
-sign `-σ` at the target can contribute to transport. If a character `φ` assigns a
-common sign `τ` to those degrees, transport lies in its sign-`τ` subgroup. -/
+/-- If all retained nonzero degrees have sign $`\sigma \ne 0` at the source, only degrees of
+sign $`-\sigma` at the target can contribute to transport. If a character {lean}`φ` assigns a
+common sign {lean}`τ` to those degrees, transport lies in its sign-{lean}`τ` subgroup. -/
 theorem IsConsistent.transport_mem_truncatedSignSubgroup {D : KSComplex s d ℒ C k}
     (hD : D.IsConsistent) {x y : WallComplement (fun P : C.walls => (P : Set V))}
     {σ τ : SignType} (hσ : σ ≠ 0)
@@ -163,7 +168,7 @@ private theorem transport_mem_outer_signSubgroups (hD : D.IsConsistent)
     (fun n hn => sign_neg (hb n hn)) hv)
 
 /-- If the extreme endpoints are positive and negative on the retained degrees,
-transport from the positive endpoint to `y` is the negative factor at `y` of the
+transport from the positive endpoint to {lean}`y` is the negative factor at {lean}`y` of the
 transport between the extreme endpoints. -/
 theorem IsConsistent.transport_eq_negative_sign_factor (hD : D.IsConsistent)
     (ha : ∀ n ∈ d.cutoff k \ {0}, 0 < s.evaluation a.val n)
@@ -292,7 +297,7 @@ theorem IsConsistent.transport_eq_negative_sign_factors (x y : D.Point) :
     PositiveDegrees.projection_completedSignFactorizationEquiv_symm]
   exact hD.level_transport_eq_negative_sign_factors (x.project k) (y.project k)
 
-/-- The label of a wall at order `k` is the projection of the middle factor of
+/-- The label of a wall at order {lean}`k` is the projection of the middle factor of
 the completed chamber transport, with respect to evaluation at a relative-interior point
 of the wall. -/
 theorem IsConsistent.level_label_eq_projection_middle_sign_factor {k : ℕ}

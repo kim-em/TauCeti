@@ -12,6 +12,8 @@ public import TauCeti.Geometry.RealAlgebraic.Stack.Sectors
 public import TauCeti.Analysis.Analytic.Submanifold.ZeroDimensional
 import Mathlib.Topology.Connected.TotallyDisconnected
 
+set_option doc.verso true
+
 /-!
 # Simultaneous delineating refinement over a point
 
@@ -29,9 +31,9 @@ The empty family and zero polynomials are allowed.
 
 ## References
 
-* S. McCallum, *An improved projection operation for cylindrical algebraic decomposition*,
+* S. McCallum, _An improved projection operation for cylindrical algebraic decomposition_,
   Springer (1998), 242–268.
-* C. W. Brown, *The McCallum projection, lifting, and order-invariance*, technical report
+* C. W. Brown, _The McCallum projection, lifting, and order-invariance_, technical report
   USNA-CS-TR-2005-02, U.S. Naval Academy (2005).
 -/
 

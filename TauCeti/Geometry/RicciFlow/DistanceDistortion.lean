@@ -16,6 +16,8 @@ import TauCeti.Geometry.Manifold.Riemannian.Isometry.Distance
 import TauCeti.Geometry.Manifold.Riemannian.WithMetric.Isometry
 import TauCeti.Geometry.RicciFlow.Curve.Length
 
+set_option doc.verso true
+
 /-!
 # Additive distance distortion under Ricci flow
 
@@ -26,7 +28,7 @@ distance loss.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Claim 3.23,
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Claim 3.23,
   Corollary 3.26, and Claim 9.47.
 * [Lean evaluation submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [Poincaré Conjecture](https://github.com/frenzymath/PoincareConjecture)
@@ -150,8 +152,8 @@ private theorem IsRicciFlowOn.exists_distance_upper_support
       ((contMDiff_toWithMetric (g := g u)).comp (hγd.of_le one_le_two)).contMDiffOn zero_le_one
   · exact neg_le_neg hnormal
 
-/-- An upper Ricci bound on an open ball centered at `x` and containing `y` at each interior
-time bounds additive distance loss on the closed time interval. The interior slices must be
+/-- An upper Ricci bound on an open ball centered at {lean}`x` and containing {lean}`y` at each
+interior time bounds additive distance loss on the closed time interval. The interior slices must be
 complete, and the fixed-endpoint distance must be continuous on the closed interval. -/
 theorem IsRicciFlowOn.toReal_riemannianEDist_le_add_of_ricciTensor_le_on_balls
     (hflow : IsRicciFlowOn g S) (hab : a ≤ b) (hS : Ioo a b ⊆ interior S)

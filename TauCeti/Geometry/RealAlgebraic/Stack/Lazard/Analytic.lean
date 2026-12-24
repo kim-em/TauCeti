@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Geometry.RealAlgebraic.Stack.Lazard.Basic
 public import TauCeti.Geometry.RealAlgebraic.Stack.Sectors
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Analytic cells of Lazard stacks
@@ -18,9 +21,9 @@ including liftings where ordinary polynomial fibers are nullified.
 
 ## Main declarations
 
-* `TauCeti.LazardDelineation.isAnalyticSubmanifold_sectionSet`: every ambient section over an
-  analytic submanifold is analytic of the same dimension.
-* `TauCeti.LazardDelineation.exists_isAnalyticSubmanifold_of_mem_stackCells`: every ambient
+* {forward}`TauCeti.LazardDelineation.isAnalyticSubmanifold_sectionSet`: every ambient section over
+  an analytic submanifold is analytic of the same dimension.
+* {forward}`TauCeti.LazardDelineation.exists_isAnalyticSubmanifold_of_mem_stackCells`: every ambient
   stack cell over an analytic submanifold is analytic, with the section or sector dimension.
 
 ## References
@@ -47,8 +50,8 @@ theorem isAnalyticSubmanifold_sectionSet (hS : IsAnalyticSubmanifold d S) (i : F
   exact isAnalyticSubmanifold_image_cylinder_sectionSet hS i hr
     (D.analyticOnSubmanifold_root hS i hr)
 
-/-- Every ambient cell of a Lazard delineation over a `d`-dimensional analytic submanifold is
-analytic, of dimension `d` for sections and `d + 1` for sectors. -/
+/-- Every ambient cell of a Lazard delineation over a {lean}`d`-dimensional analytic submanifold is
+analytic, of dimension {lean}`d` for sections and $`d + 1` for sectors. -/
 theorem exists_isAnalyticSubmanifold_of_mem_stackCells (hS : IsAnalyticSubmanifold d S)
     {E : Set (Fin (n + 1) → ℝ)} (hE : E ∈ stackCells S D.root) :
     ∃ e, (e = d ∨ e = d + 1) ∧ IsAnalyticSubmanifold e E := by

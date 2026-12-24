@@ -8,6 +8,9 @@ module
 public import Mathlib.LinearAlgebra.AffineSpace.AffineEquiv
 public import TauCeti.Geometry.RealAlgebraic.Semialgebraic.Basic
 import TauCeti.Algebra.MvPolynomial.AffineMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semialgebraic functions
@@ -18,29 +21,30 @@ union of the input and output coordinates.  Requiring the specified domain to be
 useful before projection closure is available: semialgebraicity of a graph alone does not yet let
 us recover its projection onto the input coordinates.
 
-This file gives the graph predicate its basic API.  It proves restriction, congruence, and
+This file gives the graph predicate its basic API. It proves restriction, congruence, and
 piecewise-gluing laws and shows that polynomial maps, affine maps on finite-dimensional coordinate
-spaces (`AffineMap.isSemialgebraicOn`, `AffineMap.isSemialgebraicMap`,
-`TauCeti.IsSemialgebraic.preimage_affineMap`, `TauCeti.IsSemialgebraic.image_affineEquiv`,
-`AffineMap.isSemialgebraic_pos`), coordinatewise
-rational maps over a linearly ordered field (`TauCeti.isSemialgebraicOn_eval_div`,
-`TauCeti.isSemialgebraicMap_eval_div`), and more generally functions whose graph over a
-semialgebraic domain is cut out by polynomial equations
-(`TauCeti.isSemialgebraicOn_of_forall_eq_iff`), are semialgebraic.  It also proves the operations
-whose graphs are inverse images of the given graphs, so that no coordinate has to be eliminated:
-pairing two functions on the same domain (`TauCeti.IsSemialgebraicOn.sumElim`), assembling a
-function from its coordinates (`TauCeti.IsSemialgebraicOn.pi`), precomposition with a polynomial
-map (`TauCeti.IsSemialgebraicOn.comp_eval`), constant fibers and their complements
-(`TauCeti.IsSemialgebraicOn.isSemialgebraic_inter_setOf_eq_const`,
-`TauCeti.IsSemialgebraicOn.isSemialgebraic_inter_setOf_ne_const`), pointwise negation
-(`TauCeti.IsSemialgebraicOn.neg`), coordinatewise reciprocal over a field
-(`TauCeti.isSemialgebraicOn_inv`, `TauCeti.isSemialgebraicMap_inv`), and bijective changes of the
-input or output coordinates (`TauCeti.isSemialgebraicOn_preimage_comp_equiv_iff`,
-`TauCeti.isSemialgebraicOn_comp_equiv_iff`).  It deliberately does not assert closure under
+spaces ({forward}`AffineMap.isSemialgebraicOn`, {forward}`AffineMap.isSemialgebraicMap`,
+{forward}`TauCeti.IsSemialgebraic.preimage_affineMap`,
+{forward}`TauCeti.IsSemialgebraic.image_affineEquiv`, {forward}`AffineMap.isSemialgebraic_pos`),
+coordinatewise rational maps over a linearly ordered field
+({forward}`TauCeti.isSemialgebraicOn_eval_div`, {forward}`TauCeti.isSemialgebraicMap_eval_div`), and
+more generally functions whose graph over a semialgebraic domain is cut out by polynomial equations
+({forward}`TauCeti.isSemialgebraicOn_of_forall_eq_iff`), are semialgebraic. It also proves the
+operations whose graphs are inverse images of the given graphs, so that no coordinate has to be
+eliminated: pairing two functions on the same domain ({forward}`TauCeti.IsSemialgebraicOn.sumElim`),
+assembling a function from its coordinates ({forward}`TauCeti.IsSemialgebraicOn.pi`), precomposition
+with a polynomial map ({forward}`TauCeti.IsSemialgebraicOn.comp_eval`), constant fibers and their
+complements ({forward}`TauCeti.IsSemialgebraicOn.isSemialgebraic_inter_setOf_eq_const`,
+{forward}`TauCeti.IsSemialgebraicOn.isSemialgebraic_inter_setOf_ne_const`), pointwise negation
+({forward}`TauCeti.IsSemialgebraicOn.neg`), coordinatewise reciprocal over a field
+({forward}`TauCeti.isSemialgebraicOn_inv`, {forward}`TauCeti.isSemialgebraicMap_inv`), and bijective
+changes of the input or output coordinates
+({forward}`TauCeti.isSemialgebraicOn_preimage_comp_equiv_iff`,
+{forward}`TauCeti.isSemialgebraicOn_comp_equiv_iff`). It deliberately does not assert closure under
 arbitrary composition, whose graph generally requires eliminating the intermediate coordinates;
 images, inverse images, composition, and pointwise sums, products, differences, reciprocals, and
 quotients are derived from projection closure in
-`TauCeti.Geometry.RealAlgebraic.Semialgebraic.Image`.
+{module -checked}`TauCeti.Geometry.RealAlgebraic.Semialgebraic.Image`.
 
 ## References
 
@@ -48,9 +52,10 @@ S. Basu, R. Pollack, and M.-F. Roy,
 [Algorithms in Real Algebraic Geometry](https://doi.org/10.1007/3-540-33099-2),
 second edition, Chapter 2.
 
-`TauCeti.isSemialgebraicOn_of_forall_eq_iff` is adapted from its complex-coordinate counterpart
-`TauCeti.isSemialgebraicOn_complexToRealPi_of_forall_eq_iff` in
-`TauCeti.Geometry.RealAlgebraic.Semialgebraic.Complex`.
+{forward}`TauCeti.isSemialgebraicOn_of_forall_eq_iff` is adapted from its complex-coordinate
+counterpart
+{name (scope := "TauCeti.Geometry.RealAlgebraic.Semialgebraic.Complex")}`TauCeti.isSemialgebraicOn_complexToRealPi_of_forall_eq_iff`
+in {module -checked}`TauCeti.Geometry.RealAlgebraic.Semialgebraic.Complex`.
 -/
 
 public section
@@ -61,8 +66,9 @@ namespace TauCeti
 
 variable {σ τ R : Type*} [CommRing R] [LinearOrder R]
 
-/-- A function `f : (σ → R) → (τ → R)` is semialgebraic on `s` if `s` is semialgebraic and the
-graph of `f` over `s`, encoded in the coordinate space `σ ⊕ τ → R`, is semialgebraic. -/
+/-- A function $`f : (\sigma \to R) \to (\tau \to R)` is semialgebraic on {lean}`s` if {lean}`s` is
+semialgebraic and the graph of {lean}`f` over {lean}`s`, encoded in the coordinate space
+$`\sigma \oplus \tau \to R`, is semialgebraic. -/
 def IsSemialgebraicOn (f : (σ → R) → (τ → R)) (s : Set (σ → R)) : Prop :=
   IsSemialgebraic s ∧
     IsSemialgebraic (Equiv.sumArrowEquivProdArrow σ τ R ⁻¹' s.graphOn f)
@@ -91,8 +97,9 @@ theorem isSemialgebraicMap_def {f : (σ → R) → (τ → R)} :
   simp [IsSemialgebraicMap, IsSemialgebraicOn]
 
 omit [CommRing R] [LinearOrder R] in
-/-- A point of `σ ⊕ τ → R` lies on the encoded graph of `f` over `s` exactly when its input
-coordinates lie in `s` and `f` sends them to its output coordinates. -/
+/-- A point of $`\sigma \oplus \tau \to R` lies on the encoded graph of {lean}`f` over {lean}`s`
+exactly when its input coordinates lie in {lean}`s` and {lean}`f` sends them to its output
+coordinates. -/
 theorem mem_preimage_sumArrowEquivProdArrow_graphOn {f : (σ → R) → (τ → R)} {s : Set (σ → R)}
     {z : σ ⊕ τ → R} :
     z ∈ Equiv.sumArrowEquivProdArrow σ τ R ⁻¹' s.graphOn f ↔
@@ -102,7 +109,7 @@ theorem mem_preimage_sumArrowEquivProdArrow_graphOn {f : (σ → R) → (τ → 
   rfl
 
 omit [CommRing R] [LinearOrder R] in
-/-- Membership in a scalar graph encoded using `Unit` output coordinates is given by the
+/-- Membership in a scalar graph encoded using {name}`Unit` output coordinates is given by the
 input-domain condition and equality of the scalar output coordinate. -/
 theorem mem_preimage_sumArrowEquivProdArrow_scalar_graphOn {f : (σ → R) → R}
     {s : Set (σ → R)} {z : σ ⊕ Unit → R} :
@@ -186,9 +193,9 @@ theorem IsSemialgebraicOn.glue {f g h : (σ → R) → (τ → R)} {s t : Set (�
 
 section PolynomialMap
 
-/-- A function is semialgebraic on a semialgebraic domain `s` when its graph over `s` is cut out
-by finitely many polynomial equations in the input and output coordinates: for `x ∈ s`, `f x = y`
-exactly when every `p k` vanishes at `Sum.elim x y`. -/
+/-- A function is semialgebraic on a semialgebraic domain {lean}`s` when its graph over {lean}`s` is
+cut out by finitely many polynomial equations in the input and output coordinates: for $`x \in s`,
+$`f(x) = y` exactly when every $`p(k)` vanishes at {forward_lean}`Sum.elim x y`. -/
 theorem isSemialgebraicOn_of_forall_eq_iff {ι : Type*} [Finite ι] {f : (σ → R) → (τ → R)}
     {s : Set (σ → R)} (hs : IsSemialgebraic s) (p : ι → MvPolynomial (σ ⊕ τ) R)
     (hp : ∀ x ∈ s, ∀ y, f x = y ↔ ∀ k, eval (Sum.elim x y) (p k) = 0) :
@@ -217,8 +224,9 @@ theorem isSemialgebraicMap_eval [Finite τ] (p : τ → MvPolynomial σ R) :
   exact isSemialgebraicOn_eval p isSemialgebraic_univ
 
 /-- Over a linearly ordered field, a coordinatewise rational map
-`x ↦ (eval x (N i) / eval x (D i))` (with Lean's total division `a / 0 = 0`) into a
-finite-dimensional coordinate space is semialgebraic on every semialgebraic domain. -/
+$`x \mapsto \operatorname{eval}(x, N(i)) / \operatorname{eval}(x, D(i))` (with Lean's total division
+$`a / 0 = 0`) into a finite-dimensional coordinate space is semialgebraic on every semialgebraic
+domain. -/
 theorem isSemialgebraicOn_eval_div {K : Type*} [Field K] [LinearOrder K] [Finite τ]
     (N D : τ → MvPolynomial σ K) {s : Set (σ → K)} (hs : IsSemialgebraic s) :
     IsSemialgebraicOn (fun x i ↦ eval x (N i) / eval x (D i)) s := by
@@ -241,7 +249,8 @@ theorem isSemialgebraicOn_eval_div {K : Type*} [Field K] [LinearOrder K] [Finite
     rw [div_eq_iff hD, mul_comm, eq_comm]
 
 /-- Over a linearly ordered field, a coordinatewise rational map
-`x ↦ (eval x (N i) / eval x (D i))` into a finite-dimensional coordinate space is semialgebraic. -/
+$`x \mapsto \operatorname{eval}(x, N(i)) / \operatorname{eval}(x, D(i))` into a finite-dimensional
+coordinate space is semialgebraic. -/
 theorem isSemialgebraicMap_eval_div {K : Type*} [Field K] [LinearOrder K] [Finite τ]
     (N D : τ → MvPolynomial σ K) :
     IsSemialgebraicMap (fun x i ↦ eval x (N i) / eval x (D i)) := by
@@ -307,8 +316,8 @@ theorem IsSemialgebraic.image_affineEquiv [Finite τ] {s : Set (σ → R)}
   rw [← e.preimage_symm, ← e.symm.coe_toAffineMap]
   exact hs.preimage_affineMap e.symm.toAffineMap
 
-/-- Strict scalar affine positivity conditions on `σ → R` (`Finite σ`) cut out semialgebraic open
-half-spaces. -/
+/-- Strict scalar affine positivity conditions on $`\sigma \to R` ({lean}`Finite σ`) cut out
+semialgebraic open half-spaces. -/
 theorem _root_.AffineMap.isSemialgebraic_pos [Finite σ] (f : (σ → R) →ᵃ[R] R) :
     IsSemialgebraic {x : σ → R | 0 < f x} := by
   simpa using (isSemialgebraic_eval_pos (X () : MvPolynomial Unit R)).preimage_affineMap
@@ -380,9 +389,9 @@ theorem IsSemialgebraicMap.comp_eval {f : (σ → R) → (τ → R)} (hf : IsSem
     (p : σ → MvPolynomial σ' R) : IsSemialgebraicMap (f ∘ fun x i => eval x (p i)) := by
   simpa using (isSemialgebraicOn_univ.2 hf).comp_eval p
 
-/-- The fiber of a semialgebraic function over a constant value `c` inside its domain is
+/-- The fiber of a semialgebraic function over a constant value {lean}`c` inside its domain is
 semialgebraic. No projection is needed: the fiber is the inverse image of the graph under the
-polynomial slice `x ↦ (x, c)`. -/
+polynomial slice $`x \mapsto (x, c)`. -/
 theorem IsSemialgebraicOn.isSemialgebraic_inter_setOf_eq_const {f : (σ → R) → (τ → R)}
     {s : Set (σ → R)} (hf : IsSemialgebraicOn f s) (c : τ → R) :
     IsSemialgebraic (s ∩ {x | f x = c}) := by
@@ -457,16 +466,16 @@ end Operations
 
 section Reciprocal
 
-/-- Over a linearly ordered field, the coordinatewise reciprocal map `x ↦ x⁻¹` (with `0⁻¹ = 0`) is
-semialgebraic on every semialgebraic domain. No projection closure or nonvanishing hypothesis is
-needed: it is the coordinatewise rational map `x ↦ 1 / x`. -/
+/-- Over a linearly ordered field, the coordinatewise reciprocal map $`x \mapsto x^{-1}` (with
+$`0^{-1} = 0`) is semialgebraic on every semialgebraic domain. No projection closure or nonvanishing
+hypothesis is needed: it is the coordinatewise rational map $`x \mapsto 1 / x`. -/
 theorem isSemialgebraicOn_inv {K : Type*} [Field K] [LinearOrder K] [Finite τ]
     {s : Set (τ → K)} (hs : IsSemialgebraic s) :
     IsSemialgebraicOn (Inv.inv : (τ → K) → (τ → K)) s :=
   (isSemialgebraicOn_eval_div (fun _ ↦ 1) X hs).congr fun x _ ↦ by ext i; simp [one_div]
 
-/-- Over a linearly ordered field, the coordinatewise reciprocal map `x ↦ x⁻¹` (with `0⁻¹ = 0`) is
-a semialgebraic map. -/
+/-- Over a linearly ordered field, the coordinatewise reciprocal map $`x \mapsto x^{-1}` (with
+$`0^{-1} = 0`) is a semialgebraic map. -/
 theorem isSemialgebraicMap_inv {K : Type*} [Field K] [LinearOrder K] [Finite τ] :
     IsSemialgebraicMap (Inv.inv : (τ → K) → (τ → K)) :=
   isSemialgebraicOn_univ.1 (isSemialgebraicOn_inv isSemialgebraic_univ)

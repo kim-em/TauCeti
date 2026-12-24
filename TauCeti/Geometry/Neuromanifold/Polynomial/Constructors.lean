@@ -11,41 +11,55 @@ public import TauCeti.Geometry.Neuromanifold.Activation
 public import TauCeti.Geometry.Neuromanifold.Convolution.Basic
 public import TauCeti.Geometry.Neuromanifold.Dense
 public import TauCeti.Geometry.Neuromanifold.Polynomial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Constructors of jointly polynomial models
 
-A tuple `P : J → MvPolynomial (W ⊕ I) K` supplies the realization map
-`polynomialRealization P`. This file builds such tuples from smaller pieces and proves that
-each construction realizes the expected map, as an equality of realization maps:
+A tuple $`P` of type {forward_lean (ns := TauCeti.Neuromanifold)}`J → MvPolynomial (W ⊕ I) K`
+supplies the realization map $`\operatorname{polynomialRealization}(P)`. This file builds such
+tuples from smaller pieces and proves that each construction realizes the expected map, as an
+equality of realization maps:
 
 * constant tuples realize constant maps, and the variables realize coordinate projections
   of the input or of the parameters;
-* `Sum.elim P Q` pairs two models with the same parameters and inputs;
-* `polynomialReparametrize R P` substitutes polynomials `R` in new parameters for the old
-  parameters, and realizes `P` at the evaluated parameters;
-* `polynomialCompose P Q` substitutes the outputs of `P` for the inputs of `Q`, and realizes
-  `compose (polynomialRealization P) (polynomialRealization Q)` after splitting the parameters
-  with `Equiv.sumArrowEquivProdArrow`.
+* {forward_lean}`Sum.elim P Q` pairs two models with the same parameters and inputs;
+* {forward (full := TauCeti.Neuromanifold.polynomialReparametrize)}`polynomialReparametrize` applied
+  to $`R` and $`P` substitutes polynomials $`R` in new parameters for the old parameters, and
+  realizes $`P` at the evaluated parameters;
+* {forward (full := TauCeti.Neuromanifold.polynomialCompose)}`polynomialCompose` applied to $`P` and
+  $`Q` substitutes the outputs of $`P` for the inputs of $`Q`, and realizes
+  $`\operatorname{compose}(\operatorname{polynomialRealization}(P), \operatorname{polynomialRealization}(Q))`
+  after splitting the parameters with {name}`Equiv.sumArrowEquivProdArrow`.
 
 On collected input polynomials, reparametrization substitutes into the parameter coefficients
-(`inputPolynomial_polynomialReparametrize`) and composition substitutes the collected input
-polynomials of `P` for the inputs of `Q` (`inputPolynomial_polynomialCompose`).
+({forward (full := TauCeti.Neuromanifold.inputPolynomial_polynomialReparametrize)}`inputPolynomial_polynomialReparametrize`)
+and composition substitutes the collected input polynomials of $`P` for the inputs of $`Q`
+({forward (full := TauCeti.Neuromanifold.inputPolynomial_polynomialCompose)}`inputPolynomial_polynomialCompose`).
 
-The concrete layers are polynomial models: `polynomialDense` and `polynomialLinear` realize
-the dense affine and linear layers after the identifications `denseParameterEquiv` and
-`linearParameterEquiv` of their parameter index types with matrices and bias vectors;
-`polynomialConvolution` and `polynomialAffineConvolution` realize valid convolution;
-`polynomialActivation p` realizes the coordinatewise activation by the polynomial `p`.
-Since the identifications are equivalences, the polynomial and the original layers have the
-same realized functions. The identity and monomial activations are the input variables and
-their powers. Composing these layers with `polynomialCompose` presents a layer-by-layer network
-with polynomial activations as a single jointly polynomial model.
+The concrete layers are polynomial models:
+{forward (full := TauCeti.Neuromanifold.polynomialDense)}`polynomialDense` and
+{forward (full := TauCeti.Neuromanifold.polynomialLinear)}`polynomialLinear` realize the dense
+affine and linear layers after the identifications
+{forward_lean (ns := TauCeti.Neuromanifold)}`denseParameterEquiv` and
+{forward_lean (ns := TauCeti.Neuromanifold)}`linearParameterEquiv` of their parameter index types
+with matrices and bias vectors;
+{forward (full := TauCeti.Neuromanifold.polynomialConvolution)}`polynomialConvolution` and
+{forward (full := TauCeti.Neuromanifold.polynomialAffineConvolution)}`polynomialAffineConvolution`
+realize valid convolution;
+{forward (full := TauCeti.Neuromanifold.polynomialActivation)}`polynomialActivation` applied to $`p`
+realizes the coordinatewise activation by the polynomial $`p`. Since the identifications are
+equivalences, the polynomial and the original layers have the same realized functions. The identity
+and monomial activations are the input variables and their powers. Composing these layers with
+{forward (full := TauCeti.Neuromanifold.polynomialCompose)}`polynomialCompose` presents a
+layer-by-layer network with polynomial activations as a single jointly polynomial model.
 
 The jointly polynomial setting follows Marchetti–Shahverdi–Mereta–Trager–Kohn,
-*Algebra Unveils Deep Learning — An Invitation to Neuroalgebraic Geometry*,
+_Algebra Unveils Deep Learning — An Invitation to Neuroalgebraic Geometry_,
 [arXiv:2501.18915v2](https://arxiv.org/abs/2501.18915v2), §3.1. Substitution is Mathlib's
-`MvPolynomial.aeval`, evaluated with `MvPolynomial.comp_aeval_apply`.
+{name}`MvPolynomial.aeval`, evaluated with {name}`MvPolynomial.comp_aeval_apply`.
 -/
 
 public section
@@ -95,7 +109,7 @@ end Basic
 
 section Substitution
 
-/-- Substitute a polynomial `R i` in the new parameters `W'` for each old parameter `i`,
+/-- Substitute a polynomial $`R(i)` in the new parameters {lean}`W'` for each old parameter $`i`,
 leaving the input variables unchanged. -/
 def polynomialReparametrize (R : W → MvPolynomial W' K) (P : J → MvPolynomial (W ⊕ I) K) :
     J → MvPolynomial (W' ⊕ I) K :=
@@ -107,7 +121,7 @@ theorem polynomialReparametrize_apply (R : W → MvPolynomial W' K)
     polynomialReparametrize R P j =
       aeval (Sum.elim (fun i => rename Sum.inl (R i)) (fun a => X (Sum.inr a))) (P j) := (rfl)
 
-/-- Substituting polynomials `R` for the parameters substitutes them into the parameter
+/-- Substituting polynomials {lean}`R` for the parameters substitutes them into the parameter
 coefficients of each collected input polynomial. -/
 @[simp] theorem inputPolynomial_polynomialReparametrize (R : W → MvPolynomial W' K)
     (P : J → MvPolynomial (W ⊕ I) K) (j : J) :
@@ -133,15 +147,15 @@ polynomial parameters. -/
   refine congrArg (fun F => aeval F (P j)) (funext fun i => ?_)
   cases i <;> simp [eval_rename, Function.comp_def]
 
-/-- Substitute the outputs of `P` for the input variables of `Q`. The parameters of the
-composite are those of `P` followed by those of `Q`. -/
+/-- Substitute the outputs of {lean}`P` for the input variables of {lean}`Q`. The parameters of the
+composite are those of {lean}`P` followed by those of {lean}`Q`. -/
 def polynomialCompose (P : J → MvPolynomial (W ⊕ I) K) (Q : L → MvPolynomial (V ⊕ J) K) :
     L → MvPolynomial ((W ⊕ V) ⊕ I) K :=
   fun l => aeval (Sum.elim (fun v => X (Sum.inl (Sum.inr v)))
     (fun j => rename (Sum.map Sum.inl id) (P j))) (Q l)
 
-/-- Each output of a composite model is the substitution of the outputs of `P` into the
-corresponding output of `Q`. -/
+/-- Each output of a composite model is the substitution of the outputs of {lean}`P` into the
+corresponding output of {lean}`Q`. -/
 theorem polynomialCompose_apply (P : J → MvPolynomial (W ⊕ I) K)
     (Q : L → MvPolynomial (V ⊕ J) K) (l : L) :
     polynomialCompose P Q l =
@@ -149,7 +163,7 @@ theorem polynomialCompose_apply (P : J → MvPolynomial (W ⊕ I) K)
         (fun j => rename (Sum.map Sum.inl id) (P j))) (Q l) := (rfl)
 
 /-- Collecting the inputs of a composite model substitutes the collected input polynomials of
-`P`, with parameters renamed into the composite parameters, for the inputs of `Q`. -/
+{lean}`P`, with parameters renamed into the composite parameters, for the inputs of {lean}`Q`. -/
 theorem inputPolynomial_polynomialCompose (P : J → MvPolynomial (W ⊕ I) K)
     (Q : L → MvPolynomial (V ⊕ J) K) (l : L) :
     inputPolynomial (polynomialCompose P Q) l =
@@ -173,7 +187,7 @@ theorem inputPolynomial_polynomialCompose (P : J → MvPolynomial (W ⊕ I) K)
   | mul_X p i hp => cases i <;> simp [hp, hP]
 
 /-- Composition by polynomial substitution realizes the composite of the two realization
-maps, after splitting the parameters into those of `P` and those of `Q`. -/
+maps, after splitting the parameters into those of {lean}`P` and those of {lean}`Q`. -/
 @[simp] theorem polynomialRealization_polynomialCompose (P : J → MvPolynomial (W ⊕ I) K)
     (Q : L → MvPolynomial (V ⊕ J) K) :
     polynomialRealization (polynomialCompose P Q) =
@@ -204,12 +218,12 @@ section Layers
 
 variable {ι ο : Type*} [Fintype ι]
 
-/-- The linear layer as a polynomial model: output `o` is `∑ i, A o i * x i`, with one
+/-- The linear layer as a polynomial model: output $`o` is $`\sum_i A(o, i) \cdot x(i)`, with one
 parameter variable for each matrix entry. -/
 def polynomialLinear : ο → MvPolynomial (ο × ι ⊕ ι) K :=
   fun o => ∑ i, X (Sum.inl (o, i)) * X (Sum.inr i)
 
-/-- Output `o` of the polynomial linear layer. -/
+/-- Output {lean}`o` of the polynomial linear layer. -/
 theorem polynomialLinear_apply (o : ο) :
     (polynomialLinear o : MvPolynomial (ο × ι ⊕ ι) K) =
       ∑ i, X (Sum.inl (o, i)) * X (Sum.inr i) := (rfl)
@@ -235,12 +249,13 @@ theorem realizedFunctions_polynomialLinear :
   rw [polynomialRealization_polynomialLinear, realizedFunctions_def, realizedFunctions_def,
     (linearParameterEquiv K ο ι).surjective.range_comp]
 
-/-- The dense affine layer as a polynomial model: output `o` is `∑ i, A o i * x i + b o`,
-with one parameter variable for each matrix entry and each bias coordinate. -/
+/-- The dense affine layer as a polynomial model: output $`o` is
+$`\sum_i A(o, i) \cdot x(i) + b(o)`, with one parameter variable for each matrix entry and each bias
+coordinate. -/
 def polynomialDense : ο → MvPolynomial ((ο × ι ⊕ ο) ⊕ ι) K :=
   fun o => ∑ i, X (Sum.inl (Sum.inl (o, i))) * X (Sum.inr i) + X (Sum.inl (Sum.inr o))
 
-/-- Output `o` of the polynomial dense layer. -/
+/-- Output {lean}`o` of the polynomial dense layer. -/
 theorem polynomialDense_apply (o : ο) :
     (polynomialDense o : MvPolynomial ((ο × ι ⊕ ο) ⊕ ι) K) =
       ∑ i, X (Sum.inl (Sum.inl (o, i))) * X (Sum.inr i) + X (Sum.inl (Sum.inr o)) := (rfl)
@@ -266,12 +281,13 @@ section Activation
 
 variable {ι : Type*}
 
-/-- The coordinatewise activation by a polynomial `p`, as a polynomial model whose
-parameters `W` do not occur. -/
+/-- The coordinatewise activation by a polynomial {lean}`p`, as a polynomial model whose
+parameters {lean}`W` do not occur. -/
 def polynomialActivation (p : Polynomial K) : ι → MvPolynomial (W ⊕ ι) K :=
   fun i => Polynomial.aeval (X (Sum.inr i)) p
 
-/-- Output `i` of a polynomial activation is `p` evaluated at the input variable `i`. -/
+/-- Output {lean}`i` of a polynomial activation is {lean}`p` evaluated at the input variable
+{lean}`i`. -/
 theorem polynomialActivation_apply (p : Polynomial K) (i : ι) :
     polynomialActivation (W := W) p i = Polynomial.aeval (X (Sum.inr i)) p := (rfl)
 
@@ -291,7 +307,7 @@ theorem polynomialRealization_polynomialActivation (p : Polynomial K) (w : W →
   funext i
   simp [polynomialActivation]
 
-/-- The monomial activation `t ↦ t ^ r` is the `r`th power of the input variable. -/
+/-- The monomial activation $`t \mapsto t^r` is the {lean}`r`th power of the input variable. -/
 @[simp] theorem polynomialActivation_X_pow (r : ℕ) :
     polynomialActivation (W := W) (ι := ι) (Polynomial.X ^ r : Polynomial K) =
       fun i => X (Sum.inr i) ^ r := by
@@ -308,7 +324,7 @@ variable {n k s m : ℕ}
 def polynomialConvolution (h : n = s * (m - 1) + k) : Fin m → MvPolynomial (Fin k ⊕ Fin n) K :=
   fun i => ∑ j, X (Sum.inl j) * X (Sum.inr (convolutionIndex h i j))
 
-/-- Output `i` of the polynomial convolution. -/
+/-- Output {lean}`i` of the polynomial convolution. -/
 theorem polynomialConvolution_apply (h : n = s * (m - 1) + k) (i : Fin m) :
     (polynomialConvolution h i : MvPolynomial (Fin k ⊕ Fin n) K) =
       ∑ j, X (Sum.inl j) * X (Sum.inr (convolutionIndex h i j)) := (rfl)
@@ -326,7 +342,7 @@ def polynomialAffineConvolution (h : n = s * (m - 1) + k) :
   fun i => ∑ j, X (Sum.inl (Sum.inl j)) * X (Sum.inr (convolutionIndex h i j)) +
     X (Sum.inl (Sum.inr ()))
 
-/-- Output `i` of the polynomial affine convolution. -/
+/-- Output {lean}`i` of the polynomial affine convolution. -/
 theorem polynomialAffineConvolution_apply (h : n = s * (m - 1) + k) (i : Fin m) :
     (polynomialAffineConvolution h i : MvPolynomial ((Fin k ⊕ Unit) ⊕ Fin n) K) =
       ∑ j, X (Sum.inl (Sum.inl j)) * X (Sum.inr (convolutionIndex h i j)) +

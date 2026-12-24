@@ -12,15 +12,18 @@ import TauCeti.Geometry.Manifold.MFDeriv.Exp
 import TauCeti.Geometry.Manifold.IsManifold.Basic
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 
+set_option doc.verso true
+
 /-!
 # Conservation laws and a Ricci bound for surface gradient solitons
 
-For a smooth potential satisfying `Ric + Hess f = ρg` on a Riemannian surface, we prove
-`dR = R df` and show that the weighted scalar curvature `R exp(-f)` is constant on each
-connected component. The Hamilton conservation law comes from
-`SatisfiesGradientRicciSolitonEquation.hamilton_eq` in `Soliton/Conservation.lean`. If
-`ρ > 0` and the scalar curvature is positive at one point of a preconnected surface, these
-laws give a uniform positive Ricci lower bound.
+For a smooth potential satisfying $`\operatorname{Ric} + \operatorname{Hess} f = \rho g` on a
+Riemannian surface, we prove $`dR = R\, df` and show that the weighted scalar curvature
+$`R \exp(-f)` is constant on each connected component. The Hamilton conservation law comes from
+{name (full := TauCeti.Manifold.SatisfiesGradientRicciSolitonEquation.hamilton_eq)}`SatisfiesGradientRicciSolitonEquation.hamilton_eq`
+in {module}`TauCeti.Geometry.RicciFlow.Soliton.Conservation`. If $`\rho > 0` and the scalar
+curvature is positive at one point of a preconnected surface, these laws give a uniform positive
+Ricci lower bound.
 
 This supplies the curvature bound used in the compactness argument for two-dimensional
 shrinking models. Compactness and classification require further arguments. All statements
@@ -28,7 +31,7 @@ here concern smooth potentials.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Corollary 9.50.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Corollary 9.50.
   This file supplies the curvature-bound step of that result.
 * Public formalizations:
   [frenzymath/lean-eval-submissions](https://github.com/frenzymath/lean-eval-submissions)
@@ -62,7 +65,7 @@ theorem hessian_eq_of_surface_soliton (hn : Module.finrank ℝ E = 2) {f : M →
   simp only [LinearMap.smul_apply, innerₗ_apply_apply, smul_eq_mul] at h
   linarith
 
-/-- The scalar curvature of a smooth surface gradient soliton satisfies `dR = R df`. -/
+/-- The scalar curvature of a smooth surface gradient soliton satisfies $`dR = R\, df`. -/
 theorem mvfderiv_scalarCurvature_of_surface_soliton (hn : Module.finrank ℝ E = 2)
     {f : M → ℝ} {ρ : ℝ} (hf : ContMDiff I 𝓘(ℝ) ∞ f)
     (hsol : SatisfiesGradientRicciSolitonEquation (I := I) f ρ)
@@ -74,7 +77,7 @@ theorem mvfderiv_scalarCurvature_of_surface_soliton (hn : Module.finrank ℝ E =
   simp only [LinearMap.smul_apply, innerₗ_apply_apply, smul_eq_mul, inner_mgradient_right]
   ring
 
-/-- The weighted scalar curvature `R exp(-f)` has zero differential on a surface soliton. -/
+/-- The weighted scalar curvature $`R \exp(-f)` has zero differential on a surface soliton. -/
 theorem mvfderiv_weighted_scalar_of_surface_soliton (hn : Module.finrank ℝ E = 2)
     {f : M → ℝ} {ρ : ℝ} (hf : ContMDiff I 𝓘(ℝ) ∞ f)
     (hsol : SatisfiesGradientRicciSolitonEquation (I := I) f ρ)
@@ -94,7 +97,7 @@ theorem mvfderiv_weighted_scalar_of_surface_soliton (hn : Module.finrank ℝ E =
   rw [mvfderiv_scalarCurvature_of_surface_soliton hn hf hsol]
   ring
 
-/-- On a preconnected surface soliton, `R exp(-f)` has the same value at any two points. -/
+/-- On a preconnected surface soliton, $`R \exp(-f)` has the same value at any two points. -/
 theorem weighted_scalar_eq_of_surface_soliton [PreconnectedSpace M]
     (hn : Module.finrank ℝ E = 2) {f : M → ℝ} {ρ : ℝ}
     (hf : ContMDiff I 𝓘(ℝ) ∞ f)

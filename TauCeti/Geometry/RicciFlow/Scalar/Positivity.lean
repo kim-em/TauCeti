@@ -9,6 +9,8 @@ public import TauCeti.Geometry.RicciFlow.Scalar.Comparison
 public import TauCeti.Geometry.Manifold.Riemannian.MaximumPrinciple.Strong.Parabolic
 import Mathlib.Analysis.Calculus.MeanValue
 
+set_option doc.verso true
+
 /-!
 # Strict scalar positivity and backward Ricci-flat rigidity
 
@@ -17,16 +19,16 @@ positivity everywhere at every later time on a connected manifold. A later scala
 all earlier scalar slices to vanish. The scalar evolution equation then forces the actual
 Ricci tensor to vanish, and the Ricci metric equation makes the metric stationary.
 
-No completeness or compactness is used for these statements when scalar nonnegativity on the
-slab is supplied. The Ricci-flat dichotomy requires a nontrivial slab. A singleton slab is
-stationary simply because `Set.Icc a a = {a}`; this alone does not imply Ricci-flatness.
-On a closed manifold, nonnegative initial scalar curvature supplies it by
-the geometric scalar comparison theorem.
+No completeness or compactness is used for these statements when scalar nonnegativity on the slab is
+supplied. The Ricci-flat dichotomy requires a nontrivial slab. A singleton slab is stationary simply
+because {lean}`∀ a : ℝ, Set.Icc a a = {a}`; this alone does not imply Ricci-flatness. On a closed
+manifold, nonnegative initial scalar curvature supplies it by the geometric scalar comparison
+theorem.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Corollaries 4.14–4.15.
-* P. Topping, *Lectures on the Ricci Flow*, Chapter 3.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Corollaries 4.14–4.15.
+* P. Topping, _Lectures on the Ricci Flow_, Chapter 3.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/
@@ -154,7 +156,7 @@ theorem metric_eq_of_scalarCurvature_zero_at_later_time
   exact (hclosed hs).trans (hclosed (left_mem_Icc.mpr hab.le)).symm
 
 /-- On a nontrivial slab, a later scalar zero makes the native Ricci tensor vanish at every
-time in `Icc a b`. -/
+time in {lean}`Icc a b`. -/
 theorem ricciTensor_eq_zero_of_scalarCurvature_zero_at_later_time
     {a b : ℝ} (hab : a < b)
     (hflow : IsRicciFlowOn r (Icc a b))
@@ -183,7 +185,7 @@ theorem scalarCurvature_positive_at_later_time_of_initial_nonneg [CompactSpace M
 
 /-- A Ricci flow on a closed connected manifold starting with nonnegative scalar curvature
 has strictly positive scalar curvature at the final time, or is stationary on the entire slab.
-For `a < b`, the stationary alternative is Ricci-flat at every time in `Icc a b`. -/
+For $`a < b`, the stationary alternative is Ricci-flat at every time in {lean}`Icc a b`. -/
 theorem scalarCurvature_positive_or_stationary [CompactSpace M]
     {a b : ℝ} (hab : a < b)
     (hflow : IsRicciFlowOn r (Icc a b))

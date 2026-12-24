@@ -12,6 +12,8 @@ import TauCeti.MeasureTheory.Function.SpecialFunctions.Projection
 import TauCeti.Geometry.Euclidean.Volume.Measure
 import Mathlib.Analysis.Calculus.FDeriv.Measurable
 
+set_option doc.verso true
+
 /-!
 # Measurable approximate tangent projections
 
@@ -30,8 +32,8 @@ of submodules is required, and dimension zero is included.
 
 ## References
 
-* L. Simon, *Lectures on Geometric Measure Theory*, §11 (approximate tangents).
-* P. Mattila, *Geometry of Sets and Measures in Euclidean Spaces*, Theorem 15.19.
+* L. Simon, _Lectures on Geometric Measure Theory_, §11 (approximate tangents).
+* P. Mattila, _Geometry of Sets and Measures in Euclidean Spaces_, Theorem 15.19.
 -/
 
 public section
@@ -113,10 +115,10 @@ theorem CountablyRectifiable.exists_measurable_cover_tangent_projection
       obtain ⟨r, hr, hlocal⟩ := hcone ε hε
       exact ⟨r, hr, fun z hz ↦ hlocal z hz.1⟩⟩
 
-/-- **Measurable approximate tangent planes.** A countably rectifiable, null-measurable set
+/-- *Measurable approximate tangent planes.* A countably rectifiable, null-measurable set
 with locally finite normalized Hausdorff measure admits a Borel measurable field of
 operators which, almost everywhere on the set, are orthogonal projections onto approximate
-tangent `k`-planes. The cone-density characterization and the dimension are supplied together
+tangent {lean}`k`-planes. The cone-density characterization and the dimension are supplied together
 with the field. No uniqueness is asserted, and values away from the set are unspecified. -/
 theorem CountablyRectifiable.exists_measurable_approximate_tangent_projection
     (hE : CountablyRectifiable k E) (hEm : NullMeasurableSet E μHE[k])

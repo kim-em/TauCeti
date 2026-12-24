@@ -12,60 +12,66 @@ import TauCeti.Geometry.Manifold.FixedPointIndex.EulerCharacteristic
 import TauCeti.Geometry.Manifold.Morse.BettiNumber
 import TauCeti.Geometry.Manifold.VectorField.FixedPointIndex
 import TauCeti.Geometry.Manifold.VectorField.LinearEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Poincaré–Hopf theorem
 
-Let `M` be a compact Hausdorff boundaryless smooth manifold modelled on a real normed space in any
-universe, finite-dimensional as soon as `M` is nonempty, and `v` a `C¹` vector field on `M` whose
-zeros are nondegenerate: at each zero `p` the linearization `dv_p` has nonzero determinant
-`TauCeti.zeroDet I v p`. The zeros are then finitely many, and the **Poincaré–Hopf theorem** says
-that the sum of their indices `TauCeti.zeroSign I v p = sgn det dv_p` is the Euler characteristic
-`TauCeti.eulerChar M`, for the finite CW type of `M` given by `TauCeti.FiniteCWType.of_isManifold`
-(`TauCeti.finsum_zeroSign_eq_eulerChar`). Since the Euler characteristic of a compact manifold of
-dimension `m` is `∑ⱼ₌₀ᵐ (-1)ʲ bⱼ(M; k)` for the Betti numbers `TauCeti.bettiNumber k M j` over any
-division ring `k` in the universe of `M` (`TauCeti.eulerChar_eq_sum_range_bettiNumber`), the index
-sum is this alternating sum of Betti numbers (`TauCeti.finsum_zeroSign_eq_sum_range_bettiNumber`).
-For `k = ULift ℚ` these are the rational Betti numbers, which are also the dimensions over `ℚ` of
-the singular homology of the pair `(M, ∅)` with coefficients `ULift ℚ`
-(`TauCeti.finrank_singularHomology_incl_uLift_eq_bettiNumber_uLift`). Neither an orientation nor
-connectedness of `M` is assumed.
+Let $`M` be a compact Hausdorff boundaryless smooth manifold modelled on a real normed space in any
+universe, finite-dimensional as soon as $`M` is nonempty, and $`v` a $`C^1` vector field on $`M`
+whose zeros are nondegenerate: at each zero $`p` the linearization $`dv_p` has nonzero determinant
+{name}`TauCeti.zeroDet` of $`I`, $`v` and $`p`. The zeros are then finitely many, and the
+*Poincaré–Hopf theorem* says that the sum of their indices {name}`TauCeti.zeroSign` of $`I`, $`v`
+and $`p`, equal to $`\operatorname{sgn} \det dv_p` is the Euler characteristic
+{name}`TauCeti.eulerChar` of $`M`, for the finite CW type of $`M` given by
+{name}`TauCeti.FiniteCWType.of_isManifold` ({forward}`TauCeti.finsum_zeroSign_eq_eulerChar`). Since
+the Euler characteristic of a compact manifold of dimension $`m` is
+$`\sum_{j=0}^{m} (-1)^j b_j(M; k)` for the Betti numbers {name}`TauCeti.bettiNumber` of $`k`, $`M`
+and $`j` over any division ring $`k` in the universe of $`M`
+({name}`TauCeti.eulerChar_eq_sum_range_bettiNumber`), the index sum is this alternating sum of Betti
+numbers ({forward}`TauCeti.finsum_zeroSign_eq_sum_range_bettiNumber`). For
+{forward_lean}`k = ULift ℚ` these are the rational Betti numbers, which are also the dimensions over
+$`\mathbb{Q}` of the singular homology of the pair $`(M, \emptyset)` with coefficients
+{lean}`ULift ℚ` ({name}`TauCeti.finrank_singularHomology_incl_uLift_eq_bettiNumber_uLift`). Neither
+an orientation nor connectedness of $`M` is assumed.
 
-The proof compares `v` with the identity through the fixed-point index
-`ContinuousMap.globalFixedPointIndex` of the compact manifold, a Euclidean neighbourhood retract.
-The index sum of `v` is the fixed-point index of the identity
-(`TauCeti.finsum_zeroSign_eq_globalFixedPointIndex_id`, in
-`TauCeti.Geometry.Manifold.VectorField.FixedPointIndex`), whatever the field: the time-`t` maps of
-the flow of `v` are homotopic to the identity, and for small `t < 0` their fixed points are the
-zeros of `v`, with the indices of the zeros as Lefschetz signs. The fixed-point index of the
-identity is the Euler characteristic
-(`TauCeti.globalFixedPointIndex_id_eq_eulerChar`, in
-`TauCeti.Geometry.Manifold.FixedPointIndex.EulerCharacteristic`), since both are the index sum of
-the gradient of a Morse function for a smooth Riemannian metric: its zeros are the critical points,
-with indices `(-1)` to their Morse indices (`TauCeti.IsMorse.zeroSign_mgradient`), and the signed
-count of the critical points is the Euler characteristic
-(`TauCeti.IsMorse.sum_range_neg_one_pow_mul_toNat_criticalCount_eq_eulerChar`).
+The proof compares $`v` with the identity through the fixed-point index
+{name}`ContinuousMap.globalFixedPointIndex` of the compact manifold, a Euclidean neighbourhood
+retract. The index sum of $`v` is the fixed-point index of the identity
+({name}`TauCeti.finsum_zeroSign_eq_globalFixedPointIndex_id`, in
+{module}`TauCeti.Geometry.Manifold.VectorField.FixedPointIndex`), whatever the field: the time-$`t`
+maps of the flow of $`v` are homotopic to the identity, and for small $`t < 0` their fixed points
+are the zeros of $`v`, with the indices of the zeros as Lefschetz signs. The fixed-point index of
+the identity is the Euler characteristic ({name}`TauCeti.globalFixedPointIndex_id_eq_eulerChar`, in
+{module}`TauCeti.Geometry.Manifold.FixedPointIndex.EulerCharacteristic`), since both are the index
+sum of the gradient of a Morse function for a smooth Riemannian metric: its zeros are the critical
+points, with indices $`(-1)` to their Morse indices
+({name (scope := "TauCeti.Geometry.Manifold.Morse.PoincareHopf")}`TauCeti.IsMorse.zeroSign_mgradient`),
+and the signed count of the critical points is the Euler characteristic
+({name (scope := "TauCeti.Geometry.Manifold.Morse.EulerCharacteristic")}`TauCeti.IsMorse.sum_range_neg_one_pow_mul_toNat_criticalCount_eq_eulerChar`).
 
-These two steps compute local degrees in charts and need a model space in `Type`. A model space in
-another universe is first replaced by a Euclidean space of the same dimension through a linear
-change of model coordinates, which keeps the smooth structure of `M`, the regularity of `v`, its
-zeros and their indices (`ContMDiff.transContinuousLinearEquiv_vectorField`,
-`TauCeti.zeroSign_transContinuousLinearEquiv`).
+These two steps compute local degrees in charts and need a model space in {lean}`Type`. A model
+space in another universe is first replaced by a Euclidean space of the same dimension through a
+linear change of model coordinates, which keeps the smooth structure of $`M`, the regularity of
+$`v`, its zeros and their indices ({name}`ContMDiff.transContinuousLinearEquiv_vectorField`,
+{name}`TauCeti.zeroSign_transContinuousLinearEquiv`).
 
 ## Main results
 
-* `TauCeti.finsum_zeroSign_eq_eulerChar`: **the Poincaré–Hopf theorem**.
-* `TauCeti.finsum_zeroSign_eq_sum_range_bettiNumber`: the Poincaré–Hopf theorem with the
-  alternating sum of the Betti numbers over any division ring in the universe of `M`.
+* {forward}`TauCeti.finsum_zeroSign_eq_eulerChar`: *the Poincaré–Hopf theorem*.
+* {forward}`TauCeti.finsum_zeroSign_eq_sum_range_bettiNumber`: the Poincaré–Hopf theorem with the
+  alternating sum of the Betti numbers over any division ring in the universe of $`M`.
 
 ## References
 
-* J. Milnor, *Topology from the Differentiable Viewpoint*, University Press of Virginia, 1965,
+* J. Milnor, _Topology from the Differentiable Viewpoint_, University Press of Virginia, 1965,
   §6 (the Poincaré–Hopf theorem).
-* A. Dold, *Lectures on Algebraic Topology*, Springer, 1972, Chapter VII, §5–6 (the fixed-point
+* A. Dold, _Lectures on Algebraic Topology_, Springer, 1972, Chapter VII, §5–6 (the fixed-point
   index, its homotopy invariance, and the index of the identity).
-* R. F. Brown, *The Lefschetz Fixed Point Theorem*, Scott, Foresman and Co., 1971, Chapter V
-  (vector fields, the time-`t` maps of their flows and the fixed-point index).
+* R. F. Brown, _The Lefschetz Fixed Point Theorem_, Scott, Foresman and Co., 1971, Chapter V
+  (vector fields, the time-$`t` maps of their flows and the fixed-point index).
 -/
 
 public section
@@ -83,12 +89,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [IsManifold I ∞ M]
   [CompactSpace M] {v : (x : M) → TangentSpace I x}
 
-/-- **The Poincaré–Hopf theorem.** On a compact Hausdorff boundaryless smooth manifold `M` modelled
-on a real normed space (necessarily finite-dimensional unless `M` is empty), orientable or not and
-connected or not, let `v` be a `C¹` vector field whose zeros are all nondegenerate,
-`zeroDet I v p ≠ 0`. Then the sum over the zeros of `v` of their indices
-`zeroSign I v p = sgn det dv_p` is the Euler characteristic `eulerChar M`, for the finite CW type
-of `M` given by `FiniteCWType.of_isManifold`. -/
+/-- *The Poincaré–Hopf theorem.* On a compact Hausdorff boundaryless smooth manifold {lean}`M`
+modelled on a real normed space (necessarily finite-dimensional unless {lean}`M` is empty),
+orientable or not and connected or not, let {lean}`v` be a $`C^1` vector field whose zeros are all
+nondegenerate, $`\operatorname{zeroDet}(I, v, p) \ne 0`. Then the sum over the zeros of {lean}`v` of
+their indices {name}`zeroSign` of $`I`, $`v` and $`p`, equal to $`\operatorname{sgn} \det dv_p` is
+the Euler characteristic $`\operatorname{eulerChar}(M)`, for the finite CW type of {lean}`M` given
+by {name}`FiniteCWType.of_isManifold`. -/
 theorem finsum_zeroSign_eq_eulerChar (hv : CMDiff 1 (fun x ↦ (⟨x, v x⟩ : TangentBundle I M)))
     (hnd : ∀ p, v p = 0 → zeroDet I v p ≠ 0) :
     haveI := FiniteCWType.of_isManifold M I
@@ -113,11 +120,12 @@ theorem finsum_zeroSign_eq_eulerChar (hv : CMDiff 1 (fun x ↦ (⟨x, v x⟩ : T
   rw [hzero] at h
   exact (finsum_mem_congr rfl fun p _ ↦ (zeroSign_transContinuousLinearEquiv e v p).symm).trans h
 
-/-- **The Poincaré–Hopf theorem with Betti numbers.** On a compact Hausdorff boundaryless smooth
-manifold `M` of dimension `m`, orientable or not and connected or not, the sum of the indices
-`zeroSign I v p = sgn det dv_p` of the zeros of a `C¹` vector field `v` whose zeros are all
-nondegenerate is `∑ⱼ₌₀ᵐ (-1)ʲ bⱼ(M; k)`, the alternating sum of the Betti numbers of `M` over any
-division ring `k` in the universe of `M`; for `k = ULift ℚ` these are the rational Betti numbers. -/
+/-- *The Poincaré–Hopf theorem with Betti numbers.* On a compact Hausdorff boundaryless smooth
+manifold {lean}`M` of dimension $`m`, orientable or not and connected or not, the sum of the indices
+$`\operatorname{zeroSign}(I, v, p) = \operatorname{sgn} \det dv_p` of the zeros of a $`C^1` vector
+field {lean}`v` whose zeros are all nondegenerate is $`\sum_{j=0}^{m} (-1)^j b_j(M; k)`, the
+alternating sum of the Betti numbers of {lean}`M` over any division ring {lean}`k` in the universe
+of {lean}`M`; for {lean}`k = ULift ℚ` these are the rational Betti numbers. -/
 theorem finsum_zeroSign_eq_sum_range_bettiNumber (k : Type u) [DivisionRing k]
     (hv : CMDiff 1 (fun x ↦ (⟨x, v x⟩ : TangentBundle I M)))
     (hnd : ∀ p, v p = 0 → zeroDet I v p ≠ 0) :
@@ -127,11 +135,12 @@ theorem finsum_zeroSign_eq_sum_range_bettiNumber (k : Type u) [DivisionRing k]
 
 end Compact
 
-/-! ### The theorem with the rational Betti numbers of the pair `(M, ∅)`
+/-! ### The theorem with the rational Betti numbers of the pair $`(M, \emptyset)`
 
 For a smooth vector field with nondegenerate zeros on a compact Hausdorff boundaryless manifold, the
-index sum is the alternating sum, over the degrees `0` to `dim M`, of the dimensions over `ℚ` of the
-singular homology of the pair `(M, ∅)` with coefficients `ULift ℚ`. -/
+index sum is the alternating sum, over the degrees $`0` to $`\dim M`, of the dimensions over
+$`\mathbb{Q}` of the singular homology of the pair $`(M, \emptyset)` with coefficients
+{lean}`ULift ℚ`. -/
 
 example {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]

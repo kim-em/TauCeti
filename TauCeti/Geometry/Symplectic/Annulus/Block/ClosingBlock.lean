@@ -11,89 +11,95 @@ public import TauCeti.AlgebraicTopology.AlexanderSpanier.Cube
 public import TauCeti.Geometry.Symplectic.Annulus.Block
 public import TauCeti.Geometry.Symplectic.Annulus.Block.Face
 public import TauCeti.Geometry.Symplectic.Annulus.PairDeformation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The block of configurations is the closing block of broken orbits
 
-Let `F_0, …, F_(n-1)` be maps of the strip `ℝ × [0, 1]` with first components `X_k`, commuting with
-the deck translation `(x, y) ↦ (x + 1, y)` and injective in the momentum: `y ↦ X_k(x, y)` is
-injective on `[0, 1]`, as for twist maps. The finite-action proof of the Poincaré–Birkhoff theorem
-describes the same compact set of configurations in two coordinate systems.
+Let $`F_0, \ldots, F_{n-1}` be maps of the strip $`\mathbb{R} \times [0, 1]` with first components
+$`X_k`, commuting with the deck translation $`(x, y) \mapsto (x + 1, y)` and injective in the
+momentum: $`y \mapsto X_k(x, y)` is injective on $`[0, 1]`, as for twist maps. The finite-action
+proof of the Poincaré–Birkhoff theorem describes the same compact set of configurations in two
+coordinate systems.
 
-* In **position coordinates** it is the block `TauCeti.quotientCyclicBlock W` of
-  `TauCeti.Geometry.Symplectic.Annulus.Block`: the classes, modulo the diagonal integers, of the
-  configurations `q : ℤ/n → ℝ` whose every edge `(q_k, q_(k+1))` lies in the band
-  `W_k = {(x, X_k(x, y)) | y ∈ [0, 1]}` of `F_k`. The negative gradient flow of the cyclic action
-  lives here.
-* In **momentum coordinates** it is the closing block
+* In *position coordinates* it is the block {forward_lean}`TauCeti.quotientCyclicBlock W` of
+  {module}`TauCeti.Geometry.Symplectic.Annulus.Block`: the classes, modulo the diagonal integers, of
+  the configurations $`q : \mathbb{Z}/n \to \mathbb{R}` whose every edge $`(q_k, q_{k+1})` lies in
+  the band $`W_k = \{(x, X_k(x, y)) \mid y \in [0, 1]\}` of $`F_k`. The negative gradient flow of the cyclic
+  action lives here.
+* In *momentum coordinates* it is the closing block
   `TauCeti.cubeLevelSet (TauCeti.annulusClosingDefect F n P)` of
-  `TauCeti.Geometry.Symplectic.Annulus.PairDeformation`: the starting points `x mod 1` and incoming
-  momenta `y ∈ [0, 1]^n`, split into those `u` of the positive factors `k ∈ P` and those `v` of the
-  negative ones, whose broken orbit `x_(k+1) = X_k(x_k, y_k)` closes up, `x_n = x_0`. Its
-  deformation onto the circle of diagonal roots lives here.
+  {module}`TauCeti.Geometry.Symplectic.Annulus.PairDeformation`: the starting points $`x \bmod 1` and
+  incoming momenta $`y \in [0, 1]^n`, split into those $`u` of the positive factors $`k \in P` and
+  those $`v` of the negative ones, whose broken orbit $`x_{k+1} = X_k(x_k, y_k)` closes up,
+  $`x_n = x_0`. Its deformation onto the circle of diagonal roots lives here.
 
-This file identifies the two. The positions `x_0, …, x_(n-1)` of the broken orbit form the
+This file identifies the two. The positions $`x_0, \ldots, x_{n-1}` of the broken orbit form the
 configuration `TauCeti.stripBrokenOrbitConfig F n x y : ℤ/n → ℝ` of
-`TauCeti.Geometry.Symplectic.Annulus.ClosingDefect`, and the map
+{module}`TauCeti.Geometry.Symplectic.Annulus.ClosingDefect`, and the map
 
-`(x mod 1, v, u) ↦ [x_0, …, x_(n-1)]`
+$`(x \bmod 1, v, u) \mapsto [x_0, \ldots, x_{n-1}]`
 
 is a homeomorphism from the closing block onto the block of configurations
-(`TauCeti.annulusClosingBlockHomeomorph`). Its inverse reads off the starting point `q_0 mod 1`
-and the momenta `y_k`, the unique `y_k ∈ [0, 1]` with `X_k(q_k, y_k) = q_(k+1)`
-(`TauCeti.annulusClosingBlockHomeomorph_symm_apply_mk`).
+({forward}`TauCeti.annulusClosingBlockHomeomorph`). Its inverse reads off the starting point
+$`q_0 \bmod 1` and the momenta $`y_k`, the unique $`y_k \in [0, 1]` with $`X_k(q_k, y_k) = q_{k+1}`
+({forward}`TauCeti.annulusClosingBlockHomeomorph_symm_apply_mk`).
 
-The homeomorphism carries the exit set of the isolating block onto the faces of the cube of
-negative momenta: a configuration has the momentum of some negative factor on a face, that is, its
-edge `(q_k, q_(k+1))` lies on one of the two boundary curves `{(x, X_k(x, c))}`, `c ∈ {0, 1}`, of
-the band, exactly when its point of the closing block lies over
-`(ℝ / ℤ) × ∂[0, 1]^(n ∖ P)` (`TauCeti.annulusClosingBlockHomeomorph_apply_mem_iff`). When `S_k`
-generates `F_k` in the convention `y = -∂₁ S_k(x, X)`, this momentum is `-∂₁ S_k(q_k, q_(k+1))`
-(`TauCeti.IsStripGenerating.mem_image_stripTwistCoord_iff`), so the exit set is the one of
-`TauCeti.exitTime_eq_zero_iff_exists_stripGeneratingSource_snd_mem`
-(`TauCeti.exists_stripGeneratingSource_snd_mem_iff_annulusClosingBlockHomeomorph_symm_mem`).
+The homeomorphism carries the exit set of the isolating block onto the faces of the cube of negative
+momenta: a configuration has the momentum of some negative factor on a face, that is, its edge
+$`(q_k, q_{k+1})` lies on one of the two boundary curves $`\{(x, X_k(x, c))\}`, $`c \in \{0, 1\}`, of the
+band, exactly when its point of the closing block lies over
+$`(\mathbb{R} / \mathbb{Z}) \times \partial[0, 1]^{n \setminus P}`
+({forward}`TauCeti.annulusClosingBlockHomeomorph_apply_mem_iff`). When $`S_k` generates $`F_k` in
+the convention $`y = -\partial_1 S_k(x, X)`, this momentum is $`-\partial_1 S_k(q_k, q_{k+1})`
+({name}`TauCeti.IsStripGenerating.mem_image_stripTwistCoord_iff`), so the exit set is the one of
+{name (scope := "TauCeti.Geometry.Symplectic.Annulus.Block.ExitTime")}`TauCeti.exitTime_eq_zero_iff_exists_stripGeneratingSource_snd_mem`
+({forward}`TauCeti.exists_stripGeneratingSource_snd_mem_iff_annulusClosingBlockHomeomorph_symm_mem`).
 
 Composing with the deformation of the closing block, the block of configurations is fibre homotopy
-equivalent over `(ℝ / ℤ) × [0, 1]^(n ∖ P)` to its base
-(`TauCeti.annulusQuotientCyclicBlockFiberHomotopyEquiv`), through the projection recording the
-starting point and the negative momenta (`TauCeti.annulusQuotientCyclicBlockProj`), whose first
-component is the circle coordinate `q_0 mod 1` of the diagonal quotient
-(`TauCeti.annulusQuotientCyclicBlockProj_fst`). The exit set is the preimage of
-`(ℝ / ℤ) × ∂[0, 1]^(n ∖ P)` under that projection
-(`TauCeti.annulusQuotientCyclicBlockProj_mem_iff`), so restricting over this subset of the base
-gives a homotopy equivalence of pairs
+equivalent over $`(\mathbb{R} / \mathbb{Z}) \times [0, 1]^{n \setminus P}` to its base
+({forward}`TauCeti.annulusQuotientCyclicBlockFiberHomotopyEquiv`), through the projection recording
+the starting point and the negative momenta ({forward}`TauCeti.annulusQuotientCyclicBlockProj`),
+whose first component is the circle coordinate $`q_0 \bmod 1` of the diagonal quotient
+({forward}`TauCeti.annulusQuotientCyclicBlockProj_fst`). The exit set is the preimage of
+$`(\mathbb{R} / \mathbb{Z}) \times \partial[0, 1]^{n \setminus P}` under that projection
+({forward}`TauCeti.annulusQuotientCyclicBlockProj_mem_iff`), so restricting over this subset of the
+base gives a homotopy equivalence of pairs
 
-`(K, L) ≃ ((ℝ / ℤ) × [0, 1]^(n ∖ P), (ℝ / ℤ) × ∂[0, 1]^(n ∖ P))`
+$`(K, L) \simeq ((\mathbb{R} / \mathbb{Z}) \times [0, 1]^{n \setminus P}, (\mathbb{R} / \mathbb{Z}) \times \partial[0, 1]^{n \setminus P})`
 
-commuting with the projections to the circle, where `K` is the block of configurations of the
-negative gradient flow and `L` its exit set.
+commuting with the projections to the circle, where $`K` is the block of configurations of the
+negative gradient flow and $`L` its exit set.
 
 ## Main definitions
 
-* `TauCeti.annulusClosingBlockHomeomorph`: the homeomorphism from the closing block onto the block
-  of configurations.
-* `TauCeti.annulusQuotientCyclicBlockProj`: the projection of the block of configurations to the
-  starting point and the negative momenta.
-* `TauCeti.annulusQuotientCyclicBlockFiberHomotopyEquiv`: the fibre homotopy equivalence of the
-  block of configurations with its base.
+* {forward}`TauCeti.annulusClosingBlockHomeomorph`: the homeomorphism from the closing block onto
+  the block of configurations.
+* {forward}`TauCeti.annulusQuotientCyclicBlockProj`: the projection of the block of configurations
+  to the starting point and the negative momenta.
+* {forward}`TauCeti.annulusQuotientCyclicBlockFiberHomotopyEquiv`: the fibre homotopy equivalence of
+  the block of configurations with its base.
 
 ## Main results
 
-* `TauCeti.stripBrokenOrbitConfig_mem_cyclicBlock`,
-  `TauCeti.exists_forall_fst_apply_eq_of_mem_cyclicBlock`: closing broken orbits are block
+* {forward}`TauCeti.stripBrokenOrbitConfig_mem_cyclicBlock`,
+  {forward}`TauCeti.exists_forall_fst_apply_eq_of_mem_cyclicBlock`: closing broken orbits are block
   configurations, and every block configuration has momenta, so arises this way
-  (`TauCeti.stripBrokenOrbitConfig_eq_of_forall_fst_apply_eq`).
-* `TauCeti.coe_annulusClosingBlockHomeomorph_apply`,
-  `TauCeti.annulusClosingBlockHomeomorph_symm_apply_mk`: the homeomorphism and its inverse.
-* `TauCeti.annulusClosingBlockHomeomorph_apply_mem_iff`,
-  `TauCeti.exists_stripGeneratingSource_snd_mem_iff_annulusClosingBlockHomeomorph_symm_mem`: it
-  carries the exit set onto the faces of the cube of negative momenta.
-* `TauCeti.annulusQuotientCyclicBlockProj_fst`, `TauCeti.annulusQuotientCyclicBlockProj_mem_iff`:
-  the projection commutes with the projections to the circle, and the exit set is the preimage of
-  the faces.
-* `TauCeti.exists_bijective_relativeCohomologyCup_quotientCyclicBlock`,
-  `TauCeti.angleClass_fst_comp_annulusQuotientCyclicBlockProj_ne_zero`: the shifted cup module of
-  the block relative to its exit set, and the nonzero angle class of its circle coordinate.
+  ({name}`TauCeti.stripBrokenOrbitConfig_eq_of_forall_fst_apply_eq`).
+* {forward}`TauCeti.coe_annulusClosingBlockHomeomorph_apply`,
+  {forward}`TauCeti.annulusClosingBlockHomeomorph_symm_apply_mk`: the homeomorphism and its inverse.
+* {forward}`TauCeti.annulusClosingBlockHomeomorph_apply_mem_iff`,
+  {forward}`TauCeti.exists_stripGeneratingSource_snd_mem_iff_annulusClosingBlockHomeomorph_symm_mem`:
+  it carries the exit set onto the faces of the cube of negative momenta.
+* {forward}`TauCeti.annulusQuotientCyclicBlockProj_fst`,
+  {forward}`TauCeti.annulusQuotientCyclicBlockProj_mem_iff`: the projection commutes with the
+  projections to the circle, and the exit set is the preimage of the faces.
+* {forward}`TauCeti.exists_bijective_relativeCohomologyCup_quotientCyclicBlock`,
+  {forward}`TauCeti.angleClass_fst_comp_annulusQuotientCyclicBlockProj_ne_zero`: the shifted cup
+  module of the block relative to its exit set, and the nonzero angle class of its circle
+  coordinate.
 
 ## References
 
@@ -128,9 +134,9 @@ private theorem fst_apply_add_intCast
   simp only [mul_one] at h
   linarith
 
-/-- **Closing broken orbits are block configurations.** The positions of a broken orbit with
-momenta in `[0, 1]` which closes up form a configuration whose every edge `(x_k, x_(k+1))` lies in
-the band `{(x, X_k(x, y)) | y ∈ [0, 1]}` of `F_k`. -/
+/-- *Closing broken orbits are block configurations.* The positions of a broken orbit with
+momenta in $`[0, 1]` which closes up form a configuration whose every edge $`(x_k, x_{k+1})` lies in
+the band $`\{(x, X_k(x, y)) \mid y \in [0, 1]\}` of $`F_k`. -/
 theorem stripBrokenOrbitConfig_mem_cyclicBlock {x : ℝ} {y : Fin n → ℝ}
     (hy : ∀ i, y i ∈ Icc (0 : ℝ) 1) (h₀ : stripClosingDefect F n x y = 0) :
     stripBrokenOrbitConfig F n x y ∈
@@ -142,8 +148,8 @@ theorem stripBrokenOrbitConfig_mem_cyclicBlock {x : ℝ} {y : Fin n → ℝ}
   simp [h]
 
 omit [NeZero n] in
-/-- **Block configurations have momenta.** Every configuration of the block of the bands of the
-factors has momenta `y_k ∈ [0, 1]` with `X_k(q_k, y_k) = q_(k+1)` for every `k`. -/
+/-- *Block configurations have momenta.* Every configuration of the block of the bands of the
+factors has momenta $`y_k \in [0, 1]` with $`X_k(q_k, y_k) = q_{k+1}` for every $`k`. -/
 theorem exists_forall_fst_apply_eq_of_mem_cyclicBlock {q : ZMod n → ℝ}
     (hq : q ∈ cyclicBlock fun k : ZMod n ↦ stripTwistCoord (F k.val) '' (Prod.snd ⁻¹' Icc 0 1)) :
     ∃ y : ZMod n → I, ∀ k, (F k.val (q k, y k)).1 = q (k + 1) := by
@@ -154,7 +160,7 @@ theorem exists_forall_fst_apply_eq_of_mem_cyclicBlock {q : ZMod n → ℝ}
   rw [← h.2, ← h.1]
 
 /-- The momenta of a closing broken orbit are determined by its positions modulo an integer
-translation: if `X_j(x_j + m, t) = x_(j+1) + m` for some `t ∈ [0, 1]`, then `t = y_j`. -/
+translation: if $`X_j(x_j + m, t) = x_{j+1} + m` for some $`t \in [0, 1]`, then $`t = y_j`. -/
 private theorem eq_of_fst_apply_add_intCast_eq
     (hF : ∀ k < n, ∀ x, ∀ t ∈ Icc (0 : ℝ) 1, (F k (x + 1, t)).1 = (F k (x, t)).1 + 1)
     (hinj : ∀ k < n, ∀ x, InjOn (fun t ↦ (F k (x, t)).1) (Icc 0 1)) {x : ℝ} {y : Fin n → ℝ}
@@ -168,7 +174,7 @@ private theorem eq_of_fst_apply_add_intCast_eq
   exact hinj j j.isLt _ ht (hy j) h
 
 /-- The class of the configuration of a broken orbit only depends on the class of its starting
-point modulo `1`. -/
+point modulo $`1`. -/
 private theorem mk_stripBrokenOrbitConfig_equivIco_coe
     (hF : ∀ k < n, ∀ x, ∀ t ∈ Icc (0 : ℝ) 1, (F k (x + 1, t)).1 = (F k (x, t)).1 + 1) (x : ℝ)
     {y : Fin n → ℝ} (hy : ∀ i, y i ∈ Icc (0 : ℝ) 1) :
@@ -183,8 +189,8 @@ private theorem mk_stripBrokenOrbitConfig_equivIco_coe
   ring
 
 variable (F n P) in
-/-- The configuration, modulo the diagonal integers, of the broken orbit starting at `x mod 1`
-with momenta `v` of the negative factors and `u` of the positive ones. -/
+/-- The configuration, modulo the diagonal integers, of the broken orbit starting at $`x \bmod 1`
+with momenta $`v` of the negative factors and $`u` of the positive ones. -/
 private noncomputable def closingBlockConfig
     (p : (AddCircle (1 : ℝ) × ({i : Fin n // (i : ℕ) ∉ P} → I)) ×
       ({i : Fin n // (i : ℕ) ∈ P} → I)) :
@@ -228,8 +234,8 @@ private theorem stripClosingDefect_eq_zero_of_mem_cubeLevelSet
   rw [← annulusClosingDefect_def]
   exact mem_cubeLevelSet.1 hp
 
-/-- The point of the closing block given by the starting point `q_0 mod 1` and the momenta of a
-configuration lies on the closing block and has configuration `q`. -/
+/-- The point of the closing block given by the starting point $`q_0 \bmod 1` and the momenta of a
+configuration lies on the closing block and has configuration {lean}`q`. -/
 private theorem annulusClosingDefect_eq_zero_and_closingBlockConfig_eq
     (hF : ∀ k < n, ∀ x, ∀ t ∈ Icc (0 : ℝ) 1, (F k (x + 1, t)).1 = (F k (x, t)).1 + 1)
     {q : ZMod n → ℝ} {y : ZMod n → I} (hy : ∀ k, (F k.val (q k, y k)).1 = q (k + 1)) :
@@ -309,13 +315,13 @@ private theorem bijective_closingBlockConfig
   exact ⟨⟨_, mem_cubeLevelSet.2 h₀⟩, Subtype.ext hq'⟩
 
 variable (P) in
-/-- **The closing block is the block of configurations.** Let the first components `X_k` of the
-factors `F_0, …, F_(n-1)` be continuous on the strip `ℝ × [0, 1]`, commute with the deck
-translation and be injective in the momentum on `[0, 1]`. The map sending a point
-`(x mod 1, v, u)` of the closing block to the class modulo the diagonal integers of the positions
-`(x_0, …, x_(n-1))` of its broken orbit, with momenta `v` of the negative factors and `u` of the
-positive ones, is a homeomorphism onto the block of configurations whose every edge lies in the
-band `{(x, X_k(x, y)) | y ∈ [0, 1]}` of its factor. -/
+/-- *The closing block is the block of configurations.* Let the first components $`X_k` of the
+factors $`F_0, \ldots, F_{n-1}` be continuous on the strip $`\mathbb{R} \times [0, 1]`, commute with
+the deck translation and be injective in the momentum on $`[0, 1]`. The map sending a point
+$`(x \bmod 1, v, u)` of the closing block to the class modulo the diagonal integers of the positions
+$`(x_0, \ldots, x_{n-1})` of its broken orbit, with momenta $`v` of the negative factors and $`u` of
+the positive ones, is a homeomorphism onto the block of configurations whose every edge lies in the
+band $`\{(x, X_k(x, y)) \mid y \in [0, 1]\}` of its factor. -/
 noncomputable def annulusClosingBlockHomeomorph
     (hc : ∀ k < n, ContinuousOn (fun q ↦ (F k q).1) (univ ×ˢ Icc 0 1))
     (hF : ∀ k < n, ∀ x, ∀ t ∈ Icc (0 : ℝ) 1, (F k (x + 1, t)).1 = (F k (x, t)).1 + 1)
@@ -335,7 +341,7 @@ variable (hc : ∀ k < n, ContinuousOn (fun q ↦ (F k q).1) (univ ×ˢ Icc 0 1)
   (hF : ∀ k < n, ∀ x, ∀ t ∈ Icc (0 : ℝ) 1, (F k (x + 1, t)).1 = (F k (x, t)).1 + 1)
   (hinj : ∀ k < n, ∀ x, InjOn (fun t ↦ (F k (x, t)).1) (Icc 0 1))
 
-/-- The homeomorphism sends a point `(x mod 1, v, u)` of the closing block, with `x ∈ [0, 1)`, to
+/-- The homeomorphism sends a point $`(x \bmod 1, v, u)` of the closing block, with $`x \in [0, 1)`, to
 the class of the configuration of its broken orbit. -/
 theorem coe_annulusClosingBlockHomeomorph_apply (p : cubeLevelSet (annulusClosingDefect F n P)) :
     (annulusClosingBlockHomeomorph P hc hF hinj p : (ZMod n → ℝ) ⧸ AddSubgroup.zmultiples 1) =
@@ -344,8 +350,8 @@ theorem coe_annulusClosingBlockHomeomorph_apply (p : cubeLevelSet (annulusClosin
   -- Unfolds `Continuous.homeoOfEquivCompactToT2`, `Equiv.ofBijective` and `closingBlockConfig`.
   (rfl)
 
-/-- The homeomorphism sends the point `(x mod 1, v, u)` of the closing block to the class of the
-configuration of the broken orbit starting at `x`, for every real `x`. -/
+/-- The homeomorphism sends the point $`(x \bmod 1, v, u)` of the closing block to the class of the
+configuration of the broken orbit starting at {lean}`x`, for every real {lean}`x`. -/
 @[simp]
 theorem coe_annulusClosingBlockHomeomorph_apply_coe {x : ℝ} {v : {i : Fin n // (i : ℕ) ∉ P} → I}
     {u : {i : Fin n // (i : ℕ) ∈ P} → I}
@@ -356,9 +362,10 @@ theorem coe_annulusClosingBlockHomeomorph_apply_coe {x : ℝ} {v : {i : Fin n //
   (coe_annulusClosingBlockHomeomorph_apply hc hF hinj _).trans <|
     mk_stripBrokenOrbitConfig_equivIco_coe hF x (stripInputs_mem_Icc u v)
 
-/-- **The inverse of the homeomorphism.** If `y_k ∈ [0, 1]` are momenta of a block configuration
-`q`, `X_k(q_k, y_k) = q_(k+1)`, the inverse homeomorphism sends the class of `q` to the starting
-point `q_0 mod 1` and these momenta, split into those of the negative and the positive factors. -/
+/-- *The inverse of the homeomorphism.* If $`y_k \in [0, 1]` are momenta of a block configuration
+{lean}`q`, $`X_k(q_k, y_k) = q_{k+1}`, the inverse homeomorphism sends the class of {lean}`q` to the
+starting point $`q_0 \bmod 1` and these momenta, split into those of the negative and the positive
+factors. -/
 theorem annulusClosingBlockHomeomorph_symm_apply_mk {q : ZMod n → ℝ}
     (hq : q ∈ cyclicBlock fun k : ZMod n ↦ stripTwistCoord (F k.val) '' (Prod.snd ⁻¹' Icc 0 1))
     {y : ZMod n → I} (hy : ∀ k, (F k.val (q k, y k)).1 = q (k + 1)) :
@@ -371,10 +378,11 @@ theorem annulusClosingBlockHomeomorph_symm_apply_mk {q : ZMod n → ℝ}
     (⟨q, coe_mem_quotientCyclicBlock hq⟩ : quotientCyclicBlock _) =
       annulusClosingBlockHomeomorph P hc hF hinj ⟨_, mem_cubeLevelSet.2 h₀⟩)]
 
-/-- **The exit set in the two coordinate systems.** A point of the closing block lies over the faces
-`(ℝ / ℤ) × ∂[0, 1]^(n ∖ P)` of the cube of negative momenta exactly when its configuration has the
-momentum of some negative factor on a face: an edge `(q_k, q_(k+1))` with `k ∉ P` lying on one of
-the two boundary curves `{(x, X_k(x, c))}`, `c ∈ {0, 1}`, of the band of `F_k`. -/
+/-- *The exit set in the two coordinate systems.* A point of the closing block lies over the faces
+$`(\mathbb{R} / \mathbb{Z}) \times \partial[0, 1]^{n \setminus P}` of the cube of negative momenta
+exactly when its configuration has the momentum of some negative factor on a face: an edge
+$`(q_k, q_{k+1})` with $`k \notin P` lying on one of the two boundary curves $`\{(x, X_k(x, c))\}`,
+$`c \in \{0, 1\}`, of the band of $`F_k`. -/
 theorem annulusClosingBlockHomeomorph_apply_mem_iff
     (p : cubeLevelSet (annulusClosingDefect F n P)) :
     (annulusClosingBlockHomeomorph P hc hF hinj p : (ZMod n → ℝ) ⧸ AddSubgroup.zmultiples 1) ∈
@@ -410,12 +418,12 @@ theorem annulusClosingBlockHomeomorph_apply_mem_iff
       rw [stripTwistCoord_apply, ZMod.val_cast_of_lt (i : Fin n).isLt]
       exact Prod.ext rfl h
 
-/-- **The exit set through generating functions.** If every `S_k` generates `F_k` on the strip
-`ℝ × [0, 1]` over its band, in the convention `y = -∂₁ S_k(x, X)`, then for a block configuration
-`q` representing the image of a point `p` of the closing block, the momentum
-`-∂₁ S_k(q_k, q_(k+1))` of some negative factor lies on a face exactly when `p` lies over the faces
-`(ℝ / ℤ) × ∂[0, 1]^(n ∖ P)` of the cube of negative momenta. This is the exit set of
-`TauCeti.exitTime_eq_zero_iff_exists_stripGeneratingSource_snd_mem`. -/
+/-- *The exit set through generating functions.* If every $`S_k` generates $`F_k` on the strip
+$`\mathbb{R} \times [0, 1]` over its band, in the convention $`y = -\partial_1 S_k(x, X)`, then for a block
+configuration {lean}`q` representing the image of a point $`p` of the closing block, the momentum
+$`-\partial_1 S_k(q_k, q_{k+1})` of some negative factor lies on a face exactly when $`p` lies over the faces
+$`(\mathbb{R} / \mathbb{Z}) \times \partial[0, 1]^{n \setminus P}` of the cube of negative momenta.
+This is the exit set of {name (scope := "TauCeti.Geometry.Symplectic.Annulus.Block.ExitTime")}`TauCeti.exitTime_eq_zero_iff_exists_stripGeneratingSource_snd_mem`. -/
 theorem exists_stripGeneratingSource_snd_mem_iff_annulusClosingBlockHomeomorph_symm_mem
     {S : ZMod n → ℝ × ℝ → ℝ}
     (hgen : ∀ k : ZMod n, IsStripGenerating (S k) (F k.val) (Prod.snd ⁻¹' Icc 0 1)
@@ -452,8 +460,9 @@ variable (hc : ∀ k < n, ContinuousOn (fun q ↦ (F k q).1) (univ ×ˢ Icc 0 1)
   (hinj : ∀ k < n, ∀ x, InjOn (fun t ↦ (F k (x, t)).1) (Icc 0 1))
 
 variable (P) in
-/-- The projection of the block of configurations to `(ℝ / ℤ) × [0, 1]^(n ∖ P)`, recording the
-starting point `q_0 mod 1` and the momenta of the negative factors. -/
+/-- The projection of the block of configurations to
+$`(\mathbb{R} / \mathbb{Z}) \times [0, 1]^{n \setminus P}`, recording the starting point $`q_0 \bmod 1`
+and the momenta of the negative factors. -/
 noncomputable def annulusQuotientCyclicBlockProj :
     C(quotientCyclicBlock fun k : ZMod n ↦ stripTwistCoord (F k.val) '' (Prod.snd ⁻¹' Icc 0 1),
       AddCircle (1 : ℝ) × ({i : Fin n // (i : ℕ) ∉ P} → I)) :=
@@ -469,8 +478,8 @@ theorem annulusQuotientCyclicBlockProj_apply
   rw [annulusQuotientCyclicBlockProj, ContinuousMap.comp_apply, cubeLevelSetProj_apply,
     Homeomorph.coe_toContinuousMap]
 
-/-- The projection of the class of a block configuration with momenta `y` is its starting point
-`q_0 mod 1` together with the momenta of the negative factors. -/
+/-- The projection of the class of a block configuration with momenta {lean}`y` is its starting
+point $`q_0 \bmod 1` together with the momenta of the negative factors. -/
 theorem annulusQuotientCyclicBlockProj_apply_coe {q : ZMod n → ℝ}
     (hq : q ∈ cyclicBlock fun k : ZMod n ↦ stripTwistCoord (F k.val) '' (Prod.snd ⁻¹' Icc 0 1))
     {y : ZMod n → I} (hy : ∀ k, (F k.val (q k, y k)).1 = q (k + 1)) :
@@ -479,8 +488,8 @@ theorem annulusQuotientCyclicBlockProj_apply_coe {q : ZMod n → ℝ}
   rw [annulusQuotientCyclicBlockProj_apply,
     annulusClosingBlockHomeomorph_symm_apply_mk hc hF hinj hq hy]
 
-/-- **The projection commutes with the projections to the circle.** The first component of the
-projection of a class is its circle coordinate `q_0 mod 1` in the diagonal quotient. -/
+/-- *The projection commutes with the projections to the circle.* The first component of the
+projection of a class is its circle coordinate $`q_0 \bmod 1` in the diagonal quotient. -/
 theorem annulusQuotientCyclicBlockProj_fst
     (c : quotientCyclicBlock fun k : ZMod n ↦ stripTwistCoord (F k.val) '' (Prod.snd ⁻¹' Icc 0 1)) :
     (annulusQuotientCyclicBlockProj P hc hF hinj c).1 = (diagonalQuotientAddEquiv 0 c.val).1 := by
@@ -491,9 +500,9 @@ theorem annulusQuotientCyclicBlockProj_fst
   rw [annulusQuotientCyclicBlockProj_apply_coe hc hF hinj hq hy, diagonalQuotientAddEquiv_coe,
     diagonalCoordinates_apply]
 
-/-- **The exit set is the preimage of the faces.** A class of the block lies over
-`(ℝ / ℤ) × ∂[0, 1]^(n ∖ P)` under the projection exactly when it has a representative with the
-momentum of some negative factor on a face. -/
+/-- *The exit set is the preimage of the faces.* A class of the block lies over
+$`(\mathbb{R} / \mathbb{Z}) \times \partial[0, 1]^{n \setminus P}` under the projection exactly when
+it has a representative with the momentum of some negative factor on a face. -/
 theorem annulusQuotientCyclicBlockProj_mem_iff
     (c : quotientCyclicBlock fun k : ZMod n ↦ stripTwistCoord (F k.val) '' (Prod.snd ⁻¹' Icc 0 1)) :
     annulusQuotientCyclicBlockProj P hc hF hinj c ∈ univ ×ˢ Cube.boundary _ ↔
@@ -504,8 +513,8 @@ theorem annulusQuotientCyclicBlockProj_mem_iff
     Homeomorph.symm_apply_apply, mem_prod, and_iff_right (mem_univ _)]
 
 omit [NeZero n] [DecidablePred (· ∈ P)] in
-/-- A family of factors, each strictly monotone or strictly antitone in the momentum on `J`
-according to whether its index lies in `P`, is injective in the momentum on `J`. -/
+/-- A family of factors, each strictly monotone or strictly antitone in the momentum on {lean}`J`
+according to whether its index lies in {lean}`P`, is injective in the momentum on {lean}`J`. -/
 theorem injOn_fst_of_strictMonoOn_of_strictAntiOn {J : Set ℝ}
     (hP : ∀ k < n, k ∈ P → ∀ x, StrictMonoOn (fun t ↦ (F k (x, t)).1) J)
     (hN : ∀ k < n, k ∉ P → ∀ x, StrictAntiOn (fun t ↦ (F k (x, t)).1) J) :
@@ -513,25 +522,25 @@ theorem injOn_fst_of_strictMonoOn_of_strictAntiOn {J : Set ℝ}
   (em (k ∈ P)).elim (fun h ↦ (hP k hk h x).injOn) fun h ↦ (hN k hk h x).injOn
 
 include hF in
-/-- The deck translation of the first components, for the factors indexed by `ZMod n` and read on
-points of the strip. -/
+/-- The deck translation of the first components, for the factors indexed by {lean}`ZMod n` and read
+on points of the strip. -/
 private theorem fst_apply_add_one_zero (k : ZMod n) :
     ∀ q ∈ Prod.snd ⁻¹' Icc (0 : ℝ) 1, (F k.val (q + (1, 0))).1 = (F k.val q).1 + 1 :=
   fun ⟨x, t⟩ ht ↦ by simpa only [Prod.mk_add_mk, add_zero] using hF k.val k.val_lt x t ht
 
 include hF in
-/-- **The bands are invariant under the diagonal translation.** Since the first components of the
-factors commute with the deck translation, the band `{(x, X_k(x, y)) | y ∈ [0, 1]}` of each factor
-is invariant under `(x, X) ↦ (x + 1, X + 1)`. -/
+/-- *The bands are invariant under the diagonal translation.* Since the first components of the
+factors commute with the deck translation, the band $`\{(x, X_k(x, y)) \mid y \in [0, 1]\}` of each factor
+is invariant under $`(x, X) \mapsto (x + 1, X + 1)`. -/
 theorem add_mem_image_stripTwistCoord_Icc_iff (k : ZMod n) (z : ℝ × ℝ) :
     z + (1, 1) ∈ stripTwistCoord (F k.val) '' (Prod.snd ⁻¹' Icc 0 1) ↔
       z ∈ stripTwistCoord (F k.val) '' (Prod.snd ⁻¹' Icc 0 1) :=
   add_mem_image_stripTwistCoord_iff (fst_apply_add_one_zero hF k) z
 
 include hc hF in
-/-- **The block of configurations is compact.** This is
-`TauCeti.isCompact_quotientCyclicBlock_image_stripTwistCoord` for `J = [0, 1]`, whose hypotheses
-the first components of the factors satisfy. -/
+/-- *The block of configurations is compact.* This is
+{name}`TauCeti.isCompact_quotientCyclicBlock_image_stripTwistCoord` for $`J = [0, 1]`, whose
+hypotheses the first components of the factors satisfy. -/
 theorem isCompact_quotientCyclicBlock_image_stripTwistCoord_Icc :
     IsCompact (quotientCyclicBlock fun k : ZMod n ↦
       stripTwistCoord (F k.val) '' (Prod.snd ⁻¹' Icc 0 1)) :=
@@ -544,15 +553,15 @@ variable (hx : ∀ k < n, ∀ t ∈ Icc (0 : ℝ) 1, StrictMono fun x ↦ (F k (
   (hN : ∀ k < n, k ∉ P → ∀ x, StrictAntiOn (fun t ↦ (F k (x, t)).1) (Icc 0 1))
   (h₀ : ∀ x, stripClosingDefect F n x 0 ≤ 0) (h₁ : ∀ x, 0 ≤ stripClosingDefect F n x 1)
 
-/-- **The block of configurations deforms onto its circle of diagonal roots.** For a chain of
-twist maps, strictly increasing in the position, increasing in the momentum for the positive
-factors and decreasing for the negative ones, commuting with the deck translation and displacing
-the lower boundary line to the left and the upper one to the right, the block of configurations is
-fibre homotopy equivalent over `(ℝ / ℤ) × [0, 1]^(n ∖ P)` to its base, through the projection
-recording the starting point and the negative momenta. Restricted over
-`(ℝ / ℤ) × ∂[0, 1]^(n ∖ P)`, whose preimage is the exit set
-(`TauCeti.annulusQuotientCyclicBlockProj_mem_iff`), it is a homotopy equivalence of pairs commuting
-with the projections to the circle. -/
+/-- *The block of configurations deforms onto its circle of diagonal roots.* For a chain of twist
+maps, strictly increasing in the position, increasing in the momentum for the positive factors and
+decreasing for the negative ones, commuting with the deck translation and displacing the lower
+boundary line to the left and the upper one to the right, the block of configurations is fibre
+homotopy equivalent over $`(\mathbb{R} / \mathbb{Z}) \times [0, 1]^{n \setminus P}` to its base,
+through the projection recording the starting point and the negative momenta. Restricted over
+$`(\mathbb{R} / \mathbb{Z}) \times \partial[0, 1]^{n \setminus P}`, whose preimage is the exit set
+({name}`TauCeti.annulusQuotientCyclicBlockProj_mem_iff`), it is a homotopy equivalence of pairs
+commuting with the projections to the circle. -/
 noncomputable def annulusQuotientCyclicBlockFiberHomotopyEquiv :
     FiberHomotopyEquiv
       (annulusQuotientCyclicBlockProj P hc hF (injOn_fst_of_strictMonoOn_of_strictAntiOn hP hN))
@@ -571,8 +580,8 @@ theorem annulusQuotientCyclicBlockFiberHomotopyEquiv_toFun :
   -- `annulusQuotientCyclicBlockProj`.
   rfl
 
-/-- The inverse map of the fibre homotopy equivalence of the block sends `(x mod 1, v)` to the
-class of the configuration of the broken orbit through the diagonal root `t(x, v) · 1`. -/
+/-- The inverse map of the fibre homotopy equivalence of the block sends $`(x \bmod 1, v)` to the
+class of the configuration of the broken orbit through the diagonal root $`t(x, v) \cdot 1`. -/
 theorem annulusQuotientCyclicBlockFiberHomotopyEquiv_invFun_apply
     (b : AddCircle (1 : ℝ) × ({i : Fin n // (i : ℕ) ∉ P} → I)) :
     (annulusQuotientCyclicBlockFiberHomotopyEquiv hc hF hx hP hN h₀ h₁).invFun b =
@@ -585,13 +594,14 @@ theorem annulusQuotientCyclicBlockFiberHomotopyEquiv_invFun_apply
 
 open AlexanderSpanier in
 include hc hF hx hP hN h₀ h₁ in
-/-- **The shifted cup module of the block of configurations.** Under the hypotheses of
-`TauCeti.annulusQuotientCyclicBlockFiberHomotopyEquiv`, with `K = |n ∖ P|` negative factors, the
-block of configurations `B` carries a class `u ∈ H^K(B, L; Λ)` relative to the exit set
-`L = π⁻¹((ℝ / ℤ) × ∂[0, 1]^(n ∖ P))` such that, in every degree `j`, cup product with `u` is
-bijective both from the pullbacks along the circle coordinate `q_0 mod 1` and from all of
-`Hʲ(B; Λ)`. This is `TauCeti.exists_bijective_relativeCohomologyCup_annulusClosingBlock` for the
-block of configurations. -/
+/-- *The shifted cup module of the block of configurations.* Under the hypotheses of
+{name}`TauCeti.annulusQuotientCyclicBlockFiberHomotopyEquiv`, with $`K = |n \setminus P|` negative
+factors, the block of configurations $`B` carries a class $`u \in H^K(B, L; \Lambda)` relative to the exit
+set $`L = \pi^{-1}((\mathbb{R} / \mathbb{Z}) \times \partial[0, 1]^{n \setminus P})` such that, in
+every degree $`j`, cup product with $`u` is bijective both from the pullbacks along the circle
+coordinate $`q_0 \bmod 1` and from all of $`H^j(B; \Lambda)`. This is
+{name (scope := "TauCeti.Geometry.Symplectic.Annulus.CupModule")}`TauCeti.exists_bijective_relativeCohomologyCup_annulusClosingBlock` for the block of
+configurations. -/
 theorem exists_bijective_relativeCohomologyCup_quotientCyclicBlock {R : Type*} [CommRing R]
     {Λ : Type*} [Ring Λ] [Algebra R Λ] :
     ∃ u : relativeCohomology R Λ (annulusQuotientCyclicBlockProj P hc hF
@@ -614,11 +624,11 @@ theorem exists_bijective_relativeCohomologyCup_quotientCyclicBlock {R : Type*} [
 open AlexanderSpanier in
 include hc hF hx hP hN h₀ h₁ in
 variable (R : Type*) [Ring R] [Module R ℝ] in
-/-- **The circle coordinate of the block of configurations has nonzero angle class.** Under the
-hypotheses of `TauCeti.annulusQuotientCyclicBlockFiberHomotopyEquiv`, the starting point
-`q_0 mod 1` maps the block to the circle with a continuous section, through the diagonal roots at
-the negative momenta `v = 0`, so its class in `H¹(B; ℝ)` is nonzero. This is
-`TauCeti.angleClass_fst_comp_cubeLevelSetProj_annulusClosingDefect_ne_zero` for the block of
+/-- *The circle coordinate of the block of configurations has nonzero angle class.* Under the
+hypotheses of {name}`TauCeti.annulusQuotientCyclicBlockFiberHomotopyEquiv`, the starting point
+$`q_0 \bmod 1` maps the block to the circle with a continuous section, through the diagonal roots at
+the negative momenta $`v = 0`, so its class in $`H^1(B; \mathbb{R})` is nonzero. This is
+{name (scope := "TauCeti.Geometry.Symplectic.Annulus.CupModule")}`TauCeti.angleClass_fst_comp_cubeLevelSetProj_annulusClosingDefect_ne_zero` for the block of
 configurations. -/
 theorem angleClass_fst_comp_annulusQuotientCyclicBlockProj_ne_zero :
     angleClass R (ContinuousMap.fst.comp (annulusQuotientCyclicBlockProj P hc hF

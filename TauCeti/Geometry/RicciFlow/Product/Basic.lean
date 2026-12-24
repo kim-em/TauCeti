@@ -8,33 +8,38 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.Scaling
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Prod
 import Mathlib.Analysis.Calculus.Deriv.Add
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of Ricci flows
 
 The product of two families satisfying the Ricci equation satisfies the same equation. In
-particular, Einstein metrics with constants `a` and `b` give the explicit product family
-`(1 - 2 a t) g₁ × (1 - 2 b t) g₂` on the common positive-scale interval. Its two factors can
+particular, Einstein metrics with constants $`a` and $`b` give the explicit product family
+$`(1 - 2 a t) g_1 \times (1 - 2 b t) g_2` on the common positive-scale interval. Its two factors can
 shrink, remain stationary, or expand independently. Its scalar curvature is the sum of the
 rescaled scalar curvatures of its factors.
 
 ## Main results
 
-* `Bundle.ContMDiffRiemannianMetric.hasDerivWithinAt_inner_prodTangentSpace_of_ricciFlow`:
+* {forward}`Bundle.ContMDiffRiemannianMetric.hasDerivWithinAt_inner_prodTangentSpace_of_ricciFlow`:
   products preserve the Ricci equation on any time set.
-* `hasDerivWithinAt_inner_prodTangentSpace_neg_two_mul_ricciTensor_iff`, in the same namespace:
-  a product family satisfies the Ricci equation at a point exactly when both factors do.
-* `Bundle.ContMDiffRiemannianMetric.hasDerivAt_inner_einsteinProductFlow`: independently
+* {forward (full := Bundle.ContMDiffRiemannianMetric.hasDerivWithinAt_inner_prodTangentSpace_neg_two_mul_ricciTensor_iff)}`hasDerivWithinAt_inner_prodTangentSpace_neg_two_mul_ricciTensor_iff`,
+  in the same namespace: a product family satisfies the Ricci equation at a point exactly when both
+  factors do.
+* {forward}`Bundle.ContMDiffRiemannianMetric.hasDerivAt_inner_einsteinProductFlow`: independently
   scaled Einstein factors satisfy the Ricci equation.
-* `Bundle.ContMDiffRiemannianMetric.scalarCurvature_einsteinProductFlow`: scalar curvature
+* {forward}`Bundle.ContMDiffRiemannianMetric.scalarCurvature_einsteinProductFlow`: scalar curvature
   is the sum of the separately rescaled factor scalar curvatures.
 
 ## References
 
-* P. Topping, *Lectures on the Ricci Flow* (2006), §1.2.1.
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture* (2007).
-* Public formalizations: [lean-eval-submissions](https://github.com/frenzymath/lean-eval-submissions)
-  and [PoincareConjecture](https://github.com/frenzymath/PoincareConjecture).
+* P. Topping, _Lectures on the Ricci Flow_ (2006), §1.2.1.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_ (2007).
+* Public formalizations:
+  [lean-eval-submissions](https://github.com/frenzymath/lean-eval-submissions) and
+  [PoincareConjecture](https://github.com/frenzymath/PoincareConjecture).
 -/
 
 public noncomputable section
@@ -53,7 +58,7 @@ variable
   {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J 1 N]
 
 /-- The product Einstein family, with independent Einstein constants. On the common
-positive-scale interval it is `(1 - 2 a t) g₁ × (1 - 2 b t) g₂`; elsewhere it is the initial
+positive-scale interval it is $`(1 - 2 a t) g_1 \times (1 - 2 b t) g_2`; elsewhere it is the initial
 product metric. -/
 def einsteinProductFlow
     (g₁ : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
@@ -143,8 +148,8 @@ theorem hasDerivWithinAt_inner_prodTangentSpace_of_ricciFlow
   · rw [ricciTensor_prodTangentSpace]
     ring
 
-/-- A product family satisfies the Ricci equation at `p` for all tangent vectors exactly when
-each factor family satisfies it at the corresponding component of `p`. -/
+/-- A product family satisfies the Ricci equation at {lean}`p` for all tangent vectors exactly when
+each factor family satisfies it at the corresponding component of {lean}`p`. -/
 theorem hasDerivWithinAt_inner_prodTangentSpace_neg_two_mul_ricciTensor_iff
     (g₁ : ℝ → ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
     (g₂ : ℝ → ContMDiffRiemannianMetric J ∞ F (fun y : N ↦ TangentSpace J y))

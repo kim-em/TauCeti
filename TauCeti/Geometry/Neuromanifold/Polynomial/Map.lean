@@ -8,43 +8,59 @@ module
 public import Mathlib.Algebra.CharZero.Infinite
 public import Mathlib.Basic.Complex.Basic
 public import TauCeti.Geometry.Neuromanifold.Polynomial.Constructors
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transporting polynomial models along ring homomorphisms
 
-A jointly polynomial model `P : J → MvPolynomial (W ⊕ I) K` over `K` gives a model
-`map φ ∘ P` over `L` for every ring homomorphism `φ : K →+* L`, by mapping the coefficients of
-each output polynomial. This file shows that the transported model is compatible with all of
-the structure attached to `P`:
+A jointly polynomial model $`P : J \to \operatorname{MvPolynomial}(W \oplus I, K)` over $`K` gives a
+model $`\operatorname{map}(\varphi) \circ P` over $`L` for every ring homomorphism $`\varphi` from
+$`K` to $`L`, by mapping the coefficients of each output polynomial. This file shows that the
+transported model is compatible with all of the structure attached to $`P`:
 
-* `polynomialRealization_map`: evaluating the transported model at mapped parameters and
-  inputs gives the mapped outputs;
-* `inputPolynomial_map`, `map_eval_inputPolynomial_map` and `polynomialCoefficientMap_map_coe`:
-  collecting input monomials commutes with the transport, and the specialized coefficients of
-  the transported model at mapped parameters are the mapped specialized coefficients;
-* `polynomialInputDegree_map_le` and `polynomialInputDegree_map`: the uniform input-degree
-  bound does not increase, and is unchanged when `φ` is injective;
-* `map_polynomialCompose`, `map_polynomialReparametrize`, `map_polynomialDense`, … : the
-  constructors of polynomial models over `K` are transported to the same constructors over `L`,
-  with polynomial activations transported by `Polynomial.map`.
+* {forward (full := TauCeti.Neuromanifold.polynomialRealization_map)}`polynomialRealization_map`:
+  evaluating the transported model at mapped parameters and inputs gives the mapped outputs;
+* {forward (full := TauCeti.Neuromanifold.inputPolynomial_map)}`inputPolynomial_map`,
+  {forward (full := TauCeti.Neuromanifold.map_eval_inputPolynomial_map)}`map_eval_inputPolynomial_map`
+  and
+  {forward (full := TauCeti.Neuromanifold.polynomialCoefficientMap_map_coe)}`polynomialCoefficientMap_map_coe`:
+  collecting input monomials commutes with the transport, and the specialized coefficients of the
+  transported model at mapped parameters are the mapped specialized coefficients;
+* {forward (full := TauCeti.Neuromanifold.polynomialInputDegree_map_le)}`polynomialInputDegree_map_le`
+  and
+  {forward (full := TauCeti.Neuromanifold.polynomialInputDegree_map)}`polynomialInputDegree_map`:
+  the uniform input-degree bound does not increase, and is unchanged when $`\varphi` is injective;
+* {forward (full := TauCeti.Neuromanifold.map_polynomialCompose)}`map_polynomialCompose`,
+  {forward (full := TauCeti.Neuromanifold.map_polynomialReparametrize)}`map_polynomialReparametrize`,
+  {forward (full := TauCeti.Neuromanifold.map_polynomialDense)}`map_polynomialDense`, … : the
+  constructors of polynomial models over $`K` are transported to the same constructors over $`L`,
+  with polynomial activations transported by {name}`Polynomial.map`.
 
-For an injective `φ`, two parameters over `K` realizing the same function over `L` realize the
-same function over `K` (`polynomialRealization_eq_of_map_eq`). When `K` is an infinite integral
-domain the converse holds along any `φ` (`polynomialRealization_map_eq_of_eq`), since a function
-then determines its coefficient polynomials (`polynomialRealization_eq_iff`); for injective `φ`
-both directions combine into `polynomialRealization_map_eq_iff`. Thus the fibre of the model over
-`K` is the preimage of the fibre of the transported model
-(`preimage_fiber_polynomialRealization_map`). This does not identify the two fibres, nor the two
-neuromanifolds: the transported model has parameters and inputs outside the image of `K`. The
-case of `Complex.ofRealHom : ℝ →+* ℂ` is spelled out in `polynomialRealization_map_ofReal` and
-`polynomialRealization_map_ofReal_eq_iff`.
+For an injective $`\varphi`, two parameters over $`K` realizing the same function over $`L` realize
+the same function over $`K`
+({forward (full := TauCeti.Neuromanifold.polynomialRealization_eq_of_map_eq)}`polynomialRealization_eq_of_map_eq`).
+When $`K` is an infinite integral domain the converse holds along any $`\varphi`
+({forward (full := TauCeti.Neuromanifold.polynomialRealization_map_eq_of_eq)}`polynomialRealization_map_eq_of_eq`),
+since a function then determines its coefficient polynomials
+({name (full := TauCeti.Neuromanifold.polynomialRealization_eq_iff)}`polynomialRealization_eq_iff`);
+for injective $`\varphi` both directions combine into
+{forward (full := TauCeti.Neuromanifold.polynomialRealization_map_eq_iff)}`polynomialRealization_map_eq_iff`.
+Thus the fibre of the model over $`K` is the preimage of the fibre of the transported model
+({forward (full := TauCeti.Neuromanifold.preimage_fiber_polynomialRealization_map)}`preimage_fiber_polynomialRealization_map`).
+This does not identify the two fibres, nor the two neuromanifolds: the transported model has
+parameters and inputs outside the image of $`K`. The case of {lean}`Complex.ofRealHom : ℝ →+* ℂ` is
+spelled out in
+{forward (full := TauCeti.Neuromanifold.polynomialRealization_map_ofReal)}`polynomialRealization_map_ofReal`
+and
+{forward (full := TauCeti.Neuromanifold.polynomialRealization_map_ofReal_eq_iff)}`polynomialRealization_map_ofReal_eq_iff`.
 
 The jointly polynomial setting and its real and complex instantiations follow
-Marchetti–Shahverdi–Mereta–Trager–Kohn,
-*Algebra Unveils Deep Learning — An Invitation to Neuroalgebraic Geometry*,
-[arXiv:2501.18915v2](https://arxiv.org/abs/2501.18915v2), §3.1. Coefficient mapping is
-Mathlib's `MvPolynomial.map`, and the comparison of functions with coefficients over an infinite
-domain is Mathlib's `MvPolynomial.funext`.
+Marchetti–Shahverdi–Mereta–Trager–Kohn, _Algebra Unveils Deep Learning — An Invitation to
+Neuroalgebraic Geometry_, [arXiv:2501.18915v2](https://arxiv.org/abs/2501.18915v2), §3.1.
+Coefficient mapping is Mathlib's {name}`MvPolynomial.map`, and the comparison of functions with
+coefficients over an infinite domain is Mathlib's {name}`MvPolynomial.funext`.
 -/
 
 public section
@@ -122,7 +138,7 @@ theorem polynomialRealization_eq_of_map_eq {φ : K →+* L} (hφ : Function.Inje
   have hx := congrFun (congrFun h (φ ∘ x)) j
   simpa only [polynomialRealization_map, Function.comp_apply] using hx
 
-/-! ### Transporting the constructors -/
+/-! ## Transporting the constructors -/
 
 /-- Transporting a reparametrized model reparametrizes the transported model by the transported
 substitution. -/
@@ -146,14 +162,14 @@ section Layers
 
 variable {ι ο : Type*} [Fintype ι]
 
-/-- The polynomial linear layer over `K` is transported to the polynomial linear layer
-over `L`. -/
+/-- The polynomial linear layer over {lean}`K` is transported to the polynomial linear layer
+over {lean}`L`. -/
 @[simp] theorem map_polynomialLinear (o : ο) :
     map φ (polynomialLinear o : MvPolynomial (ο × ι ⊕ ι) K) = polynomialLinear o := by
   simp [polynomialLinear_apply]
 
-/-- The polynomial dense layer over `K` is transported to the polynomial dense layer
-over `L`. -/
+/-- The polynomial dense layer over {lean}`K` is transported to the polynomial dense layer
+over {lean}`L`. -/
 @[simp] theorem map_polynomialDense (o : ο) :
     map φ (polynomialDense o : MvPolynomial ((ο × ι ⊕ ο) ⊕ ι) K) = polynomialDense o := by
   simp [polynomialDense_apply]
@@ -170,15 +186,15 @@ section Convolution
 
 variable {n k s m : ℕ}
 
-/-- The polynomial convolution over `K` is transported to the polynomial convolution
-over `L`. -/
+/-- The polynomial convolution over {lean}`K` is transported to the polynomial convolution
+over {lean}`L`. -/
 @[simp] theorem map_polynomialConvolution (h : n = s * (m - 1) + k) (i : Fin m) :
     map φ (polynomialConvolution h i : MvPolynomial (Fin k ⊕ Fin n) K) =
       polynomialConvolution h i := by
   simp [polynomialConvolution_apply]
 
-/-- The polynomial affine convolution over `K` is transported to the polynomial affine
-convolution over `L`. -/
+/-- The polynomial affine convolution over {lean}`K` is transported to the polynomial affine
+convolution over {lean}`L`. -/
 @[simp] theorem map_polynomialAffineConvolution (h : n = s * (m - 1) + k) (i : Fin m) :
     map φ (polynomialAffineConvolution h i : MvPolynomial ((Fin k ⊕ Unit) ⊕ Fin n) K) =
       polynomialAffineConvolution h i := by
@@ -214,8 +230,8 @@ theorem polynomialRealization_map_eq_iff {φ : K →+* L} (hφ : Function.Inject
   ⟨polynomialRealization_eq_of_map_eq hφ, polynomialRealization_map_eq_of_eq φ P⟩
 
 /-- Over an infinite integral domain and along an injective ring homomorphism, the fibre of a
-polynomial model through `w` consists of the parameters whose images lie in the fibre of the
-transported model through the image of `w`. -/
+polynomial model through {lean}`w` consists of the parameters whose images lie in the fibre of the
+transported model through the image of {lean}`w`. -/
 theorem preimage_fiber_polynomialRealization_map {φ : K →+* L} (hφ : Function.Injective φ)
     (P : J → MvPolynomial (W ⊕ I) K) (w : W → K) :
     (φ ∘ ·) ⁻¹' fiber (polynomialRealization (map φ ∘ P))

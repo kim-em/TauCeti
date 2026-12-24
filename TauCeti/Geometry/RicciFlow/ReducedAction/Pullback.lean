@@ -9,6 +9,8 @@ public import TauCeti.Geometry.RicciFlow.ReducedAction.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.Pullback.Basic
 import TauCeti.Geometry.Manifold.Riemannian.Isometry.Pullback
 
+set_option doc.verso true
+
 /-!
 # Reduced action under spatial pullback
 

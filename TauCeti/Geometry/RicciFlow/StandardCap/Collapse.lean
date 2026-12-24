@@ -14,13 +14,16 @@ import TauCeti.Analysis.SpecialFunctions.SmoothAbs
 import TauCeti.Geometry.Manifold.Riemannian.Restriction.Real
 import Mathlib.Analysis.Calculus.Deriv.Shift
 import Mathlib.Topology.Instances.ENNReal.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Collapse of a round half-cylinder into a standard cap
 
-At axial height `s` the collapse sends the unit sphere to radius `max (s - A) 0`
-in the cap. It sends all heights at most `A` to the tip. In positive dimension, for `A > 0` it
-is onto the whole cap, and for `A ≥ 0` it identifies the retained region diffeomorphically
+At axial height $`s` the collapse sends the unit sphere to radius {forward_lean}`max (s - A) 0`
+in the cap. It sends all heights at most $`A` to the tip. In positive dimension, for $`A > 0` it
+is onto the whole cap, and for $`A \ge 0` it identifies the retained region diffeomorphically
 with the punctured cap. Where the image profile is cylindrical, the differential preserves
 squared tangent lengths.
 
@@ -31,7 +34,7 @@ the model length and area estimates for standard-cap comparison maps in surgery.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Clay Mathematics
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Clay Mathematics
   Monographs 3 (2007), Chapters 13–15.
 * [LeanEval Poincaré submissions](https://github.com/frenzymath/lean-eval-submissions).
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture).
@@ -64,8 +67,8 @@ section Elementary
 
 variable [NormedSpace ℝ V]
 
-/-- Send a cylinder point of axial height `s` and direction `u` to
-`max (s - A) 0 • u` in the cap. -/
+/-- Send a cylinder point of axial height $`s` and direction $`u` to
+$`\max (s - A) 0 \cdot u` in the cap. -/
 def collapse (A : ℝ) (p : radiusDomain × sphere (0 : V) 1) : V :=
   max ((p.1 : ℝ) - A) 0 • (p.2 : V)
 

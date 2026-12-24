@@ -7,34 +7,41 @@ module
 
 public import TauCeti.Algebra.Lie.Graded.ChangeDegree
 public import TauCeti.Geometry.ScatteringDiagram.KS.Reconstruction.Equiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changing the positive degree function on consistent KS diagram classes
 
 Two positive degree functions on the same allowed monoid determine equivalent spaces of consistent
 completed Kontsevich–Soibelman diagram classes. The equivalence
-`TauCeti.PositiveDegrees.consistentChangeDegreeEquiv` conjugates the completed BCH group
-change-of-degree isomorphism `TauCeti.PositiveDegrees.changeDegreeEquiv` by
-`TauCeti.PositiveDegrees.reconstructionEquiv`: it extracts the chamber transport of a consistent
-completed diagram class, transports that element across the degree change, and reconstructs a
-consistent completed diagram for the target degree function. Because it passes through
-classification and reconstruction, it acts on consistent classes only and does not require a
+{forward}`TauCeti.PositiveDegrees.consistentChangeDegreeEquiv` conjugates the completed BCH group
+change-of-degree isomorphism {name}`TauCeti.PositiveDegrees.changeDegreeEquiv` by
+{name}`TauCeti.PositiveDegrees.reconstructionEquiv`: it extracts the chamber transport of a
+consistent completed diagram class, transports that element across the degree change, and
+reconstructs a consistent completed diagram for the target degree function. Because it passes
+through classification and reconstruction, it acts on consistent classes only and does not require a
 common sequence of polyhedral complexes for the two degree filtrations.
 
-The comparison respects identity, inverses, and composition and sends reconstructed classes
-to reconstructed classes. For a positive scaling `d.scale c` of the degree function, the
-order-`k` class of the rescaled diagram corresponds to the order-`⌊k / c⌋` class of the original
-diagram via `TauCeti.PositiveDegrees.truncatedScaleEquiv`; in particular, scaling by `2` shifts
-the first visible cutoff of a degree-`1` homogeneous exponential from order `1` to order `2`.
+The comparison respects identity, inverses, and composition and sends reconstructed classes to
+reconstructed classes. For a positive scaling $`\operatorname{scale}(d, c)` of the degree function,
+the order-$`k` class of the rescaled diagram corresponds to the order-$`\lfloor k / c\rfloor` class
+of the original diagram via {name}`TauCeti.PositiveDegrees.truncatedScaleEquiv`; in particular,
+scaling by $`2` shifts the first visible cutoff of a degree-$`1` homogeneous exponential from order
+$`1` to order $`2`.
 
 ## References
 
-* T. Bridgeland, *Scattering diagrams, Hall algebras and stability conditions*, §3,
+* T. Bridgeland, _Scattering diagrams, Hall algebras and stability conditions_, §3,
   Propositions 3.3 and 3.4, [arXiv:1603.00416v4](https://arxiv.org/abs/1603.00416v4).
-* Adapted from `Mei/Geometry/ScatteringDiagram/KS/ChangeDegree.lean` in
+* Adapted from [Mei/Geometry/ScatteringDiagram/KS/ChangeDegree.lean][ChangeDegree] in
   [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-  `89e818a8131530bb5a695081c1a5b01653ff6fea` (Apache 2.0).
+  [89e818a8131530bb5a695081c1a5b01653ff6fea][Mei-89e818a] (Apache 2.0).
   Original copyright (c) 2026 Mei contributors. Original author: Codex.
+
+[ChangeDegree]: https://github.com/yuma-mizuno-lean/Mei/blob/89e818a8131530bb5a695081c1a5b01653ff6fea/Mei/Geometry/ScatteringDiagram/KS/ChangeDegree.lean
+[Mei-89e818a]: https://github.com/yuma-mizuno-lean/Mei/tree/89e818a8131530bb5a695081c1a5b01653ff6fea
 -/
 
 public section
@@ -55,15 +62,16 @@ variable {N V R L : Type*} [AddCommGroup N] [DecidableEq N]
   [IsPositiveGrading p ℒ]
 
 /-- Change of positive degree function on consistent completed KS diagram classes, defined by
-conjugating the completed BCH group comparison `changeDegreeEquiv` by `reconstructionEquiv`.
-This acts on consistent classes only and does not act on arbitrary inconsistent diagrams. -/
+conjugating the completed BCH group comparison {name}`changeDegreeEquiv` by
+{name}`reconstructionEquiv`. This acts on consistent classes only and does not act on arbitrary
+inconsistent diagrams. -/
 def consistentChangeDegreeEquiv (hP : d.monoid = e.monoid) :
     Quotient (CompletedDiagram.consistentSetoid s d ℒ) ≃
       Quotient (CompletedDiagram.consistentSetoid s e ℒ) :=
   (d.reconstructionEquiv s ℒ).trans
     ((d.changeDegreeEquiv e ℒ hP).toEquiv.trans (e.reconstructionEquiv s ℒ).symm)
 
-/-- Under `reconstructionEquiv`, changing degree on consistent diagram classes corresponds to
+/-- Under {name}`reconstructionEquiv`, changing degree on consistent diagram classes corresponds to
 changing degree on the completed BCH group. -/
 @[simp]
 theorem reconstructionEquiv_consistentChangeDegreeEquiv (hP : d.monoid = e.monoid)
@@ -100,7 +108,7 @@ theorem consistentChangeDegreeEquiv_reconstruct (hP : d.monoid = e.monoid)
   simp
 
 /-- Two consistent completed diagrams correspond under change of degree precisely when their
-positive-to-negative chamber transports correspond under `changeDegreeEquiv`. -/
+positive-to-negative chamber transports correspond under {name}`changeDegreeEquiv`. -/
 theorem consistentChangeDegreeEquiv_mk_eq_iff (hP : d.monoid = e.monoid)
     (D : {D : CompletedDiagram s d ℒ // D.IsConsistent})
     (E : {E : CompletedDiagram s e ℒ // E.IsConsistent}) :
@@ -144,8 +152,8 @@ theorem consistentChangeDegreeEquiv_trans (hde : d.monoid = e.monoid)
     MulEquiv.trans_apply] using
     DFunLike.congr_fun (d.changeDegreeEquiv_trans e p ℒ hde hep) (d.reconstructionEquiv s ℒ x)
 
-/-- After changing degree, the order-`k` class of a nonzero homogeneous exponential diagram is
-trivial precisely when `k` lies strictly below the target degree. -/
+/-- After changing degree, the order-{lean}`k` class of a nonzero homogeneous exponential diagram is
+trivial precisely when {lean}`k` lies strictly below the target degree. -/
 theorem levelClass_consistentChangeDegreeEquiv_reconstruct_expToCompletion_eq_one_iff
     (hP : d.monoid = e.monoid) {n : N} {y : L} (hy : y ∈ ℒ n) (hy₀ : y ≠ 0) (k : ℕ) :
     CompletedDiagram.levelClass k
@@ -162,8 +170,8 @@ section Scale
 
 variable (c : ℕ) [NeZero c]
 
-/-- Under a positive scaling `d.scale c`, the order-`k` finite class corresponds to the original
-order-`⌊k / c⌋` class via the scaled truncation equivalence. -/
+/-- Under a positive scaling {lean}`d.scale c`, the order-{lean}`k` finite class corresponds to the
+original order-$`\lfloor k / c\rfloor` class via the scaled truncation equivalence. -/
 theorem finiteReconstructionEquiv_levelClass_consistentChangeDegreeEquiv_scale (k : ℕ)
     (x : Quotient (CompletedDiagram.consistentSetoid s d ℒ)) :
     (d.scale c).finiteReconstructionEquiv s ℒ k
@@ -174,8 +182,8 @@ theorem finiteReconstructionEquiv_levelClass_consistentChangeDegreeEquiv_scale (
   rw [finiteReconstructionEquiv_levelClass, reconstructionEquiv_consistentChangeDegreeEquiv,
     projection_changeDegreeEquiv_scale, finiteReconstructionEquiv_levelClass]
 
-/-- Under the reverse scaling from `d.scale c` back to `d`, the order-`k` finite class is computed
-from the scaled order-`c * k` class. -/
+/-- Under the reverse scaling from {lean}`d.scale c` back to {lean}`d`, the order-{lean}`k` finite
+class is computed from the scaled order-$`c \cdot k` class. -/
 theorem finiteReconstructionEquiv_levelClass_consistentChangeDegreeEquiv_scale_symm (k : ℕ)
     (x : Quotient (CompletedDiagram.consistentSetoid s (d.scale c) ℒ)) :
     d.finiteReconstructionEquiv s ℒ k

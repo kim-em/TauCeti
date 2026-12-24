@@ -8,22 +8,25 @@ module
 public import TauCeti.Geometry.RicciFlow.ReducedAction.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.FirstVariation.WeakMinimizer
 
+set_option doc.verso true
+
 /-!
 # Smoothness of weak reduced-action minimizers in a chart
 
 A square-integrable coordinate velocity and its integral primitive describe a weak path.
 If that path minimizes the actual square-time reduced action among endpoint-fixed weak
 chart paths, it is smooth within the closed segment. The metric and scalar potential are
-the native quantities at backward time `T - s²`; the interval may start at square time zero.
+the native quantities at backward time $`T - s^2`; the interval may start at square time zero.
 
 This is a regularity theorem for a supplied minimizer. It does not prove existence of a
 minimizer, nor assume an Euler equation or a momentum identity.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Lemma 7.2.
-* The reduced-action development in `frenzymath/lean-eval-submissions` and
-  `frenzymath/PoincareConjecture`.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Lemma 7.2.
+* The reduced-action development in
+  [frenzymath/lean-eval-submissions](https://github.com/frenzymath/lean-eval-submissions) and
+  [frenzymath/PoincareConjecture](https://github.com/frenzymath/PoincareConjecture).
 -/
 
 public section

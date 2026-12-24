@@ -7,24 +7,27 @@ module
 
 public import TauCeti.Geometry.Manifold.VectorField.Chart.Basic
 import TauCeti.Geometry.Manifold.ExtChartAt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactly supported vector fields spanning along a compact set
 
-On a finite-dimensional Hausdorff boundaryless smooth manifold, for a compact set `K` inside an
-open set `U`, there are finitely many smooth vector fields vanishing outside one compact subset of
-`U` whose values at each point of `K` span its tangent space. Near a point `x`, the coordinate
-frame of the chart at `x` cut off by a bump function (`TauCeti.bumpChartField`) spans, and finitely
-many such charts cover `K`.
+On a finite-dimensional Hausdorff boundaryless smooth manifold, for a compact set $`K` inside an
+open set $`U`, there are finitely many smooth vector fields vanishing outside one compact subset of
+$`U` whose values at each point of $`K` span its tangent space. Near a point $`x`, the coordinate
+frame of the chart at $`x` cut off by a bump function ({name}`TauCeti.bumpChartField`) spans, and
+finitely many such charts cover $`K`.
 
 ## Main results
 
-* `TauCeti.exists_span_range_eq_top_of_isCompact`: compactly supported smooth vector fields
+* {forward}`TauCeti.exists_span_range_eq_top_of_isCompact`: compactly supported smooth vector fields
   spanning the tangent spaces along a compact set.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Chapter 8 (vector fields, coordinate frames and bump functions).
 -/
 
@@ -41,9 +44,9 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
   [FiniteDimensional ℝ E] [T2Space M] [BoundarylessManifold I M] [IsManifold I ∞ M]
 
-/-- Near a point `x` of a neighbourhood `U`, the coordinate frame of the chart at `x`, cut off by
-a bump function, consists of smooth vector fields vanishing outside a compact subset of `U` whose
-values span the tangent space at every point near `x`. -/
+/-- Near a point {lean}`x` of a neighbourhood {lean}`U`, the coordinate frame of the chart at
+{lean}`x`, cut off by a bump function, consists of smooth vector fields vanishing outside a compact
+subset of {lean}`U` whose values span the tangent space at every point near {lean}`x`. -/
 private theorem exists_span_range_eq_top_of_mem_nhds {U : Set M} {x : M} (hU : U ∈ 𝓝 x) :
     ∃ (V : Fin (Module.finrank ℝ E) → (p : M) → TangentSpace I p) (C : Set M),
       IsCompact C ∧ C ⊆ U ∧
@@ -74,10 +77,10 @@ private theorem exists_span_range_eq_top_of_mem_nhds {U : Set M} {x : M} (hU : U
   -- starts from the tangent space `TangentSpace 𝓘(ℝ, E) p`, which is `E` only by definition.
   exact (Module.Basis.map_apply b _ i).symm
 
-/-- **Spanning vector fields along a compact set.** On a finite-dimensional Hausdorff boundaryless
-smooth manifold, for a compact set `K` inside an open set `U`, there are finitely many smooth vector
-fields, all vanishing outside one compact subset of `U`, whose values span the tangent space at
-every point of `K`. -/
+/-- *Spanning vector fields along a compact set.* On a finite-dimensional Hausdorff boundaryless
+smooth manifold, for a compact set {lean}`K` inside an open set {lean}`U`, there are finitely many
+smooth vector fields, all vanishing outside one compact subset of {lean}`U`, whose values span the
+tangent space at every point of {lean}`K`. -/
 theorem exists_span_range_eq_top_of_isCompact {K U : Set M} (hK : IsCompact K) (hU : IsOpen U)
     (hKU : K ⊆ U) :
     ∃ (k : ℕ) (V : Fin k → (p : M) → TangentSpace I p) (C : Set M),

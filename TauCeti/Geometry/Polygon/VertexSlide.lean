@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Polygon.DeltaMove
 public import TauCeti.Geometry.Polygon.Subdivision
 public import TauCeti.Topology.Homotopy.Isotopy.Basic
 
+set_option doc.verso true
+
 /-!
 # Sliding a vertex across a triangle move
 
@@ -24,7 +26,7 @@ additional extension theorem.
 
 ## References
 
-* G. Burde, H. Zieschang, *Knots*, second edition, Chapter 1 §B, Definitions 1.6 and 1.7
+* G. Burde, H. Zieschang, _Knots_, second edition, Chapter 1 §B, Definitions 1.6 and 1.7
   and Proposition 1.10, for triangle moves and their geometric interpretation.
 -/
 
@@ -103,7 +105,7 @@ noncomputable def IsDeltaMove.vertexSlide (h : poly.IsDeltaMove ℝ i c)
   prop' t := IsClosedEmbedding.isEmbedding
     ((h.isSimple_insertVertex_lineMap hp hs t.property).isClosedEmbedding_boundaryParamCircle)
 
-/-- At time `t` the vertex slide is the boundary parametrization of the polygon with the
+/-- At time {lean}`t` the vertex slide is the boundary parametrization of the polygon with the
 inserted vertex at the corresponding point of the segment to the apex. -/
 @[simp]
 theorem IsDeltaMove.vertexSlide_apply (h : poly.IsDeltaMove ℝ i c)

@@ -8,23 +8,27 @@ module
 public import Mathlib.Topology.Algebra.MvPolynomial
 public import TauCeti.Geometry.RealAlgebraic.SignInvariant
 public import TauCeti.RingTheory.MvPolynomial.Lazard.Reindex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Constant Lazard valuation and constant sign
 
-A polynomial `p` has constant Lazard valuation on a set `S`, in a fixed coordinate order, when
-`p.lazardValuationReindex e x` is the same at every point `x ∈ S`. The valuation vanishes exactly
-where `p` does not, so on a preconnected set constant valuation forces `p` to be sign-invariant,
-just as constant order of vanishing does.
+A polynomial $`p` has constant Lazard valuation on a set $`S`, in a fixed coordinate order, when
+{forward}`MvPolynomial.lazardValuationReindex` of $`p` at $`x` (in the coordinate order $`e`) is the
+same at every point $`x \in S`. The valuation vanishes exactly where $`p` does not, so on a
+preconnected set constant valuation forces $`p` to be sign-invariant, just as constant order of
+vanishing does.
 
 ## Main results
 
-* `IsPreconnected.signInvariant_eval_of_lazardValuationReindex_eq`: constant Lazard valuation on
-  a preconnected set implies sign-invariance.
+* {forward}`IsPreconnected.signInvariant_eval_of_lazardValuationReindex_eq`: constant Lazard
+  valuation on a preconnected set implies sign-invariance.
 
 ## References
 
-* D. Lazard, *An improved projection for cylindrical algebraic decomposition*, in *Algebraic
+* D. Lazard, _An improved projection for cylindrical algebraic decomposition_, in *Algebraic
   Geometry and its Applications*, Springer (1994), 467–476.
 * S. McCallum, A. Parusiński, L. Paunescu, *Validity proof of Lazard's method for CAD
   construction*, Journal of Symbolic Computation 92 (2019), 52–69.
@@ -34,8 +38,8 @@ public section
 
 open MvPolynomial
 
-/-- A polynomial whose Lazard valuation, in some fixed coordinate order, is the same at all
-points of a preconnected set `S` is sign-invariant on `S`: the valuation vanishes exactly where
+/-- A polynomial whose Lazard valuation, in some fixed coordinate order, is the same at all points
+of a preconnected set {lean}`S` is sign-invariant on {lean}`S`: the valuation vanishes exactly where
 the polynomial does not. -/
 theorem IsPreconnected.signInvariant_eval_of_lazardValuationReindex_eq {σ τ R : Type*}
     [CommSemiring R] [LinearOrder R] [TopologicalSpace R] [OrderTopology R]

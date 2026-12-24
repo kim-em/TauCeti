@@ -10,6 +10,9 @@ public import TauCeti.Geometry.RealAlgebraic.Stack.Lazard.Analytic
 public import TauCeti.Geometry.RealAlgebraic.Stack.Lazard.Semialgebraic
 public import TauCeti.Geometry.RealAlgebraic.Stack.Map
 public import TauCeti.RingTheory.MvPolynomial.Lazard.Reindex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting cylindrical decompositions by Lazard delineations
@@ -22,7 +25,7 @@ when the base cells are analytic submanifolds.
 The Lazard valuation of every input is constant on each lifted cell when the new cylinder
 coordinate is read last, as required by Lazard evaluation. In the ambient CAD convention the
 new coordinate is coordinate zero. Rotating the input variables reconciles these conventions;
-the rotated inputs are sign-invariant, and `MvPolynomial.lazardValuationReindex` records the
+the rotated inputs are sign-invariant, and {name}`MvPolynomial.lazardValuationReindex` records the
 inverse rotation in their valuation, on every lifted cell.
 
 The delineation over a base cell may also be given in a reordered presentation of the base:
@@ -37,14 +40,14 @@ separate analytic lifting theorem supplies the Lazard delineation over each base
 
 ## Main results
 
-* `TauCeti.IsCAD.exists_isCAD_lazardValuation_eq_of_lazardDelineation_reindex`: lifting a CAD
-  through Lazard delineations over its cells read in a permuted coordinate order.
-* `TauCeti.IsCAD.exists_isCAD_lazardValuation_eq_of_lazardDelineation`: lifting a CAD through
-  Lazard delineations over its cells in the native coordinate order.
+* {forward}`TauCeti.IsCAD.exists_isCAD_lazardValuation_eq_of_lazardDelineation_reindex`: lifting a
+  CAD through Lazard delineations over its cells read in a permuted coordinate order.
+* {forward}`TauCeti.IsCAD.exists_isCAD_lazardValuation_eq_of_lazardDelineation`: lifting a CAD
+  through Lazard delineations over its cells in the native coordinate order.
 
 ## References
 
-* D. Lazard, *An improved projection for cylindrical algebraic decomposition*, in *Algebraic
+* D. Lazard, _An improved projection for cylindrical algebraic decomposition_, in *Algebraic
   Geometry and its Applications*, Springer (1994), 467–476.
 * S. McCallum, A. Parusiński, L. Paunescu, *Validity proof of Lazard's method for CAD
   construction*, Journal of Symbolic Computation 92 (2019), 52–69, Section 5.
@@ -58,15 +61,16 @@ namespace TauCeti
 
 variable {n : ℕ} {ι : Type*} {F : ι → MvPolynomial (Fin (n + 1)) ℝ}
 
-/-- **CAD lifting by Lazard delineations in a reordered base.** Suppose every cell `C` of a
-cylindrical algebraic decomposition of `ℝ ^ n` is an analytic submanifold, and its reordering
-`(· ∘ e.symm) ⁻¹' C` by a permutation `e` of the base coordinates carries a Lazard delineation
-of a fixed polynomial family. Then the stacks of those delineations, pulled back to the
-original cells, form a cylindrical algebraic decomposition of `ℝ ^ (n + 1)` with the original
-decomposition as its projection.
+/-- *CAD lifting by Lazard delineations in a reordered base.* Suppose every cell {name}`C` of a
+cylindrical algebraic decomposition of $`\mathbb{R}^n` is an analytic submanifold, and its
+reordering $`\{x \mid x \circ e^{-1} \in C\}` by a permutation {lean}`e` of the base coordinates
+carries a Lazard delineation of a fixed polynomial family. Then the stacks of those delineations,
+pulled back to the original cells, form a cylindrical algebraic decomposition of
+$`\mathbb{R}^{n + 1}` with the original decomposition as its projection.
 
 Every lifted cell is an analytic submanifold. On it, every family member has constant Lazard
-valuation when the base coordinates are read through `e` and the new coordinate is read last. -/
+valuation when the base coordinates are read through {lean}`e` and the new coordinate is read last.
+-/
 theorem IsCAD.exists_isCAD_lazardValuation_eq_of_lazardDelineation_reindex
     {𝓓 : Set (Set (Fin n → ℝ))} (h𝓓 : IsCAD n 𝓓) (e : Equiv.Perm (Fin n))
     (hanalytic : ∀ C ∈ 𝓓, ∃ d, IsAnalyticSubmanifold d C)
@@ -101,10 +105,10 @@ theorem IsCAD.exists_isCAD_lazardValuation_eq_of_lazardDelineation_reindex
       D.lazardValuation_snoc_eq_of_mem_stackCells i hE hx hy
   exact ⟨𝓒, h𝓒, htail, fun E hE ↦ (hP E hE).1, fun i E hE ↦ (hP E hE).2 i⟩
 
-/-- **CAD lifting by Lazard delineations.** Suppose every cell of a cylindrical algebraic
-decomposition of `ℝ ^ n` is an analytic submanifold and carries a Lazard delineation of a
+/-- *CAD lifting by Lazard delineations.* Suppose every cell of a cylindrical algebraic
+decomposition of $`\mathbb{R}^n` is an analytic submanifold and carries a Lazard delineation of a
 fixed polynomial family. Then the stacks of those delineations form a cylindrical algebraic
-decomposition of `ℝ ^ (n + 1)` with the original decomposition as its projection.
+decomposition of $`\mathbb{R}^{n + 1}` with the original decomposition as its projection.
 
 Every lifted cell is an analytic submanifold. For each rotated family member, its valuation in
 the coordinate order given by the inverse rotation is constant there, and the same rotated

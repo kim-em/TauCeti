@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.RealAlgebraic.Semialgebraic.Components
 import TauCeti.Topology.LocallyConnected
 
+set_option doc.verso true
+
 /-!
 # Connected neighborhoods in locally semialgebraic sets
 
@@ -23,7 +25,7 @@ points on lower-dimensional or singular parts of a set.
 
 ## References
 
-* J. Bochnak, M. Coste, M.-F. Roy, *Real Algebraic Geometry*, Springer, 1998,
+* J. Bochnak, M. Coste, M.-F. Roy, _Real Algebraic Geometry_, Springer, 1998,
   Section 2.4 (topology of semialgebraic sets).
 -/
 

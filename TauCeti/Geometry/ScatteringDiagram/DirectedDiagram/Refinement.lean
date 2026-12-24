@@ -9,37 +9,46 @@ public import TauCeti.Geometry.ScatteringDiagram.DirectedDiagram.Basic
 import TauCeti.Geometry.ScatteringDiagram.Path.Crossing.Perturbation
 import TauCeti.Geometry.ScatteringDiagram.Path.Crossing.Refinement
 import TauCeti.Geometry.ScatteringDiagram.Path.WallCover
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Refinements of directed scattering diagrams
 
-A refinement `E` of a directed diagram `D` assigns each nonidentity wall of `E` to a wall
-of `D` with the same supported ray, normal and label whose support contains it. Each
-nonidentity support of `D` is covered by the supports assigned to it, and these have
-pairwise disjoint relative interiors. Repeated and overlapping indexed walls of `D` are
-refined separately, and identity-labelled walls of `E` need no assignment.
+A refinement $`E` of a directed diagram $`D` assigns each nonidentity wall of $`E` to a wall
+of $`D` with the same supported ray, normal and label whose support contains it. Each
+nonidentity support of $`D` is covered by the supports assigned to it, and these have
+pairwise disjoint relative interiors. Repeated and overlapping indexed walls of $`D` are
+refined separately, and identity-labelled walls of $`E` need no assignment.
 
-At every cutoff, a path admissible for both families crosses an active wall of `D` at time
-`t` exactly when it crosses one of the walls of `E` assigned to it at `t`. A segment crosses
-at most one such wall at any given time. The level path products
-agree (`DirectedDiagram.Refinement.levelPathProduct_eq`). Every path admissible for the refined
-active supports is also admissible for the coarse active supports via
-`WallComplement.wallCoverPrefunctor`, and conversely any coarse loop can be perturbed to a
-refined loop with the same transport. Consequently, refinement preserves consistency at
-every cutoff and globally (`DirectedDiagram.Refinement.isLevelConsistent_iff`,
-`DirectedDiagram.Refinement.isConsistent_iff`), and consistent diagrams are transport
-equivalent to their refinements (`DirectedDiagram.Refinement.levelTransportEquiv`,
-`DirectedDiagram.Refinement.transportEquiv`).
+At every cutoff, a path admissible for both families crosses an active wall of $`D` at time $`t`
+exactly when it crosses one of the walls of $`E` assigned to it at $`t`. A segment crosses at most
+one such wall at any given time. The level path products agree
+({forward (full := TauCeti.DirectedDiagram.Refinement.levelPathProduct_eq)}`DirectedDiagram.Refinement.levelPathProduct_eq`).
+Every path admissible for the refined active supports is also admissible for the coarse active
+supports via
+{name (full := TauCeti.WallComplement.wallCoverPrefunctor)}`WallComplement.wallCoverPrefunctor`, and
+conversely any coarse loop can be perturbed to a refined loop with the same transport. Consequently,
+refinement preserves consistency at every cutoff and globally
+({forward (full := TauCeti.DirectedDiagram.Refinement.isLevelConsistent_iff)}`DirectedDiagram.Refinement.isLevelConsistent_iff`,
+{forward (full := TauCeti.DirectedDiagram.Refinement.isConsistent_iff)}`DirectedDiagram.Refinement.isConsistent_iff`),
+and consistent diagrams are transport equivalent to their refinements
+({forward (full := TauCeti.DirectedDiagram.Refinement.levelTransportEquiv)}`DirectedDiagram.Refinement.levelTransportEquiv`,
+{forward (full := TauCeti.DirectedDiagram.Refinement.transportEquiv)}`DirectedDiagram.Refinement.transportEquiv`).
 
 ## Attribution
 
-Adapted from `Mei/Geometry/ScatteringDiagram/DirectedDiagram/Refinement.lean` in
+Adapted from [Mei/Geometry/ScatteringDiagram/DirectedDiagram/Refinement.lean][Refinement] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`89e818a8131530bb5a695081c1a5b01653ff6fea` (Apache 2.0).
+[89e818a8131530bb5a695081c1a5b01653ff6fea][Mei-89e818a] (Apache 2.0).
 Original copyright (c) 2026 Mei contributors; original author: Claude Code.
 Path-ordered-product equivalence of directed scattering diagrams follows Travis Mandel,
-*Scattering diagrams, theta functions, and refined tropical curve counts*,
+_Scattering diagrams, theta functions, and refined tropical curve counts_,
 [arXiv:1503.06183v5](https://arxiv.org/abs/1503.06183v5), §2.
+
+[Refinement]: https://github.com/yuma-mizuno-lean/Mei/blob/89e818a8131530bb5a695081c1a5b01653ff6fea/Mei/Geometry/ScatteringDiagram/DirectedDiagram/Refinement.lean
+[Mei-89e818a]: https://github.com/yuma-mizuno-lean/Mei/tree/89e818a8131530bb5a695081c1a5b01653ff6fea
 -/
 
 public section
@@ -59,13 +68,14 @@ variable {Γ Λ R V L : Type*}
   [GradedLieAlgebra ℒ] [IsPositiveGrading d ℒ]
   {i : Λ →+ V} {h : Toric.IsIntegralLattice i} {H : DirectedWallSpaces ρ ℒ}
 
-/-- A refinement `E` of `D`: every nonidentity wall of `E` is assigned to a wall of `D` with
-the same ray, normal and label containing its support, and every nonidentity support of `D`
-is covered by its assigned supports, with pairwise disjoint relative interiors. -/
+/-- A refinement {lean}`E` of {lean}`D`: every nonidentity wall of {lean}`E` is assigned to a wall
+of {lean}`D` with the same ray, normal and label containing its support, and every nonidentity
+support of {lean}`D` is covered by its assigned supports, with pairwise disjoint relative interiors.
+-/
 @[ext]
 structure Refinement {ι κ : Type*} (D : DirectedDiagram (d := d) h H ι)
     (E : DirectedDiagram (d := d) h H κ) where
-  /-- The wall of `D` containing a nonidentity wall of `E`. -/
+  /-- The wall of {lean}`D` containing a nonidentity wall of {lean}`E`. -/
   assign : {j : κ // (E.wall j).label ≠ 1} → ι
   /-- Assigned walls have the same supported ray. -/
   ray_eq : ∀ j, (E.wall j.val).ray = (D.wall (assign j)).ray
@@ -120,7 +130,7 @@ variable {ι κ : Type*} {D : DirectedDiagram (d := d) h H ι}
 
 include r
 
-/-- The assignment on walls active at order `k`. -/
+/-- The assignment on walls active at order {lean}`k`. -/
 private def activeAssign (k : ℕ) (j : E.active k) : D.active k :=
   ⟨r.assign ⟨j.val, ne_one_of_map ((E.mem_active k _).mp j.property)⟩, by
     rw [mem_active, ← r.label_eq]

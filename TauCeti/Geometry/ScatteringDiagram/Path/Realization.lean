@@ -7,18 +7,23 @@ module
 
 public import TauCeti.Geometry.ScatteringDiagram.Path.Subdivision
 
+set_option doc.verso true
+
 /-!
 # Sampling the continuous realization of an admissible polygonal path
 
-The realization of a chain with `n` edges is affine between its dyadic breakpoints
-`1/2^(k+1)` for `k < n`. The breakpoint values are off the walls, and the times meeting
+The realization of a chain with $`n` edges is affine between its dyadic breakpoints
+$`1/2^{k+1}` for $`k < n`. The breakpoint values are off the walls, and the times meeting
 a countable wall family form a countable set. A mesh through the breakpoints that misses
 the wall encounters therefore samples the path along admissible straight segments.
 
-Adapted from `Mei/Geometry/Convex/Polyhedron/Path/Realization.lean` in
+Adapted from [Mei/Geometry/Convex/Polyhedron/Path/Realization.lean][Realization] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei),
-commit `b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0).
+commit [b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0).
 Original copyright (c) 2026 Mei contributors.
+
+[Realization]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Convex/Polyhedron/Path/Realization.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section
@@ -33,8 +38,8 @@ namespace Quiver.Path
 variable {V ι : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   {W : ι → Set V} {x y z : WallComplement W}
 
-/-- On the first half of the parameter interval, the realization of `p.cons e` is the
-realization of `p` at double speed. -/
+/-- On the first half of the parameter interval, the realization of {lean}`p.cons e` is the
+realization of {lean}`p` at double speed. -/
 theorem toContinuousPath_cons_apply_of_le (p : AdmissiblePLPath x y) (e : y ⟶ z)
     {s : I} (hs : (s : ℝ) ≤ 1 / 2) :
     toContinuousPath (p.cons e) s =
@@ -43,7 +48,7 @@ theorem toContinuousPath_cons_apply_of_le (p : AdmissiblePLPath x y) (e : y ⟶ 
   rw [toContinuousPath_cons, Path.trans_apply]
   simp only [hs, ↓reduceDIte]
 
-/-- On the second half of the parameter interval, the realization of `p.cons e` runs along
+/-- On the second half of the parameter interval, the realization of {lean}`p.cons e` runs along
 the last edge. -/
 theorem toContinuousPath_cons_apply_of_ge (p : AdmissiblePLPath x y) (e : y ⟶ z)
     {s : I} (hs : 1 / 2 ≤ (s : ℝ)) :
@@ -69,7 +74,7 @@ theorem _root_.Quiver.Hom.toContinuousPath_toPath_apply (e : x ⟶ y) (s : I) :
   · rw [Quiver.Hom.toPath, Quiver.Path.toContinuousPath_cons_apply_of_ge _ _ hs,
       max_eq_right (by linarith : 0 ≤ 2 * (s : ℝ) - 1)]
 
-/-- At every dyadic time `1/2^(k+1)` the realization of an admissible chain is at an allowed
+/-- At every dyadic time $`1/2^{k+1}` the realization of an admissible chain is at an allowed
 point: a vertex of the chain, or its initial point on the constant initial piece. -/
 theorem toContinuousPath_notMem_of_eq_half_pow (p : AdmissiblePLPath x y) (k : ℕ) {s : I}
     (hs : (s : ℝ) = 1 / 2 ^ (k + 1)) (i : ι) : toContinuousPath p s ∉ W i := by

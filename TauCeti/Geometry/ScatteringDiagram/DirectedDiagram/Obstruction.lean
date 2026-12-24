@@ -11,6 +11,8 @@ public import TauCeti.Geometry.ScatteringDiagram.Path.Log
 public import TauCeti.Geometry.ScatteringDiagram.WallSpace.Joint
 import TauCeti.Analysis.Convex.Polyhedron.Rational.Direction
 
+set_option doc.verso true
+
 /-!
 # Loop obstructions for directed scattering diagrams
 
@@ -24,11 +26,14 @@ the correction order.
 
 The linear and nonlinear decomposition follows Mandel, *Scattering diagrams,
 theta functions, and refined tropical curve counts*, proof of Theorem 2.6, and
-Gross–Hacking–Keel–Kontsevich, *Canonical bases for cluster algebras*, Appendix C.
-Adapted from `Mei/Geometry/ScatteringDiagram/DirectedDiagram/Obstruction/Basic.lean`
+Gross–Hacking–Keel–Kontsevich, _Canonical bases for cluster algebras_, Appendix C.
+Adapted from [Mei/Geometry/ScatteringDiagram/DirectedDiagram/Obstruction/Basic.lean][Basic]
 in [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`b8e87a259d4a511370e5f8365cc9bc604614d979`
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2]
 (Apache 2.0, original copyright 2026 Mei contributors).
+
+[Basic]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/ScatteringDiagram/DirectedDiagram/Obstruction/Basic.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section
@@ -108,8 +113,8 @@ include hk in
 /-- A nonzero homogeneous component of a loop logarithm at the successor of a
 consistent order has exactly the newly retained degree.
 
-Adapted from Mei's `degree_jointCorrectionIndex` in
-`Mei/Geometry/ScatteringDiagram/DirectedDiagram/Correction/Family.lean` at the commit
+Adapted from Mei's lemma on the degree of the joint correction index (degree\_jointCorrectionIndex)
+in the file Mei/Geometry/ScatteringDiagram/DirectedDiagram/Correction/Family.lean at the commit
 cited above (Apache-2.0, copyright 2026 Mei contributors, original author Codex). -/
 theorem degree_eq_succ_of_homogeneousComponent_log_levelPathProduct_ne_zero {n : Γ}
     (hn : homogeneousComponent (d.truncatedGrading ℒℚ (k + 1)) n
@@ -128,14 +133,14 @@ variable {J : Type*} [Fintype J] {k : ℕ}
   {x : J → WallComplement (D.levelSupport (k + 1))}
   (p : ∀ j, AdmissiblePLPath (x j) (x j))
 
-/-- The degree component of a joint loop logarithm at order `k + 1`. -/
+/-- The degree component of a joint loop logarithm at order $`k + 1`. -/
 abbrev jointLoopComponent (j : J) (n : Γ) : d.truncatedLie ℒℚ (k + 1) :=
   homogeneousComponent (d.truncatedGrading ℒℚ (k + 1)) n
     (BCHGroup.log (L := d.truncatedLie ℒℚ (k + 1)) (D.levelPathProduct (k + 1) (p j)))
 
 variable (σ : J → OrientedCell h 2)
 
-/-- The oriented joint cochain with coefficients given by the loop logarithms at order `k + 1`.
+/-- The oriented joint cochain with coefficients given by the loop logarithms at order $`k + 1`.
 For positive meridians in the chosen orientations, these coefficients are the
 joint obstructions. -/
 def jointLoopCochain : PolyhedralCochain ℚ h (d.truncatedLie ℒℚ (k + 1)) 2 :=

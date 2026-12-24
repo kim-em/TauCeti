@@ -10,42 +10,46 @@ public import TauCeti.Geometry.Manifold.Riemannian.WithMetric.Distance
 public import TauCeti.Geometry.RicciFlow.StandardCap.Metric
 import TauCeti.Geometry.Manifold.Riemannian.MetricBridge
 import TauCeti.Geometry.Manifold.Riemannian.WithMetric.Curve
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completeness of the standard cap metric
 
-The standard cap metric `dr² + f(r)² g_(Sⁿ)` on a finite-dimensional real inner product space `V`
-is complete. The radial direction has unit length, and every other direction is at least as long
-as its radial component (`TauCeti.IsStandardCapProfile.metric_inner_smul_self` and
-`TauCeti.IsStandardCapProfile.sq_inner_le_sq_norm_mul_metric_inner`). Hence the norm `‖x‖` is
-`1`-Lipschitz for the Riemannian distance of the cap, and it is exactly the distance from the tip:
-the rays `t ↦ t x` from the tip are minimizing. Bounded sets for the cap distance are therefore
-bounded in `V`, hence relatively compact, so Cauchy sequences converge, and every maximal geodesic
-of the standard cap is defined for all time.
+The standard cap metric $`dr^2 + f(r)^2 g_{S^n}` on a finite-dimensional real inner product space
+$`V` is complete. The radial direction has unit length, and every other direction is at least as
+long as its radial component ({name}`TauCeti.IsStandardCapProfile.metric_inner_smul_self` and
+{name}`TauCeti.IsStandardCapProfile.sq_inner_le_sq_norm_mul_metric_inner`). Hence the norm $`\|x\|`
+is $`1`-Lipschitz for the Riemannian distance of the cap, and it is exactly the distance from the
+tip: the rays $`t \mapsto t x` from the tip are minimizing. Bounded sets for the cap distance are
+therefore bounded in $`V`, hence relatively compact, so Cauchy sequences converge, and every maximal
+geodesic of the standard cap is defined for all time.
 
 The norm is not differentiable at the tip, so the Lipschitz bound is first proved for the smooth
-functions `√(ε² + ‖x‖²)` with `ε > 0`, whose differentials have cap norm at most one, and then
-passed to the limit `ε → 0`.
+functions $`\sqrt{\varepsilon^2 + \|x\|^2}` with $`\varepsilon > 0`, whose differentials have cap
+norm at most one, and then passed to the limit $`\varepsilon \to 0`.
 
-The cap metric lives on the copy `TauCeti.WithMetric (hf.metric V)` of `V`, which carries it as
-its Riemannian metric; the space `V` itself keeps its Euclidean metric.
+The cap metric {name}`TauCeti.IsStandardCapProfile.metric` lives on the copy
+{name}`TauCeti.WithMetric` of $`V` built from it, which carries it as its Riemannian metric; the
+space $`V` itself keeps its Euclidean metric.
 
 ## Main results
 
-* `TauCeti.IsStandardCapProfile.edist_norm_le_riemannianEDist`: the norm is `1`-Lipschitz for the
-  cap distance.
-* `TauCeti.IsStandardCapProfile.riemannianEDist_zero_left`: the cap distance from the tip is the
-  norm.
-* `TauCeti.IsStandardCapProfile.completeSpace_withMetric`: the standard cap is complete for its
-  Riemannian distance.
-* `TauCeti.IsStandardCapProfile.isGeodesicallyCompleteAt_withMetric`: every maximal geodesic of
-  the standard cap is defined for all time.
+* {forward}`TauCeti.IsStandardCapProfile.edist_norm_le_riemannianEDist`: the norm is $`1`-Lipschitz
+  for the cap distance.
+* {forward}`TauCeti.IsStandardCapProfile.riemannianEDist_zero_left`: the cap distance from the tip
+  is the norm.
+* {forward}`TauCeti.IsStandardCapProfile.completeSpace_withMetric`: the standard cap is complete for
+  its Riemannian distance.
+* {forward}`TauCeti.IsStandardCapProfile.isGeodesicallyCompleteAt_withMetric`: every maximal
+  geodesic of the standard cap is defined for all time.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Clay Mathematics
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Clay Mathematics
   Monographs 3 (2007), Definition 12.1.
-* M. P. do Carmo, *Riemannian Geometry*, Birkhäuser, 1992, Ch. 7, §2, Thm. 2.8.
+* M. P. do Carmo, _Riemannian Geometry_, Birkhäuser, 1992, Ch. 7, §2, Thm. 2.8.
 -/
 
 public noncomputable section
@@ -63,7 +67,8 @@ variable [FiniteDimensional ℝ V]
 
 /-! ### The cap distance and the norm -/
 
-/-- For `ε > 0`, the smooth function `√(ε² + ‖x‖²)` is `1`-Lipschitz for the cap distance. -/
+/-- For $`\varepsilon > 0`, the smooth function $`\sqrt{\varepsilon^2 + \|x\|^2}` is $`1`-Lipschitz
+for the cap distance. -/
 private theorem edist_sqrt_le_riemannianEDist {ε : ℝ} (hε : 0 < ε) (x y : V) :
     edist √(ε ^ 2 + ‖x‖ ^ 2) √(ε ^ 2 + ‖y‖ ^ 2) ≤
       riemannianEDist 𝓘(ℝ, V) (toWithMetric (hf.metric V) x)
@@ -105,7 +110,7 @@ private theorem edist_sqrt_le_riemannianEDist {ε : ℝ} (hε : 0 < ε) (x y : V
     (toWithMetric (hf.metric V) x) (toWithMetric (hf.metric V) y)
   simpa only [Function.comp_apply, ofWithMetric_toWithMetric, ENNReal.coe_one, one_mul] using hle
 
-/-- **The norm is `1`-Lipschitz for the cap distance**: the norms of two points of the standard
+/-- *The norm is $`1`-Lipschitz for the cap distance*: the norms of two points of the standard
 cap differ by at most their Riemannian distance. -/
 theorem edist_norm_le_riemannianEDist (x y : V) :
     edist ‖x‖ ‖y‖ ≤
@@ -137,8 +142,9 @@ theorem edist_norm_le_riemannianEDist (x y : V) :
         gcongr
         exact hf.edist_sqrt_le_riemannianEDist hδ x y
 
-/-- **The cap distance from the tip is the norm**: the ray `t ↦ t x`, `0 ≤ t ≤ 1`, from the tip
-to `x` has cap length `‖x‖`, and by `edist_norm_le_riemannianEDist` no curve is shorter. -/
+/-- *The cap distance from the tip is the norm*: the ray $`t \mapsto t x`, $`0 \le t \le 1`, from
+the tip to {lean}`x` has cap length $`\|x\|`, and by {name}`edist_norm_le_riemannianEDist` no curve
+is shorter. -/
 theorem riemannianEDist_zero_left (x : V) :
     riemannianEDist 𝓘(ℝ, V) (toWithMetric (hf.metric V) 0) (toWithMetric (hf.metric V) x) =
       ‖x‖ₑ := by
@@ -167,7 +173,7 @@ theorem riemannianEDist_zero_left (x : V) :
 /-! ### Completeness -/
 
 variable (V) in
-/-- **The standard cap is complete** for its Riemannian distance. -/
+/-- *The standard cap is complete* for its Riemannian distance. -/
 theorem completeSpace_withMetric :
     letI : EMetricSpace (WithMetric (hf.metric V)) :=
       .ofRiemannianMetric 𝓘(ℝ, V) (WithMetric (hf.metric V))
@@ -191,7 +197,7 @@ theorem completeSpace_withMetric :
   obtain ⟨x, -, hx⟩ := hK.isComplete _ hu (tendsto_principal.2 hmem)
   exact ⟨x, hx⟩
 
-/-- **The standard cap is geodesically complete**: every maximal geodesic of the standard cap
+/-- *The standard cap is geodesically complete*: every maximal geodesic of the standard cap
 metric is defined for all time. -/
 theorem isGeodesicallyCompleteAt_withMetric (p : WithMetric (hf.metric V)) :
     IsGeodesicallyCompleteAt 𝓘(ℝ, V) (WithMetric (hf.metric V)) p := by

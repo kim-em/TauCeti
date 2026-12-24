@@ -7,52 +7,57 @@ module
 
 public import TauCeti.Algebra.Lie.Graded.CompletedBCHGroup
 public import TauCeti.Geometry.ScatteringDiagram.WallSpace.Truncation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Wall groups
 
-Let `H` be directed wall spaces in a rational Lie algebra `L`, positively graded by `ℒ` over
-positive degree data `d`, and let `G` be the completed BCH group of this grading
-(`TauCeti.PositiveDegrees.completedBCHGroup`). For a supported ray `w` and an integral normal `m`,
-the **wall group** `TauCeti.DirectedWallSpaces.wallGroup` is the subgroup of `G` of those `θ` whose
-logarithm at each order `k` lies in the image of the supported-ray wall sum
-`H.raySubmodule w m = ⨁_{a ≥ 1, a • w ∈ P} h_{a • w, m}` in the degree truncation of order `k`.
-These are the groups in which the labels of walls with normal `m` and direction `w` live. For a Lie
-algebra over a commutative `ℚ`-algebra, the wall groups are those of the rational wall spaces
-`TauCeti.DirectedWallSpaces.restrictScalars`.
+Let $`H` be directed wall spaces in a rational Lie algebra $`L`, positively graded by $`\mathcal{L}`
+over positive degree data $`d`, and let $`G` be the completed BCH group of this grading
+({name}`TauCeti.PositiveDegrees.completedBCHGroup`). For a supported ray $`w` and an integral normal
+$`m`, the *wall group* {forward}`TauCeti.DirectedWallSpaces.wallGroup` is the subgroup of $`G` of
+those $`\theta` whose logarithm at each order $`k` lies in the image of the supported-ray wall sum
+$`\operatorname{raySubmodule}_H(w, m) = \bigoplus_{a \ge 1,\ a \cdot w \in P} h_{a \cdot w, m}` in
+the degree truncation of order $`k`. These are the groups in which the labels of walls with normal
+$`m` and direction $`w` live. For a Lie algebra over a commutative $`\mathbb{Q}`-algebra, the wall
+groups are those of the rational wall spaces
+{name (scope := "TauCeti.Geometry.ScatteringDiagram.WallSpace.RestrictScalars")}`TauCeti.DirectedWallSpaces.restrictScalars`.
 
 At each order the image of the ray wall sum is an abelian Lie subalgebra of the truncation, so its
 exponentials commute. Consequently elements of two wall groups commute as soon as the two ray wall
-sums commute in `L` (`TauCeti.DirectedWallSpaces.commute_of_mem_wallGroup`). This applies to
-rationally proportional normals, even on different supported rays, and to normals each of which
+sums commute in $`L` ({forward}`TauCeti.DirectedWallSpaces.commute_of_mem_wallGroup`). This applies
+to rationally proportional normals, even on different supported rays, and to normals each of which
 annihilates the geometric direction of the other ray. In particular every wall group is abelian.
 
-The wall group depends on `(w, m)` only through the ray wall sum: it is monotone in it, unchanged
+The wall group depends on $`(w, m)` only through the ray wall sum: it is monotone in it, unchanged
 by nonzero integral rescaling of the normal, and trivial for the zero normal and for normals not
-annihilating the geometric direction of `w`. A graded Lie homomorphism carrying one ray wall sum
-into another induces, through `TauCeti.GradedLieHom.completedMap`, a homomorphism between the wall
-groups.
+annihilating the geometric direction of $`w`. A graded Lie homomorphism carrying one ray wall sum
+into another induces, through {name}`TauCeti.GradedLieHom.completedMap`, a homomorphism between the
+wall groups.
 
 ## Main definitions
 
-* `TauCeti.DirectedWallSpaces.wallGroup`: the wall group of a supported ray and a normal.
+* {forward}`TauCeti.DirectedWallSpaces.wallGroup`: the wall group of a supported ray and a normal.
 
 ## Main results
 
-* `TauCeti.DirectedWallSpaces.mem_wallGroup_iff`: membership is checked order by order.
-* `TauCeti.DirectedWallSpaces.commute_of_mem_wallGroup_of_proportional`: wall groups with
+* {forward}`TauCeti.DirectedWallSpaces.mem_wallGroup_iff`: membership is checked order by order.
+* {forward}`TauCeti.DirectedWallSpaces.commute_of_mem_wallGroup_of_proportional`: wall groups with
   rationally proportional normals commute elementwise.
-* `TauCeti.DirectedWallSpaces.commute_of_mem_wallGroup_of_apply_eq_zero`: so do wall groups whose
-  normals annihilate each other's geometric directions.
-* `TauCeti.DirectedWallSpaces.wallGroup_isMulCommutative`: every wall group is abelian.
-* `TauCeti.DirectedWallSpaces.completedMap_mem_wallGroup`: functoriality along graded Lie
+* {forward}`TauCeti.DirectedWallSpaces.commute_of_mem_wallGroup_of_apply_eq_zero`: so do wall groups
+  whose normals annihilate each other's geometric directions.
+* {forward}`TauCeti.DirectedWallSpaces.wallGroup_isMulCommutative`: every wall group is abelian.
+* {forward}`TauCeti.DirectedWallSpaces.completedMap_mem_wallGroup`: functoriality along graded Lie
   homomorphisms preserving the ray wall sums.
 
 ## References
 
-* M. Gross, P. Hacking, S. Keel and M. Kontsevich, *Canonical bases for cluster algebras*,
-  J. Amer. Math. Soc. 31 (2018), §1.1, for the abelian subgroups `exp(g_{n_0}^∥)` of wall labels.
-* T. Mandel, *Scattering diagrams, theta functions, and refined tropical curve counts*,
+* M. Gross, P. Hacking, S. Keel and M. Kontsevich, _Canonical bases for cluster algebras_, J. Amer.
+  Math. Soc. 31 (2018), §1.1, for the abelian subgroups $`\exp(\mathfrak{g}_{n_0}^{\parallel})` of
+  wall labels.
+* T. Mandel, _Scattering diagrams, theta functions, and refined tropical curve counts_,
   J. London Math. Soc. 104 (2021), §2, for walls labelled in the exponentials of wall spaces.
 -/
 
@@ -64,15 +69,15 @@ variable {Γ Λ L : Type*} [AddCommGroup Γ] [DecidableEq Γ] [AddCommMonoid Λ]
   [LieRing L] [LieAlgebra ℚ L] {ρ : Γ →+ Λ} {ℒ : Γ → Submodule ℚ L} [GradedLieAlgebra ℒ]
   (H : DirectedWallSpaces ρ ℒ) (d : PositiveDegrees Γ) [IsPositiveGrading d ℒ]
 
-/-- The **wall group** of a supported ray `w` and an integral normal `m`: the elements of the
-completed BCH group whose logarithm at every order `k` lies in the order-`k` image of the
-supported-ray wall sum `H.raySubmodule w m`. -/
+/-- The *wall group* of a supported ray {lean}`w` and an integral normal {lean}`m`: the elements of
+the completed BCH group whose logarithm at every order $`k` lies in the order-$`k` image of the
+supported-ray wall sum {lean}`H.raySubmodule w m`. -/
 noncomputable def wallGroup (w : SupportedRay d) (m : Λ →+ ℤ) : Subgroup (d.completedBCHGroup ℒ) :=
   ⨅ k : ℕ, ((H.truncated d k).wallRayLieSubalgebra w m).bchSubgroup.comap
     (CompletedGroup.projection k)
 
-/-- The wall group is the intersection over all orders `k` of the preimages of the BCH subgroups
-of the order-`k` ray wall Lie subalgebras. -/
+/-- The wall group is the intersection over all orders $`k` of the preimages of the BCH subgroups
+of the order-$`k` ray wall Lie subalgebras. -/
 theorem wallGroup_def (w : SupportedRay d) (m : Λ →+ ℤ) :
     H.wallGroup d w m = ⨅ k : ℕ, ((H.truncated d k).wallRayLieSubalgebra w m).bchSubgroup.comap
       (CompletedGroup.projection k) := (rfl)
@@ -126,9 +131,9 @@ theorem commute_of_mem_wallGroup_of_proportional {w v : SupportedRay d} {m m' : 
   commute_of_mem_wallGroup
     (fun _ hx _ hy => H.lie_eq_zero_of_mem_raySubmodule_of_proportional hx hy hc he hm) hθ hθ'
 
-/-- Elements of the wall groups of `(w, m)` and `(v, m')` commute if `m` annihilates the geometric
-direction of the generator of `v` and `m'` annihilates that of `w`. The normals need not be
-proportional. -/
+/-- Elements of the wall groups of $`(w, m)` and $`(v, m')` commute if {lean}`m` annihilates the
+geometric direction of the generator of {lean}`v` and {lean}`m'` annihilates that of {lean}`w`. The
+normals need not be proportional. -/
 theorem commute_of_mem_wallGroup_of_apply_eq_zero {w v : SupportedRay d} {m m' : Λ →+ ℤ}
     (hm : m (ρ v.generator) = 0) (hm' : m' (ρ w.generator) = 0)
     {θ θ' : d.completedBCHGroup ℒ} (hθ : θ ∈ H.wallGroup d w m)
@@ -198,9 +203,9 @@ variable {Γ' Λ' L' : Type*} [AddCommGroup Γ'] [DecidableEq Γ']
   {ℳ : Γ' → Submodule ℚ L'} [GradedLieAlgebra ℳ] {H' : DirectedWallSpaces ρ' ℳ}
   {e : PositiveDegrees Γ'} [IsPositiveGrading e ℳ] {T : PositiveDegreeMap d e}
 
-/-- A graded Lie homomorphism carrying the ray wall sum of `(w, m)` into that of `(v, m')` carries
-the wall group of `(w, m)` into the wall group of `(v, m')`. The hypothesis can be checked on the
-homogeneous wall spaces with `TauCeti.DirectedWallSpaces.map_mem_raySubmodule`. -/
+/-- A graded Lie homomorphism carrying the ray wall sum of $`(w, m)` into that of $`(v, m')` carries
+the wall group of $`(w, m)` into the wall group of $`(v, m')`. The hypothesis can be checked on the
+homogeneous wall spaces with {name}`TauCeti.DirectedWallSpaces.map_mem_raySubmodule`. -/
 theorem completedMap_mem_wallGroup (f : GradedLieHom T ℒ ℳ) {w : SupportedRay d}
     {v : SupportedRay e} {m : Λ →+ ℤ} {m' : Λ' →+ ℤ}
     (hf : ∀ x ∈ H.raySubmodule w m, f x ∈ H'.raySubmodule v m')

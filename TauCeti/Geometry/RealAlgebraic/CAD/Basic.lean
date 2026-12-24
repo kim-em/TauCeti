@@ -12,62 +12,70 @@ public import TauCeti.Geometry.RealAlgebraic.Semialgebraic.Basic
 public import TauCeti.Geometry.RealAlgebraic.SignInvariant
 public import TauCeti.Geometry.RealAlgebraic.Stack.Basic
 import Mathlib.Topology.Separation.Connected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cylindrical algebraic decompositions
 
-A *cylindrical algebraic decomposition* (CAD) of `ℝ ^ n` is a finite partition of `ℝ ^ n` into
-semialgebraic cells, built one dimension at a time. The only CAD of `ℝ ^ 0` is the partition into
-the single point. A CAD of `ℝ ^ (n + 1)` is obtained from a CAD of `ℝ ^ n` by choosing, over each
-of its cells `C`, finitely many continuous functions `θ₀ < θ₁ < … < θₖ₋₁ : C → ℝ` whose sections
-and sectors are semialgebraic, and taking all the sections and sectors of all these stacks. The
-distinguished new coordinate is coordinate `0`, as for `TauCeti.cylinder`.
+A _cylindrical algebraic decomposition_ (CAD) of $`\mathbb{R}^n` is a finite partition of
+$`\mathbb{R}^n` into semialgebraic cells, built one dimension at a time. The only CAD of
+$`\mathbb{R}^0` is the partition into the single point. A CAD of $`\mathbb{R}^{n + 1}` is obtained
+from a CAD of $`\mathbb{R}^n` by choosing, over each of its cells $`C`, finitely many continuous
+functions $`\theta_0 < \theta_1 < \ldots < \theta_{k-1} : C \to \mathbb{R}` whose sections and
+sectors are semialgebraic, and taking all the sections and sectors of all these stacks. The
+distinguished new coordinate is coordinate $`0`, as for {name}`TauCeti.cylinder`.
 
-`TauCeti.IsCAD n 𝒞` is this recursive definition, for a set `𝒞` of subsets of `Fin n → ℝ`. The
-cells are not assumed to be connected, nor the decomposition to be a partition: these are
-theorems. Every cell of a CAD is a nonempty, connected, semialgebraic set, there are finitely many
-cells, and they partition `ℝ ^ n`. Each cell is locally closed and is mapped homeomorphically
-onto an open subset of some `ℝ ^ d` by a coordinate projection: a section is homeomorphic to the
-base cell below it, and a sector is open in the cylinder over its base cell. Each cell also
-contains the graph of a continuous function on its projection. The projections of the cells of a
-CAD of `ℝ ^ (n + 1)` form a CAD of `ℝ ^ n`, and the decomposition is cylindrical: two cells have
-equal or disjoint projections, so each cell lies over the whole of the lower cell it meets.
+{forward_lean}`TauCeti.IsCAD n 𝒞` is this recursive definition, for a set $`\mathcal{C}` of subsets
+of {forward_lean}`Fin n → ℝ`. The cells are not assumed to be connected, nor the decomposition to be
+a partition: these are theorems. Every cell of a CAD is a nonempty, connected, semialgebraic set,
+there are finitely many cells, and they partition $`\mathbb{R}^n`. Each cell is locally closed and
+is mapped homeomorphically onto an open subset of some $`\mathbb{R}^d` by a coordinate projection: a
+section is homeomorphic to the base cell below it, and a sector is open in the cylinder over its
+base cell. Each cell also contains the graph of a continuous function on its projection. The
+projections of the cells of a CAD of $`\mathbb{R}^{n + 1}` form a CAD of $`\mathbb{R}^n`, and the
+decomposition is cylindrical: two cells have equal or disjoint projections, so each cell lies over
+the whole of the lower cell it meets.
 
-A CAD is *adapted* to a family of polynomials when each of them is sign-invariant on each cell.
-Every set described by a condition on their signs is then a union of cells, so its projection is
-a union of projected cells and is semialgebraic. Every semialgebraic set is described by such a
-condition (`TauCeti.IsSemialgebraic.exists_eq_setOf_sign_eval`); together with the existence of
-adapted CADs this gives the closure of semialgebraic sets under projection. One sample point in
+A CAD is _adapted_ to a family of polynomials when each of them is sign-invariant on each cell.
+Every set described by a condition on their signs is then a union of cells, so its projection is a
+union of projected cells and is semialgebraic. Every semialgebraic set is described by such a
+condition ({name}`TauCeti.IsSemialgebraic.exists_eq_setOf_sign_eval`); together with the existence
+of adapted CADs this gives the closure of semialgebraic sets under projection. One sample point in
 each cell of an adapted CAD realizes every sign condition that the polynomials realize anywhere.
 
-Stacks of polynomial functions are semialgebraic. In particular finitely many points of `ℝ`,
-together with the open intervals they cut out, form a CAD of `ℝ ^ 1`.
+Stacks of polynomial functions are semialgebraic. In particular finitely many points of
+$`\mathbb{R}`, together with the open intervals they cut out, form a CAD of $`\mathbb{R}^1`.
 
 ## Main declarations
 
-* `TauCeti.IsSemialgebraicStack`: a continuous, strictly ordered stack with semialgebraic cells.
-* `TauCeti.IsCAD`: cylindrical algebraic decompositions, defined recursively.
-* `TauCeti.IsCAD.isPartition`, `TauCeti.IsCAD.finite`, `TauCeti.IsCAD.isSemialgebraic`,
-  `TauCeti.IsCAD.isConnected`: a CAD is a finite partition into connected semialgebraic cells.
-* `TauCeti.IsCAD.isLocallyClosed`, `TauCeti.IsCAD.exists_injective_isOpenEmbedding_comp`:
-  every cell is locally closed, and a coordinate projection maps it homeomorphically onto an open
-  subset of some `ℝ ^ d`.
-* `TauCeti.IsCAD.exists_continuous_cons_mem`: every cell contains the graph of a continuous
+* {forward}`TauCeti.IsSemialgebraicStack`: a continuous, strictly ordered stack with semialgebraic
+  cells.
+* {forward}`TauCeti.IsCAD`: cylindrical algebraic decompositions, defined recursively.
+* {forward}`TauCeti.IsCAD.isPartition`, {forward}`TauCeti.IsCAD.finite`,
+  {forward}`TauCeti.IsCAD.isSemialgebraic`, {forward}`TauCeti.IsCAD.isConnected`: a CAD is a finite
+  partition into connected semialgebraic cells.
+* {forward}`TauCeti.IsCAD.isLocallyClosed`,
+  {forward}`TauCeti.IsCAD.exists_injective_isOpenEmbedding_comp`: every cell is locally closed, and
+  a coordinate projection maps it homeomorphically onto an open subset of some $`\mathbb{R}^d`.
+* {forward}`TauCeti.IsCAD.exists_continuous_cons_mem`: every cell contains the graph of a continuous
   function on its projection.
-* `TauCeti.IsCAD.injOn_tail_of_finite`, `TauCeti.IsCAD.isEmbedding_tail_of_injOn`: finite
-  vertical fibers force projection to be injective on a cell, and injective projection is an
+* {forward}`TauCeti.IsCAD.injOn_tail_of_finite`, {forward}`TauCeti.IsCAD.isEmbedding_tail_of_injOn`:
+  finite vertical fibers force projection to be injective on a cell, and injective projection is an
   embedding.
-* `TauCeti.IsCAD.image_tail`, `TauCeti.IsCAD.image_tail_eq_or_disjoint`: projecting a CAD gives
-  a CAD, and projections of cells are equal or disjoint.
-* `TauCeti.IsCAD.sUnion_sep_subset`: a set containing or missing each cell is the union of the
-  cells it contains.
-* `TauCeti.IsCAD.isSemialgebraic_image_tail`,
-  `TauCeti.IsCAD.isSemialgebraic_image_tail_setOf_sign_eval`: projections of unions of cells, in
-  particular of sign-condition sets of polynomials sign-invariant on the cells, are semialgebraic.
-* `TauCeti.IsCAD.exists_finite_image_sign_eval_eq`: sample points of an adapted CAD realize all
-  sign conditions.
-* `TauCeti.isSemialgebraicStack_eval`, `TauCeti.isCAD_stackCells_const`: polynomial stacks, and
-  the CAD of `ℝ ^ 1` cut out by finitely many points.
+* {forward}`TauCeti.IsCAD.image_tail`, {forward}`TauCeti.IsCAD.image_tail_eq_or_disjoint`:
+  projecting a CAD gives a CAD, and projections of cells are equal or disjoint.
+* {forward}`TauCeti.IsCAD.sUnion_sep_subset`: a set containing or missing each cell is the union of
+  the cells it contains.
+* {forward}`TauCeti.IsCAD.isSemialgebraic_image_tail`,
+  {forward}`TauCeti.IsCAD.isSemialgebraic_image_tail_setOf_sign_eval`: projections of unions of
+  cells, in particular of sign-condition sets of polynomials sign-invariant on the cells, are
+  semialgebraic.
+* {forward}`TauCeti.IsCAD.exists_finite_image_sign_eval_eq`: sample points of an adapted CAD realize
+  all sign conditions.
+* {forward}`TauCeti.isSemialgebraicStack_eval`, {forward}`TauCeti.isCAD_stackCells_const`:
+  polynomial stacks, and the CAD of $`\mathbb{R}^1` cut out by finitely many points.
 
 ## References
 
@@ -90,10 +98,10 @@ section Real
 
 variable {C : Set (Fin n → ℝ)} {θ : Fin k → C → ℝ}
 
-/-- A *semialgebraic stack* over `C ⊆ ℝ ^ n`: finitely many continuous functions
-`θ₀ < θ₁ < … < θₖ₋₁` on `C` whose sections and sectors, placed in `ℝ ^ (n + 1)` by
-`TauCeti.cylinder`, are semialgebraic. These are the stacks from which a cylindrical algebraic
-decomposition is built. -/
+/-- A _semialgebraic stack_ over $`C \subseteq \mathbb{R}^n`: finitely many continuous functions
+$`\theta_0 < \theta_1 < \ldots < \theta_{k-1}` on {name}`C` whose sections and sectors, placed in
+$`\mathbb{R}^{n + 1}` by {name}`TauCeti.cylinder`, are semialgebraic. These are the stacks from
+which a cylindrical algebraic decomposition is built. -/
 structure IsSemialgebraicStack (C : Set (Fin n → ℝ)) (θ : Fin k → C → ℝ) : Prop where
   /-- Each function of the stack is continuous. -/
   continuous : ∀ i, Continuous (θ i)
@@ -142,15 +150,17 @@ end Real
 
 /-! ### Cylindrical algebraic decompositions -/
 
-/-- `IsCAD n 𝒞` says that the set `𝒞` of subsets of `ℝ ^ n` is a *cylindrical algebraic
-decomposition* of `ℝ ^ n`. The decomposition of `ℝ ^ 0` is the single cell `univ`. A decomposition
-of `ℝ ^ (n + 1)` consists of all the cells of the stacks over the cells of a decomposition `𝒟` of
-`ℝ ^ n`, where over each cell `C ∈ 𝒟` the stack `θ C` is a semialgebraic stack. The new coordinate
-is coordinate `0`. -/
+/-- {forward_lean}`IsCAD n 𝒞` says that the set $`\mathcal{C}` of subsets of $`\mathbb{R}^n` is a
+*cylindrical algebraic decomposition* of $`\mathbb{R}^n`. The decomposition of $`\mathbb{R}^0` is
+the single cell {name}`univ`. A decomposition of $`\mathbb{R}^{n + 1}` consists of all the cells of
+the stacks over the cells of a decomposition $`\mathcal{D}` of $`\mathbb{R}^n`, where over each cell
+$`C \in \mathcal{D}` the stack $`\theta C` is a semialgebraic stack. The new coordinate is
+coordinate $`0`. -/
 inductive IsCAD : (n : ℕ) → Set (Set (Fin n → ℝ)) → Prop
-  /-- The decomposition of `ℝ ^ 0` into a single point. -/
+  /-- The decomposition of $`\mathbb{R}^0` into a single point. -/
   | zero : IsCAD 0 {univ}
-  /-- Lift a decomposition `𝒟` of `ℝ ^ n` by a semialgebraic stack over each of its cells. -/
+  /-- Lift a decomposition {lean}`𝒟` of $`\mathbb{R}^n` by a semialgebraic stack over each of its
+  cells. -/
   | succ {n : ℕ} {𝒟 : Set (Set (Fin n → ℝ))} (k : Set (Fin n → ℝ) → ℕ)
       (θ : ∀ C : Set (Fin n → ℝ), Fin (k C) → C → ℝ) :
       IsCAD n 𝒟 → (∀ C ∈ 𝒟, IsSemialgebraicStack C (θ C)) →
@@ -226,11 +236,12 @@ theorem isLocallyClosed (h : IsCAD n 𝒞) {E : Set (Fin n → ℝ)} (hE : E ∈
     · exact (isClosed_sectionSet ((hθ C hC).continuous i)).isLocallyClosed.image hcyl hrange
     · exact (isOpen_sectorSet (hθ C hC).continuous j).isLocallyClosed.image hcyl hrange
 
-/-- Every cell `E` of a cylindrical algebraic decomposition of `ℝ ^ n` is mapped homeomorphically
-onto an open subset of some `ℝ ^ d` by a coordinate projection `x ↦ x ∘ ι`, with `ι : Fin d → Fin n`
+/-- Every cell {lean}`E` of a cylindrical algebraic decomposition of $`\mathbb{R}^n` is mapped
+homeomorphically onto an open subset of some $`\mathbb{R}^d` by a coordinate projection
+$`x \mapsto x \circ \iota`, with $`\iota : \operatorname{Fin}(d) \to \operatorname{Fin}(n)`
 injective. A section of a stack is projected like its base cell, since it is the graph of a
 continuous function on that cell; a sector is open in the cylinder over its base cell, and its
-projection also keeps the new coordinate `0`. -/
+projection also keeps the new coordinate $`0`. -/
 theorem exists_injective_isOpenEmbedding_comp (h : IsCAD n 𝒞) {E : Set (Fin n → ℝ)}
     (hE : E ∈ 𝒞) :
     ∃ d, ∃ ι : Fin d → Fin n, Injective ι ∧ IsOpenEmbedding fun x : E ↦ x.val ∘ ι := by
@@ -251,9 +262,9 @@ theorem exists_injective_isOpenEmbedding_comp (h : IsCAD n 𝒞) {E : Set (Fin n
       funext y l
       cases l using Fin.cases <;> simp [Fin.tail]
 
-/-- Every cell of a cylindrical algebraic decomposition of `ℝ ^ (n + 1)` contains the graph of a
-continuous function on its projection `Fin.tail '' E`: a section is such a graph, and a sector
-contains one. -/
+/-- Every cell of a cylindrical algebraic decomposition of $`\mathbb{R}^{n + 1}` contains the graph
+of a continuous function on its projection {lean}`Fin.tail '' E`: a section is such a graph, and a
+sector contains one. -/
 theorem exists_continuous_cons_mem {𝒞 : Set (Set (Fin (n + 1) → ℝ))} (h : IsCAD (n + 1) 𝒞)
     {E : Set (Fin (n + 1) → ℝ)} (hE : E ∈ 𝒞) :
     ∃ g : Fin.tail '' E → ℝ, Continuous g ∧ ∀ x, Fin.cons (g x) x.val ∈ E := by
@@ -303,7 +314,8 @@ theorem isEmbedding_tail_of_injOn {𝒞 : Set (Set (Fin (n + 1) → ℝ))}
   exact IsEmbedding.subtypeVal.comp
     (IsEmbedding.of_comp hp hr (hrp ▸ IsEmbedding.subtypeVal))
 
-/-- The cells of a cylindrical algebraic decomposition of `ℝ ^ n` partition `ℝ ^ n`. -/
+/-- The cells of a cylindrical algebraic decomposition of $`\mathbb{R}^n` partition $`\mathbb{R}^n`.
+-/
 theorem isPartition (h : IsCAD n 𝒞) : Setoid.IsPartition 𝒞 := by
   induction h with
   | zero => exact ⟨fun h ↦ empty_ne_univ (mem_singleton_iff.1 h), fun a ↦ ⟨univ, by simp, by simp⟩⟩
@@ -328,9 +340,9 @@ theorem isPartition (h : IsCAD n 𝒞) : Setoid.IsPartition 𝒞 := by
       exact ⟨E, mem_iUnion₂.2 ⟨C, hC, hE⟩, hyE⟩
     · exact not_nonempty_empty ((IsCAD.succ k θ h𝒟 hθ).isConnected h₀).nonempty
 
-/-- The projections of the cells of a cylindrical algebraic decomposition of `ℝ ^ (n + 1)`,
-forgetting the distinguished coordinate `0`, form a cylindrical algebraic decomposition of
-`ℝ ^ n`. -/
+/-- The projections of the cells of a cylindrical algebraic decomposition of $`\mathbb{R}^{n + 1}`,
+forgetting the distinguished coordinate $`0`, form a cylindrical algebraic decomposition of
+$`\mathbb{R}^n`. -/
 theorem image_tail {𝒞 : Set (Set (Fin (n + 1) → ℝ))} (h : IsCAD (n + 1) 𝒞) :
     IsCAD n (image Fin.tail '' 𝒞) := by
   cases h with
@@ -354,10 +366,10 @@ theorem sUnion_sep_subset (h : IsCAD n 𝒞) {s : Set (Fin n → ℝ)}
   obtain ⟨E, hE, hyE⟩ := mem_sUnion.1 (h.isPartition.sUnion_eq_univ ▸ mem_univ y)
   exact ⟨E, ⟨hE, (hs E hE).resolve_right fun hd ↦ disjoint_left.1 hd hyE hy⟩, hyE⟩
 
-/-- **Projections of unions of cells.** If a set `s ⊆ ℝ ^ (n + 1)` contains or misses each cell of
-a cylindrical algebraic decomposition, then its projection forgetting coordinate `0` is
-semialgebraic: it is the union of the projections of the cells contained in `s`, which are cells
-of the projected decomposition. -/
+/-- *Projections of unions of cells.* If a set $`s \subseteq \mathbb{R}^{n + 1}` contains or misses
+each cell of a cylindrical algebraic decomposition, then its projection forgetting coordinate $`0`
+is semialgebraic: it is the union of the projections of the cells contained in {lean}`s`, which are
+cells of the projected decomposition. -/
 theorem isSemialgebraic_image_tail {𝒞 : Set (Set (Fin (n + 1) → ℝ))} (h : IsCAD (n + 1) 𝒞)
     {s : Set (Fin (n + 1) → ℝ)} (hs : ∀ E ∈ 𝒞, E ⊆ s ∨ Disjoint E s) :
     IsSemialgebraic (Fin.tail '' s) := by
@@ -365,9 +377,9 @@ theorem isSemialgebraic_image_tail {𝒞 : Set (Set (Fin (n + 1) → ℝ))} (h :
   exact .biUnion (h.finite.subset (sep_subset _ _)) fun E hE ↦
     h.image_tail.isSemialgebraic (mem_image_of_mem _ hE.1)
 
-/-- If the polynomials `p i` are sign-invariant on each cell of a cylindrical algebraic
-decomposition of `ℝ ^ (n + 1)`, then the projection forgetting coordinate `0` of any set described
-by a condition on the signs of the `p i` is semialgebraic. -/
+/-- If the polynomials $`p(i)` are sign-invariant on each cell of a cylindrical algebraic
+decomposition of $`\mathbb{R}^{n + 1}`, then the projection forgetting coordinate $`0` of any set
+described by a condition on the signs of the $`p(i)` is semialgebraic. -/
 theorem isSemialgebraic_image_tail_setOf_sign_eval {𝒞 : Set (Set (Fin (n + 1) → ℝ))}
     (h : IsCAD (n + 1) 𝒞) {ι : Type*} {p : ι → MvPolynomial (Fin (n + 1)) ℝ}
     (hp : ∀ i, ∀ E ∈ 𝒞, SignInvariant (fun x ↦ eval x (p i)) E) (Φ : (ι → SignType) → Prop) :
@@ -375,9 +387,10 @@ theorem isSemialgebraic_image_tail_setOf_sign_eval {𝒞 : Set (Set (Fin (n + 1)
   h.isSemialgebraic_image_tail fun E hE ↦
     subset_or_disjoint_setOf_sign (f := fun i x ↦ eval x (p i)) (fun i ↦ hp i E hE) Φ
 
-/-- **Sample points.** If the polynomials `p i` are sign-invariant on each cell of a cylindrical
-algebraic decomposition of `ℝ ^ n`, there is a finite set `T` of sample points, exactly one in each
-cell, at which the `p i` take exactly the sign vectors that they take on `ℝ ^ n`. -/
+/-- *Sample points.* If the polynomials $`p(i)` are sign-invariant on each cell of a cylindrical
+algebraic decomposition of $`\mathbb{R}^n`, there is a finite set $`T` of sample points, exactly one
+in each cell, at which the $`p(i)` take exactly the sign vectors that they take on $`\mathbb{R}^n`.
+-/
 theorem exists_finite_image_sign_eval_eq (h : IsCAD n 𝒞) {ι : Type*}
     {p : ι → MvPolynomial (Fin n) ℝ} (hp : ∀ i, ∀ E ∈ 𝒞, SignInvariant (fun x ↦ eval x (p i)) E) :
     ∃ T : Set (Fin n → ℝ), T.Finite ∧ (∀ E ∈ 𝒞, ∃ x, E ∩ T = {x}) ∧
@@ -397,7 +410,7 @@ theorem exists_finite_image_sign_eval_eq (h : IsCAD n 𝒞) {ι : Type*}
 
 end IsCAD
 
-/-- The trivial cylindrical algebraic decomposition of `ℝ ^ n` into a single cell. -/
+/-- The trivial cylindrical algebraic decomposition of $`\mathbb{R}^n` into a single cell. -/
 theorem isCAD_singleton_univ (n : ℕ) : IsCAD n {univ} := by
   induction n with
   | zero => exact .zero
@@ -409,8 +422,8 @@ theorem isCAD_singleton_univ (n : ℕ) : IsCAD n {univ} := by
     · rw [mem_singleton_iff.1 hC]
       exact isSemialgebraicStack_eval isSemialgebraic_univ _ fun _ _ ↦ Subsingleton.strictMono _
 
-/-- Strictly increasing points `c₀ < c₁ < … < cₖ₋₁` of `ℝ`, together with the open intervals they
-cut out, form a cylindrical algebraic decomposition of `ℝ ^ 1`. -/
+/-- Strictly increasing points $`c_0 < c_1 < \ldots < c_{k-1}` of $`\mathbb{R}`, together with the
+open intervals they cut out, form a cylindrical algebraic decomposition of $`\mathbb{R}^1`. -/
 theorem isCAD_stackCells_const {c : Fin k → ℝ} (hc : StrictMono c) :
     IsCAD 1 (stackCells (univ : Set (Fin 0 → ℝ)) fun i _ ↦ c i) := by
   have hθ : IsSemialgebraicStack (univ : Set (Fin 0 → ℝ)) fun i _ ↦ c i := by

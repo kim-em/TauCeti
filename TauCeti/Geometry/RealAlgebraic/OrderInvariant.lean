@@ -10,31 +10,35 @@ public import Mathlib.Topology.Algebra.Ring.Real
 public import Mathlib.Topology.Order.IntermediateValue
 public import TauCeti.Geometry.RealAlgebraic.SignInvariant
 public import TauCeti.RingTheory.MvPolynomial.OrderAt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Constant order and constant sign
 
-A polynomial `p` has constant order on a set `S` when its order of vanishing `p.orderAt x` is the
-same at every point `x ∈ S`. On a preconnected set this forces `p` to be sign-invariant: constant
-order zero means that `p` has no zero on `S`, so its sign is locally constant there, while a
-constant positive order means that `p` vanishes on all of `S`.
+A polynomial $`p` has constant order on a set $`S` when its order of vanishing
+{name}`MvPolynomial.orderAt` of $`p` at $`x` is the same at every point $`x \in S`. On a
+preconnected set this forces $`p` to be sign-invariant: constant order zero means that $`p` has no
+zero on $`S`, so its sign is locally constant there, while a constant positive order means that $`p`
+vanishes on all of $`S`.
 
-The converse fails, even on a connected set: `X₀ * X₁` vanishes identically on the line
-`x₀ = 0` of the plane, but its order of vanishing there is `2` at the origin and `1` at every
+The converse fails, even on a connected set: $`X_0 \cdot X_1` vanishes identically on the line
+$`x_0 = 0` of the plane, but its order of vanishing there is $`2` at the origin and $`1` at every
 other point. This is why order-invariant decompositions, used for McCallum's projection, ask
 for more than sign-invariant ones.
 
 ## Main results
 
-* `IsPreconnected.signInvariant_eval_of_orderAt_eq`: constant order on a preconnected set implies
-  sign-invariance.
-* `TauCeti.exists_signInvariant_orderAt_ne`: sign-invariance on a connected set does not imply
-  constant order.
+* {forward}`IsPreconnected.signInvariant_eval_of_orderAt_eq`: constant order on a preconnected set
+  implies sign-invariance.
+* {forward}`TauCeti.exists_signInvariant_orderAt_ne`: sign-invariance on a connected set does not
+  imply constant order.
 
 ## References
 
-* S. McCallum, *An improved projection operation for cylindrical algebraic decomposition*,
-  in *Quantifier Elimination and Cylindrical Algebraic Decomposition*, Springer (1998),
+* S. McCallum, _An improved projection operation for cylindrical algebraic decomposition_,
+  in _Quantifier Elimination and Cylindrical Algebraic Decomposition_, Springer (1998),
   pp. 242–268, Section 2.
 -/
 
@@ -42,8 +46,8 @@ public section
 
 open MvPolynomial Set
 
-/-- A polynomial whose order of vanishing is the same at all points of a preconnected set `S` is
-sign-invariant on `S`. -/
+/-- A polynomial whose order of vanishing is the same at all points of a preconnected set {lean}`S`
+is sign-invariant on {lean}`S`. -/
 theorem IsPreconnected.signInvariant_eval_of_orderAt_eq {σ R : Type*} [CommSemiring R]
     [LinearOrder R] [TopologicalSpace R] [OrderTopology R] [IsTopologicalSemiring R]
     {p : MvPolynomial σ R} {S : Set (σ → R)} (hS : IsPreconnected S)
@@ -55,8 +59,8 @@ theorem IsPreconnected.signInvariant_eval_of_orderAt_eq {σ R : Type*} [CommSemi
 namespace TauCeti
 
 /-- Sign-invariance does not imply constant order, even on a connected set: the polynomial
-`X₀ * X₁` vanishes on the line `x₀ = 0`, but its order of vanishing there is `2` at the origin
-and `1` at `(0, 1)`. -/
+$`X_0 \cdot X_1` vanishes on the line $`x_0 = 0`, but its order of vanishing there is $`2` at the
+origin and $`1` at $`(0, 1)`. -/
 theorem exists_signInvariant_orderAt_ne :
     ∃ (p : MvPolynomial (Fin 2) ℝ) (S : Set (Fin 2 → ℝ)), IsConnected S ∧
       SignInvariant (fun x ↦ eval x p) S ∧ ∃ x ∈ S, ∃ y ∈ S, p.orderAt x ≠ p.orderAt y := by

@@ -10,6 +10,8 @@ public import TauCeti.Geometry.Manifold.Riemannian.Pullback.Basic
 import TauCeti.Geometry.Manifold.Riemannian.Pullback.Family
 import TauCeti.Geometry.Manifold.Riemannian.Isometry.Pullback
 
+set_option doc.verso true
+
 /-!
 # Pullback of a Ricci flow by a fixed map
 

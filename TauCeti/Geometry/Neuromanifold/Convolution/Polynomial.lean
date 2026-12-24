@@ -7,28 +7,34 @@ module
 
 public import TauCeti.Geometry.Neuromanifold.Convolution.Chain
 public import TauCeti.Geometry.Neuromanifold.Polynomial.Constructors
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Jointly polynomial convolutional networks
 
-A fixed `ConvolutionSpec` with polynomial hidden activations has a jointly polynomial
-realization in its filters, shared biases, and inputs. `ConvolutionSpec.parameterEquiv`
+A fixed {forward_lean (ns := TauCeti.Neuromanifold.ConvolutionSpec)}`ConvolutionSpec` with
+polynomial hidden activations has a jointly polynomial realization in its filters, shared biases,
+and inputs.
+{name (full := TauCeti.Neuromanifold.ConvolutionSpec.parameterEquiv)}`ConvolutionSpec.parameterEquiv`
 flattens precisely these parameters, not the entries of the associated dense matrices.
-`ConvolutionSpec.polynomialRealize` supplies the polynomial tuple, whose evaluation agrees
-with convolutional realization. The bias-free tuple substitutes zero for every bias and
-retains only filter coordinates. Thus both tuples feed the coefficient extraction and
-faithful bounded-degree presentation for jointly polynomial models.
+{forward (full := TauCeti.Neuromanifold.ConvolutionSpec.polynomialRealize)}`ConvolutionSpec.polynomialRealize`
+supplies the polynomial tuple, whose evaluation agrees with convolutional realization. The bias-free
+tuple substitutes zero for every bias and retains only filter coordinates. Thus both tuples feed the
+coefficient extraction and faithful bounded-degree presentation for jointly polynomial models.
 
-With identity hidden activations, the activation polynomials `X` give the tuples of linear
+With identity hidden activations, the activation polynomials $`X` give the tuples of linear
 convolutional networks.
 
-All index types are finite, so `Fintype.equivFin` can number the coordinates by `Fin p`.
-Depth zero and empty filters are included. The output head remains affine, with no activation.
+All index types are finite, so {name}`Fintype.equivFin` can number the coordinates by
+{forward_lean}`Fin p`. Depth zero and empty filters are included. The output head remains affine,
+with no activation.
 
 The jointly polynomial viewpoint follows Marchetti–Shahverdi–Mereta–Trager–Kohn,
-*Algebra Unveils Deep Learning — An Invitation to Neuroalgebraic Geometry*,
+_Algebra Unveils Deep Learning — An Invitation to Neuroalgebraic Geometry_,
 [arXiv:2501.18915v2](https://arxiv.org/abs/2501.18915v2), §3.1. The convolution convention is
-that of Shahverdi, *Algebraic Complexity and Neurovariety of Linear Convolutional Networks*,
+that of Shahverdi, _Algebraic Complexity and Neurovariety of Linear Convolutional Networks_,
 [arXiv:2401.16613v1](https://arxiv.org/abs/2401.16613v1), §2.1: shared scalar biases,
 no padding, and no filter reversal.
 -/
@@ -159,7 +165,7 @@ theorem realizedFunctions_polynomialRealizeWeights (A : ConvolutionSpec K L)
   rw [A.polynomialRealization_polynomialRealizeWeights q hq, realizedFunctions_def,
     realizedFunctions_def, A.weightEquiv.surjective.range_comp]
 
-/-- With identity hidden activations, the tuple built from the activation polynomials `X`
+/-- With identity hidden activations, the tuple built from the activation polynomials {name}`X`
 realizes the linear convolutional network with shared biases. -/
 theorem polynomialRealization_polynomialRealize_of_activation_eq_id (A : ConvolutionSpec K L)
     (h : ∀ j, A.activation j = id) :
@@ -168,7 +174,7 @@ theorem polynomialRealization_polynomialRealize_of_activation_eq_id (A : Convolu
   A.polynomialRealization_polynomialRealize _ fun _ _ => by simp [h]
 
 /-- With identity hidden activations, the bias-free tuple built from the activation polynomials
-`X` realizes the bias-free linear convolutional network on its filter coordinates. -/
+{name}`X` realizes the bias-free linear convolutional network on its filter coordinates. -/
 theorem polynomialRealization_polynomialRealizeWeights_of_activation_eq_id
     (A : ConvolutionSpec K L) (h : ∀ j, A.activation j = id) :
     polynomialRealization (A.polynomialRealizeWeights fun _ => Polynomial.X) =

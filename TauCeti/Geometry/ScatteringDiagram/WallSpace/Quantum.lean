@@ -9,22 +9,26 @@ public import TauCeti.Algebra.QuantumTorus.Positive
 public import TauCeti.Geometry.ScatteringDiagram.WallSpace.Basic
 public import TauCeti.Geometry.ScatteringDiagram.WallSpace.Bilinear
 
+set_option doc.verso true
+
 /-!
 # Directed wall spaces for based quantum tori
 
-Given positive degree data `(L, P, δ)` and an alternating integral bilinear form `β` on `L`, the
-strictly positive Lie algebra `TauCeti.QuantumTorus.strictlyPositiveSubmodule d u β` of
-`TauCeti.QuantumTorus R L u β` carries a `TauCeti.DirectedWallSpaces` structure over the spatial
-identity map `AddMonoidHom.id L`.
+Given positive degree data $`(L, P, \delta)` and an alternating integral bilinear form $`\beta` on
+$`L`, the strictly positive Lie algebra
+{name}`TauCeti.QuantumTorus.strictlyPositiveSubmodule` of the quantum torus
+{name}`TauCeti.QuantumTorus` over $`R` with lattice $`L`, unit $`u` and form $`\beta` carries a
+{name}`TauCeti.DirectedWallSpaces` structure over the spatial identity map
+{name}`AddMonoidHom.id` of $`L`.
 
-At a nonzero degree `n ∈ P`, a wall normal `m : L →+ ℤ` is eligible
-(`LinearMap.BilinForm.IsEligibleNormal`) when it is nonzero and rationally proportional over `ℤ`
-to the contracted normal `v ↦ β v n`. On eligible pairs `(n, m)` the wall submodule is `R ∙ z^n`,
-and on all other pairs it is `⊥`.
+At a nonzero degree $`n \in P`, a wall normal $`m`, an additive group homomorphism from $`L` to
+$`\mathbb{Z}`, is eligible ({name}`LinearMap.BilinForm.IsEligibleNormal`) when it is nonzero and
+rationally proportional over $`\mathbb{Z}` to the contracted normal $`v \mapsto \beta v n`. On
+eligible pairs $`(n, m)` the wall submodule is $`R \cdot z^n`, and on all other pairs it is $`\bot`.
 
 ## References
 
-* T. Mandel, *Scattering diagrams, theta functions, and refined tropical curve counts*,
+* T. Mandel, _Scattering diagrams, theta functions, and refined tropical curve counts_,
   Example 2.1(iii).
 -/
 
@@ -90,8 +94,8 @@ private theorem quantumWallLine_lie_mem (hβ : β.IsAlt) {n n' : L} {m m' : L �
     exact Submodule.smul_mem _ _ (Submodule.smul_mem _ _
       (Submodule.smul_mem _ _ (Submodule.mem_span_singleton_self _)))
 
-/-- Directed wall spaces on the strictly positive Lie algebra of `QuantumTorus R L u β` for an
-alternating form `β`. -/
+/-- Directed wall spaces on the strictly positive Lie algebra of {lean}`QuantumTorus R L u β` for an
+alternating form {lean}`β`. -/
 noncomputable def wallSpaces (hβ : β.IsAlt) :
     DirectedWallSpaces (AddMonoidHom.id L) (strictlyPositiveGrading d u β) where
   wall := quantumWallLine d u β
@@ -111,7 +115,7 @@ noncomputable def wallSpaces (hβ : β.IsAlt) :
     simp [quantumWallLine, LinearMap.BilinForm.isEligibleNormal_zsmul_iff hc]
   bracket_mem := quantumWallLine_lie_mem d u β hβ
 
-/-- On an allowed nonzero degree and an eligible normal, the wall space is the `R`-span of
+/-- On an allowed nonzero degree and an eligible normal, the wall space is the {lean}`R`-span of
 the corresponding positive Lie monomial. -/
 theorem wallSpaces_wall_eq_span (hβ : β.IsAlt) {n : L} (hn : n ∈ d.monoid) (hn0 : n ≠ 0)
     {m : L →+ ℤ} (hm : β.IsEligibleNormal n m) :
@@ -130,9 +134,9 @@ theorem wallSpaces_wall_eq_bot_of_not_isEligibleNormal (hβ : β.IsAlt) (n : L) 
     (wallSpaces (R := R) d u β hβ).wall n m = ⊥ :=
   quantumWallLine_of_not_eligible d u β fun h ↦ hm h.2
 
-/-- When two degrees pair to zero under `β`, elements in their wall spaces commute: wall spaces
-lie in the homogeneous pieces, which commute by
-`TauCeti.QuantumTorus.lie_eq_zero_of_mem_strictlyPositiveGrading`. -/
+/-- When two degrees pair to zero under {lean}`β`, elements in their wall spaces commute: wall
+spaces lie in the homogeneous pieces, which commute by
+{name}`TauCeti.QuantumTorus.lie_eq_zero_of_mem_strictlyPositiveGrading`. -/
 theorem lie_eq_zero_of_form_eq_zero (hβ : β.IsAlt) {n n' : L} {m m' : L →+ ℤ}
     {x y : strictlyPositiveSubmodule d u β}
     (hx : x ∈ (wallSpaces (R := R) d u β hβ).wall n m)
@@ -171,7 +175,7 @@ theorem mem_wallSpaces_of_val_eq_mapPositiveRingHom (hβ : β.IsAlt) (φ : R →
     rw [hy0]
     exact zero_mem _
 
-/-- Over rational algebras, `mapStrictlyPositiveLieHom` preserves all quantum wall spaces. -/
+/-- Over rational algebras, {name}`mapStrictlyPositiveLieHom` preserves all quantum wall spaces. -/
 theorem mapStrictlyPositiveLieHom_mem_wallSpaces [Algebra ℚ R] [Algebra ℚ S]
     (hβ : β.IsAlt) (φ : R →+* S) (hφ : φ (u : R) = u') {n : L} {m : L →+ ℤ}
     {x : strictlyPositiveSubmodule d u β}

@@ -10,16 +10,18 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCiv
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Ricci.Derivative
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.BilinearTensor.SMul
 
+set_option doc.verso true
+
 /-!
 # Levi-Civita connection variation under Ricci flow
 
-The metric equation gives the first variation `-2 Ric + a g`, where `a` is spatially constant.
-The Levi-Civita connection annihilates `a g`. The Koszul variation gives the connection velocity
-as three covariant derivatives of Ricci, including the unforced case `a = 0`.
+The metric equation gives the first variation $`-2 \operatorname{Ric} + a g`, where $`a` is
+spatially constant. The Levi-Civita connection annihilates $`a g`. The Koszul variation gives the
+connection velocity as three covariant derivatives of Ricci, including the unforced case $`a = 0`.
 
 ## References
 
-* P. Topping, *Lectures on the Ricci Flow*, §2.5.
+* P. Topping, _Lectures on the Ricci Flow_, §2.5.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/
@@ -80,7 +82,7 @@ theorem variation_eq_neg_two_smul_ricciTensor_add_smul_metric (a : ℝ)
     add_apply, smul_apply, smul_eq_mul, LinearMap.toContinuousBilinearMap_apply,
     g.metric_apply] using h
 
-/-- The first metric variation for unforced Ricci flow is `-2 Ric`. -/
+/-- The first metric variation for unforced Ricci flow is $`-2 \operatorname{Ric}`. -/
 theorem variation_eq_neg_two_smul_ricciTensor
     {D : CovariantDerivative I E (TangentSpace I : M → Type _)}
     [ContMDiffCovariantDerivative D ∞]
@@ -94,7 +96,7 @@ theorem variation_eq_neg_two_smul_ricciTensor
   simpa only [Pi.add_apply, Pi.smul_apply, add_apply, smul_apply, smul_eq_mul, zero_mul, add_zero]
     using congrArg (fun B : TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] ℝ ↦ B u v) (congrFun h y)
 
-/-- The covariant derivative of the forced metric velocity is `-2 ∇ Ric`. -/
+/-- The covariant derivative of the forced metric velocity is $`-2 \nabla \operatorname{Ric}`. -/
 theorem derivBilinearTensor_variation_of_ricciFlow_add_metric (a : ℝ)
     {D : CovariantDerivative I E (TangentSpace I : M → Type _)}
     [ContMDiffCovariantDerivative D ∞]

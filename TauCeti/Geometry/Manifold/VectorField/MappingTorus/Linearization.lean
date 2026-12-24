@@ -7,70 +7,79 @@ module
 
 public import TauCeti.Geometry.Manifold.MFDeriv.FixedPoint
 public import TauCeti.Geometry.Manifold.VectorField.MappingTorus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The linearized suspension flow of a mapping torus
 
-Let `φ : M ≃ₘ⟮I, I⟯ M` be a diffeomorphism of a locally compact Hausdorff smooth manifold, let
-`Y_φ = (ℝ × M) / ((t, x) ∼ (t + 1, φ⁻¹ x))` be its smooth mapping torus, with quotient map
-`q : (t, x) ↦ [t, x]`, projection `p : Y_φ → ℝ / ℤ`, suspension flow `Φ_s : [t, x] ↦ [t + s, x]`
-and vector field `T = ∂_t`. This file computes the differential of the suspension flow, the
-linearized flow, in the splitting `T Y_φ = ℝ T ⊕ V` with `V = ker dp`.
+Let $`\varphi : M \to M` be a diffeomorphism of a locally compact Hausdorff smooth manifold, let
+$`Y_{\varphi} = (\mathbb{R} \times M) / ((t, x) \sim (t + 1, \varphi^{-1} x))` be its smooth mapping
+torus, with quotient map $`q : (t, x) \mapsto [t, x]`, projection
+$`p : Y_{\varphi} \to \mathbb{R} / \mathbb{Z}`, suspension flow
+$`\Phi_s : [t, x] \mapsto [t + s, x]` and vector field $`T = \partial_t`. This file computes the
+differential of the suspension flow, the linearized flow, in the splitting
+$`T Y_{\varphi} = \mathbb{R} T \oplus V` with $`V = \ker dp`.
 
-At `[t, x]` every tangent vector is `dq (b, v) = b T + d(ι_t) v`, where `ι_t : x ↦ [t, x]` is the
-inclusion of the fibre at height `t` (`TauCeti.SmoothMappingTorus.mfderiv_uncurry_mk_apply`). On
-the cover `ℝ × M` the flow is the translation `(t, x) ↦ (t + s, x)`, whose differential is the
-identity, so `dΦ_s (dq_(t, x) w) = dq_(t + s, x) w`
-(`TauCeti.SmoothMappingTorus.mfderiv_flow_mfderiv_uncurry_mk`). Hence the linearized flow is block
-diagonal:
+At $`[t, x]` every tangent vector is $`dq (b, v) = b T + d(\iota_t) v`, where
+$`\iota_t : x \mapsto [t, x]` is the inclusion of the fibre at height $`t`
+({forward}`TauCeti.SmoothMappingTorus.mfderiv_uncurry_mk_apply`). On the cover
+$`\mathbb{R} \times M` the flow is the translation $`(t, x) \mapsto (t + s, x)`, whose differential
+is the identity, so $`d\Phi_s(dq_{(t, x)}(w)) = dq_{(t + s, x)}(w)`
+({forward}`TauCeti.SmoothMappingTorus.mfderiv_flow_mfderiv_uncurry_mk`). Hence the linearized flow
+is block diagonal:
 
-* it fixes the field, `dΦ_s T = T` (`TauCeti.SmoothMappingTorus.mfderiv_flow_timeVectorField`);
-* it preserves `dp`, so it maps `V` to `V`
-  (`TauCeti.SmoothMappingTorus.mfderiv_flow_mem_ker_mfderiv_proj_iff`);
-* on `V` it moves fibre vectors along the fibres, `dΦ_s (d(ι_t) v) = d(ι_(t + s)) v`
-  (`TauCeti.SmoothMappingTorus.mfderiv_flow_mfderiv_mk`).
+* it fixes the field, $`d\Phi_s(T) = T`
+  ({forward}`TauCeti.SmoothMappingTorus.mfderiv_flow_timeVectorField`);
+* it preserves $`dp`, so it maps $`V` to $`V`
+  ({forward}`TauCeti.SmoothMappingTorus.mfderiv_flow_mem_ker_mfderiv_proj_iff`);
+* on $`V` it moves fibre vectors along the fibres, $`d\Phi_s(d(\iota_t)(v)) = d(\iota_{t + s})(v)`
+  ({forward}`TauCeti.SmoothMappingTorus.mfderiv_flow_mfderiv_mk`).
 
-The seam identity `[t + k, x] = [t, φ^k x]` differentiates to
-`d(ι_(t + k)) v = d(ι_t) (dφ^k v)` (`TauCeti.SmoothMappingTorus.mfderiv_mk_add_intCast`, in
-`TauCeti.Geometry.Manifold.Instances.MappingTorus`). So at an integer time `k` the vertical block
-of the linearized flow, read in the fibre at height `t`, is the differential of `φ^k`:
-`dΦ_k (d(ι_t) v) = d(ι_t) (dφ^k v)`
-(`TauCeti.SmoothMappingTorus.mfderiv_flow_intCast_mfderiv_mk`). At a periodic point `x` of period
-`d`, the time-`d` map fixes `[t, x]`, and its linearization on `V` is the linearized return map of
-the closed orbit through `[t, x]`. It has no eigenvalue `1` exactly when `x` is a nondegenerate
-fixed point of `φ^d` (`TauCeti.SmoothMappingTorus.isNondegenerateFixedPt_iterate_iff_mfderiv_flow`).
-The flow also preserves the time form and every fiber form, `Φ_s^* dt = dt` and `Φ_s^* σ_v = σ_v`
-(`TauCeti.SmoothMappingTorus.mpullback_flow_timeForm`,
-`TauCeti.SmoothMappingTorus.mpullback_flow_fiberForm`, in
-`TauCeti.Geometry.Manifold.DifferentialForm.MappingTorus`), so the linearized return map preserves
-the restriction of `σ_v` to `V`. No compactness of `M` is needed.
+The seam identity $`[t + k, x] = [t, \varphi^k x]` differentiates to
+$`d(\iota_{t + k})(v) = d(\iota_t)(d\varphi^k(v))`
+({name}`TauCeti.SmoothMappingTorus.mfderiv_mk_add_intCast`, in
+{module}`TauCeti.Geometry.Manifold.Instances.MappingTorus`). So at an integer time $`k` the vertical
+block of the linearized flow, read in the fibre at height $`t`, is the differential of $`\varphi^k`:
+$`d\Phi_k(d(\iota_t)(v)) = d(\iota_t)(d\varphi^k(v))`
+({forward}`TauCeti.SmoothMappingTorus.mfderiv_flow_intCast_mfderiv_mk`). At a periodic point $`x` of
+period $`d`, the time-$`d` map fixes $`[t, x]`, and its linearization on $`V` is the linearized
+return map of the closed orbit through $`[t, x]`. It has no eigenvalue $`1` exactly when $`x` is a
+nondegenerate fixed point of $`\varphi^d`
+({forward}`TauCeti.SmoothMappingTorus.isNondegenerateFixedPt_iterate_iff_mfderiv_flow`). The flow
+also preserves the time form and every fiber form, $`\Phi_s^* dt = dt` and
+$`\Phi_s^* \sigma_v = \sigma_v` ({name}`TauCeti.SmoothMappingTorus.mpullback_flow_timeForm`,
+{name}`TauCeti.SmoothMappingTorus.mpullback_flow_fiberForm`, in
+{module}`TauCeti.Geometry.Manifold.DifferentialForm.MappingTorus`), so the linearized return map
+preserves the restriction of $`\sigma_v` to $`V`. No compactness of $`M` is needed.
 
 ## Main results
 
-* `TauCeti.SmoothMappingTorus.mfderiv_uncurry_mk_apply`: `dq (b, v) = b T + d(ι_t) v`.
-* `TauCeti.SmoothMappingTorus.mfderiv_uncurry_mk_add_intCast`: the tangent seam identity
-  `dq_(t + k, x) (b, v) = dq_(t, φ^k x) (b, dφ^k v)`.
-* `TauCeti.SmoothMappingTorus.mfderiv_flow_mfderiv_uncurry_mk`: the flow lifts to the translation
-  of the cover, `dΦ_s ∘ dq_(t, x) = dq_(t + s, x)`.
-* `TauCeti.SmoothMappingTorus.mfderiv_flow_timeVectorField`: `dΦ_s T = T`.
-* `TauCeti.SmoothMappingTorus.mfderiv_proj_mfderiv_flow`,
-  `TauCeti.SmoothMappingTorus.mfderiv_flow_mem_ker_mfderiv_proj_iff`: `dp ∘ dΦ_s = dp`, so `dΦ_s`
-  preserves the vertical tangent spaces.
-* `TauCeti.SmoothMappingTorus.mfderiv_flow_mfderiv_mk`,
-  `TauCeti.SmoothMappingTorus.mfderiv_flow_intCast_mfderiv_mk`: the vertical block of the
-  linearized flow, and its value `dφ^k` at integer times.
-* `TauCeti.SmoothMappingTorus.mfderiv_flow_natCast_mfderiv_mk_of_isPeriodicPt`: at a periodic
-  point `x` of period `d`, the time-`d` linearized flow acts on the fibre through `[t, x]` as
-  `dφ^d_x`.
-* `TauCeti.SmoothMappingTorus.isNondegenerateFixedPt_iterate_iff_mfderiv_flow`: the closed orbit
-  through a periodic point `x` of period `d` has a vertical linearized return map without
-  eigenvalue `1` exactly when `x` is a nondegenerate fixed point of `φ^d`.
+* {forward}`TauCeti.SmoothMappingTorus.mfderiv_uncurry_mk_apply`: $`dq (b, v) = b T + d(\iota_t) v`.
+* {forward}`TauCeti.SmoothMappingTorus.mfderiv_uncurry_mk_add_intCast`: the tangent seam identity
+  $`dq_{(t + k, x)}(b, v) = dq_{(t, \varphi^k(x))}(b, d\varphi^k(v))`.
+* {forward}`TauCeti.SmoothMappingTorus.mfderiv_flow_mfderiv_uncurry_mk`: the flow lifts to the
+  translation of the cover, $`d\Phi_s \circ dq_{(t, x)} = dq_{(t + s, x)}`.
+* {forward}`TauCeti.SmoothMappingTorus.mfderiv_flow_timeVectorField`: $`d\Phi_s(T) = T`.
+* {forward}`TauCeti.SmoothMappingTorus.mfderiv_proj_mfderiv_flow`,
+  {forward}`TauCeti.SmoothMappingTorus.mfderiv_flow_mem_ker_mfderiv_proj_iff`:
+  $`dp \circ d\Phi_s = dp`, so $`d\Phi_s` preserves the vertical tangent spaces.
+* {forward}`TauCeti.SmoothMappingTorus.mfderiv_flow_mfderiv_mk`,
+  {forward}`TauCeti.SmoothMappingTorus.mfderiv_flow_intCast_mfderiv_mk`: the vertical block of the
+  linearized flow, and its value $`d\varphi^k` at integer times.
+* {forward}`TauCeti.SmoothMappingTorus.mfderiv_flow_natCast_mfderiv_mk_of_isPeriodicPt`: at a
+  periodic point $`x` of period $`d`, the time-$`d` linearized flow acts on the fibre through
+  $`[t, x]` as $`d\varphi^d_x`.
+* {forward}`TauCeti.SmoothMappingTorus.isNondegenerateFixedPt_iterate_iff_mfderiv_flow`: the closed
+  orbit through a periodic point $`x` of period $`d` has a vertical linearized return map without
+  eigenvalue $`1` exactly when $`x` is a nondegenerate fixed point of $`\varphi^d`.
 
 ## References
 
-* Michael Hutchings and Michael Sullivan, *The periodic Floer homology of a Dehn twist*, Algebraic
+* Michael Hutchings and Michael Sullivan, _The periodic Floer homology of a Dehn twist_, Algebraic
   & Geometric Topology 5 (2005), 301–354, Section 2 (the linearized return map of a closed orbit
-  of the suspension flow is the differential of the return map of `φ`).
+  of the suspension flow is the differential of the return map of $`\varphi`).
 -/
 
 public section
@@ -89,9 +98,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {H : Type*} [Top
 
 /-! ### The differential of the quotient map -/
 
-/-- The differential of the quotient map `q : (t, x) ↦ [t, x]` splits along `T Y_φ = ℝ T ⊕ V`:
-`dq (b, v) = b T + d(ι_t) v`, where `ι_t : x ↦ [t, x]` is the inclusion of the fibre at
-height `t`. -/
+/-- The differential of the quotient map $`q : (t, x) \mapsto [t, x]` splits along
+$`T Y_{\varphi} = \mathbb{R} T \oplus V`: $`dq (b, v) = b T + d(\iota_t) v`, where
+$`\iota_t : x \mapsto [t, x]` is the inclusion of the fibre at height {lean}`t`. -/
 theorem mfderiv_uncurry_mk_apply (t : ℝ) (x : M) (b : ℝ) (v : TangentSpace I x) :
     mfderiv (𝓘(ℝ).prod I) (𝓘(ℝ).prod I) (uncurry (mk φ)) (t, x)
         ((Manifold.tangentSpaceProdEquiv (t, x)).symm (b, v)) =
@@ -114,8 +123,8 @@ theorem mfderiv_uncurry_mk_apply (t : ℝ) (x : M) (b : ℝ) (v : TangentSpace I
   -- `T_(t, x) (ℝ × M)` with components `a`, by definition.
   rfl
 
-/-- The seam identity for the differential of the quotient map `q : (t, x) ↦ [t, x]`:
-`dq_(t + k, x) (b, v) = dq_(t, φ^k x) (b, dφ^k_x v)`. -/
+/-- The seam identity for the differential of the quotient map $`q : (t, x) \mapsto [t, x]`:
+$`dq_{(t + k, x)}(b, v) = dq_{(t, \varphi^k(x))}(b, d\varphi^k_x(v))`. -/
 theorem mfderiv_uncurry_mk_add_intCast (t : ℝ) (k : ℤ) (x : M) (b : ℝ) (v : TangentSpace I x) :
     mfderiv (𝓘(ℝ).prod I) (𝓘(ℝ).prod I) (uncurry (mk φ)) (t + k, x)
         ((Manifold.tangentSpaceProdEquiv (t + k, x)).symm (b, v)) =
@@ -126,8 +135,9 @@ theorem mfderiv_uncurry_mk_add_intCast (t : ℝ) (k : ℤ) (x : M) (b : ℝ) (v 
 
 /-! ### The linearized flow -/
 
-/-- The suspension flow lifts to the translation `(t, x) ↦ (t + s, x)` of `ℝ × M`, whose
-differential is the identity: `dΦ_s (dq_(t, x) (b, v)) = dq_(t + s, x) (b, v)`. -/
+/-- The suspension flow lifts to the translation $`(t, x) \mapsto (t + s, x)` of
+$`\mathbb{R} \times M`, whose differential is the identity:
+$`d\Phi_s(dq_{(t, x)}(b, v)) = dq_{(t + s, x)}(b, v)`. -/
 theorem mfderiv_flow_mfderiv_uncurry_mk (s t : ℝ) (x : M) (b : ℝ) (v : TangentSpace I x) :
     mfderiv (𝓘(ℝ).prod I) (𝓘(ℝ).prod I) (flow φ s) (mk φ t x)
         (mfderiv (𝓘(ℝ).prod I) (𝓘(ℝ).prod I) (uncurry (mk φ)) (t, x)
@@ -151,7 +161,7 @@ theorem mfderiv_flow_mfderiv_uncurry_mk (s t : ℝ) (x : M) (b : ℝ) (v : Tange
       ((contMDiff_uncurry_mk φ _).mdifferentiableAt (by simp))
       (hadd.prodMap mdifferentiableAt_id) rfl, htr]
 
-/-- The linearized suspension flow fixes the field `T`: `dΦ_s T = T`. -/
+/-- The linearized suspension flow fixes the field $`T`: $`d\Phi_s(T) = T`. -/
 @[simp]
 theorem mfderiv_flow_timeVectorField (s : ℝ) (y : SmoothMappingTorus φ) :
     mfderiv (𝓘(ℝ).prod I) (𝓘(ℝ).prod I) (flow φ s) y (timeVectorField φ y) =
@@ -161,7 +171,7 @@ theorem mfderiv_flow_timeVectorField (s : ℝ) (y : SmoothMappingTorus φ) :
   exact mfderiv_flow_mfderiv_uncurry_mk φ s t x 1 0
 
 /-- The linearized suspension flow moves fibre vectors along the fibres:
-`dΦ_s (d(ι_t) v) = d(ι_(t + s)) v`, where `ι_t : x ↦ [t, x]`. -/
+$`d\Phi_s(d(\iota_t)(v)) = d(\iota_{t + s})(v)`, where $`\iota_t : x \mapsto [t, x]`. -/
 @[simp]
 theorem mfderiv_flow_mfderiv_mk (s t : ℝ) (x : M) (v : TangentSpace I x) :
     mfderiv (𝓘(ℝ).prod I) (𝓘(ℝ).prod I) (flow φ s) (mk φ t x)
@@ -170,8 +180,9 @@ theorem mfderiv_flow_mfderiv_mk (s t : ℝ) (x : M) (v : TangentSpace I x) :
   rw [mfderiv_mk_apply φ (by simp), mfderiv_mk_apply φ (by simp)]
   exact mfderiv_flow_mfderiv_uncurry_mk φ s t x 0 v
 
-/-- At an integer time `k`, the linearized suspension flow acts on the fibre at height `t` as the
-differential of `φ^k`: `dΦ_k (d(ι_t) v) = d(ι_t) (dφ^k v)`. -/
+/-- At an integer time {lean}`k`, the linearized suspension flow acts on the fibre at height
+{lean}`t` as the differential of $`\varphi^k`:
+$`d\Phi_k(d(\iota_t)(v)) = d(\iota_t)(d\varphi^k(v))`. -/
 theorem mfderiv_flow_intCast_mfderiv_mk (k : ℤ) (t : ℝ) (x : M) (v : TangentSpace I x) :
     mfderiv (𝓘(ℝ).prod I) (𝓘(ℝ).prod I) (flow φ k) (mk φ t x)
         (mfderiv I (𝓘(ℝ).prod I) (mk φ t) x v) =
@@ -179,7 +190,7 @@ theorem mfderiv_flow_intCast_mfderiv_mk (k : ℤ) (t : ℝ) (x : M) (v : Tangent
   rw [mfderiv_flow_mfderiv_mk, mfderiv_mk_add_intCast φ (by simp)]
 
 /-- The linearized suspension flow preserves the differential of the projection to the circle:
-`dp (dΦ_s w) = dp w`. -/
+$`dp(d\Phi_s(w)) = dp(w)`. -/
 @[simp]
 theorem mfderiv_proj_mfderiv_flow (s : ℝ) (y : SmoothMappingTorus φ)
     (w : TangentSpace (𝓘(ℝ).prod I) y) :
@@ -194,7 +205,7 @@ theorem mfderiv_proj_mfderiv_flow (s : ℝ) (y : SmoothMappingTorus φ)
   -- The translation of the circle has the identity of `ℝ` as differential.
   rfl
 
-/-- The linearized suspension flow preserves the vertical tangent spaces `V = ker dp`. -/
+/-- The linearized suspension flow preserves the vertical tangent spaces $`V = \ker dp`. -/
 theorem mfderiv_flow_mem_ker_mfderiv_proj_iff (s : ℝ) (y : SmoothMappingTorus φ)
     (w : TangentSpace (𝓘(ℝ).prod I) y) :
     mfderiv (𝓘(ℝ).prod I) (𝓘(ℝ).prod I) (flow φ s) y w ∈
@@ -204,9 +215,10 @@ theorem mfderiv_flow_mem_ker_mfderiv_proj_iff (s : ℝ) (y : SmoothMappingTorus 
   -- The two zeros live in the tangent lines of the circle at different points, both `ℝ`.
   exact Iff.rfl
 
-/-- At a periodic point `x` of `φ` of period `d`, the time-`d` map of the linearized suspension
-flow acts on the fibre at height `t` through `[t, x]` as `dφ^d_x`:
-`dΦ_d (d(ι_t) v) = d(ι_t) (dφ^d_x v)`, where `ι_t : x ↦ [t, x]`. -/
+/-- At a periodic point {lean}`x` of {lean}`φ` of period {lean}`d`, the time-{lean}`d` map of the
+linearized suspension flow acts on the fibre at height {lean}`t` through $`[t, x]` as
+$`d\varphi^d_x`: $`d\Phi_d(d(\iota_t)(v)) = d(\iota_t)(d\varphi^d_x(v))`, where
+$`\iota_t : x \mapsto [t, x]`. -/
 theorem mfderiv_flow_natCast_mfderiv_mk_of_isPeriodicPt (t : ℝ) {d : ℕ} {x : M}
     (hx : IsPeriodicPt φ d x) (v : TangentSpace I x) :
     mfderiv (𝓘(ℝ).prod I) (𝓘(ℝ).prod I) (flow φ d) (mk φ t x)
@@ -214,10 +226,11 @@ theorem mfderiv_flow_natCast_mfderiv_mk_of_isPeriodicPt (t : ℝ) {d : ℕ} {x :
       mfderiv I (𝓘(ℝ).prod I) (mk φ t) x (mfderiv I I (⇑φ)^[d] x v) := by
   rw [mfderiv_flow_mfderiv_mk, mfderiv_mk_add_natCast φ (by simp), hx.eq]
 
-/-- **The linearized return map of a closed orbit.** Let `x` be a periodic point of `φ` of
-period `d`, so that the time-`d` map of the suspension flow fixes `[t, x]`. Its differential
-there fixes no nonzero vertical vector exactly when `x` is a nondegenerate fixed point of `φ^d`:
-the vertical block of the linearized return map of the closed orbit through `[t, x]` is `dφ^d_x`. -/
+/-- *The linearized return map of a closed orbit.* Let {lean}`x` be a periodic point of {lean}`φ` of
+period {lean}`d`, so that the time-{lean}`d` map of the suspension flow fixes $`[t, x]`. Its
+differential there fixes no nonzero vertical vector exactly when {lean}`x` is a nondegenerate fixed
+point of $`\varphi^d`: the vertical block of the linearized return map of the closed orbit through
+$`[t, x]` is $`d\varphi^d_x`. -/
 theorem isNondegenerateFixedPt_iterate_iff_mfderiv_flow (t : ℝ) {d : ℕ} {x : M}
     (hx : IsPeriodicPt φ d x) :
     IsNondegenerateFixedPt I (⇑φ)^[d] x ↔

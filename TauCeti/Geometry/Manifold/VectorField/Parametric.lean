@@ -7,22 +7,26 @@ module
 
 public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 public import TauCeti.Geometry.Manifold.MFDeriv.Parametric.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parameter derivatives of one-parameter families of vector fields
 
-Let `W_s` be a one-parameter family of vector fields on `M` which is jointly `C^n` in `(s, y)` at
-`(t, x)`, as a map into the tangent bundle. This file shows that the parameter derivative
-`y ↦ ∂ₛ W_s(y)` at `s = t` is read, in the tangent-bundle trivialization at `x`, by the parameter
-derivative of the coordinates of `W_s`, and deduces that it is a `C^m` vector field at `x` for
-`m + 1 ≤ n`.
+Let $`W_s` be a one-parameter family of vector fields on $`M` which is jointly $`C^n` in $`(s, y)`
+at $`(t, x)`, as a map into the tangent bundle. This file shows that the parameter derivative
+$`y \mapsto \partial_s W_s(y)` at $`s = t` is read, in the tangent-bundle trivialization at $`x`, by
+the parameter derivative of the coordinates of $`W_s`, and deduces that it is a $`C^m` vector field
+at $`x` for $`m + 1 \le n`.
 
 ## Main results
 
-* `TauCeti.Manifold.eventually_deriv_eq_trivializationAt_symm`: near `x`, the parameter derivative
-  of `W_s` is the vector with coordinates the parameter derivative of the coordinates of `W_s`.
-* `TauCeti.Manifold.contMDiffAt_deriv_vectorField_of_contMDiffAt`: the parameter derivative of a
-  jointly `C^n` family of vector fields is `C^m` for `m + 1 ≤ n`.
+* {forward}`TauCeti.Manifold.eventually_deriv_eq_trivializationAt_symm`: near $`x`, the parameter
+  derivative of $`W_s` is the vector with coordinates the parameter derivative of the coordinates of
+  $`W_s`.
+* {forward}`TauCeti.Manifold.contMDiffAt_deriv_vectorField_of_contMDiffAt`: the parameter derivative
+  of a jointly $`C^n` family of vector fields is $`C^m` for $`m + 1 \le n`.
 -/
 
 public section
@@ -39,8 +43,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 2 M]
   {W : ℝ → Π y : M, TangentSpace I y} {t : ℝ} {x : M}
 
-/-- Near `x`, the parameter derivative of a family of vector fields which is jointly `C¹` at
-`(t, x)` is read, in the trivialization at `x`, by the parameter derivative of its coordinates. -/
+/-- Near {lean}`x`, the parameter derivative of a family of vector fields which is jointly $`C^1` at
+$`(t, x)` is read, in the trivialization at {lean}`x`, by the parameter derivative of its
+coordinates. -/
 theorem eventually_deriv_eq_trivializationAt_symm {n : WithTop ℕ∞} (hn : 1 ≤ n)
     (hW : ContMDiffAt (𝓘(ℝ).prod I) (I.prod 𝓘(ℝ, E)) n
       (fun q : ℝ × M ↦ TotalSpace.mk' E q.2 (W q.1 q.2)) (t, x)) :
@@ -64,10 +69,10 @@ theorem eventually_deriv_eq_trivializationAt_symm {n : WithTop ℕ∞} (hn : 1 �
       (e.symm_apply_apply_mk hyb (W s y)).symm.trans (e.symmL_apply (R := ℝ) hyb _).symm)
   exact hd.deriv.trans (e.symmL_apply (R := ℝ) hyb _)
 
-/-- **Regularity of the parameter derivative of a family of vector fields.** If a family `W_s` of
-vector fields is jointly `C^n` in `(s, y)` at `(t, x)` as a map into the tangent bundle, then its
-parameter derivative `y ↦ ∂ₛ W_s(y)` at `s = t` is a `C^m` vector field at `x` whenever
-`m + 1 ≤ n`. -/
+/-- *Regularity of the parameter derivative of a family of vector fields.* If a family $`W_s` of
+vector fields is jointly $`C^n` in $`(s, y)` at $`(t, x)` as a map into the tangent bundle, then its
+parameter derivative $`y \mapsto \partial_s W_s(y)` at $`s = t` is a $`C^m` vector field at
+{lean}`x` whenever $`m + 1 \le n`. -/
 theorem contMDiffAt_deriv_vectorField_of_contMDiffAt {m n : WithTop ℕ∞}
     (hW : ContMDiffAt (𝓘(ℝ).prod I) (I.prod 𝓘(ℝ, E)) n
       (fun q : ℝ × M ↦ TotalSpace.mk' E q.2 (W q.1 q.2)) (t, x)) (hmn : m + 1 ≤ n) :

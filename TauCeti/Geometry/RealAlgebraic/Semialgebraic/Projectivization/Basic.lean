@@ -10,62 +10,77 @@ public import TauCeti.Geometry.RealAlgebraic.CAD.Existence
 public import TauCeti.Geometry.RealAlgebraic.ProjectorEmbedding
 public import TauCeti.Geometry.RealAlgebraic.Semialgebraic.Local
 public import TauCeti.Topology.Algebra.Projectivization.Product
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semialgebraic subsets of multiprojective spaces
 
-Let `M = (i : ι) → ℙ K (κ i → K)` be a product of projective spaces over an ordered field `K`,
-including the empty product (`IsEmpty ι`). Using `TauCeti.piConeDomain` and
-`TauCeti.piConePreimage` from `TauCeti.LinearAlgebra.Projectivization.Product`, a subset `S ⊆ M` is
-*multiprojective semialgebraic* (`TauCeti.IsMultiprojectiveSemialgebraic S`) when `piConePreimage S`
-is semialgebraic in `(Σ i, κ i) → K`. For finite `ι` and finite `κ i`, these sets form an algebra of
-sets closed under complements, finite Boolean operations, standard product affine opens, products,
-diagonals, and singletons without projection closure. The topological properties of `piProjector`
-and `piProjectorLocus` live in `TauCeti.Topology.Algebra.Projectivization.Product`.
+Let $`M = \prod_{i : \iota} \mathbb{P}(K, \kappa(i) \to K)` be a product of projective spaces over
+an ordered field $`K`, including the empty product ({forward_lean}`IsEmpty ι`). Using
+{name}`TauCeti.piConeDomain` and {name}`TauCeti.piConePreimage` from
+{module}`TauCeti.LinearAlgebra.Projectivization.Product`, a subset $`S \subseteq M` is
+_multiprojective semialgebraic_ ({forward}`TauCeti.IsMultiprojectiveSemialgebraic` $`S`) when
+$`\operatorname{piConePreimage}(S)` is semialgebraic in $`(\Sigma i, \kappa i) \to K`. For finite
+$`\iota` and finite $`\kappa i`, these sets form an algebra of sets closed under complements, finite
+Boolean operations, standard product affine opens, products, diagonals, and singletons without
+projection closure. The topological properties of {name}`Projectivization.piProjector` and
+{forward_lean (ns := TauCeti.IsSemialgebraicOn)}`piProjectorLocus` live in
+{module}`TauCeti.Topology.Algebra.Projectivization.Product`.
 
-Using `TauCeti.IsSemialgebraic.preimage_eval_div`, the first three characterizations below are
-equivalent over **any** ordered field (without `HasSemialgebraicProjections K`), and over `ℝ` they
-are equivalent to local chart semialgebraicity on `closure S` (and hence at every point of `M`):
+Using {name}`TauCeti.IsSemialgebraic.preimage_eval_div`, the first three characterizations below are
+equivalent over *any* ordered field (without assuming
+{name (full := TauCeti.HasSemialgebraicProjections)}`HasSemialgebraicProjections` for $`K`), and
+over $`\mathbb{R}` they are equivalent to local chart semialgebraicity on
+$`\operatorname{closure}(S)` (and hence at every point of $`M`):
 
-1. **Cone preimage**: `piConePreimage S` is semialgebraic in `(Σ i, κ i) → K`.
-2. **Embedded projector image**: `piProjectorCoords '' S` is semialgebraic in
-   `(Σ i, κ i × κ i) → K`, where `piProjector` embeds `M` onto `TauCeti.piProjectorLocus κ K`.
-3. **Global standard product affine charts** (finite `ι`, `κ i = Fin (n i + 1)`): for every `I`,
-   `piAffineChart I '' (S ∩ piAffineOpen I)` is semialgebraic in `(Σ i, Fin (n i)) → K`.
-4. **Local chart semialgebraicity** (over `ℝ` and finite `ι`): every `p ∈ closure S` (equivalently,
-   every `p ∈ M`) has a chart `piAffineChart I` around `p` where the image of `S ∩ piAffineOpen I`
-   is semialgebraic at `piAffineChart I p`.
+1. *Cone preimage*: $`\operatorname{piConePreimage}(S)` is semialgebraic in
+   $`(\Sigma i, \kappa i) \to K`.
+2. *Embedded projector image*: $`\operatorname{piProjectorCoords}(S)` is semialgebraic in
+   $`(\Sigma i, \kappa i \times \kappa i) \to K`, where {name}`Projectivization.piProjector` embeds
+   $`M` onto $`\operatorname{piProjectorLocus}(\kappa, K)`.
+3. *Global standard product affine charts* (finite $`\iota`,
+   $`\kappa(i) = \operatorname{Fin}(n(i) + 1)`): for every $`I`,
+   $`\operatorname{piAffineChart}(I) '' (S \cap \operatorname{piAffineOpen}(I))` is semialgebraic in
+   $`(\Sigma i, \operatorname{Fin}(n(i))) \to K`.
+4. *Local chart semialgebraicity* (over $`\mathbb{R}` and finite $`\iota`): every
+   $`p \in \operatorname{closure}(S)` (equivalently, every $`p \in M`) has a chart
+   $`\operatorname{piAffineChart}(I)` around $`p` where the image of
+   $`S \cap \operatorname{piAffineOpen}(I)` is semialgebraic at
+   $`\operatorname{piAffineChart}(I, p)`.
 
 ## Main declarations
 
-* `TauCeti.isSemialgebraic_piProjectorLocus`: semialgebraicity of the flattened product projector
-  locus.
-* `TauCeti.IsMultiprojectiveSemialgebraic` and
-  `TauCeti.isMultiprojectiveSemialgebraic_iff_isSemialgebraic_image_piProjectorCoords`: cone
-  definition and equivalence with the embedded projector model.
-* `TauCeti.isMultiprojectiveSemialgebraic_image_piAffineChart_symm_iff`,
-  `TauCeti.isMultiprojectiveSemialgebraic_piAffineOpen_inter_preimage_piAffineChart_iff`, and
-  `TauCeti.isMultiprojectiveSemialgebraic_iff_forall_isSemialgebraic_image_piAffineChart`:
+* {forward}`TauCeti.isSemialgebraic_piProjectorLocus`: semialgebraicity of the flattened product
+  projector locus.
+* {forward}`TauCeti.IsMultiprojectiveSemialgebraic` and
+  {forward}`TauCeti.isMultiprojectiveSemialgebraic_iff_isSemialgebraic_image_piProjectorCoords`:
+  cone definition and equivalence with the embedded projector model.
+* {forward}`TauCeti.isMultiprojectiveSemialgebraic_image_piAffineChart_symm_iff`,
+  {forward}`TauCeti.isMultiprojectiveSemialgebraic_piAffineOpen_inter_preimage_piAffineChart_iff`,
+  and
+  {forward}`TauCeti.isMultiprojectiveSemialgebraic_iff_forall_isSemialgebraic_image_piAffineChart`:
   single-chart inverse transport and global standard product affine chart characterization.
-* `TauCeti.isMultiprojectiveSemialgebraic_of_forall_exists_semialgebraicAt`,
-  `TauCeti.isMultiprojectiveSemialgebraic_iff_forall_exists_semialgebraicAt`, and
-  `TauCeti.isMultiprojectiveSemialgebraic_iff_forall_semialgebraicAt`: real local-to-global chart
-  characterizations.
-* `TauCeti.IsSemialgebraicOn.isMultiprojectiveSemialgebraic_image` and
-  `TauCeti.IsSemialgebraicOn.isSemialgebraic_inter_preimage_of_isMultiprojectiveSemialgebraic`
-  (both assuming `HasSemialgebraicProjections K`), together with
-  `TauCeti.isSemialgebraicOn_piProjectorCoords_comp_of_rightInvOn`: affine-to-multiprojective
-  image, preimage, and right-inverse projector transport.
+* {forward}`TauCeti.isMultiprojectiveSemialgebraic_of_forall_exists_semialgebraicAt`,
+  {forward}`TauCeti.isMultiprojectiveSemialgebraic_iff_forall_exists_semialgebraicAt`, and
+  {forward}`TauCeti.isMultiprojectiveSemialgebraic_iff_forall_semialgebraicAt`: real local-to-global
+  chart characterizations.
+* {forward}`TauCeti.IsSemialgebraicOn.isMultiprojectiveSemialgebraic_image` and
+  {forward}`TauCeti.IsSemialgebraicOn.isSemialgebraic_inter_preimage_of_isMultiprojectiveSemialgebraic`
+  (both assuming {name}`TauCeti.HasSemialgebraicProjections` for $`K`), together with
+  {forward}`TauCeti.isSemialgebraicOn_piProjectorCoords_comp_of_rightInvOn`:
+  affine-to-multiprojective image, preimage, and right-inverse projector transport.
 
 ## References
 
-* S. Łojasiewicz, *Triangulation of semi-analytic sets*, Annali della Scuola Normale Superiore di
+* S. Łojasiewicz, _Triangulation of semi-analytic sets_, Annali della Scuola Normale Superiore di
   Pisa (3) 18 (1964), 449–474, §3, p. 464.
-* J. Bochnak, M. Coste and M.-F. Roy, *Real Algebraic Geometry*, Ergebnisse der Mathematik und
+* J. Bochnak, M. Coste and M.-F. Roy, _Real Algebraic Geometry_, Ergebnisse der Mathematik und
   ihrer Grenzgebiete (3) 36, Springer, 1998, §3.4.
 
 The product projector and standard product affine-chart equivalences generalize the single-factor
-real projector arguments in `TauCeti.Geometry.RealAlgebraic.ProjectorEmbedding`.
+real projector arguments in {module}`TauCeti.Geometry.RealAlgebraic.ProjectorEmbedding`.
 -/
 
 public section
@@ -79,8 +94,8 @@ namespace TauCeti
 
 /-! ### Semialgebraicity of the punctured multicone and multiprojective semialgebraic sets -/
 
-/-- For finite `ι` and finite blocks `κ i`, the flattened punctured-cone domain is semialgebraic:
-each block is nonzero precisely when at least one of its coordinates is nonzero. -/
+/-- For finite {lean}`ι` and finite blocks $`\kappa i`, the flattened punctured-cone domain is
+semialgebraic: each block is nonzero precisely when at least one of its coordinates is nonzero. -/
 theorem isSemialgebraic_piConeDomain {ι : Type*} {κ : ι → Type*} {R : Type*}
     [CommRing R] [LinearOrder R] [Finite ι] [∀ i, Finite (κ i)] :
     IsSemialgebraic (piConeDomain κ R) := by
@@ -94,9 +109,9 @@ section MultiprojectiveSemialgebraic
 
 variable {ι : Type*} {κ : ι → Type v} {K : Type*} [Field K] [LinearOrder K]
 
-/-- A subset `S` of a multiprojective space `(i : ι) → ℙ K (κ i → K)` is *multiprojective
-semialgebraic* if its preimage `piConePreimage S` in the flattened coordinate space `(Σ i, κ i) → K`
-is semialgebraic. -/
+/-- A subset {lean}`S` of a multiprojective space {lean}`(i : ι) → ℙ K (κ i → K)` is
+*multiprojective semialgebraic* if its preimage {lean}`piConePreimage S` in the flattened coordinate
+space {lean}`(Σ i, κ i) → K` is semialgebraic. -/
 def IsMultiprojectiveSemialgebraic (S : Set ((i : ι) → ℙ K (κ i → K))) : Prop :=
   IsSemialgebraic (piConePreimage S)
 
@@ -135,8 +150,9 @@ theorem IsMultiprojectiveSemialgebraic.biUnion {α : Type*} {t : Set α} (ht : t
   have := ht.to_subtype; rw [biUnion_eq_iUnion]
   exact IsMultiprojectiveSemialgebraic.iUnion fun x ↦ hS x.val x.property
 
-/-- For finite `ι`, every standard product affine open `piAffineOpen I` is multiprojective
-semialgebraic (without requiring finiteness of the factor coordinate types `κ i`). -/
+/-- For finite {lean}`ι`, every standard product affine open $`\operatorname{piAffineOpen}(I)` is
+multiprojective semialgebraic (without requiring finiteness of the factor coordinate types
+$`\kappa i`). -/
 theorem isMultiprojectiveSemialgebraic_piAffineOpen [Finite ι] (I : ∀ i, κ i) :
     IsMultiprojectiveSemialgebraic (piAffineOpen (K := K) I) := by
   rw [isMultiprojectiveSemialgebraic_def, piConePreimage_piAffineOpen]
@@ -148,8 +164,8 @@ section Finite
 
 variable [Finite ι] [∀ i, Finite (κ i)]
 
-/-- For finite `ι` and finite blocks `κ i`, the multiprojective semialgebraic subsets form an
-algebra of sets. -/
+/-- For finite {lean}`ι` and finite blocks $`\kappa i`, the multiprojective semialgebraic subsets
+form an algebra of sets. -/
 theorem isSetAlgebra_setOf_isMultiprojectiveSemialgebraic :
     IsSetAlgebra {S : Set ((i : ι) → ℙ K (κ i → K)) | IsMultiprojectiveSemialgebraic S} where
   empty_mem := isMultiprojectiveSemialgebraic_empty
@@ -224,9 +240,9 @@ theorem IsMultiprojectiveSemialgebraic.preimage_sumPiEquivProdPi_prod {ι' : Typ
     simp only [Equiv.sumPiEquivProdPi_apply]
     exact ⟨hSw, hTw⟩
 
-/-- For finite `ι` and finite blocks `κ i`, the diagonal of `(i : ι) → ℙ K (κ i → K)` is
-multiprojective semialgebraic: inside the punctured cone it is cut out by the `2 × 2` homogeneous
-minor equations in each factor. -/
+/-- For finite {lean}`ι` and finite blocks $`\kappa i`, the diagonal of
+{lean}`(i : ι) → ℙ K (κ i → K)` is multiprojective semialgebraic: inside the punctured cone it is
+cut out by the $`2 \times 2` homogeneous minor equations in each factor. -/
 theorem isMultiprojectiveSemialgebraic_preimage_sumPiEquivProdPi_diagonal [Finite ι]
     [hκ : ∀ i, Finite (κ i)] :
     IsMultiprojectiveSemialgebraic
@@ -256,8 +272,8 @@ theorem isMultiprojectiveSemialgebraic_preimage_sumPiEquivProdPi_diagonal [Finit
     simpa only [Set.mem_ofPred_eq, minorPoly, map_mul, eval_X] using
       mem_iInter.1 (mem_iInter.1 (mem_iInter.1 hmin i) a) b
 
-/-- For finite `ι` and finite blocks `κ i`, every singleton in `(i : ι) → ℙ K (κ i → K)` is
-multiprojective semialgebraic. -/
+/-- For finite {lean}`ι` and finite blocks $`\kappa i`, every singleton in
+{lean}`(i : ι) → ℙ K (κ i → K)` is multiprojective semialgebraic. -/
 @[simp]
 theorem isMultiprojectiveSemialgebraic_singleton [Finite ι] [∀ i, Finite (κ i)]
     (p : (i : ι) → ℙ K (κ i → K)) :
@@ -312,16 +328,16 @@ private theorem isSemialgebraic_image_piMatrixLinearEquiv_univ_pi [Finite ι]
     ext j k; simp [Function.curry]
   simp only [mem_preimage, mem_univ_pi, mem_iInter, mem_ofPred_eq, hmat]
 
-/-- For finite `ι`, the flattened product projector locus is semialgebraic in
-`(Σ i, κ i × κ i) → K`. -/
+/-- For finite {lean}`ι`, the flattened product projector locus is semialgebraic in
+{lean}`(Σ i, κ i × κ i) → K`. -/
 theorem isSemialgebraic_piProjectorLocus [Finite ι] :
     IsSemialgebraic (piMatrixLinearEquiv K κ κ K '' piProjectorLocus κ K) := by
   rw [piProjectorLocus_def]
   exact isSemialgebraic_image_piMatrixLinearEquiv_univ_pi _ fun _ ↦ isSemialgebraic_projectorLocus
 
-/-- For finite `ι`, the factorwise rank-one projector map from `(Σ i, κ i) → K` into flattened
-matrix entries `(Σ i, κ i × κ i) → K` is a semialgebraic map (with Lean's total division on
-zero-norm blocks). -/
+/-- For finite {lean}`ι`, the factorwise rank-one projector map from {lean}`(Σ i, κ i) → K` into
+flattened matrix entries {lean}`(Σ i, κ i × κ i) → K` is a semialgebraic map (with Lean's total
+division on zero-norm blocks). -/
 theorem isSemialgebraicMap_rankOneProjector [Finite ι] :
     IsSemialgebraicMap
       (fun (v : (Σ i, κ i) → K) (q : Σ i, κ i × κ i) ↦
@@ -332,8 +348,8 @@ theorem isSemialgebraicMap_rankOneProjector [Finite ι] :
   ext v ⟨i, a, b⟩
   simp [rankOneProjector_apply, dotProduct]
 
-/-- For finite `ι`, on the flattened punctured cone `piConeDomain κ K`, the factorwise rank-one
-projector map into flattened matrix entries is semialgebraic. -/
+/-- For finite {lean}`ι`, on the flattened punctured cone {lean}`piConeDomain κ K`, the factorwise
+rank-one projector map into flattened matrix entries is semialgebraic. -/
 theorem isSemialgebraicOn_rankOneProjector_piConeDomain [Finite ι] :
     IsSemialgebraicOn
       (fun (v : (Σ i, κ i) → K) (q : Σ i, κ i × κ i) ↦
@@ -389,15 +405,15 @@ private theorem eq_empty_of_infinite_of_isMultiprojectiveSemialgebraic [Infinite
     simp [w, show q.1 ≠ i₀ from fun h ↦ hi₀ (Finset.mem_image.2 ⟨q, hq, h⟩)]).1 hvS
   exact (mem_piConePreimage_iff.1 hwS).1 i₀ (funext fun j ↦ by simp [w])
 
-/-- **Inverse projector transport on semialgebraic subsets of the flattened product projector
-locus.** Any map `τ : ((Σ i, κ i × κ i) → K) → (i : ι) → ℙ K (κ i → K)` that is a right inverse of
-`piProjectorCoords` on a semialgebraic set `s` satisfies
-`IsSemialgebraicOn (piProjectorCoords ∘ τ) s`. Over an ordered field with
-`[IsStrictOrderedRing K]` and `[HasSemialgebraicProjections K]`, this combines with
-`IsSemialgebraicOn.isMultiprojectiveSemialgebraic_image` (for finite `ι` and
-`[Finite (Σ i, κ i × κ i)]`) and
-`IsSemialgebraicOn.isSemialgebraic_inter_preimage_of_isMultiprojectiveSemialgebraic` to push
-semialgebraic subsets of `s` forward and pull multiprojective semialgebraic sets back. -/
+/-- *Inverse projector transport on semialgebraic subsets of the flattened product projector locus.*
+Any map {lean}`τ : ((Σ i, κ i × κ i) → K) → (i : ι) → ℙ K (κ i → K)` that is a right inverse of
+{name}`piProjectorCoords` on a semialgebraic set {lean}`s` satisfies
+{lean}`IsSemialgebraicOn (piProjectorCoords ∘ τ) s`. Over an ordered field with
+{lean}`[IsStrictOrderedRing K]` and {lean}`[HasSemialgebraicProjections K]`, this combines with
+{forward}`IsSemialgebraicOn.isMultiprojectiveSemialgebraic_image` (for finite {lean}`ι` and
+{lean}`[Finite (Σ i, κ i × κ i)]`) and
+{forward}`IsSemialgebraicOn.isSemialgebraic_inter_preimage_of_isMultiprojectiveSemialgebraic` to
+push semialgebraic subsets of {lean}`s` forward and pull multiprojective semialgebraic sets back. -/
 theorem isSemialgebraicOn_piProjectorCoords_comp_of_rightInvOn
     {τ : ((Σ i, κ i × κ i) → K) → ((i : ι) → ℙ K (κ i → K))}
     {s : Set ((Σ i, κ i × κ i) → K)} (hs : IsSemialgebraic s)
@@ -411,9 +427,10 @@ theorem isSemialgebraicOn_piProjectorCoords_comp_of_rightInvOn
 
 variable [IsStrictOrderedRing K]
 
-/-- **Complement transport in flattened matrix coordinates.** For finite `ι`, the embedded image of
-`Sᶜ` under `piProjectorCoords` is semialgebraic if and only if `piProjectorCoords '' S` is, since
-the two are relative complements inside the semialgebraic flattened product projector locus. -/
+/-- *Complement transport in flattened matrix coordinates.* For finite {lean}`ι`, the embedded image
+of $`S^c` under {name}`piProjectorCoords` is semialgebraic if and only if
+{lean}`piProjectorCoords '' S` is, since the two are relative complements inside the semialgebraic
+flattened product projector locus. -/
 @[simp]
 theorem isSemialgebraic_image_piProjectorCoords_compl_iff [Finite ι]
     {S : Set ((i : ι) → ℙ K (κ i → K))} :
@@ -423,8 +440,8 @@ theorem isSemialgebraic_image_piProjectorCoords_compl_iff [Finite ι]
       exact isSemialgebraic_piProjectorLocus.sdiff h,
     fun h ↦ image_piProjectorCoords_compl S ▸ isSemialgebraic_piProjectorLocus.sdiff h⟩
 
-/-- For finite `ι`, the image of a standard product affine open `piAffineOpen I` under
-`piProjectorCoords` is semialgebraic. -/
+/-- For finite {lean}`ι`, the image of a standard product affine open
+$`\operatorname{piAffineOpen}(I)` under {name}`piProjectorCoords` is semialgebraic. -/
 theorem isSemialgebraic_image_piProjectorCoords_piAffineOpen [Finite ι] (I : ∀ i, κ i) :
     IsSemialgebraic (piProjectorCoords '' piAffineOpen (K := K) I) := by
   rw [piProjectorCoords_def, image_comp, piProjector_def, piAffineOpen_def, Set.piMap_image_univ_pi]
@@ -482,10 +499,11 @@ private theorem inter_preimage_rankOneProjector_piProjectorCoords
     ext ⟨i, j, k⟩
     simp
 
-/-- **Equivalence of cone and embedded-projector semialgebraicity.** Over any ordered field, a
-subset `S` of a multiprojective space `(i : ι) → ℙ K (κ i → K)` (with finite blocks `κ i`) is
-multiprojective semialgebraic if and only if its image `piProjectorCoords '' S` in the flattened
-matrix space `(Σ i, κ i × κ i) → K` is semialgebraic. -/
+/-- *Equivalence of cone and embedded-projector semialgebraicity.* Over any ordered field, a subset
+{lean}`S` of a multiprojective space {lean}`(i : ι) → ℙ K (κ i → K)` (with finite blocks
+$`\kappa i`) is multiprojective semialgebraic if and only if its image
+{lean}`piProjectorCoords '' S` in the flattened matrix space {lean}`(Σ i, κ i × κ i) → K` is
+semialgebraic. -/
 theorem isMultiprojectiveSemialgebraic_iff_isSemialgebraic_image_piProjectorCoords
     {S : Set ((i : ι) → ℙ K (κ i → K))} :
     IsMultiprojectiveSemialgebraic S ↔ IsSemialgebraic (piProjectorCoords '' S) := by
@@ -533,9 +551,9 @@ theorem isMultiprojectiveSemialgebraic_iff_isSemialgebraic_image_piProjectorCoor
       · rw [not_nonempty_iff_eq_empty.1 hne]
         exact isMultiprojectiveSemialgebraic_empty
 
-/-- Over an ordered field with semialgebraic projections (`HasSemialgebraicProjections K`), if
-`piProjectorCoords ∘ f` is semialgebraic on a finite-coordinate affine set `s`, then `f '' s` is
-multiprojective semialgebraic. -/
+/-- Over an ordered field with semialgebraic projections ({lean}`HasSemialgebraicProjections K`), if
+{lean}`piProjectorCoords ∘ f` is semialgebraic on a finite-coordinate affine set {lean}`s`, then
+$`f '' s` is multiprojective semialgebraic. -/
 theorem IsSemialgebraicOn.isMultiprojectiveSemialgebraic_image {σ : Type*}
     [HasSemialgebraicProjections K] [Finite σ]
     {f : (σ → K) → ((i : ι) → ℙ K (κ i → K))} {s : Set (σ → K)}
@@ -544,9 +562,9 @@ theorem IsSemialgebraicOn.isMultiprojectiveSemialgebraic_image {σ : Type*}
   rw [isMultiprojectiveSemialgebraic_iff_isSemialgebraic_image_piProjectorCoords, ← image_comp]
   exact hf.isSemialgebraic_image
 
-/-- Over an ordered field with semialgebraic projections (`HasSemialgebraicProjections K`), if
-`piProjectorCoords ∘ f` is semialgebraic on `s`, then the preimage in `s` of every multiprojective
-semialgebraic subset `T` is semialgebraic. -/
+/-- Over an ordered field with semialgebraic projections ({lean}`HasSemialgebraicProjections K`), if
+{lean}`piProjectorCoords ∘ f` is semialgebraic on {lean}`s`, then the preimage in {lean}`s` of every
+multiprojective semialgebraic subset {lean}`T` is semialgebraic. -/
 theorem IsSemialgebraicOn.isSemialgebraic_inter_preimage_of_isMultiprojectiveSemialgebraic
     {σ : Type*} [HasSemialgebraicProjections K]
     {f : (σ → K) → ((i : ι) → ℙ K (κ i → K))} {s : Set (σ → K)}
@@ -586,7 +604,7 @@ private theorem eval_piAffineChartLiftPoly (I : ∀ i, Fin (n i + 1))
 variable [LinearOrder K]
 
 /-- Every multiprojective semialgebraic set is semialgebraic in every standard product affine chart
-(requiring neither finiteness of `ι` nor projection closure). -/
+(requiring neither finiteness of {lean}`ι` nor projection closure). -/
 theorem IsMultiprojectiveSemialgebraic.isSemialgebraic_image_piAffineChart
     {S : Set ((i : ι) → ℙ K (Fin (n i + 1) → K))} (hS : IsMultiprojectiveSemialgebraic S)
     (I : ∀ i, Fin (n i + 1)) :
@@ -613,8 +631,8 @@ theorem IsMultiprojectiveSemialgebraic.isSemialgebraic_image_piAffineChart
     rw [hmk] at hpS
     exact ⟨(piAffineChart I).symm z, ⟨hpS, by simp⟩, (piAffineChart I).right_inv (by simp)⟩
 
-/-- For finite `ι`, the inverse of a standard product affine chart followed by `piProjectorCoords`
-is a semialgebraic map. -/
+/-- For finite {lean}`ι`, the inverse of a standard product affine chart followed by
+{name}`piProjectorCoords` is a semialgebraic map. -/
 theorem isSemialgebraicMap_piProjectorCoords_piAffineChart_symm [Finite ι]
     (I : ∀ i, Fin (n i + 1)) :
     IsSemialgebraicMap
@@ -630,8 +648,10 @@ theorem isSemialgebraicMap_piProjectorCoords_piAffineChart_symm [Finite ι]
 
 variable [IsStrictOrderedRing K]
 
-/-- For finite `ι`, the standard product affine chart `piAffineChart I` read in the flattened
-product projector model is semialgebraic on `piProjectorCoords '' piAffineOpen I`. -/
+/-- For finite {lean}`ι`, the standard product affine chart $`\operatorname{piAffineChart}(I)` read
+in the flattened product projector model is semialgebraic on
+{lean}`piProjectorCoords '' piAffineOpen (K := K) I`.
+-/
 theorem isSemialgebraicOn_piProjectorCoords_piAffineChart [Finite ι]
     (I : ∀ i, Fin (n i + 1)) :
     IsSemialgebraicOn
@@ -645,8 +665,8 @@ theorem isSemialgebraicOn_piProjectorCoords_piAffineChart [Finite ι]
     (fun q : Σ i, Fin (n i) ↦ X ⟨q.1, I q.1, I q.1⟩)
     (isSemialgebraic_image_piProjectorCoords_piAffineOpen I)
 
-/-- For finite `ι`, if the chart image of `S ∩ piAffineOpen I` is semialgebraic, then
-`piProjectorCoords '' (S ∩ piAffineOpen I)` is semialgebraic (without needing projection
+/-- For finite {lean}`ι`, if the chart image of {lean}`S ∩ piAffineOpen I` is semialgebraic, then
+{lean}`piProjectorCoords '' (S ∩ piAffineOpen I)` is semialgebraic (without needing projection
 closure). -/
 theorem isSemialgebraic_image_piProjectorCoords_inter_piAffineOpen [Finite ι]
     {S : Set ((i : ι) → ℙ K (Fin (n i + 1) → K))} {I : ∀ i, Fin (n i + 1)}
@@ -670,10 +690,10 @@ theorem isSemialgebraic_image_piProjectorCoords_inter_piAffineOpen [Finite ι]
     have hpq : q = p := (piAffineChart I).injOn (by simpa using hqI) (by simpa using hpI) hqp
     exact ⟨p, ⟨hpq ▸ hqS, hpI⟩, rfl⟩
 
-/-- **Single-chart inverse transport.** Over any ordered field and for finite `ι`, the image of an
-affine subset `s` under the inverse standard product affine chart `(piAffineChart I).symm` is
-multiprojective semialgebraic if and only if `s` is semialgebraic (without needing projection
-closure). -/
+/-- *Single-chart inverse transport.* Over any ordered field and for finite {lean}`ι`, the image of
+an affine subset {lean}`s` under the inverse standard product affine chart
+{lean}`(piAffineChart (K := K) I).symm` is multiprojective semialgebraic if and only if {lean}`s` is
+semialgebraic (without needing projection closure). -/
 theorem isMultiprojectiveSemialgebraic_image_piAffineChart_symm_iff [Finite ι]
     (I : ∀ i, Fin (n i + 1)) {s : Set ((Σ i, Fin (n i)) → K)} :
     IsMultiprojectiveSemialgebraic ((piAffineChart (K := K) I).symm '' s) ↔
@@ -692,9 +712,9 @@ theorem isMultiprojectiveSemialgebraic_image_piAffineChart_symm_iff [Finite ι]
   rw [isMultiprojectiveSemialgebraic_iff_isSemialgebraic_image_piProjectorCoords, hsub]
   exact isSemialgebraic_image_piProjectorCoords_inter_piAffineOpen (hchart.symm ▸ hs)
 
-/-- **Single-chart preimage transport.** Over any ordered field and for finite `ι`,
-`piAffineOpen I ∩ piAffineChart I ⁻¹' s` is multiprojective semialgebraic if and only if `s` is
-semialgebraic (without needing projection closure). -/
+/-- *Single-chart preimage transport.* Over any ordered field and for finite {lean}`ι`,
+{lean}`piAffineOpen I ∩ piAffineChart I ⁻¹' s` is multiprojective semialgebraic if and only if
+{lean}`s` is semialgebraic (without needing projection closure). -/
 theorem isMultiprojectiveSemialgebraic_piAffineOpen_inter_preimage_piAffineChart_iff [Finite ι]
     (I : ∀ i, Fin (n i + 1)) {s : Set ((Σ i, Fin (n i)) → K)} :
     IsMultiprojectiveSemialgebraic (piAffineOpen (K := K) I ∩ piAffineChart I ⁻¹' s) ↔
@@ -708,8 +728,8 @@ theorem isMultiprojectiveSemialgebraic_piAffineOpen_inter_preimage_piAffineChart
         hp ▸ ⟨by simp, by simpa [(piAffineChart I).right_inv (by simp)] using hzs⟩⟩
   rw [heq, isMultiprojectiveSemialgebraic_image_piAffineChart_symm_iff]
 
-/-- **Chart characterization of multiprojective semialgebraic sets.** Over any ordered field, a
-subset `S` of a finite multiprojective space `(i : ι) → ℙ K (Fin (n i + 1) → K)` is
+/-- *Chart characterization of multiprojective semialgebraic sets.* Over any ordered field, a
+subset {lean}`S` of a finite multiprojective space {lean}`(i : ι) → ℙ K (Fin (n i + 1) → K)` is
 multiprojective semialgebraic if and only if its image in every standard product affine chart is
 semialgebraic. -/
 theorem isMultiprojectiveSemialgebraic_iff_forall_isSemialgebraic_image_piAffineChart [Finite ι]
@@ -735,10 +755,11 @@ section RealProductAffineCharts
 
 variable {ι : Type*} {n : ι → ℕ} [Finite ι]
 
-/-- **Local-to-global semialgebraicity on real multiprojective space.** If at every point
-`p ∈ closure S` of `M = (i : ι) → ℙ ℝ (Fin (n i + 1) → ℝ)` there is a standard product affine chart
-`I` containing `p` in which `S` is semialgebraic at `piAffineChart I p`, then `S` is globally
-multiprojective semialgebraic. -/
+/-- *Local-to-global semialgebraicity on real multiprojective space.* If at every point
+$`p \in \operatorname{closure}(S)` of
+$`M = \prod_{i : \iota} \mathbb{P}(\mathbb{R}, \operatorname{Fin}(n(i) + 1) \to \mathbb{R})` there
+is a standard product affine chart $`I` containing $`p` in which {lean}`S` is semialgebraic at
+$`\operatorname{piAffineChart}(I, p)`, then {lean}`S` is globally multiprojective semialgebraic. -/
 theorem isMultiprojectiveSemialgebraic_of_forall_exists_semialgebraicAt
     {S : Set ((i : ι) → ℙ ℝ (Fin (n i + 1) → ℝ))}
     (hS : ∀ p ∈ closure S, ∃ I : ∀ i, Fin (n i + 1), p ∈ piAffineOpen I ∧
@@ -775,9 +796,9 @@ theorem isMultiprojectiveSemialgebraic_of_forall_exists_semialgebraicAt
     refine ⟨q, hqS, ?_⟩
     rw [(piAffineChart (I p.val p.property)).left_inv (by simpa using hqI)]
 
-/-- Over `ℝ`, a subset of a finite multiprojective space is multiprojective semialgebraic if and
-only if every ambient point admits a standard product affine chart in which the set is locally
-semialgebraic at that point. -/
+/-- Over $`\mathbb{R}`, a subset of a finite multiprojective space is multiprojective semialgebraic
+if and only if every ambient point admits a standard product affine chart in which the set is
+locally semialgebraic at that point. -/
 theorem isMultiprojectiveSemialgebraic_iff_forall_exists_semialgebraicAt
     {S : Set ((i : ι) → ℙ ℝ (Fin (n i + 1) → ℝ))} :
     IsMultiprojectiveSemialgebraic S ↔
@@ -788,9 +809,9 @@ theorem isMultiprojectiveSemialgebraic_iff_forall_exists_semialgebraicAt
   obtain ⟨I, hpI⟩ := exists_mem_piAffineOpen p
   exact ⟨I, hpI, (hS.isSemialgebraic_image_piAffineChart I).semialgebraicAt _⟩
 
-/-- Over `ℝ`, a subset of a finite multiprojective space is multiprojective semialgebraic if and
-only if it is locally semialgebraic at every ambient point in every standard product affine chart
-containing that point. -/
+/-- Over $`\mathbb{R}`, a subset of a finite multiprojective space is multiprojective semialgebraic
+if and only if it is locally semialgebraic at every ambient point in every standard product affine
+chart containing that point. -/
 theorem isMultiprojectiveSemialgebraic_iff_forall_semialgebraicAt
     {S : Set ((i : ι) → ℙ ℝ (Fin (n i + 1) → ℝ))} :
     IsMultiprojectiveSemialgebraic S ↔

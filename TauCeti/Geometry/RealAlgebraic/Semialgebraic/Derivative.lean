@@ -10,6 +10,9 @@ public import TauCeti.Analysis.Analytic.IteratedDeriv
 public import TauCeti.Analysis.Complex.Euclidean.Space
 public import TauCeti.Geometry.RealAlgebraic.Semialgebraic.Topology
 import TauCeti.ModelTheory.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Directional derivatives of semialgebraic functions
@@ -25,14 +28,15 @@ This also supplies the semialgebraic graph needed to differentiate Nash germs.
 
 Applying the real directional-derivative theorem coordinatewise to the real and imaginary parts
 shows that complex directional derivatives of complex-differentiable functions with semialgebraic
-realified graph remain semialgebraic (`TauCeti.IsSemialgebraicOn.fderiv_complex_apply`), and by
-induction every iterated vertical derivative in the `Sum.inr` coordinate of a holomorphic function
-with semialgebraic realified graph remains semialgebraic
-(`TauCeti.IsSemialgebraicOn.iteratedDerivInr`, `TauCeti.IsSemialgebraicOn.iteratedDerivInr_scalar`).
+realified graph remain semialgebraic ({forward}`TauCeti.IsSemialgebraicOn.fderiv_complex_apply`),
+and by induction every iterated vertical derivative in the {name}`Sum.inr` coordinate of a
+holomorphic function with semialgebraic realified graph remains semialgebraic
+({forward}`TauCeti.IsSemialgebraicOn.iteratedDerivInr`,
+{forward}`TauCeti.IsSemialgebraicOn.iteratedDerivInr_scalar`).
 
 ## References
 
-* J. Bochnak, M. Coste, M.-F. Roy, *Real Algebraic Geometry*, Springer, 1998,
+* J. Bochnak, M. Coste, M.-F. Roy, _Real Algebraic Geometry_, Springer, 1998,
   Section 2.2 (semialgebraic functions).
 -/
 
@@ -46,7 +50,7 @@ variable {σ : Type*} {f : (σ → ℝ) → ℝ} {s : Set (σ → ℝ)}
 
 /-- Quantifier elimination for the epsilon-delta estimate: if the condition on the coordinates
 (x, candidate derivative, epsilon, delta, increment, lower value, upper value) is semialgebraic,
-so is the estimate on `(x, candidate derivative)`. -/
+so is the estimate on $`(x, \text{candidate derivative})`. -/
 private theorem isSemialgebraic_setOf_derivative_estimate_of_matrix (v : σ → ℝ)
     {R : Set ((((σ ⊕ Unit) ⊕ Unit) ⊕ Unit) ⊕ Fin 3 → ℝ)} (hR : IsSemialgebraic R)
     (hRdef : ∀ z, z ∈ R ↔
@@ -198,8 +202,8 @@ theorem IsSemialgebraicOn.fderiv_apply [Finite σ]
 section ComplexDerivatives
 
 /-- A complex-differentiable map between finite complex coordinate spaces with semialgebraic
-realified graph on an open set `V` has semialgebraic realified directional derivative in every
-fixed direction `v`. -/
+realified graph on an open set {lean}`V` has semialgebraic realified directional derivative in every
+fixed direction {lean}`v`. -/
 theorem IsSemialgebraicOn.fderiv_complex_apply {ι κ : Type*} [Fintype ι] [Fintype κ]
     {V : Set (ι → ℂ)} {G : (ι → ℂ) → (κ → ℂ)}
     (hGS : IsSemialgebraicOn (fun a ↦ complexToRealPi κ (G ((complexToRealPi ι).symm a)))
@@ -232,9 +236,9 @@ theorem IsSemialgebraicOn.fderiv_complex_apply {ι κ : Type*} [Fintype ι] [Fin
   rw [(hfd a ha).fderiv]
   simp [L, e, e']
 
-/-- Every iterated derivative in the `Sum.inr` coordinate of a holomorphic map
-`F : (σ ⊕ τ → ℂ) → (κ → ℂ)` with semialgebraic realified graph on an open set `V` again has
-semialgebraic realified graph on `V`. -/
+/-- Every iterated derivative in the {name}`Sum.inr` coordinate of a holomorphic map
+$`F : (\sigma \oplus \tau \to \mathbb{C}) \to (\kappa \to \mathbb{C})` with semialgebraic realified
+graph on an open set {lean}`V` again has semialgebraic realified graph on {lean}`V`. -/
 theorem IsSemialgebraicOn.iteratedDerivInr {σ τ κ : Type*} [Fintype σ] [Unique τ] [Fintype κ]
     {V : Set (σ ⊕ τ → ℂ)} {F : (σ ⊕ τ → ℂ) → (κ → ℂ)}
     (hFS : IsSemialgebraicOn (fun a ↦ complexToRealPi κ (F ((complexToRealPi (σ ⊕ τ)).symm a)))
@@ -252,9 +256,10 @@ theorem IsSemialgebraicOn.iteratedDerivInr {σ τ κ : Type*} [Fintype σ] [Uniq
       fun a ha ↦ ?_
     rw [(hGa _ ha).differentiableAt.iteratedDerivInr_succ_eq_fderiv]
 
-/-- Scalar form of `TauCeti.IsSemialgebraicOn.iteratedDerivInr`: every iterated derivative in the
-`Sum.inr` coordinate of a holomorphic scalar function `F : (σ ⊕ τ → ℂ) → ℂ` with semialgebraic
-realified graph on an open set `V` again has semialgebraic realified graph on `V`. -/
+/-- Scalar form of {name}`TauCeti.IsSemialgebraicOn.iteratedDerivInr`: every iterated derivative in
+the {name}`Sum.inr` coordinate of a holomorphic scalar function
+$`F : (\sigma \oplus \tau \to \mathbb{C}) \to \mathbb{C}` with semialgebraic realified graph on an
+open set {lean}`V` again has semialgebraic realified graph on {lean}`V`. -/
 theorem IsSemialgebraicOn.iteratedDerivInr_scalar {σ τ : Type*} [Fintype σ] [Unique τ]
     {V : Set (σ ⊕ τ → ℂ)} {F : (σ ⊕ τ → ℂ) → ℂ}
     (hFS : IsSemialgebraicOn

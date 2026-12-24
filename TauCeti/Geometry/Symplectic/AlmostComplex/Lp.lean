@@ -7,21 +7,25 @@ module
 
 public import TauCeti.Geometry.Symplectic.AlmostComplex
 public import Mathlib.MeasureTheory.Function.LpSpace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Pointwise almost complex structures on `Lp` spaces
+# Pointwise almost complex structures on {name}`MeasureTheory.Lp` spaces
 
-A continuous real-linear endomorphism `J` of a normed space `E` with `J (J v) = -v` acts
-pointwise on every `Lp E p μ`, and this action is again an almost complex structure. This is the
-complex structure of the `L²` targets of linearized Cauchy–Riemann and vortex operators, see
-McDuff–Salamon, *J-holomorphic Curves and Symplectic Topology*, §A.2.
+A continuous real-linear endomorphism $`J` of a normed space $`E` with $`J(J(v)) = -v` acts
+pointwise on every $`\operatorname{Lp}(E, p, \mu)`, and this action is again an almost complex
+structure. This is the complex structure of the $`L^2` targets of linearized Cauchy–Riemann and
+vortex operators, see McDuff–Salamon, _J-holomorphic Curves and Symplectic Topology_, §A.2.
 
 ## Main declarations
 
-* `TauCeti.AlmostComplexStructure.compLp`: the almost complex structure of `Lp E p μ` acting by
-  `J` pointwise.
-* `TauCeti.AlmostComplexStructure.compLp_apply`, `TauCeti.AlmostComplexStructure.coeFn_compLp`:
-  it is `ContinuousLinearMap.compLp J`, so its classes are almost everywhere `J` of the values.
+* {forward}`TauCeti.AlmostComplexStructure.compLp`: the almost complex structure of
+  $`\operatorname{Lp}(E, p, \mu)` acting by $`J` pointwise.
+* {forward}`TauCeti.AlmostComplexStructure.compLp_apply`,
+  {forward}`TauCeti.AlmostComplexStructure.coeFn_compLp`: it is {name}`ContinuousLinearMap.compLp`
+  applied to $`J`, so its classes are almost everywhere $`J` of the values.
 -/
 
 public noncomputable section
@@ -32,8 +36,8 @@ namespace TauCeti.AlmostComplexStructure
 
 variable {α E : Type*} [MeasurableSpace α] [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- A continuous real-linear `J` with `J (J v) = -v`, acting pointwise on `Lp E p μ`, as an almost
-complex structure. -/
+/-- A continuous real-linear {lean}`J` with $`J(J(v)) = -v`, acting pointwise on {lean}`Lp E p μ`,
+as an almost complex structure. -/
 def compLp (J : E →L[ℝ] E) (hJ : ∀ v, J (J v) = -v) (p : ENNReal)
     (μ : Measure α) : AlmostComplexStructure (Lp E p μ) where
   toLinearMap := J.compLpₗ p μ
@@ -42,13 +46,15 @@ def compLp (J : E →L[ℝ] E) (hJ : ∀ v, J (J v) = -v) (p : ENNReal)
       with z h₁ h₂ h₃
     simpa [h₁, h₂, hJ] using h₃.symm
 
-/-- The pointwise almost complex structure of `Lp E p μ` is `J` composed with the classes. -/
+/-- The pointwise almost complex structure of {lean}`Lp E p μ` is {lean}`J` composed with the
+classes. -/
 @[simp]
 theorem compLp_apply (J : E →L[ℝ] E) (hJ : ∀ v, J (J v) = -v) (p : ENNReal)
     (μ : Measure α) (g : Lp E p μ) : compLp J hJ p μ g = J.compLp g :=
   (rfl)
 
-/-- The pointwise almost complex structure of `Lp E p μ` acts by `J` almost everywhere. -/
+/-- The pointwise almost complex structure of {lean}`Lp E p μ` acts by {lean}`J` almost everywhere.
+-/
 theorem coeFn_compLp (J : E →L[ℝ] E) (hJ : ∀ v, J (J v) = -v) (p : ENNReal)
     (μ : Measure α) (g : Lp E p μ) : compLp J hJ p μ g =ᵐ[μ] fun z ↦ J (g z) := by
   rw [compLp_apply]

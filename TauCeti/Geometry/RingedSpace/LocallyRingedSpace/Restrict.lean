@@ -9,15 +9,24 @@ public import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
 public import TauCeti.Geometry.RingedSpace.PresheafedSpace.Restrict
 
 import TauCeti.Geometry.RingedSpace.OpenImmersion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inclusions between restrictions of a locally ringed space to nested opens
 
-For opens `V ≤ W` of a locally ringed space `X`, `AlgebraicGeometry.PresheafedSpace.restrictHomOfLE`
-lifts to an open immersion `restrictHomOfLE : X|_V ⟶ X|_W` of locally ringed spaces compatible with
-`ofRestrict` and functorial in inclusions, and `restrictRestrictIso` identifies an iterated
-restriction `(X|_U)|_V` with `X|_{U(V)}`. We also record residue-field compatibility with
-`PresheafedSpace.restrictTopSectionsIso` (`evaluation_eq_zero_iff_restrict_Γevaluation_eq_zero`).
+For opens $`V \le W` of a locally ringed space $`X`,
+{name}`AlgebraicGeometry.PresheafedSpace.restrictHomOfLE` lifts to an open immersion
+{forward}`AlgebraicGeometry.LocallyRingedSpace.restrictHomOfLE` : $`X|_V \longrightarrow X|_W` of
+locally ringed spaces compatible with
+{forward_lean (ns := AlgebraicGeometry.LocallyRingedSpace)}`ofRestrict` and functorial in
+inclusions, and
+{forward (full := AlgebraicGeometry.LocallyRingedSpace.restrictRestrictIso)}`restrictRestrictIso`
+identifies an iterated restriction $`(X|_U)|_V` with $`X|_{U(V)}`. We also record residue-field
+compatibility with
+{name (full := AlgebraicGeometry.PresheafedSpace.restrictTopSectionsIso)}`PresheafedSpace.restrictTopSectionsIso`
+({forward (full := AlgebraicGeometry.LocallyRingedSpace.evaluation_eq_zero_iff_restrict_Γevaluation_eq_zero)}`evaluation_eq_zero_iff_restrict_Γevaluation_eq_zero`).
 -/
 
 public section
@@ -36,13 +45,14 @@ private theorem restrictHomOfLE_eq_lift {V W : Opens X} (h : V ≤ W) :
   (cancel_mono _).mp <| (PresheafedSpace.restrictHomOfLE_ofRestrict _ h).trans
     (congrArg Hom.toHom (IsOpenImmersion.lift_fac _ _ (range_ofRestrict_subset X h))).symm
 
-/-- Stalk maps of `PresheafedSpace.restrictHomOfLE` are local ring homomorphisms. -/
+/-- Stalk maps of {name}`PresheafedSpace.restrictHomOfLE` are local ring homomorphisms. -/
 theorem isLocalHom_stalkMap_restrictHomOfLE {V W : Opens X} (h : V ≤ W)
     (x : X.restrict V.isOpenEmbedding) :
     IsLocalHom ((X.toPresheafedSpace.restrictHomOfLE h).stalkMap x).hom :=
   restrictHomOfLE_eq_lift X h ▸ (IsOpenImmersion.lift _ _ _).prop x
 
-/-- For opens `V ≤ W` of `X`, the open immersion `X|_V ⟶ X|_W` of locally ringed spaces. -/
+/-- For opens $`V \le W` of {lean}`X`, the open immersion $`X|_V \longrightarrow X|_W` of locally
+ringed spaces. -/
 def restrictHomOfLE {V W : Opens X} (h : V ≤ W) :
     X.restrict V.isOpenEmbedding ⟶ X.restrict W.isOpenEmbedding :=
   ⟨X.toPresheafedSpace.restrictHomOfLE h, isLocalHom_stalkMap_restrictHomOfLE X h⟩
@@ -52,12 +62,13 @@ def restrictHomOfLE {V W : Opens X} (h : V ≤ W) :
 theorem restrictHomOfLE_base {V W : Opens X} (h : V ≤ W) :
     (X.restrictHomOfLE h).base = (Opens.toTopCat X.toTopCat).map (homOfLE h) := (rfl)
 
-/-- The inclusion `X|_V ⟶ X|_W` followed by `X|_W ⟶ X` is `X|_V ⟶ X`. -/
+/-- The inclusion $`X|_V \longrightarrow X|_W` followed by $`X|_W \longrightarrow X` is
+$`X|_V \longrightarrow X`. -/
 @[reassoc (attr := simp)] theorem restrictHomOfLE_ofRestrict {V W : Opens X} (h : V ≤ W) :
     X.restrictHomOfLE h ≫ X.ofRestrict W.isOpenEmbedding = X.ofRestrict V.isOpenEmbedding :=
   Hom.ext' (X.toPresheafedSpace.restrictHomOfLE_ofRestrict h)
 
-/-- Each inclusion `X|_V ⟶ X|_W` is an open immersion of locally ringed spaces. -/
+/-- Each inclusion $`X|_V \longrightarrow X|_W` is an open immersion of locally ringed spaces. -/
 instance isOpenImmersion_restrictHomOfLE {V W : Opens X} (h : V ≤ W) :
     IsOpenImmersion (X.restrictHomOfLE h) :=
   (Hom.ext' (restrictHomOfLE_eq_lift X h) : X.restrictHomOfLE h = IsOpenImmersion.lift
@@ -80,8 +91,8 @@ private theorem range_comp_ofRestrict (U : Opens X)
   rw [comp_base, TopCat.coe_comp, Set.range_comp]
   exact (congrArg (Subtype.val '' ·) Subtype.range_coe).trans Subtype.range_coe.symm
 
-/-- Iterated restriction `(X|_U)|_V` is canonically isomorphic to the restriction `X|_{U(V)}`
-to the image open of `V` in `X`. -/
+/-- Iterated restriction $`(X|_U)|_V` is canonically isomorphic to the restriction $`X|_{U(V)}`
+to the image open of {lean}`V` in {lean}`X`. -/
 noncomputable def restrictRestrictIso (U : Opens X)
     (V : Opens (X.restrict U.isOpenEmbedding)) :
     (X.restrict U.isOpenEmbedding).restrict V.isOpenEmbedding ≅
@@ -93,8 +104,8 @@ noncomputable def restrictRestrictIso (U : Opens X)
       (X.ofRestrict (U.isOpenEmbedding.functor.obj V).isOpenEmbedding).toHom
       (range_comp_ofRestrict X U V)
 
-/-- Composing `restrictRestrictIso.hom` with `ofRestrict (U(V))` gives the composite inclusion
-`(X|_U)|_V ⟶ X|_U ⟶ X`. -/
+/-- Composing {lean}`(X.restrictRestrictIso U V).hom` with $`\operatorname{ofRestrict}(U(V))` gives
+the composite inclusion $`(X|_U)|_V \longrightarrow X|_U \longrightarrow X`. -/
 @[reassoc (attr := simp)]
 theorem restrictRestrictIso_hom_ofRestrict (U : Opens X)
     (V : Opens (X.restrict U.isOpenEmbedding)) :
@@ -104,7 +115,8 @@ theorem restrictRestrictIso_hom_ofRestrict (U : Opens X)
         X.ofRestrict U.isOpenEmbedding :=
   Hom.ext' <| PresheafedSpace.IsOpenImmersion.lift_fac _ _ (range_comp_ofRestrict X U V).le
 
-/-- Composing `restrictRestrictIso.hom` with `restrictHomOfLE` gives `(X|_U).ofRestrict V`. -/
+/-- Composing {lean}`(X.restrictRestrictIso U V).hom` with {name}`restrictHomOfLE` gives
+{name}`ofRestrict` of $`X|_U` along $`V`. -/
 @[reassoc (attr := simp)]
 theorem restrictRestrictIso_hom_restrictHomOfLE (U : Opens X)
     (V : Opens (X.restrict U.isOpenEmbedding))
@@ -114,7 +126,8 @@ theorem restrictRestrictIso_hom_restrictHomOfLE (U : Opens X)
   rw [← cancel_mono (X.ofRestrict U.isOpenEmbedding), Category.assoc, restrictHomOfLE_ofRestrict,
     restrictRestrictIso_hom_ofRestrict]
 
-/-- Composing `restrictRestrictIso.inv` with `(X|_U).ofRestrict V` gives `restrictHomOfLE`. -/
+/-- Composing {lean}`(X.restrictRestrictIso U V).inv` with {name}`ofRestrict` of $`X|_U` along $`V`
+gives {name}`restrictHomOfLE`. -/
 @[reassoc (attr := simp)]
 theorem restrictRestrictIso_inv_ofRestrict (U : Opens X)
     (V : Opens (X.restrict U.isOpenEmbedding))
@@ -125,8 +138,9 @@ theorem restrictRestrictIso_inv_ofRestrict (U : Opens X)
   rw [← cancel_mono (X.ofRestrict U.isOpenEmbedding), Category.assoc,
     ← restrictRestrictIso_hom_ofRestrict, Iso.inv_hom_id_assoc, restrictHomOfLE_ofRestrict]
 
-/-- `s ∈ Γ(X, U)` vanishes in the residue field at `x ∈ U` iff its image under
-`PresheafedSpace.restrictTopSectionsIso` vanishes in the residue field of `X|_U` at `x`. -/
+/-- $`s \in \Gamma(X, U)` vanishes in the residue field at $`x \in U` iff its image under
+{name}`PresheafedSpace.restrictTopSectionsIso` vanishes in the residue field of $`X|_U` at
+{lean}`x`. -/
 theorem evaluation_eq_zero_iff_restrict_Γevaluation_eq_zero (U : Opens X) (x : U)
     (s : X.presheaf.obj (op U)) : X.evaluation x s = 0 ↔
       (X.restrict U.isOpenEmbedding).Γevaluation x

@@ -12,72 +12,78 @@ public import TauCeti.Analysis.Convex.Combination
 public import TauCeti.Geometry.Polygon.Simple
 public import TauCeti.LinearAlgebra.AffineSpace.Basic
 public import TauCeti.LinearAlgebra.AffineSpace.Triangle.Chart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Δ-moves and combinatorial equivalence of polygons
 
-A *Δ-move* (Burde–Zieschang, Definition 1.6; Lickorish, Chapter 1) changes a closed polygon `k`
-across a triangle `D` one of whose sides is an edge `u` of `k`: if `D ∩ k = u`, then `u` is
-replaced by the other two sides of `D`. The inverse operation `Δ⁻¹` removes a vertex in the same
-way. Two polygonal knots are *combinatorially equivalent* (Burde–Zieschang, Definition 1.7) when
-a finite sequence of Δ- and Δ⁻¹-moves transforms one into the other; for knots in `ℝ³` or `S³`
-this is the same as being ambient isotopic (Burde–Zieschang, Proposition 1.10). That
-combinatorially equivalent polygons are ambient isotopic is
-`TauCeti.SimplePolygon.CombinatoriallyEquivalent.exists_ambientIsotopy_image_boundary`, in
-`TauCeti.Geometry.Polygon.AmbientIsotopy`; the converse is not formalized.
+A _Δ-move_ (Burde–Zieschang, Definition 1.6; Lickorish, Chapter 1) changes a closed polygon $`k`
+across a triangle $`D` one of whose sides is an edge $`u` of $`k`: if $`D \cap k = u`, then $`u` is
+replaced by the other two sides of $`D`. The inverse operation $`\Delta^{-1}` removes a vertex in
+the same way. Two polygonal knots are _combinatorially equivalent_ (Burde–Zieschang, Definition 1.7)
+when a finite sequence of Δ- and Δ⁻¹-moves transforms one into the other; for knots in
+$`\mathbb{R}^3` or $`S^3` this is the same as being ambient isotopic (Burde–Zieschang, Proposition
+1.10). That combinatorially equivalent polygons are ambient isotopic is
+{name (scope := "TauCeti.Geometry.Polygon.AmbientIsotopy")}`TauCeti.SimplePolygon.CombinatoriallyEquivalent.exists_ambientIsotopy_image_boundary`,
+in {module -checked}`TauCeti.Geometry.Polygon.AmbientIsotopy`; the converse is not formalized.
 
-Polygons are Mathlib's `Polygon P n`, cyclic lists of vertices. The Δ-move across edge `i` with new
-vertex `c` is `Polygon.insertVertex`, which puts `c` between vertex `i` and the next one; it
-replaces edge `i` by the two segments through `c` (`Polygon.boundary_insertVertex`). Its condition,
-`Polygon.IsDeltaMove`, asks that the edge's endpoints and `c` be affinely independent, so that they
-span a genuine triangle `D`, and that every other edge meet `D` only at the endpoints of edge `i`.
-This form is symmetric between the two polygons. For a simple polygon it is exactly
-the textbook condition `D ∩ k = u` (`Polygon.isDeltaMove_iff_of_isSimple`), and for a simple
-polygon after the move it is exactly the condition `D ∩ k' = v ∪ w` of the inverse move
-(`Polygon.isDeltaMove_iff_of_isSimple_insertVertex`). A Δ-move keeps a polygon simple, and so does
-its inverse (`Polygon.IsDeltaMove.isSimple_insertVertex_iff`).
+Polygons are Mathlib's {forward_lean}`Polygon P n`, cyclic lists of vertices. The Δ-move across edge
+$`i` with new vertex $`c` is {name}`Polygon.insertVertex`, which puts $`c` between vertex $`i` and
+the next one; it replaces edge $`i` by the two segments through $`c`
+({name}`Polygon.boundary_insertVertex`). Its condition, {forward}`Polygon.IsDeltaMove`, asks that
+the edge's endpoints and $`c` be affinely independent, so that they span a genuine triangle $`D`,
+and that every other edge meet $`D` only at the endpoints of edge $`i`. This form is symmetric
+between the two polygons. For a simple polygon it is exactly the textbook condition $`D \cap k = u`
+({forward}`Polygon.isDeltaMove_iff_of_isSimple`), and for a simple polygon after the move it is
+exactly the condition $`D \cap k' = v \cup w` of the inverse move
+({forward}`Polygon.isDeltaMove_iff_of_isSimple_insertVertex`). A Δ-move keeps a polygon simple, and
+so does its inverse ({forward}`Polygon.IsDeltaMove.isSimple_insertVertex_iff`).
 
-Δ-moves across a degenerate triangle `D` are also admitted. For a Δ-move between simple polygons
-such a triangle is the edge `u` itself, and the move subdivides `u` at a point `c` of it; this is
-the elementary move `TauCeti.SimplePolygon.IsElementaryMove.subdivide`.
+Δ-moves across a degenerate triangle $`D` are also admitted. For a Δ-move between simple polygons
+such a triangle is the edge $`u` itself, and the move subdivides $`u` at a point $`c` of it; this is
+the elementary move {forward}`TauCeti.SimplePolygon.IsElementaryMove.subdivide`.
 
-The vertex labels of `Polygon P n` carry a base point that the polygonal knot does not have.
-Relabelling the vertices cyclically, `Polygon.rotate`, gives the same oriented polygon, and it is
-the last kind of elementary move on `TauCeti.SimplePolygon`. The equivalence relation generated
-by the three, `TauCeti.SimplePolygon.CombinatoriallyEquivalent`, is combinatorial equivalence of
-oriented polygonal knots when the ambient space is `ℝ³`. For example, a triangle becomes the
-parallelogram it spans by a Δ-move (`Affine.Triangle.isDeltaMove_parallelogram`).
+The vertex labels of {forward_lean}`Polygon P n` carry a base point that the polygonal knot does not
+have. Relabelling the vertices cyclically, {name}`Polygon.rotate`, gives the same oriented polygon,
+and it is the last kind of elementary move on {name}`TauCeti.SimplePolygon`. The equivalence
+relation generated by the three, {forward}`TauCeti.SimplePolygon.CombinatoriallyEquivalent`, is
+combinatorial equivalence of oriented polygonal knots when the ambient space is $`\mathbb{R}^3`. For
+example, a triangle becomes the parallelogram it spans by a Δ-move
+({forward}`Affine.Triangle.isDeltaMove_parallelogram`).
 
 The condition can be checked in coordinates on the plane of the triangle: through an injective
-affine map `R × R →ᵃ[R] P` (`Polygon.isDeltaMove_of_chart`), and in particular through the chart
-`TauCeti.triangleChart`, which sends the standard triangle onto the triangle of the move
-(`Polygon.IsDeltaMove.closedInterior_eq_image`).
+affine map $`R \times R \to^{a}_{R} P` ({forward}`Polygon.isDeltaMove_of_chart`), and in
+particular through the chart {name}`TauCeti.triangleChart`, which sends the standard triangle onto
+the triangle of the move ({forward}`Polygon.IsDeltaMove.closedInterior_eq_image`).
 
 ## Main definitions
 
-* `Polygon.IsDeltaMove`: the condition for inserting a vertex to be a Δ-move.
-* `TauCeti.SimplePolygon.deltaMove`: the simple polygon obtained by a Δ-move.
-* `TauCeti.SimplePolygon.IsElementaryMove`: a cyclic relabelling, a Δ-move, or a subdivision of an
-  edge of a simple polygon.
-* `TauCeti.SimplePolygon.CombinatoriallyEquivalent`: the equivalence relation they generate.
+* {forward}`Polygon.IsDeltaMove`: the condition for inserting a vertex to be a Δ-move.
+* {forward}`TauCeti.SimplePolygon.deltaMove`: the simple polygon obtained by a Δ-move.
+* {forward}`TauCeti.SimplePolygon.IsElementaryMove`: a cyclic relabelling, a Δ-move, or a
+  subdivision of an edge of a simple polygon.
+* {forward}`TauCeti.SimplePolygon.CombinatoriallyEquivalent`: the equivalence relation they
+  generate.
 
 ## Main results
 
-* `Polygon.IsDeltaMove.closedInterior_inter_boundary` and
-  `Polygon.IsDeltaMove.closedInterior_inter_boundary_insertVertex`: the triangle meets the polygon
-  before the move in `u`, and after the move in `v ∪ w`.
-* `Polygon.isDeltaMove_iff_of_isSimple` and `Polygon.isDeltaMove_iff_of_isSimple_insertVertex`:
-  the converses, for simple polygons.
-* `Polygon.IsDeltaMove.isSimple_insertVertex_iff`: a Δ-move keeps a polygon simple, and so does
-  its inverse.
-* `Affine.Triangle.isDeltaMove_parallelogram`: a triangle `abd` becomes the parallelogram `abcd` by
-  a Δ-move across its edge `bd`.
+* {forward}`Polygon.IsDeltaMove.closedInterior_inter_boundary` and
+  {forward}`Polygon.IsDeltaMove.closedInterior_inter_boundary_insertVertex`: the triangle meets the
+  polygon before the move in $`u`, and after the move in $`v \cup w`.
+* {forward}`Polygon.isDeltaMove_iff_of_isSimple` and
+  {forward}`Polygon.isDeltaMove_iff_of_isSimple_insertVertex`: the converses, for simple polygons.
+* {forward}`Polygon.IsDeltaMove.isSimple_insertVertex_iff`: a Δ-move keeps a polygon simple, and so
+  does its inverse.
+* {forward}`Affine.Triangle.isDeltaMove_parallelogram`: a triangle $`abd` becomes the parallelogram
+  $`abcd` by a Δ-move across its edge $`bd`.
 
 ## References
 
-* G. Burde, H. Zieschang, *Knots*, 2nd ed., De Gruyter Studies in Mathematics 5 (2003),
+* G. Burde, H. Zieschang, _Knots_, 2nd ed., De Gruyter Studies in Mathematics 5 (2003),
   Chapter 1 §B, Definitions 1.6 and 1.7 and Proposition 1.10.
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Springer GTM 175 (1997), Chapter 1.
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Springer GTM 175 (1997), Chapter 1.
 -/
 
 public section
@@ -96,19 +102,20 @@ variable [Ring R] [PartialOrder R] [AddCommGroup V] [Module R V] [AddTorsor V P]
   (poly : Polygon P n) (i : Fin n) (c : P)
 
 variable (R) in
-/-- Inserting the vertex `c` after vertex `i` is a **Δ-move**: the endpoints `a`, `b` of edge `i`
-and `c` are affinely independent, so they span a triangle `D` (`Polygon.IsDeltaMove.triangle`), and
-every other edge meets `D` only at `a` or `b`. Then edge `i` is replaced by the other two sides of
-`D`.
+/-- Inserting the vertex {lean}`c` after vertex {lean}`i` is a *Δ-move*: the endpoints $`a`, $`b` of
+edge {lean}`i` and {lean}`c` are affinely independent, so they span a triangle $`D`
+({forward}`Polygon.IsDeltaMove.triangle`), and every other edge meets $`D` only at $`a` or $`b`.
+Then edge {lean}`i` is replaced by the other two sides of $`D`.
 
 This condition is symmetric between the polygon before and after the move. For a simple polygon
-it is the textbook condition that `D` meets the polygon exactly in edge `i`
-(`Polygon.isDeltaMove_iff_of_isSimple`), and for a simple polygon after the move it is the
-condition of the inverse move (`Polygon.isDeltaMove_iff_of_isSimple_insertVertex`). -/
+it is the textbook condition that $`D` meets the polygon exactly in edge {lean}`i`
+({forward}`Polygon.isDeltaMove_iff_of_isSimple`), and for a simple polygon after the move it is the
+condition of the inverse move ({forward}`Polygon.isDeltaMove_iff_of_isSimple_insertVertex`). -/
 structure IsDeltaMove : Prop where
-  /-- The endpoints of edge `i` and the new vertex are affinely independent. -/
+  /-- The endpoints of edge {lean}`i` and the new vertex are affinely independent. -/
   affineIndependent : AffineIndependent R ![poly i, poly (finRotate n i), c]
-  /-- Every edge other than edge `i` meets the triangle only at the endpoints of edge `i`. -/
+  /-- Every edge other than edge {lean}`i` meets the triangle only at the endpoints of edge
+  {lean}`i`. -/
   edgeSet_inter_subset : ∀ ⦃k : Fin n⦄, k ≠ i →
     poly.edgeSet R k ∩ (⟨_, affineIndependent⟩ : Affine.Triangle R P).closedInterior ⊆
       {poly i, poly (finRotate n i)}
@@ -124,8 +131,8 @@ theorem IsDeltaMove.triangle_points (h : poly.IsDeltaMove R i c) :
     h.triangle.points = ![poly i, poly (finRotate n i), c] :=
   (rfl)
 
-/-- Every edge other than edge `i` meets the triangle of a Δ-move only at the endpoints of edge
-`i`. -/
+/-- Every edge other than edge {lean}`i` meets the triangle of a Δ-move only at the endpoints of
+edge {lean}`i`. -/
 theorem IsDeltaMove.edgeSet_inter_closedInterior_subset (h : poly.IsDeltaMove R i c) {k : Fin n}
     (hk : k ≠ i) :
     poly.edgeSet R k ∩ h.triangle.closedInterior ⊆ {poly i, poly (finRotate n i)} :=
@@ -159,8 +166,9 @@ section IsSimple
 variable [Ring R] [PartialOrder R] [AddCommGroup V] [Module R V] [AddTorsor V P]
   {poly : Polygon P n} {i : Fin n} (c : P)
 
-/-- In a simple polygon with a vertex `c` inserted after vertex `i`, a point of an old edge `k`
-lying on the first new edge is vertex `i`, and edge `k` is the edge before vertex `i`. -/
+/-- In a simple polygon with a vertex {lean}`c` inserted after vertex {lean}`i`, a point of an old
+edge {lean}`k` lying on the first new edge is vertex {lean}`i`, and edge {lean}`k` is the edge
+before vertex {lean}`i`. -/
 private theorem eq_and_finRotate_eq_of_isSimple_insertVertex
     (hq : (poly.insertVertex i c).IsSimple R) {k : Fin n} (hk : k ≠ i) {x : P}
     (hxk : x ∈ poly.edgeSet R k) (hx : x ∈ affineSegment R (poly i) c) :
@@ -177,8 +185,9 @@ private theorem eq_and_finRotate_eq_of_isSimple_insertVertex
   · rw [finRotate_apply, Fin.coeSucc_eq_succ] at h₁
     exact absurd h₁ (Fin.succAbove_ne _ _)
 
-/-- In a simple polygon with a vertex `c` inserted after vertex `i`, a point of an old edge `k`
-lying on the second new edge is the vertex after `i`, and edge `k` is the edge after it. -/
+/-- In a simple polygon with a vertex {lean}`c` inserted after vertex {lean}`i`, a point of an old
+edge {lean}`k` lying on the second new edge is the vertex after {lean}`i`, and edge {lean}`k` is the
+edge after it. -/
 private theorem eq_and_eq_finRotate_of_isSimple_insertVertex
     (hq : (poly.insertVertex i c).IsSimple R) {k : Fin n} (hk : k ≠ i) {x : P}
     (hxk : x ∈ poly.edgeSet R k) (hx : x ∈ affineSegment R c (poly (finRotate n i))) :
@@ -283,7 +292,7 @@ theorem affineSegment_right_subset_closedInterior :
   (h.triangle.closedInterior_face_eq_affineSegment (i := 2) (j := 1)
     (by decide)).symm.subset.trans (h.triangle.closedInterior_face_subset_closedInterior _)
 
-/-- Before a Δ-move, the triangle meets the polygon exactly in the edge it replaces: `D ∩ k = u`
+/-- Before a Δ-move, the triangle meets the polygon exactly in the edge it replaces: $`D \cap k = u`
 in Burde–Zieschang, Definition 1.6. -/
 theorem closedInterior_inter_boundary :
     h.triangle.closedInterior ∩ poly.boundary R = poly.edgeSet R i := by
@@ -295,8 +304,8 @@ theorem closedInterior_inter_boundary :
   · rcases h.edgeSet_inter_closedInterior_subset hki ⟨hk, hxT⟩ with rfl | rfl
     exacts [left_mem_affineSegment _ _ _, right_mem_affineSegment _ _ _]
 
-/-- After a Δ-move, the triangle meets the polygon exactly in the two new edges: `D ∩ k' = v ∪ w`,
-the condition for the inverse move. -/
+/-- After a Δ-move, the triangle meets the polygon exactly in the two new edges:
+$`D \cap k' = v \cup w`, the condition for the inverse move. -/
 theorem closedInterior_inter_boundary_insertVertex :
     h.triangle.closedInterior ∩ (poly.insertVertex i c).boundary R =
       affineSegment R (poly i) c ∪ affineSegment R c (poly (finRotate n i)) := by
@@ -315,9 +324,9 @@ end IsDeltaMove
 
 variable [IsOrderedRing R]
 
-/-- **The textbook form of a Δ-move.** For a simple polygon, inserting `c` after vertex `i` is a
-Δ-move exactly when the edge's endpoints and `c` span a triangle meeting the polygon exactly in
-edge `i` (Burde–Zieschang, Definition 1.6). -/
+/-- *The textbook form of a Δ-move.* For a simple polygon, inserting {lean}`c` after vertex
+{lean}`i` is a Δ-move exactly when the edge's endpoints and {lean}`c` span a triangle meeting the
+polygon exactly in edge {lean}`i` (Burde–Zieschang, Definition 1.6). -/
 theorem isDeltaMove_iff_of_isSimple (hp : poly.IsSimple R) :
     poly.IsDeltaMove R i c ↔ ∃ h : AffineIndependent R ![poly i, poly (finRotate n i), c],
       (⟨_, h⟩ : Affine.Triangle R P).closedInterior ∩ poly.boundary R = poly.edgeSet R i := by
@@ -327,10 +336,10 @@ theorem isDeltaMove_iff_of_isSimple (hp : poly.IsSimple R) :
   rcases hp.eq_vertex_of_mem_edgeSet hk hxk hxi with ⟨-, rfl⟩ | ⟨rfl, rfl⟩
   exacts [.inl rfl, .inr rfl]
 
-/-- **The textbook form of an inverse Δ-move.** For a polygon that is simple after `c` is inserted
-after vertex `i`, the insertion is a Δ-move exactly when the endpoints of edge `i` and `c` span a
-triangle meeting the new polygon exactly in the two new edges, which is the condition for removing
-`c` again by a `Δ⁻¹`-move. -/
+/-- *The textbook form of an inverse Δ-move.* For a polygon that is simple after {lean}`c` is
+inserted after vertex {lean}`i`, the insertion is a Δ-move exactly when the endpoints of edge
+{lean}`i` and {lean}`c` span a triangle meeting the new polygon exactly in the two new edges, which
+is the condition for removing {lean}`c` again by a $`\Delta^{-1}`-move. -/
 theorem isDeltaMove_iff_of_isSimple_insertVertex (hq : (poly.insertVertex i c).IsSimple R) :
     poly.IsDeltaMove R i c ↔ ∃ h : AffineIndependent R ![poly i, poly (finRotate n i), c],
       (⟨_, h⟩ : Affine.Triangle R P).closedInterior ∩ (poly.insertVertex i c).boundary R =
@@ -354,7 +363,7 @@ namespace IsDeltaMove
 variable (h : poly.IsDeltaMove R i c)
 include h
 
-/-- **The inverse of a Δ-move keeps a polygon simple.** If the polygon is simple after a Δ-move, it
+/-- *The inverse of a Δ-move keeps a polygon simple.* If the polygon is simple after a Δ-move, it
 was simple before. -/
 theorem isSimple_of_isSimple_insertVertex (hq : (poly.insertVertex i c).IsSimple R) :
     poly.IsSimple R := by
@@ -392,7 +401,7 @@ theorem isSimple_of_isSimple_insertVertex (hq : (poly.insertVertex i c).IsSimple
   · rw [Fin.finRotate_succ_succAbove_of_ne h₂] at e
     exact .inr ⟨Fin.succAbove_right_injective e, insertVertex_apply_succAbove _ _ _ _⟩
 
-/-- **A Δ-move keeps a polygon simple.** -/
+/-- *A Δ-move keeps a polygon simple.* -/
 theorem isSimple_insertVertex (hp : poly.IsSimple R) :
     (poly.insertVertex i c).IsSimple R := by
   have := AddTorsor.nontrivial_of_ne R V (hp.hasNondegenerateEdges i)
@@ -401,7 +410,7 @@ theorem isSimple_insertVertex (hp : poly.IsSimple R) :
       ⟨hx.1, hx.2.elim (fun hx ↦ h.affineSegment_left_subset_closedInterior hx)
         (fun hx ↦ h.affineSegment_right_subset_closedInterior hx)⟩)
 
-/-- **A Δ-move keeps a polygon simple, and so does its inverse.** -/
+/-- *A Δ-move keeps a polygon simple, and so does its inverse.* -/
 theorem isSimple_insertVertex_iff :
     (poly.insertVertex i c).IsSimple R ↔ poly.IsSimple R :=
   ⟨h.isSimple_of_isSimple_insertVertex, h.isSimple_insertVertex⟩
@@ -450,8 +459,9 @@ variable [Field R] [LinearOrder R] [IsStrictOrderedRing R] [AddCommGroup V] [Mod
   [AddTorsor V P]
 
 /-- A Δ-move read in a chart of the plane: the vertices of the edge and the new vertex are the
-images under an injective affine map `φ` of affinely independent points `x`, `y`, `z`, and every
-other edge meets the image of their convex hull only at the images of `x` and `y`. -/
+images under an injective affine map {lean}`φ` of affinely independent points {lean}`x`, {lean}`y`,
+{lean}`z`, and every other edge meets the image of their convex hull only at the images of {lean}`x`
+and {lean}`y`. -/
 theorem isDeltaMove_of_chart {m : ℕ} {q : Polygon P m} {j : Fin m} {w : P}
     {φ : R × R →ᵃ[R] P} (hφ : Injective φ) {x y z : R × R}
     (hx : q j = φ x) (hy : q (finRotate m j) = φ y) (hz : w = φ z)
@@ -471,7 +481,7 @@ theorem isDeltaMove_of_chart {m : ℕ} {q : Polygon P m} {j : Fin m} {w : P}
 variable {poly : Polygon P n} {i : Fin n} {c : P}
 
 /-- The triangle of a Δ-move is the image of the standard triangle under the chart
-`TauCeti.triangleChart` of its plane. -/
+{name}`TauCeti.triangleChart` of its plane. -/
 theorem IsDeltaMove.closedInterior_eq_image (h : poly.IsDeltaMove R i c) :
     h.triangle.closedInterior = TauCeti.triangleChart R (poly i) (poly (finRotate n i)) c ''
       convexHull R {((0 : R), (0 : R)), (1, 0), (0, 1)} :=
@@ -487,7 +497,8 @@ namespace Affine.Triangle
 
 variable {R V P : Type*} [Ring R] [AddCommGroup V] [Module R V] [AddTorsor V P]
 
-/-- Inserting a vertex `c` after vertex `1` of a triangle `abd` gives the quadrilateral `abcd`. -/
+/-- Inserting a vertex {lean}`c` after vertex $`1` of a triangle $`abd` gives the quadrilateral
+$`abcd`. -/
 theorem toPolygon_insertVertex_one (t : Affine.Triangle R P) (c : P) :
     t.toPolygon.insertVertex 1 c = ⟨![t.points 0, t.points 1, c, t.points 2]⟩ :=
   congrArg Polygon.mk <| (Polygon.insertVertex_vertices _ _ _).trans <| funext fun j => by
@@ -496,8 +507,9 @@ theorem toPolygon_insertVertex_one (t : Affine.Triangle R P) (c : P) :
 variable [PartialOrder R] [IsOrderedAddMonoid R]
 
 omit [IsOrderedAddMonoid R] in
-/-- A point of the triangle `bdc`, where `c = b + (d - a)`, is `a + (w₀ + w₂) • u + (w₁ + w₂) • v`
-for the sides `u = b - a` and `v = d - a` and barycentric weights `w` of the triangle. -/
+/-- A point of the triangle $`bdc`, where $`c = b + (d - a)`, is
+$`a + (w_0 + w_2) \cdot u + (w_1 + w_2) \cdot v` for the sides $`u = b - a` and $`v = d - a` and
+barycentric weights $`w` of the triangle. -/
 private lemma exists_weights_of_mem_closedInterior_parallelogram {a b d x : P}
     (hind : AffineIndependent R ![b, d, (d -ᵥ a) +ᵥ b])
     (hx : x ∈ (⟨_, hind⟩ : Affine.Triangle R P).closedInterior) :
@@ -512,10 +524,10 @@ private lemma exists_weights_of_mem_closedInterior_parallelogram {a b d x : P}
   rw [vadd_vsub_assoc, add_comm (d -ᵥ a), smul_add, add_smul, add_smul]
   abel
 
-/-- **A triangle becomes a parallelogram by a Δ-move.** For a triangle with vertices `a`, `b`, `d`,
-inserting the fourth vertex `c = b + (d - a)` of the parallelogram after `b` is a Δ-move across the
-edge `bd`, turning the triangle `abd` into the parallelogram `abcd`
-(`Affine.Triangle.toPolygon_insertVertex_one`). -/
+/-- *A triangle becomes a parallelogram by a Δ-move.* For a triangle with vertices $`a`, $`b`, $`d`,
+inserting the fourth vertex $`c = b + (d - a)` of the parallelogram after $`b` is a Δ-move across
+the edge $`bd`, turning the triangle $`abd` into the parallelogram $`abcd`
+({name}`Affine.Triangle.toPolygon_insertVertex_one`). -/
 theorem isDeltaMove_parallelogram (t : Affine.Triangle R P) :
     t.toPolygon.IsDeltaMove R 1 ((t.points 2 -ᵥ t.points 0) +ᵥ t.points 1) := by
   set a := t.points 0 with ha
@@ -581,7 +593,8 @@ namespace SimplePolygon
 variable {R V P : Type*} [Ring R] [PartialOrder R] [IsOrderedRing R]
   [AddCommGroup V] [Module R V] [AddTorsor V P]
 
-/-- The simple polygon obtained from `p` by the Δ-move inserting `c` after vertex `i`. -/
+/-- The simple polygon obtained from {lean}`p` by the Δ-move inserting {lean}`c` after vertex
+{lean}`i`. -/
 @[expose] def deltaMove (p : SimplePolygon R P) (i : Fin p.numVertices) (c : P)
     (h : p.toPolygon.IsDeltaMove R i c) : SimplePolygon R P where
   numVertices := p.numVertices + 1
@@ -599,15 +612,15 @@ theorem deltaMove_toPolygon (p : SimplePolygon R P) (i : Fin p.numVertices) (c :
     (p.deltaMove i c h).toPolygon = p.toPolygon.insertVertex i c :=
   rfl
 
-/-- The **elementary moves** on simple polygons: a cyclic relabelling of the vertices, which keeps
+/-- The *elementary moves* on simple polygons: a cyclic relabelling of the vertices, which keeps
 the oriented polygon, a Δ-move, and a degenerate Δ-move, which subdivides an edge. The inverse
 moves are not listed separately; the equivalence relation
-`TauCeti.SimplePolygon.CombinatoriallyEquivalent` they generate is symmetric.
+{forward}`TauCeti.SimplePolygon.CombinatoriallyEquivalent` they generate is symmetric.
 
-A degenerate Δ-move is one whose triangle `D` collapses to a segment. If the result is to be a
-simple polygon again, the new vertex `c` lies on the edge `u` it replaces, so `D = u` and
-`D ∩ k = u` holds automatically; the move subdivides `u` at `c`, and its inverse removes a vertex
-at which the polygon does not turn. -/
+A degenerate Δ-move is one whose triangle $`D` collapses to a segment. If the result is to be a
+simple polygon again, the new vertex $`c` lies on the edge $`u` it replaces, so $`D = u` and
+$`D \cap k = u` holds automatically; the move subdivides $`u` at $`c`, and its inverse removes a
+vertex at which the polygon does not turn. -/
 inductive IsElementaryMove : SimplePolygon R P → SimplePolygon R P → Prop
   /-- Relabel the vertices cyclically. -/
   | rotate (p : SimplePolygon R P) : IsElementaryMove p p.rotate
@@ -619,13 +632,13 @@ inductive IsElementaryMove : SimplePolygon R P → SimplePolygon R P → Prop
       (hc : c ∈ p.toPolygon.edgeSet R i) (hq : (p.toPolygon.insertVertex i c).IsSimple R) :
       IsElementaryMove p (p.insertVertex i c hq)
 
-/-- **Combinatorial equivalence** of simple polygons (Burde–Zieschang, Definition 1.7): the
-equivalence relation generated by Δ-moves, including the degenerate ones that subdivide an edge,
-and cyclic relabellings. For simple polygons in `ℝ³`,
-the polygonal presentations of oriented knots, it coincides with ambient isotopy of oriented knots
-(Burde–Zieschang, Proposition 1.10). One direction is
-`TauCeti.SimplePolygon.CombinatoriallyEquivalent.exists_ambientIsotopy_image_boundary`; the
-converse is not formalized. -/
+/-- *Combinatorial equivalence* of simple polygons (Burde–Zieschang, Definition 1.7): the
+equivalence relation generated by Δ-moves, including the degenerate ones that subdivide an edge, and
+cyclic relabellings. For simple polygons in $`\mathbb{R}^3`, the polygonal presentations of oriented
+knots, it coincides with ambient isotopy of oriented knots (Burde–Zieschang, Proposition 1.10). One
+direction is
+{name (scope := "TauCeti.Geometry.Polygon.AmbientIsotopy")}`TauCeti.SimplePolygon.CombinatoriallyEquivalent.exists_ambientIsotopy_image_boundary`;
+the converse is not formalized. -/
 def CombinatoriallyEquivalent : SimplePolygon R P → SimplePolygon R P → Prop :=
   Relation.EqvGen IsElementaryMove
 

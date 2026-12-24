@@ -14,6 +14,9 @@ import Mathlib.Analysis.Normed.Module.Convex
 import TauCeti.Analysis.Convex.Topology
 import TauCeti.Combinatorics.Network.Walk
 import TauCeti.Data.Finset.Sort
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Path products for indexed wall families
@@ -26,34 +29,40 @@ transport. The first crossing is rightmost and a positive normal velocity gives
 the inverse label. Reversal inverts transport, group homomorphisms preserve it, and it lies
 in every subgroup containing the labels. Polygonal transport is unchanged by subdivision and
 depends only on the vertices in the ambient space
-(`Quiver.Path.wallPathProduct_eq_of_map_vertices_eq`).
+({forward}`Quiver.Path.wallPathProduct_eq_of_map_vertices_eq`).
 
-This evaluates `WallComplement.signedCrossingEvent` using Mathlib's
-`Finset.noncommProd`, rather than choosing an enumeration of simultaneous walls.
-Pointwise multiplication of locally commuting label families uses
-`Finset.noncommProd_mul_distrib`. No commutation is required between events at
-different times. At a regular wall germ, the product of the incident labels
-computes transport along sufficiently short transverse segments. Polygonal transport
-uses Mathlib's `Quiver.Path.weight` in the opposite group to reverse multiplication order.
+This evaluates
+{name (full := TauCeti.WallComplement.signedCrossingEvent)}`WallComplement.signedCrossingEvent`
+using Mathlib's {name}`Finset.noncommProd`, rather than choosing an enumeration of simultaneous
+walls. Pointwise multiplication of locally commuting label families uses
+{name}`Finset.noncommProd_mul_distrib`. No commutation is required between events at different
+times. At a regular wall germ, the product of the incident labels computes transport along
+sufficiently short transverse segments. Polygonal transport uses Mathlib's
+{name}`Quiver.Path.weight` in the opposite group to reverse multiplication order.
 
 ## Attribution
 
-The original development is adapted from `Mei/Geometry/Convex/Polyhedron/Path/Product.lean` in
-[yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), at
-`9cf969cdee9748087aae45dbf4888a130890655c` (Apache 2.0).
-Original author credit is retained. The regular-germ results follow
+The original development is adapted from [Mei/Geometry/Convex/Polyhedron/Path/Product.lean][Product]
+in [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), at
+[9cf969cdee9748087aae45dbf4888a130890655c][Mei-9cf969c] (Apache 2.0). Original author credit is
+retained. The regular-germ results follow
 [Polyhedron/Path/LocalCrossing](https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Convex/Polyhedron/Path/LocalCrossing.lean)
 (Apache-2.0, copyright 2026 Mei contributors).
 
 The identity-transport lemmas support the wall-escape argument from
-`Mei/Geometry/Convex/Polyhedron/Path/Escape.lean` in the same repository at
-`b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache-2.0).
+the file Mei/Geometry/Convex/Polyhedron/Path/Escape.lean in the same repository at
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache-2.0).
 Original copyright (c) 2026 Mei contributors.
 
-The subdivision results (`WallComplement.segmentPathProduct_subdivide` and
-`Quiver.Path.IsSubdivision.wallPathProduct_eq`), including the ordered-crossing-time argument,
-follow `Mei/Geometry/Convex/Polyhedron/Path/Subdivision.lean` in the same repository at
-`b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache-2.0).
+The subdivision results
+({forward (full := TauCeti.WallComplement.segmentPathProduct_subdivide)}`WallComplement.segmentPathProduct_subdivide`
+and {forward}`Quiver.Path.IsSubdivision.wallPathProduct_eq`), including the ordered-crossing-time
+argument, follow the file Mei/Geometry/Convex/Polyhedron/Path/Subdivision.lean in the same
+repository at [b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache-2.0).
+
+[Product]: https://github.com/yuma-mizuno-lean/Mei/blob/9cf969cdee9748087aae45dbf4888a130890655c/Mei/Geometry/Convex/Polyhedron/Path/Product.lean
+[Mei-9cf969c]: https://github.com/yuma-mizuno-lean/Mei/tree/9cf969cdee9748087aae45dbf4888a130890655c
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section
@@ -347,7 +356,7 @@ theorem segmentPathProduct_reverse
     crossingEventProduct_reverse ν label hcomm hν,
     sub_sub_cancel, List.prod_inv_reverse]
 
-/-- If every crossing is at `t`, segment transport is the event product at `t`.
+/-- If every crossing is at {lean}`t`, segment transport is the event product at {lean}`t`.
 This includes segments with no crossings. -/
 theorem segmentPathProduct_eq_crossingEventProduct_of_forall_eq (e : x ⟶ y)
     (t : ℝ) (ht : ∀ i s, (i, s) ∈ crossings x y → s = t) :
@@ -370,7 +379,7 @@ private theorem germCrossingFactors_pairwise {p : V} (hp : p ∉ singularSupport
   exact (hcomm i j (affineSpan_eq_of_notMem_singularSupport hp (hs i hi) (hs j hj))).zpow_zpow _ _
 
 include hcomm in
-/-- The signed product at a regular point in the direction `v`. Each incident wall
+/-- The signed product at a regular point in the direction {lean}`v`. Each incident wall
 contributes its label or its inverse, with inversion for positive normal velocity.
 All these walls have the same affine span, so the order of multiplication is immaterial. -/
 noncomputable def germCrossingProduct (p v : V) (hp : p ∉ singularSupport W) : G :=

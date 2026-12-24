@@ -9,6 +9,9 @@ public import TauCeti.Geometry.ScatteringDiagram.Path.Basic
 import TauCeti.Combinatorics.Quiver.Path.OfFn
 import TauCeti.LinearAlgebra.AffineSpace.Codimension
 import TauCeti.LinearAlgebra.Dimension.Submodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Common admissible paths for countably many wall families
@@ -19,19 +22,22 @@ polygonal path can be tested at every order of a wall diagram. Each family retai
 its own singular support: intersections between walls from different families need
 not be singular for either one.
 
-This module defines the quiver `TauCeti.CommonWallComplement` of points off all walls
+This module defines the quiver {forward}`TauCeti.CommonWallComplement` of points off all walls
 and segments admissible for every family, together with projections to individual
 families and reindexing along maps of index types. For countably many countable
 families of codimension-one polyhedra, any nonempty vertex list can be uniformly
 translated by an arbitrarily small vector to yield a common admissible path, and
 finitely many translation-local projection predicates can be satisfied simultaneously.
 
-The common path quiver, projections, reindexing, and uniform translation results
-are adapted from `Mei/Geometry/Convex/Polyhedron/CommonPath.lean` in
-[yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commits
-`b8e87a259d4a511370e5f8365cc9bc604614d979` and
-`89e818a8131530bb5a695081c1a5b01653ff6fea` (Apache 2.0).
-Original copyright (c) 2026 Mei contributors. Original authors: Codex, Claude.
+The common path quiver, projections, reindexing, and uniform translation results are adapted from
+[Mei/Geometry/Convex/Polyhedron/CommonPath.lean](https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Convex/Polyhedron/CommonPath.lean)
+in [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commits
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] and
+[89e818a8131530bb5a695081c1a5b01653ff6fea][Mei-89e818a] (Apache 2.0). Original copyright (c) 2026
+Mei contributors. Original authors: Codex, Claude.
+
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
+[Mei-89e818a]: https://github.com/yuma-mizuno-lean/Mei/tree/89e818a8131530bb5a695081c1a5b01653ff6fea
 -/
 
 public section
@@ -109,7 +115,7 @@ instance : Quiver (CommonWallComplement W) where
 instance (x y : CommonWallComplement W) : Subsingleton (x ⟶ y) :=
   ⟨fun _ _ => PLift.ext (Subsingleton.elim _ _)⟩
 
-/-- Reindex the family of wall families along `a : K → J`, keeping the same ambient point. -/
+/-- Reindex the family of wall families along $`a : K \to J`, keeping the same ambient point. -/
 @[expose]
 def reindex {K : Type*} (x : CommonWallComplement W) (a : K → J) :
     CommonWallComplement (fun k => W (a k)) :=
@@ -122,7 +128,7 @@ theorem reindex_val {K : Type*} (x : CommonWallComplement W) (a : K → J) :
     (x.reindex a).val = x.val := (rfl)
 
 omit [NormedAddCommGroup V] [NormedSpace ℝ V] in
-/-- Projecting a reindexed point at `k` agrees with projecting at `a k`. -/
+/-- Projecting a reindexed point at {lean}`k` agrees with projecting at {lean}`a k`. -/
 @[simp]
 theorem project_reindex {K : Type*} (x : CommonWallComplement W) (a : K → J) (k : K) :
     (x.reindex a).project k = x.project (a k) := (rfl)
@@ -145,16 +151,16 @@ theorem vertices_projectPrefunctor (j : J) {x y : CommonWallComplement W}
       p.vertices.map CommonWallComplement.val := by
   simp [Prefunctor.vertices_mapPath, List.map_map, Function.comp_def]
 
-/-- Reindex the family of wall families along `a : K → J` on vertices and common admissible
+/-- Reindex the family of wall families along $`a : K \to J` on vertices and common admissible
 segments. The object map computes to the reindexed endpoints so that reindexed paths have the
-natural endpoint types, matching `projectPrefunctor`. -/
+natural endpoint types, matching {name}`projectPrefunctor`. -/
 @[expose]
 def reindexPrefunctor {K : Type*} (a : K → J) :
     CommonWallComplement W ⥤q CommonWallComplement (fun k => W (a k)) where
   obj x := x.reindex a
   map e := ⟨fun k => e.down (a k)⟩
 
-/-- The reindexing prefunctor acts on vertices by `reindex`. -/
+/-- The reindexing prefunctor acts on vertices by {name}`reindex`. -/
 @[simp]
 theorem reindexPrefunctor_obj {K : Type*} (a : K → J) (x : CommonWallComplement W) :
     (reindexPrefunctor a).obj x = x.reindex a := (rfl)
@@ -166,12 +172,13 @@ theorem vertices_reindexPrefunctor {K : Type*} (a : K → J) {x y : CommonWallCo
       p.vertices.map CommonWallComplement.val := by
   simp [Prefunctor.vertices_mapPath, List.map_map, Function.comp_def]
 
-/-- Reindexing followed by projection at `k` is projection at `a k`. -/
+/-- Reindexing followed by projection at {lean}`k` is projection at {lean}`a k`. -/
 @[simp]
 theorem reindexPrefunctor_comp_projectPrefunctor {K : Type*} (a : K → J) (k : K) :
     (reindexPrefunctor (W := W) a) ⋙q projectPrefunctor k = projectPrefunctor (a k) := (rfl)
 
-/-- Projecting a reindexed path at `k` agrees with projecting the original path at `a k`. -/
+/-- Projecting a reindexed path at {lean}`k` agrees with projecting the original path at
+{lean}`a k`. -/
 @[simp]
 theorem mapPath_projectPrefunctor_reindexPrefunctor {K : Type*} (a : K → J) (k : K)
     {x y : CommonWallComplement W} (p : Quiver.Path x y) :
@@ -210,9 +217,8 @@ private lemma lineMap_translate_start (x y : V) (t : ℝ) :
   simp only [AffineMap.lineMap_apply_module, vadd_eq_add]
   module
 
-/-- An arbitrarily small translation moves every
-point of `f` off all walls and makes every segment between translated points of `f` common
-admissible. -/
+/-- An arbitrarily small translation moves every point of {lean}`f` off all walls and makes every
+segment between translated points of {lean}`f` common admissible. -/
 private theorem exists_translate_admissible [Countable J] [∀ j, Countable (ι j)]
     (hpoly : ∀ j i, IsConvexPolyhedron (W j i))
     (hdim : ∀ j i, Module.finrank ℝ (affineSpan ℝ (W j i)).direction + 1 = Module.finrank ℝ V)

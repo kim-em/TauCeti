@@ -7,14 +7,19 @@ module
 
 public import Mathlib.LinearAlgebra.Transvection.Basic
 public import TauCeti.Geometry.ScatteringDiagram.SkewLattice.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transvections of a skew lattice datum
 
-For a skew lattice datum `(N, N_uf, N°, {-, -})`, a mutable vector `v ∈ N_uf` and an integer `c`
-with `c v ∈ N°`, the map `x ↦ x + {x, c v} v` is an automorphism of the datum
-(`TauCeti.SkewLatticeDatum.transvection`). It is built on Mathlib's `LinearEquiv.transvection`,
-with the integral functional `{-, c v}` given by `TauCeti.SkewLatticeDatum.integralFlip`.
+For a skew lattice datum $`(N, N_{\mathrm{uf}}, N^\circ, \{-, -\})`, a mutable vector
+$`v \in N_{\mathrm{uf}}` and an integer $`c` with $`c v \in N^\circ`, the map
+$`x \mapsto x + \{x, c v\} v` is an automorphism of the datum
+({forward}`TauCeti.SkewLatticeDatum.transvection`). It is built on Mathlib's
+{name}`LinearEquiv.transvection`, with the integral functional $`\{-, c v\}` given by
+{name}`TauCeti.SkewLatticeDatum.integralFlip`.
 -/
 
 public section
@@ -26,7 +31,7 @@ namespace TauCeti.SkewLatticeDatum
 variable {N : Type*} [AddCommGroup N] [Module.Finite ℤ N] [Module.Free ℤ N]
   (d : SkewLatticeDatum N) (v : d.unfrozen) (c : ℤ) (hc : c • (v : N) ∈ d.dualSublattice)
 
-/-- The vector `c • v` as an element of `N_uf ∩ N°`. -/
+/-- The vector $`c \cdot v` as an element of $`N_{\mathrm{uf}} \cap N^\circ`. -/
 private def smulUnfrozenInf : ↥(d.unfrozen ⊓ d.dualSublattice) :=
   ⟨c • (v : N), d.unfrozen.smul_mem c v.property, hc⟩
 
@@ -34,8 +39,8 @@ private theorem integralFlip_smulUnfrozenInf_apply_self :
     d.integralFlip (smulUnfrozenInf d v c hc) v = 0 :=
   Int.cast_injective (α := ℚ) (by simp [smulUnfrozenInf])
 
-/-- For `x ∈ N°`, the vector `{x, c v} v` lies in `N°`: it is the integer `{x, v}` times
-`c v ∈ N°`. -/
+/-- For $`x \in N^\circ`, the vector $`\{x, c v\} v` lies in $`N^\circ`: it is the integer
+$`\{x, v\}` times $`c v \in N^\circ`. -/
 private theorem integralFlip_smulUnfrozenInf_smul_mem {x : N} (hx : x ∈ d.dualSublattice) :
     d.integralFlip (smulUnfrozenInf d v c hc) x • (v : N) ∈ d.dualSublattice := by
   have h : d.integralFlip (smulUnfrozenInf d v c hc) x = (d.form x v).num * c := by
@@ -46,8 +51,9 @@ private theorem integralFlip_smulUnfrozenInf_smul_mem {x : N} (hx : x ∈ d.dual
   rw [h, mul_smul]
   exact d.dualSublattice.smul_mem _ hc
 
-/-- The *transvection* `x ↦ x + {x, c v} v` of a skew lattice datum, for `v ∈ N_uf` and an
-integer `c` with `c v ∈ N°`. It preserves `N_uf`, `N°` and the skew form. -/
+/-- The _transvection_ $`x \mapsto x + \{x, c v\} v` of a skew lattice datum, for
+$`v \in N_{\mathrm{uf}}` and an integer {lean}`c` with $`c v \in N^\circ`. It preserves
+$`N_{\mathrm{uf}}`, $`N^\circ` and the skew form. -/
 def transvection : d.Equiv d where
   toLinearEquiv := LinearEquiv.transvection (integralFlip_smulUnfrozenInf_apply_self d v c hc)
   map_unfrozen_iff x := by
@@ -70,15 +76,15 @@ def transvection : d.Equiv d where
     rw [d.form_skew (v : N) y]
     ring
 
-/-- Evaluation of a transvection: `x ↦ x + {x, c v} v`. -/
+/-- Evaluation of a transvection: $`x \mapsto x + \{x, c v\} v`. -/
 theorem transvection_apply (x : N) :
     d.transvection v c hc x = x + d.integralFlip ⟨c • (v : N), d.unfrozen.smul_mem c v.property,
       hc⟩ x • (v : N) := by
   rw [← Equiv.toLinearEquiv_apply]
   exact LinearEquiv.transvection.apply (integralFlip_smulUnfrozenInf_apply_self d v c hc) x
 
-/-- Evaluation of a transvection through the skew form: `x ↦ x + a v` for any integer `a` equal
-to `c {x, v}`. -/
+/-- Evaluation of a transvection through the skew form: $`x \mapsto x + a v` for any integer
+{lean}`a` equal to $`c \{x, v\}`. -/
 theorem transvection_apply_of_intCast_eq (x : N) {a : ℤ} (ha : (a : ℚ) = c * d.form x v) :
     d.transvection v c hc x = x + a • (v : N) := by
   rw [transvection_apply]

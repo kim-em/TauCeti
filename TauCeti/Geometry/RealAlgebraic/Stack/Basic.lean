@@ -13,60 +13,70 @@ public import TauCeti.Topology.Connected.Prod
 import Mathlib.Topology.Algebra.Module.Equiv.Pi
 import Mathlib.Algebra.Order.Interval.Set.Monoid
 import TauCeti.Topology.Homeomorph.IsEmbedding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sections and sectors of a stack
 
-A finite family of functions `θ₀ < θ₁ < … < θₖ₋₁` on a base `X` cuts the cylinder `X × α` into a
-*stack*: the `k` *sections*, which are the graphs of the `θᵢ`, and the `k + 1` open *sectors*
-between consecutive graphs, the lowest and highest sectors being unbounded. These are the cells
-built over a base cell when a cylindrical algebraic decomposition is lifted by one dimension.
+A finite family of functions $`\theta_0 < \theta_1 < \ldots < \theta_{k-1}` on a base $`X` cuts the
+cylinder $`X \times \alpha` into a _stack_: the $`k` _sections_, which are the graphs of the
+$`\theta_i`, and the $`k + 1` open _sectors_ between consecutive graphs, the lowest and highest
+sectors being unbounded. These are the cells built over a base cell when a cylindrical algebraic
+decomposition is lifted by one dimension.
 
 This file develops the stack geometry for arbitrary functions, independently of the polynomials
-whose roots they will be. Sector `j` is defined as the set of points lying above exactly the first
-`j` sections. When the functions are ordered pointwise this is the region between section `j - 1`
-and section `j`, and the sections and sectors partition the cylinder. For continuous, strictly
+whose roots they will be. Sector $`j` is defined as the set of points lying above exactly the first
+$`j` sections. When the functions are ordered pointwise this is the region between section $`j - 1`
+and section $`j`, and the sections and sectors partition the cylinder. For continuous, strictly
 ordered functions on a connected base, each sector carries a continuous section, so every part
 projects onto the whole base, and every section and sector of a real stack is connected. Finally
-`TauCeti.cylinder` places the cylinder over a subset `S` of the coordinate space inside the
-coordinate space of one more dimension, with the distinguished coordinate first; it is a
-topological embedding, so connectedness of stack cells transfers to their ambient images, the
-cells `TauCeti.stackCells` of the stack in the ambient space.
+{forward}`TauCeti.cylinder` places the cylinder over a subset $`S` of the coordinate space inside
+the coordinate space of one more dimension, with the distinguished coordinate first; it is a
+topological embedding, so connectedness of stack cells transfers to their ambient images, the cells
+{forward}`TauCeti.stackCells` of the stack in the ambient space.
 
 ## Main declarations
 
-* `TauCeti.sectionSet`, `TauCeti.sectorSet`: the sections and sectors of a stack.
-* `TauCeti.mem_sectorSet_iff_of_monotone`: for ordered functions, a sector is cut out by the two
-  adjacent sections.
-* `TauCeti.iUnion_sectionSet_union_iUnion_sectorSet`, `TauCeti.pairwise_disjoint_sectionSet`,
-  `TauCeti.pairwise_disjoint_sectorSet`, `TauCeti.disjoint_sectionSet_sectorSet`: the sections and
-  sectors partition the cylinder.
-* `TauCeti.sectionSet_nonempty`, `TauCeti.sectorSet_nonempty`: over a nonempty base, every section
-  and every sector of a strictly ordered stack is nonempty.
-* `TauCeti.sectorSet_castSucc_succ_eq_image`, `TauCeti.sectorSet_zero_eq_image`,
-  `TauCeti.sectorSet_last_eq_image`: a bounded sector is the image of `X × (0, 1)`, and the lowest
-  and highest sectors are the images of `X × (-∞, 0)` and `X × (0, ∞)`, under explicit maps that
-  are continuous whenever the functions of the stack are, for a topological ring `α` (continuous
-  addition suffices for the two unbounded sectors).
-* `TauCeti.exists_continuous_forall_mem_sectorSet`: every sector of a continuous strictly ordered
-  stack contains the graph of a continuous function.
-* `TauCeti.isConnected_sectionSet`, `TauCeti.isConnected_sectorSet`: over a connected base, the
-  sections and sectors of a continuous strictly ordered real stack are connected.
-* `TauCeti.cylinder`, `TauCeti.isEmbedding_cylinder`: the ambient cylinder embedding.
-* `TauCeti.stackCells`: the ambient sections and sectors of a stack over a subset of `α ^ n`.
-* `TauCeti.image_cylinder_sectionSet_comp`, `TauCeti.image_cylinder_sectorSet_comp`,
-  `TauCeti.stackCells_comp`: ambient stack cells pull back along arbitrary base maps.
-* `TauCeti.stackCells_inclusion`: restricting a stack to a subset of its base cuts each ambient
-  cell down to the part lying over that subset.
-* `TauCeti.sUnion_stackCells`, `TauCeti.pairwiseDisjoint_stackCells`,
-  `TauCeti.tail_mem_of_mem_stackCells`, `TauCeti.sUnion_biUnion_stackCells`,
-  `TauCeti.pairwiseDisjoint_biUnion_stackCells`, `TauCeti.isConnected_of_mem_stackCells`: the
-  ambient cells of a stack (and of a family of stacks over disjoint bases) partition the cylinder
-  over their base, and over a connected base they are connected.
-* `TauCeti.isPreconnected_setOf_mem_of_mem_stackCells`: lifting a preconnected family of points of
-  the base over a stack cell gives a preconnected set.
-* `TauCeti.ordConnected_setOf_cons_mem_of_mem_stackCells`: every ambient cell meets each line
-  parallel to the distinguished axis in an order-connected set.
+* {forward}`TauCeti.sectionSet`, {forward}`TauCeti.sectorSet`: the sections and sectors of a stack.
+* {forward}`TauCeti.mem_sectorSet_iff_of_monotone`: for ordered functions, a sector is cut out by
+  the two adjacent sections.
+* {forward}`TauCeti.iUnion_sectionSet_union_iUnion_sectorSet`,
+  {forward}`TauCeti.pairwise_disjoint_sectionSet`, {forward}`TauCeti.pairwise_disjoint_sectorSet`,
+  {forward}`TauCeti.disjoint_sectionSet_sectorSet`: the sections and sectors partition the cylinder.
+* {forward}`TauCeti.sectionSet_nonempty`, {forward}`TauCeti.sectorSet_nonempty`: over a nonempty
+  base, every section and every sector of a strictly ordered stack is nonempty.
+* {forward}`TauCeti.sectorSet_castSucc_succ_eq_image`, {forward}`TauCeti.sectorSet_zero_eq_image`,
+  {forward}`TauCeti.sectorSet_last_eq_image`: a bounded sector is the image of $`X \times (0, 1)`,
+  and the lowest and highest sectors are the images of $`X \times (-\infty, 0)` and
+  $`X \times (0, \infty)`, under explicit maps that are continuous whenever the functions of the
+  stack are, for a topological ring $`\alpha` (continuous addition suffices for the two unbounded
+  sectors).
+* {forward}`TauCeti.exists_continuous_forall_mem_sectorSet`: every sector of a continuous strictly
+  ordered stack contains the graph of a continuous function.
+* {forward}`TauCeti.isConnected_sectionSet`, {forward}`TauCeti.isConnected_sectorSet`: over a
+  connected base, the sections and sectors of a continuous strictly ordered real stack are
+  connected.
+* {forward}`TauCeti.cylinder`, {forward}`TauCeti.isEmbedding_cylinder`: the ambient cylinder
+  embedding.
+* {forward}`TauCeti.stackCells`: the ambient sections and sectors of a stack over a subset of
+  $`\alpha^n`.
+* {forward}`TauCeti.image_cylinder_sectionSet_comp`,
+  {forward}`TauCeti.image_cylinder_sectorSet_comp`, {forward}`TauCeti.stackCells_comp`: ambient
+  stack cells pull back along arbitrary base maps.
+* {forward}`TauCeti.stackCells_inclusion`: restricting a stack to a subset of its base cuts each
+  ambient cell down to the part lying over that subset.
+* {forward}`TauCeti.sUnion_stackCells`, {forward}`TauCeti.pairwiseDisjoint_stackCells`,
+  {forward}`TauCeti.tail_mem_of_mem_stackCells`, {forward}`TauCeti.sUnion_biUnion_stackCells`,
+  {forward}`TauCeti.pairwiseDisjoint_biUnion_stackCells`,
+  {forward}`TauCeti.isConnected_of_mem_stackCells`: the ambient cells of a stack (and of a family of
+  stacks over disjoint bases) partition the cylinder over their base, and over a connected base they
+  are connected.
+* {forward}`TauCeti.isPreconnected_setOf_mem_of_mem_stackCells`: lifting a preconnected family of
+  points of the base over a stack cell gives a preconnected set.
+* {forward}`TauCeti.ordConnected_setOf_cons_mem_of_mem_stackCells`: every ambient cell meets each
+  line parallel to the distinguished axis in an order-connected set.
 
 ## References
 
@@ -87,8 +97,8 @@ variable {X Y α : Type*} {k : ℕ}
 
 section Order
 
-/-- The `i`-th section of the stack defined by `θ`: the graph `Function.graph (θ i)` of `θ i`
-in the cylinder `X × α`. -/
+/-- The {lean}`i`-th section of the stack defined by {lean}`θ`: the graph
+{lean}`Function.graph (θ i)` of {lean}`θ i` in the cylinder $`X \times \alpha`. -/
 def sectionSet (θ : Fin k → X → α) (i : Fin k) : Set (X × α) :=
   (θ i).graph
 
@@ -131,9 +141,9 @@ theorem pairwise_disjoint_sectionSet {θ : Fin k → X → α}
 
 variable [LinearOrder α] {θ : Fin k → X → α}
 
-/-- The `j`-th sector of the stack defined by `θ`, for `j ≤ k`: the points of `X × α` lying
-strictly above the first `j` sections and strictly below the others. When there are no sections
-the only sector is the whole cylinder. -/
+/-- The {lean}`j`-th sector of the stack defined by {lean}`θ`, for $`j \le k`: the points of
+$`X \times \alpha` lying strictly above the first {lean}`j` sections and strictly below the others.
+When there are no sections the only sector is the whole cylinder. -/
 def sectorSet (θ : Fin k → X → α) (j : Fin (k + 1)) : Set (X × α) :=
   {z | (∀ i : Fin k, i.castSucc < j → θ i z.1 < z.2) ∧
     ∀ i : Fin k, j ≤ i.castSucc → z.2 < θ i z.1}
@@ -155,15 +165,15 @@ theorem sectorSet_comp (θ : Fin k → X → α) (f : Y → X) (j : Fin (k + 1))
     sectorSet (fun i ↦ θ i ∘ f) j = Prod.map f id ⁻¹' sectorSet θ j :=
   (rfl)
 
-/-- Each fibre of a sector is order-connected: it is an open interval of `α`, possibly
+/-- Each fibre of a sector is order-connected: it is an open interval of {lean}`α`, possibly
 unbounded. -/
 theorem ordConnected_preimage_mk_sectorSet (θ : Fin k → X → α) (j : Fin (k + 1)) (x : X) :
     (Prod.mk x ⁻¹' sectorSet θ j).OrdConnected :=
   ⟨fun _ ha _ hb _ ht ↦ ⟨fun i hi ↦ (ha.1 i hi).trans_le ht.1,
     fun i hi ↦ ht.2.trans_lt (hb.2 i hi)⟩⟩
 
-/-- For pointwise monotone `θ`, a point lies in sector `j` exactly when it is above section
-`j - 1` (if `0 < j`) and below section `j` (if `j < k`). -/
+/-- For pointwise monotone {lean}`θ`, a point lies in sector {lean}`j` exactly when it is above
+section $`j - 1` (if $`0 < j`) and below section {lean}`j` (if $`j < k`). -/
 theorem mem_sectorSet_iff_of_monotone (hθ : ∀ x, Monotone fun i ↦ θ i x) {j : Fin (k + 1)}
     {z : X × α} :
     z ∈ sectorSet θ j ↔ (∀ i : Fin k, i.succ = j → θ i z.1 < z.2) ∧
@@ -177,7 +187,7 @@ theorem mem_sectorSet_iff_of_monotone (hθ : ∀ x, Monotone fun i ↦ θ i x) {
     obtain ⟨j', rfl⟩ := Fin.exists_castSucc_eq.2 (hi.trans_lt (Fin.castSucc_lt_last i)).ne
     exact (h.2 j' rfl).trans_le (hθ z.1 (Fin.castSucc_le_castSucc_iff.1 hi))
 
-/-- For pointwise monotone `θ`, the lowest sector lies below the lowest section. -/
+/-- For pointwise monotone {lean}`θ`, the lowest sector lies below the lowest section. -/
 theorem sectorSet_zero {θ : Fin (k + 1) → X → α} (hθ : ∀ x, Monotone fun i ↦ θ i x) :
     sectorSet θ 0 = {z | z.2 < θ 0 z.1} := by
   ext z
@@ -185,7 +195,7 @@ theorem sectorSet_zero {θ : Fin (k + 1) → X → α} (hθ : ∀ x, Monotone fu
   exact ⟨fun h ↦ h.2 0 rfl, fun h ↦ ⟨fun i hi ↦ absurd hi (Fin.succ_ne_zero i),
     fun i hi ↦ by rwa [Fin.castSucc_eq_zero_iff.1 hi]⟩⟩
 
-/-- For pointwise monotone `θ`, the highest sector lies above the highest section. -/
+/-- For pointwise monotone {lean}`θ`, the highest sector lies above the highest section. -/
 theorem sectorSet_last {θ : Fin (k + 1) → X → α} (hθ : ∀ x, Monotone fun i ↦ θ i x) :
     sectorSet θ (Fin.last (k + 1)) = {z | θ (Fin.last k) z.1 < z.2} := by
   ext z
@@ -193,7 +203,7 @@ theorem sectorSet_last {θ : Fin (k + 1) → X → α} (hθ : ∀ x, Monotone fu
   exact ⟨fun h ↦ h.1 _ (Fin.succ_last k), fun h ↦ ⟨fun i hi ↦ by rwa [Fin.succ_eq_last_succ.1 hi],
     fun i hi ↦ absurd hi (Fin.castSucc_ne_last i)⟩⟩
 
-/-- For pointwise monotone `θ`, a bounded sector lies between two consecutive sections. -/
+/-- For pointwise monotone {lean}`θ`, a bounded sector lies between two consecutive sections. -/
 theorem sectorSet_castSucc_succ {θ : Fin (k + 1) → X → α} (hθ : ∀ x, Monotone fun i ↦ θ i x)
     (i : Fin k) :
     sectorSet θ i.castSucc.succ = {z | θ i.castSucc z.1 < z.2 ∧ z.2 < θ i.succ z.1} := by
@@ -225,7 +235,7 @@ theorem disjoint_sectionSet_sectorSet (θ : Fin k → X → α) (i : Fin k) (j :
   · exact (hz'.1 i h).ne hz
   · exact (hz'.2 i h).ne' hz
 
-/-- For pointwise monotone `θ`, the sections and sectors cover the cylinder. -/
+/-- For pointwise monotone {lean}`θ`, the sections and sectors cover the cylinder. -/
 theorem iUnion_sectionSet_union_iUnion_sectorSet (hθ : ∀ x, Monotone fun i ↦ θ i x) :
     (⋃ i, sectionSet θ i) ∪ ⋃ j, sectorSet θ j = univ := by
   refine eq_univ_of_forall fun z ↦ ?_
@@ -250,8 +260,8 @@ theorem iUnion_sectionSet_union_iUnion_sectorSet (hθ : ∀ x, Monotone fun i �
     exact ⟨Fin.last k, fun i _ ↦ lt_of_le_of_ne (habove i) (hsec i),
       fun i hi ↦ absurd hi (not_le.2 (Fin.castSucc_lt_last i))⟩
 
-/-- For pointwise strictly monotone `θ` with values in a densely ordered type without endpoints,
-each sector lies over the whole base. -/
+/-- For pointwise strictly monotone {lean}`θ` with values in a densely ordered type without
+endpoints, each sector lies over the whole base. -/
 theorem fst_image_sectorSet [Nonempty α] [DenselyOrdered α] [NoMinOrder α] [NoMaxOrder α]
     (hθ : ∀ x, StrictMono fun i ↦ θ i x) (j : Fin (k + 1)) :
     Prod.fst '' sectorSet θ j = univ := by
@@ -286,10 +296,12 @@ theorem sectorSet_nonempty [Nonempty X] [Nonempty α] [DenselyOrdered α] [NoMin
 
 /-! ### Parametrizations of the sectors -/
 
-/-- For pointwise strictly monotone `θ` with values in an ordered field, the bounded sector between
-sections `i` and `i + 1` is the image of `X × (0, 1)` under the map sending `(x, s)` to the point
-`AffineMap.lineMap (θ i x) (θ (i + 1) x) s` of the fibre over `x`. When `α` is a topological ring,
-`Continuous.lineMap` shows that this map is continuous whenever the functions of the stack are. -/
+/-- For pointwise strictly monotone {lean}`θ` with values in an ordered field, the bounded sector
+between sections {lean}`i` and $`i + 1` is the image of $`X \times (0, 1)` under the map sending
+$`(x, s)` to the point $`(1 - s)\,\theta_i(x) + s\,\theta_{i+1}(x)` of the fibre over $`x`, given
+by {name}`AffineMap.lineMap`. When {lean}`α` is a topological ring,
+{name (scope := "Mathlib.Topology.Algebra.Affine")}`Continuous.lineMap` shows that this map is
+continuous whenever the functions of the stack are. -/
 theorem sectorSet_castSucc_succ_eq_image [Field α] [IsStrictOrderedRing α]
     {θ : Fin (k + 1) → X → α} (hθ : ∀ x, StrictMono fun i ↦ θ i x) (i : Fin k) :
     sectorSet θ i.castSucc.succ =
@@ -304,9 +316,9 @@ theorem sectorSet_castSucc_succ_eq_image [Field α] [IsStrictOrderedRing α]
   simp only [mem_image, mem_prod, mem_univ, true_and, Prod.exists, Prod.mk.injEq]
   exact ⟨fun ⟨s, hs, h⟩ ↦ ⟨x, s, hs, rfl, h⟩, fun ⟨_, s, hs, rfl, h⟩ ↦ ⟨s, hs, h⟩⟩
 
-/-- For pointwise monotone `θ` with values in an ordered additive group, the lowest sector is the
-image of `X × (-∞, 0)` under the map translating the height `s` by `θ 0 x`. When addition on `α`
-is continuous, this map is continuous whenever `θ 0` is. -/
+/-- For pointwise monotone {lean}`θ` with values in an ordered additive group, the lowest sector is
+the image of $`X \times (-\infty, 0)` under the map translating the height $`s` by $`\theta 0 x`.
+When addition on {lean}`α` is continuous, this map is continuous whenever {lean}`θ 0` is. -/
 theorem sectorSet_zero_eq_image [AddCommGroup α] [IsOrderedAddMonoid α] {θ : Fin (k + 1) → X → α}
     (hθ : ∀ x, Monotone fun i ↦ θ i x) :
     sectorSet θ 0 = (fun z : X × α ↦ (z.1, θ 0 z.1 + z.2)) '' (univ ×ˢ Iio 0) := by
@@ -317,9 +329,9 @@ theorem sectorSet_zero_eq_image [AddCommGroup α] [IsOrderedAddMonoid α] {θ : 
   simp only [mem_image, mem_prod, mem_univ, true_and, Prod.exists, Prod.mk.injEq]
   exact ⟨fun ⟨s, hs, h⟩ ↦ ⟨x, s, hs, rfl, h⟩, fun ⟨_, s, hs, rfl, h⟩ ↦ ⟨s, hs, h⟩⟩
 
-/-- For pointwise monotone `θ` with values in an ordered additive group, the highest sector is the
-image of `X × (0, ∞)` under the map translating the height `s` by `θ k x`. When addition on `α`
-is continuous, this map is continuous whenever `θ k` is. -/
+/-- For pointwise monotone {lean}`θ` with values in an ordered additive group, the highest sector is
+the image of $`X \times (0, \infty)` under the map translating the height $`s` by $`\theta k x`.
+When addition on {lean}`α` is continuous, this map is continuous whenever $`\theta k` is. -/
 theorem sectorSet_last_eq_image [AddCommGroup α] [IsOrderedAddMonoid α] {θ : Fin (k + 1) → X → α}
     (hθ : ∀ x, Monotone fun i ↦ θ i x) :
     sectorSet θ (Fin.last (k + 1)) =
@@ -416,8 +428,8 @@ section Cylinder
 
 variable {n : ℕ}
 
-/-- The cylinder `S × α` over a set `S` of points of `α ^ n`, placed in `α ^ (n + 1)` with the
-distinguished coordinate first. -/
+/-- The cylinder $`S \times \alpha` over a set {lean}`S` of points of $`\alpha^n`, placed in
+$`\alpha^{n + 1}` with the distinguished coordinate first. -/
 def cylinder (S : Set (Fin n → α)) (z : S × α) : Fin (n + 1) → α :=
   Fin.cons z.2 z.1.val
 
@@ -438,7 +450,7 @@ theorem cylinder_apply_succ (z : S × α) (i : Fin n) : cylinder S z i.succ = z.
 theorem tail_cylinder (z : S × α) : Fin.tail (cylinder S z) = z.1.val :=
   (rfl)
 
-/-- Distinct points of the cylinder over `S` have distinct ambient images. -/
+/-- Distinct points of the cylinder over {lean}`S` have distinct ambient images. -/
 theorem cylinder_injective : Injective (cylinder S) := by
   intro z z' h
   have h₀ := congr_fun h 0
@@ -446,21 +458,23 @@ theorem cylinder_injective : Injective (cylinder S) := by
   simp only [cylinder_apply_zero, tail_cylinder] at h₀ h₁
   exact Prod.ext (Subtype.ext h₁) h₀
 
-/-- A point lies in the image of a subset `A` of the cylinder over `S` exactly when its last `n`
-coordinates lie in `S` and, together with its distinguished coordinate, give a point of `A`. -/
+/-- A point lies in the image of a subset {lean}`A` of the cylinder over {lean}`S` exactly when its
+last {lean}`n` coordinates lie in {lean}`S` and, together with its distinguished coordinate, give a
+point of {lean}`A`. -/
 theorem mem_image_cylinder {A : Set (S × α)} {y : Fin (n + 1) → α} :
     y ∈ cylinder S '' A ↔ ∃ h : Fin.tail y ∈ S, (⟨Fin.tail y, h⟩, y 0) ∈ A := by
   refine ⟨?_, fun ⟨h, hA⟩ ↦ ⟨_, hA, Fin.cons_self_tail y⟩⟩
   rintro ⟨z, hz, rfl⟩
   exact ⟨z.1.property, hz⟩
 
-/-- Forgetting the distinguished coordinate of the image of a subset `A` of the cylinder over `S`
-gives the projection of `A` to `S`, as a subset of `α ^ n`. -/
+/-- Forgetting the distinguished coordinate of the image of a subset {lean}`A` of the cylinder over
+{lean}`S` gives the projection of {lean}`A` to {lean}`S`, as a subset of $`\alpha^n`. -/
 theorem image_tail_image_cylinder (A : Set (S × α)) :
     Fin.tail '' (cylinder S '' A) = Subtype.val '' (Prod.fst '' A) := by
   simp only [image_image, tail_cylinder]
 
-/-- The cylinder over `S` fills exactly the points whose last `n` coordinates lie in `S`. -/
+/-- The cylinder over {lean}`S` fills exactly the points whose last {lean}`n` coordinates lie in
+{lean}`S`. -/
 theorem range_cylinder : range (cylinder S) = {y : Fin (n + 1) → α | Fin.tail y ∈ S} := by
   ext y
   refine ⟨?_, fun hy ↦ ⟨(⟨Fin.tail y, hy⟩, y 0), Fin.cons_self_tail y⟩⟩
@@ -475,7 +489,7 @@ theorem continuous_cylinder : Continuous (cylinder S) := by
   unfold cylinder
   fun_prop
 
-/-- The cylinder over `S` is a topological embedding into `α ^ (n + 1)`. -/
+/-- The cylinder over {lean}`S` is a topological embedding into $`\alpha^{n + 1}`. -/
 theorem isEmbedding_cylinder : IsEmbedding (cylinder S) := by
   refine .of_comp continuous_cylinder (g := fun y ↦ (Fin.tail y, y 0)) (by fun_prop) ?_
   exact IsEmbedding.subtypeVal.prodMap .id
@@ -535,8 +549,9 @@ section Order
 
 variable [LinearOrder α] {C : Set (Fin n → α)} {θ : Fin k → C → α}
 
-/-- The cells of the stack over `C ⊆ α ^ n` defined by `θ`, as subsets of `α ^ (n + 1)`: the
-images under `TauCeti.cylinder` of its `k` sections and its `k + 1` sectors. -/
+/-- The cells of the stack over $`C \subseteq \alpha^n` defined by {lean}`θ`, as subsets of
+$`\alpha^{n + 1}`: the images under {name}`TauCeti.cylinder` of its {lean}`k` sections and its
+$`k + 1` sectors. -/
 def stackCells (C : Set (Fin n → α)) (θ : Fin k → C → α) : Set (Set (Fin (n + 1) → α)) :=
   range (fun i ↦ cylinder C '' sectionSet θ i) ∪ range fun j ↦ cylinder C '' sectorSet θ j
 
@@ -600,8 +615,8 @@ section Restrict
 variable {D : Set (Fin n → α)} (h : D ⊆ C)
 
 omit [LinearOrder α] in
-/-- Restricting the base of the cylinder from `C` to a subset `D` cuts the image of a subset of
-the cylinder over `C` down to the points lying over `D`. -/
+/-- Restricting the base of the cylinder from {lean}`C` to a subset {lean}`D` cuts the image of a
+subset of the cylinder over {lean}`C` down to the points lying over {lean}`D`. -/
 theorem image_cylinder_preimage_inclusion (A : Set (C × α)) :
     cylinder D '' (Prod.map (inclusion h) id ⁻¹' A) = cylinder C '' A ∩ Fin.tail ⁻¹' D := by
   ext y
@@ -612,22 +627,22 @@ theorem image_cylinder_preimage_inclusion (A : Set (C × α)) :
 variable (θ : Fin k → C → α)
 
 omit [LinearOrder α] in
-/-- A section of a stack restricted to a smaller base `D` is the part of the original section
-lying over `D`. -/
+/-- A section of a stack restricted to a smaller base {lean}`D` is the part of the original section
+lying over {lean}`D`. -/
 theorem image_cylinder_sectionSet_inclusion (i : Fin k) :
     cylinder D '' sectionSet (fun i ↦ θ i ∘ inclusion h) i =
       cylinder C '' sectionSet θ i ∩ Fin.tail ⁻¹' D := by
   rw [sectionSet_comp, image_cylinder_preimage_inclusion]
 
-/-- A sector of a stack restricted to a smaller base `D` is the part of the original sector lying
-over `D`, including either unbounded sector. -/
+/-- A sector of a stack restricted to a smaller base {lean}`D` is the part of the original sector
+lying over {lean}`D`, including either unbounded sector. -/
 theorem image_cylinder_sectorSet_inclusion (j : Fin (k + 1)) :
     cylinder D '' sectorSet (fun i ↦ θ i ∘ inclusion h) j =
       cylinder C '' sectorSet θ j ∩ Fin.tail ⁻¹' D := by
   rw [sectorSet_comp, image_cylinder_preimage_inclusion]
 
-/-- The cells of a stack restricted to a smaller base `D` are the parts of the original cells
-lying over `D`. -/
+/-- The cells of a stack restricted to a smaller base {lean}`D` are the parts of the original cells
+lying over {lean}`D`. -/
 theorem stackCells_inclusion :
     stackCells D (fun i ↦ θ i ∘ inclusion h) = (· ∩ Fin.tail ⁻¹' D) '' stackCells C θ := by
   ext E
@@ -642,8 +657,8 @@ theorem stackCells_inclusion :
 
 end Restrict
 
-/-- For pointwise strictly monotone `θ` with values in a densely ordered type without endpoints,
-every cell of the stack over `C` lies over the whole of `C`. -/
+/-- For pointwise strictly monotone {lean}`θ` with values in a densely ordered type without
+endpoints, every cell of the stack over {lean}`C` lies over the whole of {lean}`C`. -/
 theorem image_tail_of_mem_stackCells [Nonempty α] [DenselyOrdered α] [NoMinOrder α]
     [NoMaxOrder α] (hθ : ∀ x, StrictMono fun i ↦ θ i x) {E : Set (Fin (n + 1) → α)}
     (hE : E ∈ stackCells C θ) : Fin.tail '' E = C := by
@@ -651,9 +666,9 @@ theorem image_tail_of_mem_stackCells [Nonempty α] [DenselyOrdered α] [NoMinOrd
   · rw [fst_image_sectionSet, Subtype.coe_image_univ]
   · rw [fst_image_sectorSet hθ, Subtype.coe_image_univ]
 
-/-- If over each set in `𝒟` a pointwise strictly ordered stack is chosen, with values in a
+/-- If over each set in {lean}`𝒟` a pointwise strictly ordered stack is chosen, with values in a
 densely ordered type without endpoints, then the projections of all the cells of these stacks are
-exactly the sets in `𝒟`. -/
+exactly the sets in {lean}`𝒟`. -/
 theorem image_image_tail_iUnion_stackCells [Nonempty α] [DenselyOrdered α] [NoMinOrder α]
     [NoMaxOrder α] {𝒟 : Set (Set (Fin n → α))} {k : Set (Fin n → α) → ℕ}
     {θ : ∀ C : Set (Fin n → α), Fin (k C) → C → α}
@@ -668,7 +683,8 @@ theorem image_image_tail_iUnion_stackCells [Nonempty α] [DenselyOrdered α] [No
     exact ⟨_, ⟨D, hD, image_cylinder_sectorSet_mem_stackCells 0⟩,
       image_tail_of_mem_stackCells (hθ D hD) (image_cylinder_sectorSet_mem_stackCells 0)⟩
 
-/-- For pointwise monotone `θ`, the cells of the stack over `C` cover the cylinder over `C`. -/
+/-- For pointwise monotone {lean}`θ`, the cells of the stack over {lean}`C` cover the cylinder over
+{lean}`C`. -/
 theorem sUnion_stackCells (hθ : ∀ x, Monotone fun i ↦ θ i x) :
     ⋃₀ stackCells C θ = Fin.tail ⁻¹' C := by
   ext y
@@ -684,7 +700,7 @@ theorem sUnion_stackCells (hθ : ∀ x, Monotone fun i ↦ θ i x) :
     · obtain ⟨j, hj⟩ := mem_iUnion.1 hz
       exact ⟨_, image_cylinder_sectorSet_mem_stackCells j, mem_image_cylinder.2 ⟨h, hj⟩⟩
 
-/-- For pointwise injective `θ`, distinct cells of the stack over `C` are disjoint. -/
+/-- For pointwise injective {lean}`θ`, distinct cells of the stack over {lean}`C` are disjoint. -/
 theorem pairwiseDisjoint_stackCells (hθ : ∀ x, Injective fun i ↦ θ i x) :
     (stackCells C θ).PairwiseDisjoint id := by
   rintro _ (⟨i, rfl⟩ | ⟨j, rfl⟩) _ (⟨i', rfl⟩ | ⟨j', rfl⟩) hne <;>
@@ -694,8 +710,8 @@ theorem pairwiseDisjoint_stackCells (hθ : ∀ x, Injective fun i ↦ θ i x) :
   · exact (disjoint_sectionSet_sectorSet θ i' j).symm
   · exact pairwise_disjoint_sectorSet θ fun h ↦ hne (h ▸ rfl)
 
-/-- If over each set in `𝒟` a pointwise monotone stack is chosen, the cells of all these stacks
-cover the cylinder over `⋃₀ 𝒟`. -/
+/-- If over each set in {lean}`𝒟` a pointwise monotone stack is chosen, the cells of all these
+stacks cover the cylinder over {lean}`⋃₀ 𝒟`. -/
 theorem sUnion_biUnion_stackCells {𝒟 : Set (Set (Fin n → α))} {k : Set (Fin n → α) → ℕ}
     {θ : ∀ C : Set (Fin n → α), Fin (k C) → C → α}
     (hθ : ∀ C ∈ 𝒟, ∀ x, Monotone fun i ↦ θ C i x) :
@@ -703,13 +719,14 @@ theorem sUnion_biUnion_stackCells {𝒟 : Set (Set (Fin n → α))} {k : Set (Fi
   simp_rw [sUnion_iUnion, iUnion₂_congr fun C hC ↦ sUnion_stackCells (hθ C hC),
     ← preimage_iUnion, ← sUnion_eq_biUnion]
 
-/-- Every point of a cell in `stackCells C θ` projects under `Fin.tail` into `C`. -/
+/-- Every point of a cell in {lean}`stackCells C θ` projects under {name}`Fin.tail` into {lean}`C`.
+-/
 theorem tail_mem_of_mem_stackCells {E : Set (Fin (n + 1) → α)} (hE : E ∈ stackCells C θ)
     {v : Fin (n + 1) → α} (hv : v ∈ E) : Fin.tail v ∈ C := by
   rcases mem_stackCells.mp hE with ⟨i, rfl⟩ | ⟨j, rfl⟩ <;> exact (mem_image_cylinder.mp hv).1
 
-/-- If `𝒟` is pairwise disjoint and each stack `θ C` is pointwise injective in its section index,
-the cells of all these stacks are pairwise disjoint. -/
+/-- If {lean}`𝒟` is pairwise disjoint and each stack $`\theta C` is pointwise injective in its
+section index, the cells of all these stacks are pairwise disjoint. -/
 theorem pairwiseDisjoint_biUnion_stackCells {𝒟 : Set (Set (Fin n → α))}
     {k : Set (Fin n → α) → ℕ} {θ : ∀ C : Set (Fin n → α), Fin (k C) → C → α}
     (hdisj : 𝒟.PairwiseDisjoint id) (hθ : ∀ C ∈ 𝒟, ∀ x, Injective fun i ↦ θ C i x) :
@@ -747,16 +764,17 @@ theorem ordConnected_setOf_cons_mem_of_mem_stackCells {E : Set (Fin (n + 1) → 
   · exact key (ordConnected_preimage_mk_sectorSet θ j)
 
 omit [LinearOrder α] in
-/-- A set whose projection lies in the base `C` is recovered from its preimage under the cylinder
-over `C`. -/
+/-- A set whose projection lies in the base {lean}`C` is recovered from its preimage under the
+cylinder over {lean}`C`. -/
 theorem image_cylinder_preimage_eq {E : Set (Fin (n + 1) → α)}
     (hEC : Fin.tail '' E ⊆ C) : cylinder C '' (cylinder C ⁻¹' E) = E := by
   refine image_preimage_eq_of_subset fun y hy ↦ ?_
   rw [range_cylinder, mem_ofPred_eq]
   exact hEC (mem_image_of_mem _ hy)
 
-/-- If the preimages under the cylinder over `C` of the cells of `𝒞` lying over `C` are exactly the
-section and sector sets of a stack `θ`, then these cells are the cells of the stack. -/
+/-- If the preimages under the cylinder over {lean}`C` of the cells of {lean}`𝒞` lying over
+{lean}`C` are exactly the section and sector sets of a stack {lean}`θ`, then these cells are the
+cells of the stack. -/
 theorem eq_stackCells_of_image_cylinder_preimage {𝒞 : Set (Set (Fin (n + 1) → α))}
     (hθ𝒜 : (cylinder C ⁻¹' ·) '' {E ∈ 𝒞 | Fin.tail '' E = C} =
       range (sectionSet θ) ∪ range (sectorSet θ)) :
@@ -779,8 +797,8 @@ theorem eq_stackCells_of_image_cylinder_preimage {𝒞 : Set (Set (Fin (n + 1) �
 
 end Order
 
-/-- For continuous, pointwise strictly monotone real `θ` over a connected base, every cell of the
-stack is connected. -/
+/-- For continuous, pointwise strictly monotone real {lean}`θ` over a connected base, every cell of
+the stack is connected. -/
 theorem isConnected_of_mem_stackCells {C : Set (Fin n → ℝ)} {θ : Fin k → C → ℝ}
     (hC : IsConnected C) (hc : ∀ i, Continuous (θ i)) (hθ : ∀ x, StrictMono fun i ↦ θ i x)
     {E : Set (Fin (n + 1) → ℝ)} (hE : E ∈ stackCells C θ) : IsConnected E := by
@@ -789,10 +807,11 @@ theorem isConnected_of_mem_stackCells {C : Set (Fin n → ℝ)} {θ : Fin k → 
   · exact (isConnected_sectionSet (hc i)).image _ continuous_cylinder.continuousOn
   · exact (isConnected_sectorSet hc hθ j).image _ continuous_cylinder.continuousOn
 
-/-- **Lifting a preconnected family over a stack.** Let `Y ⊆ X × ℝ ^ n` be a preconnected set whose
-points have second coordinate in `C`, and let `θ` be a continuous, pointwise strictly monotone real
-stack over `C`. For every cell `E` of the stack, the points `(x, y)` of `X × ℝ ^ (n + 1)` with
-`y ∈ E` and `(x, Fin.tail y) ∈ Y` form a preconnected set. -/
+/-- *Lifting a preconnected family over a stack.* Let $`Y \subseteq X \times \mathbb{R}^n` be a
+preconnected set whose points have second coordinate in {lean}`C`, and let {lean}`θ` be a
+continuous, pointwise strictly monotone real stack over {lean}`C`. For every cell {lean}`E` of the
+stack, the points $`(x, y)` of $`X \times \mathbb{R}^{n + 1}` with $`y \in E` and
+$`(x, \operatorname{Fin.tail}(y)) \in Y` form a preconnected set. -/
 theorem isPreconnected_setOf_mem_of_mem_stackCells {X : Type*} [TopologicalSpace X]
     {C : Set (Fin n → ℝ)} {θ : Fin k → C → ℝ} (hc : ∀ i, Continuous (θ i))
     (hθ : ∀ x, StrictMono fun i ↦ θ i x) {E : Set (Fin (n + 1) → ℝ)} (hE : E ∈ stackCells C θ)

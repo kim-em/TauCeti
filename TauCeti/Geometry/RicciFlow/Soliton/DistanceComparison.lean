@@ -12,19 +12,21 @@ import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Minimizing
 import TauCeti.Geometry.Manifold.Riemannian.Hessian.Geodesic
 import TauCeti.Geometry.Manifold.IsManifold.Basic
 
+set_option doc.verso true
+
 /-!
 # Drifted distance comparison on a gradient Ricci soliton
 
-For a minimizing radial geodesic of length `r ≥ 1`, directional upper supports
-for squared distance have drifted second derivative sum at most `2r(C - cr)`.
+For a minimizing radial geodesic of length $`r \ge 1`, directional upper supports
+for squared distance have drifted second derivative sum at most $`2r(C - cr)`.
 The constant depends on the potential gradient near the starting point. The
 directional formulation allows use at points of the cut locus.
 
 ## References
 
-* G. Perelman, *The entropy formula for the Ricci flow and its geometric applications*,
+* G. Perelman, _The entropy formula for the Ricci flow and its geometric applications_,
   arXiv:math/0211159, Lemma 8.3(a).
-* B.-L. Chen, *Strong uniqueness of the Ricci flow*, J. Differential Geom. 82 (2009),
+* B.-L. Chen, _Strong uniqueness of the Ricci flow_, J. Differential Geom. 82 (2009),
   363–382, Proposition 2.1.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
@@ -178,10 +180,10 @@ private theorem initial_slope_le_of_norm_curveVelocity_eq_one
   exact (abs_real_inner_le_norm _ _).trans
     (by simpa only [hspeed t ht, mul_one] using hK (γ t) hball)
 
-/-- On a complete gradient soliton with nonnegative scale, each point `x` at distance
-`r = dist p x ≥ 1` has directional upper supports for squared distance. The traced
-second derivatives with potential-gradient drift are bounded by `2r (C - c r)`,
-where `C` depends on the base point `p`. -/
+/-- On a complete gradient soliton with nonnegative scale, each point $`x` at distance
+$`r = \operatorname{dist} p x \ge 1` has directional upper supports for squared distance. The traced
+second derivatives with potential-gradient drift are bounded by $`2r (C - c r)`,
+where $`C` depends on the base point {lean}`p`. -/
 theorem exists_drifted_sq_dist_upper_support_basis [CompleteSpace M]
     (hsol : SatisfiesGradientRicciSolitonEquation (I := I) f c)
     (hf : ContMDiff I 𝓘(ℝ) 2 f) (hc : 0 ≤ c) (p : M) :

@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Geometry.RealAlgebraic.Projection.McCallum.SignInvariant
 
+set_option doc.verso true
+
 /-!
 # Final sign-invariant CAD lifting by McCallum projection
 
@@ -18,13 +20,13 @@ on a base cell are omitted from its root stack and have sign zero throughout its
 Unlike an intermediate order-invariant lift, this final sign-invariant lift needs no
 well-orientedness assumption at the top level. The lower CAD must still be order-invariant
 for the projection; mere sign-invariance of that projection does not suffice
-(`TauCeti.exists_signInvariant_mcCallumProjection_stackCells_not_signInvariant`).
+({name}`TauCeti.exists_signInvariant_mcCallumProjection_stackCells_not_signInvariant`).
 
 ## References
 
-* S. McCallum, *An improved projection operation for cylindrical algebraic decomposition*,
+* S. McCallum, _An improved projection operation for cylindrical algebraic decomposition_,
   Springer (1998), Sections 2–3.
-* C. W. Brown, *The McCallum projection, lifting, and order-invariance* (2005).
+* C. W. Brown, _The McCallum projection, lifting, and order-invariance_ (2005).
 -/
 
 public section
@@ -37,7 +39,7 @@ variable {n : ℕ} [NormalizedGCDMonoid (MvPolynomial (Fin n) ℝ)]
   {F B : Finset (Polynomial (MvPolynomial (Fin n) ℝ))}
   {𝒟 : Set (Set (Fin n → ℝ))}
 
-/-- **Final sign-invariant CAD lifting.** An analytic base CAD that is order-invariant for
+/-- *Final sign-invariant CAD lifting.* An analytic base CAD that is order-invariant for
 McCallum's projection of a squarefree basis lifts to a sign-invariant CAD for the original
 family, with analytic cells and exactly the given base projections. Nullified basis members
 are allowed at this final level, including over positive-dimensional cells. -/

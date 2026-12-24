@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Geometry.ScatteringDiagram.Path.Product
 
+set_option doc.verso true
+
 /-!
 # Wall transport after deleting identity labels
 
@@ -15,9 +17,12 @@ omitted walls have identity labels. Each simultaneous crossing product loses onl
 factors. In particular a path may be tested in a larger family before the labels are mapped
 to a group in which some of them become trivial.
 
-Adapted from `Mei/Geometry/Convex/Polyhedron/Path/Restriction.lean` in
+Adapted from [Mei/Geometry/Convex/Polyhedron/Path/Restriction.lean][Restriction] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei),
-commit `b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0).
+commit [b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0).
+
+[Restriction]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Convex/Polyhedron/Path/Restriction.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section

@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.RealAlgebraic.CAD.Lazard.Basic
 public import TauCeti.Geometry.RealAlgebraic.Projection.Lazard.Lifting
 
+set_option doc.verso true
+
 /-!
 # Lifting a CAD adapted to the Lazard projection
 
@@ -19,8 +21,8 @@ is required.
 
 The distinguished variable in a CAD is coordinate zero, whereas Lazard evaluation places it
 last. The valuation conclusion therefore first renames each input by the inverse rotation and
-evaluates at `Fin.snoc (Fin.tail x) (x 0)`. The sign conclusion concerns the original input at
-`x`. Lazard valuation is not asserted to be invariant under coordinate permutations.
+evaluates at $`(x_1, \ldots, x_n, x_0)`. The sign conclusion concerns the original input at
+$`x`. Lazard valuation is not asserted to be invariant under coordinate permutations.
 
 This is a one-level projection-and-lifting theorem: its input is a CAD on which the base
 projection already has constant Lazard valuation in its specified coordinate order.
@@ -41,7 +43,7 @@ variable {n : ℕ} [NormalizedGCDMonoid (MvPolynomial (Fin n) ℝ)]
   {F : Finset (MvPolynomial (Fin (n + 1)) ℝ)}
   {B : Finset (Polynomial (MvPolynomial (Fin n) ℝ))}
 
-/-- **CAD lifting from the Lazard projection.** An analytic CAD of the base on whose cells the
+/-- *CAD lifting from the Lazard projection.* An analytic CAD of the base on whose cells the
 Lazard projection of a squarefree basis is valuation-invariant lifts to an analytic,
 sign-invariant CAD for the original family, with precisely the given base CAD as projection.
 The lifted cells also have constant Lazard valuation when the distinguished coordinate is read

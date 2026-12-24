@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Geometry.ScatteringDiagram.Path.Product
 
+set_option doc.verso true
+
 /-!
 # Consistency of wall transport
 

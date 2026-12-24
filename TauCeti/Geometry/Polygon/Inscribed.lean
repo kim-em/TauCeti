@@ -17,106 +17,114 @@ public import TauCeti.Geometry.Polygon.Subdivision
 public import TauCeti.Topology.Homotopy.Isotopy.Basic
 public import TauCeti.Topology.Instances.Real.InjectiveModPeriod
 import TauCeti.Topology.Homotopy.Isotopy.StraightenGraph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Inscribed polygons of a `C¹` loop
+# Inscribed polygons of a $`C^1` loop
 
-A closed curve `γ : ℝ → P` of period `T` carries, for each `n`, the **inscribed polygon**
-`Polygon.inscribed γ T n` whose `n` vertices are the points `γ (k * (T / n))`, `0 ≤ k < n`, in
-order. This file proves that inscribed polygons approximate an embedded `C¹` loop without
-self-intersections: if `γ` is a `C¹` map into a real normed space with nowhere vanishing derivative,
-injective modulo its period, then its inscribed polygons are simple for all large `n`
-(`Polygon.eventually_isSimple_inscribed`).
+A closed curve $`\gamma : \mathbb{R} \to P` of period $`T` carries, for each $`n`, the *inscribed
+polygon* {forward_lean}`Polygon.inscribed γ T n` whose $`n` vertices are the points
+$`\gamma(k \cdot (T / n))`, $`0 \le k < n`, in order. This file proves that inscribed polygons
+approximate an embedded $`C^1` loop without self-intersections: if $`\gamma` is a $`C^1` map into a
+real normed space with nowhere vanishing derivative, injective modulo its period, then its inscribed
+polygons are simple for all large $`n` ({forward}`Polygon.eventually_isSimple_inscribed`).
 
-Fine inscribed polygons are moreover all the same polygonal knot: for all large `n` and `m` the
-inscribed polygons with `n` and with `m` vertices are combinatorially equivalent
-(`Polygon.exists_combinatoriallyEquivalent_inscribed`), that is, related by Δ-moves and
-subdivisions of edges (`TauCeti.SimplePolygon.CombinatoriallyEquivalent`). So an embedded `C¹`
-loop determines a polygonal knot up to combinatorial equivalence, independently of the number of
-vertices used to inscribe it.
+Fine inscribed polygons are moreover all the same polygonal knot: for all large $`n` and $`m` the
+inscribed polygons with $`n` and with $`m` vertices are combinatorially equivalent
+({forward}`Polygon.exists_combinatoriallyEquivalent_inscribed`), that is, related by Δ-moves and
+subdivisions of edges ({name}`TauCeti.SimplePolygon.CombinatoriallyEquivalent`). So an embedded
+$`C^1` loop determines a polygonal knot up to combinatorial equivalence, independently of the number
+of vertices used to inscribe it.
 
-Fine inscribed polygons are also ambient isotopic to the loop: for all large `n` some ambient
-isotopy of the ambient space carries the image of `γ` onto the inscribed polygon with `n` vertices
-(`Polygon.eventually_exists_ambientIsotopy_image_inscribed`). So a knot of class `C¹` is tame, that
-is, ambient isotopic to a polygonal knot.
+Fine inscribed polygons are also ambient isotopic to the loop: for all large $`n` some ambient
+isotopy of the ambient space carries the image of $`\gamma` onto the inscribed polygon with $`n`
+vertices ({forward}`Polygon.eventually_exists_ambientIsotopy_image_inscribed`). So a knot of class
+$`C^1` is tame, that is, ambient isotopic to a polygonal knot.
 
-The polygonal knot of the loop does not change along an isotopy. If `Γ t` is a family of such
-loops, jointly `C¹` in the time `t` and the loop parameter, and each `Γ t` for `t ∈ [0, 1]` is an
-embedded loop with nowhere vanishing derivative, then the fine inscribed polygons of `Γ 0` and
-of `Γ 1` are combinatorially equivalent
-(`Polygon.exists_combinatoriallyEquivalent_inscribed_of_isotopy`). The specialisations to smooth
-embeddings of the circle, and to smooth isotopies between them, are in
-`TauCeti.KnotTheory.InscribedPolygon`.
+The polygonal knot of the loop does not change along an isotopy. If $`\Gamma t` is a family of such
+loops, jointly $`C^1` in the time $`t` and the loop parameter, and each $`\Gamma t` for
+$`t \in [0, 1]` is an embedded loop with nowhere vanishing derivative, then the fine inscribed
+polygons of $`\Gamma 0` and of $`\Gamma 1` are combinatorially equivalent
+({forward}`Polygon.exists_combinatoriallyEquivalent_inscribed_of_isotopy`). The specialisations to
+smooth embeddings of the circle, and to smooth isotopies between them, are in
+{module -checked}`TauCeti.KnotTheory.InscribedPolygon`.
 
 ## Main definitions
 
-* `Polygon.inscribed γ T n`: the polygon with vertices `γ (k * (T / n))`.
+* {forward_lean}`Polygon.inscribed γ T n`: the polygon with vertices $`\gamma(k \cdot (T / n))`.
 
 ## Main results
 
-* `Polygon.edgeSet_inscribed`: the edges of the polygon inscribed in a periodic curve.
-* `Polygon.rotate_inscribed`: relabelling an inscribed polygon cyclically starts the loop one
-  vertex later.
-* `Polygon.eventually_isSimple_inscribed`: the inscribed polygons of a `C¹` loop with nowhere
-  vanishing derivative, injective modulo its period, are eventually simple.
-* `Polygon.exists_combinatoriallyEquivalent_inscribed`: any two such inscribed polygons with
-  enough vertices are combinatorially equivalent.
-* `Polygon.exists_combinatoriallyEquivalent_inscribed_of_isotopy`: fine inscribed polygons of the
-  two ends of a `C¹` isotopy of such loops are combinatorially equivalent.
-* `Polygon.eventually_exists_ambientIsotopy_image_inscribed`: an ambient isotopy carries such a loop
-  onto each of its inscribed polygons with enough vertices.
+* {forward}`Polygon.edgeSet_inscribed`: the edges of the polygon inscribed in a periodic curve.
+* {forward}`Polygon.rotate_inscribed`: relabelling an inscribed polygon cyclically starts the loop
+  one vertex later.
+* {forward}`Polygon.eventually_isSimple_inscribed`: the inscribed polygons of a $`C^1` loop with
+  nowhere vanishing derivative, injective modulo its period, are eventually simple.
+* {forward}`Polygon.exists_combinatoriallyEquivalent_inscribed`: any two such inscribed polygons
+  with enough vertices are combinatorially equivalent.
+* {forward}`Polygon.exists_combinatoriallyEquivalent_inscribed_of_isotopy`: fine inscribed polygons
+  of the two ends of a $`C^1` isotopy of such loops are combinatorially equivalent.
+* {forward}`Polygon.eventually_exists_ambientIsotopy_image_inscribed`: an ambient isotopy carries
+  such a loop onto each of its inscribed polygons with enough vertices.
 
 ## Implementation notes
 
-The proof of `Polygon.eventually_isSimple_inscribed` compares two edges of the inscribed polygon
-`γ (k * h)`, `h = T / n`, according to how far apart their parameters are.
+The proof of {forward}`Polygon.eventually_isSimple_inscribed` compares two edges of the inscribed
+polygon $`\gamma(k \cdot h)`, $`h = T / n`, according to how far apart their parameters are.
 
-* **Nearby edges.** There is `δ > 0` such that on every window `[a, a + 3δ]` some continuous
-  linear functional `φ` makes `φ ∘ γ` strictly increasing. Two edges in one window are mapped by
-  `φ` onto intervals between the values of `φ ∘ γ` at their ends, which are disjoint unless the
-  edges are consecutive, and then meet only at the common vertex.
-* **Distant edges.** By compactness and injectivity, `‖γ (a + d) - γ a‖` is bounded below by some
-  `η > 0` when `δ ≤ d ≤ T - δ`, while every point of an edge lies within `K h` of its first vertex,
-  `K` a Lipschitz constant of `γ` on `[0, T]`. So distant edges are disjoint once `2 K h < η`.
+* *Nearby edges.* There is $`\delta > 0` such that on every window $`[a, a + 3\delta]` some
+  continuous linear functional $`\varphi` makes $`\varphi \circ \gamma` strictly increasing. Two
+  edges in one window are mapped by $`\varphi` onto intervals between the values of
+  $`\varphi \circ \gamma` at their ends, which are disjoint unless the edges are consecutive, and
+  then meet only at the common vertex.
+* *Distant edges.* By compactness and injectivity, $`\|\gamma (a + d) - \gamma a\|` is bounded below
+  by some $`\eta > 0` when $`\delta \le d \le T - \delta`, while every point of an edge lies within
+  $`K h` of its first vertex, $`K` a Lipschitz constant of $`\gamma` on $`[0, T]`. So distant edges
+  are disjoint once $`2 K h < \eta`.
 
-The proof of `Polygon.exists_combinatoriallyEquivalent_inscribed` works with polygons inscribed at
-arbitrary parameters `0 = t₀ < t₁ < ⋯ < t_N < T` whose gaps, including the gap from `t_N` to `T`,
-are at most a mesh `h` with `h ≤ δ` and `2 K h < η`. Inserting a parameter `s` between `tᵢ` and
-the next parameter `t'` inserts the vertex `γ s`, and the same comparison of nearby and distant
-parameters shows that the triangle `γ tᵢ, γ s, γ t'` meets every other edge only at `γ tᵢ` or
-`γ t'`. So the insertion is a Δ-move, or a subdivision of the edge when the three points are
-collinear, and it keeps the mesh at most `h`. Refining the uniform parameters of the polygons with
-`n` and with `m` vertices, one parameter at a time, to the union of the two sets of parameters gives
-the same polygon from both sides.
+The proof of {forward}`Polygon.exists_combinatoriallyEquivalent_inscribed` works with polygons
+inscribed at arbitrary parameters $`0 = t_0 < t_1 < \cdots < t_N < T` whose gaps, including the gap
+from $`t_N` to $`T`, are at most a mesh $`h` with $`h \le \delta` and $`2 K h < \eta`. Inserting a
+parameter $`s` between $`t_i` and the next parameter $`t'` inserts the vertex $`\gamma s`, and the
+same comparison of nearby and distant parameters shows that the triangle
+$`\gamma t_i, \gamma s, \gamma t'` meets every other edge only at $`\gamma t_i` or $`\gamma t'`. So
+the insertion is a Δ-move, or a subdivision of the edge when the three points are collinear, and it
+keeps the mesh at most $`h`. Refining the uniform parameters of the polygons with $`n` and with $`m`
+vertices, one parameter at a time, to the union of the two sets of parameters gives the same polygon
+from both sides.
 
-Along an isotopy `Γ`, the three constants `δ`, `K` and `η` are chosen uniformly, by compactness of
-`[0, 1] × [0, 2T]`, for all the loops `s ↦ Γ (τ s) (s + c)` whose time `τ s ∈ [0, 1]` is periodic,
-moves slowly in `s`, and varies little overall: the windows come from
-`ContDiff.exists_strictMonoOn_dual_comp_uncurry` and the separation from
-`TauCeti.exists_pos_le_dist_apply_add_uncurry`. For two close times `t` and `t'`, with `h = T / n`,
-one such loop is the hybrid loop `α` whose time oscillates between `t` and `t'` with period `h`: it
-passes through the `n` vertices of the polygon inscribed in `Γ t`, and halfway between them
-through the points `Γ t' (k * h + h / 2)`. Refining in `α`, in the loop `α` started half a step
-later, and in `Γ t'` started half a step later shows that the inscribed polygons of `Γ t` and
-`Γ t'` with `n` vertices are combinatorially equivalent. Stepping from time `0` to time `1` in
-steps small compared with `h` finishes the proof.
+Along an isotopy $`\Gamma`, the three constants $`\delta`, $`K` and $`\eta` are chosen uniformly, by
+compactness of $`[0, 1] \times [0, 2T]`, for all the loops $`s \mapsto \Gamma(\tau(s))(s + c)` whose
+time $`\tau s \in [0, 1]` is periodic, moves slowly in $`s`, and varies little overall: the windows
+come from {name}`ContDiff.exists_strictMonoOn_dual_comp_uncurry` and the separation from
+{name}`TauCeti.exists_pos_le_dist_apply_add_uncurry`. For two close times $`t` and $`t'`, with
+$`h = T / n`, one such loop is the hybrid loop $`\alpha` whose time oscillates between $`t` and
+$`t'` with period $`h`: it passes through the $`n` vertices of the polygon inscribed in $`\Gamma t`,
+and halfway between them through the points $`\Gamma(t', k \cdot h + h / 2)`. Refining in $`\alpha`,
+in the loop $`\alpha` started half a step later, and in $`\Gamma t'` started half a step later shows
+that the inscribed polygons of $`\Gamma t` and $`\Gamma t'` with $`n` vertices are combinatorially
+equivalent. Stepping from time $`0` to time $`1` in steps small compared with $`h` finishes the
+proof.
 
-The proof of `Polygon.eventually_exists_ambientIsotopy_image_inscribed` straightens the arcs of `γ`
-over the steps `[k h, k h + h]`, `h = T / n`, onto their chords one at a time
-(`TauCeti.AmbientIsotopy.exists_final_image_eq_segment`). For step `k` it uses a functional `φ`
-with `φ ∘ γ` strictly increasing on the window `[k h - 2 δ, k h + 2 δ]`, and the straightening
-moves only points `x` with `φ x` strictly between the values of `φ` at the ends of the arc and
-within `7 K h` of `γ (k h)`. The pieces over the other steps, arcs not yet straightened and chords
-already straightened, avoid this region. After shifting their parameters by a multiple of the
-period into `[k h - 2 δ, k h - 2 δ + T)`, either they lie in the window, entirely on one side of the
-step `k`, or their parameters differ from `k h` by between `δ` and `T - δ`, so that they stay at
-distance at least `η - K h ≥ 7 K h` from `γ (k h)`.
+The proof of {forward}`Polygon.eventually_exists_ambientIsotopy_image_inscribed` straightens the
+arcs of $`\gamma` over the steps $`[k h, k h + h]`, $`h = T / n`, onto their chords one at a time
+({name}`TauCeti.AmbientIsotopy.exists_final_image_eq_segment`). For step $`k` it uses a functional
+$`\varphi` with $`\varphi \circ \gamma` strictly increasing on the window
+$`[k h - 2 \delta, k h + 2 \delta]`, and the straightening moves only points $`x` with $`\varphi x`
+strictly between the values of $`\varphi` at the ends of the arc and within $`7 K h` of
+$`\gamma(k h)`. The pieces over the other steps, arcs not yet straightened and chords already
+straightened, avoid this region. After shifting their parameters by a multiple of the period into
+$`[k h - 2 \delta, k h - 2 \delta + T)`, either they lie in the window, entirely on one side of the
+step $`k`, or their parameters differ from $`k h` by between $`\delta` and $`T - \delta`, so that
+they stay at distance at least $`\eta - K h \ge 7 K h` from $`\gamma(k h)`.
 
 ## References
 
-* R. H. Crowell, R. H. Fox, *Introduction to Knot Theory*, Springer GTM 57 (1977), Appendix I, for
-  inscribed polygons of a knot of class `C¹`.
-* G. Burde, H. Zieschang, *Knots*, 2nd ed., De Gruyter Studies in Mathematics 5 (2003),
+* R. H. Crowell, R. H. Fox, _Introduction to Knot Theory_, Springer GTM 57 (1977), Appendix I, for
+  inscribed polygons of a knot of class $`C^1`.
+* G. Burde, H. Zieschang, _Knots_, 2nd ed., De Gruyter Studies in Mathematics 5 (2003),
   Chapter 1 §B, Definitions 1.6 and 1.7, for Δ-moves and combinatorial equivalence.
 -/
 
@@ -129,9 +137,9 @@ open Filter Function Set Topology
 
 namespace Polygon
 
-/-- The polygon **inscribed** in a curve `γ : ℝ → P` with `n` vertices at the times
-`k * (T / n)`, `0 ≤ k < n`. For a curve of period `T` its last edge returns to `γ 0`
-(`Polygon.inscribed_finRotate`). -/
+/-- The polygon *inscribed* in a curve $`\gamma : \mathbb{R} \to P` with {lean}`n` vertices at the
+times $`k \cdot (T / n)`, $`0 \le k < n`. For a curve of period {lean}`T` its last edge returns to
+{lean}`γ 0` ({forward}`Polygon.inscribed_finRotate`). -/
 def inscribed {P : Type*} (γ : ℝ → P) (T : ℝ) (n : ℕ) : Polygon P n :=
   ⟨fun k ↦ γ (k * (T / n))⟩
 
@@ -140,8 +148,8 @@ theorem inscribed_apply {P : Type*} (γ : ℝ → P) (T : ℝ) (n : ℕ) (k : Fi
     inscribed γ T n k = γ (k * (T / n)) :=
   (rfl)
 
-/-- The vertex after vertex `k` of the polygon inscribed in a curve of period `T` is the point at
-time `(k + 1) * (T / n)`, also for the last vertex. -/
+/-- The vertex after vertex {lean}`k` of the polygon inscribed in a curve of period {lean}`T` is the
+point at time $`(k + 1) \cdot (T / n)`, also for the last vertex. -/
 theorem inscribed_finRotate {P : Type*} {γ : ℝ → P} {T : ℝ} (hper : Periodic γ T) {n : ℕ}
     (k : Fin n) : inscribed γ T n (finRotate n k) = γ ((k + 1) * (T / n)) := by
   obtain _ | n := n
@@ -157,14 +165,14 @@ theorem inscribed_finRotate {P : Type*} {γ : ℝ → P} {T : ℝ} (hper : Perio
     rw [this, hper, Nat.cast_zero, zero_mul]
   · rw [Nat.cast_add_one]
 
-/-- The edge from vertex `k` of the polygon inscribed in a curve of period `T` is the segment from
-`γ (k * (T / n))` to `γ ((k + 1) * (T / n))`. -/
+/-- The edge from vertex {lean}`k` of the polygon inscribed in a curve of period {lean}`T` is the
+segment from {lean}`γ (k * (T / n))` to {lean}`γ ((k + 1) * (T / n))`. -/
 theorem edgeSet_inscribed {R V : Type*} [Ring R] [PartialOrder R] [IsOrderedRing R]
     [AddCommGroup V] [Module R V] {γ : ℝ → V} {T : ℝ} (hper : Periodic γ T) {n : ℕ} (k : Fin n) :
     (inscribed γ T n).edgeSet R k = segment R (γ (k * (T / n))) (γ ((k + 1) * (T / n))) := by
   rw [edgeSet, affineSegment_eq_segment, inscribed_apply, inscribed_finRotate hper]
 
-/-- Relabelling the polygon inscribed in a loop of period `T` cyclically gives the polygon
+/-- Relabelling the polygon inscribed in a loop of period {lean}`T` cyclically gives the polygon
 inscribed in the same loop started one vertex later. -/
 theorem rotate_inscribed {P : Type*} {γ : ℝ → P} {T : ℝ} (hper : Periodic γ T) (n : ℕ) :
     (inscribed γ T n).rotate = inscribed (fun s ↦ γ (s + T / n)) T n := by
@@ -172,16 +180,17 @@ theorem rotate_inscribed {P : Type*} {γ : ℝ → P} {T : ℝ} (hper : Periodic
     rw [rotate_apply, inscribed_finRotate hper, inscribed_apply, add_one_mul]
   exact congrArg Polygon.mk (funext h)
 
-/-- Two loops which agree at the vertices of the polygon inscribed with `n` vertices have the same
-inscribed polygon. -/
+/-- Two loops which agree at the vertices of the polygon inscribed with {lean}`n` vertices have the
+same inscribed polygon. -/
 theorem inscribed_congr {P : Type*} {γ γ' : ℝ → P} {T : ℝ} {n : ℕ}
     (h : ∀ k : Fin n, γ (k * (T / n)) = γ' (k * (T / n))) : inscribed γ T n = inscribed γ' T n :=
   congrArg Polygon.mk (funext h)
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {γ : ℝ → E} {T : ℝ}
 
-/-- Two edges of an inscribed polygon whose parameters lie in a window on which `φ ∘ γ` is strictly
-increasing meet only if they are consecutive, and then only at their common vertex. -/
+/-- Two edges of an inscribed polygon whose parameters lie in a window on which
+$`\varphi \circ \gamma` is strictly increasing meet only if they are consecutive, and then only at
+their common vertex. -/
 private theorem eq_of_mem_segment_of_mem_segment {φ : StrongDual ℝ E} {a δ h : ℝ} {r : ℕ}
     (hmono : StrictMonoOn (fun t ↦ φ (γ t)) (Icc a (a + 3 * δ))) (hh : 0 < h) (hr : 1 ≤ r)
     (hrh : r * h + h ≤ 3 * δ) {x : E} (hx : x ∈ segment ℝ (γ a) (γ (a + h)))
@@ -202,8 +211,8 @@ private theorem eq_of_mem_segment_of_mem_segment {φ : StrongDual ℝ E} {a δ h
   have : (r : ℝ) * h = 1 * h := by linarith
   exact_mod_cast mul_right_cancel₀ hh.ne' this
 
-/-- Two edges of an inscribed polygon are disjoint when `γ` moves at least `η` between their first
-vertices but less than `η / 2` along each edge. -/
+/-- Two edges of an inscribed polygon are disjoint when {lean}`γ` moves at least {lean}`η` between
+their first vertices but less than $`\eta / 2` along each edge. -/
 private theorem not_mem_segment_of_mem_segment {K : NNReal} (hK : LipschitzOnWith K γ (Icc 0 T))
     {a d h η : ℝ} (ha : 0 ≤ a) (hd : 0 ≤ d) (hh : 0 < h) (hT : a + d + h ≤ T)
     (hη : η ≤ ‖γ (a + d) - γ a‖) (hKh : 2 * K * h < η) {x : E}
@@ -219,10 +228,11 @@ private theorem not_mem_segment_of_mem_segment {K : NNReal} (hK : LipschitzOnWit
 
 /-! ### Fine meshes -/
 
-/-- The constants controlling the chords of a loop `γ` of period `T` at mesh `h`: on every window
-`[a, a + 3δ]` some `φ ∘ γ` is strictly increasing, `γ` is `K`-Lipschitz on `[0, T]`, points of
-`γ` whose parameters are between `δ` and `T - δ` apart are at distance at least `η`, and the mesh
-`h` is at most `δ` with `2 K h < η`. -/
+/-- The constants controlling the chords of a loop {lean}`γ` of period {lean}`T` at mesh {lean}`h`:
+on every window $`[a, a + 3\delta]` some $`\varphi \circ \gamma` is strictly increasing, {lean}`γ`
+is {lean}`K`-Lipschitz on $`[0, T]`, points of {lean}`γ` whose parameters are between {lean}`δ` and
+$`T - \delta` apart are at distance at least {lean}`η`, and the mesh {lean}`h` is at most {lean}`δ`
+with $`2 K h < \eta`. -/
 private structure FineMesh (γ : ℝ → E) (T δ η h : ℝ) (K : NNReal) : Prop where
   periodic : Periodic γ T
   le_delta : h ≤ δ
@@ -233,15 +243,16 @@ private structure FineMesh (γ : ℝ → E) (T δ η h : ℝ) (K : NNReal) : Pro
 
 variable {δ η h : ℝ} {K : NNReal}
 
-/-- Under `FineMesh`, the points of `γ` at parameters of `[0, T]` at most `h` apart are at most
-`K * h` apart. -/
+/-- Under {name}`FineMesh`, the points of {lean}`γ` at parameters of $`[0, T]` at most {lean}`h`
+apart are at most $`K \cdot h` apart. -/
 private theorem FineMesh.dist_le (hF : FineMesh γ T δ η h K) {u v : ℝ} (hu : u ∈ Icc 0 T)
     (hv : v ∈ Icc 0 T) (huv : |u - v| ≤ h) : dist (γ u) (γ v) ≤ K * h :=
   (hF.lipschitz.dist_le_mul u hu v hv).trans
     (mul_le_mul_of_nonneg_left (by rwa [Real.dist_eq]) K.val_nonneg)
 
-/-- Two edges `i < j` of an inscribed polygon which are consecutive across the end of the period
-meet only at their common vertex: `i` is the successor of `j`, and `x` is the vertex `i`. -/
+/-- Two edges $`i < j` of an inscribed polygon which are consecutive across the end of the period
+meet only at their common vertex: {lean}`i` is the successor of {lean}`j`, and {lean}`x` is the
+vertex {lean}`i`. -/
 private theorem FineMesh.eq_finRotate_of_mem_edges_of_wrap {h₀ : ℝ}
     (hF : FineMesh γ T δ η h₀ K) {n : ℕ} {h : ℝ} (hh : 0 < h)
     (hnh : (n : ℝ) * h = T) (hhδ : h ≤ δ)
@@ -274,8 +285,8 @@ private theorem FineMesh.eq_finRotate_of_mem_edges_of_wrap {h₀ : ℝ}
       exact_mod_cast hjn1
     rw [inscribed_apply, hi0, Nat.cast_zero, zero_mul, ← add_one_mul, this, hper]
 
-/-- **Fine inscribed polygons are simple.** If a loop satisfies `FineMesh` at mesh `h₀`, then its
-inscribed polygon with `n` vertices is simple as soon as `T / n ≤ h₀`. -/
+/-- *Fine inscribed polygons are simple.* If a loop satisfies {name}`FineMesh` at mesh {lean}`h₀`,
+then its inscribed polygon with {lean}`n` vertices is simple as soon as $`T / n \le h_0`. -/
 private theorem FineMesh.isSimple_inscribed {h₀ : ℝ} (hF : FineMesh γ T δ η h₀ K) (hT : 0 < T)
     {n : ℕ} [NeZero n] (hn : T / n ≤ h₀) : (inscribed γ T n).IsSimple ℝ := by
   have hper := hF.periodic
@@ -328,11 +339,12 @@ private theorem FineMesh.isSimple_inscribed {h₀ : ℝ} (hF : FineMesh γ T δ 
 
 /-! ### Families of loops -/
 
-/-- Constants which control, uniformly, the loops `s ↦ Γ (τ s) (s + c)` obtained from a family
-`Γ t` of loops of period `T` by letting the time move slowly with the loop parameter: for every
-time function `τ` of period `T` with values in `[0, 1]`, `lam`-Lipschitz and varying by at most
-`ρ`, and every shift `c ∈ [0, T]`, such a loop satisfies `FineMesh` with the constants `δ`, `η`
-and `K` at every mesh `h` with `h ≤ δ` and `2 K h < η`. -/
+/-- Constants which control, uniformly, the loops $`s \mapsto \Gamma(\tau(s))(s + c)` obtained from
+a family $`\Gamma t` of loops of period {lean}`T` by letting the time move slowly with the loop
+parameter: for every time function $`\tau` of period {lean}`T` with values in $`[0, 1]`,
+{lean}`lam`-Lipschitz and varying by at most {lean}`ρ`, and every shift $`c \in [0, T]`, such a loop
+satisfies {name}`FineMesh` with the constants {lean}`δ`, {lean}`η` and {lean}`K` at every mesh $`h`
+with $`h \le \delta` and $`2 K h < \eta`. -/
 private structure FineFamily (Γ : ℝ → ℝ → E) (T δ η lam ρ : ℝ) (K : NNReal) : Prop where
   lam_nonneg : 0 ≤ lam
   rho_nonneg : 0 ≤ ρ
@@ -341,9 +353,10 @@ private structure FineFamily (Γ : ℝ → ℝ → E) (T δ η lam ρ : ℝ) (K 
     (hlip : ∀ x y, |τ x - τ y| ≤ lam * |x - y|) (hvar : ∀ x y, |τ x - τ y| ≤ ρ) (hδ : h ≤ δ)
     (hη : 2 * K * h < η) : FineMesh α T δ η h K
 
-/-- **Uniform constants along a `C¹` isotopy of loops.** For a family `Γ t` of loops of period
-`T`, jointly `C¹` in the time and the loop parameter, such that each `Γ t` with `t ∈ [0, 1]` is
-injective modulo `T` with nowhere vanishing derivative, the constants of `FineFamily` exist. -/
+/-- *Uniform constants along a $`C^1` isotopy of loops.* For a family $`\Gamma t` of loops of period
+{lean}`T`, jointly $`C^1` in the time and the loop parameter, such that each $`\Gamma t` with
+$`t \in [0, 1]` is injective modulo {lean}`T` with nowhere vanishing derivative, the constants of
+{name}`FineFamily` exist. -/
 private theorem exists_fineFamily {Γ : ℝ → ℝ → E} (hΓ : ContDiff ℝ 1 (uncurry Γ))
     (hper : ∀ t ∈ Icc (0 : ℝ) 1, Periodic (Γ t) T)
     (hinj : ∀ t ∈ Icc (0 : ℝ) 1, ∀ s s', Γ t s = Γ t s' → ∃ k : ℤ, s = s' + k * T)
@@ -405,8 +418,8 @@ private theorem exists_fineFamily {Γ : ℝ → ℝ → E} (hΓ : ContDiff ℝ 1
     linarith [norm_sub_le_norm_sub_add_norm_sub (Γ (τ (a + d)) (a + c + d)) (Γ (τ a) (a + c))
       (Γ (τ (a + d)) (a + c)), norm_sub_rev (Γ (τ a) (a + c)) (Γ (τ (a + d)) (a + c))]
 
-/-- A loop of the family at a fixed time `t ∈ [0, 1]`, shifted by `c ∈ [0, T]`, satisfies
-`FineMesh`. -/
+/-- A loop of the family at a fixed time $`t \in [0, 1]`, shifted by $`c \in [0, T]`, satisfies
+{name}`FineMesh`. -/
 private theorem FineFamily.fineMesh_const {Γ : ℝ → ℝ → E} {lam ρ : ℝ}
     (hF : FineFamily Γ T δ η lam ρ K) {α : ℝ → E} {t c : ℝ} (hα : ∀ s, α s = Γ t (s + c))
     (ht : t ∈ Icc (0 : ℝ) 1) (hc : c ∈ Icc 0 T) (hδ : h ≤ δ) (hη : 2 * K * h < η) :
@@ -415,8 +428,8 @@ private theorem FineFamily.fineMesh_const {Γ : ℝ → ℝ → E} {lam ρ : ℝ
     (fun _ _ ↦ by simpa using mul_nonneg hF.lam_nonneg (abs_nonneg _))
     (fun _ _ ↦ by simpa using hF.rho_nonneg) hδ hη
 
-/-- The constants of `FineMesh` exist for a `C¹` loop with nowhere vanishing derivative, injective
-modulo its period: they are those of the constant family. -/
+/-- The constants of {name}`FineMesh` exist for a $`C^1` loop with nowhere vanishing derivative,
+injective modulo its period: they are those of the constant family. -/
 private theorem exists_fineMesh (hT : 0 < T) (hγ : ContDiff ℝ 1 γ) (hper : Periodic γ T)
     (hinj : ∀ s t, γ s = γ t → ∃ k : ℤ, s = t + k * T) (hderiv : ∀ t, deriv γ t ≠ 0) :
     ∃ (δ η h : ℝ) (K : NNReal), 0 < h ∧ FineMesh γ T δ η h K := by
@@ -433,10 +446,10 @@ private theorem exists_fineMesh (hT : 0 < T) (hγ : ContDiff ℝ 1 γ) (hper : P
   have h₁ : h * (2 * K + 1) ≤ η := (le_div_iff₀ (by positivity)).1 (min_le_right _ _)
   linarith
 
-/-- **Inscribed polygons of a `C¹` loop are eventually simple.** Let `γ : ℝ → E` be a `C¹` curve
-of period `T > 0` in a real normed space, with nowhere vanishing derivative, injective modulo `T`.
-Then for all large `n` the polygon inscribed in `γ` with `n` vertices `γ (k * (T / n))` is
-simple. -/
+/-- *Inscribed polygons of a $`C^1` loop are eventually simple.* Let $`\gamma : \mathbb{R} \to E` be
+a $`C^1` curve of period $`T > 0` in a real normed space, with nowhere vanishing derivative,
+injective modulo {lean}`T`. Then for all large $`n` the polygon inscribed in {lean}`γ` with $`n`
+vertices $`\gamma(k \cdot (T / n))` is simple. -/
 theorem eventually_isSimple_inscribed (hT : 0 < T) (hγ : ContDiff ℝ 1 γ) (hper : Periodic γ T)
     (hinj : ∀ s t, γ s = γ t → ∃ k : ℤ, s = t + k * T) (hderiv : ∀ t, deriv γ t ≠ 0) :
     ∀ᶠ n in atTop, (inscribed γ T n).IsSimple ℝ := by
@@ -450,15 +463,15 @@ theorem eventually_isSimple_inscribed (hT : 0 < T) (hγ : ContDiff ℝ 1 γ) (hp
 
 section Refinement
 
-/-- Under `FineMesh`, the points of `γ` at parameters in `[a, a']`, with `0 ≤ a`, `a' ≤ a + h` and
-`a' ≤ T`, lie within `K * h` of `γ a`. -/
+/-- Under {name}`FineMesh`, the points of {lean}`γ` at parameters in $`[a, a']`, with $`0 \le a`,
+$`a' \le a + h` and $`a' \le T`, lie within $`K \cdot h` of {lean}`γ a`. -/
 private theorem FineMesh.dist_le_of_mem_Icc (hF : FineMesh γ T δ η h K) {a a' u : ℝ} (ha : 0 ≤ a)
     (ha' : a' ≤ a + h) (haT : a' ≤ T) (hu : u ∈ Icc a a') : dist (γ u) (γ a) ≤ K * h :=
   hF.dist_le ⟨by linarith [hu.1], by linarith [hu.2]⟩ ⟨ha, by linarith [hu.1, hu.2]⟩
     (abs_le.2 ⟨by linarith [hu.1, hu.2], by linarith [hu.2]⟩)
 
-/-- Under `FineMesh`, the triangle on `γ a`, `γ s`, `γ a'` with `a ≤ s ≤ a' ≤ a + h` lies within
-`K * h` of `γ a`. -/
+/-- Under {name}`FineMesh`, the triangle on {lean}`γ a`, {lean}`γ s`, {lean}`γ a'` with
+$`a \le s \le a' \le a + h` lies within $`K \cdot h` of {lean}`γ a`. -/
 private theorem FineMesh.dist_le_of_mem_convexHull (hF : FineMesh γ T δ η h K) {a s a' : ℝ}
     (ha : 0 ≤ a) (has : a ≤ s) (hsa' : s ≤ a') (ha' : a' ≤ a + h) (haT : a' ≤ T) {x : E}
     (hx : x ∈ convexHull ℝ {γ a, γ s, γ a'}) : dist x (γ a) ≤ K * h := by
@@ -468,8 +481,8 @@ private theorem FineMesh.dist_le_of_mem_convexHull (hF : FineMesh γ T δ η h K
     hF.dist_le_of_mem_Icc ha ha' haT ⟨has, hsa'⟩,
     hF.dist_le_of_mem_Icc ha ha' haT ⟨has.trans hsa', le_rfl⟩]
 
-/-- Under `FineMesh`, the chord from `γ b` to `γ b'` with `b ≤ b' ≤ b + h` lies within `K * h` of
-`γ b`. -/
+/-- Under {name}`FineMesh`, the chord from {lean}`γ b` to {lean}`γ b'` with $`b \le b' \le b + h`
+lies within $`K \cdot h` of {lean}`γ b`. -/
 private theorem FineMesh.dist_le_of_mem_segment (hF : FineMesh γ T δ η h K) {b b' : ℝ}
     (hb : 0 ≤ b) (hbb' : b ≤ b') (hb' : b' ≤ b + h) (hbT : b' ≤ T) {x : E}
     (hx : x ∈ segment ℝ (γ b) (γ b')) : dist x (γ b) ≤ K * h :=
@@ -477,8 +490,9 @@ private theorem FineMesh.dist_le_of_mem_segment (hF : FineMesh γ T δ η h K) {
     (hF.dist_le_of_mem_Icc hb hb' hbT ⟨le_rfl, hbb'⟩)
     (hF.dist_le_of_mem_Icc hb hb' hbT ⟨hbb', le_rfl⟩) hx
 
-/-- Under `FineMesh`, a point within `K * h` of both `γ a` and `γ b` excludes any two parameters
-`c ∈ [0, T]` and `c + d` with `d ∈ [δ, T - δ]` at which `γ` takes the values `γ a` and `γ b`. -/
+/-- Under {name}`FineMesh`, a point within $`K \cdot h` of both {lean}`γ a` and {lean}`γ b` excludes
+any two parameters $`c \in [0, T]` and $`c + d` with $`d \in [\delta, T - \delta]` at which
+{lean}`γ` takes the values {lean}`γ a` and {lean}`γ b`. -/
 private theorem FineMesh.false_of_dist_le_of_dist_le (hF : FineMesh γ T δ η h K) {a b : ℝ}
     {x : E} (hxa : dist x (γ a) ≤ K * h) (hxb : dist x (γ b) ≤ K * h) {c d : ℝ}
     (hc : c ∈ Icc 0 T) (hd : d ∈ Icc δ (T - δ))
@@ -487,10 +501,10 @@ private theorem FineMesh.false_of_dist_le_of_dist_le (hF : FineMesh γ T δ η h
   rcases hcd with ⟨h₁, h₂⟩ | ⟨h₁, h₂⟩ <;> rw [h₁, h₂] at this <;>
     linarith [dist_triangle_left (γ b) (γ a) x, dist_comm (γ b) (γ a), hF.lt_sep]
 
-/-- **Chords of a fine mesh meet only at their ends.** Let `[a, a']` and `[b, b']` be parameter
-intervals in `[0, T]` of lengths at most `h`, with disjoint interiors, and `a ≤ s ≤ a'`. Then the
-triangle with vertices `γ a`, `γ s`, `γ a'` meets the chord from `γ b` to `γ b'` at most in
-`γ a` and `γ a'`. -/
+/-- *Chords of a fine mesh meet only at their ends.* Let $`[a, a']` and $`[b, b']` be parameter
+intervals in $`[0, T]` of lengths at most {lean}`h`, with disjoint interiors, and $`a \le s \le a'`.
+Then the triangle with vertices {lean}`γ a`, {lean}`γ s`, {lean}`γ a'` meets the chord from
+{lean}`γ b` to {lean}`γ b'` at most in {lean}`γ a` and {lean}`γ a'`. -/
 private theorem FineMesh.eq_of_mem_convexHull_of_mem_segment (hF : FineMesh γ T δ η h K)
     {a s a' b b' : ℝ} (ha : 0 ≤ a) (has : a ≤ s) (hsa' : s ≤ a') (ha' : a' ≤ a + h)
     (haT : a' ≤ T) (hb : 0 ≤ b) (hbb' : b < b') (hb' : b' ≤ b + h) (hbT : b' ≤ T)
@@ -547,20 +561,21 @@ private theorem FineMesh.eq_of_mem_convexHull_of_mem_segment (hF : FineMesh γ T
       exact (far b (a - b) ⟨hb, by linarith⟩ ⟨by linarith, by linarith⟩
         (.inr ⟨by rw [add_sub_cancel], rfl⟩)).elim
 
-/-- Parameters `0 = t 0 < t 1 < ⋯ < t N < T` of the vertices of a polygon inscribed in a loop of
-period `T`, in which every parameter is followed, within `h`, by a later one or by `T`. -/
+/-- Parameters $`0 = t 0 < t 1 < \cdots < t N < T` of the vertices of a polygon inscribed in a loop
+of period {lean}`T`, in which every parameter is followed, within {lean}`h`, by a later one or by
+{lean}`T`. -/
 private structure IsMesh (T h : ℝ) {N : ℕ} (t : Fin (N + 1) → ℝ) : Prop where
   strictMono : StrictMono t
   zero : t 0 = 0
   last_lt : t (Fin.last N) < T
   exists_lt_le : ∀ x ∈ range t, ∃ y ∈ insert T (range t), x < y ∧ y ≤ x + h
 
-/-- The polygon with vertices `γ (t k)`. -/
+/-- The polygon with vertices $`\gamma(t(k))`. -/
 private def paramPolygon (γ : ℝ → E) {N : ℕ} (t : Fin (N + 1) → ℝ) : Polygon E (N + 1) :=
   ⟨fun k ↦ γ (t k)⟩
 
-/-- The parameter at which the edge from vertex `k` ends: that of the next vertex, or `T` for the
-last vertex. -/
+/-- The parameter at which the edge from vertex {lean}`k` ends: that of the next vertex, or
+{lean}`T` for the last vertex. -/
 private def nextParam (T : ℝ) {N : ℕ} (t : Fin (N + 1) → ℝ) (k : Fin (N + 1)) : ℝ :=
   if k = Fin.last N then T else t (k + 1)
 
@@ -619,9 +634,9 @@ private theorem edgeSet_paramPolygon (hper : Periodic γ T) (ht : IsMesh T h t) 
     (paramPolygon γ t).edgeSet ℝ k = segment ℝ (γ (t k)) (γ (nextParam T t k)) := by
   rw [edgeSet, affineSegment_eq_segment, apply_nextParam hper ht, paramPolygon_apply]
 
-/-- **Inserting a vertex into a fine inscribed polygon is an elementary move.** Inserting the
-vertex `γ s`, for a parameter `s` strictly inside the edge from vertex `i`, is a Δ-move, or, when
-`γ s` happens to lie on that edge, a subdivision. -/
+/-- *Inserting a vertex into a fine inscribed polygon is an elementary move.* Inserting the vertex
+{lean}`γ s`, for a parameter {lean}`s` strictly inside the edge from vertex {lean}`i`, is a Δ-move,
+or, when {lean}`γ s` happens to lie on that edge, a subdivision. -/
 private theorem FineMesh.exists_combinatoriallyEquivalent_insertVertex
     (hF : FineMesh γ T δ η h K) (ht : IsMesh T h t) (hp : (paramPolygon γ t).IsSimple ℝ)
     (i : Fin (N + 1)) {s : ℝ} (hs : s ∈ Ioo (t i) (nextParam T t i)) :
@@ -676,7 +691,8 @@ private theorem FineMesh.exists_combinatoriallyEquivalent_insertVertex
     exact ⟨θ, Ioo_subset_Icc_self hθ', hc⟩
 
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] in
-/-- Inserting the parameter `s` after `t i` inserts the vertex `γ s` after vertex `i`. -/
+/-- Inserting the parameter {lean}`s` after {lean}`t i` inserts the vertex {lean}`γ s` after vertex
+{lean}`i`. -/
 private theorem paramPolygon_insertNth (i : Fin (N + 1)) (s : ℝ) :
     paramPolygon γ (Fin.insertNth i.succ s t) = (paramPolygon γ t).insertVertex i (γ s) := by
   have : (paramPolygon γ (Fin.insertNth i.succ s t)).vertices =
@@ -709,7 +725,7 @@ private theorem IsMesh.insertNth (ht : IsMesh T h t) {i : Fin (N + 1)} {s : ℝ}
     · obtain ⟨y, hy, hxy⟩ := ht.exists_lt_le x hx
       exact ⟨y, insert_subset_insert (subset_insert _ _) hy, hxy⟩
 
-/-- A parameter in `[0, T)` which is not a parameter of the mesh lies strictly inside a gap. -/
+/-- A parameter in $`[0, T)` which is not a parameter of the mesh lies strictly inside a gap. -/
 private theorem IsMesh.exists_mem_Ioo (ht : IsMesh T h t) {a : ℝ} (ha : a ∈ Ico 0 T)
     (hat : a ∉ range t) : ∃ i, a ∈ Ioo (t i) (nextParam T t i) := by
   classical
@@ -724,7 +740,7 @@ private theorem IsMesh.exists_mem_Ioo (ht : IsMesh T h t) {a : ℝ} (ha : a ∈ 
     exact (S.le_max' _ (by simp [S, hle])).not_gt
       (Fin.lt_add_one_iff.2 (Fin.lt_last_iff_ne_last.2 hl))
 
-/-- **Refining a fine inscribed polygon.** Adding finitely many parameters in `[0, T)` to a fine
+/-- *Refining a fine inscribed polygon.* Adding finitely many parameters in $`[0, T)` to a fine
 mesh gives a fine mesh whose polygon is combinatorially equivalent to the original one. -/
 private theorem FineMesh.exists_combinatoriallyEquivalent_union (hF : FineMesh γ T δ η h K)
     (A : Finset ℝ) (hA : ∀ a ∈ A, a ∈ Ico 0 T) (ht : IsMesh T h t)
@@ -749,12 +765,12 @@ private theorem FineMesh.exists_combinatoriallyEquivalent_union (hF : FineMesh �
     exact paramPolygon_insertNth i a
 
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] in
-/-- The inscribed polygon with `N + 1` vertices is the polygon of the uniform mesh. -/
+/-- The inscribed polygon with $`N + 1` vertices is the polygon of the uniform mesh. -/
 private theorem inscribed_eq_paramPolygon :
     inscribed γ T (N + 1) = paramPolygon γ fun k : Fin (N + 1) ↦ (k : ℝ) * (T / (N + 1 : ℕ)) :=
   (rfl)
 
-/-- The uniform parameters `k * (T / (N + 1))` form a mesh of gap `T / (N + 1)`. -/
+/-- The uniform parameters $`k \cdot (T / (N + 1))` form a mesh of gap $`T / (N + 1)`. -/
 private theorem isMesh_uniform (hT : 0 < T) (hh : T / (N + 1 : ℕ) ≤ h) :
     IsMesh T h fun k : Fin (N + 1) ↦ (k : ℝ) * (T / (N + 1 : ℕ)) := by
   have hpos : 0 < T / (N + 1 : ℕ) := by positivity
@@ -775,10 +791,10 @@ private theorem isMesh_uniform (hT : 0 < T) (hh : T / (N + 1 : ℕ) ≤ h) :
       linarith
 
 
-/-- **Fine inscribed polygons of one loop are combinatorially equivalent.** If a loop satisfies
-`FineMesh` at mesh `h`, its inscribed polygons with `n` and with `m` vertices are combinatorially
-equivalent as soon as `T / n ≤ h` and `T / m ≤ h`: both are refined, one vertex at a time, to the
-polygon inscribed at the union of their parameters. -/
+/-- *Fine inscribed polygons of one loop are combinatorially equivalent.* If a loop satisfies
+{name}`FineMesh` at mesh {lean}`h`, its inscribed polygons with {lean}`n` and with {lean}`m`
+vertices are combinatorially equivalent as soon as $`T / n \le h` and $`T / m \le h`: both are
+refined, one vertex at a time, to the polygon inscribed at the union of their parameters. -/
 private theorem FineMesh.combinatoriallyEquivalent_inscribed (hF : FineMesh γ T δ η h K)
     (hT : 0 < T) {n m : ℕ} [NeZero n] [NeZero m] (hn : T / n ≤ h) (hm : T / m ≤ h)
     (hsn : (inscribed γ T n).IsSimple ℝ) (hsm : (inscribed γ T m).IsSimple ℝ) :
@@ -812,12 +828,13 @@ private theorem FineMesh.combinatoriallyEquivalent_inscribed (hF : FineMesh γ T
   obtain rfl := (ht₁.strictMono.range_inj_of_wellFoundedLT ht₂.strictMono).1 hr
   exact he₁.trans he₂.symm
 
-/-- **Fine inscribed polygons of a `C¹` loop are combinatorially equivalent.** Let `γ : ℝ → E` be
-a `C¹` curve of period `T > 0` in a real normed space, with nowhere vanishing derivative, injective
-modulo `T`. Then for all large `n` and `m` the inscribed polygons with `n` and with `m` vertices,
-which are simple by `Polygon.eventually_isSimple_inscribed`, are related by Δ-moves and
-subdivisions of edges: both are refined, one vertex at a time, to the polygon inscribed at the
-union of their parameters. -/
+/-- *Fine inscribed polygons of a $`C^1` loop are combinatorially equivalent.* Let
+$`\gamma : \mathbb{R} \to E` be a $`C^1` curve of period $`T > 0` in a real normed space, with
+nowhere vanishing derivative, injective modulo {lean}`T`. Then for all large $`n` and $`m` the
+inscribed polygons with $`n` and with $`m` vertices, which are simple by
+{name}`Polygon.eventually_isSimple_inscribed`, are related by Δ-moves and subdivisions of edges:
+both are refined, one vertex at a time, to the polygon inscribed at the union of their parameters.
+-/
 theorem exists_combinatoriallyEquivalent_inscribed (hT : 0 < T) (hγ : ContDiff ℝ 1 γ)
     (hper : Periodic γ T) (hinj : ∀ s t, γ s = γ t → ∃ k : ℤ, s = t + k * T)
     (hderiv : ∀ t, deriv γ t ≠ 0) :
@@ -838,8 +855,9 @@ section Isotopy
 
 open TauCeti.SimplePolygon (CombinatoriallyEquivalent combinatoriallyEquivalent_rotate)
 
-/-- The time `s ↦ t + (t' - t) (1 - cos (2π s / h)) / 2`, oscillating between `t` and `t'` with
-period `h`: it is `t` at the multiples of `h` and `t'` halfway between them. -/
+/-- The time $`s \mapsto t + (t' - t)(1 - \cos(2\pi s / h)) / 2`, oscillating between {lean}`t` and
+{lean}`t'` with period {lean}`h`: it is {lean}`t` at the multiples of {lean}`h` and {lean}`t'`
+halfway between them. -/
 private def cosTime (t t' h s : ℝ) : ℝ :=
   t + (t' - t) * ((1 - Real.cos (2 * Real.pi * s / h)) / 2)
 
@@ -875,7 +893,7 @@ private theorem cosTime_sub_cosTime (t t' h x y : ℝ) :
   rw [cosTime, cosTime]
   ring
 
-/-- The oscillating time is `|t' - t| π / h`-Lipschitz. -/
+/-- The oscillating time is $`|t' - t| \pi / h`-Lipschitz. -/
 private theorem abs_cosTime_sub_le {t t' h : ℝ} (hh : 0 < h) (x y : ℝ) :
     |cosTime t t' h x - cosTime t t' h y| ≤ |t' - t| * Real.pi / h * |x - y| := by
   have hcos := Real.abs_cos_sub_cos_le (2 * Real.pi * y / h) (2 * Real.pi * x / h)
@@ -886,7 +904,7 @@ private theorem abs_cosTime_sub_le {t t' h : ℝ} (hh : 0 < h) (x y : ℝ) :
       ≤ |t' - t| / 2 * (2 * Real.pi / h * |x - y|) := by gcongr
     _ = |t' - t| * Real.pi / h * |x - y| := by ring
 
-/-- The oscillating time varies by at most `|t' - t|`. -/
+/-- The oscillating time varies by at most $`|t' - t|`. -/
 private theorem abs_cosTime_sub_le_abs (t t' h x y : ℝ) :
     |cosTime t t' h x - cosTime t t' h y| ≤ |t' - t| := by
   have h₁ := Real.abs_cos_le_one (2 * Real.pi * y / h)
@@ -898,9 +916,9 @@ private theorem abs_cosTime_sub_le_abs (t t' h x y : ℝ) :
       ≤ |t' - t| / 2 * 2 := by gcongr
     _ = |t' - t| := by ring
 
-/-- **Half a step later.** If a loop `γ` and its shift `γ (· + T / n / 2)` by half a step satisfy
-`FineMesh` at mesh `T / n`, their inscribed polygons with `n` vertices are combinatorially
-equivalent: refine to `2 n` vertices, relabel by a rotation and coarsen. -/
+/-- *Half a step later.* If a loop {lean}`γ` and its shift $`\gamma (\cdot + T / n / 2)` by half a
+step satisfy {name}`FineMesh` at mesh $`T / n`, their inscribed polygons with {lean}`n` vertices are
+combinatorially equivalent: refine to $`2 n` vertices, relabel by a rotation and coarsen. -/
 private theorem FineMesh.combinatoriallyEquivalent_inscribed_shift {n : ℕ} [NeZero n]
     (hF : FineMesh γ T δ η (T / n) K)
     (hF₂ : FineMesh (fun s ↦ γ (s + T / n / 2)) T δ η (T / n) K) (hT : 0 < T)
@@ -926,9 +944,9 @@ private theorem FineMesh.combinatoriallyEquivalent_inscribed_shift {n : ℕ} [Ne
   exact (hF.combinatoriallyEquivalent_inscribed hT le_rfl h2nh _ _).trans
     (q.trans (hF₂.combinatoriallyEquivalent_inscribed hT h2nh le_rfl _ _))
 
-/-- **One step of an isotopy.** For times `t, t' ∈ [0, 1]` close compared with the mesh
-`h = T / n`, the inscribed polygons of `Γ t` and of `Γ t'` with `n` vertices are combinatorially
-equivalent. -/
+/-- *One step of an isotopy.* For times $`t, t' \in [0, 1]` close compared with the mesh
+$`h = T / n`, the inscribed polygons of {lean}`Γ t` and of {lean}`Γ t'` with {lean}`n` vertices are
+combinatorially equivalent. -/
 private theorem FineFamily.combinatoriallyEquivalent_inscribed {Γ : ℝ → ℝ → E} {lam ρ : ℝ}
     (hF : FineFamily Γ T δ η lam ρ K) (hT : 0 < T) {n : ℕ} [NeZero n] (hδ : T / n ≤ δ)
     (hη : 2 * K * (T / n) < η) {t t' : ℝ}
@@ -990,13 +1008,14 @@ private theorem FineFamily.combinatoriallyEquivalent_inscribed {Γ : ℝ → ℝ
     (hFβ₂.isSimple_inscribed hT le_rfl)).symm
   exact q₁.trans <| q₂.trans <| q₅.trans q₆
 
-/-- **Fine inscribed polygons are invariant under isotopy.** Let `Γ : ℝ → ℝ → E` be a family of
-loops of period `T > 0` in a real normed space, jointly `C¹` in the time `t` and the loop
-parameter, such that each loop `Γ t` with `t ∈ [0, 1]` is periodic, injective modulo `T` and has
-nowhere vanishing derivative. Then for all large `n` and `m` the inscribed polygons of `Γ 0` with
-`n` vertices and of `Γ 1` with `m` vertices, which are simple by
-`Polygon.eventually_isSimple_inscribed`, are related by Δ-moves and subdivisions of edges. So
-isotopic embedded `C¹` loops determine the same polygonal knot up to combinatorial equivalence. -/
+/-- *Fine inscribed polygons are invariant under isotopy.* Let
+$`\Gamma : \mathbb{R} \to \mathbb{R} \to E` be a family of loops of period $`T > 0` in a real normed
+space, jointly $`C^1` in the time $`t` and the loop parameter, such that each loop $`\Gamma t` with
+$`t \in [0, 1]` is periodic, injective modulo {lean}`T` and has nowhere vanishing derivative. Then
+for all large $`n` and $`m` the inscribed polygons of {lean}`Γ 0` with $`n` vertices and of
+{lean}`Γ 1` with $`m` vertices, which are simple by {name}`Polygon.eventually_isSimple_inscribed`,
+are related by Δ-moves and subdivisions of edges. So isotopic embedded $`C^1` loops determine the
+same polygonal knot up to combinatorial equivalence. -/
 theorem exists_combinatoriallyEquivalent_inscribed_of_isotopy {Γ : ℝ → ℝ → E} (hT : 0 < T)
     (hΓ : ContDiff ℝ 1 (uncurry Γ)) (hper : ∀ t ∈ Icc (0 : ℝ) 1, Periodic (Γ t) T)
     (hinj : ∀ t ∈ Icc (0 : ℝ) 1, ∀ s s', Γ t s = Γ t s' → ∃ k : ℤ, s = s' + k * T)
@@ -1055,15 +1074,15 @@ theorem exists_combinatoriallyEquivalent_inscribed_of_isotopy {Γ : ℝ → ℝ 
 
 end Isotopy
 
-/-! ### Straightening a `C¹` loop onto an inscribed polygon -/
+/-! ### Straightening a $`C^1` loop onto an inscribed polygon -/
 
 section AmbientIsotopy
 
-/-- While the arc of `γ` over `[k h, k h + h]` is straightened, the other pieces stay put: for a
-uniform mesh `h = T / n` of a `T`-periodic curve, fine compared with the window `4 δ` on which
-`φ ∘ γ` is strictly increasing and with the separation constant `η` of `γ`, no point of the arc
-or of the chord over another step `[j h, j h + h]` lies in the region moved by
-`TauCeti.AmbientIsotopy.exists_final_image_eq_segment`. -/
+/-- While the arc of {lean}`γ` over $`[k h, k h + h]` is straightened, the other pieces stay put:
+for a uniform mesh $`h = T / n` of a {lean}`T`-periodic curve, fine compared with the window
+$`4 \delta` on which $`\varphi \circ \gamma` is strictly increasing and with the separation constant
+{lean}`η` of {lean}`γ`, no point of the arc or of the chord over another step $`[j h, j h + h]` lies
+in the region moved by {name}`TauCeti.AmbientIsotopy.exists_final_image_eq_segment`. -/
 private theorem notMem_straightenRegion {n j k : ℕ} (hj : j < n) (hk : k < n) (hjk : j ≠ k)
     (hT : 0 < T) (hper : Periodic γ T) {h δ η : ℝ} {K : NNReal} (hh : 0 < h) (hnh : n * h = T)
     (hhδ : h ≤ δ) (hKη : 8 * (K * h) ≤ η) (hK : LipschitzOnWith K γ (Icc 0 T))
@@ -1123,9 +1142,9 @@ private theorem notMem_straightenRegion {n j k : ℕ} (hj : j < n) (hk : k < n) 
       rw [norm_sub_rev (γ c) x] at this
       linarith
 
-/-- Straightening the arc of a `T`-periodic curve `γ` over the step `[k h, k h + h]` of a uniform
-mesh `h = T / n` carries the curve made of the chords over the first `k` steps and of the arcs over
-the remaining ones onto the one with `k + 1` chords. -/
+/-- Straightening the arc of a {lean}`T`-periodic curve {lean}`γ` over the step $`[k h, k h + h]` of
+a uniform mesh $`h = T / n` carries the curve made of the chords over the first {lean}`k` steps and
+of the arcs over the remaining ones onto the one with $`k + 1` chords. -/
 private theorem exists_ambientIsotopy_final_image_step {n k : ℕ} (hk : k < n) (hT : 0 < T)
     (hγ : Continuous γ) (hper : Periodic γ T) {h δ η : ℝ} {K : NNReal} (hh : 0 < h)
     (hnh : n * h = T) (hhδ : h ≤ δ) (hδT : 2 * δ ≤ T) (hKη : 8 * (K * h) ≤ η)
@@ -1181,11 +1200,11 @@ private theorem exists_ambientIsotopy_final_image_step {n k : ℕ} (hk : k < n) 
       · exact ⟨y, ⟨j, hj, Or.inl ⟨by omega, hy⟩⟩, hfix j hj hjk y (Or.inr hy)⟩
       · exact ⟨y, ⟨j, hj, Or.inr ⟨by omega, hy⟩⟩, hfix j hj hjk y (Or.inl hy)⟩
 
-/-- The inscribed polygon with `n` vertices of a continuous `T`-periodic curve `γ` is ambient
-isotopic to `γ`, provided the mesh `T / n` is fine compared with the window `4 δ` on which some
-`φ ∘ γ` is strictly increasing, with the separation constant `η` of `γ` and with a Lipschitz
-constant `K` of `γ`. The arcs of `γ` over the steps of the mesh are straightened onto their chords
-one at a time. -/
+/-- The inscribed polygon with {lean}`n` vertices of a continuous {lean}`T`-periodic curve {lean}`γ`
+is ambient isotopic to {lean}`γ`, provided the mesh $`T / n` is fine compared with the window
+$`4 \delta` on which some $`\varphi \circ \gamma` is strictly increasing, with the separation
+constant {lean}`η` of {lean}`γ` and with a Lipschitz constant {lean}`K` of {lean}`γ`. The arcs of
+{lean}`γ` over the steps of the mesh are straightened onto their chords one at a time. -/
 private theorem exists_ambientIsotopy_image_inscribed_of_mesh {n : ℕ} (hn : 0 < n) (hT : 0 < T)
     (hγ : Continuous γ) (hper : Periodic γ T) {δ η : ℝ} {K : NNReal} (hhδ : T / n ≤ δ)
     (hδT : 2 * δ ≤ T) (hKη : 8 * (K * (T / n)) ≤ η)
@@ -1245,11 +1264,12 @@ private theorem exists_ambientIsotopy_image_inscribed_of_mesh {n : ℕ} (hn : 0 
   obtain ⟨Φ, hΦ⟩ := hstage n le_rfl
   exact ⟨Φ, hΦ.trans hCn⟩
 
-/-- **Fine inscribed polygons of a `C¹` loop are ambient isotopic to it.** Let `γ : ℝ → E` be a
-`C¹` curve of period `T > 0` in a real normed space, with nowhere vanishing derivative, injective
-modulo `T`. Then for all large `n` some ambient isotopy of `E` carries the image of `γ` onto the
-inscribed polygon with `n` vertices, which is simple by `Polygon.eventually_isSimple_inscribed`.
-So a knot of class `C¹` is tame: it is ambient isotopic to a polygonal knot. -/
+/-- *Fine inscribed polygons of a $`C^1` loop are ambient isotopic to it.* Let
+$`\gamma : \mathbb{R} \to E` be a $`C^1` curve of period $`T > 0` in a real normed space, with
+nowhere vanishing derivative, injective modulo {lean}`T`. Then for all large $`n` some ambient
+isotopy of {lean}`E` carries the image of {lean}`γ` onto the inscribed polygon with $`n` vertices,
+which is simple by {name}`Polygon.eventually_isSimple_inscribed`. So a knot of class $`C^1` is tame:
+it is ambient isotopic to a polygonal knot. -/
 theorem eventually_exists_ambientIsotopy_image_inscribed (hT : 0 < T) (hγ : ContDiff ℝ 1 γ)
     (hper : Periodic γ T) (hinj : ∀ s t, γ s = γ t → ∃ k : ℤ, s = t + k * T)
     (hderiv : ∀ t, deriv γ t ≠ 0) :

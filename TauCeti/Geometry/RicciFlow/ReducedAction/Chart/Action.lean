@@ -10,6 +10,8 @@ public import TauCeti.Analysis.Calculus.Variational.QuadraticAction.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.NondegenerateMetric.Basic
 import TauCeti.Geometry.Manifold.Riemannian.FirstVariation.ChartAction
 
+set_option doc.verso true
+
 /-!
 # The chart expression for the reduced action
 
@@ -20,9 +22,10 @@ same identity using its interval-integrable coordinate velocity.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, proof of Lemma 7.2.
-* The reduced-action developments in `frenzymath/lean-eval-submissions` and
-  `frenzymath/PoincareConjecture`.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, proof of Lemma 7.2.
+* The reduced-action developments in
+  [frenzymath/lean-eval-submissions](https://github.com/frenzymath/lean-eval-submissions) and
+  [frenzymath/PoincareConjecture](https://github.com/frenzymath/PoincareConjecture).
 -/
 
 public section
@@ -40,7 +43,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   (g : ℝ → ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
 
-/-- On an ordered interval `a ≤ b` and for a path in the chart source, the chart action
+/-- On an ordered interval $`a \le b` and for a path in the chart source, the chart action
 agrees with the intrinsic square-time reduced action if the coordinate velocity lifts
 almost everywhere to the curve velocity. -/
 theorem quadraticAction_eq_regularizedReducedAction {a b T : ℝ} (hab : a ≤ b)

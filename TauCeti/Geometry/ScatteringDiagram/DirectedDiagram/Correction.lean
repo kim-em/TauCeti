@@ -9,20 +9,25 @@ public import TauCeti.Geometry.ScatteringDiagram.DirectedDiagram.Obstruction
 public import TauCeti.Geometry.ScatteringDiagram.DirectedDiagram.Restriction
 import TauCeti.Geometry.ScatteringDiagram.Path.CentralDifference.BCH
 
+set_option doc.verso true
+
 /-!
 # Transport under central corrections of directed scattering diagrams
 
-Retain all walls active at order `k`. At order `k + 1` the deleted walls have
+Retain all walls active at order $`k`. At order $`k + 1` the deleted walls have
 central labels, and their signed logarithms add along any path admissible for the full
 diagram. Consistency at the new order is equivalent to these crossing sums cancelling
 the loop obstructions of the retained diagram.
 
-Adapted from `Mei/Geometry/ScatteringDiagram/DirectedDiagram/Correction/Transport.lean`
+Adapted from [Mei/Geometry/ScatteringDiagram/DirectedDiagram/Correction/Transport.lean][Transport]
 in [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache-2.0, original copyright 2026 Mei
-contributors, original author Codex). See also T. Mandel, *Scattering diagrams, theta
-functions, and refined tropical curve counts*, [arXiv:1503.06183v5](https://arxiv.org/abs/1503.06183v5),
-proof of Theorem 2.6.
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache-2.0, original copyright 2026 Mei
+contributors, original author Codex). See also T. Mandel, *Scattering diagrams, theta functions, and
+refined tropical curve counts*, [arXiv:1503.06183v5](https://arxiv.org/abs/1503.06183v5), proof of
+Theorem 2.6.
+
+[Transport]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/ScatteringDiagram/DirectedDiagram/Correction/Transport.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section
@@ -78,7 +83,7 @@ variable {x y : WallComplement (D.levelSupport (k + 1))}
 
 /-- Sum the signed logarithms of the walls outside the retained set along a path. The sum
 lies in the successive Lie truncation kernel because each omitted label is invisible at order
-`k`. Simultaneous crossings and repeated visits retain their multiplicities. -/
+{lean}`k`. Simultaneous crossings and repeated visits retain their multiplicities. -/
 def correctionCrossingSum (p : AdmissiblePLPath x y) : K :=
   p.wallCrossingSum levelNormal (D.correctionWallLog hs)
 

@@ -14,48 +14,56 @@ import TauCeti.Geometry.RealAnalytic.Semianalytic.Decomposition
 import TauCeti.Topology.ConnectedComponents
 import TauCeti.Topology.LocallyConnected
 import TauCeti.Topology.OpenPartialHomeomorph.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Connected components and local connectedness of semianalytic sets
 
 In a finite-dimensional real normed space, the local connected decomposition of a semianalytic germ
-(`TauCeti.SemianalyticAt.exists_isConnected_partition_inter`) implies that near any ambient point
-where a set `s` is semianalytic — including frontier points and points outside `s` — an arbitrarily
-small open semianalytic neighborhood meets only finitely many connected components of `s`, and its
-intersection with every connected component of `s` is semianalytic. Consequently:
+({name}`TauCeti.SemianalyticAt.exists_isConnected_partition_inter`) implies that near any ambient
+point where a set $`s` is semianalytic — including frontier points and points outside $`s` — an
+arbitrarily small open semianalytic neighborhood meets only finitely many connected components of
+$`s`, and its intersection with every connected component of $`s` is semianalytic. Consequently:
 
 * every connected component of a semianalytic set is semianalytic
-  (`TauCeti.IsSemianalytic.connectedComponentIn`), and pointwise `SemianalyticAt s x` already passes
-  to `SemianalyticAt (connectedComponentIn s y) x` (`TauCeti.SemianalyticAt.connectedComponentIn`);
+  ({forward}`TauCeti.IsSemianalytic.connectedComponentIn`), and pointwise
+  {name}`TauCeti.SemianalyticAt` of $`s` at $`x` already passes to {name}`TauCeti.SemianalyticAt` of
+  {name}`connectedComponentIn` $`s` $`y` at $`x`
+  ({forward}`TauCeti.SemianalyticAt.connectedComponentIn`);
 * the distinct nonempty connected components of a semianalytic set form a locally finite family
-  (`TauCeti.IsSemianalytic.locallyFinite_connectedComponentIn`), so only finitely many meet any
-  compact set (`TauCeti.IsSemianalytic.finite_image_connectedComponentIn_of_isCompact`), and a
-  bounded semianalytic set has finitely many connected components
-  (`TauCeti.IsSemianalytic.finite_image_connectedComponentIn_of_isBounded`);
+  ({forward}`TauCeti.IsSemianalytic.locallyFinite_connectedComponentIn`), so only finitely many meet
+  any compact set
+  ({forward}`TauCeti.IsSemianalytic.finite_image_connectedComponentIn_of_isCompact`), and a bounded
+  semianalytic set has finitely many connected components
+  ({forward}`TauCeti.IsSemianalytic.finite_image_connectedComponentIn_of_isBounded`);
 * every point of a semianalytic set has a relative neighborhood basis of connected semianalytic
-  relatively open subsets (`TauCeti.SemianalyticAt.nhdsWithin_hasBasis_isConnected`), so every
-  semianalytic set is locally connected in its subspace topology
-  (`TauCeti.IsSemianalytic.locallyConnectedSpace`).
+  relatively open subsets ({forward}`TauCeti.SemianalyticAt.nhdsWithin_hasBasis_isConnected`), so
+  every semianalytic set is locally connected in its subspace topology
+  ({forward}`TauCeti.IsSemianalytic.locallyConnectedSpace`).
 
 Reading the preferred extended chart on a boundaryless manifold modelled on a finite-dimensional
 real normed space transports these local finiteness, component-semianalyticity, and
-local-connectedness properties to `TauCeti.MSemianalyticAt` and `TauCeti.IsMSemianalytic` without
-requiring smoothness of the atlas or Hausdorffness of the ambient space.
+local-connectedness properties to {name}`TauCeti.MSemianalyticAt` and
+{name}`TauCeti.IsMSemianalytic` without requiring smoothness of the atlas or Hausdorffness of the
+ambient space.
 
 The structure and arguments closely follow the parallel semialgebraic development in
-`TauCeti.Geometry.RealAlgebraic.Semialgebraic.Components` and
-`TauCeti.Geometry.RealAlgebraic.Semialgebraic.LocallyConnected`, using the general topological
-component lemmas `TauCeti.connectedComponentIn_inter_eq_sUnion`,
-`Set.Finite.image_connectedComponentIn_sUnion`, `Set.Finite.isOpen_preimage_connectedComponentIn`,
-`Set.Finite.isOpen_preimage_connectedComponentIn_inter`,
-`Set.Finite.connectedComponentIn_inter_mem_nhdsWithin`,
-`TauCeti.locallyFinite_connectedComponentIn_iff`, and
-`TauCeti.locallyConnectedSpace_subtype_iff_nhdsWithin`.
+{module -checked}`TauCeti.Geometry.RealAlgebraic.Semialgebraic.Components` and
+{module -checked}`TauCeti.Geometry.RealAlgebraic.Semialgebraic.LocallyConnected`, using the general
+topological component lemmas {name}`TauCeti.connectedComponentIn_inter_eq_sUnion`,
+{name}`Set.Finite.image_connectedComponentIn_sUnion`,
+{name}`Set.Finite.isOpen_preimage_connectedComponentIn`,
+{name}`Set.Finite.isOpen_preimage_connectedComponentIn_inter`,
+{name}`Set.Finite.connectedComponentIn_inter_mem_nhdsWithin`,
+{name}`TauCeti.locallyFinite_connectedComponentIn_iff`, and
+{name}`TauCeti.locallyConnectedSpace_subtype_iff_nhdsWithin`.
 
 ## References
 
-* S. Łojasiewicz, *Ensembles semi-analytiques*, IHÉS, 1965, §16–17.
-* E. Bierstone and P. D. Milman, *Semianalytic and subanalytic sets*, Publications Mathématiques de
+* S. Łojasiewicz, _Ensembles semi-analytiques_, IHÉS, 1965, §16–17.
+* E. Bierstone and P. D. Milman, _Semianalytic and subanalytic sets_, Publications Mathématiques de
   l'IHÉS 67 (1988), 5–42, Corollary 2.7.
 -/
 
@@ -72,8 +80,9 @@ section NormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- Near any ambient point where `s` is semianalytic, all connected components of `s` have
-semianalytic intersections with one common, arbitrarily small open semianalytic neighborhood. -/
+/-- Near any ambient point where {lean}`s` is semianalytic, all connected components of {lean}`s`
+have semianalytic intersections with one common, arbitrarily small open semianalytic neighborhood.
+-/
 theorem SemianalyticAt.exists_isSemianalytic_inter_connectedComponentIn {s V : Set E} {x : E}
     (hs : SemianalyticAt s x) (hV : V ∈ 𝓝 x) :
     ∃ U, IsOpen U ∧ x ∈ U ∧ U ⊆ V ∧ IsSemianalytic U ∧
@@ -85,8 +94,8 @@ theorem SemianalyticAt.exists_isSemianalytic_inter_connectedComponentIn {s V : S
     sUnion_eq_biUnion]
   exact .biUnion (h𝒞fin.subset (sep_subset _ _)) fun t ht ↦ (h𝒞cell t ht.1).2.1
 
-/-- Only finitely many connected components of `s` meet a sufficiently small open semianalytic
-neighborhood of any ambient point where `s` is semianalytic. -/
+/-- Only finitely many connected components of {lean}`s` meet a sufficiently small open semianalytic
+neighborhood of any ambient point where {lean}`s` is semianalytic. -/
 theorem SemianalyticAt.exists_finite_image_connectedComponentIn {s V : Set E} {x : E}
     (hs : SemianalyticAt s x) (hV : V ∈ 𝓝 x) :
     ∃ U, IsOpen U ∧ x ∈ U ∧ U ⊆ V ∧ IsSemianalytic U ∧
@@ -98,8 +107,8 @@ theorem SemianalyticAt.exists_finite_image_connectedComponentIn {s V : Set E} {x
   exact h𝒞fin.image_connectedComponentIn_sUnion (fun t ht ↦ (h𝒞cell t ht).1.isPreconnected)
     (h𝒞cov ▸ inter_subset_left)
 
-/-- If `s` is semianalytic at `x`, then every connected component of `s` is semianalytic at `x`,
-including when `x` lies outside `s` or on its frontier. -/
+/-- If {lean}`s` is semianalytic at {lean}`x`, then every connected component of {lean}`s` is
+semianalytic at {lean}`x`, including when {lean}`x` lies outside {lean}`s` or on its frontier. -/
 theorem SemianalyticAt.connectedComponentIn {s : Set E} {x : E} (hs : SemianalyticAt s x) (y : E) :
     SemianalyticAt (_root_.connectedComponentIn s y) x := by
   obtain ⟨U, hUo, hxU, -, -, hcomp⟩ := hs.exists_isSemianalytic_inter_connectedComponentIn univ_mem
@@ -135,8 +144,8 @@ theorem IsSemianalytic.finite_image_connectedComponentIn_of_isBounded {s : Set E
   simpa only [inter_eq_self_of_subset_left subset_closure] using
     hs.finite_image_connectedComponentIn_of_isCompact hb.isCompact_closure
 
-/-- Near any point `x ∈ s` at which `s` is semianalytic, every relative neighborhood of `x` in `s`
-contains a connected semianalytic subset open in `s`. -/
+/-- Near any point $`x \in s` at which {lean}`s` is semianalytic, every relative neighborhood of
+{lean}`x` in {lean}`s` contains a connected semianalytic subset open in {lean}`s`. -/
 theorem SemianalyticAt.exists_isConnected_mem_nhdsWithin {s V : Set E} {x : E}
     (hs : SemianalyticAt s x) (hx : x ∈ s) (hV : V ∈ 𝓝[s] x) :
     ∃ C, C ∈ 𝓝[s] x ∧ C ⊆ s ∩ V ∧ IsConnected C ∧ IsSemianalytic C ∧
@@ -155,8 +164,8 @@ theorem SemianalyticAt.exists_isConnected_mem_nhdsWithin {s V : Set E} {x : E}
     isConnected_connectedComponentIn_iff.2 ⟨hx, hxU⟩, hsUsa.connectedComponentIn x,
     hfin.isOpen_preimage_connectedComponentIn_inter hUo x⟩
 
-/-- At any point `x ∈ s` where `s` is semianalytic, `𝓝[s] x` has a basis of connected semianalytic
-sets open in the subspace `s`. -/
+/-- At any point $`x \in s` where {lean}`s` is semianalytic, $`\mathcal{N}[s] x` has a basis of
+connected semianalytic sets open in the subspace {lean}`s`. -/
 theorem SemianalyticAt.nhdsWithin_hasBasis_isConnected {s : Set E} {x : E}
     (hs : SemianalyticAt s x) (hx : x ∈ s) :
     (𝓝[s] x).HasBasis
@@ -187,9 +196,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-/-- **Local connected partition on a manifold.** If `s` is semianalytic at a manifold point `x` and
-`V ∈ 𝓝 x`, there is an open neighborhood `U ⊆ V` of `x` such that `s ∩ U` is partitioned into
-finitely many pairwise disjoint connected locally closed subsets, each semianalytic at `x`. -/
+/-- *Local connected partition on a manifold.* If {lean}`s` is semianalytic at a manifold point
+{lean}`x` and {lean}`V ∈ 𝓝 x`, there is an open neighborhood $`U \subseteq V` of {lean}`x` such that
+$`s \cap U` is partitioned into finitely many pairwise disjoint connected locally closed subsets,
+each semianalytic at {lean}`x`. -/
 theorem MSemianalyticAt.exists_isConnected_partition_inter {s V : Set M} {x : M}
     (hs : MSemianalyticAt I s x) (hV : V ∈ 𝓝 x) :
     ∃ (U : Set M) (𝒞 : Set (Set M)),
@@ -240,8 +250,8 @@ theorem MSemianalyticAt.exists_isConnected_partition_inter {s V : Set M} {x : M}
     exact ⟨fun hzC₀ ↦ mem_image_of_mem _ hzC₀,
       fun ⟨w, hwC₀, hwz⟩ ↦ e.symm.injOn (hC₀t hwC₀) (hU₀t hz) hwz ▸ hwC₀⟩
 
-/-- Only finitely many connected components of `s` meet a sufficiently small open neighborhood of
-any manifold point where `s` is semianalytic. -/
+/-- Only finitely many connected components of {lean}`s` meet a sufficiently small open neighborhood
+of any manifold point where {lean}`s` is semianalytic. -/
 theorem MSemianalyticAt.exists_finite_image_connectedComponentIn {s V : Set M} {x : M}
     (hs : MSemianalyticAt I s x) (hV : V ∈ 𝓝 x) :
     ∃ U, IsOpen U ∧ x ∈ U ∧ U ⊆ V ∧ (_root_.connectedComponentIn s '' (s ∩ U)).Finite := by
@@ -251,8 +261,9 @@ theorem MSemianalyticAt.exists_finite_image_connectedComponentIn {s V : Set M} {
   exact h𝒞fin.image_connectedComponentIn_sUnion (fun t ht ↦ (h𝒞cell t ht).1.isPreconnected)
     (h𝒞cov ▸ inter_subset_left)
 
-/-- If `s` is semianalytic at a manifold point `x`, then every connected component of `s` is
-semianalytic at `x`, including when `x` lies outside `s` or on its frontier. -/
+/-- If {lean}`s` is semianalytic at a manifold point {lean}`x`, then every connected component of
+{lean}`s` is semianalytic at {lean}`x`, including when {lean}`x` lies outside {lean}`s` or on its
+frontier. -/
 theorem MSemianalyticAt.connectedComponentIn {s : Set M} {x : M} (hs : MSemianalyticAt I s x)
     (y : M) : MSemianalyticAt I (_root_.connectedComponentIn s y) x := by
   obtain ⟨U, 𝒞, hUo, hxU, -, h𝒞fin, -, h𝒞cov, h𝒞cell⟩ :=
@@ -291,8 +302,8 @@ theorem IsMSemianalytic.finite_image_connectedComponentIn [CompactSpace M] {s : 
     (hs : IsMSemianalytic I s) : (_root_.connectedComponentIn s '' s).Finite := by
   simpa using hs.finite_image_connectedComponentIn_of_isCompact isCompact_univ
 
-/-- Near any point `x ∈ s` at which `s` is semianalytic on a manifold, every relative neighborhood
-of `x` in `s` contains a connected subset open in `s`. -/
+/-- Near any point $`x \in s` at which {lean}`s` is semianalytic on a manifold, every relative
+neighborhood of {lean}`x` in {lean}`s` contains a connected subset open in {lean}`s`. -/
 theorem MSemianalyticAt.exists_isConnected_mem_nhdsWithin {s V : Set M} {x : M}
     (hs : MSemianalyticAt I s x) (hx : x ∈ s) (hV : V ∈ 𝓝[s] x) :
     ∃ C, C ∈ 𝓝[s] x ∧ C ⊆ s ∩ V ∧ IsConnected C ∧ IsOpen ((Subtype.val : s → M) ⁻¹' C) := by
@@ -309,8 +320,8 @@ theorem MSemianalyticAt.exists_isConnected_mem_nhdsWithin {s V : Set M} {x : M}
     isConnected_connectedComponentIn_iff.2 ⟨hx, hxU⟩,
     hfin.isOpen_preimage_connectedComponentIn_inter hUo x⟩
 
-/-- At any point `x ∈ s` where `s` is semianalytic on a manifold, `𝓝[s] x` has a basis of connected
-sets open in the subspace `s`. -/
+/-- At any point $`x \in s` where {lean}`s` is semianalytic on a manifold, $`\mathcal{N}[s] x` has a
+basis of connected sets open in the subspace {lean}`s`. -/
 theorem MSemianalyticAt.nhdsWithin_hasBasis_isConnected {s : Set M} {x : M}
     (hs : MSemianalyticAt I s x) (hx : x ∈ s) :
     (𝓝[s] x).HasBasis

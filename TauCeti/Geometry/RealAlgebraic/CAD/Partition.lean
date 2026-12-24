@@ -7,35 +7,40 @@ module
 
 public import TauCeti.Geometry.RealAlgebraic.CAD.Basic
 public import TauCeti.Geometry.RealAlgebraic.Stack.Partition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cylindrical algebraic decompositions as finite partitions
 
-`TauCeti.IsCAD` defines a cylindrical algebraic decomposition recursively: a CAD of `ℝ ^ (n + 1)`
-is made by choosing a semialgebraic stack over each cell of a CAD of `ℝ ^ n` and taking all of
-their cells. This file proves that this is equivalent to the cell-wise definition of
-Basu–Pollack–Roy. A set `𝒞` of subsets of `ℝ ^ (n + 1)` is a CAD exactly when:
+{name}`TauCeti.IsCAD` defines a cylindrical algebraic decomposition recursively: a CAD of
+$`\mathbb{R}^{n + 1}` is made by choosing a semialgebraic stack over each cell of a CAD of
+$`\mathbb{R}^n` and taking all of their cells. This file proves that this is equivalent to the
+cell-wise definition of Basu–Pollack–Roy. A set $`\mathcal{C}` of subsets of $`\mathbb{R}^{n + 1}`
+is a CAD exactly when:
 
-* it is a finite partition of `ℝ ^ (n + 1)` into semialgebraic sets;
-* the projections of its cells, forgetting coordinate `0`, form a CAD of `ℝ ^ n`;
+* it is a finite partition of $`\mathbb{R}^{n + 1}` into semialgebraic sets;
+* the projections of its cells, forgetting coordinate $`0`, form a CAD of $`\mathbb{R}^n`;
 * each cell is the graph of a continuous function on its projection, or a band between two such
   graphs (either of which may be absent). We express this as being a section or a sector of a
   continuous, strictly ordered stack over the projection, possibly a different stack for each
   cell.
 
-The stacks are not assumed to fit together. That the cells over each base cell are nonetheless
-the cells of one semialgebraic stack is the content of
-`TauCeti.exists_eq_range_sectionSet_union_range_sectorSet`, which applies because the base cells
-of a CAD are connected. An intermediate form identifies the stack over a base cell `C` with the
-set of cells of `𝒞` whose projection is `C`.
+The stacks are not assumed to fit together. That the cells over each base cell are nonetheless the
+cells of one semialgebraic stack is the content of
+{name}`TauCeti.exists_eq_range_sectionSet_union_range_sectorSet`, which applies because the base
+cells of a CAD are connected. An intermediate form identifies the stack over a base cell $`C` with
+the set of cells of $`\mathcal{C}` whose projection is $`C`.
 
 ## Main results
 
-* `TauCeti.isCAD_zero_iff`: the only CAD of `ℝ ^ 0` is the single cell.
-* `TauCeti.isCAD_succ_iff_exists_isSemialgebraicStack`: a CAD of `ℝ ^ (n + 1)` is a set of cells
-  whose projections form a CAD of `ℝ ^ n` and whose cells over each projected cell are the cells
-  of a semialgebraic stack over it.
-* `TauCeti.isCAD_succ_iff`: the finite-partition characterization of a CAD of `ℝ ^ (n + 1)`.
+* {forward}`TauCeti.isCAD_zero_iff`: the only CAD of $`\mathbb{R}^0` is the single cell.
+* {forward}`TauCeti.isCAD_succ_iff_exists_isSemialgebraicStack`: a CAD of $`\mathbb{R}^{n + 1}` is a
+  set of cells whose projections form a CAD of $`\mathbb{R}^n` and whose cells over each projected
+  cell are the cells of a semialgebraic stack over it.
+* {forward}`TauCeti.isCAD_succ_iff`: the finite-partition characterization of a CAD of
+  $`\mathbb{R}^{n + 1}`.
 
 ## References
 
@@ -52,14 +57,14 @@ namespace TauCeti
 
 variable {n : ℕ}
 
-/-- The only cylindrical algebraic decomposition of `ℝ ^ 0` consists of the single cell. -/
+/-- The only cylindrical algebraic decomposition of $`\mathbb{R}^0` consists of the single cell. -/
 theorem isCAD_zero_iff {𝒞 : Set (Set (Fin 0 → ℝ))} : IsCAD 0 𝒞 ↔ 𝒞 = {univ} :=
   ⟨fun h ↦ by cases h; rfl, fun h ↦ h ▸ .zero⟩
 
-/-- A set `𝒞` of subsets of `ℝ ^ (n + 1)` is a cylindrical algebraic decomposition exactly when
-the projections of its cells, forgetting coordinate `0`, form a cylindrical algebraic
-decomposition of `ℝ ^ n`, and over each projected cell `C` the cells of `𝒞` lying over `C` are
-the cells of a semialgebraic stack over `C`. -/
+/-- A set {lean}`𝒞` of subsets of $`\mathbb{R}^{n + 1}` is a cylindrical algebraic decomposition
+exactly when the projections of its cells, forgetting coordinate $`0`, form a cylindrical algebraic
+decomposition of $`\mathbb{R}^n`, and over each projected cell $`C` the cells of {lean}`𝒞` lying
+over $`C` are the cells of a semialgebraic stack over $`C`. -/
 theorem isCAD_succ_iff_exists_isSemialgebraicStack {𝒞 : Set (Set (Fin (n + 1) → ℝ))} :
     IsCAD (n + 1) 𝒞 ↔ IsCAD n (image Fin.tail '' 𝒞) ∧
       ∀ C ∈ image Fin.tail '' 𝒞, ∃ k, ∃ θ : Fin k → C → ℝ, IsSemialgebraicStack C θ ∧
@@ -95,12 +100,12 @@ theorem isCAD_succ_iff_exists_isSemialgebraicStack {𝒞 : Set (Set (Fin (n + 1)
     · rw [← (hθ C hC).2] at hE
       exact hE.1
 
-/-- **The finite-partition characterization of a CAD.** A set `𝒞` of subsets of `ℝ ^ (n + 1)` is
-a cylindrical algebraic decomposition exactly when it is a finite partition of `ℝ ^ (n + 1)` into
-semialgebraic sets, the projections of its cells forgetting coordinate `0` form a cylindrical
-algebraic decomposition of `ℝ ^ n`, and each cell `E` is a section or a sector of some stack of
-continuous, pointwise strictly ordered functions on its projection `Fin.tail '' E`. The stacks
-may differ from cell to cell. -/
+/-- *The finite-partition characterization of a CAD.* A set {lean}`𝒞` of subsets of
+$`\mathbb{R}^{n + 1}` is a cylindrical algebraic decomposition exactly when it is a finite partition
+of $`\mathbb{R}^{n + 1}` into semialgebraic sets, the projections of its cells forgetting coordinate
+$`0` form a cylindrical algebraic decomposition of $`\mathbb{R}^n`, and each cell $`E` is a section
+or a sector of some stack of continuous, pointwise strictly ordered functions on its projection
+{forward_lean}`Fin.tail '' E`. The stacks may differ from cell to cell. -/
 theorem isCAD_succ_iff {𝒞 : Set (Set (Fin (n + 1) → ℝ))} :
     IsCAD (n + 1) 𝒞 ↔ 𝒞.Finite ∧ Setoid.IsPartition 𝒞 ∧ (∀ E ∈ 𝒞, IsSemialgebraic E) ∧
       IsCAD n (image Fin.tail '' 𝒞) ∧

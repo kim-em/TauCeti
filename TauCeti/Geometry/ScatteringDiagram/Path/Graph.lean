@@ -7,19 +7,27 @@ module
 
 public import TauCeti.Geometry.ScatteringDiagram.Path.Basic
 
+set_option doc.verso true
+
 /-!
 # Admissible edges on graphs with fixed vertices
 
-Using `exists_mem_open_admissible_spokes` from `Path.Basic`, a graph with finitely many free
-vertices, each with countably many neighbors, admits a placement with admissible edges.
-Edges between fixed vertices must already be admissible. This lets a polygonal mesh retain
-its boundary while its interior vertices are varied.
+Using
+{name (full := TauCeti.WallComplement.exists_mem_open_admissible_spokes)}`exists_mem_open_admissible_spokes`
+from {module}`TauCeti.Geometry.ScatteringDiagram.Path.Basic`, a graph with finitely many free
+vertices, each with countably many neighbors, admits a placement with admissible edges. Edges
+between fixed vertices must already be admissible. This lets a polygonal mesh retain its boundary
+while its interior vertices are varied.
 
-Adapted from `Mei/Geometry/Convex/Polyhedron/GraphPerturbation.lean` and
-`Mei/Geometry/Convex/Polyhedron/SimultaneousPath.lean` in
+Adapted from [Mei/Geometry/Convex/Polyhedron/GraphPerturbation.lean][GraphPerturbation] and
+[Mei/Geometry/Convex/Polyhedron/SimultaneousPath.lean][SimultaneousPath] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei),
-commit `b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0).
+commit [b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0).
 Original copyright (c) 2026 Mei contributors. Original author: Codex.
+
+[GraphPerturbation]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Convex/Polyhedron/GraphPerturbation.lean
+[SimultaneousPath]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Convex/Polyhedron/SimultaneousPath.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section

@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.RealAlgebraic.Semialgebraic.RootCount
 import TauCeti.Algebra.MvPolynomial.Rename
 
+set_option doc.verso true
+
 /-!
 # Semialgebraic descriptions of shared roots
 
@@ -27,7 +29,7 @@ fiber.
 ## References
 
 S. Basu, R. Pollack, and M.-F. Roy,
-*Algorithms in Real Algebraic Geometry*, second edition, Chapters 10 and 11
+_Algorithms in Real Algebraic Geometry_, second edition, Chapters 10 and 11
 (uniform sign descriptions and the roots of an active polynomial family).
 -/
 
@@ -143,8 +145,8 @@ theorem isSemialgebraic_setOf_card_biUnion_roots_map_eval_lt
 
 variable {n : ℕ}
 
-/-- The graph of the `i`th ordered shared distinct root, counted from zero, is semialgebraic
-in cylinder coordinates. Where fewer than `i + 1` shared roots exist the fiber is empty. -/
+/-- The graph of the {lean}`i`th ordered shared distinct root, counted from zero, is semialgebraic
+in cylinder coordinates. Where fewer than $`i + 1` shared roots exist the fiber is empty. -/
 theorem isSemialgebraic_setOf_mem_biUnion_roots_card_lt
     (F : Finset (MvPolynomial (Fin n) R)[X]) (i : ℕ) :
     IsSemialgebraic {y : Fin (n + 1) → R |
@@ -159,7 +161,7 @@ theorem isSemialgebraic_setOf_mem_biUnion_roots_card_lt
   simp only [mem_ofPred_eq, mem_inter_iff, G, image_biUnion, map_eval_map_rename,
     MvPolynomial.eval_X, Fin.tail_def, Function.comp_def]
 
-/-- The locus of the `j`th shared-root sector, counted from below, is semialgebraic.
+/-- The locus of the {lean}`j`th shared-root sector, counted from below, is semialgebraic.
 Sector zero is the whole fiber if no active member has a root. -/
 theorem isSemialgebraic_setOf_notMem_biUnion_roots_card_lt
     (F : Finset (MvPolynomial (Fin n) R)[X]) (j : ℕ) :

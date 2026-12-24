@@ -12,35 +12,41 @@ public import TauCeti.RingTheory.Polynomial.Subresultant.GCD
 import TauCeti.Algebra.Polynomial.Degree.Map
 import TauCeti.Algebra.Polynomial.Derivative
 import TauCeti.RingTheory.Polynomial.Roots
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Collins projection set
 
-For a finite family `F` of univariate polynomials over a commutative ring `R`, the Collins
-projection `F.collinsProjection` is a finite subset of `R`. Write `T` for the set of all reducta
-of all members of `F`. The projection contains
+For a finite family $`F` of univariate polynomials over a commutative ring $`R`, the Collins
+projection {forward}`Finset.collinsProjection` of $`F` is a finite subset of $`R`. Write $`T` for
+the set of all reducta of all members of $`F`. The projection contains
 
-* every coefficient `r.coeff i`, `i ≤ r.natDegree`, of every `r ∈ T`;
-* every principal subresultant coefficient of `r` and `r.derivative` for `r ∈ T`;
-* every principal subresultant coefficient of `r` and `s` for `r, s ∈ T`,
+* every coefficient $`\operatorname{coeff}(r, i)`, $`i \le \operatorname{natDegree}(r)`, of every
+  $`r \in T`;
+* every principal subresultant coefficient of $`r` and {name}`Polynomial.derivative` of $`r` for
+  $`r \in T`;
+* every principal subresultant coefficient of $`r` and $`s` for $`r, s \in T`,
 
 where the principal subresultant coefficients are taken at the actual degrees of the reducta,
 at every index from zero through the smaller of the two degrees. Zero and constant entries, and
-pairs coming from the same member of `F`, are retained: this gives a simple finite superset of
+pairs coming from the same member of $`F`, are retained: this gives a simple finite superset of
 Collins' projection which needs no preprocessing of the family.
 
-The intended coefficient ring is `R = MvPolynomial (Fin n) A`, so that `F` is a family of
-polynomials in one distinguished variable over the base coordinates. Specializing the base
-coordinates is a ring homomorphism `φ : R →+* S`, and it can lower degrees. Truncation and
-principal coefficients are taken *before* specialization, and the reducta account for every
-possible drop in degree. The coefficients of `p.map φ` are the images of the coefficients of
-`p`, which lie in the projection. For commutative-ring targets, the specialization lemmas show
-that pairwise principal subresultant coefficients at the actual specialized degrees are also
-images under `φ` of elements of the projection; the derivative case requires an additively
-torsion-free target. Thus the signs of the projection at a base point determine the degrees of
-the specialized polynomials and, through the subresultant gcd criterion, the degrees of their
-pairwise gcds and of their gcds with their derivatives. This is how the projection enters
-Collins' delineability theorem.
+The intended coefficient ring is $`R = \operatorname{MvPolynomial}(\operatorname{Fin}(n), A)`, so
+that $`F` is a family of polynomials in one distinguished variable over the base coordinates.
+Specializing the base coordinates is a ring homomorphism $`\varphi : R \to_{+*} S`,
+and it can lower degrees.
+Truncation and principal coefficients are taken _before_ specialization, and the reducta account for
+every possible drop in degree. The coefficients of $`\operatorname{map}(\varphi, p)` are the images
+of the coefficients of $`p`, which lie in the projection. For commutative-ring targets, the
+specialization lemmas show that pairwise principal subresultant coefficients at the actual
+specialized degrees are also images under $`\varphi` of elements of the projection; the derivative
+case requires an additively torsion-free target. Thus the signs of the projection at a base point
+determine the degrees of the specialized polynomials and, through the subresultant gcd criterion,
+the degrees of their pairwise gcds and of their gcds with their derivatives. This is how the
+projection enters Collins' delineability theorem.
 
 The last section compares two specializations under which the same elements of the projection
 vanish, for instance evaluation at two points of a base set on which the projection is
@@ -53,37 +59,40 @@ number of distinct roots; algebraically closed fields satisfy the splitting hypo
 
 ## Main definitions and results
 
-* `Finset.collinsProjection`: the Collins projection set of a finite family.
-* `Finset.mem_collinsProjection`: the explicit description of its elements.
-* `Finset.collinsProjection_mono`: the projection is monotone in the family.
-* `Finset.collinsProjection_image_map`: an injective coefficient map commutes with projection.
-* `Finset.collinsProjection_image_finSuccEquiv'_map`,
-  `Finset.collinsProjection_image_finSuccEquiv_map`: for a family of polynomials in `n + 1`
-  variables, singling out a variable and projecting commutes with an injective coefficient map.
-  In particular the projection of a family with integer coefficients, viewed over `ℝ`, is the
-  image of the projection computed entirely over `ℤ`.
-* `Finset.psc_map_mem_image_collinsProjection`,
-  `Finset.psc_map_derivative_mem_image_collinsProjection`: principal subresultant coefficients
-  of specialized polynomials, at the specialized degrees, come from the projection. The
+* {forward}`Finset.collinsProjection`: the Collins projection set of a finite family.
+* {forward}`Finset.mem_collinsProjection`: the explicit description of its elements.
+* {forward}`Finset.collinsProjection_mono`: the projection is monotone in the family.
+* {forward}`Finset.collinsProjection_image_map`: an injective coefficient map commutes with
+  projection.
+* {forward}`Finset.collinsProjection_image_finSuccEquiv'_map`,
+  {forward}`Finset.collinsProjection_image_finSuccEquiv_map`: for a family of polynomials in
+  $`n + 1` variables, singling out a variable and projecting commutes with an injective coefficient
+  map. In particular the projection of a family with integer coefficients, viewed over
+  $`\mathbb{R}`, is the image of the projection computed entirely over $`\mathbb{Z}`.
+* {forward}`Finset.psc_map_mem_image_collinsProjection`,
+  {forward}`Finset.psc_map_derivative_mem_image_collinsProjection`: principal subresultant
+  coefficients of specialized polynomials, at the specialized degrees, come from the projection. The
   derivative case requires an additively torsion-free target.
-* `Finset.natDegree_map_eq_of_collinsProjection`, `Finset.map_eq_zero_iff_of_collinsProjection`:
-  two specializations into arbitrary semirings under which the same elements of the projection
-  vanish give every member of the family the same degree, and nullify the same members.
-* `Finset.natDegree_gcd_map_eq_of_collinsProjection`,
-  `Finset.natDegree_gcd_map_derivative_eq_of_collinsProjection`: under the same hypothesis, the
-  specialized pairwise gcds have the same degrees over fields. The gcds with derivatives have
+* {forward}`Finset.natDegree_map_eq_of_collinsProjection`,
+  {forward}`Finset.map_eq_zero_iff_of_collinsProjection`: two specializations into arbitrary
+  semirings under which the same elements of the projection vanish give every member of the family
+  the same degree, and nullify the same members.
+* {forward}`Finset.natDegree_gcd_map_eq_of_collinsProjection`,
+  {forward}`Finset.natDegree_gcd_map_derivative_eq_of_collinsProjection`: under the same hypothesis,
+  the specialized pairwise gcds have the same degrees over fields. The gcds with derivatives have
   the same degrees over additively torsion-free fields.
-* `Finset.card_roots_toFinset_map_eq_of_collinsProjection_of_splits`: over characteristic-zero
-  fields, a member that splits under both specializations has the same number of distinct roots.
-* `Finset.card_roots_toFinset_map_eq_of_collinsProjection`: the algebraically closed case.
+* {forward}`Finset.card_roots_toFinset_map_eq_of_collinsProjection_of_splits`: over
+  characteristic-zero fields, a member that splits under both specializations has the same number of
+  distinct roots.
+* {forward}`Finset.card_roots_toFinset_map_eq_of_collinsProjection`: the algebraically closed case.
 
 ## References
 
 * G. E. Collins, *Quantifier elimination for real closed fields by cylindrical algebraic
   decomposition*, Lecture Notes in Computer Science 33 (1975), 134–183.
-* S. Basu, R. Pollack, M.-F. Roy, *Algorithms in Real Algebraic Geometry*, second edition,
+* S. Basu, R. Pollack, M.-F. Roy, _Algorithms in Real Algebraic Geometry_, second edition,
   Chapters 5 and 11.
-* D. Jovanović, *Solving Non-Linear Arithmetic*, dissertation, New York University, 2012,
+* D. Jovanović, _Solving Non-Linear Arithmetic_, dissertation, New York University, 2012,
   Definition 2.5 and Theorem 2.6.
 -/
 
@@ -95,10 +104,11 @@ namespace Finset
 
 variable {R S : Type*} [CommRing R] [CommRing S]
 
-/-- The Collins projection of a finite family of polynomials. With `T` the set of all reducta of
-members of `F`, it consists of all coefficients of members of `T`, and the principal
-subresultant coefficients of `(r, r.derivative)` and of `(r, s)` for `r, s ∈ T`, at the actual
-degrees of these polynomials and at every index through the smaller degree. -/
+/-- The Collins projection of a finite family of polynomials. With $`T` the set of all reducta of
+members of {lean}`F`, it consists of all coefficients of members of $`T`, and the principal
+subresultant coefficients of $`(r, \operatorname{derivative}(r))` and of $`(r, s)` for
+$`r, s \in T`, at the actual degrees of these polynomials and at every index through the smaller
+degree. -/
 noncomputable def collinsProjection (F : Finset R[X]) : Finset R := by
   classical
   let T := F.biUnion reducta
@@ -182,11 +192,11 @@ section MvPolynomial
 variable {n : ℕ} [DecidableEq (MvPolynomial (Fin n) S)] [DecidableEq (MvPolynomial (Fin n) R)[X]]
   [DecidableEq (MvPolynomial (Fin n) S)[X]]
 
-/-- **Projection of multivariate families along an injective coefficient map.** Let `P` be a
-finite family of polynomials in the variables `X 0, …, X n` over `R`, viewed as polynomials in
-the distinguished variable `X i` over the polynomials in the other variables. Mapping the
-coefficients along an injective `φ : R →+* S` before singling out `X i` gives a family whose
-Collins projection is the image of the Collins projection computed over `R`. -/
+/-- *Projection of multivariate families along an injective coefficient map.* Let {lean}`P` be a
+finite family of polynomials in the variables $`X 0, \ldots, X n` over {lean}`R`, viewed as
+polynomials in the distinguished variable $`X i` over the polynomials in the other variables.
+Mapping the coefficients along an injective {lean}`φ : R →+* S` before singling out $`X i` gives a
+family whose Collins projection is the image of the Collins projection computed over {lean}`R`. -/
 theorem collinsProjection_image_finSuccEquiv'_map {φ : R →+* S} (hφ : Function.Injective φ)
     (P : Finset (MvPolynomial (Fin (n + 1)) R)) (i : Fin (n + 1)) :
     (P.image fun f ↦ MvPolynomial.finSuccEquiv' S i (f.map φ)).collinsProjection =
@@ -197,11 +207,11 @@ theorem collinsProjection_image_finSuccEquiv'_map {φ : R →+* S} (hφ : Functi
   ext
   simp [MvPolynomial.finSuccEquiv'_map]
 
-/-- **Projection of multivariate families along an injective coefficient map**, for the
-distinguished variable `X 0` singled out by `MvPolynomial.finSuccEquiv`. For
-`φ = Int.castRingHom ℝ`, this says that the Collins projection of a family of polynomials with
-integer coefficients, read over `ℝ`, is the image of the Collins projection computed entirely
-over `ℤ`. -/
+/-- *Projection of multivariate families along an injective coefficient map*, for the distinguished
+variable $`X 0` singled out by {name}`MvPolynomial.finSuccEquiv`. For
+{forward_lean}`φ = Int.castRingHom ℝ`, this says that the Collins projection of a family of
+polynomials with integer coefficients, read over $`\mathbb{R}`, is the image of the Collins
+projection computed entirely over $`\mathbb{Z}`. -/
 theorem collinsProjection_image_finSuccEquiv_map {φ : R →+* S} (hφ : Function.Injective φ)
     (P : Finset (MvPolynomial (Fin (n + 1)) R)) :
     (P.image fun f ↦ MvPolynomial.finSuccEquiv S n (f.map φ)).collinsProjection =
@@ -211,10 +221,11 @@ theorem collinsProjection_image_finSuccEquiv_map {φ : R →+* S} (hφ : Functio
 
 end MvPolynomial
 
-/-- **Specialization of principal subresultant coefficients.** For members `p, q` of the family
-and any coefficient map `φ`, the principal subresultant coefficients of `p.map φ` and `q.map φ`
-at their actual degrees are images of elements of the Collins projection. The witnesses are the
-corresponding coefficients of the reducta cut off just above the specialized degrees. -/
+/-- *Specialization of principal subresultant coefficients.* For members $`p, q` of the family and
+any coefficient map {lean}`φ`, the principal subresultant coefficients of {lean}`p.map φ` and
+{lean}`q.map φ` at their actual degrees are images of elements of the Collins projection. The
+witnesses are the corresponding coefficients of the reducta cut off just above the specialized
+degrees. -/
 theorem psc_map_mem_image_collinsProjection [DecidableEq S] (φ : R →+* S) {F : Finset R[X]}
     {p q : R[X]} (hp : p ∈ F) (hq : q ∈ F) {j : ℕ}
     (hj : j ≤ min (p.map φ).natDegree (q.map φ).natDegree) :
@@ -227,12 +238,12 @@ theorem psc_map_mem_image_collinsProjection [DecidableEq S] (φ : R →+* S) {F 
   rw [← psc_map_map, map_reductum_natDegree_map_add_one, map_reductum_natDegree_map_add_one,
     hr, hs]
 
-/-- **Specialization of derivative principal subresultant coefficients.** For a member `p` of the
-family and a coefficient map `φ` into an additively torsion-free ring, the principal subresultant
-coefficients of `p.map φ` and its derivative at their actual degrees are images of elements of the
-Collins projection. Torsion-freeness ensures that the specialized derivative has the expected
-degree; in positive characteristic the derivative of a reductum can drop further in degree under
-specialization. -/
+/-- *Specialization of derivative principal subresultant coefficients.* For a member {lean}`p` of
+the family and a coefficient map {lean}`φ` into an additively torsion-free ring, the principal
+subresultant coefficients of {lean}`p.map φ` and its derivative at their actual degrees are images
+of elements of the Collins projection. Torsion-freeness ensures that the specialized derivative has
+the expected degree; in positive characteristic the derivative of a reductum can drop further in
+degree under specialization. -/
 theorem psc_map_derivative_mem_image_collinsProjection [HasUniqueDiv S] [DecidableEq S]
     (φ : R →+* S) {F : Finset R[X]} {p : R[X]} (hp : p ∈ F) {j : ℕ}
     (hj : j ≤ min (p.map φ).natDegree (p.map φ).derivative.natDegree) :
@@ -250,13 +261,13 @@ theorem psc_map_derivative_mem_image_collinsProjection [HasUniqueDiv S] [Decidab
 
 /-! ### Invariance of the specialized family
 
-Throughout, `φ` and `ψ` are two specializations under which the same elements of the Collins
-projection vanish. Nullification and degree invariance allow arbitrary semiring targets. The zero
-patterns of pairwise principal subresultant coefficients agree for commutative-ring targets,
+Throughout, $`\varphi` and $`\psi` are two specializations under which the same elements of the
+Collins projection vanish. Nullification and degree invariance allow arbitrary semiring targets. The
+zero patterns of pairwise principal subresultant coefficients agree for commutative-ring targets,
 with additively torsion-free targets required for the derivative case. Pairwise gcd degrees agree
-for field targets, and gcd degrees with derivatives agree for additively torsion-free field
-targets. Root-count invariance requires characteristic-zero fields and splitting of the member
-under both specializations; the algebraically closed case follows. -/
+for field targets, and gcd degrees with derivatives agree for additively torsion-free field targets.
+Root-count invariance requires characteristic-zero fields and splitting of the member under both
+specializations; the algebraically closed case follows. -/
 
 section Invariance
 
@@ -265,24 +276,24 @@ section
 variable {A B : Type*} [Semiring A] [Semiring B] {φ : R →+* A} {ψ : R →+* B} {F : Finset R[X]}
   {p q : R[X]}
 
-/-- If the same elements of the Collins projection vanish under `φ` and `ψ`, then a member of the
-family is nullified by `φ` exactly when it is nullified by `ψ`. -/
+/-- If the same elements of the Collins projection vanish under {lean}`φ` and {lean}`ψ`, then a
+member of the family is nullified by {lean}`φ` exactly when it is nullified by {lean}`ψ`. -/
 theorem map_eq_zero_iff_of_collinsProjection
     (h : ∀ a ∈ F.collinsProjection, φ a = 0 ↔ ψ a = 0) (hp : p ∈ F) :
     p.map φ = 0 ↔ p.map ψ = 0 :=
   map_eq_zero_iff_of_map_coeff_eq_zero_iff fun _ hi ↦
     h _ (coeff_mem_collinsProjection hp p.self_mem_reducta hi)
 
-/-- If the same elements of the Collins projection vanish under `φ` and `ψ`, then every member of
-the family has the same degree after either specialization. -/
+/-- If the same elements of the Collins projection vanish under {lean}`φ` and {lean}`ψ`, then every
+member of the family has the same degree after either specialization. -/
 theorem natDegree_map_eq_of_collinsProjection
     (h : ∀ a ∈ F.collinsProjection, φ a = 0 ↔ ψ a = 0) (hp : p ∈ F) :
     (p.map φ).natDegree = (p.map ψ).natDegree :=
   natDegree_map_eq_of_map_coeff_eq_zero_iff fun _ hi ↦
     h _ (coeff_mem_collinsProjection hp p.self_mem_reducta hi)
 
-/-- A single reductum of a member of the family specializes to the member under both `φ` and `ψ`,
-and its own degree is the specialized degree under each of them. -/
+/-- A single reductum of a member of the family specializes to the member under both {lean}`φ` and
+{lean}`ψ`, and its own degree is the specialized degree under each of them. -/
 private theorem exists_mem_reducta_map_eq_and_map_eq
     (h : ∀ a ∈ F.collinsProjection, φ a = 0 ↔ ψ a = 0) (hp : p ∈ F) :
     ∃ r ∈ p.reducta, r.natDegree = (p.map φ).natDegree ∧ r.natDegree = (p.map ψ).natDegree ∧
@@ -297,8 +308,8 @@ end
 variable {A B : Type*} [CommRing A] [CommRing B] {φ : R →+* A} {ψ : R →+* B} {F : Finset R[X]}
   {p q : R[X]}
 
-/-- If the same elements of the Collins projection vanish under `φ` and `ψ`, then for two members
-of the family the principal subresultant coefficients of their specializations, at the
+/-- If the same elements of the Collins projection vanish under {lean}`φ` and {lean}`ψ`, then for
+two members of the family the principal subresultant coefficients of their specializations, at the
 specialized degrees, vanish at the same indices. -/
 theorem psc_map_eq_zero_iff_of_collinsProjection
     (h : ∀ a ∈ F.collinsProjection, φ a = 0 ↔ ψ a = 0) (hp : p ∈ F) (hq : q ∈ F) {j : ℕ}
@@ -319,10 +330,10 @@ theorem psc_map_eq_zero_iff_of_collinsProjection
   rw [← eφ, ← eψ]
   exact h _ hc
 
-/-- If the same elements of the Collins projection vanish under `φ` and `ψ`, then for a member of
-the family the principal subresultant coefficients of its specialization and their derivative,
-at the specialized degrees, vanish at the same indices. The targets are additively torsion-free,
-so that the derivative of a specialization has the expected degree. -/
+/-- If the same elements of the Collins projection vanish under {lean}`φ` and {lean}`ψ`, then for a
+member of the family the principal subresultant coefficients of its specialization and their
+derivative, at the specialized degrees, vanish at the same indices. The targets are additively
+torsion-free, so that the derivative of a specialization has the expected degree. -/
 theorem psc_map_derivative_eq_zero_iff_of_collinsProjection [HasUniqueDiv A]
     [HasUniqueDiv B] (h : ∀ a ∈ F.collinsProjection, φ a = 0 ↔ ψ a = 0) (hp : p ∈ F)
     {j : ℕ} (hj : j ≤ min (p.map φ).natDegree (p.map φ).derivative.natDegree) :
@@ -355,8 +366,8 @@ section Field
 variable {K L : Type*} [Field K] [Field L] [DecidableEq K] [DecidableEq L] {φ : R →+* K}
   {ψ : R →+* L} {F : Finset R[X]} {p q : R[X]}
 
-/-- If the same elements of the Collins projection vanish under `φ` and `ψ`, then for any two
-members of the family the gcds of their specializations have the same degree. -/
+/-- If the same elements of the Collins projection vanish under {lean}`φ` and {lean}`ψ`, then for
+any two members of the family the gcds of their specializations have the same degree. -/
 theorem natDegree_gcd_map_eq_of_collinsProjection
     (h : ∀ a ∈ F.collinsProjection, φ a = 0 ↔ ψ a = 0) (hp : p ∈ F) (hq : q ∈ F) :
     (EuclideanDomain.gcd (p.map φ) (q.map φ)).natDegree =
@@ -371,9 +382,9 @@ theorem natDegree_gcd_map_eq_of_collinsProjection
   refine psc_map_eq_zero_iff_of_collinsProjection h hp hq ?_
   rwa [natDegree_map_eq_of_collinsProjection h hp, natDegree_map_eq_of_collinsProjection h hq]
 
-/-- If the same elements of the Collins projection vanish under `φ` and `ψ`, then for every member
-of the family the gcd of its specialization with its derivative has the same degree under both
-specializations. The targets are additively torsion-free. -/
+/-- If the same elements of the Collins projection vanish under {lean}`φ` and {lean}`ψ`, then for
+every member of the family the gcd of its specialization with its derivative has the same degree
+under both specializations. The targets are additively torsion-free. -/
 theorem natDegree_gcd_map_derivative_eq_of_collinsProjection [HasUniqueDiv K]
     [HasUniqueDiv L]
     (h : ∀ a ∈ F.collinsProjection, φ a = 0 ↔ ψ a = 0) (hp : p ∈ F) :
@@ -402,11 +413,11 @@ theorem card_roots_toFinset_map_eq_of_collinsProjection_of_splits [CharZero K] [
     natDegree_map_eq_of_collinsProjection h hp,
     natDegree_gcd_map_derivative_eq_of_collinsProjection h hp]
 
-/-- If the same elements of the Collins projection vanish under specializations `φ` and `ψ` into
-algebraically closed fields of characteristic zero, then every member of the family has the same
-number of distinct roots after either specialization. A member nullified by one is nullified by
-both, and `Polynomial.roots` of the zero polynomial is empty by convention, so both counts are
-then zero. -/
+/-- If the same elements of the Collins projection vanish under specializations {lean}`φ` and
+{lean}`ψ` into algebraically closed fields of characteristic zero, then every member of the family
+has the same number of distinct roots after either specialization. A member nullified by one is
+nullified by both, and {name}`Polynomial.roots` of the zero polynomial is empty by convention, so
+both counts are then zero. -/
 theorem card_roots_toFinset_map_eq_of_collinsProjection [CharZero K] [CharZero L]
     [IsAlgClosed K] [IsAlgClosed L]
     (h : ∀ a ∈ F.collinsProjection, φ a = 0 ↔ ψ a = 0) (hp : p ∈ F) :

@@ -10,6 +10,9 @@ public import TauCeti.Topology.Instances.Matrix
 public import Mathlib.Topology.Instances.Sign
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
 public import Mathlib.Topology.Algebra.Group.Torsor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stability of transverse polygon crossings
@@ -24,17 +27,18 @@ perturbations. Both the over/under choice and the sign of the ordered triple of 
 are unchanged. This is the local control of ordinary crossings needed when comparing diagrams
 along a deformation; it does not address the singular events giving Reidemeister moves.
 
-We work in an affine three-space with a chosen basis `b` of its vector space. The equation is
-`edgePath i s = a • d +ᵥ edgePath j t`, so `a > 0` means that the first strand is over when
-viewed from the side into which `d` points. The preserved orientation sign is computed by
-`b.det`, as in the polygon Gauss-code API. Coordinate three-space is recovered by taking
-`b = Pi.basisFun ℝ (Fin 3)`. For continuity, the vector space is a Hausdorff topological real
-vector space and subtraction of affine points is continuous.
+We work in an affine three-space with a chosen basis $`b` of its vector space. The equation is
+$`\operatorname{edgePath}(i, s) = a \cdot d \mathbin{+_v} \operatorname{edgePath}(j, t)`, so
+$`a > 0` means that the first strand is over when viewed from the side into which $`d` points. The
+preserved orientation sign is computed by {name}`Module.Basis.det` of $`b`, as in the polygon
+Gauss-code API. Coordinate three-space is recovered by taking
+{forward_lean}`b = Pi.basisFun ℝ (Fin 3)`. For continuity, the vector space is a Hausdorff
+topological real vector space and subtraction of affine points is continuous.
 
 ## References
 
-* R. H. Crowell, R. H. Fox, *Introduction to Knot Theory*, Chapter I (regular projections).
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Chapter 1 (crossings of projections).
+* R. H. Crowell, R. H. Fox, _Introduction to Knot Theory_, Chapter I (regular projections).
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Chapter 1 (crossings of projections).
 -/
 
 public section
@@ -45,20 +49,21 @@ namespace Polygon
 
 variable {V A : Type*} [AddCommGroup V] [Module ℝ V] [AddTorsor V A] {n : ℕ}
 
-/-- The crossing system for edges `i`, `j` in the basis `b`: its columns are the first edge
-direction, minus the second edge direction, and minus the viewing direction. -/
+/-- The crossing system for edges {lean}`i`, {lean}`j` in the basis {lean}`b`: its columns are the
+first edge direction, minus the second edge direction, and minus the viewing direction. -/
 noncomputable def crossingMatrix (poly : Polygon A n) (b : Basis (Fin 3) ℝ V) (d : V)
     (i j : Fin n) : Matrix (Fin 3) (Fin 3) ℝ :=
   b.toMatrix ![poly (finRotate n i) -ᵥ poly i, -(poly (finRotate n j) -ᵥ poly j), -d]
 
-/-- The crossing coordinates `(s, t, a)`, satisfying
-`edgePath i s = a • d +ᵥ edgePath j t` when the crossing system is nonsingular.
-Outside that locus these are the values of Mathlib's totalized matrix inverse. -/
+/-- The crossing coordinates $`(s, t, a)`, satisfying
+$`\operatorname{edgePath}(i, s) = a \cdot d \mathbin{+_v} \operatorname{edgePath}(j, t)` when the
+crossing system is nonsingular. Outside that locus these are the values of Mathlib's totalized
+matrix inverse. -/
 noncomputable def crossingCoordinates (poly : Polygon A n) (b : Basis (Fin 3) ℝ V) (d : V)
     (i j : Fin n) : Fin 3 → ℝ :=
   (poly.crossingMatrix b d i j)⁻¹ *ᵥ b.equivFun (poly j -ᵥ poly i)
 
-/-- The determinant of the crossing system is the oriented volume in the basis `b` of the
+/-- The determinant of the crossing system is the oriented volume in the basis {lean}`b` of the
 ordered triple of the two edge directions and the viewing direction. The two minus signs cancel. -/
 @[simp]
 theorem det_crossingMatrix (poly : Polygon A n) (b : Basis (Fin 3) ℝ V) (d : V)
@@ -170,7 +175,7 @@ theorem continuousAt_crossingCoordinates
 
 /-- An interior transverse crossing with nonzero separation persists under small perturbations.
 The canonical crossing parameters remain interior, the system remains nonsingular, and both
-its oriented determinant sign in the basis `b` and its over/under choice are unchanged. -/
+its oriented determinant sign in the basis {lean}`b` and its over/under choice are unchanged. -/
 theorem eventually_crossingCoordinates_mem_and_sign_eq
     (hi : ContinuousAt (fun y ↦ P y i) x)
     (hi' : ContinuousAt (fun y ↦ P y (finRotate n i)) x)
@@ -212,7 +217,7 @@ theorem eventually_crossingCoordinates_mem_and_sign_eq
 /-- An ordinary crossing of a regular projection persists when its four endpoints and the
 viewing direction vary continuously. Near the original parameter there is a unique crossing of
 the same two edges, with interior parameters, the same sign of separation, and the same determinant
-sign in the basis `b`. No continuity or regularity of the rest of the perturbed diagram is
+sign in the basis {lean}`b`. No continuity or regularity of the rest of the perturbed diagram is
 required. -/
 theorem IsRegularProjection.eventually_exists_crossing
     {p₀ : A} (hπ : (P x).IsRegularProjection ℝ (projAlong ℝ p₀ (d x)))

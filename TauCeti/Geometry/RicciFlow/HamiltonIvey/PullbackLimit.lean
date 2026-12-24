@@ -9,6 +9,8 @@ public import TauCeti.Geometry.RicciFlow.HamiltonIvey.BlowupLimit
 public import TauCeti.Geometry.Manifold.Riemannian.Curvature.Operator.Jet
 public import TauCeti.Geometry.Manifold.Riemannian.Curvature.Operator.Pullback
 
+set_option doc.verso true
+
 /-!
 # Nonnegative curvature operator in pinched blowup limits
 
@@ -18,7 +20,7 @@ estimates required by the Hamilton–Ivey blowup argument.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Theorem 4.26.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Theorem 4.26.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/
@@ -34,9 +36,9 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
   [T2Space M] [IsManifold I ∞ M]
 
-/-- For a logarithmically pinched family, suppose the positive rescaling factors `Q` tend to
-infinity along `l` and the rescaled pullback metric jets converge through order two. Then the
-limit has nonnegative curvature operator at the interior chart point `x`. The scalar
+/-- For a logarithmically pinched family, suppose the positive rescaling factors {lean}`Q` tend to
+infinity along {lean}`l` and the rescaled pullback metric jets converge through order two. Then the
+limit has nonnegative curvature operator at the interior chart point {lean}`x`. The scalar
 curvature upper bound at the blowup scale follows from convergence of the jets. -/
 theorem _root_.Module.Basis.hasNonnegativeCurvatureOperatorAt_of_tendsto_rescale_pullbackChartMetric
     {A ι : Type*} {l : Filter A} [l.NeBot] [Fintype ι] [DecidableEq ι]

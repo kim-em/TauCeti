@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Geometry.RicciFlow.ReducedGeometry.Volume.Basic
 
+set_option doc.verso true
+
 /-!
 # Gaussian bounds for reduced volume
 
@@ -17,7 +19,7 @@ of the earlier metric's volume of a reference ball.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Chapters 6–7.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Chapters 6–7.
 * [LeanEval submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture)
 -/

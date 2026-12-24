@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Geometry.RealAlgebraic.Stack.Local
 
+set_option doc.verso true
+
 /-!
 # Gluing constant data on root sections
 
@@ -23,7 +25,7 @@ coefficients is required.
 
 ## References
 
-S. McCallum, *An improved projection operation for cylindrical algebraic decomposition*,
+S. McCallum, _An improved projection operation for cylindrical algebraic decomposition_,
 Springer (1998), 242–268, Sections 2–3 (order-invariance and globalization of delineability).
 -/
 

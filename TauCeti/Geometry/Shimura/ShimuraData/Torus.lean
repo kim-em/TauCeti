@@ -9,6 +9,8 @@ public import TauCeti.Algebra.AlgebraicGroup.Torus.Reductive
 public import TauCeti.Geometry.Shimura.ShimuraData.Pure
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.BaseChange
 
+set_option doc.verso true
+
 /-!
 # Pure Shimura data for tori
 

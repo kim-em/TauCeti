@@ -10,6 +10,9 @@ public import TauCeti.Geometry.ScatteringDiagram.Path.Product
 public import TauCeti.Geometry.ScatteringDiagram.Path.Subdivision
 public import Mathlib.GroupTheory.FreeGroup.Basic
 import TauCeti.Algebra.Order.Ring.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Signed crossing words through the walls of a polyhedral complex
@@ -18,35 +21,41 @@ The walls of a finite polyhedral complex are its cells of codimension one. Two d
 meet only in a common proper face, so they share no relative interior point. An admissible
 segment crosses walls only in their relative interiors, so it crosses at most one wall at each
 time, even when several walls are coplanar. Its crossings therefore form a strictly
-time-ordered list (`TauCeti.FinitePolyhedralComplex.orderedCrossings`).
+time-ordered list ({forward}`TauCeti.FinitePolyhedralComplex.orderedCrossings`).
 
-Reading the signed wall generators along this list gives an element of the free group on the
-walls. A wall cooriented by `ν` contributes its generator when the path crosses it against `ν`
-and the inverse generator when it crosses along `ν`; the first crossing is the rightmost
-factor, so wall labels acting on the left compose in traversal order. This is
-`Quiver.Path.crossingWord`. It is the universal path product: for any group-valued labels
-that commute along common affine spans, evaluating the crossing word by `FreeGroup.lift` gives
-the transport `Quiver.Path.wallPathProduct` (`Quiver.Path.lift_crossingWord`). Unlike that
-transport, the word imposes no relation between distinct walls, coplanar or not.
+Reading the signed wall generators along this list gives an element of the free group on the walls.
+A wall cooriented by $`\nu` contributes its generator when the path crosses it against $`\nu` and
+the inverse generator when it crosses along $`\nu`; the first crossing is the rightmost factor, so
+wall labels acting on the left compose in traversal order. This is
+{forward}`Quiver.Path.crossingWord`. It is the universal path product: for any group-valued labels
+that commute along common affine spans, evaluating the crossing word by {name}`FreeGroup.lift` gives
+the transport {name}`Quiver.Path.wallPathProduct` ({forward}`Quiver.Path.lift_crossingWord`). Unlike
+that transport, the word imposes no relation between distinct walls, coplanar or not.
 
-The crossing word is multiplicative under concatenation. When each coorientation's kernel lies
-in its wall's direction, reversal inverts the word, and nonzero signed rescaling is canceled
-by the generator map that inverts exactly the negatively rescaled generators. Positive rescaling
-and subdivision leave the word unchanged (`Quiver.Path.IsSubdivision.crossingWord_eq`).
-Passing to a complex with fewer walls keeps every admissible path admissible, and maps its
-crossing word by the homomorphism `TauCeti.FinitePolyhedralComplex.wallDeletion` killing the
-generators of the deleted walls (`Quiver.Path.crossingWord_restrictPrefunctor`).
+The crossing word is multiplicative under concatenation. When each coorientation's kernel lies in
+its wall's direction, reversal inverts the word, and nonzero signed rescaling is canceled by the
+generator map that inverts exactly the negatively rescaled generators. Positive rescaling and
+subdivision leave the word unchanged ({forward}`Quiver.Path.IsSubdivision.crossingWord_eq`). Passing
+to a complex with fewer walls keeps every admissible path admissible, and maps its crossing word by
+the homomorphism {forward}`TauCeti.FinitePolyhedralComplex.wallDeletion` killing the generators of
+the deleted walls ({forward}`Quiver.Path.crossingWord_restrictPrefunctor`).
 
 ## Attribution
 
-Adapted from `Mei/Geometry/Convex/PolyhedralComplex/CrossingWord.lean`,
-`PathSubdivision.lean` and `WallDeletion.lean`, and the regular-wall uniqueness theorem of
-`Strata.lean`, in [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), at commit
-`f56836f6c1c87320bd0dfea701f6028b78830f91` (Apache 2.0).
-Original copyright (c) 2026 Mei contributors; original author: Codex. The local singleton
-crossing results follow
+Adapted from
+[Mei/Geometry/Convex/PolyhedralComplex/CrossingWord.lean](https://github.com/yuma-mizuno-lean/Mei/blob/f56836f6c1c87320bd0dfea701f6028b78830f91/Mei/Geometry/Convex/PolyhedralComplex/CrossingWord.lean),
+[PathSubdivision.lean][PathSubdivision] and [WallDeletion.lean][WallDeletion], and the regular-wall
+uniqueness theorem of
+[Strata.lean](https://github.com/yuma-mizuno-lean/Mei/blob/f56836f6c1c87320bd0dfea701f6028b78830f91/Mei/Geometry/Convex/PolyhedralComplex/Strata.lean),
+in [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), at commit
+[f56836f6c1c87320bd0dfea701f6028b78830f91][Mei-f56836f] (Apache 2.0). Original copyright (c) 2026
+Mei contributors; original author: Codex. The local singleton crossing results follow
 [PolyhedralComplex/LocalCrossing](https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Convex/PolyhedralComplex/LocalCrossing.lean)
 (Apache-2.0, copyright 2026 Mei contributors).
+
+[PathSubdivision]: https://github.com/yuma-mizuno-lean/Mei/blob/f56836f6c1c87320bd0dfea701f6028b78830f91/Mei/Geometry/Convex/PolyhedralComplex/PathSubdivision.lean
+[WallDeletion]: https://github.com/yuma-mizuno-lean/Mei/blob/f56836f6c1c87320bd0dfea701f6028b78830f91/Mei/Geometry/Convex/PolyhedralComplex/WallDeletion.lean
+[Mei-f56836f]: https://github.com/yuma-mizuno-lean/Mei/tree/f56836f6c1c87320bd0dfea701f6028b78830f91
 -/
 
 public section
@@ -209,7 +218,7 @@ theorem orderedCrossingTimes_eq_map_snd (e : x ⟶ y) :
   simp only [mem_orderedCrossingTimes, List.mem_map, mem_orderedCrossings, Prod.exists,
     exists_eq_right]
 
-/-- Reversing a segment reverses its crossing list and replaces each time `t` by `1 - t`. -/
+/-- Reversing a segment reverses its crossing list and replaces each time $`t` by $`1 - t`. -/
 theorem orderedCrossings_reverse (e : x ⟶ y) :
     C.orderedCrossings (Quiver.reverse e) =
       (C.orderedCrossings e).reverse.map fun a => (a.1, 1 - a.2) := by
@@ -225,7 +234,7 @@ theorem orderedCrossings_reverse (e : x ⟶ y) :
       simpa only [sub_sub_cancel] using hs
     · exact fun ht => ⟨(P, 1 - t), ht, by simp⟩
 
-/-- Inserting an allowed vertex at time `t ∈ (0, 1)` splits the crossing list of a segment into
+/-- Inserting an allowed vertex at time $`t \in (0, 1)` splits the crossing list of a segment into
 those of the two subsegments, with their times rescaled to the original segment. -/
 theorem orderedCrossings_subdivide (e : x ⟶ y) (e₁ : x ⟶ z) (e₂ : z ⟶ y) {t : ℝ}
     (ht : t ∈ Ioo (0 : ℝ) 1) (hz : z.val = AffineMap.lineMap x.val y.val t) :
@@ -248,7 +257,7 @@ theorem orderedCrossings_subdivide (e : x ⟶ y) (e₁ : x ⟶ z) (e₂ : z ⟶ 
   · rw [crossings_subdivide hz ht]
     simp only [List.mem_append, List.mem_map, mem_orderedCrossings, mem_union, mem_image]
 
-/-- The signed generator of a crossing of the wall `P` by the segment `[x, y]`: the inverse
+/-- The signed generator of a crossing of the wall {lean}`P` by the segment $`[x, y]`: the inverse
 generator when the velocity is positive on the coorientation, and the generator otherwise. -/
 def crossingLetter (ν : C.walls → V →ₗ[ℝ] ℝ) (x y : WallComplement (fun P : C.walls => (P : Set V)))
     (P : C.walls) : FreeGroup C.walls :=
@@ -381,7 +390,7 @@ theorem lift_segmentCrossingWord_smul_ite_inv (ν : C.walls → V →ₗ[ℝ] �
   simpa only [map_sub] using e.down.apply_sub_ne_zero_of_mem_crossings
     ((C.mem_orderedCrossings e a).mp (List.mem_reverse.mp ha)) (hν a.1)
 
-/-- Inserting an allowed vertex at a time in `[0, 1]` splits a segment word into the words of
+/-- Inserting an allowed vertex at a time in $`[0, 1]` splits a segment word into the words of
 the two subsegments, the later one on the left. -/
 theorem segmentCrossingWord_subdivide (ν : C.walls → V →ₗ[ℝ] ℝ) (e : x ⟶ y) (e₁ : x ⟶ z)
     (e₂ : z ⟶ y) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1)
@@ -438,12 +447,12 @@ section Deletion
 variable {C D : FinitePolyhedralComplex h}
 
 variable (C D) in
-/-- The homomorphism of free groups on walls retaining the walls of `D` and killing all
+/-- The homomorphism of free groups on walls retaining the walls of {lean}`D` and killing all
 others. -/
 def wallDeletion : FreeGroup C.walls →* FreeGroup D.walls :=
   FreeGroup.lift fun P => if hP : P.val ∈ D.walls then FreeGroup.of ⟨P.val, hP⟩ else 1
 
-/-- Wall deletion sends a generator to the generator of the same wall, or to `1` when the wall
+/-- Wall deletion sends a generator to the generator of the same wall, or to $`1` when the wall
 is deleted. -/
 @[simp]
 theorem wallDeletion_of (P : C.walls) :
@@ -500,7 +509,7 @@ theorem orderedCrossings_restrictPrefunctor (e : x ⟶ y) :
   · exact fun hb => ⟨⟨P.val, hW P.property⟩, t, hmem.mp hb, (hsome _ _).mpr ⟨rfl, rfl⟩⟩
 
 /-- Wall deletion sends a crossing letter of a retained wall to the crossing letter of that wall
-at the restricted endpoints, and the letter of a deleted wall to `1`. -/
+at the restricted endpoints, and the letter of a deleted wall to $`1`. -/
 theorem wallDeletion_crossingLetter (ν : C.walls → V →ₗ[ℝ] ℝ) (P : C.walls) :
     C.wallDeletion D (C.crossingLetter ν x y P) =
       if hP : P.val ∈ D.walls then
@@ -518,7 +527,7 @@ theorem wallDeletion_crossingLetter (ν : C.walls → V →ₗ[ℝ] ℝ) (P : C.
     simp only [dite_eq_left hP, crossingLetter_eq_zpow]
   · simp only [dite_eq_right hP, one_zpow]
 
-/-- Deleting walls maps a segment word by `wallDeletion`, the remaining walls keeping their
+/-- Deleting walls maps a segment word by {name}`wallDeletion`, the remaining walls keeping their
 coorientations. -/
 @[simp]
 theorem segmentCrossingWord_restrictPrefunctor (ν : C.walls → V →ₗ[ℝ] ℝ) (e : x ⟶ y) :
@@ -654,7 +663,7 @@ theorem lift_crossingWord {G : Type*} [Group G] (p : AdmissiblePLPath x y)
   simp only [map_list_prod, List.map_map, Function.comp_def, map_zpow, FreeGroup.lift_apply_of]
 
 /-- Forgetting the walls absent from a complex with fewer walls maps the crossing word of a
-path by `TauCeti.FinitePolyhedralComplex.wallDeletion`. -/
+path by {name}`TauCeti.FinitePolyhedralComplex.wallDeletion`. -/
 @[simp]
 theorem crossingWord_restrictPrefunctor (p : AdmissiblePLPath x y) (hW : D.walls ⊆ C.walls)
     (ν : C.walls → V →ₗ[ℝ] ℝ) :

@@ -8,45 +8,50 @@ module
 public import TauCeti.Geometry.RealAnalytic.Semianalytic.Decomposition
 public import TauCeti.Geometry.RealAnalytic.Semianalytic.PartiallySemialgebraic.Projection
 public import TauCeti.Topology.ConnectedComponents
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Connected components of partially semialgebraic sets
 
-A set `s ⊆ E × (ι → ℝ)` is partially semialgebraic when, over a neighbourhood `U` of every base
-point, it is a finite Boolean combination of sign conditions on functions polynomial in the fibre
-coordinates with coefficients analytic on `U` (`TauCeti.IsPartiallySemialgebraic`). This file
-proves that, for a finite-dimensional base and finitely many fibre coordinates, the connected
-components of such a set are again partially semialgebraic.
+A set $`s \subseteq E \times (\iota \to \mathbb{R})` is partially semialgebraic when, over a
+neighbourhood $`U` of every base point, it is a finite Boolean combination of sign conditions on
+functions polynomial in the fibre coordinates with coefficients analytic on $`U`
+({name}`TauCeti.IsPartiallySemialgebraic`). This file proves that, for a finite-dimensional base and
+finitely many fibre coordinates, the connected components of such a set are again partially
+semialgebraic.
 
-The local statement is a finite connected partition. If `s` is partially semialgebraic over `u`,
-then inside every neighbourhood of `u` there is an open neighbourhood `U` of `u` such that the part
-`s ∩ (U × (ι → ℝ))` of `s` is the disjoint union of finitely many connected sets, each partially
-semialgebraic over `u`
-(`TauCeti.PartiallySemialgebraicAt.exists_isConnected_partition_inter`). The fibre direction is
-unbounded, so this does not follow from the local decomposition of semianalytic sets alone, which
-only describes `s` near each of its points.
+The local statement is a finite connected partition. If $`s` is partially semialgebraic over $`u`,
+then inside every neighbourhood of $`u` there is an open neighbourhood $`U` of $`u` such that the
+part $`s \cap (U \times (\iota \to \mathbb{R}))` of $`s` is the disjoint union of finitely many
+connected sets, each partially semialgebraic over $`u`
+({forward}`TauCeti.PartiallySemialgebraicAt.exists_isConnected_partition_inter`). The fibre
+direction is unbounded, so this does not follow from the local decomposition of semianalytic sets
+alone, which only describes $`s` near each of its points.
 
-The proof separates the coefficients from the polynomials: over `U`, the set `s` is the set of
-points `(u, x)` with `(c u, x) ∈ S`, for finitely many analytic functions `c` and a semialgebraic
-set `S` (`TauCeti.IsAnalyticCoeffBooleanCombination.exists_eq_setOf_sumElim_mem`). A cylindrical
-algebraic decomposition of `S` that eliminates the fibre coordinates before the coefficient
-coordinates cuts `S` into cells `A`, and a cell stays preconnected when its base is pulled back
+The proof separates the coefficients from the polynomials: over $`U`, the set $`s` is the set of
+points $`(u, x)` with $`(c u, x) \in S`, for finitely many analytic functions $`c` and a
+semialgebraic set $`S`
+({name}`TauCeti.IsAnalyticCoeffBooleanCombination.exists_eq_setOf_sumElim_mem`). A cylindrical
+algebraic decomposition of $`S` that eliminates the fibre coordinates before the coefficient
+coordinates cuts $`S` into cells $`A`, and a cell stays preconnected when its base is pulled back
 along a continuous map on a preconnected set
-(`TauCeti.IsSemialgebraic.exists_finite_partition_isPreconnected_pullback`). The local normal
-decomposition of the base (`TauCeti.exists_isConnected_partition_subset_or_disjoint`) cuts a
-neighbourhood of `u` into connected pieces `B`, each mapped by `c` into the projection of a cell or
-away from it. The sets of points `(u, x)` with `u ∈ B` and `(c u, x) ∈ A` are the pieces of the
-partition.
+({name}`TauCeti.IsSemialgebraic.exists_finite_partition_isPreconnected_pullback`). The local normal
+decomposition of the base ({name}`TauCeti.exists_isConnected_partition_subset_or_disjoint`) cuts a
+neighbourhood of $`u` into connected pieces $`B`, each mapped by $`c` into the projection of a cell
+or away from it. The sets of points $`(u, x)` with $`u \in B` and $`(c u, x) \in A` are the pieces
+of the partition.
 
-Consequently only finitely many components of `s` meet the cylinder over a small neighbourhood of
-`u` (`TauCeti.PartiallySemialgebraicAt.exists_finite_image_connectedComponentIn`), and each
-component, being the union of the pieces it contains there, is partially semialgebraic over `u`
-(`TauCeti.PartiallySemialgebraicAt.connectedComponentIn`,
-`TauCeti.IsPartiallySemialgebraic.connectedComponentIn`).
+Consequently only finitely many components of $`s` meet the cylinder over a small neighbourhood of
+$`u` ({forward}`TauCeti.PartiallySemialgebraicAt.exists_finite_image_connectedComponentIn`), and
+each component, being the union of the pieces it contains there, is partially semialgebraic over
+$`u` ({forward}`TauCeti.PartiallySemialgebraicAt.connectedComponentIn`,
+{forward}`TauCeti.IsPartiallySemialgebraic.connectedComponentIn`).
 
 ## References
 
-S. Łojasiewicz, *Triangulation of semi-analytic sets*, Annali della Scuola Normale Superiore di Pisa
+S. Łojasiewicz, _Triangulation of semi-analytic sets_, Annali della Scuola Normale Superiore di Pisa
 (3) 18 (1964), 449–474, §1, for partially semialgebraic sets and their connected components.
 -/
 
@@ -60,10 +65,12 @@ variable {ι : Type*} [Finite ι]
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {s : Set (E × (ι → ℝ))} {u : E}
 
-/-- **Local connected partition of a partially semialgebraic set.** If `s ⊆ E × (ι → ℝ)` is
-partially semialgebraic over `u` and `V` is a neighbourhood of `u`, there is an open neighbourhood
-`U ⊆ V` of `u` such that the part `s ∩ (U × (ι → ℝ))` of `s` over `U` is partitioned into finitely
-many pairwise disjoint connected sets, each partially semialgebraic over `u`. -/
+/-- *Local connected partition of a partially semialgebraic set.* If
+$`s \subseteq E \times (\iota \to \mathbb{R})` is partially semialgebraic over {lean}`u` and
+{lean}`V` is a neighbourhood of {lean}`u`, there is an open neighbourhood $`U \subseteq V` of
+{lean}`u` such that the part $`s \cap (U \times (\iota \to \mathbb{R}))` of {lean}`s` over $`U` is
+partitioned into finitely many pairwise disjoint connected sets, each partially semialgebraic over
+{lean}`u`. -/
 theorem PartiallySemialgebraicAt.exists_isConnected_partition_inter
     (hs : PartiallySemialgebraicAt s u) {V : Set E} (hV : V ∈ 𝓝 u) :
     ∃ (U : Set E) (𝒞 : Set (Set (E × (ι → ℝ)))), IsOpen U ∧ u ∈ U ∧ U ⊆ V ∧
@@ -120,8 +127,9 @@ theorem PartiallySemialgebraicAt.exists_isConnected_partition_inter
       (partiallySemialgebraicAt_def.2
         ⟨U₀, hU₀, _, (h𝒜 A hA).1.isAnalyticCoeffBooleanCombination_preimage_sumElim hc, rfl⟩)
 
-/-- If `s ⊆ E × (ι → ℝ)` is partially semialgebraic over `u`, then only finitely many connected
-components of `s` meet the cylinder over some arbitrarily small open neighbourhood of `u`. -/
+/-- If $`s \subseteq E \times (\iota \to \mathbb{R})` is partially semialgebraic over {lean}`u`,
+then only finitely many connected components of {lean}`s` meet the cylinder over some arbitrarily
+small open neighbourhood of {lean}`u`. -/
 theorem PartiallySemialgebraicAt.exists_finite_image_connectedComponentIn
     (hs : PartiallySemialgebraicAt s u) {V : Set E} (hV : V ∈ 𝓝 u) :
     ∃ U, IsOpen U ∧ u ∈ U ∧ U ⊆ V ∧
@@ -132,8 +140,8 @@ theorem PartiallySemialgebraicAt.exists_finite_image_connectedComponentIn
   exact h𝒞fin.image_connectedComponentIn_sUnion (fun C hC ↦ (h𝒞 C hC).1.isPreconnected)
     (h𝒞U ▸ inter_subset_left)
 
-/-- **Connected components.** If `s ⊆ E × (ι → ℝ)` is partially semialgebraic over `u`, then so is
-every connected component of `s`. -/
+/-- *Connected components.* If $`s \subseteq E \times (\iota \to \mathbb{R})` is partially
+semialgebraic over {lean}`u`, then so is every connected component of {lean}`s`. -/
 theorem PartiallySemialgebraicAt.connectedComponentIn (hs : PartiallySemialgebraicAt s u)
     (p : E × (ι → ℝ)) : PartiallySemialgebraicAt (connectedComponentIn s p) u := by
   obtain ⟨U, 𝒞, hUo, huU, -, h𝒞fin, -, h𝒞U, h𝒞⟩ := hs.exists_isConnected_partition_inter univ_mem
@@ -145,8 +153,8 @@ theorem PartiallySemialgebraicAt.connectedComponentIn (hs : PartiallySemialgebra
   simp only [id_eq, ← sUnion_eq_biUnion]
   rw [← h, inter_assoc, inter_self]
 
-/-- **Connected components.** Every connected component of a partially semialgebraic set
-`s ⊆ E × (ι → ℝ)` is partially semialgebraic. -/
+/-- *Connected components.* Every connected component of a partially semialgebraic set
+$`s \subseteq E \times (\iota \to \mathbb{R})` is partially semialgebraic. -/
 theorem IsPartiallySemialgebraic.connectedComponentIn (hs : IsPartiallySemialgebraic s)
     (p : E × (ι → ℝ)) : IsPartiallySemialgebraic (connectedComponentIn s p) :=
   isPartiallySemialgebraic_iff.2 fun u ↦ (hs.partiallySemialgebraicAt u).connectedComponentIn p

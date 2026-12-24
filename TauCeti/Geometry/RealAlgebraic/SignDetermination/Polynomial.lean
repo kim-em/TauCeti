@@ -8,24 +8,30 @@ module
 public import TauCeti.Geometry.RealAlgebraic.SignDetermination.Sample
 import Mathlib.Basic.Sign.Basic
 public import TauCeti.Geometry.RealAlgebraic.SignDetermination.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-! # Sign determination from polynomial sign sums
 
-`signCount` counts points realizing a sign condition, and `signSum` is the
-integer sum of signs on a specified finite set. `signSum_eq_sum_signCount` expresses
-the sign sum of a product as a moment of these counts. `fullInverse_mulVec_signSum` inverts
-the full moment system over the rationals.
+{forward (full := Finset.signCount)}`signCount` counts points realizing a sign condition, and
+{forward (full := Finset.signSum)}`signSum` is the integer sum of signs on a specified finite set.
+{forward (full := Finset.signSum_eq_sum_signCount)}`signSum_eq_sum_signCount` expresses the sign sum
+of a product as a moment of these counts.
+{forward (full := Finset.fullInverse_mulVec_signSum)}`fullInverse_mulVec_signSum` inverts the full
+moment system over the rationals.
 
-For injective columns covering every point of the finite set, `mulVec_signCount`
-is the restricted moment identity. Given a left inverse of that matrix,
-`eq_signCount` recovers the counts and `signCount_solution_pos_iff` characterizes
-realizability by positivity.
+For injective columns covering every point of the finite set,
+{forward (full := Finset.mulVec_signCount)}`mulVec_signCount` is the restricted moment identity.
+Given a left inverse of that matrix, {forward (full := Finset.eq_signCount)}`eq_signCount` recovers
+the counts and {forward (full := Finset.signCount_solution_pos_iff)}`signCount_solution_pos_iff`
+characterizes realizability by positivity.
 
 The multiplicative moment identities use a compatibly ordered commutative ring.
 For root sign determination,
 take the finite set to be the distinct roots of a nonzero polynomial, possibly
 restricted to an interval. The zero polynomial must be handled separately:
-its zero set is not represented by its empty `Polynomial.roots` multiset.
+its zero set is not represented by its empty {name}`Polynomial.roots` multiset.
 
 ## References
 
@@ -35,9 +41,9 @@ Journal of Computer and System Sciences 32 (1986), 251–264, for BKR sign deter
 
 For finite sign sums and the full ternary moment construction, see
 S. Basu, R. Pollack, M.-F. Roy,
-[*Algorithms in Real Algebraic Geometry*, 2nd ed.](https://doi.org/10.1007/3-540-33099-2),
+[_Algorithms in Real Algebraic Geometry_, 2nd ed.](https://doi.org/10.1007/3-540-33099-2),
 Chapter 10. A formal precedent is C. Cohen, A. Mahboubi,
-[Formal proofs in real algebraic geometry: from ordered fields to quantifier elimination]
+\[Formal proofs in real algebraic geometry: from ordered fields to quantifier elimination\]
 (https://doi.org/10.2168/LMCS-8(1:2)2012), LMCS 8(1), 2012.
 -/
 

@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Geometry.RicciFlow.Noncollapsing.Einstein
 
+set_option doc.verso true
+
 /-!
 # The round shrinking sphere is noncollapsed
 
@@ -16,7 +18,7 @@ whole regular time interval. Restricting the flow to nonpositive times gives the
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Chapters 8–9.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Chapters 8–9.
 * [LeanEval submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture)
 -/

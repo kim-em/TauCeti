@@ -7,24 +7,29 @@ module
 
 public import TauCeti.Geometry.ScatteringDiagram.DirectedWall.Basic
 import TauCeti.Analysis.Convex.Halfspace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cutting directed walls by half-spaces
 
-Let `W` be a directed wall and `μ` an integral functional with real extension `ℓ`. If some
-support point `x` of `W` satisfies `a < ℓ x`, the cut `W.support ∩ {a ≤ ℓ}` is again the support
-of a directed wall with the normal, ray and label of `W` (`TauCeti.DirectedWall.cutHalfSpace`). It
-is a rational-normal polyhedron, and it spans the same affine subspace as `W.support`, because it
-contains a strictly feasible point (`AffineMap.affineSpan_inter_le_eq`). For example, cutting a
-full affine hyperplane by a functional nonconstant on it gives a half-hyperplane, and in
-the plane a half-line.
+Let $`W` be a directed wall and $`\mu` an integral functional with real extension $`\mathcal{l}`. If
+some support point $`x` of $`W` satisfies $`a < \mathcal{l} x`, the cut
+$`\operatorname{support}(W) \cap \{a \le \ell\}` is again the support of a directed wall with the
+normal, ray and label of $`W` ({forward}`TauCeti.DirectedWall.cutHalfSpace`). It is a
+rational-normal polyhedron, and it spans the same affine subspace as
+{name}`TauCeti.DirectedWall.support` of $`W`, because it contains a strictly feasible point
+({name}`AffineMap.affineSpan_inter_le_eq`). For example, cutting a full affine hyperplane by a
+functional nonconstant on it gives a half-hyperplane, and in the plane a half-line.
 
-Incomingness asks that the support be preserved by the geometric degree direction `i(ρ w)`. A cut
-of an incoming wall is incoming exactly when `μ(ρ w) ≥ 0`
-(`TauCeti.DirectedWall.incoming_cutHalfSpace_iff`). The condition is necessary for every cut, of an
-incoming wall or not: when `μ(ρ w) < 0`, the ray in direction `i(ρ w)` from a strictly feasible
-point leaves the half-space (`TauCeti.DirectedWall.nonneg_of_incoming_cutHalfSpace`). In
-particular, whether the cut of an incoming wall is incoming does not depend on the offset `a`.
+Incomingness asks that the support be preserved by the geometric degree direction $`i(\rho w)`. A
+cut of an incoming wall is incoming exactly when $`\mu(\rho w) \ge 0`
+({forward}`TauCeti.DirectedWall.incoming_cutHalfSpace_iff`). The condition is necessary for every
+cut, of an incoming wall or not: when $`\mu(\rho w) < 0`, the ray in direction $`i(\rho w)` from a
+strictly feasible point leaves the half-space
+({forward}`TauCeti.DirectedWall.nonneg_of_incoming_cutHalfSpace`). In particular, whether the cut of
+an incoming wall is incoming does not depend on the offset $`a`.
 
 The directed walls and their incomingness follow T. Mandel, *Scattering diagrams, theta functions,
 and refined tropical curve counts*, [arXiv:1503.06183v5](https://arxiv.org/abs/1503.06183v5),
@@ -32,10 +37,13 @@ and refined tropical curve counts*, [arXiv:1503.06183v5](https://arxiv.org/abs/1
 framework of M. Gross, P. Hacking, S. Keel and M. Kontsevich, *Canonical bases for cluster
 algebras*, [arXiv:1411.1394v2](https://arxiv.org/abs/1411.1394v2).
 
-Adapted from `Mei/Geometry/ScatteringDiagram/DirectedWall/Halfspace.lean` in
+Adapted from [Mei/Geometry/ScatteringDiagram/DirectedWall/Halfspace.lean][Halfspace] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`89e818a8131530bb5a695081c1a5b01653ff6fea` (Apache 2.0, original copyright 2026 Mei contributors,
-original author Claude).
+[89e818a8131530bb5a695081c1a5b01653ff6fea][Mei-89e818a] (Apache 2.0, original copyright 2026 Mei
+contributors, original author Claude).
+
+[Halfspace]: https://github.com/yuma-mizuno-lean/Mei/blob/89e818a8131530bb5a695081c1a5b01653ff6fea/Mei/Geometry/ScatteringDiagram/DirectedWall/Halfspace.lean
+[Mei-89e818a]: https://github.com/yuma-mizuno-lean/Mei/tree/89e818a8131530bb5a695081c1a5b01653ff6fea
 -/
 
 public section
@@ -55,9 +63,9 @@ variable {Γ Λ R V L : Type*} [AddCommGroup Γ] [DecidableEq Γ] [AddCommGroup 
   {i : Λ →+ V} {h : Toric.IsIntegralLattice i}
   {H : DirectedWallSpaces ρ ℒ} (W : DirectedWall (d := d) h H)
 
-/-- The wall `W` cut by the closed half-space `{x | a ≤ ℓ x}`, where `ℓ` is the real extension
-of the integral functional `μ` and some support point lies strictly inside the half-space. The
-normal, ray and label are those of `W`. -/
+/-- The wall {lean}`W` cut by the closed half-space $`\{x \mid a \le \ell(x)\}`, where
+$`\mathcal{l}` is the real extension of the integral functional {lean}`μ` and some support point
+lies strictly inside the half-space. The normal, ray and label are those of {lean}`W`. -/
 def cutHalfSpace (μ : Λ →+ ℤ) (a : ℝ) (hμ : ∃ x ∈ W.support, a < h.realCharacter μ x) :
     DirectedWall (d := d) h H where
   normal := W.normal

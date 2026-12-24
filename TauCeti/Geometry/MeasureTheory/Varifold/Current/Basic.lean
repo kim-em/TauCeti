@@ -13,17 +13,19 @@ public import TauCeti.MeasureTheory.Function.LocallyIntegrable
 public import TauCeti.MeasureTheory.Function.SpecialFunctions.Projection
 import TauCeti.MeasureTheory.Constructions.BorelSpace.Basic
 
+set_option doc.verso true
+
 /-!
 # The mass and tangent-plane measure of a Euclidean current
 
-The mass of a rectifiable current is carried by the nonzero multiplicity of any of its
-oriented frame representations. Mapping that mass to pairs of positions and unoriented
-frame spans gives a measure on the native Grassmann product over the open domain.
-For a locally integral current `hT`, use `hT.isIntegerRectifiable.toVarifold`.
+The mass of a rectifiable current is carried by the nonzero multiplicity of any of its oriented
+frame representations. Mapping that mass to pairs of positions and unoriented frame spans gives a
+measure on the native Grassmann product over the open domain. For a locally integral current $`hT`,
+use {forward}`IsIntegerRectifiable.toVarifold` applied to hT.isIntegerRectifiable.
 
 ## References
 
-* L. Simon, *Lectures on Geometric Measure Theory*, §§27, 38.
+* L. Simon, _Lectures on Geometric Measure Theory_, §§27, 38.
 -/
 
 public section
@@ -62,12 +64,11 @@ theorem measurable_frameLift {τ : E → Fin k → E} (hτ : Measurable τ) :
     (measurable_starProjection_span (fun i ↦ (measurable_pi_apply i).comp hτ)
       (fun _ ↦ rfl)).comp measurable_subtypeVal
 
-/-- The frame measure in the unoriented Grassmannian. It is the graph measure when the frame
-spans a `k`-plane almost everywhere (in particular, for an almost everywhere orthonormal frame);
-positions with a degenerate span contribute no mass. The pushforward is first taken in the
-ambient space of projections,
-then pulled back to the Grassmannian. This also defines the zero measure when the Grassmannian
-is empty. -/
+/-- The frame measure in the unoriented Grassmannian. It is the graph measure when the frame spans a
+{lean}`k`-plane almost everywhere (in particular, for an almost everywhere orthonormal frame);
+positions with a degenerate span contribute no mass. The pushforward is first taken in the ambient
+space of projections, then pulled back to the Grassmannian. This also defines the zero measure when
+the Grassmannian is empty. -/
 def frameVarifold (μ : Measure Ω) (τ : E → Fin k → E) : Measure (Ω × G) :=
   (μ.map (frameLift τ)).comap (Prod.map id Subtype.val)
 

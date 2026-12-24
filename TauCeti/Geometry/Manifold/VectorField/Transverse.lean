@@ -12,57 +12,63 @@ import TauCeti.Geometry.Manifold.MFDeriv.Slice
 import TauCeti.Geometry.Manifold.RegularValue.Scalar.Sublevel.Topology
 import TauCeti.Geometry.Manifold.VectorField.Regularity
 import TauCeti.Topology.Order.IntermediateValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vector fields transverse to a map
 
-A vector field `Z` on a manifold `M` is **transverse along** a map `ι : S → M`
-(`TauCeti.IsTransverseAlong`) when at every point `s` of `S` the vector `Z (ι s)` is not tangent
-to `ι`: it does not lie in the range of the differential `dι_s`. When `ι` is an embedded
-hypersurface, so that this range has codimension one, this is transversality of `Z` to the
-hypersurface in the usual sense: `Z (ι s)` and the tangent space of the hypersurface at `s` span
-the tangent space of `M` at `ι s`. A transverse vector field does not vanish along `ι`
-(`TauCeti.IsTransverseAlong.ne_zero`). If moreover `S` has one dimension less than `M`, a function
-vanishing on the image of `ι` near `s` whose derivative along `Z` vanishes at `ι s` has zero
-differential there (`TauCeti.mvfderiv_eq_zero_of_comp_eventuallyEq_zero`).
+A vector field $`Z` on a manifold $`M` is *transverse along* a map $`\iota : S \to M`
+({forward}`TauCeti.IsTransverseAlong`) when at every point $`s` of $`S` the vector $`Z(\iota(s))` is
+not tangent to $`\iota`: it does not lie in the range of the differential $`d\iota_s`. When $`\iota`
+is an embedded hypersurface, so that this range has codimension one, this is transversality of $`Z`
+to the hypersurface in the usual sense: $`Z(\iota(s))` and the tangent space of the hypersurface at
+$`s` span the tangent space of $`M` at $`\iota s`. A transverse vector field does not vanish along
+$`\iota` ({forward}`TauCeti.IsTransverseAlong.ne_zero`). If moreover $`S` has one dimension less
+than $`M`, a function vanishing on the image of $`\iota` near $`s` whose derivative along $`Z`
+vanishes at $`\iota s` has zero differential there
+({forward}`TauCeti.mvfderiv_eq_zero_of_comp_eventuallyEq_zero`).
 
-For a regular level `f⁻¹(c)` of a scalar function, with its preferred atlas
-`TauCeti.regularLevelChartedSpace`, the tangent space at `x` is the kernel of `df_x`
-(`TauCeti.range_mfderiv_coe_regularLevel`). So a vector field is transverse along the
-inclusion of the level exactly when `df(Z) ≠ 0` at every point of the level
-(`TauCeti.isTransverseAlong_coe_scalarRegularLevel_iff`). This is how transversality to the
+For a regular level $`f^{-1}(c)` of a scalar function, with its preferred atlas
+{name}`TauCeti.regularLevelChartedSpace`, the tangent space at $`x` is the kernel of $`df_x`
+({name}`TauCeti.range_mfderiv_coe_regularLevel`). So a vector field is transverse along the
+inclusion of the level exactly when $`df(Z) \ne 0` at every point of the level
+({forward}`TauCeti.isTransverseAlong_coe_scalarRegularLevel_iff`). This is how transversality to the
 hypersurfaces of symplectic geometry (energy levels, boundaries of domains, cosphere bundles) is
 checked in practice.
 
-A vector field crossing a level of `f` in the direction of increasing `f`, `df(Z) > 0`, makes the
-level a regular level, so the frontier of the sublevel set `{f ≤ c}` is exactly the level `f⁻¹(c)`
-(`TauCeti.frontier_setOf_le_eq_of_mvfderiv_pos`, a case of
-`TauCeti.IsRegularValue.frontier_setOfPred_le`). This identifies the boundary of a domain whose
-boundary is crossed outwards by a vector field, as for Liouville domains. On a preconnected set,
-such as a preconnected level, a continuous vector field with `df(Z) ≠ 0` crosses in a single
-direction (`TauCeti.forall_pos_or_forall_neg_mvfderiv_of_isPreconnected`).
+A vector field crossing a level of $`f` in the direction of increasing $`f`,
+$`\operatorname{df}(Z) > 0`, makes the level a regular level, so the frontier of the sublevel set
+$`\{f \le c\}` is exactly the level $`f^{-1}(c)`
+({forward}`TauCeti.frontier_setOf_le_eq_of_mvfderiv_pos`, a case of
+{name}`TauCeti.IsRegularValue.frontier_setOfPred_le`). This identifies the boundary of a domain
+whose boundary is crossed outwards by a vector field, as for Liouville domains. On a preconnected
+set, such as a preconnected level, a continuous vector field with $`df(Z) \ne 0` crosses in a single
+direction ({forward}`TauCeti.forall_pos_or_forall_neg_mvfderiv_of_isPreconnected`).
 
 ## Main definitions
 
-* `TauCeti.IsTransverseAlong`: `Z (ι s)` is outside the range of `dι_s` for every `s`.
+* {forward}`TauCeti.IsTransverseAlong`: $`Z(\iota(s))` is outside the range of $`d\iota_s` for every
+  $`s`.
 
 ## Main results
 
-* `TauCeti.injective_smul_add_mfderiv_iff_notMem_range`: transversality at a point is the
-  injectivity of `(a, w) ↦ a Z (ι s) + dι_s w`.
-* `TauCeti.mvfderiv_eq_zero_of_comp_eventuallyEq_zero`: on a transverse slice of codimension one,
-  a function vanishing on the slice and killed by `Z` has zero differential.
-* `TauCeti.isTransverseAlong_coe_scalarRegularLevel_iff`: transversality along a regular level is
-  the nonvanishing of `df(Z)` on the level.
-* `TauCeti.frontier_setOf_le_eq_of_mvfderiv_pos`: the frontier of a sublevel set whose level is
-  crossed outwards by a vector field is the level.
-* `TauCeti.forall_pos_or_forall_neg_mvfderiv_of_isPreconnected`: a continuous vector field with
-  `df(Z) ≠ 0` on a preconnected set, such as a transverse preconnected level, crosses it in one
-  direction.
+* {forward}`TauCeti.injective_smul_add_mfderiv_iff_notMem_range`: transversality at a point is the
+  injectivity of $`(a, w) \mapsto a Z(\iota(s)) + d\iota_s(w)`.
+* {forward}`TauCeti.mvfderiv_eq_zero_of_comp_eventuallyEq_zero`: on a transverse slice of
+  codimension one, a function vanishing on the slice and killed by $`Z` has zero differential.
+* {forward}`TauCeti.isTransverseAlong_coe_scalarRegularLevel_iff`: transversality along a regular
+  level is the nonvanishing of $`\operatorname{df}(Z)` on the level.
+* {forward}`TauCeti.frontier_setOf_le_eq_of_mvfderiv_pos`: the frontier of a sublevel set whose
+  level is crossed outwards by a vector field is the level.
+* {forward}`TauCeti.forall_pos_or_forall_neg_mvfderiv_of_isPreconnected`: a continuous vector field
+  with $`df(Z) \ne 0` on a preconnected set, such as a transverse preconnected level, crosses it in
+  one direction.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013), Chapter 5
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013), Chapter 5
   (vector fields transverse to a hypersurface).
 -/
 
@@ -79,9 +85,10 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {J : ModelWithCorners ℝ E' H'} [TopologicalSpace S] [ChartedSpace H' S]
 
 variable (J) in
-/-- A vector field `Z` on `M` is **transverse along** a map `ι : S → M` when at every point `s`
-the vector `Z (ι s)` is not tangent to `ι`, that is, not in the range of the differential `dι_s`.
-For an embedded hypersurface this is transversality of `Z` to the hypersurface. -/
+/-- A vector field {lean}`Z` on {lean}`M` is *transverse along* a map $`\iota : S \to M` when at
+every point $`s` the vector $`Z(\iota(s))` is not tangent to {lean}`ι`, that is, not in the range of
+the differential $`d\iota_s`. For an embedded hypersurface this is transversality of {lean}`Z` to
+the hypersurface. -/
 def IsTransverseAlong (Z : (x : M) → TangentSpace I x) (ι : S → M) : Prop :=
   ∀ s, Z (ι s) ∉ (mfderiv J I ι s).range
 
@@ -90,14 +97,15 @@ theorem isTransverseAlong_iff {Z : (x : M) → TangentSpace I x} {ι : S → M} 
     IsTransverseAlong J Z ι ↔ ∀ s, Z (ι s) ∉ (mfderiv J I ι s).range :=
   Iff.rfl
 
-/-- A vector field transverse along `ι` does not vanish at the points of the image of `ι`. -/
+/-- A vector field transverse along {lean}`ι` does not vanish at the points of the image of
+{lean}`ι`. -/
 theorem IsTransverseAlong.ne_zero {Z : (x : M) → TangentSpace I x} {ι : S → M}
     (h : IsTransverseAlong J Z ι) (s : S) : Z (ι s) ≠ 0 :=
   fun h0 ↦ h s (h0 ▸ Submodule.zero_mem _)
 
-/-- **Transversality at a point as injectivity.** If the differential `dι_s` is injective, the map
-`(a, w) ↦ a Z (ι s) + dι_s w` is injective exactly when `Z (ι s)` is not in the range of `dι_s`.
-This map is the differential of a flow-out at time zero. -/
+/-- *Transversality at a point as injectivity.* If the differential $`d\iota_s` is injective, the
+map $`(a, w) \mapsto a Z(\iota(s)) + d\iota_s(w)` is injective exactly when {lean}`Z (ι s)` is not
+in the range of $`d\iota_s`. This map is the differential of a flow-out at time zero. -/
 theorem injective_smul_add_mfderiv_iff_notMem_range {Z : (x : M) → TangentSpace I x}
     {ι : S → M} {s : S} (himm : Function.Injective (mfderiv J I ι s)) :
     (Function.Injective fun v : ℝ × E' ↦ v.1 • Z (ι s) + mfderiv J I ι s v.2) ↔
@@ -126,15 +134,16 @@ theorem injective_smul_add_mfderiv_iff_notMem_range {Z : (x : M) → TangentSpac
   rw [hab, zero_smul, zero_add, ← map_zero (mfderiv J I ι s)] at h0
   exact Prod.ext (sub_eq_zero.1 hab) (sub_eq_zero.1 (himm h0))
 
-/-- If `Z` is transverse along `ι` and the differential `dι_s` is injective, then
-`(a, w) ↦ a Z (ι s) + dι_s w` is injective. This is the differential of a flow-out at time zero. -/
+/-- If {lean}`Z` is transverse along {lean}`ι` and the differential $`d\iota_s` is injective, then
+$`(a, w) \mapsto a Z(\iota(s)) + d\iota_s(w)` is injective. This is the differential of a flow-out
+at time zero. -/
 theorem IsTransverseAlong.injective_smul_add {Z : (x : M) → TangentSpace I x} {ι : S → M}
     (h : IsTransverseAlong J Z ι) {s : S} (himm : Function.Injective (mfderiv J I ι s)) :
     Function.Injective fun v : ℝ × E' ↦ v.1 • Z (ι s) + mfderiv J I ι s v.2 :=
   (injective_smul_add_mfderiv_iff_notMem_range himm).2 (h s)
 
-/-- If `Z` is transverse along `ι` and the differential `dι_s` is injective, then
-`a Z (ι s) + dι_s w = 0` only for `a = 0` and `w = 0`. -/
+/-- If {lean}`Z` is transverse along {lean}`ι` and the differential $`d\iota_s` is injective, then
+$`a Z(\iota(s)) + d\iota_s(w) = 0` only for $`a = 0` and $`w = 0`. -/
 theorem IsTransverseAlong.eq_zero_of_smul_add_eq_zero {Z : (x : M) → TangentSpace I x}
     {ι : S → M} (h : IsTransverseAlong J Z ι) {s : S}
     (himm : Function.Injective (mfderiv J I ι s)) {a : ℝ} {w : TangentSpace J s}
@@ -142,10 +151,10 @@ theorem IsTransverseAlong.eq_zero_of_smul_add_eq_zero {Z : (x : M) → TangentSp
   Prod.ext_iff.1 <| h.injective_smul_add himm (a₁ := (a, w)) (a₂ := (0, 0)) <|
     hw.trans (by simp only [zero_smul, zero_add]; exact (map_zero _).symm)
 
-/-- **Vanishing of the differential on a transverse slice.** Let `ι : S → M` have injective
-differential at `s`, with `Z (ι s)` outside its range, where `S` has one dimension less than `M`.
-If a function `h` vanishes on the slice near `s` and its derivative along `Z` vanishes at `ι s`,
-then its differential at `ι s` is zero. -/
+/-- *Vanishing of the differential on a transverse slice.* Let $`\iota : S \to M` have injective
+differential at {lean}`s`, with {lean}`Z (ι s)` outside its range, where {lean}`S` has one dimension
+less than {lean}`M`. If a function {lean}`h` vanishes on the slice near {lean}`s` and its derivative
+along {lean}`Z` vanishes at {lean}`ι s`, then its differential at {lean}`ι s` is zero. -/
 theorem mvfderiv_eq_zero_of_comp_eventuallyEq_zero
     (hdim : finrank ℝ E' + 1 = finrank ℝ E) {Z : (x : M) → TangentSpace I x} {ι : S → M}
     {h : M → ℝ} {s : S}
@@ -172,10 +181,11 @@ theorem mvfderiv_eq_zero_of_comp_eventuallyEq_zero
 
 /-! ### Vector fields crossing a level outwards -/
 
-/-- **A transverse vector field crosses a preconnected set in one direction.** Let `f` be `C¹`
-at every point of a preconnected set `s`, and let the continuous vector field `Z` satisfy
-`df(Z) ≠ 0` on `s`. Then `df(Z)` has the same sign at all points of `s`. The typical case is a
-preconnected level `s = f⁻¹(c)` to which `Z` is transverse. -/
+/-- *A transverse vector field crosses a preconnected set in one direction.* Let {lean}`f` be $`C^1`
+at every point of a preconnected set {lean}`s`, and let the continuous vector field {lean}`Z`
+satisfy $`df(Z) \ne 0` on {lean}`s`. Then $`\operatorname{df}(Z)` has the same sign at all points of
+{lean}`s`. The typical case is a preconnected level $`s = f^{-1}(c)` to which {lean}`Z` is
+transverse. -/
 theorem forall_pos_or_forall_neg_mvfderiv_of_isPreconnected [IsManifold I 1 M]
     {Z : (x : M) → TangentSpace I x} {f : M → ℝ} {s : Set M}
     (hZ : Continuous (fun y ↦ (⟨y, Z y⟩ : TangentBundle I M)))
@@ -195,10 +205,12 @@ section Crossing
 
 variable [BoundarylessManifold I M]
 
-/-- **The frontier of a sublevel set crossed outwards by a vector field.** Let `f` be continuous,
-and let `Z` be a vector field with `df(Z) > 0` along the level `f⁻¹(c)`. Then `c` is a regular
-value of `f`, so the frontier of the sublevel set `{f ≤ c}` is exactly the level `f⁻¹(c)`
-(`TauCeti.IsRegularValue.frontier_setOfPred_le`). -/
+/-- *The frontier of a sublevel set crossed outwards by a vector field.* Let {lean}`f` be
+continuous, and let {lean}`Z` be a vector field with $`\operatorname{df}(Z) > 0` along the level
+$`f^{-1}(c)`. Then {lean}`c` is a regular value of {lean}`f`, so the frontier of the sublevel set
+$`\{f \le c\}` is exactly the level $`f^{-1}(c)`
+({name}`TauCeti.IsRegularValue.frontier_setOfPred_le`).
+-/
 theorem frontier_setOf_le_eq_of_mvfderiv_pos {Z : (x : M) → TangentSpace I x} {f : M → ℝ}
     {c : ℝ} (hfc : Continuous f) (hpos : ∀ x, f x = c → 0 < mvfderiv I f x (Z x)) :
     frontier {x | f x ≤ c} = {x | f x = c} :=
@@ -210,9 +222,9 @@ end Crossing
 variable {f : M → ℝ} {c : ℝ} [I.Boundaryless] [FiniteDimensional ℝ E] [IsManifold I 1 M]
   (hf : ∀ x, f x = c → ContMDiffAt I 𝓘(ℝ) 1 f x) (hreg : IsRegularValue I 𝓘(ℝ) f c)
 
-/-- **Transversality to a regular level.** A vector field `Z` is transverse along the inclusion of
-a regular level `f⁻¹(c)`, with its preferred atlas `TauCeti.regularLevelChartedSpace`,
-exactly when `df(Z) ≠ 0` at every point of the level. -/
+/-- *Transversality to a regular level.* A vector field {lean}`Z` is transverse along the inclusion
+of a regular level $`f^{-1}(c)`, with its preferred atlas {name}`TauCeti.regularLevelChartedSpace`,
+exactly when $`df(Z) \ne 0` at every point of the level. -/
 theorem isTransverseAlong_coe_scalarRegularLevel_iff {Z : (x : M) → TangentSpace I x} :
     letI := regularLevelChartedSpace (n := finrank ℝ E - 1) hf hreg (by rw [finrank_self])
     IsTransverseAlong 𝓘(ℝ, Fin (finrank ℝ E - 1) → ℝ) Z (Subtype.val : {x : M // f x = c} → M) ↔

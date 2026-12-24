@@ -16,62 +16,70 @@ import Mathlib.Analysis.Calculus.ContDiff.Comp
 import Mathlib.Analysis.Calculus.FDeriv.CompCLM
 import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
 import TauCeti.Geometry.Symplectic.Duality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The topology on linear complex structures
 
 The complex structures of a finite-dimensional real normed space carry the topology induced by
 the operator norm of their endomorphisms. Since all norms on a finite-dimensional space are
-equivalent, it does not depend on the choice of the norm of `V`.
+equivalent, it does not depend on the choice of the norm of $`V`.
 
 ## Main declarations
 
-* The instance `TopologicalSpace (TauCeti.AlmostComplexStructure V)`: the topology induced from
-  the operator norm on `V →L[ℝ] V`.
-* `TauCeti.AlmostComplexStructure.isEmbedding_toContinuousLinearMap`: sending a complex
+* The instance $`\operatorname{TopologicalSpace}(\operatorname{AlmostComplexStructure}(V))`: the
+  topology induced from the operator norm on the continuous $`\mathbb{R}`-linear endomorphisms of
+  $`V`.
+* {forward}`TauCeti.AlmostComplexStructure.isEmbedding_toContinuousLinearMap`: sending a complex
   structure to its continuous endomorphism is a topological embedding.
-* `TauCeti.AlmostComplexStructure.continuous_iff`: continuity of maps into the complex
+* {forward}`TauCeti.AlmostComplexStructure.continuous_iff`: continuity of maps into the complex
   structures is continuity of their endomorphisms in the operator norm.
-* `TauCeti.AlmostComplexStructure.toContinuousLinearMap_mul_self`: in the operator-norm algebra a
-  complex structure squares to `-1`.
-* `TauCeti.AlmostComplexStructure.toContinuousLinearMap_ofContinuousLinearMap`: conversely, the
-  complex structure `TauCeti.AlmostComplexStructure.ofContinuousLinearMap` of a continuous
-  endomorphism squaring to `-1` has that endomorphism.
-* `TauCeti.AlmostComplexStructure.toContinuousLinearMap_cayley`: in operator-norm coordinates the
-  Cayley transform is the rational expression `-(1 + J₀ J₁)(1 - J₀ J₁)⁻¹`.
-* `TauCeti.AlmostComplexStructure.mul_norm_le_mul_norm_smul_sub_smul`: if `a² + b² = r² > 0`,
-  then `r ‖v‖ ≤ (1 + ‖J‖) ‖a v - b J v‖` for every vector `v`.
-* `TauCeti.AlmostComplexStructure.mul_opNorm_le_of_eq_smul_sub_smul`: if `B = (a - b J) A` with
-  `a² + b² = r² > 0`, then `r ‖A‖ ≤ (1 + ‖J‖) ‖B‖`, inverting `a - b J` through
-  `(a + b J) (a - b J) = a² + b²`.
-* `TauCeti.AlmostComplexStructure.mul_opNorm_le_opNorm_comp_smul_add_smul`: the same inversion on
-  covectors, `r ‖θ‖ ≤ (1 + ‖J‖) ‖θ ∘ (a + b J)‖`.
-* `TauCeti.AlmostComplexStructure.isInvertible_smul_id_add_smul`: `a + b J` is invertible
-  whenever `a² + b² ≠ 0`, with inverse `(a² + b²)⁻¹ (a - b J)`.
-* `TauCeti.AlmostComplexStructure.rotation`: the rotation `a + b J` by a vector `(a, b)` of the
-  plane. It is invertible for a nonzero vector
-  (`TauCeti.AlmostComplexStructure.isInvertible_rotation`) and continuous in `J` and the vector
-  (`TauCeti.AlmostComplexStructure.continuous_rotation`). For a unit vector it has the inverse the
-  rotation of `-J` (`TauCeti.AlmostComplexStructure.rotation_comp_rotation_neg`), so that it is a
-  continuous linear equivalence (`TauCeti.AlmostComplexStructure.rotationEquiv`), has norm at most
-  `1 + ‖J‖` (`TauCeti.AlmostComplexStructure.norm_rotation_le`) and depends `1`-Lipschitz on `J`
-  (`TauCeti.AlmostComplexStructure.norm_rotation_sub_rotation_le`). Its composites with maps `F`,
-  `F'` differ by at most `(1 + ‖J‖) ‖F - F'‖ + ‖J - J'‖ ‖F'‖`
-  (`TauCeti.AlmostComplexStructure.norm_rotation_comp_sub_comp_le`).
-* `TauCeti.AlmostComplexStructure.continuous_toContinuousLinearMap_of_apply_eq`: a family of
-  structures carried by an invertible linear map `L` from a continuous family, `L ∘ J'(x) =
-  J(L x) ∘ L`, is continuous.
-* `TauCeti.SymplecticForm.Tames.eventually_of_continuousAt`: tameness is an open condition along
-  families that are continuous in the operator norm.
-* `TauCeti.SymplecticForm.tames_of_mul_norm_sq_le`: a uniform lower bound `c ‖v‖² ≤ ω(v, J v)`
-  with `c > 0` makes `J` tame.
-* `TauCeti.SymplecticForm.exists_pos_forall_mul_norm_sq_le_associatedBilinForm`: along a family
-  of tame structures continuous on a compact set, the forms `ω(·, J ·)` are uniformly equivalent
-  to the square of the norm.
-* `TauCeti.SymplecticForm.continuousOn_associatedBilinForm_apply_self`: the forms `ω(·, J ·)` of
-  a continuous family of structures, evaluated along a continuous map, vary continuously.
-* `ContDiffOn.associatedBilinForm`, `DifferentiableAt.associatedBilinForm`: the forms
-  `ω(·, J ·)` of a family of structures are as smooth as their endomorphisms in the operator norm.
+* {forward}`TauCeti.AlmostComplexStructure.toContinuousLinearMap_mul_self`: in the operator-norm
+  algebra a complex structure squares to $`-1`.
+* {forward}`TauCeti.AlmostComplexStructure.toContinuousLinearMap_ofContinuousLinearMap`: conversely,
+  the complex structure {name}`TauCeti.AlmostComplexStructure.ofContinuousLinearMap` of a continuous
+  endomorphism squaring to $`-1` has that endomorphism.
+* {forward}`TauCeti.AlmostComplexStructure.toContinuousLinearMap_cayley`: in operator-norm
+  coordinates the Cayley transform is the rational expression $`-(1 + J_0 J_1)(1 - J_0 J_1)^{-1}`.
+* {forward}`TauCeti.AlmostComplexStructure.mul_norm_le_mul_norm_smul_sub_smul`: if
+  $`a^2 + b^2 = r^2 > 0`, then $`r \|v\| \le (1 + \|J\|) \|a v - b J v\|` for every vector $`v`.
+* {forward}`TauCeti.AlmostComplexStructure.mul_opNorm_le_of_eq_smul_sub_smul`: if $`B = (a - b J) A`
+  with $`a^2 + b^2 = r^2 > 0`, then $`r \|A\| \le (1 + \|J\|) \|B\|`, inverting $`a - b J` through
+  $`(a + b J) (a - b J) = a^2 + b^2`.
+* {forward}`TauCeti.AlmostComplexStructure.mul_opNorm_le_opNorm_comp_smul_add_smul`: the same
+  inversion on covectors, $`r \|\theta\| \le (1 + \|J\|) \|\theta \circ (a + b J)\|`.
+* {forward}`TauCeti.AlmostComplexStructure.isInvertible_smul_id_add_smul`: $`a + b J` is invertible
+  whenever $`a^2 + b^2 \ne 0`, with inverse $`(a^2 + b^2)^{-1} (a - b J)`.
+* {forward}`TauCeti.AlmostComplexStructure.rotation`: the rotation $`a + b J` by a vector $`(a, b)`
+  of the plane. It is invertible for a nonzero vector
+  ({forward}`TauCeti.AlmostComplexStructure.isInvertible_rotation`) and continuous in $`J` and the
+  vector ({forward}`TauCeti.AlmostComplexStructure.continuous_rotation`). For a unit vector it has
+  the inverse the rotation of $`-J`
+  ({forward}`TauCeti.AlmostComplexStructure.rotation_comp_rotation_neg`), so that it is a continuous
+  linear equivalence ({forward}`TauCeti.AlmostComplexStructure.rotationEquiv`), has norm at most
+  $`1 + \|J\|` ({forward}`TauCeti.AlmostComplexStructure.norm_rotation_le`) and depends
+  $`1`-Lipschitz on $`J` ({forward}`TauCeti.AlmostComplexStructure.norm_rotation_sub_rotation_le`).
+  Its composites with maps $`F`, $`F'` differ by at most
+  $`(1 + \|J\|) \|F - F'\| + \|J - J'\| \|F'\|`
+  ({forward}`TauCeti.AlmostComplexStructure.norm_rotation_comp_sub_comp_le`).
+* {forward}`TauCeti.AlmostComplexStructure.continuous_toContinuousLinearMap_of_apply_eq`: a family
+  of structures carried by an invertible linear map $`L` from a continuous family,
+  $`L \circ J'(x) = J(L(x)) \circ L`, is continuous.
+* {forward}`TauCeti.SymplecticForm.Tames.eventually_of_continuousAt`: tameness is an open condition
+  along families that are continuous in the operator norm.
+* {forward}`TauCeti.SymplecticForm.tames_of_mul_norm_sq_le`: a uniform lower bound
+  $`c \|v\|^2 \le \omega(v, J v)` with $`c > 0` makes $`J` tame.
+* {forward}`TauCeti.SymplecticForm.exists_pos_forall_mul_norm_sq_le_associatedBilinForm`: along a
+  family of tame structures continuous on a compact set, the forms $`\omega(\cdot, J \cdot)` are
+  uniformly equivalent to the square of the norm.
+* {forward}`TauCeti.SymplecticForm.continuousOn_associatedBilinForm_apply_self`: the forms
+  $`\omega(\cdot, J \cdot)` of a continuous family of structures, evaluated along a continuous map,
+  vary continuously.
+* {forward}`ContDiffOn.associatedBilinForm`, {forward}`DifferentiableAt.associatedBilinForm`: the
+  forms $`\omega(\cdot, J \cdot)` of a family of structures are as smooth as their endomorphisms in
+  the operator norm.
 -/
 
 public noncomputable section
@@ -86,7 +94,7 @@ namespace AlmostComplexStructure
 
 /-- The topology on the complex structures of a finite-dimensional real normed space induced by
 the operator norm of their endomorphisms. Since all norms on a finite-dimensional space are
-equivalent, it does not depend on the choice of the norm of `V`. -/
+equivalent, it does not depend on the choice of the norm of {lean}`V`. -/
 instance : TopologicalSpace (AlmostComplexStructure V) :=
   .induced (fun J ↦ LinearMap.toContinuousLinearMap J.toLinearMap) inferInstance
 
@@ -102,7 +110,7 @@ theorem continuous_iff {X : Type*} [TopologicalSpace X] {f : X → AlmostComplex
     Continuous f ↔ Continuous fun x ↦ LinearMap.toContinuousLinearMap (f x).toLinearMap :=
   isEmbedding_toContinuousLinearMap.continuous_iff
 
-/-- In the operator-norm algebra, an almost complex structure squares to `-1`. -/
+/-- In the operator-norm algebra, an almost complex structure squares to $`-1`. -/
 @[simp]
 theorem toContinuousLinearMap_mul_self (J : AlmostComplexStructure V) :
     LinearMap.toContinuousLinearMap J.toLinearMap * LinearMap.toContinuousLinearMap J.toLinearMap =
@@ -110,8 +118,8 @@ theorem toContinuousLinearMap_mul_self (J : AlmostComplexStructure V) :
   ext v
   simp
 
-/-- The continuous endomorphism of the complex structure of a continuous endomorphism `J` is
-`J`. -/
+/-- The continuous endomorphism of the complex structure of a continuous endomorphism {lean}`J` is
+{lean}`J`. -/
 @[simp]
 theorem toContinuousLinearMap_ofContinuousLinearMap (J : V →L[ℝ] V) (hJ : ∀ v, J (J v) = -v) :
     LinearMap.toContinuousLinearMap (ofContinuousLinearMap J hJ).toLinearMap = J := by
@@ -119,8 +127,8 @@ theorem toContinuousLinearMap_ofContinuousLinearMap (J : V →L[ℝ] V) (hJ : �
   simp
 
 /-- In operator-norm coordinates, the Cayley transform is the rational expression
-`-(1 + J₀ J₁)(1 - J₀ J₁)⁻¹` of the continuous endomorphisms `J₀` and `J₁`, with the junk
-inverse `0` when `1 - J₀ J₁` is not invertible on either side. -/
+$`-(1 + J_0 J_1)(1 - J_0 J_1)^{-1}` of the continuous endomorphisms {lean}`J₀` and {lean}`J₁`, with
+the junk inverse $`0` when $`1 - J_0 J_1` is not invertible on either side. -/
 theorem toContinuousLinearMap_cayley (J₀ J₁ : AlmostComplexStructure V) {A B : V →L[ℝ] V}
     (hA : A.toLinearMap = J₀.toLinearMap) (hB : B.toLinearMap = J₁.toLinearMap) :
     LinearMap.toContinuousLinearMap (J₀.cayley J₁) = cayleyFormula A B := by
@@ -131,8 +139,8 @@ theorem toContinuousLinearMap_cayley (J₀ J₁ : AlmostComplexStructure V) {A B
   rw [← hA', ← hB', cayley_eq_cayleyFormula]
   exact map_cayleyFormula (Module.End.toContinuousLinearMap V) J₀.toLinearMap J₁.toLinearMap
 
-/-- The norm estimate shared by the inversions of `a ± b J`: if `a² + b² = r²` with `r ≥ 0`, then
-`‖a x‖ + ‖b J x‖ ≤ r (1 + ‖J‖) ‖x‖`, since `|a|, |b| ≤ r`. -/
+/-- The norm estimate shared by the inversions of $`a \pm b J`: if $`a^2 + b^2 = r^2` with
+$`r \ge 0`, then $`\|a x\| + \|b J x\| \le r (1 + \|J\|) \|x\|`, since $`|a|, |b| \le r`. -/
 private theorem norm_smul_add_norm_smul_apply_le (J : AlmostComplexStructure V) {a b r : ℝ}
     (hab : a ^ 2 + b ^ 2 = r ^ 2) (hr : 0 ≤ r) (x : V) :
     ‖a • x‖ + ‖b • J x‖ ≤ r * ((1 + ‖J.toLinearMap.toContinuousLinearMap‖) * ‖x‖) := by
@@ -145,8 +153,8 @@ private theorem norm_smul_add_norm_smul_apply_le (J : AlmostComplexStructure V) 
         gcongr
     _ = r * ((1 + ‖J.toLinearMap.toContinuousLinearMap‖) * ‖x‖) := by ring
 
-/-- The operator-norm step shared by the inversions of `a ± b J`: a pointwise bound
-`r² ‖A v‖ ≤ r (C ‖v‖)` with `r > 0` and `C ≥ 0` gives `r ‖A‖ ≤ C`. -/
+/-- The operator-norm step shared by the inversions of $`a \pm b J`: a pointwise bound
+$`r^2 \|A v\| \le r (C \|v\|)` with $`r > 0` and $`C \ge 0` gives $`r \|A\| \le C`. -/
 private theorem mul_opNorm_le_of_sq_mul_norm_apply_le {E F : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
     (A : E →L[ℝ] F) {r C : ℝ} (hr : 0 < r) (hC : 0 ≤ C)
@@ -158,9 +166,9 @@ private theorem mul_opNorm_le_of_sq_mul_norm_apply_le {E F : Type*}
   rw [← mul_assoc, ← pow_two]
   exact h v
 
-/-- **Inverting `a - b J` on vectors.** For an almost complex structure `J` and `a² + b² = r²`
-with `r > 0`, every vector satisfies `r ‖v‖ ≤ (1 + ‖J‖) ‖a v - b J v‖`, since
-`(a + b J) (a - b J) = a² + b²`. -/
+/-- *Inverting $`a - b J` on vectors.* For an almost complex structure {lean}`J` and
+$`a^2 + b^2 = r^2` with $`r > 0`, every vector satisfies $`r \|v\| \le (1 + \|J\|) \|a v - b J v\|`,
+since $`(a + b J) (a - b J) = a^2 + b^2`. -/
 theorem mul_norm_le_mul_norm_smul_sub_smul (J : AlmostComplexStructure V) {a b r : ℝ}
     (hab : a ^ 2 + b ^ 2 = r ^ 2) (hr : 0 < r) (v : V) :
     r * ‖v‖ ≤ (1 + ‖J.toLinearMap.toContinuousLinearMap‖) * ‖a • v - b • J v‖ := by
@@ -174,8 +182,8 @@ theorem mul_norm_le_mul_norm_smul_sub_smul (J : AlmostComplexStructure V) {a b r
     _ ≤ ‖a • (a • v - b • J v)‖ + ‖b • J (a • v - b • J v)‖ := norm_add_le _ _
     _ ≤ _ := J.norm_smul_add_norm_smul_apply_le hab hr.le _
 
-/-- Inverting `a - b J`, as for the complex derivative `a + i b` of a holomorphic chart:
-`|b| ‖v‖ ≤ (1 + ‖J‖) ‖a v - b J v‖`, since `|b| ≤ √(a² + b²)`. -/
+/-- Inverting $`a - b J`, as for the complex derivative $`a + i b` of a holomorphic chart:
+$`|b| \|v\| \le (1 + \|J\|) \|a v - b J v\|`, since $`|b| \le \sqrt{a^2 + b^2}`. -/
 theorem abs_mul_norm_le_mul_norm_smul_sub_smul (J : AlmostComplexStructure V) (a b : ℝ) (v : V) :
     |b| * ‖v‖ ≤ (1 + ‖J.toLinearMap.toContinuousLinearMap‖) * ‖a • v - b • J v‖ := by
   rcases eq_or_lt_of_le (add_nonneg (sq_nonneg a) (sq_nonneg b)) with h | hpos
@@ -186,8 +194,9 @@ theorem abs_mul_norm_le_mul_norm_smul_sub_smul (J : AlmostComplexStructure V) (a
   · exact (mul_le_mul_of_nonneg_right (Real.abs_le_sqrt (by nlinarith)) (norm_nonneg v)).trans
       (J.mul_norm_le_mul_norm_smul_sub_smul (Real.sq_sqrt hpos.le).symm (Real.sqrt_pos.2 hpos) v)
 
-/-- Inverting `a - b J` for an almost complex structure `J`: if `B = (a - b J) A` and
-`a² + b² = r²` with `r > 0`, then `r ‖A‖ ≤ (1 + ‖J‖) ‖B‖`, since `(a + b J) (a - b J) = a² + b²`. -/
+/-- Inverting $`a - b J` for an almost complex structure {lean}`J`: if $`B = (a - b J) A` and
+$`a^2 + b^2 = r^2` with $`r > 0`, then $`r \|A\| \le (1 + \|J\|) \|B\|`, since
+$`(a + b J) (a - b J) = a^2 + b^2`. -/
 theorem mul_opNorm_le_of_eq_smul_sub_smul (J : AlmostComplexStructure V)
     {A B : V →L[ℝ] V} {a b r : ℝ} (hAB : ∀ v, B v = a • A v - b • J (A v))
     (hab : a ^ 2 + b ^ 2 = r ^ 2) (hr : 0 < r) :
@@ -202,10 +211,11 @@ theorem mul_opNorm_le_of_eq_smul_sub_smul (J : AlmostComplexStructure V)
         exact B.le_opNorm v
     _ = r * ((1 + ‖J.toLinearMap.toContinuousLinearMap‖) * ‖B‖ * ‖v‖) := by ring
 
-/-- **Inverting `a + b J` on covectors.** For an almost complex structure `J` and `a² + b² = r²`
-with `r > 0`, every continuous linear map `θ` out of `V`, such as a covector, satisfies
-`r ‖θ‖ ≤ (1 + ‖J‖) ‖θ ∘ (a + b J)‖`, since `(a + b J) (a - b J) = a² + b²`. This is the covector
-counterpart of `mul_opNorm_le_of_eq_smul_sub_smul`. -/
+/-- *Inverting $`a + b J` on covectors.* For an almost complex structure {lean}`J` and
+$`a^2 + b^2 = r^2` with $`r > 0`, every continuous linear map {lean}`θ` out of {lean}`V`, such as a
+covector, satisfies $`r \|\theta\| \le (1 + \|J\|) \|\theta \circ (a + b J)\|`, since
+$`(a + b J) (a - b J) = a^2 + b^2`. This is the covector counterpart of
+{name}`mul_opNorm_le_of_eq_smul_sub_smul`. -/
 theorem mul_opNorm_le_opNorm_comp_smul_add_smul {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] (J : AlmostComplexStructure V) (θ : V →L[ℝ] F) {a b r : ℝ}
     (hab : a ^ 2 + b ^ 2 = r ^ 2) (hr : 0 < r) :
@@ -228,8 +238,9 @@ theorem mul_opNorm_le_opNorm_comp_smul_add_smul {F : Type*} [NormedAddCommGroup 
         gcongr; exact J.norm_smul_add_norm_smul_apply_le hab hr.le v
     _ = r * ((1 + NJ) * ‖θ'‖ * ‖v‖) := by ring
 
-/-- For an almost complex structure `J`, `a + b J` is invertible whenever `a² + b² ≠ 0`, with
-inverse `(a² + b²)⁻¹ (a - b J)`, since `(a + b J) (a - b J) = (a - b J) (a + b J) = a² + b²`. -/
+/-- For an almost complex structure {lean}`J`, $`a + b J` is invertible whenever $`a^2 + b^2 \ne 0`,
+with inverse $`(a^2 + b^2)^{-1} (a - b J)`, since
+$`(a + b J) (a - b J) = (a - b J) (a + b J) = a^2 + b^2`. -/
 theorem isInvertible_smul_id_add_smul (J : AlmostComplexStructure V) {a b : ℝ}
     (h : a ^ 2 + b ^ 2 ≠ 0) :
     (a • ContinuousLinearMap.id ℝ V + b • J.toLinearMap.toContinuousLinearMap).IsInvertible := by
@@ -242,18 +253,18 @@ theorem isInvertible_smul_id_add_smul (J : AlmostComplexStructure V) {a b : ℝ}
       sub_apply, LinearMap.coe_toContinuousLinearMap', map_add, map_sub, map_smul, J.apply_apply]
     module
 
-/-- An almost complex structure is invertible as a bounded operator: the case `a = 0`, `b = 1` of
-`TauCeti.AlmostComplexStructure.isInvertible_smul_id_add_smul`, with inverse `-J`. -/
+/-- An almost complex structure is invertible as a bounded operator: the case $`a = 0`, $`b = 1` of
+{name}`TauCeti.AlmostComplexStructure.isInvertible_smul_id_add_smul`, with inverse $`-J`. -/
 theorem isInvertible_toContinuousLinearMap (J : AlmostComplexStructure V) :
     J.toLinearMap.toContinuousLinearMap.IsInvertible := by
   simpa using J.isInvertible_smul_id_add_smul (a := 0) (b := 1) (by norm_num)
 
 /-! ### Rotations by unit vectors -/
 
-/-- The **rotation** `a + b J` of `V` by a vector `c = (a, b)` of the plane, for an almost complex
-structure `J`: the action of the complex number `a + i b` on `V` through `J`. For a unit vector
-`c` it has the inverse the rotation of `-J` by `c`
-(`TauCeti.AlmostComplexStructure.rotation_comp_rotation_neg`). -/
+/-- The *rotation* $`a + b J` of {lean}`V` by a vector $`c = (a, b)` of the plane, for an almost
+complex structure {lean}`J`: the action of the complex number $`a + i b` on {lean}`V` through
+{lean}`J`. For a unit vector {lean}`c` it has the inverse the rotation of $`-J` by {lean}`c`
+({forward}`TauCeti.AlmostComplexStructure.rotation_comp_rotation_neg`). -/
 def rotation (J : AlmostComplexStructure V) (c : ℝ × ℝ) : V →L[ℝ] V :=
   c.1 • ContinuousLinearMap.id ℝ V + c.2 • J.toLinearMap.toContinuousLinearMap
 
@@ -266,7 +277,8 @@ theorem rotation_apply (J : AlmostComplexStructure V) (c : ℝ × ℝ) (v : V) :
     J.rotation c v = c.1 • v + c.2 • J v := by
   simp [rotation_def]
 
-/-- The rotation of `J` by a unit vector `c` has the right inverse the rotation of `-J` by `c`. -/
+/-- The rotation of {lean}`J` by a unit vector {lean}`c` has the right inverse the rotation of $`-J`
+by {lean}`c`. -/
 theorem rotation_comp_rotation_neg (J : AlmostComplexStructure V) {c : ℝ × ℝ}
     (hc : c.1 ^ 2 + c.2 ^ 2 = 1) :
     (J.rotation c).comp ((-J).rotation c) = ContinuousLinearMap.id ℝ V := by
@@ -275,7 +287,8 @@ theorem rotation_comp_rotation_neg (J : AlmostComplexStructure V) {c : ℝ × �
     ContinuousLinearMap.id_apply, map_add, map_smul, map_neg, J.apply_apply]
   linear_combination (norm := module) hc • v
 
-/-- The rotation of `J` by a unit vector `c` has the left inverse the rotation of `-J` by `c`. -/
+/-- The rotation of {lean}`J` by a unit vector {lean}`c` has the left inverse the rotation of $`-J`
+by {lean}`c`. -/
 theorem rotation_neg_comp_rotation (J : AlmostComplexStructure V) {c : ℝ × ℝ}
     (hc : c.1 ^ 2 + c.2 ^ 2 = 1) :
     ((-J).rotation c).comp (J.rotation c) = ContinuousLinearMap.id ℝ V := by
@@ -284,48 +297,54 @@ theorem rotation_neg_comp_rotation (J : AlmostComplexStructure V) {c : ℝ × �
     ContinuousLinearMap.id_apply, map_add, map_smul, J.apply_apply]
   linear_combination (norm := module) hc • v
 
-/-- The rotation of `J` by a unit vector `c` undoes the rotation of `-J` by `c`. -/
+/-- The rotation of {lean}`J` by a unit vector {lean}`c` undoes the rotation of $`-J` by {lean}`c`.
+-/
 theorem rotation_rotation_neg_apply (J : AlmostComplexStructure V) {c : ℝ × ℝ}
     (hc : c.1 ^ 2 + c.2 ^ 2 = 1) (v : V) : J.rotation c ((-J).rotation c v) = v :=
   congrArg (· v) (J.rotation_comp_rotation_neg hc)
 
-/-- The rotation of `-J` by a unit vector `c` undoes the rotation of `J` by `c`. -/
+/-- The rotation of $`-J` by a unit vector {lean}`c` undoes the rotation of {lean}`J` by {lean}`c`.
+-/
 theorem rotation_neg_rotation_apply (J : AlmostComplexStructure V) {c : ℝ × ℝ}
     (hc : c.1 ^ 2 + c.2 ^ 2 = 1) (v : V) : (-J).rotation c (J.rotation c v) = v :=
   congrArg (· v) (J.rotation_neg_comp_rotation hc)
 
-/-- The rotation of `J` by a unit vector `c`, as a continuous linear equivalence of `V`. Its
-inverse is the rotation of `-J` by `c` (`TauCeti.AlmostComplexStructure.coe_rotationEquiv_symm`). -/
+/-- The rotation of {lean}`J` by a unit vector {lean}`c`, as a continuous linear equivalence of
+{lean}`V`. Its inverse is the rotation of $`-J` by {lean}`c`
+({forward}`TauCeti.AlmostComplexStructure.coe_rotationEquiv_symm`). -/
 def rotationEquiv (J : AlmostComplexStructure V) {c : ℝ × ℝ} (hc : c.1 ^ 2 + c.2 ^ 2 = 1) :
     V ≃L[ℝ] V :=
   .ofContinuousLinearMap (J.rotation c) ((-J).rotation c) (J.rotation_comp_rotation_neg hc)
     (J.rotation_neg_comp_rotation hc)
 
-/-- The equivalence `TauCeti.AlmostComplexStructure.rotationEquiv` is the rotation of `J`. -/
+/-- The equivalence {name}`TauCeti.AlmostComplexStructure.rotationEquiv` is the rotation of
+{lean}`J`. -/
 @[simp]
 theorem coe_rotationEquiv (J : AlmostComplexStructure V) {c : ℝ × ℝ}
     (hc : c.1 ^ 2 + c.2 ^ 2 = 1) : (J.rotationEquiv hc : V →L[ℝ] V) = J.rotation c :=
   (rfl)
 
-/-- The inverse of `TauCeti.AlmostComplexStructure.rotationEquiv` is the rotation of `-J`. -/
+/-- The inverse of {name}`TauCeti.AlmostComplexStructure.rotationEquiv` is the rotation of $`-J`. -/
 @[simp]
 theorem coe_rotationEquiv_symm (J : AlmostComplexStructure V) {c : ℝ × ℝ}
     (hc : c.1 ^ 2 + c.2 ^ 2 = 1) : ((J.rotationEquiv hc).symm : V →L[ℝ] V) = (-J).rotation c :=
   (rfl)
 
-/-- The equivalence `TauCeti.AlmostComplexStructure.rotationEquiv` applies the rotation of `J`. -/
+/-- The equivalence {name}`TauCeti.AlmostComplexStructure.rotationEquiv` applies the rotation of
+{lean}`J`. -/
 @[simp]
 theorem rotationEquiv_apply (J : AlmostComplexStructure V) {c : ℝ × ℝ}
     (hc : c.1 ^ 2 + c.2 ^ 2 = 1) (v : V) : J.rotationEquiv hc v = J.rotation c v :=
   (rfl)
 
-/-- The inverse of `TauCeti.AlmostComplexStructure.rotationEquiv` applies the rotation of `-J`. -/
+/-- The inverse of {name}`TauCeti.AlmostComplexStructure.rotationEquiv` applies the rotation of
+$`-J`. -/
 @[simp]
 theorem rotationEquiv_symm_apply (J : AlmostComplexStructure V) {c : ℝ × ℝ}
     (hc : c.1 ^ 2 + c.2 ^ 2 = 1) (v : V) : (J.rotationEquiv hc).symm v = (-J).rotation c v :=
   (rfl)
 
-/-- The rotation of `J` by a unit vector has norm at most `1 + ‖J‖`. -/
+/-- The rotation of {lean}`J` by a unit vector has norm at most $`1 + \|J\|`. -/
 theorem norm_rotation_le (J : AlmostComplexStructure V) {c : ℝ × ℝ}
     (hc : c.1 ^ 2 + c.2 ^ 2 = 1) :
     ‖J.rotation c‖ ≤ 1 + ‖J.toLinearMap.toContinuousLinearMap‖ := by
@@ -334,7 +353,7 @@ theorem norm_rotation_le (J : AlmostComplexStructure V) {c : ℝ × ℝ}
       ContinuousLinearMap.norm_id_le (norm_nonneg _) zero_le_one).trans_eq (one_mul 1)
   · exact mul_le_of_le_one_left (norm_nonneg _) ((sq_le_one_iff_abs_le_one _).1 (by nlinarith))
 
-/-- The rotations of `J` and `J'` by a unit vector differ by at most `‖J - J'‖`. -/
+/-- The rotations of {lean}`J` and {lean}`J'` by a unit vector differ by at most $`\|J - J'\|`. -/
 theorem norm_rotation_sub_rotation_le (J J' : AlmostComplexStructure V) {c : ℝ × ℝ}
     (hc : c.1 ^ 2 + c.2 ^ 2 = 1) :
     ‖J.rotation c - J'.rotation c‖ ≤
@@ -343,8 +362,9 @@ theorem norm_rotation_sub_rotation_le (J J' : AlmostComplexStructure V) {c : ℝ
     Real.norm_eq_abs]
   exact mul_le_of_le_one_left (norm_nonneg _) ((sq_le_one_iff_abs_le_one _).1 (by nlinarith))
 
-/-- **Comparing rotated maps.** The composites of the rotations of `J` and `J'` by a unit vector
-with maps `F` and `F'` differ by at most `(1 + ‖J‖) ‖F - F'‖ + ‖J - J'‖ ‖F'‖`. -/
+/-- *Comparing rotated maps.* The composites of the rotations of {lean}`J` and {lean}`J'` by a unit
+vector with maps {lean}`F` and {lean}`F'` differ by at most
+$`(1 + \|J\|) \|F - F'\| + \|J - J'\| \|F'\|`. -/
 theorem norm_rotation_comp_sub_comp_le {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W]
     (J J' : AlmostComplexStructure V) {c : ℝ × ℝ} (hc : c.1 ^ 2 + c.2 ^ 2 = 1)
     (F F' : W →L[ℝ] V) :
@@ -361,24 +381,25 @@ theorem norm_rotation_comp_sub_comp_le {W : Type*} [NormedAddCommGroup W] [Norme
   · exact J.norm_rotation_le hc
   · exact J.norm_rotation_sub_rotation_le J' hc
 
-/-- The rotation `a + b J` of `J` by a nonzero vector `c = (a, b)` is invertible, with inverse
-`(a² + b²)⁻¹ (a - b J)` (`TauCeti.AlmostComplexStructure.isInvertible_smul_id_add_smul`). -/
+/-- The rotation $`a + b J` of {lean}`J` by a nonzero vector $`c = (a, b)` is invertible, with
+inverse $`(a^2 + b^2)^{-1} (a - b J)`
+({name}`TauCeti.AlmostComplexStructure.isInvertible_smul_id_add_smul`). -/
 theorem isInvertible_rotation (J : AlmostComplexStructure V) {c : ℝ × ℝ}
     (hc : c.1 ^ 2 + c.2 ^ 2 ≠ 0) : (J.rotation c).IsInvertible := by
   rw [rotation_def]
   exact J.isInvertible_smul_id_add_smul hc
 
-/-- The rotation `a + b J` depends continuously on the structure `J`, in the operator norm, and on
-the vector `(a, b)`. -/
+/-- The rotation $`a + b J` depends continuously on the structure {lean}`J`, in the operator norm,
+and on the vector $`(a, b)`. -/
 theorem continuous_rotation {X : Type*} [TopologicalSpace X] {J : X → AlmostComplexStructure V}
     {c : X → ℝ × ℝ} (hJ : Continuous fun x ↦ (J x).toLinearMap.toContinuousLinearMap)
     (hc : Continuous c) : Continuous fun x ↦ (J x).rotation (c x) := by
   simp only [rotation_def]
   fun_prop
 
-/-- If an invertible linear map `L` carries a continuous family `J'` of almost complex structures
-to the family `J`, in the sense that `L ∘ J'(x) = J(L x) ∘ L`, then `J` is continuous: it is
-`J(y) = L ∘ J'(L⁻¹ y) ∘ L⁻¹`. -/
+/-- If an invertible linear map {lean}`L` carries a continuous family {lean}`J'` of almost complex
+structures to the family {lean}`J`, in the sense that $`L \circ J'(x) = J(L x) \circ L`, then
+{lean}`J` is continuous: it is $`J(y) = L \circ J'(L^{-1} y) \circ L^{-1}`. -/
 theorem continuous_toContinuousLinearMap_of_apply_eq {J J' : V → AlmostComplexStructure V}
     {L : V →L[ℝ] V} (hL : LinearMap.det (L : V →ₗ[ℝ] V) ≠ 0)
     (hLJ : ∀ x v, L (J' x v) = J (L x) (L v))
@@ -399,8 +420,8 @@ end AlmostComplexStructure
 
 namespace SymplecticForm
 
-/-- Tameness is an open condition: if a family of complex structures is continuous at `x` in
-the operator-norm topology and `ω`-tame there, it is `ω`-tame near `x`. -/
+/-- Tameness is an open condition: if a family of complex structures is continuous at {lean}`x` in
+the operator-norm topology and {lean}`ω`-tame there, it is {lean}`ω`-tame near {lean}`x`. -/
 theorem Tames.eventually_of_continuousAt {X : Type*} [TopologicalSpace X] {ω : SymplecticForm V}
     {J : X → AlmostComplexStructure V} {x : X}
     (hJ : ContinuousAt (fun y => LinearMap.toContinuousLinearMap (J y).toLinearMap) x)
@@ -412,17 +433,19 @@ theorem Tames.eventually_of_continuousAt {X : Type*} [TopologicalSpace X] {ω : 
   simpa using hy v hv
 
 omit [FiniteDimensional ℝ V] in
-/-- A uniform lower bound `c ‖v‖² ≤ ω(v, J v)` with `c > 0` makes `J` tame. Conversely, a family
-of tame structures that is continuous on a compact set satisfies such a bound uniformly
-(`TauCeti.SymplecticForm.exists_pos_forall_mul_norm_sq_le_associatedBilinForm`). -/
+/-- A uniform lower bound $`c \|v\|^2 \le \omega(v, J v)` with $`c > 0` makes {lean}`J` tame.
+Conversely, a family of tame structures that is continuous on a compact set satisfies such a bound
+uniformly ({forward}`TauCeti.SymplecticForm.exists_pos_forall_mul_norm_sq_le_associatedBilinForm`).
+-/
 theorem tames_of_mul_norm_sq_le {ω : SymplecticForm V} {J : AlmostComplexStructure V} {c : ℝ}
     (hc : 0 < c) (h : ∀ v, c * ‖v‖ ^ 2 ≤ ω v (J v)) : ω.Tames J :=
   fun v hv ↦ (mul_pos hc (pow_pos (norm_pos_iff.2 hv) 2)).trans_le (h v)
 
-/-- **Uniform equivalence of tame metrics.** If a family of complex structures `J_x` is continuous
-in the operator norm on a compact set `K` and `ω`-tame there, the forms `g_x = ω(·, J_x ·)` are
-uniformly equivalent to the square of the norm over `K`: there are constants `a > 0` and `b ≥ 0`
-with `a ‖v‖² ≤ g_x(v, v) ≤ b ‖v‖²` for every `x ∈ K` and every vector `v`. -/
+/-- *Uniform equivalence of tame metrics.* If a family of complex structures $`J_x` is continuous in
+the operator norm on a compact set {lean}`K` and {lean}`ω`-tame there, the forms
+$`g_x = \omega(\cdot, J_x \cdot)` are uniformly equivalent to the square of the norm over {lean}`K`:
+there are constants $`a > 0` and $`b \ge 0` with $`a \|v\|^2 \le g_x(v, v) \le b \|v\|^2` for every
+$`x \in K` and every vector $`v`. -/
 theorem exists_pos_forall_mul_norm_sq_le_associatedBilinForm (ω : SymplecticForm V)
     {X : Type*} [TopologicalSpace X] {J : X → AlmostComplexStructure V} {K : Set X}
     (hK : IsCompact K)
@@ -450,8 +473,8 @@ theorem exists_pos_forall_mul_norm_sq_le_associatedBilinForm (ω : SymplecticFor
           (mul_le_mul_of_nonneg_right ((hM x hx).trans (le_max_left _ _)) (norm_nonneg _))
     _ = ‖ωc‖ * max M 0 * ‖v‖ ^ 2 := by ring
 
-/-- The map `x ↦ g_x(f x, f x)` for `g_x = ω(·, J(x) ·)` is continuous on a set when `J` and `f`
-are. -/
+/-- The map $`x \mapsto g_x(f x, f x)` for $`g_x = \omega(\cdot, J(x) \cdot)` is continuous on a set
+when {lean}`J` and {lean}`f` are. -/
 theorem continuousOn_associatedBilinForm_apply_self {ω : SymplecticForm V} {X : Type*}
     [TopologicalSpace X] {J : X → AlmostComplexStructure V} {s : Set X}
     (hJc : ContinuousOn (fun x ↦ (J x).toLinearMap.toContinuousLinearMap) s) {f : X → V}
@@ -461,7 +484,8 @@ theorem continuousOn_associatedBilinForm_apply_self {ω : SymplecticForm V} {X :
 
 variable (ω : SymplecticForm V)
 
-/-- The metric `ω(·, J ·)` is the image of the endomorphism `J` under a continuous linear map. -/
+/-- The metric $`\omega(\cdot, J \cdot)` is the image of the endomorphism {lean}`J` under a
+continuous linear map. -/
 theorem toContinuousBilinearMap_associatedBilinForm (J : AlmostComplexStructure V) :
     (ω.associatedBilinForm J).toContinuousBilinearMap =
       (ContinuousLinearMap.compL ℝ V V ℝ).flip (LinearMap.toContinuousLinearMap J.toLinearMap) ∘L
@@ -469,8 +493,8 @@ theorem toContinuousBilinearMap_associatedBilinForm (J : AlmostComplexStructure 
   ext u v
   simp [associatedBilinForm_apply]
 
-/-- The metrics `ω(·, J x ·)` of a family of complex structures depend `C^n` on `x ∈ s` when the
-endomorphisms `J x` do, in the operator norm. -/
+/-- The metrics $`\omega(\cdot, J x \cdot)` of a family of complex structures depend $`C^n` on
+$`x \in s` when the endomorphisms {lean}`J x` do, in the operator norm. -/
 theorem _root_.ContDiffOn.associatedBilinForm {P : Type*} [NormedAddCommGroup P]
     [NormedSpace ℝ P] {s : Set P} {n : WithTop ℕ∞} {J : P → AlmostComplexStructure V}
     (hJ : ContDiffOn ℝ n (fun x ↦ LinearMap.toContinuousLinearMap (J x).toLinearMap) s) :
@@ -479,8 +503,8 @@ theorem _root_.ContDiffOn.associatedBilinForm {P : Type*} [NormedAddCommGroup P]
     (contDiffOn_const (c := ω.toBilinForm.toContinuousBilinearMap))
   exact h.congr fun x _ ↦ ω.toContinuousBilinearMap_associatedBilinForm (J x)
 
-/-- The metrics `ω(·, J x ·)` of a family of complex structures are differentiable at every point
-where the endomorphisms `J x` are, in the operator norm. -/
+/-- The metrics $`\omega(\cdot, J x \cdot)` of a family of complex structures are differentiable at
+every point where the endomorphisms {lean}`J x` are, in the operator norm. -/
 theorem _root_.DifferentiableAt.associatedBilinForm {P : Type*} [NormedAddCommGroup P]
     [NormedSpace ℝ P] {x : P} {J : P → AlmostComplexStructure V}
     (hJ : DifferentiableAt ℝ (fun x ↦ LinearMap.toContinuousLinearMap (J x).toLinearMap) x) :

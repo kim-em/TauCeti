@@ -9,19 +9,21 @@ public import TauCeti.Geometry.MeasureTheory.Rectifiable.Tangent.Measurable
 public import TauCeti.Geometry.MeasureTheory.Rectifiable.Tangent.Plane
 public import TauCeti.Geometry.MeasureTheory.Varifold.PlaneField
 
+set_option doc.verso true
+
 /-!
 # Rectifiable varifolds from approximate tangent planes
 
 For a rectifiable set, a measurable plane field can be chosen to be an approximate tangent plane
-almost everywhere. The varifold of that field, its `TauCeti.graphPlan` over restricted Hausdorff
-measure, has weight equal to restricted Hausdorff measure.
+almost everywhere. The varifold of that field, its {name}`TauCeti.graphPlan` over restricted
+Hausdorff measure, has weight equal to restricted Hausdorff measure.
 
 The plane-field and rectifiable-varifold constructions are adapted from Riccardo Brasca's
 [ColdingMinicozziTheory](https://github.com/riccardobrasca/ColdingMinicozziTheory/blob/9345c162f51f890d33c595777a7136b9092dad5f/ForTauCeti/Geometry/MeasureTheory/Varifold/RectifiablePlane.lean).
 
 ## References
 
-* L. Simon, *Lectures on Geometric Measure Theory*, §38.
+* L. Simon, _Lectures on Geometric Measure Theory_, §38.
 -/
 
 public section

@@ -9,6 +9,8 @@ public import TauCeti.Geometry.RealAlgebraic.Semialgebraic.Uniform.Basic
 public import TauCeti.RingTheory.Polynomial.Subresultant.TarskiQuery
 import TauCeti.Geometry.RealAlgebraic.SignDetermination.Specialization
 
+set_option doc.verso true
+
 /-!
 # Uniform sign descriptions of Tarski queries
 
@@ -18,10 +20,12 @@ fiber works in every ordered real closed field. This allows sign determination a
 without naming or ordering the roots.
 
 We use the specialization identities in
-`TauCeti.Geometry.RealAlgebraic.SignDetermination.Specialization` and
-`TauCeti.RingTheory.Polynomial.Subresultant.TarskiQuery`. The argument parallels the
-fixed-field theorem `TauCeti.isSemialgebraic_setOf_tarskiQuery_map_eval` for Thom encodings.
-See also B. Braams, `lean-POLY` (ee86ee8), `POLY/Semialgebraic/UniformTarskiQuery.lean`.
+{module}`TauCeti.Geometry.RealAlgebraic.SignDetermination.Specialization` and
+{module}`TauCeti.RingTheory.Polynomial.Subresultant.TarskiQuery`. The argument parallels the
+fixed-field theorem
+{name (scope := "TauCeti.Geometry.RealAlgebraic.Semialgebraic.Thom")}`TauCeti.isSemialgebraic_setOf_tarskiQuery_map_eval`
+for Thom encodings. See also B. Braams, lean-POLY (ee86ee8), the file
+POLY/Semialgebraic/UniformTarskiQuery.lean.
 -/
 
 public section

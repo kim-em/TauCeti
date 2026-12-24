@@ -9,6 +9,8 @@ public import TauCeti.Geometry.ScatteringDiagram.KS.Arrangement
 public import TauCeti.Geometry.ScatteringDiagram.KS.Basic
 public import TauCeti.Algebra.Lie.Graded.Sign.Refinement
 
+set_option doc.verso true
+
 /-!
 # Middle-factor labels on KS arrangements
 
@@ -19,13 +21,17 @@ retained degrees defining the wall's hyperplane.
 
 ## References
 
-* T. Bridgeland, *Scattering diagrams, Hall algebras and stability conditions*, §§3.2 and 3.4,
+* T. Bridgeland, _Scattering diagrams, Hall algebras and stability conditions_, §§3.2 and 3.4,
   [arXiv:1603.00416v4](https://arxiv.org/abs/1603.00416v4).
-* Adapted from `Mei/Geometry/ScatteringDiagram/KS/Reconstruction/Basic.lean` and
-  `Mei/Geometry/ScatteringDiagram/KS/Sign.lean` in
+* Adapted from [Mei/Geometry/ScatteringDiagram/KS/Reconstruction/Basic.lean][Basic] and
+  [Mei/Geometry/ScatteringDiagram/KS/Sign.lean][Sign] in
   [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-  `b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0).
+  [b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0).
   Original copyright (c) 2026 Mei contributors. Original author: Codex.
+
+[Basic]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/ScatteringDiagram/KS/Reconstruction/Basic.lean
+[Sign]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/ScatteringDiagram/KS/Sign.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section
@@ -124,8 +130,8 @@ theorem signFactor_zero_mem_labelSubgroup {P : Set V}
   rw [d.mem_truncatedSignSubgroup, mem_signSubalgebra_iff] at hm
   exact hm n (by simpa only [ne_eq, SignType.zero_eq_zero, sign_eq_zero_iff] using hxzero)
 
-/-- At a point where every retained degree has sign `t`, the `t`-factor is the full element
-and all other factors are identities. -/
+/-- At a point where every retained degree has sign {lean}`t`, the {lean}`t`-factor is the full
+element and all other factors are identities. -/
 theorem signFactor_of_forall_sign_eq (g : G) {x : V} {t : SignType}
     (hx : ∀ n ∈ d.cutoff k \ {0}, sign (s.evaluation x n) = t) (u : SignType) :
     s.signFactor d ℒ g x u = if u = t then g else 1 := by

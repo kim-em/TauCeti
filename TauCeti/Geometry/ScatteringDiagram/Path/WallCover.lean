@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Geometry.ScatteringDiagram.Path.Basic
 
+set_option doc.verso true
+
 /-!
 # Admissible paths under wall covers
 
@@ -15,11 +17,16 @@ singular for the original walls is singular for the covering family. A path admi
 for the covering walls therefore gives a path through the original wall family with
 the same vertices and segments. The cover may include extra walls.
 
-Adapted from `Mei/Geometry/Convex/Polyhedron/Path/Coarsening.lean` in
+Adapted from [Mei/Geometry/Convex/Polyhedron/Path/Coarsening.lean][Coarsening] in
 [Mei](https://github.com/yuma-mizuno-lean/Mei) at commit
-`b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0).
-Original copyright (c) 2026 Mei contributors. Like `WallComplement.restrictPrefunctor`,
-the wall-cover map specializes `WallComplement.coarsenPrefunctor`.
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0). Original copyright (c) 2026
+Mei contributors. Like
+{name (full := TauCeti.WallComplement.restrictPrefunctor)}`WallComplement.restrictPrefunctor`, the
+wall-cover map specializes
+{name (full := TauCeti.WallComplement.coarsenPrefunctor)}`WallComplement.coarsenPrefunctor`.
+
+[Coarsening]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Convex/Polyhedron/Path/Coarsening.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section

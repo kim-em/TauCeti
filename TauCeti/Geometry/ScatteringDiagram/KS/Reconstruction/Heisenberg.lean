@@ -7,27 +7,37 @@ module
 
 public import TauCeti.Algebra.Lie.Heisenberg.Grading
 public import TauCeti.Geometry.ScatteringDiagram.KS.Reconstruction.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Heisenberg example for reconstruction under coefficient maps
 
-The three-dimensional Heisenberg Lie algebra graded with `X` and `Y` in degree one and
-`Z` in degree two shows that `CompletedDiagram.mapDiagram` preserves equivalence without
-reflecting it: over any nontrivial commutative rational algebra, the reconstructed diagrams of
-`exp X * exp Y` and `exp Y * exp X` are inequivalent
-(`TauCeti.not_equivalent_reconstruct_heisenberg`), whereas quotienting by the center (truncation
-to order one) sends them to the same completed diagram
-(`TauCeti.mapDiagram_truncation_reconstruct_heisenberg`).
+The three-dimensional Heisenberg Lie algebra graded with $`X` and $`Y` in degree one and $`Z` in
+degree two shows that
+{name (full := TauCeti.CompletedDiagram.mapDiagram)}`CompletedDiagram.mapDiagram` preserves
+equivalence without reflecting it: over any nontrivial commutative rational algebra, the
+reconstructed diagrams of $`\exp X \cdot \exp Y` and $`\exp Y \cdot \exp X` are inequivalent
+({forward}`TauCeti.not_equivalent_reconstruct_heisenberg`), whereas quotienting by the center
+(truncation to order one) sends them to the same completed diagram
+({forward}`TauCeti.mapDiagram_truncation_reconstruct_heisenberg`).
 
 ## References
 
-* T. Bridgeland, *Scattering diagrams, Hall algebras and stability conditions*, §3.4,
+* T. Bridgeland, _Scattering diagrams, Hall algebras and stability conditions_, §3.4,
   [arXiv:1603.00416v4](https://arxiv.org/abs/1603.00416v4).
-* Adapted from `Mei/Geometry/ScatteringDiagram/KS/Reconstruction/{Basic,Map,Heisenberg}.lean` and
-  `Mei/Algebra/Lie/BCH/Sign/Map.lean` in
+* Adapted from
+  [Mei/Geometry/ScatteringDiagram/KS/Reconstruction/Basic.lean](https://github.com/yuma-mizuno-lean/Mei/blob/89e818a8131530bb5a695081c1a5b01653ff6fea/Mei/Geometry/ScatteringDiagram/KS/Reconstruction/Basic.lean),
+  [Map.lean](https://github.com/yuma-mizuno-lean/Mei/blob/89e818a8131530bb5a695081c1a5b01653ff6fea/Mei/Geometry/ScatteringDiagram/KS/Reconstruction/Map.lean),
+  [Heisenberg.lean](https://github.com/yuma-mizuno-lean/Mei/blob/89e818a8131530bb5a695081c1a5b01653ff6fea/Mei/Geometry/ScatteringDiagram/KS/Reconstruction/Heisenberg.lean)
+  and [Mei/Algebra/Lie/BCH/Sign/Map.lean][Map] in
   [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-  `89e818a8131530bb5a695081c1a5b01653ff6fea` (Apache 2.0).
-  Original copyright (c) 2026 Mei contributors. Original authors: Claude, Codex.
+  [89e818a8131530bb5a695081c1a5b01653ff6fea][Mei-89e818a] (Apache 2.0). Original copyright (c) 2026
+  Mei contributors. Original authors: Claude, Codex.
+
+[Map]: https://github.com/yuma-mizuno-lean/Mei/blob/89e818a8131530bb5a695081c1a5b01653ff6fea/Mei/Algebra/Lie/BCH/Sign/Map.lean
+[Mei-89e818a]: https://github.com/yuma-mizuno-lean/Mei/tree/89e818a8131530bb5a695081c1a5b01653ff6fea
 -/
 
 public section
@@ -48,8 +58,8 @@ variable (R : Type*) [CommRing R] [Algebra ℚ R]
   {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   {i : (ℤ →+ ℤ) →+ V} {h : Toric.IsIntegralLattice i} (s : KSSpace h)
 
-/-- The reconstructed diagrams of `exp X * exp Y` and `exp Y * exp X` in the completed Heisenberg
-BCH group are inequivalent over a nontrivial commutative rational algebra. -/
+/-- The reconstructed diagrams of $`\exp X \cdot \exp Y` and $`\exp Y \cdot \exp X` in the completed
+Heisenberg BCH group are inequivalent over a nontrivial commutative rational algebra. -/
 theorem not_equivalent_reconstruct_heisenberg [Nontrivial R] :
     ¬ (nonnegIntegers.reconstruct s (heisenbergGrading R)
         (nonnegIntegers.expToCompletion (heisenbergGrading R) (heisenbergX R) *
@@ -73,9 +83,9 @@ theorem not_equivalent_reconstruct_heisenberg [Nontrivial R] :
   exact heisenbergZ_ne_zero hlie
 
 /-- After quotienting the Heisenberg Lie algebra by its center (truncation to order one), the
-reconstructed diagrams of `exp X * exp Y` and `exp Y * exp X` coincide. Together with
-`not_equivalent_reconstruct_heisenberg`, this shows that `CompletedDiagram.mapDiagram` does not
-reflect equivalence. -/
+reconstructed diagrams of $`\exp X \cdot \exp Y` and $`\exp Y \cdot \exp X` coincide. Together with
+{name}`not_equivalent_reconstruct_heisenberg`, this shows that {name}`CompletedDiagram.mapDiagram`
+does not reflect equivalence. -/
 theorem mapDiagram_truncation_reconstruct_heisenberg :
     (nonnegIntegers.reconstruct s (heisenbergGrading R)
         (nonnegIntegers.expToCompletion (heisenbergGrading R) (heisenbergX R) *

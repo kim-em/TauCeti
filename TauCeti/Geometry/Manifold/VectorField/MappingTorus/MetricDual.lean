@@ -11,44 +11,48 @@ public import TauCeti.Geometry.Manifold.VectorField.MappingTorus.ReturnDerivativ
 import TauCeti.Geometry.Manifold.Riemannian.OneForm.PrescribedDual
 import TauCeti.Geometry.Manifold.Riemannian.Prod.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The suspension field as the metric dual of the time form
 
-Let `φ : M ≃ₘ⟮I, I⟯ M` be a diffeomorphism and `Y_φ = (ℝ × M) / ((t, x) ∼ (t + 1, φ⁻¹ x))` its
-smooth mapping torus, with time form `dt` (`TauCeti.SmoothMappingTorus.timeForm`) and suspension
-vector field `T = ∂_t` (`TauCeti.SmoothMappingTorus.timeVectorField`). Since `dt (T) = 1`, there
-is a smooth Riemannian metric on `Y_φ` for which `T` is the metric dual `(dt)♯` of the time form,
-when `M` is σ-compact and finite-dimensional
-(`TauCeti.SmoothMappingTorus.exists_contMDiffRiemannianMetric_metricDual_timeForm`). When `φ` is
-an isometry of a metric `g` on `M`, the metric `dt² + g`
-(`TauCeti.SmoothMappingTorus.productMetric`) is one such metric
-(`TauCeti.SmoothMappingTorus.metricDual_timeForm_productMetric`).
+Let $`\varphi` (a diffeomorphism of $`M` with model $`I`) be a diffeomorphism and
+$`Y_{\varphi} = (\mathbb{R} \times M) / ((t, x) \sim (t + 1, \varphi^{-1} x))` its smooth mapping
+torus, with time form $`dt` ({name}`TauCeti.SmoothMappingTorus.timeForm`) and suspension vector
+field $`T = \partial_t` ({name}`TauCeti.SmoothMappingTorus.timeVectorField`). Since
+$`\operatorname{dt}(T) = 1`, there is a smooth Riemannian metric on $`Y_{\varphi}` for which $`T` is
+the metric dual $`(dt)^\sharp` of the time form, when $`M` is σ-compact and finite-dimensional
+({forward}`TauCeti.SmoothMappingTorus.exists_contMDiffRiemannianMetric_metricDual_timeForm`). When
+$`\varphi` is an isometry of a metric $`g` on $`M`, the metric $`dt^2 + g`
+({name}`TauCeti.SmoothMappingTorus.productMetric`) is one such metric
+({forward}`TauCeti.SmoothMappingTorus.metricDual_timeForm_productMetric`).
 
-For every metric with `(dt)♯ = T`, the dynamics of the closed one-form `dt` is that of the
-suspension. Its negative dual flow, the flow of `-(dt)♯`, is the suspension flow run backwards
-(`TauCeti.SmoothMappingTorus.flowOf_neg_metricDual_timeForm`), so the existing suspension-flow API
-(`TauCeti.SmoothMappingTorus.flow_mk`, `TauCeti.SmoothMappingTorus.flow_intCast_mk`,
-`TauCeti.SmoothMappingTorus.proj_flow`,
-`TauCeti.SmoothMappingTorus.isFixedPt_flow_mk_iff_mem_zmultiples`) describes it at time `-s`: it
-moves `[t, x]` to `[t - s, x]`, lowers the circle coordinate at unit speed, returns each fibre to
-itself in integer time `k` by `φ ^ (-k)`, and its closed orbits are those of the suspension flow,
-traversed downward. The dual has unit length
-(`TauCeti.SmoothMappingTorus.norm_metricDual_timeForm`).
+For every metric with $`(dt)^\sharp = T`, the dynamics of the closed one-form $`dt` is that of the
+suspension. Its negative dual flow, the flow of $`-(dt)^\sharp`, is the suspension flow run
+backwards ({forward}`TauCeti.SmoothMappingTorus.flowOf_neg_metricDual_timeForm`), so the existing
+suspension-flow API ({name}`TauCeti.SmoothMappingTorus.flow_mk`,
+{name}`TauCeti.SmoothMappingTorus.flow_intCast_mk`, {name}`TauCeti.SmoothMappingTorus.proj_flow`,
+{name}`TauCeti.SmoothMappingTorus.isFixedPt_flow_mk_iff_mem_zmultiples`) describes it at time $`-s`:
+it moves $`[t, x]` to $`[t - s, x]`, lowers the circle coordinate at unit speed, returns each fibre
+to itself in integer time $`k` by $`\varphi^{-k}`, and its closed orbits are those of the suspension
+flow, traversed downward. The dual has unit length
+({forward}`TauCeti.SmoothMappingTorus.norm_metricDual_timeForm`).
 
 ## Main results
 
-* `TauCeti.SmoothMappingTorus.exists_contMDiffRiemannianMetric_metricDual_timeForm`: a smooth
-  metric with `(dt)♯ = T`.
-* `TauCeti.SmoothMappingTorus.metricDual_timeForm_productMetric`: for an isometry, `dt² + g` is
-  such a metric.
-* `TauCeti.SmoothMappingTorus.flowOf_neg_metricDual_timeForm`: the negative dual flow of `dt` is
-  the suspension flow run backwards.
+* {forward}`TauCeti.SmoothMappingTorus.exists_contMDiffRiemannianMetric_metricDual_timeForm`: a
+  smooth metric with $`(dt)^\sharp = T`.
+* {forward}`TauCeti.SmoothMappingTorus.metricDual_timeForm_productMetric`: for an isometry,
+  $`dt^2 + g` is such a metric.
+* {forward}`TauCeti.SmoothMappingTorus.flowOf_neg_metricDual_timeForm`: the negative dual flow of
+  $`dt` is the suspension flow run backwards.
 
 ## References
 
-* M. Hutchings, *Reidemeister torsion in generalized Morse theory*, Forum Math. 14 (2002), §1,
-  Example 1.9 (the mapping torus of a diffeomorphism and the closed one-form `dt`).
+* M. Hutchings, _Reidemeister torsion in generalized Morse theory_, Forum Math. 14 (2002), §1,
+  Example 1.9 (the mapping torus of a diffeomorphism and the closed one-form $`dt`).
 -/
 
 public section
@@ -69,7 +73,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 /-! ### Metrics for which the suspension field is the dual of the time form -/
 
-/-- **The suspension field is the metric dual of the time form** for some smooth Riemannian metric
+/-- *The suspension field is the metric dual of the time form* for some smooth Riemannian metric
 on the mapping torus of a diffeomorphism of a σ-compact finite-dimensional manifold. -/
 theorem exists_contMDiffRiemannianMetric_metricDual_timeForm [SigmaCompactSpace M]
     (φ : M ≃ₘ⟮I, I⟯ M) :
@@ -81,9 +85,9 @@ theorem exists_contMDiffRiemannianMetric_metricDual_timeForm [SigmaCompactSpace 
   (timeForm φ).isSmoothForm.exists_contMDiffRiemannianMetric_metricDual_eq (n := ⊤)
     (contMDiff_timeVectorField φ) fun y ↦ by simp
 
-/-- **For an isometry `Φ` of `(M, g)`, the suspension field is the dual of the time form for the
-metric `dt² + g`** (`TauCeti.SmoothMappingTorus.productMetric`): at `[t, x]` it is the image of
-the unit vector `(1, 0)`, which pairs with the image of `(b, v)` to `b`. -/
+/-- *For an isometry {lean}`Φ` of $`(M, g)`, the suspension field is the dual of the time form for
+the metric $`dt^2 + g`* ({name}`TauCeti.SmoothMappingTorus.productMetric`): at $`[t, x]` it is the
+image of the unit vector $`(1, 0)`, which pairs with the image of $`(b, v)` to $`b`. -/
 theorem metricDual_timeForm_productMetric [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
     [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)] (Φ : Isom I M) :
     letI : RiemannianBundle
@@ -116,7 +120,7 @@ theorem metricDual_timeForm_productMetric [RiemannianBundle (fun x : M ↦ Tange
 variable {φ : M ≃ₘ⟮I, I⟯ M} [I.Boundaryless]
   [RiemannianBundle (fun y : SmoothMappingTorus φ ↦ TangentSpace (𝓘(ℝ).prod I) y)]
 
-/-- **The negative dual flow of the time form is the suspension flow run backwards**, for a metric
+/-- *The negative dual flow of the time form is the suspension flow run backwards*, for a metric
 in which the suspension field is the dual of the time form. -/
 theorem flowOf_neg_metricDual_timeForm
     (h : RoughForm.metricDual (timeForm φ).val = timeVectorField φ) (s : ℝ)

@@ -13,44 +13,50 @@ import Mathlib.Analysis.Analytic.Polynomial
 import Mathlib.Logic.Equiv.Fin.Rotate
 import Mathlib.Topology.Algebra.MvPolynomial
 import TauCeti.RingTheory.Polynomial.Roots
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lazard delineations
 
-Let `F k`, for `k` in an index type `ι`, be real polynomials in the variables `X₀, …, Xₙ`, with
-the last variable `Xₙ` distinguished, and let `S ⊆ ℝⁿ` be a set of base points. Moving `Xₙ`
-into the coefficients turns `F k` into a polynomial in `X₀, …, Xₙ₋₁` with coefficients in `ℝ[Xₙ]`,
-whose Lazard evaluation over `α ∈ S` is a univariate polynomial; for `F k ≠ 0` it is nonzero,
-even where the ordinary fibre `F k (α, Xₙ)` vanishes identically. A *Lazard delineation* of the
-family over a nonempty `S` is a common stack of the real roots of these Lazard evaluations:
-continuous functions `θ₀ < ⋯ < θₘ₋₁` on `S` such that
+Let $`F(k)`, for $`k` in an index type $`\iota`, be real polynomials in the variables
+$`X_0, \ldots, X_n`, with the last variable $`X_n` distinguished, and let
+$`S \subseteq \mathbb{R}^n` be a set of base points. Moving $`X_n` into the coefficients turns
+$`F(k)` into a polynomial in $`X_0, \ldots, X_{n-1}` with coefficients in $`\mathbb{R}[X_n]`, whose
+Lazard evaluation over $`\alpha \in S` is a univariate polynomial; for $`F k \ne 0` it is nonzero,
+even where the ordinary fibre $`F k (\alpha, X_n)` vanishes identically. A _Lazard delineation_ of
+the family over a nonempty $`S` is a common stack of the real roots of these Lazard evaluations:
+continuous functions $`\theta_0 < \cdots < \theta_{m-1}` on $`S` such that
 
 * the vector of base exponents removed by Lazard evaluation of each member is the same at every
-  point of `S`;
-* the roots of the Lazard evaluation of every nonzero member are among the values `θᵢ α`, every
-  `θᵢ` is a root of some member, and the multiplicity of `θᵢ α` as a root of the Lazard evaluation
-  of each member does not depend on `α`.
+  point of $`S`;
+* the roots of the Lazard evaluation of every nonzero member are among the values
+  $`\theta_i \alpha`, every $`\theta_i` is a root of some member, and the multiplicity of
+  $`\theta_i \alpha` as a root of the Lazard evaluation of each member does not depend on $`\alpha`.
 
-Unlike an ordinary delineation (`TauCeti.Delineation`), nothing is asked of the ordinary fibres:
-members may be nullified at some points of `S`, and the degrees of the Lazard evaluations may
-change along `S`.
+Unlike an ordinary delineation
+({name (scope := "TauCeti.Geometry.RealAlgebraic.Stack.Delineation")}`TauCeti.Delineation`), nothing
+is asked of the ordinary fibres: members may be nullified at some points of $`S`, and the degrees of
+the Lazard evaluations may change along $`S`.
 
-By `MvPolynomial.lazardValuation_snoc`, the Lazard valuation of a nonzero member at a point
-`(α, β)` is the removed base exponent vector over `α` followed by the multiplicity of `β` as a
-root of the Lazard evaluation over `α`. Over a Lazard delineation it is therefore constant on
-every section, where it ends with the multiplicity of the section, and on every sector, where it
-ends with `0`. Since a polynomial vanishes exactly where its Lazard valuation is positive, each
-member is then sign-invariant on every section and sector over a preconnected base.
+By {name}`MvPolynomial.lazardValuation_snoc`, the Lazard valuation of a nonzero member at a point
+$`(\alpha, \beta)` is the removed base exponent vector over $`\alpha` followed by the multiplicity
+of $`\beta` as a root of the Lazard evaluation over $`\alpha`. Over a Lazard delineation it is
+therefore constant on every section, where it ends with the multiplicity of the section, and on
+every sector, where it ends with $`0`. Since a polynomial vanishes exactly where its Lazard
+valuation is positive, each member is then sign-invariant on every section and sector over a
+preconnected base.
 
-The ambient stack convention places the distinguished coordinate first, while Lazard
-evaluation places it last. The valuation theorem retains the original Lazard coordinate
-order by evaluating at `Fin.snoc (Fin.tail x) (x 0)`. For signs, this is evaluation of the
-polynomial renamed by `finRotate`; no invariance of Lazard valuation under permutation is
-asserted. These statements apply to the actual ambient `stackCells` used in cylindrical
-decompositions.
+The ambient stack convention places the distinguished coordinate first, while Lazard evaluation
+places it last. The valuation theorem retains the original Lazard coordinate order by evaluating at
+{lean}`fun (n : ℕ) (x : Fin (n + 1) → ℝ) => (Fin.snoc (Fin.tail x) (x 0) : Fin (n + 1) → ℝ)`. For
+signs, this is evaluation of the polynomial renamed by {name}`finRotate`; no invariance of Lazard
+valuation under permutation is asserted. These statements apply to the actual ambient
+{name}`TauCeti.stackCells` used in cylindrical decompositions.
 
 Where the removed exponents are constant, the coefficients of the Lazard evaluations are
-polynomial functions of the base point. So over an analytic submanifold of `ℝⁿ` the root
+polynomial functions of the base point. So over an analytic submanifold of $`\mathbb{R}^n` the root
 functions of a Lazard delineation are analytic: their multiplicities are constant and positive.
 In other words, every Lazard delineation over an analytic submanifold is an analytic one.
 
@@ -60,33 +66,34 @@ delineation over a given base. Lazard delineations restrict to nonempty subsets 
 
 ## Main declarations
 
-* `TauCeti.LazardDelineation`: a common stack of the roots of the Lazard evaluations of a family.
-* `TauCeti.LazardDelineation.range_root`: the root functions enumerate the real roots of the
-  Lazard evaluations of the nonzero members.
-* `TauCeti.LazardDelineation.instSubsingleton`: a family has at most one Lazard delineation over
-  a given base.
-* `TauCeti.LazardDelineation.restrict`: restriction of a Lazard delineation to a nonempty subset
-  of its base.
-* `TauCeti.LazardDelineation.lazardValuation_snoc_of_mem_sectionSet`,
-  `TauCeti.LazardDelineation.lazardValuation_snoc_of_mem_sectorSet`: the Lazard valuations of a
-  nonzero member on a section and on a sector.
-* `TauCeti.LazardDelineation.lazardValuation_snoc_eq_of_mem_sectionSet`,
-  `TauCeti.LazardDelineation.lazardValuation_snoc_eq_of_mem_sectorSet`: every member is Lazard
-  valuation-invariant on each section and each sector.
-* `TauCeti.LazardDelineation.lazardValuation_snoc_eq_of_mem_stackCells`: every member is Lazard
-  valuation-invariant on each ambient stack cell in the original coordinate order.
-* `TauCeti.LazardDelineation.signInvariant_sectionSet`,
-  `TauCeti.LazardDelineation.signInvariant_sectorSet`: over a preconnected base, every member is
-  sign-invariant on each section and each sector.
-* `TauCeti.LazardDelineation.signInvariant_rename_finRotate_of_mem_stackCells`: over a
+* {forward}`TauCeti.LazardDelineation`: a common stack of the roots of the Lazard evaluations of a
+  family.
+* {forward}`TauCeti.LazardDelineation.range_root`: the root functions enumerate the real roots of
+  the Lazard evaluations of the nonzero members.
+* {forward}`TauCeti.LazardDelineation.instSubsingleton`: a family has at most one Lazard delineation
+  over a given base.
+* {forward}`TauCeti.LazardDelineation.restrict`: restriction of a Lazard delineation to a nonempty
+  subset of its base.
+* {forward}`TauCeti.LazardDelineation.lazardValuation_snoc_of_mem_sectionSet`,
+  {forward}`TauCeti.LazardDelineation.lazardValuation_snoc_of_mem_sectorSet`: the Lazard valuations
+  of a nonzero member on a section and on a sector.
+* {forward}`TauCeti.LazardDelineation.lazardValuation_snoc_eq_of_mem_sectionSet`,
+  {forward}`TauCeti.LazardDelineation.lazardValuation_snoc_eq_of_mem_sectorSet`: every member is
+  Lazard valuation-invariant on each section and each sector.
+* {forward}`TauCeti.LazardDelineation.lazardValuation_snoc_eq_of_mem_stackCells`: every member is
+  Lazard valuation-invariant on each ambient stack cell in the original coordinate order.
+* {forward}`TauCeti.LazardDelineation.signInvariant_sectionSet`,
+  {forward}`TauCeti.LazardDelineation.signInvariant_sectorSet`: over a preconnected base, every
+  member is sign-invariant on each section and each sector.
+* {forward}`TauCeti.LazardDelineation.signInvariant_rename_finRotate_of_mem_stackCells`: over a
   preconnected base, every member is sign-invariant on each ambient stack cell after moving the
   distinguished coordinate to the front.
-* `TauCeti.LazardDelineation.analyticOnSubmanifold_root`: over an analytic submanifold, the root
-  functions are analytic.
+* {forward}`TauCeti.LazardDelineation.analyticOnSubmanifold_root`: over an analytic submanifold, the
+  root functions are analytic.
 
 ## References
 
-* D. Lazard, *An improved projection for cylindrical algebraic decomposition*, in *Algebraic
+* D. Lazard, _An improved projection for cylindrical algebraic decomposition_, in *Algebraic
   Geometry and its Applications*, Springer (1994), 467–476.
 * S. McCallum, A. Parusiński, L. Paunescu, *Validity proof of Lazard's method for CAD
   construction*, Journal of Symbolic Computation 92 (2019), 52–69, Section 2 (Lazard
@@ -101,16 +108,21 @@ namespace TauCeti
 
 variable {ι : Type*} {n : ℕ}
 
-/-- A *Lazard delineation* of a family `F k` of real polynomials in `n + 1` variables over a
-nonempty set `S ⊆ ℝⁿ` of base points. Move the last variable into the coefficients and
-Lazard-evaluate the base variables at `α ∈ S`. A Lazard delineation is a common stack of the
-roots of the resulting univariate polynomials: continuous functions
-`root 0 < ⋯ < root (count - 1)` on `S` such that the removed base exponents of each member are a
-constant `exponent k`, the roots of each nonzero member are among the `root i α`, each `root i` is
-a root of some member, and the multiplicity of `root i α` as a root of the Lazard evaluation of
-`F k` is a constant `multiplicity k i`. -/
+/-- A _Lazard delineation_ of a family $`F(k)` of real polynomials in $`n + 1` variables over a
+nonempty set $`S \subseteq \mathbb{R}^n` of base points. Move the last variable into the
+coefficients and Lazard-evaluate the base variables at $`\alpha \in S`. A Lazard delineation is a
+common stack of the roots of the resulting univariate polynomials: continuous functions
+$`\operatorname{root}(0) < \cdots < \operatorname{root}(\operatorname{count} - 1)` on {lean}`S` such
+that the removed base exponents of each member are a constant
+{forward_lean (ns := TauCeti.LazardDelineation)}`exponent k`, the roots of each nonzero member are
+among the {forward_lean (ns := TauCeti.LazardDelineation)}`root i α`, each
+{forward_lean (ns := TauCeti.LazardDelineation)}`root i` is a root of some member, and the
+multiplicity of {forward_lean (ns := TauCeti.LazardDelineation)}`root i α` as a root of the Lazard
+evaluation of $`F(k)` is a constant
+{forward_lean (ns := TauCeti.LazardDelineation)}`multiplicity k i`. -/
 structure LazardDelineation (F : ι → MvPolynomial (Fin (n + 1)) ℝ) (S : Set (Fin n → ℝ)) where
-  /-- The base is nonempty, so that `exponent` and `multiplicity` are determined by the roots. -/
+  /-- The base is nonempty, so that {forward (full := TauCeti.LazardDelineation.exponent)}`exponent`
+  and {name}`multiplicity` are determined by the roots. -/
   nonempty : S.Nonempty
   /-- The number of sections of the stack. -/
   count : ℕ
@@ -120,18 +132,19 @@ structure LazardDelineation (F : ι → MvPolynomial (Fin (n + 1)) ℝ) (S : Set
   continuous_root (i : Fin count) : Continuous (root i)
   /-- At each point the root functions are strictly increasing in their index. -/
   strictMono_root (x : S) : StrictMono fun i ↦ root i x
-  /-- The vector of base exponents removed by Lazard evaluation of the `k`-th member. -/
+  /-- The vector of base exponents removed by Lazard evaluation of the $`k`-th member. -/
   exponent : ι → Fin n →₀ ℕ
-  /-- The base exponents removed by Lazard evaluation of `F k` over `x` are `exponent k` at
-  every `x`. -/
+  /-- The base exponents removed by Lazard evaluation of {lean}`F k` over {lean}`x` are
+  {forward_lean (ns := TauCeti.LazardDelineation)}`exponent k` at every {lean}`x`. -/
   lazardExponent_eq (k : ι) (x : S) :
     (optionEquivRight ℝ (Fin n) (rename finSuccEquivLast (F k))).lazardExponent
       (Polynomial.C ∘ x.val) = exponent k
-  /-- The multiplicity of the `i`-th root function as a root of the Lazard evaluation of the
-  `k`-th member. -/
+  /-- The multiplicity of the $`i`-th root function as a root of the Lazard evaluation of the
+  $`k`-th member. -/
   multiplicity : ι → Fin count → ℕ
-  /-- The multiplicity of `root i x` as a root of the Lazard evaluation of `F k` over `x` is
-  `multiplicity k i` at every `x`. -/
+  /-- The multiplicity of {forward_lean (ns := TauCeti.LazardDelineation)}`root i x` as a root of
+  the Lazard evaluation of {lean}`F k` over {lean}`x` is
+  {forward_lean (ns := TauCeti.LazardDelineation)}`multiplicity k i` at every {lean}`x`. -/
   rootMultiplicity_root (k : ι) (i : Fin count) (x : S) :
     ((optionEquivRight ℝ (Fin n) (rename finSuccEquivLast (F k))).lazardEval
       (Polynomial.C ∘ x.val)).rootMultiplicity (root i x) = multiplicity k i
@@ -259,9 +272,9 @@ theorem rootMultiplicity_eq_zero_of_mem_sectorSet (k : ι) {j : Fin (D.count + 1
   obtain ⟨i, hi⟩ := D.exists_root_eq k z.1 hk z.2 ht
   exact disjoint_left.1 (disjoint_sectionSet_sectorSet D.root i j) (mem_sectionSet.2 hi) hz
 
-/-- **Lazard valuations on a section.** At every point of the `i`-th section of a Lazard
-delineation, the Lazard valuation of a nonzero member `F k` is its removed base exponent vector
-followed by the multiplicity of the section as a root of its Lazard evaluation. -/
+/-- *Lazard valuations on a section.* At every point of the {lean}`i`-th section of a Lazard
+delineation, the Lazard valuation of a nonzero member {lean}`F k` is its removed base exponent
+vector followed by the multiplicity of the section as a root of its Lazard evaluation. -/
 theorem lazardValuation_snoc_of_mem_sectionSet {k : ι} (hk : F k ≠ 0) {i : Fin D.count}
     {z : S × ℝ} (hz : z ∈ sectionSet D.root i) :
     (F k).lazardValuation (Fin.snoc z.1.val z.2) =
@@ -269,8 +282,8 @@ theorem lazardValuation_snoc_of_mem_sectionSet {k : ι} (hk : F k ≠ 0) {i : Fi
   rw [lazardValuation_snoc hk, D.lazardExponent_eq, ← mem_sectionSet.1 hz,
     D.rootMultiplicity_root]
 
-/-- **Lazard valuations on a sector.** At every point of a sector of a Lazard delineation, the
-Lazard valuation of a nonzero member `F k` is its removed base exponent vector followed by `0`. -/
+/-- *Lazard valuations on a sector.* At every point of a sector of a Lazard delineation, the Lazard
+valuation of a nonzero member {lean}`F k` is its removed base exponent vector followed by $`0`. -/
 theorem lazardValuation_snoc_of_mem_sectorSet {k : ι} (hk : F k ≠ 0) {j : Fin (D.count + 1)}
     {z : S × ℝ} (hz : z ∈ sectorSet D.root j) :
     (F k).lazardValuation (Fin.snoc z.1.val z.2) = toLex (Finsupp.snoc (D.exponent k) 0) := by
@@ -352,9 +365,9 @@ theorem signInvariant_rename_finRotate_of_mem_stackCells (hS : IsPreconnected S)
   rcases mem_stackCells.1 hE with ⟨i, rfl⟩ | ⟨j, rfl⟩ <;> rw [signInvariant_image, key]
   exacts [D.signInvariant_sectionSet hS k i, D.signInvariant_sectorSet hS k j]
 
-/-- **Lazard delineations over analytic submanifolds are analytic.** Over an analytic
-submanifold `S`, the root functions of a Lazard delineation are analytic on `S`. Any ambient
-function agreeing with a root function on `S` gives the same conclusion. -/
+/-- *Lazard delineations over analytic submanifolds are analytic.* Over an analytic submanifold
+{lean}`S`, the root functions of a Lazard delineation are analytic on {lean}`S`. Any ambient
+function agreeing with a root function on {lean}`S` gives the same conclusion. -/
 theorem analyticOnSubmanifold_root {d : ℕ} (hS : IsAnalyticSubmanifold d S) (i : Fin D.count)
     {r : (Fin n → ℝ) → ℝ} (hr : ∀ x : S, r x = D.root i x) : AnalyticOnSubmanifold d r S := by
   obtain ⟨k, hk⟩ := D.exists_multiplicity_pos i

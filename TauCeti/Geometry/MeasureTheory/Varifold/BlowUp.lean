@@ -9,49 +9,56 @@ public import TauCeti.Geometry.MeasureTheory.ApproximateTangentSpace
 public import TauCeti.Geometry.MeasureTheory.Varifold.Euclidean
 public import TauCeti.Geometry.MeasureTheory.Varifold.LineVarifold
 public import TauCeti.Geometry.MeasureTheory.Varifold.Stationary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dilations of varifolds in a Euclidean space
 
-Let `E` be a finite-dimensional real inner product space, `W ⊆ E` open and `V` a `k`-varifold on
-`W`, a Radon measure on `W × G(E, k)`. For `x ∈ E` and `r > 0` let `η_{x,r}(y) = r⁻¹ (y - x)` be
-the dilation that blows up the ball of radius `r` about `x` to the unit ball. Its differential is
-`r⁻¹ id`, which maps every plane to itself with `k`-dimensional Jacobian `r⁻ᵏ`, so the varifold
-push-forward of `V` along `η_{x,r}` is
+Let $`E` be a finite-dimensional real inner product space, $`W \subseteq E` open and $`V` a
+$`k`-varifold on $`W`, a Radon measure on $`W \times G(E, k)`. For $`x \in E` and $`r > 0` let
+$`\eta_{x,r}(y) = r^{-1} (y - x)` be the dilation that blows up the ball of radius $`r` about $`x`
+to the unit ball. Its differential is $`r^{-1} id`, which maps every plane to itself with
+$`k`-dimensional Jacobian $`r^{-k}`, so the varifold push-forward of $`V` along $`\eta_{x,r}` is
 
-`V_{x,r} = r⁻ᵏ · (image of V under (y, P) ↦ (r⁻¹ (y - x), P))`
+$`V_{x,r} = r^{-k} \cdot (\text{image of } V \text{ under } (y, P) \mapsto (r^{-1} (y - x), P))`
 
-(`Euclidean.blowUp V x r`). It is read as a measure on `E × G(E, k)`, the varifolds on the whole
-of `E` (with `E` seen as the open set `⊤`), carried by `η_{x,r}(W)`. It is finite on the compact
-subsets of `η_{x,r}(W)` (`Euclidean.blowUp_lt_top_of_isCompact`), which exhaust `E` as `r ↓ 0`
-when `x ∈ W`; it need not be finite on the other compact sets. The varifold tangents of `V` at `x`
-are the limits of `V_{x,r}` as `r ↓ 0` (Simon, *Lectures on Geometric Measure Theory*, §38 and
-§42).
+({forward}`Euclidean.blowUp` applied to $`V`, $`x`, $`r`). It is read as a measure on
+$`E \times G(E, k)`, the varifolds on the whole of $`E` (with $`E` seen as the open set $`\top`),
+carried by $`\eta_{x,r}(W)`. It is finite on the compact subsets of $`\eta_{x,r}(W)`
+({forward}`Euclidean.blowUp_lt_top_of_isCompact`), which exhaust $`E` as $`r \downarrow 0` when
+$`x \in W`; it need not be finite on the other compact sets. The varifold tangents of $`V` at $`x`
+are the limits of $`V_{x,r}` as $`r \downarrow 0` (Simon, _Lectures on Geometric Measure Theory_,
+§38 and §42).
 
-* **Scaling law.** The weight of `V_{x,r}` is the `k`-dimensional blow-up of the weight of `V`
-  (`Euclidean.weight_blowUp`), so `‖V_{x,r}‖(A) = r⁻ᵏ ‖V‖(x + r A)`, and
-  `∫ f dV_{x,r} = r⁻ᵏ ∫ f(r⁻¹ (y - x), P) dV(y, P)` (`Euclidean.integral_blowUp`); dilations
-  compose, `(V_{x,r})_{0,t} = V_{x,rt}` (`Euclidean.blowUp_blowUp`).
-* Dilation commutes with sums, scalar multiples and the restriction `V⌞A`
-  (`Euclidean.blowUp_restrict`), and it is continuous for varifold convergence against the test
-  functions supported over `η_{x,r}(W)` (`Euclidean.tendsto_integral_blowUp`); for varifolds on
-  all of `E` it is continuous for varifold convergence (`Euclidean.varifoldTendsto_blowUp`).
-* **First variation.** For a vector field `Y`,
-  `∫ div_P Y d V_{x,r} = r^{1-k} ∫ div_P (Y ∘ η_{x,r}) dV`
-  (`Euclidean.integral_tangentialDivergence_blowUp`), since `D(Y ∘ η_{x,r}) = r⁻¹ DY ∘ η_{x,r}`.
-  Consequently dilations of stationary varifolds are stationary
-  (`Euclidean.IsStationary.integral_tangentialDivergence_blowUp_eq_zero`,
-  `Euclidean.IsStationary.blowUp`).
-* For the line varifold `V` of `a + ℝu` with constant plane `P ∈ G(E, k)`,
-  `V_{x,r} = r^{1-k} V'`, where `V'` is the line varifold of the dilated line `r⁻¹ (a - x) + ℝu`
-  with the same plane (`Euclidean.blowUp_lineVarifold`); for `k = 1` the dilations of a line are
-  lines, and those of a line through `x` are all the line through `0`
-  (`Euclidean.blowUp_lineVarifold_one_dim`).
+* *Scaling law.* The weight of $`V_{x,r}` is the $`k`-dimensional blow-up of the weight of $`V`
+  ({forward}`Euclidean.weight_blowUp`), so $`\|V_{x,r}\|(A) = r^{-k} \|V\|(x + r A)`, and
+  $`\int f \, dV_{x,r} = r^{-k} \int f(r^{-1} (y - x), P) \, dV(y, P)`
+  ({forward}`Euclidean.integral_blowUp`); dilations compose, $`(V_{x,r})_{0,t} = V_{x,rt}`
+  ({forward}`Euclidean.blowUp_blowUp`).
+* Dilation commutes with sums, scalar multiples and the restriction $`V \llcorner A`
+  ({forward}`Euclidean.blowUp_restrict`), and it is continuous for varifold convergence against the
+  test functions supported over $`\eta_{x,r}(W)` ({forward}`Euclidean.tendsto_integral_blowUp`); for
+  varifolds on all of $`E` it is continuous for varifold convergence
+  ({forward}`Euclidean.varifoldTendsto_blowUp`).
+* *First variation.* For a vector field $`Y`,
+  $`\int \operatorname{div}_P Y \, dV_{x,r} = r^{1-k} \int \operatorname{div}_P (Y \circ \eta_{x,r}) \, dV`
+  ({forward}`Euclidean.integral_tangentialDivergence_blowUp`), since
+  $`D(Y \circ \eta_{x,r}) = r^{-1} DY \circ \eta_{x,r}`. Consequently dilations of stationary
+  varifolds are stationary
+  ({forward}`Euclidean.IsStationary.integral_tangentialDivergence_blowUp_eq_zero`,
+  {forward}`Euclidean.IsStationary.blowUp`).
+* For the line varifold $`V` of $`a + \mathbb{R}u` with constant plane $`P \in G(E, k)`,
+  $`V_{x,r} = r^{1-k} V'`, where $`V'` is the line varifold of the dilated line
+  $`r^{-1} (a - x) + \mathbb{R}u` with the same plane ({forward}`Euclidean.blowUp_lineVarifold`);
+  for $`k = 1` the dilations of a line are lines, and those of a line through $`x` are all the line
+  through $`0` ({forward}`Euclidean.blowUp_lineVarifold_one_dim`).
 
 ## References
 
-* W. K. Allard, *On the first variation of a varifold*, Ann. of Math. 95 (1972), Section 3.
-* L. Simon, *Lectures on Geometric Measure Theory*, §38, §39 and §42.
+* W. K. Allard, _On the first variation of a varifold_, Ann. of Math. 95 (1972), Section 3.
+* L. Simon, _Lectures on Geometric Measure Theory_, §38, §39 and §42.
 -/
 
 public section
@@ -68,7 +75,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 /-! ### The dilation map -/
 
-/-- The dilation `(y, P) ↦ (r⁻¹ (y - x), P)` of `W × G(E, k)` into `E × G(E, k)`. -/
+/-- The dilation $`(y, P) \mapsto (r^{-1} (y - x), P)` of $`W \times G(E, k)` into
+$`E \times G(E, k)`. -/
 private def blowUpMap (x : E) (r : ℝ) (p : W × grassmannian ℝ E k) :
     (⊤ : Opens E) × grassmannian ℝ E k :=
   (⟨r⁻¹ • ((p.1 : E) - x), Opens.mem_top _⟩, p.2)
@@ -92,8 +100,8 @@ private theorem isOpenEmbedding_blowUpMap (x : E) (hr : r ≠ 0) :
       (hη.comp W.isOpenEmbedding')
   exact h.prodMap .id
 
-/-- The dilation map takes the pairs over `W` onto the pairs whose base point `y` has
-`x + r y ∈ W`. -/
+/-- The dilation map takes the pairs over {lean}`W` onto the pairs whose base point $`y` has
+$`x + r y \in W`. -/
 private theorem range_blowUpMap (x : E) (hr : r ≠ 0) :
     range (blowUpMap (W := W) (k := k) x r) = {q | x + r • (q.1 : E) ∈ W} := by
   ext q
@@ -103,8 +111,8 @@ private theorem range_blowUpMap (x : E) (hr : r ≠ 0) :
   · intro hq
     exact ⟨(⟨x + r • (q.1 : E), hq⟩, q.2), by simp [blowUpMap, smul_smul, inv_mul_cancel₀ hr]⟩
 
-/-- The pairs over `W` that the dilation sends into a compact set lying over `η_{x,r}(W)` form a
-compact set. -/
+/-- The pairs over {lean}`W` that the dilation sends into a compact set lying over $`\eta_{x,r}(W)`
+form a compact set. -/
 private theorem isCompact_preimage_blowUpMap (hr : r ≠ 0)
     {K : Set ((⊤ : Opens E) × grassmannian ℝ E k)} (hK : IsCompact K)
     (hKW : ∀ q ∈ K, x + r • (q.1 : E) ∈ W) : IsCompact (blowUpMap (W := W) x r ⁻¹' K) := by
@@ -116,17 +124,18 @@ private theorem isCompact_preimage_blowUpMap (hr : r ≠ 0)
 
 variable [MeasurableSpace E]
 
-/-- The **dilation** `V_{x,r} = (η_{x,r})_# V` of a varifold `V` on `W` by
-`η_{x,r}(y) = r⁻¹ (y - x)`: the image of `V` under `(y, P) ↦ (r⁻¹ (y - x), P)` multiplied by
-`r⁻ᵏ`, read as a measure on `E × G(E, k)` carried by `η_{x,r}(W)` (Simon, *Lectures on Geometric
-Measure Theory*, §38). It is meant for `r > 0`. -/
+/-- The *dilation* $`V_{x,r} = (\eta_{x,r})_\# V` of a varifold {lean}`V` on {lean}`W` by
+$`\eta_{x,r}(y) = r^{-1} (y - x)`: the image of {lean}`V` under
+$`(y, P) \mapsto (r^{-1} (y - x), P)` multiplied by $`r^{-k}`, read as a measure on
+$`E \times G(E, k)` carried by $`\eta_{x,r}(W)` (Simon, *Lectures on Geometric Measure Theory*,
+§38). It is meant for $`r > 0`. -/
 def blowUp (V : Measure (W × grassmannian ℝ E k)) (x : E) (r : ℝ) :
     Measure ((⊤ : Opens E) × grassmannian ℝ E k) :=
   (ENNReal.ofReal r)⁻¹ ^ k • V.map fun p ↦ (⟨r⁻¹ • ((p.1 : E) - x), Opens.mem_top _⟩, p.2)
 
 variable {V V₁ V₂ : Measure (W × grassmannian ℝ E k)}
 
-/-- The defining formula of `Euclidean.blowUp`. -/
+/-- The defining formula of {name}`Euclidean.blowUp`. -/
 theorem blowUp_def (V : Measure (W × grassmannian ℝ E k)) (x : E) (r : ℝ) :
     blowUp V x r = (ENNReal.ofReal r)⁻¹ ^ k •
       V.map fun p ↦ (⟨r⁻¹ • ((p.1 : E) - x), Opens.mem_top _⟩, p.2) :=
@@ -142,7 +151,8 @@ private theorem measurableEmbedding_blowUpMap (x : E) (hr : r ≠ 0) :
     MeasurableEmbedding (blowUpMap (W := W) (k := k) x r) :=
   (isOpenEmbedding_blowUpMap x hr).measurableEmbedding
 
-/-- The dilation gives a set of pairs `r⁻ᵏ` times the mass that `V` gives to its preimage. -/
+/-- The dilation gives a set of pairs $`r^{-k}` times the mass that {lean}`V` gives to its preimage.
+-/
 theorem blowUp_apply (hr : r ≠ 0) (s : Set ((⊤ : Opens E) × grassmannian ℝ E k)) :
     blowUp V x r s = (ENNReal.ofReal r)⁻¹ ^ k *
       V {p | ((⟨r⁻¹ • ((p.1 : E) - x), Opens.mem_top _⟩, p.2) :
@@ -150,7 +160,7 @@ theorem blowUp_apply (hr : r ≠ 0) (s : Set ((⊤ : Opens E) × grassmannian �
   rw [blowUp_eq, smul_apply, smul_eq_mul, (measurableEmbedding_blowUpMap x hr).map_apply V s]
   simp only [preimage, blowUpMap_apply]
 
-/-- The mass of the dilation is `r⁻ᵏ` times the mass of `V`. -/
+/-- The mass of the dilation is $`r^{-k}` times the mass of {lean}`V`. -/
 theorem blowUp_apply_univ (V : Measure (W × grassmannian ℝ E k)) (x : E) (r : ℝ) :
     blowUp V x r univ = (ENNReal.ofReal r)⁻¹ ^ k * V univ := by
   rw [blowUp_eq, smul_apply, smul_eq_mul,
@@ -175,12 +185,12 @@ theorem blowUp_smul {R : Type*} [SMul R ℝ≥0∞] [IsScalarTower R ℝ≥0∞ 
     smul_comm]
 
 omit [BorelSpace E] in
-/-- Dilating about `0` by the factor `1` does nothing to a varifold on `E`. -/
+/-- Dilating about $`0` by the factor $`1` does nothing to a varifold on {lean}`E`. -/
 @[simp]
 theorem blowUp_zero_one (V : Measure ((⊤ : Opens E) × grassmannian ℝ E k)) : blowUp V 0 1 = V := by
   simp [blowUp_def]
 
-/-- **Dilations compose**: `(V_{x,r})_{0,t} = V_{x,rt}`. -/
+/-- *Dilations compose*: $`(V_{x,r})_{0,t} = V_{x,rt}`. -/
 theorem blowUp_blowUp (V : Measure (W × grassmannian ℝ E k)) (x : E) (hr : 0 ≤ r) (t : ℝ) :
     blowUp (blowUp V x r) 0 t = blowUp V x (r * t) := by
   rw [blowUp_eq, blowUp_eq, blowUp_eq,
@@ -194,9 +204,9 @@ theorem blowUp_blowUp (V : Measure (W × grassmannian ℝ E k)) (x : E) (hr : 0 
 
 /-! ### Weight, integrals and local finiteness -/
 
-/-- The weight of the dilation `V_{x,r}` is the `k`-dimensional blow-up `‖V‖_{x,r}` of the weight
-of `V`; in particular `‖V_{x,r}‖(A) = r⁻ᵏ ‖V‖(x + r A)` for `r > 0`
-(`MeasureTheory.Measure.blowUp_apply_vadd_smul`). -/
+/-- The weight of the dilation $`V_{x,r}` is the {lean}`k`-dimensional blow-up $`\|V\|_{x,r}` of the
+weight of {lean}`V`; in particular $`\|V_{x,r}\|(A) = r^{-k} \|V\|(x + r A)` for $`r > 0`
+({name}`MeasureTheory.Measure.blowUp_apply_vadd_smul`). -/
 @[simp]
 theorem weight_blowUp (V : Measure (W × grassmannian ℝ E k)) (x : E) (r : ℝ) :
     weight (blowUp V x r) = (weight V).blowUp k x r := by
@@ -208,7 +218,8 @@ theorem weight_blowUp (V : Measure (W × grassmannian ℝ E k)) (x : E) (r : ℝ
     Measure.map_map hfst (continuous_blowUpMap x r).measurable, Measure.map_map hη hfst]
   simp only [Function.comp_def, blowUpMap]
 
-/-- Integrals against the dilation: `∫ f dV_{x,r} = r⁻ᵏ ∫ f(r⁻¹ (y - x), P) dV(y, P)`. -/
+/-- Integrals against the dilation:
+$`\int f \, dV_{x,r} = r^{-k} \int f(r^{-1} (y - x), P) \, dV(y, P)`. -/
 theorem integral_blowUp {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] (hr : 0 < r)
     (V : Measure (W × grassmannian ℝ E k)) (x : E) (f : (⊤ : Opens E) × grassmannian ℝ E k → G) :
     ∫ q, f q ∂blowUp V x r =
@@ -218,7 +229,7 @@ theorem integral_blowUp {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] (
   simp only [blowUpMap_apply]
 
 /-- Lower integrals against the dilation:
-`∫⁻ f dV_{x,r} = r⁻ᵏ ∫⁻ f(r⁻¹ (y - x), P) dV(y, P)`. -/
+$`\int^{-} f \, dV_{x,r} = r^{-k} \int^{-} f(r^{-1} (y - x), P) \, dV(y, P)`. -/
 theorem lintegral_blowUp (hr : r ≠ 0) (V : Measure (W × grassmannian ℝ E k)) (x : E)
     (f : (⊤ : Opens E) × grassmannian ℝ E k → ℝ≥0∞) :
     ∫⁻ q, f q ∂blowUp V x r =
@@ -226,8 +237,8 @@ theorem lintegral_blowUp (hr : r ≠ 0) (V : Measure (W × grassmannian ℝ E k)
   rw [blowUp_eq, lintegral_smul_measure, (measurableEmbedding_blowUpMap x hr).lintegral_map f]
   simp only [blowUpMap_apply, smul_eq_mul]
 
-/-- The dilation of a varifold on `W` is finite on the compact sets lying over `η_{x,r}(W)`, that
-is, of pairs `(y, P)` with `x + r y ∈ W`. -/
+/-- The dilation of a varifold on {lean}`W` is finite on the compact sets lying over
+$`\eta_{x,r}(W)`, that is, of pairs $`(y, P)` with $`x + r y \in W`. -/
 theorem blowUp_lt_top_of_isCompact [IsFiniteMeasureOnCompacts V] (hr : 0 < r)
     {K : Set ((⊤ : Opens E) × grassmannian ℝ E k)} (hK : IsCompact K)
     (hKW : ∀ q ∈ K, x + r • (q.1 : E) ∈ W) : blowUp V x r K < ∞ := by
@@ -236,14 +247,16 @@ theorem blowUp_lt_top_of_isCompact [IsFiniteMeasureOnCompacts V] (hr : 0 < r)
   exact ENNReal.mul_lt_top (by simp [hr])
     (isCompact_preimage_blowUpMap hr.ne' hK hKW).measure_lt_top
 
-/-- The dilation of a varifold on `E` is a varifold on `E`. -/
+/-- The dilation of a varifold on {lean}`E` is a varifold on {lean}`E`. -/
 theorem isFiniteMeasureOnCompacts_blowUp (V : Measure ((⊤ : Opens E) × grassmannian ℝ E k))
     [IsFiniteMeasureOnCompacts V] (x : E) (hr : 0 < r) :
     IsFiniteMeasureOnCompacts (blowUp V x r) :=
   ⟨fun _ hK ↦ blowUp_lt_top_of_isCompact hr hK fun _ _ ↦ Opens.mem_top _⟩
 
-/-- Dilation commutes with the restriction `V⌞A` to the pairs with base point in `A`: the dilation
-of `V⌞A` is `V_{x,r}` restricted to the pairs whose base point `y` has `x + r y ∈ A`. -/
+/-- Dilation commutes with the restriction $`V \llcorner A` to the pairs with base point in
+{lean}`A`: the dilation of $`V \llcorner A` is $`V_{x,r}` restricted to the pairs whose base point
+$`y` has $`x + r y \in A`.
+-/
 theorem blowUp_restrict (V : Measure (W × grassmannian ℝ E k)) (x : E) (hr : r ≠ 0) (A : Set E) :
     blowUp (V.restrict (Prod.fst ⁻¹' (Subtype.val ⁻¹' A))) x r =
       (blowUp V x r).restrict (Prod.fst ⁻¹' (Subtype.val ⁻¹' ((fun z ↦ r • z + x) ⁻¹' A))) := by
@@ -255,9 +268,9 @@ theorem blowUp_restrict (V : Measure (W × grassmannian ℝ E k)) (x : E) (hr : 
 
 /-! ### Continuity under varifold convergence -/
 
-/-- **Continuity of dilations under varifold convergence.** If `V_n → V` as varifolds on `W`,
-then `∫ f d(V_n)_{x,r} → ∫ f dV_{x,r}` for every compactly supported continuous `f` on
-`E × G(E, k)` supported over `η_{x,r}(W)`. -/
+/-- *Continuity of dilations under varifold convergence.* If $`V_n \to V` as varifolds on {lean}`W`,
+then $`\int f \, d(V_n)_{x,r} \to \int f \, dV_{x,r}` for every compactly supported continuous
+{lean}`f` on $`E \times G(E, k)` supported over $`\eta_{x,r}(W)`. -/
 theorem tendsto_integral_blowUp {V : ℕ → Measure (W × grassmannian ℝ E k)}
     {V₀ : Measure (W × grassmannian ℝ E k)} (h : TauCeti.VarifoldTendsto V V₀) (hr : 0 < r)
     (f : C_c((⊤ : Opens E) × grassmannian ℝ E k, ℝ))
@@ -275,8 +288,8 @@ theorem tendsto_integral_blowUp {V : ℕ → Measure (W × grassmannian ℝ E k)
   simp_rw [integral_blowUp hr, ← hg]
   exact (h.tendsto_integral g).const_smul _
 
-/-- **Continuity of dilations under varifold convergence**, for varifolds on all of `E`: if
-`V_n → V` then `(V_n)_{x,r} → V_{x,r}`. -/
+/-- *Continuity of dilations under varifold convergence*, for varifolds on all of {lean}`E`: if
+$`V_n \to V` then $`(V_n)_{x,r} \to V_{x,r}`. -/
 theorem varifoldTendsto_blowUp {V : ℕ → Measure ((⊤ : Opens E) × grassmannian ℝ E k)}
     {V₀ : Measure ((⊤ : Opens E) × grassmannian ℝ E k)} (h : TauCeti.VarifoldTendsto V V₀)
     (x : E) (hr : 0 < r) : TauCeti.VarifoldTendsto (fun n ↦ blowUp (V n) x r) (blowUp V₀ x r) :=
@@ -285,8 +298,10 @@ theorem varifoldTendsto_blowUp {V : ℕ → Measure ((⊤ : Opens E) × grassman
 
 /-! ### The first variation of a dilation -/
 
-/-- **The first variation of a dilation**: for every vector field `Y`,
-`∫ div_P Y d V_{x,r} = r^{1-k} ∫ div_P (Y ∘ η_{x,r}) dV`, where `η_{x,r}(y) = r⁻¹ (y - x)`. -/
+/-- *The first variation of a dilation*: for every vector field {lean}`Y`,
+$`\int \operatorname{div}_P Y \, dV_{x,r} = r^{1-k} \int \operatorname{div}_P (Y \circ \eta_{x,r}) \, dV`,
+where $`\eta_{x,r}(y) = r^{-1} (y - x)`.
+-/
 theorem integral_tangentialDivergence_blowUp (V : Measure (W × grassmannian ℝ E k)) (x : E)
     (hr : 0 < r) (Y : E → E) :
     ∫ q, tangentialDivergence Y q.1 q.2 ∂blowUp V x r =
@@ -300,9 +315,9 @@ theorem integral_tangentialDivergence_blowUp (V : Measure (W × grassmannian ℝ
   simp only [hη, integral_const_mul, ← mul_assoc]
   rw [zpow_sub₀ hr.ne', zpow_one, zpow_natCast, div_eq_inv_mul]
 
-/-- **Dilations of a stationary varifold are stationary**: if `V` is stationary in `W`, then
-`∫ div_P Y d V_{x,r} = 0` for every `C¹` vector field `Y` with compact support whose dilation
-`Y ∘ η_{x,r}` is supported in `W`. -/
+/-- *Dilations of a stationary varifold are stationary*: if {lean}`V` is stationary in {lean}`W`,
+then $`\int \operatorname{div}_P Y \, dV_{x,r} = 0` for every $`C^1` vector field {lean}`Y` with
+compact support whose dilation $`Y \circ \eta_{x,r}` is supported in {lean}`W`. -/
 theorem IsStationary.integral_tangentialDivergence_blowUp_eq_zero [IsFiniteMeasureOnCompacts V]
     (hV : IsStationary V) (x : E) (hr : 0 < r) {Y : E → E} (hY : ContDiff ℝ 1 Y)
     (hYc : HasCompactSupport Y) (hYW : ∀ y ∈ tsupport Y, x + r • y ∈ W) :
@@ -321,7 +336,7 @@ theorem IsStationary.integral_tangentialDivergence_blowUp_eq_zero [IsFiniteMeasu
     simpa [X, η, Function.comp_def] using hX
   rw [integral_tangentialDivergence_blowUp V x hr Y, hX', mul_zero]
 
-/-- **Dilations of a stationary varifold on `E` are stationary.** -/
+/-- *Dilations of a stationary varifold on {lean}`E` are stationary.* -/
 theorem IsStationary.blowUp {V : Measure ((⊤ : Opens E) × grassmannian ℝ E k)}
     [IsFiniteMeasureOnCompacts V] (hV : IsStationary V) (x : E) (hr : 0 < r) :
     IsStationary (blowUp V x r) := by
@@ -333,8 +348,9 @@ theorem IsStationary.blowUp {V : Measure ((⊤ : Opens E) × grassmannian ℝ E 
 
 /-! ### Lines -/
 
-/-- The dilation about `x` of the line varifold of `a + ℝu` with constant plane `P` is `r^{1-k}`
-times the line varifold of the dilated line `r⁻¹ (a - x) + ℝu` with the same plane. -/
+/-- The dilation about {lean}`x` of the line varifold of $`a + \mathbb{R}u` with constant plane
+{lean}`P` is $`r^{1-k}` times the line varifold of the dilated line $`r^{-1} (a - x) + \mathbb{R}u`
+with the same plane. -/
 theorem blowUp_lineVarifold (a u : E) (P : grassmannian ℝ E k) (x : E) (hr : 0 < r) :
     blowUp (lineVarifold a u P) x r =
       ((ENNReal.ofReal r)⁻¹ ^ k * ENNReal.ofReal r) • lineVarifold (r⁻¹ • (a - x)) u P := by
@@ -349,9 +365,10 @@ theorem blowUp_lineVarifold (a u : E) (P : grassmannian ℝ E k) (x : E) (hr : 0
     lineVarifold_smul_direction _ u P (inv_ne_zero hr.ne'), smul_smul]
   simp [abs_of_pos hr]
 
-/-- **The dilations of a line are lines**: for `1`-planes, the dilation about `x` of the line
-varifold of `a + ℝu` with constant plane `P` is the line varifold of `r⁻¹ (a - x) + ℝu` with the
-plane `P`, for every `r > 0`; for `a = x` this is the line through `0`, whatever `r`. -/
+/-- *The dilations of a line are lines*: for $`1`-planes, the dilation about {lean}`x` of the line
+varifold of $`a + \mathbb{R}u` with constant plane {lean}`P` is the line varifold of
+$`r^{-1} (a - x) + \mathbb{R}u` with the plane {lean}`P`, for every $`r > 0`; for $`a = x` this is
+the line through $`0`, whatever {lean}`r`. -/
 theorem blowUp_lineVarifold_one_dim (a u : E) (P : grassmannian ℝ E 1) (x : E) (hr : 0 < r) :
     blowUp (lineVarifold a u P) x r = lineVarifold (r⁻¹ • (a - x)) u P := by
   rw [blowUp_lineVarifold a u P x hr, pow_one,

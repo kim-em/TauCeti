@@ -10,6 +10,8 @@ public import TauCeti.Geometry.MeasureTheory.Rectifiable.TangentialFDeriv
 public import Mathlib.Geometry.Euclidean.Volume.Measure
 import TauCeti.Geometry.Euclidean.Volume.Density
 
+set_option doc.verso true
+
 /-!
 # Approximate tangency of differentiable normal graphs
 
@@ -18,19 +20,21 @@ the measure-theoretic cone condition: the normalized Hausdorff measure of the gr
 any cone about that plane, divided by the volume of a parameter ball, tends to zero.
 
 In fact the part outside the cone is empty in a sufficiently small ball. Consequently this
-comparison does not need local finiteness of surface measure or measurability of the parameter
-set. The plane is explicitly the range of `A.normalGraphL`, where `A` is the derivative of the
-graphing function. `HasFDerivAt.tangentConeAt_normalGraphEmbedding_image` identifies it with
-the classical tangent cone over a neighborhood of the parameter. When `E` is a finite-dimensional
-real inner product space, inverse-Lipschitzness upgrades this at Lebesgue density-one points to
-uniqueness of `TauCeti.approximateTangentPlane` and yields the surface-area factor `√(1 + ‖A‖²)`.
+comparison does not need local finiteness of surface measure or measurability of the parameter set.
+The plane is explicitly the range of {name}`ContinuousLinearMap.normalGraphL` applied to $`A`,
+where $`A` is the derivative of the graphing function.
+{name}`HasFDerivAt.tangentConeAt_normalGraphEmbedding_image` identifies it with the
+classical tangent cone over a neighborhood of the parameter. When $`E` is a finite-dimensional real
+inner product space, inverse-Lipschitzness upgrades this at Lebesgue density-one points to
+uniqueness of {name}`TauCeti.approximateTangentPlane` and yields the surface-area factor
+$`\sqrt{1 + \|A\|^2}`.
 
-All surface measures here use the normalized convention `μHE[k]`.
+All surface measures here use the normalized convention $`\mu\mathrm{HE}[k]`.
 
 ## References
 
-* L. Simon, *Lectures on Geometric Measure Theory*, §11 (approximate tangent planes).
-* H. Federer, *Geometric Measure Theory*, 3.2.16 and 3.2.19.
+* L. Simon, _Lectures on Geometric Measure Theory_, §11 (approximate tangent planes).
+* H. Federer, _Geometric Measure Theory_, 3.2.16 and 3.2.19.
 -/
 
 public section
@@ -105,12 +109,14 @@ namespace HasFDerivWithinAt
 variable (hφ : HasFDerivWithinAt φ A s x) (hx : x ∈ s) (hdens : Tendsto (fun r => volume (s ∩
     closedBall x r) / volume (closedBall (0 : E) r)) (𝓝[>] 0) (𝓝 1))
 include hφ hx hdens
-/-- Uniqueness of the approximate tangent `(dim E)`-plane to `normalGraphEmbedding φ '' s`. -/
+/-- Uniqueness of the approximate tangent $`(\dim E)`-plane to
+$`\operatorname{normalGraphEmbedding}(\varphi) '' s`. -/
 theorem isApproximateTangentPlane_normalGraphEmbedding_image_iff {Q : Submodule ℝ (WithLp 2 (ℝ ×
     E))} : IsApproximateTangentPlane kE (Gφ '' s) (Gφ x) Q ↔ Q = R[A] :=
   hφ.normalGraphEmbedding.isApproximateTangentPlane_image_iff A.injective_normalGraphL
     ((antilipschitzWith_normalGraphEmbedding φ).domRestrict s) hx hdens
-/-- Canonical approximate tangent `(dim E)`-plane to `normalGraphEmbedding φ '' s`. -/
+/-- Canonical approximate tangent $`(\dim E)`-plane to
+$`\operatorname{normalGraphEmbedding}(\varphi) '' s`. -/
 theorem approximateTangentPlane_normalGraphEmbedding_image_eq :
     approximateTangentPlane kE (Gφ '' s) (Gφ x) = R[A] :=
   hφ.normalGraphEmbedding.approximateTangentPlane_image_eq_range A.injective_normalGraphL
@@ -122,7 +128,7 @@ theorem tangentialJacobian_normalGraphEmbedding_mul_sqrt [NormedAddCommGroup W] 
   A.normDet_normalGraphL ▸ hφ.normalGraphEmbedding.tangentialJacobian_mul_normDet
     A.injective_normalGraphL ((antilipschitzWith_normalGraphEmbedding φ).domRestrict s) hx
     Subset.rfl hdens (by simp) hψ
-/-- Tangential Jacobian `(√(1 + ‖A‖²))⁻¹` of `WithLp.snd` along a normal graph. -/
+/-- Tangential Jacobian $`(\sqrt{1 + \|A\|^2})^{-1}` of {name}`WithLp.snd` along a normal graph. -/
 theorem tangentialJacobian_snd_normalGraphEmbedding :
     tangentialJacobian kE (Gφ '' s) WithLp.snd (Gφ x) = (Real.sqrt (1 + ‖A‖ ^ 2))⁻¹ := by
   have hid := (hasFDerivWithinAt_id (𝕜 := ℝ) x s).congr (fun y _ => normalGraphEmbedding_snd φ y)
@@ -133,38 +139,41 @@ end HasFDerivWithinAt
 namespace HasFDerivAt
 variable (hφ : HasFDerivAt φ A x)
 include hφ
-/-- Uniqueness of the approximate tangent `(dim E)`-plane over `s ∈ 𝓝 x`. -/
+/-- Uniqueness of the approximate tangent $`(\dim E)`-plane over {lean}`s ∈ 𝓝 x`. -/
 theorem isApproximateTangentPlane_normalGraphEmbedding_image_iff (hs : s ∈ 𝓝 x) {Q : Submodule ℝ
     (WithLp 2 (ℝ × E))} : IsApproximateTangentPlane kE (Gφ '' s) (Gφ x) Q ↔ Q = R[A] :=
   hφ.hasFDerivWithinAt.isApproximateTangentPlane_normalGraphEmbedding_image_iff (mem_of_mem_nhds hs)
     (tendsto_volume_inter_closedBall_div_of_mem_nhds hs)
-/-- Canonical approximate tangent `(dim E)`-plane over `s ∈ 𝓝 x`. -/
+/-- Canonical approximate tangent $`(\dim E)`-plane over {lean}`s ∈ 𝓝 x`. -/
 theorem approximateTangentPlane_normalGraphEmbedding_image_eq (hs : s ∈ 𝓝 x) :
     approximateTangentPlane kE (Gφ '' s) (Gφ x) = R[A] :=
   ((hφ.isApproximateTangentPlane_normalGraphEmbedding_image_iff hs).mpr
     rfl).approximateTangentPlane_eq
     fun _ hQ => (hφ.isApproximateTangentPlane_normalGraphEmbedding_image_iff hs).mp hQ
-/-- Agreement of `approximateTangentPlane` with the span of `tangentConeAt` over `s ∈ 𝓝 x`. -/
+/-- Agreement of {name}`approximateTangentPlane` with the span of {name}`tangentConeAt` over
+{lean}`s ∈ 𝓝 x`. -/
 theorem approximateTangentPlane_normalGraphEmbedding_image_eq_span_tangentConeAt (hs : s ∈ 𝓝 x) :
     approximateTangentPlane kE (Gφ '' s) (Gφ x) =
       Submodule.span ℝ (tangentConeAt ℝ (Gφ '' s) (Gφ x)) :=
     (hφ.approximateTangentPlane_normalGraphEmbedding_image_eq hs).trans
       (hφ.span_tangentConeAt_normalGraphEmbedding_image hs).symm
-/-- Uniqueness of the approximate tangent `(dim E)`-plane on the full normal graph. -/
+/-- Uniqueness of the approximate tangent $`(\dim E)`-plane on the full normal graph. -/
 theorem isApproximateTangentPlane_range_normalGraphEmbedding_iff {Q : Submodule ℝ (WithLp 2 (ℝ ×
     E))} : IsApproximateTangentPlane kE (range Gφ) (Gφ x) Q ↔ Q = R[A] :=
   image_univ (f := Gφ) ▸ hφ.isApproximateTangentPlane_normalGraphEmbedding_image_iff univ_mem
-/-- Canonical approximate tangent `(dim E)`-plane on `range Gφ`. -/
+/-- Canonical approximate tangent $`(\dim E)`-plane on $`\operatorname{range}(G_\varphi)`. -/
 theorem approximateTangentPlane_range_normalGraphEmbedding_eq :
     approximateTangentPlane kE (range Gφ) (Gφ x) = R[A] :=
   image_univ (f := Gφ) ▸ hφ.approximateTangentPlane_normalGraphEmbedding_image_eq univ_mem
-/-- Agreement of `approximateTangentPlane` with the span of `tangentConeAt` on the full graph. -/
+/-- Agreement of {name}`approximateTangentPlane` with the span of {name}`tangentConeAt` on the full
+graph. -/
 theorem approximateTangentPlane_range_normalGraphEmbedding_eq_span_tangentConeAt :
     approximateTangentPlane kE (range Gφ) (Gφ x) =
       Submodule.span ℝ (tangentConeAt ℝ (range Gφ) (Gφ x)) :=
   image_univ (f := Gφ) ▸
     hφ.approximateTangentPlane_normalGraphEmbedding_image_eq_span_tangentConeAt univ_mem
-/-- Tangential Jacobian `(√(1 + ‖A‖²))⁻¹` of `WithLp.snd` on the full normal graph. -/
+/-- Tangential Jacobian $`(\sqrt{1 + \|A\|^2})^{-1}` of {name}`WithLp.snd` on the full normal graph.
+-/
 theorem tangentialJacobian_snd_range_normalGraphEmbedding :
     tangentialJacobian kE (range Gφ) WithLp.snd (Gφ x) = (Real.sqrt (1 + ‖A‖ ^ 2))⁻¹ :=
   image_univ (f := Gφ) ▸

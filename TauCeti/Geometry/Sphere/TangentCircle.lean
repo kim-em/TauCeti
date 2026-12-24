@@ -7,34 +7,38 @@ module
 
 public import Mathlib.Geometry.Euclidean.Basic
 public import TauCeti.Analysis.SpecialFunctions.Trigonometric.UnitInterval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Circles on a sphere tangent to a direction
 
-Let `p` and `u` be orthonormal vectors of a real inner product space `V`. For each unit vector `q`
-orthogonal to `u` there is exactly one circle on the unit sphere `S_V` through `p` and `q` that is
-tangent to `u` at `p`: the section of `S_V` by the affine plane through `p` spanned by `u` and
-`q - p`. Run from `p` in the direction of `u`, proportionally to arc length, it reaches `q` at half
-time:
+Let $`p` and $`u` be orthonormal vectors of a real inner product space $`V`. For each unit vector
+$`q` orthogonal to $`u` there is exactly one circle on the unit sphere $`S_V` through $`p` and $`q`
+that is tangent to $`u` at $`p`: the section of $`S_V` by the affine plane through $`p` spanned by
+$`u` and $`q - p`. Run from $`p` in the direction of $`u`, proportionally to arc length, it reaches
+$`q` at half time:
 
-`θ ↦ ((1 + cos θ) / 2) • p + ((1 - cos θ) / 2) • q + (‖q - p‖ / 2 * sin θ) • u`
-(`TauCeti.tangentCircle`), a constant loop at `p` when `q = p`.
+$`\theta \mapsto ((1 + \cos \theta) / 2) \cdot p + ((1 - \cos \theta) / 2) \cdot q + (\|q - p\| / 2 \cdot \sin \theta) \cdot u`
+({forward}`TauCeti.tangentCircle`), a constant loop at $`p` when $`q = p`.
 
-Every point of `S_V` other than `p` lies on exactly one of these circles, at an angle determined
-up to `2π`: the component along `u` and the component orthogonal to `u` recover first `q`, on the
-ray from `p`, and then the cosine and sine of the angle
-(`TauCeti.eq_of_tangentCircle_eq`, `TauCeti.exists_tangentCircle_eq`).
+Every point of $`S_V` other than $`p` lies on exactly one of these circles, at an angle determined
+up to $`2\pi`: the component along $`u` and the component orthogonal to $`u` recover first $`q`, on
+the ray from $`p`, and then the cosine and sine of the angle
+({forward}`TauCeti.eq_of_tangentCircle_eq`, {forward}`TauCeti.exists_tangentCircle_eq`).
 
-These are the circles of the family `φ_{V,u}` of Barraud–Damian–Humilière–Oancea, Example 6.20;
-the family itself, as a generalized loop of `S_V`, is in
-`TauCeti.AlgebraicTopology.Sphere.TangentCircle`.
+These are the circles of the family $`\varphi_{V,u}` of Barraud–Damian–Humilière–Oancea, Example
+6.20; the family itself, as a generalized loop of $`S_V`, is in
+{module -checked}`TauCeti.AlgebraicTopology.Sphere.TangentCircle`.
 
 ## Main declarations
 
-* `TauCeti.tangentCircle p u q θ`: the circle through `p` tangent to `u` and through `q`.
-* `TauCeti.norm_tangentCircle`: it runs on the unit sphere.
-* `TauCeti.eq_of_tangentCircle_eq`: the circles are disjoint off `p`.
-* `TauCeti.exists_tangentCircle_eq`: the circles sweep the sphere.
+* {forward_lean}`TauCeti.tangentCircle p u q θ`: the circle through $`p` tangent to $`u`
+  and through $`q`.
+* {forward}`TauCeti.norm_tangentCircle`: it runs on the unit sphere.
+* {forward}`TauCeti.eq_of_tangentCircle_eq`: the circles are disjoint off $`p`.
+* {forward}`TauCeti.exists_tangentCircle_eq`: the circles sweep the sphere.
 
 ## References
 
@@ -53,15 +57,15 @@ namespace TauCeti
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
-/-- The circle through `p` and `q` tangent to `u` at `p`, at the angle `θ`:
-`((1 + cos θ) / 2) • p + ((1 - cos θ) / 2) • q + (‖q - p‖ / 2 * sin θ) • u`. When `p`, `q` are unit
-vectors orthogonal to the unit vector `u`, it runs on the unit sphere
-(`TauCeti.norm_tangentCircle`), from `p` at `θ = 0` to `q` at `θ = π`, proportionally to arc
-length, and back to `p` at `θ = 2π`. -/
+/-- The circle through {lean}`p` and {lean}`q` tangent to {lean}`u` at {lean}`p`, at the angle
+{lean}`θ`: {lean}`((1 + cos θ) / 2) • p + ((1 - cos θ) / 2) • q + (‖q - p‖ / 2 * sin θ) • u`. When
+{lean}`p`, {lean}`q` are unit vectors orthogonal to the unit vector {lean}`u`, it runs on the unit
+sphere ({forward}`TauCeti.norm_tangentCircle`), from {lean}`p` at $`\theta = 0` to {lean}`q` at
+$`\theta = \pi`, proportionally to arc length, and back to {lean}`p` at $`\theta = 2\pi`. -/
 def tangentCircle (p u q : V) (θ : ℝ) : V :=
   ((1 + cos θ) / 2) • p + ((1 - cos θ) / 2) • q + (‖q - p‖ / 2 * sin θ) • u
 
-/-- The defining formula of `TauCeti.tangentCircle`. -/
+/-- The defining formula of {name}`TauCeti.tangentCircle`. -/
 theorem tangentCircle_def (p u q : V) (θ : ℝ) :
     tangentCircle p u q θ =
       ((1 + cos θ) / 2) • p + ((1 - cos θ) / 2) • q + (‖q - p‖ / 2 * sin θ) • u :=
@@ -88,8 +92,8 @@ theorem tangentCircle_add_two_pi (p u q : V) (θ : ℝ) :
 theorem tangentCircle_two_pi (p u q : V) : tangentCircle p u q (2 * π) = p := by
   simp [tangentCircle]
 
-/-- The circle through `p` tangent to `u` and through `q` depends continuously on all of `p`,
-`u`, `q` and the angle. -/
+/-- The circle through {lean}`p` tangent to {lean}`u` and through {lean}`q` depends continuously on
+all of {lean}`p`, {lean}`u`, {lean}`q` and the angle. -/
 @[fun_prop]
 theorem _root_.Continuous.tangentCircle {X : Type*} [TopologicalSpace X] {p u q : X → V}
     {θ : X → ℝ} (hp : Continuous p) (hu : Continuous u) (hq : Continuous q)
@@ -101,8 +105,9 @@ theorem continuous_tangentCircle (p u : V) :
     Continuous fun x : V × ℝ ↦ tangentCircle p u x.1 x.2 := by
   fun_prop
 
-/-- A linear isometry carries the circle through `p` tangent to `u` and through `q` to the circle
-through the images. For the inclusion of a subspace, see `Submodule.coe_tangentCircle`. -/
+/-- A linear isometry carries the circle through {lean}`p` tangent to {lean}`u` and through
+{lean}`q` to the circle through the images. For the inclusion of a subspace, see
+{forward}`Submodule.coe_tangentCircle`. -/
 @[simp]
 theorem _root_.LinearIsometry.map_tangentCircle {W : Type*} [NormedAddCommGroup W]
     [InnerProductSpace ℝ W] (f : V →ₗᵢ[ℝ] W) (p u q : V) (θ : ℝ) :
@@ -115,19 +120,20 @@ theorem _root_.Submodule.coe_tangentCircle (K : Submodule ℝ V) (p u q : K) (θ
     ((tangentCircle p u q θ : K) : V) = tangentCircle (p : V) u q θ :=
   K.subtypeₗᵢ.map_tangentCircle p u q θ
 
-/-- A vector orthogonal to `p`, `q` and `u` is orthogonal to the whole circle. -/
+/-- A vector orthogonal to {lean}`p`, {lean}`q` and {lean}`u` is orthogonal to the whole circle. -/
 theorem inner_tangentCircle_eq_zero {p u q w : V} (hp : ⟪p, w⟫ = 0) (hu : ⟪u, w⟫ = 0)
     (hq : ⟪q, w⟫ = 0) (θ : ℝ) : ⟪tangentCircle p u q θ, w⟫ = 0 := by
   simp [tangentCircle, inner_add_left, real_inner_smul_left, hp, hu, hq]
 
 variable {p u q : V}
 
-/-- The component of the circle along `u`. -/
+/-- The component of the circle along {lean}`u`. -/
 theorem inner_tangentCircle (hu : ‖u‖ = 1) (hpu : ⟪p, u⟫ = 0) (hqu : ⟪q, u⟫ = 0) (θ : ℝ) :
     ⟪tangentCircle p u q θ, u⟫ = ‖q - p‖ / 2 * sin θ := by
   simp [tangentCircle, inner_add_left, real_inner_smul_left, hpu, hqu, hu]
 
-/-- The component of the circle orthogonal to `u` lies on the segment from `p` to `q`. -/
+/-- The component of the circle orthogonal to {lean}`u` lies on the segment from {lean}`p` to
+{lean}`q`. -/
 theorem tangentCircle_sub_inner_smul (hu : ‖u‖ = 1) (hpu : ⟪p, u⟫ = 0) (hqu : ⟪q, u⟫ = 0)
     (θ : ℝ) :
     tangentCircle p u q θ - ⟪tangentCircle p u q θ, u⟫ • u = p + ((1 - cos θ) / 2) • (q - p) := by
@@ -149,8 +155,8 @@ theorem norm_tangentCircle (hp : ‖p‖ = 1) (hu : ‖u‖ = 1) (hpu : ⟪p, u�
     linear_combination (1 / 4 * sin θ ^ 2) * hpq + (1 / 2 - ⟪p, q⟫ / 2) * sin_sq_add_cos_sq θ
   exact (pow_eq_one_iff_of_nonneg (norm_nonneg _) two_ne_zero).1 h
 
-/-- The circle passes through `p` only at the angles `2πk`, unless it is the constant loop
-`q = p`. -/
+/-- The circle passes through {lean}`p` only at the angles $`2\pi k`, unless it is the constant loop
+$`q = p`. -/
 theorem tangentCircle_eq_self_iff (hu : ‖u‖ = 1) (hpu : ⟪p, u⟫ = 0) (hqu : ⟪q, u⟫ = 0)
     (θ : ℝ) : tangentCircle p u q θ = p ↔ q = p ∨ cos θ = 1 := by
   refine ⟨fun h ↦ ?_, ?_⟩
@@ -166,8 +172,8 @@ theorem tangentCircle_eq_self_iff (hu : ‖u‖ = 1) (hpu : ⟪p, u⟫ = 0) (hqu
     · have hs : sin θ = 0 := by nlinarith [sin_sq_add_cos_sq θ]
       simp [tangentCircle, h, hs]
 
-/-- **The circles are disjoint off `p`.** Two points of these circles that agree and differ from
-`p` lie on the same circle, at angles with the same cosine and sine. -/
+/-- *The circles are disjoint off {lean}`p`.* Two points of these circles that agree and differ from
+{lean}`p` lie on the same circle, at angles with the same cosine and sine. -/
 theorem eq_of_tangentCircle_eq (hp : ‖p‖ = 1) (hu : ‖u‖ = 1) (hpu : ⟪p, u⟫ = 0) (hq : ‖q‖ = 1)
     (hqu : ⟪q, u⟫ = 0) {q' : V} (hq' : ‖q'‖ = 1) (hq'u : ⟪q', u⟫ = 0) {θ θ' : ℝ}
     (h : tangentCircle p u q θ = tangentCircle p u q' θ') (hne : tangentCircle p u q θ ≠ p) :
@@ -208,8 +214,8 @@ theorem eq_of_tangentCircle_eq (hp : ‖p‖ = 1) (hu : ‖u‖ = 1) (hpu : ⟪p
   have hqp : ‖q - p‖ / 2 ≠ 0 := div_ne_zero (norm_ne_zero_iff.2 hqp0) two_ne_zero
   exact mul_left_cancel₀ hqp hs
 
-/-- **The circles sweep the sphere.** Every point `y` of the unit sphere lies on the circle through
-`p` tangent to `u` and through some unit vector `q` orthogonal to `u`. -/
+/-- *The circles sweep the sphere.* Every point {lean}`y` of the unit sphere lies on the circle
+through {lean}`p` tangent to {lean}`u` and through some unit vector $`q` orthogonal to {lean}`u`. -/
 theorem exists_tangentCircle_eq (hp : ‖p‖ = 1) (hu : ‖u‖ = 1) (hpu : ⟪p, u⟫ = 0) {y : V}
     (hy : ‖y‖ = 1) : ∃ q, ‖q‖ = 1 ∧ ⟪q, u⟫ = 0 ∧ ∃ θ, tangentCircle p u q θ = y := by
   by_cases hyp : y = p

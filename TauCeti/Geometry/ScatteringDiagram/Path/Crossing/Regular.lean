@@ -9,6 +9,8 @@ public import TauCeti.Geometry.ScatteringDiagram.Path.Crossing.Word
 import TauCeti.Combinatorics.Quiver.Path.Weight
 import TauCeti.Geometry.ScatteringDiagram.Path.Crossing.Sum
 
+set_option doc.verso true
+
 /-!
 # Crossing words in regular neighbourhoods
 
@@ -17,10 +19,13 @@ hyperplane, the free-group crossing word is a power of that wall's generator det
 by the endpoint sides. Each point outside singular support has a ball where crossing words
 are endpoint-independent. This supplies the trivial local loop relations away from joints.
 
-Adapted from `Mei/Geometry/Convex/PolyhedralComplex/RegularTransport.lean` in
+Adapted from [Mei/Geometry/Convex/PolyhedralComplex/RegularTransport.lean][RegularTransport] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0).
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0).
 Original copyright (c) 2026 Mei contributors. Original author: Codex.
+
+[RegularTransport]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Convex/PolyhedralComplex/RegularTransport.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section
@@ -33,7 +38,7 @@ variable {N V : Type*} [AddCommGroup N] [NormedAddCommGroup V] [NormedSpace ℝ 
 
 namespace TauCeti.FinitePolyhedralComplex
 
-/-- In a convex region where the only wall is the hyperplane slice at height `b`,
+/-- In a convex region where the only wall is the hyperplane slice at height {lean}`b`,
 the segment word is the generator to the drop in the positive side indicator. -/
 theorem segmentCrossingWord_eq_zpow_of_single_wall
     (ν : C.walls → V →ₗ[ℝ] ℝ) (P : C.walls) (b : ℝ) (e : x ⟶ y)

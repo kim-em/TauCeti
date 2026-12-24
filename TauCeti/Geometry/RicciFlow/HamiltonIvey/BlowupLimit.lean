@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.Riemannian.Curvature.Operator.Rescale
 public import TauCeti.Geometry.RicciFlow.HamiltonIvey
 import Mathlib.Topology.Order.OrderClosed
 
+set_option doc.verso true
+
 /-!
 # Nonnegative curvature operator in high-curvature limits
 
@@ -20,7 +22,7 @@ therefore nonnegative if the transported bivectors have bounded rescaled length.
 
 ## References
 
-* J. W. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Theorem 4.26.
+* J. W. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Theorem 4.26.
 * [LeanEval submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture)
 -/

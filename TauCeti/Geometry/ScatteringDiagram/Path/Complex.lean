@@ -12,6 +12,8 @@ import TauCeti.Geometry.ScatteringDiagram.Path.Meridian
 import TauCeti.Geometry.ScatteringDiagram.WallSubcomplex
 import Mathlib.Algebra.Module.LinearMap.DivisionRing
 
+set_option doc.verso true
+
 /-!
 # Paths in polyhedral complexes
 
@@ -23,7 +25,9 @@ negative to positive for a normal positive on the direction.
 The local crossing construction uses the singleton midpoint crossing theorem for
 polyhedral complexes, adapted from
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache-2.0).
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache-2.0).
+
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section

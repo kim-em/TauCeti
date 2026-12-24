@@ -11,20 +11,25 @@ public import Mathlib.LinearAlgebra.BilinearForm.Properties
 
 import TauCeti.Algebra.Group.Hom.Instances
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Wall normals of an integral bilinear form
 
-For an integral bilinear form `β` on `L` and `n : L`, `LinearMap.BilinForm.normalOf β n` is the
-contracted normal `v ↦ β v n`. A normal `m : L →+ ℤ` is eligible at `n`
-(`LinearMap.BilinForm.IsEligibleNormal`) when it is nonzero and rationally proportional to it,
-equivalently nonzero with the same kernel. For alternating `β`, the bracket character of eligible
-normals at `n` and `n'` is eligible at `n + n'` provided `β n n' ≠ 0`; without this hypothesis an
-eligible normal bracketed with itself gives the zero character, which is not eligible.
+For an integral bilinear form $`\beta` on $`L` and $`n : L`,
+{forward_lean (ns := LinearMap.BilinForm)}`LinearMap.BilinForm.normalOf β n` is the contracted
+normal $`v \mapsto \beta v n`. A normal $`m`, an additive homomorphism from $`L` to
+$`\mathbb{Z}`, is eligible at $`n` ({forward}`LinearMap.BilinForm.IsEligibleNormal`) when it is
+nonzero and rationally proportional to it, equivalently nonzero with the same kernel. For
+alternating $`\beta`, the bracket character of eligible normals at $`n` and $`n'` is eligible at
+$`n + n'` provided $`\beta n n' \ne 0`; without this hypothesis an eligible normal bracketed with
+itself gives the zero character, which is not eligible.
 
 ## References
 
-* T. Mandel, *Scattering diagrams, theta functions, and refined tropical curve counts*,
+* T. Mandel, _Scattering diagrams, theta functions, and refined tropical curve counts_,
   Example 2.1(iii).
 -/
 
@@ -34,12 +39,12 @@ namespace LinearMap.BilinForm
 
 variable {L : Type*} [AddCommGroup L]
 
-/-- The integral linear functional `v ↦ β v n` paired with a degree `n : L` by a bilinear form
-`β`. For an alternating form it annihilates `n`. -/
+/-- The integral linear functional $`v \mapsto \beta v n` paired with a degree $`n : L` by a
+bilinear form {lean}`β`. For an alternating form it annihilates {lean}`n`. -/
 def normalOf (β : LinearMap.BilinForm ℤ L) (n : L) : L →+ ℤ :=
   (β.flip n).toAddMonoidHom
 
-/-- The contracted normal evaluates as `v ↦ β v n`. -/
+/-- The contracted normal evaluates as $`v \mapsto \beta v n`. -/
 @[simp]
 theorem normalOf_apply (β : LinearMap.BilinForm ℤ L) (n v : L) :
     β.normalOf n v = β v n :=
@@ -52,8 +57,8 @@ theorem normalOf_add (β : LinearMap.BilinForm ℤ L) (n n' : L) :
   ext v
   simp
 
-/-- For an alternating form, the bracket character of the contracted normals at `n` and `n'` is
-`β(n', n) • normalOf β (n + n')`. -/
+/-- For an alternating form, the bracket character of the contracted normals at {lean}`n` and
+{lean}`n'` is $`\beta(n', n) \cdot \operatorname{normalOf}(\beta, n + n')`. -/
 theorem bracketCharacter_normalOf_normalOf {β : LinearMap.BilinForm ℤ L} (hβ : β.IsAlt)
     (n n' : L) :
     TauCeti.bracketCharacter (AddMonoidHom.id L) n n' (β.normalOf n) (β.normalOf n') =
@@ -64,8 +69,8 @@ theorem bracketCharacter_normalOf_normalOf {β : LinearMap.BilinForm ℤ L} (hβ
     ← hβ.neg_eq n' n]
   ring
 
-/-- An integral normal `m : L →+ ℤ` is eligible at degree `n` for `β` when `m ≠ 0` and `m` is
-rationally proportional over `ℤ` to `normalOf β n`. -/
+/-- An integral normal {lean}`m : L →+ ℤ` is eligible at degree {lean}`n` for {lean}`β` when
+$`m \ne 0` and {lean}`m` is rationally proportional over $`\mathbb{Z}` to {lean}`normalOf β n`. -/
 def IsEligibleNormal (β : LinearMap.BilinForm ℤ L) (n : L) (m : L →+ ℤ) : Prop :=
   m ≠ 0 ∧ ∃ a b : ℤ, a ≠ 0 ∧ b ≠ 0 ∧ a • m = b • β.normalOf n
 
@@ -75,7 +80,7 @@ theorem IsEligibleNormal.ne_zero {β : LinearMap.BilinForm ℤ L} {n : L} {m : L
   hm.1
 
 /-- Eligibility is unchanged by a nonzero integral rescaling of the normal. As for
-`TauCeti.DirectedWallSpaces.rescale`, it is applied before the scalar is simplified. -/
+the rescaling of directed wall spaces, it is applied before the scalar is simplified. -/
 @[simp↓]
 theorem isEligibleNormal_zsmul_iff {β : LinearMap.BilinForm ℤ L} {n : L} {m : L →+ ℤ}
     {c : ℤ} (hc : c ≠ 0) :
@@ -87,8 +92,8 @@ theorem isEligibleNormal_zsmul_iff {β : LinearMap.BilinForm ℤ L} {n : L} {m :
   · refine ⟨hm0.mpr hm, a, c * b, ha, mul_ne_zero hc hb, ?_⟩
     rw [smul_comm, hab, mul_smul]
 
-/-- An integral normal is eligible at `n` if and only if it is nonzero and has the same kernel as
-`normalOf β n`. -/
+/-- An integral normal is eligible at {lean}`n` if and only if it is nonzero and has the same kernel
+as {lean}`normalOf β n`. -/
 theorem isEligibleNormal_iff_ne_zero_and_ker_eq {β : LinearMap.BilinForm ℤ L} {n : L}
     {m : L →+ ℤ} :
     β.IsEligibleNormal n m ↔ m ≠ 0 ∧ m.ker = (β.normalOf n).ker := by
@@ -109,20 +114,21 @@ theorem isEligibleNormal_iff_ne_zero_and_ker_eq {β : LinearMap.BilinForm ℤ L}
     obtain ⟨a, b, ha, hb, hab⟩ := m.exists_ne_zero_zsmul_eq_of_ker_eq (β.normalOf n) hker
     exact ⟨hm0, a, b, ha, hb, hab⟩
 
-/-- An eligible normal at `n` vanishes exactly where `normalOf β n` does. -/
+/-- An eligible normal at {lean}`n` vanishes exactly where {lean}`normalOf β n` does. -/
 theorem IsEligibleNormal.apply_eq_zero_iff {β : LinearMap.BilinForm ℤ L} {n : L} {m : L →+ ℤ}
     (hm : β.IsEligibleNormal n m) (v : L) : m v = 0 ↔ β v n = 0 := by
   rw [← AddMonoidHom.mem_ker, (isEligibleNormal_iff_ne_zero_and_ker_eq.mp hm).2,
     AddMonoidHom.mem_ker, normalOf_apply]
 
-/-- For an alternating form, an eligible normal at `n` annihilates `n`. -/
+/-- For an alternating form, an eligible normal at {lean}`n` annihilates {lean}`n`. -/
 theorem IsEligibleNormal.apply_self_eq_zero {β : LinearMap.BilinForm ℤ L} (hβ : β.IsAlt)
     {n : L} {m : L →+ ℤ} (hm : β.IsEligibleNormal n m) :
     m n = 0 :=
   (hm.apply_eq_zero_iff n).mpr (hβ n)
 
-/-- Eligible normals with nonvanishing form pairing contract via `bracketCharacter` to an eligible
-normal at the sum degree. -/
+/-- Eligible normals with nonvanishing form pairing contract via
+{name (full := LinearMap.BilinForm.IsEligibleNormal.bracketCharacter)}`bracketCharacter` to an
+eligible normal at the sum degree. -/
 theorem IsEligibleNormal.bracketCharacter {β : LinearMap.BilinForm ℤ L} (hβ : β.IsAlt)
     {n n' : L} {m m' : L →+ ℤ}
     (hm : β.IsEligibleNormal n m) (hm' : β.IsEligibleNormal n' m') (hnn' : β n n' ≠ 0) :

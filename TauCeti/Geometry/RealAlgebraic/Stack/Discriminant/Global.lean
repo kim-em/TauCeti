@@ -13,6 +13,9 @@ public import TauCeti.Geometry.RealAlgebraic.Stack.Chart
 public import TauCeti.Geometry.RealAlgebraic.Stack.Analytic
 public import TauCeti.Geometry.RealAlgebraic.Stack.Product
 import TauCeti.Algebra.Polynomial.BigOperators
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Analytic delineability from constant discriminant order
@@ -26,9 +29,9 @@ ambient order of vanishing along each root section. The formal leading coefficie
 on the base, so the fiber degree need not equal the formal degree. Constant polynomials and
 families without real roots are included.
 
-The chart-local step `TauCeti.IsAnalyticChart.exists_delineation_orderAt_prod_eq` treats a
+The chart-local step {forward}`TauCeti.IsAnalyticChart.exists_delineation_orderAt_prod_eq` treats a
 finite family through its product: it combines the local discriminant-order theorem
-`Polynomial.exists_delineation_of_orderAt_discr_eq` with constancy of ambient order on root
+{name}`Polynomial.exists_delineation_of_orderAt_discr_eq` with constancy of ambient order on root
 sections over connected open bases. The global theorem glues these chart-local stacks and adds
 the intrinsic analytic root-section API. Constancy of ambient order along a section is distinct
 from constancy of fiber root multiplicity, and is the form needed when McCallum lifting is
@@ -36,7 +39,7 @@ iterated over the resulting sections.
 
 ## References
 
-* S. McCallum, *An improved projection operation for cylindrical algebraic decomposition*,
+* S. McCallum, _An improved projection operation for cylindrical algebraic decomposition_,
   Springer (1998), 242–268, Sections 2–3.
 * S. McCallum, A. Parusiński, L. Paunescu, *Validity proof of Lazard's method for CAD
   construction*, Journal of Symbolic Computation 92 (2019), Section 4.
@@ -52,7 +55,7 @@ variable {n d : ℕ} {κ : Type*} [Fintype κ] {P : κ → Polynomial (MvPolynom
   {S : Set (Fin n → ℝ)} {e : OpenPartialHomeomorph (Fin n → ℝ) (Fin n → ℝ)} {x : Fin n → ℝ}
 
 /-- The local delineation of the product family at a chart point, expressed over a ball in the
-chart coordinates on which the chart inverse is analytic and takes values in `S`. -/
+chart coordinates on which the chart inverse is analytic and takes values in {lean}`S`. -/
 private lemma exists_delineation_ball_prod (he : IsAnalyticChart d S e) (hxe : x ∈ e.source)
     (hx : x ∈ S) (hfiber : ∀ k, ∀ y ∈ S, (P k).map (MvPolynomial.eval y) ≠ 0)
     (hdegree : ∀ k, ∀ y ∈ S, ∀ z ∈ S,
@@ -164,11 +167,11 @@ private lemma exists_delineation_orderAt_prod_eq_ball {a : Fin d → ℝ} {r : �
         (Finset.prod_ne_zero_iff.2 fun k _ ↦ hfiber k _ (hrmem ⟨z, hz⟩)))
       (fun z hz ↦ hm _ (hrmem ⟨z, hz⟩)) hθcont hroot u.property v.property
 
-/-- **Chart-local lifting of a non-nullified family.** Let `e` be an analytic chart of `S` around
-`x ∈ S`. If every member of a finite family has nonzero fibers of constant degree over `S`, and
-the formal discriminant of the product is nonzero with constant ambient order on `S`, then the
-family has a delineation over an open neighbourhood of the chart coordinates of `x`. Along each
-of its root sections, the product has constant ambient order. -/
+/-- *Chart-local lifting of a non-nullified family.* Let {lean}`e` be an analytic chart of {lean}`S`
+around $`x \in S`. If every member of a finite family has nonzero fibers of constant degree over
+{lean}`S`, and the formal discriminant of the product is nonzero with constant ambient order on
+{lean}`S`, then the family has a delineation over an open neighbourhood of the chart coordinates of
+{lean}`x`. Along each of its root sections, the product has constant ambient order. -/
 theorem exists_delineation_orderAt_prod_eq (he : IsAnalyticChart d S e) (hxe : x ∈ e.source)
     (hx : x ∈ S) (hfiber : ∀ k, ∀ y ∈ S, (P k).map (MvPolynomial.eval y) ≠ 0)
     (hdegree : ∀ k, ∀ y ∈ S, ∀ z ∈ S,
@@ -197,12 +200,12 @@ namespace TauCeti
 
 variable {n d : ℕ} {S : Set (Fin n → ℝ)} {p : Polynomial (MvPolynomial (Fin n) ℝ)}
 
-/-- **Analytic delineability from constant discriminant order.** A polynomial with nonzero
+/-- *Analytic delineability from constant discriminant order.* A polynomial with nonzero
 fibers of constant degree over a preconnected analytic submanifold, whose nonzero formal
 discriminant has constant ambient order on the base, has a global delineation with intrinsically
 analytic root functions. Each root function is represented by an ambient function whose values
 off the base are immaterial. Along each root section, the polynomial, viewed as a polynomial in
-all `n + 1` variables, has constant ambient order of vanishing.
+all $`n + 1` variables, has constant ambient order of vanishing.
 
 No preservation of the formal degree or nonvanishing of the discriminant values is required.
 Multiple roots are allowed, and their fiber multiplicities are constant. -/

@@ -9,18 +9,20 @@ public import TauCeti.Geometry.Manifold.Riemannian.ParametricArea.MetricComparis
 public import TauCeti.Geometry.Manifold.Riemannian.ParametricArea.Manifold
 public import TauCeti.Geometry.Manifold.Riemannian.RicciFlow.MetricComparison
 
+set_option doc.verso true
+
 /-!
 # Parametric area comparison along Ricci flow
 
 A quadratic Ricci bound controls the area of any fixed parametrization between two
 time slices. For a planar parametrization the comparison factor is
-`exp (2 K |t - s|)`.
+$`\exp(2K|t - s|)`.
 The same factor applies intrinsically to a two-dimensional manifold source, even
 when the differential of the parametrization drops rank.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Lemma 18.11.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Lemma 18.11.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/
@@ -82,8 +84,8 @@ variable {E F H L M N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Finit
   [LindelofSpace M] [TopologicalSpace N] [ChartedSpace L N] [T2Space N] [IsManifold J ∞ N]
   {n : ℕ∞ω}
 
-/-- A Ricci quadratic bound along the image of `f` controls the change of area between
-time slices. For a two-dimensional source the factor is `exp (2 * K * |b - a|)`. -/
+/-- A Ricci quadratic bound along the image of {lean}`f` controls the change of area between
+time slices. For a two-dimensional source the factor is $`\exp (2 \cdot K \cdot |b - a|)`. -/
 theorem parametricArea_le_exp_mul_of_ricci_bound
     (g₀ : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _))
     (g : ℝ → ContMDiffRiemannianMetric J ∞ F (TangentSpace J : N → Type _))

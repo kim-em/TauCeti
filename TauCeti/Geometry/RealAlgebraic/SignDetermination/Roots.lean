@@ -6,17 +6,20 @@ Authors: Kim Morrison
 module
 
 public import TauCeti.Geometry.RealAlgebraic.SignDetermination.Polynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-! # Sign determination at polynomial roots
 
-`tarskiQuery p q` sums the signs of `q` at the distinct roots of `p`.
-For nonzero `p`, these are precisely its zeros in the coefficient ring.
-For `p = 0`, the query is defined to be zero; it does not describe the infinite zero set.
-`tarskiQuery_eq_sum_signCount` is the BKR matrix identity at polynomial roots;
-`fullInverse_mulVec_tarskiQuery` recovers the number of distinct roots
-realizing each sign condition.
-These identities hold over any compatibly ordered commutative ring; no real-closed-field
-hypothesis is required.
+$`\operatorname{tarskiQuery}(p, q)` sums the signs of $`q` at the distinct roots of $`p`. For
+nonzero $`p`, these are precisely its zeros in the coefficient ring. For $`p = 0`, the query is
+defined to be zero; it does not describe the infinite zero set.
+{forward (full := Polynomial.tarskiQuery_eq_sum_signCount)}`tarskiQuery_eq_sum_signCount` is the BKR
+matrix identity at polynomial roots;
+{forward (full := Polynomial.fullInverse_mulVec_tarskiQuery)}`fullInverse_mulVec_tarskiQuery`
+recovers the number of distinct roots realizing each sign condition. These identities hold over any
+compatibly ordered commutative ring; no real-closed-field hypothesis is required.
 
 ## References
 

@@ -11,17 +11,22 @@ public import TauCeti.Geometry.ScatteringDiagram.SkewLattice.AdaptedBasis
 import Mathlib.LinearAlgebra.TensorProduct.Basis
 import TauCeti.Geometry.Convex.Cone.Face.Simplicial
 
+set_option doc.verso true
+
 /-!
 # The positive cone of an adapted basis
 
-For an adapted basis `B` of a `TauCeti.SkewLatticeDatum`, the unfrozen basis rays `1 ⊗ₜ e_i`
-span a lattice-rational cone `B.posCone` in `ℝ ⊗[ℤ] N`. Its lattice points are precisely the
-positive monoid `N_B^+`, so the adapted-basis degree and any positive degree on the cone
-(`PositiveDegrees.ofCone`) have the same allowed monoid.
+For an adapted basis $`B` of a {name}`TauCeti.SkewLatticeDatum`, the unfrozen basis rays
+$`1 \otimes e_i` span a lattice-rational cone
+{forward}`TauCeti.SkewLatticeDatum.AdaptedBasis.posCone` of $`B` in
+$`\mathbb{R} \otimes_{\mathbb{Z}} N`. Its lattice points are precisely the positive monoid $`N_B^+`,
+so the adapted-basis degree and any positive degree on the cone
+({name (full := TauCeti.PositiveDegrees.ofCone)}`PositiveDegrees.ofCone`) have the same allowed
+monoid.
 
 ## References
 
-* M. Gross, P. Hacking, S. Keel, and M. Kontsevich, *Canonical bases for cluster algebras*,
+* M. Gross, P. Hacking, S. Keel, and M. Kontsevich, _Canonical bases for cluster algebras_,
   J. Amer. Math. Soc. 31 (2018), 497–608, §1.1.
 -/
 
@@ -36,16 +41,18 @@ namespace TauCeti.SkewLatticeDatum.AdaptedBasis
 variable {N : Type*} [AddCommGroup N] [Module.Finite ℤ N] [Module.Free ℤ N]
   {d : SkewLatticeDatum N} {I : Type*} (B : d.AdaptedBasis I)
 
-/-- The rational cone in `ℝ ⊗[ℤ] N` spanned by the unfrozen basis rays `1 ⊗ₜ B.basis i`. -/
+/-- The rational cone in $`\mathbb{R} \otimes_{\mathbb{Z}} N` spanned by the unfrozen basis rays
+{lean}`fun i ↦ (1 ⊗ₜ B.basis i : ℝ ⊗[ℤ] N)`. -/
 def posCone : PointedCone ℝ (ℝ ⊗[ℤ] N) :=
   PointedCone.hull ℝ ((fun i ↦ (1 ⊗ₜ[ℤ] B.basis i : ℝ ⊗[ℤ] N)) '' B.unfrozenIndex)
 
-/-- `B.posCone` is the cone hull of the unfrozen basis rays `1 ⊗ₜ B.basis i`. -/
+/-- {lean}`B.posCone` is the cone hull of the unfrozen basis rays
+{lean}`fun i ↦ (1 ⊗ₜ B.basis i : ℝ ⊗[ℤ] N)`. -/
 theorem posCone_def :
     B.posCone = PointedCone.hull ℝ ((fun i ↦ (1 ⊗ₜ[ℤ] B.basis i : ℝ ⊗[ℤ] N)) '' B.unfrozenIndex) :=
   (rfl)
 
-/-- Coordinates of points in `B.posCone` with respect to `B.basis.baseChange ℝ`. -/
+/-- Coordinates of points in {lean}`B.posCone` with respect to {lean}`B.basis.baseChange ℝ`. -/
 theorem mem_posCone_iff {v : ℝ ⊗[ℤ] N} :
     v ∈ B.posCone ↔
       (∀ i, 0 ≤ (B.basis.baseChange ℝ).repr v i) ∧
@@ -68,7 +75,8 @@ theorem mem_posCone_iff {v : ℝ ⊗[ℤ] N} :
       h0, (B.basis.baseChange ℝ).linearCombination_repr v⟩
     exact by_contra fun hnot ↦ Finsupp.mem_support_iff.mp hi (hzero i hnot)
 
-/-- The positive cone `B.posCone` is lattice rational for `n ↦ 1 ⊗ₜ n`. -/
+/-- The positive cone {lean}`B.posCone` is lattice rational for {lean}`fun n : N ↦ (1 : ℝ) ⊗ₜ[ℤ] n`.
+-/
 theorem isLatticeRational_posCone :
     TauCeti.Toric.IsLatticeRational (TensorProduct.mk ℤ ℝ N 1).toAddMonoidHom B.posCone := by
   classical
@@ -80,7 +88,7 @@ theorem isLatticeRational_posCone :
   ext v
   simp
 
-/-- `B.posMonoid` consists precisely of the lattice points of `B.posCone`. -/
+/-- {lean}`B.posMonoid` consists precisely of the lattice points of {lean}`B.posCone`. -/
 theorem posMonoid_eq_comap_posCone :
     B.posMonoid = B.posCone.toAddSubmonoid.comap (TensorProduct.mk ℤ ℝ N 1).toAddMonoidHom := by
   ext n
@@ -88,8 +96,8 @@ theorem posMonoid_eq_comap_posCone :
     TensorProduct.mk_apply, B.mem_posMonoid_iff, B.mem_posCone_iff]
   simp [Module.Basis.baseChange_repr_tmul]
 
-/-- `B.positiveDegrees` and `PositiveDegrees.ofCone` on `B.posCone` share the same allowed
-monoid. -/
+/-- {lean}`B.positiveDegrees` and {name}`PositiveDegrees.ofCone` on {lean}`B.posCone` share the same
+allowed monoid. -/
 theorem positiveDegrees_monoid_eq_ofCone (δ : N →+ ℤ)
     (hδ : ∀ {n}, (1 ⊗ₜ[ℤ] n : ℝ ⊗[ℤ] N) ∈ B.posCone → n ≠ 0 → 0 < δ n) :
     B.positiveDegrees.monoid =

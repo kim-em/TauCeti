@@ -12,18 +12,20 @@ public import TauCeti.Geometry.RicciFlow.Curvature.Variation
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.Nondegenerate.RicciVariation
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.Nondegenerate.Family
 
+set_option doc.verso true
+
 /-!
 # The Ricci tensor evolution equation
 
-For metric velocity `-2 Ric + a g` with spatially constant `a`, metric and connection variation
-and contracted Bianchi give the fixed-input Ricci equation. The parallel term `a g` leaves
-the Ricci velocity unchanged, and `a = 0` gives unforced Ricci flow. The heat term is the
-negative of the positive rough Laplacian. The reaction is twice the curvature–Ricci
-contraction minus twice the square of Ricci.
+For metric velocity $`-2 \operatorname{Ric} + a g` with spatially constant $`a`, metric and
+connection variation and contracted Bianchi give the fixed-input Ricci equation. The parallel term
+$`a g` leaves the Ricci velocity unchanged, and $`a = 0` gives unforced Ricci flow. The heat term is
+the negative of the positive rough Laplacian. The reaction is twice the curvature–Ricci contraction
+minus twice the square of Ricci.
 
 ## References
 
-* P. Topping, *Lectures on the Ricci Flow*, CUP (2006), Proposition 2.5.4.
+* P. Topping, _Lectures on the Ricci Flow_, CUP (2006), Proposition 2.5.4.
 * [Poincaré Conjecture](https://github.com/frenzymath/PoincareConjecture).
 * [Lean evaluation submissions](https://github.com/frenzymath/lean-eval-submissions).
 -/

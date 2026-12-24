@@ -7,31 +7,34 @@ module
 
 public import TauCeti.Geometry.ScatteringDiagram.KS.Reconstruction.Completion
 public import TauCeti.Geometry.ScatteringDiagram.KS.Transport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Consistent KS diagrams are classified by their chamber transport
 
 A consistent Kontsevich–Soibelman diagram is determined up to equivalence by its transport from
-the positive chamber to the negative chamber. At a fixed cutoff `k`, two consistent finite
+the positive chamber to the negative chamber. At a fixed cutoff $`k`, two consistent finite
 complexes, possibly on different polyhedral complexes, are equivalent exactly when these chamber
 transports agree, because the sign factorization of the chamber transport computes every other
 transport. The same holds for consistent completed diagrams, order by order. These criteria are
-in `TauCeti.Geometry.ScatteringDiagram.KS.Transport`.
+in {module}`TauCeti.Geometry.ScatteringDiagram.KS.Transport`.
 
 Together with middle-factor reconstruction this gives bijections
 
-* `TauCeti.PositiveDegrees.finiteReconstructionEquiv`: consistent order-`k` complexes modulo
-  equivalence are the order-`k` BCH group;
-* `TauCeti.PositiveDegrees.reconstructionEquiv`: consistent completed diagrams modulo
+* {forward}`TauCeti.PositiveDegrees.finiteReconstructionEquiv`: consistent order-$`k` complexes
+  modulo equivalence are the order-$`k` BCH group;
+* {forward}`TauCeti.PositiveDegrees.reconstructionEquiv`: consistent completed diagrams modulo
   equivalence are the completed BCH group.
 
 Both send a class to its chamber transport and an element to the class of its reconstruction.
-Passing from a completed diagram to its order-`k` complex corresponds to projection to order
-`k` (`TauCeti.PositiveDegrees.finiteReconstructionEquiv_levelClass`).
+Passing from a completed diagram to its order-$`k` complex corresponds to projection to order
+$`k` ({forward}`TauCeti.PositiveDegrees.finiteReconstructionEquiv_levelClass`).
 
 ## References
 
-* T. Bridgeland, *Scattering diagrams, Hall algebras and stability conditions*, §3,
+* T. Bridgeland, _Scattering diagrams, Hall algebras and stability conditions_, §3,
   Propositions 3.3 and 3.4, [arXiv:1603.00416v4](https://arxiv.org/abs/1603.00416v4).
 -/
 
@@ -63,13 +66,13 @@ theorem IsConsistent.equivalent_reconstructFinite (hD : D.IsConsistent) :
     PositiveDegrees.transport_reconstructFinite]
 
 variable (s d ℒ k) in
-/-- Equivalence of consistent order-`k` complexes, each on its own polyhedral complex. -/
+/-- Equivalence of consistent order-{lean}`k` complexes, each on its own polyhedral complex. -/
 def consistentSetoid :
     Setoid {D : Σ C : FinitePolyhedralComplex h, KSComplex s d ℒ C k // D.snd.IsConsistent} where
   r D D' := D.val.snd.Equivalent D'.val.snd
   iseqv := ⟨fun D => .refl D.val.snd, .symm, .trans⟩
 
-/-- Two consistent order-`k` complexes are related exactly when they are equivalent. -/
+/-- Two consistent order-{lean}`k` complexes are related exactly when they are equivalent. -/
 @[simp]
 theorem consistentSetoid_apply
     {D D' : {D : Σ C : FinitePolyhedralComplex h, KSComplex s d ℒ C k // D.snd.IsConsistent}} :
@@ -102,13 +105,13 @@ theorem consistentSetoid_apply {D E : {D : CompletedDiagram s d ℒ // D.IsConsi
 
 variable (k : ℕ)
 
-/-- The class of the order-`k` complex of a consistent completed diagram. -/
+/-- The class of the order-{lean}`k` complex of a consistent completed diagram. -/
 def levelClass :
     Quotient (consistentSetoid s d ℒ) → Quotient (KSComplex.consistentSetoid s d ℒ k) :=
   Quotient.map (fun D => ⟨⟨D.val.complex k, D.val.level k⟩, D.val.isConsistent_iff.mp D.property k⟩)
     fun D E (he : D.val.Equivalent E.val) => (D.val.equivalent_iff.mp he k : _)
 
-/-- The order-`k` class of a consistent completed diagram is the class of its order-`k`
+/-- The order-{lean}`k` class of a consistent completed diagram is the class of its order-{lean}`k`
 complex. -/
 @[simp]
 theorem levelClass_mk (D : {D : CompletedDiagram s d ℒ // D.IsConsistent}) :
@@ -123,9 +126,9 @@ namespace PositiveDegrees
 variable (s : KSSpace h) (d : PositiveDegrees N) (ℒ : N → Submodule R L)
   [GradedLieAlgebra ℒ] [IsPositiveGrading d ℒ] (k : ℕ)
 
-/-- Consistent order-`k` complexes modulo equivalence are the order-`k` BCH group. A class goes
-to its transport from the positive to the negative degree point, and an element to the class of
-its finite middle-factor reconstruction. -/
+/-- Consistent order-{lean}`k` complexes modulo equivalence are the order-{lean}`k` BCH group. A
+class goes to its transport from the positive to the negative degree point, and an element to the
+class of its finite middle-factor reconstruction. -/
 def finiteReconstructionEquiv :
     Quotient (KSComplex.consistentSetoid s d ℒ k) ≃ BCHGroup (d.truncatedLie ℒ k) where
   toFun := Quotient.lift
@@ -185,8 +188,8 @@ theorem reconstructionEquiv_symm_apply (g : d.completedBCHGroup ℒ) :
       Quotient.mk _ ⟨d.reconstruct s ℒ g, d.isConsistent_reconstruct s ℒ g⟩ :=
   (rfl)
 
-/-- Reconstruction is compatible with truncation: the order-`k` class of a consistent completed
-diagram corresponds to the order-`k` projection of the element it corresponds to. -/
+/-- Reconstruction is compatible with truncation: the order-{lean}`k` class of a consistent
+completed diagram corresponds to the order-{lean}`k` projection of the element it corresponds to. -/
 @[simp]
 theorem finiteReconstructionEquiv_levelClass
     (D : Quotient (CompletedDiagram.consistentSetoid s d ℒ)) :

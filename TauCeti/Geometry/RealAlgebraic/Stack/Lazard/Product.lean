@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Geometry.RealAlgebraic.Stack.Lazard.Basic
 import TauCeti.Topology.Algebra.MvPolynomial.Lazard
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lazard delineations of products
@@ -24,19 +27,22 @@ coverage and ensures that each section is used by a factor.
 
 This is the product-to-family step in Lazard lifting: a single-polynomial delineability theorem
 applied to a basis product provides the common stack for the basis, even over nullified ordinary
-fibers. Its section and sector valuations follow from the existing `LazardDelineation` API.
-The converse direction is a direct consequence of multiplicativity: removed base exponents and
-root multiplicities of the product are the sums of those of its factors. It lifts a polynomial
-divisible by the distinguished variable from the lifting of its cofactor.
+fibers. Its section and sector valuations follow from the existing
+{forward_lean (ns := TauCeti.LazardDelineation)}`LazardDelineation` API. The converse direction is a
+direct consequence of multiplicativity: removed base exponents and root multiplicities of the
+product are the sums of those of its factors. It lifts a polynomial divisible by the distinguished
+variable from the lifting of its cofactor.
 
 ## Main declarations
 
-* `TauCeti.LazardDelineation.ofProd`: recover the factors' common Lazard delineation.
-* `TauCeti.LazardDelineation.ofProd_count`, `TauCeti.LazardDelineation.ofProd_root`:
-  the number and ordered list of root sections are preserved.
-* `TauCeti.LazardDelineation.prod`: the Lazard delineation of the product of a delineated
-  family, with `TauCeti.LazardDelineation.prod_count`, `TauCeti.LazardDelineation.prod_root`,
-  `TauCeti.LazardDelineation.prod_exponent` and `TauCeti.LazardDelineation.prod_multiplicity`.
+* {forward}`TauCeti.LazardDelineation.ofProd`: recover the factors' common Lazard delineation.
+* {forward}`TauCeti.LazardDelineation.ofProd_count`,
+  {forward}`TauCeti.LazardDelineation.ofProd_root`: the number and ordered list of root sections are
+  preserved.
+* {forward}`TauCeti.LazardDelineation.prod`: the Lazard delineation of the product of a delineated
+  family, with {forward}`TauCeti.LazardDelineation.prod_count`,
+  {forward}`TauCeti.LazardDelineation.prod_root`, {forward}`TauCeti.LazardDelineation.prod_exponent`
+  and {forward}`TauCeti.LazardDelineation.prod_multiplicity`.
 
 ## References
 

@@ -15,6 +15,8 @@ import Mathlib.Algebra.Module.LinearMap.DivisionRing
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import TauCeti.LinearAlgebra.AffineSpace.Span
 
+set_option doc.verso true
+
 /-!
 # Directed affine walls
 
@@ -26,12 +28,16 @@ The degree and tangent lattices are independent. Incomingness is a recession con
 on the support in the positive projected degree direction. Consequently it is insensitive
 to translating the wall, and a wall with zero projected degree is incoming.
 
-Adapted from `Mei/Geometry/ScatteringDiagram/DirectedWall/Basic.lean` and
-`DirectedWall/Hyperplane.lean` in [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei),
-commit `b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0).
-The direction and label conventions follow T. Mandel, *Scattering diagrams, theta functions,
-and refined tropical curve counts*, [arXiv:1503.06183v5](https://arxiv.org/abs/1503.06183v5),
-Definition 2.2 and Remark 2.3.
+Adapted from [Mei/Geometry/ScatteringDiagram/DirectedWall/Basic.lean][Basic] and
+[DirectedWall/Hyperplane.lean][Hyperplane] in
+[yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0). The direction and label
+conventions follow T. Mandel, *Scattering diagrams, theta functions, and refined tropical curve
+counts*, [arXiv:1503.06183v5](https://arxiv.org/abs/1503.06183v5), Definition 2.2 and Remark 2.3.
+
+[Basic]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/ScatteringDiagram/DirectedWall/Basic.lean
+[Hyperplane]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/ScatteringDiagram/DirectedWall/Hyperplane.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section
@@ -147,7 +153,8 @@ theorem incoming_of_degreeDirection_eq_zero (hz : ρ W.ray.generator = 0) : W.In
   rw [Incoming, hz, map_zero]
   exact (recessionCone ℝ W.support).zero_mem
 
-/-- Every wall with tangent lattice `ℤ` is incoming: its nonzero normal has trivial kernel. -/
+/-- Every wall with tangent lattice $`\mathbb{Z}` is incoming: its nonzero normal has trivial
+kernel. -/
 theorem incoming_of_int {ρ : Γ →+ ℤ} {i : ℤ →+ V} {h : Toric.IsIntegralLattice i}
     {H : DirectedWallSpaces ρ ℒ} (W : DirectedWall (d := d) h H) : W.Incoming := by
   apply W.incoming_of_degreeDirection_eq_zero

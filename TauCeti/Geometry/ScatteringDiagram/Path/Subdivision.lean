@@ -6,6 +6,9 @@ Authors: Codex
 module
 
 public import TauCeti.Geometry.ScatteringDiagram.Path.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Subdividing admissible segments
@@ -14,23 +17,26 @@ Restricting an admissible segment to the interval between any two parameters
 with allowed endpoints gives an admissible segment, whose crossings are those of the
 original segment at the rescaled parameters. In particular, inserting an allowed
 vertex inside an admissible segment gives two admissible segments.
-`Quiver.Path.IsSubdivision` records finite repetitions and concatenations
+{forward}`Quiver.Path.IsSubdivision` records finite repetitions and concatenations
 of these insertions. Their crossing parameters rescale to the original parameter interval.
 These formulas retain the wall indices, including simultaneous crossings in an
 arbitrary wall family, and allow ordered crossing lists to be compared after subdivision.
 
 A function that is locally constant off the walls takes the value at the start of a segment
 at every point before the first crossing, and the value at the end at every point after the
-last crossing. On a segment whose crossings all occur at one time `t`, the crossings are the
-walls through the point at time `t`.
+last crossing. On a segment whose crossings all occur at one time $`t`, the crossings are the
+walls through the point at time $`t`.
 
-The affine parameter calculations use Mathlib's `AffineMap.lineMap_lineMap_right`
-and `AffineMap.lineMap_lineMap_left`.
+The affine parameter calculations use Mathlib's {name}`AffineMap.lineMap_lineMap_right`
+and {name}`AffineMap.lineMap_lineMap_left`.
 
-Adapted from `Mei/Geometry/Convex/Polyhedron/SegmentSubdivision.lean` in
+Adapted from [Mei/Geometry/Convex/Polyhedron/SegmentSubdivision.lean][SegmentSubdivision] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`a79c57178cc83666fc244ca6e6eeaa722e9b8bc7` (Apache 2.0).
+[a79c57178cc83666fc244ca6e6eeaa722e9b8bc7][Mei-a79c571] (Apache 2.0).
 Original copyright (c) 2026 Mei contributors; original author: Codex.
+
+[SegmentSubdivision]: https://github.com/yuma-mizuno-lean/Mei/blob/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7/Mei/Geometry/Convex/Polyhedron/SegmentSubdivision.lean
+[Mei-a79c571]: https://github.com/yuma-mizuno-lean/Mei/tree/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7
 -/
 
 public section
@@ -42,7 +48,7 @@ namespace TauCeti.WallComplement
 variable {V ι : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   {W : ι → Set V} {x y z : WallComplement W} {t : ℝ}
 
-/-- Restricting an admissible segment to the interval between two parameters in `[0, 1]`
+/-- Restricting an admissible segment to the interval between two parameters in $`[0, 1]`
 preserves admissibility, provided the new endpoints lie off all walls. The two parameters
 may occur in either order. -/
 theorem AdmissibleSegment.subsegment (e : AdmissibleSegment x y) {a b : WallComplement W}
@@ -71,8 +77,8 @@ theorem AdmissibleSegment.subsegment (e : AdmissibleSegment x y) {a b : WallComp
   · rw [hba]
     exact fun hmem' => hd ((Submodule.smul_mem_iff _ hus).mp hmem')
 
-/-- The parameter `r` on a subsegment between parameters `s` and `u` corresponds to the
-original parameter `s + r * (u - s)`. -/
+/-- The parameter {lean}`r` on a subsegment between parameters {lean}`s` and {lean}`u` corresponds
+to the original parameter $`s + r \cdot (u - s)`. -/
 theorem mem_crossings_subsegment {a b : WallComplement W} {s u : ℝ}
     (hs : s ∈ Icc (0 : ℝ) 1) (hu : u ∈ Icc (0 : ℝ) 1)
     (ha : a.val = AffineMap.lineMap x.val y.val s)
@@ -108,7 +114,8 @@ theorem AdmissibleSegment.subdivide_right (e : AdmissibleSegment x y)
     rw [AffineMap.lineMap_apply_one_sub, hz]
   exact (e.symm.subdivide_left ⟨by linarith [ht.2], by linarith [ht.1]⟩ hz').symm
 
-/-- The first subsegment's parameter `s` corresponds to the original parameter `s * t`. -/
+/-- The first subsegment's parameter {lean}`s` corresponds to the original parameter $`s \cdot t`.
+-/
 theorem mem_crossings_subdivide_left (hz : z.val = AffineMap.lineMap x.val y.val t)
     (ht : t ∈ Ioc (0 : ℝ) 1) (i : ι) (s : ℝ) :
     (i, s) ∈ crossings x z ↔ (i, s * t) ∈ crossings x y ∧ s ≤ 1 := by
@@ -120,7 +127,7 @@ theorem mem_crossings_subdivide_left (hz : z.val = AffineMap.lineMap x.val y.val
   · rintro ⟨⟨⟨hs₀, -⟩, hi⟩, hs₁⟩
     exact ⟨⟨by nlinarith [ht.1], hs₁⟩, hi⟩
 
-/-- The last subsegment's parameter `s` corresponds to `1 - (1 - s) * (1 - t)`. -/
+/-- The last subsegment's parameter {lean}`s` corresponds to $`1 - (1 - s) \cdot (1 - t)`. -/
 theorem mem_crossings_subdivide_right (hz : z.val = AffineMap.lineMap x.val y.val t)
     (ht : t ∈ Ico (0 : ℝ) 1) (i : ι) (s : ℝ) :
     (i, s) ∈ crossings z y ↔
@@ -193,8 +200,8 @@ theorem apply_eq_of_crossings_lt (hr : r ∈ Icc (0 : ℝ) 1)
   linarith
 
 omit hF in
-/-- On a segment whose crossings all occur at one time `t`, the crossings are exactly the walls
-through the point at time `t`. -/
+/-- On a segment whose crossings all occur at one time {lean}`t`, the crossings are exactly the
+walls through the point at time {lean}`t`. -/
 theorem mem_crossings_iff_of_subsingleton (he : (Prod.snd '' crossings x y).Subsingleton)
     {i₀ : ι} {t : ℝ} (ht : (i₀, t) ∈ crossings x y) (i : ι) (s : ℝ) :
     (i, s) ∈ crossings x y ↔ AffineMap.lineMap x.val y.val t ∈ W i ∧ s = t := by
@@ -206,9 +213,9 @@ theorem mem_crossings_iff_of_subsingleton (he : (Prod.snd '' crossings x y).Subs
     exact (mem_crossings _ _ _ _).mpr ⟨((mem_crossings _ _ _ _).mp ht).1, hi⟩
 
 include hF in
-/-- On a segment whose crossings all occur at one time `t`, a function locally constant off the
-walls takes its endpoint values at the points of times `t - s` and `t + s` for `0 < s` with
-`t ± s ∈ [0, 1]`. -/
+/-- On a segment whose crossings all occur at one time {lean}`t`, a function locally constant off
+the walls takes its endpoint values at the points of times $`t - s` and $`t + s` for $`0 < s` with
+$`t \pm s \in [0, 1]`. -/
 theorem apply_eq_lineMap_of_subsingleton (he : (Prod.snd '' crossings x y).Subsingleton)
     {i₀ : ι} {t : ℝ} (ht : (i₀, t) ∈ crossings x y) {s : ℝ} (hs : 0 < s) (hst : s ≤ t)
     (hst' : s ≤ 1 - t) :
@@ -256,7 +263,7 @@ inductive IsSubdivision : {x y : WallComplement W} →
       (hpq : IsSubdivision p q) (hqr : IsSubdivision q r) : IsSubdivision p r
 
 /-- Subdivision retains exactly the wall indices encountered by a path.
-See `TauCeti.WallComplement.crossings_subdivide` for the crossing-parameter formulas
+See {name}`TauCeti.WallComplement.crossings_subdivide` for the crossing-parameter formulas
 for a single split. -/
 theorem IsSubdivision.image_crossingEvents {x y : WallComplement W}
     {p q : AdmissiblePLPath x y} (h : IsSubdivision p q) :

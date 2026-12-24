@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Geometry.ScatteringDiagram.WallSpace.Basic
 
+set_option doc.verso true
+
 /-!
 # Images of directed wall spaces
 
@@ -15,15 +17,19 @@ pushes directed wall spaces forward by submodule image. In particular this
 constructs the wall spaces on a degree truncation. No injectivity, surjectivity or
 homogeneous decomposition is required. Images respect identity and composition.
 
-The construction uses Mathlib's `Submodule.map` and `LieHom.map_lie`.
+The construction uses Mathlib's {name}`Submodule.map` and {name}`LieHom.map_lie`.
 
 ## Attribution
 
-Adapted from `Mei/Geometry/ScatteringDiagram/WallSpace/Map.lean`
-in Mei at commit
-`7f1e4c7714fb020473694755ad8748c8f15d0e7f`. Original copyright and author credit are retained.
+Adapted from [Mei/Geometry/ScatteringDiagram/WallSpace/Map.lean][Map] in Mei at commit
+[7f1e4c7714fb020473694755ad8748c8f15d0e7f][Mei-7f1e4c7]. Original copyright and author credit are
+retained.
 
-Source: https://github.com/yuma-mizuno-lean/Mei/blob/7f1e4c7714fb020473694755ad8748c8f15d0e7f/Mei/Geometry/ScatteringDiagram/WallSpace/Map.lean
+Source:
+https://github.com/yuma-mizuno-lean/Mei/blob/7f1e4c7714fb020473694755ad8748c8f15d0e7f/Mei/Geometry/ScatteringDiagram/WallSpace/Map.lean
+
+[Map]: https://github.com/yuma-mizuno-lean/Mei/blob/7f1e4c7714fb020473694755ad8748c8f15d0e7f/Mei/Geometry/ScatteringDiagram/WallSpace/Map.lean
+[Mei-7f1e4c7]: https://github.com/yuma-mizuno-lean/Mei/tree/7f1e4c7714fb020473694755ad8748c8f15d0e7f
 -/
 
 public section

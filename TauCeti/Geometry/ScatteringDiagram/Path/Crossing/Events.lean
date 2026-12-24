@@ -8,6 +8,9 @@ module
 public import TauCeti.Geometry.ScatteringDiagram.Path.Basic
 public import Mathlib.Data.Finset.Sort
 import TauCeti.Combinatorics.Quiver.Vertices
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simultaneous signed wall crossings
@@ -18,25 +21,31 @@ sets of signed wall indices. Coincident indexed walls remain distinct members of
 one event; no ordering of the wall indices is chosen. Every wall in an event has
 the same affine span, and a wall occurs at at most one time on a segment.
 
-Signs are the exponents for left wall actions: positive normal velocity gives
-`-1`, and negative normal velocity gives `1`, so at a nonzero normal velocity the exponent is
-the negative sign (`WallComplement.crossingExponent_eq_neg_sign`). Reversal reverses the event list
-and negates every sign. Polygonal paths concatenate the lists, retaining separate
-visits, so these events can be used to form products of commuting coplanar labels.
+Signs are the exponents for left wall actions: positive normal velocity gives $`-1`, and negative
+normal velocity gives $`1`, so at a nonzero normal velocity the exponent is the negative sign
+({forward (full := TauCeti.WallComplement.crossingExponent_eq_neg_sign)}`WallComplement.crossingExponent_eq_neg_sign`).
+Reversal reverses the event list and negates every sign. Polygonal paths concatenate the lists,
+retaining separate visits, so these events can be used to form products of commuting coplanar
+labels.
 
-The construction uses the existing geometric `WallComplement.crossings` and
-Mathlib's `Finset.sort`; its order is on crossing times alone.
+The construction uses the existing geometric
+{name (full := TauCeti.WallComplement.crossings)}`WallComplement.crossings` and Mathlib's
+{name}`Finset.sort`; its order is on crossing times alone.
 
 ## Attribution
 
-Adapted from `Mei/Geometry/Convex/Polyhedron/CrossingEvents.lean` in
+Adapted from [Mei/Geometry/Convex/Polyhedron/CrossingEvents.lean][CrossingEvents] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), at
-`9cf969cdee9748087aae45dbf4888a130890655c` (Apache 2.0), with
-`WallComplement.segmentCrossingEvents_eq_of_sub_eq_of_eq` and
-`Quiver.Path.signedCrossingEvents_eq_nil_of_isEmpty` adapted from
-`Mei/Geometry/Convex/Polyhedron/CommonPath.lean` at commit
-`89e818a8131530bb5a695081c1a5b01653ff6fea` (original authors: Codex, Claude).
+[9cf969cdee9748087aae45dbf4888a130890655c][Mei-9cf969c] (Apache 2.0), with
+{forward (full := TauCeti.WallComplement.segmentCrossingEvents_eq_of_sub_eq_of_eq)}`WallComplement.segmentCrossingEvents_eq_of_sub_eq_of_eq`
+and {forward}`Quiver.Path.signedCrossingEvents_eq_nil_of_isEmpty` adapted from
+[Mei/Geometry/Convex/Polyhedron/CommonPath.lean](https://github.com/yuma-mizuno-lean/Mei/blob/89e818a8131530bb5a695081c1a5b01653ff6fea/Mei/Geometry/Convex/Polyhedron/CommonPath.lean)
+at commit [89e818a8131530bb5a695081c1a5b01653ff6fea][Mei-89e818a] (original authors: Codex, Claude).
 Original author credit is retained.
+
+[CrossingEvents]: https://github.com/yuma-mizuno-lean/Mei/blob/9cf969cdee9748087aae45dbf4888a130890655c/Mei/Geometry/Convex/Polyhedron/CrossingEvents.lean
+[Mei-9cf969c]: https://github.com/yuma-mizuno-lean/Mei/tree/9cf969cdee9748087aae45dbf4888a130890655c
+[Mei-89e818a]: https://github.com/yuma-mizuno-lean/Mei/tree/89e818a8131530bb5a695081c1a5b01653ff6fea
 -/
 
 public section
@@ -115,7 +124,7 @@ theorem affineSpan_eq_of_mem_crossingWalls (e : x ⟶ y) {t : ℝ} {i j : ι}
   obtain ⟨_, hj⟩ := (mem_crossings x y j t).mp ((mem_crossingWalls x y t j).mp hj)
   exact affineSpan_eq_of_notMem_singularSupport (e.down.regular t ht) hi hj
 
-/-- Reversal reverses the distinct crossing times and reflects each parameter in `1/2`. -/
+/-- Reversal reverses the distinct crossing times and reflects each parameter in $`1/2`. -/
 theorem orderedCrossingTimes_reverse (e : x ⟶ y) :
     orderedCrossingTimes (Quiver.reverse e) =
       (orderedCrossingTimes e).reverse.map (fun t => 1 - t) := by

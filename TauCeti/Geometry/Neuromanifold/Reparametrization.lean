@@ -7,24 +7,29 @@ module
 
 public import Mathlib.Data.Set.Restrict
 public import TauCeti.Geometry.Neuromanifold.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reparametrization and restriction of models
 
-Precomposing a realization map with a parameter map can only reduce its realized image.
-It preserves the image precisely when the parameter map meets every realized fibre;
-surjectivity of the parameter map is sufficient but not necessary. Restriction to a set of
-parameters is the subtype instance of this construction, including the empty set.
-`realizedFunctions_domRestrict` reduces empty and singleton restrictions to the ordinary
-image simp lemmas, so no nonemptiness assumption or separate degenerate-case API is needed.
+Precomposing a realization map with a parameter map can only reduce its realized image. It preserves
+the image precisely when the parameter map meets every realized fibre; surjectivity of the parameter
+map is sufficient but not necessary. Restriction to a set of parameters is the subtype instance of
+this construction, including the empty set.
+{forward (full := TauCeti.Neuromanifold.realizedFunctions_domRestrict)}`realizedFunctions_domRestrict`
+reduces empty and singleton restrictions to the ordinary image simp lemmas, so no nonemptiness
+assumption or separate degenerate-case API is needed.
 
-These laws let a model with a constrained parameter space use the same realized-function and
-fibre API as the unrestricted model. Parameter equivalence pulls back along any parameter map
-(`parameterSetoid_comp_iff`), and an equivalence of parameter spaces restricts to an equivalence
-of realization fibres (`fiberEquiv`).
+These laws let a model with a constrained parameter space use the same realized-function and fibre
+API as the unrestricted model. Parameter equivalence pulls back along any parameter map
+({forward (full := TauCeti.Neuromanifold.parameterSetoid_comp_iff)}`parameterSetoid_comp_iff`), and
+an equivalence of parameter spaces restricts to an equivalence of realization fibres
+({forward (full := TauCeti.Neuromanifold.fiberEquiv)}`fiberEquiv`).
 
 The realization-map and fibre conventions follow Marchetti–Shahverdi–Mereta–Trager–Kohn,
-*Algebra Unveils Deep Learning — An Invitation to Neuroalgebraic Geometry*,
+_Algebra Unveils Deep Learning — An Invitation to Neuroalgebraic Geometry_,
 [arXiv:2501.18915v2](https://arxiv.org/abs/2501.18915v2), Definition 3.1 and §4.3.
 The reparametrization laws are elementary consequences, not additional results attributed
 to that paper. They use Mathlib's range, image, preimage, and domain-restriction APIs.
@@ -95,7 +100,7 @@ theorem realizedFunctions_comp_eq_iff (f : W → X → Y) (r : W' → W) :
     exact (mem_realizedFunctions (f ∘ r) (f w)).mpr
       ⟨v, (mem_fiber f (f w) (r v)).mp hv⟩
 
-/-- Restricting parameters to `s` realizes exactly the image of `s`. -/
+/-- Restricting parameters to {lean}`s` realizes exactly the image of {lean}`s`. -/
 @[simp] theorem realizedFunctions_domRestrict (f : W → X → Y) (s : Set W) :
     realizedFunctions (s.domRestrict f) = f '' s := by
   simpa only [realizedFunctions_def] using Set.range_domRestrict f s

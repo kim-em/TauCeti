@@ -15,18 +15,20 @@ import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Rescale
 import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Restriction
 import TauCeti.Geometry.Manifold.Riemannian.WarpedProd.Volume
 
+set_option doc.verso true
+
 /-!
 # Riemannian volume of a standard cap
 
 In polar coordinates the cap volume is the radial Lebesgue measure times round
-sphere volume, with density `f(r)^n`. The polar parametrization carries this
+sphere volume, with density $`f(r)^n`. The polar parametrization carries this
 measure to the volume of the smooth cap off its tip. A radial shell is measured
 by integrating this density over its radii, and a cylindrical slab has volume
 proportional to its axial length.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Chapter 15.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Chapter 15.
 * [LeanEval Poincaré submissions](https://github.com/frenzymath/lean-eval-submissions).
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture).
 -/
@@ -48,7 +50,7 @@ local notation "J" => ModelWithCorners.prod 𝓘(ℝ) (𝓡 n)
 local notation "φ" => parametrization ((↑) : sphere (0 : V) 1 → V)
 local notation "sphereVolume" => riemannianVolume (𝓡 n) (sphere (0 : V) 1) univ
 
-/-- In polar coordinates, cap volume has density `f(r)^n` relative to the radial and sphere
+/-- In polar coordinates, cap volume has density $`f(r)^n` relative to the radial and sphere
 product measures. -/
 theorem riemannianVolume_puncturedMetric :
     letI : RiemannianBundle (fun p : P ↦ TangentSpace J p) :=
@@ -122,7 +124,7 @@ private theorem riemannianVolume_puncturedMetric_apply_prod_univ
   simp only [lintegral_const]
   exact lintegral_mul_const _ hp
 
-/-- The volume of a measurable shell of positive radii is the radial integral of `f(r)^n`
+/-- The volume of a measurable shell of positive radii is the radial integral of $`f(r)^n`
 times the volume of the unit sphere. -/
 theorem riemannianVolume_setOf_norm_mem {s : Set ℝ} (hs : MeasurableSet s) (hpos : s ⊆ Ioi 0) :
     letI : RiemannianBundle (fun x : V ↦ TangentSpace 𝓘(ℝ, V) x) :=
@@ -162,7 +164,7 @@ theorem riemannianVolume_setOf_norm_mem {s : Set ℝ} (hs : MeasurableSet s) (hp
     (hs.preimage measurable_subtypeVal), hrad]
 
 /-- In the cylindrical part of the cap, the volume of a slab of positive radii is its axial
-length times the volume of the round cross-section of radius `√2`. -/
+length times the volume of the round cross-section of radius $`\sqrt{2}`. -/
 theorem riemannianVolume_setOf_norm_mem_Ioc {a b : ℝ} (ha : 0 ≤ a)
     (hplateau : ∀ r ∈ Ioc a b, f r = Real.sqrt 2) :
     letI : RiemannianBundle (fun x : V ↦ TangentSpace 𝓘(ℝ, V) x) :=
@@ -177,8 +179,8 @@ theorem riemannianVolume_setOf_norm_mem_Ioc {a b : ℝ} (ha : 0 ≤ a)
     (fun r hr ↦ by rw [hplateau r hr]), lintegral_const, Measure.restrict_apply_univ,
     Real.volume_Ioc]
 
-/-- Dilating the cylindrical slab metric by length scale `c` multiplies its volume by
-`c^(n+1)`. In dimension three this gives the cubic scale in surgery volume accounting. -/
+/-- Dilating the cylindrical slab metric by length scale {lean}`c` multiplies its volume by
+$`c^{n+1}`. In dimension three this gives the cubic scale in surgery volume accounting. -/
 theorem riemannianVolume_rescale_const_sq_setOf_norm_mem_Ioc {a b c : ℝ} (hc : 0 < c) (ha : 0 ≤ a)
     (hplateau : ∀ r ∈ Ioc a b, f r = Real.sqrt 2) :
     riemannianVolume 𝓘(ℝ, V)

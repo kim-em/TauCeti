@@ -13,6 +13,8 @@ public import TauCeti.RingTheory.Polynomial.Resultant.Discriminant
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import TauCeti.RingTheory.Polynomial.Resultant.Basic
 
+set_option doc.verso true
+
 /-!
 # Nonsingular McCallum lifting
 
@@ -33,7 +35,7 @@ vanish on the base require additional analytic preparation.
 
 ## References
 
-S. McCallum, *An improved projection operation for cylindrical algebraic decomposition*,
+S. McCallum, _An improved projection operation for cylindrical algebraic decomposition_,
 Springer (1998), 242–268, Sections 2–3.
 -/
 

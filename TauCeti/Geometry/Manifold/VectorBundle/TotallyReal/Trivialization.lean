@@ -26,7 +26,8 @@ complex-linear fibres) and $`L` a family of real subspaces of its fibres with a 
 frame $`\sigma` on an open set $`U`. Where the fibres of $`L` are maximal totally real, so that
 $`V x = L x \oplus i L x`, the frame $`\sigma` is a complex basis of $`V x`
 ({name}`TauCeti.IsSubbundleFrameOn.complexBasis`). Together with its multiples $`i \sigma`, it is a
-real $`C^n` local frame of $`V`, the doubled frame `TauCeti.complexDoubledFrame σ`. Given a complex
+real $`C^n` local frame of $`V`, the doubled frame
+{forward_lean}`TauCeti.complexDoubledFrame σ`. Given a complex
 basis $`b` of the model fibre $`F`, the trivialization of this real frame sending $`\sigma i x` to
 $`b i` and $`i \sigma i x` to $`i b i` is complex-linear on fibres, lies in the maximal atlas of
 $`C^n` trivializations of $`V`, and sends $`L x` onto the real span of $`b`. With

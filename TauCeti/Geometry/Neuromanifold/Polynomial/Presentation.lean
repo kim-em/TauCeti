@@ -8,20 +8,23 @@ module
 public import TauCeti.Geometry.Neuromanifold.Basic
 public import TauCeti.Geometry.Neuromanifold.Polynomial.Basic
 
+set_option doc.verso true
+
 /-!
 # Faithful coefficient presentations of polynomial models
 
-A presentation of a realization map `f : W → X → Y` is a coefficient map `c : W → V` together
-with an evaluation `E : V → X → Y` satisfying `E (c w) = f w`; the comparisons for a faithful
-(injective) presentation are in `TauCeti.Geometry.Neuromanifold.Basic`. This file specialises
-them to jointly polynomial models.
+A presentation of a realization map $`f : W \to X \to Y` is a coefficient map $`c : W \to V`
+together with an evaluation $`E : V \to X \to Y` satisfying $`E(c(w)) = f(w)`; the comparisons for a
+faithful (injective) presentation are in {module}`TauCeti.Geometry.Neuromanifold.Basic`. This file
+specialises them to jointly polynomial models.
 
-For a jointly polynomial tuple `P`, the coefficient map `polynomialCoefficientMap P` and the
-evaluation `MvPolynomial.tupleEvaluation` of bounded-degree polynomial tuples form a presentation
-of `polynomialRealization P`, so the realized functions are the evaluations of the coefficient
-image. Over an infinite integral domain this evaluation is injective, so two parameters realize
-the same function exactly when they have the same input coefficients, and realization fibres are
-coefficient fibres.
+For a jointly polynomial tuple $`P`, the coefficient map
+$`\operatorname{polynomialCoefficientMap}(P)` and the evaluation
+{name}`MvPolynomial.tupleEvaluation` of bounded-degree polynomial tuples form a presentation of
+$`\operatorname{polynomialRealization}(P)`, so the realized functions are the evaluations of the
+coefficient image. Over an infinite integral domain this evaluation is injective, so two parameters
+realize the same function exactly when they have the same input coefficients, and realization fibres
+are coefficient fibres.
 
 Over a finite field evaluation can fail to be faithful, since distinct polynomials of large
 degree can define the same function. A presentation by sampled outputs is not automatically
@@ -29,7 +32,7 @@ faithful.
 
 The jointly polynomial setting and its finite ambient coefficient space follow
 Marchetti–Shahverdi–Mereta–Trager–Kohn,
-*Algebra Unveils Deep Learning — An Invitation to Neuroalgebraic Geometry*,
+_Algebra Unveils Deep Learning — An Invitation to Neuroalgebraic Geometry_,
 [arXiv:2501.18915v2](https://arxiv.org/abs/2501.18915v2), §3.1.
 -/
 
@@ -62,7 +65,7 @@ theorem polynomialCoefficientMap_eq_iff (P : J → MvPolynomial (W ⊕ X) K) {w 
     (tupleEvaluation_injective _).eq_iff]
 
 /-- Over an infinite integral domain, the realization fibre of a jointly polynomial tuple over
-the evaluation of `q` is the coefficient fibre over `q`. -/
+the evaluation of {lean}`q` is the coefficient fibre over {lean}`q`. -/
 theorem fiber_polynomialRealization_tupleEvaluation (P : J → MvPolynomial (W ⊕ X) K)
     (q : J → restrictTotalDegree X K (polynomialInputDegree P)) :
     fiber (polynomialRealization P) (tupleEvaluation J (restrictTotalDegree X K _) q) =

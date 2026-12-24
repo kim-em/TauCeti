@@ -9,6 +9,9 @@ public import TauCeti.Geometry.RealAlgebraic.Projection.Lazard.Product
 public import TauCeti.Geometry.RealAlgebraic.Stack.Lazard.SquarefreeBasis
 public import TauCeti.Geometry.RealAlgebraic.Stack.Lazard.Lifting
 public import TauCeti.Geometry.RealAlgebraic.Stack.Lazard.Product
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lazard lifting of squarefree bases and families
@@ -31,9 +34,10 @@ Lazard delineation. Irreducibility of the basis is not needed.
 
 ## Main results
 
-* `TauCeti.nonempty_lazardDelineation_subfamily_of_lazardProjection`: a common Lazard
+* {forward}`TauCeti.nonempty_lazardDelineation_subfamily_of_lazardProjection`: a common Lazard
   delineation of any subfamily of a squarefree basis.
-* `TauCeti.nonempty_lazardDelineation_of_lazardProjection`: a Lazard delineation of the family.
+* {forward}`TauCeti.nonempty_lazardDelineation_of_lazardProjection`: a Lazard delineation of the
+  family.
 
 ## References
 
@@ -88,7 +92,7 @@ theorem nonempty_lazardDelineation_subfamily_of_lazardProjection
     exact (map_ne_zero_iff _ (rename_injective _ finSuccEquivLast.symm.injective)).mpr
       (EmbeddingLike.map_ne_zero_iff.mpr hp))⟩
 
-/-- **Lazard lifting of a family.** Over a preconnected analytic submanifold on which the Lazard
+/-- *Lazard lifting of a family.* Over a preconnected analytic submanifold on which the Lazard
 projection of a family with respect to a squarefree basis is valuation-invariant, the family has
 a Lazard delineation. Its members may be nullified at points of the base. -/
 theorem nonempty_lazardDelineation_of_lazardProjection (hB : F.IsSquarefreeBasis B)

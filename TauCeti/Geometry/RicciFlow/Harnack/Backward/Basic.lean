@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.Harnack.Curvature
 public import TauCeti.Geometry.RicciFlow.Noncollapsing.Basic
 
+set_option doc.verso true
+
 /-!
 # Backward parabolic curvature bounds
 
@@ -16,7 +18,7 @@ when its upper bound is at most the inverse squared radius.
 
 ## References
 
-* B. Kleiner and J. Lott, *Notes on Perelman's papers*, Section 41 and Appendix F.
+* B. Kleiner and J. Lott, _Notes on Perelman's papers_, Section 41 and Appendix F.
 * [Lean evaluation submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [Poincaré Conjecture](https://github.com/frenzymath/PoincareConjecture)
 -/

@@ -12,34 +12,38 @@ import Mathlib.FieldTheory.IsRealClosed.Real
 import TauCeti.Geometry.RealAlgebraic.Semialgebraic.SharedRoots
 import TauCeti.Geometry.RealAlgebraic.Stack.Analytic
 import TauCeti.Geometry.RealAlgebraic.Stack.Root.Count
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Delineations with semialgebraic and Nash coefficients
 
-Let `C ⊆ ℝⁿ` be semialgebraic and let `F` be a finite family of real polynomials parametrized by
-`ℝⁿ`, of degrees bounded by `d` on `C`. If the coefficients of `F` are semialgebraic functions on
-`C`, then every delineation of `F` over `C` is a semialgebraic stack: its sections and sectors are
-semialgebraic subsets of `ℝⁿ⁺¹` (`TauCeti.Delineation.isSemialgebraicStack_of_isSemialgebraicOn`).
-This holds in particular when the coefficients are Nash germs at every point of an open
-semialgebraic neighbourhood of `C` (`TauCeti.Delineation.isSemialgebraicStack_of_isNashAt`), for
-instance for Weierstrass polynomials of Nash germs and for the polynomial expressions in their
-coefficients that make up a projection family. If moreover `C` is an analytic submanifold, the root
-functions of the delineation are Nash maps on `C` (`TauCeti.Delineation.nashOnSubmanifold_root`):
-they are analytic, and their graphs are the sections. Unlike
-`TauCeti.Delineation.isSemialgebraicStack`, the coefficients need not be polynomial functions of
-the base coordinates.
+Let $`C \subseteq \mathbb{R}^n` be semialgebraic and let $`F` be a finite family of real polynomials
+parametrized by $`\mathbb{R}^n`, of degrees bounded by $`d` on $`C`. If the coefficients of $`F` are
+semialgebraic functions on $`C`, then every delineation of $`F` over $`C` is a semialgebraic stack:
+its sections and sectors are semialgebraic subsets of $`\mathbb{R}^{n+1}`
+({forward}`TauCeti.Delineation.isSemialgebraicStack_of_isSemialgebraicOn`). This holds in particular
+when the coefficients are Nash germs at every point of an open semialgebraic neighbourhood of $`C`
+({forward}`TauCeti.Delineation.isSemialgebraicStack_of_isNashAt`), for instance for Weierstrass
+polynomials of Nash germs and for the polynomial expressions in their coefficients that make up a
+projection family. If moreover $`C` is an analytic submanifold, the root functions of the
+delineation are Nash maps on $`C` ({forward}`TauCeti.Delineation.nashOnSubmanifold_root`): they are
+analytic, and their graphs are the sections. Unlike
+{name}`TauCeti.Delineation.isSemialgebraicStack`, the coefficients need not be polynomial functions
+of the base coordinates.
 
-Each cell is cut out of the cylinder over `C` by the shared-root rank formulas
-(`Finset.isSemialgebraic_setOf_mem_biUnion_roots_map_eval`) of a universal family, with one
-variable for each coefficient and one for the height, pulled back along the map
-`y ↦ (coefficients of F at Fin.tail y, y 0)`, which is semialgebraic on the cylinder over `C`.
-Nullified members contribute no roots, and repeated or shared roots are counted once.
+Each cell is cut out of the cylinder over $`C` by the shared-root rank formulas
+({name}`Finset.isSemialgebraic_setOf_mem_biUnion_roots_map_eval`) of a universal family, with one
+variable for each coefficient and one for the height, pulled back along the map $`y \mapsto`
+(coefficients of $`F` at {name}`Fin.tail` $`y`, $`y(0)`), which is semialgebraic on the cylinder
+over $`C`. Nullified members contribute no roots, and repeated or shared roots are counted once.
 
 ## References
 
-* S. Basu, R. Pollack, and M.-F. Roy, *Algorithms in Real Algebraic Geometry*, second edition,
+* S. Basu, R. Pollack, and M.-F. Roy, _Algorithms in Real Algebraic Geometry_, second edition,
   Chapters 10 and 11 (uniform shared-root descriptions and semialgebraic stacks).
-* J. Bochnak, M. Coste, M.-F. Roy, *Real Algebraic Geometry*, Ergebnisse der Mathematik und ihrer
+* J. Bochnak, M. Coste, M.-F. Roy, _Real Algebraic Geometry_, Ergebnisse der Mathematik und ihrer
   Grenzgebiete (3) 36, Springer, 1998, Section 8.1 (Nash functions).
 -/
 
@@ -52,9 +56,10 @@ namespace TauCeti.Delineation
 variable {n : ℕ} {ι : Type*} [Finite ι] {C : Set (Fin n → ℝ)} {F : ι → (Fin n → ℝ) → ℝ[X]}
   {d : ι → ℕ}
 
-/-- A delineation over a semialgebraic base `C` of a finite polynomial family whose coefficients,
-up to a degree bound `d` valid on `C`, form a map semialgebraic on `C`, is a semialgebraic stack.
-The family need not have polynomial coefficients, constant degrees, or nonzero members. -/
+/-- A delineation over a semialgebraic base {name}`C` of a finite polynomial family whose
+coefficients, up to a degree bound {lean}`d` valid on {name}`C`, form a map semialgebraic on
+{name}`C`, is a semialgebraic stack. The family need not have polynomial coefficients, constant
+degrees, or nonzero members. -/
 theorem isSemialgebraicStack_of_isSemialgebraicOn (hC : IsSemialgebraic C)
     (hdeg : ∀ i, ∀ x ∈ C, (F i x).natDegree ≤ d i)
     (hF : IsSemialgebraicOn (fun x (p : Σ i, Fin (d i + 1)) ↦ (F p.1 x).coeff p.2) C)
@@ -107,9 +112,9 @@ theorem isSemialgebraicStack_of_isSemialgebraicOn (hC : IsSemialgebraic C)
       (G.isSemialgebraic_setOf_card_biUnion_roots_map_eval_lt T j)) fun y hy ↦ ?_
     rw [mem_inter_iff, mem_compl_iff, mem_ofPred_eq, mem_ofPred_eq, hroots y hy, hT]
 
-/-- A delineation over a semialgebraic base `C` of a finite polynomial family whose coefficients
-are Nash germs at every point of an open semialgebraic set `U ⊇ C`, with degrees bounded on `C`,
-is a semialgebraic stack. -/
+/-- A delineation over a semialgebraic base {name}`C` of a finite polynomial family whose
+coefficients are Nash germs at every point of an open semialgebraic set $`U \supseteq C`, with
+degrees bounded on {name}`C`, is a semialgebraic stack. -/
 theorem isSemialgebraicStack_of_isNashAt {U : Set (Fin n → ℝ)} (hC : IsSemialgebraic C)
     (hU : IsOpen U) (hU' : IsSemialgebraic U) (hCU : C ⊆ U)
     (hdeg : ∀ i, ∀ x ∈ C, (F i x).natDegree ≤ d i)
@@ -120,10 +125,10 @@ theorem isSemialgebraicStack_of_isNashAt {U : Set (Fin n → ℝ)} (hC : IsSemia
       (((hU.nashOnSubmanifold_iff (f := fun x (p : Σ i, Fin (d i + 1)) ↦ (F p.1 x).coeff p.2)).2
         ⟨hU', fun x hx p ↦ hF x hx p.1 p.2⟩).isSemialgebraicOn.mono hC hCU) D
 
-/-- The root functions of a delineation over a semialgebraic `e`-dimensional analytic submanifold
-`C`, of a finite family whose coefficients are Nash germs at every point of an open semialgebraic
-set `U ⊇ C` and whose degrees are bounded on `C`, are Nash maps on `C`. Any ambient extension `r`
-of a root function gives the same conclusion. -/
+/-- The root functions of a delineation over a semialgebraic {lean}`e`-dimensional analytic
+submanifold {name}`C`, of a finite family whose coefficients are Nash germs at every point of an
+open semialgebraic set $`U \supseteq C` and whose degrees are bounded on {name}`C`, are Nash maps on
+{name}`C`. Any ambient extension {lean}`r` of a root function gives the same conclusion. -/
 theorem nashOnSubmanifold_root {e : ℕ} {U : Set (Fin n → ℝ)} (hCe : IsAnalyticSubmanifold e C)
     (hC : IsSemialgebraic C) (hU : IsOpen U) (hU' : IsSemialgebraic U) (hCU : C ⊆ U)
     (hdeg : ∀ i, ∀ x ∈ C, (F i x).natDegree ≤ d i)

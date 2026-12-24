@@ -14,59 +14,62 @@ import Mathlib.Topology.PartitionOfUnity
 import TauCeti.MeasureTheory.Integral.CompactlySupported
 import TauCeti.MeasureTheory.Measure.Prokhorov
 import TauCeti.MeasureTheory.Measure.Vague
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Varifold convergence
 
-A varifold is a Radon measure on a Grassmann bundle, and a sequence of varifolds `V n` converges
-to a varifold `V` when `∫ f dV n → ∫ f dV` for every compactly supported continuous function `f`
-(L. Simon, §38–39; W. K. Allard, §3.1). This is vague convergence of measures, and it makes sense
-for measures on any topological space, which is how `TauCeti.VarifoldTendsto` is stated. The
-convention for rectifiable varifolds in which a sequence converges when its weights do is not
-used: the weight does not determine a varifold.
+A varifold is a Radon measure on a Grassmann bundle, and a sequence of varifolds $`V_n` converges to
+a varifold $`V` when $`\int f \, dV_n \to \int f \, dV` for every compactly supported continuous
+function $`f` (L. Simon, §38–39; W. K. Allard, §3.1). This is vague convergence of measures, and it
+makes sense for measures on any topological space, which is how {forward}`TauCeti.VarifoldTendsto`
+is stated. The convention for rectifiable varifolds in which a sequence converges when its weights
+do is not used: the weight does not determine a varifold.
 
 On a locally compact Hausdorff space the measures in question are the locally finite ones, and
 this file proves the basic properties of the convergence for them:
 
-* limits are unique among regular measures (`TauCeti.VarifoldTendsto.unique`);
-* a convergent sequence has locally bounded masses: `⨆ n, μ n K < ∞` for every compact `K`
-  (`TauCeti.VarifoldTendsto.iSup_measure_ne_top`);
-* the masses of compact sets are upper semicontinuous and those of open sets lower
-  semicontinuous along the sequence (`TauCeti.VarifoldTendsto.limsup_measure_le`,
-  `TauCeti.VarifoldTendsto.le_liminf_measure`); for relatively compact sets whose boundary is
-  null for the limit, the masses converge
-  (`TauCeti.VarifoldTendsto.tendsto_measure_of_null_frontier`);
+* limits are unique among regular measures ({forward}`TauCeti.VarifoldTendsto.unique`);
+* a convergent sequence has locally bounded masses: $`\sup_n \mu_n(K) < \infty` for every compact
+  $`K` ({forward}`TauCeti.VarifoldTendsto.iSup_measure_ne_top`);
+* the masses of compact sets are upper semicontinuous and those of open sets lower semicontinuous
+  along the sequence ({forward}`TauCeti.VarifoldTendsto.limsup_measure_le`,
+  {forward}`TauCeti.VarifoldTendsto.le_liminf_measure`); for relatively compact sets whose boundary
+  is null for the limit, the masses converge
+  ({forward}`TauCeti.VarifoldTendsto.tendsto_measure_of_null_frontier`);
 * convergence is preserved by push-forward along continuous maps under which preimages of
-  compact sets are compact (`TauCeti.VarifoldTendsto.map`); this is how the weights
-  `‖V n‖ = π_* V n` of convergent varifolds converge to the weight of the limit;
-* convergence commutes with restriction to open subspaces, read as pullback along an open
-  embedding (`TauCeti.VarifoldTendsto.comap`), and it is local: a sequence of measures finite on
-  compact sets converges to a measure `ν` finite on compact sets as soon as its restrictions to
-  the sets of an open cover converge to the restrictions of `ν`
-  (`TauCeti.varifoldTendsto_iff_forall_comap`);
-* **compactness**: on a locally compact, second countable Hausdorff space carrying its Borel
+  compact sets are compact ({forward}`TauCeti.VarifoldTendsto.map`); this is how the weights
+  $`\|V_n\| = \pi_* V_n` of convergent varifolds converge to the weight of the limit;
+* convergence commutes with restriction to open subspaces, read as pullback along an open embedding
+  ({forward}`TauCeti.VarifoldTendsto.comap`), and it is local: a sequence of measures finite on
+  compact sets converges to a measure $`\nu` finite on compact sets as soon as its restrictions to
+  the sets of an open cover converge to the restrictions of $`\nu`
+  ({forward}`TauCeti.varifoldTendsto_iff_forall_comap`);
+* *compactness*: on a locally compact, second countable Hausdorff space carrying its Borel
   σ-algebra, every sequence that frequently lies in a set of measures with uniformly bounded masses
   on each compact set, for instance a sequence whose masses are bounded on each compact set
-  uniformly in `n`, has a subsequence in that set converging to a measure that is finite on compact
-  sets (`TauCeti.exists_subseq_varifoldTendsto`; L. Simon, Theorem 4.4).
+  uniformly in $`n`, has a subsequence in that set converging to a measure that is finite on compact
+  sets ({forward}`TauCeti.exists_subseq_varifoldTendsto`; L. Simon, Theorem 4.4).
 
 Locality is proved by cutting a test function into finitely many pieces with a partition of
 unity, each piece supported in one set of the cover and therefore the extension by zero of a test
-function on that set (`CompactlySupportedContinuousMap.extendZero`).
+function on that set ({name}`CompactlySupportedContinuousMap.extendZero`).
 
 The compactness theorem is vague compactness of measures with locally bounded masses
-(`TauCeti.exists_subseq_tendsto_integral_of_iSup_measure_ne_top`), which applies because a
+({name}`TauCeti.exists_subseq_tendsto_integral_of_iSup_measure_ne_top`), which applies because a
 locally compact, second countable Hausdorff space is σ-compact and metrizable.
 
 The Dirac masses at a convergent sequence of points converge to the Dirac mass at the limit
-(`TauCeti.varifoldTendsto_dirac`), while Dirac masses at points leaving every compact set converge
-to `0` (`TauCeti.varifoldTendsto_dirac_zero`). The latter loses all of its mass in the limit, so
-the total mass is only lower semicontinuous.
+({forward}`TauCeti.varifoldTendsto_dirac`), while Dirac masses at points leaving every compact set
+converge to $`0` ({forward}`TauCeti.varifoldTendsto_dirac_zero`). The latter loses all of its mass
+in the limit, so the total mass is only lower semicontinuous.
 
 ## References
 
-* W. K. Allard, *On the first variation of a varifold*, Ann. of Math. 95 (1972), §3.
-* L. Simon, *Lectures on Geometric Measure Theory*, Theorem 4.4 and §38–39.
+* W. K. Allard, _On the first variation of a varifold_, Ann. of Math. 95 (1972), §3.
+* L. Simon, _Lectures on Geometric Measure Theory_, Theorem 4.4 and §38–39.
 -/
 
 public section
@@ -80,15 +83,15 @@ namespace TauCeti
 
 variable {Y : Type*} [TopologicalSpace Y] [MeasurableSpace Y]
 
-/-- **Varifold convergence**: `μ n` converges to `ν` when `∫ f dμ n → ∫ f dν` for every
-compactly supported continuous real function `f`. This is vague convergence of measures; for
-varifolds, the measures live on a Grassmann bundle. -/
+/-- *Varifold convergence*: $`\mu n` converges to {lean}`ν` when
+$`\int f \, d\mu_n \to \int f \, d\nu` for every compactly supported continuous real function $`f`.
+This is vague convergence of measures; for varifolds, the measures live on a Grassmann bundle. -/
 def VarifoldTendsto (μ : ℕ → Measure Y) (ν : Measure Y) : Prop :=
   ∀ f : C_c(Y, ℝ), Tendsto (fun n ↦ ∫ y, f y ∂μ n) atTop (𝓝 (∫ y, f y ∂ν))
 
 variable {μ : ℕ → Measure Y} {ν ν' : Measure Y}
 
-/-- Unfolding lemma for `TauCeti.VarifoldTendsto`. -/
+/-- Unfolding lemma for {name}`TauCeti.VarifoldTendsto`. -/
 theorem varifoldTendsto_iff : VarifoldTendsto μ ν ↔
     ∀ f : C_c(Y, ℝ), Tendsto (fun n ↦ ∫ y, f y ∂μ n) atTop (𝓝 (∫ y, f y ∂ν)) :=
   Iff.rfl
@@ -110,7 +113,7 @@ theorem comp (h : VarifoldTendsto μ ν) {φ : ℕ → ℕ} (hφ : Tendsto φ at
     VarifoldTendsto (μ ∘ φ) ν :=
   fun f ↦ (h f).comp hφ
 
-/-- **Uniqueness of limits** among regular measures. On a locally compact, second countable
+/-- *Uniqueness of limits* among regular measures. On a locally compact, second countable
 Hausdorff space every measure that is finite on compact sets is regular. -/
 theorem unique [T2Space Y] [LocallyCompactSpace Y] [BorelSpace Y] [ν.Regular] [ν'.Regular]
     (h : VarifoldTendsto μ ν) (h' : VarifoldTendsto μ ν') : ν = ν' :=
@@ -124,7 +127,7 @@ theorem tendsto_measure_of_null_frontier [T2Space Y] [LocallyCompactSpace Y] [Bo
     (hb : ν (frontier s) = 0) : Tendsto (fun n ↦ μ n s) atTop (𝓝 (ν s)) :=
   Measure.tendsto_measure_of_null_frontier_of_tendsto_integral_compactlySupported h hs hsc hb
 
-/-- **Upper semicontinuity on compact sets**: along a convergent sequence of locally finite
+/-- *Upper semicontinuity on compact sets*: along a convergent sequence of locally finite
 measures, the limit superior of the masses of a compact set is at most its mass for the limit. -/
 theorem limsup_measure_le [T2Space Y] [LocallyCompactSpace Y] [BorelSpace Y]
     [HasOuterApproxClosed Y] [∀ n, IsLocallyFiniteMeasure (μ n)] [IsLocallyFiniteMeasure ν]
@@ -134,8 +137,8 @@ theorem limsup_measure_le [T2Space Y] [LocallyCompactSpace Y] [BorelSpace Y]
 
 variable [R1Space Y] [LocallyCompactSpace Y]
 
-/-- A convergent sequence of measures that are finite on compact sets has **locally bounded
-masses**: on each compact set, the masses are bounded uniformly in `n`. -/
+/-- A convergent sequence of measures that are finite on compact sets has *locally bounded
+masses*: on each compact set, the masses are bounded uniformly in $`n`. -/
 theorem iSup_measure_ne_top [OpensMeasurableSpace Y] [∀ n, IsFiniteMeasureOnCompacts (μ n)]
     (h : VarifoldTendsto μ ν) {K : Set Y} (hK : IsCompact K) : ⨆ n, μ n K ≠ ∞ := by
   obtain ⟨f, hfK, -⟩ := hK.exists_compactlySupported_measure_le_integral_le isOpen_univ
@@ -145,7 +148,7 @@ theorem iSup_measure_ne_top [OpensMeasurableSpace Y] [∀ n, IsFiniteMeasureOnCo
     (iSup_le fun n ↦ ?_)
   exact (hfK (μ n)).trans (ENNReal.ofReal_le_ofReal (hC (mem_range_self n)))
 
-/-- **Lower semicontinuity on open sets**: along a convergent sequence of measures, the mass of
+/-- *Lower semicontinuity on open sets*: along a convergent sequence of measures, the mass of
 an open set for a regular limit is at most the limit inferior of its masses. -/
 theorem le_liminf_measure [OpensMeasurableSpace Y] [ν.Regular] (h : VarifoldTendsto μ ν)
     {U : Set Y} (hU : IsOpen U) :
@@ -160,7 +163,7 @@ theorem le_liminf_measure [OpensMeasurableSpace Y] [ν.Regular] (h : VarifoldTen
 
 end VarifoldTendsto
 
-/-- **Push-forward**: convergence is preserved by the image of measures under a continuous map
+/-- *Push-forward*: convergence is preserved by the image of measures under a continuous map
 under which preimages of compact sets are compact. For the projection of a Grassmann bundle onto
 its base, this is the convergence of the weights of convergent varifolds. -/
 theorem VarifoldTendsto.map {X : Type*} [TopologicalSpace X] [MeasurableSpace X] [BorelSpace X]
@@ -172,19 +175,19 @@ theorem VarifoldTendsto.map {X : Type*} [TopologicalSpace X] [MeasurableSpace X]
     integral_map hπ.aemeasurable f.continuous.aestronglyMeasurable
   simpa only [hf] using h (f.comp π)
 
-/-- **Restriction to open subspaces**: convergence is preserved by pulling the measures back
+/-- *Restriction to open subspaces*: convergence is preserved by pulling the measures back
 along an open embedding into a Hausdorff space. For the inclusion of the part of a Grassmann
-bundle lying over an open subset `W'` of the base, this restricts varifolds converging on `W` to
-varifolds converging on `W'`. -/
+bundle lying over an open subset $`W'` of the base, this restricts varifolds converging on $`W` to
+varifolds converging on $`W'`. -/
 theorem VarifoldTendsto.comap {X : Type*} [TopologicalSpace X] [MeasurableSpace X] [BorelSpace X]
     [T2Space Y] [BorelSpace Y] (h : VarifoldTendsto μ ν) {e : X → Y} (he : IsOpenEmbedding e) :
     VarifoldTendsto (fun n ↦ (μ n).comap e) (ν.comap e) := by
   intro f
   simpa only [CompactlySupportedContinuousMap.integral_extendZero] using h (f.extendZero he)
 
-/-- **Locality of convergence**: on a locally compact Hausdorff space covered by the ranges of
-open embeddings `e i`, measures finite on compact sets converge to a measure finite on compact
-sets if and only if their pullbacks along each `e i` converge to the pullback of the limit. -/
+/-- *Locality of convergence*: on a locally compact Hausdorff space covered by the ranges of
+open embeddings $`e_i`, measures finite on compact sets converge to a measure finite on compact
+sets if and only if their pullbacks along each $`e_i` converge to the pullback of the limit. -/
 theorem varifoldTendsto_iff_forall_comap [T2Space Y] [LocallyCompactSpace Y] [BorelSpace Y]
     [∀ n, IsFiniteMeasureOnCompacts (μ n)] [IsFiniteMeasureOnCompacts ν] {ι : Type*}
     {X : ι → Type*} [∀ i, TopologicalSpace (X i)] [∀ i, MeasurableSpace (X i)]
@@ -220,11 +223,11 @@ theorem varifoldTendsto_iff_forall_comap [T2Space Y] [LocallyCompactSpace Y] [Bo
   rw [key ν, funext fun n ↦ key (μ n)]
   exact tendsto_finsetSum _ fun m _ ↦ h (j m) (g' m)
 
-/-- **Compactness of varifolds.** On a locally compact, second countable Hausdorff space carrying
-its Borel σ-algebra, every sequence of measures that frequently lies in a set `S` of measures whose
-masses on each compact set are bounded uniformly over `S` has a subsequence in `S` converging to a
-measure that is finite on compact sets. For `S` the range of the sequence, this is a sequence whose
-masses on each compact set are bounded uniformly in `n`. -/
+/-- *Compactness of varifolds.* On a locally compact, second countable Hausdorff space carrying its
+Borel σ-algebra, every sequence of measures that frequently lies in a set {lean}`S` of measures
+whose masses on each compact set are bounded uniformly over {lean}`S` has a subsequence in {lean}`S`
+converging to a measure that is finite on compact sets. For {lean}`S` the range of the sequence,
+this is a sequence whose masses on each compact set are bounded uniformly in $`n`. -/
 theorem exists_subseq_varifoldTendsto [T2Space Y] [LocallyCompactSpace Y]
     [SecondCountableTopology Y] [BorelSpace Y] (μ : ℕ → Measure Y) {S : Set (Measure Y)}
     (hS : ∀ K, IsCompact K → ⨆ ρ ∈ S, ρ K ≠ ∞) (hμ : ∃ᶠ n in atTop, μ n ∈ S) :
@@ -241,7 +244,7 @@ theorem varifoldTendsto_dirac [OpensMeasurableSpace Y] {x : ℕ → Y} {y : Y}
   simp only [integral_dirac' (f : Y → ℝ) _ (map_continuous f).stronglyMeasurable]
   exact ((map_continuous f).tendsto y).comp hx
 
-/-- Dirac masses at a sequence of points leaving every compact set converge to `0`, although each
+/-- Dirac masses at a sequence of points leaving every compact set converge to $`0`, although each
 has mass one. -/
 theorem varifoldTendsto_dirac_zero [OpensMeasurableSpace Y] {x : ℕ → Y}
     (hx : Tendsto x atTop (cocompact Y)) :

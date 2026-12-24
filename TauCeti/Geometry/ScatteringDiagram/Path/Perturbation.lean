@@ -11,6 +11,8 @@ import TauCeti.Data.List.Forall2
 import TauCeti.Topology.Algebra.Affine.Segment
 import Mathlib.Topology.Baire.Lemmas
 
+set_option doc.verso true
+
 /-!
 # Open and dense loci of admissible polygonal paths
 
@@ -23,10 +25,13 @@ are free, so a finite-order test path can move its endpoints into the set allowe
 all orders.
 
 The segment openness argument is adapted from
-`Mei/Geometry/Convex/Polyhedron/SimultaneousPath.lean` in
+[Mei/Geometry/Convex/Polyhedron/SimultaneousPath.lean][SimultaneousPath] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0).
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0).
 Original copyright (c) 2026 Mei contributors. Original author: Codex.
+
+[SimultaneousPath]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Convex/Polyhedron/SimultaneousPath.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section
@@ -126,7 +131,7 @@ theorem dense_admissiblePairs [Countable ι]
   exact (closure_minimal hsub isClosed_closure) (hprod p)
 
 
-/-- Vertex lists of length `n + 1` starting off the walls and having admissible segments
+/-- Vertex lists of length $`n + 1` starting off the walls and having admissible segments
 between successive vertices. For a singleton list this requires its sole vertex off the walls. -/
 def admissibleChains (W : ι → Set V) (n : ℕ) : Set (Fin (n + 1) → V) :=
   Function.eval 0 ⁻¹' (⋂ i, (W i)ᶜ) ∩
@@ -177,7 +182,7 @@ theorem dense_admissibleChains
   exact (hstart.preimage (isOpenMap_eval 0)).inter_of_isOpen_right
     (dense_iInter_of_isOpen hedgeOpen hedge) (isOpen_iInter_of_finite hedgeOpen)
 
-/-- Lists of `n + 1` free interior vertices of admissible paths between `x` and `y`. -/
+/-- Lists of $`n + 1` free interior vertices of admissible paths between {lean}`x` and {lean}`y`. -/
 def admissibleInteriorVertices (W : ι → Set V) (n : ℕ) (x y : V) :
     Set (Fin (n + 1) → V) :=
   (fun v => (x, v 0)) ⁻¹' admissiblePairs W ∩

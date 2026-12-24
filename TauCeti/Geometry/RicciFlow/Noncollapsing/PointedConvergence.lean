@@ -8,23 +8,26 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.PointedConvergence
 public import TauCeti.Geometry.RicciFlow.Noncollapsing.Basic
 import TauCeti.Geometry.Manifold.Riemannian.Distance.LocalCoverage
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Preservation of noncollapse in pointed limits
 
-Suppose the approximating metrics are eventually `κ`-noncollapsed at scale `R`. At each
-tested point and terminal time, for `0 < r` with `ENNReal.ofReal r ≤ R`, the limit satisfies
-the ball-volume lower bound `κ * ENNReal.ofReal r ^ n`, where `n = Module.finrank ℝ E`
-is the dimension of the model space. The result assumes a complete terminal limit slice,
-comparison maps from the limit slice to the approximating slices with vanishing two-sided
-tangent norm distortion, and upper curvature comparison on each smaller backward time slab.
-The approximating time domains must eventually contain those smaller slabs. When these
-conditions hold for every tested cylinder in the limit time domain, the limit family is
-`κ`-noncollapsed on that domain at the same scale `R`.
+Suppose the approximating metrics are eventually $`\kappa`-noncollapsed at scale $`R`. At each
+tested point and terminal time, for $`0 < r` with {forward_lean}`ENNReal.ofReal r ≤ R`, the limit
+satisfies the ball-volume lower bound {forward_lean}`κ * ENNReal.ofReal r ^ n`, where $`n =`
+{name}`Module.finrank` of $`E` over $`\mathbb{R}` is the dimension of the model space. The result
+assumes a complete terminal limit slice, comparison maps from the limit slice to the approximating
+slices with vanishing two-sided tangent norm distortion, and upper curvature comparison on each
+smaller backward time slab. The approximating time domains must eventually contain those smaller
+slabs. When these conditions hold for every tested cylinder in the limit time domain, the limit
+family is $`\kappa`-noncollapsed on that domain at the same scale $`R`.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Theorem 9.64.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Theorem 9.64.
 * [LeanEval submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture)
 -/
@@ -47,12 +50,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {g' : ∀ a, ℝ → ContMDiffRiemannianMetric I ∞ E (TangentSpace I : N a → Type _)}
   {t : ℝ} {p : M} {r : ℝ} {l : Filter A}
 
-/-- On a complete terminal limit slice, the parabolic curvature bound at radius `r` transfers
-eventually to the approximants at radius `ρ` with `0 < ρ < r`. The maps from the limit to the
-approximating terminal slices are eventually injective local diffeomorphisms on the closed
-`r`-ball, with inverse tangent distortion at most
-`r / ρ` on its interior. On the smaller backward slab, the approximant curvature norm is
-eventually bounded above by the corresponding limit norm plus `ρ⁻¹ ^ 2 - r⁻¹ ^ 2`. -/
+/-- On a complete terminal limit slice, the parabolic curvature bound at radius {lean}`r` transfers
+eventually to the approximants at radius {lean}`ρ` with $`0 < \rho < r`. The maps from the limit to
+the approximating terminal slices are eventually injective local diffeomorphisms on the closed
+{lean}`r`-ball, with inverse tangent distortion at most $`r / \rho` on its interior. On the smaller
+backward slab, the approximant curvature norm is eventually bounded above by the corresponding limit
+norm plus $`{\rho^{-1}}^2 - {r^{-1}}^2`. -/
 theorem eventually_parabolicCurvatureBound_of_eventually_isLocalDiffeomorphOn
     (hcomplete : letI := TauCeti.MetricSpace.ofRiemannianMetric I (WithMetric (g t))
       CompleteSpace (WithMetric (g t)))
@@ -102,15 +105,15 @@ theorem eventually_parabolicCurvatureBound_of_eventually_isLocalDiffeomorphOn
 
 variable [SecondCountableTopology M] [∀ a, LindelofSpace (N a)] [NeBot l]
 
-/-- Suppose the approximating families are eventually `κ`-noncollapsed at scale `R`, and
-`0 < r` satisfies `ENNReal.ofReal r ≤ R`. On a complete terminal limit slice satisfying
-the parabolic curvature test at radius `r`, the terminal ball volume is at least
-`κ * ENNReal.ofReal r ^ n`, where `n = Module.finrank ℝ E`. For every distortion factor
-`c > 1`, the maps from the limit to the approximating terminal slices are eventually
-injective local diffeomorphisms on the closed `r`-ball with two-sided tangent norm
-distortion bounded by `c` on its interior. On each smaller backward slab, the approximant
-curvature norm is eventually at most the limit curvature norm plus any positive error
-at corresponding points, and the approximating time domains eventually contain the slab. -/
+/-- Suppose the approximating families are eventually {lean}`κ`-noncollapsed at scale {lean}`R`, and
+$`0 < r` satisfies {lean}`ENNReal.ofReal r ≤ R`. On a complete terminal limit slice satisfying the
+parabolic curvature test at radius {lean}`r`, the terminal ball volume is at least
+{forward_lean}`κ * ENNReal.ofReal r ^ n`, where $`n =` {name}`Module.finrank` of $`E` over
+$`\mathbb{R}`. For every distortion factor $`c > 1`, the maps from the limit to the approximating
+terminal slices are eventually injective local diffeomorphisms on the closed {lean}`r`-ball with
+two-sided tangent norm distortion bounded by $`c` on its interior. On each smaller backward slab,
+the approximant curvature norm is eventually at most the limit curvature norm plus any positive
+error at corresponding points, and the approximating time domains eventually contain the slab. -/
 theorem mul_pow_le_riemannianVolume_eball_of_eventually_isKappaNoncollapsedOn
     (hcomplete : letI := TauCeti.MetricSpace.ofRiemannianMetric I (WithMetric (g t))
       CompleteSpace (WithMetric (g t)))
@@ -174,13 +177,12 @@ theorem mul_pow_le_riemannianVolume_eball_of_eventually_isKappaNoncollapsedOn
     (eventually_gt_nhds hr).filter_mono nhdsWithin_le_nhds] with ρ hρr hρ
   exact hsmall hρ hρr
 
-/-- Suppose the approximating families are eventually `κ`-noncollapsed at scale `R` on
-time domains that eventually contain each smaller backward slab. If the terminal slice
-of each tested cylinder in `J` is complete and the cylinder admits comparison maps from
-the limit to the approximating terminal slices with vanishing two-sided tangent norm
-distortion and upper curvature comparison on each smaller backward slab, then the limit
-family is `κ`-noncollapsed on `J` at scale `R`. The maps may be chosen separately for
-each cylinder. -/
+/-- Suppose the approximating families are eventually {lean}`κ`-noncollapsed at scale {lean}`R` on
+time domains that eventually contain each smaller backward slab. If the terminal slice of each
+tested cylinder in {lean}`J` is complete and the cylinder admits comparison maps from the limit to
+the approximating terminal slices with vanishing two-sided tangent norm distortion and upper
+curvature comparison on each smaller backward slab, then the limit family is {lean}`κ`-noncollapsed
+on {lean}`J` at scale {lean}`R`. The maps may be chosen separately for each cylinder. -/
 theorem IsKappaNoncollapsedOn.of_eventually_isLocalDiffeomorphOn
     {J : Set ℝ} {J' : A → Set ℝ} {κ R : ℝ≥0∞}
     (hsource : ∀ᶠ a in l, IsKappaNoncollapsedOn (g' a) (J' a) κ R)

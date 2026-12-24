@@ -12,16 +12,18 @@ import Mathlib.Analysis.Convex.Basic
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import TauCeti.Analysis.Calculus.IntervalIntegral.ParametricPrimitive
 
+set_option doc.verso true
+
 /-!
 # Short-time endpoint coordinates for the reduced Euler equation
 
-In square-root backward time the initial velocity is `2Z`. The endpoint in a spatial chart
+In square-root backward time the initial velocity is $`2Z`. The endpoint in a spatial chart
 collapses at time zero, but the displacement divided by the square-root time extends smoothly.
 Together with the time variable, the normalized endpoint has a local inverse at time zero.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Chapter 6.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Chapter 6.
 * [LeanEval submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture)
 -/
@@ -37,8 +39,8 @@ namespace TauCeti.Manifold
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- The averaged velocity of a reduced phase curve on the square-root time interval from `0` to
-`s`. For a phase solution this is its normalized coordinate endpoint displacement. -/
+/-- The averaged velocity of a reduced phase curve on the square-root time interval from $`0` to
+{lean}`s`. For a phase solution this is its normalized coordinate endpoint displacement. -/
 def reducedEndpointDisplacement (β : E → ℝ → E × E) (Z : E) (s : ℝ) : E :=
   ∫ t in (0 : ℝ)..1, (β Z (t * s)).2
 

@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Geometry.Neuromanifold.Basic
 
+set_option doc.verso true
+
 /-!
 # Changing the inputs and outputs of a realization map
 
@@ -22,7 +24,7 @@ sampled inputs need not reflect parameter equivalence. No nonemptiness assumptio
 on the parameters, inputs, or outputs.
 
 The realization-map and fibre conventions follow Marchetti–Shahverdi–Mereta–Trager–Kohn,
-*Algebra Unveils Deep Learning — An Invitation to Neuroalgebraic Geometry*,
+_Algebra Unveils Deep Learning — An Invitation to Neuroalgebraic Geometry_,
 [arXiv:2501.18915v2](https://arxiv.org/abs/2501.18915v2), Definition 3.1 and §4.3.
 The transport laws are elementary consequences of these definitions.
 -/

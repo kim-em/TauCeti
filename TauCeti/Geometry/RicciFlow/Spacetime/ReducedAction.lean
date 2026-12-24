@@ -8,17 +8,19 @@ module
 public import TauCeti.Geometry.RicciFlow.Spacetime.Product.Basic
 public import TauCeti.Geometry.RicciFlow.ReducedAction.Basic
 
+set_option doc.verso true
+
 /-!
 # Reduced action on an ordinary product spacetime
 
-For a path through the product with time coordinate `T - s`, the horizontal velocity
+For a path through the product with time coordinate $`T - s`, the horizontal velocity
 projects to the ordinary spatial velocity. This compares the two action integrals on
 every subinterval where the path survives. An ordinary spatial path lifts by adjoining
 the backward clock.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Definitions 14.1 and 14.8.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Definitions 14.1 and 14.8.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/

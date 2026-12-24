@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.Lie.Free.Grading
 public import TauCeti.Geometry.ScatteringDiagram.WallSpace.Basic
 public import TauCeti.Geometry.Toric.Algebraic.Lattice.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vanishing of tangent-degree wall Lie words
@@ -19,28 +22,31 @@ direction of its total degree. In particular every such word of zero geometric d
 vanishes, and so does every such word whose direction lies in a real subspace annihilated by
 all leaf normals.
 
-Words are Mathlib's `FreeMagma`; their evaluation uses `TauCeti.FreeLieAlgebra.word` and
-Mathlib's `FreeLieAlgebra.lift`, rather than a second evaluator. Total degrees use
-`FreeMagma.lift` into the multiplicative synonym of the degree monoid.
+Words are Mathlib's {name}`FreeMagma`; their evaluation uses {name}`TauCeti.FreeLieAlgebra.word` and
+Mathlib's {name}`FreeLieAlgebra.lift`, rather than a second evaluator. Total degrees use
+{name}`FreeMagma.lift` into the multiplicative synonym of the degree monoid.
 
 ## Main definitions and results
 
-* `TauCeti.wallWordDegree`, `TauCeti.wallWordNormal`: the total degree and the integral normal
-  of a bracketed word with prescribed leaf degrees and leaf normals.
-* `TauCeti.DirectedWallSpaces.word_mem_wall`: the evaluation of a word of wall elements lies
-  in the wall space of its total degree and normal.
-* `TauCeti.DirectedWallSpaces.word_eq_zero_of_normal_direction_eq_zero`,
-  `TauCeti.DirectedWallSpaces.word_eq_zero_of_direction_eq_zero`,
-  `TauCeti.DirectedWallSpaces.word_eq_zero_of_direction_mem`: the vanishing criteria.
+* {forward}`TauCeti.wallWordDegree`, {forward}`TauCeti.wallWordNormal`: the total degree and the
+  integral normal of a bracketed word with prescribed leaf degrees and leaf normals.
+* {forward}`TauCeti.DirectedWallSpaces.word_mem_wall`: the evaluation of a word of wall elements
+  lies in the wall space of its total degree and normal.
+* {forward}`TauCeti.DirectedWallSpaces.word_eq_zero_of_normal_direction_eq_zero`,
+  {forward}`TauCeti.DirectedWallSpaces.word_eq_zero_of_direction_eq_zero`,
+  {forward}`TauCeti.DirectedWallSpaces.word_eq_zero_of_direction_mem`: the vanishing criteria.
 
 ## Attribution
 
-Adapted from `Mei/Geometry/ScatteringDiagram/WallSpace/LieWord.lean` in
+Adapted from [Mei/Geometry/ScatteringDiagram/WallSpace/LieWord.lean][LieWord] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca` (Apache 2.0). Original copyright and author
+[3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca][Mei-3d2e9c8] (Apache 2.0). Original copyright and author
 credit are retained. The wall-space law that drives the induction is Definition 1.2 of Leung,
 Ma and Young, *Refined scattering diagrams and theta functions from asymptotic analysis of
 Maurer-Cartan equations*.
+
+[LieWord]: https://github.com/yuma-mizuno-lean/Mei/blob/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca/Mei/Geometry/ScatteringDiagram/WallSpace/LieWord.lean
+[Mei-3d2e9c8]: https://github.com/yuma-mizuno-lean/Mei/tree/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca
 -/
 
 public section
@@ -51,7 +57,7 @@ open Multiplicative
 
 variable {Γ Λ R L S : Type*} [AddCommMonoid Γ] [AddCommMonoid Λ]
 
-/-- The total degree of a bracketed word whose leaf `s` has degree `d s`. -/
+/-- The total degree of a bracketed word whose leaf $`s` has degree $`d(s)`. -/
 def wallWordDegree (d : S → Γ) (w : FreeMagma S) : Γ :=
   toAdd (FreeMagma.lift (ofAdd ∘ d) w)
 
@@ -129,9 +135,9 @@ theorem word_eq_zero_of_direction_eq_zero (ha : ∀ s, a s ∈ H.wall (d s) (m s
     FreeLieAlgebra.lift R a (FreeLieAlgebra.word R w) = 0 :=
   H.word_eq_zero_of_normal_direction_eq_zero d m a ha w hw (by simp [hdegree])
 
-/-- A wall Lie word with at least two leaves vanishes if the image of its total geometric
-direction in the real vector space `V` of an integral lattice `i : Λ → V` lies in a real
-subspace `W` annihilated by the real extension of every leaf normal. -/
+/-- A wall Lie word with at least two leaves vanishes if the image of its total geometric direction
+in the real vector space {lean}`V` of an integral lattice $`i : \Lambda \to V` lies in a real
+subspace {lean}`W` annihilated by the real extension of every leaf normal. -/
 theorem word_eq_zero_of_direction_mem {Λ V : Type*} [AddCommGroup Λ] [AddCommGroup V]
     [Module ℝ V] {i : Λ →+ V} {ρ : Γ →+ Λ} {ℒ : Γ → Submodule R L}
     (H : DirectedWallSpaces ρ ℒ) (hi : Toric.IsIntegralLattice i) (W : Submodule ℝ V)

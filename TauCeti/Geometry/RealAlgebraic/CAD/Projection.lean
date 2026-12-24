@@ -6,31 +6,35 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.RealAlgebraic.CAD.Partition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projections of cylindrical algebraic decompositions to every lower dimension
 
-Dropping the first `k` coordinates of a cylindrical algebraic decomposition of `ℝ ^ (n + k)`
-gives a cylindrical algebraic decomposition of `ℝ ^ n`. The projection is precomposition with
-`fun i : Fin n ↦ i.addNat k`, so it agrees with `Fin.tail` when `k = 1` and with the identity
-when `k = 0`.
+Dropping the first $`k` coordinates of a cylindrical algebraic decomposition of
+$`\mathbb{R}^{n + k}` gives a cylindrical algebraic decomposition of $`\mathbb{R}^n`. The projection
+is precomposition with {forward_lean}`fun i : Fin n ↦ i.addNat k`, so it agrees with
+{name}`Fin.tail` when $`k = 1` and with the identity when $`k = 0`.
 
 The projected cells are equal or disjoint at every lower dimension. In particular, whenever
 two cells have a point in common after projection, both cover the same entire lower cell.
 This is the cylindricity property used when eliminating successive blocks of variables.
 
 A cell also stays preconnected when its base is replaced by any preconnected set mapping
-continuously into its projection: if `E` is a cell of a CAD of `ℝ ^ (n + k)`, `B` is a
-preconnected subset of a topological space and `a` is continuous on `B` with values in the
-projection of `E` to `ℝ ^ n`, then the pairs `(x, y)` with `x ∈ B`, `y ∈ E` and `y` lying over
-`a x` form a preconnected set (`TauCeti.IsCAD.isPreconnected_setOf_mem_comp_addNat_eq`). For
-`B` a point this says that every fibre of the projection of a cell is preconnected. The proof
-lifts the base one stack at a time (`TauCeti.isPreconnected_setOf_mem_of_mem_stackCells`).
+continuously into its projection: if $`E` is a cell of a CAD of $`\mathbb{R}^{n + k}`, $`B` is a
+preconnected subset of a topological space and $`a` is continuous on $`B` with values in the
+projection of $`E` to $`\mathbb{R}^n`, then the pairs $`(x, y)` with $`x \in B`, $`y \in E` and $`y`
+lying over $`a(x)` form a preconnected set
+({forward}`TauCeti.IsCAD.isPreconnected_setOf_mem_comp_addNat_eq`). For $`B` a point this says that
+every fibre of the projection of a cell is preconnected. The proof lifts the base one stack at a
+time ({name}`TauCeti.isPreconnected_setOf_mem_of_mem_stackCells`).
 
 ## References
 
 S. Basu, R. Pollack, and M.-F. Roy,
-*Algorithms in Real Algebraic Geometry*, second edition, Section 5.1.
+_Algorithms in Real Algebraic Geometry_, second edition, Section 5.1.
 -/
 
 public section
@@ -72,11 +76,11 @@ theorem image_comp_addNat_eq_or_disjoint (h : IsCAD (n + k) 𝒞)
   h.image_comp_addNat.isPartition.pairwiseDisjoint.eq_or_disjoint
     (mem_image_of_mem _ hE) (mem_image_of_mem _ hE')
 
-/-- **Pulling a cell back over a preconnected set.** Let `E` be a cell of a cylindrical algebraic
-decomposition of `ℝ ^ (n + k)`, let `B` be a preconnected subset of a topological space `X`, and let
-`a : X → ℝ ^ n` be continuous on `B` with values in the projection of `E` dropping the first `k`
-coordinates. Then the set of pairs `(x, y)` with `x ∈ B` and `y` a point of `E` lying over `a x` is
-preconnected. -/
+/-- *Pulling a cell back over a preconnected set.* Let {lean}`E` be a cell of a cylindrical
+algebraic decomposition of $`\mathbb{R}^{n + k}`, let {lean}`B` be a preconnected subset of a
+topological space {lean}`X`, and let $`a : X \to \mathbb{R}^n` be continuous on {lean}`B` with
+values in the projection of {lean}`E` dropping the first {lean}`k` coordinates. Then the set of
+pairs $`(x, y)` with $`x \in B` and $`y` a point of {lean}`E` lying over $`a(x)` is preconnected. -/
 theorem isPreconnected_setOf_mem_comp_addNat_eq (h : IsCAD (n + k) 𝒞)
     {E : Set (Fin (n + k) → ℝ)} (hE : E ∈ 𝒞) {X : Type*} [TopologicalSpace X] {B : Set X}
     (hB : IsPreconnected B) {a : X → Fin n → ℝ} (ha : ContinuousOn a B)

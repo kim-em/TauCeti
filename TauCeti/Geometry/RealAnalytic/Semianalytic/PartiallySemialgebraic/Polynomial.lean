@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.RealAnalytic.Semianalytic.PartiallySemialgebraic
 public import Mathlib.Algebra.Polynomial.OfFn
 
+set_option doc.verso true
+
 /-!
 # Substitution of analytic polynomial families
 
@@ -16,8 +18,8 @@ after substituting analytic coefficient functions of locally bounded degree. Thi
 coefficient-space descriptions, such as root counts and ordered-root comparisons, to be used
 for analytic families without choosing a constant fiber degree or excluding zero fibers.
 
-The construction uses the finite coefficient representation `Polynomial.ofFn` and
-`IsSemialgebraic.isAnalyticCoeffBooleanCombination_preimage_sumElim`.
+The construction uses the finite coefficient representation {name}`Polynomial.ofFn` and
+{name (full := TauCeti.IsSemialgebraic.isAnalyticCoeffBooleanCombination_preimage_sumElim)}`IsSemialgebraic.isAnalyticCoeffBooleanCombination_preimage_sumElim`.
 -/
 
 public section

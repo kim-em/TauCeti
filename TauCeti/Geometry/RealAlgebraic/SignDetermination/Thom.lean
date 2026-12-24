@@ -7,16 +7,22 @@ module
 
 public import TauCeti.Algebra.Polynomial.Thom.Basic
 public import TauCeti.Geometry.RealAlgebraic.SignDetermination.Roots
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-! # Recovering Thom encodings from sign sums
 
-`signCount_iterate_derivative` counts each realized Thom encoding exactly once in a
-finite set of distinct roots. `fullInverse_mulVec_thomEncoding` applies the full sign-moment inverse
-to Tarski queries of derivative products, recovering zero or one for each encoding.
-The polynomial may have multiple roots.
+{forward (full := Polynomial.signCount_iterate_derivative)}`signCount_iterate_derivative` counts
+each realized Thom encoding exactly once in a finite set of distinct roots.
+{forward (full := Polynomial.fullInverse_mulVec_thomEncoding)}`fullInverse_mulVec_thomEncoding`
+applies the full sign-moment inverse to Tarski queries of derivative products, recovering zero or
+one for each encoding. The polynomial may have multiple roots.
 
-The `_of_natDegree_le` forms record the signs of the derivatives of orders `1, …, N` for any
-`N` at least the degree. Derivatives above the degree vanish, so the extra coordinates are zero.
+The forms {forward}`Polynomial.signCount_iterate_derivative_of_natDegree_le` and
+{forward}`Polynomial.fullInverse_mulVec_iterate_derivative_of_natDegree_le` record the signs
+of the derivatives of orders $`1, \ldots, N` for any $`N` at least the degree. Derivatives above
+the degree vanish, so the extra coordinates are zero.
 A formal degree bound of this kind is what a polynomial family provides uniformly, while the
 actual degree may drop after specialization.
 
@@ -38,8 +44,8 @@ namespace Polynomial
 
 variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
 
-/-- Each sign condition on the derivatives of orders `1, …, N`, for `N` at least the degree, is
-realized by at most one point in a set of roots. -/
+/-- Each sign condition on the derivatives of orders $`1, \ldots, N`, for {lean}`N` at least the
+degree, is realized by at most one point in a set of roots. -/
 theorem signCount_iterate_derivative_of_natDegree_le (p : R[X]) (hrolle : PolynomialRolle R)
     (hp : p ≠ 0) (Z : Finset R) (hZ : ∀ x ∈ Z, p.eval x = 0) {N : ℕ} (hN : p.natDegree ≤ N)
     (σ : Fin N → SignType) :
@@ -66,8 +72,8 @@ theorem signCount_iterate_derivative (p : R[X]) (hrolle : PolynomialRolle R) (hp
     thomEncoding_def, funext_iff]
 
 open scoped Classical in
-/-- Tarski queries of products of the derivatives of orders `1, …, N`, for `N` at least the
-degree, recover exactly the realized sign conditions on those derivatives at the roots. -/
+/-- Tarski queries of products of the derivatives of orders $`1, \ldots, N`, for {lean}`N` at least
+the degree, recover exactly the realized sign conditions on those derivatives at the roots. -/
 theorem fullInverse_mulVec_iterate_derivative_of_natDegree_le (p : R[X])
     (hrolle : PolynomialRolle R) (hp : p ≠ 0) {N : ℕ} (hN : p.natDegree ≤ N)
     (σ : Fin N → SignType) :

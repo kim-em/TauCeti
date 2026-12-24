@@ -9,17 +9,19 @@ public import TauCeti.Geometry.Manifold.Boundary.Collar.ClosedBall.Smooth
 public import TauCeti.Geometry.RicciFlow.StandardCap.Truncation.Basic
 public import TauCeti.Geometry.RicciFlow.StandardCap.CylindricalEnd
 
+set_option doc.verso true
+
 /-!
 # The round boundary collar of a compact standard cap
 
-The scaled polar collar of the closed ball has radial coordinate `R * (1 - t)`, where
-`t` is its dimensionless depth. On the part of the collar inside the plateau of the
+The scaled polar collar of the closed ball has radial coordinate $`R \cdot (1 - t)`, where
+$`t` is its dimensionless depth. On the part of the collar inside the plateau of the
 profile, the truncated cap metric is the pullback of the round cylinder metric by
 this coordinate and the unit-sphere direction.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Chapter 15.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Chapter 15.
 * [LeanEval Poincaré submissions](https://github.com/frenzymath/lean-eval-submissions).
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture).
 -/
@@ -136,7 +138,7 @@ theorem truncationMetric_inner_closedBallCollar {R : ℝ} (hR : 0 < R) (p : B ×
   exact hf.truncationMetric_inner_of_comp_eq hR hc hp
     (funext (truncationMap_closedBallCollar hR)) u v
 
-/-- At a collar point where the profile is `√2`, the truncation metric is the round cylinder
+/-- At a collar point where the profile is $`\sqrt{2}`, the truncation metric is the round cylinder
 pairing in physical coordinates. -/
 theorem truncationMetric_inner_cylindricalCollar {R : ℝ} (hR : 0 < R)
     (p : B × D) (hp : f (truncationPolar hR p).1 = Real.sqrt 2)
@@ -150,7 +152,7 @@ theorem truncationMetric_inner_cylindricalCollar {R : ℝ} (hR : 0 < R)
     (hf.puncturedMetric_inner_eq_standardCapCylinderMetric_inner _ hp _ _)
 
 /-- The boundary of a standard cap cut in its cylindrical end carries the round sphere metric
-of radius `√2`, in the native unit-sphere parametrization. -/
+of radius $`\sqrt{2}`, in the native unit-sphere parametrization. -/
 theorem truncationMetric_inner_boundary {R : ℝ} (hR : 0 < R) (hcut : f R = Real.sqrt 2)
     (p : sphere (0 : V) 1) (u v : TangentSpace (𝓡 n) p) :
     (hf.truncationMetric (n := n) hR).inner

@@ -7,16 +7,20 @@ module
 
 public import Mathlib.MeasureTheory.Measure.Dirac.Basic
 public import TauCeti.MeasureTheory.Constructions.BorelSpace.MvPolynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bisection of measures and finite sets by polynomials
 
-A polynomial `f` *bisects* a measure `μ` on `σ → R` when each of its two open sides,
-`MvPolynomial.posSet f` and `MvPolynomial.negSet f`, carries at most half of the total mass of
-`μ`; it bisects a finite set `S` when each open side contains at most half of the points of `S`.
-The mass on the zero set of `f` is not counted on either side. This inequality form, rather than
-equality of the two sides, is the right notion for measures with atoms and for finite sets: on
-`ℝ` the polynomial `x` bisects the three points `-1, 0, 1`, with one point on each side.
+A polynomial $`f` _bisects_ a measure $`\mu` on $`\sigma \to R` when each of its two open sides,
+{name}`MvPolynomial.posSet` of $`f` and {name}`MvPolynomial.negSet` of $`f`, carries at most half of
+the total mass of $`\mu`; it bisects a finite set $`S` when each open side contains at most half of
+the points of $`S`. The mass on the zero set of $`f` is not counted on either side. This inequality
+form, rather than equality of the two sides, is the right notion for measures with atoms and for
+finite sets: on $`\mathbb{R}` the polynomial $`x` bisects the three points $`-1, 0, 1`, with one
+point on each side.
 
 The polynomial ham sandwich theorem of Stone and Tukey provides, for few enough measures, one
 nonzero polynomial of bounded degree bisecting all of them, and polynomial partitioning iterates
@@ -24,20 +28,21 @@ it on the pieces cut out by previous polynomials.
 
 ## Main declarations
 
-* `MvPolynomial.Bisects f μ`: `f` bisects the measure `μ`.
-* `MvPolynomial.BisectsFinset f S`: `f` bisects the finite set `S`.
-* `MvPolynomial.bisectsFinset_iff_bisects_sum_dirac`: bisecting a finite set is bisecting its
-  counting measure `∑ x ∈ S, dirac x`.
-* `MvPolynomial.bisects_iff_measure_posSet_eq_measure_negSet`: for a finite measure that does not
-  charge the zero set, bisecting means that the two open sides have equal measure.
-* `MvPolynomial.Bisects.neg`, `MvPolynomial.Bisects.smul`, `MvPolynomial.bisects_zero`: bisection
-  is preserved by nonzero scalars, and the zero polynomial bisects every measure; likewise
-  `MvPolynomial.BisectsFinset.neg`, `MvPolynomial.BisectsFinset.smul` and
-  `MvPolynomial.bisectsFinset_zero` for finite sets.
+* $`\operatorname{Bisects}(f, \mu)`: $`f` bisects the measure $`\mu`.
+* {forward}`MvPolynomial.BisectsFinset` applied to $`f` and $`S`: $`f` bisects the finite set $`S`.
+* {forward}`MvPolynomial.bisectsFinset_iff_bisects_sum_dirac`: bisecting a finite set is bisecting
+  its counting measure $`\sum_{x \in S} \operatorname{dirac}(x)`.
+* {forward}`MvPolynomial.bisects_iff_measure_posSet_eq_measure_negSet`: for a finite measure that
+  does not charge the zero set, bisecting means that the two open sides have equal measure.
+* {forward}`MvPolynomial.Bisects.neg`, {forward}`MvPolynomial.Bisects.smul`,
+  {forward}`MvPolynomial.bisects_zero`: bisection is preserved by nonzero scalars, and the zero
+  polynomial bisects every measure; likewise {forward}`MvPolynomial.BisectsFinset.neg`,
+  {forward}`MvPolynomial.BisectsFinset.smul` and {forward}`MvPolynomial.bisectsFinset_zero` for
+  finite sets.
 
 ## References
 
-* Larry Guth and Nets Hawk Katz, *On the Erdős distinct distances problem in the plane*,
+* Larry Guth and Nets Hawk Katz, _On the Erdős distinct distances problem in the plane_,
   Ann. of Math. 181 (2015), §4.
 * Haim Kaplan, Jiří Matoušek and Micha Sharir, *Simple proofs of classical theorems in discrete
   geometry via the Guth–Katz polynomial partitioning technique*, Discrete Comput. Geom. 48 (2012),
@@ -57,22 +62,22 @@ section Defs
 
 variable [CommSemiring R]
 
-/-- The polynomial `f` bisects the measure `μ`: each of the open sides `posSet f` and `negSet f`
-has at most half of the total mass of `μ`. -/
+/-- The polynomial {lean}`f` bisects the measure {lean}`μ`: each of the open sides {lean}`posSet f`
+and {lean}`negSet f` has at most half of the total mass of {lean}`μ`. -/
 structure Bisects [LT R] {_ : MeasurableSpace (σ → R)} (f : MvPolynomial σ R)
     (μ : Measure (σ → R)) : Prop where
-  /-- The positive side of `f` has at most half of the mass. -/
+  /-- The positive side of {lean}`f` has at most half of the mass. -/
   two_mul_measure_posSet_le : 2 * μ (posSet f) ≤ μ univ
-  /-- The negative side of `f` has at most half of the mass. -/
+  /-- The negative side of {lean}`f` has at most half of the mass. -/
   two_mul_measure_negSet_le : 2 * μ (negSet f) ≤ μ univ
 
-/-- The polynomial `f` bisects the finite set `S`: at most half of the points of `S` lie where `f`
-is positive, and at most half lie where `f` is negative. -/
+/-- The polynomial {lean}`f` bisects the finite set {lean}`S`: at most half of the points of
+{lean}`S` lie where {lean}`f` is positive, and at most half lie where {lean}`f` is negative. -/
 structure BisectsFinset [LT R] [DecidableLT R] (f : MvPolynomial σ R) (S : Finset (σ → R)) :
     Prop where
-  /-- At most half of the points of `S` lie where `f` is positive. -/
+  /-- At most half of the points of {lean}`S` lie where {lean}`f` is positive. -/
   two_mul_card_pos_le : 2 * #{x ∈ S | 0 < eval x f} ≤ #S
-  /-- At most half of the points of `S` lie where `f` is negative. -/
+  /-- At most half of the points of {lean}`S` lie where {lean}`f` is negative. -/
   two_mul_card_neg_le : 2 * #{x ∈ S | eval x f < 0} ≤ #S
 
 theorem bisects_iff [LT R] {_ : MeasurableSpace (σ → R)} {f : MvPolynomial σ R}
@@ -166,8 +171,8 @@ section Measure
 variable [CommSemiring R] [TopologicalSpace R] [IsTopologicalSemiring R] [LinearOrder R]
   [OrderClosedTopology R] [MeasurableSpace (σ → R)] [OpensMeasurableSpace (σ → R)]
 
-/-- If a finite measure does not charge the zero set of `f`, then `f` bisects it exactly when its
-two open sides have equal measure. -/
+/-- If a finite measure does not charge the zero set of {lean}`f`, then {lean}`f` bisects it exactly
+when its two open sides have equal measure. -/
 theorem bisects_iff_measure_posSet_eq_measure_negSet {f : MvPolynomial σ R}
     {μ : Measure (σ → R)} [IsFiniteMeasure μ] (hf : μ (zeroSet f) = 0) :
     Bisects f μ ↔ μ (posSet f) = μ (negSet f) := by
@@ -179,8 +184,8 @@ theorem bisects_iff_measure_posSet_eq_measure_negSet {f : MvPolynomial σ R}
 
 end Measure
 
-/-! On the line, `x` bisects `{-1, 0, 1}` with one point on each side, but not `{1, 2}`, which
-the polynomial `2x - 3` bisects. -/
+/-! On the line, $`x` bisects $`\{-1, 0, 1\}` with one point on each side, but not $`\{1, 2\}`,
+which the polynomial $`2x - 3` bisects. -/
 
 example : BisectsFinset (X 0 : MvPolynomial (Fin 1) ℤ) {![-1], ![0], ![1]} := by
   simp [bisectsFinset_iff, Finset.filter_insert, Finset.filter_singleton]

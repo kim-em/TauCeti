@@ -9,36 +9,42 @@ public import TauCeti.Geometry.MeasureTheory.Varifold.Convergence
 public import TauCeti.Geometry.MeasureTheory.Varifold.Restrict
 import Mathlib.Topology.Maps.Proper.CompactlyGenerated
 import Mathlib.Topology.Metrizable.Urysohn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Varifold convergence on the Grassmann bundle
 
-Let `E → B` be a real vector bundle of finite rank with continuous fibre norm, over a Hausdorff,
+Let $`E \to B` be a real vector bundle of finite rank with continuous fibre norm, over a Hausdorff,
 second-countable, locally compact base, for instance the tangent bundle of a Riemannian manifold,
-and let `G_k(E) = TauCeti.grassmannBundle F E k` be its Grassmann bundle. Varifolds `V_j → V`
-converge when `∫ f dV_j → ∫ f dV` for every compactly supported continuous `f` on `G_k(E)`
-(`TauCeti.VarifoldTendsto`). This file specializes the theory of `TauCeti.VarifoldTendsto` on a
-locally compact space to `G_k(E)`, through the proper projection `π : G_k(E) → B`.
+and let $`G_k(E)`, given by {name}`TauCeti.grassmannBundle` applied to $`F`, $`E` and $`k` be its
+Grassmann bundle. Varifolds $`V_j \to V` converge when $`\int f \, dV_j \to \int f \, dV` for every
+compactly supported continuous $`f` on $`G_k(E)` ({name}`TauCeti.VarifoldTendsto`). This file
+specializes the theory of {name}`TauCeti.VarifoldTendsto` on a locally compact space to $`G_k(E)`,
+through the proper projection $`\pi : G_k(E) \to B`.
 
 ## Main results
 
-* `TauCeti.VarifoldTendsto.grassmannBundle_weight`: `V_j → V` implies `‖V_j‖ → ‖V‖` against
-  compactly supported continuous functions on `B`.
-* `TauCeti.VarifoldTendsto.grassmannBundle_limsup_weight_le`,
-  `TauCeti.VarifoldTendsto.grassmannBundle_weight_le_liminf`: for compact `C` and open `O` in
-  `B`, `lim sup ‖V_j‖(C) ≤ ‖V‖(C)` and `‖V‖(O) ≤ lim inf ‖V_j‖(O)`.
-* `TauCeti.VarifoldTendsto.grassmannBundle_iSup_weight_ne_top`: a convergent sequence of varifolds
-  has locally bounded mass, `sup_j ‖V_j‖(K) < ∞` for every compact `K ⊆ B`.
-* `TauCeti.grassmannBundle.exists_subseq_varifoldTendsto`: **compactness**, every sequence of
-  varifolds with `sup_j ‖V_j‖(K) < ∞` for each compact `K ⊆ B` has a subsequence converging to a
-  varifold.
-* `TauCeti.VarifoldTendsto.grassmannBundle_restrictOpens`: convergence commutes with restriction
-  to an open `W ⊆ B`, and `TauCeti.grassmannBundle.varifoldTendsto_iff_forall_restrictOpens`:
-  convergence is local, it holds exactly when it holds on every set of an open cover of `B`.
+* {forward}`TauCeti.VarifoldTendsto.grassmannBundle_weight`: $`V_j \to V` implies
+  $`\|V_j\| \to \|V\|` against compactly supported continuous functions on $`B`.
+* {forward}`TauCeti.VarifoldTendsto.grassmannBundle_limsup_weight_le`,
+  {forward}`TauCeti.VarifoldTendsto.grassmannBundle_weight_le_liminf`: for compact $`C` and open
+  $`O` in $`B`, $`\lim \sup \|V_j\|(C) \le \|V\|(C)` and $`\|V\|(O) \le \lim \inf \|V_j\|(O)`.
+* {forward}`TauCeti.VarifoldTendsto.grassmannBundle_iSup_weight_ne_top`: a convergent sequence of
+  varifolds has locally bounded mass, $`\sup_j \|V_j\|(K) < \infty` for every compact
+  $`K \subseteq B`.
+* {forward}`TauCeti.grassmannBundle.exists_subseq_varifoldTendsto`: *compactness*, every sequence of
+  varifolds with $`\sup_j \|V_j\|(K) < \infty` for each compact $`K \subseteq B` has a subsequence
+  converging to a varifold.
+* {forward}`TauCeti.VarifoldTendsto.grassmannBundle_restrictOpens`: convergence commutes with
+  restriction to an open $`W \subseteq B`, and
+  {forward}`TauCeti.grassmannBundle.varifoldTendsto_iff_forall_restrictOpens`: convergence is local,
+  it holds exactly when it holds on every set of an open cover of $`B`.
 
 ## References
 
-* L. Simon, *Lectures on Geometric Measure Theory*, Theorem 4.4 and §38.
+* L. Simon, _Lectures on Geometric Measure Theory_, Theorem 4.4 and §38.
 -/
 
 public section
@@ -60,16 +66,16 @@ variable {B F : Type*} {E : B → Type*} [TopologicalSpace B]
   {V : ℕ → Measure (grassmannBundle F E k)} {V' : Measure (grassmannBundle F E k)}
 
 omit [SecondCountableTopology B] in
-/-- **Weights converge**: if varifolds `V_j → V`, then `‖V_j‖ → ‖V‖` against compactly supported
-continuous functions on the base. -/
+/-- *Weights converge*: if varifolds $`V_j \to V`, then $`\|V_j\| \to \|V\|` against compactly
+supported continuous functions on the base. -/
 theorem _root_.TauCeti.VarifoldTendsto.grassmannBundle_weight (h : VarifoldTendsto V V') :
     VarifoldTendsto (fun n ↦ grassmannBundle.weight (V n)) (grassmannBundle.weight V') := by
   have hπ := (isProperMap_iff_tendsto_cocompact.1 (isProperMap_proj F E k)).2
   simpa [weight_def] using h.map ⟨⟨proj, continuous_proj⟩, hπ⟩
 
 omit [SecondCountableTopology B] in
-/-- **Locally bounded mass**: along a convergent sequence of varifolds, the weights of each compact
-subset of the base are bounded uniformly in `n`. -/
+/-- *Locally bounded mass*: along a convergent sequence of varifolds, the weights of each compact
+subset of the base are bounded uniformly in $`n`. -/
 theorem _root_.TauCeti.VarifoldTendsto.grassmannBundle_iSup_weight_ne_top
     [∀ n, IsFiniteMeasureOnCompacts (V n)] (h : VarifoldTendsto V V') {K : Set B}
     (hK : IsCompact K) :
@@ -77,8 +83,8 @@ theorem _root_.TauCeti.VarifoldTendsto.grassmannBundle_iSup_weight_ne_top
   simp only [weight_apply hK.measurableSet]
   exact VarifoldTendsto.iSup_measure_ne_top h ((isProperMap_proj F E k).isCompact_preimage hK)
 
-/-- **Upper semicontinuity of the weights on compact sets**: along a convergent sequence of
-varifolds, `lim sup ‖V_j‖(C) ≤ ‖V‖(C)` for compact `C ⊆ B`. -/
+/-- *Upper semicontinuity of the weights on compact sets*: along a convergent sequence of
+varifolds, $`\lim \sup \|V_j\|(C) \le \|V\|(C)` for compact $`C \subseteq B`. -/
 theorem _root_.TauCeti.VarifoldTendsto.grassmannBundle_limsup_weight_le
     [∀ n, IsFiniteMeasureOnCompacts (V n)] [IsFiniteMeasureOnCompacts V']
     (h : VarifoldTendsto V V') {C : Set B} (hC : IsCompact C) :
@@ -86,8 +92,8 @@ theorem _root_.TauCeti.VarifoldTendsto.grassmannBundle_limsup_weight_le
   simp only [weight_apply hC.measurableSet]
   exact VarifoldTendsto.limsup_measure_le h ((isProperMap_proj F E k).isCompact_preimage hC)
 
-/-- **Lower semicontinuity of the weights on open sets**: along a convergent sequence of
-varifolds with limit a varifold, `‖V‖(O) ≤ lim inf ‖V_j‖(O)` for open `O ⊆ B`. -/
+/-- *Lower semicontinuity of the weights on open sets*: along a convergent sequence of
+varifolds with limit a varifold, $`\|V\|(O) \le \lim \inf \|V_j\|(O)` for open $`O \subseteq B`. -/
 theorem _root_.TauCeti.VarifoldTendsto.grassmannBundle_weight_le_liminf
     [IsFiniteMeasureOnCompacts V'] (h : VarifoldTendsto V V') {O : Set B} (hO : IsOpen O) :
     grassmannBundle.weight V' O ≤ liminf (fun n ↦ grassmannBundle.weight (V n) O) atTop := by
@@ -96,8 +102,8 @@ theorem _root_.TauCeti.VarifoldTendsto.grassmannBundle_weight_le_liminf
   simp only [weight_apply hO.measurableSet]
   exact VarifoldTendsto.le_liminf_measure h (hO.preimage (continuous_proj))
 
-/-- **Compactness of varifolds.** A sequence of varifolds on `G_k(E)` whose weights are bounded on
-each compact subset of the base, uniformly in `n`, has a subsequence converging to a varifold. -/
+/-- *Compactness of varifolds.* A sequence of varifolds on $`G_k(E)` whose weights are bounded on
+each compact subset of the base, uniformly in $`n`, has a subsequence converging to a varifold. -/
 theorem exists_subseq_varifoldTendsto (V : ℕ → Measure (grassmannBundle F E k))
     (hV : ∀ K : Set B, IsCompact K → ⨆ n, grassmannBundle.weight (V n) K ≠ ∞) :
     ∃ (V' : Measure (grassmannBundle F E k)) (φ : ℕ → ℕ), IsFiniteMeasureOnCompacts V' ∧
@@ -116,8 +122,8 @@ theorem exists_subseq_varifoldTendsto (V : ℕ → Measure (grassmannBundle F E 
 
 omit [SecondCountableTopology B] [LocallyCompactSpace B] [MeasurableSpace B]
   [BorelSpace B] in
-/-- **Convergence commutes with restriction to open sets**: if varifolds `V_j → V` on `B`, then
-their restrictions to an open `W ⊆ B` converge to the restriction of `V`. -/
+/-- *Convergence commutes with restriction to open sets*: if varifolds $`V_j \to V` on {lean}`B`,
+then their restrictions to an open $`W \subseteq B` converge to the restriction of {lean}`V`. -/
 theorem _root_.TauCeti.VarifoldTendsto.grassmannBundle_restrictOpens (h : VarifoldTendsto V V')
     {W : Set B} (hW : IsOpen W) :
     VarifoldTendsto (fun n ↦ grassmannBundle.restrictOpens W (V n))
@@ -126,8 +132,8 @@ theorem _root_.TauCeti.VarifoldTendsto.grassmannBundle_restrictOpens (h : Varifo
     TauCeti.VarifoldTendsto.comap h (isOpenEmbedding_inclusion W hW)
 
 omit [SecondCountableTopology B] [MeasurableSpace B] [BorelSpace B] in
-/-- **Locality of convergence**: for an open cover `U` of the base, varifolds `V_j → V` on `B`
-exactly when their restrictions converge on every `U i`. -/
+/-- *Locality of convergence*: for an open cover {lean}`U` of the base, varifolds $`V_j \to V` on
+{lean}`B` exactly when their restrictions converge on every $`U(i)`. -/
 theorem varifoldTendsto_iff_forall_restrictOpens [∀ n, IsFiniteMeasureOnCompacts (V n)]
     [IsFiniteMeasureOnCompacts V'] {ι : Type*} {U : ι → Set B} (hU : ∀ i, IsOpen (U i))
     (hcover : ⋃ i, U i = univ) :

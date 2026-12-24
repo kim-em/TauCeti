@@ -9,72 +9,78 @@ public import Mathlib.RingTheory.Polynomial.Resultant.Basic
 public import TauCeti.RingTheory.Polynomial.IrreducibleBasis.Basic
 public import TauCeti.RingTheory.MvPolynomial.Discriminant.Basic
 import TauCeti.Algebra.Polynomial.Degree.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The McCallum projection set
 
-Let `F` be a finite family of polynomials in one distinguished variable over a commutative ring
-`R` with a normalized gcd, and let `B` be a basis of `F`: in McCallum's setting, a finite set of
+Let $`F` be a finite family of polynomials in one distinguished variable over a commutative ring
+$`R` with a normalized gcd, and let $`B` be a basis of $`F`: in McCallum's setting, a finite set of
 primitive, squarefree, pairwise coprime polynomials of positive degree whose products of powers
-recover the members of `F` up to their contents. The McCallum projection `F.mcCallumProjection B`
-is the finite subset of `R` consisting of
+recover the members of $`F` up to their contents. The McCallum projection
+{forward}`Finset.mcCallumProjection` of $`F` and $`B` is the finite subset of $`R` consisting of
 
-* the content `f.content` of every member `f ∈ F`;
-* every coefficient `b.coeff i`, `i ≤ b.natDegree`, of every member `b ∈ B`;
-* the discriminant `b.discr` of every member `b ∈ B`;
-* the resultant `resultant b b'` of every pair of distinct members `b, b' ∈ B`, in both orders
-  (which differ only by a sign).
+* the content $`\operatorname{content}(f)` of every member $`f \in F`;
+* every coefficient $`\operatorname{coeff}(b, i)`, $`i \le \operatorname{natDegree}(b)`, of every
+  member $`b \in B`;
+* the discriminant $`\operatorname{discr}(b)` of every member $`b \in B`;
+* the resultant $`\operatorname{resultant}(b, b')` of every pair of distinct members $`b, b' \in B`,
+  in both orders (which differ only by a sign).
 
-The intended coefficient ring is `R = MvPolynomial (Fin n) ℝ` with `B` an irreducible basis of
-`F` (`Finset.IsIrreducibleBasis`), or more generally a squarefree basis
-(`Finset.IsSquarefreeBasis`). Mathlib fixes no normalization on `MvPolynomial`; any
-`NormalizedGCDMonoid` structure may be chosen, and changing it changes each content only by a
+The intended coefficient ring is {forward_lean}`R = MvPolynomial (Fin n) ℝ` with $`B` an irreducible
+basis of $`F` ({name}`Finset.IsIrreducibleBasis`), or more generally a squarefree basis
+({name}`Finset.IsSquarefreeBasis`). Mathlib fixes no normalization on {name}`MvPolynomial`; any
+{name}`NormalizedGCDMonoid` structure may be chosen, and changing it changes each content only by a
 unit factor.
 
-Unlike the Collins projection `Finset.collinsProjection`, no reducta and no subresultant
-coefficients beyond resultants and discriminants are taken. McCallum proves that this smaller set
-suffices for lifting over a base cell on which every element of the projection is
-order-invariant (rather than merely sign-invariant) and no member of the basis is nullified. The
-contents are always included, so that information about the members of `F` is not lost when
-passing to the basis.
+Unlike the Collins projection
+{name (scope := "TauCeti.Geometry.RealAlgebraic.Projection.Collins")}`Finset.collinsProjection`, no
+reducta and no subresultant coefficients beyond resultants and discriminants are taken. McCallum
+proves that this smaller set suffices for lifting over a base cell on which every element of the
+projection is order-invariant (rather than merely sign-invariant) and no member of the basis is
+nullified. The contents are always included, so that information about the members of $`F` is not
+lost when passing to the basis.
 
 The projection depends on the choice of basis only up to associates: two irreducible bases of
 the same family give projections whose elements are associated to one another
-(`Finset.IsIrreducibleBasis.exists_associated_mem_mcCallumProjection`). Since associated
+({forward}`Finset.IsIrreducibleBasis.exists_associated_mem_mcCallumProjection`). Since associated
 multivariate polynomials over a field differ by a nonzero constant factor, whether every element
 of the projection is sign-invariant, or order-invariant, on a set does not depend on the basis.
 
-Specializing the base coordinates is a ring homomorphism `φ : R →+* A`. The last section shows
-that the zero pattern of the projection under a specialization fixes the degrees and the
-nullified members of both the basis and the family: if the same elements of the projection
-vanish under `φ` and `ψ`, then every member of the basis, and every member of the family, has the
-same degree after either specialization, and is nullified by `φ` exactly when it is nullified by
-`ψ`.
+Specializing the base coordinates is a ring homomorphism $`\varphi` from $`R` to $`A`. The last
+section shows that the zero pattern of the projection under a specialization fixes the degrees and
+the nullified members of both the basis and the family: if the same elements of the projection
+vanish under $`\varphi` and $`\psi`, then every member of the basis, and every member of the family,
+has the same degree after either specialization, and is nullified by $`\varphi` exactly when it is
+nullified by $`\psi`.
 
 The discriminant of the product of any subfamily of a squarefree basis has constant
 ambient order wherever the projection does
-(`Finset.IsSquarefreeBasis.orderAt_discr_prod_eq_of_mcCallumProjection`). Together with
-`Finset.IsSquarefreeBasis.discr_prod_ne_zero`, this supplies the discriminant hypotheses
+({forward}`Finset.IsSquarefreeBasis.orderAt_discr_prod_eq_of_mcCallumProjection`). Together with
+{name}`Finset.IsSquarefreeBasis.discr_prod_ne_zero`, this supplies the discriminant hypotheses
 for applying a single-polynomial delineability theorem to the active basis product.
 
 ## Main definitions and results
 
-* `Finset.mcCallumProjection`: the McCallum projection of a family with respect to a basis.
-* `Finset.mem_mcCallumProjection`: the explicit description of its elements.
-* `Finset.mcCallumProjection_mono`: the projection is monotone in the family and the basis.
-* `Finset.IsIrreducibleBasis.exists_associated_mem_mcCallumProjection`: independence of the
+* {forward}`Finset.mcCallumProjection`: the McCallum projection of a family with respect to a basis.
+* {forward}`Finset.mem_mcCallumProjection`: the explicit description of its elements.
+* {forward}`Finset.mcCallumProjection_mono`: the projection is monotone in the family and the basis.
+* {forward}`Finset.IsIrreducibleBasis.exists_associated_mem_mcCallumProjection`: independence of the
   basis up to associates.
-* `Finset.natDegree_map_eq_of_mcCallumProjection`, `Finset.map_eq_zero_iff_of_mcCallumProjection`:
-  two specializations under which the same elements of the projection vanish give every member
-  of the basis the same degree, and nullify the same members of the basis.
-* `Finset.IsSquarefreeBasis.natDegree_map_eq_of_mcCallumProjection`,
-  `Finset.IsSquarefreeBasis.map_eq_zero_iff_of_mcCallumProjection`: the same for the members of
-  the family, when the basis is a squarefree basis.
+* {forward}`Finset.natDegree_map_eq_of_mcCallumProjection`,
+  {forward}`Finset.map_eq_zero_iff_of_mcCallumProjection`: two specializations under which the same
+  elements of the projection vanish give every member of the basis the same degree, and nullify the
+  same members of the basis.
+* {forward}`Finset.IsSquarefreeBasis.natDegree_map_eq_of_mcCallumProjection`,
+  {forward}`Finset.IsSquarefreeBasis.map_eq_zero_iff_of_mcCallumProjection`: the same for the
+  members of the family, when the basis is a squarefree basis.
 
 ## References
 
-* S. McCallum, *An improved projection operation for cylindrical algebraic decomposition*, in
-  *Quantifier Elimination and Cylindrical Algebraic Decomposition*, Springer (1998), 242–268.
+* S. McCallum, _An improved projection operation for cylindrical algebraic decomposition_, in
+  _Quantifier Elimination and Cylindrical Algebraic Decomposition_, Springer (1998), 242–268.
 -/
 
 public section
@@ -85,10 +91,10 @@ namespace Finset
 
 variable {R : Type*} [CommRing R] [NormalizedGCDMonoid R]
 
-/-- The McCallum projection of the family `F` with respect to the basis `B`: the contents of the
-members of `F`, together with the coefficients and discriminants of the members of `B` and the
-resultants of pairs of distinct members of `B`. Resultants and discriminants are taken at the
-actual degrees. -/
+/-- The McCallum projection of the family {lean}`F` with respect to the basis {lean}`B`: the
+contents of the members of {lean}`F`, together with the coefficients and discriminants of the
+members of {lean}`B` and the resultants of pairs of distinct members of {lean}`B`. Resultants and
+discriminants are taken at the actual degrees. -/
 noncomputable def mcCallumProjection (F B : Finset R[X]) : Finset R := by
   classical
   exact F.image content ∪ (B.biUnion fun b ↦ (range (b.natDegree + 1)).image b.coeff) ∪
@@ -150,9 +156,9 @@ theorem mcCallumProjection_mono (hF : F ⊆ F') (hB : B ⊆ B') :
 
 namespace IsIrreducibleBasis
 
-/-- **Independence of the basis.** For two irreducible bases `B` and `B'` of the same family,
-every element of the McCallum projection with respect to `B'` is associated to an element of the
-McCallum projection with respect to `B`. -/
+/-- *Independence of the basis.* For two irreducible bases {lean}`B` and {lean}`B'` of the same
+family, every element of the McCallum projection with respect to {lean}`B'` is associated to an
+element of the McCallum projection with respect to {lean}`B`. -/
 theorem exists_associated_mem_mcCallumProjection (hB : F.IsIrreducibleBasis B)
     (hB' : F.IsIrreducibleBasis B') {a : R} (ha : a ∈ F.mcCallumProjection B') :
     ∃ a' ∈ F.mcCallumProjection B, Associated a a' := by
@@ -179,23 +185,23 @@ end IsIrreducibleBasis
 
 /-! ### Specialization
 
-Throughout, `φ` and `ψ` are two specializations under which the same elements of the McCallum
-projection vanish. The statements about the basis hold for specializations into arbitrary
+Throughout, $`\varphi` and $`\psi` are two specializations under which the same elements of the
+McCallum projection vanish. The statements about the basis hold for specializations into arbitrary
 commutative rings; the statements about the family are over domains. -/
 
 section Specialization
 
 variable {A A' : Type*} [CommRing A] [CommRing A'] {φ : R →+* A} {ψ : R →+* A'}
 
-/-- If the same elements of the McCallum projection vanish under `φ` and `ψ`, then a member of the
-basis is nullified by `φ` exactly when it is nullified by `ψ`. -/
+/-- If the same elements of the McCallum projection vanish under {lean}`φ` and {lean}`ψ`, then a
+member of the basis is nullified by {lean}`φ` exactly when it is nullified by {lean}`ψ`. -/
 theorem map_eq_zero_iff_of_mcCallumProjection
     (h : ∀ a ∈ F.mcCallumProjection B, φ a = 0 ↔ ψ a = 0) (hb : b ∈ B) :
     b.map φ = 0 ↔ b.map ψ = 0 :=
   map_eq_zero_iff_of_map_coeff_eq_zero_iff fun _ hi ↦ h _ (coeff_mem_mcCallumProjection hb hi)
 
-/-- If the same elements of the McCallum projection vanish under `φ` and `ψ`, then every member of
-the basis has the same degree after either specialization. -/
+/-- If the same elements of the McCallum projection vanish under {lean}`φ` and {lean}`ψ`, then every
+member of the basis has the same degree after either specialization. -/
 theorem natDegree_map_eq_of_mcCallumProjection
     (h : ∀ a ∈ F.mcCallumProjection B, φ a = 0 ↔ ψ a = 0) (hb : b ∈ B) :
     (b.map φ).natDegree = (b.map ψ).natDegree :=
@@ -205,8 +211,9 @@ namespace IsSquarefreeBasis
 
 variable [IsDomain A] [IsDomain A']
 
-/-- If the same elements of the McCallum projection vanish under specializations `φ` and `ψ` into
-domains, then a member of the family is nullified by `φ` exactly when it is nullified by `ψ`. -/
+/-- If the same elements of the McCallum projection vanish under specializations {lean}`φ` and
+{lean}`ψ` into domains, then a member of the family is nullified by {lean}`φ` exactly when it is
+nullified by {lean}`ψ`. -/
 theorem map_eq_zero_iff_of_mcCallumProjection (hB : F.IsSquarefreeBasis B)
     (h : ∀ a ∈ F.mcCallumProjection B, φ a = 0 ↔ ψ a = 0) (hf : f ∈ F) :
     f.map φ = 0 ↔ f.map ψ = 0 := by
@@ -221,8 +228,9 @@ theorem map_eq_zero_iff_of_mcCallumProjection (hB : F.IsSquarefreeBasis B)
   exact or_congr_right <| exists_congr fun b ↦ and_congr_right fun hb ↦
     and_congr_left fun _ ↦ Finset.map_eq_zero_iff_of_mcCallumProjection h hb
 
-/-- If the same elements of the McCallum projection vanish under specializations `φ` and `ψ` into
-domains, then every member of the family has the same degree after either specialization. -/
+/-- If the same elements of the McCallum projection vanish under specializations {lean}`φ` and
+{lean}`ψ` into domains, then every member of the family has the same degree after either
+specialization. -/
 theorem natDegree_map_eq_of_mcCallumProjection (hB : F.IsSquarefreeBasis B)
     (h : ∀ a ∈ F.mcCallumProjection B, φ a = 0 ↔ ψ a = 0) (hf : f ∈ F) :
     (f.map φ).natDegree = (f.map ψ).natDegree := by

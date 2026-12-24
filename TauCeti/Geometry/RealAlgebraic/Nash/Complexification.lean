@@ -10,6 +10,9 @@ public import TauCeti.Analysis.Analytic.Complexification.Basic
 public import TauCeti.Analysis.Complex.Euclidean.Space
 import TauCeti.Analysis.Analytic.Polynomial.Basic
 import TauCeti.Order.Filter.Germ.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Realification of holomorphic algebraic germs
@@ -19,23 +22,23 @@ polynomial relation are Nash in the doubled real coordinates. In particular a ho
 extension of a Nash germ has Nash real and imaginary parts. This is the algebraic
 realification needed to use holomorphic root clusters in real Nash geometry.
 
-The coordinates are those of `TauCeti.complexToRealPi`: the first block gives the real
+The coordinates are those of {name}`TauCeti.complexToRealPi`: the first block gives the real
 parts and the second block the imaginary parts. The polynomial relation extends from the
 real locus by holomorphic uniqueness. Algebraic descent gives separate real polynomial
 relations for the two components, including on the singular locus of the original relation.
 
 ## Main declarations
 
-* `AnalyticAt.isNashAt_re_im_of_polynomial_relation`: realification of a holomorphic
+* {forward}`AnalyticAt.isNashAt_re_im_of_polynomial_relation`: realification of a holomorphic
   algebraic germ, at any complex point.
-* `TauCeti.IsNashAt.complexification_re_im`: Nashness of the components of any holomorphic
+* {forward}`TauCeti.IsNashAt.complexification_re_im`: Nashness of the components of any holomorphic
   extension of a real Nash germ.
-* `TauCeti.IsNashAt.exists_complexification`: a conjugation-invariant holomorphic extension
+* {forward}`TauCeti.IsNashAt.exists_complexification`: a conjugation-invariant holomorphic extension
   with semialgebraic domain and graph, inside any prescribed neighborhood.
 
 ## References
 
-* J. Bochnak, M. Coste, M.-F. Roy, *Real Algebraic Geometry*, Springer, 1998,
+* J. Bochnak, M. Coste, M.-F. Roy, _Real Algebraic Geometry_, Springer, 1998,
   Section 8.1 (Nash functions).
 -/
 

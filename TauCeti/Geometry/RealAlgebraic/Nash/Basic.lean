@@ -14,19 +14,23 @@ import Mathlib.Analysis.Analytic.Polynomial
 import Mathlib.RingTheory.Algebraic.Integral
 import TauCeti.Analysis.Analytic.Germ
 import TauCeti.Order.Filter.Germ.MvPolynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nash germs
 
-A real function `f` on `σ → ℝ` is a *Nash germ* at `x` (`TauCeti.IsNashAt`) if it is analytic at
-`x` and satisfies a nonzero polynomial relation `P (y, f y) = 0` for all `y` near `x`. The
-relation `P` is a polynomial in the value variable `t` whose coefficients are polynomials in the
-coordinates `y`, that is, an element `P : (MvPolynomial σ ℝ)[X]` of `ℝ[y][t] ≃ ℝ[y, t]`. Both the
-polynomial and the neighbourhood may depend on `x`. A function on an open set is a Nash function
-when its germ at every point is a Nash germ. Nash functions are the analytic functions of real
-algebraic geometry; classically, an analytic function on an open semialgebraic set is Nash exactly
-when its graph is semialgebraic (Bochnak–Coste–Roy, Section 8.1), a criterion not proved
-here.
+A real function $`f` on $`\sigma \to \mathbb{R}` is a _Nash germ_ at $`x`
+({forward}`TauCeti.IsNashAt`) if it is analytic at $`x` and satisfies a nonzero polynomial relation
+$`P(y, f(y)) = 0` for all $`y` near $`x`. The relation $`P` is a polynomial in the value variable
+$`t` whose coefficients are polynomials in the coordinates $`y`, that is, an element
+$`P : (\operatorname{MvPolynomial}(\sigma, \mathbb{R}))[X]` of
+$`\mathbb{R}[y][t] \simeq \mathbb{R}[y, t]`. Both the polynomial and the neighbourhood may depend on
+$`x`. A function on an open set is a Nash function when its germ at every point is a Nash germ. Nash
+functions are the analytic functions of real algebraic geometry; classically, an analytic function
+on an open semialgebraic set is Nash exactly when its graph is semialgebraic (Bochnak–Coste–Roy,
+Section 8.1), a criterion not proved here.
 
 This file proves that being a Nash germ is a property of the germ, that it propagates to nearby
 points, and that Nash germs form a subring of the analytic germs that is closed under inverses of
@@ -39,33 +43,36 @@ nonvanishing germs and under exact division inside analytic germs:
 * the inverse and quotients of Nash germs are Nash germs where the denominator does not vanish,
   and an analytic quotient of a Nash germ by a nonzero Nash germ is again a Nash germ.
 
-The algebraic closure properties come from Mathlib's algebraic elements of an algebra over a
-domain (`IsAlgebraic.add`, `IsAlgebraic.mul`, `IsAlgebraic.invOf`, `IsAlgebraic.of_mul`): a
-polynomial relation near `x` is exactly algebraicity of the germ of `f` at `x` over `ℝ[y]`, where
-polynomials act on germs as polynomial functions (`Filter.Germ.isAlgebraic_coe_iff` and
-`TauCeti.analyticGerms.isAlgebraic_ofAnalyticAt_iff`), and the ring of analytic germs
-`TauCeti.analyticGerms ℝ x` is an integral domain by the identity principle.
+The algebraic closure properties come from Mathlib's algebraic elements of an algebra over a domain
+({name}`IsAlgebraic.add`, {name}`IsAlgebraic.mul`, {name}`IsAlgebraic.invOf`,
+{name}`IsAlgebraic.of_mul`): a polynomial relation near $`x` is exactly algebraicity of the germ of
+$`f` at $`x` over $`\mathbb{R}[y]`, where polynomials act on germs as polynomial functions
+({name}`Filter.Germ.isAlgebraic_coe_iff` and
+{name}`TauCeti.analyticGerms.isAlgebraic_ofAnalyticAt_iff`), and the ring of analytic germs
+{name}`TauCeti.analyticGerms` over ℝ at $`x` is an integral domain by the identity principle.
 
 ## Main declarations
 
-* `TauCeti.IsNashAt f x`: `f` is a Nash germ at `x`.
-* `TauCeti.isNashAt_iff_exists_mem_nhds`: the neighbourhood form, an analytic function with a
-  polynomial relation on a whole neighbourhood of `x`.
-* `TauCeti.IsNashAt.congr`: Nash germs depend only on the germ.
-* `TauCeti.IsNashAt.eventually_isNashAt`: a Nash germ at `x` is a Nash germ at every nearby point.
-* `MvPolynomial.isNashAt_eval`, `LinearMap.isNashAt`, `ContinuousLinearMap.isNashAt`,
-  `LinearMap.isNashAt_apply`, `ContinuousLinearMap.isNashAt_apply`: polynomial and linear Nash
-  germs.
-* `TauCeti.IsNashAt.add`, `TauCeti.IsNashAt.mul`, `TauCeti.IsNashAt.eval_monicOfCoeff`,
-  `TauCeti.IsNashAt.inv`, `TauCeti.IsNashAt.div`, `TauCeti.IsNashAt.of_eventuallyEq_mul_left`,
-  `TauCeti.IsNashAt.of_eventuallyEq_mul_right`: the algebraic and exact-division closure
+* {forward}`TauCeti.IsNashAt` f x: $`f` is a Nash germ at $`x`.
+* {forward}`TauCeti.isNashAt_iff_exists_mem_nhds`: the neighbourhood form, an analytic function with
+  a polynomial relation on a whole neighbourhood of $`x`.
+* {forward}`TauCeti.IsNashAt.congr`: Nash germs depend only on the germ.
+* {forward}`TauCeti.IsNashAt.eventually_isNashAt`: a Nash germ at $`x` is a Nash germ at every
+  nearby point.
+* {forward}`MvPolynomial.isNashAt_eval`, {forward}`LinearMap.isNashAt`,
+  {forward}`ContinuousLinearMap.isNashAt`, {forward}`LinearMap.isNashAt_apply`,
+  {forward}`ContinuousLinearMap.isNashAt_apply`: polynomial and linear Nash germs.
+* {forward}`TauCeti.IsNashAt.add`, {forward}`TauCeti.IsNashAt.mul`,
+  {forward}`TauCeti.IsNashAt.eval_monicOfCoeff`, {forward}`TauCeti.IsNashAt.inv`,
+  {forward}`TauCeti.IsNashAt.div`, {forward}`TauCeti.IsNashAt.of_eventuallyEq_mul_left`,
+  {forward}`TauCeti.IsNashAt.of_eventuallyEq_mul_right`: the algebraic and exact-division closure
   properties.
 
 ## References
 
-* J. Bochnak, M. Coste, M.-F. Roy, *Real Algebraic Geometry*, Ergebnisse der Mathematik und ihrer
+* J. Bochnak, M. Coste, M.-F. Roy, _Real Algebraic Geometry_, Ergebnisse der Mathematik und ihrer
   Grenzgebiete (3) 36, Springer, 1998, Section 8.1 (Nash functions).
-* J. M. Ruiz, *The Basic Theory of Power Series*, Advanced Lectures in Mathematics, Vieweg, 1993,
+* J. M. Ruiz, _The Basic Theory of Power Series_, Advanced Lectures in Mathematics, Vieweg, 1993,
   Chapter III.
 -/
 
@@ -77,15 +84,17 @@ namespace TauCeti
 
 variable {σ : Type*} [Fintype σ] {f g : (σ → ℝ) → ℝ} {x : σ → ℝ}
 
-/-- A real function `f` on `σ → ℝ` is a *Nash germ* at `x` if it is analytic at `x` and satisfies
-a nonzero polynomial relation `P (y, f y) = 0` for all `y` near `x`. Here
-`P : (MvPolynomial σ ℝ)[X]` is a polynomial in the value variable whose coefficients are
-polynomials in the coordinates, and `P (y, t)` is `(P.map (MvPolynomial.eval y)).eval t`. -/
+/-- A real function {lean}`f` on $`\sigma \to \mathbb{R}` is a _Nash germ_ at {lean}`x` if it is
+analytic at {lean}`x` and satisfies a nonzero polynomial relation $`P(y, f(y)) = 0` for all $`y`
+near {lean}`x`. Here $`P : (\operatorname{MvPolynomial}(\sigma, \mathbb{R}))[X]` is a polynomial in
+the value variable whose coefficients are polynomials in the coordinates, and $`P(y, t)` is
+{lean}`fun (P : (MvPolynomial σ ℝ)[X]) (y : σ → ℝ) (t : ℝ) => (P.map (MvPolynomial.eval y)).eval t`.
+-/
 def IsNashAt (f : (σ → ℝ) → ℝ) (x : σ → ℝ) : Prop :=
   AnalyticAt ℝ f x ∧ ∃ P : (MvPolynomial σ ℝ)[X], P ≠ 0 ∧
     ∀ᶠ y in 𝓝 x, (P.map (MvPolynomial.eval y)).eval (f y) = 0
 
-/-- Unfolding `TauCeti.IsNashAt`. -/
+/-- Unfolding {name}`TauCeti.IsNashAt`. -/
 theorem isNashAt_iff : IsNashAt f x ↔ AnalyticAt ℝ f x ∧ ∃ P : (MvPolynomial σ ℝ)[X], P ≠ 0 ∧
     ∀ᶠ y in 𝓝 x, (P.map (MvPolynomial.eval y)).eval (f y) = 0 :=
   Iff.rfl
@@ -94,8 +103,8 @@ theorem isNashAt_iff : IsNashAt f x ↔ AnalyticAt ℝ f x ∧ ∃ P : (MvPolyno
 theorem IsNashAt.analyticAt (hf : IsNashAt f x) : AnalyticAt ℝ f x :=
   hf.1
 
-/-- A Nash germ at `x` is an analytic function on a neighbourhood `U` of `x` satisfying a single
-nonzero polynomial relation `P (y, f y) = 0` at every point `y ∈ U`. -/
+/-- A Nash germ at {lean}`x` is an analytic function on a neighbourhood $`U` of {lean}`x` satisfying
+a single nonzero polynomial relation $`P(y, f(y)) = 0` at every point $`y \in U`. -/
 theorem isNashAt_iff_exists_mem_nhds : IsNashAt f x ↔ ∃ U ∈ 𝓝 x, AnalyticOnNhd ℝ f U ∧
     ∃ P : (MvPolynomial σ ℝ)[X], P ≠ 0 ∧ ∀ y ∈ U, (P.map (MvPolynomial.eval y)).eval (f y) = 0 := by
   constructor
@@ -109,12 +118,12 @@ theorem IsNashAt.congr (hf : IsNashAt f x) (hg : f =ᶠ[𝓝 x] g) : IsNashAt g 
   obtain ⟨hfa, P, hP, hrel⟩ := hf
   exact ⟨hfa.congr hg, P, hP, (hrel.and hg).mono fun y hy ↦ hy.2 ▸ hy.1⟩
 
-/-- Functions with the same germ at `x` are Nash germs at `x` together. -/
+/-- Functions with the same germ at {lean}`x` are Nash germs at {lean}`x` together. -/
 theorem _root_.Filter.EventuallyEq.isNashAt_iff (hg : f =ᶠ[𝓝 x] g) :
     IsNashAt f x ↔ IsNashAt g x :=
   ⟨fun hf ↦ hf.congr hg, fun hg' ↦ hg'.congr hg.symm⟩
 
-/-- A Nash germ at `x` is a Nash germ at every point near `x`. -/
+/-- A Nash germ at {lean}`x` is a Nash germ at every point near {lean}`x`. -/
 theorem IsNashAt.eventually_isNashAt (hf : IsNashAt f x) : ∀ᶠ y in 𝓝 x, IsNashAt f y := by
   obtain ⟨hfa, P, hP, hrel⟩ := hf
   filter_upwards [hfa.eventually_analyticAt, hrel.eventually_nhds] with y hy hy'
@@ -197,8 +206,8 @@ theorem _root_.Finset.isNashAt_prod {ι : Type*} {F : ι → (σ → ℝ) → �
     (h : ∀ i ∈ N, IsNashAt (F i) x) : IsNashAt (∏ i ∈ N, F i) x :=
   Finset.prod_induction _ (IsNashAt · x) (fun _ _ ↦ .mul) (isNashAt_const 1) h
 
-/-- Evaluating a monic polynomial whose lower coefficients are Nash germs at `x` on a Nash germ
-`g` at `x` produces a Nash germ at `x`. -/
+/-- Evaluating a monic polynomial whose lower coefficients are Nash germs at {lean}`x` on a Nash
+germ {lean}`g` at {lean}`x` produces a Nash germ at {lean}`x`. -/
 theorem IsNashAt.eval_monicOfCoeff {d : ℕ} {c : Fin d → (σ → ℝ) → ℝ} {g : (σ → ℝ) → ℝ}
     {x : σ → ℝ} (hc : ∀ i, IsNashAt (c i) x) (hg : IsNashAt g x) :
     IsNashAt (fun y ↦ (Polynomial.monicOfCoeff (fun i ↦ c i y)).eval (g y)) x := by
@@ -239,7 +248,7 @@ theorem _root_.ContinuousLinearMap.isNashAt_apply {τ : Type*} (L : (σ → ℝ)
 
 /-! ### Inverses and exact division -/
 
-/-- The inverse of a Nash germ which does not vanish at `x` is a Nash germ at `x`. -/
+/-- The inverse of a Nash germ which does not vanish at {lean}`x` is a Nash germ at {lean}`x`. -/
 @[to_fun]
 theorem IsNashAt.inv (hf : IsNashAt f x) (h0 : f x ≠ 0) : IsNashAt f⁻¹ x := by
   have hmul : (f : Germ (𝓝 x) ℝ) * ↑f⁻¹ = 1 := by
@@ -259,8 +268,9 @@ theorem IsNashAt.div (hf : IsNashAt f x) (hg : IsNashAt g x) (h0 : g x ≠ 0) :
 
 attribute [local instance] analyticGerms.mvPolynomialAlgebra
 
-/-- **Exact division of Nash germs.** If `g =ᶠ[𝓝 x] f * u` with `f` and `g` Nash germs at `x`,
-`f` not identically zero near `x`, and `u` real analytic at `x`, then `u` is a Nash germ at `x`. -/
+/-- *Exact division of Nash germs.* If {lean}`g =ᶠ[𝓝 x] f * u` with {lean}`f` and {lean}`g` Nash
+germs at {lean}`x`, {lean}`f` not identically zero near {lean}`x`, and {lean}`u` real analytic at
+{lean}`x`, then {lean}`u` is a Nash germ at {lean}`x`. -/
 theorem IsNashAt.of_eventuallyEq_mul_left {u : (σ → ℝ) → ℝ}
     (hg : IsNashAt g x) (hf : IsNashAt f x) (hf0 : ¬ f =ᶠ[𝓝 x] 0)
     (hu : AnalyticAt ℝ u x) (h : g =ᶠ[𝓝 x] f * u) : IsNashAt u x := by
@@ -279,9 +289,10 @@ theorem IsNashAt.of_eventuallyEq_mul_left {u : (σ → ℝ) → ℝ}
   exact ⟨hu, analyticGerms.isAlgebraic_ofAnalyticAt_iff.1
     (IsAlgebraic.of_mul hfG_nz hfG_alg hfuG_alg)⟩
 
-/-- Right-factor version of `TauCeti.IsNashAt.of_eventuallyEq_mul_left`: if `g =ᶠ[𝓝 x] u * f` with
-`f` and `g` Nash germs at `x`, `f` not identically zero near `x`, and `u` real analytic at `x`,
-then `u` is a Nash germ at `x`. -/
+/-- Right-factor version of {name}`TauCeti.IsNashAt.of_eventuallyEq_mul_left`: if
+{lean}`g =ᶠ[𝓝 x] u * f` with {lean}`f` and {lean}`g` Nash germs at {lean}`x`, {lean}`f` not
+identically zero near {lean}`x`, and {lean}`u` real analytic at {lean}`x`, then {lean}`u` is a Nash
+germ at {lean}`x`. -/
 theorem IsNashAt.of_eventuallyEq_mul_right {u : (σ → ℝ) → ℝ}
     (hg : IsNashAt g x) (hf : IsNashAt f x) (hf0 : ¬ f =ᶠ[𝓝 x] 0)
     (hu : AnalyticAt ℝ u x) (h : g =ᶠ[𝓝 x] u * f) : IsNashAt u x :=

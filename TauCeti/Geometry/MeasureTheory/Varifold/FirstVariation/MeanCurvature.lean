@@ -16,56 +16,65 @@ import TauCeti.MeasureTheory.Measure.Decomposition.Lebesgue
 import TauCeti.MeasureTheory.Measure.Decomposition.RNDeriv
 import TauCeti.MeasureTheory.Measure.Typeclasses.Finite
 import TauCeti.MeasureTheory.Measure.WithDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The generalized mean curvature and boundary measure of a varifold
 
-Let `E` be a finite-dimensional real inner product space, `W ⊆ E` open and `V` a `k`-varifold on
-`W` with locally bounded first variation. Write `‖V‖` for its weight read on `W`, the measure
-`(Euclidean.weight V).comap (↑)`, and `‖δV‖`, `η` for the total variation measure and the polar
-vector field of the first variation (`Euclidean.firstVariationMeasure`,
-`Euclidean.firstVariationVector`). The Lebesgue decomposition of `‖δV‖` with respect to `‖V‖`
-splits it into an absolutely continuous part, with density `D_{‖V‖}‖δV‖`, and a singular part.
-This gives
+Let $`E` be a finite-dimensional real inner product space, $`W \subseteq E` open and $`V` a
+$`k`-varifold on $`W` with locally bounded first variation. Write $`\|V\|` for its weight read on
+$`W`, the measure {name}`Euclidean.weight` of $`V` pulled back to $`W` along the inclusion by
+{name}`MeasureTheory.Measure.comap`, and $`\|\delta V\|`, $`\eta` for the total variation measure
+and the polar vector field of the first variation ({name}`Euclidean.firstVariationMeasure`,
+{name}`Euclidean.firstVariationVector`). The Lebesgue decomposition of $`\|\delta V\|` with respect
+to $`\|V\|` splits it into an absolutely continuous part, with density $`D_{\|V\|}\|\delta V\|`, and
+a singular part. This gives
 
-* the **generalized boundary measure** `σ_V` (`Euclidean.generalizedBoundaryMeasure`), the
-  singular part of `‖δV‖`: a Radon measure, singular to `‖V‖`, on which `|η| = 1` almost
-  everywhere;
-* the **generalized mean curvature** `H_V = -(D_{‖V‖}‖δV‖) η`
-  (`Euclidean.generalizedMeanCurvature`), a strongly measurable field, locally `‖V‖`-integrable;
+* the *generalized boundary measure* $`\sigma_V` ({forward}`Euclidean.generalizedBoundaryMeasure`),
+  the singular part of $`\|\delta V\|`: a Radon measure, singular to $`\|V\|`, on which
+  $`|\eta| = 1` almost everywhere;
+* the *generalized mean curvature* $`H_V = -(D_{\|V\|}\|\delta V\|)\, \eta`
+  ({forward}`Euclidean.generalizedMeanCurvature`), a strongly measurable field, locally
+  $`\|V\|`-integrable;
 
-and the **Riesz decomposition of the first variation**
+and the *Riesz decomposition of the first variation*
 
-`δV(X) = -∫ ⟪H_V, X⟫ d‖V‖ + ∫ ⟪η, X⟫ dσ_V`,
+$`\delta V(X) = -\int \langle H_V, X \rangle \, d\|V\| + \int \langle \eta, X \rangle \, d\sigma_V`,
 
-for compactly supported continuous `X` through the extension `Euclidean.firstVariationExt`, and
-for `C¹` fields `X` directly (`Euclidean.firstVariation_eq_neg_integral_add_integral`), together
-with `‖δV‖ = |H_V| ‖V‖ + σ_V` (`Euclidean.firstVariationMeasure_eq_withDensity_add`). On a
-`‖V‖`-null set carrying `σ_V`, the field `η` is the generalized outward co-normal. The three objects
-are unique: any `H`, `σ` and `η'` with the same properties satisfy `σ = σ_V`, `H = H_V` at
-`‖V‖`-almost every point and `η' = η` at `σ`-almost every point. They generalize the mean curvature
-vector (with the trace convention, `k` times the averaged one), the boundary area measure and the
-outward unit co-normal of a smooth submanifold with boundary.
+for compactly supported continuous $`X` through the extension {name}`Euclidean.firstVariationExt`,
+and for $`C^1` fields $`X` directly
+({forward}`Euclidean.firstVariation_eq_neg_integral_add_integral`), together with
+$`\|\delta V\| = |H_V| \, \|V\| + \sigma_V`
+({forward}`Euclidean.firstVariationMeasure_eq_withDensity_add`). On a $`\|V\|`-null set carrying
+$`\sigma_V`, the field $`\eta` is the generalized outward co-normal. The three objects are unique:
+any $`H`, $`\sigma` and $`\eta'` with the same properties satisfy $`\sigma = \sigma_V`, $`H = H_V`
+at $`\|V\|`-almost every point and $`\eta' = \eta` at $`\sigma`-almost every point. They generalize
+the mean curvature vector (with the trace convention, $`k` times the averaged one), the boundary
+area measure and the outward unit co-normal of a smooth submanifold with boundary.
 
 ## Main results
 
-* `Euclidean.firstVariationExt_eq_neg_integral_add_integral`,
-  `Euclidean.firstVariation_eq_neg_integral_add_integral`: the Riesz decomposition.
-* `Euclidean.firstVariationMeasure_eq_withDensity_add`: `‖δV‖ = |H_V| ‖V‖ + σ_V`, and so
-  `‖δV‖(U) = ∫_U |H_V| d‖V‖ + σ_V(U)` on open sets
-  (`Euclidean.firstVariationMass_eq_setLIntegral_add`).
-* `Euclidean.eq_generalizedBoundaryMeasure`, `Euclidean.ae_eq_generalizedMeanCurvature`,
-  `Euclidean.ae_eq_firstVariationVector_of_eq_neg_integral_add_integral`: uniqueness.
-* `isStationary_iff_generalizedMeanCurvature_ae_eq_zero_and_generalizedBoundaryMeasure_eq_zero`
-  (in the namespace `Euclidean`): `V` is stationary if and only if `H_V = 0` almost everywhere
-  and `σ_V = 0`.
-* `Euclidean.forall_enorm_firstVariation_le_iff`: `|H_V| ≤ Λ` almost everywhere and `σ_V = 0` if
-  and only if `|δV(X)| ≤ Λ ∫ |X| d‖V‖` for every `X`.
+* {forward}`Euclidean.firstVariationExt_eq_neg_integral_add_integral`,
+  {forward}`Euclidean.firstVariation_eq_neg_integral_add_integral`: the Riesz decomposition.
+* {forward}`Euclidean.firstVariationMeasure_eq_withDensity_add`:
+  $`\|\delta V\| = |H_V| \, \|V\| + \sigma_V`, and so
+  $`\|\delta V\|(U) = \int_U |H_V| \, d\|V\| + \sigma_V(U)` on open sets
+  ({forward}`Euclidean.firstVariationMass_eq_setLIntegral_add`).
+* {forward}`Euclidean.eq_generalizedBoundaryMeasure`,
+  {forward}`Euclidean.ae_eq_generalizedMeanCurvature`,
+  {forward}`Euclidean.ae_eq_firstVariationVector_of_eq_neg_integral_add_integral`: uniqueness.
+* {forward (full := Euclidean.isStationary_iff_generalizedMeanCurvature_ae_eq_zero_and_generalizedBoundaryMeasure_eq_zero)}`isStationary_iff_generalizedMeanCurvature_ae_eq_zero_and_generalizedBoundaryMeasure_eq_zero`
+  (in the namespace Euclidean): $`V` is stationary if and only if $`H_V = 0` almost everywhere and
+  $`\sigma_V = 0`.
+* {forward}`Euclidean.forall_enorm_firstVariation_le_iff`: $`|H_V| \le \Lambda` almost everywhere
+  and $`\sigma_V = 0` if and only if $`|\delta V(X)| \le \Lambda \int |X| \, d\|V\|` for every $`X`.
 
 ## References
 
-* W. K. Allard, *On the first variation of a varifold*, Ann. of Math. 95 (1972), Section 4.
-* L. Simon, *Lectures on Geometric Measure Theory*, §39.
+* W. K. Allard, _On the first variation of a varifold_, Ann. of Math. 95 (1972), Section 4.
+* L. Simon, _Lectures on Geometric Measure Theory_, §39.
 -/
 
 public section
@@ -84,7 +93,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 /-! ### The generalized boundary measure and mean curvature -/
 
 /-- The total variation measure of the first variation has a Lebesgue decomposition with respect
-to the weight read on `W`. -/
+to the weight read on {lean}`W`. -/
 instance haveLebesgueDecomposition_firstVariationMeasure_comap_weight :
     (firstVariationMeasure V).HaveLebesgueDecomposition ((weight V).comap ((↑) : W → E)) := by
   by_cases hV : IsFiniteMeasureOnCompacts V
@@ -92,30 +101,33 @@ instance haveLebesgueDecomposition_firstVariationMeasure_comap_weight :
   · rw [(isStationary_of_not_isFiniteMeasureOnCompacts hV).firstVariationMeasure_eq_zero]
     infer_instance
 
-/-- The **generalized boundary measure** `σ_V` of a varifold `V` on an open set `W` of a Euclidean
-space: the singular part of the total variation measure `‖δV‖` with respect to the weight `‖V‖`,
-read on `W`. It is singular to `‖V‖` (`Euclidean.mutuallySingular_generalizedBoundaryMeasure`), and
-the polar vector field of `δV` has norm one at `σ_V`-almost every point, where it is the
-generalized outward co-normal (Simon, *Lectures on Geometric Measure Theory*, 39.4). -/
+/-- The *generalized boundary measure* $`\sigma_V` of a varifold {lean}`V` on an open set {lean}`W`
+of a Euclidean space: the singular part of the total variation measure $`\|\delta V\|` with respect
+to the weight $`\|V\|`, read on {lean}`W`. It is singular to $`\|V\|`
+({forward}`Euclidean.mutuallySingular_generalizedBoundaryMeasure`), and the polar vector field of
+$`\delta V` has norm one at $`\sigma_V`-almost every point, where it is the generalized outward
+co-normal (Simon, _Lectures on Geometric Measure Theory_, 39.4). -/
 def generalizedBoundaryMeasure (V : Measure (W × grassmannian ℝ E k)) : Measure W :=
   (firstVariationMeasure V).singularPart ((weight V).comap (↑))
 
-/-- Unfolding lemma for `Euclidean.generalizedBoundaryMeasure`. -/
+/-- Unfolding lemma for {name}`Euclidean.generalizedBoundaryMeasure`. -/
 theorem generalizedBoundaryMeasure_def (V : Measure (W × grassmannian ℝ E k)) :
     generalizedBoundaryMeasure V = (firstVariationMeasure V).singularPart ((weight V).comap (↑)) :=
   (rfl)
 
-/-- The **generalized mean curvature** `H_V` of a varifold `V` on an open set `W` of a Euclidean
-space: the vector field `-(D_{‖V‖}‖δV‖) η`, where `D_{‖V‖}‖δV‖` is the Radon–Nikodym derivative of
-the total variation measure `‖δV‖` with respect to the weight `‖V‖`, read on `W`, and `η` is the
-polar vector field of `δV`. If `V` has locally bounded first variation, then
-`δV(X) = -∫ ⟪H_V, X⟫ d‖V‖ + ∫ ⟪η, X⟫ dσ_V` (`Euclidean.firstVariation_eq_neg_integral_add_integral`;
-Simon, *Lectures on Geometric Measure Theory*, 39.4). -/
+/-- The *generalized mean curvature* $`H_V` of a varifold {lean}`V` on an open set {lean}`W` of a
+Euclidean space: the vector field $`-(D_{\|V\|}\|\delta V\|)\, \eta`, where $`D_{\|V\|}\|\delta V\|`
+is the Radon–Nikodym derivative of the total variation measure $`\|\delta V\|` with respect to the
+weight $`\|V\|`, read on {lean}`W`, and $`\eta` is the polar vector field of $`\delta V`. If
+{lean}`V` has locally bounded first variation, then
+$`\delta V(X) = -\int \langle H_V, X \rangle \, d\|V\| + \int \langle \eta, X \rangle \, d\sigma_V`
+({forward}`Euclidean.firstVariation_eq_neg_integral_add_integral`; Simon, _Lectures on Geometric
+Measure Theory_, 39.4). -/
 def generalizedMeanCurvature (V : Measure (W × grassmannian ℝ E k)) : W → E :=
   fun x ↦ -((firstVariationMeasure V).rnDeriv ((weight V).comap (↑)) x).toReal •
     firstVariationVector V x
 
-/-- Unfolding lemma for `Euclidean.generalizedMeanCurvature`. -/
+/-- Unfolding lemma for {name}`Euclidean.generalizedMeanCurvature`. -/
 theorem generalizedMeanCurvature_apply (V : Measure (W × grassmannian ℝ E k)) (x : W) :
     generalizedMeanCurvature V x =
       -((firstVariationMeasure V).rnDeriv ((weight V).comap (↑)) x).toReal •
@@ -127,7 +139,8 @@ theorem mutuallySingular_generalizedBoundaryMeasure :
     generalizedBoundaryMeasure V ⟂ₘ (weight V).comap (↑) :=
   Measure.mutuallySingular_singularPart _ _
 
-/-- The generalized boundary measure is at most the total variation measure: `σ_V ≤ ‖δV‖`. -/
+/-- The generalized boundary measure is at most the total variation measure:
+$`\sigma_V \le \|\delta V\|`. -/
 theorem generalizedBoundaryMeasure_le : generalizedBoundaryMeasure V ≤ firstVariationMeasure V :=
   Measure.singularPart_le _ _
 
@@ -135,7 +148,7 @@ theorem generalizedBoundaryMeasure_le : generalizedBoundaryMeasure V ≤ firstVa
 instance : IsFiniteMeasureOnCompacts (generalizedBoundaryMeasure V) :=
   isFiniteMeasureOnCompacts_of_le _ generalizedBoundaryMeasure_le
 
-/-- The polar vector field of `δV` has norm one at `σ_V`-almost every point. -/
+/-- The polar vector field of $`\delta V` has norm one at $`\sigma_V`-almost every point. -/
 theorem ae_norm_firstVariationVector_eq_one_generalizedBoundaryMeasure :
     ∀ᵐ x ∂generalizedBoundaryMeasure V, ‖firstVariationVector V x‖ = 1 :=
   Measure.absolutelyContinuous_of_le generalizedBoundaryMeasure_le
@@ -148,8 +161,8 @@ theorem stronglyMeasurable_generalizedMeanCurvature :
   ((Measure.measurable_rnDeriv _ _).ennreal_toReal.neg.stronglyMeasurable).smul
     stronglyMeasurable_firstVariationVector
 
-/-- **The norm of the generalized mean curvature is the density of `‖δV‖`.** At `‖V‖`-almost every
-point, `|H_V| = D_{‖V‖}‖δV‖`. -/
+/-- *The norm of the generalized mean curvature is the density of $`\|\delta V\|`.* At
+$`\|V\|`-almost every point, $`|H_V| = D_{\|V\|}\|\delta V\|`. -/
 theorem ae_enorm_generalizedMeanCurvature_eq_rnDeriv :
     ∀ᵐ x ∂(weight V).comap (↑), ‖generalizedMeanCurvature V x‖ₑ =
       (firstVariationMeasure V).rnDeriv ((weight V).comap (↑)) x := by
@@ -157,7 +170,7 @@ theorem ae_enorm_generalizedMeanCurvature_eq_rnDeriv :
     ae_norm_firstVariationVector_eq_one] with x hx
   rwa [generalizedMeanCurvature_apply, neg_smul, eNorm_neg]
 
-/-- **The total variation measure splits as `‖δV‖ = |H_V| ‖V‖ + σ_V`.** -/
+/-- *The total variation measure splits as $`\|\delta V\| = |H_V| \, \|V\| + \sigma_V`.* -/
 theorem firstVariationMeasure_eq_withDensity_add :
     firstVariationMeasure V = ((weight V).comap (↑)).withDensity
       (fun x ↦ ‖generalizedMeanCurvature V x‖ₑ) + generalizedBoundaryMeasure V := by
@@ -165,7 +178,7 @@ theorem firstVariationMeasure_eq_withDensity_add :
     eNorm_neg] using (Measure.withDensity_enorm_toReal_rnDeriv_smul_add_singularPart
       ae_norm_firstVariationVector_eq_one).symm
 
-/-- The absolutely continuous part `|H_V| ‖V‖` of `‖δV‖` is at most `‖δV‖`. -/
+/-- The absolutely continuous part $`|H_V| \|V\|` of $`\|\delta V\|` is at most $`\|\delta V\|`. -/
 theorem withDensity_generalizedMeanCurvature_le :
     ((weight V).comap (↑)).withDensity (fun x ↦ ‖generalizedMeanCurvature V x‖ₑ) ≤
       firstVariationMeasure V := by
@@ -180,8 +193,8 @@ theorem locallyIntegrable_generalizedMeanCurvature :
   rw [HasFiniteIntegral, ← withDensity_apply _ hK.measurableSet]
   exact (withDensity_generalizedMeanCurvature_le K).trans_lt hK.measure_lt_top
 
-/-- **The total first variation on open sets.** If `V` has locally bounded first variation, then
-`‖δV‖(U) = ∫_U |H_V| d‖V‖ + σ_V(U)` for every open `U`. -/
+/-- *The total first variation on open sets.* If {lean}`V` has locally bounded first variation, then
+$`\|\delta V\|(U) = \int_U |H_V| \, d\|V\| + \sigma_V(U)` for every open {lean}`U`. -/
 theorem firstVariationMass_eq_setLIntegral_add (hV : HasLocallyBoundedFirstVariation V)
     (hU : IsOpen U) :
     firstVariationMass V U =
@@ -192,7 +205,8 @@ theorem firstVariationMass_eq_setLIntegral_add (hV : HasLocallyBoundedFirstVaria
 
 /-! ### The Riesz decomposition -/
 
-/-- The integral of `⟪η, f⟫` against `‖δV‖` splits along the Lebesgue decomposition. -/
+/-- The integral of $`\langle \eta, f \rangle` against $`\|\delta V\|` splits along the Lebesgue
+decomposition. -/
 private theorem integral_inner_firstVariationVector_eq {f : W → E}
     (hf : Integrable (fun x ↦ ⟪firstVariationVector V x, f x⟫) (firstVariationMeasure V)) :
     ∫ x, ⟪firstVariationVector V x, f x⟫ ∂firstVariationMeasure V =
@@ -209,8 +223,10 @@ private theorem integral_inner_firstVariationVector_eq {f : W → E}
   refine integral_congr_ae (ae_of_all _ fun x ↦ ?_)
   simp [ν, μ, generalizedMeanCurvature_apply, inner_smul_left]
 
-/-- **The Riesz decomposition of the extended first variation.** For every compactly supported
-continuous vector field `X` on `W`, `δV(X) = -∫ ⟪H_V, X⟫ d‖V‖ + ∫ ⟪η, X⟫ dσ_V`. -/
+/-- *The Riesz decomposition of the extended first variation.* For every compactly supported
+continuous vector field {lean}`X` on {lean}`W`,
+$`\delta V(X) = -\int \langle H_V, X \rangle \, d\|V\| + \int \langle \eta, X \rangle \, d\sigma_V`.
+-/
 theorem firstVariationExt_eq_neg_integral_add_integral (X : 𝓓^{0}(W, E)) :
     firstVariationExt V X = -∫ x, ⟪generalizedMeanCurvature V x, X x⟫ ∂(weight V).comap (↑) +
       ∫ x, ⟪firstVariationVector V x, X x⟫ ∂generalizedBoundaryMeasure V := by
@@ -218,10 +234,10 @@ theorem firstVariationExt_eq_neg_integral_add_integral (X : 𝓓^{0}(W, E)) :
   simpa only [real_inner_comm] using
     X.integrable_inner_subtype (𝕜 := ℝ) locallyIntegrable_firstVariationVector
 
-/-- **The Riesz decomposition of the first variation.** If `V` has locally bounded first
-variation, then for every `C¹` vector field `X` with compact support in `W`,
-`δV(X) = -∫ ⟪H_V, X⟫ d‖V‖ + ∫ ⟪η, X⟫ dσ_V` (Simon, *Lectures on Geometric Measure Theory*,
-39.4). -/
+/-- *The Riesz decomposition of the first variation.* If {lean}`V` has locally bounded first
+variation, then for every $`C^1` vector field {lean}`X` with compact support in {lean}`W`,
+$`\delta V(X) = -\int \langle H_V, X \rangle \, d\|V\| + \int \langle \eta, X \rangle \, d\sigma_V`
+(Simon, _Lectures on Geometric Measure Theory_, 39.4). -/
 theorem firstVariation_eq_neg_integral_add_integral (hV : HasLocallyBoundedFirstVariation V)
     (X : 𝓓^{1}(W, E)) :
     firstVariation V X = -∫ x, ⟪generalizedMeanCurvature V x, X x⟫ ∂(weight V).comap (↑) +
@@ -232,18 +248,18 @@ theorem firstVariation_eq_neg_integral_add_integral (hV : HasLocallyBoundedFirst
 
 /-! ### Stationary varifolds -/
 
-/-- A stationary varifold has generalized boundary measure `0`. -/
+/-- A stationary varifold has generalized boundary measure $`0`. -/
 theorem IsStationary.generalizedBoundaryMeasure_eq_zero (h : IsStationary V) :
     generalizedBoundaryMeasure V = 0 := by
   rw [generalizedBoundaryMeasure_def, h.firstVariationMeasure_eq_zero, Measure.singularPart_zero]
 
-/-- A stationary varifold has generalized mean curvature `0` at `‖V‖`-almost every point. -/
+/-- A stationary varifold has generalized mean curvature $`0` at $`\|V\|`-almost every point. -/
 theorem IsStationary.generalizedMeanCurvature_ae_eq_zero (h : IsStationary V) :
     generalizedMeanCurvature V =ᵐ[(weight V).comap (↑)] 0 := by
   filter_upwards [Measure.rnDeriv_zero ((weight V).comap ((↑) : W → E))] with x hx
   simp [generalizedMeanCurvature_apply, h.firstVariationMeasure_eq_zero, hx]
 
-/-- Without locally bounded first variation, the generalized boundary measure is `0` by
+/-- Without locally bounded first variation, the generalized boundary measure is $`0` by
 convention. -/
 @[simp]
 theorem generalizedBoundaryMeasure_of_not_hasLocallyBoundedFirstVariation
@@ -251,7 +267,7 @@ theorem generalizedBoundaryMeasure_of_not_hasLocallyBoundedFirstVariation
   rw [generalizedBoundaryMeasure_def,
     firstVariationMeasure_of_not_hasLocallyBoundedFirstVariation hV, Measure.singularPart_zero]
 
-/-- Without locally bounded first variation, the generalized mean curvature is `0` by
+/-- Without locally bounded first variation, the generalized mean curvature is $`0` by
 convention. -/
 @[simp]
 theorem generalizedMeanCurvature_of_not_hasLocallyBoundedFirstVariation
@@ -259,8 +275,8 @@ theorem generalizedMeanCurvature_of_not_hasLocallyBoundedFirstVariation
   ext x
   simp [generalizedMeanCurvature_apply, hV]
 
-/-- **Stationarity through the Riesz decomposition.** A varifold with locally bounded first
-variation is stationary if and only if `H_V = 0` at `‖V‖`-almost every point and `σ_V = 0`. -/
+/-- *Stationarity through the Riesz decomposition.* A varifold with locally bounded first variation
+is stationary if and only if $`H_V = 0` at $`\|V\|`-almost every point and $`\sigma_V = 0`. -/
 theorem isStationary_iff_generalizedMeanCurvature_ae_eq_zero_and_generalizedBoundaryMeasure_eq_zero
     (hV : HasLocallyBoundedFirstVariation V) :
     IsStationary V ↔ generalizedMeanCurvature V =ᵐ[(weight V).comap (↑)] 0 ∧
@@ -275,9 +291,10 @@ theorem isStationary_iff_generalizedMeanCurvature_ae_eq_zero_and_generalizedBoun
 
 /-! ### Bounded generalized mean curvature -/
 
-/-- **Bounded generalized mean curvature.** Let `V` have locally bounded first variation and
-`Λ ≥ 0`. Then `|δV(X)| ≤ Λ ∫ |X| d‖V‖` for every `C¹` vector field `X` with compact support in `W`
-if and only if `|H_V| ≤ Λ` at `‖V‖`-almost every point and `σ_V = 0`. -/
+/-- *Bounded generalized mean curvature.* Let {lean}`V` have locally bounded first variation and
+$`\Lambda \ge 0`. Then $`|\delta V(X)| \le \Lambda \int |X| \, d\|V\|` for every $`C^1` vector field
+$`X` with compact support in {lean}`W` if and only if $`|H_V| \le \Lambda` at $`\|V\|`-almost every
+point and $`\sigma_V = 0`. -/
 theorem forall_enorm_firstVariation_le_iff (hV : HasLocallyBoundedFirstVariation V) (Λ : ℝ≥0) :
     (∀ X : 𝓓^{1}(W, E), ‖firstVariation V X‖ₑ ≤ Λ * ∫⁻ x : W, ‖X x‖ₑ ∂(weight V).comap (↑)) ↔
       (∀ᵐ x ∂(weight V).comap (↑), ‖generalizedMeanCurvature V x‖ ≤ Λ) ∧
@@ -312,10 +329,12 @@ section Uniqueness
 
 variable {H : W → E} {σ : Measure W} {η' : W → E}
 
-/-- A decomposition `δV(X) = -∫ ⟪H, X⟫ d‖V‖ + ∫ ⟪η', X⟫ dσ` with `σ` concentrated on a
-`‖V‖`-null set `Zᶜ` represents `δV` against `|H| ‖V‖ + σ` by the unit field that is `-H/|H|` on `Z`
-and `η'` off `Z`. Uniqueness of the Riesz representation identifies the measure with `‖δV‖` and the
-field with the polar vector field. -/
+/-- A decomposition
+$`\delta V(X) = -\int \langle H, X \rangle \, d\|V\| + \int \langle \eta', X \rangle \, d\sigma`
+with {lean}`σ` concentrated on a $`\|V\|`-null set $`Z^c` represents $`\delta V` against
+$`|H| \|V\| + \sigma` by the unit field that is $`-H/|H|` on {lean}`Z` and {lean}`η'` off {lean}`Z`.
+Uniqueness of the Riesz representation identifies the measure with $`\|\delta V\|` and the field
+with the polar vector field. -/
 private theorem firstVariationMeasure_eq_and_ae_eq_of_eq [IsFiniteMeasureOnCompacts σ]
     {Z : Set W} [DecidablePred (· ∈ Z)] (hσZ : σ Z = 0) (hμZ : (weight V).comap (↑) Zᶜ = 0)
     (hH : LocallyIntegrable H ((weight V).comap (↑))) (hηm : AEStronglyMeasurable η' σ)
@@ -375,10 +394,11 @@ variable [IsFiniteMeasureOnCompacts σ] (hσ : σ ⟂ₘ (weight V).comap (↑))
     -∫ x, ⟪H x, X x⟫ ∂(weight V).comap (↑) + ∫ x, ⟪η' x, X x⟫ ∂σ)
 include hσ hH hηm hη1 h
 
-/-- **Uniqueness of the generalized boundary measure.** If
-`δV(X) = -∫ ⟪H, X⟫ d‖V‖ + ∫ ⟪η', X⟫ dσ` for every `C¹` field `X`, with `H` locally
-`‖V‖`-integrable, `σ` a Radon measure singular to `‖V‖` and `η'` a `σ`-measurable field of norm one
-`σ`-almost everywhere, then `σ = σ_V`. -/
+/-- *Uniqueness of the generalized boundary measure.* If
+$`\delta V(X) = -\int \langle H, X \rangle \, d\|V\| + \int \langle \eta', X \rangle \, d\sigma` for
+every $`C^1` field $`X`, with {lean}`H` locally $`\|V\|`-integrable, {lean}`σ` a Radon measure
+singular to $`\|V\|` and {lean}`η'` a {lean}`σ`-measurable field of norm one {lean}`σ`-almost
+everywhere, then $`\sigma = \sigma_V`. -/
 theorem eq_generalizedBoundaryMeasure : σ = generalizedBoundaryMeasure V := by
   classical
   have hf : AEMeasurable (fun x ↦ ‖H x‖ₑ) ((weight V).comap (↑)) :=
@@ -388,8 +408,8 @@ theorem eq_generalizedBoundaryMeasure : σ = generalizedBoundaryMeasure V := by
   exact (firstVariationMeasure_eq_and_ae_eq_of_eq hσ.measure_nullSet hσ.measure_compl_nullSet hH
     hηm hη1 h).1
 
-/-- **Uniqueness of the generalized mean curvature.** Under the hypotheses of
-`Euclidean.eq_generalizedBoundaryMeasure`, `H = H_V` at `‖V‖`-almost every point. -/
+/-- *Uniqueness of the generalized mean curvature.* Under the hypotheses of
+{name}`Euclidean.eq_generalizedBoundaryMeasure`, $`H = H_V` at $`\|V\|`-almost every point. -/
 theorem ae_eq_generalizedMeanCurvature :
     H =ᵐ[(weight V).comap (↑)] generalizedMeanCurvature V := by
   classical
@@ -413,9 +433,9 @@ theorem ae_eq_generalizedMeanCurvature :
   · rw [← hζ (by simpa using h0), piecewise_eq_of_mem _ _ _ (not_not.1 hZ)]
     simp [smul_smul, h0]
 
-/-- **Uniqueness of the generalized co-normal.** Under the hypotheses of
-`Euclidean.eq_generalizedBoundaryMeasure`, `η'` is the polar vector field of `δV` at `σ`-almost
-every point. -/
+/-- *Uniqueness of the generalized co-normal.* Under the hypotheses of
+{name}`Euclidean.eq_generalizedBoundaryMeasure`, {lean}`η'` is the polar vector field of $`\delta V`
+at {lean}`σ`-almost every point. -/
 theorem ae_eq_firstVariationVector_of_eq_neg_integral_add_integral :
     η' =ᵐ[σ] firstVariationVector V := by
   classical

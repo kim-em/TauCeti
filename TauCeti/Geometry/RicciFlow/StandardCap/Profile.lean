@@ -16,64 +16,73 @@ import Mathlib.Analysis.Convex.Deriv
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Profiles of the standard cap
 
 The surgery step of Ricci flow on three-manifolds glues in a fixed rotationally symmetric metric on
-`ℝ³`, the *standard cap* (Perelman's standard initial metric). In polar coordinates it is
-`dr² + f(r)² g_(S²)` for a radial *profile* `f`, and `TauCeti.IsStandardCapProfile f` records the
-conditions placed on `f`:
+$`\mathbb{R}^3`, the _standard cap_ (Perelman's standard initial metric). In polar coordinates it is
+$`dr^2 + f(r)^2 g_{S^2}` for a radial _profile_ $`f`, and
+{forward_lean}`TauCeti.IsStandardCapProfile f` records the conditions placed on $`f`:
 
-* `f` is smooth and odd on `ℝ`: this is the odd smooth extension of `f` across the tip `r = 0`;
-* `f` is concave on `[0, ∞)`;
-* near the tip, `f(r) = 2 sin (r / 2)`, the profile of a ball in the round sphere of radius `2`,
-  of sectional curvature `1 / 4`;
-* beyond a finite radius, `f = √2`, the profile of the round cylinder `S²(√2) × ℝ`, of scalar
-  curvature one.
+* $`f` is smooth and odd on $`\mathbb{R}`: this is the odd smooth extension of $`f` across the tip
+  $`r = 0`;
+* $`f` is concave on $`[0, \infty)`;
+* near the tip, $`f(r) = 2 \sin (r / 2)`, the profile of a ball in the round sphere of radius $`2`,
+  of sectional curvature $`1 / 4`;
+* beyond a finite radius, $`f = \sqrt{2}`, the profile of the round cylinder
+  $`S^2(\sqrt{2}) \times \mathbb{R}`, of scalar curvature one.
 
-From these conditions we derive the remaining normalizations of the profile on `[0, ∞)`: `f(0) = 0`
-and `f'(0) = 1`, `0 ≤ f' ≤ 1`, `f'' ≤ 0`, monotonicity, positivity away from the tip and the upper
-bound `f ≤ √2`. The radial and tangential sectional curvatures of `dr² + f(r)² g_(S²)` are
-`-f'' / f` and `(1 - f'²) / f²`, which these inequalities make nonnegative; this is the source of
-the nonnegative curvature of the standard cap. Finally, the class of standard cap profiles is
-nonempty (`TauCeti.exists_isStandardCapProfile`), so the standard cap can be chosen.
+From these conditions we derive the remaining normalizations of the profile on $`[0, \infty)`:
+$`f(0) = 0` and $`f'(0) = 1`, $`0 \le f' \le 1`, $`f'' \le 0`, monotonicity, positivity away from
+the tip and the upper bound $`f \le \sqrt{2}`. The radial and tangential sectional curvatures of
+$`dr^2 + f(r)^2 g_{S^2}` are $`-f'' / f` and $`(1 - f'^2) / f^2`, which these inequalities make
+nonnegative; this is the source of the nonnegative curvature of the standard cap. Finally, the class
+of standard cap profiles is nonempty ({forward}`TauCeti.exists_isStandardCapProfile`), so the
+standard cap can be chosen.
 
 ## Main definitions
 
-* `TauCeti.IsStandardCapProfile`: the profile of a standard cap metric.
+* {forward}`TauCeti.IsStandardCapProfile`: the profile of a standard cap metric.
 
 ## Main results
 
-* `TauCeti.IsStandardCapProfile.eventuallyEq_two_mul_sin`: near the tip, on both sides, the profile
-  is `2 sin (r / 2)`; `TauCeti.IsStandardCapProfile.deriv_eventuallyEq_cos` and
-  `TauCeti.IsStandardCapProfile.deriv_deriv_eventuallyEq_neg_sin_div_two` give its first two
-  derivatives there.
-* `TauCeti.IsStandardCapProfile.apply_zero`, `TauCeti.IsStandardCapProfile.deriv_zero`: `f(0) = 0`
-  and `f'(0) = 1`.
-* `TauCeti.IsStandardCapProfile.deriv_nonneg`, `TauCeti.IsStandardCapProfile.deriv_le_one`,
-  `TauCeti.IsStandardCapProfile.deriv_deriv_nonpos`: `0 ≤ f' ≤ 1` and `f'' ≤ 0` on `[0, ∞)`.
-* `TauCeti.IsStandardCapProfile.apply_pos`, `TauCeti.IsStandardCapProfile.apply_le_sqrt_two`:
-  `0 < f(r) ≤ √2` for `r > 0`.
-* `TauCeti.IsStandardCapProfile.dslope_zero_pos`: the ratio `f(r) / r`, read as `1` at the tip, is
-  positive on `[0, ∞)`.
-* `TauCeti.exists_isStandardCapProfile`: standard cap profiles exist.
+* {forward}`TauCeti.IsStandardCapProfile.eventuallyEq_two_mul_sin`: near the tip, on both sides, the
+  profile is $`2 \sin (r / 2)`; {forward}`TauCeti.IsStandardCapProfile.deriv_eventuallyEq_cos` and
+  {forward}`TauCeti.IsStandardCapProfile.deriv_deriv_eventuallyEq_neg_sin_div_two` give its first
+  two derivatives there.
+* {forward}`TauCeti.IsStandardCapProfile.apply_zero`,
+  {forward}`TauCeti.IsStandardCapProfile.deriv_zero`: $`f(0) = 0` and $`f'(0) = 1`.
+* {forward}`TauCeti.IsStandardCapProfile.deriv_nonneg`,
+  {forward}`TauCeti.IsStandardCapProfile.deriv_le_one`,
+  {forward}`TauCeti.IsStandardCapProfile.deriv_deriv_nonpos`: $`0 \le f' \le 1` and $`f'' \le 0` on
+  $`[0, \infty)`.
+* {forward}`TauCeti.IsStandardCapProfile.apply_pos`,
+  {forward}`TauCeti.IsStandardCapProfile.apply_le_sqrt_two`: $`0 < f(r) \le \sqrt{2}` for $`r > 0`.
+* {forward}`TauCeti.IsStandardCapProfile.dslope_zero_pos`: the ratio $`f(r) / r`, read as $`1` at
+  the tip, is positive on $`[0, \infty)`.
+* {forward}`TauCeti.exists_isStandardCapProfile`: standard cap profiles exist.
 
 ## Implementation notes
 
-The witness profile is `2 sin (θ / 2)` for an odd angle function `θ` which is the identity near
-`0`, nondecreasing and concave on `[0, ∞)`, and equal to `π / 2` beyond a finite radius. The angle
-`θ` is a rescaled primitive of a smooth even cutoff; rescaling fixes its final value without
-changing it near `0`. Building a profile as the primitive of a `smoothTransition` cutoff follows
-`TauCeti.torpedoProfile` in `TauCeti.Geometry.Manifold.Riemannian.PositiveScalarCurvature.Torpedo`.
-That profile has a fixed cap-to-cylinder ratio, so here the primitive is additionally rescaled to
-reach the prescribed final angle `π / 2` while remaining the identity near the tip.
+The witness profile is $`2 \sin (\theta / 2)` for an odd angle function $`\theta` which is the
+identity near $`0`, nondecreasing and concave on $`[0, \infty)`, and equal to $`\pi / 2` beyond a
+finite radius. The angle $`\theta` is a rescaled primitive of a smooth even cutoff; rescaling fixes
+its final value without changing it near $`0`. Building a profile as the primitive of a
+{name}`Real.smoothTransition` cutoff follows
+{name (scope := "TauCeti.Geometry.Manifold.Riemannian.PositiveScalarCurvature.Torpedo")}`TauCeti.torpedoProfile`
+in {module -checked}`TauCeti.Geometry.Manifold.Riemannian.PositiveScalarCurvature.Torpedo`. That
+profile has a fixed cap-to-cylinder ratio, so here the primitive is additionally rescaled to reach
+the prescribed final angle $`\pi / 2` while remaining the identity near the tip.
 
 ## References
 
-* J. Morgan, G. Tian, *Ricci Flow and the Poincaré Conjecture*, Clay Mathematics Monographs 3
+* J. Morgan, G. Tian, _Ricci Flow and the Poincaré Conjecture_, Clay Mathematics Monographs 3
   (2007), Definition 12.1.
-* G. Perelman, *Ricci flow with surgery on three-manifolds*, arXiv:math/0303109 (2003), §2.
+* G. Perelman, _Ricci flow with surgery on three-manifolds_, arXiv:math/0303109 (2003), §2.
 -/
 
 public section
@@ -85,20 +94,21 @@ open scoped ContDiff Topology
 
 namespace TauCeti
 
-/-- A *standard cap profile*: a function `f` for which `dr² + f(r)² g_(S²)` is the standard cap
-metric on `ℝ³`. It is smooth and odd on `ℝ` (the odd smooth extension across the tip), concave on
-`[0, ∞)`, equal to `2 sin (r / 2)` on some interval `[0, r₀)` (a round tip of sectional curvature
-`1 / 4`), and equal to `√2` beyond some radius (a round cylinder of scalar curvature one). -/
+/-- A _standard cap profile_: a function {lean}`f` for which $`dr^2 + f(r)^2 g_{S^2}` is the
+standard cap metric on $`\mathbb{R}^3`. It is smooth and odd on $`\mathbb{R}` (the odd smooth
+extension across the tip), concave on $`[0, \infty)`, equal to $`2 \sin (r / 2)` on some interval
+$`[0, r_0)` (a round tip of sectional curvature $`1 / 4`), and equal to $`\sqrt{2}` beyond some
+radius (a round cylinder of scalar curvature one). -/
 structure IsStandardCapProfile (f : ℝ → ℝ) : Prop where
   /-- The profile is smooth. -/
   contDiff : ContDiff ℝ ∞ f
-  /-- The profile is odd, so that it is the odd extension of its restriction to `[0, ∞)`. -/
+  /-- The profile is odd, so that it is the odd extension of its restriction to $`[0, \infty)`. -/
   odd : Function.Odd f
-  /-- The profile is concave on `[0, ∞)`. -/
+  /-- The profile is concave on $`[0, \infty)`. -/
   concaveOn : ConcaveOn ℝ (Ici 0) f
-  /-- Near the tip the profile is that of the round sphere of radius `2`. -/
+  /-- Near the tip the profile is that of the round sphere of radius $`2`. -/
   exists_eq_two_mul_sin : ∃ r₀ > 0, ∀ r ∈ Ico 0 r₀, f r = 2 * sin (r / 2)
-  /-- Beyond a finite radius the profile is that of the round cylinder of radius `√2`. -/
+  /-- Beyond a finite radius the profile is that of the round cylinder of radius $`\sqrt{2}`. -/
   exists_eq_sqrt_two : ∃ R, ∀ r, R ≤ r → f r = √2
 
 namespace IsStandardCapProfile
@@ -110,7 +120,7 @@ include hf
 theorem differentiable : Differentiable ℝ f :=
   hf.contDiff.differentiable (by simp)
 
-/-- Near the tip, on both sides, a standard cap profile is `2 sin (r / 2)`. -/
+/-- Near the tip, on both sides, a standard cap profile is $`2 \sin (r / 2)`. -/
 theorem eventuallyEq_two_mul_sin : f =ᶠ[𝓝 0] fun r ↦ 2 * sin (r / 2) := by
   obtain ⟨r₀, hr₀, h⟩ := hf.exists_eq_two_mul_sin
   filter_upwards [Ioo_mem_nhds (neg_lt_zero.2 hr₀) hr₀] with r hr
@@ -121,22 +131,22 @@ theorem eventuallyEq_two_mul_sin : f =ᶠ[𝓝 0] fun r ↦ 2 * sin (r / 2) := b
     rw [hodd, h (-r) ⟨by linarith, by linarith [hr.1]⟩, neg_div, sin_neg]
     ring
 
-/-- Near the tip, on both sides, the derivative of a standard cap profile is `cos (r / 2)`. -/
+/-- Near the tip, on both sides, the derivative of a standard cap profile is $`\cos (r / 2)`. -/
 theorem deriv_eventuallyEq_cos : deriv f =ᶠ[𝓝 0] fun r ↦ cos (r / 2) := by
   filter_upwards [hf.eventuallyEq_two_mul_sin.eventuallyEq_nhds] with r hr
   rw [hr.deriv_eq, (((hasDerivAt_id' r).div_const 2).sin.const_mul 2).deriv]
   ring
 
 /-- Near the tip, on both sides, the second derivative of a standard cap profile is
-`-sin (r / 2) / 2`. -/
+$`-\sin (r / 2) / 2`. -/
 theorem deriv_deriv_eventuallyEq_neg_sin_div_two :
     deriv (deriv f) =ᶠ[𝓝 0] fun r ↦ -(sin (r / 2) / 2) := by
   filter_upwards [hf.deriv_eventuallyEq_cos.eventuallyEq_nhds] with r hr
   rw [hr.deriv_eq, ((hasDerivAt_id' r).div_const 2).cos.deriv]
   ring
 
-/-- On a common interval `[0, r₀)` at the tip, a standard cap profile is `2 sin (r / 2)`, its
-derivative is `cos (r / 2)` and its second derivative is `-sin (r / 2) / 2`. -/
+/-- On a common interval $`[0, r_0)` at the tip, a standard cap profile is $`2 \sin (r / 2)`, its
+derivative is $`\cos (r / 2)` and its second derivative is $`-\sin (r / 2) / 2`. -/
 theorem exists_eq_two_mul_sin_and_deriv_eq_cos_and_deriv_deriv_eq_neg_sin_div_two :
     ∃ r₀ > 0, ∀ r ∈ Ico 0 r₀, f r = 2 * sin (r / 2) ∧ deriv f r = cos (r / 2) ∧
       deriv (deriv f) r = -(sin (r / 2) / 2) := by
@@ -153,7 +163,7 @@ theorem apply_zero : f 0 = 0 := by
 theorem deriv_zero : deriv f 0 = 1 := by
   simpa using hf.deriv_eventuallyEq_cos.eq_of_nhds
 
-/-- The derivative of a standard cap profile is antitone on `[0, ∞)`. -/
+/-- The derivative of a standard cap profile is antitone on $`[0, \infty)`. -/
 theorem antitoneOn_deriv : AntitoneOn (deriv f) (Ici 0) :=
   hf.concaveOn.antitoneOn_deriv fun x _ ↦ hf.differentiable x
 
@@ -165,14 +175,14 @@ theorem exists_deriv_eq_zero : ∃ R, ∀ r, R < r → deriv f r = 0 := by
     filter_upwards [Ioi_mem_nhds hr] with s hs using hR s hs.le
   rw [h.deriv_eq, deriv_const]
 
-/-- A standard cap profile is nondecreasing: `0 ≤ f'` on `[0, ∞)`. -/
+/-- A standard cap profile is nondecreasing: $`0 \le f'` on $`[0, \infty)`. -/
 theorem deriv_nonneg {r : ℝ} (hr : 0 ≤ r) : 0 ≤ deriv f r := by
   obtain ⟨R, hR⟩ := hf.exists_deriv_eq_zero
   have h := hf.antitoneOn_deriv (mem_Ici.2 hr) (mem_Ici.2 (by linarith [le_max_left r R]))
     ((le_max_left r R).trans (le_add_of_nonneg_right zero_le_one))
   rwa [hR _ (by linarith [le_max_right r R])] at h
 
-/-- The slope of a standard cap profile is at most one on `[0, ∞)`. -/
+/-- The slope of a standard cap profile is at most one on $`[0, \infty)`. -/
 theorem deriv_le_one {r : ℝ} (hr : 0 ≤ r) : deriv f r ≤ 1 :=
   hf.deriv_zero ▸ hf.antitoneOn_deriv (mem_Ici.2 le_rfl) (mem_Ici.2 hr) hr
 
@@ -194,13 +204,13 @@ theorem deriv_lt_one {r : ℝ} (hr : 0 < r) : deriv f r < 1 := by
     _ = Real.cos (s / 2) := (htip s ⟨hs.le, hsa⟩).2.1
     _ < 1 := by simpa only [Real.cos_zero] using hcos
 
-/-- The second derivative of a standard cap profile is nonpositive on `[0, ∞)`. -/
+/-- The second derivative of a standard cap profile is nonpositive on $`[0, \infty)`. -/
 theorem deriv_deriv_nonpos {r : ℝ} (hr : 0 ≤ r) : deriv (deriv f) r ≤ 0 := by
   rw [← (((contDiff_infty_iff_deriv.1 hf.contDiff).2.differentiable (by simp)) r).derivWithin
     (uniqueDiffOn_Ici 0 r (mem_Ici.2 hr))]
   exact hf.antitoneOn_deriv.derivWithin_nonpos
 
-/-- A standard cap profile is monotone on `[0, ∞)`. -/
+/-- A standard cap profile is monotone on $`[0, \infty)`. -/
 theorem monotoneOn : MonotoneOn f (Ici 0) :=
   monotoneOn_of_deriv_nonneg (convex_Ici 0) hf.contDiff.continuous.continuousOn
     hf.differentiable.differentiableOn fun _ hx ↦ hf.deriv_nonneg (interior_subset hx)
@@ -217,28 +227,28 @@ theorem apply_pos {r : ℝ} (hr : 0 < r) : 0 < f r := by
     _ = f s := (h s ⟨hs.le, hsr₀⟩).symm
     _ ≤ f r := hf.monotoneOn (mem_Ici.2 hs.le) (mem_Ici.2 hr.le) (min_le_left _ _)
 
-/-- A standard cap profile is nonnegative on `[0, ∞)`. -/
+/-- A standard cap profile is nonnegative on $`[0, \infty)`. -/
 theorem apply_nonneg {r : ℝ} (hr : 0 ≤ r) : 0 ≤ f r :=
   hr.eq_or_lt.elim (fun h ↦ h ▸ hf.apply_zero.ge) fun h ↦ (hf.apply_pos h).le
 
-/-- A standard cap profile is at most `√2` on `[0, ∞)`. -/
+/-- A standard cap profile is at most $`\sqrt{2}` on $`[0, \infty)`. -/
 theorem apply_le_sqrt_two {r : ℝ} (hr : 0 ≤ r) : f r ≤ √2 := by
   obtain ⟨R, hR⟩ := hf.exists_eq_sqrt_two
   calc f r ≤ f (max r R) :=
         hf.monotoneOn (mem_Ici.2 hr) (mem_Ici.2 (hr.trans (le_max_left r R))) (le_max_left r R)
     _ = √2 := hR _ (le_max_right r R)
 
-/-- A cutoff beyond which a standard cap profile is constantly `√2` is nonnegative. -/
+/-- A cutoff beyond which a standard cap profile is constantly $`\sqrt{2}` is nonnegative. -/
 theorem nonneg_of_forall_gt_eq_sqrt_two {R : ℝ} (hfR : ∀ r > R, f r = Real.sqrt 2) : 0 ≤ R := by
   by_contra! h
   exact (Real.sqrt_pos.2 two_pos).ne' ((hfR 0 h).symm.trans hf.apply_zero)
 
-/-- Away from the tip, the difference quotient `dslope f 0 r` of a standard cap profile is
-`f(r) / r`. -/
+/-- Away from the tip, the difference quotient {lean}`dslope f 0 r` of a standard cap profile is
+$`f(r) / r`. -/
 theorem dslope_zero_of_ne_zero {r : ℝ} (hr : r ≠ 0) : dslope f 0 r = f r / r := by
   rw [dslope_of_ne _ hr, slope_def_field, hf.apply_zero, sub_zero, sub_zero]
 
-/-- The ratio `f(r) / r`, read as `f'(0) = 1` at the tip, is positive for `r ≥ 0`. -/
+/-- The ratio $`f(r) / r`, read as $`f'(0) = 1` at the tip, is positive for $`r \ge 0`. -/
 theorem dslope_zero_pos {r : ℝ} (hr : 0 ≤ r) : 0 < dslope f 0 r := by
   rcases hr.eq_or_lt with rfl | hr
   · rw [dslope_same, hf.deriv_zero]
@@ -250,8 +260,8 @@ end IsStandardCapProfile
 
 /-! ### Existence of standard cap profiles -/
 
-/-- An even cutoff, equal to `1` on `[-1, 1]`, to `0` outside `(-2, 2)`, and antitone on
-`[0, ∞)`. -/
+/-- An even cutoff, equal to $`1` on $`[-1, 1]`, to $`0` outside $`(-2, 2)`, and antitone on
+$`[0, \infty)`. -/
 private def capCutoff (s : ℝ) : ℝ :=
   1 - smoothTransition (s ^ 2 - 1)
 
@@ -276,8 +286,8 @@ private theorem antitoneOn_capCutoff : AntitoneOn capCutoff (Ici 0) := by
   have ha := mem_Ici.1 ha
   exact sub_le_sub_left (smoothTransition.monotone (by nlinarith)) _
 
-/-- The primitive of `capCutoff` vanishing at `0`: the identity on `[-1, 1]`, odd, nondecreasing
-and constant on `[2, ∞)`. -/
+/-- The primitive of {name}`capCutoff` vanishing at $`0`: the identity on $`[-1, 1]`, odd,
+nondecreasing and constant on $`[2, \infty)`. -/
 private def capRamp (r : ℝ) : ℝ :=
   ∫ s in (0 : ℝ)..r, capCutoff s
 
@@ -319,15 +329,17 @@ private theorem one_le_capRamp_two : 1 ≤ capRamp 2 := by
   have h : capRamp 1 ≤ capRamp 2 := monotone_capRamp (by norm_num)
   rwa [capRamp_of_abs_le_one (by norm_num)] at h
 
-/-- The scale `k` for which `k · capRamp (r / k)` is `π / 2` on `[2 k, ∞)`. -/
+/-- The scale $`k` for which $`k \cdot \operatorname{capRamp}(r / k)` is $`\pi / 2` on
+$`[2 k, \infty)`. -/
 private def capScale : ℝ :=
   π / (2 * capRamp 2)
 
 private theorem capScale_pos : 0 < capScale :=
   div_pos pi_pos (by linarith [one_le_capRamp_two])
 
-/-- The angle function `θ(r) = k · capRamp (r / k)`: the identity on `[-k, k]`, odd,
-nondecreasing, concave on `[0, ∞)` and equal to `π / 2` on `[2 k, ∞)`. -/
+/-- The angle function $`\theta(r) = k \cdot \operatorname{capRamp}(r / k)`: the identity on
+$`[-k, k]`, odd, nondecreasing, concave on $`[0, \infty)` and equal to $`\pi / 2` on
+$`[2 k, \infty)`. -/
 private def capAngle (r : ℝ) : ℝ :=
   capScale * capRamp (r / capScale)
 
@@ -365,7 +377,7 @@ private theorem capAngle_mem_Icc {r : ℝ} (hr : 0 ≤ r) : capAngle r ∈ Icc 0
   · have h := monotone_capAngle (le_max_left r (2 * capScale))
     rwa [capAngle_of_le (le_max_right r _)] at h
 
-/-- The witness profile `2 sin (θ / 2)`. -/
+/-- The witness profile $`2 \sin (\theta / 2)`. -/
 private def capProfile (r : ℝ) : ℝ :=
   2 * sin (capAngle r / 2)
 

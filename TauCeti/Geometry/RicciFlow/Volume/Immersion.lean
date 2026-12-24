@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Relative.Immersion
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Ricci
 
+set_option doc.verso true
+
 /-!
 # Area variation of fixed immersions along Ricci flow
 
@@ -16,7 +18,7 @@ is minus the integral of the ambient Ricci tensor traced in its induced metric.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Lemma 18.11.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Lemma 18.11.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/

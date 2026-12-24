@@ -8,17 +8,20 @@ module
 public import TauCeti.Geometry.RealAlgebraic.Stack.Basic
 public import TauCeti.Topology.Connected.Basic
 public import TauCeti.Topology.Order.FiniteFamily
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Partitions of a cylinder into sections and sectors
 
-A stack over a base `X` is given by a single ordered list of functions `θ₀ < ⋯ < θₖ₋₁`, and its
-cells are their graphs and the open bands between consecutive graphs. A cell-by-cell description
-is weaker a priori: each cell of a partition of `X × ℝ` might be a graph or a band of its own
-stack, with no common list of functions. Over a preconnected base the two descriptions agree.
-If finitely many pairwise disjoint sets cover `X × ℝ`, and each is a section or a sector of some
-continuous, strictly ordered real stack, then together they are exactly the sections and sectors
-of one such stack.
+A stack over a base $`X` is given by a single ordered list of functions
+$`\theta_0 < \cdots < \theta_{k-1}`, and its cells are their graphs and the open bands between
+consecutive graphs. A cell-by-cell description is weaker a priori: each cell of a partition of
+$`X \times \mathbb{R}` might be a graph or a band of its own stack, with no common list of
+functions. Over a preconnected base the two descriptions agree. If finitely many pairwise disjoint
+sets cover $`X \times \mathbb{R}`, and each is a section or a sector of some continuous, strictly
+ordered real stack, then together they are exactly the sections and sectors of one such stack.
 
 The graphs in the partition have pairwise distinct values everywhere, so over a preconnected base
 they are strictly ordered by their values at any single point. They form the common stack. Every
@@ -31,11 +34,11 @@ This is the comparison between the cell-wise definition of a cylindrical algebra
 
 ## Main declarations
 
-* `IsPreconnected.exists_subset_sectorSet`: a preconnected set missing every section of a
+* {forward}`IsPreconnected.exists_subset_sectorSet`: a preconnected set missing every section of a
   continuous ordered stack lies in a single sector.
-* `TauCeti.exists_eq_range_sectionSet_union_range_sectorSet`: a finite partition of the cylinder
-  over a nonempty preconnected base into sections and sectors of continuous, strictly ordered
-  real stacks consists of the sections and sectors of a single such stack.
+* {forward}`TauCeti.exists_eq_range_sectionSet_union_range_sectorSet`: a finite partition of the
+  cylinder over a nonempty preconnected base into sections and sectors of continuous, strictly
+  ordered real stacks consists of the sections and sectors of a single such stack.
 
 ## References
 
@@ -50,7 +53,7 @@ open Function Set TauCeti
 
 variable {X α : Type*} [TopologicalSpace X] {k : ℕ}
 
-/-- A preconnected subset of the cylinder `X × α` that misses every section of a stack of
+/-- A preconnected subset of the cylinder $`X \times \alpha` that misses every section of a stack of
 continuous, pointwise monotone functions lies in a single sector of the stack. -/
 theorem IsPreconnected.exists_subset_sectorSet [TopologicalSpace α] [LinearOrder α]
     [OrderClosedTopology α] {s : Set (X × α)} (hs : IsPreconnected s) {θ : Fin k → X → α}
@@ -71,10 +74,11 @@ theorem IsPreconnected.exists_subset_sectorSet [TopologicalSpace α] [LinearOrde
 
 namespace TauCeti
 
-/-- **One stack from a partition into stack cells.** Let `𝒜` be a finite set of pairwise
-disjoint subsets of `X × ℝ` covering it, over a nonempty preconnected base `X`. If each member of
-`𝒜` is a section or a sector of some stack of continuous, pointwise strictly ordered real
-functions on `X`, then `𝒜` is exactly the set of sections and sectors of a single such stack. -/
+/-- *One stack from a partition into stack cells.* Let {lean}`𝒜` be a finite set of pairwise
+disjoint subsets of $`X \times \mathbb{R}` covering it, over a nonempty preconnected base {lean}`X`.
+If each member of {lean}`𝒜` is a section or a sector of some stack of continuous, pointwise strictly
+ordered real functions on {lean}`X`, then {lean}`𝒜` is exactly the set of sections and sectors of a
+single such stack. -/
 theorem exists_eq_range_sectionSet_union_range_sectorSet [PreconnectedSpace X] [Nonempty X]
     {𝒜 : Set (Set (X × ℝ))} (hfin : 𝒜.Finite) (hdisj : 𝒜.PairwiseDisjoint id)
     (hcover : ⋃₀ 𝒜 = univ)

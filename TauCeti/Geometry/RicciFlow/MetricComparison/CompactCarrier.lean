@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.RicciFlow.MetricComparison.Local
 import TauCeti.Geometry.Manifold.PartitionOfUnity.Compact
 
+set_option doc.verso true
+
 /-!
 # Compact localization for Ricci flow
 
@@ -17,7 +19,7 @@ therefore be chosen equal to one near the closure of their union.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Theorems 3.27–3.29.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Theorems 3.27–3.29.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/

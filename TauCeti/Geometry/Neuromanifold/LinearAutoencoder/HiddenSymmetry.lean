@@ -14,52 +14,64 @@ import TauCeti.LinearAlgebra.Matrix.Rank.Factorization
 -- The widths of `MLPSpec.linear` are not exposed. Unfolding them identifies the weight matrices
 -- of `MLPSpec.linear ![n, p, n]` with encoder and decoder matrices of the stated sizes.
 import all TauCeti.Geometry.Neuromanifold.MLP.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hidden-neuron symmetries of a linear autoencoder are not enough
 
-Read the linear autoencoder with input and output dimension `n` and hidden width `p` as the
-multilayer perceptron `MLPSpec.linear ![n, p, n]` of depth two, whose hidden activation is the
-identity. A bias-free weight tuple `w` has the encoder `encoderWeight w = w 0`, a `p × n` matrix,
-and the decoder `decoderWeight w = w 1`, an `n × p` matrix, and realizes `x ↦ B A x` for
-`A = encoderWeight w` and `B = decoderWeight w`. Since the identity is the monomial activation
-`t ↦ t ^ 1`, the hidden-neuron symmetries with exponent `1` (permutations and invertible
-rescalings of the hidden neurons) preserve the realization.
+Read the linear autoencoder with input and output dimension $`n` and hidden width $`p` as the
+multilayer perceptron {forward_lean (ns := TauCeti.Neuromanifold)}`MLPSpec.linear ![n, p, n]` of
+depth two, whose hidden activation is the identity. A bias-free weight tuple $`w` has the encoder
+{forward_lean (ns := TauCeti.Neuromanifold)}`encoderWeight w = w 0`, a $`p \times n` matrix, and the
+decoder {forward_lean (ns := TauCeti.Neuromanifold)}`decoderWeight w = w 1`, an $`n \times p`
+matrix, and realizes $`x \mapsto B A x` for
+{forward_lean (ns := TauCeti.Neuromanifold)}`A = encoderWeight w` and
+{forward_lean (ns := TauCeti.Neuromanifold)}`B = decoderWeight w`. Since the identity is the
+monomial activation $`t \mapsto t^1`, the hidden-neuron symmetries with exponent $`1` (permutations
+and invertible rescalings of the hidden neurons) preserve the realization.
 
-For the identity activation every invertible `p × p` matrix `C` acts on the fibres, by
-`(A, B) ↦ (C A, B C⁻¹)`, and not only the monomial ones. This file proves that the hidden-neuron
-symmetries do not account for all of this action: for `p ≥ 2` they fail to exhaust the fibre
-through every weight tuple with nonzero encoder, while for `p ≤ 1` they exhaust the fibre through
-every weight tuple whose product `decoderWeight w * encoderWeight w` has rank `p`.
+For the identity activation every invertible $`p \times p` matrix $`C` acts on the fibres, by
+$`(A, B) \mapsto (C A, B C^{-1})`, and not only the monomial ones. This file proves that the
+hidden-neuron symmetries do not account for all of this action: for $`p \ge 2` they fail to exhaust
+the fibre through every weight tuple with nonzero encoder, while for $`p \le 1` they exhaust the
+fibre through every weight tuple whose product
+$`\operatorname{decoderWeight}(w) \cdot \operatorname{encoderWeight}(w)` has rank $`p`.
 
 ## Main results
 
-* `realizeWeights_linear_eq_iff`: two weight tuples realize the same map exactly when their
-  products `decoderWeight w * encoderWeight w` agree.
-* `linearWeights_ext`, `encoderDecoderEquiv`: a weight tuple is determined by its encoder and
-  decoder, and every pair of matrices of the right sizes is the encoder and decoder of a weight
-  tuple.
-* `not_identifiableAt_hiddenSymmetrySetoid_of_two_le`: for `p ≥ 2`, at every weight tuple with
-  nonzero encoder, the realization is not identifiable modulo the hidden-neuron symmetries.
-* `identifiableAt_hiddenSymmetrySetoid_of_le_one`: for `p ≤ 1`, at every weight tuple whose
-  product has rank `p`, the realization is identifiable modulo the hidden-neuron symmetries.
-* `identifiableAt_hiddenSymmetrySetoid_iff`: for `n ≥ 1`, at a weight tuple whose product has
-  the largest possible rank `min p n`, the realization is identifiable modulo the hidden-neuron
-  symmetries exactly when `p ≤ 1`.
+* {forward (full := TauCeti.Neuromanifold.realizeWeights_linear_eq_iff)}`realizeWeights_linear_eq_iff`:
+  two weight tuples realize the same map exactly when their products
+  $`\operatorname{decoderWeight}(w) \cdot \operatorname{encoderWeight}(w)` agree.
+* {forward (full := TauCeti.Neuromanifold.linearWeights_ext)}`linearWeights_ext`,
+  {forward (full := TauCeti.Neuromanifold.encoderDecoderEquiv)}`encoderDecoderEquiv`: a weight tuple
+  is determined by its encoder and decoder, and every pair of matrices of the right sizes is the
+  encoder and decoder of a weight tuple.
+* {forward (full := TauCeti.Neuromanifold.not_identifiableAt_hiddenSymmetrySetoid_of_two_le)}`not_identifiableAt_hiddenSymmetrySetoid_of_two_le`:
+  for $`p \ge 2`, at every weight tuple with nonzero encoder, the realization is not identifiable
+  modulo the hidden-neuron symmetries.
+* {forward (full := TauCeti.Neuromanifold.identifiableAt_hiddenSymmetrySetoid_of_le_one)}`identifiableAt_hiddenSymmetrySetoid_of_le_one`:
+  for $`p \le 1`, at every weight tuple whose product has rank $`p`, the realization is identifiable
+  modulo the hidden-neuron symmetries.
+* {forward (full := TauCeti.Neuromanifold.identifiableAt_hiddenSymmetrySetoid_iff)}`identifiableAt_hiddenSymmetrySetoid_iff`:
+  for $`n \ge 1`, at a weight tuple whose product has the largest possible rank $`\min(p, n)`, the
+  realization is identifiable modulo the hidden-neuron symmetries exactly when $`p \le 1`.
 
 The proof of the obstruction uses the set of lines spanned by the rows of the encoder. The
 hidden-neuron symmetries permute the rows of the encoder and multiply them by units, so they
-preserve this set. For `p ≥ 2` and a nonzero encoder `A`, some invertible `C` changes it: if
-`A` has a zero row, `C` adds a nonzero row to every zero row; if the rows of `A` are linearly
-dependent and nonzero, `C` replaces a row by a vanishing combination of rows; if they are
-independent, `C` adds the second row to the first, which gives a line spanned by no row of `A`.
-For `p = 1` the two factorizations of a product of rank one differ by an invertible scalar
-(`Matrix.exists_unit_eq_mul_of_rank_factorization`), which is a rescaling of the hidden neuron.
+preserve this set. For $`p \ge 2` and a nonzero encoder $`A`, some invertible $`C` changes it: if
+$`A` has a zero row, $`C` adds a nonzero row to every zero row; if the rows of $`A` are linearly
+dependent and nonzero, $`C` replaces a row by a vanishing combination of rows; if they are
+independent, $`C` adds the second row to the first, which gives a line spanned by no row of $`A`.
+For $`p = 1` the two factorizations of a product of rank one differ by an invertible scalar
+({name}`Matrix.exists_unit_eq_mul_of_rank_factorization`), which is a rescaling of the hidden
+neuron.
 
 ## References
 
 * Giovanni Luca Marchetti, Vahid Shahverdi, Stefano Mereta, Matthew Trager, and Kathlén Kohn,
-  *Algebra Unveils Deep Learning — An Invitation to Neuroalgebraic Geometry*,
+  _Algebra Unveils Deep Learning — An Invitation to Neuroalgebraic Geometry_,
   [arXiv:2501.18915v2](https://arxiv.org/abs/2501.18915v2), §4.3, p. 7: for the identity
   activation every invertible matrix acts on the fibres, not only the permutations and
   rescalings of hidden neurons.
@@ -73,20 +85,20 @@ namespace TauCeti.Neuromanifold
 
 variable {K : Type*} {n p : ℕ}
 
-/-- The encoder of a bias-free weight tuple of `MLPSpec.linear ![n, p, n]`: its first weight
-matrix, of size `p × n`. -/
+/-- The encoder of a bias-free weight tuple of {lean}`MLPSpec.linear ![n, p, n]`: its first weight
+matrix, of size $`p \times n`. -/
 def encoderWeight (w : (MLPSpec.linear ![n, p, n] : MLPSpec K 2).Weights) :
     Matrix (Fin p) (Fin n) K :=
   w 0
 
-/-- The decoder of a bias-free weight tuple of `MLPSpec.linear ![n, p, n]`: its second weight
-matrix, of size `n × p`. -/
+/-- The decoder of a bias-free weight tuple of {lean}`MLPSpec.linear ![n, p, n]`: its second weight
+matrix, of size $`n \times p`. -/
 def decoderWeight (w : (MLPSpec.linear ![n, p, n] : MLPSpec K 2).Weights) :
     Matrix (Fin n) (Fin p) K :=
   w 1
 
-/-- A bias-free weight tuple of `MLPSpec.linear ![n, p, n]` is determined by its encoder and its
-decoder. -/
+/-- A bias-free weight tuple of {lean}`MLPSpec.linear ![n, p, n]` is determined by its encoder and
+its decoder. -/
 theorem linearWeights_ext {v w : (MLPSpec.linear ![n, p, n] : MLPSpec K 2).Weights}
     (h₀ : encoderWeight v = encoderWeight w) (h₁ : decoderWeight v = decoderWeight w) :
     v = w :=
@@ -100,8 +112,8 @@ private def mkWeights (A : Matrix (Fin p) (Fin n) K) (B : Matrix (Fin n) (Fin p)
   | 1 => B
 
 variable (K n p) in
-/-- The bias-free weight tuples of `MLPSpec.linear ![n, p, n]` are the pairs of an encoder and a
-decoder. -/
+/-- The bias-free weight tuples of {lean}`MLPSpec.linear ![n, p, n]` are the pairs of an encoder and
+a decoder. -/
 def encoderDecoderEquiv : (MLPSpec.linear ![n, p, n] : MLPSpec K 2).Weights ≃
     Matrix (Fin p) (Fin n) K × Matrix (Fin n) (Fin p) K where
   toFun w := (encoderWeight w, decoderWeight w)
@@ -116,7 +128,7 @@ theorem encoderDecoderEquiv_apply (w : (MLPSpec.linear ![n, p, n] : MLPSpec K 2)
     encoderDecoderEquiv K n p w = (encoderWeight w, decoderWeight w) :=
   (rfl)
 
-/-- The weight tuple with encoder `q.1` and decoder `q.2` has encoder `q.1`. -/
+/-- The weight tuple with encoder {lean}`q.1` and decoder {lean}`q.2` has encoder {lean}`q.1`. -/
 @[simp]
 theorem encoderWeight_encoderDecoderEquiv_symm
     (q : Matrix (Fin p) (Fin n) K × Matrix (Fin n) (Fin p) K) :
@@ -124,7 +136,7 @@ theorem encoderWeight_encoderDecoderEquiv_symm
   -- Both sides unfold to the first branch of `mkWeights`.
   (rfl)
 
-/-- The weight tuple with encoder `q.1` and decoder `q.2` has decoder `q.2`. -/
+/-- The weight tuple with encoder {lean}`q.1` and decoder {lean}`q.2` has decoder {lean}`q.2`. -/
 @[simp]
 theorem decoderWeight_encoderDecoderEquiv_symm
     (q : Matrix (Fin p) (Fin n) K × Matrix (Fin n) (Fin p) K) :
@@ -132,8 +144,8 @@ theorem decoderWeight_encoderDecoderEquiv_symm
   -- Both sides unfold to the second branch of `mkWeights`.
   (rfl)
 
-/-- The bias-free realization of `MLPSpec.linear ![n, p, n]` is multiplication by the product of
-the decoder and the encoder. -/
+/-- The bias-free realization of {lean}`MLPSpec.linear ![n, p, n]` is multiplication by the product
+of the decoder and the encoder. -/
 private theorem realizeWeights_linear_eq_mulVec [Semiring K]
     (w : (MLPSpec.linear ![n, p, n] : MLPSpec K 2).Weights) :
     (MLPSpec.linear ![n, p, n] : MLPSpec K 2).realizeWeights w =
@@ -147,8 +159,8 @@ private theorem realizeWeights_linear_eq_mulVec [Semiring K]
   -- `Fin.last 2` is the numeral `2`, and the encoder and decoder are `w 0` and `w 1`.
   exact congrArg Matrix.mulVec h₁
 
-/-- Two bias-free weight tuples of `MLPSpec.linear ![n, p, n]` realize the same map exactly when
-the products of their decoders and encoders agree. -/
+/-- Two bias-free weight tuples of {lean}`MLPSpec.linear ![n, p, n]` realize the same map exactly
+when the products of their decoders and encoders agree. -/
 theorem realizeWeights_linear_eq_iff [Semiring K]
     {v w : (MLPSpec.linear ![n, p, n] : MLPSpec K 2).Weights} :
     (MLPSpec.linear ![n, p, n] : MLPSpec K 2).realizeWeights v =
@@ -167,8 +179,8 @@ private theorem encoderWeight_permuteHidden (σ : Equiv.Perm (Fin p))
   -- because the index types of the matrices on the two sides agree only after this unfolding.
   (MLPSpec.permuteHidden_apply_castSucc (MLPSpec.linear ![n, p, n] : MLPSpec K 2) 0 σ w :)
 
-/-- The set of lines spanned by the rows of a matrix; it contains `⊥` exactly when some row is
-zero. -/
+/-- The set of lines spanned by the rows of a matrix; it contains
+{lean}`(⊥ : Submodule K (Fin n → K))` exactly when some row is zero. -/
 private def rowLines [Semiring K] {m : Type*} (A : Matrix m (Fin n) K) :
     Set (Submodule K (Fin n → K)) :=
   Set.range fun i => K ∙ A i
@@ -234,8 +246,8 @@ section Field
 
 variable [Field K]
 
-/-- For at least two rows and a nonzero matrix `A`, some invertible matrix `C` changes the set
-of lines spanned by the rows. -/
+/-- For at least two rows and a nonzero matrix {lean}`A`, some invertible matrix $`C` changes the
+set of lines spanned by the rows. -/
 private theorem exists_rowLines_mul_ne {m : Type*} [Fintype m] [DecidableEq m] [Nontrivial m]
     {A : Matrix m (Fin n) K} (hA : A ≠ 0) :
     ∃ C : GL m K, rowLines ((C : Matrix m m K) * A) ≠ rowLines A := by
@@ -280,9 +292,9 @@ private theorem exists_rowLines_mul_ne {m : Type*} [Fintype m] [DecidableEq m] [
       simp [hC, one_add_vecMulVec_mul_apply, sub_vecMul, smul_vecMul, hg, single_vecMul, row]⟩
     exact hz i (Submodule.span_singleton_eq_bot.1 hi)
 
-/-- For hidden width `p ≥ 2`, the bias-free realization of `MLPSpec.linear ![n, p, n]` is not
-identifiable modulo the hidden-neuron symmetries at any weight tuple with nonzero encoder: some
-`(C A, B C⁻¹)` with `C` invertible lies in the fibre but not in the symmetry class. -/
+/-- For hidden width $`p \ge 2`, the bias-free realization of {lean}`MLPSpec.linear ![n, p, n]` is
+not identifiable modulo the hidden-neuron symmetries at any weight tuple with nonzero encoder: some
+$`(C A, B C^{-1})` with $`C` invertible lies in the fibre but not in the symmetry class. -/
 theorem not_identifiableAt_hiddenSymmetrySetoid_of_two_le (hp : 2 ≤ p)
     {w : (MLPSpec.linear ![n, p, n] : MLPSpec K 2).Weights} (hw : encoderWeight w ≠ 0) :
     ¬ IdentifiableAt (MLPSpec.linear ![n, p, n] : MLPSpec K 2).realizeWeights
@@ -302,10 +314,10 @@ theorem not_identifiableAt_hiddenSymmetrySetoid_of_two_le (hp : 2 ≤ p)
   rw [Setoid.ker_def, encoderWeight_encoderDecoderEquiv_symm] at this
   exact hC this
 
-/-- For hidden width `p ≤ 1`, the bias-free realization of `MLPSpec.linear ![n, p, n]` is
+/-- For hidden width $`p \le 1`, the bias-free realization of {lean}`MLPSpec.linear ![n, p, n]` is
 identifiable modulo the hidden-neuron symmetries at every weight tuple whose product
-`decoderWeight w * encoderWeight w` has rank `p`: for `p = 0` the weight space is a point, and
-for `p = 1` two factorizations of a rank-one product differ by a rescaling of the hidden
+{lean}`decoderWeight w * encoderWeight w` has rank {lean}`p`: for $`p = 0` the weight space is a
+point, and for $`p = 1` two factorizations of a rank-one product differ by a rescaling of the hidden
 neuron. -/
 theorem identifiableAt_hiddenSymmetrySetoid_of_le_one (hp : p ≤ 1)
     {w : (MLPSpec.linear ![n, p, n] : MLPSpec K 2).Weights}
@@ -339,10 +351,10 @@ theorem identifiableAt_hiddenSymmetrySetoid_of_le_one (hp : p ≤ 1)
   rw [hvw]
   exact Setoid.symm' _ (MLPSpec.hiddenSymmetrySetoid_scaleHidden _ _ 0 (fun _ => c) w)
 
-/-- For input dimension `n ≥ 1` and a weight tuple of `MLPSpec.linear ![n, p, n]` whose product
-`decoderWeight w * encoderWeight w` has the largest possible rank `min p n`, the bias-free
-realization is identifiable modulo the hidden-neuron symmetries (permutations and rescalings of
-the hidden neurons, exponent `1`) exactly when the hidden width is `p ≤ 1`. -/
+/-- For input dimension $`n \ge 1` and a weight tuple of {lean}`MLPSpec.linear ![n, p, n]` whose
+product {lean}`decoderWeight w * encoderWeight w` has the largest possible rank {lean}`min p n`, the
+bias-free realization is identifiable modulo the hidden-neuron symmetries (permutations and
+rescalings of the hidden neurons, exponent $`1`) exactly when the hidden width is $`p \le 1`. -/
 theorem identifiableAt_hiddenSymmetrySetoid_iff (hn : 1 ≤ n)
     (w : (MLPSpec.linear ![n, p, n] : MLPSpec K 2).Weights)
     (hw : (decoderWeight w * encoderWeight w).rank = min p n) :

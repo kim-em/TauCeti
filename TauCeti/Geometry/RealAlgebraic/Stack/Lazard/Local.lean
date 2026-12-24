@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Geometry.RealAlgebraic.Stack.Lazard.Basic
 import TauCeti.Analysis.Polynomial.RealRoots.Common
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing local Lazard delineations
@@ -22,15 +25,15 @@ root lists and exponent data already contained in each local Lazard delineation.
 local-to-global step used when analytic preparation constructs roots in charts of a connected
 analytic submanifold.
 
-The root lists are glued by `TauCeti.exists_roots_of_locally` from
-`TauCeti.Analysis.Polynomial.RealRoots.Common`, which is shared with
-`TauCeti.nonempty_delineation_of_locally`; the gluing of the removed exponent vectors adapts the
-same locally-constant argument.
+The root lists are glued by {name}`TauCeti.exists_roots_of_locally` from
+{module}`TauCeti.Analysis.Polynomial.RealRoots.Common`, which is shared with
+{name (scope := "TauCeti.Geometry.RealAlgebraic.Stack.Local")}`TauCeti.nonempty_delineation_of_locally`;
+the gluing of the removed exponent vectors adapts the same locally-constant argument.
 
 ## Main result
 
-* `TauCeti.nonempty_lazardDelineation_of_locally`: local Lazard delineations on ambient open
-  neighborhoods glue to a Lazard delineation over a nonempty preconnected base.
+* {forward}`TauCeti.nonempty_lazardDelineation_of_locally`: local Lazard delineations on ambient
+  open neighborhoods glue to a Lazard delineation over a nonempty preconnected base.
 
 ## References
 
@@ -47,10 +50,10 @@ namespace TauCeti
 variable {n : ℕ} {ι : Type*} {F : ι → MvPolynomial (Fin (n + 1)) ℝ}
   {S : Set (Fin n → ℝ)}
 
-/-- If the Lazard delineations `D a` over `S ∩ U a` exist on open neighborhoods `U a` of each
-point `a` of a preconnected base `S`, then the exponent vector removed by Lazard evaluation of
-each polynomial is the same at every point of `S`: it is locally constant by the local
-delineations, hence constant. -/
+/-- If the Lazard delineations $`D(a)` over $`S \cap U a` exist on open neighborhoods $`U(a)` of
+each point $`a` of a preconnected base {lean}`S`, then the exponent vector removed by Lazard
+evaluation of each polynomial is the same at every point of {lean}`S`: it is locally constant by the
+local delineations, hence constant. -/
 private theorem lazardExponent_eq_of_locally (hS : IsPreconnected S) {U : S → Set (Fin n → ℝ)}
     (hU : ∀ a, IsOpen (U a)) (hxU : ∀ a : S, a.val ∈ U a)
     (D : ∀ a : S, LazardDelineation F (S ∩ U a : Set (Fin n → ℝ))) (k : ι) (x x₀ : S) :

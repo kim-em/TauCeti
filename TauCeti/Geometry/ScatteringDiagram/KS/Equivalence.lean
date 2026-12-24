@@ -9,6 +9,8 @@ public import TauCeti.Geometry.ScatteringDiagram.KS.Path
 import TauCeti.Geometry.ScatteringDiagram.Path.Perturbation
 import TauCeti.Geometry.ScatteringDiagram.Path.PolyhedralComplex
 
+set_option doc.verso true
+
 /-!
 # Equivalence of finite Kontsevich–Soibelman complexes
 
@@ -20,10 +22,13 @@ Equivalent complexes remain equivalent after projecting their labels to a common
 cutoff. Two consistent complexes are equivalent exactly when their transports agree between
 points allowed in both.
 
-Adapted from `Mei/Geometry/ScatteringDiagram/Equivalence.lean` in
+Adapted from [Mei/Geometry/ScatteringDiagram/Equivalence.lean][Equivalence] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0).
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0).
 Original copyright (c) 2026 Mei contributors. Original author: Codex.
+
+[Equivalence]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/ScatteringDiagram/Equivalence.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section

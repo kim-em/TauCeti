@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Convex.PolyhedralCochain.Pairing.ParameterSubdivi
 public import TauCeti.Geometry.ScatteringDiagram.Path.Subdivision
 public import Mathlib.Combinatorics.Quiver.Path.Weight
 
+set_option doc.verso true
+
 /-!
 # Subdivision invariance of polygonal path pairings
 
@@ -17,10 +19,17 @@ segments of a polygonal path. When the wall family covers the presentation
 support, inserting allowed vertices preserves the sum. For a presentation
 indexed by walls, only the crossed indices can contribute to a segment pairing.
 
-Adapted from `Path.lean` and `Segment.lean` in
-`Mei/Geometry/ScatteringDiagram/DirectedDiagram/DefectCochain` in [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache-2.0).
-Original copyright (c) 2026 Mei contributors. Original author Codex.
+Adapted from
+[Path.lean](https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/ScatteringDiagram/DirectedDiagram/DefectCochain/Path.lean)
+and
+[Segment.lean](https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/ScatteringDiagram/DirectedDiagram/DefectCochain/Segment.lean)
+in
+[Mei/Geometry/ScatteringDiagram/DirectedDiagram/DefectCochain](https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/ScatteringDiagram/DirectedDiagram/DefectCochain)
+in [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache-2.0). Original copyright (c) 2026
+Mei contributors. Original author Codex.
+
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section

@@ -11,69 +11,76 @@ import Mathlib.Geometry.Manifold.VectorBundle.MDifferentiable
 import TauCeti.Geometry.Manifold.ExtChartAt
 import TauCeti.Geometry.Manifold.VectorField.Regularity
 import TauCeti.Topology.VectorBundle.ZeroSection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index of a zero of a vector field
 
-Let `V` be a vector field on a manifold `M` modelled on `E`, regarded as the section
-`x ↦ (x, V x)` of the tangent bundle. Its **vertical derivative** at `p` is the derivative of this
-section at `p`, read in the tangent-bundle chart at `(p, V p)`, followed by the projection
-`E × E → E` to the fibre. Its determinant is `TauCeti.zeroDet I V p`, and over `ℝ` the
-**index** `TauCeti.zeroSign I V p` is `1` when this determinant is positive and `-1` otherwise.
-At a nondegenerate zero, where `zeroDet I V p ≠ 0`, the index is the sign of `det (dV_p)`, the
-local index of the zero in the Poincaré–Hopf theorem.
+Let $`V` be a vector field on a manifold $`M` modelled on $`E`, regarded as the section
+$`x \mapsto (x, V x)` of the tangent bundle. Its *vertical derivative* at $`p` is the derivative of
+this section at $`p`, read in the tangent-bundle chart at $`(p, V(p))`, followed by the projection
+$`E \times E \to E` to the fibre. Its determinant is $`\operatorname{zeroDet}(I, V, p)`, and over
+$`\mathbb{R}` the *index* {name}`TauCeti.zeroSign` of $`I`, $`V` and $`p` is $`1` when this
+determinant is positive and $`-1` otherwise. At a nondegenerate zero, where
+$`\operatorname{zeroDet}(I, V, p) \ne 0`, the index is the sign of $`\det(dV_p)`, the local index of
+the zero in the Poincaré–Hopf theorem.
 
-On a boundaryless manifold, the tangent-bundle chart at `(p, V p)` reads the fibre of a point `q`
-near `p` through the derivative at `q` of the chart at `p`. So the fibre coordinate of the section
-is the coordinate field of `V` in the chart at `p`, and the vertical derivative is the chart
-derivative `TauCeti.vectorFieldChartDerivative I V p`, the derivative of that coordinate field
-(`TauCeti.snd_comp_mfderiv_eq_fderiv_mpullback`,
-`TauCeti.zeroDet_eq_det_vectorFieldChartDerivative`).
-This holds whether or not `V` is differentiable at `p`: if it is not, both derivatives are zero.
-At a zero of a differentiable field another chart conjugates the chart derivative, so the
-determinant can be computed in any chart
-(`TauCeti.zeroDet_eq_det_fderiv_mpullback_extChartAt_symm`). On a model space, with its trivial
-chart, `zeroDet` is the determinant of the Fréchet derivative of the field
-(`TauCeti.zeroDet_modelSpace`). For instance, on `ℝ` the fields `x ↦ x` and `x ↦ -x` have
-indices `1` and `-1` at their zero.
+On a boundaryless manifold, the tangent-bundle chart at $`(p, V(p))` reads the fibre of a point $`q`
+near $`p` through the derivative at $`q` of the chart at $`p`. So the fibre coordinate of the
+section is the coordinate field of $`V` in the chart at $`p`, and the vertical derivative is the
+chart derivative {name}`TauCeti.vectorFieldChartDerivative` of $`I`, $`V` and $`p`, the derivative
+of that coordinate field ({forward}`TauCeti.snd_comp_mfderiv_eq_fderiv_mpullback`,
+{forward}`TauCeti.zeroDet_eq_det_vectorFieldChartDerivative`). This holds whether or not $`V` is
+differentiable at $`p`: if it is not, both derivatives are zero. At a zero of a differentiable field
+another chart conjugates the chart derivative, so the determinant can be computed in any chart
+({forward}`TauCeti.zeroDet_eq_det_fderiv_mpullback_extChartAt_symm`). On a model space, with its
+trivial chart, {forward (full := TauCeti.zeroDet)}`zeroDet` is the determinant of the Fréchet
+derivative of the field ({forward}`TauCeti.zeroDet_modelSpace`). For instance, on $`\mathbb{R}` the
+fields $`x \mapsto x` and $`x \mapsto -x` have indices $`1` and $`-1` at their zero.
 
 On a boundaryless manifold modelled on a finite-dimensional space over a complete field, a
 nondegenerate zero of a field differentiable there is isolated
-(`TauCeti.eventually_ne_zero_of_zeroDet_ne_zero`): in the chart at `p`, the coordinate field has
-an injective derivative at its zero. Consequently a compact set of nondegenerate zeros is finite
-(`IsCompact.finite_of_zeroDet_ne_zero`), and a differentiable vector field on a compact boundaryless
-real manifold whose zeros are all nondegenerate has only finitely many zeros
-(`TauCeti.finite_setOf_eq_zero_of_zeroDet_ne_zero`), so its indices have a finite sum.
-Neither orientability nor connectedness enters: changing the chart changes the orientation of
-the source and of the target of `dV_p` at once.
+({forward}`TauCeti.eventually_ne_zero_of_zeroDet_ne_zero`): in the chart at $`p`, the coordinate
+field has an injective derivative at its zero. Consequently a compact set of nondegenerate zeros is
+finite ({forward}`IsCompact.finite_of_zeroDet_ne_zero`), and a differentiable vector field on a
+compact boundaryless real manifold whose zeros are all nondegenerate has only finitely many zeros
+({forward}`TauCeti.finite_setOf_eq_zero_of_zeroDet_ne_zero`), so its indices have a finite sum.
+Neither orientability nor connectedness enters: changing the chart changes the orientation of the
+source and of the target of $`dV_p` at once.
 
 ## Main definitions
 
-* `TauCeti.zeroDet I V p`: the determinant of the vertical derivative of `V` at `p`.
-* `TauCeti.zeroSign I V p`: `1` when `zeroDet I V p` is positive, `-1` otherwise.
+* {name}`TauCeti.zeroDet` of $`I`, $`V` and $`p`: the determinant of the vertical derivative of $`V`
+  at $`p`.
+* {name}`TauCeti.zeroSign` of $`I`, $`V` and $`p`: $`1` when
+  {name (full := TauCeti.zeroDet)}`zeroDet` of $`I`, $`V` and $`p` is positive, $`-1` otherwise.
 
 ## Main results
 
-* `TauCeti.snd_comp_mfderiv_eq_fderiv_mpullback`: on a boundaryless manifold, the fibre component
-  of the derivative of the section `x ↦ (x, V x)` is the derivative of the coordinate field of `V`
-  in the chart at `p`.
-* `TauCeti.zeroDet_eq_det_vectorFieldChartDerivative`: so `zeroDet` is the determinant of the
-  chart derivative.
-* `TauCeti.zeroDet_eq_det_fderiv_mpullback_extChartAt_symm`: at a zero, `zeroDet` can be computed
-  in any chart.
-* `TauCeti.zeroSign_eq_sign`: at a nondegenerate zero, the index is the sign of `zeroDet`.
-* `TauCeti.mdifferentiableAt_of_zeroDet_ne_zero`: a field with `zeroDet I V p ≠ 0` is
-  differentiable at `p`.
-* `TauCeti.eventually_ne_zero_of_zeroDet_ne_zero`: nondegenerate zeros are isolated.
-* `IsCompact.finite_of_zeroDet_ne_zero`, `TauCeti.finite_setOf_eq_zero_of_zeroDet_ne_zero`:
-  finiteness of nondegenerate zeros on compact sets and compact manifolds.
+* {forward}`TauCeti.snd_comp_mfderiv_eq_fderiv_mpullback`: on a boundaryless manifold, the fibre
+  component of the derivative of the section $`x \mapsto (x, V x)` is the derivative of the
+  coordinate field of $`V` in the chart at $`p`.
+* {forward}`TauCeti.zeroDet_eq_det_vectorFieldChartDerivative`: so
+  {forward (full := TauCeti.zeroDet)}`zeroDet` is the determinant of the chart derivative.
+* {forward}`TauCeti.zeroDet_eq_det_fderiv_mpullback_extChartAt_symm`: at a zero,
+  {forward (full := TauCeti.zeroDet)}`zeroDet` can be computed in any chart.
+* {forward}`TauCeti.zeroSign_eq_sign`: at a nondegenerate zero, the index is the sign of
+  {forward (full := TauCeti.zeroDet)}`zeroDet`.
+* {forward}`TauCeti.mdifferentiableAt_of_zeroDet_ne_zero`: a field with
+  $`\operatorname{zeroDet}(I, V, p) \ne 0` is differentiable at $`p`.
+* {forward}`TauCeti.eventually_ne_zero_of_zeroDet_ne_zero`: nondegenerate zeros are isolated.
+* {forward}`IsCompact.finite_of_zeroDet_ne_zero`,
+  {forward}`TauCeti.finite_setOf_eq_zero_of_zeroDet_ne_zero`: finiteness of nondegenerate zeros on
+  compact sets and compact manifolds.
 
 ## References
 
-* J. Milnor, *Topology from the Differentiable Viewpoint*, University Press of Virginia, 1965,
+* J. Milnor, _Topology from the Differentiable Viewpoint_, University Press of Virginia, 1965,
   §6 (the index of a nondegenerate zero of a vector field is the sign of the determinant of its
   derivative; isolation of nondegenerate zeros).
-* V. Guillemin, A. Pollack, *Differential Topology*, Prentice-Hall, 1974, Chapter 3, §5 (the
+* V. Guillemin, A. Pollack, _Differential Topology_, Prentice-Hall, 1974, Chapter 3, §5 (the
   index of a nondegenerate zero and the Poincaré–Hopf theorem).
 -/
 
@@ -91,25 +98,26 @@ variable {𝕜 E H M : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup
   [IsManifold I 1 M]
 
 variable (I) in
-/-- The determinant of the **vertical derivative** of a vector field `V` at `p`: the derivative at
-`p` of the section `x ↦ (x, V x)` of the tangent bundle, read in the tangent-bundle chart at
-`(p, V p)` and projected to the fibre. On a boundaryless manifold it is the determinant of the
-chart derivative of `V` (`TauCeti.zeroDet_eq_det_vectorFieldChartDerivative`); at a zero of a
-differentiable field it does not depend on the chart. -/
+/-- The determinant of the *vertical derivative* of a vector field {lean}`V` at {lean}`p`: the
+derivative at {lean}`p` of the section $`x \mapsto (x, V x)` of the tangent bundle, read in the
+tangent-bundle chart at {lean}`(p, V p)` and projected to the fibre. On a boundaryless manifold it
+is the determinant of the chart derivative of {lean}`V`
+({forward}`TauCeti.zeroDet_eq_det_vectorFieldChartDerivative`); at a zero of a differentiable field
+it does not depend on the chart. -/
 noncomputable def zeroDet (V : (x : M) → TangentSpace I x) (p : M) : 𝕜 :=
   LinearMap.det ((ContinuousLinearMap.snd 𝕜 E E).comp
     (mfderiv I I.tangent (fun x ↦ (V x : TangentBundle I M)) p)).toLinearMap
 
-/-- `zeroDet I V p` is the determinant of the fibre component of the derivative of the section
-`x ↦ (x, V x)` at `p`. -/
+/-- {lean}`zeroDet I V p` is the determinant of the fibre component of the derivative of the section
+$`x \mapsto (x, V x)` at {lean}`p`. -/
 theorem zeroDet_def (V : (x : M) → TangentSpace I x) (p : M) :
     zeroDet I V p = LinearMap.det ((ContinuousLinearMap.snd 𝕜 E E).comp
       (mfderiv I I.tangent (fun x ↦ (V x : TangentBundle I M)) p)).toLinearMap :=
   (rfl)
 
-/-- **A nondegenerate field is differentiable.** On a manifold modelled on a nonzero
-finite-dimensional space, a vector field with `zeroDet I V p ≠ 0` is differentiable at `p`:
-otherwise its vertical derivative at `p` is zero, of determinant zero. -/
+/-- *A nondegenerate field is differentiable.* On a manifold modelled on a nonzero
+finite-dimensional space, a vector field with {lean}`zeroDet I V p ≠ 0` is differentiable at
+{lean}`p`: otherwise its vertical derivative at {lean}`p` is zero, of determinant zero. -/
 theorem mdifferentiableAt_of_zeroDet_ne_zero [FiniteDimensional 𝕜 E] [Nontrivial E]
     {V : (x : M) → TangentSpace I x} {p : M} (h : zeroDet I V p ≠ 0) :
     MDifferentiableAt I I.tangent (fun x ↦ (V x : TangentBundle I M)) p := by
@@ -127,11 +135,11 @@ section Boundaryless
 
 variable [I.Boundaryless] {V : (x : M) → TangentSpace I x} {p : M}
 
-/-- **The vertical derivative is the chart derivative.** On a boundaryless manifold, the fibre
-component of the derivative at `p` of the section `x ↦ (x, V x)` of the tangent bundle, read in
-the tangent-bundle chart at `(p, V p)`, is the derivative at the chart image of `p` of the
-coordinate field of `V` in the chart at `p`. Both sides are zero when `V` is not differentiable at
-`p`. -/
+/-- *The vertical derivative is the chart derivative.* On a boundaryless manifold, the fibre
+component of the derivative at {lean}`p` of the section $`x \mapsto (x, V x)` of the tangent bundle,
+read in the tangent-bundle chart at {lean}`(p, V p)`, is the derivative at the chart image of
+{lean}`p` of the coordinate field of {lean}`V` in the chart at {lean}`p`. Both sides are zero when
+{lean}`V` is not differentiable at {lean}`p`. -/
 theorem snd_comp_mfderiv_eq_fderiv_mpullback (V : (x : M) → TangentSpace I x) (p : M) :
     (ContinuousLinearMap.snd 𝕜 E E).comp
         (mfderiv I I.tangent (fun x ↦ (V x : TangentBundle I M)) p) =
@@ -151,17 +159,17 @@ theorem snd_comp_mfderiv_eq_fderiv_mpullback (V : (x : M) → TangentSpace I x) 
     ext v
     rfl
 
-/-- On a boundaryless manifold, `zeroDet I V p` is the determinant of the chart derivative of `V`
-at `p`. -/
+/-- On a boundaryless manifold, {lean}`zeroDet I V p` is the determinant of the chart derivative of
+{lean}`V` at {lean}`p`. -/
 theorem zeroDet_eq_det_vectorFieldChartDerivative (V : (x : M) → TangentSpace I x) (p : M) :
     zeroDet I V p = LinearMap.det (vectorFieldChartDerivative I V p) := by
   rw [zeroDet_def, snd_comp_mfderiv_eq_fderiv_mpullback, vectorFieldChartDerivative_def]
   -- The two sides differ only in reading the tangent space at `p` as the model space `E`.
   rfl
 
-/-- **`zeroDet` is intrinsic at a zero.** At a zero `p` of a vector field differentiable at `p`,
-on a boundaryless manifold, `zeroDet I V p` is the determinant of the derivative of the coordinate
-field of `V` in any extended chart whose source contains `p`. -/
+/-- *{name}`zeroDet` is intrinsic at a zero.* At a zero {lean}`p` of a vector field differentiable
+at {lean}`p`, on a boundaryless manifold, {lean}`zeroDet I V p` is the determinant of the derivative
+of the coordinate field of {lean}`V` in any extended chart whose source contains {lean}`p`. -/
 theorem zeroDet_eq_det_fderiv_mpullback_extChartAt_symm {x' : M}
     (hV : MDifferentiableAt I I.tangent (fun x ↦ (V x : TangentBundle I M)) p) (hV₀ : V p = 0)
     (hp : p ∈ (extChartAt I x').source) :
@@ -173,7 +181,7 @@ theorem zeroDet_eq_det_fderiv_mpullback_extChartAt_symm {x' : M}
 
 end Boundaryless
 
-/-- On a model space, with its trivial chart, `zeroDet` is the determinant of the Fréchet
+/-- On a model space, with its trivial chart, {name}`zeroDet` is the determinant of the Fréchet
 derivative of the vector field. -/
 @[simp]
 theorem zeroDet_modelSpace (V : (x : E) → TangentSpace 𝓘(𝕜, E) x) (x : E) :
@@ -187,9 +195,10 @@ section Isolated
 variable [I.Boundaryless] [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E]
   {V : (x : M) → TangentSpace I x} {p : M}
 
-/-- **Nondegenerate zeros are isolated.** On a boundaryless manifold modelled on a
-finite-dimensional space over a complete field, if `V` is differentiable at `p` with
-`zeroDet I V p ≠ 0`, then `V` has no zero close to `p` other than possibly `p` itself. -/
+/-- *Nondegenerate zeros are isolated.* On a boundaryless manifold modelled on a finite-dimensional
+space over a complete field, if {lean}`V` is differentiable at {lean}`p` with
+{lean}`zeroDet I V p ≠ 0`, then {lean}`V` has no zero close to {lean}`p` other than possibly
+{lean}`p` itself. -/
 theorem eventually_ne_zero_of_zeroDet_ne_zero
     (hV : MDifferentiableAt I I.tangent (fun x ↦ (V x : TangentBundle I M)) p)
     (hdet : zeroDet I V p ≠ 0) : ∀ᶠ q in 𝓝[≠] p, V q ≠ 0 := by
@@ -217,9 +226,9 @@ theorem eventually_ne_zero_of_zeroDet_ne_zero
   -- The zero of `TangentSpace I q` and that of `E` agree by definition.
   exact hq (by rw [hUq hqs, hVq, map_zero]; rfl)
 
-/-- **Finiteness of compact sets of nondegenerate zeros.** On a boundaryless manifold modelled on
-a finite-dimensional space over a complete field, a compact set of zeros of `V`, at each of which
-`V` is differentiable with `zeroDet I V p ≠ 0`, is finite. -/
+/-- *Finiteness of compact sets of nondegenerate zeros.* On a boundaryless manifold modelled on a
+finite-dimensional space over a complete field, a compact set of zeros of {lean}`V`, at each of
+which {lean}`V` is differentiable with $`\operatorname{zeroDet}(I, V, p) \ne 0`, is finite. -/
 theorem _root_.IsCompact.finite_of_zeroDet_ne_zero {s : Set M} (hs : IsCompact s)
     (hV : ∀ p ∈ s, MDifferentiableAt I I.tangent (fun x ↦ (V x : TangentBundle I M)) p)
     (hV₀ : ∀ p ∈ s, V p = 0) (hdet : ∀ p ∈ s, zeroDet I V p ≠ 0) : s.Finite :=
@@ -240,9 +249,10 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {V : (x : M) → TangentSpace I x} {p : M}
 
 variable (I) in
-/-- The **index** of a vector field `V` at `p`: `1` when `zeroDet I V p` is positive and `-1`
-otherwise. At a nondegenerate zero it is the sign of the determinant of the derivative of `V`
-(`TauCeti.zeroSign_eq_sign`), the local index of the zero in the Poincaré–Hopf theorem. -/
+/-- The *index* of a vector field {lean}`V` at {lean}`p`: $`1` when {lean}`zeroDet I V p` is
+positive and $`-1` otherwise. At a nondegenerate zero it is the sign of the determinant of the
+derivative of {lean}`V` ({forward}`TauCeti.zeroSign_eq_sign`), the local index of the zero in the
+Poincaré–Hopf theorem. -/
 noncomputable def zeroSign (V : (x : M) → TangentSpace I x) (p : M) : ℤ :=
   if 0 < zeroDet I V p then 1 else -1
 
@@ -256,7 +266,7 @@ theorem zeroSign_eq_neg_one_iff : zeroSign I V p = -1 ↔ zeroDet I V p ≤ 0 :=
   · simp [h.not_ge]
   · simp [not_lt.mp h]
 
-/-- At a nondegenerate zero, the index is the sign of `zeroDet`. -/
+/-- At a nondegenerate zero, the index is the sign of {name}`zeroDet`. -/
 theorem zeroSign_eq_sign (h : zeroDet I V p ≠ 0) :
     zeroSign I V p = SignType.sign (zeroDet I V p) := by
   unfold zeroSign
@@ -264,9 +274,9 @@ theorem zeroSign_eq_sign (h : zeroDet I V p ≠ 0) :
   · simp [hpos]
   · simp [sign_neg (lt_of_le_of_ne (not_lt.mp hpos) h)]
 
-/-- **Finiteness of nondegenerate zeros.** A differentiable vector field on a compact boundaryless
-real manifold, modelled on a finite-dimensional space, whose zeros `p` all have
-`zeroDet I V p ≠ 0` has only finitely many zeros. -/
+/-- *Finiteness of nondegenerate zeros.* A differentiable vector field on a compact boundaryless
+real manifold, modelled on a finite-dimensional space, whose zeros $`p` all have
+$`\operatorname{zeroDet}(I, V, p) \ne 0` has only finitely many zeros. -/
 theorem finite_setOf_eq_zero_of_zeroDet_ne_zero [I.Boundaryless] [FiniteDimensional ℝ E]
     [CompactSpace M] (hV : MDifferentiable I I.tangent (fun x ↦ (V x : TangentBundle I M)))
     (hdet : ∀ p, V p = 0 → zeroDet I V p ≠ 0) : {p | V p = 0}.Finite := by
@@ -281,7 +291,8 @@ theorem finite_setOf_eq_zero_of_zeroDet_ne_zero [I.Boundaryless] [FiniteDimensio
 
 end Real
 
-/-! ### Examples: the fields `x ↦ x` and `x ↦ -x` on `ℝ` have indices `1` and `-1` at `0` -/
+/-! ### Examples: the fields $`x \mapsto x` and $`x \mapsto -x` on $`\mathbb{R}` have indices $`1`
+and $`-1` at $`0` -/
 
 example : zeroSign 𝓘(ℝ, ℝ) (fun x ↦ (x : TangentSpace 𝓘(ℝ, ℝ) x)) 0 = 1 := by
   have h : zeroDet 𝓘(ℝ, ℝ) (fun x ↦ (x : TangentSpace 𝓘(ℝ, ℝ) x)) 0 = 1 :=

@@ -20,17 +20,19 @@ set_option doc.verso true
 # The derivative of a vector field in a chart
 
 Let $`V` be a vector field on a manifold $`M` modelled on $`E`. Read in the extended chart
-$`\varphi` at $`x`, it becomes the coordinate field `mpullback 𝓘(𝕜, E) I φ.symm V : E → E`, which on
-a boundaryless manifold sends $`\varphi p` to the image `dφ_p (V p)` of `V p` under the derivative
-of the chart ({name}`VectorField.mpullback_extChartAt_symm_apply_eq_mfderiv`). The _chart
+$`\varphi` at $`x`, it becomes the coordinate field
+$`\operatorname{mpullback}(\mathcal{I}(\Bbbk, E), I, \varphi^{-1}, V) : E \to E`, which on a
+boundaryless manifold sends $`\varphi p` to the image $`d\varphi_p(V(p))` of $`V(p)` under the
+derivative of the chart ({name}`VectorField.mpullback_extChartAt_symm_apply_eq_mfderiv`). The _chart
 derivative_ of $`V` at $`x` ({forward}`TauCeti.vectorFieldChartDerivative`) is the Fréchet
 derivative of this coordinate field at $`\varphi x`, an endomorphism of $`E`.
 
 The coordinate fields $`U` and $`W` of $`V` in two charts $`\varphi` and $`\psi` are related by
-`W (ψ p) = T p (U (φ p))`, where `T p` is the derivative at $`\varphi p` of the transition map
-`ψ ∘ φ.symm` ({forward}`TauCeti.mpullback_extChartAt_symm_apply_eq_tangentCoordChange`). Away from
-the zeros of $`V` the derivatives of $`U` and $`W` are not conjugate, because the derivative of the
-right side also involves the variation of $`T` applied to `U (φ p)`. At a zero of $`V` that term
+$`W(\psi(p)) = T(p)(U(\varphi(p)))`, where $`T(p)` is the derivative at $`\varphi p` of the
+transition map $`\psi \circ \varphi^{-1}`
+({forward}`TauCeti.mpullback_extChartAt_symm_apply_eq_tangentCoordChange`). Away from the zeros of
+$`V` the derivatives of $`U` and $`W` are not conjugate, because the derivative of the right side
+also involves the variation of $`T` applied to $`U(\varphi(p))`. At a zero of $`V` that term
 vanishes, so the derivatives of $`U` and $`W` at the zero are conjugate by $`T`
 ({forward}`TauCeti.fderiv_mpullback_extChartAt_symm_of_eq_zero`); only the continuity of $`T`, that
 is $`C^1` transition maps, is needed. In particular the determinant of the chart derivative at a
@@ -47,8 +49,8 @@ $`x \mapsto x^2` has chart derivative $`0`, so its isolated zero is degenerate.
 
 ## Main definitions
 
-* `TauCeti.vectorFieldChartDerivative I V x`: the derivative at the chart image of $`x` of the
-  coordinate field of $`V` in the extended chart at $`x`.
+* {forward}`TauCeti.vectorFieldChartDerivative` applied to $`I`, $`V` and $`x`: the derivative at
+  the chart image of $`x` of the coordinate field of $`V` in the extended chart at $`x`.
 
 ## Main results
 

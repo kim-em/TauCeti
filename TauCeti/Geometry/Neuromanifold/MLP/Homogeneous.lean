@@ -8,46 +8,55 @@ module
 public import TauCeti.Data.Fin.PartialProd
 public import TauCeti.Geometry.Neuromanifold.MLP.Polynomial
 public import TauCeti.Geometry.Neuromanifold.Polynomial.Homogeneous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Input homogeneity of bias-free monomial MLPs
 
 The input polynomials of a bias-free MLP with hidden monomial activations are homogeneous
 of degree the product of the hidden exponents. The output head is linear and contributes
-exponent one. For a common hidden exponent `r`, this degree is `r ^ (L - 1)` at
-depth `L`. These are homogeneity statements, not assertions of exact total degree: zero
+exponent one. For a common hidden exponent $`r`, this degree is $`r^{L - 1}` at
+depth $`L`. These are homogeneity statements, not assertions of exact total degree: zero
 weights or empty layers may give zero output polynomials.
 
-The statements apply to the jointly polynomial tuple `MLPSpec.polynomialRealizeWeights`,
-so `polynomialHomogeneousCoefficientMap` and its faithful evaluation and bounded-degree
-inclusion API give homogeneous coefficient presentations of these actual networks.
-No positivity of the hidden exponents is needed, and the empty network has degree one.
+The statements apply to the jointly polynomial tuple
+{name (full := TauCeti.Neuromanifold.MLPSpec.polynomialRealizeWeights)}`MLPSpec.polynomialRealizeWeights`,
+so
+{name (full := TauCeti.Neuromanifold.polynomialHomogeneousCoefficientMap)}`polynomialHomogeneousCoefficientMap`
+and its faithful evaluation and bounded-degree inclusion API give homogeneous coefficient
+presentations of these actual networks. No positivity of the hidden exponents is needed, and the
+empty network has degree one.
 
 ## Scaling laws
 
-A bias-free MLP whose hidden layer `j + 1` applies `t ↦ t ^ r j` is homogeneous in its input:
-scaling the input by `c` scales every hidden prefix by a power of `c`, because each linear layer
+A bias-free MLP whose hidden layer $`j + 1` applies $`t \mapsto t^r j` is homogeneous in its input:
+scaling the input by $`c` scales every hidden prefix by a power of $`c`, because each linear layer
 commutes with scaling and each monomial activation raises the scale to its exponent. The output
 layer is linear, so it contributes the exponent one.
 
-* `MLPSpec.monomial_evalPrefix_zeroBias_smul`: the prefix `hᵢ` scales by `c` to the product of
-  the hidden exponents of the layers below it.
-* `MLPSpec.monomial_realizeWeights_smul`: the realization scales by `c ^ ∏ j, r j`.
-* `MLPSpec.monomial_const_realizeWeights_smul`: with a common hidden exponent `r` and depth `L`,
-  the realization scales by `c ^ r ^ (L - 1)`.
+* {forward (full := TauCeti.Neuromanifold.MLPSpec.monomial_evalPrefix_zeroBias_smul)}`MLPSpec.monomial_evalPrefix_zeroBias_smul`:
+  the prefix $`h_i` scales by $`c` to the product of the hidden exponents of the layers below it.
+* {forward (full := TauCeti.Neuromanifold.MLPSpec.monomial_realizeWeights_smul)}`MLPSpec.monomial_realizeWeights_smul`:
+  the realization scales by $`c^{\prod_j r(j)}`.
+* {forward (full := TauCeti.Neuromanifold.MLPSpec.monomial_const_realizeWeights_smul)}`MLPSpec.monomial_const_realizeWeights_smul`:
+  with a common hidden exponent $`r` and depth $`L`, the realization scales by $`c^{r^{L - 1}}`.
 
-Over an infinite domain these scaling laws also make every jointly polynomial presentation of
-the network homogeneous in the input. If a tuple `P` realizes the bias-free monomial MLP on the
-weights assembled from its parameters by any map `e`, then every collected input polynomial
-`inputPolynomial P j` is homogeneous of degree `∏ k, r k`
-(`MLPSpec.isHomogeneous_inputPolynomial_of_polynomialRealization_eq`). For the canonical tuple,
-`MLPSpec.isHomogeneous_inputPolynomial_polynomialRealizeWeights_monomial` proves homogeneity
-directly over any commutative semiring, for any `MLPSpec` with hidden polynomials `X ^ r j`;
-`MLPSpec.isHomogeneous_inputPolynomial_polynomialRealizeWeights_monomial_const` gives the
-common-exponent degree. These are statements about the coordinate polynomials themselves,
+Over an infinite domain these scaling laws also make every jointly polynomial presentation of the
+network homogeneous in the input. If a tuple $`P` realizes the bias-free monomial MLP on the weights
+assembled from its parameters by any map $`e`, then every collected input polynomial
+$`\operatorname{inputPolynomial}(P, j)` is homogeneous of degree $`\prod_k r(k)`
+({forward (full := TauCeti.Neuromanifold.MLPSpec.isHomogeneous_inputPolynomial_of_polynomialRealization_eq)}`MLPSpec.isHomogeneous_inputPolynomial_of_polynomialRealization_eq`).
+For the canonical tuple,
+{forward (full := TauCeti.Neuromanifold.MLPSpec.isHomogeneous_inputPolynomial_polynomialRealizeWeights_monomial)}`MLPSpec.isHomogeneous_inputPolynomial_polynomialRealizeWeights_monomial`
+proves homogeneity directly over any commutative semiring, for any
+{forward_lean (ns := TauCeti.Neuromanifold.MLPSpec)}`MLPSpec` with hidden polynomials $`X^r j`;
+{forward (full := TauCeti.Neuromanifold.MLPSpec.isHomogeneous_inputPolynomial_polynomialRealizeWeights_monomial_const)}`MLPSpec.isHomogeneous_inputPolynomial_polynomialRealizeWeights_monomial_const`
+gives the common-exponent degree. These are statements about the coordinate polynomials themselves,
 not only about their values.
 
-Zero exponents are allowed: a hidden layer with exponent zero outputs the constant vector `1`,
+Zero exponents are allowed: a hidden layer with exponent zero outputs the constant vector $`1`,
 and the realization is then constant in the input, of degree zero. Depth zero gives the identity,
 of degree one.
 
@@ -149,8 +158,8 @@ theorem isHomogeneous_inputPolynomial_polynomialRealizeWeights_monomial (A : MLP
     (Fin.partialProd_last (layerExponent r)).trans (prod_layerExponent r)
   simpa only [polynomialRealizeWeights_def, polynomialRealize_def, hd] using h
 
-/-- With a common hidden exponent `r`, the input polynomials are homogeneous of degree
-`r ^ (L - 1)`. -/
+/-- With a common hidden exponent {lean}`r`, the input polynomials are homogeneous of degree
+$`r^{L - 1}`. -/
 theorem isHomogeneous_inputPolynomial_polynomialRealizeWeights_monomial_const (A : MLPSpec K L)
     (r : ℕ) (o : Fin (A.width (Fin.last L))) :
     (inputPolynomial (A.polynomialRealizeWeights fun _ => Polynomial.X ^ r) o).IsHomogeneous
@@ -178,7 +187,7 @@ theorem monomialHomogeneousCoefficientMap_def (d : Fin (L + 1) → ℕ)
         ((monomial d r).isHomogeneous_inputPolynomial_polynomialRealizeWeights_monomial r)
         ((monomial d r).weightEquiv.symm w) := (rfl)
 
-/-- Forgetting homogeneity gives the input polynomial with the weights specialized to `w`. -/
+/-- Forgetting homogeneity gives the input polynomial with the weights specialized to {lean}`w`. -/
 @[simp] theorem monomialHomogeneousCoefficientMap_coe (d : Fin (L + 1) → ℕ)
     (r : Fin (L - 1) → ℕ) (w : (monomial (K := K) d r).Weights)
     (o : Fin ((monomial (K := K) d r).width (Fin.last L))) :
@@ -220,8 +229,10 @@ theorem monomialHomogeneousCoefficientMap_eq_iff (d : Fin (L + 1) → ℕ)
 
 end Faithful
 
-/-- Scaling the input of a bias-free monomial MLP by `c` scales its prefix `hᵢ` by `c` raised to
-the product of the hidden exponents `r j` of the layers below it, that is, with `j < i`. -/
+/-- Scaling the input of a bias-free monomial MLP by {lean}`c` scales its prefix $`h_i` by {lean}`c`
+raised to the product of the hidden exponents $`r(j)` of the layers below it, that is, with
+$`j < i`.
+-/
 theorem monomial_evalPrefix_zeroBias_smul (d : Fin (L + 1) → ℕ) (r : Fin (L - 1) → ℕ)
     (w : (monomial d r : MLPSpec K L).Weights) (c : K)
     (x : Fin ((monomial d r : MLPSpec K L).width 0) → K) (i : Fin (L + 1)) :
@@ -251,8 +262,8 @@ theorem monomial_evalPrefix_zeroBias_smul (d : Fin (L + 1) → ℕ) (r : Fin (L 
         omega
       rw [layerActivation_of_val_add_one_eq _ i (by omega), hfilter, id_eq, id_eq]
 
-/-- Scaling the input of a bias-free monomial MLP by `c` scales its realization by
-`c ^ ∏ j, r j`, the product of all hidden exponents. -/
+/-- Scaling the input of a bias-free monomial MLP by {lean}`c` scales its realization by
+{lean}`c ^ ∏ j, r j`, the product of all hidden exponents. -/
 theorem monomial_realizeWeights_smul (d : Fin (L + 1) → ℕ) (r : Fin (L - 1) → ℕ)
     (w : (monomial d r : MLPSpec K L).Weights) (c : K)
     (x : Fin ((monomial d r : MLPSpec K L).width 0) → K) :
@@ -262,8 +273,8 @@ theorem monomial_realizeWeights_smul (d : Fin (L + 1) → ℕ) (r : Fin (L - 1) 
     monomial_evalPrefix_zeroBias_smul, Fin.val_last]
   rw [Finset.filter_true_of_mem fun j _ => by omega]
 
-/-- With a common hidden exponent `r`, scaling the input of a bias-free monomial MLP of depth `L`
-by `c` scales its realization by `c ^ r ^ (L - 1)`. -/
+/-- With a common hidden exponent {lean}`r`, scaling the input of a bias-free monomial MLP of depth
+{lean}`L` by {lean}`c` scales its realization by $`c^{r^{L - 1}}`. -/
 theorem monomial_const_realizeWeights_smul (d : Fin (L + 1) → ℕ) (r : ℕ)
     (w : (monomial d fun _ => r : MLPSpec K L).Weights) (c : K)
     (x : Fin ((monomial d fun _ => r : MLPSpec K L).width 0) → K) :
@@ -276,8 +287,10 @@ section Polynomial
 variable {R V : Type*} [CommRing R] [IsDomain R] [Infinite R]
 
 /-- Over an infinite domain, every jointly polynomial presentation of a bias-free monomial MLP is
-homogeneous in the input: if `P` realizes the network on the weights `e v` for every parameter
-`v`, then each collected input polynomial of `P` is homogeneous of degree `∏ k, r k`. -/
+homogeneous in the input: if {lean}`P` realizes the network on the weights $`e(v)` for every
+parameter $`v`, then each collected input polynomial of {lean}`P` is homogeneous of degree
+{lean}`∏ k, r k`.
+-/
 theorem isHomogeneous_inputPolynomial_of_polynomialRealization_eq (d : Fin (L + 1) → ℕ)
     (r : Fin (L - 1) → ℕ)
     {P : Fin ((monomial d r : MLPSpec R L).width (Fin.last L)) →

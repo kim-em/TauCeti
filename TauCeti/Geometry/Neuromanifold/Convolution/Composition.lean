@@ -7,51 +7,95 @@ module
 
 public import TauCeti.Geometry.Neuromanifold.Convolution.Chain
 public import TauCeti.Geometry.Neuromanifold.MLP.Composition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convolutional networks as iterated layer compositions
 
-Because `ConvolutionSpec` evaluates its prefixes and realizations by passing structured
-Toeplitz-like convolution matrices and constant bias vectors to `MLPSpec`, the dependent fold
-descriptions of `TauCeti.Geometry.Neuromanifold.MLP.Composition` specialize directly to
+Because {forward_lean (ns := TauCeti.Neuromanifold.ConvolutionSpec)}`ConvolutionSpec` evaluates its
+prefixes and realizations by passing structured Toeplitz-like convolution matrices and constant bias
+vectors to {forward_lean (ns := TauCeti.Neuromanifold.ConvolutionSpec)}`MLPSpec`, the dependent fold
+descriptions of {module}`TauCeti.Geometry.Neuromanifold.MLP.Composition` specialize directly to
 single-channel valid convolutional chains:
 
-* at each layer `i : Fin L`, `dense (A.denseParameters p i)` is `affineConvolution (A.length_eq i)
-  (p i)` and `(A.denseWeights w i).mulVec` is `convolution (A.length_eq i) (w i)`;
-* `A.realize p` and `A.realizeWeights w` are the `L`-step dependent folds (`Fin.dfoldl`) of these
-  single-layer convolutional constructors composed with `Neuromanifold.activation`
-  (`realize_eq_dfoldl`, `realizeWeights_eq_dfoldl`);
-* in positive depth `L + 1`, the `L` hidden layers fold `Neuromanifold.activation (A.activation i)
-  ()` with `affineConvolution` or `convolution`, and the output head applies
-  `affineConvolution (A.length_eq (Fin.last L))` or `convolution (A.length_eq (Fin.last L))` with
-  no activation (`realize_succ_eq_affineConvolution_comp_dfoldl`,
-  `realizeWeights_succ_eq_convolution_comp_dfoldl`);
-* when all hidden activations are `id`, `A.realize p` folds `affineConvolution` and
-  `A.realizeWeights w` folds `convolution` directly (`realize_eq_dfoldl_of_activation_eq_id`,
-  `realizeWeights_eq_dfoldl_of_activation_eq_id`), matching Shahverdi, §2.1, equation (2.2).
+* at each layer $`i \in \operatorname{Fin}(L)`,
+  $`\operatorname{dense}(A.\operatorname{denseParameters}(p, i))` is
+  $`\operatorname{affineConvolution}(A.\operatorname{length\_eq}(i))(p(i))` and
+  $`(A.\operatorname{denseWeights}(w, i)).\operatorname{mulVec}` is
+  $`\operatorname{convolution}(A.\operatorname{length\_eq}(i))(w(i))`;
+* {name (scope := "TauCeti.Geometry.Neuromanifold.Convolution.Chain")}`TauCeti.Neuromanifold.ConvolutionSpec.realize`
+  of $`A` at $`p` and
+  {name (scope := "TauCeti.Geometry.Neuromanifold.Convolution.Chain")}`TauCeti.Neuromanifold.ConvolutionSpec.realizeWeights`
+  of $`A` at $`w` are the $`L`-step dependent folds ({name}`Fin.dfoldl`) of these single-layer
+  convolutional constructors composed with
+  {name (full := TauCeti.Neuromanifold.activation)}`Neuromanifold.activation`
+  ({forward (full := TauCeti.Neuromanifold.ConvolutionSpec.realize_eq_dfoldl)}`realize_eq_dfoldl`,
+  {forward (full := TauCeti.Neuromanifold.ConvolutionSpec.realizeWeights_eq_dfoldl)}`realizeWeights_eq_dfoldl`);
+* in positive depth $`L + 1`, the $`L` hidden layers fold
+  $`\operatorname{Neuromanifold.activation}(A.\operatorname{activation}(i))(())` with
+  {name (full := TauCeti.Neuromanifold.affineConvolution)}`affineConvolution` or
+  {name (full := TauCeti.Neuromanifold.convolution)}`convolution`, and the output head applies
+  $`\operatorname{affineConvolution}(A.\operatorname{length\_eq}(\operatorname{Fin.last}(L)))` or
+  $`\operatorname{convolution}(A.\operatorname{length\_eq}(\operatorname{Fin.last}(L)))` with no
+  activation
+  ({forward (full := TauCeti.Neuromanifold.ConvolutionSpec.realize_succ_eq_affineConvolution_comp_dfoldl)}`realize_succ_eq_affineConvolution_comp_dfoldl`,
+  {forward (full := TauCeti.Neuromanifold.ConvolutionSpec.realizeWeights_succ_eq_convolution_comp_dfoldl)}`realizeWeights_succ_eq_convolution_comp_dfoldl`);
+* when all hidden activations are {name}`id`,
+  {name (scope := "TauCeti.Geometry.Neuromanifold.Convolution.Chain")}`TauCeti.Neuromanifold.ConvolutionSpec.realize`
+  of $`A` at $`p` folds {name (full := TauCeti.Neuromanifold.affineConvolution)}`affineConvolution`
+  and
+  {name (scope := "TauCeti.Geometry.Neuromanifold.Convolution.Chain")}`TauCeti.Neuromanifold.ConvolutionSpec.realizeWeights`
+  of $`A` at $`w` folds {name (full := TauCeti.Neuromanifold.convolution)}`convolution` directly
+  ({forward (full := TauCeti.Neuromanifold.ConvolutionSpec.realize_eq_dfoldl_of_activation_eq_id)}`realize_eq_dfoldl_of_activation_eq_id`,
+  {forward (full := TauCeti.Neuromanifold.ConvolutionSpec.realizeWeights_eq_dfoldl_of_activation_eq_id)}`realizeWeights_eq_dfoldl_of_activation_eq_id`),
+  matching Shahverdi, §2.1, equation (2.2).
 
-As models, `A.realize` and `A.realizeWeights` are the `Neuromanifold.chain` of their layers: the
-model at `i : Fin L` is the composition model of `affineConvolution (A.length_eq i)`, or
-`convolution (A.length_eq i)`, and the activation layer of `A.toMLPSpec.layerActivation i`
-(`realize_eq_chain`, `realizeWeights_eq_chain`), so each realization has the neuromanifold of its
-chain (`realizedFunctions_realize_eq_chain`, `realizedFunctions_realizeWeights_eq_chain`).
+As models,
+{name (scope := "TauCeti.Geometry.Neuromanifold.Convolution.Chain")}`TauCeti.Neuromanifold.ConvolutionSpec.realize`
+of $`A` and
+{name (scope := "TauCeti.Geometry.Neuromanifold.Convolution.Chain")}`TauCeti.Neuromanifold.ConvolutionSpec.realizeWeights`
+of $`A` are the {name (full := TauCeti.Neuromanifold.chain)}`Neuromanifold.chain` of their layers:
+the model at $`i \in \operatorname{Fin}(L)` is the composition model of
+$`\operatorname{affineConvolution}(A.\operatorname{length\_eq}(i))`, or
+$`\operatorname{convolution}(A.\operatorname{length\_eq}(i))`, and the activation layer of
+$`A.\operatorname{toMLPSpec}.\operatorname{layerActivation}(i)`
+({forward (full := TauCeti.Neuromanifold.ConvolutionSpec.realize_eq_chain)}`realize_eq_chain`,
+{forward (full := TauCeti.Neuromanifold.ConvolutionSpec.realizeWeights_eq_chain)}`realizeWeights_eq_chain`),
+so each realization has the neuromanifold of its chain
+({forward (full := TauCeti.Neuromanifold.ConvolutionSpec.realizedFunctions_realize_eq_chain)}`realizedFunctions_realize_eq_chain`,
+{forward (full := TauCeti.Neuromanifold.ConvolutionSpec.realizedFunctions_realizeWeights_eq_chain)}`realizedFunctions_realizeWeights_eq_chain`).
 
-Splitting off layer `0` of `A : ConvolutionSpec K (L + 1)` via `A.tail : ConvolutionSpec K L`
-(from `TauCeti.Geometry.Neuromanifold.Convolution.Chain`), whose underlying MLP specification is
-`A.toMLPSpec.tail`, expresses positive-depth realization along `Fin.consEquiv` as
-`Neuromanifold.compose`. Since `A.denseParameters` and `A.denseWeights` restrict to structured
-matrices rather than ranging over all dense matrices, the neuromanifolds
-`realizedFunctions A.realize` and `realizedFunctions A.realizeWeights` are built from
-`realizedFunctions (affineConvolution (A.length_eq 0))` and
-`realizedFunctions (convolution (A.length_eq 0))` rather than from `realizedFunctions dense` and
-`realizedFunctions Matrix.mulVec`.
+Splitting off layer $`0` of $`A` of type
+{forward_lean (ns := TauCeti.Neuromanifold.ConvolutionSpec)}`ConvolutionSpec K (L + 1)` via its
+{name (full := TauCeti.Neuromanifold.ConvolutionSpec.tail)}`tail` $`A.\operatorname{tail}` of type
+{forward_lean (ns := TauCeti.Neuromanifold.ConvolutionSpec)}`ConvolutionSpec K L` (from
+{module}`TauCeti.Geometry.Neuromanifold.Convolution.Chain`), whose underlying MLP specification is
+$`A.\operatorname{toMLPSpec}.\operatorname{tail}`
+({name (full := TauCeti.Neuromanifold.MLPSpec.tail)}`MLPSpec.tail`), expresses positive-depth
+realization along {name}`Fin.consEquiv` as
+{name (full := TauCeti.Neuromanifold.compose)}`Neuromanifold.compose`. Since
+{name (full := TauCeti.Neuromanifold.ConvolutionSpec.denseParameters)}`denseParameters` and
+{name (full := TauCeti.Neuromanifold.ConvolutionSpec.denseWeights)}`denseWeights` of $`A` restrict
+to structured matrices rather than ranging over all dense matrices, the neuromanifolds
+$`\operatorname{realizedFunctions}(A.\operatorname{realize})` and
+$`\operatorname{realizedFunctions}(A.\operatorname{realizeWeights})` are built from
+{name (full := TauCeti.Neuromanifold.realizedFunctions)}`realizedFunctions` of
+$`\operatorname{affineConvolution}(A.\operatorname{length\_eq}(0))` and
+{name (full := TauCeti.Neuromanifold.realizedFunctions)}`realizedFunctions` of
+$`\operatorname{convolution}(A.\operatorname{length\_eq}(0))` rather than from
+{name (full := TauCeti.Neuromanifold.realizedFunctions)}`realizedFunctions` of
+{name (full := TauCeti.Neuromanifold.dense)}`dense` and
+{name (full := TauCeti.Neuromanifold.realizedFunctions)}`realizedFunctions` of
+{name}`Matrix.mulVec`.
 
 ## References
 
-* Vahid Shahverdi, *Algebraic Complexity and Neurovariety of Linear Convolutional Networks*,
+* Vahid Shahverdi, _Algebraic Complexity and Neurovariety of Linear Convolutional Networks_,
   [arXiv:2401.16613v1](https://arxiv.org/abs/2401.16613v1), §2.1, equations (2.1)–(2.2).
 * Giovanni Luca Marchetti, Vahid Shahverdi, Stefano Mereta, Matthew Trager, and Kathlén Kohn,
-  *Algebra Unveils Deep Learning — An Invitation to Neuroalgebraic Geometry*,
+  _Algebra Unveils Deep Learning — An Invitation to Neuroalgebraic Geometry_,
   [arXiv:2501.18915v2](https://arxiv.org/abs/2501.18915v2), §3, equation (2).
 -/
 
@@ -69,21 +113,22 @@ section LayerStep
 
 variable [NonUnitalNonAssocSemiring K]
 
-/-- Structured dense parameters at layer `i` realize `affineConvolution` of the layer's filter and
-shared scalar bias. -/
+/-- Structured dense parameters at layer {lean}`i` realize {name}`affineConvolution` of the layer's
+filter and shared scalar bias. -/
 theorem dense_denseParameters (A : ConvolutionSpec K L) (p : A.Parameters) (i : Fin L) :
     dense (A.denseParameters p i) = affineConvolution (A.length_eq i) (p i) := by
   funext x
   rw [dense_apply, denseParameters_apply, affineConvolution_eq_mulVec_add]
 
-/-- The structured weight matrix at layer `i` realizes `convolution` of the layer's filter. -/
+/-- The structured weight matrix at layer {lean}`i` realizes {name}`convolution` of the layer's
+filter. -/
 theorem mulVec_denseWeights (A : ConvolutionSpec K L) (w : A.Weights) (i : Fin L) :
     (A.denseWeights w i).mulVec = convolution (A.length_eq i) (w i) := by
   funext x
   rw [denseWeights_apply, convolutionMatrix_mulVec]
 
-/-- Each convolutional prefix step applies `affineConvolution` followed by the coordinatewise layer
-activation. -/
+/-- Each convolutional prefix step applies {name}`affineConvolution` followed by the coordinatewise
+layer activation. -/
 theorem evalPrefix_succ_eq_activation_affineConvolution (A : ConvolutionSpec K L)
     (p : A.Parameters) (x : Fin (A.width 0) → K) (i : Fin L) :
     A.evalPrefix p x i.succ =
@@ -92,8 +137,8 @@ theorem evalPrefix_succ_eq_activation_affineConvolution (A : ConvolutionSpec K L
   rw [evalPrefix_eq_mlp, A.toMLPSpec.evalPrefix_succ_eq_activation_dense, dense_denseParameters,
     ← evalPrefix_eq_mlp]
 
-/-- Each bias-free convolutional prefix step applies `convolution` followed by the coordinatewise
-layer activation. -/
+/-- Each bias-free convolutional prefix step applies {name}`convolution` followed by the
+coordinatewise layer activation. -/
 theorem evalPrefix_zeroBias_succ_eq_activation_convolution (A : ConvolutionSpec K L)
     (w : A.Weights) (x : Fin (A.width 0) → K) (i : Fin L) :
     A.evalPrefix (A.zeroBias w) x i.succ =
@@ -101,8 +146,8 @@ theorem evalPrefix_zeroBias_succ_eq_activation_convolution (A : ConvolutionSpec 
         (convolution (A.length_eq i) (w i) (A.evalPrefix (A.zeroBias w) x i.castSucc)) := by
   rw [evalPrefix_succ_eq_activation_affineConvolution, affineConvolution_zeroBias]
 
-/-- In positive depth, hidden layer `i + 1` applies `affineConvolution` followed by the
-coordinatewise hidden activation `A.activation i`. -/
+/-- In positive depth, hidden layer $`i + 1` applies {name}`affineConvolution` followed by the
+coordinatewise hidden activation {lean}`A.activation i`. -/
 theorem evalPrefix_castSucc_succ_eq_activation_affineConvolution (A : ConvolutionSpec K (L + 1))
     (p : A.Parameters) (x : Fin (A.width 0) → K) (i : Fin L) :
     A.evalPrefix p x i.castSucc.succ =
@@ -111,8 +156,8 @@ theorem evalPrefix_castSucc_succ_eq_activation_affineConvolution (A : Convolutio
           (A.evalPrefix p x i.castSucc.castSucc)) := by
   rw [evalPrefix_succ_eq_activation_affineConvolution, A.toMLPSpec.layerActivation_castSucc]
 
-/-- In positive depth, bias-free hidden layer `i + 1` applies `convolution` followed by the
-coordinatewise hidden activation `A.activation i`. -/
+/-- In positive depth, bias-free hidden layer $`i + 1` applies {name}`convolution` followed by the
+coordinatewise hidden activation {lean}`A.activation i`. -/
 theorem evalPrefix_zeroBias_castSucc_succ_eq_activation_convolution (A : ConvolutionSpec K (L + 1))
     (w : A.Weights) (x : Fin (A.width 0) → K) (i : Fin L) :
     A.evalPrefix (A.zeroBias w) x i.castSucc.succ =
@@ -123,14 +168,14 @@ theorem evalPrefix_zeroBias_castSucc_succ_eq_activation_convolution (A : Convolu
 
 end LayerStep
 
-/-! ### Factoring the first layer via `ConvolutionSpec.tail` -/
+/-! ### Factoring the first layer via {name}`ConvolutionSpec.tail` -/
 
 section TailEvaluation
 
 variable [NonUnitalNonAssocSemiring K]
 
-/-- From layer `1` onward, the prefixes of `A` are the prefixes of `A.tail` evaluated at the output
-of layer `0`. -/
+/-- From layer $`1` onward, the prefixes of {lean}`A` are the prefixes of {lean}`A.tail` evaluated
+at the output of layer $`0`. -/
 theorem evalPrefix_succ_eq_tail (A : ConvolutionSpec K (L + 1)) (p : A.Parameters)
     (x : Fin (A.width 0) → K) (i : Fin (L + 1)) :
     A.evalPrefix p x i.succ =
@@ -142,8 +187,9 @@ theorem evalPrefix_succ_eq_tail (A : ConvolutionSpec K (L + 1)) (p : A.Parameter
     (congrFun (A.dense_denseParameters p 0) x)).trans ?_
   exact (congrFun (A.tail.evalPrefix_eq_mlp (Fin.tail p) _) i).symm
 
-/-- From layer `1` onward, the bias-free prefixes of `A` are the bias-free prefixes of `A.tail`
-evaluated at `convolution (A.length_eq 0) (w 0) x` after layer `0`'s activation. -/
+/-- From layer $`1` onward, the bias-free prefixes of {lean}`A` are the bias-free prefixes of
+{lean}`A.tail` evaluated at {lean}`convolution (A.length_eq 0) (w 0) x` after layer $`0`'s
+activation. -/
 theorem evalPrefix_zeroBias_succ_eq_tail (A : ConvolutionSpec K (L + 1)) (w : A.Weights)
     (x : Fin (A.width 0) → K) (i : Fin (L + 1)) :
     A.evalPrefix (A.zeroBias w) x i.succ =
@@ -154,8 +200,8 @@ theorem evalPrefix_zeroBias_succ_eq_tail (A : ConvolutionSpec K (L + 1)) (w : A.
   exact congrArg (fun v => A.tail.evalPrefix _ (Neuromanifold.activation _ () v) i)
     (congrFun (A.affineConvolution_zeroBias w 0) x)
 
-/-- The realization of `A` factors through its first affine convolution layer, layer `0`'s
-activation, and the realization of `A.tail`. -/
+/-- The realization of {lean}`A` factors through its first affine convolution layer, layer $`0`'s
+activation, and the realization of {lean}`A.tail`. -/
 theorem realize_eq_tail_comp (A : ConvolutionSpec K (L + 1)) (p : A.Parameters) :
     A.realize p =
       A.tail.realize (Fin.tail p) ∘
@@ -166,8 +212,9 @@ theorem realize_eq_tail_comp (A : ConvolutionSpec K (L + 1)) (p : A.Parameters) 
   exact ((A.realize_def p x).trans (A.evalPrefix_succ_eq_tail p x (Fin.last L))).trans
     (A.tail.realize_def (Fin.tail p) _).symm
 
-/-- On affine parameters assembled by `Fin.cons`, `A` realizes the composite of
-`affineConvolution (A.length_eq 0) p₀`, layer `0`'s activation, and `A.tail.realize p`. -/
+/-- On affine parameters assembled by {name}`Fin.cons`, {lean}`A` realizes the composite of
+{lean}`affineConvolution (A.length_eq 0) p₀`, layer $`0`'s activation, and {lean}`A.tail.realize p`.
+-/
 theorem realize_cons (A : ConvolutionSpec K (L + 1))
     (p₀ : (Fin (A.filterLength 0) → K) × K) (p : A.tail.Parameters) :
     A.realize (Fin.cons p₀ p) =
@@ -176,8 +223,8 @@ theorem realize_cons (A : ConvolutionSpec K (L + 1))
   rw [realize_eq_tail_comp, Fin.tail_def]
   rfl
 
-/-- Under `Fin.consEquiv`, `A.realize` is `Neuromanifold.compose` of affine convolution layer `0`
-(including its activation) and `A.tail.realize`. -/
+/-- Under {name}`Fin.consEquiv`, {lean}`A.realize` is {name}`Neuromanifold.compose` of affine
+convolution layer $`0` (including its activation) and {lean}`A.tail.realize`. -/
 theorem realize_comp_consEquiv (A : ConvolutionSpec K (L + 1)) :
     A.realize ∘ Fin.consEquiv _ =
       compose
@@ -192,8 +239,9 @@ theorem realize_comp_consEquiv (A : ConvolutionSpec K (L + 1)) :
         affineConvolution (A.length_eq 0) p₀)
       A.tail.realize q).symm
 
-/-- The bias-free realization of `A` factors through `convolution (A.length_eq 0) (w 0)`,
-layer `0`'s activation, and the bias-free realization of `A.tail`. -/
+/-- The bias-free realization of {lean}`A` factors through
+{lean}`convolution (A.length_eq 0) (w 0)`, layer $`0`'s activation, and the bias-free realization of
+{lean}`A.tail`. -/
 theorem realizeWeights_eq_tail_comp (A : ConvolutionSpec K (L + 1)) (w : A.Weights) :
     A.realizeWeights w =
       A.tail.realizeWeights (Fin.tail w) ∘
@@ -205,8 +253,9 @@ theorem realizeWeights_eq_tail_comp (A : ConvolutionSpec K (L + 1)) (w : A.Weigh
   simp only [realize_def]
   exact A.evalPrefix_zeroBias_succ_eq_tail w x (Fin.last L)
 
-/-- On bias-free parameters assembled by `Fin.cons`, `A` realizes the composite of
-`convolution (A.length_eq 0) w₀`, layer `0`'s activation, and `A.tail.realizeWeights w`. -/
+/-- On bias-free parameters assembled by {name}`Fin.cons`, {lean}`A` realizes the composite of
+{lean}`convolution (A.length_eq 0) w₀`, layer $`0`'s activation, and
+{lean}`A.tail.realizeWeights w`. -/
 theorem realizeWeights_cons (A : ConvolutionSpec K (L + 1))
     (w₀ : Fin (A.filterLength 0) → K) (w : A.tail.Weights) :
     A.realizeWeights (Fin.cons w₀ w) =
@@ -215,8 +264,8 @@ theorem realizeWeights_cons (A : ConvolutionSpec K (L + 1))
   rw [realizeWeights_eq_tail_comp, Fin.tail_def]
   rfl
 
-/-- Under `Fin.consEquiv`, `A.realizeWeights` is `Neuromanifold.compose` of bias-free convolution
-layer `0` (including its activation) and `A.tail.realizeWeights`. -/
+/-- Under {name}`Fin.consEquiv`, {lean}`A.realizeWeights` is {name}`Neuromanifold.compose` of
+bias-free convolution layer $`0` (including its activation) and {lean}`A.tail.realizeWeights`. -/
 theorem realizeWeights_comp_consEquiv (A : ConvolutionSpec K (L + 1)) :
     A.realizeWeights ∘ Fin.consEquiv _ =
       compose
@@ -233,15 +282,16 @@ theorem realizeWeights_comp_consEquiv (A : ConvolutionSpec K (L + 1)) :
 
 end TailEvaluation
 
-/-! ### Iterated composition via `Fin.dfoldl` -/
+/-! ### Iterated composition via {name}`Fin.dfoldl` -/
 
 section IteratedComposition
 
 variable [NonUnitalNonAssocSemiring K]
 
-/-- Every convolutional prefix `A.evalPrefix p x i` is the `i.val`-step dependent left fold
-`Fin.dfoldl` of `Neuromanifold.activation (A.toMLPSpec.layerActivation k) () ∘
-affineConvolution (A.length_eq k) (p k)`. -/
+/-- Every convolutional prefix {lean}`A.evalPrefix p x i` is the {lean}`i.val`-step dependent left
+fold {name}`Fin.dfoldl` of
+{lean}`fun k : Fin L => Neuromanifold.activation (A.toMLPSpec.layerActivation k) () ∘ affineConvolution (A.length_eq k) (p k)`.
+-/
 theorem evalPrefix_eq_dfoldl (A : ConvolutionSpec K L) (p : A.Parameters)
     (x : Fin (A.width 0) → K) (i : Fin (L + 1)) :
     A.evalPrefix p x i =
@@ -258,9 +308,10 @@ theorem evalPrefix_eq_dfoldl (A : ConvolutionSpec K L) (p : A.Parameters)
     (fun g => Fin.dfoldl i.val (fun k => Fin (A.width (Fin.castLE i.isLt k)) → K) g x)
     (funext fun k => by rw [dense_denseParameters])
 
-/-- Every bias-free convolutional prefix `A.evalPrefix (A.zeroBias w) x i` is the `i.val`-step
-dependent left fold `Fin.dfoldl` of `Neuromanifold.activation (A.toMLPSpec.layerActivation k) () ∘
-convolution (A.length_eq k) (w k)`. -/
+/-- Every bias-free convolutional prefix {lean}`A.evalPrefix (A.zeroBias w) x i` is the
+{lean}`i.val`-step dependent left fold {name}`Fin.dfoldl` of
+{lean}`fun k : Fin L => Neuromanifold.activation (A.toMLPSpec.layerActivation k) () ∘ convolution (A.length_eq k) (w k)`.
+-/
 theorem evalPrefix_zeroBias_eq_dfoldl (A : ConvolutionSpec K L) (w : A.Weights)
     (x : Fin (A.width 0) → K) (i : Fin (L + 1)) :
     A.evalPrefix (A.zeroBias w) x i =
@@ -276,9 +327,10 @@ theorem evalPrefix_zeroBias_eq_dfoldl (A : ConvolutionSpec K L) (w : A.Weights)
     (fun g => Fin.dfoldl i.val (fun k => Fin (A.width (Fin.castLE i.isLt k)) → K) g x)
     (funext fun k => by rw [affineConvolution_zeroBias])
 
-/-- The affine realization of a convolutional specification is the `L`-step dependent fold
-`Fin.dfoldl` of `Neuromanifold.activation (A.toMLPSpec.layerActivation i) () ∘
-affineConvolution (A.length_eq i) (p i)`. -/
+/-- The affine realization of a convolutional specification is the {lean}`L`-step dependent fold
+{name}`Fin.dfoldl` of
+{lean}`fun i : Fin L => Neuromanifold.activation (A.toMLPSpec.layerActivation i) () ∘ affineConvolution (A.length_eq i) (p i)`.
+-/
 theorem realize_eq_dfoldl (A : ConvolutionSpec K L) (p : A.Parameters) :
     A.realize p =
       Fin.dfoldl L (fun i => Fin (A.width i) → K)
@@ -287,9 +339,10 @@ theorem realize_eq_dfoldl (A : ConvolutionSpec K L) (p : A.Parameters) :
   rw [realize_eq_mlp, Function.comp_apply, MLPSpec.realize_eq_dfoldl]
   simp_rw [dense_denseParameters]
 
-/-- The bias-free realization of a convolutional specification is the `L`-step dependent fold
-`Fin.dfoldl` of `Neuromanifold.activation (A.toMLPSpec.layerActivation i) () ∘
-convolution (A.length_eq i) (w i)`. -/
+/-- The bias-free realization of a convolutional specification is the {lean}`L`-step dependent fold
+{name}`Fin.dfoldl` of
+{lean}`fun i : Fin L => Neuromanifold.activation (A.toMLPSpec.layerActivation i) () ∘ convolution (A.length_eq i) (w i)`.
+-/
 theorem realizeWeights_eq_dfoldl (A : ConvolutionSpec K L) (w : A.Weights) :
     A.realizeWeights w =
       Fin.dfoldl L (fun i => Fin (A.width i) → K)
@@ -298,9 +351,10 @@ theorem realizeWeights_eq_dfoldl (A : ConvolutionSpec K L) (w : A.Weights) :
   rw [realizeWeights_eq_mlp, Function.comp_apply, MLPSpec.realizeWeights_eq_dfoldl]
   simp_rw [mulVec_denseWeights]
 
-/-- In positive depth `L + 1`, the last hidden prefix folds the `L` hidden convolutional layers
-`Neuromanifold.activation (A.activation i) () ∘ affineConvolution (A.length_eq i.castSucc)
-(p i.castSucc)`. -/
+/-- In positive depth $`L + 1`, the last hidden prefix folds the {lean}`L` hidden convolutional
+layers
+{lean}`fun i : Fin L => Neuromanifold.activation (A.activation i) () ∘ affineConvolution (A.length_eq i.castSucc) (p i.castSucc)`.
+-/
 theorem evalPrefix_last_castSucc_eq_dfoldl (A : ConvolutionSpec K (L + 1)) (p : A.Parameters)
     (x : Fin (A.width 0) → K) :
     A.evalPrefix p x (Fin.last L).castSucc =
@@ -314,9 +368,10 @@ theorem evalPrefix_last_castSucc_eq_dfoldl (A : ConvolutionSpec K (L + 1)) (p : 
     (fun g => Fin.dfoldl L (fun i => Fin (A.width i.castSucc) → K) g x)
     (funext fun i => by rw [dense_denseParameters])
 
-/-- In positive depth `L + 1`, the last bias-free hidden prefix folds the `L` hidden convolutional
-layers `Neuromanifold.activation (A.activation i) () ∘ convolution (A.length_eq i.castSucc)
-(w i.castSucc)`. -/
+/-- In positive depth $`L + 1`, the last bias-free hidden prefix folds the {lean}`L` hidden
+convolutional layers
+{lean}`fun i : Fin L => Neuromanifold.activation (A.activation i) () ∘ convolution (A.length_eq i.castSucc) (w i.castSucc)`.
+-/
 theorem evalPrefix_zeroBias_last_castSucc_eq_dfoldl (A : ConvolutionSpec K (L + 1)) (w : A.Weights)
     (x : Fin (A.width 0) → K) :
     A.evalPrefix (A.zeroBias w) x (Fin.last L).castSucc =
@@ -327,8 +382,9 @@ theorem evalPrefix_zeroBias_last_castSucc_eq_dfoldl (A : ConvolutionSpec K (L + 
   rw [evalPrefix_last_castSucc_eq_dfoldl]
   simp_rw [affineConvolution_zeroBias]
 
-/-- In positive depth `L + 1`, the affine realization composes the output layer
-`affineConvolution (A.length_eq (Fin.last L)) (p (Fin.last L))` with the `L`-step hidden fold. -/
+/-- In positive depth $`L + 1`, the affine realization composes the output layer
+{lean}`affineConvolution (A.length_eq (Fin.last L)) (p (Fin.last L))` with the {lean}`L`-step hidden
+fold. -/
 theorem realize_succ_eq_affineConvolution_comp_dfoldl (A : ConvolutionSpec K (L + 1))
     (p : A.Parameters) :
     A.realize p =
@@ -341,8 +397,9 @@ theorem realize_succ_eq_affineConvolution_comp_dfoldl (A : ConvolutionSpec K (L 
   rw [realize_succ, evalPrefix_last_castSucc_eq_dfoldl]
   rfl
 
-/-- In positive depth `L + 1`, the bias-free realization composes the output head
-`convolution (A.length_eq (Fin.last L)) (w (Fin.last L))` with the `L`-step hidden fold. -/
+/-- In positive depth $`L + 1`, the bias-free realization composes the output head
+{lean}`convolution (A.length_eq (Fin.last L)) (w (Fin.last L))` with the {lean}`L`-step hidden fold.
+-/
 theorem realizeWeights_succ_eq_convolution_comp_dfoldl (A : ConvolutionSpec K (L + 1))
     (w : A.Weights) :
     A.realizeWeights w =
@@ -355,8 +412,8 @@ theorem realizeWeights_succ_eq_convolution_comp_dfoldl (A : ConvolutionSpec K (L
   rw [realizeWeights_succ, evalPrefix_zeroBias_last_castSucc_eq_dfoldl]
   rfl
 
-/-- When every hidden activation of `A` is `id`, its affine realization folds `affineConvolution`
-directly across all `L` layers. -/
+/-- When every hidden activation of {lean}`A` is {name}`id`, its affine realization folds
+{name}`affineConvolution` directly across all {lean}`L` layers. -/
 theorem realize_eq_dfoldl_of_activation_eq_id (A : ConvolutionSpec K L)
     (h : ∀ j, A.activation j = id) (p : A.Parameters) :
     A.realize p =
@@ -365,9 +422,9 @@ theorem realize_eq_dfoldl_of_activation_eq_id (A : ConvolutionSpec K L)
   rw [realize_eq_mlp, Function.comp_apply, A.toMLPSpec.realize_eq_dfoldl_of_activation_eq_id h]
   simp_rw [dense_denseParameters]
 
-/-- When every hidden activation of `A` is `id`, its bias-free realization folds `convolution`
-directly across all `L` layers, giving the linear convolutional network `C_{w_L} ∘ ⋯ ∘ C_{w_1}` of
-Shahverdi, §2.1, equation (2.2). -/
+/-- When every hidden activation of {lean}`A` is {name}`id`, its bias-free realization folds
+{name}`convolution` directly across all {lean}`L` layers, giving the linear convolutional network
+$`C_{w_L} \circ \cdots \circ C_{w_1}` of Shahverdi, §2.1, equation (2.2). -/
 theorem realizeWeights_eq_dfoldl_of_activation_eq_id (A : ConvolutionSpec K L)
     (h : ∀ j, A.activation j = id) (w : A.Weights) :
     A.realizeWeights w =
@@ -385,11 +442,13 @@ section LayerChain
 
 variable [NonUnitalNonAssocSemiring K]
 
-/-- The affine realization of a convolutional specification is the `chain` whose model at
-`i : Fin L` is the composition model of the affine convolution layer
-`affineConvolution (A.length_eq i)` and the activation layer of `A.toMLPSpec.layerActivation i`,
-after identifying `A.Parameters` with the chain's parameters by
-`p ↦ (fun i => (p i, PUnit.unit))`. The activation of the output layer is the identity. -/
+/-- The affine realization of a convolutional specification is the {name}`chain` whose model at
+$`i \in \operatorname{Fin}(L)` is the composition model of the affine convolution layer
+$`\operatorname{affineConvolution}(A.\operatorname{length\_eq}(i))` and the activation layer of
+{lean}`A.toMLPSpec.layerActivation` at $`i`, after identifying {lean}`A.Parameters` with the chain's
+parameters by
+{lean}`fun p : A.Parameters => (fun i => (p i, PUnit.unit))`. The activation of the output layer is
+the identity. -/
 theorem realize_eq_chain (A : ConvolutionSpec K L) :
     A.realize =
       chain (X := fun i => Fin (A.width i) → K)
@@ -400,10 +459,12 @@ theorem realize_eq_chain (A : ConvolutionSpec K L) :
   simp only [Function.comp_apply, realize_eq_dfoldl, chain_eq_dfoldl, compose_apply,
     Equiv.piCongrRight_apply, Pi.map_apply, Equiv.prodPUnit_symm_apply, activation_def]
 
-/-- The bias-free realization of a convolutional specification is the `chain` whose model at
-`i : Fin L` is the composition model of the convolution layer `convolution (A.length_eq i)` and
-the activation layer of `A.toMLPSpec.layerActivation i`, after identifying `A.Weights` with the
-chain's parameters by `w ↦ (fun i => (w i, PUnit.unit))`. -/
+/-- The bias-free realization of a convolutional specification is the {name}`chain` whose model at
+$`i \in \operatorname{Fin}(L)` is the composition model of the convolution layer
+$`\operatorname{convolution}(A.\operatorname{length\_eq}(i))` and the activation layer of
+{lean}`A.toMLPSpec.layerActivation` at $`i`, after
+identifying {lean}`A.Weights` with the chain's parameters by
+{lean}`fun w : A.Weights => (fun i => (w i, PUnit.unit))`. -/
 theorem realizeWeights_eq_chain (A : ConvolutionSpec K L) :
     A.realizeWeights =
       chain (X := fun i => Fin (A.width i) → K)
@@ -452,9 +513,10 @@ theorem realizedFunctions_realizeWeights_depth_zero (A : ConvolutionSpec K 0) :
     realizedFunctions A.realizeWeights = {id} := by
   rw [realizedFunctions_unique, realizeWeights_depth_zero]
 
-/-- The affine neuromanifold of `A : ConvolutionSpec K (L + 1)` consists of the composites
-`g ∘ Neuromanifold.activation (A.toMLPSpec.layerActivation 0) () ∘ f` with `f` realized by layer
-`0`'s `affineConvolution` and `g` realized by `A.tail`. -/
+/-- The affine neuromanifold of {lean}`A : ConvolutionSpec K (L + 1)` consists of the composites
+$`g \circ \sigma \circ f`, with $`\sigma` the activation
+{lean}`Neuromanifold.activation (A.toMLPSpec.layerActivation 0) ()`, $`f` realized by layer
+$`0`'s {name}`affineConvolution` and $`g` realized by {lean}`A.tail`. -/
 theorem realizedFunctions_realize_succ (A : ConvolutionSpec K (L + 1)) :
     realizedFunctions A.realize =
       Set.image2 (fun f g => g ∘ Neuromanifold.activation (A.toMLPSpec.layerActivation 0) () ∘ f)
@@ -462,9 +524,10 @@ theorem realizedFunctions_realize_succ (A : ConvolutionSpec K (L + 1)) :
         (realizedFunctions A.tail.realize) :=
   realizedFunctions_eq_image2_of_equiv (Fin.consEquiv _).symm _ A.realize_cons
 
-/-- The bias-free neuromanifold of `A : ConvolutionSpec K (L + 1)` consists of the composites
-`g ∘ Neuromanifold.activation (A.toMLPSpec.layerActivation 0) () ∘ f` with `f` realized by layer
-`0`'s `convolution` and `g` realized by `A.tail` on bias-free parameters. -/
+/-- The bias-free neuromanifold of {lean}`A : ConvolutionSpec K (L + 1)` consists of the composites
+$`g \circ \sigma \circ f`, with $`\sigma` the activation
+{lean}`Neuromanifold.activation (A.toMLPSpec.layerActivation 0) ()`, $`f` realized by layer
+$`0`'s {name}`convolution` and $`g` realized by {lean}`A.tail` on bias-free parameters. -/
 theorem realizedFunctions_realizeWeights_succ (A : ConvolutionSpec K (L + 1)) :
     realizedFunctions A.realizeWeights =
       Set.image2 (fun f g => g ∘ Neuromanifold.activation (A.toMLPSpec.layerActivation 0) () ∘ f)
@@ -472,7 +535,7 @@ theorem realizedFunctions_realizeWeights_succ (A : ConvolutionSpec K (L + 1)) :
         (realizedFunctions A.tail.realizeWeights) :=
   realizedFunctions_eq_image2_of_equiv (Fin.consEquiv _).symm _ A.realizeWeights_cons
 
-/-- A one-layer convolutional network has the same neuromanifold as its `affineConvolution`
+/-- A one-layer convolutional network has the same neuromanifold as its {name}`affineConvolution`
 layer. -/
 @[simp]
 theorem realizedFunctions_realize_depth_one (A : ConvolutionSpec K 1) :
@@ -482,8 +545,8 @@ theorem realizedFunctions_realize_depth_one (A : ConvolutionSpec K 1) :
   simpa only [realizedFunctions_def, h] using
     e.surjective.range_comp (affineConvolution (A.length_eq 0))
 
-/-- A one-layer bias-free convolutional network has the same neuromanifold as its `convolution`
-layer. -/
+/-- A one-layer bias-free convolutional network has the same neuromanifold as its
+{name}`convolution` layer. -/
 @[simp]
 theorem realizedFunctions_realizeWeights_depth_one (A : ConvolutionSpec K 1) :
     realizedFunctions A.realizeWeights = realizedFunctions (convolution (A.length_eq 0)) := by
@@ -492,7 +555,8 @@ theorem realizedFunctions_realizeWeights_depth_one (A : ConvolutionSpec K 1) :
   simpa only [realizedFunctions_def, h] using e.surjective.range_comp (convolution (A.length_eq 0))
 
 /-- In depth at least two, the affine convolutional neuromanifold splits off the first hidden layer
-`Neuromanifold.activation (A.activation 0) () ∘ affineConvolution (A.length_eq 0)`. -/
+{lean}`fun p => Neuromanifold.activation (A.activation (0 : Fin (L + 1))) () ∘ affineConvolution (A.length_eq 0) p`.
+-/
 theorem realizedFunctions_realize_succ_succ (A : ConvolutionSpec K (L + 2)) :
     realizedFunctions A.realize =
       Set.image2 (fun f g => g ∘ Neuromanifold.activation (A.activation (0 : Fin (L + 1))) () ∘ f)
@@ -505,7 +569,9 @@ theorem realizedFunctions_realize_succ_succ (A : ConvolutionSpec K (L + 2)) :
   rfl
 
 /-- In depth at least two, the bias-free convolutional neuromanifold splits off the first hidden
-layer `Neuromanifold.activation (A.activation 0) () ∘ convolution (A.length_eq 0)`. -/
+layer
+{lean}`fun p => Neuromanifold.activation (A.activation (0 : Fin (L + 1))) () ∘ convolution (A.length_eq 0) p`.
+-/
 theorem realizedFunctions_realizeWeights_succ_succ (A : ConvolutionSpec K (L + 2)) :
     realizedFunctions A.realizeWeights =
       Set.image2 (fun f g => g ∘ Neuromanifold.activation (A.activation (0 : Fin (L + 1))) () ∘ f)

@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.RealAlgebraic.Semialgebraic.Image
 public import Mathlib.Logic.Equiv.PartialEquiv
 
+set_option doc.verso true
+
 /-!
 # Semialgebraic partial equivalences
 

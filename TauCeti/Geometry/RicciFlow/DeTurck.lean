@@ -12,23 +12,29 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.ChartGram
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Conformal
 import TauCeti.Geometry.Manifold.Riemannian.Scaling
 
+set_option doc.verso true
+
 /-!
 # The DeTurck vector field
 
-For two Riemannian metrics `g` and `gbar`, the DeTurck vector field is the `g`-trace of the
+For two Riemannian metrics $`g` and $`\bar g`, the DeTurck vector field is the $`g`-trace of the
 difference of their Levi-Civita connections. Its sign convention is
-`Wᵏ = gⁱʲ (Γ(g)ᵏᵢⱼ - Γ(gbar)ᵏᵢⱼ)`, as in the gauge construction of Topping, §5.2.
+$`W^k = g^{ij} (\Gamma(g)^k_{ij} - \Gamma(\bar g)^k_{ij})`, as in the gauge construction of
+Topping, §5.2.
 The difference of connections is tensorial, so this definition does not depend on a chart.
 
-The characteristic equation `deTurckVectorField_eq_metricTrace` identifies the contraction.
+The characteristic equation
+{forward}`Bundle.ContMDiffRiemannianMetric.deTurckVectorField_eq_metricTrace` identifies the
+contraction.
 The orthonormal-basis and Christoffel-map equations give its frame and coordinate presentations.
-`contMDiff_deTurckVectorField` proves spatial regularity with one derivative lost from each metric.
+{forward}`Bundle.ContMDiffRiemannianMetric.contMDiff_deTurckVectorField` proves spatial regularity
+with one derivative lost from each metric.
 The field vanishes for identical metrics and positive constant rescalings.
 
 ## References
 
-* Peter Topping, *Lectures on the Ricci Flow*, §5.2, pp. 61–62.
-  Author's notes: https://warwick.ac.uk/fac/sci/maths/people/staff/peter_topping/rfnotes/
+* Peter Topping, _Lectures on the Ricci Flow_, §5.2, pp. 61–62.
+  [Author's notes](https://warwick.ac.uk/fac/sci/maths/people/staff/peter_topping/rfnotes/)
 -/
 
 public section
@@ -48,8 +54,8 @@ section VectorField
 
 variable [IsManifold I 2 M] {k kbar : ℕ∞ω}
 
-/-- The DeTurck vector field of `g` relative to the background metric `gbar`, with the convention
-`Wᵏ = gⁱʲ (Γ(g)ᵏᵢⱼ - Γ(gbar)ᵏᵢⱼ)`. -/
+/-- The DeTurck vector field of {lean}`g` relative to the background metric {lean}`gbar`, with the
+convention $`W^k = g^{ij} (\Gamma(g)^k_{ij} - \Gamma(\bar{g})^k_{ij})`. -/
 def deTurckVectorField
     (g : ContMDiffRiemannianMetric I k E (TangentSpace I : M → Type _))
     (gbar : ContMDiffRiemannianMetric I kbar E (TangentSpace I : M → Type _))
@@ -96,7 +102,7 @@ theorem deTurckVectorField_self
   rw [deTurckVectorField_eq_metricTrace]
   simp
 
-/-- In a `g`-orthonormal basis the DeTurck vector is the sum of the diagonal connection
+/-- In a {lean}`g`-orthonormal basis the DeTurck vector is the sum of the diagonal connection
 differences. -/
 theorem deTurckVectorField_eq_sum_orthonormalBasis
     (g : ContMDiffRiemannianMetric I k E (TangentSpace I : M → Type _))
@@ -185,8 +191,8 @@ private theorem deTurckVectorField_eq_sum_chartDualFrame
       (by simpa only [TangentBundle.trivializationAt_baseSet] using hx) i)]
   rfl
 
-/-- In chart coordinates the DeTurck field is `gⁱʲ (Γ(g) - Γ(gbar))`, transported from the model
-space back to the tangent space. -/
+/-- In chart coordinates the DeTurck field is $`g^{ij} (\Gamma(g) - \Gamma(\bar{g}))`, transported
+from the model space back to the tangent space. -/
 theorem deTurckVectorField_eq_sum_christoffelMap
     (g : ContMDiffRiemannianMetric I k E (TangentSpace I : M → Type _))
     (gbar : ContMDiffRiemannianMetric I kbar E (TangentSpace I : M → Type _))
@@ -223,8 +229,8 @@ theorem deTurckVectorField_eq_sum_christoffelMap
   rw [chartLocalFrame_eq_symmL, chartLocalFrame_eq_symmL,
     TauCeti.Manifold.symmL_christoffelMap_sub_christoffelMap _ _ _ hx]
 
-/-- The DeTurck field of two `C^(n+1)` metrics is spatially `C^n` on a `C^(n+2)` manifold.
-The statement includes the smooth case `n = ∞`. -/
+/-- The DeTurck field of two $`C^{n+1}` metrics is spatially $`C^n` on a $`C^{n+2}` manifold.
+The statement includes the smooth case $`n = \infty`. -/
 theorem contMDiff_deTurckVectorField {n m : ℕ∞ω} [IsManifold I m M]
     (g : ContMDiffRiemannianMetric I k E (TangentSpace I : M → Type _))
     (gbar : ContMDiffRiemannianMetric I kbar E (TangentSpace I : M → Type _))

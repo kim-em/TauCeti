@@ -11,6 +11,8 @@ public import TauCeti.Geometry.RicciFlow.Harnack.TwoTensor
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.FourTensor.Basic
 import TauCeti.Analysis.InnerProductSpace.Orthonormal.Sum
 
+set_option doc.verso true
+
 /-!
 # Hamilton's Harnack matrix in a tangent frame
 
@@ -20,7 +22,7 @@ nonnegativity needed by the scalar trace Harnack inequality.
 
 ## References
 
-* B. Chow et al., *The Ricci Flow: Techniques and Applications, Part II*, §15.
+* B. Chow et al., _The Ricci Flow: Techniques and Applications, Part II_, §15.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/
@@ -57,8 +59,8 @@ theorem harnackMatrix_def (τ : ℝ) (x : M) {ι : Type*} [Fintype ι]
         (fun a c ↦ cov.harnackM τ x (b a) (b c)) := (rfl)
 
 /-- Hamilton's diagonal matrix Harnack expression is
-`M_τ(w,w) + 2 P(v,w,w) + Rm(w,v,v,w)`, where `v` is the tangent direction
-and `w` is the vector traced over an orthonormal basis. -/
+$`M_\tau(w,w) + 2 P(v,w,w) + \operatorname{Rm}(w,v,v,w)`, where {lean}`v` is the tangent direction
+and {lean}`w` is the vector traced over an orthonormal basis. -/
 def harnackDiagonal (τ : ℝ) (x : M) (v w : TangentSpace I x) : ℝ :=
   cov.harnackM τ x w w + 2 * cov.harnackP x v w w + cov.riemannCurvatureTensor x w v v w
 

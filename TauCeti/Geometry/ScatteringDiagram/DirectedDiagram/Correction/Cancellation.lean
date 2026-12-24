@@ -13,28 +13,35 @@ import TauCeti.Geometry.Convex.PolyhedralCochain.Sweep.Homotopy
 import TauCeti.Geometry.ScatteringDiagram.Path.Crossing.Sum
 import TauCeti.LinearAlgebra.AffineSpace.Simplex.Basic
 
+set_option doc.verso true
+
 /-!
 # Cancellation of joint loop obstructions by swept walls
 
-For a chamber-trivialized adapted diagram at order `k`, a family of swept correction walls
-`E : D.JointSweepCorrection ...` has cochain coboundary equal to the joint loop cochain `ζ_k`.
-Together with `ζ_k = d A_k`, the difference `E.cochain - A_k` is a `1`-cocycle, hence the
-coboundary of a `0`-cochain, and its oriented presentation computes the loop obstruction of the
-corrected diagram `D.sum E.diagram`.
+For a chamber-trivialized adapted diagram at order $`k`, a family of swept correction walls $`E` of
+type {name}`TauCeti.DirectedDiagram.JointSweepCorrection` over $`D` has cochain coboundary equal to
+the joint loop cochain $`\zeta_k`. Together with $`\zeta_k = d A_k`, the difference
+{name}`TauCeti.DirectedDiagram.JointSweepCorrection.cochain` of $`E` minus $`A_k` is a $`1`-cocycle,
+hence the coboundary of a $`0`-cochain, and its oriented presentation computes the loop obstruction
+of the corrected diagram $`\operatorname{sum}(D, \operatorname{diagram}(E))`.
 
 This is the cancellation step of the order-by-order completion argument of T. Mandel,
-*Scattering diagrams, theta functions, and refined tropical curve counts*,
+_Scattering diagrams, theta functions, and refined tropical curve counts_,
 [arXiv:1503.06183v5](https://arxiv.org/abs/1503.06183v5), Theorem 2.6, and of
-Gross–Hacking–Keel–Kontsevich, *Canonical bases for cluster algebras*,
+Gross–Hacking–Keel–Kontsevich, _Canonical bases for cluster algebras_,
 [arXiv:1411.1394v2](https://arxiv.org/abs/1411.1394v2), Appendix C.1.
 
 The corrected loop pairing follows
-`Mei/Geometry/ScatteringDiagram/DirectedDiagram/Correction/Pairing.lean`, and the exactness of
-the corrected cochain follows
-`Mei/Geometry/ScatteringDiagram/DirectedDiagram/Correction/Potential.lean`, in
-[yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei),
-commit `b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0).
-Original copyright (c) 2026 Mei contributors.
+[Mei/Geometry/ScatteringDiagram/DirectedDiagram/Correction/Pairing.lean][Pairing], and the exactness
+of the corrected cochain follows
+[Mei/Geometry/ScatteringDiagram/DirectedDiagram/Correction/Potential.lean][Potential], in
+[yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0). Original copyright (c) 2026
+Mei contributors.
+
+[Pairing]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/ScatteringDiagram/DirectedDiagram/Correction/Pairing.lean
+[Potential]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/ScatteringDiagram/DirectedDiagram/Correction/Potential.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section
@@ -70,7 +77,7 @@ variable {C : FinitePolyhedralComplex h} {A : D.IsAdapted (k + 1) C}
   {σ : C.joints → OrientedCell h 2}
   (E : D.JointSweepCorrection (fun j => A.pathPrefunctor.mapPath (p j)) σ)
 
-/-- Below order `k + 1`, every active wall of `D.sum E.diagram` comes from `D`. -/
+/-- Below order $`k + 1`, every active wall of {lean}`D.sum E.diagram` comes from {lean}`D`. -/
 theorem active_sum_subset_range_inl {l : ℕ} (hl : l ≤ k) :
     (D.sum E.diagram).active l ⊆ Set.range Sum.inl := by
   rintro (i | a) ha
@@ -79,14 +86,15 @@ theorem active_sum_subset_range_inl {l : ℕ} (hl : l ≤ k) :
       (by rw [sum_wall_inr]), E.mem_active] at ha
     omega
 
-/-- Adding the order-`(k + 1)` swept correction walls preserves consistency up to order `k`. -/
+/-- Adding the order-$`(k + 1)` swept correction walls preserves consistency up to order {lean}`k`.
+-/
 theorem isLevelConsistent_sum (hk : D.IsLevelConsistent k) :
     (D.sum E.diagram).IsLevelConsistent k :=
   hk.sum <| Set.eq_empty_iff_forall_notMem.mpr fun a ha => by
     rw [E.mem_active] at ha
     omega
 
-/-- A swept correction index, as an active index of `D.sum E.diagram` at order `k + 1`. -/
+/-- A swept correction index, as an active index of {lean}`D.sum E.diagram` at order $`k + 1`. -/
 private def activeInr (a : D.JointCorrectionIndex (fun j => A.pathPrefunctor.mapPath (p j))) :
     ↑((D.sum E.diagram).active (k + 1)) :=
   E.diagram.activeEmbedding (D.sum E.diagram) (k + 1) Function.Embedding.inr
@@ -164,8 +172,8 @@ private theorem coe_correctionCrossingSum_toPath_eq_neg_intersectionPairing
     OrientedCell.intersectionIndex_pair, E.coe_correctionCrossingSum_summand e a]
   exact (neg_smul _ _).symm
 
-/-- Along any admissible path for `D.sum E.diagram`, the correction crossing sum is the
-negative intersection pairing with `E.presentation`. -/
+/-- Along any admissible path for {lean}`D.sum E.diagram`, the correction crossing sum is the
+negative intersection pairing with {lean}`E.presentation`. -/
 theorem coe_correctionCrossingSum_eq_neg_addWeightOfEPs_intersectionPairing
     (hs : (D.sum E.diagram).active k ⊆ Set.range Sum.inl)
     {y₀ y₁ : WallComplement ((D.sum E.diagram).levelSupport (k + 1))}
@@ -205,8 +213,9 @@ private theorem restrict_sum_inl_levelPathProduct_eq
   simpa only [Prefunctor.vertices_mapPath, List.map_map, Function.comp_def,
     restrictLevelPath_obj_val] using hqr
 
-/-- The loop obstruction of `D.sum E.diagram` along a closed loop whose vertices come from an
-adapted-complex loop equals the negative intersection pairing with `E.presentation - A_k`. -/
+/-- The loop obstruction of {lean}`D.sum E.diagram` along a closed loop whose vertices come from an
+adapted-complex loop equals the negative intersection pairing with {lean}`E.presentation` minus
+$`A_k`. -/
 theorem coe_loopObstruction_sum_eq_neg_addWeightOfEPs_sub
     (T : ChamberTrivialization A) (hk : D.IsLevelConsistent k)
     (σ_wall : C.walls → OrientedCell h 1) (hσ_wall : ∀ Q, (σ_wall Q).carrier = (Q : Set V))
@@ -276,8 +285,8 @@ namespace ChamberTrivialization
 local notation "ℒℚ" => (fun n => Submodule.restrictScalars ℚ (ℒ n))
 local notation "K" => LieHom.ker (PositiveDegrees.truncationMap d ℒℚ (Nat.le_succ k))
 
-/-- Existence of swept correction walls realizing `ζ_k = d E.cochain = d A_k` and exactness of
-`E.cochain - A_k` as the coboundary of a `0`-cochain. -/
+/-- Existence of swept correction walls realizing $`\zeta_k = d\,\operatorname{cochain}(E) = d A_k`
+and exactness of $`\operatorname{cochain}(E) - A_k` as the coboundary of a $`0`-cochain. -/
 theorem exists_jointSweepCorrection_coboundary_eq [Module.Free ℤ Γ]
     {C : FinitePolyhedralComplex h} {A : D.IsAdapted (k + 1) C}
     (T : ChamberTrivialization A) (hk : D.IsLevelConsistent k)

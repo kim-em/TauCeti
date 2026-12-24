@@ -9,54 +9,60 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import TauCeti.Geometry.RealAlgebraic.CAD.Existence
 public import TauCeti.Geometry.RealAlgebraic.Semialgebraic.Image
 import TauCeti.Topology.LocallyClosed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Balls, closures and interiors of real semialgebraic sets
 
 This file shows that the basic metric and topological constructions on the real coordinate space
-`σ → ℝ`, for a finite index type `σ` unless stated otherwise, preserve semialgebraicity. Closures,
-interiors and frontiers are treated more generally, on `σ → R` for an ordered ring `R` with
-semialgebraic projections and its order topology, such as `ℝ` or any ordered real closed field.
+$`\sigma \to \mathbb{R}`, for a finite index type $`\sigma` unless stated otherwise, preserve
+semialgebraicity. Closures, interiors and frontiers are treated more generally, on $`\sigma \to R`
+for an ordered ring $`R` with semialgebraic projections and its order topology, such as
+$`\mathbb{R}` or any ordered real closed field.
 
-* Open and closed balls are semialgebraic, both for the sup norm, which is the norm Mathlib puts
-  on `σ → ℝ`, and for the Euclidean norm of `EuclideanSpace ℝ σ`. In particular every point has
-  arbitrarily small open semialgebraic neighbourhoods of either kind.
+* Open and closed balls are semialgebraic, both for the sup norm, which is the norm Mathlib puts on
+  $`\sigma \to \mathbb{R}`, and for the Euclidean norm of {forward_lean}`EuclideanSpace ℝ σ`. In
+  particular every point has arbitrarily small open semialgebraic neighbourhoods of either kind.
 * The closure, interior and frontier of a semialgebraic set are semialgebraic, over any ordered
   ring with semialgebraic projections and its order topology.
-* A semialgebraic subset of `ℝ ^ n` with empty interior is nowhere dense. It is the union of the
-  cells of an adapted cylindrical algebraic decomposition that it contains, and these are locally
-  closed with empty interior, hence nowhere dense. This fails for arbitrary sets, as the rationals
-  in `ℝ` show.
+* A semialgebraic subset of $`\mathbb{R}^n` with empty interior is nowhere dense. It is the union of
+  the cells of an adapted cylindrical algebraic decomposition that it contains, and these are
+  locally closed with empty interior, hence nowhere dense. This fails for arbitrary sets, as the
+  rationals in $`\mathbb{R}` show.
 
-The ball statements only use the polynomial description of the two norms. The closure statement
-uses the Tarski–Seidenberg theorem in the form of projection closure
-(`TauCeti.HasSemialgebraicProjections R`): a point `x` lies in `closure s` exactly when every open
-box `∏ i, (l i, u i)` around `x` meets `s`, and the two blocks of quantifiers, over the box and
-over the point of `s`, are eliminated by two projections and complements. Interiors and frontiers
-then follow from closures by complements and differences.
+The ball statements only use the polynomial description of the two norms. The closure statement uses
+the Tarski–Seidenberg theorem in the form of projection closure
+({name}`TauCeti.HasSemialgebraicProjections` for $`R`): a point $`x` lies in {name}`closure` of $`s`
+exactly when every open box $`\prod_i (l(i), u(i))` around $`x` meets $`s`, and the two blocks of
+quantifiers, over the box and over the point of $`s`, are eliminated by two projections and
+complements. Interiors and frontiers then follow from closures by complements and differences.
 
 ## Main results
 
-* `TauCeti.isSemialgebraic_setOf_dist_eval_lt`, `TauCeti.isSemialgebraic_setOf_dist_eval_le`:
-  the locus where the sup distance between two polynomial maps is bounded by a polynomial is
-  semialgebraic.
-* `TauCeti.isSemialgebraic_ball`, `TauCeti.isSemialgebraic_closedBall`: sup-norm balls.
-* `TauCeti.exists_isOpen_isSemialgebraic_subset`: for any index type `σ`, every neighbourhood of a
-  point contains an open semialgebraic neighbourhood (a box constraining finitely many
-  coordinates).
-* `TauCeti.isSemialgebraic_preimage_toLp_ball`, `TauCeti.isSemialgebraic_preimage_toLp_closedBall`:
-  Euclidean balls, read in the coordinates `σ → ℝ`.
-* `TauCeti.IsSemialgebraic.closure`, `TauCeti.IsSemialgebraic.interior`,
-  `TauCeti.IsSemialgebraic.frontier`.
-* `TauCeti.IsSemialgebraic.setOf_mem_interior_fiber`,
-  `TauCeti.IsSemialgebraic.setOf_fiber_interior_nonempty`: interiors taken separately in the
-  fibers of a semialgebraic family, and the parameters where these interiors are nonempty.
-* `TauCeti.IsSemialgebraic.isNowhereDense_iff`: a semialgebraic set is nowhere dense exactly when
-  its interior is empty.
+* {forward}`TauCeti.isSemialgebraic_setOf_dist_eval_lt`,
+  {forward}`TauCeti.isSemialgebraic_setOf_dist_eval_le`: the locus where the sup distance between
+  two polynomial maps is bounded by a polynomial is semialgebraic.
+* {forward}`TauCeti.isSemialgebraic_ball`, {forward}`TauCeti.isSemialgebraic_closedBall`: sup-norm
+  balls.
+* {forward}`TauCeti.exists_isOpen_isSemialgebraic_subset`: for any index type $`\sigma`, every
+  neighbourhood of a point contains an open semialgebraic neighbourhood (a box constraining finitely
+  many coordinates).
+* {forward}`TauCeti.isSemialgebraic_preimage_toLp_ball`,
+  {forward}`TauCeti.isSemialgebraic_preimage_toLp_closedBall`: Euclidean balls, read in the
+  coordinates $`\sigma \to \mathbb{R}`.
+* {forward}`TauCeti.IsSemialgebraic.closure`, {forward}`TauCeti.IsSemialgebraic.interior`,
+  {forward}`TauCeti.IsSemialgebraic.frontier`.
+* {forward}`TauCeti.IsSemialgebraic.setOf_mem_interior_fiber`,
+  {forward}`TauCeti.IsSemialgebraic.setOf_fiber_interior_nonempty`: interiors taken separately in
+  the fibers of a semialgebraic family, and the parameters where these interiors are nonempty.
+* {forward}`TauCeti.IsSemialgebraic.isNowhereDense_iff`: a semialgebraic set is nowhere dense
+  exactly when its interior is empty.
 
 ## References
 
-* J. Bochnak, M. Coste, and M.-F. Roy, *Real Algebraic Geometry*, Ergebnisse der Mathematik
+* J. Bochnak, M. Coste, and M.-F. Roy, _Real Algebraic Geometry_, Ergebnisse der Mathematik
   und ihrer Grenzgebiete 36, Springer (1998), Proposition 2.2.2.
 * S. Basu, R. Pollack, and M.-F. Roy,
   [Algorithms in Real Algebraic Geometry](https://doi.org/10.1007/3-540-33099-2),
@@ -105,20 +111,20 @@ theorem isSemialgebraic_setOf_dist_eval_le [Fintype σ] (p q : σ → MvPolynomi
     exact ⟨hr, fun i => abs_le.1 (by simpa [Real.dist_eq] using (dist_pi_le_iff hr).1 h i)⟩
   · exact (dist_pi_le_iff hr).2 fun i => by simpa [Real.dist_eq] using abs_le.2 (h i)
 
-/-- An open ball for the sup norm on `σ → ℝ` is semialgebraic. -/
+/-- An open ball for the sup norm on $`\sigma \to \mathbb{R}` is semialgebraic. -/
 theorem isSemialgebraic_ball [Fintype σ] (x : σ → ℝ) (r : ℝ) :
     IsSemialgebraic (Metric.ball x r) := by
   simpa [Metric.ball] using
     isSemialgebraic_setOf_dist_eval_lt (fun i => X i) (fun i => C (x i)) (C r)
 
-/-- A closed ball for the sup norm on `σ → ℝ` is semialgebraic. -/
+/-- A closed ball for the sup norm on $`\sigma \to \mathbb{R}` is semialgebraic. -/
 theorem isSemialgebraic_closedBall [Fintype σ] (x : σ → ℝ) (r : ℝ) :
     IsSemialgebraic (Metric.closedBall x r) := by
   simpa [Metric.closedBall] using
     isSemialgebraic_setOf_dist_eval_le (fun i => X i) (fun i => C (x i)) (C r)
 
-/-- An open ball of the Euclidean space `EuclideanSpace ℝ σ`, read in the coordinates `σ → ℝ`, is
-semialgebraic. -/
+/-- An open ball of the Euclidean space {lean}`EuclideanSpace ℝ σ`, read in the coordinates
+$`\sigma \to \mathbb{R}`, is semialgebraic. -/
 theorem isSemialgebraic_preimage_toLp_ball [Fintype σ] (x : EuclideanSpace ℝ σ) (r : ℝ) :
     IsSemialgebraic (WithLp.toLp 2 ⁻¹' Metric.ball x r : Set (σ → ℝ)) := by
   convert (isSemialgebraic_eval_pos (C r)).inter
@@ -130,8 +136,8 @@ theorem isSemialgebraic_preimage_toLp_ball [Fintype σ] (x : EuclideanSpace ℝ 
   have hr : 0 < r := (Real.sqrt_nonneg _).trans_lt h
   exact ⟨hr, (Real.sqrt_lt' hr).1 h⟩
 
-/-- A closed ball of the Euclidean space `EuclideanSpace ℝ σ`, read in the coordinates `σ → ℝ`,
-is semialgebraic. -/
+/-- A closed ball of the Euclidean space {lean}`EuclideanSpace ℝ σ`, read in the coordinates
+$`\sigma \to \mathbb{R}`, is semialgebraic. -/
 theorem isSemialgebraic_preimage_toLp_closedBall [Fintype σ] (x : EuclideanSpace ℝ σ) (r : ℝ) :
     IsSemialgebraic (WithLp.toLp 2 ⁻¹' Metric.closedBall x r : Set (σ → ℝ)) := by
   convert (isSemialgebraic_eval_nonneg (C r)).inter
@@ -142,8 +148,8 @@ theorem isSemialgebraic_preimage_toLp_closedBall [Fintype σ] (x : EuclideanSpac
     Real.sqrt_le_iff]
 
 open Filter Metric Topology in
-/-- Every neighbourhood of `x` contains an open semialgebraic neighbourhood of `x`: a box
-constraining finitely many coordinates. -/
+/-- Every neighbourhood of {lean}`x` contains an open semialgebraic neighbourhood of {lean}`x`: a
+box constraining finitely many coordinates. -/
 theorem exists_isOpen_isSemialgebraic_subset {V : Set (σ → ℝ)} {x : σ → ℝ} (hV : V ∈ 𝓝 x) :
     ∃ B, IsOpen B ∧ x ∈ B ∧ B ⊆ V ∧ IsSemialgebraic B := by
   rw [nhds_pi, Filter.mem_pi] at hV
@@ -169,9 +175,9 @@ section OrderTopology
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
   [HasSemialgebraicProjections R] [TopologicalSpace R] [OrderTopology R]
 
-/-- The closure of a semialgebraic subset of `σ → R` is semialgebraic, for the order topology on
-`R` and the product topology on `σ → R`. Here `R` is an ordered ring with semialgebraic projections,
-such as `ℝ` or any ordered real closed field. -/
+/-- The closure of a semialgebraic subset of $`\sigma \to R` is semialgebraic, for the order
+topology on {lean}`R` and the product topology on $`\sigma \to R`. Here {lean}`R` is an ordered ring
+with semialgebraic projections, such as $`\mathbb{R}` or any ordered real closed field. -/
 theorem IsSemialgebraic.closure [Finite σ] {s : Set (σ → R)} (hs : IsSemialgebraic s) :
     IsSemialgebraic (closure s) := by
   -- A point `x` lies in the closure of `s` exactly when every open box around `x` meets `s`.
@@ -209,15 +215,15 @@ theorem IsSemialgebraic.closure [Finite σ] {s : Set (σ → R)} (hs : IsSemialg
   · obtain ⟨y, hy⟩ := h (Sum.elim l u)
     exact ⟨y, (hy.resolve_left (by simpa using hlu)).imp_right (by simpa using ·)⟩
 
-/-- The interior of a semialgebraic subset of `σ → R` is semialgebraic, for the order topology on
-`R` and the product topology on `σ → R`. -/
+/-- The interior of a semialgebraic subset of $`\sigma \to R` is semialgebraic, for the order
+topology on {lean}`R` and the product topology on $`\sigma \to R`. -/
 theorem IsSemialgebraic.interior [Finite σ] {s : Set (σ → R)} (hs : IsSemialgebraic s) :
     IsSemialgebraic (interior s) := by
   rw [interior_eq_compl_closure_compl]
   exact hs.compl.closure.compl
 
-/-- The frontier of a semialgebraic subset of `σ → R` is semialgebraic, for the order topology on
-`R` and the product topology on `σ → R`. -/
+/-- The frontier of a semialgebraic subset of $`\sigma \to R` is semialgebraic, for the order
+topology on {lean}`R` and the product topology on $`\sigma \to R`. -/
 theorem IsSemialgebraic.frontier [Finite σ] {s : Set (σ → R)} (hs : IsSemialgebraic s) :
     IsSemialgebraic (frontier s) :=
   hs.closure.sdiff hs.interior

@@ -11,19 +11,21 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvatu
 public import TauCeti.Geometry.Manifold.Riemannian.MaximumPrinciple
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Scalar.RicciBounds
 
+set_option doc.verso true
+
 /-!
 # Geometric scalar comparison for Ricci flow
 
 The actual native Ricci-flow metric equation implies the scalar heat inequality and its
 quadratic reaction bound. On a closed manifold this gives the scalar lower comparison from
-initial data, including the three-dimensional bound `-6 / (1 + 4t)`.
+initial data, including the three-dimensional bound $`-6 / (1 + 4t)`.
 On compact time slabs it also gives an initial-data-independent lower bound.
 A positive initial lower bound on scalar curvature gives an upper bound on elapsed time.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Proposition 4.1 and Claim 4.2.
-* P. Topping, *Lectures on the Ricci Flow*, Chapter 3.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Proposition 4.1 and Claim 4.2.
+* P. Topping, _Lectures on the Ricci Flow_, Chapter 3.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/
@@ -61,7 +63,7 @@ theorem laplaceBeltrami_le_deriv_scalarCurvature_of_mem_Ioo
   hflow.laplaceBeltrami_le_deriv_scalarCurvature_of_mem_interior
     (by simpa only [interior_Icc] using ht) x
 
-/-- The native scalar-curvature equation has reaction at least `2 R² / n`, where `n` is the
+/-- The native scalar-curvature equation has reaction at least $`2 R^2 / n`, where $`n` is the
 dimension. The zero-dimensional case is included, with the usual convention for division by zero. -/
 theorem laplaceBeltrami_add_mul_sq_le_deriv_scalarCurvature_of_mem_interior
     {s : Set ℝ} (hflow : IsRicciFlowOn r s) {t : ℝ} (ht : t ∈ interior s)
@@ -81,7 +83,7 @@ theorem laplaceBeltrami_add_mul_sq_le_deriv_scalarCurvature_of_mem_interior
 variable [I.Boundaryless]
 
 /-- At a spatial local minimum of scalar curvature along a Ricci flow, the time derivative
-is at least the quadratic reaction `2 R² / n`. -/
+is at least the quadratic reaction $`2 R^2 / n`. -/
 theorem mul_sq_le_deriv_scalarCurvature_of_isLocalMin_of_mem_interior
     {s : Set ℝ} (hflow : IsRicciFlowOn r s) {t : ℝ} (ht : t ∈ interior s) {x : M}
     (hmin : IsLocalMin (r t).scalarCurvature x) :
@@ -107,8 +109,8 @@ theorem mul_sq_le_deriv_scalarCurvature_of_isLocalMin_of_mem_Ioo
 
 variable [CompactSpace M]
 
-/-- On a closed manifold, the actual native Ricci-flow equation propagates every initial
-scalar lower bound by `ρ / (1 - (2/n)ρ(t-a))`, as long as the comparison denominator is positive. -/
+/-- On a closed manifold, the actual native Ricci-flow equation propagates every initial scalar
+lower bound by $`\rho / (1 - (2/n)\rho(t-a))`, as long as the comparison denominator is positive. -/
 theorem div_one_sub_mul_le_scalarCurvature
     {a b ρ : ℝ}
     (hflow : IsRicciFlowOn r (Icc a b))
@@ -123,7 +125,7 @@ theorem div_one_sub_mul_le_scalarCurvature
   exact fun _ ht _ hmin _ ↦ hflow.mul_sq_le_deriv_scalarCurvature_of_isLocalMin_of_mem_Ioo ht hmin
 
 /-- At positive elapsed time the scalar curvature of a compact Ricci flow is bounded below by
-`-n / (2 (b - a))`, independently of the initial metric. -/
+$`-n / (2 (b - a))`, independently of the initial metric. -/
 theorem neg_finrank_div_two_mul_time_le_scalarCurvature {a b : ℝ} (hab : a < b)
     (hflow : IsRicciFlowOn r (Icc a b)) (x : M) :
     -(Module.finrank ℝ E : ℝ) / (2 * (b - a)) ≤ (r b).scalarCurvature x := by

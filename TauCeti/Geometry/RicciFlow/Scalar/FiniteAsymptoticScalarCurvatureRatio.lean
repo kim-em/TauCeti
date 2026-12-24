@@ -10,6 +10,8 @@ public import TauCeti.Geometry.RicciFlow.Scalar.QuadraticScalarCurvatureDecay
 import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Minimizing
 import TauCeti.Topology.MetricSpace.ProperSpace
 
+set_option doc.verso true
+
 /-!
 # Normalization at finite positive asymptotic scalar curvature ratio
 
@@ -22,7 +24,7 @@ sufficiently late centers. All-scale κ-noncollapse gives the terminal volume lo
 
 ## References
 
-* B. Kleiner and J. Lott, *Notes on Perelman's papers*, Theorem 41.2, Case 1.
+* B. Kleiner and J. Lott, _Notes on Perelman's papers_, Theorem 41.2, Case 1.
 * [Lean evaluation submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture)
 -/
@@ -58,9 +60,9 @@ theorem tendsto_scalarCurvature_zero_of_tendsto_mul_dist_sq {L : Filter ι} {q :
   filter_upwards [hescape.eventually_gt_atTop 0] with i hi
   exact mul_div_cancel_right₀ _ (pow_ne_zero 2 hi.ne')
 
-/-- After scalar normalization, the `.toReal` of the Riemannian extended distance to the
-original basepoint converges to the square root of the limiting scalar curvature times
-squared distance. -/
+/-- After scalar normalization, the {name}`ENNReal.toReal` of the Riemannian extended distance to
+the original basepoint converges to the square root of the limiting scalar curvature times squared
+distance. -/
 theorem tendsto_riemannianEDist_toReal_parabolicRescale_of_tendsto_mul_dist_sq
     {L : Filter ι} {q : ι → M} {A : ℝ} (hQ : ∀ i, 0 < (g t₀).scalarCurvature (q i))
     (hratio : Tendsto (fun i ↦ (g t₀).scalarCurvature (q i) * d p (q i) ^ 2) L (𝓝 A)) :
@@ -160,7 +162,7 @@ variable [LindelofSpace M]
 /-- At a finite positive asymptotic scalar curvature ratio, there is a fixed positive radius
 at sufficiently late normalized centers. Domination by terminal scalar curvature gives
 curvature control throughout the past, and all-scale κ-noncollapse gives a terminal ball
-volume bound. The `.toReal` of the rescaled extended distance to the original basepoint
+volume bound. The {name}`ENNReal.toReal` of the rescaled extended distance to the original basepoint
 tends to the square root of the ratio. -/
 theorem exists_parabolicRescale_curvature_and_volume_bounds_of_pos_limsup_mul_dist_sq
     (hcomplete : letI : MetricSpace (WithMetric (g t₀)) :=

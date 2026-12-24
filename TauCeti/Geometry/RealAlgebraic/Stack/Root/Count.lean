@@ -8,12 +8,14 @@ module
 public import TauCeti.Geometry.RealAlgebraic.Stack.Basic
 import Mathlib.Data.Fintype.Fin
 
+set_option doc.verso true
+
 /-!
 # Root-count characterizations of stack cells
 
-For a strictly ordered finite stack, a point is on section `i` exactly when its height is
-one of the section values and exactly `i` section values are below it. It is in sector `j`
-exactly when its height is not a section value and exactly `j` section values are below it.
+For a strictly ordered finite stack, a point is on section $`i` exactly when its height is
+one of the section values and exactly $`i` section values are below it. It is in sector $`j`
+exactly when its height is not a section value and exactly $`j` section values are below it.
 These descriptions identify stack cells with uniform polynomial shared-root formulas.
 The order-theoretic statements allow any linearly ordered height type and include the empty
 stack and both unbounded sectors.

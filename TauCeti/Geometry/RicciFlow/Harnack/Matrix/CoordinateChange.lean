@@ -11,6 +11,8 @@ import Mathlib.Analysis.Matrix.Order
 import TauCeti.Algebra.BigOperators.Finset.SumComm
 import TauCeti.LinearAlgebra.Matrix.PosSemidef
 
+set_option doc.verso true
+
 /-!
 # Coordinate changes of the Hamilton block
 
@@ -21,7 +23,7 @@ action differentiates each tensor slot.
 
 ## References
 
-* B. Chow et al., *The Ricci Flow: Techniques and Applications, Part II*, §15.4.5.
+* B. Chow et al., _The Ricci Flow: Techniques and Applications, Part II_, §15.4.5.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/

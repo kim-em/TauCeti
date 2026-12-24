@@ -10,13 +10,15 @@ import TauCeti.Geometry.Manifold.IsManifold.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Scalar.RicciBounds
 
+set_option doc.verso true
+
 /-!
 # Scalar curvature of gradient Ricci solitons
 
 On a gradient Ricci soliton, scalar curvature satisfies
-`ΔR - ⟪grad f, grad R⟫ = 2 c R - 2 |Ric|²`.
-The differential inequality obtained by tracing the square of Ricci is useful at
-negative minima of localized scalar curvature.
+$`\Delta R - \langle \operatorname{grad} f, \operatorname{grad} R \rangle = 2 c R - 2 |\operatorname{Ric}|^2`.
+The differential inequality obtained by tracing the square of Ricci is useful at negative minima of
+localized scalar curvature.
 
 ## References
 
@@ -100,7 +102,7 @@ theorem laplaceBeltrami_scalarCurvature_sub_mvfderiv
     hsol.sum_ricciTensor_covariantDerivative_mgradient]
   linarith
 
-/-- The drifted scalar Laplacian is at most `2 c R - (2 / n) * R²`, where `n` is the
+/-- The drifted scalar Laplacian is at most $`2 c R - (2 / n) R^2`, where $`n` is the
 dimension. The square term vanishes in dimension zero. -/
 theorem laplaceBeltrami_scalarCurvature_sub_mvfderiv_le
     (hsol : SatisfiesGradientRicciSolitonEquation (I := I) f c)

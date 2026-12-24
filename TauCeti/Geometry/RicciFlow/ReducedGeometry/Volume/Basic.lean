@@ -9,6 +9,8 @@ public import Mathlib.Analysis.SpecialFunctions.Log.ERealExp
 public import TauCeti.Geometry.RicciFlow.ReducedGeometry.Distance
 public import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.WithMetric
 
+set_option doc.verso true
+
 /-!
 # Reduced volume of an evolving Riemannian metric
 
@@ -18,7 +20,7 @@ zero. A reduced distance of minus infinity contributes infinite density.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Chapters 6–7.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Chapters 6–7.
 * [LeanEval submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture)
 -/
@@ -38,7 +40,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {S : Set ℝ} {T τ : ℝ} {p : M}
 
 variable (I g) in
-/-- The normalized reduced volume is integrated in the metric at time `T - τ`. It vanishes
+/-- The normalized reduced volume is integrated in the metric at time $`T - \tau`. It vanishes
 when the positive backward slab is outside the allowed time set. -/
 def reducedVolume (S : Set ℝ) (T : ℝ) (p : M) (τ : ℝ) : ℝ≥0∞ :=
   ENNReal.ofReal ((4 * Real.pi * τ) ^ (-(Module.finrank ℝ E : ℝ) / 2)) *
@@ -56,8 +58,8 @@ theorem reducedVolume_def :
   unfold reducedVolume
   rfl
 
-/-- The reduced volume vanishes when the backward slab `Icc (T - τ) T` is outside the allowed
-time set `S`, since every endpoint then has infinite reduced distance. -/
+/-- The reduced volume vanishes when the backward slab {lean}`Icc (T - τ) T` is outside the allowed
+time set {lean}`S`, since every endpoint then has infinite reduced distance. -/
 @[simp]
 theorem reducedVolume_eq_zero_of_not_subset (h : ¬ Icc (T - τ) T ⊆ S) :
     reducedVolume I g S T p τ = 0 := by

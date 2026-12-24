@@ -10,6 +10,8 @@ public import TauCeti.Algebra.AlgebraicGroup.DeligneTorus.Basic
 
 import Mathlib.GroupTheory.GroupAction.Basic
 
+set_option doc.verso true
+
 /-!
 # Deligne torus conjugacy classes
 
@@ -19,7 +21,7 @@ orbit itself consists of the homomorphisms in the class. An algebraic group homo
 induces a map of classes and a map on their members. For a rational group homomorphism
 these constructions apply to its scalar extension to the reals.
 
-See J. S. Milne, *Introduction to Shimura Varieties*, Definitions 5.5 and 5.15.
+See J. S. Milne, _Introduction to Shimura Varieties_, Definitions 5.5 and 5.15.
 -/
 
 public section
@@ -28,8 +30,8 @@ open CategoryTheory
 
 namespace TauCeti.ShimuraData
 
-/-- Full real conjugacy classes of algebraic homomorphisms from the Deligne torus to the
-affine group with coordinate Hopf algebra `H`. Use `MulAction.orbitRel.Quotient.orbit` for the
+/-- Full real conjugacy classes of algebraic homomorphisms from the Deligne torus to the affine
+group with coordinate Hopf algebra {lean}`H`. Use {name}`MulAction.orbitRel.Quotient.orbit` for the
 set of homomorphisms in a class. -/
 abbrev ConjugacyClass (H : CommHopfAlgCat ℝ) :=
   MulAction.orbitRel.Quotient (HopfAlgebra.points (R := ℝ) (H := H) (CommAlgCat.of ℝ ℝ))
@@ -94,7 +96,8 @@ theorem map_eq_iff_mem_orbit (f : K ⟶ H) {X : ConjugacyClass H} {Y : Conjugacy
     (h : X.orbit) : map f X = Y ↔ f ≫ h.val ∈ Y.orbit := by
   rw [mem_orbit_iff, ← map_ofHom, mem_orbit_iff.mp h.property]
 
-/-- Composition sends all members of `X` to `Y` exactly when the image class is `Y`. -/
+/-- Composition sends all members of {lean}`X` to {lean}`Y` exactly when the image class is
+{lean}`Y`. -/
 theorem mapsTo_iff (f : K ⟶ H) (X : ConjugacyClass H) (Y : ConjugacyClass K) :
     Set.MapsTo (f ≫ ·) X.orbit Y.orbit ↔ map f X = Y := by
   constructor

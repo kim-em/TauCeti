@@ -9,43 +9,57 @@ public import TauCeti.Algebra.Polynomial.RealClosed.Sampling
 public import TauCeti.Geometry.RealAlgebraic.SignDetermination.Polynomial
 import TauCeti.Algebra.Polynomial.Roots
 import TauCeti.Geometry.RealAlgebraic.SignDetermination.Roots
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-! # Sign determination on the whole real line
 
-`sampleProduct Q` multiplies the nonzero members of a finite polynomial family.
-Its `Polynomial.signSamples` realize all and only the sign conditions realized anywhere
+$`\operatorname{sampleProduct}(Q)` multiplies the nonzero members of a finite polynomial family.
+Its {name}`Polynomial.signSamples` realize all and only the sign conditions realized anywhere
 in an ordered real closed field. Roots supply the point samples, Rolle supplies samples
 in bounded complementary intervals, and two outer points cover the unbounded intervals.
 Zero inputs, repeated factors, constant families, and empty tuples are included.
 
-`fullInverse_mulVec_signSum_pos_iff` characterizes whole-line realizability by positivity
-of the recovered BKR sample counts. These counts count sample points, not all points of
-the real line; no assertion of finite cardinality for an interval is made.
+{forward (full := TauCeti.SignDetermination.fullInverse_mulVec_signSum_pos_iff)}`fullInverse_mulVec_signSum_pos_iff`
+characterizes whole-line realizability by positivity of the recovered BKR sample counts. These
+counts count sample points, not all points of the real line; no assertion of finite cardinality for
+an interval is made.
 
-Beyond every root of `sampleProduct Q`, each input has the sign of its leading coefficient
-(`sign_eval_eq_sign_leadingCoeff_of_forall_lt`); below every root, it has the sign of
-`leadingCoeff * (-1) ^ natDegree` (`sign_eval_eq_sign_leadingCoeff_mul_of_forall_gt`).
-`exists_sign_eval_eq_iff` states that a sign condition is realized on the line exactly when it
-is realized at a root of `C * derivative C`, with `C = sampleProduct Q`, or it is the sign
-condition of the inputs at `+∞` or at `-∞`. `exists_sign_eval_eq_iff_tarskiQuery` replaces the
-root clause by the positivity of an entry of `fullInverse` applied to the Tarski queries of
-`C * derivative C`.
+Beyond every root of $`\operatorname{sampleProduct}(Q)`, each input has the sign of its leading
+coefficient
+({forward (full := TauCeti.SignDetermination.sign_eval_eq_sign_leadingCoeff_of_forall_lt)}`sign_eval_eq_sign_leadingCoeff_of_forall_lt`);
+below every root, it has the sign of
+$`\operatorname{leadingCoeff} \cdot (-1)^{\operatorname{natDegree}}`
+({forward (full := TauCeti.SignDetermination.sign_eval_eq_sign_leadingCoeff_mul_of_forall_gt)}`sign_eval_eq_sign_leadingCoeff_mul_of_forall_gt`).
+{forward (full := TauCeti.SignDetermination.exists_sign_eval_eq_iff)}`exists_sign_eval_eq_iff`
+states that a sign condition is realized on the line exactly when it is realized at a root of
+$`C \cdot \operatorname{derivative}(C)`, with $`C = \operatorname{sampleProduct}(Q)`, or it is the
+sign condition of the inputs at $`+\infty` or at $`-\infty`.
+{forward (full := TauCeti.SignDetermination.exists_sign_eval_eq_iff_tarskiQuery)}`exists_sign_eval_eq_iff_tarskiQuery`
+replaces the root clause by the positivity of an entry of
+{forward_lean (ns := TauCeti.SignDetermination)}`fullInverse` applied to the Tarski queries of
+$`C \cdot \operatorname{derivative}(C)`.
 
 ## References
 
-S. Basu, R. Pollack, and M.-F. Roy,
-[*Algorithms in Real Algebraic Geometry*, second edition](https://doi.org/10.1007/3-540-33099-2),
-Chapter 10, for univariate sign determination by roots and complementary intervals.
-`exists_sign_eval_eq_iff` is adapted from Lemma 2.75 (p. 67) there, which treats strict sign
-conditions, and `exists_sign_eval_eq_iff_tarskiQuery` from Corollary 2.73 (p. 66) and
-Lemma 2.75. `exists_sign_eval_eq_iff` is also adapted from C. Cohen, A. Mahboubi,
-[Formal proofs in real algebraic geometry: from ordered fields to quantifier elimination]
-(https://doi.org/10.2168/LMCS-8(1:2)2012), LMCS 8(1), 2012, §6.2.1, formula (6.2), p. 31,
-which treats a conjunction of strict inequalities.
+S. Basu, R. Pollack, and M.-F. Roy, [_Algorithms in Real Algebraic Geometry_, second
+edition](https://doi.org/10.1007/3-540-33099-2), Chapter 10, for univariate sign determination by
+roots and complementary intervals.
+{forward (full := TauCeti.SignDetermination.exists_sign_eval_eq_iff)}`exists_sign_eval_eq_iff` is
+adapted from Lemma 2.75 (p. 67) there, which treats strict sign conditions, and
+{forward (full := TauCeti.SignDetermination.exists_sign_eval_eq_iff_tarskiQuery)}`exists_sign_eval_eq_iff_tarskiQuery`
+from Corollary 2.73 (p. 66) and Lemma 2.75.
+{forward (full := TauCeti.SignDetermination.exists_sign_eval_eq_iff)}`exists_sign_eval_eq_iff` is
+also adapted from C. Cohen, A. Mahboubi, \[Formal proofs in real algebraic geometry: from ordered
+fields to quantifier elimination\] (https://doi.org/10.2168/LMCS-8(1:2)2012), LMCS 8(1), 2012,
+§6.2.1, formula (6.2), p. 31, which treats a conjunction of strict inequalities.
 
 A prior Lean formalization of the signs near infinity and of realizability on the line with
-its Tarski-query form is `POLY/Semialgebraic/Realizable.lean` in B. Braams's `lean-POLY`
-(<https://github.com/bjbraams/lean-POLY>), commit ee86ee8.
+its Tarski-query form is [POLY/Semialgebraic/Realizable.lean][Realizable] in B. Braams's lean-POLY
+({url}`https://github.com/bjbraams/lean-POLY`), commit ee86ee8.
+
+[Realizable]: https://github.com/bjbraams/lean-POLY/blob/ee86ee8a5ef656c99cbf2ad1663ff06b8be8a5cd/POLY/Semialgebraic/Realizable.lean
 -/
 
 public section
@@ -60,7 +74,7 @@ section Product
 variable {R J : Type*} [CommSemiring R] [Fintype J]
 
 open scoped Classical in
-/-- The product of the nonzero input polynomials. It is `1` if all inputs are zero. -/
+/-- The product of the nonzero input polynomials. It is $`1` if all inputs are zero. -/
 noncomputable def sampleProduct (Q : J → R[X]) : R[X] :=
   ∏ j ∈ Finset.univ.filter (fun j => Q j ≠ 0), Q j
 
@@ -81,13 +95,13 @@ theorem sampleProduct_ne_zero [IsDomain R] (Q : J → R[X]) : sampleProduct Q �
   rw [sampleProduct_def]
   exact prod_ne_zero_iff.mpr fun j hj => (mem_filter.mp hj).2
 
-/-- A family of zero polynomials has sampling polynomial `1`. -/
+/-- A family of zero polynomials has sampling polynomial $`1`. -/
 @[simp]
 theorem sampleProduct_zero : sampleProduct (fun _ : J => (0 : R[X])) = 1 := by
   classical
   simp [sampleProduct_def]
 
-/-- An empty tuple has sampling polynomial `1`. -/
+/-- An empty tuple has sampling polynomial $`1`. -/
 @[simp]
 theorem sampleProduct_of_isEmpty [IsEmpty J] (Q : J → R[X]) : sampleProduct Q = 1 := by
   classical
@@ -126,7 +140,7 @@ theorem exists_mem_signSamples_sign_eq (Q : J → R[X]) (x : R) :
   exact ((Q j).sign_eval_eq_of_forall_mem_uIcc hne).symm
 
 /-- A sign condition has positive sample count exactly when it is realized on the whole line.
-Use this characterization before expanding sample membership with `Finset.signCount_pos`. -/
+Use this characterization before expanding sample membership with {name}`Finset.signCount_pos`. -/
 theorem signCount_signSamples_pos_iff (Q : J → R[X]) (σ : J → SignType) :
     0 < signCount (sampleProduct Q).signSamples Q σ ↔
       ∃ x : R, ∀ j, sign ((Q j).eval x) = σ j := by
@@ -159,8 +173,8 @@ theorem sign_eval_eq_sign_leadingCoeff_of_forall_lt (Q : J → R[X]) {b : R}
     (hb z (Multiset.mem_toFinset.mpr (mem_roots_sampleProduct Q hj hz0))).not_ge
       (Set.mem_Ici.mp hz)
 
-/-- To the left of every root of the sampling polynomial, every input `Q j` has the sign of
-`(Q j).leadingCoeff * (-1) ^ (Q j).natDegree`. -/
+/-- To the left of every root of the sampling polynomial, every input {lean}`Q j` has the sign of
+{lean}`(Q j).leadingCoeff * (-1) ^ (Q j).natDegree`. -/
 theorem sign_eval_eq_sign_leadingCoeff_mul_of_forall_gt (Q : J → R[X]) {b : R}
     (hb : ∀ r ∈ (sampleProduct Q).roots.toFinset, b < r) (j : J) :
     sign ((Q j).eval b) = sign ((Q j).leadingCoeff * (-1) ^ (Q j).natDegree) := by
@@ -170,10 +184,10 @@ theorem sign_eval_eq_sign_leadingCoeff_mul_of_forall_gt (Q : J → R[X]) {b : R}
     (hb z (Multiset.mem_toFinset.mpr (mem_roots_sampleProduct Q hj hz0))).not_ge
       (Set.mem_Iic.mp hz)
 
-/-- A sign condition `τ` is realized at a point of `R` if and only if it is realized at a root
-of `C * derivative C`, with `C = sampleProduct Q`, or it is the sign condition of the inputs at
-`+∞` (the signs of the leading coefficients) or at `-∞` (the signs of
-`leadingCoeff * (-1) ^ natDegree`). -/
+/-- A sign condition {lean}`τ` is realized at a point of {lean}`R` if and only if it is realized at
+a root of $`C \cdot \operatorname{derivative}(C)`, with $`C = \operatorname{sampleProduct}(Q)`, or
+it is the sign condition of the inputs at $`+\infty` (the signs of the leading coefficients) or at
+$`-\infty` (the signs of $`\operatorname{leadingCoeff} \cdot (-1)^{\operatorname{natDegree}}`). -/
 theorem exists_sign_eval_eq_iff (Q : J → R[X]) (τ : J → SignType) :
     (∃ x : R, ∀ j, sign ((Q j).eval x) = τ j) ↔
       (∃ r ∈ (sampleProduct Q * derivative (sampleProduct Q)).roots.toFinset,
@@ -206,10 +220,11 @@ theorem exists_sign_eval_eq_iff (Q : J → R[X]) (τ : J → SignType) :
     · exact ⟨_, fun j => (hpos j).trans (h j)⟩
     · exact ⟨_, fun j => (hneg j).trans (h j)⟩
 
-/-- A sign condition `τ` is realized at a point of `R` if and only if the `τ`-entry of
-`fullInverse J` applied to the Tarski queries of `C * derivative C` against the products
-`∏ j, Q j ^ e j`, `e : J → Fin 3`, is positive, with `C = sampleProduct Q`, or `τ` is the sign
-condition of the inputs at `+∞` or at `-∞`. -/
+/-- A sign condition {lean}`τ` is realized at a point of {lean}`R` if and only if the
+{lean}`τ`-entry of {lean}`fullInverse J` applied to the Tarski queries of
+$`C \cdot \operatorname{derivative}(C)` against the products $`\prod_j Q(j)^{e(j)}`,
+$`e \colon J \to \operatorname{Fin}(3)`, is positive, with $`C = \operatorname{sampleProduct}(Q)`,
+or {lean}`τ` is the sign condition of the inputs at $`+\infty` or at $`-\infty`. -/
 theorem exists_sign_eval_eq_iff_tarskiQuery [DecidableEq J] (Q : J → R[X]) (τ : J → SignType) :
     (∃ x : R, ∀ j, sign ((Q j).eval x) = τ j) ↔
       0 < (fullInverse J *ᵥ fun e : J → Fin 3 =>

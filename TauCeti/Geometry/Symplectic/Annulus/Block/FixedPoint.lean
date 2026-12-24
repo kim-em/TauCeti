@@ -10,58 +10,66 @@ public import TauCeti.Geometry.Symplectic.Annulus.Block.QuotientFlow
 import TauCeti.AlgebraicTopology.AlexanderSpanier.Cube
 import TauCeti.Dynamics.Circle.RotationNumber.Displacement
 import TauCeti.Dynamics.Flow.ExitTime.CupLength
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Two fixed points of a chain of twist maps
 
-Let `F_0, …, F_(n-1)` be maps of the plane, injective on the strip `ℝ × [0, 1]` and mapping the
-strip and each of its boundary lines into themselves, whose first components `X_k` are continuous
-on the strip, commute there with the deck translation `(x, y) ↦ (x + 1, y)`, and are strictly
-increasing in the position, strictly increasing in the momentum for the positive factors `k ∈ P`
-and strictly decreasing for the others. Suppose that
-the chain displaces the lower boundary line strictly to the left and the upper one strictly to the
-right: the broken orbit with all momenta `0` ends to the left of its starting position, and the
-one with all momenta `1` to the right. Let `S_k` be generating functions of the `F_k` over their
-bands `W_k = {(x, X_k(x, y)) | y ∈ [0, 1]}`, in the convention `y = -∂₁ S_k(x, X)`,
-`Y = ∂₂ S_k(x, X)`, invariant under `(x, X) ↦ (x + 1, X + 1)` and `C²` on open neighbourhoods
-`U_k` of the bands in which the momentum `-∂₁ S_k` cuts out the band, and let them satisfy at the
-faces `y_k ∈ {0, 1}` of the bands the pointwise conditions of the exit-time theorem
-`TauCeti.exitTime_globalFlow_coe_eq_zero_iff`: the face identity of the second derivatives, and
-mixed second derivatives `∂₁∂₂ S_k` negative for the positive factors and positive for the others,
-no two cyclically consecutive factors being positive.
+Let $`F_0, \ldots, F_{n-1}` be maps of the plane, injective on the strip $`\mathbb{R} \times [0, 1]`
+and mapping the strip and each of its boundary lines into themselves, whose first components $`X_k`
+are continuous on the strip, commute there with the deck translation $`(x, y) \mapsto (x + 1, y)`,
+and are strictly increasing in the position, strictly increasing in the momentum for the positive
+factors $`k \in P` and strictly decreasing for the others. Suppose that the chain displaces the
+lower boundary line strictly to the left and the upper one strictly to the right: the broken orbit
+with all momenta $`0` ends to the left of its starting position, and the one with all momenta $`1`
+to the right. Let $`S_k` be generating functions of the $`F_k` over their bands
+$`W_k = \{(x, X_k(x, y)) \mid y \in [0, 1]\}`, in the convention $`y = -\partial_1 S_k(x, X)`, $`Y = \partial_2 S_k(x, X)`,
+invariant under $`(x, X) \mapsto (x + 1, X + 1)` and $`C^2` on open neighbourhoods $`U_k` of the
+bands in which the momentum $`-\partial_1 S_k` cuts out the band, and let them satisfy at the faces
+$`y_k \in \{0, 1\}` of the bands the pointwise conditions of the exit-time theorem
+{name}`TauCeti.exitTime_globalFlow_coe_eq_zero_iff`: the face identity of the second derivatives,
+and mixed second derivatives $`\partial_1 \partial_2 S_k` negative for the positive factors and positive for the
+others, no two cyclically consecutive factors being positive.
 
-This file proves that the cyclic action `W(q) = Σ_k S_k(q_k, q_(k+1))`, descended to the diagonal
-quotient of the configuration space, has at least two critical points in the compact block of
-configurations whose every edge lies in its band
-(`TauCeti.two_le_encard_setOf_mem_and_mvfderiv_quotientCyclicAction_eq_zero`). Consequently the
-chain has two periodic chains `z_(k+1) = F_k(z_k)`, with momenta of `z_0` in the open interval
-`(0, 1)`, whose initial points `z_0` are distinct points of the annulus `(ℝ / ℤ) × [0, 1]`
-(`TauCeti.exists_periodic_prodMap_coe_ne_and_snd_mem_Ioo`): two fixed points of the composite
-`F_(n-1) ∘ ⋯ ∘ F_0` in the interior of the annulus which are not deck translates of each other.
+This file proves that the cyclic action $`W(q) = \Sigma_k S_k(q_k, q_{k+1})`, descended to the
+diagonal quotient of the configuration space, has at least two critical points in the compact block
+of configurations whose every edge lies in its band
+({forward}`TauCeti.two_le_encard_setOf_mem_and_mvfderiv_quotientCyclicAction_eq_zero`). Consequently
+the chain has two periodic chains $`z_{k+1} = F_k(z_k)`, with momenta of $`z_0` in the open interval
+$`(0, 1)`, whose initial points $`z_0` are distinct points of the annulus
+$`(\mathbb{R} / \mathbb{Z}) \times [0, 1]`
+({forward}`TauCeti.exists_periodic_prodMap_coe_ne_and_snd_mem_Ioo`): two fixed points of the
+composite $`F_{n-1} \circ \cdots \circ F_0` in the interior of the annulus which are not deck
+translates of each other.
 
 The proof is the count of Conley and Zehnder
-(`Flow.two_le_encard_setOf_mem_and_forall_apply_eq_of_angleClass_ne_zero`), applied to the global
-flow of a complete vector field equal to the negative gradient of `W` near the block
-(`TauCeti.exists_isCompleteVectorField_eventuallyEq_neg_mgradient_quotientCyclicAction`). Its
+({name}`Flow.two_le_encard_setOf_mem_and_forall_apply_eq_of_angleClass_ne_zero`), applied to the
+global flow of a complete vector field equal to the negative gradient of $`W` near the block
+({name}`TauCeti.exists_isCompleteVectorField_eventuallyEq_neg_mgradient_quotientCyclicAction`). Its
 inputs are:
 
-* the exit time of the flow from the block is continuous on the block, and vanishes exactly at
-  the configurations with the momentum of some negative factor on a face
-  (`TauCeti.continuousOn_exitTime_globalFlow`, `TauCeti.exitTime_globalFlow_coe_eq_zero_iff`);
-* this exit set is the preimage of `(ℝ / ℤ) × ∂[0, 1]^K`, `K` the number of negative factors,
-  under the projection of the block recording the starting point and the negative momenta, along
-  which the block is fibre homotopy equivalent to `(ℝ / ℤ) × [0, 1]^K`
-  (`TauCeti.annulusQuotientCyclicBlockFiberHomotopyEquiv`), so the pair of the block and its exit
-  set has a shifted cup module
-  (`TauCeti.AlexanderSpanier.exists_bijective_relativeCohomologyCup_preimage_cubeBoundary`), and
-  the circle coordinate of the block has a section, hence nonzero angle class;
+* the exit time of the flow from the block is continuous on the block, and vanishes exactly at the
+  configurations with the momentum of some negative factor on a face
+  ({name}`TauCeti.continuousOn_exitTime_globalFlow`,
+  {name}`TauCeti.exitTime_globalFlow_coe_eq_zero_iff`);
+* this exit set is the preimage of $`(\mathbb{R} / \mathbb{Z}) \times \partial[0, 1]^K`, $`K` the
+  number of negative factors, under the projection of the block recording the starting point and the
+  negative momenta, along which the block is fibre homotopy equivalent to
+  $`(\mathbb{R} / \mathbb{Z}) \times [0, 1]^K`
+  ({name}`TauCeti.annulusQuotientCyclicBlockFiberHomotopyEquiv`), so the pair of the block and its
+  exit set has a shifted cup module
+  ({name}`TauCeti.AlexanderSpanier.exists_bijective_relativeCohomologyCup_preimage_cubeBoundary`),
+  and the circle coordinate of the block has a section, hence nonzero angle class;
 * the action strictly decreases along the nonconstant orbits of the flow
-  (`TauCeti.quotientCyclicAction_globalFlow_lt`).
+  ({name}`TauCeti.quotientCyclicAction_globalFlow_lt`).
 
-The rest points of the flow in the block are critical points of `W`, and two critical points with
+The rest points of the flow in the block are critical points of $`W`, and two critical points with
 distinct classes in the diagonal quotient give periodic chains with distinct annulus points
-(`TauCeti.exists_periodic_prodMap_coe_ne_of_isStripGenerating`). No critical point has a momentum
-on a boundary line (`TauCeti.stripGeneratingSource_snd_mem_Ioo_of_fderiv_cyclicAction_eq_zero`).
+({name}`TauCeti.exists_periodic_prodMap_coe_ne_of_isStripGenerating`). No critical point has a
+momentum on a boundary line
+({name}`TauCeti.stripGeneratingSource_snd_mem_Ioo_of_fderiv_cyclicAction_eq_zero`).
 
 The hypotheses on the first components are those of the deformation of the block onto its circle
 of diagonal roots, with the boundary displacements strict. The strictness also shows that no
@@ -71,10 +79,10 @@ strip, each boundary line being mapped onto itself.
 
 ## Main results
 
-* `TauCeti.two_le_encard_setOf_mem_and_mvfderiv_quotientCyclicAction_eq_zero`: the descended
-  cyclic action has two critical points in the block.
-* `TauCeti.exists_periodic_prodMap_coe_ne_and_snd_mem_Ioo`: the chain has two periodic chains
-  with distinct interior annulus points.
+* {forward}`TauCeti.two_le_encard_setOf_mem_and_mvfderiv_quotientCyclicAction_eq_zero`: the
+  descended cyclic action has two critical points in the block.
+* {forward}`TauCeti.exists_periodic_prodMap_coe_ne_and_snd_mem_Ioo`: the chain has two periodic
+  chains with distinct interior annulus points.
 
 ## References
 
@@ -100,7 +108,7 @@ variable (hc : ∀ k < n, ContinuousOn (fun q ↦ (F k q).1) (univ ×ˢ Icc 0 1)
 
 omit [NeZero n] in
 include hc hF in
-/-- A factor whose first component is strictly increasing in the position along a line `y = c` of
+/-- A factor whose first component is strictly increasing in the position along a line $`y = c` of
 the strip maps that line onto all positions. -/
 private theorem exists_fst_apply_eq {k : ℕ} (hk : k < n) {c : ℝ} (hc01 : c ∈ Icc (0 : ℝ) 1)
     (hx : StrictMono fun x ↦ (F k (x, c)).1) (X : ℝ) : ∃ s, (F k (s, c)).1 = X := by
@@ -181,7 +189,7 @@ variable {P : Set ℕ} [DecidablePred (· ∈ P)] {S : ZMod n → ℝ × ℝ →
   (hPP : ∀ k : ZMod n, k.val ∈ P → (k + 1).val ∉ P)
 
 include hc hF hx hmaps hinjF hline₀ hline₁ hgen in
-/-- Over a pair of positions in the band of a factor, the output momentum lies in `[0, 1]`, and it
+/-- Over a pair of positions in the band of a factor, the output momentum lies in $`[0, 1]`, and it
 is on a face exactly when the input momentum is. -/
 private theorem stripGeneratingTarget_snd_mem_and_iff {k : ZMod n}
     {z : ℝ × ℝ} (hz : z ∈ stripTwistCoord (F k.val) '' (Prod.snd ⁻¹' Icc 0 1)) :
@@ -227,7 +235,7 @@ private theorem annulusQuotientCyclicBlockProj_coe_mem_iff {q : ZMod n → ℝ}
     exists_stripGeneratingSource_snd_mem_iff_annulusClosingBlockHomeomorph_symm_mem hc hF _ hgen hq]
 
 include hc hF hx hP hN h₀ h₁ hmaps hinjF hline₀ hline₁ hgen hU hWU hSU hband hface hpos hneg hPP in
-/-- **The exit time from the block.** Let `V` be a complete `C¹` vector field on the diagonal
+/-- *The exit time from the block.* Let {lean}`V` be a complete $`C^1` vector field on the diagonal
 quotient which is the negative gradient of the cyclic action on an open set containing the block.
 The exit time of its global flow from the block is continuous on the block, and vanishes exactly
 at the points lying over the faces of the cube of negative momenta. -/
@@ -299,17 +307,18 @@ private theorem continuousOn_exitTime_and_mem_preimage_iff
 
 omit [DecidablePred (· ∈ P)] in
 include hc hF hx hP hN h₀ h₁ hmaps hinjF hline₀ hline₁ hgen hU hWU hSU hband hface hpos hneg hPP in
-/-- **The cyclic action has two critical points in the block.** Let `F_0, …, F_(n-1)` be maps of
-the strip `ℝ × [0, 1]`, injective on it and mapping it and each of its boundary lines into
-themselves, whose first components are continuous, commute with the deck translation, are strictly
-increasing in the position, and strictly increasing in the momentum for the factors in `P` and
-strictly decreasing for the others, such that the chain displaces the lower boundary line strictly
-to the left and the upper one strictly to the right. Let `S_k` generate `F_k` over its band
-`W_k = {(x, X_k(x, y)) | y ∈ [0, 1]}`, be invariant under `(x, X) ↦ (x + 1, X + 1)` and `C²` on an
-open neighbourhood `U_k` of `W_k` in which the momentum `-∂₁ S_k` cuts out `W_k`, and let the face
-conditions of `TauCeti.exitTime_globalFlow_coe_eq_zero_iff` hold on the bands, no two cyclically
-consecutive factors being positive. Then the cyclic action, descended to the diagonal quotient,
-has at least two critical points in the block of configurations with every edge in its band. -/
+/-- *The cyclic action has two critical points in the block.* Let $`F_0, \ldots, F_{n-1}` be maps of
+the strip $`\mathbb{R} \times [0, 1]`, injective on it and mapping it and each of its boundary lines
+into themselves, whose first components are continuous, commute with the deck translation, are
+strictly increasing in the position, and strictly increasing in the momentum for the factors in
+{lean}`P` and strictly decreasing for the others, such that the chain displaces the lower boundary
+line strictly to the left and the upper one strictly to the right. Let $`S_k` generate $`F_k` over
+its band $`W_k = \{(x, X_k(x, y)) \mid y \in [0, 1]\}`, be invariant under $`(x, X) \mapsto (x + 1, X + 1)`
+and $`C^2` on an open neighbourhood $`U_k` of $`W_k` in which the momentum $`-\partial_1 S_k` cuts out
+$`W_k`, and let the face conditions of {name}`TauCeti.exitTime_globalFlow_coe_eq_zero_iff` hold on
+the bands, no two cyclically consecutive factors being positive. Then the cyclic action, descended
+to the diagonal quotient, has at least two critical points in the block of configurations with every
+edge in its band. -/
 theorem two_le_encard_setOf_mem_and_mvfderiv_quotientCyclicAction_eq_zero :
     2 ≤ {y ∈ quotientCyclicBlock fun k : ZMod n ↦
         stripTwistCoord (F k.val) '' (Prod.snd ⁻¹' Icc 0 1) |
@@ -361,12 +370,13 @@ theorem two_le_encard_setOf_mem_and_mvfderiv_quotientCyclicAction_eq_zero :
 omit [DecidablePred (· ∈ P)] in
 include hc hF hx hP hN h₀ h₁ hmaps hinjF hline₀ hline₁ hS hgen hU hWU hSU hband hface hpos hneg
   hPP in
-/-- **Two fixed points of a chain of twist maps.** Under the hypotheses of
-`TauCeti.two_le_encard_setOf_mem_and_mvfderiv_quotientCyclicAction_eq_zero`, the chain
-`F_0, …, F_(n-1)` has two periodic chains `z_(k+1) = F_k(z_k)` in the strip `ℝ × [0, 1]`, with
-initial momenta in the open interval `(0, 1)`, whose initial points are distinct points
-`(x_0 mod 1, y_0)` of the annulus. Their initial points are fixed points of the composite
-`F_(n-1) ∘ ⋯ ∘ F_0` in the interior of the annulus which are not deck translates of each other. -/
+/-- *Two fixed points of a chain of twist maps.* Under the hypotheses of
+{name}`TauCeti.two_le_encard_setOf_mem_and_mvfderiv_quotientCyclicAction_eq_zero`, the chain
+$`F_0, \ldots, F_{n-1}` has two periodic chains $`z_{k+1} = F_k(z_k)` in the strip
+$`\mathbb{R} \times [0, 1]`, with initial momenta in the open interval $`(0, 1)`, whose initial
+points are distinct points $`(x_0 \bmod 1, y_0)` of the annulus. Their initial points are fixed points
+of the composite $`F_{n-1} \circ \cdots \circ F_0` in the interior of the annulus which are not deck
+translates of each other. -/
 theorem exists_periodic_prodMap_coe_ne_and_snd_mem_Ioo :
     ∃ z z' : ZMod n → ℝ × ℝ,
       (∀ k, (z k).2 ∈ Icc (0 : ℝ) 1 ∧ F k.val (z k) = z (k + 1)) ∧

@@ -11,20 +11,23 @@ import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Mul
 
+set_option doc.verso true
+
 /-!
 # Reduced geometry of the static Euclidean metric
 
 For a curve in a real normed space, the kinetic part of Perelman's backward action is
-`∫₀ᵗ √s ‖γ'(s)‖² ds`. We minimize this actual integral over continuous curves that are
-differentiable at positive interior times and have finite action. No derivative at time zero
-is required. The square-root segments attain the minimum, which is `‖q - p‖² / (2 √t)`.
-Dividing by `2 √t` therefore gives the Euclidean reduced length `‖q - p‖² / (4 t)`.
+$`\int_0^t \sqrt{s}\, \|\gamma'(s)\|^2 \, ds`. We minimize this actual integral over continuous
+curves that are differentiable at positive interior times and have finite action. No derivative at
+time zero is required. The square-root segments attain the minimum, which is
+$`\|q - p\|^2 / (2 \sqrt{t})`. Dividing by $`2 \sqrt{t}` therefore gives the Euclidean reduced
+length $`\|q - p\|^2 / (4 t)`.
 
 The action estimate and minimizer work in every real normed space. For an inner-product space,
 this is the backward action of its static standard Riemannian metric: scalar curvature is zero
 and squared speed is the squared norm of the ordinary derivative.
 
-The normalization follows J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*
+The normalization follows J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_
 (2007), Definitions 6.1–6.2. Related formalizations appear in
 https://github.com/frenzymath/lean-eval-submissions and
 https://github.com/frenzymath/PoincareConjecture.

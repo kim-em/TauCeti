@@ -12,33 +12,38 @@ import Mathlib.Geometry.Manifold.BumpFunction
 import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 import TauCeti.Analysis.SpecialFunctions.SmoothTransition
 import TauCeti.Geometry.Manifold.VectorField.Constant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vector fields read in the charts of a manifold modelled on its own model space
 
-Let `M` be a manifold modelled on a real normed space `E` with the trivial model `𝓘(ℝ, E)`. A vector
-field `V` on `E` pulls back by a chart `e` of the maximal atlas to the field
-`VectorField.mpullback 𝓘(ℝ, E) 𝓘(ℝ, E) e V` on the source of `e`. This file computes the chart
-derivative of the pullback and the derivative of a function along it, and shows that it is smooth
-when `V` is. The pullbacks of constant fields in the preferred chart give, near any regular point
-of a smooth function, a smooth field along which the function strictly decreases; finitely many
-of them, cut off by bump functions, give a global field of unit-speed decrease near any compact set
-of regular points.
+Let $`M` be a manifold modelled on a real normed space $`E` with the trivial model
+$`\mathcal{I}(\mathbb{R}, E)`. A vector field $`V` on $`E` pulls back by a chart $`e` of the maximal
+atlas to the field $`e^{*}V` ({name}`VectorField.mpullback` with both models
+$`\mathcal{I}(\mathbb{R}, E)`) on the source of $`e`. This file computes the chart derivative of
+the pullback and the derivative of a function along it, and shows that it is smooth when $`V` is.
+The pullbacks of constant fields in the preferred chart give, near any regular point of a smooth
+function, a smooth field along which the function strictly decreases;
+finitely many of them, cut off by bump functions, give a global field of unit-speed decrease near
+any compact set of regular points.
 
 ## Main declarations
 
-* `TauCeti.mfderiv_mpullback_apply`, `TauCeti.mvfderiv_mpullback_apply`,
-  `TauCeti.contMDiffOn_mpullback`: the pullback of a vector field by a chart.
-* `TauCeti.chartConstField`: a constant field in the preferred chart at a point, on the manifold.
-* `TauCeti.mvfderiv_chartConstField_apply`: the derivative of a function along a constant chart
-  field, read in the chart.
-* `TauCeti.exists_mem_nhds_mvfderiv_chartConstField_lt_zero`: near a regular point of a smooth
-  function, some constant field in the preferred chart is a direction of strict decrease.
-* `TauCeti.exists_mem_nhds_contMDiffOn_mvfderiv_eq_neg_one`: near a regular point of a smooth
-  function, a rescaled constant chart field is a smooth direction of unit-speed decrease.
-* `TauCeti.exists_vectorField_mvfderiv_eq_neg_one`: a smooth vector field, vanishing outside a
-  compact set, with `df(X) ≤ 0` everywhere and `df(X) = -1` on a neighbourhood of a compact set of
-  regular points.
+* {forward}`TauCeti.mfderiv_mpullback_apply`, {forward}`TauCeti.mvfderiv_mpullback_apply`,
+  {forward}`TauCeti.contMDiffOn_mpullback`: the pullback of a vector field by a chart.
+* {forward}`TauCeti.chartConstField`: a constant field in the preferred chart at a point, on the
+  manifold.
+* {forward}`TauCeti.mvfderiv_chartConstField_apply`: the derivative of a function along a constant
+  chart field, read in the chart.
+* {forward}`TauCeti.exists_mem_nhds_mvfderiv_chartConstField_lt_zero`: near a regular point of a
+  smooth function, some constant field in the preferred chart is a direction of strict decrease.
+* {forward}`TauCeti.exists_mem_nhds_contMDiffOn_mvfderiv_eq_neg_one`: near a regular point of a
+  smooth function, a rescaled constant chart field is a smooth direction of unit-speed decrease.
+* {forward}`TauCeti.exists_vectorField_mvfderiv_eq_neg_one`: a smooth vector field, vanishing
+  outside a compact set, with $`df(X) \le 0` everywhere and $`\operatorname{df}(X) = -1` on a
+  neighbourhood of a compact set of regular points.
 -/
 
 public section
@@ -55,15 +60,16 @@ section Pullback
 
 variable {e : OpenPartialHomeomorph M E} {h : E → ℝ}
 
-/-- The pullback `de_y⁻¹ (V (e y))` of a vector field `V` on the model space by a chart `e`. -/
+/-- The pullback $`de_y^{-1}(V(e(y)))` of a vector field {lean}`V` on the model space by a chart
+{lean}`e`. -/
 theorem mfderiv_mpullback_apply (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) 1 M)
     (V : (z : E) → TangentSpace 𝓘(ℝ, E) z) {y : M} (hy : y ∈ e.source) :
     mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e y (VectorField.mpullback 𝓘(ℝ, E) 𝓘(ℝ, E) e V y) = V (e y) := by
   rw [VectorField.mpullback_apply]
   exact (isInvertible_mfderiv_chart he hy).self_apply_inverse _
 
-/-- The derivative of `f` along the pullback of a vector field `V` by a chart `e`, where
-`f = h ∘ e` on the source of `e`. -/
+/-- The derivative of {lean}`f` along the pullback of a vector field {lean}`V` by a chart {lean}`e`,
+where $`f = h \circ e` on the source of {lean}`e`. -/
 theorem mvfderiv_mpullback_apply (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) 1 M)
     (hfh : EqOn f (h ∘ e) e.source) (V : (z : E) → TangentSpace 𝓘(ℝ, E) z) {y : M}
     (hy : y ∈ e.source) :
@@ -100,8 +106,8 @@ section ChartConstField
 variable [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M]
 
 variable (E) in
-/-- The constant vector field with value `v` in the preferred chart at `p`, pulled back to the
-manifold. -/
+/-- The constant vector field with value {lean}`v` in the preferred chart at {lean}`p`, pulled back
+to the manifold. -/
 noncomputable def chartConstField (p : M) (v : E) : (y : M) → TangentSpace 𝓘(ℝ, E) y :=
   VectorField.mpullback 𝓘(ℝ, E) 𝓘(ℝ, E) (chartAt E p) (constVectorField v)
 
@@ -122,8 +128,9 @@ theorem contMDiffOn_chartConstField [FiniteDimensional ℝ E] (p : M) (v : E) :
     (contDiff_constVectorField v).contDiffOn
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] in
-/-- On the source of the preferred chart at `y₀`, the derivative of `f` along a constant
-chart field with value `v` is the derivative of `f ∘ (chartAt E y₀).symm` in the direction `v`. -/
+/-- On the source of the preferred chart at {lean}`y₀`, the derivative of {lean}`f` along a constant
+chart field with value {lean}`v` is the derivative of {lean}`f ∘ (chartAt E y₀).symm` in the
+direction {lean}`v`. -/
 theorem mvfderiv_chartConstField_apply [IsManifold 𝓘(ℝ, E) 1 M] {y₀ y : M} (v : E)
     (hy : y ∈ (chartAt E y₀).source) :
     mvfderiv 𝓘(ℝ, E) f y (chartConstField E y₀ v y) =
@@ -132,8 +139,8 @@ theorem mvfderiv_chartConstField_apply [IsManifold 𝓘(ℝ, E) 1 M] {y₀ y : M
     hy).trans (by rw [constVectorField_eq])
 
 omit [FiniteDimensional ℝ E] in
-/-- Near a regular point of `f`, some constant field in the preferred chart is a direction of
-strict decrease of `f`. -/
+/-- Near a regular point of {lean}`f`, some constant field in the preferred chart is a direction of
+strict decrease of {lean}`f`. -/
 theorem exists_mem_nhds_mvfderiv_chartConstField_lt_zero (hf : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) ∞ f)
     {y₀ : M} (hcrit : mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f y₀ ≠ 0) :
     ∃ v : E, ∃ U ∈ 𝓝 y₀, U ⊆ (chartAt E y₀).source ∧
@@ -163,8 +170,8 @@ theorem exists_mem_nhds_mvfderiv_chartConstField_lt_zero (hf : ContMDiff 𝓘(�
   rw [mvfderiv_chartConstField_apply v hy.1]
   exact hy.2
 
-/-- Near a regular point of a smooth function `f`, there is a smooth local vector field along which
-`f` decreases at unit speed, `df(s) = -1`. -/
+/-- Near a regular point of a smooth function {lean}`f`, there is a smooth local vector field along
+which {lean}`f` decreases at unit speed, $`\operatorname{df}(s) = -1`. -/
 theorem exists_mem_nhds_contMDiffOn_mvfderiv_eq_neg_one (hf : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) ∞ f)
     {y₀ : M} (hcrit : mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f y₀ ≠ 0) :
     ∃ U ∈ 𝓝 y₀, ∃ s : (y : M) → TangentSpace 𝓘(ℝ, E) y,
@@ -198,10 +205,10 @@ section Glue
 
 variable [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M]
 
-/-- **A unit-speed descending field near a compact set of regular points.** If a compact set `K`
-contains no critical point of the smooth function `f`, there is a smooth vector field `X`, vanishing
-outside a compact set, along which `f` never increases, `df(X) ≤ 0`, and with `df(X) = -1` on an
-open neighbourhood of `K`. -/
+/-- *A unit-speed descending field near a compact set of regular points.* If a compact set {lean}`K`
+contains no critical point of the smooth function {lean}`f`, there is a smooth vector field $`X`,
+vanishing outside a compact set, along which {lean}`f` never increases, $`df(X) \le 0`, and with
+$`\operatorname{df}(X) = -1` on an open neighbourhood of {lean}`K`. -/
 theorem exists_vectorField_mvfderiv_eq_neg_one (hf : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) ∞ f) {K : Set M}
     (hK : IsCompact K) (hreg : ∀ x ∈ K, mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f x ≠ 0) :
     ∃ X : (x : M) → TangentSpace 𝓘(ℝ, E) x,

@@ -11,6 +11,8 @@ public import TauCeti.Geometry.Sphere.Circle
 public import TauCeti.Topology.MappingSpace.FreeLoop
 import Mathlib.Topology.Semicontinuity.Basic
 
+set_option doc.verso true
+
 /-!
 # Filling width of free-loop families
 
@@ -21,7 +23,7 @@ reals, the definitions include loops or families without a finite filling bound.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Definition 18.17.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Definition 18.17.
 * [LeanEval Poincaré submissions](https://github.com/frenzymath/lean-eval-submissions).
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture).
 -/
@@ -49,7 +51,8 @@ theorem familyFillingWidth_eq_iSup (F : C(P, contractibleLoops M)) :
       ⨆ p, fillingArea I ((F p).val ∘ EuclideanSpace.sphereHomeomorphCircle) :=
   (rfl)
 
-/-- A family has width at most `a` exactly when every loop has filling area at most `a`. -/
+/-- A family has width at most {lean}`a` exactly when every loop has filling area at most {lean}`a`.
+-/
 theorem familyFillingWidth_le_iff {F : C(P, contractibleLoops M)} {a : ℝ≥0∞} :
     familyFillingWidth I F ≤ a ↔
       ∀ p, fillingArea I ((F p).val ∘ EuclideanSpace.sphereHomeomorphCircle) ≤ a :=
@@ -93,7 +96,7 @@ theorem exists_fillingArea_eq_familyFillingWidth [CompactSpace P] [Nonempty P]
     (familyFillingWidth_le_iff.mpr fun q ↦ hp (Set.mem_univ q))⟩
 
 variable (I) in
-/-- The infimum of the widths of all continuous null-loop families freely homotopic to `F`. -/
+/-- The infimum of the widths of all continuous null-loop families freely homotopic to {lean}`F`. -/
 def classFillingWidth (F : C(P, contractibleLoops M)) : ℝ≥0∞ :=
   ⨅ (G : C(P, contractibleLoops M)) (_ : F.Homotopic G), familyFillingWidth I G
 

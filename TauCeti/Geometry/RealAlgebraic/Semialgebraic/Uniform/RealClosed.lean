@@ -9,39 +9,42 @@ public import TauCeti.Geometry.RealAlgebraic.Semialgebraic.Basic
 public import Mathlib.FieldTheory.IsRealClosed.Basic
 import TauCeti.Algebra.MvPolynomial.IntegerModel
 import TauCeti.Geometry.RealAlgebraic.Semialgebraic.Uniform.Projection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Tarski–Seidenberg theorem over every ordered real closed field
 
-Over every ordered real closed field `R`, the projection of a semialgebraic subset of `R ^ (n + 1)`
-that forgets the coordinate `0` is semialgebraic, so `R` has semialgebraic projections
-(`TauCeti.HasSemialgebraicProjections R`). With this instance, the theorems of Tau Ceti that
-assume projection closure hold over every ordered real closed field.
+Over every ordered real closed field $`R`, the projection of a semialgebraic subset of $`R^{n + 1}`
+that forgets the coordinate $`0` is semialgebraic, so $`R` has semialgebraic projections
+({name}`TauCeti.HasSemialgebraicProjections` for $`R`). With this instance, the theorems of Tau Ceti
+that assume projection closure hold over every ordered real closed field.
 
 The proof specializes the uniform projection theorem
-`TauCeti.IsUniformlySemialgebraic.exists_optionElim`. A semialgebraic set is a sign condition on
-finitely many polynomials with coefficients in `R`. Each of them is the specialization of an
+{name}`TauCeti.IsUniformlySemialgebraic.exists_optionElim`. A semialgebraic set is a sign condition
+on finitely many polynomials with coefficients in $`R`. Each of them is the specialization of an
 integer polynomial in the point and in extra variables standing for its coefficients
-(`MvPolynomial.exists_aeval_X_C_eq`). The uniform elimination of the coordinate `0` gives a
+({name}`MvPolynomial.exists_aeval_X_C_eq`). The uniform elimination of the coordinate $`0` gives a
 sign condition on integer polynomials in the remaining coordinates and the coefficient variables,
 and substituting the coefficients back gives a semialgebraic set.
 
 ## Main results
 
-* `TauCeti.isSemialgebraic_image_tail_of_isRealClosed`: **Tarski–Seidenberg** over every ordered
-  real closed field.
-* `TauCeti.hasSemialgebraicProjections_of_isRealClosed`: the instance
-  `TauCeti.HasSemialgebraicProjections R`.
+* {forward}`TauCeti.isSemialgebraic_image_tail_of_isRealClosed`: *Tarski–Seidenberg* over every
+  ordered real closed field.
+* {forward}`TauCeti.hasSemialgebraicProjections_of_isRealClosed`: the instance
+  {name}`TauCeti.HasSemialgebraicProjections` for $`R`.
 
 ## References
 
-* S. Basu, R. Pollack and M.-F. Roy, *Algorithms in Real Algebraic Geometry*, second edition,
+* S. Basu, R. Pollack and M.-F. Roy, _Algorithms in Real Algebraic Geometry_, second edition,
   Springer, 2006, Theorem 2.76, p. 68.
-* J. Bochnak, M. Coste and M.-F. Roy, *Real Algebraic Geometry*, Springer, 1998, Theorem 2.2.1,
+* J. Bochnak, M. Coste and M.-F. Roy, _Real Algebraic Geometry_, Springer, 1998, Theorem 2.2.1,
   p. 26.
 
-The argument is adapted from B. Braams, `lean-POLY`, <https://github.com/bjbraams/lean-POLY>,
-`POLY/Semialgebraic/Projection.lean`.
+The argument is adapted from B. Braams, lean-POLY, {url}`https://github.com/bjbraams/lean-POLY`,
+file POLY/Semialgebraic/Projection.lean.
 -/
 
 public section
@@ -54,9 +57,9 @@ universe u
 
 variable {R : Type u} [Field R] [LinearOrder R] [IsStrictOrderedRing R] [IsRealClosed R]
 
-/-- **The Tarski–Seidenberg theorem** over every ordered real closed field (Basu–Pollack–Roy,
+/-- *The Tarski–Seidenberg theorem* over every ordered real closed field (Basu–Pollack–Roy,
 Theorem 2.76; Bochnak–Coste–Roy, Theorem 2.2.1). The projection of a semialgebraic subset of
-`R ^ (n + 1)` forgetting the coordinate `0` is semialgebraic. -/
+$`R^{n + 1}` forgetting the coordinate $`0` is semialgebraic. -/
 theorem isSemialgebraic_image_tail_of_isRealClosed {n : ℕ} {s : Set (Fin (n + 1) → R)}
     (hs : IsSemialgebraic s) : IsSemialgebraic (Fin.tail '' s) := by
   obtain ⟨m, p, Φ, rfl⟩ := hs.exists_eq_setOf_sign_eval
@@ -88,7 +91,7 @@ theorem isSemialgebraic_image_tail_of_isRealClosed {n : ℕ} {s : Set (Fin (n + 
     exact ⟨Fin.cons t x, ht, Fin.tail_cons _ _⟩
 
 /-- Every ordered real closed field has semialgebraic projections, by the Tarski–Seidenberg
-theorem `TauCeti.isSemialgebraic_image_tail_of_isRealClosed`. -/
+theorem {name}`TauCeti.isSemialgebraic_image_tail_of_isRealClosed`. -/
 instance hasSemialgebraicProjections_of_isRealClosed : HasSemialgebraicProjections R :=
   ⟨isSemialgebraic_image_tail_of_isRealClosed⟩
 

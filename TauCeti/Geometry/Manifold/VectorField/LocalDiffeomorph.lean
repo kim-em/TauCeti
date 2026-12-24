@@ -7,26 +7,29 @@ module
 
 public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vector fields related by a local diffeomorphism
 
-Let `p : N → M` be a `C^m` map. Vector fields `V` on `N` and `V'` on `M` are `p`-related when
-`dp_z (V z) = V' (p z)` for every `z`. If `p` is a local diffeomorphism at `z`, then near `p z` the
-field `V'` is the image of `V` under the tangent map of `p`, read through a local inverse `σ` of
-`p`: `V' y = dp_{σ y} (V (σ y))`. So `V'` is `C^n` at `p z` when `V` is `C^n` at `z`, the
-fields are `p`-related near `z` and `n + 1 ≤ m` (`IsLocalDiffeomorphAt.contMDiffAt_of_related`),
-and `V'` is `C^n` when `V` is `C^n` and `p` is a surjective local diffeomorphism
-(`IsLocalDiffeomorph.contMDiff_of_related`). This is
-how a vector field defined on a quotient, such as the negative gradient of a function for a metric
-which descends along a covering map, is seen to be smooth from a smooth field upstairs.
+Let $`p : N \to M` be a $`C^m` map. Vector fields $`V` on $`N` and $`V'` on $`M` are $`p`-related
+when $`dp_z(V(z)) = V'(p(z))` for every $`z`. If $`p` is a local diffeomorphism at $`z`, then near
+$`p(z)` the field $`V'` is the image of $`V` under the tangent map of $`p`, read through a local
+inverse $`\sigma` of $`p`: $`V'(y) = dp_{\sigma(y)}(V(\sigma(y)))`. So $`V'` is $`C^n` at $`p(z)`
+when $`V` is $`C^n` at $`z`, the fields are $`p`-related near $`z` and $`n + 1 \le m`
+({forward}`IsLocalDiffeomorphAt.contMDiffAt_of_related`), and $`V'` is $`C^n` when $`V` is $`C^n`
+and $`p` is a surjective local diffeomorphism ({forward}`IsLocalDiffeomorph.contMDiff_of_related`).
+This is how a vector field defined on a quotient, such as the negative gradient of a function for a
+metric which descends along a covering map, is seen to be smooth from a smooth field upstairs.
 
 ## Main results
 
-* `IsLocalDiffeomorphAt.contMDiffAt_of_related`: a vector field `p`-related to a field which is
-  `C^n` at `z` is `C^n` at `p z`.
-* `IsLocalDiffeomorph.contMDiff_of_related`: a vector field `p`-related to a `C^n` field along a
-  surjective local diffeomorphism is `C^n`.
+* {forward}`IsLocalDiffeomorphAt.contMDiffAt_of_related`: a vector field $`p`-related to a field
+  which is $`C^n` at $`z` is $`C^n` at $`p(z)`.
+* {forward}`IsLocalDiffeomorph.contMDiff_of_related`: a vector field $`p`-related to a $`C^n` field
+  along a surjective local diffeomorphism is $`C^n`.
 -/
 
 public section
@@ -43,10 +46,11 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J 1 N]
   {m n : ℕ∞ω} {p : N → M} {V : Π z : N, TangentSpace J z} {V' : Π y : M, TangentSpace I y}
 
-/-- **Related vector fields are smooth.** Let `p` be a `C^m` local diffeomorphism at `z` and `V'` a
-vector field `p`-related near `z` to a vector field `V` which is `C^n` at `z`,
-`dp_w (V w) = V' (p w)` for `w` near `z`, with `n + 1 ≤ m`. Then `V'` is `C^n` at `p z`: near
-`p z` it is the tangent map of `p` applied to `V ∘ σ`, for a local inverse `σ` of `p`. -/
+/-- *Related vector fields are smooth.* Let {lean}`p` be a $`C^m` local diffeomorphism at {lean}`z`
+and {lean}`V'` a vector field {lean}`p`-related near {lean}`z` to a vector field {lean}`V` which is
+$`C^n` at {lean}`z`, $`dp_w(V(w)) = V'(p(w))` for $`w` near {lean}`z`, with $`n + 1 \le m`. Then
+{lean}`V'` is $`C^n` at {lean}`p z`: near {lean}`p z` it is the tangent map of {lean}`p` applied to
+$`V \circ \sigma`, for a local inverse $`\sigma` of {lean}`p`. -/
 theorem IsLocalDiffeomorphAt.contMDiffAt_of_related {z : N} (hp : IsLocalDiffeomorphAt J I m p z)
     (hmn : n + 1 ≤ m) (hV : ContMDiffAt J J.tangent n (fun z ↦ (⟨z, V z⟩ : TangentBundle J N)) z)
     (hVV' : ∀ᶠ w in 𝓝 z, mfderiv J I p w (V w) = V' (p w)) :
@@ -71,9 +75,9 @@ theorem IsLocalDiffeomorphAt.contMDiffAt_of_related {z : N} (hp : IsLocalDiffeom
   rw [hσz]
   exact hV
 
-/-- **Related vector fields along a surjective local diffeomorphism are smooth.** If `p` is a
-surjective `C^m` local diffeomorphism and `V'` is `p`-related to a `C^n` vector field `V`, with
-`n + 1 ≤ m`, then `V'` is `C^n`. -/
+/-- *Related vector fields along a surjective local diffeomorphism are smooth.* If {lean}`p` is a
+surjective $`C^m` local diffeomorphism and {lean}`V'` is {lean}`p`-related to a $`C^n` vector field
+{lean}`V`, with $`n + 1 \le m`, then {lean}`V'` is $`C^n`. -/
 theorem IsLocalDiffeomorph.contMDiff_of_related (hp : IsLocalDiffeomorph J I m p)
     (hsurj : Surjective p) (hmn : n + 1 ≤ m)
     (hV : ContMDiff J J.tangent n fun z ↦ (⟨z, V z⟩ : TangentBundle J N))

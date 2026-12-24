@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.RicciFlow.Einstein
 public import TauCeti.Geometry.RicciFlow.Noncollapsing.Homothetic
 
+set_option doc.verso true
+
 /-!
 # Noncollapse for constant-curvature Einstein families
 
@@ -17,7 +19,7 @@ family therefore satisfies all-scale noncollapse on its entire regular time inte
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Chapters 8–9.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Chapters 8–9.
 * [LeanEval submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture)
 -/

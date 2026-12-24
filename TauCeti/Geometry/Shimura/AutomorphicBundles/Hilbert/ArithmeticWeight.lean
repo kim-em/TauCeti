@@ -12,42 +12,57 @@ public import Mathlib.Data.Int.ModEq
 
 import Mathlib.Algebra.Group.InjSurj
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Arithmetic Hilbert weights
 
-An *arithmetic weight* for Hilbert modular forms over a totally real field `F`, indexed by the
-real embeddings `τ` of `F`, is a family of integers `k_τ` together with one integer `w`, the
-central weight, such that `k_τ ≡ w (mod 2)` for every `τ`. Its *determinant exponents* are the
-integers `m_τ = (w - k_τ) / 2`. These label the automorphic line bundles
-`⊗_τ (ω_τ ^ k_τ ⊗ (det H_τ) ^ m_τ)` on Hilbert modular varieties, on which a central scalar `t`
-acts through `∏_τ τ(t) ^ (k_τ + 2 m_τ) = Norm(t) ^ w`; tensor products of these line bundles
-correspond to sums of weights.
+An _arithmetic weight_ for Hilbert modular forms over a totally real field $`F`, indexed by the real
+embeddings $`\tau` of $`F`, is a family of integers $`k_{\tau}` together with one integer
+{forward (full := TauCeti.AutomorphicBundles.HilbertArithmeticWeight.w)}`w`, the central weight,
+such that $`k_{\tau} \equiv w(\operatorname{mod}(2))` for every $`\tau`. Its _determinant exponents_
+are the integers $`m_{\tau} = (w - k_{\tau}) / 2`. These label the automorphic line bundles
+$`\bigotimes_{\tau} (\omega_{\tau}^{k_{\tau}} \otimes (\det H_{\tau})^{m_{\tau}})` on Hilbert
+modular varieties, on which a central scalar $`t` acts through
+$`\prod_{\tau} \tau(t)^{k_{\tau} + 2 m_{\tau}} = \operatorname{Norm}(t)^{w}`; tensor products of
+these line bundles correspond to sums of weights.
 
-This file develops the labels alone, for an arbitrary index type `I`: no finiteness is needed,
-and both `k_τ` and `m_τ` may be negative.
+This file develops the labels alone, for an arbitrary index type $`I`: no finiteness is needed,
+and both $`k_{\tau}` and $`m_{\tau}` may be negative.
 
-* `TauCeti.AutomorphicBundles.HilbertArithmeticWeight I` is the type of arithmetic weights,
-  extensional in `k` and `w`.
-* `HilbertArithmeticWeight.detExponent` is `m_τ`, characterised by `2 m_τ = w - k_τ`
-  (`HilbertArithmeticWeight.two_mul_detExponent`), equivalently `k_τ + 2 m_τ = w`.
-* Arithmetic weights form an additive group under pointwise addition of `k` and addition of `w`,
-  and `detExponent` is additive.
-* `HilbertArithmeticWeight.ofDetExponent w m` is the weight with `k_τ = w - 2 m_τ`, the
-  parametrization by `(m, w)` used for ramified Hilbert weights;
-  `HilbertArithmeticWeight.wDetExponentEquiv` shows that arithmetic weights correspond exactly to
-  pairs `(w, m) ∈ ℤ × (I → ℤ)`.
+* {forward_lean}`TauCeti.AutomorphicBundles.HilbertArithmeticWeight I` is the type of arithmetic
+  weights, extensional in
+  {forward (full := TauCeti.AutomorphicBundles.HilbertArithmeticWeight.k)}`k` and
+  {forward (full := TauCeti.AutomorphicBundles.HilbertArithmeticWeight.w)}`w`.
+* {forward (full := TauCeti.AutomorphicBundles.HilbertArithmeticWeight.detExponent)}`HilbertArithmeticWeight.detExponent`
+  is $`m_{\tau}`, characterised by $`2 m_{\tau} = w - k_{\tau}`
+  ({forward (full := TauCeti.AutomorphicBundles.HilbertArithmeticWeight.two_mul_detExponent)}`HilbertArithmeticWeight.two_mul_detExponent`),
+  equivalently $`k_{\tau} + 2 m_{\tau} = w`.
+* Arithmetic weights form an additive group under pointwise addition of
+  {forward (full := TauCeti.AutomorphicBundles.HilbertArithmeticWeight.k)}`k` and addition of
+  {forward (full := TauCeti.AutomorphicBundles.HilbertArithmeticWeight.w)}`w`, and
+  {forward (full := TauCeti.AutomorphicBundles.HilbertArithmeticWeight.detExponent)}`detExponent` is
+  additive.
+* {forward_lean (ns := TauCeti.AutomorphicBundles)}`HilbertArithmeticWeight.ofDetExponent w m` is
+  the weight with $`k_{\tau} = w - 2 m_{\tau}`, the parametrization by $`(m, w)` used for ramified
+  Hilbert weights;
+  {forward (full := TauCeti.AutomorphicBundles.HilbertArithmeticWeight.wDetExponentEquiv)}`HilbertArithmeticWeight.wDetExponentEquiv`
+  shows that arithmetic weights correspond exactly to pairs
+  $`(w, m) \in \mathbb{Z} \times (I \to \mathbb{Z})`.
 
-The weights `TauCeti.HilbertModularForm.Weight F` of the analytic theory carry no central weight:
-their exponents are measured from the largest `k_τ` and are nonnegative. Here `w` is independent
-data, since it fixes the central character: for a single embedding, `(k, w) = (4, 2)` and
-`(k, w) = (4, 4)` have determinant exponents `-1` and `0`.
+The weights $`\operatorname{Weight}(F)` of the analytic theory carry no central weight:
+their exponents are measured from the largest $`k_{\tau}` and are nonnegative. Here
+{forward (full := TauCeti.AutomorphicBundles.HilbertArithmeticWeight.w)}`w` is independent data,
+since it fixes the central character: for a single embedding, $`(k, w) = (4, 2)` and
+$`(k, w) = (4, 4)` have determinant exponents $`-1` and $`0`.
 
 ## References
 
-* J. S. Milne, *Canonical models of (mixed) Shimura varieties and automorphic vector bundles*,
+* J. S. Milne, _Canonical models of (mixed) Shimura varieties and automorphic vector bundles_,
   III §8, pp. 63–64.
-* Kai-Wen Lan, *An example-based introduction to Shimura varieties*, §4.2.7, pp. 49–50.
+* Kai-Wen Lan, _An example-based introduction to Shimura varieties_, §4.2.7, pp. 49–50.
 * Fred Diamond, *Geometric weight-shifting operators on Hilbert modular forms in characteristic
   p*, arXiv:2011.14128v2, §3.2, Definition 3.2.1 and the paragraph on paritious weights, p. 12.
 -/
@@ -56,23 +71,26 @@ public section
 
 namespace TauCeti.AutomorphicBundles
 
-/-- An arithmetic Hilbert weight indexed by `I`: integers `k τ` for `τ : I` and a central weight
-`w`, with `k τ ≡ w (mod 2)` for every `τ`. For Hilbert modular forms over a totally real field,
-`I` is the set of real embeddings of the field. -/
+/-- An arithmetic Hilbert weight indexed by {lean}`I`: integers $`k \tau` for $`\tau : I` and a
+central weight {forward (full := TauCeti.AutomorphicBundles.HilbertArithmeticWeight.w)}`w`, with
+$`k(\tau) \equiv w(\operatorname{mod}(2))` for every $`\tau`. For Hilbert modular forms over a
+totally real field, {lean}`I` is the set of real embeddings of the field. -/
 @[ext]
 structure HilbertArithmeticWeight (I : Type*) where
-  /-- The weight `k τ` at the index `τ`. -/
+  /-- The weight $`k \tau` at the index $`\tau`. -/
   k : I → ℤ
-  /-- The common central weight `w`. -/
+  /-- The common central weight
+  {forward (full := TauCeti.AutomorphicBundles.HilbertArithmeticWeight.w)}`w`. -/
   w : ℤ
-  /-- Every `k τ` has the parity of `w`. -/
+  /-- Every $`k \tau` has the parity of
+  {name (full := TauCeti.AutomorphicBundles.HilbertArithmeticWeight.w)}`w`. -/
   modEq : ∀ τ, k τ ≡ w [ZMOD 2]
 
 namespace HilbertArithmeticWeight
 
 variable {I : Type*}
 
-/-- Any two of the weights `k σ` and `k τ` have the same parity. -/
+/-- Any two of the weights $`k \sigma` and $`k \tau` have the same parity. -/
 theorem k_modEq_k (a : HilbertArithmeticWeight I) (σ τ : I) : a.k σ ≡ a.k τ [ZMOD 2] :=
   (a.modEq σ).trans (a.modEq τ).symm
 
@@ -132,7 +150,7 @@ theorem k_zsmul (n : ℤ) (a : HilbertArithmeticWeight I) : (n • a).k = n • 
 @[simp]
 theorem w_zsmul (n : ℤ) (a : HilbertArithmeticWeight I) : (n • a).w = n • a.w := (rfl)
 
-/-- Arithmetic weights form an additive group under addition of `k` and of `w`. -/
+/-- Arithmetic weights form an additive group under addition of {name}`k` and of {name}`w`. -/
 instance : AddCommGroup (HilbertArithmeticWeight I) :=
   Function.Injective.addCommGroup (fun a ↦ (a.k, a.w))
     (fun a b h ↦ by ext <;> simp_all [Prod.ext_iff]) (rfl) (fun _ _ ↦ (rfl)) (fun _ ↦ (rfl))
@@ -140,22 +158,22 @@ instance : AddCommGroup (HilbertArithmeticWeight I) :=
 
 /-! ### Determinant exponents -/
 
-/-- The determinant exponent `m τ = (w - k τ) / 2` of an arithmetic weight at the index `τ`.
-The division is exact (`HilbertArithmeticWeight.two_mul_detExponent`). -/
+/-- The determinant exponent $`m \tau = (w - k \tau) / 2` of an arithmetic weight at the index
+{lean}`τ`. The division is exact ({forward}`HilbertArithmeticWeight.two_mul_detExponent`). -/
 def detExponent (a : HilbertArithmeticWeight I) (τ : I) : ℤ := (a.w - a.k τ) / 2
 
-/-- The defining property of the determinant exponent: `2 m τ = w - k τ`. -/
+/-- The defining property of the determinant exponent: $`2 m \tau = w - k \tau`. -/
 theorem two_mul_detExponent (a : HilbertArithmeticWeight I) (τ : I) :
     2 * a.detExponent τ = a.w - a.k τ :=
   Int.mul_ediv_cancel' (a.modEq τ).dvd
 
 /-- The weight and twice the determinant exponent add up to the central weight:
-`k τ + 2 m τ = w`. -/
+$`k \tau + 2 m \tau = w`. -/
 theorem k_add_two_mul_detExponent (a : HilbertArithmeticWeight I) (τ : I) :
     a.k τ + 2 * a.detExponent τ = a.w := by
   linear_combination a.two_mul_detExponent τ
 
-/-- The determinant exponent is the unique integer `m` with `2 m = w - k τ`. -/
+/-- The determinant exponent is the unique integer {lean}`m` with $`2 m = w - k \tau`. -/
 theorem detExponent_eq_iff {a : HilbertArithmeticWeight I} {τ : I} {m : ℤ} :
     a.detExponent τ = m ↔ 2 * m = a.w - a.k τ := by
   have := a.two_mul_detExponent τ
@@ -205,8 +223,8 @@ theorem detExponent_zsmul (n : ℤ) (a : HilbertArithmeticWeight I) (τ : I) :
 
 /-! ### The parametrization by determinant exponents -/
 
-/-- The arithmetic weight with central weight `w` and determinant exponents `m`, that is, with
-`k τ = w - 2 m τ`. -/
+/-- The arithmetic weight with central weight {name}`w` and determinant exponents {lean}`m`, that
+is, with $`k \tau = w - 2 m \tau`. -/
 def ofDetExponent (w : ℤ) (m : I → ℤ) : HilbertArithmeticWeight I where
   k τ := w - 2 * m τ
   w := w
@@ -234,9 +252,9 @@ theorem ofDetExponent_w_detExponent (a : HilbertArithmeticWeight I) :
     linear_combination -a.two_mul_detExponent τ
   · rfl
 
-/-- Arithmetic weights correspond to pairs of a central weight `w` and a family of determinant
-exponents `m`, which are free integers; the inverse sends `(w, m)` to the weight with
-`k τ = w - 2 m τ`. -/
+/-- Arithmetic weights correspond to pairs of a central weight {name}`w` and a family of determinant
+exponents $`m`, which are free integers; the inverse sends $`(w, m)` to the weight with
+$`k \tau = w - 2 m \tau`. -/
 def wDetExponentEquiv : HilbertArithmeticWeight I ≃+ ℤ × (I → ℤ) where
   toFun a := (a.w, a.detExponent)
   invFun p := ofDetExponent p.1 p.2

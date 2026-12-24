@@ -10,67 +10,71 @@ public import TauCeti.Geometry.Symplectic.Annulus.Exit
 import TauCeti.Dynamics.Flow.Deriv
 import TauCeti.Dynamics.Flow.ExitTime.Deriv
 import TauCeti.Geometry.Symplectic.Annulus.Block.Face
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The exit time of the negative gradient flow from the block
 
-Let `S_k`, `k ∈ ℤ/N`, be generating functions of a chain of twist maps of the strip `ℝ × [0, 1]`,
-in the convention `y = -∂₁ S_k(x, X)`, `Y = ∂₂ S_k(x, X)`. A configuration `q : ℤ/N → ℝ` has the
-input momenta `y_k = -∂₁ S_k(q_k, q_(k+1))` and output momenta `Y_k = ∂₂ S_k(q_k, q_(k+1))`, and
-the negative gradient flow of the cyclic action `W(q) = Σ_k S_k(q_k, q_(k+1))` moves the positions
-with velocities `dq_k/dt = y_k - Y_(k-1)`. In the generating-function proof of the
-Poincaré–Birkhoff theorem, the block `K` of configurations whose momenta all lie in `[0, 1]` is an
-isolating block for this flow, and its *exit set* is the set `L` of configurations of `K` with the
-momentum of some *negative* factor on a face `y_k ∈ {0, 1}`. In Conley's theory the pair `(K, L)`
-is used through the exit time of the flow from `K` (`Flow.exitTime`), which must be continuous on
-`K` and vanish exactly on `L`.
+Let $`S_k`, $`k \in \mathbb{Z}/N`, be generating functions of a chain of twist maps of the strip
+$`\mathbb{R} \times [0, 1]`, in the convention $`y = -\partial_1 S_k(x, X)`,
+$`Y = \partial_2 S_k(x, X)`. A configuration $`q : \mathbb{Z}/N \to \mathbb{R}` has the input
+momenta $`y_k = -\partial_1 S_k(q_k, q_{k+1})` and output momenta
+$`Y_k = \partial_2 S_k(q_k, q_{k+1})`, and the negative gradient flow of the cyclic action
+$`W(q) = \Sigma_k S_k(q_k, q_{k+1})` moves the positions with velocities $`dq_k/dt = y_k - Y_{k-1}`.
+In the generating-function proof of the Poincaré–Birkhoff theorem, the block $`K` of configurations
+whose momenta all lie in $`[0, 1]` is an isolating block for this flow, and its _exit set_ is the
+set $`L` of configurations of $`K` with the momentum of some _negative_ factor on a face
+$`y_k \in \{0, 1\}`. In Conley's theory the pair $`(K, L)` is used through the exit time of the flow
+from $`K` ({name}`Flow.exitTime`), which must be continuous on $`K` and vanish exactly on $`L`.
 
-This file proves these properties for every flow `ϕ` on the configuration space whose velocity is
-`y_k - Y_(k-1)` on an open set `U` containing `K`, such as the flow of a complete vector field equal
-to the negative gradient near the block. The momenta and the second derivatives of the `S_k` satisfy
-at every configuration of `K` the pointwise hypotheses of
-`TauCeti.eventually_nhdsGT_exists_stripGeneratingSource_snd_notMem_Icc`: the output momenta lie in
-`[0, 1]` and are on a face exactly when the input momenta are, the face identity of the second
-derivatives holds, the mixed second derivative `∂₁∂₂ S_k` is negative for the positive factors
-`k ∈ P` and positive for the others, no two consecutive factors are positive, and no face carries
-all the momenta.
+This file proves these properties for every flow $`\phi` on the configuration space whose velocity
+is $`y_k - Y_{k-1}` on an open set $`U` containing $`K`, such as the flow of a complete vector field
+equal to the negative gradient near the block. The momenta and the second derivatives of the $`S_k`
+satisfy at every configuration of $`K` the pointwise hypotheses of
+{name}`TauCeti.eventually_nhdsGT_exists_stripGeneratingSource_snd_notMem_Icc`: the output momenta
+lie in $`[0, 1]` and are on a face exactly when the input momenta are, the face identity of the
+second derivatives holds, the mixed second derivative $`\partial_1 \partial_2 S_k` is negative for
+the positive factors $`k \in P` and positive for the others, no two consecutive factors are
+positive, and no face carries all the momenta.
 
-* **The exit set.** A configuration of `K` leaves `K` at once exactly when it lies in `L`
-  (`TauCeti.exitTime_eq_zero_iff_exists_stripGeneratingSource_snd_mem`).
-* **Interior trajectories.** Before its exit time, the trajectory of a configuration of `K` lies in
-  the interior of `K` at every positive time
-  (`TauCeti.apply_mem_interior_of_lt_exitTime_of_hasDerivAt_stripGeneratingSource`). At a
+* *The exit set.* A configuration of $`K` leaves $`K` at once exactly when it lies in $`L`
+  ({forward}`TauCeti.exitTime_eq_zero_iff_exists_stripGeneratingSource_snd_mem`).
+* *Interior trajectories.* Before its exit time, the trajectory of a configuration of $`K` lies in
+  the interior of $`K` at every positive time
+  ({forward}`TauCeti.apply_mem_interior_of_lt_exitTime_of_hasDerivAt_stripGeneratingSource`). At a
   boundary point reached at a positive time, a momentum of a negative factor on a face would make
-  the trajectory leave `K` at once, and if only positive factors have momenta on faces, the
-  trajectory was outside `K` just before, by
-  `TauCeti.eventually_nhdsLT_stripGeneratingSource_snd_notMem_Icc`.
-* **Continuity.** If `K` is closed, the exit time is continuous on `K` as a map to `[0, ∞]`
-  (`TauCeti.continuousOn_exitTime_of_hasDerivAt_stripGeneratingSource`). Off `L` every momentum on
-  a face belongs to a positive factor and has a velocity pointing strictly into `K`
-  (`TauCeti.exists_hasDerivAt_stripGeneratingSource_snd_and_mul_pos`). By continuity of the second
-  derivatives the velocities at nearby configurations point into `K` too, so the configurations of
-  `K` near a point off `L` stay in `K` during a common time interval
-  (`Flow.exists_pos_eventually_forall_apply_mem_of_hasDerivAt_nonneg`). With the interior
-  trajectories, this is the criterion `Flow.continuousOn_exitTime`.
+  the trajectory leave $`K` at once, and if only positive factors have momenta on faces, the
+  trajectory was outside $`K` just before, by
+  {name}`TauCeti.eventually_nhdsLT_stripGeneratingSource_snd_notMem_Icc`.
+* *Continuity.* If $`K` is closed, the exit time is continuous on $`K` as a map to $`[0, \infty]`
+  ({forward}`TauCeti.continuousOn_exitTime_of_hasDerivAt_stripGeneratingSource`). Off $`L` every
+  momentum on a face belongs to a positive factor and has a velocity pointing strictly into $`K`
+  ({name}`TauCeti.exists_hasDerivAt_stripGeneratingSource_snd_and_mul_pos`). By continuity of the
+  second derivatives the velocities at nearby configurations point into $`K` too, so the
+  configurations of $`K` near a point off $`L` stay in $`K` during a common time interval
+  ({name}`Flow.exists_pos_eventually_forall_apply_mem_of_hasDerivAt_nonneg`). With the interior
+  trajectories, this is the criterion {name}`Flow.continuousOn_exitTime`.
 
-Consequently the flow stopped at the exit from `K` is a continuous self-map of `K` homotopic to the
-identity relative to `L` (`Flow.homotopicRel_stopAtExitMap`), carrying the configurations which
-leave `K` by time `t` into `L`.
+Consequently the flow stopped at the exit from $`K` is a continuous self-map of $`K` homotopic to
+the identity relative to $`L` ({name}`Flow.homotopicRel_stopAtExitMap`), carrying the configurations
+which leave $`K` by time $`t` into $`L`.
 
 ## Main results
 
-* `TauCeti.exitTime_eq_zero_iff_exists_stripGeneratingSource_snd_mem`: the exit time vanishes
-  exactly on `L`.
-* `TauCeti.apply_mem_interior_of_lt_exitTime_of_hasDerivAt_stripGeneratingSource`: trajectories
-  lie in the interior of the block before their exit.
-* `TauCeti.continuousOn_exitTime_of_hasDerivAt_stripGeneratingSource`: the exit time is continuous
-  on the block.
+* {forward}`TauCeti.exitTime_eq_zero_iff_exists_stripGeneratingSource_snd_mem`: the exit time
+  vanishes exactly on $`L`.
+* {forward}`TauCeti.apply_mem_interior_of_lt_exitTime_of_hasDerivAt_stripGeneratingSource`:
+  trajectories lie in the interior of the block before their exit.
+* {forward}`TauCeti.continuousOn_exitTime_of_hasDerivAt_stripGeneratingSource`: the exit time is
+  continuous on the block.
 
 ## References
 
 * C. Conley and E. Zehnder, *The Birkhoff–Lewis fixed point theorem and a conjecture of
   V. I. Arnold*, Invent. Math. 73 (1983), 33–49.
-* C. Conley, *Isolated Invariant Sets and the Morse Index*, CBMS Regional Conference Series in
+* C. Conley, _Isolated Invariant Sets and the Morse Index_, CBMS Regional Conference Series in
   Mathematics 38, American Mathematical Society, 1978 (exit times of isolating blocks).
 -/
 
@@ -109,8 +113,8 @@ variable (hU : IsOpen U) (hKU : K ⊆ U)
 /-! ### Trajectories near the block -/
 
 include hU hϕ in
-/-- A trajectory of the flow solves `dq_k/dt = y_k - Y_(k-1)` near every time at which it lies in
-`U`. -/
+/-- A trajectory of the flow solves $`dq_k/dt = y_k - Y_{k-1}` near every time at which it lies in
+{lean}`U`. -/
 private theorem eventually_hasDerivAt_apply {t₀ : ℝ} (hx : ϕ t₀ x ∈ U) :
     ∀ᶠ t in 𝓝 t₀, HasDerivAt (fun t ↦ ϕ t x) (fun i ↦
       (stripGeneratingSource (S i) (ϕ t x i, ϕ t x (i + 1))).2 -
@@ -120,7 +124,8 @@ private theorem eventually_hasDerivAt_apply {t₀ : ℝ} (hx : ϕ t₀ x ∈ U) 
   exact Flow.hasDerivAt_apply_flow_iff (g := id).2 (hϕ _ ht)
 
 include hU hK hS in
-/-- A configuration of `U` whose momenta all lie in `(0, 1)` is an interior point of the block. -/
+/-- A configuration of {lean}`U` whose momenta all lie in $`(0, 1)` is an interior point of the
+block. -/
 private theorem mem_interior_of_forall_mem_Ioo {z : ZMod N → ℝ} (hz : z ∈ U)
     (h : ∀ k, (stripGeneratingSource (S k) (z k, z (k + 1))).2 ∈ Ioo (0 : ℝ) 1) :
     z ∈ interior K := by
@@ -131,8 +136,9 @@ private theorem mem_interior_of_forall_mem_Ioo {z : ZMod N → ℝ} (hz : z ∈ 
   exact (hK q hq).2 fun k ↦ Ioo_subset_Icc_self (hqk k)
 
 include hU hKU hK hS hϕ htgt hiff hface hpos hneg hP hfull in
-/-- **Exit through the faces of negative factors.** If at `z = ϕ t₀ x ∈ K` the momentum of a
-negative factor is on a face, the trajectory of `x` lies outside the block just after `t₀`. -/
+/-- *Exit through the faces of negative factors.* If at $`z = \phi t_0 x \in K` the momentum of a
+negative factor is on a face, the trajectory of {lean}`x` lies outside the block just after
+{lean}`t₀`. -/
 private theorem eventually_nhdsGT_apply_notMem {t₀ : ℝ} {z : ZMod N → ℝ} (hz : ϕ t₀ x = z)
     (hzK : z ∈ K)
     (hk : ∃ k ∉ P, (stripGeneratingSource (S k) (z k, z (k + 1))).2 ∈ ({0, 1} : Set ℝ)) :
@@ -145,9 +151,9 @@ private theorem eventually_nhdsGT_apply_notMem {t₀ : ℝ} {z : ZMod N → ℝ}
   exact hk ((hK _ (hKU ht)).1 ht k)
 
 include hU hKU hK hS hϕ htgt hiff hface hpos hP in
-/-- **Entry through the faces of positive factors.** If every momentum on a face at
-`z = ϕ t₀ x ∈ K` belongs to a positive factor, the trajectory of `x` lies in the block just after
-`t₀`. -/
+/-- *Entry through the faces of positive factors.* If every momentum on a face at
+$`z = \phi t_0 x \in K` belongs to a positive factor, the trajectory of {lean}`x` lies in the block
+just after {lean}`t₀`. -/
 private theorem eventually_nhdsGT_apply_mem {t₀ : ℝ} {z : ZMod N → ℝ} (hz : ϕ t₀ x = z)
     (hzK : z ∈ K)
     (hall : ∀ k, (stripGeneratingSource (S k) (z k, z (k + 1))).2 ∈ ({0, 1} : Set ℝ) → k ∈ P) :
@@ -161,9 +167,9 @@ private theorem eventually_nhdsGT_apply_mem {t₀ : ℝ} {z : ZMod N → ℝ} (h
   exact (hK _ htU).2 fun k ↦ Ioo_subset_Icc_self (ht k)
 
 include hU hKU hK hS hϕ htgt hiff hface hpos hP in
-/-- **Trajectories reach the faces of positive factors from outside.** In the setting of
-`eventually_nhdsGT_apply_mem`, the trajectory of `x` lies outside the block just before `t₀` if
-some momentum is on a face at `z`. -/
+/-- *Trajectories reach the faces of positive factors from outside.* In the setting of
+{name}`eventually_nhdsGT_apply_mem`, the trajectory of {lean}`x` lies outside the block just before
+{lean}`t₀` if some momentum is on a face at {lean}`z`. -/
 private theorem eventually_nhdsLT_apply_notMem {t₀ : ℝ} {z : ZMod N → ℝ} (hz : ϕ t₀ x = z)
     (hzK : z ∈ K)
     (hall : ∀ k, (stripGeneratingSource (S k) (z k, z (k + 1))).2 ∈ ({0, 1} : Set ℝ) → k ∈ P)
@@ -179,11 +185,11 @@ private theorem eventually_nhdsLT_apply_notMem {t₀ : ℝ} {z : ZMod N → ℝ}
 /-! ### The exit set -/
 
 include hU hKU hK hS hϕ htgt hiff hface hpos hneg hP hfull in
-/-- **The exit set of the block.** Let `ϕ` be a flow with velocity `y_k - Y_(k-1)` on an open set
-`U` containing the block `K` of configurations with momenta in `[0, 1]`, and let the face
-hypotheses of `TauCeti.eventually_nhdsGT_exists_stripGeneratingSource_snd_notMem_Icc` hold at every
-configuration of `K`. A configuration of `K` leaves `K` at once, that is, has exit time zero,
-exactly when the momentum of some negative factor is on a face. -/
+/-- *The exit set of the block.* Let {lean}`ϕ` be a flow with velocity $`y_k - Y_{k-1}` on an open
+set {lean}`U` containing the block {lean}`K` of configurations with momenta in $`[0, 1]`, and let
+the face hypotheses of {name}`TauCeti.eventually_nhdsGT_exists_stripGeneratingSource_snd_notMem_Icc`
+hold at every configuration of {lean}`K`. A configuration of {lean}`K` leaves {lean}`K` at once,
+that is, has exit time zero, exactly when the momentum of some negative factor is on a face. -/
 theorem exitTime_eq_zero_iff_exists_stripGeneratingSource_snd_mem (hx : x ∈ K) :
     ϕ.exitTime K x = 0 ↔
       ∃ k ∉ P, (stripGeneratingSource (S k) (x k, x (k + 1))).2 ∈ ({0, 1} : Set ℝ) := by
@@ -202,10 +208,10 @@ theorem exitTime_eq_zero_iff_exists_stripGeneratingSource_snd_mem (hx : x ∈ K)
 /-! ### Interior trajectories -/
 
 include hU hKU hK hS hϕ htgt hiff hface hpos hneg hP hfull in
-/-- **Trajectories are interior before their exit.** In the setting of
-`TauCeti.exitTime_eq_zero_iff_exists_stripGeneratingSource_snd_mem`, the trajectory of a
-configuration lies in the interior of the block `K` at every positive time before its exit time
-from `K`. -/
+/-- *Trajectories are interior before their exit.* In the setting of
+{name}`TauCeti.exitTime_eq_zero_iff_exists_stripGeneratingSource_snd_mem`, the trajectory of a
+configuration lies in the interior of the block {lean}`K` at every positive time before its exit
+time from {lean}`K`. -/
 theorem apply_mem_interior_of_lt_exitTime_of_hasDerivAt_stripGeneratingSource {s : ℝ}
     (hs : 0 < s) (hsx : ENNReal.ofReal s < ϕ.exitTime K x) : ϕ s x ∈ interior K := by
   have hzK : ϕ s x ∈ K := Flow.apply_mem_of_lt_exitTime hs.le hsx
@@ -235,11 +241,11 @@ theorem apply_mem_interior_of_lt_exitTime_of_hasDerivAt_stripGeneratingSource {s
 
 /-! ### Continuity of the exit time -/
 
-/-- The input momentum `y_k = -∂₁ S_k(q_k, q_(k+1))` of a configuration. -/
+/-- The input momentum $`y_k = -\partial_1 S_k(q_k, q_{k+1})` of a configuration. -/
 private noncomputable def momentum (S : ZMod N → ℝ × ℝ → ℝ) (k : ZMod N) (q : ZMod N → ℝ) : ℝ :=
   (stripGeneratingSource (S k) (q k, q (k + 1))).2
 
-/-- The velocity `y_k - Y_(k-1)` of the negative gradient flow at a configuration. -/
+/-- The velocity $`y_k - Y_{k-1}` of the negative gradient flow at a configuration. -/
 private noncomputable def velocity (S : ZMod N → ℝ × ℝ → ℝ) (q : ZMod N → ℝ) : ZMod N → ℝ :=
   fun i ↦ (stripGeneratingSource (S i) (q i, q (i + 1))).2 -
     (stripGeneratingTarget (S (i - 1)) (q (i - 1), q i)).2
@@ -251,15 +257,15 @@ private theorem contDiffAt_momentum {q : ZMod N → ℝ} (hq : q ∈ U) (k : ZMo
   exact contDiffAt_stripGeneratingSource_snd (hS q hq k)
 
 include hS hϕ in
-/-- Along the flow, the momentum `y_k` has derivative `dy_k(y - Y)` at every configuration of
-`U`. -/
+/-- Along the flow, the momentum $`y_k` has derivative $`dy_k(y - Y)` at every configuration of
+{lean}`U`. -/
 private theorem hasDerivAt_momentum_apply {q : ZMod N → ℝ} (hq : q ∈ U) (k : ZMod N) :
     HasDerivAt (fun t ↦ momentum S k (ϕ t q)) (fderiv ℝ (momentum S k) q (velocity S q)) 0 :=
   ((contDiffAt_momentum hS hq k).differentiableAt one_ne_zero).hasFDerivAt.comp_hasDerivAt_of_eq 0
     (by unfold velocity; exact hϕ q hq) (ϕ.map_zero_apply q).symm
 
 include hS in
-/-- The derivative `dy_k(y - Y)` of a momentum along the flow is continuous on `U`. -/
+/-- The derivative $`dy_k(y - Y)` of a momentum along the flow is continuous on {lean}`U`. -/
 private theorem continuousAt_fderiv_momentum_apply (hx : x ∈ U) (k : ZMod N) :
     ContinuousAt (fun q ↦ fderiv ℝ (momentum S k) q (velocity S q)) x := by
   have hv : ContinuousAt (velocity S) x := continuousAt_pi.2 fun i ↦
@@ -269,8 +275,8 @@ private theorem continuousAt_fderiv_momentum_apply (hx : x ∈ U) (k : ZMod N) :
   exact ((contDiffAt_momentum hS hx k).continuousAt_fderiv one_ne_zero).clm_apply hv
 
 include hU hKU hK hS hϕ htgt hiff hface hpos hP in
-/-- If every momentum on a face at `x ∈ K` belongs to a positive factor, the derivative along the
-flow of a momentum on a face `c ∈ {0, 1}` points strictly into the block. -/
+/-- If every momentum on a face at $`x \in K` belongs to a positive factor, the derivative along the
+flow of a momentum on a face $`c \in \{0, 1\}` points strictly into the block. -/
 private theorem mul_fderiv_momentum_apply_pos (hx : x ∈ K)
     (hall : ∀ k, momentum S k x ∈ ({0, 1} : Set ℝ) → k ∈ P) {k : ZMod N}
     (hk : momentum S k x ∈ ({0, 1} : Set ℝ)) :
@@ -286,8 +292,8 @@ private theorem mul_fderiv_momentum_apply_pos (hx : x ∈ K)
   simpa only [ϕ.map_zero_apply] using hy'pos
 
 include hU hKU hK hS hϕ htgt hiff hface hpos hP in
-/-- **Inflow off the exit set.** If every momentum on a face at `x ∈ K` belongs to a positive
-factor, the configurations of the block near `x` stay in it during a common time interval. -/
+/-- *Inflow off the exit set.* If every momentum on a face at $`x \in K` belongs to a positive
+factor, the configurations of the block near {lean}`x` stay in it during a common time interval. -/
 private theorem exists_pos_eventually_forall_apply_mem (hx : x ∈ K)
     (hall : ∀ k, (stripGeneratingSource (S k) (x k, x (k + 1))).2 ∈ ({0, 1} : Set ℝ) → k ∈ P) :
     ∃ δ > 0, ∀ᶠ y in 𝓝[K] x, ∀ s ∈ Icc (0 : ℝ) δ, ϕ s y ∈ K := by
@@ -325,9 +331,9 @@ private theorem exists_pos_eventually_forall_apply_mem (hx : x ∈ K)
       continuousAt_const)).eventually (lt_mem_nhds hgx)).mono fun _ h ↦ h.le
 
 include hU hKU hK hS hϕ htgt hiff hface hpos hneg hP hfull in
-/-- **Continuity of the exit time.** In the setting of
-`TauCeti.exitTime_eq_zero_iff_exists_stripGeneratingSource_snd_mem`, if the block `K` is closed,
-the exit time from `K` is continuous on `K` as a map to `[0, ∞]`. -/
+/-- *Continuity of the exit time.* In the setting of
+{name}`TauCeti.exitTime_eq_zero_iff_exists_stripGeneratingSource_snd_mem`, if the block {lean}`K` is
+closed, the exit time from {lean}`K` is continuous on {lean}`K` as a map to $`[0, \infty]`. -/
 theorem continuousOn_exitTime_of_hasDerivAt_stripGeneratingSource (hKc : IsClosed K) :
     ContinuousOn (ϕ.exitTime K) K := by
   refine Flow.continuousOn_exitTime hKc (fun x hx hτ ↦ ?_) fun _ _ _ hs hsx ↦ ?_

@@ -14,54 +14,58 @@ import TauCeti.Geometry.Symplectic.AlmostComplex.Topology
 import TauCeti.Geometry.Symplectic.CompatibleMetric
 import TauCeti.Geometry.Symplectic.PolarCompatible
 import TauCeti.Geometry.Symplectic.WittExtension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The canonical unitary frame of a compatible complex structure
 
-Let `(V, ω)` be a finite-dimensional symplectic vector space whose inner product is the metric
-`⟪v, w⟫ = ω(v, J₀ w)` of an `ω`-compatible complex structure `J₀`. Every other `ω`-compatible
-complex structure `J` has its own metric `g_J(v, w) = ω(v, J w)`. Its Riesz operator for the inner
-product of `V` is `P = -J₀ J`
-(`TauCeti.SymplecticForm.continuousLinearMapOfBilin_associatedBilinForm`), and the inverse square
-root
+Let $`(V, \omega)` be a finite-dimensional symplectic vector space whose inner product is the metric
+$`\langle v, w \rangle = \omega(v, J_0 w)` of an $`\omega`-compatible complex structure $`J_0`.
+Every other $`\omega`-compatible complex structure $`J` has its own metric
+$`g_J(v, w) = \omega(v, J w)`. Its Riesz operator for the inner product of $`V` is $`P = -J_0 J`
+({forward}`TauCeti.SymplecticForm.continuousLinearMapOfBilin_associatedBilinForm`), and the inverse
+square root
 
-`Ψ_J = P ^ (-1/2)`
+$`\Psi_J = P^{-1/2}`
 
-(`TauCeti.SymplecticForm.unitaryFrame`, the metric change transport
-`ContinuousLinearMap.metricChangeTransport` of `g_J`) is the **unitary frame** of `J`:
+({forward}`TauCeti.SymplecticForm.unitaryFrame`, the metric change transport
+{name}`ContinuousLinearMap.metricChangeTransport` of $`g_J`) is the *unitary frame* of $`J`:
 
-* it is an isometry from `⟪·, ·⟫` to `g_J`
-  (`TauCeti.SymplecticForm.Compatible.apply_unitaryFrame_apply_unitaryFrame`);
-* it intertwines the two complex structures, `J Ψ_J = Ψ_J J₀`
-  (`TauCeti.SymplecticForm.Compatible.apply_unitaryFrame`);
-* it is a linear symplectomorphism of `(V, ω)`
-  (`TauCeti.SymplecticForm.Compatible.apply_unitaryFrame_unitaryFrame`);
-* it is the identity for `J = J₀` (`TauCeti.SymplecticForm.unitaryFrame_self`).
+* it is an isometry from $`\langle \cdot, \cdot \rangle` to $`g_J`
+  ({forward}`TauCeti.SymplecticForm.Compatible.apply_unitaryFrame_apply_unitaryFrame`);
+* it intertwines the two complex structures, $`J \Psi_J = \Psi_J J_0`
+  ({forward}`TauCeti.SymplecticForm.Compatible.apply_unitaryFrame`);
+* it is a linear symplectomorphism of $`(V, \omega)`
+  ({forward}`TauCeti.SymplecticForm.Compatible.apply_unitaryFrame_unitaryFrame`);
+* it is the identity for $`J = J_0` ({forward}`TauCeti.SymplecticForm.unitaryFrame_self`).
 
-So `Ψ_J` is a symplectic isomorphism carrying `J₀` to `J`
-(`TauCeti.SymplecticForm.Compatible.transport_unitaryFrameEquiv`,
-`TauCeti.SymplecticForm.Compatible.isSymplectomorphism_unitaryFrameEquiv`). The intertwining
-comes from the identity `J₀ P J₀⁻¹ = P⁻¹`: it shows that `J₀⁻¹ P^(1/2) J₀` is a positive operator
-`S` with `S P S = 1`, and the transport is the unique such operator
-(`ContinuousLinearMap.metricChangeTransport_eq_iff`).
+So $`\Psi_J` is a symplectic isomorphism carrying $`J_0` to $`J`
+({forward}`TauCeti.SymplecticForm.Compatible.transport_unitaryFrameEquiv`,
+{forward}`TauCeti.SymplecticForm.Compatible.isSymplectomorphism_unitaryFrameEquiv`). The
+intertwining comes from the identity $`J_0 P J_0^{-1} = P^{-1}`: it shows that
+$`J_0^{-1} P^{1/2} J_0` is a positive operator $`S` with $`S P S = 1`, and the transport is the
+unique such operator ({name}`ContinuousLinearMap.metricChangeTransport_eq_iff`).
 
-Unlike a frame built from a choice of basis, `Ψ_J` involves no choices, and it depends smoothly
-on `J` (`ContDiffOn.unitaryFrame`). Hence a `C^n` family `J_t` of compatible structures has the
-`C^n` family of frames `Ψ_{J_t}`, and when `J_t` is periodic in `t` so are its frames. Along a
-Hamiltonian orbit this is a unitary trivialization: it reads the loop of structures `J_t(x(t))`
-in the fixed structure `J₀`, as the analysis of the asymptotic operator requires.
+Unlike a frame built from a choice of basis, $`\Psi_J` involves no choices, and it depends smoothly
+on $`J` ({forward}`ContDiffOn.unitaryFrame`). Hence a $`C^n` family $`J_t` of compatible structures
+has the $`C^n` family of frames $`\Psi_{J_t}`, and when $`J_t` is periodic in $`t` so are its
+frames. Along a Hamiltonian orbit this is a unitary trivialization: it reads the loop of structures
+$`J_t(x(t))` in the fixed structure $`J_0`, as the analysis of the asymptotic operator requires.
 
-Composed with a linear symplectomorphism (`TauCeti.SymplecticForm.exists_isSymplectomorphism`),
-the unitary frame identifies any complex structure `K₀` on a real vector space, preserving and
-tamed by an antisymmetric form `σ`, with an orthogonal complex structure `J₀` of the same
-dimension: some isomorphism `Φ₀` has `K₀ Φ₀ = Φ₀ J₀` and pulls `σ` back to `⟪J₀ ·, ·⟫`
-(`TauCeti.exists_frame_of_tame`).
+Composed with a linear symplectomorphism
+({name}`TauCeti.SymplecticForm.exists_isSymplectomorphism`), the unitary frame identifies any
+complex structure $`K_0` on a real vector space, preserving and tamed by an antisymmetric form
+$`\sigma`, with an orthogonal complex structure $`J_0` of the same dimension: some isomorphism
+$`\Phi_0` has $`K_0 \Phi_0 = \Phi_0 J_0` and pulls $`\sigma` back to
+$`\langle J_0 \cdot, \cdot \rangle` ({forward}`TauCeti.exists_frame_of_tame`).
 
 ## References
 
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, third edition, Section 2.5
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, third edition, Section 2.5
   (compatible complex structures and the polar decomposition of symplectic matrices).
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, second edition,
   Section 3.1 (unitary trivializations).
 -/
 
@@ -80,34 +84,36 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
 local postfix:1024 "♯" => continuousLinearMapOfBilin (𝕜 := ℝ)
 
 variable (ω J) in
-/-- The **unitary frame** of a complex structure `J`: the inverse square root of the Riesz
-operator, for the inner product of `V`, of the metric `ω(·, J ·)`. For an `ω`-compatible `J` it is
-an isometry from the inner product of `V` to `ω(·, J ·)`; when the inner product is the metric of
-a compatible `J₀`, it is a symplectomorphism carrying `J₀` to `J`. -/
+/-- The *unitary frame* of a complex structure {lean}`J`: the inverse square root of the Riesz
+operator, for the inner product of {lean}`V`, of the metric $`\omega(\cdot, J \cdot)`. For an
+{lean}`ω`-compatible {lean}`J` it is an isometry from the inner product of {lean}`V` to
+$`\omega(\cdot, J \cdot)`; when the inner product is the metric of a compatible $`J_0`, it is a
+symplectomorphism carrying $`J_0` to {lean}`J`. -/
 def unitaryFrame : V →L[ℝ] V :=
   (ω.associatedBilinForm J).toContinuousBilinearMap.metricChangeTransport
 
-/-- Unfolding `TauCeti.SymplecticForm.unitaryFrame`. -/
+/-- Unfolding {name}`TauCeti.SymplecticForm.unitaryFrame`. -/
 theorem unitaryFrame_def :
     ω.unitaryFrame J = (ω.associatedBilinForm J).toContinuousBilinearMap.metricChangeTransport :=
   (rfl)
 
-/-- The metric `ω(·, J ·)` of a compatible structure has a strictly positive Riesz operator. -/
+/-- The metric $`\omega(\cdot, J \cdot)` of a compatible structure has a strictly positive Riesz
+operator. -/
 theorem Compatible.isStrictlyPositive_continuousLinearMapOfBilin (hJ : ω.Compatible J) :
     IsStrictlyPositive (ω.associatedBilinForm J).toContinuousBilinearMap♯ :=
   isStrictlyPositive_continuousLinearMapOfBilin_iff.2
     ⟨fun u v ↦ hJ.associatedBilinForm_apply_swap u v, fun _ hv ↦ hJ.associated_pos hv⟩
 
-/-- The unitary frame of a compatible structure is an isometry from the inner product of `V` to
-the metric `ω(·, J ·)`. -/
+/-- The unitary frame of a compatible structure is an isometry from the inner product of {lean}`V`
+to the metric $`\omega(\cdot, J \cdot)`. -/
 @[simp]
 theorem Compatible.apply_unitaryFrame_apply_unitaryFrame (hJ : ω.Compatible J) (u v : V) :
     ω (ω.unitaryFrame J u) (J (ω.unitaryFrame J v)) = ⟪u, v⟫ :=
   ContinuousLinearMap.apply_metricChangeTransport_metricChangeTransport
     hJ.isStrictlyPositive_continuousLinearMapOfBilin u v
 
-/-- If the inner product of `V` is the metric `ω(·, J₀ ·)`, the Riesz operator of the metric
-`ω(·, J ·)` of a `J`-invariant `ω` is `-J₀ J`. -/
+/-- If the inner product of {lean}`V` is the metric $`\omega(\cdot, J_0 \cdot)`, the Riesz operator
+of the metric $`\omega(\cdot, J \cdot)` of a {lean}`J`-invariant {lean}`ω` is $`-J_0 J`. -/
 theorem continuousLinearMapOfBilin_associatedBilinForm (hg : ∀ v w, ω v (J₀ w) = ⟪v, w⟫)
     (hJ : ω.Invariant J) :
     (ω.associatedBilinForm J).toContinuousBilinearMap♯ =
@@ -118,8 +124,9 @@ theorem continuousLinearMapOfBilin_associatedBilinForm (hg : ∀ v w, ω v (J₀
     associatedBilinForm_apply, real_inner_comm, ← hg, hJ.associatedBilinForm_apply_swap]
   simp
 
-/-- If the inner product of `V` is the metric `ω(·, J₀ ·)`, a `J`-invariant `ω` has `J = J₀ P` for
-the Riesz operator `P` of the metric `ω(·, J ·)`. -/
+/-- If the inner product of {lean}`V` is the metric $`\omega(\cdot, J_0 \cdot)`, a
+{lean}`J`-invariant {lean}`ω` has $`J = J_0 P` for the Riesz operator $`P` of the metric
+$`\omega(\cdot, J \cdot)`. -/
 private theorem toContinuousLinearMap_eq_mul_continuousLinearMapOfBilin
     (hg : ∀ v w, ω v (J₀ w) = ⟪v, w⟫) (hJ : ω.Invariant J) :
     LinearMap.toContinuousLinearMap J.toLinearMap =
@@ -128,8 +135,8 @@ private theorem toContinuousLinearMap_eq_mul_continuousLinearMapOfBilin
   simp [continuousLinearMapOfBilin_associatedBilinForm hg hJ, ← mul_assoc,
     AlmostComplexStructure.toContinuousLinearMap_mul_self]
 
-/-- The unitary frame of the structure `J₀` whose metric is the inner product of `V` is the
-identity. -/
+/-- The unitary frame of the structure {lean}`J₀` whose metric is the inner product of {lean}`V` is
+the identity. -/
 @[simp]
 theorem unitaryFrame_self (hg : ∀ v w, ω v (J₀ w) = ⟪v, w⟫) : ω.unitaryFrame J₀ = 1 := by
   have hJ₀ : ω.Compatible J₀ := .of_tames (invariant_of_apply_apply_eq_inner hg) fun v hv ↦
@@ -140,8 +147,8 @@ theorem unitaryFrame_self (hg : ∀ v w, ω v (J₀ w) = ⟪v, w⟫) : ω.unitar
     AlmostComplexStructure.toContinuousLinearMap_mul_self, neg_neg, mul_one, mul_one]
   exact ⟨zero_le_one, rfl⟩
 
-/-- The unitary frame is `-J₀ P^(1/2) J₀` for the Riesz operator `P = -J₀ J`: conjugating by `J₀`
-inverts `P`. -/
+/-- The unitary frame is $`-J_0 P^{1/2} J_0` for the Riesz operator $`P = -J_0 J`: conjugating by
+{lean}`J₀` inverts $`P`. -/
 private theorem unitaryFrame_eq_neg_mul_sqrt_mul (hg : ∀ v w, ω v (J₀ w) = ⟪v, w⟫)
     (hJ : ω.Compatible J) :
     ω.unitaryFrame J =
@@ -183,8 +190,8 @@ private theorem unitaryFrame_eq_neg_mul_sqrt_mul (hg : ∀ v w, ω v (J₀ w) = 
         noncomm_ring
     _ = 1 := by simp [hRT, hTR, hAA]
 
-/-- **The unitary frame intertwines the complex structures**: `J Ψ_J = Ψ_J J₀`, when the inner
-product of `V` is the metric `ω(·, J₀ ·)`. -/
+/-- *The unitary frame intertwines the complex structures*: $`J \Psi_J = \Psi_J J_0`, when the inner
+product of {lean}`V` is the metric $`\omega(\cdot, J_0 \cdot)`. -/
 theorem Compatible.apply_unitaryFrame (hg : ∀ v w, ω v (J₀ w) = ⟪v, w⟫) (hJ : ω.Compatible J)
     (v : V) : J (ω.unitaryFrame J v) = ω.unitaryFrame J (J₀ v) := by
   have hH := hJ.isStrictlyPositive_continuousLinearMapOfBilin
@@ -206,8 +213,8 @@ theorem Compatible.apply_unitaryFrame (hg : ∀ v w, ω v (J₀ w) = ⟪v, w⟫)
     simp [hΨ, mul_assoc, hAA]
   exact congr($(hL.trans hR.symm) v)
 
-/-- **The unitary frame is symplectic**: `ω(Ψ_J u, Ψ_J v) = ω(u, v)`, when the inner product of `V`
-is the metric `ω(·, J₀ ·)`. -/
+/-- *The unitary frame is symplectic*: $`\omega(\Psi_J u, \Psi_J v) = \omega(u, v)`, when the inner
+product of {lean}`V` is the metric $`\omega(\cdot, J_0 \cdot)`. -/
 @[simp]
 theorem Compatible.apply_unitaryFrame_unitaryFrame (hg : ∀ v w, ω v (J₀ w) = ⟪v, w⟫)
     (hJ : ω.Compatible J) (u v : V) :
@@ -220,12 +227,12 @@ theorem Compatible.apply_unitaryFrame_unitaryFrame (hg : ∀ v w, ω v (J₀ w) 
   simp
 
 /-- The unitary frame of a compatible structure as a continuous linear equivalence. Its inverse is
-the square root of the Riesz operator of `ω(·, J ·)`. -/
+the square root of the Riesz operator of $`\omega(\cdot, J \cdot)`. -/
 def Compatible.unitaryFrameEquiv (hJ : ω.Compatible J) : V ≃L[ℝ] V :=
   (ω.associatedBilinForm J).toContinuousBilinearMap.metricChangeEquiv
     hJ.isStrictlyPositive_continuousLinearMapOfBilin
 
-/-- The underlying map of `TauCeti.SymplecticForm.Compatible.unitaryFrameEquiv` is the unitary
+/-- The underlying map of {name}`TauCeti.SymplecticForm.Compatible.unitaryFrameEquiv` is the unitary
 frame. -/
 @[simp]
 theorem Compatible.coe_unitaryFrameEquiv (hJ : ω.Compatible J) :
@@ -238,13 +245,13 @@ theorem Compatible.unitaryFrameEquiv_apply (hJ : ω.Compatible J) (v : V) :
   ContinuousLinearMap.metricChangeEquiv_apply _ v
 
 /-- The unitary frame undoes the inverse of
-`TauCeti.SymplecticForm.Compatible.unitaryFrameEquiv`. -/
+{name}`TauCeti.SymplecticForm.Compatible.unitaryFrameEquiv`. -/
 @[simp]
 theorem Compatible.unitaryFrame_unitaryFrameEquiv_symm_apply (hJ : ω.Compatible J) (w : V) :
     ω.unitaryFrame J (hJ.unitaryFrameEquiv.symm w) = w := by
   rw [← hJ.unitaryFrameEquiv_apply, ContinuousLinearEquiv.apply_symm_apply]
 
-/-- The inverse of `TauCeti.SymplecticForm.Compatible.unitaryFrameEquiv` undoes the unitary
+/-- The inverse of {name}`TauCeti.SymplecticForm.Compatible.unitaryFrameEquiv` undoes the unitary
 frame. -/
 @[simp]
 theorem Compatible.unitaryFrameEquiv_symm_apply_unitaryFrame (hJ : ω.Compatible J) (v : V) :
@@ -252,7 +259,7 @@ theorem Compatible.unitaryFrameEquiv_symm_apply_unitaryFrame (hJ : ω.Compatible
   rw [← hJ.unitaryFrameEquiv_apply, ContinuousLinearEquiv.symm_apply_apply]
 
 /-- The inverse of the unitary frame is the square root of the Riesz operator of
-`ω(·, J ·)`. -/
+$`\omega(\cdot, J \cdot)`. -/
 theorem Compatible.coe_unitaryFrameEquiv_symm (hJ : ω.Compatible J) :
     (hJ.unitaryFrameEquiv.symm : V →L[ℝ] V) =
       CFC.sqrt (ω.associatedBilinForm J).toContinuousBilinearMap♯ :=
@@ -263,13 +270,13 @@ theorem Compatible.isInvertible_unitaryFrame (hJ : ω.Compatible J) :
     (ω.unitaryFrame J).IsInvertible :=
   ⟨hJ.unitaryFrameEquiv, hJ.coe_unitaryFrameEquiv⟩
 
-/-- The unitary frame is a linear symplectomorphism of `(V, ω)`. -/
+/-- The unitary frame is a linear symplectomorphism of $`(V, \omega)`. -/
 theorem Compatible.isSymplectomorphism_unitaryFrameEquiv (hJ : ω.Compatible J)
     (hg : ∀ v w, ω v (J₀ w) = ⟪v, w⟫) :
     IsSymplectomorphism ω ω hJ.unitaryFrameEquiv.toLinearEquiv :=
   isSymplectomorphism_iff.2 fun u v ↦ by simpa using hJ.apply_unitaryFrame_unitaryFrame hg u v
 
-/-- The unitary frame carries `J₀` to `J`. -/
+/-- The unitary frame carries {lean}`J₀` to {lean}`J`. -/
 theorem Compatible.transport_unitaryFrameEquiv (hJ : ω.Compatible J)
     (hg : ∀ v w, ω v (J₀ w) = ⟪v, w⟫) :
     J₀.transport hJ.unitaryFrameEquiv.toLinearEquiv = J := by
@@ -277,9 +284,9 @@ theorem Compatible.transport_unitaryFrameEquiv (hJ : ω.Compatible J)
   -- This is `J Ψ = Ψ J₀` at `Ψ⁻¹ w`.
   simpa using (hJ.apply_unitaryFrame hg (hJ.unitaryFrameEquiv.symm w)).symm
 
-/-- **The unitary frames of a smooth family of compatible structures are smooth.** If the
-endomorphisms of a family `J x` of `ω`-compatible structures depend `C^n` on `x ∈ s` in the
-operator norm, so do their unitary frames. -/
+/-- *The unitary frames of a smooth family of compatible structures are smooth.* If the
+endomorphisms of a family {lean}`J x` of {lean}`ω`-compatible structures depend $`C^n` on $`x \in s`
+in the operator norm, so do their unitary frames. -/
 theorem _root_.ContDiffOn.unitaryFrame {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
     {s : Set P} {n : WithTop ℕ∞} {J : P → AlmostComplexStructure V}
     (hJ : ContDiffOn ℝ n (fun x ↦ LinearMap.toContinuousLinearMap (J x).toLinearMap) s)
@@ -303,7 +310,7 @@ theorem _root_.DifferentiableAt.unitaryFrame {P : Type*} [NormedAddCommGroup P]
   exact (hT'.comp x (hh.differentiableWithinAt (s := {y | ω.Compatible (J y)})) fun y hy ↦
     Compatible.isStrictlyPositive_continuousLinearMapOfBilin hy).differentiableAt hc
 
-/-- The unitary frames of a `C^n` family of compatible structures form a `C^n` family. -/
+/-- The unitary frames of a $`C^n` family of compatible structures form a $`C^n` family. -/
 theorem _root_.ContDiff.unitaryFrame {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
     {n : WithTop ℕ∞} {J : P → AlmostComplexStructure V}
     (hJ : ContDiff ℝ n fun x ↦ LinearMap.toContinuousLinearMap (J x).toLinearMap)
@@ -319,10 +326,11 @@ open ContinuousLinearMap
 variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W]
 
-/-- **Complex symplectic frames of a tame form.** Let `J₀` be an orthogonal complex structure on
-a real inner product space `W`, and let `K₀` be a complex structure on a real vector space `V` of
-the same finite dimension, preserving an antisymmetric bilinear form `σ` which tames it. Then
-there is an isomorphism `Φ₀ : W → V` with `K₀ Φ₀ = Φ₀ J₀` pulling `σ` back to `⟪J₀ ·, ·⟫`. -/
+/-- *Complex symplectic frames of a tame form.* Let {lean}`J₀` be an orthogonal complex structure on
+a real inner product space {lean}`W`, and let {lean}`K₀` be a complex structure on a real vector
+space {lean}`V` of the same finite dimension, preserving an antisymmetric bilinear form {lean}`σ`
+which tames it. Then there is an isomorphism $`\Phi_0 : W \to V` with $`K_0 \Phi_0 = \Phi_0 J_0`
+pulling {lean}`σ` back to $`\langle J_0 \cdot, \cdot \rangle`. -/
 theorem exists_frame_of_tame (hW : Module.finrank ℝ W = Module.finrank ℝ V) {J₀ : W →L[ℝ] W}
     (hJ₀ : ∀ x y, ⟪J₀ x, y⟫ = -⟪x, J₀ y⟫) (hJ₀sq : ∀ x, J₀ (J₀ x) = -x)
     {σ : V →L[ℝ] V →L[ℝ] ℝ} {K₀ : V →L[ℝ] V} (hK₀sq : ∀ x, K₀ (K₀ x) = -x)

@@ -6,26 +6,31 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Neuromanifold.Polynomial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear coordinates on polynomial coefficient presentations
 
-The monomial coefficients of a jointly polynomial model are polynomial functions of its
-parameters. Applying a linear map to its bounded-degree coefficient space gives polynomial
-functions again: `polynomialCoefficientTransform` constructs these parameter polynomials.
-In particular, an arbitrary linear coordinate equivalence (for example, the coordinate map of
-a different basis) gives the same realization after evaluation in the new coordinates.
+The monomial coefficients of a jointly polynomial model are polynomial functions of its parameters.
+Applying a linear map to its bounded-degree coefficient space gives polynomial functions again:
+{forward (full := TauCeti.Neuromanifold.polynomialCoefficientTransform)}`polynomialCoefficientTransform`
+constructs these parameter polynomials. In particular, an arbitrary linear coordinate equivalence
+(for example, the coordinate map of a different basis) gives the same realization after evaluation
+in the new coordinates.
 
-`tupleEvaluation_comp_polynomialCoefficientTransform` is the commuting equation for this new
-presentation. Its evaluation is faithful over an infinite integral domain, so the image and
-fibre comparisons in `TauCeti.Geometry.Neuromanifold.Basic` apply without any new assumptions
-on the parameters. Only linear coordinate changes are considered; an arbitrary encoding need
-not preserve polynomiality.
+{forward (full := TauCeti.Neuromanifold.tupleEvaluation_comp_polynomialCoefficientTransform)}`tupleEvaluation_comp_polynomialCoefficientTransform`
+is the commuting equation for this new presentation. Its evaluation is faithful over an infinite
+integral domain, so the image and fibre comparisons in
+{module -checked}`TauCeti.Geometry.Neuromanifold.Basic` apply without any new assumptions on the
+parameters. Only linear coordinate changes are considered; an arbitrary encoding need not preserve
+polynomiality.
 
 The finite coefficient-space viewpoint follows Marchetti–Shahverdi–Mereta–Trager–Kohn,
-*Algebra Unveils Deep Learning — An Invitation to Neuroalgebraic Geometry*,
+_Algebra Unveils Deep Learning — An Invitation to Neuroalgebraic Geometry_,
 [arXiv:2501.18915v2](https://arxiv.org/abs/2501.18915v2), §3.1. The construction uses
-`MvPolynomial.boundedCoefficientEquiv` and Mathlib's `LinearMap.pi_apply_eq_sum_univ`.
+{name}`MvPolynomial.boundedCoefficientEquiv` and Mathlib's {name}`LinearMap.pi_apply_eq_sum_univ`.
 -/
 
 public section
@@ -36,7 +41,7 @@ open MvPolynomial
 
 variable {K W X J I : Type*} [CommSemiring K] [Fintype J] [Finite X]
 
-/-- Parameter polynomials for the linear transform `T` of the bounded-degree coefficient map.
+/-- Parameter polynomials for the linear transform {lean}`T` of the bounded-degree coefficient map.
 For a linear coordinate equivalence, these are the coefficients in the new coordinates.
 The target index type need not be finite to construct each coordinate polynomial. -/
 noncomputable def polynomialCoefficientTransform (P : J → MvPolynomial (W ⊕ X) K)
@@ -50,7 +55,7 @@ noncomputable def polynomialCoefficientTransform (P : J → MvPolynomial (W ⊕ 
 
 open scoped Classical in
 /-- Each transformed coordinate is the linear combination of the monomial coefficient
-polynomials specified by `T`, independently of the finite enumeration of the coefficients. -/
+polynomials specified by {lean}`T`, independently of the finite enumeration of the coefficients. -/
 theorem polynomialCoefficientTransform_eq_sum (P : J → MvPolynomial (W ⊕ X) K)
     (T : (J → restrictTotalDegree X K (polynomialInputDegree P)) →ₗ[K] (I → K))
     [Fintype (J × {s : X →₀ ℕ // s.degree ≤ polynomialInputDegree P})] (i : I) :

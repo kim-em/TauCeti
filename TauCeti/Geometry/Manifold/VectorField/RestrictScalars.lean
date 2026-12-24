@@ -9,6 +9,9 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Tangent.RestrictScalars
 public import TauCeti.Geometry.Manifold.VectorField.LieBracket
 import TauCeti.Geometry.Manifold.ModelWithCorners.RestrictScalars.Chart
 import TauCeti.Geometry.Manifold.VectorField.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction of scalars of vector fields
@@ -19,12 +22,14 @@ comparisons for complex Lie groups use the general vector-field statement.
 
 ## Main results
 
-* `MDifferentiableAt.restrictScalars_vectorField`: differentiability of a restricted vector field.
-* `VectorField.mlieBracket_restrictScalars`: scalar restriction preserves manifold Lie brackets.
+* {forward}`MDifferentiableAt.restrictScalars_vectorField`: differentiability of a restricted vector
+  field.
+* {forward}`VectorField.mlieBracket_restrictScalars`: scalar restriction preserves manifold Lie
+  brackets.
 
 ## References
 
-* J. Hilgert and K.-H. Neeb, *Structure and Geometry of Lie Groups*, Springer Monographs in
+* J. Hilgert and K.-H. Neeb, _Structure and Geometry of Lie Groups_, Springer Monographs in
   Mathematics (2012), §15.1, Definition 15.1.1 and §15.2, Exercise 15.2.3, for the complex-to-real
   specialization.
 -/

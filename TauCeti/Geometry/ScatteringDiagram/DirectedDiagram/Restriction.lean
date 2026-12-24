@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.ScatteringDiagram.DirectedDiagram.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricting directed scattering diagrams
@@ -14,18 +17,26 @@ At a cutoff where every active index is retained, a restriction computes the sam
 path products and has the same consistency condition. This allows consistency of an
 order-finite union to be tested on bounded families of walls.
 
-More generally, along an index embedding that preserves walls and whose range contains every
-active index of the target, admissible paths transport with the same ambient vertices and path
-products (`DirectedDiagram.exists_levelPathProduct_eq_of_embedding`), so consistency passes to
-the target (`DirectedDiagram.IsLevelConsistent.of_embedding`). In particular, adjoining a diagram
-with no active walls at order `k` preserves consistency at order `k`
-(`DirectedDiagram.IsLevelConsistent.sum`).
+More generally, along an index embedding that preserves walls and whose range contains every active
+index of the target, admissible paths transport with the same ambient vertices and path products
+({forward (full := TauCeti.DirectedDiagram.exists_levelPathProduct_eq_of_embedding)}`DirectedDiagram.exists_levelPathProduct_eq_of_embedding`),
+so consistency passes to the target
+({forward (full := TauCeti.DirectedDiagram.IsLevelConsistent.of_embedding)}`DirectedDiagram.IsLevelConsistent.of_embedding`).
+In particular, adjoining a diagram with no active walls at order $`k` preserves consistency at order
+$`k`
+({forward (full := TauCeti.DirectedDiagram.IsLevelConsistent.sum)}`DirectedDiagram.IsLevelConsistent.sum`).
 
-Adapted from `Mei/Geometry/ScatteringDiagram/DirectedDiagram/Restriction.lean` in
-[yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei),
-commit `b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0). The consistency of a disjoint
-union with inactive added walls (`DirectedDiagram.IsLevelConsistent.sum`) follows the cutoff
-comparison in `Mei/Geometry/ScatteringDiagram/DirectedDiagram/Append.lean` at the same commit.
+Adapted from [Mei/Geometry/ScatteringDiagram/DirectedDiagram/Restriction.lean][Restriction] in
+[yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0). The consistency of a disjoint
+union with inactive added walls
+({forward (full := TauCeti.DirectedDiagram.IsLevelConsistent.sum)}`DirectedDiagram.IsLevelConsistent.sum`)
+follows the cutoff comparison in
+[Mei/Geometry/ScatteringDiagram/DirectedDiagram/Append.lean][Append] at the same commit.
+
+[Restriction]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/ScatteringDiagram/DirectedDiagram/Restriction.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
+[Append]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/ScatteringDiagram/DirectedDiagram/Append.lean
 -/
 
 public section
@@ -46,7 +57,7 @@ variable {Γ Λ R V L : Type*}
   {i : Λ →+ V} {h : Toric.IsIntegralLattice i} {H : DirectedWallSpaces ρ ℒ}
   {ι : Type*} (D : DirectedDiagram (d := d) h H ι)
 
-/-- Retain the directed walls with indices in `s`. -/
+/-- Retain the directed walls with indices in {lean}`s`. -/
 def restrict (s : Set ι) : DirectedDiagram (d := d) h H s where
   wall j := D.wall j.val
   finite_active k := (D.finite_active k).preimage Subtype.val_injective.injOn
@@ -164,10 +175,10 @@ section Embedding
 
 variable {κ : Type*} {E : DirectedDiagram (d := d) h H κ} {k : ℕ}
 
-/-- **Transport along a wall-preserving embedding.** If an index embedding `e` carries the walls
-of `D` to walls of `E` and its range contains every active index of `E` at order `k`, then each
-admissible path for `E` has a counterpart for `D` with the same vertices in the ambient space and
-the same order-`k` path product. -/
+/-- *Transport along a wall-preserving embedding.* If an index embedding {lean}`e` carries the walls
+of {lean}`D` to walls of {lean}`E` and its range contains every active index of {lean}`E` at order
+{lean}`k`, then each admissible path for {lean}`E` has a counterpart for {lean}`D` with the same
+vertices in the ambient space and the same order-{lean}`k` path product. -/
 theorem exists_levelPathProduct_eq_of_embedding (e : ι ↪ κ) (he : ∀ j, E.wall (e j) = D.wall j)
     (hrange : E.active k ⊆ range e) {x y : WallComplement (E.levelSupport k)}
     (p : AdmissiblePLPath x y) :
@@ -199,8 +210,8 @@ theorem exists_levelPathProduct_eq_of_embedding (e : ι ↪ κ) (he : ∀ j, E.w
       (funext fun j => congrArg (fun W => projection k W.label) (hwall j).symm)
       fun j hj => (hj ((D.mem_range_activeEmbedding E k e _ j).mpr (hrange j.property))).elim
 
-/-- Consistency at order `k` passes along a wall-preserving index embedding whose range contains
-every active index of the target at order `k`. -/
+/-- Consistency at order {lean}`k` passes along a wall-preserving index embedding whose range
+contains every active index of the target at order {lean}`k`. -/
 theorem IsLevelConsistent.of_embedding {D : DirectedDiagram (d := d) h H ι}
     (hD : D.IsLevelConsistent k) (e : ι ↪ κ) (he : ∀ j, E.wall (e j) = D.wall j)
     (hrange : E.active k ⊆ range e) : E.IsLevelConsistent k := by
@@ -211,7 +222,8 @@ theorem IsLevelConsistent.of_embedding {D : DirectedDiagram (d := d) h H ι}
   exact hD.levelPathProduct_eq_of_endpoints_eq q' r' (WallComplement.ext (hy₁.trans hy₂.symm))
     (WallComplement.ext (hz₁.trans hz₂.symm))
 
-/-- Adjoining a diagram with no active walls at order `k` preserves consistency at order `k`. -/
+/-- Adjoining a diagram with no active walls at order {lean}`k` preserves consistency at order
+{lean}`k`. -/
 theorem IsLevelConsistent.sum {D : DirectedDiagram (d := d) h H ι}
     (hD : D.IsLevelConsistent k) (hE : E.active k = ∅) : (D.sum E).IsLevelConsistent k :=
   hD.of_embedding Function.Embedding.inl (D.sum_wall_inl E) fun

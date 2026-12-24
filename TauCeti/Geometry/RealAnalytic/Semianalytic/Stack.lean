@@ -9,6 +9,8 @@ public import TauCeti.Geometry.RealAnalytic.Semianalytic.PartiallySemialgebraic.
 public import TauCeti.Geometry.RealAlgebraic.Stack.Delineation
 public import TauCeti.Geometry.RealAlgebraic.Stack.Root.Count
 
+set_option doc.verso true
+
 /-!
 # Semianalyticity of analytic-coefficient delineations
 
@@ -26,9 +28,9 @@ sign decompositions, independently of how the delineation was constructed.
 
 ## References
 
-S. Łojasiewicz, *Triangulation of semi-analytic sets*, Annali della Scuola Normale Superiore
+S. Łojasiewicz, _Triangulation of semi-analytic sets_, Annali della Scuola Normale Superiore
 di Pisa (3) 18 (1964), 449–474, §1 (semianalytic sections and sectors).
-S. Basu, R. Pollack, and M.-F. Roy, *Algorithms in Real Algebraic Geometry*, second edition,
+S. Basu, R. Pollack, and M.-F. Roy, _Algorithms in Real Algebraic Geometry_, second edition,
 Chapters 10 and 11 (uniform shared-root descriptions).
 -/
 

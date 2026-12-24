@@ -16,61 +16,66 @@ import TauCeti.Geometry.Manifold.Riemannian.Isometry.Pullback
 import TauCeti.Geometry.Manifold.Riemannian.Restriction.Basic
 import TauCeti.Geometry.Manifold.Riemannian.Sphere.Basic
 import TauCeti.LinearAlgebra.Dimension.FactFinrank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The standard cap metric
 
-A standard cap profile `f` gives the standard cap metric `dr² + f(r)² g_(Sⁿ)` on a real inner
-product space `V` of dimension `n + 1`; for `V = ℝ³` this is Perelman's standard initial metric,
-which Ricci flow with surgery glues in along the necks it cuts. In Cartesian coordinates the metric
-at `x` pairs tangent vectors `v`, `w` to
+A standard cap profile $`f` gives the standard cap metric $`dr^2 + f(r)^2 g_{S^n}` on a real inner
+product space $`V` of dimension $`n + 1`; for $`V = \mathbb{R}^3` this is Perelman's standard
+initial metric, which Ricci flow with surgery glues in along the necks it cuts. In Cartesian
+coordinates the metric at $`x` pairs tangent vectors $`v`, $`w` to
 
-`a(x) ⟪v, w⟫ + ((1 - a(x)) / ‖x‖²) ⟪x, v⟫ ⟪x, w⟫`,  with  `a(x) = (f(‖x‖) / ‖x‖)²`,
+$`a(x) \langle v, w\rangle + \frac{1 - a(x)}{\|x\|^2} \langle x, v\rangle \langle x, w\rangle`, with
+$`a(x) = (f(\|x\|) / \|x\|)^2`,
 
 so that the radial direction has unit length and the spheres about the tip are scaled by
-`f(r) / r`. At the tip `a = f'(0)² = 1` and the metric is Euclidean.
+$`f(r) / r`. At the tip $`a = f'(0)^2 = 1` and the metric is Euclidean.
 
-The norm `‖x‖` is not differentiable at the tip, and the two coefficients `a` and
-`(1 - a) / ‖x‖²` are smooth there because, near the tip, `f` is the odd profile `2 sin (r / 2)` of
-a round sphere: then `a = 2 (1 - cos ‖x‖) / ‖x‖²` and
-`(1 - a) / ‖x‖² = (‖x‖² - 2 (1 - cos ‖x‖)) / ‖x‖⁴` are analytic functions of `‖x‖²`, namely
-difference quotients at `0` of the entire function `TauCeti.cosSqrt` with
-`cosSqrt (r²) = cos r`.
+The norm $`\|x\|` is not differentiable at the tip, and the two coefficients $`a` and
+$`(1 - a) / \|x\|^2` are smooth there because, near the tip, $`f` is the odd profile
+$`2 \sin(r / 2)` of a round sphere: then $`a = 2 (1 - \cos \|x\|) / \|x\|^2` and
+$`(1 - a) / \|x\|^2 = (\|x\|^2 - 2 (1 - \cos \|x\|)) / \|x\|^4` are analytic functions of
+$`\|x\|^2`, namely difference quotients at $`0` of the entire function {name}`TauCeti.cosSqrt` with
+$`\operatorname{cosSqrt}(r^2) = \cos r`.
 
-Polar coordinates `(r, u) ↦ r u` on `(0, ∞) × Sⁿ` pull the standard cap metric back to the
-punctured standard cap metric `TauCeti.IsStandardCapProfile.puncturedMetric`. Since curvature is
-natural under local isometries, its scalar curvature transfers to the standard cap away from the
-tip, and by continuity also at the tip: the scalar curvature is nonnegative, equal to that of the
-round sphere of radius `2` near the tip and to that of the round cylinder `ℝ × Sⁿ(√2)` on the end.
-For `V = ℝ³` these are `3 / 2` and `1`.
+Polar coordinates $`(r, u) \mapsto r u` on $`(0, \infty) \times S^n` pull the standard cap metric
+back to the punctured standard cap metric {name}`TauCeti.IsStandardCapProfile.puncturedMetric`.
+Since curvature is natural under local isometries, its scalar curvature transfers to the standard
+cap away from the tip, and by continuity also at the tip: the scalar curvature is nonnegative, equal
+to that of the round sphere of radius $`2` near the tip and to that of the round cylinder
+$`\mathbb{R} \times S^n(\sqrt{2})` on the end. For $`V = \mathbb{R}^3` these are $`3 / 2` and $`1`.
 
 ## Main definitions
 
-* `TauCeti.IsStandardCapProfile.metric`: the standard cap metric on `V`, a smooth Riemannian
-  metric also at the tip.
+* {forward}`TauCeti.IsStandardCapProfile.metric`: the standard cap metric on $`V`, a smooth
+  Riemannian metric also at the tip.
 
 ## Main results
 
-* `TauCeti.IsStandardCapProfile.metric_inner`, `TauCeti.IsStandardCapProfile.metric_inner_zero`:
-  the standard cap metric in Cartesian coordinates, and its Euclidean value at the tip.
-* `TauCeti.IsStandardCapProfile.metric_inner_smul_self`,
-  `TauCeti.IsStandardCapProfile.sq_inner_le_sq_norm_mul_metric_inner`: the radial direction has
-  unit length, and the radial component of a tangent vector is at most its length.
-* `TauCeti.IsStandardCapProfile.pullback_metric_coneParametrization`: in polar coordinates the
-  standard cap metric is the punctured standard cap metric `dr² + f(r)² g_(Sⁿ)`.
-* `TauCeti.IsStandardCapProfile.scalarCurvature_metric_nonneg`: the standard cap has nonnegative
-  scalar curvature.
-* `TauCeti.IsStandardCapProfile.scalarCurvature_metric_pos`: the scalar curvature is positive
-  in ambient dimension at least three.
-* `TauCeti.IsStandardCapProfile.exists_scalarCurvature_metric_eq_round`,
-  `TauCeti.IsStandardCapProfile.exists_scalarCurvature_metric_eq_cylinder`: the scalar curvature
-  near the tip and on the cylindrical end.
+* {forward}`TauCeti.IsStandardCapProfile.metric_inner`,
+  {forward}`TauCeti.IsStandardCapProfile.metric_inner_zero`: the standard cap metric in Cartesian
+  coordinates, and its Euclidean value at the tip.
+* {forward}`TauCeti.IsStandardCapProfile.metric_inner_smul_self`,
+  {forward}`TauCeti.IsStandardCapProfile.sq_inner_le_sq_norm_mul_metric_inner`: the radial direction
+  has unit length, and the radial component of a tangent vector is at most its length.
+* {forward}`TauCeti.IsStandardCapProfile.pullback_metric_coneParametrization`: in polar coordinates
+  the standard cap metric is the punctured standard cap metric $`dr^2 + f(r)^2 g_{S^n}`.
+* {forward}`TauCeti.IsStandardCapProfile.scalarCurvature_metric_nonneg`: the standard cap has
+  nonnegative scalar curvature.
+* {forward}`TauCeti.IsStandardCapProfile.scalarCurvature_metric_pos`: the scalar curvature is
+  positive in ambient dimension at least three.
+* {forward}`TauCeti.IsStandardCapProfile.exists_scalarCurvature_metric_eq_round`,
+  {forward}`TauCeti.IsStandardCapProfile.exists_scalarCurvature_metric_eq_cylinder`: the scalar
+  curvature near the tip and on the cylindrical end.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Clay Mathematics
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Clay Mathematics
   Monographs 3 (2007), Definition 12.1.
-* G. Perelman, *Ricci flow with surgery on three-manifolds*, arXiv:math/0303109 (2003), §2.
+* G. Perelman, _Ricci flow with surgery on three-manifolds_, arXiv:math/0303109 (2003), §2.
 -/
 
 public noncomputable section
@@ -88,12 +93,12 @@ namespace IsStandardCapProfile
 
 variable {f : ℝ → ℝ} (V)
 
-/-- The inner product of `V` as a continuous bilinear form over `ℝ`. -/
+/-- The inner product of {lean}`V` as a continuous bilinear form over $`\mathbb{R}`. -/
 private abbrev realInner : V →L[ℝ] V →L[ℝ] ℝ := innerSL ℝ
 
-/-- The standard cap metric at `x` as a bilinear form on `V`:
-`a ⟪v, w⟫ + ((1 - a) / ‖x‖²) ⟪x, v⟫ ⟪x, w⟫` with `a = (f(‖x‖) / ‖x‖)²`, read as `1` at
-the tip. -/
+/-- The standard cap metric at {lean}`x` as a bilinear form on {lean}`V`:
+$`a \langle v, w\rangle + \frac{1 - a}{\|x\|^2} \langle x, v\rangle \langle x, w\rangle` with
+$`a = (f(\|x\|) / \|x\|)^2`, read as $`1` at the tip. -/
 private def capForm (f : ℝ → ℝ) (x : V) : V →L[ℝ] V →L[ℝ] ℝ :=
   dslope f 0 ‖x‖ ^ 2 • realInner V +
     ((1 - dslope f 0 ‖x‖ ^ 2) / ‖x‖ ^ 2) • (innerSL ℝ x).smulRight (innerSL ℝ x)
@@ -116,8 +121,8 @@ private theorem capForm_apply (x v w : V) :
 variable (hf : IsStandardCapProfile f)
 include hf
 
-/-- Near the tip, the coefficients of the cap form are analytic functions of `‖x‖²`, built from
-the difference quotients of `cosSqrt`. -/
+/-- Near the tip, the coefficients of the cap form are analytic functions of $`\|x\|^2`, built from
+the difference quotients of {name}`cosSqrt`. -/
 private theorem capForm_eventuallyEq_tip :
     capForm V f =ᶠ[𝓝 0] fun y ↦ (-2 * dslope cosSqrt 0 (‖y‖ ^ 2)) • realInner V +
       (2 * dslope (dslope cosSqrt 0) 0 (‖y‖ ^ 2)) • (innerSL ℝ y).smulRight (innerSL ℝ y) := by
@@ -180,7 +185,8 @@ private theorem contDiff_capForm : ContDiff ℝ ∞ (capForm V f) := by
       (((contDiffAt_const.sub (hq.pow 2)).div (hnorm.pow 2) (by positivity)).smul
         hrank.contDiffAt)
 
-/-- The cap form dominates `min (f(‖x‖) / ‖x‖)² 1` times the Euclidean form on the diagonal. -/
+/-- The cap form dominates $`\min (f(\|x\|) / \|x\|)^2 1` times the Euclidean form on the diagonal.
+-/
 private theorem min_mul_inner_self_le_capForm (x v : V) :
     min (dslope f 0 ‖x‖ ^ 2) 1 * ⟪v, v⟫_ℝ ≤ capForm V f x v v := by
   rw [capForm_apply, real_inner_self_eq_norm_sq]
@@ -205,7 +211,7 @@ private theorem min_mul_inner_self_le_capForm (x v : V) :
   rw [heq]
   nlinarith [mul_nonneg (sub_nonneg.2 hm₁) (sub_nonneg.2 ht₁), mul_nonneg (sub_nonneg.2 hm₂) ht₀]
 
-/-- The cap form is coercive at every point: it dominates `min (f(‖x‖) / ‖x‖)² 1` times the
+/-- The cap form is coercive at every point: it dominates $`\min (f(\|x\|) / \|x\|)^2 1` times the
 Euclidean form. -/
 private theorem isCoercive_capForm (x : V) : IsCoercive (capForm V f x) :=
   ⟨_, lt_min (pow_pos (hf.dslope_zero_pos (norm_nonneg x)) 2) one_pos, fun v ↦ by
@@ -218,21 +224,23 @@ private theorem capForm_symm (x v w : V) : capForm V f x v w = capForm V f x w v
   ring
 
 variable (V) in
-/-- **The standard cap metric** on a real inner product space `V`. At `x`, tangent vectors
-`v`, `w` are paired to
-`(f(‖x‖) / ‖x‖)² ⟪v, w⟫ + ((1 - (f(‖x‖) / ‖x‖)²) / ‖x‖²) ⟪x, v⟫ ⟪x, w⟫`,
-the Euclidean metric at the tip `x = 0`. The radial direction has unit length and the sphere of
-radius `r` about the tip is scaled by `f(r) / r`, so in polar coordinates this is
-`dr² + f(r)² g_(Sⁿ)` (`TauCeti.IsStandardCapProfile.metric_inner_mfderiv_coneParametrization`).
-Near the tip, where `f(r) = 2 sin (r / 2)`, its coefficients `(f(‖x‖) / ‖x‖)²` and
-`(1 - (f(‖x‖) / ‖x‖)²) / ‖x‖²` are analytic functions of `‖x‖²`, so it is smooth across the
-tip. -/
+/-- *The standard cap metric* on a real inner product space {lean}`V`. At $`x`, tangent vectors
+$`v`, $`w` are paired to
+$`(f(\|x\|) / \|x\|)^2 \langle v, w\rangle + \frac{1 - (f(\|x\|) / \|x\|)^2}{\|x\|^2} \langle x, v\rangle \langle x, w\rangle`,
+the Euclidean metric at the tip $`x = 0`. The radial direction has unit length and the sphere of
+radius $`r` about the tip is scaled by $`f(r) / r`, so in polar coordinates this is
+$`dr^2 + f(r)^2 g_{S^n}`
+({forward}`TauCeti.IsStandardCapProfile.metric_inner_mfderiv_coneParametrization`). Near the tip,
+where $`f(r) = 2 \sin(r / 2)`, its coefficients $`(f(\|x\|) / \|x\|)^2` and
+$`(1 - (f(\|x\|) / \|x\|)^2) / \|x\|^2` are analytic functions of $`\|x\|^2`, so it is smooth across
+the tip. -/
 def metric : ContMDiffRiemannianMetric 𝓘(ℝ, V) ∞ V (fun x : V ↦ TangentSpace 𝓘(ℝ, V) x) :=
   coerciveRiemannianMetric (capForm V f) hf.contDiff_capForm capForm_symm hf.isCoercive_capForm
 
-/-- The standard cap metric pairs `v` and `w` at `x` to
-`a ⟪v, w⟫ + ((1 - a) / ‖x‖²) ⟪x, v⟫ ⟪x, w⟫`, where `a = (dslope f 0 ‖x‖)²` is `(f(‖x‖) / ‖x‖)²`
-away from the tip and `1` at the tip. -/
+/-- The standard cap metric pairs {lean}`v` and {lean}`w` at {lean}`x` to
+$`a \langle v, w\rangle + \frac{1 - a}{\|x\|^2} \langle x, v\rangle \langle x, w\rangle`, where
+$`a = \operatorname{dslope}(f, 0, \|x\|)^2` is $`(f(\|x\|) / \|x\|)^2` away from the tip and $`1` at
+the tip. -/
 @[simp]
 theorem metric_inner (x : V) (v w : TangentSpace 𝓘(ℝ, V) x) :
     (hf.metric V).inner x v w = dslope f 0 ‖x‖ ^ 2 *
@@ -242,7 +250,8 @@ theorem metric_inner (x : V) (v w : TangentSpace 𝓘(ℝ, V) x) :
   (coerciveRiemannianMetric_inner _ _ _ _ x v w).trans (capForm_apply _ _ _)
 
 /-- Away from the tip, the standard cap metric is
-`(f(‖x‖) / ‖x‖)² ⟪v, w⟫ + ((1 - (f(‖x‖) / ‖x‖)²) / ‖x‖²) ⟪x, v⟫ ⟪x, w⟫`. -/
+$`(f(\|x\|) / \|x\|)^2 \langle v, w\rangle + \frac{1 - (f(\|x\|) / \|x\|)^2}{\|x\|^2} \langle x, v\rangle \langle x, w\rangle`.
+-/
 theorem metric_inner_of_ne_zero {x : V} (hx : x ≠ 0) (v w : TangentSpace 𝓘(ℝ, V) x) :
     (hf.metric V).inner x v w = (f ‖x‖ / ‖x‖) ^ 2 *
         ⟪NormedSpace.fromTangentSpace x v, NormedSpace.fromTangentSpace x w⟫_ℝ +
@@ -257,8 +266,8 @@ theorem metric_inner_zero (v w : TangentSpace 𝓘(ℝ, V) (0 : V)) :
   rw [metric_inner, norm_zero, dslope_same, hf.deriv_zero]
   simp
 
-/-- **The radial component of a tangent vector is at most its cap length**: at `x`, the standard
-cap metric satisfies `⟪x, v⟫² ≤ ‖x‖² g_x(v, v)`. -/
+/-- *The radial component of a tangent vector is at most its cap length*: at {lean}`x`, the standard
+cap metric satisfies $`\langle x, v\rangle^2 \le \|x\|^2 g_x(v, v)`. -/
 theorem sq_inner_le_sq_norm_mul_metric_inner (x : V) (v : TangentSpace 𝓘(ℝ, V) x) :
     ⟪x, NormedSpace.fromTangentSpace x v⟫_ℝ ^ 2 ≤ ‖x‖ ^ 2 * (hf.metric V).inner x v v := by
   rw [metric_inner]
@@ -278,8 +287,8 @@ theorem sq_inner_le_sq_norm_mul_metric_inner (x : V) (v : TangentSpace 𝓘(ℝ,
   rw [heq]
   nlinarith [mul_nonneg (sq_nonneg (dslope f 0 ‖x‖)) (sub_nonneg.2 hcs)]
 
-/-- **The radial direction has unit length**: at every point `t • x` of the line through `x`, the
-vector `x` has cap length `‖x‖`. -/
+/-- *The radial direction has unit length*: at every point $`t \cdot x` of the line through
+{lean}`x`, the vector {lean}`x` has cap length $`\|x\|`. -/
 theorem metric_inner_smul_self (t : ℝ) (x : V) :
     (hf.metric V).inner (t • x) ((NormedSpace.fromTangentSpace (t • x)).symm x)
       ((NormedSpace.fromTangentSpace (t • x)).symm x) = ‖x‖ ^ 2 := by
@@ -303,9 +312,9 @@ open TauCeti.Manifold
 
 variable {n : ℕ} [Fact (Module.finrank ℝ V = n + 1)]
 
-/-- **The standard cap metric in polar coordinates** is `dr² + f(r)² g_(Sⁿ)`: polar coordinates
-`(r, u) ↦ r u` on `(0, ∞) × Sⁿ` pull the standard cap metric back to the punctured standard cap
-metric `TauCeti.IsStandardCapProfile.puncturedMetric`. -/
+/-- *The standard cap metric in polar coordinates* is $`dr^2 + f(r)^2 g_{S^n}`: polar coordinates
+$`(r, u) \mapsto r u` on $`(0, \infty) \times S^n` pull the standard cap metric back to the
+punctured standard cap metric {name}`TauCeti.IsStandardCapProfile.puncturedMetric`. -/
 theorem metric_inner_mfderiv_coneParametrization (p : radiusDomain × sphere (0 : V) 1)
     (v w : TangentSpace (𝓘(ℝ).prod (𝓡 n)) p) :
     (hf.metric V).inner (parametrization ((↑) : sphere (0 : V) 1 → V) p)
@@ -349,8 +358,8 @@ theorem metric_inner_mfderiv_coneParametrization (p : radiusDomain × sphere (0 
   field_simp
   ring
 
-/-- **The punctured standard cap is the standard cap in polar coordinates**: pulling the standard
-cap metric back along `(r, u) ↦ r u` gives the punctured standard cap metric. -/
+/-- *The punctured standard cap is the standard cap in polar coordinates*: pulling the standard
+cap metric back along $`(r, u) \mapsto r u` gives the punctured standard cap metric. -/
 theorem pullback_metric_coneParametrization :
     (hf.metric V).pullback (parametrization ((↑) : sphere (0 : V) 1 → V))
         (contMDiff_parametrization contMDiff_coe_sphere)
@@ -370,8 +379,8 @@ open Module
 
 variable [FiniteDimensional ℝ V]
 
-/-- The scalar curvature of the standard cap at `r u`, for `r > 0` and `u` in the unit sphere,
-is the scalar curvature of the punctured standard cap at `(r, u)`. -/
+/-- The scalar curvature of the standard cap at $`r u`, for $`r > 0` and $`u` in the unit sphere,
+is the scalar curvature of the punctured standard cap at $`(r, u)`. -/
 theorem scalarCurvature_metric_coneParametrization {n : ℕ} [Fact (finrank ℝ V = n + 1)]
     (p : radiusDomain × sphere (0 : V) 1) :
     (hf.metric V).scalarCurvature (parametrization ((↑) : sphere (0 : V) 1 → V) p) =
@@ -381,8 +390,8 @@ theorem scalarCurvature_metric_coneParametrization {n : ℕ} [Fact (finrank ℝ 
       (contMDiff_parametrization contMDiff_coe_sphere)
       Manifold.Cone.isInvertible_mfderiv_parametrization_coe_sphere]
 
-/-- Away from the tip, the scalar curvature of the standard cap at `x` is the scalar curvature of
-the punctured standard cap at a point of `(0, ∞) × Sⁿ` of radius `‖x‖`. -/
+/-- Away from the tip, the scalar curvature of the standard cap at {lean}`x` is the scalar curvature
+of the punctured standard cap at a point of $`(0, \infty) \times S^n` of radius $`\|x\|`. -/
 theorem exists_scalarCurvature_metric_eq_puncturedMetric {n : ℕ} [Fact (finrank ℝ V = n + 1)]
     {x : V} (hx : x ≠ 0) :
     ∃ p : radiusDomain × sphere (0 : V) 1, (p.1 : ℝ) = ‖x‖ ∧
@@ -390,7 +399,7 @@ theorem exists_scalarCurvature_metric_eq_puncturedMetric {n : ℕ} [Fact (finran
   obtain ⟨p, rfl, hp⟩ := Manifold.Cone.exists_parametrization_coe_sphere_eq hx
   exact ⟨p, hp, hf.scalarCurvature_metric_coneParametrization p⟩
 
-/-- **The standard cap has nonnegative scalar curvature**, also at its tip. -/
+/-- *The standard cap has nonnegative scalar curvature*, also at its tip. -/
 theorem scalarCurvature_metric_nonneg (x : V) : 0 ≤ (hf.metric V).scalarCurvature x := by
   rcases subsingleton_or_nontrivial V with hV | hV
   · exact ((hf.metric V).scalarCurvature_eq_zero_of_subsingleton x).ge
@@ -399,9 +408,9 @@ theorem scalarCurvature_metric_nonneg (x : V) : 0 ≤ (hf.metric V).scalarCurvat
   obtain ⟨p, -, hp⟩ := hf.exists_scalarCurvature_metric_eq_puncturedMetric (n := n) hy
   exact hp ▸ hf.scalarCurvature_puncturedMetric_nonneg p
 
-/-- **The cylindrical end of the standard cap**: far from the tip the scalar curvature of the
-standard cap on a space of dimension `d` is `(d - 1)(d - 2) / 2`, the scalar curvature of the round
-cylinder `ℝ × S^(d - 1)(√2)`. For `V = ℝ³` it is one. -/
+/-- *The cylindrical end of the standard cap*: far from the tip the scalar curvature of the standard
+cap on a space of dimension $`d` is $`(d - 1)(d - 2) / 2`, the scalar curvature of the round
+cylinder $`\mathbb{R} \times S^{d - 1}(\sqrt{2})`. For $`V = \mathbb{R}^3` it is one. -/
 theorem exists_scalarCurvature_metric_eq_cylinder :
     ∃ R > 0, ∀ x : V, R ≤ ‖x‖ →
       (hf.metric V).scalarCurvature x = (finrank ℝ V - 1) * (finrank ℝ V - 2) / 2 := by
@@ -416,9 +425,9 @@ theorem exists_scalarCurvature_metric_eq_cylinder :
   push_cast
   ring
 
-/-- **The round tip of the standard cap**: near the tip, including at the tip itself, the scalar
-curvature of the standard cap on a space of dimension `d` is `d (d - 1) / 4`, the scalar curvature
-of the round sphere of radius `2`. -/
+/-- *The round tip of the standard cap*: near the tip, including at the tip itself, the scalar
+curvature of the standard cap on a space of dimension $`d` is $`d(d - 1) / 4`, the scalar curvature
+of the round sphere of radius $`2`. -/
 theorem exists_scalarCurvature_metric_eq_round :
     ∃ r₀ > 0, ∀ x : V, ‖x‖ < r₀ →
       (hf.metric V).scalarCurvature x = finrank ℝ V * (finrank ℝ V - 1) / 4 := by

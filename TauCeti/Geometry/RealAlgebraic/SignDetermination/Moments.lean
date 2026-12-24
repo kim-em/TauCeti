@@ -10,33 +10,44 @@ public import TauCeti.Data.SignType.Lagrange
 public import Mathlib.LinearAlgebra.Matrix.Kronecker
 import Mathlib.LinearAlgebra.Matrix.SemiringInverse
 import Mathlib.Algebra.BigOperators.Ring.Finset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-! # Finite sign determination
 
-`SignType.lagrangeCoeff` gives the coefficients of the Lagrange indicator
-polynomials on `{-1,0,1}`. The one-coordinate matrix `signMatrix` has rows indexed by
-the exponents `0, 1, 2`, columns indexed by the signs, and entries `σ ^ e`; its
-two-sided inverse `signInverse` has the Lagrange coefficients as entries.
+{name}`SignType.lagrangeCoeff` gives the coefficients of the Lagrange indicator polynomials on
+$`\{-1,0,1\}`. The one-coordinate matrix
+{forward (full := TauCeti.SignDetermination.signMatrix)}`signMatrix` has rows indexed by the
+exponents $`0, 1, 2`, columns indexed by the signs, and entries $`\sigma^e`; its two-sided inverse
+{forward (full := TauCeti.SignDetermination.signInverse)}`signInverse` has the Lagrange coefficients
+as entries.
 
-The full ternary moment matrix `fullMatrix` has one row per exponent word and one
-column per sign word. It is the Kronecker power of `signMatrix`: `fullMatrix_sum`
-splits it along a disjoint union of coordinate sets, `fullMatrix_fin_succ` along the
-first coordinate (and `fullMatrix_submatrix_cons` restricts this to extensions of chosen rows
-and columns), and it is `signMatrix` for one coordinate; with no coordinates it
-is the one-by-one matrix with entry `1`. Its tensor inverse `fullInverse` is the same
-Kronecker power of `signInverse`, and is both a left and a right inverse;
-`fullInverse_mulVec` recovers occurrence counts from all sign moments, including when
-the coordinate set is empty.
+The full ternary moment matrix {forward (full := TauCeti.SignDetermination.fullMatrix)}`fullMatrix`
+has one row per exponent word and one column per sign word. It is the Kronecker power of
+{forward (full := TauCeti.SignDetermination.signMatrix)}`signMatrix`:
+{forward (full := TauCeti.SignDetermination.fullMatrix_sum)}`fullMatrix_sum` splits it along a
+disjoint union of coordinate sets,
+{forward (full := TauCeti.SignDetermination.fullMatrix_fin_succ)}`fullMatrix_fin_succ` along the
+first coordinate (and
+{forward (full := TauCeti.SignDetermination.fullMatrix_submatrix_cons)}`fullMatrix_submatrix_cons`
+restricts this to extensions of chosen rows and columns), and it is
+{forward (full := TauCeti.SignDetermination.signMatrix)}`signMatrix` for one coordinate; with no
+coordinates it is the one-by-one matrix with entry $`1`. Its tensor inverse
+{forward (full := TauCeti.SignDetermination.fullInverse)}`fullInverse` is the same Kronecker power
+of {forward (full := TauCeti.SignDetermination.signInverse)}`signInverse`, and is both a left and a
+right inverse; {forward (full := TauCeti.SignDetermination.fullInverse_mulVec)}`fullInverse_mulVec`
+recovers occurrence counts from all sign moments, including when the coordinate set is empty.
 
-Here `X` indexes observations and `J` indexes the sign queries.
+Here $`X` indexes observations and $`J` indexes the sign queries.
 
 ## References
 
 For the full ternary moment matrix and finite sign determination, see
 S. Basu, R. Pollack, M.-F. Roy,
-[*Algorithms in Real Algebraic Geometry*, 2nd ed.](https://doi.org/10.1007/3-540-33099-2),
+[_Algorithms in Real Algebraic Geometry_, 2nd ed.](https://doi.org/10.1007/3-540-33099-2),
 Chapter 10, and C. Cohen, A. Mahboubi,
-[Formal proofs in real algebraic geometry: from ordered fields to quantifier elimination]
+\[Formal proofs in real algebraic geometry: from ordered fields to quantifier elimination\]
 (https://doi.org/10.2168/LMCS-8(1:2)2012), LMCS 8(1), 2012.
 -/
 
@@ -52,15 +63,15 @@ open SignType
 
 /-! ### The one-coordinate matrix -/
 
-/-- The one-coordinate sign matrix, with rows indexed by the exponents `0, 1, 2`,
-columns indexed by the signs, and entry `σ ^ e` in row `e` and column `σ`
-(with `0 ^ 0 = 1`). Up to indexing it is the transposed Vandermonde matrix of the three
-signs; its columns are indexed by `SignType`, matching the sign words of `fullMatrix`. -/
+/-- The one-coordinate sign matrix, with rows indexed by the exponents $`0, 1, 2`, columns indexed
+by the signs, and entry $`\sigma^e` in row $`e` and column $`\sigma` (with $`0^0 = 1`). Up to
+indexing it is the transposed Vandermonde matrix of the three signs; its columns are indexed by
+{name}`SignType`, matching the sign words of {forward}`fullMatrix`. -/
 def signMatrix : Matrix (Fin 3) SignType ℚ :=
   Matrix.of fun e σ => (σ : ℚ) ^ e.val
 
-/-- The inverse of the one-coordinate sign matrix: its row `σ` lists the coefficients of
-the Lagrange indicator polynomial of the sign `σ` on `{-1,0,1}`. -/
+/-- The inverse of the one-coordinate sign matrix: its row $`\sigma` lists the coefficients of
+the Lagrange indicator polynomial of the sign $`\sigma` on $`\{-1,0,1\}`. -/
 def signInverse : Matrix SignType (Fin 3) ℚ :=
   Matrix.of fun σ e => lagrangeCoeff σ e
 
@@ -72,14 +83,14 @@ theorem signMatrix_apply (e : Fin 3) (σ : SignType) : signMatrix e σ = (σ : �
 theorem signInverse_apply (σ : SignType) (e : Fin 3) : signInverse σ e = lagrangeCoeff σ e :=
   (rfl)
 
-/-- `signInverse` is a left inverse of the one-coordinate sign matrix. -/
+/-- {name}`signInverse` is a left inverse of the one-coordinate sign matrix. -/
 @[simp, grind =]
 theorem signInverse_mul_signMatrix : signInverse * signMatrix = 1 := by
   ext σ τ
   simp [Matrix.mul_apply, Matrix.one_apply]
 
-/-- `signInverse` is also a right inverse of the one-coordinate sign matrix, so
-`signMatrix` is invertible over `ℚ`. -/
+/-- {name}`signInverse` is also a right inverse of the one-coordinate sign matrix, so
+{name}`signMatrix` is invertible over $`\mathbb{Q}`. -/
 @[simp, grind =]
 theorem signMatrix_mul_signInverse : signMatrix * signInverse = 1 :=
   (Matrix.mul_eq_one_comm_of_card_eq SignType (Fin 3) ℚ (by decide)).mp
@@ -112,8 +123,8 @@ theorem fullMatrix_apply (e : J → Fin 3) (σ : J → SignType) :
     fullMatrix J e σ = ∏ j, (σ j : ℚ) ^ (e j).val := (rfl)
 
 omit [DecidableEq J] in
-/-- The moment matrix of exponent rows and sign columns, with entries `∏ j, σ_j ^ e_j`, is the
-restriction of the full ternary moment matrix to those rows and columns. -/
+/-- The moment matrix of exponent rows and sign columns, with entries $`\prod_j \sigma_j^{e_j}`, is
+the restriction of the full ternary moment matrix to those rows and columns. -/
 theorem of_prod_pow_eq_fullMatrix_submatrix {I C : Type*} (rows : I → J → Fin 3)
     (columns : C → J → SignType) :
     (Matrix.of fun i c => ∏ j, (columns c j : ℚ) ^ (rows i j).val) =
@@ -124,7 +135,7 @@ omit [DecidableEq J] in
 theorem fullInverse_apply (σ : J → SignType) (e : J → Fin 3) :
     fullInverse J σ e = ∏ j, lagrangeCoeff (σ j) (e j) := (rfl)
 
-/-- `fullInverse` is a left inverse of `fullMatrix` for every finite number of
+/-- {name}`fullInverse` is a left inverse of {name}`fullMatrix` for every finite number of
 sign queries, including zero. -/
 @[simp, grind =]
 theorem fullInverse_mul_fullMatrix : fullInverse J * fullMatrix J = 1 := by
@@ -188,9 +199,9 @@ theorem fullInverse_of_unique [Unique J] :
   ext σ e
   simp
 
-/-- **Kronecker-product identity.** Along a disjoint union of coordinate sets, the full
+/-- *Kronecker-product identity.* Along a disjoint union of coordinate sets, the full
 ternary moment matrix is the Kronecker product of the full matrices of the two parts,
-reading exponent and sign words on `J ⊕ K` as pairs of words on `J` and on `K`. -/
+reading exponent and sign words on $`J \oplus K` as pairs of words on {lean}`J` and on {lean}`K`. -/
 theorem fullMatrix_sum :
     fullMatrix (J ⊕ K) = (fullMatrix J ⊗ₖ fullMatrix K).submatrix
       (Equiv.sumArrowEquivProdArrow J K (Fin 3)) (Equiv.sumArrowEquivProdArrow J K SignType) := by
@@ -213,9 +224,9 @@ theorem fullMatrix_fin_succ (n : ℕ) :
   ext e σ
   simp [Fin.prod_univ_succ, Fin.tail]
 
-/-- **Kronecker form of a candidate matrix.** Restricting `fullMatrix` to the three
+/-- *Kronecker form of a candidate matrix.* Restricting {name}`fullMatrix` to the three
 extensions of some rows and of some columns, with the new coordinate first, gives the
-Kronecker product of `signMatrix` with the old restriction. -/
+Kronecker product of {name}`signMatrix` with the old restriction. -/
 theorem fullMatrix_submatrix_cons {n : ℕ} {E C : Type*} (rows : E → Fin n → Fin 3)
     (cols : C → Fin n → SignType) :
     (fullMatrix (Fin (n + 1))).submatrix

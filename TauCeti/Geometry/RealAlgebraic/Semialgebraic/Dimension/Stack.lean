@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.RealAlgebraic.Semialgebraic.Dimension.Basic
 public import TauCeti.Geometry.RealAlgebraic.Stack.Fiber
 
+set_option doc.verso true
+
 /-!
 # Dimensions and fibers of cylindrical cells
 
@@ -20,7 +22,7 @@ cylindrical algebraic decomposition.
 
 ## References
 
-* J. Bochnak, M. Coste, M.-F. Roy, *Real Algebraic Geometry*, Section 2.8.
+* J. Bochnak, M. Coste, M.-F. Roy, _Real Algebraic Geometry_, Section 2.8.
 -/
 
 public section

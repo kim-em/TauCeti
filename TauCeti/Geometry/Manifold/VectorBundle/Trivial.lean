@@ -28,7 +28,8 @@ section is differentiable at a point exactly when its fibre map is
 upgrades to a $`C^n` diffeomorphism {forward}`Bundle.Trivial.diffeomorphProd` between
 {forward_lean (ns := Bundle.Trivial)}`TotalSpace F (Bundle.Trivial B F)` and $`B \times F`. When the
 fibre $`W` is instead a finite-dimensional Hausdorff topological module over a complete nontrivially
-normed field $`\mathbb{k}` without a fixed norm, {forward}`TauCeti.TrivialModel` applied to $`\mathbb{k}` and $`W` supplies
+normed field $`\mathbb{k}` without a fixed norm,
+{forward}`TauCeti.TrivialModel` applied to $`\mathbb{k}` and $`W` supplies
 $`\operatorname{Fin}(\operatorname{finrank}_{\mathbb{k}}(W)) \to \mathbb{k}` as a nominal coordinate
 model fibre equipping {forward_lean}`Bundle.Trivial B W` with a $`C^n` vector bundle structure
 without {name}`AddCommGroup` diamonds on $`W`.

@@ -11,6 +11,9 @@ public import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.MFDeriv.Curve
 import TauCeti.Geometry.Manifold.MFDeriv.Prod
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regularity of tangent-bundle-valued maps and directional derivatives
@@ -20,89 +23,93 @@ manifold differential of a function to tangent vectors whose base point varies.
 
 ## Main results
 
-* `contMDiff_tangentBundleModelSpaceHomeomorph_symm_prodMk_const`: a constant model vector gives a
-  smooth section of the tangent bundle of a model space.
-* `contMDiff_tangentBundle_mk_zero`: smoothness of the zero tangent vector over a varying point.
-* `contMDiff_tangentBundle_mk_constBase`: smoothness of a varying model vector over a fixed point.
-* `contMDiff_tangentBundle_mk_modelSpace`: smoothness of a varying model vector over a varying
-  point of the model space.
-* `ContMDiff.contDiff_tangentBundle_mk_constBase`: a `C^n` function on the tangent bundle is `C^n`
-  along each tangent fibre.
-* `TauCeti.mdifferentiableAt_mvfderiv_apply`: a directional derivative of a `C²` function
+* {forward}`contMDiff_tangentBundleModelSpaceHomeomorph_symm_prodMk_const`: a constant model vector
+  gives a smooth section of the tangent bundle of a model space.
+* {forward}`contMDiff_tangentBundle_mk_zero`: smoothness of the zero tangent vector over a varying
+  point.
+* {forward}`contMDiff_tangentBundle_mk_constBase`: smoothness of a varying model vector over a fixed
+  point.
+* {forward}`contMDiff_tangentBundle_mk_modelSpace`: smoothness of a varying model vector over a
+  varying point of the model space.
+* {forward}`ContMDiff.contDiff_tangentBundle_mk_constBase`: a $`C^n` function on the tangent bundle
+  is $`C^n` along each tangent fibre.
+* {forward}`TauCeti.mdifferentiableAt_mvfderiv_apply`: a directional derivative of a $`C^2` function
   along a differentiable vector field is differentiable at the point.
-* `ContMDiffAt.contMDiffAt_mvfderiv_apply`: applying the differential of a function that is
-  `C^n` at a point is `C^m` at every tangent vector over that point, when `m + 1 ≤ n`.
-* `TauCeti.eventually_contMDiffAt_and_mvfderiv_apply_ne_zero`: a directional derivative of a
-  `C¹` function stays nonzero along a continuous family of tangent vectors.
-* `ContMDiff.contMDiff_mvfderiv_apply`: applying the differential of a `C^n` function on the
-  tangent bundle is `C^m` when `m + 1 ≤ n`.
-* `ContMDiffOn.contMDiffOn_mvfderiv_apply`: the derivative of a `C^n` function along a `C^m`
-  vector field is `C^m` on an open set, when `m + 1 ≤ n`.
-* `ContMDiffOn.contMDiffOn_mvfderiv_snd_apply`: the partial derivative in the second variable of
-  a `C^n` function on a product, along a `C^m` family of tangent vectors, is jointly `C^m` on an
-  open set, when `m + 1 ≤ n`.
-* `ContMDiffOn.contMDiffOn_totalSpaceMk_mfderiv_snd_apply`: the lifted partial differential
-  `q ↦ (f q, d(f (q.1, ·))_{q.2} (A q))` of a `C^n` map from a product into a manifold, along a
-  `C^m` family of tangent vectors, is `C^m` into the tangent bundle on an open set, when
-  `m + 1 ≤ n`.
-* `ContMDiffOn.contMDiffOn_totalSpaceMk_mfderiv_apply`: the lifted directional derivative
-  `z ↦ (f z, df_z ξ)` of a `C^n` map from an open subset of a normed space into a manifold is
-  `C^m` into the tangent bundle, when `m + 1 ≤ n`.
-* `VectorField.mpullbackWithin_extChartAt_symm_apply`: inverse-chart pullbacks are the
+* {forward}`ContMDiffAt.contMDiffAt_mvfderiv_apply`: applying the differential of a function that is
+  $`C^n` at a point is $`C^m` at every tangent vector over that point, when $`m + 1 \le n`.
+* {forward}`TauCeti.eventually_contMDiffAt_and_mvfderiv_apply_ne_zero`: a directional derivative of
+  a $`C^1` function stays nonzero along a continuous family of tangent vectors.
+* {forward}`ContMDiff.contMDiff_mvfderiv_apply`: applying the differential of a $`C^n` function on
+  the tangent bundle is $`C^m` when $`m + 1 \le n`.
+* {forward}`ContMDiffOn.contMDiffOn_mvfderiv_apply`: the derivative of a $`C^n` function along a
+  $`C^m` vector field is $`C^m` on an open set, when $`m + 1 \le n`.
+* {forward}`ContMDiffOn.contMDiffOn_mvfderiv_snd_apply`: the partial derivative in the second
+  variable of a $`C^n` function on a product, along a $`C^m` family of tangent vectors, is jointly
+  $`C^m` on an open set, when $`m + 1 \le n`.
+* {forward}`ContMDiffOn.contMDiffOn_totalSpaceMk_mfderiv_snd_apply`: the lifted partial differential
+  $`q \mapsto (f(q), d(f(q_1, \cdot))_{q_2}(A(q)))` of a $`C^n` map from a product into a manifold,
+  along a $`C^m` family of tangent vectors, is $`C^m` into the tangent bundle on an open set, when
+  $`m + 1 \le n`.
+* {forward}`ContMDiffOn.contMDiffOn_totalSpaceMk_mfderiv_apply`: the lifted directional derivative
+  $`z \mapsto (f z, df_z \xi)` of a $`C^n` map from an open subset of a normed space into a manifold
+  is $`C^m` into the tangent bundle, when $`m + 1 \le n`.
+* {forward}`VectorField.mpullbackWithin_extChartAt_symm_apply`: inverse-chart pullbacks are the
   tangent-bundle coordinate expressions of vector fields.
-* `VectorField.continuousLinearMapAt_trivializationAt_eq_mpullbackWithin_extChartAt_symm`: the
-  same statement with the trivialization read as a continuous linear map on the fibre.
-* `VectorField.eventuallyEq_mpullback_mpullbackWithin_extChartAt_of_mem`: near any point of the
-  chart domain, a vector field is the chart pullback of its inverse-chart pullback.
-* `VectorField.mpullbackWithin_extChartAt_symm_self`: at the chart centre, the inverse-chart
-  pullback is the value of the field.
-* `VectorField.mpullbackWithin_extChartAt_symm_trivializationAt_symm_eventuallyEq`: a vector
-  field with constant coordinates in the tangent-bundle trivialization at `x` pulls back to a
-  constant field near the chart centre.
-* `VectorField.mpullback_extChartAt_symm_apply_eq_mfderiv`: where the model range is a
+* {forward}`VectorField.continuousLinearMapAt_trivializationAt_eq_mpullbackWithin_extChartAt_symm`:
+  the same statement with the trivialization read as a continuous linear map on the fibre.
+* {forward}`VectorField.eventuallyEq_mpullback_mpullbackWithin_extChartAt_of_mem`: near any point of
+  the chart domain, a vector field is the chart pullback of its inverse-chart pullback.
+* {forward}`VectorField.mpullbackWithin_extChartAt_symm_self`: at the chart centre, the
+  inverse-chart pullback is the value of the field.
+* {forward}`VectorField.mpullbackWithin_extChartAt_symm_trivializationAt_symm_eventuallyEq`: a
+  vector field with constant coordinates in the tangent-bundle trivialization at $`x` pulls back to
+  a constant field near the chart centre.
+* {forward}`VectorField.mpullback_extChartAt_symm_apply_eq_mfderiv`: where the model range is a
   neighbourhood, the inverse-chart pullback is the image of the field under the differential of
   the chart.
-* `ContMDiffOn.contDiffOn_mpullback_extChartAt_symm`: the inverse-chart pullback of a `C^m` vector
-  field is `C^m` on the interior of the chart target, when `m + 1 ≤ n`.
-* `ContMDiffAt.contDiffAt_uncurry_mpullbackWithin_extChartAt_symm`: on a boundaryless model, the
-  inverse-chart pullbacks of a jointly `C^m` time-dependent vector field are jointly `C^m`, when
-  `m + 1 ≤ n`.
-* `VectorField.trivializationAt_snd_eventuallyEq_mpullbackWithin_extChartAt_symm`: near the
+* {forward}`ContMDiffOn.contDiffOn_mpullback_extChartAt_symm`: the inverse-chart pullback of a
+  $`C^m` vector field is $`C^m` on the interior of the chart target, when $`m + 1 \le n`.
+* {forward}`ContMDiffAt.contDiffAt_uncurry_mpullbackWithin_extChartAt_symm`: on a boundaryless
+  model, the inverse-chart pullbacks of a jointly $`C^m` time-dependent vector field are jointly
+  $`C^m`, when $`m + 1 \le n`.
+* {forward}`VectorField.trivializationAt_snd_eventuallyEq_mpullbackWithin_extChartAt_symm`: near the
   chart centre, these pullbacks are the coordinates in the tangent-bundle trivialization.
-* `TauCeti.snd_writtenInExtChartAt_eventuallyEq_mpullback_extChartAt_symm`: on a boundaryless
-  model, the fibre coordinate of a vector field read in the tangent-bundle chart is its
+* {forward}`TauCeti.snd_writtenInExtChartAt_eventuallyEq_mpullback_extChartAt_symm`: on a
+  boundaryless model, the fibre coordinate of a vector field read in the tangent-bundle chart is its
   inverse-chart pullback.
-* `MDifferentiableWithinAt.differentiableWithinAt_mpullbackWithin_extChartAt_symm`:
+* {forward}`MDifferentiableWithinAt.differentiableWithinAt_mpullbackWithin_extChartAt_symm`:
   differentiability of these coordinate expressions without a completeness assumption.
-* `MDifferentiableAt.differentiableWithinAt_mpullbackWithin_extChartAt_symm`: the same within
-  `range I` for a vector field differentiable at the point.
-* `MDifferentiableAt.differentiableWithinAt_mpullbackWithin_extChartAt_symm_of_mem`: the same at
-  the chart image of any point of the chart domain, on a `C²` manifold.
-* `MDifferentiableAt.differentiableAt_mpullbackWithin_extChartAt_symm`: on a boundaryless model,
-  these coordinate expressions are differentiable at the chart image of the point.
-* `TauCeti.mdifferentiableAt_section_iff_differentiableAt_mpullbackWithin_extChartAt_symm`: on a
-  boundaryless model, this differentiability characterizes differentiability of the section.
-* `ContMDiffWithinAt.contDiffWithinAt_mpullbackWithin_extChartAt_symm`: `C^n` regularity of
-  these coordinate expressions, over any model with corners.
-* `ContMDiffAt.contDiffAt_uncurry_mpullback_extChartAt_symm`: on a boundaryless model, the
-  inverse-chart pullbacks of a jointly `C^n` family of vector fields are jointly `C^n` at the
+* {forward}`MDifferentiableAt.differentiableWithinAt_mpullbackWithin_extChartAt_symm`: the same
+  within $`\operatorname{range}(I)` for a vector field differentiable at the point.
+* {forward}`MDifferentiableAt.differentiableWithinAt_mpullbackWithin_extChartAt_symm_of_mem`: the
+  same at the chart image of any point of the chart domain, on a $`C^2` manifold.
+* {forward}`MDifferentiableAt.differentiableAt_mpullbackWithin_extChartAt_symm`: on a boundaryless
+  model, these coordinate expressions are differentiable at the chart image of the point.
+* {forward}`TauCeti.mdifferentiableAt_section_iff_differentiableAt_mpullbackWithin_extChartAt_symm`:
+  on a boundaryless model, this differentiability characterizes differentiability of the section.
+* {forward}`ContMDiffWithinAt.contDiffWithinAt_mpullbackWithin_extChartAt_symm`: $`C^n` regularity
+  of these coordinate expressions, over any model with corners.
+* {forward}`ContMDiffAt.contDiffAt_uncurry_mpullback_extChartAt_symm`: on a boundaryless model, the
+  inverse-chart pullbacks of a jointly $`C^n` family of vector fields are jointly $`C^n` at the
   chart centre.
-* `HasMFDerivAt.hasDerivAt_extChartAt_comp_mpullbackWithin`: a curve moving with the velocity of a
-  vector field, read in an extended chart containing its value, moves with the coordinate velocity
+* {forward}`HasMFDerivAt.hasDerivAt_extChartAt_comp_mpullbackWithin`: a curve moving with the
+  velocity of a vector field, read in an extended chart containing its value, moves with the
+  coordinate velocity of the field.
+* {forward}`TauCeti.eventually_hasDerivAt_extChartAt_family`: read in the chart at $`y`, the points
+  near $`y` of a family of maps which is the identity at time $`t` move with the coordinate velocity
   of the field.
-* `TauCeti.eventually_hasDerivAt_extChartAt_family`: read in the chart at `y`, the points near `y`
-  of a family of maps which is the identity at time `t` move with the coordinate velocity of the
-  field.
-* `TauCeti.fderivWithin_chart_apply_mpullbackWithin`: the chain rule identifies coordinate
+* {forward}`TauCeti.fderivWithin_chart_apply_mpullbackWithin`: the chain rule identifies coordinate
   directional derivatives with manifold directional derivatives.
-* `TauCeti.eventuallyEq_fderivWithin_chart_apply_mpullbackWithin`: this identification holds near
-  the chart centre within the model range.
-* `TauCeti.fderivWithin_fderivWithin_chart_apply_mpullbackWithin`: the chart derivative of a
-  coordinate directional derivative, applied to a pulled-back field, is the manifold
-  directional derivative of the directional derivative.
-* `TauCeti.mdifferentiableWithinAt_vectorSpace_iff_differentiableWithinAt` and its `At` and `On`
-  forms: a vector field on a normed space is differentiable in the manifold sense exactly when it
-  is differentiable as a map of the space.
+* {forward}`TauCeti.eventuallyEq_fderivWithin_chart_apply_mpullbackWithin`: this identification
+  holds near the chart centre within the model range.
+* {forward}`TauCeti.fderivWithin_fderivWithin_chart_apply_mpullbackWithin`: the chart derivative of
+  a coordinate directional derivative, applied to a pulled-back field, is the manifold directional
+  derivative of the directional derivative.
+* {forward}`TauCeti.mdifferentiableWithinAt_vectorSpace_iff_differentiableWithinAt` and its forms
+  {forward}`TauCeti.mdifferentiableAt_vectorSpace_iff_differentiableAt` and
+  {forward}`TauCeti.mdifferentiableOn_vectorSpace_iff_differentiableOn`: a vector field on a normed
+  space is differentiable in the manifold sense exactly when it is differentiable as a map of the
+  space.
 -/
 
 public section
@@ -175,7 +182,7 @@ theorem contMDiff_tangentBundle_mk_modelSpace {f v : N → E}
       (fun p ↦ TotalSpace.mk' E (f p) (v p) : N → TangentBundle 𝓘(𝕜, E) E) :=
   fun x ↦ contMDiffAt_tangentBundle_mk_modelSpace (hf x) (hv x)
 
-/-- A `C^n` function on the tangent bundle is `C^n` along the tangent fibre over each point. -/
+/-- A $`C^n` function on the tangent bundle is $`C^n` along the tangent fibre over each point. -/
 theorem ContMDiff.contDiff_tangentBundle_mk_constBase {g : TangentBundle I M → F}
     (hg : ContMDiff I.tangent 𝓘(𝕜, F) n g) (x : M) :
     ContDiff 𝕜 n fun w : E ↦ g (TotalSpace.mk' E x w) :=
@@ -183,8 +190,8 @@ theorem ContMDiff.contDiff_tangentBundle_mk_constBase {g : TangentBundle I M →
 
 end TangentBundleInputs
 
-/-- If `f` is `C^n` at a point, its differential evaluated on tangent vectors is `C^m` at
-every vector over that point, provided `m + 1 ≤ n`. -/
+/-- If {lean}`f` is $`C^n` at a point, its differential evaluated on tangent vectors is $`C^m` at
+every vector over that point, provided $`m + 1 \le n`. -/
 theorem ContMDiffAt.contMDiffAt_mvfderiv_apply {f : M → F} {p : TangentBundle I M}
     (hf : ContMDiffAt I 𝓘(𝕜, F) n f p.proj) (hmn : m + 1 ≤ n) :
     ContMDiffAt I.tangent 𝓘(𝕜, F) m
@@ -198,7 +205,7 @@ theorem ContMDiffAt.contMDiffAt_mvfderiv_apply {f : M → F} {p : TangentBundle 
       (NormedSpace.fromTangentSpace_apply _ _)).trans tangentMap_snd.symm)
 
 open scoped Topology in
-/-- A nonzero directional derivative of a `C¹` function stays nonzero along any family
+/-- A nonzero directional derivative of a $`C^1` function stays nonzero along any family
 of tangent vectors continuous at the base parameter. -/
 theorem TauCeti.eventually_contMDiffAt_and_mvfderiv_apply_ne_zero
     {α : Type*} [TopologicalSpace α] {a : α}
@@ -210,8 +217,8 @@ theorem TauCeti.eventually_contMDiffAt_and_mvfderiv_apply_ne_zero
       (((hg.contMDiffAt_mvfderiv_apply (p := w a) (m := 0) (by simp)).continuousAt.comp hw
         ).eventually_ne hgw)
 
-/-- The map that applies the differential of a `C^n` function to tangent vectors is `C^m` on the
-tangent bundle when `m + 1 ≤ n`. -/
+/-- The map that applies the differential of a $`C^n` function to tangent vectors is $`C^m` on the
+tangent bundle when $`m + 1 \le n`. -/
 theorem ContMDiff.contMDiff_mvfderiv_apply {f : M → F}
     (hf : ContMDiff I 𝓘(𝕜, F) n f)
     (hmn : m + 1 ≤ n) :
@@ -219,10 +226,11 @@ theorem ContMDiff.contMDiff_mvfderiv_apply {f : M → F}
       (fun p : TangentBundle I M => mvfderiv I f p.proj p.snd) :=
   fun p ↦ (hf p.proj).contMDiffAt_mvfderiv_apply hmn
 
-/-- The derivative of a `C^n` function along a `C^m` vector field is `C^m` on an open set, when
-`m + 1 ≤ n`. This is the set-local form of `ContMDiff.contMDiff_mvfderiv_apply`: only the germ of
-`f` on the open set `s` enters, so it applies to functions built from sections that are smooth on
-a chart domain only. It is the open-set case of `ContMDiffOn.mvfderivWithin`. -/
+/-- The derivative of a $`C^n` function along a $`C^m` vector field is $`C^m` on an open set, when
+$`m + 1 \le n`. This is the set-local form of {name}`ContMDiff.contMDiff_mvfderiv_apply`: only the
+germ of {lean}`f` on the open set {lean}`s` enters, so it applies to functions built from sections
+that are smooth on a chart domain only. It is the open-set case of
+{name}`ContMDiffOn.mvfderivWithin`. -/
 theorem ContMDiffOn.contMDiffOn_mvfderiv_apply {f : M → F} {s : Set M}
     {A : Π y : M, TangentSpace I y}
     (hf : ContMDiffOn I 𝓘(𝕜, F) n f s) (hs : IsOpen s)
@@ -238,10 +246,10 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace 𝕜 E']
   {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners 𝕜 E' H'}
   {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J 1 N]
 
-/-- The partial derivative in the second variable of a `C^n` function on a product, applied to a
-`C^m` family of tangent vectors, is jointly `C^m` on an open set, when `m + 1 ≤ n`. For a
-parameter manifold `N`, this is the joint regularity of the derivative along `M` of a family of
-functions on `M`, as the parameter varies. -/
+/-- The partial derivative in the second variable of a $`C^n` function on a product, applied to a
+$`C^m` family of tangent vectors, is jointly $`C^m` on an open set, when $`m + 1 \le n`. For a
+parameter manifold {lean}`N`, this is the joint regularity of the derivative along {lean}`M` of a
+family of functions on {lean}`M`, as the parameter varies. -/
 theorem ContMDiffOn.contMDiffOn_mvfderiv_snd_apply {f : N × M → F} {W : Set (N × M)}
     {A : Π q : N × M, TangentSpace I q.2}
     (hf : ContMDiffOn (J.prod I) 𝓘(𝕜, F) n f W) (hW : IsOpen W)
@@ -261,10 +269,11 @@ theorem ContMDiffOn.contMDiffOn_mvfderiv_snd_apply {f : N × M → F} {W : Set (
   -- Currying fixes `q.1`; the second-factor inclusion sends `A q` to `(0, A q)`.
   exact congrArg (· (A q)) (TauCeti.mvfderiv_curry_right q.1 q.2 hfq)
 
-/-- The lifted partial differential `q ↦ (f q, d(f (q.1, ·))_{q.2} (A q))` of a `C^n` map on a
-product into a manifold, along a `C^m` family of tangent vectors to the second factor, is a `C^m`
-map into the tangent bundle on an open set, when `m + 1 ≤ n`. For a parameter manifold `N`, this
-is the joint regularity of the differential along `M` of a family of maps `M → M'`. -/
+/-- The lifted partial differential $`q \mapsto (f(q), d(f(q_1, \cdot))_{q_2}(A(q)))` of a $`C^n`
+map on a product into a manifold, along a $`C^m` family of tangent vectors to the second factor, is
+a $`C^m` map into the tangent bundle on an open set, when $`m + 1 \le n`. For a parameter manifold
+{lean}`N`, this is the joint regularity of the differential along {lean}`M` of a family of maps
+$`M \to M'`. -/
 theorem ContMDiffOn.contMDiffOn_totalSpaceMk_mfderiv_snd_apply
     {E'' : Type*} [NormedAddCommGroup E''] [NormedSpace 𝕜 E'']
     {H'' : Type*} [TopologicalSpace H''] {I'' : ModelWithCorners 𝕜 E'' H''}
@@ -302,10 +311,11 @@ theorem ContMDiffOn.contMDiffOn_totalSpaceMk_mfderiv_snd_apply
 
 end Partial
 
-/-- **The lifted directional derivative of a `C^(m+1)` map is `C^m`.** If `f` is `C^n` on an open
-set `U` of a normed space and `m + 1 ≤ n`, then for every fixed direction `ξ` the map
-`z ↦ (f z, df_z ξ)` into the tangent bundle is `C^m` on `U`.  This is the regularity input for
-composing `df_z ξ` with `C^m` maps on the tangent bundle, such as a Riemannian metric. -/
+/-- *The lifted directional derivative of a $`C^{m+1}` map is $`C^m`.* If {lean}`f` is $`C^n` on an
+open set {lean}`U` of a normed space and $`m + 1 \le n`, then for every fixed direction {lean}`ξ`
+the map $`z \mapsto (f z, df_z \xi)` into the tangent bundle is $`C^m` on {lean}`U`. This is the
+regularity input for composing $`df_z \xi` with $`C^m` maps on the tangent bundle, such as a
+Riemannian metric. -/
 theorem ContMDiffOn.contMDiffOn_totalSpaceMk_mfderiv_apply {f : F → M} {U : Set F}
     (hf : ContMDiffOn 𝓘(𝕜, F) I n f U) (hmn : m + 1 ≤ n) (hU : IsOpen U) (ξ : F) :
     ContMDiffOn 𝓘(𝕜, F) I.tangent m
@@ -325,7 +335,7 @@ namespace TauCeti
 
 /-- A vector field on a normed space is differentiable in the manifold sense iff it is
 differentiable in the vector space sense. This is the differentiable counterpart of Mathlib's
-`contMDiffWithinAt_vectorSpace_iff_contDiffWithinAt`. -/
+{name}`contMDiffWithinAt_vectorSpace_iff_contDiffWithinAt`. -/
 theorem mdifferentiableWithinAt_vectorSpace_iff_differentiableWithinAt
     {V : Π x : E, TangentSpace 𝓘(𝕜, E) x} {s : Set E} {x : E} :
     MDiffAt[s] (T% V) x ↔ DifferentiableWithinAt 𝕜 V s x := by
@@ -375,8 +385,8 @@ theorem mpullbackWithin_extChartAt_symm_apply (V : (x : M) → TangentSpace I x)
   exact (Trivialization.symmL_continuousLinearMapAt (R := 𝕜)
     (trivializationAt E (TangentSpace I) x) (by simpa using hy') _).symm
 
-/-- On the chart source, the trivialization of the tangent bundle at `x`, as a continuous linear
-map on the fibre, sends the value of a vector field to its inverse-chart pullback. -/
+/-- On the chart source, the trivialization of the tangent bundle at {lean}`x`, as a continuous
+linear map on the fibre, sends the value of a vector field to its inverse-chart pullback. -/
 theorem continuousLinearMapAt_trivializationAt_eq_mpullbackWithin_extChartAt_symm
     (V : (x : M) → TangentSpace I x) {y : M} (hy : y ∈ (extChartAt I x).source) :
     (trivializationAt E (TangentSpace I) x).continuousLinearMapAt 𝕜 y (V y) =
@@ -386,9 +396,9 @@ theorem continuousLinearMapAt_trivializationAt_eq_mpullbackWithin_extChartAt_sym
     Trivialization.continuousLinearMapAt_apply_of_mem (R := 𝕜) _ (by simpa using hy)]
 
 open scoped Topology in
-/-- Near a point `y` of the domain of the extended chart at `x`, a vector field is the pullback
-along that chart of its representative in the chart. At the chart centre this is Mathlib's
-`VectorField.eventuallyEq_mpullback_mpullbackWithin_extChartAt`. -/
+/-- Near a point {lean}`y` of the domain of the extended chart at {lean}`x`, a vector field is the
+pullback along that chart of its representative in the chart. At the chart centre this is Mathlib's
+{name}`VectorField.eventuallyEq_mpullback_mpullbackWithin_extChartAt`. -/
 theorem eventuallyEq_mpullback_mpullbackWithin_extChartAt_of_mem
     (V : (x : M) → TangentSpace I x) {y : M} (hy : y ∈ (extChartAt I x).source) :
     V =ᶠ[𝓝 y] mpullback I 𝓘(𝕜, E) (extChartAt I x)
@@ -404,8 +414,8 @@ theorem eventuallyEq_mpullback_mpullbackWithin_extChartAt_of_mem
 
 open scoped Topology in
 omit [IsManifold I 1 M] in
-/-- At the centre of the preferred chart, the inverse-chart pullback of a vector field is the
-value of the field. Only the chart at `x` enters, so no compatibility of the atlas is needed. -/
+/-- At the centre of the preferred chart, the inverse-chart pullback of a vector field is the value
+of the field. Only the chart at {lean}`x` enters, so no compatibility of the atlas is needed. -/
 theorem mpullbackWithin_extChartAt_symm_self (V : (x : M) → TangentSpace I x) (x : M) :
     VectorField.mpullbackWithin 𝓘(𝕜, E) I (extChartAt I x).symm V (range I)
       (extChartAt I x x) = V x := by
@@ -429,9 +439,9 @@ theorem mpullbackWithin_extChartAt_symm_self (V : (x : M) → TangentSpace I x) 
   exact congrArg (fun L : E →L[𝕜] E ↦ L (V x)) ContinuousLinearMap.inverse_id
 
 open scoped Topology in
-/-- Along the inverse of the extended chart at `x`, the vector field with constant coordinates
-`u` in the trivialization of the tangent bundle at `x` pulls back to the constant field `u` near
-the chart point. -/
+/-- Along the inverse of the extended chart at {lean}`x`, the vector field with constant coordinates
+{lean}`u` in the trivialization of the tangent bundle at {lean}`x` pulls back to the constant field
+{lean}`u` near the chart point. -/
 theorem mpullbackWithin_extChartAt_symm_trivializationAt_symm_eventuallyEq (x : M) (u : E) :
     VectorField.mpullbackWithin 𝓘(𝕜, E) I (extChartAt I x).symm
         (fun y ↦ (trivializationAt E (TangentSpace I) x).symm y u) (range I)
@@ -445,10 +455,10 @@ theorem mpullbackWithin_extChartAt_symm_trivializationAt_symm_eventuallyEq (x : 
   rw [h, Trivialization.apply_mk_symm _ hy']
 
 open scoped Topology in
-/-- The pullback of a vector field along an inverse extended chart, at the image of a point `y` of
-the chart source near whose image the model range is a neighbourhood, is the image of `V y` under
-the differential of the extended chart at `y`. On a boundaryless model the range hypothesis holds
-at every point. -/
+/-- The pullback of a vector field along an inverse extended chart, at the image of a point
+{lean}`y` of the chart source near whose image the model range is a neighbourhood, is the image of
+{lean}`V y` under the differential of the extended chart at {lean}`y`. On a boundaryless model the
+range hypothesis holds at every point. -/
 theorem mpullback_extChartAt_symm_apply_eq_mfderiv
     (V : (x : M) → TangentSpace I x) {y : M} (hy : y ∈ (extChartAt I x).source)
     (hr : range I ∈ 𝓝 (extChartAt I x y)) :
@@ -468,10 +478,10 @@ open scoped Topology
 
 variable {V : (x : M) → TangentSpace I x} {s : Set M} {x : M}
 
-/-- On a `C^n` manifold, the pullback along an inverse extended chart of a vector field which is
-`C^m` on a set `U`, with `m + 1 ≤ n`, is `C^m` on the part of the interior of the chart target
-which the inverse chart maps into `U`. On a boundaryless model the chart target is open, so this
-is the part of the whole chart target mapped into `U`. -/
+/-- On a $`C^n` manifold, the pullback along an inverse extended chart of a vector field which is
+$`C^m` on a set {lean}`U`, with $`m + 1 \le n`, is $`C^m` on the part of the interior of the chart
+target which the inverse chart maps into {lean}`U`. On a boundaryless model the chart target is
+open, so this is the part of the whole chart target mapped into {lean}`U`. -/
 theorem ContMDiffOn.contDiffOn_mpullback_extChartAt_symm
     [IsManifold I n M] {U : Set M}
     (hV : ContMDiffOn I I.tangent m (fun y ↦ (⟨y, V y⟩ : TangentBundle I M)) U)
@@ -509,11 +519,11 @@ theorem ContMDiffOn.contDiffOn_mpullback_extChartAt_symm
   exact (contMDiffWithinAt_iff_contDiffWithinAt.1 h2).congr (fun w hw ↦ (hpb hw.1).symm)
     (hpb hz.1).symm
 
-/-- **Joint regularity of the chart expression of a time-dependent vector field.** On a `C^n`
-manifold with a boundaryless model, let `X` be a time-dependent vector field which is jointly `C^m`
-at `(t, y)`, with `m + 1 ≤ n`, and let `q` be the chart image of `y` in an extended chart. Then the
-chart expressions `(u, z) ↦ X^e_u(z)` of the fields `X u`, their pullbacks along the inverse chart,
-form a jointly `C^m` map at `(t, q)`. -/
+/-- *Joint regularity of the chart expression of a time-dependent vector field.* On a $`C^n`
+manifold with a boundaryless model, let {lean}`X` be a time-dependent vector field which is jointly
+$`C^m` at $`(t, y)`, with $`m + 1 \le n`, and let {lean}`q` be the chart image of $`y` in an
+extended chart. Then the chart expressions $`(u, z) \mapsto X^e_u(z)` of the fields $`X(u)`, their
+pullbacks along the inverse chart, form a jointly $`C^m` map at $`(t, q)`. -/
 theorem ContMDiffAt.contDiffAt_uncurry_mpullbackWithin_extChartAt_symm [I.Boundaryless]
     [IsManifold I n M] {X : 𝕜 → (x : M) → TangentSpace I x} {t : 𝕜} {q : E}
     (hX : ContMDiffAt (𝓘(𝕜, 𝕜).prod I) I.tangent m
@@ -549,8 +559,8 @@ theorem ContMDiffAt.contDiffAt_uncurry_mpullbackWithin_extChartAt_symm [I.Bounda
   rw [(extChartAt I x).right_inv hp] at h
   exact h
 
-/-- Near the chart image of `x`, within the model range, the inverse-chart pullback of a vector
-field is its coordinate expression in the tangent-bundle trivialization at `x`. -/
+/-- Near the chart image of {lean}`x`, within the model range, the inverse-chart pullback of a
+vector field is its coordinate expression in the tangent-bundle trivialization at {lean}`x`. -/
 theorem VectorField.trivializationAt_snd_eventuallyEq_mpullbackWithin_extChartAt_symm
     (V : (x : M) → TangentSpace I x) (x : M) :
     (fun z ↦ (trivializationAt E (TangentSpace I) x
@@ -561,9 +571,9 @@ theorem VectorField.trivializationAt_snd_eventuallyEq_mpullbackWithin_extChartAt
   rw [(extChartAt I x).right_inv hz] at hh
   exact hh.symm
 
-/-- On a boundaryless model, near the chart image of `x`, the fibre coordinate of the section
-`y ↦ (y, V y)`, written in the chart at `x` and the tangent-bundle chart at `(x, V x)`, is the
-inverse-chart pullback of `V`. -/
+/-- On a boundaryless model, near the chart image of {lean}`x`, the fibre coordinate of the section
+$`y \mapsto (y, V y)`, written in the chart at {lean}`x` and the tangent-bundle chart at
+{lean}`(x, V x)`, is the inverse-chart pullback of {lean}`V`. -/
 theorem TauCeti.snd_writtenInExtChartAt_eventuallyEq_mpullback_extChartAt_symm [I.Boundaryless]
     (V : (x : M) → TangentSpace I x) (x : M) :
     (fun z ↦ (writtenInExtChartAt I I.tangent x (fun y ↦ (V y : TangentBundle I M)) z).2)
@@ -595,8 +605,8 @@ theorem MDifferentiableWithinAt.differentiableWithinAt_mpullbackWithin_extChartA
     (heq.symm.filter_mono (nhdsWithin_mono _ inter_subset_right))
     (heq.symm.self_of_nhdsWithin (mem_range_self (chartAt H x x)))
 
-/-- A vector field which is differentiable at `x` as a tangent-bundle section has an
-inverse-chart pullback differentiable within `range I` at the chart image of `x`. -/
+/-- A vector field which is differentiable at {lean}`x` as a tangent-bundle section has an
+inverse-chart pullback differentiable within {lean}`range I` at the chart image of {lean}`x`. -/
 theorem MDifferentiableAt.differentiableWithinAt_mpullbackWithin_extChartAt_symm
     (hV : MDifferentiableAt I I.tangent (fun y ↦ (V y : TangentBundle I M)) x) :
     DifferentiableWithinAt 𝕜
@@ -605,8 +615,8 @@ theorem MDifferentiableAt.differentiableWithinAt_mpullbackWithin_extChartAt_symm
   simpa only [preimage_univ, univ_inter] using
     (hV.mdifferentiableWithinAt (s := univ)).differentiableWithinAt_mpullbackWithin_extChartAt_symm
 
-/-- On a boundaryless model, a vector field which is differentiable at `x` as a tangent-bundle
-section has an inverse-chart pullback differentiable at the chart image of `x`. -/
+/-- On a boundaryless model, a vector field which is differentiable at {lean}`x` as a tangent-bundle
+section has an inverse-chart pullback differentiable at the chart image of {lean}`x`. -/
 theorem MDifferentiableAt.differentiableAt_mpullbackWithin_extChartAt_symm [I.Boundaryless]
     (hV : MDifferentiableAt I I.tangent (fun y ↦ (V y : TangentBundle I M)) x) :
     DifferentiableAt 𝕜
@@ -615,8 +625,9 @@ theorem MDifferentiableAt.differentiableAt_mpullbackWithin_extChartAt_symm [I.Bo
   hV.differentiableWithinAt_mpullbackWithin_extChartAt_symm.differentiableAt
     (by rw [I.range_eq_univ]; exact univ_mem)
 
-/-- On a boundaryless model, a vector field is differentiable at `x` as a tangent-bundle section
-exactly when its inverse-chart pullback is differentiable at the chart image of `x`. -/
+/-- On a boundaryless model, a vector field is differentiable at {lean}`x` as a tangent-bundle
+section exactly when its inverse-chart pullback is differentiable at the chart image of {lean}`x`.
+-/
 theorem TauCeti.mdifferentiableAt_section_iff_differentiableAt_mpullbackWithin_extChartAt_symm
     [I.Boundaryless] :
     MDifferentiableAt I I.tangent (fun y ↦ (V y : TangentBundle I M)) x ↔
@@ -639,12 +650,12 @@ theorem TauCeti.mdifferentiableAt_section_iff_differentiableAt_mpullbackWithin_e
   exact (hU.mdifferentiableAt.comp x (mdifferentiableAt_extChartAt (mem_chart_source H x))
     ).congr_of_eventuallyEq heq
 
-/-- A vector field which is `C^n` as a tangent-bundle section within a set has a `C^n`
+/-- A vector field which is $`C^n` as a tangent-bundle section within a set has a $`C^n`
 inverse-chart pullback within the corresponding chart set. Unlike
-`ContMDiffOn.contDiffOn_mpullback_extChartAt_symm`, which concerns the unrestricted pullback on the
-interior of the chart target, this holds at the chart centre even when `x` is a boundary point,
-and it needs no extra regularity of the manifold: the pullback within `range I` agrees with the
-vector bundle's preferred fibre coordinates. -/
+{name}`ContMDiffOn.contDiffOn_mpullback_extChartAt_symm`, which concerns the unrestricted pullback
+on the interior of the chart target, this holds at the chart centre even when {lean}`x` is a
+boundary point, and it needs no extra regularity of the manifold: the pullback within
+{lean}`range I` agrees with the vector bundle's preferred fibre coordinates. -/
 theorem ContMDiffWithinAt.contDiffWithinAt_mpullbackWithin_extChartAt_symm
     (hV : ContMDiffWithinAt I I.tangent n (fun y ↦ (V y : TangentBundle I M)) s x) :
     ContDiffWithinAt 𝕜 n
@@ -660,13 +671,14 @@ theorem ContMDiffWithinAt.contDiffWithinAt_mpullbackWithin_extChartAt_symm
       rw [extChartAt_to_inv]
       exact VectorField.mpullbackWithin_extChartAt_symm_apply V (mem_extChartAt_source x))
 
-/-- **Joint regularity of the chart expressions of a family of vector fields at the chart
-centre.** On a manifold with a boundaryless model, let `W c` be vector fields depending on a
-parameter `c` in a normed space, jointly `C^n` at `(c₀, x)` as a map into the tangent bundle. Then
-their pullbacks `(c, z) ↦ W^e_c(z)` along the inverse of the extended chart at `x` form a jointly
-`C^n` map at `(c₀, φ x)`. Unlike `ContMDiffAt.contDiffAt_uncurry_mpullbackWithin_extChartAt_symm`,
-which holds at every point of the chart target, this needs no extra regularity of the manifold:
-at the chart centre the pullbacks are the fibre coordinates in the trivialization at `x`. -/
+/-- *Joint regularity of the chart expressions of a family of vector fields at the chart centre.* On
+a manifold with a boundaryless model, let $`W(c)` be vector fields depending on a parameter $`c` in
+a normed space, jointly $`C^n` at $`(c_0, x)` as a map into the tangent bundle. Then their pullbacks
+$`(c, z) \mapsto W^e_c(z)` along the inverse of the extended chart at {lean}`x` form a jointly
+$`C^n` map at $`(c_0, \varphi x)`. Unlike
+{name}`ContMDiffAt.contDiffAt_uncurry_mpullbackWithin_extChartAt_symm`, which holds at every point
+of the chart target, this needs no extra regularity of the manifold: at the chart centre the
+pullbacks are the fibre coordinates in the trivialization at {lean}`x`. -/
 theorem ContMDiffAt.contDiffAt_uncurry_mpullback_extChartAt_symm [I.Boundaryless]
     {W : F → (x : M) → TangentSpace I x} {c₀ : F}
     (hW : ContMDiffAt (𝓘(𝕜, F).prod I) I.tangent n
@@ -762,11 +774,11 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 2 M]
   {V : (x : M) → TangentSpace I x} {x y : M}
 
-/-- A vector field which is differentiable at a point `y` of the domain of the extended chart at
-`x` has a representative in that chart differentiable within `range I` at the chart image of `y`.
-Away from the chart centre the representative is the fibre coordinate in the trivialization at `x`
-rather than at `y`, so the change of trivialization must be differentiable, which needs a `C²`
-manifold. -/
+/-- A vector field which is differentiable at a point {lean}`y` of the domain of the extended chart
+at {lean}`x` has a representative in that chart differentiable within {lean}`range I` at the chart
+image of {lean}`y`. Away from the chart centre the representative is the fibre coordinate in the
+trivialization at {lean}`x` rather than at {lean}`y`, so the change of trivialization must be
+differentiable, which needs a $`C^2` manifold. -/
 theorem MDifferentiableAt.differentiableWithinAt_mpullbackWithin_extChartAt_symm_of_mem
     (hV : MDiffAt (T% V) y) (hy : y ∈ (extChartAt I x).source) :
     DifferentiableWithinAt 𝕜
@@ -806,9 +818,9 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {n : ℕ∞ω}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I 1 M]
 
-/-- Let `f` be a vector-valued function that is `C^n` at `x` with `n ≥ 2`, and let `U` be a vector
-field differentiable at `x`. Then the directional derivative `y ↦ df_y (U y)` is differentiable
-at `x`. -/
+/-- Let {lean}`f` be a vector-valued function that is $`C^n` at {lean}`x` with $`n \ge 2`, and let
+{lean}`U` be a vector field differentiable at {lean}`x`. Then the directional derivative
+$`y \mapsto df_y(U(y))` is differentiable at {lean}`x`. -/
 theorem mdifferentiableAt_mvfderiv_apply
     {f : M → F} {U : ∀ y : M, TangentSpace I y} {x : M}
     (hf : CMDiffAt n f x) (hn : 2 ≤ n)
@@ -818,9 +830,9 @@ theorem mdifferentiableAt_mvfderiv_apply
     (by norm_num; exact hn)).mdifferentiableAt one_ne_zero).comp x hU
 
 open VectorField in
-/-- The chart derivative of the directional derivative `y ↦ mvfderiv I f y (U y)`, applied to the
-pulled-back field `V`, is the manifold counterpart `mvfderiv I (fun y ↦ mvfderiv I f y (U y)) x`
-applied to `V x`. -/
+/-- The chart derivative of the directional derivative {lean}`fun y ↦ mvfderiv I f y (U y)`, applied
+to the pulled-back field {lean}`V`, is the manifold counterpart
+{lean}`mvfderiv I (fun y ↦ mvfderiv I f y (U y)) x` applied to {lean}`V x`. -/
 theorem fderivWithin_fderivWithin_chart_apply_mpullbackWithin {f : M → F}
     {U V : ∀ x : M, TangentSpace I x} {x : M} :
     fderivWithin 𝕜 (fun z ↦ fderivWithin 𝕜 (f ∘ (extChartAt I x).symm) (Set.range I) z
@@ -850,10 +862,10 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M]
 
-/-- A curve with velocity `V (γ t)` at time `t`, read in an extended chart whose source contains
-`γ t`, has velocity the coordinate expression of `V` in that chart, the pullback of `V` along the
-inverse chart. For an integral curve of `V` this says that, read in the chart, it solves the
-coordinate equation of the field. -/
+/-- A curve with velocity {lean}`V (γ t)` at time {lean}`t`, read in an extended chart whose source
+contains {lean}`γ t`, has velocity the coordinate expression of {lean}`V` in that chart, the
+pullback of {lean}`V` along the inverse chart. For an integral curve of {lean}`V` this says that,
+read in the chart, it solves the coordinate equation of the field. -/
 theorem _root_.HasMFDerivAt.hasDerivAt_extChartAt_comp_mpullbackWithin {γ : 𝕜 → M}
     {V : (x : M) → TangentSpace I x} {t : 𝕜} {x : M}
     (hγ : HasMFDerivAt 𝓘(𝕜, 𝕜) I γ t ((1 : 𝕜 →L[𝕜] 𝕜).smulRight (V (γ t))))
@@ -867,8 +879,8 @@ theorem _root_.HasMFDerivAt.hasDerivAt_extChartAt_comp_mpullbackWithin {γ : �
   -- (`TangentBundle.trivializationAt_apply`, `tangentCoordChange_def`).
   rfl
 
-/-- Read in the chart at `y`, the points near `y` move at time `t` with the coordinate velocity
-of `V`, the pullback of `V` to the chart. -/
+/-- Read in the chart at {lean}`y`, the points near {lean}`y` move at time {lean}`t` with the
+coordinate velocity of {lean}`V`, the pullback of {lean}`V` to the chart. -/
 theorem eventually_hasDerivAt_extChartAt_family [I.Boundaryless] {ψ : 𝕜 → M → M}
     {V : (x : M) → TangentSpace I x} {t : 𝕜} {y : M} (hid : ∀ᶠ x in 𝓝 y, ψ t x = x)
     (hvel : ∀ᶠ x in 𝓝 y,
@@ -890,11 +902,11 @@ theorem eventually_hasDerivAt_extChartAt_family [I.Boundaryless] {ψ : 𝕜 → 
   refine (HasMFDerivAt.hasDerivAt_extChartAt_comp_mpullbackWithin hzv hsrc).congr_deriv ?_
   rw [hzid, (extChartAt I y).right_inv hz]
 
-/-- Read in the chart at `y`, a family fixing `y` at time `t`, continuous at `(t, y)` and moving
-the points near `y` at every time `u` near `t` with the velocity of a field `V u`, which may
-depend on the time, moves the points near the chart centre at every time `u` near `t` with the
-coordinate velocity of `V u`, the pullback of `V u` to the chart, evaluated at their current
-position. -/
+/-- Read in the chart at {lean}`y`, a family fixing {lean}`y` at time {lean}`t`, continuous at
+$`(t, y)` and moving the points near {lean}`y` at every time $`u` near {lean}`t` with the velocity
+of a field $`V(u)`, which may depend on the time, moves the points near the chart centre at every
+time $`u` near {lean}`t` with the coordinate velocity of $`V(u)`, the pullback of $`V(u)` to the
+chart, evaluated at their current position. -/
 theorem eventually_hasDerivAt_extChartAt_family_of_eventually_nhds_prod {ψ : 𝕜 → M → M}
     {V : 𝕜 → (x : M) → TangentSpace I x} {t : 𝕜} {y : M} (hy : ψ t y = y)
     (hψ : ContinuousAt (fun p : 𝕜 × M ↦ ψ p.1 p.2) (t, y))

@@ -24,12 +24,13 @@ set_option doc.verso true
 
 Let $`E \to B` be a $`C^n` real vector bundle of rank one with a $`C^n` fibrewise inner product, and
 $`u` a $`C^n` section of unit vectors. The homeomorphism
-`TauCeti.VectorBundle.unitSectionHomeomorph : B × ℝ ≃ₜ TotalSpace F E`,
-$`(b, t) \mapsto t \cdot u b`, with inverse $`v \mapsto (b, \langle v, u(b) \rangle)`, is then a
-$`C^n` diffeomorphism, {forward}`TauCeti.VectorBundle.unitSectionDiffeomorph`. Smoothness of the map
-is that of fibrewise scalar multiplication along a varying base point
-({name}`ContMDiff.smul_totalSpace`), and smoothness of the inverse is that of the inner product of
-two smooth maps into the bundle ({name}`ContMDiff.inner_bundle`).
+{name}`TauCeti.VectorBundle.unitSectionHomeomorph` from $`B \times \mathbb{R}` to the total space
+{name}`Bundle.TotalSpace` of $`E`, $`(b, t) \mapsto t \cdot u b`, with inverse
+$`v \mapsto (b, \langle v, u(b) \rangle)`, is then a $`C^n` diffeomorphism,
+{forward}`TauCeti.VectorBundle.unitSectionDiffeomorph`. Smoothness of the map is that of
+fibrewise scalar multiplication along a varying base point ({name}`ContMDiff.smul_totalSpace`), and
+smoothness of the inverse is that of the inner product of two smooth maps into the
+bundle ({name}`ContMDiff.inner_bundle`).
 
 The file also rescales sections to unit length. For a smooth section $`\alpha` and $`a > 0` there is
 a smooth function $`g` with $`g = \|\alpha\|^{-1}` wherever $`\|\alpha\|^2 \ge a`

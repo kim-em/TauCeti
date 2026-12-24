@@ -10,11 +10,13 @@ public import TauCeti.Geometry.Manifold.ExtChartAt.EuclideanCoordinates
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.ChartGram
 import TauCeti.Geometry.Manifold.VectorField.CoordinateFrame
 
+set_option doc.verso true
+
 /-!
 # The Euclidean gradient in a coordinate frame
 
-In the basis-adapted Euclidean coordinates of `TauCeti.Manifold.chartInvMap`, the components of
-the Euclidean gradient are directional derivatives along the chart-local frame. The identity
+In the basis-adapted Euclidean coordinates of {name}`TauCeti.Manifold.chartInvMap`, the components
+of the Euclidean gradient are directional derivatives along the chart-local frame. The identity
 holds for an arbitrary real function, using the totalized derivatives on both sides.
 
 The chart computation is adapted from
@@ -33,7 +35,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 /-- In basis-adapted chart coordinates, the Euclidean gradient of
-`u ∘ chartInvMap p` has components equal to the derivatives of `u` along `chartLocalFrame`. -/
+$`u \circ \operatorname{chartInvMap}(p)` has components equal to the derivatives of {lean}`u` along
+{name}`chartLocalFrame`. -/
 theorem gradient_comp_chartInvMap_apply [I.Boundaryless] [IsManifold I 1 M] (p : M)
     {u : M → ℝ} {y : EuclideanSpace ℝ (Fin (finrank ℝ E))}
     (hy : (finBasis ℝ E).euclideanEquivL.symm y ∈ (extChartAt I p).target)

@@ -16,6 +16,9 @@ import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Minimizing
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Scalar.Family
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic
 import TauCeti.Topology.Connected.EMetricSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reduced distance as an endpoint action infimum
@@ -28,24 +31,30 @@ backward slab must belong to the time set of the metric family. The extended-rea
 infinite values. A lower bound on scalar curvature and comparison with a
 reference metric bound the infimum from below.
 
-Endpoints in different finite-distance components give value `⊤`. On valid slabs an empty
-action set gives `⊤`, an unbounded-below action set gives `⊥`, and a nonempty, bounded-below
-action set gives its normalized real infimum.
+Endpoints in different finite-distance components give value {lean}`(⊤ : EReal)`. On valid slabs an
+empty action set gives {lean}`(⊤ : EReal)`, an unbounded-below action set gives {lean}`(⊥ : EReal)`,
+and a nonempty, bounded-below action set gives its normalized real infimum.
 
 ## Main results
 
-* `reducedDistance`: the normalized infimum of the admissible action values.
-* `le_reducedDistance_iff`: characterization of lower bounds by admissible paths.
-* `IsReducedActionPath.le_regularizedReducedAction_of_weighted_kinetic_comparison`: a lower
-  bound on action from almost-everywhere weighted kinetic and scalar-potential comparisons.
-* `le_reducedDistance_of_kinetic_comparison` and `reducedDistance_le_of_kinetic_comparison`:
+* {forward (full := TauCeti.Manifold.reducedDistance)}`reducedDistance`: the normalized infimum of
+  the admissible action values.
+* {forward (full := TauCeti.Manifold.le_reducedDistance_iff)}`le_reducedDistance_iff`:
+  characterization of lower bounds by admissible paths.
+* {forward (full := TauCeti.Manifold.IsReducedActionPath.le_regularizedReducedAction_of_weighted_kinetic_comparison)}`IsReducedActionPath.le_regularizedReducedAction_of_weighted_kinetic_comparison`:
+  a lower bound on action from almost-everywhere weighted kinetic and scalar-potential comparisons.
+* {forward (full := TauCeti.Manifold.le_reducedDistance_of_kinetic_comparison)}`le_reducedDistance_of_kinetic_comparison`
+  and
+  {forward (full := TauCeti.Manifold.reducedDistance_le_of_kinetic_comparison)}`reducedDistance_le_of_kinetic_comparison`:
   estimates from comparison with a reference metric.
-* `reducedDistance_eq_edist_toReal_sq_div_of_static`: the static comparison equals `d² / (4τ)`.
-* `tendsto_four_mul_reducedDistance_of_kinetic_comparison`: the rescaled short-time limit.
+* {forward (full := TauCeti.Manifold.reducedDistance_eq_edist_toReal_sq_div_of_static)}`reducedDistance_eq_edist_toReal_sq_div_of_static`:
+  the static comparison equals $`d^2 / (4\tau)`.
+* {forward (full := TauCeti.Manifold.tendsto_four_mul_reducedDistance_of_kinetic_comparison)}`tendsto_four_mul_reducedDistance_of_kinetic_comparison`:
+  the rescaled short-time limit.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Chapters 6–7.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Chapters 6–7.
 * [LeanEval submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture)
 -/
@@ -77,7 +86,7 @@ structure IsReducedActionPath (T b : ℝ) (p q : M) (α : ℝ → M) : Prop wher
   intervalIntegrable : IntervalIntegrable (regularizedReducedActionDensity g T α) volume 0 b
 
 variable (I g) in
-/-- The action values of admissible curves between the two endpoints at square time `b`. -/
+/-- The action values of admissible curves between the two endpoints at square time {lean}`b`. -/
 def reducedActionValues (T b : ℝ) (p q : M) : Set ℝ :=
   (fun α ↦ regularizedReducedAction I g T α 0 b) '' {α | IsReducedActionPath I g T b p q α}
 
@@ -90,8 +99,9 @@ theorem mem_reducedActionValues_iff {a : ℝ} :
 
 variable (I g) in
 open Classical in
-/-- Within the flow's time domain, the reduced distance is the extended-real infimum of
-normalized square-time path actions. It is `⊤` outside the permitted positive backward slabs. -/
+/-- Within the flow's time domain, the reduced distance is the extended-real infimum of normalized
+square-time path actions. It is {lean}`(⊤ : EReal)` outside the permitted positive backward slabs.
+-/
 def reducedDistance (S : Set ℝ) (T : ℝ) (p q : M) (τ : ℝ) : EReal :=
   if 0 < τ ∧ Icc (T - τ) T ⊆ S then
     ⨅ a : reducedActionValues I g T (Real.sqrt τ) p q, ((a.val / (2 * Real.sqrt τ) : ℝ) : EReal)
@@ -228,8 +238,8 @@ theorem IsReducedActionPath.reducedDistance_le {τ : ℝ} (hτ : 0 < τ)
       ((regularizedReducedAction I g T α 0 (Real.sqrt τ) / (2 * Real.sqrt τ) : ℝ) : EReal) :=
   (le_reducedDistance_iff hτ hslab).mp le_rfl α hα
 
-/-- At positive backward time, reduced distance is `⊤` for an invalid slab or an empty
-admissible action set. -/
+/-- At positive backward time, reduced distance is {lean}`(⊤ : EReal)` for an invalid slab or an
+empty admissible action set. -/
 theorem reducedDistance_eq_top_iff {τ : ℝ} (hτ : 0 < τ) :
     reducedDistance I g S T p q τ = ⊤ ↔
       ¬ Icc (T - τ) T ⊆ S ∨ reducedActionValues I g T (Real.sqrt τ) p q = ∅ := by
@@ -245,7 +255,7 @@ theorem reducedDistance_eq_top_iff {τ : ℝ} (hτ : 0 < τ) :
       exact top_unique (le_iInf fun a ↦ a.property.elim)
   · simp [reducedDistance, hslab]
 
-/-- At positive backward time, reduced distance is `⊥` exactly when the actions are
+/-- At positive backward time, reduced distance is {lean}`(⊥ : EReal)` exactly when the actions are
 unbounded below. -/
 theorem reducedDistance_eq_bot_iff {τ : ℝ} (hτ : 0 < τ) (hslab : Icc (T - τ) T ⊆ S) :
     reducedDistance I g S T p q τ = ⊥ ↔
@@ -495,9 +505,9 @@ theorem exists_isReducedActionPath_norm_curveVelocity_eq
   exact (hkin.div_const 2).add
     (((continuous_const.mul (continuous_id.pow 2)).continuousOn).mul hpot)
 
-/-- For endpoints at finite reference distance `d`, scalar curvature at most `K` and kinetic
-metric at most `A` times the reference metric on the backward slab give the upper bound
-`A d² / (4τ) + Kτ / 3` for reduced distance. -/
+/-- For endpoints at finite reference distance $`d`, scalar curvature at most {lean}`K` and kinetic
+metric at most {lean}`A` times the reference metric on the backward slab give the upper bound
+$`A d^2 / (4\tau) + K\tau / 3` for reduced distance. -/
 theorem reducedDistance_le_of_kinetic_comparison {τ K A : ℝ} (hτ : 0 < τ) (hpq : edist p q < ⊤)
     {S : Set ℝ} (hg : IsSmoothMetricFamilyOn g S)
     (hslab : Icc (T - τ) T ⊆ S)

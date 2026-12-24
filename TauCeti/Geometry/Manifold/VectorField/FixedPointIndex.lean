@@ -13,38 +13,42 @@ import TauCeti.Geometry.Manifold.FixedPointIndex.Basic
 import TauCeti.Geometry.Manifold.Flow.RestPoint
 import TauCeti.Geometry.Manifold.Flow.ShortPeriod
 import TauCeti.Geometry.Manifold.IntegralCurve.GlobalFlow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index sum of a vector field is the fixed-point index of the identity
 
-Let `M` be a compact Hausdorff boundaryless smooth manifold modelled on a finite-dimensional real
-space, and `v` a `C¹` vector field on `M` whose zeros are nondegenerate: at each zero `p` the
-linearization `dv_p` has nonzero determinant `TauCeti.zeroDet I v p`. The zeros are then finitely
-many, and the sum of their indices `TauCeti.zeroSign I v p = sgn det dv_p` is the fixed-point index
-`ContinuousMap.globalFixedPointIndex` of the identity of `M`
-(`TauCeti.finsum_zeroSign_eq_globalFixedPointIndex_id`), whatever the field.
+Let $`M` be a compact Hausdorff boundaryless smooth manifold modelled on a finite-dimensional real
+space, and $`v` a $`C^1` vector field on $`M` whose zeros are nondegenerate: at each zero $`p` the
+linearization $`dv_p` has nonzero determinant {forward}`TauCeti.zeroDet` of $`I`, $`v`, $`p`. The
+zeros are then finitely many, and the sum of their indices {forward}`TauCeti.zeroSign` of $`I`,
+$`v`, $`p`, equal to $`\operatorname{sgn} \det dv_p` is the fixed-point index
+{name}`ContinuousMap.globalFixedPointIndex` of the identity of $`M`
+({forward}`TauCeti.finsum_zeroSign_eq_globalFixedPointIndex_id`), whatever the field.
 
-The time-`t` map `φ_t` of the flow of `v` is homotopic to the identity, so it has the fixed-point
-index of the identity. For small `t < 0` its fixed points are exactly the zeros of `v`, since
-nonconstant periodic orbits of a `C¹` field on a compact manifold have periods bounded below. At a
-zero `p`, `dφ_t(p) = 1 + t dv_p + o(t)`, so `det (1 - dφ_t(p))` has the sign of
-`(-t) ^ dim M * det dv_p`, which for `t < 0` is the index of `p`: `p` is a nondegenerate fixed point
-of `φ_t` with Lefschetz sign `zeroSign I v p`
-(`TauCeti.eventually_fixedPointSign_flowOf_eq_zeroSign`). The fixed-point index of `φ_t` is the sum
-of the Lefschetz signs of its fixed points.
+The time-$`t` map $`\varphi_t` of the flow of $`v` is homotopic to the identity, so it has the
+fixed-point index of the identity. For small $`t < 0` its fixed points are exactly the zeros of
+$`v`, since nonconstant periodic orbits of a $`C^1` field on a compact manifold have periods bounded
+below. At a zero $`p`, $`d\varphi_t(p) = 1 + t\, dv_p + o(t)`, so $`\det(1 - d\varphi_t(p))` has the
+sign of $`(-t)^{\dim M} \det dv_p`, which for $`t < 0` is the index of $`p`: $`p` is a nondegenerate
+fixed point of $`\varphi_t` with Lefschetz sign $`\operatorname{zeroSign}(I, v, p)`
+({name}`TauCeti.eventually_fixedPointSign_flowOf_eq_zeroSign`). The fixed-point index of
+$`\varphi_t` is the sum of the Lefschetz signs of its fixed points.
 
 ## Main results
 
-* `TauCeti.finsum_zeroSign_eq_globalFixedPointIndex_id`: on a compact manifold, the sum of the
-  indices of the zeros of a `C¹` field with nondegenerate zeros is the fixed-point index of the
-  identity.
+* {forward}`TauCeti.finsum_zeroSign_eq_globalFixedPointIndex_id`: on a compact manifold, the sum of
+  the indices of the zeros of a $`C^1` field with nondegenerate zeros is the fixed-point index of
+  the identity.
 
 ## References
 
-* A. Dold, *Lectures on Algebraic Topology*, Springer, 1972, Chapter VII, §5–6 (the fixed-point
+* A. Dold, _Lectures on Algebraic Topology_, Springer, 1972, Chapter VII, §5–6 (the fixed-point
   index and its homotopy invariance).
-* R. F. Brown, *The Lefschetz Fixed Point Theorem*, Scott, Foresman and Co., 1971, Chapter V
-  (vector fields, the time-`t` maps of their flows and the fixed-point index).
+* R. F. Brown, _The Lefschetz Fixed Point Theorem_, Scott, Foresman and Co., 1971, Chapter V
+  (vector fields, the time-$`t` maps of their flows and the fixed-point index).
 -/
 
 public section
@@ -59,23 +63,24 @@ namespace TauCeti
 section Compact
 
 /-! For a self-map with finitely many fixed points, all nondegenerate, the fixed-point index
-`ContinuousMap.globalFixedPointIndex` is the sum of their Lefschetz signs
-(`TauCeti.globalFixedPointIndex_eq_sum_fixedPointSign`), local degrees read in charts for a model
-space in `Type`. The proof below applies this formula to a short-time map of the flow, whose fixed
-points are the zeros of the field, and transfers the resulting index to the identity by homotopy
-invariance; so the model space below is in `Type`. -/
+{name}`ContinuousMap.globalFixedPointIndex` is the sum of their Lefschetz signs
+({name}`TauCeti.globalFixedPointIndex_eq_sum_fixedPointSign`), local degrees read in charts for a
+model space in {lean}`Type`. The proof below applies this formula to a short-time map of the flow,
+whose fixed points are the zeros of the field, and transfers the resulting index to the identity by
+homotopy invariance; so the model space below is in {lean}`Type`. -/
 
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [IsManifold I ∞ M]
   [CompactSpace M] {v : (x : M) → TangentSpace I x}
 
-/-- **The index sum of a vector field is the fixed-point index of the identity.** On a compact
+/-- *The index sum of a vector field is the fixed-point index of the identity.* On a compact
 Hausdorff boundaryless smooth manifold modelled on a finite-dimensional space, the sum of the
-indices `zeroSign I v p` of the zeros of a `C¹` vector field `v` whose zeros are all nondegenerate
-is the fixed-point index `ContinuousMap.globalFixedPointIndex` of the identity of `M`. The time-`t`
-maps of the flow of `v` are homotopic to the identity, and for small `t < 0` their fixed points are
-the zeros of `v`, with the indices of the zeros as Lefschetz signs. -/
+indices $`\operatorname{zeroSign}(I, v, p)` of the zeros of a $`C^1` vector field {lean}`v` whose
+zeros are all nondegenerate is the fixed-point index {name}`ContinuousMap.globalFixedPointIndex` of
+the identity of {lean}`M`. The time-$`t` maps of the flow of {lean}`v` are homotopic to the
+identity, and for small $`t < 0` their fixed points are the zeros of {lean}`v`, with the indices of
+the zeros as Lefschetz signs. -/
 theorem finsum_zeroSign_eq_globalFixedPointIndex_id
     (hv : CMDiff 1 (fun x ↦ (⟨x, v x⟩ : TangentBundle I M)))
     (hnd : ∀ p, v p = 0 → zeroDet I v p ≠ 0) :

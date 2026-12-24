@@ -13,38 +13,43 @@ import Mathlib.Analysis.Calculus.ContDiff.RCLike
 import TauCeti.Analysis.Calculus.Gradient
 import TauCeti.Analysis.InnerProductSpace.Projection.Basic
 import TauCeti.MeasureTheory.Measure.Haar.Lipschitz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regular level sets have locally finite surface measure
 
-Let `u` be a real function on a finite-dimensional real inner product space `E` of dimension `n`.
-Near a point `x₀` at which `u` is strictly differentiable with nonzero gradient (for instance,
-`C¹` with nonzero gradient), the level set `{x | u x = u x₀}` is a Lipschitz graph over the
-hyperplane `(ℝ ∙ ∇u(x₀))ᗮ` orthogonal to the gradient, with slope as small as we like
-(`HasStrictFDerivAt.exists_isOrthogonalLipschitzGraph_setOf_eq_inter_ball`).
-Indeed, by strict differentiability, for two points `x, y` of the level set close to `x₀`,
-`|⟪∇u(x₀), y - x⟫| = |u y - u x - Du(x₀) (y - x)|` is small compared with `‖∇u(x₀)‖ ‖y - x‖`, so
-every chord of the level set is almost orthogonal to `∇u(x₀)`.
+Let $`u` be a real function on a finite-dimensional real inner product space $`E` of dimension $`n`.
+Near a point $`x_0` at which $`u` is strictly differentiable with nonzero gradient (for instance,
+$`C^1` with nonzero gradient), the level set $`\{x \mid u(x) = u(x_0)\}` is a Lipschitz graph over
+the hyperplane $`(\mathbb{R} \cdot \nabla u(x_0))^\perp` orthogonal to the gradient, with slope as
+small as we like
+({forward}`HasStrictFDerivAt.exists_isOrthogonalLipschitzGraph_setOf_eq_inter_ball`). Indeed, by
+strict differentiability, for two points $`x, y` of the level set close to $`x_0`,
+$`|\langle \nabla u(x_0), y - x \rangle| = |u(y) - u(x) - Du(x_0)(y - x)|` is small compared with
+$`\|\nabla u(x_0)\| \|y - x\|`, so every chord of the level set is almost orthogonal to
+$`\nabla u(x_0)`.
 
-Orthogonal projection onto the hyperplane is then injective on the level set with Lipschitz
-inverse, so the `(n - 1)`-dimensional Hausdorff measure `Hⁿ⁻¹ = μHE[n - 1]` of the level set
-near `x₀` is at most a constant times the volume of a ball in the hyperplane. By compactness,
-if `u` is `C¹` on an open set `U` and `t` is a regular level of `u` on `U`, then the level set
-`{x | u x = t}` has finite `Hⁿ⁻¹` measure in every compact subset of `U`
-(`ContDiffOn.euclideanHausdorffMeasure_setOf_eq_inter_ne_top`). This is the finiteness that
+Orthogonal projection onto the hyperplane is then injective on the level set with Lipschitz inverse,
+so the $`(n - 1)`-dimensional Hausdorff measure $`H^{n-1}` = {forward_lean}`μHE[n - 1]` of the level
+set near $`x_0` is at most a constant times the volume of a ball in the hyperplane. By compactness,
+if $`u` is $`C^1` on an open set $`U` and $`t` is a regular level of $`u` on $`U`, then the level
+set $`\{x \mid u(x) = t\}` has finite $`H^{n-1}` measure in every compact subset of $`U`
+({forward}`ContDiffOn.euclideanHausdorffMeasure_setOf_eq_inter_ne_top`). This is the finiteness that
 makes regular superlevel sets have locally finite perimeter.
 
 ## Main results
 
-* `HasStrictFDerivAt.exists_isOrthogonalLipschitzGraph_setOf_eq_inter_ball`: near a regular
-  point, a level set is an orthogonal `K`-Lipschitz graph over the hyperplane orthogonal to the
-  gradient, for every slope `K > 0`.
-* `ContDiffOn.euclideanHausdorffMeasure_setOf_eq_inter_ne_top`: a regular level set of a `C¹`
-  function has finite `Hⁿ⁻¹` measure in each compact subset of the domain.
+* {forward}`HasStrictFDerivAt.exists_isOrthogonalLipschitzGraph_setOf_eq_inter_ball`: near a regular
+  point, a level set is an orthogonal $`K`-Lipschitz graph over the hyperplane orthogonal to the
+  gradient, for every slope $`K > 0`.
+* {forward}`ContDiffOn.euclideanHausdorffMeasure_setOf_eq_inter_ne_top`: a regular level set of a
+  $`C^1` function has finite $`H^{n-1}` measure in each compact subset of the domain.
 
 ## References
 
-* L. C. Evans, R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, revised
+* L. C. Evans, R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, revised
   edition, §3.3 (the area formula, which computes the surface measure of Lipschitz graphs).
 -/
 
@@ -57,10 +62,10 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {u : E →
 
 namespace HasStrictFDerivAt
 
-/-- **Regular level sets are locally flat Lipschitz graphs.** If `u` is strictly differentiable at
-`x₀` with nonzero derivative, then for every slope `K > 0` there is `r > 0` such that the part of
-the level set `{x | u x = u x₀}` in `ball x₀ r` is an orthogonal `K`-Lipschitz graph over the
-hyperplane orthogonal to the gradient `∇u(x₀)`. -/
+/-- *Regular level sets are locally flat Lipschitz graphs.* If {lean}`u` is strictly differentiable
+at {lean}`x₀` with nonzero derivative, then for every slope $`K > 0` there is $`r > 0` such that the
+part of the level set {lean}`{x | u x = u x₀}` in $`\operatorname{ball}(x_0, r)` is an orthogonal
+{lean}`K`-Lipschitz graph over the hyperplane orthogonal to the gradient $`\nabla u(x_0)`. -/
 theorem exists_isOrthogonalLipschitzGraph_setOf_eq_inter_ball [CompleteSpace E]
     {L : E →L[ℝ] ℝ} (hu : HasStrictFDerivAt u L x₀) (hL : L ≠ 0) {K : ℝ≥0} (hK : 0 < K) :
     ∃ r > 0, IsOrthogonalLipschitzGraph (ℝ ∙ ∇ u x₀)ᗮ ({x | u x = u x₀} ∩ ball x₀ r) K := by
@@ -89,7 +94,7 @@ namespace ContDiffOn
 
 variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
 
-/-- Near a regular point, the level set through it has finite `Hⁿ⁻¹` measure in a small ball. -/
+/-- Near a regular point, the level set through it has finite $`H^{n-1}` measure in a small ball. -/
 private theorem exists_euclideanHausdorffMeasure_setOf_eq_inter_ball_ne_top {L : E →L[ℝ] ℝ}
     (hu : HasStrictFDerivAt u L x₀) (hL : L ≠ 0) :
     ∃ r > 0, μHE[finrank ℝ E - 1] ({x | u x = u x₀} ∩ ball x₀ r) ≠ ∞ := by
@@ -111,10 +116,10 @@ private theorem exists_euclideanHausdorffMeasure_setOf_eq_inter_ball_ne_top {L :
   rw [hdim, InnerProductSpace.euclideanHausdorffMeasure_eq_volume]
   exact measure_ball_lt_top.ne
 
-/-- **Regular level sets have locally finite surface measure.** If `u` is `C¹` on an open set
-`U` and `t` is a regular level of `u` on `U`, so that `u` has nonzero derivative at every point of
-`U` where `u = t`, then for every compact `K ⊆ U` the level set `{x | u x = t}` has finite
-`(n - 1)`-dimensional Hausdorff measure in `K`. -/
+/-- *Regular level sets have locally finite surface measure.* If {lean}`u` is $`C^1` on an open set
+{lean}`U` and {lean}`t` is a regular level of {lean}`u` on {lean}`U`, so that {lean}`u` has nonzero
+derivative at every point of {lean}`U` where $`u = t`, then for every compact $`K \subseteq U` the
+level set {lean}`{x | u x = t}` has finite $`(n - 1)`-dimensional Hausdorff measure in {lean}`K`. -/
 theorem euclideanHausdorffMeasure_setOf_eq_inter_ne_top {U : Set E} (hu : ContDiffOn ℝ 1 u U)
     (hU : IsOpen U) {t : ℝ} (hreg : ∀ x ∈ U, u x = t → fderiv ℝ u x ≠ 0) {K : Set E}
     (hK : IsCompact K) (hKU : K ⊆ U) :

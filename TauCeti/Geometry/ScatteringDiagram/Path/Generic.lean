@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Normed.Affine.Generic
 public import TauCeti.Geometry.ScatteringDiagram.SingularSupport
 
+set_option doc.verso true
+
 /-!
 # Transverse segments from allowed wall endpoints
 
@@ -16,10 +18,13 @@ all walls can be joined to a freely chosen vertex by segments transverse to ever
 wall. The vertex lies off every wall and may be chosen in any nonempty open set.
 The full affine lines avoid the actual singular support.
 
-Adapted from `Mei/Geometry/Convex/Polyhedron/GenericPath.lean` in
+Adapted from [Mei/Geometry/Convex/Polyhedron/GenericPath.lean][GenericPath] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`a79c57178cc83666fc244ca6e6eeaa722e9b8bc7` (Apache 2.0).
+[a79c57178cc83666fc244ca6e6eeaa722e9b8bc7][Mei-a79c571] (Apache 2.0).
 Original copyright (c) 2026 Mei contributors; original author: Codex.
+
+[GenericPath]: https://github.com/yuma-mizuno-lean/Mei/blob/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7/Mei/Geometry/Convex/Polyhedron/GenericPath.lean
+[Mei-a79c571]: https://github.com/yuma-mizuno-lean/Mei/tree/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7
 -/
 
 public section

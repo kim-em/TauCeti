@@ -10,26 +10,30 @@ public import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Normalization.F
 import TauCeti.Geometry.Manifold.IsManifold.Basic
 import TauCeti.Geometry.RicciFlow.Volume.FixedSet
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Volume normalization of Ricci flow
 
-On a nonempty compact manifold of positive dimension, scale each metric by
-`(V₀ / V(t)) ^ (2 / n)` to fix its volume. The mean scalar curvature determines
-the logarithmic derivative of this factor along a Ricci flow. The normalized
-clock `volumeNormalizedTime` integrates the scale from the reference time.
-Its inverse `volumeNormalizedTimeInv` is smooth on the image of the original
-open interval. Composing the rescaled metrics with this inverse gives
-`volumeNormalizedFamily`.
+On a nonempty compact manifold of positive dimension, scale each metric by $`(V_0 / V(t))^{2 / n}`
+to fix its volume. The mean scalar curvature determines the logarithmic derivative of this factor
+along a Ricci flow. The normalized clock
+{forward}`Bundle.ContMDiffRiemannianMetric.volumeNormalizedTime` integrates the scale from the
+reference time. Its inverse {forward}`Bundle.ContMDiffRiemannianMetric.volumeNormalizedTimeInv` is
+smooth on the image of the original open interval. Composing the rescaled metrics with this inverse
+gives {forward}`Bundle.ContMDiffRiemannianMetric.volumeNormalizedFamily`.
 
-`IsRicciFlowOn.isVolumeNormalizedRicciFlowOn_volumeNormalizedFamily` proves
-`IsVolumeNormalizedRicciFlowOn` for the new family, with metric velocity
-`-2 Ric + (2 / n) avg g`, where `avg` is its mean scalar curvature.
-In positive dimension the normalized family has the reference volume at every time.
+{forward (full := TauCeti.IsRicciFlowOn.isVolumeNormalizedRicciFlowOn_volumeNormalizedFamily)}`IsRicciFlowOn.isVolumeNormalizedRicciFlowOn_volumeNormalizedFamily`
+proves {forward (full := TauCeti.IsVolumeNormalizedRicciFlowOn)}`IsVolumeNormalizedRicciFlowOn` for
+the new family, with metric velocity $`-2 \operatorname{Ric} + (2 / n) \operatorname{avg} g`, where
+$`\operatorname{avg}` is its mean scalar curvature. In positive dimension the normalized family has
+the reference volume at every time.
 
 ## References
 
-* P. Topping, *Lectures on the Ricci Flow*, §1.2.3.
+* P. Topping, _Lectures on the Ricci Flow_, §1.2.3.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/

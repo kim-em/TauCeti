@@ -6,30 +6,35 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Neuromanifold.Polynomial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Joint polynomial models from polynomial coefficient coordinates
 
-A model can be supplied by polynomial functions of the parameters for each monomial
-coefficient, instead of by a polynomial jointly in parameters and inputs.
-`polynomialFromCoefficients` converts these finite coordinates into a joint polynomial tuple.
-The input-degree bound is at most the supplied bound, and specializing and collecting
-coefficients recovers the supplied coordinates, even when some coefficients vanish.
+A model can be supplied by polynomial functions of the parameters for each monomial coefficient,
+instead of by a polynomial jointly in parameters and inputs.
+{forward (full := TauCeti.Neuromanifold.polynomialFromCoefficients)}`polynomialFromCoefficients`
+converts these finite coordinates into a joint polynomial tuple. The input-degree bound is at most
+the supplied bound, and specializing and collecting coefficients recovers the supplied coordinates,
+even when some coefficients vanish.
 
-`polynomialRealization_polynomialFromCoefficients` identifies its realization with evaluation
-of the bounded-degree polynomial tuple having the prescribed coefficients.
-`polynomialCoefficientMap_polynomialFromCoefficients_coe` is the round-trip law: after forgetting
-the possibly smaller inferred degree bound, extraction returns that same tuple.
-For coefficient maps supplied in arbitrary finite linear coordinates, see
-`TauCeti.Geometry.Neuromanifold.Polynomial.LinearPresentation`.
-All statements hold over commutative semirings; faithfulness of evaluation over infinite domains
-is provided separately by `MvPolynomial.tupleEvaluation_injective`.
+{forward (full := TauCeti.Neuromanifold.polynomialRealization_polynomialFromCoefficients)}`polynomialRealization_polynomialFromCoefficients`
+identifies its realization with evaluation of the bounded-degree polynomial tuple having the
+prescribed coefficients.
+{forward (full := TauCeti.Neuromanifold.polynomialCoefficientMap_polynomialFromCoefficients_coe)}`polynomialCoefficientMap_polynomialFromCoefficients_coe`
+is the round-trip law: after forgetting the possibly smaller inferred degree bound, extraction
+returns that same tuple. For coefficient maps supplied in arbitrary finite linear coordinates, see
+{module -checked}`TauCeti.Geometry.Neuromanifold.Polynomial.LinearPresentation`. All statements hold
+over commutative semirings; faithfulness of evaluation over infinite domains is provided separately
+by {name}`MvPolynomial.tupleEvaluation_injective`.
 
 The coefficient/function viewpoint follows Marchetti–Shahverdi–Mereta–Trager–Kohn,
-*Algebra Unveils Deep Learning — An Invitation to Neuroalgebraic Geometry*,
+_Algebra Unveils Deep Learning — An Invitation to Neuroalgebraic Geometry_,
 [arXiv:2501.18915v2](https://arxiv.org/abs/2501.18915v2), §3.1.
-The construction uses the inverse of Mathlib's `MvPolynomial.sumAlgEquiv` and the existing
-`MvPolynomial.boundedCoefficientEquiv`, rather than a new polynomial representation.
+The construction uses the inverse of Mathlib's {name}`MvPolynomial.sumAlgEquiv` and the existing
+{name}`MvPolynomial.boundedCoefficientEquiv`, rather than a new polynomial representation.
 -/
 
 public section
@@ -42,8 +47,8 @@ open MvPolynomial
 
 variable {K W X J : Type*} [CommSemiring K] [Finite X] {d : ℕ}
 
-/-- Assemble polynomial functions for the monomial coefficients into a jointly polynomial
-model. The coordinates are indexed by an output and an input exponent of degree at most `d`. -/
+/-- Assemble polynomial functions for the monomial coefficients into a jointly polynomial model. The
+coordinates are indexed by an output and an input exponent of degree at most {lean}`d`. -/
 def polynomialFromCoefficients
     (Q : J × {a : X →₀ ℕ // a.degree ≤ d} → MvPolynomial W K) :
     J → MvPolynomial (W ⊕ X) K :=
@@ -104,7 +109,7 @@ theorem polynomialRealization_polynomialFromCoefficients
     map_inputPolynomial_polynomialFromCoefficients, tupleEvaluation_apply]
 
 /-- Extraction after assembly returns the supplied coefficient tuple. The coercion forgets
-only the inferred degree bound, which can be smaller than `d`. -/
+only the inferred degree bound, which can be smaller than {lean}`d`. -/
 theorem polynomialCoefficientMap_polynomialFromCoefficients_coe [Fintype J]
     (Q : J × {a : X →₀ ℕ // a.degree ≤ d} → MvPolynomial W K) (w : W → K) (j : J) :
     (polynomialCoefficientMap (polynomialFromCoefficients Q) w j : MvPolynomial X K) =

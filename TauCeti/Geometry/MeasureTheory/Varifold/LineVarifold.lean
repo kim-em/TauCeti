@@ -12,44 +12,53 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 import Mathlib.LinearAlgebra.Trace
 import TauCeti.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A varifold on a line with a constant plane, and the vertical lift
 
-Let `E` be a finite-dimensional real inner product space. For `a, u ∈ E` with `u ≠ 0` and a plane
-`P ∈ G(E, k)`, the varifold `Euclidean.lineVarifold a u P` is the image of Lebesgue measure on `ℝ`
-under `t ↦ (a + t u, P)`: its weight is carried by the line `a + ℝu`, and every point carries the
-same plane `P`. Its first variation is `δV(X) = ∫ tr (P ∘ DX(a + t u)) dt`
-(`Euclidean.firstVariation_lineVarifold_apply`).
+Let $`E` be a finite-dimensional real inner product space. For $`a, u \in E` with $`u \ne 0` and a
+plane $`P \in G(E, k)`, the varifold {forward}`Euclidean.lineVarifold` $`a`, $`u`, $`P` is the image
+of Lebesgue measure on $`\mathbb{R}` under $`t \mapsto (a + t u, P)`: its weight is carried by the
+line $`a + \mathbb{R}u`, and every point carries the same plane $`P`. Its first variation is
+$`\delta V(X) = \int \operatorname{tr}(P \circ DX(a + t u))\, dt`
+({forward}`Euclidean.firstVariation_lineVarifold_apply`).
 
-The *vertical lift* `Euclidean.verticalLift a u w` of the line is the case where `P` is the line
-`span {w}`, for any `w ≠ 0`. When `w` is a unit vector orthogonal to `u`, it does not have locally
-bounded first variation: for a `C¹` function `ψ` of compact support, the fields
-`X_n(y) = n⁻¹ ψ(y) sin(n ⟪w, y - a⟫) w` satisfy `‖X_n‖ ≤ |n|⁻¹ sup |ψ|` while
-`δV(X_n) = ∫ ψ(a + t u) dt` for every `n ≠ 0`
-(`Euclidean.firstVariation_verticalLift_verticalField`).
-Hence no bound `|δV(X)| ≤ C sup |X|` holds for the fields supported in any closed ball
-`closedBall a r` centred at `a` (`Euclidean.not_exists_abs_firstVariation_verticalLift_le`).
+The _vertical lift_ {forward}`Euclidean.verticalLift` $`a`, $`u`, $`w` of the line is the case where
+$`P` is the line $`\operatorname{span}\{w\}`, for any $`w \ne 0`. When $`w` is a unit vector
+orthogonal to $`u`, it does not have locally bounded first variation: for a $`C^1` function $`\psi`
+of compact support, the fields $`X_n(y) = n^{-1} \psi(y) \sin(n \langle w, y - a\rangle) w` satisfy
+$`\|X_n\| \le |n|^{-1} \sup |\psi|` while $`\delta V(X_n) = \int \psi(a + t u)\, dt` for every
+$`n \ne 0` ({forward}`Euclidean.firstVariation_verticalLift_verticalField`). Hence no bound
+$`|\delta V(X)| \le C \sup |X|` holds for the fields supported in any closed ball
+$`\operatorname{closedBall}(a, r)` centred at $`a`
+({forward}`Euclidean.not_exists_abs_firstVariation_verticalLift_le`).
 
 ## Main definitions
 
-* `Euclidean.lineVarifoldParam a u P`: the parametrization `t ↦ (a + t u, P)`.
-* `Euclidean.lineVarifold a u P`: the line `a + ℝu`, parametrized by Lebesgue measure, with the
-  constant plane `P`.
-* `Euclidean.verticalLift a u w`: the line `a + ℝu` with the constant plane `span {w}`.
+* {forward}`Euclidean.lineVarifoldParam` $`a`, $`u`, $`P`: the parametrization
+  $`t \mapsto (a + t u, P)`.
+* {forward}`Euclidean.lineVarifold` $`a`, $`u`, $`P`: the line $`a + \mathbb{R}u`, parametrized by
+  Lebesgue measure, with the constant plane $`P`.
+* {forward}`Euclidean.verticalLift` $`a`, $`u`, $`w`: the line $`a + \mathbb{R}u` with the constant
+  plane $`\operatorname{span}\{w\}`.
 
 ## Main results
 
-* `Euclidean.weight_lineVarifold`: the weight of `Euclidean.lineVarifold a u P` is Lebesgue
-  measure transported by `t ↦ a + t u`.
-* `Euclidean.firstVariation_lineVarifold_apply`: `δV(X) = ∫ tr (P ∘ DX(a + t u)) dt`.
-* `Euclidean.firstVariation_verticalLift_verticalField`: `δV(X_n) = ∫ ψ(a + t u) dt`.
-* `Euclidean.not_exists_abs_firstVariation_verticalLift_le`: the vertical lift does not have
-  locally bounded first variation.
+* {forward}`Euclidean.weight_lineVarifold`: the weight of {forward}`Euclidean.lineVarifold` $`a`,
+  $`u`, $`P` is Lebesgue measure transported by $`t \mapsto a + t u`.
+* {forward}`Euclidean.firstVariation_lineVarifold_apply`:
+  $`\delta V(X) = \int \operatorname{tr}(P \circ DX(a + t u))\, dt`.
+* {forward}`Euclidean.firstVariation_verticalLift_verticalField`:
+  $`\delta V(X_n) = \int \psi(a + t u)\, dt`.
+* {forward}`Euclidean.not_exists_abs_firstVariation_verticalLift_le`: the vertical lift does not
+  have locally bounded first variation.
 
 ## References
 
-* L. Simon, *Lectures on Geometric Measure Theory*, §39.
+* L. Simon, _Lectures on Geometric Measure Theory_, §39.
 -/
 
 public section
@@ -65,14 +74,15 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {k : ℕ}
 
 /-! ### The vertical fields -/
 
-/-- The vertical field `X_n(y) = n⁻¹ ψ(y) sin(n ⟪w, y - a⟫) w` of a `C¹` function `ψ` is `C¹`. -/
+/-- The vertical field $`X_n(y) = n^{-1} \psi(y) \sin(n \langle w, y - a\rangle) w` of a $`C^1`
+function {lean}`ψ` is $`C^1`. -/
 private theorem contDiff_verticalField {ψ : E → ℝ} (hψ : ContDiff ℝ 1 ψ) (a w : E) (n : ℝ) :
     ContDiff ℝ 1 fun y => (n⁻¹ * ψ y * Real.sin (n * ⟪w, y - a⟫)) • w :=
   ((contDiff_const.mul hψ).mul (Real.contDiff_sin.comp
     (contDiff_const.mul ((innerSL ℝ w).contDiff.comp (contDiff_id.sub contDiff_const))))).smul
     contDiff_const
 
-/-- The vertical field `X_n` as a test vector field, for `ψ` of class `C¹` with compact
+/-- The vertical field $`X_n` as a test vector field, for {lean}`ψ` of class $`C^1` with compact
 support. -/
 def verticalField {ψ : E → ℝ} (hψ : ContDiff ℝ 1 ψ) (hψc : HasCompactSupport ψ) (a w : E)
     (n : ℝ) : 𝓓^{1}((⊤ : Opens E), E) :=
@@ -80,20 +90,21 @@ def verticalField {ψ : E → ℝ} (hψ : ContDiff ℝ 1 ψ) (hψc : HasCompactS
     contDiff_verticalField hψ a w n,
     (hψc.mul_left.mul_right).smul_right, by simp⟩
 
-/-- The vertical field evaluates to `n⁻¹ ψ(y) sin(n ⟪w, y - a⟫) w`. -/
+/-- The vertical field evaluates to $`n^{-1} \psi(y) \sin(n \langle w, y - a\rangle) w`. -/
 @[simp]
 theorem verticalField_apply {ψ : E → ℝ} (hψ : ContDiff ℝ 1 ψ) (hψc : HasCompactSupport ψ)
     (a w : E) (n : ℝ) (y : E) :
     verticalField hψ hψc a w n y = (n⁻¹ * ψ y * Real.sin (n * ⟪w, y - a⟫)) • w :=
   (rfl)
 
-/-- As a function, the vertical field is `y ↦ n⁻¹ ψ(y) sin(n ⟪w, y - a⟫) w`. -/
+/-- As a function, the vertical field is
+$`y \mapsto n^{-1} \psi(y) \sin(n \langle w, y - a\rangle) w`. -/
 theorem coe_verticalField {ψ : E → ℝ} (hψ : ContDiff ℝ 1 ψ) (hψc : HasCompactSupport ψ)
     (a w : E) (n : ℝ) :
     ⇑(verticalField hψ hψc a w n) = fun y => (n⁻¹ * ψ y * Real.sin (n * ⟪w, y - a⟫)) • w :=
   funext (verticalField_apply hψ hψc a w n)
 
-/-- The vertical field is small: `‖X_n(y)‖ ≤ |n|⁻¹ |ψ(y)| ‖w‖`. -/
+/-- The vertical field is small: $`\|X_n(y)\| \le |n|^{-1} |\psi(y)| \|w\|`. -/
 theorem norm_verticalField_le {ψ : E → ℝ} (hψ : ContDiff ℝ 1 ψ) (hψc : HasCompactSupport ψ)
     (a w : E) (n : ℝ) (y : E) :
     ‖verticalField hψ hψc a w n y‖ ≤ |n|⁻¹ * |ψ y| * ‖w‖ := by
@@ -101,14 +112,15 @@ theorem norm_verticalField_le {ψ : E → ℝ} (hψ : ContDiff ℝ 1 ψ) (hψc :
   gcongr ?_ * _
   exact mul_le_of_le_one_right (by positivity) (Real.abs_sin_le_one _)
 
-/-- The vertical field is supported where `ψ` is: `tsupport X_n ⊆ tsupport ψ`. -/
+/-- The vertical field is supported where {lean}`ψ` is:
+$`\operatorname{tsupport}(X_n) \subseteq \operatorname{tsupport}(\psi)`. -/
 theorem tsupport_verticalField_subset {ψ : E → ℝ} (hψ : ContDiff ℝ 1 ψ)
     (hψc : HasCompactSupport ψ) (a w : E) (n : ℝ) :
     tsupport (verticalField hψ hψc a w n) ⊆ tsupport ψ :=
   closure_mono fun y hy => by_contra fun hψy => hy (by simp [Function.notMem_support.1 hψy])
 
-/-- Along the line `a + ℝu` with `u ⊥ w`, the tangential divergence of the vertical field along
-the line spanned by `w` is `ψ`. -/
+/-- Along the line $`a + \mathbb{R}u` with $`u \bot w`, the tangential divergence of the vertical
+field along the line spanned by {lean}`w` is {lean}`ψ`. -/
 private theorem tangentialDivergence_verticalField [FiniteDimensional ℝ E] {ψ : E → ℝ}
     (hψ : ContDiff ℝ 1 ψ)
     (hψc : HasCompactSupport ψ) {a u w : E} (huw : ⟪w, u⟫ = 0) (hw : ‖w‖ = 1) {n : ℝ}
@@ -142,19 +154,19 @@ private theorem tangentialDivergence_verticalField [FiniteDimensional ℝ E] {ψ
 
 variable [FiniteDimensional ℝ E]
 
-/-- The parametrization `t ↦ (a + t u, P)` of the line `a + ℝu` carrying the constant plane
-`P`. -/
+/-- The parametrization $`t \mapsto (a + t u, P)` of the line $`a + \mathbb{R}u` carrying the
+constant plane {lean}`P`. -/
 def lineVarifoldParam (a u : E) (P : grassmannian ℝ E k) :
     ℝ → (⊤ : Opens E) × grassmannian ℝ E k :=
   fun t => (⟨a + t • u, by simp⟩, P)
 
-/-- The parametrization of the line varifold evaluates to `(a + t u, P)`. -/
+/-- The parametrization of the line varifold evaluates to $`(a + t u, P)`. -/
 @[simp]
 theorem lineVarifoldParam_apply (a u : E) (P : grassmannian ℝ E k) (t : ℝ) :
     lineVarifoldParam a u P t = (⟨a + t • u, by simp⟩, P) :=
   (rfl)
 
-/-- The parametrization `t ↦ (a + t u, P)` of the line varifold is continuous. -/
+/-- The parametrization $`t \mapsto (a + t u, P)` of the line varifold is continuous. -/
 theorem continuous_lineVarifoldParam (a u : E) (P : grassmannian ℝ E k) :
     Continuous (lineVarifoldParam a u P) :=
   ((continuous_const.add (continuous_id.smul continuous_const)).subtype_mk fun _ => by
@@ -162,27 +174,28 @@ theorem continuous_lineVarifoldParam (a u : E) (P : grassmannian ℝ E k) :
 
 variable [MeasurableSpace E] [BorelSpace E]
 
-/-- The varifold of the line `a + ℝu`, parametrized by Lebesgue measure, carrying the constant
-plane `P` at every point: the image of Lebesgue measure under `t ↦ (a + t u, P)`. -/
+/-- The varifold of the line $`a + \mathbb{R}u`, parametrized by Lebesgue measure, carrying the
+constant plane {lean}`P` at every point: the image of Lebesgue measure under
+$`t \mapsto (a + t u, P)`. -/
 def lineVarifold (a u : E) (P : grassmannian ℝ E k) :
     Measure ((⊤ : Opens E) × grassmannian ℝ E k) :=
   (volume : Measure ℝ).map (lineVarifoldParam a u P)
 
 omit [BorelSpace E] in
-/-- The defining formula of `Euclidean.lineVarifold`. -/
+/-- The defining formula of {name}`Euclidean.lineVarifold`. -/
 theorem lineVarifold_def (a u : E) (P : grassmannian ℝ E k) :
     lineVarifold a u P = (volume : Measure ℝ).map (lineVarifoldParam a u P) := by
   rw [lineVarifold]
 
-/-- The line varifold of a measurable set `s` is the Lebesgue measure of the parameters
-`t` with `(a + t u, P) ∈ s`. -/
+/-- The line varifold of a measurable set {lean}`s` is the Lebesgue measure of the parameters
+$`t` with $`(a + t u, P) \in s`. -/
 theorem lineVarifold_apply (a u : E) (P : grassmannian ℝ E k)
     {s : Set ((⊤ : Opens E) × grassmannian ℝ E k)} (hs : MeasurableSet s) :
     lineVarifold a u P s = volume (lineVarifoldParam a u P ⁻¹' s) := by
   rw [lineVarifold_def, Measure.map_apply (continuous_lineVarifoldParam a u P).measurable hs]
 
-/-- The weight of the image of a measure `μ` on `ℝ` under `t ↦ (a + t u, P)` is the image of `μ`
-under `t ↦ a + t u`, whatever the plane `P`. -/
+/-- The weight of the image of a measure {lean}`μ` on $`\mathbb{R}` under $`t \mapsto (a + t u, P)`
+is the image of {lean}`μ` under $`t \mapsto a + t u`, whatever the plane {lean}`P`. -/
 @[simp]
 theorem weight_map_lineVarifoldParam (μ : Measure ℝ) (a u : E) (P : grassmannian ℝ E k) :
     weight (μ.map (lineVarifoldParam a u P)) = μ.map fun t => a + t • u := by
@@ -200,7 +213,7 @@ theorem weight_lineVarifold (a u : E) (P : grassmannian ℝ E k) :
   rw [lineVarifold_def, weight_map_lineVarifoldParam]
 
 /-- Integrating against the line varifold is integrating along the parametrization
-`t ↦ (a + t u, P)`. -/
+$`t \mapsto (a + t u, P)`. -/
 theorem integral_lineVarifold {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] (a u : E)
     (P : grassmannian ℝ E k) {f : (⊤ : Opens E) × grassmannian ℝ E k → F}
     (hf : AEStronglyMeasurable f (lineVarifold a u P)) :
@@ -208,8 +221,8 @@ theorem integral_lineVarifold {F : Type*} [NormedAddCommGroup F] [NormedSpace �
   rw [lineVarifold_def] at hf ⊢
   exact integral_map (continuous_lineVarifoldParam a u P).aemeasurable hf
 
-/-- Scaling the direction of a line varifold by `c ≠ 0` reparametrizes the line by `t ↦ c t`,
-which scales the varifold by `|c|⁻¹`. -/
+/-- Scaling the direction of a line varifold by $`c \ne 0` reparametrizes the line by
+$`t \mapsto c t`, which scales the varifold by {lean}`|c|⁻¹`. -/
 theorem lineVarifold_smul_direction (a u : E) (P : grassmannian ℝ E k) {c : ℝ} (hc : c ≠ 0) :
     lineVarifold a (c • u) P = ENNReal.ofReal |c⁻¹| • lineVarifold a u P := by
   have hparam : lineVarifoldParam a (c • u) P = lineVarifoldParam a u P ∘ (c * ·) := by
@@ -229,7 +242,8 @@ theorem isFiniteMeasureOnCompacts_lineVarifold {a u : E} (hu : u ≠ 0) (P : gra
       ((hK.image continuous_fst).image continuous_subtypeVal)).measure_lt_top
   exact ⟨_, ⟨_, ht, rfl⟩, rfl⟩
 
-/-- **The first variation of a line varifold** is `δV(X) = ∫ tr (P ∘ DX(a + t u)) dt`. -/
+/-- *The first variation of a line varifold* is
+$`\delta V(X) = \int \operatorname{tr}(P \circ DX(a + t u))\, dt`. -/
 theorem firstVariation_lineVarifold_apply {a u : E} (hu : u ≠ 0) (P : grassmannian ℝ E k)
     (X : 𝓓^{1}((⊤ : Opens E), E)) :
     firstVariation (lineVarifold a u P) X = ∫ t : ℝ, tangentialDivergence X (a + t • u) P := by
@@ -238,13 +252,13 @@ theorem firstVariation_lineVarifold_apply {a u : E} (hu : u ≠ 0) (P : grassman
     integral_lineVarifold a u P (integrable_tangentialDivergence X).aestronglyMeasurable]
   simp only [lineVarifoldParam_apply]
 
-/-- The *vertical lift* of the line `a + ℝu` along `w ≠ 0`: the line varifold carrying the
-constant plane `span {w}` at every point. -/
+/-- The _vertical lift_ of the line $`a + \mathbb{R}u` along $`w \ne 0`: the line varifold carrying
+the constant plane $`\operatorname{span}\{w\}` at every point. -/
 def verticalLift (a u w : E) (hw : w ≠ 0) : Measure ((⊤ : Opens E) × grassmannian ℝ E 1) :=
   lineVarifold a u (grassmannian.spanLine ℝ w hw)
 
 omit [BorelSpace E] in
-/-- The defining formula of `Euclidean.verticalLift`. -/
+/-- The defining formula of {name}`Euclidean.verticalLift`. -/
 theorem verticalLift_def (a u w : E) (hw : w ≠ 0) :
     verticalLift a u w hw = lineVarifold a u (grassmannian.spanLine ℝ w hw) := by
   rw [verticalLift]
@@ -255,9 +269,10 @@ theorem isFiniteMeasureOnCompacts_verticalLift {a u w : E} (hu : u ≠ 0) (hw : 
   rw [verticalLift_def]
   exact isFiniteMeasureOnCompacts_lineVarifold hu _
 
-/-- **The first variation of the vertical lift on the vertical fields.** For the line `a + ℝu`
-with the constant plane `span {w}`, `w` a unit vector orthogonal to `u ≠ 0`, the vertical field
-`X_n` has `δV(X_n) = ∫ ψ(a + t u) dt` for every `n ≠ 0`, although `‖X_n‖ ≤ |n|⁻¹ sup |ψ|`. -/
+/-- *The first variation of the vertical lift on the vertical fields.* For the line
+$`a + \mathbb{R}u` with the constant plane $`\operatorname{span}\{w\}`, {lean}`w` a unit vector
+orthogonal to $`u \ne 0`, the vertical field $`X_n` has $`\delta V(X_n) = \int \psi(a + t u)\, dt`
+for every $`n \ne 0`, although $`\|X_n\| \le |n|^{-1} \sup |\psi|`. -/
 theorem firstVariation_verticalLift_verticalField {ψ : E → ℝ} (hψ : ContDiff ℝ 1 ψ)
     (hψc : HasCompactSupport ψ) {a u w : E} (hu : u ≠ 0) (huw : ⟪w, u⟫ = 0) (hw : ‖w‖ = 1)
     {n : ℝ} (hn : n ≠ 0) :
@@ -267,10 +282,10 @@ theorem firstVariation_verticalLift_verticalField {ψ : E → ℝ} (hψ : ContDi
   exact integral_congr_ae (ae_of_all _ fun t =>
     tangentialDivergence_verticalField hψ hψc huw hw hn t)
 
-/-- **The vertical lift does not have locally bounded first variation.** For the line `a + ℝu`
-with the constant plane `span {w}`, `w` a unit vector orthogonal to `u ≠ 0`, and any `r > 0`,
-there is no constant `C` with `|δV(X)| ≤ C M` for every `C¹` field `X` supported in
-`closedBall a r` with `‖X‖ ≤ M`. -/
+/-- *The vertical lift does not have locally bounded first variation.* For the line
+$`a + \mathbb{R}u` with the constant plane $`\operatorname{span}\{w\}`, {lean}`w` a unit vector
+orthogonal to $`u \ne 0`, and any $`r > 0`, there is no constant $`C` with $`|\delta V(X)| \le C M`
+for every $`C^1` field $`X` supported in {lean}`closedBall a r` with $`\|X\| \le M`. -/
 theorem not_exists_abs_firstVariation_verticalLift_le {a u w : E} (hu : u ≠ 0)
     (huw : ⟪w, u⟫ = 0) (hw : ‖w‖ = 1) {r : ℝ} (hr : 0 < r) :
     ¬∃ C : ℝ, ∀ X : 𝓓^{1}((⊤ : Opens E), E), tsupport X ⊆ closedBall a r → ∀ M : ℝ,

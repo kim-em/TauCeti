@@ -14,6 +14,8 @@ public import TauCeti.Geometry.Shimura.ShimuraData.AdjointHodge
 public import TauCeti.Geometry.Shimura.ShimuraData.ConjugacyClass
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Kernel.Preimage
 
+set_option doc.verso true
+
 /-!
 # Pure Shimura data
 
@@ -23,7 +25,7 @@ We use the represented quotient by the scheme-theoretic center to test the Carta
 rational nontriviality conditions. Morphisms are rational group homomorphisms preserving
 the marked conjugacy class, and their maps on points are given by composition.
 
-See J. S. Milne, *Introduction to Shimura Varieties*, Definitions 5.5 and 5.15.
+See J. S. Milne, _Introduction to Shimura Varieties_, Definitions 5.5 and 5.15.
 -/
 
 public section

@@ -13,6 +13,9 @@ import TauCeti.Analysis.Convex.Intrinsic
 import TauCeti.Combinatorics.Quiver.Vertices
 import TauCeti.LinearAlgebra.Dual.Lemmas
 import TauCeti.RingTheory.SimpleModule.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stability of signed wall crossings and transfer of loop consistency
@@ -29,26 +32,30 @@ crossing word.
 
 Uniform translation preserves every segment velocity, so sufficiently small uniform
 translations preserve the signed crossing events for arbitrary functionals without any
-kernel hypothesis. Combined with `TauCeti.CommonWallComplement`, a nonempty vertex list
+kernel hypothesis. Combined with {name}`TauCeti.CommonWallComplement`, a nonempty vertex list
 shared across finitely many finite subfamilies of a countable family of codimension-one
 polyhedra can be uniformly translated to a common admissible path for all families while
 preserving the signed crossing events (or crossing words, for finite polyhedral complexes)
 at every tested index.
 
-Stability of the product and density of admissible interior vertices transfer the identity
-product for loops along a prefunctor preserving vertex positions. Restriction and refinement
-use `wallPathProduct_eq_one_of_mapPath` to transfer consistency.
+Stability of the product and density of admissible interior vertices transfer the identity product
+for loops along a prefunctor preserving vertex positions. Restriction and refinement use
+{forward (full := Quiver.Path.wallPathProduct_eq_one_of_mapPath)}`wallPathProduct_eq_one_of_mapPath`
+to transfer consistency.
 
 ## Attribution
 
-Adapted from `Mei/Geometry/Convex/Polyhedron/Perturbation.lean`,
-`Mei/Geometry/Convex/Polyhedron/Path/Perturbation.lean`,
-`Mei/Geometry/Convex/Polyhedron/CommonPath.lean`, and
-`Mei/Geometry/Convex/PolyhedralComplex/CommonPerturbation.lean` in
+Adapted from Mei/Geometry/Convex/Polyhedron/Perturbation.lean,
+Mei/Geometry/Convex/Polyhedron/Path/Perturbation.lean,
+Mei/Geometry/Convex/Polyhedron/CommonPath.lean, and
+Mei/Geometry/Convex/PolyhedralComplex/CommonPerturbation.lean in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commits
-`b8e87a259d4a511370e5f8365cc9bc604614d979` and
-`89e818a8131530bb5a695081c1a5b01653ff6fea` (Apache 2.0).
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] and
+[89e818a8131530bb5a695081c1a5b01653ff6fea][Mei-89e818a] (Apache 2.0).
 Original copyright (c) 2026 Mei contributors. Original authors: Codex, Claude.
+
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
+[Mei-89e818a]: https://github.com/yuma-mizuno-lean/Mei/tree/89e818a8131530bb5a695081c1a5b01653ff6fea
 -/
 
 public section
@@ -423,7 +430,7 @@ theorem exists_pos_signedCrossingEvents_eq_of_forall₂_dist_lt (p : AdmissibleP
 
 omit [FiniteDimensional ℝ V] in
 /-- Sufficiently small uniform translations of an admissible polygonal path preserve its signed
-crossing events for arbitrary functionals, without assuming any kernel condition on `ν` or
+crossing events for arbitrary functionals, without assuming any kernel condition on {lean}`ν` or
 closedness of the walls. -/
 theorem exists_pos_signedCrossingEvents_eq_of_translate (p : AdmissiblePLPath x y)
     (hdim : ∀ i, Module.finrank ℝ (affineSpan ℝ (W i)).direction + 1 = Module.finrank ℝ V)
@@ -496,8 +503,8 @@ theorem exists_pos_wallPathProduct_eq_of_forall₂_dist_lt {G : Type*} [Group G]
   obtain ⟨ε, hε, hq⟩ := p.exists_pos_signedCrossingEvents_eq_of_forall₂_dist_lt ν hν
   exact ⟨ε, hε, fun q h => q.wallPathProduct_eq_of_signedCrossingEvents_eq ν label hcomm p (hq q h)⟩
 
-/-- If every loop based at a lift of `x` maps to a loop of product one, the same holds at
-`x` whenever the prefunctor preserves vertex values. The source walls form a finite family
+/-- If every loop based at a lift of {lean}`x` maps to a loop of product one, the same holds at
+{lean}`x` whenever the prefunctor preserves vertex values. The source walls form a finite family
 of codimension-one polyhedra. The directions of the target walls contain the kernels of the
 corresponding normals. -/
 theorem wallPathProduct_eq_one_of_mapPath {G κ : Type*} [Group G] [Finite κ]

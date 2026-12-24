@@ -7,18 +7,20 @@ module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.ContractedBianchi
 
+set_option doc.verso true
+
 /-!
 # Hamilton's three-tensor
 
 The antisymmetrized covariant derivative of Ricci curvature appears in the mixed
 term of Hamilton's matrix Harnack quadratic. Its trace is half the scalar-curvature
 differential by the contracted second Bianchi identity.
-If the two relevant Ricci derivative evaluations are bounded in absolute value by `K`,
-the corresponding mixed coefficient is bounded by `2 * K`.
+If the two relevant Ricci derivative evaluations are bounded in absolute value by $`K`,
+the corresponding mixed coefficient is bounded by $`2 \cdot K`.
 
 ## References
 
-* B. Kleiner and J. Lott, *Notes on Perelman's papers*, Appendix F.
+* B. Kleiner and J. Lott, _Notes on Perelman's papers_, Appendix F.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/
@@ -49,7 +51,8 @@ def harnackPTrilin (x : M) :
   let D' := LinearMap.lflip.toLinearMap.comp D
   D'.flip - D'
 
-/-- Hamilton's three-tensor is `P(u, v, w) = (∇ᵤ Ric)(v,w) - (∇ᵥ Ric)(u,w)`. -/
+/-- Hamilton's three-tensor is
+$`P(u, v, w) = (\nabla_u \operatorname{Ric})(v, w) - (\nabla_v \operatorname{Ric})(u, w)`. -/
 def harnackP (x : M) (u v w : TangentSpace I x) : ℝ :=
   cov.harnackPTrilin x u v w
 

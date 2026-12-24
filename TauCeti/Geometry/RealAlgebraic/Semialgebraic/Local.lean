@@ -8,18 +8,21 @@ module
 public import Mathlib.Topology.Algebra.MvPolynomial
 public import TauCeti.Geometry.RealAlgebraic.Semialgebraic.Topology
 public import TauCeti.Geometry.RealAnalytic.Semianalytic.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Locally semialgebraic sets
 
-A subset `s` of the real coordinate space `σ → ℝ` is *semialgebraic at* a point `x`
-(`TauCeti.SemialgebraicAt`) if `x` has an open semialgebraic neighbourhood `U` such that `s ∩ U` is
-semialgebraic. The set `s` is *locally semialgebraic* (`TauCeti.IsLocallySemialgebraic`) if it is
-semialgebraic at every point of the ambient space, including the points of its frontier that lie
-outside `s`. The metric characterization of semialgebraicity at a point and the operations
-taking closures, interiors and frontiers assume that `σ` is finite. For instance, the set of
-integer points of the real line is locally semialgebraic but, having infinitely many connected
-components, it is not semialgebraic.
+A subset $`s` of the real coordinate space $`\sigma \to \mathbb{R}` is _semialgebraic at_ a point
+$`x` ({forward}`TauCeti.SemialgebraicAt`) if $`x` has an open semialgebraic neighbourhood $`U` such
+that $`s \cap U` is semialgebraic. The set $`s` is _locally semialgebraic_
+({forward}`TauCeti.IsLocallySemialgebraic`) if it is semialgebraic at every point of the ambient
+space, including the points of its frontier that lie outside $`s`. The metric characterization of
+semialgebraicity at a point and the operations taking closures, interiors and frontiers assume that
+$`\sigma` is finite. For instance, the set of integer points of the real line is locally
+semialgebraic but, having infinitely many connected components, it is not semialgebraic.
 
 Locally semialgebraic sets are the sets which, near every point, are cut out by finitely many
 polynomial sign conditions; they sit between semialgebraic and semianalytic sets. In Łojasiewicz's
@@ -28,32 +31,34 @@ triangulation of semianalytic sets they describe the semianalytic sets of the an
 
 ## Main declarations
 
-* `TauCeti.SemialgebraicAt s x`: `s` is semialgebraic near `x`.
-* `TauCeti.IsLocallySemialgebraic s`: `s` is semialgebraic near every point.
+* {forward_lean}`TauCeti.SemialgebraicAt s x`: $`s` is semialgebraic near $`x`.
+* {forward_lean}`TauCeti.IsLocallySemialgebraic s`: $`s` is semialgebraic near every point.
 
 ## Main results
 
-* `TauCeti.semialgebraicAt_iff_exists_ball`: it suffices to test sup-norm balls around `x`, and
-  `TauCeti.SemialgebraicAt.exists_subset`: the neighbourhood can be chosen inside any prescribed
-  neighbourhood of `x`. Being semialgebraic at `x` depends only on the germ of the set at `x`
-  (`TauCeti.SemialgebraicAt.congr`).
-* Finite Boolean operations, locally and globally: `TauCeti.isSetAlgebra_setOf_semialgebraicAt`,
-  `TauCeti.isSetAlgebra_setOf_isLocallySemialgebraic` and their named consequences, and locally
-  finite unions (`LocallyFinite.isLocallySemialgebraic_iUnion`).
-* Closures, interiors and frontiers (`TauCeti.SemialgebraicAt.closure`, …) and preimages under
-  polynomial maps (`TauCeti.SemialgebraicAt.preimage_eval`).
-* `TauCeti.IsCompact.exists_isSemialgebraic_inter`: a set semialgebraic at every point of a compact
-  set `K` meets some open semialgebraic neighbourhood of `K` in a semialgebraic set. Consequently a
-  bounded set which is semialgebraic at every point of its closure is semialgebraic
-  (`TauCeti.isSemialgebraic_of_isBounded`), so a bounded set is semialgebraic exactly when it is
-  locally semialgebraic (`Bornology.IsBounded.isSemialgebraic_iff`).
-* `TauCeti.IsLocallySemialgebraic.isSemianalytic`: locally semialgebraic sets are semianalytic.
+* {forward}`TauCeti.semialgebraicAt_iff_exists_ball`: it suffices to test sup-norm balls around
+  $`x`, and {forward}`TauCeti.SemialgebraicAt.exists_subset`: the neighbourhood can be chosen inside
+  any prescribed neighbourhood of $`x`. Being semialgebraic at $`x` depends only on the germ of the
+  set at $`x` ({forward}`TauCeti.SemialgebraicAt.congr`).
+* Finite Boolean operations, locally and globally:
+  {forward}`TauCeti.isSetAlgebra_setOf_semialgebraicAt`,
+  {forward}`TauCeti.isSetAlgebra_setOf_isLocallySemialgebraic` and their named consequences, and
+  locally finite unions ({forward}`LocallyFinite.isLocallySemialgebraic_iUnion`).
+* Closures, interiors and frontiers ({forward}`TauCeti.SemialgebraicAt.closure`, …) and preimages
+  under polynomial maps ({forward}`TauCeti.SemialgebraicAt.preimage_eval`).
+* {forward}`TauCeti.IsCompact.exists_isSemialgebraic_inter`: a set semialgebraic at every point of a
+  compact set $`K` meets some open semialgebraic neighbourhood of $`K` in a semialgebraic set.
+  Consequently a bounded set which is semialgebraic at every point of its closure is semialgebraic
+  ({forward}`TauCeti.isSemialgebraic_of_isBounded`), so a bounded set is semialgebraic exactly when
+  it is locally semialgebraic ({forward}`Bornology.IsBounded.isSemialgebraic_iff`).
+* {forward}`TauCeti.IsLocallySemialgebraic.isSemianalytic`: locally semialgebraic sets are
+  semianalytic.
 
 ## References
 
-* S. Łojasiewicz, *Triangulation of semi-analytic sets*, Annali della Scuola Normale Superiore di
+* S. Łojasiewicz, _Triangulation of semi-analytic sets_, Annali della Scuola Normale Superiore di
   Pisa (3) 18 (1964), 449–474, §1.
-* J. Bochnak, M. Coste, M.-F. Roy, *Real Algebraic Geometry*, Ergebnisse der Mathematik und ihrer
+* J. Bochnak, M. Coste, M.-F. Roy, _Real Algebraic Geometry_, Ergebnisse der Mathematik und ihrer
   Grenzgebiete (3) 36, Springer, 1998, Section 8.1.
 -/
 
@@ -67,13 +72,13 @@ variable {σ τ : Type*}
 
 /-! ### Semialgebraicity at a point -/
 
-/-- A set `s ⊆ σ → ℝ` is *semialgebraic at* `x` if `x` has an open semialgebraic neighbourhood `U`
-such that `s ∩ U` is semialgebraic. -/
+/-- A set $`s \subseteq \sigma \to \mathbb{R}` is _semialgebraic at_ {lean}`x` if {lean}`x` has an
+open semialgebraic neighbourhood $`U` such that $`s \cap U` is semialgebraic. -/
 def SemialgebraicAt (s : Set (σ → ℝ)) (x : σ → ℝ) : Prop :=
   ∃ U, IsOpen U ∧ x ∈ U ∧ IsSemialgebraic U ∧ IsSemialgebraic (s ∩ U)
 
-/-- A set is semialgebraic at `x` if and only if `x` has an open semialgebraic neighbourhood `U`
-such that `s ∩ U` is semialgebraic. -/
+/-- A set is semialgebraic at {lean}`x` if and only if {lean}`x` has an open semialgebraic
+neighbourhood $`U` such that $`s \cap U` is semialgebraic. -/
 theorem semialgebraicAt_def {s : Set (σ → ℝ)} {x : σ → ℝ} :
     SemialgebraicAt s x ↔ ∃ U, IsOpen U ∧ x ∈ U ∧ IsSemialgebraic U ∧ IsSemialgebraic (s ∩ U) :=
   Iff.rfl
@@ -82,9 +87,9 @@ section SemialgebraicAt
 
 variable {s s' V : Set (σ → ℝ)} {x : σ → ℝ}
 
-/-- **Shrinking.** If `s` is semialgebraic at `x`, then the open semialgebraic neighbourhood of
-`x` meeting `s` in a semialgebraic set can be chosen inside any prescribed neighbourhood `V`
-of `x`. -/
+/-- *Shrinking.* If {lean}`s` is semialgebraic at {lean}`x`, then the open semialgebraic
+neighbourhood of {lean}`x` meeting {lean}`s` in a semialgebraic set can be chosen inside any
+prescribed neighbourhood {lean}`V` of {lean}`x`. -/
 theorem SemialgebraicAt.exists_subset (hs : SemialgebraicAt s x) (hV : V ∈ 𝓝 x) :
     ∃ U, IsOpen U ∧ x ∈ U ∧ U ⊆ V ∧ IsSemialgebraic U ∧ IsSemialgebraic (s ∩ U) := by
   obtain ⟨U, hUo, hxU, hU, hsU⟩ := hs
@@ -93,8 +98,8 @@ theorem SemialgebraicAt.exists_subset (hs : SemialgebraicAt s x) (hV : V ∈ �
   rw [← inter_assoc]
   exact hsU.inter hB
 
-/-- A set is semialgebraic at `x` if and only if it meets some sup-norm ball around `x` in a
-semialgebraic set. -/
+/-- A set is semialgebraic at {lean}`x` if and only if it meets some sup-norm ball around {lean}`x`
+in a semialgebraic set. -/
 theorem semialgebraicAt_iff_exists_ball [Fintype σ] :
     SemialgebraicAt s x ↔ ∃ ε > 0, IsSemialgebraic (s ∩ ball x ε) := by
   refine ⟨fun hs => ?_, fun ⟨ε, hε, hs⟩ =>
@@ -105,7 +110,7 @@ theorem semialgebraicAt_iff_exists_ball [Fintype σ] :
   rw [← inter_eq_right.2 hεU, ← inter_assoc]
   exact hsU.inter (isSemialgebraic_ball x ε)
 
-/-- Being semialgebraic at `x` only depends on the germ of the set at `x`. -/
+/-- Being semialgebraic at {lean}`x` only depends on the germ of the set at {lean}`x`. -/
 theorem SemialgebraicAt.congr (hs : SemialgebraicAt s x) (h : s =ᶠ[𝓝 x] s') :
     SemialgebraicAt s' x := by
   obtain ⟨U, hUo, hxU, hUs, hU, hsU⟩ := hs.exists_subset (eventuallyEqSet_iff.1 h)
@@ -115,7 +120,7 @@ theorem SemialgebraicAt.congr (hs : SemialgebraicAt s x) (h : s =ᶠ[𝓝 x] s')
   simp only [mem_inter_iff, and_congr_left_iff]
   exact fun hy => (hUs hy).symm
 
-/-- Being semialgebraic at `x` only depends on the germ of the set at `x`. -/
+/-- Being semialgebraic at {lean}`x` only depends on the germ of the set at {lean}`x`. -/
 theorem semialgebraicAt_congr (h : s =ᶠ[𝓝 x] s') :
     SemialgebraicAt s x ↔ SemialgebraicAt s' x :=
   ⟨fun hs => hs.congr h, fun hs => hs.congr h.symm⟩
@@ -155,53 +160,55 @@ theorem semialgebraicAt_empty : SemialgebraicAt (∅ : Set (σ → ℝ)) x :=
 theorem semialgebraicAt_univ : SemialgebraicAt (univ : Set (σ → ℝ)) x :=
   (isSetAlgebra_setOf_semialgebraicAt x).univ_mem
 
-/-- The complement of a set semialgebraic at `x` is semialgebraic at `x`. -/
+/-- The complement of a set semialgebraic at {lean}`x` is semialgebraic at {lean}`x`. -/
 theorem SemialgebraicAt.compl (hs : SemialgebraicAt s x) : SemialgebraicAt sᶜ x :=
   (isSetAlgebra_setOf_semialgebraicAt x).compl_mem hs
 
-/-- A set is semialgebraic at `x` if and only if its complement is. -/
+/-- A set is semialgebraic at {lean}`x` if and only if its complement is. -/
 @[simp]
 theorem semialgebraicAt_compl_iff : SemialgebraicAt sᶜ x ↔ SemialgebraicAt s x :=
   ⟨fun hs => compl_compl s ▸ hs.compl, SemialgebraicAt.compl⟩
 
-/-- The union of two sets semialgebraic at `x` is semialgebraic at `x`. -/
+/-- The union of two sets semialgebraic at {lean}`x` is semialgebraic at {lean}`x`. -/
 theorem SemialgebraicAt.union (hs : SemialgebraicAt s x) (hs' : SemialgebraicAt s' x) :
     SemialgebraicAt (s ∪ s') x :=
   (isSetAlgebra_setOf_semialgebraicAt x).union_mem hs hs'
 
-/-- The intersection of two sets semialgebraic at `x` is semialgebraic at `x`. -/
+/-- The intersection of two sets semialgebraic at {lean}`x` is semialgebraic at {lean}`x`. -/
 theorem SemialgebraicAt.inter (hs : SemialgebraicAt s x) (hs' : SemialgebraicAt s' x) :
     SemialgebraicAt (s ∩ s') x :=
   (isSetAlgebra_setOf_semialgebraicAt x).inter_mem hs hs'
 
-/-- The difference of two sets semialgebraic at `x` is semialgebraic at `x`. -/
+/-- The difference of two sets semialgebraic at {lean}`x` is semialgebraic at {lean}`x`. -/
 theorem SemialgebraicAt.sdiff (hs : SemialgebraicAt s x) (hs' : SemialgebraicAt s' x) :
     SemialgebraicAt (s \ s') x :=
   (isSetAlgebra_setOf_semialgebraicAt x).sdiff_mem hs hs'
 
-/-- A finite union of sets semialgebraic at `x` is semialgebraic at `x`. -/
+/-- A finite union of sets semialgebraic at {lean}`x` is semialgebraic at {lean}`x`. -/
 theorem SemialgebraicAt.biUnion {ι : Type*} {I : Set ι} (hI : I.Finite) {s : ι → Set (σ → ℝ)}
     (hs : ∀ i ∈ I, SemialgebraicAt (s i) x) : SemialgebraicAt (⋃ i ∈ I, s i) x := by
   simpa using (isSetAlgebra_setOf_semialgebraicAt x).biUnion_mem hI.toFinset
     fun i hi => hs i (hI.mem_toFinset.1 hi)
 
-/-- A finite intersection of sets semialgebraic at `x` is semialgebraic at `x`. -/
+/-- A finite intersection of sets semialgebraic at {lean}`x` is semialgebraic at {lean}`x`. -/
 theorem SemialgebraicAt.biInter {ι : Type*} {I : Set ι} (hI : I.Finite) {s : ι → Set (σ → ℝ)}
     (hs : ∀ i ∈ I, SemialgebraicAt (s i) x) : SemialgebraicAt (⋂ i ∈ I, s i) x := by
   simpa using (isSetAlgebra_setOf_semialgebraicAt x).biInter_mem hI.toFinset
     fun i hi => hs i (hI.mem_toFinset.1 hi)
 
-/-- The union of a finite family of sets semialgebraic at `x` is semialgebraic at `x`. -/
+/-- The union of a finite family of sets semialgebraic at {lean}`x` is semialgebraic at {lean}`x`.
+-/
 theorem SemialgebraicAt.iUnion {ι : Type*} [Finite ι] {s : ι → Set (σ → ℝ)}
     (hs : ∀ i, SemialgebraicAt (s i) x) : SemialgebraicAt (⋃ i, s i) x := by
   simpa using SemialgebraicAt.biUnion finite_univ fun i (_ : i ∈ univ) => hs i
 
-/-- The intersection of a finite family of sets semialgebraic at `x` is semialgebraic at `x`. -/
+/-- The intersection of a finite family of sets semialgebraic at {lean}`x` is semialgebraic at
+{lean}`x`. -/
 theorem SemialgebraicAt.iInter {ι : Type*} [Finite ι] {s : ι → Set (σ → ℝ)}
     (hs : ∀ i, SemialgebraicAt (s i) x) : SemialgebraicAt (⋂ i, s i) x := by
   simpa using SemialgebraicAt.biInter finite_univ fun i (_ : i ∈ univ) => hs i
 
-/-- The closure of a set semialgebraic at `x` is semialgebraic at `x`. -/
+/-- The closure of a set semialgebraic at {lean}`x` is semialgebraic at {lean}`x`. -/
 theorem SemialgebraicAt.closure [Finite σ] (hs : SemialgebraicAt s x) :
     SemialgebraicAt (_root_.closure s) x := by
   obtain ⟨U, hUo, hxU, hU, hsU⟩ := hs
@@ -213,19 +220,19 @@ theorem SemialgebraicAt.closure [Finite σ] (hs : SemialgebraicAt s x) :
   rw [this]
   exact hsU.closure.inter hU
 
-/-- The interior of a set semialgebraic at `x` is semialgebraic at `x`. -/
+/-- The interior of a set semialgebraic at {lean}`x` is semialgebraic at {lean}`x`. -/
 theorem SemialgebraicAt.interior [Finite σ] (hs : SemialgebraicAt s x) :
     SemialgebraicAt (_root_.interior s) x := by
   simpa [closure_compl] using hs.compl.closure.compl
 
-/-- The frontier of a set semialgebraic at `x` is semialgebraic at `x`. -/
+/-- The frontier of a set semialgebraic at {lean}`x` is semialgebraic at {lean}`x`. -/
 theorem SemialgebraicAt.frontier [Finite σ] (hs : SemialgebraicAt s x) :
     SemialgebraicAt (_root_.frontier s) x := by
   rw [frontier_eq_closure_inter_closure]
   exact hs.closure.inter hs.compl.closure
 
-/-- **Polynomial preimages.** The preimage of a set semialgebraic at `f x` under a polynomial
-map `f` is semialgebraic at `x`. -/
+/-- *Polynomial preimages.* The preimage of a set semialgebraic at $`f(x)` under a polynomial
+map {lean}`f` is semialgebraic at {lean}`x`. -/
 theorem SemialgebraicAt.preimage_eval {s : Set (τ → ℝ)} (f : τ → MvPolynomial σ ℝ)
     (hs : SemialgebraicAt s fun i => eval x (f i)) :
     SemialgebraicAt ((fun y i => eval y (f i)) ⁻¹' s) x := by
@@ -233,7 +240,7 @@ theorem SemialgebraicAt.preimage_eval {s : Set (τ → ℝ)} (f : τ → MvPolyn
   exact ⟨_, hUo.preimage (continuous_pi fun i => (f i).continuous_eval), hxU,
     hU.preimage_eval f, hsU.preimage_eval f⟩
 
-/-- A set semialgebraic at `x` is semianalytic at `x`. -/
+/-- A set semialgebraic at {lean}`x` is semianalytic at {lean}`x`. -/
 theorem SemialgebraicAt.semianalyticAt [Fintype σ] (hs : SemialgebraicAt s x) :
     SemianalyticAt s x := by
   obtain ⟨U, hUo, hxU, -, hsU⟩ := hs
@@ -245,9 +252,9 @@ end SemialgebraicAt
 
 /-! ### Locally semialgebraic sets -/
 
-/-- A set `s ⊆ σ → ℝ` is *locally semialgebraic* if it is semialgebraic at every point of
-`σ → ℝ`: every point, whether or not it lies in `s`, has an open semialgebraic neighbourhood `U`
-such that `s ∩ U` is semialgebraic. -/
+/-- A set $`s \subseteq \sigma \to \mathbb{R}` is _locally semialgebraic_ if it is semialgebraic at
+every point of $`\sigma \to \mathbb{R}`: every point, whether or not it lies in {lean}`s`, has an
+open semialgebraic neighbourhood $`U` such that $`s \cap U` is semialgebraic. -/
 def IsLocallySemialgebraic (s : Set (σ → ℝ)) : Prop :=
   ∀ x, SemialgebraicAt s x
 
@@ -349,7 +356,7 @@ protected theorem frontier [Finite σ] (hs : IsLocallySemialgebraic s) :
     IsLocallySemialgebraic (_root_.frontier s) :=
   fun x => (hs x).frontier
 
-/-- **Polynomial preimages.** The preimage of a locally semialgebraic set under a polynomial map
+/-- *Polynomial preimages.* The preimage of a locally semialgebraic set under a polynomial map
 is locally semialgebraic. -/
 protected theorem preimage_eval {s : Set (τ → ℝ)} (hs : IsLocallySemialgebraic s)
     (f : τ → MvPolynomial σ ℝ) : IsLocallySemialgebraic ((fun y i => eval y (f i)) ⁻¹' s) :=
@@ -361,7 +368,7 @@ protected theorem isSemianalytic [Fintype σ] (hs : IsLocallySemialgebraic s) : 
 
 end IsLocallySemialgebraic
 
-/-- **Locally finite unions.** The union of a locally finite family of locally semialgebraic sets
+/-- *Locally finite unions.* The union of a locally finite family of locally semialgebraic sets
 is locally semialgebraic. -/
 theorem _root_.LocallyFinite.isLocallySemialgebraic_iUnion {ι : Type*}
     {s : ι → Set (σ → ℝ)} (hfin : LocallyFinite s) (hs : ∀ i, IsLocallySemialgebraic (s i)) :
@@ -375,8 +382,8 @@ theorem _root_.LocallyFinite.isLocallySemialgebraic_iUnion {ι : Type*}
 
 /-! ### Bounded locally semialgebraic sets -/
 
-/-- If `s` is semialgebraic at every point of a compact set `K`, then some open semialgebraic
-neighbourhood `U` of `K` meets `s` in a semialgebraic set. -/
+/-- If {lean}`s` is semialgebraic at every point of a compact set {lean}`K`, then some open
+semialgebraic neighbourhood $`U` of {lean}`K` meets {lean}`s` in a semialgebraic set. -/
 theorem _root_.IsCompact.exists_isSemialgebraic_inter {s K : Set (σ → ℝ)} (hK : IsCompact K)
     (hs : ∀ x ∈ K, SemialgebraicAt s x) :
     ∃ U, IsOpen U ∧ K ⊆ U ∧ IsSemialgebraic U ∧ IsSemialgebraic (s ∩ U) := by

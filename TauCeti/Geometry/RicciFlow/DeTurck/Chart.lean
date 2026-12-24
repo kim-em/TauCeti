@@ -9,20 +9,24 @@ public import TauCeti.Geometry.RicciFlow.DeTurck
 public import TauCeti.Geometry.RicciFlow.DeTurck.CoordinateDerivatives
 import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.ChartGram.NondegenerateMetric
 import TauCeti.Geometry.Manifold.ExtChartAt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Ricci–DeTurck source in a manifold chart
 
-`chartRicciDeTurck` defines a coordinate expression for `-2 Ric + L_W g`
-using ambient derivatives of the chart representatives. At an interior chart
-point the comparison with `ricciDeTurckOfJet` of the current and background
-metric jets identifies its principal part as the contraction of the inverse
-metric with the second metric derivatives. For fixed background, the remainder
-depends on the current metric's value and first derivatives.
+{forward (full := Bundle.ContMDiffRiemannianMetric.chartRicciDeTurck)}`chartRicciDeTurck` defines a
+coordinate expression for $`-2 \operatorname{Ric} + L_W g` using ambient derivatives of the chart
+representatives. At an interior chart point the comparison with
+{name (full := TauCeti.RicciDeTurck.ricciDeTurckOfJet)}`ricciDeTurckOfJet` of the current and
+background metric jets identifies its principal part as the contraction of the inverse metric with
+the second metric derivatives. For fixed background, the remainder depends on the current metric's
+value and first derivatives.
 
 ## References
 
-* Peter Topping, *Lectures on the Ricci Flow*, §5.2.
+* Peter Topping, _Lectures on the Ricci Flow_, §5.2.
 * [LeanEval submissions](https://github.com/frenzymath/lean-eval-submissions).
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture).
 -/
@@ -148,7 +152,7 @@ private theorem chartDeTurckVector_eventuallyEq_modelDeTurckVector (hg : 1 ≤ n
   rwa [(χ).right_inv hz] at h
 
 /-- The derivative of the native DeTurck field in a chart is the derivative of its coordinate
-jet contraction for two metrics of class `C²` or higher. -/
+jet contraction for two metrics of class $`C^2` or higher. -/
 theorem fderiv_chartDeTurckVector_apply (hg : 2 ≤ n) (hgbar : 2 ≤ nbar) (hy : y ∈ (χ).source)
     (hint : χ y ∈ interior (range I)) (a k : ι) :
     fderiv ℝ (g.chartDeTurckVector gbar b ((by decide : (1 : ℕ∞ω) ≤ 2).trans hg)
@@ -180,10 +184,11 @@ variable [T2Space M] [Fintype ι] {nbar : ℕ∞ω}
 local notation "G" => g.toNondegenerateMetric.chartMetric x₀
 local notation "B" => gbar.toNondegenerateMetric.chartMetric x₀
 
-/-- The ambient-derivative expression for the Ricci–DeTurck source in a chart.
-At interior chart points the term for the Lie derivative has the coordinate formula
-`Wᵏ ∂ₖ gᵢⱼ + gₖⱼ ∂ᵢ Wᵏ + gᵢₖ ∂ⱼ Wᵏ`, with the native DeTurck field read in the chart.
-A `C¹` background defines `W`; the expression uses the totalized `fderiv` of its coordinates. -/
+/-- The ambient-derivative expression for the Ricci–DeTurck source in a chart. At interior chart
+points the term for the Lie derivative has the coordinate formula
+$`W^k \partial_k g_{ij} + g_{kj} \partial_i W^k + g_{ik} \partial_j W^k`, with the native DeTurck
+field read in the chart. A $`C^1` background defines $`W`; the expression uses the totalized
+{name}`fderiv` of its coordinates. -/
 def chartRicciDeTurck (hgbar : 1 ≤ nbar) (hy : y ∈ (χ).source)
     (i j : ι) : ℝ :=
   let hbase : y ∈ (e).baseSet := by simpa using hy
@@ -220,7 +225,7 @@ theorem chartRicciDeTurck_def (hgbar : 1 ≤ nbar) (hy : y ∈ (χ).source)
 
 variable [DecidableEq ι]
 
-/-- At interior chart points, the native chart right-hand side with a `C²` background agrees
+/-- At interior chart points, the native chart right-hand side with a $`C^2` background agrees
 with the algebraic source of the two metric jets. -/
 theorem chartRicciDeTurck_eq_ricciDeTurckOfJet (hgbar : 2 ≤ nbar) (hy : y ∈ (χ).source)
     (hint : χ y ∈ interior (range I)) (i j : ι) :

@@ -11,6 +11,8 @@ public import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Rescale
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Norm.Operator
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Existence
 
+set_option doc.verso true
+
 /-!
 # Normalized initial Riemannian metrics
 
@@ -42,7 +44,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 /-- Initial metric normalization: full curvature at most one, curvature endomorphism at least
-minus the identity, and half-Euclidean volume at every radius in `(0, 1]`. -/
+minus the identity, and half-Euclidean volume at every radius in $`(0, 1]`. -/
 structure IsNormalizedInitial [T3Space M] [LindelofSpace M]
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)) : Prop where
   /-- The full Riemann curvature norm is at most one. -/

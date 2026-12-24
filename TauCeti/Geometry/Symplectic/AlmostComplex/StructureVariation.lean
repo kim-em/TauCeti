@@ -13,39 +13,42 @@ public import TauCeti.Analysis.SpecialFunctions.Exponential
 public import TauCeti.Analysis.SpecialFunctions.Exponential.BilinForm
 public import TauCeti.Analysis.Normed.Operator.Exponential
 public import TauCeti.Analysis.Normed.Algebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponential paths of tame and compatible almost complex structures
 
-Let `J` be a linear complex structure on a finite-dimensional real vector space `V` with
-symplectic form `ω`. The variations of `J` through tame, respectively compatible, structures are
-the endomorphisms `Y` with `Y J + J Y = 0` (`TauCeti.AlmostComplexStructure.tangentSpace`),
-respectively those that are moreover skew-adjoint for `ω`
-(`TauCeti.SymplecticForm.compatibleTangentSpace`); see
-`TauCeti.Geometry.Symplectic.Cayley.Tangent`. This file gives one explicit path realizing each
-such variation, depending smoothly on `J`, `Y` and time jointly.
+Let $`J` be a linear complex structure on a finite-dimensional real vector space $`V` with
+symplectic form $`\omega`. The variations of $`J` through tame, respectively compatible, structures
+are the endomorphisms $`Y` with $`Y J + J Y = 0`
+({name}`TauCeti.AlmostComplexStructure.tangentSpace`), respectively those that are moreover
+skew-adjoint for $`\omega` ({name}`TauCeti.SymplecticForm.compatibleTangentSpace`); see
+{module -checked}`TauCeti.Geometry.Symplectic.Cayley.Tangent`. This file gives one explicit path
+realizing each such variation, depending smoothly on $`J`, $`Y` and time jointly.
 
-For `Y` anticommuting with `J` put `B = ½ J Y`. Then `t ↦ exp(t B) J exp(-t B)` is a smooth path
-of complex structures through `J` with velocity `Y`
-(`TauCeti.AlmostComplexStructure.tangentPath` and
-`TauCeti.AlmostComplexStructure.hasDerivAt_tangentPath`). If `J` is `ω`-compatible and `Y` lies
-in the compatible tangent space, then `B` is infinitesimally symplectic, so every `exp(t B)` is a
-linear symplectomorphism and the whole path consists of `ω`-compatible structures
-(`TauCeti.SymplecticForm.Compatible.tangentPath`). Tameness is an open condition
-(`TauCeti.SymplecticForm.Tames.eventually_of_continuousAt`), so for a tame `J` the path is
-`ω`-tame for small `t` (`TauCeti.SymplecticForm.Tames.eventually_tangentPath`).
+For $`Y` anticommuting with $`J` put $`B = \tfrac{1}{2} J Y`. Then
+$`t \mapsto \exp(t B) J \exp(-t B)` is a smooth path of complex structures through $`J` with
+velocity $`Y` ({forward}`TauCeti.AlmostComplexStructure.tangentPath` and
+{forward}`TauCeti.AlmostComplexStructure.hasDerivAt_tangentPath`). If $`J` is $`\omega`-compatible
+and $`Y` lies in the compatible tangent space, then $`B` is infinitesimally symplectic, so every
+$`\exp(t B)` is a linear symplectomorphism and the whole path consists of $`\omega`-compatible
+structures ({forward}`TauCeti.SymplecticForm.Compatible.tangentPath`). Tameness is an open condition
+({name}`TauCeti.SymplecticForm.Tames.eventually_of_continuousAt`), so for a tame $`J` the path is
+$`\omega`-tame for small $`t` ({forward}`TauCeti.SymplecticForm.Tames.eventually_tangentPath`).
 
-The path depends smoothly on `J`, `Y` and the time parameter jointly
-(`TauCeti.AlmostComplexStructure.contMDiffAt_tangentPath`), so a smooth family of structures and
-a smooth family of tangent vectors over a manifold of parameters, such as the points of a
-Floer domain, give a smooth family of variations.
+The path depends smoothly on $`J`, $`Y` and the time parameter jointly
+({forward}`TauCeti.AlmostComplexStructure.contMDiffAt_tangentPath`), so a smooth family of
+structures and a smooth family of tangent vectors over a manifold of parameters, such as the points
+of a Floer domain, give a smooth family of variations.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
   Colloquium Publications 52, 2012, Section 3.2 (the tangent space of the space of compatible
   almost complex structures).
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford University
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford University
   Press, 2017, Section 2.5.
 -/
 
@@ -67,8 +70,8 @@ attribute [local instance] TauCeti.normedAlgebraRatOfReal
 
 namespace AlmostComplexStructure
 
-/-- The complex structure `exp(B) J exp(-B)`: the transport of `J` along the linear automorphism
-`exp B` of `V`. -/
+/-- The complex structure $`\exp(B) J \exp(-B)`: the transport of {lean}`J` along the linear
+automorphism {lean}`exp B` of {lean}`V`. -/
 def expConj (J : AlmostComplexStructure V) (B : V →L[ℝ] V) :
     AlmostComplexStructure V :=
   J.transport B.expEquiv.toLinearEquiv
@@ -79,14 +82,14 @@ theorem expConj_toLinearMap (J : AlmostComplexStructure V) (B : V →L[ℝ] V) :
       (exp B * LinearMap.toContinuousLinearMap J.toLinearMap * exp (-B)).toLinearMap :=
   LinearMap.ext fun v => by simp [expConj, mul_apply_eq_comp]
 
-/-- In operator-norm coordinates `TauCeti.AlmostComplexStructure.expConj` is
-`exp(B) J exp(-B)`. -/
+/-- In operator-norm coordinates {name}`TauCeti.AlmostComplexStructure.expConj` is
+$`\exp(B) J \exp(-B)`. -/
 theorem toContinuousLinearMap_expConj (J : AlmostComplexStructure V) (B : V →L[ℝ] V) :
     LinearMap.toContinuousLinearMap (J.expConj B).toLinearMap =
       exp B * LinearMap.toContinuousLinearMap J.toLinearMap * exp (-B) :=
   ContinuousLinearMap.ext fun v ↦ by simp [mul_apply_eq_comp]
 
-/-- The conjugation `B ↦ exp(B) J exp(-B)` is continuous. -/
+/-- The conjugation $`B \mapsto \exp(B) J \exp(-B)` is continuous. -/
 theorem continuous_expConj (J : AlmostComplexStructure V) : Continuous J.expConj := by
   refine continuous_iff.2 ?_
   simp_rw [toContinuousLinearMap_expConj]
@@ -101,14 +104,15 @@ theorem expConj_zero (J : AlmostComplexStructure V) : J.expConj 0 = J := by
   apply toLinearMap_injective
   simp [expConj_toLinearMap]
 
-/-- The path `t ↦ exp(t B) J exp(-t B)` with `B = ½ J Y`. When `Y` anticommutes with `J` it is a
-smooth path of complex structures through `J` with velocity `Y`
-(`TauCeti.AlmostComplexStructure.hasDerivAt_tangentPath`). -/
+/-- The path $`t \mapsto \exp(t B) J \exp(-t B)` with $`B = \tfrac{1}{2} J Y`. When {lean}`Y`
+anticommutes with {lean}`J` it is a smooth path of complex structures through {lean}`J` with
+velocity {lean}`Y` ({forward}`TauCeti.AlmostComplexStructure.hasDerivAt_tangentPath`). -/
 def tangentPath (J : AlmostComplexStructure V) (Y : V →L[ℝ] V) (t : ℝ) :
     AlmostComplexStructure V :=
   J.expConj (t • (2⁻¹ : ℝ) • (LinearMap.toContinuousLinearMap J.toLinearMap * Y))
 
-/-- In operator-norm coordinates the tangent path is `exp(t B) J exp(-t B)` with `B = ½ J Y`. -/
+/-- In operator-norm coordinates the tangent path is $`\exp(t B) J \exp(-t B)` with
+$`B = \tfrac{1}{2} J Y`. -/
 theorem toContinuousLinearMap_tangentPath (J : AlmostComplexStructure V) (Y : V →L[ℝ] V)
     (t : ℝ) :
     LinearMap.toContinuousLinearMap (J.tangentPath Y t).toLinearMap =
@@ -122,8 +126,8 @@ theorem tangentPath_zero (J : AlmostComplexStructure V) (Y : V →L[ℝ] V) :
     J.tangentPath Y 0 = J := by
   simp [tangentPath]
 
-/-- The path `TauCeti.AlmostComplexStructure.tangentPath` has velocity `Y` at `t = 0` whenever
-`Y` anticommutes with `J`. -/
+/-- The path {name}`TauCeti.AlmostComplexStructure.tangentPath` has velocity {lean}`Y` at $`t = 0`
+whenever {lean}`Y` anticommutes with {lean}`J`. -/
 theorem hasDerivAt_tangentPath {J : AlmostComplexStructure V} {Y : V →L[ℝ] V}
     (hY : (Y : Module.End ℝ V) ∈ J.tangentSpace) :
     HasDerivAt (fun t => LinearMap.toContinuousLinearMap (J.tangentPath Y t).toLinearMap) Y 0 := by
@@ -149,8 +153,8 @@ end AlmostComplexStructure
 namespace AlmostComplexStructure
 
 /-- The tangent path is smooth in time, structure and tangent vector jointly: for families
-`J`, `Y` and times `τ` that are `C^n` at a point `p` of a manifold, so is the family of
-structures `(J p).tangentPath (Y p) (τ p)`. -/
+{lean}`J`, {lean}`Y` and times {lean}`τ` that are $`C^n` at a point {lean}`p` of a manifold, so is
+the family of structures {lean}`(J p).tangentPath (Y p) (τ p)`. -/
 theorem contMDiffAt_tangentPath {E H N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace N] [ChartedSpace H N]
     {J : N → AlmostComplexStructure V} {Y : N → V →L[ℝ] V} {τ : N → ℝ} {n : WithTop ℕ∞} {p : N}
@@ -193,22 +197,22 @@ theorem isSymplectomorphism_expEquiv {B : V →L[ℝ] V} (hB : ω.toBilinForm.Is
     IsSymplectomorphism ω ω B.expEquiv.toLinearEquiv :=
   isSymplectomorphism_iff.2 fun v w => by simpa using hB.apply_exp_apply_exp v w
 
-/-- Conjugating an `ω`-invariant structure by the exponential of an infinitesimally symplectic
-endomorphism gives an `ω`-invariant structure. -/
+/-- Conjugating an {lean}`ω`-invariant structure by the exponential of an infinitesimally symplectic
+endomorphism gives an {lean}`ω`-invariant structure. -/
 theorem Invariant.expConj (hJ : ω.Invariant J) {B : V →L[ℝ] V}
     (hB : ω.toBilinForm.IsSkewAdjoint B) : ω.Invariant (J.expConj B) := by
   have h := hJ.transport B.expEquiv.toLinearEquiv
   rwa [isSymplectomorphism_iff_transport_eq.1 (isSymplectomorphism_expEquiv hB)] at h
 
-/-- Conjugating an `ω`-compatible structure by the exponential of an infinitesimally symplectic
-endomorphism gives an `ω`-compatible structure. -/
+/-- Conjugating an {lean}`ω`-compatible structure by the exponential of an infinitesimally
+symplectic endomorphism gives an {lean}`ω`-compatible structure. -/
 theorem Compatible.expConj (hJ : ω.Compatible J) {B : V →L[ℝ] V}
     (hB : ω.toBilinForm.IsSkewAdjoint B) : ω.Compatible (J.expConj B) := by
   have h := hJ.transport B.expEquiv.toLinearEquiv
   rwa [isSymplectomorphism_iff_transport_eq.1 (isSymplectomorphism_expEquiv hB)] at h
 
-/-- The tangent path of an `ω`-compatible structure in a direction satisfying the compatible
-tangent condition consists of `ω`-compatible structures. -/
+/-- The tangent path of an {lean}`ω`-compatible structure in a direction satisfying the compatible
+tangent condition consists of {lean}`ω`-compatible structures. -/
 theorem Compatible.tangentPath (hJ : ω.Compatible J) {Y : V →L[ℝ] V}
     (hY : (Y : Module.End ℝ V) ∈ ω.compatibleTangentSpace J) (t : ℝ) :
     ω.Compatible (J.tangentPath Y t) := by
@@ -219,7 +223,8 @@ theorem Compatible.tangentPath (hJ : ω.Compatible J) {Y : V →L[ℝ] V}
     ((LinearMap.mem_skewAdjointSubmodule _).2
       (hJ.invariant.isSkewAdjoint_mul_of_mem_compatibleTangentSpace hY)))
 
-/-- The tangent path of an `ω`-tame structure is `ω`-tame for small times, in every direction. -/
+/-- The tangent path of an {lean}`ω`-tame structure is {lean}`ω`-tame for small times, in every
+direction. -/
 theorem Tames.eventually_tangentPath (hJ : ω.Tames J) (Y : V →L[ℝ] V) :
     ∀ᶠ t in 𝓝 0, ω.Tames (J.tangentPath Y t) :=
   Tames.eventually_of_continuousAt ((J.contDiff_tangentPath Y (n := 0)).continuous.continuousAt)

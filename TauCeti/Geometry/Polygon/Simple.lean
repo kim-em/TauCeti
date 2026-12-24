@@ -12,84 +12,97 @@ public import TauCeti.Topology.JordanCurve.Basic
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Topology.Algebra.Order.Floor
 import TauCeti.Analysis.Convex.Between
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simple polygons
 
-A polygon `poly : Polygon P n` (Mathlib's `Polygon`, a cyclic list of `n` vertices of an affine
-space) is **simple** when its edges are nondegenerate and two distinct edges meet only when they
-are consecutive, and then only at their common vertex. Over the reals, the boundary of a simple
-polygon is a Jordan curve: running along the edges in order, one unit of time per edge, parametrizes
-the boundary by the circle `AddCircle n`, and simplicity makes this parametrization injective.
+A polygon $`\mathrm{poly} : \operatorname{Polygon}(P, n)` (Mathlib's {name}`Polygon`, a cyclic list
+of $`n` vertices of an affine space) is *simple* when its edges are nondegenerate and two distinct
+edges meet only when they are consecutive, and then only at their common vertex. Over the reals, the
+boundary of a simple polygon is a Jordan curve: running along the edges in order, one unit of time
+per edge, parametrizes the boundary by the circle {forward_lean}`AddCircle (n : ℝ)`, and simplicity
+makes this parametrization injective.
 
-A simple closed polygon in `ℝ³` is the polygonal presentation of an oriented knot (Burde and
-Zieschang, Definition 1.3; Lickorish, Definition 1.1): the cyclic order of the vertices is the
-orientation, and the parametrization `Polygon.boundaryParamCircle` is the corresponding
-topological embedding of the circle. The bundled type `TauCeti.SimplePolygon` carries the number of
-vertices as data, so that polygons with different numbers of vertices are presentations of the
-same type, and `TauCeti.SimplePolygon.realize` is its realization as a topological embedding of
-the unit circle `Circle`. A framing is not part of this presentation: a framing of a polygonal
-knot is a chosen push-off, which is separate data on top of the simple polygon, as for
-`TauCeti.SmoothCircleEmbedding`. Nothing here depends on the dimension of the ambient space.
+A simple closed polygon in $`\mathbb{R}^3` is the polygonal presentation of an oriented knot (Burde
+and Zieschang, Definition 1.3; Lickorish, Definition 1.1): the cyclic order of the vertices is the
+orientation, and the parametrization {forward}`Polygon.boundaryParamCircle` is the corresponding
+topological embedding of the circle. The bundled type {forward}`TauCeti.SimplePolygon` carries the
+number of vertices as data, so that polygons with different numbers of vertices are presentations of
+the same type, and {forward}`TauCeti.SimplePolygon.realize` is its realization as a topological
+embedding of the unit circle {name}`Circle`. A framing is not part of this presentation: a framing
+of a polygonal knot is a chosen push-off, which is separate data on top of the simple polygon, as
+for {name (scope := "TauCeti.KnotTheory.SmoothCircle")}`TauCeti.SmoothCircleEmbedding`. Nothing here
+depends on the dimension of the ambient space.
 
-The basic examples of simple polygons are the triangles: `Affine.Triangle.toPolygon_isSimple`
-(over `ℝ` they are the smallest nonempty ones, `Polygon.IsSimple.three_le`). The polygon with
-no vertices is vacuously simple and has empty boundary, so the results about the boundary assume
-`NeZero n`.
+The basic examples of simple polygons are the triangles:
+{forward}`Affine.Triangle.toPolygon_isSimple` (over $`\mathbb{R}` they are the smallest nonempty
+ones, {forward}`Polygon.IsSimple.three_le`). The polygon with no vertices is vacuously simple and
+has empty boundary, so the results about the boundary assume $`\operatorname{NeZero}(n)`.
 
 ## Main definitions
 
-* `Polygon.IsSimple`: the edges are nondegenerate, and distinct edges meet only at the common
-  vertex of consecutive edges.
-* `Polygon.boundaryParam`: the periodic map `ℝ → P` running along edge `i` on `[i, i + 1]`.
-* `Polygon.edgeIndexAt`: the edge along which the boundary parametrization runs at a given time.
-* `Polygon.boundaryParamCircle`: the induced map from the circle `AddCircle n` to `P`.
-* `TauCeti.SimplePolygon`: a simple polygon bundled with its number of vertices, the polygonal
-  presentation of a knot when `P = ℝ³`.
-* `TauCeti.SimplePolygon.rotate` and `TauCeti.SimplePolygon.insertVertex`: relabelling and
-  inserting vertices of simple polygons.
-* `TauCeti.SimplePolygon.realize`: the realization of a simple real polygon as a map from the
-  unit circle `Circle`.
+* {forward}`Polygon.IsSimple`: the edges are nondegenerate, and distinct edges meet only at the
+  common vertex of consecutive edges.
+* {forward}`Polygon.boundaryParam`: the periodic map $`\mathbb{R} \to P` running along edge $`i` on
+  $`[i, i + 1]`.
+* {forward}`Polygon.edgeIndexAt`: the edge along which the boundary parametrization runs at a given
+  time.
+* {forward}`Polygon.boundaryParamCircle`: the induced map from the circle
+  {forward_lean}`AddCircle (n : ℝ)` to $`P`.
+* {forward}`TauCeti.SimplePolygon`: a simple polygon bundled with its number of vertices, the
+  polygonal presentation of a knot when $`P = \mathbb{R}^3`.
+* {forward}`TauCeti.SimplePolygon.rotate` and {forward}`TauCeti.SimplePolygon.insertVertex`:
+  relabelling and inserting vertices of simple polygons.
+* {forward}`TauCeti.SimplePolygon.realize`: the realization of a simple real polygon as a map from
+  the unit circle {name}`Circle`.
 
 ## Main results
 
-* `Polygon.isSimple_rotate_iff`: relabelling the vertices cyclically keeps a polygon simple.
-* `Polygon.isSimple_reverse_iff`: reversing the order of the vertices keeps a polygon simple.
-* `Polygon.boundaryParam_reverse`: the reversal traverses the boundary backwards.
-* `Polygon.IsSimple.apply_notMem_edgeSet`: a vertex of a simple polygon lies on no edge other
-  than the two edges through it.
-* `Polygon.isSimple_map_iff`: an injective affine map preserves and reflects simplicity.
-* `Polygon.IsSimple.insertVertex`: an intersection criterion for insertion to preserve simplicity.
-* `Polygon.IsSimple.three_le`: a nonempty simple polygon over a densely ordered ring acting
+* {forward}`Polygon.isSimple_rotate_iff`: relabelling the vertices cyclically keeps a polygon
+  simple.
+* {forward}`Polygon.isSimple_reverse_iff`: reversing the order of the vertices keeps a polygon
+  simple.
+* {forward}`Polygon.boundaryParam_reverse`: the reversal traverses the boundary backwards.
+* {forward}`Polygon.IsSimple.apply_notMem_edgeSet`: a vertex of a simple polygon lies on no edge
+  other than the two edges through it.
+* {forward}`Polygon.isSimple_map_iff`: an injective affine map preserves and reflects simplicity.
+* {forward}`Polygon.IsSimple.insertVertex`: an intersection criterion for insertion to preserve
+  simplicity.
+* {forward}`Polygon.IsSimple.three_le`: a nonempty simple polygon over a densely ordered ring acting
   torsion freely has at least three vertices.
-* `Polygon.IsSimple.subsingleton_edgeSet_inter`: two distinct edges of such a simple polygon have
-  at most one common point.
-* `Polygon.boundaryParamCircle_insertVertex_lineMap`: affine dependence on an inserted vertex.
-* `Polygon.range_boundaryParam` and `Polygon.boundaryParam_mem_boundary`: the parametrization runs
-  over the whole boundary, and stays on it.
-* `Polygon.boundaryParam_map`: the boundary parametrization of the image of a polygon under an
-  affine map `f` is that of the polygon followed by `f`.
-* `Polygon.edgeIndexAt_natCast_add` and `Polygon.periodic_edgeIndexAt`: the edge index is `i` on
-  `[i, i + 1)`, and has period `n`.
-* `Polygon.IsSimple.boundaryParam_eq_boundaryParam_iff`: for a simple polygon, two parameters
-  give the same point exactly when they agree modulo `n`.
-* `Polygon.exists_mem_Ico_boundaryParam_eq` and `Polygon.IsSimple.injOn_boundaryParam`: every
-  boundary point is reached at a time in `[0, n)`, and for a simple polygon at only one.
-* `Polygon.IsSimple.isClosedEmbedding_boundaryParamCircle`: a simple real polygon is a closed
-  embedding of the circle.
-* `Polygon.IsSimple.isJordanCurve_boundary`: the boundary of a simple real polygon is a Jordan
-  curve.
-* `Polygon.IsSimple.exists_mem_nhds_inter_boundary_eq`: near each of its points `z`, a simple real
-  polygon is the union of two segments from `z` which meet only at `z`.
-* `TauCeti.SimplePolygon.isClosedEmbedding_realize`: the realization of a simple real polygon is a
+* {forward}`Polygon.IsSimple.subsingleton_edgeSet_inter`: two distinct edges of such a simple
+  polygon have at most one common point.
+* {forward}`Polygon.boundaryParamCircle_insertVertex_lineMap`: affine dependence on an inserted
+  vertex.
+* {forward}`Polygon.range_boundaryParam` and {forward}`Polygon.boundaryParam_mem_boundary`: the
+  parametrization runs over the whole boundary, and stays on it.
+* {forward}`Polygon.boundaryParam_map`: the boundary parametrization of the image of a polygon under
+  an affine map $`f` is that of the polygon followed by $`f`.
+* {forward}`Polygon.edgeIndexAt_natCast_add` and {forward}`Polygon.periodic_edgeIndexAt`: the edge
+  index is $`i` on $`[i, i + 1)`, and has period $`n`.
+* {forward}`Polygon.IsSimple.boundaryParam_eq_boundaryParam_iff`: for a simple polygon, two
+  parameters give the same point exactly when they agree modulo $`n`.
+* {forward}`Polygon.exists_mem_Ico_boundaryParam_eq` and
+  {forward}`Polygon.IsSimple.injOn_boundaryParam`: every boundary point is reached at a time in
+  $`[0, n)`, and for a simple polygon at only one.
+* {forward}`Polygon.IsSimple.isClosedEmbedding_boundaryParamCircle`: a simple real polygon is a
   closed embedding of the circle.
-* `Affine.Triangle.toPolygon_isSimple`: a triangle is a simple polygon.
+* {forward}`Polygon.IsSimple.isJordanCurve_boundary`: the boundary of a simple real polygon is a
+  Jordan curve.
+* {forward}`Polygon.IsSimple.exists_mem_nhds_inter_boundary_eq`: near each of its points $`z`, a
+  simple real polygon is the union of two segments from $`z` which meet only at $`z`.
+* {forward}`TauCeti.SimplePolygon.isClosedEmbedding_realize`: the realization of a simple real
+  polygon is a closed embedding of the circle.
+* {forward}`Affine.Triangle.toPolygon_isSimple`: a triangle is a simple polygon.
 
 ## References
 
-* G. Burde, H. Zieschang, *Knots*, 2nd ed., De Gruyter Studies in Mathematics 5 (2003),
+* G. Burde, H. Zieschang, _Knots_, 2nd ed., De Gruyter Studies in Mathematics 5 (2003),
   Chapter 1, Definition 1.3.
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Springer GTM 175 (1997), Chapter 1,
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Springer GTM 175 (1997), Chapter 1,
   Definition 1.1.
 -/
 
@@ -106,7 +119,7 @@ section IsSimple
 variable [Ring R] [PartialOrder R] [AddCommGroup V] [Module R V] [AddTorsor V P]
 
 variable (R) in
-/-- A polygon is **simple** when its edges are nondegenerate and two distinct edges meet only when
+/-- A polygon is *simple* when its edges are nondegenerate and two distinct edges meet only when
 they are consecutive, and then only at their common vertex. -/
 structure IsSimple (poly : Polygon P n) : Prop where
   /-- Consecutive vertices are distinct. -/
@@ -211,7 +224,7 @@ section ThreeLE
 variable [Ring R] [LinearOrder R] [IsStrictOrderedRing R] [DenselyOrdered R]
   [AddCommGroup V] [Module R V] [Module.IsTorsionFree R V] [AddTorsor V P] {poly : Polygon P n}
 
-/-- **A nonempty simple polygon has at least three vertices.** Over a densely ordered ring
+/-- *A nonempty simple polygon has at least three vertices.* Over a densely ordered ring
 acting torsion freely, a polygon with one vertex has a degenerate edge, and the two edges of a
 polygon with two vertices share a point other than their end points. -/
 theorem IsSimple.three_le [NeZero n] (h : poly.IsSimple R) : 3 ≤ n := by
@@ -236,7 +249,7 @@ theorem IsSimple.three_le [NeZero n] (h : poly.IsSimple R) : 3 ≤ n := by
     · exact h01 h'
     · exact hs0.ne' h'
 
-/-- **Two distinct edges of a simple polygon share at most one point**, the common vertex when
+/-- *Two distinct edges of a simple polygon share at most one point*, the common vertex when
 they are consecutive. Over a densely ordered ring acting torsion freely, a simple polygon has at
 least three vertices, so two edges cannot be consecutive in both orders. -/
 theorem IsSimple.subsingleton_edgeSet_inter (h : poly.IsSimple R) {i j : Fin n} (hij : i ≠ j) :
@@ -355,7 +368,7 @@ section Param
 
 variable [AddCommGroup V] [Module ℝ V] [AddTorsor V P]
 
-/-- The vertex index `k mod n` of an integer `k`. -/
+/-- The vertex index $`k \bmod n` of an integer {lean}`k`. -/
 private def vertexIndex (n : ℕ) [NeZero n] (k : ℤ) : Fin n :=
   (ZMod.finEquiv n).symm k
 
@@ -385,35 +398,35 @@ section NeZero
 
 variable [NeZero n] (poly : Polygon P n)
 
-/-- The boundary parametrization of a polygon with `n` vertices: the periodic map `ℝ → P` that
-runs along the edge from vertex `i` to the next one in one unit of time, on `[i, i + 1]`, for every
-integer `i` read modulo `n`. -/
+/-- The boundary parametrization of a polygon with {lean}`n` vertices: the periodic map
+$`\mathbb{R} \to P` that runs along the edge from vertex $`i` to the next one in one unit of time,
+on $`[i, i + 1]`, for every integer $`i` read modulo {lean}`n`. -/
 noncomputable def boundaryParam (t : ℝ) : P :=
   poly.edgePath ℝ (vertexIndex n ⌊t⌋) (Int.fract t)
 
 variable (n) in
-/-- The edge along which the boundary parametrization of a polygon with `n` vertices runs at time
-`t`: the edge starting at vertex `⌊t⌋ mod n`. -/
+/-- The edge along which the boundary parametrization of a polygon with {lean}`n` vertices runs at
+time {lean}`t`: the edge starting at vertex $`\lfloor t \rfloor \bmod n`. -/
 noncomputable def edgeIndexAt (t : ℝ) : Fin n :=
   vertexIndex n ⌊t⌋
 
-/-- At time `t` the boundary parametrization is at parameter `Int.fract t` along the edge
-`edgeIndexAt n t`. -/
+/-- At time {lean}`t` the boundary parametrization is at parameter {lean}`Int.fract t` along the
+edge {lean}`edgeIndexAt n t`. -/
 theorem boundaryParam_eq_edgePath_edgeIndexAt (t : ℝ) :
     poly.boundaryParam t = poly.edgePath ℝ (edgeIndexAt n t) (Int.fract t) :=
   (rfl)
 
-/-- On `[i, i + 1)` the boundary parametrization runs along edge `i`. -/
+/-- On $`[i, i + 1)` the boundary parametrization runs along edge {lean}`i`. -/
 theorem edgeIndexAt_natCast_add (i : Fin n) {s : ℝ} (hs : s ∈ Ico (0 : ℝ) 1) :
     edgeIndexAt n ((i : ℕ) + s) = i := by
   rw [edgeIndexAt, Int.floor_natCast_add, Int.floor_eq_zero_iff.2 hs, add_zero, vertexIndex_natCast]
 
-/-- At time `i` the boundary parametrization starts along edge `i`. -/
+/-- At time {lean}`i` the boundary parametrization starts along edge {lean}`i`. -/
 @[simp]
 theorem edgeIndexAt_natCast (i : Fin n) : edgeIndexAt n (i : ℕ) = i := by
   simpa using edgeIndexAt_natCast_add i (s := 0) ⟨le_rfl, zero_lt_one⟩
 
-/-- The edge index has period `n`. -/
+/-- The edge index has period {lean}`n`. -/
 theorem periodic_edgeIndexAt : Periodic (edgeIndexAt n) n := fun t => by
   rw [edgeIndexAt, edgeIndexAt, Int.floor_add_natCast, vertexIndex_add_natCast_self]
 
@@ -421,8 +434,8 @@ theorem periodic_edgeIndexAt : Periodic (edgeIndexAt n) n := fun t => by
 theorem edgeIndexAt_add_one (t : ℝ) : edgeIndexAt n (t + 1) = finRotate n (edgeIndexAt n t) := by
   rw [edgeIndexAt, edgeIndexAt, Int.floor_add_one, vertexIndex_add_one]
 
-/-- On `[k, k + 1]` the boundary parametrization runs along the edge starting at vertex `k mod n`,
-including at the right end point, where the next edge starts at the same vertex. -/
+/-- On $`[k, k + 1]` the boundary parametrization runs along the edge starting at vertex
+$`k \bmod n`, including at the right end point, where the next edge starts at the same vertex. -/
 theorem boundaryParam_eq_edgePath (k : ℤ) {t : ℝ} (ht : t ∈ Icc (k : ℝ) (k + 1)) :
     poly.boundaryParam t = poly.edgePath ℝ ((ZMod.finEquiv n).symm k) (t - k) := by
   -- `vertexIndex n k` is `(ZMod.finEquiv n).symm k` by definition.
@@ -433,7 +446,7 @@ theorem boundaryParam_eq_edgePath (k : ℤ) {t : ℝ} (ht : t ∈ Icc (k : ℝ) 
   · have hfloor : ⌊(k : ℝ) + 1⌋ = k + 1 := by exact_mod_cast Int.floor_intCast (k + 1)
     simp [boundaryParam, edgePath, hfloor, vertexIndex_add_one]
 
-/-- The boundary parametrization runs along edge `i` on `[i, i + 1]`. -/
+/-- The boundary parametrization runs along edge {lean}`i` on $`[i, i + 1]`. -/
 theorem boundaryParam_natCast_add (i : Fin n) {s : ℝ} (hs : s ∈ Icc (0 : ℝ) 1) :
     poly.boundaryParam ((i : ℕ) + s) = poly.edgePath ℝ i s := by
   have h := poly.boundaryParam_eq_edgePath (i : ℕ) (t := (i : ℕ) + s)
@@ -441,34 +454,34 @@ theorem boundaryParam_natCast_add (i : Fin n) {s : ℝ} (hs : s ∈ Icc (0 : ℝ
   rw [← vertexIndex, vertexIndex_natCast] at h
   simpa using h
 
-/-- The boundary parametrization passes through vertex `i` at time `i`. -/
+/-- The boundary parametrization passes through vertex {lean}`i` at time {lean}`i`. -/
 @[simp]
 theorem boundaryParam_natCast (i : Fin n) : poly.boundaryParam (i : ℕ) = poly i := by
   simpa [edgePath] using poly.boundaryParam_natCast_add i (s := 0) ⟨le_rfl, zero_le_one⟩
 
-/-- The boundary parametrization has period `n`. -/
+/-- The boundary parametrization has period {lean}`n`. -/
 theorem periodic_boundaryParam : Periodic poly.boundaryParam n := fun t => by
   rw [boundaryParam, boundaryParam, Int.floor_add_natCast, Int.fract_add_natCast,
     vertexIndex_add_natCast_self]
 
-/-- The cyclic relabelling `poly.rotate` starts at vertex `1` of `poly`: its boundary
-parametrization is that of `poly`, one unit of time later. -/
+/-- The cyclic relabelling {lean}`poly.rotate` starts at vertex $`1` of {lean}`poly`: its boundary
+parametrization is that of {lean}`poly`, one unit of time later. -/
 @[simp]
 theorem boundaryParam_rotate (t : ℝ) :
     poly.rotate.boundaryParam t = poly.boundaryParam (t + 1) := by
   rw [boundaryParam_eq_edgePath_edgeIndexAt, boundaryParam_eq_edgePath_edgeIndexAt, edgePath_rotate,
     edgeIndexAt_add_one, Int.fract_add_one]
 
-/-- Away from the vertices, the boundary parametrization runs backwards at time `-t` along the edge
-`-(i + 1)`, where `i` is the edge it runs along at time `t`. -/
+/-- Away from the vertices, the boundary parametrization runs backwards at time $`-t` along the edge
+$`-(i + 1)`, where $`i` is the edge it runs along at time {lean}`t`. -/
 theorem edgeIndexAt_neg {t : ℝ} (ht : Int.fract t ≠ 0) :
     edgeIndexAt n (-t) = -finRotate n (edgeIndexAt n t) := by
   rw [edgeIndexAt, edgeIndexAt, Int.floor_neg,
     (Int.ceil_eq_floor_add_one_iff_notMem t).2 (Int.fract_ne_zero_iff.1 ht), vertexIndex_neg,
     vertexIndex_add_one]
 
-/-- The reversal `poly.reverse` traverses the boundary of `poly` backwards from vertex `0`: its
-boundary parametrization at time `t` is that of `poly` at time `-t`. -/
+/-- The reversal {lean}`poly.reverse` traverses the boundary of {lean}`poly` backwards from vertex
+$`0`: its boundary parametrization at time {lean}`t` is that of {lean}`poly` at time $`-t`. -/
 @[simp]
 theorem boundaryParam_reverse (t : ℝ) :
     poly.reverse.boundaryParam t = poly.boundaryParam (-t) := by
@@ -503,8 +516,8 @@ theorem boundaryParam_mem_boundary (t : ℝ) : poly.boundaryParam t ∈ poly.bou
   rw [← poly.range_boundaryParam]
   exact mem_range_self t
 
-/-- The boundary parametrization induces a map from the circle `AddCircle n`, of length the number
-of vertices. -/
+/-- The boundary parametrization induces a map from the circle {forward_lean}`AddCircle (n : ℝ)`, of
+length the number of vertices. -/
 noncomputable def boundaryParamCircle : AddCircle (n : ℝ) → P :=
   poly.periodic_boundaryParam.lift
 
@@ -550,8 +563,8 @@ private theorem edgePath_ne_finRotate (h : poly.HasNondegenerateEdges) (i : Fin 
     (hs : s < 1) : poly.edgePath ℝ i s ≠ poly (finRotate n i) := fun heq =>
   hs.ne (AffineMap.lineMap_injective ℝ (h i) (heq.trans (AffineMap.lineMap_apply_one _ _).symm))
 
-/-- At a vertex `poly k` of a simple polygon, the two edges through it are two segments from
-`poly k`, meeting only there, which cover every edge through `poly k`. -/
+/-- At a vertex {lean}`poly k` of a simple polygon, the two edges through it are two segments from
+{lean}`poly k`, meeting only there, which cover every edge through {lean}`poly k`. -/
 private theorem IsSimple.exists_segments_of_vertex (h : poly.IsSimple ℝ) (k : Fin n) :
     ∃ a b : P, a ≠ poly k ∧ b ≠ poly k ∧
       affineSegment ℝ (poly k) a ∩ affineSegment ℝ (poly k) b = {poly k} ∧
@@ -583,9 +596,9 @@ private theorem IsSimple.exists_segments_of_vertex (h : poly.IsSimple ℝ) (k : 
     rw [← hedge']
     exact subset_iUnion (poly.edgeSet ℝ) k'
 
-/-- Near a point `z` of a simple polygon there are two segments from `z`, meeting only at `z`,
-which lie in the boundary and cover every edge through `z`: the two edges at a vertex, and the
-two pieces of the edge on either side of `z` otherwise. -/
+/-- Near a point {lean}`z` of a simple polygon there are two segments from {lean}`z`, meeting only
+at {lean}`z`, which lie in the boundary and cover every edge through {lean}`z`: the two edges at a
+vertex, and the two pieces of the edge on either side of {lean}`z` otherwise. -/
 private theorem IsSimple.exists_segments (h : poly.IsSimple ℝ) {z : P}
     (hz : z ∈ poly.boundary ℝ) : ∃ a b : P, a ≠ z ∧ b ≠ z ∧
       affineSegment ℝ z a ∩ affineSegment ℝ z b = {z} ∧
@@ -627,7 +640,7 @@ section Injectivity
 
 variable [NeZero n] {poly : Polygon P n}
 
-/-- **Injectivity of the boundary parametrization.** For a simple polygon, two parameters give the
+/-- *Injectivity of the boundary parametrization.* For a simple polygon, two parameters give the
 same boundary point exactly when they agree modulo the number of vertices. -/
 theorem IsSimple.boundaryParam_eq_boundaryParam_iff (h : poly.IsSimple ℝ) {s t : ℝ} :
     poly.boundaryParam s = poly.boundaryParam t ↔ (s : AddCircle (n : ℝ)) = t := by
@@ -653,7 +666,7 @@ theorem IsSimple.boundaryParam_eq_boundaryParam_iff (h : poly.IsSimple ℝ) {s t
     · rw [hst, hi, boundaryParam] at hx
       exact absurd hx (edgePath_ne_finRotate h.hasNondegenerateEdges _ (Int.fract_lt_one t))
 
-/-- For a simple polygon, the boundary parametrization is injective on one period `[0, n)`. -/
+/-- For a simple polygon, the boundary parametrization is injective on one period $`[0, n)`. -/
 theorem IsSimple.injOn_boundaryParam (h : poly.IsSimple ℝ) :
     InjOn poly.boundaryParam (Ico 0 n) := by
   have : Fact (0 < (n : ℝ)) := ⟨mod_cast (NeZero.pos n)⟩
@@ -662,7 +675,7 @@ theorem IsSimple.injOn_boundaryParam (h : poly.IsSimple ℝ) :
   exact (AddCircle.coe_eq_coe_iff_of_mem_Ico (a := 0) (by simpa using hs) (by simpa using ht)).1 hst
 
 /-- Every point of the boundary of a polygon is reached by the boundary parametrization at some
-time in one period `[0, n)`. -/
+time in one period $`[0, n)`. -/
 theorem exists_mem_Ico_boundaryParam_eq {x : P} (hx : x ∈ poly.boundary ℝ) :
     ∃ t ∈ Ico (0 : ℝ) n, poly.boundaryParam t = x := by
   rw [← range_boundaryParam] at hx
@@ -712,14 +725,14 @@ theorem continuous_boundaryParamCircle : Continuous poly.boundaryParamCircle :=
   (QuotientAddGroup.isQuotientMap_mk _).continuous_iff.2 <| by
     simpa only [comp_def, boundaryParamCircle_coe] using poly.continuous_boundaryParam
 
-/-- **A simple real polygon is an embedded circle.** The circle parametrization of a simple polygon
-is a closed embedding of `AddCircle n` into a Hausdorff ambient space. -/
+/-- *A simple real polygon is an embedded circle.* The circle parametrization of a simple polygon
+is a closed embedding of {forward_lean}`AddCircle (n : ℝ)` into a Hausdorff ambient space. -/
 theorem IsSimple.isClosedEmbedding_boundaryParamCircle [T2Space P] (h : poly.IsSimple ℝ) :
     IsClosedEmbedding poly.boundaryParamCircle :=
   haveI : Fact (0 < (n : ℝ)) := ⟨Nat.cast_pos.2 (Nat.pos_of_neZero n)⟩
   poly.continuous_boundaryParamCircle.isClosedEmbedding h.boundaryParamCircle_injective
 
-/-- **The boundary of a simple real polygon is a Jordan curve.** -/
+/-- *The boundary of a simple real polygon is a Jordan curve.* -/
 theorem IsSimple.isJordanCurve_boundary [T2Space P] (h : poly.IsSimple ℝ) :
     TauCeti.IsJordanCurve (poly.boundary ℝ) := by
   have hn : (n : ℝ) ≠ 0 := Nat.cast_ne_zero.2 (NeZero.ne n)
@@ -738,10 +751,10 @@ variable {poly : Polygon P n}
   [TopologicalSpace V] [ContinuousSMul ℝ V] [TopologicalSpace P] [IsTopologicalAddTorsor P]
   [T2Space P]
 
-/-- **Local structure of a simple polygon.** Near each of its points `z`, a simple polygon is the
-union of two segments from `z`, to points `a` and `b` other than `z`, which meet only at `z`. For a
-vertex `z` these run along the two edges at `z`; for a point inside an edge they run along that
-edge in its two directions. -/
+/-- *Local structure of a simple polygon.* Near each of its points {lean}`z`, a simple polygon is
+the union of two segments from {lean}`z`, to points $`a` and $`b` other than {lean}`z`, which meet
+only at {lean}`z`. For a vertex {lean}`z` these run along the two edges at {lean}`z`; for a point
+inside an edge they run along that edge in its two directions. -/
 theorem IsSimple.exists_mem_nhds_inter_boundary_eq (h : poly.IsSimple ℝ) {z : P}
     (hz : z ∈ poly.boundary ℝ) : ∃ a b : P, a ≠ z ∧ b ≠ z ∧
       affineSegment ℝ z a ∩ affineSegment ℝ z b = {z} ∧
@@ -773,8 +786,8 @@ section ParamMap
 variable {V' P' : Type*} [AddCommGroup V] [Module ℝ V] [AddTorsor V P] [AddCommGroup V']
   [Module ℝ V'] [AddTorsor V' P'] [NeZero n]
 
-/-- The boundary parametrization of the image of a polygon under an affine map `f` is that of the
-polygon followed by `f`. -/
+/-- The boundary parametrization of the image of a polygon under an affine map {lean}`f` is that of
+the polygon followed by {lean}`f`. -/
 @[simp]
 theorem boundaryParam_map (f : P →ᵃ[ℝ] P') (poly : Polygon P n) (t : ℝ) :
     (poly.map f).boundaryParam t = f (poly.boundaryParam t) := by
@@ -790,7 +803,7 @@ namespace Affine.Triangle
 variable {R V P : Type*} [Ring R] [PartialOrder R]
   [Nontrivial R] [AddCommGroup V] [Module R V] [AddTorsor V P]
 
-/-- **A triangle is a simple polygon.** -/
+/-- *A triangle is a simple polygon.* -/
 theorem toPolygon_isSimple (t : Affine.Triangle R P) : t.toPolygon.IsSimple R := by
   have hnd := t.toPolygon_hasNondegenerateVertices
   refine ⟨hnd.hasNondegenerateEdges, fun i j x hij hi hj => ?_⟩
@@ -816,10 +829,11 @@ end Affine.Triangle
 
 namespace TauCeti
 
-/-- A **simple polygon** in `P` over `R`: a polygon with a positive number of vertices that is
-simple over `R`. The number of vertices is part of the data, so that one type contains the simple
-polygons with any number of vertices. A simple polygon in `ℝ³` is the polygonal presentation of an
-oriented knot, realized as a topological embedding of the circle by `SimplePolygon.realize`. -/
+/-- A *simple polygon* in {lean}`P` over {lean}`R`: a polygon with a positive number of vertices
+that is simple over {lean}`R`. The number of vertices is part of the data, so that one type contains
+the simple polygons with any number of vertices. A simple polygon in $`\mathbb{R}^3` is the
+polygonal presentation of an oriented knot, realized as a topological embedding of the circle by
+{forward}`SimplePolygon.realize`. -/
 structure SimplePolygon (R : Type*) {V : Type*} (P : Type*) [Ring R] [PartialOrder R]
     [ZeroLEOneClass R] [AddCommGroup V] [Module R V] [AddTorsor V P] where
   /-- The number of vertices. -/
@@ -840,7 +854,7 @@ section Operations
 variable {R V P : Type*} [Ring R] [PartialOrder R] [ZeroLEOneClass R] [AddCommGroup V]
   [Module R V] [AddTorsor V P]
 
-/-- The cyclic relabelling of a simple polygon, `Polygon.rotate`. -/
+/-- The cyclic relabelling of a simple polygon, {name}`Polygon.rotate`. -/
 @[expose] def rotate (p : SimplePolygon R P) : SimplePolygon R P where
   numVertices := p.numVertices
   toPolygon := p.toPolygon.rotate
@@ -856,8 +870,9 @@ theorem rotate_numVertices (p : SimplePolygon R P) : p.rotate.numVertices = p.nu
 theorem rotate_toPolygon (p : SimplePolygon R P) : p.rotate.toPolygon = p.toPolygon.rotate :=
   rfl
 
-/-- The simple polygon obtained from `p` by inserting `c` after vertex `i`, `Polygon.insertVertex`,
-when the result is simple. For `c` a point of edge `i`, this subdivides that edge. -/
+/-- The simple polygon obtained from {lean}`p` by inserting {lean}`c` after vertex {lean}`i`,
+{name}`Polygon.insertVertex`, when the result is simple. For {lean}`c` a point of edge {lean}`i`,
+this subdivides that edge. -/
 @[expose] def insertVertex (p : SimplePolygon R P) (i : Fin p.numVertices) (c : P)
     (hq : (p.toPolygon.insertVertex i c).IsSimple R) : SimplePolygon R P where
   numVertices := p.numVertices + 1
@@ -883,14 +898,15 @@ end Operations
 variable {V P : Type*} [AddCommGroup V] [Module ℝ V] [AddTorsor V P] (p : SimplePolygon ℝ P)
 
 /-- The realization of a simple real polygon as a map from the unit circle: the circle
-parametrization `Polygon.boundaryParamCircle` of its boundary, read on `Circle` through the
-homeomorphism `AddCircle.homeomorphCircle` from `AddCircle n`, where `n` is the number of
-vertices. -/
+parametrization {name}`Polygon.boundaryParamCircle` of its boundary, read on {name}`Circle` through
+the homeomorphism {name}`AddCircle.homeomorphCircle` from {forward_lean}`AddCircle (n : ℝ)`, where
+$`n` is the number of vertices. -/
 noncomputable def realize : Circle → P :=
   p.toPolygon.boundaryParamCircle ∘
     (AddCircle.homeomorphCircle (Nat.cast_ne_zero.2 (NeZero.ne p.numVertices))).symm
 
-/-- The realization passes through `Polygon.boundaryParam t` at the image of `t` in the circle. -/
+/-- The realization passes through {lean}`p.toPolygon.boundaryParam t` at the image of {lean}`t`
+in the circle. -/
 @[simp]
 theorem realize_toCircle (t : ℝ) :
     p.realize (AddCircle.toCircle (t : AddCircle (p.numVertices : ℝ))) =
@@ -904,7 +920,7 @@ theorem realize_toCircle (t : ℝ) :
 theorem range_realize : range p.realize = p.toPolygon.boundary ℝ := by
   rw [realize, (Homeomorph.surjective _).range_comp, Polygon.range_boundaryParamCircle]
 
-/-- **A simple real polygon is an embedded circle.** Its realization is a closed embedding of the
+/-- *A simple real polygon is an embedded circle.* Its realization is a closed embedding of the
 unit circle into a Hausdorff ambient space. -/
 theorem isClosedEmbedding_realize [TopologicalSpace V] [ContinuousSMul ℝ V] [TopologicalSpace P]
     [IsTopologicalAddTorsor P] [T2Space P] : IsClosedEmbedding p.realize :=

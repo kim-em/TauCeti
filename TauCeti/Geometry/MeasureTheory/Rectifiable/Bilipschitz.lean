@@ -8,6 +8,9 @@ module
 public import TauCeti.Geometry.MeasureTheory.Rectifiable.Basic
 import TauCeti.MeasureTheory.Function.AreaFormula.Lipschitz
 import TauCeti.Topology.EMetricSpace.Lipschitz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bi-Lipschitz parametrizations of rectifiable sets
@@ -15,28 +18,29 @@ import TauCeti.Topology.EMetricSpace.Lipschitz
 In finite-dimensional real inner product spaces, countable rectifiability is equivalent to
 coverage, up to normalized Hausdorff measure zero, by countably many bi-Lipschitz patches
 with Borel domains. No measurability or local finiteness of the rectifiable set is assumed.
-The patches may extend beyond the set, as in `CountablyRectifiable` itself.
+The patches may extend beyond the set, as in {name}`TauCeti.CountablyRectifiable` itself.
 
 The construction starts from a cover by countably many Lipschitz maps defined on all of
-`EuclideanSpace ℝ (Fin k)` (`TauCeti.CountablyRectifiable.exists_lipschitzWith_cover`).
-Bi-Lipschitz patches have Lipschitz inverse coordinates, allowing measure and density estimates
-to be transferred between a rectifiable set and its parameter domains. A Lipschitz map is
-decomposed on its regular points using `LipschitzWith.exists_bilipschitz_cover`.
-The discarded image is null by
-`LipschitzWith.euclideanHausdorffMeasure_image_compl_setOf_regular`, which combines Rademacher's
-theorem and the zero-Jacobian image theorem.
+{forward_lean}`EuclideanSpace ℝ (Fin k)`
+({name}`TauCeti.CountablyRectifiable.exists_lipschitzWith_cover`). Bi-Lipschitz patches have
+Lipschitz inverse coordinates, allowing measure and density estimates to be transferred between a
+rectifiable set and its parameter domains. A Lipschitz map is decomposed on its regular points using
+{name}`LipschitzWith.exists_bilipschitz_cover`. The discarded image is null by
+{name}`LipschitzWith.euclideanHausdorffMeasure_image_compl_setOf_regular`, which combines
+Rademacher's theorem and the zero-Jacobian image theorem.
 
-When `s` is `μHE[k]`-null-measurable,
-`CountablyRectifiable.exists_disjoint_measurable_bilipschitz_cover` refines the cover to pairwise
-disjoint Borel bi-Lipschitz images inside `s`, and for `LocallyLipschitzOn s g` into a
-finite-dimensional real normed space,
-`LocallyLipschitzOn.exists_disjoint_measurable_bilipschitz_extension_cover` further refines the
-patches so that `g` agrees on each patch with a globally Lipschitz map.
+When $`s` is $`\mu\mathrm{HE}[k]`-null-measurable,
+{forward (full := TauCeti.CountablyRectifiable.exists_disjoint_measurable_bilipschitz_cover)}`CountablyRectifiable.exists_disjoint_measurable_bilipschitz_cover`
+refines the cover to pairwise disjoint Borel bi-Lipschitz images inside $`s`, and for a map $`g`
+into a finite-dimensional real normed space that is locally Lipschitz on $`s`
+({name}`LocallyLipschitzOn`),
+{forward}`LocallyLipschitzOn.exists_disjoint_measurable_bilipschitz_extension_cover` further refines
+the patches so that $`g` agrees on each patch with a globally Lipschitz map.
 
 ## References
 
-* L. Simon, *Lectures on Geometric Measure Theory*, §11 (rectifiable sets).
-* H. Federer, *Geometric Measure Theory*, §3.2 (decomposition of parametrizations).
+* L. Simon, _Lectures on Geometric Measure Theory_, §11 (rectifiable sets).
+* H. Federer, _Geometric Measure Theory_, §3.2 (decomposition of parametrizations).
 -/
 
 public section
@@ -115,7 +119,7 @@ theorem countablyRectifiable_iff_exists_bilipschitz_cover {k : ℕ} {s : Set V} 
     ⟨A, fun n ↦ (A n).domRestrict (f n), fun n ↦ ⟨K n, (hLip n).restrict _⟩,
       by simpa only [range_domRestrict] using hnull⟩
 
-/-- **Disjoint Borel bi-Lipschitz patch decomposition** up to a `μHE[k]`-null set. -/
+/-- *Disjoint Borel bi-Lipschitz patch decomposition* up to a $`\mu\mathrm{HE}[k]`-null set. -/
 theorem CountablyRectifiable.exists_disjoint_measurable_bilipschitz_cover {k : ℕ} {s : Set V}
     (hs : CountablyRectifiable k s) (hsm : NullMeasurableSet s μHE[k]) :
     ∃ (B : ℕ → Set (EuclideanSpace ℝ (Fin k))) (f : ℕ → EuclideanSpace ℝ (Fin k) → V)
@@ -146,8 +150,8 @@ theorem CountablyRectifiable.exists_disjoint_measurable_bilipschitz_cover {k : �
 
 end TauCeti
 
-/-- Disjoint Borel bi-Lipschitz patch cover of `E` with globally Lipschitz patchwise extensions of
-`g` for `hg : LocallyLipschitzOn E g`. -/
+/-- Disjoint Borel bi-Lipschitz patch cover of {lean}`E` with globally Lipschitz patchwise
+extensions of {lean}`g` for {lean}`hg : LocallyLipschitzOn E g`. -/
 theorem LocallyLipschitzOn.exists_disjoint_measurable_bilipschitz_extension_cover
     {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDimensional ℝ W]
     {k : ℕ} {E : Set V} {g : V → W} (hg : LocallyLipschitzOn E g)

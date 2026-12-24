@@ -11,58 +11,65 @@ public import TauCeti.Geometry.Manifold.VectorField.MappingTorus.Linearization
 import TauCeti.Geometry.Manifold.Flow.Monodromy
 import TauCeti.Geometry.Manifold.IntegralCurve.Basic
 import TauCeti.LinearAlgebra.Eigenspace.Transport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Return derivatives of closed suspension orbits
 
-Let `φ : M ≃ₘ⟮I, I⟯ M` be a diffeomorphism of a boundaryless locally compact Hausdorff smooth
-manifold. Let `Y_φ = (ℝ × M) / ((t, x) ∼ (t + 1, φ⁻¹ x))` be its smooth mapping
-torus and `T = ∂_t` its suspension vector field (`TauCeti.SmoothMappingTorus.timeVectorField`).
-This file identifies the normal return derivatives of the closed orbits of `T` with the
-differentials of iterates of `φ`. The derivative comparisons assume a complete model space.
+Let $`\varphi : M \simeq_{m}^{I, I} M` be a diffeomorphism of a boundaryless locally compact
+Hausdorff smooth manifold. Let
+$`Y_{\varphi} = (\mathbb{R} \times M) / ((t, x) \sim (t + 1, \varphi^{-1} x))` be its smooth mapping
+torus and $`T = \partial_t` its suspension vector field
+({name}`TauCeti.SmoothMappingTorus.timeVectorField`). This file identifies the normal return
+derivatives of the closed orbits of $`T` with the differentials of iterates of $`\varphi`. The
+derivative comparisons assume a complete model space.
 
-The maximal flow of `T` (`TauCeti.flowOf`) is the suspension flow `[t, x] ↦ [t + s, x]`
-(`TauCeti.SmoothMappingTorus.flowOf_timeVectorField`), defined for all times
-(`TauCeti.SmoothMappingTorus.isCompleteVectorField_timeVectorField`). If `x` is a periodic point
-of `φ` of period `d`, the point `p = [t, x]` returns to itself at time `d`. For any function `g`
-whose level through `p` is a local section transverse to `T`, the normal return derivative
-`TauCeti.normalReturnDerivative T g d p` of that section is conjugate to the differential
-`dφ^d_x` (`TauCeti.SmoothMappingTorus.exists_linearEquiv_normalReturnDerivative_timeVectorField`).
-The conjugating isomorphism sends a tangent vector `u` of `M` at `x` to the projection of the fibre
-vector `d[t, ·]_x u` onto the tangent space `ker dg_p` of the section along `T`. This is the
-section-level form of the vertical block `dφ^d_x` of the linearized suspension flow
-(`TauCeti.SmoothMappingTorus.mfderiv_flow_mfderiv_mk`).
+The maximal flow of $`T` ({name}`TauCeti.flowOf`) is the suspension flow
+$`[t, x] \mapsto [t + s, x]` ({forward}`TauCeti.SmoothMappingTorus.flowOf_timeVectorField`), defined
+for all times ({forward}`TauCeti.SmoothMappingTorus.isCompleteVectorField_timeVectorField`). If $`x`
+is a periodic point of $`\varphi` of period $`d`, the point $`p = [t, x]` returns to itself at time
+$`d`. For any function $`g` whose level through $`p` is a local section transverse to $`T`, the
+normal return derivative {name}`TauCeti.normalReturnDerivative` applied to $`T`, $`g`, $`d` and $`p`
+of that section is conjugate to the differential $`d\varphi^d_x`
+({forward}`TauCeti.SmoothMappingTorus.exists_linearEquiv_normalReturnDerivative_timeVectorField`).
+The conjugating isomorphism sends a tangent vector $`u` of $`M` at $`x` to the projection of the
+fibre vector $`d[t, \cdot]_x u` onto the tangent space $`\ker dg_p` of the section along $`T`. This
+is the section-level form of the vertical block $`d\varphi^d_x` of the linearized suspension flow
+({name}`TauCeti.SmoothMappingTorus.mfderiv_flow_mfderiv_mk`).
 
-Consequently the eigenvalues of the normal return derivative are those of `dφ^d_x`
-(`TauCeti.SmoothMappingTorus.hasEigenvalue_normalReturnDerivative_timeVectorField_iff`), and the
-closed orbit through `[t, x]` passes the eigenvalue-one test of closed-return genericity exactly
-when `x` is a nondegenerate fixed point of `φ^d`
-(`TauCeti.SmoothMappingTorus.not_hasEigenvalue_one_normalReturnDerivative_timeVectorField_iff`).
-Since `x` is also periodic of period `d m`, the `m`-th iterate of the closed orbit has normal
-return derivative conjugate to `dφ^{d m}_x = (dφ^d_x)^m`, so suspensions exhibit the iterate
-phenomena of closed-return genericity; see
-`TauCeti.Examples.Geometry.Manifold.Flow.MappingTorus` for the dilation `x ↦ 2 x` and the
-reflection `x ↦ -x` of the line.
+Consequently the eigenvalues of the normal return derivative are those of $`d\varphi^d_x`
+({forward}`TauCeti.SmoothMappingTorus.hasEigenvalue_normalReturnDerivative_timeVectorField_iff`),
+and the closed orbit through $`[t, x]` passes the eigenvalue-one test of closed-return genericity
+exactly when $`x` is a nondegenerate fixed point of $`\varphi^d`
+({forward}`TauCeti.SmoothMappingTorus.not_hasEigenvalue_one_normalReturnDerivative_timeVectorField_iff`).
+Since $`x` is also periodic of period $`d m`, the $`m`-th iterate of the closed orbit has normal
+return derivative conjugate to $`d\varphi^{d m}_x = (d\varphi^d_x)^m`, so suspensions exhibit the
+iterate phenomena of closed-return genericity; see
+{module -checked}`TauCeti.Examples.Geometry.Manifold.Flow.MappingTorus` for the dilation
+$`x \mapsto 2 x` and the reflection $`x \mapsto -x` of the line.
 
 ## Main results
 
-* `TauCeti.SmoothMappingTorus.flowOf_timeVectorField`: the flow of `T` is the suspension flow.
-* `TauCeti.SmoothMappingTorus.flowOf_neg_timeVectorField`: the flow of `-T` is the suspension flow
-  run backwards.
-* `TauCeti.SmoothMappingTorus.isCompleteVectorField_timeVectorField`: `T` is complete.
-* `TauCeti.SmoothMappingTorus.exists_linearEquiv_normalReturnDerivative_timeVectorField`: the
-  normal return derivative of the closed orbit through a periodic point `x` of period `d` is
-  conjugate to `dφ^d_x`.
-* `TauCeti.SmoothMappingTorus.hasEigenvalue_normalReturnDerivative_timeVectorField_iff`: its
-  eigenvalues are those of `dφ^d_x`.
-* `TauCeti.SmoothMappingTorus.not_hasEigenvalue_one_normalReturnDerivative_timeVectorField_iff`:
-  it has no eigenvalue `1` exactly when `x` is a nondegenerate fixed point of `φ^d`.
+* {forward}`TauCeti.SmoothMappingTorus.flowOf_timeVectorField`: the flow of $`T` is the suspension
+  flow.
+* {forward}`TauCeti.SmoothMappingTorus.flowOf_neg_timeVectorField`: the flow of $`-T` is the
+  suspension flow run backwards.
+* {forward}`TauCeti.SmoothMappingTorus.isCompleteVectorField_timeVectorField`: $`T` is complete.
+* {forward}`TauCeti.SmoothMappingTorus.exists_linearEquiv_normalReturnDerivative_timeVectorField`:
+  the normal return derivative of the closed orbit through a periodic point $`x` of period $`d` is
+  conjugate to $`d\varphi^d_x`.
+* {forward}`TauCeti.SmoothMappingTorus.hasEigenvalue_normalReturnDerivative_timeVectorField_iff`:
+  its eigenvalues are those of $`d\varphi^d_x`.
+* {forward}`TauCeti.SmoothMappingTorus.not_hasEigenvalue_one_normalReturnDerivative_timeVectorField_iff`:
+  it has no eigenvalue $`1` exactly when $`x` is a nondegenerate fixed point of $`\varphi^d`.
 
 ## References
 
-* G. Teschl, *Ordinary Differential Equations and Dynamical Systems*, AMS Graduate Studies in
+* G. Teschl, _Ordinary Differential Equations and Dynamical Systems_, AMS Graduate Studies in
   Mathematics 140, 2012, §12.2 (the Poincaré map of a closed orbit and its derivative).
-* J. Palis, W. de Melo, *Geometric Theory of Dynamical Systems*, Springer 1982, Chapter 3 (the
+* J. Palis, W. de Melo, _Geometric Theory of Dynamical Systems_, Springer 1982, Chapter 3 (the
   suspension of a diffeomorphism and the Poincaré maps of its closed orbits).
 -/
 
@@ -98,15 +105,16 @@ theorem mem_flowDomain_timeVectorField (s : ℝ) (y : SmoothMappingTorus φ) :
 
 variable [I.Boundaryless]
 
-/-- **The flow of the suspension vector field is the suspension flow**:
-`flowOf T s y = [t + s, x]` for `y = [t, x]`. -/
+/-- *The flow of the suspension vector field is the suspension flow*:
+$`\operatorname{flowOf}(T, s, y) = [t + s, x]` for $`y = [t, x]`. -/
 @[simp high]
 theorem flowOf_timeVectorField (s : ℝ) (y : SmoothMappingTorus φ) :
     flowOf (timeVectorField φ) s y = flow φ s y := by
   simpa using flowOf_eq_of_isMIntegralCurve (contMDiff_timeVectorField φ)
     (isMIntegralCurve_flow φ y) s
 
-/-- **The flow of `-T` is the suspension flow run backwards**: `flowOf (-T) s [t, x] = [t - s, x]`.
+/-- *The flow of $`-T` is the suspension flow run backwards*:
+$`\operatorname{flowOf}(-T, s, [t, x]) = [t - s, x]`.
 -/
 @[simp high]
 theorem flowOf_neg_timeVectorField (s : ℝ) (y : SmoothMappingTorus φ) :
@@ -114,8 +122,8 @@ theorem flowOf_neg_timeVectorField (s : ℝ) (y : SmoothMappingTorus φ) :
   simpa using flowOf_eq_of_isMIntegralCurve
     ((contMDiff_timeVectorField (n := 1) φ).neg_section) (isMIntegralCurve_flow φ y).comp_neg s
 
-/-- At a periodic point `x` of `φ` of period `d`, the flow of the suspension vector field returns
-`[t, x]` to itself at time `d`. -/
+/-- At a periodic point {lean}`x` of {lean}`φ` of period {lean}`d`, the flow of the suspension
+vector field returns $`[t, x]` to itself at time {lean}`d`. -/
 theorem flowOf_timeVectorField_mk_of_isPeriodicPt {d : ℕ} {x : M} (hx : IsPeriodicPt φ d x)
     (t : ℝ) : flowOf (timeVectorField φ) d (mk φ t x) = mk φ t x := by
   rw [flowOf_timeVectorField, flow_mk, mk_add_natCast, hx.eq]
@@ -124,12 +132,12 @@ theorem flowOf_timeVectorField_mk_of_isPeriodicPt {d : ℕ} {x : M} (hx : IsPeri
 
 variable [CompleteSpace E] {d : ℕ} {x : M} {t : ℝ} {g : SmoothMappingTorus φ → ℝ}
 
-/-- **The return map of a closed suspension orbit is the monodromy.** Let `x` be a periodic point
-of `φ` of period `d`, and let `g` satisfy `dg_p(T) ≠ 0` at `p = [t, x]`. If the return derivative
-takes values in `ker dg_p`, as for a transverse `C¹` section, the normal return derivative
-at time `d` is conjugate to `dφ^d_x` by an isomorphism `e` from `T_x M` onto `ker dg_p`
-which sends `u` to the projection
-of the fibre vector `d[t, ·]_x u` along `T`. -/
+/-- *The return map of a closed suspension orbit is the monodromy.* Let {lean}`x` be a periodic
+point of {lean}`φ` of period {lean}`d`, and let {lean}`g` satisfy $`dg_p(T) \ne 0` at $`p = [t, x]`.
+If the return derivative takes values in $`\ker dg_p`, as for a transverse $`C^1` section, the
+normal return derivative at time {lean}`d` is conjugate to $`d\varphi^d_x` by an isomorphism $`e`
+from $`T_x M` onto $`\ker dg_p` which sends $`u` to the projection of the fibre vector
+$`d[t, \cdot]_x u` along $`T`. -/
 theorem exists_linearEquiv_normalReturnDerivative_timeVectorField
     (hx : IsPeriodicPt φ d x)
     (hgT : mvfderiv (𝓘(ℝ).prod I) g (mk φ t x) (timeVectorField φ (mk φ t x)) ≠ 0)
@@ -188,10 +196,11 @@ private theorem hasEigenvalue_normalReturnDerivative_iff_iterate
   let D : Module.End ℝ (TangentSpace I x) := (mfderiv I I (⇑φ)^[d] x).toLinearMap
   exact (hasEigenvalue_iff_of_intertwine (e := e) (f := D) (fun u ↦ (he u).symm) μ).symm
 
-/-- **The eigenvalues of the return map of a closed suspension orbit** are those of the
-monodromy: for a periodic point `x` of `φ` of period `d` and a section through `[t, x]` transverse
-to `T`, the normal return derivative at time `d` has the eigenvalue `μ` exactly when `dφ^d_x` does,
-that is, when `dφ^d_x u = μ • u` for some nonzero `u`. -/
+/-- *The eigenvalues of the return map of a closed suspension orbit* are those of the monodromy: for
+a periodic point {lean}`x` of {lean}`φ` of period {lean}`d` and a section through $`[t, x]`
+transverse to $`T`, the normal return derivative at time {lean}`d` has the eigenvalue {lean}`μ`
+exactly when $`d\varphi^d_x` does, that is, when $`d\varphi^d_x u = \mu \cdot u` for some nonzero
+$`u`. -/
 theorem hasEigenvalue_normalReturnDerivative_timeVectorField_iff
     (hx : IsPeriodicPt φ d x)
     (hgT : mvfderiv (𝓘(ℝ).prod I) g (mk φ t x) (timeVectorField φ (mk φ t x)) ≠ 0)
@@ -211,9 +220,10 @@ theorem hasEigenvalue_normalReturnDerivative_timeVectorField_iff
   -- `simp` cannot rewrite it and the two sides agree by `rfl`.
   rfl
 
-/-- **The eigenvalue-one test for a closed suspension orbit.** For a periodic point `x` of `φ` of
-period `d` and a section through `[t, x]` transverse to `T`, the normal return derivative at time
-`d` has no eigenvalue `1` exactly when `x` is a nondegenerate fixed point of `φ^d`. -/
+/-- *The eigenvalue-one test for a closed suspension orbit.* For a periodic point {lean}`x` of
+{lean}`φ` of period {lean}`d` and a section through $`[t, x]` transverse to $`T`, the normal return
+derivative at time {lean}`d` has no eigenvalue $`1` exactly when {lean}`x` is a nondegenerate fixed
+point of $`\varphi^d`. -/
 theorem not_hasEigenvalue_one_normalReturnDerivative_timeVectorField_iff
     (hx : IsPeriodicPt φ d x)
     (hgT : mvfderiv (𝓘(ℝ).prod I) g (mk φ t x) (timeVectorField φ (mk φ t x)) ≠ 0)

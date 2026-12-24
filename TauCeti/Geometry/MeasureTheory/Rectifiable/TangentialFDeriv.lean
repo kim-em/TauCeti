@@ -14,32 +14,40 @@ import TauCeti.Analysis.InnerProductSpace.Projection.LinearMap
 import TauCeti.Geometry.Euclidean.Volume.Density
 import TauCeti.LinearAlgebra.Dimension.Submodule
 import TauCeti.Topology.MetricSpace.Antilipschitz.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tangential differentiation and the tangential Jacobian on rectifiable sets
 
-At a point `x` where a set `E ⊆ V` has a unique approximate tangent `k`-plane
-`P = approximateTangentPlane k E x`, a map `g : V → W` has approximate tangential derivative
-`L : V →L[ℝ] W` (`HasTangentialFDerivAt k E g L x`) when `L` vanishes on `Pᗮ` and the relative
-first-order error exceeds `ε * dist z x` on a subset of `E` with `k`-dimensional density zero at
-`x`. Requiring `L ∘L π[k, E, x] = L` extends the derivative canonically from `P` to all of `V` by
-zero on `Pᗮ`, making `L` unconditionally unique (`HasTangentialFDerivAt.unique`).
+At a point $`x` where a set $`E \subseteq V` has a unique approximate tangent $`k`-plane
+$`P = \operatorname{approximateTangentPlane}(k, E, x)`, a map $`g : V \to W` has approximate
+tangential derivative $`L`, a continuous $`\mathbb{R}`-linear map from $`V` to $`W`
+({forward}`TauCeti.HasTangentialFDerivAt` applied to $`k, E, g, L, x`) when $`L` vanishes on
+$`P^\perp` and the relative first-order error exceeds $`\varepsilon \cdot \operatorname{dist}(z, x)`
+on a subset of $`E` with $`k`-dimensional density zero at $`x`. Requiring
+$`L \circ \pi[k, E, x] = L` extends the derivative canonically from $`P` to all of $`V` by zero on
+$`P^\perp`, making $`L` unconditionally unique
+({forward (full := TauCeti.HasTangentialFDerivAt.unique)}`HasTangentialFDerivAt.unique`).
 
-From uniqueness we define the canonical tangential derivative `tangentialFDeriv k E g x` (with
-fallback `0` where none exists, commuting unconditionally with scalar multiplication and negation
-and additively at tangentially differentiable points) and the `k`-dimensional tangential Jacobian
-`tangentialJacobian k E g x` (`normDet` of its restriction to `P`, also defaulting to `0`). Both
-are invariant under `μHE[k]`-null changes and local germs of `E` as well as a.e. modifications of
-`g`. On an inverse-Lipschitz patch `f '' s ⊆ E` at a regular density-one point with
-`(E \ f '' s)`-density zero, the parametrization chain rule expresses the tangential derivative and
-Jacobian via `fderiv` of `f` (using `ContinuousLinearMap.gramLeftInverse`) and `g ∘ f`, yielding
-sharp Lipschitz bounds `‖L‖ ≤ K` and `J ≤ K ^ k` and feeding directly into
-`Rectifiable.Rademacher` and `Rectifiable.AreaFormula`.
+From uniqueness we define the canonical tangential derivative {forward}`TauCeti.tangentialFDeriv`
+applied to $`k, E, g, x` (with fallback $`0` where none exists, commuting unconditionally with
+scalar multiplication and negation and additively at tangentially differentiable points) and the
+$`k`-dimensional tangential Jacobian {forward}`TauCeti.tangentialJacobian` applied to $`k, E, g, x`
+({name}`LinearMap.normDet` of its restriction to $`P`, also defaulting to $`0`). Both are invariant
+under $`\mu HE[k]`-null changes and local germs of $`E` as well as a.e. modifications of $`g`. On an
+inverse-Lipschitz patch $`f '' s \subseteq E` at a regular density-one point with
+{forward_lean}`(E \ f '' s)`-density zero, the parametrization chain rule expresses the tangential
+derivative and Jacobian via {name}`fderiv` of $`f` (using
+{name}`ContinuousLinearMap.gramLeftInverse`) and $`g \circ f`, yielding sharp Lipschitz bounds
+$`\|L\| \le K` and $`J \le K^k` and feeding directly into the rectifiable Rademacher module and the
+rectifiable area formula module.
 
 ## References
 
-* H. Federer, *Geometric Measure Theory*, 3.2.16–3.2.19 (approximate differentials).
-* L. Simon, *Lectures on Geometric Measure Theory*, §12 (tangential derivatives and Jacobians).
+* H. Federer, _Geometric Measure Theory_, 3.2.16–3.2.19 (approximate differentials).
+* L. Simon, _Lectures on Geometric Measure Theory_, §12 (tangential derivatives and Jacobians).
 -/
 
 public section
@@ -59,30 +67,33 @@ variable {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteD
     [MeasurableSpace V] [BorelSpace V] [NormedAddCommGroup W] [NormedSpace ℝ W] {k : ℕ}
     {E E₁ E₂ : Set V} {g g₁ g₂ : V → W} {L L₁ L₂ : V →L[ℝ] W} {x : V}
 
-/-- `g` has approximate tangential derivative `L` along `E` at `x` in dimension `k`. -/
+/-- {lean}`g` has approximate tangential derivative {lean}`L` along {lean}`E` at {lean}`x` in
+dimension {lean}`k`. -/
 structure HasTangentialFDerivAt (k : ℕ) (E : Set V) (g : V → W) (L : V →L[ℝ] W) (x : V) : Prop where
-  /-- `E` has a unique approximate tangent `k`-plane at `x`. -/
+  /-- {lean}`E` has a unique approximate tangent {lean}`k`-plane at {lean}`x`. -/
   existsUnique_plane : ∃! P : Submodule ℝ V, IsApproximateTangentPlane k E x P
-  /-- `L` vanishes on `(approximateTangentPlane k E x)ᗮ`. -/
+  /-- {lean}`L` vanishes on {lean}`(approximateTangentPlane k E x)ᗮ`. -/
   comp_projection : L ∘L π[k, E, x] = L
-  /-- Outside every relative-error cone, `E` has `k`-dimensional density zero at `x`. -/
+  /-- Outside every relative-error cone, {lean}`E` has {lean}`k`-dimensional density zero at
+  {lean}`x`. -/
   tendsto_outside_error : ∀ ε > (0 : ℝ), Tendsto (fun r =>
     μHE[k] {z ∈ E ∩ cb x r | ε * dist z x < ‖g z - g x - L (z - x)‖} / ω[k](r)) 𝓝₊ (𝓝 0)
 
 namespace HasTangentialFDerivAt
 
-/-- `approximateTangentPlane k E x` is an approximate tangent plane from `HasTangentialFDerivAt`. -/
+/-- {lean}`approximateTangentPlane k E x` is an approximate tangent plane from
+{name}`HasTangentialFDerivAt`. -/
 theorem isApproximateTangentPlane (h : HasTangentialFDerivAt k E g L x) :
     IsApproximateTangentPlane k E x (T[k, E, x]) :=
   isApproximateTangentPlane_approximateTangentPlane h.existsUnique_plane.exists
 
-/-- Uniqueness of `approximateTangentPlane k E x` under `HasTangentialFDerivAt`. -/
+/-- Uniqueness of {lean}`approximateTangentPlane k E x` under {name}`HasTangentialFDerivAt`. -/
 theorem eq_approximateTangentPlane (h : HasTangentialFDerivAt k E g L x) {Q : Submodule ℝ V}
     (hQ : IsApproximateTangentPlane k E x Q) : Q = T[k, E, x] :=
   let ⟨_, hP, hu⟩ := h.existsUnique_plane; (hP.approximateTangentPlane_eq hu).symm ▸ hu Q hQ
 
-/-- Two approximate tangential derivatives at `x` concentrate `E` into every cone around the
-intersection of the tangent plane with `ker (L₁ - L₂)`. -/
+/-- Two approximate tangential derivatives at {lean}`x` concentrate {lean}`E` into every cone around
+the intersection of the tangent plane with $`\ker (L_1 - L_2)`. -/
 private lemma densityZeroOutsideCones_inf_ker (h₁ : HasTangentialFDerivAt k E g L₁ x)
     (h₂ : HasTangentialFDerivAt k E g L₂ x) :
     DensityZeroOutsideCones k E x
@@ -119,7 +130,7 @@ private lemma densityZeroOutsideCones_inf_ker (h₁ : HasTangentialFDerivAt k E 
   linarith [hdist_z.trans (add_le_add_right (mul_le_mul_of_nonneg_left hD_le c.coe_nonneg) _),
     not_lt.mp hP]
 
-/-- Unconditional uniqueness of the approximate tangential derivative at `x`. -/
+/-- Unconditional uniqueness of the approximate tangential derivative at {lean}`x`. -/
 theorem unique (h₁ : HasTangentialFDerivAt k E g L₁ x) (h₂ : HasTangentialFDerivAt k E g L₂ x) :
     L₁ = L₂ := by
   by_contra hne; let P := T[k, E, x]; have hP := h₁.isApproximateTangentPlane; set D := L₁ - L₂
@@ -156,7 +167,7 @@ private lemma of_eventually_eq {E₁ E₂ : Set V} {g₁ g₂ : V → W}
   ⟨hu h.existsUnique_plane, hp ▸ h.comp_projection,
     fun ε hε => (h.tendsto_outside_error ε hε).congr' ((he ε hε).mono fun _ hr => by rw [hr])⟩
 
-/-- Null-set invariance of `HasTangentialFDerivAt` in the domain set `E`. -/
+/-- Null-set invariance of {name}`HasTangentialFDerivAt` in the domain set $`E`. -/
 theorem congr_ae_set (h : E₁ =ᵐ[μHE[k]] E₂) :
     HasTangentialFDerivAt k E₁ g L x ↔ HasTangentialFDerivAt k E₂ g L x :=
   have go {A B : Set V} (hab : A =ᵐ[μHE[k]] B) := of_eventually_eq (g₁ := g) (g₂ := g) (L := L)
@@ -165,7 +176,7 @@ theorem congr_ae_set (h : E₁ =ᵐ[μHE[k]] E₂) :
       measure_congr (hab.mono fun _ hz => and_congr_left' (and_congr_left' hz))
   ⟨go h, go h.symm⟩
 
-/-- Germ invariance of `HasTangentialFDerivAt` in the domain set `E`. -/
+/-- Germ invariance of {name}`HasTangentialFDerivAt` in the domain set $`E`. -/
 theorem congr_nhds_set (h : E₁ =ᶠ[𝓝 x] E₂) :
     HasTangentialFDerivAt k E₁ g L x ↔ HasTangentialFDerivAt k E₂ g L x := by
   obtain ⟨δ, hδ, hδeq⟩ := Metric.eventually_nhds_iff.mp h
@@ -177,7 +188,7 @@ theorem congr_nhds_set (h : E₁ =ᶠ[𝓝 x] E₂) :
   exact ⟨of_eventually_eq hex.mp hp fun _ _ => hi.mono fun _ hr => by simp only [hr],
     of_eventually_eq hex.mpr hp.symm fun _ _ => hi.mono fun _ hr => by simp only [hr]⟩
 
-/-- Restriction invariance of `HasTangentialFDerivAt` at `x ∈ E`. -/
+/-- Restriction invariance of {name}`HasTangentialFDerivAt` at $`x \in E`. -/
 theorem congr_of_eqOn (hg : EqOn g₁ g₂ E) (hx : x ∈ E) :
     HasTangentialFDerivAt k E g₁ L x ↔ HasTangentialFDerivAt k E g₂ L x := by
   have hset (ε r : ℝ) : {z ∈ E ∩ cb x r | ε * dist z x < ‖g₁ z - g₁ x - L (z - x)‖} =
@@ -186,7 +197,8 @@ theorem congr_of_eqOn (hg : EqOn g₁ g₂ E) (hx : x ∈ E) :
   exact ⟨of_eventually_eq id rfl fun ε _ => .of_forall fun r => by rw [hset ε r],
     of_eventually_eq id rfl fun ε _ => .of_forall fun r => by rw [hset ε r]⟩
 
-/-- Almost-everywhere congruence of `HasTangentialFDerivAt` in `g` when `g₁ x = g₂ x`. -/
+/-- Almost-everywhere congruence of {name}`HasTangentialFDerivAt` in $`g` when {lean}`g₁ x = g₂ x`.
+-/
 theorem congr_ae_fun (hg : g₁ =ᵐ[μHE[k].restrict E] g₂) (hx_eq : g₁ x = g₂ x) :
     HasTangentialFDerivAt k E g₁ L x ↔ HasTangentialFDerivAt k E g₂ L x := by
   have hN : μHE[k] ({z | g₁ z ≠ g₂ z} ∩ E) = 0 := nonpos_iff_eq_zero.mp <|
@@ -200,7 +212,8 @@ theorem congr_ae_fun (hg : g₁ =ᵐ[μHE[k].restrict E] g₂) (hx_eq : g₁ x =
   exact ⟨of_eventually_eq id rfl fun ε _ => .of_forall (herr ε),
     of_eventually_eq id rfl fun ε _ => .of_forall fun r => (herr ε r).symm⟩
 
-/-- Compatibility with `HasFDerivWithinAt` at points with a unique approximate tangent `k`-plane. -/
+/-- Compatibility with {name}`HasFDerivWithinAt` at points with a unique approximate tangent
+{lean}`k`-plane. -/
 theorem of_hasFDerivWithinAt (hu : ∃! P : Submodule ℝ V, IsApproximateTangentPlane k E x P)
     (hg : HasFDerivWithinAt g L E x) : HasTangentialFDerivAt k E g (L ∘L π[k, E, x]) x := by
   let P := T[k, E, x]; have hP := isApproximateTangentPlane_approximateTangentPlane hu.exists
@@ -274,50 +287,53 @@ theorem sub (h₁ : HasTangentialFDerivAt k E g₁ L₁ x) (h₂ : HasTangential
 end HasTangentialFDerivAt
 
 open Classical in
-/-- Canonical approximate tangential derivative of `g` along `E` at `x` (`0` if none exists). -/
+/-- Canonical approximate tangential derivative of {lean}`g` along {lean}`E` at {lean}`x` ($`0` if
+none exists). -/
 noncomputable def tangentialFDeriv (k : ℕ) (E : Set V) (g : V → W) (x : V) : V →L[ℝ] W :=
   if h : ∃ L : V →L[ℝ] W, HasTangentialFDerivAt k E g L x then h.choose else 0
 
 local notation "TFD[" k ", " E ", " g ", " x "]" => TauCeti.tangentialFDeriv k E g x
 
-/-- `HasTangentialFDerivAt k E g L x` identifies `tangentialFDeriv k E g x = L`. -/
+/-- {lean}`HasTangentialFDerivAt k E g L x` identifies {lean}`tangentialFDeriv k E g x = L`. -/
 theorem HasTangentialFDerivAt.tangentialFDeriv_eq (h : HasTangentialFDerivAt k E g L x) :
     TFD[k, E, g, x] = L := by
   have hex : ∃ L', HasTangentialFDerivAt k E g L' x := ⟨L, h⟩
   simp only [tangentialFDeriv, hex, ↓reduceDIte]; exact hex.choose_spec.unique h
 
-/-- Specification of `tangentialFDeriv k E g x` when `g` is tangentially differentiable at `x`. -/
+/-- Specification of {lean}`tangentialFDeriv k E g x` when {lean}`g` is tangentially differentiable
+at {lean}`x`. -/
 theorem hasTangentialFDerivAt_tangentialFDeriv
     (h : ∃ L : V →L[ℝ] W, HasTangentialFDerivAt k E g L x) :
     HasTangentialFDerivAt k E g TFD[k, E, g, x] x := by
   simp only [tangentialFDeriv, h, ↓reduceDIte]; exact h.choose_spec
 
-/-- If `g` has no approximate tangential derivative along `E` at `x`, then
-`tangentialFDeriv k E g x = 0`. -/
+/-- If {lean}`g` has no approximate tangential derivative along {lean}`E` at {lean}`x`, then
+{lean}`tangentialFDeriv k E g x = 0`. -/
 @[simp] theorem tangentialFDeriv_eq_zero_of_not_exists
     (h : ¬ ∃ L : V →L[ℝ] W, HasTangentialFDerivAt k E g L x) : TFD[k, E, g, x] = 0 := by
   simp [tangentialFDeriv, h]
 
-/-- `tangentialFDeriv k E g x` vanishes on `(T[k, E, x])ᗮ`. -/
+/-- {lean}`tangentialFDeriv k E g x` vanishes on {lean}`(T[k, E, x])ᗮ`. -/
 @[simp] theorem tangentialFDeriv_comp_approximateTangentProjection (k : ℕ) (E : Set V) (g : V → W)
     (x : V) : TFD[k, E, g, x] ∘L π[k, E, x] = TFD[k, E, g, x] := by
   by_cases h : ∃ L : V →L[ℝ] W, HasTangentialFDerivAt k E g L x
   exacts [(hasTangentialFDerivAt_tangentialFDeriv h).comp_projection, by simp [h]]
 
-/-- In dimension zero, `tangentialFDeriv 0 E g x = 0`. -/
+/-- In dimension zero, {lean}`tangentialFDeriv 0 E g x = 0`. -/
 @[simp] theorem tangentialFDeriv_zero (E : Set V) (g : V → W) (x : V) : TFD[0, E, g, x] = 0 := by
   rw [← tangentialFDeriv_comp_approximateTangentProjection 0 E g x,
     approximateTangentProjection_zero, ContinuousLinearMap.comp_zero]
 
-/-- Sum rule for `tangentialFDeriv` when both functions are tangentially differentiable at `x`. -/
+/-- Sum rule for {name}`tangentialFDeriv` when both functions are tangentially differentiable at
+{lean}`x`. -/
 theorem tangentialFDeriv_add (h₁ : ∃ L, HasTangentialFDerivAt k E g₁ L x)
     (h₂ : ∃ L, HasTangentialFDerivAt k E g₂ L x) :
     TFD[k, E, g₁ + g₂, x] = TFD[k, E, g₁, x] + TFD[k, E, g₂, x] :=
   ((hasTangentialFDerivAt_tangentialFDeriv h₁).add
     (hasTangentialFDerivAt_tangentialFDeriv h₂)).tangentialFDeriv_eq
 
-/-- Scalar multiplication rule for `tangentialFDeriv`. Because `ℝ` is a field and `tangentialFDeriv`
-defaults to `0`, no differentiability hypothesis is needed. -/
+/-- Scalar multiplication rule for {name}`tangentialFDeriv`. Because $`\mathbb{R}` is a field and
+{name}`tangentialFDeriv` defaults to $`0`, no differentiability hypothesis is needed. -/
 @[simp]
 theorem tangentialFDeriv_const_smul (c : ℝ) (g : V → W) (x : V) :
     TFD[k, E, c • g, x] = c • TFD[k, E, g, x] := by
@@ -335,15 +351,15 @@ theorem tangentialFDeriv_const_smul (c : ℝ) (g : V → W) (x : V) :
       exact tangentialFDeriv_eq_zero_of_not_exists fun ⟨L, hL⟩ =>
         h ⟨c⁻¹ • L, by simpa [inv_smul_smul₀ hc] using hL.const_smul c⁻¹⟩
 
-/-- Negation rule for `tangentialFDeriv`, holding unconditionally without differentiability
+/-- Negation rule for {name}`tangentialFDeriv`, holding unconditionally without differentiability
 hypotheses. -/
 @[simp]
 theorem tangentialFDeriv_neg (g : V → W) (x : V) :
     TFD[k, E, -g, x] = -TFD[k, E, g, x] := by
   simpa only [neg_one_smul] using tangentialFDeriv_const_smul (-1 : ℝ) g x
 
-/-- Subtraction rule for `tangentialFDeriv` when both functions are tangentially differentiable
-at `x`. -/
+/-- Subtraction rule for {name}`tangentialFDeriv` when both functions are tangentially
+differentiable at {lean}`x`. -/
 theorem tangentialFDeriv_sub (h₁ : ∃ L, HasTangentialFDerivAt k E g₁ L x)
     (h₂ : ∃ L, HasTangentialFDerivAt k E g₂ L x) :
     TFD[k, E, g₁ - g₂, x] = TFD[k, E, g₁, x] - TFD[k, E, g₂, x] :=
@@ -356,22 +372,22 @@ private lemma tangentialFDeriv_eq_of_iff {E₁ E₂ : Set V} {g₁ g₂ : V → 
   unfold tangentialFDeriv
   rw [funext fun L => propext (hiff L)]
 
-/-- Null-set invariance of `tangentialFDeriv` in `E`. -/
+/-- Null-set invariance of {name}`tangentialFDeriv` in $`E`. -/
 theorem tangentialFDeriv_congr_ae_set (h : E₁ =ᵐ[μHE[k]] E₂) (g : V → W) (x : V) :
     TFD[k, E₁, g, x] = TFD[k, E₂, g, x] :=
   tangentialFDeriv_eq_of_iff fun _ => HasTangentialFDerivAt.congr_ae_set h
 
-/-- Germ invariance of `tangentialFDeriv` in `E`. -/
+/-- Germ invariance of {name}`tangentialFDeriv` in $`E`. -/
 theorem tangentialFDeriv_congr_nhds_set (h : E₁ =ᶠ[𝓝 x] E₂) (g : V → W) :
     TFD[k, E₁, g, x] = TFD[k, E₂, g, x] :=
   tangentialFDeriv_eq_of_iff fun _ => HasTangentialFDerivAt.congr_nhds_set h
 
-/-- Restriction invariance of `tangentialFDeriv` at `x ∈ E`. -/
+/-- Restriction invariance of {name}`tangentialFDeriv` at $`x \in E`. -/
 theorem tangentialFDeriv_congr_of_eqOn (hg : EqOn g₁ g₂ E) (hx : x ∈ E) :
     TFD[k, E, g₁, x] = TFD[k, E, g₂, x] :=
   tangentialFDeriv_eq_of_iff fun _ => HasTangentialFDerivAt.congr_of_eqOn hg hx
 
-/-- Almost-everywhere congruence of `tangentialFDeriv` in `g`. -/
+/-- Almost-everywhere congruence of {name}`tangentialFDeriv` in $`g`. -/
 theorem tangentialFDeriv_congr_ae_fun (hg : g₁ =ᵐ[μHE[k].restrict E] g₂) :
     tangentialFDeriv k E g₁ =ᵐ[μHE[k].restrict E] tangentialFDeriv k E g₂ :=
   hg.mono fun _ hx => tangentialFDeriv_eq_of_iff fun _ => HasTangentialFDerivAt.congr_ae_fun hg hx
@@ -385,7 +401,8 @@ variable {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteD
     {E E₁ E₂ : Set V} {g g₁ g₂ : V → W} {L : V →L[ℝ] W} {x : V}
 
 open Classical in
-/-- The `k`-dimensional tangential Jacobian of `g` along `E` at `x` (`0` if not differentiable). -/
+/-- The {lean}`k`-dimensional tangential Jacobian of {lean}`g` along {lean}`E` at {lean}`x` ($`0` if
+not differentiable). -/
 noncomputable def tangentialJacobian (k : ℕ) (E : Set V) (g : V → W) (x : V) : ℝ :=
   if ∃ L : V →L[ℝ] W, HasTangentialFDerivAt k E g L x then
     ((tangentialFDeriv k E g x).toLinearMap.domRestrict (T[k, E, x])).normDet
@@ -393,18 +410,20 @@ noncomputable def tangentialJacobian (k : ℕ) (E : Set V) (g : V → W) (x : V)
 
 local notation "TJ[" k ", " E ", " g ", " x "]" => TauCeti.tangentialJacobian k E g x
 
-/-- Nonnegativity of `tangentialJacobian`. -/
+/-- Nonnegativity of {name}`tangentialJacobian`. -/
 theorem tangentialJacobian_nonneg (k : ℕ) (E : Set V) (g : V → W) (x : V) : 0 ≤ TJ[k, E, g, x] := by
   unfold tangentialJacobian; split_ifs <;> [exact LinearMap.normDet_nonneg _; exact le_rfl]
 
-/-- Explicit formula for `tangentialJacobian` when `HasTangentialFDerivAt k E g L x` holds. -/
+/-- Explicit formula for {name}`tangentialJacobian` when {lean}`HasTangentialFDerivAt k E g L x`
+holds. -/
 theorem HasTangentialFDerivAt.tangentialJacobian_eq (h : HasTangentialFDerivAt k E g L x) :
     TJ[k, E, g, x] = (L.toLinearMap.domRestrict (T[k, E, x])).normDet := by
   have hL : ∃ L', HasTangentialFDerivAt k E g L' x := ⟨L, h⟩
   simp [tangentialJacobian, hL, h.tangentialFDeriv_eq]
 
-/-- At a point with a unique approximate tangent `k`-plane, the tangential Jacobian of a map with
-derivative `L` within `E` is the Jacobian of the restriction of `L` to that plane. -/
+/-- At a point with a unique approximate tangent {lean}`k`-plane, the tangential Jacobian of a map
+with derivative {lean}`L` within {lean}`E` is the Jacobian of the restriction of {lean}`L` to that
+plane. -/
 theorem _root_.HasFDerivWithinAt.tangentialJacobian_eq (hg : HasFDerivWithinAt g L E x)
     (hu : ∃! P : Submodule ℝ V, IsApproximateTangentPlane k E x P) :
     TJ[k, E, g, x] = (L.toLinearMap.domRestrict (T[k, E, x])).normDet := by
@@ -413,13 +432,14 @@ theorem _root_.HasFDerivWithinAt.tangentialJacobian_eq (hg : HasFDerivWithinAt g
   ext v
   simp [approximateTangentProjection_eq, Submodule.starProjection_eq_self_iff.mpr v.property]
 
-/-- If `g` has no approximate tangential derivative along `E` at `x`, then
-`tangentialJacobian k E g x = 0`. -/
+/-- If {lean}`g` has no approximate tangential derivative along {lean}`E` at {lean}`x`, then
+{lean}`tangentialJacobian k E g x = 0`. -/
 @[simp] theorem tangentialJacobian_eq_zero_of_not_exists
     (h : ¬ ∃ L : V →L[ℝ] W, HasTangentialFDerivAt k E g L x) : TJ[k, E, g, x] = 0 := by
   simp [tangentialJacobian, h]
 
-/-- Bound `tangentialJacobian k E g x ≤ ‖L‖ ^ k` under `HasTangentialFDerivAt k E g L x`. -/
+/-- Bound {lean}`tangentialJacobian k E g x ≤ ‖L‖ ^ k` under
+{lean}`HasTangentialFDerivAt k E g L x`. -/
 theorem HasTangentialFDerivAt.tangentialJacobian_le_opNorm_pow
     (h : HasTangentialFDerivAt k E g L x) : TJ[k, E, g, x] ≤ ‖L‖ ^ k := by
   let P := T[k, E, x]; rw [h.tangentialJacobian_eq]
@@ -429,7 +449,7 @@ theorem HasTangentialFDerivAt.tangentialJacobian_le_opNorm_pow
     ((L.opNorm_comp_le P.subtypeL).trans (mul_le_of_le_one_right (norm_nonneg L)
       (ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun _ => by simp))) _
 
-/-- Rank-deficient tangential derivatives have zero `k`-dimensional tangential Jacobian. -/
+/-- Rank-deficient tangential derivatives have zero {lean}`k`-dimensional tangential Jacobian. -/
 theorem tangentialJacobian_eq_zero_of_finrank_range_lt
     (hrank : finrank ℝ (LinearMap.range (TFD[k, E, g, x]).toLinearMap) < k) :
     TJ[k, E, g, x] = 0 := by
@@ -447,24 +467,24 @@ private lemma tangentialJacobian_eq_of_iff {E₁ E₂ : Set V} {g₁ g₂ : V �
   exact if_congr (exists_congr hiff) (congrArg (fun S : Submodule ℝ V =>
     ((TFD[k, E₂, g₂, x]).toLinearMap.domRestrict S).normDet) hP) rfl
 
-/-- Null-set invariance of `tangentialJacobian` in `E`. -/
+/-- Null-set invariance of {name}`tangentialJacobian` in $`E`. -/
 theorem tangentialJacobian_congr_ae_set (h : E₁ =ᵐ[μHE[k]] E₂) (g : V → W) (x : V) :
     TJ[k, E₁, g, x] = TJ[k, E₂, g, x] :=
   tangentialJacobian_eq_of_iff (fun _ => HasTangentialFDerivAt.congr_ae_set h)
     (approximateTangentPlane_congr_ae h x)
 
-/-- Germ invariance of `tangentialJacobian` in `E`. -/
+/-- Germ invariance of {name}`tangentialJacobian` in $`E`. -/
 theorem tangentialJacobian_congr_nhds_set (h : E₁ =ᶠ[𝓝 x] E₂) (g : V → W) :
     TJ[k, E₁, g, x] = TJ[k, E₂, g, x] :=
   tangentialJacobian_eq_of_iff (fun _ => HasTangentialFDerivAt.congr_nhds_set h)
     (approximateTangentPlane_congr_nhds h)
 
-/-- Restriction invariance of `tangentialJacobian` at `x ∈ E`. -/
+/-- Restriction invariance of {name}`tangentialJacobian` at $`x \in E`. -/
 theorem tangentialJacobian_congr_of_eqOn (hg : EqOn g₁ g₂ E) (hx : x ∈ E) :
     TJ[k, E, g₁, x] = TJ[k, E, g₂, x] :=
   tangentialJacobian_eq_of_iff (fun _ => HasTangentialFDerivAt.congr_of_eqOn hg hx) rfl
 
-/-- Almost-everywhere congruence of `tangentialJacobian` in `g`. -/
+/-- Almost-everywhere congruence of {name}`tangentialJacobian` in $`g`. -/
 theorem tangentialJacobian_congr_ae_fun (hg : g₁ =ᵐ[μHE[k].restrict E] g₂) :
     tangentialJacobian k E g₁ =ᵐ[μHE[k].restrict E] tangentialJacobian k E g₂ :=
   hg.mono fun _ hx => tangentialJacobian_eq_of_iff
@@ -492,7 +512,7 @@ include hf hinj hi hu₀ hsub hdens hdiff
 section NormedTarget
 variable [NormedAddCommGroup W] [NormedSpace ℝ W] {g : V → W} {B : U →L[ℝ] W} {K : ℝ≥0}
 
-/-- Parametrization chain rule for `HasTangentialFDerivAt` on an inverse-Lipschitz patch. -/
+/-- Parametrization chain rule for {name}`HasTangentialFDerivAt` on an inverse-Lipschitz patch. -/
 theorem hasTangentialFDerivAt_of_comp (hgf : HasFDerivWithinAt (g ∘ f) B s u₀) :
     HasTangentialFDerivAt (finrank ℝ U) E g (B ∘L A.gramLeftInverse) (f u₀) := by
   -- Step 1: Identify `range A` as the unique approximate tangent plane and verify `L ∘L A = B`.
@@ -536,7 +556,8 @@ theorem hasTangentialFDerivAt_of_comp (hgf : HasFDerivWithinAt (g ∘ f) B s u�
             (‖L‖ + 1) * (η₂ * (((L_f : ℝ) + 1) * dist (f u) (f u₀))) := by gcongr; linarith
       _ = ε * dist (f u) (f u₀) := by dsimp [η₁, η₂]; field_simp; ring
 
-/-- Composing `tangentialFDeriv` at `f u₀` with `A` recovers the parameter derivative `B`. -/
+/-- Composing {name}`tangentialFDeriv` at {lean}`f u₀` with {lean}`A` recovers the parameter
+derivative {lean}`B`. -/
 theorem tangentialFDeriv_comp_eq (hgf : HasFDerivWithinAt (g ∘ f) B s u₀) :
     TFD[(finrank ℝ U), E, g, (f u₀)] ∘L A = B := by
   rw [(hf.hasTangentialFDerivAt_of_comp hinj hi hu₀ hsub hdens hdiff hgf).tangentialFDeriv_eq,
@@ -544,7 +565,7 @@ theorem tangentialFDeriv_comp_eq (hgf : HasFDerivWithinAt (g ∘ f) B s u₀) :
     A.gramLeftInverse_comp_self ((ContinuousLinearMap.isUnit_adjoint_comp_self_iff A).2 hinj),
     ContinuousLinearMap.one_def, ContinuousLinearMap.comp_id]
 
-/-- Sharp bound `‖tangentialFDeriv (finrank ℝ U) E g (f u₀)‖ ≤ K` on a patch. -/
+/-- Sharp bound {lean}`‖tangentialFDeriv (finrank ℝ U) E g (f u₀)‖ ≤ K` on a patch. -/
 theorem norm_tangentialFDeriv_le_of_lipschitzOnWith (hgf : HasFDerivWithinAt (g ∘ f) B s u₀)
     (hg : LipschitzOnWith K g E) : ‖TFD[(finrank ℝ U), E, g, (f u₀)]‖ ≤ K := by
   refine ContinuousLinearMap.opNorm_le_bound _ K.coe_nonneg fun z => ?_
@@ -566,7 +587,8 @@ end NormedTarget
 section InnerProductTarget
 variable [NormedAddCommGroup W] [InnerProductSpace ℝ W] {g : V → W} {B : U →L[ℝ] W} {K : ℝ≥0}
 
-/-- Parametrization chain rule `tangentialJacobian * A.normDet = B.normDet`. -/
+/-- Parametrization chain rule
+$`\operatorname{tangentialJacobian} \cdot \operatorname{normDet}(A) = \operatorname{normDet}(B)`. -/
 theorem tangentialJacobian_mul_normDet (hgf : HasFDerivWithinAt (g ∘ f) B s u₀) :
     TJ[(finrank ℝ U), E, g, (f u₀)] * A.toLinearMap.normDet = B.toLinearMap.normDet := by
   have htan := hf.hasTangentialFDerivAt_of_comp hinj hi hu₀ hsub hdens hdiff hgf
@@ -578,7 +600,7 @@ theorem tangentialJacobian_mul_normDet (hgf : HasFDerivWithinAt (g ∘ f) B s u�
     ((TFD[(finrank ℝ U), E, g, (f u₀)]).toLinearMap.domRestrict S).normDet)
     (hf.approximateTangentPlane_eq_range hinj hi hu₀ hsub hdens hdiff))
 
-/-- Sharp bound `tangentialJacobian (finrank ℝ U) E g (f u₀) ≤ K ^ finrank ℝ U` on a patch. -/
+/-- Sharp bound {lean}`tangentialJacobian (finrank ℝ U) E g (f u₀) ≤ K ^ finrank ℝ U` on a patch. -/
 theorem tangentialJacobian_le_of_lipschitzOnWith (hgf : HasFDerivWithinAt (g ∘ f) B s u₀)
     (hg : LipschitzOnWith K g E) : TJ[(finrank ℝ U), E, g, (f u₀)] ≤ (K : ℝ) ^ finrank ℝ U := by
   have htan := hf.hasTangentialFDerivAt_of_comp hinj hi hu₀ hsub hdens hdiff hgf

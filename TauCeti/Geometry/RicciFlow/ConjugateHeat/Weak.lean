@@ -12,6 +12,8 @@ import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Support
 import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
+set_option doc.verso true
+
 /-!
 # Weak identities for the conjugate heat equation
 
@@ -28,7 +30,7 @@ of the adjoint expression over time.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Chapters 6–7.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Chapters 6–7.
 
 Formalization references: https://github.com/frenzymath/lean-eval-submissions and
 https://github.com/frenzymath/PoincareConjecture.
@@ -61,7 +63,7 @@ variable
 
 include hg hflow hu hu₂
 
-/-- A conjugate-heat solution has the weak differential identity against every fixed `C²`
+/-- A conjugate-heat solution has the weak differential identity against every fixed $`C^2`
 spatial test. Smoothness of the metric in space is encoded by its native metric type. -/
 theorem hasDerivAt_integral_mul_riemannianVolume_of_conjugateHeat_of_const_test {φ : M → ℝ}
     (hφ : ContMDiff I 𝓘(ℝ) 2 φ)
@@ -166,7 +168,7 @@ variable {v : ℝ → M → ℝ} {a b : ℝ}
 
 include hg hflow hu hv hu₂ hv₂ hheat
 
-/-- **Spacetime adjoint identity with temporal boundary terms.** The spatial and temporal
+/-- *Spacetime adjoint identity with temporal boundary terms.* The spatial and temporal
 integrals are actual Riemannian and interval integrals. Integrability is required only of the
 resulting spatial pairing; no separate integrability assumptions on its summands are needed.
 The pairing is continuous on the closed interval, while the differential hypotheses only hold

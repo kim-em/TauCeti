@@ -8,17 +8,21 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Ricci
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Family
 
+set_option doc.verso true
+
 /-!
 # The native Ricci-flow equation
 
-`TauCeti.IsRicciFlowAt r t` is the metric equation `∂ₜr = -2 Ric(r)` at one time, with the
-canonical Levi-Civita connection of that time slice. `TauCeti.IsRicciFlowOn r s` requires this
-equation with derivatives within `s`, together with joint smoothness of the metric coefficients
-on `s ×ˢ univ`. Both conditions depend only on the metric family restricted to `s`.
+{forward}`TauCeti.IsRicciFlowAt` applied to $`r` and $`t` is the metric equation
+$`\partial_t r = -2 \operatorname{Ric}(r)` at one time, with the canonical Levi-Civita connection of
+that time slice. {forward}`TauCeti.IsRicciFlowOn` applied to $`r` and $`s` requires this equation
+with derivatives within $`s`, together with joint smoothness of the metric coefficients on
+{forward_lean (ns := TauCeti)}`s ×ˢ (Set.univ : Set E)`. Both conditions depend only on the metric
+family restricted to $`s`.
 
 ## References
 
-* R. S. Hamilton, *Three-manifolds with positive Ricci curvature*, J. Differential Geom. 17
+* R. S. Hamilton, _Three-manifolds with positive Ricci curvature_, J. Differential Geom. 17
   (1982), 255–306.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
@@ -36,8 +40,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [IsManifold I ∞ M]
   (r : ℝ → ContMDiffRiemannianMetric I ∞ E (TangentSpace I : M → Type _))
 
-/-- A family satisfies the Ricci-flow equation at `t` when its metric derivative is
-minus twice the Ricci tensor of the canonical Levi-Civita connection of `r t`. -/
+/-- A family satisfies the Ricci-flow equation at {lean}`t` when its metric derivative is
+minus twice the Ricci tensor of the canonical Levi-Civita connection of {lean}`r t`. -/
 def IsRicciFlowAt (t : ℝ) : Prop :=
   ∀ (x : M) (u v : TangentSpace I x),
     HasDerivAt (fun s ↦ (r s).inner x u v) (-2 * (r t).ricciTensor x u v) t

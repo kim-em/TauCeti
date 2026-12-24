@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Group.Subgroup.Ker
 import Mathlib.Algebra.Group.Equiv.Opposite
 import TauCeti.Combinatorics.Quiver.Path.Weight
 
+set_option doc.verso true
+
 /-!
 # Lift defects for wall transport
 

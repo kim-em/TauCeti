@@ -15,95 +15,101 @@ import TauCeti.Geometry.RealAnalytic.Semianalytic.Decomposition
 import TauCeti.Topology.Closure
 import TauCeti.Topology.Connected.TotallyDisconnected
 import TauCeti.Topology.DiscreteSubset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dimension of semianalytic sets
 
-This file proves the dimension theory of semianalytic subsets of `ℝⁿ` that follows from the
-frontier condition of the local normal decomposition
-(`TauCeti.exists_isAnalyticSubmanifold_partition_subset_or_disjoint`), for two notions of
-dimension: the analytic dimension `TauCeti.analyticDim` and the intrinsic dimension
-`TauCeti.semialgebraicDim`.
+This file proves the dimension theory of semianalytic subsets of $`\mathbb{R}^n` that follows from
+the frontier condition of the local normal decomposition
+({name}`TauCeti.exists_isAnalyticSubmanifold_partition_subset_or_disjoint`), for two notions of
+dimension: the analytic dimension {name}`TauCeti.analyticDim` and the intrinsic dimension
+{name}`TauCeti.semialgebraicDim`.
 
 ## Analytic dimension
 
-The dimension of a subset `A` of `ℝⁿ` is its analytic dimension `TauCeti.analyticDim A`, the
-supremum of the dimensions of the analytic submanifolds contained in `A`, and its local dimension
-at `x` is `TauCeti.analyticDimAt A x`, the smallest analytic dimension of a trace of `A` on a
-neighbourhood of `x`. By `TauCeti.analyticDimAt_eq_iSup_of_subset_iUnion`, the local dimension is
-the largest dimension of a piece contained in `A` of any local normal decomposition near `x`
-compatible with `A` whose pieces have `x` in their closures, and the dimension is the supremum of
-the local dimensions (`TauCeti.iSup_analyticDimAt`).
+The dimension of a subset $`A` of $`\mathbb{R}^n` is its analytic dimension
+{name}`TauCeti.analyticDim` of $`A`, the supremum of the dimensions of the analytic submanifolds
+contained in $`A`, and its local dimension at $`x` is {name}`TauCeti.analyticDimAt` of $`A` at $`x`,
+the smallest analytic dimension of a trace of $`A` on a neighbourhood of $`x`. By
+{name}`TauCeti.analyticDimAt_eq_iSup_of_subset_iUnion`, the local dimension is the largest dimension
+of a piece contained in $`A` of any local normal decomposition near $`x` compatible with $`A` whose
+pieces have $`x` in their closures, and the dimension is the supremum of the local dimensions
+({name}`TauCeti.iSup_analyticDimAt`).
 
-For this dimension, taking the closure does not raise the dimension, the part `closure A \ A` of
-the closure outside a nonempty semianalytic set has strictly smaller dimension, and a
-semianalytic germ of dimension zero is finite.
+For this dimension, taking the closure does not raise the dimension, the part
+$`\operatorname{closure}(A) \setminus A` of the closure outside a nonempty semianalytic set has
+strictly smaller dimension, and a semianalytic germ of dimension zero is finite.
 
 ## Intrinsic dimension
 
-We use the intrinsic dimension `TauCeti.semialgebraicDim` of subsets of `ℝ ^ n`: the supremum of
-the `d` such that the set contains a nonempty subset homeomorphic to an open subset of `ℝ ^ d`,
-with the empty set of dimension `⊥`. A `d`-dimensional analytic submanifold has dimension `d`
-(`TauCeti.IsAnalyticSubmanifold.semialgebraicDim_eq`), since its analytic charts identify it
-locally with open subsets of `ℝ ^ d`. Since analytic submanifolds are locally closed, the dimension
-of a finite union of them is their largest dimension
-(`TauCeti.semialgebraicDim_sUnion_of_isLocallyClosed`). So if an open set `U` is partitioned into
-finitely many analytic submanifolds each inside or outside a set `s`, as by a local normal
-decomposition of a semianalytic germ, the dimension of `s ∩ U` is the largest dimension of the
-pieces inside `s`; in particular this maximum does not depend on the decomposition.
+We use the intrinsic dimension {name}`TauCeti.semialgebraicDim` of subsets of $`\mathbb{R}^n`: the
+supremum of the $`d` such that the set contains a nonempty subset homeomorphic to an open subset of
+$`\mathbb{R}^d`, with the empty set of dimension $`\bot`. A $`d`-dimensional analytic submanifold
+has dimension $`d` ({forward}`TauCeti.IsAnalyticSubmanifold.semialgebraicDim_eq`), since its
+analytic charts identify it locally with open subsets of $`\mathbb{R}^d`. Since analytic
+submanifolds are locally closed, the dimension of a finite union of them is their largest dimension
+({name}`TauCeti.semialgebraicDim_sUnion_of_isLocallyClosed`). So if an open set $`U` is partitioned
+into finitely many analytic submanifolds each inside or outside a set $`s`, as by a local normal
+decomposition of a semianalytic germ, the dimension of $`s \cap U` is the largest dimension of the
+pieces inside $`s`; in particular this maximum does not depend on the decomposition.
 
 The frontier condition of the local normal decompositions
-(`TauCeti.exists_isAnalyticSubmanifold_partition_subset_or_disjoint`) controls the dimension of
-closures. Near any point, the closure of a semianalytic set `s` is covered by the pieces lying in
-the closure of a piece contained in `s`, and such a piece is either that piece or has strictly
-smaller dimension. So on some neighborhood `U` of the point, `closure s ∩ U` has dimension at
-most that of `s ∩ U`, and `(closure s \ s) ∩ U` has strictly smaller dimension when `s` meets
-`U` (`TauCeti.SemianalyticAt.exists_mem_nhds_semialgebraicDim_closure_inter`). Since the
+({name}`TauCeti.exists_isAnalyticSubmanifold_partition_subset_or_disjoint`) controls the dimension
+of closures. Near any point, the closure of a semianalytic set $`s` is covered by the pieces lying
+in the closure of a piece contained in $`s`, and such a piece is either that piece or has strictly
+smaller dimension. So on some neighborhood $`U` of the point, $`\operatorname{closure}(s) \cap U`
+has dimension at most that of $`s \cap U`, and $`(\operatorname{closure}(s) \setminus s) \cap U` has
+strictly smaller dimension when $`s` meets $`U`
+({forward}`TauCeti.SemianalyticAt.exists_mem_nhds_semialgebraicDim_closure_inter`). Since the
 dimension of a set is attained near one of its points
-(`TauCeti.exists_forall_mem_nhds_semialgebraicDim_inter_eq`), this gives:
+({name}`TauCeti.exists_forall_mem_nhds_semialgebraicDim_inter_eq`), this gives:
 
 * the closure of a semianalytic set has the same dimension as the set
-  (`TauCeti.IsSemianalytic.semialgebraicDim_closure`), generalizing the semialgebraic case
-  `TauCeti.IsSemialgebraic.semialgebraicDim_closure`, which has a direct proof that does not use
-  local normal decompositions;
-* the points of the closure of a nonempty semianalytic set `s` outside `s` form a set of strictly
-  smaller dimension (`TauCeti.IsSemianalytic.semialgebraicDim_closure_diff_lt`).
+  ({forward}`TauCeti.IsSemianalytic.semialgebraicDim_closure`), generalizing the semialgebraic case
+  {name (scope := "TauCeti.Geometry.RealAlgebraic.Semialgebraic.Dimension.Closure")}`TauCeti.IsSemialgebraic.semialgebraicDim_closure`,
+  which has a direct proof that does not use local normal decompositions;
+* the points of the closure of a nonempty semianalytic set $`s` outside $`s` form a set of strictly
+  smaller dimension ({forward}`TauCeti.IsSemianalytic.semialgebraicDim_closure_diff_lt`).
 
-The empty set has dimension `⊥` (`TauCeti.semialgebraicDim_empty`), and a semianalytic set has
-dimension at most `0` exactly when it is closed and discrete
-(`TauCeti.IsSemianalytic.semialgebraicDim_le_zero_iff`): its pieces in a local normal decomposition
-are then connected and zero-dimensional, hence points, so the set is locally finite.
+The empty set has dimension $`\bot` ({name}`TauCeti.semialgebraicDim_empty`), and a semianalytic set
+has dimension at most $`0` exactly when it is closed and discrete
+({forward}`TauCeti.IsSemianalytic.semialgebraicDim_le_zero_iff`): its pieces in a local normal
+decomposition are then connected and zero-dimensional, hence points, so the set is locally finite.
 
-These statements concern the set `closure s \ s`, not the topological frontier of `s`: the
-frontier of a closed set of lower dimension than the ambient space is the set itself. For
-instance, for the segment `[0, 1] × {0}` in `ℝ²` the frontier is the segment itself, of the same
-dimension.
+These statements concern the set $`\operatorname{closure}(s) \setminus s`, not the topological
+frontier of $`s`: the frontier of a closed set of lower dimension than the ambient space is the set
+itself. For instance, for the segment $`[0, 1] \times \{0\}` in $`\mathbb{R}^2` the frontier is the
+segment itself, of the same dimension.
 
 ## Main results
 
-* `TauCeti.SemianalyticAt.analyticDimAt_closure`, `TauCeti.IsSemianalytic.analyticDim_closure`:
-  the closure of a semianalytic set has the same local dimensions and the same dimension.
-* `TauCeti.SemianalyticAt.analyticDimAt_closure_diff_lt`,
-  `TauCeti.IsSemianalytic.analyticDim_closure_diff_lt`: the part of the closure outside a
+* {forward}`TauCeti.SemianalyticAt.analyticDimAt_closure`,
+  {forward}`TauCeti.IsSemianalytic.analyticDim_closure`: the closure of a semianalytic set has the
+  same local dimensions and the same dimension.
+* {forward}`TauCeti.SemianalyticAt.analyticDimAt_closure_diff_lt`,
+  {forward}`TauCeti.IsSemianalytic.analyticDim_closure_diff_lt`: the part of the closure outside a
   semianalytic set has strictly smaller local dimension at each point of the closure, and strictly
   smaller dimension when the set is nonempty.
-* `TauCeti.SemianalyticAt.exists_mem_nhds_finite_inter`: a set semianalytic at `x` of local
-  dimension at most `0` there is finite near `x`.
-* `TauCeti.IsAnalyticSubmanifold.semialgebraicDim_eq`: a `d`-dimensional analytic submanifold has
-  intrinsic dimension `d`.
-* `TauCeti.SemianalyticAt.exists_mem_nhds_semialgebraicDim_closure_inter`,
-  `TauCeti.IsSemianalytic.semialgebraicDim_closure`,
-  `TauCeti.IsSemianalytic.semialgebraicDim_closure_diff_lt`: the intrinsic dimension of the
+* {forward}`TauCeti.SemianalyticAt.exists_mem_nhds_finite_inter`: a set semianalytic at $`x` of
+  local dimension at most $`0` there is finite near $`x`.
+* {forward}`TauCeti.IsAnalyticSubmanifold.semialgebraicDim_eq`: a $`d`-dimensional analytic
+  submanifold has intrinsic dimension $`d`.
+* {forward}`TauCeti.SemianalyticAt.exists_mem_nhds_semialgebraicDim_closure_inter`,
+  {forward}`TauCeti.IsSemianalytic.semialgebraicDim_closure`,
+  {forward}`TauCeti.IsSemianalytic.semialgebraicDim_closure_diff_lt`: the intrinsic dimension of the
   closure, and of the part of the closure outside a semianalytic set, locally and globally.
-* `TauCeti.IsSemianalytic.semialgebraicDim_le_zero_iff`: a semianalytic set has intrinsic
-  dimension at most `0` if and only if it is closed and discrete.
+* {forward}`TauCeti.IsSemianalytic.semialgebraicDim_le_zero_iff`: a semianalytic set has intrinsic
+  dimension at most $`0` if and only if it is closed and discrete.
 
 ## References
 
-* S. Łojasiewicz, *Triangulation of semi-analytic sets*, Annali della Scuola Normale Superiore di
+* S. Łojasiewicz, _Triangulation of semi-analytic sets_, Annali della Scuola Normale Superiore di
   Pisa (3) 18 (1964), 449–474, §1.
-* S. Łojasiewicz, *Ensembles semi-analytiques*, IHÉS, 1965, §§15–17.
-* E. Bierstone and P. D. Milman, *Semianalytic and subanalytic sets*, Publications Mathématiques de
+* S. Łojasiewicz, _Ensembles semi-analytiques_, IHÉS, 1965, §§15–17.
+* E. Bierstone and P. D. Milman, _Semianalytic and subanalytic sets_, Publications Mathématiques de
   l'IHÉS 67 (1988), 5–42, §2.
 -/
 
@@ -117,10 +123,10 @@ section AnalyticDim
 
 variable {n : ℕ} {A : Set (Fin n → ℝ)} {x : Fin n → ℝ}
 
-/-- A local normal decomposition near `x` compatible with `A`, in the form used for dimension
-estimates: every piece inside `A` has analytic dimension at most the local dimension of `A` at
-`x`, and every piece meeting the closure of `A` is either a piece inside `A` or of strictly smaller
-analytic dimension than such a piece. -/
+/-- A local normal decomposition near {lean}`x` compatible with {lean}`A`, in the form used for
+dimension estimates: every piece inside {lean}`A` has analytic dimension at most the local dimension
+of {lean}`A` at {lean}`x`, and every piece meeting the closure of {lean}`A` is either a piece inside
+{lean}`A` or of strictly smaller analytic dimension than such a piece. -/
 private theorem SemianalyticAt.exists_partition_analyticDim (hA : SemianalyticAt A x) :
     ∃ (U : Set (Fin n → ℝ)) (𝒞 : Set (Set (Fin n → ℝ))),
       IsOpen U ∧ x ∈ U ∧ 𝒞.Finite ∧ ⋃₀ 𝒞 = U ∧
@@ -155,7 +161,7 @@ private theorem SemianalyticAt.exists_partition_analyticDim (hA : SemianalyticAt
   rw [hd.analyticDim_eq, he.analyticDim_eq]
   exact_mod_cast h𝒞dim B hB C hC (h𝒞front B hB C hC ⟨y, hyB, hyC⟩) hBC d e hd he
 
-/-- **The closure of a semianalytic germ has the same local dimension.** -/
+/-- *The closure of a semianalytic germ has the same local dimension.* -/
 theorem SemianalyticAt.analyticDimAt_closure (hA : SemianalyticAt A x) :
     analyticDimAt (closure A) x = analyticDimAt A x := by
   refine le_antisymm ?_ (analyticDimAt_mono subset_closure)
@@ -169,9 +175,9 @@ theorem SemianalyticAt.analyticDimAt_closure (hA : SemianalyticAt A x) :
   have hBC' : analyticDim B ≤ analyticDim C := hBC.elim (fun h ↦ h ▸ le_rfl) le_of_lt
   exact hdB.trans <| hBC'.trans <| h𝒞A C hC hCA
 
-/-- **The part of the closure outside a semianalytic germ has smaller local dimension.** At a
-point of the closure of a set semianalytic there, the part `closure A \ A` of the closure outside
-`A` has strictly smaller local dimension than `A`. -/
+/-- *The part of the closure outside a semianalytic germ has smaller local dimension.* At a point of
+the closure of a set semianalytic there, the part {lean}`closure A \ A` of the closure outside
+{lean}`A` has strictly smaller local dimension than {lean}`A`. -/
 theorem SemianalyticAt.analyticDimAt_closure_diff_lt (hA : SemianalyticAt A x)
     (hx : x ∈ closure A) : analyticDimAt (closure A \ A) x < analyticDimAt A x := by
   obtain ⟨U, 𝒞, hUo, hxU, h𝒞fin, h𝒞cov, h𝒞cell, h𝒞A, h𝒞front⟩ := hA.exists_partition_analyticDim
@@ -188,14 +194,14 @@ theorem SemianalyticAt.analyticDimAt_closure_diff_lt (hA : SemianalyticAt A x)
     hBC.resolve_left fun h ↦ hyA' (hCA (h ▸ hyB))
   exact hdB.trans_lt <| hBC'.trans_le <| h𝒞A C hC hCA
 
-/-- **The closure of a semianalytic set has the same dimension.** -/
+/-- *The closure of a semianalytic set has the same dimension.* -/
 theorem IsSemianalytic.analyticDim_closure (hA : IsSemianalytic A) :
     analyticDim (closure A) = analyticDim A := by
   simp_rw [← iSup_analyticDimAt, (hA.semianalyticAt _).analyticDimAt_closure]
 
-/-- **The part of the closure outside a semianalytic set has smaller dimension.** For a nonempty
-semianalytic set `A`, the part `closure A \ A` of the closure outside `A` has strictly smaller
-dimension than `A`. -/
+/-- *The part of the closure outside a semianalytic set has smaller dimension.* For a nonempty
+semianalytic set {lean}`A`, the part {lean}`closure A \ A` of the closure outside {lean}`A` has
+strictly smaller dimension than {lean}`A`. -/
 theorem IsSemianalytic.analyticDim_closure_diff_lt (hA : IsSemianalytic A) (hne : A.Nonempty) :
     analyticDim (closure A \ A) < analyticDim A := by
   rcases (closure A \ A).eq_empty_or_nonempty with h | h
@@ -207,8 +213,8 @@ theorem IsSemianalytic.analyticDim_closure_diff_lt (hA : IsSemianalytic A) (hne 
     ((hA.semianalyticAt y).analyticDimAt_closure_diff_lt (hS hy).1)).trans_le
     analyticDimAt_le_analyticDim
 
-/-- **Zero-dimensional semianalytic germs are finite.** If `A` is semianalytic at `x` and its local
-dimension at `x` is at most `0`, then `A` is finite near `x`. -/
+/-- *Zero-dimensional semianalytic germs are finite.* If {lean}`A` is semianalytic at {lean}`x` and
+its local dimension at {lean}`x` is at most $`0`, then {lean}`A` is finite near {lean}`x`. -/
 theorem SemianalyticAt.exists_mem_nhds_finite_inter (hA : SemianalyticAt A x)
     (h : analyticDimAt A x ≤ 0) : ∃ U ∈ 𝓝 x, (A ∩ U).Finite := by
   obtain ⟨U, 𝒞, hUo, hxU, h𝒞fin, h𝒞cov, h𝒞cell, h𝒞A, -⟩ := hA.exists_partition_analyticDim
@@ -231,8 +237,8 @@ variable {n d : ℕ} {s S : Set (Fin n → ℝ)}
 
 /-! ### Dimension of analytic submanifolds -/
 
-/-- **Dimension of analytic submanifolds.** A `d`-dimensional analytic submanifold of `ℝ ^ n` has
-dimension `d`. -/
+/-- *Dimension of analytic submanifolds.* A {lean}`d`-dimensional analytic submanifold of
+$`\mathbb{R}^n` has dimension {lean}`d`. -/
 theorem IsAnalyticSubmanifold.semialgebraicDim_eq (hS : IsAnalyticSubmanifold d S) :
     semialgebraicDim S = d := by
   obtain ⟨x, hx, hdim⟩ := exists_forall_mem_nhds_semialgebraicDim_inter_eq hS.nonempty
@@ -243,9 +249,11 @@ theorem IsAnalyticSubmanifold.semialgebraicDim_eq (hS : IsAnalyticSubmanifold d 
 
 /-! ### Closures of semianalytic sets -/
 
-/-- **Local dimension of the closure.** Near a point at which `s` is semianalytic, on some
-neighborhood `U`, `closure s ∩ U` has dimension at most that of `s ∩ U`, and `(closure s \ s) ∩ U`
-has strictly smaller dimension than `s ∩ U` when `s` meets `U`. -/
+/-- *Local dimension of the closure.* Near a point at which {lean}`s` is semianalytic, on some
+neighborhood $`U`, $`\operatorname{closure}(s) \cap U` has dimension at most that of $`s \cap U`,
+and $`(\operatorname{closure}(s) \setminus s) \cap U` has strictly smaller dimension than
+$`s \cap U` when {lean}`s` meets $`U`.
+-/
 theorem SemianalyticAt.exists_mem_nhds_semialgebraicDim_closure_inter {x : Fin n → ℝ}
     (hs : SemianalyticAt s x) :
     ∃ U ∈ 𝓝 x, semialgebraicDim (closure s ∩ U) ≤ semialgebraicDim (s ∩ U) ∧
@@ -300,7 +308,7 @@ theorem SemianalyticAt.exists_mem_nhds_semialgebraicDim_closure_inter {x : Fin n
         (h𝒞fin.subset (sep_subset _ _)) h
       exact (iSup₂_le hmax).trans_lt (hP B₀ hB₀)
 
-/-- **Dimension of the closure.** The closure of a semianalytic subset of `ℝ ^ n` has the same
+/-- *Dimension of the closure.* The closure of a semianalytic subset of $`\mathbb{R}^n` has the same
 dimension as the set. -/
 @[simp]
 theorem IsSemianalytic.semialgebraicDim_closure (hs : IsSemianalytic s) :
@@ -312,8 +320,9 @@ theorem IsSemianalytic.semialgebraicDim_closure (hs : IsSemianalytic s) :
   obtain ⟨U, hU, hle, -⟩ := (hs.semianalyticAt x).exists_mem_nhds_semialgebraicDim_closure_inter
   exact hx U hU ▸ hle.trans (semialgebraicDim_mono inter_subset_left)
 
-/-- **Dimension drop on `closure s \ s`.** For a nonempty semianalytic subset `s` of `ℝ ^ n`, the
-points of the closure of `s` outside `s` form a set of strictly smaller dimension than `s`. -/
+/-- *Dimension drop on {lean}`closure s \ s`.* For a nonempty semianalytic subset {lean}`s` of
+$`\mathbb{R}^n`, the points of the closure of {lean}`s` outside {lean}`s` form a set of strictly
+smaller dimension than {lean}`s`. -/
 theorem IsSemianalytic.semialgebraicDim_closure_diff_lt (hs : IsSemianalytic s)
     (hne : s.Nonempty) : semialgebraicDim (closure s \ s) < semialgebraicDim s := by
   rcases (closure s \ s).eq_empty_or_nonempty with h | hne'
@@ -324,8 +333,8 @@ theorem IsSemianalytic.semialgebraicDim_closure_diff_lt (hs : IsSemianalytic s)
   have hsU : (s ∩ U).Nonempty := (mem_closure_iff_nhds.1 hx.1 U hU).mono (inter_comm U s).subset
   exact hxU U hU ▸ (hlt hsU).trans_le (semialgebraicDim_mono inter_subset_left)
 
-/-- **Zero-dimensional semianalytic sets.** A semianalytic subset of `ℝ ^ n` has dimension at most
-`0`, that is, it is empty or zero-dimensional, if and only if it is closed and discrete. -/
+/-- *Zero-dimensional semianalytic sets.* A semianalytic subset of $`\mathbb{R}^n` has dimension at
+most $`0`, that is, it is empty or zero-dimensional, if and only if it is closed and discrete. -/
 theorem IsSemianalytic.semialgebraicDim_le_zero_iff (hs : IsSemianalytic s) :
     semialgebraicDim s ≤ 0 ↔ IsClosed s ∧ IsDiscrete s := by
   refine ⟨fun h ↦ ?_, fun h ↦ h.2.semialgebraicDim_le_zero⟩

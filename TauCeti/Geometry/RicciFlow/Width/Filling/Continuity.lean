@@ -10,22 +10,25 @@ public import TauCeti.Geometry.RicciFlow.Width.Filling.MetricComparison
 import TauCeti.Analysis.SpecialFunctions.Exp.Limits
 import TauCeti.Geometry.Manifold.Riemannian.RicciFlow.MetricComparison
 
+set_option doc.verso true
+
 /-!
 # Filling widths along Ricci flow
 
 On a convex time set with a uniform quadratic Ricci bound, this file bounds the distortion
-of the family and free homotopy class filling widths by `exp (2 * K * |t - s|)`.
+of the family and free homotopy class filling widths by $`\exp (2 \cdot K \cdot |t - s|)`.
 Both extended widths and the real class width are continuous on the time set. Finiteness of
 the class width at one time propagates throughout the set. These results are stated under
-the diagonal Ricci equation and under `IsRicciFlowOn`.
+the diagonal Ricci equation and under {name}`TauCeti.IsRicciFlowOn`.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Proposition 18.18,
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Proposition 18.18,
   with the continuity proof in Section 18.4.1, Claim 18.21.
-* [LeanEval filling-width continuity](https://github.com/frenzymath/lean-eval-submissions/blob/4e26ba44d2a12aea8ab6b676307e8ef99c51298e/submissions/poincare_3d_smooth/Submission/PoincareLib/Geometry/RicciFlow/Extinction/Width/SmoothTime/Continuity/Main.lean),
-  in particular `m66_familyWidth_le_of_metric_le`, `m66_freeClassWidth_le_of_metric_le`,
-  and `m66Width_continuousAt`.
+* [LeanEval filling-width
+  continuity](https://github.com/frenzymath/lean-eval-submissions/blob/4e26ba44d2a12aea8ab6b676307e8ef99c51298e/submissions/poincare_3d_smooth/Submission/PoincareLib/Geometry/RicciFlow/Extinction/Width/SmoothTime/Continuity/Main.lean),
+  in particular the source's family-width comparison lemma for comparable metrics, the source's
+  free-class-width comparison lemma for comparable metrics, and the source's width continuity lemma.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/
@@ -45,9 +48,10 @@ variable {E H M P : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   {g : ℝ → ContMDiffRiemannianMetric I ∞ E (TangentSpace I : M → Type _)} {S : Set ℝ}
   (F : C(P, contractibleLoops M))
 
-/-- If the metric pairings satisfy the diagonal Ricci equation `∂ₜ g(v,v) = -2 Ric(v,v)`
-and a quadratic Ricci bound on a convex time set, then `exp (2 K |t - s|)` bounds the
-distortion of the family filling width between two included times. -/
+/-- If the metric pairings satisfy the diagonal Ricci equation
+$`\partial_t g(v,v) = -2 \operatorname{Ric}(v,v)` and a quadratic Ricci bound on a convex time set,
+then $`\exp(2 K |t - s|)` bounds the distortion of the family filling width between two included
+times. -/
 theorem familyFillingWidth_le_exp_mul_of_ricci_bound (hS : Convex ℝ S) (K : ℝ)
     (heq : ∀ τ ∈ S, ∀ x (v : TangentSpace I x), HasDerivWithinAt
       (fun t ↦ (g t).inner x v v) (-2 * (g τ).ricciTensor x v v) S τ)

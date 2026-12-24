@@ -8,32 +8,39 @@ module
 public import TauCeti.Algebra.PositiveDegrees.Map
 public import TauCeti.Geometry.ScatteringDiagram.WallSpace.Basic
 
+set_option doc.verso true
+
 /-!
 # Coordinate changes of directed wall spaces
 
-An algebraic coordinate change identifies the degree groups and tangent monoids, the
-positive monoids, the homogeneous Lie pieces and the wall submodules. Normals
-transform by the inverse tangent map. The positive degree functions need not
-agree: the finite-maximum cutoff modulus of `PositiveDegreeMap.ofInjectiveOn` gives the
-maps at finite order, and its modulus is bounded by the identity modulus when the degree
-functions agree.
+An algebraic coordinate change identifies the degree groups and tangent monoids, the positive
+monoids, the homogeneous Lie pieces and the wall submodules. Normals transform by the inverse
+tangent map. The positive degree functions need not agree: the finite-maximum cutoff modulus of
+{name (full := TauCeti.PositiveDegreeMap.ofInjectiveOn)}`PositiveDegreeMap.ofInjectiveOn` gives the
+maps at finite order, and its modulus is bounded by the identity modulus when the degree functions
+agree.
 
-Coordinate changes form a groupoid: identity, inverse and composition satisfy the
-expected laws, and each is determined by its three equivalences. A coordinate change
-carries the wall submodule of degree `n` and normal `m` onto that of degree
-`T_Γ n` and normal `m ∘ T_Λ⁻¹`. Relabelling the tangent directions of a wall space along
-an additive equivalence `T_Λ`, with everything else fixed, is the basic example.
+Coordinate changes form a groupoid: identity, inverse and composition satisfy the expected laws, and
+each is determined by its three equivalences. A coordinate change carries the wall submodule of
+degree $`n` and normal $`m` onto that of degree $`T_{\Gamma} n` and normal
+$`m \circ T_{\Lambda}^{-1}`. Relabelling the tangent directions of a wall space along an additive
+equivalence $`T_{\Lambda}`, with everything else fixed, is the basic example.
 
 ## Attribution
 
-Adapted from `Mei/Geometry/ScatteringDiagram/WallSpace/CoordinateChange.lean` and
-`Mei/Geometry/ScatteringDiagram/WallSpace/TangentChange.lean`
-in Mei at commit `3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca`. Original copyright and
+Adapted from [Mei/Geometry/ScatteringDiagram/WallSpace/CoordinateChange.lean][CoordinateChange] and
+[Mei/Geometry/ScatteringDiagram/WallSpace/TangentChange.lean][TangentChange]
+in Mei at commit [3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca][Mei-3d2e9c8]. Original copyright and
 author credit are retained. The wall-space laws being transported are those of
 Leung, Ma and Young, *Refined scattering diagrams and theta functions from asymptotic
 analysis of Maurer-Cartan equations*, Definition 1.2.
 
-Source: https://github.com/yuma-mizuno-lean/Mei/tree/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca/Mei/Geometry/ScatteringDiagram/WallSpace
+Source:
+https://github.com/yuma-mizuno-lean/Mei/tree/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca/Mei/Geometry/ScatteringDiagram/WallSpace
+
+[CoordinateChange]: https://github.com/yuma-mizuno-lean/Mei/blob/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca/Mei/Geometry/ScatteringDiagram/WallSpace/CoordinateChange.lean
+[TangentChange]: https://github.com/yuma-mizuno-lean/Mei/blob/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca/Mei/Geometry/ScatteringDiagram/WallSpace/TangentChange.lean
+[Mei-3d2e9c8]: https://github.com/yuma-mizuno-lean/Mei/tree/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca
 -/
 
 public section
@@ -48,8 +55,8 @@ variable {Γ Γ' Γ'' Λ Λ' Λ'' R L L' L'' : Type*}
   {ρ : Γ →+ Λ} {ρ' : Γ' →+ Λ'} {ρ'' : Γ'' →+ Λ''}
   {ℒ : Γ → Submodule R L} {ℳ : Γ' → Submodule R L'} {ℋ : Γ'' → Submodule R L''}
 
-/-- An algebraic coordinate change from directed wall spaces `H` with degrees in `d` to
-directed wall spaces `H'` with degrees in `e`. The degree functions may differ, but the
+/-- An algebraic coordinate change from directed wall spaces {lean}`H` with degrees in {lean}`d` to
+directed wall spaces {lean}`H'` with degrees in {lean}`e`. The degree functions may differ, but the
 allowed monoids, geometric directions, homogeneous pieces and wall submodules are
 identified, with normals transforming contravariantly along the tangent equivalence. -/
 structure CoordinateChange (d : PositiveDegrees Γ) (e : PositiveDegrees Γ')
@@ -205,7 +212,7 @@ theorem self_trans_symm (E : CoordinateChange d e H H') : E.trans E.symm = refl 
 theorem symm_trans_self (E : CoordinateChange d e H H') : E.symm.trans E = refl e H' := by
   apply ext <;> ext x <;> simp
 
-/-- A coordinate change carries the homogeneous piece of degree `n` onto the piece of the
+/-- A coordinate change carries the homogeneous piece of degree {lean}`n` onto the piece of the
 transported degree. -/
 theorem map_piece_eq (E : CoordinateChange d e H H') (n : Γ) :
     (ℒ n).map E.lieEquiv.toLieHom.toLinearMap = ℳ (E.degreeEquiv n) := by
@@ -213,8 +220,8 @@ theorem map_piece_eq (E : CoordinateChange d e H H') (n : Γ) :
   obtain ⟨x, rfl⟩ := E.lieEquiv.surjective y
   simpa [Submodule.mem_map] using (E.piece_mem_iff n x).symm
 
-/-- A coordinate change carries the wall submodule of degree `n` and normal `m` onto the
-wall submodule of the transported degree and normal `m ∘ T_Λ⁻¹`. -/
+/-- A coordinate change carries the wall submodule of degree {lean}`n` and normal {lean}`m` onto the
+wall submodule of the transported degree and normal $`m \circ T_{\Lambda}^{-1}`. -/
 theorem map_wall_eq (E : CoordinateChange d e H H') (n : Γ) (m : Λ →+ ℤ) :
     (H.wall n m).map E.lieEquiv.toLieHom.toLinearMap =
       H'.wall (E.degreeEquiv n) (m.comp (E.tangentEquiv.symm : Λ' →+ Λ)) := by
@@ -239,8 +246,8 @@ theorem degreeMap_modulus_le_iff (E : CoordinateChange d e H H') (k l : ℕ) :
       ∀ n ∈ d.monoid, e.degree (E.degreeEquiv n) ≤ k → d.degree n ≤ l :=
   PositiveDegreeMap.ofInjectiveOn_modulus_le_iff _ _ _ k l
 
-/-- If the source degree is bounded by `c` times the target degree under the degree
-equivalence, the modulus at `k` is at most `c * k`. -/
+/-- If the source degree is bounded by {lean}`c` times the target degree under the degree
+equivalence, the modulus at {lean}`k` is at most $`c \cdot k`. -/
 theorem degreeMap_modulus_le_of_degree_le (E : CoordinateChange d e H H') (c k : ℕ)
     (h : ∀ n ∈ d.monoid, d.degree n ≤ c * e.degree (E.degreeEquiv n)) :
     E.degreeMap.modulus k ≤ c * k := by
@@ -250,7 +257,7 @@ theorem degreeMap_modulus_le_of_degree_le (E : CoordinateChange d e H H') (c k :
   exact (h n hn).trans (mul_le_mul_of_nonneg_left hk (Int.natCast_nonneg c))
 
 /-- If the degree functions agree under the degree equivalence, a coordinate change gives
-maps at the same order: the modulus at `k` is at most `k`. -/
+maps at the same order: the modulus at {lean}`k` is at most {lean}`k`. -/
 theorem degreeMap_modulus_le_of_degree_comp (E : CoordinateChange d e H H')
     (h : e.degree.comp (E.degreeEquiv : Γ →+ Γ') = d.degree) (k : ℕ) :
     E.degreeMap.modulus k ≤ k := by
@@ -260,7 +267,7 @@ end CoordinateChange
 
 namespace CoordinateChange
 
-/-- Relabelling tangent directions along `T` is a coordinate change with identity degree
+/-- Relabelling tangent directions along {lean}`T` is a coordinate change with identity degree
 and Lie coordinates, for any positive degree data. -/
 def ofTangentEquiv (d : PositiveDegrees Γ) (H : DirectedWallSpaces ρ ℒ) (T : Λ ≃+ Λ') :
     CoordinateChange d d H (H.mapTangent (T : Λ →+ Λ')) where

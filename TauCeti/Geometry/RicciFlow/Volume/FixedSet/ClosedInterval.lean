@@ -10,6 +10,8 @@ public import TauCeti.Geometry.RicciFlow.Scalar.Continuity
 import TauCeti.Analysis.Calculus.ContDiff.ClosedInterval
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
+set_option doc.verso true
+
 /-!
 # Fixed-set volume evolution on closed Ricci-flow intervals
 
@@ -58,7 +60,7 @@ theorem IsRicciFlowOn.continuousOn_setIntegral_scalarCurvature
     ((hflow.continuousOn_scalarCurvature hJ).mono (prod_mono_right (subset_univ K)))
 
 /-- The fixed-set volume equation uses the within-interval derivative on a closed time slab.
-If `a < b`, this gives the one-sided derivative at either endpoint without extending the flow. -/
+If $`a < b`, this gives the one-sided derivative at either endpoint without extending the flow. -/
 theorem IsRicciFlowOn.hasDerivWithinAt_riemannianVolume_real_Icc
     (hflow : IsRicciFlowOn g (Icc a b)) (ht : t ∈ Icc a b)
     (hS : MeasurableSet S) (hK : IsCompact K) (hSK : S ⊆ K) :
@@ -75,7 +77,7 @@ theorem IsRicciFlowOn.hasDerivWithinAt_riemannianVolume_real_Icc
   exact hflow.hasDerivAt_riemannianVolume_real (by simpa only [interior_Icc] using hs) hS hK hSK
 
 /-- On a compact manifold the total-volume equation holds within a closed flow interval.
-If `a < b`, the derivative at either endpoint is one-sided. -/
+If $`a < b`, the derivative at either endpoint is one-sided. -/
 theorem IsRicciFlowOn.hasDerivWithinAt_riemannianTotalVolume_Icc [CompactSpace M]
     (hflow : IsRicciFlowOn g (Icc a b)) (ht : t ∈ Icc a b) :
     HasDerivWithinAt (fun τ ↦ riemannianTotalVolume I (WithMetric (g τ)))

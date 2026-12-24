@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.ScatteringDiagram.DirectedDiagram.Restriction
 public import TauCeti.Geometry.ScatteringDiagram.DirectedWall.PureBirth
 
+set_option doc.verso true
+
 /-!
 # Assembly of directed scattering diagrams
 
@@ -17,13 +19,17 @@ therefore remains order-finite, and its consistency can be checked on the bounde
 stages. This applies to outgoing corrections with pure birth logarithms, including
 corrections to a diagram with infinitely many initial walls.
 
-Adapted from `Mei/Geometry/ScatteringDiagram/DirectedDiagram/Assembly.lean` and
-`Correction/Limit.lean` in [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei),
-commit `b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0).
+Adapted from [Mei/Geometry/ScatteringDiagram/DirectedDiagram/Assembly.lean][Assembly] and
+[Correction/Limit.lean][Limit] in [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei),
+commit [b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0).
 The induction by cutoff follows T. Mandel, *Scattering diagrams, theta functions,
 and refined tropical curve counts*, [arXiv:1503.06183v5](https://arxiv.org/abs/1503.06183v5),
-Theorem 2.6, and Gross–Hacking–Keel–Kontsevich, *Canonical bases for cluster algebras*,
+Theorem 2.6, and Gross–Hacking–Keel–Kontsevich, _Canonical bases for cluster algebras_,
 [arXiv:1411.1394v2](https://arxiv.org/abs/1411.1394v2), Appendix C.1.
+
+[Assembly]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/ScatteringDiagram/DirectedDiagram/Assembly.lean
+[Limit]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/ScatteringDiagram/DirectedDiagram/Correction/Limit.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section
@@ -64,8 +70,8 @@ private theorem batch_lt_of_mem_active {b k : ℕ} {j : η b} (hj : j ∈ (C b).
     b < k :=
   lt_of_not_ge fun hkb => ((C b).mem_active b j).mp ((C b).active_mono hkb hj) (hinvisible b j)
 
-/-- Adjoin to the initial diagram all batches of walls, where batch `b` first
-contributes at order `b + 1` or later. Each occurrence keeps its original index
+/-- Adjoin to the initial diagram all batches of walls, where batch $`b` first
+contributes at order $`b + 1` or later. Each occurrence keeps its original index
 within its batch. -/
 def ofStages : DirectedDiagram (d := d) h H (ι ⊕ Σ b, η b) where
   wall := Sum.elim D.wall (fun j => (C j.1).wall j.2)
@@ -92,8 +98,8 @@ theorem ofStages_wall_inl (j : ι) : (D.ofStages C hinvisible).wall (.inl j) = D
 theorem ofStages_wall_inr (b : ℕ) (j : η b) :
     (D.ofStages C hinvisible).wall (.inr ⟨b, j⟩) = (C b).wall j := (rfl)
 
-/-- The indices present through order `k`: all initial walls and the batches
-scheduled to contribute from order `k` or earlier. -/
+/-- The indices present through order {lean}`k`: all initial walls and the batches
+scheduled to contribute from order {lean}`k` or earlier. -/
 def stageIndices (k : ℕ) : Set (ι ⊕ Σ b, η b) :=
   {j | Sum.elim (fun _ => True) (fun a : Σ b, η b => a.1 < k) j}
 
@@ -114,7 +120,7 @@ theorem stageIndices_mono : Monotone (stageIndices (ι := ι) (η := η)) := by
   · exact inl_mem_stageIndices m j
   · exact (inr_mem_stageIndices m a).mpr (((inr_mem_stageIndices k a).mp hj).trans_le hkm)
 
-/-- At cutoff `k` every active wall lies in the stage through any order `m ≥ k`. -/
+/-- At cutoff {lean}`k` every active wall lies in the stage through any order $`m \ge k`. -/
 theorem active_ofStages_subset_stageIndices {k m : ℕ} (hkm : k ≤ m) :
     (D.ofStages C hinvisible).active k ⊆ stageIndices m := by
   refine Set.Subset.trans ?_ (stageIndices_mono hkm)
@@ -139,7 +145,7 @@ variable {η : ℕ → Type*}
   {C : ∀ b, DirectedDiagram (d := d) h H (η b)}
 
 /-- Consistent successive correction stages give an outgoing completion when the walls in
-batch `b` are outgoing and invisible at cutoff `b`. -/
+batch $`b` are outgoing and invisible at cutoff $`b`. -/
 theorem outgoingCompletion_of_stages
     (hinvisible : ∀ b j, projection b ((C b).wall j).label = 1)
     (hout : ∀ b j, ((C b).wall j).Outgoing)
@@ -152,7 +158,7 @@ theorem outgoingCompletion_of_stages
     simpa only [ofStages_wall_inr] using hout b j
   consistent := (D.isConsistent_ofStages_iff C hinvisible).mpr hstage
 
-/-- Outgoing batches with pure birth logarithms of order `b + 1` give an outgoing
+/-- Outgoing batches with pure birth logarithms of order $`b + 1` give an outgoing
 completion when every correction stage is consistent at its own cutoff. -/
 theorem outgoingCompletion_of_pureBirthStages
     (hbirth : ∀ b j, ((C b).wall j).HasPureBirthLog (b + 1))

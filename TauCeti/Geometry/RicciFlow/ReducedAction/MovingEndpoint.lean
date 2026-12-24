@@ -8,11 +8,13 @@ module
 public import TauCeti.Geometry.RicciFlow.ReducedAction.Basic
 import TauCeti.Geometry.Manifold.ContMDiff.Prod
 
+set_option doc.verso true
+
 /-!
 # First variation with a moving terminal time
 
-When the upper square-time parameter `c` varies, the central momentum pairs with the
-actual terminal-point velocity and the derivative of `c` multiplies potential minus
+When the upper square-time parameter $`c` varies, the central momentum pairs with the
+actual terminal-point velocity and the derivative of $`c` multiplies potential minus
 kinetic energy. This formula supplies boundary terms
 when differentiating the action along smooth families of reduced-distance minimizers.
 Under the contracted forward Ricci equation, vanishing of the reduced Euler covector on the
@@ -20,7 +22,7 @@ open segment leaves only these endpoint terms.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Chapter 6.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Chapter 6.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/
@@ -89,7 +91,7 @@ include hF hg hR in
 /-- The first variation pairs the central curve's terminal momentum with the actual
 terminal-point velocity, and its initial momentum with the initial variation field.
 Potential minus kinetic energy multiplies the signed derivative of the terminal square-time
-parameter `c`. The interior metric Euler pairing contributes for arbitrary central curves. -/
+parameter {lean}`c`. The interior metric Euler pairing contributes for arbitrary central curves. -/
 theorem hasDerivAt_regularizedReducedAction_movingEndpoint
     {c : ℝ → ℝ} {c' : ℝ} (hc : HasDerivAt c c' 0) (hc0 : c 0 = b) :
     let t := c 0
@@ -107,7 +109,7 @@ theorem hasDerivAt_regularizedReducedAction_movingEndpoint
 include hF hg hR in
 /-- Under the contracted forward Ricci equation and with the Euler covector vanishing in the
 open segment, only the endpoint terms remain. The coefficient of the signed derivative of
-the terminal square-time parameter `c` is potential minus kinetic energy. -/
+the terminal square-time parameter {lean}`c` is potential minus kinetic energy. -/
 theorem
     hasDerivAt_regularizedReducedAction_movingEndpoint_of_regularizedReducedEulerCovector_eq_zero
     {c : ℝ → ℝ} {c' : ℝ} (hc : HasDerivAt c c' 0) (hc0 : c 0 = b)

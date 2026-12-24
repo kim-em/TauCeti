@@ -10,29 +10,33 @@ public import TauCeti.Geometry.Manifold.VectorField.Chart.Derivative
 import TauCeti.Analysis.Calculus.FDeriv.Equiv
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
 import TauCeti.Geometry.Manifold.VectorField.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The linearization of a vector field is its chart derivative
 
-Let `V` be a vector field on a boundaryless manifold `M` modelled on `E`. Read as a section of the
-tangent bundle, `V` has a linearization `T_p M → T_p M` at every point
-(`TauCeti.sectionLinearization`, along the identity of `M`). It is the chart derivative
-`TauCeti.vectorFieldChartDerivative I V p`, the derivative of the coordinate field of `V` in the
-chart at `p` (`TauCeti.sectionLinearization_eq_vectorFieldChartDerivative`): both are read in the
-tangent-bundle trivialization at `p`, which is the identity on the fibre over `p`. This holds at
-every point, whether or not `V` vanishes or is differentiable there.
+Let $`V` be a vector field on a boundaryless manifold $`M` modelled on $`E`. Read as a section of
+the tangent bundle, $`V` has a linearization $`T_p M \to T_p M` at every point
+({name}`TauCeti.sectionLinearization`, along the identity of $`M`). It is the chart derivative
+{name}`TauCeti.vectorFieldChartDerivative` applied to $`I`, $`V` and $`p`, the derivative of the
+coordinate field of $`V` in the chart at $`p`
+({forward}`TauCeti.sectionLinearization_eq_vectorFieldChartDerivative`): both are read in the
+tangent-bundle trivialization at $`p`, which is the identity on the fibre over $`p`. This holds at
+every point, whether or not $`V` vanishes or is differentiable there.
 
-In finite dimension, a chart derivative of nonzero determinant is not the junk value `0` (in
+In finite dimension, a chart derivative of nonzero determinant is not the junk value $`0` (in
 positive dimension), so the field is differentiable there
-(`TauCeti.mdifferentiableAt_of_det_vectorFieldChartDerivative_ne_zero`).
+({forward}`TauCeti.mdifferentiableAt_of_det_vectorFieldChartDerivative_ne_zero`).
 
 ## Main results
 
-* `TauCeti.sectionLinearization_eq_vectorFieldChartDerivative`: the linearization of a vector
-  field is its chart derivative; `TauCeti.sectionLinearization_apply_eq_vectorFieldChartDerivative`
-  is the pointwise form.
-* `TauCeti.mdifferentiableAt_of_det_vectorFieldChartDerivative_ne_zero`: a vector field whose chart
-  derivative has nonzero determinant is differentiable there.
+* {forward}`TauCeti.sectionLinearization_eq_vectorFieldChartDerivative`: the linearization of a
+  vector field is its chart derivative;
+  {forward}`TauCeti.sectionLinearization_apply_eq_vectorFieldChartDerivative` is the pointwise form.
+* {forward}`TauCeti.mdifferentiableAt_of_det_vectorFieldChartDerivative_ne_zero`: a vector field
+  whose chart derivative has nonzero determinant is differentiable there.
 -/
 
 public section
@@ -46,9 +50,10 @@ variable {𝕜 E H M : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup
   [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H} [I.Boundaryless] [TopologicalSpace M]
   [ChartedSpace H M] [IsManifold I 1 M]
 
-/-- **The linearization of a vector field is its chart derivative**, pointwise. On a boundaryless
-manifold, the linearization `T_p M → T_p M` of a vector field `V`, read as a section of the tangent
-bundle, sends `v` to the derivative at `v` of the coordinate field of `V` in the chart at `p`. -/
+/-- *The linearization of a vector field is its chart derivative*, pointwise. On a boundaryless
+manifold, the linearization $`T_p M \to T_p M` of a vector field {lean}`V`, read as a section of the
+tangent bundle, sends {lean}`v` to the derivative at {lean}`v` of the coordinate field of {lean}`V`
+in the chart at {lean}`p`. -/
 theorem sectionLinearization_apply_eq_vectorFieldChartDerivative
     (V : (x : M) → TangentSpace I x) (p : M) (v : TangentSpace I p) :
     sectionLinearization (F := E) I id V p v = vectorFieldChartDerivative I V p v := by
@@ -67,19 +72,20 @@ theorem sectionLinearization_apply_eq_vectorFieldChartDerivative
   -- of the tangent space to the total space of the tangent bundle.
   rfl
 
-/-- **The linearization of a vector field is its chart derivative.** On a boundaryless manifold,
-the linearization `T_p M → T_p M` of a vector field `V`, read as a section of the tangent bundle,
-is the derivative of the coordinate field of `V` in the chart at `p`. Both are computed in the
-tangent-bundle trivialization at `p`, which reads the fibre over `p` by the identity. -/
+/-- *The linearization of a vector field is its chart derivative.* On a boundaryless manifold, the
+linearization $`T_p M \to T_p M` of a vector field {lean}`V`, read as a section of the tangent
+bundle, is the derivative of the coordinate field of {lean}`V` in the chart at {lean}`p`. Both are
+computed in the tangent-bundle trivialization at {lean}`p`, which reads the fibre over {lean}`p` by
+the identity. -/
 theorem sectionLinearization_eq_vectorFieldChartDerivative (V : (x : M) → TangentSpace I x)
     (p : M) :
     (sectionLinearization (F := E) I id V p).toLinearMap = vectorFieldChartDerivative I V p :=
   LinearMap.ext (sectionLinearization_apply_eq_vectorFieldChartDerivative V p)
 
-/-- **Nondegenerate chart derivatives come from differentiable fields.** In finite dimension, a
-vector field whose chart derivative at `p` has nonzero determinant is differentiable at `p` as a
-section of the tangent bundle: in positive dimension, otherwise the chart derivative is `0`, whose
-determinant vanishes, and in dimension `0` every field is differentiable. -/
+/-- *Nondegenerate chart derivatives come from differentiable fields.* In finite dimension, a vector
+field whose chart derivative at {lean}`p` has nonzero determinant is differentiable at {lean}`p` as
+a section of the tangent bundle: in positive dimension, otherwise the chart derivative is $`0`,
+whose determinant vanishes, and in dimension $`0` every field is differentiable. -/
 theorem mdifferentiableAt_of_det_vectorFieldChartDerivative_ne_zero [FiniteDimensional 𝕜 E]
     {V : (x : M) → TangentSpace I x} {p : M}
     (hdet : LinearMap.det (vectorFieldChartDerivative I V p) ≠ 0) :

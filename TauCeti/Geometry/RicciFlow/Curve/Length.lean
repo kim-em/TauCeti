@@ -11,16 +11,20 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvatu
 import TauCeti.Analysis.Calculus.ParametricIntegral.Basic
 import TauCeti.Geometry.Manifold.Riemannian.FirstVariation.Length.MovingMetric
 import Mathlib.Analysis.SpecialFunctions.Sqrt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fixed-curve length and energy under Ricci flow
 
-The curve is fixed while its ambient Riemannian metric varies. Its native path length is
-measured in the corresponding `TauCeti.WithMetric` copy of the manifold. Writing `v = γ'`
-and `speed = sqrt(g(v,v))`, the Ricci equation `∂ₜg = -2 Ric` gives
-`∂ₜL = ∫ -Ric(v,v) / speed` for a regular curve and `∂ₜE = -∫ Ric(v,v)` for any `C²` curve.
-The joint metric regularity and evolution equation are required only at the fixed time
-along the curve. No completeness, minimizing property or ambient compactness is assumed.
+The curve is fixed while its ambient Riemannian metric varies. Its native path length is measured in
+the corresponding {name}`TauCeti.WithMetric` copy of the manifold. Writing $`v = \gamma'` and
+$`\operatorname{speed} = \sqrt{g(v,v)}`, the Ricci equation $`\partial_t g = -2 \operatorname{Ric}`
+gives $`\partial_t L = \int -\operatorname{Ric}(v,v) / \operatorname{speed}` for a regular curve and
+$`\partial_t E = -\int \operatorname{Ric}(v,v)` for any $`C^2` curve. The joint metric regularity
+and evolution equation are required only at the fixed time along the curve. No completeness,
+minimizing property or ambient compactness is assumed.
 
 These formulas supply the ambient metric contribution to moving-curve estimates. The
 curve velocity here has no metric-time dependence; curve shortening and its additional
@@ -28,18 +32,18 @@ curve-motion terms are separate constructions.
 
 ## Main results
 
-* `Bundle.ContMDiffRiemannianMetric.hasDerivAt_toReal_pathELength_of_ricciFlow`: the native
+* {forward}`Bundle.ContMDiffRiemannianMetric.hasDerivAt_toReal_pathELength_of_ricciFlow`: the native
   length derivative of a fixed regular curve.
-* `Bundle.ContMDiffRiemannianMetric.hasDerivAt_energy_of_ricciFlow`: the native energy derivative,
-  allowing zero velocity and either orientation of the parameter interval.
+* {forward}`Bundle.ContMDiffRiemannianMetric.hasDerivAt_energy_of_ricciFlow`: the native energy
+  derivative, allowing zero velocity and either orientation of the parameter interval.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture* (2007), Claim 3.24 and §19.1.
-* P. Topping, *Lectures on the Ricci Flow* (2006), §2.3.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_ (2007), Claim 3.24 and §19.1.
+* P. Topping, _Lectures on the Ricci Flow_ (2006), §2.3.
 
-The squared-speed argument follows the Chow–Liao–Qin formalization
-`pathLength_timeDeriv_of_ricciFlow` (Apache-2.0), whose original notice is:
+The squared-speed argument follows the Chow–Liao–Qin formalization the source's lemma on the time
+derivative of path length under Ricci flow (Apache-2.0), whose original notice is:
 
 DifferentialGeometry
 Copyright 2026 The DifferentialGeometry contributors
@@ -63,10 +67,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 variable [T2Space M]
 
-/-- The native length of a fixed regular `C²` curve has derivative
-`∫ -Ric(γ',γ') / sqrt(g(γ',γ'))` along the Ricci equation. The metric's bilinear section
-is jointly `C¹` at the fixed time along the curve; the equation is required only on the
-curve's velocity pairs there. The curve's endpoints remain fixed. -/
+/-- The native length of a fixed regular $`C^2` curve has derivative
+$`\int -\operatorname{Ric}(\gamma',\gamma') / \sqrt{g(\gamma',\gamma')}` along the Ricci equation.
+The metric's bilinear section is jointly $`C^1` at the fixed time along the curve; the equation is
+required only on the curve's velocity pairs there. The curve's endpoints remain fixed. -/
 theorem hasDerivAt_toReal_pathELength_of_ricciFlow
     {a b t : ℝ} (hab : a ≤ b)
     (hγ : ∀ u ∈ Icc a b, ContMDiffAt 𝓘(ℝ, ℝ) I 2 γ u)

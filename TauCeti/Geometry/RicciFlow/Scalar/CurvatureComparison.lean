@@ -6,32 +6,36 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.PDE.MaximumPrinciple.Parabolic.QuadraticReaction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The scalar curvature lower bound for three-dimensional Ricci flow
 
-Under a Ricci flow `∂ₜg = -2 Ric` on a closed three-manifold, the scalar curvature evolves by
-`∂ₜR = ΔR + 2|Ric|²`, and `|Ric|² ≥ R² / 3`. So at every spatial minimum `∂ₜR ≥ (2/3) R²`. For
-normalized initial metrics `R ≥ -6` at time zero, and the quadratic-reaction comparison
-`TauCeti.div_one_sub_mul_le_of_mul_sq_le_deriv_of_isLocalMin` with `c = 2/3` and `ρ = -6`
-propagates this to `R ≥ -6 / (1 + 4t)`. The comparison restarts at any nonnegative time `a`: with
-`ρ = -6 / (1 + 4a)`, the bound `R ≥ -6 / (1 + 4a)` at time `a` propagates to the same bound
-`-6 / (1 + 4t)` at later times, which is the form needed on each smooth epoch of a Ricci flow with
-surgery.
+Under a Ricci flow $`\partial_t g = -2 \operatorname{Ric}` on a closed three-manifold, the scalar
+curvature evolves by $`\partial_t R = \Delta R + 2|\operatorname{Ric}|^2`, and
+$`|\operatorname{Ric}|^2 \ge R^2 / 3`. So at every spatial minimum $`\partial_t R \ge (2/3) R^2`.
+For normalized initial metrics $`R \ge -6` at time zero, and the quadratic-reaction comparison
+{name}`TauCeti.div_one_sub_mul_le_of_mul_sq_le_deriv_of_isLocalMin` with $`c = 2/3` and $`\rho = -6`
+propagates this to $`R \ge -6 / (1 + 4t)`. The comparison restarts at any nonnegative time $`a`:
+with $`\rho = -6 / (1 + 4a)`, the bound $`R \ge -6 / (1 + 4a)` at time $`a` propagates to the same
+bound $`-6 / (1 + 4t)` at later times, which is the form needed on each smooth epoch of a Ricci flow
+with surgery.
 
 This is a scalar statement about a function satisfying the differential inequality at spatial
 local minima: no existence of a geometric flow or evolution equation is asserted here.
 
 ## Main results
 
-* `TauCeti.neg_six_div_one_add_four_mul_le_of_mul_sq_le_deriv_of_isLocalMin`: the
-  three-dimensional scalar curvature bound `-6 / (1 + 4t)` on a time interval `[a, b]`.
-* `TauCeti.neg_six_div_one_add_four_mul_le_of_mul_sq_le_deriv_of_isLocalMin_of_neg_six_le`: the
-  same bound from normalized initial data `-6 ≤ u` at time zero.
+* {forward}`TauCeti.neg_six_div_one_add_four_mul_le_of_mul_sq_le_deriv_of_isLocalMin`: the
+  three-dimensional scalar curvature bound $`-6 / (1 + 4t)` on a time interval $`[a, b]`.
+* {forward}`TauCeti.neg_six_div_one_add_four_mul_le_of_mul_sq_le_deriv_of_isLocalMin_of_neg_six_le`:
+  the same bound from normalized initial data $`-6 \le u` at time zero.
 
 ## References
 
-* J. W. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Clay Mathematics
+* J. W. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Clay Mathematics
   Monographs 3 (2007), Chapter 4 (the maximum principle and the scalar curvature lower bound
   for normalized initial metrics).
 -/
@@ -44,12 +48,12 @@ open Set
 
 variable {X : Type*} [TopologicalSpace X] {u : ℝ → X → ℝ}
 
-/-- **The scalar curvature lower bound in dimension three, restarted at time `a`.**
+/-- *The scalar curvature lower bound in dimension three, restarted at time {lean}`a`.*
 
-On a compact space `X`, let `0 ≤ a` and let `u` be continuous on `[a, b] × X` and differentiable
-in time, with `∂ₜu ≥ (2/3) u²` at every spatial local minimum lying below the bound. If
-`u ≥ -6 / (1 + 4a)` at time `a`, then `u ≥ -6 / (1 + 4t)` for every `t ∈ [a, b]`. This is the
-form used on each smooth epoch of a Ricci flow with surgery. -/
+On a compact space {lean}`X`, let $`0 \le a` and let {lean}`u` be continuous on $`[a, b] \times X`
+and differentiable in time, with $`\partial_t u \ge (2/3) u^2` at every spatial local minimum lying
+below the bound. If $`u \ge -6 / (1 + 4a)` at time {lean}`a`, then $`u \ge -6 / (1 + 4t)` for every
+$`t \in [a, b]`. This is the form used on each smooth epoch of a Ricci flow with surgery. -/
 theorem neg_six_div_one_add_four_mul_le_of_mul_sq_le_deriv_of_isLocalMin [CompactSpace X]
     {a b : ℝ} (ha : 0 ≤ a) (hcont : ContinuousOn (Function.uncurry u) (Icc a b ×ˢ univ))
     (hdiff : ∀ ⦃t⦄, t ∈ Ioo a b → ∀ x, DifferentiableAt ℝ (fun s ↦ u s x) t)
@@ -71,12 +75,13 @@ theorem neg_six_div_one_add_four_mul_le_of_mul_sq_le_deriv_of_isLocalMin [Compac
     (fun s hs y hmin hlt ↦ hloc hs y hmin (by rwa [hbar] at hlt)) hinit ht x
   rwa [hbar] at h
 
-/-- **The scalar curvature lower bound in dimension three.**
+/-- *The scalar curvature lower bound in dimension three.*
 
-On a compact space `X`, let `u` be continuous on `[0, T] × X` and differentiable in time, with
-`∂ₜu ≥ (2/3) u²` at every spatial local minimum lying below the bound. If `u ≥ -6` at time zero,
-then `u ≥ -6 / (1 + 4t)` for every `t ∈ [0, T]`. For the scalar curvature of a Ricci flow on a
-closed three-manifold, `-6` is the lower bound for normalized initial metrics. -/
+On a compact space {lean}`X`, let {lean}`u` be continuous on $`[0, T] \times X` and differentiable
+in time, with $`\partial_t u \ge (2/3) u^2` at every spatial local minimum lying below the bound. If
+$`u \ge -6` at time zero, then $`u \ge -6 / (1 + 4t)` for every $`t \in [0, T]`. For the scalar
+curvature of a Ricci flow on a closed three-manifold, $`-6` is the lower bound for normalized
+initial metrics. -/
 theorem neg_six_div_one_add_four_mul_le_of_mul_sq_le_deriv_of_isLocalMin_of_neg_six_le
     [CompactSpace X] {T : ℝ} (hcont : ContinuousOn (Function.uncurry u) (Icc 0 T ×ˢ univ))
     (hdiff : ∀ ⦃t⦄, t ∈ Ioo 0 T → ∀ x, DifferentiableAt ℝ (fun s ↦ u s x) t)

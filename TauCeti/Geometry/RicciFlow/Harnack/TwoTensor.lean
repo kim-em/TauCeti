@@ -12,6 +12,8 @@ import Mathlib.Tactic.Ring
 import TauCeti.Algebra.Order.BigOperators.Group.Finset
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Norm.Ricci
 
+set_option doc.verso true
+
 /-!
 # Hamilton's two-tensor
 
@@ -26,7 +28,7 @@ quadratic lower bound.
 
 ## References
 
-* B. Kleiner and J. Lott, *Notes on Perelman's papers*, Appendix F.
+* B. Kleiner and J. Lott, _Notes on Perelman's papers_, Appendix F.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/
@@ -77,8 +79,8 @@ def harnackMBilin (τ : ℝ) (x : M) : LinearMap.BilinForm ℝ (TangentSpace I x
     (2 : ℝ) • curvatureTrace - (innerₗ V).compl₁₂ (A x).toLinearMap (A x).toLinearMap +
     (2 * τ)⁻¹ • cov.ricciTensor x
 
-/-- Hamilton's two-tensor at elapsed time `τ`. The rough Laplacian of raised Ricci
-appears with a minus sign because `roughLaplacian` is the negative metric trace. -/
+/-- Hamilton's two-tensor at elapsed time {lean}`τ`. The rough Laplacian of raised Ricci
+appears with a minus sign because {name}`roughLaplacian` is the negative metric trace. -/
 def harnackM (τ : ℝ) (x : M) (u v : TangentSpace I x) : ℝ :=
   cov.harnackMBilin τ x u v
 

@@ -7,51 +7,55 @@ module
 
 public import TauCeti.Geometry.Symplectic.AlmostComplex.Topology
 import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Taming forms for complex structures with a complex-linear projection
 
-Let `π : V → E` be a linear map of finite-dimensional real vector spaces, and let `J` and `J_E`
-be linear complex structures on `V` and `E` for which `π` is complex linear,
-`π (J v) = J_E (π v)`. The kernel of `π`, the vertical subspace, is then `J`-invariant. If a
-symplectic form `ω` on `E` tames `J_E`, the pullback `π^* ω` is nonnegative on the complex lines
-of `J`: `ω (π v) (π (J v)) ≥ 0`, with equality exactly on the vertical vectors. If moreover an
-alternating form `σ` on `V` tames `J` on the vertical subspace, then for every sufficiently large
-`t` the form
+Let $`\pi : V \to E` be a linear map of finite-dimensional real vector spaces, and let $`J` and
+$`J_E` be linear complex structures on $`V` and $`E` for which $`\pi` is complex linear,
+$`\pi(J(v)) = J_E(\pi(v))`. The kernel of $`\pi`, the vertical subspace, is then $`J`-invariant. If
+a symplectic form $`\omega` on $`E` tames $`J_E`, the pullback $`\pi^* \omega` is nonnegative on the
+complex lines of $`J`: $`\omega(\pi(v), \pi(J(v))) \ge 0`, with equality exactly on the vertical
+vectors. If moreover an alternating form $`\sigma` on $`V` tames $`J` on the vertical subspace, then
+for every sufficiently large $`t` the form
 
-`Ω_t = t π^* ω + σ`
+$`\Omega_t = t \pi^* \omega + \sigma`
 
-tames `J` on all of `V`, and so is a symplectic form taming `J`.
+tames $`J` on all of $`V`, and so is a symplectic form taming $`J`.
 
 This is the pointwise linear algebra of Thurston's construction of symplectic forms on symplectic
-fibrations, and of taming forms on disc bundles. On the normal bundle of a pseudoholomorphic
-curve `C`, with projection `π` to `C`, consider an almost complex structure for which the fibres
-are complex and `π` is complex linear, such as the normal linearization of an ambient structure
-along `C`. Let `ω_C` tame the complex structure of `C`, and let `dλ` restrict on each fibre to an
-area form taming the complex structure of that fibre. At each point of the disc bundle of a fixed
-radius, the results below then make `t π^* ω_C + dλ` tame the structure for all large `t`. The
-constant `t` must be uniform over the points of the disc bundle, which form a compact family once
-the radius is fixed. The results are therefore stated for families of data that are continuous on
-a compact parameter set `S`; a single structure is the case of a one-point set.
+fibrations, and of taming forms on disc bundles. On the normal bundle of a pseudoholomorphic curve
+$`C`, with projection $`\pi` to $`C`, consider an almost complex structure for which the fibres are
+complex and $`\pi` is complex linear, such as the normal linearization of an ambient structure along
+$`C`. Let $`\omega_C` tame the complex structure of $`C`, and let $`d\lambda` restrict on each fibre
+to an area form taming the complex structure of that fibre. At each point of the disc bundle of a
+fixed radius, the results below then make $`t \pi^* \omega_C + d\lambda` tame the structure for all
+large $`t`. The constant $`t` must be uniform over the points of the disc bundle, which form a
+compact family once the radius is fixed. The results are therefore stated for families of data that
+are continuous on a compact parameter set $`S`; a single structure is the case of a one-point set.
 
 The proof is the case of Finsler's lemma where the first form is positive semidefinite, for
 compact families of bilinear forms
-(`IsCompact.eventually_exists_pos_forall_mul_norm_sq_le_mul_add`), applied to
-`a_x(v, w) = ω_x (π v) (π (J_x w))` and `b_x(v, w) = σ_x v (J_x w)`.
+({name}`IsCompact.eventually_exists_pos_forall_mul_norm_sq_le_mul_add`), applied to
+$`a_x(v, w) = \omega_x(\pi(v), \pi(J_x(w)))` and $`b_x(v, w) = \sigma_x(v, J_x(w))`.
 
 ## Main results
 
-* `TauCeti.SymplecticForm.eventually_exists_pos_forall_mul_norm_sq_le_mul_apply_add_apply`: over
-  a compact family, for every large `t` one constant `c > 0` gives
-  `c ‖v‖² ≤ t ω_x (π v) (π (J_x v)) + σ_x v (J_x v)`.
-* `TauCeti.SymplecticForm.eventually_forall_exists_tames`: over a compact family with alternating
-  `σ_x`, for every large `t` each form `t π^* ω_x + σ_x` is a symplectic form taming `J_x`.
+* {forward}`TauCeti.SymplecticForm.eventually_exists_pos_forall_mul_norm_sq_le_mul_apply_add_apply`:
+  over a compact family, for every large $`t` one constant $`c > 0` gives
+  $`c \|v\|^2 \le t \omega_x(\pi(v), \pi(J_x(v))) + \sigma_x(v, J_x(v))`.
+* {forward}`TauCeti.SymplecticForm.eventually_forall_exists_tames`: over a compact family with
+  alternating $`\sigma_x`, for every large $`t` each form $`t \pi^* \omega_x + \sigma_x` is a
+  symplectic form taming $`J_x`.
 
 ## References
 
-* W. P. Thurston, *Some simple examples of symplectic manifolds*, Proc. Amer. Math. Soc. 55
+* W. P. Thurston, _Some simple examples of symplectic manifolds_, Proc. Amer. Math. Soc. 55
   (1976), 467–468.
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, Oxford University Press,
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, Oxford University Press,
   Chapter 6 (symplectic fibrations and Thurston's construction).
 * P. Finsler, *Über das Vorkommen definiter und semidefiniter Formen in Scharen quadratischer
   Formen*, Comment. Math. Helv. 9 (1937), 188–192.
@@ -72,14 +76,15 @@ variable {V E X : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimen
   {S : Set X} {π : V →L[ℝ] E} {J : X → AlmostComplexStructure V}
   {JE : X → AlmostComplexStructure E} {σ : X → V →L[ℝ] V →L[ℝ] ℝ}
 
-/-- **Uniform taming by a large multiple of a pulled-back form.** Let `π : V → E` be complex
-linear from `J_x` to `J_E x`, let `ω_x` tame `J_E x`, and let `σ_x` satisfy `σ_x v (J_x v) > 0`
-for every nonzero vertical vector `v`, `π v = 0`, for every `x` in a compact set `S` on which the
-data depend continuously. Then for every sufficiently large `t` one constant `c > 0` gives
+/-- *Uniform taming by a large multiple of a pulled-back form.* Let $`\pi : V \to E` be complex
+linear from $`J_x` to $`J_E x`, let $`\omega_x` tame $`J_E x`, and let $`\sigma_x` satisfy
+$`\sigma_x(v, J_x(v)) > 0` for every nonzero vertical vector $`v`, $`\pi v = 0`, for every $`x` in a
+compact set {lean}`S` on which the data depend continuously. Then for every sufficiently large $`t`
+one constant $`c > 0` gives
 
-`c ‖v‖² ≤ t ω_x (π v) (π (J_x v)) + σ_x v (J_x v)`
+$`c \|v\|^2 \le t \omega_x(\pi(v), \pi(J_x(v))) + \sigma_x(v, J_x(v))`
 
-for every `x ∈ S` and every `v`. -/
+for every $`x \in S` and every $`v`. -/
 theorem eventually_exists_pos_forall_mul_norm_sq_le_mul_apply_add_apply
     (ω : X → SymplecticForm E) (hS : IsCompact S)
     (hJ : ContinuousOn (fun x ↦ LinearMap.toContinuousLinearMap (J x).toLinearMap) S)
@@ -120,10 +125,10 @@ theorem eventually_exists_pos_forall_mul_norm_sq_le_mul_apply_add_apply
       simpa [hb_apply] using hσJ x hx v hv hπv] with t ⟨c, hc, h⟩
   exact ⟨c, hc, fun x hx v ↦ by simpa [ha_apply, hb_apply] using h x hx v⟩
 
-/-- **Taming forms `t π^* ω + σ` over a compact family.** Under the hypotheses of
-`TauCeti.SymplecticForm.eventually_exists_pos_forall_mul_norm_sq_le_mul_apply_add_apply`, if
-moreover each `σ_x` is alternating, then for every sufficiently large `t` and every `x ∈ S` the
-form `t π^* ω_x + σ_x` is a symplectic form taming `J_x`. -/
+/-- *Taming forms $`t \pi^* \omega + \sigma` over a compact family.* Under the hypotheses of
+{name}`TauCeti.SymplecticForm.eventually_exists_pos_forall_mul_norm_sq_le_mul_apply_add_apply`, if
+moreover each $`\sigma_x` is alternating, then for every sufficiently large $`t` and every
+$`x \in S` the form $`t \pi^* \omega_x + \sigma_x` is a symplectic form taming $`J_x`. -/
 theorem eventually_forall_exists_tames
     (ω : X → SymplecticForm E) (hS : IsCompact S)
     (hJ : ContinuousOn (fun x ↦ LinearMap.toContinuousLinearMap (J x).toLinearMap) S)

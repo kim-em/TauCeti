@@ -9,20 +9,24 @@ public import TauCeti.Geometry.RicciFlow.ReducedGeometry.Euclidean.Metric
 public import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
 public import TauCeti.Geometry.RicciFlow.ReducedGeometry.Volume.Basic
 import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.InnerProductSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Euclidean reduced volume
 
-The variational Euclidean reduced length determines the actual reduced-volume integral.
-In every finite-dimensional real inner-product space its unnormalized value is
-`(4 π t)^(dim / 2)` and its normalized value is one at each positive backward time.
-This includes dimension zero and arbitrary basepoints. Gaussian integration is reused from
-Mathlib; the reduced-length formula comes from minimization of the backward action.
-At positive backward times on admissible time slabs, the native reduced volume of the static
-standard metric agrees with `euclideanReducedVolume` and equals one.
+The variational Euclidean reduced length determines the actual reduced-volume integral. In every
+finite-dimensional real inner-product space its unnormalized value is $`(4 \pi t)^{\dim / 2}` and
+its normalized value is one at each positive backward time. This includes dimension zero and
+arbitrary basepoints. Gaussian integration is reused from Mathlib; the reduced-length formula comes
+from minimization of the backward action. At positive backward times on admissible time slabs, the
+native reduced volume of the static standard metric agrees with
+{forward (full := TauCeti.ReducedGeometry.euclideanReducedVolume)}`euclideanReducedVolume` and
+equals one.
 
-The normalization follows J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*
-(2007), Chapters 6–7, with the additional factor `(4 π)^(-dim / 2)`. Related formalizations:
+The normalization follows J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_
+(2007), Chapters 6–7, with the additional factor $`(4 \pi)^{-\dim / 2}`. Related formalizations:
 https://github.com/frenzymath/lean-eval-submissions and
 https://github.com/frenzymath/PoincareConjecture.
 -/
@@ -102,7 +106,8 @@ theorem rpow_mul_integral_exp_neg_euclideanReducedLength (p : E) {t : ℝ} (ht :
     ne_of_gt (Real.rpow_pos_of_pos ht _)
   field_simp
 
-/-- With the standard flat metric, the general integral agrees with `euclideanReducedVolume`. -/
+/-- With the standard flat metric, the general integral agrees with {name}`euclideanReducedVolume`.
+-/
 theorem reducedVolume_eq_euclideanReducedVolume (p : E) {τ : ℝ} (hτ : 0 < τ)
     {S : Set ℝ} {T : ℝ} (hS : Icc (T - τ) T ⊆ S) :
     Manifold.reducedVolume 𝓘(ℝ, E)

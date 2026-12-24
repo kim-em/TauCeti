@@ -9,16 +9,18 @@ public import TauCeti.Geometry.Manifold.Riemannian.ParametricArea.LeastSphereAre
 public import TauCeti.Geometry.RicciFlow.Equation
 public import TauCeti.Geometry.RicciFlow.Volume.ParametricArea
 
+set_option doc.verso true
+
 /-!
 # Least sphere area under Ricci flow
 
-The least sphere area is the infimum of the parametrized areas of `C¹` non-nullhomotopic
+The least sphere area is the infimum of the parametrized areas of $`C^1` non-nullhomotopic
 maps from the unit two-sphere. A uniform Ricci bound transfers the area estimate for each map
 to the infimum, including when the infimum is not attained.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, §18.3.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, §18.3.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/

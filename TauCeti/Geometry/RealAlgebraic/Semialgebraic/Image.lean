@@ -7,77 +7,86 @@ module
 
 public import TauCeti.Geometry.RealAlgebraic.Semialgebraic.Function
 public import TauCeti.Geometry.RealAlgebraic.Semialgebraic.QuantifierElimination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Images and composition of semialgebraic functions
 
-Let `R` be a commutative ring with a compatible linear order, and suppose that semialgebraic sets
-are closed under projection: for every semialgebraic `s ⊆ R ^ (n + 1)`, the image
-`Fin.tail '' s ⊆ R ^ n` forgetting coordinate `0` is semialgebraic
-(`TauCeti.HasSemialgebraicProjections R`). For `ℝ` this is the Tarski–Seidenberg theorem, an
-instance proved in `TauCeti.Geometry.RealAlgebraic.CAD.Existence`, so every result below holds
-over `ℝ` unconditionally. This file develops the parts of the theory of semialgebraic sets and
-functions that need projection.
+Let $`R` be a commutative ring with a compatible linear order, and suppose that semialgebraic sets
+are closed under projection: for every semialgebraic $`s \subseteq R^{n + 1}`, the image
+{name}`Fin.tail` of $`s` (a subset of $`R^n`) forgetting coordinate $`0` is semialgebraic
+({name}`TauCeti.HasSemialgebraicProjections` for $`R`). For $`\mathbb{R}` this is the
+Tarski–Seidenberg theorem, an instance proved in
+{module -checked}`TauCeti.Geometry.RealAlgebraic.CAD.Existence`, so every result below holds over
+$`\mathbb{R}` unconditionally. This file develops the parts of the theory of
+semialgebraic sets and functions that need projection.
 
-Eliminating one coordinate at a time, the projection of a semialgebraic subset of `σ ⊕ τ → R` onto
-the coordinates `τ` is semialgebraic whenever `σ` is finite. Since the graph of a function
-`f : (σ → R) → (τ → R)` is encoded as a subset of `σ ⊕ τ → R` (`TauCeti.IsSemialgebraicOn`), this
-gives the following consequences.
+Eliminating one coordinate at a time, the projection of a semialgebraic subset of
+$`\sigma \oplus \tau \to R` onto the coordinates $`\tau` is semialgebraic whenever $`\sigma` is
+finite. Since the graph of a function $`f : (\sigma \to R) \to (\tau \to R)` is encoded as a subset
+of $`\sigma \oplus \tau \to R` ({name}`TauCeti.IsSemialgebraicOn`), this gives the following
+consequences.
 
 * The image of a semialgebraic set under a semialgebraic function with finitely many input
   coordinates is semialgebraic, and so is the inverse image of a semialgebraic set under a
   semialgebraic function with finitely many output coordinates.
 * The domain of a function with finitely many output coordinates and semialgebraic graph is the
   projection of that graph, so it is semialgebraic: the domain hypothesis in
-  `TauCeti.IsSemialgebraicOn` becomes redundant.
+  {name}`TauCeti.IsSemialgebraicOn` becomes redundant.
 * Semialgebraic functions compose when the intermediate space has finitely many coordinates: the
-  graph of `g ∘ f` is obtained from the graphs of `f` and `g` by eliminating the intermediate
+  graph of $`g \circ f` is obtained from the graphs of $`f` and $`g` by eliminating the intermediate
   coordinates.
 * Composing the pair of two semialgebraic functions with a polynomial map shows that pointwise
   sums, products, and differences of semialgebraic functions with finitely many output
   coordinates are semialgebraic, and composing with the coordinatewise reciprocal map over a field
-  gives pointwise reciprocals and quotients (using `0⁻¹ = 0`, so no nonvanishing hypothesis is
+  gives pointwise reciprocals and quotients (using $`0^{-1} = 0`, so no nonvanishing hypothesis is
   needed). The loci where two semialgebraic functions agree, or are ordered, are likewise
   semialgebraic.
 
 ## Main results
 
-All results assume projection closure, `[TauCeti.HasSemialgebraicProjections R]`.
+All results assume projection closure, {name}`TauCeti.HasSemialgebraicProjections` for $`R`.
 
-* `TauCeti.IsSemialgebraic.image_comp_inr`, `TauCeti.IsSemialgebraic.image_comp_inl`: projections
-  of semialgebraic sets that forget finitely many coordinates are semialgebraic.
-* `TauCeti.IsSemialgebraic.setOf_exists_sumElim`,
-  `TauCeti.IsSemialgebraic.setOf_forall_sumElim`: quantification over finitely many coordinates.
-* `TauCeti.IsSemialgebraicOn.isSemialgebraic_image`,
-  `TauCeti.IsSemialgebraicMap.isSemialgebraic_image`: images under semialgebraic functions with
-  finitely many input coordinates; `TauCeti.IsSemialgebraic.image_eval`: images under polynomial
-  maps with finitely many input and output coordinates; `TauCeti.IsSemialgebraic.image_comp`:
-  images under changes of coordinates, such as coordinate projections.
-* `TauCeti.IsSemialgebraicOn.isSemialgebraic_inter_preimage`,
-  `TauCeti.IsSemialgebraicMap.isSemialgebraic_preimage`: inverse images under semialgebraic
+* {forward}`TauCeti.IsSemialgebraic.image_comp_inr`,
+  {forward}`TauCeti.IsSemialgebraic.image_comp_inl`: projections of semialgebraic sets that forget
+  finitely many coordinates are semialgebraic.
+* {forward}`TauCeti.IsSemialgebraic.setOf_exists_sumElim`,
+  {forward}`TauCeti.IsSemialgebraic.setOf_forall_sumElim`: quantification over finitely many
+  coordinates.
+* {forward}`TauCeti.IsSemialgebraicOn.isSemialgebraic_image`,
+  {forward}`TauCeti.IsSemialgebraicMap.isSemialgebraic_image`: images under semialgebraic functions
+  with finitely many input coordinates; {forward}`TauCeti.IsSemialgebraic.image_eval`: images under
+  polynomial maps with finitely many input and output coordinates;
+  {forward}`TauCeti.IsSemialgebraic.image_comp`: images under changes of coordinates, such as
+  coordinate projections.
+* {forward}`TauCeti.IsSemialgebraicOn.isSemialgebraic_inter_preimage`,
+  {forward}`TauCeti.IsSemialgebraicMap.isSemialgebraic_preimage`: inverse images under semialgebraic
   functions with finitely many output coordinates.
-* `TauCeti.isSemialgebraicOn_iff_graph`: a function with finitely many output coordinates is
-  semialgebraic on `s` exactly when its graph over `s` is semialgebraic.
-* `TauCeti.IsSemialgebraicOn.comp`, `TauCeti.IsSemialgebraicMap.comp`: composition, when the
-  intermediate space has finitely many coordinates.
-* `TauCeti.IsSemialgebraicOn.eval_comp`: applying a polynomial map to the values;
-  `TauCeti.isSemialgebraicOn_sumElim_iff`: a pair is semialgebraic exactly when its components
-  are, and `TauCeti.isSemialgebraicOn_pi_iff`: so is a function with finitely many output
-  coordinates; `TauCeti.IsSemialgebraicOn.add`, `TauCeti.IsSemialgebraicOn.mul`,
-  `TauCeti.IsSemialgebraicOn.sub`, `Finset.isSemialgebraicOn_sum`,
-  `TauCeti.IsSemialgebraicOn.inv`, `TauCeti.IsSemialgebraicOn.div`: pointwise arithmetic.  Negation
-  and the coordinatewise reciprocal map itself need no projection and are proved in
-  `TauCeti.Geometry.RealAlgebraic.Semialgebraic.Function`.
-* `TauCeti.IsSemialgebraicOn.isSemialgebraic_inter_setOf_eq`,
-  `TauCeti.IsSemialgebraicOn.isSemialgebraic_inter_setOf_le`: the loci where two semialgebraic
-  functions agree, or where one is bounded above by the other, are semialgebraic.
+* {forward}`TauCeti.isSemialgebraicOn_iff_graph`: a function with finitely many output coordinates
+  is semialgebraic on $`s` exactly when its graph over $`s` is semialgebraic.
+* {forward}`TauCeti.IsSemialgebraicOn.comp`, {forward}`TauCeti.IsSemialgebraicMap.comp`:
+  composition, when the intermediate space has finitely many coordinates.
+* {forward}`TauCeti.IsSemialgebraicOn.eval_comp`: applying a polynomial map to the values;
+  {forward}`TauCeti.isSemialgebraicOn_sumElim_iff`: a pair is semialgebraic exactly when its
+  components are, and {forward}`TauCeti.isSemialgebraicOn_pi_iff`: so is a function with finitely
+  many output coordinates; {forward}`TauCeti.IsSemialgebraicOn.add`,
+  {forward}`TauCeti.IsSemialgebraicOn.mul`, {forward}`TauCeti.IsSemialgebraicOn.sub`,
+  {forward}`Finset.isSemialgebraicOn_sum`, {forward}`TauCeti.IsSemialgebraicOn.inv`,
+  {forward}`TauCeti.IsSemialgebraicOn.div`: pointwise arithmetic. Negation and the coordinatewise
+  reciprocal map itself need no projection and are proved in
+  {module}`TauCeti.Geometry.RealAlgebraic.Semialgebraic.Function`.
+* {forward}`TauCeti.IsSemialgebraicOn.isSemialgebraic_inter_setOf_eq`,
+  {forward}`TauCeti.IsSemialgebraicOn.isSemialgebraic_inter_setOf_le`: the loci where two
+  semialgebraic functions agree, or where one is bounded above by the other, are semialgebraic.
 
 ## References
 
 * S. Basu, R. Pollack, and M.-F. Roy,
   [Algorithms in Real Algebraic Geometry](https://doi.org/10.1007/3-540-33099-2),
   second edition, Chapter 2.
-* J. Bochnak, M. Coste, and M.-F. Roy, *Real Algebraic Geometry*, Ergebnisse der Mathematik
+* J. Bochnak, M. Coste, and M.-F. Roy, _Real Algebraic Geometry_, Ergebnisse der Mathematik
   und ihrer Grenzgebiete 36, Springer (1998), Section 2.2.
 -/
 
@@ -89,8 +98,9 @@ namespace TauCeti
 
 variable {σ τ υ R : Type*} [CommRing R] [LinearOrder R] [HasSemialgebraicProjections R]
 
-/-- Given projection closure, the projection of a semialgebraic subset of `σ ⊕ τ → R` that forgets
-the finitely many coordinates `σ` is semialgebraic. -/
+/-- Given projection closure, the projection of a semialgebraic subset of
+$`\sigma \oplus \tau \to R` that forgets the finitely many coordinates {lean}`σ` is semialgebraic.
+-/
 theorem IsSemialgebraic.image_comp_inr [Finite σ] {s : Set (σ ⊕ τ → R)}
     (hs : IsSemialgebraic s) :
     IsSemialgebraic ((fun z : σ ⊕ τ → R => z ∘ Sum.inr) '' s) := by
@@ -138,8 +148,9 @@ theorem IsSemialgebraic.image_comp_inr [Finite σ] {s : Set (σ ⊕ τ → R)}
     · rintro ⟨w, hw, rfl⟩
       exact ⟨_, hw, rfl⟩
 
-/-- Given projection closure, the projection of a semialgebraic subset of `σ ⊕ τ → R` that forgets
-the finitely many coordinates `τ` is semialgebraic. -/
+/-- Given projection closure, the projection of a semialgebraic subset of
+$`\sigma \oplus \tau \to R` that forgets the finitely many coordinates {lean}`τ` is semialgebraic.
+-/
 theorem IsSemialgebraic.image_comp_inl [Finite τ] {s : Set (σ ⊕ τ → R)}
     (hs : IsSemialgebraic s) :
     IsSemialgebraic ((fun z : σ ⊕ τ → R => z ∘ Sum.inl) '' s) := by
@@ -201,7 +212,7 @@ theorem IsSemialgebraic.image_eval [Finite σ] [Finite τ] {s : Set (σ → R)}
   (isSemialgebraicOn_eval p hs).isSemialgebraic_image
 
 /-- Given projection closure, the image of a semialgebraic set under a change of coordinates
-`x ↦ x ∘ f`, such as a coordinate projection, is semialgebraic. -/
+$`x \mapsto x \circ f`, such as a coordinate projection, is semialgebraic. -/
 theorem IsSemialgebraic.image_comp [Finite σ] [Finite τ] {s : Set (σ → R)}
     (hs : IsSemialgebraic s) (f : τ → σ) :
     IsSemialgebraic ((fun x : σ → R => x ∘ f) '' s) := by
@@ -230,8 +241,8 @@ theorem IsSemialgebraicMap.isSemialgebraic_preimage [Finite τ] {f : (σ → R) 
   simpa using (isSemialgebraicOn_univ.2 hf).isSemialgebraic_inter_preimage ht
 
 /-- Given projection closure, a function with finitely many output coordinates is semialgebraic on
-`s` if and only if its graph over `s` is semialgebraic: the domain `s` is the projection of the
-graph. -/
+{lean}`s` if and only if its graph over {lean}`s` is semialgebraic: the domain {lean}`s` is the
+projection of the graph. -/
 theorem isSemialgebraicOn_iff_graph [Finite τ] {f : (σ → R) → (τ → R)} {s : Set (σ → R)} :
     IsSemialgebraicOn f s ↔
       IsSemialgebraic (Equiv.sumArrowEquivProdArrow σ τ R ⁻¹' s.graphOn f) := by
@@ -245,9 +256,10 @@ theorem isSemialgebraicOn_iff_graph [Finite τ] {f : (σ → R) → (τ → R)} 
   · rintro ⟨z, ⟨hz, -⟩, rfl⟩
     exact hz
 
-/-- Given projection closure, the composition of semialgebraic functions is semialgebraic: if `f`
-is semialgebraic on `s` and maps it into `t`, and `g` is semialgebraic on `t`, then `g ∘ f` is
-semialgebraic on `s`. The intermediate space has finitely many coordinates. -/
+/-- Given projection closure, the composition of semialgebraic functions is semialgebraic: if
+{lean}`f` is semialgebraic on {lean}`s` and maps it into {lean}`t`, and {lean}`g` is semialgebraic
+on {lean}`t`, then $`g \circ f` is semialgebraic on {lean}`s`. The intermediate space has finitely
+many coordinates. -/
 theorem IsSemialgebraicOn.comp [Finite τ] {g : (τ → R) → (υ → R)} {f : (σ → R) → (τ → R)}
     {s : Set (σ → R)} {t : Set (τ → R)} (hg : IsSemialgebraicOn g t)
     (hf : IsSemialgebraicOn f s) (hst : MapsTo f s t) : IsSemialgebraicOn (g ∘ f) s := by
@@ -299,8 +311,8 @@ theorem isSemialgebraicOn_sumElim_iff [Finite τ] [Finite τ'] {g : (σ → R) �
   · simpa using h.eval_comp fun i : τ' => X (Sum.inr i)
 
 /-- Given projection closure, a function with finitely many output coordinates is semialgebraic on
-`s` exactly when `s` is semialgebraic and each coordinate of the function is semialgebraic on
-`s`. -/
+{lean}`s` exactly when {lean}`s` is semialgebraic and each coordinate of the function is
+semialgebraic on {lean}`s`. -/
 theorem isSemialgebraicOn_pi_iff [Finite τ] :
     IsSemialgebraicOn f s ↔
       IsSemialgebraic s ∧ ∀ i, IsSemialgebraicOn (fun x (_ : Unit) => f x i) s := by
@@ -381,7 +393,7 @@ variable {K : Type*} [Field K] [LinearOrder K] [HasSemialgebraicProjections K] [
   {f g : (σ → K) → (τ → K)} {s : Set (σ → K)}
 
 /-- Given projection closure over a linearly ordered field, the pointwise reciprocal of a
-semialgebraic function (with `0⁻¹ = 0`) is semialgebraic, with no nonvanishing hypothesis. -/
+semialgebraic function (with $`0^{-1} = 0`) is semialgebraic, with no nonvanishing hypothesis. -/
 theorem IsSemialgebraicOn.inv (hf : IsSemialgebraicOn f s) : IsSemialgebraicOn f⁻¹ s :=
   (isSemialgebraicOn_inv isSemialgebraic_univ).comp hf (mapsTo_univ f s)
 

@@ -9,17 +9,19 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvatu
 public import TauCeti.Geometry.RicciFlow.Curvature.Variation
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.Nondegenerate.Family
 
+set_option doc.verso true
+
 /-!
 # Evolution of the lowered Riemann tensor
 
 The curvature of a Ricci flow evolves by the negative rough Laplacian, Hamilton's quadratic
-reaction, and four terms from the Ricci action on fixed tangent inputs. The formula uses the
-slot convention `Rm(u,v,z,w) = ⟪R(u,v)w,z⟫`. A spatially constant metric forcing `a g`
-adds the radial term `a Rm`.
+reaction, and four terms from the Ricci action on fixed tangent inputs. The formula uses the slot
+convention $`\operatorname{Rm}(u,v,z,w) = \langle R(u,v)w, z\rangle`. A spatially constant metric
+forcing $`a g` adds the radial term $`a \operatorname{Rm}`.
 
 ## References
 
-* P. Topping, *Lectures on the Ricci Flow*, Cambridge University Press (2006), §2.5.
+* P. Topping, _Lectures on the Ricci Flow_, Cambridge University Press (2006), §2.5.
 * [Poincaré Conjecture](https://github.com/frenzymath/PoincareConjecture)
 * [Lean evaluation submissions](https://github.com/frenzymath/lean-eval-submissions)
 -/
@@ -41,9 +43,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [∀ s, ContMDiffCovariantDerivative (cov s) ∞]
   [RiemannianBundle (TangentSpace I : M → Type _)]
 
-/-- Fixed-input evolution of the lowered Riemann tensor for metric velocity `-2 Ric + a g`.
-The constant forcing adds `a Rm` to the negative rough Laplacian and quadratic reaction
-with the four Ricci slot terms subtracted. -/
+/-- Fixed-input evolution of the lowered Riemann tensor for metric velocity
+$`-2 \operatorname{Ric} + a g`. The constant forcing adds $`a \operatorname{Rm}` to the negative
+rough Laplacian and quadratic reaction with the four Ricci slot terms subtracted. -/
 theorem hasDerivAt_metric_apply_curvatureTensor_of_ricciFlow_add_metric (a : ℝ)
     (hcov : ∀ᶠ s in 𝓝 t, (g.metric s).IsLeviCivitaConnection (cov s))
     (hg : ∀ y (u v : TangentSpace I y), g (t, y) u v = inner ℝ u v)

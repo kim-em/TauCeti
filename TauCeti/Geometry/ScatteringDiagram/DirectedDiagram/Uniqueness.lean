@@ -10,6 +10,8 @@ import TauCeti.Geometry.ScatteringDiagram.Path.CentralDifference.BCH
 import TauCeti.Algebra.DirectSum.Component
 import TauCeti.Geometry.ScatteringDiagram.Path.Escape
 
+set_option doc.verso true
+
 /-!
 # Uniqueness of outgoing completions
 
@@ -19,12 +21,15 @@ the new products a signed sum of logarithmic label differences. The common walls
 cancel in this sum. For each degree the remaining walls are outgoing in the same
 direction, so consistency and the escape argument force the sum to vanish.
 
-Adapted from `Mei/Geometry/ScatteringDiagram/DirectedDiagram/Uniqueness.lean` in
+Adapted from [Mei/Geometry/ScatteringDiagram/DirectedDiagram/Uniqueness.lean][Uniqueness] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei) at
-`b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache-2.0).
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache-2.0).
 Original copyright (c) 2026 Mei contributors.
-See Travis Mandel, *Scattering diagrams, theta functions, and refined tropical curve counts*,
+See Travis Mandel, _Scattering diagrams, theta functions, and refined tropical curve counts_,
 [arXiv:1503.06183](https://arxiv.org/abs/1503.06183), Theorem 2.6.
+
+[Uniqueness]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/ScatteringDiagram/DirectedDiagram/Uniqueness.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section
@@ -375,9 +380,9 @@ theorem levelTransportEquiv_of_commonFamily {α β κ : Type*}
       (isConsistent_subsetLabel_range E F k b' hbW' hbν hbL hE) hout' r).trans
       ((levelPathProduct_select E F k b' hbW' hbν hbL r).symm.trans hQ.symm)))
 
-/-- Two consistent extensions have equivalent order-`k` transport when their initial walls
+/-- Two consistent extensions have equivalent order-{lean}`k` transport when their initial walls
 active on either side agree in support, normal character up to positive rescaling, and
-order-`k` label, and all additional active walls are outgoing. -/
+order-{lean}`k` label, and all additional active walls are outgoing. -/
 theorem levelTransportEquiv_of_outgoingCompletion (k : ℕ)
     (hinitial : ∀ j, Sum.inl j ∈ D.active k ∨ Sum.inl j ∈ E.active k →
       (D.wall (Sum.inl j)).support = (E.wall (Sum.inl j)).support ∧

@@ -11,6 +11,8 @@ public import TauCeti.Geometry.RealAlgebraic.Stack.Root.Count
 import TauCeti.Geometry.RealAlgebraic.Semialgebraic.SharedRoots
 import Mathlib.FieldTheory.IsRealClosed.Real
 
+set_option doc.verso true
+
 /-!
 # Semialgebraicity of polynomial delineations
 
@@ -18,17 +20,17 @@ Every delineation of a finite polynomial family over a semialgebraic base is a s
 stack. No closure under differentiation is needed. The sections and sectors are described by
 membership in the shared distinct root set and the number of shared roots strictly below the
 height, using the uniform formulas of
-`Finset.isSemialgebraic_setOf_mem_biUnion_roots_card_lt` and
-`Finset.isSemialgebraic_setOf_notMem_biUnion_roots_card_lt`.
+{name}`Finset.isSemialgebraic_setOf_mem_biUnion_roots_card_lt` and
+{name}`Finset.isSemialgebraic_setOf_notMem_biUnion_roots_card_lt`.
 
-Coefficients may come from any commutative ring equipped with a homomorphism to `ℝ`.
+Coefficients may come from any commutative ring equipped with a homomorphism to $`\mathbb{R}`.
 Nullified fibers contribute no roots to the finite shared root set; they do not contribute
 their entire zero set. Repeated roots and roots shared by several members are counted once.
 The empty family and a stack with no sections are included.
 
 ## References
 
-S. Basu, R. Pollack, and M.-F. Roy, *Algorithms in Real Algebraic Geometry*, second edition,
+S. Basu, R. Pollack, and M.-F. Roy, _Algorithms in Real Algebraic Geometry_, second edition,
 Chapters 10 and 11 (uniform shared-root descriptions and semialgebraic stacks).
 -/
 
@@ -43,8 +45,8 @@ variable {A : Type*} [CommRing A] {n : ℕ} {φ : A →+* ℝ}
   {F : Finset (MvPolynomial (Fin n) A)[X]} {C : Set (Fin n → ℝ)}
 
 open scoped Classical in
-/-- Over a point `x` of the base, the shared root set of the images in `ℝ` of the family members
-is the set of roots of the delineation. -/
+/-- Over a point {lean}`x` of the base, the shared root set of the images in $`\mathbb{R}` of the
+family members is the set of roots of the delineation. -/
 private lemma Delineation.biUnion_image_map_roots_toFinset_eq
     (D : Delineation fun (p : F) (x : C) ↦ p.val.map (eval₂Hom φ x.val)) (x : C) :
     (F.image fun p ↦ p.map (MvPolynomial.map φ)).biUnion

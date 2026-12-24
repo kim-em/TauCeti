@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Geometry.RealAlgebraic.Stack.Basic
 
+set_option doc.verso true
+
 /-!
 # Finite and infinite fibers of stack cells
 

@@ -12,6 +12,8 @@ import TauCeti.Geometry.Manifold.Riemannian.Isometry.Distance
 import TauCeti.Geometry.Manifold.Riemannian.Prod.BallVolume
 import TauCeti.Geometry.Manifold.Riemannian.WithMetric.Prod
 
+set_option doc.verso true
+
 /-!
 # Noncollapse of a factor of a Ricci flow
 
@@ -22,7 +24,7 @@ parabolic noncollapse descends from the product to the factor.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Definition 9.1.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Definition 9.1.
 * [LeanEval submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture)
 -/
@@ -72,8 +74,8 @@ theorem parabolicCurvatureBound_real_prodTangentSpace_iff [T2Space M] (t a : ℝ
 
 variable [T3Space M] [SecondCountableTopology M]
 
-/-- If the fixed product with a standard line is parabolically `κ`-noncollapsed,
-the factor is parabolically `κ / 2`-noncollapsed at the same scales. -/
+/-- If the fixed product with a standard line is parabolically {lean}`κ`-noncollapsed,
+the factor is parabolically $`\kappa / 2`-noncollapsed at the same scales. -/
 theorem IsKappaNoncollapsedOn.of_real_prodTangentSpace {J : Set ℝ} {κ R : ℝ≥0∞}
     (h : IsKappaNoncollapsedOn (fun s ↦ lineProd (g s)) J κ R) :
     IsKappaNoncollapsedOn g J (κ / 2) R := by

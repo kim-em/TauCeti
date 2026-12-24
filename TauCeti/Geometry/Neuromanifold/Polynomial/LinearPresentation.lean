@@ -6,28 +6,31 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Neuromanifold.Polynomial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Joint polynomial models from finite linear presentations
 
-A polynomial function space need not be presented in monomial coordinates. Given a linear
-map `T` from a finite coordinate space to tuples of input polynomials, and parameter
-polynomials `Q` for those coordinates, `polynomialFromLinearPresentation Q T` assembles a
-jointly polynomial model. Specializing and extracting its input polynomials recovers
-`T (fun i => eval w (Q i))`, including when specialization cancels terms.
+A polynomial function space need not be presented in monomial coordinates. Given a linear map $`T`
+from a finite coordinate space to tuples of input polynomials, and parameter polynomials $`Q` for
+those coordinates, $`\operatorname{polynomialFromLinearPresentation}(Q, T)` assembles a jointly
+polynomial model. Specializing and extracting its input polynomials recovers
+$`T(i \mapsto \operatorname{eval}(w, Q(i)))`, including when specialization cancels terms.
 
-`exists_polynomialRealization_of_linear_coordinates` applies this to a coefficient map into
-any module supplied with finite linear coordinates and a linear polynomial presentation.
-It gives both the realization equation and the extraction round trip. Neither injectivity
-of the presentation nor an infinite scalar field is needed for assembly. When evaluation
-of the presentation is faithful, the image and fibre comparisons in
-`TauCeti.Geometry.Neuromanifold.Basic` apply to the resulting realization equation.
+{forward (full := TauCeti.Neuromanifold.exists_polynomialRealization_of_linear_coordinates)}`exists_polynomialRealization_of_linear_coordinates`
+applies this to a coefficient map into any module supplied with finite linear coordinates and a
+linear polynomial presentation. It gives both the realization equation and the extraction round
+trip. Neither injectivity of the presentation nor an infinite scalar field is needed for assembly.
+When evaluation of the presentation is faithful, the image and fibre comparisons in
+{module -checked}`TauCeti.Geometry.Neuromanifold.Basic` apply to the resulting realization equation.
 
 The finite coefficient-space viewpoint follows Marchetti–Shahverdi–Mereta–Trager–Kohn,
-*Algebra Unveils Deep Learning — An Invitation to Neuroalgebraic Geometry*,
+_Algebra Unveils Deep Learning — An Invitation to Neuroalgebraic Geometry_,
 [arXiv:2501.18915v2](https://arxiv.org/abs/2501.18915v2), §3.1.
 The construction uses Mathlib's polynomial renaming and finite-coordinate linear expansion
-`LinearMap.pi_apply_eq_sum_univ`.
+{name}`LinearMap.pi_apply_eq_sum_univ`.
 -/
 
 public section

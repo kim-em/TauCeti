@@ -9,45 +9,48 @@ public import TauCeti.Geometry.RicciFlow.StandardCap.Metric
 import TauCeti.Geometry.Manifold.Riemannian.Isometry.Pullback
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.FourTensor.Regularity
 import TauCeti.LinearAlgebra.Dimension.FactFinrank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sectional curvature of the standard cap
 
 Every standard cap profile gives a punctured cap with nonnegative sectional curvature
 on all tangent planes. Concavity controls the radial Hessian, and the slope bound
-`0 ≤ f' ≤ 1` controls the vertical curvature correction to the round sphere.
-Near the missing tip the profile is `2 sin (r / 2)`, and every tangent plane has sectional
-curvature `1/4`, that of the round sphere of radius `2`.
+$`0 \le f' \le 1` controls the vertical curvature correction to the round sphere.
+Near the missing tip the profile is $`2 \sin(r / 2)`, and every tangent plane has sectional
+curvature $`1/4`, that of the round sphere of radius $`2`.
 These conclusions concern the native Levi-Civita connection of the constructed metric.
 
-Polar coordinates `(r, u) ↦ r u` are a local isometry from the punctured cap to the standard cap
-metric `TauCeti.IsStandardCapProfile.metric` on `V`, which is smooth also at the tip. Sectional
-curvature is natural under local isometries, so both conclusions transfer to the standard cap away
-from the tip, and they extend to the tip because sectional curvature bounds pass to limits
-(`CovariantDerivative.le_sectionalCurvature_of_dense`,
-`CovariantDerivative.hasSectionalCurvatureAt_of_eventually_nhdsNE`). Thus the standard cap has
-nonnegative sectional curvature everywhere and is exactly round, of sectional curvature `1/4`, on a
+Polar coordinates $`(r, u) \mapsto r u` are a local isometry from the punctured cap to the standard
+cap metric {name}`TauCeti.IsStandardCapProfile.metric` on $`V`, which is smooth also at the tip.
+Sectional curvature is natural under local isometries, so both conclusions transfer to the standard
+cap away from the tip, and they extend to the tip because sectional curvature bounds pass to limits
+({name}`CovariantDerivative.le_sectionalCurvature_of_dense`,
+{name}`CovariantDerivative.hasSectionalCurvatureAt_of_eventually_nhdsNE`). Thus the standard cap has
+nonnegative sectional curvature everywhere and is exactly round, of sectional curvature $`1/4`, on a
 ball about its tip.
 
 ## Main results
 
-* `TauCeti.IsStandardCapProfile.sectionalCurvature_puncturedMetric_nonneg`,
-  `TauCeti.IsStandardCapProfile.exists_hasSectionalCurvatureAt_puncturedMetric_round`: the
-  punctured cap has nonnegative sectional curvature, and sectional curvature `1/4` near its
+* {forward}`TauCeti.IsStandardCapProfile.sectionalCurvature_puncturedMetric_nonneg`,
+  {forward}`TauCeti.IsStandardCapProfile.exists_hasSectionalCurvatureAt_puncturedMetric_round`: the
+  punctured cap has nonnegative sectional curvature, and sectional curvature $`1/4` near its
   missing tip.
-* `TauCeti.IsStandardCapProfile.sectionalCurvature_metric_coneParametrization`: in polar
+* {forward}`TauCeti.IsStandardCapProfile.sectionalCurvature_metric_coneParametrization`: in polar
   coordinates the sectional curvature of the standard cap is that of the punctured cap.
-* `TauCeti.IsStandardCapProfile.exists_sectionalCurvature_metric_eq_puncturedMetric`: away from
-  the tip, every sectional curvature of the standard cap is one of the punctured cap.
-* `TauCeti.IsStandardCapProfile.sectionalCurvature_metric_nonneg`: the standard cap has
+* {forward}`TauCeti.IsStandardCapProfile.exists_sectionalCurvature_metric_eq_puncturedMetric`: away
+  from the tip, every sectional curvature of the standard cap is one of the punctured cap.
+* {forward}`TauCeti.IsStandardCapProfile.sectionalCurvature_metric_nonneg`: the standard cap has
   nonnegative sectional curvature, also at its tip.
-* `TauCeti.IsStandardCapProfile.exists_hasSectionalCurvatureAt_metric_round`: on a ball about the
-  tip, including the tip itself, the standard cap has sectional curvature `1/4`.
+* {forward}`TauCeti.IsStandardCapProfile.exists_hasSectionalCurvatureAt_metric_round`: on a ball
+  about the tip, including the tip itself, the standard cap has sectional curvature $`1/4`.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture* (2007), Definition 12.1.
-* B. O'Neill, *Semi-Riemannian Geometry* (1983), Chapter 7, Proposition 42.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_ (2007), Definition 12.1.
+* B. O'Neill, _Semi-Riemannian Geometry_ (1983), Chapter 7, Proposition 42.
 -/
 
 public noncomputable section
@@ -87,9 +90,9 @@ theorem sectionalCurvature_puncturedMetric_nonneg
     have h₁ := hf.deriv_le_one (coe_radiusDomain_pos p.1).le
     nlinarith
 
-/-- Near its missing tip, the punctured standard cap has sectional curvature `1/4` on every
-tangent plane, in any sphere dimension: there the profile is `2 sin (r / 2)`, and the metric is
-that of the round sphere of radius `2`. -/
+/-- Near its missing tip, the punctured standard cap has sectional curvature $`1/4` on every
+tangent plane, in any sphere dimension: there the profile is $`2 \sin(r / 2)`, and the metric is
+that of the round sphere of radius $`2`. -/
 theorem exists_hasSectionalCurvatureAt_puncturedMetric_round :
     ∃ r₀ > 0, ∀ p : radiusDomain × Metric.sphere (0 : V) 1, (p.1 : ℝ) < r₀ →
       letI : RiemannianBundle (fun q : radiusDomain × Metric.sphere (0 : V) 1 ↦
@@ -122,9 +125,10 @@ open TauCeti.Manifold.Cone (parametrization contMDiff_parametrization)
 
 variable [FiniteDimensional ℝ V]
 
-/-- The sectional curvature of the standard cap at `r u`, for `r > 0` and `u` in the unit sphere,
-on the plane spanned by the images of `a` and `b` under polar coordinates, is the sectional
-curvature of the punctured standard cap at `(r, u)` on the plane spanned by `a` and `b`. -/
+/-- The sectional curvature of the standard cap at $`r u`, for $`r > 0` and $`u` in the unit sphere,
+on the plane spanned by the images of {lean}`a` and {lean}`b` under polar coordinates, is the
+sectional curvature of the punctured standard cap at $`(r, u)` on the plane spanned by {lean}`a` and
+{lean}`b`. -/
 theorem sectionalCurvature_metric_coneParametrization [Fact (finrank ℝ V = n + 1)]
     (p : radiusDomain × sphere (0 : V) 1) (a b : TangentSpace (𝓘(ℝ).prod (𝓡 n)) p) :
     (letI : RiemannianBundle (fun x : V ↦ TangentSpace 𝓘(ℝ, V) x) :=
@@ -144,10 +148,10 @@ theorem sectionalCurvature_metric_coneParametrization [Fact (finrank ℝ V = n +
       (contMDiff_parametrization contMDiff_coe_sphere)
       Manifold.Cone.isInvertible_mfderiv_parametrization_coe_sphere]
 
-/-- Away from the tip, the sectional curvature of the standard cap at `x` on the plane spanned by
-`u` and `v` is the sectional curvature of the punctured standard cap, at a point of `(0, ∞) × Sⁿ`
-of radius `‖x‖`, on the plane spanned by two vectors that are linearly independent whenever `u`
-and `v` are. -/
+/-- Away from the tip, the sectional curvature of the standard cap at {lean}`x` on the plane spanned
+by {lean}`u` and {lean}`v` is the sectional curvature of the punctured standard cap, at a point of
+$`(0, \infty) \times S^n` of radius $`\|x\|`, on the plane spanned by two vectors that are linearly
+independent whenever {lean}`u` and {lean}`v` are. -/
 theorem exists_sectionalCurvature_metric_eq_puncturedMetric [Fact (finrank ℝ V = n + 1)]
     {x : V} (hx : x ≠ 0) (u v : TangentSpace 𝓘(ℝ, V) x) :
     ∃ (p : radiusDomain × sphere (0 : V) 1) (a b : TangentSpace (𝓘(ℝ).prod (𝓡 n)) p),
@@ -174,7 +178,7 @@ theorem exists_sectionalCurvature_metric_eq_puncturedMetric [Fact (finrank ℝ V
   ext i
   fin_cases i <;> rfl
 
-/-- **The standard cap has nonnegative sectional curvature**, also at its tip. The assertion
+/-- *The standard cap has nonnegative sectional curvature*, also at its tip. The assertion
 includes dependent spanning vectors. -/
 theorem sectionalCurvature_metric_nonneg (x : V) (u v : TangentSpace 𝓘(ℝ, V) x) :
     letI : RiemannianBundle (fun y : V ↦ TangentSpace 𝓘(ℝ, V) y) :=
@@ -198,9 +202,9 @@ theorem sectionalCurvature_metric_nonneg (x : V) (u v : TangentSpace 𝓘(ℝ, V
   rw [h]
   exact hf.sectionalCurvature_puncturedMetric_nonneg p a b
 
-/-- **The round tip of the standard cap**: on a ball about the tip, including the tip itself, the
-standard cap has sectional curvature `1/4` on every tangent plane, that of the round sphere of
-radius `2`. -/
+/-- *The round tip of the standard cap*: on a ball about the tip, including the tip itself, the
+standard cap has sectional curvature $`1/4` on every tangent plane, that of the round sphere of
+radius $`2`. -/
 theorem exists_hasSectionalCurvatureAt_metric_round :
     ∃ r₀ > 0, ∀ x : V, ‖x‖ < r₀ →
       letI : RiemannianBundle (fun y : V ↦ TangentSpace 𝓘(ℝ, V) y) :=

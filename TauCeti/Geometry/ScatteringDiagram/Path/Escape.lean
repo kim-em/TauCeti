@@ -9,6 +9,8 @@ public import TauCeti.Geometry.ScatteringDiagram.Path.Consistency
 public import TauCeti.Analysis.Convex.Polyhedron.Escape
 import TauCeti.Analysis.Convex.Topology
 
+set_option doc.verso true
+
 /-!
 # Trivial transport for walls escaping in a common direction
 
@@ -25,11 +27,15 @@ of outgoing completions in Travis Mandel, *Scattering diagrams, theta functions,
 and refined tropical curve counts*, Theorem 2.6
 ([arXiv:1503.06183](https://arxiv.org/abs/1503.06183)).
 
-Adapted from `Mei/Geometry/Convex/Polyhedron/Path/Escape.lean` and
-`Mei/Geometry/ScatteringDiagram/DirectedDiagram/Outgoing.lean` in
+Adapted from [Mei/Geometry/Convex/Polyhedron/Path/Escape.lean][Escape] and
+[Mei/Geometry/ScatteringDiagram/DirectedDiagram/Outgoing.lean][Outgoing] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei) at
-`b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache-2.0).
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache-2.0).
 Original copyright (c) 2026 Mei contributors.
+
+[Escape]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Convex/Polyhedron/Path/Escape.lean
+[Outgoing]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/ScatteringDiagram/DirectedDiagram/Outgoing.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section

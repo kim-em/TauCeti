@@ -7,42 +7,45 @@ module
 
 public import TauCeti.Geometry.RealAlgebraic.Stack.Lazard.Basic
 public import TauCeti.RingTheory.MvPolynomial.SquarefreeBasis.Lazard
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lazard delineations of a family from a squarefree basis
 
-Let `F` be a finite family of polynomials in a distinguished variable over `ℝ[X₀, …, Xₙ₋₁]`, and
-let `B` be a squarefree basis of `F` (`Finset.IsSquarefreeBasis`) each of whose members divides a
-nonzero member of `F`: every member of `F` is its content times a unit times a product of powers
-of members of `B`. Read each such polynomial as a
-real polynomial in `n + 1` variables whose last variable is the distinguished one, as in
-`TauCeti.LazardDelineation`.
+Let $`F` be a finite family of polynomials in a distinguished variable over
+$`\mathbb{R}[X_0, \ldots, X_{n-1}]`, and let $`B` be a squarefree basis of $`F`
+({name}`Finset.IsSquarefreeBasis`) each of whose members divides a nonzero member of $`F`: every
+member of $`F` is its content times a unit times a product of powers of members of $`B`. Read each
+such polynomial as a real polynomial in $`n + 1` variables whose last variable is the distinguished
+one, as in {name}`TauCeti.LazardDelineation`.
 
-A Lazard delineation of the basis over `S ⊆ ℝⁿ` induces a Lazard delineation of the family with
-exactly the same root functions, provided the content of every member of `F` has constant Lazard
-valuation on `S`. For each nonzero member of `F`, Lazard evaluation is multiplicative, so its
-Lazard evaluation is a nonzero constant times a product of powers of the Lazard evaluations of
-the basis members.
-Hence its roots are basis roots, its root multiplicities are fixed weighted sums of the basis
-multiplicities, and its removed base exponents are the content exponents plus a fixed weighted
-sum of the basis exponents. Zero members are allowed; the root-coverage condition for a Lazard
-delineation applies only to nonzero members. Every section of the basis stack is a root of some
-nonzero member of `F`, since each basis member divides one.
+A Lazard delineation of the basis over $`S \subseteq \mathbb{R}^n` induces a Lazard delineation of
+the family with exactly the same root functions, provided the content of every member of $`F` has
+constant Lazard valuation on $`S`. For each nonzero member of $`F`, Lazard evaluation is
+multiplicative, so its Lazard evaluation is a nonzero constant times a product of powers of the
+Lazard evaluations of the basis members. Hence its roots are basis roots, its root multiplicities
+are fixed weighted sums of the basis multiplicities, and its removed base exponents are the content
+exponents plus a fixed weighted sum of the basis exponents. Zero members are allowed; the
+root-coverage condition for a Lazard delineation applies only to nonzero members. Every section of
+the basis stack is a root of some nonzero member of $`F`, since each basis member divides one.
 
 No connectedness, analyticity or preservation of ordinary fibre degrees is needed. Nonzero
-members of `F` may be nullified at points of `S`, and their contents may vanish.
+members of $`F` may be nullified at points of $`S`, and their contents may vanish.
 This is the passage from the basis to the original family in Lazard's lifting: once the basis
 has a Lazard delineation over a cell on which the Lazard projection is valuation-invariant, every
 original input is valuation-invariant, hence sign-invariant, on each section and sector above it
-(`TauCeti.LazardDelineation.lazardValuation_snoc_eq_of_mem_sectionSet`,
-`TauCeti.LazardDelineation.signInvariant_sectionSet` and their sector versions).
+({name}`TauCeti.LazardDelineation.lazardValuation_snoc_eq_of_mem_sectionSet`,
+{name}`TauCeti.LazardDelineation.signInvariant_sectionSet` and their sector versions).
 
 ## Main definitions and results
 
-* `TauCeti.LazardDelineation.ofSquarefreeBasis`: the Lazard delineation of a family induced by a
-  Lazard delineation of a squarefree basis.
-* `TauCeti.LazardDelineation.ofSquarefreeBasis_count`,
-  `TauCeti.LazardDelineation.ofSquarefreeBasis_root`: it has the same ordered root functions.
+* {forward}`TauCeti.LazardDelineation.ofSquarefreeBasis`: the Lazard delineation of a family induced
+  by a Lazard delineation of a squarefree basis.
+* {forward}`TauCeti.LazardDelineation.ofSquarefreeBasis_count`,
+  {forward}`TauCeti.LazardDelineation.ofSquarefreeBasis_root`: it has the same ordered root
+  functions.
 
 ## References
 
@@ -100,11 +103,12 @@ private theorem exists_rootMultiplicity_pos_of_squarefreeBasis
   exact ⟨⟨f, hf⟩, (Polynomial.rootMultiplicity_pos
     (lazardEval_ne_zero (EmbeddingLike.map_ne_zero_iff.2 hf0) _)).2 hft⟩
 
-/-- **Lazard delineation of a family from a squarefree basis.** Let `B` be a squarefree basis of
-`F` each of whose members divides a nonzero member of `F`. A Lazard delineation of `B` over `S`
-induces a Lazard delineation of `F` with the same ordered root functions, provided the content of
-every member of `F` has constant Lazard valuation on `S`.
-Members of `F` may be nullified at points of `S`; no connectedness of `S` is needed. -/
+/-- *Lazard delineation of a family from a squarefree basis.* Let {lean}`B` be a squarefree basis of
+{lean}`F` each of whose members divides a nonzero member of {lean}`F`. A Lazard delineation of
+{lean}`B` over {lean}`S` induces a Lazard delineation of {lean}`F` with the same ordered root
+functions, provided the content of every member of {lean}`F` has constant Lazard valuation on
+{lean}`S`. Members of {lean}`F` may be nullified at points of {lean}`S`; no connectedness of
+{lean}`S` is needed. -/
 noncomputable def ofSquarefreeBasis
     (D : LazardDelineation
       (fun b : B ↦ rename finSuccEquivLast.symm ((optionEquivLeft ℝ (Fin n)).symm b.val)) S)

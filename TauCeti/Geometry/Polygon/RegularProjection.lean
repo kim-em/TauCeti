@@ -10,84 +10,94 @@ public import TauCeti.LinearAlgebra.AffineSpace.Projection
 public import Mathlib.Topology.MetricSpace.HausdorffDimension
 public import TauCeti.Geometry.Polygon.Basic
 import TauCeti.LinearAlgebra.CrossProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regular projections of polygons
 
-A knot diagram is the image of a polygonal knot `k ⊆ ℝ³` under a projection to a plane, together
-with crossing information, and it can only be read off when the projection is *regular*: every
-point of the image has at most two preimages on `k`, and no vertex of `k` is mapped onto a double
-point. This is the regular position of Crowell and Fox (Chapter I).
+A knot diagram is the image of a polygonal knot $`k \subseteq \mathbb{R}^3` under a projection to a
+plane, together with crossing information, and it can only be read off when the projection is
+_regular_: every point of the image has at most two preimages on $`k`, and no vertex of $`k` is
+mapped onto a double point. This is the regular position of Crowell and Fox (Chapter I).
 
-This file defines the regularity condition, `Polygon.IsRegularProjection R poly π`, for an
-arbitrary map `π` out of the ambient affine space of a polygon `poly : Polygon P n` (Mathlib's
-`Polygon`), and proves that regular projections are generic. The map `TauCeti.projAlong` and its
-fibre characterization, `TauCeti.projAlong_eq_projAlong_iff`, are imported from
-`TauCeti.LinearAlgebra.AffineSpace.Projection`. A
-correspondence of points that carries "lies above, seen from `d`" to "lies above, seen from `d'`",
-and equal points to equal points, also carries the fibres of the projection along `d` into those of
-the projection along `d'` (`Polygon.projAlong_eq_projAlong_of_exists_pos_smul_eq_vsub`). For a
-polygon in a three-dimensional real affine space, the directions `d` along which the projection is
-regular form a dense subset of `V` (`Polygon.dense_setOf_isRegularProjection`). In particular
-every polygon, and so every polygonal knot in `ℝ³`, has a regular projection along a nonzero
-direction (`Polygon.exists_ne_zero_isRegularProjection`). Regularity of a projection depends only
-on its fibres on the polygon (`Polygon.isRegularProjection_congr`), so the quotient map may be
-replaced by any projection onto a plane with the same fibres, such as a coordinate projection.
-Projecting along a nondegenerate edge is never regular (`Polygon.not_isRegularProjection_edge`).
+This file defines the regularity condition, {forward}`Polygon.IsRegularProjection` R poly π, for an
+arbitrary map $`\pi` out of the ambient affine space of a polygon poly of type {name}`Polygon` $`P`
+$`n` (Mathlib's {name}`Polygon`), and proves that regular projections are generic. The map
+{name}`TauCeti.projAlong` and its fibre characterization,
+{name}`TauCeti.projAlong_eq_projAlong_iff`, are imported from
+{module}`TauCeti.LinearAlgebra.AffineSpace.Projection`. A correspondence of points that carries
+"lies above, seen from $`d`" to "lies above, seen from $`d'`", and equal points to equal points,
+also carries the fibres of the projection along $`d` into those of the projection along $`d'`
+({forward}`Polygon.projAlong_eq_projAlong_of_exists_pos_smul_eq_vsub`). For a polygon in a
+three-dimensional real affine space, the directions $`d` along which the projection is regular form
+a dense subset of $`V` ({forward}`Polygon.dense_setOf_isRegularProjection`). In particular every
+polygon, and so every polygonal knot in $`\mathbb{R}^3`, has a regular projection along a nonzero
+direction ({forward}`Polygon.exists_ne_zero_isRegularProjection`). Regularity of a projection
+depends only on its fibres on the polygon ({forward}`Polygon.isRegularProjection_congr`), so the
+quotient map may be replaced by any projection onto a plane with the same fibres, such as a
+coordinate projection. Projecting along a nondegenerate edge is never regular
+({forward}`Polygon.not_isRegularProjection_edge`).
 
-An injective affine map `f` carries regular projections along: `π` is a regular projection of
-`poly.map f` exactly when `π ∘ f` is one of `poly` (`Polygon.isRegularProjection_map_iff`). When
-the linear part of `f` is injective, it carries the lines parallel to `d` onto lines parallel to
-`f.linear d` without identifying two of them (`Polygon.projAlong_map_eq_projAlong_map_iff`), so
-the projection of `poly.map f` along `f.linear d` is regular exactly when the projection of `poly`
-along `d` is (`Polygon.isRegularProjection_map_projAlong_iff`).
+An injective affine map $`f` carries regular projections along: $`\pi` is a regular projection of
+{name}`Polygon.map` f poly exactly when $`\pi \circ f` is one of poly
+({forward}`Polygon.isRegularProjection_map_iff`). When the linear part of $`f` is injective, it
+carries the lines parallel to $`d` onto lines parallel to the image of $`d` under the linear part
+of $`f` without identifying two of them
+({forward}`Polygon.projAlong_map_eq_projAlong_map_iff`), so the projection of
+{name}`Polygon.map` f poly along {name}`AffineMap.linear` of $`f` applied to $`d` is regular
+exactly when the projection of poly along $`d` is
+({forward}`Polygon.isRegularProjection_map_projAlong_iff`).
 
 ## Main definitions
 
-* `Polygon.IsRegularProjection R poly π`: no three distinct points of the polygon have the same
-  image under `π`, and no vertex has the same image as another point of the polygon.
+* {forward}`Polygon.IsRegularProjection` R poly π: no three distinct points of the polygon have the
+  same image under $`\pi`, and no vertex has the same image as another point of the polygon.
 
 ## Main results
 
-* `Polygon.projAlong_eq_projAlong_of_exists_pos_smul_eq_vsub`: preserving "lies above, seen from
-  `d`" preserves the fibres of the projection along `d`.
-* `Polygon.isRegularProjection_congr`: regularity only depends on the fibres of the projection on
-  the polygon.
-* `Polygon.isRegularProjection_rotate_iff`: regularity is unchanged by cyclically relabelling the
-  vertices.
-* `Polygon.isRegularProjection_reverse_iff`: regularity is unchanged by reversing the order of the
-  vertices.
-* `Polygon.not_isRegularProjection_edge`: projecting along a nondegenerate edge is not regular.
-* `Polygon.isRegularProjection_map_iff`, `Polygon.isRegularProjection_map_projAlong_iff`: regular
-  projections of the image of a polygon under an injective affine map.
-* `Polygon.IsRegularProjection.injOn_edgeSet`: an affine regular projection is injective on every
-  edge.
-* `Polygon.dense_setOf_isRegularProjection`: the directions of regular projections of a polygon in
-  a three-dimensional real affine space are dense.
-* `Polygon.exists_ne_zero_isRegularProjection`: every such polygon has a regular projection along
-  a nonzero direction.
+* {forward}`Polygon.projAlong_eq_projAlong_of_exists_pos_smul_eq_vsub`: preserving "lies above, seen
+  from $`d`" preserves the fibres of the projection along $`d`.
+* {forward}`Polygon.isRegularProjection_congr`: regularity only depends on the fibres of the
+  projection on the polygon.
+* {forward}`Polygon.isRegularProjection_rotate_iff`: regularity is unchanged by cyclically
+  relabelling the vertices.
+* {forward}`Polygon.isRegularProjection_reverse_iff`: regularity is unchanged by reversing the order
+  of the vertices.
+* {forward}`Polygon.not_isRegularProjection_edge`: projecting along a nondegenerate edge is not
+  regular.
+* {forward}`Polygon.isRegularProjection_map_iff`,
+  {forward}`Polygon.isRegularProjection_map_projAlong_iff`: regular projections of the image of a
+  polygon under an injective affine map.
+* {forward}`Polygon.IsRegularProjection.injOn_edgeSet`: an affine regular projection is injective on
+  every edge.
+* {forward}`Polygon.dense_setOf_isRegularProjection`: the directions of regular projections of a
+  polygon in a three-dimensional real affine space are dense.
+* {forward}`Polygon.exists_ne_zero_isRegularProjection`: every such polygon has a regular projection
+  along a nonzero direction.
 
 ## Implementation notes
 
 The irregular directions are covered by finitely many ranges of differentiable maps
-`ℝ × ℝ → V`, so they have Hausdorff dimension at most `2` and their complement is dense
-(`dense_compl_of_dimH_lt_finrank`). A line parallel to `d` through a vertex and a point `x` of
-the polygon has direction `x -ᵥ poly i`, with `x` running along an edge. For three points
-`x`, `y`, `z` of the edges `i`, `j`, `k` on a line parallel to `d`, the line lies in the plane
-through `y` containing the line of edge `i`, and in the one containing the line of edge `k`.
-Writing these planes through their normal vectors, `d` is proportional to the cross product of the
-two normals, a quadratic function of the position of `y` on edge `j`, unless `d` lies in the plane
-spanned by the two edge directions, or the two edges are parallel and `d` lies in the plane
-containing both of them. Cross products are taken after identifying `V` with `ℝ³` by a linear
-equivalence.
+$`\mathbb{R} \times \mathbb{R} \to V`, so they have Hausdorff dimension at most $`2` and their
+complement is dense ({name}`dense_compl_of_dimH_lt_finrank`). A line parallel to $`d` through a
+vertex and a point $`x` of the polygon has direction $`x - \operatorname{poly}(i)`, with $`x`
+running along an edge. For three points $`x`, $`y`, $`z` of the edges $`i`, $`j`, $`k` on a line
+parallel to $`d`, the line lies in the plane through $`y` containing the line of edge $`i`, and in
+the one containing the line of edge $`k`. Writing these planes through their normal vectors, $`d` is
+proportional to the cross product of the two normals, a quadratic function of the position of $`y`
+on edge $`j`, unless $`d` lies in the plane spanned by the two edge directions, or the two edges are
+parallel and $`d` lies in the plane containing both of them. Cross products are taken after
+identifying $`V` with $`\mathbb{R}^3` by a linear equivalence.
 
 ## References
 
-* R. H. Crowell, R. H. Fox, *Introduction to Knot Theory*, Springer GTM 57 (1977), Chapter I,
+* R. H. Crowell, R. H. Fox, _Introduction to Knot Theory_, Springer GTM 57 (1977), Chapter I,
   for knot projections in regular position.
-* G. Burde, H. Zieschang, *Knots*, 2nd ed., De Gruyter Studies in Mathematics 5 (2003),
+* G. Burde, H. Zieschang, _Knots_, 2nd ed., De Gruyter Studies in Mathematics 5 (2003),
   Chapter 1, for regular projections of polygonal knots.
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Springer GTM 175 (1997), Chapter 1,
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Springer GTM 175 (1997), Chapter 1,
   for knot diagrams obtained from projections in general position.
 -/
 
@@ -105,10 +115,11 @@ section Fibres
 variable {V' P' : Type*} [Ring R] [LinearOrder R] [IsOrderedAddMonoid R] [AddCommGroup V]
   [Module R V] [AddTorsor V P] [AddCommGroup V'] [Module R V'] [AddTorsor V' P']
 
-/-- **Fibres of the projection from "lies above".** If two points `x` and `y` lie in one fibre of
-the projection along `d`, so that `x -ᵥ y` is a multiple of `d`, and the points `x'` and `y'` are
-equal when `x` and `y` are and lie above one another, seen from `d'`, whenever `x` and `y` do, seen
-from `d`, then `x'` and `y'` lie in one fibre of the projection along `d'`. -/
+/-- *Fibres of the projection from "lies above".* If two points {lean}`x` and {lean}`y` lie in one
+fibre of the projection along {lean}`d`, so that {lean}`x -ᵥ y` is a multiple of {lean}`d`, and the
+points {lean}`x'` and {lean}`y'` are equal when {lean}`x` and {lean}`y` are and lie above one
+another, seen from {lean}`d'`, whenever {lean}`x` and {lean}`y` do, seen from {lean}`d`, then
+{lean}`x'` and {lean}`y'` lie in one fibre of the projection along {lean}`d'`. -/
 theorem projAlong_eq_projAlong_of_exists_pos_smul_eq_vsub {x y : P} {x' y' : P'} {p₀ : P}
     {q₀ : P'} {d : V} {d' : V'} (hxy : projAlong R p₀ d x = projAlong R p₀ d y)
     (hxx : x = y → x' = y')
@@ -131,9 +142,9 @@ section Defs
 variable [Ring R] [PartialOrder R] [AddCommGroup V] [Module R V] [AddTorsor V P]
 
 variable (R) in
-/-- A map `π` is a **regular projection** of the polygon `poly` when no three distinct points of
-the polygon have the same image under `π`, and no vertex has the same image as another point of
-the polygon. -/
+/-- A map {lean}`π` is a *regular projection* of the polygon {lean}`poly` when no three distinct
+points of the polygon have the same image under {lean}`π`, and no vertex has the same image as
+another point of the polygon. -/
 structure IsRegularProjection (poly : Polygon P n) (π : P → Q) : Prop where
   /-- No three distinct points of the polygon have the same image. -/
   eq_or_eq_or_eq_of_apply_eq ⦃x y z : P⦄ : x ∈ poly.boundary R → y ∈ poly.boundary R →
@@ -160,8 +171,8 @@ theorem isRegularProjection_congr {π : P → Q} {π' : P → Q'}
   · exact hπ.eq_or_eq_or_eq_of_apply_eq hx hy hz ((h x hx y hy).1 hxy) ((h x hx z hz).1 hxz)
   · exact hπ.eq_vertex_of_apply_eq i hx ((h x hx _ (hvertex hx i)).1 hxi)
 
-/-- A projection is regular for the cyclic relabelling `poly.rotate` exactly when it is regular for
-`poly`: the two have the same boundary and the same vertices. -/
+/-- A projection is regular for the cyclic relabelling {lean}`poly.rotate` exactly when it is
+regular for {lean}`poly`: the two have the same boundary and the same vertices. -/
 @[simp]
 theorem isRegularProjection_rotate_iff {π : P → Q} :
     poly.rotate.IsRegularProjection R π ↔ poly.IsRegularProjection R π := by
@@ -181,8 +192,8 @@ theorem isRegularProjection_rotate_iff {π : P → Q} :
     exact hπ.eq_vertex_of_apply_eq _ hx hxi
 
 variable [IsOrderedRing R] in
-/-- A projection regular for `poly` is regular for its reversal `poly.reverse`: the two have the
-same boundary and the same vertices. -/
+/-- A projection regular for {lean}`poly` is regular for its reversal {lean}`poly.reverse`: the two
+have the same boundary and the same vertices. -/
 theorem IsRegularProjection.reverse {π : P → Q} (hπ : poly.IsRegularProjection R π) :
     poly.reverse.IsRegularProjection R π := by
   have hb := boundary_reverse (R := R) poly
@@ -194,8 +205,8 @@ theorem IsRegularProjection.reverse {π : P → Q} (hπ : poly.IsRegularProjecti
     exact hπ.eq_vertex_of_apply_eq _ hx hxi
 
 variable [IsOrderedRing R] in
-/-- A projection is regular for the reversal `poly.reverse` exactly when it is regular for
-`poly`. -/
+/-- A projection is regular for the reversal {lean}`poly.reverse` exactly when it is regular for
+{lean}`poly`. -/
 @[simp]
 theorem isRegularProjection_reverse_iff {π : P → Q} :
     poly.reverse.IsRegularProjection R π ↔ poly.IsRegularProjection R π :=
@@ -221,8 +232,8 @@ open Function AffineMap
 variable {V' P' : Type*} [Ring R] [AddCommGroup V] [Module R V] [AddTorsor V P] [AddCommGroup V']
   [Module R V'] [AddTorsor V' P'] {f : P →ᵃ[R] P'}
 
-/-- An affine map `f` with injective linear part carries the lines parallel to `d` onto lines
-parallel to `f.linear d`, and does not identify two such lines. -/
+/-- An affine map {lean}`f` with injective linear part carries the lines parallel to {lean}`d` onto
+lines parallel to {lean}`f.linear d`, and does not identify two such lines. -/
 theorem projAlong_map_eq_projAlong_map_iff (hf : Injective f.linear) (q₀ : P') (p₀ : P) (d : V)
     {x y : P} : projAlong R q₀ (f.linear d) (f x) = projAlong R q₀ (f.linear d) (f y) ↔
       projAlong R p₀ d x = projAlong R p₀ d y := by
@@ -230,8 +241,8 @@ theorem projAlong_map_eq_projAlong_map_iff (hf : Injective f.linear) (q₀ : P')
 
 variable [PartialOrder R] {poly : Polygon P n}
 
-/-- A map `π` is a regular projection of the image of a polygon under an injective affine map `f`
-exactly when `π ∘ f` is a regular projection of the polygon. -/
+/-- A map {lean}`π` is a regular projection of the image of a polygon under an injective affine map
+{lean}`f` exactly when $`\pi \circ f` is a regular projection of the polygon. -/
 theorem isRegularProjection_map_iff (hf : Injective f) {π : P' → Q} :
     (poly.map f).IsRegularProjection R π ↔ poly.IsRegularProjection R (π ∘ f) := by
   refine ⟨fun h ↦ ⟨fun x y z hx hy hz hxy hxz ↦ ?_, fun i x hx hxi ↦ ?_⟩,
@@ -252,8 +263,8 @@ theorem isRegularProjection_map_iff (hf : Injective f) {π : P' → Q} :
     rw [map_apply] at hxi ⊢
     exact congrArg f (h.eq_vertex_of_apply_eq i hx hxi)
 
-/-- The projection of the image of a polygon along the image of a direction `d` is regular exactly
-when the projection of the polygon along `d` is. -/
+/-- The projection of the image of a polygon along the image of a direction {lean}`d` is regular
+exactly when the projection of the polygon along {lean}`d` is. -/
 theorem isRegularProjection_map_projAlong_iff (hf : Injective f.linear)
     (q₀ : P') (p₀ : P) (d : V) :
     (poly.map f).IsRegularProjection R (projAlong R q₀ (f.linear d)) ↔
@@ -288,7 +299,8 @@ section EdgeVector
 
 variable [AddCommGroup V] [AddTorsor V P]
 
-/-- The direction `poly (i + 1) -ᵥ poly i` of the edge `i` of a polygon. -/
+/-- The direction $`\operatorname{poly}(i + 1) - \operatorname{poly}(i)` of the edge {lean}`i` of a
+polygon. -/
 private def edgeVector (poly : Polygon P n) (i : Fin n) : V :=
   poly (finRotate n i) -ᵥ poly i
 
@@ -304,8 +316,9 @@ section Dense
 
 variable [NormedAddCommGroup V] [NormedSpace ℝ V] [AddTorsor V P]
 
-/-- The `(i, j, k)` term of `irregularCover`: a set covering irregular directions coming from
-a vertex `poly i` and a point of edge `j`, or from three points of the edges `i`, `j`, `k`. -/
+/-- The $`(i, j, k)` term of {forward}`Polygon.irregularCover`: a set covering irregular directions
+coming from a vertex {lean}`poly i` and a point of edge {lean}`j`, or from three points of the edges
+{lean}`i`, {lean}`j`, {lean}`k`. -/
 private def irregularCoverTerm (poly : Polygon P n) (e : V ≃L[ℝ] (Fin 3 → ℝ)) (i j k : Fin n) :
     Set V :=
   (range fun p : ℝ × ℝ ↦ p.1 • ((poly j -ᵥ poly i) + p.2 • poly.edgeVector j)) ∪
@@ -315,8 +328,8 @@ private def irregularCoverTerm (poly : Polygon P n) (e : V ≃L[ℝ] (Fin 3 → 
     (crossProduct (e (poly.edgeVector i)) (e ((poly j -ᵥ poly i) + p.2 • poly.edgeVector j)))
     (crossProduct (e (poly.edgeVector k)) (e ((poly j -ᵥ poly k) + p.2 • poly.edgeVector j)))))
 
-/-- A set of Hausdorff dimension at most `2` containing the directions of the irregular
-projections of `poly`. -/
+/-- A set of Hausdorff dimension at most $`2` containing the directions of the irregular
+projections of {lean}`poly`. -/
 private def irregularCover (poly : Polygon P n) (e : V ≃L[ℝ] (Fin 3 → ℝ)) : Set V :=
   ⋃ ijk : Fin n × Fin n × Fin n, irregularCoverTerm poly e ijk.1 ijk.2.1 ijk.2.2
 
@@ -343,7 +356,8 @@ private theorem dimH_irregularCover_le (poly : Polygon P n) (e : V ≃L[ℝ] (Fi
     LinearMap.smul_apply]
   module
 
-/-- A line parallel to `d` through a vertex `poly i` and another point `x` of the polygon. -/
+/-- A line parallel to {lean}`d` through a vertex {lean}`poly i` and another point {lean}`x` of the
+polygon. -/
 private theorem mem_irregularCover_of_vertex {poly : Polygon P n} (e : V ≃L[ℝ] (Fin 3 → ℝ))
     {d : V} {i : Fin n} {x : P} {a : ℝ} (hx : x ∈ poly.boundary ℝ)
     (ha : a • d = x -ᵥ poly i) (hne : x ≠ poly i) : d ∈ irregularCover poly e := by
@@ -354,10 +368,11 @@ private theorem mem_irregularCover_of_vertex {poly : Polygon P n} (e : V ≃L[�
   simp only
   rw [add_comm, ← ha, smul_smul, inv_mul_cancel₀ ha0, one_smul]
 
-/-- Three points of the edges `i`, `j`, `k` on a line parallel to `d`, with linearly independent
-directions of the edges `i` and `k`. Here `y = b • edgeVector j +ᵥ poly j` is the point of edge
-`j`, and `hyi`, `hyk` express `y` from the points `a • edgeVector i +ᵥ poly i` and
-`c • edgeVector k +ᵥ poly k` of the line. -/
+/-- Three points of the edges {lean}`i`, {lean}`j`, {lean}`k` on a line parallel to {lean}`d`, with
+linearly independent directions of the edges {lean}`i` and {lean}`k`. Here $`y` =
+{lean}`b • poly.edgeVector j +ᵥ poly j` is the point of edge {lean}`j`, and {lean}`hyi`, {lean}`hyk`
+express $`y` from the points {lean}`a • poly.edgeVector i +ᵥ poly i` and
+{lean}`c • poly.edgeVector k +ᵥ poly k` of the line. -/
 private theorem mem_irregularCover_of_linearIndependent {poly : Polygon P n}
     (e : V ≃L[ℝ] (Fin 3 → ℝ)) {d : V} {i j k : Fin n} {a b c α β : ℝ}
     (hind : LinearIndependent ℝ ![poly.edgeVector i, poly.edgeVector k])
@@ -394,7 +409,7 @@ private theorem mem_irregularCover_of_linearIndependent {poly : Polygon P n}
     rw [key, map_smul, e.symm_apply_apply, smul_smul,
       inv_mul_cancel₀ (mul_ne_zero (neg_ne_zero.2 (mul_ne_zero hα hβ)) ht), one_smul]
 
-/-- Three distinct points of the polygon on a line parallel to `d`. -/
+/-- Three distinct points of the polygon on a line parallel to {lean}`d`. -/
 private theorem mem_irregularCover_of_triple {poly : Polygon P n} (e : V ≃L[ℝ] (Fin 3 → ℝ))
     {d : V} {x y z : P} {α γ : ℝ} (hx : x ∈ poly.boundary ℝ) (hy : y ∈ poly.boundary ℝ)
     (hz : z ∈ poly.boundary ℝ) (hα : α • d = x -ᵥ y) (hγ : γ • d = x -ᵥ z) (hxy : x ≠ y)
@@ -435,10 +450,10 @@ private theorem mem_irregularCover_of_triple {poly : Polygon P n} (e : V ≃L[�
   simp only
   rw [mul_smul, ← smul_add, ← hzx, smul_smul, inv_mul_cancel₀ (neg_ne_zero.2 hγ0), one_smul]
 
-/-- **Regular projections of a polygon are dense.** For a polygon in a three-dimensional real
-affine space, the directions `d` for which projecting along `d`, the quotient map
-`projAlong ℝ p₀ d` onto `V ⧸ ℝ ∙ d` after choosing an origin `p₀`, is a regular projection of
-the polygon form a dense subset of `V`. -/
+/-- *Regular projections of a polygon are dense.* For a polygon in a three-dimensional real affine
+space, the directions $`d` for which projecting along $`d`, the quotient map
+$`\operatorname{projAlong}(\mathbb{R}, p_0, d)` onto $`V / \mathbb{R} \cdot d` after choosing an
+origin {lean}`p₀`, is a regular projection of the polygon form a dense subset of {lean}`V`. -/
 theorem dense_setOf_isRegularProjection (hV : finrank ℝ V = 3) (poly : Polygon P n) (p₀ : P) :
     Dense {d : V | poly.IsRegularProjection ℝ (projAlong ℝ p₀ d)} := by
   have : FiniteDimensional ℝ V := Module.finite_of_finrank_eq_succ hV
@@ -464,7 +479,7 @@ section Exists
 variable [AddCommGroup V] [Module ℝ V] [AddTorsor V P]
 
 /-- Every polygon in a three-dimensional real affine space has a regular projection along some
-nonzero direction `d`. -/
+nonzero direction $`d`. -/
 theorem exists_ne_zero_isRegularProjection (hV : finrank ℝ V = 3) (poly : Polygon P n)
     (p₀ : P) : ∃ d : V, d ≠ 0 ∧ poly.IsRegularProjection ℝ (projAlong ℝ p₀ d) := by
   have : FiniteDimensional ℝ V := Module.finite_of_finrank_eq_succ hV

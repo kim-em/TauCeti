@@ -7,15 +7,20 @@ module
 
 public import TauCeti.Geometry.ScatteringDiagram.DirectedWall.Basic
 
+set_option doc.verso true
+
 /-!
 # Homogeneous logarithms of directed walls
 
 A wall with a pure birth logarithm has a nonzero homogeneous logarithm on its
 supported ray. Its first active order is the degree of that logarithm.
 
-Adapted from `Mei/Geometry/ScatteringDiagram/DirectedWall/PureBirth.lean` in
+Adapted from [Mei/Geometry/ScatteringDiagram/DirectedWall/PureBirth.lean][PureBirth] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei),
-commit `b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0).
+commit [b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0).
+
+[PureBirth]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/ScatteringDiagram/DirectedWall/PureBirth.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section
@@ -34,7 +39,7 @@ variable {Γ Λ R V L : Type*}
   {i : Λ →+ V} {h : Toric.IsIntegralLattice i} {H : DirectedWallSpaces ρ ℒ}
 
 /-- The wall label is the exponential of a nonzero homogeneous element on its ray
-of degree `k`. -/
+of degree {lean}`k`. -/
 def HasPureBirthLog (W : DirectedWall (d := d) h H) (k : ℕ) : Prop :=
   ∃ n ∈ W.ray.rayDegrees, d.degree n = k ∧ ∃ x ∈ ℒ n, x ≠ 0 ∧
     W.label = d.expToCompletion (fun n => (ℒ n).restrictScalars ℚ) x

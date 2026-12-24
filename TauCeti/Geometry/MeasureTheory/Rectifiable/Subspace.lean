@@ -10,40 +10,45 @@ import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
 import TauCeti.MeasureTheory.Measure.Lebesgue.EqHaar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Countable rectifiability of finite-dimensional spaces, subspaces, and linear fibres
 
-Every subset of a finite-dimensional real normed space `E` is countably `(dim E)`-rectifiable,
-since any linear isomorphism with `EuclideanSpace ℝ (Fin (dim E))` is Lipschitz. Pushing this
-forward along isometric inclusions and translations shows that finite-dimensional linear subspaces,
-finite-dimensional affine subspaces of normed torsors, and fibres of linear maps with
-finite-dimensional kernel are countably rectifiable of their intrinsic dimension.
+Every subset of a finite-dimensional real normed space $`E` is countably $`(\dim E)`-rectifiable,
+since any linear isomorphism with {name}`EuclideanSpace` over ℝ indexed by {name}`Fin` $`(\dim E)`
+is Lipschitz. Pushing this forward along isometric inclusions and translations shows that
+finite-dimensional linear subspaces, finite-dimensional affine subspaces of normed torsors, and
+fibres of linear maps with finite-dimensional kernel are countably rectifiable of their intrinsic
+dimension.
 
-For a linear map `L : E →ₗ[ℝ] F` between finite-dimensional real spaces, every fibre is countably
-`(dim E - dim F)`-rectifiable when `L` is surjective, and almost every fibre is empty when `L` is
-not surjective. Hence almost every fibre of any linear map is countably
-`(dim E - dim F)`-rectifiable for any additive Haar measure on the codomain.
+For a linear map $`L : E \to F` over $`\mathbb{R}` between finite-dimensional real spaces, every
+fibre is countably $`(\dim E - \dim F)`-rectifiable when $`L` is surjective, and almost every fibre
+is empty when $`L` is not surjective. Hence almost every fibre of any linear map is countably
+$`(\dim E - \dim F)`-rectifiable for any additive Haar measure on the codomain.
 
 ## Main statements
 
-* `TauCeti.CountablyRectifiable.of_finiteDimensional`: every subset of a finite-dimensional real
-  normed space `E` is countably `(dim E)`-rectifiable.
-* `Submodule.countablyRectifiable`: a finite-dimensional real submodule is countably rectifiable of
-  its dimension, without assuming the ambient normed space is finite-dimensional.
-* `AffineSubspace.countablyRectifiable`: an affine subspace with finite-dimensional direction in a
-  real normed torsor is countably rectifiable of its direction's dimension.
-* `LinearMap.countablyRectifiable_preimage_singleton`: every fibre of a real linear map with
-  finite-dimensional kernel is countably rectifiable of the kernel's dimension.
-* `LinearMap.countablyRectifiable_preimage_singleton_of_surjective`: every fibre of a surjective
-  linear map from a finite-dimensional real normed space is countably `(dim E - dim F)`-rectifiable.
-* `LinearMap.ae_countablyRectifiable_preimage_singleton`: almost every fibre of any linear map
-  between finite-dimensional real normed spaces is countably `(dim E - dim F)`-rectifiable.
+* {forward}`TauCeti.CountablyRectifiable.of_finiteDimensional`: every subset of a finite-dimensional
+  real normed space $`E` is countably $`(\dim E)`-rectifiable.
+* {forward}`Submodule.countablyRectifiable`: a finite-dimensional real submodule is countably
+  rectifiable of its dimension, without assuming the ambient normed space is finite-dimensional.
+* {forward}`AffineSubspace.countablyRectifiable`: an affine subspace with finite-dimensional
+  direction in a real normed torsor is countably rectifiable of its direction's dimension.
+* {forward}`LinearMap.countablyRectifiable_preimage_singleton`: every fibre of a real linear map
+  with finite-dimensional kernel is countably rectifiable of the kernel's dimension.
+* {forward}`LinearMap.countablyRectifiable_preimage_singleton_of_surjective`: every fibre of a
+  surjective linear map from a finite-dimensional real normed space is countably
+  $`(\dim E - \dim F)`-rectifiable.
+* {forward}`LinearMap.ae_countablyRectifiable_preimage_singleton`: almost every fibre of any linear
+  map between finite-dimensional real normed spaces is countably $`(\dim E - \dim F)`-rectifiable.
 
 ## References
 
-* H. Federer, *Geometric Measure Theory*, §3.2 (rectifiable sets and linear slicing).
-* L. Simon, *Lectures on Geometric Measure Theory*, §11 (countably rectifiable sets).
+* H. Federer, _Geometric Measure Theory_, §3.2 (rectifiable sets and linear slicing).
+* L. Simon, _Lectures on Geometric Measure Theory_, §11 (countably rectifiable sets).
 -/
 
 public section
@@ -55,8 +60,8 @@ namespace TauCeti
 
 namespace CountablyRectifiable
 
-/-- Every subset of a finite-dimensional real normed space `E` is countably
-`(dim E)`-rectifiable, via a continuous linear equivalence with Euclidean space. -/
+/-- Every subset of a finite-dimensional real normed space {lean}`E` is countably
+$`(\dim E)`-rectifiable, via a continuous linear equivalence with Euclidean space. -/
 theorem of_finiteDimensional {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] (s : Set E) :
     CountablyRectifiable (finrank ℝ E) s := by
@@ -133,7 +138,7 @@ theorem countablyRectifiable_preimage_singleton {E F : Type*} [NormedAddCommGrou
   exact (ker L).countablyRectifiable
 
 /-- Every fibre of a surjective linear map from a finite-dimensional real normed space is countably
-`(dim E - dim F)`-rectifiable. -/
+$`(\dim E - \dim F)`-rectifiable. -/
 theorem countablyRectifiable_preimage_singleton_of_surjective {E F : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
     [AddCommGroup F] [Module ℝ F] (L : E →ₗ[ℝ] F) (hL : Surjective L) (y : F) :
@@ -146,7 +151,7 @@ theorem countablyRectifiable_preimage_singleton_of_surjective {E F : Type*} [Nor
   exact L.countablyRectifiable_preimage_singleton y
 
 /-- Almost every fibre of any linear map between finite-dimensional real normed spaces is
-countably `(dim E - dim F)`-rectifiable, for any additive Haar measure on the codomain: when the
+countably $`(\dim E - \dim F)`-rectifiable, for any additive Haar measure on the codomain: when the
 map is not surjective, almost every fibre is empty. -/
 theorem ae_countablyRectifiable_preimage_singleton {E F : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]

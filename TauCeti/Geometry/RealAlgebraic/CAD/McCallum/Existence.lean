@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.RealAlgebraic.CAD.McCallum.Basic
 public import TauCeti.Geometry.RealAlgebraic.CAD.McCallum.SignInvariant
 
+set_option doc.verso true
+
 /-!
 # Recursive sign-invariant McCallum decompositions
 
@@ -24,9 +26,9 @@ even without a well-orientedness hypothesis on that family.
 
 ## References
 
-* S. McCallum, *An improved projection operation for cylindrical algebraic decomposition*,
+* S. McCallum, _An improved projection operation for cylindrical algebraic decomposition_,
   Springer (1998), Section 5.
-* C. W. Brown, *The McCallum projection, lifting, and order-invariance* (2005).
+* C. W. Brown, _The McCallum projection, lifting, and order-invariance_ (2005).
 -/
 
 public section
@@ -38,8 +40,8 @@ namespace TauCeti
 variable {n : ℕ} (polynomialGCD : ∀ m, NormalizedGCDMonoid (MvPolynomial (Fin m) ℝ))
 
 
-/-- **Recursive sign-invariant McCallum correctness.** If the McCallum projection of a
-squarefree basis of `F` is well-oriented, there is a sign-invariant CAD for `F` with analytic
+/-- *Recursive sign-invariant McCallum correctness.* If the McCallum projection of a squarefree
+basis of {lean}`F` is well-oriented, there is a sign-invariant CAD for {lean}`F` with analytic
 cells. Its base CAD is order-invariant for that projection. No restriction is imposed on
 nullification of the top-level basis, including over positive-dimensional base cells. -/
 theorem exists_isCAD_signInvariant_of_isMcCallumWellOriented_projection :

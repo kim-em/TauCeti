@@ -8,25 +8,31 @@ module
 public import Mathlib.Algebra.Module.Submodule.RestrictScalars
 public import TauCeti.Algebra.Lie.Graded.CompletedBCHGroup.RestrictScalars
 public import TauCeti.Geometry.ScatteringDiagram.WallSpace.Group
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction of scalars for directed wall spaces
 
-Directed wall spaces over a ring `S` remain directed wall spaces over any ring `R` acting
+Directed wall spaces over a ring $`S` remain directed wall spaces over any ring $`R` acting
 compatibly on the Lie algebra, with the homogeneous pieces and wall submodules viewed as
-`R`-submodules (`TauCeti.DirectedWallSpaces.restrictScalars`). The normal and bracket laws only
-concern the underlying sets, so they are unchanged.
+$`R`-submodules ({forward}`TauCeti.DirectedWallSpaces.restrictScalars`). The normal and bracket laws
+only concern the underlying sets, so they are unchanged.
 
-The main use is `R = ℚ`: a Lie algebra over a commutative `ℚ`-algebra is a rational Lie algebra,
-and the Baker–Campbell–Hausdorff groups, their completions and the wall groups of
-`TauCeti.DirectedWallSpaces.wallGroup` are formed from the rational structure. Membership in the
-rational wall group is tested on finite-order logarithms over `S`
-(`completedBCHRestrictScalarsEquiv_symm_mem_wallGroup_iff`), and the scalar-tower comparison
-identifies iterated and direct rational wall groups. Adapted from
-`Mei/Geometry/ScatteringDiagram/WallSpace/RestrictScalars.lean` in
-[yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei),
-commit `89e818a8131530bb5a695081c1a5b01653ff6fea` (Apache 2.0, copyright 2026 Mei contributors,
-author: Codex).
+The main use is $`R = \mathbb{Q}`: a Lie algebra over a commutative $`\mathbb{Q}`-algebra is a
+rational Lie algebra, and the Baker–Campbell–Hausdorff groups, their completions and the wall groups
+of {name}`TauCeti.DirectedWallSpaces.wallGroup` are formed from the rational structure. Membership
+in the rational wall group is tested on finite-order logarithms over $`S`
+({forward (full := TauCeti.DirectedWallSpaces.completedBCHRestrictScalarsEquiv_symm_mem_wallGroup_iff)}`completedBCHRestrictScalarsEquiv_symm_mem_wallGroup_iff`),
+and the scalar-tower comparison identifies iterated and direct rational wall groups. Adapted from
+[Mei/Geometry/ScatteringDiagram/WallSpace/RestrictScalars.lean][RestrictScalars] in
+[yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
+[89e818a8131530bb5a695081c1a5b01653ff6fea][Mei-89e818a] (Apache 2.0, copyright 2026 Mei
+contributors, author: Codex).
+
+[RestrictScalars]: https://github.com/yuma-mizuno-lean/Mei/blob/89e818a8131530bb5a695081c1a5b01653ff6fea/Mei/Geometry/ScatteringDiagram/WallSpace/RestrictScalars.lean
+[Mei-89e818a]: https://github.com/yuma-mizuno-lean/Mei/tree/89e818a8131530bb5a695081c1a5b01653ff6fea
 -/
 
 public section
@@ -40,8 +46,8 @@ variable {Γ Λ R S L : Type*} [AddCommMonoid Γ] [AddCommMonoid Λ] [CommRing R
   {ρ : Γ →+ Λ} {ℒ : Γ → Submodule S L} (H : DirectedWallSpaces ρ ℒ)
 
 variable (R) in
-/-- Directed wall spaces over `S`, viewed over a ring `R` acting compatibly: every homogeneous
-piece and every wall submodule is restricted to an `R`-submodule. -/
+/-- Directed wall spaces over {lean}`S`, viewed over a ring {lean}`R` acting compatibly: every
+homogeneous piece and every wall submodule is restricted to an {lean}`R`-submodule. -/
 def restrictScalars : DirectedWallSpaces ρ (fun n => (ℒ n).restrictScalars R) where
   wall n m := (H.wall n m).restrictScalars R
   wall_le_piece n m := Submodule.restrictScalars_mono R (H.wall_le_piece n m)
@@ -98,8 +104,8 @@ theorem truncatedRestrictScalarsEquiv_mem_truncated_raySubmodule_iff {R : Type*}
 
 variable [SMul ℚ S] [LieAlgebra ℚ L] [IsScalarTower ℚ S L]
 
-/-- Membership of the rational restriction of an element of the completed BCH group over `S` in
-the rational wall group is checked by testing its finite-order logarithms over `S`. -/
+/-- Membership of the rational restriction of an element of the completed BCH group over {lean}`S`
+in the rational wall group is checked by testing its finite-order logarithms over {lean}`S`. -/
 theorem completedBCHRestrictScalarsEquiv_symm_mem_wallGroup_iff
     (w : SupportedRay d) (m : Λ →+ ℤ) (θ : d.completedBCHGroup ℒ) :
     (d.completedBCHRestrictScalarsEquiv (R := ℚ) ℒ).symm θ ∈

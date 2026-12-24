@@ -10,28 +10,32 @@ public import Mathlib.Geometry.Manifold.PartitionOfUnity
 public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Trivialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strictly inward tangent vectors and vector fields
 
-A tangent vector at a point `x` of a manifold with corners is strictly inward when, read in the
-preferred chart at `x`, it lies in the strict inward cone of the range of the model
-(`TauCeti.strictInwardTangentCone`). Since the range of a model is convex with nonempty interior,
-the derivatives of the changes of coordinates preserve these cones, so strict inwardness can be
-read in the preferred chart at any point whose domain contains `x`
-(`TauCeti.mem_strictInwardTangentCone_iff_tangentCoordChange`). More generally, differentials of
-dense range preserve strict inwardness (`MDifferentiableAt.mapsTo_strictInwardTangentCone`). The
-cone in each tangent space is open, convex, nonempty and invariant under positive scaling; it is
-the whole tangent space exactly at interior points.
+A tangent vector at a point $`x` of a manifold with corners is strictly inward when, read in the
+preferred chart at $`x`, it lies in the strict inward cone of the range of the model
+({forward}`TauCeti.strictInwardTangentCone`). Since the range of a model is convex with nonempty
+interior, the derivatives of the changes of coordinates preserve these cones, so strict inwardness
+can be read in the preferred chart at any point whose domain contains $`x`
+({forward}`TauCeti.mem_strictInwardTangentCone_iff_tangentCoordChange`). More generally,
+differentials of dense range preserve strict inwardness
+({forward}`MDifferentiableAt.mapsTo_strictInwardTangentCone`). The cone in each tangent space is
+open, convex, nonempty and invariant under positive scaling; it is the whole tangent space exactly
+at interior points.
 
 On a Hausdorff σ-compact manifold over a finite-dimensional model there is a smooth vector field
 that is strictly inward at every point
-(`TauCeti.exists_contMDiffSection_mem_strictInwardTangentCone`). Such fields are the input for
-forward semiflows that push a manifold with corners into its interior.
+({forward}`TauCeti.exists_contMDiffSection_mem_strictInwardTangentCone`). Such fields are the input
+for forward semiflows that push a manifold with corners into its interior.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013: Chapter 8 (inward-pointing vector fields along the boundary, glued from local
   ones by a partition of unity) and Theorems 9.24–9.26 (their flows). Here the model is any
   model with corners, and inwardness is required at every point.
@@ -47,9 +51,10 @@ namespace TauCeti
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
   (I : ModelWithCorners ℝ E H) [TopologicalSpace M] [ChartedSpace H M]
 
-/-- The strict inward cone in the tangent space at `x`: the tangent vectors which, read in the
-preferred chart at `x`, are strictly inward to the range of the model. A tangent vector is read in
-the preferred chart through `tangentSpaceCastModel`, as in Mathlib's `HasMFDerivAt`. -/
+/-- The strict inward cone in the tangent space at {lean}`x`: the tangent vectors which, read in the
+preferred chart at {lean}`x`, are strictly inward to the range of the model. A tangent vector is
+read in the preferred chart through {name}`tangentSpaceCastModel`, as in Mathlib's
+{name}`HasMFDerivAt`. -/
 noncomputable def strictInwardTangentCone (x : M) : Set (TangentSpace I x) :=
   tangentSpaceCastModel I x ⁻¹' strictInwardCone (range I) (extChartAt I x x)
 
@@ -86,15 +91,15 @@ theorem tangentCoordChange_mem_strictInwardCone_iff [IsManifold I 1 M] {x y z : 
   have h' := tangentCoordChange_mem_strictInwardCone ⟨hz.2, hz.1⟩ h
   rwa [tangentCoordChange_comp ⟨⟨hz.1, hz.2⟩, hz.1⟩, tangentCoordChange_self hz.1] at h'
 
-/-- A tangent vector at `x` is strictly inward exactly when it is so read in the preferred chart
-at any point `y` whose domain contains `x`. -/
+/-- A tangent vector at {lean}`x` is strictly inward exactly when it is so read in the preferred
+chart at any point {lean}`y` whose domain contains {lean}`x`. -/
 theorem mem_strictInwardTangentCone_iff_tangentCoordChange [IsManifold I 1 M] {x y : M}
     (hx : x ∈ (extChartAt I y).source) {v : TangentSpace I x} :
     v ∈ strictInwardTangentCone I x ↔ tangentCoordChange I x y x (tangentSpaceCastModel I x v) ∈
       strictInwardCone (range I) (extChartAt I y x) :=
   (tangentCoordChange_mem_strictInwardCone_iff ⟨mem_extChartAt_source x, hx⟩).symm
 
-/-- **Differentials preserve strict inwardness.** A differential of dense range between manifolds
+/-- *Differentials preserve strict inwardness.* A differential of dense range between manifolds
 with corners sends strictly inward tangent vectors to strictly inward tangent vectors. -/
 theorem _root_.MDifferentiableAt.mapsTo_strictInwardTangentCone {E' H' M' : Type*}
     [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H']
@@ -164,7 +169,7 @@ theorem smul_mem_strictInwardTangentCone_iff {x : M} {v : TangentSpace I x} {c :
 
 variable (I)
 
-/-- **Strictly inward vector fields exist.** A Hausdorff σ-compact manifold over a
+/-- *Strictly inward vector fields exist.* A Hausdorff σ-compact manifold over a
 finite-dimensional model carries a smooth vector field which is strictly inward at every point. -/
 theorem exists_contMDiffSection_mem_strictInwardTangentCone [FiniteDimensional ℝ E] [T2Space M]
     [SigmaCompactSpace M] [IsManifold I ∞ M] :

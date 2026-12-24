@@ -391,9 +391,9 @@ theorem frameTransitionMap_apply (x : U) :
   rfl
 
 /-- Composing the bundle transition operator {lean}`e.coordChangeL 𝕜 e'` with the inverse of an
-extended chart at {lean}`x` gives a $`C^n` map on any subset {lean}`S` of `(extChartAt I x).target`
-whose inverse-chart images lie in both trivialization base sets (boundary and corner charts
-included). -/
+extended chart {name}`extChartAt` at {lean}`x` gives a $`C^n` map on any subset {lean}`S` of the
+chart's {name (full := PartialEquiv.target)}`target` whose inverse-chart images lie in both
+trivialization base sets (boundary and corner charts included). -/
 theorem contDiffOn_coordChangeL_comp_symm [IsManifold I n M] (x : M) {S : Set E}
     (hS : S ⊆ (extChartAt I x).target)
     (hbase : ∀ z ∈ S, (extChartAt I x).symm z ∈ e.baseSet ∩ e'.baseSet) :

@@ -11,46 +11,51 @@ import TauCeti.Geometry.MeasureTheory.Rectifiable.Subspace
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import TauCeti.Analysis.InnerProductSpace.Projection.Basic
 import TauCeti.Analysis.InnerProductSpace.Projection.Chord
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The geometric cone criterion for countable rectifiability
 
-If the difference vectors of a subset `s` of a real inner product space `V` form an angle bounded
-away from zero with the orthogonal complement of a fixed `d`-dimensional subspace `P` — concretely,
-`infDist (y - x) P ≤ θ ‖y - x‖` for some `θ < 1` and all `x, y ∈ s` — then orthogonal projection
-onto `P` has a Lipschitz inverse on its image, so `s` is countably `d`-rectifiable
-(`TauCeti.CountablyRectifiable.of_forall_infDist_sub_le`).
+If the difference vectors of a subset $`s` of a real inner product space $`V` form an angle bounded
+away from zero with the orthogonal complement of a fixed $`d`-dimensional subspace $`P` —
+concretely, $`\operatorname{infDist}(y - x, P) \le \theta \|y - x\|` for some $`\theta < 1` and all
+$`x, y \in s` — then orthogonal projection onto $`P` has a Lipschitz inverse on its image, so $`s`
+is countably $`d`-rectifiable ({forward}`TauCeti.CountablyRectifiable.of_forall_infDist_sub_le`).
 
-When `V` is second-countable, the subspace `P`, the cone constant `θ < 1`, and a neighbourhood
-radius `r > 0` may vary from point to point
-(`TauCeti.CountablyRectifiable.of_forall_exists_submodule_infDist_sub_le`).
-Stratifying by the dimension `d ≤ k` of `P`, a lower bound `1 / (m + 1)` on `r`, and an upper bound
-`1 - 1 / (l + 2)` on `θ`, we choose an orthonormal basis in `Fin d → V` for each point's subspace.
-Because `u ↦ ∑ i, rankOne ℝ (u i) (u i)` is continuous from the second-countable space `Fin d → V`
-into `V →L[ℝ] V`, countably many reference subspaces approximate all projections in the stratum
-within `(1 - θ_l) / 2` in operator norm; subdividing further into balls of radius `1 / (2 (m + 1))`
-ensures that every pair of points in a piece lies within the local radius of each, reducing each
-piece to the single-cone lemma. Ambient finite dimensionality is not required.
+When $`V` is second-countable, the subspace $`P`, the cone constant $`\theta < 1`, and a
+neighbourhood radius $`r > 0` may vary from point to point
+({forward}`TauCeti.CountablyRectifiable.of_forall_exists_submodule_infDist_sub_le`). Stratifying by
+the dimension $`d \le k` of $`P`, a lower bound $`1 / (m + 1)` on $`r`, and an upper bound
+$`1 - 1 / (l + 2)` on $`\theta`, we choose an orthonormal basis in {forward_lean}`Fin d → V` for
+each point's subspace. Because $`u \mapsto \sum_i \operatorname{rankOne}_{\mathbb{R}}(u_i, u_i)` is
+continuous from the second-countable space {forward_lean}`Fin d → V` into the space of continuous
+$`\mathbb{R}`-linear maps from $`V` to $`V`, countably many reference subspaces approximate all
+projections in the stratum within $`(1 - \theta_l) / 2` in operator norm; subdividing further into
+balls of radius $`1 / (2(m + 1))` ensures that every pair of points in a piece lies within the local
+radius of each, reducing each piece to the single-cone lemma. Ambient finite dimensionality is not
+required.
 
-In a finite-dimensional inner product space `V`, taking `P = (ℝ ∙ ν)ᗮ` for a nonzero normal `ν`
-yields the codimension-one cone criterion
-(`TauCeti.CountablyRectifiable.of_forall_exists_abs_inner_sub_le`).
+In a finite-dimensional inner product space $`V`, taking $`P = (\mathbb{R} \nu)^\perp` for a nonzero
+normal $`\nu` yields the codimension-one cone criterion
+({forward}`TauCeti.CountablyRectifiable.of_forall_exists_abs_inner_sub_le`).
 
 ## Main statements
 
-* `TauCeti.CountablyRectifiable.of_forall_infDist_sub_le`: a set whose secants satisfy
-  `infDist (y - x) P ≤ θ ‖y - x‖` (`θ < 1`) for a fixed finite-dimensional subspace `P` is
-  countably `(dim P)`-rectifiable.
-* `TauCeti.CountablyRectifiable.of_forall_exists_submodule_infDist_sub_le`: the local pointwise cone
-  criterion in any second-countable real inner product space.
-* `TauCeti.CountablyRectifiable.of_forall_exists_abs_inner_sub_le`: the codimension-one normal cone
-  criterion in a finite-dimensional real inner product space.
+* {forward}`TauCeti.CountablyRectifiable.of_forall_infDist_sub_le`: a set whose secants satisfy
+  $`\operatorname{infDist}(y - x, P) \le \theta \|y - x\|` ($`\theta < 1`) for a fixed
+  finite-dimensional subspace $`P` is countably $`(\dim P)`-rectifiable.
+* {forward}`TauCeti.CountablyRectifiable.of_forall_exists_submodule_infDist_sub_le`: the local
+  pointwise cone criterion in any second-countable real inner product space.
+* {forward}`TauCeti.CountablyRectifiable.of_forall_exists_abs_inner_sub_le`: the codimension-one
+  normal cone criterion in a finite-dimensional real inner product space.
 
 ## References
 
-* H. Federer, *Geometric Measure Theory*, 3.3.5 and 3.3.13.
-* L. Simon, *Lectures on Geometric Measure Theory*, §11, Lemma 11.1.
-* P. Mattila, *Geometry of Sets and Measures in Euclidean Spaces*, Lemma 15.13 and Theorem 15.21.
+* H. Federer, _Geometric Measure Theory_, 3.3.5 and 3.3.13.
+* L. Simon, _Lectures on Geometric Measure Theory_, §11, Lemma 11.1.
+* P. Mattila, _Geometry of Sets and Measures in Euclidean Spaces_, Lemma 15.13 and Theorem 15.21.
 -/
 
 public section
@@ -65,9 +70,9 @@ namespace CountablyRectifiable
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   [MeasurableSpace V] [BorelSpace V]
 
-/-- **Single-cone rectifiability.** If `P` is a finite-dimensional subspace of a real inner product
-space `V`, `θ < 1`, and `infDist (y - x) P ≤ θ ‖y - x‖` for all `x, y ∈ s`, then `s` is countably
-`(dim P)`-rectifiable. -/
+/-- *Single-cone rectifiability.* If {lean}`P` is a finite-dimensional subspace of a real inner
+product space {lean}`V`, $`\theta < 1`, and $`\operatorname{infDist}(y - x, P) \le \theta \|y - x\|`
+for all $`x, y \in s`, then {lean}`s` is countably $`(\dim P)`-rectifiable. -/
 theorem of_forall_infDist_sub_le {s : Set V} (P : Submodule ℝ V) [FiniteDimensional ℝ P]
     {θ : ℝ} (hθ : θ < 1)
     (hs : ∀ x ∈ s, ∀ y ∈ s, infDist (y - x) (P : Set V) ≤ θ * ‖y - x‖) :
@@ -78,8 +83,9 @@ theorem of_forall_infDist_sub_le {s : Set V} (P : Submodule ℝ V) [FiniteDimens
         dist_eq_norm] using hs y hy x hx
   exact (of_finiteDimensional (P.orthogonalProjectionOnto '' s)).of_antilipschitzWith hanti
 
-/-- On a stratum where every point `x ∈ T` has a `d`-dimensional subspace `P x`, radius at least
-`r₀ > 0`, and cone constant at most `θ₀ < 1`, the set `T` is countably `d`-rectifiable. -/
+/-- On a stratum where every point $`x \in T` has a {lean}`d`-dimensional subspace $`P(x)`, radius
+at least $`r_0 > 0`, and cone constant at most $`\theta_0 < 1`, the set {lean}`T` is countably
+{lean}`d`-rectifiable. -/
 private theorem of_stratum [SecondCountableTopology V] {d : ℕ} {T : Set V}
     {P : T → Submodule ℝ V} [∀ x, FiniteDimensional ℝ (P x)] (hdim : ∀ x, finrank ℝ (P x) = d)
     {r₀ θ₀ : ℝ} (hr₀ : 0 < r₀) (hθ₀ : θ₀ < 1)
@@ -136,10 +142,11 @@ private theorem of_stratum [SecondCountableTopology V] {d : ℕ} {T : Set V}
           (mul_le_mul_of_nonneg_right hdiff (norm_nonneg _))
     _ = (θ₀ + ε) * ‖q - p‖ := (add_mul θ₀ ε _).symm
 
-/-- **The geometric cone criterion for countable rectifiability.** Let `V` be a second-countable
-real inner product space and `s ⊆ V`. If for every `x ∈ s` there exist a subspace `P` of dimension
-at most `k`, a constant `θ < 1`, and a radius `r > 0` such that `infDist (y - x) P ≤ θ * dist y x`
-for all `y ∈ s ∩ ball x r`, then `s` is countably `k`-rectifiable. -/
+/-- *The geometric cone criterion for countable rectifiability.* Let {lean}`V` be a second-countable
+real inner product space and $`s \subseteq V`. If for every $`x \in s` there exist a subspace $`P`
+of dimension at most {lean}`k`, a constant $`\theta < 1`, and a radius $`r > 0` such that
+$`\operatorname{infDist}(y - x, P) \le \theta \cdot \operatorname{dist}(y, x)` for all
+$`y \in s \cap \operatorname{ball}(x, r)`, then {lean}`s` is countably {lean}`k`-rectifiable. -/
 theorem of_forall_exists_submodule_infDist_sub_le [SecondCountableTopology V] {k : ℕ} {s : Set V}
     (h : ∀ x ∈ s, ∃ P : Submodule ℝ V, FiniteDimensional ℝ P ∧ finrank ℝ P ≤ k ∧
       ∃ θ < (1 : ℝ), ∃ r > (0 : ℝ),
@@ -176,10 +183,11 @@ theorem of_forall_exists_submodule_infDist_sub_le [SecondCountableTopology V] {k
   exact (hcone ⟨x.val, x.property.choose⟩ y hy.choose (hyx.trans_le hrx)).trans
     (mul_le_mul_of_nonneg_right hθx dist_nonneg)
 
-/-- **The codimension-one cone criterion.** In a finite-dimensional real inner product space `V`, if
-at every `x ∈ s` there exist a nonzero vector `ν`, a constant `θ < 1`, and a radius `r > 0` such
-that `|⟪y - x, ν⟫| ≤ θ * ‖y - x‖ * ‖ν‖` for all `y ∈ s ∩ ball x r`, then `s` is countably
-`(dim V - 1)`-rectifiable. -/
+/-- *The codimension-one cone criterion.* In a finite-dimensional real inner product space
+{lean}`V`, if at every $`x \in s` there exist a nonzero vector $`\nu`, a constant $`\theta < 1`, and
+a radius $`r > 0` such that $`|\langle y - x, \nu \rangle| \le \theta \|y - x\| \|\nu\|` for all
+$`y \in s \cap \operatorname{ball}(x, r)`, then {lean}`s` is countably $`(\dim V - 1)`-rectifiable.
+-/
 theorem of_forall_exists_abs_inner_sub_le [FiniteDimensional ℝ V] {s : Set V}
     (h : ∀ x ∈ s, ∃ ν : V, ν ≠ 0 ∧ ∃ θ < (1 : ℝ), ∃ r > (0 : ℝ),
       ∀ y ∈ s, dist y x < r → |⟪y - x, ν⟫| ≤ θ * ‖y - x‖ * ‖ν‖) :

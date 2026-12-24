@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.RicciFlow.Harnack.Matrix.Basic
 public import TauCeti.Geometry.RicciFlow.Harnack.Matrix.Reaction
 
+set_option doc.verso true
+
 /-!
 # The Harnack reaction in a tangent frame
 
@@ -16,7 +18,7 @@ reaction on arbitrary two-tensor and vector tests.
 
 ## References
 
-* B. Chow et al., *The Ricci Flow: Techniques and Applications, Part II*, §15.
+* B. Chow et al., _The Ricci Flow: Techniques and Applications, Part II_, §15.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/

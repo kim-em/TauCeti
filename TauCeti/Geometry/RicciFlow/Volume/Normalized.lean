@@ -14,62 +14,70 @@ import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Conformal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The volume-normalized Ricci flow
 
-On a compact manifold of dimension `n`, write
-`ρ(g) = Vol(g)⁻¹ ∫ Scal(g) dμ_g` for the average scalar curvature of a metric `g`
-(`Bundle.ContMDiffRiemannianMetric.averageScalarCurvature`). The volume-normalized Ricci flow is
-the equation
+On a compact manifold of dimension $`n`, write
+$`\rho(g) = \operatorname{Vol}(g)^{-1} \int \operatorname{Scal}(g) \, d\mu_g` for the average scalar
+curvature of a metric $`g` ({name}`Bundle.ContMDiffRiemannianMetric.averageScalarCurvature`). The
+volume-normalized Ricci flow is the equation
 
-`∂_τ g = -2 Ric(g) + (2 / n) ρ(g) g`.
+$`\partial_\tau g = -2 \operatorname{Ric}(g) + (2 / n) \rho(g) g`.
 
-The Ricci tensor is unchanged and `ρ` is divided by `c` under a constant rescaling `g ↦ c g`,
-while the volume is multiplied by `c ^ (n / 2)`. This lets one pass from the unnormalized flow to
-the normalized one by rescaling the metric and changing time. Given a Ricci flow `g(t)` on an open
-interval `J` containing `t₀`, put
+The Ricci tensor is unchanged and $`\rho` is divided by $`c` under a constant rescaling
+$`g \mapsto c g`, while the volume is multiplied by $`c^{n / 2}`. This lets one pass from the
+unnormalized flow to the normalized one by rescaling the metric and changing time. Given a Ricci
+flow $`g(t)` on an open interval $`J` containing $`t_0`, put
 
-`a(t) = (Vol(g(t₀)) / Vol(g(t))) ^ (2 / n)`, `τ(t) = ∫_{t₀}^t a(s) ds`.
+$`a(t) = (\operatorname{Vol}(g(t_0)) / \operatorname{Vol}(g(t)))^{2 / n}`,
+$`\tau(t) = \int_{t_0}^t a(s) ds`.
 
-Since `d Vol(g(t)) / dt = -ρ(g(t)) Vol(g(t))`, the factor satisfies `a' = (2 / n) ρ a`. The
-normalized time `τ` is strictly increasing on `J`, with derivative `a`, and its inverse `σ` on the
-open set `τ(J)` has derivative `1 / a(σ)`. The family `ĝ(τ(t)) = a(t) g(t)` starts at
-`ĝ(0) = g(t₀)`, has constant volume `Vol(g(t₀))`, and solves the volume-normalized equation at
-every normalized time in `τ(J)`.
+Since $`d \operatorname{Vol}(g(t)) / dt = -\rho(g(t)) \operatorname{Vol}(g(t))`, the factor
+satisfies $`a' = (2 / n) \rho a`. The normalized time $`\tau` is strictly increasing on $`J`, with
+derivative $`a`, and its inverse $`\sigma` on the open set $`\tau(J)` has derivative
+$`1 / a(\sigma)`. The family $`\hat{g}(\tau(t)) = a(t) g(t)` starts at $`\hat{g}(0) = g(t_0)`, has
+constant volume $`\operatorname{Vol}(g(t_0))`, and solves the volume-normalized equation at every
+normalized time in $`\tau(J)`.
 
-In dimension zero Lean's `2 / 0 = 0` makes the normalized equation the unnormalized one; both are
+In dimension zero Lean's $`2 / 0 = 0` makes the normalized equation the unnormalized one; both are
 stationary there, since the Ricci tensor vanishes.
 
 ## Main definitions
 
-* `TauCeti.IsVolumeNormalizedRicciFlowAt`: the volume-normalized Ricci-flow equation at one time.
-* `TauCeti.volumeNormalizationFactor`: the factor `a(t)`.
-* `TauCeti.volumeNormalizedTime`: the normalized time `τ(t)`.
-* `TauCeti.volumeNormalizedFlow`: the normalized family `ĝ`, indexed by normalized time.
+* {forward}`TauCeti.IsVolumeNormalizedRicciFlowAt`: the volume-normalized Ricci-flow equation at one
+  time.
+* {forward}`TauCeti.volumeNormalizationFactor`: the factor $`a(t)`.
+* {forward}`TauCeti.volumeNormalizedTime`: the normalized time $`\tau(t)`.
+* {forward}`TauCeti.volumeNormalizedFlow`: the normalized family {forward_lean}`ĝ`, indexed by
+  normalized time.
 
 ## Main results
 
-* `TauCeti.isVolumeNormalizedRicciFlowAt_const`: an Einstein metric is a stationary solution of
-  the normalized flow.
-* `TauCeti.IsRicciFlowOn.hasDerivAt_volumeNormalizationFactor`: `a' = (2 / n) ρ a`.
-* `TauCeti.IsRicciFlowOn.strictMonoOn_volumeNormalizedTime`: the normalized time is strictly
-  increasing.
-* `TauCeti.IsRicciFlowOn.invFunOn_volumeNormalizedTime`: the inverse time change `σ` satisfies
-  `σ(τ(t)) = t` on `J`.
-* `TauCeti.IsRicciFlowOn.hasStrictDerivAt_invFunOn_volumeNormalizedTime`: `σ` has derivative
-  `1 / a(t)` at `τ(t)`.
-* `TauCeti.riemannianTotalVolume_volumeNormalizedFlow`: the normalized family has volume
-  `Vol(g(t₀))`.
-* `TauCeti.IsRicciFlowOn.volumeNormalizedFlow_zero`: the normalized family starts at `g(t₀)`.
-* `TauCeti.IsRicciFlowOn.isVolumeNormalizedRicciFlowAt_volumeNormalizedFlow`: the normalized family
-  solves the volume-normalized Ricci-flow equation.
+* {forward}`TauCeti.isVolumeNormalizedRicciFlowAt_const`: an Einstein metric is a stationary
+  solution of the normalized flow.
+* {forward}`TauCeti.IsRicciFlowOn.hasDerivAt_volumeNormalizationFactor`: $`a' = (2 / n) \rho a`.
+* {forward}`TauCeti.IsRicciFlowOn.strictMonoOn_volumeNormalizedTime`: the normalized time is
+  strictly increasing.
+* {forward}`TauCeti.IsRicciFlowOn.invFunOn_volumeNormalizedTime`: the inverse time change $`\sigma`
+  satisfies $`\sigma(\tau(t)) = t` on $`J`.
+* {forward}`TauCeti.IsRicciFlowOn.hasStrictDerivAt_invFunOn_volumeNormalizedTime`: $`\sigma` has
+  derivative $`1 / a(t)` at $`\tau(t)`.
+* {forward}`TauCeti.riemannianTotalVolume_volumeNormalizedFlow`: the normalized family has volume
+  $`\operatorname{Vol}(g(t_0))`.
+* {forward}`TauCeti.IsRicciFlowOn.volumeNormalizedFlow_zero`: the normalized family starts at
+  $`g(t_0)`.
+* {forward}`TauCeti.IsRicciFlowOn.isVolumeNormalizedRicciFlowAt_volumeNormalizedFlow`: the
+  normalized family solves the volume-normalized Ricci-flow equation.
 
 ## References
 
-* R. S. Hamilton, *Three-manifolds with positive Ricci curvature*, J. Differential Geom. 17
+* R. S. Hamilton, _Three-manifolds with positive Ricci curvature_, J. Differential Geom. 17
   (1982), 255–306.
-* P. Topping, *Lectures on the Ricci flow*, London Math. Soc. Lecture Note Ser. 325, Cambridge
+* P. Topping, _Lectures on the Ricci flow_, London Math. Soc. Lecture Note Ser. 325, Cambridge
   Univ. Press (2006), §1.2.3.
 -/
 
@@ -90,9 +98,9 @@ variable [T2Space M]
 
 variable (g : ℝ → ContMDiffRiemannianMetric I ∞ E (TangentSpace I : M → Type _))
 
-/-- A family satisfies the volume-normalized Ricci-flow equation at `t` when its metric derivative
-is `-2 Ric(g t) + (2 / n) ρ(g t) g t`, where `n` is the dimension and `ρ` the average scalar
-curvature. -/
+/-- A family satisfies the volume-normalized Ricci-flow equation at {lean}`t` when its metric
+derivative is $`-2 \operatorname{Ric}(g(t)) + (2 / n) \rho(g(t)) g(t)`, where $`n` is the dimension
+and $`\rho` the average scalar curvature. -/
 def IsVolumeNormalizedRicciFlowAt (t : ℝ) : Prop :=
   ∀ (x : M) (u v : TangentSpace I x),
     HasDerivAt (fun s ↦ (g s).inner x u v)
@@ -116,9 +124,10 @@ theorem IsVolumeNormalizedRicciFlowAt.hasDerivAt {t : ℝ} (h : IsVolumeNormaliz
         2 / (finrank ℝ E : ℝ) * (g t).averageScalarCurvature * (g t).inner x u v) t :=
   (isVolumeNormalizedRicciFlowAt_iff g).mp h x u v
 
-/-- **Einstein metrics are stationary normalized flows.** If `Ric(g₀) = c g₀` on a nonempty compact
-manifold, then the constant family at `g₀` solves the volume-normalized Ricci-flow equation at
-every time: its average scalar curvature is `n c`, so `-2 Ric(g₀) + (2 / n) ρ(g₀) g₀ = 0`. -/
+/-- *Einstein metrics are stationary normalized flows.* If $`\operatorname{Ric}(g_0) = c g_0` on a
+nonempty compact manifold, then the constant family at {lean}`g₀` solves the volume-normalized
+Ricci-flow equation at every time: its average scalar curvature is $`n c`, so
+$`-2 \operatorname{Ric}(g_0) + (2 / n) \rho(g_0) g_0 = 0`. -/
 theorem isVolumeNormalizedRicciFlowAt_const [Nonempty M]
     {g₀ : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)} {c : ℝ}
     (hRic : ∀ x, letI : RiemannianBundle (fun x : M ↦ TangentSpace I x) := ⟨g₀.toRiemannianMetric⟩;
@@ -149,21 +158,23 @@ section Normalization
 
 variable (g : ℝ → ContMDiffRiemannianMetric I ∞ E (TangentSpace I : M → Type _)) (t₀ : ℝ)
 
-/-- The volume normalization factor `a(t) = (Vol(g(t₀)) / Vol(g(t))) ^ (2 / n)`, which rescales
-`g(t)` to the volume of `g(t₀)`. -/
+/-- The volume normalization factor
+$`a(t) = (\operatorname{Vol}(g(t_0)) / \operatorname{Vol}(g(t)))^{2 / n}`, which rescales $`g(t)` to
+the volume of $`g(t_0)`. -/
 def volumeNormalizationFactor (t : ℝ) : ℝ :=
   (riemannianTotalVolume I (WithMetric (g t₀)) / riemannianTotalVolume I (WithMetric (g t))) ^
     (2 / (finrank ℝ E : ℝ))
 
-/-- The volume normalization factor is `(Vol(g(t₀)) / Vol(g(t))) ^ (2 / n)`. -/
+/-- The volume normalization factor is
+$`(\operatorname{Vol}(g(t_0)) / \operatorname{Vol}(g(t)))^{2 / n}`. -/
 theorem volumeNormalizationFactor_def (t : ℝ) :
     volumeNormalizationFactor g t₀ t =
       (riemannianTotalVolume I (WithMetric (g t₀)) /
         riemannianTotalVolume I (WithMetric (g t))) ^ (2 / (finrank ℝ E : ℝ)) :=
   (rfl)
 
-/-- The normalized time `τ(t) = ∫_{t₀}^t a(s) ds` of a metric family, where `a` is the volume
-normalization factor. -/
+/-- The normalized time $`\tau(t) = \int_{t_0}^t a(s) ds` of a metric family, where $`a` is the
+volume normalization factor. -/
 def volumeNormalizedTime (t : ℝ) : ℝ :=
   ∫ s in t₀..t, volumeNormalizationFactor g t₀ s
 
@@ -188,8 +199,8 @@ theorem volumeNormalizationFactor_pos (t : ℝ) : 0 < volumeNormalizationFactor 
 theorem volumeNormalizationFactor_self : volumeNormalizationFactor g t₀ t₀ = 1 := by
   simp [volumeNormalizationFactor_def, div_self riemannianTotalVolume_pos.ne']
 
-/-- In positive dimension, rescaling `g(t)` by the normalization factor gives it the volume of
-`g(t₀)`. -/
+/-- In positive dimension, rescaling $`g(t)` by the normalization factor gives it the volume of
+$`g(t_0)`. -/
 theorem riemannianTotalVolume_rescale_volumeNormalizationFactor (hn : finrank ℝ E ≠ 0)
     (t : ℝ) :
     riemannianTotalVolume I (WithMetric ((g t).rescale (fun _ ↦ volumeNormalizationFactor g t₀ t)
@@ -202,17 +213,17 @@ theorem riemannianTotalVolume_rescale_volumeNormalizationFactor (hn : finrank �
     ← Real.rpow_mul (div_pos riemannianTotalVolume_pos hV).le, hexp, Real.rpow_one,
     div_mul_cancel₀ _ hV.ne']
 
-/-- The volume-normalized family `ĝ(τ) = a(σ(τ)) g(σ(τ))`, indexed by normalized time `τ`. Here
-`a` is the volume normalization factor and `σ` is the inverse of the normalized time on the time
-set `J`, chosen by `Function.invFunOn`. -/
+/-- The volume-normalized family $`\hat{g}(\tau) = a(\sigma(\tau)) g(\sigma(\tau))`, indexed by
+normalized time {lean}`τ`. Here $`a` is the volume normalization factor and $`\sigma` is the inverse
+of the normalized time on the time set {lean}`J`, chosen by {name}`Function.invFunOn`. -/
 def volumeNormalizedFlow (J : Set ℝ) (τ : ℝ) :
     ContMDiffRiemannianMetric I ∞ E (TangentSpace I : M → Type _) :=
   (g (invFunOn (volumeNormalizedTime g t₀) J τ)).rescale
     (fun _ ↦ volumeNormalizationFactor g t₀ (invFunOn (volumeNormalizedTime g t₀) J τ))
     contMDiff_const fun _ ↦ volumeNormalizationFactor_pos g t₀ _
 
-/-- The normalized family at `τ` rescales the slice at the inverse normalized time `σ(τ)` by the
-normalization factor there. -/
+/-- The normalized family at {lean}`τ` rescales the slice at the inverse normalized time
+$`\sigma(\tau)` by the normalization factor there. -/
 theorem volumeNormalizedFlow_def (J : Set ℝ) (τ : ℝ) :
     volumeNormalizedFlow g t₀ J τ =
       (g (invFunOn (volumeNormalizedTime g t₀) J τ)).rescale
@@ -220,8 +231,8 @@ theorem volumeNormalizedFlow_def (J : Set ℝ) (τ : ℝ) :
         contMDiff_const fun _ ↦ volumeNormalizationFactor_pos g t₀ _ :=
   (rfl)
 
-/-- **The normalized family has constant volume.** In positive dimension, every slice of the
-volume-normalized family has the volume of `g(t₀)`. -/
+/-- *The normalized family has constant volume.* In positive dimension, every slice of the
+volume-normalized family has the volume of $`g(t_0)`. -/
 theorem riemannianTotalVolume_volumeNormalizedFlow (hn : finrank ℝ E ≠ 0) (J : Set ℝ)
     (τ : ℝ) :
     riemannianTotalVolume I (WithMetric (volumeNormalizedFlow g t₀ J τ)) =
@@ -231,9 +242,9 @@ theorem riemannianTotalVolume_volumeNormalizedFlow (hn : finrank ℝ E ≠ 0) (J
 
 variable {g} [T2Space M] {J : Set ℝ}
 
-/-- **Derivative of the normalization factor.** Along a Ricci flow on a nonempty compact
-manifold, the volume normalization factor satisfies `a' = (2 / n) ρ a` at every interior time,
-where `ρ` is the average scalar curvature. -/
+/-- *Derivative of the normalization factor.* Along a Ricci flow on a nonempty compact
+manifold, the volume normalization factor satisfies $`a' = (2 / n) \rho a` at every interior time,
+where $`\rho` is the average scalar curvature. -/
 theorem IsRicciFlowOn.hasDerivAt_volumeNormalizationFactor (hflow : IsRicciFlowOn g J)
     {t : ℝ} (ht : t ∈ interior J) :
     HasDerivAt (volumeNormalizationFactor g t₀)
@@ -258,7 +269,7 @@ theorem IsRicciFlowOn.hasDerivAt_volumeNormalizationFactor (hflow : IsRicciFlowO
 variable (hflow : IsRicciFlowOn g J) (hJ : IsOpen J) (hJc : J.OrdConnected) (ht₀ : t₀ ∈ J)
 include hflow hJ hJc ht₀
 
-/-- **Derivative of the normalized time.** On an open interval `J` of a Ricci flow containing
+/-- *Derivative of the normalized time.* On an open interval {lean}`J` of a Ricci flow containing
 the base time, the normalized time is strictly differentiable with derivative the normalization
 factor. -/
 theorem IsRicciFlowOn.hasStrictDerivAt_volumeNormalizedTime {t : ℝ} (ht : t ∈ J) :
@@ -280,15 +291,15 @@ theorem IsRicciFlowOn.strictMonoOn_volumeNormalizedTime :
     (fun t ht ↦ (hd t ht).continuousAt.continuousWithinAt)
     (fun t ht ↦ (hd t (interior_subset ht)).deriv ▸ volumeNormalizationFactor_pos g t₀ t)
 
-/-- The inverse `σ` of the normalized time on `J` inverts it at every time of `J`:
-`σ(τ(t)) = t`. -/
+/-- The inverse $`\sigma` of the normalized time on {lean}`J` inverts it at every time of {lean}`J`:
+$`\sigma(\tau(t)) = t`. -/
 theorem IsRicciFlowOn.invFunOn_volumeNormalizedTime {t : ℝ} (ht : t ∈ J) :
     invFunOn (volumeNormalizedTime g t₀) J (volumeNormalizedTime g t₀ t) = t :=
   (hflow.strictMonoOn_volumeNormalizedTime t₀ hJ hJc ht₀).injOn.leftInvOn_invFunOn ht
 
-/-- **The inverse time change.** On an open interval `J` of a Ricci flow containing the base time,
-the inverse `σ` of the normalized time on `J` is strictly differentiable at `τ(t)`, with
-derivative `1 / a(t)`. -/
+/-- *The inverse time change.* On an open interval {lean}`J` of a Ricci flow containing the base
+time, the inverse $`\sigma` of the normalized time on {lean}`J` is strictly differentiable at
+$`\tau(t)`, with derivative $`1 / a(t)`. -/
 theorem IsRicciFlowOn.hasStrictDerivAt_invFunOn_volumeNormalizedTime {t : ℝ} (ht : t ∈ J) :
     HasStrictDerivAt (invFunOn (volumeNormalizedTime g t₀) J) (volumeNormalizationFactor g t₀ t)⁻¹
       (volumeNormalizedTime g t₀ t) :=
@@ -296,24 +307,26 @@ theorem IsRicciFlowOn.hasStrictDerivAt_invFunOn_volumeNormalizedTime {t : ℝ} (
     (volumeNormalizationFactor_pos g t₀ t).ne' <| eventually_of_mem (hJ.mem_nhds ht)
       (hflow.strictMonoOn_volumeNormalizedTime t₀ hJ hJc ht₀).injOn.leftInvOn_invFunOn
 
-/-- At the normalized time `τ(t)` of a time `t ∈ J`, the normalized family is `a(t) g(t)`. -/
+/-- At the normalized time $`\tau(t)` of a time $`t \in J`, the normalized family is $`a(t) g(t)`.
+-/
 theorem IsRicciFlowOn.volumeNormalizedFlow_volumeNormalizedTime {t : ℝ} (ht : t ∈ J) :
     volumeNormalizedFlow g t₀ J (volumeNormalizedTime g t₀ t) =
       (g t).rescale (fun _ ↦ volumeNormalizationFactor g t₀ t) contMDiff_const
         fun _ ↦ volumeNormalizationFactor_pos g t₀ t := by
   rw [volumeNormalizedFlow_def, hflow.invFunOn_volumeNormalizedTime t₀ hJ hJc ht₀ ht]
 
-/-- **Initial normalization.** The normalized family starts at `ĝ(0) = g(t₀)`. -/
+/-- *Initial normalization.* The normalized family starts at $`\hat{g}(0) = g(t_0)`. -/
 theorem IsRicciFlowOn.volumeNormalizedFlow_zero : volumeNormalizedFlow g t₀ J 0 = g t₀ := by
   rw [← volumeNormalizedTime_self g t₀,
     hflow.volumeNormalizedFlow_volumeNormalizedTime t₀ hJ hJc ht₀ ht₀]
   ext x u v
   simp
 
-/-- **From the Ricci flow to the volume-normalized Ricci flow.** Let `g` be a Ricci flow on an
-open interval `J` of a nonempty compact manifold, and let `t₀ ∈ J`. Then the volume-normalized
-family `ĝ(τ(t)) = a(t) g(t)` solves the volume-normalized Ricci-flow equation
-`∂_τ ĝ = -2 Ric(ĝ) + (2 / n) ρ(ĝ) ĝ` at every normalized time `τ(t)`, `t ∈ J`. -/
+/-- *From the Ricci flow to the volume-normalized Ricci flow.* Let {lean}`g` be a Ricci flow on an
+open interval {lean}`J` of a nonempty compact manifold, and let $`t_0 \in J`. Then the
+volume-normalized family $`\hat{g}(\tau(t)) = a(t) g(t)` solves the volume-normalized Ricci-flow
+equation $`\partial_\tau \hat{g} = -2 \operatorname{Ric}(\hat{g}) + (2 / n) \rho(\hat{g}) \hat{g}`
+at every normalized time $`\tau(t)`, $`t \in J`. -/
 theorem IsRicciFlowOn.isVolumeNormalizedRicciFlowAt_volumeNormalizedFlow {τ : ℝ}
     (hτ : τ ∈ volumeNormalizedTime g t₀ '' J) :
     IsVolumeNormalizedRicciFlowAt (volumeNormalizedFlow g t₀ J) τ := by

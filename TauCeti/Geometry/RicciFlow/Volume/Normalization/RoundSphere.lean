@@ -8,15 +8,17 @@ module
 public import TauCeti.Geometry.RicciFlow.Volume.Normalization
 public import TauCeti.Geometry.Manifold.Riemannian.Sphere.Radius
 
+set_option doc.verso true
+
 /-!
 # Stationary normalized Ricci flow on round spheres
 
-The round `n`-sphere of radius `r` is Einstein with coefficient `(n - 1) / r²`.
+The round $`n`-sphere of radius $`r` is Einstein with coefficient $`(n - 1) / r^2`.
 Its constant metric family therefore satisfies the normalized equation.
 
 ## References
 
-* P. Topping, *Lectures on the Ricci Flow*, §1.2.3.
+* P. Topping, _Lectures on the Ricci Flow_, §1.2.3.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/

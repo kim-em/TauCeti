@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Geometry.RealAlgebraic.SignDetermination.Polynomial
 public import Mathlib.LinearAlgebra.Matrix.Rank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-! # Adapted sign matrices
 
@@ -15,20 +18,20 @@ independent. Selecting a basis of its rows gives a square invertible matrix, wit
 one query per candidate sign condition. Its inverse recovers the counts from the selected
 polynomial sign sums, provided the candidate columns cover the sample points.
 
-In particular, the realized sign conditions admit such an adapted matrix without any
-coverage or invertibility assumption, for any finite sample of monoid homomorphisms into an
-ordered ring (`exists_inv_fullMatrix_submatrix_mulVec_sign`) and so for polynomial sign sums.
-Empty sample sets and empty query tuples are included.
-The root specialization counts distinct roots, including repeated roots; for the zero
-polynomial it uses the empty root multiset, rather than its infinite zero set.
+In particular, the realized sign conditions admit such an adapted matrix without any coverage or
+invertibility assumption, for any finite sample of monoid homomorphisms into an ordered ring
+({forward (full := TauCeti.SignDetermination.exists_inv_fullMatrix_submatrix_mulVec_sign)}`exists_inv_fullMatrix_submatrix_mulVec_sign`)
+and so for polynomial sign sums. Empty sample sets and empty query tuples are included. The root
+specialization counts distinct roots, including repeated roots; for the zero polynomial it uses the
+empty root multiset, rather than its infinite zero set.
 
 ## References
 
 C. Cordwell, Y. K. Tan, A. Platzer,
-[*A Verified Decision Procedure for Univariate Real Arithmetic with the BKR Algorithm*]
+\[_A Verified Decision Procedure for Univariate Real Arithmetic with the BKR Algorithm_\]
 (https://doi.org/10.4230/LIPIcs.ITP.2021.14), ITP 2021, for adapted sign matrices.
 S. Basu, R. Pollack, M.-F. Roy,
-[*Algorithms in Real Algebraic Geometry*, second edition]
+\[_Algorithms in Real Algebraic Geometry_, second edition\]
 (https://doi.org/10.1007/3-540-33099-2), Chapter 10.
 -/
 
@@ -101,7 +104,7 @@ variable {S B R : Type*} [Fintype S] [CommMonoid B] [CommRing R] [LinearOrder R]
   [IsStrictOrderedRing R]
 
 open scoped Classical in
-/-- The realized sign words admit an invertible square restriction of `fullMatrix`, with one
+/-- The realized sign words admit an invertible square restriction of {name}`fullMatrix`, with one
 row per realized word, whose inverse recovers their counts from the sums of signs. -/
 theorem exists_inv_fullMatrix_submatrix_mulVec_sign (ev : S → B →* R) (q : J → B) :
     ∃ rows : {σ : J → SignType // 0 < occCount (fun a j => SignType.sign (ev a (q j))) σ} ↪
@@ -171,7 +174,7 @@ variable {R J : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
 open scoped Classical in
 /-- Selected Tarski queries recover precisely the realized sign counts at distinct roots.
-For `p = 0`, both the root sample and the collection of realized columns are empty. -/
+For $`p = 0`, both the root sample and the collection of realized columns are empty. -/
 theorem exists_inv_fullMatrix_submatrix_mulVec_tarskiQuery (p : R[X]) (Q : J → R[X]) :
     ∃ rows : {σ : J → SignType // 0 < Finset.signCount p.roots.toFinset Q σ} ↪ (J → Fin 3),
       IsUnit ((fullMatrix J).submatrix rows

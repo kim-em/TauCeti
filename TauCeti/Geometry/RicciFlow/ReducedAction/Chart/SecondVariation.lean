@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.RicciFlow.ReducedAction.Chart.Action
 public import TauCeti.Analysis.Calculus.Variational.QuadraticAction.SecondVariation
 
+set_option doc.verso true
+
 /-!
 # Coordinate second variation of the reduced action
 
@@ -17,7 +19,7 @@ square-time reduced action is given by the expanded quadratic second variation.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Proposition 6.43.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Proposition 6.43.
 * [LeanEval submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture)
 -/

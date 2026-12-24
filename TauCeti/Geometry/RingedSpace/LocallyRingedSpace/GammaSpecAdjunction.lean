@@ -6,17 +6,22 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.AlgebraicGeometry.GammaSpecAdjunction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Global sections of the Γ–Spec comparison
 
-`AlgebraicGeometry.LocallyRingedSpace.Γ_map_toΓSpec_comp` recovers the ring map inducing a
+{forward}`AlgebraicGeometry.LocallyRingedSpace.Γ_map_toΓSpec_comp` recovers the ring map inducing a
 morphism from a locally ringed space to an affine spectrum, using Mathlib's
-`Spec_Γ_naturality` and `AlgebraicGeometry.LocallyRingedSpace.Γ_Spec_left_triangle`.
-`AlgebraicGeometry.LocallyRingedSpace.toΓSpec_comp_locallyRingedSpaceMap_base_apply`
-computes the map on points as comap of `toΓSpecFun` along the same ring map.
-`AlgebraicGeometry.LocallyRingedSpace.stalkMap_toStalk_apply` computes the stalk maps of a morphism
-to an affine spectrum on the images of ring elements.
+{name (full := AlgebraicGeometry.Spec_Γ_naturality)}`Spec_Γ_naturality` and
+{name}`AlgebraicGeometry.LocallyRingedSpace.Γ_Spec_left_triangle`.
+{forward}`AlgebraicGeometry.LocallyRingedSpace.toΓSpec_comp_locallyRingedSpaceMap_base_apply`
+computes the map on points as comap of
+{forward_lean (ns := AlgebraicGeometry.LocallyRingedSpace)}`toΓSpecFun` along the same ring map.
+{forward}`AlgebraicGeometry.LocallyRingedSpace.stalkMap_toStalk_apply` computes the stalk maps of a
+morphism to an affine spectrum on the images of ring elements.
 -/
 
 public section
@@ -36,8 +41,9 @@ theorem toΓSpec_comp_locallyRingedSpaceMap_base_apply (X : LocallyRingedSpace.{
     Spec.locallyRingedSpaceMap_toHom, Spec.sheafedSpaceMap_hom_base]
   rfl
 
-/-- Pulling back global sections along the morphism to `Spec R` induced by `f` recovers `f`
-under the canonical identification of the global sections of `Spec R` with `R`. -/
+/-- Pulling back global sections along the morphism to {lean}`Spec R` induced by {lean}`f` recovers
+{lean}`f` under the canonical identification of the global sections of {lean}`Spec R` with
+{lean}`R`. -/
 -- Match before simplifying the counit and the pullback of the composite.
 @[simp↓, reassoc (attr := simp↓)]
 theorem Γ_map_toΓSpec_comp (X : LocallyRingedSpace.{u}) {R : CommRingCat.{u}}
@@ -51,8 +57,8 @@ theorem Γ_map_toΓSpec_comp (X : LocallyRingedSpace.{u}) {R : CommRingCat.{u}}
       exact congrArg (toSpecΓ R ≫ ·) ((congrArg Γ.map op_comp).trans (Γ.map_comp _ _))
     _ = _ := by rw [← Spec_Γ_naturality_assoc, htriangle, Category.comp_id]
 
-/-- On stalks, a morphism to `Spec R` sends the image of `r : R` in a stalk of `Spec R` to the
-germ of the pullback of `r`, seen as a global section of `Spec R`. -/
+/-- On stalks, a morphism to {lean}`Spec R` sends the image of $`r : R` in a stalk of {lean}`Spec R`
+to the germ of the pullback of {lean}`r`, seen as a global section of {lean}`Spec R`. -/
 theorem stalkMap_toStalk_apply {X : LocallyRingedSpace.{u}} {R : CommRingCat.{u}}
     (g : X ⟶ Spec.locallyRingedSpaceObj R) (x : X) (r : R) :
     g.stalkMap x (StructureSheaf.toStalk R (g.base x) r) =

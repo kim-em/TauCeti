@@ -13,25 +13,31 @@ import TauCeti.LinearAlgebra.TensorProduct.IntegralRay
 import TauCeti.LinearAlgebra.TensorProduct.Tower
 import TauCeti.LinearAlgebra.TensorProduct.ScalarExtension
 
+set_option doc.verso true
+
 /-!
 # Ray multipliers and integral normals of a skew lattice datum
 
-For a nonzero vector `n` in the lattice `N` of a `TauCeti.SkewLatticeDatum`, the ray
-`ℝ_{>0} n` meets the finite-index sublattice `N°` in the positive integer multiples of a unique
-primitive element of `N°`, called `SkewLatticeDatum.rayGenerator d n`. The positive rational
-multiplier `SkewLatticeDatum.rayMultiplier d n` (`κ(n)`) satisfies
-`κ(n) • (1 ⊗ₜ n) = 1 ⊗ₜ (rayGenerator d n)` in `ℚ ⊗[ℤ] N`.
+For a nonzero vector $`n` in the lattice $`N` of a {name}`TauCeti.SkewLatticeDatum`, the ray
+$`\mathbb{R}_{>0} n` meets the finite-index sublattice $`N^\circ` in the positive integer multiples
+of a unique primitive element of $`N^\circ`, called {forward}`TauCeti.SkewLatticeDatum.rayGenerator`
+applied to $`d` and $`n`. The positive rational multiplier
+{forward}`TauCeti.SkewLatticeDatum.rayMultiplier` applied to $`d` and $`n` ($`\kappa(n)`) satisfies
+$`\kappa(n) \cdot (1 \otimes n) = 1 \otimes \operatorname{rayGenerator}(d, n)` in
+$`\mathbb{Q} \otimes_{\mathbb{Z}} N`.
 
-When `n` is primitive in `N`, `κ(n)` is the least positive integer `k` with `k • n ∈ N°`, so
-`κ(n) ∈ ℕ_{>0}`. For any positive rational rescaling `t n ∈ N`, `κ(t n) = κ(n) / t`. When
-`n ∈ N_uf`, the pairing `{-, κ(n) n}` takes integer values on all of `N`, giving the integral
-normal `SkewLatticeDatum.integralNormal d n : Module.Dual ℤ N`.
+When $`n` is primitive in $`N`, $`\kappa(n)` is the least positive integer $`k` with
+$`k \cdot n \in N^\circ`, so $`\kappa(n) \in \mathbb{N}_{>0}`. For any positive rational rescaling
+$`t n \in N`, $`\kappa(t n) = \kappa(n) / t`. When $`n \in N_{\mathrm{uf}}`, the pairing
+$`\{-, \kappa(n) n\}` takes integer values on all of $`N`, giving the integral normal
+{forward}`TauCeti.SkewLatticeDatum.integralNormal` applied to $`d` and $`n`, an element of
+{name}`Module.Dual` ℤ N.
 
 ## References
 
-* M. Gross, P. Hacking, S. Keel, and M. Kontsevich, *Canonical bases for cluster algebras*,
+* M. Gross, P. Hacking, S. Keel, and M. Kontsevich, _Canonical bases for cluster algebras_,
   J. Amer. Math. Soc. 31 (2018), 497–608, §1.1.
-* T. Nakanishi, *Cluster algebras and scattering diagrams*, MSJ Memoirs 41, Mathematical
+* T. Nakanishi, _Cluster algebras and scattering diagrams_, MSJ Memoirs 41, Mathematical
   Society of Japan, 2023, §§1–3.
 -/
 
@@ -45,7 +51,7 @@ namespace TauCeti.SkewLatticeDatum
 
 variable {N : Type*} [AddCommGroup N] [Module.Finite ℤ N] [Module.Free ℤ N]
 
-/-- The order of the class of `p` in the finite quotient `N ⧸ N°`. -/
+/-- The order of the class of {lean}`p` in the finite quotient $`N / N^\circ`. -/
 private abbrev dualQuotientOrder (d : SkewLatticeDatum N) (p : N) : ℕ :=
   addOrderOf (Submodule.Quotient.mk p : N ⧸ d.dualSublattice)
 
@@ -68,8 +74,8 @@ section RayDefinitions
 
 variable (d : SkewLatticeDatum N)
 
-/-- The positive rational multiplier `κ(n)` such that `ℝ_{>0} n ∩ N° = ℕ_{>0} κ(n) n`,
-extended by `0` at `n = 0`. -/
+/-- The positive rational multiplier $`\kappa(n)` such that
+$`\mathbb{R}_{>0} n \cap N^\circ = \mathbb{N}_{>0} \kappa(n) n`, extended by $`0` at $`n = 0`. -/
 def rayMultiplier (n : N) : ℚ :=
   letI := Classical.propDecidable
   if hn : n = 0 then 0
@@ -77,7 +83,8 @@ def rayMultiplier (n : N) : ℚ :=
     let h := exists_eq_nsmul_isPrimitive hn
     (dualQuotientOrder d h.choose_spec.choose : ℚ) / (h.choose : ℚ)
 
-/-- The primitive generator of `ℝ_{>0} n ∩ N°` in `N°`, extended by `0` at `n = 0`. -/
+/-- The primitive generator of $`\mathbb{R}_{>0} n \cap N^\circ` in $`N^\circ`, extended by $`0` at
+$`n = 0`. -/
 def rayGenerator (n : N) : d.dualSublattice :=
   letI := Classical.propDecidable
   if hn : n = 0 then 0
@@ -86,8 +93,8 @@ def rayGenerator (n : N) : d.dualSublattice :=
     ⟨dualQuotientOrder d h.choose_spec.choose • h.choose_spec.choose,
       dualQuotientOrder_smul_mem d _⟩
 
-/-- Computing `rayGenerator` and `rayMultiplier` from any decomposition `n = c • p` with
-`0 < c` and `IsPrimitive p`. -/
+/-- Computing {name}`rayGenerator` and {name}`rayMultiplier` from any decomposition $`n = c \cdot p`
+with $`0 < c` and {lean}`IsPrimitive p`. -/
 private theorem ray_eq_of_isPrimitive_smul {n p : N} {c : ℕ} (hc : 0 < c) (hp : IsPrimitive p)
     (hnp : n = c • p) :
     (d.rayGenerator n : N) = dualQuotientOrder d p • p ∧
@@ -114,34 +121,34 @@ private theorem ray_eq_of_isPrimitive_smul {n p : N} {c : ℕ} (hc : 0 < c) (hp 
   rw [hpp']
   exact ⟨rfl, congrArg (fun k : ℕ ↦ (dualQuotientOrder d p : ℚ) / k) hcc'⟩
 
-/-- At `n = 0`, `rayMultiplier` is `0`. -/
+/-- At $`n = 0`, {name}`rayMultiplier` is $`0`. -/
 @[simp]
 theorem rayMultiplier_zero : d.rayMultiplier 0 = 0 := by
   unfold rayMultiplier
   simp only [↓reduceDIte]
 
-/-- At `n = 0`, `rayGenerator` is `0`. -/
+/-- At $`n = 0`, {name}`rayGenerator` is $`0`. -/
 @[simp]
 theorem rayGenerator_zero : d.rayGenerator 0 = 0 := by
   unfold rayGenerator
   simp only [↓reduceDIte]
 
-/-- For nonzero `n`, `κ(n) > 0`. -/
+/-- For nonzero {lean}`n`, $`\kappa(n) > 0`. -/
 theorem rayMultiplier_pos {n : N} (hn : n ≠ 0) : 0 < d.rayMultiplier n := by
   obtain ⟨c, p, hc, hp, hnp⟩ := exists_eq_nsmul_isPrimitive hn
   rw [(d.ray_eq_of_isPrimitive_smul hc hp hnp).2]
   exact div_pos (Nat.cast_pos.mpr (dualQuotientOrder_pos d p)) (Nat.cast_pos.mpr hc)
 
-/-- For nonzero `n`, `κ(n) ≠ 0`. -/
+/-- For nonzero {lean}`n`, $`\kappa(n) \ne 0`. -/
 theorem rayMultiplier_ne_zero {n : N} (hn : n ≠ 0) : d.rayMultiplier n ≠ 0 :=
   (d.rayMultiplier_pos hn).ne'
 
-/-- `rayMultiplier n` is zero if and only if `n = 0`. -/
+/-- {lean}`d.rayMultiplier n` is zero if and only if $`n = 0`. -/
 @[simp]
 theorem rayMultiplier_eq_zero_iff (n : N) : d.rayMultiplier n = 0 ↔ n = 0 :=
   ⟨not_imp_not.mp d.rayMultiplier_ne_zero, fun h ↦ h ▸ d.rayMultiplier_zero⟩
 
-/-- `rayGenerator n` is zero if and only if `n = 0`. -/
+/-- {lean}`d.rayGenerator n` is zero if and only if $`n = 0`. -/
 @[simp]
 theorem rayGenerator_eq_zero_iff (n : N) : d.rayGenerator n = 0 ↔ n = 0 := by
   rw [← ZeroMemClass.coe_eq_zero]
@@ -155,7 +162,8 @@ theorem rayGenerator_eq_zero_iff (n : N) : d.rayGenerator n = 0 ↔ n = 0 := by
     exact (dualQuotientOrder_pos d p).ne'
       (Int.natCast_eq_zero.mp (hp.zsmul_left_injective hmul))
 
-/-- There exist positive integers `a, b` with `b • rayGenerator d n = a • n` and `κ(n) = a / b`. -/
+/-- There exist positive integers $`a, b` with
+$`b \cdot \operatorname{rayGenerator}(d, n) = a \cdot n` and $`\kappa(n) = a / b`. -/
 theorem exists_pos_nsmul_rayGenerator_eq {n : N} (hn : n ≠ 0) :
     ∃ a b : ℕ, 0 < a ∧ 0 < b ∧ b • (d.rayGenerator n : N) = a • n ∧
       d.rayMultiplier n = (a : ℚ) / (b : ℚ) := by
@@ -164,8 +172,8 @@ theorem exists_pos_nsmul_rayGenerator_eq {n : N} (hn : n ≠ 0) :
   refine ⟨dualQuotientOrder d p, c, dualQuotientOrder_pos d p, hc, ?_, hκ⟩
   rw [hgen, hnp, smul_smul, smul_smul, mul_comm]
 
-/-- A vector `y ∈ N°` is a positive rational multiple of `n` if and only if `y` is a
-positive natural multiple of `rayGenerator d n`. -/
+/-- A vector $`y \in N^\circ` is a positive rational multiple of {lean}`n` if and only if {lean}`y`
+is a positive natural multiple of {lean}`rayGenerator d n`. -/
 theorem mem_dualSublattice_and_pos_smul_iff (n y : N) :
     (y ∈ d.dualSublattice ∧ ∃ a b : ℕ, 0 < a ∧ 0 < b ∧ b • y = a • n) ↔
       ∃ t : ℕ, 0 < t ∧ y = t • (d.rayGenerator n : N) := by
@@ -196,7 +204,7 @@ theorem mem_dualSublattice_and_pos_smul_iff (n y : N) :
     exact ⟨d.dualSublattice.nsmul_mem (d.rayGenerator n).property t,
       ⟨t * a, b, Nat.mul_pos ht ha, hb, by rw [smul_comm, hgen, mul_smul]⟩⟩
 
-/-- For nonzero `n`, the ray generator is primitive in the dual sublattice. -/
+/-- For nonzero {lean}`n`, the ray generator is primitive in the dual sublattice. -/
 theorem rayGenerator_isPrimitive {n : N} (hn : n ≠ 0) : IsPrimitive (d.rayGenerator n) := by
   have hne : d.rayGenerator n ≠ 0 := fun h ↦ hn ((d.rayGenerator_eq_zero_iff n).mp h)
   obtain ⟨m, p, hm, hp, hgen⟩ := exists_eq_nsmul_isPrimitive hne
@@ -210,8 +218,8 @@ theorem rayGenerator_isPrimitive {n : N} (hn : n ≠ 0) : IsPrimitive (d.rayGene
   rw [hp.eq_one_of_eq_nsmul hpt, one_nsmul] at hpt
   exact hpt ▸ hp
 
-/-- Extending scalars to a characteristic-zero division ring, multiplication by `κ(n)` takes the
-image of `n` to the image of its ray generator. -/
+/-- Extending scalars to a characteristic-zero division ring, multiplication by $`\kappa(n)` takes
+the image of {lean}`n` to the image of its ray generator. -/
 theorem rayMultiplier_smul_tmul {R : Type*} [DivisionRing R] [CharZero R] (n : N) :
     (d.rayMultiplier n : R) • (1 ⊗ₜ[ℤ] n : R ⊗[ℤ] N) = 1 ⊗ₜ[ℤ] (d.rayGenerator n : N) := by
   by_cases hn : n = 0
@@ -224,8 +232,8 @@ theorem rayMultiplier_smul_tmul {R : Type*} [DivisionRing R] [CharZero R] (n : N
       (Nat.cast_commute b _).eq, div_mul_cancel₀ _ hbR]
     exact TensorProduct.natCast_smul_one_tmul_eq_of_nsmul_eq ℤ R hgen.symm
 
-/-- The real ray `ℝ_{>0} n` meets `N°` in the positive integer multiples of `κ(n) n`
-inside `ℝ ⊗[ℤ] N`. -/
+/-- The real ray $`\mathbb{R}_{>0} n` meets $`N^\circ` in the positive integer multiples of
+$`\kappa(n) n` inside $`\mathbb{R} \otimes_{\mathbb{Z}} N`. -/
 theorem real_ray_inter_dualSublattice_iff (n : N) (v : ℝ ⊗[ℤ] N) :
     ((∃ y ∈ d.dualSublattice, (1 ⊗ₜ[ℤ] y : ℝ ⊗[ℤ] N) = v) ∧
       (∃ r : ℝ, 0 < r ∧ v = r • (1 ⊗ₜ[ℤ] n))) ↔
@@ -247,8 +255,9 @@ theorem real_ray_inter_dualSublattice_iff (n : N) (v : ℝ ⊗[ℤ] N) :
       mul_pos (Nat.cast_pos.mpr ht) (Rat.cast_pos.mpr (d.rayMultiplier_pos hn)),
       (mul_smul _ _ _).symm⟩
 
-/-- The ray multiplier `κ(n)` is uniquely determined by `ℝ_{>0} n ∩ N° = ℕ_{>0} κ(n) n`
-in `ℝ ⊗[ℤ] N`. -/
+/-- The ray multiplier $`\kappa(n)` is uniquely determined by
+$`\mathbb{R}_{>0} n \cap N^\circ = \mathbb{N}_{>0} \kappa(n) n` in
+$`\mathbb{R} \otimes_{\mathbb{Z}} N`. -/
 theorem eq_rayMultiplier_of_real_ray_inter {n : N} (hn : n ≠ 0) {q : ℚ} (hq : 0 < q)
     (h : ∀ v : ℝ ⊗[ℤ] N,
       ((∃ y ∈ d.dualSublattice, (1 ⊗ₜ[ℤ] y : ℝ ⊗[ℤ] N) = v) ∧
@@ -287,24 +296,28 @@ private theorem ray_eq_of_isPrimitive {n : N} (hp : IsPrimitive n) :
   simpa only [Nat.cast_one, div_one] using
     d.ray_eq_of_isPrimitive_smul one_pos hp (one_nsmul n).symm
 
-/-- If `n` is primitive in `N`, then `κ(n)` is an integer (`den = 1`). -/
+/-- If {lean}`n` is primitive in {lean}`N`, then $`\kappa(n)` is an integer
+({lean}`(d.rayMultiplier n).den = 1`). -/
 theorem rayMultiplier_den_eq_one_of_isPrimitive {n : N} (hp : IsPrimitive n) :
     (d.rayMultiplier n).den = 1 := by
   rw [(d.ray_eq_of_isPrimitive hp).2, Rat.den_natCast]
 
-/-- If `n` is primitive in `N`, then `rayGenerator d n = (κ(n).num) • n`. -/
+/-- If {lean}`n` is primitive in {lean}`N`, then
+$`\operatorname{rayGenerator}(d, n) = \operatorname{num}(\kappa(n)) \cdot n`. -/
 theorem rayGenerator_eq_zsmul_of_isPrimitive {n : N} (hp : IsPrimitive n) :
     (d.rayGenerator n : N) = (d.rayMultiplier n).num • n := by
   obtain ⟨hgen, hκ⟩ := d.ray_eq_of_isPrimitive hp
   rw [hgen, hκ, Rat.num_natCast, natCast_zsmul]
 
-/-- For primitive `n`, `κ(n)` is a positive natural number `k` and `rayGenerator d n = k • n`. -/
+/-- For primitive {lean}`n`, $`\kappa(n)` is a positive natural number $`k` and
+$`\operatorname{rayGenerator}(d, n) = k \cdot n`. -/
 theorem exists_pos_nat_rayMultiplier_of_isPrimitive {n : N} (hp : IsPrimitive n) :
     ∃ k : ℕ, 0 < k ∧ d.rayMultiplier n = k ∧ (d.rayGenerator n : N) = k • n :=
   ⟨dualQuotientOrder d n, dualQuotientOrder_pos d n, (d.ray_eq_of_isPrimitive hp).2,
     (d.ray_eq_of_isPrimitive hp).1⟩
 
-/-- On a primitive vector `n`, `κ(n)` equals the least positive integer `k` with `k • n ∈ N°`. -/
+/-- On a primitive vector {lean}`n`, $`\kappa(n)` equals the least positive integer {lean}`k` with
+$`k \cdot n \in N^\circ`. -/
 theorem rayMultiplier_eq_of_isPrimitive_of_isLeast {n : N} (hp : IsPrimitive n) {k : ℕ}
     (hk : IsLeast {m : ℕ | 0 < m ∧ m • n ∈ d.dualSublattice} k) :
     d.rayMultiplier n = k := by
@@ -315,7 +328,7 @@ theorem rayMultiplier_eq_of_isPrimitive_of_isLeast {n : N} (hp : IsPrimitive n) 
     Nat.le_of_dvd hkpos ((nsmul_mem_dualSublattice_iff_dvd d n k).mp hkmem)
   rw [(d.ray_eq_of_isPrimitive hp).2, le_antisymm hge hle]
 
-/-- Equal positive multiples have the same `rayGenerator`. -/
+/-- Equal positive multiples have the same {name}`rayGenerator`. -/
 theorem rayGenerator_eq_of_pos_nsmul_eq {m n : N} {a b : ℕ} (ha : 0 < a) (hb : 0 < b)
     (h : a • m = b • n) : d.rayGenerator m = d.rayGenerator n := by
   by_cases hn : n = 0
@@ -340,7 +353,7 @@ theorem rayGenerator_eq_of_pos_nsmul_eq {m n : N} {a b : ℕ} (ha : 0 < a) (hb :
     rw [(d.ray_eq_of_isPrimitive_smul hc₁ hp₁ hm_eq).1,
       (d.ray_eq_of_isPrimitive_smul hc₂ hp₂ hn_eq).1, hpp]
 
-/-- Scaling law for `rayMultiplier` under `a • m = b • n` (`a, b > 0`). -/
+/-- Scaling law for {name}`rayMultiplier` under $`a \cdot m = b \cdot n` ($`a, b > 0`). -/
 theorem rayMultiplier_of_pos_nsmul_eq {m n : N} {a b : ℕ} (ha : 0 < a) (hb : 0 < b)
     (h : a • m = b • n) : d.rayMultiplier m = (a : ℚ) / (b : ℚ) * d.rayMultiplier n := by
   by_cases hn : n = 0
@@ -358,13 +371,14 @@ theorem rayMultiplier_of_pos_nsmul_eq {m n : N} {a b : ℕ} (ha : 0 < a) (hb : 0
     rw [mul_smul, mul_smul, ← hQ, smul_comm (d.rayMultiplier m), hgen, hgen,
       d.rayGenerator_eq_of_pos_nsmul_eq ha hb h]
 
-/-- For a positive natural multiplier `k > 0`, `κ(k • n) = κ(n) / k`. -/
+/-- For a positive natural multiplier $`k > 0`, $`\kappa(k \cdot n) = \kappa(n) / k`. -/
 theorem rayMultiplier_nsmul {n : N} {k : ℕ} (hk : 0 < k) :
     d.rayMultiplier (k • n) = d.rayMultiplier n / (k : ℚ) := by
   have h := d.rayMultiplier_of_pos_nsmul_eq one_pos hk (one_nsmul (k • n))
   rw [h, Nat.cast_one, one_div, inv_mul_eq_div]
 
-/-- For a positive rational `t` with `1 ⊗ₜ m = t • (1 ⊗ₜ n)` in `ℚ ⊗[ℤ] N`, `κ(m) = κ(n) / t`. -/
+/-- For a positive rational {lean}`t` with {lean}`(1 ⊗ₜ[ℤ] m : ℚ ⊗[ℤ] N) = t • (1 ⊗ₜ[ℤ] n)` in
+$`\mathbb{Q} \otimes_{\mathbb{Z}} N`, $`\kappa(m) = \kappa(n) / t`. -/
 theorem rayMultiplier_of_rat_smul_tmul {m n : N} {t : ℚ} (ht : 0 < t)
     (h : (1 ⊗ₜ[ℤ] m : ℚ ⊗[ℤ] N) = t • (1 ⊗ₜ[ℤ] n)) :
     d.rayMultiplier m = d.rayMultiplier n / t := by
@@ -385,7 +399,7 @@ theorem rayMultiplier_of_rat_smul_tmul {m n : N} {t : ℚ} (ht : 0 < t)
 
 section IntegralNormal
 
-/-- If `n ∈ N_uf`, then `rayGenerator d n` also lies in `N_uf`. -/
+/-- If $`n \in N_{\mathrm{uf}}`, then {lean}`rayGenerator d n` also lies in $`N_{\mathrm{uf}}`. -/
 theorem rayGenerator_mem_unfrozen {n : N} (hn : n ∈ d.unfrozen) :
     (d.rayGenerator n : N) ∈ d.unfrozen := by
   by_cases hn0 : n = 0
@@ -393,7 +407,7 @@ theorem rayGenerator_mem_unfrozen {n : N} (hn : n ∈ d.unfrozen) :
   · obtain ⟨a, _, _, hb, hgen, _⟩ := d.exists_pos_nsmul_rayGenerator_eq hn0
     exact d.mem_unfrozen_of_nsmul_mem hb.ne' (hgen ▸ d.unfrozen.nsmul_mem hn a)
 
-/-- `{x, rayGenerator d n} = κ(n) * {x, n}` for all `x, n ∈ N`. -/
+/-- $`\{x, \operatorname{rayGenerator}(d, n)\} = \kappa(n) \cdot \{x, n\}` for all $`x, n \in N`. -/
 theorem form_rayGenerator_eq_rayMultiplier_mul (x n : N) :
     d.form x (d.rayGenerator n : N) = d.rayMultiplier n * d.form x n := by
   by_cases hn : n = 0
@@ -408,42 +422,45 @@ theorem form_rayGenerator_eq_rayMultiplier_mul (x n : N) :
       _ = (b : ℚ) * (d.rayMultiplier n * d.form x n) := by
           rw [hκ, ← mul_assoc, mul_div_cancel₀ _ hbQ]
 
-/-- For `n ∈ N_uf`, `{x, rayGenerator d n}` is an integer for every `x ∈ N`. -/
+/-- For $`n \in N_{\mathrm{uf}}`, $`\{x, \operatorname{rayGenerator}(d, n)\}` is an integer for
+every $`x \in N`. -/
 theorem form_rayGenerator_den_eq_one (x : N) {n : N} (hn : n ∈ d.unfrozen) :
     (d.form x (d.rayGenerator n : N)).den = 1 :=
   d.form_unfrozen_inf_dualSublattice_den_eq_one x
     ⟨d.rayGenerator_mem_unfrozen hn, (d.rayGenerator n).property⟩
 
-/-- For `n ∈ N_uf`, `κ(n) * {x, n}` is an integer for every `x ∈ N`. -/
+/-- For $`n \in N_{\mathrm{uf}}`, $`\kappa(n) \cdot \{x, n\}` is an integer for every $`x \in N`. -/
 theorem rayMultiplier_mul_form_den_eq_one (x : N) {n : N} (hn : n ∈ d.unfrozen) :
     (d.rayMultiplier n * d.form x n).den = 1 := by
   rw [← d.form_rayGenerator_eq_rayMultiplier_mul]
   exact d.form_rayGenerator_den_eq_one x hn
 
-/-- For `n ∈ N_uf`, the integral normal `{-, κ(n) n} : Hom(N, ℤ)`. -/
+/-- For $`n \in N_{\mathrm{uf}}`, the integral normal
+$`\{-, \kappa(n) n\} : \operatorname{Hom}(N, \mathbb{Z})`. -/
 def integralNormal (n : d.unfrozen) : Module.Dual ℤ N :=
   d.integralFlip ⟨d.rayGenerator n.val, d.rayGenerator_mem_unfrozen n.property,
     (d.rayGenerator n.val).property⟩
 
-/-- Evaluating `integralNormal d n` on `x` gives `{x, rayGenerator d n}`. -/
+/-- Evaluating {lean}`integralNormal d n` on {lean}`x` gives
+$`\{x, \operatorname{rayGenerator}(d, n)\}`. -/
 theorem intCast_integralNormal_eq_form_rayGenerator (n : d.unfrozen) (x : N) :
     (d.integralNormal n x : ℚ) = d.form x (d.rayGenerator n.val : N) :=
   d.intCast_integralFlip_apply _ x
 
-/-- Evaluating `integralNormal d n` on `x` gives `κ(n) * {x, n}`. -/
+/-- Evaluating {lean}`integralNormal d n` on {lean}`x` gives $`\kappa(n) \cdot \{x, n\}`. -/
 @[simp]
 theorem intCast_integralNormal_apply (n : d.unfrozen) (x : N) :
     (d.integralNormal n x : ℚ) = d.rayMultiplier n.val * d.form x n.val := by
   rw [d.intCast_integralNormal_eq_form_rayGenerator n x, d.form_rayGenerator_eq_rayMultiplier_mul]
 
-/-- The image of `integralNormal d n` in `M°` pairs with `x` to give
-`κ(n) ⟨x, directedNormal d n⟩`. -/
+/-- The image of {lean}`integralNormal d n` in $`M^\circ` pairs with {lean}`x` to give
+$`\kappa(n) \langle x, \operatorname{directedNormal}(d, n) \rangle`. -/
 theorem pair_dualRestrict_integralNormal (n : d.unfrozen) (x : N) :
     d.pair x (d.dualSublattice.dualRestrict (d.integralNormal n)) =
       d.rayMultiplier n.val * d.pair x (d.directedNormal n) := by
   rw [d.pair_dualRestrict, d.intCast_integralNormal_apply, d.pair_directedNormal]
 
-/-- `integralNormal d n` annihilates `n`. -/
+/-- {lean}`integralNormal d n` annihilates {lean}`n`. -/
 @[simp]
 theorem integralNormal_apply_self (n : d.unfrozen) : d.integralNormal n n.val = 0 := by
   apply Int.cast_injective (α := ℚ)
@@ -483,13 +500,13 @@ private theorem Equiv.ray_map {d₁ : SkewLatticeDatum N₁} {d₂ : SkewLattice
   rw [hgen₂, hgen₁, hκ₂, hκ₁, e.dualQuotientOrder_map, map_nsmul]
   exact ⟨rfl, rfl⟩
 
-/-- Isomorphisms of skew lattice data preserve `rayGenerator`. -/
+/-- Isomorphisms of skew lattice data preserve {name}`rayGenerator`. -/
 theorem Equiv.rayGenerator_map {d₁ : SkewLatticeDatum N₁} {d₂ : SkewLatticeDatum N₂}
     (e : d₁.Equiv d₂) (n : N₁) :
     (d₂.rayGenerator (e n) : N₂) = e (d₁.rayGenerator n : N₁) :=
   (e.ray_map n).1
 
-/-- Isomorphisms of skew lattice data preserve `rayMultiplier`. -/
+/-- Isomorphisms of skew lattice data preserve {name}`rayMultiplier`. -/
 theorem Equiv.rayMultiplier_map {d₁ : SkewLatticeDatum N₁} {d₂ : SkewLatticeDatum N₂}
     (e : d₁.Equiv d₂) (n : N₁) : d₂.rayMultiplier (e n) = d₁.rayMultiplier n :=
   (e.ray_map n).2

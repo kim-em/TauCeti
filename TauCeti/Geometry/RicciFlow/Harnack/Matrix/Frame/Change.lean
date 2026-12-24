@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.RicciFlow.Harnack.Matrix.Basic
 public import TauCeti.Geometry.RicciFlow.Harnack.Matrix.CoordinateChange
 
+set_option doc.verso true
+
 /-!
 # Frame independence of Hamilton's matrix
 
@@ -17,7 +19,7 @@ The positivity condition is independent of the orthonormal basis.
 
 ## References
 
-* B. Chow et al., *The Ricci Flow: Techniques and Applications, Part II*, §15.4.5.
+* B. Chow et al., _The Ricci Flow: Techniques and Applications, Part II_, §15.4.5.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/

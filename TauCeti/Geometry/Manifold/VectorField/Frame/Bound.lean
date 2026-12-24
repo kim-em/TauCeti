@@ -11,41 +11,47 @@ public import TauCeti.Geometry.Manifold.VectorField.Frame.Deriv
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import TauCeti.Geometry.Manifold.ExtChartAt.Image
 import TauCeti.Geometry.Manifold.MFDeriv.IsInvertible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chart derivatives are bounded by derivatives along a frame
 
-Let `M` be a boundaryless manifold modelled on a real normed space `E`, and let
-`V : ι → Π x, TangentSpace I x` be a smooth frame on an open set `U` (`IsLocalFrameOn I E ∞ V U`)
-indexed by a finite type: the vectors `V j x` form a basis of the tangent space at every point
-`x ∈ U`. For a function `f : M → F` into a normed space which is smooth on `U`, the *frame
-derivatives* `L_w f = L_{j₁} ⋯ L_{jₙ} f` along words `w = [j₁, …, jₙ]` in `ι`
-(`TauCeti.frameDerivWord`) are again smooth on `U`.
+Let $`M` be a boundaryless manifold modelled on a real normed space $`E`, and let
+$`V : \iota \to \Pi_x \operatorname{TangentSpace}(I, x)` be a smooth frame on an open set $`U`
+({name}`IsLocalFrameOn` with $`I`, $`E`, $`\infty`, $`V`, $`U`) indexed by a finite type: the
+vectors $`V(j, x)` form a basis of the tangent space at every point $`x \in U`. For a function
+$`f : M \to F` into a normed space which is smooth on $`U`, the *frame derivatives*
+$`L_w f = L_{j_1} \cdots L_{j_n} f` along words $`w = [j_1, \ldots, j_n]` in $`\iota`
+({name}`TauCeti.frameDerivWord`) are again smooth on $`U`.
 
-The main result bounds the coordinate derivatives of `f` by its frame derivatives:
-for a chart `ψ = extChartAt I x`, an order `k` and a compact set `K` in the chart target with
-`ψ⁻¹ K ⊆ U`, there is a constant `C`, independent of `f`, with
-`‖D^k (f ∘ ψ⁻¹) y‖ ≤ C * c` for every `y ∈ K` whenever `‖L_w f (ψ⁻¹ y)‖ ≤ c` for every `y ∈ K`
-and every word `w` of length at most `k`
-(`IsLocalFrameOn.exists_norm_iteratedFDerivWithin_extChartAt_symm_le`).
+The main result bounds the coordinate derivatives of $`f` by its frame derivatives: for a chart
+$`\psi = \operatorname{extChartAt}(I, x)`, an order $`k` and a compact set $`K` in the chart target
+with $`\psi^{-1} K \subseteq U`, there is a constant $`C`, independent of $`f`, with
+$`\|D^k (f \circ \psi^{-1})(y)\| \le C \cdot c` for every $`y \in K` whenever
+$`\|L_w f (\psi^{-1} y)\| \le c` for every $`y \in K` and every word $`w` of length at most $`k`
+({forward}`IsLocalFrameOn.exists_norm_iteratedFDerivWithin_extChartAt_symm_le`).
 
-The proof is an induction on `k`. In the chart the frame becomes a smooth family of bases
-`e_j y` of `E` (the inverse-chart pullbacks of the `V j`), for `y` in the part of the chart
-target mapped into `U`, and the derivative of `f ∘ ψ⁻¹` at `y` is `a ↦ ∑ j, a_j • L_j f (ψ⁻¹ y)`
-composed with the inverse of the coordinate map
-`A y : (ι → ℝ) →L[ℝ] E`, `a ↦ ∑ j, a_j • e_j y`. Since `A⁻¹` is smooth, the Leibniz rule for
-the composition bilinear map bounds the `k`-th derivative of `D(f ∘ ψ⁻¹)` by derivatives of order
-at most `k` of `A⁻¹` (bounded on `K`) and of the functions `L_j f ∘ ψ⁻¹`, to which the induction
-hypothesis applies.
+The proof is an induction on $`k`. In the chart the frame becomes a smooth family of bases $`e_j y`
+of $`E` (the inverse-chart pullbacks of the $`V(j)`), for $`y` in the part of the chart target
+mapped into $`U`, and the derivative of $`f \circ \psi^{-1}` at $`y` is
+$`a \mapsto \sum_j a_j \cdot L_j f(\psi^{-1}(y))` composed with the inverse of the coordinate map
+$`A(y) \colon (\iota \to \mathbb{R}) \to E`, the continuous linear map
+$`a \mapsto \sum_j a_j \cdot e_j(y)`. Since $`A^{-1}` is smooth, the Leibniz rule
+for the composition bilinear map bounds the $`k`-th derivative of
+$`D(f \circ \psi^{-1})` by derivatives of order at most $`k` of $`A^{-1}` (bounded on $`K`) and of
+the functions $`L_j f \circ \psi^{-1}`, to which the induction hypothesis applies.
 
 On a Lie group the left-invariant and right-invariant vector fields of a basis of the Lie algebra
-are such frames, with `U` the whole group. The bound compares the word seminorms of smooth vectors
+are such frames, with $`U` the whole group. The bound compares the word seminorms of smooth vectors
 and of test functions on a Lie group with the chart-derivative seminorms of the weak Whitney
 topology.
 
 ## Main results
 
-* `IsLocalFrameOn.exists_norm_iteratedFDerivWithin_extChartAt_symm_le`: the chart-derivative bound.
+* {forward}`IsLocalFrameOn.exists_norm_iteratedFDerivWithin_extChartAt_symm_le`: the
+  chart-derivative bound.
 -/
 
 public section
@@ -70,8 +76,8 @@ variable [I.Boundaryless] [IsManifold I ∞ M]
 variable [Fintype ι]
 
 variable (I) in
-/-- The coordinate map `a ↦ ∑ j, a_j • e_j y` of the frame `V` read in the chart at `x`, where
-`e_j` is the inverse-chart pullback of `V j`. -/
+/-- The coordinate map $`a \mapsto \sum_j a_j \cdot e_j(y)` of the frame {lean}`V` read in the chart
+at {lean}`x`, where $`e_j` is the inverse-chart pullback of $`V(j)`. -/
 private def chartFrame (V : ι → Π x : M, TangentSpace I x) (x : M) (y : E) :
     (ι → ℝ) →L[ℝ] E :=
   ∑ j, ContinuousLinearMap.smulRightL ℝ ℝ ℝ (ι → ℝ) E (ContinuousLinearMap.proj j)
@@ -100,7 +106,7 @@ private theorem contDiffOn_chartFrame {V : ι → Π x : M, TangentSpace I x} {U
   unfold chartFrame
   exact ContDiffOn.sum fun j _ ↦ (ContinuousLinearMap.contDiff _).comp_contDiffOn (he j)
 
-/-- In the chart, the frame is a basis at every point of the target mapped into `U`. -/
+/-- In the chart, the frame is a basis at every point of the target mapped into {lean}`U`. -/
 private theorem bijective_chartFrame {V : ι → Π x : M, TangentSpace I x} {U : Set M}
     (hV : IsLocalFrameOn I E ∞ V U) (x : M) {y : E}
     (hy : y ∈ (extChartAt I x).target ∩ (extChartAt I x).symm ⁻¹' U) :
@@ -120,8 +126,8 @@ private theorem bijective_chartFrame {V : ι → Π x : M, TangentSpace I x} {U 
   rw [h]
   exact LinearEquiv.bijective _
 
-/-- In the chart, the frame gives a linear equivalence `(ι → ℝ) ≃L[ℝ] E` at every point of the
-target mapped into `U`. -/
+/-- In the chart, the frame gives a linear equivalence {lean}`(ι → ℝ) ≃L[ℝ] E` at every point of the
+target mapped into {lean}`U`. -/
 private def chartFrameEquiv {V : ι → Π x : M, TangentSpace I x} {U : Set M}
     (hV : IsLocalFrameOn I E ∞ V U) (x : M) {y : E}
     (hy : y ∈ (extChartAt I x).target ∩ (extChartAt I x).symm ⁻¹' U) : (ι → ℝ) ≃L[ℝ] E :=
@@ -136,7 +142,7 @@ private theorem coe_chartFrameEquiv {V : ι → Π x : M, TangentSpace I x} {U :
   simp [chartFrameEquiv]
 
 /-- The inverse of the frame read in the chart is smooth on the part of the chart target mapped
-into `U`. -/
+into {lean}`U`. -/
 private theorem contDiffOn_inverse_chartFrame {V : ι → Π x : M, TangentSpace I x} {U : Set M}
     (hV : IsLocalFrameOn I E ∞ V U) (x : M) :
     ContDiffOn ℝ ∞ (fun y ↦ (chartFrame I V x y).inverse)
@@ -146,8 +152,8 @@ private theorem contDiffOn_inverse_chartFrame {V : ι → Π x : M, TangentSpace
   rw [coe_chartFrameEquiv] at h
   exact h.comp_contDiffWithinAt y (contDiffOn_chartFrame hV x y hy)
 
-/-- In the chart, the derivative of `f ∘ ψ⁻¹` is `a ↦ ∑ j, a_j • L_j f (ψ⁻¹ y)` composed with
-the inverse of the frame. -/
+/-- In the chart, the derivative of $`f \circ \psi^{-1}` is
+$`a \mapsto \sum_j a_j \cdot L_j f(\psi^{-1}(y))` composed with the inverse of the frame. -/
 private theorem fderivWithin_comp_extChartAt_symm_eq {V : ι → Π x : M, TangentSpace I x}
     {U : Set M} (hU : IsOpen U) (hV : IsLocalFrameOn I E ∞ V U) {f : M → F}
     (hf : ContMDiffOn I 𝓘(ℝ, F) ∞ f U) (x : M) :
@@ -177,9 +183,9 @@ private theorem fderivWithin_comp_extChartAt_symm_eq {V : ι → Π x : M, Tange
     FunLike.coe_sum, Finset.sum_apply, ContinuousLinearMap.smulRightL_apply_apply,
     ContinuousLinearMap.smulRight_apply, ContinuousLinearMap.proj_apply]
 
-/-- **One step of the chart-derivative bound.** The derivative of order `k + 1` of `f ∘ ψ⁻¹` is
-bounded through the Leibniz rule by the derivatives of order at most `k` of the functions
-`L_j f ∘ ψ⁻¹` and of the inverse frame. -/
+/-- *One step of the chart-derivative bound.* The derivative of order $`k + 1` of
+$`f \circ \psi^{-1}` is bounded through the Leibniz rule by the derivatives of order at most
+{lean}`k` of the functions $`L_j f \circ \psi^{-1}` and of the inverse frame. -/
 private theorem norm_iteratedFDerivWithin_succ_le {V : ι → Π x : M, TangentSpace I x}
     {U : Set M} (hU : IsOpen U) (hV : IsLocalFrameOn I E ∞ V U) {f : M → F}
     (hf : ContMDiffOn I 𝓘(ℝ, F) ∞ f U) (x : M) (k : ℕ) {y : E}
@@ -224,12 +230,13 @@ private theorem norm_iteratedFDerivWithin_succ_le {V : ι → Π x : M, TangentS
     (norm_nonneg _)
 
 omit [Fintype ι] in
-/-- **Chart derivatives are bounded by frame derivatives.** Let `V` be a smooth frame on an open
-subset `U` of a boundaryless manifold `M`, `ψ = extChartAt I x` a chart, `k` an order and `K` a
-compact subset of the chart target that `ψ⁻¹` maps into `U`. There is a constant `C` such that
-for every `f : M → F` smooth on `U`, if every iterated frame derivative `L_w f` along a word `w`
-of length at most `k` is bounded by `c` on `ψ⁻¹ K`, then the `k`-th derivative of `f ∘ ψ⁻¹` is
-bounded by `C * c` on `K`. -/
+/-- *Chart derivatives are bounded by frame derivatives.* Let {lean}`V` be a smooth frame on an open
+subset {lean}`U` of a boundaryless manifold {lean}`M`, $`\psi = \operatorname{extChartAt}(I, x)` a
+chart, {lean}`k` an order and {lean}`K` a compact subset of the chart target that $`\psi^{-1}` maps
+into {lean}`U`. There is a constant $`C` such that for every $`f : M \to F` smooth on {lean}`U`, if
+every iterated frame derivative $`L_w f` along a word $`w` of length at most {lean}`k` is bounded by
+$`c` on $`\psi^{-1} K`, then the {lean}`k`-th derivative of $`f \circ \psi^{-1}` is bounded by
+$`C \cdot c` on {lean}`K`. -/
 theorem _root_.IsLocalFrameOn.exists_norm_iteratedFDerivWithin_extChartAt_symm_le [Finite ι]
     {V : ι → Π x : M, TangentSpace I x} {U : Set M}
     (hV : IsLocalFrameOn I E ∞ V U) (hU : IsOpen U) (x : M) (k : ℕ) {K : Set E}

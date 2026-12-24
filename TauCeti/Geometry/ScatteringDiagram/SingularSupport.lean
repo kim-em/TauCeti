@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Analysis.Convex.Polyhedron.Boundary
 import TauCeti.Analysis.Convex.Intrinsic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Singular support of wall families
@@ -24,23 +27,29 @@ transport singular support, together with a bijection of wall indices.
 
 ## Main definitions
 
-* `TauCeti.singularSupport`: the singular support of a family of walls.
+* {forward}`TauCeti.singularSupport`: the singular support of a family of walls.
 
 ## Main results
 
-* `TauCeti.isClosed_singularSupport`: finitely many closed walls have closed singular support.
-* `TauCeti.exists_finite_singularSupport_cover`: the singular support of finitely many
+* {forward}`TauCeti.isClosed_singularSupport`: finitely many closed walls have closed singular
+  support.
+* {forward}`TauCeti.exists_finite_singularSupport_cover`: the singular support of finitely many
   codimension-one polyhedra is covered by finitely many affine subspaces of codimension at
   least two.
-* `ContinuousAffineEquiv.singularSupport_image`: singular support is transported by continuous
-  affine equivalences.
+* {forward}`ContinuousAffineEquiv.singularSupport_image`: singular support is transported by
+  continuous affine equivalences.
 
 ## Attribution
 
-Adapted from `Mei/Geometry/Convex/Polyhedron/SingularSupport.lean` in Mei at commit
-`3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca`. Original copyright and author credit are retained.
+Adapted from [Mei/Geometry/Convex/Polyhedron/SingularSupport.lean][SingularSupport] in Mei at commit
+[3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca][Mei-3d2e9c8]. Original copyright and author credit are
+retained.
 
-Source: https://github.com/yuma-mizuno-lean/Mei/blob/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca/Mei/Geometry/Convex/Polyhedron/SingularSupport.lean
+Source:
+https://github.com/yuma-mizuno-lean/Mei/blob/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca/Mei/Geometry/Convex/Polyhedron/SingularSupport.lean
+
+[SingularSupport]: https://github.com/yuma-mizuno-lean/Mei/blob/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca/Mei/Geometry/Convex/Polyhedron/SingularSupport.lean
+[Mei-3d2e9c8]: https://github.com/yuma-mizuno-lean/Mei/tree/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca
 -/
 
 public section
@@ -144,8 +153,8 @@ variable {κ : Type*} {W : ι → Set V} {W' : κ → Set V} in
 /-- Covering each closed wall by pieces of the same affine span can only enlarge the
 singular support.
 
-Adapted from `Mei/Geometry/Convex/Polyhedron/SingularSupport.lean` at commit
-`b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0, Mei contributors). -/
+Adapted from the Mei file Geometry/Convex/Polyhedron/SingularSupport.lean at commit
+b8e87a259d4a511370e5f8365cc9bc604614d979 (Apache 2.0, Mei contributors). -/
 theorem singularSupport_subset_of_wall_cover
     (hclosed : ∀ j, IsClosed (W j))
     (hcover : ∀ j x, x ∈ W j → ∃ a, x ∈ W' a ∧ W' a ⊆ W j ∧

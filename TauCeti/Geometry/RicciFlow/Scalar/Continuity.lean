@@ -10,6 +10,8 @@ public import TauCeti.Geometry.RicciFlow.Volume.Density
 import TauCeti.Geometry.Manifold.ContMDiff.MFDeriv
 import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Relative.CompactSupport
 
+set_option doc.verso true
+
 /-!
 # Continuity of scalar curvature on convex Ricci-flow time sets
 

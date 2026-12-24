@@ -14,6 +14,8 @@ import TauCeti.Geometry.RicciFlow.Volume.Density
 import TauCeti.Geometry.RicciFlow.Volume.FixedSet
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 
+set_option doc.verso true
+
 /-!
 # The conformal form and area of surface Ricci flow
 
@@ -26,7 +28,7 @@ of a flow on a half-open interval.
 
 ## References
 
-* B. Chow and D. Knopf, *The Ricci Flow: An Introduction*, Chapter 5.
+* B. Chow and D. Knopf, _The Ricci Flow: An Introduction_, Chapter 5.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/

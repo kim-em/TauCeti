@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.RealAlgebraic.Semialgebraic.Dimension.Basic
 public import TauCeti.LinearAlgebra.Complex.Finrank
 
+set_option doc.verso true
+
 /-!
 # Semialgebraic dimension of manifolds
 
@@ -23,7 +25,7 @@ the dimension of singular analytic germs.
 
 ## References
 
-* J. Bochnak, M. Coste, M.-F. Roy, *Real Algebraic Geometry*, Section 2.8.
+* J. Bochnak, M. Coste, M.-F. Roy, _Real Algebraic Geometry_, Section 2.8.
 -/
 
 public section

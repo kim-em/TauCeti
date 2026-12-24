@@ -18,18 +18,20 @@ import TauCeti.Geometry.Manifold.Riemannian.Prod.Distance
 import TauCeti.Geometry.Manifold.Riemannian.WithMetric.Curvature
 import TauCeti.Geometry.Manifold.Riemannian.WithMetric.Prod
 
+set_option doc.verso true
+
 /-!
 # The cylindrical end of a standard cap
 
-Beyond any radius where a standard cap profile is constant at `√2`, its polar coordinates
-identify the exterior with a round product cylinder. The coordinate `r` is the Euclidean norm
+Beyond any radius where a standard cap profile is constant at $`\sqrt{2}`, its polar coordinates
+identify the exterior with a round product cylinder. The coordinate $`r` is the Euclidean norm
 in the cap coordinates. The spherical coordinate is the unit direction, with its round metric
 rescaled by two. The resulting isometry identifies each product slice with a Euclidean sphere
 of the corresponding radius.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Clay Mathematics
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Clay Mathematics
   Monographs 3 (2007), Definition 12.1.
 * [LeanEval Poincaré submissions](https://github.com/frenzymath/lean-eval-submissions).
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture).
@@ -50,7 +52,7 @@ variable (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
 variable {V} {n : ℕ} [Fact (Module.finrank ℝ V = n + 1)]
 
-/-- The round cylinder metric with axial coefficient one and sphere radius `√2`, restricted
+/-- The round cylinder metric with axial coefficient one and sphere radius $`\sqrt{2}`, restricted
 to the positive radial half-line. -/
 def standardCapCylinderMetric :
     ContMDiffRiemannianMetric (𝓘(ℝ).prod (𝓡 n)) ∞ (ℝ × EuclideanSpace ℝ (Fin n))
@@ -61,7 +63,7 @@ def standardCapCylinderMetric :
       (sphereRoundMetricOfRadius (E := V) (Real.sqrt 2) (Real.sqrt_pos.2 two_pos))
 
 /-- The cap cylinder metric is the product of the axial metric and the round sphere metric
-of radius `√2`. -/
+of radius $`\sqrt{2}`. -/
 theorem standardCapCylinderMetric_def :
     (standardCapCylinderMetric (V := V) (n := n)) =
       (((riemannianMetricVectorSpace ℝ).ofLE (m := ∞) le_top).restrictOpenTangentSpace
@@ -139,7 +141,7 @@ namespace IsStandardCapProfile
 
 variable {f : ℝ → ℝ} (hf : IsStandardCapProfile f)
 
-/-- At radius where the profile is `√2`, the polar metric is the round cylinder metric. -/
+/-- At radius where the profile is $`\sqrt{2}`, the polar metric is the round cylinder metric. -/
 theorem puncturedMetric_inner_eq_standardCapCylinderMetric_inner
     (p : radiusDomain × sphere (0 : V) 1) (hp : f p.1 = Real.sqrt 2)
     (v w : TangentSpace (𝓘(ℝ).prod (𝓡 n)) p) :
@@ -204,7 +206,7 @@ private theorem cylindricalEndIsometryAux_toDiffeomorph (hfR : ∀ r > R, f r = 
   (rfl)
 
 /-- The standard cap exterior is isometric to the round product cylinder beyond any radius
-where the profile is constantly `√2`. -/
+where the profile is constantly $`\sqrt{2}`. -/
 def cylindricalEndIsometry (hfR : ∀ r > R, f r = Real.sqrt 2) :
     letI : FiniteDimensional ℝ V := capFinite
     RiemannianIsometry (𝓘(ℝ).prod (𝓡 n)) 𝓘(ℝ, V)
@@ -231,7 +233,7 @@ private theorem ofWithMetric_cylindricalEndIsometry_apply
   rw [← (hf.cylindricalEndIsometryAux (V := V) (n := n) hfR).coe_toDiffeomorph,
     cylindricalEndIsometryAux_toDiffeomorph]
 
-/-- In ambient coordinates the cylindrical isometry takes `(r, u)` to `r • u`. -/
+/-- In ambient coordinates the cylindrical isometry takes $`(r, u)` to $`r \cdot u`. -/
 @[simp]
 theorem coe_cylindricalEndIsometry_apply
     (hfR : ∀ r > R, f r = Real.sqrt 2) (p : radialCylinderEnd V R) :
@@ -282,7 +284,7 @@ theorem coe_cylindricalEndIsometry_symm_apply_snd
     coe_radialCylinderEndDiffeomorph_symm_apply_snd]
 
 /-- Beyond the constant-profile cutoff, the cap's full curvature norm is the curvature
-norm of the round sphere of radius `√2` at the normalized direction. -/
+norm of the round sphere of radius $`\sqrt{2}` at the normalized direction. -/
 theorem riemannCurvatureNorm_metric_eq_of_lt
     (hfR : ∀ r > R, f r = Real.sqrt 2) {x : V} (hx : R < ‖x‖) :
     letI : FiniteDimensional ℝ V := capFinite
@@ -309,7 +311,7 @@ theorem riemannCurvatureNorm_metric_eq_of_lt
   rw [hnorm]
   exact congrArg _ (Subtype.ext (hf.coe_cylindricalEndIsometry_symm_apply_snd (n := n) hfR x'))
 
-/-- The cylindrical isometry sends an axial slice of radius `r` onto the sphere of that
+/-- The cylindrical isometry sends an axial slice of radius {lean}`r` onto the sphere of that
 radius in cap coordinates. -/
 theorem range_cylindricalEndIsometry_slice {r : ℝ}
     (hfR : ∀ t > R, f t = Real.sqrt 2) (hr : R < r) :

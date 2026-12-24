@@ -9,58 +9,68 @@ public import TauCeti.Geometry.Symplectic.Annulus.Block.FixedPoint
 public import TauCeti.Geometry.Symplectic.Annulus.TwistBand.ClosedStrip
 import Mathlib.Analysis.Calculus.Deriv.Slope
 import TauCeti.Analysis.Calculus.FDeriv.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Two fixed points of a chain of area-preserving twist maps
 
-Let `F_0, …, F_(n-1)` be lifts to the strip `ℝ × [0, 1]` of area-preserving twist
-diffeomorphisms of the closed annulus `(ℝ / ℤ) × [0, 1]`, extended across the boundary circles to
-an open collar `ℝ × J`, `J ⊇ [0, 1]`. Precisely, each `F_k = (X_k, Y_k)`
+Let $`F_0, \ldots, F_{n-1}` be lifts to the strip $`\mathbb{R} \times [0, 1]` of area-preserving
+twist diffeomorphisms of the closed annulus $`(\mathbb{R} / \mathbb{Z}) \times [0, 1]`, extended
+across the boundary circles to an open collar $`\mathbb{R} \times J`, $`J \supseteq [0, 1]`.
+Precisely, each $`F_k = (X_k, Y_k)`
 
-* is `C³` on `ℝ × J` and commutes there with the deck translation `(x, y) ↦ (x + 1, y)`;
-* preserves the area form `dx ∧ dy` on the closed strip, `det DF_k = 1`, but need not preserve it
-  on the collar;
-* twists on `ℝ × J`, positively (`∂_y X_k > 0`) for the factors `k ∈ P` and negatively
-  (`∂_y X_k < 0`) for the others, no two cyclically consecutive factors being positive;
-* has first component strictly increasing in `x` along each line `y = t`, `t ∈ [0, 1]`;
+* is $`C^3` on $`\mathbb{R} \times J` and commutes there with the deck translation
+  $`(x, y) \mapsto (x + 1, y)`;
+* preserves the area form $`dx \land dy` on the closed strip, $`\det DF_k = 1`, but need not
+  preserve it on the collar;
+* twists on $`\mathbb{R} \times J`, positively ($`\partial_y X_k > 0`) for the factors $`k \in P`
+  and negatively ($`\partial_y X_k < 0`) for the others, no two cyclically consecutive factors being
+  positive;
+* has first component strictly increasing in $`x` along each line $`y = t`, $`t \in [0, 1]`;
 * maps the strip injectively into itself and each of its boundary lines into itself.
 
-Suppose the chain displaces the lower boundary line strictly to the left and the upper one
-strictly to the right: the broken orbit with all momenta `0` ends to the left of its starting
-position, and the one with all momenta `1` to the right. Then the chain has two periodic chains
-`z_(k+1) = F_k(z_k)` whose initial points `z_0` are distinct points of the open annulus
-(`TauCeti.exists_periodic_prodMap_coe_ne_and_snd_mem_Ioo_of_det_eq_one`): two fixed points of the
-composite `F_(n-1) ∘ ⋯ ∘ F_0` in the interior of the annulus which are not deck translates of each
-other.
+Suppose the chain displaces the lower boundary line strictly to the left and the upper one strictly
+to the right: the broken orbit with all momenta $`0` ends to the left of its starting position, and
+the one with all momenta $`1` to the right. Then the chain has two periodic chains
+$`z_{k+1} = F_k(z_k)` whose initial points $`z_0` are distinct points of the open annulus
+({forward}`TauCeti.exists_periodic_prodMap_coe_ne_and_snd_mem_Ioo_of_det_eq_one`): two fixed points
+of the composite $`F_{n-1} \circ \cdots \circ F_0` in the interior of the annulus which are not deck
+translates of each other.
 
-This is the theorem `TauCeti.exists_periodic_prodMap_coe_ne_and_snd_mem_Ioo` for chains of twist
-maps, with the generating functions supplied. For each factor, the generating function is the band
-generating function `S'_k` of `TauCeti.stripBandGeneratingFunction` over the collar, in the
-convention `y = -∂₁ S'_k(x, X)`, `Y = ∂₂ S'_k(x, X)`, normalized to vanish on the lower boundary
-graph. The hypotheses of the count on these functions all follow from the geometric hypotheses on
-the factors:
+This is the theorem {name}`TauCeti.exists_periodic_prodMap_coe_ne_and_snd_mem_Ioo` for chains of
+twist maps, with the generating functions supplied. For each factor, the generating function is the
+band generating function $`S'_k` of {name}`TauCeti.stripBandGeneratingFunction` over the collar, in
+the convention $`y = -\partial_1 S'_k(x, X)`, $`Y = \partial_2 S'_k(x, X)`, normalized to vanish on
+the lower boundary graph. The hypotheses of the count on these functions all follow from the
+geometric hypotheses on the factors:
 
-* `S'_k` generates `F_k` on the closed strip over its closed band
-  (`TauCeti.isStripGenerating_stripBandGeneratingFunction`), and it is invariant under the
-  simultaneous translation `(x, X) ↦ (x + 1, X + 1)`
-  (`TauCeti.periodic_stripBandGeneratingFunction`);
-* the closed band has an open neighbourhood on which `S'_k` is `C²` and on which the source
-  momentum `-∂₁ S'_k` lies in `[0, 1]` only over the closed band
-  (`TauCeti.exists_isOpen_superset_mem_of_stripGeneratingSource_snd_mem_Icc`);
-* on the faces of the band, the boundary graphs `X = X_k(x, c)` for `c ∈ {0, 1}`, the second
-  derivatives satisfy `B' d²S'_k(v, (0, 1)) = -d²S'_k(v, (1, 0))` with `B' = ∂ₓ X_k(x, c) > 0`
-  (`TauCeti.deriv_mul_fderiv_fderiv_stripBandGeneratingFunction_apply_zero_one_of_mem_Icc`), and
-  the mixed derivative `∂₁ ∂₂ S'_k = -1 / ∂_y X_k` has the sign opposite to the twist
-  (`TauCeti.fderiv_fderiv_stripBandGeneratingFunction_apply_zero_one_one_zero_of_mem_Icc`).
+* $`S'_k` generates $`F_k` on the closed strip over its closed band
+  ({name}`TauCeti.isStripGenerating_stripBandGeneratingFunction`), and it is invariant under the
+  simultaneous translation $`(x, X) \mapsto (x + 1, X + 1)`
+  ({name}`TauCeti.periodic_stripBandGeneratingFunction`);
+* the closed band has an open neighbourhood on which $`S'_k` is $`C^2` and on which the source
+  momentum $`-\partial_1 S'_k` lies in $`[0, 1]` only over the closed band
+  ({name}`TauCeti.exists_isOpen_superset_mem_of_stripGeneratingSource_snd_mem_Icc`);
+* on the faces of the band, the boundary graphs $`X = X_k(x, c)` for $`c \in \{0, 1\}`, the second
+  derivatives satisfy $`B' d^2S'_k(v, (0, 1)) = -d^2S'_k(v, (1, 0))` with
+  $`B' = \partial_x X_k(x, c) > 0`
+  ({name}`TauCeti.deriv_mul_fderiv_fderiv_stripBandGeneratingFunction_apply_zero_one_of_mem_Icc`),
+  and the mixed derivative $`\partial_1 \partial_2 S'_k = -1 / \partial_y X_k` has the sign opposite
+  to the twist
+  ({name}`TauCeti.fderiv_fderiv_stripBandGeneratingFunction_apply_zero_one_one_zero_of_mem_Icc`).
 
-The example file `TauCeti.Examples.Geometry.Symplectic.Annulus.ShearChain` checks the hypotheses
-on the chain `TauCeti.Examples.Annulus.shearChain` of the negative twist
-`(x, y) ↦ (x - (6y + 1) / 8, y)` followed by the shear `(x, y) ↦ (x + y, y)`, whose composite is
-the twist `(x, y) ↦ (x + (2y - 1) / 8, y)`, with the circle `y = 1 / 2` of fixed points.
+The example file {module -checked}`TauCeti.Examples.Geometry.Symplectic.Annulus.ShearChain` checks
+the hypotheses on the chain
+{name (scope := "TauCeti.Examples.Geometry.Symplectic.Annulus.ShearChain")}`TauCeti.Examples.Annulus.shearChain`
+of the negative twist $`(x, y) \mapsto (x - (6y + 1) / 8, y)` followed by the shear
+$`(x, y) \mapsto (x + y, y)`, whose composite is the twist $`(x, y) \mapsto (x + (2y - 1) / 8, y)`,
+with the circle $`y = 1 / 2` of fixed points.
 
 ## Main results
 
-* `TauCeti.exists_periodic_prodMap_coe_ne_and_snd_mem_Ioo_of_det_eq_one`: a chain of
+* {forward}`TauCeti.exists_periodic_prodMap_coe_ne_and_snd_mem_Ioo_of_det_eq_one`: a chain of
   area-preserving twist maps of the strip that displaces the two boundary lines strictly in
   opposite directions has two periodic chains with distinct interior annulus points.
 
@@ -90,8 +100,8 @@ variable {f : ℝ × ℝ → ℝ × ℝ} (hJ : IsOpen J) (hJc : J.OrdConnected) 
 
 include hJ hJc h01 hf hY₀ hdet htwist
 
-/-- The band generating function of a factor is `C²` on an open neighbourhood `U` of its closed
-band `W` in which the source momentum lies in `[0, 1]` exactly over `W`. -/
+/-- The band generating function of a factor is $`C^2` on an open neighbourhood $`U` of its closed
+band $`W` in which the source momentum lies in $`[0, 1]` exactly over $`W`. -/
 private theorem exists_isOpen_contDiffOn_stripBandGeneratingFunction :
     ∃ U : Set (ℝ × ℝ), IsOpen U ∧ stripTwistCoord f '' (Prod.snd ⁻¹' Icc 0 1) ⊆ U ∧
       ContDiffOn ℝ 2 (stripBandGeneratingFunction f J (stripGeneratingFunction f)) U ∧
@@ -110,10 +120,10 @@ private theorem exists_isOpen_contDiffOn_stripBandGeneratingFunction :
       (fun r hr ↦ (hf r (h01 hr)).of_le (by norm_num)) hq]
     exact hq
 
-/-- On the faces of the closed band, the boundary graphs of the lines `y = 0` and `y = 1`, the
+/-- On the faces of the closed band, the boundary graphs of the lines $`y = 0` and $`y = 1`, the
 second derivatives of the band generating function of a factor preserving both lines satisfy the
-face identity `B d²S'(v, (0, 1)) = -d²S'(v, (1, 0))` with a positive factor `B`, the derivative of
-the boundary graph, when the first component of the factor is increasing along both lines. -/
+face identity $`B d^2S'(v, (0, 1)) = -d^2S'(v, (1, 0))` with a positive factor $`B`, the derivative
+of the boundary graph, when the first component of the factor is increasing along both lines. -/
 private theorem exists_pos_mul_fderiv_fderiv_stripBandGeneratingFunction_eq
     (hY₁ : ∀ x, (f (x, 1)).2 = 1)
     (hx : ∀ t ∈ Icc (0 : ℝ) 1, StrictMono fun x ↦ (f (x, t)).1) :
@@ -151,21 +161,21 @@ end Factor
 
 variable {n : ℕ} [NeZero n] {F : ℕ → ℝ × ℝ → ℝ × ℝ} {P : Set ℕ}
 
-/-- **Two fixed points of a chain of area-preserving twist maps.** On a strip `ℝ × J` over an open
-interval `J ⊇ [0, 1]`, let `F_0, …, F_(n-1)` be `C³` maps commuting with the deck translation
-`(x, y) ↦ (x + 1, y)` and preserving the area form `dx ∧ dy` on the closed strip `ℝ × [0, 1]`.
-Suppose they twist on `ℝ × J`, positively (`∂_y X_k > 0`) for `k ∈ P` and negatively for
-`k ∉ P`, no two cyclically consecutive factors being positive; that their first components are
-strictly increasing in the position along the lines of the closed strip; and that they map the
-closed strip injectively into itself and each of its boundary lines into itself. If the chain
-displaces the lower boundary line strictly to the left and the upper one strictly to the right,
-then it has two periodic chains `z_(k+1) = F_k(z_k)`, with momenta in `[0, 1]` and with the
-momentum of `z_0` in `(0, 1)`, whose initial points `z_0` are distinct points of the annulus
-`(ℝ / ℤ) × [0, 1]`.
+/-- *Two fixed points of a chain of area-preserving twist maps.* On a strip $`\mathbb{R} \times J`
+over an open interval $`J \supseteq [0, 1]`, let $`F_0, \ldots, F_{n-1}` be $`C^3` maps commuting
+with the deck translation $`(x, y) \mapsto (x + 1, y)` and preserving the area form $`dx \land dy`
+on the closed strip $`\mathbb{R} \times [0, 1]`. Suppose they twist on $`\mathbb{R} \times J`,
+positively ($`\partial_y X_k > 0`) for $`k \in P` and negatively for $`k \notin P`, no two
+cyclically consecutive factors being positive; that their first components are strictly increasing
+in the position along the lines of the closed strip; and that they map the closed strip injectively
+into itself and each of its boundary lines into itself. If the chain displaces the lower boundary
+line strictly to the left and the upper one strictly to the right, then it has two periodic chains
+$`z_{k+1} = F_k(z_k)`, with momenta in $`[0, 1]` and with the momentum of $`z_0` in $`(0, 1)`, whose
+initial points $`z_0` are distinct points of the annulus $`(\mathbb{R} / \mathbb{Z}) \times [0, 1]`.
 
-This is `TauCeti.exists_periodic_prodMap_coe_ne_and_snd_mem_Ioo` for the band generating functions
-of the factors (`TauCeti.stripBandGeneratingFunction`), whose hypotheses on the generating
-functions follow from the hypotheses on the factors. -/
+This is {name}`TauCeti.exists_periodic_prodMap_coe_ne_and_snd_mem_Ioo` for the band generating
+functions of the factors ({name}`TauCeti.stripBandGeneratingFunction`), whose hypotheses on the
+generating functions follow from the hypotheses on the factors. -/
 theorem exists_periodic_prodMap_coe_ne_and_snd_mem_Ioo_of_det_eq_one (hJ : IsOpen J)
     (hJc : J.OrdConnected) (h01 : Icc (0 : ℝ) 1 ⊆ J)
     (hF : ∀ k < n, ∀ q ∈ Prod.snd ⁻¹' J, ContDiffAt ℝ 3 (F k) q)

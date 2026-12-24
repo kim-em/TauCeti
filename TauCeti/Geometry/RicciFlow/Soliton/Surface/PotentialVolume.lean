@@ -10,6 +10,8 @@ public import TauCeti.Geometry.RicciFlow.Soliton.Surface.Basic
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import TauCeti.MeasureTheory.Integral.Bochner.SMulMeasure
 
+set_option doc.verso true
+
 /-!
 # Volume and scalar curvature on regular slabs of a surface gradient soliton
 
@@ -20,12 +22,12 @@ interval. Each value in that interval needs a single preimage with nonzero gradi
 conservation laws give nonvanishing on the whole fiber and an explicit scalar-curvature
 integral on each closed subinterval.
 The closed-subslab integral uses
-`MeasureTheory.Measure.integrableOn_preimage_and_setIntegral_eq_smul_of_restrict_map_eq`
+{name}`MeasureTheory.Measure.integrableOn_preimage_and_setIntegral_eq_smul_of_restrict_map_eq`
 to transfer integrability and the integral of the scalar profile to the potential preimage.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Corollary 9.50(3),
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Corollary 9.50(3),
   for the conservation-law input to the regular-slab argument.
 * [frenzymath/lean-eval-submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [frenzymath/PoincareConjecture](https://github.com/frenzymath/PoincareConjecture)

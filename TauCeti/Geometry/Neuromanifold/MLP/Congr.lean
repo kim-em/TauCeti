@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Neuromanifold.MLP.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extensionality of MLP evaluation
@@ -16,14 +19,17 @@ two networks with the same widths and the same state at a layer have the same st
 layer if their parameters and hidden activations agree between those layers. This comparison
 allows the inputs and the earlier parts of the two networks to differ.
 
-Equality of specifications transports parameters and realization by the corresponding finite
-input and output index casts (`realize_cast`, `realizeWeights_cast`). The activation comparison
-uses a record update, keeping the widths and hence the parameter spaces unchanged. The affine
-and bias-free realization comparisons retain the linear output-head convention: there is no output
-activation to compare. The statements include zero depth and zero widths.
+Equality of specifications transports parameters and realization by the corresponding finite input
+and output index casts
+({forward (full := TauCeti.Neuromanifold.MLPSpec.realize_cast)}`realize_cast`,
+{forward (full := TauCeti.Neuromanifold.MLPSpec.realizeWeights_cast)}`realizeWeights_cast`). The
+activation comparison uses a record update, keeping the widths and hence the parameter spaces
+unchanged. The affine and bias-free realization comparisons retain the linear output-head
+convention: there is no output activation to compare. The statements include zero depth and zero
+widths.
 
 The realization convention follows Marchetti–Shahverdi–Mereta–Trager–Kohn,
-*Algebra Unveils Deep Learning — An Invitation to Neuroalgebraic Geometry*,
+_Algebra Unveils Deep Learning — An Invitation to Neuroalgebraic Geometry_,
 [arXiv:2501.18915v2](https://arxiv.org/abs/2501.18915v2), §3, equation (2).
 The extensionality statements are elementary consequences of layerwise evaluation.
 -/

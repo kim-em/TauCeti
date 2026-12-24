@@ -10,21 +10,25 @@ public import TauCeti.Geometry.RicciFlow.Scalar.Evolution
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Ricci.Family
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.Nondegenerate.Family
 public import TauCeti.Geometry.Manifold.Riemannian.Harnack.Trace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The trace of Hamilton's matrix Harnack expression
 
-The diagonal expression combines Hamilton's two-tensor, his three-tensor on two
-equal arguments, and the sectional curvature numerator. Twice its trace gives
-the differential trace Harnack expression under Ricci flow in
-`trace_harnack_nonneg_of_harnackDiagonal_nonneg`. Along a curve,
-`scalarCurvature_mul_sub_exp_le_of_harnackDiagonal_nonneg` gives
-`R(a) (a - T) exp(-∫ |γ'|² / 2) ≤ R(b) (b - T)`, using the evolving metric to
-measure the curve velocity.
+The diagonal expression combines Hamilton's two-tensor, his three-tensor on two equal arguments, and
+the sectional curvature numerator. Twice its trace gives the differential trace Harnack expression
+under Ricci flow in
+{forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetricFamily.trace_harnack_nonneg_of_harnackDiagonal_nonneg)}`trace_harnack_nonneg_of_harnackDiagonal_nonneg`.
+Along a curve,
+{forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetricFamily.scalarCurvature_mul_sub_exp_le_of_harnackDiagonal_nonneg)}`scalarCurvature_mul_sub_exp_le_of_harnackDiagonal_nonneg`
+gives $`R(a)(a - T)\exp\left(-\int |\gamma'|^2 / 2\right) \le R(b)(b - T)`, using the evolving
+metric to measure the curve velocity.
 
 ## References
 
-* B. Kleiner and J. Lott, *Notes on Perelman's papers*, Appendix F.
+* B. Kleiner and J. Lott, _Notes on Perelman's papers_, Appendix F.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/

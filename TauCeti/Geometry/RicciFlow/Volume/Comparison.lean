@@ -9,6 +9,9 @@ public import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Relative.Compar
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Scalar.Basic
 import TauCeti.Analysis.ODE.ScalarComparison
 import TauCeti.Geometry.RicciFlow.Volume.Density
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fixed-set volume comparison along Ricci flow
@@ -24,17 +27,17 @@ This is the smooth-time volume-growth input to volume accounting for surgery.
 
 ## Main results
 
-* `Bundle.ContMDiffRiemannianMetric.riemannianVolume_le_exp_neg_integral_of_scalarCurvature_ge`:
+* {forward}`Bundle.ContMDiffRiemannianMetric.riemannianVolume_le_exp_neg_integral_of_scalarCurvature_ge`:
   a time-dependent scalar lower bound controls the volume of a fixed measurable set.
-* `Bundle.ContMDiffRiemannianMetric.antitoneOn_riemannianVolume_of_scalarCurvature_nonneg`:
+* {forward}`Bundle.ContMDiffRiemannianMetric.antitoneOn_riemannianVolume_of_scalarCurvature_nonneg`:
   nonnegative scalar curvature makes the volume of every fixed measurable set nonincreasing.
-* `Bundle.ContMDiffRiemannianMetric.riemannianTotalVolume_le_exp_of_scalarCurvature_ge`:
+* {forward}`Bundle.ContMDiffRiemannianMetric.riemannianTotalVolume_le_exp_of_scalarCurvature_ge`:
   on a compact manifold, a constant scalar lower bound controls real total volume.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture* (2007), Chapter 13.
-* P. Topping, *Lectures on the Ricci Flow* (2006), Section 2.3.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_ (2007), Chapter 13.
+* P. Topping, _Lectures on the Ricci Flow_ (2006), Section 2.3.
 
 Formalization references: https://github.com/frenzymath/lean-eval-submissions and
 https://github.com/frenzymath/PoincareConjecture.
@@ -143,8 +146,8 @@ theorem antitoneOn_riemannianVolume_of_scalarCurvature_nonneg
 end Measure
 
 /-- On a compact manifold, a scalar lower bound controls the real total volume
-across a Ricci-flow interval. In particular `Scal ≥ -C` gives growth at most
-`exp(C (b-a))`, the estimate used in smooth-time volume accounting. -/
+across a Ricci-flow interval. In particular $`\operatorname{Scal} \ge -C` gives growth at most
+$`\exp(C(b-a))`, the estimate used in smooth-time volume accounting. -/
 theorem riemannianTotalVolume_le_exp_of_scalarCurvature_ge [CompactSpace M]
     {a b L : ℝ} (hab : a ≤ b)
     (hg : ∀ t ∈ Icc a b, ∀ x : M, ∀ v w,

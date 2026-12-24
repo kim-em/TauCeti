@@ -15,21 +15,26 @@ import TauCeti.Analysis.Normed.Module.RelativeApproximation
 import TauCeti.Geometry.Euclidean.Volume.Density
 import TauCeti.Geometry.Euclidean.Volume.Measure
 import TauCeti.MeasureTheory.Function.AreaFormula.Lipschitz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The density theorem for rectifiable sets
 
-Let `E` be a countably `k`-rectifiable subset of a finite-dimensional real inner product space,
-measurable for the normalized Euclidean Hausdorff measure `μHE[k]`, with locally finite `μHE[k]`
-measure. The **density theorem** states that `E` has `k`-dimensional density one at
-`μHE[k]`-almost every point of `E`:
+Let $`E` be a countably $`k`-rectifiable subset of a finite-dimensional real inner product space,
+measurable for the normalized Euclidean Hausdorff measure $`\mu\mathrm{HE}[k]`, with locally finite
+$`\mu\mathrm{HE}[k]` measure. The *density theorem* states that $`E` has $`k`-dimensional density
+one at $`\mu\mathrm{HE}[k]`-almost every point of $`E`:
 
-`μHE[k] (E ∩ closedBall x r) / (ω_k r ^ k) → 1` as `r → 0⁺`,
+$`\mu\mathrm{HE}[k](E \cap \operatorname{closedBall}(x, r)) / (\omega_k r^k) \to 1` as $`r \to 0^+`,
 
-where `ω_k r ^ k` is the volume of a ball of radius `r` in `EuclideanSpace ℝ (Fin k)`
-(`TauCeti.CountablyRectifiable.ae_tendsto_euclideanHausdorffMeasure_inter_closedBall_div`).
+where $`\omega_k r^k` is the volume of a ball of radius $`r` in
+{forward_lean}`EuclideanSpace ℝ (Fin k)`
+({forward}`TauCeti.CountablyRectifiable.ae_tendsto_euclideanHausdorffMeasure_inter_closedBall_div`).
 Local finiteness cannot be dropped: in the plane, the union of the lines through pairs of points of
-a countable dense set is countably `1`-rectifiable but has infinite `μHE[1]` measure in every ball.
+a countable dense set is countably $`1`-rectifiable but has infinite $`\mu\mathrm{HE}[1]` measure in
+every ball.
 
 The density theorem is the first step towards approximate tangent planes of rectifiable sets, and
 the form in which the structure theorem for sets of finite perimeter identifies the perimeter
@@ -37,30 +42,31 @@ measure with Hausdorff measure on the reduced boundary.
 
 ## Main results
 
-* `TauCeti.CountablyRectifiable.ae_tendsto_euclideanHausdorffMeasure_inter_closedBall_div`: the
-  density theorem.
+* {forward}`TauCeti.CountablyRectifiable.ae_tendsto_euclideanHausdorffMeasure_inter_closedBall_div`:
+  the density theorem.
 
 ## The argument
 
-Up to a null set, `E` is covered by images of Borel pieces on which a Lipschitz parametrization is
-within a relative error `δ` of an injective linear map `A`
-(`LipschitzWith.exists_linear_approximation_cover`). On each piece, the parametrization is
-`(1 + δ)`-Lipschitz with `(1 - δ)⁻¹`-Lipschitz inverse when read from the image of the piece under
-the approximating injective linear map `A`
-(`Function.Injective.lipschitzOnWith_and_antilipschitzWith_of_approx`).
-This image lies in the `k`-plane `range A`, so the upper and lower densities of `E` on the piece
-lie between `((1 + δ) / (1 - δ)) ^ (±k)` almost everywhere
-(`Isometry.ae_limsup_le_and_le_liminf_euclideanHausdorffMeasure_inter_closedBall_div`), since the
-part of `E` outside the piece has density zero at almost every point of the piece
-(`TauCeti.ae_tendsto_euclideanHausdorffMeasure_inter_closedBall_div` and
-`TauCeti.limsup_measure_inter_div_le_of_tendsto_diff`). Letting `δ → 0` gives density one.
+Up to a null set, $`E` is covered by images of Borel pieces on which a Lipschitz parametrization is
+within a relative error $`\delta` of an injective linear map $`A`
+({name}`LipschitzWith.exists_linear_approximation_cover`). On each piece, the parametrization is
+$`(1 + \delta)`-Lipschitz with $`(1 - \delta)^{-1}`-Lipschitz inverse when read from the image of
+the piece under the approximating injective linear map $`A`
+({name}`Function.Injective.lipschitzOnWith_and_antilipschitzWith_of_approx`). This image lies in the
+$`k`-plane {name}`LinearMap.range` of $`A`, so the upper and lower densities of $`E` on the piece
+lie between $`((1 + \delta) / (1 - \delta))^{\pm k}` almost everywhere
+({name}`Isometry.ae_limsup_le_and_le_liminf_euclideanHausdorffMeasure_inter_closedBall_div`), since
+the part of $`E` outside the piece has density zero at almost every point of the piece
+({name}`TauCeti.ae_tendsto_euclideanHausdorffMeasure_inter_closedBall_div` and
+{name}`TauCeti.limsup_measure_inter_div_le_of_tendsto_diff`). Letting $`\delta \to 0` gives density
+one.
 
 ## References
 
-* L. Simon, *Lectures on Geometric Measure Theory*, §11 (the density of rectifiable sets).
-* H. Federer, *Geometric Measure Theory*, 3.2.18 and 3.2.19 (decomposition of Lipschitz maps into
+* L. Simon, _Lectures on Geometric Measure Theory_, §11 (the density of rectifiable sets).
+* H. Federer, _Geometric Measure Theory_, 3.2.18 and 3.2.19 (decomposition of Lipschitz maps into
   pieces close to linear maps, and densities of rectifiable sets).
-* P. Mattila, *Geometry of Sets and Measures in Euclidean Spaces*, Theorem 16.2.
+* P. Mattila, _Geometry of Sets and Measures in Euclidean Spaces_, Theorem 16.2.
 -/
 
 public section
@@ -73,9 +79,10 @@ namespace TauCeti
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   [MeasurableSpace V] [BorelSpace V] {k : ℕ} {E : Set V}
 
-/-- On a piece `f '' P` where the Lipschitz map `f` is within relative error `ε < 1` of an injective
-linear map, a set `E` of finite measure has upper density at most `((1 - ε)⁻¹ (1 + ε)) ^ k` and
-lower density at least the inverse, at almost every point of `E ∩ f '' P`. -/
+/-- On a piece $`f '' P` where the Lipschitz map {lean}`f` is within relative error
+$`\varepsilon < 1` of an injective linear map, a set {lean}`E` of finite measure has upper density
+at most $`((1 - \varepsilon)^{-1} (1 + \varepsilon))^k` and lower density at least the inverse, at
+almost every point of $`E \cap f '' P`. -/
 private theorem ae_density_bounds_of_approx (hEm : NullMeasurableSet E μHE[k])
     (hfin : μHE[k] E ≠ ∞) {f : EuclideanSpace ℝ (Fin k) → V} {K : ℝ≥0} (hf : LipschitzWith K f)
     {P : Set (EuclideanSpace ℝ (Fin k))} (hPm : MeasurableSet P)
@@ -115,9 +122,9 @@ private theorem ae_density_bounds_of_approx (hEm : NullMeasurableSet E μHE[k])
   gcongr
   exact inter_subset_left
 
-/-- For a fixed relative error `0 < ε < 1`, a rectifiable set `E` of finite measure has upper
-density at most `((1 - ε)⁻¹ (1 + ε)) ^ k` and lower density at least the inverse at almost every
-point of `E`. -/
+/-- For a fixed relative error $`0 < \varepsilon < 1`, a rectifiable set {lean}`E` of finite measure
+has upper density at most $`((1 - \varepsilon)^{-1} (1 + \varepsilon))^k` and lower density at least
+the inverse at almost every point of {lean}`E`. -/
 private theorem CountablyRectifiable.ae_density_bounds (hE : CountablyRectifiable k E)
     (hEm : NullMeasurableSet E μHE[k]) (hfin : μHE[k] E ≠ ∞) {ε : ℝ≥0} (hε0 : 0 < ε)
     (hε : ε < 1) :
@@ -176,11 +183,12 @@ private theorem CountablyRectifiable.ae_tendsto_of_ne_top (hE : CountablyRectifi
     exact le_of_tendsto' hinv fun n => (hy n hyE).2
   · exact ge_of_tendsto' hclim fun n => (hy n hyE).1
 
-/-- **The density theorem for rectifiable sets.** A countably `k`-rectifiable subset `E` of a
-finite-dimensional real inner product space, measurable for `μHE[k]` and with locally finite
-`μHE[k]` measure, has `k`-dimensional density one at `μHE[k]`-almost every point of `E`:
-`μHE[k] (E ∩ closedBall x r) / (ω_k r ^ k) → 1` as `r → 0⁺`, where `ω_k r ^ k` is the volume of a
-ball of radius `r` in `EuclideanSpace ℝ (Fin k)`. -/
+/-- *The density theorem for rectifiable sets.* A countably {lean}`k`-rectifiable subset {lean}`E`
+of a finite-dimensional real inner product space, measurable for $`\mu\mathrm{HE}[k]` and with
+locally finite $`\mu\mathrm{HE}[k]` measure, has {lean}`k`-dimensional density one at
+$`\mu\mathrm{HE}[k]`-almost every point of {lean}`E`:
+$`\mu\mathrm{HE}[k](E \cap \operatorname{closedBall}(x, r)) / (\omega_k r^k) \to 1` as $`r \to 0^+`,
+where $`\omega_k r^k` is the volume of a ball of radius $`r` in {lean}`EuclideanSpace ℝ (Fin k)`. -/
 theorem CountablyRectifiable.ae_tendsto_euclideanHausdorffMeasure_inter_closedBall_div
     (hE : CountablyRectifiable k E) (hEm : NullMeasurableSet E μHE[k])
     [IsLocallyFiniteMeasure (μHE[k].restrict E)] :

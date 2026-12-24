@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.ScatteringDiagram.WallSpace.Map
 public import TauCeti.Algebra.Lie.Graded.Ray.Basic
 
+set_option doc.verso true
+
 /-!
 # Wall spaces on supported rays
 
@@ -19,13 +21,16 @@ direction of the other ray. The primitive generator need not be an allowed degre
 For an internal grading, membership in this sum is detected by homogeneous
 components: they belong to the prescribed wall spaces, and vanish away from the
 ray. The construction uses Mathlib's submodule suprema and
-`Submodule.iSup_induction`, with the supported degrees from `TauCeti.SupportedRay`.
+{name}`Submodule.iSup_induction`, with the supported degrees from {name}`TauCeti.SupportedRay`.
 
-Adapted from `Mei/Geometry/ScatteringDiagram/WallSpace/Ray.lean` in
+Adapted from [Mei/Geometry/ScatteringDiagram/WallSpace/Ray.lean][Ray] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`a79c57178cc83666fc244ca6e6eeaa722e9b8bc7` (Apache 2.0).
+[a79c57178cc83666fc244ca6e6eeaa722e9b8bc7][Mei-a79c571] (Apache 2.0).
 Original notice: Copyright (c) 2026 Mei contributors. All rights reserved.
 Authors: Codex.
+
+[Ray]: https://github.com/yuma-mizuno-lean/Mei/blob/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7/Mei/Geometry/ScatteringDiagram/WallSpace/Ray.lean
+[Mei-a79c571]: https://github.com/yuma-mizuno-lean/Mei/tree/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7
 -/
 
 public section
@@ -138,9 +143,9 @@ theorem lie_eq_zero_of_mem_raySubmodule_of_proportional {w v : SupportedRay d} {
   H.lie_eq_zero_of_mem_raySubmodule_of_forall
     (fun _ _ _ _ _ hx _ hy => H.lie_eq_zero_of_proportional hx hy hc he hm) hx hy
 
-/-- Sums of wall elements on the supported rays `w` and `v`, with normals `m` and `m'`, commute
-if `m` annihilates the geometric direction `ρ(v)` of the generator of `v` and `m'` annihilates
-`ρ(w)`. The normals need not be proportional. -/
+/-- Sums of wall elements on the supported rays {lean}`w` and {lean}`v`, with normals {lean}`m` and
+{lean}`m'`, commute if {lean}`m` annihilates the geometric direction $`\rho(v)` of the generator of
+{lean}`v` and {lean}`m'` annihilates $`\rho(w)`. The normals need not be proportional. -/
 theorem lie_eq_zero_of_mem_raySubmodule_of_apply_eq_zero {w v : SupportedRay d}
     {m m' : Λ →+ ℤ} (hm : m (ρ v.generator) = 0) (hm' : m' (ρ w.generator) = 0)
     {x y : L} (hx : x ∈ H.raySubmodule w m) (hy : y ∈ H.raySubmodule v m') : ⁅x, y⁆ = 0 := by

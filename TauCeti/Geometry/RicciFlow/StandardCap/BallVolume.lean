@@ -14,6 +14,8 @@ import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.SmallBalls
 import TauCeti.Geometry.Manifold.Riemannian.WithMetric.Prod
 import TauCeti.Geometry.RicciFlow.StandardCap.Complete
 
+set_option doc.verso true
+
 /-!
 # Intrinsic balls in the standard cap
 
@@ -25,7 +27,7 @@ that lie within the open truncations of the cap.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Theorem 12.5.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Theorem 12.5.
 * [Lean evaluation submissions](https://github.com/frenzymath/lean-eval-submissions).
 * [Poincaré Conjecture](https://github.com/frenzymath/PoincareConjecture).
 -/

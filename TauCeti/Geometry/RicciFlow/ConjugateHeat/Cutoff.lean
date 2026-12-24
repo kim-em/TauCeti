@@ -11,21 +11,22 @@ import TauCeti.Geometry.Manifold.ContMDiff.Prod
 import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Relative.CompactSupport
 import TauCeti.MeasureTheory.Integral.DominatedConvergence
 
+set_option doc.verso true
+
 /-!
 # Conjugate heat and compact spatial cutoffs
 
-For a fixed compactly supported cutoff, the derivative of the conjugate-heat pairing
-is the negative Laplacian flux. This specializes the common-support pairing derivative
-in `ConjugateHeat.Basic`. Exhausting cutoffs with uniformly vanishing integrated heat
-residual give equality of the pairings at integrable endpoints. For a forward heat
-solution, it suffices that the integrated cutoff Laplacian and gradient flux tends
-uniformly to zero.
-For a backward conjugate-heat subsolution, total mass is nondecreasing between
+For a fixed compactly supported cutoff, the derivative of the conjugate-heat pairing is the negative
+Laplacian flux. This specializes the common-support pairing derivative in
+{module}`TauCeti.Geometry.RicciFlow.ConjugateHeat.Basic`. Exhausting cutoffs with uniformly
+vanishing integrated heat residual give equality of the pairings at integrable endpoints. For a
+forward heat solution, it suffices that the integrated cutoff Laplacian and gradient flux tends
+uniformly to zero. For a backward conjugate-heat subsolution, total mass is nondecreasing between
 integrable endpoints under a vanishing upper bound on the Laplacian cutoff flux.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Chapters 6–7.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Chapters 6–7.
 
 Formalization references: https://github.com/frenzymath/lean-eval-submissions and
 https://github.com/frenzymath/PoincareConjecture.
@@ -112,7 +113,7 @@ private theorem tendsto_cutoff_integral_riemannianVolume
     (fun j x ↦ hχbound j x.ofWithMetric) (fun x ↦ hχlim x.ofWithMetric)
 
 /-- The pairing of a conjugate-heat solution with a moving test is conserved between two
-times if compactly supported `C²` cutoffs bounded in absolute value by one
+times if compactly supported $`C^2` cutoffs bounded in absolute value by one
 exhaust the constant one and their integrated forward heat residual vanishes uniformly.
 The full pairing must be integrable at the endpoints. -/
 theorem integral_mul_riemannianVolume_eq_of_conjugateHeat_of_cutoff
@@ -242,9 +243,9 @@ theorem integral_mul_riemannianVolume_eq_of_heat_conjugateHeat_of_cutoff
   simpa only [hres, neg_mul, integral_neg, abs_neg, c, w, Function.comp_apply]
     using hflux j t ht
 
-/-- A conjugate-heat solution integrable at times `a ≤ b` has equal total masses at those
-endpoints if the spatial Laplacian flux is bounded uniformly for times in `(a, b)` by
-constants tending to zero along `C²` compactly supported cutoffs bounded in absolute
+/-- A conjugate-heat solution integrable at times $`a \le b` has equal total masses at those
+endpoints if the spatial Laplacian flux is bounded uniformly for times in $`(a, b)` by
+constants tending to zero along $`C^2` compactly supported cutoffs bounded in absolute
 value by one and converging pointwise to one. -/
 theorem integral_riemannianVolume_eq_of_conjugateHeat_of_cutoff
     (hab : a ≤ b)
@@ -285,7 +286,7 @@ theorem integral_riemannianVolume_eq_of_conjugateHeat_of_cutoff
 /-- A backward conjugate-heat subsolution has nondecreasing total mass in the forward time
 coordinate between integrable endpoints, provided the integrated Laplacian flux has a uniformly
 vanishing upper bound along nonnegative compact cutoffs exhausting one. The subsolution
-inequality is written as `-Δu + Scal * u ≤ ∂ₜu`. -/
+inequality is written as $`-\Delta u + \operatorname{Scal} \cdot u \le \partial_t u`. -/
 theorem integral_riemannianVolume_le_of_conjugateHeat_subsolution_of_cutoff
     (hab : a ≤ b)
     (hweighted : ContinuousOn (fun p : ℝ × M ↦

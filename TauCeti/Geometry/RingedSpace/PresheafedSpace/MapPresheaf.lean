@@ -7,13 +7,17 @@ module
 
 public import Mathlib.Geometry.RingedSpace.PresheafedSpace
 
+set_option doc.verso true
+
 /-!
 # Changing the coefficients of presheafed spaces along a faithful functor
 
-A functor `F : C ⥤ D` induces the functor `F.mapPresheaf : PresheafedSpace C ⥤ PresheafedSpace D`,
+A functor $`F` from $`C` to $`D` induces the functor {name}`CategoryTheory.Functor.mapPresheaf`
+of $`F` from {name}`AlgebraicGeometry.PresheafedSpace` over $`C` to presheafed spaces over $`D`,
 which keeps the underlying spaces and continuous maps and composes the presheaves and the maps of
-sections with `F`. When `F` is faithful, so is `F.mapPresheaf`: a morphism of presheafed spaces is
-its continuous map together with its maps of sections, and `F` loses no information about the
+sections with $`F`. When $`F` is
+faithful, so is {name}`CategoryTheory.Functor.mapPresheaf` of $`F`: a morphism of presheafed spaces
+is its continuous map together with its maps of sections, and $`F` loses no information about the
 latter. For instance, forgetting the topology on the sections of a presheaf of topological rings is
 faithful, so morphisms of such presheafed spaces are determined by the underlying morphisms of
 presheafed spaces of rings.

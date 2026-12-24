@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Lie.BCHGroup
 public import TauCeti.Geometry.ScatteringDiagram.Path.Product
 import TauCeti.Geometry.ScatteringDiagram.Path.Crossing.Isolation
 
+set_option doc.verso true
+
 /-!
 # Logarithmic differences of BCH wall path products
 
@@ -17,12 +19,15 @@ difference of path products as additive transport with the differences of the wa
 logarithms as coefficients. Labellings can differ in the quotient on individual walls
 crossed simultaneously.
 
-Adapted from `Mei/Geometry/Convex/Polyhedron/Path/CentralDifference.lean` in
+Adapted from [Mei/Geometry/Convex/Polyhedron/Path/CentralDifference.lean][CentralDifference] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei),
-commit `b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache-2.0).
+commit [b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache-2.0).
 Original copyright (c) 2026 Mei contributors.
-See also Travis Mandel, *Scattering diagrams, theta functions, and refined tropical curve counts*,
+See also Travis Mandel, _Scattering diagrams, theta functions, and refined tropical curve counts_,
 [arXiv:1503.06183v5](https://arxiv.org/abs/1503.06183v5), Theorem 2.6.
+
+[CentralDifference]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Convex/Polyhedron/Path/CentralDifference.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section

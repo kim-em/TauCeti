@@ -7,18 +7,22 @@ module
 
 public import TauCeti.Geometry.RealAlgebraic.Nash.Graph
 public import TauCeti.Analysis.Analytic.Inverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nash implicit roots
 
-The analytic implicit root of a Nash scalar equation at a simple zero is a Nash germ.
-The equation uses coordinates `σ ⊕ Unit`: `σ` indexes the parameters and `Unit` the
+The analytic implicit root of a Nash scalar equation at a simple zero is a Nash germ. The equation
+uses coordinates {forward_lean}`σ ⊕ Unit`: $`\sigma` indexes the parameters and {name}`Unit` the
 unknown. The parameter space may have dimension zero.
 
-`TauCeti.IsNashAt.exists_isNashAt_eventually_eq_zero_iff` constructs the root and identifies
-its graph with the zero set near the given point. `TauCeti.IsNashAt.implicit` applies to an
-already specified solution continuous at the base point. These results allow simple-root sections
-to be used as Nash functions, without requiring the defining equation to be polynomial.
+{forward}`TauCeti.IsNashAt.exists_isNashAt_eventually_eq_zero_iff` constructs the root and
+identifies its graph with the zero set near the given point. {forward}`TauCeti.IsNashAt.implicit`
+applies to an already specified solution continuous at the base point. These results allow
+simple-root sections to be used as Nash functions, without requiring the defining equation to be
+polynomial.
 
 The graph argument shrinks to a semialgebraic ball where the equation has semialgebraic
 graph and the local uniqueness assertion holds. A smaller parameter ball keeps the entire
@@ -29,8 +33,8 @@ simple-root theorem.
 
 ## References
 
-* J. Bochnak, M. Coste, M.-F. Roy, *Real Algebraic Geometry*, Springer, 1998, Section 8.1.
-* S. G. Krantz, H. R. Parks, *A Primer of Real Analytic Functions*, second edition,
+* J. Bochnak, M. Coste, M.-F. Roy, _Real Algebraic Geometry_, Springer, 1998, Section 8.1.
+* S. G. Krantz, H. R. Parks, _A Primer of Real Analytic Functions_, second edition,
   Birkhäuser, 2002, Chapter 2.
 -/
 
@@ -95,7 +99,7 @@ theorem IsNashAt.of_eventually_eq_zero_iff
   rw [hgraph]
   exact hZ.inter (hV.preimage_comp Sum.inl)
 
-/-- **The Nash implicit root theorem.** A Nash scalar equation with a simple zero admits a
+/-- *The Nash implicit root theorem.* A Nash scalar equation with a simple zero admits a
 Nash root germ in the parameter variables. Near the given point its zero set is exactly the
 graph of this root. No polynomial equation or global semialgebraic domain is required. -/
 theorem IsNashAt.exists_isNashAt_eventually_eq_zero_iff

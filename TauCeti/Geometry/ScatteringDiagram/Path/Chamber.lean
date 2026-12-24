@@ -10,6 +10,8 @@ public import TauCeti.Topology.Connected.Adjacency
 
 import TauCeti.Data.Set.Lattice
 
+set_option doc.verso true
+
 /-!
 # Chamber adjacency for wall families
 
@@ -23,10 +25,13 @@ families by retaining the walls that meet a small ball.
 
 ## Attribution
 
-Adapted from `Mei/Geometry/Convex/Polyhedron/Chamber.lean` in
+Adapted from [Mei/Geometry/Convex/Polyhedron/Chamber.lean][Chamber] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0).
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0).
 Original copyright (c) 2026 Mei contributors. Original author Codex.
+
+[Chamber]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Convex/Polyhedron/Chamber.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section

@@ -8,13 +8,15 @@ module
 public import TauCeti.Geometry.RealAlgebraic.Semialgebraic.Dimension.Projection
 public import TauCeti.Geometry.RealAlgebraic.Semialgebraic.Topology
 
+set_option doc.verso true
+
 /-!
 # Fiber-dimension strata of semialgebraic families
 
-For a semialgebraic family in parameter and fiber coordinates, the parameters where the fiber
-has dimension at least `d`, or exactly `d`, form semialgebraic sets. Empty fibers have dimension
-`⊥` and are included in the exact-dimension statement. No continuity, nonemptiness, constant
-fiber dimension or bound on fiber cardinalities is assumed.
+For a semialgebraic family in parameter and fiber coordinates, the parameters where the fiber has
+dimension at least $`d`, or exactly $`d`, form semialgebraic sets. Empty fibers have dimension
+{lean}`(⊥ : WithBot ℕ∞)` and are included in the exact-dimension statement. No continuity,
+nonemptiness, constant fiber dimension or bound on fiber cardinalities is assumed.
 
 The dimension criterion by coordinate projections reduces a lower bound on fiber dimension to
 nonempty interior of one of finitely many projected fibers. Interior in a family is expressed by
@@ -25,7 +27,7 @@ on an arbitrary semialgebraic domain.
 
 ## References
 
-* J. Bochnak, M. Coste, M.-F. Roy, *Real Algebraic Geometry*, Ergebnisse der Mathematik und ihrer
+* J. Bochnak, M. Coste, M.-F. Roy, _Real Algebraic Geometry_, Ergebnisse der Mathematik und ihrer
   Grenzgebiete 36, Springer, 1998, Section 2.8.
 -/
 
@@ -37,7 +39,7 @@ namespace TauCeti
 
 variable {σ : Type*} [Finite σ] {n : ℕ}
 
-/-- The parameters where a semialgebraic fiber has dimension at least `d` form a semialgebraic
+/-- The parameters where a semialgebraic fiber has dimension at least {lean}`d` form a semialgebraic
 set, including when the fiber or parameter coordinate space has dimension zero. -/
 theorem IsSemialgebraic.setOf_le_semialgebraicDim_fiber
     {s : Set (σ ⊕ Fin n → ℝ)} (hs : IsSemialgebraic s) (d : ℕ) :
@@ -69,8 +71,8 @@ theorem IsSemialgebraic.setOf_le_semialgebraicDim_fiber
   simp only [mem_ofPred_eq, (hfiber x).natCast_le_semialgebraicDim_iff,
     mem_iUnion, Subtype.exists, exists_prop]
 
-/-- Every exact fiber-dimension stratum of a semialgebraic family is semialgebraic.
-The value `⊥` describes empty fibers; the infinite value gives the empty stratum. -/
+/-- Every exact fiber-dimension stratum of a semialgebraic family is semialgebraic. The value
+{lean}`(⊥ : WithBot ℕ∞)` describes empty fibers; the infinite value gives the empty stratum. -/
 theorem IsSemialgebraic.setOf_semialgebraicDim_fiber_eq
     {s : Set (σ ⊕ Fin n → ℝ)} (hs : IsSemialgebraic s) (d : WithBot ℕ∞) :
     IsSemialgebraic {x : σ → ℝ |

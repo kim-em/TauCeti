@@ -10,6 +10,8 @@ public import TauCeti.Geometry.ScatteringDiagram.Path.Crossing.Sampling
 public import TauCeti.Geometry.ScatteringDiagram.Path.Filling
 import TauCeti.Geometry.ScatteringDiagram.Path.Crossing.Regular
 
+set_option doc.verso true
+
 /-!
 # Local relations for crossing words of polygonal fillings
 
@@ -19,11 +21,17 @@ boundary paths are held fixed. This applies to filled triangles by collapsing
 one side of the square to a vertex. In particular, local relations can be
 combined without assuming the wall labels commute.
 
-Adapted from `Filling/Local.lean`, `Filling/Homotopy.lean` and `Filling/Regular.lean` under
-`Mei/Geometry/Convex/PolyhedralComplex/` in
-[yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei),
-commit `b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0).
-Original copyright (c) 2026 Mei contributors. Original authors: Codex and Claude.
+Adapted from [Filling/Local.lean][Local], [Filling/Homotopy.lean][Homotopy] and
+[Filling/Regular.lean][Regular] under
+[Mei/Geometry/Convex/PolyhedralComplex/](https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Convex/PolyhedralComplex)
+in [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0). Original copyright (c) 2026
+Mei contributors. Original authors: Codex and Claude.
+
+[Local]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Convex/PolyhedralComplex/Filling/Local.lean
+[Homotopy]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Convex/PolyhedralComplex/Filling/Homotopy.lean
+[Regular]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Convex/PolyhedralComplex/Filling/Regular.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section
@@ -79,8 +87,8 @@ private theorem map_crossingWord_grid_boundary_eq
   simpa only [φ] using hφ
 
 /-- If every point of a continuous square has a neighbourhood on which the words of
-admissible polygonal loops lie in a normal subgroup `K`, then the word of the boundary
-loop lies in `K`. The four sides are the given polygonal paths and are kept fixed. -/
+admissible polygonal loops lie in a normal subgroup {lean}`K`, then the word of the boundary
+loop lies in {lean}`K`. The four sides are the given polygonal paths and are kept fixed. -/
 theorem crossingWord_boundary_mem_of_cover
     (hν : ∀ P, (ν P).ker ≤ (affineSpan ℝ (P : Set V)).direction)
     (K : Subgroup (FreeGroup C.walls)) [K.Normal]

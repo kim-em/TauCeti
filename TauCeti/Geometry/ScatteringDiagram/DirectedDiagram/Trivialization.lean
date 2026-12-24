@@ -10,11 +10,13 @@ public import TauCeti.Geometry.ScatteringDiagram.Path.Meridian
 public import Mathlib.GroupTheory.Subgroup.Center
 import TauCeti.Analysis.Normed.Affine.Generic
 
+set_option doc.verso true
+
 /-!
 # Chamber trivializations of directed scattering diagrams
 
-If the diagram is consistent at order `k`, transport from a base point descends to
-the chambers of any adapted complex at order `k + 1`. Its chamber values lift to
+If the diagram is consistent at order $`k`, transport from a base point descends to
+the chambers of any adapted complex at order $`k + 1`. Its chamber values lift to
 the higher BCH group and the lift at the base chamber can be chosen to be the
 identity. Inserting the lifts at a path's endpoints gives an element of the
 central truncation kernel. These elements multiply under concatenation and
@@ -22,12 +24,15 @@ recover the original product on a loop. Their logarithms take values in the
 successive Lie truncation kernel and add under concatenation. Both are unchanged by subdividing
 the path, and an admissible segment crossing no wall of the complex has zero logarithmic defect.
 
-Adapted from `Mei/Geometry/ScatteringDiagram/DirectedDiagram/Trivialization.lean`
+Adapted from [Mei/Geometry/ScatteringDiagram/DirectedDiagram/Trivialization.lean][Trivialization]
 in [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei),
-commit `b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache-2.0).
+commit [b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache-2.0).
 Original copyright (c) 2026 Mei contributors. Original author Codex.
 See also Gross–Hacking–Keel–Kontsevich, [arXiv:1411.1394v2](https://arxiv.org/abs/1411.1394v2),
 Construction C.1.
+
+[Trivialization]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/ScatteringDiagram/DirectedDiagram/Trivialization.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section
@@ -50,7 +55,7 @@ variable {Γ Λ R V L ι : Type*}
 
 variable (A : D.IsAdapted (k + 1) C)
 
-/-- A normalized choice of lifts to order `k + 1` of the order-`k` transport
+/-- A normalized choice of lifts to order $`k + 1` of the order-{lean}`k` transport
 from a base point to each chamber of an adapted complex. -/
 @[ext]
 structure ChamberTrivialization where
@@ -113,8 +118,8 @@ theorem IsAdapted.exists_chamberTrivialization (hk : D.IsLevelConsistent k)
   rw [IsAdapted.pathProduct_comp, map_mul, ← (ht (A.chamber x)).2 (q x) rfl] at he
   exact he.symm
 
-/-- A diagram consistent at order `k` admits a chamber trivialization at order
-`k + 1` on its ambient subdivision. -/
+/-- A diagram consistent at order {lean}`k` admits a chamber trivialization at order
+$`k + 1` on its ambient subdivision. -/
 theorem exists_chamberTrivialization (D : DirectedDiagram (d := d) h H ι)
     (hk : D.IsLevelConsistent k) :
     Nonempty (ChamberTrivialization (D.isAdapted_adaptedComplex (k + 1))) := by
@@ -181,7 +186,7 @@ theorem pathDefect_reverse {x y : WallComplement (fun Q : C.walls => (Q : Set V)
   simp only [coe_pathDefect, Subgroup.coe_inv, IsAdapted.pathProduct_reverse]
   group
 
-/-- The logarithm of the path defect is central in the order-`k + 1` Lie algebra. -/
+/-- The logarithm of the path defect is central in the order-$`k + 1` Lie algebra. -/
 theorem log_pathDefect_mem_center {x y : WallComplement (fun Q : C.walls => (Q : Set V))}
     (p : AdmissiblePLPath x y) :
     BCHGroup.log (T.pathDefect p : BCHGroup

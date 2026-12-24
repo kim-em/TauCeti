@@ -11,6 +11,8 @@ public import TauCeti.Geometry.RealAlgebraic.Stack.Lazard.Local
 import TauCeti.Geometry.RealAlgebraic.Stack.Lazard.Coordinate
 import TauCeti.RingTheory.Polynomial.Resultant.Product
 
+set_option doc.verso true
+
 /-!
 # Analytic Lazard lifting for one polynomial
 
@@ -25,12 +27,12 @@ That theorem supplies ordered analytic roots, constant multiplicities, and a loc
 vector of removed base exponents on one common neighborhood. These local Lazard delineations
 then glue because their increasing root lists describe the same intrinsic fibers.
 
-The distinguished-coordinate factor is treated separately. Since the discriminant is nonzero,
-the distinguished variable divides the polynomial at most once. If it does not divide it, the
-trailing coefficient is the constant coefficient and the local construction applies directly.
-Otherwise the polynomial is `X * q` with `q` of nonzero constant coefficient. The invariants of
-`q` are constant because those of `X * q` are (`Polynomial.discr_X_mul`), and the delineation
-of `q` extends to `X * q` by `TauCeti.nonempty_lazardDelineation_X_mul`.
+The distinguished-coordinate factor is treated separately. Since the discriminant is nonzero, the
+distinguished variable divides the polynomial at most once. If it does not divide it, the trailing
+coefficient is the constant coefficient and the local construction applies directly. Otherwise the
+polynomial is $`X \cdot q` with $`q` of nonzero constant coefficient. The invariants of $`q` are
+constant because those of $`X \cdot q` are ({name}`Polynomial.discr_X_mul`), and the delineation of
+$`q` extends to $`X \cdot q` by {name}`TauCeti.nonempty_lazardDelineation_X_mul`.
 
 ## References
 
@@ -119,11 +121,11 @@ private theorem nonempty_lazardDelineation_of_coeff_zero_ne_zero
       exists_multiplicity_pos := fun i ↦ ⟨(), hpos i⟩ }
   exact ⟨U, hU, ⟨hxe, haV⟩, by simpa only [F] using Nonempty.intro D⟩
 
-/-- **Analytic Lazard lifting for one polynomial.** Let `p` be a nonzero polynomial in a
-distinguished variable with coefficients in `ℝ[X₀, …, Xₙ₋₁]`. If its formal leading coefficient,
-trailing coefficient, and discriminant each have constant Lazard valuation on a preconnected
-analytic submanifold `S`, and its discriminant is nonzero, then the corresponding polynomial in
-`n + 1` variables has a Lazard delineation over `S`.
+/-- *Analytic Lazard lifting for one polynomial.* Let {lean}`p` be a nonzero polynomial in a
+distinguished variable with coefficients in $`\mathbb{R}[X_0, \ldots, X_{n-1}]`. If its formal
+leading coefficient, trailing coefficient, and discriminant each have constant Lazard valuation on a
+preconnected analytic submanifold {lean}`S`, and its discriminant is nonzero, then the corresponding
+polynomial in $`n + 1` variables has a Lazard delineation over {lean}`S`.
 
 The conclusion concerns Lazard evaluations, so ordinary fibers may be zero and their degrees may
 drop. Constant polynomials, polynomials without real Lazard roots, and polynomials divisible by

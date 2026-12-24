@@ -9,14 +9,16 @@ public import TauCeti.Geometry.Neuromanifold.Chain.Basic
 public import Mathlib.Logic.Equiv.Fin.Basic
 import TauCeti.Data.Fin.Fold
 
+set_option doc.verso true
+
 /-!
 # Splitting finite chains of realization maps
 
-A chain can be cut at any intermediate space. Its realization is the composition of the
-realizations of its two blocks, after identifying the full parameter product with the product
-of the block parameter spaces by Mathlib's `Equiv.piCongrLeft` and `Equiv.sumPiEquivProdPi`.
-Consequently its realized functions are exactly the composites realized by the two blocks.
-Both blocks may have length zero, and the layer parameter types may be empty.
+A chain can be cut at any intermediate space. Its realization is the composition of the realizations
+of its two blocks, after identifying the full parameter product with the product of the block
+parameter spaces by Mathlib's {name}`Equiv.piCongrLeft` and {name}`Equiv.sumPiEquivProdPi`.
+Consequently its realized functions are exactly the composites realized by the two blocks. Both
+blocks may have length zero, and the layer parameter types may be empty.
 -/
 
 public section
@@ -27,7 +29,8 @@ universe u v
 
 variable {m n : ℕ} {X : Fin (m + n + 1) → Type u} {W : Fin (m + n) → Type v}
 
-/-- Cut a chain after its first `m` layers. The second block acts on the output of the first. -/
+/-- Cut a chain after its first {lean}`m` layers. The second block acts on the output of the first.
+-/
 theorem chain_add (f : ∀ i, W i → X i.castSucc → X i.succ) (w : ∀ i, W i) :
     chain f w =
       chain (X := fun i => X (i.natAdd m)) (fun i => f (i.natAdd m))

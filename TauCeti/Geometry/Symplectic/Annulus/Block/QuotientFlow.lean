@@ -9,49 +9,56 @@ public import TauCeti.Geometry.Manifold.Algebra.Quotient.Flow
 public import TauCeti.Geometry.Symplectic.Annulus.Block
 public import TauCeti.Geometry.Symplectic.Annulus.Block.ExitTime
 import TauCeti.Topology.Maps.OpenQuotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cut-off gradient flow on the compact block of the diagonal quotient
 
-Let `S_k`, `k ∈ ℤ/N`, be generating functions of a chain of twist maps of the strip `ℝ × [0, 1]`,
-in the convention `y = -∂₁ S_k(x, X)`, `Y = ∂₂ S_k(x, X)`, invariant under the diagonal
-translation `(x, X) ↦ (x + 1, X + 1)`, and let `W(q) = Σ_k S_k(q_k, q_(k+1))` be their cyclic
-action, descended to the diagonal quotient `Q = (ℤ/N → ℝ) ⧸ ℤ 1` of the configuration space
-(`TauCeti.quotientCyclicAction`). In the generating-function proof of the Poincaré–Birkhoff
-theorem, the rest points of a complete flow on `Q` which is the negative gradient flow of `W` near
-the compact block `K` of configurations with momenta in `[0, 1]`
-(`TauCeti.exists_isCompleteVectorField_eventuallyEq_neg_mgradient_quotientCyclicAction`) are
-counted inside `K` by the cup-length count of Conley and Zehnder
-(`Flow.two_le_encard_setOf_mem_and_forall_apply_eq_of_angleClass_ne_zero`). That count asks the
-flow for three properties on the block: its exit time from `K` is continuous on `K`, its exit set
-is the set of points of exit time zero, and a Lyapunov function strictly decreases along its
-nonconstant orbits. This file proves them for the global flow `φ` of such a vector field `V`.
+Let $`S_k`, $`k \in \mathbb{Z}/N`, be generating functions of a chain of twist maps of the strip
+$`\mathbb{R} \times [0, 1]`, in the convention `y = -∂₁ S_k(x, X)`, `Y = ∂₂ S_k(x, X)`, invariant
+under the diagonal translation $`(x, X) \mapsto (x + 1, X + 1)`, and let
+$`W(q) = \Sigma_k S_k(q_k, q_{k+1})` be their cyclic action, descended to the diagonal quotient
+$`Q = (\mathbb{Z}/N \to \mathbb{R}) / \mathbb{Z} 1` of the configuration space
+({name}`TauCeti.quotientCyclicAction`). In the generating-function proof of the Poincaré–Birkhoff
+theorem, the rest points of a complete flow on $`Q` which is the negative gradient flow of $`W` near
+the compact block $`K` of configurations with momenta in $`[0, 1]`
+({name}`TauCeti.exists_isCompleteVectorField_eventuallyEq_neg_mgradient_quotientCyclicAction`) are
+counted inside $`K` by the cup-length count of Conley and Zehnder
+(`Flow.two_le_encard_setOf_mem_and_forall_apply_eq_of_angleClass_ne_zero`). That count asks the flow
+for three properties on the block: its exit time from $`K` is continuous on $`K`, its exit set is
+the set of points of exit time zero, and a Lyapunov function strictly decreases along its
+nonconstant orbits. This file proves them for the global flow $`\varphi` of such a vector field
+$`V`.
 
-The exit time was computed on the configuration space `ℤ/N → ℝ`
-(`TauCeti.exitTime_eq_zero_iff_exists_stripGeneratingSource_snd_mem`,
-`TauCeti.continuousOn_exitTime_of_hasDerivAt_stripGeneratingSource`), where the block is not
-compact. The vector field `V` lifts to the field `q ↦ V [q]` on configurations, whose global flow
-`ψ` lies over `φ`, `[ψ_t q] = φ_t [q]` (`AddSubgroup.quotientMk_globalFlow_mpullback`), and moves
-the positions with velocities `y_k - Y_(k-1)` wherever `V` is the negative gradient
-(`TauCeti.mgradient_quotientCyclicAction`). The exit time of `ψ` from the preimage of `K` at `q` is
-the exit time of `φ` from `K` at `[q]` (`Flow.exitTime_preimage`), so:
+The exit time was computed on the configuration space $`\mathbb{Z}/N \to \mathbb{R}`
+({name}`TauCeti.exitTime_eq_zero_iff_exists_stripGeneratingSource_snd_mem`,
+{name}`TauCeti.continuousOn_exitTime_of_hasDerivAt_stripGeneratingSource`), where the block is not
+compact. The vector field $`V` lifts to the field $`q \mapsto V [q]` on configurations, whose global
+flow $`\psi` lies over $`\varphi`, $`[\psi_t q] = \varphi_t [q]`
+({name}`AddSubgroup.quotientMk_globalFlow_mpullback`), and moves the positions with velocities
+$`y_k - Y_{k-1}` wherever $`V` is the negative gradient
+({name}`TauCeti.mgradient_quotientCyclicAction`). The exit time of $`\psi` from the preimage of $`K`
+at $`q` is the exit time of $`\varphi` from $`K` at $`[q]` ({name}`Flow.exitTime_preimage`), so:
 
-* a point `[q]` of `K` has exit time zero exactly when the momentum of some negative factor is on a
-  face `y_k ∈ {0, 1}` (`TauCeti.exitTime_globalFlow_coe_eq_zero_iff`);
-* for closed `K` the exit time is continuous on `K`
-  (`TauCeti.continuousOn_exitTime_globalFlow`), since the projection is an open quotient map.
+* a point $`[q]` of $`K` has exit time zero exactly when the momentum of some negative factor is on
+  a face `y_k ∈ {0, 1}` ({forward}`TauCeti.exitTime_globalFlow_coe_eq_zero_iff`);
+* for closed $`K` the exit time is continuous on $`K`
+  ({forward}`TauCeti.continuousOn_exitTime_globalFlow`), since the projection is an open quotient
+  map.
 
-Finally, when `V` is a nonnegative multiple of `-grad W` everywhere and vanishes off the block of
-the generating domains, as the cut-off field does, `W` strictly decreases along every nonconstant
-orbit of `φ` (`TauCeti.quotientCyclicAction_globalFlow_lt`).
+Finally, when $`V` is a nonnegative multiple of $`-\operatorname{grad}(W)` everywhere and vanishes
+off the block of the generating domains, as the cut-off field does, $`W` strictly decreases along
+every nonconstant orbit of $`\varphi` ({forward}`TauCeti.quotientCyclicAction_globalFlow_lt`).
 
 ## Main results
 
-* `TauCeti.exitTime_globalFlow_coe_eq_zero_iff`: the exit set of the block of the diagonal
+* {forward}`TauCeti.exitTime_globalFlow_coe_eq_zero_iff`: the exit set of the block of the diagonal
   quotient.
-* `TauCeti.continuousOn_exitTime_globalFlow`: continuity of the exit time on the block.
-* `TauCeti.quotientCyclicAction_globalFlow_lt`: the cyclic action strictly decreases along the
-  nonconstant orbits of the flow.
+* {forward}`TauCeti.continuousOn_exitTime_globalFlow`: continuity of the exit time on the block.
+* {forward}`TauCeti.quotientCyclicAction_globalFlow_lt`: the cyclic action strictly decreases along
+  the nonconstant orbits of the flow.
 
 ## References
 
@@ -108,7 +115,7 @@ variable (hU : IsOpen U) (hKU : QuotientAddGroup.mk ⁻¹' K ⊆ U)
 
 include hS2 hVU in
 /-- Where the field is the negative gradient, the lifted flow moves the positions with velocities
-`y_k - Y_(k-1)`. -/
+$`y_k - Y_{k-1}`. -/
 private theorem hasDerivAt_globalFlow_mpullback_zero {q : ZMod N → ℝ} (hq : q ∈ U) :
     HasDerivAt (fun t ↦ globalFlow _
         ((AddSubgroup.zmultiples (1 : ZMod N → ℝ)).contMDiff_mpullback_quotientMk hV)
@@ -129,13 +136,13 @@ private theorem hasDerivAt_globalFlow_mpullback_zero {q : ZMod N → ℝ} (hq : 
   rwa [hv]
 
 include hU hKU hK hS2 hVU htgt hiff hface hpos hneg hP hfull in
-/-- **The exit set of the block of the diagonal quotient.** Let `φ` be the global flow of a
-complete `C¹` vector field `V` on the diagonal quotient which is the negative gradient of the
-cyclic action on the classes of an open set `U` of configurations containing the preimage of the
-block `K`, and let the face hypotheses of
-`TauCeti.exitTime_eq_zero_iff_exists_stripGeneratingSource_snd_mem` hold at every configuration
-over `K`. A point `[x]` of `K` has exit time zero from `K` exactly when the momentum of some
-negative factor is on a face. -/
+/-- *The exit set of the block of the diagonal quotient.* Let $`\varphi` be the global flow of a
+complete $`C^1` vector field {lean}`V` on the diagonal quotient which is the negative gradient of
+the cyclic action on the classes of an open set {lean}`U` of configurations containing the preimage
+of the block {lean}`K`, and let the face hypotheses of
+{name}`TauCeti.exitTime_eq_zero_iff_exists_stripGeneratingSource_snd_mem` hold at every
+configuration over {lean}`K`. A point $`[x]` of {lean}`K` has exit time zero from {lean}`K` exactly
+when the momentum of some negative factor is on a face. -/
 theorem exitTime_globalFlow_coe_eq_zero_iff {x : ZMod N → ℝ}
     (hx : (x : (ZMod N → ℝ) ⧸ AddSubgroup.zmultiples (1 : ZMod N → ℝ)) ∈ K) :
     (globalFlow V hV hVc).exitTime K x = 0 ↔
@@ -147,9 +154,9 @@ theorem exitTime_globalFlow_coe_eq_zero_iff {x : ZMod N → ℝ}
     hpos hneg hP hfull hx
 
 include hU hKU hK hS2 hVU htgt hiff hface hpos hneg hP hfull in
-/-- **Continuity of the exit time from the block of the diagonal quotient.** In the setting of
-`TauCeti.exitTime_globalFlow_coe_eq_zero_iff`, if the block `K` is closed, the exit time of the
-global flow from `K` is continuous on `K` as a map to `[0, ∞]`. -/
+/-- *Continuity of the exit time from the block of the diagonal quotient.* In the setting of
+{name}`TauCeti.exitTime_globalFlow_coe_eq_zero_iff`, if the block {lean}`K` is closed, the exit time
+of the global flow from {lean}`K` is continuous on {lean}`K` as a map to $`[0, \infty]`. -/
 theorem continuousOn_exitTime_globalFlow (hKc : IsClosed K) :
     ContinuousOn ((globalFlow V hV hVc).exitTime K) K := by
   have h := continuousOn_exitTime_of_hasDerivAt_stripGeneratingSource hU hKU hK hS2
@@ -163,13 +170,13 @@ end ExitTime
 
 /-! ### The cyclic action as a Lyapunov function -/
 
-/-- **The cyclic action strictly decreases along nonconstant orbits.** Let every generating
-function `S_i` be `C¹` on an open set `U_i`, and let `V` be a complete `C¹` vector field on the
+/-- *The cyclic action strictly decreases along nonconstant orbits.* Let every generating function
+$`S_i` be $`C^1` on an open set $`U_i`, and let {lean}`V` be a complete $`C^1` vector field on the
 diagonal quotient which is a nonnegative multiple of the negative gradient of the descended cyclic
-action `W` at every point and vanishes off the block of the `U_i`, such as the field of
-`TauCeti.exists_isCompleteVectorField_eventuallyEq_neg_mgradient_quotientCyclicAction`. If the
-global flow of `V` moves `y` by a positive time `t`, then `W` is strictly smaller at the moved
-point. -/
+action $`W` at every point and vanishes off the block of the $`U_i`, such as the field of
+{name}`TauCeti.exists_isCompleteVectorField_eventuallyEq_neg_mgradient_quotientCyclicAction`. If the
+global flow of {lean}`V` moves {lean}`y` by a positive time {lean}`t`, then $`W` is strictly smaller
+at the moved point. -/
 theorem quotientCyclicAction_globalFlow_lt {U : ZMod N → Set (ℝ × ℝ)} (hU : ∀ i, IsOpen (U i))
     (hSU : ∀ i, ContDiffOn ℝ 1 (S i) (U i))
     (hVg : letI := diagonalQuotientRiemannianBundle (ZMod N)

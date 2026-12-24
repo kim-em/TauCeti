@@ -8,25 +8,32 @@ module
 public import TauCeti.Algebra.Lie.Heisenberg.CompletedBCHGroup
 public import TauCeti.Geometry.ScatteringDiagram.KS.Reconstruction.RankOne.Basic
 import TauCeti.Geometry.ScatteringDiagram.KS.Transport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Noncommuting rank-one reconstructions in the Heisenberg algebra
 
 The noncommutation of the degree-one exponentials is
-`expToCompletion_heisenbergX_mul_expToCompletion_heisenbergY_ne`; the resulting inequivalence of
-reconstructions is `TauCeti.not_equivalent_reconstruct_heisenberg` in
-`TauCeti.Geometry.ScatteringDiagram.KS.Reconstruction.Heisenberg`. The central exponential has a
-nontrivial label precisely at cutoffs at least two, as shown by
-`exists_reconstruct_expToCompletion_heisenbergZ_level_label_ne_one_iff`.
+{name (full := TauCeti.expToCompletion_heisenbergX_mul_expToCompletion_heisenbergY_ne)}`expToCompletion_heisenbergX_mul_expToCompletion_heisenbergY_ne`;
+the resulting inequivalence of reconstructions is
+{name (scope := "TauCeti.Geometry.ScatteringDiagram.KS.Reconstruction.Heisenberg")}`TauCeti.not_equivalent_reconstruct_heisenberg`
+in {module -checked}`TauCeti.Geometry.ScatteringDiagram.KS.Reconstruction.Heisenberg`. The central
+exponential has a nontrivial label precisely at cutoffs at least two, as shown by
+{forward (full := TauCeti.exists_reconstruct_expToCompletion_heisenbergZ_level_label_ne_one_iff)}`exists_reconstruct_expToCompletion_heisenbergZ_level_label_ne_one_iff`.
 
 ## References
 
-* T. Bridgeland, *Scattering diagrams, Hall algebras and stability conditions*, §§3.2–3.4,
+* T. Bridgeland, _Scattering diagrams, Hall algebras and stability conditions_, §§3.2–3.4,
   [arXiv:1603.00416v4](https://arxiv.org/abs/1603.00416v4).
-* Adapted from `Mei/Geometry/ScatteringDiagram/KS/Reconstruction/Heisenberg.lean` in
+* Adapted from [Mei/Geometry/ScatteringDiagram/KS/Reconstruction/Heisenberg.lean][Heisenberg] in
   [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-  `89e818a8131530bb5a695081c1a5b01653ff6fea` (Apache 2.0).
+  [89e818a8131530bb5a695081c1a5b01653ff6fea][Mei-89e818a] (Apache 2.0).
   Original copyright (c) 2026 Mei contributors. Original author: Codex.
+
+[Heisenberg]: https://github.com/yuma-mizuno-lean/Mei/blob/89e818a8131530bb5a695081c1a5b01653ff6fea/Mei/Geometry/ScatteringDiagram/KS/Reconstruction/Heisenberg.lean
+[Mei-89e818a]: https://github.com/yuma-mizuno-lean/Mei/tree/89e818a8131530bb5a695081c1a5b01653ff6fea
 -/
 
 public section
@@ -55,8 +62,8 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   {i : (ℤ →+ ℤ) →+ V} {h : Toric.IsIntegralLattice i} (s : KSSpace h)
 
 /-- The central exponential has a nontrivial wall precisely at orders at least two.
-See `PositiveDegrees.nonnegIntegers_arrangementComplex_walls` and
-`PositiveDegrees.reconstruct_level_label_of_finrank_eq_one` for the label at order one. -/
+See {name}`PositiveDegrees.nonnegIntegers_arrangementComplex_walls` and
+{name}`PositiveDegrees.reconstruct_level_label_of_finrank_eq_one` for the label at order one. -/
 theorem exists_reconstruct_expToCompletion_heisenbergZ_level_label_ne_one_iff
     [Nontrivial R] (k : ℕ) :
     (∃ P : ((nonnegIntegers.reconstruct s ℋ (expH (heisenbergZ R))).complex k).walls,

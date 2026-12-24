@@ -10,20 +10,22 @@ public import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Rescale
 public import TauCeti.Geometry.RicciFlow.ParabolicRescale
 import Mathlib.Analysis.Real.Sqrt
 
+set_option doc.verso true
+
 /-!
 # Parabolic noncollapse
 
 Noncollapse tests the volume of a ball at its terminal time against curvature bounds on the
 corresponding backward parabolic cylinder. A cylinder is tested when its time interval lies
 in the given flow domain. Restricting the domain or scale and decreasing the noncollapse
-constant preserve the estimate. Under parabolic rescaling by a positive metric factor `c²`,
+constant preserve the estimate. Under parabolic rescaling by a positive metric factor $`c^2`,
 the domain undergoes affine
-time transport and the noncollapse scale is multiplied by `c`.
+time transport and the noncollapse scale is multiplied by $`c`.
 A positive lower bound for the terminal curvature norm bounds the radius of the test.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Chapters 8–9.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Chapters 8–9.
 * [frenzymath/lean-eval-submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [frenzymath/PoincareConjecture](https://github.com/frenzymath/PoincareConjecture)
 -/
@@ -48,8 +50,8 @@ section Curvature
 
 variable [T2Space M]
 
-/-- The full curvature norm is at most `r⁻²` on the terminal metric ball of radius `r`
-throughout the preceding time interval of length `r²`. -/
+/-- The full curvature norm is at most $`r^{-2}` on the terminal metric ball of radius {lean}`r`
+throughout the preceding time interval of length $`r^2`. -/
 def ParabolicCurvatureBound (g : ℝ → ContMDiffRiemannianMetric I ∞ E
     (fun y : M ↦ TangentSpace I y)) (t : ℝ) (x : M) (r : ℝ) : Prop :=
   ∀ s ∈ Ioc (t - r ^ 2) t, ∀ y : M,
@@ -64,8 +66,8 @@ theorem parabolicCurvatureBound_iff (t : ℝ) (x : M) (r : ℝ) :
           (g s).riemannCurvatureNorm y ≤ r⁻¹ ^ 2 :=
   Iff.rfl
 
-/-- If the terminal curvature norm is at least `K / a` for positive `K` and `a`,
-the radius of a curvature-tested cylinder is at most `√(a / K)`. -/
+/-- If the terminal curvature norm is at least $`K / a` for positive {lean}`K` and {lean}`a`,
+the radius of a curvature-tested cylinder is at most $`\sqrt{a / K}`. -/
 theorem ParabolicCurvatureBound.radius_le_sqrt_div {t r a K : ℝ} {x : M}
     (h : ParabolicCurvatureBound g t x r) (ha : 0 < a) (hK : 0 < K)
     (hcurv : a⁻¹ * K ≤ (g t).riemannCurvatureNorm x) : r ≤ Real.sqrt (a / K) := by
@@ -142,9 +144,9 @@ end Curvature
 
 variable [T3Space M] [LindelofSpace M]
 
-/-- At scales up to `R`, each ball with a curvature-controlled backward cylinder in `J`
-has volume at least `κ r^dim`, where `dim` is `Module.finrank ℝ E`. Use `R = ∞` for
-all-scale noncollapse. -/
+/-- At scales up to {lean}`R`, each ball with a curvature-controlled backward cylinder in {lean}`J`
+has volume at least $`\kappa r^{\dim}`, where $`\dim` is {lean}`Module.finrank ℝ E`. Use
+$`R = \infty` for all-scale noncollapse. -/
 def IsKappaNoncollapsedOn (g : ℝ → ContMDiffRiemannianMetric I ∞ E
     (fun y : M ↦ TangentSpace I y)) (J : Set ℝ) (κ R : ℝ≥0∞) : Prop :=
   ∀ (t : ℝ) (x : M) (r : ℝ), 0 < r → ENNReal.ofReal r ≤ R →
@@ -232,7 +234,7 @@ theorem IsKappaNoncollapsedOn.rescale_const_sq {J : Set ℝ} {κ R : ℝ≥0∞}
     _ ≤ _ := mul_le_mul_right hvol _
 
 /-- Parabolic rescaling about the terminal time preserves the noncollapse constant on the
-rescaled past time interval and multiplies the scale bound by the spatial factor `√Q`. -/
+rescaled past time interval and multiplies the scale bound by the spatial factor $`\sqrt{Q}`. -/
 theorem IsKappaNoncollapsedOn.parabolicRescale {κ R : ℝ≥0∞} {b : ℝ}
     (hg : IsKappaNoncollapsedOn g (Iic b) κ R) {Q : ℝ} (hQ : 0 < Q) :
     IsKappaNoncollapsedOn (TauCeti.Manifold.parabolicRescale g b hQ) (Iic 0) κ
@@ -251,9 +253,9 @@ theorem IsKappaNoncollapsedOn.parabolicRescale_top {κ : ℝ≥0∞} {b : ℝ}
   simpa only [ENNReal.mul_top (ENNReal.ofReal_ne_zero_iff.mpr (Real.sqrt_pos.mpr hQ))]
     using hg.parabolicRescale hQ
 
-/-- An all-scale noncollapsed family on `Iic b` can be rescaled around a nonflat point at
-time `b` to give full curvature norm one at time zero. The rescaled family has the same
-noncollapse constant on `Iic 0`. -/
+/-- An all-scale noncollapsed family on {lean}`Iic b` can be rescaled around a nonflat point at
+time {lean}`b` to give full curvature norm one at time zero. The rescaled family has the same
+noncollapse constant on {lean}`Iic 0`. -/
 theorem IsKappaNoncollapsedOn.exists_rescale_const_sq_riemannCurvatureNorm_eq_one
     {κ : ℝ≥0∞} {b : ℝ} (hg : IsKappaNoncollapsedOn g (Iic b) κ ∞)
     (x : M) (hx : (g b).riemannCurvatureNorm x ≠ 0) :

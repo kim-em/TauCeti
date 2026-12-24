@@ -13,6 +13,8 @@ import TauCeti.Geometry.Manifold.Morse.Reeb
 import TauCeti.Geometry.Manifold.Riemannian.CriticalHessian
 import TauCeti.Geometry.RicciFlow.Soliton.Regularity
 
+set_option doc.verso true
+
 /-!
 # Critical points of surface shrinking solitons
 
@@ -28,9 +30,9 @@ exactly one minimum and one maximum. Reeb's theorem then gives a sphere homeomor
 
 ## References
 
-* B. Chow and D. Knopf, *The Ricci Flow: An Introduction*, Proposition 5.21.
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Corollary 9.50.
-* J. Milnor, *Morse Theory*, Theorem 4.1 (Reeb's sphere theorem).
+* B. Chow and D. Knopf, _The Ricci Flow: An Introduction_, Proposition 5.21.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Corollary 9.50.
+* J. Milnor, _Morse Theory_, Theorem 4.1 (Reeb's sphere theorem).
 * [Lean evaluation submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [Poincaré Conjecture](https://github.com/frenzymath/PoincareConjecture)
 -/
@@ -110,7 +112,7 @@ theorem four_mul_lt_scalarCurvature_add_of_surface_soliton_critical
   · rw [add_comm]
     exact four_mul_lt_scalarCurvature_add_of_surface_soliton_critical_of_lt hn hρ hf hsol hq hp hgt
 
-/-- At a critical point with scalar curvature at most `2 * ρ`, the potential attains a
+/-- At a critical point with scalar curvature at most $`2 \cdot \rho`, the potential attains a
 global minimum. -/
 theorem isMinOn_of_surface_soliton_critical_of_scalarCurvature_le
     (hn : Module.finrank ℝ E = 2) (hρ : 0 < ρ) (hf : ContMDiff I 𝓘(ℝ) ∞ f)
@@ -131,7 +133,7 @@ theorem isMinOn_of_surface_soliton_critical_of_scalarCurvature_le
     have hsign := mul_nonpos_of_nonneg_of_nonpos (sub_nonneg.mpr hbound) hneg.le
     nlinarith only [he, henergy, hexp, hsign]
 
-/-- At a critical point with scalar curvature at least `2 * ρ`, the potential attains a
+/-- At a critical point with scalar curvature at least $`2 \cdot \rho`, the potential attains a
 global maximum. -/
 theorem isMaxOn_of_surface_soliton_critical_of_le_scalarCurvature
     (hn : Module.finrank ℝ E = 2) (hρ : 0 < ρ) (hf : ContMDiff I 𝓘(ℝ) ∞ f)
@@ -147,7 +149,7 @@ theorem isMaxOn_of_surface_soliton_critical_of_le_scalarCurvature
   have hsign := mul_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr hbound) hpos.le
   nlinarith only [he, sq_nonneg ‖mgradient I f x‖, hexp, hsign]
 
-/-- A critical point with scalar curvature equal to `2 * ρ` forces the potential
+/-- A critical point with scalar curvature equal to $`2 \cdot \rho` forces the potential
 to be constant. -/
 theorem potential_eq_of_surface_soliton_critical_of_scalarCurvature_eq
     (hn : Module.finrank ℝ E = 2) (hρ : 0 < ρ) (hf : ContMDiff I 𝓘(ℝ) ∞ f)
@@ -166,7 +168,7 @@ section Morse
 
 variable [PreconnectedSpace M] [I.Boundaryless]
 
-/-- A nonconstant `C²` shrinking-soliton potential on a boundaryless surface is Morse. -/
+/-- A nonconstant $`C^2` shrinking-soliton potential on a boundaryless surface is Morse. -/
 theorem isMorse_of_nonconstant_surface_soliton (hn : Module.finrank ℝ E = 2)
     (hρ : 0 < ρ) (hf : ContMDiff I 𝓘(ℝ) 2 f)
     (hsol : SatisfiesGradientRicciSolitonEquation (I := I) f ρ)

@@ -13,49 +13,54 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.Prod
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Prod.Basic
 import TauCeti.Geometry.Manifold.VectorField.LieBracket
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Product vector fields
 
-Vector fields `X` on `M` and `Y` on `N` combine to the vector field `(X, Y)` on `M × N`, whose value
-at `(x, y)` is `(X x, Y y)` under the identification of the tangent space of a product with the
-product of the tangent spaces. Such a field is differentiable, respectively `C^n`, at `(x, y)` when
-`X` is at `x` and `Y` is at `y`, and the Lie bracket of two product fields is computed factor by
-factor: `[(X₁, X₂), (Y₁, Y₂)] = ([X₁, Y₁], [X₂, Y₂])`.
+Vector fields $`X` on $`M` and $`Y` on $`N` combine to the vector field $`(X, Y)` on $`M \times N`,
+whose value at $`(x, y)` is $`(X(x), Y(y))` under the identification of the tangent space of a
+product with the product of the tangent spaces. Such a field is differentiable, respectively $`C^n`,
+at $`(x, y)` when $`X` is at $`x` and $`Y` is at $`y`, and the Lie bracket of two product fields is
+computed factor by factor: $`[(X_1, X_2), (Y_1, Y_2)] = ([X_1, Y_1], [X_2, Y_2])`.
 
 Product fields are the fields along which the geometry of a product manifold splits. The tangent
 space at every point is spanned by values of product fields, and differential operators such as the
 Levi-Civita connection of a product metric are computed on them.
 
-A vector-valued function on `M` composed with the projection `M × N → M` differentiates a product
-field `(X, Y)` along `X` only (`TauCeti.mvfderiv_comp_fst_apply`), and symmetrically for `N`; this
-is what makes the bracket of product fields split.
+A vector-valued function on $`M` composed with the projection $`M \times N \to M` differentiates a
+product field $`(X, Y)` along $`X` only ({name}`TauCeti.mvfderiv_comp_fst_apply`), and symmetrically
+for $`N`; this is what makes the bracket of product fields split.
 
 ## Main definitions
 
-* `TauCeti.Manifold.prodVectorField`: the vector field `(X, Y)` on `M × N`.
+* {forward}`TauCeti.Manifold.prodVectorField`: the vector field $`(X, Y)` on $`M \times N`.
 
 ## Main results
 
-* `TauCeti.Manifold.prodVectorField_add`, `TauCeti.Manifold.prodVectorField_smul`,
-  `TauCeti.Manifold.prodVectorField_neg`: product fields are linear in the pair of their factors.
-* `TauCeti.Manifold.mdifferentiableAt_prodVectorField`,
-  `TauCeti.Manifold.contMDiffAt_prodVectorField` and `TauCeti.Manifold.contMDiff_prodVectorField`:
-  regularity of product fields.
-* `TauCeti.Manifold.contMDiff_prodVectorField_chartedSpaceProd`: the same for the model
-  `𝓘(𝕜, E × E')` in the product charts with values in `E × E'` (`TauCeti.chartedSpaceProd`).
-* `IsMIntegralCurve.prodMk`: a pair of integral curves of the factors is an integral curve of the
-  product field.
-* `TauCeti.Manifold.mlieBracket_prodVectorField`: the Lie bracket of product fields is the product
-  of the Lie brackets.
-* `TauCeti.Manifold.mlieBracket_prodVectorField_horizontal_vertical`: horizontal and vertical
-  lifts commute.
-* `TauCeti.Manifold.mlieBracket_prodVectorField_vertical_vertical`: the bracket of vertical
+* {forward}`TauCeti.Manifold.prodVectorField_add`, {forward}`TauCeti.Manifold.prodVectorField_smul`,
+  {forward}`TauCeti.Manifold.prodVectorField_neg`: product fields are linear in the pair of their
+  factors.
+* {forward}`TauCeti.Manifold.mdifferentiableAt_prodVectorField`,
+  {forward}`TauCeti.Manifold.contMDiffAt_prodVectorField` and
+  {forward}`TauCeti.Manifold.contMDiff_prodVectorField`: regularity of product fields.
+* {forward}`TauCeti.Manifold.contMDiff_prodVectorField_chartedSpaceProd`: the same for the model
+  $`\mathcal{I}(\mathbb{k}, E \times E')` in the product charts with values in $`E \times E'`
+  ({name}`TauCeti.chartedSpaceProd`).
+* {forward}`IsMIntegralCurve.prodMk`: a pair of integral curves of the factors is an integral curve
+  of the product field.
+* {forward}`TauCeti.Manifold.mlieBracket_prodVectorField`: the Lie bracket of product fields is the
+  product of the Lie brackets.
+* {forward}`TauCeti.Manifold.mlieBracket_prodVectorField_horizontal_vertical`: horizontal and
+  vertical lifts commute.
+* {forward}`TauCeti.Manifold.mlieBracket_prodVectorField_vertical_vertical`: the bracket of vertical
   lifts is the vertical lift of the bracket.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013), Chapter 8
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013), Chapter 8
   (vector fields and Lie brackets).
 -/
 
@@ -78,20 +83,21 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 
 /-! ### Product vector fields -/
 
-/-- The vector field on `M × N` whose value at `p` is `(X p.1, Y p.2)`. -/
+/-- The vector field on $`M \times N` whose value at {lean}`p` is {lean}`(X p.1, Y p.2)`. -/
 def prodVectorField (X : Π x : M, TangentSpace I x) (Y : Π y : N, TangentSpace J y) :
     Π p : M × N, TangentSpace (I.prod J) p :=
   fun p ↦ (X p.1, Y p.2)
 
-/-- The components of a product field are the values of its factors. Not a `simp` lemma, since
-`simp` already removes `tangentSpaceProdEquiv` by `TauCeti.Manifold.tangentSpaceProdEquiv_apply`. -/
+/-- The components of a product field are the values of its factors. Not a {tactic}`simp` lemma,
+since {tactic}`simp` already removes {name}`tangentSpaceProdEquiv` by
+{name}`TauCeti.Manifold.tangentSpaceProdEquiv_apply`. -/
 theorem tangentSpaceProdEquiv_prodVectorField (X : Π x : M, TangentSpace I x)
     (Y : Π y : N, TangentSpace J y) (p : M × N) :
     tangentSpaceProdEquiv p (prodVectorField X Y p) = (X p.1, Y p.2) := by
   rw [tangentSpaceProdEquiv_apply]
   rfl
 
-/-- Near `p`, the extension of a product tangent vector is the product of the two
+/-- Near {lean}`p`, the extension of a product tangent vector is the product of the two
 factor extensions. -/
 theorem extend_eventuallyEq_prodVectorField [IsManifold I 1 M] [IsManifold J 1 N]
     (p : M × N) (v : E × E') :
@@ -148,21 +154,22 @@ section Regularity
 variable [IsManifold I 1 M] [IsManifold J 1 N] {X : Π x : M, TangentSpace I x}
   {Y : Π y : N, TangentSpace J y} {p : M × N}
 
-/-- A product of vector fields is `C^n` at `p` when the factors are `C^n` at `p.1` and `p.2`. -/
+/-- A product of vector fields is $`C^n` at {lean}`p` when the factors are $`C^n` at {lean}`p.1` and
+{lean}`p.2`. -/
 theorem contMDiffAt_prodVectorField {n : ℕ∞ω} (hX : ContMDiffAt I I.tangent n (T% X) p.1)
     (hY : ContMDiffAt J J.tangent n (T% Y) p.2) :
     ContMDiffAt (I.prod J) (I.prod J).tangent n (T% (prodVectorField X Y)) p :=
   (contMDiff_equivTangentBundleProd_symm (I := I) (M := M) (I' := J) (M' := N) _).comp p
     ((hX.comp p contMDiffAt_fst).prodMk (hY.comp p contMDiffAt_snd))
 
-/-- A product of `C^n` vector fields is `C^n`. -/
+/-- A product of $`C^n` vector fields is $`C^n`. -/
 theorem contMDiff_prodVectorField {n : ℕ∞ω} (hX : ContMDiff I I.tangent n (T% X))
     (hY : ContMDiff J J.tangent n (T% Y)) :
     ContMDiff (I.prod J) (I.prod J).tangent n (T% (prodVectorField X Y)) :=
   fun p ↦ contMDiffAt_prodVectorField (hX p.1) (hY p.2)
 
-/-- A product of vector fields is differentiable at `p` when the factors are differentiable at
-`p.1` and `p.2`. -/
+/-- A product of vector fields is differentiable at {lean}`p` when the factors are differentiable at
+{lean}`p.1` and {lean}`p.2`. -/
 theorem mdifferentiableAt_prodVectorField (hX : MDifferentiableAt I I.tangent (T% X) p.1)
     (hY : MDifferentiableAt J J.tangent (T% Y) p.2) :
     MDifferentiableAt (I.prod J) (I.prod J).tangent (T% (prodVectorField X Y)) p :=
@@ -229,8 +236,8 @@ private theorem snd_mlieBracket_prodVectorField (hX₁ : MDifferentiableAt I I.t
   exact eq_mlieBracket_of_mvfderiv_extChartAt hX₂ hY₂ hprod
 
 /-- The Lie bracket of two product vector fields is the product of the Lie brackets of their
-factors: `[(X₁, X₂), (Y₁, Y₂)] = ([X₁, Y₁], [X₂, Y₂])` at every point where the four factors are
-differentiable. -/
+factors: $`[(X_1, X_2), (Y_1, Y_2)] = ([X_1, Y_1], [X_2, Y_2])` at every point where the four
+factors are differentiable. -/
 theorem mlieBracket_prodVectorField (hX₁ : MDifferentiableAt I I.tangent (T% X₁) p.1)
     (hY₁ : MDifferentiableAt I I.tangent (T% Y₁) p.1)
     (hX₂ : MDifferentiableAt J J.tangent (T% X₂) p.2)
@@ -288,9 +295,9 @@ variable {E E' H H' M N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Nor
   {J : ModelWithCorners ℝ E' H'} [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace N]
   [ChartedSpace H' N]
 
-/-- **A pair of integral curves is an integral curve of the product field.** If `γ` is an integral
-curve of `X` and `δ` one of `Y`, then `t ↦ (γ t, δ t)` is an integral curve of
-`TauCeti.Manifold.prodVectorField X Y`. -/
+/-- *A pair of integral curves is an integral curve of the product field.* If {lean}`γ` is an
+integral curve of {lean}`X` and {lean}`δ` one of {lean}`Y`, then $`t \mapsto (\gamma t, \delta t)`
+is an integral curve of {lean}`TauCeti.Manifold.prodVectorField X Y`. -/
 theorem IsMIntegralCurve.prodMk {X : Π x : M, TangentSpace I x} {Y : Π y : N, TangentSpace J y}
     {γ : ℝ → M} {δ : ℝ → N} (hγ : IsMIntegralCurve γ X) (hδ : IsMIntegralCurve δ Y) :
     IsMIntegralCurve (fun t ↦ (γ t, δ t)) (TauCeti.Manifold.prodVectorField X Y) := fun t ↦
@@ -301,7 +308,7 @@ theorem IsMIntegralCurve.prodMk {X : Π x : M, TangentSpace I x} {Y : Π y : N, 
 
 end IntegralCurve
 
-/-! ### Product vector fields for the model `𝓘(𝕜, E × E')` -/
+/-! ### Product vector fields for the model $`\mathcal{I}(\mathbb{k}, E \times E')` -/
 
 namespace TauCeti.Manifold
 
@@ -314,8 +321,9 @@ attribute [local instance low] chartedSpaceProd
 
 attribute [local instance] isManifold_chartedSpaceProd
 
-/-- A product of `C^n` vector fields is `C^n` for the model `𝓘(𝕜, E × E')`, in the product charts
-with values in `E × E'` (`TauCeti.chartedSpaceProd`). -/
+/-- A product of $`C^n` vector fields is $`C^n` for the model
+$`\mathcal{I}(\mathbb{k}, E \times E')`, in the product charts with values in $`E \times E'`
+({name}`TauCeti.chartedSpaceProd`). -/
 theorem contMDiff_prodVectorField_chartedSpaceProd {n : ℕ∞ω}
     {X : Π x : M, TangentSpace 𝓘(𝕜, E) x} {Y : Π y : N, TangentSpace 𝓘(𝕜, E') y}
     (hX : ContMDiff 𝓘(𝕜, E) 𝓘(𝕜, E).tangent n (T% X))

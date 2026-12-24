@@ -10,6 +10,8 @@ public import TauCeti.Geometry.ScatteringDiagram.DirectedDiagram.Trivialization
 import TauCeti.Geometry.Convex.PolyhedralCochain.Complex
 import TauCeti.Geometry.ScatteringDiagram.Path.Crossing.Chambers
 
+set_option doc.verso true
+
 /-!
 # Chamber-defect cochains of directed scattering diagrams
 
@@ -20,13 +22,12 @@ coefficient as the logarithm of transport with the endpoint lifts inserted. The 
 changes sign under reversal of the coorientation, so the cochain is independent of the chosen
 wall orientations.
 
-The coefficient formula and finite sum adapt `AdaptedWallCrossing.coe_defect` and
-`crossingDefectCochain` from
+The coefficient formula and finite sum adapt Mei's coefficient lemma for the defect of an adapted
+wall crossing and Mei's crossing defect cochain from
 [Mei](https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/ScatteringDiagram/DirectedDiagram/DefectCochain/Basic.lean)
-(Apache-2.0, copyright 2026 Mei contributors, original author Codex).
-For background on scattering completion, see
-[Mandel, *Scattering diagrams, theta functions, and refined tropical curve counts*](https://arxiv.org/abs/1503.06183v5),
-Theorem 2.6 and §3.2.2.
+(Apache-2.0, copyright 2026 Mei contributors, original author Codex). For background on scattering
+completion, see [Mandel, _Scattering diagrams, theta functions, and refined tropical curve
+counts_](https://arxiv.org/abs/1503.06183v5), Theorem 2.6 and §3.2.2.
 -/
 
 public section
@@ -148,7 +149,7 @@ def defectPresentation (σ : C.walls → OrientedCell h 1)
   Finsupp.mapDomain σ (Finsupp.equivFunOnFinite.symm
     (fun Q => T.wallDefect Q (σ Q) (hσ Q)))
 
-/-- The presentation has one term for each wall `Q`, at its chosen oriented cell `σ Q`. -/
+/-- The presentation has one term for each wall $`Q`, at its chosen oriented cell $`\sigma Q`. -/
 theorem defectPresentation_def (σ : C.walls → OrientedCell h 1)
     (hσ : ∀ Q, (σ Q).carrier = (Q : Set V)) :
     T.defectPresentation σ hσ = ∑ Q ∈ (Set.toFinite (Set.univ : Set C.walls)).toFinset,

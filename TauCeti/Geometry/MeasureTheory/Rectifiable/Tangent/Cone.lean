@@ -9,6 +9,9 @@ public import TauCeti.MeasureTheory.Measure.Haar.Lipschitz
 public import TauCeti.Analysis.Calculus.FDeriv.ImageCone
 import TauCeti.MeasureTheory.Function.AreaFormula.Lipschitz
 import Mathlib.Analysis.Normed.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tangent cones of bi-Lipschitz patches
@@ -18,22 +21,22 @@ plane of the parameter dimension about which the entire patch lies locally in ar
 narrow cones. This is stronger than the vanishing of the measure outside each such cone.
 
 The plane is the range of the derivative of a Lipschitz extension of the parametrization.
-Rademacher's theorem and the zero-Jacobian image theorem remove the points where that range
-might not have the required dimension. No local finiteness assumption is needed for this
-patchwise assertion. It does not assert tangency of an arbitrary larger rectifiable set:
-other patches must still be controlled by measure differentiation. The derivative-range
-form is also used to construct measurable tangent projections in `Rectifiable.Tangent.Measurable`.
+Rademacher's theorem and the zero-Jacobian image theorem remove the points where that range might
+not have the required dimension. No local finiteness assumption is needed for this patchwise
+assertion. It does not assert tangency of an arbitrary larger rectifiable set: other patches must
+still be controlled by measure differentiation. The derivative-range form is also used to construct
+measurable tangent projections in the sibling module Rectifiable.Tangent.Measurable.
 
 The measure-theoretic counterpart, used for approximate tangent planes of rectifiable sets, is the
-cone-density condition `TauCeti.DensityZeroOutsideCones`: the part of a set `S` outside every cone
-about the affine subspace `x + P` has `k`-dimensional density zero at `x`. It passes to subsets,
-enlarges with the subspace, depends only on the set near `x`, and holds trivially for a set
-contained in `x + P`, in particular for the whole space `P = ⊤`.
+cone-density condition {forward}`TauCeti.DensityZeroOutsideCones`: the part of a set $`S` outside
+every cone about the affine subspace $`x + P` has $`k`-dimensional density zero at $`x`. It passes
+to subsets, enlarges with the subspace, depends only on the set near $`x`, and holds trivially for a
+set contained in $`x + P`, in particular for the whole space $`P = \top`.
 
 ## References
 
-* L. Simon, *Lectures on Geometric Measure Theory*, §11 (tangents to rectifiable sets).
-* H. Federer, *Geometric Measure Theory*, §3.2 (decomposition of parametrizations).
+* L. Simon, _Lectures on Geometric Measure Theory_, §11 (tangents to rectifiable sets).
+* H. Federer, _Geometric Measure Theory_, §3.2 (decomposition of parametrizations).
 -/
 
 public section
@@ -101,12 +104,13 @@ open scoped Topology
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [MeasurableSpace V]
   [BorelSpace V] {k : ℕ}
 
-/-- The **cone-density condition** of an approximate tangent plane: the part of `S` outside every
-cone about the affine subspace `x + P` has `k`-dimensional density zero at `x`. Here `P` is an
-arbitrary subspace, and the condition holds trivially for `P = ⊤`
-(`TauCeti.densityZeroOutsideCones_top`). For a `k`-dimensional `P`, together with positive density,
-which holds almost everywhere on a countably `k`-rectifiable set of locally finite measure, it says
-that `P` is an approximate tangent plane of `S` at `x`. -/
+/-- The *cone-density condition* of an approximate tangent plane: the part of {lean}`S` outside
+every cone about the affine subspace $`x + P` has {lean}`k`-dimensional density zero at {lean}`x`.
+Here {lean}`P` is an arbitrary subspace, and the condition holds trivially for $`P = \top`
+({forward}`TauCeti.densityZeroOutsideCones_top`). For a {lean}`k`-dimensional {lean}`P`, together
+with positive density, which holds almost everywhere on a countably {lean}`k`-rectifiable set of
+locally finite measure, it says that {lean}`P` is an approximate tangent plane of {lean}`S` at
+{lean}`x`. -/
 def DensityZeroOutsideCones (k : ℕ) (S : Set V) (x : V) (P : Submodule ℝ V) : Prop :=
   ∀ ε > (0 : ℝ), Tendsto (fun r ↦
     μHE[k] {z ∈ S ∩ closedBall x r | ε * dist z x < infDist (z - x) (P : Set V)} /
@@ -119,8 +123,8 @@ theorem densityZeroOutsideCones_iff {S : Set V} {x : V} {P : Submodule ℝ V} :
         volume (closedBall (0 : EuclideanSpace ℝ (Fin k)) r)) (𝓝[>] 0) (𝓝 0) :=
   Iff.rfl
 
-/-- A set contained in the affine subspace `x + P` satisfies the cone-density condition at `x` for
-`P`: none of its points lies outside a cone about `x + P`. -/
+/-- A set contained in the affine subspace $`x + P` satisfies the cone-density condition at
+{lean}`x` for {lean}`P`: none of its points lies outside a cone about $`x + P`. -/
 theorem densityZeroOutsideCones_of_forall_sub_mem {S : Set V} {x : V} {P : Submodule ℝ V}
     (h : ∀ z ∈ S, z - x ∈ P) : DensityZeroOutsideCones k S x P := fun ε hε ↦ by
   refine tendsto_const_nhds.congr fun r ↦ ?_
@@ -152,7 +156,7 @@ theorem DensityZeroOutsideCones.mono_submodule {S : Set V} {x : V} {P Q : Submod
       exact ⟨hz.1, hz.2.trans_le (infDist_le_infDist_of_subset
         (SetLike.coe_subset_coe.mpr hPQ) ⟨0, P.zero_mem⟩)⟩) _
 
-/-- The cone-density condition at `x` only depends on the set near `x`. -/
+/-- The cone-density condition at {lean}`x` only depends on the set near {lean}`x`. -/
 theorem densityZeroOutsideCones_inter_iff {S B : Set V} {x : V} {P : Submodule ℝ V} {δ : ℝ}
     (hδ : 0 < δ) (hB : closedBall x δ ⊆ B) :
     DensityZeroOutsideCones k (S ∩ B) x P ↔ DensityZeroOutsideCones k S x P := by

@@ -14,25 +14,27 @@ import all TauCeti.Geometry.Manifold.Riemannian.Sphere.Basic
 import all TauCeti.Geometry.Manifold.Riemannian.Prod.Basic
 import all TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Basic
 
+set_option doc.verso true
+
 /-!
 # The shrinking round cylinder
 
-For `n ≥ 2`, the product `Sⁿ × ℝ` with metric
-`g(t) = 2(n-1)(1-t)g_round + dz²` is a Ricci flow for `t < 1`. Its Ricci tensor is
-`(n-1)g_round` on the sphere factor and zero on the line factor, so its scalar curvature is
-`n / (2(1-t))`. This is positive and strictly increases in forward time, diverging at `t = 1`.
-In dimension three the scalar curvature is `1 / (1-t)`.
-Before extinction its full curvature norm is `√(2n(n-1)) / (2(n-1)(1-t))`, the
-unit round sphere's full norm divided by the sphere metric scale.
+For $`n \ge 2`, the product $`S^n \times \mathbb{R}` with metric
+$`g(t) = 2(n-1)(1-t)\, g_{\mathrm{round}} + dz^2` is a Ricci flow for $`t < 1`. Its Ricci tensor is
+$`(n-1)\, g_{\mathrm{round}}` on the sphere factor and zero on the line factor, so its scalar
+curvature is $`n / (2(1-t))`. This is positive and strictly increases in forward time, diverging at
+$`t = 1`. In dimension three the scalar curvature is $`1 / (1-t)`. Before extinction its full
+curvature norm is $`\sqrt{2n(n-1)} / (2(n-1)(1-t))`, the unit round sphere's full norm divided by
+the sphere metric scale.
 
 The construction uses the native smooth sphere metric, constant metric rescaling and cylinder
 metric. The flow equation is stated pointwise on the native Levi-Civita Ricci tensor, without a
-separate notion of metric family. Each time slice is a smooth Riemannian metric; outside `t < 1`
+separate notion of metric family. Each time slice is a smooth Riemannian metric; outside $`t < 1`
 the family is the unit round cylinder by convention.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Clay Mathematics Monographs 3
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Clay Mathematics Monographs 3
   (2007), Definitions 2.17–2.18 (the normalized shrinking round cylinder).
 * [Poincaré formalization](https://github.com/frenzymath/PoincareConjecture).
 * [Lean evaluation submissions](https://github.com/frenzymath/lean-eval-submissions).
@@ -53,15 +55,16 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n : ℕ}
 local notation "S" => sphere (0 : E) 1
 local notation "P" => ModelWithCorners.prod (𝓡 n) 𝓘(ℝ)
 
-/-- The product `2(n - 1)(1 - t)` is positive when `n ≥ 2` and `t < 1`. -/
+/-- The product $`2(n - 1)(1 - t)` is positive when $`n \ge 2` and $`t < 1`. -/
 theorem two_mul_sub_one_mul_one_sub_pos (hn : 2 ≤ n) {t : ℝ} (ht : t < 1) :
     0 < 2 * ((n : ℝ) - 1) * (1 - t) := by
   have hnNat : 1 < n := by omega
   have : (1 : ℝ) < n := by exact_mod_cast hnNat
   positivity
 
-/-- The shrinking round cylinder `Sⁿ × ℝ`, with metric `2(n-1)(1-t)g_round + dz²`
-for `t < 1`. For other times it is the unit round cylinder by convention. -/
+/-- The shrinking round cylinder $`S^n \times \mathbb{R}`, with metric
+$`2(n-1)(1-t)\, g_{\mathrm{round}} + dz^2` for $`t < 1`. For other times it is the unit round
+cylinder by convention. -/
 def shrinkingCylinderMetric (hn : 2 ≤ n) (t : ℝ) :
     ContMDiffRiemannianMetric ((𝓡 n).prod 𝓘(ℝ)) ∞ (EuclideanSpace ℝ (Fin n) × ℝ)
       (fun p : sphere (0 : E) 1 × ℝ ↦ TangentSpace ((𝓡 n).prod 𝓘(ℝ)) p) :=
@@ -101,8 +104,8 @@ theorem shrinkingCylinderMetric_inner (hn : 2 ≤ n) {t : ℝ} (ht : t < 1)
     ContMDiffRiemannianMetric.rescale_inner, TauCeti.sphereRoundMetric_inner,
     ContMDiffRiemannianMetric.ofLE_inner, TauCeti.inner_tangentSpace_sphere]
 
-/-- The shrinking cylinder has scalar curvature `n / (2(1-t))`; in dimension three
-(`n = 2`) this is `1 / (1-t)`. -/
+/-- The shrinking cylinder has scalar curvature $`n / (2(1-t))`; in dimension three
+($`n = 2`) this is $`1 / (1-t)`. -/
 @[simp]
 theorem scalarCurvature_shrinkingCylinderMetric (hn : 2 ≤ n) {t : ℝ} (ht : t < 1)
     (p : sphere (0 : E) 1 × ℝ) :
@@ -117,7 +120,7 @@ theorem scalarCurvature_shrinkingCylinderMetric (hn : 2 ≤ n) {t : ℝ} (ht : t
   field_simp [ne_of_gt (sub_pos.mpr hn'), ne_of_gt (sub_pos.mpr ht)]
 
 /-- Before extinction the cylinder's full curvature norm is the unit round sphere's full
-curvature norm divided by the metric scale `2(n - 1)(1 - t)`. -/
+curvature norm divided by the metric scale $`2(n - 1)(1 - t)`. -/
 @[simp]
 theorem riemannCurvatureNorm_shrinkingCylinderMetric (hn : 2 ≤ n) {t : ℝ} (ht : t < 1)
     (p : S × ℝ) :
@@ -136,7 +139,7 @@ theorem riemannCurvatureNorm_shrinkingCylinderMetric (hn : 2 ≤ n) {t : ℝ} (h
 
 -- Use the displayed metric's smoothness instance, avoiding recursive product-instance search.
 attribute [-instance] Manifold.instIsContMDiffRiemannianBundleProd in
-/-- The Ricci tensor of the shrinking cylinder is `(n-1)g_round` on the sphere factor
+/-- The Ricci tensor of the shrinking cylinder is $`(n-1)\, g_{\mathrm{round}}` on the sphere factor
 and vanishes on the line factor. -/
 theorem ricciTensor_shrinkingCylinderMetric (hn : 2 ≤ n) (t : ℝ)
     (p : sphere (0 : E) 1 × ℝ)
@@ -186,8 +189,9 @@ theorem ricciTensor_shrinkingCylinderMetric (hn : 2 ≤ n) (t : ℝ)
     exact TauCeti.ricciTensor_sphere p.1 _ _
 
 attribute [-instance] Manifold.instIsContMDiffRiemannianBundleProd in
-/-- The shrinking round cylinder satisfies the Ricci flow equation `∂ₜg = -2 Ric(g)`
-at every time before extinction, stated on tangent vectors in the native product model. -/
+/-- The shrinking round cylinder satisfies the Ricci flow equation
+$`\partial_t g = -2 \operatorname{Ric}(g)` at every time before extinction, stated on tangent
+vectors in the native product model. -/
 theorem hasDerivAt_inner_shrinkingCylinderMetric (hn : 2 ≤ n) {t : ℝ} (ht : t < 1)
     (p : sphere (0 : E) 1 × ℝ)
     (v w : TangentSpace ((𝓡 n).prod 𝓘(ℝ)) p) :
@@ -242,7 +246,7 @@ theorem hasPositiveScalarCurvature_shrinkingCylinderMetric (hn : 2 ≤ n) (t : �
       TauCeti.scalarCurvature_sphereRoundMetric_ofLE]
     positivity
 
-/-- The time derivative of scalar curvature on the shrinking cylinder is `n / (2(1-t)²)`. -/
+/-- The time derivative of scalar curvature on the shrinking cylinder is $`n / (2(1-t)^2)`. -/
 theorem hasDerivAt_scalarCurvature_shrinkingCylinderMetric (hn : 2 ≤ n) {t : ℝ} (ht : t < 1)
     (p : sphere (0 : E) 1 × ℝ) :
     HasDerivAt (fun s ↦ (shrinkingCylinderMetric (E := E) hn s).scalarCurvature p)
@@ -258,7 +262,7 @@ theorem hasDerivAt_scalarCurvature_shrinkingCylinderMetric (hn : 2 ≤ n) {t : �
   dsimp only [id_eq]
   field_simp
 
-/-- The scalar curvature of the shrinking cylinder diverges at its extinction time `1`. -/
+/-- The scalar curvature of the shrinking cylinder diverges at its extinction time $`1`. -/
 theorem tendsto_scalarCurvature_shrinkingCylinderMetric_nhdsLT_one_atTop (hn : 2 ≤ n)
     (p : sphere (0 : E) 1 × ℝ) :
     Filter.Tendsto (fun t ↦ (shrinkingCylinderMetric (E := E) hn t).scalarCurvature p)

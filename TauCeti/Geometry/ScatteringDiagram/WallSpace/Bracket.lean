@@ -8,27 +8,32 @@ module
 public import TauCeti.Geometry.ScatteringDiagram.WallSpace.Ray
 import TauCeti.Algebra.DirectSum.Component
 
+set_option doc.verso true
+
 /-!
 # Brackets between supported-ray wall sums
 
 Bracketing two supported-ray sums produces wall elements at sums of actual
 allowed degrees. The output normal contracts each input normal against the
 other input's geometric direction; it can vary with both integer multipliers.
-For an internal decomposition, the degree-`n` component uses only pairs adding
-to `n`. This locates the homogeneous contributions of a wall interaction without
+For an internal decomposition, the degree-$`n` component uses only pairs adding
+to $`n`. This locates the homogeneous contributions of a wall interaction without
 assuming that primitive generators belong to the positive monoid.
 
-The proofs use submodule suprema and `TauCeti.homogeneousComponent`
+The proofs use submodule suprema and {name}`TauCeti.homogeneousComponent`
 to select the contributions at each degree.
 The contracted-normal rule is the directed-wall law of Leung, Ma and Young,
 *Refined scattering diagrams and theta functions from asymptotic analysis of
 Maurer-Cartan equations*, Definition 1.2.
 
-Adapted from `Mei/Geometry/ScatteringDiagram/WallSpace/Bracket.lean` in
+Adapted from [Mei/Geometry/ScatteringDiagram/WallSpace/Bracket.lean][Bracket] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`a79c57178cc83666fc244ca6e6eeaa722e9b8bc7` (Apache 2.0).
+[a79c57178cc83666fc244ca6e6eeaa722e9b8bc7][Mei-a79c571] (Apache 2.0).
 Original notice: Copyright (c) 2026 Mei contributors. All rights reserved.
 Authors: Codex.
+
+[Bracket]: https://github.com/yuma-mizuno-lean/Mei/blob/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7/Mei/Geometry/ScatteringDiagram/WallSpace/Bracket.lean
+[Mei-a79c571]: https://github.com/yuma-mizuno-lean/Mei/tree/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7
 -/
 
 public section
@@ -76,8 +81,8 @@ theorem lie_mem_iSup_wall_zsmul_of_mem_raySubmodule
 
 variable [DecidableEq Γ] [DirectSum.Decomposition ℒ]
 
-/-- The component of an interaction at degree `n` lies in the sum over allowed
-ray-degree pairs adding to `n`, with each pair's contracted normal. -/
+/-- The component of an interaction at degree {lean}`n` lies in the sum over allowed
+ray-degree pairs adding to {lean}`n`, with each pair's contracted normal. -/
 theorem decompose_lie_mem_iSup_wall_of_mem_raySubmodule
     {w v : SupportedRay d} {m m' : Λ →+ ℤ} {x y : L}
     (hx : x ∈ H.raySubmodule w m) (hy : y ∈ H.raySubmodule v m') (n : Γ) :

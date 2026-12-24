@@ -11,6 +11,9 @@ public import Mathlib.AlgebraicTopology.FundamentalGroupoid.Basic
 public import Mathlib.Analysis.Convex.PathConnected
 public import TauCeti.Combinatorics.Quiver.Prefunctor
 public import Mathlib.Topology.LocallyConstant.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Admissible polygonal paths through wall families
@@ -22,8 +25,8 @@ products, are read off.
 Vertices lie off every wall. Edges avoid singular support and are transverse
 to each wall they meet. Admissible polygonal paths are Mathlib quiver paths
 on these vertices: constant paths, concatenation and reversal use the existing
-`Quiver.Path` operations and laws. Their continuous realizations concatenate
-`Path.segment`s. By `Convex.admissibleSegment_of_disjoint_singularSupport`,
+{name}`Quiver.Path` operations and laws. Their continuous realizations concatenate
+{name}`Path.segment`s. By {forward}`Convex.admissibleSegment_of_disjoint_singularSupport`,
 segments between off-wall points of a convex set avoiding singular support are admissible.
 
 For a finite family, the crossing events (segment index, wall index and affine
@@ -35,13 +38,16 @@ sufficing and all vertices in any prescribed open set containing the endpoints.
 A function that is locally constant off the walls takes equal values at the
 endpoints of a segment meeting no wall, by connectedness of the unit interval.
 
-Adapted from `Mei/Geometry/Convex/Polyhedron/AdmissiblePath.lean` in
-[yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`a79c57178cc83666fc244ca6e6eeaa722e9b8bc7` (Apache 2.0).
-Original copyright (c) 2026 Mei contributors; original author: Codex.
-The admissible-spoke construction also adapts
-`Mei/Geometry/Convex/Polyhedron/GraphPerturbation.lean` at commit
-`b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0).
+Adapted from
+[Mei/Geometry/Convex/Polyhedron/AdmissiblePath.lean](https://github.com/yuma-mizuno-lean/Mei/blob/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7/Mei/Geometry/Convex/Polyhedron/AdmissiblePath.lean)
+in [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
+[a79c57178cc83666fc244ca6e6eeaa722e9b8bc7][Mei-a79c571] (Apache 2.0). Original copyright (c) 2026
+Mei contributors; original author: Codex. The admissible-spoke construction also adapts
+[Mei/Geometry/Convex/Polyhedron/GraphPerturbation.lean](https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Convex/Polyhedron/GraphPerturbation.lean)
+at commit [b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0).
+
+[Mei-a79c571]: https://github.com/yuma-mizuno-lean/Mei/tree/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section
@@ -155,13 +161,13 @@ theorem mem_Ioo_of_mem_crossings {x y : WallComplement W} {i : ι} {t : ℝ}
   have hone : t ≠ 1 := by intro he; exact y.notMem i (by simpa [he] using hi)
   exact ⟨lt_of_le_of_ne ht.1 (Ne.symm hzero), lt_of_le_of_ne ht.2 hone⟩
 
-/-- Traversing a segment backwards replaces each crossing parameter `t` by `1 - t`. -/
+/-- Traversing a segment backwards replaces each crossing parameter {lean}`t` by $`1 - t`. -/
 theorem mem_crossings_swap (x y : WallComplement W) (i : ι) (t : ℝ) :
     (i, t) ∈ crossings y x ↔ (i, 1 - t) ∈ crossings x y := by
   simp only [mem_crossings, AffineMap.lineMap_apply_one_sub, mem_Icc]
   constructor <;> rintro ⟨⟨h₀, h₁⟩, hi⟩ <;> exact ⟨⟨by linarith, by linarith⟩, hi⟩
 
-/-- A crossing at `t` gives a crossing at `1 - t` when the segment is reversed. -/
+/-- A crossing at {lean}`t` gives a crossing at $`1 - t` when the segment is reversed. -/
 theorem mem_crossings_swap_of_mem {x y : WallComplement W} {i : ι} {t : ℝ}
     (h : (i, t) ∈ crossings x y) : (i, 1 - t) ∈ crossings y x :=
   (mem_crossings_swap x y i (1 - t)).mpr (by simpa only [sub_sub_cancel] using h)
@@ -173,7 +179,7 @@ theorem exists_mem_crossings_swap {x y : WallComplement W} {i : ι} :
     fun ⟨t, ht⟩ => ⟨1 - t, mem_crossings_swap_of_mem ht⟩⟩
 
 /-- The crossings of the reversed segment are those of the segment, with
-parameter `t` replaced by `1 - t`. -/
+parameter $`t` replaced by $`1 - t`. -/
 theorem crossings_swap (x y : WallComplement W) :
     crossings y x = (fun a : ι × ℝ => (a.1, 1 - a.2)) '' crossings x y := by
   ext ⟨i, t⟩
@@ -285,7 +291,7 @@ theorem finite_crossings [Finite ι] (h : AdmissibleSegment x y) : (crossings x 
 
 end AdmissibleSegment
 
-/-- A chosen crossing parameter of wall `i` along `[x, y]`, or zero if there is no crossing.
+/-- A chosen crossing parameter of wall {lean}`i` along $`[x, y]`, or zero if there is no crossing.
 On an admissible segment this is the unique crossing parameter whenever the wall is met. -/
 noncomputable def crossingTime (x y : WallComplement W) (i : ι) : ℝ := by
   classical
@@ -351,7 +357,7 @@ theorem coarsenPrefunctor_obj_val {κ : Type*} {W' : κ → Set V}
     (x : WallComplement W') : ((coarsenPrefunctor hsingular hcover).obj x).val = x.val := (rfl)
 
 /-- Forget walls along an index map, keeping the same vertices and affine segments.
-Mathlib's `Prefunctor.mapPath` extends this operation to polygonal paths. -/
+Mathlib's {name}`Prefunctor.mapPath` extends this operation to polygonal paths. -/
 -- Objects must compute when comparing the same path in nested wall families.
 abbrev restrictPrefunctor {κ : Type*} (W : ι → Set V) (f : κ → ι) :
     WallComplement W ⥤q WallComplement (W ∘ f) :=
@@ -393,7 +399,7 @@ end WallComplement
 
 /-- A finite chain of admissible affine segments between allowed endpoints.
 The zero-edge path is the constant path. Concatenation and reversal are the
-operations `Quiver.Path.comp` and `Quiver.Path.reverse`. -/
+operations {name}`Quiver.Path.comp` and {name}`Quiver.Path.reverse`. -/
 abbrev AdmissiblePLPath {W : ι → Set V} (x y : WallComplement W) := Quiver.Path x y
 
 end TauCeti
@@ -560,8 +566,8 @@ theorem lt_length_of_mem_crossingEvents (p : AdmissiblePLPath x y)
     · exact Nat.lt_succ_of_lt (ih ha)
     · exact Nat.lt_succ_self _
 
-/-- Reversal sends the crossing at parameter `t` on edge `j` to the crossing at
-parameter `1 - t` on edge `p.length - 1 - j`. -/
+/-- Reversal sends the crossing at parameter {lean}`t` on edge {lean}`j` to the crossing at
+parameter $`1 - t` on edge {lean}`p.length - 1 - j`. -/
 @[simp]
 theorem mem_crossingEvents_reverse (p : AdmissiblePLPath x y) (j : ℕ) (i : ι) (t : ℝ) :
     (j, i, t) ∈ crossingEvents p.reverse ↔

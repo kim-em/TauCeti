@@ -10,54 +10,61 @@ public import Mathlib.Geometry.Manifold.VectorField.LieBracket
 import TauCeti.Geometry.Manifold.ExtChartAt
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
 import TauCeti.Geometry.Manifold.VectorField.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Model-space and directional-derivative formulas for the manifold Lie bracket
 
-This file transports Mathlib's normed-space identity `fderivWithin_apply_lieBracket` through a
+This file transports Mathlib's normed-space identity
+{name (full := VectorField.fderivWithin_apply_lieBracket)}`fderivWithin_apply_lieBracket` through a
 manifold chart. It identifies the differential of a vector-valued function on the manifold Lie
 bracket with the commutator of its directional derivatives. It also records that constant vector
 fields on a model space have zero manifold Lie bracket.
 
 The chart argument follows the pullback idiom used for the manifold bracket in
-`Mathlib/Geometry/Manifold/VectorField/LieBracket.lean`.
+{module}`Mathlib.Geometry.Manifold.VectorField.LieBracket`.
 
 ## Main results
 
-* `VectorField.mlieBracket_eq_lieBracket`: on a normed space, the manifold Lie bracket is the Lie
-  bracket of vector fields on that space.
-* `VectorField.mlieBracket_const_model_space`: constant model-space vector fields have zero
+* {forward}`VectorField.mlieBracket_eq_lieBracket`: on a normed space, the manifold Lie bracket is
+  the Lie bracket of vector fields on that space.
+* {forward}`VectorField.mlieBracket_const_model_space`: constant model-space vector fields have zero
   manifold Lie bracket.
-* `VectorField.mlieBracket_continuousLinearMap_model_space`: the manifold Lie bracket of the linear
-  vector fields `y ↦ A y` and `y ↦ B y` is `x ↦ B (A x) - A (B x)`.
-* `mvfderiv_mlieBracket`: a differential sends the manifold bracket to the commutator of
+* {forward}`VectorField.mlieBracket_continuousLinearMap_model_space`: the manifold Lie bracket of
+  the linear vector fields $`y \mapsto A y` and $`y \mapsto B y` is $`x \mapsto B(A(x)) - A(B(x))`.
+* {forward}`mvfderiv_mlieBracket`: a differential sends the manifold bracket to the commutator of
   directional derivatives.
-* `TauCeti.mvfderiv_div_mvfderiv_sub_eq_mlieBracket`: the logarithmic differential `df / f` of a
-  nonvanishing function is closed, i.e. `X (df(Y) / f) - Y (df(X) / f) = df([X, Y]) / f`.
-* `TauCeti.eq_mlieBracket_of_mvfderiv_extChartAt`: tested against the extended chart at a point,
-  this identity characterises the manifold bracket at that point.
-* `VectorField.lieBracketWithin_mpullbackWithin_extChartAt_symm`: at the chart centre, the flat
-  bracket of the coordinate expressions of two fields is their manifold bracket.
-* `VectorField.lieBracketWithin_mpullbackWithin_extChartAt_symm_eq_mfderiv`: at the chart image
-  of any point `y` of the chart domain, the flat bracket of the coordinate expressions is the
-  image of the manifold bracket at `y` under the chart derivative.
-* `VectorField.lieBracket_mpullback_extChartAt_symm_eventuallyEq`: near the chart image of an
-  interior point, the flat bracket of the coordinate expressions of two fields differentiable near
-  that point is the coordinate expression of their manifold bracket.
-* `lieBracket_mpullback_extChartAt_symm_eventuallyEq_zero_of_eventually_mlieBracket_eq_zero`: if
-  the manifold bracket of two such fields vanishes near an interior point, the flat bracket of
+* {forward}`TauCeti.mvfderiv_div_mvfderiv_sub_eq_mlieBracket`: the logarithmic differential
+  $`\operatorname{df} / f` of a nonvanishing function is closed, i.e.
+  $`X(\operatorname{df}(Y) / f) - Y(\operatorname{df}(X) / f) = \operatorname{df}([X, Y]) / f`.
+* {forward}`TauCeti.eq_mlieBracket_of_mvfderiv_extChartAt`: tested against the extended chart at a
+  point, this identity characterises the manifold bracket at that point.
+* {forward}`VectorField.lieBracketWithin_mpullbackWithin_extChartAt_symm`: at the chart centre, the
+  flat bracket of the coordinate expressions of two fields is their manifold bracket.
+* {forward}`VectorField.lieBracketWithin_mpullbackWithin_extChartAt_symm_eq_mfderiv`: at the chart
+  image of any point $`y` of the chart domain, the flat bracket of the coordinate expressions is the
+  image of the manifold bracket at $`y` under the chart derivative.
+* {forward}`VectorField.lieBracket_mpullback_extChartAt_symm_eventuallyEq`: near the chart image of
+  an interior point, the flat bracket of the coordinate expressions of two fields differentiable
+  near that point is the coordinate expression of their manifold bracket.
+* {forward (full := VectorField.lieBracket_mpullback_extChartAt_symm_eventuallyEq_zero_of_eventually_mlieBracket_eq_zero)}`lieBracket_mpullback_extChartAt_symm_eventuallyEq_zero_of_eventually_mlieBracket_eq_zero`:
+  if the manifold bracket of two such fields vanishes near an interior point, the flat bracket of
   their coordinate expressions vanishes near its chart image.
-* `VectorField.lieBracketWithin_neg_right` and `VectorField.mlieBracket_neg_right`: the flat and
-  manifold brackets are odd in their second argument.
-* `VectorField.mlieBracket_neg_left`: the manifold bracket is odd in its first argument.
-* `VectorField.jacobi_identity_mlieBracket_apply`: the cyclic Jacobi identity for the manifold
-  bracket.
-* `VectorField.contMDiff_mlieBracket`: the bracket of two smooth vector fields is smooth.
+* {forward}`VectorField.lieBracketWithin_neg_right` and
+  {forward}`VectorField.mlieBracket_neg_right`: the flat and manifold brackets are odd in their
+  second argument.
+* {forward}`VectorField.mlieBracket_neg_left`: the manifold bracket is odd in its first argument.
+* {forward}`VectorField.jacobi_identity_mlieBracket_apply`: the cyclic Jacobi identity for the
+  manifold bracket.
+* {forward}`VectorField.contMDiff_mlieBracket`: the bracket of two smooth vector fields is smooth.
 
 ## References
 
-* `Mathlib/Analysis/Calculus/VectorField.lean`, theorem `fderivWithin_apply_lieBracket`.
-* `Mathlib/Geometry/Manifold/VectorField/LieBracket.lean`, for the chart-transport construction.
+* {module}`Mathlib.Analysis.Calculus.VectorField`, theorem
+  {name (full := VectorField.fderivWithin_apply_lieBracket)}`fderivWithin_apply_lieBracket`.
+* {module}`Mathlib.Geometry.Manifold.VectorField.LieBracket`, for the chart-transport construction.
 -/
 
 public section
@@ -86,8 +93,8 @@ theorem mlieBracket_eq_lieBracket {V W : ∀ y : F, TangentSpace 𝓘(𝕜, F) y
   rw [← VectorField.mlieBracketWithin_univ, VectorField.mlieBracketWithin_eq_lieBracketWithin]
   exact VectorField.lieBracketWithin_univ
 
-/-- The manifold Lie bracket of a constant vector field `a` with a vector field `W` on a normed
-space is the derivative of `W` in the direction `a`. -/
+/-- The manifold Lie bracket of a constant vector field {lean}`a` with a vector field {lean}`W` on a
+normed space is the derivative of {lean}`W` in the direction {lean}`a`. -/
 @[simp]
 theorem mlieBracket_const_left_model_space (a : F) (W : ∀ y : F, TangentSpace 𝓘(𝕜, F) y)
     (x : F) :
@@ -107,8 +114,8 @@ theorem mlieBracket_const_model_space (a b x : F) :
     VectorField.mlieBracket 𝓘(𝕜, F) (fun _ : F ↦ a) (fun _ : F ↦ b) x = 0 :=
   (mlieBracket_const_left_model_space a _ x).trans (by simp; rfl)
 
-/-- The manifold Lie bracket of a vector field `V` with a constant vector field `b` on a normed
-space is minus the derivative of `V` in the direction `b`. -/
+/-- The manifold Lie bracket of a vector field {lean}`V` with a constant vector field {lean}`b` on a
+normed space is minus the derivative of {lean}`V` in the direction {lean}`b`. -/
 @[simp]
 theorem mlieBracket_const_right_model_space (V : ∀ y : F, TangentSpace 𝓘(𝕜, F) y) (b x : F) :
     VectorField.mlieBracket 𝓘(𝕜, F) V (fun _ : F ↦ b) x = -fderiv 𝕜 V x b := by
@@ -121,8 +128,8 @@ theorem mlieBracket_const_right_model_space (V : ∀ y : F, TangentSpace 𝓘(�
   rw [fderiv_const_apply]
   exact zero_sub _
 
-/-- The manifold Lie bracket of the linear vector fields `y ↦ A y` and `y ↦ B y` on a normed
-vector space is the linear vector field `x ↦ B (A x) - A (B x)`. -/
+/-- The manifold Lie bracket of the linear vector fields $`y \mapsto A y` and $`y \mapsto B y` on a
+normed vector space is the linear vector field $`x \mapsto B(A(x)) - A(B(x))`. -/
 theorem mlieBracket_continuousLinearMap_model_space (A B : F →L[𝕜] F) (x : F) :
     VectorField.mlieBracket 𝓘(𝕜, F) (fun y ↦ A y) (fun y ↦ B y) x = B (A x) - A (B x) := by
   refine (congrFun mlieBracket_eq_lieBracket x).trans ?_
@@ -131,8 +138,9 @@ theorem mlieBracket_continuousLinearMap_model_space (A B : F →L[𝕜] F) (x : 
 end VectorField
 
 omit [CompleteSpace E] in
-/-- The differential of `f` on the manifold bracket, read in the chart at `x`: it is the derivative
-of `f` in that chart applied to the flat bracket of the pulled-back vector fields. -/
+/-- The differential of {lean}`f` on the manifold bracket, read in the chart at {lean}`x`: it is the
+derivative of {lean}`f` in that chart applied to the flat bracket of the pulled-back vector fields.
+-/
 private theorem mvfderiv_mlieBracket_eq_fderivWithin_lieBracketWithin {f : M → F}
     {V W : ∀ x : M, TangentSpace I x} {x : M} (hf : MDiffAt f x) :
     mvfderiv I f x (mlieBracket I V W x) =
@@ -179,10 +187,10 @@ private theorem mvfderiv_mlieBracket_eq_fderivWithin_lieBracketWithin {f : M →
   change (fderivWithin 𝕜 (f ∘ (extChartAt I x).symm) (Set.range I) (extChartAt I x x)) Z = _
   simp only [Z, Set.preimage_univ, Set.univ_inter]
 
-/-- Let `f` have enough derivatives for symmetry of its second derivative at `x`, and let `V` and
-`W` be differentiable vector fields there. Then the differential of `f` on the manifold bracket is
-the commutator of its directional derivatives. This is the manifold counterpart of Mathlib's
-`fderivWithin_apply_lieBracket`. -/
+/-- Let {lean}`f` have enough derivatives for symmetry of its second derivative at {lean}`x`, and
+let {lean}`V` and {lean}`W` be differentiable vector fields there. Then the differential of
+{lean}`f` on the manifold bracket is the commutator of its directional derivatives. This is the
+manifold counterpart of Mathlib's {name}`fderivWithin_apply_lieBracket`. -/
 theorem mvfderiv_mlieBracket {f : M → F} {V W : ∀ x : M, TangentSpace I x} {x : M}
     (hf : CMDiffAt n f x) (hn : minSmoothness 𝕜 2 ≤ n)
     (hV : MDiffAt (fun y ↦ (V y : TangentBundle I M)) x)
@@ -214,10 +222,11 @@ theorem mvfderiv_mlieBracket {f : M → F} {V W : ∀ x : M, TangentSpace I x} {
 
 namespace TauCeti
 
-/-- The second derivatives of a scalar function `f` cancel in the commutator of the logarithmic
-differentials `df(U) / f`: the logarithmic differential is closed, so
-`X (df(Y) / f) - Y (df(X) / f) = df([X, Y]) / f` at a point `p` where `f` is `C^n` with
-`minSmoothness 𝕜 2 ≤ n` and nonzero and the vector fields `X`, `Y` are differentiable. -/
+/-- The second derivatives of a scalar function {lean}`f` cancel in the commutator of the
+logarithmic differentials $`\operatorname{df}(U) / f`: the logarithmic differential is closed, so
+$`X(\operatorname{df}(Y) / f) - Y(\operatorname{df}(X) / f) = \operatorname{df}([X, Y]) / f` at a
+point {lean}`p` where {lean}`f` is $`C^n` with {lean}`minSmoothness 𝕜 2 ≤ n` and nonzero and the
+vector fields {lean}`X`, {lean}`Y` are differentiable. -/
 theorem mvfderiv_div_mvfderiv_sub_eq_mlieBracket {n : ℕ∞ω} {f : M → 𝕜}
     {X Y : Π x : M, TangentSpace I x} {p : M} (hf : CMDiffAt n f p)
     (hn : minSmoothness 𝕜 2 ≤ n) (hX : MDiffAt (T% X) p) (hY : MDiffAt (T% Y) p)
@@ -244,9 +253,10 @@ theorem mvfderiv_div_mvfderiv_sub_eq_mlieBracket {n : ℕ∞ω} {f : M → 𝕜}
   field_simp
   ring
 
-/-- A tangent vector `v` at `x` is the Lie bracket of the differentiable vector fields `V` and `W`
-at `x` as soon as the differential of the extended chart at `x` sends `v` to the commutator of the
-directional derivatives of the chart along `V` and `W`, since that differential is injective. -/
+/-- A tangent vector {lean}`v` at {lean}`x` is the Lie bracket of the differentiable vector fields
+{lean}`V` and {lean}`W` at {lean}`x` as soon as the differential of the extended chart at {lean}`x`
+sends {lean}`v` to the commutator of the directional derivatives of the chart along {lean}`V` and
+{lean}`W`, since that differential is injective. -/
 theorem eq_mlieBracket_of_mvfderiv_extChartAt {V W : ∀ y : M, TangentSpace I y} {x : M}
     (hV : MDiffAt (fun y ↦ (V y : TangentBundle I M)) x)
     (hW : MDiffAt (fun y ↦ (W y : TangentBundle I M)) x) {v : TangentSpace I x}
@@ -267,10 +277,11 @@ end TauCeti
 
 namespace VectorField
 
-/-- **Naturality of the bracket under the inverse chart.** If two vector fields are differentiable
-near an interior point `x`, then near the chart image of `x` the flat Lie bracket of their pullbacks
-along the inverse extended chart at `x` is the pullback of their manifold Lie bracket. This is
-`VectorField.mpullback_mlieBracket` at the points of the interior of the chart target. -/
+/-- *Naturality of the bracket under the inverse chart.* If two vector fields are differentiable
+near an interior point {lean}`x`, then near the chart image of {lean}`x` the flat Lie bracket of
+their pullbacks along the inverse extended chart at {lean}`x` is the pullback of their manifold Lie
+bracket. This is {name}`VectorField.mpullback_mlieBracket` at the points of the interior of the
+chart target. -/
 theorem lieBracket_mpullback_extChartAt_symm_eventuallyEq
     {V W : ∀ y : M, TangentSpace I y} {x : M} (hx : I.IsInteriorPoint x)
     (hV : ∀ᶠ y in 𝓝 x, MDifferentiableAt I I.tangent (fun y ↦ (⟨y, V y⟩ : TangentBundle I M)) y)
@@ -289,9 +300,9 @@ theorem lieBracket_mpullback_extChartAt_symm_eventuallyEq
     (contMDiffOn_extChartAt_symm x).contMDiffAt (mem_interior_iff_mem_nhds.1 hzt)
   rw [mpullback_mlieBracket hzV hzW hf le_rfl, mlieBracket_eq_lieBracket]
 
-/-- If two vector fields are differentiable near an interior point `x` and their manifold Lie
-bracket vanishes near `x`, then the flat Lie bracket of their pullbacks along the inverse extended
-chart at `x` vanishes near the chart image of `x`. -/
+/-- If two vector fields are differentiable near an interior point {lean}`x` and their manifold Lie
+bracket vanishes near {lean}`x`, then the flat Lie bracket of their pullbacks along the inverse
+extended chart at {lean}`x` vanishes near the chart image of {lean}`x`. -/
 theorem lieBracket_mpullback_extChartAt_symm_eventuallyEq_zero_of_eventually_mlieBracket_eq_zero
     {V W : ∀ y : M, TangentSpace I y} {x : M} (hx : I.IsInteriorPoint x)
     (hV : ∀ᶠ y in 𝓝 x, MDifferentiableAt I I.tangent (fun y ↦ (⟨y, V y⟩ : TangentBundle I M)) y)
@@ -332,10 +343,10 @@ theorem lieBracketWithin_mpullbackWithin_extChartAt_symm
   exact (congrArg (fun f : E →L[𝕜] E ↦ f (lieBracketWithin 𝕜 _ _ _ _)) hinverse).symm
 
 open Set in
-/-- **The Lie bracket in a chart away from its centre.** For a point `y` of the domain of the
-extended chart `φ` at `x` and vector fields `V`, `W` differentiable at `y`, the Lie bracket within
-`range I` of their representatives in the chart, at `φ y`, is the image of `[V, W]_y` under the
-derivative of `φ` at `y`. -/
+/-- *The Lie bracket in a chart away from its centre.* For a point {lean}`y` of the domain of the
+extended chart $`\varphi` at {lean}`x` and vector fields {lean}`V`, {lean}`W` differentiable at
+{lean}`y`, the Lie bracket within {lean}`range I` of their representatives in the chart, at
+$`\varphi y`, is the image of $`[V, W]_y` under the derivative of $`\varphi` at {lean}`y`. -/
 theorem lieBracketWithin_mpullbackWithin_extChartAt_symm_eq_mfderiv
     [IsManifold I (minSmoothness 𝕜 2) M] {V W : ∀ y : M, TangentSpace I y} {x y : M}
     (hy : y ∈ (extChartAt I x).source) (hV : MDiffAt (T% V) y) (hW : MDiffAt (T% W) y) :
@@ -397,9 +408,9 @@ theorem mlieBracket_neg_left {V W : ∀ y : M, TangentSpace I y} {x : M} :
 
 omit [CompleteSpace E] in
 /-- Scaling the first vector field by a constant scales the manifold Lie bracket. This is Mathlib's
-`mlieBracket_const_smul_left` without its differentiability hypothesis, and without completeness:
-`fderivWithin` of a constant multiple is the constant multiple of `fderivWithin`
-(`fderivWithin_const_smul_field`). -/
+{name}`mlieBracket_const_smul_left` without its differentiability hypothesis, and without
+completeness: {name}`fderivWithin` of a constant multiple is the constant multiple of
+{name}`fderivWithin` ({name}`fderivWithin_const_smul_field`). -/
 theorem mlieBracket_const_smul_left_field {V W : ∀ y : M, TangentSpace I y} {x : M} (c : 𝕜) :
     mlieBracket I (c • V) W x = c • mlieBracket I V W x := by
   have hs : UniqueDiffWithinAt 𝕜 ((extChartAt I x).symm ⁻¹' Set.univ ∩ Set.range I)
@@ -417,9 +428,9 @@ theorem mlieBracket_const_smul_left_field {V W : ∀ y : M, TangentSpace I y} {x
     mpullback]
   exact (congrArg _ (key _ _)).trans (map_smul _ _ _)
 
-/-- The **Jacobi identity** for the manifold Lie bracket, in cyclic form:
-`[U, [V, W]] + [V, [W, U]] + [W, [U, V]] = 0`. This rearranges Mathlib's Leibniz form
-`leibniz_identity_mlieBracket_apply`. -/
+/-- The *Jacobi identity* for the manifold Lie bracket, in cyclic form:
+$`[U, [V, W]] + [V, [W, U]] + [W, [U, V]] = 0`. This rearranges Mathlib's Leibniz form
+{name}`leibniz_identity_mlieBracket_apply`. -/
 theorem jacobi_identity_mlieBracket_apply [IsManifold I (minSmoothness 𝕜 3) M]
     {U V W : ∀ y : M, TangentSpace I y} {x : M}
     (hU : CMDiffAt (minSmoothness 𝕜 2) (T% U) x)

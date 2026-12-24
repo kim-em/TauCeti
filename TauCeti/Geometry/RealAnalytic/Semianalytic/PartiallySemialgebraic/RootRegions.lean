@@ -10,6 +10,8 @@ public import TauCeti.Geometry.RealAlgebraic.Semialgebraic.Thom
 import Mathlib.FieldTheory.IsRealClosed.Real
 import TauCeti.Data.Finset.Sort
 
+set_option doc.verso true
+
 /-!
 # Ordered root regions of analytic polynomial families
 
@@ -17,19 +19,19 @@ For a univariate polynomial family with analytic coefficients and locally bounde
 its ordered distinct-root loci and complementary sectors are partially semialgebraic in the
 height coordinate. In particular, restricting these loci to a semianalytic base gives
 semianalytic root sections and sectors. No squarefreeness or constancy of degree is required.
-Repeated roots are counted once. A zero polynomial has an empty `Polynomial.roots` multiset,
+Repeated roots are counted once. A zero polynomial has an empty {name}`Polynomial.roots` multiset,
 so its ordered distinct-root loci are empty; its non-root sectors are empty as well.
 
 The coefficient-space root-count and Thom descriptions in
-`TauCeti.Geometry.RealAlgebraic.Semialgebraic.Thom` are pulled back by analytic coefficient
+{module}`TauCeti.Geometry.RealAlgebraic.Semialgebraic.Thom` are pulled back by analytic coefficient
 substitution. Thus the description holds over an entire vertical cylinder, including near
 points outside a root graph, rather than only near the points of the graph itself.
 
 ## References
 
-S. Basu, R. Pollack, and M.-F. Roy, *Algorithms in Real Algebraic Geometry*, second edition,
+S. Basu, R. Pollack, and M.-F. Roy, _Algorithms in Real Algebraic Geometry_, second edition,
 Chapters 4, 5 and 10 (ordered roots and sign descriptions).
-S. Łojasiewicz, *Triangulation of semi-analytic sets*, Annali della Scuola Normale Superiore
+S. Łojasiewicz, _Triangulation of semi-analytic sets_, Annali della Scuola Normale Superiore
 di Pisa (3) 18 (1964), 449–474, §1 (semianalytic sections).
 -/
 
@@ -43,7 +45,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {F : E → ℝ[X]} {x₀ : E} {d : ℕ}
 
 /-- In an analytic polynomial family of locally bounded degree, the locus where the height is
-its `i`-th distinct root is partially semialgebraic over the base point. Index zero means the
+its {lean}`i`-th distinct root is partially semialgebraic over the base point. Index zero means the
 smallest root. Fibers where the polynomial is zero contribute no points. -/
 theorem partiallySemialgebraicAt_setOf_mem_roots_card_lt
     (hF : ∀ k ≤ d, AnalyticAt ℝ (fun x ↦ (F x).coeff k) x₀)
@@ -63,7 +65,7 @@ theorem partiallySemialgebraicAt_setOf_mem_roots_card_lt
     Polynomial.map_monomial, MvPolynomial.eval_X]
   simp [eq_comm]
 
-/-- The non-root locus with exactly `i` distinct roots below the height is partially
+/-- The non-root locus with exactly {lean}`i` distinct roots below the height is partially
 semialgebraic. This includes both unbounded sectors and the whole fiber for a nonzero
 constant polynomial; a zero polynomial contributes no points. -/
 theorem partiallySemialgebraicAt_setOf_not_isRoot_card_lt
@@ -83,7 +85,7 @@ theorem partiallySemialgebraicAt_setOf_not_isRoot_card_lt
   simp only [mem_inter_iff, mem_ofPred_eq, IsRoot.def, ← eval_map_apply, MvPolynomial.eval_X,
     P, Polynomial.ofFn_eq_sum_monomial, Polynomial.map_sum, Polynomial.map_monomial]
 
-/-- The region strictly below the `i`-th distinct root is partially semialgebraic for an
+/-- The region strictly below the {lean}`i`-th distinct root is partially semialgebraic for an
 analytic polynomial family of locally bounded degree. Where that root does not exist,
 the region is empty. -/
 theorem partiallySemialgebraicAt_setOf_lt_root_card_lt
@@ -104,7 +106,7 @@ theorem partiallySemialgebraicAt_setOf_lt_root_card_lt
   simp only [mem_ofPred_eq, P, Polynomial.ofFn_eq_sum_monomial, Polynomial.map_sum,
     Polynomial.map_monomial, MvPolynomial.eval_X]
 
-/-- The region strictly above the `i`-th distinct root is partially semialgebraic for an
+/-- The region strictly above the {lean}`i`-th distinct root is partially semialgebraic for an
 analytic polynomial family of locally bounded degree. Where that root does not exist,
 the region is empty. -/
 theorem partiallySemialgebraicAt_setOf_gt_root_card_lt

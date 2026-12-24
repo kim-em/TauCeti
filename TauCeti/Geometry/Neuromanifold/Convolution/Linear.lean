@@ -8,30 +8,38 @@ module
 public import TauCeti.Geometry.Neuromanifold.Convolution.Polynomial
 public import TauCeti.Geometry.Neuromanifold.MLP.Linear
 
+set_option doc.verso true
+
 /-!
 # Linear convolutional networks
 
-A convolutional specification `A : ConvolutionSpec K L` whose hidden activations are all the
-identity is a linear convolutional network. Its layers are single-channel valid convolutions with
-nothing between them, so its bias-free realization is a single matrix: the product of the
-structured convolution matrices of its filters. This file records that identification and its
-consequence for the jointly polynomial presentation.
+A convolutional specification $`A`, a
+{name (full := TauCeti.Neuromanifold.ConvolutionSpec)}`ConvolutionSpec` over $`K` with $`L` layers
+whose hidden activations are all the identity is a linear convolutional network. Its layers are
+single-channel valid convolutions with nothing between them, so its bias-free realization is a
+single matrix: the product of the structured convolution matrices of its filters. This file records
+that identification and its consequence for the jointly polynomial presentation.
 
-The product of the first `i` convolution matrices is `MLPSpec.weightProduct` of the structured
-dense weights `A.denseWeights w`, with the identity matrix at layer `0`; by
-`MLPSpec.weightProduct_succ` and `ConvolutionSpec.denseWeights_apply`, layer `i + 1` multiplies by
-`convolutionMatrix (A.length_eq i) (w i)` on the left. The prefix formulas below are
-`MLPSpec.evalPrefix_zeroBias_eq_mulVec_of_activation_eq_id` and
-`MLPSpec.evalPrefix_eq_mulVec_add_of_activation_eq_id` at the structured dense parameters. When
-every hidden activation of `A` is `id`:
+The product of the first $`i` convolution matrices is
+{name (full := TauCeti.Neuromanifold.MLPSpec.weightProduct)}`MLPSpec.weightProduct` of the
+structured dense weights {name}`TauCeti.Neuromanifold.ConvolutionSpec.denseWeights` of $`A` at $`w`,
+with the identity matrix at layer $`0`; by
+{name (full := TauCeti.Neuromanifold.MLPSpec.weightProduct_succ)}`MLPSpec.weightProduct_succ` and
+{name (full := TauCeti.Neuromanifold.ConvolutionSpec.denseWeights_apply)}`ConvolutionSpec.denseWeights_apply`,
+layer $`i + 1` multiplies by $`\operatorname{convolutionMatrix}(w(i))` on the left. The prefix
+formulas below are
+{name (full := TauCeti.Neuromanifold.MLPSpec.evalPrefix_zeroBias_eq_mulVec_of_activation_eq_id)}`MLPSpec.evalPrefix_zeroBias_eq_mulVec_of_activation_eq_id`
+and
+{name (full := TauCeti.Neuromanifold.MLPSpec.evalPrefix_eq_mulVec_add_of_activation_eq_id)}`MLPSpec.evalPrefix_eq_mulVec_add_of_activation_eq_id`
+at the structured dense parameters. When every hidden activation of $`A` is {name}`id`:
 
 * every bias-free prefix evaluates the product of the convolution matrices below it, so the
-  bias-free realization is `Matrix.mulVec` of the full product, and the bias-free neuromanifold is
-  the image under matrix evaluation of these products;
+  bias-free realization is {name}`Matrix.mulVec` of the full product, and the bias-free
+  neuromanifold is the image under matrix evaluation of these products;
 * with shared biases, every prefix is affine: its linear part is the same product for the filters
   of the parameters, and its translation is the prefix at the zero input;
 * over an infinite domain, every jointly polynomial presentation of the bias-free network, in
-  particular the bias-free tuple with activation polynomials `X`, has coordinate polynomials that
+  particular the bias-free tuple with activation polynomials $`X`, has coordinate polynomials that
   are homogeneous of degree one in the input.
 
 The parameters are always the complete filter product: different filters may realize the same
@@ -41,10 +49,10 @@ themselves; a zero coordinate polynomial is homogeneous of every degree.
 
 ## References
 
-* Vahid Shahverdi, *Algebraic Complexity and Neurovariety of Linear Convolutional Networks*,
+* Vahid Shahverdi, _Algebraic Complexity and Neurovariety of Linear Convolutional Networks_,
   [arXiv:2401.16613v1](https://arxiv.org/abs/2401.16613v1), §2.1, equations (2.1)–(2.2).
 * Giovanni Luca Marchetti, Vahid Shahverdi, Stefano Mereta, Matthew Trager, and Kathlén Kohn,
-  *Algebra Unveils Deep Learning — An Invitation to Neuroalgebraic Geometry*,
+  _Algebra Unveils Deep Learning — An Invitation to Neuroalgebraic Geometry_,
   [arXiv:2501.18915v2](https://arxiv.org/abs/2501.18915v2), §3.1.
 -/
 
@@ -120,9 +128,9 @@ section Polynomial
 variable {R V : Type*} [CommRing R] [IsDomain R] [Infinite R]
 
 /-- Over an infinite domain, every jointly polynomial presentation of a bias-free linear
-convolutional network is homogeneous of degree one in the input: if `P` realizes the network on
-the filters `e v` for every parameter `v`, then each collected input polynomial of `P` is
-homogeneous of degree one. -/
+convolutional network is homogeneous of degree one in the input: if {lean}`P` realizes the network
+on the filters $`e(v)` for every parameter $`v`, then each collected input polynomial of {lean}`P`
+is homogeneous of degree one. -/
 theorem isHomogeneous_inputPolynomial_of_polynomialRealization_eq_of_activation_eq_id
     (A : ConvolutionSpec R L) (h : ∀ j, A.activation j = id)
     {P : Fin (A.width (Fin.last L)) → MvPolynomial (V ⊕ Fin (A.width 0)) R}
@@ -134,7 +142,7 @@ theorem isHomogeneous_inputPolynomial_of_polynomialRealization_eq_of_activation_
       pow_one, Pi.smul_apply]
 
 /-- Over an infinite domain, the coordinate polynomials of the bias-free tuple of a convolutional
-network with identity hidden activations, built from the activation polynomials `X`, are
+network with identity hidden activations, built from the activation polynomials $`X`, are
 homogeneous of degree one in the input. -/
 theorem isHomogeneous_inputPolynomial_polynomialRealizeWeights_of_activation_eq_id
     (A : ConvolutionSpec R L) (h : ∀ j, A.activation j = id) (j : Fin (A.width (Fin.last L))) :

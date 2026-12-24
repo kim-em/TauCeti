@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.ScatteringDiagram.Path.Crossing.Word
 public import TauCeti.Geometry.ScatteringDiagram.Path.Realization
 
+set_option doc.verso true
+
 /-!
 # Crossing words of sampled polygonal paths
 
@@ -15,10 +17,13 @@ Sampling an admissible polygonal path at allowed points and retaining its dyadic
 breakpoints leaves its crossing word unchanged. This relates the edges along the
 boundary of a polygonal filling to the original boundary paths.
 
-Adapted from `Mei/Geometry/Convex/PolyhedralComplex/Sampling.lean` in
+Adapted from [Mei/Geometry/Convex/PolyhedralComplex/Sampling.lean][Sampling] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei),
-commit `b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0).
+commit [b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0).
 Original copyright (c) 2026 Mei contributors. Original authors: Codex and Claude.
+
+[Sampling]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Convex/PolyhedralComplex/Sampling.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section
@@ -123,7 +128,7 @@ private theorem segmentCrossingWord_eq_prod_range_of_toContinuousPath_cons
     congrArg List.ofFn (funext hedge)]
 
 /-- The sampling formula for an indexed sequence of vertices: the word of an admissible chain is
-the reverse ordered product of the words `w a` of the sampled edges. -/
+the reverse ordered product of the words $`w(a)` of the sampled edges. -/
 private theorem crossingWord_eq_prod_range_sampling (ν : C.walls → V →ₗ[ℝ] ℝ)
     (p : AdmissiblePLPath x y) (n : ℕ)
     (v : ℕ → WallComplement (fun P : C.walls => (P : Set V))) (t : ℕ → I)
@@ -181,10 +186,10 @@ private theorem crossingWord_eq_prod_range_sampling (ν : C.walls → V →ₗ[�
         field_simp
       · rw [hv j (by omega), toContinuousPath_cons_apply_of_le p e (hle j hj), hs j hj]
 
-/-- **Sampling a realized admissible chain.** Sample the realization of an admissible chain
-at monotone parameters from `0` to `1` passing through its dyadic breakpoints `1/2^(k+1)`,
-`k < p.length`, by allowed vertices joined by admissible edges. Then its word is the reverse
-ordered product of the edge words. Samples may repeat. -/
+/-- *Sampling a realized admissible chain.* Sample the realization of an admissible chain at
+monotone parameters from $`0` to $`1` passing through its dyadic breakpoints $`1/2^{k+1}`,
+{lean}`∀ k < p.length, True`, by allowed vertices joined by admissible edges. Then its word is the
+reverse ordered product of the edge words. Samples may repeat. -/
 theorem crossingWord_eq_prod_reverse_ofFn_of_sampling (ν : C.walls → V →ₗ[ℝ] ℝ)
     (p : AdmissiblePLPath x y) {n : ℕ}
     (v : Fin (n + 1) → WallComplement (fun P : C.walls => (P : Set V))) (t : ℕ → I)

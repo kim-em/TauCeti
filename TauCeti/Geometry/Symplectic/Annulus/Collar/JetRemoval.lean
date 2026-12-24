@@ -26,74 +26,86 @@ import TauCeti.Analysis.Calculus.PeriodicDeriv
 import TauCeti.Analysis.Normed.Operator.Prod
 import TauCeti.Dynamics.Circle.RotationNumber.Displacement
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Invertible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Removing the first-order jet of a map of the strip along a boundary line
 
-Let `h` be a `C¹` map of the plane commuting with the deck translation `(x, y) ↦ (x + 1, y)` and
-fixing the line `y = 0` pointwise, such as the lift of a diffeomorphism of the closed annulus
-`(ℝ / ℤ) × [0, 1]` fixing a boundary circle pointwise. Along the line its differential is upper
-triangular, `Dh (x, 0) = [[1, a(x)], [0, b(x)]]`, with `b > 0` when `h` is a local diffeomorphism
-mapping the strip `ℝ × [0, 1]` into itself. This file deforms `h` into a map tangent to the
+Let $`h` be a $`C^1` map of the plane commuting with the deck translation
+$`(x, y) \mapsto (x + 1, y)` and fixing the line $`y = 0` pointwise, such as the lift of a
+diffeomorphism of the closed annulus $`(\mathbb{R} / \mathbb{Z}) \times [0, 1]` fixing a boundary
+circle pointwise. Along the line its differential is upper triangular,
+`Dh (x, 0) = [[1, a(x)], [0, b(x)]]`, with $`b > 0` when $`h` is a local diffeomorphism mapping the
+strip $`\mathbb{R} \times [0, 1]` into itself. This file deforms $`h` into a map tangent to the
 identity along the line, which is the input of the collar straightening of
 `TauCeti.exists_pos_forall_injOn_stripCollarStraightening`.
 
-The deformation is `h ∘ K_t`, `t ∈ [0, 1]`, where `K_t = V_t ∘ S_t`
-(`TauCeti.stripJetCorrection α β w ε t`) is the composite of the two triangular maps
+The deformation is $`h \circ K_t`, $`t \in [0, 1]`, where $`K_t = V_t \circ S_t`
+({forward_lean}`TauCeti.stripJetCorrection α β w ε t`) is the composite of the two triangular maps
 
-* `S_t (x, y) = (x + t α(x) ε w(y / ε), y)` (`TauCeti.stripEdgeShear`), a shear along the
-  horizontal lines, and
-* `V_t (x, y) = (x, y + t (β(x) - 1) ε w(y / ε))` (`TauCeti.stripEdgeScaling`), a rescaling of the
-  vertical lines near the line `y = 0`.
+* $`S_t (x, y) = (x + t \alpha(x) \varepsilon w(y / \varepsilon), y)`
+  ({forward}`TauCeti.stripEdgeShear`), a shear along the horizontal lines, and
+* $`V_t (x, y) = (x, y + t (\beta(x) - 1) \varepsilon w(y / \varepsilon))`
+  ({forward}`TauCeti.stripEdgeScaling`), a rescaling of the vertical lines near the line $`y = 0`.
 
-Here `α` and `β` are functions of period `1` (in the application `β > 0`), `w` is a compactly
-supported profile with `w(0) = 0` and `w'(0) = 1`, and `ε > 0` is a width. Both maps fix the line
-`y = 0` pointwise and are the identity outside the collar of the line on which `w(y / ε) ≠ 0`.
-Along the line the differential of `K_t` is `[[1, t α(x)], [0, 1 + t (β(x) - 1)]]`
-(`TauCeti.hasFDerivAt_stripJetCorrection_mk_zero`). So when `Dh (x, 0)` sends `(α(x), β(x))` to
-the vertical unit vector, that is `β = 1 / b` and `α = -a / b`, the map `h ∘ K_1` is tangent to
-the identity along the line (`TauCeti.hasFDerivAt_comp_stripJetCorrection_one_mk_zero`).
+Here $`\alpha` and $`\beta` are functions of period $`1` (in the application $`\beta > 0`), $`w` is
+a compactly supported profile with $`w(0) = 0` and $`w'(0) = 1`, and $`\varepsilon > 0` is a width.
+Both maps fix the line $`y = 0` pointwise and are the identity outside the collar of the line on
+which $`w(y / \varepsilon) \ne 0`. Along the line the differential of $`K_t` is
+$`[[1, t \alpha(x)], [0, 1 + t (\beta(x) - 1)]]`
+({forward}`TauCeti.hasFDerivAt_stripJetCorrection_mk_zero`). So when `Dh (x, 0)` sends
+$`(\alpha(x), \beta(x))` to the vertical unit vector, that is $`\beta = 1 / b` and
+$`\alpha = -a / b`, the map $`h \circ K_1` is tangent to the identity along the line
+({forward}`TauCeti.hasFDerivAt_comp_stripJetCorrection_one_mk_zero`).
 
-The point is that each `K_t` is a bijection of the plane mapping the strip onto itself, with
-invertible differential everywhere (`TauCeti.exists_pos_forall_bijective_stripJetCorrection`).
-The shear `S_t` moves each horizontal line by a lift of a circle map whose derivative
-`1 + t ε w(y / ε) α'(x)` is positive once `ε` is small. The rescaling `V_t` moves each vertical line
-by a map of derivative `1 + t (β(x) - 1) w'(y / ε)`, which does not improve as `ε` shrinks, since
-`w'(y / ε)` takes every value of `w'` on the collar. It is positive for `t ∈ [0, 1]` when
-`1 + (β(x) - 1) w'(u) > 0` for all `x` and `u`. When `β` is large the profile `w` has to fall back
-to zero slowly; `TauCeti.exists_stripJetCorrection_profile` constructs, for every compact range
-`[m, M]` of values of `β` with `m > 0`, a smooth profile with this property, of the form
-`w(u) = arctan(u) φ(u / L)` for a bump function `φ` and a large `L`.
+The point is that each $`K_t` is a bijection of the plane mapping the strip onto itself, with
+invertible differential everywhere
+({forward}`TauCeti.exists_pos_forall_bijective_stripJetCorrection`). The shear $`S_t` moves each
+horizontal line by a lift of a circle map whose derivative
+$`1 + t \varepsilon w(y / \varepsilon) \alpha'(x)` is positive once $`\varepsilon` is small. The
+rescaling $`V_t` moves each vertical line by a map of derivative
+$`1 + t (\beta(x) - 1) w'(y / \varepsilon)`, which does not improve as $`\varepsilon` shrinks, since
+$`w'(y / \varepsilon)` takes every value of $`w'` on the collar. It is positive for $`t \in [0, 1]`
+when $`1 + (\beta(x) - 1) w'(u) > 0` for all $`x` and $`u`. When $`\beta` is large the profile $`w`
+has to fall back to zero slowly; {forward}`TauCeti.exists_stripJetCorrection_profile` constructs,
+for every compact range $`[m, M]` of values of $`\beta` with $`m > 0`, a smooth profile with this
+property, of the form `w(u) = arctan(u) φ(u / L)` for a bump function $`\varphi` and a large $`L`.
 
-Finally `TauCeti.exists_stripJetCorrection_hasFDerivAt_comp_one` assembles these pieces: for a
-`C^(n + 1)` map `h` as above, with `n ≥ 1`, it supplies `C^n` data `α`, `β` of period `1` and a
-smooth profile `w` for which the maps `K_t` form an isotopy of the strip, equal to the identity
-outside a prescribed collar, ending at a map `K_1` with `h ∘ K_1` tangent to the identity along the
-line.
+Finally {forward}`TauCeti.exists_stripJetCorrection_hasFDerivAt_comp_one` assembles these pieces:
+for a $`C^{n + 1}` map $`h` as above, with $`n \ge 1`, it supplies $`C^n` data $`\alpha`, $`\beta`
+of period $`1` and a smooth profile $`w` for which the maps $`K_t` form an isotopy of the strip,
+equal to the identity outside a prescribed collar, ending at a map $`K_1` with $`h \circ K_1`
+tangent to the identity along the line.
 
 ## Main definitions
 
-* `TauCeti.stripEdgeShear α w ε t`: the shear `(x, y) ↦ (x + t α(x) ε w(y / ε), y)`.
-* `TauCeti.stripEdgeScaling β w ε t`: the rescaling `(x, y) ↦ (x, y + t (β(x) - 1) ε w(y / ε))`.
-* `TauCeti.stripJetCorrection α β w ε t`: their composite `K_t`.
+* {forward_lean}`TauCeti.stripEdgeShear α w ε t`: the shear
+  $`(x, y) \mapsto (x + t \alpha(x) \varepsilon w(y / \varepsilon), y)`.
+* {forward_lean}`TauCeti.stripEdgeScaling β w ε t`: the rescaling
+  $`(x, y) \mapsto (x, y + t (\beta(x) - 1) \varepsilon w(y / \varepsilon))`.
+* {forward_lean}`TauCeti.stripJetCorrection α β w ε t`: their composite $`K_t`.
 
 ## Main results
 
-* `TauCeti.hasFDerivAt_stripJetCorrection_mk_zero`: the differential of `K_t` along the line
-  `y = 0`.
-* `TauCeti.hasFDerivAt_comp_stripJetCorrection_one_mk_zero`: `h ∘ K_1` is tangent to the identity
-  along the line when `Dh` sends `(α, β)` to `(0, 1)` there.
-* `TauCeti.exists_periodic_fderiv_mk_zero_apply_eq`: such `α`, `β > 0` exist, of period `1`.
-* `TauCeti.exists_pos_forall_bijective_stripJetCorrection`: for small `ε` and `t ∈ [0, 1]`, the
-  map `K_t` is a bijection of the plane preserving the strip, equal to the identity outside a
-  given collar, with invertible differential.
-* `TauCeti.exists_stripJetCorrection_profile`: profiles adapted to a range of values of `β`.
-* `TauCeti.exists_stripJetCorrection_hasFDerivAt_comp_one`: the jet removal for a map `h` of the
-  strip fixing the line `y = 0` pointwise.
+* {forward}`TauCeti.hasFDerivAt_stripJetCorrection_mk_zero`: the differential of $`K_t` along the
+  line $`y = 0`.
+* {forward}`TauCeti.hasFDerivAt_comp_stripJetCorrection_one_mk_zero`: $`h \circ K_1` is tangent to
+  the identity along the line when `Dh` sends $`(\alpha, \beta)` to $`(0, 1)` there.
+* {forward}`TauCeti.exists_periodic_fderiv_mk_zero_apply_eq`: such $`\alpha`, $`\beta > 0` exist, of
+  period $`1`.
+* {forward}`TauCeti.exists_pos_forall_bijective_stripJetCorrection`: for small $`\varepsilon` and
+  $`t \in [0, 1]`, the map $`K_t` is a bijection of the plane preserving the strip, equal to the
+  identity outside a given collar, with invertible differential.
+* {forward}`TauCeti.exists_stripJetCorrection_profile`: profiles adapted to a range of values of
+  $`\beta`.
+* {forward}`TauCeti.exists_stripJetCorrection_hasFDerivAt_comp_one`: the jet removal for a map $`h`
+  of the strip fixing the line $`y = 0` pointwise.
 
 ## References
 
-* D. B. A. Epstein, *Curves on 2-manifolds and isotopies*, Acta Math. 115 (1966), 83–107.
+* D. B. A. Epstein, _Curves on 2-manifolds and isotopies_, Acta Math. 115 (1966), 83–107.
 * C. Conley and E. Zehnder, *The Birkhoff–Lewis fixed point theorem and a conjecture of
   V. I. Arnold*, Invent. Math. 73 (1983), 33–49.
 -/
@@ -107,22 +119,24 @@ open scoped Topology ContDiff
 
 namespace TauCeti
 
-/-- The **edge shear** `S_t (x, y) = (x + t α(x) ε w(y / ε), y)` of the plane, with slope function
-`α`, profile `w`, width `ε` and time `t`. It preserves every horizontal line, and it is the identity
-on the line `y = 0` when `w(0) = 0` and wherever `w(y / ε) = 0`. -/
+/-- The *edge shear* $`S_t (x, y) = (x + t \alpha(x) \varepsilon w(y / \varepsilon), y)` of the
+plane, with slope function {lean}`α`, profile {lean}`w`, width {lean}`ε` and time {lean}`t`. It
+preserves every horizontal line, and it is the identity on the line $`y = 0` when $`w(0) = 0` and
+wherever $`w(y / \varepsilon) = 0`. -/
 def stripEdgeShear (α w : ℝ → ℝ) (ε t : ℝ) (p : ℝ × ℝ) : ℝ × ℝ :=
   (p.1 + t * α p.1 * (ε * w (p.2 / ε)), p.2)
 
-/-- The **edge rescaling** `V_t (x, y) = (x, y + t (β(x) - 1) ε w(y / ε))` of the plane, with scale
-function `β`, profile `w`, width `ε` and time `t`. It preserves every vertical line, and when
-`w(0) = 0` and `w'(0) = 1` it multiplies the vertical direction along the line `y = 0` by
-`1 + t (β(x) - 1)`. -/
+/-- The *edge rescaling* $`V_t (x, y) = (x, y + t (\beta(x) - 1) \varepsilon w(y / \varepsilon))` of
+the plane, with scale function {lean}`β`, profile {lean}`w`, width {lean}`ε` and time {lean}`t`. It
+preserves every vertical line, and when $`w(0) = 0` and $`w'(0) = 1` it multiplies the vertical
+direction along the line $`y = 0` by $`1 + t (\beta(x) - 1)`. -/
 def stripEdgeScaling (β w : ℝ → ℝ) (ε t : ℝ) (p : ℝ × ℝ) : ℝ × ℝ :=
   (p.1, p.2 + t * (β p.1 - 1) * (ε * w (p.2 / ε)))
 
-/-- The **jet correction** `K_t = V_t ∘ S_t` of the strip along the line `y = 0`: the edge shear
+/-- The *jet correction* $`K_t = V_t \circ S_t` of the strip along the line $`y = 0`: the edge shear
 followed by the edge rescaling. Along the line its differential is
-`[[1, t α(x)], [0, 1 + t (β(x) - 1)]]` (`TauCeti.hasFDerivAt_stripJetCorrection_mk_zero`). -/
+$`[[1, t \alpha(x)], [0, 1 + t (\beta(x) - 1)]]`
+({forward}`TauCeti.hasFDerivAt_stripJetCorrection_mk_zero`). -/
 def stripJetCorrection (α β w : ℝ → ℝ) (ε t : ℝ) : ℝ × ℝ → ℝ × ℝ :=
   stripEdgeScaling β w ε t ∘ stripEdgeShear α w ε t
 
@@ -160,7 +174,7 @@ theorem stripEdgeScaling_fst (β w : ℝ → ℝ) (ε t : ℝ) (p : ℝ × ℝ) 
     (stripEdgeScaling β w ε t p).1 = p.1 :=
   (rfl)
 
-/-- At time `0` the jet correction is the identity. -/
+/-- At time $`0` the jet correction is the identity. -/
 @[simp]
 theorem stripJetCorrection_zero (α β w : ℝ → ℝ) (ε : ℝ) : stripJetCorrection α β w ε 0 = id := by
   ext1 p
@@ -171,18 +185,19 @@ theorem stripJetCorrection_of_eq_zero {p : ℝ × ℝ} (hp : w (p.2 / ε) = 0) :
     stripJetCorrection α β w ε t p = p := by
   simp [stripJetCorrection_apply, stripEdgeShear_apply, stripEdgeScaling_apply, hp]
 
-/-- The jet correction fixes the line `y = 0` pointwise when the profile vanishes at `0`. -/
+/-- The jet correction fixes the line $`y = 0` pointwise when the profile vanishes at $`0`. -/
 theorem stripJetCorrection_mk_zero (hw0 : w 0 = 0) (x : ℝ) :
     stripJetCorrection α β w ε t (x, 0) = (x, 0) :=
   stripJetCorrection_of_eq_zero (by simpa using hw0)
 
-/-- The jet correction fixes the vertical line `x = x₀` pointwise when the data there are
-`α(x₀) = 0` and `β(x₀) = 1`. -/
+/-- The jet correction fixes the vertical line $`x = x_0` pointwise when the data there are
+$`\alpha(x_0) = 0` and $`\beta(x_0) = 1`. -/
 theorem stripJetCorrection_mk_of_eq {x₀ : ℝ} (hα : α x₀ = 0) (hβ : β x₀ = 1) (y : ℝ) :
     stripJetCorrection α β w ε t (x₀, y) = (x₀, y) := by
   simp [stripJetCorrection_apply, stripEdgeShear_apply, stripEdgeScaling_apply, hα, hβ]
 
-/-- The jet correction for data `α`, `β` of period `1` commutes with the deck translations. -/
+/-- The jet correction for data {lean}`α`, {lean}`β` of period $`1` commutes with the deck
+translations. -/
 theorem stripJetCorrection_add_int (hα : Periodic α 1) (hβ : Periodic β 1) (p : ℝ × ℝ) (k : ℤ) :
     stripJetCorrection α β w ε t (p + ((k : ℝ), 0)) =
       stripJetCorrection α β w ε t p + ((k : ℝ), 0) := by
@@ -198,8 +213,8 @@ theorem stripJetCorrection_add_int (hα : Periodic α 1) (hβ : Periodic β 1) (
     ring
   · simp only [hβ', Prod.mk_add_mk, add_zero]
 
-/-- The jet correction is `C^n` jointly in the time and the point when `α`, `β` and the profile
-are. -/
+/-- The jet correction is $`C^n` jointly in the time and the point when {lean}`α`, {lean}`β` and the
+profile are. -/
 theorem contDiff_stripJetCorrection {n : WithTop ℕ∞} (hα : ContDiff ℝ n α)
     (hβ : ContDiff ℝ n β) (hw : ContDiff ℝ n w) (ε : ℝ) :
     ContDiff ℝ n fun q : ℝ × ℝ × ℝ ↦ stripJetCorrection α β w ε q.1 q.2 := by
@@ -209,8 +224,8 @@ theorem contDiff_stripJetCorrection {n : WithTop ℕ∞} (hα : ContDiff ℝ n �
 
 /-! ### The two triangular factors -/
 
-/-- The edge shear is differentiable at `p` when `α` is differentiable at `p.1` and the profile is
-differentiable at `p.2 / ε`. -/
+/-- The edge shear is differentiable at {lean}`p` when {lean}`α` is differentiable at {lean}`p.1`
+and the profile is differentiable at {lean}`p.2 / ε`. -/
 theorem differentiableAt_stripEdgeShear {p : ℝ × ℝ} (hα : DifferentiableAt ℝ α p.1)
     (hw : DifferentiableAt ℝ w (p.2 / ε)) : DifferentiableAt ℝ (stripEdgeShear α w ε t) p := by
   rw [show stripEdgeShear α w ε t = _ from funext (stripEdgeShear_apply α w ε t)]
@@ -218,8 +233,8 @@ theorem differentiableAt_stripEdgeShear {p : ℝ × ℝ} (hα : DifferentiableAt
   exact (differentiableAt_fst.add (((hα.comp p differentiableAt_fst).const_mul t).mul
     ((hw.comp p hc).const_mul ε))).prodMk differentiableAt_snd
 
-/-- The edge rescaling is differentiable at `p` when `β` is differentiable at `p.1` and the profile
-is differentiable at `p.2 / ε`. -/
+/-- The edge rescaling is differentiable at {lean}`p` when {lean}`β` is differentiable at
+{lean}`p.1` and the profile is differentiable at {lean}`p.2 / ε`. -/
 theorem differentiableAt_stripEdgeScaling {p : ℝ × ℝ} (hβ : DifferentiableAt ℝ β p.1)
     (hw : DifferentiableAt ℝ w (p.2 / ε)) : DifferentiableAt ℝ (stripEdgeScaling β w ε t) p := by
   rw [show stripEdgeScaling β w ε t = _ from funext (stripEdgeScaling_apply β w ε t)]
@@ -227,7 +242,8 @@ theorem differentiableAt_stripEdgeScaling {p : ℝ × ℝ} (hβ : Differentiable
   exact differentiableAt_fst.prodMk (differentiableAt_snd.add
     ((((hβ.comp p differentiableAt_fst).sub_const 1).const_mul t).mul ((hw.comp p hc).const_mul ε)))
 
-/-- The derivative of the edge shear along a horizontal line is `1 + t α'(x) ε w(y / ε)`. -/
+/-- The derivative of the edge shear along a horizontal line is
+$`1 + t \alpha'(x) \varepsilon w(y / \varepsilon)`. -/
 theorem hasDerivAt_stripEdgeShear_fst {x : ℝ} (hα : DifferentiableAt ℝ α x) (t y : ℝ) :
     HasDerivAt (fun x ↦ (stripEdgeShear α w ε t (x, y)).1)
       (1 + t * deriv α x * (ε * w (y / ε))) x := by
@@ -236,7 +252,8 @@ theorem hasDerivAt_stripEdgeShear_fst {x : ℝ} (hα : DifferentiableAt ℝ α x
     (hasDerivAt_id' x).add ((hα.hasDerivAt.const_mul t).mul_const (ε * w (y / ε)))
   simpa only [stripEdgeShear_apply] using h
 
-/-- The derivative of the edge rescaling along a vertical line is `1 + t (β(x) - 1) w'(y / ε)`. -/
+/-- The derivative of the edge rescaling along a vertical line is
+$`1 + t (\beta(x) - 1) w'(y / \varepsilon)`. -/
 theorem hasDerivAt_stripEdgeScaling_snd {y : ℝ} (hw : DifferentiableAt ℝ w (y / ε))
     (hε : ε ≠ 0) (t x : ℝ) :
     HasDerivAt (fun y ↦ (stripEdgeScaling β w ε t (x, y)).2)
@@ -246,23 +263,24 @@ theorem hasDerivAt_stripEdgeScaling_snd {y : ℝ} (hw : DifferentiableAt ℝ w (
     (hasDerivAt_id' y).add ((hw.hasDerivAt.const_smul_comp_div_const hε).const_mul (t * (β x - 1)))
   simpa only [stripEdgeScaling_apply] using h
 
-/-- Where its derivative `1 + t α'(x) ε w(y / ε)` is positive, the edge shear is strictly
-increasing along the horizontal line at height `y`. -/
+/-- Where its derivative $`1 + t \alpha'(x) \varepsilon w(y / \varepsilon)` is positive, the edge
+shear is strictly increasing along the horizontal line at height {lean}`y`. -/
 theorem strictMono_stripEdgeShear_fst (hα : Differentiable ℝ α) {y : ℝ}
     (hpos : ∀ x, 0 < 1 + t * deriv α x * (ε * w (y / ε))) :
     StrictMono fun x ↦ (stripEdgeShear α w ε t (x, y)).1 :=
   strictMono_of_deriv_pos fun x ↦ (hasDerivAt_stripEdgeShear_fst (hα x) t y).deriv ▸ hpos x
 
-/-- Where its derivative `1 + t (β(x) - 1) w'(y / ε)` is positive, the edge rescaling is strictly
-increasing along the vertical line through `x`. -/
+/-- Where its derivative $`1 + t (\beta(x) - 1) w'(y / \varepsilon)` is positive, the edge rescaling
+is strictly increasing along the vertical line through {lean}`x`. -/
 theorem strictMono_stripEdgeScaling_snd (hw : Differentiable ℝ w) (hε : ε ≠ 0) {x : ℝ}
     (hpos : ∀ y, 0 < 1 + t * (β x - 1) * deriv w (y / ε)) :
     StrictMono fun y ↦ (stripEdgeScaling β w ε t (x, y)).2 :=
   strictMono_of_deriv_pos fun y ↦ (hasDerivAt_stripEdgeScaling_snd (hw _) hε t x).deriv ▸ hpos y
 
-/-- For `α` of period `1` and a positive derivative `1 + t α'(x) ε w(y / ε)`, the edge shear is a
-bijection of the plane: along each horizontal line it is a strictly increasing continuous lift of
-a degree one circle map. -/
+/-- For {lean}`α` of period $`1` and a positive derivative
+$`1 + t \alpha'(x) \varepsilon w(y / \varepsilon)`, the edge shear is a bijection of the plane:
+along each horizontal line it is a strictly increasing continuous lift of a degree one circle map.
+-/
 theorem bijective_stripEdgeShear (hα : Differentiable ℝ α) (hαp : Periodic α 1)
     (hpos : ∀ x y, 0 < 1 + t * deriv α x * (ε * w (y / ε))) :
     Bijective (stripEdgeShear α w ε t) := by
@@ -285,9 +303,9 @@ theorem bijective_stripEdgeShear (hα : Differentiable ℝ α) (hαp : Periodic 
   · obtain ⟨x, hx⟩ := hsurj q.2 q.1
     exact ⟨(x, q.2), Prod.ext hx rfl⟩
 
-/-- For a positive derivative `1 + t (β(x) - 1) w'(y / ε)` and a compactly supported profile, the
-edge rescaling is a bijection of the plane: along each vertical line it is strictly increasing and
-moves points by a bounded amount. -/
+/-- For a positive derivative $`1 + t (\beta(x) - 1) w'(y / \varepsilon)` and a compactly supported
+profile, the edge rescaling is a bijection of the plane: along each vertical line it is strictly
+increasing and moves points by a bounded amount. -/
 theorem bijective_stripEdgeScaling (hw : Differentiable ℝ w) (hwc : HasCompactSupport w)
     (hε : ε ≠ 0) (hpos : ∀ x y, 0 < 1 + t * (β x - 1) * deriv w (y / ε)) :
     Bijective (stripEdgeScaling β w ε t) := by
@@ -313,8 +331,8 @@ theorem bijective_stripEdgeScaling (hw : Differentiable ℝ w) (hwc : HasCompact
   · obtain ⟨y, hy⟩ := hsurj q.1 q.2
     exact ⟨(q.1, y), Prod.ext rfl hy⟩
 
-/-- Where `1 + t α'(x) ε w(y / ε)` is nonzero, the differential of the edge shear is invertible:
-it is upper triangular with diagonal entries this derivative and `1`. -/
+/-- Where $`1 + t \alpha'(x) \varepsilon w(y / \varepsilon)` is nonzero, the differential of the
+edge shear is invertible: it is upper triangular with diagonal entries this derivative and $`1`. -/
 theorem isInvertible_fderiv_stripEdgeShear {p : ℝ × ℝ} (hα : DifferentiableAt ℝ α p.1)
     (hw : DifferentiableAt ℝ w (p.2 / ε)) (hne : 1 + t * deriv α p.1 * (ε * w (p.2 / ε)) ≠ 0) :
     (fderiv ℝ (stripEdgeShear α w ε t) p).IsInvertible := by
@@ -329,8 +347,8 @@ theorem isInvertible_fderiv_stripEdgeShear {p : ℝ × ℝ} (hα : Differentiabl
   refine (h₁.unique (hasDerivAt_stripEdgeShear_fst (w := w) (ε := ε) hα t p.2)).symm.trans ?_
   simpa using congr($h 1)
 
-/-- Where `1 + t (β(x) - 1) w'(y / ε)` is nonzero, the differential of the edge rescaling is
-invertible: it is lower triangular with diagonal entries `1` and this derivative. -/
+/-- Where $`1 + t (\beta(x) - 1) w'(y / \varepsilon)` is nonzero, the differential of the edge
+rescaling is invertible: it is lower triangular with diagonal entries $`1` and this derivative. -/
 theorem isInvertible_fderiv_stripEdgeScaling {p : ℝ × ℝ} (hβ : DifferentiableAt ℝ β p.1)
     (hw : DifferentiableAt ℝ w (p.2 / ε)) (hε : ε ≠ 0)
     (hne : 1 + t * (β p.1 - 1) * deriv w (p.2 / ε) ≠ 0) :
@@ -346,10 +364,10 @@ theorem isInvertible_fderiv_stripEdgeScaling {p : ℝ × ℝ} (hβ : Differentia
   refine (h₂.unique (hasDerivAt_stripEdgeScaling_snd (β := β) hw hε t p.1)).symm.trans ?_
   simpa using congr($h 1)
 
-/-- When the edge rescaling is increasing along the vertical lines and the profile vanishes at
-`0` and `1 / ε`, the preimage of the strip `ℝ × [0, 1]` under the jet correction is the strip, so
-it maps the strip into itself and its complement into its complement: along each vertical line the
-rescaling fixes the heights `0` and `1`. -/
+/-- When the edge rescaling is increasing along the vertical lines and the profile vanishes at $`0`
+and $`1 / \varepsilon`, the preimage of the strip $`\mathbb{R} \times [0, 1]` under the jet
+correction is the strip, so it maps the strip into itself and its complement into its complement:
+along each vertical line the rescaling fixes the heights $`0` and $`1`. -/
 theorem preimage_stripJetCorrection_univ_prod_Icc (hw : Differentiable ℝ w) (hε : ε ≠ 0)
     (hpos : ∀ x y, 0 < 1 + t * (β x - 1) * deriv w (y / ε)) (hw0 : w 0 = 0)
     (hw1 : w (1 / ε) = 0) :
@@ -367,8 +385,9 @@ theorem preimage_stripJetCorrection_univ_prod_Icc (hw : Differentiable ℝ w) (h
   rw [hSp]
   exact key _ p.2
 
-/-- When the slopes `1 + t α'(x) ε w(y / ε)` of the edge shear and `1 + t (β(x) - 1) w'(y / ε)` of
-the edge rescaling are nonzero, the jet correction has invertible differential everywhere. -/
+/-- When the slopes $`1 + t \alpha'(x) \varepsilon w(y / \varepsilon)` of the edge shear and
+$`1 + t (\beta(x) - 1) w'(y / \varepsilon)` of the edge rescaling are nonzero, the jet correction
+has invertible differential everywhere. -/
 theorem isInvertible_fderiv_stripJetCorrection (hα : Differentiable ℝ α)
     (hβ : Differentiable ℝ β) (hw : Differentiable ℝ w) (hε : ε ≠ 0)
     (hS : ∀ x y, 1 + t * deriv α x * (ε * w (y / ε)) ≠ 0)
@@ -379,9 +398,9 @@ theorem isInvertible_fderiv_stripJetCorrection (hα : Differentiable ℝ α)
   exact (isInvertible_fderiv_stripEdgeScaling (hβ _) (hw _) hε (hV _ _)).comp
     (isInvertible_fderiv_stripEdgeShear (hα _) (hw _) (hS _ _))
 
-/-! ### The differential along the line `y = 0` -/
+/-! ### The differential along the line $`y = 0` -/
 
-/-- The jet correction is differentiable at the points of the line `y = 0`. -/
+/-- The jet correction is differentiable at the points of the line $`y = 0`. -/
 private theorem differentiableAt_stripJetCorrection_mk_zero {x : ℝ}
     (hα : DifferentiableAt ℝ α x) (hβ : DifferentiableAt ℝ β x) (hw : DifferentiableAt ℝ w 0)
     (hw0 : w 0 = 0) : DifferentiableAt ℝ (stripJetCorrection α β w ε t) (x, 0) := by
@@ -391,8 +410,8 @@ private theorem differentiableAt_stripJetCorrection_mk_zero {x : ℝ}
   rw [← hS0] at hV
   exact hV.comp (x, 0) (differentiableAt_stripEdgeShear hα hw')
 
-/-- Along the vertical line through a point `(x, 0)`, the jet correction has velocity
-`(t α(x), 1 + t (β(x) - 1))` at `(x, 0)`. -/
+/-- Along the vertical line through a point $`(x, 0)`, the jet correction has velocity
+$`(t \alpha(x), 1 + t (\beta(x) - 1))` at $`(x, 0)`. -/
 private theorem hasDerivAt_stripJetCorrection_mk {x : ℝ} (hβ : DifferentiableAt ℝ β x)
     (hw0 : w 0 = 0) (hw1 : deriv w 0 = 1) (hε : ε ≠ 0) :
     HasDerivAt (fun s ↦ stripJetCorrection α β w ε t (x, s))
@@ -411,9 +430,9 @@ private theorem hasDerivAt_stripJetCorrection_mk {x : ℝ} (hβ : Differentiable
   convert h₁.prodMk h₂ using 1
   simp [hw0]
 
-/-- **The differential of the jet correction along the line `y = 0`.** At `(x, 0)` the jet
+/-- *The differential of the jet correction along the line $`y = 0`.* At $`(x, 0)` the jet
 correction has differential `v ↦ v + v.2 (t α(x), t (β(x) - 1))`, the upper triangular matrix
-`[[1, t α(x)], [0, 1 + t (β(x) - 1)]]`, when `w(0) = 0` and `w'(0) = 1`. -/
+$`[[1, t \alpha(x)], [0, 1 + t (\beta(x) - 1)]]`, when $`w(0) = 0` and $`w'(0) = 1`. -/
 theorem hasFDerivAt_stripJetCorrection_mk_zero {x : ℝ} (hα : DifferentiableAt ℝ α x)
     (hβ : DifferentiableAt ℝ β x) (hw0 : w 0 = 0) (hw1 : deriv w 0 = 1) (hε : ε ≠ 0) :
     HasFDerivAt (stripJetCorrection α β w ε t)
@@ -434,9 +453,9 @@ theorem hasFDerivAt_stripJetCorrection_mk_zero {x : ℝ} (hα : DifferentiableAt
     mul_one, mul_zero, Prod.mk_add_mk, zero_add]
   ring
 
-/-- **The jet correction removes the first-order jet.** Let `h` fix the line `y = 0` pointwise and
-be differentiable at `(x, 0)`, with `Dh (x, 0)` sending `(α(x), β(x))` to the vertical unit vector
-`(0, 1)`. Then `h ∘ K_1` is tangent to the identity at `(x, 0)`. -/
+/-- *The jet correction removes the first-order jet.* Let {lean}`h` fix the line $`y = 0` pointwise
+and be differentiable at $`(x, 0)`, with `Dh (x, 0)` sending $`(\alpha(x), \beta(x))` to the
+vertical unit vector $`(0, 1)`. Then $`h \circ K_1` is tangent to the identity at $`(x, 0)`. -/
 theorem hasFDerivAt_comp_stripJetCorrection_one_mk_zero {h : ℝ × ℝ → ℝ × ℝ} {x : ℝ}
     (hh : DifferentiableAt ℝ h (x, 0)) (hfix : ∀ x : ℝ, h (x, 0) = (x, 0))
     (hjet : fderiv ℝ h (x, 0) (α x, β x) = (0, 1)) (hα : DifferentiableAt ℝ α x)
@@ -459,13 +478,13 @@ theorem hasFDerivAt_comp_stripJetCorrection_one_mk_zero {h : ℝ × ℝ → ℝ 
     hjet]
   ext <;> simp
 
-/-- **The inverse normal jet of a map of the strip.** Let `h` be a `C^(n + 1)` map of the plane
-commuting with the deck translations, fixing the line `y = 0` pointwise and mapping the strip
-`ℝ × [0, 1]` into itself, with invertible differential along the line. Then there are `C^n`
-functions `α`, `β` of period `1`, with `β > 0`, such that `Dh (x, 0)` sends `(α(x), β(x))` to the
-vertical unit vector `(0, 1)`. Writing `Dh (x, 0) (0, 1) = (a(x), b(x))`, they are `β = 1 / b` and
-`α = -a / b`; here `b ≥ 0` because `h` maps the strip into itself, and `b ≠ 0` because `Dh (x, 0)`
-is invertible. -/
+/-- *The inverse normal jet of a map of the strip.* Let {lean}`h` be a $`C^{n + 1}` map of the plane
+commuting with the deck translations, fixing the line $`y = 0` pointwise and mapping the strip
+$`\mathbb{R} \times [0, 1]` into itself, with invertible differential along the line. Then there are
+$`C^n` functions $`\alpha`, $`\beta` of period $`1`, with $`\beta > 0`, such that `Dh (x, 0)` sends
+$`(\alpha(x), \beta(x))` to the vertical unit vector $`(0, 1)`. Writing
+`Dh (x, 0) (0, 1) = (a(x), b(x))`, they are $`\beta = 1 / b` and $`\alpha = -a / b`; here $`b \ge 0`
+because {lean}`h` maps the strip into itself, and $`b \ne 0` because `Dh (x, 0)` is invertible. -/
 theorem exists_periodic_fderiv_mk_zero_apply_eq {n : WithTop ℕ∞} {h : ℝ × ℝ → ℝ × ℝ}
     (hh : ContDiff ℝ (n + 1) h)
     (hper : ∀ (p : ℝ × ℝ) (k : ℤ), h (p + ((k : ℝ), 0)) = h p + ((k : ℝ), 0))
@@ -518,9 +537,9 @@ theorem exists_periodic_fderiv_mk_zero_apply_eq {n : WithTop ℕ∞} {h : ℝ ×
 
 /-! ### Profiles -/
 
-/-- The scalar estimate behind `TauCeti.exists_stripJetCorrection_profile`: if `A ∈ [0, 1]` and
-`|B| ≤ δ` for the tolerance `δ = min m (|M| + 1)⁻¹ / 2`, then `1 + (b - 1) (A + B) > 0` for every
-`b ∈ [m, M]`, `m > 0`. -/
+/-- The scalar estimate behind {forward}`TauCeti.exists_stripJetCorrection_profile`: if
+$`A \in [0, 1]` and $`|B| \le \delta` for the tolerance $`\delta = \min m (|M| + 1)^{-1} / 2`, then
+`1 + (b - 1) (A + B) > 0` for every $`b \in [m, M]`, $`m > 0`. -/
 private theorem one_add_sub_one_mul_add_pos {m M b A B : ℝ} (hm : 0 < m) (hb : b ∈ Icc m M)
     (hA0 : 0 ≤ A) (hA1 : A ≤ 1) (hB : |B| ≤ min m (|M| + 1)⁻¹ / 2) :
     0 < 1 + (b - 1) * (A + B) := by
@@ -542,11 +561,11 @@ private theorem one_add_sub_one_mul_add_pos {m M b A B : ℝ} (hm : 0 < m) (hb :
       mul_nonneg (sub_nonneg.2 hb1.le) (neg_le_iff_add_nonneg.1 hB₁),
       mul_le_mul_of_nonneg_left hbM hδ0.le]
 
-/-- **Profiles for the jet correction.** For every range `[m, M]` of scale factors with `m > 0`
-there is a smooth compactly supported profile `w` with `w(0) = 0` and `w'(0) = 1` such that
-`1 + (b - 1) w'(u) > 0` for all `b ∈ [m, M]` and all `u`. Then the edge rescaling of a scale
-function with values in `[m, M]` is increasing along the vertical lines for every width and every
-time `t ∈ [0, 1]`. -/
+/-- *Profiles for the jet correction.* For every range $`[m, M]` of scale factors with $`m > 0`
+there is a smooth compactly supported profile $`w` with $`w(0) = 0` and $`w'(0) = 1` such that
+`1 + (b - 1) w'(u) > 0` for all $`b \in [m, M]` and all $`u`. Then the edge rescaling of a scale
+function with values in $`[m, M]` is increasing along the vertical lines for every width and every
+time $`t \in [0, 1]`. -/
 theorem exists_stripJetCorrection_profile {m M : ℝ} (hm : 0 < m) :
     ∃ w : ℝ → ℝ, ContDiff ℝ ∞ w ∧ HasCompactSupport w ∧ w 0 = 0 ∧ deriv w 0 = 1 ∧
       ∀ b ∈ Icc m M, ∀ u, 0 < 1 + (b - 1) * deriv w u := by
@@ -605,12 +624,12 @@ theorem exists_stripJetCorrection_profile {m M : ℝ} (hm : 0 < m) :
 
 /-! ### The jet correction is an isotopy of the strip -/
 
-/-- **The jet correction is an isotopy of the strip.** Let `α` be a `C¹` function of period `1`,
-`β` differentiable, and `w` a compactly supported differentiable profile with `w(0) = 0` and
-`1 + (β(x) - 1) w'(u) > 0` for all `x` and `u`. For every `η > 0` and every small width `ε`, each
-jet correction `K_t`, `t ∈ [0, 1]`, is a bijection of the plane with invertible differential,
-mapping the strip `ℝ × [0, 1]` onto itself (and its complement onto its complement) and equal to
-the identity outside the collar `|y| < η`. -/
+/-- *The jet correction is an isotopy of the strip.* Let {lean}`α` be a $`C^1` function of period
+$`1`, {lean}`β` differentiable, and {lean}`w` a compactly supported differentiable profile with
+$`w(0) = 0` and $`1 + (\beta(x) - 1) w'(u) > 0` for all $`x` and $`u`. For every $`\eta > 0` and
+every small width $`\varepsilon`, each jet correction $`K_t`, $`t \in [0, 1]`, is a bijection of the
+plane with invertible differential, mapping the strip $`\mathbb{R} \times [0, 1]` onto itself (and
+its complement onto its complement) and equal to the identity outside the collar $`|y| < \eta`. -/
 theorem exists_pos_forall_bijective_stripJetCorrection (hα : ContDiff ℝ 1 α)
     (hαp : Periodic α 1) (hβ : Differentiable ℝ β) (hw : Differentiable ℝ w)
     (hwc : HasCompactSupport w) (hw0 : w 0 = 0) (hpos : ∀ x u, 0 < 1 + (β x - 1) * deriv w u)
@@ -663,20 +682,22 @@ theorem exists_pos_forall_bijective_stripJetCorrection (hα : ContDiff ℝ 1 α)
   · exact isInvertible_fderiv_stripJetCorrection hαd hβ hw hε0.ne' (fun x y ↦ (hS x y).ne')
       (fun x y ↦ (hV x y).ne') p
 
-/-- **Removing the first-order jet of a map of the strip along a boundary line.** Let `h` be a
-`C^(n + 1)` map of the plane, `n ≥ 1`, commuting with the deck translations, fixing the line
-`y = 0` pointwise and mapping the strip `ℝ × [0, 1]` into itself, with invertible differential
-along the line. For every `η > 0` there are `C^n` data `α`, `β` of period `1`, with `Dh (x, 0)`
-sending `(α(x), β(x))` to the vertical unit vector `(0, 1)`, a smooth profile `w` with `w(0) = 0`
-and a width `ε > 0` such that the jet corrections `K_t`, `t ∈ [0, 1]`, are bijections of the
-plane with invertible differential, mapping the strip onto itself and equal to the identity
-outside the collar `|y| < η`, and `h ∘ K_1` is tangent to the identity along the line. The family
-`K_t` is `C^n` jointly in `t` and the point (`TauCeti.contDiff_stripJetCorrection`), fixes the
-line pointwise (`TauCeti.stripJetCorrection_mk_zero`) and commutes with the deck translations
-(`TauCeti.stripJetCorrection_add_int`); so `h ∘ K_t` deforms `h` into a map `h ∘ K_1` satisfying
-the hypotheses `hfix` and `hedge` of `TauCeti.exists_pos_forall_injOn_stripCollarStraightening`.
-Injectivity on the strip, which that theorem also requires, passes from `h` to `h ∘ K_1` because
-`K_1` maps the strip bijectively onto itself. -/
+/-- *Removing the first-order jet of a map of the strip along a boundary line.* Let {lean}`h` be a
+$`C^{n + 1}` map of the plane, $`n \ge 1`, commuting with the deck translations, fixing the line
+$`y = 0` pointwise and mapping the strip $`\mathbb{R} \times [0, 1]` into itself, with invertible
+differential along the line. For every $`\eta > 0` there are $`C^n` data $`\alpha`, $`\beta` of
+period $`1`, with `Dh (x, 0)` sending $`(\alpha(x), \beta(x))` to the vertical unit vector
+$`(0, 1)`, a smooth profile $`w` with $`w(0) = 0` and a width $`\varepsilon > 0` such that the jet
+corrections $`K_t`, $`t \in [0, 1]`, are bijections of the plane with invertible differential,
+mapping the strip onto itself and equal to the identity outside the collar $`|y| < \eta`, and
+$`h \circ K_1` is tangent to the identity along the line. The family $`K_t` is $`C^n` jointly in
+$`t` and the point ({name}`TauCeti.contDiff_stripJetCorrection`), fixes the line pointwise
+({name}`TauCeti.stripJetCorrection_mk_zero`) and commutes with the deck translations
+({name}`TauCeti.stripJetCorrection_add_int`); so $`h \circ K_t` deforms {lean}`h` into a map
+$`h \circ K_1` satisfying the hypotheses {lean}`hfix` and `hedge` of
+`TauCeti.exists_pos_forall_injOn_stripCollarStraightening`. Injectivity on the strip, which that
+theorem also requires, passes from {lean}`h` to $`h \circ K_1` because $`K_1` maps the strip
+bijectively onto itself. -/
 theorem exists_stripJetCorrection_hasFDerivAt_comp_one {n : WithTop ℕ∞} (hn : 1 ≤ n)
     {h : ℝ × ℝ → ℝ × ℝ} (hh : ContDiff ℝ (n + 1) h)
     (hper : ∀ (p : ℝ × ℝ) (k : ℤ), h (p + ((k : ℝ), 0)) = h p + ((k : ℝ), 0))

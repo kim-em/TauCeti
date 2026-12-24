@@ -12,25 +12,34 @@ import TauCeti.LinearAlgebra.AffineSpace.Triangle.Basic
 import TauCeti.Analysis.Convex.OpenSimplex
 import TauCeti.Data.Fin.Tuple.Basic
 import TauCeti.Geometry.ScatteringDiagram.WallSubcomplex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Small meridians of polyhedral complexes
 
-At a relative interior point of a joint, a triangle positively oriented for a prescribed
-conormal orientation can be chosen in any prescribed complementary plane and arbitrarily small
-ball, with the given point as its centroid. Its three ordered edges are admissible segments
-between points of the wall complement. Its filled triangle meets the codimension-two skeleton
-only at the given point and meets only cells containing the joint; these isolation data are
-packaged as `IsJointMeridian`. Conversely, the oriented edge frame of any `IsJointMeridian`
-triangle evaluates nontrivially under a conormal orientation of its joint
-(`IsJointMeridian.conormal_apply_ne_zero`). The boundaries of these triangles measure the local
-wall product around a joint.
+At a relative interior point of a joint, a triangle positively oriented for a prescribed conormal
+orientation can be chosen in any prescribed complementary plane and arbitrarily small ball, with the
+given point as its centroid. Its three ordered edges are admissible segments between points of the
+wall complement. Its filled triangle meets the codimension-two skeleton only at the given point and
+meets only cells containing the joint; these isolation data are packaged as
+{forward (full := TauCeti.FinitePolyhedralComplex.IsJointMeridian)}`IsJointMeridian`. Conversely,
+the oriented edge frame of any
+{forward (full := TauCeti.FinitePolyhedralComplex.IsJointMeridian)}`IsJointMeridian` triangle
+evaluates nontrivially under a conormal orientation of its joint
+({forward (full := TauCeti.FinitePolyhedralComplex.IsJointMeridian.conormal_apply_ne_zero)}`IsJointMeridian.conormal_apply_ne_zero`).
+The boundaries of these triangles measure the local wall product around a joint.
 
-Adapted from `Mei/Geometry/Convex/PolyhedralComplex/Meridian.lean` and
-`Mei/Geometry/Convex/Polyhedron/Path/Meridian.lean` in
+Adapted from [Mei/Geometry/Convex/PolyhedralComplex/Meridian.lean][Meridian] and
+[Mei/Geometry/Convex/Polyhedron/Path/Meridian.lean][Meridian-2] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0).
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0).
 Original copyright (c) 2026 Mei contributors. Original author: Codex.
+
+[Meridian]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Convex/PolyhedralComplex/Meridian.lean
+[Meridian-2]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Convex/Polyhedron/Path/Meridian.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section

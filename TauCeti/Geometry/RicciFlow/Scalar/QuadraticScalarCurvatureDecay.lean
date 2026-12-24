@@ -7,20 +7,22 @@ module
 
 public import TauCeti.Geometry.RicciFlow.Noncollapsing.Basic
 
+set_option doc.verso true
+
 /-!
 # Exterior curvature and volume under quadratic scalar decay
 
 Assume that terminal scalar curvature dominates the full curvature norm throughout the
 original past. As positive parabolic rescaling factors tend to zero, a quadratic tail bound
-`C` on terminal scalar curvature eventually bounds the full curvature norm by `C / b²` at
-finite rescaled terminal distance at least `b > 0`, throughout the rescaled past.
+$`C` on terminal scalar curvature eventually bounds the full curvature norm by $`C / b^2` at
+finite rescaled terminal distance at least $`b > 0`, throughout the rescaled past.
 
-At centers whose finite terminal distance is at least `b + ρ`, the curvature
-estimate holds on the ball of radius `ρ`. All-scale noncollapse then gives a
-uniform lower volume bound on the ball of radius `r` if `0 < r ≤ ρ` and
-`C / b ^ 2 ≤ r⁻¹ ^ 2`. These are inputs for uniform normal charts in the exterior blow-down.
+At centers whose finite terminal distance is at least $`b + \rho`, the curvature
+estimate holds on the ball of radius $`\rho`. All-scale noncollapse then gives a
+uniform lower volume bound on the ball of radius $`r` if $`0 < r \le \rho` and
+$`C / b^2 \le {r^{-1}}^2`. These are inputs for uniform normal charts in the exterior blow-down.
 
-* B. Kleiner and J. Lott, *Notes on Perelman's papers*, Theorem 41.2, Case 1.
+* B. Kleiner and J. Lott, _Notes on Perelman's papers_, Theorem 41.2, Case 1.
 * [LeanEval submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture)
 -/
@@ -40,7 +42,7 @@ variable {E H M ι : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 /-- Assume terminal scalar curvature dominates the full curvature norm throughout the original
 past. As the rescaling factors tend to zero, the quadratic terminal scalar curvature bound
-gives `C / b ^ 2` eventually along `L` at finite rescaled terminal distance at least `b`,
+gives $`C / b^2` eventually along {lean}`L` at finite rescaled terminal distance at least {lean}`b`,
 throughout the rescaled past. -/
 theorem eventually_riemannCurvatureNorm_parabolicRescale_le_of_quadratic_decay
     {L : Filter ι} {Q : ι → ℝ} (hQ : ∀ i, 0 < Q i) (hQzero : Tendsto Q L (𝓝 0))
@@ -64,10 +66,11 @@ theorem eventually_riemannCurvatureNorm_parabolicRescale_le_of_quadratic_decay
 
 variable [T3Space M] [LindelofSpace M]
 
-/-- Assume terminal scalar curvature dominates the full curvature norm throughout the original
-past. Eventually along `L`, every center at finite rescaled terminal distance at least `b + ρ`
-has the exterior curvature bound on its `ρ`-ball. At each positive radius `r ≤ ρ` meeting the
-curvature test, the terminal volume bound uses the original all-scale noncollapse constant. -/
+/-- Assume terminal scalar curvature dominates the full curvature norm throughout the original past.
+Eventually along {lean}`L`, every center at finite rescaled terminal distance at least $`b + \rho`
+has the exterior curvature bound on its {lean}`ρ`-ball. At each positive radius $`r \le \rho`
+meeting the curvature test, the terminal volume bound uses the original all-scale noncollapse
+constant. -/
 theorem eventually_exterior_curvature_and_volume_bounds_of_quadratic_decay
     {L : Filter ι} {Q : ι → ℝ} (hQ : ∀ i, 0 < Q i) (hQzero : Tendsto Q L (𝓝 0))
     {C R : ℝ} (hdecay : ∀ x, R ≤

@@ -11,6 +11,8 @@ public import Mathlib.Topology.Instances.Real.Lemmas
 import Mathlib.Topology.Instances.Sign
 import Mathlib.Algebra.MvPolynomial.NoZeroDivisors
 
+set_option doc.verso true
+
 /-!
 # Polynomial relations on semialgebraic sets with empty interior
 
@@ -25,7 +27,7 @@ omitted from this product. The empty set is included, with the empty product equ
 
 ## References
 
-* J. Bochnak, M. Coste, M.-F. Roy, *Real Algebraic Geometry*, Springer, 1998,
+* J. Bochnak, M. Coste, M.-F. Roy, _Real Algebraic Geometry_, Springer, 1998,
   Section 2.8 (dimension) and Section 8.1 (Nash functions).
 -/
 

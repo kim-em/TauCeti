@@ -9,6 +9,8 @@ public import TauCeti.Geometry.ScatteringDiagram.Path.Crossing.Word
 import TauCeti.Combinatorics.Quiver.Vertices
 import Mathlib.Topology.Algebra.Module.Cardinality
 
+set_option doc.verso true
+
 /-!
 # Single-wall subdivisions in finite polyhedral complexes
 
@@ -16,12 +18,16 @@ On an admissible segment in a polyhedral complex, each crossing time determines
 a unique wall cell. Subdividing at allowed vertices reduces an admissible polygonal
 path to segments that each meet at most one wall of the complex.
 
-Adapted from `Mei/Geometry/Convex/PolyhedralComplex/SingleCrossing.lean` in
+Adapted from [Mei/Geometry/Convex/PolyhedralComplex/SingleCrossing.lean][SingleCrossing] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache-2.0).
-Original copyright (c) 2026 Mei contributors. Original author Codex. The split between
-successive crossings is adapted from `Mei/Geometry/ScatteringDiagram/LocalProduct.lean`
-at the same commit and under the same license. Original author Claude.
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache-2.0). Original copyright (c) 2026
+Mei contributors. Original author Codex. The split between successive crossings is adapted from
+[Mei/Geometry/ScatteringDiagram/LocalProduct.lean][LocalProduct] at the same commit and under the
+same license. Original author Claude.
+
+[SingleCrossing]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Convex/PolyhedralComplex/SingleCrossing.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
+[LocalProduct]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/ScatteringDiagram/LocalProduct.lean
 -/
 
 public section

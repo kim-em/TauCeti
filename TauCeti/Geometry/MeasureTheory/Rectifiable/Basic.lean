@@ -9,29 +9,33 @@ public import TauCeti.MeasureTheory.Measure.Haar.Lipschitz
 public import Mathlib.Data.Nat.Pairing
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import TauCeti.Geometry.Euclidean.Volume.Measure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Countably rectifiable sets
 
-A countably `k`-rectifiable set is covered, up to a null set for normalized Euclidean
-Hausdorff measure `μHE[k]`, by countably many Lipschitz images of subsets of
-`EuclideanSpace ℝ (Fin k)`. The domains need not be measurable, and neither measurability
-nor local finiteness of Hausdorff measure is part of rectifiability.
+A countably $`k`-rectifiable set is covered, up to a null set for normalized Euclidean Hausdorff
+measure $`\mu\mathrm{HE}[k]`, by countably many Lipschitz images of subsets of
+{forward_lean}`EuclideanSpace ℝ (Fin k)`. The domains need not be measurable, and neither
+measurability nor local finiteness of Hausdorff measure is part of rectifiability.
 
-We prove closure under subsets, countable unions and null modifications, upward monotonicity
-in the dimension `k`, countable sets in every dimension, pushforward by maps Lipschitz on the
-set, and pullback by maps antilipschitz on the set. These operations allow rectifiable sets to be
-localized and their parametrizations to be composed without imposing regularity on the exceptional
-set. Patches are maps from subtypes, so even an empty target requires no arbitrary base point.
-In a finite-dimensional real normed space, the patches extend to Lipschitz maps defined
-on all of `EuclideanSpace ℝ (Fin k)` (`TauCeti.CountablyRectifiable.exists_lipschitzWith_cover`).
+We prove closure under subsets, countable unions and null modifications, upward monotonicity in the
+dimension $`k`, countable sets in every dimension, pushforward by maps Lipschitz on the set, and
+pullback by maps antilipschitz on the set. These operations allow rectifiable sets to be localized
+and their parametrizations to be composed without imposing regularity on the exceptional set.
+Patches are maps from subtypes, so even an empty target requires no arbitrary base point. In a
+finite-dimensional real normed space, the patches extend to Lipschitz maps defined on all of
+{forward_lean}`EuclideanSpace ℝ (Fin k)`
+({forward}`TauCeti.CountablyRectifiable.exists_lipschitzWith_cover`).
 
-The image estimates use `LipschitzOnWith.euclideanHausdorffMeasure_image_le`, which
+The image estimates use {name}`LipschitzOnWith.euclideanHausdorffMeasure_image_le`, which
 explicitly compares the normalized measure with Mathlib's raw Hausdorff measure.
 
 ## References
 
-* L. Simon, *Lectures on Geometric Measure Theory*, §11 (countably rectifiable sets).
+* L. Simon, _Lectures on Geometric Measure Theory_, §11 (countably rectifiable sets).
 -/
 
 public section
@@ -44,8 +48,8 @@ namespace TauCeti
 variable {X Y : Type*} [EMetricSpace X] [MeasurableSpace X] [BorelSpace X]
   [EMetricSpace Y] [MeasurableSpace Y] [BorelSpace Y] {k : ℕ} {s t : Set X}
 
-/-- A set is countably `k`-rectifiable if countably many Lipschitz patches cover it up to
-`μHE[k]`-measure zero. No measurability or measure finiteness is required. -/
+/-- A set is countably {lean}`k`-rectifiable if countably many Lipschitz patches cover it up to
+$`\mu\mathrm{HE}[k]`-measure zero. No measurability or measure finiteness is required. -/
 def CountablyRectifiable (k : ℕ) (s : Set X) : Prop :=
   ∃ (A : ℕ → Set (EuclideanSpace ℝ (Fin k))) (f : ∀ i, A i → X),
     (∀ i, ∃ K : ℝ≥0, LipschitzWith K (f i)) ∧
@@ -59,7 +63,7 @@ theorem countablyRectifiable_iff : CountablyRectifiable k s ↔
 
 namespace CountablyRectifiable
 
-/-- Every `μHE[k]`-null set is countably `k`-rectifiable. -/
+/-- Every $`\mu\mathrm{HE}[k]`-null set is countably {lean}`k`-rectifiable. -/
 theorem of_null (hs : μHE[k] s = 0) : CountablyRectifiable k s := by
   refine ⟨fun _ ↦ ∅, fun _ x ↦ False.elim x.property, ?_, ?_⟩
   · exact fun _ ↦ ⟨0, fun x ↦ False.elim x.property⟩
@@ -79,7 +83,7 @@ restriction to measurable sets without an additional measurability assumption. -
 theorem mono (hs : CountablyRectifiable k s) (ht : t ⊆ s) : CountablyRectifiable k t :=
   hs.mono_ae ht.eventuallySubset
 
-/-- Countable rectifiability is independent of the representative modulo `μHE[k]`. -/
+/-- Countable rectifiability is independent of the representative modulo $`\mu\mathrm{HE}[k]`. -/
 theorem congr (hs : CountablyRectifiable k s) (hst : s =ᵐ[μHE[k]] t) :
     CountablyRectifiable k t :=
   hs.mono_ae hst.symm.subset
@@ -90,14 +94,14 @@ theorem of_lipschitzWith {A : Set (EuclideanSpace ℝ (Fin k))} {f : A → X} {K
   ⟨fun _ ↦ A, fun _ ↦ f, fun _ ↦ ⟨K, hf⟩,
     by simp only [iUnion_const, sdiff_self, measure_empty]⟩
 
-/-- A Lipschitz image of a subset of `k`-dimensional Euclidean space is countably
-`k`-rectifiable. -/
+/-- A Lipschitz image of a subset of {lean}`k`-dimensional Euclidean space is countably
+{lean}`k`-rectifiable. -/
 theorem of_lipschitzOnWith {A : Set (EuclideanSpace ℝ (Fin k))}
     {f : EuclideanSpace ℝ (Fin k) → X} {K : ℝ≥0} (hf : LipschitzOnWith K f A) :
     CountablyRectifiable k (f '' A) := by
   simpa only [Set.range_domRestrict] using of_lipschitzWith hf.to_restrict
 
-/-- Every subset of `k`-dimensional Euclidean space is countably `k`-rectifiable. -/
+/-- Every subset of {lean}`k`-dimensional Euclidean space is countably {lean}`k`-rectifiable. -/
 theorem euclidean (A : Set (EuclideanSpace ℝ (Fin k))) : CountablyRectifiable k A := by
   simpa only [image_id] using
     of_lipschitzOnWith (f := id) (K := 1) (LipschitzWith.id.lipschitzOnWith)
@@ -191,14 +195,14 @@ theorem isometryEquiv_image_iff {e : X ≃ᵢ Y} :
     CountablyRectifiable k (e '' s) ↔ CountablyRectifiable k s :=
   isometry_image_iff e.isometry
 
-/-- Every singleton is countably `k`-rectifiable. -/
+/-- Every singleton is countably {lean}`k`-rectifiable. -/
 @[simp]
 theorem singleton (x : X) : CountablyRectifiable k ({x} : Set X) := by
   simpa only [range_const] using
     of_lipschitzWith (A := univ) (f := fun _ ↦ x) (K := 0) (LipschitzWith.const' x)
 
-/-- Countable rectifiability is monotone in the dimension: every countably `m`-rectifiable set is
-countably `k`-rectifiable for every `k ≥ m`. -/
+/-- Countable rectifiability is monotone in the dimension: every countably {lean}`m`-rectifiable set
+is countably {lean}`k`-rectifiable for every $`k \ge m`. -/
 theorem mono_dim {m : ℕ} (hs : CountablyRectifiable m s) (hmk : m ≤ k) :
     CountablyRectifiable k s := by
   classical
@@ -229,9 +233,9 @@ section FiniteDimensional
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   [MeasurableSpace V] [BorelSpace V]
 
-/-- A countably `k`-rectifiable subset of a finite-dimensional real normed space is covered, up
-to a `μHE[k]`-null set, by the ranges of countably many Lipschitz maps defined on all of
-`EuclideanSpace ℝ (Fin k)`. -/
+/-- A countably {lean}`k`-rectifiable subset of a finite-dimensional real normed space is covered,
+up to a $`\mu\mathrm{HE}[k]`-null set, by the ranges of countably many Lipschitz maps defined on all
+of {lean}`EuclideanSpace ℝ (Fin k)`. -/
 theorem CountablyRectifiable.exists_lipschitzWith_cover {k : ℕ} {s : Set V}
     (hs : CountablyRectifiable k s) :
     ∃ F : ℕ → EuclideanSpace ℝ (Fin k) → V, (∀ n, ∃ K : ℝ≥0, LipschitzWith K (F n)) ∧
@@ -257,8 +261,8 @@ end FiniteDimensional
 
 end TauCeti
 
-/-- Every countable set in an extended metric Borel space is countably `k`-rectifiable in every
-dimension `k`. -/
+/-- Every countable set in an extended metric Borel space is countably {lean}`k`-rectifiable in
+every dimension {lean}`k`. -/
 protected theorem Set.Countable.countablyRectifiable {X : Type*} [EMetricSpace X]
     [MeasurableSpace X] [BorelSpace X] {k : ℕ} {s : Set X} (hs : s.Countable) :
     TauCeti.CountablyRectifiable k s := by

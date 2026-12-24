@@ -9,18 +9,21 @@ public import TauCeti.Geometry.RicciFlow.Noncollapsing.Basic
 public import TauCeti.Geometry.RicciFlow.ShrinkingCylinder
 import TauCeti.Geometry.Manifold.Riemannian.Prod.BallVolume
 import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.SmallBalls
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # All-scale noncollapse of the shrinking round cylinder
 
-The shrinking round cylinder is uniformly noncollapsed at all scales before extinction:
-some `κ > 0` works for every tested scale at every time `t < 1`, as proved in
-`exists_pos_isKappaNoncollapsedOn_shrinkingCylinderMetric`. The full curvature norm bounds
-the tested radius by the sphere-factor radius `√(2(n-1)(1-t))`.
+The shrinking round cylinder is uniformly noncollapsed at all scales before extinction: some
+$`\kappa > 0` works for every tested scale at every time $`t < 1`, as proved in
+{forward (full := TauCeti.exists_pos_isKappaNoncollapsedOn_shrinkingCylinderMetric)}`exists_pos_isKappaNoncollapsedOn_shrinkingCylinderMetric`.
+The full curvature norm bounds the tested radius by the sphere-factor radius $`\sqrt{2(n-1)(1-t)}`.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Definitions 9.1–9.2 and
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Definitions 9.1–9.2 and
   Example 9.6 for the three-dimensional round cylinder.
 * [Lean evaluation submissions](https://github.com/frenzymath/lean-eval-submissions).
 * [Poincaré Conjecture](https://github.com/frenzymath/PoincareConjecture).

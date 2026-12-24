@@ -10,27 +10,34 @@ public import TauCeti.Algebra.Lie.Graded.BaseChange
 public import TauCeti.LinearAlgebra.TensorProduct.Submodule
 public import TauCeti.Geometry.ScatteringDiagram.WallSpace.Map
 
+set_option doc.verso true
+
 /-!
 # Scalar extension of directed wall spaces
 
-The wall spaces over an algebra `S` are the images of `S ⊗[R] h` in `S ⊗[R] L`. They
-satisfy the directed-wall axioms over any commutative coefficient algebra, including
-nonflat ones. The geometric degree map and the integral normals are unchanged. Scalar
-extension commutes with images along Lie homomorphisms.
+The wall spaces over an algebra $`S` are the images of $`S \otimes_{R} h` in $`S \otimes_{R} L`.
+They satisfy the directed-wall axioms over any commutative coefficient algebra, including nonflat
+ones. The geometric degree map and the integral normals are unchanged. Scalar extension commutes
+with images along Lie homomorphisms.
 
-We use Mathlib's `Submodule.baseChange`, rather than identifying tensor products with
-submodules, which fails without flatness. If `S` is flat over `R`, the equivalence
-`Submodule.toBaseChange.toLinearEquiv S (H.wall n m)` identifies `S ⊗[R] H.wall n m` with the
-extended wall space `(H.baseChange S).wall n m`. Bracket closure is
-`SetLike.GradedBracket.baseChange`, applied to the pairs of degrees and normals.
+We use Mathlib's {name}`Submodule.baseChange`, rather than identifying tensor products with
+submodules, which fails without flatness. If $`S` is flat over $`R`, the equivalence
+{name}`Submodule.toBaseChange.toLinearEquiv` applied to $`S` and the wall
+$`\operatorname{wall}_H(n, m)` of $`H` identifies $`S \otimes_R \operatorname{wall}_H(n, m)` with
+the extended wall space $`\operatorname{wall}_{\operatorname{baseChange}(H, S)}(n, m)`. Bracket
+closure is {name}`SetLike.GradedBracket.baseChange`, applied to the pairs of degrees and normals.
 
 ## Attribution
 
-Adapted from `Mei/Geometry/ScatteringDiagram/WallSpace/BaseChange.lean`
-in Mei at commit
-`3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca`. Original copyright and author credit are retained.
+Adapted from [Mei/Geometry/ScatteringDiagram/WallSpace/BaseChange.lean][BaseChange] in Mei at commit
+[3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca][Mei-3d2e9c8]. Original copyright and author credit are
+retained.
 
-Source: https://github.com/yuma-mizuno-lean/Mei/blob/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca/Mei/Geometry/ScatteringDiagram/WallSpace/BaseChange.lean
+Source:
+https://github.com/yuma-mizuno-lean/Mei/blob/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca/Mei/Geometry/ScatteringDiagram/WallSpace/BaseChange.lean
+
+[BaseChange]: https://github.com/yuma-mizuno-lean/Mei/blob/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca/Mei/Geometry/ScatteringDiagram/WallSpace/BaseChange.lean
+[Mei-3d2e9c8]: https://github.com/yuma-mizuno-lean/Mei/tree/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca
 -/
 
 public section

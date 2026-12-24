@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Geometry.RealAlgebraic.Semialgebraic.Dimension.Projection
 
+set_option doc.verso true
+
 /-!
 # Finite fibers and semialgebraic dimension
 
@@ -24,7 +26,7 @@ the result for arbitrary semialgebraic functions.
 
 ## References
 
-* J. Bochnak, M. Coste, M.-F. Roy, *Real Algebraic Geometry*, Section 2.8.
+* J. Bochnak, M. Coste, M.-F. Roy, _Real Algebraic Geometry_, Section 2.8.
 -/
 
 public section
@@ -50,7 +52,7 @@ theorem IsSemialgebraic.semialgebraicDim_image_tail_of_finite
       (h𝒞.injOn_tail_of_finite hE.1 fun x ↦ (hfin x).subset fun _ ht ↦ hE.2 ht))
     (by rintro _ ⟨x, rfl⟩; exact mem_image_of_mem _ (hE.2 x.property))
 
-/-- **Finite-fiber dimension theorem for coordinate projections.** A coordinate projection
+/-- *Finite-fiber dimension theorem for coordinate projections.* A coordinate projection
 with finite fibers on a semialgebraic set preserves dimension. Coordinates may be repeated or
 reordered, and no uniform bound on the finite fibers is required. -/
 theorem IsSemialgebraic.semialgebraicDim_image_comp_of_finite
@@ -89,7 +91,7 @@ theorem IsSemialgebraic.semialgebraicDim_image_comp_of_finite
       ht.semialgebraicDim_image_tail_of_finite hvert,
       semialgebraicDim_image_comp_of_surjective σ.surjective]
 
-/-- **Finite-fiber dimension theorem.** A semialgebraic function with finite fibers on its
+/-- *Finite-fiber dimension theorem.* A semialgebraic function with finite fibers on its
 domain preserves dimension. In particular this applies to semialgebraic bijections, without
 requiring continuity of the function or its inverse. -/
 theorem IsSemialgebraicOn.semialgebraicDim_image_of_finite

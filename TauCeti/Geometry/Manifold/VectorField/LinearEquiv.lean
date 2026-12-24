@@ -10,27 +10,31 @@ public import TauCeti.Geometry.Manifold.ModelWithCorners.RestrictScalars.LinearE
 public import TauCeti.Geometry.Manifold.VectorField.ZeroIndex
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 import TauCeti.Geometry.Manifold.MFDeriv.Translation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vector fields under a linear change of model coordinates
 
-Let `M` be a manifold modelled on `E` through `I`, and `e : E ≃L[𝕜] F` a continuous linear
-equivalence. The same charted space `M` is a manifold for the model
-`I.transContinuousLinearEquiv e`, whose tangent spaces are `F`, and the identity of `M` is a
-diffeomorphism between the two structures with derivative `e`
-(`ModelWithCorners.mfderiv_id_transContinuousLinearEquiv`). A vector field `V` for `I` therefore
-corresponds to the vector field `x ↦ e (V x)` for `I.transContinuousLinearEquiv e`.
+Let $`M` be a manifold modelled on $`E` through $`I`, and $`e` from $`E` to $`F` a continuous linear
+equivalence. The same charted space $`M` is a manifold for the model
+{name}`ModelWithCorners.transContinuousLinearEquiv` of $`I` and $`e`, whose tangent spaces are $`F`,
+and the identity of $`M` is a diffeomorphism between the two structures with derivative $`e`
+({name}`ModelWithCorners.mfderiv_id_transContinuousLinearEquiv`). A vector field $`V` for $`I`
+therefore corresponds to the vector field $`x \mapsto e(V(x))` for
+{name}`ModelWithCorners.transContinuousLinearEquiv` of $`I` and $`e`.
 
-This file shows that the correspondence preserves what the Poincaré–Hopf theorem reads off a
-vector field. It preserves regularity
-(`ContMDiff.transContinuousLinearEquiv_vectorField`), since the new section is the old one followed
-by the tangent map of the identity. On a boundaryless manifold it also preserves the determinant
-`TauCeti.zeroDet` of the vertical derivative and hence the index `TauCeti.zeroSign`
-(`TauCeti.zeroDet_transContinuousLinearEquiv`, `TauCeti.zeroSign_transContinuousLinearEquiv`):
-in the chart at `p` the coordinate field of `x ↦ e (V x)` is the coordinate field of `V`
-conjugated by `e`, and a determinant is invariant under conjugation.
+This file shows that the correspondence preserves what the Poincaré–Hopf theorem reads off a vector
+field. It preserves regularity ({forward}`ContMDiff.transContinuousLinearEquiv_vectorField`), since
+the new section is the old one followed by the tangent map of the identity. On a boundaryless
+manifold it also preserves the determinant {name}`TauCeti.zeroDet` of the vertical derivative and
+hence the index {name}`TauCeti.zeroSign` ({forward}`TauCeti.zeroDet_transContinuousLinearEquiv`,
+{forward}`TauCeti.zeroSign_transContinuousLinearEquiv`): in the chart at $`p` the coordinate field
+of $`x \mapsto e(V(x))` is the coordinate field of $`V` conjugated by $`e`, and a determinant is
+invariant under conjugation.
 
-Choosing for `F` a Euclidean space of the right dimension, these statements move a question about
+Choosing for $`F` a Euclidean space of the right dimension, these statements move a question about
 vector fields on a manifold modelled on an arbitrary finite-dimensional real space to one about a
 model space in the lowest universe.
 -/
@@ -50,9 +54,10 @@ variable {𝕜 E F H M : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGro
   [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F] [TopologicalSpace H]
   {I : ModelWithCorners 𝕜 E H} [TopologicalSpace M] [ChartedSpace H M]
 
-/-- **The coordinate field under a linear change of model coordinates.** In the extended chart at
-`p` for the model `I.transContinuousLinearEquiv e`, the coordinate field of `x ↦ e (V x)` is the
-coordinate field of `V` in the extended chart at `p` for `I`, conjugated by `e`. -/
+/-- *The coordinate field under a linear change of model coordinates.* In the extended chart at
+{lean}`p` for the model {lean}`I.transContinuousLinearEquiv e`, the coordinate field of
+$`x \mapsto e(V(x))` is the coordinate field of {lean}`V` in the extended chart at {lean}`p` for
+{lean}`I`, conjugated by {lean}`e`. -/
 theorem mpullback_extChartAt_symm_transContinuousLinearEquiv (e : E ≃L[𝕜] F)
     (V : (x : M) → TangentSpace I x) (p : M) (y : F) :
     VectorField.mpullback 𝓘(𝕜, F) (I.transContinuousLinearEquiv e)
@@ -69,9 +74,9 @@ theorem mpullback_extChartAt_symm_transContinuousLinearEquiv (e : E ≃L[𝕜] F
     simp
   exact key _ _
 
-/-- **The chart derivative under a linear change of model coordinates.** The chart derivative at
-`p` of `x ↦ e (V x)` for the model `I.transContinuousLinearEquiv e` is the chart derivative of `V`
-for `I`, conjugated by `e`. -/
+/-- *The chart derivative under a linear change of model coordinates.* The chart derivative at
+{lean}`p` of $`x \mapsto e(V(x))` for the model {lean}`I.transContinuousLinearEquiv e` is the chart
+derivative of {lean}`V` for {lean}`I`, conjugated by {lean}`e`. -/
 theorem vectorFieldChartDerivative_transContinuousLinearEquiv (e : E ≃L[𝕜] F)
     (V : (x : M) → TangentSpace I x) (p : M) :
     vectorFieldChartDerivative (I.transContinuousLinearEquiv e)
@@ -96,10 +101,10 @@ theorem vectorFieldChartDerivative_transContinuousLinearEquiv (e : E ≃L[𝕜] 
 
 variable [IsManifold I 1 M]
 
-/-- **Regularity is preserved by a linear change of model coordinates.** If the section
-`x ↦ (x, V x)` of the tangent bundle of `M` is `Cⁿ` for the model `I`, then for every continuous
-linear equivalence `e`, the section `x ↦ (x, e (V x))` is `Cⁿ` for the model
-`I.transContinuousLinearEquiv e`. -/
+/-- *Regularity is preserved by a linear change of model coordinates.* If the section
+$`x \mapsto (x, V x)` of the tangent bundle of {lean}`M` is $`C^n` for the model {lean}`I`, then for
+every continuous linear equivalence {lean}`e`, the section {lean}`fun x ↦ (x, e (V x))` is $`C^n`
+for the model {lean}`I.transContinuousLinearEquiv e`. -/
 theorem _root_.ContMDiff.transContinuousLinearEquiv_vectorField {n : WithTop ℕ∞}
     (e : E ≃L[𝕜] F) {V : (x : M) → TangentSpace I x}
     (hV : ContMDiff I I.tangent n (fun x ↦ (V x : TangentBundle I M))) :
@@ -122,9 +127,10 @@ theorem _root_.ContMDiff.transContinuousLinearEquiv_vectorField {n : WithTop ℕ
   rfl
 
 variable [I.Boundaryless] in
-/-- **`zeroDet` is invariant under a linear change of model coordinates.** On a boundaryless
-manifold, the vertical derivative of `x ↦ e (V x)` for the model `I.transContinuousLinearEquiv e`
-has the same determinant as that of `V` for `I`. -/
+/-- *{name}`zeroDet` is invariant under a linear change of model coordinates.* On a boundaryless
+manifold, the vertical derivative of $`x \mapsto e(V(x))` for the model
+{lean}`I.transContinuousLinearEquiv e` has the same determinant as that of {lean}`V` for {lean}`I`.
+-/
 @[simp]
 theorem zeroDet_transContinuousLinearEquiv (e : E ≃L[𝕜] F) (V : (x : M) → TangentSpace I x)
     (p : M) :
@@ -144,9 +150,9 @@ variable {E F H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAdd
   [NormedSpace ℝ F] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M]
 
-/-- **The index of a zero is invariant under a linear change of model coordinates.** On a
-boundaryless real manifold, `x ↦ e (V x)` has for the model `I.transContinuousLinearEquiv e` the
-same index at `p` as `V` has for `I`. -/
+/-- *The index of a zero is invariant under a linear change of model coordinates.* On a boundaryless
+real manifold, $`x \mapsto e(V(x))` has for the model {lean}`I.transContinuousLinearEquiv e` the
+same index at {lean}`p` as {lean}`V` has for {lean}`I`. -/
 @[simp]
 theorem zeroSign_transContinuousLinearEquiv (e : E ≃L[ℝ] F) (V : (x : M) → TangentSpace I x)
     (p : M) :

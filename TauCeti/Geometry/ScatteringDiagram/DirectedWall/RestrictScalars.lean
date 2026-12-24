@@ -7,28 +7,38 @@ module
 
 public import TauCeti.Geometry.ScatteringDiagram.DirectedWall.Map
 public import TauCeti.Geometry.ScatteringDiagram.WallSpace.RestrictScalars
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction of scalars for directed walls
 
-Restricting scalars in directed wall spaces `H` over a commutative `ℚ`-algebra `R` to a smaller
-`ℚ`-algebra `K` leaves the underlying sets unchanged, and the scalar-tower comparison of completed
-BCH groups identifies the rational wall groups. Thus a directed wall for `H` restricts to one for
-`H.restrictScalars K` (`DirectedWall.restrictScalars`), with mutual inverse
-`DirectedWall.ofRestrictScalars`. Composing with `DirectedWall.map` yields cross-ring coefficient
-changes (`DirectedWall.mapRestrictScalars`) along any `K`-linear fixed-degree graded Lie
-homomorphism preserving the restricted wall spaces, keeping normals, rays, supports, incomingness
-and outgoingness.
+Restricting scalars in directed wall spaces $`H` over a commutative $`\mathbb{Q}`-algebra $`R` to a
+smaller $`\mathbb{Q}`-algebra $`K` leaves the underlying sets unchanged, and the scalar-tower
+comparison of completed BCH groups identifies the rational wall groups. Thus a directed wall for
+$`H` restricts to one for $`\operatorname{restrictScalars}(H, K)`
+({forward (full := TauCeti.DirectedWall.restrictScalars)}`DirectedWall.restrictScalars`), with
+mutual inverse
+{forward (full := TauCeti.DirectedWall.ofRestrictScalars)}`DirectedWall.ofRestrictScalars`.
+Composing with {name (full := TauCeti.DirectedWall.map)}`DirectedWall.map` yields cross-ring
+coefficient changes
+({forward (full := TauCeti.DirectedWall.mapRestrictScalars)}`DirectedWall.mapRestrictScalars`) along
+any $`K`-linear fixed-degree graded Lie homomorphism preserving the restricted wall spaces, keeping
+normals, rays, supports, incomingness and outgoingness.
 
 For the wall-crossing formalism see Kontsevich and Soibelman,
 [arXiv:1303.3253v2](https://arxiv.org/abs/1303.3253v2), §2.1.
 
-Adapted from `Mei/Geometry/ScatteringDiagram/DirectedWall/RestrictScalars.lean` in
-[yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei),
-commit `89e818a8131530bb5a695081c1a5b01653ff6fea` (Apache 2.0, copyright 2026 Mei contributors,
-author: Claude Code). Coefficient ring changes follow T. Mandel, *Scattering diagrams, theta
-functions, and refined tropical curve counts*,
+Adapted from [Mei/Geometry/ScatteringDiagram/DirectedWall/RestrictScalars.lean][RestrictScalars] in
+[yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
+[89e818a8131530bb5a695081c1a5b01653ff6fea][Mei-89e818a] (Apache 2.0, copyright 2026 Mei
+contributors, author: Claude Code). Coefficient ring changes follow T. Mandel, *Scattering diagrams,
+theta functions, and refined tropical curve counts*,
 [arXiv:1503.06183v5](https://arxiv.org/abs/1503.06183v5), Example 2.1(i).
+
+[RestrictScalars]: https://github.com/yuma-mizuno-lean/Mei/blob/89e818a8131530bb5a695081c1a5b01653ff6fea/Mei/Geometry/ScatteringDiagram/DirectedWall/RestrictScalars.lean
+[Mei-89e818a]: https://github.com/yuma-mizuno-lean/Mei/tree/89e818a8131530bb5a695081c1a5b01653ff6fea
 -/
 
 public section
@@ -50,8 +60,8 @@ variable {Γ Λ K R V L : Type*}
 section Restrict
 
 variable (K) in
-/-- Regard a directed wall as a wall for `H.restrictScalars K`, keeping normal, ray and support
-and transporting the label by the inverse scalar-tower comparison. -/
+/-- Regard a directed wall as a wall for {lean}`H.restrictScalars K`, keeping normal, ray and
+support and transporting the label by the inverse scalar-tower comparison. -/
 def restrictScalars (W : DirectedWall (d := d) h H) :
     DirectedWall (d := d) h (H.restrictScalars K) :=
   { W with
@@ -59,7 +69,7 @@ def restrictScalars (W : DirectedWall (d := d) h H) :
     label_mem := (H.completedBCHRestrictScalarsTransEquiv_mem_wallGroup_iff d W.ray W.normal _).mp
       (by rw [MulEquiv.apply_symm_apply]; exact W.label_mem) }
 
-/-- Regard a directed wall for `H.restrictScalars K` as a wall for `H`. -/
+/-- Regard a directed wall for {lean}`H.restrictScalars K` as a wall for {lean}`H`. -/
 def ofRestrictScalars (W : DirectedWall (d := d) h (H.restrictScalars K)) :
     DirectedWall (d := d) h H :=
   { W with
@@ -121,8 +131,8 @@ variable {S L' : Type*} [CommRing S] [Algebra ℚ S] [SMul K S]
   (hf : ∀ n m, ∀ x ∈ (H.restrictScalars K).wall n m, f x ∈ (H'.restrictScalars K).wall n m)
   (W : DirectedWall (d := d) h H)
 
-/-- Change the coefficient ring of a directed wall along a `K`-linear fixed-degree graded Lie
-homomorphism `f` preserving the restricted wall spaces. -/
+/-- Change the coefficient ring of a directed wall along a {lean}`K`-linear fixed-degree graded Lie
+homomorphism {lean}`f` preserving the restricted wall spaces. -/
 def mapRestrictScalars : DirectedWall (d := d) h H' :=
   ((W.restrictScalars K).map f hf).ofRestrictScalars
 
@@ -135,7 +145,8 @@ def mapRestrictScalars : DirectedWall (d := d) h H' :=
 @[simp] theorem mapRestrictScalars_direction :
     (W.mapRestrictScalars f hf).direction = W.direction := by simp [mapRestrictScalars]
 
-/-- The label is transported by `f.restrictScalars ℚ` through the two scalar-tower comparisons. -/
+/-- The label is transported by {lean}`f.restrictScalars ℚ` through the two scalar-tower
+comparisons. -/
 @[simp]
 theorem mapRestrictScalars_label :
     (W.mapRestrictScalars f hf).label =
@@ -144,8 +155,9 @@ theorem mapRestrictScalars_label :
           ((d.completedBCHRestrictScalarsTransEquiv (R := ℚ) (T := K) ℒ).symm W.label)) := by
   simp [mapRestrictScalars]
 
-/-- Expressed through `f.completedMap`, the label change passes from `ℚ` to `R`, restricts to `K`,
-applies `f.completedMap`, lifts to `S`, and restricts back to `ℚ`. -/
+/-- Expressed through {lean}`f.completedMap`, the label change passes from $`\mathbb{Q}` to
+{lean}`R`, restricts to {lean}`K`, applies {lean}`f.completedMap`, lifts to {lean}`S`, and restricts
+back to $`\mathbb{Q}`. -/
 theorem mapRestrictScalars_label_eq :
     (W.mapRestrictScalars f hf).label =
       (d.completedBCHRestrictScalarsEquiv (R := ℚ) ℳ).symm

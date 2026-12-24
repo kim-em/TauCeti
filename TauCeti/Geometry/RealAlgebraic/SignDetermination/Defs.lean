@@ -13,27 +13,30 @@ import Mathlib.Algebra.Order.Group.Finset
 import Mathlib.Basic.Sign.Basic
 import TauCeti.Algebra.Polynomial.Eval.Sign
 import TauCeti.RingTheory.Polynomial.Monic.Normalization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-! # Polynomial sign counts and Tarski queries
 
-`Finset.signCount` counts the points of a finite set realizing a given polynomial
-sign condition. `Finset.signSum` sums a polynomial's signs on that set.
-`Polynomial.tarskiQuery p q` specializes the sum to the distinct roots of `p`.
-For nonzero `p` its cardinality characterization counts the actual zeros of `p`;
-for `p = 0` the value is zero and does not describe the infinite zero set.
+{forward}`Finset.signCount` counts the points of a finite set realizing a given polynomial sign
+condition. {forward}`Finset.signSum` sums a polynomial's signs on that set.
+{forward}`Polynomial.tarskiQuery` of $`p` and $`q` specializes the sum to the distinct roots of
+$`p`. For nonzero $`p` its cardinality characterization counts the actual zeros of $`p`; for
+$`p = 0` the value is zero and does not describe the infinite zero set.
 
-The definitions and their basic API are independent of matrix inversion.
-Sign counts and sign sums are unchanged when the points and polynomials are mapped through a
-strictly monotone ring homomorphism (`Finset.signCount_map_image`, `Finset.signSum_map_image`).
-Over a field, `Polynomial.tarskiQuery_integralNormalization` clears the leading coefficient of
-the root polynomial, so Tarski queries can always be computed at a monic root polynomial.
+The definitions and their basic API are independent of matrix inversion. Sign counts and sign sums
+are unchanged when the points and polynomials are mapped through a strictly monotone ring
+homomorphism ({forward}`Finset.signCount_map_image`, {forward}`Finset.signSum_map_image`). Over a
+field, {forward}`Polynomial.tarskiQuery_integralNormalization` clears the leading coefficient of the
+root polynomial, so Tarski queries can always be computed at a monic root polynomial.
 
 The algebraic laws of Tarski queries follow. In the queried polynomial, the query depends only on
-signs at the roots (`Polynomial.tarskiQuery_congr`), so it is unchanged by adding multiples of the
-root polynomial or reducing modulo it, changes sign under negation, is multiplied by the sign of a
-constant factor, and for a square counts the roots at which the polynomial does not vanish. In
-the root polynomial, it depends only on the set of distinct roots: it is unchanged under
-associates and positive powers, and is additive over products of coprime factors.
+signs at the roots ({forward}`Polynomial.tarskiQuery_congr`), so it is unchanged by adding multiples
+of the root polynomial or reducing modulo it, changes sign under negation, is multiplied by the sign
+of a constant factor, and for a square counts the roots at which the polynomial does not vanish. In
+the root polynomial, it depends only on the set of distinct roots: it is unchanged under associates
+and positive powers, and is additive over products of coprime factors.
 
 ## References
 
@@ -206,7 +209,8 @@ section Basic
 
 variable {R : Type*} [CommRing R] [IsDomain R] [LinearOrder R]
 
-/-- Sum of the signs of `q` at the distinct roots of `p`, with value zero when `p = 0`. -/
+/-- Sum of the signs of {lean}`q` at the distinct roots of {lean}`p`, with value zero when $`p = 0`.
+-/
 noncomputable def tarskiQuery (p q : R[X]) : ℤ := signSum p.roots.toFinset q
 
 theorem tarskiQuery_eq_signSum (p q : R[X]) :
@@ -217,8 +221,8 @@ theorem tarskiQuery_eq_sum (p q : R[X]) :
     tarskiQuery p q = ∑ x ∈ p.roots.toFinset, (sign (q.eval x) : ℤ) := by
   rw [tarskiQuery_eq_signSum, signSum_eq_sum]
 
-/-- The number of distinct roots of `p` where `q` is positive minus the number
-where `q` is negative. -/
+/-- The number of distinct roots of {lean}`p` where {lean}`q` is positive minus the number
+where {lean}`q` is negative. -/
 theorem tarskiQuery_eq_card_sub_card (p q : R[X]) :
     tarskiQuery p q = ((p.roots.toFinset.filter (fun x => 0 < q.eval x)).card : ℤ) -
       (p.roots.toFinset.filter (fun x => q.eval x < 0)).card := by
@@ -259,8 +263,8 @@ theorem tarskiQuery_congr {p q r : R[X]}
   rw [tarskiQuery_eq_sum, tarskiQuery_eq_sum]
   exact Finset.sum_congr rfl fun x hx => by rw [h x (Multiset.mem_toFinset.mp hx)]
 
-/-- Adding a multiple of `p` to the queried polynomial does not change the query, since it does
-not change the values at the roots of `p`. -/
+/-- Adding a multiple of {lean}`p` to the queried polynomial does not change the query, since it
+does not change the values at the roots of {lean}`p`. -/
 @[simp]
 theorem tarskiQuery_add_mul (p q r : R[X]) : tarskiQuery p (q + p * r) = tarskiQuery p q :=
   tarskiQuery_congr fun x hx => by
@@ -282,7 +286,8 @@ theorem tarskiQuery_C_mul_left {c : R} (hc : c ≠ 0) (p q : R[X]) :
 theorem tarskiQuery_neg_left (p q : R[X]) : tarskiQuery (-p) q = tarskiQuery p q := by
   rw [tarskiQuery_eq_signSum, tarskiQuery_eq_signSum, roots_neg]
 
-/-- A positive power of `p` has the same distinct roots as `p`, hence the same Tarski queries. -/
+/-- A positive power of {lean}`p` has the same distinct roots as {lean}`p`, hence the same Tarski
+queries. -/
 @[simp]
 theorem tarskiQuery_pow_left (p q : R[X]) {n : ℕ} (hn : n ≠ 0) :
     tarskiQuery (p ^ n) q = tarskiQuery p q := by
@@ -323,8 +328,8 @@ theorem signCount_roots_eq_natCard {J : Type*} {p : R[X]} (hp : p ≠ 0)
   rw [signCount_eq_card_filter, ← Nat.card_eq_finsetCard]
   simp only [Finset.mem_filter, Multiset.mem_toFinset, mem_roots hp, IsRoot.def]
 
-/-- A Tarski query counts the zeros of `p` where `q` is positive, minus those
-where `q` is negative. -/
+/-- A Tarski query counts the zeros of {lean}`p` where {lean}`q` is positive, minus those
+where {lean}`q` is negative. -/
 theorem tarskiQuery_eq_sub {p : R[X]} (hp : p ≠ 0) (q : R[X]) :
     tarskiQuery p q = (Nat.card {x : R // p.eval x = 0 ∧ 0 < q.eval x} : ℤ) -
       Nat.card {x : R // p.eval x = 0 ∧ q.eval x < 0} := by
@@ -361,7 +366,8 @@ theorem tarskiQuery_C_mul_right (c : R) (p q : R[X]) :
   rw [tarskiQuery_eq_signSum, tarskiQuery_eq_signSum]
   exact signSum_C_mul _ _ _
 
-/-- The query of a square counts the distinct roots of `p` at which `q` does not vanish. -/
+/-- The query of a square counts the distinct roots of {lean}`p` at which {lean}`q` does not vanish.
+-/
 theorem tarskiQuery_sq_right (p q : R[X]) :
     tarskiQuery p (q ^ 2) = (p.roots.toFinset.filter fun x => q.eval x ≠ 0).card := by
   rw [tarskiQuery_eq_signSum]
@@ -373,11 +379,12 @@ section Field
 
 variable {R : Type*} [Field R] [LinearOrder R]
 
-/-- **Clearing the leading coefficient of the root polynomial.** For `p ≠ 0`, the distinct roots of
-the monic polynomial `p.integralNormalization` are those of `p` multiplied by the leading
-coefficient `a` of `p`. Hence a Tarski query of `p` equals one of `p.integralNormalization` against
-any `r` whose sign at `a * x` agrees with the sign of `q` at each root `x` of `p`. For `p = 0` there
-are no roots to compare: `p.integralNormalization` is again `0`, and both queries vanish. -/
+/-- *Clearing the leading coefficient of the root polynomial.* For $`p \ne 0`, the distinct roots of
+the monic polynomial {lean}`p.integralNormalization` are those of {lean}`p` multiplied by the
+leading coefficient $`a` of {lean}`p`. Hence a Tarski query of {lean}`p` equals one of
+{lean}`p.integralNormalization` against any {lean}`r` whose sign at $`a \cdot x` agrees with the
+sign of {lean}`q` at each root $`x` of {lean}`p`. For $`p = 0` there are no roots to compare:
+{lean}`p.integralNormalization` is again $`0`, and both queries vanish. -/
 theorem tarskiQuery_integralNormalization {p q r : R[X]}
     (h : ∀ x, p.eval x = 0 → sign (r.eval (p.leadingCoeff * x)) = sign (q.eval x)) :
     tarskiQuery p.integralNormalization r = tarskiQuery p q := by
@@ -390,7 +397,7 @@ theorem tarskiQuery_integralNormalization {p q r : R[X]}
   refine Finset.sum_congr rfl fun x hx => ?_
   rw [h x (isRoot_of_mem_roots (Multiset.mem_toFinset.mp hx)).eq_zero]
 
-/-- Reducing the queried polynomial modulo `p` does not change the query. -/
+/-- Reducing the queried polynomial modulo {lean}`p` does not change the query. -/
 @[simp]
 theorem tarskiQuery_mod (p q : R[X]) : tarskiQuery p (q % p) = tarskiQuery p q := by
   rw [EuclideanDomain.mod_eq_sub_mul_div, sub_eq_add_neg, ← mul_neg, tarskiQuery_add_mul]

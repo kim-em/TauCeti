@@ -9,6 +9,8 @@ public import TauCeti.Geometry.RicciFlow.ReducedGeometry.Distance
 public import TauCeti.Geometry.Manifold.Riemannian.RicciFlow.MetricComparison
 import TauCeti.Analysis.Real.Sqrt
 
+set_option doc.verso true
+
 /-!
 # Short-time reduced distance under Ricci flow
 
@@ -19,7 +21,7 @@ rescaled reduced distance.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Chapter 7.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Chapter 7.
 * [LeanEval submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture)
 -/
@@ -42,7 +44,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 /-- On a backward terminal slab of a smooth metric family, the Ricci-flow equation and uniform
 bounds on scalar curvature and on the Ricci quadratic form imply
-`4 τ ℓ(p,q,τ) → d(p,q)²` for endpoints at finite terminal distance `d(p,q)`. -/
+$`4 \tau \mathcal{l}(p,q,\tau) \to d(p,q)^2` for endpoints at finite terminal distance $`d(p,q)`. -/
 theorem tendsto_four_mul_reducedDistance_of_ricci_bound (hpq : edist p q < ⊤)
     {S : Set ℝ}
     {δ : ℝ} (hδ : 0 < δ) (hinterval : Icc (T - δ) T ⊆ S) (hg : IsSmoothMetricFamilyOn g S)

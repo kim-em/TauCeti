@@ -9,6 +9,9 @@ public import Mathlib.Geometry.Manifold.Immersion
 public import TauCeti.Geometry.Manifold.VectorField.Related
 import TauCeti.Geometry.Manifold.ContMDiff.LeftInverse
 import TauCeti.Topology.VectorBundle.Coordinates
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricting tangent vector fields along immersions
@@ -21,7 +24,7 @@ varying split injection. No continuity of the lifted field needs to be assumed.
 The restriction commutes with Lie brackets. In particular, the bracket of two ambient fields
 tangent to the immersion is again tangent to it. These statements apply to immersions with
 self-intersections, and require neither manifold to be Hausdorff. For finite regularity, a
-`C^n` immersion restricts `C^m` fields when `m + 1 ≤ n`.
+$`C^n` immersion restricts $`C^m` fields when $`m + 1 \le n`.
 
 The local field-lifting and bracket-tangency theorems apply to any map whose differential at
 the base point has a continuous linear left inverse. They require local tangency and the
@@ -29,20 +32,20 @@ indicated regularity at that point.
 
 ## Main results
 
-* `ContMDiffAt.vectorField_of_mfderiv`: regularity of a field can be tested after a
+* {forward}`ContMDiffAt.vectorField_of_mfderiv`: regularity of a field can be tested after a
   split-injective differential.
-* `ContMDiffAt.exists_vectorField_mfderiv_eventuallyEq`: a local related field from local
+* {forward}`ContMDiffAt.exists_vectorField_mfderiv_eventuallyEq`: a local related field from local
   tangency and a split differential at the point.
-* `ContMDiff.existsUnique_vectorField_mfderiv_eq`: construction and uniqueness of the
+* {forward}`ContMDiff.existsUnique_vectorField_mfderiv_eq`: construction and uniqueness of the
   related field from tangency.
-* `ContMDiffAt.mlieBracket_mem_range_mfderiv`: local tangency and pointwise regularity suffice
-  for bracket tangency at the image point.
-* `Manifold.IsImmersion.mlieBracket_mem_range_mfderiv`: tangent ambient fields are closed
+* {forward}`ContMDiffAt.mlieBracket_mem_range_mfderiv`: local tangency and pointwise regularity
+  suffice for bracket tangency at the image point.
+* {forward}`Manifold.IsImmersion.mlieBracket_mem_range_mfderiv`: tangent ambient fields are closed
   under the Lie bracket.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Springer GTM 218 (2013),
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Springer GTM 218 (2013),
   Chapter 8 (restriction of tangent vector fields and naturality of the Lie bracket).
 -/
 
@@ -62,8 +65,8 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {n m : ℕ∞ω}
   {f : M → N} {X : Π x : M, TangentSpace I x} {x₀ : M}
 
-/-- A vector field is `C^m` if its image under the differential of a `C^n` map is `C^m`,
-provided `m + 1 ≤ n` and the differential at the point has a continuous linear left inverse. -/
+/-- A vector field is $`C^m` if its image under the differential of a $`C^n` map is $`C^m`,
+provided $`m + 1 \le n` and the differential at the point has a continuous linear left inverse. -/
 theorem ContMDiffAt.vectorField_of_mfderiv
     (hf : ContMDiffAt I J n f x₀) (hmn : m + 1 ≤ n)
     (hinj : (mfderiv I J f x₀).HasLeftInverse)
@@ -93,8 +96,8 @@ theorem ContMDiffAt.vectorField_of_mfderiv
     Trivialization.symmL_apply _ hx', Trivialization.symm_apply_apply_mk _ hx',
     Trivialization.continuousLinearMapAt_apply_of_mem 𝕜 _ hy']
 
-/-- A field that is `C^m` at the image point and tangent along a map near its source point has
-a local `C^m` related field when the map is `C^n` there, `m + 1 ≤ n`, and its differential has
+/-- A field that is $`C^m` at the image point and tangent along a map near its source point has
+a local $`C^m` related field when the map is $`C^n` there, $`m + 1 \le n`, and its differential has
 a continuous linear left inverse. The relation holds on a neighbourhood of the source point. -/
 theorem ContMDiffAt.exists_vectorField_mfderiv_eventuallyEq
     (hf : ContMDiffAt I J n f x₀) (hmn : m + 1 ≤ n)
@@ -119,8 +122,8 @@ theorem ContMDiffAt.exists_vectorField_mfderiv_eventuallyEq
           (fun v : TangentSpace J (f x) ↦ (⟨f x, v⟩ : TangentBundle J N)) hx
   exact (hV.comp x₀ (hf.of_le (le_self_add.trans hmn))).congr_of_eventuallyEq hpush
 
-/-- An ambient `C^m` vector field tangent to a `C^n` map with split-injective differential
-has a unique `C^m` related vector field on the domain, provided `m + 1 ≤ n`. Tangency means
+/-- An ambient $`C^m` vector field tangent to a $`C^n` map with split-injective differential
+has a unique $`C^m` related vector field on the domain, provided $`m + 1 \le n`. Tangency means
 membership in the differential image, not in the image of the map on points. -/
 theorem ContMDiff.existsUnique_vectorField_mfderiv_eq
     (hf : ContMDiff I J n f) (hmn : m + 1 ≤ n)
@@ -150,9 +153,10 @@ variable [CompleteSpace F]
   [IsManifold I (minSmoothness 𝕜 2) M] [IsManifold J (minSmoothness 𝕜 2) N]
 
 /-- The Lie bracket at an image point is tangent to a map when its differential there has a
-continuous linear left inverse, the map is `C²` there, and both ambient fields are `C¹` there
-and tangent along the map near the source point. Over fields other than `ℝ` or `ℂ`, the map
-must be analytic. No regularity of the fields away from the chosen image point is assumed. -/
+continuous linear left inverse, the map is $`C^2` there, and both ambient fields are $`C^1` there
+and tangent along the map near the source point. Over fields other than $`\mathbb{R}` or
+$`\mathbb{C}`, the map must be analytic. No regularity of the fields away from the chosen image
+point is assumed. -/
 theorem ContMDiffAt.mlieBracket_mem_range_mfderiv
     (hf : ContMDiffAt I J n f x₀) (hn : minSmoothness 𝕜 2 ≤ n)
     (hinj : (mfderiv I J f x₀).HasLeftInverse) {V W : Π y : N, TangentSpace J y}
@@ -172,9 +176,9 @@ theorem ContMDiffAt.mlieBracket_mem_range_mfderiv
 
 namespace Manifold.IsImmersion
 
-/-- The Lie bracket of two `C¹` ambient vector fields tangent to an immersion is again
-tangent to it. The immersion must be `C²` over `ℝ` or `ℂ`, and analytic over other fields.
-The related fields on the domain are constructed from tangency; their existence and
+/-- The Lie bracket of two $`C^1` ambient vector fields tangent to an immersion is again tangent to
+it. The immersion must be $`C^2` over $`\mathbb{R}` or $`\mathbb{C}`, and analytic over other
+fields. The related fields on the domain are constructed from tangency; their existence and
 regularity are not additional hypotheses. -/
 theorem mlieBracket_mem_range_mfderiv (hf : IsImmersion I J n f)
     (hn : minSmoothness 𝕜 2 ≤ n) {V W : Π y : N, TangentSpace J y}

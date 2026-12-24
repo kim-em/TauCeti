@@ -10,6 +10,8 @@ public import TauCeti.Geometry.ScatteringDiagram.KS.Path
 import TauCeti.Geometry.ScatteringDiagram.Path.Crossing.LocalProduct
 import Mathlib.Topology.Instances.Sign
 
+set_option doc.verso true
+
 /-!
 # Path products of reconstructed KS complexes
 
@@ -22,13 +24,17 @@ reconstruction.
 
 ## References
 
-* T. Bridgeland, *Scattering diagrams, Hall algebras and stability conditions*, §3.4,
+* T. Bridgeland, _Scattering diagrams, Hall algebras and stability conditions_, §3.4,
   [arXiv:1603.00416v4](https://arxiv.org/abs/1603.00416v4).
-* Adapted from `Mei/Geometry/ScatteringDiagram/KS/WallCrossing.lean` and
-  `Mei/Geometry/ScatteringDiagram/KS/Reconstruction/PathProduct.lean` in
+* Adapted from [Mei/Geometry/ScatteringDiagram/KS/WallCrossing.lean][WallCrossing] and
+  [Mei/Geometry/ScatteringDiagram/KS/Reconstruction/PathProduct.lean][PathProduct] in
   [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-  `b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0).
+  [b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0).
   Original copyright (c) 2026 Mei contributors. Original author: Codex.
+
+[WallCrossing]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/ScatteringDiagram/KS/WallCrossing.lean
+[PathProduct]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/ScatteringDiagram/KS/Reconstruction/PathProduct.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section
@@ -148,7 +154,7 @@ private theorem exists_radius_crossingLetter_reconstructFinite (g : G)
   · simpa only [mem_ofPred_eq, s.evaluation_apply_eq_realCharacter, D] using hball hx
   · simpa only [mem_ofPred_eq, s.evaluation_apply_eq_realCharacter, D] using hball hy
 
-/-- The order-`k` path product of the reconstruction is the ratio of the two endpoint
+/-- The order-{lean}`k` path product of the reconstruction is the ratio of the two endpoint
 negative factors, with the target factor on the left. -/
 theorem pathProduct_reconstructFinite (g : G) {x y : WallComplement W}
     (p : AdmissiblePLPath x y) :
@@ -159,8 +165,8 @@ theorem pathProduct_reconstructFinite (g : G) {x y : WallComplement W}
     (fun _ hx => d.eventually_signFactor_eq_of_off_walls s ℒ g .neg hx)
     (d.exists_radius_crossingLetter_reconstructFinite s ℒ g)
 
-/-- The transition sends the reconstructed path product at order `l` to the product
-at order `k` between the same points, even when the arrangements and paths differ. -/
+/-- The transition sends the reconstructed path product at order {lean}`l` to the product
+at order {lean}`k` between the same points, even when the arrangements and paths differ. -/
 theorem truncationMap_pathProduct_reconstructFinite {l : ℕ} (hkl : k ≤ l)
     (g : BCHGroup (d.truncatedLie ℒ l))
     {x y : WallComplement (fun P : (d.arrangementComplex h l).walls => (P : Set V))}

@@ -9,15 +9,17 @@ public import TauCeti.Geometry.Neuromanifold.Polynomial.Basic
 public import TauCeti.Geometry.RealAlgebraic.CAD.Existence
 public import TauCeti.Geometry.RealAlgebraic.Semialgebraic.Image
 
+set_option doc.verso true
+
 /-!
 # Semialgebraic coefficient images of polynomial models
 
 Over a commutative ring with a linear order and semialgebraic projection closure, the finite
-monomial coefficient image of a jointly polynomial model is semialgebraic. Restricting parameters
-to any semialgebraic set still gives a semialgebraic coefficient image. Each coefficient coordinate
-is a polynomial in the parameters, so `TauCeti.IsSemialgebraic.image_eval` applies. Over `ℝ`,
-projection closure is supplied automatically by `TauCeti.Geometry.RealAlgebraic.CAD.Existence`;
-callers need no additional hypothesis.
+monomial coefficient image of a jointly polynomial model is semialgebraic. Restricting parameters to
+any semialgebraic set still gives a semialgebraic coefficient image. Each coefficient coordinate is
+a polynomial in the parameters, so {name}`TauCeti.IsSemialgebraic.image_eval` applies. Over
+$`\mathbb{R}`, projection closure is supplied automatically by
+{module}`TauCeti.Geometry.RealAlgebraic.CAD.Existence`; callers need no additional hypothesis.
 
 These statements concern the faithful finite coefficient coordinates, not a semialgebraic
 structure on the ambient space of all functions. They do not assert that the coefficient image
@@ -25,7 +27,7 @@ is Zariski closed or equal to its neurovariety.
 
 The jointly polynomial setting and the coefficient/function viewpoint follow
 Marchetti–Shahverdi–Mereta–Trager–Kohn,
-*Algebra Unveils Deep Learning — An Invitation to Neuroalgebraic Geometry*,
+_Algebra Unveils Deep Learning — An Invitation to Neuroalgebraic Geometry_,
 [arXiv:2501.18915v2](https://arxiv.org/abs/2501.18915v2), §3.1.
 -/
 

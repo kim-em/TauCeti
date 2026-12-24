@@ -6,59 +6,62 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.RealAlgebraic.Projection.McCallum.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lazard projection set
 
-Let `F` be a finite family of polynomials in one distinguished variable over a commutative ring
-`R` with a normalized gcd, and let `B` be a basis of `F`, in Lazard's setting a squarefree basis
-(`Finset.IsSquarefreeBasis`): a finite set of primitive, squarefree, pairwise relatively prime
-polynomials of positive degree whose products of powers recover the members of `F` up to
-constants. An irreducible basis (`Finset.IsIrreducibleBasis`) is a special case. The
-Lazard projection `F.lazardProjection B` is the finite subset of `R` consisting of
+Let $`F` be a finite family of polynomials in one distinguished variable over a commutative ring
+$`R` with a normalized gcd, and let $`B` be a basis of $`F`, in Lazard's setting a squarefree basis
+({name}`Finset.IsSquarefreeBasis`): a finite set of primitive, squarefree, pairwise relatively prime
+polynomials of positive degree whose products of powers recover the members of $`F` up to constants.
+An irreducible basis ({name}`Finset.IsIrreducibleBasis`) is a special case. The Lazard projection
+{forward}`Finset.lazardProjection` of $`F` and $`B` is the finite subset of $`R` consisting of
 
-* the content `f.content` of every member `f ∈ F`;
-* the leading coefficient `b.leadingCoeff` and the trailing coefficient `b.trailingCoeff` of every
-  member `b ∈ B`;
-* the discriminant `b.discr` of every member `b ∈ B`;
-* the resultant `resultant b b'` of every pair of distinct members `b, b' ∈ B`, in both orders
-  (which differ only by a sign).
+* the content $`\operatorname{content}(f)` of every member $`f \in F`;
+* the leading coefficient {name}`Polynomial.leadingCoeff` of $`b` and the trailing coefficient
+  $`\operatorname{trailingCoeff}(b)` of every member $`b \in B`;
+* the discriminant $`\operatorname{discr}(b)` of every member $`b \in B`;
+* the resultant $`\operatorname{resultant}(b, b')` of every pair of distinct members $`b, b' \in B`,
+  in both orders (which differ only by a sign).
 
-The trailing coefficient is Mathlib's `Polynomial.trailingCoeff`, the coefficient of the lowest
-power of the distinguished variable occurring in `b`; it is the constant coefficient `b.coeff 0`
-unless the distinguished variable divides `b`.
+The trailing coefficient is Mathlib's {name}`Polynomial.trailingCoeff`, the coefficient of the
+lowest power of the distinguished variable occurring in $`b`; it is the constant coefficient
+$`\operatorname{coeff}(b, 0)` unless the distinguished variable divides $`b`.
 
-The intended coefficient ring is `R = MvPolynomial (Fin n) ℝ`. Compared with the McCallum
-projection `Finset.mcCallumProjection`, only the leading and trailing coefficients of each basis
-member are kept, rather than all of its coefficients
-(`Finset.lazardProjection_subset_mcCallumProjection`). In exchange, the lifting theorem of
+The intended coefficient ring is {forward_lean}`R = MvPolynomial (Fin n) ℝ`. Compared with the
+McCallum projection {name}`Finset.mcCallumProjection`, only the leading and trailing coefficients of
+each basis member are kept, rather than all of its coefficients
+({forward}`Finset.lazardProjection_subset_mcCallumProjection`). In exchange, the lifting theorem of
 McCallum, Parusiński and Paunescu asks for invariance of Lazard valuations instead of orders of
 vanishing, and allows nullification of basis members.
 
 For an irreducible basis over a domain of characteristic zero, no element of the Lazard projection
 vanishes unless the family itself contains the zero polynomial
-(`Finset.IsIrreducibleBasis.zero_mem_lazardProjection_iff`). In particular the discriminant,
-leading coefficient and trailing coefficient of every member of the basis are nonzero formal
-polynomials in the base coordinates, as the lifting theorem requires, even though they may vanish
-at points of a base cell. As for McCallum's projection, the Lazard projection depends on the choice
-of irreducible basis only up to associates
-(`Finset.IsIrreducibleBasis.exists_associated_mem_lazardProjection`).
+({forward}`Finset.IsIrreducibleBasis.zero_mem_lazardProjection_iff`). In particular the
+discriminant, leading coefficient and trailing coefficient of every member of the basis are nonzero
+formal polynomials in the base coordinates, as the lifting theorem requires, even though they may
+vanish at points of a base cell. As for McCallum's projection, the Lazard projection depends on the
+choice of irreducible basis only up to associates
+({forward}`Finset.IsIrreducibleBasis.exists_associated_mem_lazardProjection`).
 
 ## Main definitions and results
 
-* `Finset.lazardProjection`: the Lazard projection of a family with respect to a basis.
-* `Finset.mem_lazardProjection`: the explicit description of its elements.
-* `Finset.lazardProjection_mono`: the projection is monotone in the family and the basis.
-* `Finset.lazardProjection_subset_mcCallumProjection`: the Lazard projection is contained in the
-  McCallum projection.
-* `Finset.IsIrreducibleBasis.exists_associated_mem_lazardProjection`: independence of the basis
-  up to associates.
-* `Finset.IsIrreducibleBasis.zero_mem_lazardProjection_iff`: in characteristic zero, the Lazard
-  projection of an irreducible basis contains `0` exactly when the family does.
+* {forward}`Finset.lazardProjection`: the Lazard projection of a family with respect to a basis.
+* {forward}`Finset.mem_lazardProjection`: the explicit description of its elements.
+* {forward}`Finset.lazardProjection_mono`: the projection is monotone in the family and the basis.
+* {forward}`Finset.lazardProjection_subset_mcCallumProjection`: the Lazard projection is contained
+  in the McCallum projection.
+* {forward}`Finset.IsIrreducibleBasis.exists_associated_mem_lazardProjection`: independence of the
+  basis up to associates.
+* {forward}`Finset.IsIrreducibleBasis.zero_mem_lazardProjection_iff`: in characteristic zero, the
+  Lazard projection of an irreducible basis contains $`0` exactly when the family does.
 
 ## References
 
-* D. Lazard, *An improved projection for cylindrical algebraic decomposition*, in *Algebraic
+* D. Lazard, _An improved projection for cylindrical algebraic decomposition_, in *Algebraic
   Geometry and its Applications*, Springer (1994), 467–476.
 * S. McCallum, A. Parusiński, L. Paunescu, *Validity proof of Lazard's method for CAD
   construction*, Journal of Symbolic Computation 92 (2019), 52–69.
@@ -72,10 +75,10 @@ namespace Finset
 
 variable {R : Type*} [CommRing R] [NormalizedGCDMonoid R]
 
-/-- The Lazard projection of the family `F` with respect to the basis `B`: the contents of the
-members of `F`, together with the leading coefficients, trailing coefficients and discriminants of
-the members of `B` and the resultants of pairs of distinct members of `B`. Resultants and
-discriminants are taken at the actual degrees. -/
+/-- The Lazard projection of the family {lean}`F` with respect to the basis {lean}`B`: the contents
+of the members of {lean}`F`, together with the leading coefficients, trailing coefficients and
+discriminants of the members of {lean}`B` and the resultants of pairs of distinct members of
+{lean}`B`. Resultants and discriminants are taken at the actual degrees. -/
 noncomputable def lazardProjection (F B : Finset R[X]) : Finset R := by
   classical
   exact F.image content ∪ B.image leadingCoeff ∪ B.image trailingCoeff ∪ B.image discr ∪
@@ -157,9 +160,9 @@ variable [IsDomain R]
 
 /-! ### Independence of the basis -/
 
-/-- **Independence of the basis.** For two irreducible bases `B` and `B'` of the same family,
-every element of the Lazard projection with respect to `B'` is associated to an element of the
-Lazard projection with respect to `B`. -/
+/-- *Independence of the basis.* For two irreducible bases {lean}`B` and {lean}`B'` of the same
+family, every element of the Lazard projection with respect to {lean}`B'` is associated to an
+element of the Lazard projection with respect to {lean}`B`. -/
 theorem exists_associated_mem_lazardProjection (hB : F.IsIrreducibleBasis B)
     (hB' : F.IsIrreducibleBasis B') {a : R} (ha : a ∈ F.lazardProjection B') :
     ∃ a' ∈ F.lazardProjection B, Associated a a' := by
@@ -181,8 +184,8 @@ theorem exists_associated_mem_lazardProjection (hB : F.IsIrreducibleBasis B)
 
 /-! ### Nonvanishing -/
 
-/-- **Nonvanishing of the Lazard projection.** In characteristic zero, the Lazard projection of
-an irreducible basis contains `0` exactly when the family contains the zero polynomial. Thus for
+/-- *Nonvanishing of the Lazard projection.* In characteristic zero, the Lazard projection of
+an irreducible basis contains $`0` exactly when the family contains the zero polynomial. Thus for
 a family of nonzero polynomials, the contents of its members and the leading coefficients,
 trailing coefficients, discriminants and pairwise resultants of the basis are all nonzero. -/
 @[simp]

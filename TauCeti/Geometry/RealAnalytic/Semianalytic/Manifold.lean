@@ -9,15 +9,19 @@ public import Mathlib.Topology.LocallyFinite
 public import TauCeti.Geometry.RealAnalytic.Semianalytic.Basic
 public import TauCeti.Geometry.Manifold.ContMDiff.Analytic
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semianalytic sets on real analytic manifolds
 
-Semianalyticity on a boundaryless real analytic manifold is semianalyticity in an extended
-chart. `MSemianalyticAt` uses the preferred chart, and
-`mSemianalyticAt_iff_of_mem_maximalAtlas` shows that any chart of the maximal analytic atlas
-may be used instead. In particular, this is a property of the set germ, not of the chosen chart.
-The definition tests every ambient point, including points outside the set.
+Semianalyticity on a boundaryless real analytic manifold is semianalyticity in an extended chart.
+{forward (full := TauCeti.MSemianalyticAt)}`MSemianalyticAt` uses the preferred chart, and
+{forward (full := TauCeti.mSemianalyticAt_iff_of_mem_maximalAtlas)}`mSemianalyticAt_iff_of_mem_maximalAtlas`
+shows that any chart of the maximal analytic atlas may be used instead. In particular, this is a
+property of the set germ, not of the chosen chart. The definition tests every ambient point,
+including points outside the set.
 
 We prove finite Boolean closure, closure under locally finite unions, and stability under analytic
 preimages, locally and globally. The latter also gives invariance under analytic homeomorphisms.
@@ -27,7 +31,7 @@ is needed.
 
 ## References
 
-S. Łojasiewicz, *Triangulation of semi-analytic sets*, Annali della Scuola Normale Superiore
+S. Łojasiewicz, _Triangulation of semi-analytic sets_, Annali della Scuola Normale Superiore
 di Pisa (3) 18 (1964), 449–474, §1.
 -/
 
@@ -242,7 +246,7 @@ protected theorem biInter {ι : Type*} {J : Set ι} (hJ : J.Finite) {s : ι → 
 
 end IsMSemianalytic
 
-/-- **Locally finite unions on manifolds.** The union of a locally finite family of semianalytic
+/-- *Locally finite unions on manifolds.* The union of a locally finite family of semianalytic
 subsets of a charted space is semianalytic. -/
 theorem _root_.LocallyFinite.isMSemianalytic_iUnion {ι : Type*} {s : ι → Set M}
     (hfin : LocallyFinite s) (hs : ∀ i, IsMSemianalytic I (s i)) :
