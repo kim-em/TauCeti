@@ -8,24 +8,33 @@ module
 public import Mathlib.Algebra.QuadraticAlgebra.Defs
 public import TauCeti.AlgebraicGeometry.Sites.Big.Unit
 
+set_option doc.verso true
+
 /-!
 # Examples: values of the big-site module of the structure sheaf
 
-Let `S` be a scheme. The big-site module `(𝒪_S)^a : (T, h) ↦ Γ(T, h^* 𝒪_S)` of the structure
-sheaf is the unit module over the big structure sheaf (`AlgebraicGeometry.Scheme.bigSheafUnitIso`),
-so its value on an affine test scheme `Spec R ⟶ S` is `R`, as a module over the value
-`Γ(Spec R, 𝒪) ≅ R` of the big structure sheaf:
+Let $`S` be a scheme. The big-site module
+$`(\mathcal{O}_S)^a : (T, h) \mapsto \Gamma(T, h^* \mathcal{O}_S)` of the structure sheaf is the
+unit module over the big structure sheaf ({name}`AlgebraicGeometry.Scheme.bigSheafUnitIso`), so its
+value on an affine test scheme $`\operatorname{Spec} R \longrightarrow S` is $`R`, as a module over
+the value $`\Gamma(\operatorname{Spec} R, \mathcal{O}) \cong R` of the big structure sheaf:
 
-* for every `S`-scheme `T`, `(𝒪_S)^a(T) = Γ(T, 𝒪_T)` as `Γ(T, 𝒪_T)`-modules, and for every
-  affine `S`-scheme `Spec R`, `(𝒪_S)^a(Spec R) = R`, are the library equivalences
-  `AlgebraicGeometry.Scheme.bigSheafUnitObjLinearEquiv` and
-  `AlgebraicGeometry.Scheme.bigSheafUnitObjSpecEquiv`; this file specialises them:
-* for `S = Spec k` and a ring `L` over `k`, `(𝒪_S)^a(Spec L) = L`: the value at `Spec k` over
-  itself is `k`, and the value at `Spec k[t]` is `k[t]`;
-* over `Spec ℚ`, `(𝒪_S)^a(Spec ℚ(i)) = ℚ(i)`, here `ℚ(i) = ℚ ⊕ ℚi` with `i² = -1`, a
-  two-dimensional `ℚ`-vector space. The topological inverse image of `𝒪_{Spec ℚ}` along
-  `Spec ℚ(i) ⟶ Spec ℚ` has global sections `ℚ`, while the big-site value is not even additively
-  isomorphic to `ℚ`, so the big-site module is not computed by the topological inverse image.
+* for every $`S`-scheme $`T`, $`(\mathcal{O}_S)^a(T) = \Gamma(T, \mathcal{O}_T)` as
+  $`\Gamma(T, \mathcal{O}_T)`-modules, and for every affine $`S`-scheme $`\operatorname{Spec} R`,
+  $`(\mathcal{O}_S)^a(\operatorname{Spec} R) = R`, are the library equivalences
+  {name}`AlgebraicGeometry.Scheme.bigSheafUnitObjLinearEquiv` and
+  {name}`AlgebraicGeometry.Scheme.bigSheafUnitObjSpecEquiv`; this file specialises them:
+* for $`S = \operatorname{Spec} k` and a ring $`L` over $`k`,
+  $`(\mathcal{O}_S)^a(\operatorname{Spec} L) = L`: the value at $`\operatorname{Spec} k` over itself
+  is $`k`, and the value at $`\operatorname{Spec} k[t]` is $`k[t]`;
+* over $`\operatorname{Spec} \mathbb{Q}`,
+  $`(\mathcal{O}_S)^a(\operatorname{Spec} \mathbb{Q}(i)) = \mathbb{Q}(i)`, here
+  $`\mathbb{Q}(i) = \mathbb{Q} \oplus \mathbb{Q}i` with $`i^2 = -1`, a two-dimensional
+  $`\mathbb{Q}`-vector space. The topological inverse image of
+  $`\mathcal{O}_{\operatorname{Spec} \mathbb{Q}}` along
+  $`\operatorname{Spec} \mathbb{Q}(i) \longrightarrow \operatorname{Spec} \mathbb{Q}` has global
+  sections $`\mathbb{Q}`, while the big-site value is not even additively isomorphic to
+  $`\mathbb{Q}`, so the big-site module is not computed by the topological inverse image.
 -/
 
 public section
@@ -38,8 +47,10 @@ namespace TauCeti.AlgebraicGeometry.BigSheafUnitExamples
 
 universe u
 
-/-- **`F^a(Spec L) = L` for `F = 𝒪_S`, `S = Spec k`.** For a commutative `k`-algebra `L`, the
-big-site module of the structure sheaf of `Spec k` has value `L` on `Spec L ⟶ Spec k`. -/
+/-- *$`F^a(\operatorname{Spec} L) = L` for $`F = \mathcal{O}_S`, $`S = \operatorname{Spec} k`.* For
+a commutative {lean}`k`-algebra {lean}`L`, the big-site module of the structure sheaf of
+$`\operatorname{Spec} k` has value {lean}`L` on
+$`\operatorname{Spec} L \longrightarrow \operatorname{Spec} k`. -/
 noncomputable def bigSheafUnitObjSpecAlgebraEquiv (k L : Type u) [CommRing k] [CommRing L]
     [Algebra k L] :
     (Scheme.Modules.bigSheaf (MonoidalCategoryStruct.tensorUnit (Spec (.of k)).Modules)).val.obj
@@ -49,14 +60,14 @@ noncomputable def bigSheafUnitObjSpecAlgebraEquiv (k L : Type u) [CommRing k] [C
       L :=
   Scheme.bigSheafUnitObjSpecEquiv _ (.of L) _
 
-/-- **Evaluation at `Spec k` over itself is `k`.** -/
+/-- *Evaluation at $`\operatorname{Spec} k` over itself is {lean}`k`.* -/
 noncomputable def bigSheafUnitObjSpecSelfEquiv (k : Type u) [CommRing k] :
     (Scheme.Modules.bigSheaf (MonoidalCategoryStruct.tensorUnit (Spec (.of k)).Modules)).val.obj
       (op (Over.mk (𝟙 (Spec (.of k))))) ≃ₛₗ[RingHomClass.toRingHom
         (Scheme.bigRingCatSheafObjSpecRingEquiv _ (.of k) (𝟙 (Spec (.of k))))] k :=
   Scheme.bigSheafUnitObjSpecEquiv _ (.of k) _
 
-/-- **Over `Spec k`, evaluation at `Spec k[t]` is `k[t]`.** -/
+/-- *Over $`\operatorname{Spec} k`, evaluation at $`\operatorname{Spec} k[t]` is $`k[t]`.* -/
 noncomputable def bigSheafUnitObjSpecPolynomialEquiv (k : Type u) [CommRing k] :
     (Scheme.Modules.bigSheaf (MonoidalCategoryStruct.tensorUnit (Spec (.of k)).Modules)).val.obj
       (op (Over.mk (Spec.map (CommRingCat.ofHom (algebraMap k k[X]))))) ≃ₛₗ[RingHomClass.toRingHom
@@ -65,10 +76,12 @@ noncomputable def bigSheafUnitObjSpecPolynomialEquiv (k : Type u) [CommRing k] :
       k[X] :=
   bigSheafUnitObjSpecAlgebraEquiv k k[X]
 
-/-- The Gaussian rationals `ℚ(i) = ℚ ⊕ ℚi`, `i² = -1`, as Mathlib's quadratic algebra. -/
+/-- The Gaussian rationals $`\mathbb{Q}(i) = \mathbb{Q} \oplus \mathbb{Q}i`, $`i^2 = -1`, as
+Mathlib's quadratic algebra. -/
 abbrev GaussianRat : Type := QuadraticAlgebra ℚ (-1) 0
 
-/-- **`(𝒪_{Spec ℚ})^a(Spec ℚ(i)) = ℚ(i)`.** -/
+/-- *$`(\mathcal{O}_{\mathrm{Spec} \mathbb{Q}})^a(\mathrm{Spec} \mathbb{Q}(i)) = \mathbb{Q}(i)`.*
+-/
 noncomputable def bigSheafUnitObjSpecGaussianRatEquiv :
     (Scheme.Modules.bigSheaf (MonoidalCategoryStruct.tensorUnit (Spec (.of ℚ)).Modules)).val.obj
       (op (Over.mk (Spec.map (CommRingCat.ofHom (algebraMap ℚ GaussianRat))))) ≃ₛₗ[
@@ -76,10 +89,13 @@ noncomputable def bigSheafUnitObjSpecGaussianRatEquiv :
           (Spec.map (CommRingCat.ofHom (algebraMap ℚ GaussianRat))))] GaussianRat :=
   bigSheafUnitObjSpecAlgebraEquiv ℚ GaussianRat
 
-/-- **`(𝒪_{Spec ℚ})^a(Spec ℚ(i))` is not the topological inverse image's `ℚ`.** The topological
-inverse image of `𝒪_{Spec ℚ}` along `Spec ℚ(i) ⟶ Spec ℚ` has global sections `ℚ` (the underlying
-space of `Spec ℚ(i)` is a point), whereas the big-site value is not even additively isomorphic
-to `ℚ`, since it is the two-dimensional `ℚ`-vector space `ℚ(i)`. -/
+/-- *$`(\mathcal{O}_{\operatorname{Spec} \mathbb{Q}})^a(\operatorname{Spec} \mathbb{Q}(i))` is not
+the topological inverse image's $`\mathbb{Q}`.* The topological inverse image of
+$`\mathcal{O}_{\operatorname{Spec} \mathbb{Q}}` along
+$`\operatorname{Spec} \mathbb{Q}(i) \longrightarrow \operatorname{Spec} \mathbb{Q}` has global
+sections $`\mathbb{Q}` (the underlying space of $`\operatorname{Spec} \mathbb{Q}(i)` is a point),
+whereas the big-site value is not even additively isomorphic to $`\mathbb{Q}`, since it is the
+two-dimensional $`\mathbb{Q}`-vector space $`\mathbb{Q}(i)`. -/
 theorem isEmpty_bigSheafUnitObjSpecGaussianRat_addEquiv_rat :
     IsEmpty ((Scheme.Modules.bigSheaf
       (MonoidalCategoryStruct.tensorUnit (Spec (.of ℚ)).Modules)).val.obj

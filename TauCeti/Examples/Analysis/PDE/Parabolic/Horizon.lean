@@ -8,53 +8,62 @@ module
 public import TauCeti.Analysis.PDE.Parabolic.Holder.HeatEquation
 import TauCeti.Analysis.PDE.Parabolic.Holder.Iterated.LowOrder
 import TauCeti.Analysis.PDE.Parabolic.Holder.Iterated.SpaceIndependent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # How the constants of the whole-space parabolic theory depend on the horizon
 
-On the slab `[0, T] × ℝⁿ` let `P u = ∂ₜu - aⁱʲ ∂ᵢ∂ⱼu - bⁱ ∂ᵢu - c u`. The classical whole-space
-theory gives two estimates whose constants depend on the horizon `T`. This file shows, with two
-explicit solutions, that this dependence is necessary.
+On the slab $`[0, T] \times \mathbb{R}^n` let `P u = ∂ₜu - aⁱʲ ∂ᵢ∂ⱼu - bⁱ ∂ᵢu - c u`. The classical
+whole-space theory gives two estimates whose constants depend on the horizon $`T`. This file shows,
+with two explicit solutions, that this dependence is necessary.
 
-* **The comparison bound.** Let `a` be positive semidefinite with trace at most
-  `Λ (1 + ‖x‖²)`, let `‖b‖ ≤ β (1 + ‖x‖)`, and let `c ≤ γ` with `0 ≤ γ`. Then a bounded classical
-  solution of `P u ≤ F` with `u(·, 0) ≤ M`, where `0 ≤ M` and `0 ≤ F`, satisfies
-  `u ≤ exp (γ t) (M + t F)`
-  (`TauCeti.PDE.le_exp_mul_mul_add_mul_of_deriv_le_sum_mul_fderiv_fderiv_add_fderiv_add_mul_add`).
-  The function `u = M exp (γ t)` solves `∂ₜu - Δu - γ u = 0` with `u(·, 0) = M`, and for `0 ≤ γ`
-  it attains the bound `M exp (γ t)`. So the exponent `γ = sup c` cannot be lowered: for every
-  `γ' < γ` the bound `exp (γ' T) M` fails at time `T` (`exists_exp_mul_mul_lt_of_lt`). For `γ = 1`
-  this is the solution `u = e^t` of `∂ₜu - Δu - u = 0`.
-* **The Schauder estimate.** Let `0 < α < 1`, and let `P` be uniformly elliptic with bounded
-  `α`-Hölder coefficients. In the bounded parabolic Hölder space `C_b^{2+α,1+α/2}` on
-  `[0, T] × ℝⁿ`, every `u` satisfies `‖u‖ ≤ K (‖P u‖_{α,par} + ‖u(·, 0)‖_{2,α})`. The constant `K`
-  depends on `α`, the ellipticity constants, the bound on the coefficients and a bound `T₀` on the
-  horizon, and is uniform over the horizons `T ≤ T₀`
-  (`TauCeti.ParabolicC2HolderSpace.exists_norm_le_euclideanParabolicOperatorL`).
-  The map `u = t` has `P u = 1` for every operator without zeroth-order term, and vanishes at
-  `t = 0`, while its supremum is `T`. So every such constant satisfies `K ≥ T`
-  (`le_of_forall_norm_le_mul_norm_euclideanParabolicOperatorL_add_norm_spatialTraceL`). In
-  particular the solution operator of the heat equation on `[0, T] × ℝⁿ` has norm at least `T`
-  (`le_norm_heatSolutionL`), and no single constant serves every horizon
-  (`not_exists_forall_norm_le_mul_norm_euclideanParabolicOperatorL_add_norm_spatialTraceL`).
+* *The comparison bound.* Let $`a` be positive semidefinite with trace at most `Λ (1 + ‖x‖²)`, let
+  $`\|b\| \le \beta (1 + \|x\|)`, and let $`c \le \gamma` with $`0 \le \gamma`. Then a bounded
+  classical solution of $`P u \le F` with $`u(\cdot, 0) \le M`, where $`0 \le M` and $`0 \le F`,
+  satisfies $`u \le \exp(\gamma(t), M + t(F))`
+  ({name}`TauCeti.PDE.le_exp_mul_mul_add_mul_of_deriv_le_sum_mul_fderiv_fderiv_add_fderiv_add_mul_add`).
+  The function `u = M exp (γ t)` solves `∂ₜu - Δu - γ u = 0` with $`u(\cdot, 0) = M`, and for
+  $`0 \le \gamma` it attains the bound `M exp (γ t)`. So the exponent $`\gamma = \sup c` cannot be
+  lowered: for every $`\gamma' < \gamma` the bound $`\exp (\gamma' T) M` fails at time $`T`
+  ({forward (full := TauCeti.Examples.ParabolicHorizon.exists_exp_mul_mul_lt_of_lt)}`exists_exp_mul_mul_lt_of_lt`).
+  For $`\gamma = 1` this is the solution $`u = e^t` of `∂ₜu - Δu - u = 0`.
+* *The Schauder estimate.* Let $`0 < \alpha < 1`, and let $`P` be uniformly elliptic with bounded
+  $`\alpha`-Hölder coefficients. In the bounded parabolic Hölder space $`C_b^{2+\alpha,1+\alpha/2}`
+  on $`[0, T] \times \mathbb{R}^n`, every $`u` satisfies
+  `‖u‖ ≤ K (‖P u‖_{α,par} + ‖u(·, 0)‖_{2,α})`. The constant $`K` depends on $`\alpha`, the
+  ellipticity constants, the bound on the coefficients and a bound $`T_0` on the horizon, and is
+  uniform over the horizons $`T \le T_0`
+  (`TauCeti.ParabolicC2HolderSpace.exists_norm_le_euclideanParabolicOperatorL`). The map $`u = t`
+  has `P u = 1` for every operator without zeroth-order term, and vanishes at $`t = 0`, while its
+  supremum is $`T`. So every such constant satisfies $`K \ge T`
+  ({forward (full := TauCeti.Examples.ParabolicHorizon.le_of_forall_norm_le_mul_norm_euclideanParabolicOperatorL_add_norm_spatialTraceL)}`le_of_forall_norm_le_mul_norm_euclideanParabolicOperatorL_add_norm_spatialTraceL`).
+  In particular the solution operator of the heat equation on $`[0, T] \times \mathbb{R}^n` has norm
+  at least $`T`
+  ({forward (full := TauCeti.Examples.ParabolicHorizon.le_norm_heatSolutionL)}`le_norm_heatSolutionL`),
+  and no single constant serves every horizon
+  ({forward (full := TauCeti.Examples.ParabolicHorizon.not_exists_forall_norm_le_mul_norm_euclideanParabolicOperatorL_add_norm_spatialTraceL)}`not_exists_forall_norm_le_mul_norm_euclideanParabolicOperatorL_add_norm_spatialTraceL`).
 
 ## Main declarations
 
 All declarations are in the namespace `TauCeti.Examples.ParabolicHorizon`.
 
-* `exists_exp_mul_mul_lt_of_lt`: the exponent of the comparison bound cannot be lowered.
-* `le_of_forall_norm_le_mul_norm_euclideanParabolicOperatorL_add_norm_spatialTraceL`: a Schauder
-  constant on `[0, T] × ℝⁿ` is at least `T`.
-* `le_norm_heatSolutionL`: the heat solution operator on `[0, T] × ℝⁿ` has norm at least `T`.
-* `not_exists_forall_norm_le_mul_norm_euclideanParabolicOperatorL_add_norm_spatialTraceL`: no
-  Schauder constant for the heat equation is uniform in the horizon.
+* {forward (full := TauCeti.Examples.ParabolicHorizon.exists_exp_mul_mul_lt_of_lt)}`exists_exp_mul_mul_lt_of_lt`:
+  the exponent of the comparison bound cannot be lowered.
+* {forward (full := TauCeti.Examples.ParabolicHorizon.le_of_forall_norm_le_mul_norm_euclideanParabolicOperatorL_add_norm_spatialTraceL)}`le_of_forall_norm_le_mul_norm_euclideanParabolicOperatorL_add_norm_spatialTraceL`:
+  a Schauder constant on $`[0, T] \times \mathbb{R}^n` is at least $`T`.
+* {forward (full := TauCeti.Examples.ParabolicHorizon.le_norm_heatSolutionL)}`le_norm_heatSolutionL`:
+  the heat solution operator on $`[0, T] \times \mathbb{R}^n` has norm at least $`T`.
+* {forward (full := TauCeti.Examples.ParabolicHorizon.not_exists_forall_norm_le_mul_norm_euclideanParabolicOperatorL_add_norm_spatialTraceL)}`not_exists_forall_norm_le_mul_norm_euclideanParabolicOperatorL_add_norm_spatialTraceL`:
+  no Schauder constant for the heat equation is uniform in the horizon.
 
 ## References
 
-* A. Lunardi, *Linear and nonlinear diffusion problems*, Cortona lecture notes, 2004,
+* A. Lunardi, _Linear and nonlinear diffusion problems_, Cortona lecture notes, 2004,
   Corollary 4.2.10 (the Schauder estimate on a finite time slab).
-* G. M. Lieberman, *Second Order Parabolic Differential Equations*, World Scientific, 1996,
-  Chapter 2 (the comparison principle with the factor `exp (γ t)`).
+* G. M. Lieberman, _Second Order Parabolic Differential Equations_, World Scientific, 1996,
+  Chapter 2 (the comparison principle with the factor $`\exp(\gamma(t))`).
 -/
 
 public section
@@ -71,17 +80,17 @@ variable {ι : Type*} [Fintype ι]
 /-! ### The comparison bound -/
 
 variable [DecidableEq ι] in
-/-- **The exponent of the comparison bound is sharp.** Let `γ' < γ`, `M > 0` and `T > 0`, and let
-`a`, `b` be any coefficient fields. The function `u(t, x) = M exp (γ t)` is a bounded classical
-solution of
+/-- *The exponent of the comparison bound is sharp.* Let $`\gamma' < \gamma`, $`M > 0` and $`T > 0`,
+and let {lean}`a`, {lean}`b` be any coefficient fields. The function `u(t, x) = M exp (γ t)` is a
+bounded classical solution of
 
-`∂ₜu = aⁱʲ ∂ᵢ∂ⱼu + bⁱ ∂ᵢu + γ u`, `u(·, 0) = M`,
+`∂ₜu = aⁱʲ ∂ᵢ∂ⱼu + bⁱ ∂ᵢu + γ u`, $`u(\cdot, 0) = M`,
 
-but `u(T, x) > exp (γ' T) M`. When `0 ≤ γ` and `a`, `b` satisfy the growth conditions of the
-comparison bound
-`TauCeti.PDE.le_exp_mul_mul_add_mul_of_deriv_le_sum_mul_fderiv_fderiv_add_fderiv_add_mul_add`,
-for instance `a = 1` and `b = 0`, `u` satisfies all its hypotheses with `c ≡ γ` and `F = 0`, and
-the bound `u ≤ exp (γ t) M` that it gives is an equality. -/
+but $`u(T, x) > \exp (\gamma' T) M`. When $`0 \le \gamma` and {lean}`a`, {lean}`b` satisfy the
+growth conditions of the comparison bound
+{name}`TauCeti.PDE.le_exp_mul_mul_add_mul_of_deriv_le_sum_mul_fderiv_fderiv_add_fderiv_add_mul_add`,
+for instance $`a = 1` and $`b = 0`, $`u` satisfies all its hypotheses with $`c \equiv \gamma` and
+$`F = 0`, and the bound $`u \le \exp(\gamma(t), M)` that it gives is an equality. -/
 theorem exists_exp_mul_mul_lt_of_lt (a : ℝ → EuclideanSpace ℝ ι → Matrix ι ι ℝ)
     (b : ℝ → EuclideanSpace ℝ ι → EuclideanSpace ℝ ι) {T M γ γ' : ℝ} (hT : 0 < T) (hM : 0 < M)
     (hγ : γ' < γ) :
@@ -117,11 +126,11 @@ theorem exists_exp_mul_mul_lt_of_lt (a : ℝ → EuclideanSpace ℝ ι → Matri
 variable {α T : ℝ≥0} {hT : (0 : ℝ) < T}
 
 variable [DecidableEq ι] in
-/-- **A Schauder constant on `[0, T] × ℝⁿ` is at least `T`.** Let
+/-- *A Schauder constant on $`[0, T] \times \mathbb{R}^n` is at least {lean}`T`.* Let
 `P u = ∂ₜu - aⁱʲ ∂ᵢ∂ⱼu - bⁱ ∂ᵢu` have no zeroth-order term. If
-`‖u‖ ≤ C (‖P u‖_{α,par} + ‖u(·, 0)‖_{2,α})` for every `u ∈ C_b^{2+α,1+α/2}` on `[0, T] × ℝⁿ`, then
-`T ≤ C`: the map `u = t` has `P u = 1`, vanishes at `t = 0` and has supremum `T`. No ellipticity
-of `a` is used. -/
+`‖u‖ ≤ C (‖P u‖_{α,par} + ‖u(·, 0)‖_{2,α})` for every $`u \in C_b^{2+\alpha,1+\alpha/2}` on
+$`[0, T] \times \mathbb{R}^n`, then $`T \le C`: the map $`u = t` has `P u = 1`, vanishes at $`t = 0`
+and has supremum {lean}`T`. No ellipticity of {lean}`a` is used. -/
 theorem le_of_forall_norm_le_mul_norm_euclideanParabolicOperatorL_add_norm_spatialTraceL
     (hα : α ≤ 1) (a : ι → ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ)
     (b : ι → HolderSpace α (slab (E := EuclideanSpace ℝ ι) 0 T) ℝ) {C : ℝ}
@@ -161,9 +170,10 @@ theorem le_of_forall_norm_le_mul_norm_euclideanParabolicOperatorL_add_norm_spati
   · nlinarith [norm_nonneg (HolderSpace.const (α := α)
       (X := slab (E := EuclideanSpace ℝ ι) 0 T) (1 : ℝ))]
 
-/-- **The heat solution operator on `[0, T] × ℝⁿ` has norm at least `T`.** The solution operator
-`(f, g) ↦ u` of `∂ₜu - Δu = f`, `u(·, 0) = g`, from `C_b^{α,α/2} × C_b^{2,α}` to
-`C_b^{2+α,1+α/2}`, maps `(1, 0)` to `u = t`, whose supremum is `T`. -/
+/-- *The heat solution operator on $`[0, T] \times \mathbb{R}^n` has norm at least {lean}`T`.* The
+solution operator $`(f, g) \mapsto u` of `∂ₜu - Δu = f`, $`u(\cdot, 0) = g`, from
+$`C_b^{\alpha,\alpha/2} \times C_b^{2,\alpha}` to $`C_b^{2+\alpha,1+\alpha/2}`, maps $`(1, 0)` to
+$`u = t`, whose supremum is {lean}`T`. -/
 theorem le_norm_heatSolutionL (hα₀ : 0 < α) (hα₁ : α < 1) :
     (T : ℝ) ≤ ‖heatSolutionL (E := EuclideanSpace ℝ ι) (F := ℝ) hα₀ hα₁ hT‖ := by
   classical
@@ -183,11 +193,11 @@ theorem le_norm_heatSolutionL (hα₀ : 0 < α) (hα₁ : α < 1) :
   gcongr
 
 variable [DecidableEq ι] in
-/-- **No Schauder constant for the heat equation is uniform in the horizon.** There is no `C` such
-that `‖u‖ ≤ C (‖∂ₜu - Δu‖_{α,par} + ‖u(·, 0)‖_{2,α})` for every `u ∈ C_b^{2+α,1+α/2}` on
-`[0, T] × ℝⁿ` and every `T > 0`. The Schauder estimate
+/-- *No Schauder constant for the heat equation is uniform in the horizon.* There is no $`C` such
+that `‖u‖ ≤ C (‖∂ₜu - Δu‖_{α,par} + ‖u(·, 0)‖_{2,α})` for every $`u \in C_b^{2+\alpha,1+\alpha/2}`
+on $`[0, T] \times \mathbb{R}^n` and every $`T > 0`. The Schauder estimate
 `TauCeti.ParabolicC2HolderSpace.exists_norm_le_euclideanParabolicOperatorL` is uniform only over
-bounded horizons `T ≤ T₀`. -/
+bounded horizons $`T \le T_0`. -/
 theorem not_exists_forall_norm_le_mul_norm_euclideanParabolicOperatorL_add_norm_spatialTraceL
     (hα : α ≤ 1) :
     ¬ ∃ C : ℝ, ∀ (T : ℝ≥0) (hT : (0 : ℝ) < T)

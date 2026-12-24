@@ -6,19 +6,24 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.ODE.DiracSystem.Scattering.Constant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Checks: the reflection coefficient of a constant potential on `[0, T]`
+# Checks: the reflection coefficient of a constant potential on $`[0, T]`
 
-The scattering data at time `T` see the potential only on `[0, T]`, so for `q = c 1_[0, T]` they
-are those of the constant potential `c`.
+The scattering data at time $`T` see the potential only on $`[0, T]`, so for
+$`q = c \cdot 1_{[0, T]}` they are those of the constant potential $`c`.
 
-* **Real frequencies above `|c|`.** For real `x` with `|c| < |x|` and `κ = √(x² - |c|²)`,
-  `|ρ(T, x)|² = |c|² sin²(κT) / (κ² + |c|² sin²(κT))`
-  (`TauCeti.Examples.DiracSystem.norm_sq_diracScatteringRho_const`).
-* **At `x = 0`.** `ρ(T, 0) = (c / |c|) tanh(|c| T)`
-  (`TauCeti.Examples.DiracSystem.diracScatteringRho_const_zero`); for `q = 1_[0, 1]` this is
-  `tanh 1` (`TauCeti.Examples.DiracSystem.diracScatteringRho_one_one_zero`), and it is `< 1`.
+* *Real frequencies above $`|c|`.* For real $`x` with $`|c| < |x|` and
+  $`\kappa = \sqrt{x^2 - |c|^2}`,
+  $`|\rho(T, x)|^2 = \frac{|c|^2 \sin^2(\kappa T)}{\kappa^2 + |c|^2 \sin^2(\kappa T)}`
+  ({forward}`TauCeti.Examples.DiracSystem.norm_sq_diracScatteringRho_const`).
+* *At $`x = 0`.* $`\rho(T, 0) = \frac{c}{|c|} \tanh(|c| T)`
+  ({forward}`TauCeti.Examples.DiracSystem.diracScatteringRho_const_zero`); for $`q = 1_{[0, 1]}`
+  this is $`\operatorname{tanh}(1)`
+  ({forward}`TauCeti.Examples.DiracSystem.diracScatteringRho_one_one_zero`), and it is $`< 1`.
 -/
 
 public section
@@ -27,8 +32,9 @@ open Complex
 
 namespace TauCeti.Examples.DiracSystem
 
-/-- **Real frequencies above `|c|`.** For a constant potential `c`, real `x` with `|c| < |x|`
-and `κ = √(x² - |c|²)`, `|ρ(T, x)|² = |c|² sin²(κT) / (κ² + |c|² sin²(κT))`. -/
+/-- *Real frequencies above $`|c|`.* For a constant potential {lean}`c`, real {lean}`x` with
+$`|c| < |x|` and $`\kappa = \sqrt{x^2 - |c|^2}`,
+$`|\rho(T, x)|^2 = \frac{|c|^2 \sin^2(\kappa T)}{\kappa^2 + |c|^2 \sin^2(\kappa T)}`. -/
 theorem norm_sq_diracScatteringRho_const (c : ℂ) {x : ℝ} (hx : ‖c‖ < |x|) (T : ℝ) :
     ‖diracScatteringRho (fun _ ↦ c) T x‖ ^ 2 =
       ‖c‖ ^ 2 * Real.sin (√(x ^ 2 - ‖c‖ ^ 2) * T) ^ 2 /
@@ -62,18 +68,20 @@ theorem norm_sq_diracScatteringRho_const (c : ℂ) {x : ℝ} (hx : ‖c‖ < |x|
   congr 1
   linear_combination l ^ 2 * Real.sin_sq_add_cos_sq (l * T) - s ^ 2 * hl2
 
-/-- **At `x = 0`.** For a constant potential `c`, `ρ(T, 0) = (c / |c|) tanh(|c| T)`. -/
+/-- *At $`x = 0`.* For a constant potential {lean}`c`, $`\rho(T, 0) = \frac{c}{|c|} \tanh(|c| T)`.
+-/
 theorem diracScatteringRho_const_zero (c : ℂ) (T : ℝ) :
     diracScatteringRho (fun _ ↦ c) T 0 = c / ‖c‖ * Real.tanh (T * ‖c‖) := by
   rw [diracScatteringRho_def, diracScatteringA_const_zero, diracScatteringB_const_zero,
     Real.tanh_eq_sinh_div_cosh, ofReal_div, mul_div_assoc]
 
-/-- **`q = 1_[0, 1]` at `x = 0`**: `ρ(1, 0) = tanh 1`. -/
+/-- *$`q = 1_{[0, 1]}` at $`x = 0`*: $`\rho(1, 0) = \operatorname{tanh}(1)`. -/
 theorem diracScatteringRho_one_one_zero : diracScatteringRho (fun _ ↦ 1) 1 0 = Real.tanh 1 := by
   rw [diracScatteringRho_const_zero]
   simp
 
-/-- `tanh 1 < 1`: the reflection coefficient of `1_[0, 1]` at `0` has modulus less than one. -/
+/-- $`\operatorname{tanh}(1) < 1`: the reflection coefficient of $`1_{[0, 1]}` at $`0` has modulus
+less than one. -/
 theorem norm_diracScatteringRho_one_one_zero_lt_one :
     ‖diracScatteringRho (fun _ ↦ 1) 1 0‖ < 1 := by
   rw [diracScatteringRho_one_one_zero, Complex.norm_real, Real.norm_eq_abs]

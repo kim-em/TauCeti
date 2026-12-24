@@ -12,12 +12,14 @@ public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.DiagonalTorus.Coroot
 import Mathlib.Tactic.FinCases
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Bruhat
 
+set_option doc.verso true
+
 /-!
 # Dynamic big-cell examples
 
-A central cocharacter has trivial dynamic unipotent subgroup and full opposite parabolic.
-For the simple coroot of `SL₂`, the product of the upper unitriangular subgroup with
-the lower triangular subgroup has image cut out by invertibility of the lower right entry.
+A central cocharacter has trivial dynamic unipotent subgroup and full opposite parabolic. For the
+simple coroot of $`\operatorname{SL}_2`, the product of the upper unitriangular subgroup with the
+lower triangular subgroup has image cut out by invertibility of the lower right entry.
 -/
 
 public section
@@ -125,8 +127,8 @@ private theorem sl2OppositeCoroot_mem_parabolic
   · norm_num
   · norm_num
 
-/-- For the simple coroot of `SL₂`, a point is in the product of the dynamic unipotent
-subgroup and the opposite parabolic exactly when its lower right entry is a unit. -/
+/-- For the simple coroot of $`\operatorname{SL}_2`, a point is in the product of the dynamic
+unipotent subgroup and the opposite parabolic exactly when its lower right entry is a unit. -/
 theorem exists_unipotent_mul_parabolic_oppositeCocharacter_eq_iff_isUnit_lowerRight
     (g : WithConv (SpecialLinear.coordinateHopfAlgebra R 2 →ₐ[R] A)) :
     (∃ u ∈ unipotent A (SpecialLinear.simpleCorootCocharacter 1 R 0),

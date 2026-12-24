@@ -22,51 +22,55 @@ import TauCeti.Algebra.MvPolynomial.SumsOfSquares.Basic
 import TauCeti.Algebra.MvPolynomial.SumsOfSquares.Number
 import TauCeti.Algebra.Ring.Semireal
 
+set_option doc.verso true
+
 /-!
 # Checks for sums of squares of real polynomials
 
-Small computations with sums of squares of real polynomials: Gram matrices in the sense of the
-Gram matrix criterion (`MvPolynomial.exists_sum_sq_iff_exists_posSemidef`), Reznick's theorem on
-the Newton polytope of a sum of squares (`MvPolynomial.two_smul_exponentVector_mem_newtonPolytope`),
-the bound on the number of squares (`IsSumSq.exists_eq_sum_sq_choose`), the nonnegative forms that
-are not sums of squares (`TauCeti.motzkin`, `TauCeti.choiLamS`, `TauCeti.robinson`,
-`TauCeti.choiLamQ`), and Pólya's certificates for even positive definite forms
-(`MvPolynomial.IsHomogeneous.eventually_isSumSq_sum_X_pow_pow_mul_expand`).
+Small computations with sums of squares of real polynomials: Gram matrices in the sense of the Gram
+matrix criterion ({name}`MvPolynomial.exists_sum_sq_iff_exists_posSemidef`), Reznick's theorem on
+the Newton polytope of a sum of squares
+({name}`MvPolynomial.two_smul_exponentVector_mem_newtonPolytope`), the bound on the number of
+squares ({name}`IsSumSq.exists_eq_sum_sq_choose`), the nonnegative forms that are not sums of
+squares ({name}`TauCeti.motzkin`, {name}`TauCeti.choiLamS`, {name}`TauCeti.robinson`,
+{name}`TauCeti.choiLamQ`), and Pólya's certificates for even positive definite forms
+({name (scope := "TauCeti.Algebra.MvPolynomial.SumsOfSquares.Polya")}`MvPolynomial.IsHomogeneous.eventually_isSumSq_sum_X_pow_pow_mul_expand`).
 
-* A Gram matrix of a polynomial need not be unique: on the exponents `1, x, x²`, the polynomial
-  `x⁴ + 1` has the Gram matrices with rows `(1, 0, c)`, `(0, −2c, 0)`, `(c, 0, 1)` for every real
-  `c`, and exactly those with `−1 ≤ c ≤ 0` are positive semidefinite.
+* A Gram matrix of a polynomial need not be unique: on the exponents $`1, x, x^2`, the polynomial
+  $`x^4 + 1` has the Gram matrices with rows $`(1, 0, c)`, $`(0, -2c, 0)`, $`(c, 0, 1)` for every
+  real $`c`, and exactly those with $`-1 \le c \le 0` are positive semidefinite.
 * Twice an exponent of a summand of a sum of squares lies in the Newton polytope of the sum, but
-  need not be an exponent of the sum: `x⁴ + 1 = (x² − 1)² + (√2 x)²`, and `x²` has coefficient `0`
-  in `x⁴ + 1`.
-* Two squares do not suffice in two variables: over `ℝ`, `x² + y² + 1` is a sum of three squares
-  and not of two (`MvPolynomial.X_sq_add_X_sq_add_one_ne_sq_add_sq`).
-* The nonnegative quadratic polynomial `x² − 2xy + 2y² − 2y + 1 = (x − y)² + (y − 1)²` has a Gram
-  matrix on `1, x, y` with eigenvalues `0`, `1` and `3`. The Motzkin polynomial, nonnegative of
-  degree `6` and not a sum of squares, shows that the bound `2` on the degree matters.
-* The Motzkin polynomial `M` vanishes at `(1, 1)`, and `(x² + y²)² M` is a sum of four squares
-  although `M` is not.
-* The Choi–Lam form `S` vanishes at `(1, 1, 1)`, and the anticyclic form
-  `x⁴z² + z⁴y² + y⁴x² − 3x²y²z²` is `S(x, z, y)`, so it is not a sum of squares either.
+  need not be an exponent of the sum: $`x^4 + 1 = (x^2 - 1)^2 + (\sqrt{2} x)^2`, and $`x^2` has
+  coefficient $`0` in $`x^4 + 1`.
+* Two squares do not suffice in two variables: over $`\mathbb{R}`, $`x^2 + y^2 + 1` is a sum of
+  three squares and not of two ({name}`MvPolynomial.X_sq_add_X_sq_add_one_ne_sq_add_sq`).
+* The nonnegative quadratic polynomial $`x^2 - 2xy + 2y^2 - 2y + 1 = (x - y)^2 + (y - 1)^2` has a
+  Gram matrix on $`1, x, y` with eigenvalues $`0`, $`1` and $`3`. The Motzkin polynomial,
+  nonnegative of degree $`6` and not a sum of squares, shows that the bound $`2` on the degree
+  matters.
+* The Motzkin polynomial $`M` vanishes at $`(1, 1)`, and $`(x^2 + y^2)^2 M` is a sum of four squares
+  although $`M` is not.
+* The Choi–Lam form $`S` vanishes at $`(1, 1, 1)`, and the anticyclic form
+  $`x^4z^2 + z^4y^2 + y^4x^2 - 3x^2y^2z^2` is $`S(x, z, y)`, so it is not a sum of squares either.
 * Robinson's form vanishes at ten points, at which the values of the ten cubic monomials form a
-  matrix of determinant `128` (up to a sign depending on the orders of the points and monomials).
-  This nonsingularity is what forces a cubic form vanishing at the ten points to be `0`.
-* The pairs `(n, d)` for which Hilbert's theorem gives a nonnegative form of degree `2d` in `n`
-  variables that is not a sum of squares are those outside his positive cases `n ≤ 2`, `d ≤ 1` and
-  `(n, d) = (3, 2)`.
-* `(x² + y²) (x⁴ − x²y² + y⁴) = x⁶ + y⁶` is a Pólya certificate for the even positive definite form
-  `x⁴ − x²y² + y⁴`. No `(x² + y²)^N (x² − 2y²)` is a sum of squares. The even nonnegative Motzkin
-  form `f(x², y², z²)` does not satisfy the hypothesis of Pólya's theorem: `f` vanishes at the point
-  `(1/3, 1/3, 1/3)` of the simplex, so no `(u + v + w)^N f` has all its coefficients of degree
-  `N + 3` positive.
+  matrix of determinant $`128` (up to a sign depending on the orders of the points and monomials).
+  This nonsingularity is what forces a cubic form vanishing at the ten points to be $`0`.
+* The pairs $`(n, d)` for which Hilbert's theorem gives a nonnegative form of degree $`2d` in $`n`
+  variables that is not a sum of squares are those outside his positive cases $`n \le 2`, $`d \le 1`
+  and $`(n, d) = (3, 2)`.
+* $`(x^2 + y^2) (x^4 - x^2y^2 + y^4) = x^6 + y^6` is a Pólya certificate for the even positive
+  definite form $`x^4 - x^2y^2 + y^4`. No $`(x^2 + y^2)^N (x^2 - 2y^2)` is a sum of squares. The
+  even nonnegative Motzkin form $`f(x^2, y^2, z^2)` does not satisfy the hypothesis of Pólya's
+  theorem: $`f` vanishes at the point $`(1/3, 1/3, 1/3)` of the simplex, so no $`(u + v + w)^N f`
+  has all its coefficients of degree $`N + 3` positive.
 
 ## References
 
-* B. Reznick, *Some concrete aspects of Hilbert's 17th problem*, in *Real algebraic geometry and
+* B. Reznick, _Some concrete aspects of Hilbert's 17th problem_, in *Real algebraic geometry and
   ordered structures*, Contemp. Math. 253 (2000), 251–272, §2, §3a, §4a–§4c, §5b and §6.
-* M. D. Choi and T. Y. Lam, *Extremal positive semidefinite forms*, Math. Ann. 231 (1977), 1–18.
-* R. M. Robinson, *Some definite polynomials which are not sums of squares of real polynomials*,
-  in *Selected questions of algebra and logic*, Nauka, Novosibirsk, 1973, 264–282.
+* M. D. Choi and T. Y. Lam, _Extremal positive semidefinite forms_, Math. Ann. 231 (1977), 1–18.
+* R. M. Robinson, _Some definite polynomials which are not sums of squares of real polynomials_,
+  in _Selected questions of algebra and logic_, Nauka, Novosibirsk, 1973, 264–282.
 -/
 
 open MvPolynomial Finsupp

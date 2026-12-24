@@ -16,24 +16,30 @@ import TauCeti.RingTheory.Huber.Restricted.Noetherian
 import TauCeti.RingTheory.Huber.TopologicallyFiniteType.Complete
 import TauCeti.RingTheory.Huber.WeightedEval.OpenMapping
 
+set_option doc.verso true
+
 /-!
 # Checks for fibre products of affinoid adic spaces
 
-Concrete checks for `TauCeti.AdicSpace.affinoid_isPullback` and its stably sheafy and
+Concrete checks for {name}`TauCeti.AdicSpace.affinoid_isPullback` and its stably sheafy and
 completed-pushout companions:
 
-1. **Relative `p`-adic polydiscs**: for any prime `p` and `m, n : ℕ`, the completed tensor product
-   of `ℚ_[p]⟨X₁, …, Xₘ⟩` and `ℚ_[p]⟨Y₁, …, Yₙ⟩` over `ℚ_[p]` gives an unconditional pullback
-   square in `AdicSpace.{0}` whose projections are adic and locally of weakly finite type.
-2. **Split two-adic self-product separating ordered sheets**: `ℚ_[2] × ℚ_[2]` is topologically of
-   finite type over `ℚ_[2]`, so its self-product over `Spa(ℚ_[2], ℤ_[2])` is an unconditional
-   pullback in `AdicSpace.{0}`, and two distinct points `y₁ ≠ y₂` of `Spa(ℚ_[2] × ℚ_[2])` in the
-   same fibre over `Spa(ℚ_[2], ℤ_[2])` lift to distinct points `z₁ ≠ z₂` with projections
-   `(y₁, y₂)` and `(y₂, y₁)`.
-3. **Identity base change**: for any morphism `f : (A, A⁺) → (B, B⁺)` of complete Hausdorff sheafy
-   Huber pairs (not necessarily adic), pulling `f` back along `𝟙` gives a pullback square in
-   `AdicSpace`.
-4. **Empty factor**: pulling back along a morphism into a complete Hausdorff zero Huber pair gives
+1. *Relative $`p`-adic polydiscs*: for any prime $`p` and $`m, n : \mathbb{N}`, the completed tensor
+   product of $`\mathbb{Q}_p\langle X_1, \ldots, X_m\rangle` and
+   $`\mathbb{Q}_p\langle Y_1, \ldots, Y_n\rangle` over $`\mathbb{Q}_p` gives an unconditional
+   pullback square in {lean}`TauCeti.AdicSpace.{0}` whose projections are adic and locally of weakly
+   finite type.
+2. *Split two-adic self-product separating ordered sheets*: {lean}`ℚ_[2] × ℚ_[2]` is topologically
+   of finite type over {lean}`ℚ_[2]`, so its self-product over
+   $`\operatorname{Spa}(\mathbb{Q}_2, \mathbb{Z}_2)` is an unconditional pullback in
+   {lean}`TauCeti.AdicSpace.{0}`, and two distinct points $`y_1 \ne y_2` of
+   $`\operatorname{Spa}(\mathbb{Q}_2 \times \mathbb{Q}_2)` in the same fibre over
+   $`\operatorname{Spa}(\mathbb{Q}_2, \mathbb{Z}_2)` lift to distinct points $`z_1 \ne z_2` with
+   projections $`(y_1, y_2)` and $`(y_2, y_1)`.
+3. *Identity base change*: for any morphism $`f : (A, A^+) \to (B, B^+)` of complete Hausdorff
+   sheafy Huber pairs (not necessarily adic), pulling $`f` back along $`𝟙` gives a pullback square
+   in {name (full := TauCeti.AdicSpace)}`AdicSpace`.
+4. *Empty factor*: pulling back along a morphism into a complete Hausdorff zero Huber pair gives
    an empty pullback adic space.
 -/
 
@@ -44,7 +50,7 @@ namespace AffinoidPullbackChecks
 
 universe u
 
-/-- **Relative `p`-adic polydiscs**: `Spa(ℚ_[p]⟨X₁, …, Xₘ⟩) ×_{Spa ℚ_[p]} Spa(ℚ_[p]⟨Y₁, …, Yₙ⟩)`
+/-- *Relative `p`-adic polydiscs*: `Spa(ℚ_[p]⟨X₁, …, Xₘ⟩) ×_{Spa ℚ_[p]} Spa(ℚ_[p]⟨Y₁, …, Yₙ⟩)`
 is unconditionally a pullback in `AdicSpace.{0}`, with projections that are adic and locally of
 weakly finite type. -/
 example (p : ℕ) [Fact p.Prime] (m n : ℕ) :
@@ -85,7 +91,7 @@ example (p : ℕ) [Fact p.Prime] (m n : ℕ) :
     locallyOfWeaklyFiniteType_comapOfPair_completedTensor_inl hT hTU hn,
     locallyOfWeaklyFiniteType_comapOfPair_completedTensor_inr hU hTU hm⟩
 
-/-- **Split two-adic self-product**: `Spa(ℚ_[2] × ℚ_[2]) ×_{Spa ℚ_[2]} Spa(ℚ_[2] × ℚ_[2])` is an
+/-- *Split two-adic self-product*: `Spa(ℚ_[2] × ℚ_[2]) ×_{Spa ℚ_[2]} Spa(ℚ_[2] × ℚ_[2])` is an
 unconditional pullback in `AdicSpace.{0}`, and two distinct points `y₁ ≠ y₂` of
 `Spa(ℚ_[2] × ℚ_[2])` in the same fibre over `Spa(ℚ_[2], ℤ_[2])` lift to distinct points `z₁ ≠ z₂`
 of the self-product with projections `(y₁, y₂)` and `(y₂, y₁)`. -/
@@ -171,7 +177,7 @@ example :
   exact ⟨y₁, y₂, z₁, z₂, hy_ne, fun h ↦ hy_ne (by rw [← hz₁, h, hz₂]),
     hy₁₂, hz₁, hz₁', hz₂, hz₂'⟩
 
-/-- **Identity base change**: pulling any morphism of complete Hausdorff sheafy Huber pairs back
+/-- *Identity base change*: pulling any morphism of complete Hausdorff sheafy Huber pairs back
 along the identity yields a pullback square in `AdicSpace`, with no adicness assumption on `f`. -/
 example {A B : Type u}
     [CommRing A] [UniformSpace A] [IsUniformAddGroup A] [IsTopologicalRing A]
@@ -188,7 +194,7 @@ example {A B : Type u}
     (.of_existsUnique_desc (by simp) fun _ _ _ _ _ _ _ _ _ a _ hab ↦
       ⟨a, ⟨by simp, by simpa using hab⟩, fun _ ⟨hχ, _⟩ ↦ by simpa using hχ⟩)
 
-/-- **Empty factor**: pulling back along a morphism into a complete Hausdorff subsingleton Huber
+/-- *Empty factor*: pulling back along a morphism into a complete Hausdorff subsingleton Huber
 pair yields a pullback square in `AdicSpace` with empty underlying space. -/
 example {A B C : Type u}
     [CommRing A] [UniformSpace A] [IsUniformAddGroup A] [IsTopologicalRing A]

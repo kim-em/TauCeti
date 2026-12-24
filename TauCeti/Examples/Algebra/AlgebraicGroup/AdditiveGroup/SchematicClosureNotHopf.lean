@@ -17,40 +17,46 @@ import Mathlib.Algebra.Polynomial.Bivariate
 import Mathlib.Algebra.Polynomial.Degree.SmallDegree
 import Mathlib.Algebra.Polynomial.Div
 import Mathlib.LinearAlgebra.SymmetricAlgebra.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A closure ideal over a non-fraction field need not be a Hopf ideal
 
-For a Hopf `O`-algebra `B` and an ideal `I` of `K ⊗_O B`, the ideal `I^♮ = B ∩ I` of
-`TauCeti.SchematicClosure.closureIdeal` makes sense for any algebra `K` over any ring `O`. It is
-a Hopf ideal when `K` is the fraction field of `O` and the tensor square of `B ⧸ I^♮` is
-torsion-free over `O`, e.g. over a Dedekind domain
-(`TauCeti.SchematicClosure.closureIdeal_isHopfIdeal`), but not in general. This file records the
-standard counterexample: over `O = ℤ`, with `B = ℤ[x, y]` the coordinate ring of the
-additive group `𝔾ₐ²` and `K = ℚ(√2)`, the line `y = √2 x` is cut out by the Hopf ideal
-`I = (y − √2 x)` of `K ⊗_ℤ B`. The closure `I^♮` contains `y² − 2x²`, and it is killed both by
-the `K`-point `(1, √2)` of the line and by its Galois conjugate `(1, −√2)`. Their sum `(2, 0)`
-does not kill `y² − 2x²`, so `I^♮` is not a Hopf ideal of `B`.
+For a Hopf $`O`-algebra $`B` and an ideal $`I` of $`K \otimes_O B`, the ideal
+$`I^\natural = B \cap I` of {name}`TauCeti.SchematicClosure.closureIdeal` makes sense for any
+algebra $`K` over any ring $`O`. It is a Hopf ideal when $`K` is the fraction field of $`O` and the
+tensor square of $`B / I^\natural` is torsion-free over $`O`, e.g. over a Dedekind domain
+({name}`TauCeti.SchematicClosure.closureIdeal_isHopfIdeal`), but not in general. This file records
+the standard counterexample: over $`O = \mathbb{Z}`, with $`B = \mathbb{Z}[x, y]` the coordinate
+ring of the additive group $`\mathbb{G}_a^2` and $`K = \mathbb{Q}(\sqrt{2})`, the line
+$`y = \sqrt{2} x` is cut out by the Hopf ideal $`I = (y - \sqrt{2} x)` of
+$`K \otimes_{\mathbb{Z}} B`. The closure $`I^\natural` contains $`y^2 - 2x^2`, and it is killed both
+by the $`K`-point $`(1, \sqrt{2})` of the line and by its Galois conjugate $`(1, -\sqrt{2})`. Their
+sum $`(2, 0)` does not kill $`y^2 - 2x^2`, so $`I^\natural` is not a Hopf ideal of $`B`.
 
-The argument works for any commutative ring `K` with an element `s`, `s * s = 2`, and a ring
-endomorphism `σ` with `σ s = -s` (if `8 = 0` in `K`, then `8 ∈ I^♮` and the counit already
-fails). The Check takes `K = QuadraticAlgebra ℚ 2 0`, `s = ω` and `σ` the conjugation.
+The argument works for any commutative ring $`K` with an element $`s`, $`s \cdot s = 2`, and a ring
+endomorphism $`\sigma` with $`\sigma s = -s` (if $`8 = 0` in $`K`, then $`8 \in I^\natural` and the
+counit already fails). The Check takes {forward_lean}`K = QuadraticAlgebra ℚ 2 0`, $`s = \omega` and
+$`\sigma` the conjugation.
 
-When moreover `1` and `s` are linearly independent over `ℤ`, `I^♮` is exactly `(y² − 2x²)`, the
-ideal of the union of the line and its conjugate. Divide by `y² − 2x²`, monic in `y`: the
-remainder `r₀(x) + r₁(x) y` vanishes on the line, so `r₀(t) + s t r₁(t) = 0` in `K[t]`, and
-comparing coefficients gives `r₀ = r₁ = 0`.
+When moreover $`1` and $`s` are linearly independent over $`\mathbb{Z}`, $`I^\natural` is exactly
+$`(y^2 - 2x^2)`, the ideal of the union of the line and its conjugate. Divide by $`y^2 - 2x^2`,
+monic in $`y`: the remainder $`r_0(x) + r_1(x) y` vanishes on the line, so
+$`r_0(t) + s t r_1(t) = 0` in $`K[t]`, and comparing coefficients gives $`r_0 = r_1 = 0`.
 
 ## Main declarations
 
-* `TauCeti.AdditiveGroup.ClosureNotHopf.lineHopfIdeal`: the Hopf ideal `(y − s x)` of
-  `K ⊗_ℤ ℤ[x, y]`.
-* `TauCeti.AdditiveGroup.ClosureNotHopf.not_exists_hopfIdeal_closureIdeal_lineHopfIdeal`: its
-  closure ideal in `ℤ[x, y]` is not the ideal of any Hopf ideal.
-* `TauCeti.AdditiveGroup.ClosureNotHopf.not_exists_hopfIdeal_closureIdeal_sqrtTwo`: the Check
-  for `ℤ ⊂ ℚ(√2)`.
-* `TauCeti.AdditiveGroup.ClosureNotHopf.closureIdeal_lineHopfIdeal_eq`,
-  `TauCeti.AdditiveGroup.ClosureNotHopf.closureIdeal_sqrtTwo`: the closure ideal is `(y² − 2x²)`.
+* {forward}`TauCeti.AdditiveGroup.ClosureNotHopf.lineHopfIdeal`: the Hopf ideal $`(y - s x)` of
+  $`K \otimes_{\mathbb{Z}} \mathbb{Z}[x, y]`.
+* {forward}`TauCeti.AdditiveGroup.ClosureNotHopf.not_exists_hopfIdeal_closureIdeal_lineHopfIdeal`:
+  its closure ideal in $`\mathbb{Z}[x, y]` is not the ideal of any Hopf ideal.
+* {forward}`TauCeti.AdditiveGroup.ClosureNotHopf.not_exists_hopfIdeal_closureIdeal_sqrtTwo`: the
+  Check for $`\mathbb{Z} \subset \mathbb{Q}(\sqrt{2})`.
+* {forward}`TauCeti.AdditiveGroup.ClosureNotHopf.closureIdeal_lineHopfIdeal_eq`,
+  {forward}`TauCeti.AdditiveGroup.ClosureNotHopf.closureIdeal_sqrtTwo`: the closure ideal is
+  $`(y^2 - 2x^2)`.
 -/
 
 public section
@@ -61,26 +67,28 @@ namespace TauCeti.AdditiveGroup.ClosureNotHopf
 
 universe u
 
-/-- The coordinate ring `ℤ[x, y]` of the additive group `𝔾ₐ²` over `ℤ`. -/
+/-- The coordinate ring $`\mathbb{Z}[x, y]` of the additive group $`\mathbb{G}_a^2` over
+$`\mathbb{Z}`. -/
 abbrev PlaneCoordinateRing : Type := SymmetricAlgebra ℤ (Fin 2 → ℤ)
 
-/-- The first coordinate `x` of `𝔾ₐ²`. -/
+/-- The first coordinate $`x` of $`\mathbb{G}_a^2`. -/
 noncomputable abbrev planeX : PlaneCoordinateRing := ι ℤ _ (Pi.single 0 1)
 
-/-- The second coordinate `y` of `𝔾ₐ²`. -/
+/-- The second coordinate $`y` of $`\mathbb{G}_a^2`. -/
 noncomputable abbrev planeY : PlaneCoordinateRing := ι ℤ _ (Pi.single 1 1)
 
 variable {K : Type u} [CommRing K]
 
-/-- The equation `y − s x` of the line `y = s x`, in `K ⊗_ℤ ℤ[x, y]`. -/
+/-- The equation $`y - s x` of the line $`y = s x`, in $`K \otimes_{\mathbb{Z}} \mathbb{Z}[x, y]`.
+-/
 noncomputable def lineEquation (s : K) : K ⊗[ℤ] PlaneCoordinateRing :=
   (1 : K) ⊗ₜ planeY - s ⊗ₜ planeX
 
-/-- The defining formula of `lineEquation`. -/
+/-- The defining formula of {name}`lineEquation`. -/
 theorem lineEquation_def (s : K) : lineEquation s = (1 : K) ⊗ₜ planeY - s ⊗ₜ planeX := by
   rw [lineEquation]
 
-/-- The equation `y − s x` of the line is primitive. -/
+/-- The equation $`y - s x` of the line is primitive. -/
 theorem isPrimitiveElem_lineEquation (s : K) :
     Bialgebra.IsPrimitiveElem K (lineEquation s) := by
   have h : lineEquation s = (1 : K) ⊗ₜ planeY - s • ((1 : K) ⊗ₜ[ℤ] planeX) := by
@@ -88,37 +96,38 @@ theorem isPrimitiveElem_lineEquation (s : K) :
   rw [h]
   exact (isPrimitiveElem_ι _).one_tmul.sub ((isPrimitiveElem_ι _).one_tmul.smul s)
 
-/-- The Hopf ideal `(y − s x)` of `K ⊗_ℤ ℤ[x, y]`: the line `y = s x` is a subgroup of `𝔾ₐ²`. -/
+/-- The Hopf ideal $`(y - s x)` of $`K \otimes_{\mathbb{Z}} \mathbb{Z}[x, y]`: the line $`y = s x`
+is a subgroup of $`\mathbb{G}_a^2`. -/
 noncomputable def lineHopfIdeal (s : K) : HopfIdeal K (K ⊗[ℤ] PlaneCoordinateRing) :=
   HopfIdeal.ofPrimitive (isPrimitiveElem_lineEquation s)
 
-/-- The ideal underlying `lineHopfIdeal s` is the ideal generated by `y − s x`. -/
+/-- The ideal underlying {lean}`lineHopfIdeal s` is the ideal generated by $`y - s x`. -/
 @[simp]
 theorem lineHopfIdeal_toIdeal (s : K) :
     (lineHopfIdeal s).toIdeal = Ideal.span {lineEquation s} :=
   HopfIdeal.ofPrimitive_toIdeal _
 
-/-- The point `(x, y) ↦ (1, s)` of `𝔾ₐ²` with values in `K`. -/
+/-- The point $`(x, y) \mapsto (1, s)` of $`\mathbb{G}_a^2` with values in {lean}`K`. -/
 noncomputable def linePoint (s : K) : PlaneCoordinateRing →ₐ[ℤ] K :=
   SymmetricAlgebra.lift
     ((LinearMap.proj 0 : (Fin 2 → ℤ) →ₗ[ℤ] ℤ).smulRight (1 : K) +
       (LinearMap.proj 1 : (Fin 2 → ℤ) →ₗ[ℤ] ℤ).smulRight s)
 
-/-- The point `(1, s)` sends `ι v` to `v 0 + v 1 • s`. -/
+/-- The point $`(1, s)` sends $`\iota v` to {lean}`v 0 + v 1 • s`. -/
 theorem linePoint_ι (s : K) (v : Fin 2 → ℤ) : linePoint s (ι ℤ _ v) = v 0 + v 1 • s := by
   simp [linePoint]
 
-/-- The point `(1, s)` has `x`-coordinate `1`. -/
+/-- The point $`(1, s)` has $`x`-coordinate $`1`. -/
 @[simp]
 theorem linePoint_planeX (s : K) : linePoint s planeX = 1 := by
   simp [linePoint]
 
-/-- The point `(1, s)` has `y`-coordinate `s`. -/
+/-- The point $`(1, s)` has $`y`-coordinate {lean}`s`. -/
 @[simp]
 theorem linePoint_planeY (s : K) : linePoint s planeY = s := by
   simp [linePoint]
 
-/-- `y² − 2x²` lies in the closure of the line `y = s x` when `s * s = 2`. -/
+/-- $`y^2 - 2x^2` lies in the closure of the line $`y = s x` when $`s \cdot s = 2`. -/
 theorem mem_closureIdeal_lineHopfIdeal {s : K} (hs : s * s = 2) :
     planeY * planeY - 2 * (planeX * planeX) ∈
       SchematicClosure.closureIdeal K (lineHopfIdeal s).toIdeal := by
@@ -134,8 +143,8 @@ theorem mem_closureIdeal_lineHopfIdeal {s : K} (hs : s * s = 2) :
   simp only [hl, map_sub, map_mul, map_ofNat, RingHom.coe_coe]
   linear_combination (-(ι₂ planeX * ι₂ planeX)) * hc
 
-/-- A point of `𝔾ₐ²` with values in a commutative `K`-algebra `L` that lies on the line
-`y = s x` kills the closure of the line. -/
+/-- A point of $`\mathbb{G}_a^2` with values in a commutative {lean}`K`-algebra {lean}`L` that lies
+on the line $`y = s x` kills the closure of the line. -/
 theorem map_eq_zero_of_mem_closureIdeal {L : Type*} [CommRing L] [Algebra K L] (s : K)
     (φ : PlaneCoordinateRing →ₐ[ℤ] L) (hφ : φ planeY = s • φ planeX) {a : PlaneCoordinateRing}
     (ha : a ∈ SchematicClosure.closureIdeal K (lineHopfIdeal s).toIdeal) :
@@ -147,22 +156,23 @@ theorem map_eq_zero_of_mem_closureIdeal {L : Type*} [CommRing L] [Algebra K L] (
   have h := congrArg Φ hc
   simpa [Φ, lineEquation, hφ, Algebra.ofId_apply, Algebra.smul_def] using h.symm
 
-/-- The point `(1, s)` kills the closure of the line `y = s x`. -/
+/-- The point $`(1, s)` kills the closure of the line $`y = s x`. -/
 theorem linePoint_eq_zero_of_mem_closureIdeal (s : K) {a : PlaneCoordinateRing}
     (ha : a ∈ SchematicClosure.closureIdeal K (lineHopfIdeal s).toIdeal) :
     linePoint s a = 0 :=
   map_eq_zero_of_mem_closureIdeal s (linePoint s) (by simp) ha
 
-/-- A ring endomorphism `σ` of `K` carries the point `(1, s)` to `(1, σ s)`. -/
+/-- A ring endomorphism {lean}`σ` of {lean}`K` carries the point $`(1, s)` to {lean}`(1, σ s)`. -/
 theorem comp_linePoint (s : K) (σ : K →+* K) :
     (σ.toIntAlgHom).comp (linePoint s) = linePoint (σ s) := by
   refine SymmetricAlgebra.algHom_ext (LinearMap.ext fun v ↦ ?_)
   simp [linePoint]
 
-/-- **The closure of a line need not be a Hopf ideal.** If `K` contains `s` with `s * s = 2` and
-has a ring endomorphism `σ` with `σ s = -s`, the closure ideal in `ℤ[x, y]` of the Hopf ideal
-`(y − s x)` of `K ⊗_ℤ ℤ[x, y]` is not a Hopf ideal: it is killed by the points `(1, s)` and
-`(1, -s)` but not by their sum `(2, 0)`, unless `8 = 0` in `K`, when it contains `8`. -/
+/-- *The closure of a line need not be a Hopf ideal.* If {lean}`K` contains {lean}`s` with
+$`s \cdot s = 2` and has a ring endomorphism {lean}`σ` with {lean}`σ s = -s`, the closure ideal in
+$`\mathbb{Z}[x, y]` of the Hopf ideal $`(y - s x)` of $`K \otimes_{\mathbb{Z}} \mathbb{Z}[x, y]` is
+not a Hopf ideal: it is killed by the points $`(1, s)` and $`(1, -s)` but not by their sum
+$`(2, 0)`, unless $`8 = 0` in {lean}`K`, when it contains $`8`. -/
 theorem not_exists_hopfIdeal_closureIdeal_lineHopfIdeal {s : K} (hs : s * s = 2)
     (σ : K →+* K) (hσ : σ s = -s) :
     ¬∃ J : HopfIdeal ℤ PlaneCoordinateRing,
@@ -204,9 +214,11 @@ theorem not_exists_hopfIdeal_closureIdeal_lineHopfIdeal {s : K} (hs : s * s = 2)
   exact h8 h
 
 open QuadraticAlgebra in
-/-- **Check: over `ℤ ⊂ ℚ(√2)` the closure of the line `y = √2 x` is not a Hopf ideal.** With
-`ℚ(√2) = QuadraticAlgebra ℚ 2 0`, `√2 = ω` and the Galois conjugation `star`, the closure ideal
-in `ℤ[x, y]` of the Hopf ideal `(y − √2 x)` of `ℚ(√2) ⊗_ℤ ℤ[x, y]` is not a Hopf ideal. -/
+/-- *Check: over $`\mathbb{Z} \subset \mathbb{Q}(\sqrt{2})` the closure of the line
+$`y = \sqrt{2} x` is not a Hopf ideal.* With $`\mathbb{Q}(\sqrt{2}) =`
+{lean}`QuadraticAlgebra ℚ 2 0`, $`\sqrt{2} = \omega` and the Galois conjugation {name}`star`, the
+closure ideal in $`\mathbb{Z}[x, y]` of the Hopf ideal $`(y - \sqrt{2} x)` of
+$`\mathbb{Q}(\sqrt{2}) \otimes_{\mathbb{Z}} \mathbb{Z}[x, y]` is not a Hopf ideal. -/
 theorem not_exists_hopfIdeal_closureIdeal_sqrtTwo :
     ¬∃ J : HopfIdeal ℤ PlaneCoordinateRing,
       J.toIdeal = SchematicClosure.closureIdeal (QuadraticAlgebra ℚ 2 0)
@@ -214,45 +226,46 @@ theorem not_exists_hopfIdeal_closureIdeal_sqrtTwo :
   not_exists_hopfIdeal_closureIdeal_lineHopfIdeal (by ext <;> simp) (starRingEnd _)
     (by ext <;> simp [starRingEnd_apply])
 
-/-! ### The closure ideal is `(y² − 2x²)` -/
+/-! ### The closure ideal is $`(y^2 - 2x^2)` -/
 
 section Equation
 
 open Polynomial
 
-/-- The comparison `ℤ[x, y] ≃ ℤ[X][Y]`, `x ↦ X`, `y ↦ Y`. -/
+/-- The comparison $`\mathbb{Z}[x, y] \simeq \mathbb{Z}[X][Y]`, $`x \mapsto X`, $`y \mapsto Y`. -/
 private noncomputable def polyPolyEquiv : PlaneCoordinateRing ≃ₐ[ℤ] ℤ[X][X] :=
   (SymmetricAlgebra.equivMvPolynomial (Pi.basisFun ℤ (Fin 2))).trans
     (Bivariate.equivMvPolynomial ℤ).symm
 
-/-- `polyPolyEquiv` sends `x` to `X`. -/
+/-- {name}`polyPolyEquiv` sends $`x` to {name}`X`. -/
 private theorem polyPolyEquiv_planeX : polyPolyEquiv planeX = C X := by
   rw [polyPolyEquiv, AlgEquiv.trans_apply, planeX, ← Pi.basisFun_apply,
     equivMvPolynomial_ι_apply, Bivariate.equivMvPolynomial_symm_X_0]
 
-/-- `polyPolyEquiv` sends `y` to `Y`. -/
+/-- {name}`polyPolyEquiv` sends $`y` to $`Y`. -/
 private theorem polyPolyEquiv_planeY : polyPolyEquiv planeY = X := by
   rw [polyPolyEquiv, AlgEquiv.trans_apply, planeY, ← Pi.basisFun_apply,
     equivMvPolynomial_ι_apply, Bivariate.equivMvPolynomial_symm_X_1]
 
-/-- `polyPolyEquiv` sends `y² − 2x²` to the monic polynomial `Y² − 2X²` in `Y`. -/
+/-- {name}`polyPolyEquiv` sends $`y^2 - 2x^2` to the monic polynomial $`Y^2 - 2X^2` in $`Y`. -/
 private theorem polyPolyEquiv_lineClosureEquation :
     polyPolyEquiv (planeY * planeY - 2 * (planeX * planeX)) = X ^ 2 - C (2 * X ^ 2) := by
   simp [polyPolyEquiv_planeX, polyPolyEquiv_planeY, sq, C_mul, map_ofNat]
 
-/-- Restriction of polynomials in `x`, `y` to the line `y = s x`, as polynomials in `x`. -/
+/-- Restriction of polynomials in $`x`, $`y` to the line $`y = s x`, as polynomials in $`x`. -/
 private noncomputable def restrictLine (s : K) : ℤ[X][X] →+* K[X] :=
   eval₂RingHom (mapRingHom (Int.castRingHom K)) (C s * X)
 
-/-- `Y² − 2X²` vanishes on the line `y = s x` when `s * s = 2`. -/
+/-- $`Y^2 - 2X^2` vanishes on the line $`y = s x` when $`s \cdot s = 2`. -/
 private theorem restrictLine_lineClosureEquation {s : K} (hs : s * s = 2) :
     restrictLine s (X ^ 2 - C (2 * X ^ 2)) = 0 := by
   have hC : C s * C s = (2 : K[X]) := by rw [← C_mul, hs, map_ofNat]
   simp [restrictLine, eval₂_pow]
   linear_combination (X ^ 2 : K[X]) * hC
 
-/-- If `1` and `s` are `ℤ`-linearly independent in `K`, then `f₀ + s x f₁ = 0` in `K[x]` for
-integer polynomials `f₀`, `f₁` only when both vanish. -/
+/-- If $`1` and {lean}`s` are $`\mathbb{Z}`-linearly independent in {lean}`K`, then
+$`f_0 + s x f_1 = 0` in $`K[x]` for integer polynomials {lean}`f₀`, {lean}`f₁` only when both
+vanish. -/
 private theorem eq_zero_of_map_add_mul_eq_zero {s : K}
     (hs : ∀ m n : ℤ, (m : K) + n * s = 0 → m = 0 ∧ n = 0) {f₀ f₁ : ℤ[X]}
     (h : f₀.map (Int.castRingHom K) + C s * (f₁.map (Int.castRingHom K) * X) = 0) :
@@ -267,9 +280,10 @@ private theorem eq_zero_of_map_add_mul_eq_zero {s : K}
     | succ n => simpa using (hs _ _ (hc n)).1
   · simpa using (hs _ _ (hc n)).2
 
-/-- **The closure of the line `y = s x` is `(y² − 2x²)`.** If `s * s = 2` and `1`, `s` are
-`ℤ`-linearly independent in `K`, the closure ideal in `ℤ[x, y]` of the Hopf ideal `(y − s x)` of
-`K ⊗_ℤ ℤ[x, y]` is generated by `y² − 2x²`. -/
+/-- *The closure of the line $`y = s x` is $`(y^2 - 2x^2)`.* If $`s \cdot s = 2` and $`1`, {lean}`s`
+are $`\mathbb{Z}`-linearly independent in {lean}`K`, the closure ideal in $`\mathbb{Z}[x, y]` of the
+Hopf ideal $`(y - s x)` of $`K \otimes_{\mathbb{Z}} \mathbb{Z}[x, y]` is generated by $`y^2 - 2x^2`.
+-/
 theorem closureIdeal_lineHopfIdeal_eq {s : K} (hs : s * s = 2)
     (hind : ∀ m n : ℤ, (m : K) + n * s = 0 → m = 0 ∧ n = 0) :
     SchematicClosure.closureIdeal K (lineHopfIdeal s).toIdeal =
@@ -306,7 +320,8 @@ theorem closureIdeal_lineHopfIdeal_eq {s : K} (hs : s * s = 2)
     exact mem_closureIdeal_lineHopfIdeal hs
 
 open QuadraticAlgebra in
-/-- **Check: over `ℤ ⊂ ℚ(√2)` the closure of the line `y = √2 x` is `(y² − 2x²)`.** -/
+/-- *Check: over $`\mathbb{Z} \subset \mathbb{Q}(\sqrt{2})` the closure of the line
+$`y = \sqrt{2} x` is $`(y^2 - 2x^2)`.* -/
 theorem closureIdeal_sqrtTwo :
     SchematicClosure.closureIdeal (QuadraticAlgebra ℚ 2 0)
         (lineHopfIdeal (ω : QuadraticAlgebra ℚ 2 0)).toIdeal =

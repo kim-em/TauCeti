@@ -7,32 +7,42 @@ module
 
 public import Mathlib.NumberTheory.Real.Irrational
 public import TauCeti.Algebra.AlgebraicGroup.DeligneTorus.Weight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A weight decomposition along irrational lines
 
-On `V = ℚ²`, the real line `ℝ · (1, √2)` of `ℝ ⊗[ℚ] V` contains no nonzero rational vector, so
-it is not the scalar extension of a `ℚ`-subspace of `V`. By the rational weight criterion, a
-representation of the Deligne torus on `ℝ ⊗[ℚ] ℚ²` with this line as one of its weight components
-has a weight cocharacter that is not defined over `ℚ`. This file proves only this conditional
-statement: it does not construct a representation of `S` with such a weight component.
+On $`V = \mathbb{Q}^2`, the real line $`\mathbb{R} \cdot (1, \sqrt{2})` of
+$`\mathbb{R} \otimes_{\mathbb{Q}} V` contains no nonzero rational vector, so it is not the scalar
+extension of a $`\mathbb{Q}`-subspace of $`V`. By the rational weight criterion, a representation of
+the Deligne torus on $`\mathbb{R} \otimes_{\mathbb{Q}} \mathbb{Q}^2` with this line as one of its
+weight components has a weight cocharacter that is not defined over $`\mathbb{Q}`. This file proves
+only this conditional statement: it does not construct a representation of $`S` with such a weight
+component.
 
 ## Main results
 
-* `TauCeti.DeligneTorus.not_exists_baseChange_eq_span_singleton_sqrtTwoVector`: the line
-  `ℝ · (1, √2)` is not the scalar extension of a `ℚ`-subspace of `ℚ²`.
-* `TauCeti.DeligneTorus.not_exists_weightComodule_eq_of_weightComponent_eq_span`: a
-  representation of `S` with this line as a weight component has a weight not defined over `ℚ`.
+* {forward}`TauCeti.DeligneTorus.not_exists_baseChange_eq_span_singleton_sqrtTwoVector`: the line
+  $`\mathbb{R} \cdot (1, \sqrt{2})` is not the scalar extension of a $`\mathbb{Q}`-subspace of
+  $`\mathbb{Q}^2`.
+* {forward}`TauCeti.DeligneTorus.not_exists_weightComodule_eq_of_weightComponent_eq_span`: a
+  representation of $`S` with this line as a weight component has a weight not defined over
+  $`\mathbb{Q}`.
 
 ## TODO
 
-* Construct a concrete non-example: the representation `h` of `S` on `ℝ ⊗[ℚ] ℚ²`
-  acting trivially on `ℝ · (1, √2)` and through the norm `z ↦ z * conj z` on `ℝ · (1, -√2)`,
-  and show that its part of weight `0` is `ℝ · (1, √2)`.
+* Construct a concrete non-example: the representation $`h` of $`S` on
+  $`\mathbb{R} \otimes_{\mathbb{Q}} \mathbb{Q}^2` acting trivially on
+  $`\mathbb{R} \cdot (1, \sqrt{2})` and through the norm $`z \mapsto z \cdot \operatorname{conj}(z)`
+  on $`\mathbb{R} \cdot (1, -\sqrt{2})`, and show that its part of weight $`0` is
+  $`\mathbb{R} \cdot (1, \sqrt{2})`.
 
 ## References
 
-* J. S. Milne, *Introduction to Shimura varieties*, §2, *Homomorphisms `S → GL(V)`*, p. 26.
+* J. S. Milne, _Introduction to Shimura varieties_, §2, _Homomorphisms
+  $`S \to \operatorname{GL}(V)`_, p. 26.
 -/
 
 public section
@@ -41,12 +51,14 @@ open scoped LaurentPolynomial TensorProduct
 
 namespace TauCeti.DeligneTorus
 
-/-- The vector `(1, √2) = 1 ⊗ e₀ + √2 ⊗ e₁` of `ℝ ⊗[ℚ] ℚ²`. -/
+/-- The vector $`(1, \sqrt{2}) = 1 \otimes e_0 + \sqrt{2} \otimes e_1` of
+$`\mathbb{R} \otimes_{\mathbb{Q}} \mathbb{Q}^2`. -/
 noncomputable def sqrtTwoVector : ℝ ⊗[ℚ] (Fin 2 → ℚ) :=
   (1 : ℝ) ⊗ₜ Pi.single 0 1 + (√2 : ℝ) ⊗ₜ Pi.single 1 1
 
-/-- **The line `ℝ · (1, √2)` is not defined over `ℚ`**: it is not the scalar extension of any
-`ℚ`-subspace of `ℚ²`, since it contains no nonzero rational vector. -/
+/-- *The line $`\mathbb{R} \cdot (1, \sqrt{2})` is not defined over $`\mathbb{Q}`*: it is not the
+scalar extension of any $`\mathbb{Q}`-subspace of $`\mathbb{Q}^2`, since it contains no nonzero
+rational vector. -/
 theorem not_exists_baseChange_eq_span_singleton_sqrtTwoVector :
     ¬ ∃ U : Submodule ℚ (Fin 2 → ℚ), U.baseChange ℝ = Submodule.span ℝ {sqrtTwoVector} := by
   rintro ⟨U, hU⟩
@@ -80,9 +92,10 @@ theorem not_exists_baseChange_eq_span_singleton_sqrtTwoVector :
   exact irrational_sqrt_two ⟨u 1 / u 0, by
     rw [Rat.cast_div, ← h1, ← h0, mul_div_cancel_left₀ _ ht0]⟩
 
-/-- **A weight along an irrational line is not defined over `ℚ`.** If a representation of the
-Deligne torus on `ℝ ⊗[ℚ] ℚ²` has the line `ℝ · (1, √2)` as its part of some weight `n`, then its
-weight cocharacter is not the scalar extension of a representation of `𝔾ₘ` on `ℚ²`. -/
+/-- *A weight along an irrational line is not defined over $`\mathbb{Q}`.* If a representation of
+the Deligne torus on $`\mathbb{R} \otimes_{\mathbb{Q}} \mathbb{Q}^2` has the line
+$`\mathbb{R} \cdot (1, \sqrt{2})` as its part of some weight {lean}`n`, then its weight cocharacter
+is not the scalar extension of a representation of $`\mathbb{G}_m` on $`\mathbb{Q}^2`. -/
 theorem not_exists_weightComodule_eq_of_weightComponent_eq_span
     (ρ : Comodule ℝ S (ℝ ⊗[ℚ] (Fin 2 → ℚ))) {n : ℤ}
     (hn : weightComponent (ℝ ⊗[ℚ] (Fin 2 → ℚ)) n = Submodule.span ℝ {sqrtTwoVector}) :

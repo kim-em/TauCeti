@@ -8,18 +8,20 @@ module
 import Mathlib.Algebra.Polynomial.FieldDivision
 import TauCeti.AlgebraicGeometry.AdicSpace.Spa.RationalSubset.Discrete
 
+set_option doc.verso true
+
 /-!
 # Examples: rational covers of a discrete adic spectrum
 
-`TauCeti.ValuationSpectrum.span_eq_top_of_rationalSubset_subset_iUnion` needs the covering
-hypothesis. Over the discrete ring `k[X]` with plus ring `k`, the single rational subset
-`R(1, X/X) = {|X| ≥ 1}` does not cover `R(1/1) = Spa(k[X], k)`: the trivial valuation with support
-`(X)` lies in the second and not in the first. Correspondingly, `X` does not generate the unit ideal
-of `k[X]`, the localization of `k[X]` at `1`.
+{name}`TauCeti.ValuationSpectrum.span_eq_top_of_rationalSubset_subset_iUnion` needs the covering
+hypothesis. Over the discrete ring $`k[X]` with plus ring $`k`, the single rational subset
+$`R(1, X/X) = \{|X| \ge 1\}` does not cover $`R(1/1) = \operatorname{Spa}(k[X], k)`: the trivial
+valuation with support $`(X)` lies in the second and not in the first. Correspondingly, $`X` does
+not generate the unit ideal of $`k[X]`, the localization of $`k[X]` at $`1`.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Theorem 8.28, case (c).
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Theorem 8.28, case (c).
 -/
 
 open Polynomial TauCeti.ValuationSpectrum

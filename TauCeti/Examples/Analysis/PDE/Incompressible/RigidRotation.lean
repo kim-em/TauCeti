@@ -9,22 +9,27 @@ public import TauCeti.Analysis.PDE.Incompressible.CircularFlow
 import TauCeti.Analysis.Calculus.Gradient
 import TauCeti.Analysis.InnerProductSpace.Laplacian.Basic
 import TauCeti.Analysis.PDE.Incompressible.CauchyFormula
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks: rigid rotation of the plane
 
-On an oriented plane with rotation `J` by `π/2`, the rigid rotation `u x = J x` with pressure
-`p x = ‖x‖² / 2` is a stationary solution of the Euler equations: `(u·∇)u = J (J x) = −x = −∇p`
-(`Orientation.add_fderiv_rightAngleRotation_add_gradient_eq_zero`), and `u` is divergence-free
-(`Orientation.trace_rightAngleRotation`). Its scalar vorticity is `2`
-(`Orientation.scalarVorticity_rightAngleRotation`), the sign fixed by the convention
-`ω = ∂₁u₂ − ∂₂u₁` for the counterclockwise rotation `(−x₂, x₁)`. The flow satisfies the hypotheses
-of the pressure Poisson equation `−Δp = trace ((∇u)²)`, and the two sides, computed independently,
-are both `−2`: the Laplacian of `‖x‖² / 2` is the dimension of the plane, and `J² = −1`.
+On an oriented plane with rotation $`J` by $`\pi/2`, the rigid rotation $`u(x) = J x` with pressure
+$`p(x) = \|x\|^2 / 2` is a stationary solution of the Euler equations:
+$`(u \cdot \nabla) u = J(J x) = -x = -\nabla p`
+({forward}`Orientation.add_fderiv_rightAngleRotation_add_gradient_eq_zero`), and $`u` is
+divergence-free ({name}`Orientation.trace_rightAngleRotation`). Its scalar vorticity is $`2`
+({name}`Orientation.scalarVorticity_rightAngleRotation`), the sign fixed by the convention
+$`\omega = \partial_1 u_2 - \partial_2 u_1` for the counterclockwise rotation $`(-x_2, x_1)`. The
+flow satisfies the hypotheses of the pressure Poisson equation
+$`-\Delta p = \operatorname{trace}((\nabla u)^2)`, and the two sides, computed independently, are
+both $`-2`: the Laplacian of $`\|x\|^2 / 2` is the dimension of the plane, and $`J^2 = -1`.
 
-The flow map at time `t` is the rotation by the angle `t`
-(`Orientation.isFlowOn_rightAngleRotation`). The flow satisfies the hypotheses of the conservation
-of the scalar vorticity along trajectories.
+The flow map at time $`t` is the rotation by the angle $`t`
+({forward}`Orientation.isFlowOn_rightAngleRotation`). The flow satisfies the hypotheses of the
+conservation of the scalar vorticity along trajectories.
 -/
 
 public section
@@ -44,8 +49,8 @@ attribute [local instance] FiniteDimensional.of_fact_finrank_eq_two
 private theorem gradient_norm_sq_div_two (x : E) : ∇ (fun y : E ↦ (‖y‖ ^ 2 / 2 : ℝ)) x = x := by
   simpa [div_eq_inv_mul] using TauCeti.gradient_mul_norm_sq_add (E := E) 1 0 x
 
-/-- **Rigid rotation solves the Euler equations.** The stationary velocity `u x = J x` with
-pressure `p x = ‖x‖² / 2` satisfies `∂ₜu + (u·∇)u + ∇p = 0` everywhere. -/
+/-- *Rigid rotation solves the Euler equations.* The stationary velocity $`u(x) = J x` with pressure
+$`p(x) = \|x\|^2 / 2` satisfies $`\partial_t u + (u \cdot \nabla) u + \nabla p = 0` everywhere. -/
 theorem add_fderiv_rightAngleRotation_add_gradient_eq_zero (t : ℝ) (x : E) :
     deriv (fun _ : ℝ ↦ J x) t + fderiv ℝ J x (J x) + ∇ (fun y : E ↦ (‖y‖ ^ 2 / 2 : ℝ)) x = 0 := by
   simp [LinearIsometryEquiv.fderiv, gradient_norm_sq_div_two]
@@ -80,8 +85,8 @@ example (x : E) :
     ContinuousLinearMap.toLinearMap_neg, map_neg, ContinuousLinearMap.coe_id, LinearMap.trace_id,
     (Fact.out : finrank ℝ E = 2), Nat.cast_ofNat]
 
-/-- **The flow of the rigid rotation.** The flow map at time `t` of the velocity `u x = J x` is the
-rotation by the angle `t`. This is the circular flow with constant angular velocity `1`. -/
+/-- *The flow of the rigid rotation.* The flow map at time $`t` of the velocity $`u(x) = J x` is the
+rotation by the angle $`t`. This is the circular flow with constant angular velocity $`1`. -/
 theorem isFlowOn_rightAngleRotation (b : ℝ) :
     TauCeti.IsFlowOn (fun _ : ℝ ↦ J) (fun t x ↦ o.rotation (t : Real.Angle) x) 0 b := by
   have h : o.circularFlow (fun _ ↦ 1) = J := by

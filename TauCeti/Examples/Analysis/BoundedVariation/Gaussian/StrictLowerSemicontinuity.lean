@@ -13,20 +13,28 @@ import TauCeti.Probability.Distributions.Gaussian.Basic
 import TauCeti.Probability.Distributions.Gaussian.DecimalBounds
 import TauCeti.Probability.Distributions.Gaussian.SmallBall
 import TauCeti.Probability.Distributions.Gaussian.Smooth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The lower semicontinuity of the Gaussian perimeter can be strict
 
-On the line, let `U_k = (−1, 1) ∪ (1 + 1/(k + 2), 2)` (`U k`). The sets `U_k` converge to `(−1, 2)`
-in `L¹(γ)` (`tendsto_gaussianReal_symmDiff_U`), and their Gaussian perimeters, the sums of `φ` over
-the four endpoints (`gaussianPerimeter_U`), converge to `3 φ(1) + φ(2) ≈ 0.779903`
-(`tendsto_gaussianPerimeter_U`,
-`abs_three_mul_gaussianPDFReal_one_add_gaussianPDFReal_two_sub_lt`), while
-`P_γ((−1, 2)) = φ(1) + φ(2) ≈ 0.295962` (`gaussianPerimeter_Ioo_neg_one_two`,
-`abs_gaussianPDFReal_one_add_gaussianPDFReal_two_sub_lt`). So the inequality
-`P_γ(U) ≤ liminf P_γ(U_k)` of lower semicontinuity can be strict
-(`gaussianPerimeter_Ioo_neg_one_two_lt`): the two boundary points `1` and `1 + 1/(k + 2)` merge in
-the limit into a point of density one.
+On the line, let $`U_k = (-1, 1) \cup (1 + 1/(k + 2), 2)`
+({forward_lean (ns := TauCeti.Examples.GaussianStrictLsc)}`U k`). The sets $`U_k` converge to
+$`(-1, 2)` in $`L^1(\gamma)`
+({forward (full := TauCeti.Examples.GaussianStrictLsc.tendsto_gaussianReal_symmDiff_U)}`tendsto_gaussianReal_symmDiff_U`),
+and their Gaussian perimeters, the sums of $`\varphi` over the four endpoints
+({forward (full := TauCeti.Examples.GaussianStrictLsc.gaussianPerimeter_U)}`gaussianPerimeter_U`),
+converge to $`3 \varphi(1) + \varphi(2) \approx 0.779903`
+({forward (full := TauCeti.Examples.GaussianStrictLsc.tendsto_gaussianPerimeter_U)}`tendsto_gaussianPerimeter_U`,
+{forward (full := TauCeti.Examples.GaussianStrictLsc.abs_three_mul_gaussianPDFReal_one_add_gaussianPDFReal_two_sub_lt)}`abs_three_mul_gaussianPDFReal_one_add_gaussianPDFReal_two_sub_lt`),
+while $`P_{\gamma}((-1, 2)) = \varphi(1) + \varphi(2) \approx 0.295962`
+({forward (full := TauCeti.Examples.GaussianStrictLsc.gaussianPerimeter_Ioo_neg_one_two)}`gaussianPerimeter_Ioo_neg_one_two`,
+{forward (full := TauCeti.Examples.GaussianStrictLsc.abs_gaussianPDFReal_one_add_gaussianPDFReal_two_sub_lt)}`abs_gaussianPDFReal_one_add_gaussianPDFReal_two_sub_lt`).
+So the inequality $`P_{\gamma}(U) \le \liminf P_{\gamma}(U_k)` of lower semicontinuity can be strict
+({forward (full := TauCeti.Examples.GaussianStrictLsc.gaussianPerimeter_Ioo_neg_one_two_lt)}`gaussianPerimeter_Ioo_neg_one_two_lt`):
+the two boundary points $`1` and $`1 + 1/(k + 2)` merge in the limit into a point of density one.
 -/
 
 public section
@@ -40,7 +48,7 @@ namespace TauCeti.Examples.GaussianStrictLsc
 
 open TauCeti TauCeti.Real
 
-/-- The sets `U_k = (−1, 1) ∪ (1 + 1/(k + 2), 2)`. -/
+/-- The sets $`U_k = (-1, 1) \cup (1 + 1/(k + 2), 2)`. -/
 def U (k : ℕ) : Set ℝ :=
   Ioo (-1) 1 ∪ Ioo (1 + 1 / ((k : ℝ) + 2)) 2
 
@@ -58,8 +66,8 @@ private theorem endpoint_lt_two (k : ℕ) : 1 + 1 / ((k : ℝ) + 2) < 2 := by
     linarith
   linarith
 
-/-- **`P_γ(U_k) = φ(−1) + φ(1) + φ(1 + 1/(k + 2)) + φ(2)`**: the essential boundary of `U_k` is
-its four endpoints. -/
+/-- *$`P_{\gamma}(U_k) = \varphi(-1) + \varphi(1) + \varphi(1 + 1/(k + 2)) + \varphi(2)`*: the
+essential boundary of $`U_k` is its four endpoints. -/
 theorem gaussianPerimeter_U (k : ℕ) :
     gaussianPerimeter (U k) =
       ENNReal.ofReal (gaussianPDFReal 0 1 (-1)) + ENNReal.ofReal (gaussianPDFReal 0 1 1) +
@@ -90,7 +98,7 @@ private theorem tendsto_one_div_add_two :
   simp only [Function.comp_apply, Nat.cast_add, Nat.cast_one]
   ring_nf
 
-/-- `P_γ((−1, 2)) = φ(1) + φ(2)`. -/
+/-- $`P_{\gamma}((-1, 2)) = \varphi(1) + \varphi(2)`. -/
 theorem gaussianPerimeter_Ioo_neg_one_two :
     gaussianPerimeter (Ioo (-1 : ℝ) 2) =
       ENNReal.ofReal (gaussianPDFReal 0 1 1 + gaussianPDFReal 0 1 2) := by
@@ -99,7 +107,7 @@ theorem gaussianPerimeter_Ioo_neg_one_two :
     ENNReal.ofReal_add (gaussianPDFReal_nonneg _ _ _) (gaussianPDFReal_nonneg _ _ _)]
   norm_num
 
-/-- **The perimeters converge to `3 φ(1) + φ(2)`.** -/
+/-- *The perimeters converge to $`3 \varphi(1) + \varphi(2)`.* -/
 theorem tendsto_gaussianPerimeter_U :
     Tendsto (fun k => gaussianPerimeter (U k)) atTop
       (𝓝 (ENNReal.ofReal (3 * gaussianPDFReal 0 1 1 + gaussianPDFReal 0 1 2))) := by
@@ -123,7 +131,7 @@ theorem tendsto_gaussianPerimeter_U :
     ← ENNReal.ofReal_add (by positivity) h0, ← ENNReal.ofReal_add (by positivity) h2]
   ring_nf
 
-/-- **`U_k → (−1, 2)` in `L¹(γ)`**: the symmetric difference is `[1, 1 + 1/(k + 2)]`. -/
+/-- *$`U_k \to (-1, 2)` in $`L^1(\gamma)`*: the symmetric difference is $`[1, 1 + 1/(k + 2)]`. -/
 theorem tendsto_gaussianReal_symmDiff_U :
     Tendsto (fun k => gaussianReal 0 1 (U k ∆ Ioo (-1) 2)) atTop (𝓝 0) := by
   have hsub : ∀ k, U k ∆ Ioo (-1) 2 ⊆ Icc 1 (1 + 1 / ((k : ℝ) + 2)) := fun k x hx => by
@@ -153,8 +161,9 @@ theorem tendsto_gaussianReal_symmDiff_U :
     exact (ENNReal.continuous_ofReal.tendsto _).comp (tendsto_one_div_add_two.div_const _)
   exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hδ (fun _ => zero_le) hle
 
-/-- **The inequality of lower semicontinuity is strict here**: `P_γ((−1, 2)) = φ(1) + φ(2)` is
-smaller than the limit `3 φ(1) + φ(2)` of `P_γ(U_k)`. -/
+/-- *The inequality of lower semicontinuity is strict here*:
+$`P_{\gamma}((-1, 2)) = \varphi(1) + \varphi(2)` is smaller than the limit
+$`3 \varphi(1) + \varphi(2)` of $`P_{\gamma}(U_k)`. -/
 theorem gaussianPerimeter_Ioo_neg_one_two_lt :
     gaussianPerimeter (Ioo (-1 : ℝ) 2) <
       ENNReal.ofReal (3 * gaussianPDFReal 0 1 1 + gaussianPDFReal 0 1 2) := by
@@ -163,7 +172,7 @@ theorem gaussianPerimeter_Ioo_neg_one_two_lt :
   rw [gaussianPerimeter_Ioo_neg_one_two, ENNReal.ofReal_lt_ofReal_iff (by positivity)]
   linarith
 
-/-- `3 φ(1) + φ(2) ≈ 0.779903`, to within `5 · 10⁻⁷`. -/
+/-- $`3 \varphi(1) + \varphi(2) \approx 0.779903`, to within $`5 \cdot 10^{-7}`. -/
 theorem abs_three_mul_gaussianPDFReal_one_add_gaussianPDFReal_two_sub_lt :
     |3 * gaussianPDFReal 0 1 1 + gaussianPDFReal 0 1 2 - 0.779903| < 5e-7 := by
   obtain ⟨h1, h1'⟩ := Probability.gaussianPDFReal_zero_one_one_mem_Ioo
@@ -171,7 +180,7 @@ theorem abs_three_mul_gaussianPDFReal_one_add_gaussianPDFReal_two_sub_lt :
   rw [abs_sub_lt_iff]
   constructor <;> linarith
 
-/-- `φ(1) + φ(2) ≈ 0.295962`, to within `5 · 10⁻⁷`. -/
+/-- $`\varphi(1) + \varphi(2) \approx 0.295962`, to within $`5 \cdot 10^{-7}`. -/
 theorem abs_gaussianPDFReal_one_add_gaussianPDFReal_two_sub_lt :
     |gaussianPDFReal 0 1 1 + gaussianPDFReal 0 1 2 - 0.295962| < 5e-7 := by
   obtain ⟨h1, h1'⟩ := Probability.gaussianPDFReal_zero_one_one_mem_Ioo

@@ -9,17 +9,21 @@ import Mathlib.Algebra.Polynomial.Derivative
 import TauCeti.Algebra.Polynomial.ExpDerivFactor
 import TauCeti.RingTheory.PowerSeries.Exp.Derivative
 
-/-!
-# Examples for the operator `(D + c) ^ m` on polynomials
+set_option doc.verso true
 
-Normalisation checks for `Polynomial.expDerivFactor` and the derivatives of exponential
+/-!
+# Examples for the operator $`(D + c)^m` on polynomials
+
+Normalisation checks for {name}`Polynomial.expDerivFactor` and the derivatives of exponential
 polynomials:
 
-* `expDerivFactor c 1 X = 1 + c X`; with the wrong sign `(D - c)` it would be `1 - c X`, which
-  differs already for `c = 1` over `ℚ`.
-* `expDerivFactor 0 m P` is the `m`-th derivative of `P`: `expDerivFactor 0 2 (X ^ 3) = 6 X`.
-* `expDerivFactor c m 1 = c ^ m`, a constant: the derivative of a constant contributes nothing.
-* Over `ℚ`, the derivative of `X exp (2 X)` is `(1 + 2 X) exp (2 X)`.
+* $`\operatorname{expDerivFactor}(c, 1, X) = 1 + c(X)`; with the wrong sign $`(D - c)` it would be
+  $`1 - c(X)`, which differs already for $`c = 1` over $`\mathbb{Q}`.
+* $`\operatorname{expDerivFactor}(0, m, P)` is the $`m`-th derivative of $`P`:
+  $`\operatorname{expDerivFactor}(0, 2, X^3) = 6 X`.
+* $`\operatorname{expDerivFactor}(c, m, 1) = c^m`, a constant: the derivative of a constant
+  contributes nothing.
+* Over $`\mathbb{Q}`, the derivative of $`X \exp(2 X)` is $`(1 + 2 X) \exp(2 X)`.
 -/
 
 namespace TauCeti.ExpDerivFactorExample

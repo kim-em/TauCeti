@@ -10,20 +10,23 @@ import Mathlib.RingTheory.Polynomial.RationalRoot
 import Mathlib.Tactic.ComputeDegree
 import TauCeti.AlgebraicGeometry.EllipticCurve.Weierstrass
 
+set_option doc.verso true
+
 /-!
 # Examples of rational two-torsion
 
-Three curves over `ℚ` separate the predicates `WeierstrassCurve.FullRationalTwo` and
-`WeierstrassCurve.RationalTwo`:
+Three curves over $`\mathbb{Q}` separate the predicates {name}`WeierstrassCurve.FullRationalTwo` and
+{name}`WeierstrassCurve.RationalTwo`:
 
-* `y² = x³ - x` has the three rational points `(-1, 0)`, `(0, 0)` and `(1, 0)` of order two, so
-  `E(ℚ)[2]` has four elements and both predicates hold;
-* `y² = x³ - 2x` has only `(0, 0)`, since `x² = 2` has no rational solution: `E(ℚ)[2]` has two
-  elements, the curve has a rational point of order two but not full rational two-torsion;
-* `y² = x³ + x + 1` has none, since `x³ + x + 1` has no rational root (a rational root would be an
-  integer, and `n³ + n + 1` is odd): neither predicate holds.
+* $`y^2 = x^3 - x` has the three rational points $`(-1, 0)`, $`(0, 0)` and $`(1, 0)` of order two,
+  so $`E(\mathbb{Q})[2]` has four elements and both predicates hold;
+* $`y^2 = x^3 - 2x` has only $`(0, 0)`, since $`x^2 = 2` has no rational solution:
+  $`E(\mathbb{Q})[2]` has two elements, the curve has a rational point of order two but not full
+  rational two-torsion;
+* $`y^2 = x^3 + x + 1` has none, since $`x^3 + x + 1` has no rational root (a rational root would be
+  an integer, and $`n^3 + n + 1` is odd): neither predicate holds.
 
-In each case the two-division cubic is `4` times the right-hand side of the equation.
+In each case the two-division cubic is $`4` times the right-hand side of the equation.
 -/
 
 public section
@@ -32,15 +35,15 @@ namespace TauCeti.Examples.RationalTwo
 
 open Polynomial WeierstrassCurve
 
-/-! ### `y² = x³ - x`: full rational two-torsion -/
+/-! ## $`y^2 = x^3 - x`: full rational two-torsion -/
 
-/-- The curve `y² = x³ - x`, of discriminant `64`. -/
+/-- The curve $`y^2 = x^3 - x`, of discriminant $`64`. -/
 def E₁ : WeierstrassCurve ℚ := ⟨0, 0, 0, -1, 0⟩
 
 instance : E₁.IsElliptic :=
   ⟨isUnit_iff_ne_zero.mpr (by norm_num [E₁, Δ, b₂, b₄, b₆, b₈])⟩
 
-/-- `y² = x³ - x` has full rational two-torsion. -/
+/-- $`y^2 = x^3 - x` has full rational two-torsion. -/
 theorem fullRationalTwo_E₁ : E₁.FullRationalTwo := by
   rw [fullRationalTwo_iff_card_roots_toFinset]
   refine le_antisymm Cubic.card_roots_le ?_
@@ -55,9 +58,9 @@ theorem fullRationalTwo_E₁ : E₁.FullRationalTwo := by
 
 example : E₁.RationalTwo := fullRationalTwo_E₁.rationalTwo
 
-/-! ### `y² = x³ - 2x`: a rational point of order two, but not full rational two-torsion -/
+/-! ### $`y^2 = x^3 - 2x`: a rational point of order two, but not full rational two-torsion -/
 
-/-- The curve `y² = x³ - 2x`, of discriminant `512`. -/
+/-- The curve $`y^2 = x^3 - 2x`, of discriminant $`512`. -/
 def E₂ : WeierstrassCurve ℚ := ⟨0, 0, 0, -2, 0⟩
 
 instance : E₂.IsElliptic :=
@@ -89,15 +92,15 @@ example : ¬ E₂.FullRationalTwo := by
   simp only [Finset.card_singleton] at this
   omega
 
-/-! ### `y² = x³ + x + 1`: no rational point of order two -/
+/-! ### $`y^2 = x^3 + x + 1`: no rational point of order two -/
 
-/-- The curve `y² = x³ + x + 1`, of discriminant `-496`. -/
+/-- The curve $`y^2 = x^3 + x + 1`, of discriminant $`-496`. -/
 def E₃ : WeierstrassCurve ℚ := ⟨0, 0, 0, 1, 1⟩
 
 instance : E₃.IsElliptic :=
   ⟨isUnit_iff_ne_zero.mpr (by norm_num [E₃, Δ, b₂, b₄, b₆, b₈])⟩
 
-/-- `y² = x³ + x + 1` has no rational point of order two. -/
+/-- $`y^2 = x^3 + x + 1` has no rational point of order two. -/
 theorem not_rationalTwo_E₃ : ¬ E₃.RationalTwo := by
   rw [rationalTwo_iff_exists_isRoot]
   rintro ⟨x, hx⟩

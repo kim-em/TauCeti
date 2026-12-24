@@ -10,43 +10,68 @@ public import TauCeti.AlgebraicGeometry.Sites.Etale.TopologicalInvariance
 public import TauCeti.RingTheory.Etale.Field
 import TauCeti.AlgebraicGeometry.Pullback.SpecMap
 import TauCeti.RingTheory.Etale.Torsor.GaloisMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Counterexamples to topological invariance for non-universal homeomorphisms
 
-In `TauCeti/AlgebraicGeometry/Sites/Etale/TopologicalInvariance.lean`, base change along a
-universal homeomorphism `f : X ⟶ Y` is shown to be fully faithful on small étale sites. This file
-shows that the universality hypothesis cannot be weakened to `f` being a mere homeomorphism:
-between spectra of fields, `Spec.algebraMap K L` is always a homeomorphism of one-point schemes
-(see `TauCeti.AlgebraicGeometry.isHomeomorph_Spec_algebraMap` in
-`TauCeti/Examples/AlgebraicGeometry/Morphisms/UniversalHomeomorphism.lean`), yet for any separable
-field extension `L / K`, `(Spec.algebraMap K L).smallEtaleBaseChange` is full if and only if
-`algebraMap K L` is surjective (`full_smallEtaleBaseChange_specAlgebraMap_iff_of_isSeparable`).
+In {module}`TauCeti.AlgebraicGeometry.Sites.Etale.TopologicalInvariance`, base change along a
+universal homeomorphism $`f : X \longrightarrow Y` is shown to be fully faithful on small étale
+sites. This file shows that the universality hypothesis cannot be weakened to $`f` being a mere
+homeomorphism: between spectra of fields,
+{name (full := AlgebraicGeometry.Spec.algebraMap)}`Spec.algebraMap`
+$`\operatorname{Spec} L \longrightarrow \operatorname{Spec} K`
+is always a homeomorphism of one-point schemes (see
+{name (scope := "TauCeti.Examples.AlgebraicGeometry.Morphisms.UniversalHomeomorphism")}`TauCeti.AlgebraicGeometry.isHomeomorph_Spec_algebraMap`
+in {module -checked}`TauCeti.Examples.AlgebraicGeometry.Morphisms.UniversalHomeomorphism`), yet for
+any separable field extension $`L / K`, base change
+{name (full := AlgebraicGeometry.Scheme.Hom.smallEtaleBaseChange)}`smallEtaleBaseChange` along
+$`\operatorname{Spec} L \longrightarrow \operatorname{Spec} K` is full
+if and only if the algebra map $`\operatorname{algebraMap}(K, L) : K \to L` is surjective
+({forward (full := TauCeti.AlgebraicGeometry.full_smallEtaleBaseChange_specAlgebraMap_iff_of_isSeparable)}`full_smallEtaleBaseChange_specAlgebraMap_iff_of_isSeparable`).
 
-In particular, `(Spec.algebraMap K L).smallEtaleBaseChange` fails to be full whenever
-`Module.finrank K L ≠ 1`
-(`not_full_smallEtaleBaseChange_specAlgebraMap_of_isSeparable_of_finrank_ne_one`).
-Quantitatively, for a finite Galois extension `L / K` of degree `n`,
-`Etale.mk (Spec.algebraMap K L)` has `n` endomorphisms over `Spec K` while its base change
-`Spec (L ⊗[K] L)` over `Spec L` splits into `n` copies of `Spec L` and has `n ^ n` endomorphisms
-over `Spec L`. For instance, for `Spec (𝔽_{p²}) ⟶ Spec 𝔽_p`, the cover has `2` endomorphisms over
-`𝔽_p` and `4` after base change to `𝔽_{p²}`.
+In particular, base change
+{name (full := AlgebraicGeometry.Scheme.Hom.smallEtaleBaseChange)}`smallEtaleBaseChange` along
+$`\operatorname{Spec} L \longrightarrow \operatorname{Spec} K`
+fails to be full whenever $`\operatorname{finrank}_K(L) \ne 1`
+({forward (full := TauCeti.AlgebraicGeometry.not_full_smallEtaleBaseChange_specAlgebraMap_of_isSeparable_of_finrank_ne_one)}`not_full_smallEtaleBaseChange_specAlgebraMap_of_isSeparable_of_finrank_ne_one`).
+Quantitatively, for a finite Galois extension $`L / K` of degree $`n`,
+the étale $`\operatorname{Spec} K`-scheme $`\operatorname{Spec} L` (as an object
+{name (full := AlgebraicGeometry.Scheme.Etale.mk)}`Etale.mk` of the small étale site)
+has $`n` endomorphisms over $`\operatorname{Spec} K` while its base
+change $`\operatorname{Spec} (L \otimes_{K} L)` over $`\operatorname{Spec} L` splits into $`n`
+copies of $`\operatorname{Spec} L` and has $`n^n` endomorphisms over $`\operatorname{Spec} L`. For
+instance, for
+$`\operatorname{Spec} (\mathbb{F}_{p^2}) \longrightarrow \operatorname{Spec} \mathbb{F}_p`, the
+cover has $`2` endomorphisms over $`\mathbb{F}_p` and $`4` after base change to $`\mathbb{F}_{p^2}`.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.full_smallEtaleBaseChange_specAlgebraMap_iff_of_isSeparable` and
-  `not_full_smallEtaleBaseChange_specAlgebraMap_of_isSeparable_of_finrank_ne_one`: for a separable
-  field extension `L / K`, `(Spec.algebraMap K L).smallEtaleBaseChange` is full iff
-  `algebraMap K L` is surjective; in particular it is not full whenever `Module.finrank K L ≠ 1`.
-* `TauCeti.AlgebraicGeometry.endEtaleMkSpecAlgebraMapEquiv`,
-  `TauCeti.AlgebraicGeometry.natCard_end_etaleMk_specAlgebraMap_eq_finrank_of_isGalois`, and
-  `natCard_end_smallEtaleBaseChange_specAlgebraMap_eq_finrank_pow_of_isGalois`: for a finite Galois
-  extension `L / K` of degree `n`, `Etale.mk (Spec.algebraMap K L)` has `n` endomorphisms before
-  base change and `n ^ n` after base change along `Spec.algebraMap K L`.
-* `TauCeti.AlgebraicGeometry.natCard_end_etaleMk_galoisField_two`,
-  `TauCeti.AlgebraicGeometry.natCard_end_smallEtaleBaseChange_galoisField_two`, and
-  `TauCeti.AlgebraicGeometry.not_full_smallEtaleBaseChange_galoisField_two`: concrete checks for
-  `Spec (GaloisField p 2) ⟶ Spec (ZMod p)`.
+* {forward}`TauCeti.AlgebraicGeometry.full_smallEtaleBaseChange_specAlgebraMap_iff_of_isSeparable`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.not_full_smallEtaleBaseChange_specAlgebraMap_of_isSeparable_of_finrank_ne_one)}`not_full_smallEtaleBaseChange_specAlgebraMap_of_isSeparable_of_finrank_ne_one`:
+  for a separable field extension $`L / K`, base change
+  {name (full := AlgebraicGeometry.Scheme.Hom.smallEtaleBaseChange)}`smallEtaleBaseChange` along
+  $`\operatorname{Spec} L \longrightarrow \operatorname{Spec} K` is full iff the algebra map
+  $`\operatorname{algebraMap}(K, L) : K \to L`
+  is surjective; in particular it is not full whenever $`\operatorname{finrank}_K(L) \ne 1`.
+* {forward}`TauCeti.AlgebraicGeometry.endEtaleMkSpecAlgebraMapEquiv`,
+  {forward}`TauCeti.AlgebraicGeometry.natCard_end_etaleMk_specAlgebraMap_eq_finrank_of_isGalois`,
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.natCard_end_smallEtaleBaseChange_specAlgebraMap_eq_finrank_pow_of_isGalois)}`natCard_end_smallEtaleBaseChange_specAlgebraMap_eq_finrank_pow_of_isGalois`:
+  for a finite Galois extension $`L / K` of degree $`n`, the étale
+  $`\operatorname{Spec} K`-scheme $`\operatorname{Spec} L` (as an object
+  {name (full := AlgebraicGeometry.Scheme.Etale.mk)}`Etale.mk` of the small étale site)
+  has $`n` endomorphisms before base change and $`n^n` after base change along
+  {name (full := AlgebraicGeometry.Spec.algebraMap)}`Spec.algebraMap`
+  $`\operatorname{Spec} L \longrightarrow \operatorname{Spec} K`.
+* {forward}`TauCeti.AlgebraicGeometry.natCard_end_etaleMk_galoisField_two`,
+  {forward}`TauCeti.AlgebraicGeometry.natCard_end_smallEtaleBaseChange_galoisField_two`, and
+  {forward}`TauCeti.AlgebraicGeometry.not_full_smallEtaleBaseChange_galoisField_two`: concrete
+  checks for
+  $`\operatorname{Spec}(\operatorname{GaloisField}(p, 2)) \longrightarrow \operatorname{Spec}(\operatorname{ZMod}(p))`.
 
 ## References
 
@@ -70,8 +95,8 @@ section SeparableExtension
 
 variable (K L : Type u) [Field K] [Field L] [Algebra K L] [Algebra.IsSeparable K L]
 
-/-- For a separable field extension `L / K`, base change along `Spec.algebraMap K L` is full on
-small étale sites if and only if `algebraMap K L` is surjective. -/
+/-- For a separable field extension $`L / K`, base change along {lean}`Spec.algebraMap K L` is full
+on small étale sites if and only if {lean}`algebraMap K L` is surjective. -/
 theorem full_smallEtaleBaseChange_specAlgebraMap_iff_of_isSeparable :
     (Spec.algebraMap K L).smallEtaleBaseChange.Full ↔ Function.Surjective (algebraMap K L) := by
   refine ⟨fun hFull y ↦ ?_, fun hsurj ↦ ?_⟩
@@ -102,9 +127,9 @@ theorem full_smallEtaleBaseChange_specAlgebraMap_iff_of_isSeparable :
       infer_instance
     infer_instance
 
-/-- For a separable field extension `L / K` with `Module.finrank K L ≠ 1` (covering both finite
-nontrivial and infinite-dimensional separable extensions), base change along `Spec.algebraMap K L`
-is not full on small étale sites. -/
+/-- For a separable field extension $`L / K` with {lean}`Module.finrank K L ≠ 1` (covering both
+finite nontrivial and infinite-dimensional separable extensions), base change along
+{lean}`Spec.algebraMap K L` is not full on small étale sites. -/
 theorem not_full_smallEtaleBaseChange_specAlgebraMap_of_isSeparable_of_finrank_ne_one
     (h : Module.finrank K L ≠ 1) :
     ¬ (Spec.algebraMap K L).smallEtaleBaseChange.Full := by
@@ -113,21 +138,23 @@ theorem not_full_smallEtaleBaseChange_specAlgebraMap_of_isSeparable_of_finrank_n
   exact h (Module.finrank_of_bijective_algebraMap (R := K) (S := L)
     ⟨(algebraMap K L).injective, hsurj⟩)
 
-/-- For a finite separable field extension `L / K`, the endomorphisms of
-`Etale.mk (Spec.algebraMap K L)` over `Spec K` are in bijection with `Gal(L/K)`. -/
+/-- For a finite separable field extension $`L / K`, the endomorphisms of
+{lean}`Etale.mk (Spec.algebraMap K L)` over $`\operatorname{Spec} K` are in bijection with
+$`\operatorname{Gal}(L/K)`. -/
 noncomputable def endEtaleMkSpecAlgebraMapEquiv [FiniteDimensional K L] :
     (Etale.mk (Spec.algebraMap K L) ⟶ Etale.mk (Spec.algebraMap K L)) ≃ Gal(L/K) :=
   (etaleSpecAlgebraMapHomEquiv K L L).trans (algEquivEquivAlgHom K L).toEquiv.symm
 
-/-- The inverse of `endEtaleMkSpecAlgebraMapEquiv` applies `Spec.map` on underlying schemes. -/
+/-- The inverse of {name}`endEtaleMkSpecAlgebraMapEquiv` applies {name}`Spec.map` on underlying
+schemes. -/
 @[simp]
 theorem endEtaleMkSpecAlgebraMapEquiv_symm_apply_left [FiniteDimensional K L] (σ : Gal(L/K)) :
     ((endEtaleMkSpecAlgebraMapEquiv K L).symm σ).left =
       Spec.map (CommRingCat.ofHom (σ : L →+* L)) :=
   etaleSpecAlgebraMapHomEquiv_symm_apply_left K L L σ.toAlgHom
 
-/-- Applying `Spec.map` to the automorphism associated to an endomorphism of
-`Etale.mk (Spec.algebraMap K L)` recovers its underlying morphism of schemes. -/
+/-- Applying {name}`Spec.map` to the automorphism associated to an endomorphism of
+{lean}`Etale.mk (Spec.algebraMap K L)` recovers its underlying morphism of schemes. -/
 @[simp]
 theorem spec_map_endEtaleMkSpecAlgebraMapEquiv [FiniteDimensional K L]
     (f : Etale.mk (Spec.algebraMap K L) ⟶ Etale.mk (Spec.algebraMap K L)) :
@@ -141,16 +168,16 @@ section GaloisExtension
 
 variable (K L : Type u) [Field K] [Field L] [Algebra K L] [FiniteDimensional K L] [IsGalois K L]
 
-/-- For a finite Galois extension `L / K`, `Etale.mk (Spec.algebraMap K L)` has `Module.finrank K L`
-endomorphisms in `(Spec (.of K)).Etale`. -/
+/-- For a finite Galois extension $`L / K`, {lean}`Etale.mk (Spec.algebraMap K L)` has
+{lean}`Module.finrank K L` endomorphisms in {lean}`(Spec (.of K)).Etale`. -/
 theorem natCard_end_etaleMk_specAlgebraMap_eq_finrank_of_isGalois :
     Nat.card (Etale.mk (Spec.algebraMap K L) ⟶ Etale.mk (Spec.algebraMap K L)) =
       Module.finrank K L := by
   rw [Nat.card_congr (endEtaleMkSpecAlgebraMapEquiv K L), IsGalois.card_aut_eq_finrank]
 
-/-- For a finite Galois extension `L / K`, the endomorphisms of the base change of
-`Etale.mk (Spec.algebraMap K L)` along `Spec.algebraMap K L` are in bijection with self-maps
-`Gal(L/K) → Gal(L/K)` of the Galois group. -/
+/-- For a finite Galois extension $`L / K`, the endomorphisms of the base change of
+{lean}`Etale.mk (Spec.algebraMap K L)` along {lean}`Spec.algebraMap K L` are in bijection with
+self-maps $`\operatorname{Gal}(L/K) \to \operatorname{Gal}(L/K)` of the Galois group. -/
 private noncomputable def endSmallEtaleBaseChangeSpecAlgebraMapEquiv :
     ((Spec.algebraMap K L).smallEtaleBaseChange.obj (Etale.mk (Spec.algebraMap K L)) ⟶
       (Spec.algebraMap K L).smallEtaleBaseChange.obj (Etale.mk (Spec.algebraMap K L))) ≃
@@ -177,8 +204,8 @@ private noncomputable def endSmallEtaleBaseChangeSpecAlgebraMapEquiv :
         ((AlgEquiv.refl : L ≃ₐ[K] L).arrowCongr (hGal.restrictScalars K)).trans <|
           ePi.trans (Equiv.arrowCongr (Equiv.refl _) (Normal.algHomEquivAut K L L))
 
-/-- After base change along `Spec.algebraMap K L`, `Etale.mk (Spec.algebraMap K L)` has
-`(Module.finrank K L) ^ (Module.finrank K L)` endomorphisms over `Spec L`. -/
+/-- After base change along {lean}`Spec.algebraMap K L`, {lean}`Etale.mk (Spec.algebraMap K L)` has
+{lean}`(Module.finrank K L) ^ (Module.finrank K L)` endomorphisms over $`\operatorname{Spec} L`. -/
 theorem natCard_end_smallEtaleBaseChange_specAlgebraMap_eq_finrank_pow_of_isGalois :
     Nat.card
       ((Spec.algebraMap K L).smallEtaleBaseChange.obj (Etale.mk (Spec.algebraMap K L)) ⟶
@@ -194,15 +221,15 @@ section GaloisField
 
 variable (p : ℕ) [Fact p.Prime]
 
-/-- `Etale.mk (Spec.algebraMap (ZMod p) (GaloisField p 2))` has `2` endomorphisms over
-`Spec (ZMod p)`. -/
+/-- {lean}`Etale.mk (Spec.algebraMap (ZMod p) (GaloisField p 2))` has $`2` endomorphisms over
+$`\operatorname{Spec}(\operatorname{ZMod}(p))`. -/
 theorem natCard_end_etaleMk_galoisField_two :
     Nat.card (Etale.mk (Spec.algebraMap (ZMod p) (GaloisField p 2)) ⟶
       Etale.mk (Spec.algebraMap (ZMod p) (GaloisField p 2))) = 2 := by
   rw [natCard_end_etaleMk_specAlgebraMap_eq_finrank_of_isGalois, GaloisField.finrank p (by decide)]
 
-/-- After base change to `Spec (GaloisField p 2)`,
-`Etale.mk (Spec.algebraMap (ZMod p) (GaloisField p 2))` has `4` endomorphisms. -/
+/-- After base change to $`\operatorname{Spec}(\operatorname{GaloisField}(p, 2))`,
+{lean}`Etale.mk (Spec.algebraMap (ZMod p) (GaloisField p 2))` has $`4` endomorphisms. -/
 theorem natCard_end_smallEtaleBaseChange_galoisField_two :
     Nat.card
       ((Spec.algebraMap (ZMod p) (GaloisField p 2)).smallEtaleBaseChange.obj
@@ -213,8 +240,8 @@ theorem natCard_end_smallEtaleBaseChange_galoisField_two :
     GaloisField.finrank p (by decide)]
   rfl
 
-/-- Although `Spec.algebraMap (ZMod p) (GaloisField p 2)` is a homeomorphism of one-point schemes,
-its base-change functor on small étale sites is not full. -/
+/-- Although {lean}`Spec.algebraMap (ZMod p) (GaloisField p 2)` is a homeomorphism of one-point
+schemes, its base-change functor on small étale sites is not full. -/
 theorem not_full_smallEtaleBaseChange_galoisField_two :
     ¬ (Spec.algebraMap (ZMod p) (GaloisField p 2)).smallEtaleBaseChange.Full :=
   not_full_smallEtaleBaseChange_specAlgebraMap_of_isSeparable_of_finrank_ne_one

@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Homology.Monoidal.KFlat.ProjectionFormula
 public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Basic
 
+set_option doc.verso true
+
 /-!
 # Checks of the cochain projection formula
 

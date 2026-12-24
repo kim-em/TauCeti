@@ -13,35 +13,40 @@ import Mathlib.Analysis.Calculus.ContDiff.Deriv
 import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import TauCeti.Analysis.Calculus.FDeriv.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exact maps of an open strip
 
-Fix a period `ℓ`, an open interval `J` of heights and a function `g` on the strip `ℝ × J`, the
-coefficient of the primitive `λ = g dx` of the area form `ω = −dλ = ∂_y g dx ∧ dy`. A map
-`F = (F₁, F₂)` of the strip is *exact* for `λ` when `F*λ − λ = dS` for an `ℓ`-periodic `C¹`
-function `S` on the strip (`TauCeti.IsExactForPrimitive`). In coordinates,
-`(F*λ)_p = g(F p) dF₁(p)`, so the condition reads
-`dS_p = g(F p) (dF_p)₁ − g(p) dx` at every point `p` of the strip.
+Fix a period $`\mathcal{l}`, an open interval $`J` of heights and a function $`g` on the strip
+$`\mathbb{R} \times J`, the coefficient of the primitive $`\lambda = g \, dx` of the area form
+$`\omega = -d\lambda = \partial_y g \, dx \wedge dy`. A map $`F = (F_1, F_2)` of the strip is
+_exact_ for $`\lambda` when $`F^*\lambda - \lambda = dS` for an $`\mathcal{l}`-periodic $`C^1`
+function $`S` on the strip ({forward}`TauCeti.IsExactForPrimitive`). In coordinates,
+$`(F^*\lambda)_p = g(F(p)) \, dF_1(p)`, so the condition reads
+$`dS_p = g(F(p)) \, (dF_p)_1 - g(p) \, dx` at every point $`p` of the strip.
 
-For `g = y` this is the convention of exact symplectic twist maps of the annulus: the shear
-`(x, y) ↦ (x + y, y)` is exact with `S = y²/2`, while the shifted shear `(x + y, y + c)` with
-`c ≠ 0` preserves area but is not exact, since `∂ₓS = c` along `y = 0` contradicts periodicity
-(the flux of `F` is `c`).
+For $`g = y` this is the convention of exact symplectic twist maps of the annulus: the shear
+$`(x, y) \mapsto (x + y, y)` is exact with $`S = y^2/2`, while the shifted shear $`(x + y, y + c)`
+with $`c \ne 0` preserves area but is not exact, since $`\partial_x S = c` along $`y = 0`
+contradicts periodicity (the flux of $`F` is $`c`).
 
 ## Main declarations
 
-* `TauCeti.IsExactForPrimitive`: exactness of a map of the strip for the primitive `λ = g dx`.
-* `TauCeti.IsExactForPrimitive.integral_flux_eq_zero`: for an exact map, the integral of
-  `F*λ − λ` over a period of a horizontal line vanishes.
-* `TauCeti.IsExactForPrimitive.eq_zero_of_flux`: in particular, a constant flux along a
+* {forward}`TauCeti.IsExactForPrimitive`: exactness of a map of the strip for the primitive
+  $`\lambda = g \, dx`.
+* {forward}`TauCeti.IsExactForPrimitive.integral_flux_eq_zero`: for an exact map, the integral of
+  $`F^*\lambda - \lambda` over a period of a horizontal line vanishes.
+* {forward}`TauCeti.IsExactForPrimitive.eq_zero_of_flux`: in particular, a constant flux along a
   horizontal line is zero.
-* `TauCeti.IsExactForPrimitive.comp_fiber`: exactness is invariant under fibre-preserving changes
-  of coordinates `(x, y) ↦ (x, φ(x, y))` that transport the primitive.
+* {forward}`TauCeti.IsExactForPrimitive.comp_fiber`: exactness is invariant under fibre-preserving
+  changes of coordinates $`(x, y) \mapsto (x, \varphi(x, y))` that transport the primitive.
 
 ## References
 
-* M. R. Herman, *Sur les courbes invariantes par les difféomorphismes de l'anneau, Vol. 1*,
+* M. R. Herman, _Sur les courbes invariantes par les difféomorphismes de l'anneau, Vol. 1_,
   Astérisque 103–104, 1983, Chapitre I, §4.3.
 -/
 
@@ -51,16 +56,17 @@ open Set MeasureTheory
 
 namespace TauCeti
 
-/-- A map `F` of the open strip `ℝ × J` is *exact* for the primitive `λ = g dx` with period `ℓ`
-when `F*λ − λ = dS` for an `ℓ`-periodic `C¹` function `S` on the strip: at every point `p` of the
-strip, `dS_p = g(F p) (dF_p)₁ − g(p) dx`. -/
+/-- A map {lean}`F` of the open strip $`\mathbb{R} \times J` is _exact_ for the primitive
+$`\lambda = g \, dx` with period {lean}`ℓ` when $`F^*\lambda - \lambda = dS` for an
+{lean}`ℓ`-periodic $`C^1` function $`S` on the strip: at every point $`p` of the strip,
+$`dS_p = g(F(p)) \, (dF_p)_1 - g(p) \, dx`. -/
 def IsExactForPrimitive (ℓ : ℝ) (J : Set ℝ) (F : ℝ × ℝ → ℝ × ℝ)
     (g : ℝ × ℝ → ℝ) : Prop :=
   ∃ S : ℝ × ℝ → ℝ, ContDiffOn ℝ 1 S (univ ×ˢ J) ∧ (∀ x, ∀ y ∈ J, S (x + ℓ, y) = S (x, y)) ∧
     ∀ p ∈ univ ×ˢ J, HasFDerivAt S (g (F p) • (ContinuousLinearMap.fst ℝ ℝ ℝ).comp
       (fderiv ℝ F p) - g p • ContinuousLinearMap.fst ℝ ℝ ℝ) p
 
-/-- Unfolding `TauCeti.IsExactForPrimitive`. -/
+/-- Unfolding {name}`TauCeti.IsExactForPrimitive`. -/
 theorem isExactForPrimitive_iff {ℓ : ℝ} {J : Set ℝ} {F : ℝ × ℝ → ℝ × ℝ}
     {g : ℝ × ℝ → ℝ} : IsExactForPrimitive ℓ J F g ↔
       ∃ S : ℝ × ℝ → ℝ, ContDiffOn ℝ 1 S (univ ×ˢ J) ∧ (∀ x, ∀ y ∈ J, S (x + ℓ, y) = S (x, y)) ∧
@@ -68,10 +74,11 @@ theorem isExactForPrimitive_iff {ℓ : ℝ} {J : Set ℝ} {F : ℝ × ℝ → �
           (fderiv ℝ F p) - g p • ContinuousLinearMap.fst ℝ ℝ ℝ) p :=
   Iff.rfl
 
-/-- **The flux obstruction.** If `F` is exact for `λ = g dx` with period `ℓ`, then along any
-height `y₀ ∈ J` the integral of `F*λ − λ` evaluated on `∂ₓ`, that is of
-`g(F(x, y₀)) ∂ₓF₁(x, y₀) − g(x, y₀)`, over a period `[a, a + ℓ]` vanishes: it is the increment of
-the periodic function `S` over a period. -/
+/-- *The flux obstruction.* If {lean}`F` is exact for $`\lambda = g \, dx` with period {lean}`ℓ`,
+then along any height $`y_0 \in J` the integral of $`F^*\lambda - \lambda` evaluated on
+$`\partial_x`, that is of $`g(F(x, y_0)) \, \partial_x F_1(x, y_0) - g(x, y_0)`, over a period
+$`[a, a + \mathcal{l}]` vanishes: it is the increment of the periodic function $`S` over a period.
+-/
 theorem IsExactForPrimitive.integral_flux_eq_zero {ℓ : ℝ} {J : Set ℝ} {F : ℝ × ℝ → ℝ × ℝ}
     {g : ℝ × ℝ → ℝ} (hF : IsExactForPrimitive ℓ J F g) {y₀ : ℝ} (hy₀ : y₀ ∈ J) (a : ℝ) :
     ∫ x in a..a + ℓ, (g (F (x, y₀)) * (fderiv ℝ F (x, y₀) (1, 0)).1 - g (x, y₀)) = 0 := by
@@ -91,10 +98,11 @@ theorem IsExactForPrimitive.integral_flux_eq_zero {ℓ : ℝ} {J : Set ℝ} {F :
   rw [intervalIntegral.integral_eq_sub_of_hasDerivAt (fun x _ => hd x)
     (hint.intervalIntegrable _ _), hper a y₀ hy₀, sub_self]
 
-/-- If `F` is exact for `λ = g dx` with period `ℓ ≠ 0` and, along a height `y₀ ∈ J`, the one-form
-`F*λ − λ` evaluated on `∂ₓ` is a constant `c`, that is
-`g(F(x, y₀)) ∂ₓF₁(x, y₀) − g(x, y₀) = c` for every `x`, then `c = 0`: by
-`TauCeti.IsExactForPrimitive.integral_flux_eq_zero`, its integral `c ℓ` over a period vanishes. -/
+/-- If {lean}`F` is exact for $`\lambda = g \, dx` with period $`\mathcal{l} \ne 0` and, along a
+height $`y_0 \in J`, the one-form $`F^*\lambda - \lambda` evaluated on $`\partial_x` is a constant
+{lean}`c`, that is $`g(F(x, y_0)) \, \partial_x F_1(x, y_0) - g(x, y_0) = c` for every $`x`, then
+$`c = 0`: by {name}`TauCeti.IsExactForPrimitive.integral_flux_eq_zero`, its integral
+$`c \mathcal{l}` over a period vanishes. -/
 theorem IsExactForPrimitive.eq_zero_of_flux {ℓ : ℝ} {J : Set ℝ} {F : ℝ × ℝ → ℝ × ℝ}
     {g : ℝ × ℝ → ℝ} (hF : IsExactForPrimitive ℓ J F g) (hℓ : ℓ ≠ 0) {y₀ : ℝ} (hy₀ : y₀ ∈ J)
     {c : ℝ} (hc : ∀ x, g (F (x, y₀)) * (fderiv ℝ F (x, y₀) (1, 0)).1 - g (x, y₀) = c) :
@@ -105,13 +113,16 @@ theorem IsExactForPrimitive.eq_zero_of_flux {ℓ : ℝ} {J : Set ℝ} {F : ℝ �
   rw [hfun, intervalIntegral.integral_const, smul_eq_mul] at h
   simpa [hℓ] using h
 
-/-- **Exactness is invariant under fibre-preserving changes of coordinates.** Let
-`Φ(x, y) = (x, φ(x, y))` and `Ψ(x, y) = (x, ψ(x, y))`, where `Ψ` maps `ℝ × J'` into `ℝ × J` and is
-a right inverse of `Φ` there (`ψ(x, y) ∈ J` and `φ(x, ψ(x, y)) = y` for `y ∈ J'`), `ψ` is `C¹`,
-differentiable and `ℓ`-periodic in `x` on `ℝ × J'`, and `φ` is differentiable on `ℝ × J`. Let `Φ`
-transport the primitive `λ' = g' dx` to `λ = g dx`, that is `g' ∘ Φ = g` on `ℝ × J` (`Φ*λ' = λ`
-because `Φ` preserves `x`). If `F` maps `ℝ × J` to itself, is differentiable there and is exact
-for `λ`, then `Φ ∘ F ∘ Ψ` is exact for `λ'`. -/
+/-- *Exactness is invariant under fibre-preserving changes of coordinates.* Let
+$`\Phi(x, y) = (x, \varphi(x, y))` and $`\Psi(x, y) = (x, \psi(x, y))`, where $`\Psi` maps
+$`\mathbb{R} \times J'` into $`\mathbb{R} \times J` and is a right inverse of $`\Phi` there
+($`\psi(x, y) \in J` and $`\varphi(x, \psi(x, y)) = y` for $`y \in J'`), {lean}`ψ` is $`C^1`,
+differentiable and {lean}`ℓ`-periodic in $`x` on $`\mathbb{R} \times J'`, and {lean}`φ` is
+differentiable on $`\mathbb{R} \times J`. Let $`\Phi` transport the primitive $`\lambda' = g' \, dx`
+to $`\lambda = g \, dx`, that is $`g' \circ \Phi = g` on $`\mathbb{R} \times J`
+($`\Phi^*\lambda' = \lambda` because $`\Phi` preserves $`x`). If {lean}`F` maps
+$`\mathbb{R} \times J` to itself, is differentiable there and is exact for $`\lambda`, then
+$`\Phi \circ F \circ \Psi` is exact for $`\lambda'`. -/
 theorem IsExactForPrimitive.comp_fiber {ℓ : ℝ} {J J' : Set ℝ} {F : ℝ × ℝ → ℝ × ℝ}
     {g g' φ ψ : ℝ × ℝ → ℝ} (hF : IsExactForPrimitive ℓ J F g)
     (hFJ : MapsTo F (univ ×ˢ J) (univ ×ˢ J)) (hFd : ∀ p ∈ univ ×ˢ J, DifferentiableAt ℝ F p)

@@ -11,20 +11,22 @@ public import TauCeti.AlgebraicGeometry.Morphisms.FinitePresentation.Basic
 public import TauCeti.Topology.PureDimension
 import TauCeti.RingTheory.Smooth.SeparablePoint
 
+set_option doc.verso true
+
 /-!
 # Checks for the setting of Nash blowups
 
-The setting of the Nash blowup is a reduced scheme `X` locally of finite type over a field `k`
+The setting of the Nash blowup is a reduced scheme $`X` locally of finite type over a field $`k`
 whose smooth locus is dense; by
-`AlgebraicGeometry.Scheme.Hom.dense_smoothLocus_iff_geometricallyReduced` this says that `X` is
-geometrically reduced.
+{name}`AlgebraicGeometry.Scheme.Hom.dense_smoothLocus_iff_geometricallyReduced` this says that $`X`
+is geometrically reduced.
 
-* For an inseparable finite field extension `K / k`, such as `k(t ^ (1 / p))` over `𝔽_p(t)`, the
-  scheme `Spec K` is reduced (a field), but its smooth locus over `k` is empty, so it is not
-  geometrically reduced and is excluded by the setting.
-* `Spec k[ε]/(ε²)` is not reduced, so it is excluded; its reduction `Spec k` (the kernel of
-  `k[ε] → k` is the nilradical) is reduced, pure of dimension `0` and smooth over `k`, so it
-  satisfies the setting with `d = 0`.
+* For an inseparable finite field extension $`K / k`, such as $`k(t^{1 / p})` over
+  $`\mathbb{F}_p(t)`, the scheme $`\operatorname{Spec} K` is reduced (a field), but its smooth locus
+  over $`k` is empty, so it is not geometrically reduced and is excluded by the setting.
+* $`\operatorname{Spec} k[\varepsilon]/(\varepsilon^2)` is not reduced, so it is excluded; its
+  reduction $`\operatorname{Spec} k` (the kernel of $`k[\varepsilon] \to k` is the nilradical) is
+  reduced, pure of dimension $`0` and smooth over $`k`, so it satisfies the setting with $`d = 0`.
 -/
 
 public section
@@ -43,8 +45,8 @@ variable [Module.Finite k K]
 local instance : Algebra.FinitePresentation k K :=
   Algebra.FinitePresentation.of_finiteType.mp inferInstance
 
-/-- **Check.** For an inseparable finite field extension `K / k`, the smooth locus of `Spec K` over
-`k` is empty. -/
+/-- *Check.* For an inseparable finite field extension $`K / k`, the smooth locus of
+$`\operatorname{Spec} K` over {lean}`k` is empty. -/
 theorem smoothLocus_eq_bot (hK : ¬ Algebra.IsSeparable k K) :
     (Spec.map (CommRingCat.ofHom (algebraMap k K))).smoothLocus = ⊥ := by
   refine eq_bot_iff.mpr fun x hx ↦ hK ?_
@@ -55,8 +57,9 @@ theorem smoothLocus_eq_bot (hK : ¬ Algebra.IsSeparable k K) :
     RingHom.smooth_algebraMap.mp (HasRingHomProperty.Spec_iff (P := @Smooth) |>.mp ‹_›)
   exact TauCeti.Algebra.Smooth.isSeparable k K
 
-/-- **Check.** For an inseparable finite field extension `K / k`, the reduced scheme `Spec K` is not
-geometrically reduced over `k`: its smooth locus is empty, hence not dense. -/
+/-- *Check.* For an inseparable finite field extension $`K / k`, the reduced scheme
+$`\operatorname{Spec} K` is not geometrically reduced over {lean}`k`: its smooth locus is empty,
+hence not dense. -/
 theorem not_geometricallyReduced (hK : ¬ Algebra.IsSeparable k K) :
     ¬ GeometricallyReduced (Spec.map (CommRingCat.ofHom (algebraMap k K))) := by
   rw [← Scheme.Hom.dense_smoothLocus_iff_geometricallyReduced, smoothLocus_eq_bot k K hK]

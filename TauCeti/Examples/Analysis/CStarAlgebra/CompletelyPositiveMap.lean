@@ -8,16 +8,23 @@ module
 public import TauCeti.Analysis.CStarAlgebra.CompletelyPositiveMap
 public import TauCeti.Analysis.CStarAlgebra.CStarMatrix
 import TauCeti.Analysis.CStarAlgebra.Matrix.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The transpose on `M₂(ℂ)` is positive but not `2`-positive
+# The transpose on $`M_2(\mathbb{C})` is positive but not $`2`-positive
 
-The transpose on complex square matrices `CStarMatrix m m ℂ` is `1`-positive, that is, positive
-(`isNPositive_one_transpose`). On `M₂(ℂ) = CStarMatrix (Fin 2) (Fin 2) ℂ` it is unital, but it is
-not `2`-positive (`not_isNPositive_two_transpose`): it violates the Kadison–Schwarz inequality
-`φ(a)⋆ φ(a) ≤ φ(a⋆a)` at the matrix unit `E₁₂`. So `1`-positivity does not imply `2`-positivity,
-and `TauCeti.IsNPositive.star_map_mul_map_le_of_map_one` cannot assume positivity in place of
-`2`-positivity.
+The transpose on complex square matrices {forward_lean}`CStarMatrix m m ℂ` is $`1`-positive, that
+is, positive
+({forward (full := TauCeti.CompletelyPositiveMapExample.isNPositive_one_transpose)}`isNPositive_one_transpose`).
+On $`M_2(\mathbb{C})` = {lean}`CStarMatrix (Fin 2) (Fin 2) ℂ` it is unital, but it is not
+$`2`-positive
+({forward (full := TauCeti.CompletelyPositiveMapExample.not_isNPositive_two_transpose)}`not_isNPositive_two_transpose`):
+it violates the Kadison–Schwarz inequality $`\varphi(a)^\star \varphi(a) \le \varphi(a^\star a)` at
+the matrix unit $`E_{12}`. So $`1`-positivity does not imply $`2`-positivity, and
+{name}`TauCeti.IsNPositive.star_map_mul_map_le_of_map_one` cannot assume positivity in place of
+$`2`-positivity.
 -/
 
 public section
@@ -26,7 +33,7 @@ open scoped ComplexOrder
 
 namespace TauCeti.CompletelyPositiveMapExample
 
-/-- The transpose on complex square matrices is `1`-positive. -/
+/-- The transpose on complex square matrices is $`1`-positive. -/
 theorem isNPositive_one_transpose {m : Type*} [Fintype m] :
     IsNPositive 1 (CStarMatrix.transposeₗ ℂ : CStarMatrix m m ℂ →ₗ[ℂ] _) := by
   refine isNPositive_one_iff.mpr fun M hM =>
@@ -37,7 +44,7 @@ theorem isNPositive_one_transpose {m : Type*} [Fintype m] :
   refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
   simp [mul_assoc, mul_comm, mul_left_comm]
 
-/-- The transpose on `M₂(ℂ)` is not `2`-positive. -/
+/-- The transpose on $`M_2(\mathbb{C})` is not $`2`-positive. -/
 theorem not_isNPositive_two_transpose :
     ¬ IsNPositive 2 (CStarMatrix.transposeₗ ℂ : CStarMatrix (Fin 2) (Fin 2) ℂ →ₗ[ℂ] _) := by
   set T : CStarMatrix (Fin 2) (Fin 2) ℂ →ₗ[ℂ] CStarMatrix (Fin 2) (Fin 2) ℂ :=

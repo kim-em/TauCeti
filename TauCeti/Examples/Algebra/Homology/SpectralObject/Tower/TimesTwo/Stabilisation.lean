@@ -11,30 +11,38 @@ import TauCeti.Algebra.Homology.Embedding.StupidTrunc
 import TauCeti.Algebra.Homology.HomologicalComplex.ZeroDifferential
 import TauCeti.Algebra.Homology.SpectralSequence.Filtered.Stabilization
 import TauCeti.CategoryTheory.Subobject.Limits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The stabilisation page of the complex `ℤ →(×2) ℤ`
+# The stabilisation page of the complex $`\mathbb{Z} \to(\times2) \mathbb{Z}`
 
-For the spectral object of the stupid filtration `0 ⊆ K^1 ⊆ K` of `K = (ℤ →(×2) ℤ)`
-(`TauCeti.Examples.TimesTwo.spectralObject`, read as the increasing filtration `G_{-2} = 0`,
-`G_{-1} = K^1`, `G_t = K` for `t ≥ 0`) and the recipe `coreE₂Cohomological`, consider the native
-position `(3, -2)`, so `q = -2` and `n = 1`. Both hypotheses of
-`CategoryTheory.Abelian.SpectralObject.stabilisesAt_of_vanishing_of_mono` hold:
+For the spectral object of the stupid filtration $`0 \subseteq K^1 \subseteq K` of
+$`K = (\mathbb{Z} \to(\times2) \mathbb{Z})` ({name}`TauCeti.Examples.TimesTwo.spectralObject`, read
+as the increasing filtration $`G_{-2} = 0`, $`G_{-1} = K^1`, $`G_t = K` for $`t \ge 0`) and the
+recipe
+{name (full := CategoryTheory.Abelian.SpectralObject.coreE₂Cohomological)}`coreE₂Cohomological`,
+consider the native position $`(3, -2)`, so $`q = -2` and $`n = 1`. Both hypotheses of
+{name}`CategoryTheory.Abelian.SpectralObject.stabilisesAt_of_vanishing_of_mono` hold:
 
-* the cycle side with `i = -2`: `H^2(⊥ ≤ -2) = H^2(G_{-2}) = 0`;
-* the boundary side with `j = 0`: `H^0(0 ≤ ⊤) = H^0(K/G_0) = 0`, since `G_0 = K`.
+* the cycle side with $`i = -2`: $`H^2(\bot \le -2) = H^2(G_{-2}) = 0`;
+* the boundary side with $`j = 0`: $`H^0(0 \le \top) = H^0(K/G_0) = 0`, since $`G_0 = K`.
 
-So `E` stabilises at `(3, -2)` from the page `max (-2 + 2 + 2) (0 + 2 + 1) = 3`. This is the page
-where `E` stops changing: `B_2 = 0`, while `B_3` is the image of the connecting map
-`δ : H^0(-1 ≤ 0) ⟶ H^1(-2 ≤ -1)`, a monomorphism (`TauCeti.Examples.TimesTwo.mono_δ`) out of
-`H^0(K/K^1) ≠ 0`. We do not compute `H^0(K/K^1) = ℤ`: it is enough that the quotient `K/K^1`
-vanishes in degrees `-1` and `1` and not in degree `0`.
+So $`E` stabilises at $`(3, -2)` from the page {lean}`max (-2 + 2 + 2) (0 + 2 + 1) = 3`. This is the
+page where $`E` stops changing: $`B_2 = 0`, while $`B_3` is the image of the connecting map
+$`\delta : H^0(-1 \le 0) \longrightarrow H^1(-2 \le -1)`, a monomorphism
+({name}`TauCeti.Examples.TimesTwo.mono_δ`) out of $`H^0(K/K^1) \ne 0`. We do not compute
+$`H^0(K/K^1) = \mathbb{Z}`: it is enough that the quotient $`K/K^1` vanishes in degrees $`-1` and
+$`1` and not in degree $`0`.
 
 ## Main declarations
 
-* `TauCeti.Examples.TimesTwo.not_isZero_H_neg_one_zero`: `H^0(-1 ≤ 0) ≠ 0`.
-* `TauCeti.Examples.TimesTwo.stabilisesAt_three`: `E` stabilises at `(3, -2)` from page `3`.
-* `TauCeti.Examples.TimesTwo.not_stabilisesAt_two`: it does not stabilise there from page `2`.
+* {forward}`TauCeti.Examples.TimesTwo.not_isZero_H_neg_one_zero`: $`H^0(-1 \le 0) \ne 0`.
+* {forward}`TauCeti.Examples.TimesTwo.stabilisesAt_three`: $`E` stabilises at $`(3, -2)` from page
+  $`3`.
+* {forward}`TauCeti.Examples.TimesTwo.not_stabilisesAt_two`: it does not stabilise there from page
+  $`2`.
 -/
 
 public section
@@ -46,8 +54,8 @@ namespace TauCeti.Examples.TimesTwo
 open CategoryTheory Limits ComposableArrows CategoryTheory.Abelian CochainComplex
   HomologicalComplex
 
-/-- **`H^0(-1 ≤ 0) ≠ 0`**: it is `H^0(K/K^1)`, and `K/K^1` is `ℤ` in degree `0` and zero in
-degrees `-1` and `1`. -/
+/-- *$`H^0(-1 \le 0) \ne 0`*: it is $`H^0(K/K^1)`, and $`K/K^1` is $`\mathbb{Z}` in degree $`0` and
+zero in degrees $`-1` and $`1`. -/
 theorem not_isZero_H_neg_one_zero :
     ¬ IsZero ((spectralObject.H 0).obj
       (mk₁ (homOfLE (WithBotTop.coe_le_coe.2 (by norm_num : (-1 : ℤ) ≤ 0))))) := by
@@ -96,20 +104,21 @@ theorem not_isZero_H_neg_one_zero :
       (by rw [CochainComplex.next, zero_add]; exact hp.eq_of_tgt _ _))).of_iso (hX 0).symm)
   exact ht₀ (IsZero.of_epi_eq_zero (φ.f 0) (hs₀.eq_of_src _ _))
 
-/-- The cycle-side hypothesis at `i = -2`: `H^m(⊥ ≤ -2) = H^m(G_{-2}) = 0`. -/
+/-- The cycle-side hypothesis at $`i = -2`: $`H^m(\bot \le -2) = H^m(G_{-2}) = 0`. -/
 theorem isZero_H_bot_neg_two (m : ℤ) :
     IsZero ((spectralObject.H m).obj (mk₁ (homOfLE (bot_le : (⊥ : EInt) ≤ ((-2 : ℤ) : EInt))))) :=
   isZero_spectralObject_H_bot filtration monotone_filtration (-2) m
     (Subobject.isZero_homology_of_eq_bot _ (filtration_of_le_neg_two le_rfl) m)
 
-/-- The boundary-side hypothesis at `j = 0`: `H^m(0 ≤ ⊤) = H^m(K/G_0) = 0`, since `G_0 = K`. -/
+/-- The boundary-side hypothesis at $`j = 0`: $`H^m(0 \le \top) = H^m(K/G_0) = 0`, since $`G_0 = K`.
+-/
 theorem isZero_H_zero_top (m : ℤ) :
     IsZero ((spectralObject.H m).obj (mk₁ (homOfLE (le_top : ((0 : ℤ) : EInt) ≤ ⊤)))) :=
   isZero_spectralObject_H_top filtration monotone_filtration 0 m
     ((filtration 0).isZero_homology_cokernel_of_eq_top (filtration_of_nonneg le_rfl) m)
 
-/-- **`E` stabilises at `(3, -2)` from page `3`**, the page `max (q - i + 2) (j - q + 1)` for
-`q = -2`, `i = -2` and `j = 0`. -/
+/-- *$`E` stabilises at $`(3, -2)` from page $`3`*, the page
+{forward_lean}`max (q - i + 2) (j - q + 1)` for $`q = -2`, $`i = -2` and $`j = 0`. -/
 theorem stabilisesAt_three :
     (spectralObject.spectralSequence SpectralObject.coreE₂Cohomological).StabilisesAt
       ((3 : ℤ), (-2 : ℤ)) 3 := by
@@ -119,8 +128,9 @@ theorem stabilisesAt_three :
       bot_le le_top (isZero_H_zero_top _))
   exact h.of_le (by norm_num)
 
-/-- **`E` does not stabilise at `(3, -2)` from page `2`**: `B_2 = 0`, but `B_3` is the image of
-the monomorphism `δ : H^0(-1 ≤ 0) ⟶ H^1(-2 ≤ -1)` out of a nonzero object. -/
+/-- *$`E` does not stabilise at $`(3, -2)` from page $`2`*: $`B_2 = 0`, but $`B_3` is the image of
+the monomorphism $`\delta : H^0(-1 \le 0) \longrightarrow H^1(-2 \le -1)` out of a nonzero object.
+-/
 theorem not_stabilisesAt_two :
     ¬ (spectralObject.spectralSequence SpectralObject.coreE₂Cohomological).StabilisesAt
       ((3 : ℤ), (-2 : ℤ)) 2 := fun h ↦ by

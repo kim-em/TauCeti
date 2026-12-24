@@ -11,30 +11,37 @@ public import TauCeti.Examples.Analysis.Matrix.SpectralFunction
 import Mathlib.Analysis.Calculus.Deriv.Abs
 import TauCeti.Analysis.Calculus.FDeriv.Pi.Basic
 
+set_option doc.verso true
+
 /-!
-# The gradient of spectral functions on `2 × 2` matrices
+# The gradient of spectral functions on $`2 \times 2` matrices
 
-The gradient of the spectral function `A ↦ f(λ(A))` at a Hermitian matrix `A` is
-`∇F_f(A) = U diag(∂ᵢ f(λ(A))) U*` for an eigenbasis `U` of `A`
-(`Matrix.IsHermitian.spectralGradient`). These examples compute it for the spectral functions
-`det`, `tr(T²)` and `det^{1/2}` on explicit `2 × 2` matrices, and give the
-non-differentiable control `λ₁`. The gradient of `tr` is the identity at every Hermitian matrix
-(`Matrix.IsHermitian.spectralGradient_sum`).
+The gradient of the spectral function $`A \mapsto f(\lambda(A))` at a Hermitian matrix $`A` is
+$`\nabla F_f(A) = U \operatorname{diag}(\partial_i f(\lambda(A))) U^*` for an eigenbasis $`U` of
+$`A` ({name}`Matrix.IsHermitian.spectralGradient`). These examples compute it for the spectral
+functions $`\det`, $`tr(T^2)` and $`\det^{1/2}` on explicit $`2 \times 2` matrices, and give the
+non-differentiable control $`\lambda_1`. The gradient of $`\operatorname{tr}` is the identity at
+every Hermitian matrix ({name}`Matrix.IsHermitian.spectralGradient_sum`).
 
-* The gradient of `det` at `[[2, 1], [1, 2]]`, with eigenvalues `3, 1`, is `[[2, -1], [-1, 2]]`.
-  The diagonal matrix `diag(∂ᵢ f(λ)) = diag(1, 3)`, which forgets the eigenbasis, is a different
-  matrix.
-* `max` is symmetric but not differentiable at `(1, 1)`, and
-  `t ↦ λ₁(1 + t diag(1, 0)) = 1 + max(t, 0)` is not differentiable at `0`.
-* The spectral function of `μ ↦ ∑ μₖ²` is `tr(T²)`, with gradient `2T`; at `[[0, 1], [1, 0]]` the
-  eigenvalues are `1, -1`.
-* For `f = σ₂^{1/2}` at `T = diag(1, 4)`, whose sorted eigenvalue vector is `(4, 1)`, the partial
-  derivatives are `1/4` and `1`, so `∇F(T) = diag(1, 1/4)` in the standard basis,
-  `det ∇F(T) = 1/4` and `tr(∇F(T) T) = 2 = F(T)` (Euler's identity in degree one).
-* For `f = σ₂` at `T = diag(1, 4)`, `∇F(T) = det(T) T⁻¹ = diag(4, 1)` and
-  `tr(∇F(T) T) = 8 = 2 F(T)`: the Euler identity carries the degree of homogeneity.
-* The trace inequality `tr(AB) ≥ n (det A det B)^{1/n}` at `A = diag(1, 4)`: `5 ≥ 4` for `B = 1`,
-  with equality `2 = 2` for `B = A⁻¹`.
+* The gradient of $`\det` at $`[[2, 1], [1, 2]]`, with eigenvalues $`3, 1`, is
+  $`[[2, -1], [-1, 2]]`. The diagonal matrix
+  $`\operatorname{diag}(\partial_i f(\lambda)) = \operatorname{diag}(1, 3)`, which forgets the
+  eigenbasis, is a different matrix.
+* {name}`max` is symmetric but not differentiable at $`(1, 1)`, and
+  $`t \mapsto \lambda_1(1 + t \operatorname{diag}(1, 0)) = 1 + \max(t, 0)` is not differentiable at
+  $`0`.
+* The spectral function of $`\mu \mapsto \sum \mu_k^2` is $`tr(T^2)`, with gradient $`2T`; at
+  $`[[0, 1], [1, 0]]` the eigenvalues are $`1, -1`.
+* For $`f = \sigma_2^{1/2}` at $`T = \operatorname{diag}(1, 4)`, whose sorted eigenvalue vector is
+  $`(4, 1)`, the partial derivatives are $`1/4` and $`1`, so
+  $`\nabla F(T) = \operatorname{diag}(1, 1/4)` in the standard basis, $`\det \nabla F(T) = 1/4` and
+  $`tr(\nabla F(T) T) = 2 = F(T)` (Euler's identity in degree one).
+* For $`f = \sigma_2` at $`T = \operatorname{diag}(1, 4)`,
+  $`\nabla F(T) = \det(T) T^{-1} = \operatorname{diag}(4, 1)` and $`tr(\nabla F(T) T) = 8 = 2 F(T)`:
+  the Euler identity carries the degree of homogeneity.
+* The trace inequality $`\operatorname{tr}(AB) \ge n (\det A \det B)^{1/n}` at
+  $`A = \operatorname{diag}(1, 4)`: $`5 \ge 4` for $`B = 1`, with equality $`2 = 2` for
+  $`B = A^{-1}`.
 -/
 
 public section
@@ -48,16 +55,17 @@ open SpectralFunctionExamples
 
 variable {𝕜 : Type*} [RCLike 𝕜]
 
-/-! ### The determinant at `[[2, 1], [1, 2]]` -/
+/-! ## The determinant at $`[[2, 1], [1, 2]]` -/
 
-/-- The sorted eigenvalues of `[[2, 1], [1, 2]]` are `3, 1`. -/
+/-- The sorted eigenvalues of $`[[2, 1], [1, 2]]` are $`3, 1`. -/
 theorem eigenvalues₀_two_one (hT : (!![2, 1; 1, 2] : Matrix (Fin 2) (Fin 2) 𝕜).IsHermitian) :
     hT.eigenvalues₀ = ![3, 1] := by
   refine hT.eigenvalues₀_eq_of_charpoly_eq_two (by norm_num) ?_
   norm_num [charpoly_fin_two, trace_fin_two_of, det_fin_two_of, map_ofNat]
   ring
 
-/-- **The gradient of the determinant** at `[[2, 1], [1, 2]]` is `det(T) T⁻¹ = [[2, -1], [-1, 2]]`.
+/-- *The gradient of the determinant* at $`[[2, 1], [1, 2]]` is
+$`\det(T) T^{-1} = [[2, -1], [-1, 2]]`.
 -/
 theorem spectralGradient_prod_two_one
     (hT : (!![2, 1; 1, 2] : Matrix (Fin 2) (Fin 2) 𝕜).IsHermitian) :
@@ -71,9 +79,9 @@ theorem spectralGradient_prod_two_one
   ext i j
   fin_cases i <;> fin_cases j <;> norm_num
 
-/-- **Forgetting the eigenbasis gives the wrong matrix.** At `T = [[2, 1], [1, 2]]` the partial
-derivatives of `f = σ₂` at `λ(T) = (3, 1)` are `1` and `3`; the diagonal matrix `diag(1, 3)` of
-them differs from the gradient `[[2, -1], [-1, 2]]`. -/
+/-- *Forgetting the eigenbasis gives the wrong matrix.* At $`T = [[2, 1], [1, 2]]` the partial
+derivatives of $`f = \sigma_2` at $`\lambda(T) = (3, 1)` are $`1` and $`3`; the diagonal matrix
+$`\operatorname{diag}(1, 3)` of them differs from the gradient $`[[2, -1], [-1, 2]]`. -/
 theorem diagonal_fderiv_prod_two_one
     (hT : (!![2, 1; 1, 2] : Matrix (Fin 2) (Fin 2) 𝕜).IsHermitian) :
     (diagonal fun k : Fin 2 ↦
@@ -97,9 +105,9 @@ theorem diagonal_fderiv_prod_two_one
     have h01 := congrFun₂ h 0 1
     simp at h01
 
-/-! ### `λ₁` is not differentiable at a repeated eigenvalue -/
+/-! ### $`\lambda_1` is not differentiable at a repeated eigenvalue -/
 
-/-- `t ↦ 1 + max(t, 0)` is not differentiable at `0`. -/
+/-- $`t \mapsto 1 + \max(t, 0)` is not differentiable at $`0`. -/
 theorem not_differentiableAt_one_add_max_zero :
     ¬ DifferentiableAt ℝ (fun t : ℝ ↦ 1 + max t 0) 0 := by
   intro h
@@ -114,7 +122,8 @@ theorem not_differentiableAt_one_add_max_zero :
   rw [← habs]
   exact (((differentiableAt_const _).mul h).sub (differentiableAt_const _)).sub differentiableAt_id
 
-/-- **`max` is not differentiable at `(1, 1)`.** Along `t ↦ (1 + t, 1)` it is `1 + max(t, 0)`. -/
+/-- *{name}`max` is not differentiable at $`(1, 1)`.* Along $`t \mapsto (1 + t, 1)` it is
+$`1 + \max(t, 0)`. -/
 theorem not_differentiableAt_maxPair : ¬ DifferentiableAt ℝ maxPair ![1, 1] := by
   intro h
   have hfun : (fun t : ℝ ↦ ![1 + t, (1 : ℝ)]) = fun t : ℝ ↦ ![1, 1] + t • ![(1 : ℝ), 0] := by
@@ -131,7 +140,7 @@ theorem not_differentiableAt_maxPair : ¬ DifferentiableAt ℝ maxPair ![1, 1] :
   simp only [Function.comp_apply, maxPair_def, Matrix.cons_val_zero, Matrix.cons_val_one]
   rw [← max_add_add_left, add_zero]
 
-/-- `λ₁(1 + t diag(1, 0)) = 1 + max(t, 0)`. -/
+/-- $`\lambda_1(1 + t \operatorname{diag}(1, 0)) = 1 + \max(t, 0)`. -/
 theorem eigenvalues₀_zero_one_add_smul (t : ℝ)
     (h : ((1 : Matrix (Fin 2) (Fin 2) 𝕜) + (t : 𝕜) • diagonal ![1, 0]).IsHermitian) :
     h.eigenvalues₀ 0 = 1 + max t 0 := by
@@ -147,19 +156,19 @@ theorem eigenvalues₀_zero_one_add_smul (t : ℝ)
   · rw [h'.eigenvalues₀_diagonal_two (by linarith), max_eq_left ht]
     simp [add_comm]
 
-/-- **The negative control for Lewis's theorem.** The largest eigenvalue
-`t ↦ λ₁(1 + t diag(1, 0))` is not differentiable at `t = 0`, where the eigenvalue `1` of the
-identity is repeated. -/
+/-- *The negative control for Lewis's theorem.* The largest eigenvalue
+$`t \mapsto \lambda_1(1 + t \operatorname{diag}(1, 0))` is not differentiable at $`t = 0`, where the
+eigenvalue $`1` of the identity is repeated. -/
 theorem not_differentiableAt_eigenvalues₀_zero_one_add_smul
     (h : ∀ t : ℝ, ((1 : Matrix (Fin 2) (Fin 2) 𝕜) + (t : 𝕜) • diagonal ![1, 0]).IsHermitian) :
     ¬ DifferentiableAt ℝ (fun t ↦ (h t).eigenvalues₀ 0) 0 := by
   simp only [eigenvalues₀_zero_one_add_smul]
   exact not_differentiableAt_one_add_max_zero
 
-/-! ### `tr(T²)` -/
+/-! ### $`tr(T^2)` -/
 
-/-- At `T = [[0, 1], [1, 0]]`, with eigenvalues `1, -1`, the spectral function of `μ ↦ ∑ μₖ²` is
-`tr(T²) = 2` and its gradient is `2T = [[0, 2], [2, 0]]`. -/
+/-- At $`T = [[0, 1], [1, 0]]`, with eigenvalues $`1, -1`, the spectral function of
+$`\mu \mapsto \sum \mu_k^2` is $`tr(T^2) = 2` and its gradient is $`2T = [[0, 2], [2, 0]]`. -/
 theorem spectralGradient_sum_sq_swap
     (hT : (!![0, 1; 1, 0] : Matrix (Fin 2) (Fin 2) 𝕜).IsHermitian) :
     hT.eigenvalues₀ = ![1, -1] ∧ ∑ k, hT.eigenvalues₀ k ^ 2 = 2 ∧
@@ -177,10 +186,10 @@ theorem spectralGradient_sum_sq_swap
     ext i j
     fin_cases i <;> fin_cases j <;> norm_num
 
-/-! ### `det^{1/2}` and `det` at `diag(1, 4)` -/
+/-! ### $`\det^{1/2}` and {name}`det` at $`\operatorname{diag}(1, 4)` -/
 
-/-- The derivative of the geometric mean at `(4, 1)`: `∂₁ σ₂^{1/2}(4, 1) = 1/4` and
-`∂₂ σ₂^{1/2}(4, 1) = 1`. -/
+/-- The derivative of the geometric mean at $`(4, 1)`: $`\partial_1 \sigma_2^{1/2}(4, 1) = 1/4` and
+$`\partial_2 \sigma_2^{1/2}(4, 1) = 1`. -/
 theorem fderiv_geomMean_four_one :
     fderiv ℝ geomMean ![4, 1] (Pi.single 0 1) = 1 / 4 ∧
       fderiv ℝ geomMean ![4, 1] (Pi.single 1 1) = 1 := by
@@ -198,9 +207,10 @@ theorem fderiv_geomMean_four_one :
   simp [hpow]
   norm_num
 
-/-- **The gradient of `det^{1/2}` at `diag(1, 4)`.** For `f = σ₂^{1/2}` and `T = diag(1, 4)`,
-whose sorted eigenvalue vector is `(4, 1)`, the gradient is `∇F(T) = diag(1, 1/4)` in the standard
-basis, its determinant is `1/4`, and `tr(∇F(T) T) = 2 = F(T)`. -/
+/-- *The gradient of $`\det^{1/2}` at $`\operatorname{diag}(1, 4)`.* For $`f = \sigma_2^{1/2}` and
+$`T = \operatorname{diag}(1, 4)`, whose sorted eigenvalue vector is $`(4, 1)`, the gradient is
+$`\nabla F(T) = \operatorname{diag}(1, 1/4)` in the standard basis, its determinant is $`1/4`, and
+$`tr(\nabla F(T) T) = 2 = F(T)`. -/
 theorem spectralGradient_geomMean_one_four
     (hT : (diagonal ![((1 : ℝ) : 𝕜), (4 : ℝ)]).IsHermitian) :
     hT.spectralGradient geomMean = diagonal ![1, 1 / 4] ∧
@@ -228,8 +238,9 @@ theorem spectralGradient_geomMean_one_four
   · rw [he, geomMean_def]
     simpa using four_rpow_inv_two
 
-/-- **The Euler identity carries the degree.** For `f = σ₂`, homogeneous of degree two, at
-`T = diag(1, 4)`: `∇F(T) = det(T) T⁻¹ = diag(4, 1)` and `tr(∇F(T) T) = 8 = 2 F(T)`. -/
+/-- *The Euler identity carries the degree.* For $`f = \sigma_2`, homogeneous of degree two, at
+$`T = \operatorname{diag}(1, 4)`: $`\nabla F(T) = \det(T) T^{-1} = \operatorname{diag}(4, 1)` and
+$`tr(\nabla F(T) T) = 8 = 2 F(T)`. -/
 theorem spectralGradient_prod_one_four
     (hT : (diagonal ![((1 : ℝ) : 𝕜), (4 : ℝ)]).IsHermitian) :
     hT.spectralGradient (fun μ ↦ ∏ k, μ k) = diagonal ![4, 1] ∧
@@ -252,12 +263,16 @@ theorem spectralGradient_prod_one_four
     rw [hdet] at h
     exact_mod_cast h.symm
 
-/-! ### The trace inequality at `diag(1, 4)` -/
+/-! ### The trace inequality at $`\operatorname{diag}(1, 4)` -/
 
-/-- **The trace inequality `tr(AB) ≥ n (det A det B)^{1/n}`** at `A = diag(1, 4)`: for `B = 1`,
-`tr(AB) = 5 ≥ 4 = 2 (det A det B)^{1/2}`, and for `B = A⁻¹ = diag(1, 1/4)` both sides are `2`.
-The `n`-th power form `det A det B ≤ (tr(AB)/n)ⁿ` of the library
-(`Matrix.PosSemidef.det_mul_det_le_trace_mul_div_card_pow`) reads `4 ≤ (5/2)²` and `1 ≤ 1²`. -/
+/-- *The trace inequality $`\operatorname{tr}(AB) \ge n (\det A \det B)^{1/n}`* at
+$`A = \operatorname{diag}(1, 4)`: for $`B = 1`,
+$`\operatorname{tr}(AB) = 5 \ge 4 = 2 (\det A \det B)^{1/2}`, and for
+$`B = A^{-1} = \operatorname{diag}(1, 1/4)` both sides are $`2`. The $`n`-th power form
+$`\det A \det B \le (\operatorname{tr}(AB)/n)^n` of the library
+({name (scope := "TauCeti.Analysis.Matrix.PosSemidef.Determinant")}`Matrix.PosSemidef.det_mul_det_le_trace_mul_div_card_pow`)
+reads $`4 \le (5/2)^2` and $`1 \le 1^2`.
+-/
 theorem trace_mul_diagonal_one_four :
     (diagonal ![(1 : ℝ), 4] * 1).trace = 5 ∧
       2 * ((diagonal ![(1 : ℝ), 4]).det * (1 : Matrix (Fin 2) (Fin 2) ℝ).det) ^ (2⁻¹ : ℝ) = 4 ∧

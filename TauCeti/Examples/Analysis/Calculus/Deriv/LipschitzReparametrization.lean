@@ -8,22 +8,27 @@ module
 public import TauCeti.Analysis.Calculus.Deriv.LipschitzReparametrization
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Tactic.Positivity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for changes of parameter
 
-The cube `s ↦ s³` is a strictly increasing homeomorphism of the line, but not an admissible
-change of parameter for curves with nonzero velocity: it has derivative `0` at `0`, so every
-curve differentiable at `0` acquires velocity `0` there after reparametrizing by it
-(`hasDerivAt_comp_cube_zero`). Accordingly its inverse is not Lipschitz on `(-1, 1)`: no bound
-`|a| ≤ K |a³|` holds for all `0 < |a| < 1` (`not_exists_abs_le_mul_abs_pow_three`).
+The cube $`s \mapsto s^3` is a strictly increasing homeomorphism of the line, but not an admissible
+change of parameter for curves with nonzero velocity: it has derivative $`0` at $`0`, so every curve
+differentiable at $`0` acquires velocity $`0` there after reparametrizing by it
+({forward (full := TauCeti.Examples.hasDerivAt_comp_cube_zero)}`hasDerivAt_comp_cube_zero`).
+Accordingly its inverse is not Lipschitz on $`(-1, 1)`: no bound $`|a| \le K |a^3|` holds for all
+$`0 < |a| < 1`
+({forward (full := TauCeti.Examples.not_exists_abs_le_mul_abs_pow_three)}`not_exists_abs_le_mul_abs_pow_three`).
 -/
 
 public section
 
 namespace TauCeti.Examples
 
-/-- Reparametrizing a curve differentiable at `0` by the cube gives velocity `0` at `0`. -/
+/-- Reparametrizing a curve differentiable at $`0` by the cube gives velocity $`0` at $`0`. -/
 theorem hasDerivAt_comp_cube_zero {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {γ : ℝ → F} (hγ : DifferentiableAt ℝ γ 0) :
     HasDerivAt (γ ∘ fun s : ℝ ↦ s ^ 3) 0 0 := by
@@ -32,8 +37,8 @@ theorem hasDerivAt_comp_cube_zero {F : Type*} [NormedAddCommGroup F] [NormedSpac
   have := hγ.hasDerivAt.scomp_of_eq (0 : ℝ) hc (by simp)
   simpa using this
 
-/-- The inverse of the cube is not Lipschitz on `(-1, 1)`: there is no `K` with `|a| ≤ K |a|³` for
-all `0 < |a| < 1`. -/
+/-- The inverse of the cube is not Lipschitz on $`(-1, 1)`: there is no $`K` with $`|a| \le K |a|^3`
+for all $`0 < |a| < 1`. -/
 theorem not_exists_abs_le_mul_abs_pow_three :
     ¬∃ K : ℝ, ∀ a : ℝ, 0 < |a| → |a| < 1 → |a| ≤ K * |a| ^ 3 := by
   rintro ⟨K, hK⟩

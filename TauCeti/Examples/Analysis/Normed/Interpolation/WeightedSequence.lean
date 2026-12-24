@@ -7,33 +7,44 @@ module
 
 public import TauCeti.Analysis.Normed.Interpolation.WeightedSequence
 import TauCeti.MeasureTheory.Function.LpSeminorm.Count
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for the real interpolation of weighted sequence spaces
 
-The weighted sequence spaces `ℓ^q_s`, normed by `‖(2 ^ (s j) a j)_j‖_{ℓ^q}`, are the discrete model
-of the Besov spaces `B^s_{p,q}`: the dyadic blocks of a distribution form a sequence whose weighted
-`ℓ^q` norm is its Besov norm. These checks test the conventions of the couple
-`TauCeti.CompatibleCouple.weightedLp` and of its interpolation formula
-`(ℓ^{q₀}_{s₀}, ℓ^{q₁}_{s₁})_{θ,q} = ℓ^q_{s_θ}`, `s_θ = (1 - θ) s₀ + θ s₁`, on real sequences.
+The weighted sequence spaces $`\mathcal{l}^q_s`, normed by $`\|(2^{s j} a j)_j\|_{\mathcal{l}^q}`,
+are the discrete model of the Besov spaces $`B^s_{p,q}`: the dyadic blocks of a distribution form a
+sequence whose weighted $`\mathcal{l}^q` norm is its Besov norm. These checks test the conventions
+of the couple {name}`TauCeti.CompatibleCouple.weightedLp` and of its interpolation formula
+$`(\mathcal{l}^{q_0}_{s_0}, \mathcal{l}^{q_1}_{s_1})_{\theta,q} = \mathcal{l}^q_{s_{\theta}}`,
+$`s_{\theta} = (1 - \theta) s_0 + \theta s_1`, on real sequences.
 
-* **A single dyadic block.** The sequence with the single coefficient `1` at `j` has norm
-  `2 ^ (s j)` in `ℓ^q_s`. In the interpolation space with `q = ∞`, where the constant
-  `c_{θ,∞}` is `1`, its norm is exactly `2 ^ (s_θ j)` (`kMethodENorm_top_of_eq_single`). At `j = 2`
-  the order `0` gives `1` and the order `1` gives `4`, both in the endpoints and in the
-  interpolation spaces of the couples `(ℓ_{-1}, ℓ_1)` and `(ℓ_0, ℓ_2)` at `θ = 1 / 2`.
-* **The interpolated order.** For `s₀ = 0`, `s₁ = 2` and `θ = 1 / 4` the interpolated order is
-  `(1 - θ) s₀ + θ s₁ = 1 / 2`, not `3 / 2`, which the weights of the endpoints exchanged would give.
-  The block at `j = 2` has interpolation norm `2 = 2 ^ (2 / 2)`, not `8 = 2 ^ (2 · 3 / 2)`, and the
-  sequence `2 ^ (-j / 2)` lies in the interpolation space with `q = ∞`, although its weighted
-  sequence `2 ^ j` of order `3 / 2` is unbounded (`exists_mem_kMethod_and_not_memℓp`).
-* **The index `q` is not interchangeable.** The sequence of `N` unit weighted coefficients
-  (`unitBlocks`) has weighted `ℓ¹` norm `N` (`eLpNorm_rpow_mul_unitBlocks_one`) and weighted `ℓ^∞`
-  norm `1` (`eLpNorm_rpow_mul_unitBlocks_top`). So the two-sided bounds of the interpolation
-  formula, applied with `q = 1` and with `q = ∞`, give interpolation norms growing like `N` and
-  bounded, and no constant bounds the norm with `q = 1` by the norm with `q = ∞`
-  (`not_exists_kMethodENorm_one_le_mul_kMethodENorm_top`). The Besov bounds must keep their own
-  index `q`.
+* *A single dyadic block.* The sequence with the single coefficient $`1` at $`j` has norm $`2^{s j}`
+  in $`\mathcal{l}^q_s`. In the interpolation space with $`q = \infty`, where the constant
+  $`c_{\theta,\infty}` is $`1`, its norm is exactly $`2^{s_{\theta} j}`
+  ({forward (full := TauCeti.WeightedSequenceExample.kMethodENorm_top_of_eq_single)}`kMethodENorm_top_of_eq_single`).
+  At $`j = 2` the order $`0` gives $`1` and the order $`1` gives $`4`, both in the endpoints and in
+  the interpolation spaces of the couples $`(\mathcal{l}_{-1}, \mathcal{l}_1)` and
+  $`(\mathcal{l}_0, \mathcal{l}_2)` at $`\theta = 1 / 2`.
+* *The interpolated order.* For $`s_0 = 0`, $`s_1 = 2` and $`\theta = 1 / 4` the interpolated order
+  is $`(1 - \theta) s_0 + \theta s_1 = 1 / 2`, not $`3 / 2`, which the weights of the endpoints
+  exchanged would give. The block at $`j = 2` has interpolation norm $`2 = 2^{2 / 2}`, not
+  $`8 = 2^{2 \cdot 3 / 2}`, and the sequence $`2^{-j / 2}` lies in the interpolation space with
+  $`q = \infty`, although its weighted sequence $`2^j` of order $`3 / 2` is unbounded
+  ({forward (full := TauCeti.WeightedSequenceExample.exists_mem_kMethod_and_not_memℓp)}`exists_mem_kMethod_and_not_memℓp`).
+* *The index $`q` is not interchangeable.* The sequence of $`N` unit weighted coefficients
+  ({forward (full := TauCeti.WeightedSequenceExample.unitBlocks)}`unitBlocks`) has weighted
+  $`\mathcal{l}^1` norm $`N`
+  ({forward (full := TauCeti.WeightedSequenceExample.eLpNorm_rpow_mul_unitBlocks_one)}`eLpNorm_rpow_mul_unitBlocks_one`)
+  and weighted $`\mathcal{l}^{\infty}` norm $`1`
+  ({forward (full := TauCeti.WeightedSequenceExample.eLpNorm_rpow_mul_unitBlocks_top)}`eLpNorm_rpow_mul_unitBlocks_top`).
+  So the two-sided bounds of the interpolation formula, applied with $`q = 1` and with
+  $`q = \infty`, give interpolation norms growing like $`N` and bounded, and no constant bounds the
+  norm with $`q = 1` by the norm with $`q = \infty`
+  ({forward (full := TauCeti.WeightedSequenceExample.not_exists_kMethodENorm_one_le_mul_kMethodENorm_top)}`not_exists_kMethodENorm_one_le_mul_kMethodENorm_top`).
+  The Besov bounds must keep their own index $`q`.
 -/
 
 public section
@@ -47,7 +58,7 @@ open CompatibleCouple
 
 variable {q₀ q₁ : ℝ≥0∞} [Fact (1 ≤ q₀)] [Fact (1 ≤ q₁)] {s₀ s₁ θ : ℝ}
 
-/-! ### A single dyadic block -/
+/-! ## A single dyadic block -/
 
 /-- In `ℓ^q_s`, the sequence with the single coefficient `1` at `j` has norm `2 ^ (s j)`: it is the
 element `lp.single q j (2 ^ (s j))` of the first endpoint of a weighted couple. -/
@@ -67,8 +78,8 @@ example : ‖lp.single (E := fun _ : ℕ ↦ ℝ) q₀ 2 ((2 : ℝ) ^ ((0 : ℝ)
     lp.norm_single (zero_lt_one.trans_le Fact.out)]
   norm_num
 
-/-- With `q = ∞` the interpolation norm of the unit block at `j` is `2 ^ (s_θ j)`, for every
-`0 ≤ θ ≤ 1`: the constant `c_{θ,∞}` is `1`. -/
+/-- With $`q = \infty` the interpolation norm of the unit block at {lean}`j` is $`2^{s_{\theta} j}`,
+for every $`0 \le \theta \le 1`: the constant $`c_{\theta,\infty}` is $`1`. -/
 theorem kMethodENorm_top_of_eq_single (hθ : θ ∈ Icc 0 1)
     {u : (weightedLp ℝ ℝ q₀ q₁ s₀ s₁).SumSpace} {j : ℕ}
     (hu : (weightedLp ℝ ℝ q₀ q₁ s₀ s₁).sumSpaceEmbed u = Pi.single j 1) :
@@ -105,10 +116,11 @@ example {u : (weightedLp ℝ ℝ q₀ q₁ 0 2).SumSpace}
   rw [kMethodENorm_top_of_eq_single (by norm_num) hu]
   norm_num
 
-/-- The sequence `2 ^ (-j / 2)` lies in the interpolation space `(ℓ^{q₀}_0, ℓ^{q₁}_2)_{1/4,∞}`,
-whose weighted sequence `2 ^ (j / 2) 2 ^ (-j / 2) = 1` is bounded, but its weighted sequence
-`2 ^ (3 j / 2) 2 ^ (-j / 2) = 2 ^ j` of the order `3 / 2` is unbounded. So the interpolation space
-is `ℓ^∞_{1/2}` and not `ℓ^∞_{3/2}`. -/
+/-- The sequence $`2^{-j / 2}` lies in the interpolation space
+$`(\mathcal{l}^{q_0}_0, \mathcal{l}^{q_1}_2)_{1/4,\infty}`, whose weighted sequence
+$`2^{j / 2} 2^{-j / 2} = 1` is bounded, but its weighted sequence $`2^{3 j / 2} 2^{-j / 2} = 2^j` of
+the order $`3 / 2` is unbounded. So the interpolation space is $`\mathcal{l}^{\infty}_{1/2}` and not
+$`\mathcal{l}^{\infty}_{3/2}`. -/
 theorem exists_mem_kMethod_and_not_memℓp :
     ∃ u : (weightedLp ℝ ℝ q₀ q₁ 0 2).SumSpace,
       (weightedLp ℝ ℝ q₀ q₁ 0 2).sumSpaceEmbed u = (fun j : ℕ ↦ (2 : ℝ) ^ (-(1 / 2 * j : ℝ))) ∧
@@ -141,14 +153,15 @@ theorem exists_mem_kMethod_and_not_memℓp :
     rw [Real.norm_of_nonneg (by positivity), ← Real.rpow_add two_pos, ← Real.rpow_natCast]
     ring_nf
 
-/-! ### The index `q` is not interchangeable -/
+/-! ### The index $`q` is not interchangeable -/
 
-/-- The sequence whose weighted coefficients `2 ^ (s j) a j` are `1` for `j < N` and `0` for
-`j ≥ N`. -/
+/-- The sequence whose weighted coefficients $`2^{s j} a j` are $`1` for $`j < N` and $`0` for
+$`j \ge N`. -/
 noncomputable def unitBlocks (s : ℝ) (N j : ℕ) : ℝ :=
   if j < N then (2 : ℝ) ^ (-(s * j)) else 0
 
-/-- The weighted coefficients of `unitBlocks s N` form the indicator of `{j | j < N}`. -/
+/-- The weighted coefficients of {lean}`unitBlocks s N` form the indicator of {lean}`{j | j < N}`.
+-/
 theorem rpow_mul_unitBlocks (s : ℝ) (N : ℕ) :
     (fun j : ℕ ↦ (2 : ℝ) ^ (s * j) * unitBlocks s N j) = (Iio N).indicator fun _ ↦ 1 := by
   funext j
@@ -156,7 +169,7 @@ theorem rpow_mul_unitBlocks (s : ℝ) (N : ℕ) :
   · simp [unitBlocks, hj, ← Real.rpow_add two_pos]
   · simp [unitBlocks, hj]
 
-/-- The `N` unit weighted coefficients have weighted `ℓ¹` norm `N`. -/
+/-- The {lean}`N` unit weighted coefficients have weighted $`\mathcal{l}^1` norm {lean}`N`. -/
 theorem eLpNorm_rpow_mul_unitBlocks_one (s : ℝ) (N : ℕ) :
     eLpNorm (fun j : ℕ ↦ (2 : ℝ) ^ (s * j) * unitBlocks s N j) 1 Measure.count = N := by
   rw [rpow_mul_unitBlocks, eLpNorm_indicator_const (measurableSet_Iio).nullMeasurableSet
@@ -164,17 +177,20 @@ theorem eLpNorm_rpow_mul_unitBlocks_one (s : ℝ) (N : ℕ) :
     Measure.count_apply_finset]
   simp
 
-/-- For `N ≠ 0`, the `N` unit weighted coefficients have weighted `ℓ^∞` norm `1`. -/
+/-- For $`N \ne 0`, the {lean}`N` unit weighted coefficients have weighted $`\mathcal{l}^{\infty}`
+norm $`1`. -/
 theorem eLpNorm_rpow_mul_unitBlocks_top (s : ℝ) {N : ℕ} (hN : N ≠ 0) :
     eLpNorm (fun j : ℕ ↦ (2 : ℝ) ^ (s * j) * unitBlocks s N j) ∞ Measure.count = 1 := by
   rw [rpow_mul_unitBlocks, eLpNorm_indicator_const' (measurableSet_Iio).nullMeasurableSet
     (by simpa using hN) ENNReal.top_ne_zero]
   simp
 
-/-- **The interpolation norms with `q = 1` and `q = ∞` are not equivalent.** For distinct weights
-`s₀ ≠ s₁` and `0 < θ < 1` no finite constant `C` satisfies `‖u‖_{θ,1} ≤ C ‖u‖_{θ,∞}` on the sum
-space of `(ℓ^{q₀}_{s₀}, ℓ^{q₁}_{s₁})`: on the `N` unit weighted coefficients of the order `s_θ` the
-left side is at least a fixed multiple of `N`, the right side at most a fixed constant. -/
+/-- *The interpolation norms with $`q = 1` and $`q = \infty` are not equivalent.* For distinct
+weights $`s_0 \ne s_1` and $`0 < \theta < 1` no finite constant $`C` satisfies
+$`\|u\|_{\theta,1} \le C \|u\|_{\theta,\infty}` on the sum space of
+$`(\mathcal{l}^{q_0}_{s_0}, \mathcal{l}^{q_1}_{s_1})`: on the $`N` unit weighted coefficients of the
+order $`s_{\theta}` the left side is at least a fixed multiple of $`N`, the right side at most a
+fixed constant. -/
 theorem not_exists_kMethodENorm_one_le_mul_kMethodENorm_top (hs : s₀ ≠ s₁) (hθ : θ ∈ Ioo 0 1) :
     ¬∃ C : ℝ≥0∞, C ≠ ∞ ∧ ∀ u : (weightedLp ℝ ℝ q₀ q₁ s₀ s₁).SumSpace,
       (weightedLp ℝ ℝ q₀ q₁ s₀ s₁).kMethodENorm θ 1 u ≤

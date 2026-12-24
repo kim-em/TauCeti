@@ -7,13 +7,16 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.AntidiagonalSpecialOrthogonal.ShortRootSubgroup
 
-/-!
-# Examples of short root subgroups of `SO_l^J`
+set_option doc.verso true
 
-For `l = 3`, the middle index `1` and `i = 0`, the short root matrix
-`TauCeti.AntidiagonalSpecialOrthogonal.shortRootMatrix` with `h = ½` is the matrix with rows
-`(1, a, -a²/2)`, `(0, 1, -a)`, `(0, 0, 1)`: the conjugate `δ⁻¹ x_{ε₁}(a) δ` of the root map of the
-split form `q₃ = x₁x₃ + x₂²` by `δ = diag(2, 1, 1)`.
+/-!
+# Examples of short root subgroups of $`\operatorname{SO}_l^J`
+
+For $`l = 3`, the middle index $`1` and $`i = 0`, the short root matrix
+{name}`TauCeti.AntidiagonalSpecialOrthogonal.shortRootMatrix` with $`h = \frac{1}{2}` is the matrix
+with rows $`(1, a, -a^2/2)`, $`(0, 1, -a)`, $`(0, 0, 1)`: the conjugate
+$`\delta^{-1} x_{\varepsilon_1}(a) \delta` of the root map of the split form $`q_3 = x_1x_3 + x_2^2`
+by $`\delta = \operatorname{diag}(2, 1, 1)`.
 -/
 
 public section
@@ -24,7 +27,8 @@ namespace TauCeti.AntidiagonalSpecialOrthogonal
 
 variable {A : Type*} [CommRing A]
 
-/-- The short root index `(0, 1)` of `SO_3^J`, of the short root `ε₁`. -/
+/-- The short root index $`(0, 1)` of $`\operatorname{SO}_3^J`, of the short root $`\varepsilon_1`.
+-/
 def shortRootIndexThree : ShortRootIndex 3 :=
   ⟨0, 1, by decide, by decide⟩
 

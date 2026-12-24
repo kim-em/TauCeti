@@ -10,14 +10,17 @@ public import TauCeti.AlgebraicGeometry.Cohomology.ProjectiveLine.Basic
 public import TauCeti.AlgebraicGeometry.Curves.ProjectiveLine.Basic
 public import TauCeti.AlgebraicGeometry.Curves.ProjectiveLine.Prestable
 
+set_option doc.verso true
+
 /-!
 # The dual graph of the projective line
 
-Over a separably closed field `k`, the projective line `ℙ¹_k` is a smooth prestable curve of
-genus zero. Its dual graph has one vertex and no edges, and with `n` markings the log-canonical
-degree of that vertex is `n - 2`. So `ℙ¹_k` with no markings has log-canonical degree `-2`, and
-its dual graph is stable exactly when it carries at least three markings. These are the
-dual-graph degrees from which the stability of constant maps from `ℙ¹` is read off.
+Over a separably closed field $`k`, the projective line $`\mathbb{P}^1_k` is a smooth prestable
+curve of genus zero. Its dual graph has one vertex and no edges, and with $`n` markings the
+log-canonical degree of that vertex is $`n - 2`. So $`\mathbb{P}^1_k` with no markings has
+log-canonical degree $`-2`, and its dual graph is stable exactly when it carries at least three
+markings. These are the dual-graph degrees from which the stability of constant maps from
+$`\mathbb{P}^1` is read off.
 -/
 
 public section
@@ -32,7 +35,7 @@ universe u
 
 variable (k : Type u) [Field k] [IsSepClosed k]
 
-/-- **The projective line with `n` markings has log-canonical degree `n - 2`.** -/
+/-- *The projective line with `n` markings has log-canonical degree `n - 2`.* -/
 example {n : ℕ} (p : Fin n → (projectiveLine k ↘ Spec (.of k)).smoothLocus)
     (v : ((projectiveLine k).dualGraph p).Vertex) :
     ((projectiveLine k).dualGraph p).logCanonicalDegree v = n - 2 := by
@@ -42,7 +45,7 @@ example {n : ℕ} (p : Fin n → (projectiveLine k ↘ Spec (.of k)).smoothLocus
   push_cast
   ring
 
-/-- **The projective line with no markings has log-canonical degree `-2`**, so its dual graph is
+/-- *The projective line with no markings has log-canonical degree `-2`*, so its dual graph is
 not stable. -/
 example : ¬ ((projectiveLine k).dualGraph (Fin.elim0 :
     Fin 0 → (projectiveLine k ↘ Spec (.of k)).smoothLocus)).IsStable := by
@@ -50,8 +53,8 @@ example : ¬ ((projectiveLine k).dualGraph (Fin.elim0 :
     projectiveLine.genus_eq_zero]
   simp
 
-/-- **The dual graph of the projective line is stable exactly when it carries at least three
-markings.** -/
+/-- *The dual graph of the projective line is stable exactly when it carries at least three
+markings.* -/
 example {n : ℕ} (p : Fin n → (projectiveLine k ↘ Spec (.of k)).smoothLocus) :
     ((projectiveLine k).dualGraph p).IsStable ↔ 3 ≤ n := by
   rw [Scheme.isStable_dualGraph_iff_of_smoothLocus_eq_top _ p (Scheme.Hom.smoothLocus_eq_top _),

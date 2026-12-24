@@ -10,6 +10,8 @@ public import TauCeti.Analysis.AffineBoundTightening.Examples
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 
+set_option doc.verso true
+
 /-!
 # Checks for the joint-width optimum
 
@@ -20,8 +22,8 @@ assignment. Finally two assignments have equal maximal variable width but differ
 width, so the full-assignment conclusion uses both variable and row widths.
 
 These are finite controls for the qualified joint construction of Belotti, Cafieri, Lee and
-Liberti, *Feasibility-Based Bounds Tightening via Fixed Points*, COCOA 2010, §4, pp. 71–73.
-The recurrence adapts Example 2.4 of their *On feasibility based bounds tightening* (2012)
+Liberti, _Feasibility-Based Bounds Tightening via Fixed Points_, COCOA 2010, §4, pp. 71–73.
+The recurrence adapts Example 2.4 of their _On feasibility based bounds tightening_ (2012)
 to simultaneous updates. The variable-only objective from equation (31) of that paper is
 here tested on the joint feasible set; the joint objective also includes row widths.
 -/
@@ -51,8 +53,8 @@ theorem twoRow_unique_optimum {a : ℝ} (ha : 1 < a) :
   rw [hlim] at hfeas hmax huniq
   exact ⟨hfeas, by simp [objective_canonical, width_twoRowBox], hmax, huniq, hfinite⟩
 
-/-- With no rows, the incomparable feasible boxes `[0, 1]` and `[1, 2]` both have width one,
-strictly below the unique entire optimum `[0, 2]` of width two. -/
+/-- With no rows, the incomparable feasible boxes $`[0, 1]` and $`[1, 2]` both have width one,
+strictly below the unique entire optimum $`[0, 2]` of width two. -/
 theorem zero_rows_unique_optimum (A : Matrix (Fin 0) (Fin 1) ℝ) :
     let q₀ : Raw 1 0 := (fun _ => 0, fun _ => 2)
     let q₁ : Raw 1 0 := (fun _ => 0, fun _ => 1)
@@ -97,11 +99,11 @@ theorem empty_dim_unique_optimum (A : Matrix (Fin 0) (Fin 0) ℝ) (q₀ : Raw 0 
 /-- A row summing two variable coordinates, used to distinguish joint and variable-only width. -/
 def widthComparisonMatrix : Matrix (Fin 1) (Fin 2) ℝ := fun _ _ => 1
 
-/-- The fixed initial variable box `[0, 1]²` and row interval `[0, 2]`. -/
+/-- The fixed initial variable box $`[0, 1]^2` and row interval $`[0, 2]`. -/
 def widthComparisonInitial : Raw 2 1 :=
   (fun _ => 0, Sum.elim (fun _ => 1) (fun _ => 2))
 
-/-- The same variable box with the smaller row interval `[1/2, 3/2]`. -/
+/-- The same variable box with the smaller row interval $`[1/2, 3/2]`. -/
 def widthComparisonSmaller : Raw 2 1 :=
   (Sum.elim (fun _ => 0) (fun _ => 1 / 2), Sum.elim (fun _ => 1) (fun _ => 3 / 2))
 

@@ -11,26 +11,40 @@ import TauCeti.Analysis.InnerProductSpace.HilbertBasis.Basic
 import TauCeti.Analysis.InnerProductSpace.LinearPMap.Spectral.Cutoff
 import TauCeti.Analysis.Normed.Lp.Finsupp
 import TauCeti.Topology.Algebra.Module.LinearPMap.GraphCore
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A form core that is not a graph core
 
 Every graph core of a symmetric operator bounded below is a form core
-(`LinearPMap.HasCore.isFormCore`). The converse fails: the two are distinct density conditions.
+({name}`LinearPMap.HasCore.isFormCore`). The converse fails: the two are distinct density
+conditions.
 
-On `ℓ²(ℕ, 𝕜)` let `S` be the diagonal operator `(S x)ₖ = 4ᵏ xₖ` on its maximal domain
-`{x | (4ᵏ xₖ) ∈ ℓ²}` (`diagonalOperator`, an instance of `HilbertBasis.diagonalPMap`); it is
-closed (`isClosed_diagonalOperator`). It is symmetric with lower bound `1`
-(`isSymmetricBoundedBelow_diagonalOperator`), and with this bound its form norm is
-`‖x‖_S ^ 2 = ∑ 4ᵏ |xₖ|²`. Let `w = (2⁻ᵏ)ₖ ∈ ℓ²`; the functional `x ↦ ⟪w, S x⟫ = ∑ 2ᵏ xₖ` is
-continuous for the graph norm and nonzero, while it is unbounded for the form norm: the vectors
-`v_M` with `(v_M)ₖ = 2⁻ᵏ / M` for `k < M` have `⟪w, S v_M⟫ = 1` and `‖v_M‖_S ^ 2 = 1 / M`. Its
-kernel `D` in the domain of `S` (`kernelDomain`) is therefore
+On $`\mathcal{l}^2(\mathbb{N}, \mathbb{k})` let $`S` be the diagonal operator $`(S x)_k = 4^k x_k`
+on its maximal domain $`\{x \mid (4^k x_k)_k \in \ell^2\}`
+({forward (full := TauCeti.Examples.FormCore.diagonalOperator)}`diagonalOperator`, an instance of
+{name}`HilbertBasis.diagonalPMap`); it is closed
+({forward (full := TauCeti.Examples.FormCore.isClosed_diagonalOperator)}`isClosed_diagonalOperator`).
+It is symmetric with lower bound $`1`
+({forward (full := TauCeti.Examples.FormCore.isSymmetricBoundedBelow_diagonalOperator)}`isSymmetricBoundedBelow_diagonalOperator`),
+and with this bound its form norm is $`\|x\|_S^2 = \sum_k 4^k |x_k|^2`. Let
+$`w = (2^{-k})_k \in \mathcal{l}^2`; the functional
+$`x \mapsto \langle w, S x \rangle = \sum_k 2^k x_k` is continuous for the graph norm and nonzero,
+while it is unbounded for the form norm: the vectors $`v_M` with $`(v_M)_k = 2^{-k} / M` for
+$`k < M` have $`\langle w, S v_M \rangle = 1` and $`\|v_M\|_S^2 = 1 / M`. Its kernel $`D` in the
+domain of $`S` ({forward (full := TauCeti.Examples.FormCore.kernelDomain)}`kernelDomain`) is
+therefore
 
-* a form core (`isFormCore_kernelDomain`): `x − ⟪w, S x⟫ v_M ∈ D` is within
-  `|⟪w, S x⟫| / √M` of `x` in the form norm;
-* not a graph core (`not_hasCore_kernelDomain`): the graph of `S` restricted to `D` lies in the
-  closed set `{(u, v) | ⟪w, v⟫ = 0}`, which misses `(e₀, S e₀)`.
+* a form core
+  ({forward (full := TauCeti.Examples.FormCore.isFormCore_kernelDomain)}`isFormCore_kernelDomain`):
+  $`x - \langle w, S x \rangle v_M \in D` is within $`|\langle w, S x \rangle| / \sqrt{M}` of $`x`
+  in the form norm;
+* not a graph core
+  ({forward (full := TauCeti.Examples.FormCore.not_hasCore_kernelDomain)}`not_hasCore_kernelDomain`):
+  the graph of $`S` restricted to $`D` lies in the closed set
+  $`\{(u, v) \mid \langle w, v \rangle = 0\}`, which misses $`(e_0, S e_0)`.
 -/
 
 public section
@@ -43,14 +57,15 @@ namespace TauCeti.Examples.FormCore
 
 variable (𝕜 : Type*) [RCLike 𝕜]
 
-/-- The diagonal operator `(S x)ₖ = 4ᵏ xₖ` on `ℓ²(ℕ, 𝕜)`, on its maximal domain
-`{x ∈ ℓ² | (4ᵏ xₖ) ∈ ℓ²}`: the diagonal operator `HilbertBasis.diagonalPMap` with coefficients `4ᵏ`
-in the standard Hilbert basis of `ℓ²(ℕ, 𝕜)` (`diagonalOperator_def`). -/
+/-- The diagonal operator $`(S x)_k = 4^k x_k` on $`\mathcal{l}^2(\mathbb{N}, \mathbb{k})`, on its
+maximal domain $`\{x \in \ell^2 \mid (4^k x_k)_k \in \ell^2\}`: the diagonal operator
+{name}`HilbertBasis.diagonalPMap` with coefficients $`4^k` in the standard Hilbert basis of
+$`\mathcal{l}^2(\mathbb{N}, \mathbb{k})` ({forward}`diagonalOperator_def`). -/
 def diagonalOperator : ℓ²(ℕ, 𝕜) →ₗ.[𝕜] ℓ²(ℕ, 𝕜) :=
   (default : HilbertBasis ℕ 𝕜 ℓ²(ℕ, 𝕜)).diagonalPMap fun k ↦ (4 : 𝕜) ^ k
 
-/-- The diagonal operator is `HilbertBasis.diagonalPMap` with coefficients `4ᵏ` in the standard
-Hilbert basis of `ℓ²(ℕ, 𝕜)`. -/
+/-- The diagonal operator is {name}`HilbertBasis.diagonalPMap` with coefficients $`4^k` in the
+standard Hilbert basis of $`\mathcal{l}^2(\mathbb{N}, \mathbb{k})`. -/
 theorem diagonalOperator_def :
     diagonalOperator 𝕜 =
       (default : HilbertBasis ℕ 𝕜 ℓ²(ℕ, 𝕜)).diagonalPMap fun k ↦ (4 : 𝕜) ^ k :=
@@ -72,7 +87,7 @@ theorem default_mem_diagonalOperator_domain (k : ℕ) :
 theorem isClosed_diagonalOperator : (diagonalOperator 𝕜).IsClosed :=
   HilbertBasis.isClosed_diagonalPMap _ _
 
-/-- `4ᵏ = 2ᵏ 2ᵏ`. -/
+/-- $`4^k = 2^k 2^k`. -/
 private theorem four_pow_eq {R : Type*} [CommSemiring R] (k : ℕ) :
     (4 : R) ^ k = 2 ^ k * 2 ^ k := by
   rw [← mul_pow]
@@ -85,7 +100,7 @@ private theorem isFormalAdjoint_diagonalOperator :
     Pi.isSelfAdjoint.2 fun k => (IsSelfAdjoint.ofNat 4).pow k).isFormalAdjoint
 
 /-- The standard basis vectors are eigenvectors of the diagonal operator, with the real
-eigenvalues `4ᵏ`. -/
+eigenvalues $`4^k`. -/
 private theorem diagonalOperator_default (k : ℕ) :
     ∃ hk : (default : HilbertBasis ℕ 𝕜 ℓ²(ℕ, 𝕜)) k ∈ (diagonalOperator 𝕜).domain,
       diagonalOperator 𝕜 ⟨(default : HilbertBasis ℕ 𝕜 ℓ²(ℕ, 𝕜)) k, hk⟩ =
@@ -94,7 +109,7 @@ private theorem diagonalOperator_default (k : ℕ) :
     rw [RCLike.ofReal_pow, RCLike.ofReal_ofNat]
     exact HilbertBasis.diagonalPMap_apply_self _ _ k⟩
 
-/-- The diagonal operator is symmetric with lower bound `1`. -/
+/-- The diagonal operator is symmetric with lower bound $`1`. -/
 theorem isSymmetricBoundedBelow_diagonalOperator :
     (diagonalOperator 𝕜).IsSymmetricBoundedBelow 1 where
   isFormalAdjoint := isFormalAdjoint_diagonalOperator
@@ -102,7 +117,7 @@ theorem isSymmetricBoundedBelow_diagonalOperator :
     isFormalAdjoint_diagonalOperator.mul_norm_sq_le_re_inner_of_hilbertBasis default
       diagonalOperator_default u fun k hk ↦ absurd hk (not_lt.2 (one_le_pow₀ (by norm_num)))
 
-/-- The vector `w = (2⁻ᵏ)ₖ` of `ℓ²(ℕ, 𝕜)`. -/
+/-- The vector $`w = (2^{-k})_k` of $`\mathcal{l}^2(\mathbb{N}, \mathbb{k})`. -/
 def weightVector : ℓ²(ℕ, 𝕜) :=
   ⟨fun k => ((2 : 𝕜) ^ k)⁻¹, memℓp_gen <| by
     refine (summable_geometric_of_lt_one (r := (1 / 4 : ℝ)) (by norm_num) (by norm_num)).congr
@@ -113,7 +128,7 @@ def weightVector : ℓ²(ℕ, 𝕜) :=
 theorem weightVector_apply (k : ℕ) : (weightVector : ℓ²(ℕ, 𝕜)) k = ((2 : 𝕜) ^ k)⁻¹ :=
   (rfl)
 
-/-- `⟪w, S x⟫ = ∑ 2ᵏ xₖ`. -/
+/-- $`\langle w, S x \rangle = \sum_k 2^k x_k`. -/
 theorem inner_weightVector_diagonalOperator (x : (diagonalOperator 𝕜).domain) :
     ⟪(weightVector : ℓ²(ℕ, 𝕜)), diagonalOperator 𝕜 x⟫_𝕜 =
       ∑' k, (2 : 𝕜) ^ k * (x : ℓ²(ℕ, 𝕜)) k := by
@@ -124,7 +139,8 @@ theorem inner_weightVector_diagonalOperator (x : (diagonalOperator 𝕜).domain)
   rw [four_pow_eq]
   field_simp
 
-/-- The kernel `D` of `x ↦ ⟪w, S x⟫` in the domain of the diagonal operator. -/
+/-- The kernel $`D` of $`x \mapsto \langle w, S x \rangle` in the domain of the diagonal operator.
+-/
 def kernelDomain : Submodule 𝕜 ℓ²(ℕ, 𝕜) :=
   (LinearMap.ker ((innerₛₗ 𝕜 (weightVector : ℓ²(ℕ, 𝕜))) ∘ₗ (diagonalOperator 𝕜).toFun)).map
     (diagonalOperator 𝕜).domain.subtype
@@ -132,14 +148,14 @@ def kernelDomain : Submodule 𝕜 ℓ²(ℕ, 𝕜) :=
 theorem kernelDomain_le_domain : kernelDomain (𝕜 := 𝕜) ≤ (diagonalOperator 𝕜).domain :=
   Submodule.map_subtype_le _ _
 
-/-- A vector of the domain of `S` lies in `D` exactly when `⟪w, S x⟫ = 0`. -/
+/-- A vector of the domain of $`S` lies in $`D` exactly when $`\langle w, S x \rangle = 0`. -/
 theorem mem_kernelDomain_iff (x : (diagonalOperator 𝕜).domain) :
     (x : ℓ²(ℕ, 𝕜)) ∈ kernelDomain ↔ ⟪(weightVector : ℓ²(ℕ, 𝕜)), diagonalOperator 𝕜 x⟫_𝕜 = 0 := by
   simp only [kernelDomain, Submodule.mem_map, LinearMap.mem_ker, LinearMap.comp_apply,
     innerₛₗ_apply_apply, Submodule.subtype_apply, SetLike.coe_eq_coe, LinearPMap.toFun_eq_coe,
     exists_eq_right]
 
-/-- The entries of `v_M` vanish from `M` on. -/
+/-- The entries of $`v_M` vanish from {lean}`M` on. -/
 private theorem hasFiniteSupport_testVector (M : ℕ) :
     (fun k ↦ if k < M then ((M : 𝕜) * 2 ^ k)⁻¹ else 0).HasFiniteSupport := by
   rw [Function.HasFiniteSupport]
@@ -147,7 +163,8 @@ private theorem hasFiniteSupport_testVector (M : ℕ) :
   by_contra h
   exact Function.mem_support.1 hk (ite_eq_right h)
 
-/-- The vector `v_M` of `ℓ²(ℕ, 𝕜)`, before it is placed in the domain of the diagonal operator. -/
+/-- The vector $`v_M` of $`\mathcal{l}^2(\mathbb{N}, \mathbb{k})`, before it is placed in the domain
+of the diagonal operator. -/
 private def testVectorL2 (M : ℕ) : ℓ²(ℕ, 𝕜) :=
   ⟨fun k => if k < M then ((M : 𝕜) * 2 ^ k)⁻¹ else 0, (hasFiniteSupport_testVector M).memℓp _⟩
 
@@ -155,7 +172,7 @@ private theorem testVectorL2_apply (M k : ℕ) :
     (testVectorL2 M : ℓ²(ℕ, 𝕜)) k = if k < M then ((M : 𝕜) * 2 ^ k)⁻¹ else 0 :=
   (rfl)
 
-/-- The vector `v_M` with `(v_M)ₖ = 2⁻ᵏ / M` for `k < M` and `0` otherwise. -/
+/-- The vector $`v_M` with $`(v_M)_k = 2^{-k} / M` for $`k < M` and $`0` otherwise. -/
 def testVector (M : ℕ) : (diagonalOperator 𝕜).domain :=
   ⟨testVectorL2 M, HilbertBasis.mem_diagonalPMap_domain_of_hasFiniteSupport _ _ <| by
     simpa only [HilbertBasis.inner_default_apply, testVectorL2_apply] using
@@ -167,7 +184,7 @@ theorem testVector_apply (M k : ℕ) :
       if k < M then ((M : 𝕜) * 2 ^ k)⁻¹ else 0 :=
   (rfl)
 
-/-- `⟪w, S v_M⟫ = 1` for `M ≠ 0`. -/
+/-- $`\langle w, S v_M \rangle = 1` for $`M \ne 0`. -/
 theorem inner_weightVector_diagonalOperator_testVector {M : ℕ} (hM : M ≠ 0) :
     ⟪(weightVector : ℓ²(ℕ, 𝕜)), diagonalOperator 𝕜 (testVector M)⟫_𝕜 = 1 := by
   simp only [inner_weightVector_diagonalOperator, testVector_apply, mul_ite, mul_zero]
@@ -178,7 +195,7 @@ theorem inner_weightVector_diagonalOperator_testVector {M : ℕ} (hM : M ≠ 0) 
   simp only [mul_inv, mul_left_comm _ ((M : 𝕜)⁻¹), mul_inv_cancel₀ (h2 _), mul_one,
     Finset.sum_const, Finset.card_range, nsmul_eq_mul, mul_inv_cancel₀ hM']
 
-/-- `re ⟪S v_M, v_M⟫ = 1 / M`. -/
+/-- $`\operatorname{re} \langle S v_M, v_M \rangle = 1 / M`. -/
 theorem re_inner_diagonalOperator_testVector (M : ℕ) :
     RCLike.re ⟪diagonalOperator 𝕜 (testVector M),
       ((testVector M : (diagonalOperator 𝕜).domain) : ℓ²(ℕ, 𝕜))⟫_𝕜 = (M : ℝ)⁻¹ := by
@@ -202,15 +219,15 @@ theorem re_inner_diagonalOperator_testVector (M : ℕ) :
   · have hM' : (M : ℝ) ≠ 0 := Nat.cast_ne_zero.2 hM
     field_simp
 
-/-- The form norm of `v_M`, for the lower bound `1`, is `1 / √M`. -/
+/-- The form norm of $`v_M`, for the lower bound $`1`, is $`1 / \sqrt{M}`. -/
 theorem norm_toFriedrichsSpace_testVector_sq (M : ℕ) :
     ‖LinearPMap.toFriedrichsSpace isSymmetricBoundedBelow_diagonalOperator
       (testVector M : (diagonalOperator 𝕜).domain)‖ ^ 2 = (M : ℝ)⁻¹ := by
   rw [LinearPMap.norm_toFriedrichsSpace_sq, re_inner_diagonalOperator_testVector]
   simp
 
-/-- **A form core.** The kernel `D` of `x ↦ ⟪w, S x⟫` in the domain of the diagonal operator is a
-form core: it is dense in the form completion. -/
+/-- *A form core.* The kernel $`D` of $`x \mapsto \langle w, S x \rangle` in the domain of the
+diagonal operator is a form core: it is dense in the form completion. -/
 theorem isFormCore_kernelDomain :
     LinearPMap.IsFormCore (isSymmetricBoundedBelow_diagonalOperator (𝕜 := 𝕜)) kernelDomain := by
   refine (LinearPMap.isFormCore_iff _).2 ⟨kernelDomain_le_domain, fun x ε hε => ?_⟩
@@ -231,7 +248,7 @@ theorem isFormCore_kernelDomain :
     field_simp
     linarith
 
-/-- `⟪w, S e₀⟫ = 1` for the first vector `e₀` of the standard Hilbert basis. -/
+/-- $`\langle w, S e_0 \rangle = 1` for the first vector $`e_0` of the standard Hilbert basis. -/
 theorem inner_weightVector_diagonalOperator_default_zero :
     ⟪(weightVector : ℓ²(ℕ, 𝕜)), diagonalOperator 𝕜
       ⟨(default : HilbertBasis ℕ 𝕜 ℓ²(ℕ, 𝕜)) 0, default_mem_diagonalOperator_domain 0⟩⟫_𝕜 = 1 := by
@@ -243,9 +260,10 @@ theorem inner_weightVector_diagonalOperator_default_zero :
     weightVector_apply]
   simp
 
-/-- **Not a graph core.** The kernel `D` of `x ↦ ⟪w, S x⟫` is not a core of the diagonal operator,
-which is closed (`isClosed_diagonalOperator`): the graph of the restriction of `S` to `D` lies in
-the closed set `{(u, v) | ⟪w, v⟫ = 0}`, which does not contain `(e₀, S e₀)`. -/
+/-- *Not a graph core.* The kernel $`D` of $`x \mapsto \langle w, S x \rangle` is not a core of the
+diagonal operator, which is closed ({name}`isClosed_diagonalOperator`): the graph of the restriction
+of $`S` to $`D` lies in the closed set $`\{(u, v) \mid \langle w, v \rangle = 0\}`, which does not
+contain $`(e_0, S e_0)`. -/
 theorem not_hasCore_kernelDomain : ¬(diagonalOperator 𝕜).HasCore kernelDomain := by
   intro h
   have hs : IsClosed {p : ℓ²(ℕ, 𝕜) × ℓ²(ℕ, 𝕜) | ⟪(weightVector : ℓ²(ℕ, 𝕜)), p.2⟫_𝕜 = 0} :=

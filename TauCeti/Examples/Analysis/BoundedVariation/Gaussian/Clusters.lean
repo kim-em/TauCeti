@@ -11,27 +11,33 @@ public import TauCeti.Analysis.BoundedVariation.Weighted.HalfSpace
 public import TauCeti.MeasureTheory.Measure.Haar.InnerProductSpace
 import TauCeti.Analysis.BoundedVariation.Weighted.Interval
 import TauCeti.Probability.Distributions.Gaussian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for Gaussian clusters
 
-For the Gaussian weight on a finite-dimensional real inner product space `E` and a unit vector `ν`:
+For the Gaussian weight on a finite-dimensional real inner product space $`E` and a unit vector
+$`\nu`:
 
-* the two half-spaces `({⟪x, ν⟫ < s}, {⟪x, ν⟫ > s})` form a `2`-cluster
-  (`TauCeti.Examples.GaussianClusters.halfSpaces`) of total perimeter `φ(s)`
-  (`TauCeti.Examples.GaussianClusters.perimeter_halfSpaces`): the hyperplane between them is a null
-  set, and the total perimeter of a `2`-cluster is the perimeter of either cell;
-* `(E, ∅)` is a `2`-cluster (`TauCeti.Examples.GaussianClusters.univEmpty`) of total perimeter `0`
-  and measure vector `(1, 0)`;
-* the `1`-cluster `(E)` has total perimeter `0` and measure vector `(1)`, while the half-space
-  `{⟪x, ν⟫ < 0}` is not the cell of any `1`-cluster: it leaves the set `{⟪x, ν⟫ ≥ 0}`, which
-  has positive measure, uncovered
-  (`TauCeti.Examples.GaussianClusters.not_exists_cluster_one_halfSpace`);
-* the successive open intervals cut by `a < b` on the line form a `3`-cluster
-  (`TauCeti.Examples.GaussianClusters.threeIntervals`) of total perimeter `φ(a) + φ(b)`
-  (`TauCeti.Examples.GaussianClusters.perimeter_threeIntervals`);
-* overlapping cells such as `((−∞, 1), (0, ∞))` in `ℝ` are excluded by disjointness
-  (`TauCeti.Examples.GaussianClusters.not_exists_cluster_Iio_Ioi`).
+* the two half-spaces $`(\{x : \langle x, \nu \rangle < s\}, \{x : \langle x, \nu \rangle > s\})`
+  form a $`2`-cluster ({forward}`TauCeti.Examples.GaussianClusters.halfSpaces`) of total perimeter
+  $`\varphi(s)` ({forward}`TauCeti.Examples.GaussianClusters.perimeter_halfSpaces`): the hyperplane
+  between them is a null set, and the total perimeter of a $`2`-cluster is the perimeter of either
+  cell;
+* $`(E, \emptyset)` is a $`2`-cluster ({forward}`TauCeti.Examples.GaussianClusters.univEmpty`) of
+  total perimeter $`0` and measure vector $`(1, 0)`;
+* the $`1`-cluster $`(E)` has total perimeter $`0` and measure vector $`(1)`, while the half-space
+  $`\{x : \langle x, \nu \rangle < 0\}` is not the cell of any $`1`-cluster: it leaves the set
+  $`\{x : \langle x, \nu \rangle \ge 0\}`, which has positive measure, uncovered
+  ({forward}`TauCeti.Examples.GaussianClusters.not_exists_cluster_one_halfSpace`);
+* the successive open intervals cut by $`a < b` on the line form a $`3`-cluster
+  ({forward}`TauCeti.Examples.GaussianClusters.threeIntervals`) of total perimeter
+  $`\varphi(a) + \varphi(b)`
+  ({forward}`TauCeti.Examples.GaussianClusters.perimeter_threeIntervals`);
+* overlapping cells such as $`((-\infty, 1), (0, \infty))` in $`\mathbb{R}` are excluded by
+  disjointness ({forward}`TauCeti.Examples.GaussianClusters.not_exists_cluster_Iio_Ioi`).
 -/
 
 open MeasureTheory ProbabilityTheory Set
@@ -44,8 +50,9 @@ namespace TauCeti.Examples.GaussianClusters
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
 
-/-- **The two half-spaces form a `2`-cluster.** For a unit vector `ν` and a real `s`, the cells
-`{⟪x, ν⟫ < s}` and `{⟪x, ν⟫ > s}` form a `2`-cluster for the Gaussian weight. -/
+/-- *The two half-spaces form a $`2`-cluster.* For a unit vector {lean}`ν` and a real {lean}`s`, the
+cells {lean}`{x : E | ⟪x, ν⟫ < s}` and {lean}`{x : E | ⟪x, ν⟫ > s}` form a $`2`-cluster for the
+Gaussian weight. -/
 def halfSpaces {ν : E} (hν : ‖ν‖ = 1) (s : ℝ) : Cluster (gaussianWeight E) 2 where
   cell := ![{x | ⟪x, ν⟫ < s}, {x | s < ⟪x, ν⟫}]
   nullMeasurableSet_cell i := by
@@ -67,20 +74,21 @@ def halfSpaces {ν : E} (hν : ‖ν‖ = 1) (s : ℝ) : Cluster (gaussianWeight
     · simp [gaussianPerimeter_setOf_inner_lt hν]
     · simp [gaussianPerimeter_setOf_lt_inner hν]
 
-/-- The cells of `halfSpaces hν s` are `{⟪x, ν⟫ < s}` and `{⟪x, ν⟫ > s}`. -/
+/-- The cells of {lean}`halfSpaces hν s` are {lean}`{x : E | ⟪x, ν⟫ < s}` and
+{lean}`{x : E | ⟪x, ν⟫ > s}`. -/
 @[simp]
 theorem halfSpaces_cell {ν : E} (hν : ‖ν‖ = 1) (s : ℝ) (i : Fin 2) :
     (halfSpaces hν s).cell i = ![{x | ⟪x, ν⟫ < s}, {x | s < ⟪x, ν⟫}] i :=
   (rfl)
 
-/-- **The total perimeter of the two half-spaces** is `φ(s)`. -/
+/-- *The total perimeter of the two half-spaces* is $`\varphi(s)`. -/
 theorem perimeter_halfSpaces {ν : E} (hν : ‖ν‖ = 1) (s : ℝ) :
     (halfSpaces hν s).perimeter = ENNReal.ofReal (gaussianPDFReal 0 1 s) := by
   rw [Cluster.perimeter_eq_weightedPerimeter_cell_zero contDiff_gaussianWeight,
     ← gaussianPerimeter_def]
   exact gaussianPerimeter_setOf_inner_lt hν s
 
-/-- The pair `(E, ∅)` is a `2`-cluster for the Gaussian weight. -/
+/-- The pair $`(E, \emptyset)` is a $`2`-cluster for the Gaussian weight. -/
 def univEmpty : Cluster (gaussianWeight E) 2 where
   cell := ![univ, ∅]
   nullMeasurableSet_cell i := by
@@ -101,23 +109,23 @@ def univEmpty : Cluster (gaussianWeight E) 2 where
     · simp [weightedPerimeter_univ contDiff_gaussianWeight]
     · simp [weightedPerimeter_empty]
 
-/-- The cells of `univEmpty` are `E` and `∅`. -/
+/-- The cells of {name}`univEmpty` are {lean}`E` and {lean}`(∅ : Set E)`. -/
 @[simp]
 theorem univEmpty_cell (i : Fin 2) : (univEmpty (E := E)).cell i = ![univ, ∅] i :=
   (rfl)
 
-/-- The cluster `(E, ∅)` has total perimeter `0`. -/
+/-- The cluster $`(E, \emptyset)` has total perimeter $`0`. -/
 theorem perimeter_univEmpty : (univEmpty (E := E)).perimeter = 0 := by
   rw [Cluster.perimeter_eq_weightedPerimeter_cell_zero contDiff_gaussianWeight]
   exact weightedPerimeter_univ contDiff_gaussianWeight
 
-/-- The cluster `(E, ∅)` has measure vector `(1, 0)`. -/
+/-- The cluster $`(E, \emptyset)` has measure vector $`(1, 0)`. -/
 theorem weightedMeasure_univEmpty_cell :
     (fun i => weightedMeasure (gaussianWeight E) ((univEmpty (E := E)).cell i)) = ![1, 0] := by
   ext i
   fin_cases i <;> simp [univEmpty_cell, weightedMeasure_def, withDensity_exp_neg_gaussianWeight]
 
-/-- The `1`-cluster `(E)` has total perimeter `0` and measure vector `(1)`. -/
+/-- The $`1`-cluster $`(E)` has total perimeter $`0` and measure vector $`(1)`. -/
 theorem perimeter_univ_and_weightedMeasure_cell :
     (Cluster.univ (contDiff_gaussianWeight (E := E))).perimeter = 0 ∧
       ∀ i, weightedMeasure (gaussianWeight E) ((Cluster.univ (contDiff_gaussianWeight
@@ -125,9 +133,9 @@ theorem perimeter_univ_and_weightedMeasure_cell :
   ⟨Cluster.perimeter_eq_zero_of_one contDiff_gaussianWeight _, fun i => by
     simp [Cluster.univ_cell, weightedMeasure_def, withDensity_exp_neg_gaussianWeight]⟩
 
-/-- **A half-space is not a `1`-cluster.** No `1`-cluster for the Gaussian weight has the
-half-space `{⟪x, ν⟫ < 0}` as its cell: the set `{⟪x, ν⟫ ≥ 0}`, which has positive volume, would be
-left uncovered. -/
+/-- *A half-space is not a $`1`-cluster.* No $`1`-cluster for the Gaussian weight has the half-space
+{lean}`{x : E | ⟪x, ν⟫ < 0}` as its cell: the set {lean}`{x : E | ⟪x, ν⟫ ≥ 0}`, which has positive
+volume, would be left uncovered. -/
 theorem not_exists_cluster_one_halfSpace (ν : E) :
     ¬ ∃ Ω : Cluster (gaussianWeight E) 1, Ω.cell 0 = {x | ⟪x, ν⟫ < 0} := by
   rintro ⟨Ω, hΩ⟩
@@ -144,8 +152,8 @@ theorem not_exists_cluster_one_halfSpace (ν : E) :
   rw [hΩ] at h0
   exact hpos.ne' (measure_mono_null (fun x hx => by simpa using hx) h0)
 
-/-- **Overlapping cells are excluded.** No `2`-cluster on `ℝ` has the overlapping cells
-`(−∞, 1)` and `(0, ∞)`. -/
+/-- *Overlapping cells are excluded.* No $`2`-cluster on $`\mathbb{R}` has the overlapping cells
+$`(-\infty, 1)` and $`(0, \infty)`. -/
 theorem not_exists_cluster_Iio_Ioi (W : ℝ → ℝ) :
     ¬ ∃ Ω : Cluster W 2, Ω.cell 0 = Iio 1 ∧ Ω.cell 1 = Ioi 0 := by
   rintro ⟨Ω, h0, h1⟩
@@ -171,7 +179,7 @@ private theorem gaussianPerimeter_intervalCells {a b : ℝ} (hab : a < b) (i : F
   · simp only [Matrix.cons_val_succ', Matrix.cons_val_zero']
     simpa [Ioi] using gaussianPerimeter_setOf_lt_inner (ν := (1 : ℝ)) (by simp) b
 
-/-- The cells `(−∞, a)`, `(a, b)`, and `(b, ∞)` form a Gaussian cluster when `a < b`.
+/-- The cells $`(-\infty, a)`, $`(a, b)`, and $`(b, \infty)` form a Gaussian cluster when $`a < b`.
 The omitted endpoints have zero volume. -/
 def threeIntervals {a b : ℝ} (hab : a < b) : Cluster (gaussianWeight ℝ) 3 where
   cell := ![Iio a, Ioo a b, Ioi b]
@@ -203,13 +211,14 @@ def threeIntervals {a b : ℝ} (hab : a < b) : Cluster (gaussianWeight ℝ) 3 wh
     rw [← gaussianPerimeter_def, gaussianPerimeter_intervalCells hab]
     fin_cases i <;> simp [ENNReal.add_lt_top]
 
-/-- The cells of the three-interval cluster are the successive open intervals cut by `a` and `b`. -/
+/-- The cells of the three-interval cluster are the successive open intervals cut by {lean}`a` and
+{lean}`b`. -/
 @[simp]
 theorem threeIntervals_cell {a b : ℝ} (hab : a < b) (i : Fin 3) :
     (threeIntervals hab).cell i = ![Iio a, Ioo a b, Ioi b] i :=
   (rfl)
 
-/-- The total perimeter of the three-interval cluster is `φ(a) + φ(b)`. -/
+/-- The total perimeter of the three-interval cluster is $`\varphi(a) + \varphi(b)`. -/
 theorem perimeter_threeIntervals {a b : ℝ} (hab : a < b) :
     (threeIntervals hab).perimeter =
       ENNReal.ofReal (gaussianPDFReal 0 1 a) + ENNReal.ofReal (gaussianPDFReal 0 1 b) := by

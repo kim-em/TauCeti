@@ -9,25 +9,31 @@ public import TauCeti.Analysis.ODE.Gronwall.LogLipschitz
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.ODE.Transform
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for integral curves of log-Lipschitz fields
 
-These computations fix the conventions of `TauCeti.Analysis.ODE.Gronwall.LogLipschitz`, where
-the modulus is `ℓ(r) = r (1 - log r)` on `[0, 1]`.
+These computations fix the conventions of {module}`TauCeti.Analysis.ODE.Gronwall.LogLipschitz`,
+where the modulus is $`\mathcal{l}(r) = r(1 - \log r)` on $`[0, 1]`.
 
-* **Osgood's condition.** `∫₀¹ dr / ℓ(r) = ∞`: the function `r ↦ (r (1 - log r))⁻¹` is not
-  integrable on `[0, 1]` (`TauCeti.not_intervalIntegrable_mul_one_sub_log_inv`, in
-  `TauCeti.Analysis.SpecialFunctions.Integrability.Log`). This is what makes integral curves
-  unique (`IsIntegralCurveOn.eqOn_Icc_of_logLipschitz`).
-* **Non-uniqueness without it.** The field `x ↦ √|x|` on `ℝ` has, for `t ≥ 0`, the two integral
-  curves `0` and `t ↦ t² / 4` from `0`
-  (`TauCeti.Examples.LogLipschitz.isIntegralCurveOn_sq_div_four`), so it is not log-Lipschitz at
-  small scales for any constant (`TauCeti.Examples.LogLipschitz.not_forall_dist_sqrt_abs_le`).
-* **The Hölder exponent.** For `r₀ > 0`, `r(t) = r₀ ^ exp (-C t)` solves `r' = -C r log r` with
-  `r(0) = r₀` (`TauCeti.Examples.LogLipschitz.hasDerivAt_rpow_exp_neg_mul`). For `ρ = B / e`, the
-  comparison equation `B' = C B (1 - log B)` behind `IsIntegralCurveOn.dist_le_exp_mul_dist_rpow`
-  is `ρ' = -C ρ log ρ`, so the exponent `exp (-C t)` of the Hölder estimate is this one.
+* *Osgood's condition.* $`\int_0^1 dr / \ell(r) = \infty`: the function
+  $`r \mapsto (r (1 - \log r))^{-1}` is not integrable on $`[0, 1]`
+  ({name (scope := "TauCeti.Analysis.SpecialFunctions.Integrability.Log")}`TauCeti.not_intervalIntegrable_mul_one_sub_log_inv`,
+  in {module -checked}`TauCeti.Analysis.SpecialFunctions.Integrability.Log`). This is what makes
+  integral curves unique ({name}`IsIntegralCurveOn.eqOn_Icc_of_logLipschitz`).
+* *Non-uniqueness without it.* The field $`x \mapsto \sqrt{|}x|` on $`\mathbb{R}` has, for
+  $`t \ge 0`, the two integral curves $`0` and $`t \mapsto t^2 / 4` from $`0`
+  ({forward}`TauCeti.Examples.LogLipschitz.isIntegralCurveOn_sq_div_four`), so it is not
+  log-Lipschitz at small scales for any constant
+  ({forward}`TauCeti.Examples.LogLipschitz.not_forall_dist_sqrt_abs_le`).
+* *The Hölder exponent.* For $`r_0 > 0`, $`r(t) = r_0 ^ {\exp(-C t)}` solves $`r' = -C r \log r`
+  with $`r(0) = r_0` ({forward}`TauCeti.Examples.LogLipschitz.hasDerivAt_rpow_exp_neg_mul`). For
+  $`\rho = B / e`, the comparison equation $`B' = C B (1 - \log B)` behind
+  {name}`IsIntegralCurveOn.dist_le_exp_mul_dist_rpow` is $`\rho' = -C \rho \log \rho`, so the
+  exponent $`\exp(-C(t))` of the Hölder estimate is this one.
 -/
 
 public section
@@ -37,7 +43,8 @@ open scoped NNReal
 
 namespace TauCeti.Examples.LogLipschitz
 
-/-- `t ↦ t² / 4` is an integral curve of `x ↦ √|x|` for `t ≥ 0`, starting at `0`. -/
+/-- $`t \mapsto t^2 / 4` is an integral curve of $`x \mapsto \sqrt{|}x|` for $`t \ge 0`, starting at
+$`0`. -/
 theorem isIntegralCurveOn_sq_div_four :
     IsIntegralCurveOn (fun t : ℝ ↦ t ^ 2 / 4) (fun _ x ↦ √|x|) (Ici 0) := by
   unfold IsIntegralCurveOn
@@ -50,10 +57,10 @@ theorem isIntegralCurveOn_sq_div_four :
   convert ((hasDerivAt_pow 2 t).div_const 4).hasDerivWithinAt using 1
   ring
 
-/-- **Non-uniqueness for a non-Osgood field.** The field `x ↦ √|x|` has, on `[0, 1]`, the two
-distinct integral curves `0` and `t ↦ t² / 4` from `0`, so by
-`IsIntegralCurveOn.eqOn_Icc_of_logLipschitz` it is not log-Lipschitz at small scales for any
-constant `C`. -/
+/-- *Non-uniqueness for a non-Osgood field.* The field $`x \mapsto \sqrt{|}x|` has, on $`[0, 1]`,
+the two distinct integral curves $`0` and $`t \mapsto t^2 / 4` from $`0`, so by
+{name}`IsIntegralCurveOn.eqOn_Icc_of_logLipschitz` it is not log-Lipschitz at small scales for any
+constant {lean}`C`. -/
 theorem not_forall_dist_sqrt_abs_le (C : ℝ≥0) :
     ¬∀ p q : ℝ, dist p q ≤ 1 → dist √|p| √|q| ≤ C * (dist p q * (1 - log (dist p q))) := by
   intro hv
@@ -63,8 +70,8 @@ theorem not_forall_dist_sqrt_abs_le (C : ℝ≥0) :
     hzero (fun _ _ ↦ hv _ _) (left_mem_Icc.2 zero_le_one) (by simp) (right_mem_Icc.2 zero_le_one)
   norm_num at h
 
-/-- **The Hölder exponent.** For `r₀ > 0`, `r(t) = r₀ ^ exp (-C t)` solves `r' = -C r log r`, with
-`r(0) = r₀`. -/
+/-- *The Hölder exponent.* For $`r_0 > 0`, $`r(t) = r_0 ^ {\exp(-C t)}` solves $`r' = -C r \log r`,
+with $`r(0) = r_0`. -/
 theorem hasDerivAt_rpow_exp_neg_mul {r₀ : ℝ} (hr₀ : 0 < r₀) (C t : ℝ) :
     HasDerivAt (fun t ↦ r₀ ^ exp (-(C * t)))
       (-C * r₀ ^ exp (-(C * t)) * log (r₀ ^ exp (-(C * t)))) t := by

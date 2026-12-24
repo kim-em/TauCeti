@@ -7,16 +7,19 @@ module
 
 public import TauCeti.AlgebraicTopology.CyclicCategory.Duality
 
+set_option doc.verso true
+
 /-!
 # Checks for Connes' self-duality of the cyclic category
 
-Checks for `TauCeti.CyclicCategory.dualEquiv`:
+Checks for {name}`TauCeti.CyclicCategory.dualEquiv`:
 
 * the self-duality is the identity on objects;
-* it sends the cyclic operator `τ_n` to its inverse, in `Λ_∞` and in `Λ`;
-* in `Λ_∞`, left and right adjoints of `τ_n` agree, while the left adjoint of the map
-  `x ↦ 2 x` of `[0] ⟶ [1]` is `y ↦ ⌈y / 2⌉ = -((-y) / 2)` and its right adjoint is
-  `y ↦ ⌊y / 2⌋ = y / 2`, so the two differ at `y = 1`.
+* it sends the cyclic operator $`\tau_n` to its inverse, in $`\Lambda_{\infty}` and in $`\Lambda`;
+* in $`\Lambda_{\infty}`, left and right adjoints of $`\tau_n` agree, while the left adjoint of the
+  map $`x \mapsto 2 x` of $`[0] \longrightarrow [1]` is
+  $`y \mapsto \lceil y / 2\rceil = -((-y) / 2)` and its right adjoint is
+  $`y \mapsto \lfloor y / 2\rfloor = y / 2`, so the two differ at $`y = 1`.
 -/
 
 public section
@@ -46,14 +49,14 @@ open TauCeti.ParacyclicCategory in
 example (n : ℕ) : rightAdjoint (τ n) = leftAdjoint (τ n) := by
   rw [rightAdjoint_eq_inv, leftAdjoint_eq_inv]
 
-/-- **Connes' self-duality sends `τ_n` to its inverse.** -/
+/-- *Connes' self-duality sends `τ_n` to its inverse.* -/
 example (n : ℕ) :
     TauCeti.CyclicCategory.dualEquiv.functor.map (TauCeti.CyclicCategory.τ n) =
       (inv (TauCeti.CyclicCategory.τ n)).op := by
   simp
 
 open TauCeti.ParacyclicCategory in
-/-- The map `x ↦ 2 x` of `[0] ⟶ [1]` in `Λ_∞`. -/
+/-- The map $`x \mapsto 2 x` of $`[0] \longrightarrow [1]` in $`\Lambda_{\infty}`. -/
 @[expose]
 def double : mk 0 ⟶ mk 1 where
   toAddConstMap := ⟨fun x ↦ 2 * x, fun x ↦ by push_cast; ring⟩
@@ -63,14 +66,14 @@ lemma double_apply (x : ℤ) : double x = 2 * x :=
   rfl
 
 open TauCeti.ParacyclicCategory in
-/-- The left adjoint of `x ↦ 2 x` is `y ↦ ⌈y / 2⌉ = -((-y) / 2)`. -/
+/-- The left adjoint of $`x \mapsto 2 x` is $`y \mapsto \lceil y / 2\rceil = -((-y) / 2)`. -/
 lemma leftAdjoint_double (y : ℤ) : leftAdjoint double y = -((-y) / 2) :=
   eq_of_forall_ge_iff fun x ↦ by
     rw [gc_leftAdjoint, double_apply]
     omega
 
 open TauCeti.ParacyclicCategory in
-/-- The right adjoint of `x ↦ 2 x` is `y ↦ ⌊y / 2⌋ = y / 2`. -/
+/-- The right adjoint of $`x \mapsto 2 x` is $`y \mapsto \lfloor y / 2\rfloor = y / 2`. -/
 lemma rightAdjoint_double (y : ℤ) : rightAdjoint double y = y / 2 :=
   eq_of_forall_le_iff fun x ↦ by
     rw [← gc_rightAdjoint, double_apply]

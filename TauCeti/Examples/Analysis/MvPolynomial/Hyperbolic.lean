@@ -9,29 +9,33 @@ public import TauCeti.Analysis.MvPolynomial.Hyperbolic.Esymm
 public import Mathlib.Algebra.MvPolynomial.Funext
 public import Mathlib.Analysis.Real.Sqrt
 
+set_option doc.verso true
+
 /-!
 # Checks for hyperbolic polynomials and their Gårding cones
 
 Worked examples of hyperbolic polynomials and their Gårding cones that need only the elementary
-theory of `MvPolynomial.IsHyperbolic` and `MvPolynomial.gardingCone`, all on `ℝ²` in the
-direction `e = (1, 1)` unless stated otherwise.
+theory of {name}`MvPolynomial.IsHyperbolic` and {name}`MvPolynomial.gardingCone`, all on
+$`\mathbb{R}^2` in the direction $`e = (1, 1)` unless stated otherwise.
 
-* `xy` is hyperbolic of degree `2`, with the open quadrant as cone; at `x = (2, -1)` the roots of
-  `t ↦ p(x + t e)` are `-2` and `1`, so `x` is not in the cone.
-* `x + y` is hyperbolic of degree `1`, with the half-plane `x + y > 0` as cone; its derivative
-  `D_e p = 2` is a positive constant, whose cone is the whole plane.
-* Degree zero: a positive constant is hyperbolic of degree `0` in every direction, with the whole
-  space as cone (which contains `-a`), and its directional derivatives vanish, so they are not
+* $`xy` is hyperbolic of degree $`2`, with the open quadrant as cone; at $`x = (2, -1)` the roots of
+  $`t \mapsto p(x + t e)` are $`-2` and $`1`, so $`x` is not in the cone.
+* $`x + y` is hyperbolic of degree $`1`, with the half-plane $`x + y > 0` as cone; its derivative
+  $`D_e p = 2` is a positive constant, whose cone is the whole plane.
+* Degree zero: a positive constant is hyperbolic of degree $`0` in every direction, with the whole
+  space as cone (which contains $`-a`), and its directional derivatives vanish, so they are not
   positive (the zero polynomial is not hyperbolic).
-* The index range of `σ_k`: in one variable, `σ_1` is hyperbolic in `e`, while `σ_2 = 0` is not.
-* The family `p_c = (x₁ + x₂)² - c (x₁ - x₂)²`, `c ≥ 0`: `p_c` is hyperbolic of degree `2`, with
-  cone `{x₁ + x₂ > √c |x₁ - x₂|}`; the coordinate vector `e₁` lies in the closure of the cone
-  exactly when `c ≤ 1`, and the open quadrant `Γ_2` lies in the cone exactly when `c ≤ 1`.
-  At `c = 1/4`, `∂₁ p_c > 0` on the cone; at `c = 1`, `p_1 = 4 x₁ x₂` has cone `Γ_2`.
-* The polynomial `p = 2xy - 0.9 (x² + y²) = p_{19} / 20` is symmetric and hyperbolic in `e`, but
-  its cone misses the point `(1, 0.1)` of `Γ_2`, `p(e₁) < 0` and `e₁` is not in the closure of
-  the cone, and at the point `(1, 0.7)` of the cone `∂ₓ p = -0.4 < 0`: without `e_i` in the
-  closure of the cone, the partial derivatives need not be positive there.
+* The index range of $`\sigma_k`: in one variable, $`\sigma_1` is hyperbolic in $`e`, while
+  $`\sigma_2 = 0` is not.
+* The family $`p_c = (x_1 + x_2)^2 - c (x_1 - x_2)^2`, $`c \ge 0`: $`p_c` is hyperbolic of degree
+  $`2`, with cone $`\{x_1 + x_2 > \sqrt{c} |x_1 - x_2|\}`; the coordinate vector $`e_1` lies in the
+  closure of the cone exactly when $`c \le 1`, and the open quadrant $`\Gamma_2` lies in the cone
+  exactly when $`c \le 1`. At $`c = 1/4`, $`\partial_1 p_c > 0` on the cone; at $`c = 1`,
+  $`p_1 = 4 x_1 x_2` has cone $`\Gamma_2`.
+* The polynomial $`p = 2xy - 0.9 (x^2 + y^2) = p_{19} / 20` is symmetric and hyperbolic in $`e`, but
+  its cone misses the point $`(1, 0.1)` of $`\Gamma_2`, $`p(e_1) < 0` and $`e_1` is not in the
+  closure of the cone, and at the point $`(1, 0.7)` of the cone $`\partial_x p = -0.4 < 0`: without
+  $`e_i` in the closure of the cone, the partial derivatives need not be positive there.
 -/
 
 public section
@@ -42,31 +46,31 @@ open MvPolynomial Set
 
 namespace TauCeti.HyperbolicExamples
 
-/-! ### `xy` and `x + y` -/
+/-! ## $`xy` and $`x + y` -/
 
-/-- `xy` on `ℝ²` is the elementary symmetric polynomial `σ_2` in two variables. -/
+/-- $`xy` on $`\mathbb{R}^2` is the elementary symmetric polynomial $`\sigma_2` in two variables. -/
 theorem X_mul_X_eq_esymm_card :
     (X 0 * X 1 : MvPolynomial (Fin 2) ℝ) = esymm (Fin 2) ℝ (Fintype.card (Fin 2)) := by
   rw [esymm_card, Fin.prod_univ_two]
 
-/-- `xy` on `ℝ²` is hyperbolic of degree `2` in the direction `e = (1, 1)`. -/
+/-- $`xy` on $`\mathbb{R}^2` is hyperbolic of degree $`2` in the direction $`e = (1, 1)`. -/
 theorem isHyperbolic_X_mul_X : IsHyperbolic (X 0 * X 1 : MvPolynomial (Fin 2) ℝ) 2 1 := by
   rw [X_mul_X_eq_esymm_card]
   simpa using isHyperbolic_esymm_card (σ := Fin 2)
 
-/-- The Gårding cone of `xy` in the direction `(1, 1)` is the open quadrant. -/
+/-- The Gårding cone of $`xy` in the direction $`(1, 1)` is the open quadrant. -/
 theorem gardingCone_X_mul_X :
     gardingCone (X 0 * X 1 : MvPolynomial (Fin 2) ℝ) 1 = {x | 0 < x 0 ∧ 0 < x 1} := by
   rw [X_mul_X_eq_esymm_card, gardingCone_esymm_card]
   ext x
   simp [Fin.forall_fin_two]
 
-/-- At `x = (2, -1)`, `t ↦ xy(x + t e)` vanishes at `t = -2`. -/
+/-- At $`x = (2, -1)`, $`t \mapsto xy(x + t e)` vanishes at $`t = -2`. -/
 theorem eval_X_mul_X_neg_two : eval (![2, -1] + (-2 : ℝ) • 1) (X 0 * X 1 : MvPolynomial (Fin 2) ℝ)
     = 0 := by
   simp [Matrix.vecHead, Matrix.vecTail]
 
-/-- At `x = (2, -1)`, `t ↦ xy(x + t e)` vanishes at `t = 1`. -/
+/-- At $`x = (2, -1)`, $`t \mapsto xy(x + t e)` vanishes at $`t = 1`. -/
 theorem eval_X_mul_X_one : eval (![2, -1] + (1 : ℝ) • 1) (X 0 * X 1 : MvPolynomial (Fin 2) ℝ)
     = 0 := by
   simp [Matrix.vecHead, Matrix.vecTail]
@@ -76,7 +80,7 @@ theorem eval_X_mul_X_one : eval (![2, -1] + (1 : ℝ) • 1) (X 0 * X 1 : MvPoly
 example : ![(2 : ℝ), -1] ∉ gardingCone (X 0 * X 1 : MvPolynomial (Fin 2) ℝ) 1 :=
   fun h ↦ mem_gardingCone.1 h 1 zero_le_one eval_X_mul_X_one
 
-/-- `x + y` on `ℝ²` is hyperbolic of degree `1` in the direction `(1, 1)`. -/
+/-- $`x + y` on $`\mathbb{R}^2` is hyperbolic of degree $`1` in the direction $`(1, 1)`. -/
 theorem isHyperbolic_X_add_X : IsHyperbolic (X 0 + X 1 : MvPolynomial (Fin 2) ℝ) 1 1 where
   isHomogeneous := (isHomogeneous_X ℝ 0).add (isHomogeneous_X ℝ 1)
   eval_pos := by norm_num
@@ -84,7 +88,7 @@ theorem isHyperbolic_X_add_X : IsHyperbolic (X 0 + X 1 : MvPolynomial (Fin 2) �
     natDegree_aeval_C_add_C_mul_X_le_of_isHomogeneous
       ((isHomogeneous_X ℝ 0).add (isHomogeneous_X ℝ 1)) x 1
 
-/-- The Gårding cone of `x + y` in the direction `(1, 1)` is the half-plane `x + y > 0`. -/
+/-- The Gårding cone of $`x + y` in the direction $`(1, 1)` is the half-plane $`x + y > 0`. -/
 theorem gardingCone_X_add_X :
     gardingCone (X 0 + X 1 : MvPolynomial (Fin 2) ℝ) 1 = {x | 0 < x 0 + x 1} := by
   ext x
@@ -94,7 +98,7 @@ theorem gardingCone_X_add_X :
   by_contra! hle
   exact h (-(x 0 + x 1) / 2) (by linarith) (by ring)
 
-/-- The derivative `D_e (x + y)` is the constant `2`. -/
+/-- The derivative $`D_e (x + y)` is the constant $`2`. -/
 theorem sum_smul_pderiv_X_add_X :
     ∑ i, (1 : Fin 2 → ℝ) i • pderiv i (X 0 + X 1 : MvPolynomial (Fin 2) ℝ) = C 2 := by
   simp [Fin.sum_univ_two, pderiv_X, one_add_one_eq_two, map_ofNat]
@@ -133,13 +137,13 @@ example {σ : Type*} (a b : σ → ℝ) : IsHyperbolic (C 1 : MvPolynomial σ �
   rw [gardingCone_C one_ne_zero, gardingCone_C one_ne_zero]
   exact ⟨isHyperbolic_C one_pos b, rfl⟩
 
-/-! ### The index range of `σ_k` -/
+/-! ### The index range of $`\sigma_k` -/
 
 /-- `σ_1` in one variable is hyperbolic of degree `1` in the direction `e`. -/
 example : IsHyperbolic (esymm (Fin 1) ℝ 1) 1 1 := by
   simpa using isHyperbolic_esymm_card (σ := Fin 1)
 
-/-- `σ_2` in one variable is the zero polynomial. -/
+/-- $`\sigma_2` in one variable is the zero polynomial. -/
 theorem esymm_fin_one_two : esymm (Fin 1) ℝ 2 = 0 := by
   rw [esymm, Finset.powersetCard_eq_empty.2 (by simp), Finset.sum_empty]
 
@@ -148,19 +152,19 @@ example (m : ℕ) (b : Fin 1 → ℝ) : ¬ IsHyperbolic (esymm (Fin 1) ℝ 2) m 
   rw [esymm_fin_one_two]
   exact fun h ↦ h.ne_zero rfl
 
-/-! ### The family `p_c = (x₁ + x₂)² - c (x₁ - x₂)²` -/
+/-! ### The family $`p_c = (x_1 + x_2)^2 - c (x_1 - x_2)^2` -/
 
-/-- The polynomial `p_c = (x₁ + x₂)² - c (x₁ - x₂)²` on `ℝ²`. -/
+/-- The polynomial $`p_c = (x_1 + x_2)^2 - c (x_1 - x_2)^2` on $`\mathbb{R}^2`. -/
 def familyPoly (c : ℝ) : MvPolynomial (Fin 2) ℝ :=
   (X 0 + X 1) ^ 2 - C c * (X 0 - X 1) ^ 2
 
-/-- The values of `p_c`. -/
+/-- The values of $`p_c`. -/
 @[simp]
 theorem eval_familyPoly (c : ℝ) (x : Fin 2 → ℝ) :
     eval x (familyPoly c) = (x 0 + x 1) ^ 2 - c * (x 0 - x 1) ^ 2 := by
   simp [familyPoly]
 
-/-- `p_c` is homogeneous of degree `2`. -/
+/-- $`p_c` is homogeneous of degree $`2`. -/
 theorem isHomogeneous_familyPoly (c : ℝ) : (familyPoly c).IsHomogeneous 2 := by
   have h1 : (X 0 + X 1 : MvPolynomial (Fin 2) ℝ).IsHomogeneous 1 :=
     (isHomogeneous_X ℝ 0).add (isHomogeneous_X ℝ 1)
@@ -169,8 +173,8 @@ theorem isHomogeneous_familyPoly (c : ℝ) : (familyPoly c).IsHomogeneous 2 := b
   rw [familyPoly, sq, sq]
   exact (h1.mul h1).sub ((h2.mul h2).C_mul c)
 
-/-- For `c ≥ 0`, `p_c` is hyperbolic of degree `2` in the direction `(1, 1)`: its line
-restriction is `(x₁ + x₂ + 2t)² - (√c (x₁ - x₂))²`, a product of two linear factors. -/
+/-- For $`c \ge 0`, $`p_c` is hyperbolic of degree $`2` in the direction $`(1, 1)`: its line
+restriction is $`(x_1 + x_2 + 2t)^2 - (\sqrt{c} (x_1 - x_2))^2`, a product of two linear factors. -/
 theorem isHyperbolic_familyPoly {c : ℝ} (hc : 0 ≤ c) : IsHyperbolic (familyPoly c) 2 1 where
   isHomogeneous := isHomogeneous_familyPoly c
   eval_pos := by norm_num
@@ -189,8 +193,8 @@ theorem isHyperbolic_familyPoly {c : ℝ} (hc : 0 ≤ c) : IsHyperbolic (familyP
     exact (Polynomial.Splits.of_natDegree_le_one (by compute_degree!)).mul
       (Polynomial.Splits.of_natDegree_le_one (by compute_degree!))
 
-/-- For `c ≥ 0`, the Gårding cone of `p_c` in the direction `(1, 1)` is
-`{x₁ + x₂ > √c |x₁ - x₂|}`. -/
+/-- For $`c \ge 0`, the Gårding cone of $`p_c` in the direction $`(1, 1)` is
+$`\{x_1 + x_2 > \sqrt{c} |x_1 - x_2|\}`. -/
 theorem gardingCone_familyPoly {c : ℝ} (hc : 0 ≤ c) :
     gardingCone (familyPoly c) 1 = {x | √c * |x 0 - x 1| < x 0 + x 1} := by
   ext x
@@ -208,14 +212,14 @@ theorem gardingCone_familyPoly {c : ℝ} (hc : 0 ≤ c) :
   · have hlt : √c * |x 0 - x 1| < x 0 + x 1 + 2 * t := by linarith
     exact (sub_pos.2 (pow_lt_pow_left₀ hlt h0 two_ne_zero)).ne'
 
-/-- The closure of the cone of `p_c` lies in `{x₁ + x₂ ≥ √c |x₁ - x₂|}`. -/
+/-- The closure of the cone of $`p_c` lies in $`\{x_1 + x_2 \ge \sqrt{c} |x_1 - x_2|\}`. -/
 theorem closure_gardingCone_familyPoly_subset {c : ℝ} (hc : 0 ≤ c) :
     closure (gardingCone (familyPoly c) 1) ⊆ {x | √c * |x 0 - x 1| ≤ x 0 + x 1} := by
   rw [gardingCone_familyPoly hc]
   exact closure_lt_subset_le (by fun_prop) (by fun_prop)
 
-/-- The coordinate vector `e₁ = (1, 0)` lies in the closure of the cone of `p_c` exactly when
-`c ≤ 1`. -/
+/-- The coordinate vector $`e_1 = (1, 0)` lies in the closure of the cone of $`p_c` exactly when
+$`c \le 1`. -/
 theorem mem_closure_gardingCone_familyPoly_iff {c : ℝ} (hc : 0 ≤ c) :
     ![1, 0] ∈ closure (gardingCone (familyPoly c) 1) ↔ c ≤ 1 := by
   refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
@@ -232,7 +236,7 @@ theorem mem_closure_gardingCone_familyPoly_iff {c : ℝ} (hc : 0 ≤ c) :
     norm_num [Matrix.vecHead, Matrix.vecTail]
     linarith
 
-/-- The open quadrant `Γ_2` lies in the cone of `p_c` exactly when `c ≤ 1`. -/
+/-- The open quadrant $`\Gamma_2` lies in the cone of $`p_c` exactly when $`c \le 1`. -/
 theorem quadrant_subset_gardingCone_familyPoly_iff {c : ℝ} (hc : 0 ≤ c) :
     {x : Fin 2 → ℝ | 0 < x 0 ∧ 0 < x 1} ⊆ gardingCone (familyPoly c) 1 ↔ c ≤ 1 := by
   rw [gardingCone_familyPoly hc]
@@ -250,7 +254,7 @@ theorem quadrant_subset_gardingCone_familyPoly_iff {c : ℝ} (hc : 0 ≤ c) :
     calc √c * |x 0 - x 1| ≤ 1 * |x 0 - x 1| := by gcongr
       _ < x 0 + x 1 := by rwa [one_mul]
 
-/-- The partial derivative `∂₁ p_c = 2 (x₁ + x₂) - 2c (x₁ - x₂)`. -/
+/-- The partial derivative $`\partial_1 p_c = 2 (x_1 + x_2) - 2c (x_1 - x_2)`. -/
 theorem eval_pderiv_zero_familyPoly (c : ℝ) (x : Fin 2 → ℝ) :
     eval x (pderiv 0 (familyPoly c)) = 2 * (x 0 + x 1) - 2 * c * (x 0 - x 1) := by
   simp [familyPoly, pderiv_X]
@@ -277,19 +281,19 @@ example : gardingCone (familyPoly 1) 1 = {x | 0 < x 0 ∧ 0 < x 1} := by
   simp only [Real.sqrt_one, one_mul, mem_ofPred_eq, abs_lt]
   constructor <;> rintro ⟨h0, h1⟩ <;> constructor <;> linarith
 
-/-! ### A symmetric hyperbolic polynomial whose cone misses part of `Γ_2` -/
+/-! ### A symmetric hyperbolic polynomial whose cone misses part of $`\Gamma_2` -/
 
-/-- The polynomial `p = 2xy - 0.9 (x² + y²)` on `ℝ²`. -/
+/-- The polynomial $`p = 2xy - 0.9 (x^2 + y^2)` on $`\mathbb{R}^2`. -/
 def sectorPoly : MvPolynomial (Fin 2) ℝ :=
   C 2 * X 0 * X 1 - C (9 / 10) * (X 0 ^ 2 + X 1 ^ 2)
 
-/-- The values of `p = 2xy - 0.9 (x² + y²)`. -/
+/-- The values of $`p = 2xy - 0.9 (x^2 + y^2)`. -/
 @[simp]
 theorem eval_sectorPoly (x : Fin 2 → ℝ) :
     eval x sectorPoly = 2 * x 0 * x 1 - 9 / 10 * (x 0 ^ 2 + x 1 ^ 2) := by
   simp [sectorPoly]
 
-/-- `p = p_{19} / 20`. -/
+/-- $`p = p_{19} / 20`. -/
 theorem sectorPoly_eq : sectorPoly = (1 / 20 : ℝ) • familyPoly 19 := by
   refine MvPolynomial.funext fun x ↦ ?_
   simp only [eval_sectorPoly, smul_eval, eval_familyPoly]
@@ -302,12 +306,12 @@ example : rename (Equiv.swap 0 1) sectorPoly = sectorPoly := by
     Equiv.swap_apply_right]
   ring
 
-/-- `p` is hyperbolic of degree `2` in the direction `(1, 1)`. -/
+/-- $`p` is hyperbolic of degree $`2` in the direction $`(1, 1)`. -/
 theorem isHyperbolic_sectorPoly : IsHyperbolic sectorPoly 2 1 := by
   rw [sectorPoly_eq]
   exact (isHyperbolic_familyPoly (by norm_num)).smul_left (by norm_num)
 
-/-- The cone of `p` is the sector `{x₁ + x₂ > √19 |x₁ - x₂|}`. -/
+/-- The cone of $`p` is the sector $`\{x_1 + x_2 > \sqrt{19} |x_1 - x_2|\}`. -/
 theorem gardingCone_sectorPoly :
     gardingCone sectorPoly 1 = {x | √19 * |x 0 - x 1| < x 0 + x 1} := by
   rw [sectorPoly_eq, gardingCone_smul_left (by norm_num), gardingCone_familyPoly (by norm_num)]

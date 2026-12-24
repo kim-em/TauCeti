@@ -12,38 +12,53 @@ import Mathlib.Algebra.Homology.HomologySequence
 import Mathlib.Algebra.Homology.SingleHomology
 import TauCeti.Algebra.Homology.HomotopyCategory.MappingCone
 import TauCeti.Algebra.Homology.ShortComplex.ShortExact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The class `HasSpectralSequence` is needed on natural positions
+# The class
+{name (full := CategoryTheory.Abelian.SpectralObject.HasSpectralSequence)}`HasSpectralSequence` is
+needed on natural positions
 
-Let `K = (ℤ →(id) ℤ)` in degrees `0, 1`, with the increasing filtration `G_t = 0` for `t ≤ 0`,
-`G_1 = K^1` (the degree-`1` term) and `G_t = K` for `t ≥ 2`. Its spectral object
-(`CochainComplex.spectralObject`) has `H^0(1 ≤ 2) = H^0(K/K^1) = ℤ ≠ 0`. So the spectral object
-satisfies neither `HasSpectralSequence coreE₂CohomologicalNat` (at the position `(1, 0)` on the
-page `2`, the entering differential would come from the missing `(-1, 1)`, and the class asks
-`H^0(1 ≤ 2)` to vanish) nor `IsFirstQuadrant` (which asks `H^0(1 ≤ 2) = 0` since `0 < 1`).
+Let $`K = (\mathbb{Z} \to(id) \mathbb{Z})` in degrees $`0, 1`, with the increasing filtration
+$`G_t = 0` for $`t \le 0`, $`G_1 = K^1` (the degree-$`1` term) and $`G_t = K` for $`t \ge 2`. Its
+spectral object ({name}`CochainComplex.spectralObject`) has
+$`H^0(1 \le 2) = H^0(K/K^1) = \mathbb{Z} \ne 0`. So the spectral object satisfies neither
+{name (full := CategoryTheory.Abelian.SpectralObject.HasSpectralSequence)}`HasSpectralSequence`
+{name (full := CategoryTheory.Abelian.SpectralObject.coreE₂CohomologicalNat)}`coreE₂CohomologicalNat`
+(at the position $`(1, 0)` on the page $`2`, the entering differential would come from the missing
+$`(-1, 1)`, and the class asks $`H^0(1 \le 2)` to vanish) nor
+{name (full := CategoryTheory.Abelian.SpectralObject.IsFirstQuadrant)}`IsFirstQuadrant` (which asks
+$`H^0(1 \le 2) = 0` since $`0 < 1`).
 
-This is the contrast in the title: over `ℤ × ℤ` the class
-`HasSpectralSequence coreE₂Cohomological` holds for every spectral object indexed by `EInt` (a
-Mathlib instance), but over `ℕ × ℕ` the class `HasSpectralSequence coreE₂CohomologicalNat` is a
-real condition, which Mathlib supplies only from `IsFirstQuadrant`. This example shows that the
-condition can fail.
+This is the contrast in the title: over $`\mathbb{Z} \times \mathbb{Z}` the class
+{name (full := CategoryTheory.Abelian.SpectralObject.HasSpectralSequence)}`HasSpectralSequence`
+{name (full := CategoryTheory.Abelian.SpectralObject.coreE₂Cohomological)}`coreE₂Cohomological`
+holds for every spectral object indexed by {name}`EInt` (a Mathlib instance), but over
+$`\mathbb{N} \times \mathbb{N}` the class
+{name (full := CategoryTheory.Abelian.SpectralObject.HasSpectralSequence)}`HasSpectralSequence`
+{name (full := CategoryTheory.Abelian.SpectralObject.coreE₂CohomologicalNat)}`coreE₂CohomologicalNat`
+is a real condition, which Mathlib supplies only from
+{name (full := CategoryTheory.Abelian.SpectralObject.IsFirstQuadrant)}`IsFirstQuadrant`. This
+example shows that the condition can fail.
 
-We take `K` to be the mapping cone of the identity of `ℤ[-1]`, the complex `ℤ` concentrated in
-degree `1`: its terms are `ℤ` in degrees `0` and `1`, with the identity as differential, and
-`mappingCone.inr` includes `ℤ[-1]` as the degree-`1` term `K^1`. Instead of computing the
-quotient, we use the long exact sequence of `0 → K^1 → K → K/K^1 → 0`: if `H^0(K/K^1)` vanished,
-then `H^1(K^1) = ℤ` would inject into `H^1(K)`, which vanishes because `K` is contractible.
+We take $`K` to be the mapping cone of the identity of $`\mathbb{Z}[-1]`, the complex $`\mathbb{Z}`
+concentrated in degree $`1`: its terms are $`\mathbb{Z}` in degrees $`0` and $`1`, with the identity
+as differential, and {name (full := CochainComplex.mappingCone.inr)}`mappingCone.inr` includes
+$`\mathbb{Z}[-1]` as the degree-$`1` term $`K^1`. Instead of computing the quotient, we use the long
+exact sequence of $`0 \to K^1 \to K \to K/K^1 \to 0`: if $`H^0(K/K^1)` vanished, then
+$`H^1(K^1) = \mathbb{Z}` would inject into $`H^1(K)`, which vanishes because $`K` is contractible.
 
 ## Main declarations
 
-* `TauCeti.Examples.NatRecipeNeedsClass.filtrationFunctor`: the functor `EInt ⥤ CochainComplex`
-  of the filtration `0 ⊆ K^1 ⊆ K`.
-* `TauCeti.Examples.NatRecipeNeedsClass.not_isZero_H_zero_of_eq`: `H^0(a ≤ b) ≠ 0` for any
-  filtration of `K` with `F_a = K^1` and `F_b = K`.
-* `TauCeti.Examples.NatRecipeNeedsClass.not_isZero_H_one_two`: `H^0(1 ≤ 2) ≠ 0`.
-* `TauCeti.Examples.NatRecipeNeedsClass.not_hasSpectralSequence`,
-  `TauCeti.Examples.NatRecipeNeedsClass.not_isFirstQuadrant`: the two classes fail.
+* {forward}`TauCeti.Examples.NatRecipeNeedsClass.filtrationFunctor`: the functor
+  from {name}`EInt` to {name}`CochainComplex` of the filtration $`0 \subseteq K^1 \subseteq K`.
+* {forward}`TauCeti.Examples.NatRecipeNeedsClass.not_isZero_H_zero_of_eq`: $`H^0(a \le b) \ne 0` for
+  any filtration of $`K` with $`F_a = K^1` and $`F_b = K`.
+* {forward}`TauCeti.Examples.NatRecipeNeedsClass.not_isZero_H_one_two`: $`H^0(1 \le 2) \ne 0`.
+* {forward}`TauCeti.Examples.NatRecipeNeedsClass.not_hasSpectralSequence`,
+  {forward}`TauCeti.Examples.NatRecipeNeedsClass.not_isFirstQuadrant`: the two classes fail.
 -/
 
 public section
@@ -55,44 +70,46 @@ namespace TauCeti.Examples.NatRecipeNeedsClass
 open CategoryTheory Limits ComposableArrows CategoryTheory.Abelian CochainComplex
   HomologicalComplex
 
-/-- The complex `ℤ[-1]`: the abelian group `ℤ` concentrated in degree `1`. -/
+/-- The complex $`\mathbb{Z}[-1]`: the abelian group $`\mathbb{Z}` concentrated in degree $`1`. -/
 abbrev degreeOne : CochainComplex (ModuleCat ℤ) ℤ :=
   (single (ModuleCat ℤ) (ComplexShape.up ℤ) 1).obj (ModuleCat.of ℤ ℤ)
 
-/-- The complex `K = (ℤ →(id) ℤ)` in degrees `0, 1`, as the mapping cone of the identity of
-`ℤ[-1]`. -/
+/-- The complex $`K = (\mathbb{Z} \to(id) \mathbb{Z})` in degrees $`0, 1`, as the mapping cone of
+the identity of $`\mathbb{Z}[-1]`. -/
 abbrev idComplex : CochainComplex (ModuleCat ℤ) ℤ :=
   mappingCone (𝟙 degreeOne)
 
-/-- The filtration `G_t = 0` for `t ≤ 0`, `G_1 = K^1` and `G_t = K` for `t ≥ 2`. -/
+/-- The filtration $`G_t = 0` for $`t \le 0`, $`G_1 = K^1` and $`G_t = K` for $`t \ge 2`. -/
 def filtration (t : ℤ) : Subobject idComplex :=
   if t ≤ 0 then ⊥ else if t = 1 then Subobject.mk (mappingCone.inr (𝟙 degreeOne)) else ⊤
 
-/-- The filtration `0 ⊆ K^1 ⊆ K` is increasing. -/
+/-- The filtration $`0 \subseteq K^1 \subseteq K` is increasing. -/
 theorem monotone_filtration : Monotone filtration := by
   intro s t hst
   unfold filtration
   split_ifs <;> first | exact bot_le | exact le_top | exact le_rfl | lia
 
-/-- The functor `EInt ⥤ CochainComplex` of the filtration `0 ⊆ K^1 ⊆ K`. -/
+/-- The functor {lean}`EInt ⥤ CochainComplex (ModuleCat ℤ) ℤ` of the filtration
+$`0 \subseteq K^1 \subseteq K`. -/
 abbrev filtrationFunctor : EInt ⥤ CochainComplex (ModuleCat ℤ) ℤ :=
   CochainComplex.filtrationFunctor filtration monotone_filtration
 
-/-- The spectral object of the filtration `0 ⊆ K^1 ⊆ K`. -/
+/-- The spectral object of the filtration $`0 \subseteq K^1 \subseteq K`. -/
 abbrev spectralObject : SpectralObject (ModuleCat ℤ) EInt :=
   CochainComplex.spectralObject filtrationFunctor
 
-/-- The inequality `1 ≤ 2` between the integers `1` and `2` viewed in `EInt`. -/
+/-- The inequality $`1 \le 2` between the integers $`1` and $`2` viewed in {name}`EInt`. -/
 theorem coe_one_le_coe_two : ((1 : ℤ) : EInt) ≤ ((2 : ℤ) : EInt) :=
   WithBotTop.coe_le_coe.2 (by norm_num)
 
-/-- `H^1(ℤ[-1]) = ℤ ≠ 0`. -/
+/-- $`H^1(\mathbb{Z}[-1]) = \mathbb{Z} \ne 0`. -/
 theorem not_isZero_homology_degreeOne : ¬ IsZero (degreeOne.homology 1) := fun h => by
   have := (ModuleCat.isZero_iff_subsingleton.1
     (h.of_iso (singleObjHomologySelfIso (ComplexShape.up ℤ) 1 (ModuleCat.of ℤ ℤ)).symm))
   exact zero_ne_one (Subsingleton.elim (0 : ℤ) 1)
 
-/-- `H^n(F_b) = 0` for a filtration `F` of `K` with `F_b = K`: the complex `K` is contractible. -/
+/-- $`H^n(F_b) = 0` for a filtration {lean}`F` of $`K` with $`F_b = K`: the complex $`K` is
+contractible. -/
 theorem isZero_homology_filtrationFunctor_obj_of_eq_top {F : ℤ → Subobject idComplex}
     (hF : Monotone F) {b : ℤ} (hb : F b = ⊤) (n : ℤ) :
     IsZero (((CochainComplex.filtrationFunctor F hF).obj (b : EInt)).homology n) :=
@@ -100,8 +117,8 @@ theorem isZero_homology_filtrationFunctor_obj_of_eq_top {F : ℤ → Subobject i
     ((mappingCone.homotopyToZeroOfId degreeOne).acyclic n)).of_iso
       (homologyMapIso (filtrationFunctorObjIsoOfEqMk _ _ _ (hb.trans (Subobject.top_eq_id _))) n)
 
-/-- **`H^0(a ≤ b) ≠ 0`** for a filtration `F` of `K` with `F_a = K^1` and `F_b = K`: it is
-`H^0(K/K^1) = ℤ`. -/
+/-- *$`H^0(a \le b) \ne 0`* for a filtration {lean}`F` of $`K` with $`F_a = K^1` and $`F_b = K`: it
+is $`H^0(K/K^1) = \mathbb{Z}`. -/
 theorem not_isZero_H_zero_of_eq {F : ℤ → Subobject idComplex} (hF : Monotone F) {a b : ℤ}
     (hab : a ≤ b) (ha : F a = Subobject.mk (mappingCone.inr (𝟙 degreeOne))) (hb : F b = ⊤) :
     ¬ IsZero (((CochainComplex.spectralObject (CochainComplex.filtrationFunctor F hF)).H 0).obj
@@ -118,16 +135,19 @@ theorem not_isZero_H_zero_of_eq {F : ℤ → Subobject idComplex} (hF : Monotone
       (isZero_homology_filtrationFunctor_obj_of_eq_top hF hb 1)).of_iso
       (homologyMapIso (filtrationFunctorObjIsoOfEqMk _ _ _ ha) 1).symm)
 
-/-- **`H^0(1 ≤ 2) ≠ 0`** for the spectral object of the filtration `0 ⊆ K^1 ⊆ K`: it is
-`H^0(K/K^1) = ℤ`. -/
+/-- *$`H^0(1 \le 2) \ne 0`* for the spectral object of the filtration
+$`0 \subseteq K^1 \subseteq K`: it is $`H^0(K/K^1) = \mathbb{Z}`. -/
 theorem not_isZero_H_one_two :
     ¬ IsZero ((spectralObject.H 0).obj (mk₁ (homOfLE coe_one_le_coe_two))) :=
   not_isZero_H_zero_of_eq monotone_filtration (by norm_num) (by simp [filtration])
     (by simp [filtration])
 
-/-- **The class `HasSpectralSequence coreE₂CohomologicalNat` fails** for the spectral object of
-`0 ⊆ K^1 ⊆ K`: at `(1, 0)` on the page `2` nothing enters from `ℕ × ℕ`, and the class would make
-`H^0(1 ≤ 2)` vanish. -/
+/-- *The class
+{name (full := CategoryTheory.Abelian.SpectralObject.HasSpectralSequence)}`HasSpectralSequence`
+{name (full := CategoryTheory.Abelian.SpectralObject.coreE₂CohomologicalNat)}`coreE₂CohomologicalNat`
+fails* for the spectral object of $`0 \subseteq K^1 \subseteq K`: at $`(1, 0)` on the page $`2`
+nothing enters from $`\mathbb{N} \times \mathbb{N}`, and the class would make $`H^0(1 \le 2)`
+vanish. -/
 theorem not_hasSpectralSequence :
     ¬ spectralObject.HasSpectralSequence SpectralObject.coreE₂CohomologicalNat := fun _ =>
   not_isZero_H_one_two (spectralObject.isZero_H_obj_mk₁_i₃_le'
@@ -135,8 +155,8 @@ theorem not_hasSpectralSequence :
       rw [ComplexShape.spectralSequenceNat_rel_iff] at h
       lia) 0 (by simp) _ _ (by simp) (by simp))
 
-/-- **The spectral object of `0 ⊆ K^1 ⊆ K` is not first-quadrant**: `H^0(1 ≤ 2) ≠ 0` with
-`0 < 1`. -/
+/-- *The spectral object of $`0 \subseteq K^1 \subseteq K` is not first-quadrant*:
+$`H^0(1 \le 2) \ne 0` with $`0 < 1`. -/
 theorem not_isFirstQuadrant : ¬ spectralObject.IsFirstQuadrant := fun _ =>
   not_isZero_H_one_two (spectralObject.isZero₂_of_isFirstQuadrant _ _ _ 0
     (WithBotTop.coe_lt_coe.2 (by norm_num)))

@@ -10,43 +10,50 @@ public import TauCeti.Analysis.PDE.MixedProblem
 import TauCeti.Analysis.PDE.DirichletProblem
 import TauCeti.Analysis.Sobolev.W1p.Interval.AbsolutelyContinuous
 import TauCeti.Analysis.Sobolev.W1p.Interval.OneEndpoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mixed and Neumann problems on the unit interval
 
-On the interval `(0, 1)`, realized as the open subset `TauCeti.PDE.intervalDomain 0 1` of the
-Euclidean line, this file solves three weak boundary value problems for `-u''` explicitly. They
-are the one-dimensional checks of the mixed problem
-(`TauCeti.PDE.existsUnique_sub_mem_w1pVanishingOnSubmodule_forall_energyFormH1_eq`) and of the
-Neumann problem (`TauCeti.PDE.exists_forall_energyFormH1_eq_iff`).
+On the interval $`(0, 1)`, realized as the open subset {lean}`TauCeti.PDE.intervalDomain 0 1` of the
+Euclidean line, this file solves three weak boundary value problems for $`-u''` explicitly. They are
+the one-dimensional checks of the mixed problem
+({name}`TauCeti.PDE.existsUnique_sub_mem_w1pVanishingOnSubmodule_forall_energyFormH1_eq`) and of the
+Neumann problem
+({name (scope := "TauCeti.Analysis.PDE.Neumann.Solvability")}`TauCeti.PDE.exists_forall_energyFormH1_eq_iff`).
 
-* **A mixed problem.** With Dirichlet part `Γ = {0}`, the weak form of `-u'' = 1`, `u(0) = 0`,
-  `u'(1) = 0` asks for `u ∈ H¹_Γ(0, 1)` with `∫ u' v' = ∫ v` for every `v ∈ H¹_Γ(0, 1)`. Its
-  weak solutions are exactly the functions equal to `x - x² / 2`
-  (`mem_w1pVanishingOnSubmodule_and_forall_energyFormH1_eq_iff`), so it has exactly one weak
-  solution (`existsUnique_mem_w1pVanishingOnSubmodule_and_forall_energyFormH1_eq`). Nothing is
-  imposed at `1`: the Neumann condition `u'(1) = 0` is the natural boundary condition of the
-  test space, whose elements need not vanish at `1`.
-  Uniqueness is the coercive case of the mixed problem, through the Poincaré–Friedrichs
-  inequality `‖v‖ ≤ ‖v'‖` on `H¹_Γ(0, 1)`
-  (`TauCeti.PDE.norm_value_le_mul_norm_gradient_intervalDomain`).
-* **The Neumann compatibility condition fails.** With `Γ = ∅`, `-u'' = 1` has no weak solution:
-  there is no `u ∈ H¹(0, 1)` with `∫ u' v' = ∫ v` for every `v ∈ H¹(0, 1)`
-  (`not_exists_forall_energyFormH1_eq_setIntegral`), since `v = 1` gives `0 = 1`. Classically,
-  `u'' = -1` forces `u'(1) - u'(0) = -1`, incompatible with `u'(0) = u'(1) = 0`.
-* **A mass term restores coercivity.** With `Γ = ∅`, `-u'' + u = 1` has the constant `1` as its
-  unique weak solution (`forall_energyFormH1_eq_setIntegral_iff`): the energy form
-  `∫ (u' v' + u v)` is the `H¹` inner product
-  (`TauCeti.PDE.energyFormH1_one_zero_const`), coercive with no Poincaré inequality.
+* *A mixed problem.* With Dirichlet part $`\Gamma = \{0\}`, the weak form of $`-u'' = 1`,
+  $`u(0) = 0`, $`u'(1) = 0` asks for $`u \in H^1_{\Gamma}(0, 1)` with $`\int u' v' = \int v` for
+  every $`v \in H^1_{\Gamma}(0, 1)`. Its weak solutions are exactly the functions equal to
+  $`x - x^2 / 2`
+  ({forward (full := TauCeti.Examples.MixedProblemUnitInterval.mem_w1pVanishingOnSubmodule_and_forall_energyFormH1_eq_iff)}`mem_w1pVanishingOnSubmodule_and_forall_energyFormH1_eq_iff`),
+  so it has exactly one weak solution
+  ({forward (full := TauCeti.Examples.MixedProblemUnitInterval.existsUnique_mem_w1pVanishingOnSubmodule_and_forall_energyFormH1_eq)}`existsUnique_mem_w1pVanishingOnSubmodule_and_forall_energyFormH1_eq`).
+  Nothing is imposed at $`1`: the Neumann condition $`u'(1) = 0` is the natural boundary condition
+  of the test space, whose elements need not vanish at $`1`. Uniqueness is the coercive case of the
+  mixed problem, through the Poincaré–Friedrichs inequality $`\|v\| \le \|v'\|` on
+  $`H^1_{\Gamma}(0, 1)` ({name}`TauCeti.PDE.norm_value_le_mul_norm_gradient_intervalDomain`).
+* *The Neumann compatibility condition fails.* With $`\Gamma = \emptyset`, $`-u'' = 1` has no weak
+  solution: there is no $`u \in H^1(0, 1)` with $`\int u' v' = \int v` for every $`v \in H^1(0, 1)`
+  ({forward (full := TauCeti.Examples.MixedProblemUnitInterval.not_exists_forall_energyFormH1_eq_setIntegral)}`not_exists_forall_energyFormH1_eq_setIntegral`),
+  since $`v = 1` gives $`0 = 1`. Classically, $`u'' = -1` forces $`u'(1) - u'(0) = -1`, incompatible
+  with $`u'(0) = u'(1) = 0`.
+* *A mass term restores coercivity.* With $`\Gamma = \emptyset`, $`-u'' + u = 1` has the constant
+  $`1` as its unique weak solution
+  ({forward (full := TauCeti.Examples.MixedProblemUnitInterval.forall_energyFormH1_eq_setIntegral_iff)}`forall_energyFormH1_eq_setIntegral_iff`):
+  the energy form $`\int (u' v' + u v)` is the $`H^1` inner product
+  ({name}`TauCeti.PDE.energyFormH1_one_zero_const`), coercive with no Poincaré inequality.
 
 The Sobolev functions on the interval domain are compared with those on the real interval
-`(0, 1)` along the isometry `t ↦ t e₀` of `ℝ` onto the Euclidean line
-(`TauCeti.PDE.intervalDomainEquivL`), where they have continuous representatives and endpoint
-values (`TauCeti.W1p.intervalTraceL`).
+$`(0, 1)` along the isometry $`t \mapsto t e_0` of $`\mathbb{R}` onto the Euclidean line
+({name}`TauCeti.PDE.intervalDomainEquivL`), where they have continuous representatives and endpoint
+values ({name}`TauCeti.W1p.intervalTraceL`).
 
 ## References
 
-* H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*, §8.4,
+* H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_, §8.4,
   Example 5 (a mixed problem in one dimension), Proposition 9.24 and Problem 47 (the Neumann
   problem and its compatibility condition).
 -/
@@ -60,18 +67,19 @@ open scoped InnerProductSpace
 
 namespace TauCeti.Examples.MixedProblemUnitInterval
 
-/-- The boundary part `{0}` of the Euclidean line is the point `lineEquiv 0`. -/
+/-- The boundary part {lean}`({0} : Set (EuclideanSpace ℝ (Fin 1)))` of the Euclidean line is the
+point {lean}`lineEquiv 0`. -/
 private theorem singleton_zero_eq : ({0} : Set (EuclideanSpace ℝ (Fin 1))) = {lineEquiv 0} := by
   rw [map_zero]
 
-/-- The transfer of a function vanishing at `0` vanishes at `0`. -/
+/-- The transfer of a function vanishing at $`0` vanishes at $`0`. -/
 private theorem intervalDomainEquivL_mem {v : W1p volume (intervalDomain 0 1) 2}
     (hv : v ∈ w1pVanishingOnSubmodule volume (intervalDomain 0 1) 2 {0}) :
     intervalDomainEquivL 0 1 2 v ∈
       w1pVanishingOnSubmodule volume (⟨Ioo 0 1, isOpen_Ioo⟩ : Opens ℝ) 2 {0} :=
   intervalDomainEquivL_mem_w1pVanishingOnSubmodule_singleton_iff.2 (singleton_zero_eq ▸ hv)
 
-/-- **Integration by parts against `1 - t` on `(0, 1)`**: `∫ v' (1 - t) = ∫ v - v(0)`. -/
+/-- *Integration by parts against $`1 - t` on $`(0, 1)`*: $`\int v' (1 - t) = \int v - v(0)`. -/
 private theorem setIntegral_gradient_mul_one_sub
     (v : W1p volume (⟨Ioo 0 1, isOpen_Ioo⟩ : Opens ℝ) 2) :
     ∫ t in Ioo 0 1, W1p.gradient v t * (1 - t) =
@@ -90,7 +98,7 @@ private theorem setIntegral_gradient_mul_one_sub
   simp only [sub_self, zero_mul, sub_zero, one_mul, neg_mul, integral_neg, projIcc_left]
   ring
 
-/-- The solution `t - t² / 2` of the mixed problem on `(0, 1)`, with derivative `1 - t`. -/
+/-- The solution $`t - t^2 / 2` of the mixed problem on $`(0, 1)`, with derivative $`1 - t`. -/
 private theorem exists_value_gradient_ae_eq :
     ∃ w : W1p volume (⟨Ioo 0 1, isOpen_Ioo⟩ : Opens ℝ) 2,
       W1p.value w =ᵐ[volume.restrict (Ioo 0 1)] (fun t => t - t ^ 2 / 2) ∧
@@ -110,7 +118,7 @@ private theorem exists_value_gradient_ae_eq :
 attribute [local instance] instSeminormedAddCommGroupW1p instNormedSpaceW1p
   W1pVanishingOn.instNormedAddCommGroup W1pVanishingOn.instInnerProductSpace
 
-/-- The energy form of `-u''` is coercive on `H¹_{{0}}` of the interval domain. -/
+/-- The energy form of $`-u''` is coercive on $`H^1_{\{0\}}` of the interval domain. -/
 private theorem isCoercive :
     IsCoercive (energyFormH1LVanishingOn (memLp_energyIntegrand_const_zero_zero
       (mu := volume) (Omega := intervalDomain 0 1) (1 : Matrix (Fin 1) (Fin 1) ℝ)) {0}) :=
@@ -120,8 +128,8 @@ private theorem isCoercive :
     (fun _ hu => norm_value_le_mul_norm_gradient_intervalDomain zero_lt_one
       (singleton_zero_eq ▸ hu)) _
 
-/-- The function `x - x² / 2` on the interval domain lies in `H¹_{{0}}` and solves the mixed
-problem `∫ u' v' = ∫ v` for every `v ∈ H¹_{{0}}`. -/
+/-- The function $`x - x^2 / 2` on the interval domain lies in $`H^1_{\{0\}}` and solves the mixed
+problem $`\int u' v' = \int v` for every $`v \in H^1_{\{0\}}`. -/
 private theorem exists_solution :
     ∃ u : W1p volume (intervalDomain 0 1) 2,
       W1p.value u =ᵐ[volume.restrict (intervalDomain 0 1 : Set (EuclideanSpace ℝ (Fin 1)))]
@@ -153,10 +161,10 @@ private theorem exists_solution :
       W1p.intervalTraceL_fst_eq_zero_of_mem_w1pVanishingOnSubmodule_singleton zero_lt_one
         (intervalDomainEquivL_mem hv), sub_zero]
 
-/-- **The mixed problem `-u'' = 1`, `u(0) = 0`, `u'(1) = 0` on `(0, 1)`.** On the interval
-domain `(0, 1)` with Dirichlet part `Γ = {0}`, an element `u ∈ H¹(0, 1)` is a weak solution of
-the mixed problem, that is `u ∈ H¹_Γ(0, 1)` and `∫ u' v' = ∫ v` for every `v ∈ H¹_Γ(0, 1)`,
-exactly when `u = x - x² / 2`. -/
+/-- *The mixed problem $`-u'' = 1`, $`u(0) = 0`, $`u'(1) = 0` on $`(0, 1)`.* On the interval domain
+$`(0, 1)` with Dirichlet part $`\Gamma = \{0\}`, an element $`u \in H^1(0, 1)` is a weak solution of
+the mixed problem, that is $`u \in H^1_{\Gamma}(0, 1)` and $`\int u' v' = \int v` for every
+$`v \in H^1_{\Gamma}(0, 1)`, exactly when $`u = x - x^2 / 2`. -/
 theorem mem_w1pVanishingOnSubmodule_and_forall_energyFormH1_eq_iff
     {u : W1p volume (intervalDomain 0 1) 2} :
     (u ∈ w1pVanishingOnSubmodule volume (intervalDomain 0 1) 2 {0} ∧
@@ -177,9 +185,10 @@ theorem mem_w1pVanishingOnSubmodule_and_forall_energyFormH1_eq_iff
   · have : u = u₀ := W1p.ext_value (Lp.ext (hu.trans hval.symm))
     exact this ▸ ⟨hmem, heq⟩
 
-/-- **The mixed problem `-u'' = 1`, `u(0) = 0`, `u'(1) = 0` on `(0, 1)` is uniquely solvable**:
-there is exactly one `u ∈ H¹_{{0}}(0, 1)` with `∫ u' v' = ∫ v` for every `v ∈ H¹_{{0}}(0, 1)`. By
-`mem_w1pVanishingOnSubmodule_and_forall_energyFormH1_eq_iff` it is `x - x² / 2`. -/
+/-- *The mixed problem $`-u'' = 1`, $`u(0) = 0`, $`u'(1) = 0` on $`(0, 1)` is uniquely solvable*:
+there is exactly one $`u \in H^1_{\{0\}}(0, 1)` with $`\int u' v' = \int v` for every
+$`v \in H^1_{\{0\}}(0, 1)`. By {name}`mem_w1pVanishingOnSubmodule_and_forall_energyFormH1_eq_iff` it
+is $`x - x^2 / 2`. -/
 theorem existsUnique_mem_w1pVanishingOnSubmodule_and_forall_energyFormH1_eq :
     ∃! u : W1p volume (intervalDomain 0 1) 2,
       u ∈ w1pVanishingOnSubmodule volume (intervalDomain 0 1) 2 {0} ∧
@@ -189,9 +198,10 @@ theorem existsUnique_mem_w1pVanishingOnSubmodule_and_forall_energyFormH1_eq :
   refine ⟨u₀, hsol, fun u hu => W1p.ext_value (Lp.ext ?_)⟩
   exact (mem_w1pVanishingOnSubmodule_and_forall_energyFormH1_eq_iff.1 hu).trans hval.symm
 
-/-- **The Neumann problem for `-u'' = 1` on `(0, 1)` has no weak solution.** With `Γ = ∅` and no
-boundary datum, the compatibility condition `∫ f = 0` fails for `f = 1`: there is no
-`u ∈ H¹(0, 1)` with `∫ u' v' = ∫ v` for every `v ∈ H¹(0, 1)`, as testing with `v = 1` shows. -/
+/-- *The Neumann problem for $`-u'' = 1` on $`(0, 1)` has no weak solution.* With
+$`\Gamma = \emptyset` and no boundary datum, the compatibility condition $`\int f = 0` fails for
+$`f = 1`: there is no $`u \in H^1(0, 1)` with $`\int u' v' = \int v` for every $`v \in H^1(0, 1)`,
+as testing with $`v = 1` shows. -/
 theorem not_exists_forall_energyFormH1_eq_setIntegral :
     ¬ ∃ u : W1p volume (intervalDomain 0 1) 2, ∀ v : W1p volume (intervalDomain 0 1) 2,
       energyFormH1 (fun _ => 1) 0 0 u v = ∫ x in intervalDomain 0 1, W1p.value v x := by
@@ -201,10 +211,10 @@ theorem not_exists_forall_energyFormH1_eq_setIntegral :
     setIntegral_intervalDomain_eq_setIntegral_Ioo] at h
   simp at h
 
-/-- **The Neumann problem for `-u'' + u = 1` on `(0, 1)`.** With `Γ = ∅` and no boundary datum,
-the mass term makes the energy form coercive on all of `H¹(0, 1)`, with no Poincaré inequality,
-and the constant `1` is the unique weak solution: `∫ (u' v' + u v) = ∫ v` for every
-`v ∈ H¹(0, 1)` exactly when `u = 1`. -/
+/-- *The Neumann problem for $`-u'' + u = 1` on $`(0, 1)`.* With $`\Gamma = \emptyset` and no
+boundary datum, the mass term makes the energy form coercive on all of $`H^1(0, 1)`, with no
+Poincaré inequality, and the constant $`1` is the unique weak solution:
+$`\int (u' v' + u v) = \int v` for every $`v \in H^1(0, 1)` exactly when $`u = 1`. -/
 theorem forall_energyFormH1_eq_setIntegral_iff
     {u : W1p volume (intervalDomain 0 1) 2} :
     (∀ v : W1p volume (intervalDomain 0 1) 2,

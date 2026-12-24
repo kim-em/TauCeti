@@ -12,16 +12,20 @@ public import TauCeti.LinearAlgebra.RootSystem.ClassicalTypeD.RootDatum
 import TauCeti.LinearAlgebra.RootSystem.Reduced
 import Mathlib.Tactic.FinCases
 
+set_option doc.verso true
+
 /-!
 # Chevalley constants of small reductive root data
 
-Three checks of `RootPairing.Base.chevalleyConstants` and of its integral Lie algebra.
+Three checks of {name}`RootPairing.Base.chevalleyConstants` and of its integral Lie algebra.
 
 * A root-free datum gives the toral Lie algebra on the whole cocharacter lattice.
-* The root datum of `SO₄` has type `A₁ × A₁`. Its coroots `±e₀ ± e₁` span a sublattice of index two
-  in `ℤ²`. Root vectors of different components commute.
-* For `GL₂`, the cocharacter `y = (1, 0)` has weight one on the root line of `α = e₀ - e₁`, although
-  it is not in the span of the central cocharacter `(1, 1)` and the coroot `(1, -1)`.
+* The root datum of $`\operatorname{SO}_4` has type $`A_1 \times A_1`. Its coroots
+  $`\pm e_0 \pm e_1` span a sublattice of index two in $`\mathbb{Z}^2`. Root vectors of different
+  components commute.
+* For $`\operatorname{GL}_2`, the cocharacter $`y = (1, 0)` has weight one on the root line of
+  $`\alpha = e_0 - e_1`, although it is not in the span of the central cocharacter $`(1, 1)` and the
+  coroot $`(1, -1)`.
 -/
 
 public section

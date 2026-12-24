@@ -9,14 +9,17 @@ public import TauCeti.Analysis.BoundedVariation.Weighted.Basic
 public import TauCeti.Analysis.BoundedVariation.Real
 public import TauCeti.Analysis.BoundedVariation.Hyperplane
 public import TauCeti.Geometry.Euclidean.Volume.Measure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for the weighted perimeter with weight zero
 
-With the weight `0`, the weighted perimeter is the Euclidean perimeter
-(`TauCeti.weightedPerimeter_zero_weight`). On `ℝ` the half-line `(0, ∞)` has perimeter `1` and the
-interval `(0, 1)` has perimeter `2`; in `ℝ²` the half-plane `{x | x₀ < 0}` has infinite perimeter,
-its boundary being a whole line.
+With the weight $`0`, the weighted perimeter is the Euclidean perimeter
+({name}`TauCeti.weightedPerimeter_zero_weight`). On $`\mathbb{R}` the half-line $`(0, \infty)` has
+perimeter $`1` and the interval $`(0, 1)` has perimeter $`2`; in $`\mathbb{R}^2` the half-plane
+{forward_lean}`{x | x₀ < 0}` has infinite perimeter, its boundary being a whole line.
 -/
 
 open MeasureTheory Set TopologicalSpace

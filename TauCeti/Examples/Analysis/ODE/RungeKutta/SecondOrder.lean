@@ -8,21 +8,23 @@ module
 public import TauCeti.Analysis.ODE.RungeKutta.SecondOrder
 import Mathlib.Analysis.Calculus.Deriv.Pow
 
+set_option doc.verso true
+
 /-!
 # Checks for the defects of the explicit midpoint and explicit trapezoidal methods
 
-These examples test `TauCeti.ButcherTableau.heun_defect_le` and
-`TauCeti.ButcherTableau.explicitMidpoint_defect_le` on the equation `y' = t²` on `ℝ`, whose
-solution through `y 0 = 0` is `y = t³ / 3`. The field does not depend on the state, so `L = 0`;
-the derivative `y' r = r²` is `2`-Lipschitz on `[0, 1]`, and its derivative `y₂ r = 2 r` is
-`2`-Lipschitz, so `M₂ = M₃ = 2`.
+These examples test {name}`TauCeti.ButcherTableau.heun_defect_le` and
+{name}`TauCeti.ButcherTableau.explicitMidpoint_defect_le` on the equation $`y' = t^2` on
+$`\mathbb{R}`, whose solution through $`y(0) = 0` is $`y = t^3 / 3`. The field does not depend on
+the state, so $`L = 0`; the derivative $`y' r = r^2` is $`2`-Lipschitz on $`[0, 1]`, and its
+derivative $`y_2 r = 2 r` is $`2`-Lipschitz, so $`M_2 = M_3 = 2`.
 
-* The defect of Heun's method at `t = 0` is `h³ / 3 - h³ / 2 = -h³ / 6`, of absolute value
-  `M₃ h³ / 12`.
-* The defect of the explicit midpoint method at `t = 0` is `h³ / 3 - h³ / 4 = h³ / 12`, which is
-  `M₃ h³ / 24`.
+* The defect of Heun's method at $`t = 0` is $`h^3 / 3 - h^3 / 2 = -h^3 / 6`, of absolute value
+  $`M_3 h^3 / 12`.
+* The defect of the explicit midpoint method at $`t = 0` is $`h^3 / 3 - h^3 / 4 = h^3 / 12`, which
+  is $`M_3 h^3 / 24`.
 
-Both defect bounds are therefore attained, and exchanging the constants `1/12` and `1/24` would
+Both defect bounds are therefore attained, and exchanging the constants $`1/12` and $`1/24` would
 make the bound for Heun's method false.
 -/
 
@@ -32,19 +34,19 @@ namespace TauCeti.Examples.SecondOrder
 
 open TauCeti TauCeti.ButcherTableau Set
 
-/-- The field `f r u = r²` on `ℝ`, independent of the state. -/
+/-- The field $`f r u = r^2` on $`\mathbb{R}`, independent of the state. -/
 def sqField (r _ : ℝ) : ℝ := r ^ 2
 
-/-- The curve `t ↦ t³ / 3` solves `y' = t²` on every set. -/
+/-- The curve $`t \mapsto t^3 / 3` solves $`y' = t^2` on every set. -/
 theorem isIntegralCurveOn_cube (s : Set ℝ) : IsIntegralCurveOn (fun r ↦ r ^ 3 / 3) sqField s :=
   fun r _ ↦ by
     simpa [sqField] using ((hasDerivAt_pow 3 r).div_const 3).hasDerivWithinAt
 
-/-- The field `sqField` is `0`-Lipschitz in the state. -/
+/-- The field {name}`sqField` is $`0`-Lipschitz in the state. -/
 theorem lipschitzWith_sqField (r : ℝ) : LipschitzWith 0 (sqField r) :=
   LipschitzWith.const' _
 
-/-- Along `t ↦ t³ / 3` the velocity `r ↦ r²` is `2`-Lipschitz on `[0, 1]`. -/
+/-- Along $`t \mapsto t^3 / 3` the velocity $`r \mapsto r^2` is $`2`-Lipschitz on $`[0, 1]`. -/
 theorem lipschitzOnWith_sq : LipschitzOnWith 2 (fun r ↦ sqField r (r ^ 3 / 3)) (Icc 0 1) := by
   refine LipschitzOnWith.of_dist_le_mul fun x hx z hz ↦ ?_
   simp only [sqField, Real.dist_eq, NNReal.coe_ofNat]
@@ -53,24 +55,25 @@ theorem lipschitzOnWith_sq : LipschitzOnWith 2 (fun r ↦ sqField r (r ^ 3 / 3))
   gcongr
   linarith [hx.2, hz.2]
 
-/-- The velocity `r ↦ r²` has derivative `2 r`. -/
+/-- The velocity $`r \mapsto r^2` has derivative {lean}`2 * r`. -/
 theorem hasDerivWithinAt_sq (s : Set ℝ) (r : ℝ) :
     HasDerivWithinAt (fun r ↦ sqField r (r ^ 3 / 3)) (2 * r) s r := by
   simpa [sqField] using (hasDerivAt_pow 2 r).hasDerivWithinAt
 
-/-- The second derivative `r ↦ 2 r` is `2`-Lipschitz. -/
+/-- The second derivative $`r \mapsto 2 r` is $`2`-Lipschitz. -/
 theorem lipschitzOnWith_two_mul (s : Set ℝ) : LipschitzOnWith 2 (fun r : ℝ ↦ 2 * r) s := by
   refine (LipschitzWith.of_dist_le_mul fun x z ↦ ?_).lipschitzOnWith
   simp [Real.dist_eq]
 
-/-- The defect of Heun's method for `y' = t²` along `t ↦ t³ / 3` at `t = 0` is `-h³ / 6`. -/
+/-- The defect of Heun's method for $`y' = t^2` along $`t \mapsto t^3 / 3` at $`t = 0` is
+$`-h^3 / 6`. -/
 theorem heun_defect_sqField (h : ℝ) :
     oneStepDefect (heun.increment sqField) (fun r ↦ r ^ 3 / 3) 0 h = -(h ^ 3 / 6) := by
   simp [oneStepDefect_def, sqField]
   ring
 
-/-- The defect of the explicit midpoint method for `y' = t²` along `t ↦ t³ / 3` at `t = 0` is
-`h³ / 12`. -/
+/-- The defect of the explicit midpoint method for $`y' = t^2` along $`t \mapsto t^3 / 3` at
+$`t = 0` is $`h^3 / 12`. -/
 theorem explicitMidpoint_defect_sqField (h : ℝ) :
     oneStepDefect (explicitMidpoint.increment sqField) (fun r ↦ r ^ 3 / 3) 0 h = h ^ 3 / 12 := by
   simp [oneStepDefect_def, sqField]

@@ -8,13 +8,15 @@ module
 public import TauCeti.Algebra.Lie.Chevalley.Reductive
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Root.Datum
 
+set_option doc.verso true
+
 /-!
 # Full-cocharacter checks for the Chevalley central/derived decomposition
 
-For a root-free datum the entire rational algebra is central and the derived ideal vanishes.
-For the diagonal datum of `GL₂`, the cocharacter `(1,0)` splits as one half of `(1,1)` plus one
-half of `(1,-1)`. The first summand is central and the second is a coroot. These checks use a
-supplied Chevalley table, just as the general splitting does.
+For a root-free datum the entire rational algebra is central and the derived ideal vanishes. For the
+diagonal datum of $`\operatorname{GL}_2`, the cocharacter $`(1,0)` splits as one half of $`(1,1)`
+plus one half of $`(1,-1)`. The first summand is central and the second is a coroot. These checks
+use a supplied Chevalley table, just as the general splitting does.
 -/
 
 public section

@@ -9,19 +9,21 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.Montgomery.Double
 import Mathlib.Algebra.Field.ZMod
 import TauCeti.Examples.AlgebraicGeometry.EllipticCurve.Montgomery.CurveX3AddX
 
+set_option doc.verso true
+
 /-!
 # Examples of the even Montgomery-ladder relation
 
-The even step accepts scaled representatives and remains correct on singular models,
-including in characteristic two. On `y² = x³ + x` over `𝔽₇`, three successive even steps
-starting from `(3, 3)` reach infinity. The intermediate pairs represent `[2]P`, `[4]P`,
-and `[8]P`; none is the zero raw pair. Each step uses
-`double_coordinates_of_cross_eq_zero` directly, with scalar identities giving the even
-relation `[2k]P` from `[k]P + [k]P`.
+The even step accepts scaled representatives and remains correct on singular models, including in
+characteristic two. On $`y^2 = x^3 + x` over $`\mathbb{F}_7`, three successive even steps starting
+from $`(3, 3)` reach infinity. The intermediate pairs represent $`[2]P`, $`[4]P`, and $`[8]P`; none
+is the zero raw pair. Each step uses
+{name (full := TauCeti.Montgomery.double_coordinates_of_cross_eq_zero)}`double_coordinates_of_cross_eq_zero`
+directly, with scalar identities giving the even relation $`[2k]P` from $`[k]P + [k]P`.
 
 ## References
 
-* P. L. Montgomery, *Speeding the Pollard and elliptic curve methods of factorization*,
+* P. L. Montgomery, _Speeding the Pollard and elliptic curve methods of factorization_,
   Math. Comp. 48 (1987), 243–264, §10.3.1, p. 261: the binary ladder relations.
 -/
 

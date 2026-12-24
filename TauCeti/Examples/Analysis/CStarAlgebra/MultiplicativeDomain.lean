@@ -9,22 +9,28 @@ public import TauCeti.Analysis.CStarAlgebra.CompletelyPositiveMap.Multiplicative
 public import TauCeti.Analysis.CStarAlgebra.CompletelyPositiveMap.Order
 public import TauCeti.Analysis.InnerProductSpace.Positive.VectorFunctional
 public import TauCeti.Analysis.CStarAlgebra.Matrix.Trace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The multiplicative domains of a vector state and of the normalized trace
 
-For a unit vector `ξ` of a complex Hilbert space `H`, the vector state `ω_ξ(a) = ⟪ξ, a ξ⟫` on
-`H →L[ℂ] H` is a unital completely positive functional. Its multiplicative domain consists of the
-operators `a` for which both `a ξ` and `a⋆ ξ` are multiples of `ξ`
-(`mem_multiplicativeDomain_vectorFunctional_iff`).
+For a unit vector $`\xi` of a complex Hilbert space $`H`, the vector state
+$`\omega_{\xi}(a) = \langle \xi, a \xi \rangle` on the continuous $`\mathbb{C}`-linear maps from
+$`H` to $`H` is a unital completely positive functional. Its multiplicative domain consists of the
+operators $`a` for which both $`a \xi` and $`a^\star \xi` are multiples of $`\xi`
+({forward (full := TauCeti.MultiplicativeDomainExample.mem_multiplicativeDomain_vectorFunctional_iff)}`mem_multiplicativeDomain_vectorFunctional_iff`).
 
 The computation rests on the identity
-`ω_ξ(a⋆a) - conj (ω_ξ a) ω_ξ(a) = ‖a ξ - ω_ξ(a) ξ‖²`, so the Schwarz equality at `a` says exactly
-that `a ξ` is the multiple `ω_ξ(a) ξ` of `ξ`.
+$`\omega_{\xi}(a^\star a) - \overline{\omega_{\xi}(a)}\, \omega_{\xi}(a) = \|a \xi - \omega_{\xi}(a) \xi\|^2`,
+so the Schwarz equality at $`a` says exactly that $`a \xi` is the multiple $`\omega_{\xi}(a) \xi` of
+$`\xi`.
 
-The normalized trace `tr_n` on `M_n`, `n ≥ 1`, has multiplicative domain `ℂ·1`
-(`multiplicativeDomain_normalizedTraceFunctional_eq_bot`): its Schwarz defect at `a` is
-`tr_n(b⋆b)` for `b = a - tr_n(a)·1`, and `tr_n` is faithful.
+The normalized trace $`tr_n` on $`M_n`, $`n \ge 1`, has multiplicative domain $`\mathbb{C}\cdot1`
+({forward (full := TauCeti.MultiplicativeDomainExample.multiplicativeDomain_normalizedTraceFunctional_eq_bot)}`multiplicativeDomain_normalizedTraceFunctional_eq_bot`):
+its Schwarz defect at $`a` is $`tr_n(b^\star b)` for $`b = a - tr_n(a)\cdot1`, and $`tr_n` is
+faithful.
 -/
 
 public section
@@ -35,8 +41,9 @@ namespace TauCeti.MultiplicativeDomainExample
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
-/-- The vector functional `a ↦ ⟪ξ, a ξ⟫` on the bounded operators on `H`, completely positive
-since it is a positive functional. It is a state when `‖ξ‖ = 1`. -/
+/-- The vector functional $`a \mapsto \langle \xi, a \xi \rangle` on the bounded operators on
+{lean}`H`, completely positive since it is a positive functional. It is a state when $`\|\xi\| = 1`.
+-/
 noncomputable def vectorFunctional (ξ : H) : (H →L[ℂ] H) →CP ℂ :=
   (ContinuousLinearMap.innerPositiveLinearMap ℂ ξ).toCompletelyPositiveMap
 
@@ -50,7 +57,8 @@ theorem vectorFunctional_one {ξ : H} (hξ : ‖ξ‖ = 1) :
   simp [vectorFunctional, hξ]
 
 /-- The Schwarz defect of a vector functional is a squared norm:
-`ω_ξ(a⋆a) - conj (ω_ξ a) ω_ξ(a) = ‖a ξ - ω_ξ(a) ξ‖²` for a unit vector `ξ`. -/
+$`\omega_{\xi}(a^\star a) - \overline{\omega_{\xi}(a)}\, \omega_{\xi}(a) = \|a \xi - \omega_{\xi}(a) \xi\|^2`
+for a unit vector {lean}`ξ`. -/
 private theorem vectorFunctional_star_mul_self_sub {ξ : H} (hξ : ‖ξ‖ = 1) (a : H →L[ℂ] H) :
     vectorFunctional ξ (star a * a) - star (vectorFunctional ξ a) * vectorFunctional ξ a =
       ⟪a ξ - ⟪ξ, a ξ⟫_ℂ • ξ, a ξ - ⟪ξ, a ξ⟫_ℂ • ξ⟫_ℂ := by
@@ -60,8 +68,8 @@ private theorem vectorFunctional_star_mul_self_sub {ξ : H} (hξ : ‖ξ‖ = 1)
     ← inner_conj_symm (a ξ) ξ]
   ring
 
-/-- The Schwarz equality `ω_ξ(a⋆a) = conj (ω_ξ a) ω_ξ(a)` holds for a unit vector `ξ` exactly
-when `a ξ` is a multiple of `ξ`. -/
+/-- The Schwarz equality $`\omega_{\xi}(a^\star a) = \overline{\omega_{\xi}(a)}\, \omega_{\xi}(a)`
+holds for a unit vector {lean}`ξ` exactly when {lean}`a ξ` is a multiple of {lean}`ξ`. -/
 private theorem vectorFunctional_star_mul_self_eq_iff {ξ : H} (hξ : ‖ξ‖ = 1) (a : H →L[ℂ] H) :
     vectorFunctional ξ (star a * a) = star (vectorFunctional ξ a) * vectorFunctional ξ a ↔
       ∃ c : ℂ, a ξ = c • ξ := by
@@ -69,8 +77,9 @@ private theorem vectorFunctional_star_mul_self_eq_iff {ξ : H} (hξ : ‖ξ‖ =
   refine ⟨fun h => ⟨_, h⟩, fun ⟨c, hc⟩ => ?_⟩
   rw [hc, inner_smul_right, inner_self_eq_one_of_norm_eq_one hξ, mul_one]
 
-/-- **The multiplicative domain of a vector state.** For a unit vector `ξ`, an operator `a` lies in
-the multiplicative domain of `ω_ξ` exactly when `a ξ` and `a⋆ ξ` are both multiples of `ξ`. -/
+/-- *The multiplicative domain of a vector state.* For a unit vector {lean}`ξ`, an operator
+{lean}`a` lies in the multiplicative domain of $`\omega_{\xi}` exactly when {lean}`a ξ` and
+$`a^\star \xi` are both multiples of {lean}`ξ`. -/
 theorem mem_multiplicativeDomain_vectorFunctional_iff {ξ : H} (hξ : ‖ξ‖ = 1) (a : H →L[ℂ] H) :
     a ∈ ((vectorFunctional ξ).isNPositive 2).multiplicativeDomain (vectorFunctional_one hξ) ↔
       (∃ c : ℂ, a ξ = c • ξ) ∧ ∃ c : ℂ, star a ξ = c • ξ := by
@@ -87,8 +96,8 @@ section Trace
 
 variable (n : Type*) [Fintype n]
 
-/-- The normalized trace `tr_n` on `M_n`, completely positive since it is a positive functional.
-It is a faithful tracial state when `n` is nonempty. -/
+/-- The normalized trace $`tr_n` on $`M_n`, completely positive since it is a positive functional.
+It is a faithful tracial state when {lean}`n` is nonempty. -/
 noncomputable def normalizedTraceFunctional : CStarMatrix n n ℂ →CP ℂ :=
   (CStarMatrix.normalizedTrace (n := n)).toPositiveLinearMap.toCompletelyPositiveMap
 
@@ -103,8 +112,9 @@ theorem normalizedTraceFunctional_one [DecidableEq n] [Nonempty n] :
     (normalizedTraceFunctional n).toLinearMap 1 = 1 := by
   simp
 
-/-- **The multiplicative domain of the normalized trace** on `M_n`, `n ≥ 1`, is `ℂ·1`: the
-Schwarz equality `tr_n(a⋆a) = |tr_n(a)|²` forces `a = tr_n(a)·1`, since `tr_n` is faithful. -/
+/-- *The multiplicative domain of the normalized trace* on $`M_n`, $`n \ge 1`, is
+$`\mathbb{C}\cdot1`: the Schwarz equality $`tr_n(a^\star a) = |tr_n(a)|^2` forces
+$`a = tr_n(a)\cdot1`, since $`tr_n` is faithful. -/
 theorem multiplicativeDomain_normalizedTraceFunctional_eq_bot [DecidableEq n] [Nonempty n] :
     ((normalizedTraceFunctional n).isNPositive 2).multiplicativeDomain
       normalizedTraceFunctional_one = ⊥ := by

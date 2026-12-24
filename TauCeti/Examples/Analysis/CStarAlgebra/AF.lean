@@ -12,14 +12,16 @@ public import TauCeti.Analysis.CStarAlgebra.AF.InductiveLimit
 public import TauCeti.Analysis.CStarAlgebra.CARAlgebra
 public import TauCeti.Analysis.CStarAlgebra.CStarMatrix
 
+set_option doc.verso true
+
 /-!
 # Examples of AF algebras
 
-These examples check the AF predicate `TauCeti.IsAF` on the zero algebra, the matrix algebras
-`M_n`, the CAR algebra and the continuous functions on the Cantor set, and its closure under
-products and minimal unitizations. The continuous functions on `[0, 1]` do not form an AF algebra:
-the finite-dimensional C⋆-subalgebras of `C([0, 1], ℂ)` consist of constants, so the identity
-function is not within `1 / 2` of any of them.
+These examples check the AF predicate {name}`TauCeti.IsAF` on the zero algebra, the matrix algebras
+$`M_n`, the CAR algebra and the continuous functions on the Cantor set, and its closure under
+products and minimal unitizations. The continuous functions on $`[0, 1]` do not form an AF algebra:
+the finite-dimensional C⋆-subalgebras of $`C([0, 1], \mathbb{C})` consist of constants, so the
+identity function is not within $`1 / 2` of any of them.
 -/
 
 public section

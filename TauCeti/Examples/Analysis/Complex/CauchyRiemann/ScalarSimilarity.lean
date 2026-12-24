@@ -8,12 +8,14 @@ module
 import TauCeti.Analysis.Complex.CauchyRiemann.Similarity.Scalar
 import TauCeti.Analysis.Complex.Wirtinger.Similarity.Examples
 
-/-!
-# The scalar comparison for the simple zero of `z e^{-conj z}`
+set_option doc.verso true
 
-The equation has scalar coefficient `-1`, hence vector coefficient `2`. Its scalar exponential
+/-!
+# The scalar comparison for the simple zero of $`z e^{-\overline{z}}`
+
+The equation has scalar coefficient $`-1`, hence vector coefficient $`2`. Its scalar exponential
 normalization returns the identity germ at zero. The weak vector similarity theorem at exponent
-`3` therefore gives a holomorphic factor with analytic order one.
+$`3` therefore gives a holomorphic factor with analytic order one.
 -/
 
 public section

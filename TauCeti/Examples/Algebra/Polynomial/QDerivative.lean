@@ -7,15 +7,17 @@ module
 
 import TauCeti.Algebra.Polynomial.QDerivative
 
-/-!
-# Checks for the `q`-derivative of a polynomial
+set_option doc.verso true
 
-The values below fix the conventions of `Polynomial.qDerivative` in low degree. The
-`q`-derivative of `X ^ 2` is `(1 + q) X`, which the twisted Leibniz rule recovers as
-`X + q X` from `X ^ 2 = X * X`, whereas the untwisted Leibniz rule would give `2 X`. The
-`q`-derivative is linear over the coefficients, so it kills `q` itself and sends `q X ^ 2` to
-`q (1 + q) X`. At `q = 1` it is the ordinary derivative, and over `ℤ` with `q = 2` the
-coefficient of `X ^ 2` in `∇_2 (X ^ 3)` is `[3]_2 = 7`, not `3`.
+/-!
+# Checks for the $`q`-derivative of a polynomial
+
+The values below fix the conventions of {name}`Polynomial.qDerivative` in low degree. The
+$`q`-derivative of $`X^2` is $`(1 + q) X`, which the twisted Leibniz rule recovers as
+$`X + q X` from $`X^2 = X \cdot X`, whereas the untwisted Leibniz rule would give $`2 X`. The
+$`q`-derivative is linear over the coefficients, so it kills $`q` itself and sends $`q X^2` to
+$`q (1 + q) X`. At $`q = 1` it is the ordinary derivative, and over $`\mathbb{Z}` with $`q = 2` the
+coefficient of $`X^2` in $`\nabla_2(X^3)` is $`[3]_2 = 7`, not $`3`.
 -/
 
 open Polynomial Finset

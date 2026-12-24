@@ -8,6 +8,8 @@ module
 import Mathlib.Algebra.DualNumber
 import TauCeti.AlgebraicGeometry.AlgebraicSpace.Basic
 
+set_option doc.verso true
+
 /-!
 # Examples of algebraic spaces
 

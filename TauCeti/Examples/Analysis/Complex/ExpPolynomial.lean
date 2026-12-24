@@ -11,27 +11,31 @@ import TauCeti.Analysis.Complex.ExpPolynomial.LinearIndependence
 import TauCeti.Analysis.Complex.ExpPolynomial.TaylorCoeff
 import TauCeti.Analysis.SpecialFunctions.Exp.ExponentialPolynomial
 
+set_option doc.verso true
+
 /-!
 # Examples and sharpness checks for complex exponential polynomials
 
 Worked checks and counterexamples for the Taylor coefficient formula, growth and linear
 independence theorems on complex exponential polynomials:
 
-* by `TauCeti.mvTaylorCoeff_prod_pow_mul_cexp`, the Taylor coefficient of order `1` of
-  `z ^ 2 * exp z` at `1` is `3 * exp 1`, the derivative `(2 z + z ^ 2) exp z` at `1`; the
-  factor `exp (w · ξ)` is taken at `ξ`, not at the origin;
+* by {name}`TauCeti.mvTaylorCoeff_prod_pow_mul_cexp`, the Taylor coefficient of order $`1` of
+  $`z^2 \cdot \exp z` at $`1` is $`3 \cdot \exp 1`, the derivative $`(2 z + z^2) \exp z` at $`1`;
+  the factor $`\exp (w \cdot \xi)` is taken at $`\xi`, not at the origin;
 
-* evaluating `TauCeti.norm_prod_pow_mul_cexp_le` on `z ^ 2 * exp z` at `z = 1` gives
-  `Real.exp 1 ≤ (1 + 1) ^ 2 * Real.exp 1`, and on the pure exponential `exp z` at `z = 1` both
-  sides equal `Real.exp 1`;
-* `1 - exp z` vanishes at `z = 0` while taking the nonzero value `1 - exp 1` at `z = 1`, showing
-  that linear independence requires vanishing everywhere rather than at a single point;
-* for `f(z) = 1 - exp(I * z)` with frequencies `0` and `I`, applying the differential operator
-  `d/dz - I` eliminates the `exp(I * z)` term and leaves the nonzero constant `-I`;
-* duplicate frequencies allow a nontrivial relation `(1) * exp 0 + (-1) * exp 0 = 0`, showing that
-  `Set.InjOn` cannot be dropped;
-* in two variables, `P₀(z) + P₁(z) exp(z₀ + I * z₁) = 0` for all `z : Fin 2 → ℂ` forces both
-  `P₀ = 0` and `P₁ = 0`, and similarly in one variable for `(p 0)(z) + (p I)(z) exp(I * z) = 0`.
+* evaluating {name}`TauCeti.norm_prod_pow_mul_cexp_le` on $`z^2 \cdot \exp z` at $`z = 1` gives
+  {lean}`Real.exp 1 ≤ (1 + 1) ^ 2 * Real.exp 1`, and on the pure exponential $`\exp z` at $`z = 1`
+  both sides equal {lean}`Real.exp 1`;
+* $`1 - \exp z` vanishes at $`z = 0` while taking the nonzero value $`1 - \exp 1` at $`z = 1`,
+  showing that linear independence requires vanishing everywhere rather than at a single point;
+* for $`f(z) = 1 - \exp(I \cdot z)` with frequencies $`0` and $`I`, applying the differential
+  operator $`\frac{d}{dz} - I` eliminates the $`\exp(I \cdot z)` term and leaves the nonzero
+  constant $`-I`;
+* duplicate frequencies allow a nontrivial relation $`(1) \cdot \exp 0 + (-1) \cdot \exp 0 = 0`,
+  showing that {name}`Set.InjOn` cannot be dropped;
+* in two variables, $`P_0(z) + P_1(z) \exp(z_0 + I \cdot z_1) = 0` for all
+  {lean}`fun (z : Fin 2 → ℂ) => z` forces both $`P_0 = 0` and $`P_1 = 0`, and similarly in one
+  variable for $`(p(0))(z) + (p(I))(z) \exp(I \cdot z) = 0`.
 -/
 
 open scoped Polynomial

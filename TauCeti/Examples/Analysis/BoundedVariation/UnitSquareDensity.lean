@@ -10,26 +10,33 @@ public import TauCeti.Examples.Analysis.BoundedVariation.QuarterDisc
 public import TauCeti.MeasureTheory.Measure.Haar.HalfSpace
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import TauCeti.MeasureTheory.Measure.Haar.InnerProductSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Check: densities of the unit square at a corner and at an edge
 
-In the plane `ℂ`, let `s = (0, 1)²` be the open unit square
-(`TauCeti.Examples.QuarterDisc.unitSquare`). These examples show that density `1/2` is special
-to reduced-boundary points:
+In the plane $`\mathbb{C}`, let $`s = (0, 1)^2` be the open unit square
+({name}`TauCeti.Examples.QuarterDisc.unitSquare`). These examples show that density $`1/2` is
+special to reduced-boundary points:
 
-* at the corner `0` the density of `s` is `1/4` (`hasDensityAt_unitSquare_zero`): near `0` the
-  square is the open quadrant `{0 < re, 0 < im}`, and the reflection `z ↦ -conj z` in the
-  imaginary axis splits the upper half of each closed disc about `0` into two quadrants of equal
-  area (`volume_quadrant_inter_closedBall`);
-* so the corner is not a point of the reduced boundary (`zero_notMem_reducedBoundary_unitSquare`),
-  where the density is `1/2` (`TauCeti.hasDensityAt_of_mem_reducedBoundary`);
-* at the midpoint `1/2` of the bottom edge the density is `1/2`
-  (`hasDensityAt_unitSquare_half`): near it the square is the upper half-plane, whose density
-  is `TauCeti.hasDensityAt_setOf_inner_lt`.
+* at the corner $`0` the density of $`s` is $`1/4`
+  ({forward (full := TauCeti.Examples.UnitSquareDensity.hasDensityAt_unitSquare_zero)}`hasDensityAt_unitSquare_zero`):
+  near $`0` the square is the open quadrant $`\{0 < \operatorname{re}, 0 < \operatorname{im}\}`, and
+  the reflection $`z \mapsto -\overline{z}` in the imaginary axis splits the upper half of each
+  closed disc about $`0` into two quadrants of equal area
+  ({forward (full := TauCeti.Examples.UnitSquareDensity.volume_quadrant_inter_closedBall)}`volume_quadrant_inter_closedBall`);
+* so the corner is not a point of the reduced boundary
+  ({forward (full := TauCeti.Examples.UnitSquareDensity.zero_notMem_reducedBoundary_unitSquare)}`zero_notMem_reducedBoundary_unitSquare`),
+  where the density is $`1/2` ({name}`TauCeti.hasDensityAt_of_mem_reducedBoundary`);
+* at the midpoint $`1/2` of the bottom edge the density is $`1/2`
+  ({forward (full := TauCeti.Examples.UnitSquareDensity.hasDensityAt_unitSquare_half)}`hasDensityAt_unitSquare_half`):
+  near it the square is the upper half-plane, whose density is
+  {name}`TauCeti.hasDensityAt_setOf_inner_lt`.
 
 Both densities pass from a model set to the square through
-`TauCeti.HasDensityAt.congr_of_eventuallyEq`.
+{name}`TauCeti.HasDensityAt.congr_of_eventuallyEq`.
 -/
 
 public section
@@ -41,10 +48,10 @@ namespace TauCeti.Examples.UnitSquareDensity
 
 open TauCeti.Examples.QuarterDisc
 
-/-- The open quadrant `{0 < re, 0 < im}`. -/
+/-- The open quadrant $`\{0 < \operatorname{re}, 0 < \operatorname{im}\}`. -/
 def quadrant : Set ℂ := {z | 0 < z.re ∧ 0 < z.im}
 
-/-- `quadrant` is the open quadrant `{0 < re, 0 < im}`. -/
+/-- {name}`quadrant` is the open quadrant $`\{0 < \operatorname{re}, 0 < \operatorname{im}\}`. -/
 theorem quadrant_def : quadrant = {z | 0 < z.re ∧ 0 < z.im} :=
   (rfl)
 
@@ -53,17 +60,17 @@ theorem quadrant_def : quadrant = {z | 0 < z.re ∧ 0 < z.im} :=
 theorem mem_quadrant {z : ℂ} : z ∈ quadrant ↔ 0 < z.re ∧ 0 < z.im :=
   Iff.rfl
 
-/-- The open upper half-plane is the strict half-space `{⟪z, -i⟫ < 0}`. -/
+/-- The open upper half-plane is the strict half-space $`\{\langle z, -i\rangle < 0\}`. -/
 private theorem setOf_inner_neg_I_lt_zero : {z : ℂ | inner ℝ z (-I) < 0} = {z | 0 < z.im} := by
   ext z
   simp [Complex.inner]
 
-/-- The real part is the inner product with `1`. -/
+/-- The real part is the inner product with $`1`. -/
 private theorem setOf_inner_one_eq_zero : {z : ℂ | inner ℝ z 1 = 0} = {z | z.re = 0} := by
   ext z
   simp [Complex.inner]
 
-/-- **A quadrant of a disc about its corner has a quarter of its area.** -/
+/-- *A quadrant of a disc about its corner has a quarter of its area.* -/
 theorem volume_quadrant_inter_closedBall (r : ℝ) :
     volume (quadrant ∩ closedBall (0 : ℂ) r) = volume (closedBall (0 : ℂ) r) / 4 := by
   set B := closedBall (0 : ℂ) r
@@ -110,20 +117,20 @@ theorem volume_quadrant_inter_closedBall (r : ℝ) :
   rw [ENNReal.eq_div_iff (by norm_num) (by norm_num), ← h2]
   norm_num
 
-/-- **The density of the open quadrant at its corner is `1/4`.** -/
+/-- *The density of the open quadrant at its corner is $`1/4`.* -/
 theorem hasDensityAt_quadrant_zero : HasDensityAt volume quadrant 0 (1 / 4) := by
   refine hasDensityAt_iff.2 (tendsto_const_nhds.congr' ?_)
   filter_upwards [eventually_measure_closedBall_ne_zero_ne_top volume (0 : ℂ)] with r hμ
   rw [volume_quadrant_inter_closedBall, ENNReal.div_right_comm, ENNReal.div_self hμ.1 hμ.2]
 
-/-- **The density of the unit square at its corner is `1/4`.** -/
+/-- *The density of the unit square at its corner is $`1/4`.* -/
 theorem hasDensityAt_unitSquare_zero : HasDensityAt volume unitSquare 0 (1 / 4) := by
   refine hasDensityAt_quadrant_zero.congr_of_eventuallyEq (eventuallyEqSet_iff.2 ?_)
   filter_upwards [closedBall_mem_nhds (0 : ℂ) (by norm_num : (0 : ℝ) < 1 / 2)] with z hz
   exact mem_quadrant.trans (mem_unitSquare_iff_of_norm_le (mem_closedBall_zero_iff.1 hz)).symm
 
-/-- **The corner of the unit square is not a point of its reduced boundary**: there the density
-is `1/4`, while points of the reduced boundary have density `1/2`. -/
+/-- *The corner of the unit square is not a point of its reduced boundary*: there the density
+is $`1/4`, while points of the reduced boundary have density $`1/2`. -/
 theorem zero_notMem_reducedBoundary_unitSquare : (0 : ℂ) ∉ reducedBoundary volume ⊤ unitSquare := by
   intro h
   have h2 := hasDensityAt_of_mem_reducedBoundary (by simp [Complex.finrank_real_complex]) h
@@ -131,7 +138,7 @@ theorem zero_notMem_reducedBoundary_unitSquare : (0 : ℂ) ∉ reducedBoundary v
   have := h4.unique h2
   norm_num [ENNReal.div_eq_inv_mul] at this
 
-/-- **The density of the unit square at the midpoint of an edge is `1/2`.** -/
+/-- *The density of the unit square at the midpoint of an edge is $`1/2`.* -/
 theorem hasDensityAt_unitSquare_half : HasDensityAt volume unitSquare (1 / 2 : ℂ) (1 / 2) := by
   have h := hasDensityAt_setOf_inner_lt (μ := volume) (neg_ne_zero.mpr I_ne_zero)
     (x := (1 / 2 : ℂ)) (c := 0) (by simp [Complex.inner])

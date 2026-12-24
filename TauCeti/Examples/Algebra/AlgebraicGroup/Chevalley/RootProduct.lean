@@ -9,13 +9,16 @@ public import TauCeti.Algebra.AlgebraicGroup.Chevalley.Root.Product.ClosedImmers
 import TauCeti.Algebra.AlgebraicGroup.Chevalley.SimplyConnected
 import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.Rational
 
+set_option doc.verso true
+
 /-!
 # Empty and rank-one root-product charts
 
-Check the empty parameter scheme and the positive and negative one-root charts on the
-simply connected datum of type A₁. Each check states `IsClosedImmersion` over `ℤ` only;
-stability under base change follows from the general theory of closed immersions and is not
-checked in this file.
+Check the empty parameter scheme and the positive and negative one-root charts on the simply
+connected datum of type A₁. Each check states
+{name (full := AlgebraicGeometry.IsClosedImmersion)}`IsClosedImmersion` over $`\mathbb{Z}` only;
+stability under base change follows from the general theory of closed immersions and is not checked
+in this file.
 -/
 
 public section

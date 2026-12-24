@@ -8,14 +8,16 @@ module
 public import TauCeti.Analysis.CStarAlgebra.CARAlgebra
 public import TauCeti.Analysis.CStarAlgebra.CStarMatrix
 
+set_option doc.verso true
+
 /-!
 # The CAR algebra as a C⋆-inductive limit
 
-The CAR algebra `TauCeti.CARAlgebra` is the C⋆-inductive limit of the matrix algebras `M_{2^n}`
-along the unital embeddings `a ↦ a ⊗ 1₂`. These examples check with the C⋆-inductive limit API of
-`TauCeti.Analysis.CStarAlgebra.InductiveLimit` that it is a nonzero unital C⋆-algebra, that it is
-separable, that the canonical maps of the stages are unital isometric ⋆-homomorphisms, and that it
-is simple because its stages are.
+The CAR algebra {name}`TauCeti.CARAlgebra` is the C⋆-inductive limit of the matrix algebras
+$`M_{2^n}` along the unital embeddings $`a \mapsto a \otimes 1_2`. These examples check with the
+C⋆-inductive limit API of the module TauCeti.Analysis.CStarAlgebra.InductiveLimit that it is a
+nonzero unital C⋆-algebra, that it is separable, that the canonical maps of the stages are unital
+isometric ⋆-homomorphisms, and that it is simple because its stages are.
 -/
 
 public section

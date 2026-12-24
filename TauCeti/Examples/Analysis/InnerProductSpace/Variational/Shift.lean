@@ -8,14 +8,17 @@ module
 public import TauCeti.Analysis.InnerProductSpace.Variational.Shift
 import TauCeti.Examples.Analysis.InnerProductSpace.Variational.DiagForm
 
-/-!
-# Examples: semibounded shifts of diagonal forms on `ℝ²`
+set_option doc.verso true
 
-On `V = H = ℝ²` with `j = id`, the diagonal form `a = diag(1, -3)`,
-`a(u, v) = u₁ v₁ - 3 u₂ v₂`, satisfies the semibounded bound `c ‖u‖² ≤ a(u, u) + ω ‖j u‖²` with
-`c = 1` and `ω = 4`, and its shift by `4` is `a₄ = diag(5, 1)`. The bound also allows negative
-`ω`: `a = diag(2, 3)` satisfies it with `c = 1` and `ω = -1`. The corresponding examples on `ℝ`
-are in `TauCeti.Analysis.InnerProductSpace.Variational.Shift`.
+/-!
+# Examples: semibounded shifts of diagonal forms on $`\mathbb{R}^2`
+
+On $`V = H = \mathbb{R}^2` with $`j = \operatorname{id}`, the diagonal form
+$`a = \operatorname{diag}(1, -3)`, $`a(u, v) = u_1 v_1 - 3 u_2 v_2`, satisfies the semibounded bound
+$`c \|u\|^2 \le a(u, u) + \omega \|j(u)\|^2` with $`c = 1` and $`\omega = 4`, and its shift by $`4`
+is $`a_4 = \operatorname{diag}(5, 1)`. The bound also allows negative $`\omega`:
+$`a = \operatorname{diag}(2, 3)` satisfies it with $`c = 1` and $`\omega = -1`. The corresponding
+examples on $`\mathbb{R}` are in {module}`TauCeti.Analysis.InnerProductSpace.Variational.Shift`.
 -/
 
 open RCLike ContinuousLinearMap

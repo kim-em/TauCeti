@@ -8,32 +8,40 @@ module
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.GroupTheory.Index
 public import TauCeti.Algebra.Module.ZLattice.GaugeBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Successive minima need not be attained by a basis
 
-Let `L = ℤ⁵ + ℤ · (½, …, ½)` in `EuclideanSpace ℝ (Fin 5)`, measured by the Euclidean unit ball.
-Every nonzero vector of `L` has norm at least `1`: a point of `L` has all coordinates in `ℤ` or all
-coordinates in `½ + ℤ`, and in the second case its squared norm is at least `5 / 4`. The standard
-basis vectors `e 0, …, e 4` lie in `L` and have norm `1`, so all five successive minima of `L` are
-`1`, attained by the `e i`. But the `e i` span `ℤ⁵`, which has index two in `L`, so no basis of `L`
-consists of them.
+Let $`L = \mathbb{Z}^5 + \mathbb{Z} \cdot (\tfrac12, \ldots, \tfrac12)` in
+{lean}`EuclideanSpace ℝ (Fin 5)`, measured by the Euclidean unit ball. Every nonzero vector of $`L`
+has norm at least $`1`: a point of $`L` has all coordinates in $`\mathbb{Z}` or all coordinates in
+$`\tfrac12 + \mathbb{Z}`, and in the second case its squared norm is at least $`5 / 4`. The standard
+basis vectors $`e 0, \ldots, e 4` lie in $`L` and have norm $`1`, so all five successive minima of
+$`L` are $`1`, attained by the $`e i`. But the $`e i` span $`\mathbb{Z}^5`, which has index two in
+$`L`, so no basis of $`L` consists of them.
 
-Cassels' basis lemma `ZLattice.exists_basis_gauge_le_max_one_mul`, applied to the `e i`, still
-produces a basis `b` of `L` with `‖b i‖ ≤ max 1 ((i + 1) / 2)`. An explicit such basis is
-`e 0, e 1, e 2, e 3, (½, …, ½)`, whose last vector has norm `√5 / 2 ≤ 5 / 2`.
+Cassels' basis lemma {name}`ZLattice.exists_basis_gauge_le_max_one_mul`, applied to the $`e i`,
+still produces a basis $`b` of $`L` with $`\|b i\| \le \max 1 ((i + 1) / 2)`. An explicit such basis
+is $`e 0, e 1, e 2, e 3, (\tfrac12, \ldots, \tfrac12)`, whose last vector has norm
+$`\sqrt{5} / 2 \le 5 / 2`.
 
 ## Main results
 
-* `TauCeti.GaugeBasisExample.one_le_norm_of_mem_lattice`: nonzero vectors of `L` have norm `≥ 1`.
-* `TauCeti.GaugeBasisExample.relIndex_stdLattice_lattice`: `ℤ⁵` has index two in `L`.
-* `TauCeti.GaugeBasisExample.not_exists_basis_eq_single`: the `e i` are not a basis of `L`.
-* `TauCeti.GaugeBasisExample.exists_basis_norm_le`: the basis given by Cassels' lemma.
-* `TauCeti.GaugeBasisExample.norm_basis_le`: the explicit basis meets the same bounds.
+* {forward}`TauCeti.GaugeBasisExample.one_le_norm_of_mem_lattice`: nonzero vectors of $`L` have norm
+  $`\ge 1`.
+* {forward}`TauCeti.GaugeBasisExample.relIndex_stdLattice_lattice`: $`\mathbb{Z}^5` has index two in
+  $`L`.
+* {forward}`TauCeti.GaugeBasisExample.not_exists_basis_eq_single`: the $`e i` are not a basis of
+  $`L`.
+* {forward}`TauCeti.GaugeBasisExample.exists_basis_norm_le`: the basis given by Cassels' lemma.
+* {forward}`TauCeti.GaugeBasisExample.norm_basis_le`: the explicit basis meets the same bounds.
 
 ## References
 
-* J. W. S. Cassels, *An Introduction to the Geometry of Numbers*, Springer, 1959, Chapter V,
+* J. W. S. Cassels, _An Introduction to the Geometry of Numbers_, Springer, 1959, Chapter V,
   Lemma 8.
 -/
 
@@ -43,10 +51,10 @@ open Module Submodule Set Metric
 
 namespace TauCeti.GaugeBasisExample
 
-/-- The point `(½, …, ½)` of `EuclideanSpace ℝ (Fin 5)`. -/
+/-- The point $`(\tfrac12, \ldots, \tfrac12)` of {lean}`EuclideanSpace ℝ (Fin 5)`. -/
 noncomputable def half : EuclideanSpace ℝ (Fin 5) := WithLp.toLp 2 fun _ ↦ 1 / 2
 
-/-- The generators `e 0, e 1, e 2, e 3, (½, …, ½)` of `L`. -/
+/-- The generators $`e 0, e 1, e 2, e 3, (\tfrac12, \ldots, \tfrac12)` of $`L`. -/
 noncomputable def gen (k : Fin 5) : EuclideanSpace ℝ (Fin 5) :=
   if k = 4 then half else EuclideanSpace.single k 1
 
@@ -64,11 +72,11 @@ theorem single_four_eq : EuclideanSpace.single (4 : Fin 5) (1 : ℝ) =
   ext j
   fin_cases j <;> simp [gen_apply] <;> norm_num
 
-/-- The standard lattice `ℤ⁵`, spanned by `e 0, …, e 4`. -/
+/-- The standard lattice $`\mathbb{Z}^5`, spanned by $`e 0, \ldots, e 4`. -/
 noncomputable def stdLattice : Submodule ℤ (EuclideanSpace ℝ (Fin 5)) :=
   span ℤ (range fun i ↦ EuclideanSpace.single i 1)
 
-/-- The lattice `L = ℤ⁵ + ℤ · (½, …, ½)`. -/
+/-- The lattice $`L = \mathbb{Z}^5 + \mathbb{Z} \cdot (\tfrac12, \ldots, \tfrac12)`. -/
 noncomputable def lattice : Submodule ℤ (EuclideanSpace ℝ (Fin 5)) :=
   span ℤ (range gen)
 
@@ -101,15 +109,15 @@ theorem linearIndependent_gen : LinearIndependent ℝ gen := by
   refine span_le.2 <| range_subset_iff.2 fun i ↦ ?_
   simpa using span_le_restrictScalars ℤ ℝ (range gen) (single_mem_lattice i)
 
-/-- `L` is discrete, since it is spanned by the real basis `gen`. -/
+/-- $`L` is discrete, since it is spanned by the real basis {name}`gen`. -/
 instance : DiscreteTopology lattice := by
   have h : DiscreteTopology (span ℤ (range
       (basisOfLinearIndependentOfCardEqFinrank linearIndependent_gen (by simp)))) :=
     inferInstance
   rwa [coe_basisOfLinearIndependentOfCardEqFinrank] at h
 
-/-- Every point of `L` has its last coordinate in `½ℤ`, and all its coordinates differ from the
-last one by integers. -/
+/-- Every point of $`L` has its last coordinate in $`\tfrac12\mathbb{Z}`, and all its coordinates
+differ from the last one by integers. -/
 theorem exists_intCast_of_mem_lattice {x : EuclideanSpace ℝ (Fin 5)} (hx : x ∈ lattice) :
     (∃ m : ℤ, (m : ℝ) = 2 * x 4) ∧ ∀ j, ∃ z : ℤ, (z : ℝ) = x j - x 4 := by
   induction hx using span_induction with
@@ -132,8 +140,8 @@ theorem exists_intCast_of_mem_lattice {x : EuclideanSpace ℝ (Fin 5)} (hx : x �
     obtain ⟨a, ha⟩ := hxz j
     exact ⟨c * a, by simp [ha]; ring⟩
 
-/-- A point lies in `L` exactly when its last coordinate is in `½ℤ` and all its coordinates differ
-from the last one by integers. -/
+/-- A point lies in $`L` exactly when its last coordinate is in $`\tfrac12\mathbb{Z}` and all its
+coordinates differ from the last one by integers. -/
 theorem mem_lattice_iff {x : EuclideanSpace ℝ (Fin 5)} :
     x ∈ lattice ↔ (∃ m : ℤ, (m : ℝ) = 2 * x 4) ∧ ∀ j, ∃ z : ℤ, (z : ℝ) = x j - x 4 := by
   refine ⟨exists_intCast_of_mem_lattice, fun ⟨⟨m, hm⟩, hz⟩ ↦ ?_⟩
@@ -142,7 +150,7 @@ theorem mem_lattice_iff {x : EuclideanSpace ℝ (Fin 5)} :
     exact ⟨z, by simp [half, hz, hm]; ring⟩
   simpa using add_mem (stdLattice_le_lattice hstd) (zsmul_mem half_mem_lattice m)
 
-/-- **The first minimum of `L` is `1`.** Every nonzero vector of `L` has norm at least `1`. -/
+/-- *The first minimum of $`L` is $`1`.* Every nonzero vector of $`L` has norm at least $`1`. -/
 theorem one_le_norm_of_mem_lattice {x : EuclideanSpace ℝ (Fin 5)} (hx : x ∈ lattice)
     (h0 : x ≠ 0) : 1 ≤ ‖x‖ := by
   obtain ⟨⟨m, hm⟩, hz⟩ := exists_intCast_of_mem_lattice hx
@@ -177,7 +185,7 @@ theorem one_le_norm_of_mem_lattice {x : EuclideanSpace ℝ (Fin 5)} (hx : x ∈ 
     simp only [Fin.sum_univ_five]
     linarith [hq 0, hq 1, hq 2, hq 3, hq 4]
 
-/-- **All five minima of `L` are `1`.** The standard basis vectors are linearly independent
+/-- *All five minima of `L` are `1`.* The standard basis vectors are linearly independent
 vectors of `L` of norm `1`, and no nonzero vector of `L` is shorter. -/
 example : LinearIndependent ℝ (fun i : Fin 5 ↦ EuclideanSpace.single i (1 : ℝ)) ∧
     (∀ i, EuclideanSpace.single i (1 : ℝ) ∈ lattice ∧ ‖EuclideanSpace.single i (1 : ℝ)‖ = 1) ∧
@@ -186,15 +194,15 @@ example : LinearIndependent ℝ (fun i : Fin 5 ↦ EuclideanSpace.single i (1 : 
       (EuclideanSpace.basisFun (Fin 5) ℝ).toBasis.linearIndependent,
     fun i ↦ ⟨single_mem_lattice i, by simp⟩, fun _ hx h0 ↦ one_le_norm_of_mem_lattice hx h0⟩
 
-/-- A point of `L` lies in `ℤ⁵` exactly when its last coordinate is an integer. -/
+/-- A point of $`L` lies in $`\mathbb{Z}^5` exactly when its last coordinate is an integer. -/
 theorem mem_stdLattice_iff_of_mem_lattice {x : EuclideanSpace ℝ (Fin 5)} (hx : x ∈ lattice) :
     x ∈ stdLattice ↔ ∃ z : ℤ, (z : ℝ) = x 4 := by
   refine ⟨fun h ↦ mem_stdLattice_iff.1 h 4, fun ⟨z, hz⟩ ↦ mem_stdLattice_iff.2 fun j ↦ ?_⟩
   obtain ⟨a, ha⟩ := (exists_intCast_of_mem_lattice hx).2 j
   exact ⟨a + z, by push_cast; linarith⟩
 
-/-- **The minima witnesses span a sublattice of index two.** `ℤ⁵` has index two in `L`, with
-`(½, …, ½)` representing the nontrivial coset. -/
+/-- *The minima witnesses span a sublattice of index two.* $`\mathbb{Z}^5` has index two in $`L`,
+with $`(\tfrac12, \ldots, \tfrac12)` representing the nontrivial coset. -/
 theorem relIndex_stdLattice_lattice :
     stdLattice.toAddSubgroup.relIndex lattice.toAddSubgroup = 2 := by
   refine AddSubgroup.relIndex_eq_two_iff.2 ⟨half, half_mem_lattice, fun b hb ↦ ?_⟩
@@ -214,8 +222,8 @@ theorem relIndex_stdLattice_lattice :
     · exact absurd ⟨k, by push_cast at hm; linarith⟩ h
     · exact ⟨k + 1, by push_cast at hm ⊢; linarith⟩
 
-/-- **The minima witnesses are not a basis.** No basis of `L` consists of the vectors
-`e 0, …, e 4`, although they realize all five successive minima of `L`. -/
+/-- *The minima witnesses are not a basis.* No basis of $`L` consists of the vectors
+$`e 0, \ldots, e 4`, although they realize all five successive minima of $`L`. -/
 theorem not_exists_basis_eq_single :
     ¬ ∃ b : Basis (Fin 5) ℤ lattice, ∀ i, (b i : EuclideanSpace ℝ (Fin 5)) =
       EuclideanSpace.single i 1 := by
@@ -232,8 +240,8 @@ theorem not_exists_basis_eq_single :
   rw [AddSubgroup.relIndex_eq_one.2 ((toAddSubgroup_le _ _).2 h)] at this
   omega
 
-/-- **Cassels' basis lemma on `L`.** Applied to the minima witnesses `e 0, …, e 4`, it gives a basis
-`b` of `L` with `‖b i‖ ≤ max 1 ((i + 1) / 2)`. -/
+/-- *Cassels' basis lemma on $`L`.* Applied to the minima witnesses $`e 0, \ldots, e 4`, it gives a
+basis $`b` of $`L` with $`\|b i\| \le \max 1 ((i + 1) / 2)`. -/
 theorem exists_basis_norm_le : ∃ b : Basis (Fin 5) ℤ lattice, ∀ i : Fin 5,
     ‖(b i : EuclideanSpace ℝ (Fin 5))‖ ≤ max 1 ((((i : ℕ) : ℝ) + 1) / 2) := by
   have hli : LinearIndependent ℝ fun i : Fin 5 ↦ EuclideanSpace.single i (1 : ℝ) := by
@@ -249,7 +257,7 @@ theorem norm_half : ‖half‖ = √5 / 2 := by
   rw [EuclideanSpace.norm_eq]
   simp [half, div_eq_mul_inv]
 
-/-- The basis `e 0, e 1, e 2, e 3, (½, …, ½)` of `L`. -/
+/-- The basis $`e 0, e 1, e 2, e 3, (\tfrac12, \ldots, \tfrac12)` of $`L`. -/
 noncomputable def basis : Basis (Fin 5) ℤ lattice :=
   Basis.span (linearIndependent_gen.restrict_scalars' ℤ)
 
@@ -257,8 +265,9 @@ noncomputable def basis : Basis (Fin 5) ℤ lattice :=
 theorem basis_apply (i : Fin 5) : (basis i : EuclideanSpace ℝ (Fin 5)) = gen i :=
   congrArg Subtype.val (Basis.span_apply _ i)
 
-/-- **An explicit basis within Cassels' bounds.** The basis `e 0, e 1, e 2, e 3, (½, …, ½)`
-satisfies `‖b i‖ ≤ max 1 ((i + 1) / 2)`; its last vector has norm `√5 / 2 ≤ 5 / 2`. -/
+/-- *An explicit basis within Cassels' bounds.* The basis
+$`e 0, e 1, e 2, e 3, (\tfrac12, \ldots, \tfrac12)` satisfies $`\|b i\| \le \max 1 ((i + 1) / 2)`;
+its last vector has norm $`\sqrt{5} / 2 \le 5 / 2`. -/
 theorem norm_basis_le (i : Fin 5) :
     ‖(basis i : EuclideanSpace ℝ (Fin 5))‖ ≤ max 1 ((((i : ℕ) : ℝ) + 1) / 2) := by
   rw [basis_apply]

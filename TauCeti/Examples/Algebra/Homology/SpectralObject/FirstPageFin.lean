@@ -7,14 +7,18 @@ module
 
 import TauCeti.Algebra.Homology.SpectralObject.FirstPageFin
 
-/-!
-# Checks for the clamped indices of the recipe `coreE₂CohomologicalFin`
+set_option doc.verso true
 
-For `l = 2` and the page `r = 3`, the indices `i₀ ≤ i₁ ≤ i₂ ≤ i₃` of the object at `(p, q)` are
-`(0, 0, 1, 2)` at `q = 0` and `(0, 1, 2, 2)` at `q = 1`, all in `Fin 3`. The unclamped integer
-formulas `q - r + 2` and `q + r - 1` would give `-1` at `q = 0` and `3` at `q = 1`, outside
-`Fin 3`. At `q = 1` the indices `i₂` and `i₃` agree, so nothing enters the top row on the page
-`3`. On the page `2` the indices are `(q, q, q + 1, q + 1)`, which is the first-page computation.
+/-!
+# Checks for the clamped indices of the recipe
+{name}`CategoryTheory.Abelian.SpectralObject.coreE₂CohomologicalFin`
+
+For $`l = 2` and the page $`r = 3`, the indices $`i_0 \le i_1 \le i_2 \le i_3` of the object at
+$`(p, q)` are $`(0, 0, 1, 2)` at $`q = 0` and $`(0, 1, 2, 2)` at $`q = 1`, all in {lean}`Fin 3`. The
+unclamped integer formulas $`q - r + 2` and $`q + r - 1` would give $`-1` at $`q = 0` and $`3` at
+$`q = 1`, outside {lean}`Fin 3`. At $`q = 1` the indices $`i_2` and $`i_3` agree, so nothing enters
+the top row on the page $`3`. On the page $`2` the indices are $`(q, q, q + 1, q + 1)`, which is the
+first-page computation.
 -/
 
 namespace TauCeti.Examples

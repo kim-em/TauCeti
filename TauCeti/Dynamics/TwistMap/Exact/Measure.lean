@@ -10,27 +10,33 @@ public import Mathlib.MeasureTheory.Measure.WithDensity
 import Mathlib.MeasureTheory.Function.Jacobian
 import TauCeti.MeasureTheory.Measure.ChangeOfVariables
 import TauCeti.MeasureTheory.Measure.Haar.Prod.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Exact maps of the strip preserve the measure `ρ dx dy`
+# Exact maps of the strip preserve the measure $`\rho dx dy`
 
-Let `F` be a homeomorphism of the open strip `ℝ × J` onto itself, of class `C¹` there, which is
-exact for the primitive `λ = g dx` (`TauCeti.IsExactForPrimitive`), with `g` differentiable on the
-strip and `ρ = ∂_y g > 0` there. Then `F` preserves the measure `ρ dx dy` on the strip
-(`TauCeti.IsExactForPrimitive.map_withDensity_eq_self`): Lebesgue measure restricted to `ℝ × J`,
-with density `ρ`. This applies in particular to exact monotone twist maps
-(`TauCeti.IsMonotoneTwistMap`). Off the strip the measure vanishes and the values of `F` carry no
-meaning, so the statement is `Measure.map F μ = μ`, which uses only that `F` is measurable almost
-everywhere for `μ`.
+Let $`F` be a homeomorphism of the open strip $`\mathbb{R} \times J` onto itself, of class $`C^1`
+there, which is exact for the primitive $`\lambda = g \, dx` ({name}`TauCeti.IsExactForPrimitive`),
+with $`g` differentiable on the strip and $`\rho = \partial_y g > 0` there. Then $`F` preserves the
+measure $`\rho dx dy` on the strip ({forward}`TauCeti.IsExactForPrimitive.map_withDensity_eq_self`):
+Lebesgue measure restricted to $`\mathbb{R} \times J`, with density $`\rho`. This applies in
+particular to exact monotone twist maps
+({name (scope := "TauCeti.Dynamics.TwistMap.OpenStrip.Basic")}`TauCeti.IsMonotoneTwistMap`). Off the
+strip the measure vanishes and the values of $`F` carry no meaning, so the statement is
+{lean}`∀ (F : ℝ × ℝ → ℝ × ℝ) (μ : MeasureTheory.Measure (ℝ × ℝ)), MeasureTheory.Measure.map F μ = μ`,
+which uses only that $`F` is measurable almost everywhere for $`\mu`.
 
-The proof is the change of variables formula for the `C¹` bijection `F` of the strip: pointwise,
-`ρ(F p) · det DF(p) = ρ(p)` (`TauCeti.IsExactForPrimitive.fderiv_apply_zero_one_mul_det`), and
-since both densities are positive so is the Jacobian determinant. For `ρ ≡ 1`, `g = y` this is the
-preservation of `dx dy`.
+The proof is the change of variables formula for the $`C^1` bijection $`F` of the strip: pointwise,
+$`\rho(F(p)) \cdot \det DF(p) = \rho(p)`
+({name}`TauCeti.IsExactForPrimitive.fderiv_apply_zero_one_mul_det`), and since both densities are
+positive so is the Jacobian determinant. For $`\rho \equiv 1`, $`g = y` this is the preservation of
+$`dx \, dy`.
 
 ## References
 
-* M. R. Herman, *Sur les courbes invariantes par les difféomorphismes de l'anneau, Vol. 1*,
+* M. R. Herman, _Sur les courbes invariantes par les difféomorphismes de l'anneau, Vol. 1_,
   Astérisque 103–104, 1983, Chapitre I, §4.3.
 -/
 
@@ -45,10 +51,11 @@ namespace TauCeti
 
 variable {ℓ : ℝ} {J : Set ℝ} {F : OpenPartialHomeomorph (ℝ × ℝ) (ℝ × ℝ)}
 
-/-- **Exact maps preserve `ρ dx dy`.** Let `F` be a homeomorphism of the open strip `ℝ × J` onto
-itself, of class `C¹` there and exact for the primitive `λ = g dx`, with `g` differentiable on
-the strip and `ρ = ∂_y g` positive there. Then `F` preserves the measure `ρ dx dy` on the strip:
-Lebesgue measure restricted to `ℝ × J`, with density `ρ`. -/
+/-- *Exact maps preserve $`\rho dx dy`.* Let {lean}`F` be a homeomorphism of the open strip
+$`\mathbb{R} \times J` onto itself, of class $`C^1` there and exact for the primitive
+$`\lambda = g \, dx`, with {lean}`g` differentiable on the strip and $`\rho = \partial_y g` positive
+there. Then {lean}`F` preserves the measure $`\rho dx dy` on the strip: Lebesgue measure restricted
+to $`\mathbb{R} \times J`, with density $`\rho`. -/
 theorem IsExactForPrimitive.map_withDensity_eq_self {g : ℝ × ℝ → ℝ}
     (hex : IsExactForPrimitive ℓ J F g) (hJ : IsOpen J) (hs : F.source = univ ×ˢ J)
     (ht : F.target = univ ×ˢ J)

@@ -7,25 +7,31 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.Variational.Form.Kernel
 public import TauCeti.Examples.Analysis.InnerProductSpace.Variational.WeightedPair.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples: the kernel-orthogonal Poincaré connector of a weighted pair
 
 In weighted coordinates, replace the form of the weighted pair by
-`a(u, v) = Σ n² conj(uₙ) vₙ`. In the diagonal coordinates of
-`TauCeti.Examples.WeightedPair.weightedPair` (`V = H = ℓ²`, `j = diag(1/(n + 1))`, the weighted
-vector `eₙ` corresponding to `(n + 1) eₙ`) this is the form `a(u, v) = ⟪u - j u, v - j v⟫`, since
-`n / (n + 1) = 1 - 1 / (n + 1)`. Its energy is `q(u) = ‖u - j u‖² ≥ 0`.
+$`a(u, v) = \sum n^2 \overline{u_n} v_n`. In the diagonal coordinates of
+{name}`TauCeti.Examples.WeightedPair.weightedPair` ($`V = H = \mathcal{l}^2`,
+$`j = \operatorname{diag}(1/(n + 1))`, the weighted vector $`e_n` corresponding to $`(n + 1) e_n`)
+this is the form $`a(u, v) = \langle u - j u, v - j v \rangle`, since
+$`n / (n + 1) = 1 - 1 / (n + 1)`. Its energy is $`q(u) = \|u - j u\|^2 \ge 0`.
 
-* `TauCeti.Examples.WeightedPair.poincarePair`: the pair, with `c = 1/2` and `ω = 1`.
-* `TauCeti.Examples.WeightedPair.poincarePair_energy_e_zero`: `e₀` has energy `0`.
-* `TauCeti.Examples.WeightedPair.poincarePair_formKernel`: the form kernel is `N = span e₀`.
-* `TauCeti.Examples.WeightedPair.norm_inclusion_sq_le_poincarePair_energy`: `q(u) ≥ ‖j u‖²` for
-  `j u ⊥ j N`, that is for `u₀ = 0`.
-* `TauCeti.Examples.WeightedPair.isMinOn_poincarePair_energy`: on the constrained sphere of
-  `(j N)ᗮ` the minimum of the energy is `1`, attained at `2 e₁` (the weighted `e₁`).
-* `TauCeti.Examples.WeightedPair.isGreatest_setOf_mul_norm_sq_le_poincarePair_energy`: the best
-  constant of the kernel-orthogonal Poincaré inequality is `δ = 1`.
+* {forward}`TauCeti.Examples.WeightedPair.poincarePair`: the pair, with $`c = 1/2` and
+  $`\omega = 1`.
+* {forward}`TauCeti.Examples.WeightedPair.poincarePair_energy_e_zero`: $`e_0` has energy $`0`.
+* {forward}`TauCeti.Examples.WeightedPair.poincarePair_formKernel`: the form kernel is
+  $`N = \operatorname{span}(e_0)`.
+* {forward}`TauCeti.Examples.WeightedPair.norm_inclusion_sq_le_poincarePair_energy`:
+  $`q(u) \ge \|j u\|^2` for $`j u \bot j N`, that is for $`u_0 = 0`.
+* {forward}`TauCeti.Examples.WeightedPair.isMinOn_poincarePair_energy`: on the constrained sphere of
+  $`(j N)^\perp` the minimum of the energy is $`1`, attained at $`2 e_1` (the weighted $`e_1`).
+* {forward}`TauCeti.Examples.WeightedPair.isGreatest_setOf_mul_norm_sq_le_poincarePair_energy`: the
+  best constant of the kernel-orthogonal Poincaré inequality is $`\delta = 1`.
 -/
 
 public section
@@ -41,12 +47,13 @@ open HarmonicDiagonal
 
 variable {𝕜 : Type*} [RCLike 𝕜]
 
-/-! ### The pair -/
+/-! ## The pair -/
 
 variable (𝕜) in
-/-- The weighted pair with the form `Σ n² conj(uₙ) vₙ` in weighted coordinates, in diagonal form:
-`V = H = ℓ²(ℕ, 𝕜)`, `j = diag(1/(n + 1))` and `a(u, v) = ⟪u - j u, v - j v⟫`, with `c = 1/2` and
-`ω = 1`. -/
+/-- The weighted pair with the form $`\sum n^2 \overline{u_n} v_n` in weighted coordinates, in
+diagonal form: $`V = H = \mathcal{l}^2(\mathbb{N}, \mathbb{k})`,
+$`j = \operatorname{diag}(1/(n + 1))` and $`a(u, v) = \langle u - j u, v - j v \rangle`, with
+$`c = 1/2` and $`\omega = 1`. -/
 def poincarePair : CompactFormPair 𝕜 (L2 𝕜) (L2 𝕜) where
   inclusion := j 𝕜
   injective := injective_j
@@ -72,7 +79,7 @@ theorem poincarePair_inclusion : (poincarePair 𝕜).inclusion = j 𝕜 := (rfl)
 theorem poincarePair_form_apply (u v : L2 𝕜) :
     (poincarePair 𝕜).form u v = ⟪u - j 𝕜 u, v - j 𝕜 v⟫_𝕜 := (rfl)
 
-/-- The energy is `q(u) = ‖u - j u‖²`. -/
+/-- The energy is $`q(u) = \|u - j u\|^2`. -/
 @[simp]
 theorem poincarePair_energy (u : L2 𝕜) : (poincarePair 𝕜).energy u = ‖u - j 𝕜 u‖ ^ 2 := by
   rw [CompactFormPair.energy_def, poincarePair_form_apply, inner_self_eq_norm_sq]
@@ -82,14 +89,14 @@ theorem poincarePair_energy_nonneg (u : L2 𝕜) : 0 ≤ (poincarePair 𝕜).ene
   rw [poincarePair_energy]
   positivity
 
-/-- `e₀` has energy `0`: `j e₀ = e₀`. -/
+/-- $`e_0` has energy $`0`: $`j e_0 = e_0`. -/
 theorem poincarePair_energy_e_zero : (poincarePair 𝕜).energy (e 𝕜 0) = 0 := by
   rw [poincarePair_energy, e, j_single]
   simp
 
 /-! ### The form kernel -/
 
-/-- `q(u) = 0` exactly when `uₙ = 0` for every `n ≥ 1`. -/
+/-- $`q(u) = 0` exactly when $`u_n = 0` for every $`n \ge 1`. -/
 theorem poincarePair_energy_eq_zero_iff (u : L2 𝕜) :
     (poincarePair 𝕜).energy u = 0 ↔ ∀ n, n ≠ 0 → u n = 0 := by
   rw [poincarePair_energy, sq_eq_zero_iff, norm_eq_zero]
@@ -107,7 +114,7 @@ theorem poincarePair_energy_eq_zero_iff (u : L2 𝕜) :
     · simp
     · simp [h n hn]
 
-/-- **The form kernel is `N = span e₀`.** -/
+/-- *The form kernel is $`N = \operatorname{span}(e_0)`.* -/
 theorem poincarePair_formKernel : (poincarePair 𝕜).formKernel = 𝕜 ∙ e 𝕜 0 := by
   ext u
   rw [CompactFormPair.mem_formKernel_iff_energy_eq_zero poincarePair_energy_nonneg,
@@ -122,7 +129,7 @@ theorem poincarePair_formKernel : (poincarePair 𝕜).formKernel = 𝕜 ∙ e �
   · rintro ⟨c, rfl⟩ n hn
     simp [e, lp.single_apply, hn]
 
-/-- The image `j N` is `span e₀`. -/
+/-- The image $`j N` is $`\operatorname{span}(e_0)`. -/
 theorem poincarePair_formKernelImage : (poincarePair 𝕜).formKernelImage = 𝕜 ∙ e 𝕜 0 := by
   ext x
   rw [CompactFormPair.mem_formKernelImage, poincarePair_formKernel, poincarePair_inclusion]
@@ -130,7 +137,7 @@ theorem poincarePair_formKernelImage : (poincarePair 𝕜).formKernelImage = �
   rw [Submodule.map_span, Set.image_singleton]
   simp [e, j_single]
 
-/-- `j u ⊥ j N` exactly when `u₀ = 0`. -/
+/-- $`j u \bot j N` exactly when $`u_0 = 0`. -/
 theorem mem_poincarePair_kernelOrthogonal_iff (u : L2 𝕜) :
     u ∈ (poincarePair 𝕜).kernelOrthogonal ↔ u 0 = 0 := by
   rw [CompactFormPair.mem_kernelOrthogonal, poincarePair_formKernelImage, poincarePair_inclusion,
@@ -138,8 +145,8 @@ theorem mem_poincarePair_kernelOrthogonal_iff (u : L2 𝕜) :
 
 /-! ### The Poincaré constant -/
 
-/-- **`q(u) ≥ ‖j u‖²` for `u₀ = 0`**: for `n ≥ 1` the coefficient `n / (n + 1)` of `u - j u` is at
-least the coefficient `1 / (n + 1)` of `j u`. -/
+/-- *$`q(u) \ge \|j u\|^2` for $`u_0 = 0`*: for $`n \ge 1` the coefficient $`n / (n + 1)` of
+{lean}`u - j 𝕜 u` is at least the coefficient $`1 / (n + 1)` of {lean}`j 𝕜 u`. -/
 theorem norm_inclusion_sq_le_poincarePair_energy (u : L2 𝕜) (hu : u 0 = 0) :
     ‖(poincarePair 𝕜).inclusion u‖ ^ 2 ≤ (poincarePair 𝕜).energy u := by
   rw [poincarePair_inclusion, poincarePair_energy]
@@ -151,20 +158,20 @@ theorem norm_inclusion_sq_le_poincarePair_energy (u : L2 𝕜) (hu : u 0 = 0) :
       exact_mod_cast Nat.one_le_pow _ _ n.succ_pos
     nlinarith [sq_nonneg ‖u (n + 1) / (((n + 1 : ℕ) : 𝕜) + 1)‖]
 
-/-- `2 e₁` lies on the constrained sphere of `(j N)ᗮ`: `j (2 e₁) = e₁`. -/
+/-- $`2 e_1` lies on the constrained sphere of $`(j N)^\perp`: $`j (2 e_1) = e_1`. -/
 theorem two_e_one_mem_poincarePair_unitConstraint :
     (2 : 𝕜) • e 𝕜 1 ∈ (poincarePair 𝕜).unitConstraint (poincarePair 𝕜).formKernelImageᗮ := by
   have h := two_e_one_mem_unitConstraint_orthogonal (𝕜 := 𝕜)
   rw [CompactFormPair.mem_unitConstraint, weightedPair_inclusion] at h
   rwa [poincarePair_formKernelImage, CompactFormPair.mem_unitConstraint, poincarePair_inclusion]
 
-/-- The energy of `2 e₁` is `1`. -/
+/-- The energy of $`2 e_1` is $`1`. -/
 theorem poincarePair_energy_two_e_one : (poincarePair 𝕜).energy ((2 : 𝕜) • e 𝕜 1) = 1 := by
   rw [poincarePair_energy, e, ← lp.single_smul, j_single, ← lp.single_sub]
   norm_num [lp.norm_single]
 
-/-- **On the constrained sphere of `(j N)ᗮ` the minimum of the energy is `1`, attained at
-`2 e₁`**: there `q(u) ≥ ‖j u‖² = 1`. -/
+/-- *On the constrained sphere of $`(j N)^\perp` the minimum of the energy is $`1`, attained at
+$`2 e_1`*: there $`q(u) \ge \|j u\|^2 = 1`. -/
 theorem isMinOn_poincarePair_energy :
     IsMinOn (poincarePair 𝕜).energy ((poincarePair 𝕜).unitConstraint
       (poincarePair 𝕜).formKernelImageᗮ) ((2 : 𝕜) • e 𝕜 1) := by
@@ -176,8 +183,8 @@ theorem isMinOn_poincarePair_energy :
   simp only [mem_ofPred_eq, poincarePair_energy_two_e_one]
   linarith
 
-/-- **The best constant of the kernel-orthogonal Poincaré inequality is `δ = 1`**: it is the
-greatest `δ` with `δ ‖j u‖² ≤ q(u)` whenever `j u ⊥ j N`. -/
+/-- *The best constant of the kernel-orthogonal Poincaré inequality is $`\delta = 1`*: it is the
+greatest $`\delta` with $`\delta \|j u\|^2 \le q(u)` whenever $`j u \bot j N`. -/
 theorem isGreatest_setOf_mul_norm_sq_le_poincarePair_energy :
     IsGreatest {δ | ∀ u, (poincarePair 𝕜).inclusion u ∈ (poincarePair 𝕜).formKernelImageᗮ →
       δ * ‖(poincarePair 𝕜).inclusion u‖ ^ 2 ≤ (poincarePair 𝕜).energy u} 1 := by

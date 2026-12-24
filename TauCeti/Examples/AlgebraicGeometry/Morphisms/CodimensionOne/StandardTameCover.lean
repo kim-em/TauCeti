@@ -11,16 +11,19 @@ public import TauCeti.AlgebraicGeometry.Morphisms.CodimensionOne.StandardTameCov
 import Mathlib.RingTheory.Ideal.Quotient.Nilpotent
 import Mathlib.RingTheory.Polynomial.Ideal
 
-/-!
-# Test: the square root cover of the punctured line over `ℤ[1/2]`
+set_option doc.verso true
 
-Let `A = ℤ[1/2][t]` be the coordinate ring of the affine line `𝔸¹_{ℤ[1/2]}`. The standard cover
-`A[x]/(x² − t)` restricted to `D(t)` is `Spec ℤ[1/2][x, t, t⁻¹]/(x² − t) → Spec ℤ[1/2][t, t⁻¹]`.
-It is tamely ramified over `𝔸¹_{ℤ[1/2]}` in codimension one, because `2` is invertible in `A`
-(`TauCeti.AlgebraicGeometry.standardTameCover_isTamelyRamifiedInCodimOne`), but it is not
-unramified there, because its ramification index along `t = 0` is `2`
-(`TauCeti.AlgebraicGeometry.standardTameCover_isUnramifiedInCodimOne_iff`). So the two notions of
-Stacks, Section 58.31 differ.
+/-!
+# Test: the square root cover of the punctured line over $`\mathbb{Z}[1/2]`
+
+Let $`A = \mathbb{Z}[1/2][t]` be the coordinate ring of the affine line
+$`\mathbb{A}^1_{\mathbb{Z}[1/2]}`. The standard cover $`A[x]/(x^2 - t)` restricted to $`D(t)` is
+$`\operatorname{Spec} \mathbb{Z}[1/2][x, t, t^{-1}]/(x^2 - t) \to \operatorname{Spec} \mathbb{Z}[1/2][t, t^{-1}]`.
+It is tamely ramified over $`\mathbb{A}^1_{\mathbb{Z}[1/2]}` in codimension one, because $`2` is
+invertible in $`A` ({name}`TauCeti.AlgebraicGeometry.standardTameCover_isTamelyRamifiedInCodimOne`),
+but it is not unramified there, because its ramification index along $`t = 0` is $`2`
+({name}`TauCeti.AlgebraicGeometry.standardTameCover_isUnramifiedInCodimOne_iff`). So the two notions
+of Stacks, Section 58.31 differ.
 
 ## References
 
@@ -34,9 +37,9 @@ open AlgebraicGeometry Polynomial
 
 namespace TauCeti.Examples.CodimensionOne
 
-/-- Over a nontrivial reduced Noetherian ring `R` in which `2` is invertible, the standard cover
-`R[t][x]/(x² − t)` restricted to `D(t)` is tamely ramified over `𝔸¹_R` in codimension one and is
-not unramified over it in codimension one. -/
+/-- Over a nontrivial reduced Noetherian ring {lean}`R` in which $`2` is invertible, the standard
+cover $`R[t][x]/(x^2 - t)` restricted to $`D(t)` is tamely ramified over $`\mathbb{A}^1_R` in
+codimension one and is not unramified over it in codimension one. -/
 private theorem square_root_tame (R : Type) [CommRing R] [Nontrivial R] [IsReduced R]
     [IsNoetherianRing R] (h2 : IsUnit (2 : R)) :
     (Spec.map (CommRingCat.ofHom (algebraMap R[X] (standardTameCover R[X] X 2))) ∣_
@@ -57,10 +60,12 @@ private theorem square_root_tame (R : Type) [CommRing R] [Nontrivial R] [IsReduc
     (e := 2) X_mem_nonZeroDivisors not_isUnit_X two_ne_zero).mp h
   omega
 
-/-- *test_square_root_tame*: over `ℤ[1/2]`, the cover
-`Spec ℤ[1/2][x, t, t⁻¹]/(x² − t) → Spec ℤ[1/2][t, t⁻¹]`, the standard cover `A[x]/(x² − t)` of
-`A = ℤ[1/2][t]` restricted to `D(t)`, is tamely ramified over `𝔸¹_{ℤ[1/2]} = Spec A` in
-codimension one and is not unramified over it in codimension one. -/
+/-- {forward}`TauCeti.Examples.CodimensionOne.test_square_root_tame`: over $`\mathbb{Z}[1/2]`, the
+cover $`\operatorname{Spec} \mathbb{Z}[1/2][x, t, t^{-1}]/(x^2 - t) \to \operatorname{Spec}
+\mathbb{Z}[1/2][t, t^{-1}]`, the standard cover $`A[x]/(x^2 - t)` of $`A = \mathbb{Z}[1/2][t]`
+restricted to $`D(t)`, is tamely ramified over
+$`\mathbb{A}^1_{\mathbb{Z}[1/2]} = \operatorname{Spec} A` in codimension one
+and is not unramified over it in codimension one. -/
 theorem test_square_root_tame :
     (Spec.map (CommRingCat.ofHom (algebraMap (Localization.Away (2 : ℤ))[X]
         (standardTameCover (Localization.Away (2 : ℤ))[X] X 2))) ∣_

@@ -10,12 +10,14 @@ public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Root.Base
 import TauCeti.LinearAlgebra.RootSystem.RankTwo
 import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.SerrePresentation
 
+set_option doc.verso true
+
 /-!
 # Checks for the comparison with a numbered Chevalley frame
 
-In type B₂ the two off-diagonal brackets distinguish the root-row convention from
-the convention in the Serre presentation. An integral coordinate check exercises the first
-cocharacter of `GL₂`, and a rational check shows that the full frame of a root-free datum lies
+In type B₂ the two off-diagonal brackets distinguish the root-row convention from the convention in
+the Serre presentation. An integral coordinate check exercises the first cocharacter of
+$`\operatorname{GL}_2`, and a rational check shows that the full frame of a root-free datum lies
 entirely in its central coordinate.
 -/
 

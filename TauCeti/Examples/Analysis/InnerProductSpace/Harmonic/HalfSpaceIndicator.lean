@@ -8,46 +8,51 @@ module
 public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 public import TauCeti.Analysis.InnerProductSpace.Harmonic.Weyl
 public import TauCeti.MeasureTheory.Integral.DivergenceTheorem.InnerHalfSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The indicator of a half-space is not weakly harmonic
 
-Weyl's lemma (`TauCeti.WeaklyHarmonicOn.exists_harmonicOnNhd_ae_eq`) says that a locally
+Weyl's lemma ({name}`TauCeti.WeaklyHarmonicOn.exists_harmonicOnNhd_ae_eq`) says that a locally
 integrable function whose distributional Laplacian vanishes agrees almost everywhere with a
 harmonic function. This file checks that the hypothesis has content: local integrability alone
 does not make a function weakly harmonic, even one that is locally constant off a hyperplane.
 
-Let `v ≠ 0` and let `u = 1_{⟪v, x⟫ > 0}` be the indicator of an open half-space. It is locally
-integrable, and it is constant, hence harmonic, on each side of the hyperplane `⟪v, x⟫ = 0`. On
-every open set `Ω` meeting that hyperplane it is not weakly harmonic
-(`TauCeti.Examples.HalfSpaceIndicator.not_weaklyHarmonicOn_indicator`).
+Let $`v \ne 0` and let $`u = 1_{\langle v, x\rangle > 0}` be the indicator of an open half-space. It
+is locally integrable, and it is constant, hence harmonic, on each side of the hyperplane
+$`\langle v, x\rangle = 0`. On every open set $`\Omega` meeting that hyperplane it is not weakly
+harmonic ({forward}`TauCeti.Examples.HalfSpaceIndicator.not_weaklyHarmonicOn_indicator`).
 
-The distributional Laplacian of `u` is a normal derivative of the surface measure on the
-hyperplane. For a unit vector `ν` and a compactly supported `C²` function `φ`,
-`∫ u Δφ = -∫_{⟪ν, x⟫ = 0} ∂_ν φ`, the boundary integral taken against `(n - 1)`-dimensional
-Hausdorff measure (`TauCeti.Examples.HalfSpaceIndicator.integral_laplacian_smul_indicator`); for
-`ν = e₁` this is `∫ u Δφ = -∫_{x₁ = 0} ∂₁φ`. It is Green's identity on the half-space,
-`TauCeti.setIntegral_setOf_inner_lt_laplacian`. Since `u` is not weakly harmonic, for every
-`ν ≠ 0` the boundary functional `φ ↦ ∫_{⟪ν, x⟫ = 0} ∂_ν φ` is nonzero on the test functions of
-every open set meeting the hyperplane
-(`TauCeti.Examples.HalfSpaceIndicator.exists_integral_fderiv_ne_zero`).
+The distributional Laplacian of $`u` is a normal derivative of the surface measure on the
+hyperplane. For a unit vector $`\nu` and a compactly supported $`C^2` function $`\varphi`,
+$`\int u \, \Delta\varphi = -\int_{\langle \nu, x\rangle = 0} \partial_\nu \varphi`, the boundary
+integral taken against $`(n - 1)`-dimensional Hausdorff measure
+({forward}`TauCeti.Examples.HalfSpaceIndicator.integral_laplacian_smul_indicator`); for $`\nu = e_1`
+this is $`\int u \, \Delta\varphi = -\int_{x_1 = 0} \partial_1\varphi`. It is Green's identity on
+the half-space, {name}`TauCeti.setIntegral_setOf_inner_lt_laplacian`. Since $`u` is not weakly
+harmonic, for every $`\nu \ne 0` the boundary functional
+$`\varphi \mapsto \int_{\langle \nu, x\rangle = 0} \partial_\nu \varphi` is nonzero on the test
+functions of every open set meeting the hyperplane
+({forward}`TauCeti.Examples.HalfSpaceIndicator.exists_integral_fderiv_ne_zero`).
 
-The non-harmonicity is proved through Weyl's lemma. If `u` were weakly harmonic on `Ω`,
-it would agree almost everywhere on `Ω` with a harmonic function `h`. A continuous function
-agreeing almost everywhere with a constant on an open set is equal to it there, so `h = 1` on the
-part of `Ω` with `⟪v, x⟫ > 0` and `h = 0` on the part with `⟪v, x⟫ < 0`. Approaching a point
-`x₀ ∈ Ω` of the hyperplane along the line `x₀ + t v` from both sides, the continuity of `h` at
-`x₀` gives `h x₀ = 1` and `h x₀ = 0`.
+The non-harmonicity is proved through Weyl's lemma. If $`u` were weakly harmonic on $`\Omega`, it
+would agree almost everywhere on $`\Omega` with a harmonic function $`h`. A continuous function
+agreeing almost everywhere with a constant on an open set is equal to it there, so $`h = 1` on the
+part of $`\Omega` with $`\langle v, x\rangle > 0` and $`h = 0` on the part with
+$`\langle v, x\rangle < 0`. Approaching a point $`x_0 \in \Omega` of the hyperplane along the line
+$`x_0 + t v` from both sides, the continuity of $`h` at $`x_0` gives $`h x_0 = 1` and $`h x_0 = 0`.
 
-The case of the whole Euclidean space `ℝⁿ⁺¹` with `v = e₁` is
-`locallyIntegrable_and_not_weaklyHarmonicOn_indicator_euclideanSpace`, in the namespace
-`TauCeti.Examples.HalfSpaceIndicator`.
+The case of the whole Euclidean space $`\mathbb{R}^{n+1}` with $`v = e_1` is
+{forward (full := TauCeti.Examples.HalfSpaceIndicator.locallyIntegrable_and_not_weaklyHarmonicOn_indicator_euclideanSpace)}`locallyIntegrable_and_not_weaklyHarmonicOn_indicator_euclideanSpace`,
+in the namespace TauCeti.Examples.HalfSpaceIndicator.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §2.2.3 (harmonic functions and the
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §2.2.3 (harmonic functions and the
   mean-value property).
-* H. Weyl, *The method of orthogonal projection in potential theory*, Duke Math. J. **7** (1940),
+* H. Weyl, _The method of orthogonal projection in potential theory_, Duke Math. J. *7* (1940),
   411–444.
 -/
 
@@ -61,10 +66,10 @@ open scoped RealInnerProductSpace Laplacian Distributions
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] (μ : Measure E) [μ.IsAddHaarMeasure]
 
-/-- **The indicator of a half-space is not weakly harmonic.** Let `v ≠ 0`, and let the open set `Ω`
-contain a point `x₀` of the hyperplane `⟪v, x⟫ = 0`. Then the indicator of the half-space
-`⟪v, x⟫ > 0`, which is locally integrable and locally constant off the hyperplane, is not weakly
-harmonic on `Ω`. -/
+/-- *The indicator of a half-space is not weakly harmonic.* Let $`v \ne 0`, and let the open set
+{lean}`Ω` contain a point {lean}`x₀` of the hyperplane $`\langle v, x\rangle = 0`. Then the
+indicator of the half-space $`\langle v, x\rangle > 0`, which is locally integrable and locally
+constant off the hyperplane, is not weakly harmonic on {lean}`Ω`. -/
 theorem not_weaklyHarmonicOn_indicator {v : E} (hv : v ≠ 0) {Ω : Opens E} {x₀ : E}
     (hx₀ : x₀ ∈ Ω) (hvx₀ : ⟪v, x₀⟫ = 0) :
     ¬WeaklyHarmonicOn μ Ω ({x | 0 < ⟪v, x⟫}.indicator (1 : E → ℝ)) := by
@@ -105,8 +110,8 @@ theorem not_weaklyHarmonicOn_indicator {v : E} (hv : v ≠ 0) {Ω : Opens E} {x�
     exact hneg ⟨ht, mem_ofPred.2 (by rw [hγv]; exact mul_neg_of_neg_of_pos ht0 hv2)⟩
   exact one_ne_zero (h1.symm.trans h0)
 
-/-- **Weyl's lemma non-example.** On `ℝⁿ⁺¹`, the indicator `u = 1_{x₁ > 0}` of a half-space is
-locally integrable and is not weakly harmonic. -/
+/-- *Weyl's lemma non-example.* On $`\mathbb{R}^{n+1}`, the indicator $`u = 1_{x_1 > 0}` of a
+half-space is locally integrable and is not weakly harmonic. -/
 theorem locallyIntegrable_and_not_weaklyHarmonicOn_indicator_euclideanSpace (n : ℕ) :
     LocallyIntegrable
         ({x : EuclideanSpace ℝ (Fin (n + 1)) | 0 < x 0}.indicator
@@ -124,10 +129,12 @@ theorem locallyIntegrable_and_not_weaklyHarmonicOn_indicator_euclideanSpace (n :
     not_weaklyHarmonicOn_indicator volume (fun h ↦ by simpa using congrArg (· 0) h)
       (Opens.mem_top 0) (inner_zero_right _)⟩
 
-/-- **The distributional Laplacian of a half-space indicator.** Let `ν` be a unit vector and `φ` a
-compactly supported `C²` function. Pairing the Laplacian of `φ` with the indicator of the half-space
-`⟪ν, x⟫ > 0` gives minus the integral of the normal derivative `∂_ν φ` over the hyperplane
-`⟪ν, x⟫ = 0`, against `(n - 1)`-dimensional Hausdorff measure: `∫ u Δφ = -∫_{⟪ν, x⟫ = 0} ∂_ν φ`. -/
+/-- *The distributional Laplacian of a half-space indicator.* Let {lean}`ν` be a unit vector and
+{lean}`φ` a compactly supported $`C^2` function. Pairing the Laplacian of {lean}`φ` with the
+indicator of the half-space $`\langle \nu, x\rangle > 0` gives minus the integral of the normal
+derivative $`\partial_\nu \varphi` over the hyperplane $`\langle \nu, x\rangle = 0`, against
+$`(n - 1)`-dimensional Hausdorff measure:
+$`\int u \, \Delta\varphi = -\int_{\langle \nu, x\rangle = 0} \partial_\nu \varphi`. -/
 theorem integral_laplacian_smul_indicator {ν : E} (hν : ‖ν‖ = 1) {φ : E → ℝ}
     (hφ : ContDiff ℝ 2 φ) (hφc : HasCompactSupport φ) :
     ∫ x, Δ φ x • {x | 0 < ⟪ν, x⟫}.indicator (1 : E → ℝ) x =
@@ -147,12 +154,13 @@ theorem integral_laplacian_smul_indicator {ν : E} (hν : ‖ν‖ = 1) {φ : E 
     setIntegral_setOf_inner_lt_laplacian (by rwa [norm_neg]) 0 hφ hφc, hzero, ← integral_neg]
   simp
 
-/-- **The hyperplane functional is nonzero.** Let `ν ≠ 0` and let the open set `Ω` contain a point
-of the hyperplane `⟪ν, x⟫ = 0`. Then some test function `φ` on `Ω` has a nonzero integral of its
-derivative `∂_ν φ` along `ν` over the hyperplane, against `(n - 1)`-dimensional Hausdorff measure.
-Otherwise the indicator of the half-space `⟪ν, x⟫ > 0` would be weakly harmonic on `Ω`, by
-`TauCeti.Examples.HalfSpaceIndicator.integral_laplacian_smul_indicator` applied to the unit
-normal `‖ν‖⁻¹ • ν`. -/
+/-- *The hyperplane functional is nonzero.* Let $`\nu \ne 0` and let the open set {lean}`Ω` contain
+a point of the hyperplane $`\langle \nu, x\rangle = 0`. Then some test function $`\varphi` on
+{lean}`Ω` has a nonzero integral of its derivative $`\partial_\nu \varphi` along {lean}`ν` over the
+hyperplane, against $`(n - 1)`-dimensional Hausdorff measure. Otherwise the indicator of the
+half-space $`\langle \nu, x\rangle > 0` would be weakly harmonic on {lean}`Ω`, by
+{name}`TauCeti.Examples.HalfSpaceIndicator.integral_laplacian_smul_indicator` applied to the unit
+normal {lean}`‖ν‖⁻¹ • ν`. -/
 theorem exists_integral_fderiv_ne_zero {ν : E} (hν : ν ≠ 0) {Ω : Opens E} {x₀ : E}
     (hx₀ : x₀ ∈ Ω) (hνx₀ : ⟪ν, x₀⟫ = 0) :
     ∃ φ : 𝓓(Ω, ℝ), ∫ x in {x | ⟪ν, x⟫ = 0}, fderiv ℝ (φ : E → ℝ) x ν ∂μHE[finrank ℝ E - 1] ≠ 0 := by

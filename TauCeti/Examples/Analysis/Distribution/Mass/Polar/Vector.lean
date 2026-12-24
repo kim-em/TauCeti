@@ -8,34 +8,54 @@ module
 public import TauCeti.Analysis.Distribution.Mass.Polar.Vector
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 import TauCeti.Analysis.Distribution.TestFunction.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples of the Riesz representation for vector fields
 
 The Riesz representation theorem for vector fields
-(`Distribution.massMeasure_eq_of_apply_eq_integral_inner`, `Distribution.ae_eq_polarVector`)
-computes the mass measure `‖L‖` and the polar field `η` of a functional `L` on compactly supported
-vector fields from any representation `L(X) = ∫ ⟪η, X⟫ dμ` with `|η| = 1` almost everywhere.
-Three families of examples:
+({name}`Distribution.massMeasure_eq_of_apply_eq_integral_inner`,
+{name}`Distribution.ae_eq_polarVector`) computes the mass measure $`\|L\|` and the polar field
+$`\eta` of a functional $`L` on compactly supported vector fields from any representation
+$`L(X) = \int \langle \eta, X \rangle \, d\mu` with $`|\eta| = 1` almost everywhere. Three families
+of examples:
 
-* `L(X) = ⟪X(a), v⟫` (`evalInner`): `‖L‖ = |v| δ_a` (`massMeasure_evalInner`) and, for `v ≠ 0`,
-  `η(a) = v / |v|` (`polarVector_evalInner`). On `ℝ^N` with `v = 2eᵢ` this is `‖L‖ = 2δ₀` and
-  `η(0) = eᵢ` (`massMeasure_evalInner_single_two`, `polarVector_evalInner_single_two`);
-  for `v = 0`, `L = 0` and `‖L‖ = 0` (`massMeasure_evalInner_zero`), so no value of `η` is
-  determined.
-* `L(X) = ∫ ⟪u, X⟫ dμ` (`integralInner`): `‖L‖ = |u| μ` (`massMeasure_integralInner`) and
-  `η = u / |u|` almost everywhere (`ae_polarVector_integralInner_eq`). On `ℝ²` with
-  `u = (1, 1)`, `L(X) = ∫ (X¹ + X²) dμ` has `‖L‖ = √2 μ` (for example `√2` times Lebesgue measure)
-  and `η = (e₁ + e₂) / √2` (`massMeasure_integralInner_oneOne`,
-  `ae_polarVector_integralInner_oneOne_eq`), not the `2 μ` that a coordinatewise total variation
-  would give.
-* Cancellation: `L(X) = ∫ ⟪u, X⟫ dμ - ∫ ⟪u, X⟫ dμ` is zero, so `‖L‖ = 0`
-  (`massMeasure_integralInner_sub_self`), while the mass measures of its two terms add up to
-  `2 |u| μ` (`massMeasure_integralInner_add_massMeasure_integralInner_neg`). On `ℝ²`, for
-  `L(X) = ∫₀¹ X¹(t, 0) dt - ∫₀¹ X¹(t, 0) dt` (`integralInner_segmentMeasure_apply`) this is
-  `‖L‖ = 0` (`massMeasure_integralInner_segmentMeasure_sub_self`) against twice the arclength
-  measure of `[0, 1] × {0}`
-  (`massMeasure_integralInner_segmentMeasure_add_massMeasure_integralInner_neg`).
+* $`L(X) = \langle X(a), v \rangle`
+  ({forward (full := TauCeti.Examples.PolarVector.evalInner)}`evalInner`): $`\|L\| = |v| \delta_a`
+  ({forward (full := TauCeti.Examples.PolarVector.massMeasure_evalInner)}`massMeasure_evalInner`)
+  and, for $`v \ne 0`, $`\eta(a) = v / |v|`
+  ({forward (full := TauCeti.Examples.PolarVector.polarVector_evalInner)}`polarVector_evalInner`).
+  On $`\mathbb{R}^N` with $`v = 2e_i` this is $`\|L\| = 2\delta_0` and $`\eta(0) = e_i`
+  ({forward (full := TauCeti.Examples.PolarVector.massMeasure_evalInner_single_two)}`massMeasure_evalInner_single_two`,
+  {forward (full := TauCeti.Examples.PolarVector.polarVector_evalInner_single_two)}`polarVector_evalInner_single_two`);
+  for $`v = 0`, $`L = 0` and $`\|L\| = 0`
+  ({forward (full := TauCeti.Examples.PolarVector.massMeasure_evalInner_zero)}`massMeasure_evalInner_zero`),
+  so no value of $`\eta` is determined.
+* $`L(X) = \int \langle u, X \rangle \, d\mu`
+  ({forward (full := TauCeti.Examples.PolarVector.integralInner)}`integralInner`):
+  $`\|L\| = |u| \mu`
+  ({forward (full := TauCeti.Examples.PolarVector.massMeasure_integralInner)}`massMeasure_integralInner`)
+  and $`\eta = u / |u|` almost everywhere
+  ({forward (full := TauCeti.Examples.PolarVector.ae_polarVector_integralInner_eq)}`ae_polarVector_integralInner_eq`).
+  On $`\mathbb{R}^2` with $`u = (1, 1)`, $`L(X) = \int (X^1 + X^2) \, d\mu` has
+  $`\|L\| = \sqrt{2} \mu` (for example $`\sqrt{2}` times Lebesgue measure) and
+  $`\eta = (e_1 + e_2) / \sqrt{2}`
+  ({forward (full := TauCeti.Examples.PolarVector.massMeasure_integralInner_oneOne)}`massMeasure_integralInner_oneOne`,
+  {forward (full := TauCeti.Examples.PolarVector.ae_polarVector_integralInner_oneOne_eq)}`ae_polarVector_integralInner_oneOne_eq`),
+  not the $`2 \mu` that a coordinatewise total variation would give.
+* Cancellation: $`L(X) = \int \langle u, X \rangle \, d\mu - \int \langle u, X \rangle \, d\mu` is
+  zero, so $`\|L\| = 0`
+  ({forward (full := TauCeti.Examples.PolarVector.massMeasure_integralInner_sub_self)}`massMeasure_integralInner_sub_self`),
+  while the mass measures of its two terms add up to $`2 |u| \mu`
+  ({forward (full := TauCeti.Examples.PolarVector.massMeasure_integralInner_add_massMeasure_integralInner_neg)}`massMeasure_integralInner_add_massMeasure_integralInner_neg`).
+  On $`\mathbb{R}^2`, for $`L(X) = \int_0^1 X^1(t, 0) \, dt - \int_0^1 X^1(t, 0) \, dt`
+  ({forward (full := TauCeti.Examples.PolarVector.integralInner_segmentMeasure_apply)}`integralInner_segmentMeasure_apply`)
+  this is $`\|L\| = 0`
+  ({forward (full := TauCeti.Examples.PolarVector.massMeasure_integralInner_segmentMeasure_sub_self)}`massMeasure_integralInner_segmentMeasure_sub_self`)
+  against twice the arclength measure of $`[0, 1] \times \{0\}`
+  ({forward (full := TauCeti.Examples.PolarVector.massMeasure_integralInner_segmentMeasure_add_massMeasure_integralInner_neg)}`massMeasure_integralInner_segmentMeasure_add_massMeasure_integralInner_neg`).
 -/
 
 @[expose] public section
@@ -51,9 +71,10 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup F] [InnerProductSpace ℝ F]
   [FiniteDimensional ℝ F] {Ω : Opens E} {n : ℕ∞}
 
-/-! ### Point evaluation -/
+/-! ## Point evaluation -/
 
-/-- The functional `L(X) = ⟪X(a), v⟫` on the `F`-valued test functions of class `C^n` on `Ω`. -/
+/-- The functional $`L(X) = \langle X(a), v \rangle` on the {lean}`F`-valued test functions of class
+$`C^n` on {lean}`Ω`. -/
 def evalInner (n : ℕ∞) (a : Ω) (v : F) : 𝓓^{n}(Ω, F) →ₗ[ℝ] ℝ where
   toFun φ := ⟪φ a, v⟫
   map_add' φ ψ := by simp [inner_add_left]
@@ -64,7 +85,8 @@ theorem evalInner_apply (a : Ω) (v : F) (φ : 𝓓^{n}(Ω, F)) : evalInner n a 
   rfl
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
-/-- The evaluation `⟪X(a), v⟫` is `∫ ⟪v / |v|, X⟫ d(|v| δ_a)`. -/
+/-- The evaluation $`\langle X(a), v \rangle` is
+$`\int \langle v / |v|, X \rangle \, d(|v| \delta_a)`. -/
 private theorem evalInner_eq_integral_inner_normalize (a : Ω) (v : F) (φ : 𝓓^{n}(Ω, F)) :
     evalInner n a v φ = ∫ x, ⟪‖v‖⁻¹ • v, φ x⟫ ∂(‖v‖₊ • Measure.dirac a) := by
   rcases eq_or_ne v 0 with rfl | hv
@@ -73,22 +95,23 @@ private theorem evalInner_eq_integral_inner_normalize (a : Ω) (v : F) (φ : �
       hv, real_inner_comm]
 
 omit [FiniteDimensional ℝ F] in
-/-- The unit vector `v / |v|` has norm `1` almost everywhere for the measure `|v| μ`, which is zero
-when `v = 0`. -/
+/-- The unit vector $`v / |v|` has norm $`1` almost everywhere for the measure $`|v| \mu`, which is
+zero when $`v = 0`. -/
 private theorem ae_norm_inv_norm_smul_eq_one {X : Type*} [MeasurableSpace X] (μ : Measure X)
     (v : F) : ∀ᵐ _ ∂(‖v‖₊ • μ), ‖‖v‖⁻¹ • v‖ = 1 := by
   rcases eq_or_ne v 0 with rfl | hv
   · simp
   · exact Filter.Eventually.of_forall fun _ => norm_smul_inv_norm hv
 
-/-- The functional `L(X) = ⟪X(a), v⟫` has mass measure `|v| δ_a`. -/
+/-- The functional $`L(X) = \langle X(a), v \rangle` has mass measure $`|v| \delta_a`. -/
 theorem massMeasure_evalInner (a : Ω) (v : F) :
     massMeasure (evalInner n a v) = ‖v‖₊ • Measure.dirac a :=
   massMeasure_eq_of_apply_eq_integral_inner (η := fun _ => ‖v‖⁻¹ • v)
     aestronglyMeasurable_const (ae_norm_inv_norm_smul_eq_one _ v)
     (evalInner_eq_integral_inner_normalize a v)
 
-/-- For `v ≠ 0`, the polar vector field of `L(X) = ⟪X(a), v⟫` at `a` is `v / |v|`. -/
+/-- For $`v \ne 0`, the polar vector field of $`L(X) = \langle X(a), v \rangle` at {lean}`a` is
+$`v / |v|`. -/
 theorem polarVector_evalInner (a : Ω) {v : F} (hv : v ≠ 0) :
     polarVector (evalInner n a v) a = ‖v‖⁻¹ • v := by
   have h : ∀ᵐ x ∂massMeasure (evalInner n a v),
@@ -98,12 +121,12 @@ theorem polarVector_evalInner (a : Ω) {v : F} (hv : v ≠ 0) :
   rw [massMeasure_evalInner, Measure.ae_smul_measure_iff (by simpa using hv), ae_dirac_eq] at h
   exact (Filter.eventually_pure.1 h).symm
 
-/-- For `v = 0` the functional is zero and so is its mass measure. -/
+/-- For $`v = 0` the functional is zero and so is its mass measure. -/
 theorem massMeasure_evalInner_zero (a : Ω) :
     massMeasure (evalInner n a (0 : F)) = 0 := by
   simp [massMeasure_evalInner]
 
-/-- On `ℝ^N` with `v = 2eᵢ`, `‖L‖ = 2δ₀`. -/
+/-- On $`\mathbb{R}^N` with $`v = 2e_i`, $`\|L\| = 2\delta_0`. -/
 theorem massMeasure_evalInner_single_two {N : ℕ} (i : Fin N) :
     massMeasure (evalInner n (⟨0, trivial⟩ : (⊤ : Opens (EuclideanSpace ℝ (Fin N))))
       (EuclideanSpace.single i (2 : ℝ))) = (2 : ℝ≥0) • Measure.dirac ⟨0, trivial⟩ := by
@@ -112,7 +135,7 @@ theorem massMeasure_evalInner_single_two {N : ℕ} (i : Fin N) :
   ext
   simp
 
-/-- On `ℝ^N` with `v = 2eᵢ`, `η(0) = eᵢ`. -/
+/-- On $`\mathbb{R}^N` with $`v = 2e_i`, $`\eta(0) = e_i`. -/
 theorem polarVector_evalInner_single_two {N : ℕ} (i : Fin N) :
     polarVector (evalInner n (⟨0, trivial⟩ : (⊤ : Opens (EuclideanSpace ℝ (Fin N))))
       (EuclideanSpace.single i (2 : ℝ))) ⟨0, trivial⟩ = EuclideanSpace.single i 1 := by
@@ -124,7 +147,8 @@ theorem polarVector_evalInner_single_two {N : ℕ} (i : Fin N) :
 
 variable [OpensMeasurableSpace E]
 
-/-- The functional `L(X) = ∫ ⟪u, X⟫ dμ` on the `F`-valued test functions of class `C^n` on `Ω`. -/
+/-- The functional $`L(X) = \int \langle u, X \rangle \, d\mu` on the {lean}`F`-valued test
+functions of class $`C^n` on {lean}`Ω`. -/
 def integralInner (n : ℕ∞) (μ : Measure Ω) [IsFiniteMeasureOnCompacts μ] (u : F) :
     𝓓^{n}(Ω, F) →ₗ[ℝ] ℝ where
   toFun φ := ∫ x, ⟪u, φ x⟫ ∂μ
@@ -145,7 +169,8 @@ theorem integralInner_apply (μ : Measure Ω) [IsFiniteMeasureOnCompacts μ] (u 
   rfl
 
 omit [BorelSpace E] [FiniteDimensional ℝ F] in
-/-- The pairing `∫ ⟪u, X⟫ dμ` is `∫ ⟪u / |u|, X⟫ d(|u| μ)`. -/
+/-- The pairing $`\int \langle u, X \rangle \, d\mu` is
+$`\int \langle u / |u|, X \rangle \, d(|u| \mu)`. -/
 private theorem integralInner_eq_integral_inner_normalize (μ : Measure Ω)
     [IsFiniteMeasureOnCompacts μ] (u : F) (φ : 𝓓^{n}(Ω, F)) :
     integralInner n μ u φ = ∫ x, ⟪‖u‖⁻¹ • u, φ x⟫ ∂(‖u‖₊ • μ) := by
@@ -154,15 +179,16 @@ private theorem integralInner_eq_integral_inner_normalize (μ : Measure Ω)
   · simp [integral_smul_nnreal_measure, integralInner_apply, real_inner_smul_left,
       integral_const_mul, NNReal.smul_def, hu]
 
-/-- The functional `L(X) = ∫ ⟪u, X⟫ dμ`, for a measure `μ` finite on compact sets, has mass
-measure `|u| μ`. -/
+/-- The functional $`L(X) = \int \langle u, X \rangle \, d\mu`, for a measure {lean}`μ` finite on
+compact sets, has mass measure $`|u| \mu`. -/
 theorem massMeasure_integralInner (μ : Measure Ω) [IsFiniteMeasureOnCompacts μ] (u : F) :
     massMeasure (integralInner n μ u) = ‖u‖₊ • μ :=
   massMeasure_eq_of_apply_eq_integral_inner (η := fun _ => ‖u‖⁻¹ • u)
     aestronglyMeasurable_const (ae_norm_inv_norm_smul_eq_one μ u)
     (integralInner_eq_integral_inner_normalize μ u)
 
-/-- The polar vector field of `L(X) = ∫ ⟪u, X⟫ dμ` is `u / |u|` at `‖L‖`-almost every point. -/
+/-- The polar vector field of $`L(X) = \int \langle u, X \rangle \, d\mu` is $`u / |u|` at
+$`\|L\|`-almost every point. -/
 theorem ae_polarVector_integralInner_eq (μ : Measure Ω) [IsFiniteMeasureOnCompacts μ] (u : F) :
     ∀ᵐ x ∂massMeasure (integralInner n μ u),
       polarVector (integralInner n μ u) x = ‖u‖⁻¹ • u := by
@@ -171,21 +197,22 @@ theorem ae_polarVector_integralInner_eq (μ : Measure Ω) [IsFiniteMeasureOnComp
     fun φ => ?_).mono fun _ hx => hx.symm
   rw [integralInner_eq_integral_inner_normalize, massMeasure_integralInner]
 
-/-- The vector `(1, 1)` of `ℝ²`. -/
+/-- The vector $`(1, 1)` of $`\mathbb{R}^2`. -/
 def oneOne : EuclideanSpace ℝ (Fin 2) := !₂[1, 1]
 
-/-- The vector `(1, 1)` of `ℝ²` has norm `√2`. -/
+/-- The vector $`(1, 1)` of $`\mathbb{R}^2` has norm $`\sqrt{2}`. -/
 theorem norm_oneOne : ‖oneOne‖ = √2 := by
   rw [oneOne, EuclideanSpace.norm_eq]
   norm_num [Fin.sum_univ_two]
 
-/-- The pairing with `(1, 1)` is the sum of the coordinates. -/
+/-- The pairing with $`(1, 1)` is the sum of the coordinates. -/
 theorem inner_oneOne (y : EuclideanSpace ℝ (Fin 2)) :
     ⟪oneOne, y⟫ = y 0 + y 1 := by
   simp [oneOne, EuclideanSpace.inner_eq_star_dotProduct, dotProduct, Fin.sum_univ_two]
 
-/-- On `ℝ²`, `L(X) = ∫ (X¹ + X²) dμ`, for a measure `μ` finite on compact sets, has mass measure
-`√2 μ`; for Lebesgue measure this is `√2` times Lebesgue measure, not `2` times it. -/
+/-- On $`\mathbb{R}^2`, $`L(X) = \int (X^1 + X^2) \, d\mu`, for a measure {lean}`μ` finite on
+compact sets, has mass measure $`\sqrt{2} \mu`; for Lebesgue measure this is $`\sqrt{2}` times
+Lebesgue measure, not $`2` times it. -/
 theorem massMeasure_integralInner_oneOne {Ω : Opens (EuclideanSpace ℝ (Fin 2))}
     (μ : Measure Ω) [IsFiniteMeasureOnCompacts μ] :
     massMeasure (integralInner n μ oneOne) = NNReal.sqrt 2 • μ := by
@@ -194,8 +221,8 @@ theorem massMeasure_integralInner_oneOne {Ω : Opens (EuclideanSpace ℝ (Fin 2)
   ext
   simp [norm_oneOne]
 
-/-- On `ℝ²`, the polar vector field of `L(X) = ∫ (X¹ + X²) dμ`, for a measure `μ` finite on
-compact sets, is `(e₁ + e₂) / √2` almost everywhere. -/
+/-- On $`\mathbb{R}^2`, the polar vector field of $`L(X) = \int (X^1 + X^2) \, d\mu`, for a measure
+{lean}`μ` finite on compact sets, is $`(e_1 + e_2) / \sqrt{2}` almost everywhere. -/
 theorem ae_polarVector_integralInner_oneOne_eq {Ω : Opens (EuclideanSpace ℝ (Fin 2))}
     (μ : Measure Ω) [IsFiniteMeasureOnCompacts μ] :
     ∀ᵐ x ∂massMeasure (integralInner n μ oneOne),
@@ -204,9 +231,9 @@ theorem ae_polarVector_integralInner_oneOne_eq {Ω : Opens (EuclideanSpace ℝ (
 
 /-! ### Cancellation -/
 
-/-- The functional `L(X) = ∫ ⟪u, X⟫ dμ - ∫ ⟪u, X⟫ dμ` is zero, and so is its mass measure, although
-the mass measures of its two terms add up to `2 |u| μ`: the mass measure of a difference is not the
-sum of the mass measures of its terms. -/
+/-- The functional $`L(X) = \int \langle u, X \rangle \, d\mu - \int \langle u, X \rangle \, d\mu`
+is zero, and so is its mass measure, although the mass measures of its two terms add up to
+$`2 |u| \mu`: the mass measure of a difference is not the sum of the mass measures of its terms. -/
 theorem massMeasure_integralInner_sub_self (μ : Measure Ω) [IsFiniteMeasureOnCompacts μ] (u : F) :
     massMeasure (integralInner n μ u - integralInner n μ u) = 0 := by
   have h0 : integralInner n μ u - integralInner n μ u = integralInner n μ (0 : F) := by
@@ -214,24 +241,27 @@ theorem massMeasure_integralInner_sub_self (μ : Measure Ω) [IsFiniteMeasureOnC
     simp [integralInner_apply]
   rw [h0, massMeasure_integralInner, nnNorm_zero, zero_smul]
 
-/-- The two terms of `∫ ⟪u, X⟫ dμ - ∫ ⟪u, X⟫ dμ`, the functionals `∫ ⟪u, X⟫ dμ` and
-`-∫ ⟪u, X⟫ dμ = ∫ ⟪-u, X⟫ dμ`, have mass measures adding up to `2 |u| μ`. -/
+/-- The two terms of $`\int \langle u, X \rangle \, d\mu - \int \langle u, X \rangle \, d\mu`, the
+functionals $`\int \langle u, X \rangle \, d\mu` and
+$`-\int \langle u, X \rangle \, d\mu = \int \langle -u, X \rangle \, d\mu`, have mass measures
+adding up to $`2 |u| \mu`. -/
 theorem massMeasure_integralInner_add_massMeasure_integralInner_neg (μ : Measure Ω)
     [IsFiniteMeasureOnCompacts μ] (u : F) :
     massMeasure (integralInner n μ u) + massMeasure (integralInner n μ (-u)) =
       (2 * ‖u‖₊) • μ := by
   rw [massMeasure_integralInner, massMeasure_integralInner, nnNorm_neg, ← add_smul, two_mul]
 
-/-- The embedding `t ↦ (t, 0)` of `ℝ` into `ℝ²`, as a map into `⊤ : Opens ℝ²`. -/
+/-- The embedding $`t \mapsto (t, 0)` of $`\mathbb{R}` into $`\mathbb{R}^2`, as a map into
+the top element $`\top` of the open subsets of $`\mathbb{R}^2`. -/
 def segmentEmbedding (t : ℝ) : (⊤ : Opens (EuclideanSpace ℝ (Fin 2))) :=
   ⟨!₂[t, 0], trivial⟩
 
-/-- The embedding `t ↦ (t, 0)` is continuous. -/
+/-- The embedding $`t \mapsto (t, 0)` is continuous. -/
 theorem continuous_segmentEmbedding : Continuous segmentEmbedding :=
   Continuous.subtype_mk ((PiLp.continuous_toLp 2 _).comp (by fun_prop)) _
 
-/-- The arclength measure of the segment `[0, 1] × {0}` of `ℝ²`: the push-forward of Lebesgue
-measure on `[0, 1]` along `t ↦ (t, 0)`. -/
+/-- The arclength measure of the segment $`[0, 1] \times \{0\}` of $`\mathbb{R}^2`: the push-forward
+of Lebesgue measure on $`[0, 1]` along $`t \mapsto (t, 0)`. -/
 def segmentMeasure : Measure (⊤ : Opens (EuclideanSpace ℝ (Fin 2))) :=
   (volume.restrict (Set.Icc (0 : ℝ) 1)).map segmentEmbedding
 
@@ -239,13 +269,14 @@ instance instIsFiniteMeasureSegmentMeasure : IsFiniteMeasure segmentMeasure := b
   unfold segmentMeasure
   infer_instance
 
-/-- The segment measure has total mass `1`. -/
+/-- The segment measure has total mass $`1`. -/
 theorem segmentMeasure_univ : segmentMeasure Set.univ = 1 := by
   rw [segmentMeasure, Measure.map_apply continuous_segmentEmbedding.measurable
     MeasurableSet.univ]
   simp
 
-/-- `L(X) = ∫ ⟪e₁, X⟫ d(segment measure)` is `∫₀¹ X¹(t, 0) dt`. -/
+/-- $`L(X) = \int \langle e_1, X \rangle \, d(\text{segment measure})` is
+$`\int_0^1 X^1(t, 0) \, dt`. -/
 theorem integralInner_segmentMeasure_apply (φ : 𝓓^{n}((⊤ : Opens (EuclideanSpace ℝ (Fin 2))),
       EuclideanSpace ℝ (Fin 2))) :
     integralInner n segmentMeasure (EuclideanSpace.single 0 1) φ =
@@ -255,15 +286,15 @@ theorem integralInner_segmentMeasure_apply (φ : 𝓓^{n}((⊤ : Opens (Euclidea
     (continuous_const.inner (φ.continuous.comp continuous_subtypeVal)).aestronglyMeasurable]
   simp [EuclideanSpace.inner_single_left, segmentEmbedding]
 
-/-- **The cancelling pair on `[0, 1] × {0}`.** On `ℝ²`, the functional
-`L(X) = ∫₀¹ X¹(t, 0) dt - ∫₀¹ X¹(t, 0) dt` is zero, so `‖L‖ = 0`. -/
+/-- *The cancelling pair on $`[0, 1] \times \{0\}`.* On $`\mathbb{R}^2`, the functional
+$`L(X) = \int_0^1 X^1(t, 0) \, dt - \int_0^1 X^1(t, 0) \, dt` is zero, so $`\|L\| = 0`. -/
 theorem massMeasure_integralInner_segmentMeasure_sub_self :
     massMeasure (integralInner n segmentMeasure (EuclideanSpace.single (0 : Fin 2) (1 : ℝ)) -
       integralInner n segmentMeasure (EuclideanSpace.single 0 1)) = 0 :=
   massMeasure_integralInner_sub_self _ _
 
-/-- Adding the mass measures of the two terms of the cancelling pair on `[0, 1] × {0}` would give
-twice the arclength measure of the segment instead, a nonzero measure. -/
+/-- Adding the mass measures of the two terms of the cancelling pair on $`[0, 1] \times \{0\}` would
+give twice the arclength measure of the segment instead, a nonzero measure. -/
 theorem massMeasure_integralInner_segmentMeasure_add_massMeasure_integralInner_neg :
     massMeasure (integralInner n segmentMeasure (EuclideanSpace.single (0 : Fin 2) (1 : ℝ))) +
       massMeasure (integralInner n segmentMeasure (-EuclideanSpace.single (0 : Fin 2) (1 : ℝ))) =

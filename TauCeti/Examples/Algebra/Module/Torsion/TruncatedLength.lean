@@ -8,20 +8,23 @@ module
 public import Mathlib.Data.ZMod.QuotientRing
 public import TauCeti.Algebra.Module.Torsion.TruncatedLength
 
+set_option doc.verso true
+
 /-!
 # Checks for truncated torsion lengths
 
-Let `TauCeti.truncatedTorsionLength R M π n` be the length of `M_tor ⧸ π ^ n M_tor`. The checks,
-over `ℤ` with `π = p` a prime:
+Let {forward_lean}`TauCeti.truncatedTorsionLength R M π n` be the length of
+$`M_{\mathrm{tor}} / \pi^n M_{\mathrm{tor}}`. The checks, over $`\mathbb{Z}` with $`\pi = p` a
+prime:
 
-* at `n = 0` the value is `0` for every module;
-* the torsion-free module `ℤ` has value `0` for every `n`, so the definition does not measure the
-  free rank;
-* `ℤ ⧸ p ^ a` has value `min n a`; in particular `ℤ ⧸ p²` has values `1` at `n = 1` and `2` at
-  `n = 2`;
-* `(ℤ ⧸ p)²` has value `2` at both `n = 1` and `n = 2`. The two modules have the same value `2` at
-  `n = 2` and differ at `n = 1`, where a definition by the length of `M_tor` alone would give `2`
-  for both.
+* at $`n = 0` the value is $`0` for every module;
+* the torsion-free module $`\mathbb{Z}` has value $`0` for every $`n`, so the definition does not
+  measure the free rank;
+* $`\mathbb{Z} / p^a` has value $`\min(n, a)`; in particular $`\mathbb{Z} / p^2` has values $`1` at
+  $`n = 1` and $`2` at $`n = 2`;
+* $`(\mathbb{Z} / p)^2` has value $`2` at both $`n = 1` and $`n = 2`. The two modules have the same
+  value $`2` at $`n = 2` and differ at $`n = 1`, where a definition by the length of
+  $`M_{\mathrm{tor}}` alone would give $`2` for both.
 -/
 
 public section
@@ -41,8 +44,8 @@ example {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M] (π : R) :
 example (n : ℕ) : truncatedTorsionLength ℤ ℤ p n = 0 := by
   simp
 
-/-- `ZMod (p ^ a)` is the cyclic `ℤ`-module `ℤ ⧸ (p ^ a)`, so its truncated torsion length at `p`
-is `min n a`. -/
+/-- {lean}`ZMod (p ^ a)` is the cyclic $`\mathbb{Z}`-module $`\mathbb{Z} / (p^a)`, so its truncated
+torsion length at {lean}`p` is {lean}`min n a`. -/
 theorem truncatedTorsionLength_zmod_pow (a n : ℕ) :
     truncatedTorsionLength ℤ (ZMod (p ^ a)) p n = min n a := by
   have e : ZMod (p ^ a) ≃ₗ[ℤ] ℤ ⧸ Ideal.span {(p : ℤ) ^ a} := by
@@ -62,7 +65,7 @@ example : truncatedTorsionLength ℤ (ZMod (p ^ 2)) p 2 = 2 := by
   rw [truncatedTorsionLength_zmod_pow]
   norm_num
 
-/-- `(ℤ ⧸ p)²` has truncated torsion length `2` for every `n ≥ 1`. -/
+/-- $`(\mathbb{Z} / p)^2` has truncated torsion length $`2` for every $`n \ge 1`. -/
 theorem truncatedTorsionLength_zmod_prod {n : ℕ} (hn : 1 ≤ n) :
     truncatedTorsionLength ℤ (ZMod (p ^ 1) × ZMod (p ^ 1)) p n = 2 := by
   rw [truncatedTorsionLength_prod, truncatedTorsionLength_zmod_pow, min_eq_right hn]

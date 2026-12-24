@@ -11,26 +11,31 @@ public import TauCeti.Probability.Distributions.Gaussian.Cdf
 public import TauCeti.Probability.Distributions.Gaussian.OrthogonalSplitting
 import TauCeti.Analysis.InnerProductSpace.HalfSpace
 
+set_option doc.verso true
+
 /-!
 # Checks: the weighted Gauss–Green formula for the Gaussian weight
 
-Let `E` be a finite-dimensional real inner product space of dimension `n ≥ 2`, with standard
-Gaussian measure `γ`, Gaussian weight `W` (so `γ = e^{−W} · volume`), `φ = gaussianPDFReal 0 1`
-and `Φ = cdf (gaussianReal 0 1)`.
+Let $`E` be a finite-dimensional real inner product space of dimension $`n \ge 2`, with standard
+Gaussian measure $`\gamma`, Gaussian weight $`W` (so
+$`\gamma = e^{-W} \cdot \operatorname{volume}`), $`\varphi = \operatorname{gaussianPDFReal}(0, 1)`
+and $`\Phi = \operatorname{cdf}(\operatorname{gaussianReal}(0, 1))`.
 
-* **Half-spaces.** For a unit vector `ν` and `U = {x | ⟪x, ν⟫ < s}`, the translate `U + t ν` is
-  `{x | ⟪x, ν⟫ < s + t}`, so `γ(U + t ν) = Φ(s + t)`, whose derivative at `t = 0` is `φ(s)`.
-  By the translation formula `TauCeti.hasDerivAt_measureReal_stdGaussian_smul_vadd`, the flux
-  `∫_{∂*U} ⟨ν, ν_U⟩ e^{−W} dHⁿ⁻¹` of `ν` through the reduced boundary is therefore `φ(s)`; it is
-  positive, so the normal `ν_U` of the formula points out of `U` (an inner normal would give
-  `−φ(s)`).
-* **The whole space.** `E` has empty reduced boundary (its perimeter in every ball is zero). For
-  the bounded constant field `w`, whose Gaussian divergence is `−⟨x, w⟩`, the bounded-field
-  formula `TauCeti.integral_weightedDivergence_eq_integral_reducedBoundary_of_bounded` therefore
-  gives `∫ ⟨x, w⟩ dγ = 0`, matching the vanishing mean of `γ`
-  (`ProbabilityTheory.integral_strongDual_stdGaussian`).
+* *Half-spaces.* For a unit vector $`\nu` and $`U = \{x \mid \langle x, \nu \rangle < s\}`, the
+  translate $`U + t \nu` is $`\{x \mid \langle x, \nu \rangle < s + t\}`, so
+  $`\gamma(U + t \nu) = \Phi(s + t)`, whose derivative at $`t = 0` is $`\varphi(s)`. By the
+  translation formula {name}`TauCeti.hasDerivAt_measureReal_stdGaussian_smul_vadd`, the flux
+  $`\int_{\partial^* U} \langle \nu, \nu_U \rangle e^{-W} \, d\mathcal{H}^{n-1}` of $`\nu` through
+  the reduced boundary is therefore $`\varphi(s)`; it is positive, so the normal $`\nu_U` of the
+  formula points out of $`U` (an inner normal would give $`-\varphi(s)`).
+* *The whole space.* $`E` has empty reduced boundary (its perimeter in every ball is zero). For the
+  bounded constant field $`w`, whose Gaussian divergence is $`-\langle x, w\rangle`, the
+  bounded-field formula
+  {name}`TauCeti.integral_weightedDivergence_eq_integral_reducedBoundary_of_bounded` therefore gives
+  $`\int \langle x, w \rangle \, d\gamma = 0`, matching the vanishing mean of $`\gamma`
+  ({name}`ProbabilityTheory.integral_strongDual_stdGaussian`).
 
-The formulas need dimension `n ≥ 2`, so the case of the line is not covered here.
+The formulas need dimension $`n \ge 2`, so the case of the line is not covered here.
 -/
 
 public section
@@ -45,12 +50,14 @@ namespace TauCeti.Examples.GaussianGaussGreen
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
 
-/-- The standard Gaussian measure of the translated half-space is `Φ(s + t)`. -/
+/-- The standard Gaussian measure of the translated half-space is $`\Phi(s + t)`. -/
 theorem measureReal_stdGaussian_smul_vadd_setOf_inner_lt {ν : E} (hν : ‖ν‖ = 1) (s t : ℝ) :
     (stdGaussian E).real ((t • ν) +ᵥ {x : E | ⟪x, ν⟫ < s}) = cdf (gaussianReal 0 1) (s + t) := by
   simp [vadd_setOf_inner_lt, real_inner_smul_left, hν, measureReal_stdGaussian_setOf_inner_lt hν]
 
-/-- For a unit vector `ν`, `t ↦ γ((t • ν) +ᵥ {x | ⟪x, ν⟫ < s})` has derivative `φ(s)` at `0`. -/
+/-- For a unit vector {lean}`ν`,
+$`t \mapsto \gamma((t \cdot \nu) +_{v} \{x \mid \langle x, \nu \rangle < s\})` has derivative
+$`\varphi(s)` at $`0`. -/
 theorem hasDerivAt_measureReal_stdGaussian_smul_vadd_setOf_inner_lt {ν : E} (hν : ‖ν‖ = 1)
     (s : ℝ) :
     HasDerivAt (fun t : ℝ => (stdGaussian E).real ((t • ν) +ᵥ {x : E | ⟪x, ν⟫ < s}))
@@ -58,8 +65,9 @@ theorem hasDerivAt_measureReal_stdGaussian_smul_vadd_setOf_inner_lt {ν : E} (h�
   simp_rw [measureReal_stdGaussian_smul_vadd_setOf_inner_lt hν]
   simpa using (hasDerivAt_cdf_gaussianReal 0 one_ne_zero (s + 0)).comp_const_add s 0
 
-/-- **The flux through a half-space.** For `n ≥ 2` and a unit vector `ν`, the Gaussian-weighted
-flux of `ν` through the reduced boundary of `{x | ⟪x, ν⟫ < s}` is `φ(s)`. -/
+/-- *The flux through a half-space.* For $`n \ge 2` and a unit vector {lean}`ν`, the
+Gaussian-weighted flux of {lean}`ν` through the reduced boundary of {lean}`{x | ⟪x, ν⟫ < s}` is
+$`\varphi(s)`. -/
 theorem integral_reducedBoundary_setOf_inner_lt (hn : 2 ≤ finrank ℝ E) {ν : E} (hν : ‖ν‖ = 1)
     (s : ℝ) :
     ∫ x in reducedBoundary volume ⊤ {x : E | ⟪x, ν⟫ < s},
@@ -82,9 +90,9 @@ example (hn : 2 ≤ finrank ℝ E) {ν : E} (hν : ‖ν‖ = 1) (s : ℝ) :
   rw [integral_reducedBoundary_setOf_inner_lt hn hν]
   exact gaussianPDFReal_pos 0 1 s one_ne_zero
 
-/-- **The whole space.** For `n ≥ 2` and every `w`, `∫ ⟨x, w⟩ e^{−W(x)} dx = 0`: the
-Gauss–Green formula on `U = E` for the constant field `w`, whose Gaussian divergence is
-`−⟨x, w⟩`. -/
+/-- *The whole space.* For $`n \ge 2` and every {lean}`w`,
+$`\int \langle x, w \rangle e^{-W(x)} \, dx = 0`: the Gauss–Green formula on $`U = E` for the
+constant field {lean}`w`, whose Gaussian divergence is $`-\langle x, w\rangle`. -/
 theorem integral_inner_mul_exp_neg_gaussianWeight (hn : 2 ≤ finrank ℝ E) (w : E) :
     ∫ x, ⟪x, w⟫ * Real.exp (-gaussianWeight E x) = 0 := by
   have hWX : Integrable fun x : E =>

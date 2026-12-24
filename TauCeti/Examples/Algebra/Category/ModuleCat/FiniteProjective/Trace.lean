@@ -7,20 +7,24 @@ module
 
 public import TauCeti.Algebra.Category.ModuleCat.FiniteProjective.Trace
 public import TauCeti.Examples.LinearAlgebra.Trace.Projective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Categorical traces of finite projective modules: examples
 
 These examples evaluate the categorical trace and quantum dimension of the rigid symmetric
-category of finite projective modules, at `1` in the unit, through
-`TauCeti.FiniteProjectiveModules.trace_hom_hom_one`.
+category of finite projective modules, at $`1` in the unit, through
+{name}`TauCeti.FiniteProjectiveModules.trace_hom_hom_one`.
 
-* On the ideal `ℚ × 0` of `ℚ × ℚ`, which is projective but not free, the quantum dimension is
-  `(1, 0)`: the rank of the module at the two points of `Spec (ℚ × ℚ)`. Mathlib's
-  `LinearMap.trace` of the identity is `0` there (`LinearMap.projectiveTrace_nonfree`), so the
-  comparison could not be stated with it.
-* On `R²`, the endomorphism with matrix `!![a, b; c, d]` has trace `a + d`.
-* On `R` itself the trace of `f` is `f 1`, and the zero module has quantum dimension `0`.
+* On the ideal $`\mathbb{Q} \times 0` of $`\mathbb{Q} \times \mathbb{Q}`, which is projective but
+  not free, the quantum dimension is $`(1, 0)`: the rank of the module at the two points of
+  $`\operatorname{Spec} (\mathbb{Q} \times \mathbb{Q})`. Mathlib's {name}`LinearMap.trace` of the
+  identity is $`0` there ({name}`LinearMap.projectiveTrace_nonfree`), so the comparison could not be
+  stated with it.
+* On $`R^2`, the endomorphism with matrix {forward_lean}`!![a, b; c, d]` has trace $`a + d`.
+* On $`R` itself the trace of $`f` is $`f(1)`, and the zero module has quantum dimension $`0`.
 -/
 
 open CategoryTheory TauCeti TauCeti.FiniteProjectiveModules

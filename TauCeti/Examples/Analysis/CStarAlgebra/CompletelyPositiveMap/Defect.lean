@@ -9,21 +9,24 @@ public import TauCeti.Analysis.CStarAlgebra.Matrix.CompletelyPositive
 import Mathlib.LinearAlgebra.Matrix.Permutation
 import TauCeti.LinearAlgebra.Matrix.UnitaryGroup.Basic
 
+set_option doc.verso true
+
 /-!
 # Checks: multiplicativity defects of completely positive contractions
 
-These examples compute the 2-norm defect `d₂(φ, a) = Re tr_k(φ(a⋆a) - φ(a)⋆φ(a))` of two
-completely positive contractions into `M₁`, with matrix units `e_ij`:
+These examples compute the 2-norm defect
+$`d_2(\varphi, a) = \operatorname{Re} \operatorname{tr}_k(\varphi(a^\star a) - \varphi(a)^\star \varphi(a))`
+of two completely positive contractions into $`M_1`, with matrix units $`e_{ij}`:
 
-* for the compression `φ(x) = x₁₁ : M₂ → M₁`, the product estimate
-  `‖φ(ab) - φ(a)φ(b)‖₂ ≤ d₂(φ, a⋆)^{1/2} ‖b‖`
-  (`CompletelyPositiveMap.normalizedTwoNorm_map_mul_sub_le'`) is attained at `a = e₁₂`,
-  `b = e₂₁`, where both sides are `1`, and both sides are `0` at `a = e₂₁`, `b = e₁₂`;
-* for the normalized trace `tr_n : M_n → M₁`, `d₂(tr_n, e_ij) = 1/n` for `i ≠ j`, while
-  `d₂(tr_n, u) = 1 - |tr_n u|²` for a unitary `u`, which is `1` for the matrix of a permutation
-  without fixed points.
+* for the compression $`\varphi(x) = x_{11} : M_2 \to M_1`, the product estimate
+  $`\|\varphi(ab) - \varphi(a)\varphi(b)\|_2 \le d_2(\varphi, a^\star)^{1/2} \|b\|`
+  ({name}`CompletelyPositiveMap.normalizedTwoNorm_map_mul_sub_le'`) is attained at $`a = e_{12}`,
+  $`b = e_{21}`, where both sides are $`1`, and both sides are $`0` at $`a = e_{21}`, $`b = e_{12}`;
+* for the normalized trace $`tr_n : M_n \to M_1`, $`d_2(tr_n, e_{ij}) = 1/n` for $`i \ne j`, while
+  $`d_2(tr_n, u) = 1 - |tr_n(u)|^2` for a unitary $`u`, which is $`1` for the matrix of a
+  permutation without fixed points.
 
-Indices are written from `0`, so `e₁₂` is `matrixUnit 0 1`.
+Indices are written from $`0`, so $`e_{12}` is $`\operatorname{matrixUnit}(0, 1)`.
 -/
 
 public section
@@ -37,7 +40,7 @@ namespace TauCeti.Examples.DefectChecks
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-! ### The compression `x ↦ x₁₁ : M₂ → M₁` -/
+/-! ## The compression $`x \mapsto x_{11} : M_2 \to M_1` -/
 
 -- At `a = e₁₂`, `b = e₂₁` both sides of the product estimate are `1`.
 example : normalizedTwoNorm (diagEntryCP 0 (matrixUnit (0 : Fin 2) 1 * matrixUnit 1 0) -
@@ -59,7 +62,7 @@ example : normalizedTwoNorm (diagEntryCP 0 (matrixUnit (1 : Fin 2) 0 * matrixUni
     matrixUnit_mul_matrixUnit]
   simp
 
-/-! ### The normalized trace `tr_n : M_n → M₁` -/
+/-! ### The normalized trace $`tr_n : M_n \to M_1` -/
 
 -- The defect of the trace at an off-diagonal matrix unit is `1/n`.
 example {i j : n} (h : i ≠ j) :

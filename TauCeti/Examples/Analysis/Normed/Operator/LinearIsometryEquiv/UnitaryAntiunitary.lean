@@ -9,13 +9,17 @@ public import Mathlib.Analysis.CStarAlgebra.Basic
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import TauCeti.Analysis.Normed.Operator.LinearIsometryEquiv.UnitaryAntiunitary
 
+set_option doc.verso true
+
 /-!
 # Checks for the unitary–antiunitary group
 
-On `ℂ` complex conjugation is an odd element of `UA(ℂ)` which fixes the only ray without being a
-scalar, so `PUA(ℂ)` does not act faithfully on rays and the ray map does not determine the grade:
-the hypothesis `1 < Module.rank ℂ H` of `TauCeti.unitaryAntiunitary.ker_toPermHom` cannot be
-dropped. On `ℂ²` that hypothesis holds, and the kernel of the ray action is the scalar circle.
+On $`\mathbb{C}` complex conjugation is an odd element of $`\operatorname{UA}(\mathbb{C})` which
+fixes the only ray without being a scalar, so $`\operatorname{PUA}(\mathbb{C})` does not act
+faithfully on rays and the ray map does not determine the grade: the hypothesis
+$`1 < \operatorname{rank}_{\mathbb{C}}(H)` of {name}`TauCeti.unitaryAntiunitary.ker_toPermHom`
+cannot be dropped. On $`\mathbb{C}^2` that hypothesis holds, and the kernel of the ray action is the
+scalar circle.
 -/
 
 public section

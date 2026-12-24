@@ -9,6 +9,9 @@ public import TauCeti.AlgebraicGeometry.Modules.StrictlyPerfect.Basic
 public import Mathlib.Algebra.Homology.HomotopyCategory.Pretriangulated
 import Mathlib.Algebra.Polynomial.Basic
 import TauCeti.AlgebraicGeometry.Modules.Unit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples of strict perfectness on schemes
@@ -16,13 +19,15 @@ import TauCeti.AlgebraicGeometry.Modules.Unit
 The structure sheaf in degree zero is strictly perfect, as is the two-term complex on the
 affine line whose differential is multiplication by the polynomial variable.
 
-On every nonempty scheme `X`, the zero-differential cochain complex `nonposStructureComplex X`
-with `𝒪_X` in all nonpositive degrees `i ≤ 0` and `0` in all positive degrees `i > 0` has
+On every nonempty scheme $`X`, the zero-differential cochain complex
+{forward_lean (ns := AlgebraicGeometry.Scheme.Modules)}`nonposStructureComplex X` with
+$`\mathcal{O}_X` in all nonpositive degrees $`i \le 0` and $`0` in all positive degrees $`i > 0` has
 finite locally free terms, yet fails to be strictly perfect because it is unbounded below.
 
-Moreover, the mapping cone of the identity of `nonposStructureComplex X` is contractible
-(`CochainComplex.mappingCone.homotopyToZeroOfId`), yet still fails to be strictly perfect, so strict
-perfectness is not invariant under homotopy equivalence. Every complex on the empty scheme is
+Moreover, the mapping cone of the identity of
+{forward_lean (ns := AlgebraicGeometry.Scheme.Modules)}`nonposStructureComplex X` is contractible
+({name}`CochainComplex.mappingCone.homotopyToZeroOfId`), yet still fails to be strictly perfect, so
+strict perfectness is not invariant under homotopy equivalence. Every complex on the empty scheme is
 strictly perfect.
 -/
 
@@ -34,9 +39,9 @@ universe u
 
 noncomputable section
 
-/-- The cochain complex on `X` with zero differentials, `𝒪_X` in all nonpositive degrees `i ≤ 0`,
-and `0` in all positive degrees `i > 0`. On every nonempty scheme, this has finite locally free
-terms yet fails to be strictly perfect. -/
+/-- The cochain complex on {name}`X` with zero differentials, $`\mathcal{O}_X` in all nonpositive
+degrees $`i \le 0`, and $`0` in all positive degrees $`i > 0`. On every nonempty scheme, this has
+finite locally free terms yet fails to be strictly perfect. -/
 public def nonposStructureComplex (X : Scheme.{u}) : CochainComplex X.Modules ℤ where
   X i := if i ≤ 0 then 𝟙_ X.Modules else 0
   d _ _ := 0
@@ -56,7 +61,7 @@ public lemma nonposStructureComplex_X_of_pos (X : Scheme.{u}) {i : ℤ} (hi : 0 
     (nonposStructureComplex X).X i = 0 :=
   ite_eq_right (not_le.mpr hi)
 
-/-- Every term of `nonposStructureComplex X` is finite locally free. -/
+/-- Every term of {lean}`nonposStructureComplex X` is finite locally free. -/
 public theorem isFiniteLocallyFree_nonposStructureComplex_X (X : Scheme.{u}) (i : ℤ) :
     isFiniteLocallyFree X ((nonposStructureComplex X).X i) := by
   by_cases hi : i ≤ 0
@@ -65,8 +70,8 @@ public theorem isFiniteLocallyFree_nonposStructureComplex_X (X : Scheme.{u}) (i 
   · rw [nonposStructureComplex_X_of_pos X (not_le.mp hi)]
     exact (isFiniteLocallyFree X).prop_zero
 
-/-- On any nonempty scheme, `nonposStructureComplex X` has finite locally free terms but is not
-strictly perfect because it is unbounded below. -/
+/-- On any nonempty scheme, {lean}`nonposStructureComplex X` has finite locally free terms but is
+not strictly perfect because it is unbounded below. -/
 @[simp]
 public theorem not_isStrictlyPerfect_nonposStructureComplex (X : Scheme.{u}) [Nonempty X] :
     ¬ isStrictlyPerfect X (nonposStructureComplex X) :=
@@ -74,7 +79,7 @@ public theorem not_isStrictlyPerfect_nonposStructureComplex (X : Scheme.{u}) [No
     (fun i hi ↦ by rw [nonposStructureComplex_X_of_le X hi]; exact not_isZero_unit X)
     ((isStrictlyPerfect_iff _).mp h).1
 
-/-- On a nonempty scheme, the identity cone of `nonposStructureComplex X` is unbounded. -/
+/-- On a nonempty scheme, the identity cone of {lean}`nonposStructureComplex X` is unbounded. -/
 @[simp]
 public theorem not_isStrictlyPerfect_mappingCone_id_nonposStructureComplex (X : Scheme.{u})
     [Nonempty X] :

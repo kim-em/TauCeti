@@ -8,13 +8,16 @@ module
 public import TauCeti.AlgebraicGeometry.Modules.Derived.DQCoh.Basic
 public import TauCeti.AlgebraicGeometry.Modules.Tilde.DerivedTensor
 
+set_option doc.verso true
+
 /-!
 # Checks for the affine derived tensor comparison
 
-The isomorphism `K~ ⊗ᴸ L~ ≅ (K ⊗ᴸ L)~` on `D(𝒪_{Spec R})` is natural in both unbounded objects, is
-given by the formula for the free cellular resolutions of two complexes, and is compatible with the
-units. It shows that the derived tensor product of two objects in the image of `D(R)` has
-quasi-coherent cohomology.
+The isomorphism $`\widetilde{K} \otimes^{L} \widetilde{L} \cong \widetilde{K \otimes^{L} L}` on
+$`D(\mathcal{O}_{\operatorname{Spec} R})` is natural in both unbounded objects, is given by the
+formula for the free cellular resolutions of two complexes, and is compatible with the units. It
+shows that the derived tensor product of two objects in the image of $`D(R)` has quasi-coherent
+cohomology.
 -/
 
 noncomputable section

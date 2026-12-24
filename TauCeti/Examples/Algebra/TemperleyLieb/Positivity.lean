@@ -9,32 +9,37 @@ import TauCeti.Algebra.TemperleyLieb.Positivity
 import TauCeti.Algebra.TemperleyLieb.Trace.Radical
 import Mathlib.RingTheory.Jacobson.Ideal
 
+set_option doc.verso true
+
 /-!
 # Regression examples: Temperley–Lieb trace positivity and boundary regimes
 
-These examples exercise `TauCeti.TemperleyLieb.jonesLoopParameters`, bounded-depth trace
+These examples exercise {name}`TauCeti.TemperleyLieb.jonesLoopParameters`, bounded-depth trace
 positivity, and trace radicals across the boundary parameter regimes:
 
-* at `δ = 1 / 2` (`0 < δ < 1`), the first bad level is `2` and the two-strand Jones–Wenzl
-  idempotent `1 - 2 • e 0` has trace `-3 / 4 < 0`;
-* at `δ = 0`, every Markov trace over a star-ordered commutative semiring (and in particular the
-  spin-model trace at `q = i`) is positive semidefinite even though `0` is not in
-  `jonesLoopParameters`, whereas negative real parameters fail positivity on one strand (while
-  remaining positive semidefinite on zero strands) and `-1` shows that pulling back a positive
-  state to `δ⁻ⁿ tr n` fails to imply admissibility without `0 < δ` (since `(-1)⁻ⁿ` is not positive
-  for odd `n`);
-* in the open gap `1 < δ < √2`, positivity holds on `0`, `1`, and `2` strands and fails from `3`
-  strands onward;
-* at `δ = √2` (`2 cos (π / 4)`), `⌊π / arccos (√2 / 2)⌋ = 4`, every level is positive semidefinite,
-  and the nonzero three-strand Jones–Wenzl projection lies in the trace radical;
-* at any admissible parameter `δ ∈ jonesLoopParameters`,
-  `IsMarkovTrace.quotientStarPositiveFunctional` packages a faithful positive trace directly on the
-  canonical trace-radical quotient and composes with `IsMarkovTrace.quotientStrandIncl` without
-  exposing implementation details;
-* at `δ = 1` (`2 cos (π / 3)`), the two-strand Jones–Wenzl projection `1 - e 0` lies in the trace
-  radical but not in the Jacobson radical;
-* on two strands over any commutative ring, `1 - δ • e 0` is idempotent iff `δ ^ 3 = δ`, in
-  contrast to Wenzl's `1 - δ⁻¹ • e 0`.
+* at $`\delta = 1 / 2` ($`0 < \delta < 1`), the first bad level is $`2` and the two-strand
+  Jones–Wenzl idempotent $`1 - 2 \cdot e 0` has trace $`-3 / 4 < 0`;
+* at $`\delta = 0`, every Markov trace over a star-ordered commutative semiring (and in particular
+  the spin-model trace at $`q = i`) is positive semidefinite even though $`0` is not in
+  {name}`TauCeti.TemperleyLieb.jonesLoopParameters`, whereas negative real parameters fail
+  positivity on one strand (while remaining positive semidefinite on zero strands) and $`-1` shows
+  that pulling back a positive state to $`\delta^{-n} tr n` fails to imply admissibility without
+  $`0 < \delta` (since $`(-1)^{-n}` is not positive for odd $`n`);
+* in the open gap $`1 < \delta < \sqrt{2}`, positivity holds on $`0`, $`1`, and $`2` strands and
+  fails from $`3` strands onward;
+* at $`\delta = \sqrt{2}` ($`2 \cos (\pi / 4)`),
+  $`\lfloor\pi / \operatorname{arccos}(\sqrt{2} / 2)\rfloor = 4`, every level is positive
+  semidefinite, and the nonzero three-strand Jones–Wenzl projection lies in the trace radical;
+* at any admissible parameter $`\delta \in {}` {name}`TauCeti.TemperleyLieb.jonesLoopParameters`,
+  {name (full := TauCeti.TemperleyLieb.IsMarkovTrace.quotientStarPositiveFunctional)}`IsMarkovTrace.quotientStarPositiveFunctional`
+  packages a faithful positive trace directly on the canonical trace-radical quotient and composes
+  with
+  {name (full := TauCeti.TemperleyLieb.IsMarkovTrace.quotientStrandIncl)}`IsMarkovTrace.quotientStrandIncl`
+  without exposing implementation details;
+* at $`\delta = 1` ($`2 \cos (\pi / 3)`), the two-strand Jones–Wenzl projection $`1 - e 0` lies in
+  the trace radical but not in the Jacobson radical;
+* on two strands over any commutative ring, $`1 - \delta \cdot e 0` is idempotent iff
+  $`\delta^3 = \delta`, in contrast to Wenzl's $`1 - \delta^{-1} \cdot e 0`.
 -/
 
 namespace TauCeti.TemperleyLiebPositivityExamples
@@ -42,7 +47,7 @@ namespace TauCeti.TemperleyLiebPositivityExamples
 open Real TauCeti TauCeti.TemperleyLieb
 open scoped ComplexOrder
 
-/-! ### Inadmissible parameter `δ = 1 / 2`: first bad level `2` -/
+/-! ## Inadmissible parameter $`\delta = 1 / 2`: first bad level $`2` -/
 
 -- `1 / 2` lies below `1 = 2 cos (π / 3)` and has first bad level `2`.
 example : (1 / 2 : ℝ) ∉ jonesLoopParameters ∧ ⌊π / arccos ((1 / 2 : ℝ) / 2)⌋₊ = 2 :=
@@ -87,7 +92,7 @@ example
   push_cast
   norm_num
 
-/-! ### Degenerate and negative parameters: `δ = 0` and `δ < 0` -/
+/-! ### Degenerate and negative parameters: $`\delta = 0` and $`\delta < 0` -/
 
 -- At `δ = 0`, every Markov trace over a star-ordered commutative semiring is nonnegative on
 -- elements `x⋆ * x`.
@@ -175,7 +180,7 @@ example :
   rw [← mul_assoc, ← mul_pow]
   norm_num
 
-/-! ### Open gap `1 < δ < √2`: first bad level `3` -/
+/-! ### Open gap $`1 < \delta < \sqrt{2}`: first bad level $`3` -/
 
 -- Throughout `1 < δ < √2`, positivity holds on `0`, `1`, and `2` strands and fails from `3` on.
 example {δ : ℝ} (h1 : 1 < δ) (h2 : δ < √2)
@@ -228,7 +233,7 @@ example {δ : ℝ} (h1 : 1 < δ) (h2 : δ < √2)
   · rw [htr.map_jonesWenzl 3 hunit3, hq, hq4]
     exact_mod_cast mul_neg_of_pos_of_neg (by linarith) (by linarith)
 
-/-! ### Discrete admissible boundaries: `δ = √2` and `δ = 1` -/
+/-! ### Discrete admissible boundaries: $`\delta = \sqrt{2}` and $`\delta = 1` -/
 
 -- At `δ = √2` (`m = 4`), `⌊π / arccos (√2 / 2)⌋ = 4`, all levels are positive semidefinite, and
 -- `f₃` is a nonzero element of the three-strand trace radical.

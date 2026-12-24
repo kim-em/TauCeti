@@ -9,21 +9,25 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Montgomery.StageTwo.Basic
 import TauCeti.Examples.AlgebraicGeometry.EllipticCurve.Montgomery.Basic
 import TauCeti.Examples.AlgebraicGeometry.EllipticCurve.Montgomery.CurveX3AddX
 
+set_option doc.verso true
+
 /-!
 # Examples of Montgomery stage-2 detection
 
-The point `P = (1, 4)` on `y² = x³ + x` over `𝔽₇` has order four.
-For `M = 2`, the point `Q = [M]P` is nonzero, so annihilation has not occurred in stage one,
-but `q = 2` annihilates `Q`. Representatives modulo `35` of the giant and baby steps
-then give cross-difference gcd `7`. The examples cover a zero baby step, a positive baby
+The point $`P = (1, 4)` on $`y^2 = x^3 + x` over $`\mathbb{F}_7` has order four.
+For $`M = 2`, the point $`Q = [M]P` is nonzero, so annihilation has not occurred in stage one,
+but $`q = 2` annihilates $`Q`. Representatives modulo $`35` of the giant and baby steps
+then give cross-difference gcd $`7`. The examples cover a zero baby step, a positive baby
 step, the minus sign, independently scaled representatives, and a zero reduction.
 
-Conversely, for `Q₇ = (3, 3)` of order `8` on `y² = x³ + x` over `𝔽₇` and `(m, j) = (3, 1)`,
-neither `[2]Q₇` nor `[4]Q₇` vanishes, so `prime_dvd_gcd_cross_iff_zsmul_eq_zero` shows that `7`
-does not divide the cross-difference gcd of nonzero representatives `(33, 1)` and `(3, 1)` modulo
-`35`. Modulo `5`, the same pairs represent `[3]Q₅` and `[1]Q₅` for `Q₅ = (3, 0)` of order `2`,
-where `[4]Q₅ = 0`, and `one_lt_gcd_cross_and_gcd_cross_lt_of_zsmul_eq_zero_of_ne_zero` certifies
-that `gcd((33 · 1 - 3 · 1), 35) = 5` is a proper factor of `35`.
+Conversely, for $`Q_7 = (3, 3)` of order $`8` on $`y^2 = x^3 + x` over $`\mathbb{F}_7` and
+$`(m, j) = (3, 1)`, neither $`[2]Q_7` nor $`[4]Q_7` vanishes, so
+{name (full := TauCeti.Montgomery.prime_dvd_gcd_cross_iff_zsmul_eq_zero)}`prime_dvd_gcd_cross_iff_zsmul_eq_zero`
+shows that $`7` does not divide the cross-difference gcd of nonzero representatives $`(33, 1)` and
+$`(3, 1)` modulo $`35`. Modulo $`5`, the same pairs represent $`[3]Q_5` and $`[1]Q_5` for
+$`Q_5 = (3, 0)` of order $`2`, where $`[4]Q_5 = 0`, and
+{name (full := TauCeti.Montgomery.one_lt_gcd_cross_and_gcd_cross_lt_of_zsmul_eq_zero_of_ne_zero)}`one_lt_gcd_cross_and_gcd_cross_lt_of_zsmul_eq_zero_of_ne_zero`
+certifies that $`\gcd((33 \cdot 1 - 3 \cdot 1), 35) = 5` is a proper factor of $`35`.
 -/
 
 public section

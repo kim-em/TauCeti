@@ -9,59 +9,66 @@ public import TauCeti.Topology.Instances.AddCircle.Annulus
 import Mathlib.Topology.Order.IntermediateValue
 import TauCeti.Algebra.Order.Archimedean.Basic
 import TauCeti.Order.Monotone.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Twist lifts of the annulus
 
-Fix a period `ℓ` and real numbers `a ≤ b`. A *positive twist lift* is a homeomorphism `F` of the
-closed strip `ℝ × [a, b]` that commutes with the deck translation `(x, y) ↦ (x + ℓ, y)`, maps each
-boundary line `y = a`, `y = b` into itself, and twists positively: for every `x`, the first
-coordinate `y ↦ F₁(x, y)` is strictly increasing (Katok–Hasselblatt, *Introduction to the Modern
-Theory of Dynamical Systems*, Section 9.2; Herman, *Sur les courbes invariantes par les
-difféomorphismes de l'anneau*, Chapitre I, 1.2, for the differentiable form). A *negative twist
-lift* is the same with strictly decreasing; for `ℓ ≠ 0` it is described here through its
-inverse. The positive twist condition is the *deviation of the verticals* (A. Fathi, Appendice to
-Herman, *Sur les courbes invariantes…*, §2): the image of a vertical crosses every vertical it
-meets from left to right.
+Fix a period $`\mathcal{l}` and real numbers $`a \le b`. A _positive twist lift_ is a homeomorphism
+$`F` of the closed strip $`\mathbb{R} \times [a, b]` that commutes with the deck translation
+$`(x, y) \mapsto (x + \mathcal{l}, y)`, maps each boundary line $`y = a`, $`y = b` into itself, and
+twists positively: for every $`x`, the first coordinate $`y \mapsto F_1(x, y)` is strictly
+increasing (Katok–Hasselblatt, *Introduction to the Modern Theory of Dynamical Systems*, Section
+9.2; Herman, *Sur les courbes invariantes par les difféomorphismes de l'anneau*, Chapitre I, 1.2,
+for the differentiable form). A *negative twist lift* is the same with strictly decreasing; for
+$`\mathcal{l} \ne 0` it is described here through its inverse. The positive twist condition is the
+_deviation of the verticals_ (A. Fathi, Appendice to Herman, _Sur les courbes invariantes…_, §2):
+the image of a vertical crosses every vertical it meets from left to right.
 
-The geometric case is `ℓ ≠ 0` and `a < b`: then `F` is the lift of a homeomorphism of the closed
-annulus `AddCircle ℓ × [a, b]` preserving its two boundary circles. The predicate itself makes
-sense for every `ℓ`, `a` and `b`; for `a = b` the two endpoint fibres coincide, and for `a > b`
-the strip is empty.
+The geometric case is $`\mathcal{l} \ne 0` and $`a < b`: then $`F` is the lift of a homeomorphism of
+the closed annulus $`\operatorname{AddCircle}(\ell) \times [a, b]` preserving its two boundary
+circles. The predicate itself makes sense for every $`\mathcal{l}`, $`a` and $`b`; for $`a = b` the
+two endpoint fibres coincide, and for $`a > b` the strip is empty.
 
 ## Main definitions
 
-* `TauCeti.IsTwistLift ℓ F`: `F` is a positive twist lift with period `ℓ`.
+* {forward_lean}`TauCeti.IsTwistLift ℓ F`: $`F` is a positive twist lift with period $`\mathcal{l}`.
 
 ## Main results
 
-* `TauCeti.IsTwistLift.strictMono_fst_apply_of_mem_boundary`: for `ℓ ≠ 0`, a twist lift is
-  strictly increasing along each boundary line, which it preserves
-  (`TauCeti.IsTwistLift.snd_apply_of_mem_boundary`), and the induced homeomorphism
-  `Homeomorph.annulusHomeomorphOfLift` of `AddCircle ℓ × [a, b]` maps each endpoint fibre
-  `{z | z.2 = a}`, `{z | z.2 = b}` onto itself
-  (`TauCeti.IsTwistLift.image_annulusHomeomorphOfLift_eq_left`,
-  `TauCeti.IsTwistLift.image_annulusHomeomorphOfLift_eq_right`). The general facts about
+* {forward}`TauCeti.IsTwistLift.strictMono_fst_apply_of_mem_boundary`: for $`\mathcal{l} \ne 0`, a
+  twist lift is strictly increasing along each boundary line, which it preserves
+  ({forward}`TauCeti.IsTwistLift.snd_apply_of_mem_boundary`), and the induced homeomorphism
+  {name}`Homeomorph.annulusHomeomorphOfLift` of $`\operatorname{AddCircle}(\ell) \times [a, b]` maps
+  each endpoint fibre $`\{z \mid z_2 = a\}`, $`\{z \mid z_2 = b\}` onto itself
+  ({forward}`TauCeti.IsTwistLift.image_annulusHomeomorphOfLift_eq_left`,
+  {forward}`TauCeti.IsTwistLift.image_annulusHomeomorphOfLift_eq_right`). The general facts about
   homeomorphisms of the strip commuting with the deck translation are in
-  `TauCeti.Topology.Instances.AddCircle.Annulus`.
-* `TauCeti.IsTwistLift.strictAnti_fst_symm_apply`: for `ℓ ≠ 0`, the inverse of a positive twist
-  lift twists negatively, and `TauCeti.isTwistLift_symm_iff`: for `ℓ ≠ 0`, a homeomorphism is a
-  negative twist lift exactly when its inverse is a positive one.
-* `TauCeti.IsTwistLift.trans_stripDeck`: composing with a deck translation keeps the twist property.
-* `TauCeti.IsTwistLift.strictAnti_fst_stripFiberConj_apply`: conjugating a positive twist lift by
-  `I_r(x, y) = (x, r(y))` (`TauCeti.stripFiberConj`) for a strictly decreasing homeomorphism `r`
-  of `[a, b]` reverses the twist, and `TauCeti.isTwistLift_symm_stripFiberConj_iff`,
-  `TauCeti.isTwistLift_stripFiberConj_iff`: for `ℓ ≠ 0` this conjugation exchanges positive and
-  negative twist lifts. One may take `r(y) = a + b - y` (`TauCeti.iccReflect`, in
-  `TauCeti.Topology.Order.IccReflect`).
+  {module}`TauCeti.Topology.Instances.AddCircle.Annulus`.
+* {forward}`TauCeti.IsTwistLift.strictAnti_fst_symm_apply`: for $`\mathcal{l} \ne 0`, the inverse of
+  a positive twist lift twists negatively, and {forward}`TauCeti.isTwistLift_symm_iff`: for
+  $`\mathcal{l} \ne 0`, a homeomorphism is a negative twist lift exactly when its inverse is a
+  positive one.
+* {forward}`TauCeti.IsTwistLift.trans_stripDeck`: composing with a deck translation keeps the twist
+  property.
+* {forward}`TauCeti.IsTwistLift.strictAnti_fst_stripFiberConj_apply`: conjugating a positive twist
+  lift by $`I_r(x, y) = (x, r(y))` ({forward}`TauCeti.stripFiberConj`) for a strictly decreasing
+  homeomorphism $`r` of $`[a, b]` reverses the twist, and
+  {forward}`TauCeti.isTwistLift_symm_stripFiberConj_iff`,
+  {forward}`TauCeti.isTwistLift_stripFiberConj_iff`: for $`\mathcal{l} \ne 0` this conjugation
+  exchanges positive and negative twist lifts. One may take $`r(y) = a + b - y`
+  ({name (scope := "TauCeti.Topology.Order.IccReflect")}`TauCeti.iccReflect`, in
+  {module -checked}`TauCeti.Topology.Order.IccReflect`).
 
 ## Implementation notes
 
-The strip is `ℝ × Set.Icc a b`. For `ℓ ≠ 0`, the inverse of a positive twist lift twists
-negatively by a one-dimensional argument: the preimage of a vertical line under `F` meets every
-vertical at most once, so its first coordinate is injective and continuous in the height, hence
-strictly monotone; it decreases because, by the intermediate value theorem along a horizontal
-segment, its points above the boundary lie to the left of its foot.
+The strip is $`\mathbb{R} \times [a, b]`. For $`\mathcal{l} \ne 0`, the inverse of a positive twist
+lift twists negatively by a one-dimensional argument: the preimage of a vertical line under $`F`
+meets every vertical at most once, so its first coordinate is injective and continuous in the
+height, hence strictly monotone; it decreases because, by the intermediate value theorem along a
+horizontal segment, its points above the boundary lie to the left of its foot.
 -/
 
 public section
@@ -76,23 +83,24 @@ variable {Y : Type*} [TopologicalSpace Y] {ℓ : ℝ}
 
 variable {a b : ℝ} {F : ℝ × Icc a b ≃ₜ ℝ × Icc a b}
 
-/-- A *positive twist lift* with period `ℓ` on the closed strip `ℝ × [a, b]`: a homeomorphism `F`
-commuting with the deck translation `(x, y) ↦ (x + ℓ, y)`, mapping each boundary line `y = a`,
-`y = b` into itself, with `y ↦ F₁(x, y)` strictly increasing for every `x` (Katok–Hasselblatt,
-Section 9.2; Herman, Chapitre I, 1.2, for the differentiable form). A *negative* twist lift is a
-homeomorphism with the same properties except that `y ↦ F₁(x, y)` is strictly decreasing; for
-`ℓ ≠ 0` these are the inverses of the positive ones (`TauCeti.isTwistLift_symm_iff`). -/
+/-- A _positive twist lift_ with period {lean}`ℓ` on the closed strip $`\mathbb{R} \times [a, b]`: a
+homeomorphism {lean}`F` commuting with the deck translation $`(x, y) \mapsto (x + \mathcal{l}, y)`,
+mapping each boundary line $`y = a`, $`y = b` into itself, with $`y \mapsto F_1(x, y)` strictly
+increasing for every $`x` (Katok–Hasselblatt, Section 9.2; Herman, Chapitre I, 1.2, for the
+differentiable form). A _negative_ twist lift is a homeomorphism with the same properties except
+that $`y \mapsto F_1(x, y)` is strictly decreasing; for $`\mathcal{l} \ne 0` these are the inverses
+of the positive ones ({forward}`TauCeti.isTwistLift_symm_iff`). -/
 structure IsTwistLift (ℓ : ℝ) {a b : ℝ} (F : ℝ × Icc a b ≃ₜ ℝ × Icc a b) : Prop where
-  /-- `F` commutes with the deck translation `(x, y) ↦ (x + ℓ, y)`. -/
+  /-- {lean}`F` commutes with the deck translation $`(x, y) \mapsto (x + \mathcal{l}, y)`. -/
   apply_add_period : ∀ p : ℝ × Icc a b, F (p.1 + ℓ, p.2) = ((F p).1 + ℓ, (F p).2)
-  /-- `F` maps the lower boundary line `y = a` into itself. -/
+  /-- {lean}`F` maps the lower boundary line $`y = a` into itself. -/
   snd_apply_of_eq_left : ∀ p : ℝ × Icc a b, (p.2 : ℝ) = a → ((F p).2 : ℝ) = a
-  /-- `F` maps the upper boundary line `y = b` into itself. -/
+  /-- {lean}`F` maps the upper boundary line $`y = b` into itself. -/
   snd_apply_of_eq_right : ∀ p : ℝ × Icc a b, (p.2 : ℝ) = b → ((F p).2 : ℝ) = b
-  /-- Positive twist: the first coordinate of `F` is strictly increasing on every vertical. This
-  says that `F` *deviates the verticals* (Fathi, Appendice to Herman (1983), §2): the image of a
-  vertical crosses every vertical it meets from left to right, so it meets each vertical at most
-  once. -/
+  /-- Positive twist: the first coordinate of {lean}`F` is strictly increasing on every vertical.
+  This says that {lean}`F` _deviates the verticals_ (Fathi, Appendice to Herman (1983), §2): the
+  image of a vertical crosses every vertical it meets from left to right, so it meets each vertical
+  at most once. -/
   strictMono_fst_apply : ∀ x : ℝ, StrictMono fun y : Icc a b => (F (x, y)).1
 
 namespace IsTwistLift
@@ -113,8 +121,9 @@ theorem strictMono_fst_apply_of_mem_boundary (hℓ : ℓ ≠ 0) {y : Icc a b}
     (hy : (y : ℝ) = a ∨ (y : ℝ) = b) : StrictMono fun x : ℝ => (F (x, y)).1 :=
   strictMono_fst_of_mapsTo_line hℓ hF.apply_add_period (hF.snd_apply_of_mem_boundary hy)
 
-/-- The homeomorphism of `AddCircle ℓ × [a, b]` induced by a twist lift with nonzero period maps
-the endpoint fibre `{z | z.2 = a}` onto itself: the lower boundary circle when `a < b`. -/
+/-- The homeomorphism of $`\operatorname{AddCircle}(\ell) \times [a, b]` induced by a twist lift
+with nonzero period maps the endpoint fibre $`\{z \mid z_2 = a\}` onto itself: the lower boundary
+circle when $`a < b`. -/
 theorem image_annulusHomeomorphOfLift_eq_left (hℓ : ℓ ≠ 0) :
     F.annulusHomeomorphOfLift hF.apply_add_period '' {z | (z.2 : ℝ) = a} =
       {z | (z.2 : ℝ) = a} :=
@@ -122,8 +131,9 @@ theorem image_annulusHomeomorphOfLift_eq_left (hℓ : ℓ ≠ 0) :
     (p := fun y : Icc a b => (y : ℝ) = a) (fun _ _ h h' => Subtype.ext (h.trans h'.symm))
     fun x y hy => hF.snd_apply_of_eq_left (x, y) hy
 
-/-- The homeomorphism of `AddCircle ℓ × [a, b]` induced by a twist lift with nonzero period maps
-the endpoint fibre `{z | z.2 = b}` onto itself: the upper boundary circle when `a < b`. -/
+/-- The homeomorphism of $`\operatorname{AddCircle}(\ell) \times [a, b]` induced by a twist lift
+with nonzero period maps the endpoint fibre $`\{z \mid z_2 = b\}` onto itself: the upper boundary
+circle when $`a < b`. -/
 theorem image_annulusHomeomorphOfLift_eq_right (hℓ : ℓ ≠ 0) :
     F.annulusHomeomorphOfLift hF.apply_add_period '' {z | (z.2 : ℝ) = b} =
       {z | (z.2 : ℝ) = b} :=
@@ -136,9 +146,9 @@ theorem snd_symm_apply_of_mem_boundary (hℓ : ℓ ≠ 0) {y : Icc a b}
     (hy : (y : ℝ) = a ∨ (y : ℝ) = b) (x : ℝ) : (F.symm (x, y)).2 = y :=
   snd_symm_apply_of_mapsTo_line hℓ hF.apply_add_period (hF.snd_apply_of_mem_boundary hy) x
 
-/-- The key step for `TauCeti.IsTwistLift.strictAnti_fst_symm_apply`: the preimage under a twist
-lift of a point `(x, y)` above the lower boundary lies strictly to the left of the preimage of
-`(x, a)`. -/
+/-- The key step for {forward}`TauCeti.IsTwistLift.strictAnti_fst_symm_apply`: the preimage under a
+twist lift of a point $`(x, y)` above the lower boundary lies strictly to the left of the preimage
+of $`(x, a)`. -/
 private theorem fst_symm_apply_lt (hℓ : ℓ ≠ 0) (x : ℝ) {y₀ y : Icc a b} (hy₀ : (y₀ : ℝ) = a)
     (hy : a < y) : (F.symm (x, y)).1 < (F.symm (x, y₀)).1 := by
   set u := (F.symm (x, y₀)).1
@@ -173,9 +183,10 @@ private theorem fst_symm_apply_lt (hℓ : ℓ ≠ 0) (x : ℝ) {y₀ y : Icc a b
   refine key t (F.symm (t, y)).2 ht.2 ?_
   rw [← htu, F.apply_symm_apply]
 
-/-- **The inverse of a positive twist lift twists negatively**: for a nonzero period, the first
-coordinate of `F⁻¹` is strictly decreasing on every vertical. Together with the deck and boundary
-properties of `F⁻¹`, this makes `F⁻¹` a negative twist lift (`TauCeti.isTwistLift_symm_iff`). -/
+/-- *The inverse of a positive twist lift twists negatively*: for a nonzero period, the first
+coordinate of $`F^{-1}` is strictly decreasing on every vertical. Together with the deck and
+boundary properties of $`F^{-1}`, this makes $`F^{-1}` a negative twist lift
+({forward}`TauCeti.isTwistLift_symm_iff`). -/
 theorem strictAnti_fst_symm_apply (hℓ : ℓ ≠ 0) (x : ℝ) :
     StrictAnti fun y : Icc a b => (F.symm (x, y)).1 := by
   rcases isEmpty_or_nonempty (Icc a b) with h | ⟨⟨y₀, hy₀⟩⟩
@@ -210,8 +221,8 @@ theorem trans_stripDeck (m : ℤ) : IsTwistLift ℓ (F.trans (stripDeck ℓ m (I
 
 end IsTwistLift
 
-/-- The reflection `(x, y) ↦ (-x, y)` of the strip, which conjugates negative twists to positive
-ones. -/
+/-- The reflection $`(x, y) \mapsto (-x, y)` of the strip, which conjugates negative twists to
+positive ones. -/
 private def stripReflect (Y : Type*) [TopologicalSpace Y] : ℝ × Y ≃ₜ ℝ × Y :=
   (Homeomorph.neg ℝ).prodCongr (Homeomorph.refl Y)
 
@@ -220,8 +231,8 @@ private theorem stripReflect_apply (p : ℝ × Y) : stripReflect Y p = (-p.1, p.
 private theorem stripReflect_symm_apply (p : ℝ × Y) : (stripReflect Y).symm p = (-p.1, p.2) :=
   rfl
 
-/-- For a nonzero period, if a homeomorphism of `ℝ × [a, b]` commuting with the deck translation
-maps the horizontal line at height `c` into itself, so does its inverse. -/
+/-- For a nonzero period, if a homeomorphism of $`\mathbb{R} \times [a, b]` commuting with the deck
+translation maps the horizontal line at height {lean}`c` into itself, so does its inverse. -/
 private theorem snd_symm_apply_of_forall_eq (hℓ : ℓ ≠ 0)
     (hd : ∀ p : ℝ × Icc a b, F (p.1 + ℓ, p.2) = ((F p).1 + ℓ, (F p).2)) {c : ℝ}
     (hc : ∀ p : ℝ × Icc a b, (p.2 : ℝ) = c → ((F p).2 : ℝ) = c) (p : ℝ × Icc a b)
@@ -229,10 +240,10 @@ private theorem snd_symm_apply_of_forall_eq (hℓ : ℓ ≠ 0)
   (congrArg Subtype.val (snd_symm_apply_of_mapsTo_line hℓ hd
     (fun x => Subtype.ext ((hc (x, p.2) hp).trans hp.symm)) p.1)).trans hp
 
-/-- **Negative twist lifts are the inverses of positive ones.** For a nonzero period, the inverse
-of a homeomorphism `F` of `ℝ × [a, b]` is a positive twist lift exactly when `F` is a negative twist
-lift: it commutes with the deck translation, maps each boundary line into itself, and
-`y ↦ F₁(x, y)` is strictly decreasing for every `x`. -/
+/-- *Negative twist lifts are the inverses of positive ones.* For a nonzero period, the inverse of a
+homeomorphism {lean}`F` of $`\mathbb{R} \times [a, b]` is a positive twist lift exactly when
+{lean}`F` is a negative twist lift: it commutes with the deck translation, maps each boundary line
+into itself, and $`y \mapsto F_1(x, y)` is strictly decreasing for every $`x`. -/
 theorem isTwistLift_symm_iff (hℓ : ℓ ≠ 0) :
     IsTwistLift ℓ F.symm ↔
       (∀ p : ℝ × Icc a b, F (p.1 + ℓ, p.2) = ((F p).1 + ℓ, (F p).2)) ∧
@@ -267,8 +278,8 @@ theorem isTwistLift_symm_iff (hℓ : ℓ ≠ 0) :
 
 /-! ### Conjugation by a fibre reversal -/
 
-/-- The *fibre map* `I_r(x, y) = (x, r(y))` of the strip `ℝ × Y` induced by a homeomorphism `r` of
-the fibre `Y`. -/
+/-- The _fibre map_ $`I_r(x, y) = (x, r(y))` of the strip $`\mathbb{R} \times Y` induced by a
+homeomorphism {lean}`r` of the fibre {lean}`Y`. -/
 def stripFiberMap (r : Y ≃ₜ Y) : ℝ × Y ≃ₜ ℝ × Y :=
   (Homeomorph.refl ℝ).prodCongr r
 
@@ -280,8 +291,8 @@ theorem stripFiberMap_apply (r : Y ≃ₜ Y) (p : ℝ × Y) : stripFiberMap r p 
 theorem stripFiberMap_symm (r : Y ≃ₜ Y) : (stripFiberMap r).symm = stripFiberMap r.symm :=
   (rfl)
 
-/-- The conjugate `I_r ∘ F ∘ I_r⁻¹` of a homeomorphism `F` of the strip `ℝ × Y` by the fibre map
-`I_r(x, y) = (x, r(y))`. -/
+/-- The conjugate $`I_r \circ F \circ I_r^{-1}` of a homeomorphism {lean}`F` of the strip
+$`\mathbb{R} \times Y` by the fibre map $`I_r(x, y) = (x, r(y))`. -/
 def stripFiberConj (r : Y ≃ₜ Y) (F : ℝ × Y ≃ₜ ℝ × Y) : ℝ × Y ≃ₜ ℝ × Y :=
   (stripFiberMap r.symm).trans (F.trans (stripFiberMap r))
 
@@ -296,13 +307,13 @@ theorem stripFiberConj_symm (r : Y ≃ₜ Y) (F : ℝ × Y ≃ₜ ℝ × Y) :
     (stripFiberConj r F).symm = stripFiberConj r F.symm :=
   (rfl)
 
-/-- Conjugating back by the inverse fibre map recovers `F`. -/
+/-- Conjugating back by the inverse fibre map recovers {lean}`F`. -/
 @[simp]
 theorem stripFiberConj_symm_stripFiberConj (r : Y ≃ₜ Y) (F : ℝ × Y ≃ₜ ℝ × Y) :
     stripFiberConj r.symm (stripFiberConj r F) = F := by
   ext p <;> simp
 
-/-- Conjugating by the fibre map recovers `F` from its conjugate by the inverse fibre map. -/
+/-- Conjugating by the fibre map recovers {lean}`F` from its conjugate by the inverse fibre map. -/
 @[simp]
 theorem stripFiberConj_stripFiberConj_symm (r : Y ≃ₜ Y) (F : ℝ × Y ≃ₜ ℝ × Y) :
     stripFiberConj r (stripFiberConj r.symm F) = F := by
@@ -328,20 +339,20 @@ private theorem stripFiberConj_data {r : Icc a b ≃ₜ Icc a b} (hr : StrictAnt
     exact hr.antitone.coe_apply_eq_right_of_surjective r.surjective
       (hl _ (hrs.antitone.coe_apply_eq_left_of_surjective r.symm.surjective hp))
 
-/-- **Conjugation by a fibre reversal turns a positive twist into a negative one.** If `F` is a
-positive twist lift and `r` is a strictly decreasing homeomorphism of `[a, b]`, then the first
-coordinate of the conjugate `I_r ∘ F ∘ I_r⁻¹` by `I_r(x, y) = (x, r(y))` is strictly decreasing
-along each vertical. -/
+/-- *Conjugation by a fibre reversal turns a positive twist into a negative one.* If {lean}`F` is a
+positive twist lift and {lean}`r` is a strictly decreasing homeomorphism of $`[a, b]`, then the
+first coordinate of the conjugate $`I_r \circ F \circ I_r^{-1}` by $`I_r(x, y) = (x, r(y))` is
+strictly decreasing along each vertical. -/
 theorem IsTwistLift.strictAnti_fst_stripFiberConj_apply (hF : IsTwistLift ℓ F)
     {r : Icc a b ≃ₜ Icc a b} (hr : StrictAnti r) (x : ℝ) :
     StrictAnti fun y : Icc a b => (stripFiberConj r F (x, y)).1 := by
   simpa [Function.comp_def] using StrictMono.comp_strictAnti
     (hF.strictMono_fst_apply x) (Function.strictAnti_of_rightInverse hr r.apply_symm_apply)
 
-/-- **Conjugation by a fibre reversal exchanges positive and negative twist lifts.** For a nonzero
-period and a strictly decreasing homeomorphism `r` of `[a, b]`, the conjugate of `F` by
-`I_r(x, y) = (x, r(y))` is a negative twist lift (its inverse is a positive one) exactly when `F`
-is a positive twist lift. -/
+/-- *Conjugation by a fibre reversal exchanges positive and negative twist lifts.* For a nonzero
+period and a strictly decreasing homeomorphism {lean}`r` of $`[a, b]`, the conjugate of {lean}`F` by
+$`I_r(x, y) = (x, r(y))` is a negative twist lift (its inverse is a positive one) exactly when
+{lean}`F` is a positive twist lift. -/
 theorem isTwistLift_symm_stripFiberConj_iff (hℓ : ℓ ≠ 0) {r : Icc a b ≃ₜ Icc a b}
     (hr : StrictAnti r) : IsTwistLift ℓ (stripFiberConj r F).symm ↔ IsTwistLift ℓ F := by
   refine ⟨fun h => ?_, fun h => (isTwistLift_symm_iff hℓ).2 ?_⟩
@@ -355,8 +366,9 @@ theorem isTwistLift_symm_stripFiberConj_iff (hℓ : ℓ ≠ 0) {r : Icc a b ≃�
       stripFiberConj_data hr h.apply_add_period h.snd_apply_of_eq_left h.snd_apply_of_eq_right
     exact ⟨hd, hl, hr', h.strictAnti_fst_stripFiberConj_apply hr⟩
 
-/-- For a nonzero period and a strictly decreasing homeomorphism `r` of `[a, b]`, the conjugate of
-`F` by `I_r(x, y) = (x, r(y))` is a positive twist lift exactly when `F` is a negative one. -/
+/-- For a nonzero period and a strictly decreasing homeomorphism {lean}`r` of $`[a, b]`, the
+conjugate of {lean}`F` by $`I_r(x, y) = (x, r(y))` is a positive twist lift exactly when {lean}`F`
+is a negative one. -/
 theorem isTwistLift_stripFiberConj_iff (hℓ : ℓ ≠ 0) {r : Icc a b ≃ₜ Icc a b}
     (hr : StrictAnti r) : IsTwistLift ℓ (stripFiberConj r F) ↔ IsTwistLift ℓ F.symm := by
   simpa using isTwistLift_symm_stripFiberConj_iff (F := F.symm) hℓ hr

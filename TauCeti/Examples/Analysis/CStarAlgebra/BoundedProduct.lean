@@ -8,20 +8,24 @@ module
 public import Mathlib.Analysis.CStarAlgebra.CStarMatrix
 public import TauCeti.Analysis.Normed.Lp.C0Ideal
 
+set_option doc.verso true
+
 /-!
-# Norms in the quotient of a bounded product of C⋆-algebras by its `c₀` ideal
+# Norms in the quotient of a bounded product of C⋆-algebras by its $`c_0` ideal
 
-For a sequence `(A n)` of nonzero unital C⋆-algebras, the bounded product `lp A ∞` modulo its
-`c₀` ideal is a unital C⋆-algebra (`lp.inftyCStarAlgebra`, `TwoSidedIdeal.Quotient.cstarAlgebra`)
-whose norm is the limit superior of the coordinate norms (`lp.norm_mk_c0Ideal`). These examples
-evaluate that norm:
+For a sequence $`(A(n))` of nonzero unital C⋆-algebras, the bounded product $`lp A \infty` modulo
+its $`c_0` ideal is a unital C⋆-algebra
+({name (scope := "TauCeti.Analysis.CStarAlgebra.BoundedProduct")}`lp.inftyCStarAlgebra`,
+{name (scope := "TauCeti.Analysis.CStarAlgebra.Quotient")}`TwoSidedIdeal.Quotient.cstarAlgebra`)
+whose norm is the limit superior of the coordinate norms ({name}`lp.norm_mk_c0Ideal`). These
+examples evaluate that norm:
 
-* the unit `(1ₙ)` has quotient norm `1` (`lp.normOneClass_quotient_c0Ideal`), so the quotient is
-  nonzero;
-* for any bounded family `(aₙ)`, the family `(aₙ / (n + 1))` has quotient norm `0`.
+* the unit $`(1_n)` has quotient norm $`1` ({name}`lp.normOneClass_quotient_c0Ideal`), so the
+  quotient is nonzero;
+* for any bounded family $`(a_n)`, the family $`(a_n / (n + 1))` has quotient norm $`0`.
 
-In particular, for the matrix algebras `M_{n+1}`, the quotient `∏ₙ M_{n+1} / ⊕ₙ M_{n+1}` is
-nonzero.
+In particular, for the matrix algebras $`M_{n+1}`, the quotient
+$`\prod_n M_{n+1} / \bigoplus_n M_{n+1}` is nonzero.
 -/
 
 public section
@@ -50,7 +54,7 @@ example {A : ℕ → Type*} [∀ n, NonUnitalNormedRing (A n)] [∀ n, NormedSpa
   · exact lp.norm_apply_le_norm ENNReal.top_ne_zero a n
   · exact_mod_cast (Complex.norm_natCast (n + 1)).ge
 
-/-- **`∏ₙ M_{n+1} / ⊕ₙ M_{n+1}` is nonzero.** -/
+/-- *`∏ₙ M_{n+1} / ⊕ₙ M_{n+1}` is nonzero.* -/
 example : Nontrivial
     (lp (fun n : ℕ ↦ CStarMatrix (Fin (n + 1)) (Fin (n + 1)) ℂ) ∞ ⧸
       lp.c0Ideal fun n : ℕ ↦ CStarMatrix (Fin (n + 1)) (Fin (n + 1)) ℂ) :=

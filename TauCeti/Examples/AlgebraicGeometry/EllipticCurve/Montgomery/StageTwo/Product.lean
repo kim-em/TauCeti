@@ -7,14 +7,16 @@ module
 
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Montgomery.StageTwo.Product
 
+set_option doc.verso true
+
 /-!
 # Examples of batched stage-2 detection
 
-The distinguished point `T = (0, 0)` over `𝔽₇` is nonzero, but `[2]T = 0`.
-With stage-1 multiplier `M = 1` and `q = 1 + 1 = 2`, the baby and giant steps are both `T`.
-The representatives `(7, 1)` and `(0, 1)` modulo `35` give cross difference `7`.
+The distinguished point $`T = (0, 0)` over $`\mathbb{F}_7` is nonzero, but $`[2]T = 0`.
+With stage-1 multiplier $`M = 1` and $`q = 1 + 1 = 2`, the baby and giant steps are both $`T`.
+The representatives $`(7, 1)` and $`(0, 1)` modulo $`35` give cross difference $`7`.
 A batch containing this entry and a unit cross difference detects a proper factor.
-Adding a cross difference `5` instead masks both proper leaf gcds with product gcd `35`.
+Adding a cross difference $`5` instead masks both proper leaf gcds with product gcd $`35`.
 -/
 
 public section

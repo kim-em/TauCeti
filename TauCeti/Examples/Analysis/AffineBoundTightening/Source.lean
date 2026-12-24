@@ -12,14 +12,16 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 
+set_option doc.verso true
+
 /-!
 # Checks for bounded original-coordinate bound tightening
 
 These checks cover initialization with an inconsistent affine row, empty coordinate
 families, signed and zero coefficients, and a bounded original model with effective
-nonlinear and integer restrictions. The model minimizes `(x₀ - 1)² + x₁²` subject to
-`x₀ + x₁ ≤ 2`, `1 ≤ x₀² + x₁²`, and integer `x₀`, with initial bounds `[0, 2]²`.
-The point `(1, 0)` attains objective value zero and remains a minimizer at the actual
+nonlinear and integer restrictions. The model minimizes $`(x_0 - 1)^2 + x_1^2` subject to
+$`x_0 + x_1 \le 2`, $`1 \le x_0^2 + x_1^2`, and integer $`x_0`, with initial bounds $`[0, 2]^2`.
+The point $`(1, 0)` attains objective value zero and remains a minimizer at the actual
 endpoint limit. No LP feasibility result is used by these preservation checks, and no general
 attainment assertion is made.
 -/
@@ -33,22 +35,22 @@ namespace TauCeti.AffineBoundTightening.SourceExamples
 
 noncomputable section
 
-/-- The affine row `x₀ + x₁`. -/
+/-- The affine row $`x_0 + x_1`. -/
 def sumMatrix : Matrix (Fin 1) (Fin 2) ℝ := !![1, 1]
 
-/-- The initial joint box for `x₀ + x₁ ≤ 2` on `[0, 2]²`. -/
+/-- The initial joint box for $`x_0 + x_1 \le 2` on $`[0, 2]^2`. -/
 def initial : Raw 2 1 := sourceInitial sumMatrix ![2] ![0, 0] ![2, 2]
 
-/-- The nonlinear restriction `1 ≤ x₀² + x₁²`. -/
+/-- The nonlinear restriction $`1 \le x_0^2 + x_1^2`. -/
 def nonlinearRestriction : Set (Fin 2 → ℝ) := {x | 1 ≤ x 0 ^ 2 + x 1 ^ 2}
 
-/-- The original model retains the nonlinear restriction and integrality of `x₀`. -/
+/-- The original model retains the nonlinear restriction and integrality of $`x_0`. -/
 def feasible : Set (Fin 2 → ℝ) := sourceSet sumMatrix ![2] nonlinearRestriction {0}
 
-/-- The unchanged original objective has a zero-value minimizer at `(1, 0)`. -/
+/-- The unchanged original objective has a zero-value minimizer at $`(1, 0)`. -/
 def objective (x : Fin 2 → ℝ) : ℝ := (x 0 - 1) ^ 2 + x 1 ^ 2
 
-/-- The row interval for `x₀ + x₁ ≤ 2` on `[0, 2]²` initializes to `[0, 2]`. -/
+/-- The row interval for $`x_0 + x_1 \le 2` on $`[0, 2]^2` initializes to $`[0, 2]`. -/
 theorem initial_row : initial.1 (.inr 0) = 0 ∧ initial.2 (.inr 0) = 2 := by
   constructor
   · simp only [initial, sourceInitial_fst_inr, imageLo_def, Fin.sum_univ_two]
@@ -99,7 +101,7 @@ theorem no_rows_sourceSet_iff {n : ℕ} (A : Matrix (Fin 0) (Fin n) ℝ)
   · rintro ⟨he, hi⟩
     exact ⟨fun i => Fin.elim0 i, he, hi⟩
 
-/-- With no variables, initialization is ordered and its enclosed graph condition is `0 ≤ r`. -/
+/-- With no variables, initialization is ordered and its enclosed graph condition is $`0 \le r`. -/
 theorem no_variables_initial {m : ℕ} (A : Matrix (Fin m) (Fin 0) ℝ)
     (r : Fin m → ℝ) (l u x : Fin 0 → ℝ) :
     (sourceInitial A r l u).1 ≤ (sourceInitial A r l u).2 ∧
@@ -153,7 +155,7 @@ theorem empty_integers {n m : ℕ} (A : Matrix (Fin m) (Fin n) ℝ) (r : Fin m �
     x ∈ sourceSet A r extra ∅ ↔ A.mulVec x ≤ r ∧ x ∈ extra := by
   simp
 
-/-- The point `(1, 0)` satisfies every original restriction. -/
+/-- The point $`(1, 0)` satisfies every original restriction. -/
 theorem optimum_feasible : ![1, 0] ∈ feasible := by
   unfold feasible
   rw [mem_sourceSet]
@@ -166,7 +168,7 @@ theorem optimum_feasible : ![1, 0] ∈ feasible := by
     subst j
     exact ⟨1, by norm_num⟩
 
-/-- The point `(1, 0)` lies in the initial variable box. -/
+/-- The point $`(1, 0)` lies in the initial variable box. -/
 theorem optimum_in_initial_box : ![1, 0] ∈ Icc (![0, 0] : Fin 2 → ℝ) ![2, 2] := by
   constructor <;> intro j <;> fin_cases j <;> norm_num
 
@@ -181,7 +183,7 @@ theorem original_nonempty_run (k : ℕ) :
 theorem objective_nonneg (x : Fin 2 → ℝ) : 0 ≤ objective x := by
   exact add_nonneg (sq_nonneg _) (sq_nonneg _)
 
-/-- `(1, 0)` attains value zero for the original model, before and after the actual limit. -/
+/-- $`(1, 0)` attains value zero for the original model, before and after the actual limit. -/
 theorem attained_minimizer_preserved :
     (![1, 0] ∈ feasible ∩ Icc (![0, 0] : Fin 2 → ℝ) ![2, 2] ∧
       IsMinOn objective (feasible ∩ Icc ![0, 0] ![2, 2]) ![1, 0]) ∧
@@ -199,7 +201,8 @@ theorem attained_minimizer_preserved :
     nonlinearRestriction {0} objective original_nonempty_run
   exact ⟨hi, (hp.2.2.2 ![1, 0]).mpr hi, hz⟩
 
-/-- `(0, 0)` passes the affine, box and integer restrictions but fails the nonlinear restriction. -/
+/-- $`(0, 0)` passes the affine, box and integer restrictions but fails the nonlinear restriction.
+-/
 theorem nonlinear_restriction_effective :
     ![0, 0] ∈ sourceSet sumMatrix ![2] univ {0} ∩
       Icc (![0, 0] : Fin 2 → ℝ) ![2, 2] ∧ ![0, 0] ∉ nonlinearRestriction := by
@@ -213,7 +216,8 @@ theorem nonlinear_restriction_effective :
       exact ⟨0, by fin_cases j <;> norm_num⟩
   · constructor <;> intro j <;> fin_cases j <;> norm_num
 
-/-- `(1/2, 1)` passes the affine, box and nonlinear restrictions but fails integrality of `x₀`. -/
+/-- $`(1/2, 1)` passes the affine, box and nonlinear restrictions but fails integrality of $`x_0`.
+-/
 theorem integrality_effective :
     ![(1 / 2 : ℝ), 1] ∈ sourceSet sumMatrix ![2] nonlinearRestriction ∅ ∩
       Icc (![0, 0] : Fin 2 → ℝ) ![2, 2] ∧ ![(1 / 2 : ℝ), 1] ∉ feasible := by
@@ -255,7 +259,7 @@ namespace TauCeti.AffineBoundTightening.SourceInfeasibilityExamples
 
 noncomputable section
 
-/-- The row `x ≤ 0` with `x = 1` has an infeasible scalar LP and an empty bounded source set,
+/-- The row $`x \le 0` with $`x = 1` has an infeasible scalar LP and an empty bounded source set,
 independently of additional or designated-integer restrictions. -/
 theorem unit_row_singleton_conflict_infeasible_lp (extra : Set (Fin 1 → ℝ))
     (integers : Finset (Fin 1)) :
@@ -268,8 +272,8 @@ theorem unit_row_singleton_conflict_infeasible_lp (extra : Set (Fin 1 → ℝ))
     norm_num [q, A, imageLo_def, zLo_of_nonneg, Fin.sum_univ_one]
   exact ⟨hnone, sourceSet_inter_initial_eq_empty A ![0] ![1] ![1] extra integers hnone⟩
 
-/-- Taking the extra admissible set to be `∅` makes the source empty while the zero graph
-assignment remains scalar-feasible, with any designated integer coordinates. -/
+/-- Taking the extra admissible set to be {lean}`(∅ : Set (Fin 1 → ℝ))` makes the source empty while
+the zero graph assignment remains scalar-feasible, with any designated integer coordinates. -/
 theorem empty_extra_feasible_lp (integers : Finset (Fin 1)) :
     let A : Matrix (Fin 1) (Fin 1) ℝ := 0
     let q := sourceInitial A ![0] ![0] ![0]
@@ -285,10 +289,10 @@ theorem empty_extra_feasible_lp (integers : Finset (Fin 1)) :
   · rw [SourceExamples.empty_extra]
     simp
 
-/-- Native four-row lower variable endpoints, namely `(-1,-1,-1)`. -/
+/-- Native four-row lower variable endpoints, namely $`(-1,-1,-1)`. -/
 def equalityLower : Fin 3 → ℝ := fun j => Examples.fourRowBox.1 (.inl j)
 
-/-- Native four-row upper variable endpoints, namely `(1,1,1)`. -/
+/-- Native four-row upper variable endpoints, namely $`(1,1,1)`. -/
 def equalityUpper : Fin 3 → ℝ := fun j => Examples.fourRowBox.2 (.inl j)
 
 /-- Both actual inequality directions of each of the native four equalities. The first four
@@ -298,7 +302,7 @@ def equalityRows : Matrix (Fin 8) (Fin 3) ℝ :=
     (finSumFinEquiv (m := 4) (n := 4)).symm (Equiv.refl (Fin 3))
 
 /-- Caps for both inequality directions: the native upper row endpoints, then the negatives
-of the lower endpoints, giving `(0,0,0,1,0,0,0,-1)`. -/
+of the lower endpoints, giving $`(0,0,0,1,0,0,0,-1)`. -/
 def equalityCaps : Fin 8 → ℝ :=
   Fin.append (fun i => Examples.fourRowBox.2 (.inr i))
     (fun i => -Examples.fourRowBox.1 (.inr i))

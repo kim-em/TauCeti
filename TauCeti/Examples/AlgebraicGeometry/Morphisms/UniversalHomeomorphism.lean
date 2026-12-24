@@ -9,25 +9,35 @@ public import Mathlib.FieldTheory.Finite.GaloisField
 public import Mathlib.FieldTheory.PurelyInseparable.Basic
 public import TauCeti.AlgebraicGeometry.Morphisms.UniversalHomeomorphism
 public import TauCeti.AlgebraicGeometry.Morphisms.UniversallyInjective.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples of universal homeomorphisms
 
-This file tests the notion of universal homeomorphism of schemes against the standard examples
-and non-examples, using the integral criterion (Stacks 04DF)
-`isUniversalHomeomorphism_iff_isIntegralHom_universallyInjective_surjective` and the field-valued
-criterion `AlgebraicGeometry.UniversallyInjective.SpecMap_iff`.
+This file tests the notion of universal homeomorphism of schemes against the standard examples and
+non-examples, using the integral criterion (Stacks 04DF)
+{name (full := TauCeti.AlgebraicGeometry.isUniversalHomeomorphism_iff_isIntegralHom_universallyInjective_surjective)}`isUniversalHomeomorphism_iff_isIntegralHom_universallyInjective_surjective`
+and the field-valued criterion {name}`AlgebraicGeometry.UniversallyInjective.SpecMap_iff`.
 
-* For a field extension `L / K`, the morphism `Spec L ⟶ Spec K` is always a homeomorphism (both
-  spaces are points), but it is a universal homeomorphism iff `L / K` is purely inseparable. In
-  particular `Spec 𝔽_{p²} ⟶ Spec 𝔽_p` is a homeomorphism that is not a universal one.
-* For any commutative ring `k`, the morphism `Spec k[t] ⟶ Spec k[t², t³]` induced by the
-  inclusion `k[t², t³] ⊆ k[t]` is a universal homeomorphism. When `k` is a field, this is the
-  normalization of the cuspidal cubic. The setup (`Cusp.coordinateRing`, `Cusp.normalization`,
-  and the finiteness of `k[t]` over `k[t², t³]`) is shared with the cusp modification example.
-* The normalization `Spec k[t] ⟶ Spec k[t² - 1, t³ - t]` of the nodal cubic over a field in which
-  `2 ≠ 0` is not universally injective, hence not a universal homeomorphism: the two points
-  `t = 1` and `t = -1` lie over the node.
+* For a field extension $`L / K`, the morphism
+  $`\operatorname{Spec} L \longrightarrow \operatorname{Spec} K` is always a homeomorphism (both
+  spaces are points), but it is a universal homeomorphism iff $`L / K` is purely inseparable. In
+  particular
+  $`\operatorname{Spec} \mathbb{F}_{p^2} \longrightarrow \operatorname{Spec} \mathbb{F}_p` is a
+  homeomorphism that is not a universal one.
+* For any commutative ring $`k`, the morphism
+  $`\operatorname{Spec} k[t] \longrightarrow \operatorname{Spec} k[t^2, t^3]` induced by the
+  inclusion $`k[t^2, t^3] \subseteq k[t]` is a universal homeomorphism. When $`k` is a field, this
+  is the normalization of the cuspidal cubic. The setup
+  ({forward (full := TauCeti.AlgebraicGeometry.Cusp.coordinateRing)}`Cusp.coordinateRing`,
+  {forward (full := TauCeti.AlgebraicGeometry.Cusp.normalization)}`Cusp.normalization`, and the
+  finiteness of $`k[t]` over $`k[t^2, t^3]`) is shared with the cusp modification example.
+* The normalization
+  $`\operatorname{Spec} k[t] \longrightarrow \operatorname{Spec} k[t^2 - 1, t^3 - t]` of the nodal
+  cubic over a field in which $`2 \ne 0` is not universally injective, hence not a universal
+  homeomorphism: the two points $`t = 1` and $`t = -1` lie over the node.
 
 ## References
 
@@ -49,15 +59,17 @@ section Field
 
 variable (K L : Type u) [Field K] [Field L] [Algebra K L]
 
-/-- For a field extension `L / K`, the morphism `Spec L ⟶ Spec K` is a homeomorphism: both
-spaces are points. -/
+/-- For a field extension $`L / K`, the morphism
+$`\operatorname{Spec} L \longrightarrow \operatorname{Spec} K` is a homeomorphism: both spaces are
+points. -/
 theorem isHomeomorph_Spec_algebraMap :
     IsHomeomorph (Spec.map (CommRingCat.ofHom (algebraMap K L))) := by
   convert (Homeomorph.homeomorphOfUnique (Spec (.of L)) (Spec (.of K))).isHomeomorph
   exact Subsingleton.elim _ _
 
-/-- For a field extension `L / K`, the morphism `Spec L ⟶ Spec K` is a universal homeomorphism
-iff `L / K` is purely inseparable. -/
+/-- For a field extension $`L / K`, the morphism
+$`\operatorname{Spec} L \longrightarrow \operatorname{Spec} K` is a universal homeomorphism iff
+$`L / K` is purely inseparable. -/
 theorem isUniversalHomeomorphism_Spec_algebraMap_iff :
     IsUniversalHomeomorphism (Spec.map (CommRingCat.ofHom (algebraMap K L))) ↔
       IsPurelyInseparable K L := by
@@ -71,9 +83,10 @@ theorem isUniversalHomeomorphism_Spec_algebraMap_iff :
   · rw [IsIntegralHom.SpecMap_iff, CommRingCat.hom_ofHom]
     exact fun x ↦ Algebra.IsIntegral.isIntegral x
 
-/-- `Spec 𝔽_{p²} ⟶ Spec 𝔽_p` is a homeomorphism (see `isHomeomorph_Spec_algebraMap`) but not a
-universal homeomorphism: the extension `𝔽_{p²} / 𝔽_p` is separable of degree `2`, so it is not
-purely inseparable. -/
+/-- $`\operatorname{Spec} \mathbb{F}_{p^2} \longrightarrow \operatorname{Spec} \mathbb{F}_p` is a
+homeomorphism (see {name}`isHomeomorph_Spec_algebraMap`) but not a universal homeomorphism: the
+extension $`\mathbb{F}_{p^2} / \mathbb{F}_p` is separable of degree $`2`, so it is not purely
+inseparable. -/
 theorem not_isUniversalHomeomorphism_Spec_galoisField_two (p : ℕ) [Fact p.Prime] :
     ¬ IsUniversalHomeomorphism
       (Spec.map (CommRingCat.ofHom (algebraMap (ZMod p) (GaloisField p 2)))) := by
@@ -93,27 +106,28 @@ namespace Cusp
 
 variable (k : Type u) [CommRing k]
 
-/-- The subalgebra `k[t², t³]` of `k[t]`. When `k` is a field, this is the coordinate ring of the
-cuspidal cubic `y² = x³`. -/
+/-- The subalgebra $`k[t^2, t^3]` of $`k[t]`. When {lean}`k` is a field, this is the coordinate ring
+of the cuspidal cubic $`y^2 = x^3`. -/
 noncomputable abbrev coordinateRing : Subalgebra k k[X] := Algebra.adjoin k {(X : k[X]) ^ 2, X ^ 3}
 
-/-- The morphism `Spec k[t] ⟶ Spec k[t², t³]` induced by the inclusion `k[t², t³] ⊆ k[t]`. When
-`k` is a field, this is the normalization of the cuspidal cubic. -/
+/-- The morphism $`\operatorname{Spec} k[t] \longrightarrow \operatorname{Spec} k[t^2, t^3]` induced
+by the inclusion $`k[t^2, t^3] \subseteq k[t]`. When {lean}`k` is a field, this is the normalization
+of the cuspidal cubic. -/
 noncomputable abbrev normalization : Spec (.of k[X]) ⟶ Spec (.of (coordinateRing k)) :=
   Spec.map (CommRingCat.ofHom (algebraMap (coordinateRing k) k[X]))
 
-/-- `t²` as an element of `k[t², t³]`. -/
+/-- $`t^2` as an element of $`k[t^2, t^3]`. -/
 noncomputable def tSq : coordinateRing k := ⟨X ^ 2, Algebra.subset_adjoin (by simp)⟩
 
-/-- The element `tSq k` of `k[t², t³]` is `t²`. -/
+/-- The element {lean}`tSq k` of $`k[t^2, t^3]` is $`t^2`. -/
 @[simp]
 theorem coe_tSq : (tSq k : k[X]) = X ^ 2 := (rfl)
 
-/-- `t` is integral over `k[t², t³]`, since `t²` lies in `k[t², t³]`. -/
+/-- $`t` is integral over $`k[t^2, t^3]`, since $`t^2` lies in $`k[t^2, t^3]`. -/
 theorem isIntegral_X : IsIntegral (coordinateRing k) (X : k[X]) :=
   IsIntegral.of_pow two_pos (by simpa using isIntegral_algebraMap (A := k[X]) (x := tSq k))
 
-/-- `k[t]` is generated by `t` as a `k[t², t³]`-algebra. -/
+/-- $`k[t]` is generated by $`t` as a $`k[t^2, t^3]`-algebra. -/
 theorem adjoin_X_eq_top : Algebra.adjoin (coordinateRing k) {(X : k[X])} = ⊤ := by
   refine eq_top_iff.2 fun p _ ↦ ?_
   have : Algebra.adjoin k {(X : k[X])} ≤
@@ -122,7 +136,7 @@ theorem adjoin_X_eq_top : Algebra.adjoin (coordinateRing k) {(X : k[X])} = ⊤ :
   rw [Polynomial.adjoin_X] at this
   exact this Algebra.mem_top
 
-/-- `k[t]` is a finite `k[t², t³]`-module, generated by `1` and `t`. -/
+/-- $`k[t]` is a finite $`k[t^2, t^3]`-module, generated by $`1` and $`t`. -/
 instance : Module.Finite (coordinateRing k) k[X] := by
   refine ⟨?_⟩
   rw [← Algebra.top_toSubmodule, ← adjoin_X_eq_top k]
@@ -133,8 +147,9 @@ end Cusp
 variable (k : Type u) [CommRing k]
 
 open Cusp in
-/-- For every commutative ring `k`, the morphism `Spec k[t] ⟶ Spec k[t², t³]` induced by the
-inclusion `k[t², t³] ⊆ k[t]` is a universal homeomorphism. When `k` is a field, this is the
+/-- For every commutative ring {lean}`k`, the morphism
+$`\operatorname{Spec} k[t] \longrightarrow \operatorname{Spec} k[t^2, t^3]` induced by the inclusion
+$`k[t^2, t^3] \subseteq k[t]` is a universal homeomorphism. When {lean}`k` is a field, this is the
 normalization of the cuspidal cubic. -/
 theorem isUniversalHomeomorphism_cusp_normalization :
     IsUniversalHomeomorphism (Cusp.normalization k) := by
@@ -165,8 +180,10 @@ section Node
 
 variable (k : Type u) [Field k]
 
-/-- The normalization `Spec k[t] ⟶ Spec k[t² - 1, t³ - t]` of the nodal cubic is not universally
-injective when `2 ≠ 0` in `k`: the `k`-points `t = 1` and `t = -1` both lie over the node. -/
+/-- The normalization
+$`\operatorname{Spec} k[t] \longrightarrow \operatorname{Spec} k[t^2 - 1, t^3 - t]` of the nodal
+cubic is not universally injective when $`2 \ne 0` in {lean}`k`: the {lean}`k`-points $`t = 1` and
+$`t = -1` both lie over the node. -/
 theorem not_universallyInjective_node_normalization (h2 : (2 : k) ≠ 0) :
     ¬ UniversallyInjective (Spec.map (CommRingCat.ofHom
       (algebraMap (Algebra.adjoin k {(X : k[X]) ^ 2 - 1, X ^ 3 - X}) k[X]))) := by
@@ -182,8 +199,9 @@ theorem not_universallyInjective_node_normalization (h2 : (2 : k) ≠ 0) :
   simp only [AlgHom.toRingHom_eq_coe, RingHom.coe_coe, aeval_X] at h1
   exact h2 (by linear_combination h1)
 
-/-- The normalization `Spec k[t] ⟶ Spec k[t² - 1, t³ - t]` of the nodal cubic is not a universal
-homeomorphism when `2 ≠ 0` in `k`. -/
+/-- The normalization
+$`\operatorname{Spec} k[t] \longrightarrow \operatorname{Spec} k[t^2 - 1, t^3 - t]` of the nodal
+cubic is not a universal homeomorphism when $`2 \ne 0` in {lean}`k`. -/
 theorem not_isUniversalHomeomorphism_node_normalization (h2 : (2 : k) ≠ 0) :
     ¬ IsUniversalHomeomorphism (Spec.map (CommRingCat.ofHom
       (algebraMap (Algebra.adjoin k {(X : k[X]) ^ 2 - 1, X ^ 3 - X}) k[X]))) :=

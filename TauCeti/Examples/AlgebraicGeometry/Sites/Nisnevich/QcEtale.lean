@@ -11,16 +11,23 @@ public import TauCeti.AlgebraicGeometry.Sites.Nisnevich.QcEtale.Sheaf
 public import TauCeti.RingTheory.Etale.Field
 
 import TauCeti.CategoryTheory.Sites.Sieves.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for the quasi-compact small Nisnevich site
 
-The identity of `X` and the empty étale `X`-scheme are objects of `X.QcEtale`, and the empty sieve
-covers the empty object. Over a quasi-separated scheme every representable presheaf on `X.QcEtale`
-is a sheaf. For an étale field extension `k → K` of degree other than `1` the morphism
-`Spec K ⟶ Spec k` is an object of `(Spec k).QcEtale` whose generated sieve does not cover the final
-object, since `k → K` is not an isomorphism on residue fields; in particular this holds for
-`Spec ℂ ⟶ Spec ℝ`.
+The identity of $`X` and the empty étale $`X`-scheme are objects of
+{name}`AlgebraicGeometry.Scheme.QcEtale` of $`X`, and the empty sieve covers the empty object.
+Over a quasi-separated scheme every representable presheaf on
+{name}`AlgebraicGeometry.Scheme.QcEtale` of $`X` is a sheaf. For an étale field extension $`k \to K`
+of degree other than $`1` the morphism
+$`\operatorname{Spec} K \longrightarrow \operatorname{Spec} k` is an object of
+{name}`AlgebraicGeometry.Scheme.QcEtale` of $`\operatorname{Spec} k` whose generated sieve does
+not cover the final object, since $`k \to K` is not an isomorphism on residue
+fields; in particular this holds for
+$`\operatorname{Spec} \mathbb{C} \longrightarrow \operatorname{Spec} \mathbb{R}`.
 -/
 
 open CategoryTheory Limits AlgebraicGeometry TauCeti.AlgebraicGeometry.Scheme Module
@@ -33,11 +40,11 @@ namespace TauCeti.Examples.QcEtale
 
 variable (X : Scheme.{u})
 
-/-- The identity of `X`, as an object of `X.QcEtale`. -/
+/-- The identity of {lean}`X`, as an object of {lean}`X.QcEtale`. -/
 noncomputable def idObj : X.QcEtale :=
   Scheme.QcEtale.mk (𝟙 X)
 
-/-- The empty étale `X`-scheme, as an object of `X.QcEtale`. -/
+/-- The empty étale {lean}`X`-scheme, as an object of {lean}`X.QcEtale`. -/
 noncomputable def emptyObj : X.QcEtale :=
   have : QuasiCompact (Scheme.emptyTo X) := ⟨fun _ _ _ ↦ (Set.toFinite _).isCompact⟩
   Scheme.QcEtale.mk (Scheme.emptyTo X)
@@ -61,13 +68,14 @@ example (U : X.QcEtale) : Presieve.IsSheaf X.qcNisnevichTopology (yoneda.obj U) 
 
 variable (k K : Type u) [Field k] [Field K] [Algebra k K] [Algebra.Etale k K]
 
-/-- `Spec K ⟶ Spec k` for an étale field extension, as an object of `(Spec k).QcEtale`. -/
+/-- $`\operatorname{Spec} K \longrightarrow \operatorname{Spec} k` for an étale field extension, as
+an object of {forward_lean}`(Spec k).QcEtale`. -/
 noncomputable def specObj : (Spec (.of k)).QcEtale :=
   have := quasiCompact_of_compactSpace (Spec.map (CommRingCat.ofHom (algebraMap k K)))
   Scheme.QcEtale.mk (Spec.map (CommRingCat.ofHom (algebraMap k K)))
 
-/-- The structure morphism of `specObj k K`, as a morphism of `(Spec k).QcEtale` to the final
-object. -/
+/-- The structure morphism of {lean}`specObj k K`, as a morphism of {forward_lean}`(Spec k).QcEtale`
+to the final object. -/
 noncomputable def specHom : specObj k K ⟶ idObj (Spec (.of k)) :=
   Scheme.QcEtale.homMk (MorphismProperty.Over.homMk (Spec.map (CommRingCat.ofHom (algebraMap k K)))
     (Category.comp_id _) trivial)

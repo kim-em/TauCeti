@@ -8,34 +8,42 @@ module
 import TauCeti.AlgebraicGeometry.EllipticCurve.Montgomery.Pair
 import Mathlib.Data.ZMod.Basic
 
+set_option doc.verso true
+
 /-!
 # Examples of raw projective pairs
 
-Over `ℚ`, the pairs `(2, 4)` and `(1, 2)` have cross difference `2 · 2 - 1 · 4 = 0`, differ by
-the scalar `2`, and define the same point of the projective line.
+Over $`\mathbb{Q}`, the pairs $`(2, 4)` and $`(1, 2)` have cross difference
+$`2 \cdot 2 - 1 \cdot 4 = 0`, differ by the scalar $`2`, and define the same point of the projective
+line.
 
-The zero pair `(0, 0)` has vanishing cross difference with every pair. In particular `(1, 0)`
-and `(0, 1)`, which stand for infinity and for `0` and have cross difference `1`, are both
-related to `(0, 0)`: vanishing of the cross difference is not transitive through the zero pair,
-which is why `Pair.cross_eq_zero_trans` asks for a nonzero middle pair and why `(0, 0)` is not a
-point of the projective line.
+The zero pair $`(0, 0)` has vanishing cross difference with every pair. In particular $`(1, 0)` and
+$`(0, 1)`, which stand for infinity and for $`0` and have cross difference $`1`, are both related to
+$`(0, 0)`: vanishing of the cross difference is not transitive through the zero pair, which is why
+{name (full := TauCeti.Montgomery.Pair.cross_eq_zero_trans)}`Pair.cross_eq_zero_trans` asks for a
+nonzero middle pair and why $`(0, 0)` is not a point of the projective line.
 
-Over `ZMod 15`, scaling `(1, 1)` by the non-unit `5` gives `(5, 5)`. Its cross difference with
-`(1, 1)` vanishes, yet its reduction modulo `5` is the zero pair while that of `(1, 1)` is not:
-over a ring, projective equivalence of raw pairs is scaling by a unit, which preserves vanishing
-cross differences by `Pair.smul_cross_eq_zero_iff` and reduces to a unit modulo every prime
-divisor. Scaling `(1, 1)` by the unit `2` keeps its reduction modulo `5` nonzero.
+Over {lean}`ZMod 15`, scaling $`(1, 1)` by the non-unit $`5` gives $`(5, 5)`. Its cross difference
+with $`(1, 1)` vanishes, yet its reduction modulo $`5` is the zero pair while that of $`(1, 1)` is
+not: over a ring, projective equivalence of raw pairs is scaling by a unit, which preserves
+vanishing cross differences by
+{name (full := TauCeti.Montgomery.Pair.smul_cross_eq_zero_iff)}`Pair.smul_cross_eq_zero_iff` and
+reduces to a unit modulo every prime divisor. Scaling $`(1, 1)` by the unit $`2` keeps its reduction
+modulo $`5` nonzero.
 
-Over a domain such as `ℤ`, nonzero pairs with vanishing cross difference have simultaneously
-vanishing first fields (`Pair.x_eq_zero_iff_of_cross_eq_zero`), simultaneously vanishing second
-fields (`Pair.z_eq_zero_iff_of_cross_eq_zero`), and the same vanishing-cross-difference relation
-(`Pair.cross_eq_zero_congr`). Over `ZMod 6`, zero divisors break these equivalences even for
-nonzero pairs.
+Over a domain such as $`\mathbb{Z}`, nonzero pairs with vanishing cross difference have
+simultaneously vanishing first fields
+({name (full := TauCeti.Montgomery.Pair.x_eq_zero_iff_of_cross_eq_zero)}`Pair.x_eq_zero_iff_of_cross_eq_zero`),
+simultaneously vanishing second fields
+({name (full := TauCeti.Montgomery.Pair.z_eq_zero_iff_of_cross_eq_zero)}`Pair.z_eq_zero_iff_of_cross_eq_zero`),
+and the same vanishing-cross-difference relation
+({name (full := TauCeti.Montgomery.Pair.cross_eq_zero_congr)}`Pair.cross_eq_zero_congr`). Over
+{lean}`ZMod 6`, zero divisors break these equivalences even for nonzero pairs.
 -/
 
 namespace TauCeti.Montgomery
 
-/-! ### Proportional pairs over `ℚ` -/
+/-! ## Proportional pairs over $`\mathbb{Q}` -/
 
 -- `(2, 4)` and `(1, 2)` satisfy `2 · 2 = 1 · 4`.
 example : (⟨2, 4⟩ : Pair ℚ).cross ⟨1, 2⟩ = 0 := by
@@ -69,7 +77,7 @@ example : ¬ ∀ p q r : Pair ℚ, p.cross q = 0 → q.cross r = 0 → p.cross r
   have := h ⟨1, 0⟩ 0 ⟨0, 1⟩ (Pair.cross_zero _) (Pair.zero_cross _)
   norm_num [Pair.cross_def] at this
 
-/-! ### Scaling by a non-unit over `ZMod 15` -/
+/-! ### Scaling by a non-unit over {lean}`ZMod 15` -/
 
 -- Scaling `(1, 1)` by `5` gives `(5, 5)`, which has vanishing cross difference with `(1, 1)`.
 example : (5 : ZMod 15) • (⟨1, 1⟩ : Pair (ZMod 15)) = ⟨5, 5⟩ ∧

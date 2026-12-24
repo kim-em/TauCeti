@@ -6,21 +6,27 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.InnerProductSpace.HodgeStar.Kahler.Maclaurin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks: the Maclaurin form inequality
 
-On a complex inner product space `E` of dimension `n`, with `ω` the Kähler form of
-multiplication by `i`, the Maclaurin form inequality
-`(β ^ n / ω ^ n) ^ (1 / n) ≤ (β ^ k ∧ ω ^ (n - k) / ω ^ n) ^ (1 / k)`
-(`TauCeti.AlmostComplexStructure.wedgePow_div_rpow_le_wedge_wedgePow_wedgePow_div_rpow`) is
-checked in two cases, on a tuple `v` with `ω ^ n (v) ≠ 0`:
+On a complex inner product space $`E` of dimension $`n`, with $`\omega` the Kähler form of
+multiplication by $`i`, the Maclaurin form inequality
+$`(\beta^n / \omega^n)^{1 / n} \le (\beta^k \land \omega^{n - k} / \omega^n)^{1 / k}`
+({name}`TauCeti.AlmostComplexStructure.wedgePow_div_rpow_le_wedge_wedgePow_wedgePow_div_rpow`) is
+checked in two cases, on a tuple $`v` with $`\omega^n (v) \ne 0`:
 
-* `n = 2`, `k = 1` and `λ[β] = (4, 1)`: the left side is `(4 · 1) ^ (1 / 2) = 2` and the right
-  side is `(4 + 1) / 2 = 5 / 2` (`wedgePow_two_div_rpow_eq_two`,
-  `wedge_wedgePow_one_wedgePow_one_div_eq`, `maclaurin_sides_eq_two_and_five_div_two`);
-* `β = ω`, any `1 ≤ k ≤ n`: both sides are `1`, so the inequality is an equality
-  (`wedgePow_kahlerForm_div_rpow_eq_one`, `wedge_wedgePow_kahlerForm_wedgePow_div_rpow_eq_one`).
+* $`n = 2`, $`k = 1` and $`\lambda[\beta] = (4, 1)`: the left side is $`(4 \cdot 1)^{1 / 2} = 2` and
+  the right side is $`(4 + 1) / 2 = 5 / 2`
+  ({forward (full := TauCeti.Examples.KahlerMaclaurin.wedgePow_two_div_rpow_eq_two)}`wedgePow_two_div_rpow_eq_two`,
+  {forward (full := TauCeti.Examples.KahlerMaclaurin.wedge_wedgePow_one_wedgePow_one_div_eq)}`wedge_wedgePow_one_wedgePow_one_div_eq`,
+  {forward (full := TauCeti.Examples.KahlerMaclaurin.maclaurin_sides_eq_two_and_five_div_two)}`maclaurin_sides_eq_two_and_five_div_two`);
+* $`\beta = \omega`, any $`1 \le k \le n`: both sides are $`1`, so the inequality is an equality
+  ({forward (full := TauCeti.Examples.KahlerMaclaurin.wedgePow_kahlerForm_div_rpow_eq_one)}`wedgePow_kahlerForm_div_rpow_eq_one`,
+  {forward (full := TauCeti.Examples.KahlerMaclaurin.wedge_wedgePow_kahlerForm_wedgePow_div_rpow_eq_one)}`wedge_wedgePow_kahlerForm_wedgePow_div_rpow_eq_one`).
 -/
 
 public section
@@ -42,7 +48,7 @@ variable {β : E [⋀^Fin 2]→L[ℝ] ℝ} (hβ : ∀ u v : E, β ![I • u, I �
   (hv : (alternatingFormEquiv E 2 (ofComplexModule E).kahlerForm).wedgePow 2 v ≠ 0)
 include hβ hev hv
 
-/-- For `λ[β] = (4, 1)` in complex dimension two, `(β ^ 2 / ω ^ 2) ^ (1 / 2) = 2`. -/
+/-- For $`\lambda[\beta] = (4, 1)` in complex dimension two, $`(\beta^2 / \omega^2)^{1 / 2} = 2`. -/
 theorem wedgePow_two_div_rpow_eq_two :
     (β.wedgePow 2 v /
         (alternatingFormEquiv E 2 (ofComplexModule E).kahlerForm).wedgePow 2 v) ^
@@ -52,7 +58,8 @@ theorem wedgePow_two_div_rpow_eq_two :
     ← Real.rpow_mul (by norm_num)]
   norm_num
 
-/-- For `λ[β] = (4, 1)` in complex dimension two, `β ∧ ω / ω ^ 2 = 5 / 2`. -/
+/-- For $`\lambda[\beta] = (4, 1)` in complex dimension two,
+$`\beta \land \omega / \omega^2 = 5 / 2`. -/
 theorem wedge_wedgePow_one_wedgePow_one_div_eq :
     wedge (β.wedgePow 1) ((alternatingFormEquiv E 2 (ofComplexModule E).kahlerForm).wedgePow 1)
         (v ∘ Fin.cast (by omega)) /
@@ -61,7 +68,8 @@ theorem wedge_wedgePow_one_wedgePow_one_div_eq :
     normalizedEsymm_def, MvPolynomial.esymm_one]
   norm_num [Fin.sum_univ_two]
 
-/-- **The Maclaurin form inequality at `λ[β] = (4, 1)`, `k = 1`, `n = 2`** reads `2 ≤ 5 / 2`. -/
+/-- *The Maclaurin form inequality at $`\lambda[\beta] = (4, 1)`, $`k = 1`, $`n = 2`* reads
+$`2 \le 5 / 2`. -/
 theorem maclaurin_sides_eq_two_and_five_div_two :
     (β.wedgePow 2 v /
         (alternatingFormEquiv E 2 (ofComplexModule E).kahlerForm).wedgePow 2 v) ^
@@ -84,8 +92,8 @@ variable {n : ℕ} (hn : finrank ℂ E = n) (v : Fin (2 * n) → E)
   (hv : (alternatingFormEquiv E 2 (ofComplexModule E).kahlerForm).wedgePow n v ≠ 0)
 include hv
 
-/-- For `β = ω`, the left side `(ω ^ n / ω ^ n) ^ (1 / n)` of the Maclaurin form inequality is
-`1`. -/
+/-- For $`\beta = \omega`, the left side $`(\omega^n / \omega^n)^{1 / n}` of the Maclaurin form
+inequality is $`1`. -/
 theorem wedgePow_kahlerForm_div_rpow_eq_one :
     ((alternatingFormEquiv E 2 (ofComplexModule E).kahlerForm).wedgePow n v /
         (alternatingFormEquiv E 2 (ofComplexModule E).kahlerForm).wedgePow n v) ^
@@ -93,8 +101,8 @@ theorem wedgePow_kahlerForm_div_rpow_eq_one :
   rw [div_self hv, Real.one_rpow]
 
 include hn in
-/-- For `β = ω`, the right side `(ω ^ k ∧ ω ^ l / ω ^ n) ^ (1 / k)` of the Maclaurin form
-inequality is `1`, so the inequality is an equality. -/
+/-- For $`\beta = \omega`, the right side $`(\omega^k \land \omega^l / \omega^n)^{1 / k}` of the
+Maclaurin form inequality is $`1`, so the inequality is an equality. -/
 theorem wedge_wedgePow_kahlerForm_wedgePow_div_rpow_eq_one {k l : ℕ} (hkl : k + l = n) :
     (wedge ((alternatingFormEquiv E 2 (ofComplexModule E).kahlerForm).wedgePow k)
           ((alternatingFormEquiv E 2 (ofComplexModule E).kahlerForm).wedgePow l)

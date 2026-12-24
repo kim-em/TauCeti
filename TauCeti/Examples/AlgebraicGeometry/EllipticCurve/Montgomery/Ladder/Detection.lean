@@ -7,6 +7,9 @@ module
 
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Montgomery.Ladder.Detection
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Montgomery.Suyama.Point
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples of Montgomery ladder reduction and factor detection
@@ -14,16 +17,18 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Montgomery.Suyama.Point
 These examples exercise modular reduction of binary Montgomery ladder derivations and the
 resulting stage-1 and stage-2 gcd certificates:
 
-* Reduction modulo divisors via `ZMod.castHom`, pushing a ladder derivation over `ZMod 35` to
-  both `ZMod 5` and `ZMod 7`, preserving modular subtraction, and contrasting valid quotient
-  maps with the empty hom-set `ZMod 35 →+* ZMod 3`.
-* All three stage-1 gcd outcomes (`5`, `1`, and `35`) on the single curve `(A, B, N, D) =
-  (0, 1, 2, 4)` modulo `35` from the starting pair `(22, 1)` at indices `m = 2, 3, 4`.
-* Odd-index detection at `m = 1` through the distinguished two-torsion point `(0, 0)` even when
-  its order `2` does not divide `m`, together with characteristic-two coverage modulo `6`.
-* A two-stage computation modulo `35` on `(A, B, N, D) = (1, 1, 3, 4)` from `(3, 1)` where
-  stage 1 (`M = 2`) yields `gcd = 1` and stage 2 (`q = 2`) isolates the proper factor `7`.
-* Division-free stage-1 detection from Suyama's polynomial seed `(u³, v³)` over `ZMod n`.
+* Reduction modulo divisors via {name}`ZMod.castHom`, pushing a ladder derivation over
+  {lean}`ZMod 35` to both {lean}`ZMod 5` and {lean}`ZMod 7`, preserving modular subtraction, and
+  contrasting valid quotient maps with the empty hom-set {lean}`ZMod 35 →+* ZMod 3`.
+* All three stage-1 gcd outcomes ($`5`, $`1`, and $`35`) on the single curve
+  $`(A, B, N, D) = (0, 1, 2, 4)` modulo $`35` from the starting pair $`(22, 1)` at indices
+  $`m = 2, 3, 4`.
+* Odd-index detection at $`m = 1` through the distinguished two-torsion point $`(0, 0)` even when
+  its order $`2` does not divide $`m`, together with characteristic-two coverage modulo $`6`.
+* A two-stage computation modulo $`35` on $`(A, B, N, D) = (1, 1, 3, 4)` from $`(3, 1)` where
+  stage 1 ($`M = 2`) yields $`\gcd = 1` and stage 2 ($`q = 2`) isolates the proper factor $`7`.
+* Division-free stage-1 detection from Suyama's polynomial seed $`(u^3, v^3)` over
+  {forward_lean}`ZMod n`.
 -/
 
 public section

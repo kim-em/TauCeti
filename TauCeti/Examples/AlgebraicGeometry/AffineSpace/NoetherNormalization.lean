@@ -11,24 +11,29 @@ import TauCeti.Examples.RingTheory.NoetherNormalization
 import TauCeti.RingTheory.MvPolynomial.Basic
 import TauCeti.RingTheory.MvPolynomial.Ideal
 
+set_option doc.verso true
+
 /-!
 # Examples of geometric linear Noether normalization on affine spaces
 
-* **Standard affine space:** evaluating at the standard indeterminates `MvPolynomial.X` and
+* *Standard affine space:* evaluating at the standard indeterminates {name}`MvPolynomial.X` and
   composing with the identity linear map recovers the canonical isomorphism
-  `(SpecIso n (.of R)).inv : Spec (.of (MvPolynomial n R)) ⟶ 𝔸(n; Spec (.of R))`.
-* **Quotient presentations of closed subschemes:** for any proper ideal `I ≠ ⊤` in
-  `MvPolynomial n k` over an infinite field `k`, the residue classes of `X` embed
-  `Spec (.of (MvPolynomial n k ⧸ I))` as a closed subscheme of `𝔸(n; Spec (.of k))` admitting a
-  finite surjective `k`-linear projection onto `𝔸(ULift (Fin d); Spec (.of k))` with
-  `ringKrullDim (MvPolynomial n k ⧸ I) = d`.
-* **Explicit projection of a nonreduced axis:** over *any* field `k`, the coordinate projection
-  `!![1, 0]` sends the doubled axis `Spec (.of (k[X₀, X₁] ⧸ (X₁²))) ↪ 𝔸²_k` via a finite
-  surjective morphism onto `𝔸¹_k`.
-* **Closed immersion of the origin:** for the closed point
-  `homOfAlgebra k (0 : n → k) : Spec (.of k) ⟶ 𝔸(n; Spec (.of k))` over an infinite field `k`,
-  `exists_linear_normalization_of_isFinite` produces a normalizing projection onto a
-  zero-dimensional affine space (`d = 0`).
+  $`\operatorname{SpecIso}(n, R)^{-1} : \operatorname{Spec}(\operatorname{MvPolynomial}(n, R)) \longrightarrow \mathbb{A}(n; \operatorname{Spec}(R))`.
+* *Quotient presentations of closed subschemes:* for any proper ideal $`I \ne \top` in
+  $`\operatorname{MvPolynomial}(n, k)` over an infinite field $`k`, the residue classes of $`X`
+  embed $`\operatorname{Spec}(\operatorname{MvPolynomial}(n, k) / I)` as a closed subscheme of
+  $`\mathbb{A}(n; \operatorname{Spec}(k))` admitting a finite surjective $`k`-linear projection onto
+  $`\mathbb{A}(\operatorname{ULift}(\operatorname{Fin}(d)); \operatorname{Spec}(k))` with
+  $`\operatorname{ringKrullDim}(\operatorname{MvPolynomial}(n, k) / I) = d`.
+* *Explicit projection of a nonreduced axis:* over _any_ field $`k`, the coordinate projection
+  {lean}`!![1, 0]` sends the doubled axis
+  $`\operatorname{Spec}(k[X_0, X_1] / (X_1^2)) \hookrightarrow \mathbb{A}^2_k` via a finite
+  surjective morphism onto $`\mathbb{A}^1_k`.
+* *Closed immersion of the origin:* for the closed point
+  $`\operatorname{homOfAlgebra}(k, 0) : \operatorname{Spec}(k) \longrightarrow \mathbb{A}(n; \operatorname{Spec}(k))`,
+  with $`0 : n \to k` over an infinite field $`k`,
+  {name (full := AlgebraicGeometry.AffineSpace.exists_linear_normalization_of_isFinite)}`exists_linear_normalization_of_isFinite`
+  produces a normalizing projection onto a zero-dimensional affine space ($`d = 0`).
 -/
 
 public section

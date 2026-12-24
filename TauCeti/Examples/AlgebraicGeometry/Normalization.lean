@@ -9,6 +9,8 @@ import TauCeti.AlgebraicGeometry.Normalization.Modification
 import TauCeti.AlgebraicGeometry.Normalization.Regular
 import TauCeti.RingTheory.Nagata
 
+set_option doc.verso true
+
 /-!
 # Examples of finite normalizations
 

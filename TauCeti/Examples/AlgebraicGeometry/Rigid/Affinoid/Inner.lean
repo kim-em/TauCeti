@@ -8,13 +8,16 @@ module
 public import TauCeti.AlgebraicGeometry.Rigid.Affinoid.Inner
 public import TauCeti.RingTheory.Affinoid.Subdomain.Laurent
 
+set_option doc.verso true
+
 /-!
 # Inner subdomains of the closed unit disc
 
-A closed disc `{|T| ≤ |c|⁻¹}` of radius less than one, presented as the Laurent domain
-`{|c T| ≤ 1}`, is relatively compact in the closed unit disc over `K`: the identity presentation
-of `K⟨T⟩` already has its variable bounded by `|c|⁻¹ < 1` there. The unit disc itself is not
-inner in itself over `K`, whereas the one-point space `Sp K` is, being finite over `K`.
+A closed disc $`\{|T| \le |c|^{-1}\}` of radius less than one, presented as the Laurent domain
+$`\{|c T| \le 1\}`, is relatively compact in the closed unit disc over $`K`: the identity
+presentation of $`K\langle T\rangle` already has its variable bounded by $`|c|^{-1} < 1` there. The
+unit disc itself is not inner in itself over $`K`, whereas the one-point space
+$`\operatorname{Sp} K` is, being finite over $`K`.
 -/
 
 public section

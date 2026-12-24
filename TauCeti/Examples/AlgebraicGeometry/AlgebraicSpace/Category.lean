@@ -8,14 +8,18 @@ module
 import Mathlib.FieldTheory.Galois.Basic
 import TauCeti.AlgebraicGeometry.AlgebraicSpace.Category
 
+set_option doc.verso true
+
 /-!
 # Examples for the category of algebraic spaces
 
 The embedded empty scheme is initial and the embedded spectrum of the integers is terminal, so
-`Hom(h_∅, F)` and `Hom(F, h_{Spec ℤ})` are points for every algebraic space `F`, whereas there is
-no morphism from the spectrum of a field to the empty scheme. Since the embedding of schemes is
-fully faithful, the endomorphisms of `h_{Spec K}` over `h_{Spec ℚ}` for a quadratic extension `K/ℚ`,
-which is necessarily Galois, are exactly the images of the two Galois automorphisms of `K`.
+$`\operatorname{Hom}(h_\emptyset, F)` and
+$`\operatorname{Hom}(F, h_{\operatorname{Spec} \mathbb{Z}})` are points for every algebraic space
+$`F`, whereas there is no morphism from the spectrum of a field to the empty scheme. Since the
+embedding of schemes is fully faithful, the endomorphisms of $`h_{\operatorname{Spec} K}` over
+$`h_{\operatorname{Spec} \mathbb{Q}}` for a quadratic extension $`K/\mathbb{Q}`, which is
+necessarily Galois, are exactly the images of the two Galois automorphisms of $`K`.
 -/
 
 open CategoryTheory Limits Opposite AlgebraicGeometry TauCeti.AlgebraicGeometry Spaces AlgSpace

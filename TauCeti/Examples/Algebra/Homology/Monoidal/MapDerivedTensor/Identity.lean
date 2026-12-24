@@ -7,15 +7,18 @@ module
 
 public import TauCeti.Algebra.Homology.Monoidal.KFlat.MapDerivedTensor.Identity
 
+set_option doc.verso true
+
 /-!
 # Identity check for the canonical derived tensor comparison
 
-All three examples take the structural cochain comparison
-`TauCeti.cochainTensorIdIso.hom` as input. For this input, the identity functor's canonical
-comparison agrees with the identifications induced by `mapDerivedCategoryIdIso`, using the named
-library identity law. Pointwise K-flat replacements, without a functorial choice, also verify its
-invertibility. The replacement check adapts
-[Tau Ceti PR #47483](https://github.com/TauCetiProject/TauCeti/pull/47483).
+All three examples take the structural cochain comparison the forward morphism hom of
+{name}`TauCeti.cochainTensorIdIso` as input. For this input, the identity functor's canonical
+comparison agrees with the identifications induced by
+{name (full := CategoryTheory.Functor.mapDerivedCategoryIdIso)}`mapDerivedCategoryIdIso`, using the
+named library identity law. Pointwise K-flat replacements, without a functorial choice, also verify
+its invertibility. The replacement check adapts [Tau Ceti PR
+#47483](https://github.com/TauCetiProject/TauCeti/pull/47483).
 -/
 
 public section

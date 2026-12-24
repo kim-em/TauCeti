@@ -8,13 +8,19 @@ module
 import TauCeti.Algebra.Homology.SpectralObject.ConvergingSpectralSequence
 import TauCeti.Algebra.Homology.SpectralObject.Zero
 
+set_option doc.verso true
+
 /-!
 # The morphism to the zero spectral object is a morphism of converging structures
 
-For a spectral object `X` indexed by `EInt` with convergence bounds in every degree of `I`, the
-morphism `toZero X : X ⟶ zero C EInt` induces, through `weaklyConvergingSpectralSequenceMap`, a
-morphism from the weakly converging spectral sequence of `X` to that of the zero spectral object,
-whose convergence bounds come from `hasConvergenceBounds_zero`.
+For a spectral object $`X` indexed by {name}`EInt` with convergence bounds in every degree of $`I`,
+the morphism
+$`\operatorname{toZero}(X) : X \longrightarrow \operatorname{zero}(C, \operatorname{EInt})` induces,
+through
+{name (full := CategoryTheory.Abelian.SpectralObject.weaklyConvergingSpectralSequenceMap)}`weaklyConvergingSpectralSequenceMap`,
+a morphism from the weakly converging spectral sequence of $`X` to that of the zero spectral object,
+whose convergence bounds come from
+{name (full := CategoryTheory.Abelian.SpectralObject.hasConvergenceBounds_zero)}`hasConvergenceBounds_zero`.
 -/
 
 namespace TauCeti.Examples

@@ -9,20 +9,24 @@ public import Mathlib.Analysis.Calculus.BumpFunction.Basic
 public import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 public import TauCeti.Analysis.PDE.Incompressible.Convective.Basic
 import TauCeti.Topology.Algebra.Module.Trace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The convective form does not vanish on a diagonal without `div u = 0`
+# The convective form does not vanish on a diagonal without $`\operatorname{div}(u) = 0`
 
-Let `E` be a finite-dimensional real inner product space of dimension `d`. For a divergence-free
-field `u` the convective form satisfies `b(u, v, v) = ∫ ⟪(u · ∇) v, v⟫ = 0`
-(`TauCeti.IsSolenoidalOn.integral_inner_apply_self_eq_zero`). In general
-`b(u, v, v) = -½ ∫ (div u) ‖v‖²`
-(`TauCeti.HasWeakDivergenceOn.integral_inner_apply_self`). This file evaluates the form for a
-smooth cutoff `u(x) = χ(x) x` of the field `u(x) = x`, whose divergence is `d`. If `v` is supported
-in the ball where `χ = 1`, then `b(u, v, v) = -(d / 2) ∫ ‖v‖²`
-(`ContDiffBump.integral_inner_fderiv_smul_self`). This is nonzero unless `d = 0` or `v = 0`
-(`TauCeti.exists_integral_inner_fderiv_apply_self_ne_zero`), so `div u = 0` is needed even for
-smooth compactly supported fields.
+Let $`E` be a finite-dimensional real inner product space of dimension $`d`. For a divergence-free
+field $`u` the convective form satisfies
+$`b(u, v, v) = \int \langle (u \cdot \nabla) v, v \rangle = 0`
+({name}`TauCeti.IsSolenoidalOn.integral_inner_apply_self_eq_zero`). In general
+$`b(u, v, v) = -\frac{1}{2} \int (\operatorname{div} u) \|v\|^2`
+({name}`TauCeti.HasWeakDivergenceOn.integral_inner_apply_self`). This file evaluates the form for a
+smooth cutoff $`u(x) = \chi(x) x` of the field $`u(x) = x`, whose divergence is $`d`. If $`v` is
+supported in the ball where $`\chi = 1`, then $`b(u, v, v) = -(d / 2) \int \|v\|^2`
+({forward}`ContDiffBump.integral_inner_fderiv_smul_self`). This is nonzero unless $`d = 0` or
+$`v = 0` ({forward}`TauCeti.exists_integral_inner_fderiv_apply_self_ne_zero`), so
+$`\operatorname{div}(u) = 0` is needed even for smooth compactly supported fields.
 -/
 
 public section
@@ -34,8 +38,9 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
   [NormedAddCommGroup F] [InnerProductSpace ℝ F]
 
-/-- **The convective form of the cut-off field `u(x) = χ(x) x`.** If the `C¹` field `v` is supported
-in the ball where the bump function `χ` is `1`, then `∫ ⟪(u · ∇) v, v⟫ = -(d / 2) ∫ ‖v‖²`. -/
+/-- *The convective form of the cut-off field $`u(x) = \chi(x) x`.* If the $`C^1` field {lean}`v` is
+supported in the ball where the bump function {lean}`χ` is $`1`, then
+$`\int \langle (u \cdot \nabla) v, v \rangle = -(d / 2) \int \|v\|^2`. -/
 theorem ContDiffBump.integral_inner_fderiv_smul_self [CompleteSpace F]
     (χ : ContDiffBump (0 : E)) {v : E → F}
     (hv : ContDiff ℝ 1 v) (hsupp : Function.support v ⊆ ball 0 χ.rIn) :
@@ -71,8 +76,9 @@ theorem ContDiffBump.integral_inner_fderiv_smul_self [CompleteSpace F]
 
 namespace TauCeti
 
-/-- **`b(u, v, v) = 0` fails without `div u = 0`.** On a space of positive dimension there are
-smooth compactly supported fields `u` and `v` with `∫ ⟪(u · ∇) v, v⟫ ≠ 0`. -/
+/-- *$`b(u, v, v) = 0` fails without $`\operatorname{div}(u) = 0`.* On a space of positive dimension
+there are smooth compactly supported fields $`u` and $`v` with
+$`\int \langle (u \cdot \nabla) v, v \rangle \ne 0`. -/
 theorem exists_integral_inner_fderiv_apply_self_ne_zero [Nontrivial E] [Nontrivial F]
     [CompleteSpace F] (μ : Measure E) [μ.IsAddHaarMeasure] :
     ∃ (u : E → E) (v : E → F), ContDiff ℝ ∞ u ∧ HasCompactSupport u ∧ ContDiff ℝ ∞ v ∧

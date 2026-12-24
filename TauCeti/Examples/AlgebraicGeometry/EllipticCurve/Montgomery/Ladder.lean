@@ -10,26 +10,30 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.Montgomery.Ladder
 import Mathlib.Algebra.Field.ZMod
 import TauCeti.Examples.AlgebraicGeometry.EllipticCurve.Montgomery.CurveX3AddX
 
+set_option doc.verso true
+
 /-!
 # Examples of the odd Montgomery-ladder step and scalar-multiple sequences
 
-On `y² = x³ + x` over `𝔽₇`, starting from `P = (3, 3)` of order `8`, the even and odd ladder
-relations (`double` and `diffAdd`) certify that `[1..8]P` have projective `x`-coordinates
-`(3 : 1), (1 : 1), (5 : 1), (0 : 1), (5 : 1), (1 : 1), (3 : 1), (1 : 0)`, and differential
-addition of the coordinate pairs of `[2]P`, `P` and `P` is nonzero and represents `5`. Modulo
-`35`, applying `diffAdd` to `(21, 25)`, `(22, 1)` and `(22, 1)` produces `(1, 8)` with
-`gcd(8, 35) = 1`; its reductions modulo `5` and `7` represent `[3](2, 0) = (2, 0)` over `𝔽₅` and
-`[3](1, 3) = (1, 4)` over `𝔽₇`.
+On $`y^2 = x^3 + x` over $`\mathbb{F}_7`, starting from $`P = (3, 3)` of order $`8`, the even and
+odd ladder relations ({name}`TauCeti.Montgomery.double` and {name}`TauCeti.Montgomery.diffAdd`)
+certify that $`[1..8]P` have projective $`x`-coordinates
+$`(3 : 1), (1 : 1), (5 : 1), (0 : 1), (5 : 1), (1 : 1), (3 : 1), (1 : 0)`, and differential addition
+of the coordinate pairs of $`[2]P`, $`P` and $`P` is nonzero and represents $`5`. Modulo $`35`,
+applying {name}`TauCeti.Montgomery.diffAdd` to $`(21, 25)`, $`(22, 1)` and $`(22, 1)` produces
+$`(1, 8)` with $`\gcd(8, 35) = 1`; its reductions modulo $`5` and $`7` represent
+$`[3](2, 0) = (2, 0)` over $`\mathbb{F}_5` and $`[3](1, 3) = (1, 4)` over $`\mathbb{F}_7`.
 
-On `y² = x³ + x` over `𝔽₅`, the point `(2, 0)` is a non-distinguished point of order two.
-The odd step is nonzero for every index at this base point, not just at points of odd order.
-In contrast, at the distinguished point `(0, 0)` it is always zero; its multiples alternate
-between that point and infinity, and already at `k = 0` the sum `[1]T₀ + [0]T₀ = T₀` is nonzero
-while `diffAdd` degenerates to `(0, 0)`. The alternation remains valid in characteristic two.
+On $`y^2 = x^3 + x` over $`\mathbb{F}_5`, the point $`(2, 0)` is a non-distinguished point of order
+two. The odd step is nonzero for every index at this base point, not just at points of odd order. In
+contrast, at the distinguished point $`(0, 0)` it is always zero; its multiples alternate between
+that point and infinity, and already at $`k = 0` the sum $`[1]T_0 + [0]T_0 = T_0` is nonzero while
+{name}`TauCeti.Montgomery.diffAdd` degenerates to $`(0, 0)`. The alternation remains valid in
+characteristic two.
 
 ## References
 
-* P. L. Montgomery, *Speeding the Pollard and elliptic curve methods of factorization*,
+* P. L. Montgomery, _Speeding the Pollard and elliptic curve methods of factorization_,
   Math. Comp. 48 (1987), 243–264, §10.3.1, p. 261: the binary ladder relations.
 -/
 

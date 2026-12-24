@@ -8,18 +8,23 @@ module
 public import TauCeti.AlgebraicGeometry.Sites.Etale.Cover.Action
 import TauCeti.Examples.AlgebraicGeometry.Sites.Proetale.Empty
 
+set_option doc.verso true
+
 /-!
 # Automorphisms of a cover of the empty scheme
 
-A check for the action `a^♮` of an endomorphism of a cover on étale cohomology
-(`AlgebraicGeometry.Scheme.Hom.smallEtaleCoverAction`): for the empty scheme `Y`, every étale
-cohomology group of every abelian sheaf on `Y` is zero, so the action `a^♮` of an endomorphism `a`
-of a cover `p : Y ⟶ X` is the unique map, both zero and the identity.
+A check for the action $`a^\natural` of an endomorphism of a cover on étale cohomology
+({name}`AlgebraicGeometry.Scheme.Hom.smallEtaleCoverAction`): for the empty scheme $`Y`, every étale
+cohomology group of every abelian sheaf on $`Y` is zero, so the action $`a^\natural` of an
+endomorphism $`a` of a cover $`p : Y \longrightarrow X` is the unique map, both zero and the
+identity.
 
 Every object of the small étale site of the empty scheme is covered by the empty sieve, so every
-sheaf on it is terminal (`TauCeti.Examples.ProetaleEmpty.isTerminalEtaleSheaf`), hence a zero
-object whenever the coefficients have zero morphisms (`IsTerminal.isZero`), and the cohomology of
-a zero sheaf vanishes (`Sheaf.subsingleton_H_of_isZero`).
+sheaf on it is terminal ({name}`TauCeti.Examples.ProetaleEmpty.isTerminalEtaleSheaf`), hence a zero
+object whenever the coefficients have zero morphisms
+({name (full := CategoryTheory.Limits.IsTerminal.isZero)}`IsTerminal.isZero`), and the cohomology of
+a zero sheaf vanishes
+({name (full := CategoryTheory.Sheaf.subsingleton_H_of_isZero)}`Sheaf.subsingleton_H_of_isZero`).
 -/
 
 public section
@@ -48,14 +53,14 @@ theorem subsingleton_H (F : Sheaf (Scheme.smallEtaleTopology Y) AddCommGrpCat.{u
 variable {X : Scheme.{u}} (p : Y ⟶ X) (a : Y ⟶ Y) (ha : a ≫ p = p)
   (F : Sheaf (Scheme.smallEtaleTopology X) AddCommGrpCat.{u}) (n : ℕ)
 
-/-- For a cover by the empty scheme, `a^♮` is zero. -/
+/-- For a cover by the empty scheme, $`a^\natural` is zero. -/
 theorem smallEtaleCoverAction_eq_zero : p.smallEtaleCoverAction a ha F n = 0 := by
   have := subsingleton_H ((p.smallEtalePullback AddCommGrpCat.{u}).obj F) n
   ext x
   exact Subsingleton.elim _ _
 
-/-- For a cover by the empty scheme, `a^♮` is also the identity: on the zero group the zero map
-and the identity agree. -/
+/-- For a cover by the empty scheme, $`a^\natural` is also the identity: on the zero group the zero
+map and the identity agree. -/
 theorem smallEtaleCoverAction_eq_id : p.smallEtaleCoverAction a ha F n = AddMonoidHom.id _ := by
   have := subsingleton_H ((p.smallEtalePullback AddCommGrpCat.{u}).obj F) n
   ext x

@@ -7,37 +7,42 @@ module
 
 public import TauCeti.Analysis.PDE.Parabolic.Holder.SeparatedSolution
 import TauCeti.Analysis.InnerProductSpace.Laplacian.PlaneWave
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Separated solutions along the method-of-continuity path from `Δ` to `2 Δ`
+# Separated solutions along the method-of-continuity path from $`\Delta` to $`2 \Delta`
 
-The Cauchy problem `∂ₜu - aⁱʲ ∂ᵢ∂ⱼu - bⁱ ∂ᵢu - c u = f`, `u(·, 0) = g` on `ℝⁿ × [0, T]` is solved
-in `C_b^{2+α,1+α/2}` by the method of continuity, starting from the heat operator `∂ₜ - Δ`
-(`TauCeti.ParabolicC2HolderSpace.euclideanInitialDataCLE`). This file follows the simplest such
-path, the scalar coefficients `a = θ I`, `1 ≤ θ ≤ 2`, from the heat operator to `∂ₜ - 2 Δ`, on
-explicit solutions.
+The Cauchy problem $`\partial_t u - a^{ij} \partial_i \partial_j u - b^i \partial_i u - c u = f`, $`u(\cdot, 0) = g` on
+$`\mathbb{R}^n \times [0, T]` is solved in $`C_b^{2+\alpha,1+\alpha/2}` by the method of continuity,
+starting from the heat operator $`\partial_t - \Delta`
+({name}`TauCeti.ParabolicC2HolderSpace.euclideanInitialDataCLE`). This file follows the simplest
+such path, the scalar coefficients $`a = \theta I`, $`1 \le \theta \le 2`, from the heat operator to
+$`\partial_t - 2 \Delta`, on explicit solutions.
 
-The solutions are separated maps `(x, t) ↦ exp (-μ t) g x`: when `θ Δg = -μ g`, the solution of
-`∂ₜu - θ Δu = 0`, `u(·, 0) = g` is the separated map
-(`TauCeti.ParabolicC2HolderSpace.euclideanInitialDataCLE_symm_zero_eq_separatedMap`), whose norm is
-bounded through `max (1, μ)` alone (`TauCeti.ParabolicC2HolderSpace.norm_separatedMap_le`).
+The solutions are separated maps $`(x, t) \mapsto \exp(-\mu t) g(x)`: when $`\theta \Delta g = -\mu g`, the solution of
+$`\partial_t u - \theta \Delta u = 0`, $`u(\cdot, 0) = g` is the separated map
+({name}`TauCeti.ParabolicC2HolderSpace.euclideanInitialDataCLE_symm_zero_eq_separatedMap`), whose
+norm is bounded through $`\max (1, \mu)` alone
+({name}`TauCeti.ParabolicC2HolderSpace.norm_separatedMap_le`).
 
-For the plane wave `g = cos ⟪ξ, ·⟫`, with `Δg = -‖ξ‖² g`, this gives the solutions
-`u_θ(x, t) = exp (-θ ‖ξ‖² t) cos ⟪ξ, x⟫` of `∂ₜu - θ Δu = 0`, `u(·, 0) = cos ⟪ξ, ·⟫`, along the
-whole path `1 ≤ θ ≤ 2`, and their norms are bounded uniformly in `θ` (in the namespace
-`TauCeti.Examples.ParabolicContinuityPath`,
-`exists_forall_euclideanInitialDataCLE_symm_apply_eq_and_norm_le`).
-On the line with `ξ = 1` these are `e^{-θ t} cos x`, and at `θ = 2` the solution of
-`∂ₜu - 2 ∂ₓ²u = 0`, `u(·, 0) = cos`, is `e^{-2t} cos x`. A uniform bound along the path is what
-the a priori estimate of the method of continuity provides
-(`TauCeti.ParabolicC2HolderSpace.exists_norm_euclideanInitialDataCLE_symm_le`); here it is computed
-directly on the solutions.
+For the plane wave $`g = \cos \langle \xi, \cdot \rangle`, with $`\Delta g = -\|\xi\|^2 g`, this gives the solutions
+$`u_\theta(x, t) = \exp(-\theta \|\xi\|^2 t) \cos \langle \xi, x \rangle` of $`\partial_t u - \theta \Delta u = 0`, $`u(\cdot, 0) = \cos \langle \xi, \cdot \rangle`, along the
+whole path $`1 \le \theta \le 2`, and their norms are bounded uniformly in $`\theta` (in the
+namespace {name}`TauCeti.Examples.ParabolicContinuityPath`,
+{forward (full := TauCeti.Examples.ParabolicContinuityPath.exists_forall_euclideanInitialDataCLE_symm_apply_eq_and_norm_le)}`exists_forall_euclideanInitialDataCLE_symm_apply_eq_and_norm_le`).
+On the line with $`\xi = 1` these are $`e^{-\theta t} \cos x`, and at $`\theta = 2` the solution of
+$`\partial_t u - 2 \partial_x^2 u = 0`, $`u(\cdot, 0) = \cos`, is $`e^{-2t} \cos x`. A uniform bound along the path is
+what the a priori estimate of the method of continuity provides
+({name}`TauCeti.ParabolicC2HolderSpace.exists_norm_euclideanInitialDataCLE_symm_le`); here it is
+computed directly on the solutions.
 
 ## References
 
-* A. Lunardi, *Linear and nonlinear diffusion problems*, Cortona lecture notes, 2004,
+* A. Lunardi, _Linear and nonlinear diffusion problems_, Cortona lecture notes, 2004,
   Corollary 4.2.10 (the Cauchy problem in parabolic Hölder spaces by the method of continuity).
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 5.2 (the method of continuity).
 -/
 
@@ -56,11 +61,12 @@ section Euclidean
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- **The plane waves along the method-of-continuity path.** Let `ξ ∈ ℝⁿ` and let
-`g ∈ C_b^{2,α}(ℝⁿ)` be the plane wave `cos ⟪ξ, ·⟫`. Along the path of coefficients `a = θ I`,
-`1 ≤ θ ≤ 2`, from the heat operator `∂ₜ - Δ` to `∂ₜ - 2 Δ`, the solution of `∂ₜu - θ Δu = 0`,
-`u(·, 0) = g` is `exp (-θ ‖ξ‖² t) cos ⟪ξ, x⟫`, and the norms of these solutions in
-`C_b^{2+α,1+α/2}(ℝⁿ × [0, T])` are bounded by one constant. -/
+/-- *The plane waves along the method-of-continuity path.* Let $`\xi \in \mathbb{R}^n` and let
+$`g \in C_b^{2,\alpha}(\mathbb{R}^n)` be the plane wave $`\cos \langle \xi, \cdot \rangle`. Along the path of coefficients
+$`a = \theta I`, $`1 \le \theta \le 2`, from the heat operator $`\partial_t - \Delta` to $`\partial_t - 2 \Delta`, the solution
+of $`\partial_t u - \theta \Delta u = 0`, $`u(\cdot, 0) = g` is $`\exp(-\theta \|\xi\|^2 t) \cos \langle \xi, x \rangle`, and the norms of these
+solutions in $`C_b^{2+\alpha,1+\alpha/2}(\mathbb{R}^n \times [0, T])` are bounded by one constant.
+-/
 theorem exists_forall_euclideanInitialDataCLE_symm_apply_eq_and_norm_le (hα₀ : 0 < α)
     (hα₁ : α < 1) (ξ : EuclideanSpace ℝ ι) {g : CkHolderSpace 2 α (EuclideanSpace ℝ ι) ℝ}
     (hg : ⇑g = fun x ↦ cos ⟪ξ, x⟫) :

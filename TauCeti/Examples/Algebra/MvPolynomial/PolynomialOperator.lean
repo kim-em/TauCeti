@@ -7,17 +7,20 @@ module
 
 import TauCeti.Algebra.MvPolynomial.PolynomialOperator
 
+set_option doc.verso true
+
 /-!
-# Checks for the polynomial `sl₂`-operators
+# Checks for the polynomial $`sl_2`-operators
 
-In two variables `x = X 0` and `y = X 1`, the raising operator is `E = x ∂_y`, the lowering
-operator is `F = y ∂_x`, and `H = x ∂_x - y ∂_y`. The values below fix these conventions in low
-degree: `E` raises towards the `x`-end of a weight string and `F` lowers towards the `y`-end, both
-kill constants, and the total operators on a tensor product act on both factors by the Leibniz
-rule.
+In two variables $`x = X(0)` and $`y = X(1)`, the raising operator is $`E = x \partial_y`, the
+lowering operator is $`F = y \partial_x`, and $`H = x \partial_x - y \partial_y`. The values below
+fix these conventions in low degree: $`E` raises towards the $`x`-end of a weight string and $`F`
+lowers towards the $`y`-end, both kill constants, and the total operators on a tensor product act on
+both factors by the Leibniz rule.
 
-In bidegree `(1, 1)` the total raising operator kills `x ⊗ x` and `x ⊗ y - y ⊗ x`, sends `y ⊗ y`
-to `x ⊗ y + y ⊗ x`, and sends the symmetric tensor `x ⊗ y + y ⊗ x` to `2 (x ⊗ x)`.
+In bidegree $`(1, 1)` the total raising operator kills $`x \otimes x` and
+$`x \otimes y - y \otimes x`, sends $`y \otimes y` to $`x \otimes y + y \otimes x`, and sends the
+symmetric tensor $`x \otimes y + y \otimes x` to $`2 (x \otimes x)`.
 -/
 
 open MvPolynomial TensorProduct
@@ -26,7 +29,7 @@ namespace TauCeti.PolynomialOperatorChecks
 
 variable {R : Type*} [CommRing R]
 
-/-! ### One factor -/
+/-! ## One factor -/
 
 /-- `E` and `F` kill the constants. -/
 example : polynomialOperator R (0 : Fin 2) 1 1 = 0 ∧ polynomialOperator R (1 : Fin 2) 0 1 = 0 :=

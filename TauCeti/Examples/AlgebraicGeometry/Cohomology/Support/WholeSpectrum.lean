@@ -9,18 +9,22 @@ public import TauCeti.AlgebraicGeometry.Cohomology.Support
 public import TauCeti.AlgebraicGeometry.Modules.Unit
 public import TauCeti.Examples.Algebra.Homology.LocalCohomology.DegreeZero
 
-/-!
-# Example: geometric and native `H⁰` differ on a non-Noetherian ring
+set_option doc.verso true
 
-Let `k` be a nonzero commutative ring, `A = k[x₀, x₁, …] ⧸ (x_j ^ (j + 2))` and
-`I = (x₀, x₁, …)` (`TauCeti.LocalCohomologyDegreeZeroExample.TruncatedRing`, `ideal`). Every `x_j`
-is nilpotent, so `V(I) = Spec A`, and the geometric degree-zero cohomology with supports in `V(I)`
-is `H⁰_{V(I)}(Spec A, 𝒪) = Γ(Spec A, 𝒪) = A ≠ 0`
-(`Scheme.Modules.cohomologyWithSupportZeroLinearEquivOfEqUniv`). The native local cohomology
-`H⁰_I(A)`, the `I`-power torsion of `A`, vanishes
-(`TauCeti.LocalCohomologyDegreeZeroExample.isZero_localCohomology_zero`), and `A` is not
-Noetherian (`TauCeti.LocalCohomologyDegreeZeroExample.not_isNoetherianRing`), so the geometric and
-native degree-zero groups cannot be identified without a hypothesis such as Noetherianity.
+/-!
+# Example: geometric and native $`H^0` differ on a non-Noetherian ring
+
+Let $`k` be a nonzero commutative ring, $`A = k[x_0, x_1, \ldots] / (x_j^{j + 2})` and
+$`I = (x_0, x_1, \ldots)` ({name}`TauCeti.LocalCohomologyDegreeZeroExample.TruncatedRing`,
+{name (full := TauCeti.LocalCohomologyDegreeZeroExample.ideal)}`ideal`). Every $`x_j` is nilpotent,
+so $`V(I) = \operatorname{Spec} A`, and the geometric degree-zero cohomology with supports in
+$`V(I)` is
+$`H^0_{V(I)}(\operatorname{Spec} A, \mathcal{O}) = \Gamma(\operatorname{Spec} A, \mathcal{O}) = A \ne 0`
+({name (full := AlgebraicGeometry.Scheme.Modules.cohomologyWithSupportZeroLinearEquivOfEqUniv)}`Scheme.Modules.cohomologyWithSupportZeroLinearEquivOfEqUniv`).
+The native local cohomology $`H^0_I(A)`, the $`I`-power torsion of $`A`, vanishes
+({name}`TauCeti.LocalCohomologyDegreeZeroExample.isZero_localCohomology_zero`), and $`A` is not
+Noetherian ({name}`TauCeti.LocalCohomologyDegreeZeroExample.not_isNoetherianRing`), so the geometric
+and native degree-zero groups cannot be identified without a hypothesis such as Noetherianity.
 -/
 
 public section
@@ -33,12 +37,14 @@ universe u
 
 variable (k : Type u) [CommRing k]
 
-/-- The zero locus `V(I) = Spec A` of `I = (x₀, x₁, …)` in `Spec A`, as a closed subset. -/
+/-- The zero locus $`V(I) = \operatorname{Spec} A` of $`I = (x_0, x_1, \ldots)` in
+$`\operatorname{Spec} A`, as a closed subset. -/
 noncomputable abbrev zeroLocusIdeal : Closeds (Spec (.of (TruncatedRing k))) :=
   ⟨PrimeSpectrum.zeroLocus (ideal k : Set (TruncatedRing k)), PrimeSpectrum.isClosed_zeroLocus _⟩
 
-/-- **Geometric `H⁰_{V(I)}(Spec A, 𝒪) = A`.** Since `V(I)` is all of `Spec A`, the degree-zero
-cohomology of the structure sheaf with supports in `V(I)` is the ring `A` of global functions. -/
+/-- *Geometric $`H^0_{V(I)}(\operatorname{Spec} A, \mathcal{O}) = A`.* Since $`V(I)` is all of
+$`\operatorname{Spec} A`, the degree-zero cohomology of the structure sheaf with supports in $`V(I)`
+is the ring $`A` of global functions. -/
 noncomputable def cohomologyWithSupportZeroAddEquiv :
     (Scheme.Modules.unit (Spec (.of (TruncatedRing k)))).cohomologyWithSupport
       (zeroLocusIdeal k) ⊤ 0 ≃+ TruncatedRing k :=
@@ -56,8 +62,8 @@ lemma cohomologyWithSupportZeroAddEquiv_apply
           (zeroLocus_ideal (k := k)) x) :=
   (rfl)
 
-/-- **Geometric `H⁰_{V(I)}(Spec A, 𝒪) ≠ 0`** for a nonzero ring `k`, whereas the native `H⁰_I(A)`
-vanishes (`isZero_localCohomology_zero`). -/
+/-- *Geometric $`H^0_{V(I)}(\operatorname{Spec} A, \mathcal{O}) \ne 0`* for a nonzero ring
+{lean}`k`, whereas the native $`H^0_I(A)` vanishes ({name}`isZero_localCohomology_zero`). -/
 theorem nontrivial_cohomologyWithSupport_zero [Nontrivial k] :
     Nontrivial ((Scheme.Modules.unit (Spec (.of (TruncatedRing k)))).cohomologyWithSupport
       (zeroLocusIdeal k) ⊤ 0) := by

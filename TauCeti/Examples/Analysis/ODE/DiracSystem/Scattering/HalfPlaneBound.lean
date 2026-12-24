@@ -9,21 +9,24 @@ public import TauCeti.Analysis.ODE.DiracSystem.Scattering.TransmissionLimit
 import TauCeti.Analysis.ODE.DiracSystem.Scattering.Constant
 import TauCeti.Analysis.ODE.DiracSystem.Scattering.RealPotential.Basic
 import TauCeti.Analysis.SpecialFunctions.Hyperbolic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Checks: the half-plane bound for the indicator potential `1_[0, T]`
+# Checks: the half-plane bound for the indicator potential $`1_{[0, T]}`
 
-For the potential `q = 1_[0, T]`, `T ≥ 0`:
+For the potential $`q = 1_{[0, T]}`, $`T \ge 0`:
 
-* **Compact support.** The infinite-time transmission coefficient is the one at time `T`,
-  `a(∞, z) = a(T, z)` on the closed upper half-plane, and both are those of the constant
-  potential `1` (`TauCeti.Examples.DiracHalfPlaneBound.diracScatteringALimit_indicator`).
-* **The half-plane bound.** `log |a(T, iy)| ≤ ‖q‖² / y = T / y` for every `y > 0`
-  (`TauCeti.Examples.DiracHalfPlaneBound.log_norm_diracScatteringA_indicator_le`).
-* **The bound degenerates as `y → 0`.** On the real axis, `|a(T, 0)| = cosh T`
-  (`TauCeti.Examples.DiracHalfPlaneBound.norm_diracScatteringA_indicator_zero`), so
-  `log |a(T, 0)| = log cosh T` is unbounded in `T`
-  (`TauCeti.Examples.DiracHalfPlaneBound.tendsto_log_norm_diracScatteringA_indicator_zero`).
+* *Compact support.* The infinite-time transmission coefficient is the one at time $`T`,
+  $`a(\infty, z) = a(T, z)` on the closed upper half-plane, and both are those of the constant
+  potential $`1` ({forward}`TauCeti.Examples.DiracHalfPlaneBound.diracScatteringALimit_indicator`).
+* *The half-plane bound.* $`\log |a(T, iy)| \le \|q\|^2 / y = T / y` for every $`y > 0`
+  ({forward}`TauCeti.Examples.DiracHalfPlaneBound.log_norm_diracScatteringA_indicator_le`).
+* *The bound degenerates as $`y \to 0`.* On the real axis, $`|a(T, 0)| = \cosh T`
+  ({forward}`TauCeti.Examples.DiracHalfPlaneBound.norm_diracScatteringA_indicator_zero`), so
+  $`\log |a(T, 0)| = \log \cosh T` is unbounded in $`T`
+  ({forward}`TauCeti.Examples.DiracHalfPlaneBound.tendsto_log_norm_diracScatteringA_indicator_zero`).
 -/
 
 public section
@@ -32,7 +35,9 @@ open Complex Filter MeasureTheory Set Topology
 
 namespace TauCeti.Examples.DiracHalfPlaneBound
 
-/-- **Compact support.** For `q = 1_[0, T]`, `a(∞, z) = a(T, z)` on the closed upper half-plane. -/
+/-- *Compact support.* For $`q = 1_{[0, T]}`, $`a(\infty, z) = a(T, z)` on the closed upper
+half-plane.
+-/
 theorem diracScatteringALimit_indicator {T : ℝ} (hT : 0 ≤ T) {z : ℂ} (hz : 0 ≤ z.im) :
     diracScatteringALimit ((Icc 0 T).indicator fun _ ↦ 1) z =
       diracScatteringA (fun _ ↦ 1) T z := by
@@ -42,7 +47,7 @@ theorem diracScatteringALimit_indicator {T : ℝ} (hT : 0 ≤ T) {z : ℂ} (hz :
   filter_upwards [ae_restrict_mem measurableSet_Ioi] with s hs
   exact indicator_of_notMem (fun h : s ∈ Icc 0 T ↦ (not_le.2 (mem_Ioi.1 hs)) h.2) _
 
-/-- **The half-plane bound.** For `q = 1_[0, T]`, `log |a(T, iy)| ≤ ‖q‖² / y = T / y`. -/
+/-- *The half-plane bound.* For $`q = 1_{[0, T]}`, $`\log |a(T, iy)| \le \|q\|^2 / y = T / y`. -/
 theorem log_norm_diracScatteringA_indicator_le {T y : ℝ} (hT : 0 ≤ T) (hy : 0 < y) :
     Real.log ‖diracScatteringA ((Icc 0 T).indicator fun _ ↦ 1) T (y * I)‖ ≤ T / y := by
   rw [diracScatteringA_indicator hT]
@@ -54,14 +59,14 @@ theorem log_norm_diracScatteringA_indicator_le {T y : ℝ} (hT : 0 ≤ T) (hy : 
   rw [hnorm, mul_I_im, ofReal_re] at h
   exact h
 
-/-- On the real axis, `|a(T, 0)| = cosh T` for `q = 1_[0, T]`. -/
+/-- On the real axis, $`|a(T, 0)| = \cosh T` for $`q = 1_{[0, T]}`. -/
 theorem norm_diracScatteringA_indicator_zero {T : ℝ} (hT : 0 ≤ T) :
     ‖diracScatteringA ((Icc 0 T).indicator fun _ ↦ 1) T 0‖ = Real.cosh T := by
   rw [diracScatteringA_indicator hT, diracScatteringA_const_zero]
   simp [-ofReal_cosh, (Real.cosh_pos T).le]
 
-/-- **The bound degenerates as `y → 0`.** For `q = 1_[0, T]`, `log |a(T, 0)| = log cosh T` tends
-to infinity with `T`, although `log |a(T, iy)| ≤ T / y` for every `y > 0`. -/
+/-- *The bound degenerates as $`y \to 0`.* For $`q = 1_{[0, T]}`, $`\log |a(T, 0)| = \log \cosh T`
+tends to infinity with $`T`, although $`\log |a(T, iy)| \le T / y` for every $`y > 0`. -/
 theorem tendsto_log_norm_diracScatteringA_indicator_zero :
     Tendsto (fun T : ℝ ↦ Real.log ‖diracScatteringA ((Icc 0 T).indicator fun _ ↦ 1) T 0‖) atTop
       atTop := by

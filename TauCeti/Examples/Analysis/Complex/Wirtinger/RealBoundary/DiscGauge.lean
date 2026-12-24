@@ -9,10 +9,12 @@ public import TauCeti.Analysis.Complex.Wirtinger.RealBoundary.DiscGauge
 public import TauCeti.Analysis.Sobolev.LipschitzDomain.Examples.Disc
 public import TauCeti.Analysis.Sobolev.W1p.Infinity
 
+set_option doc.verso true
+
 /-!
 # Endpoint checks for the real-trace disc kernel
 
-At exponent one the perturbed equation with `t = 1` has a nonzero Sobolev solution with zero
+At exponent one the perturbed equation with $`t = 1` has a nonzero Sobolev solution with zero
 imaginary frontier trace. At exponent two the constant one leaves the kernel under any nonzero
 perturbation.
 At exponent infinity the distance to the complement vanishes on the unit circle and gives an
@@ -36,8 +38,8 @@ example : ∃ u : RealTracePair 1, u ≠ 0 ∧ Solves 1 u ∧
   exact ⟨u, hu, hs, hv,
     (W1p.mem_w1p0Submodule_iff_complexUnitDiscFrontierTraceL_eq_zero _ u.2.val).1 u.2.property⟩
 
-/-- For `t ≠ 0` the constant section one is not a solution: its conjugate derivative is `0`,
-not `-t`. -/
+/-- For $`t \ne 0` the constant section one is not a solution: its conjugate derivative is $`0`,
+not $`-t`. -/
 theorem not_solves_constantOne {t : ℝ} (ht : t ≠ 0) : ¬ Solves t (constantOne (p := 2)) := by
   intro h
   have he := ((solves_zero_iff _).1 (solves_zero_constantOne (p := 2))).ae_eq ((solves_iff _ _).1 h)

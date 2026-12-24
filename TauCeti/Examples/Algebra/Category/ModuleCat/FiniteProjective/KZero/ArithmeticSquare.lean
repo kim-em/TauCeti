@@ -9,21 +9,24 @@ public import TauCeti.Algebra.Category.ModuleCat.FiniteProjective.KZero.MilnorBo
 public import TauCeti.Examples.Algebra.Category.ModuleCat.FiniteProjective.KZero.Relative
 import TauCeti.Algebra.Category.ModuleCat.FiniteProjective.KZero.MilnorBoundary.Relative
 import TauCeti.Algebra.Group.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The arithmetic Milnor square modulo five
 
-For the ring `D` of pairs of integers congruent modulo five, both projections give
-the same rank on projective classes. The free module splits off this rank. The
-remaining summand is the image of the Milnor boundary, identified here with
-`K₀(ℤ, 5ℤ)` by comparing the kernels of the two boundaries out of `K₁(𝔽₅)`.
+For the ring $`D` of pairs of integers congruent modulo five, both projections give the same rank on
+projective classes. The free module splits off this rank. The remaining summand is the image of the
+Milnor boundary, identified here with $`K_0(\mathbb{Z}, 5\mathbb{Z})` by comparing the kernels of
+the two boundaries out of $`K_1(\mathbb{F}_5)`.
 
-`TauCeti.kZero_arithmeticSquare` computes `K₀(D) ≅ ℤ × ℤ/2` and identifies the
-torsion generator with the difference of the line patched by 2 and the free line.
+{forward}`TauCeti.kZero_arithmeticSquare` computes $`K_0(D) \cong \mathbb{Z} \times \mathbb{Z}/2`
+and identifies the torsion generator with the difference of the line patched by 2 and the free line.
 
 ## References
 
-* C. A. Weibel, *The K-book*, Chapter III, Theorem 2.6 (Mayer–Vietoris sequence).
+* C. A. Weibel, _The K-book_, Chapter III, Theorem 2.6 (Mayer–Vietoris sequence).
 -/
 
 public noncomputable section
@@ -57,7 +60,8 @@ local notation "𝟙D" =>
   (SplitK0.of (finiteProjectiveModulesRegular arithmeticSquareᵐᵒᵖ) : KZero arithmeticSquare)
 local notation "𝟙Z" => (SplitK0.of (finiteProjectiveModulesRegular ℤᵐᵒᵖ) : KZero ℤ)
 
-/-- Both endpoint maps on projective classes agree since reduction is injective on `K₀(ℤ)`. -/
+/-- Both endpoint maps on projective classes agree since reduction is injective on
+$`K_0(\mathbb{Z})`. -/
 theorem kZeroMap_arithmeticSquare_fst_eq_snd (x : KZero arithmeticSquare) :
     KZero.map p₁ x = KZero.map p₂ x := by
   apply injective_kZeroMap
@@ -112,8 +116,8 @@ theorem kZero_arithmeticSquare_relative :
     rwa [← he, e.apply_symm_apply] at h
 
 /-- The arithmetic square has one free generator and one generator of order two.
-The latter is `[M(2)] - [D]`, where `M(2)` patches the two free lines by multiplication
-by 2 modulo five. The two endpoint classes are both the first coordinate times `[ℤ]`. -/
+The latter is $`[M(2)] - [D]`, where $`M(2)` patches the two free lines by multiplication
+by 2 modulo five. The two endpoint classes are both the first coordinate times $`[\mathbb{Z}]`. -/
 theorem kZero_arithmeticSquare :
     ∃ e : KZero arithmeticSquare ≃+ ℤ × ZMod 2,
       e 𝟙D = (1, 0) ∧

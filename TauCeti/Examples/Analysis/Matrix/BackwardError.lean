@@ -11,15 +11,20 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 
+set_option doc.verso true
+
 /-!
 # Checks for the componentwise backward error
 
-* With no rows the least `ε` is `0`.
-* A row with zero denominator and nonzero residual makes the set of admissible `ε` empty, so the
-  hypothesis `hzero` of `Matrix.isLeast_componentwise_backwardError` is needed.
-* For `A = 1`, `y = (1, 1)`, `b = (2, 1)`, `E = |A|` and `f = |b|` the least `ε` is `1/3`.
-* The zero-row check: for `A = [[1, 0], [0, 0]]`, `y = (1, 1)`, `b = (2, 0)` the least `ε` is `1/3`.
-* With `E` or `f` negative in one entry the formula is not the least admissible `ε`.
+* With no rows the least $`\varepsilon` is $`0`.
+* A row with zero denominator and nonzero residual makes the set of admissible $`\varepsilon` empty,
+  so the hypothesis hzero (rows with zero denominator have zero residual) of
+  {name}`Matrix.isLeast_componentwise_backwardError` is needed.
+* For $`A = 1`, $`y = (1, 1)`, $`b = (2, 1)`, $`E = |A|` and $`f = |b|` the least $`\varepsilon` is
+  $`1/3`.
+* The zero-row check: for $`A = [[1, 0], [0, 0]]`, $`y = (1, 1)`, $`b = (2, 0)` the least
+  $`\varepsilon` is $`1/3`.
+* With $`E` or $`f` negative in one entry the formula is not the least admissible $`\varepsilon`.
 -/
 
 open Matrix

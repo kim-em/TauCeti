@@ -7,19 +7,23 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.LinearPMap.ClosedForm.Basic
 
+set_option doc.verso true
+
 /-!
 # Examples of represented operators of scalar forms
 
-`ContinuousLinearMap.closedFormOperator_smul_id_smul_innerSL` computes the operator represented by
-the scalar form `q(u, v) = b ⟪u, v⟫` along `j = a • id` as `(conj b / ‖a‖ ^ 2) • id`. Three
-worked examples:
+{name}`ContinuousLinearMap.closedFormOperator_smul_id_smul_innerSL` computes the operator
+represented by the scalar form $`q(u, v) = b \langle u, v \rangle` along $`j = a \cdot id` as
+$`(\operatorname{conj}(b) / \|a\|^2) \cdot \operatorname{id}`. Three worked examples:
 
-* `V = H = ℂ`, `j = id`, `q(u, v) = 2 conj(u) v` represents `A = 2 I`, at `u = 1`, `v = i` both
-  sides of `q(u, v) = ⟪A u, v⟫` are `2 i`, and `q` is coercive with `α = 0` and `c = 2`;
-* `q = 0` with `j = id` represents the zero operator; the shifted forms with `α = 1` and with
-  `α = 2` are both coercive with `c = 1`;
-* `j = 2 id` on `ℂ` and `q(u, v) = conj(u) v` represent `A = (1 / 4) I`, and
-  `⟪A (2u), 2v⟫ = conj(u) v`, while `A = I` would multiply the pairing by `4`.
+* $`V = H = \mathbb{C}`, $`j = \operatorname{id}`, $`q(u, v) = 2 \operatorname{conj}(u)\, v`
+  represents $`A = 2 I`, at $`u = 1`, $`v = i` both sides of $`q(u, v) = \langle A u, v \rangle` are
+  $`2 i`, and $`q` is coercive with $`\alpha = 0` and $`c = 2`;
+* $`q = 0` with $`j = \operatorname{id}` represents the zero operator; the shifted forms with
+  $`\alpha = 1` and with $`\alpha = 2` are both coercive with $`c = 1`;
+* $`j = 2 \operatorname{id}` on $`\mathbb{C}` and $`q(u, v) = \operatorname{conj}(u)\, v` represent
+  $`A = (1 / 4) I`, and $`\langle A (2u), 2v \rangle = \operatorname{conj}(u)\, v`, while $`A = I`
+  would multiply the pairing by $`4`.
 -/
 
 public section
@@ -32,7 +36,8 @@ namespace TauCeti.Examples.ClosedForm
 
 variable {𝕜 H : Type*} [RCLike 𝕜] [NormedAddCommGroup H] [InnerProductSpace 𝕜 H]
 
-/-- On `ℂ` with `j = id`, the form `q(u, v) = 2 conj(u) v` represents `A = 2 I`. -/
+/-- On $`\mathbb{C}` with $`j = \operatorname{id}`, the form
+$`q(u, v) = 2 \operatorname{conj}(u)\, v` represents $`A = 2 I`. -/
 theorem closedFormOperator_id_two_smul_innerSL
     (hj : Function.Injective (ContinuousLinearMap.id ℂ ℂ))
     (hd : DenseRange (ContinuousLinearMap.id ℂ ℂ)) :
@@ -43,20 +48,21 @@ theorem closedFormOperator_id_two_smul_innerSL
   norm_num [Complex.conj_ofNat] at this ⊢
   exact this
 
-/-- At `u = 1` and `v = i`, both sides of `q(u, v) = ⟪2 u, v⟫` are `2 i`. -/
+/-- At $`u = 1` and $`v = i`, both sides of $`q(u, v) = \langle 2 u, v \rangle` are $`2 i`. -/
 theorem two_innerSL_one_I :
     ((2 : ℂ) • innerSL ℂ) (1 : ℂ) Complex.I = 2 * Complex.I ∧
       ⟪(2 : ℂ) • (1 : ℂ), Complex.I⟫_ℂ = 2 * Complex.I := by
   refine ⟨by simp, ?_⟩
   simp [RCLike.inner_apply, mul_comm, Complex.conj_ofNat]
 
-/-- With `j = id`, the form `q(u, v) = 2 ⟪u, v⟫` is coercive with shift `α = 0` and `c = 2`. -/
+/-- With $`j = \operatorname{id}`, the form $`q(u, v) = 2 \langle u, v \rangle` is coercive with
+shift $`\alpha = 0` and $`c = 2`. -/
 theorem two_mul_norm_sq_le_re_shiftedForm_id_two_smul_innerSL_self (u : H) :
     2 * ‖u‖ ^ 2 ≤
       RCLike.re (shiftedForm (ContinuousLinearMap.id 𝕜 H) ((2 : 𝕜) • innerSL 𝕜) 0 u u) :=
   mul_norm_sq_le_re_shiftedForm_self (ω := 0) _ le_rfl (fun u => by simp) u
 
-/-- With `j = id`, the zero form represents the zero operator. -/
+/-- With $`j = \operatorname{id}`, the zero form represents the zero operator. -/
 theorem closedFormOperator_id_zero (hj : Function.Injective (ContinuousLinearMap.id 𝕜 H))
     (hd : DenseRange (ContinuousLinearMap.id 𝕜 H)) :
     closedFormOperator (ContinuousLinearMap.id 𝕜 H) hj hd 0 = (0 : H →ₗ[𝕜] H).toPMap ⊤ := by
@@ -67,15 +73,16 @@ theorem closedFormOperator_id_zero (hj : Function.Injective (ContinuousLinearMap
   ext u v
   simp
 
-/-- With `j = id` and `q = 0`, the shifts `α = 1` and `α = 2` both satisfy the coercivity bound
-with `c = 1`. -/
+/-- With $`j = \operatorname{id}` and $`q = 0`, the shifts $`\alpha = 1` and $`\alpha = 2` both
+satisfy the coercivity bound with $`c = 1`. -/
 theorem one_mul_norm_sq_le_re_shiftedForm_id_zero_self (u : H) :
     1 * ‖u‖ ^ 2 ≤ RCLike.re (shiftedForm (ContinuousLinearMap.id 𝕜 H) 0 1 u u) ∧
       1 * ‖u‖ ^ 2 ≤ RCLike.re (shiftedForm (ContinuousLinearMap.id 𝕜 H) 0 2 u u) := by
   refine ⟨mul_norm_sq_le_re_shiftedForm_self (ω := 1) _ le_rfl (fun u => ?_) u,
     mul_norm_sq_le_re_shiftedForm_self (ω := 1) _ one_le_two (fun u => ?_) u⟩ <;> simp
 
-/-- On `ℂ` with `j = 2 id`, the form `q(u, v) = conj(u) v` represents `A = (1 / 4) I`. -/
+/-- On $`\mathbb{C}` with $`j = 2 \operatorname{id}`, the form
+$`q(u, v) = \operatorname{conj}(u)\, v` represents $`A = (1 / 4) I`. -/
 theorem closedFormOperator_two_smul_id_innerSL
     (hj : Function.Injective ((2 : ℂ) • ContinuousLinearMap.id ℂ ℂ))
     (hd : DenseRange ((2 : ℂ) • ContinuousLinearMap.id ℂ ℂ)) :
@@ -86,8 +93,9 @@ theorem closedFormOperator_two_smul_id_innerSL
   norm_num [Complex.norm_ofNat] at this ⊢
   exact this
 
-/-- With `A = (1 / 4) I` and `j = 2 id`, `⟪A (2 u), 2 v⟫ = conj(u) v`; with `A = I` the pairing
-would be `4 conj(u) v`. -/
+/-- With $`A = (1 / 4) I` and $`j = 2 \operatorname{id}`,
+$`\langle A (2 u), 2 v \rangle = \operatorname{conj}(u)\, v`; with $`A = I` the pairing would be
+$`4 \operatorname{conj}(u)\, v`. -/
 theorem inner_quarter_two_two (u v : ℂ) :
     ⟪(1 / 4 : ℂ) • ((2 : ℂ) • u), (2 : ℂ) • v⟫_ℂ = conj u * v ∧
       ⟪(2 : ℂ) • u, (2 : ℂ) • v⟫_ℂ = 4 * (conj u * v) := by

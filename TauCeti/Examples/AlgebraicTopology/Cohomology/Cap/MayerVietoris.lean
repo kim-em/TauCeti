@@ -13,9 +13,11 @@ public import TauCeti.AlgebraicTopology.Cohomology.Cap.Unit
 public import TauCeti.AlgebraicTopology.Cohomology.Cap.MayerVietoris.Basic
 public import Mathlib.Data.ZMod.Basic
 
+set_option doc.verso true
+
 /-! # Signed connecting maps and degree-zero duality
 
-The original oriented circle gives an integral sign test with `2 • δ(D 1) ≠ 0`.
+The original oriented circle gives an integral sign test with $`2 \cdot \delta(D 1) \ne 0`.
 Finite zero-dimensional manifolds test the native degree-zero duality map, including the empty
 space and the disconnected two-point space.
 -/
@@ -100,7 +102,7 @@ theorem circle_duality_unit :
     CategoryTheory.Functor.map_id, NatTrans.id_app, ModuleCat.hom_id]
   exact LinearMap.id_apply (R := ℤ) _
 
-/-- The native two-arc connecting image of `D 1` cannot equal its negative. -/
+/-- The native two-arc connecting image of $`D(1)` cannot equal its negative. -/
 theorem two_smul_circleMV_duality_unit_ne_zero (p : S¹) :
     (2 : ℤ) • (TopCat.mayerVietorisδ ℤₘ
           (X := TopCat.of (S¹))
@@ -148,7 +150,7 @@ local notation "E0" => EuclideanSpace ℝ (Fin 0)
 local instance finiteChartedSpace (m : ℕ) : ChartedSpace E0 (Fin m) :=
   ChartedSpace.ofDiscreteTopology
 
-/-- The positive point generator at every point; `Fin m` is discrete, so this family of local
+/-- The positive point generator at every point; {lean}`Fin m` is discrete, so this family of local
 orientations is an orientation. -/
 def finiteOrientation (m : ℕ) : HomologicalOrientation (Fin m) E0 0 :=
   HomologicalOrientation.ofTotallyDisconnectedSpace fun x ↦

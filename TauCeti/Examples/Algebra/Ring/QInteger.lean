@@ -7,11 +7,13 @@ module
 
 import TauCeti.Algebra.Ring.QInteger
 
+set_option doc.verso true
+
 /-!
 # Checks for the q-integers
 
-`[0]_q = 0` even at `q = 0`, `[2]_q = 1 + q`, `[3]_2 = 7` (distinguishing the polynomial in `q`
-from the constant index) and `[n]_1 = n`.
+$`[0]_q = 0` even at $`q = 0`, $`[2]_q = 1 + q`, $`[3]_2 = 7` (distinguishing the polynomial in $`q`
+from the constant index) and $`[n]_1 = n`.
 -/
 
 namespace TauCeti.QIntegerChecks

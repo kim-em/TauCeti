@@ -8,18 +8,22 @@ module
 import Mathlib.LinearAlgebra.Dimension.Finite
 import TauCeti.Algebra.Polynomial.Gosper.Equation
 
+set_option doc.verso true
+
 /-!
 # Checks for Gosper's equation
 
-The instances below, over `ℚ`, exercise the degree statements for Gosper's equation
-`a(X) x(X + 1) - b(X - 1) x(X) = c(X)` (Petkovšek–Wilf–Zeilberger, Section 5.4).
-In Case 1 the leading terms do not cancel: `gosperOp X² X (X + 1) = X³ + X² + 1` has
-`deg x + max (deg a, deg b) = 3 = deg c`. In Case 2, with `a = X + 1` and `b = X + 3`, the
-solution `x = X²` has `deg x + deg a = deg c + 1`, while `x = X` gives `c = 1` and has
-`deg x · lc a = 1 = B - A`, with `A = nextCoeff a = 1` and `B = nextCoeff (b(X - 1)) = 2`. For
-`a = X`, `b = X + 3` the bound `gosperDegreeBound X (X + 3) (-2) = max (0 + 1) 2 = 2` is attained
-by `x = X² + X + 1`. In Example 5.4.1 (`a = X`, `b = X + 2`) the homogeneous equation has the
-line of solutions spanned by `X`. Without `a ≠ 0` the bound fails: `gosperOp 0 0 = 0`.
+The instances below, over $`\mathbb{Q}`, exercise the degree statements for Gosper's equation
+$`a(X)\,x(X + 1) - b(X - 1)\,x(X) = c(X)` (Petkovšek–Wilf–Zeilberger, Section 5.4). In Case 1 the
+leading terms do not cancel: $`\operatorname{gosperOp}(X^2, X, X + 1) = X^3 + X^2 + 1` has
+$`\deg x + \max(\deg a, \deg b) = 3 = \deg c`. In Case 2, with $`a = X + 1` and $`b = X + 3`, the
+solution $`x = X^2` has $`\deg x + \deg a = \deg c + 1`, while $`x = X` gives $`c = 1` and has
+$`\deg x \cdot lc a = 1 = B - A`, with $`A = \operatorname{nextCoeff}(a) = 1` and
+$`B = \operatorname{nextCoeff}(b(X - 1)) = 2`. For $`a = X`, $`b = X + 3` the bound
+$`\operatorname{gosperDegreeBound}(X, X + 3, -2) = \max(0 + 1, 2) = 2` is attained by
+$`x = X^2 + X + 1`. In Example 5.4.1 ($`a = X`, $`b = X + 2`) the homogeneous equation has the line
+of solutions spanned by $`X`. Without $`a \ne 0` the bound fails:
+$`\operatorname{gosperOp}(0, 0) = 0`.
 -/
 
 open Polynomial Module

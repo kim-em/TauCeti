@@ -12,31 +12,34 @@ import TauCeti.Analysis.Calculus.Morse.OneDimensional
 import TauCeti.Analysis.Calculus.Morse.Prod
 import TauCeti.Analysis.Calculus.SecondDerivative
 
+set_option doc.verso true
+
 /-!
 # Examples of birth–death points
 
-Checks of the definition `TauCeti.IsBirthDeathPoint`, on the model functions of Cerf's theory.
+Checks of the definition {name}`TauCeti.IsBirthDeathPoint`, on the model functions of Cerf's theory.
 
-* **`x³ / 3` on `ℝ`.** The origin is a birth–death point of index `0`: the Hessian vanishes, so
-  its kernel is the whole line, and the third derivative is `2`
-  (`TauCeti.isBirthDeathPoint_birthDeathPotential_zero`).
-* **`x³ / 3 - y²` on `ℝ²`.** The origin is a birth–death point of index `1`: the Hessian is
-  `diag(0, -2)`, its kernel is spanned by `e₁`, along which the third derivative is `2`.
-* **`x⁴` on `ℝ`.** The kernel of the Hessian at `0` is a line, but the third derivative vanishes
-  there: the origin is not a birth–death point.
-* **`x³ / 3 + y³ / 3` on `ℝ²`.** The Hessian vanishes at the origin, so its kernel has dimension
-  two: the origin is not a birth–death point.
-* **Transversality.** The family `x³ / 3 - s x` passes transversally through the birth–death point
-  `0` of `x³ / 3` at `s = 0` (`TauCeti.isTransverseBirthDeath_birthDeathPotential`), whereas the
-  constant family `x³ / 3` does not
-  (`TauCeti.not_isTransverseBirthDeath_birthDeathPotential_zero`).
+* *$`x^3 / 3` on $`\mathbb{R}`.* The origin is a birth–death point of index $`0`: the Hessian
+  vanishes, so its kernel is the whole line, and the third derivative is $`2`
+  ({name}`TauCeti.isBirthDeathPoint_birthDeathPotential_zero`).
+* *$`x^3 / 3 - y^2` on $`\mathbb{R}^2`.* The origin is a birth–death point of index $`1`: the
+  Hessian is $`\operatorname{diag}(0, -2)`, its kernel is spanned by $`e_1`, along which the third
+  derivative is $`2`.
+* *$`x^4` on $`\mathbb{R}`.* The kernel of the Hessian at $`0` is a line, but the third derivative
+  vanishes there: the origin is not a birth–death point.
+* *$`x^3 / 3 + y^3 / 3` on $`\mathbb{R}^2`.* The Hessian vanishes at the origin, so its kernel has
+  dimension two: the origin is not a birth–death point.
+* *Transversality.* The family $`x^3 / 3 - s x` passes transversally through the birth–death point
+  $`0` of $`x^3 / 3` at $`s = 0` ({name}`TauCeti.isTransverseBirthDeath_birthDeathPotential`),
+  whereas the constant family $`x^3 / 3` does not
+  ({name}`TauCeti.not_isTransverseBirthDeath_birthDeathPotential_zero`).
 -/
 
 public section
 
 namespace TauCeti
 
-/-! ### `x³ / 3` and `x³ / 3 - y²` -/
+/-! ## $`x^3 / 3` and $`x^3 / 3 - y^2` -/
 
 example : IsBirthDeathPoint (birthDeathPotential 0) 0 :=
   isBirthDeathPoint_birthDeathPotential_zero

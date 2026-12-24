@@ -7,18 +7,25 @@ module
 
 public import TauCeti.AlgebraicGeometry.Descent.QuasicoherentSheaf.Fpqc
 public import TauCeti.CategoryTheory.Sites.Descent.Stackification.OfIsStack
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quasi-coherent pseudofunctor is a stack that is not in groupoids
 
-The pseudofunctor `qcohPseudofunctor` sending a scheme `X` to its category of quasi-coherent
-`𝒪_X`-modules is a stack for the fppf topology
-(`TauCeti.AlgebraicGeometry.Descent.qcohPseudofunctor_isStack_fppfTopology`), but it is not a
-stack in groupoids: over a nonempty scheme the zero endomorphism of `𝒪_X` is not invertible
-(`TauCeti.AlgebraicGeometry.Descent.qcohPseudofunctor_not_isGroupoid`). It is a category-valued
-stack that is its own stackification: the unit `qcohPseudofunctor ⟶ stackification fppf
-qcohPseudofunctor` is an equivalence of pseudofunctors (`qcohStackificationEquivalence`), so the
-fibres of the stackification are not groupoids either (`not_isGroupoid_stackification_obj`).
+The pseudofunctor
+{name (full := TauCeti.AlgebraicGeometry.Descent.qcohPseudofunctor)}`qcohPseudofunctor` sending a
+scheme $`X` to its category of quasi-coherent $`\mathcal{O}_X`-modules is a stack for the fppf
+topology ({name}`TauCeti.AlgebraicGeometry.Descent.qcohPseudofunctor_isStack_fppfTopology`), but it
+is not a stack in groupoids: over a nonempty scheme the zero endomorphism of $`\mathcal{O}_X` is not
+invertible ({name}`TauCeti.AlgebraicGeometry.Descent.qcohPseudofunctor_not_isGroupoid`). It is a
+category-valued stack that is its own stackification: the unit
+$`\operatorname{qcohPseudofunctor} \to \operatorname{stackification}(\operatorname{fppf}, \operatorname{qcohPseudofunctor})`
+is an equivalence of pseudofunctors
+({forward (full := TauCeti.QuasicoherentStackExample.qcohStackificationEquivalence)}`qcohStackificationEquivalence`),
+so the fibres of the stackification are not groupoids either
+({forward (full := TauCeti.QuasicoherentStackExample.not_isGroupoid_stackification_obj)}`not_isGroupoid_stackification_obj`).
 -/
 
 public section
@@ -32,8 +39,8 @@ namespace TauCeti.QuasicoherentStackExample
 open TauCeti.AlgebraicGeometry TauCeti.AlgebraicGeometry.Descent
 open scoped Pseudofunctor.StrongTrans
 
-/-- **The quasi-coherent stack is its own stackification.** Since `qcohPseudofunctor` is a stack
-for the fppf topology, the unit of its stackification (along `u`-small covering families) is an
+/-- *The quasi-coherent stack is its own stackification.* Since {name}`qcohPseudofunctor` is a stack
+for the fppf topology, the unit of its stackification (along $`u`-small covering families) is an
 equivalence of pseudofunctors. -/
 noncomputable def qcohStackificationEquivalence :
     Bicategory.Equivalence qcohPseudofunctor.{u}

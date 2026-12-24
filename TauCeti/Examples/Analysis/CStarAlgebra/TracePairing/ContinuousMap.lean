@@ -9,14 +9,17 @@ public import Mathlib.Topology.ContinuousMap.Star
 public import TauCeti.Examples.Analysis.CStarAlgebra.TracePairing.Basic
 import TauCeti.LinearAlgebra.Trace.Idempotent
 
-/-!
-# Check: the trace pairing on `C(X)` is the rank at a point
+set_option doc.verso true
 
-For a compact space `X`, a point `x ∈ X` and the evaluation `τ = δ_x` at `x`, a positive
-tracial functional on `C(X)`, the trace pairing sends the class of a projection `p ∈ M_m(C(X))` to
-the unnormalized trace `Σᵢ pᵢᵢ(x)` of the projection `p(x) ∈ M_m(ℂ)`, which is the rank of `p(x)`
-(the rank of the bundle of `p` at `x`): a natural number. A pairing through the normalized matrix
-trace would give that rank divided by `m`; for the identity of `M_m(C(X))` the pairing is `m`.
+/-!
+# Check: the trace pairing on $`C(X)` is the rank at a point
+
+For a compact space $`X`, a point $`x \in X` and the evaluation $`\tau = \delta_x` at $`x`, a
+positive tracial functional on $`C(X)`, the trace pairing sends the class of a projection
+$`p \in M_m(C(X))` to the unnormalized trace $`\Sigma_i p_{ii}(x)` of the projection
+$`p(x) \in M_m(\mathbb{C})`, which is the rank of $`p(x)` (the rank of the bundle of $`p` at $`x`):
+a natural number. A pairing through the normalized matrix trace would give that rank divided by
+$`m`; for the identity of $`M_m(C(X))` the pairing is $`m`.
 -/
 
 public section
@@ -28,7 +31,7 @@ namespace TauCeti.TracePairingExample
 
 variable {X : Type*} [TopologicalSpace X] [CompactSpace X] {m : Type*} [Fintype m]
 
-/-- The evaluation `δ_x` at a point `x` as a positive tracial functional on `C(X)`. -/
+/-- The evaluation $`\delta_x` at a point {lean}`x` as a positive tracial functional on $`C(X)`. -/
 noncomputable def evalTrace (x : X) : PositiveTracialFunctional C(X, ℂ) :=
   idTrace.comp (ContinuousMap.evalStarAlgHom ℂ ℂ x)
 
@@ -36,8 +39,9 @@ noncomputable def evalTrace (x : X) : PositiveTracialFunctional C(X, ℂ) :=
 theorem evalTrace_apply (x : X) (f : C(X, ℂ)) : evalTrace x f = f x := by
   simp [evalTrace]
 
-/-- **The pairing with `δ_x` is the rank at `x`.** The class of a projection `p ∈ M_m(C(X))` pairs
-with the evaluation at `x` to the rank of the matrix projection `p(x) ∈ M_m(ℂ)`. -/
+/-- *The pairing with $`\delta_x` is the rank at {lean}`x`.* The class of a projection
+$`p \in M_m(C(X))` pairs with the evaluation at {lean}`x` to the rank of the matrix projection
+$`p(x) \in M_m(\mathbb{C})`. -/
 theorem evalTrace_kZeroPairing_of_mk (x : X) {p : Matrix m m C(X, ℂ)} (hp : IsStarProjection p) :
     (evalTrace x).kZeroPairing (GrothendieckAddGroup.of (ProjectionMonoid.mk p hp)) =
       (p.map fun f ↦ f x).rank := by
@@ -53,13 +57,13 @@ theorem evalTrace_kZeroPairing_of_mk (x : X) {p : Matrix m m C(X, ℂ)} (hp : Is
   rw [htr]
   simp
 
-/-- The pairing with `δ_x` of the class of a projection is a natural number. -/
+/-- The pairing with $`\delta_x` of the class of a projection is a natural number. -/
 theorem exists_evalTrace_kZeroPairing_of_mk_eq_natCast (x : X) {p : Matrix m m C(X, ℂ)}
     (hp : IsStarProjection p) :
     ∃ k : ℕ, (evalTrace x).kZeroPairing (GrothendieckAddGroup.of (ProjectionMonoid.mk p hp)) = k :=
   ⟨_, evalTrace_kZeroPairing_of_mk x hp⟩
 
-/-- The identity of `M_k(C(X))` pairs with `δ_x` to `k`, not to `1`. -/
+/-- The identity of $`M_k(C(X))` pairs with $`\delta_x` to {lean}`k`, not to $`1`. -/
 theorem evalTrace_kZeroPairing_of_mk_one (x : X) (k : ℕ) :
     (evalTrace x).kZeroPairing (GrothendieckAddGroup.of
       (ProjectionMonoid.mk (1 : Matrix (Fin k) (Fin k) C(X, ℂ)) (.one _))) = k := by

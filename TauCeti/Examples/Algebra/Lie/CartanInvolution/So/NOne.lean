@@ -7,13 +7,17 @@ module
 
 public import TauCeti.Algebra.Lie.Orthogonal.RankOne
 
-/-!
-# Check: the restricted roots of `𝔰𝔬(n, 1)`
+set_option doc.verso true
 
-For `n ≥ 2`, take `𝔰𝔬(1, n) = LieAlgebra.Orthogonal.so' Unit (Option (Fin (n - 1))) ℝ` (isomorphic
-to `𝔰𝔬(n, 1)` by negating the form) with the Cartan involution `θ X = -Xᵀ`, and
-`𝔞 = ℝ(E_(0, 0') + E_(0', 0))`. Then `𝔞` is maximal abelian in `𝔭`, `Σ = {±λ}`, `m_λ = n - 1`
-and `𝔪 = 𝔰𝔬(n - 1)`.
+/-!
+# Check: the restricted roots of $`\mathfrak{so}(n, 1)`
+
+For $`n \ge 2`, take $`\mathfrak{so}(1, n)` =
+{forward_lean}`LieAlgebra.Orthogonal.so' Unit (Option (Fin (n - 1))) ℝ` (isomorphic to
+$`\mathfrak{so}(n, 1)` by negating the form) with the Cartan involution $`\theta X = -X^T`, and
+$`\mathfrak{a} = \mathbb{R}(E_{0, 0'} + E_{0', 0})`. Then $`\mathfrak{a}` is maximal abelian in
+$`\mathfrak{p}`, $`\Sigma = \{\pm\lambda\}`, $`m_\lambda = n - 1` and
+$`\mathfrak{m} = \mathfrak{so}(n - 1)`.
 -/
 
 public section

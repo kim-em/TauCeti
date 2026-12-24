@@ -12,17 +12,20 @@ import Mathlib.Analysis.Analytic.IsolatedZeros
 import Mathlib.Analysis.SpecialFunctions.NonIntegrable
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 import TauCeti.Probability.Distributions.CircularLaw
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Disk monomial moments via complex circle Stokes and the circular law
 
 This example file cross-checks the complex circle Stokes formula
-`TauCeti.integral_mul_conj_deriv_circleMap_eq_neg_two_mul_I_mul_integral_ball_wirtingerDeriv`
+{name}`TauCeti.integral_mul_conj_deriv_circleMap_eq_neg_two_mul_I_mul_integral_ball_wirtingerDeriv`
 against the circular-law disk-moment formula
-`TauCeti.Probability.integral_pow_mul_conj_pow_circularLaw` by evaluating
-`∫ z in ball (0 : ℂ) 1, z ^ m * conj z ^ n`
-(`TauCeti.Examples.Pompeiu.integral_unitBall_pow_mul_conj_pow`)
-via `∂ (((m + 1)⁻¹) * z ^ (m + 1) * conj z ^ n)` and the unit-circle residue integral.
+{name}`TauCeti.Probability.integral_pow_mul_conj_pow_circularLaw` by evaluating
+$`\int_{z \in \operatorname{ball}(0, 1)} z^m \overline{z}^n`
+({forward}`TauCeti.Examples.Pompeiu.integral_unitBall_pow_mul_conj_pow`) via
+$`\partial\left((m + 1)^{-1} z^{m + 1} \overline{z}^n\right)` and the unit-circle residue integral.
 -/
 
 public noncomputable section
@@ -73,7 +76,7 @@ private theorem integral_unitCircle_monomial_conj_deriv (m n : ℕ) :
         = ((m : ℂ) + 1)⁻¹ * (w ^ (m + 1) * w⁻¹ ^ n * (w⁻¹ * -I)) := by ring
     _ = -((m : ℂ) + 1)⁻¹ * (w * I * w ^ ((m : ℤ) - n - 1)) := by rw [hpow]; ring
 
-/-- Evaluate the unit-disk monomial moment `∫ z in ball (0 : ℂ) 1, z ^ m * conj z ^ n` by the
+/-- Evaluate the unit-disk monomial moment {lean}`∫ z in ball (0 : ℂ) 1, z ^ m * conj z ^ n` by the
 complex circle Stokes formula. -/
 theorem integral_unitBall_pow_mul_conj_pow (m n : ℕ) :
     (∫ z in ball (0 : ℂ) 1, z ^ m * conj z ^ n) =

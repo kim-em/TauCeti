@@ -9,23 +9,28 @@ public import TauCeti.Analysis.CStarAlgebra.GNS.Conjugation.Basic
 public import TauCeti.Analysis.CStarAlgebra.GNS.ProductRepresentation
 public import TauCeti.Analysis.CStarAlgebra.Matrix.Trace.Basic
 
+set_option doc.verso true
+
 /-!
 # Checks for the GNS representation of the normalized trace on matrices
 
-For the normalized trace `tr_n` on `M_n(ℂ)` and matrix units `e_ij` with `i ≠ j`:
+For the normalized trace $`tr_n` on $`M_n(\mathbb{C})` and matrix units $`e_{ij}` with $`i \ne j`:
 
-* the tensor functional is `μ(e_ij ⊗ e_jiᵒᵖ) = tr_n(e_ij e_ji) = 1/n`;
-* the right representation acts by right multiplication, `πᵒᵖ(e_ijᵒᵖ)[e_ii] = [e_ij]`, and the
-  class `[e_ij]` is nonzero;
-* the map `b ↦ J π(b) J` is conjugate linear
-  (`PositiveLinearMap.gnsConj_gnsNonUnitalStarAlgHom_smul_gnsConj`) and sends `[e_ii]` to
-  `[e_ii e_ij⋆] = 0` at `b = e_ij`. So it is not the right representation `πᵒᵖ` of `M_nᵐᵒᵖ`; the
-  two agree only after replacing `b` by `b⋆`.
+* the tensor functional is
+  $`\mu(e_{ij} \otimes e_{ji}^{\mathrm{op}}) = \operatorname{tr}_n(e_{ij} e_{ji}) = 1/n`;
+* the right representation acts by right multiplication,
+  $`\pi^{\mathrm{op}}(e_{ij}^{\mathrm{op}})[e_{ii}] = [e_{ij}]`, and the class $`[e_{ij}]` is
+  nonzero;
+* the map $`b \mapsto J \pi(b) J` is conjugate linear
+  ({name}`PositiveLinearMap.gnsConj_gnsNonUnitalStarAlgHom_smul_gnsConj`) and sends $`[e_{ii}]` to
+  $`[e_{ii} e_{ij}^\star] = 0` at $`b = e_{ij}`. So it is not the right representation
+  $`\pi^{\mathrm{op}}` of $`M_n^{mop}`; the two agree only after replacing $`b` by $`b^\star`.
 
-For `n = 2`, `i = 1`, `j = 2`: `πᵒᵖ(e₁₂ᵒᵖ)ê₁₁ = ê₁₂` while `J π(e₁₂) J ê₁₁ = 0`, so
-`b ↦ J π(b) J` differs from `πᵒᵖ`; being conjugate linear
-(`PositiveLinearMap.gnsConj_gnsNonUnitalStarAlgHom_smul_gnsConj`), it is not a representation of
-`M_nᵐᵒᵖ`.
+For $`n = 2`, $`i = 1`, $`j = 2`:
+$`\pi^{\mathrm{op}}(e_{12}^{\mathrm{op}})\hat{e}_{11} = \hat{e}_{12}` while
+$`J \pi(e_{12}) J \hat{e}_{11} = 0`, so $`b \mapsto J \pi(b) J` differs from $`\pi^{\mathrm{op}}`;
+being conjugate linear ({name}`PositiveLinearMap.gnsConj_gnsNonUnitalStarAlgHom_smul_gnsConj`), it
+is not a representation of $`M_n^{mop}`.
 -/
 
 public section
@@ -37,18 +42,19 @@ namespace TauCeti.GNSMatrixTraceExample
 
 variable (n : Type*) [Fintype n]
 
-/-- The normalized trace `tr_n` on `M_n(ℂ)`, as a positive linear functional. -/
+/-- The normalized trace $`tr_n` on $`M_n(\mathbb{C})`, as a positive linear functional. -/
 noncomputable abbrev tr : CStarMatrix n n ℂ →ₚ[ℂ] ℂ :=
   (normalizedTrace (n := n)).toPositiveLinearMap
 
-/-- The modular conjugation `J [a] = [a⋆]` of the GNS space of the normalized trace. -/
+/-- The modular conjugation $`J [a] = [a^\star]` of the GNS space of the normalized trace. -/
 noncomputable abbrev J : (tr n).GNS ≃ₗᵢ⋆[ℂ] (tr n).GNS :=
   gnsConj (tr n) (normalizedTrace_mul_comm (n := n))
 
 variable {n} [DecidableEq n]
 
-/-- **The tensor functional at a pair of matrix units.** `μ(e_ij ⊗ e_jiᵒᵖ) = tr_n(e_ij e_ji) =
-1/n`. -/
+/-- *The tensor functional at a pair of matrix units.*
+$`\mu(e_{ij} \otimes e_{ji}^{\mathrm{op}}) = \operatorname{tr}_n(e_{ij} e_{ji}) = 1/n`.
+-/
 theorem gnsTensorFunctional_matrixUnit (i j : n) :
     (tr n).gnsTensorFunctional
       (matrixUnit i j ⊗ₜ op (matrixUnit j i)) = (Fintype.card n : ℂ)⁻¹ := by
@@ -61,15 +67,17 @@ theorem toGNS_matrixUnit_ne_zero (i j : n) :
   rw [Ne, toGNS_eq_zero_iff]
   simp [Fintype.card_ne_zero]
 
-/-- **The right representation is right multiplication.** `πᵒᵖ(e_ijᵒᵖ)[e_ii] = [e_ij]`. -/
+/-- *The right representation is right multiplication.*
+$`\pi^{\mathrm{op}}(e_{ij}^{\mathrm{op}})[e_{ii}] = [e_{ij}]`. -/
 theorem gnsRightNonUnitalStarAlgHom_matrixUnit (i j : n) :
     (tr n).gnsRightNonUnitalStarAlgHom normalizedTrace_mul_comm (op (matrixUnit i j))
       ((tr n).toGNS (matrixUnit i i)) = (tr n).toGNS (matrixUnit i j) := by
   rw [gnsRightNonUnitalStarAlgHom_apply_toGNS, matrixUnit_mul_matrixUnit]
 
-/-- **`J π(e_ij) J` kills `[e_ii]`.** For `i ≠ j`, `J π(e_ij) J [e_ii] = [e_ii e_ji] = 0`.
-Contrast `gnsRightNonUnitalStarAlgHom_matrixUnit` and `toGNS_matrixUnit_ne_zero`, which give
-`πᵒᵖ(e_ijᵒᵖ)[e_ii] = [e_ij] ≠ 0`. -/
+/-- *$`J \pi(e_{ij}) J` kills $`[e_{ii}]`.* For $`i \ne j`,
+$`J \pi(e_{ij}) J [e_{ii}] = [e_{ii} e_{ji}] = 0`. Contrast
+{name}`gnsRightNonUnitalStarAlgHom_matrixUnit` and {name}`toGNS_matrixUnit_ne_zero`, which give
+$`\pi^{\mathrm{op}}(e_{ij}^{\mathrm{op}})[e_{ii}] = [e_{ij}] \ne 0`. -/
 theorem gnsConj_gnsNonUnitalStarAlgHom_gnsConj_toGNS_matrixUnit_eq_zero_of_ne {i j : n}
     (h : i ≠ j) :
     J n ((tr n).gnsNonUnitalStarAlgHom

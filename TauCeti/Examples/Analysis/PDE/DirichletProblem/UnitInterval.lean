@@ -9,54 +9,65 @@ public import TauCeti.Analysis.PDE.IntervalDomain
 public import TauCeti.Analysis.Sobolev.W1p.Interval.Trace
 import TauCeti.Analysis.PDE.DirichletProblem.Poincare
 import TauCeti.Analysis.Sobolev.W1p.Interval.AbsolutelyContinuous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Dirichlet problem for `-u'' = 1` on the unit interval
+# The Dirichlet problem for $`-u'' = 1` on the unit interval
 
-On the interval `(0, 1)`, realized as the open subset `TauCeti.PDE.intervalDomain 0 1` of the
-Euclidean line, this file solves the weak Dirichlet problem for `-u'' = 1` explicitly, first with
-zero boundary values and then with the boundary values `u(0) = 0`, `u(1) = 1`. The weak form asks
-for `u ∈ H¹(0, 1)` with `∫ u' v' = ∫ v` for every `v ∈ H¹₀(0, 1)`, and the boundary condition is
-`u - g ∈ H¹₀(0, 1)` for a lifting `g ∈ H¹(0, 1)` of the boundary values, as in
-`TauCeti.PDE.existsUnique_sub_mem_w1p0Submodule_forall_energyFormH1_eq`.
+On the interval $`(0, 1)`, realized as the open subset {lean}`TauCeti.PDE.intervalDomain 0 1` of the
+Euclidean line, this file solves the weak Dirichlet problem for $`-u'' = 1` explicitly, first with
+zero boundary values and then with the boundary values $`u(0) = 0`, $`u(1) = 1`. The weak form asks
+for $`u \in H^1(0, 1)` with $`\int u' v' = \int v` for every $`v \in H^1_0(0, 1)`, and the boundary
+condition is $`u - g \in H^1_0(0, 1)` for a lifting $`g \in H^1(0, 1)` of the boundary values, as in
+{name}`TauCeti.PDE.existsUnique_sub_mem_w1p0Submodule_forall_energyFormH1_eq`.
 
-* **Zero boundary values.** The weak solutions in `H¹₀(0, 1)` are exactly the functions equal to
-  `x (1 - x) / 2` (`mem_w1p0Submodule_and_forall_energyFormH1_eq_iff`).
-* **Boundary values `0` and `1`.** The weak solutions whose endpoint values
-  (`TauCeti.W1p.intervalTraceL`) are `(0, 1)` are exactly the functions equal to
-  `x (1 - x) / 2 + x` (`intervalTraceL_eq_and_forall_energyFormH1_eq_iff`).
-* **The lifting `g = x`.** The function `x` lies in `H¹(0, 1)`
-  (`exists_value_ae_eq_coord`, the transfer of `TauCeti.W1p.intervalCoord`) and has these
-  boundary values, so the boundary condition `u - x ∈ H¹₀(0, 1)` selects the same solution
-  `x (1 - x) / 2 + x` (`sub_mem_w1p0Submodule_and_forall_energyFormH1_eq_iff`): the solution
-  with boundary values `0, 1` is the solution with zero boundary values plus the lifting, and the
-  difference of the solution and the lifting is the zero-boundary solution
-  `x (1 - x) / 2 ∈ H¹₀(0, 1)`.
-* **Perturbing the coefficient.** Replacing the coefficient `1` by a constant `1 + ε > 0`, the
-  weak solutions of `-((1 + ε) u')' = 1` in `H¹₀(0, 1)` are exactly the functions equal to
-  `x (1 - x) / (2 (1 + ε))` (`mem_w1p0Submodule_and_forall_energyFormH1_one_add_smul_eq_iff`).
-  So the solution `u_ε` is `u / (1 + ε)`
-  (`eq_inv_smul_of_forall_energyFormH1_one_add_smul_eq`), and it differs from the solution `u`
-  for the coefficient `1` by `‖u_ε - u‖ = |ε| / (1 + ε) ‖u‖` in `H¹(0, 1)`
-  (`norm_sub_eq_of_forall_energyFormH1_one_add_smul_eq`), where `u ≠ 0`
-  (`ne_zero_of_mem_w1p0Submodule_and_forall_energyFormH1_eq`): a uniform change of order `ε` in
-  the coefficient changes the solution by exactly order `ε` in `H¹`. This is the explicit
-  instance of the Lipschitz dependence of the solution on the coefficients
-  (`TauCeti.PDE.norm_sub_le_of_isWeakSolutionDirichlet`).
+* *Zero boundary values.* The weak solutions in $`H^1_0(0, 1)` are exactly the functions equal to
+  $`x(1 - x) / 2`
+  ({forward (full := TauCeti.Examples.DirichletProblemUnitInterval.mem_w1p0Submodule_and_forall_energyFormH1_eq_iff)}`mem_w1p0Submodule_and_forall_energyFormH1_eq_iff`).
+* *Boundary values $`0` and $`1`.* The weak solutions whose endpoint values
+  ({name}`TauCeti.W1p.intervalTraceL`) are $`(0, 1)` are exactly the functions equal to
+  $`x(1 - x) / 2 + x`
+  ({forward (full := TauCeti.Examples.DirichletProblemUnitInterval.intervalTraceL_eq_and_forall_energyFormH1_eq_iff)}`intervalTraceL_eq_and_forall_energyFormH1_eq_iff`).
+* *The lifting $`g = x`.* The function $`x` lies in $`H^1(0, 1)`
+  ({forward (full := TauCeti.Examples.DirichletProblemUnitInterval.exists_value_ae_eq_coord)}`exists_value_ae_eq_coord`,
+  the transfer of {name}`TauCeti.W1p.intervalCoord`) and has these boundary values, so the boundary
+  condition $`u - x \in H^1_0(0, 1)` selects the same solution $`x(1 - x) / 2 + x`
+  ({forward (full := TauCeti.Examples.DirichletProblemUnitInterval.sub_mem_w1p0Submodule_and_forall_energyFormH1_eq_iff)}`sub_mem_w1p0Submodule_and_forall_energyFormH1_eq_iff`):
+  the solution with boundary values $`0, 1` is the solution with zero boundary values plus the
+  lifting, and the difference of the solution and the lifting is the zero-boundary solution
+  $`x (1 - x) / 2 \in H^1_0(0, 1)`.
+* *Perturbing the coefficient.* Replacing the coefficient $`1` by a constant $`1 + \varepsilon > 0`,
+  the weak solutions of $`-((1 + \varepsilon) u')' = 1` in $`H^1_0(0, 1)` are exactly the functions
+  equal to $`x (1 - x) / (2 (1 + \varepsilon))`
+  ({forward (full := TauCeti.Examples.DirichletProblemUnitInterval.mem_w1p0Submodule_and_forall_energyFormH1_one_add_smul_eq_iff)}`mem_w1p0Submodule_and_forall_energyFormH1_one_add_smul_eq_iff`).
+  So the solution $`u_{\varepsilon}` is $`u / (1 + \varepsilon)`
+  ({forward (full := TauCeti.Examples.DirichletProblemUnitInterval.eq_inv_smul_of_forall_energyFormH1_one_add_smul_eq)}`eq_inv_smul_of_forall_energyFormH1_one_add_smul_eq`),
+  and it differs from the solution $`u` for the coefficient $`1` by
+  $`\|u_{\varepsilon} - u\| = |\varepsilon| / (1 + \varepsilon) \|u\|` in $`H^1(0, 1)`
+  ({forward (full := TauCeti.Examples.DirichletProblemUnitInterval.norm_sub_eq_of_forall_energyFormH1_one_add_smul_eq)}`norm_sub_eq_of_forall_energyFormH1_one_add_smul_eq`),
+  where $`u \ne 0`
+  ({forward (full := TauCeti.Examples.DirichletProblemUnitInterval.ne_zero_of_mem_w1p0Submodule_and_forall_energyFormH1_eq)}`ne_zero_of_mem_w1p0Submodule_and_forall_energyFormH1_eq`):
+  a uniform change of order $`\varepsilon` in the coefficient changes the solution by exactly order
+  $`\varepsilon` in $`H^1`. This is the explicit instance of the Lipschitz dependence of the
+  solution on the coefficients
+  ({name (scope := "TauCeti.Analysis.PDE.DirichletProblem.ContinuousDependence")}`TauCeti.PDE.norm_sub_le_of_isWeakSolutionDirichlet`).
 
-Uniqueness in each case is the coercive Dirichlet problem with boundary values, through the
-Poincaré inequality on the bounded domain `(0, 1)`
-(`TauCeti.PDE.exists_isCoercive_laplacian_of_isBounded`). The explicit solutions are checked on
-the real interval `(0, 1)` along the isometry `t ↦ t e₀` of `ℝ` onto the Euclidean line
-(`TauCeti.PDE.intervalDomainEquivL`), where an integration by parts against the derivative
-`k - t` of `k t - t² / 2` (`TauCeti.W1p.setIntegral_sub_intervalIntegral_mul_gradient_eq`) shows
-`∫ v' (k - t) = ∫ v` for every `v ∈ H¹₀(0, 1)`.
+Uniqueness in each case is the coercive Dirichlet problem with boundary values, through the Poincaré
+inequality on the bounded domain $`(0, 1)`
+({name}`TauCeti.PDE.exists_isCoercive_laplacian_of_isBounded`). The explicit solutions are checked
+on the real interval $`(0, 1)` along the isometry $`t \mapsto t e_0` of $`\mathbb{R}` onto the
+Euclidean line ({name}`TauCeti.PDE.intervalDomainEquivL`), where an integration by parts against the
+derivative $`k - t` of $`k t - t^2 / 2`
+({name}`TauCeti.W1p.setIntegral_sub_intervalIntegral_mul_gradient_eq`) shows
+$`\int v' (k - t) = \int v` for every $`v \in H^1_0(0, 1)`.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §6.2.1–§6.2.2 (boundary liftings and
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §6.2.1–§6.2.2 (boundary liftings and
   the Lax–Milgram solution of the Dirichlet problem).
-* H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*, §8.4
+* H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_, §8.4
   (one-dimensional boundary value problems).
 -/
 
@@ -68,8 +79,8 @@ open MeasureTheory Set TopologicalSpace TauCeti TauCeti.PDE
 
 namespace TauCeti.Examples.DirichletProblemUnitInterval
 
-/-- The explicit solution `k x - x² / 2` of `-u'' = 1` on the interval domain, with endpoint
-values `(0, k - 1/2)`. -/
+/-- The explicit solution $`k x - x^2 / 2` of $`-u'' = 1` on the interval domain, with endpoint
+values $`(0, k - 1/2)`. -/
 private theorem exists_solution (k : ℝ) :
     ∃ u : W1p volume (intervalDomain 0 1) 2,
       W1p.value u =ᵐ[volume.restrict (intervalDomain 0 1 : Set (EuclideanSpace ℝ (Fin 1)))]
@@ -102,8 +113,8 @@ private theorem exists_solution (k : ℝ) :
       ContinuousLinearEquiv.apply_symm_apply, setIntegral_value_intervalDomainEquivL, ← h]
     exact integral_congr_ae (hg.mono fun t ht => by simp only [ht]; ring)
 
-/-- Two weak solutions of `-u'' = 1` on `(0, 1)` with the same boundary values are equal: the
-energy form of `-Δ` is coercive on `H¹₀(0, 1)`. -/
+/-- Two weak solutions of $`-u'' = 1` on $`(0, 1)` with the same boundary values are equal: the
+energy form of $`-\Delta` is coercive on $`H^1_0(0, 1)`. -/
 private theorem eq_of_sub_mem_w1p0Submodule {u u' : W1p volume (intervalDomain 0 1) 2}
     (h : u - u' ∈ w1p0Submodule volume (intervalDomain 0 1) 2)
     (hu : ∀ v ∈ w1p0Submodule volume (intervalDomain 0 1) 2,
@@ -121,7 +132,7 @@ private theorem eq_of_sub_mem_w1p0Submodule {u u' : W1p volume (intervalDomain 0
   · simpa [ℓ, W1p.integralL_apply] using hu' v v.property
 
 /-- On the interval domain, equal endpoint values of the transfers to the real interval are the
-boundary condition modulo `H¹₀(0, 1)`. -/
+boundary condition modulo $`H^1_0(0, 1)`. -/
 private theorem intervalTraceL_eq_iff_sub_mem {u u' : W1p volume (intervalDomain 0 1) 2} :
     W1p.intervalTraceL zero_lt_one (intervalDomainEquivL 0 1 2 u) =
         W1p.intervalTraceL zero_lt_one (intervalDomainEquivL 0 1 2 u') ↔
@@ -129,9 +140,9 @@ private theorem intervalTraceL_eq_iff_sub_mem {u u' : W1p volume (intervalDomain
   rw [W1p.intervalTraceL_eq_iff_sub_mem_w1p0Submodule (by norm_num) zero_lt_one, ← map_sub,
     intervalDomainEquivL_mem_w1p0Submodule_iff]
 
-/-- **The Dirichlet problem `-u'' = 1`, `u(0) = u(1) = 0` on `(0, 1)`.** An element
-`u ∈ H¹(0, 1)` of the interval domain is a weak solution, that is `u ∈ H¹₀(0, 1)` and
-`∫ u' v' = ∫ v` for every `v ∈ H¹₀(0, 1)`, exactly when `u = x (1 - x) / 2`. -/
+/-- *The Dirichlet problem $`-u'' = 1`, $`u(0) = u(1) = 0` on $`(0, 1)`.* An element
+$`u \in H^1(0, 1)` of the interval domain is a weak solution, that is $`u \in H^1_0(0, 1)` and
+$`\int u' v' = \int v` for every $`v \in H^1_0(0, 1)`, exactly when $`u = x(1 - x) / 2`. -/
 theorem mem_w1p0Submodule_and_forall_energyFormH1_eq_iff {u : W1p volume (intervalDomain 0 1) 2} :
     (u ∈ w1p0Submodule volume (intervalDomain 0 1) 2 ∧
       ∀ v ∈ w1p0Submodule volume (intervalDomain 0 1) 2,
@@ -153,9 +164,9 @@ theorem mem_w1p0Submodule_and_forall_energyFormH1_eq_iff {u : W1p volume (interv
   · have : u = u₀ := W1p.ext_value (Lp.ext (hu.trans hval'.symm))
     exact this ▸ ⟨hmem, hsol⟩
 
-/-- **The Dirichlet problem `-u'' = 1`, `u(0) = 0`, `u(1) = 1` on `(0, 1)`.** An element
-`u ∈ H¹(0, 1)` of the interval domain has the endpoint values `(0, 1)` and satisfies
-`∫ u' v' = ∫ v` for every `v ∈ H¹₀(0, 1)` exactly when `u = x (1 - x) / 2 + x`. -/
+/-- *The Dirichlet problem $`-u'' = 1`, $`u(0) = 0`, $`u(1) = 1` on $`(0, 1)`.* An element
+$`u \in H^1(0, 1)` of the interval domain has the endpoint values $`(0, 1)` and satisfies
+$`\int u' v' = \int v` for every $`v \in H^1_0(0, 1)` exactly when $`u = x(1 - x) / 2 + x`. -/
 theorem intervalTraceL_eq_and_forall_energyFormH1_eq_iff {u : W1p volume (intervalDomain 0 1) 2} :
     (W1p.intervalTraceL zero_lt_one (intervalDomainEquivL 0 1 2 u) = (0, 1) ∧
       ∀ v ∈ w1p0Submodule volume (intervalDomain 0 1) 2,
@@ -176,7 +187,7 @@ theorem intervalTraceL_eq_and_forall_energyFormH1_eq_iff {u : W1p volume (interv
   · have : u = u₁ := W1p.ext_value (Lp.ext (hu.trans hval'.symm))
     exact this ▸ ⟨htr', hsol⟩
 
-/-- **The lifting `x` of the boundary values `0, 1`.** The coordinate `x` lies in `H¹(0, 1)` of
+/-- *The lifting $`x` of the boundary values $`0, 1`.* The coordinate $`x` lies in $`H^1(0, 1)` of
 the interval domain. -/
 theorem exists_value_ae_eq_coord :
     ∃ g : W1p volume (intervalDomain 0 1) 2,
@@ -185,10 +196,10 @@ theorem exists_value_ae_eq_coord :
   ⟨(intervalDomainEquivL 0 1 2).symm (W1p.intervalCoord (p := 2)),
     value_intervalDomainEquivL_symm_ae_comp (W1p.value_intervalCoord (a := 0) (b := 1) (p := 2))⟩
 
-/-- **The Dirichlet problem `-u'' = 1` on `(0, 1)` with the lifting `g = x`.** For any
-`g ∈ H¹(0, 1)` equal to `x`, an element `u ∈ H¹(0, 1)` of the interval domain satisfies
-`u - g ∈ H¹₀(0, 1)` and `∫ u' v' = ∫ v` for every `v ∈ H¹₀(0, 1)` exactly when
-`u = x (1 - x) / 2 + x`: the solution with zero boundary values plus the lifting. -/
+/-- *The Dirichlet problem $`-u'' = 1` on $`(0, 1)` with the lifting $`g = x`.* For any
+$`g \in H^1(0, 1)` equal to $`x`, an element $`u \in H^1(0, 1)` of the interval domain satisfies
+$`u - g \in H^1_0(0, 1)` and $`\int u' v' = \int v` for every $`v \in H^1_0(0, 1)` exactly when
+$`u = x(1 - x) / 2 + x`: the solution with zero boundary values plus the lifting. -/
 theorem sub_mem_w1p0Submodule_and_forall_energyFormH1_eq_iff
     {g u : W1p volume (intervalDomain 0 1) 2}
     (hg : W1p.value g =ᵐ[volume.restrict (intervalDomain 0 1 : Set (EuclideanSpace ℝ (Fin 1)))]
@@ -207,10 +218,10 @@ theorem sub_mem_w1p0Submodule_and_forall_energyFormH1_eq_iff
 
 /-! ### Perturbing the coefficient -/
 
-/-- **The Dirichlet problem `-((1 + ε) u')' = 1`, `u(0) = u(1) = 0` on `(0, 1)`.** For a constant
-coefficient `1 + ε > 0`, an element `u ∈ H¹(0, 1)` of the interval domain is a weak solution,
-that is `u ∈ H¹₀(0, 1)` and `∫ (1 + ε) u' v' = ∫ v` for every `v ∈ H¹₀(0, 1)`, exactly when
-`u = x (1 - x) / (2 (1 + ε))`. -/
+/-- *The Dirichlet problem $`-((1 + \varepsilon) u')' = 1`, $`u(0) = u(1) = 0` on $`(0, 1)`.* For a
+constant coefficient $`1 + \varepsilon > 0`, an element $`u \in H^1(0, 1)` of the interval domain is
+a weak solution, that is $`u \in H^1_0(0, 1)` and $`\int (1 + \varepsilon) u' v' = \int v` for every
+$`v \in H^1_0(0, 1)`, exactly when $`u = x (1 - x) / (2 (1 + \varepsilon))`. -/
 theorem mem_w1p0Submodule_and_forall_energyFormH1_one_add_smul_eq_iff {ε : ℝ} (hε : 0 < 1 + ε)
     {u : W1p volume (intervalDomain 0 1) 2} :
     (u ∈ w1p0Submodule volume (intervalDomain 0 1) 2 ∧
@@ -241,8 +252,8 @@ theorem mem_w1p0Submodule_and_forall_energyFormH1_one_add_smul_eq_iff {ε : ℝ}
     rw [hs, Pi.smul_apply, smul_eq_mul, hx]
     field_simp
 
-/-- A weak solution of `-u'' = 1` on `(0, 1)` with zero boundary values is not zero: its value
-`x (1 - x) / 2` is positive on `(0, 1)`. -/
+/-- A weak solution of $`-u'' = 1` on $`(0, 1)` with zero boundary values is not zero: its value
+$`x(1 - x) / 2` is positive on $`(0, 1)`. -/
 theorem ne_zero_of_mem_w1p0Submodule_and_forall_energyFormH1_eq
     {u : W1p volume (intervalDomain 0 1) 2}
     (hu : u ∈ w1p0Submodule volume (intervalDomain 0 1) 2 ∧
@@ -264,9 +275,10 @@ theorem ne_zero_of_mem_w1p0Submodule_and_forall_energyFormH1_eq
   have := mul_pos ht.1 (sub_pos.2 ht.2)
   positivity
 
-/-- **Perturbing the coefficient `1` to `1 + ε` divides the solution by `1 + ε`.** Let `u` be
-the weak solution of `-u'' = 1` on `(0, 1)` with zero boundary values and `u_ε` that of
-`-((1 + ε) u')' = 1`, `1 + ε > 0`. Then `u_ε = u / (1 + ε)`. -/
+/-- *Perturbing the coefficient $`1` to $`1 + \varepsilon` divides the solution by
+$`1 + \varepsilon`.* Let {lean}`u` be the weak solution of $`-u'' = 1` on $`(0, 1)` with zero
+boundary values and $`u_{\varepsilon}` that of $`-((1 + \varepsilon) u')' = 1`,
+$`1 + \varepsilon > 0`. Then $`u_{\varepsilon} = u / (1 + \varepsilon)`. -/
 theorem eq_inv_smul_of_forall_energyFormH1_one_add_smul_eq {ε : ℝ} (hε : 0 < 1 + ε)
     {u uε : W1p volume (intervalDomain 0 1) 2}
     (hu : u ∈ w1p0Submodule volume (intervalDomain 0 1) 2 ∧
@@ -284,13 +296,14 @@ theorem eq_inv_smul_of_forall_energyFormH1_one_add_smul_eq {ε : ℝ} (hε : 0 <
   rw [hx, hs, Pi.smul_apply, smul_eq_mul, h0]
   field_simp
 
-/-- **Perturbing the coefficient `1` to `1 + ε` changes the solution by a term of order `ε`.**
-Let `u` be the weak solution of `-u'' = 1` on `(0, 1)` with zero boundary values and `u_ε` that of
-`-((1 + ε) u')' = 1`, `1 + ε > 0`. Then in `H¹(0, 1)`
+/-- *Perturbing the coefficient $`1` to $`1 + \varepsilon` changes the solution by a term of order
+{lean}`ε`.* Let {lean}`u` be the weak solution of $`-u'' = 1` on $`(0, 1)` with zero boundary values
+and $`u_{\varepsilon}` that of $`-((1 + \varepsilon) u')' = 1`, $`1 + \varepsilon > 0`. Then in
+$`H^1(0, 1)`
 
-`‖u_ε - u‖ = |ε| / (1 + ε) ‖u‖`,
+$`\|u_{\varepsilon} - u\| = |\varepsilon| / (1 + \varepsilon) \|u\|`,
 
-where `u ≠ 0` (`ne_zero_of_mem_w1p0Submodule_and_forall_energyFormH1_eq`). -/
+where $`u \ne 0` ({name}`ne_zero_of_mem_w1p0Submodule_and_forall_energyFormH1_eq`). -/
 theorem norm_sub_eq_of_forall_energyFormH1_one_add_smul_eq {ε : ℝ} (hε : 0 < 1 + ε)
     {u uε : W1p volume (intervalDomain 0 1) 2}
     (hu : u ∈ w1p0Submodule volume (intervalDomain 0 1) 2 ∧

@@ -8,31 +8,39 @@ module
 public import TauCeti.Algebra.Category.ModuleCat.Filtration.Graded
 public import TauCeti.Algebra.Homology.HomologicalComplex.Double
 public import TauCeti.Algebra.Homology.SpectralSequence.DimensionCount
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The dimension count is strict when `d_2 ≠ 0`
+# The dimension count is strict when $`d_2 \ne 0`
 
-Take the `E₂` cohomological spectral sequence of `ℚ`-vector spaces with `E_2^{0,1} = ℚ`,
-`E_2^{2,0} = ℚ`, `d_2 = ×2` between them and every other object zero (`timesTwo`): the `×2`
-example of the cycle and boundary towers, tensored with `ℚ`. Since `d_2` is an isomorphism, page `3`
-and every later page vanish, and the spectral sequence converges in every degree to the abutment
-`0` (`timesTwoConvergence`).
+Take the $`E_2` cohomological spectral sequence of $`\mathbb{Q}`-vector spaces with
+$`E_2^{0,1} = \mathbb{Q}`, $`E_2^{2,0} = \mathbb{Q}`, $`d_2 = \times2` between them and every other
+object zero ({forward (full := TauCeti.Examples.DimensionCount.timesTwo)}`timesTwo`): the $`\times2`
+example of the cycle and boundary towers, tensored with $`\mathbb{Q}`. Since $`d_2` is an
+isomorphism, page $`3` and every later page vanish, and the spectral sequence converges in every
+degree to the abutment $`0`
+({forward (full := TauCeti.Examples.DimensionCount.timesTwoConvergence)}`timesTwoConvergence`).
 
-In total degree `1` the only nonzero object of page `2` is `E_2^{0,1} = ℚ`, so the sum
-`Σ_p dim E_2^{p,1-p}` is `1`, while `dim H^1 = 0` (`finrank_abutment_lt_sum`). The inequality
-`dim H^1 ≤ Σ_p dim E_2^{p,1-p}` of
-`CategoryTheory.SpectralSequence.Convergence.finrank_abutment_le_sum` is strict. By
-`CategoryTheory.SpectralSequence.Convergence.finrank_abutment_eq_sum_iff` this is because the
-spectral sequence does not stabilise at `(0, 1)` from page `2` (`not_stabilisesAt_zero_one`), as
-`d_2 ≠ 0` (`page_two_d_ne_zero`).
+In total degree $`1` the only nonzero object of page $`2` is $`E_2^{0,1} = \mathbb{Q}`, so the sum
+$`\Sigma_p \dim E_2^{p,1-p}` is $`1`, while $`\dim H^1 = 0`
+({forward (full := TauCeti.Examples.DimensionCount.finrank_abutment_lt_sum)}`finrank_abutment_lt_sum`).
+The inequality $`\dim H^1 \le \Sigma_p \dim E_2^{p,1-p}` of
+{name}`CategoryTheory.SpectralSequence.Convergence.finrank_abutment_le_sum` is strict. By
+{name}`CategoryTheory.SpectralSequence.Convergence.finrank_abutment_eq_sum_iff` this is because the
+spectral sequence does not stabilise at $`(0, 1)` from page $`2`
+({forward (full := TauCeti.Examples.DimensionCount.not_stabilisesAt_zero_one)}`not_stabilisesAt_zero_one`),
+as $`d_2 \ne 0`
+({forward (full := TauCeti.Examples.DimensionCount.page_two_d_ne_zero)}`page_two_d_ne_zero`).
 
 ## Main declarations
 
-* `TauCeti.Examples.DimensionCount.timesTwo`: the spectral sequence.
-* `TauCeti.Examples.DimensionCount.timesTwoConvergence`: its convergence to `0`.
-* `TauCeti.Examples.DimensionCount.finrank_abutment_lt_sum`: `dim H^1 = 0 < 1`.
-* `TauCeti.Examples.DimensionCount.not_stabilisesAt_zero_one`: `E` does not stabilise at `(0, 1)`
-  from page `2`.
+* {forward}`TauCeti.Examples.DimensionCount.timesTwo`: the spectral sequence.
+* {forward}`TauCeti.Examples.DimensionCount.timesTwoConvergence`: its convergence to $`0`.
+* {forward}`TauCeti.Examples.DimensionCount.finrank_abutment_lt_sum`: $`\dim H^1 = 0 < 1`.
+* {forward}`TauCeti.Examples.DimensionCount.not_stabilisesAt_zero_one`: $`E` does not stabilise at
+  $`(0, 1)` from page $`2`.
 -/
 
 @[expose] public section
@@ -41,7 +49,7 @@ open CategoryTheory Limits FilteredObject SpectralSequence Module
 
 namespace TauCeti.Examples.DimensionCount
 
-/-- The vector space `ℚ` on page `2` and `0` on every other page. -/
+/-- The vector space $`\mathbb{Q}` on page $`2` and $`0` on every other page. -/
 noncomputable def obj (r : ℤ) : ModuleCat.{0} ℚ :=
   ModuleCat.of ℚ (Fin (if r = 2 then 1 else 0) → ℚ)
 
@@ -59,24 +67,26 @@ lemma finrank_obj_two : finrank ℚ (obj 2) = 1 := by
   simp only [obj]
   exact Module.finrank_fin_fun ℚ
 
-/-- Multiplication by `2` on `obj r`. -/
+/-- Multiplication by $`2` on {lean}`obj r`. -/
 noncomputable def two (r : ℤ) : obj r ⟶ obj r :=
   (2 : ℚ) • 𝟙 (obj r)
 
 instance instIsIsoTwo (r : ℤ) : IsIso (two r) :=
   ⟨⟨(2⁻¹ : ℚ) • 𝟙 (obj r), by simp [two, smul_smul], by simp [two, smul_smul]⟩⟩
 
-/-- The position `(r, 2 - r)` is the target of the page-`r` differential leaving `(0, 1)`. -/
+/-- The position $`(r, 2 - r)` is the target of the page-{lean}`r` differential leaving $`(0, 1)`.
+-/
 lemma rel (r : ℤ) : (ComplexShape.up' (⟨r, 1 - r⟩ : ℤ × ℤ)).Rel (0, 1) (r, 2 - r) := by
   simp only [ComplexShape.up', Prod.mk_add_mk, Prod.mk.injEq]
   constructor <;> ring
 
-/-- The two positions of page `r` are distinct for every `r`. -/
+/-- The two positions of page {lean}`r` are distinct for every {lean}`r`. -/
 lemma zero_one_ne (r : ℤ) : ((0, 1) : ℤ × ℤ) ≠ (r, 2 - r) := by
   simp only [ne_eq, Prod.mk.injEq, not_and]
   lia
 
-/-- Page `r`: `two r : obj r ⟶ obj r` from `(0, 1)` to `(r, 2 - r)`, and `0` elsewhere. -/
+/-- Page {lean}`r`: {lean}`two r : obj r ⟶ obj r` from $`(0, 1)` to $`(r, 2 - r)`, and $`0`
+elsewhere. -/
 noncomputable abbrev page (r : ℤ) :
     HomologicalComplex (ModuleCat.{0} ℚ) (ComplexShape.up' (⟨r, 1 - r⟩ : ℤ × ℤ)) :=
   HomologicalComplex.double (two r) (rel r)
@@ -85,7 +95,7 @@ noncomputable abbrev page (r : ℤ) :
 lemma isZero_page_homology (r : ℤ) (pq : ℤ × ℤ) : IsZero ((page r).homology pq) :=
   (HomologicalComplex.acyclic_double_of_isIso (two r) (rel r) (zero_one_ne r) pq).isZero_homology
 
-/-- Every object of page `r ≠ 2` is zero. -/
+/-- Every object of page $`r \ne 2` is zero. -/
 lemma isZero_page_X {r : ℤ} (hr : r ≠ 2) (pq : ℤ × ℤ) : IsZero ((page r).X pq) := by
   by_cases h₀ : pq = (0, 1)
   · subst h₀
@@ -95,33 +105,33 @@ lemma isZero_page_X {r : ℤ} (hr : r ≠ 2) (pq : ℤ × ℤ) : IsZero ((page r
     exact (isZero_obj hr).of_iso (HomologicalComplex.doubleXIso₁ _ _ (zero_one_ne r))
   · exact HomologicalComplex.isZero_double_X (two r) (rel r) _ h₀ h₁
 
-/-- The `E₂` cohomological spectral sequence with `E_2^{0,1} = E_2^{2,0} = ℚ`, `d_2 = ×2`, every
-other object of page `2` zero, and every later page zero. -/
+/-- The $`E_2` cohomological spectral sequence with $`E_2^{0,1} = E_2^{2,0} = \mathbb{Q}`,
+$`d_2 = \times2`, every other object of page $`2` zero, and every later page zero. -/
 noncomputable def timesTwo : E₂CohomologicalSpectralSequence (ModuleCat.{0} ℚ) where
   page r _ := page r
   iso r r' pq hrr' hr := IsZero.iso (isZero_page_homology r pq) (isZero_page_X (by lia) pq)
 
 lemma timesTwo_page (r : ℤ) (hr : 2 ≤ r) : timesTwo.page r hr = page r := rfl
 
-/-- Every object of every page from `3` on is zero. -/
+/-- Every object of every page from $`3` on is zero. -/
 lemma isZero_timesTwo_page_X {r : ℤ} (hr : 3 ≤ r) (pq : ℤ × ℤ) :
     IsZero ((timesTwo.page r (by lia)).X pq) := by
   rw [timesTwo_page]
   exact isZero_page_X (by lia) pq
 
-/-- The position `(2, 0)` is `(r, 2 - r)` for `r = 2`. -/
+/-- The position $`(2, 0)` is $`(r, 2 - r)` for $`r = 2`. -/
 lemma two_zero_eq : ((2, 0) : ℤ × ℤ) = (2, 2 - 2) := rfl
 
 instance instFiniteTimesTwoPageTwoX : Module.Finite ℚ ((timesTwo.page 2 le_rfl).X (0, 1)) := by
   rw [timesTwo_page]
   exact Module.Finite.equiv (HomologicalComplex.doubleXIso₀ (two 2) (rel 2)).toLinearEquiv.symm
 
-/-- `E_2^{0,1} = ℚ`. -/
+/-- $`E_2^{0,1} = \mathbb{Q}`. -/
 lemma finrank_timesTwo_page_two_X : finrank ℚ ((timesTwo.page 2 le_rfl).X (0, 1)) = 1 := by
   rw [timesTwo_page, (HomologicalComplex.doubleXIso₀ (two 2) (rel 2)).toLinearEquiv.finrank_eq,
     finrank_obj_two]
 
-/-- `d_2 : E_2^{0,1} ⟶ E_2^{2,0}` is nonzero. -/
+/-- $`d_2 : E_2^{0,1} \longrightarrow E_2^{2,0}` is nonzero. -/
 lemma page_two_d_ne_zero : (timesTwo.page 2 le_rfl).d (0, 1) (2, 0) ≠ 0 := by
   intro h
   rw [timesTwo_page, two_zero_eq, HomologicalComplex.double_d _ _ (zero_one_ne 2)] at h
@@ -132,7 +142,7 @@ lemma page_two_d_ne_zero : (timesTwo.page 2 le_rfl).d (0, 1) (2, 0) ≠ 0 := by
   rw [Module.finrank_zero_of_subsingleton] at this
   exact zero_ne_one this
 
-/-- `E` does not stabilise at `(0, 1)` from page `2`: the differential leaving it is nonzero. -/
+/-- $`E` does not stabilise at $`(0, 1)` from page $`2`: the differential leaving it is nonzero. -/
 lemma not_stabilisesAt_zero_one : ¬ timesTwo.StabilisesAt (0, 1) 2 := by
   intro h
   apply page_two_d_ne_zero
@@ -146,7 +156,7 @@ instance instSubsingletonSubobjectZeroFiltrationX :
     Subsingleton (Subobject zeroFiltration.X) :=
   Subobject.subsingleton_of_isZero (ModuleCat.isZero_of_subsingleton _)
 
-/-- `timesTwo` converges in every degree to the abutment `0`. -/
+/-- {name}`timesTwo` converges in every degree to the abutment $`0`. -/
 noncomputable def timesTwoConvergence :
     timesTwo.Convergence (BidegreeAssignment.cohomological 2) Set.univ fun _ ↦ zeroFiltration where
   hasLimitPageAt _ _ := inferInstance
@@ -161,7 +171,7 @@ lemma isZero_timesTwo_page_two_X_of_ne {pq : ℤ × ℤ} (h₀ : pq ≠ (0, 1)) 
   rw [timesTwo_page]
   exact HomologicalComplex.isZero_double_X (two 2) (rel 2) _ h₀ h₁
 
-/-- In total degree `1`, the only possibly nonzero object of page `2` is at `(0, 1)`. -/
+/-- In total degree $`1`, the only possibly nonzero object of page $`2` is at $`(0, 1)`. -/
 lemma isZero_timesTwo_page_two_X_of_deg_eq_one (pq : ℤ × ℤ)
     (hpq : (BidegreeAssignment.cohomological 2).deg pq = 1)
     (hpt : pq ∉ ({(0, 1)} : Finset (ℤ × ℤ))) : IsZero ((timesTwo.page 2 le_rfl).X pq) :=
@@ -172,9 +182,9 @@ lemma finite_timesTwo_page_two_X : ∀ pq ∈ ({(0, 1)} : Finset (ℤ × ℤ)),
   simp only [Finset.mem_singleton, forall_eq]
   infer_instance
 
-/-- **The dimension count is strict.** In total degree `1`, `dim H^1 = 0` while the dimensions of
-page `2` sum to `1`. The inequality of `Convergence.finrank_abutment_le_sum` is strict because
-`timesTwo` does not stabilise at `(0, 1)` from page `2`. -/
+/-- *The dimension count is strict.* In total degree $`1`, $`\dim H^1 = 0` while the dimensions of
+page $`2` sum to $`1`. The inequality of {name}`Convergence.finrank_abutment_le_sum` is strict
+because {name}`timesTwo` does not stabilise at $`(0, 1)` from page $`2`. -/
 theorem finrank_abutment_lt_sum :
     finrank ℚ zeroFiltration.X <
       ∑ pq ∈ ({(0, 1)} : Finset (ℤ × ℤ)), finrank ℚ ((timesTwo.page 2 le_rfl).X pq) := by
@@ -185,8 +195,8 @@ theorem finrank_abutment_lt_sum :
     {(0, 1)} (by simp) finite_timesTwo_page_two_X isZero_timesTwo_page_two_X_of_deg_eq_one).1
     heq (0, 1) (by simp)
 
-/-- The two sides of the dimension count in total degree `1`: `dim H^1 = 0` and the page-`2` sum is
-`1`. -/
+/-- The two sides of the dimension count in total degree $`1`: $`\dim H^1 = 0` and the page-$`2` sum
+is $`1`. -/
 theorem finrank_abutment_eq_zero_and_sum_eq_one :
     finrank ℚ zeroFiltration.X = 0 ∧
       ∑ pq ∈ ({(0, 1)} : Finset (ℤ × ℤ)), finrank ℚ ((timesTwo.page 2 le_rfl).X pq) = 1 := by

@@ -7,16 +7,18 @@ module
 
 public import TauCeti.Analysis.BoundedVariation.Weighted.Cluster.Gaussian.Model.CellMeasure
 
+set_option doc.verso true
+
 /-!
 # Checks: Gaussian measures of the model cells at the origin
 
-Checks for `TauCeti.weightedMeasure_modelCell`:
+Checks for {name}`TauCeti.weightedMeasure_modelCell`:
 
-* for `q = 3` the three model cells with apex `0` have Gaussian measure `1/3` each, so the
-  measure vector of the model cluster is `(1/3, 1/3, 1/3)`;
-* for `q = 2` the two cells are the half-lines on either side of `0`, each of measure
-  `1/2 = Φ(0)`;
-* the transposition of the first two coordinates exchanges the first two cells for `q = 3` and
+* for $`q = 3` the three model cells with apex $`0` have Gaussian measure $`1/3` each, so the
+  measure vector of the model cluster is $`(1/3, 1/3, 1/3)`;
+* for $`q = 2` the two cells are the half-lines on either side of $`0`, each of measure
+  $`1/2 = \Phi(0)`;
+* the transposition of the first two coordinates exchanges the first two cells for $`q = 3` and
   fixes the third.
 -/
 

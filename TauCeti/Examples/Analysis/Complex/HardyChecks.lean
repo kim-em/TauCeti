@@ -12,23 +12,31 @@ import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 import TauCeti.Analysis.Complex.UpperHalfPlane.Cayley
 import TauCeti.Analysis.Complex.UpperHalfPlane.Hardy.Cauchy
 import TauCeti.Analysis.Complex.UpperHalfPlane.Poisson.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for Hardy spaces of the upper half-plane
 
-The function `F(z) = 1 / (z + i)` is in `H²(ℂ₊)` (`memUpperHalfPlaneHardy_two_inv_add_I`). On the
-line `Im z = y > 0`, `|F(x + iy)|² = 1 / (x² + (y + 1)²)` is `π / (y + 1)` times the Poisson
-kernel `P((y + 1) i, x)`, so `∫ |F(x + iy)|² dx = π / (y + 1)`
-(`eLpNorm_inv_add_I_add_mul_I`), and the supremum over `y > 0` is `‖F‖² = π`
-(`upperHalfPlaneHardyNorm_two_inv_add_I_sq`).
+The function $`F(z) = 1 / (z + i)` is in $`H^2(\mathbb{C}_+)`
+({forward (full := TauCeti.Examples.Hardy.memUpperHalfPlaneHardy_two_inv_add_I)}`memUpperHalfPlaneHardy_two_inv_add_I`).
+On the line $`\operatorname{Im} z = y > 0`, $`|F(x + iy)|^2 = 1 / (x^2 + (y + 1)^2)` is
+$`\pi / (y + 1)` times the Poisson kernel $`P((y + 1) i, x)`, so
+$`\int |F(x + iy)|^2 \, dx = \pi / (y + 1)`
+({forward (full := TauCeti.Examples.Hardy.eLpNorm_inv_add_I_add_mul_I)}`eLpNorm_inv_add_I_add_mul_I`),
+and the supremum over $`y > 0` is $`\|F\|^2 = \pi`
+({forward (full := TauCeti.Examples.Hardy.upperHalfPlaneHardyNorm_two_inv_add_I_sq)}`upperHalfPlaneHardyNorm_two_inv_add_I_sq`).
 
-The product of `F` with itself has boundary integral `∫ dx / (x + i)² = 0`
-(`integral_inv_ofReal_add_I_sq`), as the product law for `H²(ℂ₊)` requires: `-1 / (x + i)` is a
-primitive tending to `0` at both ends.
+The product of $`F` with itself has boundary integral $`\int dx / (x + i)^2 = 0`
+({forward (full := TauCeti.Examples.Hardy.integral_inv_ofReal_add_I_sq)}`integral_inv_ofReal_add_I_sq`),
+as the product law for $`H^2(\mathbb{C}_+)` requires: $`-1 / (x + i)` is a primitive tending to $`0`
+at both ends.
 
-The Cauchy point bound `|F(z)|² ≤ ‖F‖² / (4π Im z)` of `TauCeti.MemUpperHalfPlaneHardy.norm_sq_le`
-is attained by `F` at `z = i`: both sides are `1 / 4`
-(`norm_inv_I_add_I_sq_eq_and_upperHalfPlaneHardyNorm_two_inv_add_I_sq_div_eq`).
+The Cauchy point bound $`|F(z)|^2 \le \|F\|^2 / (4\pi \operatorname{Im} z)` of
+{name}`TauCeti.MemUpperHalfPlaneHardy.norm_sq_le` is attained by $`F` at $`z = i`: both sides are
+$`1 / 4`
+({forward (full := TauCeti.Examples.Hardy.norm_inv_I_add_I_sq_eq_and_upperHalfPlaneHardyNorm_two_inv_add_I_sq_div_eq)}`norm_inv_I_add_I_sq_eq_and_upperHalfPlaneHardyNorm_two_inv_add_I_sq_div_eq`).
 -/
 
 public section
@@ -40,7 +48,9 @@ namespace TauCeti.Examples.Hardy
 open Complex Filter MeasureTheory Set Topology
 open scoped Real ENNReal
 
-/-- On the line `Im z = y`, `|1 / (x + iy + i)|² = (π / (y + 1)) P((y + 1) i, x)`. -/
+/-- On the line $`\operatorname{Im} z = y`,
+$`|1 / (x + iy + i)|^2 = (\pi / (y + 1)) P((y + 1) i, x)`.
+-/
 private theorem enorm_inv_add_I_rpow_two {y : ℝ} (hy : 0 < y) (x : ℝ) :
     ‖((x : ℂ) + y * I + I)⁻¹‖ₑ ^ (2 : ℝ) =
       ENNReal.ofReal (π / (y + 1) * upperHalfPlanePoissonKernel (x + ((y + 1 : ℝ) : ℂ) * I) 0) := by
@@ -52,8 +62,8 @@ private theorem enorm_inv_add_I_rpow_two {y : ℝ} (hy : 0 < y) (x : ℝ) :
     ring
   rw [← h, ENNReal.ofReal_pow (norm_nonneg _), ofReal_norm, ENNReal.rpow_two]
 
-/-- **The `L²` norm of `1 / (z + i)` on a horizontal line**: for `y > 0`,
-`‖1 / (· + iy + i)‖_{L²(ℝ)} = √(π / (y + 1))`. -/
+/-- *The $`L^2` norm of $`1 / (z + i)` on a horizontal line*: for $`y > 0`,
+$`\|1 / (\cdot + iy + i)\|_{L^2(\mathbb{R})} = \sqrt{\pi / (y + 1)}`. -/
 theorem eLpNorm_inv_add_I_add_mul_I {y : ℝ} (hy : 0 < y) :
     eLpNorm (fun x : ℝ ↦ ((x : ℂ) + y * I + I)⁻¹) 2 = ENNReal.ofReal √(π / (y + 1)) := by
   have hb : 0 < y + 1 := by linarith
@@ -71,7 +81,7 @@ theorem eLpNorm_inv_add_I_add_mul_I {y : ℝ} (hy : 0 < y) :
   rw [← ofReal_integral_eq_lintegral_ofReal hg_int (Eventually.of_forall hg_nonneg), hg,
     ENNReal.ofReal_rpow_of_nonneg hc (by norm_num), Real.sqrt_eq_rpow, one_div]
 
-/-- **`‖1 / (z + i)‖_{H²} = √π`**. -/
+/-- *$`\|1 / (z + i)\|_{H^2} = \sqrt{\pi}`*. -/
 theorem upperHalfPlaneHardyNorm_two_inv_add_I :
     upperHalfPlaneHardyNorm 2 (fun z : ℂ ↦ (z + I)⁻¹) = ENNReal.ofReal √π := by
   refine le_antisymm (upperHalfPlaneHardyNorm_le_iff.2 fun y hy ↦ ?_) ?_
@@ -88,13 +98,13 @@ theorem upperHalfPlaneHardyNorm_two_inv_add_I :
     rw [← eLpNorm_inv_add_I_add_mul_I hy]
     exact eLpNorm_le_upperHalfPlaneHardyNorm (F := fun z : ℂ ↦ (z + I)⁻¹) 2 hy
 
-/-- **`‖1 / (z + i)‖²_{H²} = π`**. -/
+/-- *$`\|1 / (z + i)\|^2_{H^2} = \pi`*. -/
 theorem upperHalfPlaneHardyNorm_two_inv_add_I_sq :
     upperHalfPlaneHardyNorm 2 (fun z : ℂ ↦ (z + I)⁻¹) ^ 2 = ENNReal.ofReal π := by
   rw [upperHalfPlaneHardyNorm_two_inv_add_I, ← ENNReal.ofReal_pow (Real.sqrt_nonneg _),
     Real.sq_sqrt Real.pi_pos.le]
 
-/-- **`1 / (z + i)` is in `H²(ℂ₊)`**. -/
+/-- *$`1 / (z + i)` is in $`H^2(\mathbb{C}_+)`*. -/
 theorem memUpperHalfPlaneHardy_two_inv_add_I :
     MemUpperHalfPlaneHardy 2 (fun z : ℂ ↦ (z + I)⁻¹) :=
   (memUpperHalfPlaneHardy_iff _ _).2
@@ -102,8 +112,8 @@ theorem memUpperHalfPlaneHardy_two_inv_add_I :
       rw [upperHalfPlaneHardyNorm_two_inv_add_I]
       exact ENNReal.ofReal_lt_top⟩
 
-/-- **`∫ dx / (x + i)² = 0`**: the boundary integral of the square of `1 / (z + i) ∈ H²(ℂ₊)`
-vanishes, as the product law requires. -/
+/-- *$`\int dx / (x + i)^2 = 0`*: the boundary integral of the square of
+$`1 / (z + i) \in H^2(\mathbb{C}_+)` vanishes, as the product law requires. -/
 theorem integral_inv_ofReal_add_I_sq : ∫ x : ℝ, (((x : ℂ) + I) ^ 2)⁻¹ = 0 := by
   have hderiv : ∀ x : ℝ, HasDerivAt (fun x : ℝ ↦ -((x : ℂ) + I)⁻¹) ((((x : ℂ) + I) ^ 2)⁻¹) x :=
     fun x ↦ by
@@ -128,8 +138,9 @@ theorem integral_inv_ofReal_add_I_sq : ∫ x : ℝ, (((x : ℂ) + I) ^ 2)⁻¹ =
     (hlim _ tendsto_abs_atTop_atTop)]
   simp
 
-/-- **The Cauchy point bound is attained**: for `F(z) = 1 / (z + i)` at `z = i`,
-`|F(i)|² = 1 / 4 = ‖F‖² / (4π Im i)`, the bound of `TauCeti.MemUpperHalfPlaneHardy.norm_sq_le`. -/
+/-- *The Cauchy point bound is attained*: for $`F(z) = 1 / (z + i)` at $`z = i`,
+$`|F(i)|^2 = 1 / 4 = \|F\|^2 / (4\pi \operatorname{Im} i)`, the bound of
+{name}`TauCeti.MemUpperHalfPlaneHardy.norm_sq_le`. -/
 theorem norm_inv_I_add_I_sq_eq_and_upperHalfPlaneHardyNorm_two_inv_add_I_sq_div_eq :
     ‖(I + I)⁻¹‖ ^ 2 = 1 / 4 ∧
       (upperHalfPlaneHardyNorm 2 (fun z : ℂ ↦ (z + I)⁻¹)).toReal ^ 2 / (4 * π * I.im) = 1 / 4 := by

@@ -7,15 +7,19 @@ module
 
 import TauCeti.AlgebraicGeometry.AlgebraicSpace.Pullback
 
+set_option doc.verso true
+
 /-!
 # Examples for fibre products of algebraic spaces
 
 A fibre product of schemes is their fibre product as algebraic spaces, and the fibre products of
-`Spaces.AlgSpace` are those of presheaves on schemes. The chart of a fibre product `F ×_H G` is the
-fibre product of the two atlases over `H` itself, not over an atlas of `H`: for
-`F = G = H = Spec k` with the atlases `U = V = Spec k` lifted to the two different components of
-`W' = Spec k ⊔ Spec k`, the scheme `U ×_{W'} V` is empty and gives no atlas of `F ×_H G = Spec k`,
-whereas `U ×_H V = Spec k` does.
+{name (full := TauCeti.AlgebraicGeometry.Spaces.AlgSpace)}`Spaces.AlgSpace` are those of presheaves
+on schemes. The chart of a fibre product $`F \times_H G` is the fibre product of the two atlases
+over $`H` itself, not over an atlas of $`H`: for $`F = G = H = \operatorname{Spec} k` with the
+atlases $`U = V = \operatorname{Spec} k` lifted to the two different components of
+$`W' = \operatorname{Spec} k \sqcup \operatorname{Spec} k`, the scheme $`U \times_{W'} V` is empty
+and gives no atlas of $`F \times_H G = \operatorname{Spec} k`, whereas
+$`U \times_H V = \operatorname{Spec} k` does.
 -/
 
 open CategoryTheory Limits AlgebraicGeometry TauCeti.AlgebraicGeometry Spaces AlgSpace

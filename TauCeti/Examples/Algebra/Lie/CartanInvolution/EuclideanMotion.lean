@@ -10,23 +10,27 @@ public import TauCeti.Algebra.Lie.Abelian
 public import TauCeti.Algebra.Lie.CartanInvolution.Reductive.Basic
 public import TauCeti.Algebra.Lie.Derivation.Abelian
 public import TauCeti.Algebra.Lie.SemiDirect.CentralRadical
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lie algebra of the Euclidean motion group is not reductive
 
-The Euclidean motion group `Rⁿ ⋊ O(n)` has Lie algebra `𝔢(n) = Rⁿ ⋊ 𝔰𝔬(n)`
-(`TauCeti.EuclideanMotionLieAlgebra`), the semidirect sum of the abelian Lie algebra of
-translations `Rⁿ = n → R` (with the commutator bracket of the commutative ring `n → R`, which
-vanishes) and the orthogonal Lie algebra `𝔰𝔬(n) = LieAlgebra.Orthogonal.so n R` of skew-symmetric
-matrices, acting by matrix multiplication. This file records, for an index type `n` with at least
-two elements:
+The Euclidean motion group $`R^n \rtimes O(n)` has Lie algebra
+$`\mathfrak{e}(n) = R^n \rtimes \mathfrak{so}(n)` ({forward}`TauCeti.EuclideanMotionLieAlgebra`),
+the semidirect sum of the abelian Lie algebra of translations $`R^n = n \to R` (with the commutator
+bracket of the commutative ring $`n \to R`, which vanishes) and the orthogonal Lie algebra
+$`\mathfrak{so}(n)` (that is, {name}`LieAlgebra.Orthogonal.so` applied to $`n` and $`R`) of
+skew-symmetric matrices, acting by matrix multiplication. This file records, for an index type $`n`
+with at least two elements:
 
-* the centre of `𝔢(n)` is trivial;
-* every translation lies in the derived algebra `[𝔢(n), 𝔢(n)]`;
-* `𝔢(n)` does not have central radical: the translations form an abelian ideal on which `𝔰𝔬(n)`
-  acts nontrivially (`LieAlgebra.SemiDirectSum.not_hasCentralRadical`);
-* hence, over an ordered field, `𝔢(n)` has no reductive Cartan involution
-  (`LieEquiv.IsReductiveCartanInvolution`), since such an involution forces central radical.
+* the centre of $`\mathfrak{e}(n)` is trivial;
+* every translation lies in the derived algebra $`[\mathfrak{e}(n), \mathfrak{e}(n)]`;
+* $`\mathfrak{e}(n)` does not have central radical: the translations form an abelian ideal on which
+  $`\mathfrak{so}(n)` acts nontrivially ({name}`LieAlgebra.SemiDirectSum.not_hasCentralRadical`);
+* hence, over an ordered field, $`\mathfrak{e}(n)` has no reductive Cartan involution
+  ({name}`LieEquiv.IsReductiveCartanInvolution`), since such an involution forces central radical.
 -/
 
 public section
@@ -41,8 +45,8 @@ variable (R : Type*) [CommRing R] (n : Type*) [Fintype n] [DecidableEq n]
 
 attribute [local instance] isLieAbelian_of_commRing
 
-/-- The action of `𝔰𝔬(n)` on the translations by matrix multiplication, as derivations of the
-abelian Lie algebra `Rⁿ`. -/
+/-- The action of $`\mathfrak{so}(n)` on the translations by matrix multiplication, as derivations
+of the abelian Lie algebra $`R^n`. -/
 noncomputable def EuclideanMotionLieAlgebra.rotationAction :
     so n R →ₗ⁅R⁆ LieDerivation R (n → R) (n → R) where
   toFun A := LieDerivation.ofIsLieAbelian (A : Matrix n n R).mulVecLin
@@ -56,7 +60,8 @@ noncomputable def EuclideanMotionLieAlgebra.rotationAction :
     ext v : 1
     simp [LieSubalgebra.coe_bracket, Ring.lie_def, LieDerivation.lie_apply, mulVec_mulVec]
 
-/-- **The Lie algebra `𝔢(n) = Rⁿ ⋊ 𝔰𝔬(n)` of the Euclidean motion group.** -/
+/-- *The Lie algebra $`\mathfrak{e}(n) = R^n \rtimes \mathfrak{so}(n)` of the Euclidean motion
+group.* -/
 abbrev EuclideanMotionLieAlgebra : Type _ :=
   (n → R) ⋊⁅EuclideanMotionLieAlgebra.rotationAction R n⁆ so n R
 
@@ -70,33 +75,34 @@ theorem rotationAction_apply (A : so n R) (v : n → R) :
 
 variable {n}
 
-/-- The skew-symmetric matrix `E_ij - E_ji`, the infinitesimal rotation in the `(i, j)`-plane. -/
+/-- The skew-symmetric matrix $`E_{ij} - E_{ji}`, the infinitesimal rotation in the $`(i, j)`-plane.
+-/
 noncomputable def planeRotation (i j : n) : so n R :=
   ⟨single i j 1 - single j i 1, by
     rw [mem_so, transpose_sub, transpose_single, transpose_single, neg_sub]⟩
 
-/-- The matrix of the infinitesimal rotation in the `(i, j)`-plane is `E_ij - E_ji`. -/
+/-- The matrix of the infinitesimal rotation in the $`(i, j)`-plane is $`E_{ij} - E_{ji}`. -/
 @[simp]
 theorem coe_planeRotation (i j : n) :
     (planeRotation R i j : Matrix n n R) = single i j 1 - single j i 1 :=
   (rfl)
 
-/-- For `i ≠ j`, the infinitesimal rotation in the `(i, j)`-plane sends `e_j` to `e_i`. -/
+/-- For $`i \ne j`, the infinitesimal rotation in the $`(i, j)`-plane sends $`e_j` to $`e_i`. -/
 theorem planeRotation_mulVec_single {i j : n} (hij : i ≠ j) :
     (planeRotation R i j : Matrix n n R) *ᵥ Pi.single j 1 = Pi.single i 1 := by
   rw [mulVec_single_one]
   ext k
   simp [coe_planeRotation, Matrix.single_apply, Pi.single_apply, hij, eq_comm]
 
-/-- For `i ≠ j`, the `j`-th coordinate of the rotation in the `(i, j)`-plane applied to `v` is
-`-v i`. -/
+/-- For $`i \ne j`, the {lean}`j`-th coordinate of the rotation in the $`(i, j)`-plane applied to
+{lean}`v` is {lean}`-v i`. -/
 theorem planeRotation_mulVec_apply_right {i j : n} (hij : i ≠ j) (v : n → R) :
     ((planeRotation R i j : Matrix n n R) *ᵥ v) j = -v i := by
   simp [coe_planeRotation, sub_mulVec, single_mulVec_eq, hij.symm]
 
 variable {R}
 
-/-- **The centre of `𝔢(n)` is trivial** when `n` has at least two elements. -/
+/-- *The centre of $`\mathfrak{e}(n)` is trivial* when {lean}`n` has at least two elements. -/
 theorem center_eq_bot [Nontrivial n] : center R (EuclideanMotionLieAlgebra R n) = ⊥ := by
   refine (LieSubmodule.eq_bot_iff _).mpr fun z hz ↦ ?_
   have hz := (LieModule.mem_maxTrivSubmodule R (EuclideanMotionLieAlgebra R n)
@@ -121,8 +127,8 @@ theorem center_eq_bot [Nontrivial n] : center R (EuclideanMotionLieAlgebra R n) 
   subst hX' hv
   rfl
 
-/-- **Every translation lies in the derived algebra `[𝔢(n), 𝔢(n)]`** when `n` has at least two
-elements: `e_i = ⁅E_ij - E_ji, e_j⁆` for any `j ≠ i`. -/
+/-- *Every translation lies in the derived algebra $`[\mathfrak{e}(n), \mathfrak{e}(n)]`* when
+{lean}`n` has at least two elements: $`e_i = [E_{ij} - E_{ji}, e_j]` for any $`j \ne i`. -/
 theorem inl_mem_derivedSeries_one [Nontrivial n] (v : n → R) :
     inl (rotationAction R n) v ∈ derivedSeries R (EuclideanMotionLieAlgebra R n) 1 := by
   have hbasis : Set.range (Pi.basisFun R n) ⊆
@@ -143,8 +149,10 @@ theorem inl_mem_derivedSeries_one [Nontrivial n] (v : n → R) :
   rw [(Pi.basisFun R n).span_eq] at htop
   exact htop (Submodule.mem_top (x := v))
 
-/-- **`𝔢(n)` does not have central radical** when `n` has at least two elements and `R` is
-nontrivial: the translations form an abelian ideal on which `𝔰𝔬(n)` acts nontrivially. -/
+/-- *$`\mathfrak{e}(n)` does not have central radical* when {lean}`n` has at least two elements and
+{lean}`R` is nontrivial: the translations form an abelian ideal on which $`\mathfrak{so}(n)` acts
+nontrivially.
+-/
 theorem not_hasCentralRadical [Nontrivial n] [Nontrivial R] :
     ¬ HasCentralRadical R (EuclideanMotionLieAlgebra R n) := by
   obtain ⟨i, j, hij⟩ := exists_pair_ne n
@@ -153,8 +161,8 @@ theorem not_hasCentralRadical [Nontrivial n] [Nontrivial R] :
   rw [rotationAction_apply, planeRotation_mulVec_single R hij]
   exact Pi.single_ne_zero_iff.mpr one_ne_zero
 
-/-- **`𝔢(n)` has no reductive Cartan involution** over an ordered field when `n` has at least two
-elements, since a reductive Cartan involution forces central radical. -/
+/-- *$`\mathfrak{e}(n)` has no reductive Cartan involution* over an ordered field when {lean}`n` has
+at least two elements, since a reductive Cartan involution forces central radical. -/
 theorem not_isReductiveCartanInvolution (K : Type*) [Field K] [LinearOrder K] [Nontrivial n]
     (θ : EuclideanMotionLieAlgebra K n ≃ₗ⁅K⁆ EuclideanMotionLieAlgebra K n) :
     ¬ θ.IsReductiveCartanInvolution :=

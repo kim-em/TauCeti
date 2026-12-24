@@ -9,18 +9,23 @@ import TauCeti.AlgebraicGeometry.AdicSpace.Morphisms.WeaklyFiniteType
 import TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.LocallyHuberStandard
 import TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.StronglyNoetherian
 
+set_option doc.verso true
+
 /-!
 # Examples for adic spaces locally of Huber's standing class
 
-These examples exercise `TauCeti.AdicSpace.IsLocallyHuberStandard` across all main entry points:
+These examples exercise {name}`TauCeti.AdicSpace.IsLocallyHuberStandard` across all main entry
+points:
 
 * Affinoid adic spaces attached to strongly noetherian Tate pairs are locally of Huber's standing
   class.
-* Over a discrete ring (noetherian or not), the whole of `Spa(A, A⁺)` is an open affinoid of
-  Huber's standing class and `huberStandardAffinoidOpens` forms a basis.
-* For any locally noetherian adic space `X`, the analytic locus `X_a` is locally of Huber's
-  standing class, and when `X` is analytic (`X.obj.analyticPoints = Set.univ`),
-  `IsLocallyNoetherian` and `IsLocallyHuberStandard` coincide.
+* Over a discrete ring (noetherian or not), the whole of $`\operatorname{Spa}(A, A^+)` is an open
+  affinoid of Huber's standing class and {name}`TauCeti.PreAdicSpace.huberStandardAffinoidOpens`
+  forms a basis.
+* For any locally noetherian adic space $`X`, the analytic locus $`X_a` is locally of Huber's
+  standing class, and when $`X` is analytic ($`X_a = X`),
+  {name}`TauCeti.AdicSpace.IsLocallyNoetherian` and {name}`TauCeti.AdicSpace.IsLocallyHuberStandard`
+  coincide.
 * Being locally of Huber's standing class descends along open immersions and ascends along
   morphisms locally of weakly finite type.
 -/

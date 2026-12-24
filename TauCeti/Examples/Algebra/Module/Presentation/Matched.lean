@@ -10,20 +10,24 @@ import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 import TauCeti.Algebra.Module.Presentation.Cyclic
 import TauCeti.Algebra.Module.Presentation.Matched
 
+set_option doc.verso true
+
 /-!
 # Checks for matched finite presentations
 
-* An abelian group `K` spanned by one element `g` with `2 • g = 0` and mapping onto `ℤ/2` gets
-  matched data, so it is presented by `g` with the relation `2 • g = 0` and has order two. This is
-  the shape of the computation of `K₂(ℤ)`, where `g = {-1, -1}` and the map is the real sign; the
-  spanning and surjectivity proofs are supplied separately.
+* An abelian group $`K` spanned by one element $`g` with $`2 \cdot g = 0` and mapping onto
+  $`\mathbb{Z}/2` gets matched data, so it is presented by $`g` with the relation $`2 \cdot g = 0`
+  and has order two. This is the shape of the computation of $`K_2(\mathbb{Z})`, where
+  $`g = \{-1, -1\}` and the map is the real sign; the spanning and surjectivity proofs are supplied
+  separately.
 * A presentation without generators presents a module of order one. With no relations either, it
-  gives matched data for the zero group with itself as the lower bound, while `ℤ/2` has no matched
-  data without generators.
-* The generator `1` of `ℤ/2` satisfies `4 • 1 = 0` and spans `ℤ/2`, so the presented module `ℤ/4`
-  surjects onto `ℤ/2`: only an upper bound four. No matched data for `ℤ/2` use these relations,
-  since the lower bound would need `4 ≤ 2`.
-* Matched data built from the complete presentation of `ℤ/(4)` give back that presentation.
+  gives matched data for the zero group with itself as the lower bound, while $`\mathbb{Z}/2` has no
+  matched data without generators.
+* The generator $`1` of $`\mathbb{Z}/2` satisfies $`4 \cdot 1 = 0` and spans $`\mathbb{Z}/2`, so the
+  presented module $`\mathbb{Z}/4` surjects onto $`\mathbb{Z}/2`: only an upper bound four. No
+  matched data for $`\mathbb{Z}/2` use these relations, since the lower bound would need $`4 \le 2`.
+* Matched data built from the complete presentation of $`\mathbb{Z}/(4)` give back that
+  presentation.
 -/
 
 namespace TauCeti.Examples.MatchedFinitePresentation

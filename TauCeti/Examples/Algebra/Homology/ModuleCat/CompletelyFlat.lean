@@ -10,15 +10,19 @@ import TauCeti.Algebra.Homology.ModuleCat.CompletelyFlat.RegularElement
 import TauCeti.Examples.RingTheory.Flat.CompletelyFlat
 import Mathlib.RingTheory.Flat.TorsionFree
 
+set_option doc.verso true
+
 /-!
 # Checks for complete flatness in the derived category
 
-For every integer `p`, the ring `ℤ` placed in degree zero of `D(ℤ)` is `p`-completely flat, being a
-flat `ℤ`-module, and so has `p`-complete Tor-amplitude `[0, 0]`. For a prime `p`, the `p`-adic
-integers `ℤ_p` placed in degree zero are `p`-completely faithfully flat: `ℤ_p` is flat over `ℤ`, so
-this is the module statement, and `F_p ⊗ ℤ_p` is a nonzero `F_p`-vector space. On the other hand
-`F_p = ℤ ⧸ (p)` placed in degree zero is not `p`-completely flat over `ℤ`: `F_p ⊗^L_ℤ F_p` has the
-nonzero term `F_p` in degree `-1`. The same holds for `ℤ_p ⧸ (p)` over `ℤ_p`.
+For every integer $`p`, the ring $`\mathbb{Z}` placed in degree zero of $`D(\mathbb{Z})` is
+$`p`-completely flat, being a flat $`\mathbb{Z}`-module, and so has $`p`-complete Tor-amplitude
+$`[0, 0]`. For a prime $`p`, the $`p`-adic integers $`\mathbb{Z}_p` placed in degree zero are
+$`p`-completely faithfully flat: $`\mathbb{Z}_p` is flat over $`\mathbb{Z}`, so this is the module
+statement, and $`F_p \otimes \mathbb{Z}_p` is a nonzero $`F_p`-vector space. On the other hand
+$`F_p = \mathbb{Z} / (p)` placed in degree zero is not $`p`-completely flat over $`\mathbb{Z}`:
+$`F_p \otimes^{L}_{\mathbb{Z}} F_p` has the nonzero term $`F_p` in degree $`-1`. The same holds for
+$`\mathbb{Z}_p / (p)` over $`\mathbb{Z}_p`.
 -/
 
 universe w w'

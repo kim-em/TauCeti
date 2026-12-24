@@ -10,16 +10,21 @@ public import Mathlib.AlgebraicGeometry.Pullbacks
 public import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
 import TauCeti.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
 
+set_option doc.verso true
+
 /-!
 # Scheme-theoretic images need flat base change
 
-The inclusion `h : 𝔾_m = Spec K[t, t⁻¹] → 𝔸¹_K = Spec K[t]` has scheme-theoretic image all of
-`𝔸¹_K`: its kernel is the zero ideal sheaf, because `K[t] → K[t, t⁻¹]` is injective. Base change
-along the origin `z : Spec K → 𝔸¹_K`, which is not flat, makes the source empty, since `t` is a
-unit of `K[t, t⁻¹]` and maps to `0` in `K`. So the base-changed morphism has kernel the unit ideal
-sheaf and empty image, while the inverse image of the image of `h` is all of `Spec K`, which is
-nonempty when `K` is nontrivial (for instance a field). When `K` is a field, field extensions of
-`K` are flat, so this failure does not occur when the base is changed along a field extension.
+The inclusion
+$`h : \mathbb{G}_m = \operatorname{Spec} K[t, t^{-1}] \to \mathbb{A}^1_K = \operatorname{Spec} K[t]`
+has scheme-theoretic image all of $`\mathbb{A}^1_K`: its kernel is the zero ideal sheaf, because
+$`K[t] \to K[t, t^{-1}]` is injective. Base change along the origin
+$`z : \operatorname{Spec} K \to \mathbb{A}^1_K`, which is not flat, makes the source empty, since
+$`t` is a unit of $`K[t, t^{-1}]` and maps to $`0` in $`K`. So the base-changed morphism has kernel
+the unit ideal sheaf and empty image, while the inverse image of the image of $`h` is all of
+$`\operatorname{Spec} K`, which is nonempty when $`K` is nontrivial (for instance a field). When
+$`K` is a field, field extensions of $`K` are flat, so this failure does not occur when the base is
+changed along a field extension.
 -/
 
 public section
@@ -34,22 +39,25 @@ universe u
 
 variable (K : Type u) [CommRing K]
 
-/-- The inclusion `𝔾_m = Spec K[t, t⁻¹] → 𝔸¹_K = Spec K[t]`. -/
+/-- The inclusion
+$`\mathbb{G}_m = \operatorname{Spec} K[t, t^{-1}] \to \mathbb{A}^1_K = \operatorname{Spec} K[t]`. -/
 noncomputable abbrev gmToAffineLine :
     Spec (.of (LaurentPolynomial K)) ⟶ Spec (.of K[X]) :=
   Spec.map (CommRingCat.ofHom (algebraMap K[X] (LaurentPolynomial K)))
 
-/-- The origin `Spec K → 𝔸¹_K = Spec K[t]`, given by evaluation at `0`. -/
+/-- The origin $`\operatorname{Spec} K \to \mathbb{A}^1_K = \operatorname{Spec} K[t]`, given by
+evaluation at $`0`. -/
 noncomputable abbrev origin : Spec (.of K) ⟶ Spec (.of K[X]) :=
   Spec.map (CommRingCat.ofHom (evalRingHom (0 : K)))
 
-/-- The scheme-theoretic image of `𝔾_m → 𝔸¹_K` is `𝔸¹_K`: the kernel is the zero ideal sheaf. -/
+/-- The scheme-theoretic image of $`\mathbb{G}_m \to \mathbb{A}^1_K` is $`\mathbb{A}^1_K`: the
+kernel is the zero ideal sheaf. -/
 theorem ker_gmToAffineLine : (gmToAffineLine K).ker = ⊥ :=
   have := (isSchemeTheoreticallyDominant_SpecMap_iff
     (CommRingCat.ofHom (algebraMap K[X] (LaurentPolynomial K)))).2 (toLaurent_injective (R := K))
   Scheme.Hom.ker_eq_bot _
 
-/-- `K[t, t⁻¹] ⊗_{K[t]} K`, with `t ↦ 0` on the second factor, is the zero ring. -/
+/-- $`K[t, t^{-1}] \otimes_{K[t]} K`, with $`t \mapsto 0` on the second factor, is the zero ring. -/
 theorem subsingleton_tensorProduct_origin :
     letI := (evalRingHom (0 : K)).toAlgebra
     Subsingleton (TensorProduct K[X] (LaurentPolynomial K) K) := by
@@ -64,7 +72,7 @@ theorem subsingleton_tensorProduct_origin :
   rw [hX] at hu
   exact isUnit_zero_iff.mp hu
 
-/-- **The base change of `𝔾_m → 𝔸¹_K` along the origin has empty source.** -/
+/-- *The base change of $`\mathbb{G}_m \to \mathbb{A}^1_K` along the origin has empty source.* -/
 theorem isEmpty_pullback_gmToAffineLine_origin :
     IsEmpty (pullback (C := Scheme.{u}) (gmToAffineLine K) (origin K)) := by
   let := (evalRingHom (0 : K)).toAlgebra
@@ -72,18 +80,19 @@ theorem isEmpty_pullback_gmToAffineLine_origin :
   exact ⟨fun x ↦ IsEmpty.false (α := PrimeSpectrum (TensorProduct K[X] (LaurentPolynomial K) K))
     ((pullbackSpecIso K[X] (LaurentPolynomial K) K).hom.base x)⟩
 
-/-- The base change of `𝔾_m → 𝔸¹_K` along the origin has kernel the unit ideal sheaf, so its
-scheme-theoretic image is empty. -/
+/-- The base change of $`\mathbb{G}_m \to \mathbb{A}^1_K` along the origin has kernel the unit ideal
+sheaf, so its scheme-theoretic image is empty. -/
 theorem ker_pullbackSnd_gmToAffineLine_origin :
     (pullback.snd (C := Scheme.{u}) (gmToAffineLine K) (origin K)).ker = ⊤ := by
   have := isEmpty_pullback_gmToAffineLine_origin K
   exact Scheme.ker_eq_top_of_isEmpty _
 
-/-- **Scheme-theoretic images do not commute with non-flat base change.** For nontrivial `K`,
-the kernel of the base change of `𝔾_m → 𝔸¹_K` along the origin is not the inverse image of the
-kernel of `𝔾_m → 𝔸¹_K`. The latter kernel is the zero ideal sheaf (`ker_gmToAffineLine`), so its
-inverse image is the zero ideal sheaf, cutting out all of the nonempty `Spec K`; the former is the
-unit ideal sheaf (`ker_pullbackSnd_gmToAffineLine_origin`), cutting out the empty subscheme. -/
+/-- *Scheme-theoretic images do not commute with non-flat base change.* For nontrivial {lean}`K`,
+the kernel of the base change of $`\mathbb{G}_m \to \mathbb{A}^1_K` along the origin is not the
+inverse image of the kernel of $`\mathbb{G}_m \to \mathbb{A}^1_K`. The latter kernel is the zero
+ideal sheaf ({name}`ker_gmToAffineLine`), so its inverse image is the zero ideal sheaf, cutting out
+all of the nonempty $`\operatorname{Spec} K`; the former is the unit ideal sheaf
+({name}`ker_pullbackSnd_gmToAffineLine_origin`), cutting out the empty subscheme. -/
 theorem ker_pullbackSnd_gmToAffineLine_origin_ne_comap [Nontrivial K] :
     (pullback.snd (C := Scheme.{u}) (gmToAffineLine K) (origin K)).ker ≠
       (gmToAffineLine K).ker.comap (origin K) := by

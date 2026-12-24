@@ -12,22 +12,25 @@ public import TauCeti.Algebra.Coalgebra.Comodule.Weight.Vector
 public import TauCeti.RepresentationTheory.Symmetric.Standard
 
 import Mathlib.GroupTheory.SpecificGroups.Alternating.Simple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Check: Lie–Kolchin needs connectedness
 
-The constant group scheme `S₃` over `ℂ` has solvable group of points
-(`TauCeti.Examples.LieKolchinSymmetricThree.isSolvable`) and is not connected
-(`TauCeti.Examples.LieKolchinSymmetricThree.not_connectedSpace`), and its two-dimensional standard
-representation `TauCeti.standardRepresentation ℂ (Fin 3)`, on the sum-zero vectors of `ℂ[Fin 3]`
-with `S₃` permuting the coordinates, is irreducible
-(`TauCeti.isIrreducible_standardRepresentation_fin_three`) and has no nonzero weight vector
-(`TauCeti.Examples.LieKolchinSymmetricThree.not_hasNonzeroWeightVector`): a nonzero weight vector
-would be a common eigenvector of all of `S₃`, so it would span an invariant line in the plane,
-contradicting irreducibility. So the conclusion of the weight-vector Lie–Kolchin theorem
-`TauCeti.Comodule.hasNonzeroWeightVector_of_isSolvable`, which assumes a connected group
-(`ConnectedSpace (PrimeSpectrum H)`) with solvable group of points, fails for this solvable but
-disconnected group.
+The constant group scheme $`S_3` over $`\mathbb{C}` has solvable group of points
+({forward}`TauCeti.Examples.LieKolchinSymmetricThree.isSolvable`) and is not connected
+({forward}`TauCeti.Examples.LieKolchinSymmetricThree.not_connectedSpace`), and its two-dimensional
+standard representation {lean}`TauCeti.standardRepresentation ℂ (Fin 3)`, on the sum-zero vectors of
+$`\mathbb{C}[\operatorname{Fin} 3]` with $`S_3` permuting the coordinates, is irreducible
+({name}`TauCeti.isIrreducible_standardRepresentation_fin_three`) and has no nonzero weight vector
+({forward}`TauCeti.Examples.LieKolchinSymmetricThree.not_hasNonzeroWeightVector`): a nonzero weight
+vector would be a common eigenvector of all of $`S_3`, so it would span an invariant line in the
+plane, contradicting irreducibility. So the conclusion of the weight-vector Lie–Kolchin theorem
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.Solvable.LieKolchin")}`TauCeti.Comodule.hasNonzeroWeightVector_of_isSolvable`,
+which assumes a connected group ({name}`ConnectedSpace` of {name}`PrimeSpectrum` of $`H`) with
+solvable group of points, fails for this solvable but disconnected group.
 -/
 
 public section
@@ -38,11 +41,11 @@ noncomputable section
 
 namespace TauCeti.Examples.LieKolchinSymmetricThree
 
-/-- `S₃` is solvable, as is every permutation group on at most four points. -/
+/-- $`S_3` is solvable, as is every permutation group on at most four points. -/
 theorem isSolvable : Group.IsSolvable (Perm (Fin 3)) :=
   Equiv.Perm.isSolvable (by simp)
 
-/-- The constant group scheme `S₃` over `ℂ` is not connected. -/
+/-- The constant group scheme $`S_3` over $`\mathbb{C}` is not connected. -/
 theorem not_connectedSpace :
     ¬ConnectedSpace (ConstantGroup.groupScheme ℂ (Perm (Fin 3))).X.left :=
   ConstantGroup.not_connectedSpace_groupScheme (G := Perm (Fin 3)) ℂ
@@ -51,10 +54,10 @@ theorem not_connectedSpace :
 example : (standardRepresentation ℂ (Fin 3)).IsIrreducible :=
   isIrreducible_standardRepresentation_fin_three (by norm_num)
 
-/-- **The two-dimensional representation of `S₃` has no nonzero weight vector.** As a comodule over
-the coordinate ring of the constant group `S₃` over `ℂ`, the sum-zero vectors of `ℂ[Fin 3]` have no
-nonzero weight vector, although the group of points `S₃` is solvable: the constant group is not
-connected. -/
+/-- *The two-dimensional representation of $`S_3` has no nonzero weight vector.* As a comodule over
+the coordinate ring of the constant group $`S_3` over $`\mathbb{C}`, the sum-zero vectors of
+$`\mathbb{C}[\operatorname{Fin} 3]` have no nonzero weight vector, although the group of points
+$`S_3` is solvable: the constant group is not connected. -/
 theorem not_hasNonzeroWeightVector :
     letI := ConstantGroup.representationComodule ℂ (standardRepresentation ℂ (Fin 3))
     ¬Comodule.HasNonzeroWeightVector ℂ (ConstantGroup.coordinateRing ℂ (Perm (Fin 3)))

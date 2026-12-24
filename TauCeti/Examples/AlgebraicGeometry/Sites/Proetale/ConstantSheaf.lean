@@ -7,18 +7,23 @@ module
 
 public import Mathlib.Data.ZMod.Defs
 public import TauCeti.AlgebraicGeometry.Sites.Proetale.Comparison
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The étale to pro-étale comparison on `toProEt` and on the constant sheaf `ℤ/n`
+# The étale to pro-étale comparison on {name}`AlgebraicGeometry.Scheme.toProEt` and on the constant
+sheaf $`\mathbb{Z}/n`
 
-Two checks on the morphism of sites `ν : X_proét → X_ét` of a scheme `X`:
+Two checks on the morphism of sites $`\nu : X_{\text{proét}} \to X_{\text{ét}}` of a scheme $`X`:
 
-* The inclusion `AlgebraicGeometry.Scheme.toProEt X` sends an étale `X`-scheme `V → X` to the
-  same morphism, now regarded as weakly étale.
-* The étale to pro-étale comparison for abelian groups sends the constant étale sheaf `ℤ/n`
-  (in universe `u`) to the constant pro-étale sheaf `ℤ/n` in universe `u + 1`, and so does the
-  comparison for modules over `ℤ/n` (`AlgebraicGeometry.Scheme.proetaleComparison`), with `ℤ/n`
-  regarded as a module over itself.
+* The inclusion {forward_lean}`AlgebraicGeometry.Scheme.toProEt X` sends an étale $`X`-scheme
+  $`V \to X` to the same morphism, now regarded as weakly étale.
+* The étale to pro-étale comparison for abelian groups sends the constant étale sheaf
+  $`\mathbb{Z}/n` (in universe $`u`) to the constant pro-étale sheaf $`\mathbb{Z}/n` in universe
+  $`u + 1`, and so does the comparison for modules over $`\mathbb{Z}/n`
+  ({name}`AlgebraicGeometry.Scheme.proetaleComparison`), with $`\mathbb{Z}/n` regarded as a module
+  over itself.
 -/
 
 public section
@@ -37,9 +42,9 @@ example (V : X.Etale) : ((toProEt X).obj V).left = V.left := rfl
 /-- `toProEt X` sends an étale `V → X` to the same structure morphism `V → X`. -/
 example (V : X.Etale) : ((toProEt X).obj V).hom = V.hom := rfl
 
-/-- **The comparison sends `ℤ/n` to `ℤ/n`.** The étale to pro-étale comparison for abelian groups
-sends the constant étale sheaf with value `ℤ/n` to the constant pro-étale sheaf with value `ℤ/n`,
-lifted to universe `u + 1`. -/
+/-- *The comparison sends $`\mathbb{Z}/n` to $`\mathbb{Z}/n`.* The étale to pro-étale comparison for
+abelian groups sends the constant étale sheaf with value $`\mathbb{Z}/n` to the constant pro-étale
+sheaf with value $`\mathbb{Z}/n`, lifted to universe $`u + 1`. -/
 noncomputable def proetaleComparisonZModIso (n : ℕ) :
     (proetaleComparisonAddCommGrp X).obj
         ((constantSheaf (smallEtaleTopology X) AddCommGrpCat.{u}).obj
@@ -50,9 +55,10 @@ noncomputable def proetaleComparisonZModIso (n : ℕ) :
     (constantSheaf _ _).mapIso
       (AddEquiv.ulift.trans (AddEquiv.ulift.trans AddEquiv.ulift.symm)).toAddCommGrpIso
 
-/-- **The module comparison sends `ℤ/n` to `ℤ/n`.** The étale to pro-étale comparison for modules
-over `ℤ/n` (lifted to universe `u`) sends the constant étale sheaf with value `ℤ/n` to the constant
-pro-étale sheaf with value `ℤ/n`, lifted to universe `u + 1`. -/
+/-- *The module comparison sends $`\mathbb{Z}/n` to $`\mathbb{Z}/n`.* The étale to pro-étale
+comparison for modules over $`\mathbb{Z}/n` (lifted to universe $`u`) sends the constant étale sheaf
+with value $`\mathbb{Z}/n` to the constant pro-étale sheaf with value $`\mathbb{Z}/n`, lifted to
+universe $`u + 1`. -/
 noncomputable def proetaleComparisonZModModuleIso (n : ℕ) :
     (proetaleComparison X (ULift.{u} (ZMod n))).obj
         ((constantSheaf (smallEtaleTopology X) (ModuleCat.{u} (ULift.{u} (ZMod n)))).obj

@@ -7,15 +7,19 @@ module
 
 public import TauCeti.Analysis.CStarAlgebra.TracePairing.Basic
 
-/-!
-# Checks for the naturality of the trace pairing along `ℂ → ℂ²`
+set_option doc.verso true
 
-Take `φ : ℂ → ℂ²`, `λ ↦ (λ, 0)`, and the positive tracial functional `τ(a, b) = b` on `ℂ²`,
-`TauCeti.sndTracialFunctional`. The pullback `τ ∘ φ` is the zero functional
-(`TauCeti.sndTracialFunctional_comp_inl`): a positive tracial functional that is not a state
-(`TauCeti.not_isTracialState_sndTracialFunctional_comp_inl`). Both sides of the naturality
-`(τ ∘ φ)_* = τ_* ∘ φ_*` vanish at `[1]`: `(τ ∘ φ)_* [1] = 0 = τ(1, 0) = τ_* (φ_* [1])`. A pairing
-defined only for tracial states would leave the left side undefined.
+/-!
+# Checks for the naturality of the trace pairing along $`\mathbb{C} \to \mathbb{C}^2`
+
+Take $`\varphi : \mathbb{C} \to \mathbb{C}^2`, $`\lambda \mapsto (\lambda, 0)`, and the positive
+tracial functional $`\tau(a, b) = b` on $`\mathbb{C}^2`, {name}`TauCeti.sndTracialFunctional`. The
+pullback $`\tau \circ \varphi` is the zero functional
+({name}`TauCeti.sndTracialFunctional_comp_inl`): a positive tracial functional that is not a state
+({name}`TauCeti.not_isTracialState_sndTracialFunctional_comp_inl`). Both sides of the naturality
+$`(\tau \circ \varphi)_* = \tau_* \circ \varphi_*` vanish at $`[1]`:
+$`(\tau \circ \varphi)_* [1] = 0 = \tau(1, 0) = \tau_* (\varphi_* [1])`. A pairing defined only for
+tracial states would leave the left side undefined.
 -/
 
 public section
@@ -25,7 +29,7 @@ open scoped ComplexOrder
 
 namespace TauCeti.ProdTracePairingExample
 
-/-- `(τ ∘ φ)_* [1] = 0`. -/
+/-- $`(\tau \circ \varphi)_* [1] = 0`. -/
 theorem kZeroPairing_comp_inl_of_mk_one :
     (sndTracialFunctional.comp (NonUnitalStarAlgHom.inl ℂ ℂ ℂ)).kZeroPairing
       (GrothendieckAddGroup.of (ProjectionMonoid.mk (1 : Matrix (Fin 1) (Fin 1) ℂ) (.one _))) =
@@ -33,7 +37,7 @@ theorem kZeroPairing_comp_inl_of_mk_one :
   rw [PositiveTracialFunctional.kZeroPairing_of_mk_one]
   simp [sndTracialFunctional_comp_inl]
 
-/-- `τ_* (φ_* [1]) = τ(1, 0) = 0`, as naturality requires. -/
+/-- $`\tau_* (\varphi_* [1]) = \tau(1, 0) = 0`, as naturality requires. -/
 theorem kZeroPairing_map_inl_of_mk_one :
     sndTracialFunctional.kZeroPairing (ProjectionKZero.map
       (NonUnitalStarRingHom.ofClass (NonUnitalStarAlgHom.inl ℂ ℂ ℂ))

@@ -14,22 +14,31 @@ public import TauCeti.RingTheory.Huber.Pair.PowerBounded
 public import TauCeti.RingTheory.Huber.Restricted.Noetherian
 public import TauCeti.RingTheory.Huber.TopologicallyFiniteType.Complete
 public import TauCeti.RingTheory.Huber.WeightedRestrictedSeries.Pair.Polydisc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for the symmetry and unit of fibre products of affinoid adic spaces
 
-Worked examples over `ℚ₂` of the symmetry and the right unitor of fibre products of affinoid adic
-spaces, for the closed disc `Spa D` with `D = ℚ₂⟨X⟩`:
+Worked examples over $`\mathbb{Q}_2` of the symmetry and the right unitor of fibre products of
+affinoid adic spaces, for the closed disc $`\operatorname{Spa} D` with
+$`D = \mathbb{Q}_2\langle X\rangle`:
 
-1. **Symmetry.** On `Spa D ×_{Spa ℚ₂} Spa D = Spa(ℚ₂⟨X⟩ ⊗̂_{ℚ₂} ℚ₂⟨Y⟩)`, the morphism `σ`, `Spa`
-   of the completed tensor symmetry, is the comparison of the pullback square with its flip
-   (`TauCeti.AdicSpace.affinoid_isoIsPullback_flip_hom`), so an isomorphism. It exchanges the two
-   projections and is an involution. The points `y₀`, `y₁` of `Spa D` cut out by `X = 0` and
-   `X = 1` are distinct and lie over the same point of `Spa ℚ₂`; a point `z` of the product with
-   projections `(y₀, y₁)` (cut out by `X = 0, Y = 1`) goes to the distinct point `σ z` with
-   projections `(y₁, y₀)` (cut out by `X = 1, Y = 0`), and back.
-2. **Unit.** `Spa` of the left coprojection `ℚ₂⟨X⟩ → ℚ₂⟨X⟩ ⊗̂_{ℚ₂} ℚ₂` is an isomorphism of
-   adic spaces, with inverse `Spa` of `b ⊗ a ↦ b·a` (`TauCeti.AdicSpace.rightUnitorAffinoid`).
+1. *Symmetry.* On
+   $`\operatorname{Spa} D \times_{\operatorname{Spa} \mathbb{Q}_2} \operatorname{Spa} D = \operatorname{Spa}(\mathbb{Q}_2\langle X\rangle \mathbin{\hat\otimes}_{\mathbb{Q}_2} \mathbb{Q}_2\langle Y\rangle)`,
+   the morphism {forward (full := TauCeti.Examples.SymmetryOnChartsSpaChecks.σ)}`σ`,
+   $`\operatorname{Spa}` of the completed tensor symmetry, is the comparison of the pullback square
+   with its flip ({name}`TauCeti.AdicSpace.affinoid_isoIsPullback_flip_hom`), so an isomorphism. It
+   exchanges the two projections and is an involution. The points $`y_0`, $`y_1` of
+   $`\operatorname{Spa} D` cut out by $`X = 0` and $`X = 1` are distinct and lie over the same point
+   of $`\operatorname{Spa} \mathbb{Q}_2`; a point $`z` of the product with projections $`(y_0, y_1)`
+   (cut out by $`X = 0, Y = 1`) goes to the distinct point $`\sigma z` with projections
+   $`(y_1, y_0)` (cut out by $`X = 1, Y = 0`), and back.
+2. *Unit.* $`\operatorname{Spa}` of the left coprojection
+   $`\mathbb{Q}_2\langle X\rangle \to \mathbb{Q}_2\langle X\rangle \mathbin{\hat\otimes}_{\mathbb{Q}_2} \mathbb{Q}_2`
+   is an isomorphism of adic spaces, with inverse $`\operatorname{Spa}` of
+   $`b \otimes a \mapsto b\cdot a` ({name}`TauCeti.AdicSpace.rightUnitorAffinoid`).
 -/
 
 public section
@@ -39,30 +48,32 @@ open CategoryTheory TauCeti TauCeti.Huber TauCeti.PreAdicSpace TauCeti.Valuation
 
 namespace TauCeti.Examples.SymmetryOnChartsSpaChecks
 
-/-- The Tate algebra `ℚ₂⟨X⟩` of the closed unit disc. -/
+/-- The Tate algebra $`\mathbb{Q}_2\langle X\rangle` of the closed unit disc. -/
 noncomputable abbrev D : Type := restrictedMvPowerSeriesCompletion 1 ℚ_[2]
 
-/-- `ℚ₂ → ℚ₂⟨X⟩` is topologically of finite type. -/
+/-- $`\mathbb{Q}_2 \to \mathbb{Q}_2\langle X\rangle` is topologically of finite type. -/
 theorem isTopologicallyFiniteType_algebraMap_D :
     IsTopologicallyFiniteType (algebraMap ℚ_[2] D) :=
   (isStrictlyTopologicallyFiniteType_algebraMap (A := ℚ_[2]) 1).isTopologicallyFiniteType
 
-/-- `ℚ₂ → ℚ₂⟨X⟩` is adic. -/
+/-- $`\mathbb{Q}_2 \to \mathbb{Q}_2\langle X\rangle` is adic. -/
 theorem isAdicHom_algebraMap_D : IsAdicHom (algebraMap ℚ_[2] D) :=
   isTopologicallyFiniteType_algebraMap_D.isAdicHom
 
-/-- `ℚ₂⟨X⟩` is a Tate ring. -/
+/-- $`\mathbb{Q}_2\langle X\rangle` is a Tate ring. -/
 theorem isTateRing_D : IsTateRing D := isTopologicallyFiniteType_algebraMap_D.isTateRing
 
 attribute [local instance] isAdicHom_algebraMap_D isTateRing_D
 
-/-- The Huber pair `(ℚ₂, ℤ₂)` of `Spa ℚ₂`. -/
+/-- The Huber pair $`(\mathbb{Q}_2, \mathbb{Z}_2)` of $`\operatorname{Spa} \mathbb{Q}_2`. -/
 noncomputable abbrev S : Pair ℚ_[2] := Pair.powerBounded ℚ_[2]
 
-/-- The Huber pair `(ℚ₂⟨X⟩, ℤ₂⟨X⟩)` of the disc `Spa D`. -/
+/-- The Huber pair $`(\mathbb{Q}_2\langle X\rangle, \mathbb{Z}_2\langle X\rangle)` of the disc
+$`\operatorname{Spa} D`. -/
 noncomputable abbrev T : Pair D := Pair.powerBounded D
 
-/-- The structure morphism `(ℚ₂, ℤ₂) → (ℚ₂⟨X⟩, ℤ₂⟨X⟩)`. -/
+/-- The structure morphism
+$`(\mathbb{Q}_2, \mathbb{Z}_2) \to (\mathbb{Q}_2\langle X\rangle, \mathbb{Z}_2\langle X\rangle)`. -/
 noncomputable def f : S.Hom T :=
   Pair.powerBoundedHom (algebraMap ℚ_[2] D)
     (continuous_algebraMap_restrictedMvPowerSeriesCompletion 1 ℚ_[2])
@@ -70,39 +81,48 @@ noncomputable def f : S.Hom T :=
 private theorem f_toRingHom : f.toRingHom = algebraMap ℚ_[2] D :=
   Pair.Hom.toRingHom_powerBoundedHom _ _
 
-/-- `ℚ₂ → ℚ₂⟨X⟩` carries `ℤ₂` into `ℤ₂⟨X⟩`. -/
+/-- $`\mathbb{Q}_2 \to \mathbb{Q}_2\langle X\rangle` carries $`\mathbb{Z}_2` into
+$`\mathbb{Z}_2\langle X\rangle`. -/
 private theorem algebraMap_mem_plus_T : ∀ a ∈ S.plus, algebraMap ℚ_[2] D a ∈ T.plus :=
   f_toRingHom ▸ f.map_mem_plus
 
-/-- `(ℚ₂, ℤ₂)` is sheafy. -/
+/-- $`(\mathbb{Q}_2, \mathbb{Z}_2)` is sheafy. -/
 theorem isSheafyForEveryPresentation_S : IsSheafyForEveryPresentation S.plus :=
   isSheafyForEveryPresentation_of_isStronglyNoetherian S.isRingOfIntegralElements
 
-/-- `(ℚ₂⟨X⟩, ℤ₂⟨X⟩)` is sheafy. -/
+/-- $`(\mathbb{Q}_2\langle X\rangle, \mathbb{Z}_2\langle X\rangle)` is sheafy. -/
 theorem isSheafyForEveryPresentation_T : IsSheafyForEveryPresentation T.plus :=
   isSheafyForEveryPresentation_of_isStronglyNoetherian T.isRingOfIntegralElements
 
-/-- `ℚ₂⟨X⟩ ⊗̂_{ℚ₂} ℚ₂⟨Y⟩` is sheafy. -/
+/--
+$`\mathbb{Q}_2\langle X\rangle \mathbin{\hat\otimes}_{\mathbb{Q}_2} \mathbb{Q}_2\langle Y\rangle`
+is sheafy. -/
 theorem isSheafyForEveryPresentation_completedTensor :
     IsSheafyForEveryPresentation (T.completedTensor ℚ_[2] T).plus :=
   isSheafyForEveryPresentation_completedTensor_of_isStablySheafyRing_left T T
     isStablySheafyRing_of_isStronglyNoetherian isTopologicallyFiniteType_algebraMap_D
 
-/-- The first projection `Spa D ×_{Spa ℚ₂} Spa D ⟶ Spa D`. -/
+/-- The first projection
+$`\operatorname{Spa} D \times_{\operatorname{Spa} \mathbb{Q}_2} \operatorname{Spa} D \longrightarrow \operatorname{Spa} D`.
+-/
 noncomputable def pr₁ :
     ofPair _ isSheafyForEveryPresentation_completedTensor ⟶
       ofPair T isSheafyForEveryPresentation_T :=
   comapOfPair isSheafyForEveryPresentation_T isSheafyForEveryPresentation_completedTensor
     (Pair.completedTensor.inl ℚ_[2] T T)
 
-/-- The second projection `Spa D ×_{Spa ℚ₂} Spa D ⟶ Spa D`. -/
+/-- The second projection
+$`\operatorname{Spa} D \times_{\operatorname{Spa} \mathbb{Q}_2} \operatorname{Spa} D \longrightarrow \operatorname{Spa} D`.
+-/
 noncomputable def pr₂ :
     ofPair _ isSheafyForEveryPresentation_completedTensor ⟶
       ofPair T isSheafyForEveryPresentation_T :=
   comapOfPair isSheafyForEveryPresentation_T isSheafyForEveryPresentation_completedTensor
     (Pair.completedTensor.inr ℚ_[2] T T)
 
-/-- The symmetry `σ` of `Spa D ×_{Spa ℚ₂} Spa D`, `Spa` of the completed tensor symmetry. -/
+/-- The symmetry {name}`σ` of
+$`\operatorname{Spa} D \times_{\operatorname{Spa} \mathbb{Q}_2} \operatorname{Spa} D`,
+$`\operatorname{Spa}` of the completed tensor symmetry. -/
 noncomputable def σ :
     ofPair _ isSheafyForEveryPresentation_completedTensor ⟶
       ofPair _ isSheafyForEveryPresentation_completedTensor :=
@@ -121,15 +141,15 @@ example : σ = ((affinoid_isPullback isSheafyForEveryPresentation_S isSheafyForE
     isSheafyForEveryPresentation_T isSheafyForEveryPresentation_completedTensor f f f_toRingHom
     f_toRingHom).symm
 
-/-- `σ` exchanges the projections. -/
+/-- {name}`σ` exchanges the projections. -/
 theorem σ_comp_pr₁ : σ ≫ pr₁ = pr₂ := by
   rw [σ, pr₁, pr₂, ← comapOfPair_comp, Pair.completedTensor.commHom_comp_inl]
 
-/-- `σ` exchanges the projections. -/
+/-- {name}`σ` exchanges the projections. -/
 theorem σ_comp_pr₂ : σ ≫ pr₂ = pr₁ := by
   rw [σ, pr₁, pr₂, ← comapOfPair_comp, Pair.completedTensor.commHom_comp_inr]
 
-/-- `σ` is an involution. -/
+/-- {name}`σ` is an involution. -/
 theorem σ_comp_σ : σ ≫ σ = 𝟙 _ := by
   rw [σ, ← comapOfPair_comp, Pair.completedTensor.commHom_comp_commHom, comapOfPair_id]
 
@@ -137,17 +157,20 @@ theorem σ_comp_σ : σ ≫ σ = 𝟙 _ := by
 example : IsIso σ :=
   ⟨σ, σ_comp_σ, σ_comp_σ⟩
 
-/-! ### The points `X = 0` and `X = 1` -/
+/-! ## The points $`X = 0` and $`X = 1` -/
 
-/-- The evaluation `X ↦ a` at a power-bounded `a ∈ ℚ₂`, as a morphism out of the polydisc pair
-`(ℚ₂⟨X⟩, ℤ₂⟨X⟩)` of `Pair.polydisc`. -/
+/-- The evaluation $`X \mapsto a` at a power-bounded $`a \in \mathbb{Q}_2`, as a morphism out of the
+polydisc pair $`(\mathbb{Q}_2\langle X\rangle, \mathbb{Z}_2\langle X\rangle)` of
+{name}`Pair.polydisc`. -/
 private noncomputable def evalAt {a : ℚ_[2]} (ha : IsPowerBounded a) :
     Pair.Hom (S.polydisc 1) S :=
   Pair.polydisc.evalHom (Pair.Hom.id S) fun _ ↦
     ⟨a, by rw [Pair.powerBounded_plus]; exact mem_powerBoundedSubring.mpr ha⟩
 
-/-- The evaluation `X ↦ a` at a power-bounded `a ∈ ℚ₂`, a morphism `(ℚ₂⟨X⟩, ℤ₂⟨X⟩) → (ℚ₂, ℤ₂)`:
-the ring map of `evalAt`, which also preserves the plus ring `ℤ₂⟨X⟩` of `T`. -/
+/-- The evaluation $`X \mapsto a` at a power-bounded $`a \in \mathbb{Q}_2`, a morphism
+$`(\mathbb{Q}_2\langle X\rangle, \mathbb{Z}_2\langle X\rangle) \to (\mathbb{Q}_2, \mathbb{Z}_2)`:
+the ring map of {name}`evalAt`, which also preserves the plus ring $`\mathbb{Z}_2\langle X\rangle`
+of {name}`T`. -/
 private noncomputable def ev {a : ℚ_[2]} (ha : IsPowerBounded a) : T.Hom S :=
   Pair.powerBoundedHom (evalAt ha).toRingHom (evalAt ha).continuous_toRingHom
 
@@ -166,8 +189,9 @@ private theorem ev_comp_f {a : ℚ_[2]} (ha : IsPowerBounded a) :
   rw [Pair.Hom.toRingHom_comp, RingHom.comp_apply, f_toRingHom, ev_toRingHom, evalAt,
     Pair.polydisc.toRingHom_evalHom_algebraMap]
 
-/-- At the point of `Spa D` pulled back from `x` along the evaluation `X ↦ a`, comparing valuations
-of `g, h ∈ ℚ₂⟨X⟩` is comparing valuations at `x` of their values at `a`. -/
+/-- At the point of $`\operatorname{Spa} D` pulled back from {lean}`x` along the evaluation
+$`X \mapsto a`, comparing valuations of $`g, h \in \mathbb{Q}_2\langle X\rangle` is comparing
+valuations at {lean}`x` of their values at {lean}`a`. -/
 private theorem vle_ofPairHomeomorph_symm_spaComap_ev {a : ℚ_[2]} (ha : IsPowerBounded a)
     (x : spa S.plus) (g h : D) :
     (ofPairHomeomorph T isSheafyForEveryPresentation_T
@@ -175,10 +199,12 @@ private theorem vle_ofPairHomeomorph_symm_spaComap_ev {a : ℚ_[2]} (ha : IsPowe
       x.val.toValuativeRel.vle ((ev ha).toRingHom g) ((ev ha).toRingHom h) := by
   rw [Homeomorph.apply_symm_apply, Pair.Hom.spaComap_val, comap_vle]
 
-/-- **The symmetry moves the point `X = 0, Y = 1` to the point `X = 1, Y = 0`.** The points
-`y₀`, `y₁` of the disc `Spa D` cut out by `X = 0` and `X = 1` are distinct and lie over the same
-point of `Spa ℚ₂`; a point `z` of `Spa D ×_{Spa ℚ₂} Spa D` with projections `(y₀, y₁)` exists, and
-`σ` sends it to the distinct point with projections `(y₁, y₀)`, and back. -/
+/-- *The symmetry moves the point $`X = 0, Y = 1` to the point $`X = 1, Y = 0`.* The points $`y_0`,
+$`y_1` of the disc $`\operatorname{Spa} D` cut out by $`X = 0` and $`X = 1` are distinct and lie
+over the same point of $`\operatorname{Spa} \mathbb{Q}_2`; a point $`z` of
+$`\operatorname{Spa} D \times_{\operatorname{Spa} \mathbb{Q}_2} \operatorname{Spa} D` with
+projections $`(y_0, y_1)` exists, and {name}`σ` sends it to the distinct point with projections
+$`(y_1, y_0)`, and back. -/
 theorem exists_symmetry_moves_point :
     ∃ (y₀ y₁ : (ofPair T isSheafyForEveryPresentation_T).obj)
       (z : (ofPair _ isSheafyForEveryPresentation_completedTensor).obj),
@@ -235,7 +261,7 @@ theorem exists_symmetry_moves_point :
 
 /-! ### The unit -/
 
-/-- **The unit on charts.** `Spa` of the left coprojection `ℚ₂⟨X⟩ → ℚ₂⟨X⟩ ⊗̂_{ℚ₂} ℚ₂` is an
+/-- *The unit on charts.* `Spa` of the left coprojection `ℚ₂⟨X⟩ → ℚ₂⟨X⟩ ⊗̂_{ℚ₂} ℚ₂` is an
 isomorphism of adic spaces, with inverse `Spa` of the multiplication `b ⊗ a ↦ b·a`. -/
 example :
     IsIso (comapOfPair isSheafyForEveryPresentation_T

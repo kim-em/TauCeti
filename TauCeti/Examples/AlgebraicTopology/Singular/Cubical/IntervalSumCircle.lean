@@ -8,38 +8,43 @@ module
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Cubical.Circle
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Cubical.Sum
 public import TauCeti.Examples.AlgebraicTopology.Singular.Cubical.Interval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The fundamental chain of `[0, 1] ⊔ S¹`
+# The fundamental chain of $`[0, 1] \sqcup S^1`
 
-The compact `1`-manifold with boundary `X = [0, 1] ⊔ S¹`, with `S¹ = ℝ / ℤ`, has interior
-`(0, 1) ⊔ S¹` and boundary the two endpoints of the interval. Its fundamental chain is the sum of
-the interval and a loop: the image of the `1`-cube `y ↦ y 0` of `[0, 1]` plus the image of the
-circuit `t ↦ [t]` of `S¹` (`TauCeti.Examples.intervalSumCircleChain`).
+The compact $`1`-manifold with boundary $`X = [0, 1] \sqcup S^1`, with
+$`S^1 = \mathbb{R} / \mathbb{Z}`, has interior $`(0, 1) \sqcup S^1` and boundary the two endpoints
+of the interval. Its fundamental chain is the sum of the interval and a loop: the image of the
+$`1`-cube $`y \mapsto y 0` of $`[0, 1]` plus the image of the circuit $`t \mapsto [t]` of $`S^1`
+({forward}`TauCeti.Examples.intervalSumCircleChain`).
 
-* It represents a class of `H₁(X, ∂X; ℤ)` generating the local homology at every interior point
-  (`TauCeti.Examples.exists_isCubicalRepresentative_intervalSumCircleChain`). The interval is a
-  fundamental chain of `[0, 1]` relative to its endpoints
-  (`TauCeti.span_localHomologyRestriction_eq_top_of_isCubicalRepresentative_funUnique`), the
+* It represents a class of $`H_1(X, \partial X; \mathbb{Z})` generating the local homology at every
+  interior point
+  ({forward}`TauCeti.Examples.exists_isCubicalRepresentative_intervalSumCircleChain`). The interval
+  is a fundamental chain of $`[0, 1]` relative to its endpoints
+  ({name}`TauCeti.span_localHomologyRestriction_eq_top_of_isCubicalRepresentative_funUnique`), the
   circuit is a fundamental cycle of the circle
-  (`AddCircle.isFundamentalClass_singularCubicalHomologyIso_inv_cubicalHurewicz_circuitGenLoop`),
+  ({name}`AddCircle.isFundamentalClass_singularCubicalHomologyIso_inv_cubicalHurewicz_circuitGenLoop`),
   and fundamental chains add over disjoint unions
-  (`TauCeti.span_localHomologyRestriction_sumInlMap_add_sumInrMap_eq_top`,
-  `TauCeti.isCubicalRepresentative_sumInlMap_add_sumInrMap`).
+  ({name}`TauCeti.span_localHomologyRestriction_sumInlMap_add_sumInrMap_eq_top`,
+  {name}`TauCeti.isCubicalRepresentative_sumInlMap_add_sumInrMap`).
 * Its boundary is the difference of the two endpoints
-  (`TauCeti.Examples.boundary_intervalSumCircleChain`): the loop contributes nothing, and the
-  cubical boundary of a `1`-cube `c` is `c(0) - c(1)`, so the boundary is `[0] - [1]`, each
-  endpoint with a sign, a fundamental chain of `∂X`.
+  ({forward}`TauCeti.Examples.boundary_intervalSumCircleChain`): the loop contributes nothing, and
+  the cubical boundary of a $`1`-cube $`c` is $`c(0) - c(1)`, so the boundary is $`[0] - [1]`, each
+  endpoint with a sign, a fundamental chain of $`\partial X`.
 
-The convention `∂c = c(0) - c(1)` is Massey's, used by Tau Ceti's normalized cubical chains. The
-chain with boundary `[1] - [0]` is minus this one, which is also a fundamental chain.
+The convention $`\partial c = c(0) - c(1)` is Massey's, used by Tau Ceti's normalized cubical
+chains. The chain with boundary $`[1] - [0]` is minus this one, which is also a fundamental chain.
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Proposition 5.2.6 (fundamental
   chains of manifolds with corners).
-* W. S. Massey, *Singular Homology Theory*, Graduate Texts in Mathematics 70, Springer, 1980,
+* W. S. Massey, _Singular Homology Theory_, Graduate Texts in Mathematics 70, Springer, 1980,
   Chapter II (the cubical boundary).
 -/
 
@@ -51,10 +56,10 @@ open CategoryTheory Limits Set Topology TopPair HomologicalComplex unitInterval
 
 namespace TauCeti.Examples
 
-/-- The space `[0, 1] ⊔ S¹`, with `S¹ = ℝ / ℤ`. -/
+/-- The space $`[0, 1] \sqcup S^1`, with $`S^1 = \mathbb{R} / \mathbb{Z}`. -/
 abbrev intervalSumCircle : TopCat := TopCat.of (I ⊕ AddCircle (1 : ℝ))
 
-/-- The fundamental chain of `[0, 1] ⊔ S¹`: the image of the interval plus the image of the
+/-- The fundamental chain of $`[0, 1] \sqcup S^1`: the image of the interval plus the image of the
 circuit of the circle. -/
 def intervalSumCircleChain : NormalizedCubicalChain (I ⊕ AddCircle (1 : ℝ)) ℤ 1 :=
   NormalizedCubicalChain.map ℤ ⟨Sum.inl, continuous_inl⟩ 1
@@ -63,8 +68,8 @@ def intervalSumCircleChain : NormalizedCubicalChain (I ⊕ AddCircle (1 : ℝ)) 
       (NormalizedCubicalChain.ofCube (AddCircle (1 : ℝ)) ℤ
         (AddCircle.circuitGenLoop 1 : SingularCube (AddCircle (1 : ℝ)) 1))
 
-/-- **The boundary of the fundamental chain of `[0, 1] ⊔ S¹` is the difference of the
-endpoints** of the interval, `[0] - [1]` in the cubical convention: the loop has no boundary. -/
+/-- *The boundary of the fundamental chain of $`[0, 1] \sqcup S^1` is the difference of the
+endpoints* of the interval, $`[0] - [1]` in the cubical convention: the loop has no boundary. -/
 theorem boundary_intervalSumCircleChain :
     NormalizedCubicalChain.boundary _ ℤ 0 intervalSumCircleChain =
       NormalizedCubicalChain.ofCube _ ℤ (SingularCube.point (Sum.inl 0)) -
@@ -75,9 +80,9 @@ theorem boundary_intervalSumCircleChain :
       ((AddCircle.circuitGenLoop_apply 1 _).trans (by simp)).symm
   simp [intervalSumCircleChain, SingularCube.face_eq_point, h0]
 
-/-- **The fundamental chain of `[0, 1] ⊔ S¹`.** The sum of the interval and the circuit
-represents a class of `H₁([0, 1] ⊔ S¹, {0, 1}; ℤ)` which generates the local homology at every
-point of the interior `(0, 1) ⊔ S¹`. -/
+/-- *The fundamental chain of $`[0, 1] \sqcup S^1`.* The sum of the interval and the circuit
+represents a class of $`H_1([0, 1] \sqcup S^1, \{0, 1\}; \mathbb{Z})` which generates the local
+homology at every point of the interior $`(0, 1) \sqcup S^1`. -/
 theorem exists_isCubicalRepresentative_intervalSumCircleChain :
     ∃ μ, (ofSubset (X := intervalSumCircle) (range (Sum.map intervalInterior
         (id : AddCircle (1 : ℝ) → AddCircle (1 : ℝ))))ᶜ).IsCubicalRepresentative ℤ

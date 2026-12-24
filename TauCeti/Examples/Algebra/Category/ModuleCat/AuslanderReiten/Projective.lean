@@ -9,21 +9,27 @@ import TauCeti.Algebra.Category.ModuleCat.AuslanderReiten.Formula
 import TauCeti.Algebra.Category.ModuleCat.AuslanderReiten.StableEquivalence
 import TauCeti.CategoryTheory.Exact.YonedaExt.Vanishing
 
+set_option doc.verso true
+
 /-!
 # Tests: the Auslander–Reiten formulas at a projective module
 
-Let `A` be an algebra over a commutative ring `R`, `E` an injective `R`-module and
-`D = Hom_R(-, E)`. For a finitely generated projective module `X`, both sides of the
-Auslander–Reiten formula `(A/ℐ)(N, τX) ≅ D Ext¹(X, N)` (`ModuleCat.auslanderReitenFormula`)
-vanish, for every module `N` and every finite projective presentation of `X` computing `τX`.
-`Ext¹(X, N)` vanishes since `X` is projective. The stable `Hom` side vanishes by the formula; for
-the presentation `0 → X → X` it vanishes directly, since then `τX = D Tr X = 0`.
+Let $`A` be an algebra over a commutative ring $`R`, $`E` an injective $`R`-module and
+$`D = \operatorname{Hom}_R(-, E)`. For a finitely generated projective module $`X`, both sides of
+the Auslander–Reiten formula $`(A/\mathcal{I})(N, \tau X) \cong D\operatorname{Ext}^1(X, N)`
+({name}`ModuleCat.auslanderReitenFormula`) vanish, for every module $`N` and every finite projective
+presentation of $`X` computing $`\tau X`. $`\operatorname{Ext}^1(X, N)` vanishes since $`X` is
+projective. The stable $`\operatorname{Hom}` side vanishes by the formula; for the presentation
+$`0 \to X \to X` it vanishes directly, since then $`\tau X = D \operatorname{Tr} X = 0`.
 
-Now let `A` be an Artin algebra over `R`, and let `E` also satisfy `Hom_R(R ⧸ 𝔪, E)` of length one
-at every maximal ideal `𝔪`, so that `τ⁻` is defined. For a projective module `X` and a finitely
-generated module `N`, both sides of the second formula `Ext¹(X, N) ≅ D (Mod A / 𝒫)(τ⁻ N, X)`
-(`TauCeti.ext1EquivDualStableHom`) vanish: `Ext¹(X, N)` as before, and the stable `Hom` side
-directly, since `X` is zero modulo projectives.
+Now let $`A` be an Artin algebra over $`R`, and let $`E` also satisfy
+$`\operatorname{Hom}_R(R / \mathfrak{m}, E)` of length one at every maximal ideal $`\mathfrak{m}`,
+so that $`\tau^-` is defined. For a projective module $`X` and a finitely generated module $`N`,
+both sides of the second formula
+$`\operatorname{Ext}^1(X, N) \cong D(\operatorname{Mod} A / \mathcal{P})(\tau^- N, X)`
+({name (scope := "TauCeti.Algebra.Category.ModuleCat.AuslanderReiten.DualFormula")}`TauCeti.ext1EquivDualStableHom`)
+vanish: $`\operatorname{Ext}^1(X, N)` as before, and the stable $`\operatorname{Hom}` side directly,
+since $`X` is zero modulo projectives.
 -/
 
 namespace TauCeti

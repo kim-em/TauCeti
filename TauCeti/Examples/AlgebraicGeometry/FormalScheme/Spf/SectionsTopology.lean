@@ -13,29 +13,38 @@ public import TauCeti.RingTheory.Huber.Padic.Basic
 
 import TauCeti.Topology.Constructions.Pi
 
+set_option doc.verso true
+
 /-!
-# Examples and counterexamples for the topology on sections of `Spf A`
+# Examples and counterexamples for the topology on sections of $`\operatorname{Spf} A`
 
-We verify the behaviour of `sectionsTopology` and `quotientSectionsTopology` on four test cases:
+We verify the behaviour of {name}`TauCeti.FormalScheme.Spf.sectionsTopology` and
+{name}`TauCeti.FormalScheme.Spf.quotientSectionsTopology` on four test cases:
 
-1. **Discrete ring (`I = ⊥`, quasi-compact open):** when `A` carries the discrete topology (adic
-   for `⊥`), `quotientSectionsTopology` on any quasi-compact open `U` of `Spf A` is discrete (`⊥`).
-2. **Empty open (`⊥`):** for any adic ring `(A, I)`, the section ring `Γ(⊥, O_{Spf A})` over the
-   empty open is a subsingleton and carries the discrete topology.
-3. **`p`-adic integers (`ℤ_[p]`, `I = (p)`):** the global sections isomorphism
-   `Γ(⊤, O_{Spf ℤ_[p]}) ≅ ℤ_[p]` is a homeomorphism onto `ℤ_[p]` with its `(p)`-adic norm
-   topology, which is complete, Hausdorff, and not discrete.
-4. **Infinite product of a field (`A = ℕ → k` discrete, `I = ⊥`):** on the non-quasi-compact open
-   `U = ⋃ n : ℕ, D(eₙ)` spanned by the coordinate idempotents `eₙ = Pi.single n 1`, each `D(eₙ)` is
-   a singleton with section ring `k`, and `Γ(U, O_{Spf A})` equipped with
-   `quotientSectionsTopology` is isomorphic as a topological ring to `∏ n : ℕ, k` with the product
-   of discrete topologies. In particular, `quotientSectionsTopology` on `U` is not discrete, while
-   `sectionsTopology` on `U` is `⊥`, so `sectionsTopology hI U < quotientSectionsTopology hI U`
+1. *Discrete ring ($`I = \bot`, quasi-compact open):* when $`A` carries the discrete topology (adic
+   for $`\bot`), {name}`TauCeti.FormalScheme.Spf.quotientSectionsTopology` on any quasi-compact open
+   $`U` of $`\operatorname{Spf} A` is discrete ($`\bot`).
+2. *Empty open ($`\bot`):* for any adic ring $`(A, I)`, the section ring
+   $`\Gamma(\bot, O_{\operatorname{Spf} A})` over the empty open is a subsingleton and carries the
+   discrete topology.
+3. *$`p`-adic integers ($`\mathbb{Z}_p`, $`I = (p)`):* the global sections isomorphism
+   $`\Gamma(\top, O_{\operatorname{Spf} \mathbb{Z}_p}) \cong \mathbb{Z}_p` is a homeomorphism onto
+   $`\mathbb{Z}_p` with its $`(p)`-adic norm topology, which is complete, Hausdorff, and not
+   discrete.
+4. *Infinite product of a field ($`A = \mathbb{N} \to k` discrete, $`I = \bot`):* on the
+   non-quasi-compact open $`U = \bigcup n : \mathbb{N}, D(e_n)` spanned by the coordinate
+   idempotents $`e_n` = {name}`Pi.single` applied to $`n` and $`1`, each $`D(e_n)` is a singleton
+   with section ring $`k`, and $`\Gamma(U, O_{\operatorname{Spf} A})` equipped with
+   {name}`TauCeti.FormalScheme.Spf.quotientSectionsTopology` is isomorphic as a topological ring to
+   $`\prod_{n : \mathbb{N}} k` with the product of discrete topologies. In particular,
+   {name}`TauCeti.FormalScheme.Spf.quotientSectionsTopology` on $`U` is not discrete, while
+   {name}`TauCeti.FormalScheme.Spf.sectionsTopology` on $`U` is $`\bot`, so
+   $`\operatorname{sectionsTopology}(hI, U) < \operatorname{quotientSectionsTopology}(hI, U)`
    (Stacks Project, Tag 0AHY).
 
 ## References
 
-* A. Grothendieck and J. Dieudonné, *Éléments de géométrie algébrique I*, Ch. 0, §3.8 (3.8.1) and
+* A. Grothendieck and J. Dieudonné, _Éléments de géométrie algébrique I_, Ch. 0, §3.8 (3.8.1) and
   Ch. I, §10.1 (10.1.1–10.1.4).
 * [Stacks Project, Tag 0AHY](https://stacks.math.columbia.edu/tag/0AHY).
 -/
@@ -86,7 +95,7 @@ example (A : Type u) [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] {I 
   let _ := quotientSectionsTopology hI (⊥ : Opens (carrier A))
   exact ⟨inferInstance, quotientSectionsTopology_bot hI, inferInstance⟩
 
-/-! ### 3. `p`-adic integers `ℤ_[p]` -/
+/-! ### 3. $`p`-adic integers $`\mathbb{Z}_p` -/
 
 /-- For `A = ℤ_[p]` with `I = (p)`, the global sections isomorphism `Γ(⊤, O_{Spf ℤ_[p]}) ≅ ℤ_[p]`
 is a homeomorphism onto `ℤ_[p]`, and `quotientSectionsTopology` on `⊤` is a complete Hausdorff
@@ -118,18 +127,20 @@ example (p : ℕ) [Fact p.Prime] :
   obtain ⟨n, hn⟩ := hnil.exists
   exact pow_ne_zero n (Nat.cast_ne_zero.mpr (Fact.out : p.Prime).ne_zero) hn
 
-/-! ### 4. Infinite product of a field `ℕ → k` (Stacks Project, Tag 0AHY) -/
+/-! ### 4. Infinite product of a field $`\mathbb{N} \to k` (Stacks Project, Tag 0AHY) -/
 
 namespace SpfInfiniteProductChecks
 
 variable (k : Type u) [Field k]
 
-/-- Equip the infinite product `ℕ → k` with the discrete topology for the counterexample. -/
+/-- Equip the infinite product $`\mathbb{N} \to k` with the discrete topology for the
+counterexample. -/
 local instance discreteTopologicalSpacePi : TopologicalSpace (ℕ → k) := ⊥
 
 local instance discreteTopologyPi : DiscreteTopology (ℕ → k) := ⟨rfl⟩
 
-/-- Coordinate idempotent `eₙ = Pi.single n 1` in `ℕ → k`. -/
+/-- Coordinate idempotent $`e_n` = {name}`Pi.single` applied to $`n` and $`1` in
+$`\mathbb{N} \to k`. -/
 private noncomputable abbrev coordIdem (n : ℕ) : ℕ → k :=
   by classical exact Pi.single n 1
 
@@ -146,7 +157,8 @@ private theorem coordIdem_mul_of_ne {n m : ℕ} (hnm : n ≠ m) :
 private theorem isAdic_bot_pi : IsAdic (⊥ : Ideal (ℕ → k)) :=
   is_bot_adic_iff.mpr inferInstance
 
-/-- The `n`-th coordinate kernel `ker (eval n)` as an open prime point of `Spf (ℕ → k)`. -/
+/-- The {lean}`n`-th coordinate kernel $`\ker(\operatorname{eval}(n))` as an open prime point of
+$`\operatorname{Spf}(\mathbb{N} \to k)`. -/
 private noncomputable def coordPoint (n : ℕ) : carrier (ℕ → k) :=
   have hmax : (RingHom.ker (Pi.evalRingHom (fun _ : ℕ ↦ k) n)).IsMaximal :=
     RingHom.ker_isMaximal_of_surjective _ (Pi.evalRingHom (fun _ : ℕ ↦ k) n).surjective
@@ -165,7 +177,9 @@ private theorem disjoint_basicOpen_coordIdem :
   rw [Function.onFun_apply, disjoint_iff, ← basicOpen_mul, coordIdem_mul_of_ne k hnm,
     basicOpen_zero]
 
-/-- Each basic open `D(eₙ)` in `Spf (ℕ → k)` is a singleton consisting of `coordPoint k n`. -/
+/-- Each basic open $`D(e_n)` in $`\operatorname{Spf}(\mathbb{N} \to k)` is a singleton consisting
+of {lean}`coordPoint k n`.
+-/
 @[instance_reducible]
 private noncomputable def uniqueBasicOpenCoordIdem (n : ℕ) :
     Unique (basicOpen (coordIdem k n)) := by
@@ -188,7 +202,8 @@ private noncomputable def uniqueBasicOpenCoordIdem (n : ℕ) :
   have hmem : x * coordIdem k n ∈ q.val.val.asIdeal := hx0 ▸ q.val.val.asIdeal.zero_mem
   exact (q.val.val.isPrime.mem_or_mem hmem).resolve_right (mem_basicOpen.mp q.property)
 
-/-- The union `U = ⋃ n : ℕ, D(eₙ)` in `Spf (ℕ → k)` is not quasi-compact. -/
+/-- The union $`U = \bigcup n : \mathbb{N}, D(e_n)` in $`\operatorname{Spf}(\mathbb{N} \to k)` is
+not quasi-compact. -/
 private theorem not_isCompact_iSup_basicOpen_coordIdem :
     ¬ IsCompact (((⨆ n : ℕ, basicOpen (coordIdem k n) : Opens (carrier (ℕ → k))) :
       Set (carrier (ℕ → k)))) := by
@@ -211,7 +226,8 @@ private theorem not_isCompact_iSup_basicOpen_coordIdem :
   rw [hbot] at hmem
   exact hmem
 
-/-- Over `D(eₙ)`, the section ring `Γ(D(eₙ), O_{Spf (ℕ → k)})` is isomorphic to `k`. -/
+/-- Over $`D(e_n)`, the section ring $`\Gamma(D(e_n), O_{\operatorname{Spf}(\mathbb{N} \to k)})` is
+isomorphic to {lean}`k`. -/
 private noncomputable def basicOpenCoordIdemRingEquiv (n : ℕ) :
     ((structureSheaf (isAdic_bot_pi k)).obj.obj (op (basicOpen (coordIdem k n)))) ≃+* k := by
   classical
@@ -233,9 +249,9 @@ private noncomputable def basicOpenCoordIdemRingEquiv (n : ℕ) :
       (IsLocalization.algEquiv (.powers (coordIdem k n))
         (Localization.Away (coordIdem k n)) k).toRingEquiv
 
-/-- On `U = ⋃ n : ℕ, D(eₙ)`, the product of restrictions
-`Γ(U, O_{Spf (ℕ → k)}) → ∏ n, Γ(D(eₙ), O_{Spf (ℕ → k)})` is surjective because the `D(eₙ)` are
-pairwise disjoint. -/
+/-- On $`U = \bigcup n : \mathbb{N}, D(e_n)`, the product of restrictions
+$`\Gamma(U, O_{\operatorname{Spf}(\mathbb{N} \to k)}) \to \prod_n \Gamma(D(e_n), O_{\operatorname{Spf}(\mathbb{N} \to k)})`
+is surjective because the $`D(e_n)` are pairwise disjoint. -/
 private theorem surjective_restrict_pi_coordIdem :
     Function.Surjective
       (fun (s : (structureSheaf (isAdic_bot_pi k)).obj.obj
@@ -262,7 +278,10 @@ private theorem surjective_restrict_pi_coordIdem :
     (fun n ↦ homOfLE (le_iSup (fun i : ℕ ↦ basicOpen (coordIdem k i)) n)) le_rfl y hcompat
   exact ⟨s, funext hs⟩
 
-/-- Ring isomorphism `Γ(U, O_{Spf (ℕ → k)}) ≃+* (ℕ → k)` over `U = ⋃ n : ℕ, D(eₙ)`. -/
+/-- Ring isomorphism
+$`\Gamma(U, O_{\operatorname{Spf}(\mathbb{N} \to k)}) \simeq_{+*} (\mathbb{N} \to k)` over
+$`U = \bigcup n : \mathbb{N}, D(e_n)`.
+-/
 private noncomputable def sectionsInfiniteUnionRingEquiv :
     ((structureSheaf (isAdic_bot_pi k)).obj.obj
       (op (⨆ n : ℕ, basicOpen (coordIdem k n)))) ≃+* (ℕ → k) :=
@@ -313,8 +332,9 @@ private theorem basicOpenCoordIdemHomeomorph_apply (n : ℕ)
     basicOpenCoordIdemHomeomorph k n x = basicOpenCoordIdemRingEquiv k n x :=
   rfl
 
-/-- `sectionsInfiniteUnionRingEquiv k` is a homeomorphism from `quotientSectionsTopology` onto
-`ℕ → k` equipped with the product of discrete topologies. -/
+/-- {lean}`sectionsInfiniteUnionRingEquiv k` is a homeomorphism from
+{name}`quotientSectionsTopology` onto $`\mathbb{N} \to k` equipped with the product of discrete
+topologies. -/
 private theorem isHomeomorph_sectionsInfiniteUnionRingEquiv :
     @IsHomeomorph
       ((structureSheaf (isAdic_bot_pi k)).obj.obj (op (⨆ n : ℕ, basicOpen (coordIdem k n))))

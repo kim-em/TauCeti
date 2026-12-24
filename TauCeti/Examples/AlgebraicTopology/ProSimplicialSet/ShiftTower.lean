@@ -9,12 +9,14 @@ public import TauCeti.AlgebraicTopology.ProSimplicialSet.Pointed
 public import Mathlib.AlgebraicTopology.SimplicialSet.PiZero
 public import TauCeti.AlgebraicTopology.SimplicialSet.Nerve.Basic
 
+set_option doc.verso true
+
 /-!
 # A connected pro-simplicial set without a point
 
 The inverse tower with every level the nerve of the ordered set of natural numbers
-and with each successive transition induced by `n ↦ n + 1` has connected levels.
-It has no point: compatible vertices would satisfy `x₀ = xₙ + n` for every `n`.
+and with each successive transition induced by $`n \mapsto n + 1` has connected levels.
+It has no point: compatible vertices would satisfy $`x_0 = x_n + n` for every $`n`.
 Thus choosing a vertex at one level cannot supply a basepoint for a pro-space.
 -/
 
@@ -27,8 +29,8 @@ open scoped Simplicial
 
 namespace TauCeti.ProSSet
 
-/-- The inverse system of ordered natural numbers whose map from level `i` to level `j`
-adds `i - j`, for `j ≤ i`. -/
+/-- The inverse system of ordered natural numbers whose map from level $`i` to level $`j`
+adds $`i - j`, for $`j \le i`. -/
 -- The stage objects must compute to ordered natural numbers in the vertex formulas below.
 @[expose, implicit_reducible]
 def natShiftSystem : ℕᵒᵖ ⥤ PartOrd.{0} where

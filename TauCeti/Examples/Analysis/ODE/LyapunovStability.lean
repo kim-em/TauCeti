@@ -9,21 +9,24 @@ public import TauCeti.Analysis.ODE.LyapunovStability.Basic
 import Mathlib.Analysis.Calculus.FDeriv.Pow
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import TauCeti.Analysis.ODE.LyapunovStability.DirectMethod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The harmonic oscillator is Lyapunov stable
 
-The harmonic oscillator `x′ = y`, `y′ = -x` on `ℝ × ℝ` has the origin as an equilibrium. The
-energy `V (x, y) = x ^ 2 + y ^ 2` vanishes there, is positive elsewhere, and is constant along the
-field: its derivative along it is `2 x y - 2 y x = 0`. Lyapunov's stability theorem
-`TauCeti.isLyapunovStable_of_lyapunov` therefore makes the origin Lyapunov stable
-(`TauCeti.LyapunovStabilityExample.isLyapunovStable_harmonicOscillator`). This is an instance
-where the derivative of `V` along the field vanishes identically rather than being negative away
-from the equilibrium; the solutions are rotations about the origin.
+The harmonic oscillator $`x' = y`, $`y' = -x` on $`\mathbb{R} \times \mathbb{R}` has the origin as
+an equilibrium. The energy $`V (x, y) = x^2 + y^2` vanishes there, is positive elsewhere, and is
+constant along the field: its derivative along it is $`2xy - 2yx = 0`. Lyapunov's stability
+theorem {name}`TauCeti.isLyapunovStable_of_lyapunov` therefore makes the origin Lyapunov stable
+({forward}`TauCeti.LyapunovStabilityExample.isLyapunovStable_harmonicOscillator`). This is an
+instance where the derivative of $`V` along the field vanishes identically rather than being
+negative away from the equilibrium; the solutions are rotations about the origin.
 
 ## References
 
-* G. Teschl, *Ordinary Differential Equations and Dynamical Systems*, Graduate Studies in
+* G. Teschl, _Ordinary Differential Equations and Dynamical Systems_, Graduate Studies in
   Mathematics 140, American Mathematical Society, 2012, the example on p. 202.
 -/
 
@@ -31,7 +34,7 @@ public section
 
 namespace TauCeti.LyapunovStabilityExample
 
-/-- The origin is a Lyapunov stable equilibrium of the harmonic oscillator `x′ = y`, `y′ = -x`. -/
+/-- The origin is a Lyapunov stable equilibrium of the harmonic oscillator $`x' = y`, $`y' = -x`. -/
 theorem isLyapunovStable_harmonicOscillator :
     IsLyapunovStable (fun p : ℝ × ℝ ↦ (p.2, -p.1)) 0 := by
   refine isLyapunovStable_of_lyapunov (V := fun p : ℝ × ℝ ↦ p.1 ^ 2 + p.2 ^ 2) (r := 1)

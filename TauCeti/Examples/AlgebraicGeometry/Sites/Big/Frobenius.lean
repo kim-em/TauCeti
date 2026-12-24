@@ -9,14 +9,17 @@ public import Mathlib.Algebra.Polynomial.Degree.Lemmas
 public import TauCeti.AlgebraicGeometry.Frobenius.Iterate
 public import TauCeti.AlgebraicGeometry.Sites.Big.Frobenius
 
-/-!
-# Example: the Frobenius of `𝔾_a` over `𝔽_p` is not linear
+set_option doc.verso true
 
-Over `S = Spec 𝔽_p`, the `p`-th power map is natural and additive on every test scheme, so it is
-an endomorphism of `𝔾_a` (`AlgebraicGeometry.Scheme.gaFrobenius`). On the test scheme
-`𝔸¹_{𝔽_p} = Spec 𝔽_p[t]` it fixes `1` but sends the coordinate `t` to `t ^ p ≠ t`, so it is not
-linear over `𝔽_p[t]`, and no endomorphism of the unit module over the big structure sheaf is the
-Frobenius of `𝔾_a`.
+/-!
+# Example: the Frobenius of $`\mathbb{G}_a` over $`\mathbb{F}_p` is not linear
+
+Over $`S = \operatorname{Spec} \mathbb{F}_p`, the $`p`-th power map is natural and additive on every
+test scheme, so it is an endomorphism of $`\mathbb{G}_a`
+({name}`AlgebraicGeometry.Scheme.gaFrobenius`). On the test scheme
+$`\mathbb{A}^1_{\mathbb{F}_p} = \operatorname{Spec} \mathbb{F}_p[t]` it fixes $`1` but sends the
+coordinate $`t` to $`t^p \ne t`, so it is not linear over $`\mathbb{F}_p[t]`, and no endomorphism of
+the unit module over the big structure sheaf is the Frobenius of $`\mathbb{G}_a`.
 -/
 
 public section
@@ -27,15 +30,16 @@ namespace TauCeti.AlgebraicGeometry.gaFrobeniusExample
 
 variable (p : ℕ) [Fact p.Prime]
 
-/-- The affine line `𝔸¹_{𝔽_p} = Spec 𝔽_p[t]` as a test scheme over `Spec 𝔽_p`. -/
+/-- The affine line $`\mathbb{A}^1_{\mathbb{F}_p} = \operatorname{Spec} \mathbb{F}_p[t]` as a test
+scheme over $`\operatorname{Spec} \mathbb{F}_p`. -/
 noncomputable abbrev affineLine : Over (Spec (.of (ZMod p))) :=
   Over.mk (Spec.map (CommRingCat.ofHom (algebraMap (ZMod p) (ZMod p)[X])))
 
-/-- The coordinate `t` of `𝔸¹_{𝔽_p}`, as a global function. -/
+/-- The coordinate $`t` of $`\mathbb{A}^1_{\mathbb{F}_p}`, as a global function. -/
 noncomputable abbrev coordinate : Γ((affineLine p).left, ⊤) :=
   (ΓSpecIso (.of (ZMod p)[X])).inv X
 
-/-- The Frobenius of `𝔾_a` over `Spec 𝔽_p`. -/
+/-- The Frobenius of $`\mathbb{G}_a` over $`\operatorname{Spec} \mathbb{F}_p`. -/
 noncomputable abbrev frobenius : Ga (Spec (.of (ZMod p))) ⟶ Ga (Spec (.of (ZMod p))) :=
   gaFrobenius _ (natCast_spec_eq_zero (CommRingCat.of (ZMod p)))
 
@@ -44,7 +48,7 @@ example : (frobenius p).hom.app (op (affineLine p)) (1 : Γ((affineLine p).left,
     (1 : Γ((affineLine p).left, ⊤)) :=
   (gaFrobenius_app_apply _ _ _ _).trans (one_pow (M := Γ((affineLine p).left, ⊤)) p)
 
-/-- The coordinate `t` of `𝔸¹_{𝔽_p}` satisfies `t ^ p ≠ t`. -/
+/-- The coordinate $`t` of $`\mathbb{A}^1_{\mathbb{F}_p}` satisfies $`t^p \ne t`. -/
 theorem coordinate_pow_ne : coordinate p ^ p ≠ coordinate p := by
   rw [← map_pow, Ne, (ConcreteCategory.bijective_of_isIso
     (ΓSpecIso (CommRingCat.of (ZMod p)[X])).inv).injective.eq_iff]

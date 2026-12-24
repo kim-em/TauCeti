@@ -12,12 +12,16 @@ import Mathlib.Algebra.Homology.DerivedCategory.FullyFaithful
 import Mathlib.Data.ZMod.Basic
 import TauCeti.AlgebraicGeometry.Modules.Tilde.Basic
 
+set_option doc.verso true
+
 /-!
 # Tests for derived restriction to open subschemes
 
-On `X = Spec ℤ` with the open `U = D(2)`, derived restriction sends `(ℤ/2)~[0]` to zero, because
-`2` is invertible on `U` and kills `ℤ/2`, while `(ℤ/2)~[0]` itself is non-zero in `D(𝒪_X)`. It
-sends `𝒪_X[0]` to `𝒪_U[0]`. Derived restriction to the open `⊤` is an equivalence.
+On $`X = \operatorname{Spec} \mathbb{Z}` with the open $`U = D(2)`, derived restriction sends
+$`(\mathbb{Z}/2)^\sim[0]` to zero, because $`2` is invertible on $`U` and kills $`\mathbb{Z}/2`,
+while $`(\mathbb{Z}/2)^\sim[0]` itself is non-zero in $`D(\mathcal{O}_X)`. It sends
+$`\mathcal{O}_X[0]` to $`\mathcal{O}_U[0]`. Derived restriction to the open $`\top` is an
+equivalence.
 -/
 
 open CategoryTheory Limits DerivedCategory AlgebraicGeometry

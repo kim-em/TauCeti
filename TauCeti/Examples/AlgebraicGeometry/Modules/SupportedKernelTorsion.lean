@@ -8,17 +8,22 @@ module
 public import Mathlib.RingTheory.MvPolynomial.Basic
 public import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.SupportedKernel.Basic
 public import TauCeti.AlgebraicGeometry.Modules.Tilde.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Example: a module supported at the origin of the plane
 
-On `Spec k[x, y]`, let `J = (x, y)` and `N = k[x, y]/(x², y³)`. The module `N` is killed by `x²`
-and by `y³`, so its localization at every prime off the origin `V(J)` vanishes, and the sheaf `N~`
-restricts to zero on the complement `D(x) ∪ D(y)` of the origin: every section of `N~` vanishes
-there, so the supported kernel of `N~` along the inclusion of `D(x) ∪ D(y)` is all of `N~`.
-Consistently with the description of the supported kernel as `J`-power torsion
-(`AlgebraicGeometry.Scheme.Modules.map_eq_zero_iff_mem_primaryComponent`), `J⁴ N = 0`, since
-every monomial of degree four is divisible by `x²` or by `y³`.
+On $`\operatorname{Spec} k[x, y]`, let $`J = (x, y)` and $`N = k[x, y]/(x^2, y^3)`. The module
+{forward (full := TauCeti.SupportedKernelTorsionExample.N)}`N` is killed by $`x^2` and by $`y^3`, so
+its localization at every prime off the origin $`V(J)` vanishes, and the sheaf $`\widetilde{N}`
+restricts to zero on the complement $`D(x) \cup D(y)` of the origin: every section of
+$`\widetilde{N}` vanishes there, so the supported kernel of $`\widetilde{N}` along the inclusion of
+$`D(x) \cup D(y)` is all of $`\widetilde{N}`. Consistently with the description of the supported
+kernel as $`J`-power torsion
+({name}`AlgebraicGeometry.Scheme.Modules.map_eq_zero_iff_mem_primaryComponent`), $`J^4 N = 0`, since
+every monomial of degree four is divisible by $`x^2` or by $`y^3`.
 -/
 
 public section
@@ -31,24 +36,25 @@ universe u
 
 variable (k : Type u) [Field k]
 
-/-- The ideal `(x², y³)` of `k[x, y]`. -/
+/-- The ideal $`(x^2, y^3)` of $`k[x, y]`. -/
 noncomputable abbrev I : Ideal (MvPolynomial (Fin 2) k) := Ideal.span {X 0 ^ 2, X 1 ^ 3}
 
-/-- The module `N = k[x, y]/(x², y³)`. -/
+/-- The module $`N = k[x, y]/(x^2, y^3)`. -/
 noncomputable abbrev N : ModuleCat.{u} (CommRingCat.of (MvPolynomial (Fin 2) k)) :=
   ModuleCat.of _ (MvPolynomial (Fin 2) k ⧸ I k)
 
-/-- The complement `D(x) ∪ D(y)` of the origin in `Spec k[x, y]`. -/
+/-- The complement $`D(x) \cup D(y)` of the origin in $`\operatorname{Spec} k[x, y]`. -/
 noncomputable abbrev punctured : (Spec (CommRingCat.of (MvPolynomial (Fin 2) k))).Opens :=
   PrimeSpectrum.basicOpen (X 0) ⊔ PrimeSpectrum.basicOpen (X 1)
 
-/-- Every element of `I` kills `N`, since `I` is the annihilator of `k[x, y]/I`. -/
+/-- Every element of {name}`I` kills {name}`N`, since {name}`I` is the annihilator of $`k[x, y]/I`.
+-/
 private theorem smul_eq_zero_of_mem {r : MvPolynomial (Fin 2) k} (hr : r ∈ I k) (m : N k) :
     r • m = 0 :=
   Module.mem_annihilator.mp (by rwa [Ideal.annihilator_quotient]) m
 
-/-- **`N~` vanishes off the origin.** The sections of `N~` over any open contained in
-`D(x) ∪ D(y)` vanish. -/
+/-- *$`\widetilde{N}` vanishes off the origin.* The sections of $`\widetilde{N}` over any open
+contained in $`D(x) \cup D(y)` vanish. -/
 theorem subsingleton_tilde_of_le_punctured
     {W : (Spec (CommRingCat.of (MvPolynomial (Fin 2) k))).Opens} (hW : W ≤ punctured k) :
     Subsingleton Γ(tilde (N k), W) := by
@@ -60,8 +66,9 @@ theorem subsingleton_tilde_of_le_punctured
   · exact ⟨X 1 ^ 3, fun h ↦ hy (p.isPrime.mem_of_pow_mem 3 h),
       smul_eq_zero_of_mem k (Ideal.subset_span (by simp)) m⟩
 
-/-- **The supported kernel of `N~` off the origin is everything.** Every section of `N~` vanishes
-on `D(x) ∪ D(y)`, so lies in the supported kernel along the inclusion of `D(x) ∪ D(y)`. -/
+/-- *The supported kernel of $`\widetilde{N}` off the origin is everything.* Every section of
+$`\widetilde{N}` vanishes on $`D(x) \cup D(y)`, so lies in the supported kernel along the inclusion
+of $`D(x) \cup D(y)`. -/
 theorem mem_range_supportedKernelι_app
     {W : (Spec (CommRingCat.of (MvPolynomial (Fin 2) k))).Opens} (s : Γ(tilde (N k), W)) :
     s ∈ Set.range (((tilde (N k)).supportedKernelι (punctured k).ι).app W) := by
@@ -71,8 +78,8 @@ theorem mem_range_supportedKernelι_app
       (by simp))
   exact Subsingleton.elim _ _
 
-/-- **`J⁴ N = 0`** for `J = (x, y)`: every monomial of degree four in `x` and `y` is divisible by
-`x²` or by `y³`. -/
+/-- *$`J^4 N = 0`* for $`J = (x, y)`: every monomial of degree four in $`x` and $`y` is divisible by
+$`x^2` or by $`y^3`. -/
 theorem span_pow_four_smul_eq_bot :
     (Ideal.span {X 0, X 1} : Ideal (MvPolynomial (Fin 2) k)) ^ 4 •
       (⊤ : Submodule (MvPolynomial (Fin 2) k) (N k)) = ⊥ := by

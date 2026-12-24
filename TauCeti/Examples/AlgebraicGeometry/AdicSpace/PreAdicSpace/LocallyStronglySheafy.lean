@@ -13,21 +13,30 @@ import TauCeti.AlgebraicGeometry.AdicSpace.Spa.PadicInt
 import TauCeti.RingTheory.Huber.Padic.TateAlgebra
 import TauCeti.RingTheory.Valuation.Continuous.TopologicallyNilpotent
 
+set_option doc.verso true
+
 /-!
 # Tests for analytic, locally noetherian analytic, and locally strongly sheafy adic spaces
 
-Concrete checks for `TauCeti.AdicSpace.IsAnalytic`, `TauCeti.AdicSpace.IsLocallyNoetherianAnalytic`
-and `TauCeti.AdicSpace.IsLocallyStronglySheafy`:
+Concrete checks for {name}`TauCeti.AdicSpace.IsAnalytic`,
+{name}`TauCeti.AdicSpace.IsLocallyNoetherianAnalytic` and
+{name}`TauCeti.AdicSpace.IsLocallyStronglySheafy`:
 
-* `Spa(ℚ_[p], S.plus)` and `Spa(ℚ_p⟨X₁, …, Xₘ⟩, S.plus)` are nonempty, locally noetherian analytic,
-  locally strongly sheafy, and analytic, and every morphism into `Spa(ℚ_[p], S.plus)` is adic;
-* `(ℚ_[p], ℚ_[p])` is not a Huber pair (`¬ IsRingOfIntegralElements ⊤`) and has empty adic spectrum,
-  even though `ℚ_[p]` is strongly sheafy;
-* open immersions preserve `IsLocallyNoetherianAnalytic` on both sides of the bridge;
-* the empty adic space (constructed unconditionally as `Spa(0, 0)`) satisfies all four space-level
-  predicates;
-* `Spa(ℤ_[p], ℤ_[p])` is locally noetherian but not analytic, hence not locally noetherian analytic,
-  whereas its analytic locus is locally noetherian analytic and locally strongly sheafy.
+* $`\operatorname{Spa}(\mathbb{Q}_p, S^+)` and
+  $`\operatorname{Spa}(\mathbb{Q}_p\langle X_1, \ldots, X_m\rangle, S^+)` are nonempty, locally
+  noetherian analytic, locally strongly sheafy, and analytic, and every morphism into
+  $`\operatorname{Spa}(\mathbb{Q}_p, S^+)` is adic;
+* $`(\mathbb{Q}_p, \mathbb{Q}_p)` is not a Huber pair
+  ($`\neg\,\operatorname{IsRingOfIntegralElements}(\top)`) and has empty adic spectrum, even though
+  $`\mathbb{Q}_p` is strongly sheafy;
+* open immersions preserve
+  {name (full := TauCeti.AdicSpace.IsLocallyNoetherianAnalytic)}`IsLocallyNoetherianAnalytic` on
+  both sides of the bridge;
+* the empty adic space (constructed unconditionally as $`\operatorname{Spa}(0, 0)`) satisfies all
+  four space-level predicates;
+* $`\operatorname{Spa}(\mathbb{Z}_p, \mathbb{Z}_p)` is locally noetherian but not analytic, hence
+  not locally noetherian analytic, whereas its analytic locus is locally noetherian analytic and
+  locally strongly sheafy.
 -/
 
 open CategoryTheory TopologicalSpace IsLocalRing
@@ -40,7 +49,7 @@ section PadicField
 
 variable (p : ℕ) [Fact p.Prime]
 
-/-- *Huber.test_field_plus_unbounded_positive*: `ℚ_[p]` and `ℚ_p⟨X⟩` are strongly sheafy, and for
+/-- _Huber.test_field_plus_unbounded_positive_: `ℚ_[p]` and `ℚ_p⟨X⟩` are strongly sheafy, and for
 every Huber pair `S` on `ℚ_[p]` the adic spectrum `spa S.plus` is nonempty. -/
 example (S : Pair ℚ_[p]) :
     IsStronglySheafy ℚ_[p] ∧
@@ -52,7 +61,7 @@ example (S : Pair ℚ_[p]) :
   rw [Ne, spa_eq_empty_iff_subsingleton S.plus S.isRingOfIntegralElements]
   exact not_subsingleton ℚ_[p]
 
-/-- *Huber.test_field_plus_unbounded_negative*: `ℚ_[p]` is strongly sheafy, yet `⊤ : Subring ℚ_[p]`
+/-- _Huber.test_field_plus_unbounded_negative_: `ℚ_[p]` is strongly sheafy, yet `⊤ : Subring ℚ_[p]`
 is not a ring of integral elements (`p⁻¹` is not power-bounded) and `spa (⊤ : Subring ℚ_[p]) = ∅`.
 -/
 example : IsStronglySheafy ℚ_[p] ∧ ¬ IsRingOfIntegralElements (⊤ : Subring ℚ_[p]) ∧
@@ -73,7 +82,7 @@ example : IsStronglySheafy ℚ_[p] ∧ ¬ IsRingOfIntegralElements (⊤ : Subrin
   rw [← map_mul, mul_inv_cancel₀ hp0, map_one, mul_one] at hle
   exact hlt.not_ge hle
 
-/-- *locallyNoetherianAnalytic_padic*: `Spa(ℚ_[p], ℚ_[p]°)` is nonempty, locally noetherian
+/-- _locallyNoetherianAnalytic_padic_: `Spa(ℚ_[p], ℚ_[p]°)` is nonempty, locally noetherian
 analytic, locally strongly sheafy, and analytic, with `IsLocallyNoetherian` and `IsAnalytic`
 recovered via `isLocallyNoetherianAnalytic_iff` and `analyticLocus.ι` an isomorphism, and every
 morphism into `Spa(ℚ_[p], ℚ_[p]°)` is adic (`IsAdic.of_isAnalytic`). -/
@@ -104,7 +113,7 @@ example (Y : AdicSpace.{0}) :
     (AdicSpace.isIso_analyticLocus_ι_iff _).mpr hLNA.isAnalytic,
     fun f ↦ AdicSpace.IsAdic.of_isAnalytic f hLNA.isAnalytic⟩
 
-/-- *test_field*: for every Huber pair `S` on `ℚ_[p]` and compatible pair of definition `P`,
+/-- _test_field_: for every Huber pair `S` on `ℚ_[p]` and compatible pair of definition `P`,
 `Spa(ℚ_[p], S.plus)` is locally strongly sheafy. -/
 example (S : Pair ℚ_[p]) (P : PairOfDefinition ℚ_[p]) (hP : P.ringOfDefinition ≤ S.plus) :
     IsLocallyStronglySheafy ⟨presentationLimitPreAdicSpace P S.plus
@@ -113,7 +122,7 @@ example (S : Pair ℚ_[p]) (P : PairOfDefinition ℚ_[p]) (hP : P.ringOfDefiniti
         IsStronglySheafy.of_isStronglyNoetherian.isSheafyRing⟩ :=
   IsLocallyStronglySheafy.spa .of_isStronglyNoetherian S P hP
 
-/-- *test_tateAlgebra*: for every `m : ℕ` and Huber pair `S` on `ℚ_p⟨X₁, …, Xₘ⟩` with compatible
+/-- _test_tateAlgebra_: for every `m : ℕ` and Huber pair `S` on `ℚ_p⟨X₁, …, Xₘ⟩` with compatible
 pair of definition `P`, `Spa(ℚ_p⟨X₁, …, Xₘ⟩, S.plus)` is locally noetherian analytic and locally
 strongly sheafy. -/
 example (m : ℕ) (S : Pair (restrictedMvPowerSeriesCompletion m ℚ_[p]))
@@ -132,11 +141,11 @@ example (m : ℕ) (S : Pair (restrictedMvPowerSeriesCompletion m ℚ_[p]))
 
 end PadicField
 
-/-! ### Open subspaces and the empty adic space -/
+/-! ## Open subspaces and the empty adic space -/
 
 section RestrictAndEmpty
 
-/-- *locallyNoetherianAnalytic_restrict*: an open subspace of a locally noetherian analytic adic
+/-- _locallyNoetherianAnalytic_restrict_: an open subspace of a locally noetherian analytic adic
 space is locally noetherian analytic, on both sides of `isLocallyNoetherianAnalytic_iff`. -/
 example {X Y : AdicSpace.{0}} (f : Y ⟶ X) [PreAdicSpace.IsOpenImmersion f.hom]
     (hX : X.IsLocallyNoetherianAnalytic) :
@@ -144,7 +153,7 @@ example {X Y : AdicSpace.{0}} (f : Y ⟶ X) [PreAdicSpace.IsOpenImmersion f.hom]
   have hY := hX.of_isOpenImmersion f
   exact ⟨hY, isLocallyNoetherianAnalytic_iff.mp hY⟩
 
-/-- *locallyNoetherianAnalytic_empty*: the adic spectrum of the zero ring `PUnit` is an
+/-- _locallyNoetherianAnalytic_empty_: the adic spectrum of the zero ring `PUnit` is an
 unconditional empty adic space satisfying `IsLocallyNoetherianAnalytic`, `IsLocallyNoetherian`,
 `IsAnalytic`, and `IsLocallyStronglySheafy`. -/
 example : ∃ X : AdicSpace.{0}, IsEmpty X.obj ∧ X.IsLocallyNoetherianAnalytic ∧
@@ -178,13 +187,14 @@ example : ∃ X : AdicSpace.{0}, IsEmpty X.obj ∧ X.IsLocallyNoetherianAnalytic
 
 end RestrictAndEmpty
 
-/-! ### Non-analytic locally noetherian control: `Spa(ℤ_p, ℤ_p)` -/
+/-! ### Non-analytic locally noetherian control: $`\operatorname{Spa}(\mathbb{Z}_p, \mathbb{Z}_p)`
+-/
 
 section PadicIntControl
 
 variable (p : ℕ) [Fact p.Prime]
 
-/-- *locallyNoetherianAnalytic_padicInt*: `Spa(ℤ_[p], ℤ_[p])` is locally noetherian (`ℤ_[p]` is its
+/-- _locallyNoetherianAnalytic_padicInt_: `Spa(ℤ_[p], ℤ_[p])` is locally noetherian (`ℤ_[p]` is its
 own noetherian ring of definition), but its closed point `trivialSection ⊤` is not analytic, so
 `Spa(ℤ_[p], ℤ_[p])` is neither analytic nor locally noetherian analytic, whereas its analytic locus
 is both locally noetherian analytic and locally strongly sheafy. -/

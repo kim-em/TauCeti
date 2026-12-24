@@ -6,31 +6,38 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.PDE.HeatKernel.Zygmund
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The heat flow of the cusp in `𝒞^{1/2}(ℝ)`
+# The heat flow of the cusp in $`\mathcal{C}^{1/2}(\mathbb{R})`
 
-On `ℝ`, the cusp `|x|^{1/2}` truncated at height `1`, `f(x) = min (|x|^{1/2}) 1`, is a bounded
-`1/2`-Hölder function, so for every Littlewood–Paley bump `φ` it is an element of the
-Hölder–Zygmund space `𝒞^{1/2} = B^{1/2}_{∞,∞}(ℝ)`. Its weighted blocks `2^{j/2} ‖Δⱼ f‖_∞` are
-bounded but do not tend to zero. So there is a constant `c > 0` such that
+On $`\mathbb{R}`, the cusp $`|x|^{1/2}` truncated at height $`1`, $`f(x) = \min (|x|^{1/2}) 1`, is a
+bounded $`1/2`-Hölder function, so for every Littlewood–Paley bump $`\varphi` it is an element of
+the Hölder–Zygmund space $`\mathcal{C}^{1/2} = B^{1/2}_{\infty,\infty}(\mathbb{R})`. Its weighted
+blocks $`2^{j/2} \|\Delta_j f\|_{\infty}` are bounded but do not tend to zero. So there is a
+constant $`c > 0` such that
 
-* `‖e^{tΔ} f - f‖_{𝒞^{1/2}} ≥ c` for every `t > 0`, although each `e^{tΔ} f` lies in every `𝒞^s`;
-* `‖f - v‖_{𝒞^{1/2}} ≥ c` for every `v` in the little Hölder–Zygmund space `c^{1/2}`, the closure
-  of the Schwartz functions in `𝒞^{1/2}`.
+* $`\|e^{t\Delta} f - f\|_{\mathcal{C}^{1/2}} \ge c` for every $`t > 0`, although each
+  $`e^{t\Delta} f` lies in every $`\mathcal{C}^s`;
+* $`\|f - v\|_{\mathcal{C}^{1/2}} \ge c` for every $`v` in the little Hölder–Zygmund space
+  $`c^{1/2}`, the closure of the Schwartz functions in $`\mathcal{C}^{1/2}`.
 
-In particular `e^{tΔ} f` does not tend to `f` in `𝒞^{1/2}` as `t → 0`: the heat semigroup, which is
-strongly continuous on `c^{1/2}` (`TauCeti.BesovSpace.tendsto_heatSemigroup_of_mem_littleBesov`),
-is not strongly continuous on `𝒞^{1/2}`, and it fails to be at `f` uniformly in time.
+In particular $`e^{t\Delta} f` does not tend to $`f` in $`\mathcal{C}^{1/2}` as $`t \to 0`: the heat
+semigroup, which is strongly continuous on $`c^{1/2}`
+({name}`TauCeti.BesovSpace.tendsto_heatSemigroup_of_mem_littleBesov`), is not strongly continuous on
+$`\mathcal{C}^{1/2}`, and it fails to be at $`f` uniformly in time.
 
 ## Main declarations
 
-* `TauCeti.Examples.HeatFlowCusp.cusp`: the truncated cusp `TauCeti.HolderSpace.truncatedCusp`, as
-  an element of `𝒞^{1/2}`.
-* `TauCeti.Examples.HeatFlowCusp.exists_pos_forall_le_norm_heatSemigroup_sub_cusp`: the heat flow
-  of the cusp, and every element of `c^{1/2}`, stay at distance at least `c > 0` from it.
-* `TauCeti.Examples.HeatFlowCusp.not_tendsto_heatSemigroup_cusp`: the heat flow of the cusp does
-  not tend to it.
+* {forward}`TauCeti.Examples.HeatFlowCusp.cusp`: the truncated cusp
+  {name}`TauCeti.HolderSpace.truncatedCusp`, as an element of $`\mathcal{C}^{1/2}`.
+* {forward}`TauCeti.Examples.HeatFlowCusp.exists_pos_forall_le_norm_heatSemigroup_sub_cusp`: the
+  heat flow of the cusp, and every element of $`c^{1/2}`, stay at distance at least $`c > 0` from
+  it.
+* {forward}`TauCeti.Examples.HeatFlowCusp.not_tendsto_heatSemigroup_cusp`: the heat flow of the cusp
+  does not tend to it.
 
 ## References
 
@@ -47,13 +54,13 @@ open scoped ENNReal NNReal Topology
 
 namespace TauCeti.Examples.HeatFlowCusp
 
-/-- The truncated cusp `x ↦ min (|x| ^ (1/2)) 1` on `ℝ`, with complex values, as an element of the
-Hölder–Zygmund space `𝒞^{1/2} = B^{1/2}_{∞,∞}(ℝ)`. -/
+/-- The truncated cusp $`x \mapsto \min (|x|^{1/2}) 1` on $`\mathbb{R}`, with complex values, as an
+element of the Hölder–Zygmund space $`\mathcal{C}^{1/2} = B^{1/2}_{\infty,\infty}(\mathbb{R})`. -/
 def cusp (φ : ContDiffBump (0 : ℝ)) : BesovSpace ℂ φ ((1 / 2 : ℝ≥0) : ℝ) ∞ ∞ :=
   BesovSpace.ofHolderSpace ℂ φ (1 / 2)
     (HolderSpace.truncatedCusp (E := ℝ) (by norm_num) (by norm_num) norm_one)
 
-/-- Near `0` the norm of the truncated cusp is the cusp. -/
+/-- Near $`0` the norm of the truncated cusp is the cusp. -/
 private theorem eqOn_norm_truncatedCusp :
     Set.EqOn (fun x ↦ ‖(HolderSpace.truncatedCusp (E := ℝ) (α := 1 / 2) (by norm_num) (by norm_num)
         (norm_one (α := ℂ))).toBoundedContinuousFunction x‖)
@@ -61,10 +68,10 @@ private theorem eqOn_norm_truncatedCusp :
   simpa only [HolderSpace.toBoundedContinuousFunction_apply] using
     HolderSpace.eqOn_norm_truncatedCusp _ _ _ hx
 
-/-- **The heat flow of the cusp stays a fixed distance away from it.** For every Littlewood–Paley
-bump `φ` there is `c > 0` such that `‖e^{tΔ} f - f‖_{𝒞^{1/2}} ≥ c` for every `t > 0`, and
-`‖f - v‖_{𝒞^{1/2}} ≥ c` for every `v` in the little Hölder–Zygmund space `c^{1/2}`, where `f` is the
-cusp `|x|^{1/2}` truncated at height `1`. -/
+/-- *The heat flow of the cusp stays a fixed distance away from it.* For every Littlewood–Paley bump
+{lean}`φ` there is $`c > 0` such that $`\|e^{t\Delta} f - f\|_{\mathcal{C}^{1/2}} \ge c` for every
+$`t > 0`, and $`\|f - v\|_{\mathcal{C}^{1/2}} \ge c` for every $`v` in the little Hölder–Zygmund
+space $`c^{1/2}`, where $`f` is the cusp $`|x|^{1/2}` truncated at height $`1`. -/
 theorem exists_pos_forall_le_norm_heatSemigroup_sub_cusp (φ : ContDiffBump (0 : ℝ)) :
     ∃ c > 0, (∀ t : ℝ≥0, t ≠ 0 → c ≤ ‖BesovSpace.heatSemigroup ℂ φ _ ∞ ∞ t (cusp φ) - cusp φ‖) ∧
       ∀ v ∈ BesovSpace.littleBesov ℂ φ ((1 / 2 : ℝ≥0) : ℝ) ∞, c ≤ ‖cusp φ - v‖ := by
@@ -75,8 +82,9 @@ theorem exists_pos_forall_le_norm_heatSemigroup_sub_cusp (φ : ContDiffBump (0 :
   exact ⟨c, hc, ht, fun v hv' ↦
     hv v (BesovSpace.tendsto_rpow_mul_norm_block_of_mem_littleBesov hv')⟩
 
-/-- **The heat semigroup is not strongly continuous at the cusp:** `e^{tΔ} f` does not tend to `f`
-in `𝒞^{1/2}` as `t → 0`, where `f` is the cusp `|x|^{1/2}` truncated at height `1`. -/
+/-- *The heat semigroup is not strongly continuous at the cusp:* $`e^{t\Delta} f` does not tend to
+$`f` in $`\mathcal{C}^{1/2}` as $`t \to 0`, where $`f` is the cusp $`|x|^{1/2}` truncated at height
+$`1`. -/
 theorem not_tendsto_heatSemigroup_cusp (φ : ContDiffBump (0 : ℝ)) :
     ¬Tendsto (fun t ↦ BesovSpace.heatSemigroup ℂ φ _ ∞ ∞ t (cusp φ)) (𝓝 0) (𝓝 (cusp φ)) := by
   rw [BesovSpace.tendsto_heatSemigroup_iff]

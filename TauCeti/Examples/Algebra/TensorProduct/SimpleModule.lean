@@ -11,22 +11,27 @@ public import Mathlib.LinearAlgebra.Matrix.Action
 public import Mathlib.RingTheory.SimpleModule.Rank
 public import TauCeti.Algebra.TensorProduct.SimpleModule
 public import TauCeti.RingTheory.Semisimple.MatrixDivisionRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for the factorization of simple modules over a tensor product of matrix algebras
 
 Checks for the finite-dimensional step of Flath's factorization
-(`TauCeti.exists_tensorProduct_equiv_of_isSimpleModule`, existence, and
-`TauCeti.nonempty_linearEquiv_of_tensorPairAction_equiv`, uniqueness) with the matrix algebras
-`A₁ = M_r(ℂ)` and `A₂ = M_s(ℂ)`:
+({name}`TauCeti.exists_tensorProduct_equiv_of_isSimpleModule`, existence, and
+{name}`TauCeti.nonempty_linearEquiv_of_tensorPairAction_equiv`, uniqueness) with the matrix algebras
+$`A_1 = M_r(\mathbb{C})` and $`A_2 = M_s(\mathbb{C})`:
 
-* the standard modules `ℂ^r` and `ℂ^s` are simple (`TauCeti.Matrix.isSimpleModule_pi`) and their
-  exterior tensor product has dimension `r s`;
-* taking `A₂ = ℂ`, the existence theorem factors every finite-dimensional simple
-  `M_r(ℂ) ⊗[ℂ] ℂ`-module as `V ⊗ W` with `V` a simple `M_r(ℂ)`-module and `W` a line;
-* by the uniqueness theorem, every factorization `V ⊗ W ≅ ℂ^r ⊗ ℂ^s` of the standard module of
-  `M_r(ℂ) ⊗ M_s(ℂ)` into simple factors has `dim V = r` and `dim W = s`
-  (`TauCeti.FiniteCornerChecks.finrank_eq_and_finrank_eq_of_tensorProduct_equiv_fin_fun`).
+* the standard modules $`\mathbb{C}^r` and $`\mathbb{C}^s` are simple
+  ({name}`TauCeti.Matrix.isSimpleModule_pi`) and their exterior tensor product has dimension $`r s`;
+* taking $`A_2 = \mathbb{C}`, the existence theorem factors every finite-dimensional simple
+  $`M_r(\mathbb{C}) \otimes_{\mathbb{C}} \mathbb{C}`-module as $`V \otimes W` with $`V` a simple
+  $`M_r(\mathbb{C})`-module and $`W` a line;
+* by the uniqueness theorem, every factorization
+  $`V \otimes W \cong \mathbb{C}^r \otimes \mathbb{C}^s` of the standard module of
+  $`M_r(\mathbb{C}) \otimes M_s(\mathbb{C})` into simple factors has $`\dim V = r` and $`\dim W = s`
+  ({forward}`TauCeti.FiniteCornerChecks.finrank_eq_and_finrank_eq_of_tensorProduct_equiv_fin_fun`).
 -/
 
 public section
@@ -67,9 +72,11 @@ example {r : ℕ} {M : Type u} [AddCommGroup M] [Module ℂ M]
     rwa [smul_eq_mul, mul_one, one_smul] at h
   exact ⟨V, W, _, _, _, _, _, _, hV, isSimpleModule_iff_finrank_eq_one.mp hW, e, he⟩
 
-/-- **The factors of the standard module of `M_r(ℂ) ⊗ M_s(ℂ)` have dimensions `r` and `s`.**
-If simple modules `V` over `M_r(ℂ)` and `W` over `M_s(ℂ)` have exterior tensor product
-isomorphic to `ℂ^r ⊗ ℂ^s` as `M_r(ℂ) ⊗ M_s(ℂ)`-modules, then `dim V = r` and `dim W = s`. -/
+/-- *The factors of the standard module of $`M_r(\mathbb{C}) \otimes M_s(\mathbb{C})` have
+dimensions {lean}`r` and {lean}`s`.* If simple modules {lean}`V` over $`M_r(\mathbb{C})` and
+{lean}`W` over $`M_s(\mathbb{C})` have exterior tensor product isomorphic to
+$`\mathbb{C}^r \otimes \mathbb{C}^s` as $`M_r(\mathbb{C}) \otimes M_s(\mathbb{C})`-modules, then
+$`\dim V = r` and $`\dim W = s`. -/
 theorem finrank_eq_and_finrank_eq_of_tensorProduct_equiv_fin_fun {r s : ℕ} [NeZero r] [NeZero s]
     {V W : Type*} [AddCommGroup V] [Module ℂ V] [Module (Matrix (Fin r) (Fin r) ℂ) V]
     [IsScalarTower ℂ (Matrix (Fin r) (Fin r) ℂ) V] [IsSimpleModule (Matrix (Fin r) (Fin r) ℂ) V]

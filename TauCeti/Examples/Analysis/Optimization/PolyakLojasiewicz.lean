@@ -9,6 +9,8 @@ import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import TauCeti.Analysis.InnerProductSpace.SingularValues.Planar
 import TauCeti.Analysis.Optimization.PolyakLojasiewicz.LeastSquares
 
+set_option doc.verso true
+
 /-!
 # Examples of the Polyak–Łojasiewicz condition
 

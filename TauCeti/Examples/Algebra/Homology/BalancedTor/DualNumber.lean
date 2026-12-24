@@ -13,33 +13,41 @@ public import TauCeti.RingTheory.Flat.Balanced.Tor
 
 import Mathlib.RingTheory.TensorProduct.Maps
 import TauCeti.LinearAlgebra.TensorProduct.Balanced.Commutative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Tests: `Tor` over the dual numbers
+# Tests: $`\operatorname{Tor}` over the dual numbers
 
-Over the dual numbers `k[ε] = k[x] ⧸ (x²)` of a commutative ring `k`, let `k` be a left and a
-right `k[ε]`-module through `fst : k[ε] → k`, so that `ε` acts by zero (the residue module
-`TauCeti.dualNumberResidue` and `TrivSqZeroExt.moduleMulOppositeBase`). Then
-`Tor_n^{k[ε]}(k, k) ≅ k` as abelian groups in every degree `n`, whatever the ground ring `R` over
-which `Tor` is formed (`TauCeti.DualNumber.nonempty_balancedTorAddEquiv`). In particular, when `k`
-is nontrivial, `Tor` over `k[ε]` does not vanish in any degree, and `k` is not a flat
-`k[ε]`-module (`TauCeti.DualNumber.not_balancedFlat`).
+Over the dual numbers $`k[\varepsilon] = k[x] / (x^2)` of a commutative ring $`k`, let $`k` be a
+left and a right $`k[\varepsilon]`-module through $`\operatorname{fst} : k[\varepsilon] \to k`, so
+that $`\varepsilon` acts by zero (the residue module {name}`TauCeti.dualNumberResidue` and
+{name}`TrivSqZeroExt.moduleMulOppositeBase`). Then
+$`\operatorname{Tor}_n^{k[\varepsilon]}(k, k) \cong k` as abelian groups in every degree $`n`,
+whatever the ground ring $`R` over which $`\operatorname{Tor}` is formed
+({forward}`TauCeti.DualNumber.nonempty_balancedTorAddEquiv`). In particular, when $`k` is
+nontrivial, $`\operatorname{Tor}` over $`k[\varepsilon]` does not vanish in any degree, and $`k` is
+not a flat $`k[\varepsilon]`-module ({forward}`TauCeti.DualNumber.not_balancedFlat`).
 
-The computation uses the short exact sequence `0 → k → k[ε] → k → 0` of left modules, whose first
-map is `x ↦ x ε` (`TauCeti.dualNumberResidueToFree`) and whose second map is `fst`
-(`TauCeti.dualNumberProj`). Since `k[ε]` is projective, the connecting maps of the long exact
-sequence of `Tor` give `Tor_{n+1}(k, k) ≅ Tor_n(k, k)` for `n ≥ 1`
-(`CategoryTheory.ShortComplex.ShortExact.balancedTorSuccIso`). The same holds for
-`n = 0`, because `k ⊗ (x ↦ x ε)` is zero: `y ⊗ x ε = y ε ⊗ x = 0`. Finally
-`Tor_0(k, k) = k ⊗_{k[ε]} k ≅ k`. This is the periodic free resolution
-`⋯ → k[ε] → k[ε] → k`, whose maps between copies of `k[ε]` are multiplication by `ε` and whose
-augmentation is `fst`, used one step at a time.
+The computation uses the short exact sequence $`0 \to k \to k[\varepsilon] \to k \to 0` of left
+modules, whose first map is $`x \mapsto x \varepsilon` ({name}`TauCeti.dualNumberResidueToFree`) and
+whose second map is {name}`TrivSqZeroExt.fst` ({name}`TauCeti.dualNumberProj`). Since
+$`k[\varepsilon]` is projective, the connecting maps of the long exact sequence of
+$`\operatorname{Tor}` give $`\operatorname{Tor}_{n+1}(k, k) \cong \operatorname{Tor}_n(k, k)` for
+$`n \ge 1` ({name}`CategoryTheory.ShortComplex.ShortExact.balancedTorSuccIso`). The same holds for
+$`n = 0`, because $`k \otimes (x \mapsto x \varepsilon)` is zero:
+$`y \otimes x \varepsilon = y \varepsilon \otimes x = 0`. Finally
+$`\operatorname{Tor}_0(k, k) = k \otimes_{k[\varepsilon]} k \cong k`. This is the periodic free
+resolution $`\cdots \to k[\varepsilon] \to k[\varepsilon] \to k`, whose maps between copies of
+$`k[\varepsilon]` are multiplication by $`\varepsilon` and whose augmentation is
+{name}`TrivSqZeroExt.fst`, used one step at a time.
 
 ## References
 
-* C. A. Weibel, *An introduction to homological algebra*, Cambridge Stud. Adv. Math. 38,
+* C. A. Weibel, _An introduction to homological algebra_, Cambridge Stud. Adv. Math. 38,
   Cambridge University Press, 1994, Calculation 3.1.6, p. 67, for the same computation over
-  `ℤ ⧸ m` with a periodic free resolution.
+  $`\mathbb{Z} / m` with a periodic free resolution.
 -/
 
 public section
@@ -58,7 +66,8 @@ variable (k : Type u) [CommRing k]
 
 attribute [local instance] moduleMulOppositeBase
 
-/-- The short exact sequence `0 → k → k[ε] → k → 0` of left `k[ε]`-modules. -/
+/-- The short exact sequence $`0 \to k \to k[\varepsilon] \to k \to 0` of left
+$`k[\varepsilon]`-modules. -/
 private def shortComplex : ShortComplex (ModuleCat.{u} k[ε]) :=
   ShortComplex.moduleCatMk (dualNumberResidueToFree k) (dualNumberProj k).hom
     (exact_dualNumberResidueToFree_dualNumberProj k).linearMap_comp_eq_zero
@@ -71,7 +80,8 @@ section TensorProduct
 
 attribute [local instance] TrivSqZeroExt.algebraBase
 
-/-- `k ⊗_{k[ε]} k ≃+ k`, `x ⊗ y ↦ x y`, for the tensor product formed over `ℤ`. -/
+/-- $`k \otimes_{k[\varepsilon]} k \simeq_{+} k`, $`x \otimes y \mapsto x y`, for the tensor product
+formed over $`\mathbb{Z}`. -/
 private def intTensorAddEquiv : BalancedTensorProduct ℤ k[ε] k (dualNumberResidue k) ≃+ k :=
   haveI := isCentralScalar_base k k
   haveI : TensorProduct.CompatibleSMul k[ε] k k k := .of_algebraMap_surjective _ _ fst_surjective
@@ -87,7 +97,9 @@ end TensorProduct
 
 variable (R : Type*) [CommRing R] [Algebra R k[ε]]
 
-/-- `k ⊗ (x ↦ x ε) : k ⊗_{k[ε]} k → k ⊗_{k[ε]} k[ε]` is zero, as `y ⊗ x ε = y ε ⊗ x = 0`. -/
+/-- The map
+$`k \otimes (x \mapsto x \varepsilon) : k \otimes_{k[\varepsilon]} k \to k \otimes_{k[\varepsilon]} k[\varepsilon]`
+is zero, as $`y \otimes x \varepsilon = y \varepsilon \otimes x = 0`. -/
 private theorem tensorHom_dualNumberResidueToFree :
     tensorHom R (𝟙 (ModuleCat.of k[ε]ᵐᵒᵖ k)) (ModuleCat.ofHom (dualNumberResidueToFree k)) =
       0 := by
@@ -98,7 +110,8 @@ private theorem tensorHom_dualNumberResidueToFree :
   rw [h, ← balance]
   simp
 
-/-- `Tor_0(k, -)` kills the first map `x ↦ x ε` of the short exact sequence. -/
+/-- $`\operatorname{Tor}_0(k, -)` kills the first map $`x \mapsto x \varepsilon` of the short exact
+sequence. -/
 private theorem balancedTor_zero_map_f :
     ((BalancedTor.{u} R k[ε] 0).obj (.of k[ε]ᵐᵒᵖ k)).map (shortComplex k).f = 0 := by
   refine (NatIso.naturality_2 ((asIso (fromBalancedTorZero.{u} R k[ε])).app (.of k[ε]ᵐᵒᵖ k))
@@ -111,7 +124,7 @@ private theorem balancedTor_zero_map_f :
     exact tensorHom_dualNumberResidueToFree k R
   rw [h, zero_comp, comp_zero]
 
-/-- `Tor_0(k, k) = k ⊗_{k[ε]} k ≅ k`. -/
+/-- $`\operatorname{Tor}_0(k, k) = k \otimes_{k[\varepsilon]} k \cong k`. -/
 private theorem nonempty_balancedTorZeroAddEquiv :
     Nonempty ((((BalancedTor.{u} R k[ε] 0).obj (.of k[ε]ᵐᵒᵖ k)).obj (dualNumberResidue k)) ≃+
       k) :=
@@ -121,9 +134,10 @@ private theorem nonempty_balancedTorZeroAddEquiv :
     tensorObjForgetIntIso R (.of k[ε]ᵐᵒᵖ k) (dualNumberResidue k)).addCommGroupIsoToAddEquiv.trans
       (intTensorAddEquiv k)⟩
 
-/-- **`Tor` over the dual numbers.** For the residue module `k = k[ε] ⧸ (ε)`, as a right and as a
-left `k[ε]`-module, `Tor_n^{k[ε]}(k, k)` is isomorphic to `k` as an abelian group in every degree
-`n`, for `Tor` formed over any ground ring `R`. -/
+/-- *$`\operatorname{Tor}` over the dual numbers.* For the residue module
+$`k = k[\varepsilon] / (\varepsilon)`, as a right and as a left $`k[\varepsilon]`-module,
+$`\operatorname{Tor}_n^{k[\varepsilon]}(k, k)` is isomorphic to {lean}`k` as an abelian group in
+every degree {lean}`n`, for $`\operatorname{Tor}` formed over any ground ring {lean}`R`. -/
 theorem nonempty_balancedTorAddEquiv (n : ℕ) :
     Nonempty ((((BalancedTor.{u} R k[ε] n).obj (.of k[ε]ᵐᵒᵖ k)).obj (dualNumberResidue k)) ≃+
       k) := by
@@ -144,8 +158,9 @@ theorem nonempty_balancedTorAddEquiv (n : ℕ) :
     exact ⟨((shortComplex_shortExact k).balancedTorSuccIso (.of k[ε]ᵐᵒᵖ k) n h₂
       hf).addCommGroupIsoToAddEquiv.trans e⟩
 
-/-- Over a nontrivial commutative ring `k`, the residue module `k = k[ε] ⧸ (ε)` is not a flat
-`k[ε]`-module: `Tor_1^{k[ε]}(k, k) ≅ k` does not vanish. -/
+/-- Over a nontrivial commutative ring {lean}`k`, the residue module
+$`k = k[\varepsilon] / (\varepsilon)` is not a flat $`k[\varepsilon]`-module:
+$`\operatorname{Tor}_1^{k[\varepsilon]}(k, k) \cong k` does not vanish. -/
 theorem not_balancedFlat [Nontrivial k] : ¬ Module.BalancedFlat k[ε] (dualNumberResidue k) :=
   fun _ ↦ by
   obtain ⟨e⟩ := nonempty_balancedTorAddEquiv k ℤ 1

@@ -7,19 +7,23 @@ module
 
 import TauCeti.Analysis.Optimization.Online.IntervalGame
 
+set_option doc.verso true
+
 /-!
-# The minimax regret of the game on `[-1, 1]` for at most six rounds
+# The minimax regret of the game on $`[-1, 1]` for at most six rounds
 
-The least worst-case regret of `T` rounds of online linear optimization on `[-1, 1]` with
-gradients `±1` is the average of `|ε₀ + ⋯ + ε_{T-1}|` over the sign vectors
-(`TauCeti.OnlineConvexOptimization.isLeast_setOf_exists_regret_le_of_eq_one_or_eq_neg_one`), as
-it is for gradients in `[-1, 1]`
-(`TauCeti.OnlineConvexOptimization.isLeast_setOf_exists_regret_le`). For `T = 0, …, 6` it is
-`0, 1, 1, 3/2, 3/2, 15/8, 15/8`, against `√(T / 2) ≈ 0, 0.707, 1, 1.225, 1.414, 1.581, 1.732`
-from Khintchine's inequality; the two agree at `T = 2`.
+The least worst-case regret of $`T` rounds of online linear optimization on $`[-1, 1]` with
+gradients $`\pm1` is the average of $`|\varepsilon_0 + \cdots + \varepsilon_{T-1}|` over the sign
+vectors
+({name}`TauCeti.OnlineConvexOptimization.isLeast_setOf_exists_regret_le_of_eq_one_or_eq_neg_one`),
+as it is for gradients in $`[-1, 1]`
+({name}`TauCeti.OnlineConvexOptimization.isLeast_setOf_exists_regret_le`). For $`T = 0, \ldots, 6`
+it is $`0, 1, 1, 3/2, 3/2, 15/8, 15/8`, against
+$`\sqrt{T / 2} \approx 0, 0.707, 1, 1.225, 1.414, 1.581, 1.732` from Khintchine's inequality; the
+two agree at $`T = 2`.
 
-For `T = 2` the minimax strategy plays `0`, then `-g 0`, and its regret against every comparator in
-`[-1, 1]` is at most `1` whatever the gradients `g 0, g 1 ∈ [-1, 1]`.
+For $`T = 2` the minimax strategy plays $`0`, then $`-g 0`, and its regret against every comparator
+in $`[-1, 1]` is at most $`1` whatever the gradients $`g 0, g 1 \in [-1, 1]`.
 -/
 
 open TauCeti TauCeti.OnlineConvexOptimization Finset

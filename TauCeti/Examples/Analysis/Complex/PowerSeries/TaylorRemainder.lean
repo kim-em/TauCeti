@@ -12,27 +12,34 @@ import Mathlib.Analysis.Analytic.OfScalars
 import Mathlib.Tactic.FinCases
 import Mathlib.Analysis.Analytic.IsolatedZeros
 import Mathlib.Analysis.Calculus.Deriv.Pow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Worked examples for Schwarz's lemma, Cauchy's inequality and Taylor remainders
 
 Concrete checks of the constants and normalisations in
-`Complex.norm_le_mul_div_pow_of_le_analyticOrderAt`,
-`HasFPowerSeriesOnBall.norm_sub_partialSum_le`, `HasFPowerSeriesOnBall.norm_mvCoeff_mul_pow_le`,
-`HasFPowerSeriesOnBall.norm_mvCoeff_mul_prod_pow_le`, and
-`HasFPowerSeriesOnBall.norm_le_add_sum_mvCoeff`:
+{name}`Complex.norm_le_mul_div_pow_of_le_analyticOrderAt`,
+{name}`HasFPowerSeriesOnBall.norm_sub_partialSum_le`,
+{name}`HasFPowerSeriesOnBall.norm_mvCoeff_mul_pow_le`,
+{name}`HasFPowerSeriesOnBall.norm_mvCoeff_mul_prod_pow_le`, and
+{name}`HasFPowerSeriesOnBall.norm_le_add_sum_mvCoeff`:
 
-* For `g w = w ^ 2` on `Metric.ball (0 : ℂ) 2` (`M = 4`, `T = 2`), at `w = 1` both `‖g 1‖` and
-  the Schwarz bound `4 * (‖(1 : ℂ) - 0‖ / 2) ^ 2` equal `1`.
-* For `F z = z ^ 2` on `Metric.ball (0 : ℂ) 2` (`R = 2`, `M = 4`) at `z = 1`, the Taylor
-  remainders at orders `T = 0, 2, 3` have norms `1, 1, 0` while `(1 + T) * 4 * (1 / 2) ^ T`
-  evaluates to `4, 3, 2`.
-* On `Fin 2 → ℂ`, the bilinear monomial `F z = z 0 * z 1`, represented by the unsymmetrised
-  series with single nonzero term `p 2 (u, v) = u 0 * v 1`, has `p.mvCoeff ![1, 1] = 1`,
-  satisfies `‖p.mvCoeff ![1, 1]‖ * ρ ^ 2 ≤ 4` for every `0 ≤ ρ ≤ 2` (attained at `ρ = 2`), and
-  satisfies the unequal-polyradii bound at `ρ = ![1, 2]`.
-* A boundary counterexample shows that `‖z‖ < R` cannot be weakened to `‖z‖ ≤ R` in
-  `HasFPowerSeriesOnBall.norm_sub_partialSum_le` (for `f z = if ‖z‖ < 1 then 0 else 1`).
+* For $`g w = w^2` on {lean}`Metric.ball (0 : ℂ) 2` ($`M = 4`, $`T = 2`), at $`w = 1` both
+  $`\|g 1\|` and the Schwarz bound $`4 \cdot (\|(1 : \mathbb{C}) - 0\| / 2)^2` equal $`1`.
+* For $`F z = z^2` on {lean}`Metric.ball (0 : ℂ) 2` ($`R = 2`, $`M = 4`) at $`z = 1`, the Taylor
+  remainders at orders $`T = 0, 2, 3` have norms $`1, 1, 0` while $`(1 + T) \cdot 4 \cdot (1 / 2)^T`
+  evaluates to $`4, 3, 2`.
+* On {lean}`Fin 2 → ℂ`, the bilinear monomial $`F(z) = z(0) \cdot z(1)`, represented by the
+  unsymmetrised series with single nonzero term $`p(2, (u, v)) = u(0) \cdot v(1)`, has
+  $`\operatorname{mvCoeff}(p, (1, 1)) = 1`, satisfies
+  $`\|\operatorname{mvCoeff}(p, (1, 1))\| \cdot \rho^2 \le 4` for every $`0 \le \rho \le 2`
+  (attained at $`\rho = 2`), and satisfies the unequal-polyradii bound at
+  {forward_lean}`ρ = ![1, 2]`.
+* A boundary counterexample shows that $`\|z\| < R` cannot be weakened to $`\|z\| \le R` in
+  {name}`HasFPowerSeriesOnBall.norm_sub_partialSum_le` (for
+  $`f(z) = \begin{cases} 0 & \text{if } \|z\| < 1 \\ 1 & \text{otherwise} \end{cases}`).
 -/
 
 public section
@@ -42,7 +49,7 @@ open scoped ENNReal NNReal
 
 namespace TauCeti.TaylorRemainderExample
 
-/-! ### One-variable Schwarz lemma at `g w = w ^ 2` -/
+/-! ## One-variable Schwarz lemma at $`g w = w^2` -/
 
 private theorem sq_differentiableOn_ball :
     DifferentiableOn ℂ (fun w : ℂ ↦ w ^ 2) (ball 0 2) :=
@@ -67,23 +74,24 @@ example : ‖((1 : ℂ) ^ 2)‖ ≤ 4 * (‖(1 : ℂ) - 0‖ / 2) ^ 2 :=
   Complex.norm_le_mul_div_pow_of_le_analyticOrderAt sq_differentiableOn_ball
     (fun _ hw ↦ sq_norm_le_four hw) two_le_analyticOrderAt_sq (by norm_num)
 
-/-! ### Truncated Taylor remainders for `F z = z ^ 2` at `R = 2`, `M = 4`, `z = 1` -/
+/-! ### Truncated Taylor remainders for $`F z = z^2` at $`R = 2`, $`M = 4`, $`z = 1` -/
 
-/-- The scalar power series of `z ↦ z ^ 2` about `0`. -/
+/-- The scalar power series of $`z \mapsto z^2` about $`0`. -/
 noncomputable def sqSeries : FormalMultilinearSeries ℂ ℂ ℂ :=
   FormalMultilinearSeries.ofScalars ℂ (Pi.single 2 1)
 
-/-- The `k`-th Taylor coefficient of `sqSeries` is `1` for `k = 2` and `0` otherwise. -/
+/-- The {lean}`k`-th Taylor coefficient of {name}`sqSeries` is $`1` for $`k = 2` and $`0` otherwise.
+-/
 @[simp]
 theorem sqSeries_coeff (k : ℕ) : sqSeries.coeff k = if k = 2 then 1 else 0 := by
   simp [sqSeries, Pi.single_apply]
 
-/-- All terms of `sqSeries` outside degree `2` vanish. -/
+/-- All terms of {name}`sqSeries` outside degree $`2` vanish. -/
 @[simp]
 theorem sqSeries_of_ne {k : ℕ} (hk : k ≠ 2) : sqSeries k = 0 := by
   simp [sqSeries, hk]
 
-/-- `sqSeries` represents `z ↦ z ^ 2` on `Metric.ball 0 2`. -/
+/-- {name}`sqSeries` represents $`z \mapsto z^2` on {lean}`Metric.ball 0 2`. -/
 theorem hasFPowerSeriesOnBall_sqSeries :
     HasFPowerSeriesOnBall (fun z : ℂ ↦ z ^ 2) sqSeries 0 (2 : ℝ≥0) :=
   (HasFiniteFPowerSeriesOnBall.mk' (n := 3)
@@ -117,30 +125,31 @@ example : ‖((1 : ℂ) ^ 2) - sqSeries.partialSum 3 1‖ ≤ 2 := by
     (fun _ hy ↦ sq_norm_le_four (by simpa using hy)) 3 (z := 1) (by norm_num)).trans_eq ?_
   norm_num
 
-/-! ### Multi-index Cauchy inequality on `Fin 2 → ℂ` for `z 0 * z 1` -/
+/-! ### Multi-index Cauchy inequality on {lean}`Fin 2 → ℂ` for $`z(0) \cdot z(1)` -/
 
-/-- The unsymmetrised bilinear map `(u, v) ↦ u 0 * v 1` on `Fin 2 → ℂ`. -/
+/-- The unsymmetrised bilinear map $`(u, v) \mapsto u(0) \cdot v(1)` on {lean}`Fin 2 → ℂ`. -/
 private noncomputable def prodCoordMap : ContinuousMultilinearMap ℂ (fun _ : Fin 2 ↦ Fin 2 → ℂ) ℂ :=
   (ContinuousMultilinearMap.mkPiAlgebraFin ℂ 2 ℂ).compContinuousLinearMap
     (fun j : Fin 2 ↦ ContinuousLinearMap.proj (R := ℂ) j)
 
-/-- The formal multilinear series on `Fin 2 → ℂ` whose only nonzero term is `(u, v) ↦ u 0 * v 1`
-in degree `2`, representing `z ↦ z 0 * z 1`. -/
+/-- The formal multilinear series on {lean}`Fin 2 → ℂ` whose only nonzero term is
+$`(u, v) \mapsto u(0) \cdot v(1)` in degree $`2`, representing
+{lean}`fun z : Fin 2 → ℂ ↦ z 0 * z 1`. -/
 noncomputable def prodCoordSeries : FormalMultilinearSeries ℂ (Fin 2 → ℂ) ℂ :=
   fun k ↦ if h : k = 2 then h ▸ prodCoordMap else 0
 
-/-- All terms of `prodCoordSeries` outside degree `2` vanish. -/
+/-- All terms of {name}`prodCoordSeries` outside degree $`2` vanish. -/
 @[simp]
 theorem prodCoordSeries_of_ne {k : ℕ} (hk : k ≠ 2) : prodCoordSeries k = 0 := by
   simp [prodCoordSeries, hk]
 
-/-- In degree `2`, `prodCoordSeries` evaluates `(u, v)` to `u 0 * v 1`. -/
+/-- In degree $`2`, {name}`prodCoordSeries` evaluates $`(u, v)` to $`u(0) \cdot v(1)`. -/
 @[simp]
 theorem prodCoordSeries_two_apply (v : Fin 2 → Fin 2 → ℂ) :
     prodCoordSeries 2 v = v 0 0 * v 1 1 := by
   simp [prodCoordSeries, prodCoordMap]
 
-/-- The `![1, 1]` multi-index coefficient of `prodCoordSeries` is `1`. -/
+/-- The {lean}`![1, 1]` multi-index coefficient of {name}`prodCoordSeries` is $`1`. -/
 @[simp]
 theorem mvCoeff_prodCoordSeries_one_one :
     prodCoordSeries.mvCoeff ![1, 1] = 1 := by
@@ -160,7 +169,8 @@ theorem mvCoeff_prodCoordSeries_one_one :
   rw [Finset.sum_pair (by decide)]
   simp
 
-/-- `prodCoordSeries` represents `z ↦ z 0 * z 1` on `Metric.ball 0 2`. -/
+/-- {name}`prodCoordSeries` represents {lean}`fun z : Fin 2 → ℂ ↦ z 0 * z 1` on
+{lean}`Metric.ball 0 2`. -/
 theorem hasFPowerSeriesOnBall_prodCoordSeries :
     HasFPowerSeriesOnBall (fun z : Fin 2 → ℂ ↦ z 0 * z 1) prodCoordSeries 0 (2 : ℝ≥0) :=
   (HasFiniteFPowerSeriesOnBall.mk' (n := 3)
@@ -209,7 +219,7 @@ example {z : Fin 2 → ℂ} (hz : ‖z‖ ≤ 1) :
   hasFPowerSeriesOnBall_prodCoordSeries.norm_le_add_sum_mvCoeff
     (fun _ hy ↦ norm_prodCoord_le_four (by simpa using hy)) 2 hz (by norm_num)
 
-/-! ### Boundary counterexample for `‖z‖ < R` -/
+/-! ### Boundary counterexample for $`\|z\| < R` -/
 
 /-- `hz : ‖z‖ < R` cannot be weakened to `‖z‖ ≤ R` in
 `HasFPowerSeriesOnBall.norm_sub_partialSum_le`: `f z = if ‖z‖ < 1 then 0 else 1` has formal power

@@ -8,13 +8,15 @@ module
 import TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.LocallyNoetherian
 import TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.StronglyNoetherian
 
+set_option doc.verso true
+
 /-!
 # Tests for locally noetherian adic spaces
 
 The adic spectrum of a strongly noetherian Tate pair, for instance of an affinoid algebra over a
 complete nonarchimedean field, is a locally noetherian adic space. Over a discrete ring every
-rational open of `Spa(A, A⁺)` is an open affinoid of noetherian type, also when `A` is not
-noetherian.
+rational open of $`\operatorname{Spa}(A, A^+)` is an open affinoid of noetherian type, also when
+$`A` is not noetherian.
 -/
 
 open CategoryTheory TopologicalSpace
@@ -29,7 +31,7 @@ variable {A : Type} [CommRing A] [UniformSpace A] [IsTopologicalRing A] [IsTateR
   [IsStronglyNoetherian A] (P : PairOfDefinition A) (Aplus : Subring A)
   (hAplus : ∀ ⦃a⦄, a ∈ Aplus → IsPowerBounded a) (hP : P.ringOfDefinition ≤ Aplus)
 
-/-- *locallyNoetherian_test_tate*: the adic spectrum of a strongly noetherian Tate pair is a
+/-- _locallyNoetherian_test_tate_: the adic spectrum of a strongly noetherian Tate pair is a
 locally noetherian adic space. -/
 example :
     AdicSpace.IsLocallyNoetherian ⟨presentationLimitPreAdicSpace P Aplus hAplus hP,
@@ -45,7 +47,7 @@ variable {A : Type} [CommRing A] [TopologicalSpace A] [DiscreteTopology A] [IsTo
   (P : PairOfDefinition A) (Aplus : Subring A) (hAplus : ∀ ⦃a⦄, a ∈ Aplus → IsPowerBounded a)
   (hP : P.ringOfDefinition ≤ Aplus)
 
-/-- *locallyNoetherian_test_discrete*: over a discrete ring, noetherian or not, the whole of
+/-- _locallyNoetherian_test_discrete_: over a discrete ring, noetherian or not, the whole of
 `Spa(A, A⁺)` is an open affinoid of noetherian type, the prime subring being a noetherian ring of
 definition. -/
 example :
@@ -53,7 +55,7 @@ example :
   spaBasicOpen_singleton_one Aplus ▸
     spaBasicOpen_mem_noetherianAffinoidOpens P Aplus hAplus hP (isOpen_discrete _)
 
-/-- *locallyNoetherian_test_discrete*: over a discrete ring the open affinoids of noetherian type
+/-- _locallyNoetherian_test_discrete_: over a discrete ring the open affinoids of noetherian type
 form a basis of `Spa(A, A⁺)`. -/
 example :
     Opens.IsBasis (presentationLimitPreAdicSpace P Aplus hAplus hP).noetherianAffinoidOpens :=

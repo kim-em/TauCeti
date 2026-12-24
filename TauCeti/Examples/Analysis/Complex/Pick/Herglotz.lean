@@ -7,17 +7,20 @@ module
 
 import TauCeti.Analysis.Complex.Pick.Herglotz.Basic
 
+set_option doc.verso true
+
 /-!
 # Examples: the Herglotz representation in resolvent convention
 
-The Nevanlinna measure `ρ` and the Herglotz measure `ν` of a Pick function are related by the
-density change `dν = (1 + t ^ 2) dρ`, and the weighted mass `∫ (1 + t ^ 2)⁻¹ dν` is `ρ(ℝ)`.
+The Nevanlinna measure $`\rho` and the Herglotz measure $`\nu` of a Pick function are related by the
+density change $`d\nu = (1 + t^2)\, d\rho`, and the weighted mass $`\int (1 + t^2)^{-1} \, d\nu` is
+$`\rho(\mathbb{R})`.
 
-* For `ρ = 0` also `ν = 0`, and the representation reduces to `a + b z`.
-* For `ρ = δ₂` the measure is `ν = 5 δ₂`, of weighted mass `1`. The reciprocal density
-  `(1 + t ^ 2)⁻¹` would give `δ₂ / 5`, of weighted mass `1 / 25`.
-* For `F z = z` the unique triple is `(a, b, ν) = (0, 1, 0)`. The reversed sign `F z = -z` has
-  negative imaginary part at `i`, so it is not a Pick function.
+* For $`\rho = 0` also $`\nu = 0`, and the representation reduces to $`a + b z`.
+* For $`\rho = \delta_2` the measure is $`\nu = 5 \delta_2`, of weighted mass $`1`. The reciprocal
+  density $`(1 + t^2)^{-1}` would give $`\delta_2 / 5`, of weighted mass $`1 / 25`.
+* For $`F(z) = z` the unique triple is $`(a, b, \nu) = (0, 1, 0)`. The reversed sign $`F(z) = -z`
+  has negative imaginary part at $`i`, so it is not a Pick function.
 -/
 
 open Complex MeasureTheory TauCeti

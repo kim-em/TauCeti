@@ -8,13 +8,15 @@ module
 public import TauCeti.Analysis.Complex.RiemannSurface.Cohomology.Bergman.Cochains
 public import TauCeti.Geometry.Manifold.CoordinateBall
 
+set_option doc.verso true
+
 /-!
 # Finite coordinate covers and native Bergman coboundaries
 
 Finite coordinate balls have five nested covering levels and compact overlap closures. Duplicating
 each chart by two labels gives an actual native Bergman cocycle whose representative reads one
 on a duplicated overlap through every point. The concrete compact-curve lifting applications are
-in `TauCeti.Examples.Analysis.Complex.RiemannSurface.Cohomology.Bergman.Lifting`.
+in {module -checked}`TauCeti.Examples.Analysis.Complex.RiemannSurface.Cohomology.Bergman.Lifting`.
 -/
 
 public noncomputable section

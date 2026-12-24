@@ -10,37 +10,49 @@ import TauCeti.Analysis.ODE.DiracSystem.WeylFunction.Circle
 import TauCeti.Analysis.SpecialFunctions.Hyperbolic
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Bounds
 import TauCeti.Examples.Analysis.ODE.DiracSystem.HermiteBiehler
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for the Weyl function: the free case
 
-For the zero potential the fundamental matrix is `[[cos tz, -sin tz], [sin tz, cos tz]]`
-(`TauCeti.diracFundamentalMatrix_zero_potential`), so `E(t, z) = e^{-itz}`,
-`E~(t, z) = -i e^{-itz}` and `-E~/E = i` for every `t`. Explicit free-case (zero potential)
-computations of the Weyl function and the Weyl disc:
+For the zero potential the fundamental matrix is
+$`\begin{pmatrix} \cos tz & -\sin tz \\ \sin tz & \cos tz \end{pmatrix}`
+({name}`TauCeti.diracFundamentalMatrix_zero_potential`), so $`E(t, z) = e^{-itz}`,
+$`\tilde{E}(t, z) = -i e^{-itz}` and $`-\tilde{E}/E = i` for every $`t`. Explicit free-case (zero
+potential) computations of the Weyl function and the Weyl disc:
 
-* `diracFundamentalMatrix_zero_potential_mulVec_I`,
-  `integrableOn_norm_sq_diracFundamentalMatrix_zero_potential_mulVec_I`:
-  `Φ + iΘ = (i e^{itz}, e^{itz})`, which is square-integrable on `(0, ∞)` for `Im z > 0`, as
-  `m = i` (`TauCeti.diracWeylFunction_zero_potential`);
-* `diracFundamentalMatrix_zero_potential_mulVec_neg_I`,
-  `not_integrableOn_norm_sq_diracFundamentalMatrix_zero_potential_mulVec_neg_I`:
-  `Φ - iΘ = (-i e^{-itz}, e^{-itz})`, which is not square-integrable;
-* `diracWeylDisc_zero_potential`: the Weyl disc is `|w - i| ≤ e^{-2t Im z} |w + i|`;
-* `integral_norm_sq_diracFundamentalMatrix_zero_potential`,
-  `inv_two_mul_im_mul_integral_norm_sq_diracFundamentalMatrix_zero_potential`,
-  `tendsto_inv_two_mul_im_mul_integral_norm_sq_diracFundamentalMatrix_zero_potential`: the radius
-  `1 / (2 Im z ∫₀ᵗ |Θ(s, z)|² ds)` of the Weyl disc (`TauCeti.diracWeylDisc_eq_closedBall`) is
-  `1 / sinh(2t Im z)`, since `|cos w|² + |sin w|² = cosh(2 Im w)`
-  (`Complex.sq_norm_cos_add_sq_norm_sin`), and it tends to `0` as `t → ∞`;
-* `diracWeylDisc_zero_potential_eq_closedBall`: for `t > 0` and `Im z > 0` the Weyl disc is the
-  closed disc with centre `i coth(2t Im z)` and radius `1 / sinh(2t Im z)`;
-* `im_mul_integral_norm_sq_diracFundamentalMatrix_zero_potential_mulVec_I`: at `w = i = -E~/E`,
-  `Im z ∫₀ᵗ |Φ + iΘ|² = 1 - e^{-2t Im z}` for every `t` and `z`, which is `< 1 = Im i` when
-  `t Im z > 0`, so `i` satisfies the defining inequality of the disc strictly;
-* an example at `t = 1.7`, `z = 0.6 + 0.25i`, where `2t Im z = 0.85`: the disc has centre
-  `i coth 0.85` and radius `1 / sinh 0.85`, and `i` is an interior point
-  (`TauCeti.neg_div_mem_interior_diracWeylDisc`) at distance `coth 0.85 - 1` from the centre.
+* {forward (full := TauCeti.Examples.DiracWeylFunction.diracFundamentalMatrix_zero_potential_mulVec_I)}`diracFundamentalMatrix_zero_potential_mulVec_I`,
+  {forward (full := TauCeti.Examples.DiracWeylFunction.integrableOn_norm_sq_diracFundamentalMatrix_zero_potential_mulVec_I)}`integrableOn_norm_sq_diracFundamentalMatrix_zero_potential_mulVec_I`:
+  $`\Phi + i\Theta = (i e^{itz}, e^{itz})`, which is square-integrable on $`(0, \infty)` for
+  $`\operatorname{Im} z > 0`, as $`m = i` ({name}`TauCeti.diracWeylFunction_zero_potential`);
+* {forward (full := TauCeti.Examples.DiracWeylFunction.diracFundamentalMatrix_zero_potential_mulVec_neg_I)}`diracFundamentalMatrix_zero_potential_mulVec_neg_I`,
+  {forward (full := TauCeti.Examples.DiracWeylFunction.not_integrableOn_norm_sq_diracFundamentalMatrix_zero_potential_mulVec_neg_I)}`not_integrableOn_norm_sq_diracFundamentalMatrix_zero_potential_mulVec_neg_I`:
+  $`\Phi - i\Theta = (-i e^{-itz}, e^{-itz})`, which is not square-integrable;
+* {forward (full := TauCeti.Examples.DiracWeylFunction.diracWeylDisc_zero_potential)}`diracWeylDisc_zero_potential`:
+  the Weyl disc is $`|w - i| \le e^{-2t \operatorname{Im} z} |w + i|`;
+* {forward (full := TauCeti.Examples.DiracWeylFunction.integral_norm_sq_diracFundamentalMatrix_zero_potential)}`integral_norm_sq_diracFundamentalMatrix_zero_potential`,
+  {forward (full := TauCeti.Examples.DiracWeylFunction.inv_two_mul_im_mul_integral_norm_sq_diracFundamentalMatrix_zero_potential)}`inv_two_mul_im_mul_integral_norm_sq_diracFundamentalMatrix_zero_potential`,
+  {forward (full := TauCeti.Examples.DiracWeylFunction.tendsto_inv_two_mul_im_mul_integral_norm_sq_diracFundamentalMatrix_zero_potential)}`tendsto_inv_two_mul_im_mul_integral_norm_sq_diracFundamentalMatrix_zero_potential`:
+  the radius $`1 / (2 \operatorname{Im} z \int_0^t |\Theta(s, z)|^2 \, ds)` of the Weyl disc
+  ({name}`TauCeti.diracWeylDisc_eq_closedBall`) is
+  $`1 / \operatorname{sinh}(2t \operatorname{Im} z)`, since
+  $`|\cos w|^2 + |\sin w|^2 = \cosh(2 \operatorname{Im} w)`
+  ({name}`Complex.sq_norm_cos_add_sq_norm_sin`), and it tends to $`0` as $`t \to \infty`;
+* {forward (full := TauCeti.Examples.DiracWeylFunction.diracWeylDisc_zero_potential_eq_closedBall)}`diracWeylDisc_zero_potential_eq_closedBall`:
+  for $`t > 0` and $`\operatorname{Im} z > 0` the Weyl disc is the closed disc with centre
+  $`i \operatorname{coth}(2t \operatorname{Im} z)` and radius
+  $`1 / \operatorname{sinh}(2t \operatorname{Im} z)`;
+* {forward (full := TauCeti.Examples.DiracWeylFunction.im_mul_integral_norm_sq_diracFundamentalMatrix_zero_potential_mulVec_I)}`im_mul_integral_norm_sq_diracFundamentalMatrix_zero_potential_mulVec_I`:
+  at $`w = i = -\tilde{E}/E`,
+  $`\operatorname{Im} z \int_0^t |\Phi + i\Theta|^2 = 1 - e^{-2t \operatorname{Im} z}` for every
+  $`t` and $`z`, which is $`< 1 = \operatorname{Im} i` when $`t \operatorname{Im} z > 0`, so $`i`
+  satisfies the defining inequality of the disc strictly;
+* an example at $`t = 1.7`, $`z = 0.6 + 0.25i`, where $`2t \operatorname{Im} z = 0.85`: the disc has
+  centre $`i \operatorname{coth}(0.85)` and radius $`1 / \operatorname{sinh}(0.85)`, and $`i` is an
+  interior point ({name}`TauCeti.neg_div_mem_interior_diracWeylDisc`) at distance
+  $`\operatorname{coth}(0.85) - 1` from the centre.
 -/
 
 public section
@@ -51,25 +63,25 @@ namespace TauCeti.Examples.DiracWeylFunction
 
 variable {t : ℝ} {z : ℂ}
 
-/-- `|e^{isz}| = e^{-s Im z}` for real `s`. -/
+/-- $`|e^{isz}| = e^{-s \operatorname{Im} z}` for real {lean}`s`. -/
 private theorem norm_exp_I_mul_mul (s : ℝ) (z : ℂ) :
     ‖exp (I * (s * z))‖ = Real.exp (-(s * z.im)) := by
   rw [norm_exp]; simp
 
-/-- `|e^{-isz}| = e^{s Im z}` for real `s`. -/
+/-- $`|e^{-isz}| = e^{s \operatorname{Im} z}` for real {lean}`s`. -/
 private theorem norm_exp_neg_I_mul_mul (s : ℝ) (z : ℂ) :
     ‖exp (-I * (s * z))‖ = Real.exp (s * z.im) := by
   rw [norm_exp]; simp
 
-/-- `conj a * (c a) = c |a|²`. -/
+/-- $`\overline{a} \cdot (c a) = c |a|^2`. -/
 private theorem conj_mul_mul_self (c a : ℂ) : conj a * (c * a) = c * (‖a‖ ^ 2 : ℝ) := by
   rw [mul_left_comm, Complex.conj_mul', ofReal_pow]
 
-/-- `a * conj (c a) = conj c |a|²`. -/
+/-- $`a \cdot \overline{(c a)} = \overline{c} |a|^2`. -/
 private theorem mul_conj_mul_self (c a : ℂ) : a * conj (c * a) = conj c * (‖a‖ ^ 2 : ℝ) := by
   rw [mul_comm, map_mul, mul_assoc, Complex.conj_mul', ofReal_pow]
 
-/-- In the free case, `Φ + iΘ = (i e^{itz}, e^{itz})`. -/
+/-- In the free case, $`\Phi + i\Theta = (i e^{itz}, e^{itz})`. -/
 theorem diracFundamentalMatrix_zero_potential_mulVec_I (t : ℝ) (z : ℂ) :
     diracFundamentalMatrix 0 t z *ᵥ ![I, 1] = ![I * exp (I * (t * z)), exp (I * (t * z))] := by
   rw [diracFundamentalMatrix_zero_potential, show I * (t * z) = t * z * I by ring, exp_mul_I]
@@ -80,7 +92,7 @@ theorem diracFundamentalMatrix_zero_potential_mulVec_I (t : ℝ) (z : ℂ) :
   · simp [mulVec, dotProduct]
     ring
 
-/-- In the free case, `Φ - iΘ = (-i e^{-itz}, e^{-itz})`. -/
+/-- In the free case, $`\Phi - i\Theta = (-i e^{-itz}, e^{-itz})`. -/
 theorem diracFundamentalMatrix_zero_potential_mulVec_neg_I (t : ℝ) (z : ℂ) :
     diracFundamentalMatrix 0 t z *ᵥ ![-I, 1] =
       ![-I * exp (-I * (t * z)), exp (-I * (t * z))] := by
@@ -93,7 +105,8 @@ theorem diracFundamentalMatrix_zero_potential_mulVec_neg_I (t : ℝ) (z : ℂ) :
   · simp [mulVec, dotProduct]
     ring
 
-/-- In the free case, `Φ + iΘ` is square-integrable on `(0, ∞)` for `Im z > 0`. -/
+/-- In the free case, $`\Phi + i\Theta` is square-integrable on $`(0, \infty)` for
+$`\operatorname{Im} z > 0`. -/
 theorem integrableOn_norm_sq_diracFundamentalMatrix_zero_potential_mulVec_I
     (hz : 0 < z.im) :
     IntegrableOn (fun s ↦ ‖(diracFundamentalMatrix 0 s z *ᵥ ![I, 1]) 0‖ ^ 2 +
@@ -102,7 +115,8 @@ theorem integrableOn_norm_sq_diracFundamentalMatrix_zero_potential_mulVec_I
   rw [← diracWeylFunction_zero_potential hz]
   exact (integrableOn_norm_sq_diracFundamentalMatrix_mulVec_iff hq hz).2 rfl
 
-/-- In the free case, `Φ - iΘ` is not square-integrable on `(0, ∞)` for `Im z > 0`. -/
+/-- In the free case, $`\Phi - i\Theta` is not square-integrable on $`(0, \infty)` for
+$`\operatorname{Im} z > 0`. -/
 theorem not_integrableOn_norm_sq_diracFundamentalMatrix_zero_potential_mulVec_neg_I
     (hz : 0 < z.im) :
     ¬ IntegrableOn (fun s ↦ ‖(diracFundamentalMatrix 0 s z *ᵥ ![-I, 1]) 0‖ ^ 2 +
@@ -113,7 +127,8 @@ theorem not_integrableOn_norm_sq_diracFundamentalMatrix_zero_potential_mulVec_ne
   have h' := congrArg im this
   norm_num at h'
 
-/-- In the free case, the Weyl disc is `D_t(z) = {w | |w - i| ≤ e^{-2t Im z} |w + i|}`. -/
+/-- In the free case, the Weyl disc is
+$`D_t(z) = \{w \mid |w - i| \le e^{-2t \operatorname{Im} z} |w + i|\}`. -/
 theorem diracWeylDisc_zero_potential (ht : 0 ≤ t) (z : ℂ) :
     diracWeylDisc 0 t z = {w | ‖w - I‖ ≤ Real.exp (-2 * t * z.im) * ‖w + I‖} := by
   ext w
@@ -132,7 +147,9 @@ theorem diracWeylDisc_zero_potential (ht : 0 ≤ t) (z : ℂ) :
   rw [h1, h2, norm_mul, norm_mul, norm_exp_neg_I_mul_mul, norm_exp_I_mul_mul,
     ← mul_le_mul_iff_of_pos_left (Real.exp_pos (t * z.im)) (b := ‖w - I‖), ← mul_assoc, he]
 
-/-- In the free case, `∫₀ᵗ |Θ(s, z)|² ds = sinh(2t Im z) / (2 Im z)` for `Im z ≠ 0`. -/
+/-- In the free case,
+$`\int_0^t |\Theta(s, z)|^2 \, ds = \operatorname{sinh}(2t \operatorname{Im} z) / (2 \operatorname{Im} z)`
+for $`\operatorname{Im} z \ne 0`. -/
 theorem integral_norm_sq_diracFundamentalMatrix_zero_potential (z : ℂ) (hz : z.im ≠ 0) (t : ℝ) :
     ∫ s in (0 : ℝ)..t,
       (‖diracFundamentalMatrix 0 s z 0 0‖ ^ 2 + ‖diracFundamentalMatrix 0 s z 1 0‖ ^ 2) =
@@ -154,8 +171,9 @@ theorem integral_norm_sq_diracFundamentalMatrix_zero_potential (z : ℂ) (hz : z
     simp only [id, mul_one]
     field_simp
 
-/-- In the free case the radius `1 / (2 Im z ∫₀ᵗ |Θ(s, z)|² ds)` of the Weyl disc
-(`TauCeti.diracWeylDisc_eq_closedBall`) is `1 / sinh(2t Im z)`. -/
+/-- In the free case the radius $`1 / (2 \operatorname{Im} z \int_0^t |\Theta(s, z)|^2 \, ds)` of
+the Weyl disc ({name}`TauCeti.diracWeylDisc_eq_closedBall`) is
+$`1 / \operatorname{sinh}(2t \operatorname{Im} z)`. -/
 theorem inv_two_mul_im_mul_integral_norm_sq_diracFundamentalMatrix_zero_potential (z : ℂ)
     (hz : z.im ≠ 0) (t : ℝ) :
     (2 * z.im * ∫ s in (0 : ℝ)..t,
@@ -164,8 +182,9 @@ theorem inv_two_mul_im_mul_integral_norm_sq_diracFundamentalMatrix_zero_potentia
   rw [integral_norm_sq_diracFundamentalMatrix_zero_potential z hz,
     mul_div_cancel₀ _ (mul_ne_zero two_ne_zero hz)]
 
-/-- In the free case the radius `1 / (2 Im z ∫₀ᵗ |Θ(s, z)|² ds)` of the Weyl disc
-(`TauCeti.diracWeylDisc_eq_closedBall`) tends to `0` as `t → ∞`, for `Im z > 0`. -/
+/-- In the free case the radius $`1 / (2 \operatorname{Im} z \int_0^t |\Theta(s, z)|^2 \, ds)` of
+the Weyl disc ({name}`TauCeti.diracWeylDisc_eq_closedBall`) tends to $`0` as $`t \to \infty`, for
+$`\operatorname{Im} z > 0`. -/
 theorem tendsto_inv_two_mul_im_mul_integral_norm_sq_diracFundamentalMatrix_zero_potential
     (hz : 0 < z.im) :
     Tendsto (fun t : ℝ ↦ (2 * z.im * ∫ s in (0 : ℝ)..t,
@@ -175,10 +194,11 @@ theorem tendsto_inv_two_mul_im_mul_integral_norm_sq_diracFundamentalMatrix_zero_
   refine tendsto_inv_atTop_zero.comp (Real.tendsto_sinh_atTop.comp ?_)
   exact (tendsto_id.const_mul_atTop' two_pos).atTop_mul_const hz
 
-/-! ### The free Weyl disc as a closed disc -/
+/-! ## The free Weyl disc as a closed disc -/
 
-/-- In the free case, `Im z ∫₀ᵗ |Φ + iΘ|² = 1 - e^{-2t Im z}`, the value of the defining
-inequality of the Weyl disc at `w = i`. -/
+/-- In the free case,
+$`\operatorname{Im} z \int_0^t |\Phi + i\Theta|^2 = 1 - e^{-2t \operatorname{Im} z}`, the value of
+the defining inequality of the Weyl disc at $`w = i`. -/
 theorem im_mul_integral_norm_sq_diracFundamentalMatrix_zero_potential_mulVec_I (z : ℂ) (t : ℝ) :
     z.im * ∫ s in (0 : ℝ)..t, (‖(diracFundamentalMatrix 0 s z *ᵥ ![I, 1]) 0‖ ^ 2 +
       ‖(diracFundamentalMatrix 0 s z *ᵥ ![I, 1]) 1‖ ^ 2) = 1 - Real.exp (-2 * t * z.im) := by
@@ -189,8 +209,9 @@ theorem im_mul_integral_norm_sq_diracFundamentalMatrix_zero_potential_mulVec_I (
   simp [-ofReal_exp, ← Real.exp_natCast_mul]
   ring_nf
 
-/-- In the free case, for `t > 0` and `Im z > 0`, the Weyl disc is the closed disc with centre
-`i coth(2t Im z)` and radius `1 / sinh(2t Im z)`. -/
+/-- In the free case, for $`t > 0` and $`\operatorname{Im} z > 0`, the Weyl disc is the closed disc
+with centre $`i \operatorname{coth}(2t \operatorname{Im} z)` and radius
+$`1 / \operatorname{sinh}(2t \operatorname{Im} z)`. -/
 theorem diracWeylDisc_zero_potential_eq_closedBall (ht : 0 < t) (hz : 0 < z.im) :
     diracWeylDisc 0 t z = Metric.closedBall
       (I * (Real.cosh (2 * t * z.im) / Real.sinh (2 * t * z.im)))
@@ -218,7 +239,8 @@ theorem diracWeylDisc_zero_potential_eq_closedBall (ht : 0 < t) (hz : 0 < z.im) 
   field_simp
   ring
 
-/-- For `x > 0`, the point `i` lies at distance `coth x - 1` from `i coth x`. -/
+/-- For $`x > 0`, the point $`i` lies at distance {lean}`coth x - 1` from
+$`i \operatorname{coth} x`. -/
 private theorem dist_I_I_mul_cosh_div_sinh {x : ℝ} (hx : 0 < x) :
     dist I (I * (Real.cosh x / Real.sinh x)) = Real.cosh x / Real.sinh x - 1 := by
   rw [dist_comm, dist_eq_norm, ← mul_sub_one, norm_mul, norm_I, one_mul]

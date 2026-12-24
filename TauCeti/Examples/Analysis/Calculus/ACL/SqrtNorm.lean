@@ -11,17 +11,21 @@ import TauCeti.Analysis.Calculus.ACL.Measurable
 import TauCeti.Analysis.Calculus.ACL.Puncture
 import TauCeti.Analysis.InnerProductSpace.NormPow
 import TauCeti.MeasureTheory.Integral.NormRpow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Check: `|x|^{1/2}` on `ℝ²` is `ACL^p` exactly for `p < 4`
+# Check: $`|x|^{1/2}` on $`\mathbb{R}^2` is $`\mathrm{ACL}^p` exactly for $`p < 4`
 
-The map `u(x) = |x|^{1/2}` on `ℝ² = EuclideanSpace ℝ (Fin 2)` is continuous and smooth off the
-origin, so it is `ACL` (`TauCeti.ACLChecks.isACLOn_sqrtNorm`, through
-`TauCeti.isACLOn_of_contDiffOn_diff_singleton`), although it is not Lipschitz near `0`. Off the
-origin its formal derivative is its derivative, of norm `|∇u| = |x|^{-1/2} / 2`
-(`TauCeti.ACLChecks.norm_formalDeriv_sqrtNorm`). Since `∫_{|x|<1} |x|^{-p/2} dx` is finite exactly
-when `p < 4`, `u` is `ACL^p` on `ℝ²` exactly for `p < 4`
-(`TauCeti.ACLChecks.isACLpOn_sqrtNorm_iff`); in particular it is not `ACL^∞`.
+The map $`u(x) = |x|^{1/2}` on $`\mathbb{R}^2` = {lean}`EuclideanSpace ℝ (Fin 2)` is continuous and
+smooth off the origin, so it is $`\mathrm{ACL}` ({forward}`TauCeti.ACLChecks.isACLOn_sqrtNorm`,
+through {name}`TauCeti.isACLOn_of_contDiffOn_diff_singleton`), although it is not Lipschitz near
+$`0`. Off the origin its formal derivative is its derivative, of norm $`|\nabla u| = |x|^{-1/2} / 2`
+({forward}`TauCeti.ACLChecks.norm_formalDeriv_sqrtNorm`). Since $`\int_{|x|<1} |x|^{-p/2} dx` is
+finite exactly when $`p < 4`, $`u` is $`\mathrm{ACL}^p` on $`\mathbb{R}^2` exactly for $`p < 4`
+({forward}`TauCeti.ACLChecks.isACLpOn_sqrtNorm_iff`); in particular it is not
+$`\mathrm{ACL}^\infty`.
 -/
 
 public section
@@ -35,12 +39,13 @@ namespace TauCeti.ACLChecks
 
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-/-- The map `x ↦ |x|^{1/2}` on `ℝ²`. -/
+/-- The map $`x \mapsto |x|^{1/2}` on $`\mathbb{R}^2`. -/
 def sqrtNorm (x : ℝ²) : ℝ := ‖x‖ ^ (1 / 2 : ℝ)
 
 theorem sqrtNorm_apply (x : ℝ²) : sqrtNorm x = ‖x‖ ^ (1 / 2 : ℝ) := (rfl)
 
-/-- `|x|^{1/2}` is `ACL` on `ℝ²`: it is continuous, and smooth off the origin. -/
+/-- $`|x|^{1/2}` is $`\mathrm{ACL}` on $`\mathbb{R}^2`: it is continuous, and smooth off the origin.
+-/
 theorem isACLOn_sqrtNorm : IsACLOn sqrtNorm univ := by
   have hfun : sqrtNorm = fun x : ℝ² ↦ ‖x‖ ^ (1 / 2 : ℝ) := funext sqrtNorm_apply
   rw [hfun]
@@ -48,7 +53,7 @@ theorem isACLOn_sqrtNorm : IsACLOn sqrtNorm univ := by
   · exact (continuous_norm.rpow_const fun _ ↦ Or.inr (by norm_num)).continuousOn
   · exact (contDiffAt_norm_rpow_of_ne _ hx.2).contDiffWithinAt
 
-/-- Off the origin, the formal derivative of `|x|^{1/2}` has norm `|x|^{-1/2} / 2`. -/
+/-- Off the origin, the formal derivative of $`|x|^{1/2}` has norm $`|x|^{-1/2} / 2`. -/
 theorem norm_formalDeriv_sqrtNorm {x : ℝ²} (hx : x ≠ 0) :
     ‖formalDeriv sqrtNorm x‖ = 1 / 2 * ‖x‖ ^ (-(1 / 2) : ℝ) := by
   have hfun : sqrtNorm = fun x : ℝ² ↦ ‖x‖ ^ (1 / 2 : ℝ) := funext sqrtNorm_apply
@@ -56,8 +61,8 @@ theorem norm_formalDeriv_sqrtNorm {x : ℝ²} (hx : x ≠ 0) :
     norm_fderiv_norm_rpow_of_ne _ hx]
   norm_num
 
-/-- Almost everywhere, the `q`-th power of the norm of the formal derivative of `|x|^{1/2}` is
-`(1/2)^q |x|^{-q/2}`. -/
+/-- Almost everywhere, the {lean}`q`-th power of the norm of the formal derivative of $`|x|^{1/2}`
+is $`(1/2)^q |x|^{-q/2}`. -/
 private theorem ae_norm_formalDeriv_sqrtNorm_rpow (q : ℝ) :
     ∀ᵐ x : ℝ², ‖formalDeriv sqrtNorm x‖ ^ q = (1 / 2) ^ q * ‖x‖ ^ (-(q / 2)) := by
   have h0 : ∀ᵐ x : ℝ², x ∉ ({0} : Set ℝ²) :=
@@ -67,8 +72,9 @@ private theorem ae_norm_formalDeriv_sqrtNorm_rpow (q : ℝ) :
     ← Real.rpow_mul (norm_nonneg _)]
   ring_nf
 
-/-- **`|x|^{1/2}` is `ACL^p` on `ℝ²` exactly when `p < 4`.** Its gradient `|x|^{-1/2} / 2` is
-`p`-th power integrable near the origin exactly when `∫₀¹ r^{1 - p/2} dr < ∞`. -/
+/-- *$`|x|^{1/2}` is $`\mathrm{ACL}^p` on $`\mathbb{R}^2` exactly when $`p < 4`.* Its gradient
+$`|x|^{-1/2} / 2` is {lean}`p`-th power integrable near the origin exactly when
+$`\int_0^1 r^{1 - p/2}\, dr < \infty`. -/
 theorem isACLpOn_sqrtNorm_iff {p : ℝ≥0∞} : IsACLpOn sqrtNorm p univ ↔ p < 4 := by
   have hm : AEStronglyMeasurable (formalDeriv sqrtNorm) volume := by
     simpa using isACLOn_sqrtNorm.aestronglyMeasurable_formalDeriv (μ := volume) isOpen_univ

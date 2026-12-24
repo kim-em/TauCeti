@@ -11,22 +11,29 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 import TauCeti.Analysis.InnerProductSpace.Projection.Basic
 import TauCeti.Examples.Analysis.BoundedVariation.Gaussian.HalfSpace
 import TauCeti.Examples.Probability.Distributions.Gaussian.Tails
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks: Gaussian cylinders
 
-For a subspace `F` of `E` and `U ⊆ F`, the cylinder `U ⊕ Fᗮ` is the preimage of `U` under the
-orthogonal projection onto `F`; its standard Gaussian measure is `γ_F(U)`
-(`Submodule.stdGaussian_preimage_orthogonalProjectionOnto`). These are the Checks of the cylinder
-statement `γ_E(U ⊕ Fᗮ) = γ_F(U)`, `P_{γ_E}(U ⊕ Fᗮ) = P_{γ_F}(U)`, with both sides computed.
+For a subspace $`F` of $`E` and $`U \subseteq F`, the cylinder $`U \oplus F^\perp` is the preimage
+of $`U` under the orthogonal projection onto $`F`; its standard Gaussian measure is $`\gamma_F(U)`
+({name}`Submodule.stdGaussian_preimage_orthogonalProjectionOnto`). These are the Checks of the
+cylinder statement $`\gamma_E(U \oplus F^\perp) = \gamma_F(U)`,
+$`P_{\gamma_E}(U \oplus F^\perp) = P_{\gamma_F}(U)`, with both sides computed.
 
-* For a unit vector `ν` and `F = ℝ ν`, the cylinder over the half-line `{y ∈ F | ⟪y, ν⟫ < s}` is
-  the half-space `{x | ⟪x, ν⟫ < s}`. Both sets have Gaussian measure `Φ(s)` and Gaussian
-  perimeter `φ(s)`. In `ℝ²` with `ν = e₀` the cylinder is `{x | x₀ < s}`.
-* For `F = {0}`, a subset `U` of `F` is `∅` or `F`, the cylinder is `∅` or `E`, and both
-  perimeters vanish.
-* Gaussian perimeter is not translation invariant: translating `{x | x₀ < 0}` in `ℝ²` by `e₀`
-  gives `{x | x₀ < 1}`, and the perimeter changes from `φ(0) ≈ 0.398942` to `φ(1) ≈ 0.241971`.
+* For a unit vector $`\nu` and $`F = \mathbb{R} \nu`, the cylinder over the half-line
+  $`\{y \in F \mid \langle y, \nu \rangle < s\}` is the half-space
+  $`\{x \mid \langle x, \nu \rangle < s\}`. Both sets have Gaussian measure $`\Phi(s)` and Gaussian
+  perimeter $`\varphi(s)`. In $`\mathbb{R}^2` with $`\nu = e_0` the cylinder is
+  $`\{x \mid x_0 < s\}`.
+* For $`F = \{0\}`, a subset $`U` of $`F` is $`\emptyset` or $`F`, the cylinder is $`\emptyset` or
+  $`E`, and both perimeters vanish.
+* Gaussian perimeter is not translation invariant: translating {forward_lean}`{x | x₀ < 0}` in
+  $`\mathbb{R}^2` by $`e_0` gives {forward_lean}`{x | x₀ < 1}`, and the perimeter changes from
+  $`\varphi(0) \approx 0.398942` to $`\varphi(1) \approx 0.241971`.
 -/
 
 public section
@@ -40,16 +47,16 @@ namespace TauCeti.Examples.GaussianCylinder
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- The vector `ν`, as an element of the line `ℝ ν`. -/
+/-- The vector {lean}`ν`, as an element of the line $`\mathbb{R} \nu`. -/
 def lineVec (ν : E) : (ℝ ∙ ν) :=
   ⟨ν, Submodule.mem_span_singleton_self ν⟩
 
-/-- `lineVec ν` is `ν`. -/
+/-- {lean}`lineVec ν` is {lean}`ν`. -/
 @[simp]
 theorem coe_lineVec (ν : E) : (lineVec ν : E) = ν :=
   (rfl)
 
-/-- `lineVec ν` has the norm of `ν`. -/
+/-- {lean}`lineVec ν` has the norm of {lean}`ν`. -/
 theorem norm_lineVec (ν : E) : ‖lineVec ν‖ = ‖ν‖ := by
   rw [← Submodule.norm_coe, coe_lineVec]
 
@@ -104,7 +111,8 @@ example (U : Set (⊥ : Submodule ℝ E)) :
     rw [hU, preimage_univ]
     exact ⟨Or.inr ⟨rfl, rfl⟩, gaussianPerimeter_univ, gaussianPerimeter_univ⟩
 
-/-- Translating `{x | x₀ < 0}` in `ℝ²` by `e₀` gives `{x | x₀ < 1}`. -/
+/-- Translating {forward_lean}`{x | x₀ < 0}` in $`\mathbb{R}^2` by $`e_0` gives
+{forward_lean}`{x | x₀ < 1}`. -/
 theorem vadd_setOf_lt_zero :
     EuclideanSpace.single (0 : Fin 2) (1 : ℝ) +ᵥ {x : EuclideanSpace ℝ (Fin 2) | x 0 < 0} =
       {x | x 0 < 1} := by

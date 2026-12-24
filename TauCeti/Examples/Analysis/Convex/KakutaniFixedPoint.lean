@@ -9,39 +9,49 @@ public import Mathlib.Analysis.Convex.Basic
 public import Mathlib.Analysis.Normed.Module.Basic
 import TauCeti.Analysis.Convex.Topology
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The hypotheses of Kakutani's fixed-point theorem are needed
 
-Kakutani's fixed-point theorem (`TauCeti.kakutani_fixedPoint`) says: if `K` is a nonempty compact
-convex subset of a real normed space `E` and `φ` assigns to each point of `K` a nonempty convex
-subset of `K`, with closed graph `{p | p.1 ∈ K ∧ p.2 ∈ φ p.1}` over `K`, then `x ∈ φ x` for some
-`x ∈ K`. This file shows that none of the four hypotheses on the convexity of the values, on the
-graph, and on the convexity and compactness of `K` can be dropped, in any nontrivial real normed
+Kakutani's fixed-point theorem
+({name (scope := "TauCeti.Analysis.Convex.KakutaniFixedPoint")}`TauCeti.kakutani_fixedPoint`) says:
+if $`K` is a nonempty compact convex subset of a real normed space $`E` and $`\varphi` assigns to
+each point of $`K` a nonempty convex subset of $`K`, with closed graph
+$`\{p \mid p_1 \in K \wedge p_2 \in \varphi(p_1)\}` over $`K`, then $`x \in \varphi x` for some
+$`x \in K`. This file shows that none of the four hypotheses on the convexity of the values, on the
+graph, and on the convexity and compactness of $`K` can be dropped, in any nontrivial real normed
 space. Each theorem states that Kakutani's theorem with that one hypothesis removed fails. Fix
-`v ≠ 0` in `E`.
+$`v \ne 0` in $`E`.
 
-* *Convex values.* On the segment `K = [0, v]`, the correspondence with `φ x = {v}` for
-  `‖x‖ < ‖v‖ / 2`, `φ x = {0, v}` for `‖x‖ = ‖v‖ / 2` and `φ x = {0}` for `‖x‖ > ‖v‖ / 2` has a
-  closed graph and no fixed point (`not_forall_exists_mem_self_of_isClosed_graph`).
-* *Closed graph.* On `K = [0, v]`, the correspondence with `φ x = {v}` for `‖x‖ ≤ ‖v‖ / 2` and
-  `φ x = {0}` for `‖x‖ > ‖v‖ / 2` has convex values and no fixed point
-  (`not_forall_exists_mem_self_of_forall_convex`).
-* *Convexity of `K`.* The antipodal correspondence `x ↦ {-x}` of the compact set `{v, -v}` has a
-  closed graph and no fixed point (`not_forall_exists_mem_self_of_isCompact`).
-* *Compactness of `K`.* The translation `x ↦ {x + v}` of the whole space has a closed graph and no
-  fixed point (`not_forall_exists_mem_self_of_convex`).
+* _Convex values._ On the segment $`K = [0, v]`, the correspondence with $`\varphi(x) = \{v\}` for
+  $`\|x\| < \|v\| / 2`, $`\varphi(x) = \{0, v\}` for $`\|x\| = \|v\| / 2` and $`\varphi(x) = \{0\}`
+  for $`\|x\| > \|v\| / 2` has a closed graph and no fixed point
+  ({forward (full := TauCeti.Examples.KakutaniFixedPoint.not_forall_exists_mem_self_of_isClosed_graph)}`not_forall_exists_mem_self_of_isClosed_graph`).
+* _Closed graph._ On $`K = [0, v]`, the correspondence with $`\varphi(x) = \{v\}` for
+  $`\|x\| \le \|v\| / 2` and $`\varphi(x) = \{0\}` for $`\|x\| > \|v\| / 2` has convex values and no
+  fixed point
+  ({forward (full := TauCeti.Examples.KakutaniFixedPoint.not_forall_exists_mem_self_of_forall_convex)}`not_forall_exists_mem_self_of_forall_convex`).
+* _Convexity of $`K`._ The antipodal correspondence $`x \mapsto \{-x\}` of the compact set
+  $`\{v, -v\}` has a closed graph and no fixed point
+  ({forward (full := TauCeti.Examples.KakutaniFixedPoint.not_forall_exists_mem_self_of_isCompact)}`not_forall_exists_mem_self_of_isCompact`).
+* _Compactness of $`K`._ The translation $`x \mapsto \{x + v\}` of the whole space has a closed
+  graph and no fixed point
+  ({forward (full := TauCeti.Examples.KakutaniFixedPoint.not_forall_exists_mem_self_of_convex)}`not_forall_exists_mem_self_of_convex`).
 
-For `E = ℝ` and `v = 1`, the first two are the correspondences on `[0, 1]` that jump from `{1}`
-to `{0}` at `1 / 2`, and in the third the unit circle of `ℝ²` would serve as well as `{v, -v}`.
-The two remaining hypotheses are needed for trivial reasons: a correspondence with empty values
-has no fixed point, and neither has any correspondence on `K = ∅`. The space must be nontrivial:
-in the zero space a nonempty `K` is `{0}` and a nonempty value in `K` is `{0}`, so the conclusion
-of Kakutani's theorem holds without any hypothesis on convexity, compactness or the graph.
+For $`E = \mathbb{R}` and $`v = 1`, the first two are the correspondences on $`[0, 1]` that jump
+from $`\{1\}` to $`\{0\}` at $`1 / 2`, and in the third the unit circle of $`\mathbb{R}^2` would
+serve as well as $`\{v, -v\}`. The two remaining hypotheses are needed for trivial reasons: a
+correspondence with empty values has no fixed point, and neither has any correspondence on
+$`K = \emptyset`. The space must be nontrivial: in the zero space a nonempty $`K` is $`\{0\}` and a
+nonempty value in $`K` is $`\{0\}`, so the conclusion of Kakutani's theorem holds without any
+hypothesis on convexity, compactness or the graph.
 
 ## References
 
-* S. Kakutani, *A generalization of Brouwer's fixed point theorem*, Duke Math. J. 8 (1941),
+* S. Kakutani, _A generalization of Brouwer's fixed point theorem_, Duke Math. J. 8 (1941),
   457–459.
 -/
 
@@ -53,10 +63,10 @@ namespace TauCeti.Examples.KakutaniFixedPoint
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Nontrivial E]
 
-/-- **Convex values are needed in Kakutani's theorem.** In a nontrivial real normed space, for
-`v ≠ 0` the correspondence on the segment `K = [0, v]` with value `{v}` at points of norm below
-`‖v‖ / 2`, `{0, v}` at points of norm `‖v‖ / 2` and `{0}` at points of norm above `‖v‖ / 2` has
-nonempty values in `K` and a closed graph over `K`, but no fixed point. -/
+/-- *Convex values are needed in Kakutani's theorem.* In a nontrivial real normed space, for
+$`v \ne 0` the correspondence on the segment $`K = [0, v]` with value $`\{v\}` at points of norm
+below $`\|v\| / 2`, $`\{0, v\}` at points of norm $`\|v\| / 2` and $`\{0\}` at points of norm above
+$`\|v\| / 2` has nonempty values in $`K` and a closed graph over $`K`, but no fixed point. -/
 theorem not_forall_exists_mem_self_of_isClosed_graph :
     ¬ ∀ (K : Set E) (φ : E → Set E), IsCompact K → Convex ℝ K → K.Nonempty →
       (∀ x ∈ K, (φ x).Nonempty) → (∀ x ∈ K, φ x ⊆ K) →
@@ -83,9 +93,10 @@ theorem not_forall_exists_mem_self_of_isClosed_graph :
   · rw [norm_zero] at hx
     linarith
 
-/-- **A closed graph is needed in Kakutani's theorem.** In a nontrivial real normed space, for
-`v ≠ 0` the correspondence on the segment `K = [0, v]` with value `{v}` at points of norm at most
-`‖v‖ / 2` and `{0}` at the other points has nonempty convex values in `K`, but no fixed point. -/
+/-- *A closed graph is needed in Kakutani's theorem.* In a nontrivial real normed space, for
+$`v \ne 0` the correspondence on the segment $`K = [0, v]` with value $`\{v\}` at points of norm at
+most $`\|v\| / 2` and $`\{0\}` at the other points has nonempty convex values in $`K`, but no fixed
+point. -/
 theorem not_forall_exists_mem_self_of_forall_convex :
     ¬ ∀ (K : Set E) (φ : E → Set E), IsCompact K → Convex ℝ K → K.Nonempty →
       (∀ x ∈ K, (φ x).Nonempty) → (∀ x ∈ K, φ x ⊆ K) → (∀ x ∈ K, Convex ℝ (φ x)) →
@@ -107,9 +118,10 @@ theorem not_forall_exists_mem_self_of_forall_convex :
   · rw [hx, norm_zero] at hxv
     linarith
 
-/-- **Convexity of the domain is needed in Kakutani's theorem.** In a nontrivial real normed
-space, for `v ≠ 0` the antipodal correspondence `x ↦ {-x}` maps the compact set `K = {v, -v}` to
-itself, has nonempty convex values and a closed graph over `K`, but no fixed point. -/
+/-- *Convexity of the domain is needed in Kakutani's theorem.* In a nontrivial real normed space,
+for $`v \ne 0` the antipodal correspondence $`x \mapsto \{-x\}` maps the compact set
+$`K = \{v, -v\}` to itself, has nonempty convex values and a closed graph over $`K`, but no fixed
+point. -/
 theorem not_forall_exists_mem_self_of_isCompact :
     ¬ ∀ (K : Set E) (φ : E → Set E), IsCompact K → K.Nonempty →
       (∀ x ∈ K, (φ x).Nonempty) → (∀ x ∈ K, φ x ⊆ K) → (∀ x ∈ K, Convex ℝ (φ x)) →
@@ -129,9 +141,9 @@ theorem not_forall_exists_mem_self_of_isCompact :
   · exact hv hx0
   · exact hv (neg_eq_zero.1 hx0)
 
-/-- **Compactness of the domain is needed in Kakutani's theorem.** In a nontrivial real normed
-space, for `v ≠ 0` the translation `x ↦ {x + v}` of the whole space has nonempty convex values and
-a closed graph, but no fixed point. -/
+/-- *Compactness of the domain is needed in Kakutani's theorem.* In a nontrivial real normed space,
+for $`v \ne 0` the translation $`x \mapsto \{x + v\}` of the whole space has nonempty convex values
+and a closed graph, but no fixed point. -/
 theorem not_forall_exists_mem_self_of_convex :
     ¬ ∀ (K : Set E) (φ : E → Set E), Convex ℝ K → K.Nonempty →
       (∀ x ∈ K, (φ x).Nonempty) → (∀ x ∈ K, φ x ⊆ K) → (∀ x ∈ K, Convex ℝ (φ x)) →

@@ -7,21 +7,23 @@ module
 
 public import TauCeti.Analysis.Convex.Sequence.Lattice
 
+set_option doc.verso true
+
 /-!
 # An infimum of polygons that is not the pointwise minimum
 
-The rays `n ↦ n` and `n ↦ 2 - n` are convex height sequences. Their pointwise minimum
-`0, 1, 0, -1, -2, …` is not convex, because its height `1` at index `1` exceeds the average `0`
-of the neighbouring heights. Their infimum in `TauCeti.ConvexSeq` is instead the ray `n ↦ -n` of
-slope `-1` from the origin. A polygon below both rays has height at most `0` at the origin and at
-most `2 - k` at every index `k`. Its chord from `0` to `k` puts its height at `n ≤ k` at most
-`2 n / k - n`, and letting `k` grow gives the bound `-n`. The secant slopes `(2 - k) / k` from the
-origin decrease to `-1` without reaching it, so the slope of the infimum is attained by no point
-of the second ray.
+The rays $`n \mapsto n` and $`n \mapsto 2 - n` are convex height sequences. Their pointwise minimum
+$`0, 1, 0, -1, -2, \ldots` is not convex, because its height $`1` at index $`1` exceeds the average
+$`0` of the neighbouring heights. Their infimum in {name}`TauCeti.ConvexSeq` is instead the ray
+$`n \mapsto -n` of slope $`-1` from the origin. A polygon below both rays has height at most $`0` at
+the origin and at most $`2 - k` at every index $`k`. Its chord from $`0` to $`k` puts its height at
+$`n \le k` at most $`2n / k - n`, and letting $`k` grow gives the bound $`-n`. The secant slopes
+$`(2 - k) / k` from the origin decrease to $`-1` without reaching it, so the slope of the infimum is
+attained by no point of the second ray.
 
 ## References
 
-* N. Koblitz, *p-adic Numbers, p-adic Analysis, and Zeta-Functions*, second edition, Graduate
+* N. Koblitz, _p-adic Numbers, p-adic Analysis, and Zeta-Functions_, second edition, Graduate
   Texts in Mathematics 58, Springer, 1984, Chapter IV §3.
 -/
 
@@ -29,22 +31,23 @@ public section
 
 namespace TauCeti.ConvexSeqExample
 
-/-- The affine ray `n ↦ c + m n`, as a polygon. -/
+/-- The affine ray $`n \mapsto c + m n`, as a polygon. -/
 noncomputable def ray (c m : ℝ) : ConvexSeq :=
   ⟨fun n => ((c + m * n : ℝ) : WithTop ℝ), isConvexSeq_affine c m⟩
 
-/-- The heights of the ray `n ↦ c + m n`. -/
+/-- The heights of the ray $`n \mapsto c + m n`. -/
 @[simp]
 theorem ray_apply (c m : ℝ) (n : ℕ) : ray c m n = ((c + m * n : ℝ) : WithTop ℝ) :=
   (rfl)
 
-/-- The pointwise minimum of the rays `n ↦ n` and `n ↦ 2 - n` is not convex. -/
+/-- The pointwise minimum of the rays $`n \mapsto n` and $`n \mapsto 2 - n` is not convex. -/
 theorem not_isConvexSeq_coe_ray_inf_coe_ray : ¬IsConvexSeq (⇑(ray 0 1) ⊓ ⇑(ray 2 (-1))) := by
   intro h
   have h₁ := (isConvexSeq_iff_two_mul_le.mp h).2 0 (by simp) (by simp)
   norm_num [← WithTop.coe_min] at h₁
 
-/-- A polygon below the rays `n ↦ n` and `n ↦ 2 - n` lies below the ray `n ↦ -n`. -/
+/-- A polygon below the rays $`n \mapsto n` and $`n \mapsto 2 - n` lies below the ray
+$`n \mapsto -n`. -/
 theorem le_ray_zero_neg_one {g : ConvexSeq} (h₁ : g ≤ ray 0 1) (h₂ : g ≤ ray 2 (-1)) :
     g ≤ ray 0 (-1) := by
   refine ConvexSeq.le_def.mpr fun n => ?_
@@ -73,14 +76,15 @@ theorem le_ray_zero_neg_one {g : ConvexSeq} (h₁ : g ≤ ray 0 1) (h₂ : g ≤
   nlinarith [mul_nonpos_of_nonneg_of_nonpos (sub_nonneg.mpr hnk) h₀,
     mul_le_mul_of_nonneg_left (hk k) (Nat.cast_nonneg (α := ℝ) n)]
 
-/-- The infimum of the rays `n ↦ n` and `n ↦ 2 - n` among polygons is the ray `n ↦ -n`. -/
+/-- The infimum of the rays $`n \mapsto n` and $`n \mapsto 2 - n` among polygons is the ray
+$`n \mapsto -n`. -/
 theorem ray_inf_ray : ray 0 1 ⊓ ray 2 (-1) = ray 0 (-1) := by
   refine le_antisymm (le_ray_zero_neg_one inf_le_left inf_le_right)
     (le_inf (ConvexSeq.le_def.mpr fun n => ?_) (ConvexSeq.le_def.mpr fun n => ?_)) <;>
   · simp only [ray_apply, WithTop.coe_le_coe]
     linarith [Nat.cast_nonneg (α := ℝ) n]
 
-/-- The infimum of the rays `n ↦ n` and `n ↦ 2 - n` is not their pointwise minimum. -/
+/-- The infimum of the rays $`n \mapsto n` and $`n \mapsto 2 - n` is not their pointwise minimum. -/
 theorem coe_ray_inf_ray_ne : ⇑(ray 0 1 ⊓ ray 2 (-1)) ≠ ⇑(ray 0 1) ⊓ ⇑(ray 2 (-1)) :=
   fun h => not_isConvexSeq_coe_ray_inf_coe_ray (h ▸ ConvexSeq.isConvexSeq _)
 

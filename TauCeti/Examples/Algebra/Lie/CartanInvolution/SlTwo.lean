@@ -10,19 +10,22 @@ public import TauCeti.Algebra.Lie.CartanInvolution.Basic
 import TauCeti.Algebra.Lie.Sl2.Killing
 import TauCeti.Algebra.Lie.SpecialLinear.Cartan.Killing
 
+set_option doc.verso true
+
 /-!
-# Cartan involutions of `𝔰𝔩₂(ℝ)` and of an abelian Lie algebra
+# Cartan involutions of $`\mathfrak{sl}_2(\mathbb{R})` and of an abelian Lie algebra
 
-Worked examples: the Cartan involution `X ↦ -Xᵀ` of `𝔰𝔩₂(ℝ)`, its `𝔨`/`𝔭` decomposition and
-twisted Killing form, and two non-examples.
+Worked examples: the Cartan involution $`X \mapsto -X^T` of $`\mathfrak{sl}_2(\mathbb{R})`, its
+$`\mathfrak{k}`/$`\mathfrak{p}` decomposition and twisted Killing form, and two non-examples.
 
-* On `𝔰𝔩₂(ℝ)` with `θ X = -Xᵀ`: `𝔨` is `𝔰𝔬(2)` (the skew-symmetric matrices), `𝔭` the symmetric
-  trace-zero matrices, `B(X, Y) = 4 tr(XY)` (`TauCeti.killingForm_slFinTwo_apply`), and
-  `B_θ(X, X) = 4 tr(XXᵀ) > 0` for `X ≠ 0`.
-* `θ = 1` is not a Cartan involution of `𝔰𝔩₂(ℝ)`: `B_θ(H, H) = -B(H, H) = -8 < 0` for
-  `H = diag(1, -1)`.
-* No involution of the abelian Lie algebra `ℝ` is a Cartan involution, because its Killing form
-  vanishes (`LieEquiv.IsCartanInvolution.not_isLieAbelian`).
+* On $`\mathfrak{sl}_2(\mathbb{R})` with $`\theta X = -X^T`: $`\mathfrak{k}` is $`\mathfrak{so}(2)`
+  (the skew-symmetric matrices), $`\mathfrak{p}` the symmetric trace-zero matrices,
+  $`B(X, Y) = 4 \operatorname{tr}(XY)` ({name}`TauCeti.killingForm_slFinTwo_apply`), and
+  $`B_{\theta}(X, X) = 4 \operatorname{tr}(X X^T) > 0` for $`X \ne 0`.
+* $`\theta = 1` is not a Cartan involution of $`\mathfrak{sl}_2(\mathbb{R})`:
+  $`B_{\theta}(H, H) = -B(H, H) = -8 < 0` for $`H = \operatorname{diag}(1, -1)`.
+* No involution of the abelian Lie algebra $`\mathbb{R}` is a Cartan involution, because its Killing
+  form vanishes ({name}`LieEquiv.IsCartanInvolution.not_isLieAbelian`).
 -/
 
 public section
@@ -40,14 +43,14 @@ local notation "θ₂" => SpecialLinear.cartanInvolution (Fin 2) ℝ
 example : (θ₂).IsCartanInvolution :=
   SpecialLinear.isCartanInvolution_cartanInvolution
 
-/-- **`𝔨 = 𝔰𝔬(2)`**: the fixed subalgebra of `X ↦ -Xᵀ` on `𝔰𝔩₂(ℝ)` is the skew-symmetric
+/-- *`𝔨 = 𝔰𝔬(2)`*: the fixed subalgebra of `X ↦ -Xᵀ` on `𝔰𝔩₂(ℝ)` is the skew-symmetric
 matrices. -/
 example {X : sl (Fin 2) ℝ} :
     X ∈ (θ₂).toLieHom.fixedSubalgebra ↔
       (X : Matrix (Fin 2) (Fin 2) ℝ)ᵀ = -(X : Matrix (Fin 2) (Fin 2) ℝ) :=
   SpecialLinear.mem_fixedSubalgebra_cartanInvolution_iff X
 
-/-- **`𝔭` is the symmetric trace-zero matrices**: the `-1`-eigenspace of `X ↦ -Xᵀ` on
+/-- *`𝔭` is the symmetric trace-zero matrices*: the `-1`-eigenspace of `X ↦ -Xᵀ` on
 `𝔰𝔩₂(ℝ)`. -/
 example {X : sl (Fin 2) ℝ} :
     X ∈ (θ₂).cartanP ↔ (X : Matrix (Fin 2) (Fin 2) ℝ)ᵀ = (X : Matrix (Fin 2) (Fin 2) ℝ) :=
@@ -76,14 +79,14 @@ example {X : sl (Fin 2) ℝ} (hX : X ≠ 0) :
   rw [← htw]
   exact SpecialLinear.isCartanInvolution_cartanInvolution.posDef_twistedKillingForm X hX
 
-/-- **`θ = 1` is not a Cartan involution of `𝔰𝔩₂(ℝ)`**: for `H = diag(1, -1)`,
+/-- *`θ = 1` is not a Cartan involution of `𝔰𝔩₂(ℝ)`*: for `H = diag(1, -1)`,
 `B_θ(H, H) = -B(H, H) = -8 < 0`. -/
 example :
     ¬ (LieEquiv.refl : sl (Fin 2) ℝ ≃ₗ⁅ℝ⁆ sl (Fin 2) ℝ).IsCartanInvolution :=
   SpecialLinear.not_isCartanInvolution_refl (by simp)
 
-/-- **No involution of the abelian Lie algebra `ℝ` is a Cartan involution**: its Killing form
-vanishes. -/
+/-- *No involution of the abelian Lie algebra $`\mathbb{R}` is a Cartan involution*: its Killing
+form vanishes. -/
 theorem not_isCartanInvolution_real (θ : ℝ ≃ₗ⁅ℝ⁆ ℝ) : ¬ θ.IsCartanInvolution :=
   fun h ↦ h.not_isLieAbelian (isMulCommutative_iff_isLieAbelian.mp inferInstance)
 

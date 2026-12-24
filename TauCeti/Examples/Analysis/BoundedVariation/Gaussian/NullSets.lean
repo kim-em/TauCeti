@@ -10,24 +10,33 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 import TauCeti.Examples.Analysis.BoundedVariation.Gaussian.PerimeterBall
 import Mathlib.Topology.Algebra.Order.Archimedean
 import TauCeti.Geometry.Euclidean.Volume.Measure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks: Gaussian perimeter ignores null sets, the frontier does not
 
-In `ℝ²`, with `B` the open unit disc, of Gaussian perimeter `e^{−1/2}`
-(`TauCeti.Examples.GaussianPerimeterBall.gaussianPerimeter_ball_fin_two`):
+In $`\mathbb{R}^2`, with $`B` the open unit disc, of Gaussian perimeter $`e^{-1/2}`
+({name}`TauCeti.Examples.GaussianPerimeterBall.gaussianPerimeter_ball_fin_two`):
 
-* Removing the origin leaves the Gaussian perimeter `e^{−1/2}`
-  (`gaussianPerimeter_ball_diff_zero`) although the frontier gains the origin
-  (`zero_mem_frontier_ball_diff_zero`).
-* Adding the null set `A₀ = ℚ² ∖ B`, dense outside `B`, leaves the Gaussian perimeter `e^{−1/2}`
-  (`gaussianPerimeter_ballUnionRationalPoints`), while the closure becomes `ℝ²` and the interior
-  stays `B`, so the frontier becomes `ℝ² ∖ B` (`frontier_ballUnionRationalPoints`): the origin is
-  not a frontier point and `(2, 0)` is.
-* For that set the right side `γ¹(frontier ballUnionRationalPoints)` of the frontier bound
-  `TauCeti.weightedPerimeter_le_setLIntegral_frontier_inter` is `∞`
-  (`setLIntegral_frontier_ballUnionRationalPoints_eq_top`), so the bound is strict
-  (`gaussianPerimeter_ballUnionRationalPoints_lt_setLIntegral_frontier_inter`).
+* Removing the origin leaves the Gaussian perimeter $`e^{-1/2}`
+  ({forward (full := TauCeti.Examples.GaussianNullSets.gaussianPerimeter_ball_diff_zero)}`gaussianPerimeter_ball_diff_zero`)
+  although the frontier gains the origin
+  ({forward (full := TauCeti.Examples.GaussianNullSets.zero_mem_frontier_ball_diff_zero)}`zero_mem_frontier_ball_diff_zero`).
+* Adding the null set $`A_0 = \mathbb{Q}^2 \setminus B`, dense outside $`B`, leaves the Gaussian
+  perimeter $`e^{-1/2}`
+  ({forward (full := TauCeti.Examples.GaussianNullSets.gaussianPerimeter_ballUnionRationalPoints)}`gaussianPerimeter_ballUnionRationalPoints`),
+  while the closure becomes $`\mathbb{R}^2` and the interior stays $`B`, so the frontier becomes
+  $`\mathbb{R}^2 \setminus B`
+  ({forward (full := TauCeti.Examples.GaussianNullSets.frontier_ballUnionRationalPoints)}`frontier_ballUnionRationalPoints`):
+  the origin is not a frontier point and $`(2, 0)` is.
+* For that set the right side
+  $`\gamma^1(\operatorname{frontier}(\operatorname{ballUnionRationalPoints}))` of the frontier bound
+  {name}`TauCeti.weightedPerimeter_le_setLIntegral_frontier_inter` is $`\infty`
+  ({forward (full := TauCeti.Examples.GaussianNullSets.setLIntegral_frontier_ballUnionRationalPoints_eq_top)}`setLIntegral_frontier_ballUnionRationalPoints_eq_top`),
+  so the bound is strict
+  ({forward (full := TauCeti.Examples.GaussianNullSets.gaussianPerimeter_ballUnionRationalPoints_lt_setLIntegral_frontier_inter)}`gaussianPerimeter_ballUnionRationalPoints_lt_setLIntegral_frontier_inter`).
 -/
 
 open MeasureTheory Metric Set
@@ -40,7 +49,7 @@ namespace TauCeti.Examples.GaussianNullSets
 /-- The Euclidean plane. -/
 abbrev E2 : Type := EuclideanSpace ℝ (Fin 2)
 
-/-! ### Removing the origin -/
+/-! ## Removing the origin -/
 
 /-- Removing the origin from the unit disc does not change its Gaussian perimeter. -/
 theorem gaussianPerimeter_ball_diff_zero :
@@ -57,15 +66,15 @@ theorem zero_mem_frontier_ball_diff_zero : (0 : E2) ∈ frontier (ball 0 1 \ {0}
 
 /-! ### Adding a dense null set outside the disc -/
 
-/-- The points of `ℝ²` with rational coordinates. -/
+/-- The points of $`\mathbb{R}^2` with rational coordinates. -/
 def rationalPoints : Set E2 :=
   range fun q : Fin 2 → ℚ => WithLp.toLp 2 fun i => (q i : ℝ)
 
-/-- The set of points of `ℝ²` with rational coordinates is countable. -/
+/-- The set of points of $`\mathbb{R}^2` with rational coordinates is countable. -/
 theorem countable_rationalPoints : rationalPoints.Countable :=
   countable_range _
 
-/-- The set of points of `ℝ²` with rational coordinates is dense. -/
+/-- The set of points of $`\mathbb{R}^2` with rational coordinates is dense. -/
 theorem dense_rationalPoints : Dense rationalPoints := by
   have h : DenseRange fun q : Fin 2 → ℚ => WithLp.toLp 2 fun i => (q i : ℝ) :=
     (WithLp.toLp_surjective 2).denseRange.comp
@@ -102,7 +111,7 @@ theorem closure_ballUnionRationalPoints : closure ballUnionRationalPoints = univ
   · exact Or.inl h
   · exact Or.inr ⟨hx, h⟩
 
-/-- **The frontier jumps**: the frontier of the disc with the rational points outside it is the
+/-- *The frontier jumps*: the frontier of the disc with the rational points outside it is the
 complement of the open disc. -/
 theorem frontier_ballUnionRationalPoints :
     frontier ballUnionRationalPoints = (ball (0 : E2) 1)ᶜ := by
@@ -115,7 +124,7 @@ theorem zero_notMem_frontier_ballUnionRationalPoints :
   rw [frontier_ballUnionRationalPoints, notMem_compl_iff]
   exact mem_ball_self one_pos
 
-/-- `(2, 0)` is a frontier point of the disc with the rational points outside it. -/
+/-- $`(2, 0)` is a frontier point of the disc with the rational points outside it. -/
 theorem single_two_mem_frontier_ballUnionRationalPoints :
     EuclideanSpace.single 0 2 ∈ frontier ballUnionRationalPoints := by
   rw [frontier_ballUnionRationalPoints, mem_compl_iff, mem_ball_zero_iff, PiLp.norm_single]
@@ -123,8 +132,8 @@ theorem single_two_mem_frontier_ballUnionRationalPoints :
 
 /-! ### The frontier bound is strict -/
 
-/-- The weighted length `γ¹(frontier ballUnionRationalPoints)` of the frontier of the disc with the
-rational points outside it is infinite. -/
+/-- The weighted length $`\gamma^1(\operatorname{frontier}(\operatorname{ballUnionRationalPoints}))`
+of the frontier of the disc with the rational points outside it is infinite. -/
 theorem setLIntegral_frontier_ballUnionRationalPoints_eq_top :
     ∫⁻ x in frontier ballUnionRationalPoints ∩ (⊤ : TopologicalSpace.Opens E2),
       ENNReal.ofReal (Real.exp (-gaussianWeight E2 x)) ∂μHE[Module.finrank ℝ E2 - 1] = ∞ := by
@@ -162,7 +171,7 @@ theorem setLIntegral_frontier_ballUnionRationalPoints_eq_top :
         setLIntegral_mono' isClosed_closedBall.measurableSet hm
     _ ≤ _ := lintegral_mono_set hK
 
-/-- **The frontier bound is strict** for the disc with the rational points outside it. -/
+/-- *The frontier bound is strict* for the disc with the rational points outside it. -/
 theorem gaussianPerimeter_ballUnionRationalPoints_lt_setLIntegral_frontier_inter :
     gaussianPerimeter ballUnionRationalPoints <
       ∫⁻ x in frontier ballUnionRationalPoints ∩ (⊤ : TopologicalSpace.Opens E2),

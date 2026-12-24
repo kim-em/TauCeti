@@ -8,25 +8,32 @@ module
 public import TauCeti.Analysis.CStarAlgebra.Matrix.EuclideanCLM
 public import TauCeti.Analysis.CStarAlgebra.Matrix.Trace.Basic
 
+set_option doc.verso true
+
 /-!
 # Matrix-unit checks for the normalized trace and 2-norm
 
-Checks on the matrix units `eᵢⱼ` of `M_k = CStarMatrix (Fin k) (Fin k) ℂ` for the normalized trace
-`tr_k = k⁻¹ Tr` and the normalized 2-norm `‖x‖₂ = tr_k(x⋆x)^{1/2}`
-(`CStarMatrix.normalizedTrace`, `CStarMatrix.normalizedTwoNorm`). Matrix indices start at `0`, so
-the matrix unit written `e₁₁` in the literature is `matrixUnit 0 0` here.
+Checks on the matrix units $`e_{ij}` of
+$`M_k = \operatorname{CStarMatrix}(\operatorname{Fin}(k), \operatorname{Fin}(k), \mathbb{C})` for
+the normalized trace $`tr_k = k^{-1} \operatorname{Tr}` and the normalized 2-norm
+$`\|x\|_2 = tr_k(x^\star x)^{1/2}` ({name}`CStarMatrix.normalizedTrace`,
+{name}`CStarMatrix.normalizedTwoNorm`). Matrix indices start at $`0`, so the matrix unit written
+$`e_{11}` in the literature is $`\operatorname{matrixUnit}(0, 0)` here.
 
-* `e₁₁ ∈ M_k`: `‖e₁₁‖₂ = k^{-1/2}`, `‖e₁₁‖ = 1` and `tr_k(e₁₁) = 1/k ≤ ‖e₁₁‖₂`, while the
-  unnormalized Frobenius norm of `1` is `k^{1/2} > 1 = ‖1‖` for `k ≥ 2`.
-* `x = e₁₂`, `y = e₂₁` in `M_2`: `‖xy‖₂ = ‖x‖‖y‖₂ = 2^{-1/2}`, so `‖xy‖₂ ≤ ‖x‖‖y‖₂` is attained,
-  while `‖x‖₂‖y‖₂ = 1/2`.
-* The operator of `e₁₁ ∈ M_2` on `ℂ²` is an orthogonal projection, and the normalized trace of the
-  operator agrees with `tr_2` on `e₁₁` (both `1/2`) and on `e₁₂` (both `0`).
-* `k = 0`: `tr_0(1) = 0`, so `tr_0` is not a state.
-* `tr_2(e₁₁⋆e₁₁) = 1/2` while the Frobenius inner product `⟪e₁₁, e₁₁⟫_F` is `1`; the trace-duality
-  matrix of `tr_2` is `(1/2)·1`, and that of the state `x ↦ x₁₁` is `e₁₁`.
-* `c = diag(1, 0) = e₁₁`, `x = e₁₂` in `M_2`: `cxc = 0` and
-  `‖x - cxc‖₂ = 2^{-1/2} ≤ 2 · 2^{-1/2} = 2‖x‖‖c - 1‖₂`.
+* $`e_{11} \in M_k`: $`\|e_{11}\|_2 = k^{-1/2}`, $`\|e_{11}\| = 1` and
+  $`tr_k(e_{11}) = 1/k \le \|e_{11}\|_2`, while the unnormalized Frobenius norm of $`1` is
+  $`k^{1/2} > 1 = \|1\|` for $`k \ge 2`.
+* $`x = e_{12}`, $`y = e_{21}` in $`M_2`: $`\|xy\|_2 = \|x\|\|y\|_2 = 2^{-1/2}`, so
+  $`\|xy\|_2 \le \|x\|\|y\|_2` is attained, while $`\|x\|_2\|y\|_2 = 1/2`.
+* The operator of $`e_{11} \in M_2` on $`\mathbb{C}^2` is an orthogonal projection, and the
+  normalized trace of the operator agrees with $`tr_2` on $`e_{11}` (both $`1/2`) and on $`e_{12}`
+  (both $`0`).
+* $`k = 0`: $`tr_0(1) = 0`, so $`tr_0` is not a state.
+* $`tr_2(e_{11}^\star e_{11}) = 1/2` while the Frobenius inner product
+  $`\langle e_{11}, e_{11}\rangle_F` is $`1`; the trace-duality matrix of $`tr_2` is $`(1/2)\cdot1`,
+  and that of the state $`x \mapsto x_{11}` is $`e_{11}`.
+* $`c = \operatorname{diag}(1, 0) = e_{11}`, $`x = e_{12}` in $`M_2`: $`cxc = 0` and
+  $`\|x - cxc\|_2 = 2^{-1/2} \le 2 \cdot 2^{-1/2} = 2\|x\|\|c - 1\|_2`.
 -/
 
 public section
@@ -40,7 +47,7 @@ namespace TauCeti.MatrixTraceExample
 
 variable {k : ℕ}
 
-/-! ### `e₁₁ ∈ M_k` -/
+/-! ## $`e_{11} \in M_k` -/
 
 /-- `tr_k(e₁₁) = 1/k`. -/
 example (i : Fin k) : normalizedTrace (matrixUnit i i) = (k : ℂ)⁻¹ := by
@@ -72,7 +79,7 @@ example (hk : 2 ≤ k) :
   field_simp at h
   linarith
 
-/-! ### `e₁₂` and `e₂₁` in `M_2` -/
+/-! ### $`e_{12}` and $`e_{21}` in $`M_2` -/
 
 /-- `‖e₁₂e₂₁‖₂ = ‖e₁₂‖‖e₂₁‖₂ = 2^{-1/2}`: the bound `‖xy‖₂ ≤ ‖x‖‖y‖₂` is attained. -/
 example : normalizedTwoNorm (matrixUnit (0 : Fin 2) 1 * matrixUnit 1 0) = (√2)⁻¹ ∧
@@ -109,7 +116,7 @@ example : (2 : ℂ)⁻¹ * LinearMap.trace ℂ _ (toEuclideanCLM (matrixUnit (0 
     normalizedTrace (matrixUnit (0 : Fin 2) 1) = 0 := by
   simp [Matrix.trace_single_eq_of_ne]
 
-/-! ### `k = 0` -/
+/-! ### $`k = 0` -/
 
 /-- On `M_0` the normalized trace vanishes, so `tr_0(1) = 0 ≠ 1` and `tr_0` is not a state. -/
 example : normalizedTrace (1 : CStarMatrix (Fin 0) (Fin 0) ℂ) = 0 :=
@@ -138,7 +145,7 @@ example (x : CStarMatrix (Fin 2) (Fin 2) ℂ) :
     x 0 0 = Matrix.trace (ofMatrix.symm (matrixUnit 0 0) * ofMatrix.symm x) := by
   simp [Matrix.trace_single_mul]
 
-/-! ### The `cxc` bound at `c = diag(1, 0)`, `x = e₁₂` -/
+/-! ### The $`cxc` bound at $`c = \operatorname{diag}(1, 0)`, $`x = e_{12}` -/
 
 /-- For `c = e₁₁` and `x = e₁₂` in `M_2`, `cxc = 0`, `‖x - cxc‖₂ = 2^{-1/2}`, and
 `2‖x‖‖c - 1‖₂ = 2 · 2^{-1/2}`. -/

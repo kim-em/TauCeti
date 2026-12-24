@@ -10,15 +10,17 @@ public import Mathlib.Probability.Distributions.Gaussian.Real
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 
+set_option doc.verso true
+
 /-!
 # Checks for the Gaussian perimeter of a ball
 
-The ball formula `P_γ(B(0, r)) = (2π)^{−n/2} e^{−r²/2} n ω_n r^{n−1}`
-(`TauCeti.gaussianPerimeter_ball`) at `r = 1`:
+The ball formula $`P_{\gamma}(B(0, r)) = (2\pi)^{-n/2} e^{-r^2/2} n \omega_n r^{n-1}`
+({name}`TauCeti.gaussianPerimeter_ball`) at $`r = 1`:
 
-* for `n = 1`, with `ω_1 = 2`, it gives `2 φ(1) = 0.483941`, the Gaussian perimeter of the
-  interval `(−1, 1)`, whose boundary is the two points `±1`;
-* for `n = 2`, with `ω_2 = π`, it gives `e^{−1/2} = 0.606531`.
+* for $`n = 1`, with $`\omega_1 = 2`, it gives $`2 \varphi(1) = 0.483941`, the Gaussian perimeter of
+  the interval $`(-1, 1)`, whose boundary is the two points $`\pm1`;
+* for $`n = 2`, with $`\omega_2 = \pi`, it gives $`e^{-1/2} = 0.606531`.
 -/
 
 open MeasureTheory ProbabilityTheory Metric
@@ -38,7 +40,7 @@ example : gaussianPerimeter (ball (0 : ℝ) 1) = ENNReal.ofReal (2 * gaussianPDF
   rw [Real.sqrt_eq_rpow, ← Real.rpow_neg h2π.le, mul_comm]
   norm_num
 
-/-- In `ℝ²`, the unit disc has Gaussian perimeter `e^{−1/2}`. -/
+/-- In $`\mathbb{R}^2`, the unit disc has Gaussian perimeter $`e^{-1/2}`. -/
 theorem gaussianPerimeter_ball_fin_two :
     gaussianPerimeter (ball (0 : EuclideanSpace ℝ (Fin 2)) 1) =
       ENNReal.ofReal (Real.exp (-(1 / 2))) := by

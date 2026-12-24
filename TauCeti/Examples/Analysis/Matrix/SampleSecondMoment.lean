@@ -10,10 +10,12 @@ import Mathlib.Analysis.Complex.Basic
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
 
+set_option doc.verso true
+
 /-!
 # A sample covariance matrix
 
-The sample covariance of the `1 × 2` complex data matrix with entries `1` and `I` is `1`.
+The sample covariance of the $`1 \times 2` complex data matrix with entries $`1` and $`I` is $`1`.
 -/
 
 public section

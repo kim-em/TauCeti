@@ -10,16 +10,21 @@ import Mathlib.Analysis.Calculus.ContDiff.Deriv
 import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.VectorMeasure.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The derivative of the Heaviside function is the Dirac mass
 
-A check of the sign convention of the derivative measure `Du`
-(`TauCeti.derivativeMeasure`). On the real line, the indicator `χ` of `(0, ∞)` has
-`∫ χ ψ' = ∫_0^∞ ψ' = -ψ(0)` for every test function `ψ`, so its derivative measure is the Dirac
-mass at `0` (`derivativeMeasure_indicator_Ioi_zero`), and the indicator of `(-∞, 0)` has derivative
-measure `-δ_0` (`derivativeMeasure_indicator_Iio_zero`). The opposite convention
-`∫ u ψ' = +∫ ψ dDu` would reverse both signs.
+A check of the sign convention of the derivative measure $`Du` ({name}`TauCeti.derivativeMeasure`).
+On the real line, the indicator $`\chi` of $`(0, \infty)` has
+$`\int \chi \psi' = \int_0^\infty \psi' = -\psi(0)` for every test function $`\psi`, so its
+derivative measure is the Dirac mass at $`0`
+({forward (full := TauCeti.Examples.HeavisideDerivative.derivativeMeasure_indicator_Ioi_zero)}`derivativeMeasure_indicator_Ioi_zero`),
+and the indicator of $`(-\infty, 0)` has derivative measure $`-\delta_0`
+({forward (full := TauCeti.Examples.HeavisideDerivative.derivativeMeasure_indicator_Iio_zero)}`derivativeMeasure_indicator_Iio_zero`).
+The opposite convention $`\int u \psi' = +\int \psi \, dDu` would reverse both signs.
 -/
 
 public section
@@ -29,10 +34,10 @@ open scoped Topology Distributions RealInnerProductSpace
 
 namespace TauCeti.Examples.HeavisideDerivative
 
-/-- The point `0` of the line, as a point of the open set `⊤`. -/
+/-- The point $`0` of the line, as a point of the open set {lean}`(⊤ : Opens ℝ)`. -/
 def origin : (⊤ : Opens ℝ) := ⟨0, by simp⟩
 
-/-- A test function on the line integrates its derivative over `(0, ∞)` to `-ψ(0)`. -/
+/-- A test function on the line integrates its derivative over $`(0, \infty)` to $`-\psi(0)`. -/
 private theorem integral_Ioi_deriv (ψ : 𝓓((⊤ : Opens ℝ), ℝ)) :
     ∫ x in Ioi 0, deriv ψ x = -ψ 0 := by
   have hψ : ContDiff ℝ 1 (ψ : ℝ → ℝ) := ψ.contDiff.of_le (by simp)
@@ -42,8 +47,8 @@ private theorem integral_Ioi_deriv (ψ : 𝓓((⊤ : Opens ℝ), ℝ)) :
       ψ.hasCompactSupport.deriv).integrableOn
     (ψ.hasCompactSupport.is_zero_at_infty.mono_left atTop_le_cocompact), zero_sub]
 
-/-- **The derivative of the Heaviside function.** The indicator of `(0, ∞)` has derivative
-measure the Dirac mass at `0` on the line. -/
+/-- *The derivative of the Heaviside function.* The indicator of $`(0, \infty)` has derivative
+measure the Dirac mass at $`0` on the line. -/
 theorem derivativeMeasure_indicator_Ioi_zero :
     derivativeMeasure volume ⊤ ((Ioi (0 : ℝ)).indicator 1) = VectorMeasure.dirac origin 1 := by
   have hu : LocallyIntegrableOn ((Ioi (0 : ℝ)).indicator (1 : ℝ → ℝ)) (⊤ : Opens ℝ) volume :=
@@ -62,7 +67,8 @@ theorem derivativeMeasure_indicator_Ioi_zero :
   rw [integral_const_mul, integral_indicator measurableSet_Ioi, integral_Ioi_deriv]
   ring
 
-/-- The indicator of `(-∞, 0)` has derivative measure the negative of the Dirac mass at `0`. -/
+/-- The indicator of $`(-\infty, 0)` has derivative measure the negative of the Dirac mass at $`0`.
+-/
 theorem derivativeMeasure_indicator_Iio_zero :
     derivativeMeasure volume ⊤ ((Iio (0 : ℝ)).indicator 1) = -VectorMeasure.dirac origin 1 := by
   -- Off the null set `{0}`, `χ_{(-∞, 0)} = 1 - χ_{(0, ∞)}`.

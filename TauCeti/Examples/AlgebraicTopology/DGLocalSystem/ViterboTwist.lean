@@ -9,31 +9,36 @@ public import TauCeti.AlgebraicTopology.Cellular.RealProjective.Orientation
 public import TauCeti.AlgebraicTopology.DGLocalSystem.ViterboTwist.Basic
 public import TauCeti.AlgebraicTopology.Singular.Sphere
 public import TauCeti.Geometry.Manifold.Orientation.Sphere.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Checks of the degree-zero Viterbo twist on `ℝℙ²` and on the circle
+# Checks of the degree-zero Viterbo twist on $`\mathbb{RP}^2` and on the circle
 
-Let `M` be a manifold and `c : H₂(M; ℤ) → ℤ/2` an additive map, for instance the pairing with the
-second Stiefel–Whitney class. The degree-zero Viterbo twist
-`η₀ = σ_c ⊗ ev₀^*(o_M^{-1}) ⊗ ev₀^*(o_M^{-w})` of Barraud–Damian–Humilière–Oancea
-(`TauCeti.RankOneLocalSystem.viterboTwist`) is a rank-one local system on the free loop space of
-`M`. This file checks it on the two examples of the source.
+Let $`M` be a manifold and $`c : H_2(M; \mathbb{Z}) \to \mathbb{Z}/2` an additive map, for instance
+the pairing with the second Stiefel–Whitney class. The degree-zero Viterbo twist
+$`\eta_0 = \sigma_c \otimes \operatorname{ev}_0^*(o_M^{-1}) \otimes \operatorname{ev}_0^*(o_M^{-w})`
+of Barraud–Damian–Humilière–Oancea ({name}`TauCeti.RankOneLocalSystem.viterboTwist`) is a rank-one
+local system on the free loop space of $`M`. This file checks it on the two examples of the source.
 
-* **`ℝℙ²`.** Every point of `ℝℙ² = ℙ ℝ (Fin 3 → ℝ)` is the base point of a free loop `γ` reversing
-  the orientation
-  (`TauCeti.Examples.ViterboTwist.exists_basepoint_eq_and_orientationSign_eq_neg_one`).
-  On its component `η₀ = σ_c`, `η₀` acts trivially along the loop of free loops rotating `γ` once
-  around itself, while the factor `ev₀^* o` alone acts on it by `-1`
-  (`TauCeti.Examples.ViterboTwist.exists_viterboTwist_eq_torusSign_and_ρ_rotationLoop`): so the
-  factor `ev₀^*(o^{-w})` is needed. On the component of the constant loops, by contrast, `η₀`
-  restricts to the orientation local system of `ℝℙ²`, which is nontrivial over a ring in which
-  `2 ≠ 0` (`TauCeti.Examples.ViterboTwist.pullback_constMap_viterboTwist_ne_one`). So on the
-  nonorientable `ℝℙ²` the twist is not the torus sign, unlike on an orientable manifold
-  (`TauCeti.HomologicalOrientation.viterboTwist_eq_torusSign`)
-  (`TauCeti.Examples.ViterboTwist.viterboTwist_const_ne_torusSign`).
-* **`S¹`.** The circle is orientable and `H₂(S¹; ℤ) = 0`, so `η₀` is trivial on every component of
-  its free loop space, for every `c` and every coefficient ring
-  (`TauCeti.Examples.ViterboTwist.viterboTwist_circle_eq_one`).
+* *$`\mathbb{RP}^2`.* Every point of $`\mathbb{RP}^2 = \mathbb{P}(\mathbb{R}^3)`, written ℙ ℝ (Fin 3
+  → ℝ) in Lean is the base point of a free loop $`\gamma` reversing the orientation
+  ({forward}`TauCeti.Examples.ViterboTwist.exists_basepoint_eq_and_orientationSign_eq_neg_one`). On
+  its component $`\eta_0 = \sigma_c`, $`\eta_0` acts trivially along the loop of free loops rotating
+  $`\gamma` once around itself, while the factor $`\operatorname{ev}_0^* o` alone acts on it by
+  $`-1`
+  ({forward}`TauCeti.Examples.ViterboTwist.exists_viterboTwist_eq_torusSign_and_ρ_rotationLoop`): so
+  the factor $`\operatorname{ev}_0^*(o^{-w})` is needed. On the component of the constant loops, by
+  contrast, $`\eta_0` restricts to the orientation local system of $`\mathbb{RP}^2`, which is
+  nontrivial over a ring in which $`2 \ne 0`
+  ({forward}`TauCeti.Examples.ViterboTwist.pullback_constMap_viterboTwist_ne_one`). So on the
+  nonorientable $`\mathbb{RP}^2` the twist is not the torus sign, unlike on an orientable manifold
+  ({name}`TauCeti.HomologicalOrientation.viterboTwist_eq_torusSign`)
+  ({forward}`TauCeti.Examples.ViterboTwist.viterboTwist_const_ne_torusSign`).
+* *$`S^1`.* The circle is orientable and $`H_2(S^1; \mathbb{Z}) = 0`, so $`\eta_0` is trivial on
+  every component of its free loop space, for every $`c` and every coefficient ring
+  ({forward}`TauCeti.Examples.ViterboTwist.viterboTwist_circle_eq_one`).
 
 ## References
 
@@ -65,7 +70,7 @@ variable (R : Type*) [CommRing R]
   (c : ((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{0} ℤ) 2).obj
     (ModuleCat.of ℤ ℤ)).obj (TopCat.of (ℙ ℝ (Fin 3 → ℝ))) →+ ZMod 2)
 
-/-- Every point of `ℝℙ²` is the base point of a free loop reversing the orientation. -/
+/-- Every point of $`\mathbb{RP}^2` is the base point of a free loop reversing the orientation. -/
 theorem exists_basepoint_eq_and_orientationSign_eq_neg_one (x : ℙ ℝ (Fin 3 → ℝ)) :
     ∃ γ : MooreFreeLoopSpace (ℙ ℝ (Fin 3 → ℝ)),
       γ.basepoint = x ∧ orientationSign hd₂ γ = -1 := by
@@ -77,10 +82,10 @@ theorem exists_basepoint_eq_and_orientationSign_eq_neg_one (x : ℙ ℝ (Fin 3 �
   exact MooreLoopSpace.apply_fundamentalGroupHom_congr _ <| by
     rw [toMoorePath_toMooreLoop, MooreLoopSpace.toMoorePath_toFreeLoop]
 
-/-- **The Viterbo twist on the orientation-reversing loops of `ℝℙ²`.** Every point of `ℝℙ²` is the
-base point of a free loop `γ` on whose component the Viterbo twist is the torus sign `σ_c`, and
-along whose rotation the twist acts trivially, while the pullback `ev₀^* o` of the orientation
-local system acts on it by `-1`. -/
+/-- *The Viterbo twist on the orientation-reversing loops of $`\mathbb{RP}^2`.* Every point of
+$`\mathbb{RP}^2` is the base point of a free loop $`\gamma` on whose component the Viterbo twist is
+the torus sign $`\sigma_c`, and along whose rotation the twist acts trivially, while the pullback
+$`\operatorname{ev}_0^* o` of the orientation local system acts on it by $`-1`. -/
 theorem exists_viterboTwist_eq_torusSign_and_ρ_rotationLoop (x : ℙ ℝ (Fin 3 → ℝ)) :
     ∃ γ : MooreFreeLoopSpace (ℙ ℝ (Fin 3 → ℝ)), γ.basepoint = x ∧
       viterboTwist R hd₂ c γ = torusSign R c γ ∧
@@ -93,8 +98,9 @@ theorem exists_viterboTwist_eq_torusSign_and_ρ_rotationLoop (x : ℙ ℝ (Fin 3
   rw [pullback_basepointMap_orientation_ρ_rotationLoop, hγ]
   exact Units.ext (by simp)
 
-/-- **Along the constant loops of `ℝℙ²` the Viterbo twist is nontrivial**, over a ring in which
-`2 ≠ 0`: there it restricts to the orientation local system of the nonorientable `ℝℙ²`. -/
+/-- *Along the constant loops of $`\mathbb{RP}^2` the Viterbo twist is nontrivial*, over a ring in
+which $`2 \ne 0`: there it restricts to the orientation local system of the nonorientable
+$`\mathbb{RP}^2`. -/
 theorem pullback_constMap_viterboTwist_ne_one (h2 : (2 : R) ≠ 0) (x : ℙ ℝ (Fin 3 → ℝ)) :
     pullback (constMap _) (constMap_apply x) (viterboTwist R hd₂ c (const x)) ≠
       1 := by
@@ -102,9 +108,9 @@ theorem pullback_constMap_viterboTwist_ne_one (h2 : (2 : R) ≠ 0) (x : ℙ ℝ 
     RealProjectiveSpace.orientationCharacter_projectivization_eq_one_iff]
   decide
 
-/-- **On `ℝℙ²` the Viterbo twist is not the torus sign**, over a ring in which `2 ≠ 0`: they differ
-on the component of the constant loops, where the torus sign is trivial and the twist is the
-orientation local system. -/
+/-- *On $`\mathbb{RP}^2` the Viterbo twist is not the torus sign*, over a ring in which $`2 \ne 0`:
+they differ on the component of the constant loops, where the torus sign is trivial and the twist is
+the orientation local system. -/
 theorem viterboTwist_const_ne_torusSign (h2 : (2 : R) ≠ 0) (x : ℙ ℝ (Fin 3 → ℝ)) :
     viterboTwist R hd₂ c (const x) ≠ torusSign R c (const x) := fun h ↦
   pullback_constMap_viterboTwist_ne_one R c h2 x (by rw [h, pullback_constMap_torusSign])
@@ -120,9 +126,9 @@ attribute [local instance] finrank_real_complex_fact'
 /-- The circle as a manifold of dimension `1`. -/
 local notation "hd₁" => finrank_euclideanSpace_fin (𝕜 := ℝ) (n := 1)
 
-/-- **The Viterbo twist of the circle is trivial**, on every component of its free loop space,
-for every additive map `c : H₂(S¹; ℤ) → ℤ/2` and every coefficient ring: the circle is orientable,
-and `H₂(S¹; ℤ) = 0`. -/
+/-- *The Viterbo twist of the circle is trivial*, on every component of its free loop space, for
+every additive map $`c : H_2(S^1; \mathbb{Z}) \to \mathbb{Z}/2` and every coefficient ring: the
+circle is orientable, and $`H_2(S^1; \mathbb{Z}) = 0`. -/
 theorem viterboTwist_circle_eq_one (R : Type*) [CommRing R]
     (c : ((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{0} ℤ) 2).obj
       (ModuleCat.of ℤ ℤ)).obj (TopCat.of (Metric.sphere (0 : ℂ) 1)) →+ ZMod 2)

@@ -11,36 +11,51 @@ import TauCeti.Analysis.PDE.EnergyForm.Garding
 import TauCeti.Analysis.Sobolev.Poincare.W1p0
 import TauCeti.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 import TauCeti.MeasureTheory.Function.Lp.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Poisson problem `-Δu = 1` on the unit ball of `ℝ³`
+# The Poisson problem $`-\Delta u = 1` on the unit ball of $`\mathbb{R}^3`
 
-Let `B` be the unit ball of `ℝ³`, of volume `4π / 3`. This file works out the weak Dirichlet
-problem `-Δu = 1` in `B`, `u = 0` on `∂B`, together with its a priori bound.
+Let $`B` be the unit ball of $`\mathbb{R}^3`, of volume $`4\pi / 3`. This file works out the weak
+Dirichlet problem $`-\Delta u = 1` in $`B`, $`u = 0` on $`\partial B`, together with its a priori
+bound.
 
-* **The solution.** An element `u ∈ H¹₀(B)` is the weak solution exactly when it equals
-  `(1 - ‖x‖²) / 6` almost everywhere (`isWeakSolutionDirichlet_iff_value_ae_eq`). This is the
-  torsion function of the ball, and the Green potential of `1` in
-  `TauCeti.Examples.UnitBallThree.setIntegral_ballGreenKernel_three_eq`. Its gradient is
-  `∇u(x) = -x / 3` (`gradient_ae_eq`).
-* **Its norms.** For this `u`, `‖∇u‖²_{L²} = 4π / 45` (`norm_gradient_sq_eq`),
-  `‖u‖²_{L²} = 8π / 945` (`norm_value_sq_eq`), and so `‖u‖²_{H¹} = 92π / 945` (`norm_sq_eq`),
-  while the datum has `‖1‖²_{L²(B)} = |B| = 4π / 3` (`norm_sq_eq_of_ae_eq_one`). Hence
-  `‖u‖²_{H¹} = (23 / 315) ‖1‖²_{L²(B)}` (`norm_sq_eq_mul_norm_sq`).
-* **A coercivity constant for the ball.** On any `Ω ⊆ B` the energy form of `-Δ` satisfies
-  `‖w‖²_{H¹} / 5 ≤ ∫_Ω |∇w|²` for every `w ∈ H¹₀(Ω)`
-  (`one_div_five_mul_norm_sq_le_energyFormH1_self`): the slab Poincaré inequality
-  `‖w‖_{L²} ≤ 2 ‖∇w‖_{L²}` with the diameter `2` of `B` gives the constant `1 / (2² + 1)`. This
-  constant is not optimal: the sharp Poincaré constant `1 / π` of `B` would give `π² / (1 + π²)`.
-* **The a priori bound.** The weak solution satisfies `‖u‖_{H¹} ≤ ‖1‖_{L²(B)} / (1 / 5)`, with
-  `‖1‖_{L²(B)} = √(4π / 3)` (`norm_le_of_isWeakSolutionDirichlet`). By the exact norm above the
-  left side is `√(92π / 945) ≈ 0.55`, the right side `5 √(4π / 3) ≈ 10.2`. More generally, on
-  every open `Ω ⊆ B` every weak solution `u ∈ H¹₀(Ω)` of `-Δu = f` satisfies
-  `‖u‖_{H¹} ≤ 5 ‖f‖_{L²}` (`norm_le_mul_norm`).
+* *The solution.* An element $`u \in H^1_0(B)` is the weak solution exactly when it equals
+  $`(1 - \|x\|^2) / 6` almost everywhere
+  ({forward (full := TauCeti.Examples.UnitBallThree.isWeakSolutionDirichlet_iff_value_ae_eq)}`isWeakSolutionDirichlet_iff_value_ae_eq`).
+  This is the torsion function of the ball, and the Green potential of $`1` in
+  {name (scope := "TauCeti.Examples.Analysis.PDE.GreenFunction.UnitBall")}`TauCeti.Examples.UnitBallThree.setIntegral_ballGreenKernel_three_eq`.
+  Its gradient is $`\nabla u(x) = -x / 3`
+  ({forward (full := TauCeti.Examples.UnitBallThree.gradient_ae_eq)}`gradient_ae_eq`).
+* *Its norms.* For this $`u`, $`\|\nabla u\|^2_{L^2} = 4\pi / 45`
+  ({forward (full := TauCeti.Examples.UnitBallThree.norm_gradient_sq_eq)}`norm_gradient_sq_eq`),
+  $`\|u\|^2_{L^2} = 8\pi / 945`
+  ({forward (full := TauCeti.Examples.UnitBallThree.norm_value_sq_eq)}`norm_value_sq_eq`), and so
+  $`\|u\|^2_{H^1} = 92\pi / 945`
+  ({forward (full := TauCeti.Examples.UnitBallThree.norm_sq_eq)}`norm_sq_eq`), while the datum has
+  $`\|1\|^2_{L^2(B)} = |B| = 4\pi / 3`
+  ({forward (full := TauCeti.Examples.UnitBallThree.norm_sq_eq_of_ae_eq_one)}`norm_sq_eq_of_ae_eq_one`).
+  Hence $`\|u\|^2_{H^1} = (23 / 315) \|1\|^2_{L^2(B)}`
+  ({forward (full := TauCeti.Examples.UnitBallThree.norm_sq_eq_mul_norm_sq)}`norm_sq_eq_mul_norm_sq`).
+* *A coercivity constant for the ball.* On any $`\Omega \subseteq B` the energy form of $`-\Delta`
+  satisfies $`\|w\|^2_{H^1} / 5 \le \int_\Omega |\nabla w|^2` for every $`w \in H^1_0(\Omega)`
+  ({forward (full := TauCeti.Examples.UnitBallThree.one_div_five_mul_norm_sq_le_energyFormH1_self)}`one_div_five_mul_norm_sq_le_energyFormH1_self`):
+  the slab Poincaré inequality $`\|w\|_{L^2} \le 2 \|\nabla w\|_{L^2}` with the diameter $`2` of
+  $`B` gives the constant $`1 / (2^2 + 1)`. This constant is not optimal: the sharp Poincaré
+  constant $`1 / \pi` of $`B` would give $`\pi^2 / (1 + \pi^2)`.
+* *The a priori bound.* The weak solution satisfies $`\|u\|_{H^1} \le \|1\|_{L^2(B)} / (1 / 5)`,
+  with $`\|1\|_{L^2(B)} = \sqrt{4\pi / 3}`
+  ({forward (full := TauCeti.Examples.UnitBallThree.norm_le_of_isWeakSolutionDirichlet)}`norm_le_of_isWeakSolutionDirichlet`).
+  By the exact norm above the left side is $`\sqrt{92\pi / 945} \approx 0.55`, the right side
+  $`5 \sqrt{4\pi / 3} \approx 10.2`. More generally, on every open $`\Omega \subseteq B` every weak
+  solution $`u \in H^1_0(\Omega)` of $`-\Delta u = f` satisfies $`\|u\|_{H^1} \le 5 \|f\|_{L^2}`
+  ({forward (full := TauCeti.Examples.UnitBallThree.norm_le_mul_norm)}`norm_le_mul_norm`).
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §6.2.2 (the energy estimate of the
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §6.2.2 (the energy estimate of the
   Lax–Milgram solution).
 -/
 
@@ -53,16 +68,16 @@ namespace TauCeti.Examples.UnitBallThree
 
 variable {Omega : Opens (EuclideanSpace ℝ (Fin 3))}
 
-/-- The torsion function of the unit ball of `ℝ³` is `(1 - ‖x‖²) / 6`. -/
+/-- The torsion function of the unit ball of $`\mathbb{R}^3` is $`(1 - \|x\|^2) / 6`. -/
 private theorem ballTorsionFunction_fin_three :
     PDE.ballTorsionFunction (Fin 3) = fun x => (1 - ‖x‖ ^ 2) / 6 := by
   ext x
   rw [PDE.ballTorsionFunction_apply, Fintype.card_fin]
   norm_num
 
-/-- **The weak solution of `-Δu = 1` on the unit ball of `ℝ³`.** An element `u ∈ H¹₀(B)` solves
-`-Δu = 1` in `B`, `u = 0` on `∂B`, weakly exactly when `u = (1 - ‖x‖²) / 6` almost
-everywhere. -/
+/-- *The weak solution of $`-\Delta u = 1` on the unit ball of $`\mathbb{R}^3`.* An element
+$`u \in H^1_0(B)` solves $`-\Delta u = 1` in $`B`, $`u = 0` on $`\partial B`, weakly exactly when
+$`u = (1 - \|x\|^2) / 6` almost everywhere. -/
 theorem isWeakSolutionDirichlet_iff_value_ae_eq
     (hΩ : (Omega : Set (EuclideanSpace ℝ (Fin 3))) = ball 0 1)
     {f : Lp ℝ 2 (volume.restrict (Omega : Set (EuclideanSpace ℝ (Fin 3))))}
@@ -75,8 +90,8 @@ theorem isWeakSolutionDirichlet_iff_value_ae_eq
   rw [PDE.isWeakSolutionDirichlet_iff_value_ae_eq_ballTorsionFunction (n := 2) hΩ hf,
     ballTorsionFunction_fin_three]
 
-/-- **The Dirichlet energy of `(1 - ‖x‖²) / 6` on the unit ball of `ℝ³`** is
-`‖∇u‖²_{L²} = 4π / 45`. -/
+/-- *The Dirichlet energy of $`(1 - \|x\|^2) / 6` on the unit ball of $`\mathbb{R}^3`* is
+$`\|\nabla u\|^2_{L^2} = 4\pi / 45`. -/
 theorem norm_gradient_sq_eq (hΩ : (Omega : Set (EuclideanSpace ℝ (Fin 3))) = ball 0 1)
     {u : W1p volume Omega 2}
     (hu : W1p.value u =ᵐ[volume.restrict (Omega : Set (EuclideanSpace ℝ (Fin 3)))]
@@ -87,8 +102,8 @@ theorem norm_gradient_sq_eq (hΩ : (Omega : Set (EuclideanSpace ℝ (Fin 3))) = 
   norm_num
   ring
 
-/-- **The gradient of `(1 - ‖x‖²) / 6`.** If `u ∈ H¹(Ω)` equals `(1 - ‖x‖²) / 6` almost
-everywhere, then its weak gradient is `∇u(x) = -x / 3` almost everywhere. -/
+/-- *The gradient of $`(1 - \|x\|^2) / 6`.* If $`u \in H^1(\Omega)` equals $`(1 - \|x\|^2) / 6`
+almost everywhere, then its weak gradient is $`\nabla u(x) = -x / 3` almost everywhere. -/
 theorem gradient_ae_eq {u : W1p volume Omega 2}
     (hu : W1p.value u =ᵐ[volume.restrict (Omega : Set (EuclideanSpace ℝ (Fin 3)))]
       fun x => (1 - ‖x‖ ^ 2) / 6) :
@@ -100,8 +115,8 @@ theorem gradient_ae_eq {u : W1p volume Omega 2}
   rw [hx, PDE.gradient_ballTorsionFunction, Fintype.card_fin]
   norm_num
 
-/-- **The `L²` norm of `(1 - ‖x‖²) / 6` on the unit ball of `ℝ³`** is given by
-`‖u‖²_{L²} = 8π / 945`. -/
+/-- *The $`L^2` norm of $`(1 - \|x\|^2) / 6` on the unit ball of $`\mathbb{R}^3`* is given by
+$`\|u\|^2_{L^2} = 8\pi / 945`. -/
 theorem norm_value_sq_eq (hΩ : (Omega : Set (EuclideanSpace ℝ (Fin 3))) = ball 0 1)
     {u : W1p volume Omega 2}
     (hu : W1p.value u =ᵐ[volume.restrict (Omega : Set (EuclideanSpace ℝ (Fin 3)))]
@@ -112,8 +127,8 @@ theorem norm_value_sq_eq (hΩ : (Omega : Set (EuclideanSpace ℝ (Fin 3))) = bal
   norm_num
   ring
 
-/-- **The `H¹` norm of `(1 - ‖x‖²) / 6` on the unit ball of `ℝ³`** is given by
-`‖u‖²_{H¹} = 92π / 945`. -/
+/-- *The $`H^1` norm of $`(1 - \|x\|^2) / 6` on the unit ball of $`\mathbb{R}^3`* is given by
+$`\|u\|^2_{H^1} = 92\pi / 945`. -/
 theorem norm_sq_eq (hΩ : (Omega : Set (EuclideanSpace ℝ (Fin 3))) = ball 0 1)
     {u : W1p volume Omega 2}
     (hu : W1p.value u =ᵐ[volume.restrict (Omega : Set (EuclideanSpace ℝ (Fin 3)))]
@@ -123,8 +138,8 @@ theorem norm_sq_eq (hΩ : (Omega : Set (EuclideanSpace ℝ (Fin 3))) = ball 0 1)
     norm_gradient_sq_eq hΩ hu]
   ring
 
-/-- **The `L²` norm of the datum.** The constant datum `f = 1` on the unit ball of `ℝ³` has
-`‖f‖²_{L²} = |B| = 4π / 3`. -/
+/-- *The $`L^2` norm of the datum.* The constant datum $`f = 1` on the unit ball of $`\mathbb{R}^3`
+has $`\|f\|^2_{L^2} = |B| = 4\pi / 3`. -/
 theorem norm_sq_eq_of_ae_eq_one (hΩ : (Omega : Set (EuclideanSpace ℝ (Fin 3))) = ball 0 1)
     {f : Lp ℝ 2 (volume.restrict (Omega : Set (EuclideanSpace ℝ (Fin 3))))}
     (hf : f =ᵐ[volume.restrict (Omega : Set (EuclideanSpace ℝ (Fin 3)))] fun _ => 1) :
@@ -132,8 +147,8 @@ theorem norm_sq_eq_of_ae_eq_one (hΩ : (Omega : Set (EuclideanSpace ℝ (Fin 3))
   rw [Lp.norm_sq_eq_integral_of_ae_eq hf]
   simp [hΩ, EuclideanSpace.volume_real_ball_fin_three, mul_comm]
 
-/-- **The exact ratio of the norms.** If `u` equals `(1 - ‖x‖²) / 6` on the unit ball of `ℝ³`
-and `f = 1` there, then `‖u‖²_{H¹} = (23 / 315) ‖f‖²_{L²}`. -/
+/-- *The exact ratio of the norms.* If {lean}`u` equals $`(1 - \|x\|^2) / 6` on the unit ball of
+$`\mathbb{R}^3` and $`f = 1` there, then $`\|u\|^2_{H^1} = (23 / 315) \|f\|^2_{L^2}`. -/
 theorem norm_sq_eq_mul_norm_sq (hΩ : (Omega : Set (EuclideanSpace ℝ (Fin 3))) = ball 0 1)
     {f : Lp ℝ 2 (volume.restrict (Omega : Set (EuclideanSpace ℝ (Fin 3))))}
     (hf : f =ᵐ[volume.restrict (Omega : Set (EuclideanSpace ℝ (Fin 3)))] fun _ => 1)
@@ -144,9 +159,10 @@ theorem norm_sq_eq_mul_norm_sq (hΩ : (Omega : Set (EuclideanSpace ℝ (Fin 3)))
   rw [norm_sq_eq hΩ hu, norm_sq_eq_of_ae_eq_one hΩ hf]
   ring
 
-/-- **A coercivity constant for the unit ball of `ℝ³`.** On every open `Ω ⊆ B` the energy form
-of `-Δ` satisfies `‖w‖²_{H¹} / 5 ≤ ∫_Ω |∇w|²` for every `w ∈ H¹₀(Ω)`, by the slab Poincaré
-inequality with the diameter `2` of the ball. The constant `1 / 5` is not sharp. -/
+/-- *A coercivity constant for the unit ball of $`\mathbb{R}^3`.* On every open
+$`\Omega \subseteq B` the energy form of $`-\Delta` satisfies
+$`\|w\|^2_{H^1} / 5 \le \int_\Omega |\nabla w|^2` for every $`w \in H^1_0(\Omega)`, by the slab
+Poincaré inequality with the diameter $`2` of the ball. The constant $`1 / 5` is not sharp. -/
 theorem one_div_five_mul_norm_sq_le_energyFormH1_self
     (hΩ : (Omega : Set (EuclideanSpace ℝ (Fin 3))) ⊆ ball 0 1) (w : W1p0 volume Omega 2) :
     1 / 5 * ‖w‖ ^ 2 ≤ PDE.energyFormH1 (fun _ => 1) 0 0 (w : W1p volume Omega 2) w := by
@@ -156,9 +172,10 @@ theorem one_div_five_mul_norm_sq_le_energyFormH1_self
     (fun _ _ => le_rfl) (W1p.norm_value_le_mul_norm_gradient_of_subset_ball hΩ w.property)
   convert h using 2 <;> norm_num
 
-/-- **The a priori bound for `-Δu = 1` on the unit ball of `ℝ³`.** The weak solution `u ∈ H¹₀(B)`
-satisfies `‖u‖_{H¹} ≤ ‖f‖_{L²} / C`, where `‖f‖_{L²} = √(4π / 3)` is the norm of the datum `f = 1`
-and `C = 1 / 5` is the coercivity constant of `one_div_five_mul_norm_sq_le_energyFormH1_self`. -/
+/-- *The a priori bound for $`-\Delta u = 1` on the unit ball of $`\mathbb{R}^3`.* The weak solution
+$`u \in H^1_0(B)` satisfies $`\|u\|_{H^1} \le \|f\|_{L^2} / C`, where
+$`\|f\|_{L^2} = \sqrt{4\pi / 3}` is the norm of the datum $`f = 1` and $`C = 1 / 5` is the
+coercivity constant of {name}`one_div_five_mul_norm_sq_le_energyFormH1_self`. -/
 theorem norm_le_of_isWeakSolutionDirichlet
     (hΩ : (Omega : Set (EuclideanSpace ℝ (Fin 3))) = ball 0 1)
     {f : Lp ℝ 2 (volume.restrict (Omega : Set (EuclideanSpace ℝ (Fin 3))))}
@@ -170,11 +187,11 @@ theorem norm_le_of_isWeakSolutionDirichlet
   exact hf2 ▸ PDE.norm_le_of_isWeakSolutionDirichlet (by norm_num)
     (one_div_five_mul_norm_sq_le_energyFormH1_self hΩ.le) hu
 
-/-- **The a priori bound on subsets of the unit ball.** On every open `Ω` inside the unit ball of
-`ℝ³`, every weak solution `u ∈ H¹₀(Ω)` of `-Δu = f` satisfies
-`‖u‖_{H¹} ≤ ‖f‖_{L²} / C = 5 ‖f‖_{L²}`, with the coercivity constant `C = 1 / 5` of
-`one_div_five_mul_norm_sq_le_energyFormH1_self`. For `Ω` the unit ball and `f = 1` the exact
-value is `‖u‖_{H¹} = √(23 / 315) ‖f‖_{L²}` (`norm_sq_eq_mul_norm_sq`). -/
+/-- *The a priori bound on subsets of the unit ball.* On every open $`\Omega` inside the unit ball
+of $`\mathbb{R}^3`, every weak solution $`u \in H^1_0(\Omega)` of $`-\Delta u = f` satisfies
+$`\|u\|_{H^1} \le \|f\|_{L^2} / C = 5 \|f\|_{L^2}`, with the coercivity constant $`C = 1 / 5` of
+{name}`one_div_five_mul_norm_sq_le_energyFormH1_self`. For $`\Omega` the unit ball and $`f = 1` the
+exact value is $`\|u\|_{H^1} = \sqrt{23 / 315} \|f\|_{L^2}` ({name}`norm_sq_eq_mul_norm_sq`). -/
 theorem norm_le_mul_norm (hΩ : (Omega : Set (EuclideanSpace ℝ (Fin 3))) ⊆ ball 0 1)
     {f : Lp ℝ 2 (volume.restrict (Omega : Set (EuclideanSpace ℝ (Fin 3))))}
     {u : W1p0 volume Omega 2} (hu : PDE.IsWeakSolutionDirichlet (fun _ => 1) 0 0 f u) :

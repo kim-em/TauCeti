@@ -7,22 +7,27 @@ module
 
 import Mathlib.Analysis.Complex.Basic
 import TauCeti.Algebra.Category.ModuleCat.FiniteProjective.KZero.Unitization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Tests: reduced `K₀` of a nonunital complex algebra
+# Tests: reduced $`K_0` of a nonunital complex algebra
 
-Let `A` be a nonunital complex algebra. Its reduced `K₀` is the relative `K₀` of its Dorroh
-unitization `Unitization ℤ A`, the kernel of `K₀(A⁺) → K₀(ℤ)`. Computing it on the unitization
-`Unitization ℂ A` over `ℂ` gives the same group: the change of scalars along `ℤ → ℂ` is an
-isomorphism (`TauCeti.relativeKZero.mapScalarsEquiv`), natural in homomorphisms of nonunital
-complex algebras (`TauCeti.relativeKZero.mapScalars_map`). No hypothesis beyond the complex
-algebra structure is needed: the `ℤ`-module structure of `A` and its compatibilities are
+Let $`A` be a nonunital complex algebra. Its reduced $`K_0` is the relative $`K_0` of its Dorroh
+unitization {forward_lean}`Unitization ℤ A`, the kernel of $`K_0(A^+) \to K_0(\mathbb{Z})`.
+Computing it on the unitization {forward_lean}`Unitization ℂ A` over $`\mathbb{C}` gives the same
+group: the change of scalars along $`\mathbb{Z} \to \mathbb{C}` is an isomorphism
+({name}`TauCeti.relativeKZero.mapScalarsEquiv`), natural in homomorphisms of nonunital complex
+algebras ({name}`TauCeti.relativeKZero.mapScalars_map`). No hypothesis beyond the complex algebra
+structure is needed: the $`\mathbb{Z}`-module structure of $`A` and its compatibilities are
 instances.
 
-For a unital complex algebra `B`, both groups are identified with `K₀(B)`
-(`TauCeti.relativeKZero.equivKZero`), through `(r, b) ↦ r • 1 + b` on either unitization, and the
-isomorphism becomes the identity of `K₀(B)` (`TauCeti.relativeKZero.equivKZero_mapScalars`). In
-particular, for `B = ℂ` the comparison is the identity of `K₀(ℂ)`.
+For a unital complex algebra $`B`, both groups are identified with $`K_0(B)`
+({name}`TauCeti.relativeKZero.equivKZero`), through $`(r, b) \mapsto r \cdot 1 + b` on either
+unitization, and the isomorphism becomes the identity of $`K_0(B)`
+({name}`TauCeti.relativeKZero.equivKZero_mapScalars`). In particular, for $`B = \mathbb{C}` the
+comparison is the identity of $`K_0(\mathbb{C})`.
 -/
 
 namespace TauCeti

@@ -11,30 +11,33 @@ public import TauCeti.Topology.ContinuousMap.ZeroAtInfty.Diagonal
 public import TauCeti.RingTheory.Valuation.NormNormalization
 import TauCeti.Analysis.Normed.Group.Basic
 
+set_option doc.verso true
+
 /-!
 # Exact Fredholm slopes of diagonal operators
 
-Let `K` be a complete ultrametric field whose norm is recovered from a real additive valuation
-`v` by `‖x‖ = b ^ (-v x)` with `b > 1`. A diagonal operator `diag (d i)` on `C₀(ℕ, K)` whose
-entries have strictly decreasing norms tending to zero satisfies the hypotheses of the exact
-dominant-minor criterion: its normalised matrix `(d i)⁻¹ * diag (d i)` is the identity, so all
-its principal minors equal one. Its Fredholm slopes are therefore the valuations `v (d i)`, each
-of multiplicity one.
+Let $`K` be a complete ultrametric field whose norm is recovered from a real additive valuation $`v`
+by $`\|x\| = b^{-v x}` with $`b > 1`. A diagonal operator $`\operatorname{diag}(d(i))` on
+$`C_0(\mathbb{N}, K)` whose entries have strictly decreasing norms tending to zero satisfies the
+hypotheses of the exact dominant-minor criterion: its normalised matrix
+$`d(i)^{-1} \cdot \operatorname{diag}(d(i))` is the identity, so all its principal minors equal one.
+Its Fredholm slopes are therefore the valuations $`v(d(i))`, each of multiplicity one.
 
-For a scalar `π` of valuation `s > 0` and a strictly increasing exponent sequence `e`, the
-entries `d i = π ^ e i` give the slopes `s * e i`. This gives the following checks:
+For a scalar $`\pi` of valuation $`s > 0` and a strictly increasing exponent sequence $`e`, the
+entries $`d i = \pi^e i` give the slopes $`s \cdot e(i)`. This gives the following checks:
 
-* with `v ϖ = 1`, the entries `ϖ ^ i` give each natural number `n` as a slope of multiplicity one;
-* with `v ϖ = 1`, the entries `ϖ ^ (2 * i + 1)` give each odd natural number as a slope of
+* with $`v \varpi = 1`, the entries $`\varpi^i` give each natural number $`n` as a slope of
   multiplicity one;
-* with `v π = 1 / 2`, for instance in a complete extension containing a square root of `ϖ`, the
-  entries `π ^ (2 * i + 1)` give each `n + 1 / 2` as a slope of multiplicity one, while no
+* with $`v \varpi = 1`, the entries $`\varpi^{2 \cdot i + 1}` give each odd natural number as a
+  slope of multiplicity one;
+* with $`v \pi = 1 / 2`, for instance in a complete extension containing a square root of $`\varpi`,
+  the entries $`\pi^{2 \cdot i + 1}` give each $`n + 1 / 2` as a slope of multiplicity one, while no
   natural number is a slope.
 
 ## References
 
-* J.-P. Serre, *Endomorphismes complètement continus des espaces de Banach p-adiques*,
-  Publ. Math. IHÉS **12** (1962), 69–85, §§5 and 7.
+* J.-P. Serre, _Endomorphismes complètement continus des espaces de Banach p-adiques_,
+  Publ. Math. IHÉS *12* (1962), 69–85, §§5 and 7.
 -/
 
 public section
@@ -46,8 +49,8 @@ namespace TauCeti.DominantMinorExample
 
 variable {K : Type*} [NontriviallyNormedField K]
 
-/-- For a scalar `π` with `‖π‖ < 1` and exponents `e`, the bounded diagonal entries
-`i ↦ π ^ e i` on `ℕ`. -/
+/-- For a scalar {lean}`π` with $`\|\pi\| < 1` and exponents {lean}`e`, the bounded diagonal entries
+$`i \mapsto \pi^e i` on $`\mathbb{N}`. -/
 noncomputable def powEntries (π : K) (hπ : ‖π‖ < 1) (e : ℕ → ℕ) : ℕ →ᵇ K :=
   .ofNormedAddCommGroupDiscrete (fun i ↦ π ^ e i) 1 fun i ↦ by
     rw [norm_pow]
@@ -62,9 +65,10 @@ variable [IsUltrametricDist K] [CompleteSpace K] (v : AddValuation K (WithTop �
 
 include hb hv
 
-/-- **Slopes of a diagonal operator.** If the entries of `d` have strictly decreasing norms tending
-to zero, the multiplicity of a slope `σ` of the Fredholm series of `diag (d i)` on `C₀(ℕ, K)` is
-the number of indices `i` with `v (d i) = σ`. -/
+/-- *Slopes of a diagonal operator.* If the entries of {lean}`d` have strictly decreasing norms
+tending to zero, the multiplicity of a slope {lean}`σ` of the Fredholm series of
+$`\operatorname{diag}(d(i))` on $`C_0(\mathbb{N}, K)` is the number of indices $`i` with
+$`v(d(i)) = \sigma`. -/
 theorem newtonSlopeMultiplicity_diagonalCLM (d : ℕ →ᵇ K) (hdec : StrictAnti fun i ↦ ‖d i‖)
     (hd₀ : Tendsto d atTop (𝓝 0)) (σ : ℝ) :
     (diagonalCLM d).matrixCoeff.charPowerSeries.newtonSlopeMultiplicity v σ =
@@ -82,9 +86,9 @@ theorem newtonSlopeMultiplicity_diagonalCLM (d : ℕ →ᵇ K) (hdec : StrictAnt
       Finset.prod_eq_one fun i _ ↦ inv_mul_cancel₀ (TauCeti.ne_zero_of_strictAnti_norm hdec i),
       norm_one]
 
-/-- **Slopes of a diagonal of powers.** For a scalar `π` of valuation `s > 0` and strictly
-increasing exponents `e`, the multiplicity of a slope `σ` of the Fredholm series of
-`diag (π ^ e i)` is the number of indices `i` with `e i * s = σ`. -/
+/-- *Slopes of a diagonal of powers.* For a scalar {lean}`π` of valuation $`s > 0` and strictly
+increasing exponents {lean}`e`, the multiplicity of a slope {lean}`σ` of the Fredholm series of
+$`\operatorname{diag}(\pi^{e(i)})` is the number of indices $`i` with $`e(i) \cdot s = \sigma`. -/
 theorem newtonSlopeMultiplicity_diagonalCLM_powEntries {π : K} {s : ℝ} (hs : 0 < s)
     (hπ : v π = s) {e : ℕ → ℕ} (he : StrictMono e) (σ : ℝ) :
     (diagonalCLM (powEntries π ((v.norm_lt_one_iff hb hv).2 (hπ ▸ WithTop.coe_pos.2 hs)) e)
@@ -103,8 +107,8 @@ theorem newtonSlopeMultiplicity_diagonalCLM_powEntries {π : K} {s : ℝ} (hs : 
     simpa only [powEntries_apply, norm_pow, Function.comp_def] using
       (tendsto_pow_atTop_nhds_zero_of_lt_one hπ0.le hπ1).comp he.tendsto_atTop
 
-/-- **Integral slopes.** If `v ϖ = 1`, every natural number `n` is a slope of multiplicity one of
-the Fredholm series of `diag (ϖ ^ i)`. -/
+/-- *Integral slopes.* If {lean}`v ϖ = 1`, every natural number {lean}`n` is a slope of multiplicity
+one of the Fredholm series of $`\operatorname{diag}(\varpi^i)`. -/
 theorem newtonSlopeMultiplicity_diagonalCLM_pow_id {ϖ : K} (hϖ : v ϖ = (1 : ℝ)) (n : ℕ) :
     (diagonalCLM (powEntries ϖ ((v.norm_lt_one_iff hb hv).2 (hϖ ▸ WithTop.coe_pos.2 one_pos)) id)
       ).matrixCoeff.charPowerSeries.newtonSlopeMultiplicity v n = 1 := by
@@ -114,8 +118,8 @@ theorem newtonSlopeMultiplicity_diagonalCLM_pow_id {ϖ : K} (hϖ : v ϖ = (1 : �
   ext i
   simp
 
-/-- **Odd slopes.** If `v ϖ = 1`, every odd natural number `2 * n + 1` is a slope of multiplicity
-one of the Fredholm series of `diag (ϖ ^ (2 * i + 1))`. -/
+/-- *Odd slopes.* If {lean}`v ϖ = 1`, every odd natural number $`2 \cdot n + 1` is a slope of
+multiplicity one of the Fredholm series of $`\operatorname{diag}(\varpi^{2 \cdot i + 1})`. -/
 theorem newtonSlopeMultiplicity_diagonalCLM_pow_two_mul_add_one {ϖ : K} (hϖ : v ϖ = (1 : ℝ))
     (n : ℕ) :
     (diagonalCLM (powEntries ϖ ((v.norm_lt_one_iff hb hv).2 (hϖ ▸ WithTop.coe_pos.2 one_pos))
@@ -128,8 +132,9 @@ theorem newtonSlopeMultiplicity_diagonalCLM_pow_two_mul_add_one {ϖ : K} (hϖ : 
   simp only [Set.mem_ofPred_eq, mul_one, Nat.cast_inj, Set.mem_singleton_iff]
   omega
 
-/-- **Half-integral slopes.** If `v π = 1 / 2`, every `n + 1 / 2` with `n` a natural number is a
-slope of multiplicity one of the Fredholm series of `diag (π ^ (2 * i + 1))`. -/
+/-- *Half-integral slopes.* If $`v \pi = 1 / 2`, every $`n + 1 / 2` with {lean}`n` a natural number
+is a slope of multiplicity one of the Fredholm series of
+$`\operatorname{diag}(\pi^{2 \cdot i + 1})`. -/
 theorem newtonSlopeMultiplicity_diagonalCLM_pow_two_mul_add_one_add_half {π : K}
     (hπ : v π = (1 / 2 : ℝ)) (n : ℕ) :
     (diagonalCLM (powEntries π ((v.norm_lt_one_iff hb hv).2 (hπ ▸ WithTop.coe_pos.2 one_half_pos))
@@ -147,8 +152,8 @@ theorem newtonSlopeMultiplicity_diagonalCLM_pow_two_mul_add_one_add_half {π : K
   · rintro rfl
     ring
 
-/-- **No integral slopes.** If `v π = 1 / 2`, no natural number is a slope of the Fredholm series
-of `diag (π ^ (2 * i + 1))`: its slopes `i + 1 / 2` are all nonintegral. -/
+/-- *No integral slopes.* If $`v \pi = 1 / 2`, no natural number is a slope of the Fredholm series
+of $`\operatorname{diag}(\pi^{2 \cdot i + 1})`: its slopes $`i + 1 / 2` are all nonintegral. -/
 theorem newtonSlopeMultiplicity_diagonalCLM_pow_two_mul_add_one_natCast_eq_zero {π : K}
     (hπ : v π = (1 / 2 : ℝ)) (n : ℕ) :
     (diagonalCLM (powEntries π ((v.norm_lt_one_iff hb hv).2 (hπ ▸ WithTop.coe_pos.2 one_half_pos))

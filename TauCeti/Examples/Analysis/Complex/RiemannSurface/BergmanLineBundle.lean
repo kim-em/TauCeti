@@ -12,10 +12,12 @@ import TauCeti.Geometry.Manifold.VectorBundle.Trivialization
 import Mathlib.Geometry.Manifold.Algebra.LieGroup
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 
+set_option doc.verso true
+
 /-!
 # Native line-bundle Bergman realizations
 
-These examples use arbitrary rank-one model spaces and the actual frames of `𝒪(1)` on the
+These examples use arbitrary rank-one model spaces and the actual frames of $`\mathcal{O}(1)` on the
 Riemann sphere. Its transition from the affine to the inverted frame is nonconstant. A
 holomorphic function with a pole at the boundary of the unit disc is realized only after
 proper shrinking; no square-integrability on the whole unit disc is asserted.
@@ -92,7 +94,7 @@ example {X : Type*} [TopologicalSpace X] {V : X → Type*}
 /-- The native holomorphic unit disc. -/
 def poleDomain : Opens ℂ := ⟨ball 0 1, isOpen_ball⟩
 
-/-- A proper concentric shrink, whose compact closure avoids the pole at `1`. -/
+/-- A proper concentric shrink, whose compact closure avoids the pole at $`1`. -/
 def poleShrink : Opens ℂ := ⟨ball 0 (1 / 2 : ℝ), isOpen_ball⟩
 
 /-- The boundary-pole function as an actual native holomorphic section. -/
@@ -116,8 +118,9 @@ theorem poleShrink_subset : closure (poleShrink : Set ℂ) ⊆ poleDomain := by
   intro z hz
   exact closedBall_subset_ball (by norm_num : (1 / 2 : ℝ) < 1) hz
 
-/-- The boundary-pole function has a canonical square-integrable realization on the proper
-shrink, obtained through compact boundedness and the native `ofBounded` inclusion. -/
+/-- The boundary-pole function has a canonical square-integrable realization on the proper shrink,
+obtained through compact boundedness and the native
+{name (full := TauCeti.BergmanSpace.ofBounded)}`ofBounded` inclusion. -/
 def boundaryPoleBergman : bergmanSpace ℂ ((chartAt ℂ (0 : ℂ)).imageOpens poleShrink) :=
   (chartAt ℂ (0 : ℂ)).holomorphicSectionToBergman
     (IsManifold.subset_maximalAtlas (chart_mem_atlas ℂ (0 : ℂ)))
@@ -134,7 +137,8 @@ theorem boundaryPoleBergman_apply (x : poleShrink) :
       (IsManifold.subset_maximalAtlas (chart_mem_atlas ℂ (0 : ℂ))) (fun _ _ ↦ by simp)
       poleShrink_compact poleShrink_subset boundaryPole x
 
-/-- The actual holomorphic `𝒪(1)` bundle admits realization in every native chart frame. -/
+/-- The actual holomorphic $`\mathcal{O}(1)` bundle admits realization in every native chart frame.
+-/
 def oOneRealization (i : OnePoint ℂ) (U : Opens (OnePoint ℂ))
     (hU : (U : Set (OnePoint ℂ)) ⊆ (chartAt ℂ i).source) :
     bergmanSpace ℂ ((chartAt ℂ i).imageOpens U) →ₗ[ℂ]

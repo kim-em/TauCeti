@@ -10,18 +10,24 @@ public import TauCeti.Examples.Analysis.BoundedVariation.Weighted.Cluster.Gaussi
 public import Mathlib.Probability.CDF
 import TauCeti.Probability.Distributions.Gaussian.Cdf
 import TauCeti.Probability.Distributions.Gaussian.OrthogonalSplitting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks: the measure map for two cells
 
-For `q = 2` the tangent space `simplexTangent (Fin 2)` is the line through the unit vector
-`u = (e_0 − e_1)/√2` (`TauCeti.modelInterfaceNormal 1 0`), and `⟪z, u⟫ = (z_0 − z_1)/√2`. For
-`x = t u` the model cell `x + Ω^m_0` is the half-line `{z | ⟪z, u⟫ > t}`, so the measure map is
-`Ψ(t u) = (Φ(−t), Φ(t))`, `Φ = cdf (gaussianReal 0 1)`. Its derivative along `u` is
-`∂_u Ψ_0(t u) = −φ(t)`, which is `−A^m_01(t u)` (the model interface area of
-`TauCeti.Examples.GaussianModelArea.modelInterfaceArea_two_smul`): the derivative formula
-`∂_w Ψ_i(x) = Σ_{j ≠ i} ⟨w, n_ij⟩ A^m_ij(x)` with `n_01 = −u`. The opposite sign would give
-`+φ(t)`.
+For $`q = 2` the tangent space
+{forward_lean (ns := TauCeti.Examples.GaussianModelMeasureMapTwoCells)}`simplexTangent (Fin 2)` is
+the line through the unit vector $`u = (e_0 - e_1)/\sqrt{2}` ({name}`TauCeti.modelInterfaceNormal`
+at $`1, 0`), and $`\langle z, u\rangle = (z_0 - z_1)/\sqrt{2}`. For $`x = t u` the model cell
+$`x + \Omega^m_0` is the half-line $`\{z \mid \langle z, u\rangle > t\}`, so the measure map is
+$`\Psi(t u) = (\Phi(-t), \Phi(t))`, $`\Phi = \operatorname{cdf}(\operatorname{gaussianReal}(0, 1))`.
+Its derivative along $`u` is $`\partial_u \Psi_0(t u) = -\varphi(t)`, which is $`-A^m_{01}(t u)`
+(the model interface area of
+{name}`TauCeti.Examples.GaussianModelArea.modelInterfaceArea_two_smul`): the derivative formula
+$`\partial_w \Psi_i(x) = \sum_{j \ne i} \langle w, n_{ij}\rangle A^m_{ij}(x)` with $`n_{01} = -u`.
+The opposite sign would give $`+\varphi(t)`.
 -/
 
 public section
@@ -33,14 +39,15 @@ open scoped RealInnerProductSpace
 
 namespace TauCeti.Examples.GaussianModelMeasureMapTwoCells
 
-/-- For two cells, the inner product with the unit vector `u = (e_0 − e_1)/√2` is
-`(z_0 − z_1)/√2`. -/
+/-- For two cells, the inner product with the unit vector $`u = (e_0 - e_1)/\sqrt{2}` is
+$`(z_0 - z_1)/\sqrt{2}`. -/
 theorem inner_modelInterfaceNormal_one_zero (z : simplexTangent (Fin 2)) :
     ⟪z, modelInterfaceNormal 1 0⟫ = (z.val 0 - z.val 1) / √2 := by
   rw [inner_modelInterfaceNormal, inv_mul_eq_div]
 
-/-- For two cells, the model cell `t u + Ω^m_0` is the half-line `{z | t < ⟪z, u⟫}`, the
-preimage of `Ioi t` under `z ↦ ⟪z, u⟫`. -/
+/-- For two cells, the model cell $`t u + \Omega^m_0` is the half-line
+$`\{z \mid t < \langle z, u\rangle\}`, the preimage of {lean}`Ioi t` under
+$`z \mapsto \langle z, u\rangle`. -/
 theorem translatedModelCell_smul_zero (t : ℝ) :
     translatedModelCell (t • modelInterfaceNormal (1 : Fin 2) 0) 0 =
       (fun z => ⟪z, modelInterfaceNormal 1 0⟫) ⁻¹' Ioi t := by
@@ -58,7 +65,7 @@ theorem translatedModelCell_smul_zero (t : ℝ) :
   rw [hu, lt_div_iff₀ h2]
   constructor <;> intro h <;> linarith
 
-/-- `Ψ_0(t u) = Φ(−t)`. -/
+/-- $`\Psi_0(t u) = \Phi(-t)`. -/
 theorem modelMeasureMap_smul_zero (t : ℝ) :
     modelMeasureMap 2 (t • modelInterfaceNormal 1 0) 0 = cdf (gaussianReal 0 1) (-t) := by
   have hu : ‖(modelInterfaceNormal (1 : Fin 2) 0 : simplexTangent (Fin 2))‖ = 1 := by
@@ -71,14 +78,14 @@ theorem modelMeasureMap_smul_zero (t : ℝ) :
     ← measureReal_def, measureReal_Ioi_gaussianReal_eq_cdf 0 one_ne_zero]
   simp
 
-/-- `Ψ_1(t u) = Φ(t)`. -/
+/-- $`\Psi_1(t u) = \Phi(t)`. -/
 theorem modelMeasureMap_smul_one (t : ℝ) :
     modelMeasureMap 2 (t • modelInterfaceNormal 1 0) 1 = cdf (gaussianReal 0 1) t := by
   have h := sum_modelMeasureMap two_pos (t • modelInterfaceNormal (1 : Fin 2) 0)
   rw [Fin.sum_univ_two, modelMeasureMap_smul_zero, cdf_gaussianReal_zero_one_neg] at h
   linarith
 
-/-- **The sign of the derivative.** Along `u`, `∂_u Ψ_0(t u) = −φ(t)`. -/
+/-- *The sign of the derivative.* Along $`u`, $`\partial_u \Psi_0(t u) = -\varphi(t)`. -/
 theorem hasDerivAt_modelMeasureMap_smul_zero (t : ℝ) :
     HasDerivAt (fun s => modelMeasureMap 2 (s • modelInterfaceNormal 1 0) 0)
       (-gaussianPDFReal 0 1 t) t := by

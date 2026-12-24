@@ -10,18 +10,21 @@ public import Mathlib.Tactic.LinearCombination
 public import TauCeti.Algebra.Star.Grading.Clifford
 public import TauCeti.Analysis.Fourier.Winding
 
+set_option doc.verso true
+
 /-!
-# Off-diagonal blocks in the matrix model of `Cl₂`
+# Off-diagonal blocks in the matrix model of $`\operatorname{Cl}_2`
 
-In the matrix model of `Cl₂` in `M₂(ℂ)` (`TauCeti.Clifford₂`), graded by `diag(1, -1)`, an odd
-element `s e₂ + t e₁` maps the even summand to the odd one by multiplication with `t - i s`, which
-is `-i z` for `z = s + i t`. For real `s, t`, the element `s e₁ + t e₂` does so by `s - i t`, the
-complex conjugate of `z`. Also, an identity between sign exponents in `ZMod 2`.
+In the matrix model of $`\operatorname{Cl}_2` in $`M_2(\mathbb{C})` ({forward}`TauCeti.Clifford₂`),
+graded by $`\operatorname{diag}(1, -1)`, an odd element $`s e_2 + t e_1` maps the even summand to
+the odd one by multiplication with $`t - i s`, which is $`-i z` for $`z = s + i t`. For real
+$`s, t`, the element $`s e_1 + t e_2` does so by $`s - i t`, the complex conjugate of $`z`. Also, an
+identity between sign exponents in {lean}`ZMod 2`.
 
-Along the unit circle, `z = s + i t = exp (2 π i x)` for `x` in `UnitAddCircle`, the block
-`t - i s = -i z` of `s e₂ + t e₁` winds once positively around `0`, while the block
-`s - i t = conj z` of `s e₁ + t e₂` has winding number `-1`; the winding numbers are computed with
-`ContinuousMap.windingNumber`.
+Along the unit circle, $`z = s + i t = \exp(2 \pi i x)` for $`x` in {name}`UnitAddCircle`, the block
+$`t - i s = -i z` of $`s e_2 + t e_1` winds once positively around $`0`, while the block
+$`s - i(t) = \operatorname{conj}(z)` of $`s e_1 + t e_2` has winding number $`-1`; the winding
+numbers are computed with {name}`ContinuousMap.windingNumber`.
 -/
 
 public section

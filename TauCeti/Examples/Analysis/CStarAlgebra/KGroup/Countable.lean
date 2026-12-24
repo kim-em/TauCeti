@@ -11,15 +11,17 @@ public import TauCeti.Analysis.Matrix.GeneralLinearGroup.Unitization.Basic
 public import TauCeti.Analysis.Normed.Algebra.Unitization.Separable
 public import TauCeti.LinearAlgebra.Matrix.ProjectionMonoid.Unitization.Basic
 
-/-!
-# The `K`-groups of a separable C⋆-algebra are countable
+set_option doc.verso true
 
-The unitization of a separable C⋆-algebra `A` is separable (`Unitization.instSeparableSpace`).
-Hence its projection `K₀`-group and its stable component group are countable
-(`TauCeti.ProjectionKZero.instCountableOfSeparableSpace` and
-`TauCeti.StableComponentGroup.instCountableOfSeparableSpace`), and so are their subgroups
-`TauCeti.UnitizationKZero ℂ A` and `TauCeti.UnitizationKOne ℂ A`. Instance search finds both
-facts, with no further declaration; these examples check it.
+/-!
+# The $`K`-groups of a separable C⋆-algebra are countable
+
+The unitization of a separable C⋆-algebra $`A` is separable
+({name}`Unitization.instSeparableSpace`). Hence its projection $`K_0`-group and its stable component
+group are countable ({name}`TauCeti.ProjectionKZero.instCountableOfSeparableSpace` and
+{name}`TauCeti.StableComponentGroup.instCountableOfSeparableSpace`), and so are their subgroups
+{name}`TauCeti.UnitizationKZero` and {name}`TauCeti.UnitizationKOne`, applied to $`\mathbb{C}` and
+$`A`. Instance search finds both facts, with no further declaration; these examples check it.
 -/
 
 public section

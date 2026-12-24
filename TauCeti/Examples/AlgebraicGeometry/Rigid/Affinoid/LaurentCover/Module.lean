@@ -7,12 +7,14 @@ module
 
 public import TauCeti.AlgebraicGeometry.Rigid.Affinoid.LaurentCover.Module
 
+set_option doc.verso true
+
 /-!
 # Algebraic module checks for the Laurent cover
 
-Exercise module gluing on the countable free module and on arbitrary quotient modules.
-These do not require a Banach norm or flatness of the module. A nonzero single-coordinate
-vector `Finsupp.single i a` remains detectable on the cover, and module maps preserve the
+Exercise module gluing on the countable free module and on arbitrary quotient modules. These do not
+require a Banach norm or flatness of the module. A nonzero single-coordinate vector
+{name}`Finsupp.single` $`i` $`a` remains detectable on the cover, and module maps preserve the
 augmentation.
 -/
 

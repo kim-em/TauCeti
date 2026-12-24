@@ -8,20 +8,24 @@ module
 public import TauCeti.AlgebraicTopology.UniversalCover.Torus.LoopSpace
 public import TauCeti.Topology.MappingSpace.FreeLoop
 
+set_option doc.verso true
+
 /-!
 # Checks of the cotangent criterion on tori
 
-The cotangent criterion of Barraud–Damian–Humilière–Oancea (Proposition 5.9) asks for a class in
-the kernel of the map `i_{Q*}` induced by the constant loops `i_Q : Q → 𝓛₀Q`. For the torus
-`Tʳ = Fin r → Circle`, `i_Q` is a homotopy equivalence, so the criterion has nothing to detect
-there. This file checks the three steps of that argument.
+The cotangent criterion of Barraud–Damian–Humilière–Oancea (Proposition 5.9) asks for a class in the
+kernel of the map $`i_{Q^*}` induced by the constant loops $`i_Q : Q \to \mathcal{L}_0Q`. For the
+torus $`T^r` = {forward_lean}`Fin r → Circle`, $`i_Q` is a homotopy equivalence, so the criterion
+has nothing to detect there. This file checks the three steps of that argument.
 
-* `𝓛₀Tʳ ≅ Tʳ × Ω₀Tʳ`: a contractible free loop in the topological group `Tʳ` is its value at `1`
-  times a contractible loop at `1` (`TauCeti.contractibleLoopsGroupHomeomorph`).
-* `Ω₀Tʳ` is contractible: through the covering `ℝʳ → Tʳ` it is the loop space of `ℝʳ`
-  (`Circle.contractibleSpace_pathComponent_refl_pi`).
-* So evaluation at `1` is a homotopy equivalence `𝓛₀Tʳ ≃ₕ Tʳ` whose homotopy inverse is the
-  inclusion `i_Q` of the constant loops (`TauCeti.contractibleLoopsGroupHomotopyEquiv`).
+* $`\mathcal{L}_0T^r \cong T^r \times \Omega_0T^r`: a contractible free loop in the topological
+  group $`T^r` is its value at $`1` times a contractible loop at $`1`
+  ({name}`TauCeti.contractibleLoopsGroupHomeomorph`).
+* $`\Omega_0T^r` is contractible: through the covering $`\mathbb{R}^r \to T^r` it is the loop space
+  of $`\mathbb{R}^r` ({name}`Circle.contractibleSpace_pathComponent_refl_pi`).
+* So evaluation at $`1` is a homotopy equivalence $`\mathcal{L}_0T^r \simeq_h T^r` whose homotopy
+  inverse is the inclusion $`i_Q` of the constant loops
+  ({name}`TauCeti.contractibleLoopsGroupHomotopyEquiv`).
 
 ## References
 

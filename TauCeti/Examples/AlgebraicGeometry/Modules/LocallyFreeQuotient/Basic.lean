@@ -8,12 +8,15 @@ module
 public import TauCeti.AlgebraicGeometry.Modules.Differentials.LocallyFreeQuotient.Basic
 public import Mathlib.AlgebraicGeometry.AffineSpace
 
+set_option doc.verso true
+
 /-!
 # Checks for locally free quotients of the differentials
 
-For the affine line `𝔸¹_k` over a field `k`, `Ω_{𝔸¹/k}` admits a locally free quotient of rank `1`
-(the identity of `𝒪·dx`, as `𝔸¹_k` is smooth of relative dimension `1`), but none of rank `2`:
-the fibre of `Ω_{𝔸¹/k}` at any point is one-dimensional.
+For the affine line $`\mathbb{A}^1_k` over a field $`k`, $`\Omega_{\mathbb{A}^1/k}` admits a locally
+free quotient of rank $`1` (the identity of $`\mathcal{O}\cdot dx`, as $`\mathbb{A}^1_k` is smooth
+of relative dimension $`1`), but none of rank $`2`: the fibre of $`\Omega_{\mathbb{A}^1/k}` at any
+point is one-dimensional.
 -/
 
 public section

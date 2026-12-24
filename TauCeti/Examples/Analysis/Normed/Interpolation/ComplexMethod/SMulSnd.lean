@@ -6,26 +6,32 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Normed.Interpolation.ComplexMethod.SMulSnd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for doubling the second endpoint norm of a complex interpolation couple
 
-The couple `(ℂ, ℂ)` with the norm of the second endpoint doubled, `(refl ℂ ℂ).smulSnd c` for
-the unit `c = 2`, has the interpolation norm `2 ^ θ |z|`
-(`TauCeti.CompatibleCouple.ComplexMethodSpace.norm_refl_smulSnd`). At `θ = 1/4` and `z = 1` the
-norm is `2 ^ (1/4)`, strictly smaller than the value `2 ^ (3/4)` that weighting the second
-endpoint by `1 - θ` instead of `θ` would give.
+The couple $`(\mathbb{C}, \mathbb{C})` with the norm of the second endpoint doubled,
+{forward_lean (ns := TauCeti.CompatibleCouple)}`(refl ℂ ℂ).smulSnd c` for the unit $`c = 2`, has the
+interpolation norm $`2^{\theta} |z|`
+({name}`TauCeti.CompatibleCouple.ComplexMethodSpace.norm_refl_smulSnd`). At $`\theta = 1/4` and
+$`z = 1` the norm is $`2^{1/4}`, strictly smaller than the value $`2^{3/4}` that weighting the
+second endpoint by $`1 - \theta` instead of $`\theta` would give.
 
-The function `2 ^ (θ - z)` times the Gaussian `exp (δ (z - θ)²)` pins this direction. On the
-doubled couple the factor `2 ^ (θ - z)` balances the two boundary lines: its boundary values have
-norm `2 ^ θ` in the first endpoint on `re z = 0`, and norm `2 · 2 ^ (θ - 1) = 2 ^ θ` in the doubled
-second endpoint on `re z = 1`, while the constant function `1` has the unbalanced boundary norms
-`1` and `2`. Damped by the Gaussian (`TauCeti.Complex.HadamardThreeLines.stripGaussian`), it is
-an admissible function with value `1` at `θ` and boundary norms `exp (δ (θ² - t²)) 2 ^ θ` and
-`exp (δ ((1 - θ)² - t²)) 2 ^ θ`, which tend to `2 ^ θ` as `δ` decreases to `0`. This bounds the
-interpolation norm of `1` by `2 ^ θ` directly, without the rescaling isomorphism
-`TauCeti.CompatibleCouple.ComplexMethodSpace.smulSndEquiv` behind
-`TauCeti.CompatibleCouple.ComplexMethodSpace.norm_refl_smulSnd`.
+The function $`2^{\theta - z}` times the Gaussian $`\exp (\delta (z - \theta)^2)` pins this
+direction. On the doubled couple the factor $`2^{\theta - z}` balances the two boundary lines: its
+boundary values have norm $`2^{\theta}` in the first endpoint on $`\operatorname{re} z = 0`, and
+norm $`2 \cdot 2^{\theta - 1} = 2^{\theta}` in the doubled second endpoint on
+$`\operatorname{re} z = 1`, while the constant function $`1` has the unbalanced boundary norms $`1`
+and $`2`. Damped by the Gaussian ({name}`TauCeti.Complex.HadamardThreeLines.stripGaussian`), it is
+an admissible function with value $`1` at $`\theta` and boundary norms
+$`\exp (\delta (\theta^2 - t^2)) 2^{\theta}` and $`\exp (\delta ((1 - \theta)^2 - t^2)) 2^{\theta}`,
+which tend to $`2^{\theta}` as $`\delta` decreases to $`0`. This bounds the interpolation norm of
+$`1` by $`2^{\theta}` directly, without the rescaling isomorphism
+{name}`TauCeti.CompatibleCouple.ComplexMethodSpace.smulSndEquiv` behind
+{name}`TauCeti.CompatibleCouple.ComplexMethodSpace.norm_refl_smulSnd`.
 -/
 
 public section
@@ -55,37 +61,38 @@ example : ∃ u : ((refl ℂ ℂ).smulSnd (Units.mk0 2 two_ne_zero)).ComplexMeth
 example : (2 : ℝ) ^ (1 / 4 : ℝ) < 2 ^ (3 / 4 : ℝ) :=
   Real.rpow_lt_rpow_of_exponent_lt one_lt_two (by norm_num)
 
-/-! ### The function `2 ^ (θ - z)` times the Gaussian pins the direction -/
+/-! ## The function $`2^{\theta - z}` times the Gaussian pins the direction -/
 
 namespace TauCeti.ComplexMethodSMulSndChecks
 
-/-- The bounded continuous function `t ↦ 2 ^ (θ - i t)`. It gives the boundary values of
-`z ↦ 2 ^ (θ - z)` on the line `re z = 0` in the first endpoint, and on the line `re z = 1`, where
-`2 ^ (θ - z)` is `2 ^ (θ - 1 - i t)`, in the doubled second endpoint. -/
+/-- The bounded continuous function $`t \mapsto 2^{\theta - i t}`. It gives the boundary values of
+$`z \mapsto 2^{\theta - z}` on the line {forward_lean}`re z = 0` in the first endpoint, and on the
+line {forward_lean}`re z = 1`, where $`2^{\theta - z}` is $`2^{\theta - 1 - i t}`, in the doubled
+second endpoint. -/
 noncomputable def twoCpowTrace (θ : ℝ) : ℝ →ᵇ ℂ :=
   .ofNormedAddCommGroup (fun t => (2 : ℂ) ^ ((θ : ℂ) - t * I))
     ((continuous_const.sub (continuous_ofReal.mul continuous_const)).const_cpow
       (Or.inl two_ne_zero)) (2 ^ θ) fun t => by
       simpa using (norm_natCast_cpow_of_pos (n := 2) two_pos ((θ : ℂ) - t * I)).le
 
-/-- The value of `twoCpowTrace θ` at `t` is `2 ^ (θ - i t)`. -/
+/-- The value of {lean}`twoCpowTrace θ` at {lean}`t` is $`2^{\theta - i t}`. -/
 @[simp]
 theorem twoCpowTrace_apply (θ t : ℝ) : twoCpowTrace θ t = (2 : ℂ) ^ ((θ : ℂ) - t * I) :=
   (rfl)
 
-/-- The boundary values of `2 ^ (θ - z)` have constant modulus `2 ^ θ`. -/
+/-- The boundary values of $`2^{\theta - z}` have constant modulus $`2^{\theta}`. -/
 private theorem norm_twoCpowTrace_apply (θ t : ℝ) : ‖twoCpowTrace θ t‖ = 2 ^ θ := by
   simpa using norm_natCast_cpow_of_pos (n := 2) two_pos ((θ : ℂ) - t * I)
 
-/-- The supremum norm of the boundary values of `2 ^ (θ - z)` is `2 ^ θ`. -/
+/-- The supremum norm of the boundary values of $`2^{\theta - z}` is $`2^{\theta}`. -/
 private theorem norm_twoCpowTrace (θ : ℝ) : ‖twoCpowTrace θ‖ = 2 ^ θ :=
   le_antisymm ((BoundedContinuousFunction.norm_le (by positivity)).2 fun t =>
       (norm_twoCpowTrace_apply θ t).le)
     ((norm_twoCpowTrace_apply θ 0).symm.trans_le (BoundedContinuousFunction.norm_coe_le_norm _ 0))
 
-/-- The function `z ↦ 2 ^ (θ - z)`, times the element `1` of the ambient space, is a
-bounded-boundary strip function of the couple `(ℂ, 2 ℂ)`, with the same boundary values
-`t ↦ 2 ^ (θ - i t)` read in either endpoint. -/
+/-- The function $`z \mapsto 2^{\theta - z}`, times the element $`1` of the ambient space, is a
+bounded-boundary strip function of the couple $`(\mathbb{C}, 2 \mathbb{C})`, with the same boundary
+values $`t \mapsto 2^{\theta - i t}` read in either endpoint. -/
 private theorem isBoundedStripFunction_two_cpow (θ : ℝ) :
     ((refl ℂ ℂ).smulSnd (Units.mk0 2 two_ne_zero)).IsBoundedStripFunction
       (fun z => (2 : ℂ) ^ ((θ : ℂ) - z) •
@@ -131,7 +138,7 @@ example : ((refl ℂ ℂ).smulSnd (Units.mk0 2 two_ne_zero)).IsBoundedStripFunct
     simp [Units.smul_def]
   simpa [interFst_apply, interSnd_apply] using IsBoundedStripFunction.const ⟨_, hx⟩
 
-/-- **The function `2 ^ (θ - z)` times the Gaussian.** For `δ > 0`, the function
+/-- *The function `2 ^ (θ - z)` times the Gaussian.* For `δ > 0`, the function
 `exp (δ (z - θ)²) 2 ^ (θ - z)` is admissible for the doubled couple `(ℂ, 2 ℂ)`, and its boundary
 values have norms `exp (δ (θ² - t²)) 2 ^ θ` on `re z = 0` and
 `exp (δ ((1 - θ)² - t²)) 2 ^ θ` on `re z = 1`, read in the endpoints. -/

@@ -10,35 +10,38 @@ public import Mathlib.LinearAlgebra.Matrix.Notation
 public import TauCeti.Analysis.ODE.Propagator
 import TauCeti.Analysis.Normed.Algebra.NilpotentExponential
 import Mathlib.Tactic.FinCases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples of the propagator: time ordering and continuous dependence on the coefficient
 
 ## Time ordering
 
-On `ℝ²`, with matrices acting through `Matrix.toEuclideanCLM`, take the nilpotent matrices
-`A = [[0, 1], [0, 0]]` and `B = [[0, 0], [1, 0]]` and the coefficient `P` equal to `A` on `(-∞, 1)`
-and to `B` on `[1, ∞)`. The propagator from `0` to `2` is the time-ordered product
-`N_P(2, 0) = exp B ∘ exp A = [[1, 1], [1, 2]]`: by the cocycle identity it is
-`N_P(2, 1) ∘ N_P(1, 0)`, and each factor is the exponential of a constant coefficient, since `P` is
-`A` almost everywhere on `[0, 1]` and `B` on `(1, 2]`. As `A² = B² = 0`, `exp A = 1 + A` and
-`exp B = 1 + B`.
+On $`\mathbb{R}^2`, with matrices acting through {name}`Matrix.toEuclideanCLM`, take the nilpotent
+matrices $`A = [[0, 1], [0, 0]]` and $`B = [[0, 0], [1, 0]]` and the coefficient $`P` equal to $`A`
+on $`(-\infty, 1)` and to $`B` on $`[1, \infty)`. The propagator from $`0` to $`2` is the
+time-ordered product $`N_P(2, 0) = \exp B \circ \exp A = [[1, 1], [1, 2]]`: by the cocycle identity
+it is $`N_P(2, 1) \circ N_P(1, 0)`, and each factor is the exponential of a constant coefficient,
+since $`P` is $`A` almost everywhere on $`[0, 1]` and $`B` on $`(1, 2]`. As $`A^2 = B^2 = 0`,
+$`\exp A = 1 + A` and $`\exp B = 1 + B`.
 
-The reversed product `exp A ∘ exp B = [[2, 1], [1, 1]]` differs, and so does the exponential of
-the integral `∫₀² P = A + B`: `exp (A + B)` commutes with `A + B`, while `[[1, 1], [1, 2]]` does
-not.
+The reversed product $`\exp A \circ \exp B = [[2, 1], [1, 1]]` differs, and so does the exponential
+of the integral $`\int_0^2 P = A + B`: $`\exp (A + B)` commutes with $`A + B`, while
+$`[[1, 1], [1, 2]]` does not.
 
 ## Continuous dependence on the coefficient
 
-For the scalar constant coefficients `p = 0` and `p′ = 1` on `[0, 1]`, the propagators from `0` to
-`1` are `1` and `e`, and the bound
-`‖N_{p′}(1, 0) − N_p(1, 0)‖ ≤ ‖p′ − p‖_{L¹} exp(‖p′‖_{L¹} + ‖p‖_{L¹})` of
-`TauCeti.norm_propagator_sub_propagator_le` reads `e − 1 ≤ e`
-(`TauCeti.Examples.Propagator.norm_propagator_one_sub_propagator_zero`). For `P′ = P` the
-right-hand side of that bound is `0`
-(`TauCeti.Examples.Propagator.integral_norm_sub_self_mul_exp_eq_zero`), and coefficients that
-agree almost everywhere on the interval between `s` and `t` have the same propagator `N(t, s)`
-(`TauCeti.propagator_congr_ae`).
+For the scalar constant coefficients $`p = 0` and $`p' = 1` on $`[0, 1]`, the propagators from $`0`
+to $`1` are $`1` and $`e`, and the bound
+$`\|N_{p'}(1, 0) - N_p(1, 0)\| \le \|p' - p\|_{L^1} \exp(\|p'\|_{L^1} + \|p\|_{L^1})` of
+{name}`TauCeti.norm_propagator_sub_propagator_le` reads $`e - 1 \le e`
+({forward}`TauCeti.Examples.Propagator.norm_propagator_one_sub_propagator_zero`). For $`P' = P` the
+right-hand side of that bound is $`0`
+({forward}`TauCeti.Examples.Propagator.integral_norm_sub_self_mul_exp_eq_zero`), and coefficients
+that agree almost everywhere on the interval between $`s` and $`t` have the same propagator
+$`N(t, s)` ({name}`TauCeti.propagator_congr_ae`).
 -/
 
 public section
@@ -47,19 +50,19 @@ open MeasureTheory Set NormedSpace
 
 namespace TauCeti.Examples.Propagator
 
-/-- The matrix `[[0, 1], [0, 0]]` as an operator on `ℝ²`. -/
+/-- The matrix $`[[0, 1], [0, 0]]` as an operator on $`\mathbb{R}^2`. -/
 noncomputable abbrev opA : EuclideanSpace ℝ (Fin 2) →L[ℝ] EuclideanSpace ℝ (Fin 2) :=
   Matrix.toEuclideanCLM (𝕜 := ℝ) !![0, 1; 0, 0]
 
-/-- The matrix `[[0, 0], [1, 0]]` as an operator on `ℝ²`. -/
+/-- The matrix $`[[0, 0], [1, 0]]` as an operator on $`\mathbb{R}^2`. -/
 noncomputable abbrev opB : EuclideanSpace ℝ (Fin 2) →L[ℝ] EuclideanSpace ℝ (Fin 2) :=
   Matrix.toEuclideanCLM (𝕜 := ℝ) !![0, 0; 1, 0]
 
-/-- The coefficient equal to `A` on `(-∞, 1)` and to `B` on `[1, ∞)`. -/
+/-- The coefficient equal to $`A` on $`(-\infty, 1)` and to $`B` on $`[1, \infty)`. -/
 noncomputable abbrev coeff (r : ℝ) : EuclideanSpace ℝ (Fin 2) →L[ℝ] EuclideanSpace ℝ (Fin 2) :=
   opB + (Iio 1).indicator (fun _ ↦ opA - opB) r
 
-/-- A square-zero matrix acts with exponential `1 + M`. -/
+/-- A square-zero matrix acts with exponential $`1 + M`. -/
 private theorem exp_toEuclideanCLM {n : Type*} [Fintype n] [DecidableEq n] {M : Matrix n n ℝ}
     (hM : M * M = 0) :
     exp (Matrix.toEuclideanCLM (𝕜 := ℝ) M) = Matrix.toEuclideanCLM (𝕜 := ℝ) (1 + M) := by
@@ -79,12 +82,12 @@ private theorem exp_opB : exp opB = Matrix.toEuclideanCLM (𝕜 := ℝ) !![1, 0;
   rw [opB, exp_toEuclideanCLM (by ext i j; fin_cases i <;> fin_cases j <;> simp)]
   simp [Matrix.one_fin_two]
 
-/-- The coefficient `P` is integrable on `[0, 2]`. -/
+/-- The coefficient $`P` is integrable on $`[0, 2]`. -/
 theorem integrableOn_coeff : IntegrableOn coeff (Icc 0 2) :=
   (integrableOn_const (C := opB) measure_Icc_lt_top.ne).add
     ((integrableOn_const (C := opA - opB) measure_Icc_lt_top.ne).indicator measurableSet_Iio)
 
-/-- **The propagator is time-ordered**: `N_P(2, 0) = exp B ∘ exp A = [[1, 1], [1, 2]]`. -/
+/-- *The propagator is time-ordered*: $`N_P(2, 0) = \exp B \circ \exp A = [[1, 1], [1, 2]]`. -/
 theorem propagator_coeff_two_zero :
     propagator coeff 2 0 = Matrix.toEuclideanCLM (𝕜 := ℝ) !![1, 1; 1, 2] := by
   have h₁ : propagator coeff 1 0 = exp opA := by
@@ -104,20 +107,20 @@ theorem propagator_coeff_two_zero :
     ⟨le_rfl, zero_le_two⟩ ⟨zero_le_two, le_rfl⟩, h₁, h₂, exp_opA, exp_opB, toEuclideanCLM_comp]
   norm_num [Matrix.mul_fin_two]
 
-/-- The reversed product is `exp A ∘ exp B = [[2, 1], [1, 1]]`. -/
+/-- The reversed product is $`\exp A \circ \exp B = [[2, 1], [1, 1]]`. -/
 theorem exp_opA_comp_exp_opB :
     exp opA ∘L exp opB = Matrix.toEuclideanCLM (𝕜 := ℝ) !![2, 1; 1, 1] := by
   rw [exp_opA, exp_opB, toEuclideanCLM_comp]
   norm_num [Matrix.mul_fin_two]
 
-/-- The propagator differs from the reversed product `exp A ∘ exp B`. -/
+/-- The propagator differs from the reversed product $`\exp A \circ \exp B`. -/
 theorem exp_opA_comp_exp_opB_ne_propagator : exp opA ∘L exp opB ≠ propagator coeff 2 0 := by
   rw [exp_opA_comp_exp_opB, propagator_coeff_two_zero, Ne, EmbeddingLike.apply_eq_iff_eq]
   intro h
   simpa using congrFun (congrFun h 0) 0
 
-/-- The propagator `N_P(2, 0)` differs from the exponential `exp (A + B)` of the integral
-`∫₀² P = A + B` of the coefficient. -/
+/-- The propagator $`N_P(2, 0)` differs from the exponential $`\exp (A + B)` of the integral
+$`\int_0^2 P = A + B` of the coefficient. -/
 theorem exp_opA_add_opB_ne_propagator : exp (opA + opB) ≠ propagator coeff 2 0 := by
   intro h
   have hc := ((Commute.refl (opA + opB)).exp_right).eq
@@ -125,8 +128,9 @@ theorem exp_opA_add_opB_ne_propagator : exp (opA + opB) ≠ propagator coeff 2 0
   simp only [← map_mul, EmbeddingLike.apply_eq_iff_eq] at hc
   simpa [Matrix.mul_fin_two] using congrFun (congrFun hc 0) 1
 
-/-- For the scalar coefficients `0` and `1` on `ℝ`, the propagators from `0` to `1` differ by
-`e − 1`, and the right-hand side of `TauCeti.norm_propagator_sub_propagator_le` is `e`. -/
+/-- For the scalar coefficients $`0` and $`1` on $`\mathbb{R}`, the propagators from $`0` to $`1`
+differ by $`e - 1`, and the right-hand side of {name}`TauCeti.norm_propagator_sub_propagator_le` is
+$`e`. -/
 theorem norm_propagator_one_sub_propagator_zero :
     ‖propagator (fun _ ↦ (1 : ℝ →L[ℝ] ℝ)) 1 0 - propagator (fun _ ↦ (0 : ℝ →L[ℝ] ℝ)) 1 0‖ =
         Real.exp 1 - 1 ∧
@@ -140,7 +144,8 @@ theorem norm_propagator_one_sub_propagator_zero :
   simpa [h1, norm_smul, abs_of_nonneg he] using
     congrArg norm (sub_smul (Real.exp 1) 1 (1 : ℝ →L[ℝ] ℝ)).symm
 
-/-- For `P′ = P` the right-hand side of `TauCeti.norm_propagator_sub_propagator_le` is `0`. -/
+/-- For $`P' = P` the right-hand side of {name}`TauCeti.norm_propagator_sub_propagator_le` is $`0`.
+-/
 theorem integral_norm_sub_self_mul_exp_eq_zero {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] (P : ℝ → E →L[ℝ] E) (t s : ℝ) :
     |∫ u in s..t, ‖P u - P u‖| * Real.exp (|∫ u in s..t, ‖P u‖| + |∫ u in s..t, ‖P u‖|) = 0 := by

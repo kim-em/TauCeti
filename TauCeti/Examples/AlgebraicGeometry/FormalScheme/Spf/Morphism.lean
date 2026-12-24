@@ -10,13 +10,15 @@ public import TauCeti.RingTheory.AdicRing.Padic
 public import TauCeti.RingTheory.AdicRing.Quotient
 public import Mathlib.Topology.Instances.ZMod
 
+set_option doc.verso true
+
 /-!
 # Examples of morphisms of formal spectra
 
 Evaluation at distinct scalars gives distinct formal-spectrum morphisms, including over
 nonreduced coefficient rings. The global-section formula retains the coordinate being
 evaluated. The examples also exercise composition, the empty formal spectrum and reduction
-from a nondiscrete ring of `p`-adic integers to its residue ring.
+from a nondiscrete ring of $`p`-adic integers to its residue ring.
 -/
 
 public section

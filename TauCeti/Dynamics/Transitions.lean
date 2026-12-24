@@ -19,8 +19,10 @@ For a topologically transitive monoid action on a compact uniform space and any 
 finite set of times suffices to connect the $`U`-neighborhoods of arbitrary pairs of points
 ({forward}`MulAction.exists_finite_transitions`). Neither continuity of the action nor an order on
 the monoid is needed. For the action by the iterates of a map, these times have a common
-natural-number bound ({forward}`MulAction.exists_bounded_iterate_transitions`). The `_of_metric`
-forms state both results for balls of a positive radius in a compact pseudometric space.
+natural-number bound ({forward}`MulAction.exists_bounded_iterate_transitions`). The forms
+{forward}`MulAction.exists_finite_transitions_of_metric` and
+{forward}`MulAction.exists_bounded_iterate_transitions_of_metric` state both results for balls of a
+positive radius in a compact pseudometric space.
 -/
 
 public section

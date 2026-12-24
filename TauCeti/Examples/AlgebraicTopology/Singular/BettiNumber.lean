@@ -7,21 +7,24 @@ module
 
 public import TauCeti.AlgebraicTopology.Singular.Sphere
 
+set_option doc.verso true
+
 /-!
 # Betti numbers of small spaces
 
-The Betti number `bettiNumber k X j` is the dimension of `Hⱼ(X; k)`. These examples read it off on
-a few small spaces over a division ring.
+The Betti number $`\operatorname{bettiNumber}(k, X, j)` is the dimension of $`H_j(X; k)`. These
+examples read it off on a few small spaces over a division ring.
 
-A point has Betti numbers `1, 0, 0, …`. The circle and the punctured plane `ℝ² ∖ {0}`, which
-deformation retracts onto it, both have first Betti number `1`, while the closed disc, which is
-contractible, has first Betti number `0`. These are instances of
-`TauCeti.finrank_singularHomology₀_eq_one`, `TauCeti.bettiNumber_eq_zero_of_contractibleSpace`,
-`TauCeti.bettiNumber_sphere` and `TauCeti.bettiNumber_compl_singleton`.
+A point has Betti numbers $`1, 0, 0, \ldots`. The circle and the punctured plane
+$`\mathbb{R}^2 \setminus \{0\}`, which deformation retracts onto it, both have first Betti number
+$`1`, while the closed disc, which is contractible, has first Betti number $`0`. These are instances
+of {name}`TauCeti.finrank_singularHomology₀_eq_one`,
+{name}`TauCeti.bettiNumber_eq_zero_of_contractibleSpace`, {name}`TauCeti.bettiNumber_sphere` and
+{name}`TauCeti.bettiNumber_compl_singleton`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 2.1, Proposition 2.7 and Corollary 2.14.
+* A. Hatcher, _Algebraic Topology_, Section 2.1, Proposition 2.7 and Corollary 2.14.
 -/
 
 public section

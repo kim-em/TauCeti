@@ -8,12 +8,15 @@ module
 import Mathlib.Data.ZMod.Basic
 import TauCeti.Algebra.Polynomial.Module.Basic
 
+set_option doc.verso true
+
 /-!
 # Coefficients of polynomial modules: checks
 
-Over `ℤ`, the module `ℤ/2` is killed by `2`. The polynomial `2q + 1` has degree one, but its
-coefficient `2` in degree one kills the element `q` of the polynomial module of `ℤ/2`. So the top
-coefficient formula puts the top coefficient of `(2q + 1) • q` in degree `0 + 1`, not `1 + 1`.
+Over $`\mathbb{Z}`, the module $`\mathbb{Z}/2` is killed by $`2`. The polynomial $`2q + 1` has
+degree one, but its coefficient $`2` in degree one kills the element $`q` of the polynomial module
+of $`\mathbb{Z}/2`. So the top coefficient formula puts the top coefficient of $`(2q + 1) \cdot q`
+in degree $`0 + 1`, not $`1 + 1`.
 -/
 
 public section

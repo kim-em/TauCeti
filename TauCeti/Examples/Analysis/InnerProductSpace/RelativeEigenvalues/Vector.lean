@@ -8,15 +8,19 @@ module
 public import TauCeti.Analysis.InnerProductSpace.RelativeEigenvalues.Vector
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 
-/-!
-# Examples: eigenvalue vectors relative to a non-standard metric on `ℂ²`
+set_option doc.verso true
 
-On `ℂ²` take the Hermitian forms `h = diag(2, 1)` and `a = diag(2, 3)`, that is
-`h(u, v) = 2 ū₁ v₁ + ū₂ v₂` and `a(u, v) = 2 ū₁ v₁ + 3 ū₂ v₂`. The family `(e₁/√2, e₂)` is
-`h`-orthonormal, with `a(b₁, b₁) = 1` and `a(b₂, b₂) = 3`, so `μ = (1, 3)` and its reordering
-`(3, 1)` are eigenvalue vectors of `a` relative to `h`, and the decreasingly sorted one is
-`(3, 1)`. The Euclidean basis `(e₁, e₂)` has `h(e₁, e₁) = 2` and is not `h`-orthonormal: the
-Euclidean eigenvalues `(2, 3)` of `a` are not an eigenvalue vector relative to `h`.
+/-!
+# Examples: eigenvalue vectors relative to a non-standard metric on $`\mathbb{C}^2`
+
+On $`\mathbb{C}^2` take the Hermitian forms $`h = \operatorname{diag}(2, 1)` and
+$`a = \operatorname{diag}(2, 3)`, that is $`h(u, v) = 2 \bar{u}_1 v_1 + \bar{u}_2 v_2` and
+$`a(u, v) = 2 \bar{u}_1 v_1 + 3 \bar{u}_2 v_2`. The family $`(e_1/\sqrt{2}, e_2)` is
+$`h`-orthonormal, with $`a(b_1, b_1) = 1` and $`a(b_2, b_2) = 3`, so $`\mu = (1, 3)` and its
+reordering $`(3, 1)` are eigenvalue vectors of $`a` relative to $`h`, and the decreasingly sorted
+one is $`(3, 1)`. The Euclidean basis $`(e_1, e_2)` has $`h(e_1, e_1) = 2` and is not
+$`h`-orthonormal: the Euclidean eigenvalues $`(2, 3)` of $`a` are not an eigenvalue vector relative
+to $`h`.
 -/
 
 public section
@@ -27,7 +31,7 @@ namespace TauCeti.RelEigenvalueVectorExamples
 
 local notation "ℂ²" => EuclideanSpace ℂ (Fin 2)
 
-/-- The diagonal Hermitian form `(u, v) ↦ ∑ᵢ dᵢ ūᵢ vᵢ` on `ℂ²`. -/
+/-- The diagonal Hermitian form $`(u, v) \mapsto \sum_i d_i \bar{u}_i v_i` on $`\mathbb{C}^2`. -/
 noncomputable abbrev diagForm (d : Fin 2 → ℝ) : ℂ² →ₗ⋆[ℂ] ℂ² →ₗ[ℂ] ℂ :=
   LinearMap.mk₂'ₛₗ (starRingEnd ℂ) (RingHom.id ℂ)
     (fun u v ↦ ∑ i, (starRingEnd ℂ) (u i) * (d i * v i))
@@ -42,11 +46,11 @@ theorem diagForm_apply (d : Fin 2 → ℝ) (u v : ℂ²) :
       (starRingEnd ℂ) (u 1) * (d 1 * v 1) := by
   simp [diagForm, Fin.sum_univ_two]
 
-/-- The reindexing of `Fin (finrank ℂ ℂ²)` by `Fin 2`. -/
+/-- The reindexing of {lean}`Fin (finrank ℂ ℂ²)` by {lean}`Fin 2`. -/
 noncomputable abbrev e : Fin (finrank ℂ ℂ²) ≃ Fin 2 := finCongr finrank_euclideanSpace_fin
 
-/-- **`μ = (1, 3)` is an eigenvalue vector of `diag(2, 3)` relative to `diag(2, 1)`**, through
-the `h`-orthonormal family `(e₁/√2, e₂)`. -/
+/-- *$`\mu = (1, 3)` is an eigenvalue vector of $`\operatorname{diag}(2, 3)` relative to
+$`\operatorname{diag}(2, 1)`*, through the $`h`-orthonormal family $`(e_1/\sqrt{2}, e_2)`. -/
 theorem isRelEigenvalueVector_one_three :
     IsRelEigenvalueVector (diagForm ![2, 1] · ·) (diagForm ![2, 3] · ·) (![1, 3] ∘ e) := by
   refine (isRelEigenvalueVector_def _ _ _).2
@@ -61,7 +65,7 @@ theorem isRelEigenvalueVector_one_three :
   fin_cases i <;> fin_cases j <;>
     simp [← mul_assoc, Complex.conj_ofReal, hs]
 
-/-- Eigenvalue vectors are closed under reordering: `(3, 1)` qualifies too. -/
+/-- Eigenvalue vectors are closed under reordering: $`(3, 1)` qualifies too. -/
 theorem isRelEigenvalueVector_three_one :
     IsRelEigenvalueVector (diagForm ![2, 1] · ·) (diagForm ![2, 3] · ·) (![3, 1] ∘ e) := by
   have h := isRelEigenvalueVector_one_three.comp_perm (e.trans ((Equiv.swap 0 1).trans e.symm))
@@ -70,7 +74,7 @@ theorem isRelEigenvalueVector_three_one :
   obtain ⟨i, rfl⟩ := e.symm.surjective i
   fin_cases i <;> simp
 
-/-- **The sorted eigenvalue vector is `(3, 1)`**: it is the only decreasing eigenvalue vector of
+/-- *The sorted eigenvalue vector is `(3, 1)`*: it is the only decreasing eigenvalue vector of
 `diag(2, 3)` relative to `diag(2, 1)`. -/
 example {μ : Fin (finrank ℂ ℂ²) → ℝ}
     (hμ : IsRelEigenvalueVector (diagForm ![2, 1] · ·) (diagForm ![2, 3] · ·) μ)
@@ -80,7 +84,7 @@ example {μ : Fin (finrank ℂ ℂ²) → ℝ}
   obtain ⟨j, rfl⟩ := e.symm.surjective j
   fin_cases i <;> fin_cases j <;> simp_all [Fin.le_def]
 
-/-- **The Euclidean eigenvalues do not qualify.** The Euclidean basis is not `h`-orthonormal, and
+/-- *The Euclidean eigenvalues do not qualify.* The Euclidean basis is not `h`-orthonormal, and
 `(2, 3)` is not a reordering of `(1, 3)`, so it is not an eigenvalue vector relative to `h`. -/
 example :
     ¬ IsRelEigenvalueVector (diagForm ![2, 1] · ·) (diagForm ![2, 3] · ·) (![2, 3] ∘ e) := by

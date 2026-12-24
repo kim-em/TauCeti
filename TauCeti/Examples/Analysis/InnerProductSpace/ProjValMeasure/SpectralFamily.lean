@@ -9,24 +9,35 @@ public import TauCeti.Analysis.InnerProductSpace.ProjValMeasure.SpectralFamily
 public import TauCeti.Analysis.InnerProductSpace.LinearPMap.ProjValMeasure.Eigenbasis
 public import TauCeti.Analysis.InnerProductSpace.LinearPMap.Constructions
 public import Mathlib.Analysis.CStarAlgebra.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples of spectral families
 
-Examples of the spectral family `E(t) = P_A((-∞, t])` (`TauCeti.ProjValMeasure.spectralFamily`)
-of the spectral measure `P_A` of a self-adjoint operator `A` (`LinearPMap.spectralPVM`). On an
-eigenvector `x` of `A` with eigenvalue `r`, `P_A(B) x = 1_B(r) x`
-(`LinearPMap.spectralPVM_proj_apply_of_apply_eq_smul`), which computes all the projections below.
+Examples of the spectral family $`E(t) = P_A((-\infty, t])`
+({name}`TauCeti.ProjValMeasure.spectralFamily`) of the spectral measure $`P_A` of a self-adjoint
+operator $`A` ({name}`LinearPMap.spectralPVM`). On an eigenvector $`x` of $`A` with eigenvalue $`r`,
+$`P_A(B) x = 1_B(r) x` ({name}`LinearPMap.spectralPVM_proj_apply_of_apply_eq_smul`), which computes
+all the projections below.
 
-* On the zero space the identity is zero, so the endpoint limits `0` and `I` of every spectral
-  family agree and every increment `E(b) - E(a)` is `0` (`spectralFamily_of_subsingleton`).
-* For `A = aI` on `ℂ` and `a < b`, `E(a) = E(b) = I`, so `P((a, b]) = E(b) - E(a) = 0`, while
-  `P([a, b]) = I` (`spectralFamily_scalar`, `proj_Ioc_scalar`, `proj_Icc_scalar`). The
-  left-continuous family `t ↦ P((-∞, t))` has increment `P([a, b)) = I` on `[a, b]`, which puts the
-  atom at `a` into the wrong interval (`proj_Iio_sub_proj_Iio_scalar`).
-* For `A = diag(0, 1)` on `ℂ²`, `E(1) - E(0) = diag(0, 1)`, the projection of `(0, 1]`
-  (`spectralFamily_one_sub_spectralFamily_zero_diag`), and this increment is not a scalar
-  multiple of the identity (`spectralFamily_one_sub_spectralFamily_zero_diag_ne_smul_one`).
+* On the zero space the identity is zero, so the endpoint limits $`0` and $`I` of every spectral
+  family agree and every increment $`E(b) - E(a)` is $`0`
+  ({forward (full := TauCeti.Examples.SpectralFamily.spectralFamily_of_subsingleton)}`spectralFamily_of_subsingleton`).
+* For $`A = aI` on $`\mathbb{C}` and $`a < b`, $`E(a) = E(b) = I`, so
+  $`P((a, b]) = E(b) - E(a) = 0`, while $`P([a, b]) = I`
+  ({forward (full := TauCeti.Examples.SpectralFamily.spectralFamily_scalar)}`spectralFamily_scalar`,
+  {forward (full := TauCeti.Examples.SpectralFamily.proj_Ioc_scalar)}`proj_Ioc_scalar`,
+  {forward (full := TauCeti.Examples.SpectralFamily.proj_Icc_scalar)}`proj_Icc_scalar`). The
+  left-continuous family $`t \mapsto P((-\infty, t))` has increment $`P([a, b)) = I` on $`[a, b]`,
+  which puts the atom at $`a` into the wrong interval
+  ({forward (full := TauCeti.Examples.SpectralFamily.proj_Iio_sub_proj_Iio_scalar)}`proj_Iio_sub_proj_Iio_scalar`).
+* For $`A = \operatorname{diag}(0, 1)` on $`\mathbb{C}^2`,
+  $`E(1) - E(0) = \operatorname{diag}(0, 1)`, the projection of $`(0, 1]`
+  ({forward (full := TauCeti.Examples.SpectralFamily.spectralFamily_one_sub_spectralFamily_zero_diag)}`spectralFamily_one_sub_spectralFamily_zero_diag`),
+  and this increment is not a scalar multiple of the identity
+  ({forward (full := TauCeti.Examples.SpectralFamily.spectralFamily_one_sub_spectralFamily_zero_diag_ne_smul_one)}`spectralFamily_one_sub_spectralFamily_zero_diag_ne_smul_one`).
 -/
 
 public section
@@ -38,23 +49,23 @@ open scoped InnerProductSpace
 
 namespace TauCeti.Examples.SpectralFamily
 
-/-- On the zero space, every spectral family is `0`, which is also the identity, and
-every increment `E(b) - E(a)` is `0`. -/
+/-- On the zero space, every spectral family is $`0`, which is also the identity, and
+every increment $`E(b) - E(a)` is $`0`. -/
 theorem spectralFamily_of_subsingleton {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
     [CompleteSpace H] [Subsingleton H] (P : ProjValMeasure ℝ H) (a b : ℝ) :
     P.spectralFamily a = 0 ∧ (1 : H →L[ℂ] H) = 0 ∧ P.spectralFamily b - P.spectralFamily a = 0 :=
   ⟨Subsingleton.elim _ _, Subsingleton.elim _ _, Subsingleton.elim _ _⟩
 
-/-- The operator `A = aI` on `ℂ`, as an everywhere defined partial map. -/
+/-- The operator $`A = aI` on $`\mathbb{C}`, as an everywhere defined partial map. -/
 abbrev scalar (a : ℝ) : ℂ →ₗ.[ℂ] ℂ :=
   (((a : ℂ) • (1 : ℂ →L[ℂ] ℂ) : ℂ →L[ℂ] ℂ) : ℂ →ₗ[ℂ] ℂ).toPMap ⊤
 
-/-- `aI` is self-adjoint. -/
+/-- $`aI` is self-adjoint. -/
 theorem isSelfAdjoint_scalar (a : ℝ) : IsSelfAdjoint (scalar a) :=
   LinearPMap.isSelfAdjoint_toPMap_top <|
     IsSelfAdjoint.smul (by rw [IsSelfAdjoint, Complex.star_def, conj_ofReal]) (.one _)
 
-/-- For `A = aI` on `ℂ`, `P_A(B) = 1_B(a) I`. -/
+/-- For $`A = aI` on $`\mathbb{C}`, $`P_A(B) = 1_B(a) I`. -/
 theorem proj_scalar (a : ℝ) {B : Set ℝ} (hB : MeasurableSet B) :
     ((scalar a).spectralPVM (isSelfAdjoint_scalar a)).proj B hB =
       B.indicator (1 : ℝ → ℂ) a • (1 : ℂ →L[ℂ] ℂ) := by
@@ -63,15 +74,15 @@ theorem proj_scalar (a : ℝ) {B : Set ℝ} (hB : MeasurableSet B) :
     (⟨1, Submodule.mem_top⟩ : (scalar a).domain) (r := a) (by simp)
   simpa using h
 
-/-- For `A = aI` on `ℂ`, `E(t) = I` for every `t ≥ a`; in particular
-`E(a) = E(b) = I` for `a < b`. -/
+/-- For $`A = aI` on $`\mathbb{C}`, $`E(t) = I` for every $`t \ge a`; in particular
+$`E(a) = E(b) = I` for $`a < b`. -/
 theorem spectralFamily_scalar {a t : ℝ} (ht : a ≤ t) :
     ((scalar a).spectralPVM (isSelfAdjoint_scalar a)).spectralFamily t =
       (1 : ℂ →L[ℂ] ℂ) := by
   rw [ProjValMeasure.spectralFamily_apply, proj_scalar, indicator_of_mem (mem_Iic.2 ht),
     Pi.one_apply, one_smul]
 
-/-- For `A = aI` on `ℂ` and `a < b`, `P((a, b]) = E(b) - E(a) = 0`. -/
+/-- For $`A = aI` on $`\mathbb{C}` and $`a < b`, $`P((a, b]) = E(b) - E(a) = 0`. -/
 theorem proj_Ioc_scalar {a b : ℝ} (hab : a < b) :
     ((scalar a).spectralPVM (isSelfAdjoint_scalar a)).proj (Ioc a b) measurableSet_Ioc = 0 ∧
       ((scalar a).spectralPVM (isSelfAdjoint_scalar a)).spectralFamily b -
@@ -80,14 +91,15 @@ theorem proj_Ioc_scalar {a b : ℝ} (hab : a < b) :
   rw [proj_scalar, indicator_of_notMem (show a ∉ Ioc a b from fun h ↦ lt_irrefl a h.1)]
   simp
 
-/-- For `A = aI` on `ℂ` and `a ≤ b`, `P([a, b]) = I`. -/
+/-- For $`A = aI` on $`\mathbb{C}` and $`a \le b`, $`P([a, b]) = I`. -/
 theorem proj_Icc_scalar {a b : ℝ} (hab : a ≤ b) :
     ((scalar a).spectralPVM (isSelfAdjoint_scalar a)).proj (Icc a b) measurableSet_Icc =
       (1 : ℂ →L[ℂ] ℂ) := by
   rw [proj_scalar, indicator_of_mem (left_mem_Icc.2 hab), Pi.one_apply, one_smul]
 
-/-- For `A = aI` on `ℂ` and `a < b`, the left-continuous family
-`t ↦ P((-∞, t))` has increment `I` between `a` and `b`, not `P((a, b]) = 0`. -/
+/-- For $`A = aI` on $`\mathbb{C}` and $`a < b`, the left-continuous family
+$`t \mapsto P((-\infty, t))` has increment {name}`I` between {lean}`a` and {lean}`b`, not
+$`P((a, b]) = 0`. -/
 theorem proj_Iio_sub_proj_Iio_scalar {a b : ℝ} (hab : a < b) :
     ((scalar a).spectralPVM (isSelfAdjoint_scalar a)).proj (Iio b) measurableSet_Iio -
         ((scalar a).spectralPVM (isSelfAdjoint_scalar a)).proj (Iio a) measurableSet_Iio =
@@ -96,18 +108,20 @@ theorem proj_Iio_sub_proj_Iio_scalar {a b : ℝ} (hab : a < b) :
     indicator_of_notMem (lt_irrefl a)]
   simp
 
-/-- The operator `A = diag(0, 1)` on `ℂ²`, as an everywhere defined partial map. -/
+/-- The operator $`A = \operatorname{diag}(0, 1)` on $`\mathbb{C}^2`, as an everywhere defined
+partial map. -/
 abbrev diag01 : EuclideanSpace ℂ (Fin 2) →ₗ.[ℂ] EuclideanSpace ℂ (Fin 2) :=
   ((toEuclideanCLM (n := Fin 2) (𝕜 := ℂ) (diagonal ![0, 1]) :
     EuclideanSpace ℂ (Fin 2) →L[ℂ] EuclideanSpace ℂ (Fin 2)) :
       EuclideanSpace ℂ (Fin 2) →ₗ[ℂ] EuclideanSpace ℂ (Fin 2)).toPMap ⊤
 
-/-- `diag(0, 1)` is self-adjoint. -/
+/-- $`\operatorname{diag}(0, 1)` is self-adjoint. -/
 theorem isSelfAdjoint_diag01 : IsSelfAdjoint diag01 :=
   LinearPMap.isSelfAdjoint_toPMap_top <| IsSelfAdjoint.map (toEuclideanCLM (n := Fin 2) (𝕜 := ℂ))
     (isHermitian_diagonal_iff.2 fun i ↦ by fin_cases i <;> simp).isSelfAdjoint
 
-/-- The eigenvectors `e₀`, `e₁` of the matrix `diag(0, 1)`, with eigenvalues `0` and `1`. -/
+/-- The eigenvectors $`e_0`, $`e_1` of the matrix $`\operatorname{diag}(0, 1)`, with eigenvalues
+$`0` and $`1`. -/
 theorem toEuclideanCLM_diag01_single (i : Fin 2) :
     toEuclideanCLM (n := Fin 2) (𝕜 := ℂ) (diagonal ![0, 1]) (EuclideanSpace.single i 1) =
       ((![0, 1] i : ℝ) : ℂ) • EuclideanSpace.single i (1 : ℂ) := by
@@ -115,14 +129,15 @@ theorem toEuclideanCLM_diag01_single (i : Fin 2) :
     mul_one]
   fin_cases i <;> simp
 
-/-- The eigenvectors `e₀`, `e₁` of `diag01`, with eigenvalues `0` and `1`. -/
+/-- The eigenvectors $`e_0`, $`e_1` of {name}`diag01`, with eigenvalues $`0` and $`1`. -/
 theorem diag01_single (i : Fin 2) :
     diag01 (⟨EuclideanSpace.single i 1, Submodule.mem_top⟩ : diag01.domain) =
       ((![0, 1] i : ℝ) : ℂ) • EuclideanSpace.single i (1 : ℂ) := by
   simpa using toEuclideanCLM_diag01_single i
 
-/-- For `A = diag(0, 1)` on `ℂ²`, `E(1) - E(0) = diag(0, 1)`: the projection of
-`(0, 1]` is the eigenprojection onto `e₁`. -/
+/-- For $`A = \operatorname{diag}(0, 1)` on $`\mathbb{C}^2`,
+$`E(1) - E(0) = \operatorname{diag}(0, 1)`: the projection of $`(0, 1]` is the eigenprojection onto
+$`e_1`. -/
 theorem spectralFamily_one_sub_spectralFamily_zero_diag :
     (diag01.spectralPVM isSelfAdjoint_diag01).spectralFamily 1 -
         (diag01.spectralPVM isSelfAdjoint_diag01).spectralFamily 0 =
@@ -136,8 +151,8 @@ theorem spectralFamily_one_sub_spectralFamily_zero_diag :
   rw [h, toEuclideanCLM_diag01_single]
   fin_cases i <;> simp
 
-/-- The increment `E(1) - E(0)` for `A = diag(0, 1)` is not a scalar multiple of the
-identity: it kills `e₀` and fixes `e₁`. -/
+/-- The increment $`E(1) - E(0)` for $`A = \operatorname{diag}(0, 1)` is not a scalar multiple of
+the identity: it kills $`e_0` and fixes $`e_1`. -/
 theorem spectralFamily_one_sub_spectralFamily_zero_diag_ne_smul_one (c : ℂ) :
     (diag01.spectralPVM isSelfAdjoint_diag01).spectralFamily 1 -
         (diag01.spectralPVM isSelfAdjoint_diag01).spectralFamily 0 ≠

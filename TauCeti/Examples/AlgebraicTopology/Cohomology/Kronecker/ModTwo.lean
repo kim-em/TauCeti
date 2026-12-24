@@ -8,17 +8,22 @@ module
 public import TauCeti.AlgebraicTopology.Cohomology.Kronecker.ModTwo
 public import TauCeti.AlgebraicTopology.Cellular.RealProjective.Cohomology.Basic
 
+set_option doc.verso true
+
 /-!
 # Mod-two classes of the real projective plane on integral classes
 
-The evaluation `⟨w, ρ -⟩ : H₂(X; ℤ) →+ ℤ/2` of a mod-two class `w ∈ H²(X; 𝔽₂)` on integral classes
-(`TopCat.modTwoKronecker`) determines `w` exactly when multiplication by two is injective on
-`H₁(X; ℤ)` (`TopCat.injective_modTwoKronecker_succ_iff`). On the real projective plane `RP²` this
-fails, as `H₁(RP²; ℤ) ≅ ℤ/2` has two-torsion. Here it is seen directly: `H₂(RP²; ℤ)` vanishes, so
-every evaluation is zero, while `H²(RP²; 𝔽₂)` has rank one.
+The evaluation $`\langle w, \rho -\rangle`, an additive map from $`H_2(X; \mathbb{Z})` to
+$`\mathbb{Z}/2`, of a mod-two class $`w \in H^2(X; \mathbb{F}_2)` on integral classes
+({name}`TopCat.modTwoKronecker`) determines $`w` exactly when multiplication by two is injective on
+$`H_1(X; \mathbb{Z})` ({name}`TopCat.injective_modTwoKronecker_succ_iff`). On the real projective
+plane $`\mathbb{RP}^2` this fails, as $`H_1(\mathbb{RP}^2; \mathbb{Z}) \cong \mathbb{Z}/2` has
+two-torsion. Here it is seen directly: $`H_2(\mathbb{RP}^2; \mathbb{Z})` vanishes, so every
+evaluation is zero, while $`H^2(\mathbb{RP}^2; \mathbb{F}_2)` has rank one.
 
-In particular, on `RP²` the torus sign `(-1) ^ ⟨w, Γ_*[T²]⟩` of every mod-two class `w`, including
-the nonzero second Stiefel–Whitney class of `RP²`, is trivial.
+In particular, on $`\mathbb{RP}^2` the torus sign $`(-1)^{\langle w, \Gamma_*[T^2] \rangle}` of
+every mod-two class $`w`, including the nonzero second Stiefel–Whitney class of $`\mathbb{RP}^2`, is
+trivial.
 -/
 
 public section
@@ -27,8 +32,9 @@ open CategoryTheory MonoidalCategory AlgebraicTopology
 
 namespace TauCeti.RealProjectiveSpace
 
-/-- **Mod-two classes of `RP²` vanish on integral classes**: `H₂(RP²; ℤ) = 0`, so the evaluation
-`⟨w, ρ -⟩` of every `w ∈ H²(RP²; 𝔽₂)` on integral classes is zero. -/
+/-- *Mod-two classes of $`\mathbb{RP}^2` vanish on integral classes*:
+$`H_2(\mathbb{RP}^2; \mathbb{Z}) = 0`, so the evaluation $`\langle w, \rho -\rangle` of every
+$`w \in H^2(\mathbb{RP}^2; \mathbb{F}_2)` on integral classes is zero. -/
 theorem modTwoKronecker_two_eq_zero
     (w : (TopCat.of (RealProjectiveSpace 2)).singularCohomology (𝟙_ (ModuleCat.{0} (ZMod 2)))
       (ZMod 2) (𝟙_ (ModuleCat.{0} (ZMod 2))) 2) :
@@ -38,8 +44,8 @@ theorem modTwoKronecker_two_eq_zero
     (isZero_singularHomology_int_of_even (N := 2) even_two two_ne_zero)).elim x 0, map_zero,
     AddMonoidHom.zero_apply]
 
-/-- **The evaluation on integral classes does not determine mod-two classes of `RP²`**:
-`H²(RP²; 𝔽₂)` is nonzero while every evaluation vanishes. -/
+/-- *The evaluation on integral classes does not determine mod-two classes of $`\mathbb{RP}^2`*:
+$`H^2(\mathbb{RP}^2; \mathbb{F}_2)` is nonzero while every evaluation vanishes. -/
 theorem not_injective_modTwoKronecker_two :
     ¬ Function.Injective ((TopCat.of (RealProjectiveSpace 2)).modTwoKronecker 2) := by
   intro h

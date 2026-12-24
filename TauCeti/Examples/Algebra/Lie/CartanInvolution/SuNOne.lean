@@ -7,14 +7,17 @@ module
 
 public import TauCeti.Algebra.Lie.IndefiniteUnitary.RankOne
 
-/-!
-# Check: the restricted roots of `𝔰𝔲(n, 1)`
+set_option doc.verso true
 
-For `n ≥ 2`, take
-`𝔰𝔲(1, n) = TauCeti.specialIndefiniteUnitaryLieAlgebra Unit (Option (Fin (n - 1)))`
-(isomorphic to `𝔰𝔲(n, 1)` by negating the form) with the Cartan involution `θ X = -Xᴴ`, and
-`𝔞 = ℝ(E_(0, 0') + E_(0', 0))`. Then `𝔞` is maximal abelian in `𝔭`, `Σ = {±λ, ±2λ}` (type `BC₁`),
-`m_{±λ} = 2(n - 1)` and `m_{±2λ} = 1`.
+/-!
+# Check: the restricted roots of $`\mathfrak{su}(n, 1)`
+
+For $`n \ge 2`, take $`\mathfrak{su}(1, n) =`
+{forward_lean (ns := TauCeti)}`TauCeti.specialIndefiniteUnitaryLieAlgebra Unit (Option (Fin (n - 1)))`
+(isomorphic to $`\mathfrak{su}(n, 1)` by negating the form) with the Cartan involution
+$`\theta X = -X^{H}`, and $`\mathfrak{a} = \mathbb{R}(E_{0, 0'} + E_{0', 0})`. Then $`\mathfrak{a}`
+is maximal abelian in $`\mathfrak{p}`, $`\Sigma = \{\pm\lambda, \pm 2\lambda\}` (type $`BC_1`),
+$`m_{\pm\lambda} = 2(n - 1)` and $`m_{\pm 2\lambda} = 1`.
 -/
 
 public section

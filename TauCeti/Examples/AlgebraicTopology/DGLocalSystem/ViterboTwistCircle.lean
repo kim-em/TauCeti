@@ -9,17 +9,20 @@ public import TauCeti.AlgebraicTopology.DGLocalSystem.ViterboTwist.StiefelWhitne
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.Smooth
 public import TauCeti.Geometry.Manifold.DeRham.Circle
 
+set_option doc.verso true
+
 /-!
 # Check: the Viterbo twist of the circle is trivial
 
-The degree-zero Viterbo twist `η₀ = σ ⊗ ev₀^*(o_M^{-1}) ⊗ ev₀^*(o_M^{-w})` of a compact manifold
-`M` (`TauCeti.RankOneLocalSystem.stiefelWhitneyViterboTwist`) involves the second Stiefel–Whitney
-class of `TM` and the orientation local system of `M`. On the circle both factors are trivial: the
-tangent bundle is a line bundle, so `w₂(TS¹) = 0`, and the circle is orientable
-(`TauCeti.circleOrientation`). So `η₀` is trivial at every free loop of the circle, for every
-continuous Riemannian metric used to form `w₂(TS¹)`, every auxiliary model space and every
-coefficient ring. In the Viterbo isomorphism for `T*S¹` the free loop homology therefore carries
-no twist, on every component of `𝓛S¹`.
+The degree-zero Viterbo twist
+$`\eta_0 = \sigma \otimes \operatorname{ev}_0^*(o_M^{-1}) \otimes \operatorname{ev}_0^*(o_M^{-w})`
+of a compact manifold $`M` ({name}`TauCeti.RankOneLocalSystem.stiefelWhitneyViterboTwist`) involves
+the second Stiefel–Whitney class of $`TM` and the orientation local system of $`M`. On the circle
+both factors are trivial: the tangent bundle is a line bundle, so $`w_2(TS^1) = 0`, and the circle
+is orientable ({name}`TauCeti.circleOrientation`). So $`\eta_0` is trivial at every free loop of the
+circle, for every continuous Riemannian metric used to form $`w_2(TS^1)`, every auxiliary model
+space and every coefficient ring. In the Viterbo isomorphism for $`T\cdot S^1` the free loop
+homology therefore carries no twist, on every component of $`\mathcal{L}S^1`.
 
 ## References
 
@@ -38,8 +41,8 @@ namespace TauCeti
 
 namespace Examples.ViterboTwistCircle
 
-/-- **The Viterbo twist of the circle is trivial** at every free loop, for every continuous
-Riemannian metric on the circle and every auxiliary model space used to form `w₂(TS¹)`. -/
+/-- *The Viterbo twist of the circle is trivial* at every free loop, for every continuous
+Riemannian metric on the circle and every auxiliary model space used to form $`w_2(TS^1)`. -/
 theorem stiefelWhitneyViterboTwist_circle_eq_one (R : Type*) [CommRing R]
     (g : ContinuousRiemannianMetric (EuclideanSpace ℝ (Fin 1))
       (TangentSpace (𝓡 1) : Circle → Type))

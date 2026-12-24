@@ -11,17 +11,19 @@ public import TauCeti.Examples.LinearAlgebra.RootSystem.Component.BaseChange
 import TauCeti.Algebra.Lie.UniversalEnveloping.Commutation
 import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootCollection.Basic
 
+set_option doc.verso true
+
 /-!
 # The full-lattice Kostant basis for no roots, two roots and A₁ × A₁
 
-These examples evaluate `RootPairing.ChevalleyLieAlgebra.kostantFormBasis`, for a supplied table of
-Chevalley constants, in three cases.
+These examples evaluate {name}`RootPairing.ChevalleyLieAlgebra.kostantFormBasis`, for a supplied
+table of Chevalley constants, in three cases.
 
 * Without roots, the basis consists of the products of binomial coefficients of the Cartan vectors.
 * With two roots, in the order lowering, toral, raising, it is the rank-one basis
-  `RootPairing.ChevalleyLieAlgebra.rankOneKostantBasis`.
-* For A₁ × A₁ with simple roots `α` and `β`, the misordered product `F_α E_β E_α` is the
-  difference of two basis vectors.
+  {name}`RootPairing.ChevalleyLieAlgebra.rankOneKostantBasis`.
+* For A₁ × A₁ with simple roots $`\alpha` and $`\beta`, the misordered product
+  $`F_{\alpha} E_{\beta} E_{\alpha}` is the difference of two basis vectors.
 -/
 
 public section
@@ -47,7 +49,7 @@ example [IsEmpty ι] (c : P.ChevalleyConstants) (bY : Basis (Fin r) ℤ Y) (a : 
         (_root_.UniversalEnvelopingAlgebra.ι ℚ ((1 : ℚ) ⊗ₜ[ℤ] cartan c (bY j))) (a j)).prod := by
   simp [SubmonoidClass.coe_list_prod, List.map_ofFn, Function.comp_def]
 
-/-- The enumeration of two roots and `r` toral directions in the order lowering root, toral
+/-- The enumeration of two roots and {lean}`r` toral directions in the order lowering root, toral
 directions, raising root. -/
 noncomputable def rankOneEnumeration (t : Fin 2 ≃ ι) : Fin (r + 2) ≃ ι ⊕ Fin r :=
   Equiv.ofBijective (Fin.cons (.inl (t 0)) (Fin.snoc .inr (.inl (t 1)) : Fin (r + 1) → ι ⊕ Fin r))
@@ -99,7 +101,7 @@ theorem kostantFormBasis_rankOneEnumeration [Finite ι] (c : P.ChevalleyConstant
 
 end General
 
-/-! ### A₁ × A₁ -/
+/-! ## A₁ × A₁ -/
 
 section Product
 
@@ -112,7 +114,8 @@ local notation "x[" i "]" =>
 local notation "h[" j "]" => _root_.UniversalEnvelopingAlgebra.ι ℚ
   ((1 : ℚ) ⊗ₜ[ℤ] cartan c (Pi.basisFun ℤ (Fin 2) j))
 
-/-- The basis vectors for A₁ × A₁, with the roots `α, -α, β, -β` before the toral directions. -/
+/-- The basis vectors for A₁ × A₁, with the roots $`\alpha, -\alpha, \beta, -\beta` before the toral
+directions. -/
 theorem coe_kostantFormBasis_datum (a : Fin 6 → ℕ) :
     (kostantFormBasis c (Pi.basisFun ℤ (Fin 2)) (finSumFinEquiv (m := 4) (n := 2)).symm a :
       _root_.UniversalEnvelopingAlgebra ℚ (ℚ ⊗[ℤ] ChevalleyLieAlgebra c)) =
@@ -127,7 +130,8 @@ theorem coe_kostantFormBasis_datum (a : Fin 6 → ℕ) :
   rw [kostantFormBasis_apply, SubmonoidClass.coe_list_prod, List.map_ofFn]
   simp [List.ofFn_succ, h0, h1, h2, h3, h4, h5, mul_assoc]
 
-/-- The misordered product `F_α E_β E_α` has the integral expansion `E_α F_α E_β - E_β H_α`. -/
+/-- The misordered product $`F_{\alpha} E_{\beta} E_{\alpha}` has the integral expansion
+$`E_{\alpha} F_{\alpha} E_{\beta} - E_{\beta} H_{\alpha}`. -/
 theorem lowering_mul_other_mul_raising :
     x[1] * x[2] * x[0] =
       (kostantFormBasis c (Pi.basisFun ℤ (Fin 2)) (finSumFinEquiv (m := 4) (n := 2)).symm

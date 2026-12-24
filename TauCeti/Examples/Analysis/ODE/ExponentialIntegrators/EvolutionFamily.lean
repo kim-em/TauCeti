@@ -8,26 +8,29 @@ module
 public import TauCeti.Analysis.ODE.ExponentialIntegrators.PropagatorFamily
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import TauCeti.Analysis.Normed.Algebra.Exponential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for evolution families
 
 Examples for evolution families and their growth bounds
-(`TauCeti.ExponentialIntegrators.IsEvolutionFamily`,
-`TauCeti.ExponentialIntegrators.HasGrowthBound`).
+({name}`TauCeti.ExponentialIntegrators.IsEvolutionFamily`,
+{name}`TauCeti.ExponentialIntegrators.HasGrowthBound`).
 
-* **The composition law is a genuine condition.** The family `U t s = (t - s + 1) • 1` has
-  `U t t = 1` and is continuous, but it is not an evolution family on a nontrivial space: at
-  `s = 0`, `r = 1`, `t = 2` the composite is `4 • 1`, not `3 • 1`
-  (`TauCeti.Examples.ExponentialIntegrators.not_isEvolutionFamily_sub_add_one_smul_one`).
-* **A growth bound need not see the norm of the linear part.** For `K ≥ 0` the family
-  `exp ((t - s) • (-K) • 1)` has the growth bound `(1, 0)`, while on a nontrivial space
-  `‖(-K) • 1‖ = K` can be arbitrarily large
-  (`TauCeti.Examples.ExponentialIntegrators.hasGrowthBound_exp_smul_neg_smul_one`).
-* **A scalar family with a large oscillating coefficient.** For
-  `p t = -20 (1 + sin (5 t)) + 1 / 2` we have `p ≤ 1 / 2`, so the scalar family
-  `exp (∫ r in s..t, p r) • 1` has the growth bound `(1, 1 / 2)`, although `|p|` reaches `39.5`
-  (`TauCeti.Examples.ExponentialIntegrators.hasGrowthBound_exp_integral_oscillating`).
+* *The composition law is a genuine condition.* The family $`U t s = (t - s + 1) \cdot 1` has
+  $`U(t, t) = 1` and is continuous, but it is not an evolution family on a nontrivial space: at
+  $`s = 0`, $`r = 1`, $`t = 2` the composite is $`4 \cdot 1`, not $`3 \cdot 1`
+  ({forward}`TauCeti.Examples.ExponentialIntegrators.not_isEvolutionFamily_sub_add_one_smul_one`).
+* *A growth bound need not see the norm of the linear part.* For $`K \ge 0` the family
+  $`\exp ((t - s) \cdot (-K) \cdot 1)` has the growth bound $`(1, 0)`, while on a nontrivial space
+  $`\|(-K) \cdot 1\| = K` can be arbitrarily large
+  ({forward}`TauCeti.Examples.ExponentialIntegrators.hasGrowthBound_exp_smul_neg_smul_one`).
+* *A scalar family with a large oscillating coefficient.* For $`p(t) = -20 (1 + \sin(5 t)) + 1 / 2`
+  we have $`p \le 1 / 2`, so the scalar family $`\exp\left(\int_s^t p(r)\, dr\right) \cdot 1` has
+  the growth bound $`(1, 1 / 2)`, although $`|p|` reaches $`39.5`
+  ({forward}`TauCeti.Examples.ExponentialIntegrators.hasGrowthBound_exp_integral_oscillating`).
 -/
 
 public section
@@ -42,9 +45,9 @@ open TauCeti.ExponentialIntegrators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- The family `U t s = (t - s + 1) • 1` is not an evolution family on a nontrivial space,
-although `U t t = 1` and it is continuous: the composition law fails at `s = 0`, `r = 1`,
-`t = 2`. -/
+/-- The family $`U t s = (t - s + 1) \cdot 1` is not an evolution family on a nontrivial space,
+although $`U(t, t) = 1` and it is continuous: the composition law fails at $`s = 0`, $`r = 1`,
+$`t = 2`. -/
 theorem not_isEvolutionFamily_sub_add_one_smul_one [Nontrivial E] :
     ¬ IsEvolutionFamily fun t s ↦ (t - s + 1) • (1 : E →L[ℝ] E) := by
   intro hU
@@ -57,8 +60,8 @@ theorem not_isEvolutionFamily_sub_add_one_smul_one [Nontrivial E] :
   norm_num at h'
   exact hv h'
 
-/-- For `K ≥ 0` the family `exp ((t - s) • (-K) • 1)` has the growth bound `(1, 0)`, for every
-value of the scalar parameter `K`. -/
+/-- For $`K \ge 0` the family $`\exp ((t - s) \cdot (-K) \cdot 1)` has the growth bound $`(1, 0)`,
+for every value of the scalar parameter {lean}`K`. -/
 theorem hasGrowthBound_exp_smul_neg_smul_one {K : ℝ} (hK : 0 ≤ K) :
     HasGrowthBound (fun t s ↦ exp ((t - s) • (-K) • (1 : E →L[ℝ] E))) 1 0 := by
   -- Specialize the scalar growth bound to the constant coefficient `p = -K ≤ 0`.
@@ -66,8 +69,8 @@ theorem hasGrowthBound_exp_smul_neg_smul_one {K : ℝ} (hK : 0 ≤ K) :
     (.of_forall fun _ ↦ neg_nonpos.2 hK)).congr fun s t _ ↦ ?_
   simp only [intervalIntegral.integral_const, smul_eq_mul, smul_smul, exp_real_smul_one]
 
-/-- The scalar family of the oscillating coefficient `p t = -20 (1 + sin (5 t)) + 1 / 2`, which
-reaches `-39.5`, has the growth bound `(1, 1 / 2)`. -/
+/-- The scalar family of the oscillating coefficient $`p(t) = -20 (1 + \sin(5 t)) + 1 / 2`, which
+reaches $`-39.5`, has the growth bound $`(1, 1 / 2)`. -/
 theorem hasGrowthBound_exp_integral_oscillating :
     HasGrowthBound (fun t s ↦ Real.exp (∫ r in s..t, (-20 * (1 + Real.sin (5 * r)) + 1 / 2)) •
       (1 : E →L[ℝ] E)) 1 (1 / 2) :=

@@ -7,15 +7,19 @@ module
 
 public import TauCeti.Analysis.Normed.Interpolation.Rescale
 
+set_option doc.verso true
+
 /-!
 # Checks for interpolation of a rescaled couple
 
-We test the theorems about `TauCeti.CompatibleCouple.rescale` on the couple
-`(ℂ, 2 ℂ) = (refl ℂ ℂ).rescale one_ne_zero two_ne_zero`: both endpoints are `ℂ`, and the norm of
-the second is twice the modulus. Its `K`-functional at `1` is `min 1 (2 t)`, for instance `1 / 2`
-at `t = 1 / 4`, and `1` belongs to `[ℂ, 2 ℂ]_{1/4}` with norm `2 ^ (1 / 4)`. The exponent is the
-weight `1 / 4` of the second endpoint, not `3 / 4`. For the real method at `θ = 1 / 2`, `q = ∞`
-the norm of `1` is `√2`.
+We test the theorems about {name}`TauCeti.CompatibleCouple.rescale` on the couple
+$`(\mathbb{C}, 2 \mathbb{C})` $`=`
+{lean}`(TauCeti.CompatibleCouple.refl ℂ ℂ).rescale one_ne_zero two_ne_zero`: both endpoints are
+$`\mathbb{C}`, and the norm of the second is twice the modulus. Its $`K`-functional at $`1` is
+$`\min(1, 2 t)`, for instance $`1 / 2` at $`t = 1 / 4`, and $`1` belongs to
+$`[\mathbb{C}, 2 \mathbb{C}]_{1/4}` with norm $`2^{1 / 4}`. The exponent is the weight $`1 / 4` of
+the second endpoint, not $`3 / 4`. For the real method at $`\theta = 1 / 2`, $`q = \infty` the norm
+of $`1` is $`\sqrt{2}`.
 -/
 
 public section

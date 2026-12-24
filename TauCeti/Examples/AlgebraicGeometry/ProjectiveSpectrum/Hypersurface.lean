@@ -9,13 +9,15 @@ public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.SymmetricAlgebra.Hype
 import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.SymmetricAlgebra.KrullDimension
 import TauCeti.Topology.KrullDimension.Finite
 
+set_option doc.verso true
+
 /-!
 # Hypersurface sections of the projective line
 
-On the projective line `ℙ¹ = Proj (Sym k²)` over a field `k`, a hypersurface `V₊(f)` of positive
-degree meets every irreducible closed subset `Z` of positive dimension that it does not contain in
-a nonempty finite set: the section has dimension `dim Z - 1 ≤ 0`. For `Z = ℙ¹` these are the roots
-of the binary form `f`.
+On the projective line $`\mathbb{P}^1 = \operatorname{Proj}(\operatorname{Sym} k^2)` over a field
+$`k`, a hypersurface $`V_+(f)` of positive degree meets every irreducible closed subset $`Z` of
+positive dimension that it does not contain in a nonempty finite set: the section has dimension
+$`\dim Z - 1 \le 0`. For $`Z = \mathbb{P}^1` these are the roots of the binary form $`f`.
 -/
 
 public section
@@ -28,8 +30,9 @@ universe u
 
 variable {k : Type u} [Field k] {f : SymmetricAlgebra k (Fin 2 → k)} {m : ℕ}
 
-/-- On the projective line, the hypersurface `V₊(f)` of a homogeneous `f` of positive degree meets
-an irreducible closed subset `Z` of positive dimension with `Z ⊄ V₊(f)` in a nonempty finite set. -/
+/-- On the projective line, the hypersurface $`V_+(f)` of a homogeneous {lean}`f` of positive degree
+meets an irreducible closed subset {lean}`Z` of positive dimension with $`Z \not\subseteq V_+(f)` in
+a nonempty finite set. -/
 theorem nonempty_and_finite_inter_compl_basicOpen
     (hf : f ∈ TauCeti.SymmetricAlgebra.homogeneousSubmodule k (Fin 2 → k) m) (hm : 0 < m)
     {Z : Set (Proj (TauCeti.SymmetricAlgebra.homogeneousSubmodule k (Fin 2 → k)))}

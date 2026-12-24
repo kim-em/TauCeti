@@ -7,22 +7,27 @@ module
 
 public import TauCeti.Algebra.Category.ModuleCat.FiniteProjective.KZero.GammaFiltration
 
-/-!
-# Checks for the rank augmentation of projective `K₀`
+set_option doc.verso true
 
-These checks run the rank λ-section and the γ-filtration of projective `K₀`
-(`TauCeti.Algebra.Category.ModuleCat.FiniteProjective.KZero.GammaFiltration`) on small rings.
+/-!
+# Checks for the rank augmentation of projective $`K_0`
+
+These checks run the rank λ-section and the γ-filtration of projective $`K_0`
+({module}`TauCeti.Algebra.Category.ModuleCat.FiniteProjective.KZero.GammaFiltration`) on small
+rings.
 
 * Over a field every positive step of the γ-filtration vanishes, as it does over every semilocal
   ring.
-* The zero ring has empty spectrum, so `H` is zero, and `K₀` is zero as well, since the rank is
-  injective when reduced `K₀` vanishes.
-* For a clopen set `U` of `Spec R`, the class `x` of rank `1 + χ_U`, which is `2` on `U` and `1`
-  off it, has `λ² x = [P_U]`. The rank section is a λ-section, and pointwise
-  `(2 choose 2) = 1` and `(1 choose 2) = 0`. It has Adams weight zero: `ψᵏ x = x` for `k ≥ 1`.
-* On `Spec (k × k)`, for a field or more generally a domain `k`, the clopen set of the idempotent
-  `(1, 0)` contains the prime `0 × k` but not the prime `k × 0`. So the class `x` above has rank
-  `2` at one point and `1` at the other, and `λ² x = [P_U]` is not zero.
+* The zero ring has empty spectrum, so $`H` is zero, and $`K_0` is zero as well, since the rank is
+  injective when reduced $`K_0` vanishes.
+* For a clopen set $`U` of $`\operatorname{Spec} R`, the class $`x` of rank $`1 + \chi_U`, which is
+  $`2` on $`U` and $`1` off it, has $`\lambda^2(x) = [P_U]`. The rank section is a λ-section, and
+  pointwise $`\binom{2}{2} = 1` and $`\binom{1}{2} = 0`. It has Adams weight zero: $`\psi^k x = x`
+  for $`k \ge 1`.
+* On $`\operatorname{Spec} (k \times k)`, for a field or more generally a domain $`k`, the clopen
+  set of the idempotent $`(1, 0)` contains the prime $`0 \times k` but not the prime $`k \times 0`.
+  So the class $`x` above has rank $`2` at one point and $`1` at the other, and
+  $`\lambda^2(x) = [P_U]` is not zero.
 -/
 
 public noncomputable section
@@ -50,7 +55,7 @@ example : Subsingleton (LocallyConstant (PrimeSpectrum PUnit.{u + 1}) ℤ) ∧
     ⟨fun _ _ ↦ LocallyConstant.ext isEmptyElim⟩
   exact ⟨hH, (rank_injective _).subsingleton⟩
 
-/-- `λ²` of the class of rank `1 + χ_U` is the class of `P_U`. -/
+/-- $`\lambda^2` of the class of rank $`1 + \chi_U` is the class of $`P_U`. -/
 theorem lambda_two_rankSection_one_add_charFn (R : Type u) [CommRing R]
     (U : Clopens (PrimeSpectrum R)) :
     (exteriorLambda R).lambda 2 (rankSection R (1 + LocallyConstant.charFn ℤ U.isClopen)) =
@@ -72,17 +77,17 @@ example (R : Type u) [CommRing R] (U : Clopens (PrimeSpectrum R)) {k : ℕ} (hk 
 
 variable (k : Type u) [CommRing k]
 
-/-- The clopen set of `Spec (k × k)` of the idempotent `(1, 0)`. -/
+/-- The clopen set of $`\operatorname{Spec} (k \times k)` of the idempotent $`(1, 0)`. -/
 def firstComponent : Clopens (PrimeSpectrum (k × k)) :=
   PrimeSpectrum.isIdempotentElemEquivClopens ⟨(1, 0), isIdempotentElem_iff.2 (by simp)⟩
 
 variable [IsDomain k]
 
-/-- The prime `0 × k`, the kernel of the first projection. -/
+/-- The prime $`0 \times k`, the kernel of the first projection. -/
 def fstPoint : PrimeSpectrum (k × k) :=
   ⟨RingHom.ker (RingHom.fst k k), RingHom.ker_isPrime _⟩
 
-/-- The prime `k × 0`, the kernel of the second projection. -/
+/-- The prime $`k \times 0`, the kernel of the second projection. -/
 def sndPoint : PrimeSpectrum (k × k) :=
   ⟨RingHom.ker (RingHom.snd k k), RingHom.ker_isPrime _⟩
 

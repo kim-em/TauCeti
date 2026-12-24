@@ -7,26 +7,30 @@ module
 
 public import TauCeti.Analysis.Normed.Interpolation.ComplexMethod.Basic
 
+set_option doc.verso true
+
 /-!
-# Checks for the complex method of the couple `(ℂ, ℂ)`
+# Checks for the complex method of the couple $`(\mathbb{C}, \mathbb{C})`
 
-The couple `(ℂ, ℂ)` with equal norms, `TauCeti.CompatibleCouple.refl ℂ ℂ`, pins down the norms of
-the intersection, the sum and the complex interpolation spaces, and the boundary condition on
-admissible functions.
+The couple $`(\mathbb{C}, \mathbb{C})` with equal norms, {lean}`TauCeti.CompatibleCouple.refl ℂ ℂ`,
+pins down the norms of the intersection, the sum and the complex interpolation spaces, and the
+boundary condition on admissible functions.
 
-* **Intersection and sum.** The element `1` has norm `1` in the intersection, whose norm is the
-  maximum of the two endpoint norms (`TauCeti.CompatibleCouple.norm_refl_inter`), and norm `1` in
-  the sum, whose norm is the infimum over decompositions
-  (`TauCeti.CompatibleCouple.norm_refl_sumSpaceEmbed`). Adding the two endpoint norms instead
-  would give `2`.
-* **Interpolation.** For every `0 ≤ θ ≤ 1`, the element `1` has norm `1` in `[ℂ, ℂ]_θ`
-  (`TauCeti.CompatibleCouple.ComplexMethodSpace.norm_refl`).
-* **Boundary vanishing.** The constant function `1` is holomorphic and bounded on the strip with
-  bounded traces (`TauCeti.CompatibleCouple.IsBoundedStripFunction.const`), but it is not
+* *Intersection and sum.* The element $`1` has norm $`1` in the intersection, whose norm is the
+  maximum of the two endpoint norms ({name}`TauCeti.CompatibleCouple.norm_refl_inter`), and norm
+  $`1` in the sum, whose norm is the infimum over decompositions
+  ({name}`TauCeti.CompatibleCouple.norm_refl_sumSpaceEmbed`). Adding the two endpoint norms instead
+  would give $`2`.
+* *Interpolation.* For every $`0 \le \theta \le 1`, the element $`1` has norm $`1` in
+  $`[\mathbb{C}, \mathbb{C}]_{\theta}`
+  ({name}`TauCeti.CompatibleCouple.ComplexMethodSpace.norm_refl`).
+* *Boundary vanishing.* The constant function $`1` is holomorphic and bounded on the strip with
+  bounded traces ({name}`TauCeti.CompatibleCouple.IsBoundedStripFunction.const`), but it is not
   admissible: its traces do not vanish at infinity
-  (`TauCeti.CompatibleCouple.isStripFunction_const_iff`). So the norm of `1` in `[ℂ, ℂ]_θ` is not
-  witnessed by the constant function itself; the upper bound uses the damped functions
-  `exp (δ (z - θ)²)` with `δ → 0` (`TauCeti.CompatibleCouple.ComplexMethodSpace.norm_ofInter_le`).
+  ({name}`TauCeti.CompatibleCouple.isStripFunction_const_iff`). So the norm of $`1` in
+  $`[\mathbb{C}, \mathbb{C}]_{\theta}` is not witnessed by the constant function itself; the upper
+  bound uses the damped functions $`\exp (\delta (z - \theta)^2)` with $`\delta \to 0`
+  ({name}`TauCeti.CompatibleCouple.ComplexMethodSpace.norm_ofInter_le`).
 -/
 
 public section

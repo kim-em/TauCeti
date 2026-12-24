@@ -7,40 +7,44 @@ module
 
 public import TauCeti.Analysis.NeuralNetwork.Robustness.Affine
 import TauCeti.Order.CompleteLattice.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Certified radii of the identity classifier of the plane
 
-The identity classifier on `ℝⁿ` takes the input itself as its logits: it predicts the class `i`
-at `x` when `x j < x i` for every `j ≠ i`. Its certified radii with class `i` at `x`,
-`TauCeti.certifiedRadius_ofLp_eq_iInf` and `TauCeti.certifiedRadius_id_eq_iInf`, are the infima
-in `ℝ≥0∞` over the rivals `j ≠ i` of `max 0 (x i - x j) / √2` in `ℓ²` and of
-`max 0 (x i - x j) / 2` in `ℓ∞`, and the empty infimum `⊤` when `i` has no rival. When `x`
-predicts `i` and `i` has a rival, the `ℓ²` radius is the Euclidean distance from `x` to the
-nearest tie hyperplane `y i = y j`; when `x` does not predict `i`, both radii are `0`.
+The identity classifier on $`\mathbb{R}^n` takes the input itself as its logits: it predicts the
+class $`i` at $`x` when $`x(j) < x(i)` for every $`j \ne i`. Its certified radii with class $`i` at
+$`x`, {name}`TauCeti.certifiedRadius_ofLp_eq_iInf` and {name}`TauCeti.certifiedRadius_id_eq_iInf`,
+are the infima in $`\mathbb{R}\ge0\infty` over the rivals $`j \ne i` of
+$`\max 0 (x i - x j) / \sqrt{2}` in $`\mathcal{l}^2` and of $`\max(0, x(i) - x(j)) / 2` in
+$`\ell^\infty`, and the empty infimum $`\top` when $`i` has no rival. When $`x` predicts $`i` and
+$`i` has a rival, the $`\mathcal{l}^2` radius is the Euclidean distance from $`x` to the nearest tie
+hyperplane $`y(i) = y(j)`; when $`x` does not predict $`i`, both radii are $`0`.
 
-On the plane at `x = (1, 0)` with class `0` these radii are `1 / √2` and `1 / 2`. The open ball
-of radius `1 / √2` about `(1, 0)` is the largest open Euclidean ball centred at `(1, 0)` that
-avoids the tie line `x 0 = x 1`; the closed ball of that radius meets it at `(1 / 2, 1 / 2)`.
-The identity map is `1`-Lipschitz and has margin `1` at `(1, 0)`, so the Lipschitz-margin
-certificate of Tsuzuku, Sato and Sugiyama certifies the radius `1 / √2` as well: that certificate
-is sharp here.
+On the plane at $`x = (1, 0)` with class $`0` these radii are $`1 / \sqrt{2}` and $`1 / 2`. The open
+ball of radius $`1 / \sqrt{2}` about $`(1, 0)` is the largest open Euclidean ball centred at
+$`(1, 0)` that avoids the tie line $`x(0) = x(1)`; the closed ball of that radius meets it at
+$`(1 / 2, 1 / 2)`. The identity map is $`1`-Lipschitz and has margin $`1` at $`(1, 0)`, so the
+Lipschitz-margin certificate of Tsuzuku, Sato and Sugiyama certifies the radius $`1 / \sqrt{2}` as
+well: that certificate is sharp here.
 
 The file also records the degenerate cases that fix the conventions of the certified radius: a
 constant classifier with positive gaps is certified on every set; if the requested class ties a
-rival at a point, no set containing that point is certified for that class; a nonpositive gap
-gives the radius `0` rather than a negative number; and a classifier with a single class has the
-radius `⊤`, which is `TauCeti.certifiedRadius_eq_top_of_subsingleton`. That every classifier is
-certified on `∅` with every class is `TauCeti.certifiedOn_empty`.
+rival at a point, no set containing that point is certified for that class; a nonpositive gap gives
+the radius $`0` rather than a negative number; and a classifier with a single class has the radius
+$`\top`, which is {name}`TauCeti.certifiedRadius_eq_top_of_subsingleton`. That every classifier is
+certified on $`\emptyset` with every class is {name}`TauCeti.certifiedOn_empty`.
 
 ## Main declarations
 
-* `TauCeti.Examples.IdentityClassifier.center`: the reference input `(1, 0)` of the plane.
-* `TauCeti.Examples.IdentityClassifier.certifiedOn_ball_ofLp_iff`: on the plane, the open
-  Euclidean ball of radius `r` about `(1, 0)` is certified with class `0` exactly when
-  `r ≤ 1 / √2`.
-* `TauCeti.Examples.IdentityClassifier.not_certifiedOn_closedBall_ofLp`: the closed ball of
-  radius `1 / √2` is not certified.
+* {forward}`TauCeti.Examples.IdentityClassifier.center`: the reference input $`(1, 0)` of the plane.
+* {forward}`TauCeti.Examples.IdentityClassifier.certifiedOn_ball_ofLp_iff`: on the plane, the open
+  Euclidean ball of radius $`r` about $`(1, 0)` is certified with class $`0` exactly when
+  $`r \le 1 / \sqrt{2}`.
+* {forward}`TauCeti.Examples.IdentityClassifier.not_certifiedOn_closedBall_ofLp`: the closed ball of
+  radius $`1 / \sqrt{2}` is not certified.
 
 ## References
 
@@ -56,36 +60,36 @@ open scoped NNReal ENNReal
 
 namespace TauCeti.Examples.IdentityClassifier
 
-/-! ### The plane at `(1, 0)` -/
+/-! ### The plane at $`(1, 0)` -/
 
-/-- The reference input `(1, 0)` of the Euclidean plane, the first standard basis vector. -/
+/-- The reference input $`(1, 0)` of the Euclidean plane, the first standard basis vector. -/
 noncomputable def center : EuclideanSpace ℝ (Fin 2) :=
   EuclideanSpace.single 0 1
 
-/-- The coordinates of the reference input are `(1, 0)`. -/
+/-- The coordinates of the reference input are $`(1, 0)`. -/
 @[simp]
 theorem ofLp_center : ofLp center = ![1, 0] := by
   ext j
   fin_cases j <;> simp [center]
 
-/-- The Euclidean certified radius of the identity classifier of the plane at `(1, 0)` with
-class `0` is `1 / √2`, the distance from `(1, 0)` to the tie line `x 0 = x 1`. -/
+/-- The Euclidean certified radius of the identity classifier of the plane at $`(1, 0)` with
+class $`0` is $`1 / \sqrt{2}`, the distance from $`(1, 0)` to the tie line $`x(0) = x(1)`. -/
 theorem certifiedRadius_ofLp_center :
     certifiedRadius (fun y : EuclideanSpace ℝ (Fin 2) ↦ ofLp y) center 0 =
       ENNReal.ofReal (1 / √2) := by
   rw [certifiedRadius_ofLp_eq_iInf]
   simp
 
-/-- The sup-norm certified radius of the identity classifier of the plane at `(1, 0)` with class
-`0` is `1 / 2`. -/
+/-- The sup-norm certified radius of the identity classifier of the plane at $`(1, 0)` with class
+$`0` is $`1 / 2`. -/
 theorem certifiedRadius_id_ofLp_center :
     certifiedRadius (fun y : Fin 2 → ℝ ↦ y) (ofLp center) 0 = ENNReal.ofReal (1 / 2) := by
   rw [certifiedRadius_id_eq_iInf]
   simp
 
-/-- **The certified Euclidean balls about `(1, 0)`.** The identity classifier of the plane is
-certified with class `0` on the open Euclidean ball of radius `r` about `(1, 0)` exactly when
-`r ≤ 1 / √2`. -/
+/-- *The certified Euclidean balls about $`(1, 0)`.* The identity classifier of the plane is
+certified with class $`0` on the open Euclidean ball of radius {lean}`r` about $`(1, 0)` exactly
+when $`r \le 1 / \sqrt{2}`. -/
 theorem certifiedOn_ball_ofLp_iff {r : ℝ} :
     CertifiedOn (fun y : EuclideanSpace ℝ (Fin 2) ↦ ofLp y) (ball center r) 0 ↔ r ≤ 1 / √2 := by
   rcases le_or_gt r 0 with hr | hr
@@ -95,8 +99,8 @@ theorem certifiedOn_ball_ofLp_iff {r : ℝ} :
     rw [certifiedOn_ball_iff_le_certifiedRadius, certifiedRadius_ofLp_center,
       ← ENNReal.ofReal_coe_nnreal, ENNReal.ofReal_le_ofReal_iff (by positivity)]
 
-/-- **The closed ball fails.** The closed Euclidean ball of radius `1 / √2` about `(1, 0)` is not
-certified with class `0`: it contains the tie `(1 / 2, 1 / 2)`. -/
+/-- *The closed ball fails.* The closed Euclidean ball of radius $`1 / \sqrt{2}` about $`(1, 0)` is
+not certified with class $`0`: it contains the tie $`(1 / 2, 1 / 2)`. -/
 theorem not_certifiedOn_closedBall_ofLp :
     ¬ CertifiedOn (fun y : EuclideanSpace ℝ (Fin 2) ↦ ofLp y) (closedBall center (1 / √2)) 0 := by
   intro h

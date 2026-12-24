@@ -19,66 +19,73 @@ import TauCeti.Analysis.Distribution.TestFunction.Divergence
 import TauCeti.Analysis.InnerProductSpace.Laplacian.Basic
 import TauCeti.Analysis.InnerProductSpace.Laplacian.PlaneWave
 import TauCeti.Analysis.PDE.Incompressible.StationaryEuler
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks: shear, strain and Beltrami flows
 
-Three families of explicit velocity fields, the first with a `C¹` profile, solve the
-incompressible Euler equations `∂ₜu + (u·∇)u + ∇p = 0`, `div u = 0` pointwise. None of them has
-finite energy unless it vanishes, so they test the pointwise (classical) form of the equations,
-the sign conventions for vorticity, and the interplay between the convective term
-`(u·∇)u = ∇u (u)`, the pressure and the Laplacian.
+Three families of explicit velocity fields, the first with a $`C^1` profile, solve the
+incompressible Euler equations $`\partial_t u + (u\cdot\nabla)u + \nabla p = 0`, $`\operatorname{div}(u) = 0` pointwise. None
+of them has finite energy unless it vanishes, so they test the pointwise (classical) form of the
+equations, the sign conventions for vorticity, and the interplay between the convective term
+$`(u\cdot\nabla)u = \nabla u (u)`, the pressure and the Laplacian.
 
-**Shear flows.** For orthogonal vectors `v` and `w` and a profile `g : ℝ → ℝ`, the field
-`u x = g ⟪v, x⟫ • w` moves each hyperplane orthogonal to `v` rigidly in the direction `w`; on
-`ℝ²` with `v = e₂` and `w = e₁` it is `u = (g(x₂), 0)`.
+*Shear flows.* For orthogonal vectors $`v` and $`w` and a profile $`g : \mathbb{R} \to \mathbb{R}`,
+the field $`u(x) = g(\langle v, x\rangle)\, w` moves each hyperplane orthogonal to $`v` rigidly in the direction
+$`w`; on $`\mathbb{R}^2` with $`v = e_2` and $`w = e_1` it is $`u = (g(x_2), 0)`.
 
-* The convective term, written with `fderiv`, vanishes for every `g`
-  (`TauCeti.fderiv_comp_inner_smul_apply_self_eq_zero`); where `u` is not differentiable this only
-  reflects the default value `0` of `fderiv`. Where `g` is differentiable, `u` is divergence-free
-  (`TauCeti.trace_fderiv_comp_inner_smul_eq_zero`). So for `g` of class `C¹`, `u` with zero
-  pressure is a classical stationary Euler solution.
-* For unit vectors `w` and `v`, its vorticity `∂₁u₂ − ∂₂u₁ = ⟪∇u w, v⟫ − ⟪∇u v, w⟫` in the frame
-  `(w, v)` is `−g'(⟪v, x⟫)` (`TauCeti.inner_fderiv_comp_inner_smul_sub`); on `ℝ²`, `ω = −g'(x₂)`.
-* Its flow map is `X(α, t) = α + t g(⟪v, α⟫) w`, on `ℝ²` the map `(α₁ + t g(α₂), α₂)`
-  (`TauCeti.hasDerivAt_add_mul_comp_inner_smul`). Its Jacobian
-  (`TauCeti.hasFDerivAt_add_mul_comp_inner_smul`) has determinant `1` for every `t`
-  (`TauCeti.det_fderiv_add_mul_comp_inner_smul`), but is unbounded in `t` wherever `g' ≠ 0`
-  (`TauCeti.tendsto_norm_fderiv_add_mul_comp_inner_smul`). On `ℝ²` the time-`t` flow map is the
-  shear `TauCeti.planeShear (t • g)` of `EuclideanSpace ℝ (Fin 2)`, up to the order of the
-  coordinates.
+* The convective term, written with {name}`fderiv`, vanishes for every $`g`
+  ({forward}`TauCeti.fderiv_comp_inner_smul_apply_self_eq_zero`); where $`u` is not differentiable
+  this only reflects the default value $`0` of {name}`fderiv`. Where $`g` is differentiable, $`u` is
+  divergence-free ({forward}`TauCeti.trace_fderiv_comp_inner_smul_eq_zero`). So for $`g` of class
+  $`C^1`, $`u` with zero pressure is a classical stationary Euler solution.
+* For unit vectors $`w` and $`v`, its vorticity $`\partial_1u_2 - \partial_2u_1 = \langle \nabla u\, w, v\rangle - \langle \nabla u\, v, w\rangle` in the frame
+  $`(w, v)` is $`-g'(\langle v, x\rangle)` ({forward}`TauCeti.inner_fderiv_comp_inner_smul_sub`); on
+  $`\mathbb{R}^2`, $`\omega = -g'(x_2)`.
+* Its flow map is $`X(\alpha, t) = \alpha + t\, g(\langle v, \alpha\rangle)\, w`, on $`\mathbb{R}^2` the map
+  $`(\alpha_1 + t g(\alpha_2), \alpha_2)` ({forward}`TauCeti.hasDerivAt_add_mul_comp_inner_smul`).
+  Its Jacobian ({forward}`TauCeti.hasFDerivAt_add_mul_comp_inner_smul`) has determinant $`1` for
+  every $`t` ({forward}`TauCeti.det_fderiv_add_mul_comp_inner_smul`), but is unbounded in $`t`
+  wherever $`g' \ne 0` ({forward}`TauCeti.tendsto_norm_fderiv_add_mul_comp_inner_smul`). On
+  $`\mathbb{R}^2` the time-$`t` flow map is the shear `TauCeti.planeShear (t • g)` of
+  {lean}`EuclideanSpace ℝ (Fin 2)`, up to the order of the coordinates.
 
-**Bernoulli pressure.** If the antisymmetric part of `∇u` annihilates `u`, then
-`(u·∇)u = (∇u)† u = ∇(‖u‖² / 2)`, so `u` with the pressure `p = −‖u‖² / 2` satisfies the
-stationary Euler momentum equation `(u·∇)u + ∇p = 0`
-(`TauCeti.fderiv_apply_self_add_gradient_neg_norm_sq_div_two_eq_zero`); it solves the
-incompressible Euler equations if also `div u = 0`. This covers the two remaining families.
+*Bernoulli pressure.* If the antisymmetric part of $`\nabla u` annihilates $`u`, then
+$`(u\cdot\nabla)u = (\nabla u)^\dagger u = \nabla(\|u\|^2 / 2)`, so $`u` with the pressure $`p = -\|u\|^2 / 2` satisfies the stationary
+Euler momentum equation $`(u\cdot\nabla)u + \nabla p = 0`
+({name}`TauCeti.fderiv_apply_self_add_gradient_neg_norm_sq_div_two_eq_zero`); it solves the
+incompressible Euler equations if also $`\operatorname{div}(u) = 0`. This covers the two remaining
+families.
 
-**Strain flows.** A self-adjoint linear field `u = L` is irrotational and satisfies the stationary
-Euler momentum equation with `p = −‖L x‖² / 2`
-(`ContinuousLinearMap.fderiv_apply_self_add_gradient_neg_norm_sq_div_two_eq_zero`); it is
-incompressible exactly when `L` has trace zero. On `ℝ³` the strain field
-`TauCeti.strainField γ₁ γ₂`, `u = (−γ₁x₁, −γ₂x₂, (γ₁ + γ₂)x₃)`, is linear
-(`TauCeti.strainField_eq_toEuclideanCLM`), trace-free and self-adjoint
-(`TauCeti.trace_fderiv_strainField_eq_zero`, `TauCeti.isSelfAdjoint_fderiv_strainField`), and since
-`Δu = 0` it solves the Navier–Stokes equations `(u·∇)u + ∇p = νΔu` for every viscosity `ν`, with
-`p = −½(γ₁²x₁² + γ₂²x₂² + (γ₁ + γ₂)²x₃²)`
-(`TauCeti.fderiv_strainField_apply_self_add_gradient_eq_smul_laplacian`).
+*Strain flows.* A self-adjoint linear field $`u = L` is irrotational and satisfies the stationary
+Euler momentum equation with $`p = -\|L x\|^2 / 2`
+({name}`ContinuousLinearMap.fderiv_apply_self_add_gradient_neg_norm_sq_div_two_eq_zero`); it is
+incompressible exactly when $`L` has trace zero. On $`\mathbb{R}^3` the strain field
+{forward_lean}`TauCeti.strainField γ₁ γ₂`,
+$`u = (-\gamma_1x_1, -\gamma_2x_2, (\gamma_1 + \gamma_2)x_3)`, is linear
+({forward}`TauCeti.strainField_eq_toEuclideanCLM`), trace-free and self-adjoint
+({forward}`TauCeti.trace_fderiv_strainField_eq_zero`,
+{forward}`TauCeti.isSelfAdjoint_fderiv_strainField`), and since $`\Delta u = 0` it solves the Navier–Stokes
+equations $`(u\cdot\nabla)u + \nabla p = \nu\Delta u` for every viscosity $`\nu`, with
+$`p = -\tfrac{1}{2}(\gamma_1^2x_1^2 + \gamma_2^2x_2^2 + (\gamma_1 + \gamma_2)^2x_3^2)`
+({forward}`TauCeti.fderiv_strainField_apply_self_add_gradient_eq_smul_laplacian`).
 
-**Beltrami flows.** The Arnold–Beltrami–Childress field `TauCeti.abcField A B C`,
-`u = (A sin x₃ + C cos x₂, B sin x₁ + A cos x₃, C sin x₂ + B cos x₁)`, is its own curl: the
-antisymmetric part of its derivative is `∇u h − (∇u)† h = u × h`
-(`TauCeti.fderiv_abcField_sub_adjoint_apply`). It is divergence-free
-(`TauCeti.trace_fderiv_abcField_eq_zero`), and with `p = −‖u‖² / 2` it is a stationary Euler
-solution (`TauCeti.fderiv_abcField_apply_self_add_gradient_eq_zero`). It also satisfies `Δu = −u`
-(`TauCeti.laplacian_abcField`), and a divergence-free stationary Euler solution with `Δu = −μ u`
-decays into a Navier–Stokes solution `(e^{−νμt} u, e^{−2νμt} p)`
-(`TauCeti.deriv_add_fderiv_add_gradient_eq_smul_laplacian_of_laplacian_eq_neg_smul`); for the ABC
-field this is `TauCeti.deriv_add_fderiv_abcField_add_gradient_eq_smul_laplacian`.
+*Beltrami flows.* The Arnold–Beltrami–Childress field {forward_lean}`TauCeti.abcField A B C`,
+$`u = (A \sin x_3 + C \cos x_2, B \sin x_1 + A \cos x_3, C \sin x_2 + B \cos x_1)`, is its own curl:
+the antisymmetric part of its derivative is $`\nabla u\, h - (\nabla u)^\dagger h = u \times h`
+({forward}`TauCeti.fderiv_abcField_sub_adjoint_apply`). It is divergence-free
+({forward}`TauCeti.trace_fderiv_abcField_eq_zero`), and with $`p = -\|u\|^2 / 2` it is a stationary
+Euler solution ({forward}`TauCeti.fderiv_abcField_apply_self_add_gradient_eq_zero`). It also
+satisfies $`\Delta u = -u` ({forward}`TauCeti.laplacian_abcField`), and a divergence-free stationary Euler
+solution with $`\Delta u = -\mu u` decays into a Navier–Stokes solution $`(e^{-\nu\mu t} u, e^{-2\nu\mu t} p)`
+({name}`TauCeti.deriv_add_fderiv_add_gradient_eq_smul_laplacian_of_laplacian_eq_neg_smul`); for the
+ABC field this is {forward}`TauCeti.deriv_add_fderiv_abcField_add_gradient_eq_smul_laplacian`.
 
 ## References
 
-* A. J. Majda, A. L. Bertozzi, *Vorticity and Incompressible Flow*, Cambridge University Press,
+* A. J. Majda, A. L. Bertozzi, _Vorticity and Incompressible Flow_, Cambridge University Press,
   2002, Chapters 1 and 2.
 * T. Dombre, U. Frisch, J. M. Greene, M. Hénon, A. Mehr, A. M. Soward, *Chaotic streamlines in
   the ABC flows*, J. Fluid Mech. 167 (1986), 353–391.
@@ -95,18 +102,18 @@ section Shear
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {g : ℝ → ℝ} {v w : E}
 
-/-- **The convective term of a shear flow vanishes.** If `⟪v, w⟫ = 0`, the shear flow
-`u y = g ⟪v, y⟫ • w` satisfies `(u·∇)u = 0`, where `∇u` is `fderiv ℝ u`, for every function `g`.
-At points where `u` is not differentiable this only reflects the default value `0` of `fderiv`.
-For `g` of class `C¹`, `u` with zero pressure is a classical stationary solution of the Euler
-equations. -/
+/-- *The convective term of a shear flow vanishes.* If {lean}`⟪v, w⟫_ℝ = 0`, the shear flow
+$`u(y) = g(\langle v, y\rangle)\, w` satisfies $`(u\cdot\nabla)u = 0`, where $`\nabla u` is
+$`\operatorname{fderiv}(\mathbb{R}, u)`, for every function {lean}`g`. At points where $`u` is not
+differentiable this only reflects the default value $`0` of {name}`fderiv`. For {lean}`g` of class
+$`C^1`, $`u` with zero pressure is a classical stationary solution of the Euler equations. -/
 theorem fderiv_comp_inner_smul_apply_self_eq_zero (hvw : ⟪v, w⟫_ℝ = 0) (x : E) :
     fderiv ℝ (fun y ↦ g ⟪v, y⟫_ℝ • w) x (g ⟪v, x⟫_ℝ • w) = 0 := by
   have h := fderiv_comp_inner (fun s ↦ g s • w) v x
   simp [h, hvw]
 
-/-- **A shear flow is divergence-free.** If `⟪v, w⟫ = 0` and `g` is differentiable at `⟪v, x⟫`,
-the shear flow `y ↦ g ⟪v, y⟫ • w` has trace-free derivative at `x`. -/
+/-- *A shear flow is divergence-free.* If {lean}`⟪v, w⟫_ℝ = 0` and {lean}`g` is differentiable at {lean}`⟪v, x⟫_ℝ`,
+the shear flow {lean}`fun y ↦ g ⟪v, y⟫_ℝ • w` has trace-free derivative at {lean}`x`. -/
 theorem trace_fderiv_comp_inner_smul_eq_zero [FiniteDimensional ℝ E] (hvw : ⟪v, w⟫_ℝ = 0) {x : E}
     (hg : DifferentiableAt ℝ g ⟪v, x⟫_ℝ) :
     LinearMap.trace ℝ E (fderiv ℝ (fun y ↦ g ⟪v, y⟫_ℝ • w) x) = 0 := by
@@ -114,10 +121,10 @@ theorem trace_fderiv_comp_inner_smul_eq_zero [FiniteDimensional ℝ E] (hvw : �
     (hg.comp x (innerSL ℝ v).differentiableAt) w, fderiv_comp_inner]
   simp [hvw]
 
-/-- **The vorticity of a shear flow.** If `⟪v, w⟫ = 0` and `g` is differentiable at `⟪v, x⟫`,
-the antisymmetric part of the derivative of `u y = g ⟪v, y⟫ • w` satisfies
-`⟪∇u w, v⟫ − ⟪∇u v, w⟫ = −‖v‖² ‖w‖² g'(⟪v, x⟫)`. For unit vectors this is the vorticity
-`∂₁u₂ − ∂₂u₁ = −g'` in the frame `(w, v)`. -/
+/-- *The vorticity of a shear flow.* If {lean}`⟪v, w⟫_ℝ = 0` and {lean}`g` is differentiable at {lean}`⟪v, x⟫_ℝ`,
+the antisymmetric part of the derivative of $`u(y) = g(\langle v, y\rangle)\, w` satisfies
+$`\langle \nabla u\, w, v\rangle - \langle \nabla u\, v, w\rangle = -\|v\|^2 \|w\|^2 g'(\langle v, x\rangle)`. For unit vectors this is the vorticity
+$`\partial_1u_2 - \partial_2u_1 = -g'` in the frame $`(w, v)`. -/
 theorem inner_fderiv_comp_inner_smul_sub (hvw : ⟪v, w⟫_ℝ = 0) {x : E}
     (hg : DifferentiableAt ℝ g ⟪v, x⟫_ℝ) :
     ⟪fderiv ℝ (fun y ↦ g ⟪v, y⟫_ℝ • w) x w, v⟫_ℝ - ⟪fderiv ℝ (fun y ↦ g ⟪v, y⟫_ℝ • w) x v, w⟫_ℝ =
@@ -127,9 +134,9 @@ theorem inner_fderiv_comp_inner_smul_sub (hvw : ⟪v, w⟫_ℝ = 0) {x : E}
     real_inner_self_eq_norm_sq, RCLike.conj_to_real]
   ring
 
-/-- **The flow map of a shear flow.** If `⟪v, w⟫ = 0`, the curve `t ↦ α + (t g ⟪v, α⟫) • w`
-starting at `α` is an integral curve of the shear flow `u y = g ⟪v, y⟫ • w`: its velocity at
-time `t` is `u` evaluated at its position. No regularity of `g` is needed. -/
+/-- *The flow map of a shear flow.* If {lean}`⟪v, w⟫_ℝ = 0`, the curve {lean}`fun t ↦ α + (t * g ⟪v, α⟫_ℝ) • w`
+starting at {lean}`α` is an integral curve of the shear flow $`u(y) = g(\langle v, y\rangle)\, w`: its velocity at
+time {lean}`t` is $`u` evaluated at its position. No regularity of {lean}`g` is needed. -/
 theorem hasDerivAt_add_mul_comp_inner_smul (hvw : ⟪v, w⟫_ℝ = 0) (α : E) (t : ℝ) :
     HasDerivAt (fun s ↦ α + (s * g ⟪v, α⟫_ℝ) • w)
       (g ⟪v, α + (t * g ⟪v, α⟫_ℝ) • w⟫_ℝ • w) t := by
@@ -138,17 +145,18 @@ theorem hasDerivAt_add_mul_comp_inner_smul (hvw : ⟪v, w⟫_ℝ = 0) (α : E) (
   rw [h]
   simpa using ((hasDerivAt_id t).mul_const (g ⟪v, α⟫_ℝ)).smul_const w |>.const_add α
 
-/-- **The Jacobian of the flow map of a shear flow.** If `g` is differentiable at `⟪v, α⟫`, the
-derivative at `α` of the time-`t` flow map `y ↦ y + (t g ⟪v, y⟫) • w` is the identity plus the
-rank-one map `h ↦ ⟪v, h⟫ • (t g'(⟪v, α⟫)) • w`. -/
+/-- *The Jacobian of the flow map of a shear flow.* If {lean}`g` is differentiable at {lean}`⟪v, α⟫_ℝ`, the
+derivative at {lean}`α` of the time-{lean}`t` flow map $`y \mapsto y + t\, g(\langle v, y\rangle)\, w` is the identity
+plus the rank-one map $`h \mapsto \langle v, h\rangle \cdot (t\, g'(\langle v, \alpha\rangle)) \cdot w`. -/
 theorem hasFDerivAt_add_mul_comp_inner_smul {α : E} (hg : DifferentiableAt ℝ g ⟪v, α⟫_ℝ) (t : ℝ) :
     HasFDerivAt (fun y ↦ y + (t * g ⟪v, y⟫_ℝ) • w)
       (1 + (innerSL ℝ v).smulRight ((t * deriv g ⟪v, α⟫_ℝ) • w)) α :=
   (hasFDerivAt_id α).fun_add
     ((hg.hasDerivAt.const_mul t).smul_const w).hasFDerivAt_comp_inner
 
-/-- **The flow of a shear flow preserves volume.** If `⟪v, w⟫ = 0` and `g` is differentiable at
-`⟪v, α⟫`, the time-`t` flow map `y ↦ y + (t g ⟪v, y⟫) • w` has Jacobian determinant `1` at `α`. -/
+/-- *The flow of a shear flow preserves volume.* If {lean}`⟪v, w⟫_ℝ = 0` and {lean}`g` is differentiable at
+{lean}`⟪v, α⟫_ℝ`, the time-{lean}`t` flow map $`y \mapsto y + t\, g(\langle v, y\rangle)\, w` has Jacobian determinant $`1` at
+{lean}`α`. -/
 theorem det_fderiv_add_mul_comp_inner_smul (hvw : ⟪v, w⟫_ℝ = 0) {α : E}
     (hg : DifferentiableAt ℝ g ⟪v, α⟫_ℝ) (t : ℝ) :
     LinearMap.det (fderiv ℝ (fun y ↦ y + (t * g ⟪v, y⟫_ℝ) • w) α : E →ₗ[ℝ] E) = 1 := by
@@ -158,9 +166,9 @@ theorem det_fderiv_add_mul_comp_inner_smul (hvw : ⟪v, w⟫_ℝ = 0) {α : E}
       det_fderiv_shearAlong (ν := w) hγ.differentiableAt (by simp [hγ.fderiv, hvw])
   · exact LinearMap.det_eq_one_of_not_module_finite hfin _
 
-/-- **The deformation of a shear flow grows without bound.** If `v` and `w` are nonzero and
-`g` has nonzero derivative at `⟪v, α⟫`, the Jacobian of the time-`t` flow map
-`y ↦ y + (t g ⟪v, y⟫) • w` at `α` tends to infinity in norm as `t → ∞`. -/
+/-- *The deformation of a shear flow grows without bound.* If {lean}`v` and {lean}`w` are nonzero
+and {lean}`g` has nonzero derivative at {lean}`⟪v, α⟫_ℝ`, the Jacobian of the time-$`t` flow map
+$`y \mapsto y + t\, g(\langle v, y\rangle)\, w` at {lean}`α` tends to infinity in norm as $`t \to \infty`. -/
 theorem tendsto_norm_fderiv_add_mul_comp_inner_smul (hv : v ≠ 0) (hw : w ≠ 0) {α : E}
     (hg : DifferentiableAt ℝ g ⟪v, α⟫_ℝ) (hg' : deriv g ⟪v, α⟫_ℝ ≠ 0) :
     Tendsto (fun t : ℝ ↦ ‖fderiv ℝ (fun y ↦ y + (t * g ⟪v, y⟫_ℝ) • w) α‖) atTop atTop := by
@@ -191,8 +199,9 @@ end Shear
 
 section Strain
 
-/-- The **strain field** on `ℝ³` with rates `γ₁`, `γ₂`. In the usual numbering `x₁, x₂, x₃` of
-the coordinates (here `x 0`, `x 1`, `x 2`) it is `u = (−γ₁x₁, −γ₂x₂, (γ₁ + γ₂)x₃)`. -/
+/-- The *strain field* on $`\mathbb{R}^3` with rates {lean}`γ₁`, {lean}`γ₂`. In the usual numbering
+$`x_1, x_2, x_3` of the coordinates (here {lean}`x 0`, {lean}`x 1`, {lean}`x 2`) it is
+$`u = (-\gamma_1x_1, -\gamma_2x_2, (\gamma_1 + \gamma_2)x_3)`. -/
 def strainField (γ₁ γ₂ : ℝ) (x : EuclideanSpace ℝ (Fin 3)) : EuclideanSpace ℝ (Fin 3) :=
   !₂[-γ₁ * x 0, -γ₂ * x 1, (γ₁ + γ₂) * x 2]
 
@@ -203,7 +212,7 @@ theorem strainField_apply (γ₁ γ₂ : ℝ) (x : EuclideanSpace ℝ (Fin 3)) :
   (rfl)
 
 /-- The strain field is the continuous linear map given by the diagonal matrix
-`diag(−γ₁, −γ₂, γ₁ + γ₂)` acting on `ℝ³`. -/
+$`\operatorname{diag}(-\gamma_1, -\gamma_2, \gamma_1 + \gamma_2)` acting on $`\mathbb{R}^3`. -/
 theorem strainField_eq_toEuclideanCLM (γ₁ γ₂ : ℝ) :
     strainField γ₁ γ₂ =
       ⇑(Matrix.toEuclideanCLM (𝕜 := ℝ) (Matrix.diagonal ![-γ₁, -γ₂, γ₁ + γ₂])) := by
@@ -211,14 +220,14 @@ theorem strainField_eq_toEuclideanCLM (γ₁ γ₂ : ℝ) :
   ext i
   fin_cases i <;> simp [Matrix.mulVec_diagonal]
 
-/-- **The strain flow is irrotational**: its derivative is self-adjoint. -/
+/-- *The strain flow is irrotational*: its derivative is self-adjoint. -/
 theorem isSelfAdjoint_fderiv_strainField (γ₁ γ₂ : ℝ) (x : EuclideanSpace ℝ (Fin 3)) :
     IsSelfAdjoint (fderiv ℝ (strainField γ₁ γ₂) x) := by
   rw [strainField_eq_toEuclideanCLM, ContinuousLinearMap.fderiv]
   exact (Matrix.isHermitian_diagonal _).isSelfAdjoint.map _
 
-/-- **The strain flow is divergence-free**: its derivative has trace
-`−γ₁ − γ₂ + (γ₁ + γ₂) = 0`. -/
+/-- *The strain flow is divergence-free*: its derivative has trace
+$`-\gamma_1 - \gamma_2 + (\gamma_1 + \gamma_2) = 0`. -/
 theorem trace_fderiv_strainField_eq_zero (γ₁ γ₂ : ℝ) (x : EuclideanSpace ℝ (Fin 3)) :
     LinearMap.trace ℝ (EuclideanSpace ℝ (Fin 3)) (fderiv ℝ (strainField γ₁ γ₂) x) = 0 := by
   rw [strainField_eq_toEuclideanCLM, ContinuousLinearMap.fderiv,
@@ -227,9 +236,10 @@ theorem trace_fderiv_strainField_eq_zero (γ₁ γ₂ : ℝ) (x : EuclideanSpace
   simp [Fin.sum_univ_three, EuclideanSpace.inner_single_left]
   ring
 
-/-- **The strain flow solves the Navier–Stokes equations.** On `ℝ³`, the stationary velocity
-`u = (−γ₁x₁, −γ₂x₂, (γ₁ + γ₂)x₃)` with pressure `p = −½(γ₁²x₁² + γ₂²x₂² + (γ₁ + γ₂)²x₃²)`
-satisfies `(u·∇)u + ∇p = νΔu` for every viscosity `ν`; both sides vanish, since `Δu = 0`. -/
+/-- *The strain flow solves the Navier–Stokes equations.* On $`\mathbb{R}^3`, the stationary
+velocity $`u = (-\gamma_1x_1, -\gamma_2x_2, (\gamma_1 + \gamma_2)x_3)` with pressure
+$`p = -\tfrac{1}{2}(\gamma_1^2x_1^2 + \gamma_2^2x_2^2 + (\gamma_1 + \gamma_2)^2x_3^2)` satisfies $`(u\cdot\nabla)u + \nabla p = \nu\Delta u` for every viscosity
+{lean}`ν`; both sides vanish, since $`\Delta u = 0`. -/
 theorem fderiv_strainField_apply_self_add_gradient_eq_smul_laplacian (γ₁ γ₂ ν : ℝ)
     (x : EuclideanSpace ℝ (Fin 3)) :
     fderiv ℝ (strainField γ₁ γ₂) x (strainField γ₁ γ₂ x) +
@@ -251,10 +261,11 @@ end Strain
 
 section Beltrami
 
-/-- The **Arnold–Beltrami–Childress (ABC) field** on `ℝ³` with amplitudes `A`, `B`, `C`. In the
-usual numbering `x₁, x₂, x₃` of the coordinates (here `x 0`, `x 1`, `x 2`) it is
-`u = (A sin x₃ + C cos x₂, B sin x₁ + A cos x₃, C sin x₂ + B cos x₁)`. It is a Beltrami field:
-it equals its own curl. -/
+/-- The *Arnold–Beltrami–Childress (ABC) field* on $`\mathbb{R}^3` with amplitudes {lean}`A`,
+{lean}`B`, {lean}`C`. In the usual numbering $`x_1, x_2, x_3` of the coordinates (here {lean}`x 0`,
+{lean}`x 1`, {lean}`x 2`) it is
+$`u = (A \sin x_3 + C \cos x_2, B \sin x_1 + A \cos x_3, C \sin x_2 + B \cos x_1)`. It is a Beltrami
+field: it equals its own curl. -/
 noncomputable def abcField (A B C : ℝ) (x : EuclideanSpace ℝ (Fin 3)) :
     EuclideanSpace ℝ (Fin 3) :=
   !₂[A * sin (x 2) + C * cos (x 1), B * sin (x 0) + A * cos (x 2), C * sin (x 1) + B * cos (x 0)]
@@ -287,7 +298,7 @@ theorem contDiff_abcField (A B C : ℝ) {n : WithTop ℕ∞} : ContDiff ℝ n (a
     (contDiff_sin_inner_smul_add_cos_inner_smul _ _ _)).add
     (contDiff_sin_inner_smul_add_cos_inner_smul _ _ _)
 
-/-- **The Jacobian matrix of the ABC field**, in coordinates indexed from `0`. -/
+/-- *The Jacobian matrix of the ABC field*, in coordinates indexed from $`0`. -/
 theorem hasFDerivAt_abcField (A B C : ℝ) (x : EuclideanSpace ℝ (Fin 3)) :
     HasFDerivAt (abcField A B C)
       (Matrix.toEuclideanCLM (𝕜 := ℝ)
@@ -302,7 +313,7 @@ theorem hasFDerivAt_abcField (A B C : ℝ) (x : EuclideanSpace ℝ (Fin 3)) :
   fin_cases i <;>
     simp [EuclideanSpace.inner_single_left, Matrix.mulVec, dotProduct, Fin.sum_univ_three] <;> ring
 
-/-- **The derivative of the ABC field**, in coordinates indexed from `0`. -/
+/-- *The derivative of the ABC field*, in coordinates indexed from $`0`. -/
 theorem fderiv_abcField_apply (A B C : ℝ) (x h : EuclideanSpace ℝ (Fin 3)) :
     fderiv ℝ (abcField A B C) x h =
       !₂[-C * sin (x 1) * h 1 + A * cos (x 2) * h 2, B * cos (x 0) * h 0 - A * sin (x 2) * h 2,
@@ -311,15 +322,15 @@ theorem fderiv_abcField_apply (A B C : ℝ) (x h : EuclideanSpace ℝ (Fin 3)) :
   ext i
   fin_cases i <;> simp [Matrix.mulVec, dotProduct, Fin.sum_univ_three, sub_eq_add_neg]
 
-/-- **The ABC field is divergence-free.** -/
+/-- *The ABC field is divergence-free.* -/
 theorem trace_fderiv_abcField_eq_zero (A B C : ℝ) (x : EuclideanSpace ℝ (Fin 3)) :
     LinearMap.trace ℝ (EuclideanSpace ℝ (Fin 3)) (fderiv ℝ (abcField A B C) x) = 0 := by
   rw [LinearMap.trace_eq_sum_inner _ (EuclideanSpace.basisFun (Fin 3) ℝ)]
   simp [Fin.sum_univ_three, fderiv_abcField_apply, EuclideanSpace.inner_single_left]
 
-/-- **The ABC field is its own curl.** The antisymmetric part of its derivative acts by the
-cross product with the field itself: `∇u h − (∇u)† h = u × h`, so the vorticity vector of `u`
-is `u`. -/
+/-- *The ABC field is its own curl.* The antisymmetric part of its derivative acts by the
+cross product with the field itself: $`\nabla u\, h - (\nabla u)^\dagger h = u \times h`, so the vorticity vector of $`u`
+is $`u`. -/
 theorem fderiv_abcField_sub_adjoint_apply (A B C : ℝ) (x h : EuclideanSpace ℝ (Fin 3)) :
     fderiv ℝ (abcField A B C) x h - ContinuousLinearMap.adjoint (fderiv ℝ (abcField A B C) x) h =
       toLp 2 (ofLp (abcField A B C x) ⨯₃ ofLp h) := by
@@ -329,7 +340,7 @@ theorem fderiv_abcField_sub_adjoint_apply (A B C : ℝ) (x h : EuclideanSpace �
     Fin.sum_univ_three, cross_apply]
   ring
 
-/-- **The ABC field is an eigenfield of the Laplacian**: `Δu = −u`. -/
+/-- *The ABC field is an eigenfield of the Laplacian*: $`\Delta u = -u`. -/
 theorem laplacian_abcField (A B C : ℝ) (x : EuclideanSpace ℝ (Fin 3)) :
     Δ (abcField A B C) x = -abcField A B C x := by
   have hadd {f₁ f₂ f₃ : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3)}
@@ -345,8 +356,8 @@ theorem laplacian_abcField (A B C : ℝ) (x : EuclideanSpace ℝ (Fin 3)) :
     (EuclideanSpace.orthonormal_single (𝕜 := ℝ) (ι := Fin 3)).1, one_pow, neg_smul, one_smul]
   abel
 
-/-- **The ABC field is a stationary Euler flow.** With the Bernoulli pressure
-`p = −‖u‖² / 2` it satisfies `(u·∇)u + ∇p = 0`, since its curl is parallel to it. -/
+/-- *The ABC field is a stationary Euler flow.* With the Bernoulli pressure
+$`p = -\|u\|^2 / 2` it satisfies $`(u\cdot\nabla)u + \nabla p = 0`, since its curl is parallel to it. -/
 theorem fderiv_abcField_apply_self_add_gradient_eq_zero (A B C : ℝ)
     (x : EuclideanSpace ℝ (Fin 3)) :
     fderiv ℝ (abcField A B C) x (abcField A B C x) +
@@ -355,10 +366,10 @@ theorem fderiv_abcField_apply_self_add_gradient_eq_zero (A B C : ℝ)
     ((contDiff_abcField A B C (n := 1)).differentiable one_ne_zero x) ?_
   rw [← sub_eq_zero, fderiv_abcField_sub_adjoint_apply, cross_self, toLp_zero]
 
-/-- **The decaying ABC flow solves the Navier–Stokes equations.** For every viscosity `ν`, the
-velocity `U t = e^{−νt} u` with pressure `P t = −e^{−2νt} ‖u‖² / 2`, where `u` is the ABC field,
-satisfies `∂ₜU + (U·∇)U + ∇P = νΔU`; it is divergence-free by
-`TauCeti.trace_fderiv_abcField_eq_zero`. -/
+/-- *The decaying ABC flow solves the Navier–Stokes equations.* For every viscosity {lean}`ν`, the
+velocity $`U(t) = e^{-\nu t} u` with pressure $`P(t) = -e^{-2\nu t} \|u\|^2 / 2`, where $`u` is the ABC field,
+satisfies $`\partial_t U + (U\cdot\nabla)U + \nabla P = \nu\Delta U`; it is divergence-free by
+{name}`TauCeti.trace_fderiv_abcField_eq_zero`. -/
 theorem deriv_add_fderiv_abcField_add_gradient_eq_smul_laplacian (A B C ν t : ℝ)
     (x : EuclideanSpace ℝ (Fin 3)) :
     deriv (fun s ↦ exp (-(ν * s)) • abcField A B C x) t +

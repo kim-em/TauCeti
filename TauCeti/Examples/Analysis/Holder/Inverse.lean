@@ -15,6 +15,8 @@ import TauCeti.Analysis.Holder.Jet.Bounds
 import Mathlib.Tactic.FunProp
 import Mathlib.Tactic.NormNum
 
+set_option doc.verso true
+
 /-!
 # Native inverse Hölder readings
 
@@ -32,7 +34,7 @@ open scoped Topology NNReal ContDiff
 
 namespace TauCeti.Examples.HolderInverse
 
-/-- The actual logarithm has a native `C^{m+1,α}` reading near `exp 1`. -/
+/-- The actual logarithm has a native $`C^{m+1,\alpha}` reading near $`\exp 1`. -/
 theorem logarithm_reading (m : ℕ) {α : ℝ≥0} (hα : α ≤ 1) :
     ∃ r > 0, ball (Real.exp 1) r ⊆ Ioi 0 ∧
       ∃ g : CkHolderSpaceOn (m + 1) α ⟨ball (Real.exp 1) r, isOpen_ball⟩ ℝ,
@@ -62,7 +64,7 @@ theorem logarithm_reading (m : ℕ) {α : ℝ≥0} (hα : α ≤ 1) :
   rw [he, Real.expPartialHomeomorph_target, hinverse] at h
   exact h
 
-/-- The logarithm reading takes the value `1` at the centre `exp 1`. -/
+/-- The logarithm reading takes the value $`1` at the centre $`\exp 1`. -/
 theorem logarithm_reading_at_centre (m : ℕ) {α : ℝ≥0} (hα : α ≤ 1) :
     ∃ r > 0, ∃ g : CkHolderSpaceOn (m + 1) α ⟨ball (Real.exp 1) r, isOpen_ball⟩ ℝ,
       ∃ h : Real.exp 1 ∈ ball (Real.exp 1) r, g ⟨Real.exp 1, h⟩ = 1 := by
@@ -78,7 +80,7 @@ theorem logarithm_jet_norm_bounds (m : ℕ) {α : ℝ≥0} (hα : α ≤ 1) :
   exact ⟨r, hr, ‖g‖, norm_nonneg _, fun i hi x hx ↦
     g.norm_iteratedFDeriv_apply_le (fun y ↦ (hg y).symm) hi ⟨x, hx⟩⟩
 
-/-- The derivatives of this native forward map differ at `0` and `1`. -/
+/-- The derivatives of this native forward map differ at $`0` and $`1`. -/
 theorem exponential_derivatives_differ : fderiv ℝ Real.exp 0 ≠ fderiv ℝ Real.exp 1 := by
   intro h
   have h' := congrArg (fun L ↦ L 1) h
@@ -90,21 +92,21 @@ theorem exponential_derivatives_differ : fderiv ℝ Real.exp 0 ≠ fderiv ℝ Re
   have he : Real.exp 0 = Real.exp 1 := by simpa using h'
   exact (by norm_num : (0 : ℝ) ≠ 1) (Real.exp_injective he)
 
-/-- A nonconstant operator family, invertible at `0` but singular at `-1`. -/
+/-- A nonconstant operator family, invertible at $`0` but singular at $`-1`. -/
 def affineFamily (x : ℝ) : ℝ →L[ℝ] ℝ := (1 + x) • ContinuousLinearMap.id ℝ ℝ
 
 /-- The family is invertible at the base point. -/
 theorem affineFamily_zero_isInvertible : (affineFamily 0).IsInvertible := by
   simp [affineFamily]
 
-/-- The family fails to be invertible at `-1`. -/
+/-- The family fails to be invertible at $`-1`. -/
 theorem affineFamily_neg_one_not_isInvertible : ¬(affineFamily (-1)).IsInvertible := by
   rintro ⟨L, hL⟩
   have hz : L (1 : ℝ) = 0 := by
     simpa [affineFamily] using congrArg (fun f : ℝ →L[ℝ] ℝ ↦ f 1) hL
   exact (by norm_num : (1 : ℝ) ≠ 0) (L.injective (hz.trans L.map_zero.symm))
 
-/-- Every finite order has a native inverse reading despite the singular member at `-1`. -/
+/-- Every finite order has a native inverse reading despite the singular member at $`-1`. -/
 theorem affineFamily_inverse_reading (n : ℕ) {α : ℝ≥0} (hα : α ≤ 1) :
     ∃ r > 0, ∃ g : CkHolderSpaceOn n α ⟨ball (0 : ℝ) r, isOpen_ball⟩ (ℝ →L[ℝ] ℝ),
       ∀ x, g x = (affineFamily x).inverse := by
@@ -162,7 +164,7 @@ def liftedLineEquiv : ULift.{v} ℂ ≃L[ℂ] ULift.{w} ℂ :=
     (ContinuousLinearEquiv.ulift : ULift.{w} ℂ ≃L[ℂ] ℂ).symm
 
 /-- Parameter, domain and codomain occupy independent universes; the inverse reading carries
-the image of the lifted value `1` back to `1`. -/
+the image of the lifted value $`1` back to $`1`. -/
 theorem lifted_inverse_reading (n : ℕ) {α : ℝ≥0} (hα : α ≤ 1) :
     ∃ r > 0, ∃ g : CkHolderSpaceOn n α ⟨ball (0 : ULift.{u} ℝ) r, isOpen_ball⟩
       (ULift.{w} ℂ →L[ℂ] ULift.{v} ℂ),
@@ -181,7 +183,7 @@ theorem lifted_inverse_reading (n : ℕ) {α : ℝ≥0} (hα : α ≤ 1) :
   rw [hg, ContinuousLinearMap.inverse_equiv]
   exact L.symm_apply_apply _
 
-/-- The infinite-dimensional separable complex Hilbert space `ℓ²(ℕ)`. -/
+/-- The infinite-dimensional separable complex Hilbert space $`\mathcal{l}^2(\mathbb{N})`. -/
 abbrev CoefficientSpace := lp (fun _ : ℕ ↦ ℂ) 2
 
 /-- An invertible, nonconstant complex-linear family on the infinite coefficient space. -/
@@ -194,7 +196,7 @@ theorem coefficient_basis_ne_zero : (lp.single 2 0 (1 : ℂ) : CoefficientSpace)
   have h0 := congrArg (fun z : CoefficientSpace ↦ z 0) h
   simp at h0
 
-/-- The parameter-one operator has the nontrivial scalar `exp 1` on the first coordinate. -/
+/-- The parameter-one operator has the nontrivial scalar $`\exp 1` on the first coordinate. -/
 theorem exponentialFamily_one_basis :
     exponentialFamily 1 (lp.single 2 0 (1 : ℂ)) 0 = (Real.exp 1 : ℂ) := by
   simp [exponentialFamily]

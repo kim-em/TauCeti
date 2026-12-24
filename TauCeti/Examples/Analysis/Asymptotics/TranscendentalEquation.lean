@@ -9,39 +9,49 @@ public import Mathlib.Analysis.Asymptotics.AsymptoticEquivalent
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.Asymptotics.SpecificAsymptotics
 import TauCeti.Analysis.Asymptotics.TranscendentalEquation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Successive resubstitution for `t² - log t = y` (DLMF 2.2.3–2.2.6)
+# Successive resubstitution for $`t^2 - \log t = y` (DLMF 2.2.3–2.2.6)
 
-DLMF's example of the method of successive resubstitution. For `y > ½ (1 + log 2)` the equation
-`t² - log t = y` has a unique root `t > 2^{-1/2}` (DLMF 2.2.3). In the variable `x = t²` it reads
-`x - ½ log x = y`, and `x ↦ x - ½ log x` is continuous and strictly increasing on `[½, ∞)` and
-asymptotic to the identity, so the inversion theorem of DLMF 2.2.1–2.2.2
-(`ContinuousOn.existsUnique_root_of_isEquivalent`, `MonotoneOn.root_isEquivalent`) applies.
-Substituting the leading approximation `t ∼ y^{1/2}` back into `t² = y + log t` gives the
-correction `t² = y + ½ log y + o(1)` for `t²`. The correction for `t` itself follows by factoring
-`t² - y = (t - y^{1/2}) (t + y^{1/2})`: then `t - y^{1/2} = log t / (t + y^{1/2}) → 0`, and the
-normalized remainder of DLMF 2.2.6 equals `((t² - y - ½ log y) - (t - y^{1/2})²) / 2`.
+DLMF's example of the method of successive resubstitution. For $`y > \frac{1}{2} (1 + \log 2)` the
+equation $`t^2 - \log t = y` has a unique root $`t > 2^{-1/2}` (DLMF 2.2.3). In the variable
+$`x = t^2` it reads $`x - \frac{1}{2} \log x = y`, and $`x \mapsto x - \frac{1}{2} \log x` is
+continuous and strictly increasing on $`[\frac{1}{2}, \infty)` and asymptotic to the identity, so
+the inversion theorem of DLMF 2.2.1–2.2.2 ({name}`ContinuousOn.existsUnique_root_of_isEquivalent`,
+{name}`MonotoneOn.root_isEquivalent`) applies. Substituting the leading approximation
+$`t \sim y^{1/2}` back into $`t^2 = y + \log t` gives the correction
+$`t^2 = y + \frac{1}{2} \log y + o(1)` for $`t^2`. The correction for $`t` itself follows by
+factoring $`t^2 - y = (t - y^{1/2}) (t + y^{1/2})`: then
+$`t - y^{1/2} = \log t / (t + y^{1/2}) \to 0`, and the normalized remainder of DLMF 2.2.6 equals
+$`((t^2 - y - \frac{1}{2} \log y) - (t - y^{1/2})^2) / 2`.
 
-The asymptotic results hold for any function `t` that is eventually a root with `t ≥ a`, for a
-fixed `a > 0`: for large `y` the equation also has a small root near `e^{-y}`, and any positive
+The asymptotic results hold for any function $`t` that is eventually a root with $`t \ge a`, for a
+fixed $`a > 0`: for large $`y` the equation also has a small root near $`e^{-y}`, and any positive
 lower bound eventually excludes it.
 
 ## Main results
 
-All in the namespace `TauCeti.Examples.TranscendentalEquation`:
+All in the namespace TauCeti.Examples.TranscendentalEquation:
 
-* `existsUnique_sq_sub_log_eq`: existence and uniqueness of the root (DLMF 2.2.3).
-* `sq_sub_log_root_isEquivalent`: `t ∼ y^{1/2}` as `y → ∞` (DLMF 2.2.4).
-* `isLittleO_sq_sub_log_root_sq_remainder`: `t² = y + ½ log y + o(1)` (DLMF 2.2.5).
-* `isLittleO_sq_sub_log_root_remainder`: `t = y^{1/2} (1 + ¼ y⁻¹ log y + o(y⁻¹))` (DLMF 2.2.6).
+* {forward (full := TauCeti.Examples.TranscendentalEquation.existsUnique_sq_sub_log_eq)}`existsUnique_sq_sub_log_eq`:
+  existence and uniqueness of the root (DLMF 2.2.3).
+* {forward (full := TauCeti.Examples.TranscendentalEquation.sq_sub_log_root_isEquivalent)}`sq_sub_log_root_isEquivalent`:
+  $`t \sim y^{1/2}` as $`y \to \infty` (DLMF 2.2.4).
+* {forward (full := TauCeti.Examples.TranscendentalEquation.isLittleO_sq_sub_log_root_sq_remainder)}`isLittleO_sq_sub_log_root_sq_remainder`:
+  $`t^2 = y + \frac{1}{2} \log y + o(1)` (DLMF 2.2.5).
+* {forward (full := TauCeti.Examples.TranscendentalEquation.isLittleO_sq_sub_log_root_remainder)}`isLittleO_sq_sub_log_root_remainder`:
+  $`t = y^{1/2} (1 + \frac{1}{4} y^{-1} \log y + o(y^{-1}))` (DLMF 2.2.6).
 
 ## References
 
-* [DLMF] *NIST Digital Library of Mathematical Functions*, §2.2, <https://dlmf.nist.gov/2.2>.
+* \[DLMF\] _NIST Digital Library of Mathematical Functions_, §2.2, {url}`https://dlmf.nist.gov/2.2`.
 
-The proofs are adapted from the lean-DLMF project (<https://github.com/bjbraams/lean-DLMF>),
-file `DLMF/AsymptoticApproximations/Basics/Transcendental.lean`.
+The proofs are adapted from the lean-DLMF project ({url}`https://github.com/bjbraams/lean-DLMF`),
+file
+[DLMF/AsymptoticApproximations/Basics/Transcendental.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/AsymptoticApproximations/Basics/Transcendental.lean).
 -/
 
 public section
@@ -51,7 +61,7 @@ open scoped Topology
 
 namespace TauCeti.Examples.TranscendentalEquation
 
-/-- `x ↦ x - ½ log x` is strictly increasing on `[½, ∞)`. -/
+/-- $`x \mapsto x - \frac{1}{2} \log x` is strictly increasing on $`[\frac{1}{2}, \infty)`. -/
 private lemma strictMonoOn_sub_log_div_two :
     StrictMonoOn (fun x : ℝ => x - log x / 2) (Ici (1 / 2)) := by
   intro x hx y _ hxy
@@ -62,16 +72,18 @@ private lemma strictMonoOn_sub_log_div_two :
   dsimp only
   nlinarith [mem_Ici.mp hx]
 
-/-- `x - ½ log x ∼ x` as `x → ∞`. -/
+/-- $`x - \frac{1}{2} \log x \sim x` as $`x \to \infty`. -/
 private lemma sub_log_div_two_isEquivalent : (fun x : ℝ => x - log x / 2) ~[atTop] id :=
   (IsEquivalent.refl.sub_isLittleO (isLittleO_log_id_atTop.const_mul_left (1 / 2))).congr_left
     (Eventually.of_forall fun x => by simp [div_eq_inv_mul])
 
-/-- The cutoff `2^{-1/2}` squares to `½`. -/
+/-- The cutoff $`2^{-1/2}` squares to $`\frac{1}{2}`. -/
 private lemma inv_sqrt_two_sq : ((√2)⁻¹ : ℝ) ^ 2 = 1 / 2 := by
   rw [inv_pow, sq_sqrt (by norm_num), one_div]
 
-/-- A root `t > 2^{-1/2}` of `t² - log t = y` gives the root `x = t² > ½` of `x - ½ log x = y`. -/
+/-- A root $`t > 2^{-1/2}` of $`t^2 - \log t = y` gives the root $`x = t^2 > \frac{1}{2}` of
+$`x - \frac{1}{2} \log x = y`.
+-/
 private lemma half_lt_sq_and_sub_log_div_two_eq {t y : ℝ} (ht : (√2)⁻¹ < t)
     (hty : t ^ 2 - log t = y) :
     1 / 2 < t ^ 2 ∧ t ^ 2 - log (t ^ 2) / 2 = y := by
@@ -82,8 +94,8 @@ private lemma half_lt_sq_and_sub_log_div_two_eq {t y : ℝ} (ht : (√2)⁻¹ < 
     push_cast
     linarith
 
-/-- DLMF 2.2.3: for every `y > ½ (1 + log 2)` the equation `t² - log t = y` has a unique root
-`t > 2^{-1/2}`. -/
+/-- DLMF 2.2.3: for every $`y > \frac{1}{2} (1 + \log 2)` the equation $`t^2 - \log t = y` has a
+unique root $`t > 2^{-1/2}`. -/
 theorem existsUnique_sq_sub_log_eq {y : ℝ} (hy : (1 + log 2) / 2 < y) :
     ∃! t : ℝ, (√2)⁻¹ < t ∧ t ^ 2 - log t = y := by
   have hf0 : (fun x : ℝ => x - log x / 2) (1 / 2) < y := by
@@ -103,8 +115,8 @@ theorem existsUnique_sq_sub_log_eq {y : ℝ} (hy : (1 + log 2) / 2 < y) :
   · rw [← hu (t ^ 2) (half_lt_sq_and_sub_log_div_two_eq ht.1 ht.2),
       sqrt_sq (lt_trans (by positivity) ht.1).le]
 
-/-- A fixed positive lower bound `a` eventually selects the root `t > 2^{-1/2}`: a root `t` of
-`t² - log t = y` with `a ≤ t ≤ 2^{-1/2}` has `y ≤ ½ - log a`. -/
+/-- A fixed positive lower bound {lean}`a` eventually selects the root $`t > 2^{-1/2}`: a root
+{lean}`t` of $`t^2 - \log t = y` with $`a \le t \le 2^{-1/2}` has $`y \le \frac{1}{2} - \log a`. -/
 private lemma eventually_inv_sqrt_two_lt_root {a : ℝ} (ha : 0 < a) {t : ℝ → ℝ}
     (ht : ∀ᶠ y in atTop, a ≤ t y ∧ t y ^ 2 - log (t y) = y) :
     ∀ᶠ y in atTop, (√2)⁻¹ < t y ∧ t y ^ 2 - log (t y) = y := by
@@ -116,8 +128,8 @@ private lemma eventually_inv_sqrt_two_lt_root {a : ℝ} (ha : 0 < a) {t : ℝ �
   have hlog : log a ≤ log (t y) := log_le_log ha hat
   linarith
 
-/-- DLMF 2.2.4: if `a > 0` and `t y` is eventually a root `t ≥ a` of `t² - log t = y`, then
-`t(y) ∼ y^{1/2}` as `y → ∞`. -/
+/-- DLMF 2.2.4: if $`a > 0` and $`t(y)` is eventually a root $`t \ge a` of $`t^2 - \log t = y`, then
+$`t(y) \sim y^{1/2}` as $`y \to \infty`. -/
 theorem sq_sub_log_root_isEquivalent {a : ℝ} (ha : 0 < a) {t : ℝ → ℝ}
     (ht : ∀ᶠ y in atTop, a ≤ t y ∧ t y ^ 2 - log (t y) = y) :
     t ~[atTop] fun y => √y := by
@@ -133,8 +145,9 @@ theorem sq_sub_log_root_isEquivalent {a : ℝ} (ha : 0 < a) {t : ℝ → ℝ}
   filter_upwards [ht] with y hy
   rw [Pi.pow_apply, ← sqrt_eq_rpow, sqrt_sq (ha.trans_le hy.1).le]
 
-/-- DLMF 2.2.5: if `a > 0` and `t y` is eventually a root `t ≥ a` of `t² - log t = y`, then
-`t² = y + log t = y + ½ log y + o(1)` as `y → ∞`: the remainder `t² - (y + ½ log y)` is `o(1)`. -/
+/-- DLMF 2.2.5: if $`a > 0` and $`t(y)` is eventually a root $`t \ge a` of $`t^2 - \log t = y`, then
+$`t^2 = y + \log t = y + \frac{1}{2} \log y + o(1)` as $`y \to \infty`: the remainder
+$`t^2 - (y + \frac{1}{2} \log y)` is $`o(1)`. -/
 theorem isLittleO_sq_sub_log_root_sq_remainder {a : ℝ} (ha : 0 < a) {t : ℝ → ℝ}
     (ht : ∀ᶠ y in atTop, a ≤ t y ∧ t y ^ 2 - log (t y) = y) :
     (fun y => t y ^ 2 - (y + log y / 2)) =o[atTop] fun _ => (1 : ℝ) := by
@@ -147,9 +160,9 @@ theorem isLittleO_sq_sub_log_root_sq_remainder {a : ℝ} (ha : 0 < a) {t : ℝ �
   rw [Pi.div_apply, log_div (ha.trans_le hy.1).ne' (sqrt_pos.mpr hy0).ne', log_sqrt hy0.le]
   linarith [hy.2]
 
-/-- DLMF 2.2.6: if `a > 0` and `t y` is eventually a root `t ≥ a` of `t² - log t = y`, then
-`t = y^{1/2} (1 + ¼ y⁻¹ log y + o(y⁻¹))` as `y → ∞`: the remainder
-`t - y^{1/2} (1 + ¼ y⁻¹ log y)` is `o(y^{1/2} y⁻¹)`. -/
+/-- DLMF 2.2.6: if $`a > 0` and $`t(y)` is eventually a root $`t \ge a` of $`t^2 - \log t = y`, then
+$`t = y^{1/2} (1 + \frac{1}{4} y^{-1} \log y + o(y^{-1}))` as $`y \to \infty`: the remainder
+$`t - y^{1/2} (1 + \frac{1}{4} y^{-1} \log y)` is $`o(y^{1/2} y^{-1})`. -/
 theorem isLittleO_sq_sub_log_root_remainder {a : ℝ} (ha : 0 < a) {t : ℝ → ℝ}
     (ht : ∀ᶠ y in atTop, a ≤ t y ∧ t y ^ 2 - log (t y) = y) :
     (fun y => t y - √y * (1 + y⁻¹ * log y / 4)) =o[atTop] fun y => √y * y⁻¹ := by

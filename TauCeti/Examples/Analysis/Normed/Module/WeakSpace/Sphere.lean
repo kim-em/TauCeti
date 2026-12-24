@@ -8,15 +8,18 @@ module
 public import TauCeti.Analysis.Normed.Module.WeakSpace.Sphere
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 
+set_option doc.verso true
+
 /-!
 # Checks: spheres are weakly closed in finite dimension
 
-In finite dimension every sphere is weakly closed (`TauCeti.isClosed_toWeakSpace_setOf_norm_eq`),
-unlike in infinite dimension (`TauCeti.not_isClosed_toWeakSpace_setOf_norm_eq`). The argument in
-infinite dimension, `TauCeti.exists_ne_zero_forall_toWeakSpace_smul_mem_of_mem_nhds_zero`, finds
-a nonzero vector in the common kernel of finitely many continuous linear functionals. The second
-check records the algebraic fact that defeats this step in finite dimension: the common
-kernel of the coordinate functionals of a basis is `{0}`.
+In finite dimension every sphere is weakly closed
+({name}`TauCeti.isClosed_toWeakSpace_setOf_norm_eq`), unlike in infinite dimension
+({name}`TauCeti.not_isClosed_toWeakSpace_setOf_norm_eq`). The argument in infinite dimension,
+{name}`TauCeti.exists_ne_zero_forall_toWeakSpace_smul_mem_of_mem_nhds_zero`, finds a nonzero vector
+in the common kernel of finitely many continuous linear functionals. The second check records the
+algebraic fact that defeats this step in finite dimension: the common kernel of the coordinate
+functionals of a basis is $`\{0\}`.
 -/
 
 public section

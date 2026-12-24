@@ -10,6 +10,8 @@ import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Emptiness
 public import TauCeti.RingTheory.Huber.Padic.Field
 public import TauCeti.RingTheory.Huber.Prod
 
+set_option doc.verso true
+
 /-!
 # Checks for point lifting to completed tensors
 

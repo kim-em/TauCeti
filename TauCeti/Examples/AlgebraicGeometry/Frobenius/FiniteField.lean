@@ -8,13 +8,15 @@ module
 import TauCeti.AlgebraicGeometry.Frobenius.FiniteField
 import Mathlib.FieldTheory.Finite.GaloisField
 
+set_option doc.verso true
+
 /-!
 # Finite-field Frobenius comparison checks
 
-Base change of the identity on `Spec 𝔽₂` is identity over every new base, and the
-relative Frobenius comparison recovers that map. In contrast, absolute squaring on
-`Spec 𝔽₄` is not identity, even though its underlying space has only one point.
-These checks distinguish scalar-preserving base change from absolute Frobenius.
+Base change of the identity on $`\operatorname{Spec} \mathbb{F}_2` is identity over every new base,
+and the relative Frobenius comparison recovers that map. In contrast, absolute squaring on
+$`\operatorname{Spec} \mathbb{F}_4` is not identity, even though its underlying space has only one
+point. These checks distinguish scalar-preserving base change from absolute Frobenius.
 -/
 
 open CategoryTheory Limits AlgebraicGeometry AlgebraicGeometry.Scheme

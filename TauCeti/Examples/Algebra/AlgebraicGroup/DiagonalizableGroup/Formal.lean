@@ -11,16 +11,21 @@ public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Formal.Basic
 import TauCeti.RingTheory.Ideal.Operations
 
+set_option doc.verso true
+
 /-!
 # Checks for the points of the formal diagonalizable group
 
-* The formal points of `D(ℤ)` with values in a local ring `A` are the principal units `1 + 𝔪_A`.
-* `(1 + X) ^ 2 - 1 ∈ (2, X) ^ 2` in `ℤ[X]`: the case `p = 2`, `m = 1` of the congruence
+* The formal points of $`D(\mathbb{Z})` with values in a local ring $`A` are the principal units
+  $`1 + \mathfrak{m}_A`.
+* $`(1 + X)^2 - 1 \in (2, X)^2` in $`\mathbb{Z}[X]`: the case $`p = 2`, $`m = 1` of the congruence
   behind the truncation isomorphism.
-* For an Artinian local ring `A` of residue characteristic `p` and a prime `ℓ ≠ p`, the formal
-  diagonalizable group of `ℤ / ℓ` has only the trivial point: `1 + 𝔪_A` is a `p`-group.
-* On coefficients with `𝔪_A ^ 2 = 0` and residue characteristic `2`, the formal points of
-  `μ₂ = D̂(ℤ / 2)` and of the formal multiplicative group `D̂(ℤ)` agree.
+* For an Artinian local ring $`A` of residue characteristic $`p` and a prime $`\mathcal{l} \ne p`,
+  the formal diagonalizable group of $`\mathbb{Z} / \mathcal{l}` has only the trivial point:
+  $`1 + \mathfrak{m}_A` is a $`p`-group.
+* On coefficients with $`\mathfrak{m}_A^2 = 0` and residue characteristic $`2`, the formal points of
+  $`\mu_2 = \hat{D}(\mathbb{Z} / 2)` and of the formal multiplicative group $`\hat{D}(\mathbb{Z})`
+  agree.
 -/
 
 public section

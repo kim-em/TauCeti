@@ -9,17 +9,19 @@ public import TauCeti.Algebra.Module.ZLattice.RealModel
 public import TauCeti.LinearAlgebra.IntegralLattice.RankOne.Discriminant
 public import TauCeti.LinearAlgebra.IntegralLattice.RootLattice.TypeA.Basic
 
+set_option doc.verso true
+
 /-!
 # Discriminant forms of real models: rank one and type A
 
 The discriminant group of a real model is identified with the original rational discriminant
 group. These examples check both its action on representatives and preservation of the
-half-norm discriminant quadratic map. In particular, the generator values are `1 / (2a)` for
-a positive even rank-one lattice of norm `a`, and `n / (2(n + 1))` for `Aₙ`.
+half-norm discriminant quadratic map. In particular, the generator values are $`1 / (2a)` for
+a positive even rank-one lattice of norm $`a`, and $`n / (2(n + 1))` for $`A_n`.
 
 The quadratic map is the existing one on the rational model of the real lattice, not a new
 real-valued quadratic form. The examples reuse the rational calculations in
-`IntegralLattice.RankOne.Discriminant` and `IntegralLattice.RootLattice.TypeA.Basic`.
+the rank-one discriminant examples and the basic type-A root lattice examples.
 -/
 
 public section

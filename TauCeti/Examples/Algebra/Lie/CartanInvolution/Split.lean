@@ -10,21 +10,28 @@ public import TauCeti.Algebra.Lie.Orthogonal.Split
 public import TauCeti.Algebra.Lie.SpecialLinear.RestrictedRoot.Basic
 public import TauCeti.Algebra.Lie.SpecialLinear.RestrictedRoot.Complex.Basic
 
+set_option doc.verso true
+
 /-!
-# Checks: `𝔰𝔩_n(ℝ)` and `𝔰𝔬(2, 3)` are split; standard `𝔞` in `𝔰𝔩_n(ℂ)`, `𝔰𝔬(2, 4)` are not Cartan
+# Checks: $`\mathfrak{sl}_n(\mathbb{R})` and $`\mathfrak{so}(2, 3)` are split; standard
+$`\mathfrak{a}` in $`\mathfrak{sl}_n(\mathbb{C})`, $`\mathfrak{so}(2, 4)` are not Cartan
 
-Checks of the criterion `LieEquiv.IsMaximalAbelianInP.isCartanSubalgebra_iff`: a maximal abelian
-subspace `𝔞` of `𝔭` is a Cartan subalgebra exactly when `𝔪 = 0`.
+Checks of the criterion {name}`LieEquiv.IsMaximalAbelianInP.isCartanSubalgebra_iff`: a maximal
+abelian subspace $`\mathfrak{a}` of $`\mathfrak{p}` is a Cartan subalgebra exactly when
+$`\mathfrak{m} = 0`.
 
-* On `𝔰𝔩_{r+1}(ℝ)` with `θ X = -Xᵀ`, the trace-zero diagonal matrices have `𝔪 = 0`, so they form
-  a Cartan subalgebra: `𝔰𝔩_n(ℝ)` is split.
-* On `𝔰𝔩_n(ℂ)` viewed as real, with `θ X = -Xᴴ`, the real trace-zero diagonal matrices `𝔞` have
-  `𝔪 = i𝔞`, which is nonzero once `n` has two elements, so `𝔞` is not a Cartan subalgebra.
-* `𝔰𝔬(2, 3)` is split: the span `𝔞` of `H_1 = E_(1, 1') + E_(1', 1)` and `H_2` is a Cartan
-  subalgebra, so `𝔪 = 𝔰𝔬(1) = 0`. `𝔰𝔬(2, 4)` is not: the span of `H_1`, `H_2` is maximal abelian
-  in `𝔭`, but `𝔪` contains the block `𝔰𝔬(2)` on the two remaining indices, so it is not a Cartan
-  subalgebra. Both have `𝔨 ≠ 0`, so a test of `𝔨 = 0` in place of `𝔪 = 0` would call neither
+* On $`\mathfrak{sl}_{r+1}(\mathbb{R})` with $`\theta X = -X^T`, the trace-zero diagonal matrices
+  have $`\mathfrak{m} = 0`, so they form a Cartan subalgebra: $`\mathfrak{sl}_n(\mathbb{R})` is
   split.
+* On $`\mathfrak{sl}_n(\mathbb{C})` viewed as real, with $`\theta X = -X^H`, the real trace-zero
+  diagonal matrices $`\mathfrak{a}` have $`\mathfrak{m} = i\mathfrak{a}`, which is nonzero once $`n`
+  has two elements, so $`\mathfrak{a}` is not a Cartan subalgebra.
+* $`\mathfrak{so}(2, 3)` is split: the span $`\mathfrak{a}` of $`H_1 = E_{1, 1'} + E_{1', 1}` and
+  $`H_2` is a Cartan subalgebra, so $`\mathfrak{m} = \mathfrak{so}(1) = 0`. $`\mathfrak{so}(2, 4)`
+  is not: the span of $`H_1`, $`H_2` is maximal abelian in $`\mathfrak{p}`, but $`\mathfrak{m}`
+  contains the block $`\mathfrak{so}(2)` on the two remaining indices, so it is not a Cartan
+  subalgebra. Both have $`\mathfrak{k} \ne 0`, so a test of $`\mathfrak{k} = 0` in place of
+  $`\mathfrak{m} = 0` would call neither split.
 -/
 
 public section
@@ -48,10 +55,11 @@ example (r : ℕ) :
 
 variable (n : Type*) [Fintype n] [DecidableEq n]
 
-/-- The real trace-zero diagonal matrices of `𝔰𝔩_n(ℂ)` viewed as real, maximal abelian in `𝔭` for
-`θ X = -Xᴴ`, are not a Cartan subalgebra once there are `i ≠ j`, since `𝔪 = i𝔞` contains
-`i (E_ii - E_jj) ≠ 0`. (That `𝔰𝔩_n(ℂ)` viewed as real is not split follows only together with the
-conjugacy of maximal abelian subspaces of `𝔭`, which is not formalised here.) -/
+/-- The real trace-zero diagonal matrices of $`\mathfrak{sl}_n(\mathbb{C})` viewed as real, maximal
+abelian in $`\mathfrak{p}` for $`\theta X = -X^H`, are not a Cartan subalgebra once there are
+$`i \ne j`, since $`\mathfrak{m} = i\mathfrak{a}` contains $`i (E_{ii} - E_{jj}) \ne 0`. (That
+$`\mathfrak{sl}_n(\mathbb{C})` viewed as real is not split follows only together with the conjugacy
+of maximal abelian subspaces of $`\mathfrak{p}`, which is not formalised here.) -/
 theorem not_isCartanSubalgebra_slComplexRealDiagonalSubalgebra {i j : n} (hij : i ≠ j) :
     ¬(slComplexRealDiagonalSubalgebra n).IsCartanSubalgebra := by
   rw [LieEquiv.IsMaximalAbelianInP.isCartanSubalgebra_iff
@@ -99,7 +107,7 @@ example :
   Submodule.ne_bot_iff _ |>.mpr ⟨_, Orthogonal.splitCompactElement_mem_fixedSubalgebra 1 2,
     Orthogonal.splitCompactElement_ne_zero (by decide)⟩
 
-/-- The inclusion `Fin 2 → Fin 4`, whose range misses `2` and `3`. -/
+/-- The inclusion {lean}`Fin 2 → Fin 4`, whose range misses $`2` and $`3`. -/
 abbrev soTwoFourEmbedding : Fin 2 → Fin 4 := Fin.castLE (by norm_num)
 
 /-- `𝔰𝔬(2, 4)` with `𝔞` the span of `H_1`, `H_2`: `𝔞` is maximal abelian in `𝔭`. -/

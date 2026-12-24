@@ -11,26 +11,30 @@ public import TauCeti.Analysis.ODE.RungeKutta.Implicit.Midpoint
 public import TauCeti.Analysis.ODE.RungeKutta.Implicit.Trapezoid
 public import TauCeti.Analysis.ODE.RungeKutta.NonlinearStability
 
+set_option doc.verso true
+
 /-!
 # Checks for algebraic stability of Runge–Kutta methods
 
-These examples test `TauCeti.ButcherTableau.algStabMatrix`,
-`TauCeti.ButcherTableau.IsAlgebraicallyStable` and the contractivity theorem
-`TauCeti.ButcherTableau.norm_sub_le_of_isAlgebraicallyStable` on standard tableaux.
+These examples test {name}`TauCeti.ButcherTableau.algStabMatrix`,
+{name}`TauCeti.ButcherTableau.IsAlgebraicallyStable` and the contractivity theorem
+{name}`TauCeti.ButcherTableau.norm_sub_le_of_isAlgebraicallyStable` on standard tableaux.
 
-* The implicit Euler tableau `TauCeti.implicitEuler`, `A = (1)`, `b = (1)`, has `M = (1)`; the
-  implicit midpoint tableau `TauCeti.implicitMidpoint`, `A = (1/2)`, `b = (1)`, has `M = 0`. Both
-  are algebraically stable.
-* The two-stage Radau IIA tableau `A = (5/12, -1/12; 3/4, 1/4)`, `b = (3/4, 1/4)` has
-  `M = (1/16) (1, -1; -1, 1)` and is algebraically stable.
-* The trapezoidal tableau `TauCeti.trapezoid`, `A = (0, 0; 1/2, 1/2)`, `b = (1/2, 1/2)`, has
-  `M = diag (-1/4, 1/4)` and is not algebraically stable. On the dissipative field
-  `f r u = λ(r) u` over `ℝ` with `λ(t) = -6` and `λ(r) = 0` for `r ≠ t`, its step of size `1`
-  from `y` is `-2 y`, so two steps from `1` and `0` end `2` apart: the method is not
-  contractive.
+* The implicit Euler tableau {name}`TauCeti.implicitEuler`, $`A = (1)`, $`b = (1)`, has $`M = (1)`;
+  the implicit midpoint tableau {name}`TauCeti.implicitMidpoint`, $`A = (1/2)`, $`b = (1)`, has
+  $`M = 0`. Both are algebraically stable.
+* The two-stage Radau IIA tableau $`A = \begin{pmatrix} 5/12 & -1/12 \\ 3/4 & 1/4 \end{pmatrix}`,
+  $`b = (3/4, 1/4)` has $`M = \frac{1}{16} \begin{pmatrix} 1 & -1 \\ -1 & 1 \end{pmatrix}` and is
+  algebraically stable.
+* The trapezoidal tableau {name}`TauCeti.trapezoid`,
+  $`A = \begin{pmatrix} 0 & 0 \\ 1/2 & 1/2 \end{pmatrix}`, $`b = (1/2, 1/2)`, has
+  $`M = \operatorname{diag}(-1/4, 1/4)` and is not algebraically stable. On the dissipative field
+  $`f(r, u) = \lambda(r) u` over $`\mathbb{R}` with $`\lambda(t) = -6` and $`\lambda(r) = 0` for
+  $`r \ne t`, its step of size $`1` from $`y` is $`-2 y`, so two steps from $`1` and $`0` end $`2`
+  apart: the method is not contractive.
 * An explicit tableau is algebraically stable only when all its weights vanish.
-* The hypothesis `0 ≤ h` is needed: for the implicit Euler tableau, `f r u = -u` and
-  `h = -1/2`, the step from `y` is `2 y`.
+* The hypothesis $`0 \le h` is needed: for the implicit Euler tableau, $`f(r, u) = -u` and
+  $`h = -1/2`, the step from $`y` is $`2 y`.
 -/
 
 public section
@@ -40,9 +44,9 @@ namespace TauCeti.Examples.ButcherTableau
 open TauCeti TauCeti.ButcherTableau
 open scoped InnerProductSpace Matrix
 
-/-! ### The implicit Euler and implicit midpoint tableaux -/
+/-! ## The implicit Euler and implicit midpoint tableaux -/
 
-/-- The algebraic stability matrix of the implicit Euler tableau is `(1)`. -/
+/-- The algebraic stability matrix of the implicit Euler tableau is $`(1)`. -/
 theorem implicitEuler_algStabMatrix : implicitEuler.algStabMatrix = !![1] := by
   ext i j
   fin_cases i; fin_cases j
@@ -71,20 +75,20 @@ theorem implicitMidpoint_isAlgebraicallyStable : implicitMidpoint.IsAlgebraicall
 
 /-! ### The two-stage Radau IIA tableau -/
 
-/-- The two-stage Radau IIA tableau `A = (5/12, -1/12; 3/4, 1/4)`, `b = (3/4, 1/4)`,
-`c = (1/3, 1)`. -/
+/-- The two-stage Radau IIA tableau $`A = \begin{pmatrix} 5/12 & -1/12 \\ 3/4 & 1/4 \end{pmatrix}`,
+$`b = (3/4, 1/4)`, $`c = (1/3, 1)`. -/
 noncomputable def radauIIA : ButcherTableau 2 :=
   ⟨!![5 / 12, -1 / 12; 3 / 4, 1 / 4], ![3 / 4, 1 / 4], ![1 / 3, 1]⟩
 
 /-- The algebraic stability matrix of the two-stage Radau IIA tableau is
-`(1/16) (1, -1; -1, 1)`. -/
+$`\frac{1}{16} \begin{pmatrix} 1 & -1 \\ -1 & 1 \end{pmatrix}`. -/
 theorem radauIIA_algStabMatrix :
     radauIIA.algStabMatrix = !![1 / 16, -1 / 16; -1 / 16, 1 / 16] := by
   ext i j
   fin_cases i <;> fin_cases j <;> norm_num [radauIIA]
 
 /-- The two-stage Radau IIA tableau is algebraically stable: its algebraic stability matrix is
-`v vᵀ` with `v = (1/4, -1/4)`. -/
+$`v v^T` with $`v = (1/4, -1/4)`. -/
 theorem radauIIA_isAlgebraicallyStable : radauIIA.IsAlgebraicallyStable := by
   refine isAlgebraicallyStable_iff.mpr ⟨fun i ↦ ?_, ?_⟩
   · fin_cases i <;> norm_num [radauIIA]
@@ -97,43 +101,45 @@ theorem radauIIA_isAlgebraicallyStable : radauIIA.IsAlgebraicallyStable := by
 
 /-! ### The trapezoidal rule -/
 
-/-- The algebraic stability matrix of the trapezoidal tableau is `diag (-1/4, 1/4)`. -/
+/-- The algebraic stability matrix of the trapezoidal tableau is $`\operatorname{diag}(-1/4, 1/4)`.
+-/
 theorem trapezoid_algStabMatrix : trapezoid.algStabMatrix = !![-1 / 4, 0; 0, 1 / 4] := by
   ext i j
   fin_cases i <;> fin_cases j <;> norm_num
 
 /-- The trapezoidal tableau is not algebraically stable: its algebraic stability matrix has the
-negative diagonal entry `-1/4`. -/
+negative diagonal entry $`-1/4`. -/
 theorem trapezoid_not_isAlgebraicallyStable : ¬trapezoid.IsAlgebraicallyStable := fun hT ↦ by
   have h := hT.posSemidef.diag_nonneg (i := 0)
   rw [trapezoid_algStabMatrix] at h
   norm_num at h
 
-/-- The dissipative field `f r u = λ(r) u` on `ℝ` with `λ(0) = -6` and `λ(r) = 0` for `r ≠ 0`. -/
+/-- The dissipative field $`f(r, u) = \lambda(r) u` on $`\mathbb{R}` with $`\lambda(0) = -6` and
+$`\lambda(r) = 0` for $`r \ne 0`. -/
 noncomputable def kickField (r u : ℝ) : ℝ := if r = 0 then -6 * u else 0
 
-/-- The field `kickField` is dissipative. -/
+/-- The field {name}`kickField` is dissipative. -/
 theorem kickField_dissipative (r u v : ℝ) : ⟪kickField r u - kickField r v, u - v⟫_ℝ ≤ 0 := by
   simp only [kickField, RCLike.inner_apply, conj_trivial]
   split_ifs
   · nlinarith [sq_nonneg (u - v)]
   · simp
 
-/-- The stage vector `(-6, 0)` of the trapezoidal tableau on `kickField` from `y = 1` at `t = 0`
-with step `1`. -/
+/-- The stage vector $`(-6, 0)` of the trapezoidal tableau on {name}`kickField` from $`y = 1` at
+$`t = 0` with step $`1`. -/
 theorem trapezoid_isStage_kickField : trapezoid.IsStage kickField 0 1 1 ![-6, 0] := by
   refine isStage_iff.mpr fun i ↦ ?_
   fin_cases i <;> norm_num [kickField, Fin.sum_univ_two]
 
-/-- At step `1` from `y = 0` at `t = 0` the trapezoidal tableau on `kickField` has the stage
-vector `0`. -/
+/-- At step $`1` from $`y = 0` at $`t = 0` the trapezoidal tableau on {name}`kickField` has the
+stage vector $`0`. -/
 theorem trapezoid_isStage_kickField_zero : trapezoid.IsStage kickField 0 0 1 0 := by
   refine isStage_iff.mpr fun i ↦ ?_
   fin_cases i <;> norm_num [kickField]
 
-/-- **The trapezoidal rule is not contractive.** On the dissipative field `kickField` the
-conclusion of `TauCeti.ButcherTableau.norm_sub_le_of_isAlgebraicallyStable` fails for the
-trapezoidal tableau: two steps of size `1` from `1` and `0` end `2` apart. -/
+/-- *The trapezoidal rule is not contractive.* On the dissipative field {name}`kickField` the
+conclusion of {name}`TauCeti.ButcherTableau.norm_sub_le_of_isAlgebraicallyStable` fails for the
+trapezoidal tableau: two steps of size $`1` from $`1` and $`0` end $`2` apart. -/
 theorem trapezoid_not_contractive :
     ¬∀ (y y' : ℝ) (k k' : Fin 2 → ℝ), trapezoid.IsStage kickField 0 y 1 k →
       trapezoid.IsStage kickField 0 y' 1 k' →
@@ -145,7 +151,7 @@ theorem trapezoid_not_contractive :
 /-! ### Explicit tableaux -/
 
 /-- An explicit tableau is algebraically stable only when all its weights vanish: the diagonal
-entries of its algebraic stability matrix are `-(b i)²`. -/
+entries of its algebraic stability matrix are $`-(b i)^2`. -/
 theorem isAlgebraicallyStable_iff_of_isExplicit {s : ℕ} {T : TauCeti.ButcherTableau s}
     (hT : T.IsExplicit) : T.IsAlgebraicallyStable ↔ T.b = 0 := by
   refine ⟨fun hA ↦ funext fun i ↦ ?_, fun hb ↦ isAlgebraicallyStable_iff.mpr
@@ -160,9 +166,9 @@ theorem isAlgebraicallyStable_iff_of_isExplicit {s : ℕ} {T : TauCeti.ButcherTa
 
 /-! ### A negative step -/
 
-/-- **The step must be nonnegative.** The field `f r u = -u` is dissipative and the implicit
-Euler tableau is algebraically stable, but with step `h = -1/2` the stage from `1` is `-2`, the
-stage from `0` is `0`, and the two steps lead to `2` and `0`, which are `2` apart. -/
+/-- *The step must be nonnegative.* The field $`f(r, u) = -u` is dissipative and the implicit
+Euler tableau is algebraically stable, but with step $`h = -1/2` the stage from $`1` is $`-2`, the
+stage from $`0` is $`0`, and the two steps lead to $`2` and $`0`, which are $`2` apart. -/
 theorem implicitEuler_not_contractive_of_neg_step :
     ¬∀ (y y' : ℝ) (k k' : Fin 1 → ℝ), implicitEuler.IsStage (fun _ u ↦ -u) 0 y (-1 / 2) k →
       implicitEuler.IsStage (fun _ u ↦ -u) 0 y' (-1 / 2) k' →

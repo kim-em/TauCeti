@@ -10,18 +10,22 @@ public import TauCeti.Topology.Instances.AddCircle.Annulus
 public import Mathlib.Topology.OpenPartialHomeomorph.Constructions
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.FDeriv.Add
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Deck translations of twist maps of the open strip
 
-Let `F` be a twist lift with period `ℓ` of the open strip `ℝ × J`
-(`TauCeti.IsOpenStripTwistLift`). Composing `F` with a deck translation
-`τ_ℓ^m(x, y) = (x + m ℓ, y)` (`TauCeti.stripDeck`) keeps the twist property
-(`TauCeti.IsOpenStripTwistLift.transHomeomorph_stripDeck`), and keeps a monotone twist map
-monotone (`TauCeti.IsMonotoneTwistMap.transHomeomorph_stripDeck`), since the translation only
-moves the first coordinate by a constant (Katok–Hasselblatt, *Introduction to the Modern Theory
-of Dynamical Systems*, Section 9.2, for twist maps of the annulus; for the closed strip this is
-`TauCeti.IsTwistLift.trans_stripDeck`).
+Let $`F` be a twist lift with period $`\mathcal{l}` of the open strip $`\mathbb{R} \times J`
+({name}`TauCeti.IsOpenStripTwistLift`). Composing $`F` with a deck translation
+$`\tau_{\mathcal{l}}^m(x, y) = (x + m \mathcal{l}, y)` ({name}`TauCeti.stripDeck`) keeps the twist
+property ({forward}`TauCeti.IsOpenStripTwistLift.transHomeomorph_stripDeck`), and keeps a monotone
+twist map monotone ({forward}`TauCeti.IsMonotoneTwistMap.transHomeomorph_stripDeck`), since the
+translation only moves the first coordinate by a constant (Katok–Hasselblatt, *Introduction to the
+Modern Theory of Dynamical Systems*, Section 9.2, for twist maps of the annulus; for the closed
+strip this is
+{name (scope := "TauCeti.Dynamics.TwistMap.TwistLift")}`TauCeti.IsTwistLift.trans_stripDeck`).
 -/
 
 public section
@@ -32,19 +36,20 @@ namespace TauCeti
 
 variable {ℓ : ℝ} {J : Set ℝ} {F : OpenPartialHomeomorph (ℝ × ℝ) (ℝ × ℝ)}
 
-/-! ### Deck translations -/
+/-! ## Deck translations -/
 
-/-- After a deck translation `τ_ℓ^m`, an open partial homeomorphism `F` of the plane is
-`p ↦ F(p) + (m ℓ, 0)`. -/
+/-- After a deck translation $`\tau_{\mathcal{l}}^m`, an open partial homeomorphism {lean}`F` of the
+plane is $`p \mapsto F(p) + (m \mathcal{l}, 0)`. -/
 theorem coe_transHomeomorph_stripDeck (m : ℤ) :
     ⇑(F.transHomeomorph (stripDeck ℓ m ℝ)) = fun p => F p + ((m : ℝ) * ℓ, 0) := by
   ext p <;> simp
 
 namespace IsOpenStripTwistLift
 
-/-- **Deck translations keep a twist lift of the open strip.** If `F` is a positive twist lift with
-period `ℓ` of the open strip `ℝ × J`, so is its composite `τ_ℓ^m ∘ F` with the deck translation
-`τ_ℓ^m(x, y) = (x + m ℓ, y)`, for every `m ∈ ℤ`. -/
+/-- *Deck translations keep a twist lift of the open strip.* If {lean}`F` is a positive twist lift
+with period {lean}`ℓ` of the open strip $`\mathbb{R} \times J`, so is its composite
+$`\tau_{\mathcal{l}}^m \circ F` with the deck translation
+$`\tau_{\mathcal{l}}^m(x, y) = (x + m \mathcal{l}, y)`, for every $`m \in \mathbb{Z}`. -/
 theorem transHomeomorph_stripDeck (hF : IsOpenStripTwistLift ℓ J F) (m : ℤ) :
     IsOpenStripTwistLift ℓ J (F.transHomeomorph (stripDeck ℓ m ℝ)) where
   period_pos := hF.period_pos
@@ -67,9 +72,11 @@ end IsOpenStripTwistLift
 
 namespace IsMonotoneTwistMap
 
-/-- **Deck translations keep a monotone twist map.** If `F` is a monotone twist map with period `ℓ`
-of the open strip `ℝ × J`, so is its composite `τ_ℓ^m ∘ F` with the deck translation
-`τ_ℓ^m(x, y) = (x + m ℓ, y)`, for every `m ∈ ℤ`: the translation has derivative the identity. -/
+/-- *Deck translations keep a monotone twist map.* If {lean}`F` is a monotone twist map with period
+{lean}`ℓ` of the open strip $`\mathbb{R} \times J`, so is its composite
+$`\tau_{\mathcal{l}}^m \circ F` with the deck translation
+$`\tau_{\mathcal{l}}^m(x, y) = (x + m \mathcal{l}, y)`, for every $`m \in \mathbb{Z}`: the
+translation has derivative the identity. -/
 theorem transHomeomorph_stripDeck (hF : IsMonotoneTwistMap ℓ J F) (m : ℤ) :
     IsMonotoneTwistMap ℓ J (F.transHomeomorph (stripDeck ℓ m ℝ)) where
   toIsOpenStripTwistLift := hF.toIsOpenStripTwistLift.transHomeomorph_stripDeck m

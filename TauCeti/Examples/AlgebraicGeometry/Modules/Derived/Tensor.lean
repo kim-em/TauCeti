@@ -10,14 +10,18 @@ public import TauCeti.Algebra.Category.ModuleCat.Sheaf.TensorProduct.KFlat
 public import TauCeti.Algebra.Homology.ModuleCat.KFlat.DerivabilityStructure
 public import TauCeti.Algebra.Homology.Monoidal.KFlat.LeftDerivedTensor
 
+set_option doc.verso true
+
 /-!
 # Tests for derived tensor products of sheaves of modules
 
-On a scheme `X`, K-flat complexes of `𝒪_X`-modules form a left derivability structure, so the
-derived tensor product `K ⊗^L L` exists on the unbounded derived category `D(𝒪_X)`, whichever
-model `HasDerivedCategory` of it is chosen. The structure sheaf placed in degree `0` is a unit on
-both sides: `𝒪_X[0] ⊗^L K ≅ K ≅ K ⊗^L 𝒪_X[0]`, naturally in `K`. The same construction gives the
-derived tensor product of complexes of abelian groups, with unit `ℤ[0]`.
+On a scheme $`X`, K-flat complexes of $`\mathcal{O}_X`-modules form a left derivability structure,
+so the derived tensor product $`K \otimes^{L} L` exists on the unbounded derived category
+$`D(\mathcal{O}_X)`, whichever model {name}`HasDerivedCategory` of it is chosen. The structure sheaf
+placed in degree $`0` is a unit on both sides:
+$`\mathcal{O}_X[0] \otimes^{L} K \cong K \cong K \otimes^{L} \mathcal{O}_X[0]`, naturally in $`K`.
+The same construction gives the derived tensor product of complexes of abelian groups, with unit
+$`\mathbb{Z}[0]`.
 -/
 
 open CategoryTheory MonoidalCategory TauCeti.SheafOfModules

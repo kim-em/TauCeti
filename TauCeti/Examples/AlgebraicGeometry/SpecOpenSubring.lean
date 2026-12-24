@@ -7,18 +7,21 @@ module
 
 import TauCeti.AlgebraicGeometry.SpecOpenSubring
 
+set_option doc.verso true
+
 /-!
 # Examples: the spectrum of an open subring of a Huber ring
 
-These examples test the comparison of `Spec A` and `Spec B` for an open subring `B` of a Huber
-ring `A` in its three degenerate regimes. Over a Tate ring no prime is open, so the isomorphism
-of `Subring.isIso_morphismRestrict_nonOpenPrimes` has all of `Spec A` as its source, even
-when `B` has open primes. Over a discrete ring every prime is open, so the non-open locus is
-empty. For the full subring the comparison is the restriction of an isomorphism.
+These examples test the comparison of $`\operatorname{Spec} A` and $`\operatorname{Spec} B` for an
+open subring $`B` of a Huber ring $`A` in its three degenerate regimes. Over a Tate ring no prime is
+open, so the isomorphism of {name}`Subring.isIso_morphismRestrict_nonOpenPrimes` has all of
+$`\operatorname{Spec} A` as its source, even when $`B` has open primes. Over a discrete ring every
+prime is open, so the non-open locus is empty. For the full subring the comparison is the
+restriction of an isomorphism.
 
 ## References
 
-* R. Huber, *Continuous valuations*, Math. Z. 212 (1993), Lemma 3.7.
+* R. Huber, _Continuous valuations_, Math. Z. 212 (1993), Lemma 3.7.
 -/
 
 open AlgebraicGeometry CategoryTheory TauCeti.Huber

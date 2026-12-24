@@ -19,22 +19,23 @@ set_option doc.verso true
 /-!
 # The orbit zeta function of a linear torus automorphism, refined by torsion labels
 
-Let $`A \in \operatorname{GL}(\iota, \mathbb{Z})` act on the torus `ι → AddCircle p`, $`p \ne 0`, by
-$`x \mapsto A \cdot x`, with $`\det (1 - A^n) \ne 0` for every $`n \ge 1`, and let
-$`T = \mathbb{Z}^i / (1 - A) \mathbb{Z}^i`, a finite group with $`|\det (1 - A)|` elements. A point
-$`y` of period $`n` carries the torsion label $`\tau_n y \in T` ({name}`Matrix.torsionLabel`). For
-the mapping torus $`Y_A` of $`A`, `H₁(Y_A; ℤ) ≃ T × ℤ`, and in these coordinates the class of the
-closed orbit through $`y` is $`(\tau_n y, n)`
-(`TauCeti.SmoothMappingTorus.closedOrbitHomologyClass_eq_torsionPeriodClassHom`); this file uses the
-labels as they are defined, and the orbit zeta function indexed by `H₁(Y_A; ℤ)` is deduced from its
-result in
+Let $`A \in \operatorname{GL}(\iota, \mathbb{Z})` act on the torus
+$`\iota \to \operatorname{AddCircle}(p)`, $`p \ne 0`, by $`x \mapsto A \cdot x`, with
+$`\det (1 - A^n) \ne 0` for every $`n \ge 1`, and let $`T = \mathbb{Z}^i / (1 - A) \mathbb{Z}^i`, a
+finite group with $`|\det (1 - A)|` elements. A point $`y` of period $`n` carries the torsion label
+$`\tau_n y \in T` ({name}`Matrix.torsionLabel`). For the mapping torus $`Y_A` of $`A`,
+$`H_1(Y_A; \mathbb{Z}) \simeq T \times \mathbb{Z}`, and in these coordinates the class of the closed
+orbit through $`y` is $`(\tau_n y, n)`
+({name (scope := "TauCeti.Geometry.Manifold.Instances.MappingTorus.ClosedOrbit.TorsionLabel.Torus")}`TauCeti.SmoothMappingTorus.closedOrbitHomologyClass_eq_torsionPeriodClassHom`);
+this file uses the labels as they are defined, and the orbit zeta function indexed by
+$`H_1(Y_A; \mathbb{Z})` is deduced from its result in
 {module -checked}`TauCeti.Geometry.Manifold.Instances.MappingTorus.ClosedOrbit.TorusAutomorphism`.
 This file computes the orbit zeta function of $`A` with each periodic orbit labelled by its torsion
-label and its period, in the Novikov ring `Nov(K, T × ℤ, N)` with $`N(c, n) = n`, over a commutative
-$`\mathbb{Q}`-algebra $`K`. With the Lefschetz signs $`\operatorname{sgn} \det (1 - A^n)` of the
-iterates, the result is
+label and its period, in the Novikov ring $`\operatorname{Nov}(K, T \times \mathbb{Z}, N)` with
+$`N(c, n) = n`, over a commutative $`\mathbb{Q}`-algebra $`K`. With the Lefschetz signs
+$`\operatorname{sgn} \det (1 - A^n)` of the iterates, the result is
 
-$`\zeta = 1 + P (\zeta_A (e^{0, 1}) - 1)`,    `P = |T|⁻¹ ∑_{c ∈ T} e^(c, 0)`,
+$`\zeta = 1 + P (\zeta_A (e^{0, 1}) - 1)`,    $`P = |T|^{-1} \sum_{c \in T} e^{c, 0}`,
 
 where $`\zeta_A = \exp (\sum_{n \ge 1} \det (1 - A^n) t^n / n)` is the univariate zeta function of
 $`A` ({forward}`AddCircle.orbitZeta_torsionLabel_eq`). Equivalently, for $`n \ge 1` every torsion
@@ -55,8 +56,8 @@ The proof runs through the logarithm.
   ({name}`Matrix.finsum_comp_torsionLabel`), and
   $`\det (1 - A^n) = \det (1 + A + \cdots + A^{n-1}) \det (1 - A)` ({name}`Matrix.det_one_sub_pow`).
   So the coefficient of the logarithm at $`(c, n)` is $`\det (1 - A^n) / (n |\det (1 - A)|)` for
-  every $`c`, and the logarithm is $`P` times the univariate logarithm `∑ det (1 - Aⁿ) tⁿ / n` at
-  $`t = e^{0, 1}`.
+  every $`c`, and the logarithm is $`P` times the univariate logarithm
+  $`\sum \det (1 - A^n) t^n / n` at $`t = e^{0, 1}`.
 * *Idempotence.* $`P` is idempotent, so $`\exp(P(a)) = 1 + P(\exp a - 1)`
   ({name}`IsTopologicallyNilpotent.exp_mul_of_isIdempotentElem`,
   {name}`TauCeti.NovikovSeries.exp_finsum_single_mul_ofPowerSeries`).
@@ -105,7 +106,7 @@ section TorsionZeta
 variable (hp : p ≠ 0) {A : GL ι ℤ} (hA : ∀ n, 0 < n → (1 - (A : Matrix ι ι ℤ) ^ n).det ≠ 0)
   (K : Type*) [CommRing K] [Algebra ℚ K]
 
-/-- `|S| sgn (S D) / n = S D / (n |D|)` for $`D \ne 0` and $`n \ne 0`. -/
+/-- $`|S| \operatorname{sgn}(S D) / n = S D / (n |D|)` for $`D \ne 0` and $`n \ne 0`. -/
 private theorem natAbs_nsmul_sign_mul_div {S D : ℤ} (hD : D ≠ 0) {n : ℕ} (hn : n ≠ 0) :
     S.natAbs • (((SignType.sign (S * D) : ℤ) : ℚ) / n) = ((S * D : ℤ) : ℚ) / (n * D.natAbs) := by
   have key := Int.sign_mul_natAbs (S * D)
@@ -195,7 +196,8 @@ variable {κ : Type*} {x : κ → ι → AddCircle p} {d : κ → ℕ}
 include hmin hrep in
 /-- *The torsion-labelled orbit logarithm.* Under the hypotheses of
 {forward}`AddCircle.orbitZeta_torsionLabel_eq`, the orbit logarithm is
-`(∑_{c ∈ T} |det (1 - A)|⁻¹ e^(c, 0)) (∑_{n ≥ 1} det (1 - Aⁿ) e^(0, n) / n)`. -/
+$`\left(\sum_{c \in T} |\det (1 - A)|^{-1} e^{c, 0}\right) \left(\sum_{n \ge 1} \det (1 - A^n) e^{0, n} / n\right)`.
+-/
 private theorem orbitLog_torsionLabel_eq :
     orbitLog K ((Int.castAddHom ℝ).comp (AddMonoidHom.snd _ ℤ))
       (fun i ↦ (Matrix.torsionLabel p (A : Matrix ι ι ℤ) (d i) (hA _ (hd i)) hp
@@ -255,14 +257,14 @@ private theorem orbitLog_torsionLabel_eq :
 include hmin hrep in
 /-- *The orbit zeta function of a linear torus automorphism, refined by torsion labels.* Let
 $`A \in \operatorname{GL}(\iota, \mathbb{Z})` act on the torus {lean}`ι → AddCircle p`, $`p \ne 0`,
-with $`\det (1 - A^n) \ne 0` for every $`n \ge 1`, let `x i` be points of least periods `d i`, one
-on each periodic orbit of $`x \mapsto A \cdot x`, and let
-$`T = \mathbb{Z}^i / (1 - A) \mathbb{Z}^i`. Label the orbit of `x i` by its torsion label and its
+with $`\det (1 - A^n) \ne 0` for every $`n \ge 1`, let $`x(i)` be points of least periods $`d(i)`,
+one on each periodic orbit of $`x \mapsto A \cdot x`, and let
+$`T = \mathbb{Z}^i / (1 - A) \mathbb{Z}^i`. Label the orbit of $`x(i)` by its torsion label and its
 period $`(\tau_{d i} (x i), d i) \in T \times \mathbb{Z}`, and its iterates by the Lefschetz signs
 $`\operatorname{sgn} \det (1 - A^n)`. Over a commutative $`\mathbb{Q}`-algebra {lean}`K`, the orbit
-zeta function in `Nov(K, T × ℤ, N)`, $`N(c, n) = n`, is
+zeta function in $`\operatorname{Nov}(K, T \times \mathbb{Z}, N)`, $`N(c, n) = n`, is
 
-`1 + (∑_{c ∈ T} |det (1 - A)|⁻¹ e^(c, 0)) (ζ_A (e^(0, 1)) - 1)`,
+$`1 + \left(\sum_{c \in T} |\det (1 - A)|^{-1} e^{c, 0}\right) (\zeta_A (e^{0, 1}) - 1)`,
 
 where $`\zeta_A = \exp (\sum_{n \ge 1} \det (1 - A^n) t^n / n)` is the univariate zeta function of
 {lean}`A`. -/

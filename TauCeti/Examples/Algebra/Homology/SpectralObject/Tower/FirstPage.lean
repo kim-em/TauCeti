@@ -8,27 +8,35 @@ module
 import TauCeti.Algebra.Homology.SpectralObject.FirstPageFin
 import TauCeti.Algebra.Homology.SpectralObject.SpectralSequenceMap
 import TauCeti.Algebra.Homology.SpectralObject.Tower.FirstPage
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for the towers of the spectral sequence of a spectral object through the first page
 
 The general statements specialize, with their explicit indices, to the recipes
-`coreE₂Cohomological` and `coreE₂CohomologicalFin l`.
+{name}`CategoryTheory.Abelian.SpectralObject.coreE₂Cohomological` and
+{name}`CategoryTheory.Abelian.SpectralObject.coreE₂CohomologicalFin` with $`l`.
 
-* For `X` indexed by `EInt` at `(p, q)` with `n = p + q`: `Z_r` is the kernel of
-  `δ : H^n(q ≤ q + 1) ⟶ H^{n+1}(q - r + 2 ≤ q)` and `B_r` the image of
-  `δ : H^{n-1}(q + 1 ≤ q + r - 1) ⟶ H^n(q ≤ q + 1)`.
-* For `X` indexed by `Fin (l + 1)` at `(p, q)`, with `l = 2`, `r = 3` and `q = 1`: the clamped
-  indices are `(0, 1, 2, 2)`, so `Z_3` is the kernel of `δ : H^n(1 ≤ 2) ⟶ H^{n+1}(0 ≤ 1)` and
-  `B_3` the image of `δ : H^{n-1}(2 ≤ 2) ⟶ H^n(1 ≤ 2)`; this source is `0`, so `B_3 = ⊥`.
-* On the first page `r = 2` of the recipe `coreE₂Cohomological`, the formulas give `Z_2 = ⊤` and
-  `B_2 = ⊥`: the target `H^{n+1}(q ≤ q)` of the first `δ` and the source `H^{n-1}(q + 1 ≤ q + 1)` of
-  the second are `0`.
-* Replacing the target `H^{n+1}(q - r + 2 ≤ q)` of `δ` by `H^{n+1}(⊥ ≤ q)` gives a subobject
-  contained in every `Z_r` (`SpectralObject.kernelSubobject_δ_le_cyclesSubobject_spectralSequence`).
+* For $`X` indexed by {name}`EInt` at $`(p, q)` with $`n = p + q`: $`Z_r` is the kernel of
+  $`\delta : H^n(q \le q + 1) \longrightarrow H^{n+1}(q - r + 2 \le q)` and $`B_r` the image of
+  $`\delta : H^{n-1}(q + 1 \le q + r - 1) \longrightarrow H^n(q \le q + 1)`.
+* For $`X` indexed by {forward_lean}`Fin (l + 1)` at $`(p, q)`, with $`l = 2`, $`r = 3` and
+  $`q = 1`: the clamped indices are $`(0, 1, 2, 2)`, so $`Z_3` is the kernel of
+  $`\delta : H^n(1 \le 2) \longrightarrow H^{n+1}(0 \le 1)` and $`B_3` the image of
+  $`\delta : H^{n-1}(2 \le 2) \longrightarrow H^n(1 \le 2)`; this source is $`0`, so $`B_3 = \bot`.
+* On the first page $`r = 2` of the recipe
+  {name}`CategoryTheory.Abelian.SpectralObject.coreE₂Cohomological`, the formulas give $`Z_2 = \top`
+  and $`B_2 = \bot`: the target $`H^{n+1}(q \le q)` of the first $`\delta` and the source
+  $`H^{n-1}(q + 1 \le q + 1)` of the second are $`0`.
+* Replacing the target $`H^{n+1}(q - r + 2 \le q)` of $`\delta` by $`H^{n+1}(\bot \le q)` gives a
+  subobject contained in every $`Z_r`
+  ({name (full := CategoryTheory.Abelian.SpectralObject.kernelSubobject_δ_le_cyclesSubobject_spectralSequence)}`SpectralObject.kernelSubobject_δ_le_cyclesSubobject_spectralSequence`).
 * Naturality of the towers in the spectral object is the naturality of the towers of any spectral
-  sequence (`CategoryTheory.SpectralSequence.cyclesSubobject_le_pullback`), applied to the induced
-  morphism `spectralSequenceMap data φ`.
+  sequence ({name}`CategoryTheory.SpectralSequence.cyclesSubobject_le_pullback`), applied to the
+  induced morphism of spectral sequences
+  {name (full := CategoryTheory.Abelian.SpectralObject.spectralSequenceMap)}`spectralSequenceMap`.
 -/
 
 namespace TauCeti.Examples

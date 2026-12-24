@@ -8,17 +8,24 @@ module
 public import TauCeti.Algebra.Category.ModuleCat.Filtration.Graded
 public import TauCeti.Algebra.Homology.SpectralSequence.Convergence.Hom
 public import TauCeti.Algebra.Homology.SpectralSequence.ZeroDifferentials
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compatibility with the comparison isomorphisms is a real condition
 
 Take the spectral sequence with zero differentials
-(`CategoryTheory.SpectralSequence.ofZeroDifferentials`) with `E^{0,0} = ℤ` and every other object
-zero, on every page, converging weakly in degree `0` (cohomological assignment, first page `2`) to
-`H^0 = ℤ` with `F^p = ℤ` for `p ≤ 0` and `F^p = 0` for `p ≥ 1` (`pointConverging`). The pair of
-`−1` on every page and the identity of `H^0` is not a morphism of weakly converging spectral
-sequences (`not_exists_hom_neg_one_id`): compatibility with the comparison isomorphism `β` at
-`(0, 0)` would give `−β = β`, so `2 = 0` on `E_∞^{0,0} ≅ ℤ`.
+({name}`CategoryTheory.SpectralSequence.ofZeroDifferentials`) with $`E^{0,0} = \mathbb{Z}` and every
+other object zero, on every page, converging weakly in degree $`0` (cohomological assignment, first
+page $`2`) to $`H^0 = \mathbb{Z}` with $`F^p = \mathbb{Z}` for $`p \le 0` and $`F^p = 0` for
+$`p \ge 1`
+({forward (full := TauCeti.Examples.ZeroDifferentials.pointConverging)}`pointConverging`). The pair
+of $`-1` on every page and the identity of $`H^0` is not a morphism of weakly converging spectral
+sequences
+({forward (full := TauCeti.Examples.ZeroDifferentials.not_exists_hom_neg_one_id)}`not_exists_hom_neg_one_id`):
+compatibility with the comparison isomorphism $`\beta` at $`(0, 0)` would give $`-\beta = \beta`, so
+$`2 = 0` on $`E_{\infty}^{0,0} \cong \mathbb{Z}`.
 -/
 
 @[expose] public section
@@ -27,7 +34,7 @@ open CategoryTheory Limits FilteredObject SpectralSequence
 
 namespace TauCeti.Examples.ZeroDifferentials
 
-/-- `ℤ` at the position `(0, 0)` and `0` elsewhere. -/
+/-- $`\mathbb{Z}` at the position $`(0, 0)` and $`0` elsewhere. -/
 noncomputable def pointObj (pq : ℤ × ℤ) : ModuleCat.{0} ℤ :=
   if pq = (0, 0) then ModuleCat.of ℤ ℤ else ModuleCat.of ℤ PUnit
 
@@ -38,12 +45,12 @@ lemma isZero_pointObj {pq : ℤ × ℤ} (h : pq ≠ (0, 0)) : IsZero (pointObj p
   rw [pointObj, ite_eq_right h]
   exact ModuleCat.isZero_of_subsingleton _
 
-/-- The cohomological spectral sequence, from page `2`, with `ℤ` at `(0, 0)` on every page and
-every other object zero. -/
+/-- The cohomological spectral sequence, from page $`2`, with $`\mathbb{Z}` at $`(0, 0)` on every
+page and every other object zero. -/
 noncomputable abbrev pointSpectralSequence : E₂CohomologicalSpectralSequence (ModuleCat.{0} ℤ) :=
   ofZeroDifferentials _ 2 pointObj
 
-/-- The steps `F^p = ℤ` for `p ≤ 0` and `F^p = 0` for `p ≥ 1`. -/
+/-- The steps $`F^p = \mathbb{Z}` for $`p \le 0` and $`F^p = 0` for $`p \ge 1`. -/
 def pointSteps (p : ℤ) : Submodule ℤ ℤ :=
   if p ≤ 0 then ⊤ else ⊥
 
@@ -51,7 +58,7 @@ lemma pointSteps_of_nonpos {p : ℤ} (hp : p ≤ 0) : pointSteps p = ⊤ := ite_
 
 lemma pointSteps_of_pos {p : ℤ} (hp : 0 < p) : pointSteps p = ⊥ := ite_eq_right (by lia)
 
-/-- `pointSteps q ≤ pointSteps p` whenever `q ≤ 0` forces `p ≤ 0`. -/
+/-- {lean}`pointSteps q ≤ pointSteps p` whenever $`q \le 0` forces $`p \le 0`. -/
 lemma pointSteps_le_pointSteps {p q : ℤ} (h : q ≤ 0 → p ≤ 0) : pointSteps q ≤ pointSteps p := by
   rcases le_or_gt q 0 with hq | hq
   · rw [pointSteps_of_nonpos hq, pointSteps_of_nonpos (h hq)]
@@ -61,7 +68,8 @@ lemma pointSteps_le_pointSteps {p q : ℤ} (h : q ≤ 0 → p ≤ 0) : pointStep
 lemma antitone_pointSteps : Antitone pointSteps := fun _ _ hpq ↦
   pointSteps_le_pointSteps fun h ↦ hpq.trans h
 
-/-- `ℤ` with the filtration `F^p = ℤ` for `p ≤ 0` and `F^p = 0` for `p ≥ 1`. -/
+/-- $`\mathbb{Z}` with the filtration $`F^p = \mathbb{Z}` for $`p \le 0` and $`F^p = 0` for
+$`p \ge 1`. -/
 noncomputable abbrev pointFiltration : FilteredObject (ModuleCat.{0} ℤ) ℤᵒᵖ :=
   ofAntitone pointSteps antitone_pointSteps
 
@@ -90,8 +98,8 @@ lemma nonempty_limitPage_iso_gr (pq : ℤ × ℤ) (hpq : pq.1 + pq.2 = 0) :
     exact ⟨IsZero.iso (isZero_limitPage_of_isZero_page_X _ pq 2 le_rfl
       (by simpa using isZero_pointObj h)) (isZero_gr_pointFiltration hp)⟩
 
-/-- `pointSpectralSequence`, converging weakly in degree `0` (cohomological assignment) to
-`H^0 = ℤ` with `F^0 = ℤ` and `F^1 = 0`. -/
+/-- {name}`pointSpectralSequence`, converging weakly in degree $`0` (cohomological assignment) to
+$`H^0 = \mathbb{Z}` with $`F^0 = \mathbb{Z}` and $`F^1 = 0`. -/
 noncomputable abbrev pointConverging :
     WeaklyConvergingSpectralSequence (ModuleCat.{0} ℤ) (BidegreeAssignment.cohomological 2) {0}
     where
@@ -102,8 +110,8 @@ noncomputable abbrev pointConverging :
       comparison pq h := (nonempty_limitPage_iso_gr pq h).some
       isZero_gr n _ s h := (h ⟨(s, n - s), rfl, by simp⟩).elim }
 
-/-- **The compatibility with `β` is a real condition.** The pair of `−1` on every page and the
-identity of `H^0` is not a morphism `pointConverging ⟶ pointConverging`. -/
+/-- *The compatibility with $`\beta` is a real condition.* The pair of $`-1` on every page and the
+identity of $`H^0` is not a morphism {lean}`pointConverging ⟶ pointConverging`. -/
 theorem not_exists_hom_neg_one_id :
     ¬ ∃ φ : pointConverging ⟶ pointConverging,
       φ.f = ofZeroDifferentialsMap _ 2 (fun pq ↦ -𝟙 (pointObj pq)) ∧ φ.h 0 = 𝟙 _ := by

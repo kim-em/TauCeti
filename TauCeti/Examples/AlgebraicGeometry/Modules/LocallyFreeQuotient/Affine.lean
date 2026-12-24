@@ -9,18 +9,22 @@ public import TauCeti.AlgebraicGeometry.Modules.Differentials.LocallyFreeQuotien
 public import Mathlib.Algebra.DualNumber
 public import Mathlib.RingTheory.Kaehler.Polynomial
 
+set_option doc.verso true
+
 /-!
 # Checks for locally free quotients of the differentials of affine schemes
 
-* For the affine plane `𝔸²_k = Spec k[x, y]` and `d = 1`, the two coordinate quotients
-  `dx ↦ 1, dy ↦ 0` and `dx ↦ 0, dy ↦ 1` of `Ω_{𝔸²/k} = 𝒪 dx ⊕ 𝒪 dy` onto `𝒪` both witness the
-  predicate, and they have the different kernels `𝒪 dy` and `𝒪 dx`: no morphism of sheaves carries
-  the first quotient to the second. Here the smooth locus of dimension `1` is empty, and the
-  uniqueness of locally free quotients of rank `d`, which assumes that the smooth locus of
-  dimension `d` is dense, fails.
-* For the dual numbers `X = Spec k[ε]/(ε²)` over a field `k` of characteristic `2`, `Ω_{X/k}` is
-  free on `dε`: `a + bε ↦ b` is a derivation, so `dε ↦ 1` is a locally free quotient of rank `1`.
-  The predicate records neither the dimension (`X` is zero-dimensional) nor reducedness.
+* For the affine plane $`\mathbb{A}^2_k = \operatorname{Spec} k[x, y]` and $`d = 1`, the two
+  coordinate quotients $`dx \mapsto 1, dy \mapsto 0` and $`dx \mapsto 0, dy \mapsto 1` of
+  $`\Omega_{\mathbb{A}^2/k} = \mathcal{O} dx \oplus \mathcal{O} dy` onto $`\mathcal{O}` both witness
+  the predicate, and they have the different kernels $`\mathcal{O} dy` and $`\mathcal{O} dx`: no
+  morphism of sheaves carries the first quotient to the second. Here the smooth locus of dimension
+  $`1` is empty, and the uniqueness of locally free quotients of rank $`d`, which assumes that the
+  smooth locus of dimension $`d` is dense, fails.
+* For the dual numbers $`X = \operatorname{Spec} k[\varepsilon]/(\varepsilon^2)` over a field $`k`
+  of characteristic $`2`, $`\Omega_{X/k}` is free on $`d\varepsilon`: $`a + b\varepsilon \mapsto b`
+  is a derivation, so $`d\varepsilon \mapsto 1` is a locally free quotient of rank $`1`. The
+  predicate records neither the dimension ($`X` is zero-dimensional) nor reducedness.
 -/
 
 public section
@@ -35,11 +39,11 @@ noncomputable section
 
 variable (k : Type u) [Field k]
 
-/-- The coordinate ring `k[x, y]` of the affine plane. -/
+/-- The coordinate ring $`k[x, y]` of the affine plane. -/
 abbrev planeRing : CommRingCat.{u} := .of (MvPolynomial (Fin 2) k)
 
-/-- The quotient `Ω[k[x, y]⁄k] → k[x, y]` sending `d xⱼ` to `1` if `j = i` and to `0` otherwise:
-the `i`-th coordinate in the basis `dx, dy`. -/
+/-- The quotient $`\Omega_{k[x, y]/k} \to k[x, y]` sending $`d x_j` to $`1` if $`j = i` and to $`0`
+otherwise: the {lean}`i`-th coordinate in the basis $`dx, dy`. -/
 def coordinateQuotient (i : Fin 2) : Ω[planeRing k⁄k] →ₗ[planeRing k] (Fin 1 → planeRing k) :=
   LinearMap.pi fun _ ↦ (mvPolynomialBasis k (Fin 2)).coord i
 
@@ -54,14 +58,14 @@ example (i : Fin 2) : HasLocallyFreeQuotientOfDifferentials k (Spec (planeRing k
   hasLocallyFreeQuotientOfDifferentials_Spec_of_surjective k _ _
     (coordinateQuotient_surjective k i)
 
-/-- `dy` lies in the kernel of the first coordinate quotient. -/
+/-- $`dy` lies in the kernel of the first coordinate quotient. -/
 theorem dy_mem_ker_coordinateQuotient_zero :
     mvPolynomialBasis k (Fin 2) 1 ∈ LinearMap.ker (coordinateQuotient k 0) := by
   rw [LinearMap.mem_ker]
   funext j
   simp [coordinateQuotient]
 
-/-- `dy` does not lie in the kernel of the second coordinate quotient. -/
+/-- $`dy` does not lie in the kernel of the second coordinate quotient. -/
 theorem dy_notMem_ker_coordinateQuotient_one :
     mvPolynomialBasis k (Fin 2) 1 ∉ LinearMap.ker (coordinateQuotient k 1) := fun h ↦ by
   simpa [coordinateQuotient] using congrFun (LinearMap.mem_ker.mp h) 0
@@ -78,11 +82,11 @@ example : ¬ ∃ φ, differentialsSpecToTilde k _ (coordinateQuotient k 0) ≫ �
     (ker_le_ker_of_differentialsSpecToTilde_comp_eq k _ _ _ φ hφ
       (dy_mem_ker_coordinateQuotient_zero k))
 
-/-- The ring `k[ε]/(ε²)` of dual numbers. -/
+/-- The ring $`k[\varepsilon]/(\varepsilon^2)` of dual numbers. -/
 abbrev dualNumberRing : CommRingCat.{u} := .of (DualNumber k)
 
-/-- In characteristic `2`, `a + bε ↦ b` is a `k`-derivation of `k[ε]/(ε²)`: the Leibniz rule
-holds up to the term `2bb'ε`. -/
+/-- In characteristic $`2`, $`a + b\varepsilon \mapsto b` is a {lean}`k`-derivation of
+$`k[\varepsilon]/(\varepsilon^2)`: the Leibniz rule holds up to the term $`2bb'\varepsilon`. -/
 def dualNumberDerivation (h2 : (2 : k) = 0) : Derivation k (DualNumber k) (DualNumber k) where
   toFun x := TrivSqZeroExt.inl x.snd
   map_add' x y := by simp
@@ -96,19 +100,20 @@ def dualNumberDerivation (h2 : (2 : k) = 0) : Derivation k (DualNumber k) (DualN
         LinearMap.coe_mk, AddHom.coe_mk]
       linear_combination (-(x.snd * y.snd)) * h2
 
-/-- The derivation `a + bε ↦ b`. -/
+/-- The derivation $`a + b\varepsilon \mapsto b`. -/
 @[simp]
 lemma dualNumberDerivation_apply (h2 : (2 : k) = 0) (x : DualNumber k) :
     dualNumberDerivation k h2 x = TrivSqZeroExt.inl x.snd :=
   (rfl)
 
-/-- In characteristic `2`, the quotient `Ω[k[ε]/(ε²)⁄k] → k[ε]/(ε²)` induced by `a + bε ↦ b`,
-sending `dε` to `1`. -/
+/-- In characteristic $`2`, the quotient
+$`\Omega_{(k[\varepsilon]/(\varepsilon^2))/k} \to k[\varepsilon]/(\varepsilon^2)` induced by
+$`a + b\varepsilon \mapsto b`, sending $`d\varepsilon` to $`1`. -/
 def dualNumberQuotient (h2 : (2 : k) = 0) :
     Ω[dualNumberRing k⁄k] →ₗ[dualNumberRing k] (Fin 1 → dualNumberRing k) :=
   LinearMap.pi fun _ ↦ (dualNumberDerivation k h2).liftKaehlerDifferential
 
-/-- The quotient induced by `a + bε ↦ b` is surjective. -/
+/-- The quotient induced by $`a + b\varepsilon \mapsto b` is surjective. -/
 theorem dualNumberQuotient_surjective (h2 : (2 : k) = 0) :
     Function.Surjective (dualNumberQuotient k h2) := fun v ↦
   ⟨v 0 • D k (DualNumber k) DualNumber.eps, funext fun j ↦ by

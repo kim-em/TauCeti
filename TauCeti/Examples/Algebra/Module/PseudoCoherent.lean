@@ -11,25 +11,29 @@ import TauCeti.Algebra.Module.PseudoCoherent.FiniteProjectiveDimension
 import TauCeti.Algebra.Module.PseudoCoherent.RegularSequence
 import TauCeti.Algebra.Module.PseudoCoherent.RestrictScalars
 
+set_option doc.verso true
+
 /-!
 # Tests for pseudocoherent modules
 
 The quotient of a ring by a non-zero-divisor is pseudocoherent, with the resolution
-`0 → R → R → R ⧸ fR → 0` given by multiplication by `f`. Finitely generated projective modules are
-pseudocoherent, and over a noetherian ring pseudocoherence is finite generation. Dividing a
-pseudocoherent module by a non-zero-divisor on it keeps it pseudocoherent. Over the quotient of a
-ring by a non-zero-divisor, pseudocoherence of a module can be tested over the ring itself.
+$`0 \to R \to R \to R / fR \to 0` given by multiplication by $`f`. Finitely generated projective
+modules are pseudocoherent, and over a noetherian ring pseudocoherence is finite generation.
+Dividing a pseudocoherent module by a non-zero-divisor on it keeps it pseudocoherent. Over the
+quotient of a ring by a non-zero-divisor, pseudocoherence of a module can be tested over the ring
+itself.
 
-For finite projective dimension: finitely generated projective modules are `0`-fpd, the quotient by
-a non-zero-divisor is `1`-fpd, and over `ℤ ⧸ 4` the module `ℤ ⧸ 2` is pseudocoherent but `m`-fpd for
-no `m`, because each of its syzygies is again `ℤ ⧸ 2`, which is not projective.
+For finite projective dimension: finitely generated projective modules are $`0`-fpd, the quotient by
+a non-zero-divisor is $`1`-fpd, and over $`\mathbb{Z} / 4` the module $`\mathbb{Z} / 2` is
+pseudocoherent but $`m`-fpd for no $`m`, because each of its syzygies is again $`\mathbb{Z} / 2`,
+which is not projective.
 -/
 
 namespace TauCeti.Huber
 
 open LinearMap
 
-/-- *test_quotient_nonZeroDivisor*: for a non-zero-divisor `f`, the kernel `fR` of `R → R ⧸ fR` is
+/-- _test_quotient_nonZeroDivisor_: for a non-zero-divisor `f`, the kernel `fR` of `R → R ⧸ fR` is
 isomorphic to `R`, so `R ⧸ fR` is pseudocoherent. -/
 example {R : Type*} [CommRing R] {f : R} (hf : f ∈ nonZeroDivisors R) :
     IsPseudoCoherentOver R (R ⧸ Ideal.span {f}) ⊤ := by
@@ -43,18 +47,18 @@ example {R : Type*} [CommRing R] {f : R} (hf : f ∈ nonZeroDivisors R) :
     ((IsPseudoCoherentOver.of_projective (M := R)).of_equiv
       ((LinearEquiv.ofInjective _ hinj).trans (LinearEquiv.ofEq _ _ hrange)))
 
-/-- *test_finiteProjective*: a finitely generated projective module is pseudocoherent. -/
+/-- _test_finiteProjective_: a finitely generated projective module is pseudocoherent. -/
 example {R P : Type*} [Ring R] [AddCommGroup P] [Module R P] [Module.Finite R P]
     [Module.Projective R P] : IsPseudoCoherentOver R P ⊤ :=
   .of_projective
 
-/-- *test_noetherian*: over a noetherian ring, a module is pseudocoherent exactly when it is
+/-- _test_noetherian_: over a noetherian ring, a module is pseudocoherent exactly when it is
 finitely generated. -/
 example {R M : Type*} [Ring R] [IsNoetherianRing R] [AddCommGroup M] [Module R M] :
     IsPseudoCoherentOver R M ⊤ ↔ Module.Finite R M :=
   ⟨IsPseudoCoherentOver.finite, fun _ ↦ .of_isNoetherianRing⟩
 
-/-- *test_ker_mul_nonZeroDivisor*: if `M` is pseudocoherent and `f` is a non-zero-divisor on `M`,
+/-- _test_ker_mul_nonZeroDivisor_: if `M` is pseudocoherent and `f` is a non-zero-divisor on `M`,
 then the cokernel `M ⧸ fM` of multiplication by `f` is pseudocoherent. -/
 example {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M] {f : R} (hf : IsSMulRegular M f)
     (hM : IsPseudoCoherentOver R M ⊤) : IsPseudoCoherentOver R (M ⧸ range (lsmul R M f)) ⊤ :=
@@ -79,13 +83,13 @@ open LinearMap
 
 universe u
 
-/-- *test_finiteProjective*: a finitely generated projective module is `0`-fpd, and so is the zero
+/-- _test_finiteProjective_: a finitely generated projective module is `0`-fpd, and so is the zero
 module. -/
 example {R P : Type*} [Ring R] [AddCommGroup P] [Module R P] [Module.Finite R P]
     [Module.Projective R P] : IsFPD R P 0 ∧ IsFPD R PUnit.{1} 0 :=
   ⟨.of_projective, .of_projective⟩
 
-/-- *test_quotient_nonZeroDivisor*: for a non-zero-divisor `f`, the resolution
+/-- _test_quotient_nonZeroDivisor_: for a non-zero-divisor `f`, the resolution
 `0 → R → R → R ⧸ fR → 0` makes `R ⧸ fR` a `1`-fpd module. -/
 example {R : Type*} [CommRing R] {f : R} (hf : f ∈ nonZeroDivisors R) :
     IsFPD R (R ⧸ Ideal.span {f}) 1 := by
@@ -98,14 +102,14 @@ example {R : Type*} [CommRing R] {f : R} (hf : f ∈ nonZeroDivisors R) :
     ((IsFPD.of_projective (M := R)).of_equiv
       ((LinearEquiv.ofInjective _ hinj).trans (LinearEquiv.ofEq _ _ hrange)))
 
-/-- *test_projectiveDimension*: a module is `m`-fpd exactly when it is pseudocoherent and
+/-- _test_projectiveDimension_: a module is `m`-fpd exactly when it is pseudocoherent and
 `Ext^i(M, -)` vanishes for `i > m`. -/
 example {R M : Type u} [Ring R] [AddCommGroup M] [Module R M] (m : ℕ) :
     IsFPD R M m ↔ Huber.IsPseudoCoherentOver R M ⊤ ∧
       CategoryTheory.HasProjectiveDimensionLE (ModuleCat.of R M) m :=
   isFPD_iff_hasProjectiveDimensionLE
 
-/-- *test_not_fpd* (*isPseudoCoherentOver_zmod_four*): over `R = ℤ ⧸ 4` the module `R ⧸ 2R` is
+/-- _test_not_fpd_ (_isPseudoCoherentOver_zmod_four_): over `R = ℤ ⧸ 4` the module `R ⧸ 2R` is
 pseudocoherent but `m`-fpd for no `m`. The kernel `2R` of `R → R ⧸ 2R` is again isomorphic to
 `R ⧸ 2R`, which is not projective, since `R → R ⧸ 2R` has no section. -/
 example : Huber.IsPseudoCoherentOver (ZMod 4) (ZMod 4 ⧸ Ideal.span {(2 : ZMod 4)}) ⊤ ∧

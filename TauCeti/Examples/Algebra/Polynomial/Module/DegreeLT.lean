@@ -7,20 +7,22 @@ module
 
 import TauCeti.Algebra.Polynomial.Module.DegreeLT
 
+set_option doc.verso true
+
 /-!
 # Division by a monic polynomial in a polynomial module: checks
 
-Over `ℤ`, the coordinates of a quotient `ℤ[q] ⧸ f ℤ[q]` by a monic polynomial `f` are the
-coefficients of remainders:
+Over $`\mathbb{Z}`, the coordinates of a quotient $`\mathbb{Z}[q] / f \mathbb{Z}[q]` by a monic
+polynomial $`f` are the coefficients of remainders:
 
-* modulo `q - 1`, the degree-one vector `q` has the single coordinate `1`, its value at `q = 1`;
-* modulo `q - 2`, the coordinate of `q² + 3` is its value `7` at `q = 2`;
-* modulo `(q - 1) ^ 2`, the vector `q - 1` keeps its first jet: its coordinates are its
-  coefficients `(-1, 1)`;
-* the constant vector `3` is not a multiple of `q - 1`, as it is a nonzero vector of degree less
+* modulo $`q - 1`, the degree-one vector $`q` has the single coordinate $`1`, its value at $`q = 1`;
+* modulo $`q - 2`, the coordinate of $`q^2 + 3` is its value $`7` at $`q = 2`;
+* modulo $`(q - 1)^2`, the vector $`q - 1` keeps its first jet: its coordinates are its
+  coefficients $`(-1, 1)`;
+* the constant vector $`3` is not a multiple of $`q - 1`, as it is a nonzero vector of degree less
   than one;
-* the coordinates are natural: the integral vector `3q` and its rational image have the same
-  coordinate `3` modulo `q - 1`.
+* the coordinates are natural: the integral vector $`3q` and its rational image have the same
+  coordinate $`3` modulo $`q - 1`.
 -/
 
 open Polynomial PolynomialModule

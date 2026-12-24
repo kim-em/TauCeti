@@ -9,22 +9,24 @@ public import TauCeti.Algebra.AlgebraicGroup.Unipotent.GeometricPoints
 public import TauCeti.Examples.Algebra.AlgebraicGroup.Unipotent.Comodule
 import TauCeti.Algebra.AlgebraicGroup.Representation.UnipotentPoint.CharP
 
+set_option doc.verso true
+
 /-!
 # Checks for unipotence by geometric points
 
 The comparison
-`TauCeti.unipotentCommHopfAlgProperty_iff_geometricallyUnipotentPoints_of_isGeometricallyReduced`
-assumes that the group is geometrically reduced. The group `μₚ` in characteristic `p` shows that
-this hypothesis cannot be dropped.
+{name}`TauCeti.unipotentCommHopfAlgProperty_iff_geometricallyUnipotentPoints_of_isGeometricallyReduced`
+assumes that the group is geometrically reduced. The group $`\mu_p` in characteristic $`p` shows
+that this hypothesis cannot be dropped.
 
-* Every geometric point of `μₚ` is unipotent: a point is a character of `ℤ / p` with values in the
-  units of an algebraic closure, so its `p`-th convolution power is `1`, and a point of `p`-power
-  order in characteristic `p` is unipotent.
-* `μₚ` is not unipotent in the comodule sense
-  (`TauCeti.Examples.UnipotentComodule.not_unipotent_rootsOfUnity`).
+* Every geometric point of $`\mu_p` is unipotent: a point is a character of $`\mathbb{Z} / p` with
+  values in the units of an algebraic closure, so its $`p`-th convolution power is $`1`, and a point
+  of $`p`-power order in characteristic $`p` is unipotent.
+* $`\mu_p` is not unipotent in the comodule sense
+  ({name}`TauCeti.Examples.UnipotentComodule.not_unipotent_rootsOfUnity`).
 
-So `μₚ` satisfies the geometric-point criterion without being unipotent; its coordinate ring
-`k[t] / (tᵖ - 1)` is not reduced.
+So $`\mu_p` satisfies the geometric-point criterion without being unipotent; its coordinate ring
+$`k[t] / (t^p - 1)` is not reduced.
 -/
 
 public section
@@ -37,8 +39,8 @@ universe u
 
 variable (k : Type u) [Field k]
 
-/-- In characteristic `p`, every geometric point of `μₚ` is unipotent: it is a character of a
-group of exponent `p`, hence a point of order dividing `p`. -/
+/-- In characteristic {lean}`p`, every geometric point of $`\mu_p` is unipotent: it is a character
+of a group of exponent {lean}`p`, hence a point of order dividing {lean}`p`. -/
 theorem geometricallyUnipotentPoints_rootsOfUnity (p : ℕ) [Fact p.Prime] [CharP k p] :
     geometricallyUnipotentPointsCommHopfAlgProperty k
       (DiagonalizableGroup.coordinateRing k (RootsOfUnityGroup.characterGroup.{u} p)).obj := by
@@ -53,8 +55,8 @@ theorem geometricallyUnipotentPoints_rootsOfUnity (p : ℕ) [Fact p.Prime] [Char
     (Multiplicative.toAdd.injective (by simp [nsmul_eq_mul]))
   simp [ha]
 
-/-- In characteristic `p`, the group `μₚ` has only unipotent geometric points but is not unipotent
-in the comodule sense, so the geometric-point criterion needs a reducedness hypothesis. -/
+/-- In characteristic {lean}`p`, the group $`\mu_p` has only unipotent geometric points but is not
+unipotent in the comodule sense, so the geometric-point criterion needs a reducedness hypothesis. -/
 theorem geometricallyUnipotentPoints_and_not_unipotent_rootsOfUnity (p : ℕ) [Fact p.Prime]
     [CharP k p] :
     geometricallyUnipotentPointsCommHopfAlgProperty k

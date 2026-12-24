@@ -9,22 +9,31 @@ public import TauCeti.Analysis.BoundedVariation.DeGiorgi
 public import TauCeti.Analysis.BoundedVariation.ReducedBoundary.Ball
 import TauCeti.Analysis.BoundedVariation.Ball
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # De Giorgi's structure theorem on a ball
 
-De Giorgi's structure theorem worked out for a ball `B = ball c r` with `r > 0` in a real inner
-product space of dimension `n ≥ 2`. The reduced boundary of `B` is the sphere
-(`TauCeti.reducedBoundary_ball`), with outer normal `(x − c) / r` (`TauCeti.outerNormal_ball`), so:
+De Giorgi's structure theorem worked out for a ball $`B = \operatorname{ball}(c, r)` with $`r > 0`
+in a real inner product space of dimension $`n \ge 2`. The reduced boundary of $`B` is the sphere
+({name}`TauCeti.reducedBoundary_ball`), with outer normal $`(x - c) / r`
+({name}`TauCeti.outerNormal_ball`), so:
 
-* the perimeter measure is Hausdorff measure on the sphere, `|Dχ_B| = Hⁿ⁻¹⌊sphere c r`
-  (`variationMeasure_indicator_ball`);
-* `Dχ_B = −((x − c) / r) Hⁿ⁻¹⌊sphere c r`, in the form of the Gauss–Green formula
-  `∫_B div φ = ∫_{sphere c r} ⟪φ, (x − c) / r⟫ dHⁿ⁻¹`
-  (`integral_trace_fderiv_mul_indicator_ball_eq_setIntegral_inner`);
-* `P(B) = Hⁿ⁻¹(sphere c r)` (`perimeter_ball_eq_euclideanHausdorffMeasure_sphere`), which is
-  `n ω_n r ^ (n − 1)` by `TauCeti.euclideanHausdorffMeasure_sphere`, where `ω_n` is the volume of
-  the unit ball. The closing example checks that this agrees with `TauCeti.perimeter_ball`.
+* the perimeter measure is Hausdorff measure on the sphere,
+  $`|D\chi_B| = H^{n-1} \llcorner \operatorname{sphere}(c, r)`
+  ({forward (full := TauCeti.Examples.DeGiorgiBall.variationMeasure_indicator_ball)}`variationMeasure_indicator_ball`);
+* $`D\chi_B = -\left(\frac{x - c}{r}\right) H^{n-1} \llcorner \operatorname{sphere}(c, r)`, in the
+  form of the Gauss–Green formula
+  $`\int_B \operatorname{div} \varphi = \int_{\operatorname{sphere}(c, r)} \langle \varphi, (x - c) / r \rangle \, dH^{n-1}`
+  ({forward (full := TauCeti.Examples.DeGiorgiBall.integral_trace_fderiv_mul_indicator_ball_eq_setIntegral_inner)}`integral_trace_fderiv_mul_indicator_ball_eq_setIntegral_inner`);
+* $`P(B) = H^{n-1}(\operatorname{sphere}(c, r))`
+  ({forward (full := TauCeti.Examples.DeGiorgiBall.perimeter_ball_eq_euclideanHausdorffMeasure_sphere)}`perimeter_ball_eq_euclideanHausdorffMeasure_sphere`),
+  which is $`n \omega_n r^{n - 1}` by
+  {name (scope := "TauCeti.Geometry.Euclidean.Volume.Sphere")}`TauCeti.euclideanHausdorffMeasure_sphere`,
+  where $`\omega_n` is the volume of the unit ball. The closing example checks that this agrees with
+  {name}`TauCeti.perimeter_ball`.
 -/
 
 open MeasureTheory Metric Module Set TopologicalSpace
@@ -37,15 +46,18 @@ namespace TauCeti.Examples.DeGiorgiBall
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {c : E} {r : ℝ}
 
-/-- **The perimeter measure of a ball is Hausdorff measure on its sphere**,
-`|Dχ_B| = Hⁿ⁻¹⌊sphere c r`, as measures on the whole space viewed as the open set `⊤`. -/
+/-- *The perimeter measure of a ball is Hausdorff measure on its sphere*,
+$`|D\chi_B| = H^{n-1} \llcorner \operatorname{sphere}(c, r)`, as measures on the whole space viewed
+as the open set {lean}`(⊤ : Opens E)`. -/
 theorem variationMeasure_indicator_ball (hn : 2 ≤ finrank ℝ E) (hr : 0 < r) :
     variationMeasure volume (⊤ : Opens E) ((ball c r).indicator 1) =
       (μHE[finrank ℝ E - 1].restrict (sphere c r)).comap (↑) := by
   rw [variationMeasure_eq_comap_restrict_reducedBoundary hn, reducedBoundary_ball hr]
 
-/-- **`Dχ_B = −((x − c) / r) Hⁿ⁻¹⌊sphere c r`**: for every compactly supported `C¹` vector field
-`φ`, `∫_B div φ = ∫_{sphere c r} ⟪φ, (x − c) / r⟫ dHⁿ⁻¹`. -/
+/-- *$`D\chi_B = -\left(\frac{x - c}{r}\right) H^{n-1} \llcorner \operatorname{sphere}(c, r)`*: for
+every compactly supported $`C^1` vector field {lean}`φ`,
+$`\int_B \operatorname{div} \varphi = \int_{\operatorname{sphere}(c, r)} \langle \varphi, (x - c) / r \rangle \, dH^{n-1}`.
+-/
 theorem integral_trace_fderiv_mul_indicator_ball_eq_setIntegral_inner (hn : 2 ≤ finrank ℝ E)
     (hr : 0 < r) {φ : E → E} (hφ : ContDiff ℝ 1 φ) (hc : HasCompactSupport φ) :
     ∫ x, LinearMap.trace ℝ E (fderiv ℝ φ x : E →ₗ[ℝ] E) * (ball c r).indicator 1 x =
@@ -57,8 +69,10 @@ theorem integral_trace_fderiv_mul_indicator_ball_eq_setIntegral_inner (hn : 2 �
   exact setIntegral_congr_fun isClosed_sphere.measurableSet fun x hx => by
     rw [outerNormal_ball hr hx]
 
-/-- **The perimeter of a ball is the area of its sphere**: `P(B) = Hⁿ⁻¹(sphere c r)`. By
-`TauCeti.euclideanHausdorffMeasure_sphere` both are `n ω_n r ^ (n − 1)`. -/
+/-- *The perimeter of a ball is the area of its sphere*:
+$`P(B) = H^{n-1}(\operatorname{sphere}(c, r))`. By
+{name (scope := "TauCeti.Geometry.Euclidean.Volume.Sphere")}`TauCeti.euclideanHausdorffMeasure_sphere`
+both are $`n \omega_n r^{n - 1}`. -/
 theorem perimeter_ball_eq_euclideanHausdorffMeasure_sphere (hn : 2 ≤ finrank ℝ E)
     (hr : 0 < r) :
     perimeter volume ⊤ (ball c r) = μHE[finrank ℝ E - 1] (sphere c r) := by

@@ -6,14 +6,17 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Homology.SpectralSequence.Bounded
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks: bounded spectral sequences
 
-* At `(p, q) = (1, 0)` of a first-quadrant `E₂` cohomological spectral sequence, the leaving
-  differential of the page `r ≥ 2` lands at `q = 1 - r < 0` and the entering one starts at
-  `p = 1 - r < 0`, so the position stabilises from the page `2`: `E_2^{1,0} = E_∞^{1,0}`, as
-  `r > max 1 (0 + 1)` predicts.
+* At $`(p, q) = (1, 0)` of a first-quadrant $`E_2` cohomological spectral sequence, the leaving
+  differential of the page $`r \ge 2` lands at $`q = 1 - r < 0` and the entering one starts at
+  $`p = 1 - r < 0`, so the position stabilises from the page $`2`: $`E_2^{1,0} = E_{\infty}^{1,0}`,
+  as {forward_lean}`r > max 1 (0 + 1)` predicts.
 * A spectral sequence whose first page is zero is bounded, with any bounds, so it is regular and
   coregular at every position.
 -/

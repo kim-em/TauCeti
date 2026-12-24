@@ -14,11 +14,14 @@ import TauCeti.RingTheory.Huber.TopologicallyFiniteType.Pair.Discrete
 import TauCeti.RingTheory.Huber.WeightedRestrictedSeries.Pair.Polydisc
 import TauCeti.RingTheory.MvPolynomial.Ideal
 
+set_option doc.verso true
+
 /-!
 # Examples for morphisms locally of finite type and locally of finite presentation
 
-Examples: relative `p`-adic polydiscs, rational sections via `of_comp`, analytic-locus
-upgrades, analytic base change, `ℤ →+* ZMod 6`, and `ℤ[X₀, X₁, …] →+* ℤ`.
+Examples: relative $`p`-adic polydiscs, rational sections via a cancellation lemma for compositions,
+analytic-locus upgrades, analytic base change, {lean}`ℤ →+* ZMod 6`, and a ring homomorphism from
+$`\mathbb{Z}[X_0, X_1, \ldots]` to $`\mathbb{Z}`.
 -/
 
 open CategoryTheory TopologicalSpace

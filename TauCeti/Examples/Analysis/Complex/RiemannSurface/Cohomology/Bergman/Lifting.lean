@@ -9,6 +9,8 @@ public import TauCeti.Examples.Analysis.Complex.RiemannSurface.Cohomology.Bergma
 public import TauCeti.Analysis.Complex.RiemannSurface.Cohomology.Bergman.Lifting
 public import TauCeti.Geometry.Manifold.Instances.OnePoint.Basic
 
+set_option doc.verso true
+
 /-!
 # Uniform Bergman lifting on compact complex curves
 

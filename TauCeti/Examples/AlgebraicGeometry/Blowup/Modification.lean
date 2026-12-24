@@ -12,20 +12,24 @@ public import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Stalk
 import Mathlib.RingTheory.MvPolynomial.Ideal
 import TauCeti.RingTheory.KrullDimension.FiniteType
 import TauCeti.RingTheory.MvPolynomial.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples: the blowup of the affine plane at the origin is a modification
 
-On `𝔸²_k = Spec k[x, y]` the ideal `(x, y)` of the origin has support a single closed point, which
-is not the whole plane: the generic point `(0)` does not contain `x`. Since `𝔸²_k` is irreducible
-and Noetherian, the blowup at the origin is a modification, and its centre lies in the origin.
+On $`\mathbb{A}^2_k = \operatorname{Spec} k[x, y]` the ideal $`(x, y)` of the origin has support a
+single closed point, which is not the whole plane: the generic point $`(0)` does not contain $`x`.
+Since $`\mathbb{A}^2_k` is irreducible and Noetherian, the blowup at the origin is a modification,
+and its centre lies in the origin.
 
-The ideal `(x, y)` is not an effective Cartier divisor on any affine open neighbourhood `U` of the
-origin: its stalk at the origin is the maximal ideal of the local ring `k[x, y]_(x, y)`, which has
-dimension two since `(x, y)` is a maximal ideal of `k[x, y]`, while the stalks of an effective
-Cartier divisor are principal. The same argument applies on every open neighbourhood, so the
-blowup is an isomorphism over no neighbourhood of the origin, and its centre is exactly the origin
-(`centre_blowupToBase_originIdealSheaf`).
+The ideal $`(x, y)` is not an effective Cartier divisor on any affine open neighbourhood $`U` of the
+origin: its stalk at the origin is the maximal ideal of the local ring $`k[x, y]_{x, y}`, which has
+dimension two since $`(x, y)` is a maximal ideal of $`k[x, y]`, while the stalks of an effective
+Cartier divisor are principal. The same argument applies on every open neighbourhood, so the blowup
+is an isomorphism over no neighbourhood of the origin, and its centre is exactly the origin
+({forward (full := TauCeti.BlowupModificationExample.centre_blowupToBase_originIdealSheaf)}`centre_blowupToBase_originIdealSheaf`).
 -/
 
 public section
@@ -36,12 +40,12 @@ namespace TauCeti.BlowupModificationExample
 
 variable (k : Type) [Field k]
 
-/-- The ideal sheaf of the origin `(x, y)` of the affine plane `Spec k[x, y]`. -/
+/-- The ideal sheaf of the origin $`(x, y)` of the affine plane $`\operatorname{Spec} k[x, y]`. -/
 noncomputable def originIdealSheaf : (Spec (.of (MvPolynomial (Fin 2) k))).IdealSheafData :=
   Scheme.IdealSheafData.ofIdealTop
     ((Ideal.span {X 0, X 1}).map (Scheme.ΓSpecIso (.of (MvPolynomial (Fin 2) k))).inv.hom)
 
-/-- The ideal sheaf of the origin is associated to the ideal `(x, y)` of global sections. -/
+/-- The ideal sheaf of the origin is associated to the ideal $`(x, y)` of global sections. -/
 theorem originIdealSheaf_def : originIdealSheaf k = Scheme.IdealSheafData.ofIdealTop
     ((Ideal.span {X 0, X 1}).map (Scheme.ΓSpecIso (.of (MvPolynomial (Fin 2) k))).inv.hom) :=
   (rfl)
@@ -66,20 +70,20 @@ example : IsModification (originIdealSheaf k).blowupToBase :=
 example : (originIdealSheaf k).blowupToBase.centre ⊆ (originIdealSheaf k).support :=
   Scheme.IdealSheafData.centre_blowupToBase_subset
 
-/-- The origin of the affine plane, the point of the prime `(x, y)`. -/
+/-- The origin of the affine plane, the point of the prime $`(x, y)`. -/
 noncomputable def origin : Spec (.of (MvPolynomial (Fin 2) k)) :=
   ⟨Ideal.span {X 0, X 1}, idealOfVars_fin_two k ▸ isPrime_idealOfVars (Fin 2) k⟩
 
-/-- The prime of the origin is `(x, y)`. -/
+/-- The prime of the origin is $`(x, y)`. -/
 @[simp]
 theorem origin_asIdeal : (origin k).asIdeal = Ideal.span {X 0, X 1} := (rfl)
 
-/-- The prime `(x, y)` of the origin is maximal: it is the ideal of all variables. -/
+/-- The prime $`(x, y)` of the origin is maximal: it is the ideal of all variables. -/
 theorem isMaximal_origin_asIdeal : (origin k).asIdeal.IsMaximal := by
   rw [origin_asIdeal, ← idealOfVars_fin_two]
   exact isMaximal_idealOfVars (Fin 2) k
 
-/-- The support of the ideal sheaf of `(x, y)` is the origin. -/
+/-- The support of the ideal sheaf of $`(x, y)` is the origin. -/
 theorem mem_support_originIdealSheaf_iff (x : Spec (.of (MvPolynomial (Fin 2) k))) :
     x ∈ (originIdealSheaf k).support ↔ x = origin k := by
   rw [← SetLike.mem_coe]
@@ -91,8 +95,8 @@ theorem mem_support_originIdealSheaf_iff (x : Spec (.of (MvPolynomial (Fin 2) k)
   exact ⟨fun h ↦ PrimeSpectrum.ext
     ((isMaximal_origin_asIdeal k).eq_of_le x.isPrime.ne_top h).symm, fun h ↦ h ▸ le_rfl⟩
 
-/-- The local ring of the plane at the origin has dimension two: the prime `(x, y)` is a maximal
-ideal of `k[x, y]`, so its height is the number of variables. -/
+/-- The local ring of the plane at the origin has dimension two: the prime $`(x, y)` is a maximal
+ideal of $`k[x, y]`, so its height is the number of variables. -/
 theorem ringKrullDim_stalk_origin :
     ringKrullDim ((Spec (.of (MvPolynomial (Fin 2) k))).presheaf.stalk (origin k)) = 2 := by
   have := isMaximal_origin_asIdeal k
@@ -112,9 +116,9 @@ theorem stalkIdeal_originIdealSheaf_origin :
   exact IsLocalRing.map_ringEquiv_maximalIdeal
     (Spec.stalkIso _ (origin k)).symm.commRingCatIsoToRingEquiv
 
-/-- **The origin is not a Cartier divisor near the origin.** If a morphism `f` to `𝔸²_k` is flat
-at a point `p` over the origin, then the ideal `(x, y)` does not pull back along `f` to an
-effective Cartier divisor. -/
+/-- *The origin is not a Cartier divisor near the origin.* If a morphism {lean}`f` to
+$`\mathbb{A}^2_k` is flat at a point {lean}`p` over the origin, then the ideal $`(x, y)` does not
+pull back along {lean}`f` to an effective Cartier divisor. -/
 theorem not_isEffectiveCartier_comap {Y : Scheme} (f : Y ⟶ Spec (.of (MvPolynomial (Fin 2) k)))
     {p : Y} (hp : f p = origin k) (hf : (f.stalkMap p).hom.Flat) :
     ¬ ((originIdealSheaf k).comap f).IsEffectiveCartier := by
@@ -124,22 +128,24 @@ theorem not_isEffectiveCartier_comap {Y : Scheme} (f : Y ⟶ Spec (.of (MvPolyno
   rw [hp] at hdim
   exact absurd ((ringKrullDim_stalk_origin k).ge.trans hdim) (by decide)
 
-/-- On no affine open neighbourhood `U` of the origin of `𝔸²_k` does the ideal `(x, y)` pull back
-to an effective Cartier divisor on `Spec Γ(𝔸²_k, U)`. -/
+/-- On no affine open neighbourhood {lean}`U` of the origin of $`\mathbb{A}^2_k` does the ideal
+$`(x, y)` pull back to an effective Cartier divisor on
+$`\operatorname{Spec} \Gamma(\mathbb{A}^2_k, U)`. -/
 theorem not_isEffectiveCartier_comap_fromSpec {U : (Spec (.of (MvPolynomial (Fin 2) k))).Opens}
     (hU : IsAffineOpen U) (hoU : origin k ∈ U) :
     ¬ ((originIdealSheaf k).comap hU.fromSpec).IsEffectiveCartier := by
   obtain ⟨y, hy⟩ : origin k ∈ Set.range hU.fromSpec := hU.range_fromSpec ▸ hoU
   exact not_isEffectiveCartier_comap k _ hy (Flat.stalkMap _ y)
 
-/-- On no open neighbourhood `U` of the origin of `𝔸²_k` does the ideal `(x, y)` restrict to an
-effective Cartier divisor. -/
+/-- On no open neighbourhood {lean}`U` of the origin of $`\mathbb{A}^2_k` does the ideal $`(x, y)`
+restrict to an effective Cartier divisor. -/
 theorem not_isEffectiveCartier_comap_ι {U : (Spec (.of (MvPolynomial (Fin 2) k))).Opens}
     (hoU : origin k ∈ U) : ¬ ((originIdealSheaf k).comap U.ι).IsEffectiveCartier :=
   not_isEffectiveCartier_comap k U.ι (p := ⟨origin k, hoU⟩) rfl (Flat.stalkMap _ _)
 
-/-- **The centre of the blowup of the plane at the origin is the origin.** The blowup
-`Bl_0 𝔸²_k ⟶ 𝔸²_k` is an isomorphism exactly over the complement of the origin. -/
+/-- *The centre of the blowup of the plane at the origin is the origin.* The blowup
+$`\operatorname{Bl}_0 \mathbb{A}^2_k \to \mathbb{A}^2_k` is an isomorphism exactly over the
+complement of the origin. -/
 theorem centre_blowupToBase_originIdealSheaf :
     (originIdealSheaf k).blowupToBase.centre = {origin k} := by
   ext x

@@ -20,16 +20,16 @@ set_option doc.verso true
 # Fixed points of linear automorphisms of a torus
 
 Let $`p > 0` and let $`A \in \operatorname{GL}(\iota, \mathbb{Z})` act on the torus
-`Tⁿ = ι → AddCircle p` by $`x \mapsto A \cdot x`
+$`T^n = \iota \to \operatorname{AddCircle}(p)` by $`x \mapsto A \cdot x`
 ({name}`AddCircle.instDistribMulActionGeneralLinearGroup`). Through the covering map
 $`t \mapsto ([t i])_i` this is multiplication of real vectors by $`A`, so $`[t]` is fixed exactly
-when `(1 - A) t` has all its coordinates in `pℤ`. The fixed points are the kernel of the map of the
-torus induced by the integer matrix $`1 - A`
+when $`(1 - A) t` has all its coordinates in $`p\mathbb{Z}`. The fixed points are the kernel of the
+map of the torus induced by the integer matrix $`1 - A`
 ({forward}`AddCircle.fixedPoints_generalLinearGroup_smul_eq_ker`), whose {name}`Nat.card` is
 $`|\det (1 - A)|` ({name}`Matrix.natCard_ker_smulVecHom`). When $`\det (1 - A) \ne 0` the fixed
 points form a finite group isomorphic to $`\mathbb{Z}^n / (1 - A) \mathbb{Z}^n`, with
 $`|\det (1 - A)|` elements ({forward}`AddCircle.nat_card_fixedPoints_generalLinearGroup_smul`). When
-$`\det (1 - A) = 0` an integer vector $`k \ne 0` with `(1 - A) k = 0` gives a circle of fixed
+$`\det (1 - A) = 0` an integer vector $`k \ne 0` with $`(1 - A) k = 0` gives a circle of fixed
 points, so the fixed points are infinite ({name}`Matrix.infinite_ker_smulVecHom`). Hence
 $`x \mapsto A \cdot x` has finitely many fixed points exactly when $`\det (1 - A) \ne 0`
 ({forward}`AddCircle.finite_fixedPoints_generalLinearGroup_smul_iff`), and in all cases the
@@ -52,28 +52,30 @@ $`\sum_{A \cdot x = x} \operatorname{sgn} \det (1 - df_x) = \det (1 - A)`
 ({forward}`AddCircle.finsum_sign_det_id_sub_fixedPointDerivative_generalLinearGroup_smul`); when
 $`\det (1 - A) = 0` every sign is $`0` and both sides vanish. This is the fixed-point side of the
 Lefschetz formula for linear automorphisms of a torus. On the homological side, over a field $`k` of
-characteristic zero, $`A` acts on `H_r(Tⁿ; k) = Λʳ kⁿ` by $`\Lambda^r A`, and
-`∑ᵣ (-1)ʳ tr Λʳ A = det (1 - A)` is its Lefschetz number
+characteristic zero, $`A` acts on $`H_r(T^n; k) = \Lambda^r k^n` by $`\Lambda^r A`, and
+$`\sum_r (-1)^r \operatorname{tr} \Lambda^r A = \det (1 - A)` is its Lefschetz number
 ({name}`Matrix.lefschetzNumber_smulVecHom`). So the Lefschetz fixed-point formula holds for every
-iterate of $`x \mapsto A \cdot x` (`AddCircle.`
+iterate of $`x \mapsto A \cdot x` ({name}`AddCircle`.
 {forward (full := AddCircle.finsum_sign_det_id_sub_fixedPointDerivative_iterate_generalLinearGroup_smul_eq_lefschetzNumber)}`finsum_sign_det_id_sub_fixedPointDerivative_iterate_generalLinearGroup_smul_eq_lefschetzNumber`),
 and the Lefschetz zeta function of $`x \mapsto A \cdot x` is its dynamical zeta function, built from
-the fixed points of its iterates and their Lefschetz signs (`AddCircle.`
+the fixed points of its iterates and their Lefschetz signs ({name}`AddCircle`.
 {forward (full := AddCircle.lefschetzZeta_generalLinearGroup_smul_eq_subst_exp_finsum_sign_det_id_sub_fixedPointDerivative)}`lefschetzZeta_generalLinearGroup_smul_eq_subst_exp_finsum_sign_det_id_sub_fixedPointDerivative`).
 
 On the two-torus {forward_lean}`ι = Fin 2` these signed counts determine the dynamical zeta function
-`ζ = exp (∑ₙ (∑_{φⁿ x = x} sgn det (1 - dφⁿ_x)) tⁿ / n)` of $`\varphi(x) = A \cdot x`. Since
-$`\det (1 - A^n) = 1 - tr (A^n) + (\det A)^n` is the alternating sum of the traces of the actions of
-$`\varphi^n` on $`H_0`, $`H_1` and $`H_2` of the torus, $`\zeta` is the homological zeta function
+$`\zeta = \exp\left(\sum_n \Big(\sum_{\varphi^n x = x} \operatorname{sgn} \det (1 - d\varphi^n_x)\Big) t^n / n\right)`
+of $`\varphi(x) = A \cdot x`. Since $`\det (1 - A^n) = 1 - tr (A^n) + (\det A)^n` is the alternating
+sum of the traces of the actions of $`\varphi^n` on $`H_0`, $`H_1` and $`H_2` of the torus, $`\zeta`
+is the homological zeta function
 
-`ζ = det (1 - t A) / ((1 - t) (1 - det A t))`
+$`\zeta = \det (1 - t A) / ((1 - t)(1 - \det A \, t))`
 
 for every $`A \in \operatorname{GL}(2, \mathbb{Z})`, degenerate iterates included: for those, both
-sides of the $`n`-th Lefschetz identity vanish (`AddCircle.`
+sides of the $`n`-th Lefschetz identity vanish ({name}`AddCircle`.
 {forward (full := AddCircle.subst_exp_finsum_sign_det_id_sub_fixedPointDerivative_iterate_generalLinearGroup_smul_mul)}`subst_exp_finsum_sign_det_id_sub_fixedPointDerivative_iterate_generalLinearGroup_smul_mul`).
 For an area-preserving $`A`, $`\det A = 1`, this is $`\det (1 - t A) / (1 - t)^2`, whose coefficient
-of $`t^n` is `n det (1 - A)` for $`n \ne 0`. For the identity of the torus, all of whose points are
-degenerate fixed points, and more generally whenever $`\det (1 - A) = 0`, the zeta function is $`1`.
+of $`t^n` is $`n \det (1 - A)` for $`n \ne 0`. For the identity of the torus, all of whose points
+are degenerate fixed points, and more generally whenever $`\det (1 - A) = 0`, the zeta function is
+$`1`.
 
 The iterates of $`x \mapsto A \cdot x` are $`x \mapsto A^n \cdot x`, so the map is nondegenerate up
 to period $`N` exactly when $`\det (1 - A^k) \ne 0` for $`0 < k \le N`
@@ -87,7 +89,7 @@ nondegenerate up to every period.
 * {forward}`AddCircle.fixedPoints_generalLinearGroup_smul_eq_ker`: the fixed points are the kernel
   of the map of the torus induced by $`1 - A`.
 * {forward}`AddCircle.generalLinearGroup_smul_coe_pi_eq_iff`: $`[t]` is fixed by $`A` exactly when
-  `(1 - A) t` lies in `pℤⁿ`.
+  $`(1 - A) t` lies in $`p\mathbb{Z}^n`.
 * {forward}`AddCircle.nat_card_fixedPoints_generalLinearGroup_smul`: the set of fixed points has
   {name}`Nat.card` equal to $`|\det (1 - A)|`.
 * {forward}`AddCircle.finite_fixedPoints_generalLinearGroup_smul_iff`: they are finite exactly when
@@ -100,7 +102,7 @@ nondegenerate up to every period.
 * {forward}`AddCircle.finite_ptsOfPeriod_generalLinearGroup_smul_iff`: the periodic points of period
   $`n` are finite exactly when $`\det (1 - A^n) \ne 0`.
 * {forward}`AddCircle.det_id_sub_fixedPointDerivative_generalLinearGroup_smul`:
-  `det (1 - df_x) = det (1 - A)` at every fixed point.
+  $`\det (1 - df_x) = \det (1 - A)` at every fixed point.
 * {forward}`AddCircle.det_id_sub_fixedPointDerivative_iterate_generalLinearGroup_smul`:
   $`\det (1 - d(f^n)_x) = \det (1 - A^n)` at every fixed point of the $`n`-th iterate.
 * {forward}`AddCircle.isNondegenerateFixedPt_generalLinearGroup_smul_iff`: a fixed point is
@@ -111,21 +113,21 @@ nondegenerate up to every period.
   the signed count of the fixed points of the $`n`-th iterate is $`\det (1 - A^n)`.
 * {forward}`AddCircle.isNondegenerateUpToPeriod_generalLinearGroup_smul_iff`: nondegeneracy up to
   period $`N` exactly when $`\det (1 - A^k) \ne 0` for $`0 < k \le N`.
-* `AddCircle.`
+* {name}`AddCircle`.
   {forward (full := AddCircle.finsum_sign_det_id_sub_fixedPointDerivative_iterate_generalLinearGroup_smul_eq_lefschetzNumber)}`finsum_sign_det_id_sub_fixedPointDerivative_iterate_generalLinearGroup_smul_eq_lefschetzNumber`:
   the Lefschetz fixed-point formula for every iterate.
-* `AddCircle.`
+* {name}`AddCircle`.
   {forward (full := AddCircle.lefschetzZeta_generalLinearGroup_smul_eq_subst_exp_finsum_sign_det_id_sub_fixedPointDerivative)}`lefschetzZeta_generalLinearGroup_smul_eq_subst_exp_finsum_sign_det_id_sub_fixedPointDerivative`:
   the Lefschetz zeta function is the dynamical zeta function.
-* `AddCircle.`
+* {name}`AddCircle`.
   {forward (full := AddCircle.subst_exp_finsum_sign_det_id_sub_fixedPointDerivative_iterate_generalLinearGroup_smul_mul)}`subst_exp_finsum_sign_det_id_sub_fixedPointDerivative_iterate_generalLinearGroup_smul_mul`:
   the dynamical zeta function of a linear map of the two-torus is
-  `det (1 - t A) / ((1 - t) (1 - det A t))`.
-* `AddCircle.`
+  $`\det (1 - t A) / ((1 - t)(1 - \det A \, t))`.
+* {name}`AddCircle`.
   {forward (full := AddCircle.subst_exp_finsum_sign_det_id_sub_fixedPointDerivative_iterate_generalLinearGroup_smul)}`subst_exp_finsum_sign_det_id_sub_fixedPointDerivative_iterate_generalLinearGroup_smul`,
-  `AddCircle.`
+  {name}`AddCircle`.
   {forward (full := AddCircle.coeff_subst_exp_finsum_sign_det_id_sub_fixedPointDerivative_iterate_generalLinearGroup_smul)}`coeff_subst_exp_finsum_sign_det_id_sub_fixedPointDerivative_iterate_generalLinearGroup_smul`:
-  for $`\det A = 1` it is $`\det (1 - t A) / (1 - t)^2`, with coefficients `n det (1 - A)` for
+  for $`\det A = 1` it is $`\det (1 - t A) / (1 - t)^2`, with coefficients $`n \det (1 - A)` for
   $`n \ne 0`.
 
 ## References
@@ -161,7 +163,7 @@ theorem fixedPoints_generalLinearGroup_smul_eq_ker (A : GL ι ℤ) :
   rw [← fixedPoints_smulVecHom, ← funext (generalLinearGroup_smul_eq_smulVecHom p A)]
 
 /-- *Fixed points through the covering map.* The point $`[t]` of the torus is fixed by {lean}`A`
-exactly when every coordinate of `(1 - A) t` is an integer multiple of {lean}`p`. -/
+exactly when every coordinate of $`(1 - A) t` is an integer multiple of {lean}`p`. -/
 theorem generalLinearGroup_smul_coe_pi_eq_iff (A : GL ι ℤ) (t : ι → ℝ) :
     A • (fun i ↦ (t i : AddCircle p)) = (fun i ↦ (t i : AddCircle p)) ↔
       ∃ v : ι → ℤ, (1 - (A : Matrix ι ι ℤ).map ((↑) : ℤ → ℝ)) *ᵥ t = fun i ↦ (v i : ℝ) * p := by
@@ -189,7 +191,8 @@ theorem ptsOfPeriod_generalLinearGroup_smul_eq_ker (A : GL ι ℤ) (n : ℕ) :
 
 variable {p} in
 /-- A periodic point of period {lean}`n` of $`x \mapsto A \cdot x` lies in the kernel of the map of
-the torus induced by $`1 - A^n`, the domain of its torsion label `Matrix.torsionLabel`. -/
+the torus induced by $`1 - A^n`, the domain of its torsion label
+{name (scope := "TauCeti.Dynamics.TorusAutomorphism.Torsion.Basic")}`Matrix.torsionLabel`. -/
 theorem mem_ker_smulVecHom_of_isPeriodicPt {A : GL ι ℤ} {n : ℕ} {x : ι → AddCircle p}
     (hx : IsPeriodicPt (fun x ↦ A • x) n x) :
     x ∈ ((1 - (A : Matrix ι ι ℤ) ^ n).smulVecHom (AddCircle p) :
@@ -348,10 +351,11 @@ private theorem intCast_finsum_sign_det_id_sub_fixedPointDerivative_iterate (A :
 /-- *The dynamical zeta function of a linear map of the two-torus.* Let
 $`A \in \operatorname{GL}(2, \mathbb{Z})` act on the torus {lean}`Fin 2 → AddCircle p` by
 $`\varphi(x) = A \cdot x`. Its dynamical zeta function
-`ζ = exp (∑ₙ (∑_{φⁿ x = x} sgn det (1 - dφⁿ_x)) tⁿ / n)`, built from the fixed points of the
-iterates and their Lefschetz signs, is the homological zeta function
+$`\zeta = \exp\left(\sum_n \Big(\sum_{\varphi^n x = x} \operatorname{sgn} \det (1 - d\varphi^n_x)\Big) t^n / n\right)`,
+built from the fixed points of the iterates and their Lefschetz signs, is the homological zeta
+function
 
-`ζ = det (1 - t A) / ((1 - t) (1 - det A t))`,
+$`\zeta = \det (1 - t A) / ((1 - t)(1 - \det A \, t))`,
 
 stated without inverses. The three factors are the actions of $`\varphi` on $`H_1`, $`H_0` and
 $`H_2` of the torus. No hypothesis on {lean}`A` is needed: when an iterate is degenerate,
@@ -387,7 +391,7 @@ theorem subst_exp_finsum_sign_det_id_sub_fixedPointDerivative_iterate_generalLin
 
 /-- *The coefficients of the dynamical zeta function of an area-preserving linear map of the
 two-torus.* For $`A \in \operatorname{SL}(2, \mathbb{Z})` acting on the torus and $`n \ne 0`, the
-coefficient of $`t^n` in the dynamical zeta function is `n det (1 - A)`. In particular, when
+coefficient of $`t^n` in the dynamical zeta function is $`n \det (1 - A)`. In particular, when
 $`\det (1 - A) = 0`, as for the identity of the torus, whose fixed points are all degenerate, the
 zeta function is $`1`. -/
 theorem coeff_subst_exp_finsum_sign_det_id_sub_fixedPointDerivative_iterate_generalLinearGroup_smul
@@ -415,8 +419,9 @@ variable (p : ℝ) [Fact (0 < p)] {ι : Type} [Fintype ι] [DecidableEq ι]
 $`A \in \operatorname{GL}(\iota, \mathbb{Z})` acting on the torus {lean}`ι → AddCircle p` by
 $`\varphi(x) = A \cdot x` and a field {lean}`k` of characteristic zero, the signed count of the
 fixed points of the {lean}`n`-th iterate $`\varphi^n`, each with its Lefschetz sign
-`sgn det (1 - dφⁿ_x)`, is the Lefschetz number of $`\varphi^n`: both are $`\det (1 - A^n)`. No
-nondegeneracy is needed: when $`\det (1 - A^n) = 0`, every sign is $`0` and both sides vanish. -/
+$`\operatorname{sgn} \det (1 - d\varphi^n_x)`, is the Lefschetz number of $`\varphi^n`: both are
+$`\det (1 - A^n)`. No nondegeneracy is needed: when $`\det (1 - A^n) = 0`, every sign is $`0` and
+both sides vanish. -/
 theorem
     finsum_sign_det_id_sub_fixedPointDerivative_iterate_generalLinearGroup_smul_eq_lefschetzNumber
     (k : Type) [Field k] [CharZero k] (A : GL ι ℤ) (n : ℕ) :
@@ -438,8 +443,9 @@ theorem
 /-- *The Lefschetz zeta function of a toral automorphism is its dynamical zeta function.* For
 $`A \in \operatorname{GL}(\iota, \mathbb{Z})` acting on the torus {lean}`ι → AddCircle p` by
 $`\varphi(x) = A \cdot x` and a field {lean}`k` of characteristic zero, the Lefschetz zeta function
-`exp (∑ₙ L(φⁿ) tⁿ / n)` of $`\varphi` is `exp (∑ₙ (∑_{φⁿ x = x} sgn det (1 - dφⁿ_x)) tⁿ / n)`, built
-from the fixed points of the iterates of $`\varphi` and their Lefschetz signs. -/
+$`\exp\left(\sum_n L(\varphi^n) t^n / n\right)` of $`\varphi` is
+$`\exp\left(\sum_n \Big(\sum_{\varphi^n x = x} \operatorname{sgn} \det (1 - d\varphi^n_x)\Big) t^n / n\right)`,
+built from the fixed points of the iterates of $`\varphi` and their Lefschetz signs. -/
 theorem
     lefschetzZeta_generalLinearGroup_smul_eq_subst_exp_finsum_sign_det_id_sub_fixedPointDerivative
     (k : Type) [Field k] [Algebra ℚ k] (A : GL ι ℤ) :

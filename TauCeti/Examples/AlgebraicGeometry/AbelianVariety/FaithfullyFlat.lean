@@ -8,15 +8,18 @@ module
 public import TauCeti.AlgebraicGeometry.AbelianVariety.FaithfullyFlat
 public import TauCeti.AlgebraicGeometry.AbelianVariety.Product
 
+set_option doc.verso true
+
 /-!
 # Tests for faithful flatness of surjective homomorphisms of abelian varieties
 
 * The identity of an abelian variety is faithfully flat; this includes the abelian variety
-  `Spec K` of dimension zero.
-* For abelian varieties `A` and `B`, the projection `A × B ⟶ A` is faithfully flat. It is
-  surjective because the homomorphism `a ↦ (a, 0)` is a section of it, so
-  `AbelianVariety.flat_of_surjective` applies although `A × B` and `A` have different
-  dimensions when `B` has positive dimension.
+  $`\operatorname{Spec} K` of dimension zero.
+* For abelian varieties $`A` and $`B`, the projection $`A \times B \longrightarrow A` is faithfully
+  flat. It is surjective because the homomorphism $`a \mapsto (a, 0)` is a section of it, so
+  {name (full := TauCeti.AlgebraicGeometry.AbelianVariety.flat_of_surjective)}`AbelianVariety.flat_of_surjective`
+  applies although $`A \times B` and $`A` have different dimensions when $`B` has positive
+  dimension.
 -/
 
 public section

@@ -6,18 +6,23 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Fourier.PaleyWiener
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for Paley–Wiener functions
 
-* *The indicator density.* For `φ = 1_{[-t, t]}` the Paley–Wiener function is `2 sin(tz)/z`
-  (`TauCeti.paleyWienerFunction_one`), and Plancherel's identity
-  `‖F‖²_{L²(ℝ)} = 2π ‖φ‖²_{L²(-t, t)} = 2π · 2t` becomes the classical integral
-  `∫_ℝ (sin(tx)/x)² dx = πt` (`integral_sin_mul_div_sq`).
-* *The trivial interval.* `PW_0 = {0}` (`TauCeti.paleyWienerFunction_zero_left`).
-* *The kernel on the real line.* For real `λ` the reproducing kernel at `λ` is
-  `k_t(λ, λ) = t/π` (`TauCeti.paleyWienerKernel_ofReal_self`), so `‖k_t(λ, ·)‖²_{L²(ℝ)} = t/π`
-  for `t ≥ 0` (`TauCeti.integral_norm_paleyWienerKernel_ofReal_sq`).
+* _The indicator density._ For $`\varphi = 1_{[-t, t]}` the Paley–Wiener function is $`2 \sin(tz)/z`
+  ({name}`TauCeti.paleyWienerFunction_one`), and Plancherel's identity
+  $`\|F\|^2_{L^2(\mathbb{R})} = 2\pi \|\varphi\|^2_{L^2(-t, t)} = 2\pi \cdot 2t` becomes the
+  classical integral $`\int_{\mathbb{R}} (\sin(tx)/x)^2 \, dx = \pi t`
+  ({forward (full := TauCeti.Examples.PaleyWiener.integral_sin_mul_div_sq)}`integral_sin_mul_div_sq`).
+* _The trivial interval._ $`PW_0 = \{0\}` ({name}`TauCeti.paleyWienerFunction_zero_left`).
+* _The kernel on the real line._ For real $`\lambda` the reproducing kernel at $`\lambda` is
+  $`k_t(\lambda, \lambda) = t/\pi` ({name}`TauCeti.paleyWienerKernel_ofReal_self`), so
+  $`\|k_t(\lambda, \cdot)\|^2_{L^2(\mathbb{R})} = t/\pi` for $`t \ge 0`
+  ({name}`TauCeti.integral_norm_paleyWienerKernel_ofReal_sq`).
 -/
 
 public section
@@ -27,8 +32,8 @@ open scoped ComplexConjugate Real
 
 namespace TauCeti.Examples.PaleyWiener
 
-/-- **The indicator density.** Plancherel's identity for the Paley–Wiener function `2 sin(tz)/z`
-of `φ = 1_{[-t, t]}` gives `∫_ℝ (sin(tx)/x)² dx = πt`. -/
+/-- *The indicator density.* Plancherel's identity for the Paley–Wiener function $`2 \sin(tz)/z`
+of $`\varphi = 1_{[-t, t]}` gives $`\int_{\mathbb{R}} (\sin(tx)/x)^2 \, dx = \pi t`. -/
 theorem integral_sin_mul_div_sq {t : ℝ} (ht : 0 ≤ t) :
     ∫ x : ℝ, (Real.sin (t * x) / x) ^ 2 = π * t := by
   have h := integral_norm_paleyWienerFunction_sq ht (φ := 1) (memLp_const 1)

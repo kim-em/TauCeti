@@ -7,19 +7,21 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.Polar.NewtonSchulz
 
+set_option doc.verso true
+
 /-!
 # Checks: odd polynomial steps of Newton–Schulz type on linear maps
 
-These checks pin down the conventions of `TauCeti.oddStep`.
+These checks pin down the conventions of {name}`TauCeti.oddStep`.
 
-* On `ℝ`, the cubic Newton–Schulz step sends `X = 2` to `-1 = g(2)`, and a second step stays at
-  `-1 = g(-1)`: the scalar values may become negative.
-* That first step changes the polar factor from `1` to `-1`, since `g(2) < 0`; the positivity
-  hypothesis of `TauCeti.polarFactor_oddStep_iterate` cannot be dropped.
-* The coefficient tuple `(1)` gives the identity step.
-* A step with three coefficients is `a X + b (X X†) X + c (X X†)² X`, the form in which the Muon
-  step is usually written.
-* The iterates of the zero map are zero, as is the spectral form `U p^[k](|X|)` at `X = 0`.
+* On $`\mathbb{R}`, the cubic Newton–Schulz step sends $`X = 2` to $`-1 = g(2)`, and a second step
+  stays at $`-1 = g(-1)`: the scalar values may become negative.
+* That first step changes the polar factor from $`1` to $`-1`, since $`g(2) < 0`; the positivity
+  hypothesis of {name}`TauCeti.polarFactor_oddStep_iterate` cannot be dropped.
+* The coefficient tuple $`(1)` gives the identity step.
+* A step with three coefficients is $`a X + b (X X^\dagger) X + c (X X^\dagger)^2 X`, the form in
+  which the Muon step is usually written.
+* The iterates of the zero map are zero, as is the spectral form $`U p^k(|X|)` at $`X = 0`.
 -/
 
 public section
@@ -28,7 +30,7 @@ open LinearMap Module.End TauCeti
 
 namespace TauCeti.Examples.NewtonSchulzStep
 
-/-- On `ℝ`, the cubic step sends `X = 2` to `g(2) = (3 · 2 - 2³)/2 = -1`. -/
+/-- On $`\mathbb{R}`, the cubic step sends $`X = 2` to $`g(2) = (3 \cdot 2 - 2^3)/2 = -1`. -/
 theorem oddStep_cubicCoeffs_two :
     oddStep cubicCoeffs ((2 : ℝ) • (1 : ℝ →ₗ[ℝ] ℝ)) = -1 := by
   ext

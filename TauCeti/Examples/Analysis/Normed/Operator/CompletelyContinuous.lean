@@ -7,15 +7,17 @@ module
 
 public import TauCeti.Analysis.Normed.Operator.CompletelyContinuous
 
+set_option doc.verso true
+
 /-!
 # Checks for the lattice criterion of complete continuity
 
-The criterion `ContinuousLinearMap.isCompletelyContinuous_iff_forall_mapsTo` characterizes complete
-continuity by finite-rank approximation on a bounded neighbourhood `M₀` of zero, up to an
+The criterion {name}`ContinuousLinearMap.isCompletelyContinuous_iff_forall_mapsTo` characterizes
+complete continuity by finite-rank approximation on a bounded neighbourhood $`M_0` of zero, up to an
 arbitrary neighbourhood of zero in the target. We test it on the zero map, on the identity of the
-scalar line with its closed unit ball, and after replacing `M₀` by a nonzero multiple `c • M₀`.
-As a negative control, the identity of a complete normed space that is not finite-dimensional
-fails the criterion on its closed unit ball.
+scalar line with its closed unit ball, and after replacing $`M_0` by a nonzero multiple
+$`c \cdot M_0`. As a negative control, the identity of a complete normed space that is not
+finite-dimensional fails the criterion on its closed unit ball.
 -/
 
 public section

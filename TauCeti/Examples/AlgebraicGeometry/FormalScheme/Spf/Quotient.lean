@@ -9,13 +9,15 @@ public import TauCeti.AlgebraicGeometry.FormalScheme.Spf.Quotient
 public import TauCeti.RingTheory.AdicRing.Padic
 public import Mathlib.Topology.Instances.ZMod
 
+set_option doc.verso true
+
 /-!
 # Quotient thickenings of formal spectra: examples
 
-The nonreduced discrete ring `ℤ/4` has ideals of definition `(2)` and `(2)² = 0`.
-The coefficient `2` vanishes in the first quotient, but survives as a nonzero square-zero
+The nonreduced discrete ring $`\mathbb{Z}/4` has ideals of definition $`(2)` and $`(2)^2 = 0`.
+The coefficient $`2` vanishes in the first quotient, but survives as a nonzero square-zero
 coefficient in the second. These examples also check quotient inclusions over a field,
-the zero ring, and the nondiscrete ring of `p`-adic integers.
+the zero ring, and the nondiscrete ring of $`p`-adic integers.
 -/
 
 public section
@@ -27,7 +29,7 @@ namespace TauCeti.Examples.FormalScheme.Spf
 
 section SquareZero
 
-/-- The square-zero ideal `(2)` defines the discrete topology on `ℤ/4`. -/
+/-- The square-zero ideal $`(2)` defines the discrete topology on $`\mathbb{Z}/4`. -/
 theorem isAdic_span_two : IsAdic (Ideal.span {(2 : ZMod 4)}) := by
   rw [isAdic_iff]
   refine ⟨fun _ ↦ isOpen_discrete _, fun U hU ↦ ⟨2, ?_⟩⟩
@@ -37,7 +39,7 @@ theorem isAdic_span_two : IsAdic (Ideal.span {(2 : ZMod 4)}) := by
   rw [hsq]
   simpa using mem_of_mem_nhds hU
 
-/-- At level zero, the image of the global coefficient `2` vanishes. -/
+/-- At level zero, the image of the global coefficient $`2` vanishes. -/
 theorem quotientSheaf_square_zero :
     have := (IsAdicRing.ideal_spec (ZMod 4)).2.2
     (quotientSheafGlobalSectionsIso isAdic_span_two).hom

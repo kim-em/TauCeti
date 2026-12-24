@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Homology.Monoidal.KFlat.MapDerivedTensor.Identity
 public import TauCeti.Algebra.Homology.Monoidal.KFlat.MapDerivedTensor.Resolutions
 
+set_option doc.verso true
+
 /-!
 # The identity functor and the derived tensor comparison
 

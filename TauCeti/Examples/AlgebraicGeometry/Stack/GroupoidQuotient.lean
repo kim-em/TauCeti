@@ -9,16 +9,19 @@ public import TauCeti.AlgebraicGeometry.Stack.ActionQuotient
 public import TauCeti.CategoryTheory.Sites.Descent.Action.Gerbe
 public import TauCeti.CategoryTheory.Sites.Descent.GroupoidObject.Quotient.Action
 public import TauCeti.CategoryTheory.Sites.Descent.RelativeGerbe.Composition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quotient stacks on the big fppf site
 
-On the big fppf site of a scheme `S`, the quotient stack `[X/R]` of a groupoid object whose presheaf
-of arrows is a sheaf is a stack. For a group scheme `G` over `S` acting on an `S`-scheme `X`, the
-quotient stack of the action groupoid of the represented sheaves is equivalent to
-`CategoryTheory.Over.actionQuotient`
-(`TauCeti.GroupoidQuotientExample.equivalenceActionQuotient`).
-For a terminal `X`, this comparison transports the relative gerbe property of `[X/G] ⟶ pt`.
+On the big fppf site of a scheme $`S`, the quotient stack $`[X/R]` of a groupoid object whose
+presheaf of arrows is a sheaf is a stack. For a group scheme $`G` over $`S` acting on an $`S`-scheme
+$`X`, the quotient stack of the action groupoid of the represented sheaves is equivalent to
+{name}`CategoryTheory.Over.actionQuotient`
+({forward}`TauCeti.GroupoidQuotientExample.equivalenceActionQuotient`). For a terminal $`X`, this
+comparison transports the relative gerbe property of $`[X/G] \longrightarrow pt`.
 -/
 
 public noncomputable section
@@ -41,9 +44,9 @@ example (G : TauCeti.CategoryTheory.GroupoidObject.{u} (Over S))
   have := TauCeti.CategoryTheory.GroupoidObject.isPrestack_toPseudofunctor.{u + 1} hR
   inferInstance
 
-/-- For a group scheme `G` over `S` acting on an `S`-scheme `X`, the quotient stack of the action
-groupoid of the represented sheaves is equivalent to the fppf quotient stack
-`CategoryTheory.Over.actionQuotient`. -/
+/-- For a group scheme {lean}`G` over {lean}`S` acting on an {lean}`S`-scheme {lean}`X`, the
+quotient stack of the action groupoid of the represented sheaves is equivalent to the fppf quotient
+stack {name}`CategoryTheory.Over.actionQuotient`. -/
 def equivalenceActionQuotient (G : Grp (Over S)) (X : Over S) [ModObj G.X X] :
     Bicategory.Equivalence
       (Stack.quotient (Scheme.fppfTopology.over S)

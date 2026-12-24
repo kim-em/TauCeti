@@ -11,32 +11,41 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A worked CROWN certificate for a two-neuron ReLU network
 
-Let `f x = W₂ *ᵥ relu (W₁ *ᵥ x)` be the network with `W₁ = [[1, 0], [1, 1]]` and
-`W₂ = [[1, -1], [0, 0]]`. At `x₀ = (1, -1)` the logits are `(1, 0)`, so `f` predicts the class
-`0` with margin `1`. Consider the box `Set.Icc (x₀ - ε) (x₀ + ε)`, which for `0 ≤ ε` is the closed
-`ℓ∞` ball of radius `ε` about `x₀`; for `ε < 0` it is empty, and any certificate on it is vacuous.
+Let $`f(x) = W_2 \operatorname{relu}(W_1 x)` be the network with $`W_1 = [[1, 0], [1, 1]]` and
+$`W_2 = [[1, -1], [0, 0]]`. At $`x_0 = (1, -1)` the logits are $`(1, 0)`, so $`f` predicts the class
+$`0` with margin $`1`. Consider the box $`[x_0 - \varepsilon, x_0 + \varepsilon]`, that is
+{name}`Set.Icc` of $`x_0 - \varepsilon` and $`x_0 + \varepsilon`,, which for $`0 \le \varepsilon` is
+the closed $`\ell^\infty` ball of radius $`\varepsilon` about $`x_0`; for $`\varepsilon < 0` it is
+empty, and any certificate on it is vacuous.
 
-For `0 < ε ≤ 1` the interval bounds of the pre-activations on the box are `[1 - ε, 1 + ε]` and
-`[-2ε, 2ε]`: the first hidden neuron is active and the second is unstable. The output
-coefficients of the gap `f x 0 - f x 1` on the hidden neurons are `(1, -1)`, so the second neuron
-is relaxed by its upper chord, of slope `1 / 2`. The CROWN lower bound of the gap is then the
-affine function `x ↦ (1/2, -1/2) ⬝ᵥ x - ε`, whatever the lower slopes, and its least value on the
-box is `1 - 2ε`. So CROWN certifies the box for every `0 < ε < 1 / 2`, while for
-`1 / 2 ≤ ε ≤ 1` the least value is not positive and CROWN gives no certificate.
+For $`0 < \varepsilon \le 1` the interval bounds of the pre-activations on the box are
+$`[1 - \varepsilon, 1 + \varepsilon]` and $`[-2\varepsilon, 2\varepsilon]`: the first hidden neuron
+is active and the second is unstable. The output coefficients of the gap $`f(x)_0 - f(x)_1` on the
+hidden neurons are $`(1, -1)`, so the second neuron is relaxed by its upper chord, of slope
+$`1 / 2`. The CROWN lower bound of the gap is then the affine function
+$`x \mapsto (1/2, -1/2) \cdot x - \varepsilon`, whatever the lower slopes, and its least value on
+the box is $`1 - 2\varepsilon`. So CROWN certifies the box for every $`0 < \varepsilon < 1 / 2`,
+while for $`1 / 2 \le \varepsilon \le 1` the least value is not positive and CROWN gives no
+certificate.
 
 The pre-activation and CROWN computations hold over every linearly ordered field; the
-certificate is stated over `ℝ`.
+certificate is stated over $`\mathbb{R}`.
 
 ## Main declarations
 
-* `TauCeti.Examples.Crown.ibpAffine_eq`: the interval bounds of the pre-activations.
-* `TauCeti.Examples.Crown.crownBound_eq`: the CROWN lower bound of the gap.
-* `TauCeti.Examples.Crown.isLeast_crownBound`: its least value `1 - 2ε` on the box.
-* `TauCeti.Examples.Crown.certifiedOn_Icc`: the certificate on the box for `ε < 1 / 2`.
+* {forward}`TauCeti.Examples.Crown.ibpAffine_eq`: the interval bounds of the pre-activations.
+* {forward}`TauCeti.Examples.Crown.crownBound_eq`: the CROWN lower bound of the gap.
+* {forward}`TauCeti.Examples.Crown.isLeast_crownBound`: its least value $`1 - 2\varepsilon` on the
+  box.
+* {forward}`TauCeti.Examples.Crown.certifiedOn_Icc`: the certificate on the box for
+  $`\varepsilon < 1 / 2`.
 
 ## References
 
@@ -52,10 +61,11 @@ namespace TauCeti.Examples.Crown
 
 variable {𝕜 : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
 
-/-- For the first layer `W₁ = [[1, 0], [1, 1]]` with zero bias, the interval bounds of the
-pre-activations on the box `Icc ((1, -1) - ε) ((1, -1) + ε)` are `[1 - ε, 1 + ε]` and
-`[-2ε, 2ε]`. For `0 ≤ ε` this box is the closed `ℓ∞` ball of radius `ε` about `(1, -1)`; for
-`ε < 0` it is empty. -/
+/-- For the first layer $`W_1 = [[1, 0], [1, 1]]` with zero bias, the interval bounds of the
+pre-activations on the box {forward_lean}`Icc ((1, -1) - ε) ((1, -1) + ε)` are
+$`[1 - \varepsilon, 1 + \varepsilon]` and $`[-2\varepsilon, 2\varepsilon]`. For $`0 \le \varepsilon`
+this box is the closed $`\ell^\infty` ball of radius {lean}`ε` about $`(1, -1)`; for
+$`\varepsilon < 0` it is empty. -/
 theorem ibpAffine_eq (ε : 𝕜) :
     ibpAffine !![1, 0; 1, 1] 0 (![1, -1] - Function.const _ ε) (![1, -1] + Function.const _ ε) =
       (![1 - ε, -(2 * ε)], ![1 + ε, 2 * ε]) := by
@@ -63,10 +73,11 @@ theorem ibpAffine_eq (ε : 𝕜) :
     simp [ibpAffine_fst, ibpAffine_snd, mulVec, dotProduct, Fin.sum_univ_two, vecHead, vecTail] <;>
       ring
 
-/-- For `0 < ε ≤ 1`, the CROWN lower bound of the gap `f x 0 - f x 1` of the network
-`f x = W₂ *ᵥ relu (W₁ *ᵥ x)` with `W₁ = [[1, 0], [1, 1]]` and `W₂ = [[1, -1], [0, 0]]`, for the
-pre-activation bounds `[1 - ε, 1 + ε]` and `[-2ε, 2ε]`, has the slope `(1/2, -1/2)` and the offset
-`-ε`, whatever the lower slopes `α`. -/
+/-- For $`0 < \varepsilon \le 1`, the CROWN lower bound of the gap $`f(x)_0 - f(x)_1` of the network
+$`f(x) = W_2 \operatorname{relu}(W_1 x)` with $`W_1 = [[1, 0], [1, 1]]` and
+$`W_2 = [[1, -1], [0, 0]]`, for the pre-activation bounds $`[1 - \varepsilon, 1 + \varepsilon]` and
+$`[-2\varepsilon, 2\varepsilon]`, has the slope $`(1/2, -1/2)` and the offset $`-\varepsilon`,
+whatever the lower slopes {lean}`α`. -/
 theorem crownBound_eq {ε : 𝕜} (hε : 0 < ε) (hε₁ : ε ≤ 1) (α : Fin 2 → 𝕜) :
     crownBound !![1, 0; 1, 1] 0 !![1, -1; 0, 0] 0 (Pi.single 0 1 - Pi.single 1 1)
       ![1 - ε, -(2 * ε)] ![1 + ε, 2 * ε] α = (![1 / 2, -1 / 2], -ε) := by
@@ -85,10 +96,11 @@ theorem crownBound_eq {ε : 𝕜} (hε : 0 < ε) (hε₁ : ε ≤ 1) (α : Fin 2
       norm_num
   · simp [crownBound_snd, ha, h₁, h₂, dotProduct, Fin.sum_univ_two]
 
-/-- For `0 < ε ≤ 1`, the least value on the box of radius `ε` about `(1, -1)` of the CROWN lower
-bound of the gap `f x 0 - f x 1` of the network `f x = W₂ *ᵥ relu (W₁ *ᵥ x)` with
-`W₁ = [[1, 0], [1, 1]]` and `W₂ = [[1, -1], [0, 0]]` is `1 - 2ε`. It is positive exactly when
-`ε < 1 / 2`. -/
+/-- For $`0 < \varepsilon \le 1`, the least value on the box of radius {lean}`ε` about $`(1, -1)` of
+the CROWN lower bound of the gap $`f(x)_0 - f(x)_1` of the network
+$`f(x) = W_2 \operatorname{relu}(W_1 x)` with $`W_1 = [[1, 0], [1, 1]]` and
+$`W_2 = [[1, -1], [0, 0]]` is $`1 - 2\varepsilon`. It is positive exactly when
+$`\varepsilon < 1 / 2`. -/
 theorem isLeast_crownBound {ε : 𝕜} (hε : 0 < ε) (hε₁ : ε ≤ 1) (α : Fin 2 → 𝕜) :
     IsLeast ((fun x ↦
         (crownBound !![1, 0; 1, 1] 0 !![1, -1; 0, 0] 0 (Pi.single 0 1 - Pi.single 1 1)
@@ -107,10 +119,12 @@ theorem isLeast_crownBound {ε : 𝕜} (hε : 0 < ε) (hε₁ : ε ≤ 1) (α : 
   rw [image_image, hv, id_eq, show (1 : 𝕜) - ε + -ε = 1 - 2 * ε by ring] at h
   exact h
 
-/-- **The CROWN certificate.** For `ε < 1 / 2`, the network `f x = W₂ *ᵥ relu (W₁ *ᵥ x)` with
-`W₁ = [[1, 0], [1, 1]]` and `W₂ = [[1, -1], [0, 0]]` is certified with class `0` on the box
-`Icc ((1, -1) - ε) ((1, -1) + ε)`, by its CROWN lower bound. For `0 ≤ ε` this box is the closed
-`ℓ∞` ball of radius `ε` about `(1, -1)`; for `ε < 0` it is empty and the certificate is vacuous. -/
+/-- *The CROWN certificate.* For $`\varepsilon < 1 / 2`, the network
+$`f(x) = W_2 \operatorname{relu}(W_1 x)` with $`W_1 = [[1, 0], [1, 1]]` and
+$`W_2 = [[1, -1], [0, 0]]` is certified with class $`0` on the box
+{forward_lean}`Icc ((1, -1) - ε) ((1, -1) + ε)`, by its CROWN lower bound. For $`0 \le \varepsilon`
+this box is the closed $`\ell^\infty` ball of radius {lean}`ε` about $`(1, -1)`; for
+$`\varepsilon < 0` it is empty and the certificate is vacuous. -/
 theorem certifiedOn_Icc {ε : ℝ} (hε : ε < 1 / 2) :
     CertifiedOn (fun x ↦ !![(1 : ℝ), -1; 0, 0] *ᵥ fun p ↦ max 0 ((!![(1 : ℝ), 0; 1, 1] *ᵥ x) p))
       (Icc (![1, -1] - Function.const _ ε) (![1, -1] + Function.const _ ε)) 0 := by

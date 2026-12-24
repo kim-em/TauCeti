@@ -10,28 +10,45 @@ public import Mathlib.Algebra.MvPolynomial.Variables
 public import Mathlib.RingTheory.MvPolynomial.Ideal
 public import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.SupportedKernel.Basic
 public import TauCeti.AlgebraicGeometry.Modules.Tilde.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A witness outside the quasi-compact regime of strict transforms
 
-Let `k` be a commutative ring, `A = k[x_0, x_1, …]`, `I = (x_0, x_1, …)`,
-`B = A/(x_j^{j+2} : j ≥ 0)`, `S = Spec A` and `U = S ∖ V(I)`, the union of the basic opens
-`D(x_j)`. Then:
+Let $`k` be a commutative ring, $`A = k[x_0, x_1, \ldots]`, $`I = (x_0, x_1, \ldots)`,
+$`B = A/(x_j^{j+2} : j \ge 0)`, $`S = \operatorname{Spec} A` and $`U = S \setminus V(I)`, the union
+of the basic opens $`D(x_j)`. Then:
 
-* `U` is dense in `S`, a witness for the identity modification (`dense_U`), since `x_0` is a
-  non-zero-divisor; but for `k ≠ 0` the inclusion `U ⟶ S` is not quasi-compact
-  (`not_quasiCompact_ι`): finitely many `D(x_j)` with `j ≤ N` miss a prime containing
-  `x_0, …, x_N`, which lies in `D(x_{N+1})`.
-* Every section of `B~` vanishes on `U`, since `x_j^{j+2}` kills `B` and some `x_j` is invertible
-  at each point of `U`: every section of `B~` lies in the supported kernel of `B~` along `U`
-  (`mem_range_supportedKernelι_app`).
-* `B` has no `I`-power torsion (`primaryComponent_eq_bot`): for a class `b ≠ 0` and any `n`, a
-  variable `x_j` not occurring in a representative of `b`, with `j + 2 > n`, has `x_j^n b ≠ 0`.
+* {forward (full := TauCeti.StrictTransformNonQuasiCompactExample.U)}`U` is dense in $`S`, a witness
+  for the identity modification
+  ({forward (full := TauCeti.StrictTransformNonQuasiCompactExample.dense_U)}`dense_U`), since $`x_0`
+  is a non-zero-divisor; but for $`k \ne 0` the inclusion $`U \longrightarrow S` is not
+  quasi-compact
+  ({forward (full := TauCeti.StrictTransformNonQuasiCompactExample.not_quasiCompact_ι)}`not_quasiCompact_ι`):
+  finitely many $`D(x_j)` with $`j \le N` miss a prime containing $`x_0, \ldots, x_N`, which lies in
+  $`D(x_{N+1})`.
+* Every section of $`\widetilde{B}` vanishes on
+  {forward (full := TauCeti.StrictTransformNonQuasiCompactExample.U)}`U`, since $`x_j^{j+2}` kills
+  {forward (full := TauCeti.StrictTransformNonQuasiCompactExample.B)}`B` and some $`x_j` is
+  invertible at each point of
+  {forward (full := TauCeti.StrictTransformNonQuasiCompactExample.U)}`U`: every section of
+  $`\widetilde{B}` lies in the supported kernel of $`\widetilde{B}` along
+  {forward (full := TauCeti.StrictTransformNonQuasiCompactExample.U)}`U`
+  ({forward (full := TauCeti.StrictTransformNonQuasiCompactExample.mem_range_supportedKernelι_app)}`mem_range_supportedKernelι_app`).
+* {forward (full := TauCeti.StrictTransformNonQuasiCompactExample.B)}`B` has no
+  {forward (full := TauCeti.StrictTransformNonQuasiCompactExample.I)}`I`-power torsion
+  ({forward (full := TauCeti.StrictTransformNonQuasiCompactExample.primaryComponent_eq_bot)}`primaryComponent_eq_bot`):
+  for a class $`b \ne 0` and any $`n`, a variable $`x_j` not occurring in a representative of $`b`,
+  with $`j + 2 > n`, has $`x_j^n b \ne 0`.
 
-So membership in the supported kernel along `U` is not membership in the `I`-power torsion for
-this witness: their comparison
-(`AlgebraicGeometry.Scheme.Modules.mem_range_supportedKernelι_app_iff_mem_primaryComponent`) needs a
-quasi-compact open.
+So membership in the supported kernel along
+{forward (full := TauCeti.StrictTransformNonQuasiCompactExample.U)}`U` is not membership in the
+{forward (full := TauCeti.StrictTransformNonQuasiCompactExample.I)}`I`-power torsion for this
+witness: their comparison
+({name}`AlgebraicGeometry.Scheme.Modules.mem_range_supportedKernelι_app_iff_mem_primaryComponent`)
+needs a quasi-compact open.
 -/
 
 public section
@@ -48,14 +65,15 @@ section CommSemiring
 
 variable (k : Type u) [CommSemiring k]
 
-/-- The ideal `(x_j^{j+2} : j ≥ 0)` of `k[x_0, x_1, …]`. -/
+/-- The ideal $`(x_j^{j+2} : j \ge 0)` of $`k[x_0, x_1, \ldots]`. -/
 noncomputable abbrev J : Ideal (MvPolynomial ℕ k) :=
   Ideal.span ((fun s ↦ monomial s (1 : k)) '' Set.range fun j : ℕ ↦ Finsupp.single j (j + 2))
 
-/-- The ideal `I = (x_0, x_1, …)`. -/
+/-- The ideal $`I = (x_0, x_1, \ldots)`. -/
 noncomputable abbrev I : Ideal (MvPolynomial ℕ k) := Ideal.span (Set.range X)
 
-/-- If `p ∉ (x_j^{j+2} : j ≥ 0)`, then for every `n` some `x_j^n p` is still outside. -/
+/-- If $`p \notin (x_j^{j+2} : j \ge 0)`, then for every {lean}`n` some $`x_j^n p` is still outside.
+-/
 private theorem X_pow_mul_notMem {p : MvPolynomial ℕ k} (hp : p ∉ J k) (n : ℕ) :
     ∃ j, X j ^ n * p ∉ J k := by
   rw [mem_ideal_span_monomial_image] at hp
@@ -86,16 +104,16 @@ end CommSemiring
 
 variable (k : Type u) [CommRing k]
 
-/-- `B = k[x_0, x_1, …]/(x_j^{j+2} : j ≥ 0)`. -/
+/-- $`B = k[x_0, x_1, \ldots]/(x_j^{j+2} : j \ge 0)`. -/
 abbrev B : Type u := MvPolynomial ℕ k ⧸ J k
 
-/-- The `k[x_0, x_1, …]`-action on `B` is multiplication of representatives. -/
+/-- The $`k[x_0, x_1, \ldots]`-action on {name}`B` is multiplication of representatives. -/
 private theorem smul_mk (a q : MvPolynomial ℕ k) :
     a • (Ideal.Quotient.mk (J k) q : B k) = Ideal.Quotient.mk (J k) (a * q) := by
   rw [← Ideal.Quotient.mk_eq_mk, ← Submodule.Quotient.mk_smul, smul_eq_mul,
     Ideal.Quotient.mk_eq_mk]
 
-/-- **`B` has no `I`-power torsion.** -/
+/-- *{name}`B` has no {name}`I`-power torsion.* -/
 theorem primaryComponent_eq_bot : (I k).primaryComponent (B k) = ⊥ := by
   refine eq_bot_iff.2 fun b hb ↦ ?_
   obtain ⟨n, hn⟩ := (Ideal.primaryComponent_mem _ _ b).1 hb
@@ -108,15 +126,16 @@ theorem primaryComponent_eq_bot : (I k).primaryComponent (B k) = ⊥ := by
   rw [smul_mk, Ideal.Quotient.eq_zero_iff_mem] at h
   exact hj h
 
-/-- `B` as a module over `A = k[x_0, x_1, …]`. -/
+/-- {name}`B` as a module over $`A = k[x_0, x_1, \ldots]`. -/
 noncomputable abbrev Bmod : ModuleCat.{u} (CommRingCat.of (MvPolynomial ℕ k)) :=
   ModuleCat.of _ (B k)
 
-/-- The open `U = Spec A ∖ V(I)`, the union of the basic opens `D(x_j)`. -/
+/-- The open $`U = \operatorname{Spec} A \setminus V(I)`, the union of the basic opens $`D(x_j)`. -/
 noncomputable abbrev U : (Spec (CommRingCat.of (MvPolynomial ℕ k))).Opens :=
   ⨆ j : ℕ, PrimeSpectrum.basicOpen (X j : MvPolynomial ℕ k)
 
-/-- `U` is dense in `Spec A`, so it is a witness for the identity modification. -/
+/-- {name}`U` is dense in $`\operatorname{Spec} A`, so it is a witness for the identity
+modification. -/
 theorem dense_U : Dense (U k : Set (Spec (CommRingCat.of (MvPolynomial ℕ k)))) := by
   refine (PrimeSpectrum.isTopologicalBasis_basic_opens (R := MvPolynomial ℕ k)).dense_iff.2 ?_
   rintro _ ⟨f, rfl⟩ hf
@@ -128,14 +147,14 @@ theorem dense_U : Dense (U k : Set (Spec (CommRingCat.of (MvPolynomial ℕ k))))
   rw [PrimeSpectrum.basicOpen_mul] at hp
   exact ⟨p, hp.1, TopologicalSpace.Opens.mem_iSup.2 ⟨0, hp.2⟩⟩
 
-/-- `x_j^{j+2}` kills `B`. -/
+/-- $`x_j^{j+2}` kills {name}`B`. -/
 private theorem X_pow_smul_eq_zero (j : ℕ) (b : Bmod k) :
     (X j ^ (j + 2) : MvPolynomial ℕ k) • b = 0 := by
   obtain ⟨q, rfl⟩ := Ideal.Quotient.mk_surjective (b : B k)
   rw [smul_mk, Ideal.Quotient.eq_zero_iff_mem, X_pow_eq_monomial]
   exact Ideal.mul_mem_right _ _ (Ideal.subset_span ⟨_, ⟨j, rfl⟩, rfl⟩)
 
-/-- The sections of `B~` over any open inside `U` vanish. -/
+/-- The sections of $`\widetilde{B}` over any open inside {name}`U` vanish. -/
 theorem subsingleton_tilde_of_le {W : (Spec (CommRingCat.of (MvPolynomial ℕ k))).Opens}
     (hW : W ≤ U k) : Subsingleton Γ(tilde (Bmod k), W) := by
   refine ⟨fun s t ↦ Subtype.ext (funext fun p ↦ ?_)⟩
@@ -147,8 +166,8 @@ theorem subsingleton_tilde_of_le {W : (Spec (CommRingCat.of (MvPolynomial ℕ k)
           (p.val.isPrime.mem_of_pow_mem _ h), X_pow_smul_eq_zero k j m⟩
   exact Subsingleton.elim _ _
 
-/-- **The supported kernel of `B~` along `U` is everything**: every section of `B~` vanishes on
-`U`. -/
+/-- *The supported kernel of $`\widetilde{B}` along {name}`U` is everything*: every section of
+$`\widetilde{B}` vanishes on {name}`U`. -/
 theorem mem_range_supportedKernelι_app {W : (Spec (CommRingCat.of (MvPolynomial ℕ k))).Opens}
     (s : Γ(tilde (Bmod k), W)) :
     s ∈ Set.range (((tilde (Bmod k)).supportedKernelι (U k).ι).app W) := by
@@ -157,7 +176,8 @@ theorem mem_range_supportedKernelι_app {W : (Spec (CommRingCat.of (MvPolynomial
     ((Scheme.Hom.image_le_opensRange _ _).trans (by simp))
   exact Subsingleton.elim _ _
 
-/-- **The inclusion `U ⟶ Spec A` is not quasi-compact** when `k ≠ 0`. -/
+/-- *The inclusion $`U \longrightarrow \operatorname{Spec} A` is not quasi-compact* when $`k \ne 0`.
+-/
 theorem not_quasiCompact_ι [Nontrivial k] : ¬ QuasiCompact (U k).ι := by
   intro h
   have hc : IsCompact (U k : Set (Spec (CommRingCat.of (MvPolynomial ℕ k)))) := by

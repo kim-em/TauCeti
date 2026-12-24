@@ -8,26 +8,29 @@ module
 public import TauCeti.Analysis.Convex.Sequence.FirstBreak
 public import TauCeti.Analysis.Convex.Sequence.Envelope
 
+set_option doc.verso true
+
 /-!
 # Pointwise strict inequalities do not force a first break
 
-For a sequence with finitely many finite points, such as the coefficient heights of a
-polynomial, the lower convex envelope has its first break at `j` with slope `m` as soon as `j` lies
-strictly after the first finite point `a`, and a line of slope `m` supports the points, passes
-through the points at `a` and `j`, and lies strictly below every later point
-(`TauCeti.IsLowerConvexEnvelope.isFirstBreak_iff_of_finite`). This example shows that the
+For a sequence with finitely many finite points, such as the coefficient heights of a polynomial,
+the lower convex envelope has its first break at $`j` with slope $`m` as soon as $`j` lies strictly
+after the first finite point $`a`, and a line of slope $`m` supports the points, passes through the
+points at $`a` and $`j`, and lies strictly below every later point
+({name}`TauCeti.IsLowerConvexEnvelope.isFirstBreak_iff_of_finite`). This example shows that the
 finiteness cannot be dropped.
 
-The heights `0, 0, 1/2, 1/3, 1/4, …` lie on the horizontal line of height `0` at `0` and `1`, and
-strictly above it after `1`. Since they tend to `0`, their lower convex envelope is the
-horizontal ray of height `0`, which has no first break at all.
+The heights $`0, 0, 1/2, 1/3, 1/4, \ldots` lie on the horizontal line of height $`0` at $`0` and
+$`1`, and strictly above it after $`1`. Since they tend to $`0`, their lower convex envelope is the
+horizontal ray of height $`0`, which has no first break at all.
 -/
 
 public section
 
 namespace TauCeti.FirstBreakExample
 
-/-- The heights `0, 0, 1/2, 1/3, 1/4, …`: zero at `0` and `1`, and `1 / n` at every `n ≥ 2`. -/
+/-- The heights $`0, 0, 1/2, 1/3, 1/4, \ldots`: zero at $`0` and $`1`, and $`1 / n` at every
+$`n \ge 2`. -/
 noncomputable def heights (n : ℕ) : WithTop ℝ :=
   if n ≤ 1 then 0 else (((n : ℝ)⁻¹ : ℝ) : WithTop ℝ)
 
@@ -41,13 +44,13 @@ theorem heights_def (n : ℕ) :
 /-- The height at index one is zero. -/
 @[simp] theorem heights_one : heights 1 = 0 := by simp [heights_def]
 
-/-- Every point after `1` lies strictly above the horizontal line through the points at `0` and
-`1`. -/
+/-- Every point after $`1` lies strictly above the horizontal line through the points at $`0` and
+$`1`. -/
 theorem zero_lt_heights {n : ℕ} (hn : 1 < n) : (0 : WithTop ℝ) < heights n := by
   rw [heights, ite_eq_right (not_le.mpr hn), ← WithTop.coe_zero, WithTop.coe_lt_coe]
   exact inv_pos.mpr (Nat.cast_pos.mpr (by omega))
 
-/-- The horizontal line of height `0` supports the heights. -/
+/-- The horizontal line of height $`0` supports the heights. -/
 theorem isSupportingLine_heights : IsSupportingLine heights 0 0 := by
   refine isSupportingLine_iff_forall.mpr fun n ↦ ?_
   rw [zero_mul, add_zero, WithTop.coe_zero]
@@ -55,7 +58,7 @@ theorem isSupportingLine_heights : IsSupportingLine heights 0 0 := by
   · rw [heights, ite_eq_left hn]
   · exact (zero_lt_heights hn).le
 
-/-- The lower convex envelope of the heights `0, 0, 1/2, 1/3, …` has no first break, although
+/-- The lower convex envelope of the heights $`0, 0, 1/2, 1/3, \ldots` has no first break, although
 the horizontal line through its first two points lies strictly below all later points. -/
 theorem not_isFirstBreak_lowerConvexEnvelope_heights (m : ℝ) (j : ℕ) :
     ¬IsFirstBreak (lowerConvexEnvelope heights) m j := by

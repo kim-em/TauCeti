@@ -15,30 +15,33 @@ import Mathlib.RingTheory.MvPolynomial.Basic
 import TauCeti.AlgebraicGeometry.Modules.FinitePresentation.Basic
 import TauCeti.AlgebraicGeometry.Modules.PseudoCoherent.Pullback
 
+set_option doc.verso true
+
 /-!
 # Tests for pseudo-coherent modules on schemes
 
-Free modules of finite rank and zero modules are pseudo-coherent on every scheme. Over a
-noetherian ring `R`, the sheaf on `Spec R` associated with any cyclic module `R ⧸ I` is
+Free modules of finite rank and zero modules are pseudo-coherent on every scheme. Over a noetherian
+ring $`R`, the sheaf on $`\operatorname{Spec} R` associated with any cyclic module $`R / I` is
 pseudo-coherent. Its resolution gives a finite global presentation; local resolutions on an
-arbitrary scheme give finite presentation and quasi-coherence. Conversely, a sheaf associated
-to a module that is not finitely presented cannot be pseudo-coherent.
+arbitrary scheme give finite presentation and quasi-coherence. Conversely, a sheaf associated to a
+module that is not finitely presented cannot be pseudo-coherent.
 
 Flat pullback preserves the full resolutions as well as local pseudo-coherence. In particular,
 cyclic sheaves over Noetherian rings stay pseudo-coherent after flat base change to schemes
-that need not be Noetherian. A polynomial algebra in infinitely many variables over `ℤ/4`
+that need not be Noetherian. A polynomial algebra in infinitely many variables over $`\mathbb{Z}/4`
 exercises this without requiring the target ring of the algebra map to be Noetherian.
 
-Finally, a negative-control construction over the spectrum of any local integral domain that is
-not a field (in particular, any discrete valuation ring) shows that the quasi-coherence clause
-cannot be dropped from `AlgebraicGeometry.Scheme.Modules.isPseudoCoherent_iff_forall_affineOpens`:
-the subsheaf of `𝒪_{Spec R}` vanishing on `⊤` and agreeing with `𝒪_{Spec R}` on proper opens has
-pseudo-coherent sections over every affine open, yet fails to be quasi-coherent or pseudo-coherent.
+Finally, a negative-control construction over the spectrum of any local integral domain that is not
+a field (in particular, any discrete valuation ring) shows that the quasi-coherence clause cannot be
+dropped from {name}`AlgebraicGeometry.Scheme.Modules.isPseudoCoherent_iff_forall_affineOpens`: the
+subsheaf of $`\mathcal{O}_{\operatorname{Spec} R}` vanishing on $`\top` and agreeing with
+$`\mathcal{O}_{\operatorname{Spec} R}` on proper opens has pseudo-coherent sections over every
+affine open, yet fails to be quasi-coherent or pseudo-coherent.
 
-For complexes, in any model of the derived category `D(𝒪_X)`: `𝒪_X^n[0]`, `𝒪_X[-n]` and the zero
-object are pseudo-coherent, and pseudo-coherent complexes have quasi-coherent cohomology sheaves.
-The negative control above, placed in degree zero, is neither a pseudo-coherent complex nor in
-`D_QCoh`.
+For complexes, in any model of the derived category $`D(\mathcal{O}_X)`: $`\mathcal{O}_X^n[0]`,
+$`\mathcal{O}_X[-n]` and the zero object are pseudo-coherent, and pseudo-coherent complexes have
+quasi-coherent cohomology sheaves. The negative control above, placed in degree zero, is neither a
+pseudo-coherent complex nor in $`D_{\mathrm{QCoh}}`.
 -/
 
 open CategoryTheory Limits ZeroObject
@@ -47,13 +50,13 @@ namespace AlgebraicGeometry.Scheme.Modules
 
 universe u
 
-/-- *IsPseudoCoherentSheaf_free*: on every scheme, the free module of rank `n` is
+/-- _IsPseudoCoherentSheaf_free_: on every scheme, the free module of rank `n` is
 pseudo-coherent. -/
 example (X : Scheme.{u}) (n : ℕ) :
     IsPseudoCoherent (SheafOfModules.free (R := X.ringCatSheaf) (ULift.{u} (Fin n))) :=
   isPseudoCoherent_free _
 
-/-- *IsPseudoCoherentSheaf_zero*: on every scheme, the zero module is pseudo-coherent. -/
+/-- _IsPseudoCoherentSheaf_zero_: on every scheme, the zero module is pseudo-coherent. -/
 example (X : Scheme.{u}) : IsPseudoCoherent (0 : X.Modules) :=
   .of_isZero (isZero_zero _)
 
@@ -133,7 +136,8 @@ noncomputable section
 section NegativeControl
 
 open Classical in
-/-- The presheaf submodule of `𝒪_{Spec R}` vanishing on `⊤` and equal to `⊤` on proper opens. -/
+/-- The presheaf submodule of $`\mathcal{O}_{\operatorname{Spec} R}` vanishing on $`\top` and equal
+to $`\top` on proper opens. -/
 private def nonQuasicoherentPresheafSubmodule (R : Type u) [CommRing R] :
     (SheafOfModules.unit (Spec (.of R)).ringCatSheaf).val.Submodule where
   obj W := if W.unop = ⊤ then ⊥ else ⊤
@@ -143,7 +147,8 @@ private def nonQuasicoherentPresheafSubmodule (R : Type u) [CommRing R] :
       simp [hV]
     · simp [hW]
 
-/-- Over a local ring `R`, `nonQuasicoherentPresheafSubmodule R` is a subsheaf of `𝒪_{Spec R}`. -/
+/-- Over a local ring {lean}`R`, {lean}`nonQuasicoherentPresheafSubmodule R` is a subsheaf of
+$`\mathcal{O}_{\operatorname{Spec} R}`. -/
 private def nonQuasicoherentSubmodule (R : Type u) [CommRing R] [IsLocalRing R] :
     (SheafOfModules.unit (Spec (.of R)).ringCatSheaf).Submodule where
   toSubmodule := nonQuasicoherentPresheafSubmodule R
@@ -164,12 +169,13 @@ private def nonQuasicoherentSubmodule (R : Type u) [CommRing R] [IsLocalRing R] 
         (hid s (Subsingleton.elim iVW (𝟙 ⊤) ▸ hsV))
     · simp [nonQuasicoherentPresheafSubmodule, hW]
 
-/-- The `𝒪_{Spec R}`-module underlying `nonQuasicoherentSubmodule R`. -/
+/-- The $`\mathcal{O}_{\operatorname{Spec} R}`-module underlying
+{lean}`nonQuasicoherentSubmodule R`. -/
 private abbrev nonQuasicoherentSheaf (R : Type u) [CommRing R] [IsLocalRing R] :
     (Spec (.of R)).Modules :=
   (nonQuasicoherentSubmodule R).toSheafOfModules
 
-/-- Global sections of `nonQuasicoherentSheaf R` vanish. -/
+/-- Global sections of {lean}`nonQuasicoherentSheaf R` vanish. -/
 private theorem subsingleton_sections_top_nonQuasicoherentSheaf (R : Type u) [CommRing R]
     [IsLocalRing R] : Subsingleton Γ(nonQuasicoherentSheaf R, ⊤) := by
   have hbot : (nonQuasicoherentSubmodule R).toSubmodule.obj (op ⊤) = ⊥ := by
@@ -180,8 +186,9 @@ private theorem subsingleton_sections_top_nonQuasicoherentSheaf (R : Type u) [Co
     LinearEquiv.ofEq ((nonQuasicoherentSubmodule R).toSubmodule.obj (op ⊤)) ⊥ hbot
   exact e.injective.subsingleton
 
-/-- Over any proper open `U ≠ ⊤` of `Spec R`, sections of `nonQuasicoherentSheaf R` are
-`Γ(Spec R, U)`-linearly equivalent to `Γ(Spec R, U)`. -/
+/-- Over any proper open $`U \ne \top` of $`\operatorname{Spec} R`, sections of
+{lean}`nonQuasicoherentSheaf R` are $`\Gamma(\operatorname{Spec} R, U)`-linearly equivalent to
+$`\Gamma(\operatorname{Spec} R, U)`. -/
 private def sectionsEquivOfNeTop_nonQuasicoherentSheaf (R : Type u) [CommRing R] [IsLocalRing R]
     {U : (Spec (.of R)).Opens} (hU : U ≠ ⊤) :
     Γ(nonQuasicoherentSheaf R, U) ≃ₗ[Γ(Spec (.of R), U)] Γ(Spec (.of R), U) :=
@@ -189,7 +196,8 @@ private def sectionsEquivOfNeTop_nonQuasicoherentSheaf (R : Type u) [CommRing R]
   LinearEquiv.ofTop ((nonQuasicoherentSubmodule R).toSubmodule.obj (op U))
     (by simp [nonQuasicoherentSubmodule, nonQuasicoherentPresheafSubmodule, hU])
 
-/-- Sections of `nonQuasicoherentSheaf R` over every affine open of `Spec R` are pseudo-coherent. -/
+/-- Sections of {lean}`nonQuasicoherentSheaf R` over every affine open of $`\operatorname{Spec} R`
+are pseudo-coherent. -/
 private theorem isPseudoCoherentOver_sections_nonQuasicoherentSheaf (R : Type u) [CommRing R]
     [IsLocalRing R] (W : (Spec (.of R)).affineOpens) :
     TauCeti.Huber.IsPseudoCoherentOver Γ(Spec (.of R), W.val)
@@ -201,8 +209,8 @@ private theorem isPseudoCoherentOver_sections_nonQuasicoherentSheaf (R : Type u)
   · exact TauCeti.Huber.IsPseudoCoherentOver.of_projective.of_equiv
       (sectionsEquivOfNeTop_nonQuasicoherentSheaf R hW).symm
 
-/-- When `R` is a local integral domain that is not a field, `nonQuasicoherentSheaf R` is not
-quasi-coherent. -/
+/-- When {lean}`R` is a local integral domain that is not a field, {lean}`nonQuasicoherentSheaf R`
+is not quasi-coherent. -/
 private theorem not_isQuasicoherent_nonQuasicoherentSheaf (R : Type u) [CommRing R] [IsDomain R]
     [IsLocalRing R] (hR : ¬ IsField R) : ¬ (nonQuasicoherentSheaf R).IsQuasicoherent := by
   intro hqc
@@ -236,10 +244,11 @@ private theorem not_isQuasicoherent_nonQuasicoherentSheaf (R : Type u) [CommRing
     (sectionsEquivOfNeTop_nonQuasicoherentSheaf R hD_ne_top).symm.injective.subsingleton
   exact false_of_nontrivial_of_subsingleton Γ(X, X.basicOpen f)
 
-/-- **Quasi-coherence cannot be omitted from `isPseudoCoherent_iff_forall_affineOpens`.** On the
-spectrum of any local integral domain `R` that is not a field, there exists an `𝒪_{Spec R}`-module
-`F` whose sections over every affine open `W` are pseudo-coherent over `Γ(Spec R, W)`, yet `F` is
-neither quasi-coherent nor pseudo-coherent. -/
+/-- *Quasi-coherence cannot be omitted from {name}`isPseudoCoherent_iff_forall_affineOpens`.* On the
+spectrum of any local integral domain {lean}`R` that is not a field, there exists an
+$`\mathcal{O}_{\operatorname{Spec} R}`-module $`F` whose sections over every affine open $`W` are
+pseudo-coherent over $`\Gamma(\operatorname{Spec} R, W)`, yet $`F` is neither quasi-coherent nor
+pseudo-coherent. -/
 public theorem exists_isPseudoCoherentOver_and_not_isQuasicoherent_of_not_isField (R : Type u)
     [CommRing R] [IsDomain R] [IsLocalRing R] (hR : ¬ IsField R) :
     ∃ F : (Spec (.of R)).Modules,
@@ -251,9 +260,9 @@ public theorem exists_isPseudoCoherentOver_and_not_isQuasicoherent_of_not_isFiel
     not_isQuasicoherent_nonQuasicoherentSheaf R hR,
     fun hpc ↦ not_isQuasicoherent_nonQuasicoherentSheaf R hR hpc.isQuasicoherent⟩
 
-/-- Over the spectrum of any discrete valuation ring `R`, there exists an `𝒪_{Spec R}`-module whose
-sections over every affine open are pseudo-coherent, yet which is neither quasi-coherent nor
-pseudo-coherent. -/
+/-- Over the spectrum of any discrete valuation ring {lean}`R`, there exists an
+$`\mathcal{O}_{\operatorname{Spec} R}`-module whose sections over every affine open are
+pseudo-coherent, yet which is neither quasi-coherent nor pseudo-coherent. -/
 public theorem exists_isPseudoCoherentOver_and_not_isQuasicoherent_of_isDiscreteValuationRing
     (R : Type u) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] :
     ∃ F : (Spec (.of R)).Modules,

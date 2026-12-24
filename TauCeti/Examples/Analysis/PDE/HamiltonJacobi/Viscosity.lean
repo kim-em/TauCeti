@@ -8,28 +8,36 @@ module
 public import TauCeti.Analysis.PDE.HamiltonJacobi.Viscosity
 import Mathlib.Analysis.Calculus.Deriv.Abs
 import Mathlib.Analysis.Calculus.FDeriv.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples of viscosity solutions of a Hamilton–Jacobi equation
 
-Worked cases of `TauCeti.Analysis.PDE.HamiltonJacobi.Viscosity` for the equation
-`−∂ₜu + |∂ₓu| = 0` on the strip `Ω = (0, 2) × ℝ`, in one space dimension. A covector `p` on `ℝ`
-is read as the number `p 1`, so the Hamiltonian is `H(x, p) = |p 1|`.
+Worked cases of {module}`TauCeti.Analysis.PDE.HamiltonJacobi.Viscosity` for the equation
+$`-\partial_t u + |\partial_x u| = 0` on the strip $`\Omega = (0, 2) \times \mathbb{R}`, in one
+space dimension. A covector $`p` on $`\mathbb{R}` is read as the number $`p(1)`, so the Hamiltonian
+is $`H(x, p) = |p(1)|`.
 
-* Solving the equation almost everywhere does not make a function a viscosity solution. The
-  function `w(t, x) = min(0, |x| − (2 − t))` is Lipschitz (`lipschitzWith_kinkFun`) and satisfies
-  `−∂ₜw + |∂ₓw| = 0` off the lines `x = 0` and `|x| = 2 − t`
-  (`neg_timeFDeriv_kinkFun_add_absHamiltonian_eq_zero`), but it is not a viscosity supersolution
-  (`not_isHamiltonJacobiViscositySupersolution_kinkFun`): at `(1, 0)` the test function
-  `φ(t, x) = t − 2` touches it from below, with `∂ₜφ = 1` and `∂ₓφ = 0`, and `−1 + 0 < 0`.
-* The affine function `u(t, x) = x − (2 − t)` is a classical, hence a viscosity, solution
-  (`isHamiltonJacobiViscositySolution_affine`), while `u(t, x) = x + (2 − t)` is not even a
-  viscosity subsolution (`not_isHamiltonJacobiViscositySubsolution_affine`), since
-  `−∂ₜu + |∂ₓu| = 2` there.
+* Solving the equation almost everywhere does not make a function a viscosity solution. The function
+  $`w(t, x) = \min(0, |x| - (2 - t))` is Lipschitz
+  ({forward (full := TauCeti.HamiltonJacobiViscosityExample.lipschitzWith_kinkFun)}`lipschitzWith_kinkFun`)
+  and satisfies $`-\partial_t w + |\partial_x w| = 0` off the lines $`x = 0` and $`|x| = 2 - t`
+  ({forward (full := TauCeti.HamiltonJacobiViscosityExample.neg_timeFDeriv_kinkFun_add_absHamiltonian_eq_zero)}`neg_timeFDeriv_kinkFun_add_absHamiltonian_eq_zero`),
+  but it is not a viscosity supersolution
+  ({forward (full := TauCeti.HamiltonJacobiViscosityExample.not_isHamiltonJacobiViscositySupersolution_kinkFun)}`not_isHamiltonJacobiViscositySupersolution_kinkFun`):
+  at $`(1, 0)` the test function $`\varphi(t, x) = t - 2` touches it from below, with
+  $`\partial_t \varphi = 1` and $`\partial_x \varphi = 0`, and $`-1 + 0 < 0`.
+* The affine function $`u(t, x) = x - (2 - t)` is a classical, hence a viscosity, solution
+  ({forward (full := TauCeti.HamiltonJacobiViscosityExample.isHamiltonJacobiViscositySolution_affine)}`isHamiltonJacobiViscositySolution_affine`),
+  while $`u(t, x) = x + (2 - t)` is not even a viscosity subsolution
+  ({forward (full := TauCeti.HamiltonJacobiViscosityExample.not_isHamiltonJacobiViscositySubsolution_affine)}`not_isHamiltonJacobiViscositySubsolution_affine`),
+  since $`-\partial_t u + |\partial_x u| = 2` there.
 
 ## References
 
-* D. Liberzon, *Calculus of Variations and Optimal Control Theory: A Concise Introduction*,
+* D. Liberzon, _Calculus of Variations and Optimal Control Theory: A Concise Introduction_,
   Princeton University Press, 2012, §5.3.2.
 -/
 
@@ -42,8 +50,8 @@ namespace TauCeti.HamiltonJacobiViscosityExample
 open Set Filter
 open scoped Topology
 
-/-- The Hamiltonian `H(x, p) = |p|` in one space dimension, with the covector `p` read as the
-number `p 1`. -/
+/-- The Hamiltonian $`H(x, p) = |p|` in one space dimension, with the covector {lean}`p` read as the
+number {lean}`p 1`. -/
 def absHamiltonian (_x : ℝ) (p : ℝ →L[ℝ] ℝ) : ℝ :=
   |p 1|
 
@@ -51,7 +59,7 @@ def absHamiltonian (_x : ℝ) (p : ℝ →L[ℝ] ℝ) : ℝ :=
 theorem absHamiltonian_apply (x : ℝ) (p : ℝ →L[ℝ] ℝ) : absHamiltonian x p = |p 1| :=
   (rfl)
 
-/-- The strip `(0, 2) × ℝ` of space-time. -/
+/-- The strip $`(0, 2) \times \mathbb{R}` of space-time. -/
 def strip : Set (ℝ × ℝ) :=
   Ioo 0 2 ×ˢ univ
 
@@ -62,7 +70,8 @@ theorem isOpen_strip : IsOpen strip :=
 theorem mem_strip {z : ℝ × ℝ} : z ∈ strip ↔ z.1 ∈ Ioo 0 2 := by
   simp [strip]
 
-/-- If `u` has derivative `L` at `z`, then `−∂ₜu + |∂ₓu|` at `z` is `−L(1, 0) + |L(0, 1)|`. -/
+/-- If {lean}`u` has derivative {lean}`L` at {lean}`z`, then $`-\partial_t u + |\partial_x u|` at
+{lean}`z` is $`-L(1, 0) + |L(0, 1)|`. -/
 theorem neg_timeFDeriv_add_absHamiltonian_of_hasFDerivAt {u : ℝ × ℝ → ℝ}
     {L : ℝ × ℝ →L[ℝ] ℝ} {z : ℝ × ℝ} (hu : HasFDerivAt u L z) :
     -timeFDeriv u z.1 z.2 + absHamiltonian z.2 (spatialFDeriv u z.2 z.1) =
@@ -72,7 +81,7 @@ theorem neg_timeFDeriv_add_absHamiltonian_of_hasFDerivAt {u : ℝ × ℝ → ℝ
 
 /-! ### A Lipschitz solution almost everywhere which is not a viscosity solution -/
 
-/-- The function `w(t, x) = min(0, |x| − (2 − t))`. -/
+/-- The function $`w(t, x) = \min(0, |x| - (2 - t))`. -/
 def kinkFun (z : ℝ × ℝ) : ℝ :=
   min 0 (|z.2| - (2 - z.1))
 
@@ -88,8 +97,8 @@ theorem lipschitzWith_kinkFun : LipschitzWith 2 kinkFun := by
   simp only [Real.norm_eq_abs, zero_add, one_add_one_eq_two] at h
   exact h
 
-/-- Off the lines `x = 0` and `|x| = 2 − t`, the function `w(t, x) = min(0, |x| − (2 − t))`
-satisfies `−∂ₜw + |∂ₓw| = 0`. -/
+/-- Off the lines $`x = 0` and $`|x| = 2 - t`, the function $`w(t, x) = \min(0, |x| - (2 - t))`
+satisfies $`-\partial_t w + |\partial_x w| = 0`. -/
 theorem neg_timeFDeriv_kinkFun_add_absHamiltonian_eq_zero {z : ℝ × ℝ} (hx : z.2 ≠ 0)
     (hk : |z.2| ≠ 2 - z.1) :
     -timeFDeriv kinkFun z.1 z.2 + absHamiltonian z.2 (spatialFDeriv kinkFun z.2 z.1) = 0 := by
@@ -116,9 +125,10 @@ theorem neg_timeFDeriv_kinkFun_add_absHamiltonian_eq_zero {z : ℝ × ℝ} (hx :
       ((hasFDerivAt_const 0 z).congr_of_eventuallyEq heq)]
     simp
 
-/-- The function `w(t, x) = min(0, |x| − (2 − t))` is not a viscosity supersolution of
-`−∂ₜw + |∂ₓw| = 0` on `(0, 2) × ℝ`: the test function `φ(t, x) = t − 2` touches it from below at
-`(1, 0)`, where `−∂ₜφ + |∂ₓφ| = −1 < 0`. -/
+/-- The function $`w(t, x) = \min(0, |x| - (2 - t))` is not a viscosity supersolution of
+$`-\partial_t w + |\partial_x w| = 0` on $`(0, 2) \times \mathbb{R}`: the test function
+$`\varphi(t, x) = t - 2` touches it from below at $`(1, 0)`, where
+$`-\partial_t \varphi + |\partial_x \varphi| = -1 < 0`. -/
 theorem not_isHamiltonJacobiViscositySupersolution_kinkFun :
     ¬ IsHamiltonJacobiViscositySupersolution absHamiltonian strip kinkFun := by
   intro h
@@ -138,8 +148,9 @@ theorem not_isHamiltonJacobiViscositySupersolution_kinkFun :
 
 /-! ### Classical solutions -/
 
-/-- The affine function `u(t, x) = x − (2 − t)` is a viscosity solution of `−∂ₜu + |∂ₓu| = 0` on
-`(0, 2) × ℝ`, since it is a classical one. -/
+/-- The affine function $`u(t, x) = x - (2 - t)` is a viscosity solution of
+$`-\partial_t u + |\partial_x u| = 0` on $`(0, 2) \times \mathbb{R}`, since it is a classical one.
+-/
 theorem isHamiltonJacobiViscositySolution_affine :
     IsHamiltonJacobiViscositySolution absHamiltonian strip fun z ↦ z.2 - (2 - z.1) := by
   rw [isHamiltonJacobiViscositySolution_iff_of_contDiff isOpen_strip (by fun_prop)]
@@ -150,8 +161,10 @@ theorem isHamiltonJacobiViscositySolution_affine :
   rw [neg_timeFDeriv_add_absHamiltonian_of_hasFDerivAt hd]
   simp
 
-/-- The affine function `u(t, x) = x + (2 − t)` is not a viscosity subsolution of
-`−∂ₜu + |∂ₓu| = 0` on `(0, 2) × ℝ`: it is `C¹` and `−∂ₜu + |∂ₓu| = 2` everywhere. -/
+/-- The affine function $`u(t, x) = x + (2 - t)` is not a viscosity subsolution of
+$`-\partial_t u + |\partial_x u| = 0` on $`(0, 2) \times \mathbb{R}`: it is $`C^1` and
+$`-\partial_t u + |\partial_x u| = 2` everywhere.
+-/
 theorem not_isHamiltonJacobiViscositySubsolution_affine :
     ¬ IsHamiltonJacobiViscositySubsolution absHamiltonian strip fun z ↦ z.2 + (2 - z.1) := by
   intro h

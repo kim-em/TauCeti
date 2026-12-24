@@ -17,35 +17,46 @@ import TauCeti.Analysis.SpecialFunctions.Log.Limits
 import TauCeti.MeasureTheory.Integral.Bochner.WithDensity
 import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
 import Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for outer functions on the upper half-plane
 
-Worked examples of outer functions `c O_h` (`TauCeti.upperHalfPlaneOuter`) with `h ∈ L¹(Π)`, of
-functions that are not outer, and of outer multipliers of `H²(ℂ₊)`.
+Worked examples of outer functions $`c O_h` ({name}`TauCeti.upperHalfPlaneOuter`) with
+$`h \in L^1(\Pi)`, of functions that are not outer, and of outer multipliers of
+$`H^2(\mathbb{C}_+)`.
 
-* *The exponentials.* For real `a ≠ 0`, `e^{iaz}` has boundary modulus `|e^{iax}| = 1`, but it is
-  not outer (`not_exists_eqOn_cexp_mul_I_mul_upperHalfPlaneOuter`, with the cases `e^{iz}` and
-  `e^{-iz}`). If `e^{iaz} = c O_h` on `ℂ₊`, then `|O_h(z)| = e^{-a Im z} / |c|` tends to `1 / |c|`
-  nontangentially, so `e^{h} = 1 / |c|` almost everywhere by the boundary modulus of `O_h`. Then
-  `P[h] = -log |c|`, so `|O_h| = 1 / |c|` is constant on `ℂ₊`, while `e^{-a Im z}` is not.
-* *A Blaschke factor.* `(z - i) / (z + i)` vanishes at `i`, while outer functions are zero-free
-  (`not_exists_eqOn_blaschke_mul_upperHalfPlaneOuter`).
-* *The boundary log-modulus `h = log |x + i|`.* The function `log |z + i|` is positive and harmonic
-  on `ℂ₊`, so it is `c Im z + P[ν]` for a Poisson-finite measure `ν`. Its growth along the
-  imaginary axis gives `c = 0`, and its continuity up to the real axis identifies `ν`, the vague
-  limit of the measures `log |x + iy + i| dx` as `y → 0`, with `log |x + i| dx`. Hence
-  `P[h](z) = log |z + i|` (`integral_upperHalfPlanePoissonKernel_mul_logNormAddI`) and `h` is
-  Poisson integrable. By uniqueness of outer functions `-i(z + i) = c O_h` with `|c| = 1`, and
-  comparing the positive values at `i` gives `O_h(z) = -i(z + i)`
-  (`upperHalfPlaneOuter_logNormAddI`), so `O_h(i) = 2`, `O_h(iy) = y + 1`, and
-  `(1/π) ∫ log(1 + x²)/(1 + x²) dx = 2 log 2` (`integral_log_one_add_sq_div_one_add_sq`).
-* *Outer multipliers.* For `F = 1/(z + i)²` and `G = O_h`, `FG = -i/(z + i)` lies in `H²(ℂ₊)` with
-  `‖FG‖² = π`. The boundary condition `|F*| e^h ∈ L²(ℝ)` is needed: for `F = 1/(z + i)`,
-  `|F*| e^h = 1` and `FG = -i` is not in `H²(ℂ₊)`.
-* *Outerness is needed.* With `F = 1/(z + i) ∈ H²(ℂ₊)` and the zero-free, non-outer `e^{-iz}`,
-  `∫ |F(x + iy) e^{-i(x + iy)}|² dx = π e^{2y}/(y + 1)` is unbounded, so `F e^{-iz}` is not in
-  `H²(ℂ₊)` (`not_memUpperHalfPlaneHardy_two_inv_add_I_mul_cexp_neg_I`).
+* _The exponentials._ For real $`a \ne 0`, $`e^{iaz}` has boundary modulus $`|e^{iax}| = 1`, but it
+  is not outer
+  ({forward (full := TauCeti.Examples.Outer.not_exists_eqOn_cexp_mul_I_mul_upperHalfPlaneOuter)}`not_exists_eqOn_cexp_mul_I_mul_upperHalfPlaneOuter`,
+  with the cases $`e^{iz}` and $`e^{-iz}`). If $`e^{iaz} = c O_h` on $`\mathbb{C}_+`, then
+  $`|O_h(z)| = e^{-a \operatorname{Im} z} / |c|` tends to $`1 / |c|` nontangentially, so
+  $`e^h = 1 / |c|` almost everywhere by the boundary modulus of $`O_h`. Then $`P[h] = -\log |c|`, so
+  $`|O_h| = 1 / |c|` is constant on $`\mathbb{C}_+`, while $`e^{-a \operatorname{Im} z}` is not.
+* _A Blaschke factor._ $`(z - i) / (z + i)` vanishes at $`i`, while outer functions are zero-free
+  ({forward (full := TauCeti.Examples.Outer.not_exists_eqOn_blaschke_mul_upperHalfPlaneOuter)}`not_exists_eqOn_blaschke_mul_upperHalfPlaneOuter`).
+* _The boundary log-modulus $`h = \log |x + i|`._ The function $`\log |z + i|` is positive and
+  harmonic on $`\mathbb{C}_+`, so it is $`c \operatorname{Im} z + P[\nu]` for a Poisson-finite
+  measure $`\nu`. Its growth along the imaginary axis gives $`c = 0`, and its continuity up to the
+  real axis identifies $`\nu`, the vague limit of the measures $`\log |x + iy + i| \, dx` as
+  $`y \to 0`, with $`\log |x + i| \, dx`. Hence $`P[h](z) = \log |z + i|`
+  ({forward (full := TauCeti.Examples.Outer.integral_upperHalfPlanePoissonKernel_mul_logNormAddI)}`integral_upperHalfPlanePoissonKernel_mul_logNormAddI`)
+  and $`h` is Poisson integrable. By uniqueness of outer functions $`-i(z + i) = c O_h` with
+  $`|c| = 1`, and comparing the positive values at $`i` gives $`O_h(z) = -i(z + i)`
+  ({forward (full := TauCeti.Examples.Outer.upperHalfPlaneOuter_logNormAddI)}`upperHalfPlaneOuter_logNormAddI`),
+  so $`O_h(i) = 2`, $`O_h(iy) = y + 1`, and
+  $`\frac{1}{\pi} \int \log(1 + x^2)/(1 + x^2) \, dx = 2 \log 2`
+  ({forward (full := TauCeti.Examples.Outer.integral_log_one_add_sq_div_one_add_sq)}`integral_log_one_add_sq_div_one_add_sq`).
+* _Outer multipliers._ For $`F = 1/(z + i)^2` and $`G = O_h`, $`FG = -i/(z + i)` lies in
+  $`H^2(\mathbb{C}_+)` with $`\|FG\|^2 = \pi`. The boundary condition
+  $`|F\cdot| e^h \in L^2(\mathbb{R})` is needed: for $`F = 1/(z + i)`, $`|F\cdot| e^h = 1` and
+  $`FG = -i` is not in $`H^2(\mathbb{C}_+)`.
+* _Outerness is needed._ With $`F = 1/(z + i) \in H^2(\mathbb{C}_+)` and the zero-free, non-outer
+  $`e^{-iz}`, $`\int |F(x + iy) e^{-i(x + iy)}|^2 \, dx = \pi e^{2y}/(y + 1)` is unbounded, so
+  $`F e^{-iz}` is not in $`H^2(\mathbb{C}_+)`
+  ({forward (full := TauCeti.Examples.Outer.not_memUpperHalfPlaneHardy_two_inv_add_I_mul_cexp_neg_I)}`not_memUpperHalfPlaneHardy_two_inv_add_I_mul_cexp_neg_I`).
 -/
 
 public section
@@ -58,10 +69,10 @@ open Complex Filter _root_.MeasureTheory Set Topology
 open scoped Real
 open _root_.UpperHalfPlane (upperHalfPlaneSet)
 
-/-! ### Functions that are not outer -/
+/-! ## Functions that are not outer -/
 
-/-- **`e^{iaz}` is not outer** for real `a ≠ 0`: it is not `c O_h` on `ℂ₊` for any constant `c`
-and any `h ∈ L¹(Π)`, although its boundary modulus is `1`. -/
+/-- *$`e^{iaz}` is not outer* for real $`a \ne 0`: it is not $`c O_h` on $`\mathbb{C}_+` for any
+constant $`c` and any $`h \in L^1(\Pi)`, although its boundary modulus is $`1`. -/
 theorem not_exists_eqOn_cexp_mul_I_mul_upperHalfPlaneOuter {a : ℝ} (ha : a ≠ 0) :
     ¬ ∃ (c : ℂ) (h : ℝ → ℝ), Integrable h upperHalfPlanePoissonMeasure ∧
       EqOn (fun z ↦ cexp (a * I * z)) (fun z ↦ c * upperHalfPlaneOuter h z)
@@ -101,24 +112,24 @@ theorem not_exists_eqOn_cexp_mul_I_mul_upperHalfPlaneOuter {a : ℝ} (ha : a ≠
     simpa using h1.symm
   simp [ha] at this
 
-/-- **`e^{iz}` is not outer**: it is not `c O_h` on `ℂ₊` for any constant `c` and any
-`h ∈ L¹(Π)`, although its boundary modulus is `1`. -/
+/-- *$`e^{iz}` is not outer*: it is not $`c O_h` on $`\mathbb{C}_+` for any constant $`c` and any
+$`h \in L^1(\Pi)`, although its boundary modulus is $`1`. -/
 theorem not_exists_eqOn_cexp_I_mul_upperHalfPlaneOuter :
     ¬ ∃ (c : ℂ) (h : ℝ → ℝ), Integrable h upperHalfPlanePoissonMeasure ∧
       EqOn (fun z ↦ cexp (I * z)) (fun z ↦ c * upperHalfPlaneOuter h z) upperHalfPlaneSet :=
   fun ⟨c, h, hh, heq⟩ ↦ not_exists_eqOn_cexp_mul_I_mul_upperHalfPlaneOuter one_ne_zero
     ⟨c, h, hh, fun z hz ↦ by simpa using heq hz⟩
 
-/-- **`e^{-iz}` is not outer**: it is zero-free with boundary modulus `1`, but it is not `c O_h`
-on `ℂ₊` for any constant `c` and any `h ∈ L¹(Π)`. -/
+/-- *$`e^{-iz}` is not outer*: it is zero-free with boundary modulus $`1`, but it is not $`c O_h`
+on $`\mathbb{C}_+` for any constant $`c` and any $`h \in L^1(\Pi)`. -/
 theorem not_exists_eqOn_cexp_neg_I_mul_upperHalfPlaneOuter :
     ¬ ∃ (c : ℂ) (h : ℝ → ℝ), Integrable h upperHalfPlanePoissonMeasure ∧
       EqOn (fun z ↦ cexp (-I * z)) (fun z ↦ c * upperHalfPlaneOuter h z) upperHalfPlaneSet :=
   fun ⟨c, h, hh, heq⟩ ↦ not_exists_eqOn_cexp_mul_I_mul_upperHalfPlaneOuter
     (neg_ne_zero.2 one_ne_zero) ⟨c, h, hh, fun z hz ↦ by simpa using heq hz⟩
 
-/-- **A Blaschke factor is not outer**: `(z - i) / (z + i)` vanishes at `i`, so it is not `c O_h`
-on `ℂ₊` for any constant `c` and any `h`. -/
+/-- *A Blaschke factor is not outer*: $`(z - i) / (z + i)` vanishes at $`i`, so it is not $`c O_h`
+on $`\mathbb{C}_+` for any constant $`c` and any $`h`. -/
 theorem not_exists_eqOn_blaschke_mul_upperHalfPlaneOuter :
     ¬ ∃ (c : ℂ) (h : ℝ → ℝ),
       EqOn (fun z ↦ (z - I) / (z + I)) (fun z ↦ c * upperHalfPlaneOuter h z) upperHalfPlaneSet := by
@@ -133,43 +144,43 @@ theorem not_exists_eqOn_blaschke_mul_upperHalfPlaneOuter :
   · have := congrArg im h2
     norm_num at this
 
-/-! ### The outer function of `log |x + i|` -/
+/-! ### The outer function of $`\log |x + i|` -/
 
-/-- The boundary log-modulus `h(x) = log |x + i|` of the Check. -/
+/-- The boundary log-modulus $`h(x) = \log |x + i|` of the Check. -/
 def logNormAddI (x : ℝ) : ℝ := Real.log ‖(x : ℂ) + I‖
 
-/-- Unfolding lemma for `TauCeti.Examples.Outer.logNormAddI`. -/
+/-- Unfolding lemma for {name}`TauCeti.Examples.Outer.logNormAddI`. -/
 theorem logNormAddI_def (x : ℝ) : logNormAddI x = Real.log ‖(x : ℂ) + I‖ := (rfl)
 
-/-- `log |x + i| ≥ 0`. -/
+/-- $`\log |x + i| \ge 0`. -/
 theorem logNormAddI_nonneg (x : ℝ) : 0 ≤ logNormAddI x :=
   Real.log_nonneg (one_le_norm_add_I_of_im_nonneg (by simp))
 
-/-- `log |x + i|` is continuous. -/
+/-- $`\log |x + i|` is continuous. -/
 theorem continuous_logNormAddI : Continuous logNormAddI :=
   (by fun_prop : Continuous fun x : ℝ ↦ ‖(x : ℂ) + I‖).log fun x ↦
     norm_ne_zero_iff.2 (add_I_ne_zero_of_im_nonneg (by simp))
 
-/-- `log |x + i|` is even. -/
+/-- $`\log |x + i|` is even. -/
 theorem logNormAddI_neg (x : ℝ) : logNormAddI (-x) = logNormAddI x := by
   rw [logNormAddI_def, logNormAddI_def, ← norm_conj, map_add, conj_ofReal, conj_I, ofReal_neg,
     ← neg_add, norm_neg]
 
-/-- `h(x) = log |x + i|` is `log (1 + x²) / 2`. -/
+/-- $`h(x) = \log |x + i|` is $`\log (1 + x^2) / 2`. -/
 theorem logNormAddI_eq_log_one_add_sq_div_two (x : ℝ) :
     logNormAddI x = Real.log (1 + x ^ 2) / 2 := by
   rw [logNormAddI_def, ← norm_ofReal_add_I_sq, Real.log_pow]
   push_cast
   ring
 
-/-- `log |z + i|` is harmonic on the open upper half-plane. -/
+/-- $`\log |z + i|` is harmonic on the open upper half-plane. -/
 theorem harmonicOnNhd_log_norm_add_I :
     InnerProductSpace.HarmonicOnNhd (fun z : ℂ ↦ Real.log ‖z + I‖) upperHalfPlaneSet :=
   fun _ hz ↦ (analyticAt_id.add analyticAt_const).harmonicAt_log_norm
     (add_I_ne_zero_of_im_nonneg hz.le)
 
-/-- The integrals of a compactly supported continuous `φ` against `log |x + iy + i| dx` depend
-continuously on `y` at `y = 0`. -/
+/-- The integrals of a compactly supported continuous {lean}`φ` against $`\log |x + iy + i| \, dx`
+depend continuously on $`y` at $`y = 0`. -/
 theorem tendsto_integral_mul_log_norm_add_mul_I_add_I {φ : ℝ → ℝ} (hφ : Continuous φ)
     (hφc : HasCompactSupport φ) :
     Tendsto (fun y : ℝ ↦ ∫ x, φ x * Real.log ‖(x : ℂ) + y * I + I‖) (𝓝[>] 0)
@@ -214,8 +225,8 @@ theorem tendsto_integral_mul_log_norm_add_mul_I_add_I {φ : ℝ → ℝ} (hφ : 
   have := hcont.tendsto.mono_left (nhdsWithin_le_nhds (s := Ioi 0))
   simpa [logNormAddI_def] using this
 
-/-- **The Poisson representation of `log |z + i|`**: on the upper half-plane, `log |z + i|` is
-the Poisson integral of the measure `log |x + i| dx`. -/
+/-- *The Poisson representation of $`\log |z + i|`*: on the upper half-plane, $`\log |z + i|` is
+the Poisson integral of the measure $`\log |x + i| \, dx`. -/
 theorem log_norm_add_I_eq_upperHalfPlanePoissonIntegral_withDensity_logNormAddI {z : ℂ}
     (hz : z ∈ upperHalfPlaneSet) :
     Real.log ‖z + I‖ =
@@ -247,7 +258,7 @@ theorem log_norm_add_I_eq_upperHalfPlanePoissonIntegral_withDensity_logNormAddI 
   subst hνμ
   simpa using hrep z hz
 
-/-- The measure `log |x + i| dx` is Poisson-finite. -/
+/-- The measure $`\log |x + i| \, dx` is Poisson-finite. -/
 theorem isPoissonFinite_withDensity_logNormAddI :
     IsPoissonFinite (volume.withDensity fun x ↦ ENNReal.ofReal (logNormAddI x)) := by
   refine (isPoissonFinite_iff_integrable_upperHalfPlanePoissonKernel (z := I) (by simp)).2 ?_
@@ -258,7 +269,7 @@ theorem isPoissonFinite_withDensity_logNormAddI :
     push_cast; ring, norm_mul, norm_I, mul_one, norm_real, Real.norm_of_nonneg zero_le_two] at h2
   exact (Real.log_pos one_lt_two).ne' h2
 
-/-- `h(x) = log |x + i|` is integrable for the Poisson measure `dx / (1 + x²)`. -/
+/-- $`h(x) = \log |x + i|` is integrable for the Poisson measure $`dx / (1 + x^2)`. -/
 theorem integrable_logNormAddI : Integrable logNormAddI upperHalfPlanePoissonMeasure := by
   have h := isPoissonFinite_withDensity_logNormAddI
   rw [isPoissonFinite_iff, TauCeti.MeasureTheory.integrable_withDensity_ofReal_iff
@@ -266,7 +277,7 @@ theorem integrable_logNormAddI : Integrable logNormAddI upperHalfPlanePoissonMea
   rw [integrable_upperHalfPlanePoissonMeasure_iff_integrable_smul]
   simpa only [smul_eq_mul, mul_comm] using h
 
-/-- **`P[log |· + i|] = log |z + i|`** on the upper half-plane. -/
+/-- *$`P[\log |\cdot + i|] = \log |z + i|`* on the upper half-plane. -/
 theorem integral_upperHalfPlanePoissonKernel_mul_logNormAddI {z : ℂ} (hz : z ∈ upperHalfPlaneSet) :
     ∫ x, upperHalfPlanePoissonKernel z x * logNormAddI x = Real.log ‖z + I‖ := by
   rw [log_norm_add_I_eq_upperHalfPlanePoissonIntegral_withDensity_logNormAddI hz,
@@ -275,7 +286,7 @@ theorem integral_upperHalfPlanePoissonKernel_mul_logNormAddI {z : ℂ} (hz : z �
       (.of_forall logNormAddI_nonneg)]
   simp only [smul_eq_mul, mul_comm]
 
-/-- **The outer function of `log |x + i|`** is `O_h(z) = -i(z + i)` on the upper half-plane. -/
+/-- *The outer function of $`\log |x + i|`* is $`O_h(z) = -i(z + i)` on the upper half-plane. -/
 theorem upperHalfPlaneOuter_logNormAddI :
     EqOn (upperHalfPlaneOuter logNormAddI) (fun z ↦ -I * (z + I)) upperHalfPlaneSet := by
   have hF : DifferentiableOn ℂ (fun z : ℂ ↦ -I * (z + I)) upperHalfPlaneSet := by fun_prop
@@ -306,13 +317,13 @@ theorem upperHalfPlaneOuter_logNormAddI :
   rw [heq hz, hc']
   simp
 
-/-- `O_h(i) = 2` for `h(x) = log |x + i|`. -/
+/-- $`O_h(i) = 2` for $`h(x) = \log |x + i|`. -/
 theorem upperHalfPlaneOuter_logNormAddI_I : upperHalfPlaneOuter logNormAddI I = 2 := by
   rw [upperHalfPlaneOuter_logNormAddI (by simp : I ∈ upperHalfPlaneSet)]
   ring_nf
   simp
 
-/-- `O_h(iy) = y + 1 > 0` on the imaginary axis, for `h(x) = log |x + i|`. -/
+/-- $`O_h(iy) = y + 1 > 0` on the imaginary axis, for $`h(x) = \log |x + i|`. -/
 theorem upperHalfPlaneOuter_logNormAddI_ofReal_mul_I {y : ℝ} (hy : 0 < y) :
     upperHalfPlaneOuter logNormAddI (y * I) = y + 1 := by
   rw [upperHalfPlaneOuter_logNormAddI (by simpa using hy)]
@@ -320,7 +331,7 @@ theorem upperHalfPlaneOuter_logNormAddI_ofReal_mul_I {y : ℝ} (hy : 0 < y) :
   simp only [I_sq]
   ring
 
-/-- **`(1/π) ∫ log(1 + x²)/(1 + x²) dx = 2 log 2`**. -/
+/-- *$`\frac{1}{\pi} \int \log(1 + x^2)/(1 + x^2) \, dx = 2 \log 2`*. -/
 theorem integral_log_one_add_sq_div_one_add_sq :
     ∫ x : ℝ, Real.log (1 + x ^ 2) / (1 + x ^ 2) = 2 * π * Real.log 2 := by
   have h := integral_upperHalfPlanePoissonKernel_mul_logNormAddI (z := I) (by simp)
@@ -339,8 +350,8 @@ theorem integral_log_one_add_sq_div_one_add_sq :
 
 /-! ### Outer multipliers -/
 
-/-- **The outer-multiplier Check.** For `F = 1/(z + i)²` and `G = O_h = -i(z + i)`,
-`FG = -i/(z + i)` lies in `H²(ℂ₊)`. -/
+/-- *The outer-multiplier Check.* For $`F = 1/(z + i)^2` and $`G = O_h = -i(z + i)`,
+$`FG = -i/(z + i)` lies in $`H^2(\mathbb{C}_+)`. -/
 theorem memUpperHalfPlaneHardy_two_inv_sq_mul_upperHalfPlaneOuter :
     MemUpperHalfPlaneHardy 2 (fun z ↦ ((z + I) ^ 2)⁻¹ * upperHalfPlaneOuter logNormAddI z) := by
   refine (memUpperHalfPlaneHardy_congr fun z hz ↦ ?_).2
@@ -349,7 +360,7 @@ theorem memUpperHalfPlaneHardy_two_inv_sq_mul_upperHalfPlaneOuter :
   simp only [upperHalfPlaneOuter_logNormAddI hz, Pi.smul_apply, smul_eq_mul]
   field_simp
 
-/-- In the outer-multiplier Check, `‖FG‖² = π`. -/
+/-- In the outer-multiplier Check, $`\|FG\|^2 = \pi`. -/
 theorem upperHalfPlaneHardyNorm_two_inv_sq_mul_upperHalfPlaneOuter_sq :
     upperHalfPlaneHardyNorm 2 (fun z ↦ ((z + I) ^ 2)⁻¹ * upperHalfPlaneOuter logNormAddI z) ^ 2 =
       ENNReal.ofReal π := by
@@ -360,7 +371,7 @@ theorem upperHalfPlaneHardyNorm_two_inv_sq_mul_upperHalfPlaneOuter_sq :
   simp only [upperHalfPlaneOuter_logNormAddI hz, Pi.smul_apply, smul_eq_mul]
   field_simp
 
-/-- In the outer-multiplier Check, `‖F* e^h‖² = ∫ |x + i|² / |x + i|⁴ dx = π`. -/
+/-- In the outer-multiplier Check, $`\|F^* e^h\|^2 = \int |x + i|^2 / |x + i|^4 \, dx = \pi`. -/
 theorem integral_norm_inv_sq_mul_exp_logNormAddI_sq :
     ∫ x : ℝ, (‖(((x : ℂ) + I) ^ 2)⁻¹‖ * Real.exp (logNormAddI x)) ^ 2 = π := by
   rw [← integral_univ_inv_one_add_sq]
@@ -370,15 +381,15 @@ theorem integral_norm_inv_sq_mul_exp_logNormAddI_sq :
   rw [← norm_ofReal_add_I_sq]
   field_simp
 
-/-- For `F = 1/(z + i)` and `h(x) = log |x + i|`, `|F*(x)| e^{h(x)} = 1` for every real `x`
-(so `|F*| e^h` is not in `L²(ℝ)`). -/
+/-- For $`F = 1/(z + i)` and $`h(x) = \log |x + i|`, $`|F\cdot(x)| e^{h(x)} = 1` for every real
+{lean}`x` (so $`|F\cdot| e^h` is not in $`L^2(\mathbb{R})`). -/
 theorem norm_inv_mul_exp_logNormAddI_eq_one (x : ℝ) :
     ‖((x : ℂ) + I)⁻¹‖ * Real.exp (logNormAddI x) = 1 := by
   have h0 : 0 < ‖(x : ℂ) + I‖ := norm_pos_iff.2 (add_I_ne_zero_of_im_nonneg (by simp))
   rw [logNormAddI_def, Real.exp_log h0, norm_inv, inv_mul_cancel₀ h0.ne']
 
-/-- **The boundary condition is needed**: `FG = -i` is not in `H²(ℂ₊)` for `F = 1/(z + i)` and
-`G = O_h`. -/
+/-- *The boundary condition is needed*: $`FG = -i` is not in $`H^2(\mathbb{C}_+)` for
+$`F = 1/(z + i)` and $`G = O_h`. -/
 theorem not_memUpperHalfPlaneHardy_two_inv_mul_upperHalfPlaneOuter :
     ¬ MemUpperHalfPlaneHardy 2 (fun z ↦ (z + I)⁻¹ * upperHalfPlaneOuter logNormAddI z) := by
   rw [memUpperHalfPlaneHardy_congr (G := fun _ ↦ -I) fun z hz ↦ ?_]
@@ -390,8 +401,9 @@ theorem not_memUpperHalfPlaneHardy_two_inv_mul_upperHalfPlaneOuter :
 
 /-! ### Outerness is needed -/
 
-/-- On the line `Im z = y`, `|e^{-iz}/(z + i)|` has `L²` norm `e^y √(π/(y + 1))`, that is
-`∫ |F(x + iy) e^{-i(x + iy)}|² dx = π e^{2y}/(y + 1)` for `F = 1/(z + i)`. -/
+/-- On the line $`\operatorname{Im} z = y`, $`|e^{-iz}/(z + i)|` has $`L^2` norm
+$`e^y \sqrt{\pi/(y + 1)}`, that is $`\int |F(x + iy) e^{-i(x + iy)}|^2 \, dx = \pi e^{2y}/(y + 1)`
+for $`F = 1/(z + i)`. -/
 theorem eLpNorm_inv_add_I_mul_cexp_neg_I {y : ℝ} (hy : 0 < y) :
     eLpNorm (fun x : ℝ ↦ ((x : ℂ) + y * I + I)⁻¹ * cexp (-I * (x + y * I))) 2 =
       ENNReal.ofReal (Real.exp y * √(π / (y + 1))) := by
@@ -407,9 +419,10 @@ theorem eLpNorm_inv_add_I_mul_cexp_neg_I {y : ℝ} (hy : 0 < y) :
   congr 2
   simp
 
-/-- **Outerness is needed**: `F = 1/(z + i)` is in `H²(ℂ₊)` and `G = e^{-iz}` is zero-free with
-`|G| = 1` on `ℝ`, so `|F*| |G*| ∈ L²(ℝ)`, but `FG` is not in `H²(ℂ₊)`: its `L²` norm on the line
-`Im z = y` is `e^y √(π/(y + 1)) ≥ √(y + 1)`, unbounded in `y`. -/
+/-- *Outerness is needed*: $`F = 1/(z + i)` is in $`H^2(\mathbb{C}_+)` and $`G = e^{-iz}` is
+zero-free with $`|G| = 1` on $`\mathbb{R}`, so $`|F\cdot| |G\cdot| \in L^2(\mathbb{R})`, but $`FG`
+is not in $`H^2(\mathbb{C}_+)`: its $`L^2` norm on the line $`\operatorname{Im} z = y` is
+$`e^y \sqrt{\pi/(y + 1)} \ge \sqrt{y + 1}`, unbounded in $`y`. -/
 theorem not_memUpperHalfPlaneHardy_two_inv_add_I_mul_cexp_neg_I :
     ¬ MemUpperHalfPlaneHardy 2 (fun z ↦ (z + I)⁻¹ * cexp (-I * z)) := by
   intro hF

@@ -11,12 +11,15 @@ public import TauCeti.Analysis.Fourier.Hardy.Index
 public import TauCeti.Analysis.Fourier.Winding
 import TauCeti.Analysis.Fredholm.Prod
 
+set_option doc.verso true
+
 /-!
 # Opposite shifts: zero determinant winding does not imply block Toeplitz invertibility
 
-The symbol `diag(z, conj z)` on the circle has determinant one. Its block Toeplitz operator is
-`S ⊕ S†`, Fredholm of index zero, but it kills the constant vector in its second component.
-Compression to the first `n + 1` full blocks is singular for the same reason.
+The symbol $`\operatorname{diag}(z, \operatorname{conj}(z))` on the circle has determinant one. Its
+block Toeplitz operator is $`S \oplus S^\dagger`, Fredholm of index zero, but it kills the constant
+vector in its second component. Compression to the first $`n + 1` full blocks is singular for the
+same reason.
 
 This is the standard block-symbol obstruction to extending scalar Toeplitz invertibility
 criteria to matrix symbols using only determinant winding. The forward and backward shift
@@ -24,14 +27,16 @@ coordinate actions identify the direct sum; the two scalar Fredholm indices canc
 
 ## References
 
-* A. Böttcher and B. Silbermann, *Introduction to Large Truncated Toeplitz Matrices*.
+* A. Böttcher and B. Silbermann, _Introduction to Large Truncated Toeplitz Matrices_.
 
 ## Provenance
 
 Mechanically extracted from the Kitware DKPS formalization's
-`ForTauCeti/Analysis/Fourier/Hardy/OppositeShifts.lean` at
+[ForTauCeti/Analysis/Fourier/Hardy/OppositeShifts.lean][OppositeShifts] at
 [d1c0bf02e](https://github.com/AIQ-Kitware/aiq-dkps-formalization/blob/d1c0bf02e/ForTauCeti/Analysis/Fourier/Hardy/OppositeShifts.lean),
 with subsequent refinements to use matrix-symbol conversion and operator compression.
+
+[OppositeShifts]: https://github.com/AIQ-Kitware/aiq-dkps-formalization/blob/d1c0bf02e1bfa3d0af6e95d89346c06071219c43/ForTauCeti/Analysis/Fourier/Hardy/OppositeShifts.lean
 -/
 
 public section
@@ -44,7 +49,8 @@ open scoped ENNReal InnerProductSpace
 namespace TauCeti
 namespace ToeplitzOppositeShifts
 
-/-- The continuous matrix symbol `diag(z, conj z)` in period-one Fourier coordinates. -/
+/-- The continuous matrix symbol $`\operatorname{diag}(z, \operatorname{conj}(z))` in period-one
+Fourier coordinates. -/
 def matrixSymbol : C(UnitAddCircle, Matrix (Fin 2) (Fin 2) ℂ) :=
   ⟨fun t => Matrix.diagonal (fun i => AddCircle.fourier (![1, -1] i) t), by fun_prop⟩
 
@@ -72,13 +78,13 @@ theorem windingNumber_det_matrixSymbol :
     (g := (1 : C(UnitAddCircle, ℂ))) det_matrixSymbol).trans
       (ContinuousMap.windingNumber_one _)
 
-/-- The same symbol on the native operator-valued `L∞` carrier. -/
+/-- The same symbol on the native operator-valued $`L^\infty` carrier. -/
 def symbol : BlockSymbol 2 :=
   ContinuousMap.toLp ∞ (AddCircle.haarAddCircle (T := 1)) ℂ
     ⟨fun t => Matrix.toEuclideanCLM (𝕜 := ℂ) (matrixSymbol t),
       Matrix.continuous_toEuclideanCLM.comp matrixSymbol.continuous⟩
 
-/-- The native symbol is the whole continuous matrix symbol converted to `L∞`. -/
+/-- The native symbol is the whole continuous matrix symbol converted to $`L^\infty`. -/
 theorem symbol_def :
     symbol = ContinuousMap.toLp ∞ (AddCircle.haarAddCircle (T := 1)) ℂ
       ⟨fun t => Matrix.toEuclideanCLM (𝕜 := ℂ) (matrixSymbol t),
@@ -152,7 +158,7 @@ theorem not_isUnit : ¬ IsUnit (blockToeplitz 2 symbol) := by
   have hz := hi (blockToeplitz_apply_blockHardyBasis_eq_zero.trans (map_zero _).symm)
   exact (blockHardyBasis 2).orthonormal.ne_zero (0, 1) hz
 
-/-- Compression to the first `n + 1` full blocks has determinant zero. -/
+/-- Compression to the first $`n + 1` full blocks has determinant zero. -/
 @[simp] theorem det_blockFiniteSectionMatrix (n : ℕ) :
     ((blockToeplitz 2 symbol).blockFiniteSectionMatrix n).det = 0 := by
   apply Matrix.det_eq_zero_of_column_eq_zero (⟨0, by omega⟩, 1)

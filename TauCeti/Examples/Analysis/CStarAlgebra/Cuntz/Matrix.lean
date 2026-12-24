@@ -9,19 +9,21 @@ public import TauCeti.Analysis.CStarAlgebra.Cuntz.Subequivalence
 public import TauCeti.Analysis.CStarAlgebra.Matrix.MatrixUnit
 import TauCeti.Analysis.CStarAlgebra.CStarMatrix
 
-/-!
-# Cuntz subequivalence in `M₂(ℂ)`: `1 ⋠ diag(1, 0)`
+set_option doc.verso true
 
-In `M₂(ℂ)` the identity is not Cuntz subequivalent to the rank-one projection `diag(1, 0)`
-(`TauCeti.CuntzMatrixCheck.not_cuntzLE_one_diagOneZero`). Every `x⋆ diag(1, 0) x` has
-determinant `0`, and the determinant is continuous, so no norm limit of such elements is
-invertible. Contrast with `ℂ`, where every nonzero positive scalar is subequivalent to every other
-(`TauCeti.cuntzLE_complex_iff`).
+/-!
+# Cuntz subequivalence in $`M_2(\mathbb{C})`: $`1 \not\precsim \operatorname{diag}(1, 0)`
+
+In $`M_2(\mathbb{C})` the identity is not Cuntz subequivalent to the rank-one projection
+$`\operatorname{diag}(1, 0)` ({forward}`TauCeti.CuntzMatrixCheck.not_cuntzLE_one_diagOneZero`).
+Every $`x^* \operatorname{diag}(1, 0)\, x` has determinant $`0`, and the determinant is continuous,
+so no norm limit of such elements is invertible. Contrast with $`\mathbb{C}`, where every nonzero
+positive scalar is subequivalent to every other ({name}`TauCeti.cuntzLE_complex_iff`).
 
 ## References
 
-* Rørdam, Part I of Rørdam–Størmer, *Classification of Nuclear C*-Algebras. Entropy in Operator
-  Algebras*, Encyclopaedia of Mathematical Sciences 126, Springer, 2002, §4.1.
+* Rørdam, Part I of Rørdam–Størmer, _Classification of Nuclear C\*-Algebras. Entropy in Operator
+  Algebras_, Encyclopaedia of Mathematical Sciences 126, Springer, 2002, §4.1.
 -/
 public section
 
@@ -30,12 +32,15 @@ open scoped CStarAlgebra ComplexOrder
 
 namespace TauCeti.CuntzMatrixCheck
 
-/-- The rank-one projection `diag(1, 0) = e₁₁` in `M₂(ℂ)`, as a positive element. -/
+/-- The rank-one projection $`\operatorname{diag}(1, 0) = e_{11}` in $`M_2(\mathbb{C})`, as a
+positive element. -/
 noncomputable def diagOneZero : {a : CStarMatrix (Fin 2) (Fin 2) ℂ // 0 ≤ a} :=
   ⟨CStarMatrix.matrixUnit 0 0, (CStarMatrix.isStarProjection_matrixUnit 0).nonneg⟩
 
-/-- **`1 ⋠ diag(1, 0)` in `M₂(ℂ)`.** The identity is not Cuntz subequivalent to the rank-one
-projection `diag(1, 0)`: no sequence `xₙ⋆ diag(1, 0) xₙ` converges to `1`. -/
+/-- *$`1 \not\precsim \operatorname{diag}(1, 0)` in $`M_2(\mathbb{C})`.* The identity is not Cuntz
+subequivalent to the rank-one projection $`\operatorname{diag}(1, 0)`: no sequence
+$`x_n^\star \operatorname{diag}(1, 0) x_n` converges to $`1`.
+-/
 theorem not_cuntzLE_one_diagOneZero :
     ¬ CuntzLE (⟨1, zero_le_one⟩ : {a : CStarMatrix (Fin 2) (Fin 2) ℂ // 0 ≤ a}) diagOneZero := by
   rw [cuntzLE_iff_exists_tendsto]

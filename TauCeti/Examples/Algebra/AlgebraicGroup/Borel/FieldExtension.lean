@@ -9,18 +9,21 @@ public import TauCeti.Algebra.AlgebraicGroup.Borel.Existence
 public import TauCeti.Algebra.AlgebraicGroup.Borel.FieldExtension
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.UpperTriangular.Borel
 
+set_option doc.verso true
+
 /-!
 # Borel subgroups under an extension of algebraically closed fields: checks
 
-Two checks of `TauCeti.HopfIdeal.IsBorelOverAlgClosed.baseChange`, for algebraically closed
-fields `k ⊆ K`.
+Two checks of {name}`TauCeti.HopfIdeal.IsBorelOverAlgClosed.baseChange`, for algebraically closed
+fields $`k \subseteq K`.
 
-* For a torus `T`, the whole group is the Borel subgroup, over `k` and over `K`: the zero Hopf
-  ideal is a Borel subgroup of `T` and of `T_K`.
-* For `GL_n`, the base change of the upper-triangular subgroup over `k` is a Borel subgroup of
-  `GL_{n, K}`, and the base-change isomorphism `K ⊗[k] k[GL_n] ≅ K[GL_n]` carries it to the
-  upper-triangular subgroup over `K`. So the theorem recovers the upper-triangular Borel subgroup
-  of `GL_{n, K}` from the one over `k`.
+* For a torus $`T`, the whole group is the Borel subgroup, over $`k` and over $`K`: the zero Hopf
+  ideal is a Borel subgroup of $`T` and of $`T_K`.
+* For $`\operatorname{GL}_n`, the base change of the upper-triangular subgroup over $`k` is a Borel
+  subgroup of $`\operatorname{GL}_{n, K}`, and the base-change isomorphism
+  $`K \otimes_{k} k[\operatorname{GL}_n] \cong K[\operatorname{GL}_n]` carries it to the
+  upper-triangular subgroup over $`K`. So the theorem recovers the upper-triangular Borel subgroup
+  of $`\operatorname{GL}_{n, K}` from the one over $`k`.
 -/
 
 public section

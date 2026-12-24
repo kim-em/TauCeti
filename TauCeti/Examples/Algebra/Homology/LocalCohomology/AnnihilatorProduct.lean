@@ -7,16 +7,19 @@ module
 
 public import TauCeti.Algebra.Homology.LocalCohomology.AnnihilatorProduct
 
-/-!
-# Annihilator products of local cohomology over `ℤ`
+set_option doc.verso true
 
-With support in `V(2)`, the module `ℤ ⧸ 4ℤ` is its own `H^0`, so its annihilator product with
-cutoff `1` is exactly `4ℤ`, not the radical `2ℤ`. The module `ℤ` has no `2`-power torsion, so its
-annihilator product with cutoff `1` is the unit ideal.
+/-!
+# Annihilator products of local cohomology over $`\mathbb{Z}`
+
+With support in $`V(2)`, the module $`\mathbb{Z} / 4\mathbb{Z}` is its own $`H^0`, so its
+annihilator product with cutoff $`1` is exactly $`4\mathbb{Z}`, not the radical $`2\mathbb{Z}`. The
+module $`\mathbb{Z}` has no $`2`-power torsion, so its annihilator product with cutoff $`1` is the
+unit ideal.
 
 ## References
 
-* K. Česnavičius, *Macaulayfication of Noetherian schemes*, arXiv:1810.04493v2,
+* K. Česnavičius, _Macaulayfication of Noetherian schemes_, arXiv:1810.04493v2,
   Definition 3.1(ii).
 -/
 

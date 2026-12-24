@@ -7,11 +7,13 @@ module
 
 public import TauCeti.Analysis.Matrix.GeneralLinearGroup.StableComponent.FiniteDimensional
 
+set_option doc.verso true
+
 /-!
 # Checks for the stable component group of finite-dimensional C⋆-algebras
 
-For a finite-dimensional C⋆-algebra `A` every unitary is joined to `1`, so `K₁(A) = 0`; here for
-`ℂ³` and for `M₂(ℂ)`.
+For a finite-dimensional C⋆-algebra $`A` every unitary is joined to $`1`, so $`K_1(A) = 0`; here for
+$`\mathbb{C}^3` and for $`M_2(\mathbb{C})`.
 -/
 
 public section

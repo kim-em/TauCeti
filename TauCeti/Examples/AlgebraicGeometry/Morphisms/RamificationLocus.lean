@@ -13,41 +13,46 @@ public import Mathlib.RingTheory.Smooth.Flat
 public import TauCeti.AlgebraicGeometry.Morphisms.RamificationLocus
 import TauCeti.AlgebraicGeometry.Scheme.Regular.Scheme
 import TauCeti.RingTheory.Spectrum.Prime.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples of ramification, non-étale and branch loci
 
-For a field `k`, these examples compute the loci of three morphisms of affine spaces, testing
-`AlgebraicGeometry.Scheme.Hom.ramificationLocus`, `nonEtaleLocus` and `branchLocus`:
+For a field $`k`, these examples compute the loci of three morphisms of affine spaces, testing
+{name}`AlgebraicGeometry.Scheme.Hom.ramificationLocus`,
+{name (full := AlgebraicGeometry.Scheme.Hom.nonEtaleLocus)}`nonEtaleLocus` and
+{name (full := AlgebraicGeometry.Scheme.Hom.branchLocus)}`branchLocus`:
 
-* the closed immersion of the origin `Spec k ⟶ 𝔸¹_k` is unramified but not flat, so its
-  ramification locus is empty while its non-étale locus is the whole of `Spec k`: the two loci in
-  the source differ in general;
-* in characteristic `p > 0`, the relative Frobenius `𝔸¹_k ⟶ 𝔸¹_k`, `t ↦ tᵖ`, is finite and
-  dominant between regular integral schemes but ramified everywhere, since `d(tᵖ) = 0`. So purity
-  of the ramification locus in codimension one must exclude a ramification locus that is the
-  whole source;
-* if `2 ≠ 0` in `k`, the map `𝔸²_k ⟶ 𝔸²_k`, `(x, y) ↦ (u, v) = (x², y)`, is finite and dominant
-  between regular integral schemes. Its ramification locus is `V(x)`
-  (`TauCeti.AlgebraicGeometry.ramificationLocus_square`), and so is its non-étale locus
-  (`TauCeti.AlgebraicGeometry.nonEtaleLocus_square`), as it must be by
-  `AlgebraicGeometry.Scheme.Hom.ramificationLocus_eq_nonEtaleLocus`. In particular the map is not
-  étale at the origin, where it is ramified at the codimension-one point `(x)`: purity of the
-  branch locus cannot drop its hypothesis at codimension-one points. The branch locus is `V(u)`
-  (`TauCeti.AlgebraicGeometry.branchLocus_square`), with generic point `(u)`
-  (`TauCeti.AlgebraicGeometry.isGenericPoint_branchLocus_square`), at which the local ring of
-  `𝔸²_k` has dimension one: the branch locus is irreducible of codimension one, as purity of the
-  branch locus predicts.
+* the closed immersion of the origin $`\operatorname{Spec} k \longrightarrow \mathbb{A}^1_k` is
+  unramified but not flat, so its ramification locus is empty while its non-étale locus is the whole
+  of $`\operatorname{Spec} k`: the two loci in the source differ in general;
+* in characteristic $`p > 0`, the relative Frobenius
+  $`\mathbb{A}^1_k \longrightarrow \mathbb{A}^1_k`, $`t \mapsto t^p`, is finite and dominant between
+  regular integral schemes but ramified everywhere, since $`d(t^p) = 0`. So purity of the
+  ramification locus in codimension one must exclude a ramification locus that is the whole source;
+* if $`2 \ne 0` in $`k`, the map $`\mathbb{A}^2_k \longrightarrow \mathbb{A}^2_k`,
+  $`(x, y) \mapsto (u, v) = (x^2, y)`, is finite and dominant between regular integral schemes. Its
+  ramification locus is $`V(x)` ({forward}`TauCeti.AlgebraicGeometry.ramificationLocus_square`), and
+  so is its non-étale locus ({forward}`TauCeti.AlgebraicGeometry.nonEtaleLocus_square`), as it must
+  be by {name}`AlgebraicGeometry.Scheme.Hom.ramificationLocus_eq_nonEtaleLocus`. In particular the
+  map is not étale at the origin, where it is ramified at the codimension-one point $`(x)`: purity
+  of the branch locus cannot drop its hypothesis at codimension-one points. The branch locus is
+  $`V(u)` ({forward}`TauCeti.AlgebraicGeometry.branchLocus_square`), with generic point $`(u)`
+  ({forward}`TauCeti.AlgebraicGeometry.isGenericPoint_branchLocus_square`), at which the local ring
+  of $`\mathbb{A}^2_k` has dimension one: the branch locus is irreducible of codimension one, as
+  purity of the branch locus predicts.
 
 The ramification loci are computed as supports of the module of Kähler differentials, through
-`RingHom.support_subset_ramificationLocus_specMap` and
-`AlgHom.ramificationLocus_specMap_subset_zeroLocus`.
+{name}`RingHom.support_subset_ramificationLocus_specMap` and
+{name}`AlgHom.ramificationLocus_specMap_subset_zeroLocus`.
 
 ## References
 
 * [Stacks Project, Definition 29.36.1](https://stacks.math.columbia.edu/tag/02G4) and
   [Definition 29.37.1](https://stacks.math.columbia.edu/tag/02GI).
-* A. Grothendieck, *Revêtements étales et groupe fondamental* (SGA 1), Exposé X, Théorème 3.1.
+* A. Grothendieck, _Revêtements étales et groupe fondamental_ (SGA 1), Exposé X, Théorème 3.1.
 -/
 
 public section
@@ -64,12 +69,12 @@ open Polynomial
 
 variable (k : Type u) [Field k]
 
-/-- *test_ramificationLocus_ne_nonEtaleLocus*: the origin `Spec k ⟶ 𝔸¹_k` is a closed
+/-- _test_ramificationLocus_ne_nonEtaleLocus_: the origin `Spec k ⟶ 𝔸¹_k` is a closed
 immersion. -/
 example : IsClosedImmersion (Spec.map (CommRingCat.ofHom (evalRingHom (0 : k)))) :=
   IsClosedImmersion.spec_of_surjective _ fun a ↦ ⟨C a, eval_C⟩
 
-/-- *test_ramificationLocus_ne_nonEtaleLocus*: the origin `Spec k ⟶ 𝔸¹_k` is unramified, so its
+/-- _test_ramificationLocus_ne_nonEtaleLocus_: the origin `Spec k ⟶ 𝔸¹_k` is unramified, so its
 ramification locus is empty. -/
 example : (Spec.map (CommRingCat.ofHom (evalRingHom (0 : k)))).ramificationLocus = ∅ := by
   algebraize [evalRingHom (0 : k)]
@@ -78,7 +83,7 @@ example : (Spec.map (CommRingCat.ofHom (evalRingHom (0 : k)))).ramificationLocus
   rw [Scheme.Hom.ramificationLocus_specMap, Algebra.unramifiedLocus_eq_univ_iff.mpr this]
   exact Set.compl_univ
 
-/-- *test_ramificationLocus_ne_nonEtaleLocus*: the origin `Spec k ⟶ 𝔸¹_k` is not flat, as `x`
+/-- _test_ramificationLocus_ne_nonEtaleLocus_: the origin `Spec k ⟶ 𝔸¹_k` is not flat, as `x`
 kills `k`, so it is étale at no point: its non-étale locus is the whole of `Spec k`. -/
 example : (Spec.map (CommRingCat.ofHom (evalRingHom (0 : k)))).nonEtaleLocus = Set.univ := by
   algebraize [evalRingHom (0 : k)]
@@ -104,7 +109,7 @@ open Polynomial
 
 variable (k : Type u) [Field k] (p : ℕ) [Fact p.Prime] [CharP k p]
 
-/-- *test_ramificationLocus_frobenius*: the relative Frobenius `𝔸¹_k ⟶ 𝔸¹_k`, `t ↦ tᵖ`, is finite,
+/-- _test_ramificationLocus_frobenius_: the relative Frobenius `𝔸¹_k ⟶ 𝔸¹_k`, `t ↦ tᵖ`, is finite,
 since `t` is a root of the monic polynomial `Yᵖ - tᵖ` over `k[tᵖ]`. -/
 example : IsFinite (Spec.map (CommRingCat.ofHom (expand k p).toRingHom)) := by
   rw [IsFinite.SpecMap_iff]
@@ -119,12 +124,12 @@ example : IsFinite (Spec.map (CommRingCat.ofHom (expand k p).toRingHom)) := by
   · convert (RingHom.finiteType_algebraMap (A := k) (B := k[X])).mpr inferInstance
     exact RingHom.ext fun a ↦ expand_C p a
 
-/-- *test_ramificationLocus_frobenius*: the relative Frobenius `𝔸¹_k ⟶ 𝔸¹_k`, `t ↦ tᵖ`, is
+/-- _test_ramificationLocus_frobenius_: the relative Frobenius `𝔸¹_k ⟶ 𝔸¹_k`, `t ↦ tᵖ`, is
 dominant, since `expand k p` is injective. -/
 example : IsDominant (Spec.map (CommRingCat.ofHom (expand k p).toRingHom)) :=
   ⟨RingHom.denseRange_comap_of_injective _ (expand_injective (Fact.out : p.Prime).pos)⟩
 
-/-- *test_ramificationLocus_frobenius*: the relative Frobenius `𝔸¹_k ⟶ 𝔸¹_k`, `t ↦ tᵖ`, is
+/-- _test_ramificationLocus_frobenius_: the relative Frobenius `𝔸¹_k ⟶ 𝔸¹_k`, `t ↦ tᵖ`, is
 ramified at every point, since `d/dt` vanishes on `k[tᵖ]`. -/
 example : (Spec.map (CommRingCat.ofHom (expand k p).toRingHom)).ramificationLocus = Set.univ := by
   have h := RingHom.support_subset_ramificationLocus_specMap (expand k p).toRingHom
@@ -133,10 +138,10 @@ example : (Spec.map (CommRingCat.ofHom (expand k p).toRingHom)).ramificationLocu
   · rw [eq_top_iff, ← Ideal.span_singleton_one, Ideal.span_le, Set.singleton_subset_iff]
     exact Submodule.subset_span ⟨X, by simp⟩
 
-/-- *test_ramificationLocus_frobenius*: `𝔸¹_k` is regular. -/
+/-- _test_ramificationLocus_frobenius_: `𝔸¹_k` is regular. -/
 example : AlgebraicGeometry.IsRegular (Spec (CommRingCat.of k[X])) := inferInstance
 
-/-- *test_ramificationLocus_frobenius*: `𝔸¹_k` is integral. -/
+/-- _test_ramificationLocus_frobenius_: `𝔸¹_k` is integral. -/
 example : IsIntegral (Spec (CommRingCat.of k[X])) := inferInstance
 
 end Frobenius
@@ -147,7 +152,8 @@ open MvPolynomial
 
 variable (k : Type u) [Field k]
 
-/-- The squaring map `(x, y) ↦ (u, v) = (x², y)` on coordinate rings, `u ↦ x²` and `v ↦ y`. -/
+/-- The squaring map $`(x, y) \mapsto (u, v) = (x^2, y)` on coordinate rings, $`u \mapsto x^2` and
+$`v \mapsto y`. -/
 private noncomputable abbrev squareMap : MvPolynomial (Fin 2) k →ₐ[k] MvPolynomial (Fin 2) k :=
   aeval ![X 0 ^ 2, X 1]
 
@@ -155,7 +161,7 @@ private theorem squareMap_X_zero : squareMap k (X 0) = X 0 ^ 2 := by simp [squar
 
 private theorem squareMap_X_one : squareMap k (X 1) = X 1 := by simp [squareMap]
 
-/-- Over `k[y]`, the squaring map is the expansion `x ↦ x²` of polynomials in `x`. -/
+/-- Over $`k[y]`, the squaring map is the expansion $`x \mapsto x^2` of polynomials in $`x`. -/
 private theorem finSuccEquiv_squareMap (f : MvPolynomial (Fin 2) k) :
     finSuccEquiv k 1 (squareMap k f) = Polynomial.expand _ 2 (finSuccEquiv k 1 f) := by
   have h1 : finSuccEquiv k 1 (X 1) = Polynomial.C (X 0) := finSuccEquiv_X_succ (j := 0)
@@ -170,7 +176,7 @@ private theorem squareMap_injective : Function.Injective (squareMap k) := fun f 
   (finSuccEquiv k 1).injective <| Polynomial.expand_injective two_pos <| by
     rw [← finSuccEquiv_squareMap, ← finSuccEquiv_squareMap, h]
 
-/-- The ramification locus of the squaring map lies in `V(x)` when `2 ≠ 0` in `k`. -/
+/-- The ramification locus of the squaring map lies in $`V(x)` when $`2 \ne 0` in {lean}`k`. -/
 private theorem ramificationLocus_squareMap_subset (h2 : (2 : k) ≠ 0) :
     (Spec.map (CommRingCat.ofHom (squareMap k).toRingHom)).ramificationLocus ⊆
       PrimeSpectrum.zeroLocus {X 0} := by
@@ -188,7 +194,7 @@ private theorem ramificationLocus_squareMap_subset (h2 : (2 : k) ≠ 0) :
   exact derivation_eq_zero_of_forall_mem_vars (D := (X 0 : MvPolynomial (Fin 2) k) • D) (f := t)
     fun i _ ↦ by fin_cases i <;> simp [h0, h1]
 
-/-- The ramification locus of the squaring map contains `V(x)`. -/
+/-- The ramification locus of the squaring map contains $`V(x)`. -/
 private theorem zeroLocus_subset_ramificationLocus_squareMap :
     PrimeSpectrum.zeroLocus {X 0} ⊆
       (Spec.map (CommRingCat.ofHom (squareMap k).toRingHom)).ramificationLocus := by
@@ -219,7 +225,7 @@ private theorem zeroLocus_subset_ramificationLocus_squareMap :
     rw [this]
     exact Submodule.smul_mem _ t (Submodule.subset_span ⟨X 0, rfl⟩)
 
-/-- The squaring map sends `V(x)` onto `V(u)`. -/
+/-- The squaring map sends $`V(x)` onto $`V(u)`. -/
 private theorem image_comap_squareMap_zeroLocus :
     PrimeSpectrum.comap (squareMap k).toRingHom '' PrimeSpectrum.zeroLocus {X 0} =
       PrimeSpectrum.zeroLocus {X 0} := by
@@ -244,8 +250,9 @@ private theorem image_comap_squareMap_zeroLocus :
       rw [PrimeSpectrum.comap_asIdeal, PrimeSpectrum.comap_asIdeal,
         ← Ideal.mk_ker (I := P.asIdeal), RingHom.comap_ker, RingHom.comap_ker, hσ]
 
-/-- *test_branchLocus_square*: if `2 ≠ 0` in `k`, the map `𝔸²_k ⟶ 𝔸²_k`,
-`(x, y) ↦ (x², y)`, has ramification locus `V(x)`. -/
+/-- _test_branchLocus_square_: if $`2 \ne 0` in {lean}`k`, the map
+$`\mathbb{A}^2_k \longrightarrow \mathbb{A}^2_k`, $`(x, y) \mapsto (x^2, y)`, has ramification locus
+$`V(x)`. -/
 theorem AlgebraicGeometry.ramificationLocus_square (h2 : (2 : k) ≠ 0) :
     (Spec.map (CommRingCat.ofHom
       (aeval ![X 0 ^ 2, X 1] : MvPolynomial (Fin 2) k →ₐ[k] MvPolynomial (Fin 2) k).toRingHom)
@@ -253,8 +260,9 @@ theorem AlgebraicGeometry.ramificationLocus_square (h2 : (2 : k) ≠ 0) :
   subset_antisymm (ramificationLocus_squareMap_subset k h2)
     (zeroLocus_subset_ramificationLocus_squareMap k)
 
-/-- *test_branchLocus_square*: if `2 ≠ 0` in `k`, the map `𝔸²_k ⟶ 𝔸²_k`,
-`(x, y) ↦ (u, v) = (x², y)`, has branch locus `V(u)`. -/
+/-- _test_branchLocus_square_: if $`2 \ne 0` in {lean}`k`, the map
+$`\mathbb{A}^2_k \longrightarrow \mathbb{A}^2_k`, $`(x, y) \mapsto (u, v) = (x^2, y)`, has branch
+locus $`V(u)`. -/
 theorem AlgebraicGeometry.branchLocus_square (h2 : (2 : k) ≠ 0) :
     (Spec.map (CommRingCat.ofHom
       (aeval ![X 0 ^ 2, X 1] : MvPolynomial (Fin 2) k →ₐ[k] MvPolynomial (Fin 2) k).toRingHom)
@@ -262,13 +270,14 @@ theorem AlgebraicGeometry.branchLocus_square (h2 : (2 : k) ≠ 0) :
   rw [Scheme.Hom.branchLocus_def, AlgebraicGeometry.ramificationLocus_square k h2]
   exact (Set.image_congr fun q _ ↦ Spec.map_apply _ q).trans (image_comap_squareMap_zeroLocus k)
 
-/-- *test_purity_needs_codimOne*: `𝔸²_k`, the source and target of the squaring map, is
+/-- _test_purity_needs_codimOne_: `𝔸²_k`, the source and target of the squaring map, is
 regular. -/
 example : AlgebraicGeometry.IsRegular (Spec (CommRingCat.of (MvPolynomial (Fin 2) k))) :=
   inferInstance
 
-/-- *test_purity_needs_codimOne*: the map `𝔸²_k ⟶ 𝔸²_k`, `(x, y) ↦ (x², y)`, is finite, since
-`x` is a root of the monic polynomial `T² - x²` over `k[x², y]`. -/
+/-- _test\_purity\_needs\_codimOne_: the map $`\mathbb{A}^2_k \longrightarrow \mathbb{A}^2_k`,
+$`(x, y) \mapsto (x^2, y)`, is finite, since $`x` is a root of the monic polynomial $`T^2 - x^2`
+over $`k[x^2, y]`. -/
 private theorem isFinite_specMap_squareMap :
     IsFinite (Spec.map (CommRingCat.ofHom (squareMap k).toRingHom)) := by
   rw [IsFinite.SpecMap_iff]
@@ -287,14 +296,16 @@ private theorem isFinite_specMap_squareMap :
       inferInstance
     exact RingHom.ext (squareMap k).commutes
 
-/-- *test_purity_branchLocus_square*: the map `𝔸²_k ⟶ 𝔸²_k`, `(x, y) ↦ (x², y)`, is dominant,
-since the substitution `(x, y) ↦ (x², y)` is injective. -/
+/-- _test\_purity\_branchLocus\_square_: the map $`\mathbb{A}^2_k \longrightarrow \mathbb{A}^2_k`,
+$`(x, y) \mapsto (x^2, y)`, is dominant, since the substitution $`(x, y) \mapsto (x^2, y)` is
+injective. -/
 private theorem isDominant_specMap_squareMap :
     IsDominant (Spec.map (CommRingCat.ofHom (squareMap k).toRingHom)) :=
   ⟨RingHom.denseRange_comap_of_injective _ (squareMap_injective k)⟩
 
-/-- *test_purity_branchLocus_square*: if `2 ≠ 0` in `k`, the map `𝔸²_k ⟶ 𝔸²_k`,
-`(x, y) ↦ (x², y)`, has non-étale locus `V(x)`, equal to its ramification locus. -/
+/-- _test\_purity\_branchLocus\_square_: if $`2 \ne 0` in {lean}`k`, the map
+$`\mathbb{A}^2_k \longrightarrow \mathbb{A}^2_k`, $`(x, y) \mapsto (x^2, y)`, has non-étale locus
+$`V(x)`, equal to its ramification locus. -/
 theorem AlgebraicGeometry.nonEtaleLocus_square (h2 : (2 : k) ≠ 0) :
     (Spec.map (CommRingCat.ofHom
       (aeval ![X 0 ^ 2, X 1] : MvPolynomial (Fin 2) k →ₐ[k] MvPolynomial (Fin 2) k).toRingHom)
@@ -304,7 +315,7 @@ theorem AlgebraicGeometry.nonEtaleLocus_square (h2 : (2 : k) ≠ 0) :
   rw [← Scheme.Hom.ramificationLocus_eq_nonEtaleLocus,
     AlgebraicGeometry.ramificationLocus_square k h2]
 
-/-- *test_purity_needs_codimOne*: if `2 ≠ 0` in `k`, the map `𝔸²_k ⟶ 𝔸²_k`, `(x, y) ↦ (x², y)`,
+/-- _test_purity_needs_codimOne_: if `2 ≠ 0` in `k`, the map `𝔸²_k ⟶ 𝔸²_k`, `(x, y) ↦ (x², y)`,
 is not étale at the origin `(x, y)`, the kernel of the constant coefficient. The map is finite
 and `𝔸²_k` is regular, but the map is ramified at the codimension-one point `(x)` specializing to
 the origin. -/
@@ -320,8 +331,9 @@ example (h2 : (2 : k) ≠ 0) :
   exact (PrimeSpectrum.mem_zeroLocus _ _).mpr <| Set.singleton_subset_iff.mpr <|
     RingHom.mem_ker.mpr (constantCoeff_X _ _)
 
-/-- *test_purity_branchLocus_square*: if `2 ≠ 0` in `k`, the branch locus `V(u)` of the map
-`𝔸²_k ⟶ 𝔸²_k`, `(x, y) ↦ (u, v) = (x², y)`, is irreducible, with generic point `(u)`. -/
+/-- _test\_purity\_branchLocus\_square_: if $`2 \ne 0` in {lean}`k`, the branch locus $`V(u)` of the
+map $`\mathbb{A}^2_k \longrightarrow \mathbb{A}^2_k`,
+$`(x, y) \mapsto (u, v) = (x^2, y)`, is irreducible, with generic point $`(u)`. -/
 theorem AlgebraicGeometry.isGenericPoint_branchLocus_square (h2 : (2 : k) ≠ 0) :
     IsGenericPoint (⟨Ideal.span {X 0}, (Ideal.span_singleton_prime (X_ne_zero _)).mpr prime_X⟩ :
         Spec (CommRingCat.of (MvPolynomial (Fin 2) k)))
@@ -331,7 +343,7 @@ theorem AlgebraicGeometry.isGenericPoint_branchLocus_square (h2 : (2 : k) ≠ 0)
   rw [AlgebraicGeometry.branchLocus_square k h2, IsGenericPoint, PrimeSpectrum.closure_singleton,
     PrimeSpectrum.zeroLocus_span]
 
-/-- *test_purity_branchLocus_square*: the point `(u)` of `𝔸²_k` has codimension one: the local
+/-- _test_purity_branchLocus_square_: the point `(u)` of `𝔸²_k` has codimension one: the local
 ring of `𝔸²_k` there has dimension one. If `2 ≠ 0` in `k`, then `(u)` is the generic point of the
 branch locus of the map `𝔸²_k ⟶ 𝔸²_k`, `(x, y) ↦ (u, v) = (x², y)`
 (`isGenericPoint_branchLocus_square`). -/

@@ -8,10 +8,12 @@ module
 import Mathlib.Algebra.Group.Equiv.Opposite
 import TauCeti.Algebra.Group.Subgroup.RangeOpposite
 
+set_option doc.verso true
+
 /-!
 # Regression examples: anti-automorphisms of the range of a homomorphism
 
-These examples exercise `TauCeti.Algebra.Group.Subgroup.RangeOpposite`: inversion, which
+These examples exercise {module}`TauCeti.Algebra.Group.Subgroup.RangeOpposite`: inversion, which
 stabilizes every kernel, induces inversion on the range of a homomorphism, and the inverse of
 the induced anti-automorphism reduces to the map itself.
 -/

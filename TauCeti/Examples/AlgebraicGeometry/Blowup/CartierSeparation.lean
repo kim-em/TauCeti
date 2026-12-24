@@ -10,18 +10,24 @@ import Mathlib.Algebra.MvPolynomial.CommRing
 import TauCeti.AlgebraicGeometry.Blowup.CartierSeparation
 import TauCeti.RingTheory.Ideal.Colon
 
+set_option doc.verso true
+
 /-!
 # Examples: Cartier separation
 
-Concrete checks of Cartier separation (`TauCeti.AlgebraicGeometry.Blowup.CartierSeparation`):
+Concrete checks of Cartier separation
+({module}`TauCeti.AlgebraicGeometry.Blowup.CartierSeparation`):
 
-* On `𝔸²_k = Spec k[X, Y]`, blowing up `(X, Y)` separates the strict transforms of the two
-  coordinate axes `(X)` and `(Y)`, producing disjoint effective Cartier divisors.
-* On `𝔸¹_k = Spec k[t]`, for `D₁ = 2[0] = (t²)` and `D₂ = 3[0] = (t³)`, the blowup along
-  `(t²) ⊔ (t³) = (t²)` is an isomorphism, with `D'₁ = ⊤` and `D'₂ = p* (t)`.
-* On the nonreduced scheme `Spec ℚ[e, t]/(e²) = Spec (DualNumber ℚ)[t]`, `(t)` is effective
-  Cartier while `(e)` is not; for `D₁ = (t)` and `D₂ = (t²)`, the blowup along `(t)` is an
-  isomorphism with residual ideals `⊤` and `p* (t)`.
+* On $`\mathbb{A}^2_k = \operatorname{Spec} k[X, Y]`, blowing up $`(X, Y)` separates the strict
+  transforms of the two coordinate axes $`(X)` and $`(Y)`, producing disjoint effective Cartier
+  divisors.
+* On $`\mathbb{A}^1_k = \operatorname{Spec} k[t]`, for $`D_1 = 2[0] = (t^2)` and
+  $`D_2 = 3[0] = (t^3)`, the blowup along $`(t^2) \sqcup (t^3) = (t^2)` is an isomorphism, with
+  $`D'_1 = \top` and $`D'_2 = p^* (t)`.
+* On the nonreduced scheme
+  $`\operatorname{Spec} \mathbb{Q}[e, t]/(e^2) = \operatorname{Spec} (\operatorname{DualNumber} \mathbb{Q})[t]`,
+  $`(t)` is effective Cartier while $`(e)` is not; for $`D_1 = (t)` and $`D_2 = (t^2)`, the blowup
+  along $`(t)` is an isomorphism with residual ideals $`\top` and $`p^*(t)`.
 -/
 
 open CategoryTheory AlgebraicGeometry AlgebraicGeometry.Scheme.IdealSheafData

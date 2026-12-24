@@ -11,6 +11,8 @@ public import TauCeti.RingTheory.Huber.Padic.Field
 public import TauCeti.RingTheory.Huber.WeightedRestrictedSeries.PairOfDefinition
 import TauCeti.AlgebraicGeometry.AdicSpace.Spa.PadicInt
 
+set_option doc.verso true
+
 /-!
 # Completed residue pairs on the p-adic disc
 

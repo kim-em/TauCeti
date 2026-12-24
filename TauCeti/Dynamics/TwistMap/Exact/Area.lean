@@ -11,29 +11,36 @@ import Mathlib.Analysis.Calculus.ContDiff.Comp
 import Mathlib.Analysis.Calculus.FDeriv.Mul
 import TauCeti.Analysis.Calculus.FDeriv.ExactPullback
 import TauCeti.LinearAlgebra.Determinant.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exact maps of the strip preserve area
 
-Let `F` be a map of the open strip `ℝ × J` which is exact for the primitive `λ = g dx`
-(`TauCeti.IsExactForPrimitive`): `F*λ − λ = dS` for a function `S` on the strip. Then `F`
-preserves the area form `ω = −dλ = ρ dx ∧ dy`, `ρ = ∂_y g`, since
-`F*ω − ω = −d(F*λ − λ) = −d dS = 0`. In coordinates, at every point `p` of the strip,
+Let $`F` be a map of the open strip $`\mathbb{R} \times J` which is exact for the primitive
+$`\lambda = g\,dx` ({name}`TauCeti.IsExactForPrimitive`): $`F^*\lambda - \lambda = dS` for a
+function $`S` on the strip. Then $`F` preserves the area form
+$`\omega = -d\lambda = \rho\,dx \wedge dy`, $`\rho = \partial_y g`, since
+$`F^*\omega - \omega = -d(F^*\lambda - \lambda) = -d\,dS = 0`. In coordinates, at every point $`p`
+of the strip,
 
-`ρ(F p) · det DF(p) = ρ(p)`
+$`\rho(F(p)) \cdot \det DF(p) = \rho(p)`
 
-(`TauCeti.IsExactForPrimitive.fderiv_apply_zero_one_mul_det`), provided `F` is of class `C¹` at
-`p` and `g` is differentiable at `p` and at `F p`. The proof is the exterior derivative of the
-pullback by a `C¹` map (`TauCeti.sub_eq_sub_of_hasFDerivAt_comp_sub`): since `F*λ − λ = dS`, the
-antisymmetric parts of the derivatives of `y ↦ g(F y) dx` along `DF(p)` and of `y ↦ g(y) dx` agree
-on `((1, 0), (0, 1))`, and the transformation rule of the two-form `dx ∧ dg` under `DF(p)`
-(`LinearMap.det_mul_wedge_finTwoProd`) turns this into `∂_y g(F p) · det DF(p) = ∂_y g(p)`.
+({forward}`TauCeti.IsExactForPrimitive.fderiv_apply_zero_one_mul_det`), provided $`F` is of class
+$`C^1` at $`p` and $`g` is differentiable at $`p` and at $`F(p)`. The proof is the exterior
+derivative of the pullback by a $`C^1` map ({name}`TauCeti.sub_eq_sub_of_hasFDerivAt_comp_sub`):
+since $`F^*\lambda - \lambda = dS`, the antisymmetric parts of the derivatives of
+$`y \mapsto g(F y) dx` along $`DF(p)` and of $`y \mapsto g(y) dx` agree on $`((1, 0), (0, 1))`, and
+the transformation rule of the two-form $`dx \land dg` under $`DF(p)`
+({name}`LinearMap.det_mul_wedge_finTwoProd`) turns this into
+$`\partial_y g(F(p)) \cdot \det DF(p) = \partial_y g(p)`.
 
-For `g = y` (`ρ = 1`) this says that an exact map has Jacobian determinant `1`.
+For $`g = y` ($`\rho = 1`) this says that an exact map has Jacobian determinant $`1`.
 
 ## References
 
-* M. R. Herman, *Sur les courbes invariantes par les difféomorphismes de l'anneau, Vol. 1*,
+* M. R. Herman, _Sur les courbes invariantes par les difféomorphismes de l'anneau, Vol. 1_,
   Astérisque 103–104, 1983, Chapitre I, §4.3.
 -/
 
@@ -43,10 +50,12 @@ open Set Filter Topology
 
 namespace TauCeti
 
-/-- **Exact maps preserve area.** Let `F` be exact for the primitive `λ = g dx` on the open strip
-`ℝ × J`, and let `p` be a point of the strip at which `F` is of class `C¹`, with `g`
-differentiable at `p` and at `F p`. Then `∂_y g(F p) · det DF(p) = ∂_y g(p)`: `F` preserves the
-area form `∂_y g dx ∧ dy` at `p`. -/
+/-- *Exact maps preserve area.* Let {lean}`F` be exact for the primitive $`\lambda = g\,dx` on the
+open strip $`\mathbb{R} \times J`, and let {lean}`p` be a point of the strip at which {lean}`F` is
+of class $`C^1`, with {lean}`g` differentiable at {lean}`p` and at {lean}`F p`. Then
+$`\partial_y g(F(p)) \cdot \det DF(p) = \partial_y g(p)`: {lean}`F` preserves the area form
+$`\partial_y g\,dx \wedge dy` at {lean}`p`.
+-/
 theorem IsExactForPrimitive.fderiv_apply_zero_one_mul_det {ℓ : ℝ} {J : Set ℝ}
     {F : ℝ × ℝ → ℝ × ℝ} {g : ℝ × ℝ → ℝ} (hF : IsExactForPrimitive ℓ J F g) (hJ : IsOpen J)
     {p : ℝ × ℝ} (hp : p ∈ univ ×ˢ J) (hF₁ : ContDiffAt ℝ 1 F p)

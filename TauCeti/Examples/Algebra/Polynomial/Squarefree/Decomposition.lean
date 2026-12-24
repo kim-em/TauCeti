@@ -12,12 +12,14 @@ import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.LinearCombination
 import TauCeti.Algebra.Polynomial.XPow.SubC
 
-/-!
-# Examples: squarefree decompositions over `ℚ`
+set_option doc.verso true
 
-The squarefree factors of `f = 3 (X - 1)³ (X + 2)² (X² + 1)` over `ℚ` are
-`g₁ = X² + 1`, `g₂ = X + 2`, `g₃ = X - 1` and `gᵢ = 1` for `i ≥ 4`. They are read off the
-factorization by the uniqueness of the squarefree decomposition, whose hypotheses are checked
+/-!
+# Examples: squarefree decompositions over $`\mathbb{Q}`
+
+The squarefree factors of $`f = 3 (X - 1)^3 (X + 2)^2 (X^2 + 1)` over $`\mathbb{Q}` are
+$`g_1 = X^2 + 1`, $`g_2 = X + 2`, $`g_3 = X - 1` and $`g_i = 1` for $`i \ge 4`. They are read off
+the factorization by the uniqueness of the squarefree decomposition, whose hypotheses are checked
 here: the three factors are monic, irreducible (so squarefree) and pairwise coprime. A nonzero
 constant has only trivial squarefree factors.
 -/
@@ -28,16 +30,16 @@ open Polynomial
 
 namespace TauCeti.Examples
 
-/-- The factors `X² + 1`, `X + 2`, `X - 1` of `3 (X - 1)³ (X + 2)² (X² + 1)`, indexed by their
-multiplicities, and `1` at every other index. -/
+/-- The factors $`X^2 + 1`, $`X + 2`, $`X - 1` of $`3 (X - 1)^3 (X + 2)^2 (X^2 + 1)`, indexed by
+their multiplicities, and $`1` at every other index. -/
 private noncomputable def factor : ℕ → ℚ[X]
   | 1 => X ^ 2 + 1
   | 2 => X + 2
   | 3 => X - 1
   | _ => 1
 
-/-- The squarefree factors of `3 (X - 1)³ (X + 2)² (X² + 1)` of positive index are given by
-`factor`, by the uniqueness of the squarefree decomposition: the three factors are monic,
+/-- The squarefree factors of $`3 (X - 1)^3 (X + 2)^2 (X^2 + 1)` of positive index are given by
+{name}`factor`, by the uniqueness of the squarefree decomposition: the three factors are monic,
 squarefree and pairwise coprime, with explicit Bézout identities. -/
 private theorem squarefreeFactor_example {i : ℕ} (hi : 1 ≤ i) :
     squarefreeFactor (C 3 * (X - 1) ^ 3 * (X + 2) ^ 2 * (X ^ 2 + 1) : ℚ[X]) i =
@@ -68,8 +70,8 @@ private theorem squarefreeFactor_example {i : ℕ} (hi : 1 ≤ i) :
     norm_num [factor]
     ring
 
-/-- The squarefree factors of index `1`, `2`, `3` and `4` of `3 (X - 1)³ (X + 2)² (X² + 1)` over
-`ℚ` are `X² + 1`, `X + 2`, `X - 1` and `1`. -/
+/-- The squarefree factors of index $`1`, $`2`, $`3` and $`4` of $`3 (X - 1)^3 (X + 2)^2 (X^2 + 1)`
+over $`\mathbb{Q}` are $`X^2 + 1`, $`X + 2`, $`X - 1` and $`1`. -/
 theorem squarefreeFactor_C_three_mul_X_sub_one_pow_three :
     squarefreeFactor (C 3 * (X - 1) ^ 3 * (X + 2) ^ 2 * (X ^ 2 + 1) : ℚ[X]) 1 = X ^ 2 + 1 ∧
       squarefreeFactor (C 3 * (X - 1) ^ 3 * (X + 2) ^ 2 * (X ^ 2 + 1) : ℚ[X]) 2 = X + 2 ∧

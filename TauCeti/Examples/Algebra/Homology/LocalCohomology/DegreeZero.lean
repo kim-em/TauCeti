@@ -12,19 +12,23 @@ public import Mathlib.RingTheory.Spectrum.Prime.Basic
 public import TauCeti.Algebra.Homology.LocalCohomology.DegreeZero
 import TauCeti.Algebra.Module.Torsion.PrimaryComponent
 
+set_option doc.verso true
+
 /-!
 # Examples: local cohomology in degree zero
 
-Mathlib's local cohomology `H⁰_J(M)` is the colimit of `Hom(R ⧸ Jⁿ, M)`, the `J`-power torsion of
-`M` (`localCohomology.range_degreeZeroToModule`).
+Mathlib's local cohomology $`H^0_J(M)` is the colimit of $`\operatorname{Hom}(R / J^n, M)`, the
+$`J`-power torsion of $`M` ({name}`localCohomology.range_degreeZeroToModule`).
 
-* For a discrete valuation ring `R` with maximal ideal `𝔪`, `H⁰_𝔪(R) = 0`.
-* Let `k` be a nonzero commutative ring, `A = k[x₀, x₁, …] ⧸ (x_j ^ (j + 2))` and
-  `I = (x₀, x₁, …)`. Every `x_j` is nilpotent, so `V(I) = Spec A`, and `A` is not Noetherian: its
-  nilradical is not nilpotent. Yet `H⁰_I(A) = 0`: for a nonzero class `a` and any `n`, a variable
-  `x_j` that does not occur in a representative of `a`, with `j + 2 > n`, has `x_jⁿ a ≠ 0`, and
-  `x_jⁿ ∈ Iⁿ`. So the native local cohomology of a non-Noetherian ring can vanish in degree zero
-  along an ideal whose zero locus is the whole spectrum.
+* For a discrete valuation ring $`R` with maximal ideal $`\mathfrak{m}`,
+  $`H^0_{\mathfrak{m}}(R) = 0`.
+* Let $`k` be a nonzero commutative ring, $`A = k[x_0, x_1, \ldots] / (x_j^{j + 2})` and
+  $`I = (x_0, x_1, \ldots)`. Every $`x_j` is nilpotent, so $`V(I) = \operatorname{Spec} A`, and $`A`
+  is not Noetherian: its nilradical is not nilpotent. Yet $`H^0_I(A) = 0`: for a nonzero class $`a`
+  and any $`n`, a variable $`x_j` that does not occur in a representative of $`a`, with
+  $`j + 2 > n`, has $`x_j^n a \ne 0`, and $`x_j^n \in I^n`. So the native local cohomology of a
+  non-Noetherian ring can vanish in degree zero along an ideal whose zero locus is the whole
+  spectrum.
 -/
 
 public section
@@ -44,23 +48,23 @@ example (R : Type u) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] :
 
 variable (k : Type u) [CommRing k]
 
-/-- The exponents of the relations `x_j ^ (j + 2) = 0`. -/
+/-- The exponents of the relations $`x_j^{j + 2} = 0`. -/
 abbrev relationExponents : Set (ℕ →₀ ℕ) := Set.range fun j ↦ Finsupp.single j (j + 2)
 
-/-- The monomial ideal `(x_j ^ (j + 2))` of `k[x₀, x₁, …]`. -/
+/-- The monomial ideal $`(x_j^{j + 2})` of $`k[x_0, x_1, \ldots]`. -/
 abbrev relations : Ideal (MvPolynomial ℕ k) :=
   Ideal.span ((fun s ↦ monomial s (1 : k)) '' relationExponents)
 
-/-- The ring `A = k[x₀, x₁, …] ⧸ (x_j ^ (j + 2))`. -/
+/-- The ring $`A = k[x_0, x_1, \ldots] / (x_j^{j + 2})`. -/
 abbrev TruncatedRing : Type u := MvPolynomial ℕ k ⧸ relations k
 
-/-- The ideal `I = (x₀, x₁, …)` of `A`. -/
+/-- The ideal $`I = (x_0, x_1, \ldots)` of $`A`. -/
 def ideal : Ideal (TruncatedRing k) := Ideal.span (Set.range fun j ↦ Ideal.Quotient.mk _ (X j))
 
 variable {k}
 
-/-- If `x_jⁿ p` lies in the relation ideal for a variable `x_j` not occurring in `p` with
-`n < j + 2`, then so does `p`. -/
+/-- If $`x_j^n p` lies in the relation ideal for a variable $`x_j` not occurring in {lean}`p` with
+$`n < j + 2`, then so does {lean}`p`. -/
 theorem mem_relations_of_X_pow_mul_mem {p : MvPolynomial ℕ k} {j n : ℕ} (hj : j ∉ p.vars)
     (hn : n < j + 2) (h : X j ^ n * p ∈ relations k) : p ∈ relations k := by
   rw [mem_ideal_span_monomial_image] at h ⊢
@@ -81,8 +85,9 @@ theorem mem_relations_of_X_pow_mul_mem {p : MvPolynomial ℕ k} {j n : ℕ} (hj 
     omega
   · rwa [Finsupp.single_eq_of_ne hij, zero_add] at hle
 
-/-- For a nonzero class `a` of `A` and any `n`, some `xⁿ` with `x ∈ I` does not kill `a`: a
-variable `x_j` that does not occur in a representative of `a`, with `j + 2 > n`. -/
+/-- For a nonzero class {lean}`a` of $`A` and any {lean}`n`, some $`x^n` with $`x \in I` does not
+kill {lean}`a`: a variable $`x_j` that does not occur in a representative of {lean}`a`, with
+$`j + 2 > n`. -/
 theorem exists_pow_mul_ne_zero {a : TruncatedRing k} (ha : a ≠ 0) (n : ℕ) :
     ∃ x ∈ ideal k, x ^ n * a ≠ 0 := by
   obtain ⟨p, rfl⟩ := Ideal.Quotient.mk_surjective a
@@ -95,29 +100,30 @@ theorem exists_pow_mul_ne_zero {a : TruncatedRing k} (ha : a ≠ 0) (n : ℕ) :
   rw [← map_pow, ← map_mul, Ideal.Quotient.eq_zero_iff_mem] at h
   exact Ideal.Quotient.eq_zero_iff_mem.mpr (mem_relations_of_X_pow_mul_mem hj (by omega) h)
 
-/-- No nonzero element of `A` is killed by a power of `I`. -/
+/-- No nonzero element of $`A` is killed by a power of $`I`. -/
 theorem primaryComponent_ideal_eq_bot : Ideal.primaryComponent (TruncatedRing k) (ideal k) = ⊥ :=
   Ideal.primaryComponent_eq_bot_of_forall_exists_pow_smul_ne_zero fun _ ha n ↦ by
     simpa only [smul_eq_mul] using exists_pow_mul_ne_zero ha n
 
-/-- **`H⁰_I(A) = 0`** for the native local cohomology of `A = k[x₀, x₁, …] ⧸ (x_j ^ (j + 2))`
-along `I = (x₀, x₁, …)`. -/
+/-- *$`H^0_I(A) = 0`* for the native local cohomology of $`A = k[x_0, x_1, \ldots] / (x_j^{j + 2})`
+along $`I = (x_0, x_1, \ldots)`. -/
 theorem isZero_localCohomology_zero :
     IsZero ((localCohomology (ideal k) 0).obj (ModuleCat.of (TruncatedRing k) (TruncatedRing k))) :=
   (localCohomology.isZero_obj_zero_iff _ _).mpr primaryComponent_ideal_eq_bot
 
-/-- Every generator `x_j` of `I` is nilpotent: `x_j ^ (j + 2) = 0`. -/
+/-- Every generator $`x_j` of $`I` is nilpotent: $`x_j^{j + 2} = 0`. -/
 theorem X_pow_eq_zero (j : ℕ) : (Ideal.Quotient.mk (relations k) (X j)) ^ (j + 2) = 0 := by
   rw [← map_pow, Ideal.Quotient.eq_zero_iff_mem, X_pow_eq_monomial]
   exact Ideal.subset_span ⟨_, ⟨j, rfl⟩, rfl⟩
 
-/-- `I` lies in the nilradical of `A`, so its zero locus `V(I)` is all of `Spec A`. -/
+/-- $`I` lies in the nilradical of $`A`, so its zero locus $`V(I)` is all of
+$`\operatorname{Spec} A`. -/
 theorem zeroLocus_ideal : PrimeSpectrum.zeroLocus (ideal k : Set (TruncatedRing k)) = Set.univ := by
   rw [PrimeSpectrum.zeroLocus_eq_univ_iff, SetLike.coe_subset_coe, ideal, Ideal.span_le]
   rintro _ ⟨j, rfl⟩
   exact ⟨j + 2, X_pow_eq_zero j⟩
 
-/-- `1` is not in the relation ideal over a nonzero ring: no relation exponent is `0`. -/
+/-- $`1` is not in the relation ideal over a nonzero ring: no relation exponent is $`0`. -/
 theorem one_notMem_relations [Nontrivial k] : (1 : MvPolynomial ℕ k) ∉ relations k := by
   rw [mem_ideal_span_monomial_image]
   intro h
@@ -125,8 +131,8 @@ theorem one_notMem_relations [Nontrivial k] : (1 : MvPolynomial ℕ k) ∉ relat
   have := Finsupp.single_le_iff.mp hle
   simp at this
 
-/-- **`A` is not Noetherian.** In a Noetherian ring the nilradical is nilpotent, but `x_m ^ m ≠ 0`
-for every `m`, although every `x_j` is nilpotent. -/
+/-- *$`A` is not Noetherian.* In a Noetherian ring the nilradical is nilpotent, but $`x_m^m \ne 0`
+for every $`m`, although every $`x_j` is nilpotent. -/
 theorem not_isNoetherianRing [Nontrivial k] : ¬ IsNoetherianRing (TruncatedRing k) := by
   intro _
   obtain ⟨m, hm⟩ := IsNoetherianRing.isNilpotent_nilradical (TruncatedRing k)

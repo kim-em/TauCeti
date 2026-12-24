@@ -9,11 +9,13 @@ import Mathlib.Algebra.Field.ZMod
 import Mathlib.Tactic.NormNum
 import TauCeti.Algebra.Polynomial.Expand
 
+set_option doc.verso true
+
 /-!
 # Expanded Hasse derivatives in prime and composite characteristic
 
-The low-order derivatives of polynomials in `X^q` vanish when `q` is a power of the
-prime characteristic. Over `ZMod 4`, the second Hasse derivative of `X⁴` is nonzero,
+The low-order derivatives of polynomials in $`X^q` vanish when $`q` is a power of the
+prime characteristic. Over {lean}`ZMod 4`, the second Hasse derivative of $`X^4` is nonzero,
 so characteristic four cannot replace the prime-characteristic hypothesis.
 -/
 

@@ -8,6 +8,8 @@ module
 import TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.Affinoid.GlobalSections
 import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Polydisc.OpenUnitDisc.Adic
 
+set_option doc.verso true
+
 /-!
 # Tests for global sections of morphisms into affinoids
 

@@ -11,15 +11,18 @@ import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Pow
 
+set_option doc.verso true
+
 /-!
-# Continuous partial derivatives give `C¹`: checks
+# Continuous partial derivatives give $`C^1`: checks
 
-* `f(x) = x₁ x₂` on `ℝ²` has partial derivatives `g₁ = x₂` and `g₂ = x₁`, so it is `C¹` with
-  `fderiv ℝ f x v = x₂ v₁ + x₁ v₂`.
-* Continuity of the partial derivatives is needed: `f(x) = x₁ x₂ / (x₁² + x₂²)`, `f(0) = 0`, has
-  partial derivatives at every point (both `0` at the origin) but is not continuous at the origin.
+* $`f(x) = x_1 x_2` on $`\mathbb{R}^2` has partial derivatives $`g_1 = x_2` and $`g_2 = x_1`, so it
+  is $`C^1` with $`\operatorname{fderiv}(\mathbb{R}, f, x, v) = x_2(v_1) + x_1(v_2)`.
+* Continuity of the partial derivatives is needed: $`f(x) = x_1 x_2 / (x_1^2 + x_2^2)`, $`f(0) = 0`,
+  has partial derivatives at every point (both $`0` at the origin) but is not continuous at the
+  origin.
 
-Coordinates are indexed by `Fin 2`, so `x₁ = x 0` and `x₂ = x 1`.
+Coordinates are indexed by {lean}`Fin 2`, so $`x_1 = x 0` and $`x_2 = x 1`.
 -/
 
 public noncomputable section
@@ -51,7 +54,7 @@ example :
   rw [hv, map_add, map_smul, map_smul, h2 x (Set.mem_univ _) 0, h2 x (Set.mem_univ _) 1]
   simp [mul_comm]
 
-/-- The function `x₁ x₂ / (x₁² + x₂²)`, which vanishes at the origin. -/
+/-- The function $`x_1 x_2 / (x_1^2 + x_2^2)`, which vanishes at the origin. -/
 def ratio (x : EuclideanSpace ℝ (Fin 2)) : ℝ := x 0 * x 1 / (x 0 ^ 2 + x 1 ^ 2)
 
 /-- The partial derivatives of `x₁ x₂ / (x₁² + x₂²)` exist at every point: they are

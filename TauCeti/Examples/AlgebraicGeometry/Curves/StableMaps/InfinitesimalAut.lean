@@ -9,17 +9,21 @@ public import TauCeti.Algebra.DualNumber.Basic
 public import TauCeti.AlgebraicGeometry.Curves.StableMaps.Automorphism
 public import TauCeti.Examples.AlgebraicGeometry.Curves.PointedPrestable.ProjectiveLineZeroInfinity
 
+set_option doc.verso true
+
 /-!
 # An infinitesimal automorphism of a constant map from the projective line
 
-Over a nontrivial commutative ring `k`, the constant map from `(ℙ¹_k; 0, ∞)` has a nontrivial
-infinitesimal automorphism. On the trivial first-order deformation `ℙ¹_{k[ε]}` of the source, the
-scaling `[x₀ : x₁] ↦ [(1 + ε) x₀ : x₁]` fixes the markings `0 = [1 : 0]` and `∞ = [0 : 1]`,
-reduces to the identity modulo `ε`, and is not the identity. In the affine coordinate
-`t = x₀ / x₁` of the chart `D₊(X₁)` it is `t ↦ (1 + ε) t = t + ε · t`, the first-order flow of
-the vector field `t ∂/∂t`, which vanishes at the two markings, `t = ∞` and `t = 0`. Since every
-automorphism of the source commutes with a constant map
-(`TauCeti.AlgebraicGeometry.PrestableMap.autConstMulEquiv`), it is an infinitesimal
+Over a nontrivial commutative ring $`k`, the constant map from $`(\mathbb{P}^1_k; 0, \infty)` has a
+nontrivial infinitesimal automorphism. On the trivial first-order deformation
+$`\mathbb{P}^1_{k[\varepsilon]}` of the source, the scaling
+$`[x_0 : x_1] \mapsto [(1 + \varepsilon) x_0 : x_1]` fixes the markings $`0 = [1 : 0]` and
+$`\infty = [0 : 1]`, reduces to the identity modulo $`\varepsilon`, and is not the identity. In the
+affine coordinate $`t = x_0 / x_1` of the chart $`D_+(X_1)` it is
+$`t \mapsto (1 + \varepsilon) t = t + \varepsilon \cdot t`, the first-order flow of the vector field
+$`t \partial/\partial t`, which vanishes at the two markings, $`t = \infty` and $`t = 0`. Since
+every automorphism of the source commutes with a constant map
+({name}`TauCeti.AlgebraicGeometry.PrestableMap.autConstMulEquiv`), it is an infinitesimal
 automorphism of the constant map. This matches the dual graph of the constant map: its only
 component is contracted, of genus zero, with two special points, so the map is not stable.
 -/
@@ -39,12 +43,13 @@ universe u
 
 variable (k : Type u) [CommRing k]
 
-/-- The structure morphism `Spec k[ε] ⟶ Spec k`. -/
+/-- The structure morphism
+$`\operatorname{Spec} k[\varepsilon] \longrightarrow \operatorname{Spec} k`. -/
 abbrev dualNumberBase : Spec (.of (DualNumber k)) ⟶ Spec (.of k) :=
   Spec.map (CommRingCat.ofHom (algebraMap k (DualNumber k)))
 
 /-- The identification of the source of the trivial first-order deformation of
-`(ℙ¹_k; 0, ∞)` with `ℙ¹_{k[ε]}`. -/
+$`(\mathbb{P}^1_k; 0, \infty)` with $`\mathbb{P}^1_{k[\varepsilon]}`. -/
 def deformationIso :
     ((projectiveLineZeroInfinity k).pullback (dualNumberBase k)).total ≅
       projectiveLine (DualNumber k) :=
@@ -64,7 +69,7 @@ theorem deformationIso_hom_comp :
   PointedPrestableFamily.pullbackIsoProjectiveLine_hom_comp ..
 
 /-- Each marking of the trivial first-order deformation is the point with coordinate zero in the
-corresponding chart of `ℙ¹_{k[ε]}`. -/
+corresponding chart of $`\mathbb{P}^1_{k[\varepsilon]}`. -/
 theorem marking_deformationIso_hom (i : Fin 2) :
     ((projectiveLineZeroInfinity k).pullback (dualNumberBase k)).marking i ≫
         (deformationIso k).hom =
@@ -80,9 +85,10 @@ theorem marking_deformationIso_hom (i : Fin 2) :
       polynomialPoint_over]
     simp
 
-/-- The automorphism `[x₀ : x₁] ↦ [(1 + ε) x₀ : x₁]` of the trivial first-order deformation of
-`(ℙ¹_k; 0, ∞)`. In the affine coordinate `t = x₀ / x₁` it is `t ↦ (1 + ε) t`, the first-order
-flow of the vector field `t ∂/∂t`, which vanishes at both markings. -/
+/-- The automorphism $`[x_0 : x_1] \mapsto [(1 + \varepsilon) x_0 : x_1]` of the trivial first-order
+deformation of $`(\mathbb{P}^1_k; 0, \infty)`. In the affine coordinate $`t = x_0 / x_1` it is
+$`t \mapsto (1 + \varepsilon) t`, the first-order flow of the vector field $`t \partial/\partial t`,
+which vanishes at both markings. -/
 def scalingAut : Aut ((projectiveLineZeroInfinity k).pullback (dualNumberBase k)) :=
   .of <| PointedPrestableFamily.isoMk
     (deformationIso k ≪≫ scalingBy (DualNumber k) (dualNumberUnit (1 : k)) ≪≫
@@ -104,7 +110,7 @@ theorem scalingAut_asIso_hom_hom :
       (scalingBy (DualNumber k) (dualNumberUnit (1 : k))).hom ≫ (deformationIso k).inv := by
   simp [scalingAut]
 
-/-- The scaling automorphism reduces to the identity modulo `ε`. -/
+/-- The scaling automorphism reduces to the identity modulo $`\varepsilon`. -/
 theorem dualNumberDeformationι_scalingAut :
     dualNumberDeformationι (projectiveLineZeroInfinity k).toBase ≫
         (scalingAut k).asIso.hom.hom =
@@ -134,7 +140,7 @@ theorem scalingAut_ne_one [Nontrivial k] : scalingAut k ≠ 1 := by
   exact scalingBy_hom_ne_id _
     (fun h ↦ one_ne_zero (dualNumberUnit_eq_one_iff.1 (Units.ext h))) (h'.trans (by simp))
 
-/-- **The constant map from `(ℙ¹_k; 0, ∞)` has a nontrivial infinitesimal automorphism**: the
+/-- *The constant map from `(ℙ¹_k; 0, ∞)` has a nontrivial infinitesimal automorphism*: the
 scaling `t ↦ (1 + ε) t`, coming from the vector field `t ∂/∂t`, which vanishes at both
 markings. -/
 example [Nontrivial k] {V : Scheme.{u}} {q : V ⟶ Spec (.of k)} (σ : Spec (.of k) ⟶ V)

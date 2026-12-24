@@ -11,36 +11,42 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.Montgomery.Ladder
 import TauCeti.Examples.AlgebraicGeometry.EllipticCurve.Montgomery.Basic
 import TauCeti.Examples.AlgebraicGeometry.EllipticCurve.Montgomery.CurveX3AddX
 import TauCeti.NumberTheory.LcmUpto
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples of Montgomery reduction and stage-1 detection
 
-Starting from `(22, 1)` modulo `35` on the curve `y² = x³ + x` with scaled doubling parameters
-`(N, D) = (2, 4)` — which reduces to `(2, 0)` of order `2` modulo `5` and `(1, 3)` of order `4`
-modulo `7` — the multiples `m = 2, 3, 4` exhibit all three stage-1 gcd outcomes on one curve:
+Starting from $`(22, 1)` modulo $`35` on the curve $`y^2 = x^3 + x` with scaled doubling parameters
+$`(N, D) = (2, 4)` — which reduces to $`(2, 0)` of order $`2` modulo $`5` and $`(1, 3)` of order
+$`4` modulo $`7` — the multiples $`m = 2, 3, 4` exhibit all three stage-1 gcd outcomes on one curve:
 
-* At `m = 2`, doubling `(22, 1)` gives `(21, 25)`: modulo `5` it represents `[2](2, 0) = 0` so
-  `5 ∣ gcd(25, 35)`, while modulo `7` it reduces to `(0, 4) ≠ 0`, representing `[2](1, 3) = (0, 0)`;
-  the original point `(1, 3)` has order `4`, which does not divide `2`, so
-  `prime_dvd_gcd_iff_addOrderOf_dvd` gives `¬ 7 ∣ gcd(25, 35)` and
-  `one_lt_gcd_and_gcd_lt_of_addOrderOf_dvd_of_not_dvd` certifies a proper factor
-  (`gcd(25, 35) = 5`).
-* At `m = 3`, differential addition of `(21, 25)` and `(22, 1)` with difference `(22, 1)` gives
-  `(1, 8)`, representing `[3](2, 0) = (2, 0)` modulo `5` and `[3](1, 3) = (1, 4)` modulo `7`;
-  neither order divides `3`, so neither prime divides `gcd(8, 35) = 1`.
-* At `m = 4`, doubling `(21, 25)` gives `(9, 0)`: both point orders divide `4`, annihilating both
-  reductions and giving the inconclusive `gcd(0, 35) = 35`.
+* At $`m = 2`, doubling $`(22, 1)` gives $`(21, 25)`: modulo $`5` it represents $`[2](2, 0) = 0` so
+  $`5 \mid \gcd(25, 35)`, while modulo $`7` it reduces to $`(0, 4) \ne 0`, representing
+  $`[2](1, 3) = (0, 0)`; the original point $`(1, 3)` has order $`4`, which does not divide $`2`, so
+  {name (full := TauCeti.Montgomery.prime_dvd_gcd_iff_addOrderOf_dvd)}`prime_dvd_gcd_iff_addOrderOf_dvd`
+  gives $`\neg 7 \mid \gcd(25, 35)` and
+  {name (full := TauCeti.Montgomery.one_lt_gcd_and_gcd_lt_of_addOrderOf_dvd_of_not_dvd)}`one_lt_gcd_and_gcd_lt_of_addOrderOf_dvd_of_not_dvd`
+  certifies a proper factor ($`\gcd(25, 35) = 5`).
+* At $`m = 3`, differential addition of $`(21, 25)` and $`(22, 1)` with difference $`(22, 1)` gives
+  $`(1, 8)`, representing $`[3](2, 0) = (2, 0)` modulo $`5` and $`[3](1, 3) = (1, 4)` modulo $`7`;
+  neither order divides $`3`, so neither prime divides $`\gcd(8, 35) = 1`.
+* At $`m = 4`, doubling $`(21, 25)` gives $`(9, 0)`: both point orders divide $`4`, annihilating
+  both reductions and giving the inconclusive $`\gcd(0, 35) = 35`.
 
-Separately, `(1, 3)` over `ZMod 7` has order `4`, whose only prime divisor `2` is at most `3` yet
-`4` divides neither `Nat.lcmUpto 2 = 2` nor `Nat.lcmUpto 3 = 6` (`4 ∣ Nat.lcmUpto 4 = 12`),
-illustrating that prime-divisor smoothness is strictly weaker than powersmoothness. Further
-examples show that `B ≠ 0` and nonzeroness of the reduced pair are both required for the converse
-of `prime_dvd_gcd_iff_addOrderOf_dvd`, and that `addOrderOf P ∣ m` cannot be strengthened to
-divisibility by the group cardinality (`4 ∤ 2` over `ZMod 5`). The remaining examples separate
-the three gcd outcomes on raw residues, record a proper gcd for a prime-power modulus, verify
-reduction of pairs, doubling, and ring subtraction along `ZMod.castHom` (including the
-divisibility requirement for `ZMod n →+* ZMod d`), and derive the three outcomes from `(22, 1)`
-via the generic doubling and differential-addition lemmas.
+Separately, $`(1, 3)` over {lean}`ZMod 7` has order $`4`, whose only prime divisor $`2` is at most
+$`3` yet $`4` divides neither {lean}`Nat.lcmUpto 2 = 2` nor {lean}`Nat.lcmUpto 3 = 6`
+({lean}`4 ∣ Nat.lcmUpto 4`, where {lean}`Nat.lcmUpto 4 = 12`), illustrating that prime-divisor
+smoothness is strictly weaker than powersmoothness. Further examples show that $`B \ne 0` and
+nonzeroness of the reduced pair are both required for the converse of
+{name (full := TauCeti.Montgomery.prime_dvd_gcd_iff_addOrderOf_dvd)}`prime_dvd_gcd_iff_addOrderOf_dvd`,
+and that $`\operatorname{addOrderOf}(P) \mid m` cannot be strengthened to divisibility by the group
+cardinality ($`4 \nmid 2` over {lean}`ZMod 5`). The remaining examples separate the three gcd
+outcomes on raw residues, record a proper gcd for a prime-power modulus, verify reduction of pairs,
+doubling, and ring subtraction along {name}`ZMod.castHom` (including the divisibility requirement
+for {forward_lean}`ZMod n →+* ZMod d`), and derive the three outcomes from $`(22, 1)` via the
+generic doubling and differential-addition lemmas.
 -/
 
 public section
@@ -252,7 +258,7 @@ example : 5 ∣ Nat.gcd (-15 : ZMod 0).val 0 := by
   rw [ZMod.dvd_gcd_val_iff_castHom_eq_zero _ (dvd_zero 5)]
   decide
 
-/-! ### Reduction checks along `ZMod.castHom` -/
+/-! ## Reduction checks along {name}`ZMod.castHom` -/
 
 -- (22, 1) modulo 35 maps to (2, 1) over ZMod 5 and (1, 1) over ZMod 7, and doubling commutes
 -- with reduction: double 2 4 (22, 1) = (21, 25) maps to double 2 4 (2, 1) = (1, 0) and
@@ -287,7 +293,7 @@ example :
     ⟨fun f ↦ (by decide : (35 : ZMod 3) ≠ 0)
       (by rw [← map_ofNat f 35, (by decide : (35 : ZMod 35) = 0), map_zero])⟩⟩
 
-/-! ### The three gcd outcomes from `(22, 1)` modulo `35` -/
+/-! ### The three gcd outcomes from $`(22, 1)` modulo $`35` -/
 
 private theorem map_castHom_twentyTwo_one {p : ℕ} (hp : p ∣ 35) {x y : ZMod p}
     (hns : (model (0 : ZMod p) 1).toAffine.Nonsingular x y)

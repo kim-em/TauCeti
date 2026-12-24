@@ -8,14 +8,16 @@ module
 public import TauCeti.AlgebraicGeometry.Modules.Differentials.LocallyFreeQuotient.Basic
 public import Mathlib.AlgebraicGeometry.AffineSpace
 
+set_option doc.verso true
+
 /-!
 # Checks for locally free quotients of the differentials: the empty scheme and rank zero
 
-* On the empty scheme `Spec 0`, `Ω_{X/k}` admits a locally free quotient of every rank `d`. A
-  definition demanding that the quotient have rank `d` at some point, or be nonzero, would fail
-  here, although the empty scheme is smooth.
-* On the affine line `𝔸¹_k`, `Ω_{𝔸¹/k}` admits a locally free quotient of rank `0`: the zero
-  quotient.
+* On the empty scheme $`\operatorname{Spec} 0`, $`\Omega_{X/k}` admits a locally free quotient of
+  every rank $`d`. A definition demanding that the quotient have rank $`d` at some point, or be
+  nonzero, would fail here, although the empty scheme is smooth.
+* On the affine line $`\mathbb{A}^1_k`, $`\Omega_{\mathbb{A}^1/k}` admits a locally free quotient of
+  rank $`0`: the zero quotient.
 -/
 
 public section

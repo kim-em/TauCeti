@@ -7,24 +7,27 @@ module
 
 public import TauCeti.Analysis.Normed.Ring.WeightedLaurent
 
+set_option doc.verso true
+
 /-!
-# Checks for the ring `ℂ((T))_{1/2}`
+# Checks for the ring $`\mathbb{C}((T))_{1/2}`
 
-Concrete instances of `TauCeti.Analysis.Normed.Ring.WeightedLaurent` at the radius `r = 1/2`
-over `ℂ`:
+Concrete instances of {module}`TauCeti.Analysis.Normed.Ring.WeightedLaurent` at the radius
+$`r = 1/2` over $`\mathbb{C}`:
 
-* `‖T‖ = 1/2` and `‖T⁻¹‖ = 2`, and `T` is topologically nilpotent;
-* evaluation at the unit `1/2`, which satisfies both bounds `‖u‖ ≤ 1/2` and `‖u⁻¹‖ ≤ 2`, is a
-  contractive ring map `ℂ((T))_{1/2} → ℂ` sending `T` to `1/2`;
-* no contractive ring map sends `T` to `1/3`: although `‖1/3‖ ≤ 1/2`, the inverse has norm
-  `3 > 2`, so both bounds of the universal property are needed.
+* $`\|T\| = 1/2` and $`\|T^{-1}\| = 2`, and $`T` is topologically nilpotent;
+* evaluation at the unit $`1/2`, which satisfies both bounds $`\|u\| \le 1/2` and
+  $`\|u^{-1}\| \le 2`, is a contractive ring map $`\mathbb{C}((T))_{1/2} \to \mathbb{C}` sending
+  $`T` to $`1/2`;
+* no contractive ring map sends $`T` to $`1/3`: although $`\|1/3\| \le 1/2`, the inverse has norm
+  $`3 > 2`, so both bounds of the universal property are needed.
 -/
 
 public section
 
 namespace TauCeti.WeightedLaurentCompletion.Examples
 
-/-- The radius `1/2` is positive. -/
+/-- The radius $`1/2` is positive. -/
 instance fact_zero_lt_half : Fact (0 < (1 / 2 : ℝ)) :=
   ⟨by norm_num⟩
 
@@ -44,11 +47,12 @@ example : IsTopologicallyNilpotent ((T ℂ (1 / 2) : (WeightedLaurentCompletion 
     WeightedLaurentCompletion ℂ (1 / 2)) :=
   isTopologicallyNilpotent_T (by norm_num)
 
-/-- The unit `1/2` of `ℂ`. -/
+/-- The unit $`1/2` of $`\mathbb{C}`. -/
 noncomputable def half : ℂˣ :=
   Units.mk0 (1 / 2) (by norm_num)
 
-/-- Evaluation of `ℂ((T))_{1/2}` at `T = 1/2`, a contractive ring map to `ℂ`. -/
+/-- Evaluation of $`\mathbb{C}((T))_{1/2}` at $`T = 1/2`, a contractive ring map to $`\mathbb{C}`.
+-/
 noncomputable def evalHalf : WeightedLaurentCompletion ℂ (1 / 2) →+* ℂ :=
   lift (RingHom.id ℂ) half (fun _ ↦ le_rfl) (by simp [half])
     (by simp [half])

@@ -8,25 +8,28 @@ module
 import Mathlib.Algebra.Colimit.Ring
 import TauCeti.AlgebraicGeometry.AdicSpace.Spa.DirectLimit
 
+set_option doc.verso true
+
 /-!
 # Checks for the adic spectrum of a directed colimit
 
-1. **Mathlib's direct limit of rings**: the colimit hypotheses of
-   `TauCeti.ValuationSpectrum.directLimitHomeomorph` hold for `Ring.DirectLimit` with its
-   canonical maps, so `Spv` of any directed colimit of commutative rings is the inverse limit of
-   the valuation spectra of the stages.
-2. **Constant system**: for a Huber ring `L` with plus ring `L⁺` and the constant system with
+1. *Mathlib's direct limit of rings*: the colimit hypotheses of
+   {name}`TauCeti.ValuationSpectrum.directLimitHomeomorph` hold for {name}`Ring.DirectLimit` with
+   its canonical maps, so $`\operatorname{Spv}` of any directed colimit of commutative rings is the
+   inverse limit of the valuation spectra of the stages.
+2. *Constant system*: for a Huber ring $`L` with plus ring $`L^+` and the constant system with
    identity transition maps over a nonempty directed index set, every hypothesis of
-   `TauCeti.ValuationSpectrum.spaDirectLimitHomeomorph` holds, the ideal of definition consisting
-   of topologically nilpotent elements, and every coordinate of the image of `v ∈ Spa(L, L⁺)` is
-   `v` itself: the system recovers its own spectrum with identity projections.
+   {name}`TauCeti.ValuationSpectrum.spaDirectLimitHomeomorph` holds, the ideal of definition
+   consisting of topologically nilpotent elements, and every coordinate of the image of
+   $`v \in \operatorname{Spa}(L, L^+)` is $`v` itself: the system recovers its own spectrum with
+   identity projections.
 -/
 
 open TauCeti TauCeti.Huber TauCeti.ValuationSpectrum
 
 namespace SpaDirectLimitChecks
 
-/-- **Mathlib's direct limit of rings** satisfies the colimit hypotheses, so its valuation
+/-- *Mathlib's direct limit of rings* satisfies the colimit hypotheses, so its valuation
 spectrum is the inverse limit of the valuation spectra of the stages. -/
 noncomputable example {ι : Type*} [Preorder ι] [IsDirectedOrder ι] [Nonempty ι]
     (G : ι → Type*) [∀ i, CommRing (G i)] (f : ∀ i j, i ≤ j → G i →+* G j)
@@ -40,7 +43,7 @@ noncomputable example {ι : Type*} [Preorder ι] [IsDirectedOrder ι] [Nonempty 
         (x := a - b) (by rw [map_sub, hab, sub_self])
       exact ⟨j, hij, sub_eq_zero.mp (by rwa [map_sub] at hj)⟩
 
-/-- **Constant system**: the constant directed system on a Huber pair `(L, L⁺)` recovers
+/-- *Constant system*: the constant directed system on a Huber pair `(L, L⁺)` recovers
 `Spa(L, L⁺)`, each coordinate of the comparison map being the identity. -/
 example {ι : Type*} [Preorder ι] [IsDirectedOrder ι] [Nonempty ι] {L : Type*} [CommRing L]
     [TopologicalSpace L] [IsTopologicalRing L] (P : PairOfDefinition L) (Lplus : Subring L)

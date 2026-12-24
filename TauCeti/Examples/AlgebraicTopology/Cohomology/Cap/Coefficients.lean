@@ -12,6 +12,8 @@ public import Mathlib.AlgebraicTopology.SingularHomology.HomologyZero
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.Topology.Instances.Discrete
 
+set_option doc.verso true
+
 /-!
 # Nonzero and degenerate clients of cap coefficient naturality
 
@@ -425,7 +427,7 @@ theorem augmentation_cap_doubledRelativeIndicatorClass :
     2 (singularHomology₀Section (X := twoPoints) (𝟙_ (ModuleCat k)) (1 : twoPoints)
       (1 : k))).trans (by rw [singularHomology₀Section_singularHomology₀ε_apply]; simp)
 
-/-- The doubled relative cap value with the coefficient action selected by `k`. -/
+/-- The doubled relative cap value with the coefficient action selected by {lean}`k`. -/
 def doubledRelativeCapValue :
     ((AlgebraicTopology.singularHomologyFunctor (ModuleCat k) 0).obj
       (𝟙_ (ModuleCat k))).obj twoPoints :=

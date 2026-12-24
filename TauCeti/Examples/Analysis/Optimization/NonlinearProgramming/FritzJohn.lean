@@ -8,20 +8,23 @@ module
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import TauCeti.Analysis.Optimization.NonlinearProgramming.FritzJohn
 
+set_option doc.verso true
+
 /-!
 # Examples of Fritz John multipliers
 
-* On the one-point set `{x : ℝ | x ^ 2 ≤ 0} = {0}`, the minimizer `0` of `f x = x` has a Fritz John
-  multiplier, by `IsLocalMinOn.exists_fritzJohn`, but every Fritz John multiplier there has
-  `μ₀ = 0`: the Karush–Kuhn–Tucker conditions fail.
-* The continuity of the inactive constraints cannot be dropped. On `ℝ`, the constraint `g` with
-  `g 0 = -1` and `g y = 1` for `y ≠ 0` cuts out `{0}`, so `f y = y` has a minimum there, but
-  complementary slackness forces `μ = 0` and then `μ₀ = 0`: there is no Fritz John multiplier.
+* On the one-point set {lean}`{x : ℝ | x ^ 2 ≤ 0} = {0}`, the minimizer $`0` of $`f(x) = x` has a
+  Fritz John multiplier, by {name}`IsLocalMinOn.exists_fritzJohn`, but every Fritz John multiplier
+  there has $`\mu_0 = 0`: the Karush–Kuhn–Tucker conditions fail.
+* The continuity of the inactive constraints cannot be dropped. On $`\mathbb{R}`, the constraint
+  $`g` with $`g(0) = -1` and $`g(y) = 1` for $`y \ne 0` cuts out {lean}`({0} : Set ℝ)`, so
+  $`f(y) = y` has a minimum there, but complementary slackness forces $`\mu = 0` and then
+  $`\mu_0 = 0`: there is no Fritz John multiplier.
 -/
 
 open Set TauCeti.NonlinearProgramming
 
-/-! ### The one-point set `{x ^ 2 ≤ 0}` -/
+/-! ## The one-point set $`\{x^2 \le 0\}` -/
 
 /-- On `{x : ℝ | x ^ 2 ≤ 0}`, the objective `x` has a Fritz John multiplier at `0`, and every
 Fritz John multiplier there has `μ₀ = 0`. -/

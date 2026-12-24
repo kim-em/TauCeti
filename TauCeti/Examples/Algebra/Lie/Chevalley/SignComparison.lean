@@ -11,14 +11,16 @@ public import TauCeti.LinearAlgebra.RootSystem.ClassicalTypeD.RootDatum
 
 import Mathlib.Tactic.FinCases
 
+set_option doc.verso true
+
 /-!
 # Sign comparison of Chevalley constants on small root data
 
 * A root-free datum has one table of Chevalley constants.
-* The root datum of `SO₄`, of type `A₁ × A₁`, has no root that is a sum of two roots. Every
-  opposition-invariant sign function gives the same table.
-* The root datum of `GL₃`, of type `A₂`, has two tables. They differ by the sign of the highest
-  root `e₀ - e₂` and of its opposite.
+* The root datum of $`\operatorname{SO}_4`, of type $`A_1 \times A_1`, has no root that is a sum of
+  two roots. Every opposition-invariant sign function gives the same table.
+* The root datum of $`\operatorname{GL}_3`, of type $`A_2`, has two tables. They differ by the sign
+  of the highest root $`e_0 - e_2` and of its opposite.
 -/
 
 public section
@@ -44,7 +46,7 @@ private theorem odd_apply_zero (x : TypeDRoot 2) : Odd (x.val 0) := by
   obtain ⟨i, j, hij, hx⟩ := x.exists_eq_single_sub_or_add_or_neg_add
   rcases hx with hx | hx | hx <;> rw [hx] <;> fin_cases i <;> fin_cases j <;> simp_all
 
-/-- For type `A₁ × A₁` each opposition-invariant sign function gives the same table. -/
+/-- For type $`A_1 \times A_1` each opposition-invariant sign function gives the same table. -/
 theorem twist_typeDClassicalRootDatum_two (c : (typeDClassicalRootDatum 2).ChevalleyConstants)
     (s : TypeDRoot 2 → ℤˣ) (hs) : c.twist s hs = c :=
   ChevalleyConstants.ext_of_mem_range fun i j ⟨k, hk⟩ ↦ by
@@ -57,13 +59,14 @@ end TypeAOneTimesAOne
 
 section TypeATwo
 
-/-- The root datum of `GL₃`, of type `A₂`. -/
+/-- The root datum of $`\operatorname{GL}_3`, of type $`A_2`. -/
 noncomputable abbrev glThreeDatum := GeneralLinear.diagonalRootDatum.{0} 3
 
 private abbrev idx (i j : Fin 3) (h : i ≠ j) : GeneralLinear.DiagonalRootIndex.{0} 3 :=
   ⟨(ULift.up i, ULift.up j), by simpa using h⟩
 
-/-- The sign `-1` on the highest root `e₀ - e₂` and its opposite, and `1` on the other roots. -/
+/-- The sign $`-1` on the highest root $`e_0 - e_2` and its opposite, and $`1` on the other roots.
+-/
 def highestRootSign (p : GeneralLinear.DiagonalRootIndex.{0} 3) : ℤˣ :=
   if p.val.1.down = 1 ∨ p.val.2.down = 1 then 1 else -1
 
@@ -75,7 +78,7 @@ private theorem forall_index {p : GeneralLinear.DiagonalRootIndex.{0} 3 → Prop
     (h : ∀ i j h, p (idx i j h)) (a) : p a :=
   h a.val.1.down a.val.2.down fun h ↦ a.property (ULift.down_injective h)
 
-/-- The signs `highestRootSign` are invariant under opposition. -/
+/-- The signs {name}`highestRootSign` are invariant under opposition. -/
 theorem highestRootSign_reflectionPerm (p : GeneralLinear.DiagonalRootIndex.{0} 3) :
     highestRootSign (glThreeDatum.reflectionPerm p p) = highestRootSign p :=
   forall_index (p := fun p ↦ highestRootSign (glThreeDatum.reflectionPerm p p) = highestRootSign p)
@@ -110,7 +113,7 @@ private theorem highest_root :
 
 variable (c : glThreeDatum.ChevalleyConstants)
 
-/-- For type `A₂` the sign of the highest root changes the table. -/
+/-- For type $`A_2` the sign of the highest root changes the table. -/
 theorem twist_highestRootSign_ne :
     c.twist highestRootSign highestRootSign_reflectionPerm ≠ c := by
   intro h
@@ -120,7 +123,7 @@ theorem twist_highestRootSign_ne :
   simp [highestRootSign] at h'
   omega
 
-/-- For type `A₂` there are two tables. They differ by the sign of the highest root. -/
+/-- For type $`A_2` there are two tables. They differ by the sign of the highest root. -/
 theorem eq_or_eq_twist_highestRootSign (c' : glThreeDatum.ChevalleyConstants) :
     c' = c ∨ c' = c.twist highestRootSign highestRootSign_reflectionPerm := by
   obtain ⟨s, ⟨hb, hs, rfl⟩, -⟩ :=

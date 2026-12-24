@@ -7,13 +7,16 @@ module
 
 public import TauCeti.Analysis.Complex.SiegelPeriodMatrix
 
+set_option doc.verso true
+
 /-!
 # Checks: period equivariance for translations
 
-For a symmetric integral `B`, the translation `T = [[1, B], [0, 1]]` sends `Ω` to `Ω + B` with
-fibre map `R_T(Ω) = 1`, and its lattice action is `ρ(T) = T⁻ᵀ = [[1, 0], [-Bᵀ, 1]]`. Period
-equivariance then says `Ω a + b = (Ω + B) a + (b - Bᵀ a)`, which uses `Bᵀ = B`: the transpose in
-`ρ(T) = T⁻ᵀ` is what makes the law hold.
+For a symmetric integral $`B`, the translation $`T = [[1, B], [0, 1]]` sends $`\Omega` to
+$`\Omega + B` with fibre map $`R_T(\Omega) = 1`, and its lattice action is
+$`\rho(T) = T^{-T} = [[1, 0], [-B^T, 1]]`. Period equivariance then says
+$`\Omega a + b = (\Omega + B) a + (b - B^T a)`, which uses $`B^T = B`: the transpose in
+$`\rho(T) = T^{-T}` is what makes the law hold.
 -/
 
 public section

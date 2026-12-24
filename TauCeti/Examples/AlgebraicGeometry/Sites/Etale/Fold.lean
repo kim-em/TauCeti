@@ -10,6 +10,8 @@ import TauCeti.AlgebraicGeometry.Sites.Etale.Covering
 import TauCeti.AlgebraicGeometry.Sites.Etale.DisjointCover
 import TauCeti.AlgebraicGeometry.Sites.Etale.Localization
 
+set_option doc.verso true
+
 /-!
 # The fold counterexample to cocontinuity of small étale base change
 

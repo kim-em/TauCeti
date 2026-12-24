@@ -7,19 +7,26 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.Variational.Forcing
 public import TauCeti.Examples.Analysis.InnerProductSpace.Variational.DiagForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for the forcing maps
 
-On `V = H = ℂ` with `j = id` and the form `a(u, v) = conj(u) v`, the `H`-forcing map `S` is the
-identity and the dual-forcing map `F` is `ℓ ↦ conj(ℓ 1)`. Scaling `ℓ` by `i` scales `F ℓ` by `-i`,
-so `F` is conjugate linear, while `S (i h) = i S h`, so `S` is linear.
+On $`V = H = \mathbb{C}` with $`j = \operatorname{id}` and the form $`a(u, v) = \overline{u}\, v`,
+the $`H`-forcing map $`S` is the identity and the dual-forcing map $`F` is
+$`\mathcal{l} \mapsto \overline{\mathcal{l}(1)}`. Scaling $`\mathcal{l}` by $`i` scales
+$`F \mathcal{l}` by $`-i`, so $`F` is conjugate linear, while $`S(i h) = i S(h)`, so $`S` is linear.
 
-On `ℝ²` with `a = diag(1, 2)`, `F ℓ = (ℓ e₁, ℓ e₂ / 2)`. The constant `c = 1` is a coercivity
-constant, so `‖F ℓ‖ ≤ c⁻¹ ‖ℓ‖` holds with `c = 1`; with `c = 2` the bound fails for `ℓ = e₁*`,
-and `2` is not a coercivity constant. The zero form on `ℝ` is not coercive, so it is not a
-`CoerciveHermitianForm`; its energy `q(u) = a(u, u)` vanishes at `u = 1 ≠ 0`, so its energy space
-is not a normed space; and `0 = ℓ v` for all `v` has no solution when `ℓ ≠ 0`.
+On $`\mathbb{R}^2` with $`a = \operatorname{diag}(1, 2)`,
+$`F \mathcal{l} = (\mathcal{l} e_1, \mathcal{l} e_2 / 2)`. The constant $`c = 1` is a coercivity
+constant, so $`\|F \mathcal{l}\| \le c^{-1} \|\mathcal{l}\|` holds with $`c = 1`; with $`c = 2` the
+bound fails for $`\mathcal{l} = e_1^*`, and $`2` is not a coercivity constant. The zero form on
+$`\mathbb{R}` is not coercive, so it is not a
+{forward_lean (ns := TauCeti.ForcingExamples)}`CoerciveHermitianForm`; its energy $`q(u) = a(u, u)`
+vanishes at $`u = 1 \ne 0`, so its energy space is not a normed space; and $`0 = \mathcal{l} v` for
+all $`v` has no solution when $`\mathcal{l} \ne 0`.
 -/
 
 public section
@@ -32,13 +39,13 @@ namespace TauCeti.ForcingExamples
 
 open VariationalExamples
 
-/-- The form `a(u, v) = conj(u) v` on `ℂ`, as a coercive Hermitian form. -/
+/-- The form $`a(u, v) = \overline{u}\, v` on $`\mathbb{C}`, as a coercive Hermitian form. -/
 def complexInnerForm : CoerciveHermitianForm ℂ ℂ where
   form := innerSL ℂ
   form_apply_eq_star u v := by simp [mul_comm]
   exists_coercive := ⟨1, one_pos, fun u ↦ by simp [← Complex.ofReal_pow]⟩
 
-/-- The values of the form `a(u, v) = conj(u) v`. -/
+/-- The values of the form $`a(u, v) = \overline{u}\, v`. -/
 @[simp]
 theorem complexInnerForm_form_apply (u v : ℂ) : complexInnerForm.form u v = conj u * v := by
   simp [complexInnerForm, mul_comm]
@@ -65,29 +72,32 @@ example (h : ℂ) :
       Complex.I • complexInnerForm.hForcing (ContinuousLinearMap.id ℂ ℂ) h :=
   map_smul _ _ _
 
-/-! ### `diag(1, 2)` on `ℝ²` and the zero form -/
+/-! ## $`\operatorname{diag}(1, 2)` on $`\mathbb{R}^2` and the zero form -/
 
-/-- The form `diag(1, 2)` on `ℝ²` is coercive with constant `1`: `1 * ‖u‖² ≤ re a(u, u)`. -/
+/-- The form $`\operatorname{diag}(1, 2)` on $`\mathbb{R}^2` is coercive with constant $`1`:
+$`1 \cdot \|u\|^2 \le \operatorname{re} a(u, u)`. -/
 theorem one_mul_norm_sq_le_re_diagForm_one_two (u : EuclideanSpace ℝ (Fin 2)) :
     1 * ‖u‖ ^ 2 ≤ RCLike.re (diagForm ![1, 2] u u) := by
   rw [one_mul, re_diagForm_self, EuclideanSpace.norm_sq_eq, Fin.sum_univ_two]
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one]
   nlinarith [sq_nonneg ‖u 1‖]
 
-/-- The form `a(u, v) = u₁ v₁ + 2 u₂ v₂` on `ℝ²`, that is `⟪u, diag(1, 2) v⟫`, as a coercive
-Hermitian form with coercivity constant `1`. -/
+/-- The form $`a(u, v) = u_1 v_1 + 2 u_2 v_2` on $`\mathbb{R}^2`, that is
+$`\langle u, \operatorname{diag}(1, 2) v \rangle`, as a coercive Hermitian form with coercivity
+constant $`1`. -/
 def diagOneTwoForm : CoerciveHermitianForm ℝ (EuclideanSpace ℝ (Fin 2)) where
   form := diagForm ![1, 2]
   form_apply_eq_star := diagForm_hermitian _
   exists_coercive := ⟨1, one_pos, one_mul_norm_sq_le_re_diagForm_one_two⟩
 
-/-- The values of the form `diag(1, 2)`. -/
+/-- The values of the form $`\operatorname{diag}(1, 2)`. -/
 @[simp]
 theorem diagOneTwoForm_form_apply (u v : EuclideanSpace ℝ (Fin 2)) :
     diagOneTwoForm.form u v = u 0 * v 0 + 2 * (u 1 * v 1) := by
   simp [diagOneTwoForm]
 
-/-- The dual-forcing map of `diag(1, 2)` is `F ℓ = (ℓ e₁, ℓ e₂ / 2)`. -/
+/-- The dual-forcing map of $`\operatorname{diag}(1, 2)` is
+$`F \mathcal{l} = (\mathcal{l} e_1, \mathcal{l} e_2 / 2)`. -/
 theorem diagOneTwoForm_dualForcing_apply (ℓ : StrongDual ℝ (EuclideanSpace ℝ (Fin 2))) :
     diagOneTwoForm.dualForcing ℓ =
       !₂[ℓ (EuclideanSpace.single 0 1), ℓ (EuclideanSpace.single 1 1) / 2] := by

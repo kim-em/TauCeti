@@ -7,14 +7,16 @@ module
 
 import TauCeti.Algebra.Module.LocalizedModule.Cech
 
+set_option doc.verso true
+
 /-!
 # Examples of the Čech complex of localizations
 
-For the empty family the degree `0` term has no factors, so the augmentation from `ℤ` is not
-injective: the hypothesis that the family generate the unit ideal cannot be dropped from
-`TauCeti.injective_cechLocalizationAugmentation`. For the constant family `(1, 1)` the
-differential sends the rational cochain with values `2` and `5` to `5 - 2 = 3`, and kills the
-augmentation of `7`, as exactness requires.
+For the empty family the degree $`0` term has no factors, so the augmentation from $`\mathbb{Z}` is
+not injective: the hypothesis that the family generate the unit ideal cannot be dropped from
+{name}`TauCeti.injective_cechLocalizationAugmentation`. For the constant family $`(1, 1)` the
+differential sends the rational cochain with values $`2` and $`5` to $`5 - 2 = 3`, and kills the
+augmentation of $`7`, as exactness requires.
 -/
 
 open LocalizedModule TauCeti

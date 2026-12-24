@@ -13,61 +13,75 @@ public import TauCeti.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.Calculus.ContDiff.WithLp
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The maximum principle and Hopf's lemma on intervals
 
 This file tests the classical maximum principle and Hopf's boundary-point lemma for the
-non-divergence-form operator `L u = ∑ᵢⱼ aⁱʲ ∂ᵢ∂ⱼu + bⁱ ∂ᵢu`, and Hopf's lemma for weak
-supersolutions on an interval, on explicit functions of one variable. The classical statements
-live on `ℝⁿ = EuclideanSpace ℝ ι`, so here `ι = Fin 1` and an interval `[c - r, c + r]` is the
-closed ball of radius `r` about the point with coordinate `c`. Throughout `a = 1` and `b = 0`, so
-that `L u = u''`.
+non-divergence-form operator $`L u = \sum_{i,j} a^{ij} \partial_i \partial_j u + b^i \partial_i u`,
+and Hopf's lemma for weak supersolutions on an interval, on explicit functions of one variable. The
+classical statements live on $`\mathbb{R}^n = \operatorname{EuclideanSpace}(\mathbb{R}, \iota)`, so
+here {forward_lean}`ι = Fin 1` and an interval $`[c - r, c + r]` is the closed ball of radius $`r`
+about the point with coordinate $`c`. Throughout $`a = 1` and $`b = 0`, so that $`L u = u''`.
 
-In the convention of `TauCeti.PDE.le_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv_le_frontier`, a
-subsolution satisfies `c u ≤ L u` and the zeroth-order coefficient is asked to be nonnegative,
-`c ≥ 0`. In Gilbarg–Trudinger's notation the operator is `L' = L - c` and the sign condition is
-`c' = -c ≤ 0`.
+In the convention of {name}`TauCeti.PDE.le_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv_le_frontier`,
+a subsolution satisfies $`c u \le L u` and the zeroth-order coefficient is asked to be nonnegative,
+$`c \ge 0`. In Gilbarg–Trudinger's notation the operator is $`L' = L - c` and the sign condition is
+$`c' = -c \le 0`.
 
-* **The sign condition is necessary.** On `[0, π]` the function `u = sin x` vanishes at both
-  endpoints and solves `u'' + u = 0`, that is `c u ≤ L u` with `c = -1`
-  (`sum_mul_fderiv_fderiv_add_fderiv_sin`). It equals `1` at the interior point `π / 2`. So the
-  weak maximum principle fails for `c = -1`, with all its other hypotheses in force
-  (`not_forall_le_zero_of_neg_mul_le_sum_mul_fderiv_fderiv_add_fderiv`).
-* **The principle is for subsolutions only.** On `[0, 1]` the function `u = x (1 - x)` vanishes at
-  both endpoints and has `u'' = -2 ≤ 0` (`sum_mul_fderiv_fderiv_add_fderiv_mul_one_sub`). It is a
-  supersolution, so the weak minimum principle applies and gives `u ≥ 0`
-  (`zero_le_mul_one_sub_of_mem_closedBall`), and its maximum `1 / 4` is attained at `1 / 2`,
-  inside (`isMaxOn_mul_one_sub`, `apply_mul_one_sub_single_half`).
-* **Classical Hopf.** On `(-1, 1)` the function `v = -(x + 1)` has `v'' = 0`, so it is a
-  subsolution for `c = 0`, and its maximum `0` over the closed interval is attained only at
-  `x₀ = -1`, where the outer normal is `-1`. Hopf's lemma applies
-  (`exists_pos_mul_le_sub_neg_add_one`), and the inward difference quotient
-  `(v(-1) - v(-1 + t)) / t` is exactly `1` (`sub_neg_add_one_single_neg_one`).
-* **Weak Hopf.** With the roles reversed, `u = x + 1` is the instance the one-dimensional lemma
-  for weak supersolutions must produce: as an element of `W^{1,2}(-1, 1)`
-  (`intervalCoordAddOne`) it is a weak supersolution of `u'' ≤ 0`
-  (`isIntervalWeakSupersolution_intervalCoordAddOne`), its continuous representative vanishes at
-  `-1` and is positive on `(-1, 1)`, so Hopf's lemma applies
-  (`exists_pos_mul_le_intervalRepresentativeL_intervalCoordAddOne`), and the representative is
-  `x + 1`, with inward quotient `1` at `-1`
-  (`intervalRepresentativeL_intervalCoordAddOne_projIcc_neg_one_add`). The weak lemma needs no
-  regularity of the coefficients in one dimension; in dimension at least two the
-  divergence-form Hopf lemma needs some.
-* **The flux of a weak supersolution may jump.** The concave corner `min (x + 1) (1 + x / 3)`, as
-  an element of `W^{1,2}(-1, 1)` (`intervalCorner`), is a weak supersolution of `u'' ≤ 0`
-  (`isIntervalWeakSupersolution_intervalCorner`) that vanishes at `-1` and is positive on
-  `(-1, 1)`, so it satisfies every hypothesis of the weak Hopf lemma. Its flux `u'` is `1` on
-  `(-1, 0)` and `1 / 3` on `(0, 1)`, so it agrees almost everywhere with no continuous function
-  (`not_exists_continuousOn_gradient_intervalCorner_ae_eq`), let alone an absolutely continuous
-  one (`not_exists_absolutelyContinuousOnInterval_gradient_intervalCorner_ae_eq`). Locally bounded
-  variation, which
-  `TauCeti.PDE.IsIntervalWeakSupersolution.exists_locallyBoundedVariationOn_ae_eq` gives for
+* *The sign condition is necessary.* On $`[0, \pi]` the function $`u = \sin x` vanishes at both
+  endpoints and solves $`u'' + u = 0`, that is $`c u \le L u` with $`c = -1`
+  ({forward (full := TauCeti.Examples.MaximumPrincipleInterval.sum_mul_fderiv_fderiv_add_fderiv_sin)}`sum_mul_fderiv_fderiv_add_fderiv_sin`).
+  It equals $`1` at the interior point $`\pi / 2`. So the weak maximum principle fails for
+  $`c = -1`, with all its other hypotheses in force
+  ({forward (full := TauCeti.Examples.MaximumPrincipleInterval.not_forall_le_zero_of_neg_mul_le_sum_mul_fderiv_fderiv_add_fderiv)}`not_forall_le_zero_of_neg_mul_le_sum_mul_fderiv_fderiv_add_fderiv`).
+* *The principle is for subsolutions only.* On $`[0, 1]` the function $`u = x(1 - x)` vanishes at
+  both endpoints and has $`u'' = -2 \le 0`
+  ({forward (full := TauCeti.Examples.MaximumPrincipleInterval.sum_mul_fderiv_fderiv_add_fderiv_mul_one_sub)}`sum_mul_fderiv_fderiv_add_fderiv_mul_one_sub`).
+  It is a supersolution, so the weak minimum principle applies and gives $`u \ge 0`
+  ({forward (full := TauCeti.Examples.MaximumPrincipleInterval.zero_le_mul_one_sub_of_mem_closedBall)}`zero_le_mul_one_sub_of_mem_closedBall`),
+  and its maximum $`1 / 4` is attained at $`1 / 2`, inside
+  ({forward (full := TauCeti.Examples.MaximumPrincipleInterval.isMaxOn_mul_one_sub)}`isMaxOn_mul_one_sub`,
+  {forward (full := TauCeti.Examples.MaximumPrincipleInterval.apply_mul_one_sub_single_half)}`apply_mul_one_sub_single_half`).
+* *Classical Hopf.* On $`(-1, 1)` the function $`v = -(x + 1)` has $`v'' = 0`, so it is a
+  subsolution for $`c = 0`, and its maximum $`0` over the closed interval is attained only at
+  $`x_0 = -1`, where the outer normal is $`-1`. Hopf's lemma applies
+  ({forward (full := TauCeti.Examples.MaximumPrincipleInterval.exists_pos_mul_le_sub_neg_add_one)}`exists_pos_mul_le_sub_neg_add_one`),
+  and the inward difference quotient $`(v(-1) - v(-1 + t)) / t` is exactly $`1`
+  ({forward (full := TauCeti.Examples.MaximumPrincipleInterval.sub_neg_add_one_single_neg_one)}`sub_neg_add_one_single_neg_one`).
+* *Weak Hopf.* With the roles reversed, $`u = x + 1` is the instance the one-dimensional lemma for
+  weak supersolutions must produce: as an element of $`W^{1,2}(-1, 1)`
+  ({forward (full := TauCeti.Examples.MaximumPrincipleInterval.intervalCoordAddOne)}`intervalCoordAddOne`)
+  it is a weak supersolution of $`u'' \le 0`
+  ({forward (full := TauCeti.Examples.MaximumPrincipleInterval.isIntervalWeakSupersolution_intervalCoordAddOne)}`isIntervalWeakSupersolution_intervalCoordAddOne`),
+  its continuous representative vanishes at $`-1` and is positive on $`(-1, 1)`, so Hopf's lemma
+  applies
+  ({forward (full := TauCeti.Examples.MaximumPrincipleInterval.exists_pos_mul_le_intervalRepresentativeL_intervalCoordAddOne)}`exists_pos_mul_le_intervalRepresentativeL_intervalCoordAddOne`),
+  and the representative is $`x + 1`, with inward quotient $`1` at $`-1`
+  ({forward (full := TauCeti.Examples.MaximumPrincipleInterval.intervalRepresentativeL_intervalCoordAddOne_projIcc_neg_one_add)}`intervalRepresentativeL_intervalCoordAddOne_projIcc_neg_one_add`).
+  The weak lemma needs no regularity of the coefficients in one dimension; in dimension at least two
+  the divergence-form Hopf lemma needs some.
+* *The flux of a weak supersolution may jump.* The concave corner
+  {forward_lean}`min (x + 1) (1 + x / 3)`, as an element of $`W^{1,2}(-1, 1)`
+  ({forward (full := TauCeti.Examples.MaximumPrincipleInterval.intervalCorner)}`intervalCorner`), is
+  a weak supersolution of $`u'' \le 0`
+  ({forward (full := TauCeti.Examples.MaximumPrincipleInterval.isIntervalWeakSupersolution_intervalCorner)}`isIntervalWeakSupersolution_intervalCorner`)
+  that vanishes at $`-1` and is positive on $`(-1, 1)`, so it satisfies every hypothesis of the weak
+  Hopf lemma. Its flux $`u'` is $`1` on $`(-1, 0)` and $`1 / 3` on $`(0, 1)`, so it agrees almost
+  everywhere with no continuous function
+  ({forward (full := TauCeti.Examples.MaximumPrincipleInterval.not_exists_continuousOn_gradient_intervalCorner_ae_eq)}`not_exists_continuousOn_gradient_intervalCorner_ae_eq`),
+  let alone an absolutely continuous one
+  ({forward (full := TauCeti.Examples.MaximumPrincipleInterval.not_exists_absolutelyContinuousOnInterval_gradient_intervalCorner_ae_eq)}`not_exists_absolutelyContinuousOnInterval_gradient_intervalCorner_ae_eq`).
+  Locally bounded variation, which
+  {name}`TauCeti.PDE.IsIntervalWeakSupersolution.exists_locallyBoundedVariationOn_ae_eq` gives for
   every weak supersolution, is the right regularity for the flux.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 3.1 (the weak maximum principle and the role of the sign condition) and Lemma 3.4
   (Hopf's boundary-point lemma).
 -/
@@ -81,9 +95,9 @@ namespace TauCeti.Examples.MaximumPrincipleInterval
 open Metric Set Filter MeasureTheory
 open scoped Real
 
-/-! ### The sign condition: `sin x` on `[0, π]` -/
+/-! ### The sign condition: $`\sin x` on $`[0, \pi]` -/
 
-/-- `u = sin x` solves `u'' = -u`: with `a = 1` and `b = 0`, `L u = -sin x`. -/
+/-- $`u = \sin x` solves $`u'' = -u`: with $`a = 1` and $`b = 0`, $`L u = -\sin x`. -/
 theorem sum_mul_fderiv_fderiv_add_fderiv_sin (x : EuclideanSpace ℝ (Fin 1)) :
     ∑ i, ∑ j, (1 : Matrix (Fin 1) (Fin 1) ℝ) i j *
         fderiv ℝ (fderiv ℝ fun y : EuclideanSpace ℝ (Fin 1) ↦ Real.sin (y 0)) x
@@ -93,13 +107,13 @@ theorem sum_mul_fderiv_fderiv_add_fderiv_sin (x : EuclideanSpace ℝ (Fin 1)) :
   rw [TauCeti.PDE.sum_mul_fderiv_fderiv_add_fderiv_fin_one]
   simp [Real.deriv_sin, Real.deriv_cos']
 
-/-- **The sign condition of the weak maximum principle is necessary.** On `[0, π]`, the closed
-ball of radius `π / 2` about the point `π / 2`, the weak maximum principle
-`TauCeti.PDE.le_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv_le_frontier` fails for the operator
-`L u = u''` with the zeroth-order coefficient `c = -1`: the function `sin x` is continuous, `C²`,
-satisfies `c u ≤ L u` and is `≤ 0` on the frontier, yet it is positive at `π / 2`. The coefficients
-`a = 1` and `b = 0` satisfy the other hypotheses of the principle with `λ = 1` and `β = 0`, so only
-`c ≥ 0` is violated. -/
+/-- *The sign condition of the weak maximum principle is necessary.* On $`[0, \pi]`, the closed ball
+of radius $`\pi / 2` about the point $`\pi / 2`, the weak maximum principle
+{name}`TauCeti.PDE.le_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv_le_frontier` fails for the operator
+$`L u = u''` with the zeroth-order coefficient $`c = -1`: the function $`\sin x` is continuous,
+$`C^2`, satisfies $`c u \le L u` and is $`\le 0` on the frontier, yet it is positive at $`\pi / 2`.
+The coefficients $`a = 1` and $`b = 0` satisfy the other hypotheses of the principle with
+$`\lambda = 1` and $`\beta = 0`, so only $`c \ge 0` is violated. -/
 theorem not_forall_le_zero_of_neg_mul_le_sum_mul_fderiv_fderiv_add_fderiv :
     ¬ ∀ f : EuclideanSpace ℝ (Fin 1) → ℝ,
       ContinuousOn f (closedBall (EuclideanSpace.single 0 (π / 2)) (π / 2)) →
@@ -126,9 +140,9 @@ theorem not_forall_le_zero_of_neg_mul_le_sum_mul_fderiv_fderiv_add_fderiv :
     · rw [hx, Real.sin_zero]
     · rw [hx, Real.sin_pi]
 
-/-! ### Supersolutions: `x (1 - x)` on `[0, 1]` -/
+/-! ### Supersolutions: $`x(1 - x)` on $`[0, 1]` -/
 
-/-- `u = x (1 - x)` has `u'' = -2`: with `a = 1` and `b = 0`, `L u = -2`. -/
+/-- $`u = x(1 - x)` has $`u'' = -2`: with $`a = 1` and $`b = 0`, $`L u = -2`. -/
 theorem sum_mul_fderiv_fderiv_add_fderiv_mul_one_sub (x : EuclideanSpace ℝ (Fin 1)) :
     ∑ i, ∑ j, (1 : Matrix (Fin 1) (Fin 1) ℝ) i j *
         fderiv ℝ (fderiv ℝ fun y : EuclideanSpace ℝ (Fin 1) ↦ y 0 * (1 - y 0)) x
@@ -142,10 +156,11 @@ theorem sum_mul_fderiv_fderiv_add_fderiv_mul_one_sub (x : EuclideanSpace ℝ (Fi
     PiLp.zero_apply]
   ring
 
-/-- **The weak minimum principle for the supersolution `x (1 - x)`.** On `[0, 1]`, the closed ball
-of radius `1 / 2` about the point `1 / 2`, the function `x (1 - x)` satisfies `L u ≤ 0 = c u` with
-`c = 0` and vanishes on the frontier, so the weak minimum principle
-`TauCeti.PDE.ge_of_sum_mul_fderiv_fderiv_add_fderiv_le_mul_ge_frontier` bounds it below by `0`. -/
+/-- *The weak minimum principle for the supersolution $`x(1 - x)`.* On $`[0, 1]`, the closed ball of
+radius $`1 / 2` about the point $`1 / 2`, the function $`x(1 - x)` satisfies $`L u \le 0 = c u` with
+$`c = 0` and vanishes on the frontier, so the weak minimum principle
+{name}`TauCeti.PDE.ge_of_sum_mul_fderiv_fderiv_add_fderiv_le_mul_ge_frontier` bounds it below by
+$`0`. -/
 theorem zero_le_mul_one_sub_of_mem_closedBall {x : EuclideanSpace ℝ (Fin 1)}
     (hx : x ∈ closedBall (EuclideanSpace.single 0 (1 / 2)) (1 / 2)) :
     0 ≤ x 0 * (1 - x 0) := by
@@ -160,10 +175,10 @@ theorem zero_le_mul_one_sub_of_mem_closedBall {x : EuclideanSpace ℝ (Fin 1)}
   simp only [PiLp.single_apply, ↓reduceIte] at hx
   rcases hx with hx | hx <;> rw [hx] <;> norm_num
 
-/-- **A supersolution may have an interior maximum.** The supersolution `x (1 - x)` of
-`zero_le_mul_one_sub_of_mem_closedBall` attains its maximum over `[0, 1]` at the interior point
-`1 / 2`, although it vanishes on the frontier: the weak maximum principle is a statement about
-subsolutions only. -/
+/-- *A supersolution may have an interior maximum.* The supersolution $`x(1 - x)` of
+{name}`zero_le_mul_one_sub_of_mem_closedBall` attains its maximum over $`[0, 1]` at the interior
+point $`1 / 2`, although it vanishes on the frontier: the weak maximum principle is a statement
+about subsolutions only. -/
 theorem isMaxOn_mul_one_sub :
     IsMaxOn (fun y : EuclideanSpace ℝ (Fin 1) ↦ y 0 * (1 - y 0))
       (closedBall (EuclideanSpace.single 0 (1 / 2)) (1 / 2)) (EuclideanSpace.single 0 (1 / 2)) :=
@@ -171,15 +186,15 @@ theorem isMaxOn_mul_one_sub :
     simp only [PiLp.single_apply, ↓reduceIte]
     nlinarith [sq_nonneg (x 0 - 1 / 2)]
 
-/-- The maximum of `x (1 - x)` over `[0, 1]` is `1 / 4`. -/
+/-- The maximum of $`x(1 - x)` over $`[0, 1]` is $`1 / 4`. -/
 theorem apply_mul_one_sub_single_half :
     (EuclideanSpace.single 0 (1 / 2) : EuclideanSpace ℝ (Fin 1)) 0 *
       (1 - (EuclideanSpace.single 0 (1 / 2) : EuclideanSpace ℝ (Fin 1)) 0) = 1 / 4 := by
   norm_num
 
-/-! ### Classical Hopf: `-(x + 1)` on `(-1, 1)` -/
+/-! ### Classical Hopf: $`-(x + 1)` on $`(-1, 1)` -/
 
-/-- `v = -(x + 1)` has `v'' = 0`: with `a = 1` and `b = 0`, `L v = 0`. -/
+/-- $`v = -(x + 1)` has $`v'' = 0`: with $`a = 1` and $`b = 0`, $`L v = 0`. -/
 theorem sum_mul_fderiv_fderiv_add_fderiv_neg_add_one (x : EuclideanSpace ℝ (Fin 1)) :
     ∑ i, ∑ j, (1 : Matrix (Fin 1) (Fin 1) ℝ) i j *
         fderiv ℝ (fderiv ℝ fun y : EuclideanSpace ℝ (Fin 1) ↦ -(y 0 + 1)) x
@@ -191,11 +206,11 @@ theorem sum_mul_fderiv_fderiv_add_fderiv_neg_add_one (x : EuclideanSpace ℝ (Fi
     PiLp.zero_apply]
   ring
 
-/-- **Classical Hopf on `(-1, 1)`.** The function `v = -(x + 1)` is a subsolution of `L v = v''`
-with `c = 0` on the ball `(-1, 1)` of radius `1` about `0`, and is strictly below its value `0` at
-the boundary point `x₀ = -1`, where the outer normal `(x₀ - 0) / 1` is `-1`. So Hopf's lemma
-`TauCeti.PDE.exists_pos_mul_le_sub_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv` bounds its inward
-difference quotient at `x₀` below by a positive constant. -/
+/-- *Classical Hopf on $`(-1, 1)`.* The function $`v = -(x + 1)` is a subsolution of $`L v = v''`
+with $`c = 0` on the ball $`(-1, 1)` of radius $`1` about $`0`, and is strictly below its value $`0`
+at the boundary point $`x_0 = -1`, where the outer normal $`(x_0 - 0) / 1` is $`-1`. So Hopf's lemma
+{name}`TauCeti.PDE.exists_pos_mul_le_sub_of_mul_le_sum_mul_fderiv_fderiv_add_fderiv` bounds its
+inward difference quotient at $`x_0` below by a positive constant. -/
 theorem exists_pos_mul_le_sub_neg_add_one :
     ∃ ε > 0, ∃ δ > 0, ∀ t ∈ Ioo 0 δ,
       ε * t ≤ -((EuclideanSpace.single 0 (-1) : EuclideanSpace ℝ (Fin 1)) 0 + 1) -
@@ -215,8 +230,8 @@ theorem exists_pos_mul_le_sub_neg_add_one :
     simp only [PiLp.single_apply, ↓reduceIte]
     linarith [hx.1]
 
-/-- The inward difference quotient of `v = -(x + 1)` at `x₀ = -1` is exactly `1`:
-`v (x₀) - v (x₀ - t ν) = t` for the outer normal `ν = -1`. -/
+/-- The inward difference quotient of $`v = -(x + 1)` at $`x_0 = -1` is exactly $`1`:
+$`v(x_0) - v(x_0 - t \nu) = t` for the outer normal $`\nu = -1`. -/
 theorem sub_neg_add_one_single_neg_one (t : ℝ) :
     -((EuclideanSpace.single 0 (-1) : EuclideanSpace ℝ (Fin 1)) 0 + 1) -
         -((EuclideanSpace.single 0 (-1) - t • ((1 : ℝ)⁻¹ •
@@ -225,31 +240,31 @@ theorem sub_neg_add_one_single_neg_one (t : ℝ) :
     ↓reduceIte, smul_eq_mul]
   ring
 
-/-! ### Weak Hopf: `x + 1` in `W^{1,2}(-1, 1)` -/
+/-! ### Weak Hopf: $`x + 1` in $`W^{1,2}(-1, 1)` -/
 
 local instance : IsFiniteMeasure (volume.restrict
     ((⟨Ioo (-1 : ℝ) 1, isOpen_Ioo⟩ : TopologicalSpace.Opens ℝ) : Set ℝ)) := ⟨by simp⟩
 
-/-- The function `x + 1` as an element of `W^{1,2}(-1, 1)`. -/
+/-- The function $`x + 1` as an element of $`W^{1,2}(-1, 1)`. -/
 def intervalCoordAddOne : W1p volume ⟨Ioo (-1 : ℝ) 1, isOpen_Ioo⟩ 2 :=
   W1p.intervalCoord + W1p.const 1
 
-/-- The continuous representative of `intervalCoordAddOne` on `[-1, 1]` is `x + 1`. -/
+/-- The continuous representative of {name}`intervalCoordAddOne` on $`[-1, 1]` is $`x + 1`. -/
 theorem intervalRepresentativeL_intervalCoordAddOne (t : Icc (-1 : ℝ) 1) :
     W1p.intervalRepresentativeL (by norm_num) intervalCoordAddOne t = t.val + 1 := by
   rw [intervalCoordAddOne, map_add, add_apply,
     W1p.intervalRepresentativeL_intervalCoord, W1p.intervalRepresentativeL_const,
     ContinuousMap.const_apply]
 
-/-- The weak derivative of `intervalCoordAddOne` is `1`. -/
+/-- The weak derivative of {name}`intervalCoordAddOne` is $`1`. -/
 theorem gradient_intervalCoordAddOne :
     W1p.gradient intervalCoordAddOne =ᵐ[volume.restrict (Ioo (-1 : ℝ) 1)] fun _ ↦ 1 := by
   rw [intervalCoordAddOne, W1p.gradient_add_const]
   exact W1p.gradient_intervalCoord
 
-/-- **`x + 1` is a weak supersolution of `u'' ≤ 0`** on `(-1, 1)`: with `a = 1` and
-`b = c = d = 0`, the pairing `∫ u' w'` vanishes for every `w ∈ W^{1,2}_0(-1, 1)`, since `u' = 1`
-and `w'` has integral zero. -/
+/-- *$`x + 1` is a weak supersolution of $`u'' \le 0`* on $`(-1, 1)`: with $`a = 1` and
+$`b = c = d = 0`, the pairing $`\int u' w'` vanishes for every $`w \in W^{1,2}_0(-1, 1)`, since
+$`u' = 1` and $`w'` has integral zero. -/
 theorem isIntervalWeakSupersolution_intervalCoordAddOne :
     TauCeti.PDE.IsIntervalWeakSupersolution (fun _ ↦ 1) 0 0 0 intervalCoordAddOne := by
   refine TauCeti.PDE.IsIntervalWeakSupersolution.of_integral_nonneg (memLp_top_const 1)
@@ -263,10 +278,10 @@ theorem isIntervalWeakSupersolution_intervalCoordAddOne :
   filter_upwards [gradient_intervalCoordAddOne] with y hy
   simp [hy]
 
-/-- **Weak Hopf on `(-1, 1)`.** The weak supersolution `x + 1` vanishes at `-1` and is positive on
-`(-1, 1)`, so Hopf's lemma for weak supersolutions on an interval,
-`TauCeti.PDE.IsIntervalWeakSupersolution.exists_pos_mul_le_intervalRepresentativeL`, bounds its
-growth away from `-1` below by a positive linear rate. -/
+/-- *Weak Hopf on $`(-1, 1)`.* The weak supersolution $`x + 1` vanishes at $`-1` and is positive on
+$`(-1, 1)`, so Hopf's lemma for weak supersolutions on an interval,
+{name}`TauCeti.PDE.IsIntervalWeakSupersolution.exists_pos_mul_le_intervalRepresentativeL`, bounds
+its growth away from $`-1` below by a positive linear rate. -/
 theorem exists_pos_mul_le_intervalRepresentativeL_intervalCoordAddOne :
     ∃ ε > 0, ∃ δ > 0, ∀ h ∈ Ioo 0 δ, ε * h ≤ W1p.intervalRepresentativeL (by norm_num)
       intervalCoordAddOne (projIcc (-1 : ℝ) 1 (by norm_num) (-1 + h)) := by
@@ -279,8 +294,8 @@ theorem exists_pos_mul_le_intervalRepresentativeL_intervalCoordAddOne :
   rw [intervalRepresentativeL_intervalCoordAddOne, projIcc_of_mem _ ⟨ht.1.le, ht.2.le⟩]
   linarith [ht.1]
 
-/-- The inward difference quotient of `x + 1` at `-1` is exactly `1`: its continuous representative
-at `-1 + h` is `h`, for `0 ≤ h ≤ 2`. -/
+/-- The inward difference quotient of $`x + 1` at $`-1` is exactly $`1`: its continuous
+representative at $`-1 + h` is {lean}`h`, for $`0 \le h \le 2`. -/
 theorem intervalRepresentativeL_intervalCoordAddOne_projIcc_neg_one_add {h : ℝ} (h₀ : 0 ≤ h)
     (h₂ : h ≤ 2) :
     W1p.intervalRepresentativeL (by norm_num) intervalCoordAddOne
@@ -290,28 +305,30 @@ theorem intervalRepresentativeL_intervalCoordAddOne_projIcc_neg_one_add {h : ℝ
 
 /-! ### A corner: the flux of a weak supersolution may jump -/
 
-/-- The slope `1` on `(-∞, 0]` and `1 / 3` on `(0, ∞)`. -/
+/-- The slope $`1` on $`(-\infty, 0]` and $`1 / 3` on $`(0, \infty)`. -/
 def cornerSlope (y : ℝ) : ℝ := if y ≤ 0 then 1 else 1 / 3
 
-/-- `cornerSlope` is square integrable on `(-1, 1)`. -/
+/-- {name}`cornerSlope` is square integrable on $`(-1, 1)`. -/
 theorem memLp_cornerSlope :
     MemLp cornerSlope 2 (volume.restrict (Ioo (-1 : ℝ) 1)) :=
   MemLp.of_bound (Measurable.ite measurableSet_Iic measurable_const
     measurable_const).aestronglyMeasurable 1
     (.of_forall fun y ↦ by unfold cornerSlope; split_ifs <;> norm_num)
 
-/-- The concave function `min (x + 1) (1 + x / 3)` as an element of `W^{1,2}(-1, 1)`, built as the
-primitive of `cornerSlope` vanishing at `-1` (`intervalRepresentativeL_intervalCorner`). -/
+/-- The concave function {forward_lean}`min (x + 1) (1 + x / 3)` as an element of $`W^{1,2}(-1, 1)`,
+built as the primitive of {name}`cornerSlope` vanishing at $`-1`
+({forward}`intervalRepresentativeL_intervalCorner`). -/
 def intervalCorner : W1p volume ⟨Ioo (-1 : ℝ) 1, isOpen_Ioo⟩ 2 :=
   (W1p.exists_intervalRepresentativeL_eq_and_gradient_ae_eq (by norm_num)
     (left_mem_Icc.2 (by norm_num)) 0 memLp_cornerSlope).choose
 
-/-- `cornerSlope` is antitone. -/
+/-- {name}`cornerSlope` is antitone. -/
 theorem antitone_cornerSlope : Antitone cornerSlope := fun x y hxy ↦ by
   unfold cornerSlope
   split_ifs <;> linarith
 
-/-- The continuous representative of `intervalCorner` is `min (x + 1) (1 + x / 3)`. -/
+/-- The continuous representative of {name}`intervalCorner` is
+{forward_lean}`min (x + 1) (1 + x / 3)`. -/
 theorem intervalRepresentativeL_intervalCorner (t : Icc (-1 : ℝ) 1) :
     W1p.intervalRepresentativeL (by norm_num) intervalCorner t =
       min (t.val + 1) (1 + t.val / 3) := by
@@ -335,29 +352,29 @@ theorem intervalRepresentativeL_intervalCorner (t : Icc (-1 : ℝ) 1) :
     · rw [uIoc_of_le ht.le] at hy
       simp [cornerSlope, not_le.2 hy.1]
 
-/-- The weak derivative of `intervalCorner` is `cornerSlope`. -/
+/-- The weak derivative of {name}`intervalCorner` is {name}`cornerSlope`. -/
 theorem gradient_intervalCorner :
     W1p.gradient intervalCorner =ᵐ[volume.restrict (Ioo (-1 : ℝ) 1)] cornerSlope :=
   (W1p.exists_intervalRepresentativeL_eq_and_gradient_ae_eq (by norm_num)
     (left_mem_Icc.2 (by norm_num)) 0 memLp_cornerSlope).choose_spec.2
 
-/-- The continuous representative of `intervalCorner` vanishes at `-1`. -/
+/-- The continuous representative of {name}`intervalCorner` vanishes at $`-1`. -/
 theorem intervalRepresentativeL_intervalCorner_neg_one :
     W1p.intervalRepresentativeL (by norm_num) intervalCorner
       ⟨-1, left_mem_Icc.2 (by norm_num)⟩ = 0 := by
   rw [intervalRepresentativeL_intervalCorner]
   norm_num
 
-/-- The continuous representative of `intervalCorner` is positive on `(-1, 1)`. -/
+/-- The continuous representative of {name}`intervalCorner` is positive on $`(-1, 1)`. -/
 theorem intervalRepresentativeL_intervalCorner_pos {t : ℝ} (ht : t ∈ Ioo (-1 : ℝ) 1) :
     0 < W1p.intervalRepresentativeL (by norm_num) intervalCorner
       (projIcc (-1 : ℝ) 1 (by norm_num) t) := by
   rw [intervalRepresentativeL_intervalCorner, projIcc_of_mem _ ⟨ht.1.le, ht.2.le⟩]
   exact lt_min (by linarith [ht.1]) (by linarith [ht.1, ht.2])
 
-/-- **The corner `min (x + 1) (1 + x / 3)` is a weak supersolution of `u'' ≤ 0`** on `(-1, 1)`:
-with `a = 1` and `b = c = d = 0`, the pairing `∫ u' w'` equals `(2 / 3) w(0) ≥ 0` for every
-`w ∈ W^{1,2}_0(-1, 1)` with `w ≥ 0`. -/
+/-- *The corner {forward_lean}`min (x + 1) (1 + x / 3)` is a weak supersolution of $`u'' \le 0`* on
+$`(-1, 1)`: with $`a = 1` and $`b = c = d = 0`, the pairing $`\int u' w'` equals
+$`(2 / 3) w(0) \ge 0` for every $`w \in W^{1,2}_0(-1, 1)` with $`w \ge 0`. -/
 theorem isIntervalWeakSupersolution_intervalCorner :
     TauCeti.PDE.IsIntervalWeakSupersolution (fun _ ↦ 1) 0 0 0 intervalCorner := by
   refine TauCeti.PDE.IsIntervalWeakSupersolution.of_integral_nonneg (memLp_top_const 1)
@@ -404,10 +421,10 @@ theorem isIntervalWeakSupersolution_intervalCorner :
     rw [uIcc_of_le (by norm_num), uIcc_of_le (by norm_num)]
     exact Icc_subset_Icc_left (by norm_num)
 
-/-- **The flux of a weak supersolution need not be continuous.** The weak supersolution
-`intervalCorner` of `u'' ≤ 0` has flux `u'`, which is `1` on `(-1, 0)` and `1 / 3` on `(0, 1)`, so
-it agrees almost everywhere with no function continuous on `(-1, 1)`. By
-`TauCeti.PDE.IsIntervalWeakSupersolution.exists_locallyBoundedVariationOn_ae_eq` it does agree
+/-- *The flux of a weak supersolution need not be continuous.* The weak supersolution
+{name}`intervalCorner` of $`u'' \le 0` has flux $`u'`, which is $`1` on $`(-1, 0)` and $`1 / 3` on
+$`(0, 1)`, so it agrees almost everywhere with no function continuous on $`(-1, 1)`. By
+{name}`TauCeti.PDE.IsIntervalWeakSupersolution.exists_locallyBoundedVariationOn_ae_eq` it does agree
 almost everywhere with a function of locally bounded variation. -/
 theorem not_exists_continuousOn_gradient_intervalCorner_ae_eq :
     ¬∃ g : ℝ → ℝ, ContinuousOn g (Ioo (-1 : ℝ) 1) ∧
@@ -435,9 +452,9 @@ theorem not_exists_continuousOn_gradient_intervalCorner_ae_eq :
       filter_upwards [Ioo_mem_nhdsGT (by norm_num : (0 : ℝ) < 1)] with y hy using hpos hy))
   norm_num [hl] at hr
 
-/-- **The flux of a weak supersolution need not be absolutely continuous**: the flux `u'` of the
-weak supersolution `intervalCorner` of `u'' ≤ 0` agrees almost everywhere with no function
-absolutely continuous on `[-1, 1]`. -/
+/-- *The flux of a weak supersolution need not be absolutely continuous*: the flux $`u'` of the
+weak supersolution {name}`intervalCorner` of $`u'' \le 0` agrees almost everywhere with no function
+absolutely continuous on $`[-1, 1]`. -/
 theorem not_exists_absolutelyContinuousOnInterval_gradient_intervalCorner_ae_eq :
     ¬∃ g : ℝ → ℝ, AbsolutelyContinuousOnInterval g (-1) 1 ∧
       W1p.gradient intervalCorner =ᵐ[volume.restrict (Ioo (-1 : ℝ) 1)] g := fun ⟨g, hg, hgg⟩ ↦

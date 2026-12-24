@@ -9,12 +9,14 @@ public import TauCeti.Analysis.BoundedVariation.Weighted.Cluster.Basic
 public import TauCeti.Examples.Analysis.BoundedVariation.FedererCriterionLine
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 
+set_option doc.verso true
+
 /-!
 # A partition of the line that is not a weighted cluster
 
-The union of the intervals `(1/(2k+1), 1/(2k))`, for `k ≥ 1`, already has infinite Euclidean
-perimeter in `(0,1)`. A continuously differentiable weight has a positive lower density bound
-on `[0,1]`, so the same set has infinite weighted perimeter. It and its complement therefore
+The union of the intervals $`(1/(2k+1), 1/(2k))`, for $`k \ge 1`, already has infinite Euclidean
+perimeter in $`(0,1)`. A continuously differentiable weight has a positive lower density bound
+on $`[0,1]`, so the same set has infinite weighted perimeter. It and its complement therefore
 cannot be the cells of a weighted cluster, including for the standard Gaussian weight.
 -/
 
@@ -25,7 +27,7 @@ open scoped ENNReal NNReal
 
 namespace TauCeti.Examples.FedererCriterionLine
 
-/-- The alternating intervals have infinite weighted perimeter already in `(0,1)`. -/
+/-- The alternating intervals have infinite weighted perimeter already in $`(0,1)`. -/
 theorem weightedPerimeter_eq_top {W : ℝ → ℝ} (hW : ContDiff ℝ 1 W) :
     weightedPerimeter W unitIoo intervals = ∞ := by
   obtain ⟨m, hm, hbound⟩ := (isCompact_Icc (a := (0 : ℝ)) (b := 1)).exists_forall_le'
@@ -42,7 +44,7 @@ theorem weightedPerimeter_eq_top {W : ℝ → ℝ} (hW : ContDiff ℝ 1 W) :
   exact top_le_iff.1 hle
 
 /-- An alternating interval cell and its complement are not a two-cell weighted cluster.
-This applies to the standard Gaussian weight by `TauCeti.contDiff_gaussianWeight`. -/
+This applies to the standard Gaussian weight by {name}`TauCeti.contDiff_gaussianWeight`. -/
 theorem not_exists_cluster_intervals_compl {W : ℝ → ℝ} (hW : ContDiff ℝ 1 W) :
     ¬ ∃ C : Cluster W 2, C.cell = ![intervals, intervalsᶜ] := by
   rintro ⟨C, hC⟩

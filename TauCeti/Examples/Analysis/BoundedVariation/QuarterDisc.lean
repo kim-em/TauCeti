@@ -10,25 +10,37 @@ import Mathlib.Analysis.Complex.ReImTopology
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import TauCeti.Geometry.Euclidean.Volume.Measure
 import TauCeti.MeasureTheory.Function.AreaFormula.Circle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Check: truncation of the unit square by a ball
 
-In the plane `ℂ`, let `s = (0, 1)²` be the open unit square (`unitSquare`), `x₀ = 0` and `r = 1/2`.
-The truncation `s ∩ ball 0 (1/2)` is a quarter disc (`quarterDisc`), and the truncation inequality
-`P(s ∩ ball x₀ r) ≤ P(s; ball x₀ r) + H¹(s ∩ sphere x₀ r)` is an equality here:
+In the plane $`\mathbb{C}`, let $`s = (0, 1)^2` be the open unit square
+({forward (full := TauCeti.Examples.QuarterDisc.unitSquare)}`unitSquare`), $`x_0 = 0` and
+$`r = 1/2`. The truncation $`s \cap \operatorname{ball}(0, 1/2)` is a quarter disc
+({forward (full := TauCeti.Examples.QuarterDisc.quarterDisc)}`quarterDisc`), and the truncation
+inequality
+$`P(s \cap \operatorname{ball}(x_0, r)) \le P(s; \operatorname{ball}(x_0, r)) + H^1(s \cap \operatorname{sphere}(x_0, r))`
+is an equality here:
 
-* `perimeter_quarterDisc`: `P(s ∩ ball 0 (1/2)) = 1/2 + 1/2 + π/4`, the two radii and the arc;
-* `perimeter_unitSquare_ball`: `P(s; ball 0 (1/2)) = 1`, the two edges of the square inside the
-  ball;
-* `euclideanHausdorffMeasure_unitSquare_inter_sphere`: `H¹(s ∩ sphere 0 (1/2)) = π/4`;
-* `perimeter_quarterDisc_eq_add`: the equality, and `perimeter_unitSquare_ball_lt`: the version
-  of the inequality without the boundary term fails.
+* {forward (full := TauCeti.Examples.QuarterDisc.perimeter_quarterDisc)}`perimeter_quarterDisc`:
+  $`P(s \cap \operatorname{ball}(0, 1/2)) = 1/2 + 1/2 + \pi/4`, the two radii and the arc;
+* {forward (full := TauCeti.Examples.QuarterDisc.perimeter_unitSquare_ball)}`perimeter_unitSquare_ball`:
+  $`P(s; \operatorname{ball}(0, 1/2)) = 1`, the two edges of the square inside the ball;
+* {forward (full := TauCeti.Examples.QuarterDisc.euclideanHausdorffMeasure_unitSquare_inter_sphere)}`euclideanHausdorffMeasure_unitSquare_inter_sphere`:
+  $`H^1(s \cap \operatorname{sphere}(0, 1/2)) = \pi/4`;
+* {forward (full := TauCeti.Examples.QuarterDisc.perimeter_quarterDisc_eq_add)}`perimeter_quarterDisc_eq_add`:
+  the equality, and
+  {forward (full := TauCeti.Examples.QuarterDisc.perimeter_unitSquare_ball_lt)}`perimeter_unitSquare_ball_lt`:
+  the version of the inequality without the boundary term fails.
 
-All perimeters are computed from `Convex.perimeter_eq_euclideanHausdorffMeasure_frontier_inter`,
-since the square and the quarter disc are convex; the lengths of the radii come from the isometric
-embeddings `t ↦ t` and `t ↦ t i` of `ℝ`, that of the arc from
-`TauCeti.euclideanHausdorffMeasure_sphere_inter_eq_volume_preimage_circleMap`.
+All perimeters are computed from
+{name}`Convex.perimeter_eq_euclideanHausdorffMeasure_frontier_inter`, since the square and the
+quarter disc are convex; the lengths of the radii come from the isometric embeddings $`t \mapsto t`
+and $`t \mapsto t i` of $`\mathbb{R}`, that of the arc from
+{name}`TauCeti.euclideanHausdorffMeasure_sphere_inter_eq_volume_preimage_circleMap`.
 -/
 
 public section
@@ -40,13 +52,13 @@ namespace TauCeti.Examples.QuarterDisc
 open Complex MeasureTheory Metric Set TopologicalSpace Real
 open scoped ENNReal
 
-/-- The open unit square `(0, 1)²` in `ℂ`. -/
+/-- The open unit square $`(0, 1)^2` in $`\mathbb{C}`. -/
 def unitSquare : Set ℂ := Ioo 0 1 ×ℂ Ioo 0 1
 
-/-- The quarter disc `(0, 1)² ∩ ball 0 (1/2)`. -/
+/-- The quarter disc $`(0, 1)^2 \cap \operatorname{ball}(0, 1/2)`. -/
 def quarterDisc : Set ℂ := unitSquare ∩ ball 0 (1 / 2)
 
-/-- The ball `ball 0 (1/2)` as an open set. -/
+/-- The ball {lean}`ball 0 (1/2)` as an open set. -/
 def halfBall : Opens ℂ := ⟨ball 0 (1 / 2), isOpen_ball⟩
 
 /-- Membership in the open unit square, coordinatewise. -/
@@ -54,41 +66,41 @@ def halfBall : Opens ℂ := ⟨ball 0 (1 / 2), isOpen_ball⟩
 theorem mem_unitSquare {z : ℂ} : z ∈ unitSquare ↔ z.re ∈ Ioo 0 1 ∧ z.im ∈ Ioo 0 1 :=
   mem_reProdIm
 
-/-- The quarter disc is the truncation of the unit square by `ball 0 (1/2)`. -/
+/-- The quarter disc is the truncation of the unit square by {lean}`ball 0 (1/2)`. -/
 theorem quarterDisc_eq : quarterDisc = unitSquare ∩ ball 0 (1 / 2) :=
   (rfl)
 
-/-- The underlying set of `halfBall` is `ball 0 (1/2)`. -/
+/-- The underlying set of {name}`halfBall` is {lean}`ball 0 (1/2)`. -/
 @[simp]
 theorem coe_halfBall : (halfBall : Set ℂ) = ball 0 (1 / 2) :=
   (rfl)
 
-/-- Points of the closed ball `closedBall 0 (1/2)` have both coordinates below `1`. -/
+/-- Points of the closed ball {lean}`closedBall 0 (1/2)` have both coordinates below $`1`. -/
 private theorem re_lt_one_and_im_lt_one {z : ℂ} (h : ‖z‖ ≤ 1 / 2) : z.re < 1 ∧ z.im < 1 :=
   ⟨by linarith [re_le_norm z], by linarith [im_le_norm z]⟩
 
-/-- In the closed ball `closedBall 0 (1/2)`, the unit square is the open first quadrant. -/
+/-- In the closed ball {lean}`closedBall 0 (1/2)`, the unit square is the open first quadrant. -/
 theorem mem_unitSquare_iff_of_norm_le {z : ℂ} (h : ‖z‖ ≤ 1 / 2) :
     z ∈ unitSquare ↔ 0 < z.re ∧ 0 < z.im := by
   simp only [mem_unitSquare, mem_Ioo, re_lt_one_and_im_lt_one h, and_true]
 
-/-- Membership in the quarter disc: the open first quadrant inside `ball 0 (1/2)`. -/
+/-- Membership in the quarter disc: the open first quadrant inside {lean}`ball 0 (1/2)`. -/
 @[simp]
 theorem mem_quarterDisc {z : ℂ} : z ∈ quarterDisc ↔ 0 < z.re ∧ 0 < z.im ∧ ‖z‖ < 1 / 2 := by
   rw [quarterDisc_eq, mem_inter_iff, mem_ball_zero_iff, ← and_assoc]
   exact and_congr_left fun h ↦ mem_unitSquare_iff_of_norm_le h.le
 
-/-! ### Lengths of radii and arcs -/
+/-! ## Lengths of radii and arcs -/
 
-/-- Arcs of the circle `sphere 0 (1/2)` by the parameters on a full turn. -/
+/-- Arcs of the circle {lean}`sphere 0 (1/2)` by the parameters on a full turn. -/
 private theorem euclideanHausdorffMeasure_sphere_inter {T : Set ℂ} (hT : MeasurableSet T) :
     μHE[1] (sphere 0 (1 / 2) ∩ T) =
       ENNReal.ofReal (1 / 2) * volume (Icc 0 (2 * π) ∩ circleMap 0 (1 / 2) ⁻¹' T) := by
   simpa [abs_of_pos (by norm_num : (0 : ℝ) < 1 / 2)] using
     euclideanHausdorffMeasure_sphere_inter_eq_volume_preimage_circleMap 0 (1 / 2) 0 hT
 
-/-- The parameters on `[0, 2π]` of the closed quarter arc of `sphere 0 (1/2)` lie in `[0, π/2]`,
-except for the endpoint `2π`. -/
+/-- The parameters on $`[0, 2\pi]` of the closed quarter arc of {lean}`sphere 0 (1/2)` lie in
+$`[0, \pi/2]`, except for the endpoint $`2\pi`. -/
 private theorem Icc_inter_preimage_circleMap_closedQuadrant_subset :
     Icc 0 (2 * π) ∩ circleMap 0 (1 / 2) ⁻¹' {z | 0 ≤ z.re ∧ 0 ≤ z.im} ⊆
       Icc 0 (π / 2) ∪ {2 * π} := by
@@ -106,7 +118,7 @@ private theorem Icc_inter_preimage_circleMap_closedQuadrant_subset :
     rw [Real.sin_sub_two_pi] at this
     exact this.not_ge hs
 
-/-- The parameters on `[0, 2π]` of the open quarter arc are `(0, π/2)`. -/
+/-- The parameters on $`[0, 2\pi]` of the open quarter arc are $`(0, \pi/2)`. -/
 private theorem Icc_inter_preimage_circleMap_quadrant :
     Icc 0 (2 * π) ∩ circleMap 0 (1 / 2) ⁻¹' {z | 0 < z.re ∧ 0 < z.im} = Ioo 0 (π / 2) := by
   ext θ
@@ -131,7 +143,7 @@ private theorem Icc_inter_preimage_circleMap_quadrant :
     · have := Real.sin_pos_of_pos_of_lt_pi h0 (by linarith)
       positivity
 
-/-- `H¹` of the open quarter arc of `sphere 0 (1/2)` is `π/4`. -/
+/-- $`H^1` of the open quarter arc of {lean}`sphere 0 (1/2)` is $`\pi/4`. -/
 private theorem euclideanHausdorffMeasure_sphere_inter_quadrant :
     μHE[1] (sphere 0 (1 / 2) ∩ {z : ℂ | 0 < z.re ∧ 0 < z.im}) = ENNReal.ofReal (π / 4) := by
   rw [euclideanHausdorffMeasure_sphere_inter (T := {z : ℂ | 0 < z.re ∧ 0 < z.im})
@@ -141,7 +153,7 @@ private theorem euclideanHausdorffMeasure_sphere_inter_quadrant :
   congr 1
   ring
 
-/-- `H¹` of the closed quarter arc of `sphere 0 (1/2)` is `π/4`. -/
+/-- $`H^1` of the closed quarter arc of {lean}`sphere 0 (1/2)` is $`\pi/4`. -/
 private theorem euclideanHausdorffMeasure_sphere_inter_closedQuadrant :
     μHE[1] (sphere 0 (1 / 2) ∩ {z : ℂ | 0 ≤ z.re ∧ 0 ≤ z.im}) = ENNReal.ofReal (π / 4) := by
   rw [euclideanHausdorffMeasure_sphere_inter (T := {z : ℂ | 0 ≤ z.re ∧ 0 ≤ z.im})
@@ -164,41 +176,41 @@ private theorem euclideanHausdorffMeasure_sphere_inter_closedQuadrant :
 
 /-! ### The pieces of the boundary -/
 
-/-- The radius `[0, 1/2)` on the real axis. -/
+/-- The radius $`[0, 1/2)` on the real axis. -/
 def radiusRe : Set ℂ := {z | z.im = 0 ∧ 0 ≤ z.re ∧ z.re < 1 / 2}
 
-/-- The radius `(0, 1/2) i` on the imaginary axis. -/
+/-- The radius $`(0, 1/2)\, i` on the imaginary axis. -/
 def radiusIm : Set ℂ := {z | z.re = 0 ∧ 0 < z.im ∧ z.im < 1 / 2}
 
-/-- The closed quarter arc of `sphere 0 (1/2)` in the closed first quadrant. -/
+/-- The closed quarter arc of {lean}`sphere 0 (1/2)` in the closed first quadrant. -/
 def quarterArc : Set ℂ := sphere 0 (1 / 2) ∩ {z | 0 ≤ z.re ∧ 0 ≤ z.im}
 
-/-- Membership in the radius `[0, 1/2)` on the real axis. -/
+/-- Membership in the radius $`[0, 1/2)` on the real axis. -/
 @[simp]
 theorem mem_radiusRe {z : ℂ} : z ∈ radiusRe ↔ z.im = 0 ∧ 0 ≤ z.re ∧ z.re < 1 / 2 :=
   Iff.rfl
 
-/-- Membership in the radius `(0, 1/2) i` on the imaginary axis. -/
+/-- Membership in the radius $`(0, 1/2)\, i` on the imaginary axis. -/
 @[simp]
 theorem mem_radiusIm {z : ℂ} : z ∈ radiusIm ↔ z.re = 0 ∧ 0 < z.im ∧ z.im < 1 / 2 :=
   Iff.rfl
 
-/-- Membership in the closed quarter arc of `sphere 0 (1/2)`. -/
+/-- Membership in the closed quarter arc of {lean}`sphere 0 (1/2)`. -/
 @[simp]
 theorem mem_quarterArc {z : ℂ} : z ∈ quarterArc ↔ ‖z‖ = 1 / 2 ∧ 0 ≤ z.re ∧ 0 ≤ z.im := by
   rw [quarterArc, mem_inter_iff, mem_sphere_zero_iff_norm, mem_ofPred_eq]
 
-/-- On the real axis, the radius `[0, 1/2)` is cut out by the norm. -/
+/-- On the real axis, the radius $`[0, 1/2)` is cut out by the norm. -/
 theorem mem_radiusRe_iff_norm {z : ℂ} : z ∈ radiusRe ↔ z.im = 0 ∧ 0 ≤ z.re ∧ ‖z‖ < 1 / 2 := by
   refine mem_radiusRe.trans (and_congr_right fun him ↦ and_congr_right fun h0 ↦ ?_)
   rw [← abs_re_eq_norm.2 him, abs_of_nonneg h0]
 
-/-- On the imaginary axis, the radius `(0, 1/2) i` is cut out by the norm. -/
+/-- On the imaginary axis, the radius $`(0, 1/2)\, i` is cut out by the norm. -/
 theorem mem_radiusIm_iff_norm {z : ℂ} : z ∈ radiusIm ↔ z.re = 0 ∧ 0 < z.im ∧ ‖z‖ < 1 / 2 := by
   refine mem_radiusIm.trans (and_congr_right fun hre ↦ and_congr_right fun h0 ↦ ?_)
   rw [← abs_im_eq_norm.2 hre, abs_of_pos h0]
 
-/-- The radius `[0, 1/2)` on the real axis has length `1/2`. -/
+/-- The radius $`[0, 1/2)` on the real axis has length $`1/2`. -/
 theorem euclideanHausdorffMeasure_radiusRe : μHE[1] radiusRe = ENNReal.ofReal (1 / 2) := by
   have : radiusRe = ((↑) : ℝ → ℂ) '' Ico 0 (1 / 2) := by
     ext z
@@ -209,7 +221,7 @@ theorem euclideanHausdorffMeasure_radiusRe : μHE[1] radiusRe = ENNReal.ofReal (
     isometry_ofReal.hausdorffMeasure_image (Or.inl zero_le_one), hausdorffMeasure_real,
     Real.volume_Ico, sub_zero]
 
-/-- The radius `(0, 1/2) i` on the imaginary axis has length `1/2`. -/
+/-- The radius $`(0, 1/2)\, i` on the imaginary axis has length $`1/2`. -/
 theorem euclideanHausdorffMeasure_radiusIm : μHE[1] radiusIm = ENNReal.ofReal (1 / 2) := by
   have hI : Isometry fun t : ℝ ↦ (t : ℂ) * I := Isometry.of_dist_eq fun s t ↦ by
     rw [dist_eq_norm, ← sub_mul, norm_mul, norm_I, mul_one, ← ofReal_sub, norm_real,
@@ -223,7 +235,7 @@ theorem euclideanHausdorffMeasure_radiusIm : μHE[1] radiusIm = ENNReal.ofReal (
     hI.hausdorffMeasure_image (Or.inl zero_le_one), hausdorffMeasure_real, Real.volume_Ioo,
     sub_zero]
 
-/-- The closed quarter arc of `sphere 0 (1/2)` has length `π/4`. -/
+/-- The closed quarter arc of {lean}`sphere 0 (1/2)` has length $`\pi/4`. -/
 theorem euclideanHausdorffMeasure_quarterArc : μHE[1] quarterArc = ENNReal.ofReal (π / 4) :=
   euclideanHausdorffMeasure_sphere_inter_closedQuadrant
 
@@ -317,7 +329,8 @@ private theorem disjoint_radius_quarterArc : Disjoint (radiusRe ∪ radiusIm) qu
 private theorem two_le_finrank : 2 ≤ Module.finrank ℝ ℂ := by
   rw [finrank_real_complex]
 
-/-- **The perimeter of the quarter disc** `(0, 1)² ∩ ball 0 (1/2)` is `1/2 + 1/2 + π/4`. -/
+/-- *The perimeter of the quarter disc* $`(0, 1)^2 \cap \operatorname{ball}(0, 1/2)` is
+$`1/2 + 1/2 + \pi/4`. -/
 theorem perimeter_quarterDisc : perimeter volume ⊤ quarterDisc = ENNReal.ofReal (1 + π / 4) := by
   rw [convex_quarterDisc.perimeter_eq_euclideanHausdorffMeasure_frontier_of_two_le_finrank
       two_le_finrank (by rw [isOpen_quarterDisc.interior_eq]; exact ⟨_, mem_quarterDisc_eighth⟩),
@@ -329,7 +342,7 @@ theorem perimeter_quarterDisc : perimeter volume ⊤ quarterDisc = ENNReal.ofRea
     ← ENNReal.ofReal_add (by norm_num) (by positivity)]
   norm_num
 
-/-- **The perimeter of the square in the ball** `ball 0 (1/2)` is `1`, the two edges of the
+/-- *The perimeter of the square in the ball* {lean}`ball 0 (1/2)` is $`1`, the two edges of the
 square inside the ball. -/
 theorem perimeter_unitSquare_ball : perimeter volume halfBall unitSquare = 1 := by
   rw [convex_unitSquare.perimeter_eq_euclideanHausdorffMeasure_frontier_inter two_le_finrank
@@ -359,8 +372,8 @@ theorem perimeter_unitSquare_ball : perimeter volume halfBall unitSquare = 1 := 
     ← ENNReal.ofReal_add (by norm_num) (by norm_num)]
   norm_num
 
-/-- **The boundary term**: the part of the circle `sphere 0 (1/2)` inside the square is an open
-quarter arc, of length `π/4`. -/
+/-- *The boundary term*: the part of the circle {lean}`sphere 0 (1/2)` inside the square is an open
+quarter arc, of length $`\pi/4`. -/
 theorem euclideanHausdorffMeasure_unitSquare_inter_sphere :
     μHE[1] (unitSquare ∩ sphere 0 (1 / 2)) = ENNReal.ofReal (π / 4) := by
   have : unitSquare ∩ sphere 0 (1 / 2) = sphere 0 (1 / 2) ∩ {z : ℂ | 0 < z.re ∧ 0 < z.im} := by
@@ -370,8 +383,9 @@ theorem euclideanHausdorffMeasure_unitSquare_inter_sphere :
     exact and_congr_right fun h ↦ mem_unitSquare_iff_of_norm_le h.le
   rw [this, euclideanHausdorffMeasure_sphere_inter_quadrant]
 
-/-- **The truncation inequality is an equality for the square and `ball 0 (1/2)`**:
-`P(s ∩ ball 0 (1/2)) = P(s; ball 0 (1/2)) + H¹(s ∩ sphere 0 (1/2))` for `s = (0, 1)²`. -/
+/-- *The truncation inequality is an equality for the square and {lean}`ball 0 (1/2)`*:
+$`P(s \cap \operatorname{ball}(0, 1/2)) = P(s; \operatorname{ball}(0, 1/2)) + H^1(s \cap \operatorname{sphere}(0, 1/2))`
+for $`s = (0, 1)^2`. -/
 theorem perimeter_quarterDisc_eq_add :
     perimeter volume ⊤ quarterDisc =
       perimeter volume halfBall unitSquare + μHE[1] (unitSquare ∩ sphere 0 (1 / 2)) := by
@@ -379,8 +393,9 @@ theorem perimeter_quarterDisc_eq_add :
     euclideanHausdorffMeasure_unitSquare_inter_sphere, ← ENNReal.ofReal_one,
     ← ENNReal.ofReal_add zero_le_one (by positivity)]
 
-/-- **The boundary term is needed**: `P(s; ball 0 (1/2)) < P(s ∩ ball 0 (1/2))` for
-`s = (0, 1)²`, so the truncation inequality fails without `H¹(s ∩ sphere 0 (1/2))`. -/
+/-- *The boundary term is needed*:
+$`P(s; \operatorname{ball}(0, 1/2)) < P(s \cap \operatorname{ball}(0, 1/2))` for $`s = (0, 1)^2`, so
+the truncation inequality fails without $`H^1(s \cap \operatorname{sphere}(0, 1/2))`. -/
 theorem perimeter_unitSquare_ball_lt :
     perimeter volume halfBall unitSquare < perimeter volume ⊤ quarterDisc := by
   rw [perimeter_quarterDisc, perimeter_unitSquare_ball, ← ENNReal.ofReal_one,

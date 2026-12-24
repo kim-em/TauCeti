@@ -9,13 +9,15 @@ public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.TensorProduct.Plus
 public import Mathlib.NumberTheory.Padics.PadicNumbers
 import TauCeti.RingTheory.Valuation.Integral.Basic
 
+set_option doc.verso true
+
 /-!
 # Checks for changes of tensor plus rings
 
-Give `ℚ` the discrete topology and use the two-adic valuation ring as its plus ring.
+Give $`\mathbb{Q}` the discrete topology and use the two-adic valuation ring as its plus ring.
 The two-adic point pulls back along multiplication on the completed self-tensor. Enlarging
-either factor plus ring to all of `ℚ` excludes this point: the corresponding coprojection
-of `1/2` now belongs to the plus ring. Thus the comparison can give a strict inclusion,
+either factor plus ring to all of $`\mathbb{Q}` excludes this point: the corresponding coprojection
+of $`1/2` now belongs to the plus ring. Thus the comparison can give a strict inclusion,
 even for complete input rings.
 -/
 

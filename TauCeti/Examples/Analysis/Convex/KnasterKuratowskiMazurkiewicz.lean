@@ -10,48 +10,54 @@ import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FinCases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples: the hypotheses of the intersection theorems are needed
 
-The lemma of Knaster, Kuratowski and Mazurkiewicz (`TauCeti.knaster_kuratowski_mazurkiewicz`),
-Fan's form of it (`TauCeti.fan_kkm`) and Ky Fan's minimax inequality
-(`TauCeti.kyFan_minimax_inequality`) fail on the real line when certain hypotheses are dropped:
+The lemma of Knaster, Kuratowski and Mazurkiewicz ({name}`TauCeti.knaster_kuratowski_mazurkiewicz`),
+Fan's form of it ({name}`TauCeti.fan_kkm`) and Ky Fan's minimax inequality
+({name}`TauCeti.kyFan_minimax_inequality`) fail on the real line when certain hypotheses are
+dropped:
 
-* Closed sets are needed in the lemma: the points `0, 1` with `F 0 = [0, 1/2)` and
-  `F 1 = [1/2, 1]` satisfy the covering hypothesis, and `F 0 ∩ F 1 = ∅`.
+* Closed sets are needed in the lemma: the points $`0, 1` with $`F(0) = [0, 1/2)` and
+  $`F(1) = [1/2, 1]` satisfy the covering hypothesis, and $`F 0 \cap F 1 = \emptyset`.
 * A nonempty index type is needed in the lemma: the convex hull of no points is empty.
-* A compact set is needed in Fan's form: the closed sets `F n = [n, ∞)` indexed by the natural
+* A compact set is needed in Fan's form: the closed sets $`F n = [n, \infty)` indexed by the natural
   numbers satisfy the covering hypothesis and have no common point.
-* Quasiconcavity is needed in Ky Fan's inequality: on `K = [0, 1]`, the continuous function
-  `f x y = |x - y|` vanishes on the diagonal, and no `y ∈ K` has `f x y ≤ 0` for all `x ∈ K`.
-* Lower semicontinuity is needed in Ky Fan's inequality: on `K = [0, 1]`, let `T y = 1` for
-  `y ≤ 1/2` and `T y = 0` otherwise. Then `f x y = (y - T y)² - (x - T y)²` is concave in `x` and
-  vanishes on the diagonal, while `f (T y) y = (y - T y)² > 0` for every `y ∈ K`, since `T` has no
-  fixed point.
-* Compactness is needed in Ky Fan's inequality: on `K = [0, ∞)`, the function `f x y = x - y` is
-  continuous, increasing in `x` and zero on the diagonal, and `f (y + 1) y = 1`.
+* Quasiconcavity is needed in Ky Fan's inequality: on $`K = [0, 1]`, the continuous function
+  $`f(x, y) = |x - y|` vanishes on the diagonal, and no $`y \in K` has $`f x y \le 0` for all
+  $`x \in K`.
+* Lower semicontinuity is needed in Ky Fan's inequality: on $`K = [0, 1]`, let $`T(y) = 1` for
+  $`y \le 1/2` and $`T(y) = 0` otherwise. Then $`f x y = (y - T y)^2 - (x - T y)^2` is concave in
+  $`x` and vanishes on the diagonal, while $`f (T y) y = (y - T y)^2 > 0` for every $`y \in K`,
+  since $`T` has no fixed point.
+* Compactness is needed in Ky Fan's inequality: on $`K = [0, \infty)`, the function
+  $`f(x, y) = x - y` is continuous, increasing in $`x` and zero on the diagonal, and
+  $`f(y + 1, y) = 1`.
 
 ## Main results
 
-* `TauCeti.not_forall_exists_forall_mem_of_convexHull_image_subset`: closedness is needed in the
-  lemma of Knaster, Kuratowski and Mazurkiewicz.
-* `TauCeti.not_forall_exists_forall_mem_of_isClosed_of_convexHull_image_subset`: a nonempty index
-  type is needed there.
-* `TauCeti.not_forall_nonempty_biInter_of_isClosed_of_convexHull_subset`: compactness is needed in
-  Fan's form.
-* `TauCeti.not_forall_exists_forall_nonpos_of_lowerSemicontinuousOn`: quasiconcavity is needed in
-  Ky Fan's inequality.
-* `TauCeti.not_forall_exists_forall_nonpos_of_quasiconcaveOn`: lower semicontinuity is needed
-  there.
-* `TauCeti.not_forall_exists_forall_nonpos_of_lowerSemicontinuousOn_of_quasiconcaveOn`:
+* {forward}`TauCeti.not_forall_exists_forall_mem_of_convexHull_image_subset`: closedness is needed
+  in the lemma of Knaster, Kuratowski and Mazurkiewicz.
+* {forward}`TauCeti.not_forall_exists_forall_mem_of_isClosed_of_convexHull_image_subset`: a nonempty
+  index type is needed there.
+* {forward}`TauCeti.not_forall_nonempty_biInter_of_isClosed_of_convexHull_subset`: compactness is
+  needed in Fan's form.
+* {forward}`TauCeti.not_forall_exists_forall_nonpos_of_lowerSemicontinuousOn`: quasiconcavity is
+  needed in Ky Fan's inequality.
+* {forward}`TauCeti.not_forall_exists_forall_nonpos_of_quasiconcaveOn`: lower semicontinuity is
+  needed there.
+* {forward}`TauCeti.not_forall_exists_forall_nonpos_of_lowerSemicontinuousOn_of_quasiconcaveOn`:
   compactness is needed there.
 
 ## References
 
-* Kim C. Border, *Fixed point theory*, lecture notes, Caltech: Theorem 2.1 and Corollaries 2.3
+* Kim C. Border, _Fixed point theory_, lecture notes, Caltech: Theorem 2.1 and Corollaries 2.3
   and 2.5 (p. 5).
-* K. Fan, *A minimax inequality and applications*, in *Inequalities III*, Academic Press, 1972,
+* K. Fan, _A minimax inequality and applications_, in _Inequalities III_, Academic Press, 1972,
   103–113.
 -/
 
@@ -61,10 +67,10 @@ open Set
 
 namespace TauCeti
 
-/-- **Closed sets are needed in the lemma of Knaster, Kuratowski and Mazurkiewicz.** The points
-`a 0 = 0` and `a 1 = 1` of `ℝ` with `F 0 = [0, 1/2)` and `F 1 = [1/2, 1]` satisfy the covering
-hypothesis of `TauCeti.knaster_kuratowski_mazurkiewicz`, but no point lies in both sets; here
-`F 0` is not closed. -/
+/-- *Closed sets are needed in the lemma of Knaster, Kuratowski and Mazurkiewicz.* The points
+$`a(0) = 0` and $`a(1) = 1` of $`\mathbb{R}` with $`F(0) = [0, 1/2)` and $`F(1) = [1/2, 1]` satisfy
+the covering hypothesis of {name}`TauCeti.knaster_kuratowski_mazurkiewicz`, but no point lies in
+both sets; here $`F(0)` is not closed. -/
 theorem not_forall_exists_forall_mem_of_convexHull_image_subset :
     ¬ ∀ (a : Fin 2 → ℝ) (F : Fin 2 → Set ℝ),
       (∀ A : Set (Fin 2), convexHull ℝ (a '' A) ⊆ ⋃ i ∈ A, F i) →
@@ -100,9 +106,9 @@ theorem not_forall_exists_forall_mem_of_convexHull_image_subset :
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one, mem_Ico, mem_Icc] at h0 h1
   linarith [h0.2, h1.1]
 
-/-- **A nonempty index type is needed in the lemma of Knaster, Kuratowski and Mazurkiewicz.**
+/-- *A nonempty index type is needed in the lemma of Knaster, Kuratowski and Mazurkiewicz.*
 For an empty index type the closedness and covering hypotheses of
-`TauCeti.knaster_kuratowski_mazurkiewicz` hold, but the convex hull of no points is empty. -/
+{name}`TauCeti.knaster_kuratowski_mazurkiewicz` hold, but the convex hull of no points is empty. -/
 theorem not_forall_exists_forall_mem_of_isClosed_of_convexHull_image_subset :
     ¬ ∀ (ι : Type) [Finite ι] (a : ι → ℝ) (F : ι → Set ℝ), (∀ i, IsClosed (F i)) →
       (∀ A : Set ι, convexHull ℝ (a '' A) ⊆ ⋃ i ∈ A, F i) →
@@ -112,11 +118,10 @@ theorem not_forall_exists_forall_mem_of_isClosed_of_convexHull_image_subset :
     simp [eq_empty_of_isEmpty A]
   simp [range_eq_empty] at hx
 
-/-- **A compact set is needed in Fan's form of the lemma of Knaster, Kuratowski and
-Mazurkiewicz.** The closed half-lines `F n = [n, ∞)`, indexed by the natural numbers in `ℝ`,
-satisfy the covering hypothesis of `TauCeti.fan_kkm`, since the convex hull of finitely many
-natural numbers lies above the least of them; but they have no common point, and none of them is
-compact. -/
+/-- *A compact set is needed in Fan's form of the lemma of Knaster, Kuratowski and Mazurkiewicz.*
+The closed half-lines $`F n = [n, \infty)`, indexed by the natural numbers in $`\mathbb{R}`, satisfy
+the covering hypothesis of {name}`TauCeti.fan_kkm`, since the convex hull of finitely many natural
+numbers lies above the least of them; but they have no common point, and none of them is compact. -/
 theorem not_forall_nonempty_biInter_of_isClosed_of_convexHull_subset :
     ¬ ∀ (X : Set ℝ) (F : ℝ → Set ℝ), (∀ x ∈ X, IsClosed (F x)) →
       (∀ t ⊆ X, t.Finite → convexHull ℝ t ⊆ ⋃ x ∈ t, F x) → (⋂ x ∈ X, F x).Nonempty := by
@@ -128,10 +133,10 @@ theorem not_forall_nonempty_biInter_of_isClosed_of_convexHull_subset :
   obtain ⟨n, hn⟩ := exists_nat_gt y
   exact (mem_Ici.1 (mem_iInter₂.1 hy n ⟨n, rfl⟩)).not_gt hn
 
-/-- **Quasiconcavity is needed in Ky Fan's minimax inequality.** On `[0, 1]`, the function
-`f x y = |x - y|` is continuous in `y` and vanishes on the diagonal, but no `y ∈ [0, 1]` has
-`f x y ≤ 0` for every `x ∈ [0, 1]`; it is not quasiconcave in `x`, as
-`TauCeti.kyFan_minimax_inequality` requires. -/
+/-- *Quasiconcavity is needed in Ky Fan's minimax inequality.* On $`[0, 1]`, the function
+$`f(x, y) = |x - y|` is continuous in $`y` and vanishes on the diagonal, but no $`y \in [0, 1]` has
+$`f x y \le 0` for every $`x \in [0, 1]`; it is not quasiconcave in $`x`, as
+{name}`TauCeti.kyFan_minimax_inequality` requires. -/
 theorem not_forall_exists_forall_nonpos_of_lowerSemicontinuousOn :
     ¬ ∀ f : ℝ → ℝ → ℝ, (∀ x ∈ Icc (0 : ℝ) 1, LowerSemicontinuousOn (f x) (Icc 0 1)) →
       (∀ x ∈ Icc (0 : ℝ) 1, f x x ≤ 0) → ∃ y ∈ Icc (0 : ℝ) 1, ∀ x ∈ Icc (0 : ℝ) 1, f x y ≤ 0 := by
@@ -148,11 +153,12 @@ theorem not_forall_exists_forall_nonpos_of_lowerSemicontinuousOn :
     rw [abs_nonpos_iff] at this
     linarith
 
-/-- **Lower semicontinuity is needed in Ky Fan's minimax inequality.** On `[0, 1]`, let `T y = 1`
-for `y ≤ 1/2` and `T y = 0` otherwise. The function `f x y = (y - T y)² - (x - T y)²` is concave,
-hence quasiconcave, in `x` and vanishes on the diagonal, but `f (T y) y = (y - T y)² > 0` for every
-`y ∈ [0, 1]`, since `T` has no fixed point. For `x > 1/2` (e.g. `x = 1`), `f x` is not lower
-semicontinuous at `y = 1/2`, as `TauCeti.kyFan_minimax_inequality` requires. -/
+/-- *Lower semicontinuity is needed in Ky Fan's minimax inequality.* On $`[0, 1]`, let $`T(y) = 1`
+for $`y \le 1/2` and $`T(y) = 0` otherwise. The function $`f x y = (y - T y)^2 - (x - T y)^2` is
+concave, hence quasiconcave, in $`x` and vanishes on the diagonal, but
+$`f (T y) y = (y - T y)^2 > 0` for every $`y \in [0, 1]`, since $`T` has no fixed point. For
+$`x > 1/2` (e.g. $`x = 1`), $`f(x)` is not lower semicontinuous at $`y = 1/2`, as
+{name}`TauCeti.kyFan_minimax_inequality` requires. -/
 theorem not_forall_exists_forall_nonpos_of_quasiconcaveOn :
     ¬ ∀ f : ℝ → ℝ → ℝ, (∀ y ∈ Icc (0 : ℝ) 1, QuasiconcaveOn ℝ (Icc 0 1) fun x ↦ f x y) →
       (∀ x ∈ Icc (0 : ℝ) 1, f x x ≤ 0) → ∃ y ∈ Icc (0 : ℝ) 1, ∀ x ∈ Icc (0 : ℝ) 1, f x y ≤ 0 := by
@@ -173,10 +179,12 @@ theorem not_forall_exists_forall_nonpos_of_quasiconcaveOn :
   simp only [T] at hy
   split_ifs at hy with h2 <;> linarith
 
-/-- **Compactness is needed in Ky Fan's minimax inequality.** On the closed half-line
-`K = [0, ∞)`, the function `f x y = x - y` is continuous in `y`, increasing and so quasiconcave in
-`x`, and zero on the diagonal, but `f (y + 1) y = 1 > 0` for every `y ∈ K`. Here `K` is nonempty
-and convex but not compact, as `TauCeti.kyFan_minimax_inequality` requires. -/
+/-- *Compactness is needed in Ky Fan's minimax inequality.* On the closed half-line
+$`K = [0, \infty)`, the function $`f(x, y) = x - y` is continuous in $`y`, increasing and so
+quasiconcave in $`x`, and zero on the diagonal, but $`f(y + 1, y) = 1 > 0` for every $`y \in K`.
+Here $`K` is nonempty and convex but not compact, as {name}`TauCeti.kyFan_minimax_inequality`
+requires.
+-/
 theorem not_forall_exists_forall_nonpos_of_lowerSemicontinuousOn_of_quasiconcaveOn :
     ¬ ∀ (K : Set ℝ) (f : ℝ → ℝ → ℝ), K.Nonempty → (∀ x ∈ K, LowerSemicontinuousOn (f x) K) →
       (∀ y ∈ K, QuasiconcaveOn ℝ K fun x ↦ f x y) → (∀ x ∈ K, f x x ≤ 0) →

@@ -13,23 +13,29 @@ import TauCeti.AlgebraicGeometry.Modules.Restriction.ExtensionByZero.Basic
 import TauCeti.AlgebraicGeometry.Modules.Tensor.Product
 import TauCeti.CategoryTheory.Thin
 
+set_option doc.verso true
+
 /-!
 # Tests for the derived category of complexes with quasi-coherent cohomology
 
-For any model of the derived category of `𝒪_X`-modules, the structure sheaf placed in degree zero
-lies in `D_QCoh(𝒪_X)`, and so do its shifts and the coproducts of copies of it.
-Every complex on an empty scheme lies in `D_QCoh`. For a discrete valuation ring `R` with fraction
-field `K`, extension by zero of the structure sheaf from `Spec K`, placed in degree zero, lies
-outside `D_QCoh`: its global sections vanish, whereas its restriction to `Spec K` is nonzero.
+For any model of the derived category of $`\mathcal{O}_X`-modules, the structure sheaf placed in
+degree zero lies in $`D_{\mathrm{QCoh}}(\mathcal{O}_X)`, and so do its shifts and the coproducts of
+copies of it. Every complex on an empty scheme lies in $`D_{\mathrm{QCoh}}`. For a discrete
+valuation ring $`R` with fraction field $`K`, extension by zero of the structure sheaf from
+$`\operatorname{Spec} K`, placed in degree zero, lies outside $`D_{\mathrm{QCoh}}`: its global
+sections vanish, whereas its restriction to $`\operatorname{Spec} K` is nonzero.
 
-Under the equivalence `D(ℤ) ≌ D_QCoh(𝒪_{Spec ℤ})`, `ℤ[0]` goes to `𝒪[0]` and `(ℤ/2)[0]` to
-`(ℤ/2)~[0]`, whose derived global sections are `(ℤ/2)[0]` again: `(ℤ/2)~` has no higher
-cohomology. Its support is the closed point `(2)`: its derived restriction to `D(2)` vanishes, as
-the examples for derived restriction check.
+Under the equivalence
+$`D(\mathbb{Z}) \simeq D_{\mathrm{QCoh}}(\mathcal{O}_{\operatorname{Spec} \mathbb{Z}})`,
+$`\mathbb{Z}[0]` goes to $`\mathcal{O}[0]` and $`(\mathbb{Z}/2)[0]` to
+$`\widetilde{\mathbb{Z}/2}[0]`, whose derived global sections are $`(\mathbb{Z}/2)[0]` again:
+$`\widetilde{\mathbb{Z}/2}` has no higher cohomology. Its support is the closed point $`(2)`: its
+derived restriction to $`D(2)` vanishes, as the examples for derived restriction check.
 
-The equivalence is compatible with the standard `t`-structures: `M ↦ M~` preserves and reflects
-complexes with cohomology in degrees `≤ n`, and derived global sections of `(ℤ/2)~[0]` are
-concentrated in degree `0`, as `(ℤ/2)~[0]` is.
+The equivalence is compatible with the standard $`t`-structures: $`M \mapsto \widetilde{M}`
+preserves and reflects complexes with cohomology in degrees $`\le n`, and derived global sections of
+$`\widetilde{\mathbb{Z}/2}[0]` are concentrated in degree $`0`, as $`\widetilde{\mathbb{Z}/2}[0]`
+is.
 -/
 
 open CategoryTheory Limits DerivedCategory AlgebraicGeometry

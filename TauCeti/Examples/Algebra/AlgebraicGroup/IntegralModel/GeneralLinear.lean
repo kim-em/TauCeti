@@ -8,14 +8,18 @@ module
 public import Mathlib.Data.Rat.Cast.CharZero
 public import TauCeti.Algebra.AlgebraicGroup.IntegralModel.GeneralLinear
 
-/-!
-# Checks for the standard integral model of `GL_n`
+set_option doc.verso true
 
-For a ring `O` with `O → K` injective and a non-unit `ϖ ∈ O` (for example a uniformizer of a
-discrete valuation ring), the `K`-point of `GL₁` with matrix `(ϖ)` has an integral entry but is not
-an integral point of the standard model `GL_{1,O}`, because its inverse is not integral; the
-criterion `TauCeti.IntegralModel.SmoothModel.mem_integralPoints_generalLinear_iff` needs both the
-matrix and its inverse to be integral. For `ℤ ⊂ ℚ` and `ϖ = 2` the inverse is `1/2`.
+/-!
+# Checks for the standard integral model of $`\operatorname{GL}_n`
+
+For a ring $`O` with $`O \to K` injective and a non-unit $`\varpi \in O` (for example a uniformizer
+of a discrete valuation ring), the $`K`-point of $`\operatorname{GL}_1` with matrix $`(\varpi)` has
+an integral entry but is not an integral point of the standard model $`\operatorname{GL}_{1,O}`,
+because its inverse is not integral; the criterion
+{name}`TauCeti.IntegralModel.SmoothModel.mem_integralPoints_generalLinear_iff` needs both the matrix
+and its inverse to be integral. For $`\mathbb{Z} \subset \mathbb{Q}` and $`\varpi = 2` the inverse
+is $`1/2`.
 -/
 
 public section
@@ -26,10 +30,10 @@ universe u
 
 open CategoryTheory IntegralModel
 
-/-- **An integral entry does not make an integral point**: over a ring `O` with `O → K`
-injective, the `K`-point of `GL₁` with matrix `(ϖ)` for a non-unit `ϖ ∈ O` (for example a
-uniformizer of a discrete valuation ring) has an integral entry but is not an integral point of
-`GL_{1,O}`, because its inverse is not integral. -/
+/-- *An integral entry does not make an integral point*: over a ring {lean}`O` with $`O \to K`
+injective, the {lean}`K`-point of $`\operatorname{GL}_1` with matrix $`(\varpi)` for a non-unit
+$`\varpi \in O` (for example a uniformizer of a discrete valuation ring) has an integral entry but
+is not an integral point of $`\operatorname{GL}_{1,O}`, because its inverse is not integral. -/
 theorem notMem_integralPoints_generalLinear_one {O K : Type u} [CommRing O] [CommRing K]
     [Algebra O K] (hinj : Function.Injective (algebraMap O K)) {ϖ : O} (hϖ : ¬IsUnit ϖ)
     (g : GL (Fin 1) K) (hg : (g : Matrix (Fin 1) (Fin 1) K) = !![algebraMap O K ϖ]) :

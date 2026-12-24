@@ -9,16 +9,19 @@ public import TauCeti.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import TauCeti.Analysis.Normed.Operator.Mul
 
+set_option doc.verso true
+
 /-!
 # Checks for the descent lemma
 
-The descent lemma `TauCeti.le_add_fderiv_add_of_lipschitz` bounds `f (x + h)` by
-`f x + fderiv ℝ f x h + L / 2 * ‖h‖ ^ 2`. These checks pin down its constant and its hypothesis.
+The descent lemma {name}`TauCeti.le_add_fderiv_add_of_lipschitz` bounds $`f(x + h)` by
+$`f(x) + \operatorname{fderiv}(\mathbb{R}, f, x, h) + L / 2 \cdot \|h\|^2`. These checks pin down
+its constant and its hypothesis.
 
-* For `f y = y ^ 2 / 2` on `ℝ` the hypothesis holds with `L = 1` and the bound is an equality, so
-  the factor `1 / 2` cannot be lowered.
-* For an affine function the hypothesis holds with `L = 0` and the bound is an equality.
-* For `L < 0` the hypothesis forces `h = 0`, where the bound is an equality for every `L`.
+* For $`f y = y^2 / 2` on $`\mathbb{R}` the hypothesis holds with $`L = 1` and the bound is an
+  equality, so the factor $`1 / 2` cannot be lowered.
+* For an affine function the hypothesis holds with $`L = 0` and the bound is an equality.
+* For $`L < 0` the hypothesis forces $`h = 0`, where the bound is an equality for every $`L`.
 -/
 
 public section

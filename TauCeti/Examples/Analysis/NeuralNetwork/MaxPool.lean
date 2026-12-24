@@ -7,16 +7,19 @@ module
 
 public import TauCeti.Analysis.NeuralNetwork.MaxPool.Deriv
 import TauCeti.Examples.Analysis.Matrix.SpectralGradient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Worked example: max pooling has no derivative at a tie
 
-The derivative of `TauCeti.maxPool` in `TauCeti.hasFDerivAt_maxPool` needs a unique maximizer in
-each nonempty window. Without it the pool need not be differentiable: for one window containing
-both positions of `Fin 2`, the pool along `t ↦ (t, 0)` is `max t 0`, which has slopes `1` and
-`0` on the two sides of `t = 0`. So max pooling is not differentiable at `x = (0, 0)`, whichever
-maximizer a tie-breaking rule picks, and `TauCeti.ae_hasFDerivAt_maxPool` cannot be strengthened to
-every `x`.
+The derivative of {name}`TauCeti.maxPool` in {name}`TauCeti.hasFDerivAt_maxPool` needs a unique
+maximizer in each nonempty window. Without it the pool need not be differentiable: for one window
+containing both positions of {lean}`Fin 2`, the pool along $`t \mapsto (t, 0)` is
+{forward_lean}`max t 0`, which has slopes $`1` and $`0` on the two sides of $`t = 0`. So max pooling
+is not differentiable at $`x = (0, 0)`, whichever maximizer a tie-breaking rule picks, and
+{name}`TauCeti.ae_hasFDerivAt_maxPool` cannot be strengthened to every $`x`.
 -/
 
 public section
@@ -25,14 +28,15 @@ open Finset
 
 namespace TauCeti.MaxPoolExamples
 
-/-- A single window containing both positions of `Fin 2`. -/
+/-- A single window containing both positions of {lean}`Fin 2`. -/
 def window : Unit → Finset (Fin 2) := fun _ => univ
 
 @[simp]
 theorem window_apply (k : Unit) : window k = univ :=
   (rfl)
 
-/-- Along the first coordinate axis, the pool of the window `{0, 1}` is `max t 0`. -/
+/-- Along the first coordinate axis, the pool of the window {lean}`({0, 1} : Finset (Fin 2))` is
+{lean}`max t 0`. -/
 theorem maxPool_window_smul_single (t : ℝ) :
     maxPool window (t • Pi.single 0 1) () = max t 0 := by
   rw [maxPool_apply_of_nonempty window _ univ_nonempty]
@@ -40,7 +44,7 @@ theorem maxPool_window_smul_single (t : ℝ) :
   rw [sup'_insert (H := singleton_nonempty _), sup'_singleton]
   simp
 
-/-- **Max pooling is not differentiable at a tie.** -/
+/-- *Max pooling is not differentiable at a tie.* -/
 theorem not_differentiableAt_maxPool_window :
     ¬DifferentiableAt ℝ (maxPool window : (Fin 2 → ℝ) → Unit → ℝ) 0 := by
   intro h

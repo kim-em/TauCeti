@@ -9,16 +9,19 @@ public import TauCeti.Analysis.Matrix.EuclideanLin
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
 
+set_option doc.verso true
+
 /-!
 # An exact five-dimensional Euclidean operator norm
 
-We compute the Euclidean operator norm of a matrix with orthogonal columns of unequal
-lengths. Its Gram matrix is diagonal with largest entry `350`, so its operator norm is
-`sqrt 350`, attained at the fourth coordinate vector. The computation works over both
-`ℝ` and `ℂ` and uses the native Euclidean continuous linear map, not an entrywise norm.
+We compute the Euclidean operator norm of a matrix with orthogonal columns of unequal lengths. Its
+Gram matrix is diagonal with largest entry $`350`, so its operator norm is
+$`\operatorname{sqrt}(350)`, attained at the fourth coordinate vector. The computation works over
+both $`\mathbb{R}` and $`\mathbb{C}` and uses the native Euclidean continuous linear map, not an
+entrywise norm.
 
-The norm computation uses `Matrix.l2_opNorm_conjTranspose_mul_self` and
-`Matrix.l2_opNorm_diagonal`; no eigenvalue ordering or spectral-measure construction is
+The norm computation uses {name}`Matrix.l2_opNorm_conjTranspose_mul_self` and
+{name}`Matrix.l2_opNorm_diagonal`; no eigenvalue ordering or spectral-measure construction is
 needed for this orthogonal-column example.
 -/
 
@@ -46,7 +49,7 @@ theorem matrix_def : matrix 𝕜 =
        3, 4, 0, 15, -3;
        3, -4, 0, -5, -13] := (rfl)
 
-/-- The squared column lengths are `45`, `128`, `2`, `350`, and `280`; distinct columns
+/-- The squared column lengths are $`45`, $`128`, $`2`, $`350`, and $`280`; distinct columns
 are orthogonal. -/
 @[simp]
 theorem conjTranspose_mul_self :
@@ -66,7 +69,7 @@ theorem norm_toEuclideanCLM_sq :
     fin_cases i <;> norm_num
   · simpa using norm_le_pi_norm (![45, 128, 2, 350, 280] : Fin 5 → 𝕜) 3
 
-/-- The Euclidean operator norm is exactly `sqrt 350`. -/
+/-- The Euclidean operator norm is exactly $`\operatorname{sqrt}(350)`. -/
 @[simp]
 theorem norm_toEuclideanCLM :
     ‖Matrix.toEuclideanCLM (𝕜 := 𝕜) (matrix 𝕜)‖ = Real.sqrt 350 := by

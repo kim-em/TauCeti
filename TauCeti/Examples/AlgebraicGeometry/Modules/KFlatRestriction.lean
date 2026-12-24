@@ -7,12 +7,14 @@ module
 
 public import TauCeti.AlgebraicGeometry.Modules.Derived.KFlat
 
+set_option doc.verso true
+
 /-!
 # Checks for restriction of K-flat complexes to open subschemes
 
-On the empty open every complex becomes K-flat, and on the full open K-flatness is neither lost
-nor gained. On the distinguished open `D(2)` of `Spec ℤ`, which is neither, the projection formula
-for complexes is computed on structure sheaves placed in nonzero degrees.
+On the empty open every complex becomes K-flat, and on the full open K-flatness is neither lost nor
+gained. On the distinguished open $`D(2)` of $`\operatorname{Spec} \mathbb{Z}`, which is neither,
+the projection formula for complexes is computed on structure sheaves placed in nonzero degrees.
 -/
 
 public section

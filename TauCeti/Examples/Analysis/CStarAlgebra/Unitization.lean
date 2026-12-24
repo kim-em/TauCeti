@@ -11,29 +11,42 @@ public import Mathlib.Topology.ContinuousMap.ContinuousSqrt
 public import Mathlib.Topology.UnitInterval
 public import TauCeti.Analysis.CStarAlgebra.Unitization
 public import TauCeti.Topology.ContinuousMap.Ideals
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Concrete examples on maximal ideals of `C([0, 1], ℂ)` and left-action unitizations
+# Concrete examples on maximal ideals of $`C([0, 1], \mathbb{C})` and left-action unitizations
 
 This file records three concrete phenomena for commutative C⋆-algebras and their unitizations:
 
-1. **Non-closed principal ideal in `C([0, 1], ℂ)`:** the coordinate function `coord : t ↦ t`
-   generates an algebraic ideal whose uniform closure is the maximal ideal
-   `maximalIdealZero = {f ∈ C([0, 1], ℂ) | f 0 = 0}` (kernel of evaluation at `0`). Its continuous
-   functional calculus square root `CFC.sqrt coord` (`t ↦ √t`) lies in `maximalIdealZero`, fails to
-   belong to `Ideal.span {coord}` because any continuous cofactor `g` would satisfy
-   `g t = (√t)⁻¹` for `t > 0`, and is approximated in uniform norm at rate `1 / n` by
-   `coord * truncInvSqrt n`, where `truncInvSqrt n t = n / max 1 (n * √t)` equals `min n (√t)⁻¹`
-   for `t > 0`.
-2. **Nonunital vs already-unital left-action norms:** on the nonunital algebra `C₀((0, 1], ℂ)`,
-   `coordIoc : t ↦ t` vanishes at infinity (`t → 0⁺`), `C₀((0, 1], ℂ)` has no two-sided identity,
-   and `1 - coordIoc` in `Unitization ℂ C₀((0, 1], ℂ)` has both minimal unitization norm and
-   left-action operator norm equal to `1`. By contrast, on the already-unital algebra
-   `C([0, 1], ℂ)`, the element `(1 : Unitization ℂ C([0, 1], ℂ)) - (1 : C([0, 1], ℂ))` still has
-   unitization norm `1`, whereas its left action `1 • id + L_{-1}` vanishes identically.
-3. **Zero C⋆-algebra `C(Empty, ℂ)`:** `Unitization.LeftAction ℂ C(Empty, ℂ)` is a subsingleton and
-   every scalar `z : ℂ` acts as `0` on `C(Empty, ℂ)`, while `‖(Unitization.inl z)‖ = ‖z‖` in
-   `Unitization ℂ C(Empty, ℂ)`.
+1. *Non-closed principal ideal in $`C([0, 1], \mathbb{C})`:* the coordinate function
+   {forward (full := TauCeti.UnitizationExample.coord)}`coord` ($`t \mapsto t`) generates an
+   algebraic ideal whose uniform closure is the maximal ideal
+   $`\operatorname{maximalIdealZero} = \{f \in C([0, 1], \mathbb{C}) \mid f(0) = 0\}` (kernel of
+   evaluation at $`0`). Its continuous functional calculus square root {name}`CFC.sqrt` of
+   {forward (full := TauCeti.UnitizationExample.coord)}`coord` ($`t \mapsto \sqrt{t}`) lies in
+   {forward (full := TauCeti.UnitizationExample.maximalIdealZero)}`maximalIdealZero`, fails to
+   belong to {forward_lean (ns := TauCeti.UnitizationExample)}`Ideal.span {coord}` because any
+   continuous cofactor $`g` would satisfy $`g t = (\sqrt{t})^{-1}` for $`t > 0`, and is approximated
+   in uniform norm at rate $`1 / n` by
+   {forward_lean (ns := TauCeti.UnitizationExample)}`coord * truncInvSqrt n`, where
+   {forward_lean (ns := TauCeti.UnitizationExample)}`truncInvSqrt n t = n / max 1 (n * √t)` equals
+   $`\min n (\sqrt{t})^{-1}` for $`t > 0`.
+2. *Nonunital vs already-unital left-action norms:* on the nonunital algebra
+   $`C_0((0, 1], \mathbb{C})`, {forward (full := TauCeti.UnitizationExample.coordIoc)}`coordIoc`
+   ($`t \mapsto t`) vanishes at infinity ($`t \to 0^+`), $`C_0((0, 1], \mathbb{C})` has no two-sided
+   identity, and $`1 - \operatorname{coordIoc}` in
+   $`\operatorname{Unitization}(\mathbb{C}, C_0((0, 1], \mathbb{C}))` has both minimal unitization
+   norm and left-action operator norm equal to $`1`. By contrast, on the already-unital algebra
+   $`C([0, 1], \mathbb{C})`, the element
+   {lean}`(1 : Unitization ℂ C(unitInterval, ℂ)) - ((1 : C(unitInterval, ℂ)) : Unitization ℂ C(unitInterval, ℂ))`
+   still has unitization norm $`1`, whereas its left action $`1 \cdot id + L_{-1}` vanishes
+   identically.
+3. *Zero C⋆-algebra {lean}`C(Empty, ℂ)`:* {lean}`Unitization.LeftAction ℂ C(Empty, ℂ)` is a
+   subsingleton and every scalar $`z : \mathbb{C}` acts as $`0` on {lean}`C(Empty, ℂ)`, while
+   {forward_lean}`‖(Unitization.inl z : Unitization ℂ C(Empty, ℂ))‖ = ‖z‖` in
+   {lean}`Unitization ℂ C(Empty, ℂ)`.
 -/
 
 public section
@@ -45,14 +58,14 @@ open scoped ComplexOrder ZeroAtInfty
 
 namespace TauCeti.UnitizationExample
 
-/-! ### 1. The maximal ideal at `0` in `C([0, 1], ℂ)` and `t ↦ √t` -/
+/-! ## 1. The maximal ideal at $`0` in $`C([0, 1], \mathbb{C})` and $`t \mapsto \sqrt{t}` -/
 
-/-- The coordinate function `t ↦ t` in `C(unitInterval, ℂ)`. -/
+/-- The coordinate function $`t \mapsto t` in {lean}`C(unitInterval, ℂ)`. -/
 def coord : C(unitInterval, ℂ) where
   toFun t := ((t : ℝ) : ℂ)
   continuous_toFun := Complex.continuous_ofReal.comp continuous_subtypeVal
 
-/-- The square-root coordinate function `t ↦ √t` in `C(unitInterval, ℂ)`. -/
+/-- The square-root coordinate function $`t \mapsto \sqrt{t}` in {lean}`C(unitInterval, ℂ)`. -/
 def sqrtCoord : C(unitInterval, ℂ) where
   toFun t := ((Real.sqrt (t : ℝ) : ℝ) : ℂ)
   continuous_toFun :=
@@ -75,13 +88,14 @@ theorem sqrtCoord_mul_self : sqrtCoord * sqrtCoord = coord := by
   ext t
   simp [← Complex.ofReal_mul, Real.mul_self_sqrt t.property.1]
 
-/-- In `C(unitInterval, ℂ)`, the C⋆-algebraic square root `CFC.sqrt coord` is `t ↦ √t`. -/
+/-- In {lean}`C(unitInterval, ℂ)`, the C⋆-algebraic square root {lean}`CFC.sqrt coord` is
+$`t \mapsto \sqrt{t}`. -/
 @[simp]
 theorem cfc_sqrt_coord : CFC.sqrt coord = sqrtCoord :=
   CFC.sqrt_unique sqrtCoord_mul_self sqrtCoord_nonneg
 
-/-- The maximal ideal `{f ∈ C(unitInterval, ℂ) | f 0 = 0}`, defined as the kernel of evaluation at
-`0 : unitInterval`. -/
+/-- The maximal ideal $`\{f \in C(\operatorname{unitInterval}, \mathbb{C}) \mid f(0) = 0\}`, defined
+as the kernel of evaluation at {lean}`0 : unitInterval`. -/
 def maximalIdealZero : Ideal C(unitInterval, ℂ) :=
   RingHom.ker (ContinuousMap.evalStarAlgHom ℂ ℂ (0 : unitInterval) : C(unitInterval, ℂ) →+* ℂ)
 
@@ -94,12 +108,13 @@ theorem maximalIdealZero_eq_idealOfSet :
     maximalIdealZero = ContinuousMap.idealOfSet ℂ ({(0 : unitInterval)}ᶜ : Set unitInterval) :=
   ContinuousMap.ker_evalStarAlgHom_eq_idealOfSet ℂ ℂ (0 : unitInterval)
 
-/-- The kernel of evaluation at `0` is a maximal ideal of `C(unitInterval, ℂ)`. -/
+/-- The kernel of evaluation at $`0` is a maximal ideal of {lean}`C(unitInterval, ℂ)`. -/
 theorem isMaximal_maximalIdealZero : maximalIdealZero.IsMaximal := by
   rw [maximalIdealZero_eq_idealOfSet]
   infer_instance
 
-/-- The uniform closure of the principal ideal generated by `coord` is the maximal ideal at `0`. -/
+/-- The uniform closure of the principal ideal generated by {name}`coord` is the maximal ideal at
+$`0`. -/
 theorem closure_span_coord_eq_maximalIdealZero :
     (Ideal.span ({coord} : Set C(unitInterval, ℂ))).closure = maximalIdealZero := by
   rw [ContinuousMap.closure_span_singleton_eq_idealOfSet, maximalIdealZero_eq_idealOfSet]
@@ -111,7 +126,7 @@ theorem closure_span_coord_eq_maximalIdealZero :
 theorem sqrtCoord_mem_maximalIdealZero : sqrtCoord ∈ maximalIdealZero := by
   simp
 
-/-- Any factorization `coord * g = sqrtCoord` forces `g t = (√t)⁻¹` on `(0, 1]`. -/
+/-- Any factorization {lean}`coord * g = sqrtCoord` forces {lean}`g t = (√t)⁻¹` on $`(0, 1]`. -/
 theorem apply_eq_inv_sqrt_of_coord_mul_eq_sqrtCoord {g : C(unitInterval, ℂ)}
     (hg : coord * g = sqrtCoord) {t : unitInterval} (ht : 0 < (t : ℝ)) :
     g t = (((Real.sqrt (t : ℝ))⁻¹ : ℝ) : ℂ) := by
@@ -129,7 +144,8 @@ theorem apply_eq_inv_sqrt_of_coord_mul_eq_sqrtCoord {g : C(unitInterval, ℂ)}
       _ = Real.sqrt (t : ℝ) := by rw [mul_assoc, mul_inv_cancel₀ hs, mul_one]
   exact mul_left_cancel₀ (Complex.ofReal_ne_zero.mpr ht.ne') (hgt.trans hprod.symm)
 
-/-- The function `t ↦ √t` does not belong to the algebraic principal ideal `Ideal.span {coord}`. -/
+/-- The function $`t \mapsto \sqrt{t}` does not belong to the algebraic principal ideal
+{lean}`Ideal.span {coord}`. -/
 theorem sqrtCoord_notMem_span_coord :
     sqrtCoord ∉ Ideal.span ({coord} : Set C(unitInterval, ℂ)) := by
   intro hmem
@@ -149,8 +165,9 @@ theorem sqrtCoord_notMem_span_coord :
     rw [hgt, hsqrt, Complex.norm_real, Real.norm_of_nonneg hMpos.le]
   linarith [le_max_right 1 (‖g‖ + 1), hnorm, g.norm_coe_le_norm ⟨M⁻¹ ^ 2, ht_mem⟩]
 
-/-- The principal ideal `Ideal.span {coord}` is strictly contained in its closure
-`maximalIdealZero`, so `Ideal.span {coord}` is not closed in `C(unitInterval, ℂ)`. -/
+/-- The principal ideal {lean}`Ideal.span {coord}` is strictly contained in its closure
+{name}`maximalIdealZero`, so {lean}`Ideal.span {coord}` is not closed in {lean}`C(unitInterval, ℂ)`.
+-/
 theorem span_coord_lt_maximalIdealZero :
     Ideal.span ({coord} : Set C(unitInterval, ℂ)) < maximalIdealZero := by
   refine lt_iff_le_and_exists_mem_notMem.mpr ⟨Ideal.span_le.mpr ?_, sqrtCoord,
@@ -158,9 +175,10 @@ theorem span_coord_lt_maximalIdealZero :
   rintro f rfl
   simp
 
-/-- Continuous truncation `t ↦ n / max 1 (n * √t)` of `(√t)⁻¹` on `[0, 1]`. Writing the formula as
-`n / max 1 (n * √t)` avoids Lean's junk value `(0 : ℝ)⁻¹ = 0` at `t = 0` while agreeing with
-`min n (√t)⁻¹` for every `t > 0`. -/
+/-- Continuous truncation {lean}`fun t : ℝ ↦ (n : ℝ) / max 1 (n * √t)` of $`(\sqrt{t})^{-1}` on
+$`[0, 1]`. Writing the formula as {forward_lean}`n / max 1 (n * √t)` avoids Lean's junk value
+$`(0 : \mathbb{R})^{-1} = 0` at $`t = 0` while agreeing with $`\min n (\sqrt{t})^{-1}` for every
+$`t > 0`. -/
 def truncInvSqrt (n : ℕ) : C(unitInterval, ℂ) where
   toFun t := (((n : ℝ) / max 1 ((n : ℝ) * Real.sqrt (t : ℝ)) : ℝ) : ℂ)
   continuous_toFun := by
@@ -173,7 +191,7 @@ def truncInvSqrt (n : ℕ) : C(unitInterval, ℂ) where
 theorem truncInvSqrt_apply (n : ℕ) (t : unitInterval) :
     truncInvSqrt n t = (((n : ℝ) / max 1 ((n : ℝ) * Real.sqrt (t : ℝ)) : ℝ) : ℂ) := (rfl)
 
-/-- For `t > 0`, `truncInvSqrt n t` coincides with `min n (√t)⁻¹`. -/
+/-- For $`t > 0`, {lean}`truncInvSqrt n t` coincides with $`\min n (\sqrt{t})^{-1}`. -/
 theorem truncInvSqrt_apply_of_pos (n : ℕ) {t : unitInterval} (ht : 0 < (t : ℝ)) :
     truncInvSqrt n t = ((min (n : ℝ) (Real.sqrt (t : ℝ))⁻¹ : ℝ) : ℂ) := by
   simp only [truncInvSqrt_apply, Complex.ofReal_inj]
@@ -189,7 +207,7 @@ theorem truncInvSqrt_apply_of_pos (n : ℕ) {t : unitInterval} (ht : 0 < (t : �
         exact h
       rw [max_eq_left h, div_one, min_eq_left hle]
 
-/-- Uniform error bound `‖coord * truncInvSqrt n - sqrtCoord‖ ≤ 1 / n` for `n ≥ 1`. -/
+/-- Uniform error bound {lean}`‖coord * truncInvSqrt n - sqrtCoord‖ ≤ 1 / n` for $`n \ge 1`. -/
 theorem norm_coord_mul_truncInvSqrt_sub_sqrtCoord_le {n : ℕ} (hn : 1 ≤ n) :
     ‖coord * truncInvSqrt n - sqrtCoord‖ ≤ 1 / (n : ℝ) := by
   have hn_pos : 0 < (n : ℝ) := Nat.cast_pos.mpr hn
@@ -221,7 +239,10 @@ theorem norm_coord_mul_truncInvSqrt_sub_sqrtCoord_le {n : ℕ} (hn : 1 ≤ n) :
       exact h.le
     linarith
 
-/-- Explicit uniform convergence `coord * truncInvSqrt n → sqrtCoord` in `C(unitInterval, ℂ)`. -/
+/-- Explicit uniform convergence
+$`\operatorname{coord} \cdot \operatorname{truncInvSqrt}(n) \to \operatorname{sqrtCoord}` in
+{lean}`C(unitInterval, ℂ)`.
+-/
 theorem tendsto_coord_mul_truncInvSqrt :
     Tendsto (fun n : ℕ ↦ coord * truncInvSqrt n) atTop (𝓝 sqrtCoord) := by
   rw [tendsto_iff_norm_sub_tendsto_zero]
@@ -231,9 +252,10 @@ theorem tendsto_coord_mul_truncInvSqrt :
   filter_upwards [eventually_ge_atTop 1] with n hn
   exact norm_coord_mul_truncInvSqrt_sub_sqrtCoord_le hn
 
-/-! ### 2. Nonunital `C₀((0, 1], ℂ)` vs already-unital `C([0, 1], ℂ)` -/
+/-! ### 2. Nonunital $`C_0((0, 1], \mathbb{C})` vs already-unital $`C([0, 1], \mathbb{C})` -/
 
-/-- The coordinate function `t ↦ t` in `C₀(Set.Ioc (0 : ℝ) 1, ℂ)`, vanishing as `t → 0⁺`. -/
+/-- The coordinate function $`t \mapsto t` in {lean}`C₀(Set.Ioc (0 : ℝ) 1, ℂ)`, vanishing as
+$`t \to 0^+`. -/
 def coordIoc : C₀(Set.Ioc (0 : ℝ) 1, ℂ) where
   toFun x := ((x : ℝ) : ℂ)
   continuous_toFun := Complex.continuous_ofReal.comp continuous_subtypeVal
@@ -257,7 +279,8 @@ def coordIoc : C₀(Set.Ioc (0 : ℝ) 1, ℂ) where
 @[simp]
 theorem coordIoc_apply (x : Set.Ioc (0 : ℝ) 1) : coordIoc x = ((x : ℝ) : ℂ) := (rfl)
 
-/-- The nonunital C⋆-algebra `C₀(Set.Ioc (0 : ℝ) 1, ℂ)` has no two-sided multiplicative identity. -/
+/-- The nonunital C⋆-algebra {lean}`C₀(Set.Ioc (0 : ℝ) 1, ℂ)` has no two-sided multiplicative
+identity. -/
 theorem no_identity_Ioc :
     ¬ ∃ e : C₀(Set.Ioc (0 : ℝ) 1, ℂ), ∀ b, e * b = b ∧ b * e = b := by
   rintro ⟨e, he⟩
@@ -270,8 +293,9 @@ theorem no_identity_Ioc :
   exact one_ne_zero (tendsto_nhds_unique (tendsto_const_nhds.congr fun x ↦ (he1 x).symm)
     (zero_at_infty e))
 
-/-- On `C₀(Set.Ioc (0 : ℝ) 1, ℂ)`, the operator `1 • id + L_{-coordIoc}` has norm `1` because
-`1 - t → 1` as `t → 0⁺`. -/
+/-- On {lean}`C₀(Set.Ioc (0 : ℝ) 1, ℂ)`, the operator
+$`1 \cdot \operatorname{id} + L_{-\operatorname{coordIoc}}` has norm $`1` because $`1 - t \to 1` as
+$`t \to 0^+`. -/
 theorem norm_lift_Lmul_one_sub_coordIoc :
     ‖Unitization.lift (NonUnitalAlgHom.Lmul ℂ C₀(Set.Ioc (0 : ℝ) 1, ℂ))
       ((1 : Unitization ℂ C₀(Set.Ioc (0 : ℝ) 1, ℂ)) -
@@ -299,16 +323,16 @@ theorem norm_lift_Lmul_one_sub_coordIoc :
   · exact (by simp [u] : (1 : ℝ) ≤ ‖u.fst‖).trans
       (Unitization.norm_fst_le_norm_lift_Lmul no_identity_Ioc u)
 
-/-- Consequently, `1 - coordIoc` also has minimal unitization norm `1` in
-`Unitization ℂ C₀(Set.Ioc (0 : ℝ) 1, ℂ)`. -/
+/-- Consequently, $`1 - \operatorname{coordIoc}` also has minimal unitization norm $`1` in
+{lean}`Unitization ℂ C₀(Set.Ioc (0 : ℝ) 1, ℂ)`. -/
 theorem norm_one_sub_coordIoc :
     ‖(1 : Unitization ℂ C₀(Set.Ioc (0 : ℝ) 1, ℂ)) -
       (coordIoc : Unitization ℂ C₀(Set.Ioc (0 : ℝ) 1, ℂ))‖ = 1 := by
   rw [← Unitization.norm_lift_Lmul no_identity_Ioc, norm_lift_Lmul_one_sub_coordIoc]
 
-/-- By contrast, on the already-unital C⋆-algebra `C(unitInterval, ℂ)`, the nonzero element
-`(1 : Unitization ℂ C(unitInterval, ℂ)) - (1 : C(unitInterval, ℂ))` acts as `0` by left
-multiplication, while its minimal unitization norm remains `1`. -/
+/-- By contrast, on the already-unital C⋆-algebra {lean}`C(unitInterval, ℂ)`, the nonzero element
+{lean}`(1 : Unitization ℂ C(unitInterval, ℂ)) - (1 : C(unitInterval, ℂ))` acts as $`0` by left
+multiplication, while its minimal unitization norm remains $`1`. -/
 theorem unitInterval_leftAction_collapse :
     Unitization.lift (NonUnitalAlgHom.Lmul ℂ C(unitInterval, ℂ))
         ((1 : Unitization ℂ C(unitInterval, ℂ)) - (1 : C(unitInterval, ℂ))) = 0 ∧
@@ -324,11 +348,11 @@ theorem unitInterval_leftAction_collapse :
   rw [Unitization.lift_apply, NonUnitalAlgHom.toAlgHom_apply, NonUnitalAlgHom.coe_Lmul] at hop
   rw [Unitization.norm_eq_sup, hfst, hop, norm_zero, max_eq_left zero_le_one]
 
-/-! ### 3. Zero C⋆-algebra `C(Empty, ℂ)` -/
+/-! ### 3. Zero C⋆-algebra {lean}`C(Empty, ℂ)` -/
 
-/-- On the zero C⋆-algebra `C(Empty, ℂ)`, `Unitization.LeftAction ℂ C(Empty, ℂ)` collapses to a
-subsingleton and every scalar `z : ℂ` acts as `0`, whereas `Unitization ℂ C(Empty, ℂ)` preserves
-`‖z‖`. -/
+/-- On the zero C⋆-algebra {lean}`C(Empty, ℂ)`, {lean}`Unitization.LeftAction ℂ C(Empty, ℂ)`
+collapses to a subsingleton and every scalar $`z : \mathbb{C}` acts as $`0`, whereas
+{lean}`Unitization ℂ C(Empty, ℂ)` preserves $`\|z\|`. -/
 theorem empty_unitization_contrast (z : ℂ) :
     Subsingleton (Unitization.LeftAction ℂ C(Empty, ℂ)) ∧
       Unitization.lift (NonUnitalAlgHom.Lmul ℂ C(Empty, ℂ)) (Unitization.inl z) = 0 ∧

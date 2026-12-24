@@ -8,15 +8,18 @@ module
 public import Mathlib.Analysis.Complex.UpperHalfPlane.FixedPoints
 public import TauCeti.Analysis.Complex.UpperHalfPlane.UpperLowerHalfPlane
 
-/-!
-# Checks for the Möbius action on `ℍ^±`
+set_option doc.verso true
 
-The reflection `diag(1, -1)` separates the raw action on `ℍ^± = ℂ ∖ ℝ` from Mathlib's folded
-action `UpperHalfPlane.glAction` on `ℍ`; a translation shows that they agree for positive
-determinant; a dilation is checked on a point of the lower half-plane, where folding commutes
-with the action. Then the quarter turn fixes `i`, the section `x + i y ↦ !![y, x; 0, 1]` is
-computed at `2 + 3i` and at `-i`, and `-i` is not in the orbit of `i` under positive
-determinant.
+/-!
+# Checks for the Möbius action on $`\mathbb{H}^{\pm}`
+
+The reflection $`\operatorname{diag}(1, -1)` separates the raw action on
+$`\mathbb{H}^{\pm} = \mathbb{C} \setminus \mathbb{R}` from Mathlib's folded action
+{name}`UpperHalfPlane.glAction` on $`\mathbb{H}`; a translation shows that they agree for positive
+determinant; a dilation is checked on a point of the lower half-plane, where folding commutes with
+the action. Then the quarter turn fixes $`i`, the section
+$`x + i y \mapsto \begin{pmatrix} y & x \\ 0 & 1 \end{pmatrix}` is computed at $`2 + 3i` and at
+$`-i`, and $`-i` is not in the orbit of $`i` under positive determinant.
 -/
 
 public section
@@ -28,19 +31,19 @@ open TauCeti.UpperLowerHalfPlane (fold sectionGL sectionGL_smul_I
 
 namespace TauCeti.UpperLowerHalfPlaneExamples
 
-/-- The reflection `diag(1, -1)`. -/
+/-- The reflection $`\operatorname{diag}(1, -1)`. -/
 noncomputable def reflectionGL : GL (Fin 2) ℝ :=
   GeneralLinearGroup.mkOfDetNeZero !![1, 0; 0, -1] (by norm_num [det_fin_two])
 
-/-- The translation `[[1, 1], [0, 1]]`. -/
+/-- The translation $`[[1, 1], [0, 1]]`. -/
 noncomputable def translationGL : GL (Fin 2) ℝ :=
   GeneralLinearGroup.mkOfDetNeZero !![1, 1; 0, 1] (by norm_num [det_fin_two])
 
-/-- The dilation `[[2, 0], [0, 1]]`. -/
+/-- The dilation $`[[2, 0], [0, 1]]`. -/
 noncomputable def dilationGL : GL (Fin 2) ℝ :=
   GeneralLinearGroup.mkOfDetNeZero !![2, 0; 0, 1] (by norm_num [det_fin_two])
 
-/-- The point `-i` of `ℍ^±`. -/
+/-- The point $`-i` of $`\mathbb{H}^{\pm}`. -/
 noncomputable def negI : UpperLowerHalfPlane :=
   UpperLowerHalfPlane.mk (-Complex.I) (by rw [Complex.neg_im, Complex.I_im]; norm_num)
 

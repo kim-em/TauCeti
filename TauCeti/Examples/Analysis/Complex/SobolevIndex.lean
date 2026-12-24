@@ -10,11 +10,13 @@ import TauCeti.Analysis.Sobolev.W1p.ContDiff
 import TauCeti.Analysis.Calculus.Gradient
 import TauCeti.Analysis.Sobolev.W1p.VanishingBoundary
 
+set_option doc.verso true
+
 /-!
 # An inhomogeneous real-trace Sobolev disc solution
 
-The section `i(1 - |z|²)` has zero boundary values. Its weak conjugate Wirtinger derivative is
-`-i z`, which is nonzero in `L²` of the disc.
+The section $`i(1 - |z|^2)` has zero boundary values. Its weak conjugate Wirtinger derivative is
+$`-i z`, which is nonzero in $`L^2` of the disc.
 -/
 
 public section
@@ -55,7 +57,7 @@ private theorem exists_radialQuadratic_jet :
   exact ⟨⟨v, hv₀⟩, hv, hvg.mono fun z hz ↦ hz.trans (hgrad z)⟩
 
 /-- The imaginary radial quadratic gives a real-trace Sobolev solution for the nonzero forcing
-`z ↦ -I * z`. -/
+$`z \mapsto -I \cdot z`. -/
 theorem exists_radial_quadratic_sobolevConjWirtingerDerivL :
     ∃ u : X,
       W1p.value u.1 = 0 ∧

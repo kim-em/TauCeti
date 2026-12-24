@@ -8,40 +8,45 @@ module
 public import TauCeti.Analysis.InnerProductSpace.Harmonic.Basic
 public import TauCeti.Analysis.InnerProductSpace.Harmonic.SemicontinuousSubharmonic
 import TauCeti.Topology.Connected.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Subharmonic functions on two disjoint open sets
 
-A subharmonic function `u : E → [-∞, ∞)` (`TauCeti.ESubharmonicOn`) on a *connected* open set that
-is not identically `-∞` is locally integrable, and the set where it equals `-∞` is Lebesgue-null
-(Demailly, Theorem 4.17); if it attains its maximum, it is constant (Demailly, 4.14,
-`TauCeti.ESubharmonicOn.eqOn_const_of_isMaxOn`). This file checks that connectedness cannot be
-dropped from either statement.
+A subharmonic function $`u : E \to [-\infty, \infty)` ({name}`TauCeti.ESubharmonicOn`) on a
+_connected_ open set that is not identically $`-\infty` is locally integrable, and the set where it
+equals $`-\infty` is Lebesgue-null (Demailly, Theorem 4.17); if it attains its maximum, it is
+constant (Demailly, 4.14, {name}`TauCeti.ESubharmonicOn.eqOn_const_of_isMaxOn`). This file checks
+that connectedness cannot be dropped from either statement.
 
-The constant `-∞` is subharmonic (`TauCeti.eSubharmonicOn_bot`), and on a nonempty open set `U` it
-equals `-∞` on all of `U`, so it is not locally integrable there. On a disconnected open set the
-same happens for a function that is not identically `-∞`: if `V` and `W` are disjoint open sets, the
-function equal to `0` on `V` and to `-∞` on `W` is subharmonic on `V ∪ W`
-(`TauCeti.Examples.DisjointBalls.eSubharmonicOn_indicator_bot`), since every closed ball in
-`V ∪ W` lies in one of the two sets. When `W` is nonempty, the set where it equals `-∞` has positive
-measure (`TauCeti.Examples.DisjointBalls.not_ae_indicator_bot_ne_bot`).
+The constant $`-\infty` is subharmonic ({name}`TauCeti.eSubharmonicOn_bot`), and on a nonempty open
+set $`U` it equals $`-\infty` on all of $`U`, so it is not locally integrable there. On a
+disconnected open set the same happens for a function that is not identically $`-\infty`: if $`V`
+and $`W` are disjoint open sets, the function equal to $`0` on $`V` and to $`-\infty` on $`W` is
+subharmonic on $`V \cup W` ({forward}`TauCeti.Examples.DisjointBalls.eSubharmonicOn_indicator_bot`),
+since every closed ball in $`V \cup W` lies in one of the two sets. When $`W` is nonempty, the set
+where it equals $`-\infty` has positive measure
+({forward}`TauCeti.Examples.DisjointBalls.not_ae_indicator_bot_ne_bot`).
 
-* `TauCeti.Examples.DisjointBalls.exists_eSubharmonicOn_of_not_isPreconnected`: on every open set
-  that is not preconnected there is a subharmonic function, finite at some point, that equals `-∞`
-  on a set of positive measure.
-* `TauCeti.Examples.DisjointBalls.eSubharmonicOn_and_ne_bot_and_not_ae_ne_bot_indicator_ball`:
-  the instance on two disjoint balls, with `u = 0` on `ball a r` and `u = -∞` on `ball b s`.
+* {forward}`TauCeti.Examples.DisjointBalls.exists_eSubharmonicOn_of_not_isPreconnected`: on every
+  open set that is not preconnected there is a subharmonic function, finite at some point, that
+  equals $`-\infty` on a set of positive measure.
+* {forward}`TauCeti.Examples.DisjointBalls.eSubharmonicOn_and_ne_bot_and_not_ae_ne_bot_indicator_ball`:
+  the instance on two disjoint balls, with $`u = 0` on $`\operatorname{ball}(a, r)` and
+  $`u = -\infty` on $`\operatorname{ball}(b, s)`.
 
-For the maximum principle, the function equal to `0` on `ball a r` and to `-1` on a disjoint ball
-`ball b s` is harmonic on their union, hence subharmonic, and attains its maximum at `a` without
-being constant
-(`TauCeti.Examples.DisjointBalls.harmonicOnNhd_and_isMaxOn_and_not_eqOn_const_indicator_ball`).
+For the maximum principle, the function equal to $`0` on $`\operatorname{ball}(a, r)` and to $`-1`
+on a disjoint ball $`\operatorname{ball}(b, s)` is harmonic on their union, hence subharmonic, and
+attains its maximum at $`a` without being constant
+({forward}`TauCeti.Examples.DisjointBalls.harmonicOnNhd_and_isMaxOn_and_not_eqOn_const_indicator_ball`).
 On every open set that is not preconnected the same construction refutes the strong maximum
-principle (`IsOpen.isPreconnected_iff_forall_eSubharmonicOn_isMaxOn_eqOn_const`).
+principle ({name}`IsOpen.isPreconnected_iff_forall_eSubharmonicOn_isMaxOn_eqOn_const`).
 
 ## References
 
-* J.-P. Demailly, *Complex Analytic and Differential Geometry*, Chapter I, §4, the maximum
+* J.-P. Demailly, _Complex Analytic and Differential Geometry_, Chapter I, §4, the maximum
   principle 4.14 and Theorem 4.17.
 -/
 
@@ -54,16 +59,16 @@ open InnerProductSpace MeasureTheory Metric Set
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {U V W : Set E}
 
-/-- If `V` and `W` are disjoint open sets, the function equal to `0` on `V` and to `-∞` on `W` is
-subharmonic on `V ∪ W`. -/
+/-- If {lean}`V` and {lean}`W` are disjoint open sets, the function equal to $`0` on {lean}`V` and
+to $`-\infty` on {lean}`W` is subharmonic on $`V \cup W`. -/
 theorem eSubharmonicOn_indicator_bot (hV : IsOpen V) (hW : IsOpen W) (hVW : Disjoint V W) :
     ESubharmonicOn (W.indicator fun _ ↦ (⊥ : EReal)) (V ∪ W) :=
   ((eSubharmonicOn_const EReal.zero_ne_top).congr fun _ hx ↦
       (indicator_of_notMem (hVW.notMem_of_mem_left hx) _).symm).union_of_isOpen_of_disjoint
     (eSubharmonicOn_bot.congr fun _ hx ↦ (indicator_of_mem hx fun _ ↦ ⊥).symm) hV hW hVW
 
-/-- The function equal to `-∞` on a nonempty open set `W ⊆ U` is not finite almost everywhere
-on `U`. -/
+/-- The function equal to $`-\infty` on a nonempty open set $`W \subseteq U` is not finite almost
+everywhere on {lean}`U`. -/
 theorem not_ae_indicator_bot_ne_bot (hW : IsOpen W) (hWne : W.Nonempty) (hWU : W ⊆ U) :
     ¬ ∀ᵐ x ∂(volume : Measure E).restrict U, W.indicator (fun _ ↦ (⊥ : EReal)) x ≠ ⊥ := by
   intro h
@@ -72,9 +77,10 @@ theorem not_ae_indicator_bot_ne_bot (hW : IsOpen W) (hWne : W.Nonempty) (hWU : W
   rw [Measure.restrict_apply hW.measurableSet, inter_eq_left.2 hWU] at h0
   exact hW.measure_ne_zero volume hWne h0
 
-/-- **Connectedness is needed for local integrability.** On an open set `U` that is not
-preconnected there is a subharmonic function `u`, finite at some point of `U`, that equals `-∞` on
-a subset of `U` of positive measure, so it is not locally integrable on `U`. -/
+/-- *Connectedness is needed for local integrability.* On an open set {lean}`U` that is not
+preconnected there is a subharmonic function $`u`, finite at some point of {lean}`U`, that equals
+$`-\infty` on a subset of {lean}`U` of positive measure, so it is not locally integrable on
+{lean}`U`. -/
 theorem exists_eSubharmonicOn_of_not_isPreconnected (hU : IsOpen U) (hU' : ¬ IsPreconnected U) :
     ∃ u : E → EReal, ESubharmonicOn u U ∧ (∃ x ∈ U, u x ≠ ⊥) ∧
       ¬ ∀ᵐ x ∂(volume : Measure E).restrict U, u x ≠ ⊥ := by
@@ -84,9 +90,9 @@ theorem exists_eSubharmonicOn_of_not_isPreconnected (hU : IsOpen U) (hU' : ¬ Is
   rw [indicator_of_notMem (hVW.notMem_of_mem_left hx)]
   exact EReal.zero_ne_bot
 
-/-- **Two disjoint balls.** On the union of two disjoint balls `ball a r` and `ball b s`, the
-function equal to `0` on the first and to `-∞` on the second is subharmonic and finite at `a`, but
-it equals `-∞` on a set of positive measure. -/
+/-- *Two disjoint balls.* On the union of two disjoint balls {lean}`ball a r` and {lean}`ball b s`,
+the function equal to $`0` on the first and to $`-\infty` on the second is subharmonic and finite at
+{lean}`a`, but it equals $`-\infty` on a set of positive measure. -/
 theorem eSubharmonicOn_and_ne_bot_and_not_ae_ne_bot_indicator_ball {a b : E} {r s : ℝ}
     (hr : 0 < r) (hs : 0 < s) (hab : Disjoint (ball a r) (ball b s)) :
     ESubharmonicOn ((ball b s).indicator fun _ ↦ (⊥ : EReal)) (ball a r ∪ ball b s) ∧
@@ -99,9 +105,9 @@ theorem eSubharmonicOn_and_ne_bot_and_not_ae_ne_bot_indicator_ball {a b : E} {r 
   exact EReal.zero_ne_bot
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- **The maximum principle needs connectedness.** On the union of two disjoint balls `ball a r`
-and `ball b s`, the function equal to `0` on the first and to `-1` on the second is harmonic,
-attains its maximum at `a`, and is not constant. -/
+/-- *The maximum principle needs connectedness.* On the union of two disjoint balls {lean}`ball a r`
+and {lean}`ball b s`, the function equal to $`0` on the first and to $`-1` on the second is
+harmonic, attains its maximum at {lean}`a`, and is not constant. -/
 theorem harmonicOnNhd_and_isMaxOn_and_not_eqOn_const_indicator_ball {a b : E} {r s : ℝ}
     (hr : 0 < r) (hs : 0 < s) (hab : Disjoint (ball a r) (ball b s)) :
     HarmonicOnNhd ((ball b s).indicator fun _ ↦ (-1 : ℝ)) (ball a r ∪ ball b s) ∧

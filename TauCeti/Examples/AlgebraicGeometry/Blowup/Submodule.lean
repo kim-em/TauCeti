@@ -7,22 +7,27 @@ module
 
 import TauCeti.AlgebraicGeometry.Blowup.Submodule.Basic
 
+set_option doc.verso true
+
 /-!
 # Examples: the blowup of a submodule
 
-For `C = B = ℤ` and `F = {2}`, the graded ring `R(J)` contains `2 T` but not `T`: its degree one
-coefficients are even, so `R(J)` is not all of `ℤ[T]`. For `F = {0, 1}`, which generates the unit
-ideal, the morphism `Spec ℤ ⟶ Proj R(J)` pulls `D₊(0 T)` back to the empty set and `D₊(1 T)`
-back to all of `Spec ℤ`.
+For $`C = B = \mathbb{Z}` and $`F = \{2\}`, the graded ring $`R(J)` contains $`2 T` but not $`T`:
+its degree one coefficients are even, so $`R(J)` is not all of $`\mathbb{Z}[T]`. For
+$`F = \{0, 1\}`, which generates the unit ideal, the morphism
+$`\operatorname{Spec} \mathbb{Z} \longrightarrow \operatorname{Proj} R(J)` pulls $`D_+(0 T)` back to
+the empty set and $`D_+(1 T)` back to all of $`\operatorname{Spec} \mathbb{Z}`.
 
-The affine charts `Spec C[F/S] ≅ D₊(t T^{#S})` are tested through the chart-to-base map
-`Spec C[F/S] ⟶ Proj R(J) ⟶ Spec C`, which is the spectrum of `C → C[F/S]`. For `C = B` and
-`F = S = {1}` it is an isomorphism. For `F = S = {x}` with `x` nilpotent in a nonzero ring, the
-chart is empty, so the chart-to-base map is not surjective.
+The affine charts $`\operatorname{Spec} C[F/S] \cong D_+(t T^{\#S})` are tested through the
+chart-to-base map
+$`\operatorname{Spec} C[F/S] \longrightarrow \operatorname{Proj} R(J) \longrightarrow \operatorname{Spec} C`,
+which is the spectrum of $`C \to C[F/S]`. For $`C = B` and $`F = S = \{1\}` it is an isomorphism.
+For $`F = S = \{x\}` with $`x` nilpotent in a nonzero ring, the chart is empty, so the chart-to-base
+map is not surjective.
 
 ## References
 
-* R. Huber, *A generalization of formal schemes and rigid analytic varieties*, Math. Z. 217
+* R. Huber, _A generalization of formal schemes and rigid analytic varieties_, Math. Z. 217
   (1994), §2, proof of Theorem 2.5, Case I, (1.1) and (1.2)(i),(ii).
 -/
 

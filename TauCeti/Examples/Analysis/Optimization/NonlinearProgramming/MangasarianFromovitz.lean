@@ -10,25 +10,30 @@ import Mathlib.Analysis.Calculus.ContDiff.RCLike
 import Mathlib.Analysis.Calculus.FDeriv.Pow
 import TauCeti.Analysis.Optimization.NonlinearProgramming.MangasarianFromovitz
 
+set_option doc.verso true
+
 /-!
 # Examples of tangent cones under the Mangasarian–Fromovitz condition
 
-Two feasible sets in `ℝ × ℝ` whose tangent cone at `0` is computed as the linearized cone, by
-`TauCeti.NonlinearProgramming.posTangentConeAt_feasibleSet_eq_linearizedCone`.
+Two feasible sets in $`\mathbb{R} \times \mathbb{R}` whose tangent cone at $`0` is computed as the
+linearized cone, by
+{name}`TauCeti.NonlinearProgramming.posTangentConeAt_feasibleSet_eq_linearizedCone`.
 
-* The disc `(x.1 - 1) ^ 2 + x.2 ^ 2 ≤ 1` together with the half-plane `-x.1 ≤ 0`, of Andréasson,
-  Evgrafov and Patriksson (*An Introduction to Optimization*, Example 5.4, p. 120): the gradients
-  `(-1, 0)` and `(-2, 0)` of the two active constraints are linearly dependent, but the direction
-  `(1, 0)` decreases both, and the tangent cone is the half-plane `{d | 0 ≤ d.1}`.
-* The upper half of the circle `(x.1 - 1) ^ 2 + x.2 ^ 2 = 1`, cut out by `-x.2 ≤ 0`, of the same
-  book (Example 5.7, p. 120): the gradient `(-2, 0)` of the equality constraint is nonzero, and the
-  direction `(0, 1)` decreases the inequality constraint while keeping the equality constraint
-  stationary, so the tangent cone is the half-line `{d | d.1 = 0 ∧ 0 ≤ d.2}`.
+* The disc {lean}`{x : ℝ × ℝ | (x.1 - 1) ^ 2 + x.2 ^ 2 ≤ 1}` together with the half-plane
+  {lean}`{x : ℝ × ℝ | -x.1 ≤ 0}`, of Andréasson, Evgrafov and Patriksson (_An Introduction to
+  Optimization_, Example 5.4, p. 120): the gradients $`(-1, 0)` and $`(-2, 0)` of the two active
+  constraints are linearly dependent, but the direction $`(1, 0)` decreases both, and the tangent
+  cone is the half-plane {lean}`{d : ℝ × ℝ | 0 ≤ d.1}`.
+* The upper half of the circle {lean}`{x : ℝ × ℝ | (x.1 - 1) ^ 2 + x.2 ^ 2 = 1}`, cut out by
+  {lean}`{x : ℝ × ℝ | -x.2 ≤ 0}`, of the same book (Example 5.7, p. 120): the gradient $`(-2, 0)` of
+  the equality constraint is nonzero, and the direction $`(0, 1)` decreases the inequality
+  constraint while keeping the equality constraint stationary, so the tangent cone is the half-line
+  {lean}`{d : ℝ × ℝ | d.1 = 0 ∧ 0 ≤ d.2}`.
 -/
 
 open Set TauCeti.NonlinearProgramming
 
-/-! ### The disc and the half-plane -/
+/-! ## The disc and the half-plane -/
 
 /-- The tangent cone at `0` of the disc `(x.1 - 1) ^ 2 + x.2 ^ 2 ≤ 1` intersected with the
 half-plane `-x.1 ≤ 0` is the half-plane `{d | 0 ≤ d.1}`. -/

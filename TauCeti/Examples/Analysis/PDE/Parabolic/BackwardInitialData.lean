@@ -8,53 +8,60 @@ module
 public import TauCeti.Analysis.PDE.Parabolic.Holder.Backward
 public import TauCeti.Analysis.PDE.Parabolic.Holder.HeatEquation
 import TauCeti.Analysis.Holder.Trigonometric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The backward heat equation with initial data is ill-posed in parabolic Hölder spaces
 
-On the slab `E × [0, T]`, `T > 0`, of a nontrivial finite-dimensional real inner product space,
-the backward heat operator `P_back u = ∂ₜu + Δu` maps `C_b^{2+α,1+α/2}` to `C_b^{α,α/2}`
-(`TauCeti.ParabolicC2HolderSpace.backwardParabolicOperatorL` with the Laplacian as second-order
-coefficient). Prescribing its *terminal* value gives a well-posed problem: by time reversal it is
-the Cauchy problem of the forward heat equation, and on `ℝⁿ` the terminal-data map
-`u ↦ (P_back u, u(·, T))` is an isomorphism
-(`TauCeti.ParabolicC2HolderSpace.euclideanTerminalDataCLE`). This file shows that prescribing the
-*initial* value instead gives an ill-posed problem.
+On the slab $`E \times [0, T]`, $`T > 0`, of a nontrivial finite-dimensional real inner product
+space, the backward heat operator $`P_{\mathrm{back}} u = \partial_t u + \Delta u` maps $`C_b^{2+\alpha,1+\alpha/2}` to
+$`C_b^{\alpha,\alpha/2}` ({name}`TauCeti.ParabolicC2HolderSpace.backwardParabolicOperatorL` with the
+Laplacian as second-order coefficient). Prescribing its _terminal_ value gives a well-posed problem:
+by time reversal it is the Cauchy problem of the forward heat equation, and on $`\mathbb{R}^n` the
+terminal-data map $`u \mapsto (P_{\mathrm{back}} u, u(\cdot, T))` is an isomorphism
+({name (scope := "TauCeti.Analysis.PDE.Parabolic.Holder.Solvability")}`TauCeti.ParabolicC2HolderSpace.euclideanTerminalDataCLE`). This file shows that prescribing the
+_initial_ value instead gives an ill-posed problem.
 
-The plane waves `u_ξ(x, t) = exp (t ‖ξ‖²) cos ⟪ξ, x⟫` solve `∂ₜu + Δu = 0` and lie in
-`C_b^{2+α,1+α/2}(E × [0, T])` (`exists_coe_eq_exp_mul_cos_inner`), with
-initial datum `cos ⟪ξ, ·⟫`. The `C_b^{2,α}` norm of the datum grows at most like `‖ξ‖³`
-(`TauCeti.CkHolderSpace.norm_le_of_coe_eq_cos_inner`), while the supremum of `u_ξ` is
-`exp (T ‖ξ‖²)`. On the line with `ξ = k` these are the solutions `exp (k² t) cos (k x)`. Hence:
+The plane waves $`u_{\xi}(x, t) = \exp(t \|\xi\|^2) \cos \langle \xi, x \rangle` solve $`\partial_t u + \Delta u = 0` and lie in
+$`C_b^{2+\alpha,1+\alpha/2}(E \times [0, T])`
+({forward (full := TauCeti.Examples.ParabolicBackwardInitialData.exists_coe_eq_exp_mul_cos_inner)}`exists_coe_eq_exp_mul_cos_inner`),
+with initial datum $`\cos \langle \xi, \cdot \rangle`. The $`C_b^{2,\alpha}` norm of the datum grows at most like $`\|\xi\|^3`
+({name}`TauCeti.CkHolderSpace.norm_le_of_coe_eq_cos_inner`), while the supremum of $`u_{\xi}` is
+$`\exp(T \|\xi\|^2)`. On the line with $`\xi = k` these are the solutions $`\exp(k^2 t) \cos(k x)`. Hence:
 
-* no a priori estimate `‖u‖ ≤ C (‖P_back u‖_{α,par} + ‖u(·, 0)‖_{2,α})` holds on
-  `C_b^{2+α,1+α/2}(E × [0, T])`
-  (`not_exists_forall_norm_le_mul_norm_backwardParabolicOperatorL_add_norm_spatialTraceL`), in
-  contrast with the Schauder estimate of the forward problem
-  (`TauCeti.ParabolicC2HolderSpace.exists_norm_le_euclideanParabolicOperatorL`);
-* in particular the initial-data map `u ↦ (P_back u, u(·, 0))` is not an isomorphism of Banach
-  spaces (`not_isInvertible_backwardParabolicOperatorL_prod_spatialTraceL`), in contrast with the
-  initial-data map of the forward heat equation (`TauCeti.isInvertible_heatInitialDataL`).
+* no a priori estimate $`\|u\| \le C (\|P_{\mathrm{back}} u\|_{\alpha,\mathrm{par}} + \|u(\cdot, 0)\|_{2,\alpha})` holds on
+  $`C_b^{2+\alpha,1+\alpha/2}(E \times [0, T])`
+  ({forward (full := TauCeti.Examples.ParabolicBackwardInitialData.not_exists_forall_norm_le_mul_norm_backwardParabolicOperatorL_add_norm_spatialTraceL)}`not_exists_forall_norm_le_mul_norm_backwardParabolicOperatorL_add_norm_spatialTraceL`),
+  in contrast with the Schauder estimate of the forward problem
+  ({name (scope := "TauCeti.Analysis.PDE.Parabolic.Holder.Schauder")}`TauCeti.ParabolicC2HolderSpace.exists_norm_le_euclideanParabolicOperatorL`);
+* in particular the initial-data map $`u \mapsto (P_{\mathrm{back}} u, u(\cdot, 0))` is not an isomorphism of Banach
+  spaces
+  ({forward (full := TauCeti.Examples.ParabolicBackwardInitialData.not_isInvertible_backwardParabolicOperatorL_prod_spatialTraceL)}`not_isInvertible_backwardParabolicOperatorL_prod_spatialTraceL`),
+  in contrast with the initial-data map of the forward heat equation
+  ({name}`TauCeti.isInvertible_heatInitialDataL`).
 
-Nontriviality of `E` is necessary: on a zero-dimensional space `Δ = 0`, so `P_back u = ∂ₜu`, and
-`u` is controlled by its initial value and its time derivative.
+Nontriviality of $`E` is necessary: on a zero-dimensional space $`\Delta = 0`, so $`P_{\mathrm{back}} u = \partial_t u`,
+and $`u` is controlled by its initial value and its time derivative.
 
 ## Main declarations
 
-All declarations are in the namespace `TauCeti.Examples.ParabolicBackwardInitialData`.
+All declarations are in the namespace {name}`TauCeti.Examples.ParabolicBackwardInitialData`.
 
-* `exists_coe_eq_exp_mul_cos_inner`: the plane wave
-  `exp (t ‖ξ‖²) cos ⟪ξ, x⟫` as a solution of the backward heat equation in `C_b^{2+α,1+α/2}`.
-* `not_exists_forall_norm_le_mul_norm_backwardParabolicOperatorL_add_norm_spatialTraceL`: there is
-  no a priori estimate in terms of the initial datum.
-* `not_isInvertible_backwardParabolicOperatorL_prod_spatialTraceL`: the initial-data map of the
-  backward heat operator is not invertible.
+* {forward (full := TauCeti.Examples.ParabolicBackwardInitialData.exists_coe_eq_exp_mul_cos_inner)}`exists_coe_eq_exp_mul_cos_inner`:
+  the plane wave $`\exp(t \|\xi\|^2) \cos \langle \xi, x \rangle` as a solution of the backward heat equation in
+  $`C_b^{2+\alpha,1+\alpha/2}`.
+* {forward (full := TauCeti.Examples.ParabolicBackwardInitialData.not_exists_forall_norm_le_mul_norm_backwardParabolicOperatorL_add_norm_spatialTraceL)}`not_exists_forall_norm_le_mul_norm_backwardParabolicOperatorL_add_norm_spatialTraceL`:
+  there is no a priori estimate in terms of the initial datum.
+* {forward (full := TauCeti.Examples.ParabolicBackwardInitialData.not_isInvertible_backwardParabolicOperatorL_prod_spatialTraceL)}`not_isInvertible_backwardParabolicOperatorL_prod_spatialTraceL`:
+  the initial-data map of the backward heat operator is not invertible.
 
 ## References
 
-* A. Lunardi, *Linear and nonlinear diffusion problems*, Cortona lecture notes, 2004, Chapter 4
+* A. Lunardi, _Linear and nonlinear diffusion problems_, Cortona lecture notes, 2004, Chapter 4
   (the heat equation in parabolic Hölder spaces).
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., AMS, 2010, §2.3 (the backward heat
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., AMS, 2010, §2.3 (the backward heat
   equation).
 -/
 
@@ -73,10 +80,10 @@ attribute [local instance] instNormedAddCommGroupContinuousLinearMapRealId
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {α T : ℝ≥0} {hT : (0 : ℝ) < T}
 
-/-- **Plane wave solutions of the backward heat equation.** For `α ≤ 1`, `T > 0` and `ξ ∈ E`, the
-map `u(x, t) = exp (t ‖ξ‖²) cos ⟪ξ, x⟫` lies in `C_b^{2+α,1+α/2}(E × [0, T])`, solves the
-backward heat equation `∂ₜu + Δu = 0` on the closed slab, and has initial datum
-`cos ⟪ξ, ·⟫`. -/
+/-- *Plane wave solutions of the backward heat equation.* For $`\alpha \le 1`, $`T > 0` and
+$`\xi \in E`, the map $`u(x, t) = \exp(t \|\xi\|^2) \cos \langle \xi, x \rangle` lies in
+$`C_b^{2+\alpha,1+\alpha/2}(E \times [0, T])`, solves the backward heat equation $`\partial_t u + \Delta u = 0` on
+the closed slab, and has initial datum $`\cos \langle \xi, \cdot \rangle`. -/
 theorem exists_coe_eq_exp_mul_cos_inner (hT : (0 : ℝ) < T) (hα : α ≤ 1) (ξ : E) :
     ∃ u : ParabolicC2HolderSpace α E ℝ hT,
       (∀ p, u p = exp ((p : ParabolicSpaceTime E).time * ‖ξ‖ ^ 2) *
@@ -111,11 +118,12 @@ theorem exists_coe_eq_exp_mul_cos_inner (hT : (0 : ℝ) < T) (hα : α ≤ 1) (�
 
 variable [Nontrivial E]
 
-/-- **No a priori estimate in terms of the initial datum.** On a nontrivial `E` and for `α ≤ 1`,
-`T > 0`, there is no constant `C` with
-`‖u‖ ≤ C (‖∂ₜu + Δu‖_{α,par} + ‖u(·, 0)‖_{2,α})` for every `u ∈ C_b^{2+α,1+α/2}(E × [0, T])`: the
-plane wave `exp (t ‖ξ‖²) cos ⟪ξ, x⟫` has `∂ₜu + Δu = 0`, an initial datum of norm at most
-`5 ‖ξ‖³` for `‖ξ‖ ≥ 1`, and the value `exp (T ‖ξ‖²)` at `(0, T)`. -/
+/-- *No a priori estimate in terms of the initial datum.* On a nontrivial {lean}`E` and for
+$`\alpha \le 1`, $`T > 0`, there is no constant $`C` with
+$`\|u\| \le C (\|\partial_t u + \Delta u\|_{\alpha,\mathrm{par}} + \|u(\cdot, 0)\|_{2,\alpha})` for every
+$`u \in C_b^{2+\alpha,1+\alpha/2}(E \times [0, T])`: the plane wave $`\exp(t \|\xi\|^2) \cos \langle \xi, x \rangle` has
+$`\partial_t u + \Delta u = 0`, an initial datum of norm at most $`5 \|\xi\|^3` for $`\|\xi\| \ge 1`, and the value
+$`\exp(T \|\xi\|^2)` at $`(0, T)`. -/
 theorem not_exists_forall_norm_le_mul_norm_backwardParabolicOperatorL_add_norm_spatialTraceL
     (hα : α ≤ 1) :
     ¬ ∃ C : ℝ, ∀ u : ParabolicC2HolderSpace α E ℝ hT,
@@ -158,11 +166,12 @@ theorem not_exists_forall_norm_le_mul_norm_backwardParabolicOperatorL_add_norm_s
   have hpos : 0 < s ^ 3 * (T ^ 2 / 2 : ℝ) := by positivity
   nlinarith [sq_nonneg (T * s ^ 2 : ℝ), mul_nonneg (zero_le_one.trans hs) hT.le]
 
-/-- **The initial-data map of the backward heat operator is not invertible.** On a nontrivial `E`
-and for `α ≤ 1`, `T > 0`, the bounded linear map `u ↦ (∂ₜu + Δu, u(·, 0))` from
-`C_b^{2+α,1+α/2}(E × [0, T])` to `C_b^{α,α/2} × C_b^{2,α}` is not an isomorphism of Banach spaces:
-its inverse would give the estimate that
-`not_exists_forall_norm_le_mul_norm_backwardParabolicOperatorL_add_norm_spatialTraceL` rules out. -/
+/-- *The initial-data map of the backward heat operator is not invertible.* On a nontrivial
+{lean}`E` and for $`\alpha \le 1`, $`T > 0`, the bounded linear map $`u \mapsto (\partial_t u + \Delta u, u(\cdot, 0))` from
+$`C_b^{2+\alpha,1+\alpha/2}(E \times [0, T])` to $`C_b^{\alpha,\alpha/2} \times C_b^{2,\alpha}` is
+not an isomorphism of Banach spaces: its inverse would give the estimate that
+{name}`not_exists_forall_norm_le_mul_norm_backwardParabolicOperatorL_add_norm_spatialTraceL` rules
+out. -/
 theorem not_isInvertible_backwardParabolicOperatorL_prod_spatialTraceL (hα : α ≤ 1) :
     ¬ ((backwardParabolicOperatorL (ht := hT) (E := E) (F := ℝ) hα (HolderSpace.const traceL)
       0 0).prod (spatialTraceL ⟨0, left_mem_Icc.2 hT.le⟩)).IsInvertible := by

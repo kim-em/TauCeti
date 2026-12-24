@@ -11,19 +11,24 @@ import Mathlib.Analysis.Calculus.Deriv.Inv
 import TauCeti.Analysis.Complex.Harmonic.ComplexPartial
 import TauCeti.Analysis.Complex.RealDeriv
 
+set_option doc.verso true
+
 /-!
 # Complex partials in the Checks for positive harmonic functions on the half-plane
 
-The Herglotz representation of a positive harmonic function `u` on the upper half-plane writes
-`u = Im F` for a holomorphic `F` with `F' = i (∂ₓu - i ∂ᵧu)`, where `∂ₓu - i ∂ᵧu` is the complex
-partial `fderiv ℝ u z 1 - I * fderiv ℝ u z I`
-(`HasDerivAt.I_mul_fderiv_im_one_sub_I_mul_fderiv_im_I`). These examples compute the complex
-partial for two positive harmonic functions on the upper half-plane, `Im z` and `P[δ₀]`:
+The Herglotz representation of a positive harmonic function $`u` on the upper half-plane writes
+$`u = \operatorname{Im} F` for a holomorphic $`F` with $`F' = i (\partial_x u - i \partial_y u)`,
+where $`\partial_x u - i \partial_y u` is the complex partial
+$`\operatorname{fderiv}(\mathbb{R}, u, z, 1) - I \cdot \operatorname{fderiv}(\mathbb{R}, u, z, I)`
+({name}`HasDerivAt.I_mul_fderiv_im_one_sub_I_mul_fderiv_im_I`). These examples compute the complex
+partial for two positive harmonic functions on the upper half-plane, $`\operatorname{Im} z` and
+$`P[\delta_0]`:
 
-* for `u = Im z`, the complex partial is `-i`, and `F' = i · (-i) = 1` is the derivative of
-  `F = z`; the conjugate partial `∂ₓu + i ∂ᵧu = i` is not `F'`;
-* for `u = P[δ₀] = Im (-1 / (π z))`, the complex partial is `-i / (π z²)`, and
-  `F' = 1 / (π z²) = i (∂ₓu - i ∂ᵧu)` is the derivative of `F = -1 / (π z)`.
+* for $`u = \operatorname{Im} z`, the complex partial is $`-i`, and $`F' = i \cdot (-i) = 1` is the
+  derivative of $`F = z`; the conjugate partial $`\partial_x u + i \partial_y u = i` is not $`F'`;
+* for $`u = P[\delta_0] = \operatorname{Im} (-1 / (\pi z))`, the complex partial is
+  $`-i / (\pi z^2)`, and $`F' = 1 / (\pi z^2) = i (\partial_x u - i \partial_y u)` is the derivative
+  of $`F = -1 / (\pi z)`.
 -/
 
 public section
@@ -33,7 +38,7 @@ open scoped Real
 
 namespace TauCeti.PositiveHarmonicComplexPartialExamples
 
-/-! ### `u = Im z` -/
+/-! ## $`u = \operatorname{Im} z` -/
 
 -- The complex partial of `Im` is `-i`.
 example (z : ℂ) :
@@ -55,7 +60,7 @@ example (z : ℂ) :
   rw [deriv_id'']
   exact fun h => by simpa using congrArg re h
 
-/-! ### `u = P[δ₀]` -/
+/-! ### $`u = P[\delta_0]` -/
 
 -- `F = -1 / (π z)` has `Im F = P[δ₀]` and `F' = 1 / (π z²) = i (∂ₓu - i ∂ᵧu)`, so the complex
 -- partial of `P[δ₀]` is `-i / (π z²)`.

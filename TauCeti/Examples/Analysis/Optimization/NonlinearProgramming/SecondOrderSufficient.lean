@@ -11,21 +11,24 @@ import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 import TauCeti.Analysis.Calculus.SecondDerivative
 import TauCeti.Analysis.Optimization.NonlinearProgramming.SecondOrderSufficient
 
+set_option doc.verso true
+
 /-!
 # Examples of the second-order sufficient condition
 
-On the half-line `{y : ℝ | -y ≤ 0}`, the objective `f y = y - y ^ 2` at `0` has the multiplier
-`μ = 1` of the constraint `-y ≤ 0`, with Lagrangian `L y = f y - y = -y ^ 2`. The Hessian of `L`
-is negative, but the critical cone at `0` is `{0}`: the linearized cone is `{d | 0 ≤ d}` and
-`f` increases to first order along every positive direction. So the second-order condition holds
-vacuously, and `f` grows at least quadratically on the half-line near `0`.
+On the half-line {lean}`{y : ℝ | -y ≤ 0}`, the objective $`f y = y - y^2` at $`0` has the multiplier
+$`\mu = 1` of the constraint $`-y \le 0`, with Lagrangian $`L y = f y - y = -y^2`. The Hessian of
+$`L` is negative, but the critical cone at $`0` is {lean}`({0} : Set ℝ)`: the linearized cone is
+{lean}`{d | 0 ≤ d}` and $`f` increases to first order along every positive direction. So the
+second-order condition holds vacuously, and $`f` grows at least quadratically on the half-line near
+$`0`.
 
 The second-order sufficient condition needs no constraint qualification. On
-`{y : ℝ | y ^ 2 ≤ 0} = {0}`, where LICQ and MFCQ fail at `0` since the derivative of the constraint
-vanishes there, the objective `-y ^ 2` has the multiplier `μ = 2`, whose Lagrangian `y ^ 2` has
-positive Hessian. So the condition of
-`TauCeti.NonlinearProgramming.exists_quadratic_growth_of_lagrangianHessian_pos` holds, although
-`0` is a strict local maximizer of `-y ^ 2` on `ℝ`.
+{lean}`{y : ℝ | y ^ 2 ≤ 0} = {0}`, where LICQ and MFCQ fail at $`0` since the derivative of the
+constraint vanishes there, the objective $`-y^2` has the multiplier $`\mu = 2`, whose Lagrangian
+$`y^2` has positive Hessian. So the condition of
+{name}`TauCeti.NonlinearProgramming.exists_quadratic_growth_of_lagrangianHessian_pos` holds,
+although $`0` is a strict local maximizer of $`-y^2` on $`\mathbb{R}`.
 -/
 
 open Set Filter Topology TauCeti.NonlinearProgramming

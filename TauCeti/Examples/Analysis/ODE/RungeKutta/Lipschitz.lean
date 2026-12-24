@@ -8,18 +8,21 @@ module
 public import TauCeti.Analysis.ODE.RungeKutta.Lipschitz
 import Mathlib.LinearAlgebra.Matrix.Notation
 
+set_option doc.verso true
+
 /-!
 # Checks for the Lipschitz constant of explicit Runge–Kutta methods
 
-These examples evaluate `TauCeti.ButcherTableau.explicitLipschitzConst` on named tableaux.
+These examples evaluate {name}`TauCeti.ButcherTableau.explicitLipschitzConst` on named tableaux.
 
-* A tableau with no stages has constant `0`, as its increment is `0`.
-* The explicit Euler tableau has constant `L`, the Lipschitz constant of the field itself
-  (`TauCeti.ButcherTableau.explicitLipschitzConst_explicitEuler`).
-* Heun's tableau `A = (0, 0; 1, 0)`, `b = (1/2, 1/2)` has constant `L (1 + h L / 2)`
-  (`TauCeti.ButcherTableau.explicitLipschitzConst_heun`). Its absolute
-  row sums are at most `1`, and the coarser bound of
-  `TauCeti.ButcherTableau.explicitLipschitzConst_le_of_sum_abs_le` with `α = 1` is `L (1 + h L)`.
+* A tableau with no stages has constant $`0`, as its increment is $`0`.
+* The explicit Euler tableau has constant $`L`, the Lipschitz constant of the field itself
+  ({name}`TauCeti.ButcherTableau.explicitLipschitzConst_explicitEuler`).
+* Heun's tableau $`A = \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix}`, $`b = (1/2, 1/2)` has constant
+  $`L (1 + h L / 2)` ({name}`TauCeti.ButcherTableau.explicitLipschitzConst_heun`). Its absolute row
+  sums are at most $`1`, and the coarser bound of
+  {name}`TauCeti.ButcherTableau.explicitLipschitzConst_le_of_sum_abs_le` with $`\alpha = 1` is
+  $`L (1 + h L)`.
 -/
 
 public section
@@ -28,7 +31,7 @@ namespace TauCeti.Examples.ButcherTableau
 
 open TauCeti TauCeti.ButcherTableau Finset
 
-/-- A tableau with no stages has Lipschitz constant `0`. -/
+/-- A tableau with no stages has Lipschitz constant $`0`. -/
 theorem explicitLipschitzConst_of_zero (T : ButcherTableau 0) (L h : ℝ) :
     T.explicitLipschitzConst L h = 0 := by
   simp [explicitLipschitzConst_def]

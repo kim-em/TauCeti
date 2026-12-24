@@ -9,12 +9,14 @@ public import TauCeti.AlgebraicGeometry.AffineGrassmannian.LatticeChart
 
 import TauCeti.RingTheory.AffineGrassmannian.Lattice.Bounded.SquareZero
 
+set_option doc.verso true
+
 /-!
-# Checks for the lattice charts of the loop Grassmannian of `GL_n`
+# Checks for the lattice charts of the loop Grassmannian of $`\operatorname{GL}_n`
 
 At pole order zero every point of the chart is the standard lattice. Over the dual numbers of a
-nonzero ring, the lattice of `1 + ε X⁻¹` and the standard lattice are two distinct points of the
-chart of pole order one, so the chart sees this nonreduced deformation.
+nonzero ring, the lattice of $`1 + \varepsilon X^{-1}` and the standard lattice are two distinct
+points of the chart of pole order one, so the chart sees this nonreduced deformation.
 -/
 
 public section

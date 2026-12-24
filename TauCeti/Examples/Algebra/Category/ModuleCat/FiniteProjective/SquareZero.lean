@@ -8,14 +8,19 @@ module
 import Mathlib.RingTheory.LocalRing.Module
 import TauCeti.Algebra.Category.ModuleCat.CartanMap.Basic
 
-/-!
-# Tests: multiplication by a square-zero element has no kernel in `proj R`
+set_option doc.verso true
 
-Let `R` be a commutative local ring with a nonzero element `ε` such that `ε * ε = 0`, for instance
-`k[ε]/(ε²)` or `ℤ/p²ℤ`. In the category `proj R` of finitely generated projective `R`-modules,
-multiplication by `ε` on `R` has no kernel: its kernel `εR` in `mod R` is not projective. So by
-`TauCeti.hasKernels_iff_forall_hasProjectiveDimensionLE_two`, when `proj R` has weak kernels, some
-finitely presented functor on `proj R` has projective dimension greater than two.
+/-!
+# Tests: multiplication by a square-zero element has no kernel in $`\operatorname{proj}(R)`
+
+Let $`R` be a commutative local ring with a nonzero element $`\varepsilon` such that
+$`\varepsilon \cdot \varepsilon = 0`, for instance $`k[\varepsilon]/(\varepsilon^2)` or
+$`\mathbb{Z}/p^2\mathbb{Z}`. In the category $`\operatorname{proj}(R)` of finitely generated
+projective $`R`-modules, multiplication by $`\varepsilon` on $`R` has no kernel: its kernel
+$`\varepsilon R` in $`\operatorname{mod}(R)` is not projective. So by
+{name (scope := "TauCeti.CategoryTheory.FinitelyPresentedFunctor.ProjectiveDimension")}`TauCeti.hasKernels_iff_forall_hasProjectiveDimensionLE_two`,
+when $`\operatorname{proj}(R)` has weak kernels, some finitely presented functor on
+$`\operatorname{proj}(R)` has projective dimension greater than two.
 -/
 
 open CategoryTheory CategoryTheory.Limits
@@ -24,7 +29,7 @@ namespace TauCeti
 
 universe u
 
-/-- **Multiplication by `ε` has no kernel in `proj R`** for a commutative local ring `R` and a
+/-- *Multiplication by `ε` has no kernel in `proj R`* for a commutative local ring `R` and a
 nonzero `ε` with `ε * ε = 0`, such as `k[ε]/(ε²)`. A kernel `ι : K ⟶ R` would be injective, since
 `R` maps onto each element of `K`, so `K` would be killed by `ε`. But `K` is free, as a finitely
 generated projective module over a local ring, so `K = 0`, while multiplication by `ε` factors

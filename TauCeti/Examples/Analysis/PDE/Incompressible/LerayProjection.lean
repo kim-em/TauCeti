@@ -8,28 +8,40 @@ module
 public import TauCeti.Analysis.PDE.Incompressible.Fourier
 import TauCeti.Examples.Analysis.PDE.Incompressible.Plane
 import TauCeti.MeasureTheory.Function.Lp.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Leray projection of explicit fields
 
-This file computes the Leray projection `ℙ` of `TauCeti.lerayProjection` on explicit fields. The
-field with one component and the identity `ℙ(∇^⊥ψ) = ∇^⊥ψ` are on `ℝ² = EuclideanSpace ℝ (Fin 2)`,
-with coordinates `x = (x 0, x 1)`. The checks of the energy identity and of the sign in the
-Riesz-transform formula hold on every finite-dimensional real inner product space.
+This file computes the Leray projection $`\mathbb{P}` of {name}`TauCeti.lerayProjection` on explicit
+fields. The field with one component and the identity
+$`\mathbb{P}(\nabla^\perp\psi) = \nabla^\perp\psi` are on $`\mathbb{R}^2` =
+{lean}`EuclideanSpace ℝ (Fin 2)`, with coordinates $`x = (x(0), x(1))`. The checks of the energy
+identity and of the sign in the Riesz-transform formula hold on every finite-dimensional real inner
+product space.
 
-* **A field with one component.** For `φ ∈ L²(ℝ²; ℝ)` and `u = (φ, 0)`,
-  `(ℙu)^ = (ξ₂² φ̂, -ξ₁ ξ₂ φ̂) / ‖ξ‖²` (`coeFn_fourier_lerayProjection_fst`,
-  `coeFn_fourier_lerayProjection_snd`), which is orthogonal to `ξ`, and the remainder
-  `(u - ℙu)^ = (ξ₁ φ̂ / ‖ξ‖²) ξ` is a multiple of `ξ` (`coeFn_fourier_sub_lerayProjection`).
-* **Stream functions and potentials.** For a test function `ψ`, `ℙ(∇ψ) = 0` by
-  `TauCeti.lerayProjection_toLp_gradient`, while `ℙ(∇^⊥ψ) = ∇^⊥ψ`
-  (`lerayProjection_eq_self_of_ae_eq_perp_gradient`). In the energy identity
-  `‖u‖² = ‖ℙu‖² + ‖u - ℙu‖²` the first term vanishes on limits of test gradients, and the second on
-  solenoidal fields.
-* **The sign in the Riesz-transform formula.** On a gradient `w` the formula
-  `wⱼ + ∑ₖ Rⱼ Rₖ wₖ` gives `0 = (ℙw)ⱼ`, while the opposite sign `wⱼ - ∑ₖ Rⱼ Rₖ wₖ` gives `2 wⱼ`
-  (`sub_sum_rieszTransform_eq_two_smul`). So the sign in front of the sum matters, although
-  replacing every `Rⱼ` by `-Rⱼ` changes nothing.
+* *A field with one component.* For $`\varphi \in L^2(\mathbb{R}^2; \mathbb{R})` and
+  $`u = (\varphi, 0)`,
+  $`\widehat{\mathbb{P}u} = (\xi_2^2 \hat\varphi, -\xi_1 \xi_2 \hat\varphi) / \|\xi\|^2`
+  ({forward (full := TauCeti.coeFn_fourier_lerayProjection_fst)}`coeFn_fourier_lerayProjection_fst`,
+  {forward (full := TauCeti.coeFn_fourier_lerayProjection_snd)}`coeFn_fourier_lerayProjection_snd`),
+  which is orthogonal to $`\xi`, and the remainder
+  $`\widehat{u - \mathbb{P}u} = (\xi_1 \hat\varphi / \|\xi\|^2) \xi` is a multiple of $`\xi`
+  ({forward (full := TauCeti.coeFn_fourier_sub_lerayProjection)}`coeFn_fourier_sub_lerayProjection`).
+* *Stream functions and potentials.* For a test function $`\psi`, $`\mathbb{P}(\nabla\psi) = 0` by
+  {name}`TauCeti.lerayProjection_toLp_gradient`, while
+  $`\mathbb{P}(\nabla^\perp\psi) = \nabla^\perp\psi`
+  ({forward (full := TauCeti.lerayProjection_eq_self_of_ae_eq_perp_gradient)}`lerayProjection_eq_self_of_ae_eq_perp_gradient`).
+  In the energy identity $`\|u\|^2 = \|\mathbb{P}u\|^2 + \|u - \mathbb{P}u\|^2` the first term
+  vanishes on limits of test gradients, and the second on solenoidal fields.
+* *The sign in the Riesz-transform formula.* On a gradient $`w` the formula
+  $`w_j + \sum_k R_j R_k w_k` gives $`0 = (\mathbb{P}w)_j`, while the opposite sign
+  $`w_j - \sum_k R_j R_k w_k` gives $`2 w_j`
+  ({forward (full := TauCeti.sub_sum_rieszTransform_eq_two_smul)}`sub_sum_rieszTransform_eq_two_smul`).
+  So the sign in front of the sum matters, although replacing every $`R_j` by $`-R_j` changes
+  nothing.
 -/
 
 public section
@@ -39,14 +51,14 @@ namespace TauCeti
 open MeasureTheory
 open scoped EuclideanSpace FourierTransform Gradient
 
-/-! ### A field with one component -/
+/-! ## A field with one component -/
 
 section OneComponent
 
 variable {φ : Lp ℝ 2 (volume : Measure (EuclideanSpace ℝ (Fin 2)))}
   {u : Lp (EuclideanSpace ℝ (Fin 2)) 2 (volume : Measure (EuclideanSpace ℝ (Fin 2)))}
 
-/-- The first component of `u = (φ, 0)` is `φ`. -/
+/-- The first component of $`u = (\varphi, 0)` is {lean}`φ`. -/
 private theorem compLp_fst (hu : u =ᵐ[volume] fun x ↦ !₂[φ x, 0]) :
     (Complex.ofRealCLM ∘L innerSL ℝ (EuclideanSpace.basisFun (Fin 2) ℝ 0)).compLp u =
       Complex.ofRealCLM.compLp φ := by
@@ -57,7 +69,7 @@ private theorem compLp_fst (hu : u =ᵐ[volume] fun x ↦ !₂[φ x, 0]) :
   rw [h₁, h₂, h₃]
   simp [EuclideanSpace.inner_single_left]
 
-/-- The second component of `u = (φ, 0)` vanishes. -/
+/-- The second component of $`u = (\varphi, 0)` vanishes. -/
 private theorem compLp_snd (hu : u =ᵐ[volume] fun x ↦ !₂[φ x, 0]) :
     (Complex.ofRealCLM ∘L innerSL ℝ (EuclideanSpace.basisFun (Fin 2) ℝ 1)).compLp u = 0 := by
   apply Lp.ext
@@ -67,8 +79,8 @@ private theorem compLp_snd (hu : u =ᵐ[volume] fun x ↦ !₂[φ x, 0]) :
   rw [h₁, h₂, h₃]
   simp [EuclideanSpace.inner_single_left]
 
-/-- The Fourier transform of the `j`-th component of the projection of `u = (φ, 0)` is
-`ûⱼ - (ξ₁ ξⱼ / ‖ξ‖²) φ̂`. -/
+/-- The Fourier transform of the {lean}`j`-th component of the projection of $`u = (\varphi, 0)` is
+$`\hat u_j - (\xi_1 \xi_j / \|\xi\|^2) \hat\varphi`. -/
 private theorem coeFn_fourier_lerayProjection_aux (hu : u =ᵐ[volume] fun x ↦ !₂[φ x, 0])
     (j : Fin 2) :
     (𝓕 ((Complex.ofRealCLM ∘L innerSL ℝ (EuclideanSpace.basisFun (Fin 2) ℝ j)).compLp
@@ -82,7 +94,8 @@ private theorem coeFn_fourier_lerayProjection_aux (hu : u =ᵐ[volume] fun x ↦
   rw [h₁, Fin.sum_univ_two, compLp_fst hu, compLp_snd hu, FourierTransform.fourier_zero, h₂]
   simp [hessianSymbol_apply, EuclideanSpace.inner_single_right, mul_comm]
 
-/-- For `u = (φ, 0)`, the first component of `ℙu` has Fourier transform `ξ₂² φ̂ / ‖ξ‖²`. -/
+/-- For $`u = (\varphi, 0)`, the first component of $`\mathbb{P}u` has Fourier transform
+$`\xi_2^2 \hat\varphi / \|\xi\|^2`. -/
 theorem coeFn_fourier_lerayProjection_fst (hu : u =ᵐ[volume] fun x ↦ !₂[φ x, 0]) :
     (𝓕 ((Complex.ofRealCLM ∘L innerSL ℝ (EuclideanSpace.basisFun (Fin 2) ℝ 0)).compLp
       (lerayProjection volume u)) : Lp ℂ 2 (volume : Measure (EuclideanSpace ℝ (Fin 2))))
@@ -97,7 +110,9 @@ theorem coeFn_fourier_lerayProjection_fst (hu : u =ᵐ[volume] fun x ↦ !₂[φ
   push_cast
   ring
 
-/-- For `u = (φ, 0)`, the second component of `ℙu` has Fourier transform `-ξ₁ ξ₂ φ̂ / ‖ξ‖²`. -/
+/-- For $`u = (\varphi, 0)`, the second component of $`\mathbb{P}u` has Fourier transform
+$`-\xi_1 \xi_2 \hat\varphi / \|\xi\|^2`.
+-/
 theorem coeFn_fourier_lerayProjection_snd (hu : u =ᵐ[volume] fun x ↦ !₂[φ x, 0]) :
     (𝓕 ((Complex.ofRealCLM ∘L innerSL ℝ (EuclideanSpace.basisFun (Fin 2) ℝ 1)).compLp
       (lerayProjection volume u)) : Lp ℂ 2 (volume : Measure (EuclideanSpace ℝ (Fin 2))))
@@ -109,8 +124,9 @@ theorem coeFn_fourier_lerayProjection_snd (hu : u =ᵐ[volume] fun x ↦ !₂[φ
   push_cast
   ring
 
-/-- For `u = (φ, 0)`, the `j`-th component of the gradient part `u - ℙu` has Fourier transform
-`ξ₁ ξⱼ φ̂ / ‖ξ‖²`, so the Fourier transform of `u - ℙu` is `(ξ₁ φ̂ / ‖ξ‖²) ξ`. -/
+/-- For $`u = (\varphi, 0)`, the {lean}`j`-th component of the gradient part $`u - \mathbb{P}u` has
+Fourier transform $`\xi_1 \xi_j \hat\varphi / \|\xi\|^2`, so the Fourier transform of
+$`u - \mathbb{P}u` is $`(\xi_1 \hat\varphi / \|\xi\|^2) \xi`. -/
 theorem coeFn_fourier_sub_lerayProjection (hu : u =ᵐ[volume] fun x ↦ !₂[φ x, 0]) (j : Fin 2) :
     (𝓕 ((Complex.ofRealCLM ∘L innerSL ℝ (EuclideanSpace.basisFun (Fin 2) ℝ j)).compLp
       (u - lerayProjection volume u)) : Lp ℂ 2 (volume : Measure (EuclideanSpace ℝ (Fin 2))))
@@ -130,7 +146,8 @@ end OneComponent
 
 /-! ### Stream functions and potentials -/
 
-/-- `ℙ(∇^⊥ψ) = ∇^⊥ψ` for a `C²` function `ψ` on the plane with square integrable `∇^⊥ψ`. -/
+/-- $`\mathbb{P}(\nabla^\perp\psi) = \nabla^\perp\psi` for a $`C^2` function {lean}`ψ` on the plane
+with square integrable $`\nabla^\perp\psi`. -/
 theorem lerayProjection_eq_self_of_ae_eq_perp_gradient {ψ : EuclideanSpace ℝ (Fin 2) → ℝ}
     (hψ : ContDiff ℝ 2 ψ)
     {w : Lp (EuclideanSpace ℝ (Fin 2)) 2 (volume : Measure (EuclideanSpace ℝ (Fin 2)))}
@@ -154,9 +171,10 @@ example {w : Lp E 2 (volume : Measure E)} (hw : w ∈ solenoidalLp E 2 volume) :
 
 /-! ### The sign in the Riesz-transform formula -/
 
-/-- **The opposite sign does not give the Leray projection.** On a limit `w` of test gradients,
-where `ℙw = 0`, changing the sign in front of the sum in the Riesz-transform formula gives
-`wᵥ - ∑ₖ R_v Rₖ wₖ = 2 wᵥ`, which is nonzero for some direction `v` unless `w = 0`. -/
+/-- *The opposite sign does not give the Leray projection.* On a limit {lean}`w` of test gradients,
+where $`\mathbb{P}w = 0`, changing the sign in front of the sum in the Riesz-transform formula gives
+$`w_v - \sum_k R_v R_k w_k = 2 w_v`, which is nonzero for some direction {lean}`v` unless $`w = 0`.
+-/
 theorem sub_sum_rieszTransform_eq_two_smul {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ E)
     (v : E) {w : Lp E 2 (volume : Measure E)} (hw : w ∈ wassersteinTangentSpace volume) :
     (Complex.ofRealCLM ∘L innerSL ℝ v).compLp w - ∑ k, rieszTransform ℂ v

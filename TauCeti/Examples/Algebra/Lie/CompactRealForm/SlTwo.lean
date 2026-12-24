@@ -17,24 +17,32 @@ import TauCeti.Algebra.Lie.Sl2.Killing
 import TauCeti.Algebra.Lie.SpecialLinear.Cartan.Basic
 import TauCeti.LinearAlgebra.Matrix.Trace.Positive
 
+set_option doc.verso true
+
 /-!
-# The compact real form of `𝔰𝔩₂(ℂ)` and the Cartan involution of `𝔰𝔩₂(ℝ)`
+# The compact real form of $`\mathfrak{sl}_2(\mathbb{C})` and the Cartan involution of
+$`\mathfrak{sl}_2(\mathbb{R})`
 
-Worked examples for compact conjugations (`TauCeti.IsCompactConjugation`) and the Cartan
+Worked examples for compact conjugations ({name}`TauCeti.IsCompactConjugation`) and the Cartan
 involution of a real form built from a commuting compact conjugation
-(`TauCeti.IsCompactConjugation.isCartanInvolution_restrictRealForm`).
+({name}`TauCeti.IsCompactConjugation.isCartanInvolution_restrictRealForm`).
 
-* The conjugation `τ X = -X*` of `𝔰𝔩₂(ℂ)` is compact: with `e`, `f`, `h` the standard basis,
-  `τ h = -h`, `τ e = -f`, `τ f = -e`, and `H_τ(X, X) = -B(X, τ X) = 4 tr(X X*) > 0` for `X ≠ 0`;
-  in particular `H_τ(e, e) = B(e, f) = 4` and `H_τ(h, h) = B(h, h) = 8`. Its real form is `𝔰𝔲(2)`,
-  the skew-Hermitian trace-zero matrices, containing `i h`, `e - f` and `i (e + f)`.
-* The entrywise conjugation `σ` of `𝔰𝔩₂(ℂ)` is a conjugation commuting with `τ`, with real form the
-  real trace-zero matrices, identified with `𝔰𝔩₂(ℝ)`. The Cartan involution `θ = στ` on `Fix σ` is
-  `X ↦ -Xᵀ`, matching `X ↦ -Xᵀ` on `𝔰𝔩₂(ℝ)` under this identification, so `𝔨 = 𝔰𝔬(2)` and `𝔭` is
-  the symmetric trace-zero matrices.
-* Non-example: the complex-linear Chevalley involution `ω X = -Xᵀ` (`h ↦ -h`, `e ↦ -f`, `f ↦ -e`)
-  is a Lie automorphism, but its fixed set is a complex subalgebra, containing `e - f` and
-  `i (e - f)`, and `-B(x, ω x)` takes the values `8` at `h` and `-8` at `i h`.
+* The conjugation $`\tau X = -X^*` of $`\mathfrak{sl}_2(\mathbb{C})` is compact: with $`e`, $`f`,
+  $`h` the standard basis, $`\tau h = -h`, $`\tau e = -f`, $`\tau f = -e`, and
+  $`H_{\tau}(X, X) = -B(X, \tau X) = 4 tr(X X^*) > 0` for $`X \ne 0`; in particular
+  $`H_{\tau}(e, e) = B(e, f) = 4` and $`H_{\tau}(h, h) = B(h, h) = 8`. Its real form is
+  $`\mathfrak{su}(2)`, the skew-Hermitian trace-zero matrices, containing $`i h`, $`e - f` and
+  $`i(e + f)`.
+* The entrywise conjugation $`\sigma` of $`\mathfrak{sl}_2(\mathbb{C})` is a conjugation commuting
+  with $`\tau`, with real form the real trace-zero matrices, identified with
+  $`\mathfrak{sl}_2(\mathbb{R})`. The Cartan involution $`\theta = \sigma\tau` on
+  $`\operatorname{Fix} \sigma` is $`X \mapsto -X^T`, matching $`X \mapsto -X^T` on
+  $`\mathfrak{sl}_2(\mathbb{R})` under this identification, so $`\mathfrak{k} = \mathfrak{so}(2)`
+  and $`\mathfrak{p}` is the symmetric trace-zero matrices.
+* Non-example: the complex-linear Chevalley involution $`\omega X = -X^T` ($`h \mapsto -h`,
+  $`e \mapsto -f`, $`f \mapsto -e`) is a Lie automorphism, but its fixed set is a complex
+  subalgebra, containing $`e - f` and $`i(e - f)`, and $`-B(x, \omega x)` takes the values $`8` at
+  $`h` and $`-8` at $`i h`.
 -/
 
 public section
@@ -46,48 +54,50 @@ namespace TauCeti
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-/-- The compact conjugation `X ↦ -X*` of `𝔰𝔩₂(ℂ)`: `slFinTwoNegConjTranspose` as a
-conjugate-linear map. -/
+/-- The compact conjugation $`X \mapsto -X^*` of $`\mathfrak{sl}_2(\mathbb{C})`:
+{name}`slFinTwoNegConjTranspose` as a conjugate-linear map. -/
 noncomputable def slFinTwoCompactConj : sl (Fin 2) ℂ →ₛₗ[starRingEnd ℂ] sl (Fin 2) ℂ where
   toFun := slFinTwoNegConjTranspose
   map_add' := map_add _
   map_smul' := slFinTwoNegConjTranspose_smul
 
-/-- `slFinTwoCompactConj` sends `X` to `-X*`. -/
+/-- {name}`slFinTwoCompactConj` sends {lean}`X` to $`-X^*`. -/
 @[simp]
 theorem coe_slFinTwoCompactConj_apply (X : sl (Fin 2) ℂ) :
     (slFinTwoCompactConj X : Matrix (Fin 2) (Fin 2) ℂ) = -(X : Matrix (Fin 2) (Fin 2) ℂ)ᴴ :=
   coe_slFinTwoNegConjTranspose_apply X
 
-/-- The entrywise conjugation of `𝔰𝔩₂(ℂ)`, `X ↦ X*ᵀ`, a conjugate-linear map. -/
+/-- The entrywise conjugation of $`\mathfrak{sl}_2(\mathbb{C})`, $`X \mapsto X^{*T}`, a
+conjugate-linear map. -/
 noncomputable def slFinTwoEntrywiseConj : sl (Fin 2) ℂ →ₛₗ[starRingEnd ℂ] sl (Fin 2) ℂ where
   toFun X := ⟨(X : Matrix (Fin 2) (Fin 2) ℂ)ᴴᵀ, transpose_mem_sl (conjTranspose_mem_sl X.property)⟩
   map_add' X Y := Subtype.ext (by simp)
   map_smul' c X := Subtype.ext (by simp [conjTranspose_smul])
 
-/-- `slFinTwoEntrywiseConj` sends `X` to `X*ᵀ`, the entrywise conjugate. -/
+/-- {name}`slFinTwoEntrywiseConj` sends {lean}`X` to $`X^{*T}`, the entrywise conjugate. -/
 @[simp]
 theorem coe_slFinTwoEntrywiseConj_apply (X : sl (Fin 2) ℂ) :
     (slFinTwoEntrywiseConj X : Matrix (Fin 2) (Fin 2) ℂ) = (X : Matrix (Fin 2) (Fin 2) ℂ)ᴴᵀ :=
   (rfl)
 
-/-- The entries of `slFinTwoEntrywiseConj X` are the conjugates of the entries of `X`. -/
+/-- The entries of {lean}`slFinTwoEntrywiseConj X` are the conjugates of the entries of {lean}`X`.
+-/
 theorem slFinTwoEntrywiseConj_apply_apply (X : sl (Fin 2) ℂ) (i j : Fin 2) :
     (slFinTwoEntrywiseConj X : Matrix (Fin 2) (Fin 2) ℂ) i j =
       starRingEnd ℂ ((X : Matrix (Fin 2) (Fin 2) ℂ) i j) :=
   (rfl)
 
-/-- `X ↦ -X*` is a conjugation of `𝔰𝔩₂(ℂ)`. -/
+/-- $`X \mapsto -X^*` is a conjugation of $`\mathfrak{sl}_2(\mathbb{C})`. -/
 theorem isLieConjugation_slFinTwoCompactConj : IsLieConjugation slFinTwoCompactConj where
   map_lie := slFinTwoNegConjTranspose.map_lie
   involutive X := Subtype.ext (by simp)
 
-/-- The entrywise conjugation is a conjugation of `𝔰𝔩₂(ℂ)`. -/
+/-- The entrywise conjugation is a conjugation of $`\mathfrak{sl}_2(\mathbb{C})`. -/
 theorem isLieConjugation_slFinTwoEntrywiseConj : IsLieConjugation slFinTwoEntrywiseConj where
   map_lie X Y := Subtype.ext (by simp [Ring.lie_def, conjTranspose_mul, transpose_mul])
   involutive X := Subtype.ext (by ext i j; simp)
 
-/-- The Hermitian Killing form of `X ↦ -X*` is `H_τ(X, X) = 4 tr(X X*)`. -/
+/-- The Hermitian Killing form of $`X \mapsto -X^*` is $`H_{\tau}(X, X) = 4 tr(X X^*)`. -/
 theorem killingHermitianForm_slFinTwoCompactConj_apply_self (X : sl (Fin 2) ℂ) :
     slFinTwoCompactConj.killingHermitianForm X X =
       4 * ((X : Matrix (Fin 2) (Fin 2) ℂ) * (X : Matrix (Fin 2) (Fin 2) ℂ)ᴴ).trace := by
@@ -95,27 +105,27 @@ theorem killingHermitianForm_slFinTwoCompactConj_apply_self (X : sl (Fin 2) ℂ)
     coe_slFinTwoCompactConj_apply]
   simp
 
-/-- **`X ↦ -X*` is a compact conjugation of `𝔰𝔩₂(ℂ)`**:
-`H_τ(X, X) = -B(X, -X*) = 4 tr(X X*) > 0` for `X ≠ 0`. -/
+/-- *$`X \mapsto -X^*` is a compact conjugation of $`\mathfrak{sl}_2(\mathbb{C})`*:
+$`H_{\tau}(X, X) = -B(X, -X^*) = 4 tr(X X^*) > 0` for $`X \ne 0`. -/
 theorem isCompactConjugation_slFinTwoCompactConj : IsCompactConjugation slFinTwoCompactConj where
   toIsLieConjugation := isLieConjugation_slFinTwoCompactConj
   pos X hX := by
     rw [killingHermitianForm_slFinTwoCompactConj_apply_self]
     exact mul_pos (by norm_num) (trace_mul_conjTranspose_self_pos fun h ↦ hX (Subtype.ext h))
 
-/-- `τ h = -h`. -/
+/-- $`\tau h = -h`. -/
 theorem slFinTwoCompactConj_slFinTwoBasis_two :
     slFinTwoCompactConj (slFinTwoBasis ℂ 2) = -slFinTwoBasis ℂ 2 := by
   ext i j
   fin_cases i <;> fin_cases j <;> simp [slFinTwoBasis_two]
 
-/-- `τ e = -f`. -/
+/-- $`\tau e = -f`. -/
 theorem slFinTwoCompactConj_slFinTwoBasis_zero :
     slFinTwoCompactConj (slFinTwoBasis ℂ 0) = -slFinTwoBasis ℂ 1 := by
   ext i j
   fin_cases i <;> fin_cases j <;> simp [slFinTwoBasis_zero, slFinTwoBasis_one]
 
-/-- `τ f = -e`. -/
+/-- $`\tau f = -e`. -/
 theorem slFinTwoCompactConj_slFinTwoBasis_one :
     slFinTwoCompactConj (slFinTwoBasis ℂ 1) = -slFinTwoBasis ℂ 0 := by
   ext i j
@@ -133,7 +143,7 @@ example : slFinTwoCompactConj.killingHermitianForm (slFinTwoBasis ℂ 2) (slFinT
     killingForm_slFinTwoBasis]
   simp
 
-/-- **The compact real form is `𝔰𝔲(2)`**: the skew-Hermitian trace-zero matrices. -/
+/-- *The compact real form is $`\mathfrak{su}(2)`*: the skew-Hermitian trace-zero matrices. -/
 theorem mem_realForm_slFinTwoCompactConj_iff {X : sl (Fin 2) ℂ} :
     X ∈ isLieConjugation_slFinTwoCompactConj.realForm ↔
       (X : Matrix (Fin 2) (Fin 2) ℂ)ᴴ = -(X : Matrix (Fin 2) (Fin 2) ℂ) := by
@@ -153,13 +163,13 @@ example :
     slFinTwoCompactConj_slFinTwoBasis_one, conj_I]
   refine ⟨?_, ?_, ?_⟩ <;> module
 
-/-- The entrywise conjugation commutes with `X ↦ -X*`. -/
+/-- The entrywise conjugation commutes with $`X \mapsto -X^*`. -/
 theorem slFinTwoEntrywiseConj_slFinTwoCompactConj_comm (X : sl (Fin 2) ℂ) :
     slFinTwoEntrywiseConj (slFinTwoCompactConj X) =
       slFinTwoCompactConj (slFinTwoEntrywiseConj X) :=
   Subtype.ext (by ext i j; simp)
 
-/-- **The real form of the entrywise conjugation** is the real trace-zero matrices. -/
+/-- *The real form of the entrywise conjugation* is the real trace-zero matrices. -/
 theorem mem_realForm_slFinTwoEntrywiseConj_iff {X : sl (Fin 2) ℂ} :
     X ∈ isLieConjugation_slFinTwoEntrywiseConj.realForm ↔
       ∀ i j, starRingEnd ℂ ((X : Matrix (Fin 2) (Fin 2) ℂ) i j) =
@@ -172,12 +182,13 @@ local notation "θ" =>
   isLieConjugation_slFinTwoEntrywiseConj.restrictRealForm isLieConjugation_slFinTwoCompactConj
     slFinTwoEntrywiseConj_slFinTwoCompactConj_comm
 
-/-- **`θ = στ` is a Cartan involution of `Fix σ`.** -/
+/-- *`θ = στ` is a Cartan involution of `Fix σ`.* -/
 example : (θ).IsCartanInvolution :=
   isCompactConjugation_slFinTwoCompactConj.isCartanInvolution_restrictRealForm
     isLieConjugation_slFinTwoEntrywiseConj slFinTwoEntrywiseConj_slFinTwoCompactConj_comm
 
-/-- **On `Fix σ` the Cartan involution `θ = στ` is `X ↦ -Xᵀ`.** -/
+/-- *On $`\operatorname{Fix} \sigma` the Cartan involution $`\theta = \sigma\tau` is
+$`X \mapsto -X^T`.* -/
 theorem coe_restrictRealForm_slFinTwo_apply
     (X : isLieConjugation_slFinTwoEntrywiseConj.realForm) :
     ((θ X : sl (Fin 2) ℂ) : Matrix (Fin 2) (Fin 2) ℂ) =
@@ -185,7 +196,8 @@ theorem coe_restrictRealForm_slFinTwo_apply
   rw [IsLieConjugation.coe_restrictRealForm_apply_eq_apply_apply]
   simp
 
-/-- **`𝔨 = 𝔰𝔬(2)`**: the fixed subalgebra of `θ` on `Fix σ` is the skew-symmetric matrices. -/
+/-- *$`\mathfrak{k} = \mathfrak{so}(2)`*: the fixed subalgebra of $`\theta` on
+$`\operatorname{Fix} \sigma` is the skew-symmetric matrices. -/
 theorem mem_fixedSubalgebra_restrictRealForm_slFinTwo_iff
     {X : isLieConjugation_slFinTwoEntrywiseConj.realForm} :
     X ∈ (θ).toLieHom.fixedSubalgebra ↔
@@ -194,7 +206,8 @@ theorem mem_fixedSubalgebra_restrictRealForm_slFinTwo_iff
   rw [LieHom.mem_fixedSubalgebra, LieEquiv.coe_toLieHom, ← Subtype.coe_inj, ← Subtype.coe_inj,
     coe_restrictRealForm_slFinTwo_apply, neg_eq_iff_eq_neg]
 
-/-- **`𝔭` is the symmetric trace-zero matrices**: the `-1`-eigenspace of `θ` on `Fix σ`. -/
+/-- *$`\mathfrak{p}` is the symmetric trace-zero matrices*: the $`-1`-eigenspace of $`\theta` on
+$`\operatorname{Fix} \sigma`. -/
 theorem mem_cartanP_restrictRealForm_slFinTwo_iff
     {X : isLieConjugation_slFinTwoEntrywiseConj.realForm} :
     X ∈ (θ).cartanP ↔
@@ -203,8 +216,9 @@ theorem mem_cartanP_restrictRealForm_slFinTwo_iff
   rw [LieEquiv.mem_cartanP, ← Subtype.coe_inj, ← Subtype.coe_inj,
     coe_restrictRealForm_slFinTwo_apply, NegMemClass.coe_neg, NegMemClass.coe_neg, neg_inj]
 
-/-- **`B_θ(X, X) = -B(X, θ X) = 4 tr(X Xᵀ)`** for the twisted Killing form of `θ` on `Fix σ`,
-whose Killing form is the restriction of the Killing form of `𝔰𝔩₂(ℂ)`. -/
+/-- *$`B_{\theta}(X, X) = -B(X, \theta X) = 4 tr(X X^T)`* for the twisted Killing form of $`\theta`
+on $`\operatorname{Fix} \sigma`, whose Killing form is the restriction of the Killing form of
+$`\mathfrak{sl}_2(\mathbb{C})`. -/
 theorem twistedKillingForm_restrictRealForm_slFinTwo_apply_self
     (X : isLieConjugation_slFinTwoEntrywiseConj.realForm) :
     ((θ).twistedKillingForm X X : ℂ) =
@@ -214,8 +228,9 @@ theorem twistedKillingForm_restrictRealForm_slFinTwo_apply_self
     killingForm_slFinTwo_apply, coe_restrictRealForm_slFinTwo_apply]
   simp
 
-/-- **`Fix σ` is `𝔰𝔩₂(ℝ)`**: the real form of the entrywise conjugation of `𝔰𝔩₂(ℂ)` is isomorphic to
-`𝔰𝔩₂(ℝ)`, by viewing real matrices as complex, with inverse taking real parts of entries. -/
+/-- *$`\operatorname{Fix} \sigma` is $`\mathfrak{sl}_2(\mathbb{R})`*: the real form of the entrywise
+conjugation of $`\mathfrak{sl}_2(\mathbb{C})` is isomorphic to $`\mathfrak{sl}_2(\mathbb{R})`, by
+viewing real matrices as complex, with inverse taking real parts of entries. -/
 noncomputable def slFinTwoRealFormEquiv :
     sl (Fin 2) ℝ ≃ₗ⁅ℝ⁆ isLieConjugation_slFinTwoEntrywiseConj.realForm where
   toFun Y := ⟨⟨Complex.ofRealHom.mapMatrix (Y : Matrix (Fin 2) (Fin 2) ℝ), by
@@ -237,21 +252,22 @@ noncomputable def slFinTwoRealFormEquiv :
     simpa [eq_comm] using
       Complex.conj_eq_iff_re.mp (mem_realForm_slFinTwoEntrywiseConj_iff.mp X.property i j)
 
-/-- `slFinTwoRealFormEquiv` views a real matrix as a complex matrix. -/
+/-- {name}`slFinTwoRealFormEquiv` views a real matrix as a complex matrix. -/
 @[simp]
 theorem coe_slFinTwoRealFormEquiv_apply (Y : sl (Fin 2) ℝ) :
     ((slFinTwoRealFormEquiv Y : sl (Fin 2) ℂ) : Matrix (Fin 2) (Fin 2) ℂ) =
       (Y : Matrix (Fin 2) (Fin 2) ℝ).map (↑) :=
   (rfl)
 
-/-- `slFinTwoRealFormEquiv.symm` takes the real parts of the entries. -/
+/-- {lean}`slFinTwoRealFormEquiv.symm` takes the real parts of the entries. -/
 @[simp]
 theorem coe_slFinTwoRealFormEquiv_symm_apply (X : isLieConjugation_slFinTwoEntrywiseConj.realForm) :
     ((slFinTwoRealFormEquiv.symm X : sl (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) =
       ((X : sl (Fin 2) ℂ) : Matrix (Fin 2) (Fin 2) ℂ).map Complex.re :=
   (rfl)
 
-/-- **Under `Fix σ ≃ 𝔰𝔩₂(ℝ)`, `θ = στ` is the Cartan involution `X ↦ -Xᵀ` of `𝔰𝔩₂(ℝ)`.** -/
+/-- *Under $`\operatorname{Fix} \sigma \simeq \mathfrak{sl}_2(\mathbb{R})`, $`\theta = \sigma\tau`
+is the Cartan involution $`X \mapsto -X^T` of $`\mathfrak{sl}_2(\mathbb{R})`.* -/
 theorem restrictRealForm_slFinTwoRealFormEquiv (Y : sl (Fin 2) ℝ) :
     θ (slFinTwoRealFormEquiv Y) =
       slFinTwoRealFormEquiv
@@ -260,31 +276,31 @@ theorem restrictRealForm_slFinTwoRealFormEquiv (Y : sl (Fin 2) ℝ) :
   ext i j
   simp [conjTranspose_eq_transpose_of_trivial]
 
-/-! ### The complex-linear Chevalley involution -/
+/-! ## The complex-linear Chevalley involution -/
 
 /-- The complex-linear Chevalley involution `X ↦ -Xᵀ` of `𝔰𝔩₂(ℂ)`: `h ↦ -h`, `e ↦ -f`, `f ↦ -e`,
 with no conjugation of scalars. -/
 local notation "ω" => SpecialLinear.cartanInvolution (Fin 2) ℂ
 
-/-- The Chevalley involution sends `h ↦ -h`. -/
+/-- The Chevalley involution sends $`h \mapsto -h`. -/
 private theorem cartanInvolution_slFinTwoBasis_two :
     ω (slFinTwoBasis ℂ 2) = -slFinTwoBasis ℂ 2 := by
   ext i j
   fin_cases i <;> fin_cases j <;> simp [slFinTwoBasis_two]
 
-/-- The Chevalley involution sends `e ↦ -f`. -/
+/-- The Chevalley involution sends $`e \mapsto -f`. -/
 private theorem cartanInvolution_slFinTwoBasis_zero :
     ω (slFinTwoBasis ℂ 0) = -slFinTwoBasis ℂ 1 := by
   ext i j
   fin_cases i <;> fin_cases j <;> simp [slFinTwoBasis_zero, slFinTwoBasis_one]
 
-/-- The Chevalley involution sends `f ↦ -e`. -/
+/-- The Chevalley involution sends $`f \mapsto -e`. -/
 private theorem cartanInvolution_slFinTwoBasis_one :
     ω (slFinTwoBasis ℂ 1) = -slFinTwoBasis ℂ 0 := by
   ext i j
   fin_cases i <;> fin_cases j <;> simp [slFinTwoBasis_zero, slFinTwoBasis_one]
 
-/-- **The fixed set of the complex-linear Chevalley involution is not a real form**: it contains
+/-- *The fixed set of the complex-linear Chevalley involution is not a real form*: it contains
 both `e - f` and `i (e - f)`, so it meets its image under multiplication by `i`. -/
 example :
     slFinTwoBasis ℂ 0 - slFinTwoBasis ℂ 1 ∈ (ω).toLieHom.fixedSubalgebra ∧
@@ -297,7 +313,7 @@ example :
   refine ⟨hfix, LieSubalgebra.smul_mem _ I hfix, sub_ne_zero.mpr ?_⟩
   exact (slFinTwoBasis ℂ).injective.ne (by decide)
 
-/-- **`-B(x, ω x)` is not positive for the complex-linear Chevalley involution `ω`**: it is `8` at
+/-- *`-B(x, ω x)` is not positive for the complex-linear Chevalley involution `ω`*: it is `8` at
 `h` but `-8` at `i h`, since `x ↦ -B(x, ω x)` is quadratic rather than Hermitian. -/
 example :
     -killingForm ℂ (sl (Fin 2) ℂ) (slFinTwoBasis ℂ 2) (ω (slFinTwoBasis ℂ 2)) = 8 ∧

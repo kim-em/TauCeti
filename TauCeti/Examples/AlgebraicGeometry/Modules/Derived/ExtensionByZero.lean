@@ -10,6 +10,8 @@ import TauCeti.AlgebraicGeometry.Fibers
 import TauCeti.AlgebraicGeometry.Modules.Derived.ExtensionByZero.MayerVietoris
 import TauCeti.AlgebraicGeometry.Modules.Stalk.Exact
 
+set_option doc.verso true
+
 /-!
 # Checks for the extension-by-zero triangle
 

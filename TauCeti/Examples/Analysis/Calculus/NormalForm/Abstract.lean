@@ -8,25 +8,29 @@ module
 public import TauCeti.Analysis.Calculus.NormalForm.Abstract
 import Mathlib.Analysis.Calculus.Deriv.Pow
 
+set_option doc.verso true
+
 /-!
 # Checks of abstract normal forms
 
-These examples test the definition `TauCeti.AbstractNormalForm` and its API on maps between
-`ℝ` and `ℝ²`.
+These examples test the definition {name}`TauCeti.AbstractNormalForm` and its API on maps between
+$`\mathbb{R}` and $`\mathbb{R}^2`.
 
-* **A square.** `x ↦ x²` on `ℝ` is an abstract normal form with linear part `0`, coimage `⊥`,
-  cokernel `⊤` and singular part `x ↦ x²`. Its zero set is `{0}`.
-* **A graph that is not a normal form.** `x ↦ (x, x²)` on `ℝ` is not an abstract normal form for
-  any choice of complements. Its linear part would be its derivative `x ↦ (x, 0)` at `0`, whose
-  kernel is `⊥`; so the coimage is `ℝ`, and the cokernel component `x²` would have to vanish on
-  it.
-* **The immersion equivalence of a line.** For the linear map `x ↦ (x, 0) : ℝ → ℝ²` with cokernel
-  `{0} × ℝ`, the immersion equivalence is the identity of `ℝ × ℝ` up to the identification of
-  `{0} × ℝ` with `ℝ`.
+* *A square.* $`x \mapsto x^2` on $`\mathbb{R}` is an abstract normal form with linear part $`0`,
+  coimage {lean}`(⊥ : Submodule ℝ ℝ)`, cokernel {lean}`(⊤ : Submodule ℝ ℝ)` and singular part
+  $`x \mapsto x^2`. Its zero set is {lean}`({0} : Set ℝ)`.
+* *A graph that is not a normal form.* $`x \mapsto (x, x^2)` on $`\mathbb{R}` is not an abstract
+  normal form for any choice of complements. Its linear part would be its derivative
+  $`x \mapsto (x, 0)` at $`0`, whose kernel is {lean}`(⊥ : Submodule ℝ ℝ)`; so the coimage is
+  $`\mathbb{R}`, and the cokernel component $`x^2` would have to vanish on it.
+* *The immersion equivalence of a line.* For the linear map
+  $`x \mapsto (x, 0) : \mathbb{R} \to \mathbb{R}^2` with cokernel $`\{0\} \times \mathbb{R}`, the
+  immersion equivalence is the identity of $`\mathbb{R} \times \mathbb{R}` up to the identification
+  of $`\{0\} \times \mathbb{R}` with $`\mathbb{R}`.
 
 ## References
 
-* T. Diez and G. Rudolph, *Normal form of equivariant maps in infinite dimensions*, Ann. Global
+* T. Diez and G. Rudolph, _Normal form of equivariant maps in infinite dimensions_, Ann. Global
   Anal. Geom. (2021), doi:10.1007/s10455-021-09777-2, Definition 3.1.
 -/
 
@@ -43,8 +47,9 @@ variable {n : WithTop ℕ∞}
 /-! ### The square -/
 
 variable (n) in
-/-- `x ↦ x²` on `ℝ` as an abstract normal form with linear part `0`, coimage `⊥`, cokernel `⊤`
-and singular part `x ↦ x²`. -/
+/-- $`x \mapsto x^2` on $`\mathbb{R}` as an abstract normal form with linear part $`0`, coimage
+{lean}`(⊥ : Submodule ℝ ℝ)`, cokernel {lean}`(⊤ : Submodule ℝ ℝ)` and singular part
+$`x \mapsto x^2`. -/
 def square : AbstractNormalForm ℝ ℝ ℝ n where
   linear := 0
   coimage := ⊥
@@ -66,11 +71,11 @@ def square : AbstractNormalForm ℝ ℝ ℝ n where
   contDiffOn_singular := (contDiff_id.pow 2).contDiffOn
   hasFDerivAt_singular_zero := by simpa using (hasDerivAt_pow 2 (0 : ℝ)).hasFDerivAt
 
-/-- The abstract normal form `square` is `x ↦ x²`. -/
+/-- The abstract normal form {name}`square` is $`x \mapsto x^2`. -/
 theorem square_apply (x : ℝ) : square n x = x ^ 2 := by
   simp [AbstractNormalForm.apply_def, square]
 
-/-- The zero set of the abstract normal form `x ↦ x²` is `{0}`. -/
+/-- The zero set of the abstract normal form $`x \mapsto x^2` is {lean}`({0} : Set ℝ)`. -/
 theorem setOf_square_eq_zero : {x | square n x = 0} = {0} := by
   ext x
   rw [mem_ofPred_eq, mem_singleton_iff, (square n).apply_eq_zero_iff x]
@@ -79,8 +84,8 @@ theorem setOf_square_eq_zero : {x | square n x = 0} = {0} := by
 
 /-! ### The graph of the square -/
 
-/-- `x ↦ (x, x²)` on `ℝ` is not an abstract normal form, for any choice of complements and of
-source. -/
+/-- $`x \mapsto (x, x^2)` on $`\mathbb{R}` is not an abstract normal form, for any choice of
+complements and of source. -/
 theorem not_exists_eqOn_graph_square :
     ¬ ∃ A : AbstractNormalForm ℝ ℝ (ℝ × ℝ) n, EqOn A (fun x ↦ (x, x ^ 2)) A.source := by
   rintro ⟨A, hA⟩
@@ -104,8 +109,8 @@ theorem not_exists_eqOn_graph_square :
 /-! ### The immersion equivalence of a line -/
 
 variable (n) in
-/-- The linear map `x ↦ (x, 0) : ℝ → ℝ²` as an abstract normal form, with coimage `ℝ`, cokernel
-`{0} × ℝ` and singular part `0`. -/
+/-- The linear map $`x \mapsto (x, 0) : \mathbb{R} \to \mathbb{R}^2` as an abstract normal form,
+with coimage $`\mathbb{R}`, cokernel $`\{0\} \times \mathbb{R}` and singular part $`0`. -/
 def line : AbstractNormalForm ℝ ℝ (ℝ × ℝ) n where
   linear := ContinuousLinearMap.inl ℝ ℝ ℝ
   coimage := ⊤
@@ -134,8 +139,9 @@ theorem ker_linear_line : (line n).linear.ker = ⊥ := by
 theorem mem_cokernel_line (t : ℝ) : ((0 : ℝ), t) ∈ (line n).cokernel :=
   LinearMap.mem_range_self _ t
 
-/-- Up to the identification `t ↦ (0, t)` of `ℝ` with the cokernel `{0} × ℝ`, the immersion
-equivalence of `x ↦ (x, 0)` is the identity of `ℝ × ℝ`. -/
+/-- Up to the identification $`t \mapsto (0, t)` of $`\mathbb{R}` with the cokernel
+$`\{0\} \times \mathbb{R}`, the immersion equivalence of $`x \mapsto (x, 0)` is the identity of
+$`\mathbb{R} \times \mathbb{R}`. -/
 theorem line_immersionEquiv_apply (u t : ℝ) :
     (line n).immersionEquiv ker_linear_line (u, ⟨(0, t), mem_cokernel_line t⟩) =
       (u, t) := by

@@ -9,44 +9,49 @@ public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Cubical.Prod
 public import TauCeti.Examples.AlgebraicTopology.Singular.Cubical.Interval
 import TauCeti.AlgebraicTopology.Singular.LocalHomology.Cubical.Circle
 import TauCeti.Topology.UnitInterval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fundamental chain of the square
 
-The square `I × I = [0, 1] × [0, 1]` is a compact manifold with corners, with interior
-`(0, 1) × (0, 1)` and boundary its four edges. Its fundamental chain relative to the boundary is
-the identity square `y ↦ (y 0, y 1)` (`TauCeti.Examples.squareChain`).
+The square $`I \times I = [0, 1] \times [0, 1]` is a compact manifold with corners, with interior
+$`(0, 1) \times (0, 1)` and boundary its four edges. Its fundamental chain relative to the boundary
+is the identity square $`y \mapsto (y 0, y 1)` ({forward}`TauCeti.Examples.squareChain`).
 
-* The identity square is the cross product of the `1`-cube `y ↦ y 0` of the interval with itself,
-  on the nose (`TauCeti.Examples.crossProduct_intervalCube_intervalCube`,
-  `TauCeti.Examples.crossProduct_ofCube_intervalCube`).
-* So it represents a class of `H₂(I × I, ∂(I × I); ℤ)` generating the local homology at every
-  interior point (`TauCeti.Examples.exists_isCubicalRepresentative_squareChain`): the interval is
-  a fundamental chain of `[0, 1]` relative to its endpoints
-  (`TauCeti.span_localHomologyRestriction_eq_top_of_isCubicalRepresentative_funUnique`), and the
-  cross product of fundamental chains is a fundamental chain of the product
-  (`TauCeti.span_localHomologyRestriction_prodPairMap_eq_top`,
-  `TauCeti.isCubicalRepresentative_prodPairMap_crossProduct`).
+* The identity square is the cross product of the $`1`-cube $`y \mapsto y 0` of the interval with
+  itself, on the nose ({forward}`TauCeti.Examples.crossProduct_intervalCube_intervalCube`,
+  {forward}`TauCeti.Examples.crossProduct_ofCube_intervalCube`).
+* So it represents a class of $`H_2(I \times I, \partial(I \times I); \mathbb{Z})` generating the
+  local homology at every interior point
+  ({forward}`TauCeti.Examples.exists_isCubicalRepresentative_squareChain`): the interval is a
+  fundamental chain of $`[0, 1]` relative to its endpoints
+  ({name}`TauCeti.span_localHomologyRestriction_eq_top_of_isCubicalRepresentative_funUnique`), and
+  the cross product of fundamental chains is a fundamental chain of the product
+  ({name}`TauCeti.span_localHomologyRestriction_prodPairMap_eq_top`,
+  {name}`TauCeti.isCubicalRepresentative_prodPairMap_crossProduct`).
 * Its boundary is the signed sum of its four edges
-  (`TauCeti.Examples.boundary_squareChain`),
+  ({forward}`TauCeti.Examples.boundary_squareChain`),
 
-  `∂(I × I) = [t ↦ (0, t)] - [t ↦ (1, t)] - [t ↦ (t, 0)] + [t ↦ (t, 1)]`,
+  $`\partial(I \times I) = [t \mapsto (0, t)] - [t \mapsto (1, t)] - [t \mapsto (t, 0)] + [t \mapsto (t, 1)]`,
 
-  which is the cross-product formula `∂(ι × ι) = ∂ι × ι - ι × ∂ι` for the interval `ι`, with
-  `∂ι = [0] - [1]`: the edges `t ↦ (a, t)` and `t ↦ (t, a)` are the cross products of the point `a`
-  with the interval and of the interval with the point `a`
-  (`TauCeti.Examples.crossProduct_point_intervalCube`,
-  `TauCeti.Examples.crossProduct_intervalCube_point`).
+  which is the cross-product formula
+  $`\partial(\iota \times \iota) = \partial\iota \times \iota - \iota \times \partial\iota` for the
+  interval $`\iota`, with $`\partial\iota = [0] - [1]`: the edges $`t \mapsto (a, t)` and
+  $`t \mapsto (t, a)` are the cross products of the point $`a` with the interval and of the interval
+  with the point $`a` ({forward}`TauCeti.Examples.crossProduct_point_intervalCube`,
+  {forward}`TauCeti.Examples.crossProduct_intervalCube_point`).
 
-The convention `∂c = Σᵢ (-1)ⁱ (c|_{yᵢ = 0} - c|_{yᵢ = 1})` is Massey's, used by Tau Ceti's
-normalized cubical chains.
+The convention $`\partial c = \Sigma_i (-1)^i (c|_{y_i = 0} - c|_{y_i = 1})` is Massey's, used by
+Tau Ceti's normalized cubical chains.
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Proposition 5.2.6 (fundamental
   chains of manifolds with corners).
-* W. S. Massey, *Singular Homology Theory*, Graduate Texts in Mathematics 70, Springer, 1980,
+* W. S. Massey, _Singular Homology Theory_, Graduate Texts in Mathematics 70, Springer, 1980,
   Chapter II (the cubical boundary and the cross product).
 -/
 
@@ -58,38 +63,40 @@ open CategoryTheory Limits Set Topology TopPair HomologicalComplex unitInterval
 
 namespace TauCeti.Examples
 
-/-- The identity square `y ↦ (y 0, y 1)` of `I × I`. -/
+/-- The identity square $`y \mapsto (y 0, y 1)` of $`I \times I`. -/
 def squareCube : SingularCube (I × I) 2 := ⟨fun y ↦ (y 0, y 1), by fun_prop⟩
 
 @[simp]
 theorem squareCube_apply (y : Fin 2 → I) : squareCube y = (y 0, y 1) :=
   (rfl)
 
-/-- The vertical edge `t ↦ (a, t)` of the square. -/
+/-- The vertical edge $`t \mapsto (a, t)` of the square. -/
 def verticalEdge (a : I) : SingularCube (I × I) 1 := ⟨fun y ↦ (a, y 0), by fun_prop⟩
 
 @[simp]
 theorem verticalEdge_apply (a : I) (y : Fin 1 → I) : verticalEdge a y = (a, y 0) :=
   (rfl)
 
-/-- The horizontal edge `t ↦ (t, a)` of the square. -/
+/-- The horizontal edge $`t \mapsto (t, a)` of the square. -/
 def horizontalEdge (a : I) : SingularCube (I × I) 1 := ⟨fun y ↦ (y 0, a), by fun_prop⟩
 
 @[simp]
 theorem horizontalEdge_apply (a : I) (y : Fin 1 → I) : horizontalEdge a y = (y 0, a) :=
   (rfl)
 
-/-- **The cross product of the interval with itself is the identity square**, on the nose. -/
+/-- *The cross product of the interval with itself is the identity square*, on the nose. -/
 theorem crossProduct_intervalCube_intervalCube :
     SingularCube.crossProduct intervalCube intervalCube = squareCube := by
   ext y <;> simp
 
-/-- The cross product of the point `a` with the interval is the vertical edge `t ↦ (a, t)`. -/
+/-- The cross product of the point {lean}`a` with the interval is the vertical edge
+$`t \mapsto (a, t)`. -/
 theorem crossProduct_point_intervalCube (a : I) :
     SingularCube.crossProduct (SingularCube.point a) intervalCube = verticalEdge a := by
   ext y <;> simp
 
-/-- The cross product of the interval with the point `a` is the horizontal edge `t ↦ (t, a)`. -/
+/-- The cross product of the interval with the point {lean}`a` is the horizontal edge
+$`t \mapsto (t, a)`. -/
 theorem crossProduct_intervalCube_point (a : I) :
     SingularCube.crossProduct intervalCube (SingularCube.point a) = horizontalEdge a := by
   ext y <;> simp
@@ -106,8 +113,8 @@ theorem crossProduct_ofCube_intervalCube :
   rw [NormalizedCubicalChain.crossProduct_ofCube, crossProduct_intervalCube_intervalCube,
     squareChain]
 
-/-- **The boundary of the square is the signed sum of its four edges**,
-`[t ↦ (0, t)] - [t ↦ (1, t)] - [t ↦ (t, 0)] + [t ↦ (t, 1)]`. -/
+/-- *The boundary of the square is the signed sum of its four edges*,
+$`[t \mapsto (0, t)] - [t \mapsto (1, t)] - [t \mapsto (t, 0)] + [t \mapsto (t, 1)]`. -/
 theorem boundary_squareChain :
     NormalizedCubicalChain.boundary (I × I) ℤ 1 squareChain =
       NormalizedCubicalChain.ofCube _ ℤ (verticalEdge 0) -
@@ -123,9 +130,9 @@ theorem boundary_squareChain :
   simp only [Fin.val_zero, pow_zero, one_smul, Fin.val_one, pow_one, neg_smul]
   abel
 
-/-- **The fundamental chain of the square.** The identity square represents a class of
-`H₂(I × I, ∂(I × I); ℤ)` which generates the local homology at every point of the interior
-`(0, 1) × (0, 1)`. -/
+/-- *The fundamental chain of the square.* The identity square represents a class of
+$`H_2(I \times I, \partial(I \times I); \mathbb{Z})` which generates the local homology at every
+point of the interior $`(0, 1) \times (0, 1)`. -/
 theorem exists_isCubicalRepresentative_squareChain :
     ∃ μ, (ofSubset (X := TopCat.of (I × I))
         (range (Prod.map intervalInterior intervalInterior))ᶜ).IsCubicalRepresentative ℤ

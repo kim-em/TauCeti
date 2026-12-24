@@ -7,25 +7,29 @@ module
 
 public import TauCeti.AlgebraicTopology.ClassifyingSpace.Category.Prod
 import TauCeti.AlgebraicTopology.SimplicialSet.Nerve.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Classifying spaces of products: the cylinder and the square
 
-The cylinder `B(C × [1]) ≃ₜ BC × I` on the classifying space of a category `C`, for the arrow
-category `[1] = Fin 2`, sends the objects `(X, 0)` and `(X, 1)` of `C × [1]` to the two ends of the
-segment over the vertex of `X`, and its inverse sends the two ends of that segment back to these
-objects.
+The cylinder $`B(C \times [1]) \simeq_{t} BC \times I` on the classifying space of a category $`C`,
+for the arrow category $`[1]` = {lean}`Fin 2`, sends the objects $`(X, 0)` and $`(X, 1)` of
+$`C \times [1]` to the two ends of the segment over the vertex of $`X`, and its inverse sends the
+two ends of that segment back to these objects.
 
-For `C = [1]` the cylinder is the square `B([1] × [1]) ≃ₜ I × I`
-(`TauCeti.Examples.finTwoProdFinTwoHomeomorph`), with the four objects of `[1] × [1]` at the four
-corners (`TauCeti.Examples.finTwoProdFinTwoHomeomorph_vertex`). More generally, the classifying
-space of `[m] × [n]` is the product `Δ^m × Δ^n` of two topological simplices
-(`TauCeti.Examples.finProdFinHomeomorph`), with the object `(i, j)` at the pair of vertices
-`(i, j)` (`TauCeti.Examples.finProdFinHomeomorph_vertex`). For `m, n ≥ 1` the poset `[m] × [n]` is
-not a linear order, and `Δ^m × Δ^n` is not a simplex.
+For $`C = [1]` the cylinder is the square $`B([1] \times [1]) \simeq_{t} I \times I`
+({forward}`TauCeti.Examples.finTwoProdFinTwoHomeomorph`), with the four objects of $`[1] \times [1]`
+at the four corners ({forward}`TauCeti.Examples.finTwoProdFinTwoHomeomorph_vertex`). More generally,
+the classifying space of $`[m] \times [n]` is the product $`\Delta^m \times \Delta^n` of two
+topological simplices ({forward}`TauCeti.Examples.finProdFinHomeomorph`), with the object $`(i, j)`
+at the pair of vertices $`(i, j)` ({forward}`TauCeti.Examples.finProdFinHomeomorph_vertex`). For
+$`m, n \ge 1` the poset $`[m] \times [n]` is not a linear order, and $`\Delta^m \times \Delta^n` is
+not a simplex.
 
-No finiteness is needed for the comparison map `B(C × D) → BC × BD` to be a bijection: it is one
-for the poset `ℕ`, whose nerve has nondegenerate simplices in every dimension.
+No finiteness is needed for the comparison map $`B(C \times D) \to BC \times BD` to be a bijection:
+it is one for the poset $`\mathbb{N}`, whose nerve has nondegenerate simplices in every dimension.
 -/
 
 public section
@@ -47,11 +51,11 @@ example (X : C) : prodFinTwoHomeomorph C (vertex (X, (1 : Fin 2))) = (vertex X, 
 example (X : C) : (prodFinTwoHomeomorph C).symm (vertex X, 1) = vertex (X, (1 : Fin 2)) := by
   simp
 
-/-- The square: the classifying space of `[1] × [1]` is homeomorphic to `I × I`. -/
+/-- The square: the classifying space of $`[1] \times [1]` is homeomorphic to $`I \times I`. -/
 noncomputable def finTwoProdFinTwoHomeomorph : classifyingSpace (Fin 2 × Fin 2) ≃ₜ I × I :=
   (prodFinTwoHomeomorph (Fin 2)).trans (finTwoHomeomorphI.prodCongr (Homeomorph.refl I))
 
-/-- The object `(i, j)` of `[1] × [1]` sits at the corner `(i, j)` of the square. -/
+/-- The object $`(i, j)` of $`[1] \times [1]` sits at the corner $`(i, j)` of the square. -/
 theorem finTwoProdFinTwoHomeomorph_vertex (i j : Fin 2) :
     finTwoProdFinTwoHomeomorph (vertex (i, j)) =
       (finTwoHomeomorphI (vertex i), finTwoHomeomorphI (vertex j)) := by
@@ -61,8 +65,8 @@ theorem finTwoProdFinTwoHomeomorph_vertex (i j : Fin 2) :
 example : finTwoProdFinTwoHomeomorph (vertex ((1 : Fin 2), (0 : Fin 2))) = (1, 0) := by
   simp [finTwoProdFinTwoHomeomorph]
 
-/-- The prism: the classifying space of `[m] × [n]` is homeomorphic to the product `Δ^m × Δ^n` of
-the topological simplices. -/
+/-- The prism: the classifying space of $`[m] \times [n]` is homeomorphic to the product
+$`\Delta^m \times \Delta^n` of the topological simplices. -/
 noncomputable def finProdFinHomeomorph (m n : ℕ) :
     classifyingSpace (Fin (m + 1) × Fin (n + 1)) ≃ₜ
       StdSimplex ℝ (Fin (m + 1)) × StdSimplex ℝ (Fin (n + 1)) :=
@@ -70,7 +74,8 @@ noncomputable def finProdFinHomeomorph (m n : ℕ) :
     ((preorderHomeomorphStdSimplex (OrderIso.refl _)).prodCongr
       (preorderHomeomorphStdSimplex (OrderIso.refl _)))
 
-/-- The object `(i, j)` of `[m] × [n]` sits at the pair of vertices `(i, j)` of `Δ^m × Δ^n`. -/
+/-- The object $`(i, j)` of $`[m] \times [n]` sits at the pair of vertices $`(i, j)` of
+$`\Delta^m \times \Delta^n`. -/
 theorem finProdFinHomeomorph_vertex {m n : ℕ} (i : Fin (m + 1)) (j : Fin (n + 1)) :
     finProdFinHomeomorph m n (vertex (i, j)) = (StdSimplex.single i, StdSimplex.single j) := by
   simp [finProdFinHomeomorph]

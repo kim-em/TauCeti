@@ -7,20 +7,28 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.HodgeStar.Kahler.TopPower
 public import TauCeti.Analysis.InnerProductSpace.HodgeStar.Kahler.Trace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks: the form identities in complex dimension two
 
-On a complex inner product space `E` of dimension `2`, with `ω` the Kähler form of
-multiplication by `i`, a real two-form `α` of type (1,1) with eigenvalues `λ[α] = (λ₁, λ₂)`
-relative to the inner product satisfies
+On a complex inner product space $`E` of dimension $`2`, with $`\omega` the Kähler form of
+multiplication by $`i`, a real two-form $`\alpha` of type (1,1) with eigenvalues
+$`\lambda[\alpha] = (\lambda_1, \lambda_2)` relative to the inner product satisfies
 
-* `α ∧ ω = ((λ₁ + λ₂) / 2) ω²` (`wedge_wedgePow_one_eq`), the trace identity at `n = 2`;
-* `α² = λ₁ λ₂ ω²` (`wedgePow_two_eq`), the top-power identity at `n = 2`.
+* $`\alpha \land \omega = \frac{\lambda_1 + \lambda_2}{2} \omega^2`
+  ({forward (full := TauCeti.Examples.KahlerDimensionTwo.wedge_wedgePow_one_eq)}`wedge_wedgePow_one_eq`),
+  the trace identity at $`n = 2`;
+* $`\alpha^2 = \lambda_1 \lambda_2 \omega^2`
+  ({forward (full := TauCeti.Examples.KahlerDimensionTwo.wedgePow_two_eq)}`wedgePow_two_eq`), the
+  top-power identity at $`n = 2`.
 
-For `α = ω` the eigenvalues are `λ[ω] = (1, 1)`
-(`TauCeti.AlmostComplexStructure.relEigenvalues_alternatingFormEquiv_kahlerForm`), so `σ₁ = 2`
-gives `ω ∧ ω = ω²` (`wedge_wedgePow_one_alternatingFormEquiv_kahlerForm`).
+For $`\alpha = \omega` the eigenvalues are $`\lambda[\omega] = (1, 1)`
+({name}`TauCeti.AlmostComplexStructure.relEigenvalues_alternatingFormEquiv_kahlerForm`), so
+$`\sigma_1 = 2` gives $`\omega \land \omega = \omega^2`
+({forward (full := TauCeti.Examples.KahlerDimensionTwo.wedge_wedgePow_one_alternatingFormEquiv_kahlerForm)}`wedge_wedgePow_one_alternatingFormEquiv_kahlerForm`).
 -/
 
 public section
@@ -38,7 +46,8 @@ section
 variable {α : E [⋀^Fin 2]→L[ℝ] ℝ} (hα : ∀ u v : E, α ![I • u, I • v] = α ![u, v])
 include hα
 
-/-- In complex dimension two, `α ∧ ω = ((λ₁ + λ₂) / 2) ω²` for a (1,1)-form `α`. -/
+/-- In complex dimension two, $`\alpha \land \omega = \frac{\lambda_1 + \lambda_2}{2} \omega^2` for
+a (1,1)-form {lean}`α`. -/
 theorem wedge_wedgePow_one_eq (hE : finrank ℂ E = 2) :
     wedge ((alternatingFormEquiv E 2 (ofComplexModule E).kahlerForm).wedgePow 1) α =
       (((isSymm_hermitianSesqForm hα).relEigenvalues hE 0 +
@@ -49,7 +58,8 @@ theorem wedge_wedgePow_one_eq (hE : finrank ℂ E = 2) :
   rw [div_eq_inv_mul, mul_smul, ← h, smul_smul]
   norm_num
 
-/-- In complex dimension two, `α² = λ₁ λ₂ ω²` for a (1,1)-form `α`. -/
+/-- In complex dimension two, $`\alpha^2 = \lambda_1 \lambda_2 \omega^2` for a (1,1)-form {lean}`α`.
+-/
 theorem wedgePow_two_eq (hE : finrank ℂ E = 2) :
     α.wedgePow 2 =
       ((isSymm_hermitianSesqForm hα).relEigenvalues hE 0 *
@@ -59,7 +69,8 @@ theorem wedgePow_two_eq (hE : finrank ℂ E = 2) :
 
 end
 
-/-- In complex dimension two, `σ₁(λ[ω]) = 2` gives `ω ∧ ω = ω²`. -/
+/-- In complex dimension two, $`\sigma_1(\lambda[\omega]) = 2` gives
+$`\omega \land \omega = \omega^2`. -/
 theorem wedge_wedgePow_one_alternatingFormEquiv_kahlerForm (hE : finrank ℂ E = 2) :
     wedge ((alternatingFormEquiv E 2 (ofComplexModule E).kahlerForm).wedgePow 1)
         (alternatingFormEquiv E 2 (ofComplexModule E).kahlerForm) =

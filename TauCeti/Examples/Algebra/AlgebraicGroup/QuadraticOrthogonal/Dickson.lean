@@ -8,20 +8,22 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.QuadraticOrthogonal.Dickson.Kernel
 public import TauCeti.Examples.Algebra.AlgebraicGroup.QuadraticOrthogonal.Basic
 
+set_option doc.verso true
+
 /-!
 # Examples of the Dickson invariant and the special orthogonal group of the split form
 
-Checks on the Dickson invariant `D_q : O(q_{2n}) → ℤ/2ℤ`
-(`TauCeti.QuadraticOrthogonal.splitDicksonMap`) and on `SO(q_{2n}) = ker D_q`
-(`TauCeti.QuadraticOrthogonal.splitDicksonKernelGroupScheme`).
+Checks on the Dickson invariant $`D_q : O(q_{2n}) \to \mathbb{Z}/2\mathbb{Z}`
+({name}`TauCeti.QuadraticOrthogonal.splitDicksonMap`) and on $`\operatorname{SO}(q_{2n}) = \ker D_q`
+({name}`TauCeti.QuadraticOrthogonal.splitDicksonKernelGroupScheme`).
 
-* The split form `q₂` is `q = xy` (`TauCeti.QuadraticForm.splitForm_two`).
-* Over `𝔽₂`, the swap `s` of the two coordinates is a point of `O(xy)`, with `det s = -1 = 1`
-  while `D_q(s) = 1`. So in characteristic two the determinant does not detect the second
-  component of `O(q)`, and the Dickson invariant does.
-* The identity and the swap are the only points of `O(xy)` over `𝔽₂`
-  (`TauCeti.QuadraticOrthogonal.mem_pointsSubgroup_proj_zero_one_zmod_two_iff`), so `SO(xy)(𝔽₂)` is
-  trivial, although `det` is `1` on both points.
+* The split form $`q_2` is $`q = xy` ({name}`TauCeti.QuadraticForm.splitForm_two`).
+* Over $`\mathbb{F}_2`, the swap $`s` of the two coordinates is a point of $`O(xy)`, with
+  $`\det s = -1 = 1` while $`D_q(s) = 1`. So in characteristic two the determinant does not detect
+  the second component of $`O(q)`, and the Dickson invariant does.
+* The identity and the swap are the only points of $`O(xy)` over $`\mathbb{F}_2`
+  ({name}`TauCeti.QuadraticOrthogonal.mem_pointsSubgroup_proj_zero_one_zmod_two_iff`), so
+  $`\operatorname{SO}(xy)(\mathbb{F}_2)` is trivial, although $`\det` is $`1` on both points.
 -/
 
 public section
@@ -44,7 +46,7 @@ example : nonsingInvUnit !![0, 1; 1, 0] (by simp [det_fin_two_of]) ∈
   simp only [QuadraticForm.baseChangeForm_splitForm, splitForm_apply, nonsingInvUnit]
   simp [h0, mulVec, dotProduct, Fin.sum_univ_two, mul_comm]
 
-/-- **`det s = 1` and `D_q(s) = 1` for the swap over `𝔽₂`.** For the point `s` of `O(xy)` over
+/-- *`det s = 1` and `D_q(s) = 1` for the swap over `𝔽₂`.* For the point `s` of `O(xy)` over
 `𝔽₂` whose matrix is the swap of the two coordinates, the determinant is `-1 = 1`, while the
 Dickson invariant is `1`. -/
 example (s : HopfAlgebra.points (R := ZMod 2)
@@ -60,7 +62,7 @@ example (s : HopfAlgebra.points (R := ZMod 2)
   rw [splitDicksonMap_delta, splitPointsMulEquiv_eq_splitEvenSwap s hs,
     splitEvenDickson_splitEvenSwap]
 
-/-- **`SO(xy)(𝔽₂)` is trivial.** A point of `O(xy)` over `𝔽₂` has matrix the identity or the swap,
+/-- *`SO(xy)(𝔽₂)` is trivial.* A point of `O(xy)` over `𝔽₂` has matrix the identity or the swap,
 and the swap has Dickson invariant `1`. So the identity is the only point of `SO(xy) = ker D_q`
 over `𝔽₂`, although `det` is `1` on both points. -/
 example (p : HopfAlgebra.points (R := ZMod 2)

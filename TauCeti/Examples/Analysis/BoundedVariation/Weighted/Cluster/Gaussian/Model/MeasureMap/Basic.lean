@@ -7,13 +7,15 @@ module
 
 public import TauCeti.Analysis.BoundedVariation.Weighted.Cluster.Gaussian.Model.MeasureMap
 
+set_option doc.verso true
+
 /-!
 # Checks: the measure map at a tie
 
-For `q = 3` the tangent vector `y = (1, 1, −2)` attains its maximal coordinate twice, so it lies in
-no open model cell. Still the maximal-coordinate argument of
-`TauCeti.modelMeasureMap_lt_of_forall_le` applies with either maximizing label, and gives
-`Ψ_i(y) < Ψ_i(0)` for `i = 0` and `i = 1`; in particular `Ψ(y) ≠ Ψ(0)`.
+For $`q = 3` the tangent vector $`y = (1, 1, -2)` attains its maximal coordinate twice, so it lies
+in no open model cell. Still the maximal-coordinate argument of
+{name}`TauCeti.modelMeasureMap_lt_of_forall_le` applies with either maximizing label, and gives
+$`\Psi_i(y) < \Psi_i(0)` for $`i = 0` and $`i = 1`; in particular $`\Psi(y) \ne \Psi(0)`.
 -/
 
 public section
@@ -24,7 +26,7 @@ open TauCeti
 
 namespace TauCeti.Examples.GaussianModelMeasureMap
 
-/-- The tangent vector `(1, 1, −2)` of the simplex with three vertices. -/
+/-- The tangent vector $`(1, 1, -2)` of the simplex with three vertices. -/
 def tieVector : simplexTangent (Fin 3) :=
   ⟨WithLp.toLp 2 ![1, 1, -2], by
     rw [mem_simplexTangent, Fin.sum_univ_three]
@@ -37,11 +39,11 @@ example (i : Fin 3) : tieVector ∉ modelCell 3 i := by
   · exact ⟨0, by decide, by norm_num [tieVector]⟩
   · exact ⟨0, by decide, by norm_num [tieVector]⟩
 
-/-- The maximal coordinate of `(1, 1, −2)` is attained at the label `0`. -/
+/-- The maximal coordinate of $`(1, 1, -2)` is attained at the label $`0`. -/
 theorem tieVector_val_le_val_zero (j : Fin 3) : tieVector.val j ≤ tieVector.val 0 := by
   fin_cases j <;> norm_num [tieVector]
 
-/-- The maximal coordinate of `(1, 1, −2)` is also attained at the label `1`. -/
+/-- The maximal coordinate of $`(1, 1, -2)` is also attained at the label $`1`. -/
 theorem tieVector_val_le_val_one (j : Fin 3) : tieVector.val j ≤ tieVector.val 1 := by
   fin_cases j <;> norm_num [tieVector]
 

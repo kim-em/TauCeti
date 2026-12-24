@@ -10,39 +10,46 @@ public import TauCeti.AlgebraicTopology.Sphere.HomotopyGroup
 public import TauCeti.Examples.AlgebraicTopology.Homotopy.MooreSpace
 
 import TauCeti.Geometry.Sphere.Connected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks of the kernel of the direct map of the constant loops on spheres and a Moore space
 
-Let `Q` be a path-connected space with a point `x`, `𝓛₀Q` its contractible free loops,
-`i_Q : Q → 𝓛₀Q` the constant loops and `𝓕 = C_*(Ω𝓛₀Q)` the DG local system of the inclusion of
-the constant loop at `x`. Barraud, Damian, Humilière and Oancea detect closed characteristics on
-the cotangent bundle of `Q` through the kernel of the direct map
-`i_{Q*} : H(Q; i_Q^* 𝓕) → H(𝓛₀Q; 𝓕)`, here computed by Brown models. This file checks the first
-two cases of their Proposition 5.11 for `i_{Q*}` on spheres, and computes the kernel in degree zero
-on `S²` and on the Moore space `M(ℤ/3, 2)`.
+Let $`Q` be a path-connected space with a point $`x`, $`\mathcal{L}_0Q` its contractible free loops,
+$`i_Q : Q \to \mathcal{L}_0Q` the constant loops and $`\mathcal{F} = C_*(\Omega\mathcal{L}_0Q)` the
+DG local system of the inclusion of the constant loop at $`x`. Barraud, Damian, Humilière and Oancea
+detect closed characteristics on the cotangent bundle of $`Q` through the kernel of the direct map
+$`i_{Q*} : H(Q; i_Q^* \mathcal{F}) \to H(\mathcal{L}_0Q; \mathcal{F})`, here computed by Brown
+models. This file checks the first two cases of their Proposition 5.11 for $`i_{Q^*}` on spheres,
+and computes the kernel in degree zero on $`S^2` and on the Moore space $`M(\mathbb{Z}/3, 2)`.
 
-* **`S²`**: `π₂(S²) ≅ ℤ` is nontrivial, so the kernel of `i_{S²*}` in degree zero contains a copy
-  of `ℤ` (`TauCeti.BrownModel.exists_injective_homologyMap_directMap_constContractibleLoop_zero`).
-  With ordinary coefficients `i_{S²*}` is injective, so this kernel comes from the coefficients.
-  Exactly, the kernel there is free of rank `ℵ₀`, with a basis indexed by the nontrivial elements
-  of `π₂(S²)`
-  (`rank_kernel_homologyMap_directMap_constContractibleLoop_sphere_two_zero` in
-  `TauCeti.Examples.ConstantLoopKernel`).
-* **`M(ℤ/3, 2)`**: `π₂(M(ℤ/3, 2)) ≅ ℤ/3`, so over `ℤ/2` the kernel of `i_{Q*}` in degree zero has
-  dimension two, the kernel of `H₀(Ω²Q; ℤ/2) = (ℤ/2)³ → ℤ/2`
-  (`finrank_kernel_homologyMap_directMap_constContractibleLoop_mooreSpace_zero` in
-  `TauCeti.Examples.ConstantLoopKernel`).
-  This kernel is what Theorem 5.15 uses for `M(ℤ/3, 2)`, to which Theorem C does not apply.
-* **`Sⁿ⁺³`**: the homotopy groups `π₂, …, π_{n+2}` of `Sⁿ⁺³` vanish and `π_{n+3}(Sⁿ⁺³) ≅ ℤ`, so
-  the kernel of `i_{Sⁿ⁺³*}` in degree `-(n + 1)` is `ℤ`
-  (`TauCeti.BrownModel.kernelHomologyMapDirectMapConstContractibleLoopAddEquiv`).
-  It contains a class killed by no nonzero integer.
-* **`S³`**: for `n = 0`, the kernel of `i_{S³*}` in degree `-1` is `H₁(Ω²S³; ℤ) ≅ π₃(S³) ≅ ℤ`. It
-  contains a class killed by no nonzero integer, in particular not by `2`. This is the class
-  through which the cotangent criterion of Barraud, Damian, Humilière and Oancea detects closed
-  characteristics on hypersurfaces of `T*S³`, including those bounding a tube around the graph of
-  a nowhere-vanishing one-form, which misses the zero section.
+* *$`S^2`*: $`\pi_2(S^2) \cong \mathbb{Z}` is nontrivial, so the kernel of $`i_{S^2*}` in degree
+  zero contains a copy of $`\mathbb{Z}`
+  ({name}`TauCeti.BrownModel.exists_injective_homologyMap_directMap_constContractibleLoop_zero`).
+  With ordinary coefficients $`i_{S^2*}` is injective, so this kernel comes from the coefficients.
+  Exactly, the kernel there is free of rank {forward_lean}`ℵ₀`, with a basis indexed by the
+  nontrivial elements of $`\pi_2(S^2)`
+  ({forward (full := TauCeti.Examples.ConstantLoopKernel.rank_kernel_homologyMap_directMap_constContractibleLoop_sphere_two_zero)}`rank_kernel_homologyMap_directMap_constContractibleLoop_sphere_two_zero`
+  in this file).
+* *$`M(\mathbb{Z}/3, 2)`*: $`\pi_2(M(\mathbb{Z}/3, 2)) \cong \mathbb{Z}/3`, so over $`\mathbb{Z}/2`
+  the kernel of $`i_{Q^*}` in degree zero has dimension two, the kernel of
+  $`H_0(\Omega^2Q; \mathbb{Z}/2) = (\mathbb{Z}/2)^3 \to \mathbb{Z}/2`
+  ({forward (full := TauCeti.Examples.ConstantLoopKernel.finrank_kernel_homologyMap_directMap_constContractibleLoop_mooreSpace_zero)}`finrank_kernel_homologyMap_directMap_constContractibleLoop_mooreSpace_zero`
+  in this file). This kernel is what Theorem 5.15 uses for
+  $`M(\mathbb{Z}/3, 2)`, to which Theorem C does not apply.
+* *$`S^{n+3}`*: the homotopy groups $`\pi_2, \ldots, \pi_{n+2}` of $`S^{n+3}` vanish and
+  $`\pi_{n+3}(S^{n+3}) \cong \mathbb{Z}`, so the kernel of $`i_{S^{n+3}*}` in degree $`-(n + 1)` is
+  $`\mathbb{Z}`
+  ({name}`TauCeti.BrownModel.kernelHomologyMapDirectMapConstContractibleLoopAddEquiv`). It contains
+  a class killed by no nonzero integer.
+* *$`S^3`*: for $`n = 0`, the kernel of $`i_{S^3*}` in degree $`-1` is
+  $`H_1(\Omega^2S^3; \mathbb{Z}) \cong \pi_3(S^3) \cong \mathbb{Z}`. It contains a class killed by
+  no nonzero integer, in particular not by $`2`. This is the class through which the cotangent
+  criterion of Barraud, Damian, Humilière and Oancea detects closed characteristics on hypersurfaces
+  of $`T\cdot S^3`, including those bounding a tube around the graph of a nowhere-vanishing
+  one-form, which misses the zero section.
 
 ## References
 
@@ -96,9 +103,10 @@ variable (x : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)
           ℤ) N.comparison (ν.ν y))
 include hk_mem hk
 
-/-- **On `S²` the kernel of `i_{S²*}` contains `ℤ` in degree zero**: for every continuation cocycle
-`ν` lifting the constant loops of `S²` up to a homotopy `k`, the direct map `i_{S²*}` kills a class
-of `H⁰(S²; i_{S²}^* 𝓕)` that no nonzero integer kills. -/
+/-- *On $`S^2` the kernel of $`i_{S^2*}` contains $`\mathbb{Z}` in degree zero*: for every
+continuation cocycle {lean}`ν` lifting the constant loops of $`S^2` up to a homotopy {lean}`k`, the
+direct map $`i_{S^2*}` kills a class of $`H^0(S^2; i_{S^2}^* \mathcal{F})` that no nonzero integer
+kills. -/
 theorem exists_homologyMap_directMap_constContractibleLoop_sphere_two_eq_zero_and_injective_smul :
     ∃ z, (homologyMap (ν.directMap (fibrationLocalSystem ℤ
       (ContinuousMap.const Unit (constContractibleLoop x)) (constContractibleLoop x))) 0).hom z =
@@ -109,10 +117,10 @@ theorem exists_homologyMap_directMap_constContractibleLoop_sphere_two_eq_zero_an
   exact ⟨f 1, hf0 1, fun d d' h ↦
     hf ((f.toAddMonoidHom.apply_int _ d).trans (h.trans (f.toAddMonoidHom.apply_int _ d').symm))⟩
 
-/-- **On `S²` the kernel of `i_{S²*}` in degree zero is free of infinite rank**: it is free on
-the nontrivial elements of `π₂(S²) ≅ ℤ`
-(`TauCeti.BrownModel.kernelHomologyMapDirectMapConstContractibleLoopZeroLinearEquiv`), of which
-there are countably infinitely many. -/
+/-- *On $`S^2` the kernel of $`i_{S^2*}` in degree zero is free of infinite rank*: it is free on the
+nontrivial elements of $`\pi_2(S^2) \cong \mathbb{Z}`
+({name}`TauCeti.BrownModel.kernelHomologyMapDirectMapConstContractibleLoopZeroLinearEquiv`), of
+which there are countably infinitely many. -/
 theorem rank_kernel_homologyMap_directMap_constContractibleLoop_sphere_two_zero :
     Module.rank ℤ ↑(kernel (homologyMap (ν.directMap (fibrationLocalSystem ℤ
       (ContinuousMap.const Unit (constContractibleLoop x)) (constContractibleLoop x))) 0)) =
@@ -131,7 +139,7 @@ theorem rank_kernel_homologyMap_directMap_constContractibleLoop_sphere_two_zero 
 
 end TwoSphere
 
-/-! ### The Moore space `M(ℤ/3, 2)`: a two-dimensional mod-two kernel in degree zero -/
+/-! ### The Moore space $`M(\mathbb{Z}/3, 2)`: a two-dimensional mod-two kernel in degree zero -/
 
 section MooreSpace
 
@@ -158,13 +166,15 @@ variable (x : mooreSpace) (M : BrownModel mooreSpace x H (ZMod 2) P ind)
         (constContractibleLoop x) (ZMod 2)) N.comparison (ν.ν y))
 include hk_mem hk
 
-/-- **On `M(ℤ/3, 2)` the mod-two kernel of `i_{Q*}` in degree zero has dimension two.** The double
-loop space of `M(ℤ/3, 2)` has the three path components `π₂(M(ℤ/3, 2)) ≅ ℤ/3`, so
-`H₀(Ω²Q; ℤ/2) = (ℤ/2)³ → H₀(pt; ℤ/2) = ℤ/2` has a two-dimensional kernel, one basis vector
-`[γ] - [1]` for each of the two nontrivial classes. This is the kernel through which Theorem 5.15
-of Barraud–Damian–Humilière–Oancea applies to `M(ℤ/3, 2)`, although every homotopy group
-`π_ℓ(M(ℤ/3, 2)) ⊗ ℤ/2`, `ℓ ≥ 2`, vanishes and Theorem C does not
-(`TauCeti.Examples.MooreSpace.surjective_sq_homotopyGroup_mooreSpace`). -/
+/-- *On $`M(\mathbb{Z}/3, 2)` the mod-two kernel of $`i_{Q^*}` in degree zero has dimension two.*
+The double loop space of $`M(\mathbb{Z}/3, 2)` has the three path components
+$`\pi_2(M(\mathbb{Z}/3, 2)) \cong \mathbb{Z}/3`, so
+$`H_0(\Omega^2Q; \mathbb{Z}/2) = (\mathbb{Z}/2)^3 \to H_0(\mathrm{pt}; \mathbb{Z}/2) = \mathbb{Z}/2`
+has a two-dimensional kernel, one basis vector $`[\gamma] - [1]` for each of the two nontrivial
+classes. This is the kernel through which Theorem 5.15 of Barraud–Damian–Humilière–Oancea applies to
+$`M(\mathbb{Z}/3, 2)`, although every homotopy group
+$`\pi_{\mathcal{l}}(M(\mathbb{Z}/3, 2)) \otimes \mathbb{Z}/2`, $`\mathcal{l} \ge 2`, vanishes and
+Theorem C does not ({name}`TauCeti.Examples.MooreSpace.surjective_sq_homotopyGroup_mooreSpace`). -/
 theorem finrank_kernel_homologyMap_directMap_constContractibleLoop_mooreSpace_zero :
     finrank (ZMod 2) ↑(kernel (homologyMap (ν.directMap (fibrationLocalSystem (ZMod 2)
       (ContinuousMap.const Unit (constContractibleLoop x)) (constContractibleLoop x))) 0)) = 2 := by
@@ -176,7 +186,7 @@ theorem finrank_kernel_homologyMap_directMap_constContractibleLoop_mooreSpace_ze
 
 end MooreSpace
 
-/-! ### Spheres of dimension at least three: the kernel is `ℤ` -/
+/-! ### Spheres of dimension at least three: the kernel is $`\mathbb{Z}` -/
 
 section Sphere
 
@@ -209,9 +219,10 @@ variable (n : ℕ) (x : sphere (0 : EuclideanSpace ℝ (Fin (n + 4))) 1)
           (constContractibleLoop x) ℤ) N.comparison (ν.ν y))
 include hk_mem hk
 
-/-- **The kernel of `i_{Sⁿ⁺³*}` in degree `-(n + 1)` is `ℤ`**: it is `π_{n+3}(Sⁿ⁺³) ≅ ℤ`, for every
-continuation cocycle `ν` lifting the constant loops up to a homotopy, since the homotopy groups
-`π₂, …, π_{n+2}` of `Sⁿ⁺³` vanish. For `n = 0` this is `H₁(Ω²S³; ℤ) ≅ π₃(S³) ≅ ℤ`. -/
+/-- *The kernel of $`i_{S^{n+3}*}` in degree $`-(n + 1)` is $`\mathbb{Z}`*: it is
+$`\pi_{n+3}(S^{n+3}) \cong \mathbb{Z}`, for every continuation cocycle {lean}`ν` lifting the
+constant loops up to a homotopy, since the homotopy groups $`\pi_2, \ldots, \pi_{n+2}` of $`S^{n+3}`
+vanish. For $`n = 0` this is $`H_1(\Omega^2S^3; \mathbb{Z}) \cong \pi_3(S^3) \cong \mathbb{Z}`. -/
 def kernelHomologyMapDirectMapConstContractibleLoopSphereAddEquivInt :
     ↑(kernel (homologyMap (ν.directMap (fibrationLocalSystem ℤ
       (ContinuousMap.const Unit (constContractibleLoop x)) (constContractibleLoop x)))
@@ -221,11 +232,11 @@ def kernelHomologyMapDirectMapConstContractibleLoopSphereAddEquivInt :
       (by simp; omega) x).symm.trans
       (homotopyGroupSphereAddEquivOfFinrankEq (n := n + 1) finrank_euclideanSpace_fin x)
 
-/-- **On `Sⁿ⁺³` the kernel of `i_{Sⁿ⁺³*}` in degree `-(n + 1)` contains a class killed by no
-nonzero integer**: the class corresponding to a generator of `π_{n+3}(Sⁿ⁺³) ≅ ℤ`, for every
-continuation cocycle `ν` lifting the constant loops up to a homotopy. For `n = 0` it is a generator
-of `H₁(Ω²S³; ℤ) ≅ π₃(S³)`, and the kernel of `i_{S³*}` is not `2`-torsion, as the third case of
-Proposition 5.11 predicts for `d = 2`. -/
+/-- *On $`S^{n+3}` the kernel of $`i_{S^{n+3}*}` in degree $`-(n + 1)` contains a class killed by no
+nonzero integer*: the class corresponding to a generator of $`\pi_{n+3}(S^{n+3}) \cong \mathbb{Z}`,
+for every continuation cocycle {lean}`ν` lifting the constant loops up to a homotopy. For $`n = 0`
+it is a generator of $`H_1(\Omega^2S^3; \mathbb{Z}) \cong \pi_3(S^3)`, and the kernel of $`i_{S^3*}`
+is not $`2`-torsion, as the third case of Proposition 5.11 predicts for $`d = 2`. -/
 theorem exists_homologyMap_directMap_constContractibleLoop_sphere_eq_zero_and_injective_smul :
     ∃ z, (homologyMap (ν.directMap (fibrationLocalSystem ℤ
       (ContinuousMap.const Unit (constContractibleLoop x)) (constContractibleLoop x)))

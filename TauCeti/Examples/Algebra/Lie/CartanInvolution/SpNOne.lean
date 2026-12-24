@@ -7,13 +7,17 @@ module
 
 public import TauCeti.Algebra.Lie.Symplectic.QuaternionicUnitary.RankOne
 
-/-!
-# Check: the restricted roots of `𝔰𝔭(n, 1)`
+set_option doc.verso true
 
-For `n ≥ 2`, take `𝔰𝔭(1, n) = TauCeti.quaternionicUnitaryLieAlgebra Unit (Option (Fin (n - 1)))`
-(isomorphic to `𝔰𝔭(n, 1)` by negating the form) with the Cartan involution `θ X = -Xᴴ`, and
-`𝔞 = ℝH`. Then `𝔞` is maximal abelian in `𝔭`, `Σ = {±λ, ±2λ}`, `m_{±λ} = 4(n - 1)` and
-`m_{±2λ} = 3`.
+/-!
+# Check: the restricted roots of $`\mathfrak{sp}(n, 1)`
+
+For $`n \ge 2`, take $`\mathfrak{sp}(1, n)` =
+{lean}`fun n : ℕ => TauCeti.quaternionicUnitaryLieAlgebra Unit (Option (Fin (n - 1)))` applied to
+$`n` (isomorphic to $`\mathfrak{sp}(n, 1)` by negating the form) with the Cartan involution
+$`\theta(X) = -X^{H}`, and $`\mathfrak{a} = \mathbb{R}H`. Then $`\mathfrak{a}` is maximal abelian in
+$`\mathfrak{p}`, $`\Sigma = \{\pm\lambda, \pm 2\lambda\}`, $`m_{\pm\lambda} = 4(n - 1)` and
+$`m_{\pm 2\lambda} = 3`.
 -/
 
 public section

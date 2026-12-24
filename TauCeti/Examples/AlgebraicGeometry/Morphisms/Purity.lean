@@ -10,15 +10,17 @@ public import TauCeti.AlgebraicGeometry.Scheme.Regular.Scheme
 public import TauCeti.FieldTheory.RatFunc.PowerTower
 import TauCeti.AlgebraicGeometry.Morphisms.FormallyUnramified.Basic
 
+set_option doc.verso true
+
 /-!
 # Purity in dimension zero
 
-For a field of characteristic `p > 0`, the inclusion `K(uᵖ) ⊂ K(u)` induces a finite dominant
-map of regular integral schemes. Both spectra have dimension zero, so the codimension-one
+For a field of characteristic $`p > 0`, the inclusion $`K(u^p) \subset K(u)` induces a finite
+dominant map of regular integral schemes. Both spectra have dimension zero, so the codimension-one
 test for étaleness misses the ramification at their unique point. This explains the positive
-dimension bound in local purity and the generic étaleness assumption in the global criterion.
-The field-theoretic inputs are `TauCeti.RatFunc.finrank_adjoin_X_pow` and
-`TauCeti.RatFunc.isPurelyInseparable_adjoin_X_pow`.
+dimension bound in local purity and the generic étaleness assumption in the global criterion. The
+field-theoretic inputs are {name}`TauCeti.RatFunc.finrank_adjoin_X_pow` and
+{name}`TauCeti.RatFunc.isPurelyInseparable_adjoin_X_pow`.
 -/
 
 public section
@@ -27,9 +29,10 @@ open AlgebraicGeometry
 
 namespace TauCeti.AlgebraicGeometry
 
-/-- The finite dominant map from the spectrum of `K(u)` to that of `K(uᵖ)` in characteristic
-`p` is ramified everywhere, although neither scheme has any codimension-one points.
-Taking `K = 𝔽_p` and `t = uᵖ` gives the extension `𝔽_p(t^{1/p}) / 𝔽_p(t)`. -/
+/-- The finite dominant map from the spectrum of $`K(u)` to that of $`K(u^p)` in characteristic
+{lean}`p` is ramified everywhere, although neither scheme has any codimension-one points. Taking
+$`K = \mathbb{F}_p` and $`t = u^p` gives the extension $`\mathbb{F}_p(t^{1/p}) / \mathbb{F}_p(t)`.
+-/
 theorem test_purity_purely_inseparable_adjoin_X_pow (K : Type*) [Field K] (p : ℕ)
     [Fact p.Prime] [CharP K p] :
     let E := IntermediateField.adjoin K {(RatFunc.X : RatFunc K) ^ p}

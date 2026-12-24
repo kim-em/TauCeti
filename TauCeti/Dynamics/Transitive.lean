@@ -14,69 +14,78 @@ import Mathlib.Data.Int.Interval
 import TauCeti.GroupTheory.GroupAction.Orbit.Basic
 import TauCeti.Topology.Algebra.ConstMulAction
 import TauCeti.Topology.Homeomorph.Semiconj
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Points with dense orbits of topologically transitive actions
 
 For a topologically transitive monoid action by continuous maps on a second-countable space, the
-points with dense orbit form a residual set (`MulAction.setOf_dense_orbit_mem_residual`): if `b` is
-a countable basis, a point has dense orbit exactly when it lies in each of the open sets
-`⋃ m, (m • ·) ⁻¹' B`, `B ∈ b` nonempty (`MulAction.setOf_dense_orbit_eq_biInter`), which are dense
-by transitivity. Even without transitivity this set is a `G_δ` (`MulAction.isGδ_setOf_dense_orbit`).
-On a nonempty Baire space such a point therefore exists (`MulAction.exists_dense_orbit`). Conversely
-a group action with a dense orbit is topologically transitive
-(`MulAction.isTopologicallyTransitive_of_dense_orbit`).
+points with dense orbit form a residual set ({forward}`MulAction.setOf_dense_orbit_mem_residual`):
+if $`b` is a countable basis, a point has dense orbit exactly when it lies in each of the open sets
+$`\bigcup_m (m \cdot {})^{-1}(B)`, $`B \in b` nonempty
+({forward}`MulAction.setOf_dense_orbit_eq_biInter`), which are dense by transitivity. Even without
+transitivity this set is a $`G_{\delta}` ({forward}`MulAction.isGδ_setOf_dense_orbit`). On a
+nonempty Baire space such a point therefore exists ({forward}`MulAction.exists_dense_orbit`).
+Conversely a group action with a dense orbit is topologically transitive
+({forward}`MulAction.isTopologicallyTransitive_of_dense_orbit`).
 
-For a homeomorphism `T` of a space `X`, transitivity of the `ℤ`-action is transitivity of the
-action of `Subgroup.zpowers T` on `X`, and forward transitivity is transitivity of the
-`ℕ`-action of `IterateMulAct T`. Forward transitivity of `T` and of `T.symm` are equivalent
-(`Homeomorph.isTopologicallyTransitive_iterateMulAct_symm_iff`). On a Hausdorff space without
-isolated points, `ℤ`-transitivity implies forward transitivity
-(`Homeomorph.isTopologicallyTransitive_iterateMulAct_of_zpowers`): every nonempty open set returns
-to itself at arbitrarily late times (`Homeomorph.exists_le_pow_apply_mem_of_zpowers`), since either
-some `T ^ k !` fixes it pointwise, or it contains a smaller open set disjoint from its images under
-`T ^ j`, `1 ≤ j ≤ k`, two disjoint open parts of which are joined by transitivity at a time beyond
-`k`; such a late return of `U ∩ (T ^ n) ⁻¹' V` turns a negative time `n` from `U` to `V` into a
+For a homeomorphism $`T` of a space $`X`, transitivity of the $`\mathbb{Z}`-action is transitivity
+of the action of {forward_lean}`Subgroup.zpowers T` on $`X`, and forward transitivity is
+transitivity of the $`\mathbb{N}`-action of {forward_lean}`IterateMulAct T`. Forward transitivity of
+$`T` and of {forward_lean}`Homeomorph.symm T` are equivalent
+({forward}`Homeomorph.isTopologicallyTransitive_iterateMulAct_symm_iff`). On a Hausdorff space
+without isolated points, $`\mathbb{Z}`-transitivity implies forward transitivity
+({forward}`Homeomorph.isTopologicallyTransitive_iterateMulAct_of_zpowers`): every nonempty open set
+returns to itself at arbitrarily late times
+({forward}`Homeomorph.exists_le_pow_apply_mem_of_zpowers`), since either some $`T^{k!}` fixes it
+pointwise, or it contains a smaller open set disjoint from its images under $`T^j`,
+$`1 \le j \le k`, two disjoint open parts of which are joined by transitivity at a time beyond $`k`;
+such a late return of $`U \cap (T^n)^{-1}(V)` turns a negative time $`n` from $`U` to $`V` into a
 nonnegative one.
 
-On a second-countable Baire `T₁` space without isolated points, which need not be Hausdorff, the
-same conclusion follows through a point `x` with dense `ℤ`-orbit
-(`Homeomorph.isTopologicallyTransitive_iterateMulAct_of_zpowers_of_baire`). Since there are no
-isolated points, the orbit visits every nonempty open set `V` at infinitely many times `n ∈ ℤ`.
-These times cannot be bounded above for one open set and bounded below for another: by transitivity
-a nonempty open subset of the first is carried into the second, and its visiting times would be
-bounded on both sides. So either every nonempty open set is visited at arbitrarily late times, and
-then `T` is forward transitive, or every one at arbitrarily early times, and then `T.symm` is.
+On a second-countable Baire $`T_1` space without isolated points, which need not be Hausdorff, the
+same conclusion follows through a point $`x` with dense $`\mathbb{Z}`-orbit
+({forward}`Homeomorph.isTopologicallyTransitive_iterateMulAct_of_zpowers_of_baire`). Since there are
+no isolated points, the orbit visits every nonempty open set $`V` at infinitely many times
+$`n \in \mathbb{Z}`. These times cannot be bounded above for one open set and bounded below for
+another: by transitivity a nonempty open subset of the first is carried into the second, and its
+visiting times would be bounded on both sides. So either every nonempty open set is visited at
+arbitrarily late times, and then $`T` is forward transitive, or every one at arbitrarily early
+times, and then {name}`Homeomorph.symm` of $`T` is.
 
 Hence the points whose forward and backward orbits are both dense form a residual set
-(`Homeomorph.setOf_dense_range_iterate_and_symm_mem_residual`), which is a `G_δ`
-(`Homeomorph.isGδ_setOf_dense_range_iterate_and_symm`) and so a dense `G_δ`, and the `ℤ`-action
-is transitive exactly when such a point exists
-(`Homeomorph.isTopologicallyTransitive_zpowers_iff_exists_dense_range_iterate_and_symm`); a dense
-forward orbit alone already makes the `ℤ`-action transitive on any space
-(`Homeomorph.isTopologicallyTransitive_zpowers_of_dense_range_iterate`). These hold in
+({forward}`Homeomorph.setOf_dense_range_iterate_and_symm_mem_residual`), which is a $`G_{\delta}`
+({forward}`Homeomorph.isGδ_setOf_dense_range_iterate_and_symm`) and so a dense $`G_{\delta}`, and
+the $`\mathbb{Z}`-action is transitive exactly when such a point exists
+({forward}`Homeomorph.isTopologicallyTransitive_zpowers_iff_exists_dense_range_iterate_and_symm`); a
+dense forward orbit alone already makes the $`\mathbb{Z}`-action transitive on any space
+({forward}`Homeomorph.isTopologicallyTransitive_zpowers_of_dense_range_iterate`). These hold in
 particular for a homeomorphism of a nonempty compact metric space without isolated points.
 
 ## Main results
 
-* `MulAction.setOf_dense_orbit_mem_residual`: for a topologically transitive action by continuous
-  maps on a second-countable space, the points with dense orbit form a residual set.
-* `MulAction.isGδ_setOf_dense_orbit`: for an action by continuous maps on a second-countable
-  space, the points with dense orbit form a `G_δ` set.
-* `MulAction.isTopologicallyTransitive_of_dense_orbit`: a group action with a dense orbit is
-  topologically transitive.
-* `Homeomorph.isTopologicallyTransitive_iterateMulAct_of_zpowers`: `ℤ`-transitivity of a
-  homeomorphism implies forward transitivity on a Hausdorff space without isolated points.
-* `Homeomorph.isTopologicallyTransitive_iterateMulAct_of_zpowers_of_baire`: the same on a
-  second-countable Baire `T₁` space without isolated points.
-* `Homeomorph.isTopologicallyTransitive_zpowers_iff_exists_dense_range_iterate_and_symm`: on a
-  nonempty second-countable Baire `T₁` space without isolated points, `ℤ`-transitivity is
-  equivalent to the existence of a point whose forward and backward orbits are both dense.
-* `Homeomorph.setOf_dense_range_iterate_and_symm_mem_residual`: on a second-countable Baire `T₁`
-  space without isolated points, if the `ℤ`-action is transitive, such points form a residual set,
-  hence a dense set.
-* `Homeomorph.isGδ_setOf_dense_range_iterate_and_symm`: on any second-countable space, such points
-  form a `G_δ` set.
+* {forward}`MulAction.setOf_dense_orbit_mem_residual`: for a topologically transitive action by
+  continuous maps on a second-countable space, the points with dense orbit form a residual set.
+* {forward}`MulAction.isGδ_setOf_dense_orbit`: for an action by continuous maps on a
+  second-countable space, the points with dense orbit form a $`G_{\delta}` set.
+* {forward}`MulAction.isTopologicallyTransitive_of_dense_orbit`: a group action with a dense orbit
+  is topologically transitive.
+* {forward}`Homeomorph.isTopologicallyTransitive_iterateMulAct_of_zpowers`:
+  $`\mathbb{Z}`-transitivity of a homeomorphism implies forward transitivity on a Hausdorff space
+  without isolated points.
+* {forward}`Homeomorph.isTopologicallyTransitive_iterateMulAct_of_zpowers_of_baire`: the same on a
+  second-countable Baire $`T_1` space without isolated points.
+* {forward}`Homeomorph.isTopologicallyTransitive_zpowers_iff_exists_dense_range_iterate_and_symm`:
+  on a nonempty second-countable Baire $`T_1` space without isolated points,
+  $`\mathbb{Z}`-transitivity is equivalent to the existence of a point whose forward and backward
+  orbits are both dense.
+* {forward}`Homeomorph.setOf_dense_range_iterate_and_symm_mem_residual`: on a second-countable Baire
+  $`T_1` space without isolated points, if the $`\mathbb{Z}`-action is transitive, such points form
+  a residual set, hence a dense set.
+* {forward}`Homeomorph.isGδ_setOf_dense_range_iterate_and_symm`: on any second-countable space, such
+  points form a $`G_{\delta}` set.
 -/
 
 public section
@@ -91,10 +100,10 @@ section SMul
 
 variable [SMul M X]
 
-/-- If `b` is a topological basis, a point has dense orbit exactly when its orbit meets every
-nonempty `B ∈ b`. -/
-@[to_additive /-- If `b` is a topological basis, a point has dense orbit exactly when its orbit
-meets every nonempty `B ∈ b`. -/]
+/-- If {lean}`b` is a topological basis, a point has dense orbit exactly when its orbit meets every
+nonempty $`B \in b`. -/
+@[to_additive /-- If {lean}`b` is a topological basis, a point has dense orbit exactly when its
+orbit meets every nonempty $`B \in b`. -/]
 theorem setOf_dense_orbit_eq_biInter {b : Set (Set X)} (hb : IsTopologicalBasis b) :
     {x : X | Dense (orbit M x)} = ⋂ B ∈ {B ∈ b | B.Nonempty}, ⋃ m : M, (m • ·) ⁻¹' B := by
   ext x
@@ -103,9 +112,9 @@ theorem setOf_dense_orbit_eq_biInter {b : Set (Set X)} (hb : IsTopologicalBasis 
     ⟨fun ⟨_, hB, m, hm⟩ ↦ ⟨m, by rwa [← hm] at hB⟩, fun ⟨m, hm⟩ ↦ ⟨_, hm, m, rfl⟩⟩
 
 /-- For an action by continuous maps on a second-countable space, the points with dense orbit
-form a `G_δ` set. -/
+form a $`G_{\delta}` set. -/
 @[to_additive /-- For an action by continuous maps on a second-countable space, the points with
-dense orbit form a `G_δ` set. -/]
+dense orbit form a $`G_{\delta}` set. -/]
 theorem isGδ_setOf_dense_orbit [ContinuousConstSMul M X] [SecondCountableTopology X] :
     IsGδ {x : X | Dense (orbit M x)} := by
   obtain ⟨b, hbc, -, hb⟩ := exists_countable_basis X
@@ -196,8 +205,8 @@ theorem isTopologicallyTransitive_iterateMulAct_symm_iff (T : X ≃ₜ X) :
     rwa [Homeomorph.symm_symm] at this,
     fun _ ↦ isTopologicallyTransitive_iterateMulAct_symm T⟩
 
-/-- If the two-sided orbit of `x` visits every nonempty open set at arbitrarily late times, then
-`T` is forward transitive. -/
+/-- If the two-sided orbit of {lean}`x` visits every nonempty open set at arbitrarily late times,
+then {lean}`T` is forward transitive. -/
 theorem isTopologicallyTransitive_iterateMulAct_of_not_bddAbove (T : X ≃ₜ X) (x : X)
     (h : ∀ V : Set X, IsOpen V → V.Nonempty → ¬BddAbove {n : ℤ | (T ^ n) x ∈ V}) :
     IsTopologicallyTransitive (IterateMulAct ⇑T) X := by
@@ -208,7 +217,7 @@ theorem isTopologicallyTransitive_iterateMulAct_of_not_bddAbove (T : X ≃ₜ X)
   refine ⟨⟨m⟩, _, ⟨(T ^ k) x, hk, ?_⟩, hj⟩
   simp [zpow_add]
 
-/-- A homeomorphism with a dense forward orbit has topologically transitive `ℤ`-action. -/
+/-- A homeomorphism with a dense forward orbit has topologically transitive $`\mathbb{Z}`-action. -/
 theorem isTopologicallyTransitive_zpowers_of_dense_range_iterate (T : X ≃ₜ X) {x : X}
     (hx : Dense (range fun n : ℕ ↦ T^[n] x)) :
     IsTopologicallyTransitive (Subgroup.zpowers T) X := by
@@ -216,9 +225,9 @@ theorem isTopologicallyTransitive_zpowers_of_dense_range_iterate (T : X ≃ₜ X
   rintro _ ⟨n, rfl⟩
   exact mem_orbit_zpowers_iff.2 ⟨n, by rw [zpow_natCast, Homeomorph.smul_def, Homeomorph.coe_pow]⟩
 
-/-- **Late returns.** On a Hausdorff space without isolated points, if the `ℤ`-action of a
-homeomorphism `T` is topologically transitive, every nonempty open set `W` returns to itself under
-`T ^ n` for arbitrarily large `n : ℕ`. -/
+/-- *Late returns.* On a Hausdorff space without isolated points, if the $`\mathbb{Z}`-action of a
+homeomorphism {lean}`T` is topologically transitive, every nonempty open set {lean}`W` returns to
+itself under $`T^n` for arbitrarily large $`n : \mathbb{N}`. -/
 theorem exists_le_pow_apply_mem_of_zpowers [T2Space X] [∀ x : X, (𝓝[≠] x).NeBot] (T : X ≃ₜ X)
     [h : IsTopologicallyTransitive (Subgroup.zpowers T) X] {W : Set X} (hW : IsOpen W)
     (hWne : W.Nonempty) (k : ℕ) : ∃ n : ℕ, k ≤ n ∧ ∃ w ∈ W, (T ^ n) w ∈ W := by
@@ -261,8 +270,9 @@ theorem exists_le_pow_apply_mem_of_zpowers [T2Space X] [∀ x : X, (𝓝[≠] x)
   · exact ⟨m, hkm.le, a, hW'W ha, hW'W hma⟩
   · exact (hsep a (hW't ha) _ (hW't hma) m (Finset.mem_Icc.2 ⟨by omega, hmk⟩) rfl).elim
 
-/-- **`ℤ`-transitivity implies forward transitivity.** On a Hausdorff space without isolated
-points, a homeomorphism whose `ℤ`-action is topologically transitive is forward transitive. -/
+/-- *$`\mathbb{Z}`-transitivity implies forward transitivity.* On a Hausdorff space without isolated
+points, a homeomorphism whose $`\mathbb{Z}`-action is topologically transitive is forward
+transitive. -/
 theorem isTopologicallyTransitive_iterateMulAct_of_zpowers [T2Space X] [∀ x : X, (𝓝[≠] x).NeBot]
     (T : X ≃ₜ X) [h : IsTopologicallyTransitive (Subgroup.zpowers T) X] :
     IsTopologicallyTransitive (IterateMulAct ⇑T) X := by
@@ -281,7 +291,7 @@ theorem isTopologicallyTransitive_iterateMulAct_of_zpowers [T2Space X] [∀ x : 
   exact hmw
 
 /-- On a second-countable space, the points whose forward and backward orbits under a
-homeomorphism `T` are both dense form a `G_δ` set. -/
+homeomorphism {lean}`T` are both dense form a $`G_{\delta}` set. -/
 theorem isGδ_setOf_dense_range_iterate_and_symm [SecondCountableTopology X] (T : X ≃ₜ X) :
     IsGδ {x : X | Dense (range fun n : ℕ ↦ T^[n] x) ∧ Dense (range fun n : ℕ ↦ T.symm^[n] x)} := by
   have h₁ := isGδ_setOf_dense_orbit (IterateMulAct ⇑T) (X := X)
@@ -291,9 +301,9 @@ theorem isGδ_setOf_dense_range_iterate_and_symm [SecondCountableTopology X] (T 
 
 variable [T1Space X] [∀ x : X, (𝓝[≠] x).NeBot] [SecondCountableTopology X] [BaireSpace X]
 
-/-- `ℤ`-transitivity implies forward transitivity on a second-countable Baire `T₁` space without
-isolated points. This covers the non-Hausdorff second-countable Baire `T₁` spaces without isolated
-points, which `isTopologicallyTransitive_iterateMulAct_of_zpowers` does not. -/
+/-- $`\mathbb{Z}`-transitivity implies forward transitivity on a second-countable Baire $`T_1` space
+without isolated points. This covers the non-Hausdorff second-countable Baire $`T_1` spaces without
+isolated points, which {name}`isTopologicallyTransitive_iterateMulAct_of_zpowers` does not. -/
 theorem isTopologicallyTransitive_iterateMulAct_of_zpowers_of_baire (T : X ≃ₜ X)
     [h : IsTopologicallyTransitive (Subgroup.zpowers T) X] :
     IsTopologicallyTransitive (IterateMulAct ⇑T) X := by
@@ -325,10 +335,11 @@ theorem isTopologicallyTransitive_iterateMulAct_of_zpowers_of_baire (T : X ≃�
     have : -n ≤ a := ha (by rwa [mem_ofPred_eq, hsymm])
     omega
 
-/-- **Points with dense forward and backward orbits.** On a second-countable Baire `T₁` space
-without isolated points, if the `ℤ`-action of a homeomorphism `T` is topologically transitive,
-the points whose forward and backward orbits are both dense form a residual set. Together with
-`isGδ_setOf_dense_range_iterate_and_symm` and `dense_of_mem_residual`, they form a dense `G_δ`. -/
+/-- *Points with dense forward and backward orbits.* On a second-countable Baire $`T_1` space
+without isolated points, if the $`\mathbb{Z}`-action of a homeomorphism {lean}`T` is topologically
+transitive, the points whose forward and backward orbits are both dense form a residual set.
+Together with {name}`isGδ_setOf_dense_range_iterate_and_symm` and {name}`dense_of_mem_residual`,
+they form a dense $`G_{\delta}`. -/
 theorem setOf_dense_range_iterate_and_symm_mem_residual (T : X ≃ₜ X)
     [IsTopologicallyTransitive (Subgroup.zpowers T) X] :
     {x : X | Dense (range fun n : ℕ ↦ T^[n] x) ∧ Dense (range fun n : ℕ ↦ T.symm^[n] x)} ∈
@@ -340,10 +351,10 @@ theorem setOf_dense_range_iterate_and_symm_mem_residual (T : X ≃ₜ X)
   simp only [orbit_iterateMulAct, Function.forwardOrbit_def] at h₁ h₂
   exact inter_mem h₁ h₂
 
-/-- **Transitivity of a homeomorphism through dense orbits.** On a nonempty second-countable Baire
-`T₁` space without isolated points, such as a nonempty compact metric space without isolated
-points, the `ℤ`-action of a homeomorphism `T` is topologically transitive exactly when some point
-has dense forward and backward orbits. -/
+/-- *Transitivity of a homeomorphism through dense orbits.* On a nonempty second-countable Baire
+$`T_1` space without isolated points, such as a nonempty compact metric space without isolated
+points, the $`\mathbb{Z}`-action of a homeomorphism {lean}`T` is topologically transitive exactly
+when some point has dense forward and backward orbits. -/
 theorem isTopologicallyTransitive_zpowers_iff_exists_dense_range_iterate_and_symm [Nonempty X]
     (T : X ≃ₜ X) :
     IsTopologicallyTransitive (Subgroup.zpowers T) X ↔

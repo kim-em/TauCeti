@@ -7,15 +7,18 @@ module
 
 public import TauCeti.Analysis.CStarAlgebra.Matrix.Trace.Basic
 public import TauCeti.Analysis.CStarAlgebra.TracePairing.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Checks for the trace pairing of the normalized trace of `Mₙ(ℂ)`
+# Checks for the trace pairing of the normalized trace of $`M_n(\mathbb{C})`
 
-Take `A = Mₙ(ℂ)`, `n ≥ 1`, with its normalized trace `τ = tr / n`, a tracial state. The
-rank-one projection `e₀₀ = CStarMatrix.matrixUnit 0 0` of `A`, a `1 × 1` matrix over `A`, pairs
-to `1 / n`, while the identity of `M_k(A)` pairs to `k`:
-the pairing uses the unnormalized matrix trace over `A`, so the size `k` of the matrix over `A` is
-not divided out, only the normalization of `τ` on `A` itself.
+Take $`A = M_n(\mathbb{C})`, $`n \ge 1`, with its normalized trace $`\tau = tr / n`, a tracial
+state. The rank-one projection {forward_lean}`e₀₀ = CStarMatrix.matrixUnit 0 0` of $`A`, a
+$`1 \times 1` matrix over $`A`, pairs to $`1 / n`, while the identity of $`M_k(A)` pairs to $`k`:
+the pairing uses the unnormalized matrix trace over $`A`, so the size $`k` of the matrix over $`A`
+is not divided out, only the normalization of $`\tau` on $`A` itself.
 -/
 
 public section
@@ -27,7 +30,8 @@ namespace TauCeti.NormalizedTracePairingExample
 
 variable (n : ℕ)
 
-/-- The normalized trace `tr / n` of `Mₙ(ℂ)` as a positive tracial functional. -/
+/-- The normalized trace $`\operatorname{tr} / n` of $`M_n(\mathbb{C})` as a positive tracial
+functional. -/
 noncomputable def normalizedTrace : PositiveTracialFunctional (CStarMatrix (Fin n) (Fin n) ℂ) :=
   .ofMapMulComm (CStarMatrix.normalizedTrace (n := Fin n)) CStarMatrix.normalizedTrace_mul_comm
 
@@ -38,8 +42,8 @@ theorem normalizedTrace_apply (x : CStarMatrix (Fin n) (Fin n) ℂ) :
 
 variable [NeZero n]
 
-/-- The rank-one projection `e₀₀ = CStarMatrix.matrixUnit 0 0`, written as a `1 × 1` matrix over
-`Mₙ(ℂ)`, is a projection. -/
+/-- The rank-one projection {forward_lean}`e₀₀ = CStarMatrix.matrixUnit 0 0`, written as a
+$`1 \times 1` matrix over $`M_n(\mathbb{C})`, is a projection. -/
 theorem isStarProjection_of_matrixUnit :
     IsStarProjection (of fun (_ _ : Fin 1) ↦ CStarMatrix.matrixUnit (0 : Fin n) 0) := by
   have h := CStarMatrix.isStarProjection_matrixUnit (0 : Fin n)
@@ -49,7 +53,7 @@ theorem isStarProjection_of_matrixUnit :
   · ext i j
     simp [h.isSelfAdjoint.star_eq]
 
-/-- The rank-one projection `e₀₀` pairs to `1 / n` under the normalized trace. -/
+/-- The rank-one projection $`e_{00}` pairs to $`1 / n` under the normalized trace. -/
 theorem normalizedTrace_kZeroPairing_of_mk_matrixUnit :
     (normalizedTrace n).kZeroPairing
       (GrothendieckAddGroup.of (ProjectionMonoid.mk _ (isStarProjection_of_matrixUnit n))) =
@@ -57,7 +61,7 @@ theorem normalizedTrace_kZeroPairing_of_mk_matrixUnit :
   rw [PositiveTracialFunctional.kZeroPairing_of_mk]
   simp [CStarMatrix.normalizedTrace_matrixUnit]
 
-/-- The identity of `M_k(Mₙ(ℂ))` pairs to `k` under the normalized trace. -/
+/-- The identity of $`M_k(M_n(\mathbb{C}))` pairs to {lean}`k` under the normalized trace. -/
 theorem normalizedTrace_kZeroPairing_of_mk_one (k : ℕ) :
     (normalizedTrace n).kZeroPairing (GrothendieckAddGroup.of
       (ProjectionMonoid.mk (1 : Matrix (Fin k) (Fin k) (CStarMatrix (Fin n) (Fin n) ℂ))

@@ -9,14 +9,16 @@ public import TauCeti.Analysis.Complex.Pompeiu.Sobolev.Comparison
 public import TauCeti.Analysis.Complex.Pompeiu.Disc.Lp
 public import Mathlib.Tactic.NormNum
 
+set_option doc.verso true
+
 /-!
 # Disc indicators, product norms and degenerate Cauchy graphs
 
-The unit-disc indicator has a Cauchy integral equal to `conj w` inside the disc and `w⁻¹`
-outside. Its bounded-disc Sobolev graph is defined at every finite `1 < p < ∞`, whereas
-its Cauchy integral is not globally `Lᵖ` when `p ≤ 2`. Its Beurling field has zero interior
-and the negative reciprocal-square tail. The examples instantiate the constructed operators
-at `p = 4/3, 2, 3` and separate a.e. graph representatives from pointwise integral formulas.
+The unit-disc indicator has a Cauchy integral equal to $`\operatorname{conj}(w)` inside the disc and
+$`w^{-1}` outside. Its bounded-disc Sobolev graph is defined at every finite $`1 < p < \infty`,
+whereas its Cauchy integral is not globally $`L^p` when $`p \le 2`. Its Beurling field has zero
+interior and the negative reciprocal-square tail. The examples instantiate the constructed operators
+at $`p = 4/3, 2, 3` and separate a.e. graph representatives from pointwise integral formulas.
 
 The product target retains its sup norm and two nonzero complex coefficients through a constant
 frame change and continuous parameter families. Empty coefficient indices and zero input/output
@@ -96,7 +98,7 @@ theorem indicator_beurling (hp : 1 < p) (hp_top : p ≠ ∞) :
   rw [hj, fderiv_eq_wirtingerPartsCLM] at hD
   exact (wirtingerPartsCLM_inj.mp hD).1.trans (by simpa [f] using hw)
 
-/-- The nonzero scalar Cauchy transform is not globally `Lᵖ` at the lower test exponents. -/
+/-- The nonzero scalar Cauchy transform is not globally $`L^p` at the lower test exponents. -/
 theorem indicator_not_global (q : ℝ≥0∞) (hq : q ≠ 0) (hq_top : q ≠ ∞)
     (hq2 : q.toReal ≤ 2) : ¬ MemLp (cauchyTransform (discDatum (1 : ℂ))) q volume := by
   have hT : cauchyTransform (discDatum (1 : ℂ)) =

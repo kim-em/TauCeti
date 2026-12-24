@@ -10,15 +10,18 @@ public import TauCeti.Analysis.ODE.RungeKutta.ANStability
 public import TauCeti.Examples.Analysis.ODE.RungeKutta.AlgebraicStability
 import Mathlib.Tactic.FieldSimp
 
+set_option doc.verso true
+
 /-!
 # Checks for AN- and BN-stability
 
-* The implicit Euler tableau `TauCeti.implicitEuler`, with `A = (1)`, `b = (1)`, `c = (1)`, is
-  algebraically stable (`TauCeti.Examples.ButcherTableau.implicitEuler_isAlgebraicallyStable`), so
-  it is AN-stable and BN-stable.
-* Distinct nodes are needed in `TauCeti.ButcherTableau.isAlgebraicallyStable_of_isANStable`: the
-  tableau `A = 1`, `b = (2, -1)`, `c = (1, 1)` has `K(z, z) = 1 / (1 - z)`, so it is AN-stable,
-  but it is not algebraically stable since `b 1 < 0`.
+* The implicit Euler tableau {name}`TauCeti.implicitEuler`, with $`A = (1)`, $`b = (1)`, $`c = (1)`,
+  is algebraically stable
+  ({name}`TauCeti.Examples.ButcherTableau.implicitEuler_isAlgebraicallyStable`), so it is AN-stable
+  and BN-stable.
+* Distinct nodes are needed in {name}`TauCeti.ButcherTableau.isAlgebraicallyStable_of_isANStable`:
+  the tableau $`A = 1`, $`b = (2, -1)`, $`c = (1, 1)` has $`K(z, z) = 1 / (1 - z)`, so it is
+  AN-stable, but it is not algebraically stable since $`b_1 < 0`.
 -/
 
 public section
@@ -27,7 +30,7 @@ namespace TauCeti.Examples.ButcherTableau
 
 open TauCeti TauCeti.ButcherTableau Matrix
 
-/-! ### The implicit Euler method -/
+/-! ## The implicit Euler method -/
 
 /-- The implicit Euler tableau is AN-stable. -/
 theorem implicitEuler_isANStable : implicitEuler.IsANStable :=
@@ -39,17 +42,17 @@ theorem implicitEuler_isBNStable : implicitEuler.IsBNStable :=
 
 /-! ### Distinct nodes are needed -/
 
-/-- The tableau `A = 1`, `b = (2, -1)`, `c = (1, 1)`: two copies of the implicit Euler stage
-with weights `2` and `-1`. -/
+/-- The tableau $`A = 1`, $`b = (2, -1)`, $`c = (1, 1)`: two copies of the implicit Euler stage
+with weights $`2` and $`-1`. -/
 noncomputable def repeatedNode : ButcherTableau 2 :=
   ⟨!![1, 0; 0, 1], ![2, -1], ![1, 1]⟩
 
-/-- `repeatedNode` is not algebraically stable: its second weight is negative. -/
+/-- {name}`repeatedNode` is not algebraically stable: its second weight is negative. -/
 theorem not_isAlgebraicallyStable_repeatedNode : ¬repeatedNode.IsAlgebraicallyStable :=
   fun h ↦ by have := h.weights_nonneg 1; norm_num [repeatedNode] at this
 
-/-- `repeatedNode` is AN-stable: at admissible `z = (w, w)`, `K = 1 / (1 - w)` and
-`‖1 - w‖ ≥ Re (1 - w) ≥ 1`. -/
+/-- {name}`repeatedNode` is AN-stable: at admissible $`z = (w, w)`, $`K = 1 / (1 - w)` and
+$`\|1 - w\| \ge \operatorname{Re} (1 - w) \ge 1`. -/
 theorem isANStable_repeatedNode : repeatedNode.IsANStable := by
   refine isANStable_iff.mpr fun z hz hc hdet ↦ ?_
   have hzw : z 1 = z 0 := hc 1 0 (by simp [repeatedNode])

@@ -7,13 +7,16 @@ module
 
 public import TauCeti.AlgebraicGeometry.AlgebraicSpace.Presentation
 
+set_option doc.verso true
+
 /-!
 # The presentation of a scheme by its identity atlas
 
-For a scheme `X`, the identity of its functor of points is an étale atlas. The scheme
-`R = X ×_X X` representing its kernel pair has equal projections to `X`, and they are
-isomorphisms: the presentation of `X` given by `spacePresentation` is `(X, Δ)`, and the quotient
-sheaf of this relation is the functor of points of `X`.
+For a scheme $`X`, the identity of its functor of points is an étale atlas. The scheme
+$`R = X \times_X X` representing its kernel pair has equal projections to $`X`, and they are
+isomorphisms: the presentation of $`X` given by
+{name}`TauCeti.AlgebraicGeometry.Spaces.spacePresentation` is $`(X, \Delta)`, and the quotient sheaf
+of this relation is the functor of points of $`X`.
 -/
 
 public section
@@ -36,12 +39,13 @@ theorem fst'_eq_snd :
   Functor.relativelyRepresentable.fst'_self_eq_snd_of_mono _
 
 /-- The projections of the relation of the identity atlas are isomorphisms, so the relation is
-the diagonal of `X`. -/
+the diagonal of {lean}`X`. -/
 theorem isIso_snd :
     IsIso ((etaleAtlas_id X).relativelyRepresentable.snd (𝟙 (yoneda.obj X))) :=
   Functor.relativelyRepresentable.isIso_snd_self_of_mono _
 
-/-- The quotient sheaf of the relation of the identity atlas is the functor of points of `X`. -/
+/-- The quotient sheaf of the relation of the identity atlas is the functor of points of {lean}`X`.
+-/
 noncomputable def quotientSheafIso :
     quotientSheaf ((etaleAtlas_id X).relativelyRepresentable.snd (𝟙 (yoneda.obj X)))
         ((etaleAtlas_id X).relativelyRepresentable.fst' (𝟙 (yoneda.obj X))) ≅

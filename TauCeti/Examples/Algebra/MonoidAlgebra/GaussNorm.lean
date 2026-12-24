@@ -12,14 +12,16 @@ import TauCeti.Algebra.Group.Hom.Instances
 import TauCeti.Algebra.Group.UniqueProds.Submonoid
 import TauCeti.Algebra.Group.UniqueProds.TorsionFree
 
+set_option doc.verso true
+
 /-!
 # Gauss norms on toric chart algebras and on a group algebra with torsion
 
-On the monoid algebra `K[σ^∨ ∩ M]` of the dual semigroup of a toric cone, the Gauss norm of a
-nonarchimedean absolute value is multiplicative: the dual semigroup is a submonoid of the
+On the monoid algebra $`K[\sigma^\vee \cap M]` of the dual semigroup of a toric cone, the Gauss norm
+of a nonarchimedean absolute value is multiplicative: the dual semigroup is a submonoid of the
 torsion-free character lattice, so it has unique sums. Torsion in the exponents breaks this: in
-`K[ℤ/2]` the product `(1 + χ) * (1 - χ) = 1 - χ²` vanishes although both factors have Gauss
-norm `1`.
+$`K[\mathbb{Z}/2]` the product $`(1 + \chi) \cdot (1 - \chi) = 1 - \chi^2` vanishes although both
+factors have Gauss norm $`1`.
 -/
 
 public section
@@ -37,8 +39,9 @@ example {N V K : Type*} [AddCommGroup N] [AddCommGroup V] [Module ℝ V] {i : N 
     gaussNorm v (f * g) = gaussNorm v f * gaussNorm v g :=
   gaussNorm_mul hna f g
 
-/-- In `K[ℤ/2]` both `1 + χ` and `1 - χ` have Gauss norm `1`, but their product is `0`, so the
-unique-sums hypothesis of `AddMonoidAlgebra.gaussNorm_mul` cannot be dropped. -/
+/-- In $`K[\mathbb{Z}/2]` both $`1 + \chi` and $`1 - \chi` have Gauss norm $`1`, but their product
+is $`0`, so the unique-sums hypothesis of {name}`AddMonoidAlgebra.gaussNorm_mul` cannot be dropped.
+-/
 theorem gaussNorm_mul_ne_zmod_two {K : Type*} [Field K] (v : AbsoluteValue K ℝ) :
     gaussNorm v ((single 0 1 + single 1 1 : AddMonoidAlgebra K (ZMod 2)) *
         (single 0 1 - single 1 1)) = 0 ∧

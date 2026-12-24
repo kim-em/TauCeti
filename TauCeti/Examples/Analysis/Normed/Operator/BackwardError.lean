@@ -7,12 +7,14 @@ module
 
 import TauCeti.Analysis.Normed.Operator.BackwardError
 
+set_option doc.verso true
+
 /-!
 # Checks for the normwise backward error
 
-We test `ContinuousLinearMap.isLeast_normwise_backwardError` on the identity of `ℝ`, show that
-its hypothesis on a zero denominator is needed, compute the value `0` for `α = β = 0` and
-`A y = b`, and compute the value for `y = 0`.
+We test {name}`ContinuousLinearMap.isLeast_normwise_backwardError` on the identity of $`\mathbb{R}`,
+show that its hypothesis on a zero denominator is needed, compute the value $`0` for
+$`\alpha = \beta = 0` and $`A y = b`, and compute the value for $`y = 0`.
 -/
 
 namespace ContinuousLinearMap

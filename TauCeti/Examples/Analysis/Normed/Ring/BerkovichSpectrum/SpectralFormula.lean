@@ -12,42 +12,52 @@ public import TauCeti.Analysis.Normed.Ring.BerkovichSpectrum.SpectralFormula
 public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Basic
 
 import TauCeti.Algebra.TrivSqZeroExt.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Concrete Berkovich spectra and checks for Berkovich's spectral formula
 
-We instantiate `TauCeti.Spectrum` and Berkovich's spectral formula on concrete normed rings:
+We instantiate {name}`TauCeti.Spectrum` and Berkovich's spectral formula on concrete normed rings:
 
-* **`p`-adic numbers `ℚ_[p]`:** the Berkovich spectrum is a singleton whose unique point evaluates
-  every `x : ℚ_[p]` to its `p`-adic norm `‖x‖`, and `smoothingFun (normRingSeminorm ℚ_[p]) x = ‖x‖`.
-* **Multivariate Tate algebras `K⟨X_σ⟩` at unit polyradius:** over any ultrametric normed
-  commutative ring `K` with multiplicative normalized norm (in particular any nonarchimedean normed
-  field), the Gauss norm defines the greatest point `Spectrum.normPoint` of the Berkovich
-  spectrum, attaining `sSup {x f | x} = smoothingFun (normRingSeminorm _) f = ‖f‖` for every
-  restricted series `f`.
-* **Trivial square-zero extensions and dual numbers `K[ε]/(ε²)`:** for both Mathlib's `ℓ¹` norm on
-  `DualNumber K` and the ultrametric maximum norm on `TauCeti.MaxDualNumber K`, projection to `K`
-  induces a homeomorphism of Berkovich spectra. Over a normed field `K`, the generator `ε` has
-  `‖ε‖ = 1` while `smoothingFun (normRingSeminorm _) ε = sSup {x ε | x} = 0`, `‖ε * ε‖ ≠ ‖ε‖ * ‖ε‖`,
-  and the ambient norm does not belong to `Spectrum`.
-* **Boundary cases, negative control, and functoriality:** emptiness on the zero ring `PUnit`,
-  vanishing on square-zero elements, failure of the constant-`1` map (which preserves `1` and `*`
-  and satisfies subadditivity) to define a `MulRingSeminorm` because `map_zero` fails, and
-  contravariant pullback identities.
+* *$`p`-adic numbers $`\mathbb{Q}_p`:* the Berkovich spectrum is a singleton whose unique point
+  evaluates every $`x : \mathbb{Q}_p` to its $`p`-adic norm $`\|x\|`, and
+  $`\operatorname{smoothingFun}(\operatorname{normRingSeminorm}(\mathbb{Q}_p))(x) = \|x\|`.
+* *Multivariate Tate algebras $`K\langle X_{\sigma}\rangle` at unit polyradius:* over any
+  ultrametric normed commutative ring $`K` with multiplicative normalized norm (in particular any
+  nonarchimedean normed field), the Gauss norm defines the greatest point
+  {name (full := TauCeti.Spectrum.normPoint)}`Spectrum.normPoint` of the Berkovich spectrum,
+  attaining
+  $`\sup\{x(f) \mid x\} = \operatorname{smoothingFun}(\operatorname{normRingSeminorm}(\_))(f) = \|f\|`
+  for every restricted series $`f`.
+* *Trivial square-zero extensions and dual numbers $`K[\varepsilon]/(\varepsilon^2)`:* for both
+  Mathlib's $`\mathcal{l}^1` norm on {forward_lean}`DualNumber K` and the ultrametric maximum norm
+  on {forward_lean}`TauCeti.MaxDualNumber K`, projection to $`K` induces a homeomorphism of
+  Berkovich spectra. Over a normed field $`K`, the generator $`\varepsilon` has
+  $`\|\varepsilon\| = 1` while
+  $`\operatorname{smoothingFun}(\operatorname{normRingSeminorm}(\_))(\varepsilon) = \sup\{x(\varepsilon) \mid x\} = 0`,
+  $`\|\varepsilon \cdot \varepsilon\| \ne \|\varepsilon\| \cdot \|\varepsilon\|`, and the ambient
+  norm does not belong to {forward_lean (ns := TauCeti.Spectrum.Examples)}`Spectrum`.
+* *Boundary cases, negative control, and functoriality:* emptiness on the zero ring {name}`PUnit`,
+  vanishing on square-zero elements, failure of the constant-$`1` map (which preserves $`1` and $`*`
+  and satisfies subadditivity) to define a {name}`MulRingSeminorm` because {name}`map_zero` fails,
+  and contravariant pullback identities.
 -/
 
 public section
 
 namespace TauCeti.Spectrum.Examples
 
-/-! ### `p`-adic numbers `ℚ_[p]` -/
+/-! ## $`p`-adic numbers $`\mathbb{Q}_p` -/
 
 section Padic
 
 variable (p : ℕ) [Fact p.Prime]
 
-/-- Every point of the Berkovich spectrum of `ℚ_[p]` is the `p`-adic norm, `Spectrum ℚ_[p]`
-has a unique point, and the spectral seminorm of `ℚ_[p]` equals the `p`-adic norm. -/
+/-- Every point of the Berkovich spectrum of $`\mathbb{Q}_p` is the {lean}`p`-adic norm,
+{lean}`Spectrum ℚ_[p]` has a unique point, and the spectral seminorm of $`\mathbb{Q}_p` equals the
+{lean}`p`-adic norm. -/
 theorem padic_spectrum (a : ℚ_[p]) :
     (∀ x : Spectrum ℚ_[p], x a = ‖a‖) ∧
       Nonempty (Unique (Spectrum ℚ_[p])) ∧
@@ -65,9 +75,9 @@ open _root_.MvPowerSeries
 
 variable {σ K : Type*} [NormedCommRing K] [IsUltrametricDist K] [NormMulClass K] [NormOneClass K]
 
-/-- On the unit-radius restricted power series ring `K⟨X_σ⟩`, the Gauss norm defines the top point
-of the Berkovich spectrum, and both the spectral seminorm and the supremum over the Berkovich
-spectrum equal the Gauss norm on every series `f`. -/
+/-- On the unit-radius restricted power series ring $`K\langle X_{\sigma}\rangle`, the Gauss norm
+defines the top point of the Berkovich spectrum, and both the spectral seminorm and the supremum
+over the Berkovich spectrum equal the Gauss norm on every series {lean}`f`. -/
 theorem gaussNorm_point_tateAlgebra
     (f : IsRestricted.subring (R := K) (fun _ : σ ↦ 1)) :
     let T := IsRestricted.subring (R := K) (fun _ : σ ↦ 1)
@@ -112,15 +122,16 @@ private noncomputable def trivSqZeroExtHomeomorph (R M : Type*) [SeminormedRing 
     (fun r ↦ by simp)
     (fun y ↦ by simpa using TrivSqZeroExt.isNilpotent_sub_inl_fst y)
 
-/-- Over a normed division ring `K`, the Berkovich spectrum of `DualNumber K` has a unique
-point. -/
+/-- Over a normed division ring {lean}`K`, the Berkovich spectrum of {lean}`DualNumber K` has a
+unique point. -/
 theorem unique_dualNumber (K : Type*) [NormedDivisionRing K] :
     Nonempty (Unique (Spectrum (DualNumber K))) :=
   ⟨(trivSqZeroExtHomeomorph K K).toEquiv.unique⟩
 
-/-- Over any normed field `K`, the square-zero generator `ε` of `DualNumber K` has norm `1` while
-both its spectral seminorm and its supremum over `Spectrum (DualNumber K)` vanish, the norm
-is not multiplicative at `ε`, and no point of `Spectrum (DualNumber K)` equals the norm. -/
+/-- Over any normed field {lean}`K`, the square-zero generator $`\varepsilon` of
+{lean}`DualNumber K` has norm $`1` while both its spectral seminorm and its supremum over
+{lean}`Spectrum (DualNumber K)` vanish, the norm is not multiplicative at $`\varepsilon`, and no
+point of {lean}`Spectrum (DualNumber K)` equals the norm. -/
 theorem dualNumber_eps_checks (K : Type*) [NormedField K] :
     let ε : DualNumber K := DualNumber.eps
     ‖ε‖ = 1 ∧
@@ -147,9 +158,10 @@ private noncomputable def maxDualNumberHomeomorph (K : Type*) [NormedCommRing K]
     MaxDualNumber.fstHom_inlHom
     MaxDualNumber.isNilpotent_sub_inlHom_fstHom
 
-/-- Over an ultrametric normed field `K`, the ultrametric dual numbers `MaxDualNumber K` have a
-singleton Berkovich spectrum, while `MaxDualNumber.eps` has norm `1`, spectral seminorm `0`, and
-shows that the ambient ultrametric norm does not lie in `Spectrum (MaxDualNumber K)`. -/
+/-- Over an ultrametric normed field {lean}`K`, the ultrametric dual numbers {lean}`MaxDualNumber K`
+have a singleton Berkovich spectrum, while {name}`MaxDualNumber.eps` has norm $`1`, spectral
+seminorm $`0`, and shows that the ambient ultrametric norm does not lie in
+{lean}`Spectrum (MaxDualNumber K)`. -/
 theorem maxDualNumber_eps_checks (K : Type*) [NormedField K] [IsUltrametricDist K] :
     let ε : MaxDualNumber K := MaxDualNumber.eps
     Nonempty (Unique (Spectrum (MaxDualNumber K))) ∧
@@ -165,8 +177,8 @@ end MaxDualNumber
 
 /-! ### Boundary cases, negative control, and functoriality checks -/
 
-/-- On the zero ring `PUnit`, `Spectrum PUnit` is empty and both sides of Berkovich's spectral
-formula evaluate to `0`. -/
+/-- On the zero ring {name}`PUnit`, {lean}`Spectrum PUnit` is empty and both sides of Berkovich's
+spectral formula evaluate to $`0`. -/
 theorem punit_spectrum_empty (a : PUnit) :
     IsEmpty (Spectrum PUnit) ∧
       smoothingFun (normRingSeminorm PUnit) a = 0 ∧
@@ -176,7 +188,7 @@ theorem punit_spectrum_empty (a : PUnit) :
   exact ⟨inferInstance, (smoothingFun_eq_sSup a).trans hsup, hsup⟩
 
 /-- Every square-zero element vanishes under every point of the Berkovich spectrum, and over a
-commutative seminormed ring its supremum over the spectrum is `0`. -/
+commutative seminormed ring its supremum over the spectrum is $`0`. -/
 theorem sq_zero_apply_and_sSup_eq_zero {A : Type*} [SeminormedCommRing A] {a : A}
     (ha : a * a = 0) :
     (∀ x : Spectrum A, x a = 0) ∧
@@ -184,9 +196,9 @@ theorem sq_zero_apply_and_sSup_eq_zero {A : Type*} [SeminormedCommRing A] {a : A
   have hnil : IsNilpotent a := ⟨2, by rwa [sq]⟩
   exact ⟨fun x ↦ x.eq_zero_of_isNilpotent hnil, sSup_range_eval_eq_zero_of_isNilpotent hnil⟩
 
-/-- **Negative control (dropping `map_zero`).** On any ring `R`, the constant-`1` function
-`fun _ : R ↦ (1 : ℝ)` is nonnegative, even, subadditive, normalized (`f 1 = 1`), and
-multiplicative, yet is never a `MulRingSeminorm R` because `α 0 = 0 ≠ 1`. -/
+/-- *Negative control (dropping {name}`map_zero`).* On any ring {lean}`R`, the constant-$`1`
+function {lean}`fun _ : R ↦ (1 : ℝ)` is nonnegative, even, subadditive, normalized ($`f(1) = 1`),
+and multiplicative, yet is never a {lean}`MulRingSeminorm R` because $`\alpha 0 = 0 \ne 1`. -/
 theorem const_one_not_mulRingSeminorm (R : Type*) [NonAssocRing R] :
     let f : R → ℝ := fun _ ↦ 1
     f 1 = 1 ∧ (∀ x, 0 ≤ f x) ∧ (∀ x, f (-x) = f x) ∧
@@ -197,8 +209,8 @@ theorem const_one_not_mulRingSeminorm (R : Type*) [NonAssocRing R] :
   have h0 : α 0 = 1 := congrFun hα 0
   linarith [map_zero α]
 
-/-- Pullback along bounded ring homomorphisms preserves `0` and `1`, acts as the identity on
-`RingHom.id`, and composes contravariantly. -/
+/-- Pullback along bounded ring homomorphisms preserves $`0` and $`1`, acts as the identity on
+{name}`RingHom.id`, and composes contravariantly. -/
 theorem comap_checks {A B C : Type*} [SeminormedRing A] [SeminormedRing B] [SeminormedRing C]
     (φ : A →+* B) (hφ : φ.IsBounded) (ψ : B →+* C) (hψ : ψ.IsBounded)
     (x : Spectrum A) (y : Spectrum B) (z : Spectrum C) :

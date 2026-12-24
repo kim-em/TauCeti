@@ -8,6 +8,8 @@ module
 import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.InvariantDifferential
 import TauCeti.LinearAlgebra.PiTensorProduct.Basis.Basic
 
+set_option doc.verso true
+
 /-!
 # Doubling the frame of the invariant differential
 

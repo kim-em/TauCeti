@@ -6,15 +6,18 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.ODE.DiracSystem.Scattering.Concatenation.Limit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for the concatenation law of the infinite-time scattering data
 
-If `q` vanishes almost everywhere after time `s ≥ 0`, the tail potential `q(s + ·)` has
-reflection ratio `ρ₂ = 0`, and the concatenation law gives back `ρ(∞, z) = ρ(s, z)` and
-`a(∞, z) = a₂(∞, z) a(s, z)` on the upper half-plane
-(`TauCeti.Examples.DiracConcatenationLimit.diracScatteringRhoLimit_eq_of_ae_eq_zero`,
-`TauCeti.Examples.DiracConcatenationLimit.diracScatteringALimit_eq_of_ae_eq_zero`).
+If $`q` vanishes almost everywhere after time $`s \ge 0`, the tail potential $`q(s + \cdot)` has
+reflection ratio $`\rho_2 = 0`, and the concatenation law gives back $`\rho(\infty, z) = \rho(s, z)`
+and $`a(\infty, z) = a_2(\infty, z) a(s, z)` on the upper half-plane
+({forward}`TauCeti.Examples.DiracConcatenationLimit.diracScatteringRhoLimit_eq_of_ae_eq_zero`,
+{forward}`TauCeti.Examples.DiracConcatenationLimit.diracScatteringALimit_eq_of_ae_eq_zero`).
 -/
 
 public section
@@ -25,8 +28,8 @@ namespace TauCeti.Examples.DiracConcatenationLimit
 
 variable {q : ℝ → ℂ} {s : ℝ} {z : ℂ}
 
-/-- If `q` vanishes almost everywhere after time `s`, the tail potential `q(s + ·)` has
-infinite-time reflection ratio `0` on the closed upper half-plane. -/
+/-- If {lean}`q` vanishes almost everywhere after time {lean}`s`, the tail potential $`q(s + \cdot)`
+has infinite-time reflection ratio $`0` on the closed upper half-plane. -/
 theorem diracScatteringRhoLimit_tail_eq_zero (hz : 0 ≤ z.im)
     (h0 : ∀ᵐ u ∂volume.restrict (Ioi s), q u = 0) :
     diracScatteringRhoLimit (fun u ↦ q (s + u)) z = 0 := by
@@ -44,14 +47,14 @@ variable (hq : MemLp q 2 (volume.restrict (Ici 0))) (hs : 0 ≤ s) (hz : 0 < z.i
   (h0 : ∀ᵐ u ∂volume.restrict (Ioi s), q u = 0)
 include hq hs hz h0
 
-/-- Zero tail: the concatenation law gives `ρ(∞, z) = ρ(s, z)`. -/
+/-- Zero tail: the concatenation law gives $`\rho(\infty, z) = \rho(s, z)`. -/
 theorem diracScatteringRhoLimit_eq_of_ae_eq_zero :
     diracScatteringRhoLimit q z = diracScatteringRho q s z := by
   rw [diracScatteringRhoLimit_eq_add_div hq hs hz,
     diracScatteringRhoLimit_tail_eq_zero hz.le h0]
   simp
 
-/-- Zero tail: the concatenation law gives `a(∞, z) = a₂(∞, z) a(s, z)`. -/
+/-- Zero tail: the concatenation law gives $`a(\infty, z) = a_2(\infty, z) a(s, z)`. -/
 theorem diracScatteringALimit_eq_of_ae_eq_zero :
     diracScatteringALimit q z =
       diracScatteringALimit (fun u ↦ q (s + u)) z * diracScatteringA q s z := by

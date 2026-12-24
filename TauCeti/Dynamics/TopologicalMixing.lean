@@ -24,7 +24,7 @@ $`\mathbb{N}`-action {forward_lean}`IterateMulAct T` of its iterates.
 
 ## Main definitions
 
-* `TauCeti.IsTopologicallyMixing T` — $`T` is topologically mixing.
+* {forward_lean}`TauCeti.IsTopologicallyMixing T` — $`T` is topologically mixing.
 
 ## Main results
 

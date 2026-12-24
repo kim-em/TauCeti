@@ -7,42 +7,46 @@ module
 
 public import TauCeti.Analysis.ODE.NonlinearCaratheodory.Ball
 import Mathlib.Analysis.Complex.ExponentialBounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for the local nonlinear Carathéodory theorem
 
 Checks for the nonlinear Carathéodory theorem on a ball
-(`TauCeti.exists_continuousOn_mapsTo_closedBall_forall_mem_Icc_eq_picard`,
-`TauCeti.eqOn_of_mapsTo_closedBall_of_forall_mem_Icc_eq_picard`,
-`TauCeti.mapsTo_closedBall_of_forall_mem_Icc_eq_picard`).
+({name}`TauCeti.exists_continuousOn_mapsTo_closedBall_forall_mem_Icc_eq_picard`,
+{name}`TauCeti.eqOn_of_mapsTo_closedBall_of_forall_mem_Icc_eq_picard`,
+{name}`TauCeti.mapsTo_closedBall_of_forall_mem_Icc_eq_picard`).
 
-* **Agreement with Mathlib.** For a field satisfying `IsPicardLindelof` with a constant Lipschitz
-  bound, the solutions with values in the ball are Mathlib's solution, provided that solution also
-  takes values in the ball
-  (`TauCeti.Examples.NonlinearCaratheodoryLocal.eqOn_of_isPicardLindelof`).
-* **A global Lipschitz bound is needed for the global statement.** The field `F(t, x) = x²` from
-  `x₀ = 1` at `t₀ = 0` has the solution `1/(1 − t)` on `[0, 1)`
-  (`TauCeti.Examples.NonlinearCaratheodoryLocal.inv_one_sub_eq_picard_sq`), which leaves every ball
-  before `t = 1` (`TauCeti.Examples.NonlinearCaratheodoryLocal.exists_lt_inv_one_sub`). On the
-  ball of radius `r = 1` about `1` the field is Lipschitz with `L = 2(1 + r) = 4`
-  (`TauCeti.Examples.NonlinearCaratheodoryLocal.lipschitzOnWith_sq`) and `|F(t, 1)| ≤ m = 1`, and
-  `τ = 1/10` satisfies `τ e^{4τ} < 1`
-  (`TauCeti.Examples.NonlinearCaratheodoryLocal.integral_mul_exp_integral_lt_one`). So the local
-  form applies on `[0, 1/10]`, and every solution there is `1/(1 − t)`
-  (`TauCeti.Examples.NonlinearCaratheodoryLocal.eqOn_inv_one_sub_of_picard_sq`), which indeed stays
-  in the ball.
-* **The local uniqueness clause needs the ball or the strict inequality.** Let `F(t, x) = 1` for
-  `t < 1` and `F(t, x) = 2 √(max (x − 1) 0)` for `t ≥ 1`, with `x₀ = 0`, `t₀ = 0` and `r = 1`. On
-  the ball `[−1, 1]` every `F(t, ·)` is constant, so Lipschitz with `L = 0`, and
-  `|F(t, 0)| ≤ m(t) = 1_{t < 1}`, so that `(∫₀² m) e⁰ = 1 = r`
-  (`TauCeti.Examples.NonlinearCaratheodoryLocal.integral_indicator_mul_exp_integral_eq_one`).
-  Both `min(t, 1)` and the curve equal to `t` on `[0, 1]` and to `1 + (t − 1)²` on `[1, 2]` solve
-  the equation on `[0, 2]`
-  (`TauCeti.Examples.NonlinearCaratheodoryLocal.min_eq_picard_switch`,
-  `TauCeti.Examples.NonlinearCaratheodoryLocal.escape_eq_picard_switch`); the second leaves the
-  ball (`TauCeti.Examples.NonlinearCaratheodoryLocal.escape_two_notMem_closedBall`). For `τ < 1`
-  the inequality is strict and `t` is the only solution on `[0, τ]`
-  (`TauCeti.Examples.NonlinearCaratheodoryLocal.eqOn_id_of_picard_switch`).
+* *Agreement with Mathlib.* For a field satisfying {name}`IsPicardLindelof` with a constant
+  Lipschitz bound, the solutions with values in the ball are Mathlib's solution, provided that
+  solution also takes values in the ball
+  ({forward}`TauCeti.Examples.NonlinearCaratheodoryLocal.eqOn_of_isPicardLindelof`).
+* *A global Lipschitz bound is needed for the global statement.* The field $`F(t, x) = x^2` from
+  $`x_0 = 1` at $`t_0 = 0` has the solution $`1/(1 - t)` on $`[0, 1)`
+  ({forward}`TauCeti.Examples.NonlinearCaratheodoryLocal.inv_one_sub_eq_picard_sq`), which leaves
+  every ball before $`t = 1`
+  ({forward}`TauCeti.Examples.NonlinearCaratheodoryLocal.exists_lt_inv_one_sub`). On the ball of
+  radius $`r = 1` about $`1` the field is Lipschitz with $`L = 2(1 + r) = 4`
+  ({forward}`TauCeti.Examples.NonlinearCaratheodoryLocal.lipschitzOnWith_sq`) and
+  $`|F(t, 1)| \le m = 1`, and $`\tau = 1/10` satisfies $`\tau e^{4\tau} < 1`
+  ({forward}`TauCeti.Examples.NonlinearCaratheodoryLocal.integral_mul_exp_integral_lt_one`). So the
+  local form applies on $`[0, 1/10]`, and every solution there is $`1/(1 - t)`
+  ({forward}`TauCeti.Examples.NonlinearCaratheodoryLocal.eqOn_inv_one_sub_of_picard_sq`), which
+  indeed stays in the ball.
+* *The local uniqueness clause needs the ball or the strict inequality.* Let $`F(t, x) = 1` for
+  $`t < 1` and $`F(t, x) = 2\sqrt{\max(x - 1, 0)}` for $`t \ge 1`, with $`x_0 = 0`, $`t_0 = 0` and
+  $`r = 1`. On the ball $`[-1, 1]` every $`F(t, \cdot)` is constant, so Lipschitz with $`L = 0`, and
+  $`|F(t, 0)| \le m(t) = 1_{t < 1}`, so that $`\left(\int_0^2 m\right) e^0 = 1 = r`
+  ({forward}`TauCeti.Examples.NonlinearCaratheodoryLocal.integral_indicator_mul_exp_integral_eq_one`).
+  Both $`\min(t, 1)` and the curve equal to $`t` on $`[0, 1]` and to $`1 + (t - 1)^2` on $`[1, 2]`
+  solve the equation on $`[0, 2]`
+  ({forward}`TauCeti.Examples.NonlinearCaratheodoryLocal.min_eq_picard_switch`,
+  {forward}`TauCeti.Examples.NonlinearCaratheodoryLocal.escape_eq_picard_switch`); the second leaves
+  the ball ({forward}`TauCeti.Examples.NonlinearCaratheodoryLocal.escape_two_notMem_closedBall`).
+  For $`\tau < 1` the inequality is strict and $`t` is the only solution on $`[0, \tau]`
+  ({forward}`TauCeti.Examples.NonlinearCaratheodoryLocal.eqOn_id_of_picard_switch`).
 -/
 
 public section
@@ -58,13 +62,15 @@ section PicardLindelof
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E] {f : ℝ → E → E}
   {tmin tmax : ℝ} {t₀ : Icc tmin tmax} {x₀ : E} {a r L K : ℝ≥0}
 
-/-- **Agreement with Mathlib's Picard–Lindelöf theorem.** Let `f` satisfy the hypotheses
-`IsPicardLindelof` on `[tmin, tmax]` from `t₀`, with the constant Lipschitz bound `K` on the ball
-of radius `a` about `x₀`, and let `α` be a solution of the initial value problem in Mathlib's sense
-(`α t₀ = x₀` and `α' = f(t, α)` on `[tmin, tmax]`, as given by
-`IsPicardLindelof.exists_eq_forall_mem_Icc_hasDerivWithinAt`) that moreover takes values in the
-ball. Then every curve continuous on `[tmin, tmax]` with values in the ball that solves the
-integral equation of the nonlinear Carathéodory theorem with `L = K` is `α`. -/
+/-- *Agreement with Mathlib's Picard–Lindelöf theorem.* Let {lean}`f` satisfy the hypotheses
+{name}`IsPicardLindelof` on {lean}`[tmin, tmax]` from {lean}`t₀`, with the constant Lipschitz bound
+{lean}`K` on the ball of radius {lean}`a` about {lean}`x₀`, and let {lean}`α` be a solution of the
+initial value problem in Mathlib's sense ({lean}`α t₀ = x₀` and $`\alpha' = f(t, \alpha)` on
+{lean}`[tmin, tmax]`, as given by
+{name (scope := "Mathlib.Analysis.ODE.ExistUnique")}`IsPicardLindelof.exists_eq_forall_mem_Icc_hasDerivWithinAt`)
+that moreover takes values in the ball. Then every curve continuous on {lean}`[tmin, tmax]` with
+values in the ball that solves the integral equation of the nonlinear Carathéodory theorem with
+$`L = K` is {lean}`α`. -/
 theorem eqOn_of_isPicardLindelof (hf : IsPicardLindelof f t₀ x₀ a r L K) {α : ℝ → E}
     (hα₀ : α t₀ = x₀)
     (hα : ∀ t ∈ Icc tmin tmax, HasDerivWithinAt α (f t (α t)) (Icc tmin tmax) t)
@@ -88,7 +94,7 @@ end PicardLindelof
 
 section Square
 
-/-- The curve `1/(1 − t)` solves `x t = 1 + ∫ s in 0..t, x(s)²` on `[0, 1)`. -/
+/-- The curve $`1/(1 - t)` solves $`x(t) = 1 + \int_0^t x(s)^2 \, ds` on $`[0, 1)`. -/
 theorem inv_one_sub_eq_picard_sq {t : ℝ} (ht : t ∈ Ico (0 : ℝ) 1) :
     (1 - t)⁻¹ = ODE.picard (fun _ x ↦ x ^ 2) 0 1 (fun s ↦ (1 - s)⁻¹) t := by
   rw [ODE.picard_apply]
@@ -103,7 +109,7 @@ theorem inv_one_sub_eq_picard_sq {t : ℝ} (ht : t ∈ Ico (0 : ℝ) 1) :
   rw [integral_eq_sub_of_hasDerivAt hderiv hcont.intervalIntegrable]
   simp
 
-/-- **The solution leaves every ball before `t = 1`.** -/
+/-- *The solution leaves every ball before $`t = 1`.* -/
 theorem exists_lt_inv_one_sub (R : ℝ) : ∃ t ∈ Ico (0 : ℝ) 1, R < (1 - t)⁻¹ := by
   set R' := max R 1
   refine ⟨1 - (R' + 1)⁻¹, ⟨?_, ?_⟩, ?_⟩
@@ -114,8 +120,8 @@ theorem exists_lt_inv_one_sub (R : ℝ) : ∃ t ∈ Ico (0 : ℝ) 1, R < (1 - t)
   · rw [sub_sub_cancel, inv_inv]
     linarith [le_max_left R 1]
 
-/-- On the ball of radius `1` about `1`, the field `x ↦ x²` is Lipschitz with constant
-`2 (1 + 1) = 4`. -/
+/-- On the ball of radius $`1` about $`1`, the field $`x \mapsto x^2` is Lipschitz with constant
+$`2(1 + 1) = 4`. -/
 theorem lipschitzOnWith_sq : LipschitzOnWith 4 (fun x : ℝ ↦ x ^ 2) (closedBall 1 1) := by
   refine LipschitzOnWith.of_dist_le_mul fun x hx y hy ↦ ?_
   rw [mem_closedBall, Real.dist_eq, abs_le] at hx hy
@@ -124,8 +130,8 @@ theorem lipschitzOnWith_sq : LipschitzOnWith 4 (fun x : ℝ ↦ x ^ 2) (closedBa
   push_cast
   exact mul_le_mul_of_nonneg_right hxy (abs_nonneg _)
 
-/-- The smallness condition of the local form holds strictly for `τ = 1/10`:
-`(∫₀^τ 1) e^{∫₀^τ 4} = e^{2/5}/10 < 1`. -/
+/-- The smallness condition of the local form holds strictly for $`\tau = 1/10`:
+$`\left(\int_0^\tau 1\right) e^{\int_0^\tau 4} = e^{2/5}/10 < 1`. -/
 theorem integral_mul_exp_integral_lt_one :
     (∫ _ in (0 : ℝ)..1 / 10, (1 : ℝ)) * exp (∫ _ in (0 : ℝ)..1 / 10, ((4 : ℝ≥0) : ℝ)) < 1 := by
   simp only [intervalIntegral.integral_const, sub_zero, smul_eq_mul, mul_one]
@@ -134,9 +140,9 @@ theorem integral_mul_exp_integral_lt_one :
       _ < 10 := Real.exp_one_lt_d9.trans (by norm_num)
   linarith
 
-/-- **The local form applies on `[0, 1/10]`, and its solution is `1/(1 − t)`.** Every curve
-continuous on `[0, 1/10]` solving `x t = 1 + ∫ s in 0..t, x(s)²` there is `1/(1 − t)`: by the
-strict inequality it stays in the ball of radius `1` about `1`, where the field is Lipschitz. -/
+/-- *The local form applies on $`[0, 1/10]`, and its solution is $`1/(1 - t)`.* Every curve
+continuous on $`[0, 1/10]` solving $`x(t) = 1 + \int_0^t x(s)^2 \, ds` there is $`1/(1 - t)`: by the
+strict inequality it stays in the ball of radius $`1` about $`1`, where the field is Lipschitz. -/
 theorem eqOn_inv_one_sub_of_picard_sq {Y : ℝ → ℝ} (hY : ContinuousOn Y (Icc 0 (1 / 10)))
     (h : ∀ t ∈ Icc (0 : ℝ) (1 / 10), Y t = ODE.picard (fun _ x ↦ x ^ 2) 0 1 Y t) :
     EqOn Y (fun t ↦ (1 - t)⁻¹) (Icc 0 (1 / 10)) := by
@@ -167,15 +173,16 @@ end Square
 
 section Switch
 
-/-- The field `F(t, x) = 1` for `t < 1` and `F(t, x) = 2 √(max (x − 1) 0)` for `t ≥ 1`. -/
+/-- The field $`F(t, x) = 1` for $`t < 1` and $`F(t, x) = 2\sqrt{\max(x - 1, 0)}` for $`t \ge 1`. -/
 noncomputable def switch (t x : ℝ) : ℝ :=
   if t < 1 then 1 else 2 * √(max (x - 1) 0)
 
-/-- The curve equal to `t` on `[0, 1]` and to `1 + (t − 1)²` for `t ≥ 1`. -/
+/-- The curve equal to {lean}`t` on $`[0, 1]` and to $`1 + (t - 1)^2` for $`t \ge 1`. -/
 noncomputable def escape (t : ℝ) : ℝ :=
   if t ≤ 1 then t else 1 + (t - 1) ^ 2
 
-/-- On the ball `[−1, 1]` the field `switch t` is constant, so Lipschitz with constant `0`. -/
+/-- On the ball $`[-1, 1]` the field {lean}`switch t` is constant, so Lipschitz with constant $`0`.
+-/
 theorem lipschitzOnWith_switch (t : ℝ) : LipschitzOnWith 0 (switch t) (closedBall 0 1) := by
   refine LipschitzOnWith.of_dist_le_mul fun x hx y hy ↦ ?_
   rw [mem_closedBall, Real.dist_eq, sub_zero, abs_le] at hx hy
@@ -183,15 +190,15 @@ theorem lipschitzOnWith_switch (t : ℝ) : LipschitzOnWith 0 (switch t) (closedB
   have hy' : max (y - 1) 0 = 0 := max_eq_right (by linarith)
   simp [switch, hx', hy']
 
-/-- At the initial value the field is bounded by `m = 1_{t < 1}`. -/
+/-- At the initial value the field is bounded by $`m = 1_{t < 1}`. -/
 theorem norm_switch_zero_le (t : ℝ) :
     ‖switch t 0‖ ≤ (Iio (1 : ℝ)).indicator 1 t := by
   by_cases ht : t < 1
   · simp [switch, ht]
   · simp [switch, ht]
 
-/-- `(∫₀² 1_{t < 1}) e⁰ = 1`: the smallness condition of the local form holds with equality for
-`r = 1`. -/
+/-- $`\left(\int_0^2 1_{t < 1}\right) e^0 = 1`: the smallness condition of the local form holds with
+equality for $`r = 1`. -/
 theorem integral_indicator_mul_exp_integral_eq_one :
     (∫ t in (0 : ℝ)..2, (Iio (1 : ℝ)).indicator 1 t) * exp (∫ _ in (0 : ℝ)..2, ((0 : ℝ≥0) : ℝ)) =
       1 := by
@@ -203,8 +210,8 @@ theorem integral_indicator_mul_exp_integral_eq_one :
     exact ⟨fun ⟨h1, h2, _⟩ ↦ ⟨h2, h1⟩, fun ⟨h1, h2⟩ ↦ ⟨h2, h1, by linarith⟩⟩
   simp [h]
 
-/-- The integral of a function equal to `1` before time `1` and to a continuous `g` from time `1`
-on: `∫₀ᵗ = min t 1 + ∫₁^{max t 1} g`. -/
+/-- The integral of a function equal to $`1` before time $`1` and to a continuous {lean}`g` from
+time $`1` on: $`\int_0^t = \min(t, 1) + \int_1^{\max(t, 1)} g`. -/
 private theorem integral_ite_lt_one {g : ℝ → ℝ} (hg : Continuous g) {t : ℝ} (ht : 0 ≤ t) :
     ∫ s in (0 : ℝ)..t, (if s < 1 then 1 else g s) = min t 1 + ∫ s in (1 : ℝ)..max t 1, g s := by
   set f : ℝ → ℝ := fun s ↦ if s < 1 then 1 else g s
@@ -231,7 +238,7 @@ private theorem integral_ite_lt_one {g : ℝ → ℝ} (hg : Continuous g) {t : �
       max_eq_left h1, integral_congr_ae (hae zero_le_one le_rfl), integral_congr hfg]
     simp
 
-/-- The curve `min t 1` solves the equation of `switch` on `[0, 2]`. -/
+/-- The curve {lean}`min t 1` solves the equation of {name}`switch` on $`[0, 2]`. -/
 theorem min_eq_picard_switch {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 2) :
     min t 1 = ODE.picard switch 0 0 (fun s ↦ min s 1) t := by
   rw [ODE.picard_apply, zero_add]
@@ -243,8 +250,8 @@ theorem min_eq_picard_switch {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 2) :
   rw [h, integral_ite_lt_one continuous_const ht.1]
   simp
 
-/-- The curve `escape`, equal to `t` on `[0, 1]` and to `1 + (t − 1)²` after, also solves the
-equation of `switch` on `[0, 2]`. -/
+/-- The curve {name}`escape`, equal to {lean}`t` on $`[0, 1]` and to $`1 + (t - 1)^2` after, also
+solves the equation of {name}`switch` on $`[0, 2]`. -/
 theorem escape_eq_picard_switch {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 2) :
     escape t = ODE.picard switch 0 0 escape t := by
   rw [ODE.picard_apply, zero_add]
@@ -271,14 +278,14 @@ theorem escape_eq_picard_switch {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 2) :
       simp only [smul_eq_mul, mul_one]
       ring
 
-/-- The curve `escape` leaves the ball `[−1, 1]`, since `escape 2 = 2`. -/
+/-- The curve {name}`escape` leaves the ball $`[-1, 1]`, since {lean}`escape 2 = 2`. -/
 theorem escape_two_notMem_closedBall : escape 2 ∉ closedBall (0 : ℝ) 1 := by
   rw [show escape 2 = 2 by norm_num [escape], mem_closedBall, Real.dist_eq]
   norm_num
 
-/-- **With the strict inequality the solution is unique.** For `0 ≤ τ < 1`,
-`(∫₀^τ 1) e⁰ = τ < 1`, and every curve continuous on `[0, τ]` solving the equation of `switch`
-there is `t`. -/
+/-- *With the strict inequality the solution is unique.* For $`0 \le \tau < 1`,
+$`\left(\int_0^\tau 1\right) e^0 = \tau < 1`, and every curve continuous on $`[0, \tau]` solving the
+equation of {name}`switch` there is $`t`. -/
 theorem eqOn_id_of_picard_switch {τ : ℝ} (hτ : τ < 1) {Y : ℝ → ℝ}
     (hY : ContinuousOn Y (Icc 0 τ)) (h : ∀ t ∈ Icc (0 : ℝ) τ, Y t = ODE.picard switch 0 0 Y t) :
     EqOn Y id (Icc 0 τ) := by

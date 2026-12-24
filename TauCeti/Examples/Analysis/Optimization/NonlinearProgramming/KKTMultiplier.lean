@@ -9,22 +9,24 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.Calculus.FDeriv.Prod
 import TauCeti.Analysis.Optimization.NonlinearProgramming.KKTMultiplier
 
+set_option doc.verso true
+
 /-!
 # Examples of Karush–Kuhn–Tucker multipliers
 
 * Without constraints, a multiplier exists exactly when the derivative of the objective vanishes:
   Fermat's rule.
-* On the complementarity set `{x : ℝ × ℝ | -x.1 ≤ 0, -x.2 ≤ 0, x.1 * x.2 ≤ 0}` of Andréasson,
-  Evgrafov and Patriksson (*An Introduction to Optimization*, Example 5.30, p. 131), the objective
-  `x.1 + x.2` has the multiplier `μ = (1, 1, 0)` at `0`.
-* On the one-point set `{x : ℝ | x ^ 2 ≤ 0} = {0}`, the objective `x` has a minimum at `0` but no
-  multiplier, since `1 + μ * 0 = 0` has no solution. By the Gould–Tolle theorem, Guignard's
-  condition fails there.
+* On the complementarity set {lean}`{x : ℝ × ℝ | -x.1 ≤ 0 ∧ -x.2 ≤ 0 ∧ x.1 * x.2 ≤ 0}` of
+  Andréasson, Evgrafov and Patriksson (_An Introduction to Optimization_, Example 5.30, p. 131), the
+  objective {lean}`fun x : ℝ × ℝ => x.1 + x.2` has the multiplier $`\mu = (1, 1, 0)` at $`0`.
+* On the one-point set {lean}`{x : ℝ | x ^ 2 ≤ 0} = {0}`, the objective $`x` has a minimum at $`0`
+  but no multiplier, since $`1 + \mu \cdot 0 = 0` has no solution. By the Gould–Tolle theorem,
+  Guignard's condition fails there.
 -/
 
 open Set TauCeti.NonlinearProgramming
 
-/-! ### No constraints -/
+/-! ## No constraints -/
 
 /-- Without constraints, a Karush–Kuhn–Tucker multiplier exists exactly when the derivative of
 the objective vanishes. -/
@@ -60,7 +62,7 @@ example :
   simp only [one_smul, zero_smul, add_zero, Finset.univ_eq_empty, Finset.sum_empty]
   abel
 
-/-! ### The one-point set `{x ^ 2 ≤ 0}` -/
+/-! ### The one-point set {lean}`{x : ℝ | x ^ 2 ≤ 0}` -/
 
 /-- On `{x : ℝ | x ^ 2 ≤ 0}`, the objective `x` has no Karush–Kuhn–Tucker multiplier at `0`. -/
 example :

@@ -9,14 +9,17 @@ public import TauCeti.AlgebraicGeometry.Scheme.Regular.Locus
 public import Mathlib.AlgebraicGeometry.AffineSpace
 import TauCeti.RingTheory.Smooth.SeparablePoint
 
+set_option doc.verso true
+
 /-!
 # Checks for smoothness at closed points over a perfect field
 
 * Affine space over a perfect field is smooth, so its local rings at closed points are regular.
 * Perfectness of the ground field cannot be dropped from
-  `AlgebraicGeometry.Scheme.Hom.smooth_iff_isRegularLocalRing_closedPoints`: for an inseparable
-  finite field extension `K / k` (such as `k(t ^ (1 / p))` over `𝔽_p(t)`), the only local ring of
-  `Spec K` is the field `K`, which is regular, but `Spec K ⟶ Spec k` is not smooth.
+  {name}`AlgebraicGeometry.Scheme.Hom.smooth_iff_isRegularLocalRing_closedPoints`: for an
+  inseparable finite field extension $`K / k` (such as $`k(t^{1 / p})` over $`\mathbb{F}_p(t)`), the
+  only local ring of $`\operatorname{Spec} K` is the field $`K`, which is regular, but
+  $`\operatorname{Spec} K \longrightarrow \operatorname{Spec} k` is not smooth.
 -/
 
 public section

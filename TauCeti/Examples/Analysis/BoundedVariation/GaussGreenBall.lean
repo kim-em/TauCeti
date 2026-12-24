@@ -15,26 +15,37 @@ import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.Integral.NormRpow
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
 import TauCeti.Geometry.Euclidean.Volume.Sphere
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for the Gauss–Green formula on the reduced boundary
 
-Two worked examples of the Gauss–Green formula `∫_s div φ = ∫_{∂*s} ⟪φ, ν_s⟫ dHⁿ⁻¹`, in a real
-inner product space `E` of dimension `n ≥ 2`: the ball, and a counterexample when the domain is
-unbounded.
+Two worked examples of the Gauss–Green formula
+$`\int_s \operatorname{div} \varphi = \int_{\partial^* s} \langle \varphi, \nu_s \rangle \, dH^{n-1}`,
+in a real inner product space $`E` of dimension $`n \ge 2`: the ball, and a counterexample when the
+domain is unbounded.
 
-* *The ball.* For `s = ball 0 R` and a compactly supported `C¹` field `φ` equal to `x` on the
-  closed ball, `∫_s div φ = n |ball 0 R|` and `∫_{∂*s} ⟪φ, ν_s⟫ dHⁿ⁻¹ = R Hⁿ⁻¹(sphere 0 R)`, and
-  the formula makes the two equal (`ball_check`); the inner normal would give the opposite sign
-  (`setIntegral_inner_neg_normal_ball`).
-* *Flux escaping to infinity.* For `s` the exterior `(closedBall 0 1)ᶜ` of the unit ball and the
-  bounded `C¹` field `φ = (1 − θ) x / ‖x‖ⁿ` (`fluxField`), with `θ` a bump function equal to one
-  near `0` and supported in the unit ball, `div φ = 0` on `s` and `P(s) = P(ball 0 1)` is
-  finite, but `∫_s div φ = 0` while `∫_{∂*s} ⟪φ, ν_s⟫ dHⁿ⁻¹ = −Hⁿ⁻¹(sphere 0 1) = −n ω_n`
-  (`exterior_check`).
-  Both integrability hypotheses of the extension to fields without compact support
-  (`TauCeti.integral_trace_fderiv_mul_indicator_eq_setIntegral_inner_outerNormal_of_bounded`)
-  fail: `|s| = ∞` and `‖φ‖` is not integrable on `s`.
+* _The ball._ For $`s = \operatorname{ball}(0, R)` and a compactly supported $`C^1` field $`\varphi`
+  equal to $`x` on the closed ball,
+  $`\int_s \operatorname{div} \varphi = n \, |\operatorname{ball}(0, R)|` and
+  $`\int_{\partial^* s} \langle \varphi, \nu_s \rangle \, dH^{n-1} = R \, H^{n-1}(\operatorname{sphere}(0, R))`,
+  and the formula makes the two equal
+  ({forward (full := TauCeti.Examples.GaussGreenBall.ball_check)}`ball_check`); the inner normal
+  would give the opposite sign
+  ({forward (full := TauCeti.Examples.GaussGreenBall.setIntegral_inner_neg_normal_ball)}`setIntegral_inner_neg_normal_ball`).
+* _Flux escaping to infinity._ For $`s` the exterior $`\operatorname{closedBall}(0, 1)^c` of the
+  unit ball and the bounded $`C^1` field $`\varphi = (1 - \theta) x / \|x\|^n`
+  ({forward (full := TauCeti.Examples.GaussGreenBall.fluxField)}`fluxField`), with $`\theta` a bump
+  function equal to one near $`0` and supported in the unit ball, $`\operatorname{div}(\varphi) = 0`
+  on $`s` and $`P(s) = P(\operatorname{ball}(0, 1))` is finite, but
+  $`\int_s \operatorname{div} \varphi = 0` while
+  $`\int_{\partial^* s} \langle \varphi, \nu_s \rangle \, dH^{n-1} = -H^{n-1}(\operatorname{sphere}(0, 1)) = -n \omega_n`
+  ({forward (full := TauCeti.Examples.GaussGreenBall.exterior_check)}`exterior_check`). Both
+  integrability hypotheses of the extension to fields without compact support
+  ({name}`TauCeti.integral_trace_fderiv_mul_indicator_eq_setIntegral_inner_outerNormal_of_bounded`)
+  fail: $`|s| = \infty` and $`\|\varphi\|` is not integrable on $`s`.
 -/
 
 open MeasureTheory Metric Module Set TopologicalSpace Filter
@@ -47,10 +58,11 @@ namespace TauCeti.Examples.GaussGreenBall
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
 
-/-! ### The ball -/
+/-! ## The ball -/
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- The divergence of a field equal to `x` on the ball `ball 0 R` is `n` on the ball. -/
+/-- The divergence of a field equal to {lean}`x` on the ball {lean}`ball 0 R` is $`n` on the ball.
+-/
 theorem trace_fderiv_mul_indicator_ball {R : ℝ} {φ : E → E} (hid : EqOn φ id (ball 0 R))
     (x : E) :
     LinearMap.trace ℝ E (fderiv ℝ φ x : E →ₗ[ℝ] E) * (ball (0 : E) R).indicator 1 x =
@@ -60,10 +72,12 @@ theorem trace_fderiv_mul_indicator_ball {R : ℝ} {φ : E → E} (hid : EqOn φ 
     rw [hev.fderiv_eq, fderiv_id, ContinuousLinearMap.coe_id, LinearMap.trace_id]
   · simp [hx]
 
-/-- **The Gauss–Green formula on a ball.** For `s = ball 0 R` and a compactly supported `C¹`
-field `φ` equal to `x` on the closed ball `closedBall 0 R`, the left side is
-`∫_s div φ = n |ball 0 R|`, the right side is `∫_{∂*s} ⟪φ, ν_s⟫ dHⁿ⁻¹ = R Hⁿ⁻¹(sphere 0 R)`, and
-the two agree; with `|ball 0 R| = Rⁿ ω_n` this is `n ω_n Rⁿ = R · n ω_n Rⁿ⁻¹`. -/
+/-- *The Gauss–Green formula on a ball.* For {forward_lean}`s = ball 0 R` and a compactly supported
+$`C^1` field {lean}`φ` equal to $`x` on the closed ball {lean}`closedBall 0 R`, the left side is
+$`\int_s \operatorname{div} \varphi = n \, |\operatorname{ball}(0, R)|`, the right side is
+$`\int_{\partial^* s} \langle \varphi, \nu_s \rangle \, dH^{n-1} = R \, H^{n-1}(\operatorname{sphere}(0, R))`,
+and the two agree; with $`|\operatorname{ball}(0, R)| = R^n \omega_n` this is
+$`n \omega_n R^n = R \cdot n \omega_n R^{n-1}`. -/
 theorem ball_check (hn : 2 ≤ finrank ℝ E) {R : ℝ} (hR : 0 < R) {φ : E → E}
     (hφ : ContDiff ℝ 1 φ) (hc : HasCompactSupport φ) (hid : EqOn φ id (closedBall 0 R)) :
     ∫ x, LinearMap.trace ℝ E (fderiv ℝ φ x : E →ₗ[ℝ] E) * (ball (0 : E) R).indicator 1 x =
@@ -95,8 +109,8 @@ theorem ball_check (hn : 2 ≤ finrank ℝ E) {R : ℝ} (hR : 0 < R) {φ : E →
     hφ hc
     (by simp)
 
-/-- With the inner normal `−x / R` in place of the outer normal the flux through the sphere is
-`−n |ball 0 R|`, which has the wrong sign. -/
+/-- With the inner normal $`-x / R` in place of the outer normal the flux through the sphere is
+$`-n \, |\operatorname{ball}(0, R)|`, which has the wrong sign. -/
 theorem setIntegral_inner_neg_normal_ball (hn : 2 ≤ finrank ℝ E) {R : ℝ} (hR : 0 < R)
     {φ : E → E} (hφ : ContDiff ℝ 1 φ) (hc : HasCompactSupport φ)
     (hid : EqOn φ id (closedBall 0 R)) :
@@ -124,13 +138,13 @@ example [Nontrivial E] {R : ℝ} (hR : 0 < R) : ∃ φ : E → E, ContDiff ℝ 1
 
 /-! ### Flux escaping to infinity -/
 
-/-- The field `(1 − θ(x)) x / ‖x‖ⁿ`: it is `x / ‖x‖ⁿ` outside the support of the bump function
-`θ` centred at `0`, and vanishes near `0`. -/
+/-- The field $`(1 - \theta(x)) x / \|x\|^n`: it is $`x / \|x\|^n` outside the support of the bump
+function {lean}`θ` centred at $`0`, and vanishes near $`0`. -/
 def fluxField (θ : ContDiffBump (0 : E)) (x : E) : E :=
   (1 - θ x) • (‖x‖ ^ finrank ℝ E)⁻¹ • x
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- Unfolding lemma for `fluxField`. -/
+/-- Unfolding lemma for {name}`fluxField`. -/
 theorem fluxField_def (θ : ContDiffBump (0 : E)) (x : E) :
     fluxField θ x = (1 - θ x) • (‖x‖ ^ finrank ℝ E)⁻¹ • x :=
   (rfl)
@@ -138,19 +152,19 @@ theorem fluxField_def (θ : ContDiffBump (0 : E)) (x : E) :
 variable {θ : ContDiffBump (0 : E)} {x : E}
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- Outside the support of `θ` the field is `x / ‖x‖ⁿ`. -/
+/-- Outside the support of {lean}`θ` the field is $`x / \|x\|^n`. -/
 theorem fluxField_of_rOut_le (hx : θ.rOut ≤ ‖x‖) :
     fluxField θ x = (‖x‖ ^ finrank ℝ E)⁻¹ • x := by
   rw [fluxField_def, θ.zero_of_le_dist (by rwa [dist_zero_right]), sub_zero, one_smul]
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- Where `θ = 1` the field vanishes. -/
+/-- Where $`\theta = 1` the field vanishes. -/
 theorem fluxField_of_le_rIn (hx : ‖x‖ ≤ θ.rIn) : fluxField θ x = 0 := by
   rw [fluxField_def, θ.one_of_mem_closedBall (by rwa [mem_closedBall_zero_iff]), sub_self,
     zero_smul]
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- The field `fluxField θ` is `C¹`. -/
+/-- The field {lean}`fluxField θ` is $`C^1`. -/
 theorem contDiff_fluxField : ContDiff ℝ 1 (fluxField θ) := by
   refine contDiff_iff_contDiffAt.2 fun x => ?_
   by_cases hx : ‖x‖ < θ.rIn
@@ -166,7 +180,7 @@ theorem contDiff_fluxField : ContDiff ℝ 1 (fluxField θ) := by
         contDiffAt_id)
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- Away from `0` the field has norm `‖1 − θ(x)‖ / ‖x‖ⁿ⁻¹`. -/
+/-- Away from $`0` the field has norm $`\|1 - \theta(x)\| / \|x\|^{n-1}`. -/
 theorem norm_fluxField (hx : x ≠ 0) :
     ‖fluxField θ x‖ = ‖1 - θ x‖ * (‖x‖ ^ (finrank ℝ E - 1))⁻¹ := by
   have : Nontrivial E := ⟨⟨x, 0, hx⟩⟩
@@ -177,14 +191,14 @@ theorem norm_fluxField (hx : x ≠ 0) :
   field_simp
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- Outside the support of `θ` the field has norm `‖x‖^(1 − n)`. -/
+/-- Outside the support of {lean}`θ` the field has norm $`\|x\|^{1 - n}`. -/
 theorem norm_fluxField_of_rOut_le (hx : θ.rOut ≤ ‖x‖) :
     ‖fluxField θ x‖ = (‖x‖ ^ (finrank ℝ E - 1))⁻¹ := by
   rw [norm_fluxField (norm_pos_iff.1 (θ.rOut_pos.trans_le hx)),
     θ.zero_of_le_dist (by rwa [dist_zero_right]), sub_zero, norm_one, one_mul]
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- The field is bounded by `θ.rIn ^ (1 − n)`. -/
+/-- The field is bounded by {lean}`θ.rIn` to the power $`1 - n`. -/
 theorem norm_fluxField_le (x : E) : ‖fluxField θ x‖ ≤ (θ.rIn ^ (finrank ℝ E - 1))⁻¹ := by
   have hr := θ.rIn_pos
   by_cases hx : ‖x‖ ≤ θ.rIn
@@ -201,8 +215,9 @@ theorem norm_fluxField_le (x : E) : ‖fluxField θ x‖ ≤ (θ.rIn ^ (finrank 
         gcongr
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- **The field is divergence free outside the support of `θ`**: at every `x` with
-`θ.rOut < ‖x‖`, where the field equals `x / ‖x‖ⁿ` near `x`, its divergence is zero. -/
+/-- *The field is divergence free outside the support of {lean}`θ`*: at every {lean}`x` with
+{lean}`θ.rOut < ‖x‖`, where the field equals $`x / \|x\|^n` near {lean}`x`, its divergence is zero.
+-/
 theorem trace_fderiv_fluxField_eq_zero_of_rOut_lt (hx : θ.rOut < ‖x‖) :
     LinearMap.trace ℝ E (fderiv ℝ (fluxField θ) x : E →ₗ[ℝ] E) = 0 := by
   have hx0 : x ≠ 0 := norm_pos_iff.1 (θ.rOut_pos.trans hx)
@@ -215,8 +230,8 @@ theorem trace_fderiv_fluxField_eq_zero_of_rOut_lt (hx : θ.rOut < ‖x‖) :
   rw [hev.fderiv_eq, (hasFDerivAt_norm_rpow_smul_self_of_ne _ hx0).fderiv,
     trace_rpow_smul_id_add_smulRight, add_neg_cancel, zero_mul]
 
-/-- The flux of `fluxField θ` out of the exterior of the unit ball, whose outer normal on the unit
-sphere is `−x`, is `−Hⁿ⁻¹(sphere 0 1)`. -/
+/-- The flux of {lean}`fluxField θ` out of the exterior of the unit ball, whose outer normal on the
+unit sphere is $`-x`, is $`-H^{n-1}(\operatorname{sphere}(0, 1))`. -/
 theorem setIntegral_inner_fluxField_outerNormal_compl_closedBall (hθ : θ.rOut ≤ 1) :
     ∫ x in reducedBoundary volume ⊤ (closedBall (0 : E) 1)ᶜ,
         ⟪fluxField θ x, outerNormal volume ⊤ (closedBall (0 : E) 1)ᶜ x⟫ ∂μHE[finrank ℝ E - 1] =
@@ -228,8 +243,8 @@ theorem setIntegral_inner_fluxField_outerNormal_compl_closedBall (hθ : θ.rOut 
   rw [outerNormal_compl_closedBall one_pos hx, fluxField_of_rOut_le (hx1 ▸ hθ)]
   simp [hx1, inner_neg_right]
 
-/-- The norm of `fluxField θ` is not integrable on the exterior of the unit ball: there it is
-`‖x‖^(1 − n)`, and in polar coordinates `∫_1^∞ r^(n−1) r^(1−n) dr = ∞`. -/
+/-- The norm of {lean}`fluxField θ` is not integrable on the exterior of the unit ball: there it is
+$`\|x\|^{1 - n}`, and in polar coordinates $`\int_1^{\infty} r^{n-1} r^{1-n} dr = \infty`. -/
 theorem not_integrable_norm_fluxField_mul_indicator_compl_closedBall [Nontrivial E]
     (hθ : θ.rOut ≤ 1) :
     ¬Integrable fun x => ‖fluxField θ x‖ * (closedBall (0 : E) 1)ᶜ.indicator 1 x := by
@@ -249,13 +264,15 @@ theorem not_integrable_norm_fluxField_mul_indicator_compl_closedBall [Nontrivial
   rw [hf, integrable_indicator_iff isClosed_closedBall.measurableSet.compl] at hint
   linarith [(integrableOn_norm_rpow_compl_closedBall_iff one_pos).1 hint]
 
-/-- **Flux escaping to infinity.** In dimension `n ≥ 2`, let `s` be the exterior
-`(closedBall 0 1)ᶜ` of the unit ball and `θ` a bump function centred at `0` with `θ.rOut ≤ 1`.
-The field `φ = fluxField θ` is `C¹` and bounded, `div φ = 0` on `s`, and `s` has the finite
-perimeter of the unit ball, yet `∫_s div φ = 0` while `∫_{∂*s} ⟪φ, ν_s⟫ dHⁿ⁻¹ = −Hⁿ⁻¹(sphere 0 1)
-< 0`: the formula fails. Both hypotheses of
-`TauCeti.integral_trace_fderiv_mul_indicator_eq_setIntegral_inner_outerNormal_of_bounded` that
-could rescue it fail, `|s| = ∞` and `‖φ‖` is not integrable on `s`. -/
+/-- *Flux escaping to infinity.* In dimension $`n \ge 2`, let $`s` be the exterior
+{lean}`(closedBall 0 1)ᶜ` of the unit ball and {lean}`θ` a bump function centred at $`0` with
+{lean}`θ.rOut ≤ 1`. The field $`\varphi = \operatorname{fluxField}(\theta)` is $`C^1` and bounded,
+$`\operatorname{div}(\varphi) = 0` on $`s`, and $`s` has the finite perimeter of the unit ball, yet
+$`\int_s \operatorname{div} \varphi = 0` while
+$`\int_{\partial^* s} \langle \varphi, \nu_s \rangle \, dH^{n-1} = -H^{n-1}(\operatorname{sphere}(0, 1)) < 0`:
+the formula fails. Both hypotheses of
+{name}`TauCeti.integral_trace_fderiv_mul_indicator_eq_setIntegral_inner_outerNormal_of_bounded` that
+could rescue it fail, $`|s| = \infty` and $`\|\varphi\|` is not integrable on $`s`. -/
 theorem exterior_check (hn : 2 ≤ finrank ℝ E) (hθ : θ.rOut ≤ 1) :
     ContDiff ℝ 1 (fluxField θ) ∧
       (∀ x, ‖fluxField θ x‖ ≤ (θ.rIn ^ (finrank ℝ E - 1))⁻¹) ∧

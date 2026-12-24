@@ -9,14 +9,16 @@ public import TauCeti.AlgebraicGeometry.FormalScheme.Noetherian
 public import TauCeti.RingTheory.Huber.Padic.Basic
 public import TauCeti.RingTheory.MvPolynomial.Ideal
 
+set_option doc.verso true
+
 /-!
 # Checks for locally noetherian formal schemes
 
-`Spf ℤ_[p]` is a noetherian formal scheme, and so are its completed localisations. Locally
-noetherian ordinary schemes are locally noetherian formal schemes, and the affine formal opens of
-a locally noetherian formal scheme have noetherian rings of sections, whatever chart exhibits
-them. A non-noetherian adic ring, such as a discrete ring of polynomials in infinitely many
-variables, has a formal spectrum that is not locally noetherian.
+$`\operatorname{Spf} \mathbb{Z}_p` is a noetherian formal scheme, and so are its completed
+localisations. Locally noetherian ordinary schemes are locally noetherian formal schemes, and the
+affine formal opens of a locally noetherian formal scheme have noetherian rings of sections,
+whatever chart exhibits them. A non-noetherian adic ring, such as a discrete ring of polynomials in
+infinitely many variables, has a formal spectrum that is not locally noetherian.
 -/
 
 public section

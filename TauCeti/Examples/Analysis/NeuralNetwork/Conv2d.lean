@@ -10,41 +10,49 @@ public import TauCeti.Analysis.NeuralNetwork.Conv2d.SupNorm
 public import TauCeti.Analysis.NeuralNetwork.Conv2d.Torus
 import Mathlib.Algebra.BigOperators.Fin
 
+set_option doc.verso true
+
 /-!
 # Worked examples: convolution layers and transposed convolutions
 
-Small single-channel layers test `TauCeti.conv2d`, `TauCeti.convTranspose2d`,
-`TauCeti.conv2d_adjoint`, `TauCeti.conv2d_same_adjoint_iff_odd`,
-`TauCeti.norm_conv2d_le_and_attained` and `TauCeti.sum_sq_conv2d_le_l2_opNorm_sq_mul_sum_sq`.
+Small single-channel layers test {name}`TauCeti.conv2d`, {name}`TauCeti.convTranspose2d`,
+{name}`TauCeti.conv2d_adjoint`, {name}`TauCeti.conv2d_same_adjoint_iff_odd`,
+{name}`TauCeti.norm_conv2d_le_and_attained` and
+{name}`TauCeti.sum_sq_conv2d_le_l2_opNorm_sq_mul_sum_sq`.
 
-* A `2 × 1` kernel with stride `2` and no padding on a `3 × 1` image with one output entry: the
-  layer is `x ↦ W₀ x₀ + W₁ x₁`, and its transposed convolution sends `y` to `(W₀ y, W₁ y, 0)`.
-  The last row is never read, and the transposed convolution puts `0` there; this is the extra zero
-  `a = (h + 2p - kh) mod s = 1` of Dumoulin and Visin.
-* With the machine-learning output size, `s (oh - 1) + a + kh - 2p = h` (Dumoulin–Visin,
-  Relationship 14), here for `h = 6`, `kh = 3`, `s = 2`, `p = 1`, `oh = 3`, `a = 1`.
-* The adjoint is not the convolution with the unflipped kernel: for a `2 × 1` kernel with stride
-  `1` and no padding on a `2 × 1` image, the transposed convolution sends `y` to
-  `(W₀ y₀, W₁ y₀ + W₀ y₁)` while `conv2d 1 0 W` sends it to `(W₀ y₀ + W₁ y₁, W₀ y₁)`.
-* Same padding needs an odd kernel (`TauCeti.conv2d_same_adjoint_iff_odd`): the `2 × 2` kernel with
-  the single entry `W 0 0 0 0 = 1` and padding `0` gives the identity layer on `2 × 2` images, while
-  the convolution with its flipped kernel reads `y` at `(u + 1, v + 1)`. For the empty kernel
-  (`k = 0`) both pairings vanish, so the positivity of `k` is needed.
+* A $`2 \times 1` kernel with stride $`2` and no padding on a $`3 \times 1` image with one output
+  entry: the layer is $`x \mapsto W_0 x_0 + W_1 x_1`, and its transposed convolution sends $`y` to
+  $`(W_0 y, W_1 y, 0)`. The last row is never read, and the transposed convolution puts $`0` there;
+  this is the extra zero $`a = (h + 2p - \mathit{kh}) \bmod s = 1` of Dumoulin and Visin.
+* With the machine-learning output size, $`s(\mathit{oh} - 1) + a + \mathit{kh} - 2p = h`
+  (Dumoulin–Visin, Relationship 14), here for $`h = 6`, $`\mathit{kh} = 3`, $`s = 2`, $`p = 1`,
+  $`\mathit{oh} = 3`, $`a = 1`.
+* The adjoint is not the convolution with the unflipped kernel: for a $`2 \times 1` kernel with
+  stride $`1` and no padding on a $`2 \times 1` image, the transposed convolution sends $`y` to
+  $`(W_0 y_0, W_1 y_0 + W_0 y_1)` while $`\operatorname{conv2d}(1, 0, W)` sends it to
+  $`(W_0 y_0 + W_1 y_1, W_0 y_1)`.
+* Same padding needs an odd kernel ({name}`TauCeti.conv2d_same_adjoint_iff_odd`): the $`2 \times 2`
+  kernel with the single entry $`W(0, 0, 0, 0) = 1` and padding $`0` gives the identity layer on
+  $`2 \times 2` images, while the convolution with its flipped kernel reads $`y` at
+  $`(u + 1, v + 1)`. For the empty kernel ($`k = 0`) both pairings vanish, so the positivity of $`k`
+  is needed.
 * Without an output window inside the image, the sup-norm bound of
-  `TauCeti.norm_conv2d_le_and_attained` may be strict: with stride `1` and no padding on a `1 × 1`
-  image, the second tap of the `2 × 1` kernel `(1, 1)` reads outside the image, so the layer is
-  `x ↦ x`, of norm `1`, while the largest absolute row sum of the kernel is `2`.
-* A `3 × 3` kernel with padding `1` is its own same-padded case, and a `4 × 4` kernel with
-  padding `1` is not.
-* The `2 × 2` layer with stride `2` and no padding on a `2h × 2w` image: the windows tile the
-  image, and the transposed convolution places `W o c a b * y o i j` at `(2i + a, 2j + b)`
-  (`TauCeti.convTranspose2d_apply_of_le_stride`).
-* Both hypotheses of the `ℓ²` bound `TauCeti.sum_sq_conv2d_le_l2_opNorm_sq_mul_sum_sq` by the
-  circular convolution are needed. With stride `0`, the `1 × 1` kernel `1` on a `2 × 2` image
-  repeats `x 0 0 0` in all nine output entries, while its circular convolution on
-  `ZMod 2 × ZMod 2` is the identity. On the one-point torus, too small for a `2 × 1` kernel on a
-  `1 × 1` image, the kernel `(1, -1)` wraps to `0`, while the layer with padding `1` is not `0`;
-  on `ZMod 2 × ZMod 1` the bound holds.
+  {name}`TauCeti.norm_conv2d_le_and_attained` may be strict: with stride $`1` and no padding on a
+  $`1 \times 1` image, the second tap of the $`2 \times 1` kernel $`(1, 1)` reads outside the image,
+  so the layer is $`x \mapsto x`, of norm $`1`, while the largest absolute row sum of the kernel is
+  $`2`.
+* A $`3 \times 3` kernel with padding $`1` is its own same-padded case, and a $`4 \times 4` kernel
+  with padding $`1` is not.
+* The $`2 \times 2` layer with stride $`2` and no padding on a $`2h \times 2w` image: the windows
+  tile the image, and the transposed convolution places $`W(o, c, a, b) \cdot y(o, i, j)` at
+  $`(2i + a, 2j + b)` ({name}`TauCeti.convTranspose2d_apply_of_le_stride`).
+* Both hypotheses of the $`\mathcal{l}^2` bound
+  {name}`TauCeti.sum_sq_conv2d_le_l2_opNorm_sq_mul_sum_sq` by the circular convolution are needed.
+  With stride $`0`, the $`1 \times 1` kernel $`1` on a $`2 \times 2` image repeats $`x(0, 0, 0)` in
+  all nine output entries, while its circular convolution on {lean}`ZMod 2 × ZMod 2` is the
+  identity. On the one-point torus, too small for a $`2 \times 1` kernel on a $`1 \times 1` image,
+  the kernel $`(1, -1)` wraps to $`0`, while the layer with padding $`1` is not $`0`; on
+  {lean}`ZMod 2 × ZMod 1` the bound holds.
 -/
 
 public section
@@ -53,19 +61,20 @@ open Finset
 
 namespace TauCeti.Conv2dExamples
 
-/-! ### A strided layer whose last row is never read -/
+/-! ## A strided layer whose last row is never read -/
 
 section Strided
 
 variable (W : Fin 1 → Fin 1 → Fin 2 → Fin 1 → ℝ)
 
-/-- The stride-`2` layer with a `2 × 1` kernel on a `3 × 1` image reads the first two rows. -/
+/-- The stride-$`2` layer with a $`2 \times 1` kernel on a $`3 \times 1` image reads the first two
+rows. -/
 theorem conv2d_stride_two (x : Fin 1 → Fin 3 → Fin 1 → ℝ) :
     (conv2d 2 0 W x : Fin 1 → Fin 1 → Fin 1 → ℝ) 0 0 0 =
       W 0 0 0 0 * x 0 0 0 + W 0 0 1 0 * x 0 1 0 := by
   simp [conv2d_apply, Fin.sum_univ_two, Fin.sum_univ_three, padRead_eq_sum]
 
-/-- Its transposed convolution sends `y` to `(W₀ y, W₁ y, 0)`. -/
+/-- Its transposed convolution sends {lean}`y` to $`(W_0 y, W_1 y, 0)`. -/
 theorem convTranspose2d_stride_two (y : Fin 1 → Fin 1 → Fin 1 → ℝ) :
     (convTranspose2d 2 0 W y : Fin 1 → Fin 3 → Fin 1 → ℝ) 0 0 0 = W 0 0 0 0 * y 0 0 0 ∧
       (convTranspose2d 2 0 W y : Fin 1 → Fin 3 → Fin 1 → ℝ) 0 1 0 = W 0 0 1 0 * y 0 0 0 ∧
@@ -97,15 +106,15 @@ section Unflipped
 
 variable (W : Fin 1 → Fin 1 → Fin 2 → Fin 1 → ℝ) (y : Fin 1 → Fin 2 → Fin 1 → ℝ)
 
-/-- The transposed convolution of the stride-one layer with a `2 × 1` kernel on a `2 × 1` image
-sends `y` to `(W₀ y₀, W₁ y₀ + W₀ y₁)`. -/
+/-- The transposed convolution of the stride-one layer with a $`2 \times 1` kernel on a
+$`2 \times 1` image sends {lean}`y` to $`(W_0 y_0, W_1 y_0 + W_0 y_1)`. -/
 theorem convTranspose2d_stride_one :
     (convTranspose2d 1 0 W y : Fin 1 → Fin 2 → Fin 1 → ℝ) 0 0 0 = W 0 0 0 0 * y 0 0 0 ∧
       (convTranspose2d 1 0 W y : Fin 1 → Fin 2 → Fin 1 → ℝ) 0 1 0 =
         W 0 0 1 0 * y 0 0 0 + W 0 0 0 0 * y 0 1 0 := by
   simp [convTranspose2d_apply_eq_sum, Fin.sum_univ_two, padRead_eq_sum, add_comm]
 
-/-- The convolution with the unflipped kernel sends `y` to `(W₀ y₀ + W₁ y₁, W₀ y₁)`. -/
+/-- The convolution with the unflipped kernel sends {lean}`y` to $`(W_0 y_0 + W_1 y_1, W_0 y_1)`. -/
 theorem conv2d_stride_one :
     (conv2d 1 0 W y : Fin 1 → Fin 2 → Fin 1 → ℝ) 0 0 0 = W 0 0 0 0 * y 0 0 0 + W 0 0 1 0 * y 0 1 0 ∧
       (conv2d 1 0 W y : Fin 1 → Fin 2 → Fin 1 → ℝ) 0 1 0 = W 0 0 0 0 * y 0 1 0 := by
@@ -125,18 +134,19 @@ end Unflipped
 
 section EvenKernel
 
-/-- The `2 × 2` kernel with the single entry `W 0 0 0 0 = 1`. -/
+/-- The $`2 \times 2` kernel with the single entry $`W(0, 0, 0, 0) = 1`. -/
 noncomputable def unitKernel : Fin 1 → Fin 1 → Fin 2 → Fin 2 → ℝ :=
   fun _ _ a b => if a = 0 ∧ b = 0 then 1 else 0
 
-/-- With stride one and no padding, the kernel `unitKernel` gives the identity layer on `2 × 2`
-images, which is its own adjoint. -/
+/-- With stride one and no padding, the kernel {name}`unitKernel` gives the identity layer on
+$`2 \times 2` images, which is its own adjoint. -/
 theorem conv2d_unitKernel (x : Fin 1 → Fin 2 → Fin 2 → ℝ) :
     (conv2d 1 0 unitKernel x : Fin 1 → Fin 2 → Fin 2 → ℝ) = x := by
   ext c u v
   simp [conv2d_apply, unitKernel, Fin.sum_univ_two, Fin.fin_one_eq_zero c]
 
-/-- The same-padded convolution with the flipped kernel instead reads `y` at `(u + 1, v + 1)`. -/
+/-- The same-padded convolution with the flipped kernel instead reads {lean}`y` at
+$`(u + 1, v + 1)`. -/
 theorem conv2d_flipTranspose_unitKernel (y : Fin 1 → Fin 2 → Fin 2 → ℝ) (c : Fin 1)
     (u v : Fin 2) :
     (conv2d 1 0 (flipTranspose unitKernel) y : Fin 1 → Fin 2 → Fin 2 → ℝ) c u v =
@@ -166,17 +176,17 @@ end EvenKernel
 
 section TapOutside
 
-/-- The `2 × 1` kernel `(1, 1)`. -/
+/-- The $`2 \times 1` kernel $`(1, 1)`. -/
 def onesKernel : Fin 1 → Fin 1 → Fin 2 → Fin 1 → ℝ :=
   fun _ _ _ _ => 1
 
-/-- Every entry of `onesKernel` is `1`. -/
+/-- Every entry of {name}`onesKernel` is $`1`. -/
 @[simp]
 theorem onesKernel_apply (o c : Fin 1) (a : Fin 2) (b : Fin 1) : onesKernel o c a b = 1 := by
   simp [onesKernel]
 
-/-- With stride one and no padding on a `1 × 1` image, the second tap of the `2 × 1` kernel
-`(1, 1)` reads outside the image, so the layer is the identity. -/
+/-- With stride one and no padding on a $`1 \times 1` image, the second tap of the $`2 \times 1`
+kernel $`(1, 1)` reads outside the image, so the layer is the identity. -/
 theorem conv2d_tap_outside (x : Fin 1 → Fin 1 → Fin 1 → ℝ) :
     (conv2d 1 0 onesKernel x : Fin 1 → Fin 1 → Fin 1 → ℝ) = x := by
   ext o i j
@@ -196,7 +206,7 @@ example : (⨆ o : Fin 1, ∑ c : Fin 1, ∑ a : Fin 2, ∑ b : Fin 1,
 
 end TapOutside
 
-/-! ### Same padding with a `3 × 3` and a `4 × 4` kernel -/
+/-! ### Same padding with a $`3 \times 3` and a $`4 \times 4` kernel -/
 
 section SamePadding
 
@@ -223,16 +233,16 @@ example (hO : 0 < O) (hC : 0 < C) (hh : 0 < h) (hw : 0 < w) :
 
 end SamePadding
 
-/-! ### A `2 × 2` kernel with stride `2`: windows that tile the image -/
+/-! ### A $`2 \times 2` kernel with stride $`2`: windows that tile the image -/
 
 section NonOverlapping
 
 variable {O C h w : ℕ} (W : Fin O → Fin C → Fin 2 → Fin 2 → ℝ) (y : Fin O → Fin h → Fin w → ℝ)
 
-/-- For the `2 × 2` layer with stride `2` and no padding on a `2h × 2w` image with output size
-`h × w`, the windows do not overlap and cover the image: the transposed convolution places
-`W o c a b * y o i j` at `(2i + a, 2j + b)`, so every input entry receives exactly one term from
-each output channel. -/
+/-- For the $`2 \times 2` layer with stride $`2` and no padding on a $`2h \times 2w` image with
+output size $`h \times w`, the windows do not overlap and cover the image: the transposed
+convolution places $`W(o, c, a, b) \cdot y(o, i, j)` at $`(2i + a, 2j + b)`, so every input entry
+receives exactly one term from each output channel. -/
 theorem convTranspose2d_two_two (c : Fin C) (u : Fin (2 * h)) (v : Fin (2 * w)) :
     convTranspose2d 2 0 W y c u v =
       ∑ o, W o c ⟨u % 2, by omega⟩ ⟨v % 2, by omega⟩ * y o ⟨u / 2, by omega⟩ ⟨v / 2, by omega⟩ :=
@@ -248,17 +258,17 @@ example (c : Fin C) (i : Fin h) (j : Fin w) (a b : Fin 2) :
 
 end NonOverlapping
 
-/-! ### The hypotheses of the `ℓ²` bound by a circular convolution -/
+/-! ### The hypotheses of the $`\mathcal{l}^2` bound by a circular convolution -/
 
 section L2Bound
 
 open scoped Matrix.Norms.L2Operator
 
-/-- The `1 × 1` kernel `1`. -/
+/-- The $`1 \times 1` kernel $`1`. -/
 def unitTap : Fin 1 → Fin 1 → Fin 1 → Fin 1 → ℝ :=
   fun _ _ _ _ => 1
 
-/-- Wrapped onto the torus `ZMod 2 × ZMod 2`, the kernel `1` gives the identity matrix. -/
+/-- Wrapped onto the torus {lean}`ZMod 2 × ZMod 2`, the kernel $`1` gives the identity matrix. -/
 theorem circularConvMatrix_embedKernel_unitTap :
     circularConvMatrix (embedKernel 2 2 unitTap) = 1 := by
   ext ⟨o, r, t⟩ ⟨c, r', t'⟩
@@ -279,11 +289,11 @@ example : ¬∀ x : Fin 1 → Fin 2 → Fin 2 → ℝ,
   simp [conv2d_apply, padRead_eq_sum, unitTap, Fin.sum_univ_succ, filter_eq'] at h
   norm_num at h
 
-/-- The `2 × 1` kernel `(1, -1)`. -/
+/-- The $`2 \times 1` kernel $`(1, -1)`. -/
 def diffKernel : Fin 1 → Fin 1 → Fin 2 → Fin 1 → ℝ :=
   fun _ _ a _ => if a = 0 then 1 else -1
 
-/-- Wrapped onto the one-point torus, the kernel `(1, -1)` is `0`. -/
+/-- Wrapped onto the one-point torus, the kernel $`(1, -1)` is $`0`. -/
 theorem circularConvMatrix_embedKernel_diffKernel :
     circularConvMatrix (embedKernel 1 1 diffKernel) = 0 := by
   ext ⟨o, r, t⟩ ⟨c, r', t'⟩

@@ -8,28 +8,34 @@ module
 public import TauCeti.Analysis.PDE.FullyNonlinear.AdmissiblePair
 public import TauCeti.Data.Fin.Basic
 
+set_option doc.verso true
+
 /-!
-# Examples and non-examples of admissible cones in `ℝ²`
+# Examples and non-examples of admissible cones in $`\mathbb{R}^2`
 
-Checks for admissible cones (`TauCeti.IsAdmissibleCone`), the cones `Γ` of the fully nonlinear
-equations `f(λ) = c` of eigenvalue type: open, invariant under permutations and positive
-dilations, with `Γ_2 ⊆ Γ ⊆ Γ_1`, where `Γ_2` is the open positive quadrant and `Γ_1` the open
-half-plane `{μ₀ + μ₁ > 0}`.
+Checks for admissible cones ({name}`TauCeti.IsAdmissibleCone`), the cones $`\Gamma` of the fully
+nonlinear equations $`f(\lambda) = c` of eigenvalue type: open, invariant under permutations and
+positive dilations, with $`\Gamma_2 \subseteq \Gamma \subseteq \Gamma_1`, where $`\Gamma_2` is the
+open positive quadrant and $`\Gamma_1` the open half-plane $`\{\mu_0 + \mu_1 > 0\}`.
 
-* The half-plane `Γ_1` contains `(1, -1/2)`, which has a negative entry: admissible cones need not
-  lie in the closed positive quadrant.
-* The shifted quadrant `{μ₀ > -1, μ₁ > -1}` is open, symmetric and contains `Γ_2`, but it is not
-  an admissible cone: it contains `(-1/2, 1)` but not `3 • (-1/2, 1)`, and it contains
-  `(-1/2, -1/2)`, whose coordinate sum is negative.
-* The union of `Γ_2` with the wedge `{μ₀ > 0, -μ₀/2 < μ₁ < -μ₀/3}` and its mirror image is an
-  admissible cone that is not convex: it contains `(1, -2/5)` and `(1, 1/10)` but not their
-  midpoint `(1, -3/20)`. It also violates `Γ + Γ_2 ⊆ Γ`, at `(1, -2/5) + (1/100, 1/4)`. So an
-  admissible cone need not be convex; results about concave admissible pairs get convexity of the
-  cone from `ConcaveOn ℝ Γ f`, whose first component is `Convex ℝ Γ`.
-* Admissibility is preserved by finite intersections (`IsAdmissibleCone.iInter`) but not by
-  arbitrary ones: for every `ε ≥ 0` the cone `{μ₀ + μ₁ > 0, μᵢ > -ε (μ₀ + μ₁)}` is admissible,
-  but the intersection over all `ε > 0` is not open, since it contains `(1, 0)` and none of the
-  points `(1, -t)`, `0 < t < 1`.
+* The half-plane $`\Gamma_1` contains $`(1, -1/2)`, which has a negative entry: admissible cones
+  need not lie in the closed positive quadrant.
+* The shifted quadrant $`\{\mu_0 > -1, \mu_1 > -1\}` is open, symmetric and contains $`\Gamma_2`,
+  but it is not an admissible cone: it contains $`(-1/2, 1)` but not $`3 \cdot (-1/2, 1)`, and it
+  contains $`(-1/2, -1/2)`, whose coordinate sum is negative.
+* The union of $`\Gamma_2` with the wedge $`\{\mu_0 > 0, -\mu_0/2 < \mu_1 < -\mu_0/3\}` and its
+  mirror image is an admissible cone that is not convex: it contains $`(1, -2/5)` and $`(1, 1/10)`
+  but not their midpoint $`(1, -3/20)`. It also violates $`\Gamma + \Gamma_2 \subseteq \Gamma`, at
+  $`(1, -2/5) + (1/100, 1/4)`. So an admissible cone need not be convex; results about concave
+  admissible pairs get convexity of the cone from
+  $`\operatorname{ConcaveOn}(\mathbb{R}, \Gamma, f)`, whose first component is
+  $`\operatorname{Convex}(\mathbb{R}, \Gamma)`.
+* Admissibility is preserved by finite intersections
+  ({name (full := TauCeti.IsAdmissibleCone.iInter)}`IsAdmissibleCone.iInter`) but not by arbitrary
+  ones: for every $`\varepsilon \ge 0` the cone
+  $`\{\mu_0 + \mu_1 > 0,\ \mu_i > -\varepsilon(\mu_0 + \mu_1)\}` is admissible, but the intersection
+  over all $`\varepsilon > 0` is not open, since it contains $`(1, 0)` and none of the points
+  $`(1, -t)`, $`0 < t < 1`.
 -/
 
 public section
@@ -38,7 +44,7 @@ namespace TauCeti.Examples.AdmissibleCone
 
 open Set Topology
 
-/-! ### The half-plane `Γ_1` -/
+/-! ## The half-plane $`\Gamma_1` -/
 
 /-- The half-plane `Γ_1 ⊂ ℝ²` contains `(1, -1/2)`, which is not in the positive quadrant. -/
 example : (![1, -1 / 2] : Fin 2 → ℝ) ∈ {μ : Fin 2 → ℝ | 0 < ∑ i, μ i} ∧
@@ -49,11 +55,11 @@ example : (![1, -1 / 2] : Fin 2 → ℝ) ∈ {μ : Fin 2 → ℝ | 0 < ∑ i, μ
 
 /-! ### The shifted quadrant -/
 
-/-- The shifted quadrant `{μ₀ > -1, μ₁ > -1}`. -/
+/-- The shifted quadrant $`\{\mu_0 > -1, \mu_1 > -1\}`. -/
 def shiftedQuadrant : Set (Fin 2 → ℝ) :=
   {μ | ∀ i, -1 < μ i}
 
-/-- Membership in `shiftedQuadrant` in terms of the coordinates. -/
+/-- Membership in {name}`shiftedQuadrant` in terms of the coordinates. -/
 @[simp]
 theorem mem_shiftedQuadrant {μ : Fin 2 → ℝ} : μ ∈ shiftedQuadrant ↔ ∀ i, -1 < μ i :=
   Iff.rfl
@@ -68,12 +74,12 @@ theorem comp_perm_mem_shiftedQuadrant (σ : Equiv.Perm (Fin 2)) {μ : Fin 2 → 
     (hμ : μ ∈ shiftedQuadrant) : μ ∘ σ ∈ shiftedQuadrant :=
   mem_shiftedQuadrant.2 fun i ↦ mem_shiftedQuadrant.1 hμ (σ i)
 
-/-- The shifted quadrant contains the positive quadrant `Γ_2`. -/
+/-- The shifted quadrant contains the positive quadrant $`\Gamma_2`. -/
 theorem mem_shiftedQuadrant_of_forall_pos {μ : Fin 2 → ℝ} (hμ : ∀ i, 0 < μ i) :
     μ ∈ shiftedQuadrant :=
   mem_shiftedQuadrant.2 fun i ↦ by linarith [hμ i]
 
-/-- The shifted quadrant contains `(-1/2, 1)` but not `3 • (-1/2, 1) = (-3/2, 3)`: it is not
+/-- The shifted quadrant contains $`(-1/2, 1)` but not $`3 \cdot (-1/2, 1) = (-3/2, 3)`: it is not
 invariant under positive dilations. -/
 theorem mem_shiftedQuadrant_and_smul_notMem :
     (![-1 / 2, 1] : Fin 2 → ℝ) ∈ shiftedQuadrant ∧
@@ -82,8 +88,8 @@ theorem mem_shiftedQuadrant_and_smul_notMem :
   have := mem_shiftedQuadrant.1 h 0
   norm_num at this
 
-/-- The shifted quadrant contains `(-1/2, -1/2)`, whose coordinate sum is negative: it is not
-contained in `Γ_1`. -/
+/-- The shifted quadrant contains $`(-1/2, -1/2)`, whose coordinate sum is negative: it is not
+contained in $`\Gamma_1`. -/
 theorem mem_shiftedQuadrant_and_sum_neg :
     (![-1 / 2, -1 / 2] : Fin 2 → ℝ) ∈ shiftedQuadrant ∧
       ∑ i, (![-1 / 2, -1 / 2] : Fin 2 → ℝ) i < 0 := by
@@ -95,13 +101,13 @@ theorem not_isAdmissibleCone_shiftedQuadrant : ¬ IsAdmissibleCone shiftedQuadra
 
 /-! ### A nonconvex admissible cone -/
 
-/-- The union of the positive quadrant with the wedge `{μ₀ > 0, -μ₀/2 < μ₁ < -μ₀/3}` and its
-mirror image under the transposition of the coordinates. -/
+/-- The union of the positive quadrant with the wedge $`\{\mu_0 > 0, -\mu_0/2 < \mu_1 < -\mu_0/3\}`
+and its mirror image under the transposition of the coordinates. -/
 def wedgeCone : Set (Fin 2 → ℝ) :=
   {μ | 0 < μ 0 ∧ 0 < μ 1} ∪ {μ | 0 < μ 0 ∧ -(μ 0 / 2) < μ 1 ∧ μ 1 < -(μ 0 / 3)} ∪
     {μ | 0 < μ 1 ∧ -(μ 1 / 2) < μ 0 ∧ μ 0 < -(μ 1 / 3)}
 
-/-- Membership in `wedgeCone` in terms of the two coordinates. -/
+/-- Membership in {name}`wedgeCone` in terms of the two coordinates. -/
 @[simp]
 theorem mem_wedgeCone {μ : Fin 2 → ℝ} :
     μ ∈ wedgeCone ↔ (0 < μ 0 ∧ 0 < μ 1) ∨ (0 < μ 0 ∧ -(μ 0 / 2) < μ 1 ∧ μ 1 < -(μ 0 / 3)) ∨
@@ -137,8 +143,8 @@ theorem isAdmissibleCone_wedgeCone : IsAdmissibleCone wedgeCone where
     rw [Fin.sum_univ_two]
     rcases hμ with ⟨h0, h1⟩ | ⟨-, h1, h2⟩ | ⟨-, h1, h2⟩ <;> linarith
 
-/-- `wedgeCone` is not convex: it contains `(1, -2/5)` and `(1, 1/10)` but not their midpoint
-`(1, -3/20)`. -/
+/-- {name}`wedgeCone` is not convex: it contains $`(1, -2/5)` and $`(1, 1/10)` but not their
+midpoint $`(1, -3/20)`. -/
 theorem not_convex_wedgeCone : ¬ Convex ℝ wedgeCone := by
   intro h
   have hx : (![1, -2 / 5] : Fin 2 → ℝ) ∈ wedgeCone := mem_wedgeCone.2 (by norm_num)
@@ -148,9 +154,9 @@ theorem not_convex_wedgeCone : ¬ Convex ℝ wedgeCone := by
   rw [mem_wedgeCone] at hm
   norm_num at hm
 
-/-- `wedgeCone` is not stable under adding the positive quadrant `Γ_2`:
-`(1, -2/5) ∈ wedgeCone` and `(1/100, 1/4) ∈ Γ_2`, but their sum `(101/100, -3/20)` is not in
-`wedgeCone`. -/
+/-- {name}`wedgeCone` is not stable under adding the positive quadrant $`\Gamma_2`:
+{lean}`(![1, -2/5] : Fin 2 → ℝ) ∈ wedgeCone` and $`(1/100, 1/4) \in \Gamma_2`, but their sum
+$`(101/100, -3/20)` is not in {name}`wedgeCone`. -/
 theorem add_notMem_wedgeCone :
     (![1, -2 / 5] : Fin 2 → ℝ) ∈ wedgeCone ∧
       (![1, -2 / 5] : Fin 2 → ℝ) + ![1 / 100, 1 / 4] ∉ wedgeCone := by
@@ -160,17 +166,18 @@ theorem add_notMem_wedgeCone :
 
 /-! ### Infinite intersections -/
 
-/-- The cone `{μ₀ + μ₁ > 0, μᵢ > -ε (μ₀ + μ₁)}`. -/
+/-- The cone $`\{\mu_0 + \mu_1 > 0,\ \mu_i > -\varepsilon(\mu_0 + \mu_1)\}`. -/
 def epsCone (ε : ℝ) : Set (Fin 2 → ℝ) :=
   {μ | 0 < μ 0 + μ 1 ∧ -(ε * (μ 0 + μ 1)) < μ 0 ∧ -(ε * (μ 0 + μ 1)) < μ 1}
 
-/-- Membership in `epsCone ε` in terms of the two coordinates. -/
+/-- Membership in {lean}`epsCone ε` in terms of the two coordinates. -/
 @[simp]
 theorem mem_epsCone {ε : ℝ} {μ : Fin 2 → ℝ} :
     μ ∈ epsCone ε ↔ 0 < μ 0 + μ 1 ∧ -(ε * (μ 0 + μ 1)) < μ 0 ∧ -(ε * (μ 0 + μ 1)) < μ 1 :=
   Iff.rfl
 
-/-- For `ε ≥ 0`, `{μ₀ + μ₁ > 0, μᵢ > -ε (μ₀ + μ₁)}` is an admissible cone. -/
+/-- For $`\varepsilon \ge 0`, $`\{\mu_0 + \mu_1 > 0,\ \mu_i > -\varepsilon(\mu_0 + \mu_1)\}` is an
+admissible cone. -/
 theorem isAdmissibleCone_epsCone {ε : ℝ} (hε : 0 ≤ ε) : IsAdmissibleCone (epsCone ε) where
   isOpen := by
     have h0 : Continuous fun μ : Fin 2 → ℝ ↦ μ 0 := continuous_apply 0
@@ -198,8 +205,9 @@ theorem isAdmissibleCone_epsCone {ε : ℝ} (hε : 0 ≤ ε) : IsAdmissibleCone 
     rw [Fin.sum_univ_two]
     exact (mem_epsCone.1 hμ).1
 
-/-- The intersection of the cones `{μ₀ + μ₁ > 0, μᵢ > -ε (μ₀ + μ₁)}` over all `ε > 0` is not
-open: it contains `(1, 0)` but not `(1, -t)` for any `0 < t < 1`. -/
+/-- The intersection of the cones $`\{\mu_0 + \mu_1 > 0,\ \mu_i > -\varepsilon(\mu_0 + \mu_1)\}`
+over all $`\varepsilon > 0` is not open: it contains $`(1, 0)` but not $`(1, -t)` for any
+$`0 < t < 1`. -/
 theorem not_isOpen_iInter_epsCone : ¬ IsOpen (⋂ ε > (0 : ℝ), epsCone ε) := by
   intro h
   let γ : ℝ → Fin 2 → ℝ := fun t ↦ ![1, -t]

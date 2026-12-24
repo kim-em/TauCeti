@@ -7,11 +7,14 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.AntidiagonalSpecialOrthogonal.RootSubgroup
 
-/-!
-# Examples of root subgroups of `SO_l^J`
+set_option doc.verso true
 
-The root matrices of `TauCeti.AntidiagonalSpecialOrthogonal.rootMatrix` for `l = 4` and the pair
-`(0, 1)`, the root `ε₁ - ε₂`, are `I + a(E₀₁ - E₂₃)`, and they lie in `SO_4^J`.
+/-!
+# Examples of root subgroups of $`\operatorname{SO}_l^J`
+
+The root matrices of {name}`TauCeti.AntidiagonalSpecialOrthogonal.rootMatrix` for $`l = 4` and the
+pair $`(0, 1)`, the root $`\varepsilon_1 - \varepsilon_2`, are $`I + a(E_{01} - E_{23})`, and they
+lie in $`\operatorname{SO}_4^J`.
 -/
 
 public section
@@ -22,7 +25,8 @@ namespace TauCeti.AntidiagonalSpecialOrthogonal
 
 variable {A : Type*} [CommRing A]
 
-/-- The root index `(0, 1)` of `SO_4^J`, of the root `ε₁ - ε₂`. -/
+/-- The root index $`(0, 1)` of $`\operatorname{SO}_4^J`, of the root
+$`\varepsilon_1 - \varepsilon_2`. -/
 def rootSubgroupIndexFour : RootSubgroupIndex 4 :=
   ⟨0, 1, by decide, by decide, by decide, by decide⟩
 

@@ -8,31 +8,36 @@ module
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The negative gradient flow of `x⁴` on `ℝ`
+# The negative gradient flow of $`x^4` on $`\mathbb{R}`
 
-The function `f(x) = x⁴` on `ℝ` has a degenerate critical point at `0`. This file records the two
-scalar computations shared by its test cases: the gradient `∇f(x) = 4 x³`
-(`TauCeti.gradient_pow_four`), and the explicit solution `t ↦ x₀ (1 + 8 x₀² t)^(-1/2)` of the
-negative gradient equation `x' = -4 x³` (`TauCeti.hasDerivAt_mul_rpow_neg_gradient_pow_four`).
+The function $`f(x) = x^4` on $`\mathbb{R}` has a degenerate critical point at $`0`. This file
+records the two scalar computations shared by its test cases: the gradient $`\nabla f(x) = 4 x^3`
+({forward}`TauCeti.gradient_pow_four`), and the explicit solution
+$`t \mapsto x_0 (1 + 8 x_0^2 t)^{-1/2}` of the negative gradient equation $`x' = -4 x^3`
+({forward}`TauCeti.hasDerivAt_mul_rpow_neg_gradient_pow_four`).
 
 They are used for the polynomial rate of convergence to a degenerate critical point
-(`TauCeti.Geometry.Manifold.Morse.Examples.ExponentialConvergence`) and for the sharpness of the
-Łojasiewicz exponent and length bound (`TauCeti.Examples.Analysis.Calculus.Morse.Lojasiewicz`).
+({module -checked}`TauCeti.Geometry.Manifold.Morse.Examples.ExponentialConvergence`) and for the
+sharpness of the Łojasiewicz exponent and length bound
+({module -checked}`TauCeti.Examples.Analysis.Calculus.Morse.Lojasiewicz`).
 -/
 
 public section
 
 namespace TauCeti
 
-/-- The gradient of `x ↦ x⁴` on `ℝ` is `x ↦ 4 x³`. -/
+/-- The gradient of $`x \mapsto x^4` on $`\mathbb{R}` is $`x \mapsto 4 x^3`. -/
 theorem gradient_pow_four (x : ℝ) : gradient (fun y : ℝ ↦ y ^ 4) x = 4 * x ^ 3 := by
   rw [gradient_eq_deriv']
   simp
 
-/-- The curve `t ↦ x₀ (1 + 8 x₀² t)^(-1/2)` solves the negative gradient equation `x' = -4 x³` of
-`x⁴` where `1 + 8 x₀² t > 0`. -/
+/-- The curve $`t \mapsto x_0 (1 + 8 x_0^2 t)^{-1/2}` solves the negative gradient equation
+$`x' = -4 x^3` of $`x^4` where $`1 + 8 x_0^2 t > 0`. -/
 theorem hasDerivAt_mul_rpow_neg_gradient_pow_four {x₀ t : ℝ} (ht : 0 < 1 + 8 * x₀ ^ 2 * t) :
     HasDerivAt (fun s ↦ x₀ * (1 + 8 * x₀ ^ 2 * s) ^ (-(1 / 2 : ℝ)))
       (-gradient (fun y : ℝ ↦ y ^ 4) (x₀ * (1 + 8 * x₀ ^ 2 * t) ^ (-(1 / 2 : ℝ)))) t := by

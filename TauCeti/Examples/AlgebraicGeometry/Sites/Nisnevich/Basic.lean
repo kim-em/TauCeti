@@ -8,6 +8,8 @@ module
 import TauCeti.AlgebraicGeometry.Sites.Nisnevich.Affine
 import TauCeti.AlgebraicGeometry.Sites.Nisnevich.EtaleComparison
 
+set_option doc.verso true
+
 /-!
 # Checks for Nisnevich coverings
 
@@ -15,10 +17,11 @@ The identity is a Nisnevich covering, while the spectrum of a quadratic field ex
 Nisnevich covering of the spectrum of the base field: its residue field extension is not an
 isomorphism.
 
-Presheaves of sets, of abelian groups and of `Λ`-modules on the small Nisnevich site can be
-sheafified, sheaves of `Λ`-modules form a Grothendieck abelian category, and the inverse image of
-the comparison morphism `Sh(X_ét) → Sh(X_Nis)` applies to Nisnevich sheafifications of presheaves
-of `Λ`-modules.
+Presheaves of sets, of abelian groups and of $`\Lambda`-modules on the small Nisnevich site can be
+sheafified, sheaves of $`\Lambda`-modules form a Grothendieck abelian category, and the inverse
+image of the comparison morphism
+$`\operatorname{Sh}(X_{\text{ét}}) \to \operatorname{Sh}(X_{\text{Nis}})` applies to Nisnevich
+sheafifications of presheaves of $`\Lambda`-modules.
 -/
 
 open CategoryTheory Limits AlgebraicGeometry TauCeti.AlgebraicGeometry.Scheme

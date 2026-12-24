@@ -19,24 +19,37 @@ public import TauCeti.RingTheory.Huber.Padic.TateAlgebra
 public import TauCeti.RingTheory.Huber.Prod
 public import TauCeti.RingTheory.Huber.Restricted.OneVariable
 
+set_option doc.verso true
+
 /-!
 # Examples of finite étale and étale morphisms of analytic adic spaces
 
-Concrete positive and negative examples for `TauCeti.AdicSpace.IsFiniteEtale` and
-`TauCeti.AdicSpace.IsEtaleLocalDescription` over `ℚ_[p]`:
+Concrete positive and negative examples for {name}`TauCeti.AdicSpace.IsFiniteEtale` and
+{name}`TauCeti.AdicSpace.IsEtaleLocalDescription` over $`\mathbb{Q}_p`:
 
-* the identities on `Spa(ℚ_[p], ℤ_[p])` and `Spa(ℚ_[p]⟨T⟩, ℤ_[p]⟨T⟩)` are finite étale and étale,
-  whereas (conditional on sheafiness `hs` of its structure presheaf) the identity on the
-  non-analytic space `Spa(ℤ_[p], ℤ_[p])` is neither;
-* any morphism from `Spa(0, 0)` into `Spa(ℚ_[p]⟨T⟩, ℤ_[p]⟨T⟩)` is finite étale, étale, and not
-  surjective;
-* the rational open immersion `{|T| ≤ |p|} ↪ Spa(ℚ_[p]⟨T⟩, ℤ_[p]⟨T⟩)` is étale
-  (`of_isOpenImmersion`) and not finite étale (`η_{|p|} ⤳ η_{|p|⁺}`);
-* the trivial double cover `Spa(A × A, (A × A)°) ⟶ Spa(A, A°)` of the closed unit disc is finite
-  étale and étale;
-* neither the squaring map `T ↦ S²` (for any prime `p`, including `p = 2`) nor the origin closed
-  immersion `T ↦ 0` on `Spa(ℚ_[p]⟨T⟩, ℤ_[p]⟨T⟩)` is étale or finite étale, obstructed by
-  `eq_of_sqZero_quotient` and `exists_of_sqZero_quotient` against `ℚ_[p]⟨X⟩ ⧸ (X²)`.
+* the identities on $`\operatorname{Spa}(\mathbb{Q}_p, \mathbb{Z}_p)` and
+  $`\operatorname{Spa}(\mathbb{Q}_p\langle T\rangle, \mathbb{Z}_p\langle T\rangle)` are finite étale
+  and étale, whereas (conditional on sheafiness hs of its structure presheaf) the identity on the
+  non-analytic space $`\operatorname{Spa}(\mathbb{Z}_p, \mathbb{Z}_p)` is neither;
+* any morphism from $`\operatorname{Spa}(0, 0)` into
+  $`\operatorname{Spa}(\mathbb{Q}_p\langle T\rangle, \mathbb{Z}_p\langle T\rangle)` is finite étale,
+  étale, and not surjective;
+* the rational open immersion
+  $`\{|T| \le |p|\} \hookrightarrow \operatorname{Spa}(\mathbb{Q}_p\langle T\rangle, \mathbb{Z}_p\langle T\rangle)`
+  is étale
+  ({name (full := TauCeti.AdicSpace.IsEtaleLocalDescription.of_isOpenImmersion)}`of_isOpenImmersion`)
+  and not finite étale ($`\eta_{|p|} \rightsquigarrow \eta_{|p|^+}`);
+* the trivial double cover
+  $`\operatorname{Spa}(A \times A, (A \times A)^\circ) \longrightarrow \operatorname{Spa}(A, A^\circ)`
+  of the closed unit disc is finite étale and étale;
+* neither the squaring map $`T \mapsto S^2` (for any prime $`p`, including $`p = 2`) nor the origin
+  closed immersion $`T \mapsto 0` on
+  $`\operatorname{Spa}(\mathbb{Q}_p\langle T\rangle, \mathbb{Z}_p\langle T\rangle)` is étale or
+  finite étale, obstructed by
+  {name (full := TauCeti.AdicSpace.IsEtaleLocalDescription.eq_of_sqZero_quotient)}`eq_of_sqZero_quotient`
+  and
+  {name (full := TauCeti.AdicSpace.IsEtaleLocalDescription.exists_of_sqZero_quotient)}`exists_of_sqZero_quotient`
+  against $`\mathbb{Q}_p\langle X\rangle / (X^2)`.
 -/
 
 public section
@@ -49,17 +62,18 @@ open Huber PreAdicSpace ValuationSpectrum
 
 variable (p : ℕ) [Fact p.Prime]
 
-/-- The `p`-adic base Huber pair `(ℚ_[p], ℤ_[p])`. -/
+/-- The {lean}`p`-adic base Huber pair $`(\mathbb{Q}_p, \mathbb{Z}_p)`. -/
 noncomputable abbrev basePair : Pair ℚ_[p] := Pair.powerBounded ℚ_[p]
 
-/-- The closed unit disc Huber pair `(ℚ_[p]⟨T⟩, ℤ_[p]⟨T⟩)` over `ℚ_[p]`. -/
+/-- The closed unit disc Huber pair $`(\mathbb{Q}_p\langle T\rangle, \mathbb{Z}_p\langle T\rangle)`
+over $`\mathbb{Q}_p`. -/
 noncomputable abbrev discPair := (basePair p).polydisc 1
 
-/-- Sheafiness of `(ℚ_[p], ℤ_[p])`. -/
+/-- Sheafiness of $`(\mathbb{Q}_p, \mathbb{Z}_p)`. -/
 theorem isSheafy_basePair : IsSheafyForEveryPresentation (basePair p).plus :=
   isSheafyForEveryPresentation_of_isStronglyNoetherian (basePair p).isRingOfIntegralElements
 
-/-- Sheafiness of `(ℚ_[p]⟨T⟩, ℤ_[p]⟨T⟩)`. -/
+/-- Sheafiness of $`(\mathbb{Q}_p\langle T\rangle, \mathbb{Z}_p\langle T\rangle)`. -/
 theorem isSheafy_discPair : IsSheafyForEveryPresentation (discPair p).plus :=
   isSheafyForEveryPresentation_of_isStronglyNoetherian (discPair p).isRingOfIntegralElements
 
@@ -165,7 +179,7 @@ example :
     .of_isFiniteEtale (AdicSpace.isFiniteEtale_comapOfPair _ hB φ hφ)⟩
 
 private structure DualNumberData (p : ℕ) [Fact p.Prime] : Type 1 where
-  /-- Dual-number coefficient ring `ℚ_[p]⟨X⟩ ⧸ (X²)`. -/
+  /-- Dual-number coefficient ring $`\mathbb{Q}_p\langle X\rangle / (X^2)`. -/
   D : Type
   [commRing : CommRing D]
   [uniformSpace : UniformSpace D]
@@ -174,27 +188,33 @@ private structure DualNumberData (p : ℕ) [Fact p.Prime] : Type 1 where
   [completeSpace : CompleteSpace D]
   [t0Space : T0Space D]
   [isHuberRing : IsHuberRing D]
-  /-- Huber pair on `D` induced by the quotient of `discPair p` by `(X²)`. -/
+  /-- Huber pair on {name (full := TauCeti.AdicSpace.Examples.DualNumberData.D)}`D` induced by the
+  quotient of {lean}`discPair p` by $`(X^2)`. -/
   pair : Pair D
-  /-- Sheafiness of `pair`. -/
+  /-- Sheafiness of {name (full := TauCeti.AdicSpace.Examples.DualNumberData.pair)}`pair`. -/
   isSheafy : IsSheafyForEveryPresentation pair.plus
-  /-- Dual-number generator `ε = X mod (X²)`. -/
+  /-- Dual-number generator $`\varepsilon = X \bmod (X^2)`. -/
   ε : D
   ε_mem_plus : ε ∈ pair.plus
   ε_sq : ε ^ 2 = 0
   ε_ne_zero : ε ≠ 0
-  /-- Square-zero ideal `(ε)` in `D`. -/
+  /-- Square-zero ideal $`(\varepsilon)` in
+  {name (full := TauCeti.AdicSpace.Examples.DualNumberData.D)}`D`. -/
   ideal : Ideal D
   ideal_sq : ideal ^ 2 = ⊥
   mk_ε : Ideal.Quotient.mk ideal ε = 0
   [t0SpaceQuotient : T0Space (D ⧸ ideal)]
-  /-- Sheafiness of the quotient Huber pair `pair.quotient ideal`. -/
+  /-- Sheafiness of the quotient Huber pair {name}`Pair.quotient` of
+  {name (full := TauCeti.AdicSpace.Examples.DualNumberData.pair)}`pair` by
+  {name (full := TauCeti.AdicSpace.Examples.DualNumberData.ideal)}`ideal`. -/
   isSheafyQuotient : IsSheafyForEveryPresentation (pair.quotient ideal).plus
-  /-- Base Huber-pair morphism `(ℚ_[p], ℤ_[p]) → (D, D⁺)`. -/
+  /-- Base Huber-pair morphism $`(\mathbb{Q}_p, \mathbb{Z}_p) \to (D, D^+)`. -/
   baseHom : Pair.Hom (basePair p) pair
-  /-- Evaluation of `discPair p` at `T ↦ 0` in `dualPair`. -/
+  /-- Evaluation of {lean}`discPair p` at $`T \mapsto 0` in
+  {forward}`TauCeti.AdicSpace.Examples.dualPair`. -/
   σ₀ : Pair.Hom (discPair p) pair
-  /-- Evaluation of `discPair p` at `T ↦ ε` in `dualPair`. -/
+  /-- Evaluation of {lean}`discPair p` at $`T \mapsto \varepsilon` in
+  {forward}`TauCeti.AdicSpace.Examples.dualPair`. -/
   σ_ε : Pair.Hom (discPair p) pair
   σ₀_base : σ₀.comp ((basePair p).weightedCompletionHom isWeightFamily_one_weight) = baseHom
   σε_base : σ_ε.comp ((basePair p).weightedCompletionHom isWeightFamily_one_weight) = baseHom

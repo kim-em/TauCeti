@@ -13,36 +13,44 @@ import Mathlib.Algebra.Group.Subgroup.ZPowers.Lemmas
 import TauCeti.Data.ZMod.Quotient.Group
 import TauCeti.RingTheory.Flat.Balanced.Dimension
 import TauCeti.RingTheory.Ideal.Span.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# First computations of `Tor` over a ring
+# First computations of $`\operatorname{Tor}` over a ring
 
-This file computes `Tor` of cyclic modules in two examples, from the formula
-`Tor₁^A(A ⧸ I, A ⧸ K) ≃+ (I ∩ K) ⧸ I K` for a right ideal `I` and a left ideal `K`
-(`TauCeti.nonempty_balancedTorOneQuotientEquiv`).
+This file computes $`\operatorname{Tor}` of cyclic modules in two examples, from the formula
+$`\operatorname{Tor}_1^A(A / I, A / K) \simeq_{+} (I \cap K) / I K` for a right ideal $`I` and a
+left ideal $`K` ({name}`TauCeti.nonempty_balancedTorOneQuotientEquiv`).
 
-* **Abelian groups.** For nonzero integers `m` and `n`,
-  `Tor₁^ℤ(ℤ ⧸ m, ℤ ⧸ n) ≃+ ℤ ⧸ gcd(m, n)`
-  (`TauCeti.nonempty_balancedTorOneIntQuotientEquiv`), and `Tor₁^ℤ(ℤ ⧸ m, ℤ ⧸ n)` vanishes when
-  `m = 0` or `n = 0` (`TauCeti.isZero_balancedTor_one_int_quotient`). Here
-  `mℤ ∩ nℤ = lcm(m, n) ℤ` and the products generate `mnℤ` (`Int.closure_image2_mul_zmultiples`),
-  and `lcm(m, n) ℤ ⧸ mnℤ` is cyclic of order `|mn| / lcm(m, n) = gcd(m, n)`
-  (`Int.zmultiplesLcmQuotientEquiv`).
-* **Upper triangular matrices.** Let `T` be the ring of upper triangular `2 × 2` matrices over a
-  ring `A`, and `J` the ideal of matrices supported at the entry `(0, 1)`, generated both as a right
-  and as a left ideal by the matrix unit `e = E₀₁`. For a field `A = k` this is the Jacobson radical
-  of `T₂(k)`. Since `J² = 0`, `Tor₁^T(T ⧸ J, T ⧸ J) ≃+ J ⧸ J² = J ≃+ A`
-  (`TauCeti.UpperTriangularTwo.nonempty_balancedTorOneEquiv`). As a left module, `J ≅ T E₀₀` is
-  projective, so the left module `T ⧸ J` has projective dimension at most one
-  (`TauCeti.UpperTriangularTwo.hasProjectiveDimensionLT_quotient`), and `Tor_{n+2}^T(N, T ⧸ J)`
-  vanishes for every right module `N` (`TauCeti.UpperTriangularTwo.isZero_balancedTor_add_two`).
+* *Abelian groups.* For nonzero integers $`m` and $`n`,
+  $`\operatorname{Tor}_1^{\mathbb{Z}}(\mathbb{Z} / m, \mathbb{Z} / n) \simeq_{+} \mathbb{Z} / \gcd(m, n)`
+  ({forward}`TauCeti.nonempty_balancedTorOneIntQuotientEquiv`), and
+  $`\operatorname{Tor}_1^{\mathbb{Z}}(\mathbb{Z} / m, \mathbb{Z} / n)` vanishes when $`m = 0` or
+  $`n = 0` ({forward}`TauCeti.isZero_balancedTor_one_int_quotient`). Here
+  $`m\mathbb{Z} \cap n\mathbb{Z} = \operatorname{lcm}(m, n) \mathbb{Z}` and the products generate
+  $`mn\mathbb{Z}` ({name}`Int.closure_image2_mul_zmultiples`), and
+  $`\operatorname{lcm}(m, n) \mathbb{Z} / mn\mathbb{Z}` is cyclic of order
+  $`|mn| / \operatorname{lcm}(m, n) = \gcd(m, n)` ({name}`Int.zmultiplesLcmQuotientEquiv`).
+* *Upper triangular matrices.* Let $`T` be the ring of upper triangular $`2 \times 2` matrices over
+  a ring $`A`, and $`J` the ideal of matrices supported at the entry $`(0, 1)`, generated both as a
+  right and as a left ideal by the matrix unit $`e = E_{01}`. For a field $`A = k` this is the
+  Jacobson radical of $`T_2(k)`. Since $`J^2 = 0`,
+  $`\operatorname{Tor}_1^T(T / J, T / J) \simeq_{+} J / J^2 = J \simeq_{+} A`
+  ({forward}`TauCeti.UpperTriangularTwo.nonempty_balancedTorOneEquiv`). As a left module,
+  $`J \cong T E_{00}` is projective, so the left module $`T / J` has projective dimension at most
+  one ({name}`TauCeti.UpperTriangularTwo.hasProjectiveDimensionLT_quotient`), and
+  $`\operatorname{Tor}_{n+2}^T(N, T / J)` vanishes for every right module $`N`
+  ({forward}`TauCeti.UpperTriangularTwo.isZero_balancedTor_add_two`).
 
 ## References
 
-* C. A. Weibel, *An introduction to homological algebra*, Cambridge Stud. Adv. Math. 38,
-  Cambridge University Press, 1994: Calculation 3.1.1, p. 66, for `Tor₁^ℤ(ℤ ⧸ p, B)` as the
-  `p`-torsion of `B`, and Exercise 3.1.3, p. 68, for `Tor₁^R(R ⧸ I, R ⧸ J) ≅ (I ∩ J) ⧸ I J`, with
-  `Tor₁^R(R ⧸ I, R ⧸ I) ≅ I ⧸ I²` for a two-sided ideal `I`.
+* C. A. Weibel, _An introduction to homological algebra_, Cambridge Stud. Adv. Math. 38, Cambridge
+  University Press, 1994: Calculation 3.1.1, p. 66, for
+  $`\operatorname{Tor}_1^{\mathbb{Z}}(\mathbb{Z} / p, B)` as the $`p`-torsion of $`B`, and Exercise
+  3.1.3, p. 68, for $`\operatorname{Tor}_1^R(R / I, R / J) \cong (I \cap J) / I J`, with
+  $`\operatorname{Tor}_1^R(R / I, R / I) \cong I / I^2` for a two-sided ideal $`I`.
 -/
 
 public section
@@ -59,8 +67,10 @@ namespace TauCeti
 
 section Int
 
-/-- `Tor₁^ℤ(ℤ ⧸ m, ℤ ⧸ n)` is `lcm(m, n) ℤ ⧸ mnℤ`: the cyclic formula, with `mℤ ∩ nℤ = lcm(m, n) ℤ`
-and the products generating `mnℤ`. -/
+/-- $`\operatorname{Tor}_1^{\mathbb{Z}}(\mathbb{Z} / m, \mathbb{Z} / n)` is
+$`\operatorname{lcm}(m, n) \mathbb{Z} / mn\mathbb{Z}`: the cyclic formula, with
+$`m\mathbb{Z} \cap n\mathbb{Z} = \operatorname{lcm}(m, n) \mathbb{Z}` and the products generating
+$`mn\mathbb{Z}`. -/
 private theorem nonempty_balancedTorOne_int_quotient_addEquiv (m n : ℤ) :
     Nonempty ((((BalancedTor ℤ ℤ 1).obj (ModuleCat.of ℤᵐᵒᵖ (ℤ ⧸ Submodule.span ℤᵐᵒᵖ {m}))).obj
         (ModuleCat.of ℤ (ℤ ⧸ Ideal.span {n}))) ≃+
@@ -79,16 +89,17 @@ private theorem nonempty_balancedTorOne_int_quotient_addEquiv (m n : ℤ) :
   rw [hI, hK, hIs, hKs, Int.zmultiples_inf, Int.closure_image2_mul_zmultiples] at e
   exact ⟨e⟩
 
-/-- **`Tor₁` of cyclic abelian groups.** For nonzero integers `m` and `n`,
-`Tor₁^ℤ(ℤ ⧸ m, ℤ ⧸ n)` is cyclic of order `gcd(m, n)`. See Weibel, *An introduction to homological
-algebra*, Calculation 3.1.1. -/
+/-- *$`\operatorname{Tor}_1` of cyclic abelian groups.* For nonzero integers {lean}`m` and
+{lean}`n`, $`\operatorname{Tor}_1^{\mathbb{Z}}(\mathbb{Z} / m, \mathbb{Z} / n)` is cyclic of order
+$`\gcd(m, n)`. See Weibel, *An introduction to homological algebra*, Calculation 3.1.1. -/
 theorem nonempty_balancedTorOneIntQuotientEquiv {m n : ℤ} (hm : m ≠ 0) (hn : n ≠ 0) :
     Nonempty ((((BalancedTor ℤ ℤ 1).obj (ModuleCat.of ℤᵐᵒᵖ (ℤ ⧸ Submodule.span ℤᵐᵒᵖ {m}))).obj
       (ModuleCat.of ℤ (ℤ ⧸ Ideal.span {n}))) ≃+ ZMod (m.gcd n)) :=
   let ⟨e⟩ := nonempty_balancedTorOne_int_quotient_addEquiv m n
   ⟨e.trans (Int.zmultiplesLcmQuotientEquiv hm hn)⟩
 
-/-- `Tor₁^ℤ(ℤ ⧸ m, ℤ ⧸ n)` vanishes when `m = 0` or `n = 0`, since then `mℤ ∩ nℤ = 0`. -/
+/-- $`\operatorname{Tor}_1^{\mathbb{Z}}(\mathbb{Z} / m, \mathbb{Z} / n)` vanishes when $`m = 0` or
+$`n = 0`, since then $`m\mathbb{Z} \cap n\mathbb{Z} = 0`. -/
 theorem isZero_balancedTor_one_int_quotient {m n : ℤ} (h : m = 0 ∨ n = 0) :
     IsZero (((BalancedTor ℤ ℤ 1).obj (ModuleCat.of ℤᵐᵒᵖ (ℤ ⧸ Submodule.span ℤᵐᵒᵖ {m}))).obj
       (ModuleCat.of ℤ (ℤ ⧸ Ideal.span {n}))) := by
@@ -102,7 +113,7 @@ theorem isZero_balancedTor_one_int_quotient {m n : ℤ} (h : m = 0 ∨ n = 0) :
 
 end Int
 
-/-! ### Upper triangular `2 × 2` matrices -/
+/-! ### Upper triangular $`2 \times 2` matrices -/
 
 namespace UpperTriangularTwo
 
@@ -112,9 +123,10 @@ local notation "T" => blockTriangularSubalgebra R A (id : Fin 2 → Fin 2)
 
 local notation "M₂" => Matrix (Fin 2) (Fin 2) A
 
-/-- **Higher `Tor` over upper triangular matrices.** `Tor_{n+2}^T(N, T ⧸ T E₀₁)` vanishes for every
-right module `N` over the ring `T` of upper triangular `2 × 2` matrices, whatever the ground
-ring `S` of `Tor`. -/
+/-- *Higher $`\operatorname{Tor}` over upper triangular matrices.*
+$`\operatorname{Tor}_{n+2}^T(N, T / T E_{01})` vanishes for every right module {lean}`N` over the
+ring $`T` of upper triangular $`2 \times 2` matrices, whatever the ground ring {lean}`S` of
+$`\operatorname{Tor}`. -/
 theorem isZero_balancedTor_add_two (S : Type*) [CommRing S] [Algebra S T] {e : T}
     (he : (e : M₂) = single 0 1 1) (n : ℕ) (N : ModuleCat.{u} Tᵐᵒᵖ) :
     IsZero (((BalancedTor S T (n + 2)).obj N).obj (ModuleCat.of T (T ⧸ Ideal.span {e}))) := by
@@ -122,10 +134,11 @@ theorem isZero_balancedTor_add_two (S : Type*) [CommRing S] [Algebra S T] {e : T
   have := hasFlatDimensionLT_of_hasProjectiveDimensionLT (ModuleCat.of T (T ⧸ Ideal.span {e})) 2
   exact HasFlatDimensionLT.isZero_balancedTor (n := 2) S (by omega) N
 
-/-- **`Tor₁` over upper triangular matrices.** For the ring `T` of upper triangular `2 × 2`
-matrices over `A` and the ideal `J` of matrices supported at the entry `(0, 1)`, generated by `E₀₁`
-both as a right and as a left ideal, `Tor₁^T(T ⧸ J, T ⧸ J) ≃+ J ⧸ J² = J ≃+ A`, as `J² = 0`.
-See Weibel, *An introduction to homological algebra*, Exercise 3.1.3. -/
+/-- *$`\operatorname{Tor}_1` over upper triangular matrices.* For the ring $`T` of upper triangular
+$`2 \times 2` matrices over {lean}`A` and the ideal $`J` of matrices supported at the entry
+$`(0, 1)`, generated by $`E_{01}` both as a right and as a left ideal,
+$`\operatorname{Tor}_1^T(T / J, T / J) \simeq_{+} J / J^2 = J \simeq_{+} A`, as $`J^2 = 0`. See
+Weibel, _An introduction to homological algebra_, Exercise 3.1.3. -/
 theorem nonempty_balancedTorOneEquiv {e : T} (he : (e : M₂) = single 0 1 1) :
     Nonempty ((((BalancedTor ℤ T 1).obj (ModuleCat.of Tᵐᵒᵖ (T ⧸ Submodule.span Tᵐᵒᵖ {e}))).obj
       (ModuleCat.of T (T ⧸ Ideal.span {e}))) ≃+ A) := by

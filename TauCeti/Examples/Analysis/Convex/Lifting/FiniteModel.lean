@@ -12,34 +12,40 @@ import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples of finite mixed-integer models and their exact lifts
 
-Small real examples for `TauCeti.ConvexLifting.FiniteModel`, its coordinate maps
-`TauCeti.ConvexLifting.project`, `TauCeti.ConvexLifting.height` and
-`TauCeti.ConvexLifting.insertHeight`, and the two exact reformulations
-`TauCeti.ConvexLifting.FiniteModel.normalizedLift` and
-`TauCeti.ConvexLifting.FiniteModel.separableLift`.
+Small real examples for {name}`TauCeti.ConvexLifting.FiniteModel`, its coordinate maps
+{name}`TauCeti.ConvexLifting.project`, {name}`TauCeti.ConvexLifting.height` and
+{name}`TauCeti.ConvexLifting.insertHeight`, and the two exact reformulations
+{name}`TauCeti.ConvexLifting.FiniteModel.normalizedLift` and
+{name}`TauCeti.ConvexLifting.FiniteModel.separableLift`.
 
-* Coordinates: splitting the continuous block `(3, 7)` of a point with one original and one
-  appended coordinate gives the projection `(3)` and the height `(7)`, and inserting `(7)` into
-  `(3)` reconstructs `(3, 7)`. The affine argument `x + z + 2` is `1` at `(x, z) = (-1, 0)`, and
-  `-1` without the offset; the objective `2 x - 3 z` is `-2` there.
-* The running model `mixedSquareModel`: a continuous `x ∈ [-1, 1]`, an integer `z ∈ {0, 1}`, the
-  residual `(x + z) ^ 2 - 1 ≤ 0` and the objective `x + z`. The point `(0, 1/2)` lies in the
-  continuous relaxation, with objective `1/2`, but is not mixed feasible.
-* Normalization `mixedSquareNormalized c` replaces `x + z` by a continuous argument `u` with
-  `u = x + z + c`. For `c = 0` both added affine rows vanish at `(x, z, u) = (-1, 0, -1)`. For
-  `c = 2` the rows take the values `2` and `-2` at `(-1, 0, 1)`, equal to their right sides, and
-  this point is feasible for `c = 2` but not for `c = -2`. The argument `u = 1/2` of the feasible
-  point `(1/2, 0)` is not integral, so it must be a continuous coordinate.
-* Separable lifting `mixedSquareSeparable` of the normalized model adds a height `v` with
-  `u ^ 2 - 1 ≤ v ≤ 0`; the added coordinates carry zero objective coefficients. At `u = 1/2` the
-  height `v = -3/4` is feasible.
-* All three models attain the minimum `-1` at the lifts of `(-1, 0)`.
-* A negative weight breaks separable projection: for the residual `-x` written as `-1` times the
-  component `x`, the lift admits `(x, y) = (-1, 0)`, whose projection violates `-x ≤ 0`.
+* Coordinates: splitting the continuous block $`(3, 7)` of a point with one original and one
+  appended coordinate gives the projection $`(3)` and the height $`(7)`, and inserting $`(7)` into
+  $`(3)` reconstructs $`(3, 7)`. The affine argument $`x + z + 2` is $`1` at $`(x, z) = (-1, 0)`,
+  and $`-1` without the offset; the objective $`2x - 3z` is $`-2` there.
+* The running model {forward (full := TauCeti.ConvexLifting.mixedSquareModel)}`mixedSquareModel`: a
+  continuous $`x \in [-1, 1]`, an integer $`z \in \{0, 1\}`, the residual $`(x + z)^2 - 1 \le 0` and
+  the objective $`x + z`. The point $`(0, 1/2)` lies in the continuous relaxation, with objective
+  $`1/2`, but is not mixed feasible.
+* Normalization {forward_lean (ns := TauCeti.ConvexLifting.FiniteModel)}`mixedSquareNormalized c`
+  replaces $`x + z` by a continuous argument $`u` with $`u = x + z + c`. For $`c = 0` both added
+  affine rows vanish at $`(x, z, u) = (-1, 0, -1)`. For $`c = 2` the rows take the values $`2` and
+  $`-2` at $`(-1, 0, 1)`, equal to their right sides, and this point is feasible for $`c = 2` but
+  not for $`c = -2`. The argument $`u = 1/2` of the feasible point $`(1/2, 0)` is not integral, so
+  it must be a continuous coordinate.
+* Separable lifting
+  {forward (full := TauCeti.ConvexLifting.mixedSquareSeparable)}`mixedSquareSeparable` of the
+  normalized model adds a height $`v` with $`u^2 - 1 \le v \le 0`; the added coordinates carry zero
+  objective coefficients. At $`u = 1/2` the height $`v = -3/4` is feasible.
+* All three models attain the minimum $`-1` at the lifts of $`(-1, 0)`.
+* A negative weight breaks separable projection: for the residual $`-x` written as $`-1` times the
+  component $`x`, the lift admits $`(x, y) = (-1, 0)`, whose projection violates $`-x \le 0`.
 -/
 
 public section
@@ -50,41 +56,42 @@ namespace TauCeti.ConvexLifting
 
 open FiniteModel
 
-/-! ### Coordinates, affine arguments and objectives -/
+/-! ## Coordinates, affine arguments and objectives -/
 
 /-- With one original and one appended continuous coordinate and an empty integer block,
-projecting the continuous coordinates `(3, 7)` keeps `(3)`. -/
+projecting the continuous coordinates $`(3, 7)` keeps $`(3)`. -/
 theorem project_three_seven : project ((![3, 7], ![]) : Point (1 + 1) 0) = (![3], ![]) := by
   ext i
   · fin_cases i
     simp
   · exact i.elim0
 
-/-- With one original and one appended continuous coordinate, the height of `(3, 7)` is `(7)`. -/
+/-- With one original and one appended continuous coordinate, the height of $`(3, 7)` is $`(7)`. -/
 theorem height_three_seven : height ((![3, 7], ![]) : Point (1 + 1) 0) = ![7] := by
   ext j
   fin_cases j
   simp
 
-/-- Inserting the height `(7)` into the point `(3)` with empty integer block gives `(3, 7)`. -/
+/-- Inserting the height $`(7)` into the point $`(3)` with empty integer block gives $`(3, 7)`. -/
 theorem insertHeight_three_seven :
     insertHeight ((![3], ![]) : Point 1 0) ![7] = ((![3, 7], ![]) : Point (1 + 1) 0) := by
   rw [← insertHeight_project_height ((![3, 7], ![]) : Point (1 + 1) 0), project_three_seven,
     height_three_seven]
 
-/-- The affine argument `x + z + 2` equals `1` at `(x, z) = (-1, 0)`. -/
+/-- The affine argument $`x + z + 2` equals $`1` at $`(x, z) = (-1, 0)`. -/
 theorem affineArgument_one_one_two :
     affineArgument ![1] ![1] 2 ((![-1], ![0]) : Point 1 1) = 1 := by
   norm_num [affineArgument_apply]
 
-/-- Without the offset, the affine argument `x + z` equals `-1` at `(x, z) = (-1, 0)`. -/
+/-- Without the offset, the affine argument $`x + z` equals $`-1` at $`(x, z) = (-1, 0)`. -/
 theorem affineArgument_one_one_zero :
     affineArgument ![1] ![1] 0 ((![-1], ![0]) : Point 1 1) = -1 := by
   norm_num [affineArgument_apply]
 
 namespace FiniteModel
 
-/-- The objective with coefficients `c1 = (2)` and `c2 = (-3)` equals `-2` at `(x, z) = (-1, 0)`.
+/-- The objective with coefficients $`c_1 = (2)` and $`c_2 = (-3)` equals $`-2` at
+$`(x, z) = (-1, 0)`.
 -/
 theorem objective_two_neg_three {l r : ℕ} (d : FiniteModel 1 1 l r) (hc1 : d.c1 = ![2])
     (hc2 : d.c2 = ![-3]) : d.objective (![-1], ![0]) = -2 := by
@@ -94,9 +101,9 @@ end FiniteModel
 
 /-! ### The running mixed model -/
 
-/-- The mixed model with a continuous coordinate `x`, an integer coordinate `z`, the affine rows
-`x ≤ 1` and `-x ≤ 1`, the bounds `0 ≤ z ≤ 1`, the nonlinear residual `(x + z) ^ 2 - 1 ≤ 0` and the
-objective `x + z`. -/
+/-- The mixed model with a continuous coordinate $`x`, an integer coordinate $`z`, the affine rows
+$`x \le 1` and $`-x \le 1`, the bounds $`0 \le z \le 1`, the nonlinear residual
+$`(x + z)^2 - 1 \le 0` and the objective $`x + z`. -/
 def mixedSquareModel : FiniteModel 1 1 1 2 where
   g _ p := (p.1 0 + p.2 0) ^ 2 - 1
   A := ![![1], ![-1]]
@@ -107,12 +114,12 @@ def mixedSquareModel : FiniteModel 1 1 1 2 where
   lo := 0
   hi := 1
 
-/-- The objective of `mixedSquareModel` is `x + z`. -/
+/-- The objective of {name}`mixedSquareModel` is $`x + z`. -/
 theorem mixedSquareModel_objective (p : Point 1 1) :
     mixedSquareModel.objective p = p.1 0 + p.2 0 := by
   simp [objective_apply, mixedSquareModel]
 
-/-- Membership in the continuous relaxation of `mixedSquareModel`. -/
+/-- Membership in the continuous relaxation of {name}`mixedSquareModel`. -/
 theorem mem_mixedSquareModel_relaxationOn_iff (p : Point 1 1) :
     p ∈ mixedSquareModel.relaxationOn univ ↔
       (p.1 0 + p.2 0) ^ 2 ≤ 1 ∧ p.1 0 ≤ 1 ∧ -p.1 0 ≤ 1 ∧ 0 ≤ p.2 0 ∧ p.2 0 ≤ 1 := by
@@ -120,7 +127,7 @@ theorem mem_mixedSquareModel_relaxationOn_iff (p : Point 1 1) :
     Fin.sum_univ_one, mixedSquareModel]
   norm_num [and_assoc]
 
-/-- Membership in the mixed feasible set of `mixedSquareModel`. -/
+/-- Membership in the mixed feasible set of {name}`mixedSquareModel`. -/
 theorem mem_mixedSquareModel_feasibleOn_iff (p : Point 1 1) :
     p ∈ mixedSquareModel.feasibleOn univ ↔
       (p.1 0 + p.2 0) ^ 2 ≤ 1 ∧ p.1 0 ≤ 1 ∧ -p.1 0 ≤ 1 ∧ (p.2 0 = 0 ∨ p.2 0 = 1) := by
@@ -143,26 +150,26 @@ theorem mem_mixedSquareModel_feasibleOn_iff (p : Point 1 1) :
     mixedSquareModel]
   norm_num [and_assoc]
 
-/-- The point `(0, 1/2)` lies in the continuous relaxation of `mixedSquareModel`, since
-`(0 + 1/2) ^ 2 = 1/4 ≤ 1` and the bounds hold. -/
+/-- The point $`(0, 1/2)` lies in the continuous relaxation of {name}`mixedSquareModel`, since
+$`(0 + 1/2)^2 = 1/4 \le 1` and the bounds hold. -/
 theorem mem_mixedSquareModel_relaxationOn_zero_half :
     ((![0], ![1 / 2]) : Point 1 1) ∈ mixedSquareModel.relaxationOn univ := by
   rw [mem_mixedSquareModel_relaxationOn_iff]
   norm_num
 
-/-- The point `(0, 1/2)` is not mixed feasible for `mixedSquareModel`, since `1/2` is not an
+/-- The point $`(0, 1/2)` is not mixed feasible for {name}`mixedSquareModel`, since $`1/2` is not an
 integer. -/
 theorem notMem_mixedSquareModel_feasibleOn_zero_half :
     ((![0], ![1 / 2]) : Point 1 1) ∉ mixedSquareModel.feasibleOn univ := by
   rw [mem_mixedSquareModel_feasibleOn_iff]
   norm_num
 
-/-- The relaxed objective of `mixedSquareModel` at `(0, 1/2)` is `1/2`. -/
+/-- The relaxed objective of {name}`mixedSquareModel` at $`(0, 1/2)` is $`1/2`. -/
 theorem mixedSquareModel_objective_zero_half :
     mixedSquareModel.objective (![0], ![1 / 2]) = 1 / 2 := by
   norm_num [mixedSquareModel_objective]
 
-/-- `mixedSquareModel` attains its mixed minimum `-1` at `(x, z) = (-1, 0)`. -/
+/-- {name}`mixedSquareModel` attains its mixed minimum $`-1` at $`(x, z) = (-1, 0)`. -/
 theorem isMinOn_mixedSquareModel :
     ((![-1], ![0]) : Point 1 1) ∈ mixedSquareModel.feasibleOn univ ∧
       IsMinOn mixedSquareModel.objective (mixedSquareModel.feasibleOn univ) (![-1], ![0]) ∧
@@ -176,21 +183,21 @@ theorem isMinOn_mixedSquareModel :
 
 /-! ### Affine-argument normalization -/
 
-/-- The residual of `mixedSquareModel` is `(u - c) ^ 2 - 1` at the affine argument
-`u = x + z + c`. -/
+/-- The residual of {name}`mixedSquareModel` is $`(u - c)^2 - 1` at the affine argument
+$`u = x + z + c`. -/
 private theorem mixedSquareModel_g_eq (c : ℝ) (i : Fin 1) (p : Point 1 1) :
     mixedSquareModel.g i p = ∑ j, (1 : Fin 1 → Fin 1 → ℝ) i j *
       (fun _ u => (u - c) ^ 2 - 1 : Fin 1 → ℝ → ℝ) j
         (affineArgument ((1 : Fin 1 → Fin 1 → ℝ) j) ((1 : Fin 1 → Fin 1 → ℝ) j) c p) := by
   simp [mixedSquareModel, affineArgument_apply]
 
-/-- The normalization of `mixedSquareModel` by a continuous argument `u = x + z + c`, with the
-residual rewritten as `(u - c) ^ 2 - 1`. -/
+/-- The normalization of {name}`mixedSquareModel` by a continuous argument $`u = x + z + c`, with
+the residual rewritten as $`(u - c)^2 - 1`. -/
 def mixedSquareNormalized (c : ℝ) : FiniteModel (1 + 1) 1 1 (2 + (1 + 1)) :=
   mixedSquareModel.normalizedLift 1 1 (fun _ => c) (fun _ u => (u - c) ^ 2 - 1) 1
 
-/-- A point is feasible for `mixedSquareNormalized c` exactly when its projection is feasible for
-`mixedSquareModel` and its argument coordinate is `x + z + c`. -/
+/-- A point is feasible for {lean}`mixedSquareNormalized c` exactly when its projection is feasible
+for {name}`mixedSquareModel` and its argument coordinate is $`x + z + c`. -/
 theorem mem_mixedSquareNormalized_feasibleOn_iff (c : ℝ) (z : Point (1 + 1) 1) :
     z ∈ (mixedSquareNormalized c).feasibleOn univ ↔
       project z ∈ mixedSquareModel.feasibleOn univ ∧
@@ -201,7 +208,7 @@ theorem mem_mixedSquareNormalized_feasibleOn_iff (c : ℝ) (z : Point (1 + 1) 1)
   rw [mixedSquareNormalized, h]
   simp
 
-/-- At `(x, z, u) = (-1, 0, -1)` the added row `-x - z + u` of `mixedSquareNormalized 0`
+/-- At $`(x, z, u) = (-1, 0, -1)` the added row $`-x - z + u` of {lean}`mixedSquareNormalized 0`
 vanishes. -/
 theorem mixedSquareNormalized_row_upper :
     (∑ i, (mixedSquareNormalized 0).A (((0 : Fin 1).castAdd 1).natAdd 2) i *
@@ -213,7 +220,7 @@ theorem mixedSquareNormalized_row_upper :
   -- `1` before `insertHeight_fst_natAdd` applies; `height_insertHeight` evaluates it directly.
   simp [-height_apply]
 
-/-- At `(x, z, u) = (-1, 0, -1)` the added row `x + z - u` of `mixedSquareNormalized 0`
+/-- At $`(x, z, u) = (-1, 0, -1)` the added row $`x + z - u` of {lean}`mixedSquareNormalized 0`
 vanishes. -/
 theorem mixedSquareNormalized_row_lower :
     (∑ i, (mixedSquareNormalized 0).A (((0 : Fin 1).addNat 1).natAdd 2) i *
@@ -223,21 +230,23 @@ theorem mixedSquareNormalized_row_lower :
   rw [mixedSquareNormalized, normalizedLift_row_lower]
   simp [-height_apply]
 
-/-- At `(x, z, u) = (-1, 0, -1)` the residual `u ^ 2 - 1` of `mixedSquareNormalized 0` vanishes.
+/-- At $`(x, z, u) = (-1, 0, -1)` the residual $`u^2 - 1` of {lean}`mixedSquareNormalized 0`
+vanishes.
 -/
 theorem mixedSquareNormalized_g :
     (mixedSquareNormalized 0).g 0 (insertHeight ((![-1], ![0]) : Point 1 1) ![-1]) = 0 := by
   rw [mixedSquareNormalized, normalizedLift_g]
   norm_num [-height_apply]
 
-/-- The objective of `mixedSquareNormalized c` is `x + z`, ignoring the argument coordinate. -/
+/-- The objective of {lean}`mixedSquareNormalized c` is $`x + z`, ignoring the argument coordinate.
+-/
 theorem mixedSquareNormalized_objective (c : ℝ) (z : Point (1 + 1) 1) :
     (mixedSquareNormalized c).objective z = (project z).1 0 + (project z).2 0 := by
   rw [mixedSquareNormalized, normalizedLift_objective, Function.comp_apply,
     mixedSquareModel_objective]
 
-/-- With offset `2` the added rows `-x - z + u` and `x + z - u` take the values `2` and `-2` at
-`(x, z, u) = (-1, 0, 1)`, equal to their right sides. -/
+/-- With offset $`2` the added rows $`-x - z + u` and $`x + z - u` take the values $`2` and $`-2` at
+$`(x, z, u) = (-1, 0, 1)`, equal to their right sides. -/
 theorem mixedSquareNormalized_two_rows :
     (∑ i, (mixedSquareNormalized 2).A (((0 : Fin 1).castAdd 1).natAdd 2) i *
         (insertHeight ((![-1], ![0]) : Point 1 1) ![1]).1 i) +
@@ -253,14 +262,14 @@ theorem mixedSquareNormalized_two_rows :
     normalizedLift_row_lower, normalizedLift_rhs_lower]
   norm_num [-height_apply]
 
-/-- With offset `2` the point `(x, z, u) = (-1, 0, 1)` is feasible: `u = x + z + 2`. -/
+/-- With offset $`2` the point $`(x, z, u) = (-1, 0, 1)` is feasible: $`u = x + z + 2`. -/
 theorem mem_mixedSquareNormalized_two_feasibleOn :
     insertHeight ((![-1], ![0]) : Point 1 1) ![1] ∈ (mixedSquareNormalized 2).feasibleOn univ := by
   rw [mem_mixedSquareNormalized_feasibleOn_iff, project_insertHeight,
     mem_mixedSquareModel_feasibleOn_iff]
   norm_num [-height_apply]
 
-/-- With offset `-2` the point `(x, z, u) = (-1, 0, 1)` is infeasible, so the sign of the offset
+/-- With offset $`-2` the point $`(x, z, u) = (-1, 0, 1)` is infeasible, so the sign of the offset
 matters. -/
 theorem notMem_mixedSquareNormalized_neg_two_feasibleOn :
     insertHeight ((![-1], ![0]) : Point 1 1) ![1] ∉
@@ -268,8 +277,8 @@ theorem notMem_mixedSquareNormalized_neg_two_feasibleOn :
   rw [mem_mixedSquareNormalized_feasibleOn_iff]
   norm_num [-height_apply]
 
-/-- The mixed feasible point `(x, z) = (1/2, 0)` lifts with the non-integral argument
-`u = 1/2`, which is therefore a continuous coordinate. -/
+/-- The mixed feasible point $`(x, z) = (1/2, 0)` lifts with the non-integral argument
+$`u = 1/2`, which is therefore a continuous coordinate. -/
 theorem mem_mixedSquareNormalized_feasibleOn_half :
     insertHeight ((![1 / 2], ![0]) : Point 1 1) ![1 / 2] ∈
       (mixedSquareNormalized 0).feasibleOn univ := by
@@ -277,8 +286,8 @@ theorem mem_mixedSquareNormalized_feasibleOn_half :
     mem_mixedSquareModel_feasibleOn_iff]
   norm_num [-height_apply]
 
-/-- `mixedSquareNormalized 0` attains its mixed minimum `-1` at `(x, z, u) = (-1, 0, -1)`, the
-lift of the minimiser of `mixedSquareModel`. -/
+/-- {lean}`mixedSquareNormalized 0` attains its mixed minimum $`-1` at $`(x, z, u) = (-1, 0, -1)`,
+the lift of the minimiser of {name}`mixedSquareModel`. -/
 theorem isMinOn_mixedSquareNormalized :
     insertHeight ((![-1], ![0]) : Point 1 1) ![-1] ∈ (mixedSquareNormalized 0).feasibleOn univ ∧
       IsMinOn (mixedSquareNormalized 0).objective ((mixedSquareNormalized 0).feasibleOn univ)
@@ -299,7 +308,7 @@ theorem isMinOn_mixedSquareNormalized :
 
 /-! ### Separable-height lifting -/
 
-/-- The residual of `mixedSquareNormalized 0` is the single component `u ^ 2 - 1` with weight
+/-- The residual of {lean}`mixedSquareNormalized 0` is the single component $`u^2 - 1` with weight
 one. -/
 private theorem mixedSquareNormalized_g_eq (i : Fin 1) (z : Point (1 + 1) 1) :
     (mixedSquareNormalized 0).g i z = ∑ j, (1 : Fin 1 → Fin 1 → ℝ) i j *
@@ -307,13 +316,13 @@ private theorem mixedSquareNormalized_g_eq (i : Fin 1) (z : Point (1 + 1) 1) :
   rw [mixedSquareNormalized, normalizedLift_g]
   simp
 
-/-- The separable-height lift of `mixedSquareNormalized 0`, adding a continuous height `v` with
-`u ^ 2 - 1 ≤ v` and the budget row `v ≤ 0`. -/
+/-- The separable-height lift of {lean}`mixedSquareNormalized 0`, adding a continuous height $`v`
+with $`u^2 - 1 \le v` and the budget row $`v \le 0`. -/
 def mixedSquareSeparable : FiniteModel (1 + 1 + 1) 1 1 (2 + (1 + 1) + 1) :=
   (mixedSquareNormalized 0).separableLift (fun _ z => height z 0 ^ 2 - 1) 1
 
-/-- Inserting the component value `v = u ^ 2 - 1` lifts a feasible point of
-`mixedSquareNormalized 0` to `mixedSquareSeparable`. -/
+/-- Inserting the component value $`v = u^2 - 1` lifts a feasible point of
+{lean}`mixedSquareNormalized 0` to {name}`mixedSquareSeparable`. -/
 theorem insertHeight_mem_mixedSquareSeparable_feasibleOn {z : Point (1 + 1) 1}
     (hz : z ∈ (mixedSquareNormalized 0).feasibleOn univ) {v : ℝ} (hv : v = height z 0 ^ 2 - 1) :
     insertHeight z ![v] ∈ mixedSquareSeparable.feasibleOn univ := by
@@ -323,23 +332,24 @@ theorem insertHeight_mem_mixedSquareSeparable_feasibleOn {z : Point (1 + 1) 1}
   rw [preimage_univ, ← hv'] at key
   exact key
 
-/-- The objective of `mixedSquareSeparable` is `x + z`: the added argument and height
+/-- The objective of {name}`mixedSquareSeparable` is $`x + z`: the added argument and height
 coordinates have zero objective coefficients. -/
 theorem mixedSquareSeparable_objective (w : Point (1 + 1 + 1) 1) :
     mixedSquareSeparable.objective w = mixedSquareModel.objective (project (project w)) := by
   rw [mixedSquareSeparable, separableLift_objective, Function.comp_apply,
     mixedSquareNormalized_objective, mixedSquareModel_objective]
 
-/-- At `(x, z, u) = (1/2, 0, 1/2)` the component residual is `u ^ 2 - 1 = -3/4`, and the stored
-height `v = -3/4` is feasible for `mixedSquareSeparable`: it satisfies the budget `v ≤ 0`. -/
+/-- At $`(x, z, u) = (1/2, 0, 1/2)` the component residual is $`u^2 - 1 = -3/4`, and the stored
+height $`v = -3/4` is feasible for {name}`mixedSquareSeparable`: it satisfies the budget $`v \le 0`.
+-/
 theorem mem_mixedSquareSeparable_feasibleOn_half :
     insertHeight (insertHeight ((![1 / 2], ![0]) : Point 1 1) ![1 / 2]) ![-3 / 4] ∈
       mixedSquareSeparable.feasibleOn univ :=
   insertHeight_mem_mixedSquareSeparable_feasibleOn mem_mixedSquareNormalized_feasibleOn_half
     (by norm_num [-height_apply])
 
-/-- `mixedSquareSeparable` attains its mixed minimum `-1` at `(x, z, u, v) = (-1, 0, -1, 0)`, the
-lift of the minimiser of `mixedSquareModel`. -/
+/-- {name}`mixedSquareSeparable` attains its mixed minimum $`-1` at
+$`(x, z, u, v) = (-1, 0, -1, 0)`, the lift of the minimiser of {name}`mixedSquareModel`. -/
 theorem isMinOn_mixedSquareSeparable :
     insertHeight (insertHeight ((![-1], ![0]) : Point 1 1) ![-1]) ![0] ∈
         mixedSquareSeparable.feasibleOn univ ∧
@@ -360,8 +370,8 @@ theorem isMinOn_mixedSquareSeparable :
 
 /-! ### Negative weights -/
 
-/-- A model with one continuous coordinate `x`, no integer coordinates, no affine rows and the
-residual `-x ≤ 0`, which is `-1` times the component `x`. -/
+/-- A model with one continuous coordinate $`x`, no integer coordinates, no affine rows and the
+residual $`-x \le 0`, which is $`-1` times the component $`x`. -/
 def negativeWeightModel : FiniteModel 1 0 1 0 where
   g _ p := -p.1 0
   A := 0
@@ -372,28 +382,28 @@ def negativeWeightModel : FiniteModel 1 0 1 0 where
   lo := 0
   hi := 0
 
-/-- The residual of `negativeWeightModel` decomposes as `-1` times the component `x`. -/
+/-- The residual of {name}`negativeWeightModel` decomposes as $`-1` times the component $`x`. -/
 theorem negativeWeightModel_g_eq (i : Fin 1) (p : Point 1 0) :
     negativeWeightModel.g i p = ∑ j, (-1 : Fin 1 → Fin 1 → ℝ) i j *
       (fun _ p => p.1 0 : Fin 1 → Point 1 0 → ℝ) j p := by
   simp [negativeWeightModel]
 
-/-- With the negative weight `-1`, the separable lift of `negativeWeightModel` admits
-`(x, y) = (-1, 0)`: it satisfies `x ≤ y` and `-y ≤ 0`. -/
+/-- With the negative weight $`-1`, the separable lift of {name}`negativeWeightModel` admits
+$`(x, y) = (-1, 0)`: it satisfies $`x \le y` and $`-y \le 0`. -/
 theorem mem_negativeWeightModel_separableLift_feasibleOn :
     insertHeight ((![-1], ![]) : Point 1 0) ![0] ∈
       (negativeWeightModel.separableLift (fun (_ : Fin 1) p => p.1 0) (-1)).feasibleOn univ := by
   rw [mem_feasibleOn_iff, separableLift_nonlinear_rows_iff, separableLift_affine_rows_iff]
   simp [negativeWeightModel, -height_apply, funext_iff]
 
-/-- The point `x = -1` violates the residual `-x ≤ 0` of `negativeWeightModel`. -/
+/-- The point $`x = -1` violates the residual $`-x \le 0` of {name}`negativeWeightModel`. -/
 theorem notMem_negativeWeightModel_feasibleOn :
     ((![-1], ![]) : Point 1 0) ∉ negativeWeightModel.feasibleOn univ := by
   simp [negativeWeightModel]
 
 /-- With a negative weight, separable lifting is not exact: the nonnegativity hypothesis of
-`TauCeti.ConvexLifting.FiniteModel.separable_projection` cannot be dropped, although
-`negativeWeightModel` satisfies its decomposition hypothesis. -/
+{name}`TauCeti.ConvexLifting.FiniteModel.separable_projection` cannot be dropped, although
+{name}`negativeWeightModel` satisfies its decomposition hypothesis. -/
 theorem image_project_negativeWeightModel_separableLift_ne :
     project '' (negativeWeightModel.separableLift (fun (_ : Fin 1) p => p.1 0) (-1)).feasibleOn
         (project ⁻¹' univ) ≠ negativeWeightModel.feasibleOn univ := by

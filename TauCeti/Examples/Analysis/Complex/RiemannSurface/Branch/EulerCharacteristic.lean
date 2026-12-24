@@ -10,35 +10,38 @@ import TauCeti.Analysis.Complex.RiemannSurface.Branch.EulerCharacteristic
 import TauCeti.Analysis.Complex.RiemannSurface.PowerMap
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
+set_option doc.verso true
+
 /-!
 # Checks of the branched-cover formula on the squaring map of the Riemann sphere
 
-These examples check the topological branched-cover formula `χ(X) = deg f · χ(Y) - R(f)`
-(`FiniteHolomorphicMap.eulerChar_eq_degree_mul_eulerChar_sub_ramificationDegree` in
-`TauCeti.RiemannSurface`) on the squaring map `f = (z ↦ z²)` of the Riemann sphere
-`OnePoint ℂ`, the power map `TauCeti.RiemannSurface.FiniteHolomorphicMap.spherePow` with
-exponent `2`.
+These examples check the topological branched-cover formula $`\chi(X) = \deg f \cdot \chi(Y) - R(f)`
+({name (full := TauCeti.RiemannSurface.FiniteHolomorphicMap.eulerChar_eq_degree_mul_eulerChar_sub_ramificationDegree)}`FiniteHolomorphicMap.eulerChar_eq_degree_mul_eulerChar_sub_ramificationDegree`
+in the namespace TauCeti.RiemannSurface) on the squaring map $`f = (z \mapsto z^2)` of the Riemann
+sphere {lean}`OnePoint ℂ`, the power map
+{name}`TauCeti.RiemannSurface.FiniteHolomorphicMap.spherePow` with exponent $`2`.
 
 * Every compact Riemann surface keeps finite CW type after deleting finitely many points
-  (`TauCeti.ComplexManifold.instFiniteCWTypeCompl`). Deleting `0` and `∞` from `OnePoint ℂ` leaves
-  a cylinder, of Euler characteristic `2 - 2 = 0`, each puncture lowering `χ` by one.
-* The preimage of `{0, ∞}` under `f` is again `{0, ∞}`, so the punctured formula
-  `χ(X \ f⁻¹(S)) = deg f · χ(Y \ S)` reads `0 = 2 · 0`. A model in which a puncture left `χ`
-  unchanged would turn it into the false `2 = 2 · 2`.
-* `f` has degree `2` and is ramified of index `2` at `0` and at `∞`, so `R(f) = 2`, and the
-  branched-cover formula on the whole sphere reads `2 = 2 · 2 - 2`. The sign error
-  `χ(X) = deg f · χ(Y) + R(f)` would read `2 = 2 · 2 + 2`.
-* Riemann–Hurwitz over the sphere in the shape `-2 deg f + R(f) = -χ(X) = 2 g - 2` of the
+  ({name}`TauCeti.ComplexManifold.instFiniteCWTypeCompl`). Deleting $`0` and $`\infty` from
+  {lean}`OnePoint ℂ` leaves a cylinder, of Euler characteristic $`2 - 2 = 0`, each puncture lowering
+  $`\chi` by one.
+* The preimage of $`\{0, \infty\}` under $`f` is again $`\{0, \infty\}`, so the punctured formula
+  $`\chi(X \setminus f^{-1}(S)) = \deg f \cdot \chi(Y \setminus S)` reads $`0 = 2 \cdot 0`. A model
+  in which a puncture left $`\chi` unchanged would turn it into the false $`2 = 2 \cdot 2`.
+* $`f` has degree $`2` and is ramified of index $`2` at $`0` and at $`\infty`, so $`R(f) = 2`, and
+  the branched-cover formula on the whole sphere reads $`2 = 2 \cdot 2 - 2`. The sign error
+  $`\chi(X) = \deg f \cdot \chi(Y) + R(f)` would read $`2 = 2 \cdot 2 + 2`.
+* Riemann–Hurwitz over the sphere in the shape $`-2 \deg f + R(f) = -\chi(X) = 2 g - 2` of the
   canonical-divisor formula
-  (`FiniteHolomorphicMap.neg_two_mul_degree_add_ramificationDegree_eq_neg_eulerChar`) reads
-  `-2 · 2 + 2 = -2` for the squaring map. Counting only one of the two ramification points `0` and
-  `∞` in `R(f)` would give `-2 · 2 + 1 = -3`.
+  ({name (scope := "TauCeti.Analysis.Complex.RiemannSurface.Branch.Sphere")}`TauCeti.RiemannSurface.FiniteHolomorphicMap.neg_two_mul_degree_add_ramificationDegree_eq_neg_eulerChar`)
+  reads $`-2 \cdot 2 + 2 = -2` for the squaring map. Counting only one of the two ramification
+  points $`0` and $`\infty` in $`R(f)` would give $`-2 \cdot 2 + 1 = -3`.
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81,
+* Otto Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81,
   Springer, 1981, §17 (the Riemann--Hurwitz formula).
-* Rick Miranda, *Algebraic Curves and Riemann Surfaces*, Graduate Studies in Mathematics 5,
+* Rick Miranda, _Algebraic Curves and Riemann Surfaces_, Graduate Studies in Mathematics 5,
   American Mathematical Society, 1995, Chapter II §4 (the Hurwitz formula and its examples).
 -/
 

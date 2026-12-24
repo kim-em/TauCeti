@@ -11,17 +11,21 @@ public import Mathlib.Topology.Instances.ZMod
 public import TauCeti.Algebra.Module.ZMod.Dual
 public import TauCeti.AlgebraicGeometry.FiniteEtale.Galois.ConstantSheaf
 public import TauCeti.FieldTheory.Galois.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Étale `ℤ/2`-torsors over `ℝ`
+# Étale $`\mathbb{Z}/2`-torsors over $`\mathbb{R}`
 
-On the small étale site of `Spec ℝ`, the constant sheaf of groups `ℤ/2`
-(`AlgebraicGeometry.Scheme.etaleLocallyConstantGrpSheaf`, written multiplicatively) has exactly
-two classes of torsors (`TauCeti.Examples.RealZModTwoTorsor.natCard_nonabelianH1`). Torsors under
-a constant commutative group over a field are classified by the continuous homomorphisms from the
-Galois group (`TauCeti.FiniteEtaleScheme.constantNonabelianH1EquivOfComm`), here the homomorphisms
-from `Gal(ℂ/ℝ)`, a group of order `2` with the discrete topology, to `ℤ/2`, of which there are
-two.
+On the small étale site of $`\operatorname{Spec} \mathbb{R}`, the constant sheaf of groups
+$`\mathbb{Z}/2` ({name}`AlgebraicGeometry.Scheme.etaleLocallyConstantGrpSheaf`, written
+multiplicatively) has exactly two classes of torsors
+({forward}`TauCeti.Examples.RealZModTwoTorsor.natCard_nonabelianH1`). Torsors under a constant
+commutative group over a field are classified by the continuous homomorphisms from the Galois group
+({name}`TauCeti.FiniteEtaleScheme.constantNonabelianH1EquivOfComm`), here the homomorphisms from
+$`\operatorname{Gal}(\mathbb{C}/\mathbb{R})`, a group of order $`2` with the discrete topology, to
+$`\mathbb{Z}/2`, of which there are two.
 -/
 
 public section
@@ -30,8 +34,9 @@ open CategoryTheory AlgebraicGeometry TauCeti.FiniteEtaleScheme
 
 namespace TauCeti.Examples.RealZModTwoTorsor
 
-/-- **Two classes of étale `ℤ/2`-torsors over `ℝ`.** The constant étale sheaf of groups `ℤ/2` on
-`Spec ℝ` has exactly two isomorphism classes of torsors. -/
+/-- *Two classes of étale $`\mathbb{Z}/2`-torsors over $`\mathbb{R}`.* The constant étale sheaf of
+groups $`\mathbb{Z}/2` on $`\operatorname{Spec} \mathbb{R}` has exactly two isomorphism classes of
+torsors. -/
 theorem natCard_nonabelianH1 :
     Nat.card (Sheaf.NonabelianH1
       (Scheme.etaleLocallyConstantGrpSheaf (Spec (.of ℝ)) (Multiplicative (ZMod 2)))) = 2 := by

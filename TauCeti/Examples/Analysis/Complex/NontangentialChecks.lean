@@ -8,32 +8,40 @@ module
 public import TauCeti.Analysis.Complex.UpperHalfPlane.Nontangential.Function
 public import TauCeti.Analysis.Complex.UpperHalfPlane.Nontangential.Limit
 public import TauCeti.MeasureTheory.Integral.MaximalFunction.Indicator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for nontangential cones and maximal bounds on the half-plane
 
-Worked examples for the nontangential cones `Γ^α_h(x)`, the cone comparison of Poisson kernels and
-the nontangential maximal function of Poisson integrals, in the namespace
-`TauCeti.Examples.Nontangential`:
+Worked examples for the nontangential cones $`\Gamma^{\alpha}_h(x)`, the cone comparison of Poisson
+kernels and the nontangential maximal function of Poisson integrals, in the namespace
+TauCeti.Examples.Nontangential:
 
-* the constant `3` of the cone comparison: `0.99 + i` lies in `Γ_∞(0)` but its boundary point
-  `1 + i` does not (`mem_nontangentialCone_ninetyNine`, `one_add_I_notMem_nontangentialCone`);
-  `P(0.99 + i, 1) = 1 / (1.0001 π)` and `P(i, 1) = 1 / (2 π)`
-  (`upperHalfPlanePoissonKernel_ninetyNine_one`, `upperHalfPlanePoissonKernel_I_one`), and the
-  comparison `P(0.99 + i, 1) ≤ 3 P(i, 1)` holds (`upperHalfPlanePoissonKernel_ninetyNine_one_le`);
-* `h = 0`: the nontangential maximal function of `P[h]` vanishes
-  (`nontangentialMaximalFunction_upperHalfPlanePoissonIntegralFun_zero`);
-* `h ≡ 1`, in `L¹(Π)` but not in `L¹`: `P[h] ≡ 1` on the upper half-plane and `M_1 P[h] ≡ 1`
-  (`TauCeti.upperHalfPlanePoissonIntegralFun_const`,
-  `nontangentialMaximalFunction_upperHalfPlanePoissonIntegralFun_one`);
-* `h = 1_{[0, 1]}` at `x = 2`: `P[h](2 + i) = (arctan 2 - π / 4) / π`, which lies in `(0, 1 / 4)`,
-  while the maximal function of `h` at `2` is `1 / 4`, attained at radius `2`, so the cone
-  comparison `P[h](2 + i) ≤ 3 M h(2)` holds
-  (`upperHalfPlanePoissonIntegral_volume_restrict_Icc_zero_one_two_add_I`,
-  `maximalFunction_indicator_Icc_zero_one_two`,
-  `ofReal_upperHalfPlanePoissonIntegral_volume_restrict_Icc_zero_one_two_add_I_le`);
-* the vertical approach `x + it`, `t → 0⁺`, is nontangential, and the nontangential filter for a
-  positive aperture is nontrivial (`nontangentialFilter_one_neBot`).
+* the constant $`3` of the cone comparison: $`0.99 + i` lies in $`\Gamma_{\infty}(0)` but its
+  boundary point $`1 + i` does not
+  ({forward (full := TauCeti.Examples.Nontangential.mem_nontangentialCone_ninetyNine)}`mem_nontangentialCone_ninetyNine`,
+  {forward (full := TauCeti.Examples.Nontangential.one_add_I_notMem_nontangentialCone)}`one_add_I_notMem_nontangentialCone`);
+  $`P(0.99 + i, 1) = 1 / (1.0001 \pi)` and $`P(i, 1) = 1 / (2 \pi)`
+  ({forward (full := TauCeti.Examples.Nontangential.upperHalfPlanePoissonKernel_ninetyNine_one)}`upperHalfPlanePoissonKernel_ninetyNine_one`,
+  {forward (full := TauCeti.Examples.Nontangential.upperHalfPlanePoissonKernel_I_one)}`upperHalfPlanePoissonKernel_I_one`),
+  and the comparison $`P(0.99 + i, 1) \le 3 P(i, 1)` holds
+  ({forward (full := TauCeti.Examples.Nontangential.upperHalfPlanePoissonKernel_ninetyNine_one_le)}`upperHalfPlanePoissonKernel_ninetyNine_one_le`);
+* $`h = 0`: the nontangential maximal function of $`P[h]` vanishes
+  ({forward (full := TauCeti.Examples.Nontangential.nontangentialMaximalFunction_upperHalfPlanePoissonIntegralFun_zero)}`nontangentialMaximalFunction_upperHalfPlanePoissonIntegralFun_zero`);
+* $`h \equiv 1`, in $`L^1(\Pi)` but not in $`L^1`: $`P[h] \equiv 1` on the upper half-plane and
+  $`M_1 P[h] \equiv 1` ({name}`TauCeti.upperHalfPlanePoissonIntegralFun_const`,
+  {forward (full := TauCeti.Examples.Nontangential.nontangentialMaximalFunction_upperHalfPlanePoissonIntegralFun_one)}`nontangentialMaximalFunction_upperHalfPlanePoissonIntegralFun_one`);
+* $`h = 1_{[0, 1]}` at $`x = 2`: $`P[h](2 + i) = (\operatorname{arctan}(2) - \pi / 4) / \pi`, which
+  lies in $`(0, 1 / 4)`, while the maximal function of $`h` at $`2` is $`1 / 4`, attained at radius
+  $`2`, so the cone comparison $`P[h](2 + i) \le 3 M h(2)` holds
+  ({forward (full := TauCeti.Examples.Nontangential.upperHalfPlanePoissonIntegral_volume_restrict_Icc_zero_one_two_add_I)}`upperHalfPlanePoissonIntegral_volume_restrict_Icc_zero_one_two_add_I`,
+  {forward (full := TauCeti.Examples.Nontangential.maximalFunction_indicator_Icc_zero_one_two)}`maximalFunction_indicator_Icc_zero_one_two`,
+  {forward (full := TauCeti.Examples.Nontangential.ofReal_upperHalfPlanePoissonIntegral_volume_restrict_Icc_zero_one_two_add_I_le)}`ofReal_upperHalfPlanePoissonIntegral_volume_restrict_Icc_zero_one_two_add_I_le`);
+* the vertical approach $`x + it`, $`t \to 0^+`, is nontangential, and the nontangential filter for
+  a positive aperture is nontrivial
+  ({forward (full := TauCeti.Examples.Nontangential.nontangentialFilter_one_neBot)}`nontangentialFilter_one_neBot`).
 -/
 
 public section
@@ -46,44 +54,44 @@ open Complex Filter MeasureTheory
 
 open scoped Real ENNReal
 
-/-- `0.99 + i` lies in the cone `Γ_∞(0)` of aperture one. -/
+/-- $`0.99 + i` lies in the cone $`\Gamma_{\infty}(0)` of aperture one. -/
 theorem mem_nontangentialCone_ninetyNine :
     ((0.99 : ℝ) : ℂ) + I ∈ nontangentialCone 1 ⊤ 0 := by
   rw [mem_nontangentialCone]
   norm_num
 
-/-- `1 + i` lies on the boundary of the cone `Γ_∞(0)`, not in it. -/
+/-- $`1 + i` lies on the boundary of the cone $`\Gamma_{\infty}(0)`, not in it. -/
 theorem one_add_I_notMem_nontangentialCone : (1 : ℂ) + I ∉ nontangentialCone 1 ⊤ 0 := by
   rw [mem_nontangentialCone]
   norm_num
 
-/-- `P(0.99 + i, 1) = 1 / (1.0001 π)`. -/
+/-- $`P(0.99 + i, 1) = 1 / (1.0001 \pi)`. -/
 theorem upperHalfPlanePoissonKernel_ninetyNine_one :
     upperHalfPlanePoissonKernel (((0.99 : ℝ) : ℂ) + I) 1 = 1 / (1.0001 * π) := by
   rw [upperHalfPlanePoissonKernel_eq, normSq_apply]
   norm_num
   ring
 
-/-- `P(i, 1) = 1 / (2 π)`. -/
+/-- $`P(i, 1) = 1 / (2 \pi)`. -/
 theorem upperHalfPlanePoissonKernel_I_one : upperHalfPlanePoissonKernel I 1 = 1 / (2 * π) := by
   rw [upperHalfPlanePoissonKernel_eq, normSq_apply]
   norm_num
   ring
 
-/-- The cone comparison at `z = 0.99 + i`, `s = 1`: `P(0.99 + i, 1) ≤ 3 P(i, 1)`. -/
+/-- The cone comparison at $`z = 0.99 + i`, $`s = 1`: $`P(0.99 + i, 1) \le 3 P(i, 1)`. -/
 theorem upperHalfPlanePoissonKernel_ninetyNine_one_le :
     upperHalfPlanePoissonKernel (((0.99 : ℝ) : ℂ) + I) 1 ≤ 3 * upperHalfPlanePoissonKernel I 1 := by
   simpa using upperHalfPlanePoissonKernel_le_three_mul_of_mem_nontangentialCone
     mem_nontangentialCone_ninetyNine 1
 
-/-- For `h = 0` the nontangential maximal function of `P[h]` vanishes. -/
+/-- For $`h = 0` the nontangential maximal function of $`P[h]` vanishes. -/
 theorem nontangentialMaximalFunction_upperHalfPlanePoissonIntegralFun_zero (α : ℝ) (k : ℝ≥0∞)
     (x : ℝ) : nontangentialMaximalFunction α k (upperHalfPlanePoissonIntegralFun 0) x = 0 := by
   refine le_antisymm ?_ zero_le
   simpa [maximalFunction_zero] using
     nontangentialMaximalFunction_upperHalfPlanePoissonIntegralFun_le α k 0 x
 
-/-- For `h ≡ 1`, `M_1 P[h] ≡ 1`. -/
+/-- For $`h \equiv 1`, $`M_1 P[h] \equiv 1`. -/
 theorem nontangentialMaximalFunction_upperHalfPlanePoissonIntegralFun_one (x : ℝ) :
     nontangentialMaximalFunction 1 1 (upperHalfPlanePoissonIntegralFun fun _ => 1) x = 1 := by
   refine le_antisymm (nontangentialMaximalFunction_le_iff.2 fun z hz => ?_) ?_
@@ -96,13 +104,13 @@ theorem nontangentialMaximalFunction_upperHalfPlanePoissonIntegralFun_one (x : �
           rw [upperHalfPlanePoissonIntegralFun_const 1 (mem_nontangentialCone.1 hz).1, eNorm_one]
       _ ≤ _ := le_nontangentialMaximalFunction hz
 
-/-- The nontangential filter of aperture one at `x` is nontrivial. -/
+/-- The nontangential filter of aperture one at {lean}`x` is nontrivial. -/
 theorem nontangentialFilter_one_neBot (x : ℝ) : (nontangentialFilter 1 x).NeBot :=
   nontangentialFilter_neBot one_pos x
 
-/-! ### The cone comparison for `h = 1_{[0, 1]}` at `x = 2` -/
+/-! ## The cone comparison for $`h = 1_{[0, 1]}` at $`x = 2` -/
 
-/-- **`P[1_{[0, 1]}](2 + i) = (arctan 2 - π / 4) / π`**, about `0.102`. -/
+/-- *$`P[1_{[0, 1]}](2 + i) = (\operatorname{arctan}(2) - \pi / 4) / \pi`*, about $`0.102`. -/
 theorem upperHalfPlanePoissonIntegral_volume_restrict_Icc_zero_one_two_add_I :
     upperHalfPlanePoissonIntegral (volume.restrict (Set.Icc 0 1)) (2 + I) =
       (Real.arctan 2 - π / 4) / π := by
@@ -110,8 +118,8 @@ theorem upperHalfPlanePoissonIntegral_volume_restrict_Icc_zero_one_two_add_I :
   norm_num [Real.arctan_neg, Real.arctan_one]
   ring
 
-/-- `P[1_{[0, 1]}](2 + i)` lies strictly between `0` and `1 / 4`, since
-`π / 4 = arctan 1 < arctan 2 < π / 2`. -/
+/-- $`P[1_{[0, 1]}](2 + i)` lies strictly between $`0` and $`1 / 4`, since
+$`\pi / 4 = \operatorname{arctan}(1) < \operatorname{arctan}(2) < \pi / 2`. -/
 theorem upperHalfPlanePoissonIntegral_volume_restrict_Icc_zero_one_two_add_I_mem_Ioo :
     upperHalfPlanePoissonIntegral (volume.restrict (Set.Icc 0 1)) (2 + I) ∈ Set.Ioo 0 (1 / 4) := by
   rw [upperHalfPlanePoissonIntegral_volume_restrict_Icc_zero_one_two_add_I]
@@ -122,16 +130,16 @@ theorem upperHalfPlanePoissonIntegral_volume_restrict_Icc_zero_one_two_add_I_mem
   · exact div_pos (by linarith) Real.pi_pos
   · rw [div_lt_iff₀ Real.pi_pos]; linarith
 
-/-- **The maximal function of `1_{[0, 1]}` at `2` is `1 / 4`**, attained at radius `2`: the ball
-`B(2, r)` meets `[0, 1]` in a set of length at most `r / 2`, with equality for `r = 2`. -/
+/-- *The maximal function of $`1_{[0, 1]}` at $`2` is $`1 / 4`*, attained at radius $`2`: the ball
+$`B(2, r)` meets $`[0, 1]` in a set of length at most $`r / 2`, with equality for $`r = 2`. -/
 theorem maximalFunction_indicator_Icc_zero_one_two :
     maximalFunction volume ((Set.Icc (0 : ℝ) 1).indicator (1 : ℝ → ℝ)) 2 = 1 / 4 := by
   rw [maximalFunction_indicator_Icc_of_right_le zero_le_one one_le_two,
     ENNReal.ofReal_div_of_pos (by norm_num)]
   norm_num
 
-/-- **The cone comparison at `x = 2`**: `P[1_{[0, 1]}](2 + i) ≈ 0.102` is at most `3` times the
-maximal function `1 / 4` of `1_{[0, 1]}` at `2`. -/
+/-- *The cone comparison at $`x = 2`*: $`P[1_{[0, 1]}](2 + i) \approx 0.102` is at most $`3` times
+the maximal function $`1 / 4` of $`1_{[0, 1]}` at $`2`. -/
 theorem ofReal_upperHalfPlanePoissonIntegral_volume_restrict_Icc_zero_one_two_add_I_le :
     ENNReal.ofReal (upperHalfPlanePoissonIntegral (volume.restrict (Set.Icc 0 1)) (2 + I)) ≤
       3 * maximalFunction volume ((Set.Icc (0 : ℝ) 1).indicator (1 : ℝ → ℝ)) 2 := by

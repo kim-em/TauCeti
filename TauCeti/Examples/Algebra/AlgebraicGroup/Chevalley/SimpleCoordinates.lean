@@ -9,6 +9,8 @@ public import TauCeti.Algebra.AlgebraicGroup.Chevalley.Positive.SimpleCoordinate
 import TauCeti.LinearAlgebra.RootSystem.Weyl.TypeA.RankTwo
 import Mathlib.Algebra.DualNumber
 
+set_option doc.verso true
+
 /-!
 # Simple-root coordinate checks in ranks one and two
 

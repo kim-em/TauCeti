@@ -11,6 +11,8 @@ public import Mathlib.RingTheory.PrincipalIdealDomain
 public import TauCeti.RingTheory.Spectrum.Prime.Topology
 import Mathlib.RingTheory.KrullDimension.PID
 
+set_option doc.verso true
+
 /-!
 # A rational map with codimension-one indeterminacy
 
@@ -27,9 +29,10 @@ universe u
 
 namespace TauCeti.Examples
 
-/-- **Properness cannot be dropped:** on `𝔸¹_k = Spec k[X]` over a field `k`, the origin `(X)`
-has codimension one yet lies outside the domain of definition of the rational map `𝔸¹_k ⤏ 𝔾_{m,k}`
-induced by the inclusion `D(X) ≅ Spec k[X, X⁻¹]`. -/
+/-- *Properness cannot be dropped:* on $`\mathbb{A}^1_k = \operatorname{Spec} k[X]` over a field
+{lean}`k`, the origin $`(X)` has codimension one yet lies outside the domain of definition of the
+rational map $`\mathbb{A}^1_k \dashrightarrow \mathbb{G}_{m,k}` induced by the inclusion
+$`D(X) \cong \operatorname{Spec} k[X, X^{-1}]`. -/
 theorem coheight_eq_one_and_notMem_domain_affineLine_to_gm (k : Type u) [Field k] :
     let A := CommRingCat.of (Polynomial k)
     let B := CommRingCat.of (Localization.Away (Polynomial.X : Polynomial k))

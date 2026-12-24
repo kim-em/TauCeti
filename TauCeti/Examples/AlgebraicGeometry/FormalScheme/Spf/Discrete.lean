@@ -9,12 +9,14 @@ public import TauCeti.AlgebraicGeometry.FormalScheme.Spf.Discrete
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.Topology.Instances.ZMod
 
+set_option doc.verso true
+
 /-!
 # Examples of the discrete formal-spectrum comparison
 
 The comparison with the ordinary spectrum fixes prime ideals and global coefficients.
 These checks use the public API without unfolding the comparison. The nonzero square-zero
-coefficient of `ℤ/4` survives, and the construction also applies to the zero ring.
+coefficient of $`\mathbb{Z}/4` survives, and the construction also applies to the zero ring.
 -/
 
 public section

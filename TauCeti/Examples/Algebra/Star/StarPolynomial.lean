@@ -9,13 +9,15 @@ import TauCeti.Algebra.Star.StarPolynomial
 import Mathlib.Basic.Complex.Basic
 import Mathlib.LinearAlgebra.Matrix.ConjTranspose
 
+set_option doc.verso true
+
 /-!
 # Regression examples: noncommutative star polynomials
 
-These examples exercise `TauCeti.StarPolynomial` over `ℂ`:
+These examples exercise {name}`TauCeti.StarPolynomial` over $`\mathbb{C}`:
 
 * the involution conjugates coefficients and reverses words;
-* a generator is not self-adjoint, unlike in Mathlib's star structure on `FreeAlgebra`;
+* a generator is not self-adjoint, unlike in Mathlib's star structure on {name}`FreeAlgebra`;
 * evaluating at a family of complex matrices sends formal adjoints to conjugate transposes.
 -/
 

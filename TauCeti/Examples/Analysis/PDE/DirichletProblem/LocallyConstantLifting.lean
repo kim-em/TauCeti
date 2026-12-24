@@ -10,31 +10,39 @@ public import TauCeti.Examples.Analysis.PDE.Neumann.TwoIntervals
 import TauCeti.Analysis.Sobolev.Poincare.W1p0
 import TauCeti.Topology.ConnectedComponents
 import TauCeti.Topology.LocallyConstant.ConnectedComponents
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Locally constant boundary liftings of the Dirichlet problem
 
-A boundary lifting `g ∈ H¹(Ω)` with vanishing gradient, constant on each connected component of
-`Ω`, solves the Dirichlet problem `L u = 0` in `Ω`, `u - g ∈ H¹₀(Ω)` for every operator with no
-mass term (`TauCeti.PDE.dirichletSolutionWithLiftingL_eq_self_of_gradient_eq_zero`). This file
-checks two instances, which pin down how the boundary condition is formulated.
+A boundary lifting $`g \in H^1(\Omega)` with vanishing gradient, constant on each connected
+component of $`\Omega`, solves the Dirichlet problem $`L u = 0` in $`\Omega`,
+$`u - g \in H^1_0(\Omega)` for every operator with no mass term
+({name}`TauCeti.PDE.dirichletSolutionWithLiftingL_eq_self_of_gradient_eq_zero`). This file checks
+two instances, which pin down how the boundary condition is formulated.
 
-* **The constant lifting.** On a nonempty bounded open `Ω ⊆ ℝ^{n+1}` the solution with the
-  lifting `g = 1` and zero forcing is the constant `1`, which does not lie in `H¹₀(Ω)`
-  (`dirichletSolutionWithLiftingL_const_one`). A plausible wrong formulation that solves for the
-  unknown itself in `H¹₀(Ω)` with the forcing `-a(g, ·)` returns `0`, since `a(1, ·) = 0`
-  (`solutionOfFunctional_neg_energyFormH1L_const_one`), and `0` has the wrong boundary values.
-  The correct reduction solves for the correction `u - g ∈ H¹₀(Ω)` and adds `g` back.
-* **Two components.** On `Ω = (0, 1) ∪ (2, 3)` a lifting equal to `0` on the first interval and
-  to `1` on the second exists, with vanishing gradient
-  (`exists_gradient_eq_zero_and_value_ae_eq_indicator`), and for `-Δ` with zero forcing
-  the unique solution with these boundary values is the lifting itself
-  (`sub_mem_w1p0Submodule_and_forall_energyFormH1_eq_zero_iff`): the problem is solved
-  componentwise, and no connectedness of `Ω` is needed.
+* *The constant lifting.* On a nonempty bounded open $`\Omega \subseteq \mathbb{R}^{n+1}` the
+  solution with the lifting $`g = 1` and zero forcing is the constant $`1`, which does not lie in
+  $`H^1_0(\Omega)`
+  ({forward (full := TauCeti.Examples.DirichletProblemLocallyConstantLifting.dirichletSolutionWithLiftingL_const_one)}`dirichletSolutionWithLiftingL_const_one`).
+  A plausible wrong formulation that solves for the unknown itself in $`H^1_0(\Omega)` with the
+  forcing $`-a(g, \cdot)` returns $`0`, since $`a(1, \cdot) = 0`
+  ({forward (full := TauCeti.Examples.DirichletProblemLocallyConstantLifting.solutionOfFunctional_neg_energyFormH1L_const_one)}`solutionOfFunctional_neg_energyFormH1L_const_one`),
+  and $`0` has the wrong boundary values. The correct reduction solves for the correction
+  $`u - g \in H^1_0(\Omega)` and adds $`g` back.
+* *Two components.* On $`\Omega = (0, 1) \cup (2, 3)` a lifting equal to $`0` on the first interval
+  and to $`1` on the second exists, with vanishing gradient
+  ({forward (full := TauCeti.Examples.DirichletProblemLocallyConstantLifting.exists_gradient_eq_zero_and_value_ae_eq_indicator)}`exists_gradient_eq_zero_and_value_ae_eq_indicator`),
+  and for $`-\Delta` with zero forcing the unique solution with these boundary values is the lifting
+  itself
+  ({forward (full := TauCeti.Examples.DirichletProblemLocallyConstantLifting.sub_mem_w1p0Submodule_and_forall_energyFormH1_eq_zero_iff)}`sub_mem_w1p0Submodule_and_forall_energyFormH1_eq_zero_iff`):
+  the problem is solved componentwise, and no connectedness of $`\Omega` is needed.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §6.2.1–§6.2.2 (boundary liftings and
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §6.2.1–§6.2.2 (boundary liftings and
   the Lax–Milgram solution of the Dirichlet problem).
 -/
 
@@ -60,10 +68,10 @@ variable {n : ℕ} {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
     (volume.restrict (Omega : Set (EuclideanSpace ℝ (Fin (n + 1))))))
   (hcoercive : IsCoercive (energyFormH1L0 hcoeff))
 
-/-- **The constant lifting.** On a nonempty bounded open `Ω ⊆ ℝ^{n+1}`, for an operator with no
-mass term whose energy form is coercive on `H¹₀(Ω)`, the Dirichlet problem with boundary lifting
-`g = 1` and zero forcing has the solution `1`, which does not lie in `H¹₀(Ω)`: its boundary
-values are those of `g`, not zero. -/
+/-- *The constant lifting.* On a nonempty bounded open $`\Omega \subseteq \mathbb{R}^{n+1}`, for an
+operator with no mass term whose energy form is coercive on $`H^1_0(\Omega)`, the Dirichlet problem
+with boundary lifting $`g = 1` and zero forcing has the solution $`1`, which does not lie in
+$`H^1_0(\Omega)`: its boundary values are those of $`g`, not zero. -/
 theorem dirichletSolutionWithLiftingL_const_one
     (hne : (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))).Nonempty)
     (hbdd : Bornology.IsBounded (Omega : Set (EuclideanSpace ℝ (Fin (n + 1))))) :
@@ -72,10 +80,10 @@ theorem dirichletSolutionWithLiftingL_const_one
   ⟨dirichletSolutionWithLiftingL_eq_self_of_gradient_eq_zero hcoeff hcoercive .rfl
     (W1p.gradient_const 1), W1p.const_notMem_w1p0Submodule hne hbdd one_ne_zero⟩
 
-/-- **The wrong formulation of the constant lifting.** Solving for the unknown itself in `H¹₀(Ω)`
-with the forcing `-a(g, ·)` for the lifting `g = 1`, instead of for the correction `u - g`,
-returns `0`: with no mass term, `a(1, ·) = 0`. Unlike the solution `1` of
-`dirichletSolutionWithLiftingL_const_one`, it has zero boundary values. -/
+/-- *The wrong formulation of the constant lifting.* Solving for the unknown itself in
+$`H^1_0(\Omega)` with the forcing $`-a(g, \cdot)` for the lifting $`g = 1`, instead of for the
+correction $`u - g`, returns $`0`: with no mass term, $`a(1, \cdot) = 0`. Unlike the solution $`1`
+of {name}`dirichletSolutionWithLiftingL_const_one`, it has zero boundary values. -/
 theorem solutionOfFunctional_neg_energyFormH1L_const_one :
     hcoercive.solutionOfFunctional (-(energyFormH1L hcoeff (W1p.const 1)).comp
       (w1p0Submodule volume Omega 2).toSubmodule.subtypeL) = 0 := by
@@ -93,8 +101,8 @@ section TwoIntervals
 
 open NeumannTwoIntervals
 
-/-- **A lifting constant on each component.** On `(0, 1) ∪ (2, 3)` there is `g ∈ H¹` with
-vanishing gradient, equal to `0` on `(0, 1)` and to `1` on `(2, 3)`. -/
+/-- *A lifting constant on each component.* On $`(0, 1) \cup (2, 3)` there is $`g \in H^1` with
+vanishing gradient, equal to $`0` on $`(0, 1)` and to $`1` on $`(2, 3)`. -/
 theorem exists_gradient_eq_zero_and_value_ae_eq_indicator :
     ∃ g : W1p volume twoIntervals 2, W1p.gradient g = 0 ∧
       W1p.value g =ᵐ[volume.restrict (twoIntervals : Set (EuclideanSpace ℝ (Fin 1)))]
@@ -122,10 +130,10 @@ theorem exists_gradient_eq_zero_and_value_ae_eq_indicator :
       exact hx₂
     simp [φ, hmk, indicator_of_notMem hx₂]
 
-/-- **The Dirichlet problem for `-Δ` on `(0, 1) ∪ (2, 3)` with componentwise constant boundary
-values.** For a lifting `g ∈ H¹((0, 1) ∪ (2, 3))` equal to `0` on `(0, 1)` and to `1` on
-`(2, 3)`, an element `u` satisfies `u - g ∈ H¹₀` and `∫ ∇u · ∇v = 0` for every `v ∈ H¹₀` exactly
-when `u = g`. -/
+/-- *The Dirichlet problem for $`-\Delta` on $`(0, 1) \cup (2, 3)` with componentwise constant
+boundary values.* For a lifting $`g \in H^1((0, 1) \cup (2, 3))` equal to $`0` on $`(0, 1)` and to
+$`1` on $`(2, 3)`, an element {lean}`u` satisfies $`u - g \in H^1_0` and
+$`\int \nabla u \cdot \nabla v = 0` for every $`v \in H^1_0` exactly when $`u = g`. -/
 theorem sub_mem_w1p0Submodule_and_forall_energyFormH1_eq_zero_iff
     {g u : W1p volume twoIntervals 2}
     (hg : W1p.value g =ᵐ[volume.restrict (twoIntervals : Set (EuclideanSpace ℝ (Fin 1)))]

@@ -12,6 +12,8 @@ public import Mathlib.LinearAlgebra.Matrix.StdBasis
 public import Mathlib.Data.ZMod.Basic
 import Mathlib.Tactic
 
+set_option doc.verso true
+
 /-!
 # Native endpoint and sign clients
 
@@ -48,7 +50,7 @@ lemma native_negative_interval :
   rw [nativeOrderedTriangulation_apply, positive_interval]
   simp only [pow_one, neg_one_zsmul]
 
-/-- Positive triangulation has endpoint boundary `[1] − [0]`. -/
+/-- Positive triangulation has endpoint boundary $`[1] - [0]`. -/
 lemma positive_interval_boundary :
     (((TopCat.toSSet.obj (TopCat.of unitInterval)).chainComplex (ModuleCat.of ℤ ℤ)).d 1 0).hom
       (orderedTriangulation (TopCat.of unitInterval) (ModuleCat.of ℤ ℤ) 1
@@ -78,7 +80,7 @@ lemma positive_interval_boundary :
   simpa only [ModuleCat.hom_comp, LinearMap.comp_apply,
     ModuleCat.hom_sub, LinearMap.sub_apply] using h
 
-/-- The native degree-one boundary is `[0] − [1]`, rather than the positive reference. -/
+/-- The native degree-one boundary is $`[0] - [1]`, rather than the positive reference. -/
 lemma native_interval_boundary :
     (((TopCat.toSSet.obj (TopCat.of unitInterval)).chainComplex (ModuleCat.of ℤ ℤ)).d 1 0).hom
       (nativeOrderedTriangulation (TopCat.of unitInterval) (ModuleCat.of ℤ ℤ) 1

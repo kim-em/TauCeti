@@ -10,19 +10,23 @@ public import TauCeti.AlgebraicGeometry.Modules.Derived.DQCoh.Affine
 public import TauCeti.RingTheory.KoszulComplex.SupportedGenerator
 import TauCeti.Algebra.Homology.DerivedCategory.TStructure
 
+set_option doc.verso true
+
 /-!
-# Tests for the vanishing of `M~` on basic opens
+# Tests for the vanishing of $`\widetilde{M}` on basic opens
 
-For an object `M` of `D(A)`, the derived restriction of `M~` to the basic open `D(f)` vanishes
-exactly when the cohomology of `M` is `f`-power torsion. The checks:
+For an object $`M` of $`D(A)`, the derived restriction of $`\widetilde{M}` to the basic open $`D(f)`
+vanishes exactly when the cohomology of $`M` is $`f`-power torsion. The checks:
 
-* for `f = 1`, so that `D(f)` is all of `Spec A`, the condition says that `M` is zero;
-* for `f = 0`, so that `D(f)` is empty, it holds for every `M`;
-* on `Spec k[t]` with `f = t`, the restriction of `k[t]/(tⁿ)` placed in degree `0` vanishes, and
-  that of `k[t]` does not;
-* the statement applies to the image of `M` under the equivalence `DQCoh.affineEquiv A`;
-* the statement for a family `f` supplies the hypothesis under which the shifts of the Koszul object
-  of `f` detect vanishing.
+* for $`f = 1`, so that $`D(f)` is all of $`\operatorname{Spec} A`, the condition says that $`M` is
+  zero;
+* for $`f = 0`, so that $`D(f)` is empty, it holds for every $`M`;
+* on $`\operatorname{Spec} k[t]` with $`f = t`, the restriction of $`k[t]/(t^n)` placed in degree
+  $`0` vanishes, and that of $`k[t]` does not;
+* the statement applies to the image of $`M` under the equivalence
+  {name (full := TauCeti.AlgebraicGeometry.Coherent.DQCoh.affineEquiv)}`DQCoh.affineEquiv` for $`A`;
+* the statement for a family $`f` supplies the hypothesis under which the shifts of the Koszul
+  object of $`f` detect vanishing.
 -/
 
 noncomputable section

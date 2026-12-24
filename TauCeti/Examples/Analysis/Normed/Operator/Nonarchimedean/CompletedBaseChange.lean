@@ -14,17 +14,26 @@ public import Mathlib.Topology.MetricSpace.Ultra.Pi
 public import TauCeti.Analysis.Normed.Operator.Nonarchimedean.PrModule.BaseChange
 public import TauCeti.Analysis.Normed.Ring.Prod
 public import TauCeti.Topology.MetricSpace.Ultra.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Checks for completed-tensor base change of `c₀` and `(Pr)` modules
+# Checks for completed-tensor base change of $`c_0` and $`(\Pr)` modules
 
-Exercises completed-tensor base change on model spaces and `(Pr)` retracts:
-1. Empty (`Empty`), infinite (`ℕ`), and identity (`S = R`) base change (`c0_completedBaseChange`).
-2. Mixed-characteristic `R = ℚ_[p] × (ZMod p)⸨X⸩` (`ϖ_R = (p, X)`, `‖ϖ_R‖ = p⁻¹`) mapping by `snd`
-   to `S = (ZMod p)⸨X⸩` (`‖X‖ = p⁻¹`), with no division ring admitting a unital hom to `R`.
-3. `I = ℕ` completed tensor (`zeroAtInftyEquiv`, `zeroAtInftyBaseChange`, inverse convergence).
-4. Finite projective retracts `e Rⁿ` (`e = (0, 1)`) extending to `Sⁿ` and `(1 - e) Rⁿ` extending to
-   `0` (including `n = 0`, `S = R`, and Fredholm series transport).
+Exercises completed-tensor base change on model spaces and $`(\Pr)` retracts:
+1. Empty ({name}`Empty`), infinite ($`\mathbb{N}`), and identity ($`S = R`) base change
+   ({name (full := TauCeti.Huber.BanachModule.CompletedTensor.c0_completedBaseChange)}`c0_completedBaseChange`).
+2. Mixed-characteristic $`R = \mathbb{Q}_p \times \operatorname{ZMod}(p)(\!(X)\!)`
+   ($`\varpi_R = (p, X)`, $`\|\varpi_R\| = p^{-1}`) mapping by {name (full := Prod.snd)}`snd` to
+   $`S = \operatorname{ZMod}(p)(\!(X)\!)` ($`\|X\| = p^{-1}`), with no division ring admitting a
+   unital hom to $`R`.
+3. $`I = \mathbb{N}` completed tensor
+   ({name (full := TauCeti.Huber.BanachModule.CompletedTensor.zeroAtInftyEquiv)}`zeroAtInftyEquiv`,
+   {name (full := TauCeti.Huber.BanachModule.CompletedTensor.zeroAtInftyBaseChange)}`zeroAtInftyBaseChange`,
+   inverse convergence).
+4. Finite projective retracts $`e R^n` ($`e = (0, 1)`) extending to $`S^n` and $`(1 - e) R^n`
+   extending to $`0` (including $`n = 0`, $`S = R`, and Fredholm series transport).
 -/
 
 public section
@@ -33,7 +42,7 @@ open Filter Topology ZeroAtInftyContinuousMap TauCeti TauCeti.NormedRing
   TauCeti.Huber.BanachModule
 open scoped ZeroAtInfty LaurentSeries PowerSeries TensorProduct NNReal WithZero
 
-/-! ### Empty, infinite, and identity base change -/
+/-! ## Empty, infinite, and identity base change -/
 
 section Generic
 
@@ -75,7 +84,8 @@ example (u : C₀(ℕ, R) →L[R] C₀(ℕ, R)) :
 
 end Generic
 
-/-! ### Mixed-characteristic ring `R = ℚ_[p] × (ZMod p)⸨X⸩` with no common ground field -/
+/-! ### Mixed-characteristic ring $`R = \mathbb{Q}_p \times \operatorname{ZMod}(p)(\!(X)\!)` with no
+common ground field -/
 
 namespace CompletedBaseChangeCheck
 
@@ -86,7 +96,7 @@ variable (p : ℕ) [hp : Fact p.Prime]
 local notation "S₀(" p ")" => (ZMod p)⸨X⸩
 local notation "R₀(" p ")" => (ℚ_[p] × (ZMod p)⸨X⸩)
 
-/-- Rank-one valuation structure on `(ZMod p)⸨X⸩` normalising `‖X‖ = p⁻¹`. -/
+/-- Rank-one valuation structure on {lean}`(ZMod p)⸨X⸩` normalising $`\|X\| = p^{-1}`. -/
 local instance laurentRankOne : (Valued.v : Valuation S₀(p) ℤᵐ⁰).RankOne where
   hom' := (WithZeroMulInt.toNNReal (Nat.cast_ne_zero.mpr hp.out.ne_zero)).comp
     MonoidWithZeroHom.ValueGroup₀.embedding
@@ -105,10 +115,10 @@ private theorem laurentRankOne_hom :
 
 open scoped Valued
 
-/-- The uniformizer `X` in `(ZMod p)⸨X⸩`. -/
+/-- The uniformizer $`X` in {lean}`(ZMod p)⸨X⸩`. -/
 abbrev varX : S₀(p) := ((PowerSeries.X : (ZMod p)⟦X⟧) : S₀(p))
 
-/-- Under the rank-one valuation with base `p`, `‖X‖ = p⁻¹`. -/
+/-- Under the rank-one valuation with base {lean}`p`, $`\|X\| = p^{-1}`. -/
 theorem norm_varX : ‖varX p‖ = (p : ℝ)⁻¹ := by
   have hp0 : (p : ℝ≥0) ≠ 0 := Nat.cast_ne_zero.mpr hp.out.ne_zero
   have hv : Valued.v (varX p) = WithZero.exp (-1 : ℤ) := by
@@ -124,7 +134,7 @@ theorem varX_ne_zero : varX p ≠ 0 := by
 theorem norm_varX_lt_one : ‖varX p‖ < 1 := by
   rw [norm_varX p]; exact inv_lt_one_of_one_lt₀ (by exact_mod_cast hp.out.one_lt)
 
-/-- Multiplicative pseudo-uniformiser `ϖ_S = X` on `S = (ZMod p)⸨X⸩`. -/
+/-- Multiplicative pseudo-uniformiser $`\varpi_S = X` on {forward_lean}`S = (ZMod p)⸨X⸩`. -/
 def uniformizerS : PseudoUniformizer S₀(p) :=
   PseudoUniformizer.ofAlgebraMap (K := S₀(p)) (A := S₀(p)) (varX_ne_zero p) (norm_varX_lt_one p)
 
@@ -132,7 +142,7 @@ theorem norm_uniformizerS : ‖((uniformizerS p).unit : S₀(p))‖ = (p : ℝ)�
   rw [uniformizerS, PseudoUniformizer.coe_unit_ofAlgebraMap, Algebra.algebraMap_self_apply,
     norm_varX p]
 
-/-- Multiplicative pseudo-uniformiser `p` on `ℚ_[p]`. -/
+/-- Multiplicative pseudo-uniformiser {lean}`p` on $`\mathbb{Q}_p`. -/
 def uniformizerQp : PseudoUniformizer ℚ_[p] :=
   PseudoUniformizer.ofAlgebraMap (K := ℚ_[p]) (A := ℚ_[p]) (Nat.cast_ne_zero.mpr hp.out.ne_zero)
     (by rw [Padic.norm_p]; exact inv_lt_one_of_one_lt₀ (by exact_mod_cast hp.out.one_lt))
@@ -141,8 +151,9 @@ theorem norm_uniformizerQp : ‖((uniformizerQp p).unit : ℚ_[p])‖ = (p : ℝ
   rw [uniformizerQp, PseudoUniformizer.coe_unit_ofAlgebraMap, Algebra.algebraMap_self_apply,
     Padic.norm_p]
 
-/-- Multiplicative pseudo-uniformiser `ϖ_R = (p, X)` on `R = ℚ_[p] × (ZMod p)⸨X⸩` with the
-maximum norm, of norm `p⁻¹`. -/
+/-- Multiplicative pseudo-uniformiser $`\varpi_R = (p, X)` on
+$`R = \mathbb{Q}_p \times \operatorname{ZMod}(p)(\!(X)\!)` with the maximum norm, of norm $`p^{-1}`.
+-/
 def uniformizerR : PseudoUniformizer R₀(p) :=
   (uniformizerQp p).prod (uniformizerS p) ((norm_uniformizerQp p).trans (norm_uniformizerS p).symm)
 
@@ -152,11 +163,12 @@ theorem coe_uniformizerR : ((uniformizerR p).unit : R₀(p)) = ((p : ℚ_[p]), v
 theorem norm_uniformizerR : ‖((uniformizerR p).unit : R₀(p))‖ = (p : ℝ)⁻¹ :=
   (PseudoUniformizer.norm_prod _ _ _).trans (norm_uniformizerQp p)
 
-/-- `ℚ_[p] × (ZMod p)⸨X⸩` is a Banach–Tate ring via `(p, X)`. -/
+/-- {lean}`ℚ_[p] × (ZMod p)⸨X⸩` is a Banach–Tate ring via $`(p, X)`. -/
 local instance isTateProd : NormedRing.IsTate R₀(p) := ⟨⟨uniformizerR p⟩⟩
 
-/-- **No common ground field.** No division ring admits a unital ring homomorphism into
-`ℚ_[p] × (ZMod p)⸨X⸩`: `p` is nonzero in `ℚ_[p]` and zero in `(ZMod p)⸨X⸩`. -/
+/-- *No common ground field.* No division ring admits a unital ring homomorphism into
+{lean}`ℚ_[p] × (ZMod p)⸨X⸩`: {lean}`p` is nonzero in $`\mathbb{Q}_p` and zero in
+{lean}`(ZMod p)⸨X⸩`. -/
 theorem isEmpty_ringHom_from_divisionRing (F : Type*) [DivisionRing F] : IsEmpty (F →+* R₀(p)) := by
   refine ⟨fun f ↦ ?_⟩
   have hpF : (p : F) ≠ 0 := fun h0 ↦ Nat.cast_ne_zero (R := ℚ_[p]).mpr hp.out.ne_zero <| by
@@ -168,9 +180,10 @@ theorem isEmpty_ringHom_from_divisionRing (F : Type*) [DivisionRing F] : IsEmpty
       CharP.cast_eq_zero (ZMod p) p, map_zero]
   exact not_isUnit_zero (hz ▸ hu)
 
-/-! ### Second-projection algebra structure and `I = ℕ` completed tensor checks -/
+/-! ### Second-projection algebra structure and $`I = \mathbb{N}` completed tensor checks -/
 
-/-- Algebra structure on `(ZMod p)⸨X⸩` over `ℚ_[p] × (ZMod p)⸨X⸩` via the second projection. -/
+/-- Algebra structure on {lean}`(ZMod p)⸨X⸩` over {lean}`ℚ_[p] × (ZMod p)⸨X⸩` via the second
+projection. -/
 local instance sndAlgebra : Algebra R₀(p) S₀(p) := (RingHom.snd ℚ_[p] S₀(p)).toAlgebra
 
 theorem algebraMap_snd_apply (r : R₀(p)) : algebraMap R₀(p) S₀(p) r = r.2 := (rfl)
@@ -199,7 +212,7 @@ example (xy : C₀(ℕ, R₀(p))) (s : S₀(p)) (y : C₀(ℕ, S₀(p))) :
   ⟨fun i ↦ CompletedTensor.zeroAtInftyBaseChange_tmul_apply ℕ (exists_norm_smul_snd p) s xy i,
     CompletedTensor.hasSum_zeroAtInftyBaseChange_symm ℕ (exists_norm_smul_snd p) y⟩
 
-/-! ### Finite projective retracts `e Rⁿ` and `(1 - e) Rⁿ` for `e = (0, 1)` -/
+/-! ### Finite projective retracts $`e R^n` and $`(1 - e) R^n` for $`e = (0, 1)` -/
 
 section IdempotentRetract
 
@@ -207,16 +220,18 @@ section GenericIdemp
 
 variable {R : Type*} [NormedCommRing R]
 
-/-- For an element `c : R`, coordinatewise scalar projection `c • id` on `Fin n → R`. -/
+/-- For an element $`c : R`, coordinatewise scalar projection $`c \cdot id` on {lean}`Fin n → R`. -/
 noncomputable def idempProj (c : R) (n : ℕ) : (Fin n → R) →L[R] (Fin n → R) :=
   c • ContinuousLinearMap.id R (Fin n → R)
 
-/-- Model-space inclusion `(c Rⁿ) →L[R] C₀(Fin n, R)` of the range of `c • id`. -/
+/-- Model-space inclusion a continuous $`R`-linear map from $`c R^n` to
+$`C_0(\operatorname{Fin}(n), R)` of the range of $`c \cdot id`. -/
 def idempIncl (c : R) (n : ℕ) : (idempProj c n).range →L[R] C₀(Fin n, R) :=
   (equivFunOnFintype R R (I := Fin n)).toContinuousLinearEquiv.symm.toContinuousLinearMap.comp
     (idempProj c n).range.subtypeL
 
-/-- Model-space retraction `C₀(Fin n, R) →L[R] (c Rⁿ)` onto the range of `c • id`. -/
+/-- Model-space retraction a continuous $`R`-linear map from $`C_0(\operatorname{Fin}(n), R)` to
+$`c R^n` onto the range of $`c \cdot id`. -/
 def idempRetr (c : R) (n : ℕ) : C₀(Fin n, R) →L[R] (idempProj c n).range :=
   ((idempProj c n).codRestrict (idempProj c n).range fun v ↦ ⟨v, rfl⟩).comp
     (equivFunOnFintype R R (I := Fin n)).toContinuousLinearEquiv.toContinuousLinearMap
@@ -239,7 +254,8 @@ theorem hasPr_idempRange {R : Type} [NormedCommRing R] {c : R} (hc : c * c = c) 
   (hasPr_def R _).mpr ⟨Fin n, inferInstance, inferInstance,
     idempIncl c n, idempRetr c n, idempRetr_comp_idempIncl hc n⟩
 
-/-- The nontrivial idempotent `e = (0, 1)` in `R = ℚ_[p] × (ZMod p)⸨X⸩`. -/
+/-- The nontrivial idempotent $`e = (0, 1)` in
+$`R = \mathbb{Q}_p \times \operatorname{ZMod}(p)(\!(X)\!)`. -/
 def idemSnd : R₀(p) := (0, 1)
 
 local notation "e₀(" p ")" => (idemSnd p)
@@ -250,8 +266,10 @@ theorem idemSnd_mul_self : e₀(p) * e₀(p) = e₀(p) := by ext <;> simp [idemS
 theorem one_sub_idemSnd_mul_self : (1 - e₀(p)) * (1 - e₀(p)) = 1 - e₀(p) := by
   ext <;> simp [idemSnd]
 
-/-- **Commuting idempotent diagram for `e Rⁿ`**: `retractIncl ∘ retractProj` on `C₀(Fin n, S)` is
-the identity, because `φ(e) = 1`. -/
+/-- *Commuting idempotent diagram for $`e R^n`*:
+{name (full := TauCeti.Huber.BanachModule.CompletedTensor.retractIncl)}`retractIncl` $`\circ`
+{name (full := TauCeti.Huber.BanachModule.CompletedTensor.retractProj)}`retractProj` on
+$`C_0(\operatorname{Fin}(n), S)` is the identity, because $`\varphi(e) = 1`. -/
 theorem retractIncl_comp_retractProj_idemSnd (n : ℕ) :
     (CompletedTensor.retractIncl (Fin n) hS₀(p) (idempIncl e₀(p) n)).comp
       (CompletedTensor.retractProj (Fin n) hS₀(p) (idempRetr e₀(p) n)) =
@@ -261,7 +279,7 @@ theorem retractIncl_comp_retractProj_idemSnd (n : ℕ) :
   have he : algebraMap R₀(p) S₀(p) e₀(p) = 1 := by simp [algebraMap_snd_apply, idemSnd]
   rw [he, one_smul, ContinuousLinearMap.one_def]
 
-/-- **Tensor extension of `e Rⁿ` is `Sⁿ`** (for every `n : ℕ`, including `n = 0`). -/
+/-- *Tensor extension of $`e R^n` is $`S^n`* (for every $`n : \mathbb{N}`, including $`n = 0`). -/
 def idemSndCompletedEquiv (n : ℕ) :
     (S₀(p) ⊗̂[R₀(p)] (idempProj e₀(p) n).range) ≃L[S₀(p)] (Fin n → S₀(p)) :=
   (ContinuousLinearEquiv.ofContinuousLinearMap
@@ -276,8 +294,10 @@ def idemSndCompletedEquiv (n : ℕ) :
 example : Subsingleton (S₀(p) ⊗̂[R₀(p)] (idempProj e₀(p) 0).range) :=
   (idemSndCompletedEquiv p 0).injective.subsingleton
 
-/-- **Commuting idempotent diagram for `(1 - e) Rⁿ`**: `retractIncl ∘ retractProj` on
-`C₀(Fin n, S)` vanishes, because `φ(1 - e) = 0`. -/
+/-- *Commuting idempotent diagram for $`(1 - e) R^n`*:
+{name (full := TauCeti.Huber.BanachModule.CompletedTensor.retractIncl)}`retractIncl` $`\circ`
+{name (full := TauCeti.Huber.BanachModule.CompletedTensor.retractProj)}`retractProj` on
+$`C_0(\operatorname{Fin}(n), S)` vanishes, because $`\varphi(1 - e) = 0`. -/
 theorem retractIncl_comp_retractProj_one_sub_idemSnd (n : ℕ) :
     (CompletedTensor.retractIncl (Fin n) hS₀(p) (idempIncl (1 - e₀(p)) n)).comp
       (CompletedTensor.retractProj (Fin n) hS₀(p) (idempRetr (1 - e₀(p)) n)) = 0 := by
@@ -286,7 +306,7 @@ theorem retractIncl_comp_retractProj_one_sub_idemSnd (n : ℕ) :
   have he : algebraMap R₀(p) S₀(p) (1 - e₀(p)) = 0 := by simp [algebraMap_snd_apply, idemSnd]
   ext f k; simp [he]
 
-/-- **Complementary retract `(1 - e) Rⁿ` extends to zero** for every `n : ℕ`. -/
+/-- *Complementary retract $`(1 - e) R^n` extends to zero* for every $`n : \mathbb{N}`. -/
 theorem subsingleton_completedTensor_one_sub_idemSnd (n : ℕ) :
     Subsingleton (S₀(p) ⊗̂[R₀(p)] (idempProj (1 - e₀(p)) n).range) := by
   have hzero (z : S₀(p) ⊗̂[R₀(p)] (idempProj (1 - e₀(p)) n).range) : z = 0 := by
@@ -312,7 +332,7 @@ example (n : ℕ) (u : (idempProj e₀(p) n).range →L[R₀(p)] (idempProj e₀
   intro hc; let _ : CompleteSpace (idempProj e₀(p) n).range := hc.completeSpace_coe
   exact u.completedBaseChange_self
 
-/-- **Fredholm series transport on `e Rⁿ`**: for any continuous endomorphism `u` of `e Rⁿ`,
+/-- *Fredholm series transport on `e Rⁿ`*: for any continuous endomorphism `u` of `e Rⁿ`,
 the Fredholm series of `u.completedBaseChange` on `Sⁿ` equals `PowerSeries.map φ u.charPowerSeries`.
 -/
 example (n : ℕ) (u : (idempProj e₀(p) n).range →L[R₀(p)] (idempProj e₀(p) n).range) :

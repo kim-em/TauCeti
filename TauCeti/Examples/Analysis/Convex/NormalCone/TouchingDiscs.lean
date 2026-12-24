@@ -7,28 +7,39 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import TauCeti.Analysis.Convex.NormalCone
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks: the sum rule fails without a qualification condition
 
-In `ℝ² = EuclideanSpace ℝ (Fin 2)` let `C₁` and `C₂` be the closed unit discs centred at `(-1, 0)`
-and `(1, 0)` (`disc₁`, `disc₂`), which touch at `0`. Take the energy `E = ι_{C₁}` and the
-constraint `C = C₂`. Both sets are convex, but the sum rule
-`∂(E + ι_C)(0) = ∂E(0) + N_C(0)` fails:
+In $`\mathbb{R}^2 = \operatorname{EuclideanSpace}(\mathbb{R}, \operatorname{Fin}(2))` let $`C_1` and
+$`C_2` be the closed unit discs centred at $`(-1, 0)` and $`(1, 0)`
+({forward (full := TauCeti.Examples.NormalConeTouchingDiscs.disc₁)}`disc₁`,
+{forward (full := TauCeti.Examples.NormalConeTouchingDiscs.disc₂)}`disc₂`), which touch at $`0`.
+Take the energy $`E = \iota_{C_1}` and the constraint $`C = C_2`. Both sets are convex, but the sum
+rule $`\partial(E + \iota_C)(0) = \partial E(0) + N_C(0)` fails:
 
-* `C₁ ∩ C₂ = {0}` (`disc₁_inter_disc₂`), so `E + ι_C` is the indicator of `{0}`, whose
-  subdifferential at `0` is the whole dual (`subdifferential_add_eq_univ`);
-* `∂E(0) = N_{C₁}(0)` is the ray `{(t, 0) | t ≥ 0}`
-  (`mem_subdifferential_constraintIndicator_disc₁_iff`) and `N_C(0)` is the ray `{(t, 0) | t ≤ 0}`
-  (`mem_normalCone_disc₂_iff`), where a functional is written through its values on the standard
-  basis;
-* their sum is the line `ℝ × {0}`: the functionals vanishing on `(0, 1)`
-  (`mem_subdifferential_add_normalCone_iff`), so the second coordinate functional is in
-  `∂(E + ι_C)(0)` but not in `∂E(0) + N_C(0)` (`subdifferential_add_normalCone_ne`).
+* $`C_1 \cap C_2 = \{0\}`
+  ({forward (full := TauCeti.Examples.NormalConeTouchingDiscs.disc₁_inter_disc₂)}`disc₁_inter_disc₂`),
+  so $`E + \iota_C` is the indicator of $`\{0\}`, whose subdifferential at $`0` is the whole dual
+  ({forward (full := TauCeti.Examples.NormalConeTouchingDiscs.subdifferential_add_eq_univ)}`subdifferential_add_eq_univ`);
+* $`\partial E(0) = N_{C_1}(0)` is the ray {lean}`{(t, 0) | t ≥ 0}`
+  ({forward (full := TauCeti.Examples.NormalConeTouchingDiscs.mem_subdifferential_constraintIndicator_disc₁_iff)}`mem_subdifferential_constraintIndicator_disc₁_iff`)
+  and $`N_C(0)` is the ray {lean}`{(t, 0) | t ≤ 0}`
+  ({forward (full := TauCeti.Examples.NormalConeTouchingDiscs.mem_normalCone_disc₂_iff)}`mem_normalCone_disc₂_iff`),
+  where a functional is written through its values on the standard basis;
+* their sum is the line $`\mathbb{R} \times \{0\}`: the functionals vanishing on $`(0, 1)`
+  ({forward (full := TauCeti.Examples.NormalConeTouchingDiscs.mem_subdifferential_add_normalCone_iff)}`mem_subdifferential_add_normalCone_iff`),
+  so the second coordinate functional is in $`\partial(E + \iota_C)(0)` but not in
+  $`\partial E(0) + N_C(0)`
+  ({forward (full := TauCeti.Examples.NormalConeTouchingDiscs.subdifferential_add_normalCone_ne)}`subdifferential_add_normalCone_ne`).
 
-The qualification of `TauCeti.subdifferential_add_constraintIndicator_eq` asks for a real energy,
-continuous at a point of `C`. Here `E` is finite on no neighbourhood of any point of `C`: the
-interior of `C₁` misses `C₂` (`interior_disc₁_inter_disc₂`).
+The qualification of {name}`TauCeti.subdifferential_add_constraintIndicator_eq` asks for a real
+energy, continuous at a point of $`C`. Here $`E` is finite on no neighbourhood of any point of $`C`:
+the interior of $`C_1` misses $`C_2`
+({forward (full := TauCeti.Examples.NormalConeTouchingDiscs.interior_disc₁_inter_disc₂)}`interior_disc₁_inter_disc₂`).
 -/
 
 public section
@@ -37,11 +48,11 @@ open Set Metric Pointwise
 
 namespace TauCeti.Examples.NormalConeTouchingDiscs
 
-/-- The closed unit disc centred at `(-1, 0)`. -/
+/-- The closed unit disc centred at $`(-1, 0)`. -/
 noncomputable abbrev disc₁ : Set (EuclideanSpace ℝ (Fin 2)) :=
   closedBall (EuclideanSpace.single 0 (-1)) 1
 
-/-- The closed unit disc centred at `(1, 0)`. -/
+/-- The closed unit disc centred at $`(1, 0)`. -/
 noncomputable abbrev disc₂ : Set (EuclideanSpace ℝ (Fin 2)) :=
   closedBall (EuclideanSpace.single 0 1) 1
 
@@ -59,7 +70,7 @@ private theorem mem_ball_single_iff (c : ℝ) (v : EuclideanSpace ℝ (Fin 2)) :
     v ∈ ball (EuclideanSpace.single 0 c) 1 ↔ (v 0 - c) ^ 2 + v 1 ^ 2 < 1 := by
   rw [mem_ball, ← dist_single_sq, sq_lt_one_iff₀ dist_nonneg]
 
-/-- A functional on `ℝ²` is determined by its values on the standard basis. -/
+/-- A functional on $`\mathbb{R}^2` is determined by its values on the standard basis. -/
 private theorem apply_eq (f : StrongDual ℝ (EuclideanSpace ℝ (Fin 2)))
     (v : EuclideanSpace ℝ (Fin 2)) :
     f v = v 0 * f (EuclideanSpace.single 0 1) + v 1 * f (EuclideanSpace.single 1 1) := by
@@ -69,8 +80,8 @@ private theorem apply_eq (f : StrongDual ℝ (EuclideanSpace ℝ (Fin 2)))
   conv_lhs => rw [hv]
   simp [smul_eq_mul]
 
-/-- If `k t² + b t ≤ 0` for every `t` with `t² ≤ 1`, then `b = 0`: test at `t = b / D` with
-`D = |b| + |k| + 1`, where the left side is `b² (D + k) / D²` and `D + k > 0`. -/
+/-- If $`k t^2 + b t \le 0` for every $`t` with $`t^2 \le 1`, then $`b = 0`: test at $`t = b / D`
+with $`D = |b| + |k| + 1`, where the left side is $`b^2 (D + k) / D^2` and $`D + k > 0`. -/
 private theorem eq_zero_of_forall_sq_le_one {k b : ℝ}
     (h : ∀ t : ℝ, t ^ 2 ≤ 1 → k * t ^ 2 + t * b ≤ 0) : b = 0 := by
   have hDpos : 0 < |b| + |k| + 1 := by positivity
@@ -94,8 +105,8 @@ private theorem eq_zero_of_forall_sq_le_one {k b : ℝ}
     nlinarith
   exact pow_eq_zero_iff (n := 2) (by norm_num) |>.1 (le_antisymm this (sq_nonneg b))
 
-/-- The normal cone at `0` of the unit disc centred at `(c, 0)`, `c = ±1`: the functionals `f` with
-`f (0, 1) = 0` and `c f (1, 0) ≤ 0`. -/
+/-- The normal cone at $`0` of the unit disc centred at $`(c, 0)`, $`c = \pm1`: the functionals
+{lean}`f` with $`f(0, 1) = 0` and $`c f (1, 0) \le 0`. -/
 private theorem mem_normalCone_disc_iff {c : ℝ} (hc : c ^ 2 = 1)
     {f : StrongDual ℝ (EuclideanSpace ℝ (Fin 2))} :
     f ∈ normalCone (closedBall (EuclideanSpace.single 0 c) 1) 0 ↔
@@ -136,31 +147,31 @@ private theorem mem_normalCone_disc_iff {c : ℝ} (hc : c ^ 2 = 1)
     rw [this]
     exact mul_nonpos_of_nonpos_of_nonneg hca hcv
 
-/-- `N_{C₁}(0)` is the ray `{(t, 0) | t ≥ 0}`. -/
+/-- $`N_{C_1}(0)` is the ray {lean}`{(t, 0) | t ≥ 0}`. -/
 theorem mem_normalCone_disc₁_iff {f : StrongDual ℝ (EuclideanSpace ℝ (Fin 2))} :
     f ∈ normalCone disc₁ 0 ↔
       f (EuclideanSpace.single 1 1) = 0 ∧ 0 ≤ f (EuclideanSpace.single 0 1) := by
   rw [mem_normalCone_disc_iff (by norm_num)]
   simp
 
-/-- `N_{C₂}(0)` is the ray `{(t, 0) | t ≤ 0}`. -/
+/-- $`N_{C_2}(0)` is the ray {lean}`{(t, 0) | t ≤ 0}`. -/
 theorem mem_normalCone_disc₂_iff {f : StrongDual ℝ (EuclideanSpace ℝ (Fin 2))} :
     f ∈ normalCone disc₂ 0 ↔
       f (EuclideanSpace.single 1 1) = 0 ∧ f (EuclideanSpace.single 0 1) ≤ 0 := by
   rw [mem_normalCone_disc_iff (by norm_num)]
   simp
 
-/-- `0 ∈ C₁`. -/
+/-- $`0 \in C_1`. -/
 theorem zero_mem_disc₁ : (0 : EuclideanSpace ℝ (Fin 2)) ∈ disc₁ := by
   rw [mem_closedBall_single_iff]
   norm_num
 
-/-- `0 ∈ C₂`. -/
+/-- $`0 \in C_2`. -/
 theorem zero_mem_disc₂ : (0 : EuclideanSpace ℝ (Fin 2)) ∈ disc₂ := by
   rw [mem_closedBall_single_iff]
   norm_num
 
-/-- `∂ι_{C₁}(0)` is the ray `{(t, 0) | t ≥ 0}`. -/
+/-- $`\partial\iota_{C_1}(0)` is the ray {lean}`{(t, 0) | t ≥ 0}`. -/
 theorem mem_subdifferential_constraintIndicator_disc₁_iff
     {f : StrongDual ℝ (EuclideanSpace ℝ (Fin 2))} :
     f ∈ subdifferential (topDualPairing ℝ _).flip (constraintIndicator disc₁) 0 ↔
@@ -168,7 +179,7 @@ theorem mem_subdifferential_constraintIndicator_disc₁_iff
   rw [subdifferential_constraintIndicator zero_mem_disc₁, SetLike.mem_coe,
     mem_normalCone_disc₁_iff]
 
-/-- The two discs touch at `0` only: `C₁ ∩ C₂ = {0}`. -/
+/-- The two discs touch at $`0` only: $`C_1 \cap C_2 = \{0\}`. -/
 theorem disc₁_inter_disc₂ : disc₁ ∩ disc₂ = {0} := by
   ext v
   simp only [mem_inter_iff, mem_closedBall_single_iff, mem_singleton_iff]
@@ -181,8 +192,8 @@ theorem disc₁_inter_disc₂ : disc₁ ∩ disc₂ = {0} := by
   · rintro rfl
     norm_num
 
-/-- `E + ι_C = ι_{C₁} + ι_{C₂}` is the indicator of `{0}`, so its subdifferential at `0` is the
-whole dual. -/
+/-- $`E + \iota_C = \iota_{C_1} + \iota_{C_2}` is the indicator of $`\{0\}`, so its subdifferential
+at $`0` is the whole dual. -/
 theorem subdifferential_add_eq_univ :
     subdifferential (topDualPairing ℝ (EuclideanSpace ℝ (Fin 2))).flip
       (fun v ↦ constraintIndicator disc₁ v + constraintIndicator disc₂ v) 0 = univ := by
@@ -191,7 +202,8 @@ theorem subdifferential_add_eq_univ :
   ext f
   simp
 
-/-- `∂E(0) + N_C(0)` is the line `ℝ × {0}`: the functionals vanishing on `(0, 1)`. -/
+/-- $`\partial E(0) + N_C(0)` is the line $`\mathbb{R} \times \{0\}`: the functionals vanishing on
+$`(0, 1)`. -/
 theorem mem_subdifferential_add_normalCone_iff {f : StrongDual ℝ (EuclideanSpace ℝ (Fin 2))} :
     f ∈ subdifferential (topDualPairing ℝ _).flip (constraintIndicator disc₁) 0 +
         normalCone disc₂ 0 ↔
@@ -208,8 +220,8 @@ theorem mem_subdifferential_add_normalCone_iff {f : StrongDual ℝ (EuclideanSpa
     · refine ⟨0, mem_subdifferential_constraintIndicator_disc₁_iff.2 (by simp), f, ?_, zero_add f⟩
       exact mem_normalCone_disc₂_iff.2 ⟨hf, ha⟩
 
-/-- **The sum rule fails**: `∂E(0) + N_C(0) ≠ ∂(E + ι_C)(0)`, witnessed by the second coordinate
-functional. -/
+/-- *The sum rule fails*: $`\partial E(0) + N_C(0) \ne \partial(E + \iota_C)(0)`, witnessed by the
+second coordinate functional. -/
 theorem subdifferential_add_normalCone_ne :
     subdifferential (topDualPairing ℝ _).flip (constraintIndicator disc₁) 0 +
         (normalCone disc₂ 0 : Set (StrongDual ℝ (EuclideanSpace ℝ (Fin 2)))) ≠
@@ -220,8 +232,8 @@ theorem subdifferential_add_normalCone_ne :
   rw [mem_subdifferential_add_normalCone_iff] at h
   simp at h
 
-/-- The qualification fails: the interior of `C₁`, where `E = ι_{C₁}` is finite near a point,
-misses `C₂`. -/
+/-- The qualification fails: the interior of $`C_1`, where $`E = \iota_{C_1}` is finite near a
+point, misses $`C_2`. -/
 theorem interior_disc₁_inter_disc₂ : interior disc₁ ∩ disc₂ = ∅ := by
   rw [interior_closedBall _ one_ne_zero, eq_empty_iff_forall_notMem]
   rintro v ⟨h₁, h₂⟩

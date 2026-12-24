@@ -9,22 +9,28 @@ public import Mathlib.Algebra.MvPolynomial.Basic
 public import Mathlib.RingTheory.Kaehler.Polynomial
 public import Mathlib.RingTheory.Unramified.Basic
 
+set_option doc.verso true
+
 /-!
 # Checks for the comparison map of differentials
 
-The comparison map `c_f : f^* Ω_{Y/R} → Ω_{X/R}` of a morphism `f : X → Y` over `Spec R` is, on
-affine charts `Spec B → Spec A`, Mathlib's `KaehlerDifferential.mapBaseChange R A B :
-B ⊗[A] Ω[A⁄R] → Ω[B⁄R]`, `b ⊗ da ↦ b · d(f^* a)` (Tau Ceti's
-`cotangentMap_app_pullbackRelativeDifferentialsSectionsEquiv`). These examples test
-`mapBaseChange` on a cusp, the identity and a closed point.
+The comparison map $`c_f : f^* \Omega_{Y/R} \to \Omega_{X/R}` of a morphism $`f : X \to Y` over
+$`\operatorname{Spec} R` is, on affine charts $`\operatorname{Spec} B \to \operatorname{Spec} A`,
+Mathlib's {name}`KaehlerDifferential.mapBaseChange` for $`R`, $`A` and $`B`,
+$`B \otimes_A \Omega_{A/R} \to \Omega_{B/R}`,
+$`b \otimes da \mapsto b \cdot d(f^* a)` (Tau Ceti's
+{name (scope := "TauCeti.AlgebraicGeometry.Modules.Differentials.Pullback")}`AlgebraicGeometry.cotangentMap_app_pullbackRelativeDifferentialsSectionsEquiv`).
+These examples test {name (full := KaehlerDifferential.mapBaseChange)}`mapBaseChange` on a cusp, the
+identity and a closed point.
 
-* **The cusp.** For `t ↦ (t², t³)`, that is `k[x, y] → k[t]`, `x ↦ t²`, `y ↦ t³`, the map sends
-  `dx` to `2t dt` and `dy` to `3t² dt`, with the coefficients `2` and `3` read in `k`. In
-  characteristic two it sends `dx` to `0` and `dy` to `t² dt`.
-* **The identity.** For the identity of `k[x]`, `dx ↦ dx`, and `dx ≠ 0`, so the zero map, which is
-  also linear, is excluded.
-* **A closed point.** For a closed point `x ↦ a`, `k[x] → k`, the map
-  `k ⊗[k[x]] Ω[k[x]⁄k] → Ω[k⁄k] = 0` is surjective but not injective: `1 ⊗ dx ≠ 0`.
+* *The cusp.* For $`t \mapsto (t^2, t^3)`, that is $`k[x, y] \to k[t]`, $`x \mapsto t^2`,
+  $`y \mapsto t^3`, the map sends $`dx` to $`2t dt` and $`dy` to $`3t^2 dt`, with the coefficients
+  $`2` and $`3` read in $`k`. In characteristic two it sends $`dx` to $`0` and $`dy` to $`t^2 dt`.
+* *The identity.* For the identity of $`k[x]`, $`dx \mapsto dx`, and $`dx \ne 0`, so the zero map,
+  which is also linear, is excluded.
+* *A closed point.* For a closed point $`x \mapsto a`, $`k[x] \to k`, the map
+  $`k \otimes_{k[x]} \Omega_{k[x]/k} \to \Omega_{k/k} = 0` is surjective but not injective:
+  $`1 \otimes dx \ne 0`.
 -/
 
 public section
@@ -43,8 +49,8 @@ variable [Algebra (MvPolynomial (Fin 2) k) k[X]] [IsScalarTower k (MvPolynomial 
 
 include hf
 
-/-- The comparison map of the cusp sends `dx` and `dy` to `n tⁿ⁻¹ dt`, for `n = 2` and `n = 3`
-respectively. -/
+/-- The comparison map of the cusp sends $`dx` and $`dy` to $`n t^{n-1} dt`, for $`n = 2` and
+$`n = 3` respectively. -/
 theorem mapBaseChange_cusp_X (i : Fin 2) :
     mapBaseChange k (MvPolynomial (Fin 2) k) k[X]
       (1 ⊗ₜ D k (MvPolynomial (Fin 2) k) (MvPolynomial.X i)) =
@@ -52,22 +58,22 @@ theorem mapBaseChange_cusp_X (i : Fin 2) :
   have hX : ![X ^ 2, X ^ 3] i = (X : k[X]) ^ ![2, 3] i := by fin_cases i <;> rfl
   simp [mapBaseChange_tmul, hf, hX, Derivation.leibniz_pow, mul_smul, Nat.cast_smul_eq_nsmul]
 
-/-- **Check.** The cusp sends `dx` to `2t dt`. -/
+/-- *Check.* The cusp sends `dx` to `2t dt`. -/
 example : mapBaseChange k (MvPolynomial (Fin 2) k) k[X]
     (1 ⊗ₜ D k (MvPolynomial (Fin 2) k) (MvPolynomial.X 0)) = (2 * X : k[X]) • D k k[X] X := by
   norm_num [mapBaseChange_cusp_X k hf]
 
-/-- **Check.** The cusp sends `dy` to `3t² dt`. -/
+/-- *Check.* The cusp sends `dy` to `3t² dt`. -/
 example : mapBaseChange k (MvPolynomial (Fin 2) k) k[X]
     (1 ⊗ₜ D k (MvPolynomial (Fin 2) k) (MvPolynomial.X 1)) = (3 * X ^ 2 : k[X]) • D k k[X] X := by
   norm_num [mapBaseChange_cusp_X k hf]
 
-/-- **Check.** In characteristic two the cusp sends `dx` to `0`. -/
+/-- *Check.* In characteristic two the cusp sends `dx` to `0`. -/
 example [CharP k 2] : mapBaseChange k (MvPolynomial (Fin 2) k) k[X]
     (1 ⊗ₜ D k (MvPolynomial (Fin 2) k) (MvPolynomial.X 0)) = 0 := by
   simp [mapBaseChange_cusp_X k hf, CharTwo.two_eq_zero]
 
-/-- **Check.** In characteristic two the cusp sends `dy` to `t² dt`. -/
+/-- *Check.* In characteristic two the cusp sends `dy` to `t² dt`. -/
 example [CharP k 2] : mapBaseChange k (MvPolynomial (Fin 2) k) k[X]
     (1 ⊗ₜ D k (MvPolynomial (Fin 2) k) (MvPolynomial.X 1)) = (X ^ 2 : k[X]) • D k k[X] X := by
   have h3 : (3 : k[X]) = 2 + 1 := by norm_num
@@ -76,11 +82,11 @@ example [CharP k 2] : mapBaseChange k (MvPolynomial (Fin 2) k) k[X]
 
 end Cusp
 
-/-- **Check.** For the identity of `k[x]`, the comparison map sends `dx` to `dx`. -/
+/-- *Check.* For the identity of `k[x]`, the comparison map sends `dx` to `dx`. -/
 example : mapBaseChange k k[X] k[X] (1 ⊗ₜ D k k[X] X) = D k k[X] X := by
   simp [mapBaseChange_tmul]
 
-/-- **Check.** `dx ≠ 0` in `Ω[k[x]⁄k]`, so the zero map is not the comparison map of the
+/-- *Check.* `dx ≠ 0` in `Ω[k[x]⁄k]`, so the zero map is not the comparison map of the
 identity. -/
 example : D k k[X] X ≠ 0 := fun h ↦ by
   simpa using congr_arg (polynomialEquiv k) h
@@ -91,12 +97,12 @@ section ClosedPoint
 -- `Algebra.FormallyUnramified.subsingleton_kaehlerDifferential`, since `k` is unramified over `k`.
 variable [Algebra k[X] k] [IsScalarTower k k[X] k]
 
-/-- **Check.** For a closed point `k[x] → k`, the comparison map
+/-- *Check.* For a closed point `k[x] → k`, the comparison map
 `k ⊗[k[x]] Ω[k[x]⁄k] → Ω[k⁄k] = 0` is surjective. -/
 example : Function.Surjective (mapBaseChange k k[X] k) :=
   fun _ ↦ ⟨0, Subsingleton.elim _ _⟩
 
-/-- **Check.** For a closed point `k[x] → k`, the comparison map is not injective: `1 ⊗ dx ≠ 0`
+/-- *Check.* For a closed point `k[x] → k`, the comparison map is not injective: `1 ⊗ dx ≠ 0`
 in `k ⊗[k[x]] Ω[k[x]⁄k]`, which is `k`, while `Ω[k⁄k] = 0`. -/
 example : ¬ Function.Injective (mapBaseChange k k[X] k) := by
   intro h

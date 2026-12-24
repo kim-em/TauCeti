@@ -8,13 +8,15 @@ module
 import Mathlib.Basic.Real.Basic
 import TauCeti.Algebra.Module.Torsion.TateModule.OrbitRelQuotient
 
+set_option doc.verso true
+
 /-!
 # Checks for the Tate module of a torus
 
-Checks for the torsion of a torus `E / f(Λ)`: for `n = 1` the killed-by-`n` subgroup is zero, and
-for `n = ℓ ^ r` multiplication by `ℓ` on torus torsion corresponds to reduction of lattice classes
-modulo `ℓ ^ (r - 1)`. For the circle `ℝ / ℤ` the
-`2`-adic Tate module is the `2`-adic completion of `ℤ`.
+Checks for the torsion of a torus $`E / f(\Lambda)`: for $`n = 1` the killed-by-$`n` subgroup is
+zero, and for $`n = \mathcal{l}^r` multiplication by $`\mathcal{l}` on torus torsion corresponds to
+reduction of lattice classes modulo $`\mathcal{l}^{r - 1}`. For the circle
+$`\mathbb{R} / \mathbb{Z}` the $`2`-adic Tate module is the $`2`-adic completion of $`\mathbb{Z}`.
 -/
 
 open Function Submodule TauCeti

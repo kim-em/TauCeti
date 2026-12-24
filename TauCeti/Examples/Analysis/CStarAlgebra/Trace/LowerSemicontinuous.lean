@@ -8,18 +8,22 @@ module
 public import Mathlib.Analysis.CStarAlgebra.ContinuousMap
 public import Mathlib.Topology.ContinuousMap.ContinuousSqrt
 public import TauCeti.Analysis.CStarAlgebra.Trace.LowerSemicontinuous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks: a lower semicontinuous trace that is not semifinite
 
-A lower semicontinuous trace that is not semifinite, on `C(X, ℂ)` for a compact space `X` and a
-point `x₀ ∈ X`: the map `τ` equal to `0` on the positive functions vanishing at `x₀` and to `∞` on
-the other positive functions (`TauCeti.TraceExamples.pointTrace`) is a trace. It is lower
-semicontinuous, since `{f ≥ 0 : f(x₀) ≠ 0}` is open, and it is not semifinite: the constant
-function `1` has `τ(1) = ∞`, while its minorants of finite trace have trace `0`.
+A lower semicontinuous trace that is not semifinite, on $`C(X, \mathbb{C})` for a compact space $`X`
+and a point $`x_0 \in X`: the map $`\tau` equal to $`0` on the positive functions vanishing at
+$`x_0` and to $`\infty` on the other positive functions
+({forward}`TauCeti.TraceExamples.pointTrace`) is a trace. It is lower semicontinuous, since
+$`\{f \ge 0 : f(x_0) \ne 0\}` is open, and it is not semifinite: the constant function $`1` has
+$`\tau(1) = \infty`, while its minorants of finite trace have trace $`0`.
 
-We work on `C(X, ℂ)` with `X` compact so that the constant `1` is a witness; on `C₀(X, ℂ)` for
-`X` locally compact one would use a Urysohn function positive at `x₀`.
+We work on $`C(X, \mathbb{C})` with $`X` compact so that the constant $`1` is a witness; on
+$`C_0(X, \mathbb{C})` for $`X` locally compact one would use a Urysohn function positive at $`x_0`.
 -/
 
 public section
@@ -30,17 +34,18 @@ namespace TauCeti.TraceExamples
 
 variable {X : Type*} [TopologicalSpace X] [CompactSpace X]
 
-/-- The trace on `C(X, ℂ)` that is `0` at functions vanishing at `x₀` and `∞` elsewhere. -/
+/-- The trace on $`C(X, \mathbb{C})` that is $`0` at functions vanishing at {lean}`x₀` and $`\infty`
+elsewhere. -/
 noncomputable def pointTrace (x₀ : X) : C(X, ℂ) → ℝ≥0∞ :=
   open Classical in fun f ↦ if f x₀ = 0 then 0 else ∞
 
 omit [CompactSpace X] in
-/-- The value of `pointTrace`. -/
+/-- The value of {name}`pointTrace`. -/
 theorem pointTrace_apply (x₀ : X) (f : C(X, ℂ)) :
     pointTrace x₀ f = if f x₀ = 0 then 0 else ∞ := by
   simp only [pointTrace]
 
-/-- `pointTrace x₀` is a trace. -/
+/-- {lean}`pointTrace x₀` is a trace. -/
 theorem isTrace_pointTrace (x₀ : X) : IsTrace (pointTrace x₀) where
   map_add_of_nonneg f g hf hg := by
     have hf₀ : 0 ≤ f x₀ := hf x₀
@@ -56,7 +61,7 @@ theorem isTrace_pointTrace (x₀ : X) : IsTrace (pointTrace x₀) where
   map_star_mul_self f := by rw [mul_comm]
 
 omit [CompactSpace X] in
-/-- `pointTrace x₀` is lower semicontinuous on the positive cone. -/
+/-- {lean}`pointTrace x₀` is lower semicontinuous on the positive cone. -/
 theorem lowerSemicontinuousOn_pointTrace (x₀ : X) :
     LowerSemicontinuousOn (pointTrace x₀) {f | 0 ≤ f} := by
   intro f _ y hy
@@ -68,8 +73,8 @@ theorem lowerSemicontinuousOn_pointTrace (x₀ : X) :
   filter_upwards [nhdsWithin_le_nhds (hopen.mem_nhds hf)] with g hg
   simpa [pointTrace_apply, hg] using hy.trans_le le_top
 
-/-- `pointTrace x₀` is not semifinite: `τ(1) = ∞`, but the minorants of `1` of finite trace have
-trace `0`. -/
+/-- {lean}`pointTrace x₀` is not semifinite: $`\tau(1) = \infty`, but the minorants of $`1` of
+finite trace have trace $`0`. -/
 theorem not_isSemifinite_pointTrace (x₀ : X) : ¬ IsSemifinite (pointTrace x₀) := by
   intro h
   have h1 := isSemifinite_iff.1 h (zero_le_one : (0 : C(X, ℂ)) ≤ 1)

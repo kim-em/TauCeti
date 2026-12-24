@@ -15,19 +15,24 @@ import TauCeti.Algebra.Lie.Killing.Prod
 import TauCeti.Algebra.Lie.SpecialLinear.Cartan.Killing
 import TauCeti.Algebra.Regular.SMul
 
+set_option doc.verso true
+
 /-!
-# The Cartan involution of `𝔰𝔩₂(ℝ) × 𝔰𝔲(2)`
+# The Cartan involution of $`\mathfrak{sl}_2(\mathbb{R}) \times \mathfrak{su}(2)`
 
-Worked example for the compact ideal of a product: on `𝔰𝔩₂(ℝ) × 𝔰𝔲(2)` the product
-`θ = (X ↦ -Xᵀ) × 1` is a Cartan involution, its `-1`-eigenspace is `𝔭 = 𝔭_{𝔰𝔩₂} × 0` (symmetric
-trace-zero matrices in the first factor), and the compact ideal is `0 × 𝔰𝔲(2)`.
+Worked example for the compact ideal of a product: on
+$`\mathfrak{sl}_2(\mathbb{R}) \times \mathfrak{su}(2)` the product
+$`\theta = (X \mapsto -X^T) \times 1` is a Cartan involution, its $`-1`-eigenspace is
+$`\mathfrak{p} = \mathfrak{p}_{\mathfrak{sl}_2} \times 0` (symmetric trace-zero matrices in the
+first factor), and the compact ideal is $`0 \times \mathfrak{su}(2)`.
 
-That `0 × 𝔰𝔲(2)` lies in the compact ideal is
-`LieAlgebra.le_compactIdeal_of_forall_killingForm_neg`, since the Killing form of the product
-restricts to the negative definite Killing form of `𝔰𝔲(2)`. Conversely `θ` fixes the compact
-ideal pointwise, so an element `(X, Y)` of it has `X` skew-symmetric; bracketing with
-`(diag(1, -1), 0)` stays in the compact ideal, and the first component `⁅diag(1, -1), X⁆` of the
-result is symmetric, so it is skew-symmetric only when `X = 0`.
+That $`0 \times \mathfrak{su}(2)` lies in the compact ideal is
+{name}`LieAlgebra.le_compactIdeal_of_forall_killingForm_neg`, since the Killing form of the product
+restricts to the negative definite Killing form of $`\mathfrak{su}(2)`. Conversely $`\theta` fixes
+the compact ideal pointwise, so an element $`(X, Y)` of it has $`X` skew-symmetric; bracketing with
+$`(\operatorname{diag}(1, -1), 0)` stays in the compact ideal, and the first component
+$`[\operatorname{diag}(1, -1), X]` of the result is symmetric, so it is skew-symmetric only when
+$`X = 0`.
 -/
 
 public section
@@ -45,13 +50,14 @@ local notation "𝔤" => sl (Fin 2) ℝ × specialUnitaryLieAlgebra (Fin 2)
 local notation "θ" => LieEquiv.prodCongr (cartanInvolution (Fin 2) ℝ)
   (1 : specialUnitaryLieAlgebra (Fin 2) ≃ₗ⁅ℝ⁆ specialUnitaryLieAlgebra (Fin 2))
 
-/-- **`θ = (X ↦ -Xᵀ) × 1` is a Cartan involution** of `𝔰𝔩₂(ℝ) × 𝔰𝔲(2)`. -/
+/-- *$`\theta = (X \mapsto -X^T) \times 1` is a Cartan involution* of
+$`\mathfrak{sl}_2(\mathbb{R}) \times \mathfrak{su}(2)`. -/
 theorem isCartanInvolution_slTwoProdSuTwo : (θ).IsCartanInvolution :=
   isCartanInvolution_cartanInvolution.prodCongr
     (LieEquiv.IsCartanInvolution.one_iff_killingForm_neg.mpr
       fun _ hY ↦ killingForm_specialUnitaryLieAlgebra_self_neg hY)
 
-/-- **`𝔭 = 𝔭_{𝔰𝔩₂} × 0`**: the `-1`-eigenspace of `θ` consists of the pairs `(X, 0)` with `X`
+/-- *`𝔭 = 𝔭_{𝔰𝔩₂} × 0`*: the `-1`-eigenspace of `θ` consists of the pairs `(X, 0)` with `X`
 symmetric. -/
 example {p : 𝔤} :
     p ∈ (θ).cartanP ↔ (p.1 : Matrix (Fin 2) (Fin 2) ℝ)ᵀ = p.1 ∧ p.2 = 0 := by
@@ -61,8 +67,8 @@ example {p : 𝔤} :
     ⟨fun h ↦ (IsSMulRegular.of_ne_zero (two_ne_zero : (2 : ℝ) ≠ 0)).eq_zero_of_eq_neg h,
       fun h ↦ by rw [h, neg_zero]⟩
 
-/-- A skew-symmetric matrix in `𝔰𝔩₂(ℝ)` whose bracket with `diag(1, -1)` is skew-symmetric is
-zero. -/
+/-- A skew-symmetric matrix in $`\mathfrak{sl}_2(\mathbb{R})` whose bracket with
+$`\operatorname{diag}(1, -1)` is skew-symmetric is zero. -/
 private theorem eq_zero_of_transpose_eq_neg {X : sl (Fin 2) ℝ}
     (hX : (X : Matrix (Fin 2) (Fin 2) ℝ)ᵀ = -X)
     (hHX : ((⁅singleSubSingle (0 : Fin 2) 1 (1 : ℝ), X⁆ : sl (Fin 2) ℝ) :
@@ -80,7 +86,8 @@ private theorem eq_zero_of_transpose_eq_neg {X : sl (Fin 2) ℝ}
   ext i j
   fin_cases i <;> fin_cases j <;> simp <;> linarith
 
-/-- **The compact ideal of `𝔰𝔩₂(ℝ) × 𝔰𝔲(2)` is `0 × 𝔰𝔲(2)`.** -/
+/-- *The compact ideal of $`\mathfrak{sl}_2(\mathbb{R}) \times \mathfrak{su}(2)` is
+$`0 \times \mathfrak{su}(2)`.* -/
 theorem mem_compactIdeal_slTwoProdSuTwo_iff {p : 𝔤} : p ∈ compactIdeal ℝ 𝔤 ↔ p.1 = 0 := by
   have hθ := isCartanInvolution_slTwoProdSuTwo
   have := hθ.isSemisimple

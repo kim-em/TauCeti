@@ -7,6 +7,8 @@ module
 
 import TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.Analytic
 
+set_option doc.verso true
+
 /-!
 # Tests for analytic points of pre-adic spaces
 
@@ -26,13 +28,13 @@ variable {A : Type} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
   (P : PairOfDefinition A) (Aplus : Subring A) (hAplus : ∀ ⦃a⦄, a ∈ Aplus → IsPowerBounded a)
   (hP : P.ringOfDefinition ≤ Aplus)
 
-/-- *analyticLocus_test_tate*: over a Tate ring every point of `Spa(A, A⁺)` is analytic. -/
+/-- _analyticLocus_test_tate_: over a Tate ring every point of `Spa(A, A⁺)` is analytic. -/
 example [IsTateRing A] :
     (presentationLimitPreAdicSpace P Aplus hAplus hP).analyticPoints = Set.univ := by
   rw [analyticPoints_presentationLimitPreAdicSpace, spaAnalytic_eq_spa_of_isTateRing]
   exact Set.eq_univ_of_forall fun x ↦ x.property
 
-/-- *analyticLocus_test_discrete*: over a discrete ring every ideal is open, so no point of
+/-- _analyticLocus_test_discrete_: over a discrete ring every ideal is open, so no point of
 `Spa(A, A⁺)` is analytic, although the adic spectrum itself need not be empty. -/
 example [DiscreteTopology A] :
     (presentationLimitPreAdicSpace P Aplus hAplus hP).analyticPoints = ∅ := by
@@ -40,7 +42,7 @@ example [DiscreteTopology A] :
   exact Set.eq_empty_of_forall_notMem fun _ hx ↦
     (isAnalyticPoint_def _).mp ((mem_spaAnalytic_iff _ _).mp hx).2 (isOpen_discrete _)
 
-/-- *analyticLocus_test_tate*: for a Tate ring the inclusion of the analytic locus of
+/-- _analyticLocus_test_tate_: for a Tate ring the inclusion of the analytic locus of
 `Spa(A, A⁺)` is an isomorphism. -/
 example [IsTateRing A] :
     IsIso (PreAdicSpace.analyticLocus.ι (presentationLimitPreAdicSpace P Aplus hAplus hP)) := by
@@ -48,7 +50,7 @@ example [IsTateRing A] :
     spaAnalytic_eq_spa_of_isTateRing]
   exact Set.eq_univ_of_forall fun x ↦ x.property
 
-/-- *analyticLocus_test_discrete*: for a discrete ring the analytic locus of `Spa(A, A⁺)` has no
+/-- _analyticLocus_test_discrete_: for a discrete ring the analytic locus of `Spa(A, A⁺)` has no
 points. -/
 example [DiscreteTopology A] :
     IsEmpty (presentationLimitPreAdicSpace P Aplus hAplus hP).analyticLocus := by

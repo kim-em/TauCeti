@@ -8,14 +8,16 @@ module
 public import TauCeti.Algebra.QuadraticAlgebra.Trichotomy
 import Mathlib.Tactic.NormNum
 
+set_option doc.verso true
+
 /-!
 # The three shapes of finite quadratic algebras
 
-Over the field with five elements, the algebra with generator square `-1` splits by evaluation
-at `2` and `3`. Its coordinate type equivalence is different from that algebra equivalence.
-Over the field with three elements, the nonsquare `-1` gives the field with nine elements,
+Over the field with five elements, the algebra with generator square $`-1` splits by evaluation
+at $`2` and $`3`. Its coordinate type equivalence is different from that algebra equivalence.
+Over the field with three elements, the nonsquare $`-1` gives the field with nine elements,
 whereas the zero radicand gives the dual numbers. In characteristic two, the square radicand
-`1` still gives a nonzero square-zero element, excluding a product of fields.
+$`1` still gives a nonzero square-zero element, excluding a product of fields.
 -/
 
 public noncomputable section
@@ -40,7 +42,7 @@ example :
   norm_num [algEquivProdOfSq_apply]
   exact hneg
 
-/-- In the same splitting, `1+ω` maps to `(3,4)`. -/
+/-- In the same splitting, $`1+\omega` maps to $`(3,4)`. -/
 private theorem split_one_add_generator_image :
     let u := Units.mk0 (2 : ZMod 5) (by decide)
     let e := algEquivProdOfSq u (a := -1) (by decide)

@@ -8,17 +8,20 @@ module
 public import Mathlib.Topology.Homotopy.HomotopyGroup
 public import TauCeti.AlgebraicTopology.Singular.Cubical.Basic
 public import TauCeti.Topology.Category.TopPair
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fundamental cube of the interval
 
-The interval `[0, 1]` is a compact `1`-manifold with interior `(0, 1)`
-(`TauCeti.Examples.intervalInterior`) and boundary its two endpoints. Its fundamental chain
-relative to the endpoints is the `1`-cube `y ↦ y 0` (`TauCeti.Examples.intervalCube`), which sends
-the boundary of the cube to the endpoints
-(`TauCeti.Examples.mapsTo_intervalCube_cubeBoundary`).
+The interval $`[0, 1]` is a compact $`1`-manifold with interior $`(0, 1)`
+({forward}`TauCeti.Examples.intervalInterior`) and boundary its two endpoints. Its fundamental chain
+relative to the endpoints is the $`1`-cube $`y \mapsto y 0`
+({forward}`TauCeti.Examples.intervalCube`), which sends the boundary of the cube to the endpoints
+({forward}`TauCeti.Examples.mapsTo_intervalCube_cubeBoundary`).
 
-These are shared by the worked examples `[0, 1] ⊔ S¹` and `[0, 1] × [0, 1]`.
+These are shared by the worked examples $`[0, 1] \sqcup S^1` and $`[0, 1] \times [0, 1]`.
 -/
 
 public section
@@ -27,14 +30,14 @@ open Set TopPair unitInterval
 
 namespace TauCeti.Examples
 
-/-- The inclusion of the interior `(0, 1)` of the interval in `[0, 1]`. -/
+/-- The inclusion of the interior $`(0, 1)` of the interval in $`[0, 1]`. -/
 abbrev intervalInterior : Ioo (0 : I) 1 → I := Subtype.val
 
-/-- The `1`-cube `y ↦ y 0` of the interval. -/
+/-- The $`1`-cube $`y \mapsto y 0` of the interval. -/
 abbrev intervalCube : SingularCube I 1 := (Homeomorph.funUnique (Fin 1) I).toContinuousMap
 
-/-- The `1`-cube `y ↦ y 0` of the interval sends the boundary of the cube to the endpoints `{0, 1}`,
-the complement of `(0, 1)`. -/
+/-- The $`1`-cube $`y \mapsto y 0` of the interval sends the boundary of the cube to the endpoints
+$`\{0, 1\}`, the complement of $`(0, 1)`. -/
 theorem mapsTo_intervalCube_cubeBoundary :
     MapsTo intervalCube (Cube.boundary (Fin 1))
       (range (ofSubset (X := TopCat.of I) (range intervalInterior)ᶜ).map) := by

@@ -9,54 +9,71 @@ public import TauCeti.Analysis.InnerProductSpace.Variational.Compatibility
 public import Mathlib.Analysis.CStarAlgebra.Matrix
 import Mathlib.Analysis.Normed.Operator.Compact.FiniteDimension
 import TauCeti.Analysis.Normed.Operator.Coercive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples for the compatibility condition: an ℝ² witness and the coercive case
 
-The compatibility condition for a Gårding form `B` on a Hilbert space `V`
-(`IsCompactOperator.exists_forall_apply_eq_iff_of_garding`) says that `B(u, ·) = ℓ` is solvable
-exactly when `ℓ` vanishes on the **adjoint kernel** `{w | ∀ v, B(v, w) = 0}`, not on the kernel
-`{u | ∀ v, B(u, v) = 0}`. For a non-symmetric form the two differ. This file first works out
-the smallest example, on `V = H = ℝ²` with `J = id`, which is compact since `ℝ²` is finite
-dimensional, and the form
+The compatibility condition for a Gårding form $`B` on a Hilbert space $`V`
+({name}`IsCompactOperator.exists_forall_apply_eq_iff_of_garding`) says that
+$`B(u, \cdot) = \mathcal{l}` is solvable exactly when $`\mathcal{l}` vanishes on the *adjoint
+kernel* $`\{w \mid \forall v,\ B(v, w) = 0\}`, not on the kernel
+$`\{u \mid \forall v,\ B(u, v) = 0\}`. For a non-symmetric form the two differ. This file first
+works out the smallest example, on $`V = H = \mathbb{R}^2` with $`J = \operatorname{id}`, which is
+compact since $`\mathbb{R}^2` is finite dimensional, and the form
 
-`B(u, v) = ⟪L u, v⟫ = (u₀ + u₁) v₀`,  `L = [[1, 1], [0, 0]]`
+$`B(u, v) = \langle L u, v \rangle = (u_0 + u_1) v_0`,  $`L = [[1, 1], [0, 0]]`
 
-(`witnessForm`). All declarations are in the namespace `TauCeti.CompatibilityExamples`.
+({forward (full := TauCeti.CompatibilityExamples.witnessForm)}`witnessForm`). All declarations are
+in the namespace {forward}`TauCeti.CompatibilityExamples`.
 
-* `B` satisfies Gårding's inequality `‖w‖² ≤ B(w, w) + 2 ‖w‖²` (`garding_witnessForm`) but is
-  not coercive, since `B((-1, 1), (-1, 1)) = 0` (`not_isCoercive_witnessForm`). So the
-  compatibility theorem applies and Lax–Milgram does not.
-* The kernel is `ker L = span (-1, 1)` (`ker_witnessForm`) and the adjoint kernel is
-  `ker Lᵀ = span (0, 1)` (`ker_flip_witnessForm`). They are different lines
-  (`ker_flip_witnessForm_ne_ker`), of the same dimension `1`, as the index-zero statement
-  `IsCompactOperator.finrank_ker_flip_eq_finrank_ker_of_garding` requires.
-* By the compatibility theorem, `B(u, ·) = ⟪f, ·⟫` is solvable exactly when `f₁ = 0`
-  (`exists_forall_witnessForm_eq_inner_iff`): the range of `L` is `(ker Lᵀ)ᗮ`, the vectors with
-  `f₁ = 0` (`range_toEuclideanCLM_witnessMatrix`), and the solutions for `f = (f₀, 0)` are
-  `f + ker L` (`forall_witnessForm_eq_inner_iff`).
-* The condition against the kernel is neither sufficient nor necessary. `f = (1, 1)` is
-  orthogonal to the kernel (`inner_one_one_eq_zero_of_mem_ker`) and gives no solution
-  (`not_exists_forall_witnessForm_eq_inner_one_one`,
-  `not_forall_exists_forall_witnessForm_eq_inner_iff_ker`), while `f = (1, 0)` gives a solvable
-  problem although `⟪f, (-1, 1)⟫ = -1`
-  (`exists_forall_witnessForm_eq_inner_one_zero_and_inner_ne_zero`). The problem with
-  `f = (0, 1)`, which spans the adjoint kernel, has no solution
-  (`not_exists_forall_witnessForm_eq_inner_zero_one`).
+* $`B` satisfies Gårding's inequality $`\|w\|^2 \le B(w, w) + 2 \|w\|^2`
+  ({forward (full := TauCeti.CompatibilityExamples.garding_witnessForm)}`garding_witnessForm`) but
+  is not coercive, since $`B((-1, 1), (-1, 1)) = 0`
+  ({forward (full := TauCeti.CompatibilityExamples.not_isCoercive_witnessForm)}`not_isCoercive_witnessForm`).
+  So the compatibility theorem applies and Lax–Milgram does not.
+* The kernel is $`\ker L = \operatorname{span}(-1, 1)`
+  ({forward (full := TauCeti.CompatibilityExamples.ker_witnessForm)}`ker_witnessForm`) and the
+  adjoint kernel is $`\ker L^T = \operatorname{span}(0, 1)`
+  ({forward (full := TauCeti.CompatibilityExamples.ker_flip_witnessForm)}`ker_flip_witnessForm`).
+  They are different lines
+  ({forward (full := TauCeti.CompatibilityExamples.ker_flip_witnessForm_ne_ker)}`ker_flip_witnessForm_ne_ker`),
+  of the same dimension $`1`, as the index-zero statement
+  {name}`IsCompactOperator.finrank_ker_flip_eq_finrank_ker_of_garding` requires.
+* By the compatibility theorem, $`B(u, \cdot) = \langle f, \cdot \rangle` is solvable exactly when
+  $`f_1 = 0`
+  ({forward (full := TauCeti.CompatibilityExamples.exists_forall_witnessForm_eq_inner_iff)}`exists_forall_witnessForm_eq_inner_iff`):
+  the range of $`L` is $`(\ker L^T)^\perp`, the vectors with $`f_1 = 0`
+  ({forward (full := TauCeti.CompatibilityExamples.range_toEuclideanCLM_witnessMatrix)}`range_toEuclideanCLM_witnessMatrix`),
+  and the solutions for $`f = (f_0, 0)` are $`f + \ker L`
+  ({forward (full := TauCeti.CompatibilityExamples.forall_witnessForm_eq_inner_iff)}`forall_witnessForm_eq_inner_iff`).
+* The condition against the kernel is neither sufficient nor necessary. $`f = (1, 1)` is orthogonal
+  to the kernel
+  ({forward (full := TauCeti.CompatibilityExamples.inner_one_one_eq_zero_of_mem_ker)}`inner_one_one_eq_zero_of_mem_ker`)
+  and gives no solution
+  ({forward (full := TauCeti.CompatibilityExamples.not_exists_forall_witnessForm_eq_inner_one_one)}`not_exists_forall_witnessForm_eq_inner_one_one`,
+  {forward (full := TauCeti.CompatibilityExamples.not_forall_exists_forall_witnessForm_eq_inner_iff_ker)}`not_forall_exists_forall_witnessForm_eq_inner_iff_ker`),
+  while $`f = (1, 0)` gives a solvable problem although $`\langle f, (-1, 1) \rangle = -1`
+  ({forward (full := TauCeti.CompatibilityExamples.exists_forall_witnessForm_eq_inner_one_zero_and_inner_ne_zero)}`exists_forall_witnessForm_eq_inner_one_zero_and_inner_ne_zero`).
+  The problem with $`f = (0, 1)`, which spans the adjoint kernel, has no solution
+  ({forward (full := TauCeti.CompatibilityExamples.not_exists_forall_witnessForm_eq_inner_zero_one)}`not_exists_forall_witnessForm_eq_inner_zero_one`).
 
-It then treats the coercive case for a general real inner product space `V`.
+It then treats the coercive case for a general real inner product space $`V`.
 
-* A coercive form satisfies Gårding's inequality with the compact map `J = 0`
-  (`exists_garding_zero_of_isCoercive`), and its adjoint kernel is zero
-  (`IsCoercive.ker_flip_eq_bot`), so the compatibility condition is vacuous. The compatibility
-  theorem then recovers Lax–Milgram's existence statement `IsCoercive.exists_forall_eq` as its
-  special case with trivial adjoint kernel, and, since the kernel is zero too, its uniqueness
-  statement. Conversely, the nonzero adjoint kernel of `witnessForm` shows
-  again that it is not coercive.
+* A coercive form satisfies Gårding's inequality with the compact map $`J = 0`
+  ({forward (full := TauCeti.CompatibilityExamples.exists_garding_zero_of_isCoercive)}`exists_garding_zero_of_isCoercive`),
+  and its adjoint kernel is zero ({name}`IsCoercive.ker_flip_eq_bot`), so the compatibility
+  condition is vacuous. The compatibility theorem then recovers Lax–Milgram's existence statement
+  {name}`IsCoercive.exists_forall_eq` as its special case with trivial adjoint kernel, and, since
+  the kernel is zero too, its uniqueness statement. Conversely, the nonzero adjoint kernel of
+  {forward (full := TauCeti.CompatibilityExamples.witnessForm)}`witnessForm` shows again that it is
+  not coercive.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., Section 6.2.3, Theorem 4.
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., Section 6.2.3, Theorem 4.
 -/
 
 public section
@@ -68,39 +85,39 @@ open scoped RealInnerProductSpace
 
 namespace TauCeti.CompatibilityExamples
 
-/-- The matrix `L = [[1, 1], [0, 0]]`, whose kernel `span (-1, 1)` differs from the kernel
-`span (0, 1)` of its transpose. -/
+/-- The matrix $`L = [[1, 1], [0, 0]]`, whose kernel $`\operatorname{span}(-1, 1)` differs from the
+kernel $`\operatorname{span}(0, 1)` of its transpose. -/
 def witnessMatrix : Matrix (Fin 2) (Fin 2) ℝ :=
   !![1, 1; 0, 0]
 
-/-- The bilinear form `B(u, v) = ⟪L u, v⟫ = (u₀ + u₁) v₀` on `ℝ²` of the matrix
-`L = [[1, 1], [0, 0]]`. -/
+/-- The bilinear form $`B(u, v) = \langle L u, v \rangle = (u_0 + u_1) v_0` on $`\mathbb{R}^2` of
+the matrix $`L = [[1, 1], [0, 0]]`. -/
 def witnessForm :
     EuclideanSpace ℝ (Fin 2) →L[ℝ] EuclideanSpace ℝ (Fin 2) →L[ℝ] ℝ :=
   ((innerSL ℝ).comp (Matrix.toEuclideanCLM (𝕜 := ℝ) witnessMatrix) :
     EuclideanSpace ℝ (Fin 2) →L[ℝ] EuclideanSpace ℝ (Fin 2) →L[ℝ] ℝ)
 
-/-- The form is `⟪L u, v⟫`. -/
+/-- The form is $`\langle L u, v \rangle`. -/
 theorem witnessForm_apply_eq_inner (u v : EuclideanSpace ℝ (Fin 2)) :
     witnessForm u v = ⟪Matrix.toEuclideanCLM (𝕜 := ℝ) witnessMatrix u, v⟫ := by
   simp only [witnessForm, ContinuousLinearMap.comp_apply, innerSL_apply_apply]
 
-/-- The values of the form: `B(u, v) = (u₀ + u₁) v₀`. -/
+/-- The values of the form: $`B(u, v) = (u_0 + u_1) v_0`. -/
 @[simp]
 theorem witnessForm_apply (u v : EuclideanSpace ℝ (Fin 2)) :
     witnessForm u v = (u 0 + u 1) * v 0 := by
   simp [witnessForm_apply_eq_inner, witnessMatrix, PiLp.inner_apply, Fin.sum_univ_two,
     Matrix.mulVec, dotProduct, mul_comm]
 
-/-- **Gårding's inequality** `‖w‖² ≤ B(w, w) + 2 ‖w‖²`, with `J = id`, in the form of the
-hypothesis of `IsCompactOperator.exists_forall_apply_eq_iff_of_garding`. -/
+/-- *Gårding's inequality* $`\|w\|^2 \le B(w, w) + 2 \|w\|^2`, with $`J = \operatorname{id}`, in the
+form of the hypothesis of {name}`IsCompactOperator.exists_forall_apply_eq_iff_of_garding`. -/
 theorem garding_witnessForm (w : EuclideanSpace ℝ (Fin 2)) :
     1 * ‖w‖ ^ 2 ≤ witnessForm w w + 2 * ‖ContinuousLinearMap.id ℝ _ w‖ ^ 2 := by
   simp only [ContinuousLinearMap.id_apply, witnessForm_apply, EuclideanSpace.norm_sq_eq,
     Real.norm_eq_abs, sq_abs, Fin.sum_univ_two]
   nlinarith [sq_nonneg (2 * w 0 + w 1 / 2), sq_nonneg (w 1)]
 
-/-- The form is **not coercive**: it vanishes on `(-1, 1)`. -/
+/-- The form is *not coercive*: it vanishes on $`(-1, 1)`. -/
 theorem not_isCoercive_witnessForm : ¬IsCoercive witnessForm := by
   rintro ⟨C, hC, h⟩
   have hx : (!₂[-1, 1] : EuclideanSpace ℝ (Fin 2)) ≠ 0 := fun h₀ ↦ by
@@ -112,7 +129,8 @@ theorem not_isCoercive_witnessForm : ¬IsCoercive witnessForm := by
 
 /-! ### The kernel and the adjoint kernel -/
 
-/-- `u` lies in the kernel `{u | ∀ v, B(u, v) = 0}` exactly when `u₀ + u₁ = 0`. -/
+/-- {lean}`u` lies in the kernel $`\{u \mid \forall v,\ B(u, v) = 0\}` exactly when
+$`u_0 + u_1 = 0`. -/
 theorem mem_ker_witnessForm_iff {u : EuclideanSpace ℝ (Fin 2)} :
     u ∈ witnessForm.ker ↔ u 0 + u 1 = 0 := by
   rw [LinearMap.mem_ker, ContinuousLinearMap.coe_coe]
@@ -121,7 +139,8 @@ theorem mem_ker_witnessForm_iff {u : EuclideanSpace ℝ (Fin 2)} :
   · ext v
     simp [h]
 
-/-- `w` lies in the adjoint kernel `{w | ∀ v, B(v, w) = 0}` exactly when `w₀ = 0`. -/
+/-- {lean}`w` lies in the adjoint kernel $`\{w \mid \forall v,\ B(v, w) = 0\}` exactly when
+$`w_0 = 0`. -/
 theorem mem_ker_flip_witnessForm_iff {w : EuclideanSpace ℝ (Fin 2)} :
     w ∈ witnessForm.flip.ker ↔ w 0 = 0 := by
   rw [LinearMap.mem_ker, ContinuousLinearMap.coe_coe]
@@ -130,7 +149,7 @@ theorem mem_ker_flip_witnessForm_iff {w : EuclideanSpace ℝ (Fin 2)} :
   · ext v
     simp [h]
 
-/-- **The kernel is `ker L = span (-1, 1)`.** -/
+/-- *The kernel is $`\ker L = \operatorname{span}(-1, 1)`.* -/
 theorem ker_witnessForm : witnessForm.ker = ℝ ∙ !₂[-1, 1] := by
   ext u
   rw [mem_ker_witnessForm_iff, Submodule.mem_span_singleton]
@@ -142,7 +161,7 @@ theorem ker_witnessForm : witnessForm.ker = ℝ ∙ !₂[-1, 1] := by
   · subst ht
     simp
 
-/-- **The adjoint kernel is `ker Lᵀ = span (0, 1)`.** -/
+/-- *The adjoint kernel is $`\ker L^T = \operatorname{span}(0, 1)`.* -/
 theorem ker_flip_witnessForm : witnessForm.flip.ker = ℝ ∙ !₂[0, 1] := by
   ext w
   rw [mem_ker_flip_witnessForm_iff, Submodule.mem_span_singleton]
@@ -152,7 +171,7 @@ theorem ker_flip_witnessForm : witnessForm.flip.ker = ℝ ∙ !₂[0, 1] := by
   · subst ht
     simp
 
-/-- The kernel and the adjoint kernel are different: `(-1, 1)` lies in the kernel and not in the
+/-- The kernel and the adjoint kernel are different: $`(-1, 1)` lies in the kernel and not in the
 adjoint kernel. -/
 theorem ker_flip_witnessForm_ne_ker : witnessForm.flip.ker ≠ witnessForm.ker := by
   intro h
@@ -168,7 +187,7 @@ theorem finrank_ker_witnessForm : finrank ℝ witnessForm.ker = 1 := by
   simpa using congrArg (· 0) h
 
 /-- The adjoint kernel is a line, of the same dimension as the kernel, as
-`IsCompactOperator.finrank_ker_flip_eq_finrank_ker_of_garding` predicts. -/
+{name}`IsCompactOperator.finrank_ker_flip_eq_finrank_ker_of_garding` predicts. -/
 theorem finrank_ker_flip_witnessForm : finrank ℝ witnessForm.flip.ker = 1 :=
   (IsCompactOperator.finrank_ker_flip_eq_finrank_ker_of_garding
     ((isCompactOperator_id_iff_finiteDimensional (𝕜 := ℝ)).2 inferInstance) one_pos
@@ -176,9 +195,9 @@ theorem finrank_ker_flip_witnessForm : finrank ℝ witnessForm.flip.ker = 1 :=
 
 /-! ### Solvability -/
 
-/-- **The compatibility condition for `L = [[1, 1], [0, 0]]`.** The problem `B(u, ·) = ⟪f, ·⟫`
-has a solution exactly when `f` is orthogonal to the adjoint kernel `span (0, 1)`, that is when
-`f₁ = 0`. -/
+/-- *The compatibility condition for $`L = [[1, 1], [0, 0]]`.* The problem
+$`B(u, \cdot) = \langle f, \cdot \rangle` has a solution exactly when {lean}`f` is orthogonal to the
+adjoint kernel $`\operatorname{span}(0, 1)`, that is when $`f_1 = 0`. -/
 theorem exists_forall_witnessForm_eq_inner_iff (f : EuclideanSpace ℝ (Fin 2)) :
     (∃ u, ∀ v, witnessForm u v = ⟪f, v⟫) ↔ f 1 = 0 := by
   have h := IsCompactOperator.exists_forall_apply_eq_iff_of_garding
@@ -193,8 +212,9 @@ theorem exists_forall_witnessForm_eq_inner_iff (f : EuclideanSpace ℝ (Fin 2)) 
       exact ContinuousLinearMap.ext hw)
     simp [PiLp.inner_apply, Fin.sum_univ_two, hf, hw₀]
 
-/-- **The solutions form a translate of the kernel.** `u` solves `B(u, ·) = ⟪f, ·⟫` exactly when
-`f₁ = 0` and `u - f` lies in the kernel `span (-1, 1)`. -/
+/-- *The solutions form a translate of the kernel.* {lean}`u` solves
+$`B(u, \cdot) = \langle f, \cdot \rangle` exactly when $`f_1 = 0` and $`u - f` lies in the kernel
+$`\operatorname{span}(-1, 1)`. -/
 theorem forall_witnessForm_eq_inner_iff (u f : EuclideanSpace ℝ (Fin 2)) :
     (∀ v, witnessForm u v = ⟪f, v⟫) ↔ f 1 = 0 ∧ u - f ∈ witnessForm.ker := by
   rw [mem_ker_witnessForm_iff]
@@ -207,7 +227,7 @@ theorem forall_witnessForm_eq_inner_iff (u f : EuclideanSpace ℝ (Fin 2)) :
     exact ⟨h₁.symm, by linarith⟩
   · linear_combination v 0 * h₂ + (v 0 - v 1) * h₁
 
-/-- **The range of `L` is `(ker Lᵀ)ᗮ`**, the vectors with `f₁ = 0`. -/
+/-- *The range of $`L` is $`(\ker L^T)^\perp`*, the vectors with $`f_1 = 0`. -/
 theorem range_toEuclideanCLM_witnessMatrix :
     (Matrix.toEuclideanCLM (𝕜 := ℝ) witnessMatrix).range = witnessForm.flip.kerᗮ := by
   ext f
@@ -220,44 +240,47 @@ theorem range_toEuclideanCLM_witnessMatrix :
   refine exists_congr fun u ↦ ⟨fun h v ↦ ?_, fun h ↦ ext_inner_right ℝ h⟩
   rw [witnessForm_apply_eq_inner, h]
 
-/-- `f = (1, 0)` is orthogonal to the adjoint kernel, and the problem `B(u, ·) = ⟪f, ·⟫` is
-solvable, with solutions the `u` with `u₀ + u₁ = 1`. -/
+/-- $`f = (1, 0)` is orthogonal to the adjoint kernel, and the problem
+$`B(u, \cdot) = \langle f, \cdot \rangle` is solvable, with solutions the {lean}`u` with
+$`u_0 + u_1 = 1`. -/
 theorem forall_witnessForm_eq_inner_one_zero_iff (u : EuclideanSpace ℝ (Fin 2)) :
     (∀ v, witnessForm u v = ⟪!₂[1, 0], v⟫) ↔ u 0 + u 1 = 1 := by
   rw [forall_witnessForm_eq_inner_iff, mem_ker_witnessForm_iff]
   simp only [Matrix.cons_val_one, Matrix.cons_val_zero, true_and, PiLp.sub_apply]
   constructor <;> intro h <;> linarith
 
-/-- The problem `B(u, ·) = ⟪(0, 1), ·⟫` has no solution: `(0, 1)` spans the adjoint kernel. -/
+/-- The problem $`B(u, \cdot) = \langle (0, 1), \cdot \rangle` has no solution: $`(0, 1)` spans the
+adjoint kernel. -/
 theorem not_exists_forall_witnessForm_eq_inner_zero_one :
     ¬∃ u, ∀ v, witnessForm u v = ⟪!₂[0, 1], v⟫ := by
   rw [exists_forall_witnessForm_eq_inner_iff]
   simp
 
-/-- `(1, 1)` is orthogonal to the kernel `span (-1, 1)`. -/
+/-- $`(1, 1)` is orthogonal to the kernel $`\operatorname{span}(-1, 1)`. -/
 theorem inner_one_one_eq_zero_of_mem_ker {w : EuclideanSpace ℝ (Fin 2)}
     (hw : w ∈ witnessForm.ker) : ⟪!₂[1, 1], w⟫ = 0 := by
   simpa [PiLp.inner_apply, Fin.sum_univ_two, add_comm] using mem_ker_witnessForm_iff.1 hw
 
-/-- The problem `B(u, ·) = ⟪(1, 1), ·⟫` has no solution, although `(1, 1)` is orthogonal to the
-kernel (`TauCeti.CompatibilityExamples.inner_one_one_eq_zero_of_mem_ker`). -/
+/-- The problem $`B(u, \cdot) = \langle (1, 1), \cdot \rangle` has no solution, although $`(1, 1)`
+is orthogonal to the kernel
+({name}`TauCeti.CompatibilityExamples.inner_one_one_eq_zero_of_mem_ker`). -/
 theorem not_exists_forall_witnessForm_eq_inner_one_one :
     ¬∃ u, ∀ v, witnessForm u v = ⟪!₂[1, 1], v⟫ := by
   rw [exists_forall_witnessForm_eq_inner_iff]
   simp
 
-/-- **The condition against the kernel is wrong.** It is not true that `B(u, ·) = ⟪f, ·⟫` is
-solvable exactly when `f` is orthogonal to the kernel `{u | ∀ v, B(u, v) = 0}`: `f = (1, 1)` is
-orthogonal to the kernel and gives no solution. The compatibility condition is against the adjoint
-kernel. -/
+/-- *The condition against the kernel is wrong.* It is not true that
+$`B(u, \cdot) = \langle f, \cdot \rangle` is solvable exactly when $`f` is orthogonal to the kernel
+$`\{u \mid \forall v,\ B(u, v) = 0\}`: $`f = (1, 1)` is orthogonal to the kernel and gives no
+solution. The compatibility condition is against the adjoint kernel. -/
 theorem not_forall_exists_forall_witnessForm_eq_inner_iff_ker :
     ¬∀ f : EuclideanSpace ℝ (Fin 2),
       (∃ u, ∀ v, witnessForm u v = ⟪f, v⟫) ↔ ∀ w ∈ witnessForm.ker, ⟪f, w⟫ = 0 :=
   fun h ↦ not_exists_forall_witnessForm_eq_inner_one_one
     ((h _).2 fun _ ↦ inner_one_one_eq_zero_of_mem_ker)
 
-/-- Nor is orthogonality to the kernel necessary: `f = (1, 0)` gives a solvable problem, with the
-solution `(1, 0)`, but `⟪f, (-1, 1)⟫ = -1`. -/
+/-- Nor is orthogonality to the kernel necessary: $`f = (1, 0)` gives a solvable problem, with the
+solution $`(1, 0)`, but $`\langle f, (-1, 1) \rangle = -1`. -/
 theorem exists_forall_witnessForm_eq_inner_one_zero_and_inner_ne_zero :
     (∃ u, ∀ v, witnessForm u v = ⟪!₂[1, 0], v⟫) ∧
       ⟪(!₂[1, 0] : EuclideanSpace ℝ (Fin 2)), !₂[-1, 1]⟫ ≠ 0 := by
@@ -266,20 +289,20 @@ theorem exists_forall_witnessForm_eq_inner_one_zero_and_inner_ne_zero :
 
 /-! ### The coercive case
 
-A coercive form has zero adjoint kernel (`IsCoercive.ker_flip_eq_bot`), so the compatibility
+A coercive form has zero adjoint kernel ({name}`IsCoercive.ker_flip_eq_bot`), so the compatibility
 condition is vacuous. A coercive form also satisfies Gårding's inequality with the compact map
-`J = 0`, so the compatibility theorem applies to it and returns Lax–Milgram's existence theorem
-`IsCoercive.exists_forall_eq`: the coercive case is the special case of the Fredholm alternative
-with trivial adjoint kernel. Conversely, the nonzero adjoint kernel of `witnessForm` shows again
-that it is not coercive. -/
+$`J = 0`, so the compatibility theorem applies to it and returns Lax–Milgram's existence theorem
+{name}`IsCoercive.exists_forall_eq`: the coercive case is the special case of the Fredholm
+alternative with trivial adjoint kernel. Conversely, the nonzero adjoint kernel of
+{forward}`witnessForm` shows again that it is not coercive. -/
 
 section Coercive
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] {B : V →L[ℝ] V →L[ℝ] ℝ}
 
-/-- A coercive form satisfies Gårding's inequality `C ‖w‖² ≤ B(w, w) + 0 · ‖J w‖²` with the
-compact map `J = 0`, in the form of the hypothesis of
-`IsCompactOperator.exists_forall_apply_eq_iff_of_garding`. -/
+/-- A coercive form satisfies Gårding's inequality $`C \|w\|^2 \le B(w, w) + 0 \cdot \|J w\|^2` with
+the compact map $`J = 0`, in the form of the hypothesis of
+{name}`IsCompactOperator.exists_forall_apply_eq_iff_of_garding`. -/
 theorem exists_garding_zero_of_isCoercive (hB : IsCoercive B) :
     ∃ C, 0 < C ∧ ∀ w : V, C * ‖w‖ ^ 2 ≤ B w w + 0 * ‖(0 : V →L[ℝ] V) w‖ ^ 2 := by
   obtain ⟨C, hC, h⟩ := hB
@@ -291,7 +314,7 @@ example (hB : IsCoercive B) (ℓ : StrongDual ℝ V) : ∀ w, (∀ v, B v w = 0)
   fun w hw => by
     rw [hB.eq_zero_of_apply_self_eq_zero (hw w), map_zero]
 
-/-- **Lax–Milgram is the coercive case of the compatibility theorem.** For a coercive form the
+/-- *Lax–Milgram is the coercive case of the compatibility theorem.* For a coercive form the
 compatibility theorem, applied with `J = 0`, gives a solution of `B(u, ·) = ℓ` for every `ℓ`, as
 `IsCoercive.exists_forall_eq` does. -/
 example [CompleteSpace V] (hB : IsCoercive B) (ℓ : StrongDual ℝ V) : ∃ u, ∀ v, B u v = ℓ v := by

@@ -8,14 +8,18 @@ module
 public import TauCeti.Analysis.Complex.LeviForm.Laplacian
 public import TauCeti.Analysis.Complex.QuadraticLeviForm
 
+set_option doc.verso true
+
 /-!
 # Examples: the complex Laplacian of the standard metric
 
-The Hermitian form of `i∂∂bar u` is `2 L_u`, and the complex Laplacian of the standard metric `ω` on
-`ℂⁿ` is the sum `Δ_ω u = ∑ⱼ λⱼ[2 L_u]` of its relative eigenvalues. For `|z|²` the Levi form is the
-inner product, so `λ[i∂∂bar |z|²] = 2e` and `Δ_ω |z|² = 2n`. For `x₁² = (Re z₁)²` the complex
-Laplacian is `1`, half the Euclidean Laplacian `2`. The pluriharmonic `Re z₁²` has vanishing Levi
-form, so `i∂∂bar (Re z₁²) = 0`.
+The Hermitian form of $`i\partial\partial\operatorname{bar}(u)` is $`2 L_u`, and the complex
+Laplacian of the standard metric $`\omega` on $`\mathbb{C}^n` is the sum
+$`\Delta_\omega u = \sum_j \lambda_j[2 L_u]` of its relative eigenvalues. For $`|z|^2` the Levi form
+is the inner product, so $`\lambda[i\partial\partial\operatorname{bar}(|z|^2)] = 2e` and
+$`\Delta_\omega |z|^2 = 2n`. For $`x_1^2 = (\operatorname{Re} z_1)^2` the complex Laplacian is $`1`,
+half the Euclidean Laplacian $`2`. The pluriharmonic $`\operatorname{Re} z_1^2` has vanishing Levi
+form, so $`i\partial\partial\operatorname{bar}(\operatorname{Re} z_1^2) = 0`.
 -/
 
 public section

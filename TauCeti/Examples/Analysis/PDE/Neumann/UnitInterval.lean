@@ -12,50 +12,59 @@ import TauCeti.Analysis.Sobolev.W1p.ContDiff
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import TauCeti.MeasureTheory.Function.Lp.Integral.L2NormSq
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Neumann eigenvalues of the unit interval
 
-On `(0, 1)`, realized as the open subset `TauCeti.PDE.intervalDomain 0 1` of the Euclidean line,
-the weak Neumann eigenvalues of `-Δ` are `m² π²`, `m ≥ 0`, with eigenfunctions `cos (m π x)`.
+On $`(0, 1)`, realized as the open subset {lean}`TauCeti.PDE.intervalDomain 0 1` of the Euclidean
+line, the weak Neumann eigenvalues of $`-\Delta` are $`m^2 \pi^2`, $`m \ge 0`, with eigenfunctions
+$`\cos(m(\pi, x))`.
 
-The shifted form `∫ ∇u · ∇v + ∫ u v` has the eigenvalues `1 + m² π²`, so the Neumann resolvent
-`(-Δ_∅ + 1)⁻¹`, the solution operator of `-u'' + u = f` with `u'(0) = u'(1) = 0`, has the
-eigenvalues `1 / (1 + m² π²)` and no others
-(`hasEigenvalue_mixedSolutionOperator_unitInterval_iff`). The largest, `1`, has the constants as
-eigenspace (`mem_eigenspace_mixedSolutionOperator_unitInterval_one_iff`).
+The shifted form $`\int \nabla u \cdot \nabla v + \int u v` has the eigenvalues $`1 + m^2 \pi^2`, so
+the Neumann resolvent $`(-\Delta_\emptyset + 1)^{-1}`, the solution operator of $`-u'' + u = f` with
+$`u'(0) = u'(1) = 0`, has the eigenvalues $`1 / (1 + m^2 \pi^2)` and no others
+({forward (full := TauCeti.Examples.NeumannUnitInterval.hasEigenvalue_mixedSolutionOperator_unitInterval_iff)}`hasEigenvalue_mixedSolutionOperator_unitInterval_iff`).
+The largest, $`1`, has the constants as eigenspace
+({forward (full := TauCeti.Examples.NeumannUnitInterval.mem_eigenspace_mixedSolutionOperator_unitInterval_one_iff)}`mem_eigenspace_mixedSolutionOperator_unitInterval_one_iff`).
 
-The second Neumann eigenvalue, `λ₂ = π²`, is the minimum of the Rayleigh quotient
-`‖∇u‖² / ‖u‖²` over the nonzero `u ∈ H¹(0, 1)` of mean zero
-(`isLeast_rayleigh_meanZero_unitInterval`), and `cos (π x)`, which has mean zero, attains it.
+The second Neumann eigenvalue, $`\lambda_2 = \pi^2`, is the minimum of the Rayleigh quotient
+$`\|\nabla u\|^2 / \|u\|^2` over the nonzero $`u \in H^1(0, 1)` of mean zero
+({forward (full := TauCeti.Examples.NeumannUnitInterval.isLeast_rayleigh_meanZero_unitInterval)}`isLeast_rayleigh_meanZero_unitInterval`),
+and $`\cos(\pi(x))`, which has mean zero, attains it.
 
-The mean-zero function `x - 1/2` is a competitor that does not attain it: `∫_0^1 (x - 1/2)² = 1/12`
-and `∫_0^1 1² = 1`, so its quotient is `12 > π²`
-(`setIntegral_eq_zero_and_rayleigh_eq_twelve_of_value_ae_eq_sub_half`). Since the eigenfunctions
-of `λ₂` are exactly the mean-zero minimizers, `x - 1/2` is not one of them
-(`not_forall_inner_gradient_eq_of_value_ae_eq_sub_half`).
+The mean-zero function $`x - 1/2` is a competitor that does not attain it:
+$`\int_0^1 (x - 1/2)^2 = 1/12` and $`\int_0^1 1^2 = 1`, so its quotient is $`12 > \pi^2`
+({forward (full := TauCeti.Examples.NeumannUnitInterval.setIntegral_eq_zero_and_rayleigh_eq_twelve_of_value_ae_eq_sub_half)}`setIntegral_eq_zero_and_rayleigh_eq_twelve_of_value_ae_eq_sub_half`).
+Since the eigenfunctions of $`\lambda_2` are exactly the mean-zero minimizers, $`x - 1/2` is not one
+of them
+({forward (full := TauCeti.Examples.NeumannUnitInterval.not_forall_inner_gradient_eq_of_value_ae_eq_sub_half)}`not_forall_inner_gradient_eq_of_value_ae_eq_sub_half`).
 
 ## Main declarations
 
 All declarations are in the namespace `TauCeti.Examples.NeumannUnitInterval`.
 
-* `hasEigenvalue_mixedSolutionOperator_unitInterval_iff`: the eigenvalues of `(-Δ_∅ + 1)⁻¹` on
-  `(0, 1)` are the numbers `1 / (1 + m² π²)`, `m ≥ 0`.
-* `mem_eigenspace_mixedSolutionOperator_unitInterval_one_iff`: its eigenspace for the eigenvalue
-  `1` consists of the constants.
-* `isLeast_rayleigh_meanZero_unitInterval`: `λ₂ = π²` is the least Rayleigh quotient of mean zero
-  on `(0, 1)`.
-* `exists_value_ae_eq_cos_and_setIntegral_eq_zero_and_rayleigh_eq_unitInterval`: `cos (π x)` has
-  mean zero and quotient `π²`.
-* `exists_value_ae_eq_sub_half` and
-  `setIntegral_eq_zero_and_rayleigh_eq_twelve_of_value_ae_eq_sub_half`: `x - 1/2` lies in
-  `H¹(0, 1)`, has mean zero and quotient `12`.
-* `not_forall_inner_gradient_eq_of_value_ae_eq_sub_half`: `x - 1/2` is not an eigenfunction of
-  `λ₂ = π²`.
+* {forward (full := TauCeti.Examples.NeumannUnitInterval.hasEigenvalue_mixedSolutionOperator_unitInterval_iff)}`hasEigenvalue_mixedSolutionOperator_unitInterval_iff`:
+  the eigenvalues of $`(-\Delta_\emptyset + 1)^{-1}` on $`(0, 1)` are the numbers
+  $`1 / (1 + m^2 \pi^2)`, $`m \ge 0`.
+* {forward (full := TauCeti.Examples.NeumannUnitInterval.mem_eigenspace_mixedSolutionOperator_unitInterval_one_iff)}`mem_eigenspace_mixedSolutionOperator_unitInterval_one_iff`:
+  its eigenspace for the eigenvalue $`1` consists of the constants.
+* {forward (full := TauCeti.Examples.NeumannUnitInterval.isLeast_rayleigh_meanZero_unitInterval)}`isLeast_rayleigh_meanZero_unitInterval`:
+  $`\lambda_2 = \pi^2` is the least Rayleigh quotient of mean zero on $`(0, 1)`.
+* {forward (full := TauCeti.Examples.NeumannUnitInterval.exists_value_ae_eq_cos_and_setIntegral_eq_zero_and_rayleigh_eq_unitInterval)}`exists_value_ae_eq_cos_and_setIntegral_eq_zero_and_rayleigh_eq_unitInterval`:
+  $`\cos(\pi(x))` has mean zero and quotient $`\pi^2`.
+* {forward (full := TauCeti.Examples.NeumannUnitInterval.exists_value_ae_eq_sub_half)}`exists_value_ae_eq_sub_half`
+  and
+  {forward (full := TauCeti.Examples.NeumannUnitInterval.setIntegral_eq_zero_and_rayleigh_eq_twelve_of_value_ae_eq_sub_half)}`setIntegral_eq_zero_and_rayleigh_eq_twelve_of_value_ae_eq_sub_half`:
+  $`x - 1/2` lies in $`H^1(0, 1)`, has mean zero and quotient $`12`.
+* {forward (full := TauCeti.Examples.NeumannUnitInterval.not_forall_inner_gradient_eq_of_value_ae_eq_sub_half)}`not_forall_inner_gradient_eq_of_value_ae_eq_sub_half`:
+  $`x - 1/2` is not an eigenfunction of $`\lambda_2 = \pi^2`.
 
 ## References
 
-* R. Courant and D. Hilbert, *Methods of Mathematical Physics*, Vol. I, Chapter VI, §1
+* R. Courant and D. Hilbert, _Methods of Mathematical Physics_, Vol. I, Chapter VI, §1
   (eigenvalues as minima of the Rayleigh quotient, with natural boundary conditions when no
   boundary condition is imposed).
 -/
@@ -69,9 +78,9 @@ namespace TauCeti.Examples.NeumannUnitInterval
 open MeasureTheory Set TopologicalSpace TauCeti.PDE
 open scoped Real InnerProductSpace
 
-/-- **The eigenvalues of the Neumann resolvent of `(0, 1)`**: the solution operator
-`(-Δ_∅ + 1)⁻¹` of `-u'' + u = f`, `u'(0) = u'(1) = 0`, has eigenvalue `μ` exactly when
-`μ = 1 / (1 + m² π²)` for some `m ≥ 0`. -/
+/-- *The eigenvalues of the Neumann resolvent of $`(0, 1)`*: the solution operator
+$`(-\Delta_\emptyset + 1)^{-1}` of $`-u'' + u = f`, $`u'(0) = u'(1) = 0`, has eigenvalue {lean}`μ`
+exactly when $`\mu = 1 / (1 + m^2 \pi^2)` for some $`m \ge 0`. -/
 theorem hasEigenvalue_mixedSolutionOperator_unitInterval_iff {μ : ℝ} :
     Module.End.HasEigenvalue (mixedSolutionOperator (memLp_energyIntegrand_const_zero_zero
         (mu := volume) (Omega := intervalDomain 0 1) (1 : Matrix (Fin 1) (Fin 1) ℝ)) ∅
@@ -82,8 +91,8 @@ theorem hasEigenvalue_mixedSolutionOperator_unitInterval_iff {μ : ℝ} :
   rw [hasEigenvalue_mixedSolutionOperator_laplacian_empty_intervalDomain_iff zero_lt_one]
   simp [mul_pow]
 
-/-- **The eigenvalue `1` of the Neumann resolvent of `(0, 1)` has the constants as eigenspace**:
-`(-Δ_∅ + 1)⁻¹ f = f` exactly when `f` is a constant. -/
+/-- *The eigenvalue $`1` of the Neumann resolvent of $`(0, 1)` has the constants as eigenspace*:
+$`(-\Delta_\emptyset + 1)^{-1} f = f` exactly when {lean}`f` is a constant. -/
 theorem mem_eigenspace_mixedSolutionOperator_unitInterval_one_iff
     {f : Lp ℝ 2 (volume.restrict (intervalDomain 0 1 : Set (EuclideanSpace ℝ (Fin 1))))} :
     f ∈ Module.End.eigenspace (mixedSolutionOperator (memLp_energyIntegrand_const_zero_zero
@@ -96,16 +105,16 @@ theorem mem_eigenspace_mixedSolutionOperator_unitInterval_one_iff
   mem_eigenspace_mixedSolutionOperator_laplacian_empty_one_iff isBounded_intervalDomain
     (isPreconnected_intervalDomain 0 1) _
 
-/-- **The second Neumann eigenvalue of `(0, 1)` is `π²`**: it is the minimum of the Rayleigh
-quotient `‖∇u‖² / ‖u‖²` over the nonzero `u ∈ H¹(0, 1)` with `∫_0^1 u = 0`. -/
+/-- *The second Neumann eigenvalue of $`(0, 1)` is $`\pi^2`*: it is the minimum of the Rayleigh
+quotient $`\|\nabla u\|^2 / \|u\|^2` over the nonzero $`u \in H^1(0, 1)` with $`\int_0^1 u = 0`. -/
 theorem isLeast_rayleigh_meanZero_unitInterval :
     IsLeast {r | ∃ u : W1p volume (intervalDomain 0 1) 2, W1p.value u ≠ 0 ∧
         ∫ x in intervalDomain 0 1, W1p.value u x = 0 ∧
         r = ‖W1p.gradient u‖ ^ 2 / ‖W1p.value u‖ ^ 2} (π ^ 2) := by
   simpa using isLeast_rayleigh_meanZero_intervalDomain (a := 0) (b := 1) zero_lt_one
 
-/-- **`cos (π x)` attains the second Neumann eigenvalue of `(0, 1)`**: some `u ∈ H¹(0, 1)` with
-value `x ↦ cos (π x)` has mean zero and Rayleigh quotient `π²`. -/
+/-- *$`\cos(\pi(x))` attains the second Neumann eigenvalue of $`(0, 1)`*: some $`u \in H^1(0, 1)`
+with value $`x \mapsto \cos(\pi x)` has mean zero and Rayleigh quotient $`\pi^2`. -/
 theorem exists_value_ae_eq_cos_and_setIntegral_eq_zero_and_rayleigh_eq_unitInterval :
     ∃ u : W1p volume (intervalDomain 0 1) 2,
       W1p.value u =ᵐ[volume.restrict (intervalDomain 0 1 : Set (EuclideanSpace ℝ (Fin 1)))]
@@ -115,7 +124,7 @@ theorem exists_value_ae_eq_cos_and_setIntegral_eq_zero_and_rayleigh_eq_unitInter
   simpa using exists_value_ae_eq_cos_and_setIntegral_eq_zero_and_rayleigh_eq (a := 0) (b := 1)
     zero_lt_one
 
-/-- Some `u ∈ H¹(0, 1)` has value `x - 1/2` and constant gradient `e₀`. -/
+/-- Some $`u \in H^1(0, 1)` has value $`x - 1/2` and constant gradient $`e_0`. -/
 private theorem exists_value_ae_eq_sub_half_and_gradient_ae_eq :
     ∃ u : W1p volume (intervalDomain 0 1) 2,
       W1p.value u =ᵐ[volume.restrict (intervalDomain 0 1 : Set (EuclideanSpace ℝ (Fin 1)))]
@@ -130,23 +139,23 @@ private theorem exists_value_ae_eq_sub_half_and_gradient_ae_eq :
     rw [h1, Pi.sub_apply, h2, h3]
   · rwa [map_sub, W1p.gradient_const, sub_zero]
 
-/-- **`x - 1/2` lies in `H¹(0, 1)`.** -/
+/-- *$`x - 1/2` lies in $`H^1(0, 1)`.* -/
 theorem exists_value_ae_eq_sub_half :
     ∃ u : W1p volume (intervalDomain 0 1) 2,
       W1p.value u =ᵐ[volume.restrict (intervalDomain 0 1 : Set (EuclideanSpace ℝ (Fin 1)))]
         (fun x => x 0 - 1 / 2) :=
   exists_value_ae_eq_sub_half_and_gradient_ae_eq.imp fun _ h => h.1
 
-/-- `∫_0^1 (t - 1/2)² = 1/12`. -/
+/-- $`\int_0^1 (t - 1/2)^2 = 1/12`. -/
 private theorem setIntegral_Ioo_sub_half_sq :
     ∫ t in Ioo (0 : ℝ) 1, (t - 1 / 2) ^ 2 = 1 / 12 := by
   rw [← integral_Ioc_eq_integral_Ioo, ← intervalIntegral.integral_of_le zero_le_one,
     intervalIntegral.integral_comp_sub_right (fun t => t ^ 2), integral_pow]
   norm_num
 
-/-- **`x - 1/2` has mean zero and Rayleigh quotient `12` on `(0, 1)`.** Every `u ∈ H¹(0, 1)` with
-value `x - 1/2` has `∫_0^1 u = 0` and `‖∇u‖² / ‖u‖² = 1 / (1/12) = 12`, which exceeds the second
-Neumann eigenvalue `π²` (`isLeast_rayleigh_meanZero_unitInterval`). -/
+/-- *$`x - 1/2` has mean zero and Rayleigh quotient $`12` on $`(0, 1)`.* Every $`u \in H^1(0, 1)`
+with value $`x - 1/2` has $`\int_0^1 u = 0` and $`\|\nabla u\|^2 / \|u\|^2 = 1 / (1/12) = 12`, which
+exceeds the second Neumann eigenvalue $`\pi^2` ({name}`isLeast_rayleigh_meanZero_unitInterval`). -/
 theorem setIntegral_eq_zero_and_rayleigh_eq_twelve_of_value_ae_eq_sub_half
     {u : W1p volume (intervalDomain 0 1) 2}
     (hu : W1p.value u =ᵐ[volume.restrict (intervalDomain 0 1 : Set (EuclideanSpace ℝ (Fin 1)))]
@@ -172,10 +181,10 @@ theorem setIntegral_eq_zero_and_rayleigh_eq_twelve_of_value_ae_eq_sub_half
   simp [intervalIntegral.integral_sub intervalIntegral.intervalIntegrable_id
     intervalIntegrable_const]
 
-/-- **`x - 1/2` is not an eigenfunction of the second Neumann eigenvalue `π²` of `(0, 1)`.** The
-eigenfunctions of `π²` are exactly the mean-zero `u` with `‖∇u‖² = π² ‖u‖²`
-(`TauCeti.PDE.forall_inner_gradient_eq_iff_intervalDomain`), while `x - 1/2` has
-`‖∇u‖² = 12 ‖u‖²` and `π² < 12`. -/
+/-- *$`x - 1/2` is not an eigenfunction of the second Neumann eigenvalue $`\pi^2` of $`(0, 1)`.* The
+eigenfunctions of $`\pi^2` are exactly the mean-zero {lean}`u` with
+$`\|\nabla u\|^2 = \pi^2 \|u\|^2` ({name}`TauCeti.PDE.forall_inner_gradient_eq_iff_intervalDomain`),
+while $`x - 1/2` has $`\|\nabla u\|^2 = 12 \|u\|^2` and $`\pi^2 < 12`. -/
 theorem not_forall_inner_gradient_eq_of_value_ae_eq_sub_half
     {u : W1p volume (intervalDomain 0 1) 2}
     (hu : W1p.value u =ᵐ[volume.restrict (intervalDomain 0 1 : Set (EuclideanSpace ℝ (Fin 1)))]

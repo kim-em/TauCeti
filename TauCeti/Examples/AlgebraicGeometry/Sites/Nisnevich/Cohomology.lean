@@ -10,6 +10,8 @@ import TauCeti.AlgebraicGeometry.Sites.Nisnevich.Affine
 import TauCeti.AlgebraicGeometry.Sites.Nisnevich.Henselian
 import TauCeti.CategoryTheory.Sites.SheafCohomology.LocalSite
 
+set_option doc.verso true
+
 /-!
 # Checks for small Nisnevich cohomology
 

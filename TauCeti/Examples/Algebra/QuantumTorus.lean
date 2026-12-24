@@ -13,21 +13,24 @@ import TauCeti.Algebra.QuantumTorus.RayAction
 import TauCeti.FieldTheory.RatFunc.Basic
 import TauCeti.LinearAlgebra.BilinearMap.Multilinear
 
+set_option doc.verso true
+
 /-!
 # Checks for based quantum tori and quantum ray automorphisms
 
-With the determinant pairing on `ℤ × ℤ`: `[z^{e₁}, z^{e₂}] = (q - q⁻¹) z^{e₁+e₂}`, and evaluation
-`q ↦ 1` on `k[q, q⁻¹]` kills commutators. Over `ℚ(q)` with `G = Ψ_q`, conjugation gives
-`z^p + z^{p+n}` for `β(n, p) = 1` and `z^p + (q + q⁻¹) z^{p+n} + z^{p+2n}` for `β(n, p) = 2`;
-no ring homomorphism `k(q) → k` sends `q` to `1`.
+With the determinant pairing on $`\mathbb{Z} \times \mathbb{Z}`:
+$`[z^{e_1}, z^{e_2}] = (q - q^{-1}) z^{e_1+e_2}`, and evaluation $`q \mapsto 1` on $`k[q, q^{-1}]`
+kills commutators. Over $`\mathbb{Q}(q)` with $`G = \Psi_q`, conjugation gives $`z^p + z^{p+n}` for
+$`\beta(n, p) = 1` and $`z^p + (q + q^{-1}) z^{p+n} + z^{p+2n}` for $`\beta(n, p) = 2`; no ring
+homomorphism $`k(q) \to k` sends $`q` to $`1`.
 -/
 
 namespace TauCeti.QuantumTorusChecks
 
 open TauCeti.QuantumTorus LaurentPolynomial
 
-/-- The determinant pairing on `ℤ × ℤ`, the bilinear map of the determinant of the standard
-basis. -/
+/-- The determinant pairing on $`\mathbb{Z} \times \mathbb{Z}`, the bilinear map of the determinant
+of the standard basis. -/
 public noncomputable def detPairing : LinearMap.BilinForm ℤ (ℤ × ℤ) :=
   (Module.Basis.finTwoProd ℤ).det.toMultilinearMap.toBilinMap
 

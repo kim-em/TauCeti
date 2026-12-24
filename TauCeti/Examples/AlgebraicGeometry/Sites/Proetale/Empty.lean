@@ -8,15 +8,16 @@ module
 public import TauCeti.AlgebraicGeometry.Sites.Etale.Covering
 public import Mathlib.AlgebraicGeometry.Sites.Proetale
 
+set_option doc.verso true
+
 /-!
 # The étale and pro-étale sites of the empty scheme
 
-For the empty scheme `X`, every object of the small étale site and of the small pro-étale site
-has empty underlying scheme, so the empty sieve covers it and both topologies are the topology
-`⊤` in which every sieve covers. Every sheaf on either site, with values in any category `A`, is
-then terminal, so between two sheaves there is at most one morphism, and exactly one when both
-exist. Each sheaf category is therefore empty or a point; it is a point when `A` has a terminal
-object.
+For the empty scheme $`X`, every object of the small étale site and of the small pro-étale site has
+empty underlying scheme, so the empty sieve covers it and both topologies are the topology $`\top`
+in which every sieve covers. Every sheaf on either site, with values in any category $`A`, is then
+terminal, so between two sheaves there is at most one morphism, and exactly one when both exist.
+Each sheaf category is therefore empty or a point; it is a point when $`A` has a terminal object.
 -/
 
 public section
@@ -40,13 +41,13 @@ noncomputable def isTerminalProEtSheaf (F : Sheaf (Scheme.ProEt.topology X) A) :
   Sheaf.isTerminalOfEqTop (Scheme.ProEt.topology_eq_top_of_isEmpty X) F
 
 /-- Between two étale sheaves on the empty scheme there is at most one morphism (and there is
-one, `(isTerminalEtaleSheaf X A G).from F`). -/
+one, {lean}`(isTerminalEtaleSheaf X A G).from F`). -/
 theorem subsingleton_etaleSheafHom (F G : Sheaf (Scheme.smallEtaleTopology X) A) :
     Subsingleton (F ⟶ G) :=
   ⟨fun _ _ ↦ (isTerminalEtaleSheaf X A G).hom_ext _ _⟩
 
 /-- Between two pro-étale sheaves on the empty scheme there is at most one morphism (and there
-is one, `(isTerminalProEtSheaf X A G).from F`). -/
+is one, {lean}`(isTerminalProEtSheaf X A G).from F`). -/
 theorem subsingleton_proEtSheafHom (F G : Sheaf (Scheme.ProEt.topology X) A) :
     Subsingleton (F ⟶ G) :=
   ⟨fun _ _ ↦ (isTerminalProEtSheaf X A G).hom_ext _ _⟩

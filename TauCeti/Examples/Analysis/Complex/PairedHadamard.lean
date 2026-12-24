@@ -9,13 +9,18 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Complex
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 import TauCeti.Analysis.Calculus.Deriv.Polynomial
 import TauCeti.Analysis.Complex.Hadamard.Paired
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Example: derivative positivity for `Complex.cosh` via paired Hadamard factorization
+# Example: derivative positivity for {name}`Complex.cosh` via paired Hadamard factorization
 
-`Complex.cosh` is entire of order one, even (`δ = 1`), has all zeros on the imaginary axis, is
-strictly positive on `ℝ`, and is not a polynomial, so `TauCeti.pairedHadamard_derivatives_positive`
-shows that `(iteratedDeriv k Complex.cosh (x : ℂ)).re > 0` for every `k : ℕ` and every `x > 0`.
+{name}`Complex.cosh` is entire of order one, even ($`\delta = 1`), has all zeros on the imaginary
+axis, is strictly positive on $`\mathbb{R}`, and is not a polynomial, so
+{name}`TauCeti.pairedHadamard_derivatives_positive` shows that
+{forward_lean}`(iteratedDeriv k Complex.cosh (x : ℂ)).re > 0` for every $`k : \mathbb{N}` and every
+$`x > 0`.
 -/
 
 namespace TauCeti.PairedHadamardExamples

@@ -10,49 +10,52 @@ public import TauCeti.Analysis.PDE.FundamentalSolution.Euclidean.DistributionalL
 public import TauCeti.Analysis.PDE.FundamentalSolution.Planar.DistributionalLaplacian
 public import TauCeti.Analysis.PDE.GreenFunction.Disk
 public import TauCeti.Analysis.PDE.PoissonIntegral.Ball
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Riesz representation formula for fundamental solutions
 
-For a subharmonic `u` on a neighbourhood of the closed ball of centre `a` and radius `R`, the
-Riesz representation writes `u` as the Poisson integral of its boundary values minus the Green
-potential of its Riesz measure `μ_u = Δu`:
+For a subharmonic $`u` on a neighbourhood of the closed ball of centre $`a` and radius $`R`, the
+Riesz representation writes $`u` as the Poisson integral of its boundary values minus the Green
+potential of its Riesz measure $`\mu_u = \Delta u`:
 
-`u(x) = P_{a,R}[u](x) - ∫_{B(a,R)} G_{a,R}(x, y) dμ_u(y)`.
+$`u(x) = P_{a,R}[u](x) - \int_{B(a,R)} G_{a,R}(x, y) \, d\mu_u(y)`.
 
 This file checks the formula, and with it the normalization of the Green and Poisson kernels of
 Tau Ceti, on the subharmonic functions whose Riesz measure is a point mass: the negatives of the
-fundamental solutions of `-Δ`.
+fundamental solutions of $`-\Delta`.
 
-* **Every dimension except two.** On the unit ball of `ℝⁿ`, `u = -Φₙ` with `Φₙ` the Newtonian
-  kernel has `Δu = δ₀` (`TauCeti.integral_laplacian_mul_newtonianKernel`), and
-  `-Φₙ(x) = P[-Φₙ](x) - G(0, x)`
-  (`TauCeti.Examples.RieszRepresentation.neg_newtonianKernel_eq_ballPoissonIntegral_sub`).
-* **The line.** On `(-1, 1)`, `u = |x|` has `Δu = 2δ₀`
-  (`TauCeti.integral_laplacian_mul_norm_sub`), Poisson integral
-  `P[u] = 1` and Green kernel `G(0, x) = (1 - |x|) / 2`, and
-  `|x| = 1 - 2 G(0, x)`
-  (`TauCeti.Examples.RieszRepresentation.norm_eq_ballPoissonIntegral_sub`). The factor `1 / 2` in
-  the Green kernel is forced: the kernel `1 - |x|` would give `2|x| - 1`.
-* **The plane.** On a disc `B(c, R)` of `ℂ`, `u = log ‖z - c‖` has `Δu = 2π δ_c`
-  (`TauCeti.integral_laplacian_mul_log_norm_sub`), Poisson integral
-  `log R` and Green kernel `G_{c,R}(c, z) = (2π)⁻¹ log (R / ‖z - c‖)`, and
-  `log ‖z - c‖ = log R - 2π G_{c,R}(c, z)`
-  (`TauCeti.Examples.RieszRepresentation.log_norm_sub_eq_planarPoissonIntegral_sub`).
+* *Every dimension except two.* On the unit ball of $`\mathbb{R}^n`, $`u = -\Phi_n` with $`\Phi_n`
+  the Newtonian kernel has $`\Delta u = \delta_0`
+  ({name}`TauCeti.integral_laplacian_mul_newtonianKernel`), and
+  $`-\Phi_n(x) = P[-\Phi_n](x) - G(0, x)`
+  ({forward}`TauCeti.Examples.RieszRepresentation.neg_newtonianKernel_eq_ballPoissonIntegral_sub`).
+* *The line.* On $`(-1, 1)`, $`u = |x|` has $`\Delta u = 2\delta_0`
+  ({name}`TauCeti.integral_laplacian_mul_norm_sub`), Poisson integral $`P[u] = 1` and Green kernel
+  $`G(0, x) = (1 - |x|) / 2`, and $`|x| = 1 - 2 G(0, x)`
+  ({forward}`TauCeti.Examples.RieszRepresentation.norm_eq_ballPoissonIntegral_sub`). The factor
+  $`1 / 2` in the Green kernel is forced: the kernel $`1 - |x|` would give $`2|x| - 1`.
+* *The plane.* On a disc $`B(c, R)` of $`\mathbb{C}`, $`u = \log \|z - c\|` has
+  $`\Delta u = 2\pi \delta_c` ({name}`TauCeti.integral_laplacian_mul_log_norm_sub`), Poisson
+  integral $`\log R` and Green kernel $`G_{c,R}(c, z) = (2\pi)^{-1} \log (R / \|z - c\|)`, and
+  $`\log \|z - c\| = \log R - 2\pi G_{c,R}(c, z)`
+  ({forward}`TauCeti.Examples.RieszRepresentation.log_norm_sub_eq_planarPoissonIntegral_sub`).
 
-In each case the distributional identity identifies the Riesz measure `TauCeti.rieszMeasure` as a
-point mass: `δ₀` for `-Φₙ` (`TauCeti.rieszMeasure_neg_newtonianKernel_sub`), `2δ₀` for `|x|`
-(`TauCeti.rieszMeasure_norm_sub`) and `2π δ_c` for `log ‖z - c‖`
-(`TauCeti.rieszMeasure_log_norm_sub`). The
-planar representation is stated away from the pole, where `u = -∞`. The line and
-`n`-dimensional representations are stated on the whole open ball: `|x|` is finite at the pole,
-while for `n ≥ 3` the pole case only relates the convention value `Φₙ(0) = 0`
-(`TauCeti.newtonianKernel_zero`) of the Newtonian kernel, which is mathematically `+∞` there.
+In each case the distributional identity identifies the Riesz measure {name}`TauCeti.rieszMeasure`
+as a point mass: $`\delta_0` for $`-\Phi_n` ({name}`TauCeti.rieszMeasure_neg_newtonianKernel_sub`),
+$`2\delta_0` for $`|x|` ({name}`TauCeti.rieszMeasure_norm_sub`) and $`2\pi \delta_c` for
+$`\log \|z - c\|` ({name}`TauCeti.rieszMeasure_log_norm_sub`). The planar representation is stated
+away from the pole, where $`u = -\infty`. The line and $`n`-dimensional representations are stated
+on the whole open ball: $`|x|` is finite at the pole, while for $`n \ge 3` the pole case only
+relates the convention value $`\Phi_n(0) = 0` ({name}`TauCeti.newtonianKernel_zero`) of the
+Newtonian kernel, which is mathematically $`+\infty` there.
 
 ## References
 
-* J.-P. Demailly, *Complex Analytic and Differential Geometry*, Chapter I, Proposition 4.22.
-* L. C. Evans, *Partial Differential Equations*, Section 2.2.4.
+* J.-P. Demailly, _Complex Analytic and Differential Geometry_, Chapter I, Proposition 4.22.
+* L. C. Evans, _Partial Differential Equations_, Section 2.2.4.
 -/
 
 public section
@@ -63,12 +66,12 @@ open InnerProductSpace Laplacian MeasureTheory Metric
 
 /-! ### Every dimension except two -/
 
-/-- **The Riesz representation of the negative Newtonian kernel.** On the open unit ball of
-`ℝⁿ`, `-Φₙ` is the Poisson integral of its boundary values minus the Green potential
-`G(0, ·)` of its Riesz measure `δ₀`. In dimensions one and at least three, `Δ(-Φₙ) = δ₀` is
-`TauCeti.integral_laplacian_mul_newtonianKernel`; in dimensions zero and two both kernels vanish
-identically. For `n ≥ 3` the case `x = 0` only relates the convention value `Φₙ(0) = 0`
-(`TauCeti.newtonianKernel_zero`). -/
+/-- *The Riesz representation of the negative Newtonian kernel.* On the open unit ball of
+$`\mathbb{R}^n`, $`-\Phi_n` is the Poisson integral of its boundary values minus the Green potential
+$`G(0, \cdot)` of its Riesz measure $`\delta_0`. In dimensions one and at least three,
+$`\Delta(-\Phi_n) = \delta_0` is {name}`TauCeti.integral_laplacian_mul_newtonianKernel`; in
+dimensions zero and two both kernels vanish identically. For $`n \ge 3` the case $`x = 0` only
+relates the convention value $`\Phi_n(0) = 0` ({name}`TauCeti.newtonianKernel_zero`). -/
 theorem neg_newtonianKernel_eq_ballPoissonIntegral_sub {n : ℕ} {x : EuclideanSpace ℝ (Fin n)}
     (hx : ‖x‖ < 1) :
     -newtonianKernel n x =
@@ -87,10 +90,10 @@ theorem neg_newtonianKernel_eq_ballPoissonIntegral_sub {n : ℕ} {x : EuclideanS
 
 /-! ### The line -/
 
-/-- **The Riesz representation of `|x|` on `(-1, 1)`.** The Poisson integral of the boundary
-values of `|x|` is `1`, the Riesz measure is `2δ₀`
-(`TauCeti.integral_laplacian_mul_norm_sub`), and the Green kernel of
-the unit interval with pole `0` is `(1 - |x|) / 2`, so `|x| = 1 - 2 G(0, x)`. -/
+/-- *The Riesz representation of $`|x|` on $`(-1, 1)`.* The Poisson integral of the boundary
+values of $`|x|` is $`1`, the Riesz measure is $`2\delta_0`
+({name}`TauCeti.integral_laplacian_mul_norm_sub`), and the Green kernel of
+the unit interval with pole $`0` is $`(1 - |x|) / 2`, so $`|x| = 1 - 2 G(0, x)`. -/
 theorem norm_eq_ballPoissonIntegral_sub {x : EuclideanSpace ℝ (Fin 1)} (hx : ‖x‖ < 1) :
     ‖x‖ = ballPoissonIntegral (fun y ↦ ‖(y : EuclideanSpace ℝ (Fin 1))‖) x -
       2 * ballGreenKernel 1 0 x := by
@@ -104,10 +107,10 @@ theorem norm_eq_ballPoissonIntegral_sub {x : EuclideanSpace ℝ (Fin 1)} (hx : �
 
 /-! ### The plane -/
 
-/-- **The Riesz representation of `log ‖z - c‖` on a disc.** On `B(c, R)` away from the centre,
-`log ‖z - c‖` is the Poisson integral `log R` of its boundary values minus `2π` times the Green
-kernel `G_{c,R}(c, z)`, the Green potential of its Riesz measure `2π δ_c`
-(`TauCeti.integral_laplacian_mul_log_norm_sub`). -/
+/-- *The Riesz representation of $`\log \|z - c\|` on a disc.* On $`B(c, R)` away from the centre,
+$`\log \|z - c\|` is the Poisson integral $`\log R` of its boundary values minus $`2\pi` times the
+Green kernel $`G_{c,R}(c, z)`, the Green potential of its Riesz measure $`2\pi \delta_c`
+({name}`TauCeti.integral_laplacian_mul_log_norm_sub`). -/
 theorem log_norm_sub_eq_planarPoissonIntegral_sub {c z : ℂ} {R : ℝ} (hz : z ∈ ball c R)
     (hzc : z ≠ c) :
     Real.log ‖z - c‖ = planarPoissonIntegral (fun w ↦ Real.log ‖w - c‖) c R z -

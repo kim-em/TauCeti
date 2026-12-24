@@ -11,31 +11,34 @@ import TauCeti.Analysis.SpecialFunctions.Exp.Decay
 import TauCeti.Analysis.SpecialFunctions.Hyperbolic
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.TwoMulIntMulPi
 
+set_option doc.verso true
+
 /-!
 # Examples of the order symbols (DLMF 2.1.4–2.1.9)
 
-The order symbols `∼`, `o` and `O` of DLMF §2.1(i) are Mathlib's `Asymptotics.IsEquivalent`,
-`Asymptotics.IsLittleO` and `Asymptotics.IsBigO`. This file records the examples that DLMF gives
-for them, including the remark after 2.1.7 that `e^{-z} = o(1)` holds uniformly in a closed
-sector `|ph z| ≤ π/2 - δ` with `δ > 0` but not in the open half-plane `|ph z| < π/2`.
+The order symbols $`\sim`, $`o` and $`O` of DLMF §2.1(i) are Mathlib's
+{name}`Asymptotics.IsEquivalent`, {name}`Asymptotics.IsLittleO` and {name}`Asymptotics.IsBigO`. This
+file records the examples that DLMF gives for them, including the remark after 2.1.7 that
+$`e^{-z} = o(1)` holds uniformly in a closed sector $`|ph z| \le \pi/2 - \delta` with $`\delta > 0`
+but not in the open half-plane $`|ph z| < \pi/2`.
 
-The examples cite the general results. DLMF 2.1.4, `tanh z ∼ z` as `z → 0`, is
-`Complex.isEquivalent_tanh` of `TauCeti.Analysis.SpecialFunctions.Hyperbolic`.
-DLMF 2.1.5, `e^{-x} = o(1)` as `x → +∞`, is Mathlib's `Real.tendsto_exp_neg_atTop_nhds_zero`.
-DLMF 2.1.6, `sin(πn + n⁻¹) = O(n⁻¹)` as `n → ±∞` in `ℤ`, follows from
-`Real.abs_sin_add_int_mul_pi` of `TauCeti.Analysis.SpecialFunctions.Trigonometric.TwoMulIntMulPi`
-and Mathlib's `Real.abs_sin_le_abs`.
-The sector statements are `TauCeti.cexp_neg_isLittleO_one_sector` and
-`TauCeti.not_cexp_neg_isLittleO_one_rightHalfPlane` of
-`TauCeti.Analysis.SpecialFunctions.Exp.Decay`. DLMF 2.1.7, `e^{ix} = O(1)` on `ℝ`, is
-`Complex.norm_exp_ofReal_mul_I`. DLMF 2.1.8, that the tail from index `n` of a power series
-converging near `0` is `O(zⁿ)`, is `TauCeti.tsum_tail_isBigO_pow` of
-`TauCeti.Analysis.Analytic.OfScalars`, recorded here for `𝕜 = ℂ`. DLMF 2.1.9,
-`e^z = 1 + z + O(z²)` as `z → 0`, is the case `n = 2` of Mathlib's
-`Complex.exp_sub_sum_range_isBigO_pow`.
+The examples cite the general results. DLMF 2.1.4, $`\operatorname{tanh}(z) \sim z` as $`z \to 0`,
+is {name}`Complex.isEquivalent_tanh` of {module}`TauCeti.Analysis.SpecialFunctions.Hyperbolic`. DLMF
+2.1.5, $`e^{-x} = o(1)` as $`x \to +\infty`, is Mathlib's
+{name}`Real.tendsto_exp_neg_atTop_nhds_zero`. DLMF 2.1.6, $`\sin(\pi n + n^{-1}) = O(n^{-1})` as
+$`n \to \pm\infty` in $`\mathbb{Z}`, follows from {name}`Real.abs_sin_add_int_mul_pi` of
+{module}`TauCeti.Analysis.SpecialFunctions.Trigonometric.TwoMulIntMulPi` and Mathlib's
+{name}`Real.abs_sin_le_abs`. The sector statements are {name}`TauCeti.cexp_neg_isLittleO_one_sector`
+and {name}`TauCeti.not_cexp_neg_isLittleO_one_rightHalfPlane` of
+{module}`TauCeti.Analysis.SpecialFunctions.Exp.Decay`. DLMF 2.1.7, $`e^{ix} = O(1)` on
+$`\mathbb{R}`, is {name}`Complex.norm_exp_ofReal_mul_I`. DLMF 2.1.8, that the tail from index $`n`
+of a power series converging near $`0` is $`O(z^n)`, is {name}`TauCeti.tsum_tail_isBigO_pow` of
+{module}`TauCeti.Analysis.Analytic.OfScalars`, recorded here for $`\mathbb{k} = \mathbb{C}`. DLMF
+2.1.9, $`e^z = 1 + z + O(z^2)` as $`z \to 0`, is the case $`n = 2` of Mathlib's
+{name}`Complex.exp_sub_sum_range_isBigO_pow`.
 
-The proofs are adapted from the lean-DLMF project (<https://github.com/bjbraams/lean-DLMF>), file
-`DLMF/AsymptoticApproximations/Basics/OrderSymbols.lean`.
+The proofs are adapted from the lean-DLMF project ({url}`https://github.com/bjbraams/lean-DLMF`),
+file DLMF/AsymptoticApproximations/Basics/OrderSymbols.lean.
 -/
 
 public section

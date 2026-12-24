@@ -7,18 +7,21 @@ module
 
 public import TauCeti.Analysis.Normed.Ring.BerkovichSpectrum.Int
 
+set_option doc.verso true
+
 /-!
-# Checks for the Berkovich spectrum of `ℤ`
+# Checks for the Berkovich spectrum of $`\mathbb{Z}`
 
-Concrete values of the points of `M(ℤ)` from `TauCeti.Analysis.Normed.Ring.BerkovichSpectrum.Int`:
+Concrete values of the points of $`M(\mathbb{Z})` from
+{module}`TauCeti.Analysis.Normed.Ring.BerkovichSpectrum.Int`:
 
-* on the archimedean branch, `|2| = 2 ^ t` is `2` at `t = 1` and `√2` at `t = 1 / 2`, while the
-  exponent `t = 2` is not allowed, since `|1 + 1| = 4 > |1| + |1|` would break the triangle
+* on the archimedean branch, $`|2| = 2^t` is $`2` at $`t = 1` and $`\sqrt{2}` at $`t = 1 / 2`, while
+  the exponent $`t = 2` is not allowed, since $`|1 + 1| = 4 > |1| + |1|` would break the triangle
   inequality;
-* on the `2`-adic branch, the point with value `1 / 2` at `2` is the `2`-adic absolute value,
-  with `|2| = 1 / 2` and `|3| = 1`;
-* the endpoint of exponent `∞` of the `2`-adic branch vanishes at `6` and is `1` at `3`;
-* the archimedean point `|·| ^ (1 / 2)` lies on no `2`-adic branch.
+* on the $`2`-adic branch, the point with value $`1 / 2` at $`2` is the $`2`-adic absolute value,
+  with $`|2| = 1 / 2` and $`|3| = 1`;
+* the endpoint of exponent $`\infty` of the $`2`-adic branch vanishes at $`6` and is $`1` at $`3`;
+* the archimedean point $`|\cdot|^{1 / 2}` lies on no $`2`-adic branch.
 -/
 
 public section
@@ -27,7 +30,7 @@ open unitInterval
 
 namespace TauCeti.Spectrum.Int.Examples
 
-/-- The parameter `1 / 2` of a branch. -/
+/-- The parameter $`1 / 2` of a branch. -/
 noncomputable def half : I :=
   ⟨1 / 2, by norm_num, by norm_num⟩
 

@@ -7,15 +7,18 @@ module
 
 public import TauCeti.Analysis.ODE.DiracSystem.RealAxis
 import TauCeti.Examples.Analysis.ODE.DiracSystem.HermiteBiehler
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for the bounds of the Hermite–Biehler functions on the real axis
 
-For a real constant potential `c` at `z = 0`, `E(t, 0) = e^{ct}` and `E~(t, 0) = -i e^{-ct}`.
-When `ct ≥ 0`, the absolute integral of the potential norm equals `ct`, so `E` attains the
-upper bound and `E~` the lower bound
-(`TauCeti.Examples.DiracSystem.norm_diracHermiteBiehler_ofReal_const_spectralParam_zero`,
-`TauCeti.Examples.DiracSystem.norm_diracHermiteBiehlerDirichlet_ofReal_const_spectralParam_zero`).
+For a real constant potential $`c` at $`z = 0`, $`E(t, 0) = e^{ct}` and
+$`\tilde{E}(t, 0) = -i e^{-ct}`. When $`ct \ge 0`, the absolute integral of the potential norm
+equals $`ct`, so $`E` attains the upper bound and $`\tilde{E}` the lower bound
+({forward}`TauCeti.Examples.DiracSystem.norm_diracHermiteBiehler_ofReal_const_spectralParam_zero`,
+{forward}`TauCeti.Examples.DiracSystem.norm_diracHermiteBiehlerDirichlet_ofReal_const_spectralParam_zero`).
 -/
 
 public section
@@ -24,8 +27,8 @@ open MeasureTheory Set Matrix Complex
 
 namespace TauCeti.Examples.DiracSystem
 
-/-- At zero frequency, a real constant potential with `ct ≥ 0` attains the upper bound for
-`|E(t, 0)|`. -/
+/-- At zero frequency, a real constant potential with $`ct \ge 0` attains the upper bound for
+$`|E(t, 0)|`. -/
 theorem norm_diracHermiteBiehler_ofReal_const_spectralParam_zero {c t : ℝ} (hct : 0 ≤ c * t) :
     ‖diracHermiteBiehler (fun _ ↦ (c : ℂ)) t 0‖ =
       Real.exp |∫ _ in (0 : ℝ)..t, ‖(c : ℂ)‖| := by
@@ -34,8 +37,8 @@ theorem norm_diracHermiteBiehler_ofReal_const_spectralParam_zero {c t : ℝ} (hc
   congr 1
   simpa [smul_eq_mul, mul_comm t] using (abs_of_nonneg hct).symm
 
-/-- At zero frequency, a real constant potential with `ct ≥ 0` attains the lower bound for
-`|E~(t, 0)|`. -/
+/-- At zero frequency, a real constant potential with $`ct \ge 0` attains the lower bound for
+$`|\tilde{E}(t, 0)|`. -/
 theorem norm_diracHermiteBiehlerDirichlet_ofReal_const_spectralParam_zero {c t : ℝ}
     (hct : 0 ≤ c * t) :
     ‖diracHermiteBiehlerDirichlet (fun _ ↦ (c : ℂ)) t 0‖ =

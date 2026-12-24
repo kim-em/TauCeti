@@ -12,15 +12,23 @@ import TauCeti.RingTheory.Huber.Padic.Field
 import TauCeti.RingTheory.Huber.WeightedRestrictedSeries.Iterate.Pair
 import Mathlib.Topology.Instances.ZMod
 
+set_option doc.verso true
+
 /-!
 # Checks for relative closed polydiscs and tori over Huber pairs
 
-We exercise `Pair.polydisc`, `Pair.polydisc.evalHom`, `Pair.polydisc.closedPolydiscHomeomorph`,
-`Pair.torusLocus`, `Pair.polydisc.torusHomEquiv`, and
-`Pair.torusLocus_union_preimage_taylorHom_eq_spa` across Tate fields (`ℚ_[p]`), non-Tate integral
-bases (`ℤ_[p]`), zero variables (`n = 0`), `(m + n)` iteration via `Pair.iterateSplitHom` and
-`Pair.iterateJoinHom`, negative controls separating polydisc evaluations from torus evaluations
-(`p` and `0` vs units), and the zero ring `ZMod 1` without a uniform structure.
+We exercise {name (full := TauCeti.Huber.Pair.polydisc)}`Pair.polydisc`,
+{name (full := TauCeti.Huber.Pair.polydisc.evalHom)}`Pair.polydisc.evalHom`,
+{name (full := TauCeti.Huber.Pair.polydisc.closedPolydiscHomeomorph)}`Pair.polydisc.closedPolydiscHomeomorph`,
+{name (full := TauCeti.Huber.Pair.torusLocus)}`Pair.torusLocus`,
+{name (full := TauCeti.Huber.Pair.polydisc.torusHomEquiv)}`Pair.polydisc.torusHomEquiv`, and
+{name (full := TauCeti.Huber.Pair.torusLocus_union_preimage_taylorHom_eq_spa)}`Pair.torusLocus_union_preimage_taylorHom_eq_spa`
+across Tate fields ($`\mathbb{Q}_p`), non-Tate integral bases ($`\mathbb{Z}_p`), zero variables
+($`n = 0`), $`(m + n)` iteration via
+{name (full := TauCeti.Huber.Pair.iterateSplitHom)}`Pair.iterateSplitHom` and
+{name (full := TauCeti.Huber.Pair.iterateJoinHom)}`Pair.iterateJoinHom`, negative controls
+separating polydisc evaluations from torus evaluations ($`p` and $`0` vs units), and the zero ring
+{lean}`ZMod 1` without a uniform structure.
 -/
 
 public section

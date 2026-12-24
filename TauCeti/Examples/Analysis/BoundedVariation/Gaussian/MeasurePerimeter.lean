@@ -11,17 +11,22 @@ import TauCeti.Analysis.SpecialFunctions.SmoothTransition
 import TauCeti.Probability.Distributions.Gaussian.IntegrationByParts.Basic
 import TauCeti.Probability.Distributions.Gaussian.Moments
 
+set_option doc.verso true
+
 /-!
 # The perimeter against the Gaussian measure is not the Gaussian perimeter
 
-The plausible wrong definition of the Gaussian perimeter, the supremum of `∫_U div X dγ` over test
-vector fields with `‖X‖ ≤ 1` and without the term `−⟨x, X⟩` of the Gaussian divergence, is Tau
-Ceti's `TauCeti.perimeter γ Ω U` with the measure `γ` in place of `volume`. On the line it assigns
-to the whole space `ℝ` the value `√(2/π) ≈ 0.7979` instead of `0`: Gaussian integration by
-parts (`TauCeti.Probability.integral_mul_eq_integral_deriv_gaussianReal`) turns `∫ X' dγ` into
-`∫ t X(t) dγ`, which is at most `∫ |t| dγ`, and test fields approximating the sign function
-attain it. As the empty set has perimeter `0` for every measure, this perimeter is not complement
-invariant, unlike the Gaussian perimeter (`TauCeti.gaussianPerimeter_univ`).
+The plausible wrong definition of the Gaussian perimeter, the supremum of
+$`\int_U \operatorname{div} X \, d\gamma` over test vector fields with $`\|X\| \le 1` and without
+the term $`-\langle x, X\rangle` of the Gaussian divergence, is Tau Ceti's
+$`\operatorname{perimeter}(\gamma, \Omega, U)` with the measure $`\gamma` in place of
+{name}`MeasureTheory.MeasureSpace.volume`. On the line it assigns to the whole space $`\mathbb{R}`
+the value $`\sqrt{2/\pi} \approx 0.7979` instead of $`0`: Gaussian integration by parts
+({name}`TauCeti.Probability.integral_mul_eq_integral_deriv_gaussianReal`) turns
+$`\int X' \, d\gamma` into $`\int t X(t) \, d\gamma`, which is at most $`\int |t| \, d\gamma`, and
+test fields approximating the sign function attain it. As the empty set has perimeter $`0` for every
+measure, this perimeter is not complement invariant, unlike the Gaussian perimeter
+({name}`TauCeti.gaussianPerimeter_univ`).
 -/
 
 open Filter MeasureTheory ProbabilityTheory Set TestFunction TopologicalSpace
@@ -31,7 +36,8 @@ public noncomputable section
 
 namespace TauCeti.Examples.GaussianMeasurePerimeter
 
-/-- **Gaussian integration by parts** for a test field on `ℝ`: `∫ X' dγ = ∫ t X(t) dγ`. -/
+/-- *Gaussian integration by parts* for a test field on $`\mathbb{R}`:
+$`\int X' \, d\gamma = \int t X(t) \, d\gamma`. -/
 private theorem integral_divergenceCLM_gaussianReal (X : 𝓓((⊤ : Opens ℝ), ℝ)) :
     ∫ x, divergenceCLM X x ∂gaussianReal 0 1 = ∫ x, x * X x ∂gaussianReal 0 1 := by
   simp_rw [divergenceCLM_apply_eq_deriv]
@@ -41,14 +47,15 @@ private theorem integral_divergenceCLM_gaussianReal (X : 𝓓((⊤ : Opens ℝ),
     ((X.contDiff.continuous_deriv (by simp)).integrable_of_hasCompactSupport
       X.hasCompactSupport.deriv)).symm
 
-/-- The perimeter of `ℝ` against `γ` is the supremum of `∫ t X(t) dγ` over test fields. -/
+/-- The perimeter of $`\mathbb{R}` against $`\gamma` is the supremum of $`\int t X(t) \, d\gamma`
+over test fields. -/
 private theorem perimeter_gaussianReal_univ_eq_iSup :
     perimeter (gaussianReal 0 1) ⊤ univ = ⨆ (X : 𝓓((⊤ : Opens ℝ), ℝ)) (_ : ∀ x, ‖X x‖ ≤ 1),
       ENNReal.ofReal (∫ x, x * X x ∂gaussianReal 0 1) := by
   rw [perimeter_eq_iSup nullMeasurableSet_univ]
   simp_rw [setIntegral_univ, integral_divergenceCLM_gaussianReal]
 
-/-- A positive real lies in `[1/(n+1), n + 2 − 1/(n+1)]` for all large `n`. -/
+/-- A positive real lies in $`[1/(n+1), n + 2 - 1/(n+1)]` for all large $`n`. -/
 private theorem eventually_mem_Icc_one_div {s : ℝ} (hs : 0 < s) :
     ∀ᶠ n : ℕ in atTop, s ∈ Icc (0 + 1 / ((n : ℝ) + 1)) ((n : ℝ) + 2 - 1 / ((n : ℝ) + 1)) := by
   obtain ⟨N, hN⟩ := exists_nat_gt (max s s⁻¹)
@@ -60,9 +67,9 @@ private theorem eventually_mem_Icc_one_div {s : ℝ} (hs : 0 < s) :
     linarith [le_max_right s s⁻¹]
   · linarith [le_max_left s s⁻¹]
 
-/-- Test fields `X_n` with `|X_n| ≤ 1` and `t X_n(t) → |t|`: `X_n(t) = ψ_n(t) − ψ_n(−t)` for
-smooth plateaus `ψ_n` vanishing outside `(0, n + 2)` and equal to `1` on
-`[1/(n+1), n + 2 − 1/(n+1)]` (`TauCeti.exists_contDiff_plateau`). -/
+/-- Test fields $`X_n` with $`|X_n| \le 1` and $`t X_n(t) \to |t|`:
+$`X_n(t) = \psi_n(t) - \psi_n(-t)` for smooth plateaus $`\psi_n` vanishing outside $`(0, n + 2)` and
+equal to $`1` on $`[1/(n+1), n + 2 - 1/(n+1)]` ({name}`TauCeti.exists_contDiff_plateau`). -/
 private theorem exists_tendsto_mul_testFunction :
     ∃ X : ℕ → 𝓓((⊤ : Opens ℝ), ℝ), (∀ n x, ‖X n x‖ ≤ 1) ∧
       ∀ t, Tendsto (fun n => t * X n t) atTop (𝓝 |t|) := by
@@ -93,9 +100,9 @@ private theorem exists_tendsto_mul_testFunction :
       rw [hψin n _ hn, hneg n (by linarith), abs_of_pos ht]
       ring
 
-/-- **Perimeter of the line against `γ`.** With the measure `γ` in place of `volume`, the whole
-line has perimeter `√(2/π) ≈ 0.7979`; contrast `TauCeti.gaussianPerimeter_univ`, by which its
-Gaussian perimeter is `0`. -/
+/-- *Perimeter of the line against $`\gamma`.* With the measure $`\gamma` in place of
+{name}`volume`, the whole line has perimeter $`\sqrt{2/\pi} \approx 0.7979`; contrast
+{name}`TauCeti.gaussianPerimeter_univ`, by which its Gaussian perimeter is $`0`. -/
 theorem perimeter_gaussianReal_univ :
     perimeter (gaussianReal 0 1) ⊤ (univ : Set ℝ) = ENNReal.ofReal √(2 / Real.pi) := by
   have habs : Integrable (fun x : ℝ => |x|) (gaussianReal 0 1) :=

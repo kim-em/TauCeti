@@ -9,20 +9,23 @@ public import TauCeti.Analysis.CStarAlgebra.Matrix.Trace.Basic
 public import TauCeti.Analysis.CStarAlgebra.Matrix.VectorState
 import TauCeti.Topology.Algebra.Module.Spaces.WeakDual
 
+set_option doc.verso true
+
 /-!
-# Extensions of the state of `ℂ·1` to `M₂`
+# Extensions of the state of $`\mathbb{C}\cdot1` to $`M_2`
 
-The subalgebra `ℂ·1` of a unital C⋆-algebra `A` has the unique state `c·1 ↦ c`, and every state of
-`A` extends it, by `TauCeti.map_algebraMap_of_mem_stateSpace`. For `A = M₂` these examples compare
-two kinds of extension:
+The subalgebra $`\mathbb{C}\cdot1` of a unital C⋆-algebra $`A` has the unique state
+$`c\cdot1 \mapsto c`, and every state of $`A` extends it, by
+{name}`TauCeti.map_algebraMap_of_mem_stateSpace`. For $`A = M_2` these examples compare two kinds of
+extension:
 
-* the vector states `a ↦ ⟪ξ, a ξ⟫` of unit vectors `ξ` are pure, by
-  `CStarMatrix.vectorFunctional_mem_extremePoints_stateSpace`;
-* the normalized trace of `M₂`, a state by
-  `CStarMatrix.normalizedTraceFunctional_mem_stateSpace`, is the midpoint of the vector states of
-  the two standard basis vectors, which differ, so it is not pure.
+* the vector states $`a \mapsto \langle \xi, a \xi \rangle` of unit vectors $`\xi` are pure, by
+  {name}`CStarMatrix.vectorFunctional_mem_extremePoints_stateSpace`;
+* the normalized trace of $`M_2`, a state by
+  {name}`CStarMatrix.normalizedTraceFunctional_mem_stateSpace`, is the midpoint of the vector states
+  of the two standard basis vectors, which differ, so it is not pure.
 
-So the state of `ℂ·1` has both pure and non-pure extensions to `M₂`.
+So the state of $`\mathbb{C}\cdot1` has both pure and non-pure extensions to $`M_2`.
 -/
 
 public section
@@ -34,10 +37,10 @@ open scoped ComplexOrder
 
 namespace TauCeti.StateExtensionExamples
 
-/-- **The normalized trace is not pure.** The state `normalizedTraceFunctional (Fin 2)` (a state
-by `CStarMatrix.normalizedTraceFunctional_mem_stateSpace`) is the midpoint of the vector states of
-the two standard basis vectors of `ℂ²`, which differ, so it is not an extreme point of the state
-space. -/
+/-- *The normalized trace is not pure.* The state {lean}`normalizedTraceFunctional (Fin 2)` (a state
+by {name}`CStarMatrix.normalizedTraceFunctional_mem_stateSpace`) is the midpoint of the vector
+states of the two standard basis vectors of $`\mathbb{C}^2`, which differ, so it is not an extreme
+point of the state space. -/
 theorem normalizedTraceFunctional_notMem_extremePoints_stateSpace :
     normalizedTraceFunctional (Fin 2) ∉
       Set.extremePoints ℝ (stateSpace (CStarMatrix (Fin 2) (Fin 2) ℂ)) := by

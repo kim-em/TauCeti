@@ -9,19 +9,21 @@ public import Mathlib.RingTheory.TensorProduct.IsBaseChangePi
 public import TauCeti.Algebra.Module.LocalizedModule.Submodule
 public import TauCeti.LinearAlgebra.Quotient.RankTwoIndex
 
+set_option doc.verso true
+
 /-!
 # Examples of gluing quotients of lattices in the plane
 
-Let `O` be a domain with fraction field `K`, and view `O × O` as a lattice in `K × K`. For every
-`a : O` the line `O ∙ (1, a)` is saturated: it is the intersection of `O × O` with the line
-`K ∙ (1, a)`. This lets `Submodule.isTorsion'_quotient_comap_sup_comap_iff` decide when the quotient
-of `O × O` by the sum of two such lines is torsion:
+Let $`O` be a domain with fraction field $`K`, and view $`O \times O` as a lattice in $`K \times K`.
+For every $`a : O` the line $`O \cdot (1, a)` is saturated: it is the intersection of $`O \times O`
+with the line $`K \cdot (1, a)`. This lets {name}`Submodule.isTorsion'_quotient_comap_sup_comap_iff`
+decide when the quotient of $`O \times O` by the sum of two such lines is torsion:
 
-* the lines through `(1, 0)` and `(0, 1)` span `O × O`, and the quotient is zero;
-* for `π ≠ 0` the lines through `(1, 0)` and `(1, π)` have complementary rational spans, so the
-  quotient is torsion; it is `O ⧸ (π)` by `TauCeti.quotientSpanSupSpanProdEquiv`, hence nonzero
-  when `π` is not a unit;
-* when both lines are the line through `(1, 0)` their rational spans do not span `K × K`, and
+* the lines through $`(1, 0)` and $`(0, 1)` span $`O \times O`, and the quotient is zero;
+* for $`\pi \ne 0` the lines through $`(1, 0)` and $`(1, \pi)` have complementary rational spans, so
+  the quotient is torsion; it is $`O / (\pi)` by {name}`TauCeti.quotientSpanSupSpanProdEquiv`, hence
+  nonzero when $`\pi` is not a unit;
+* when both lines are the line through $`(1, 0)` their rational spans do not span $`K \times K`, and
   the quotient is not torsion, so the complementarity hypothesis cannot be dropped.
 -/
 
@@ -33,8 +35,8 @@ namespace TauCeti.Examples.GluingQuotient
 
 variable {O : Type*} [CommRing O]
 
-/-- The line `O ∙ (1, a)` in `O × O` is the preimage of the line `K ∙ (1, a)` under the map
-to `K × K`, where `K = FractionRing O` is the total ring of fractions. -/
+/-- The line $`O \cdot (1, a)` in $`O \times O` is the preimage of the line $`K \cdot (1, a)` under
+the map to $`K \times K`, where $`K` = {lean}`FractionRing O` is the total ring of fractions. -/
 theorem comap_span_singleton_one_prod (a : O) :
     ((FractionRing O ∙ ((1 : FractionRing O), algebraMap O (FractionRing O) a)).restrictScalars
         O).comap ((Algebra.linearMap O (FractionRing O)).prodMap

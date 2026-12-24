@@ -7,6 +7,8 @@ module
 
 import TauCeti.AlgebraicGeometry.SmoothPair.AlgebraicChart.Map
 
+set_option doc.verso true
+
 /-!
 # Checks for restriction of algebraic normal crossings charts
 

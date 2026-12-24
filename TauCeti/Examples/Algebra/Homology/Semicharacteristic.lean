@@ -11,15 +11,18 @@ import Mathlib.Algebra.Field.Rat
 import Mathlib.LinearAlgebra.Dimension.DivisionRing
 import TauCeti.Algebra.Category.ModuleCat.Finrank
 
+set_option doc.verso true
+
 /-!
 # Values of the truncated homology Euler characteristic
 
-Three computations of `CochainComplex.homologyEulerCharLE` over `ℚ`:
+Three computations of {name}`CochainComplex.homologyEulerCharLE` over $`\mathbb{Q}`:
 
-* the zero complex has `χ≤m = 0` at every cutoff;
-* `ℚ` placed in degree `1` has `χ≤1 = -1`, so the alternating sign cannot be omitted;
-* the cohomology of the three-sphere with constant rank-two coefficients, `ℚ²` in degrees `0` and
-  `3` with zero differential, has semicharacteristic `χ≤1 = 2`.
+* the zero complex has $`\chi\le m = 0` at every cutoff;
+* $`\mathbb{Q}` placed in degree $`1` has $`\chi\le1 = -1`, so the alternating sign cannot be
+  omitted;
+* the cohomology of the three-sphere with constant rank-two coefficients, $`\mathbb{Q}^2` in degrees
+  $`0` and $`3` with zero differential, has semicharacteristic $`\chi\le1 = 2`.
 -/
 
 open CategoryTheory CategoryTheory.Limits CochainComplex ZeroObject

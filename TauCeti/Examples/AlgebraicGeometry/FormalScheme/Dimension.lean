@@ -12,14 +12,16 @@ public import TauCeti.RingTheory.Huber.Padic.Basic
 
 import Mathlib.RingTheory.DiscreteValuationRing.TFAE
 
+set_option doc.verso true
+
 /-!
 # Examples of the dimension and regularity of formal schemes
 
-The formal spectrum of `ℤ_[p]`, with its `p`-adic topology, has a single point, the maximal
-ideal `(p)`. Its underlying space therefore has Krull dimension `0`, while the formal scheme has
-dimension `1`, the dimension of its local ring `ℤ_[p]`, and it has pure dimension `1` but not
-pure dimension `0`. It is regular, as `ℤ_[p]` is a discrete valuation ring, and its unique point
-is closed.
+The formal spectrum of $`\mathbb{Z}_p`, with its $`p`-adic topology, has a single point, the maximal
+ideal $`(p)`. Its underlying space therefore has Krull dimension $`0`, while the formal scheme has
+dimension $`1`, the dimension of its local ring $`\mathbb{Z}_p`, and it has pure dimension $`1` but
+not pure dimension $`0`. It is regular, as $`\mathbb{Z}_p` is a discrete valuation ring, and its
+unique point is closed.
 -/
 
 public section
@@ -60,7 +62,7 @@ example : (ofSpf ℤ_[p]).IsRegular := inferInstance
 
 example : (ofSpf ℤ_[p]).IsCohenMacaulay := inferInstance
 
-/-- Every point of `Spf ℤ_[p]` is the maximal ideal `(p)`. -/
+/-- Every point of {lean}`Spf ℤ_[p]` is the maximal ideal $`(p)`. -/
 theorem asIdeal_eq_maximalIdeal (x : Spf.carrier ℤ_[p]) :
     (x : PrimeSpectrum ℤ_[p]).asIdeal = maximalIdeal ℤ_[p] :=
   ((maximalIdeal.isMaximal _).eq_of_le (x : PrimeSpectrum ℤ_[p]).isPrime.ne_top

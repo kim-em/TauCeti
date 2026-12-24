@@ -7,11 +7,13 @@ module
 
 import TauCeti.Analysis.Complex.Polydisc.Division
 
+set_option doc.verso true
+
 /-!
 # Checks for one-coordinate polydisc bounds
 
-The function `z ↦ z 0 ^ 2` attains the pure-power bound when the large and small radii are
-`2` and `1`. A shifted root tests the general product bound, and a vector-valued example checks
+The function $`z \mapsto z 0^2` attains the pure-power bound when the large and small radii are
+$`2` and $`1`. A shifted root tests the general product bound, and a vector-valued example checks
 that the estimates apply to normed spaces rather than only to scalar-valued functions.
 The maximum principle also includes the radius-zero case.
 -/

@@ -7,23 +7,26 @@ module
 
 import TauCeti.Analysis.Optimization.Online.Euclidean
 
+set_option doc.verso true
+
 /-!
 # Follow the regularized leader and mirror descent on a square
 
-On the square `[-1, 1] ^ 2` of `EuclideanSpace ℝ (Fin 2)`, with the Euclidean regularizer
-`‖·‖ ^ 2 / 2`, the step `η = 1` and the linear losses `⟪v 0, ·⟫ = ⟪(2, 1/2), ·⟫` and
-`⟪v 1, ·⟫ = ⟪(-1, 0), ·⟫`:
+On the square $`[-1, 1]^2` of {lean}`EuclideanSpace ℝ (Fin 2)`, with the Euclidean regularizer
+$`\|\cdot\|^2 / 2`, the step $`\eta = 1` and the linear losses
+$`\langle v(0), \cdot \rangle = \langle (2, 1/2), \cdot \rangle` and
+$`\langle v(1), \cdot \rangle = \langle (-1, 0), \cdot \rangle`:
 
-* follow the regularized leader plays the clippings of `-(v 0)` and `-(v 0 + v 1)`, so
-  `x 1 = (-1, -1/2)` and `x 2 = (-1, -1/2)`;
-* mirror descent from `x 0 = 0` takes projected gradient steps, so `x 1 = (-1, -1/2)` and
-  `x 2` is the clipping of `x 1 - v 1 = (0, -1/2)`.
+* follow the regularized leader plays the clippings of $`-v(0)` and $`-(v(0) + v(1))`, so
+  $`x(1) = (-1, -1/2)` and $`x(2) = (-1, -1/2)`;
+* mirror descent from $`x(0) = 0` takes projected gradient steps, so $`x(1) = (-1, -1/2)` and
+  $`x(2)` is the clipping of $`x(1) - v(1) = (0, -1/2)`.
 
 The two methods agree after one round and differ after two. Follow the regularized leader
-projects only the accumulated gradient steps: the first coordinate of `-(v 0)` is `-2`, outside
-the square, and this overshoot is kept in the sum, so `-(v 0 + v 1) = (-1, -1/2)` is still on the
+projects only the accumulated gradient steps: the first coordinate of $`-v(0)` is $`-2`, outside
+the square, and this overshoot is kept in the sum, so $`-(v(0) + v(1)) = (-1, -1/2)` is still on the
 boundary. Mirror descent projects after every step, so its second step starts from the clipped
-point `x 1 = (-1, -1/2)` and moves the first coordinate to `0`.
+point $`x(1) = (-1, -1/2)` and moves the first coordinate to $`0`.
 -/
 
 open TauCeti TauCeti.OnlineConvexOptimization Set Finset

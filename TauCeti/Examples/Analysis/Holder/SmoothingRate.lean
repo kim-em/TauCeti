@@ -9,28 +9,36 @@ public import Mathlib.Analysis.Convolution
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
 import Mathlib.MeasureTheory.Measure.Haar.Unique
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Smoothing `ψ(x) |x|^s` at `0`
+# Smoothing $`\psi(x) |x|^s` at $`0`
 
-For `0 < s ≤ 1`, smoothing a `C^s` function `u` by convolution with a mollifier rescaled to
-width `ε` gives the uniform bound `sup ‖u - u ⋆ ρ_ε‖ ≤ C ε^s ‖u‖_{C^s}`; for larger `s` a
-mollifier without vanishing moments only gives a lower power of `ε`. This file computes the value
-at `0` of the standard example showing that the exponent `s` is sharp for `0 < s ≤ 1`. On `ℝ`,
-let `u(x) = ψ(x) |x|^s` with `ψ` equal to one on `[-δ, δ]`, and let `ρ` vanish outside `[-1, 1]`,
-with rescaling `ρ_ε(x) = ε⁻¹ ρ(x / ε)` (`Examples.SmoothingRate.rescale`). For `0 < ε ≤ δ`,
+For $`0 < s \le 1`, smoothing a $`C^s` function $`u` by convolution with a mollifier rescaled to
+width $`\varepsilon` gives the uniform bound
+$`\sup \|u - u \star \rho_\varepsilon\| \le C \varepsilon^s \|u\|_{C^s}`; for larger $`s` a
+mollifier without vanishing moments only gives a lower power of $`\varepsilon`. This file computes
+the value at $`0` of the standard example showing that the exponent $`s` is sharp for
+$`0 < s \le 1`. On $`\mathbb{R}`, let $`u(x) = \psi(x) |x|^s` with $`\psi` equal to one on
+$`[-\delta, \delta]`, and let $`\rho` vanish outside $`[-1, 1]`, with rescaling
+$`\rho_{\varepsilon}(x) = \varepsilon^{-1} \rho(x / \varepsilon)`
+({forward (full := TauCeti.Examples.SmoothingRate.rescale)}`Examples.SmoothingRate.rescale`). For
+$`0 < \varepsilon \le \delta`,
 
-`(u ⋆ ρ_ε)(0) = ε^s ∫ |z|^s ρ(z) dz`
+$`(u \star \rho_\varepsilon)(0) = \varepsilon^s \int |z|^s \rho(z) \, dz`
 
-(`Examples.SmoothingRate.convolution_rescale_zero`), while `u(0) = 0` for `s > 0`. So
-`|(u ⋆ ρ_ε)(0) - u(0)| = ε^s |∫ |z|^s ρ(z) dz|`
-(`Examples.SmoothingRate.abs_convolution_rescale_zero_sub`). No evenness, smoothness or
-integrability of `ρ` is assumed.
+({forward (full := TauCeti.Examples.SmoothingRate.convolution_rescale_zero)}`Examples.SmoothingRate.convolution_rescale_zero`),
+while $`u(0) = 0` for $`s > 0`. So
+$`|(u \star \rho_\varepsilon)(0) - u(0)| = \varepsilon^s \left|\int |z|^s \rho(z) \, dz\right|`
+({forward (full := TauCeti.Examples.SmoothingRate.abs_convolution_rescale_zero_sub)}`Examples.SmoothingRate.abs_convolution_rescale_zero_sub`).
+No evenness, smoothness or integrability of $`\rho` is assumed.
 
-For `0 < s ≤ 1`, together with the facts that `u` is `C^s` for smooth compactly supported `ψ`,
-and that `∫ |z|^s ρ(z) dz ≠ 0` (for instance for a nonnegative integrable `ρ` that is not zero
-almost everywhere), this shows the exponent `s` in the bound cannot be improved; those two facts
-are not proved here.
+For $`0 < s \le 1`, together with the facts that $`u` is $`C^s` for smooth compactly supported
+$`\psi`, and that $`\int |z|^s \rho(z) \, dz \ne 0` (for instance for a nonnegative integrable
+$`\rho` that is not zero almost everywhere), this shows the exponent $`s` in the bound cannot be
+improved; those two facts are not proved here.
 -/
 
 public section
@@ -40,16 +48,19 @@ open scoped Convolution
 
 namespace TauCeti.Examples.SmoothingRate
 
-/-- The rescaled mollifier `ρ_ε(x) = ε⁻¹ ρ(ε⁻¹ x)` on the line. -/
+/-- The rescaled mollifier $`\rho_{\varepsilon}(x) = \varepsilon^{-1} \rho(\varepsilon^{-1} x)` on
+the line. -/
 noncomputable def rescale (ρ : ℝ → ℝ) (ε : ℝ) (x : ℝ) : ℝ :=
   ε⁻¹ * ρ (ε⁻¹ * x)
 
-/-- Unfolding lemma for `rescale`. -/
+/-- Unfolding lemma for {name}`rescale`. -/
 @[simp]
 theorem rescale_apply (ρ : ℝ → ℝ) (ε x : ℝ) : rescale ρ ε x = ε⁻¹ * ρ (ε⁻¹ * x) := (rfl)
 
-/-- **The value at `0` of a smoothed power.** For `u(x) = ψ(x) |x|^s` with `ψ = 1` on `[-δ, δ]`
-and `ρ` vanishing outside `[-1, 1]`, `(u ⋆ ρ_ε)(0) = ε^s ∫ |z|^s ρ(z) dz` for `0 < ε ≤ δ`. -/
+/-- *The value at $`0` of a smoothed power.* For $`u(x) = \psi(x) |x|^s` with $`\psi = 1` on
+$`[-\delta, \delta]` and {lean}`ρ` vanishing outside $`[-1, 1]`,
+$`(u \star \rho_\varepsilon)(0) = \varepsilon^s \int |z|^s \rho(z) \, dz` for
+$`0 < \varepsilon \le \delta`. -/
 theorem convolution_rescale_zero {ψ ρ : ℝ → ℝ} {s δ ε : ℝ} (hψ : ∀ x, |x| ≤ δ → ψ x = 1)
     (hρ : ∀ z, 1 < |z| → ρ z = 0) (hε : 0 < ε) (hεδ : ε ≤ δ) :
     ((fun x ↦ ψ x * |x| ^ s) ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] rescale ρ ε) 0 =
@@ -76,8 +87,9 @@ theorem convolution_rescale_zero {ψ ρ : ℝ → ℝ} {s δ ε : ℝ} (hψ : �
   rw [integral_const_mul, ← integral_neg_eq_self]
   simp
 
-/-- **The smoothing error of a power at `0`.** For `s > 0`, `u(x) = ψ(x) |x|^s` vanishes at `0`
-and its smoothing at width `ε ≤ δ` differs from it at `0` by exactly `ε^s |∫ |z|^s ρ(z) dz|`. -/
+/-- *The smoothing error of a power at $`0`.* For $`s > 0`, $`u(x) = \psi(x) |x|^s` vanishes at $`0`
+and its smoothing at width $`\varepsilon \le \delta` differs from it at $`0` by exactly
+$`\varepsilon^s \left|\int |z|^s \rho(z) \, dz\right|`. -/
 theorem abs_convolution_rescale_zero_sub {ψ ρ : ℝ → ℝ} {s δ ε : ℝ} (hs : 0 < s)
     (hψ : ∀ x, |x| ≤ δ → ψ x = 1) (hρ : ∀ z, 1 < |z| → ρ z = 0) (hε : 0 < ε) (hεδ : ε ≤ δ) :
     |((fun x ↦ ψ x * |x| ^ s) ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] rescale ρ ε) 0 -

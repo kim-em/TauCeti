@@ -7,15 +7,19 @@ module
 
 public import TauCeti.AlgebraicGeometry.Stack.ActionQuotient
 public import TauCeti.CategoryTheory.Sites.Descent.Action.Quotient.Cartesian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `pt ×_{BG} pt = G` on the big fppf site
+# $`\mathrm{pt} \times_{BG} \mathrm{pt} = G` on the big fppf site
 
-For a group object `G` of the big fppf site of a scheme `S`, let `BG = [S/G]` be the fppf quotient
-of the trivial action of `G` on the terminal object `S`. Over every `S`-scheme `T`, the fibre of
-the 2-fibre product `S ×_{BG} S` of the projection `S ⟶ BG` with itself is the discrete category
-on the `S`-morphisms `T ⟶ G` (`TauCeti.ClassifyingFiberProductExample.fiberEquivalence`): an
-instance of `CategoryTheory.ModObj.actionQuotient.twoFiberProductFiberEquivalenceOfUnique`.
+For a group object $`G` of the big fppf site of a scheme $`S`, let $`BG = [S/G]` be the fppf
+quotient of the trivial action of $`G` on the terminal object $`S`. Over every $`S`-scheme $`T`, the
+fibre of the 2-fibre product $`S \times_{BG} S` of the projection $`S \longrightarrow BG` with
+itself is the discrete category on the $`S`-morphisms $`T \longrightarrow G`
+({forward}`TauCeti.ClassifyingFiberProductExample.fiberEquivalence`): an instance of
+{name}`CategoryTheory.ModObj.actionQuotient.twoFiberProductFiberEquivalenceOfUnique`.
 -/
 
 public noncomputable section
@@ -30,9 +34,10 @@ variable {S : Scheme.{u}} (G : Over S) [GrpObj G]
 
 attribute [local instance] ModObj.trivialAction
 
-/-- **`pt ×_{BG} pt = G`, fibrewise, on the big fppf site.** For a group object `G` over `S` and
-an `S`-scheme `T`, the fibre over `T` of the 2-fibre product of `S ⟶ [S/G]` with itself is the
-discrete category on the `S`-morphisms `T ⟶ G`. -/
+/-- *$`\mathrm{pt} \times_{BG} \mathrm{pt} = G`, fibrewise, on the big fppf site.* For a group
+object {lean}`G` over {lean}`S` and an {lean}`S`-scheme {lean}`T`, the fibre over {lean}`T` of the
+2-fibre product of $`S \longrightarrow [S/G]` with itself is the discrete category on the
+{lean}`S`-morphisms $`T \longrightarrow G`. -/
 def fiberEquivalence (T : Over S) :
     Discrete (T ⟶ G) ≌ ModObj.actionQuotient.TwoFiberProductFiber
       (Scheme.fppfTopology.over S) (G := G) (X := 𝟙_ (Over S)) T :=

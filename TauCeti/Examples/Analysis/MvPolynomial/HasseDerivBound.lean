@@ -10,15 +10,17 @@ import TauCeti.Analysis.MvPolynomial.HasseDerivBound
 import TauCeti.Examples.Analysis.Polynomial.HasseDerivBound
 import TauCeti.RingTheory.MvPolynomial.Abv.Taylor
 
+set_option doc.verso true
+
 /-!
 # Examples of bounds on evaluated multivariate Hasse derivatives
 
-For `F = Z W` the product-binomial bound on `∂_Z^[1] F (2, 3) = 3` is
-`choose 1 1 · 2⁰ · 3¹ = 3`, an equality.
+For $`F = Z W` the product-binomial bound on $`\partial_Z^{[1]} F(2, 3) = 3` is
+$`\binom{1}{1} \cdot 2^0 \cdot 3^1 = 3`, an equality.
 
-The bound of `AbsoluteValue.apply_eval_hasseDeriv_le` on `1 + Z + Z²` in `MvPolynomial (Fin 1) ℂ`
-at `1`, with partial degree bound `L = 2` and coefficient bound `B = 1`, is
-`1 · 3 · (2 · 1)² = 12`, the same as the coarse univariate bound.
+The bound of {name}`AbsoluteValue.apply_eval_hasseDeriv_le` on $`1 + Z + Z^2` in
+{lean}`MvPolynomial (Fin 1) ℂ` at $`1`, with partial degree bound $`L = 2` and coefficient bound
+$`B = 1`, is $`1 \cdot 3 \cdot (2 \cdot 1)^2 = 12`, the same as the coarse univariate bound.
 -/
 
 open Finset

@@ -7,14 +7,17 @@ module
 
 public import TauCeti.Algebra.Cluster.LatticeSeed
 
+set_option doc.verso true
+
 /-!
 # Signed mutation of lattice seeds in the determinant lattice
 
-On `N = N_uf = N° = ℤ²` with the determinant form `{x, y} = x₀ y₁ - x₁ y₀`, the family
-`e₁ = e₂ = (1, 0)` is a lattice seed although it is neither independent nor spanning, and
-positive mutation at the first label gives `(-e₁, e₂)`. For the standard basis with unit
-weights, positive mutation at the first label fixes the second vector, and a second positive
-mutation sends it to `e₂ - e₁`, its image under the transvection `n ↦ n + {n, e₁} e₁`.
+On $`N = N_{\mathrm{uf}} = N^\circ = \mathbb{Z}^2` with the determinant form
+$`\{x, y\} = x_0 y_1 - x_1 y_0`, the family $`e_1 = e_2 = (1, 0)` is a lattice seed although it is
+neither independent nor spanning, and positive mutation at the first label gives $`(-e_1, e_2)`. For
+the standard basis with unit weights, positive mutation at the first label fixes the second vector,
+and a second positive mutation sends it to $`e_2 - e_1`, its image under the transvection
+$`n \mapsto n + \{n, e_1\} e_1`.
 -/
 
 public section
@@ -25,7 +28,8 @@ namespace TauCeti.Examples
 
 open SkewLatticeDatum
 
-/-- The determinant form `{x, y} = x₀ y₁ - x₁ y₀` on `ℤ²`, with rational values. -/
+/-- The determinant form $`\{x, y\} = x_0 y_1 - x_1 y_0` on $`\mathbb{Z}^2`, with rational values.
+-/
 def determinantForm : (Fin 2 → ℤ) →ₗ[ℤ] (Fin 2 → ℤ) →ₗ[ℤ] ℚ :=
   LinearMap.mk₂ ℤ (fun x y ↦ ((x 0 * y 1 - x 1 * y 0 : ℤ) : ℚ))
     (fun x₁ x₂ y ↦ by simp only [Pi.add_apply, Int.cast_add, Int.cast_sub, Int.cast_mul]; ring)
@@ -33,7 +37,8 @@ def determinantForm : (Fin 2 → ℤ) →ₗ[ℤ] (Fin 2 → ℤ) →ₗ[ℤ] �
     (fun x y₁ y₂ ↦ by simp only [Pi.add_apply, Int.cast_add, Int.cast_sub, Int.cast_mul]; ring)
     (fun c x y ↦ by simp only [Pi.smul_apply, smul_eq_mul, Int.cast_sub, Int.cast_mul]; ring)
 
-/-- The determinant skew lattice datum on `ℤ²`: `N_uf = N° = ℤ²` and `{x, y} = x₀ y₁ - x₁ y₀`. -/
+/-- The determinant skew lattice datum on $`\mathbb{Z}^2`:
+$`N_{\mathrm{uf}} = N^\circ = \mathbb{Z}^2` and $`\{x, y\} = x_0 y_1 - x_1 y_0`. -/
 def determinantDatum : SkewLatticeDatum (Fin 2 → ℤ) where
   unfrozen := ⊤
   unfrozen_saturated := ClosureOperator.isClosed_top _
@@ -48,21 +53,21 @@ def determinantDatum : SkewLatticeDatum (Fin 2 → ℤ) where
   form_unfrozen_dualSublattice_den_eq_one _ _ := Rat.den_intCast _
   form_unfrozen_inf_dualSublattice_den_eq_one _ _ _ := Rat.den_intCast _
 
-/-- The repeated family `e₁ = e₂ = (1, 0)` with unit weights. -/
+/-- The repeated family $`e_1 = e_2 = (1, 0)` with unit weights. -/
 def repeatedSeed : determinantDatum.LatticeSeed (Fin 2) where
   vec _ := ⟨Pi.single 0 1, Submodule.mem_top⟩
   weight _ := 1
   weight_pos _ := Nat.one_pos
   weight_smul_mem _ := Submodule.mem_top
 
-/-- The standard basis `e₁ = (1, 0)`, `e₂ = (0, 1)` with unit weights. -/
+/-- The standard basis $`e_1 = (1, 0)`, $`e_2 = (0, 1)` with unit weights. -/
 def basisSeed : determinantDatum.LatticeSeed (Fin 2) where
   vec i := ⟨Pi.single i 1, Submodule.mem_top⟩
   weight _ := 1
   weight_pos _ := Nat.one_pos
   weight_smul_mem _ := Submodule.mem_top
 
-/-- Positive mutation of the repeated family at the first label gives `(-e₁, e₂)`. -/
+/-- Positive mutation of the repeated family at the first label gives $`(-e_1, e_2)`. -/
 theorem repeatedSeed_mutation :
     ((repeatedSeed.mutation 0 1).vec 0 : Fin 2 → ℤ) = -Pi.single 0 1 ∧
       ((repeatedSeed.mutation 0 1).vec 1 : Fin 2 → ℤ) = Pi.single 0 1 := by
@@ -72,7 +77,7 @@ theorem repeatedSeed_mutation :
   rw [LatticeSeed.mutation_vec_of_ne _ _ _ (by decide), h]
   simp [repeatedSeed]
 
-/-- Positive mutation of the standard basis at the first label fixes `e₂`. -/
+/-- Positive mutation of the standard basis at the first label fixes $`e_2`. -/
 theorem basisSeed_mutation_vec_one :
     ((basisSeed.mutation 0 1).vec 1 : Fin 2 → ℤ) = Pi.single 1 1 := by
   have h : basisSeed.exchangeMatrix 1 0 = -1 :=
@@ -80,8 +85,8 @@ theorem basisSeed_mutation_vec_one :
   rw [LatticeSeed.mutation_vec_of_ne _ _ _ (by decide), h]
   simp [basisSeed]
 
-/-- A second positive mutation of the standard basis at the first label sends `e₂` to
-`e₂ - e₁`. -/
+/-- A second positive mutation of the standard basis at the first label sends $`e_2` to
+$`e_2 - e_1`. -/
 theorem basisSeed_mutation_mutation_vec_one :
     (((basisSeed.mutation 0 1).mutation 0 1).vec 1 : Fin 2 → ℤ) =
       Pi.single 1 1 - Pi.single 0 1 := by

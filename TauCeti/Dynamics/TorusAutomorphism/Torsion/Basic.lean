@@ -21,10 +21,10 @@ set_option doc.verso true
 /-!
 # Torsion labels of the periodic points of a linear map of a torus
 
-Let $`A` be a square integer matrix acting on the torus `ι → AddCircle p`, for $`p \ne 0` in a
-topological field $`K` of characteristic zero (for instance $`K = \mathbb{R}`), and let $`n \ge 1`
-with $`\det (1 - A^n) \ne 0`. The points of period $`n` of $`x \mapsto A x` are the kernel of the
-map of the torus induced by $`1 - A^n`, a finite group identified with
+Let $`A` be a square integer matrix acting on the torus $`\iota \to \operatorname{AddCircle}(p)`,
+for $`p \ne 0` in a topological field $`K` of characteristic zero (for instance $`K = \mathbb{R}`),
+and let $`n \ge 1` with $`\det (1 - A^n) \ne 0`. The points of period $`n` of $`x \mapsto A x` are
+the kernel of the map of the torus induced by $`1 - A^n`, a finite group identified with
 $`\mathbb{Z}^i / (1 - A^n) \mathbb{Z}^i` ({name}`Matrix.quotientRangeEquivKerSmulVecHom`): the point
 $`[t]` with $`(1 - A^n) t = p v` corresponds to the class of the integer vector $`v`.
 
@@ -33,23 +33,25 @@ $`(1 - A) \mathbb{Z}^i` ({name}`Matrix.range_mulVecLin_one_sub_pow_le`), so $`v`
 class in the finite group $`T = \mathbb{Z}^i / (1 - A) \mathbb{Z}^i`. This class is the *torsion
 label* of the periodic point ({forward}`Matrix.torsionLabel`), characterized by $`\tau_n [t] = [v]`
 whenever $`(1 - A^n) t = p v` ({forward}`Matrix.torsionLabel_coe_pi`). For the mapping torus $`Y_A`
-of a linear automorphism $`A` of the torus, $`T` is the cokernel of `1 - A_*` on $`H_1` of the
-fibre, which is the torsion subgroup of `H₁(Y_A; ℤ)` (`TauCeti.MappingTorus.wangCokernelEquiv`,
-`TauCeti.MappingTorus.torsion_homology_eq_range_homologyMap_fibreInclusionChainMap`). Lifting the
-closed orbit through $`[t]` to the universal cover of the fibre, it closes up after $`n` turns at
-the translate of $`t` by the integer vector $`(A^n - 1) t / p = -v`, so up to sign $`\tau_n [t]` is
-the torsion part of its homology class relative to the orbit through $`0`. That identification of
-homology classes is
-`TauCeti.SmoothMappingTorus.closedOrbitHomologyClass_sub_closedOrbitHomologyClass_zero`, and in the
-coordinates `H₁(Y_A; ℤ) ≃ T × ℤ` the class of the closed orbit is $`(\tau_n [t], n)`
-(`TauCeti.SmoothMappingTorus.closedOrbitHomologyClass_eq_torsionPeriodClassHom`); this file records
-the algebra of the labels.
+of a linear automorphism $`A` of the torus, $`T` is the cokernel of $`1 - A_*` on $`H_1` of the
+fibre, which is the torsion subgroup of $`H_1(Y_A; \mathbb{Z})`
+({name (scope := "TauCeti.AlgebraicTopology.Singular.MappingTorus.Wang")}`TauCeti.MappingTorus.wangCokernelEquiv`,
+{name (scope := "TauCeti.AlgebraicTopology.Singular.MappingTorus.Torsion")}`TauCeti.MappingTorus.torsion_homology_eq_range_homologyMap_fibreInclusionChainMap`).
+Lifting the closed orbit through $`[t]` to the universal cover of the fibre, it closes up after $`n`
+turns at the translate of $`t` by the integer vector $`(A^n - 1) t / p = -v`, so up to sign
+$`\tau_n [t]` is the torsion part of its homology class relative to the orbit through $`0`. That
+identification of homology classes is
+{name (scope := "TauCeti.Geometry.Manifold.Instances.MappingTorus.ClosedOrbit.TorsionLabel.Torus")}`TauCeti.SmoothMappingTorus.closedOrbitHomologyClass_sub_closedOrbitHomologyClass_zero`,
+and in the coordinates $`H_1(Y_A; \mathbb{Z}) \simeq T \times \mathbb{Z}` the class of the closed
+orbit is $`(\tau_n [t], n)`
+({name (scope := "TauCeti.Geometry.Manifold.Instances.MappingTorus.ClosedOrbit.TorsionLabel.Torus")}`TauCeti.SmoothMappingTorus.closedOrbitHomologyClass_eq_torsionPeriodClassHom`);
+this file records the algebra of the labels.
 
 * *Labels are constant along orbits.* The map $`x \mapsto A x` preserves the points of period $`n`,
-  and `τₙ (A x) = τₙ x` ({forward}`Matrix.torsionLabel_smulVecHom`): the class of `A v` is that of
-  $`v`, since `A v - v = -(1 - A) v` ({name}`Matrix.mk_mulVec_quotient_range_one_sub`). So every
-  periodic orbit carries a single label.
-* *Covers multiply labels.* A point of period $`n` has period `k n`, and its label there is $`k`
+  and $`\tau_n(A x) = \tau_n(x)` ({forward}`Matrix.torsionLabel_smulVecHom`): the class of $`A v` is
+  that of $`v`, since $`A v - v = -(1 - A) v` ({name}`Matrix.mk_mulVec_quotient_range_one_sub`). So
+  every periodic orbit carries a single label.
+* *Covers multiply labels.* A point of period $`n` has period $`k n`, and its label there is $`k`
   times its label at period $`n` ({forward}`Matrix.torsionLabel_mul`), because
   $`1 - A^{nk} = (1 + A^n + \cdots + A^{n(k-1)}) (1 - A^n)` and each power of $`A` acts trivially on
   $`T`. This matches the class of a closed orbit traversed $`k` times.
@@ -64,12 +66,13 @@ the algebra of the labels.
 
 For $`A \in \operatorname{GL}(\iota, \mathbb{Z})` all points of period $`n` have the same Lefschetz
 sign $`\operatorname{sgn} \det (1 - A^n)`
-(`AddCircle.det_id_sub_fixedPointDerivative_generalLinearGroup_smul`), so the signed count of the
-points of period $`n` with a given torsion label is
+({name (scope := "TauCeti.Dynamics.TorusAutomorphism")}`AddCircle.det_id_sub_fixedPointDerivative_generalLinearGroup_smul`),
+so the signed count of the points of period $`n` with a given torsion label is
 $`\operatorname{sgn} \det (1 - A^n) |\det (1 + A + \cdots + A^{n-1})|`, the same for every label.
-Keeping the torsion labels separate thus refines the signed count $`\det (1 - A^n)` (`AddCircle.`
-`finsum_sign_det_id_sub_fixedPointDerivative_iterate_generalLinearGroup_smul`) by the uniform
-distribution over $`T`. For Arnold's cat map, $`\det (1 - A) = -1` and $`T` is trivial.
+Keeping the torsion labels separate thus refines the signed count $`\det (1 - A^n)` (see
+{name (scope := "TauCeti.Dynamics.TorusAutomorphism")}`AddCircle.finsum_sign_det_id_sub_fixedPointDerivative_iterate_generalLinearGroup_smul`)
+by the uniform distribution over $`T`. For Arnold's cat map, $`\det (1 - A) = -1` and $`T` is
+trivial.
 
 ## Main definitions
 
@@ -81,7 +84,7 @@ distribution over $`T`. For Arnold's cat map, $`\det (1 - A) = -1` and $`T` is t
 * {forward}`Matrix.torsionLabel_coe_pi`: $`\tau_n [t] = [v]` when $`(1 - A^n) t = p v`.
 * {forward}`Matrix.torsionLabel_smulVecHom`, {forward}`Matrix.torsionLabel_iterate_smulVecHom`: the
   label is constant along orbits.
-* {forward}`Matrix.torsionLabel_mul`: the label at period `k n` is $`k` times the label at period
+* {forward}`Matrix.torsionLabel_mul`: the label at period $`k n` is $`k` times the label at period
   $`n`.
 * {forward}`Matrix.torsionLabel_surjective`: every torsion class is a label.
 * {forward}`Matrix.natCard_ker_torsionLabel`: the label $`0` is carried by
@@ -160,7 +163,7 @@ theorem torsionLabel_surjective (A : Matrix ι ι ℤ) (n : ℕ) (hn : (1 - A ^ 
   rintro ⟨v⟩
   exact ⟨_, torsionLabel_quotientRangeEquivKerSmulVecHom A n hn hp v⟩
 
-/-- *Torsion labels are constant along orbits.* The point `A x` has the same torsion label as
+/-- *Torsion labels are constant along orbits.* The point $`A x` has the same torsion label as
 the point {lean}`x` of period {lean}`n`. -/
 theorem torsionLabel_smulVecHom (A : Matrix ι ι ℤ) (n : ℕ) (hn : (1 - A ^ n).det ≠ 0)
     (hp : p ≠ 0)
@@ -198,7 +201,7 @@ theorem torsionLabel_iterate_smulVecHom (A : Matrix ι ι ℤ) (n : ℕ) (hn : (
     exact Function.iterate_succ_apply _ _ _
 
 /-- *Covers multiply torsion labels.* The torsion label of a point of period {lean}`n`, regarded as
-a point of period `n k`, is {lean}`k` times its torsion label at period {lean}`n`. Here
+a point of period {lean}`n * k`, is {lean}`k` times its torsion label at period {lean}`n`. Here
 $`\det (1 - A^n) \ne 0` follows from $`\det (1 - A^{nk}) \ne 0`, since $`\det (1 - A^n)` divides
 $`\det (1 - A^{nk})`. -/
 theorem torsionLabel_mul (A : Matrix ι ι ℤ) (n k : ℕ) (hnk : (1 - A ^ (n * k)).det ≠ 0)

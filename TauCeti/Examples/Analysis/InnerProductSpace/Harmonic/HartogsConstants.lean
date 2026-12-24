@@ -6,40 +6,46 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.InnerProductSpace.Harmonic.Superharmonic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Hartogs' dichotomy needs a subsequence: the constants `0, 1, 0, 2, 0, 3, …`
+# Hartogs' dichotomy needs a subsequence: the constants $`0, 1, 0, 2, 0, 3, \ldots`
 
-Hartogs' dichotomy (`TauCeti.forall_eventually_lt_or_exists_strictMono_ballMean_le`) says that
-superharmonic functions `s k` on a connected open set `Ω`, locally uniformly bounded below,
-either tend to `⊤` locally uniformly or have a *subsequence* whose ball means are locally
-bounded above. This file checks on the simplest example that the passage to a subsequence cannot
-be avoided.
+Hartogs' dichotomy
+({name (scope := "TauCeti.Analysis.InnerProductSpace.Harmonic.Hartogs")}`TauCeti.forall_eventually_lt_or_exists_strictMono_ballMean_le`)
+says that superharmonic functions $`s(k)` on a connected open set $`\Omega`, locally uniformly
+bounded below, either tend to {lean}`(⊤ : EReal)` locally uniformly or have a _subsequence_ whose
+ball means are locally bounded above. This file checks on the simplest example that the passage to a
+subsequence cannot be avoided.
 
-Let `s k` be the constant `0` for even `k` and the constant `(k + 1) / 2` for odd `k`, so that the
-sequence of constants is `0, 1, 0, 2, 0, 3, …` (`TauCeti.Examples.HartogsConstants.constant`).
-Each `s k` is superharmonic on every set (`TauCeti.isSuperharmonicOn_const`) and the family is
-bounded below by `0` (`TauCeti.Examples.HartogsConstants.constant_nonneg`), so the dichotomy
-applies. On any ball of positive radius:
+Let $`s(k)` be the constant $`0` for even $`k` and the constant $`(k + 1) / 2` for odd $`k`, so that
+the sequence of constants is $`0, 1, 0, 2, 0, 3, \ldots`
+({forward}`TauCeti.Examples.HartogsConstants.constant`). Each $`s(k)` is superharmonic on every set
+({name}`TauCeti.isSuperharmonicOn_const`) and the family is bounded below by $`0`
+({forward}`TauCeti.Examples.HartogsConstants.constant_nonneg`), so the dichotomy applies. On any
+ball of positive radius:
 
-* the means of `s k` are the constants themselves, so they do not tend to `⊤`
-  (`TauCeti.Examples.HartogsConstants.not_tendsto_ballMean_top`) and are not eventually bounded
-  above (`TauCeti.Examples.HartogsConstants.not_exists_eventually_ballMean_le`);
-* the sequence does not tend to `⊤` locally uniformly on any nonempty set, which is the failure
-  of the first alternative (`TauCeti.Examples.HartogsConstants.not_forall_eventually_lt`);
-* the subsequence of zeros `s (2 j) = 0` has locally bounded means, which is the second
-  alternative with the subsequence `j ↦ 2 j`
-  (`TauCeti.Examples.HartogsConstants.exists_strictMono_ballMean_le`).
+* the means of $`s(k)` are the constants themselves, so they do not tend to {lean}`(⊤ : EReal)`
+  ({forward}`TauCeti.Examples.HartogsConstants.not_tendsto_ballMean_top`) and are not eventually
+  bounded above ({forward}`TauCeti.Examples.HartogsConstants.not_exists_eventually_ballMean_le`);
+* the sequence does not tend to {lean}`(⊤ : EReal)` locally uniformly on any nonempty set, which is
+  the failure of the first alternative
+  ({forward}`TauCeti.Examples.HartogsConstants.not_forall_eventually_lt`);
+* the subsequence of zeros $`s(2 j) = 0` has locally bounded means, which is the second
+  alternative with the subsequence $`j \mapsto 2 j`
+  ({forward}`TauCeti.Examples.HartogsConstants.exists_strictMono_ballMean_le`).
 
-In the sign convention of subharmonic functions `u = -s`, these are the constants
-`0, -1, 0, -2, 0, -3, …`, whose means neither tend to `-∞` nor stay bounded below, while the
-subsequence of zeros converges. The statements hold for any open set, in particular for the
-unit disc of `ℂ`.
+In the sign convention of subharmonic functions $`u = -s`, these are the constants
+$`0, -1, 0, -2, 0, -3, \ldots`, whose means neither tend to $`-\infty` nor stay bounded below, while
+the subsequence of zeros converges. The statements hold for any open set, in particular for the unit
+disc of $`\mathbb{C}`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, Theorem 4.1.9.
-* J.-P. Demailly, *Complex Analytic and Differential Geometry*, Chapter I, Proposition 4.21.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, Theorem 4.1.9.
+* J.-P. Demailly, _Complex Analytic and Differential Geometry_, Chapter I, Proposition 4.21.
 -/
 
 public section
@@ -48,7 +54,8 @@ namespace TauCeti.Examples.HartogsConstants
 
 open MeasureTheory Metric Set Filter Topology
 
-/-- The constants `0, 1, 0, 2, 0, 3, …`: zero at even indices, `(k + 1) / 2` at odd `k`. -/
+/-- The constants $`0, 1, 0, 2, 0, 3, \ldots`: zero at even indices, $`(k + 1) / 2` at odd
+{lean}`k`. -/
 def constant (k : ℕ) : ℝ := if Even k then 0 else ((k + 1) / 2 : ℕ)
 
 @[simp]
@@ -80,7 +87,8 @@ theorem frequently_lt_constant (C : ℝ) : ∃ᶠ k in atTop, C < constant k := 
 variable {E : Type*} [MetricSpace E] [ProperSpace E] [MeasurableSpace E] [OpensMeasurableSpace E]
   {μ : Measure E} [IsFiniteMeasureOnCompacts μ] [μ.IsOpenPosMeasure] {Ω : Set E} {x : E} {r : ℝ}
 
-/-- Along the whole sequence the ball means do not tend to `⊤`: infinitely many vanish. -/
+/-- Along the whole sequence the ball means do not tend to {lean}`(⊤ : EReal)`: infinitely many
+vanish. -/
 theorem not_tendsto_ballMean_top (hr : 0 < r) :
     ¬ Tendsto (fun k ↦ ballMean (fun _ ↦ (constant k : EReal)) x r μ) atTop (𝓝 ⊤) := by
   intro h
@@ -100,7 +108,7 @@ theorem not_exists_eventually_ballMean_le (hr : 0 < r) :
 
 omit [ProperSpace E] [MeasurableSpace E] [OpensMeasurableSpace E] in
 /-- The first alternative of Hartogs' dichotomy fails on every nonempty set: the sequence
-does not tend to `⊤` uniformly on the compact set `{x}`. -/
+does not tend to {lean}`(⊤ : EReal)` uniformly on the compact set $`\{x\}`. -/
 theorem not_forall_eventually_lt (hΩ : Ω.Nonempty) :
     ¬ ∀ K ⊆ Ω, IsCompact K → ∀ M : ℝ, ∀ᶠ k in atTop, ∀ y ∈ K, (M : EReal) < constant k := by
   obtain ⟨x, hx⟩ := hΩ
@@ -111,9 +119,9 @@ theorem not_forall_eventually_lt (hΩ : Ω.Nonempty) :
   rw [hk0] at this
   exact lt_irrefl _ this
 
-/-- The second alternative of Hartogs' dichotomy holds on every open set, along the
-subsequence of zeros `j ↦ 2 j`: every point is the centre of a closed ball in `Ω` over which
-the means of the subsequence are eventually bounded above by a real constant. -/
+/-- The second alternative of Hartogs' dichotomy holds on every open set, along the subsequence of
+zeros $`j \mapsto 2 j`: every point is the centre of a closed ball in {lean}`Ω` over which the means
+of the subsequence are eventually bounded above by a real constant. -/
 theorem exists_strictMono_ballMean_le (hΩ : IsOpen Ω) :
     ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∀ x ∈ Ω, ∃ r > 0, closedBall x r ⊆ Ω ∧
       ∃ C : ℝ, ∀ᶠ j in atTop, ballMean (fun _ ↦ (constant (φ j) : EReal)) x r μ ≤ C := by

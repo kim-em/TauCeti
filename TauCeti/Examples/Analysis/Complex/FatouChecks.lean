@@ -11,6 +11,9 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 public import Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Arctan
 import TauCeti.Basic.Complex.OfRealSub
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for boundary limits of Poisson integrals on the half-plane
@@ -18,24 +21,29 @@ import TauCeti.Basic.Complex.OfRealSub
 Explicit examples of Fatou's theorem on boundary limits of Poisson integrals on the upper
 half-plane, computed directly.
 
-* *A Dirac mass.* For `ν = δ₀`, `P[δ₀](z) = Im z / (π |z|²) → 0` as `z → x` for every `x ≠ 0`,
-  without restriction on the approach, in particular nontangentially
-  (`tendsto_upperHalfPlanePoissonIntegral_dirac`,
-  `tendsto_nontangentialFilter_upperHalfPlanePoissonIntegral_dirac`), and the density `w` of the
-  absolutely continuous part of `δ₀` vanishes (`rnDeriv_dirac_ae_eq_zero`).
-* *An indicator.* For `h = 1_{[0, 1]}`, read as the measure `volume.restrict [0, 1]`,
-  `P[h](x + iy) = (arctan ((1 - x) / y) + arctan (x / y)) / π`
-  (`upperHalfPlanePoissonIntegral_volume_restrict_Icc_zero_one`). As `z → x` through the upper
-  half-plane, `P[h](z) → 1` for `0 < x < 1` and `P[h](z) → 0` for `x < 0` and for `x > 1`
-  (`tendsto_upperHalfPlanePoissonIntegral_volume_restrict_Icc_zero_one_of_mem_Ioo`,
-  `tendsto_upperHalfPlanePoissonIntegral_volume_restrict_Icc_zero_one_of_neg`,
-  `tendsto_upperHalfPlanePoissonIntegral_volume_restrict_Icc_zero_one_of_one_lt`). At the jump
-  `x = 0`, `P[h](ct + it) → 1/2 + arctan c / π` as `t → 0⁺`
-  (`tendsto_upperHalfPlanePoissonIntegral_volume_restrict_Icc_zero_one_ray`), in particular
-  `P[h](it) → 1/2` (`tendsto_upperHalfPlanePoissonIntegral_volume_restrict_Icc_zero_one_vertical`).
-  The rays with `|c| < α` are nontangential, so there is no nontangential limit at `0` for any
-  aperture `α > 0`
-  (`not_tendsto_nontangentialFilter_upperHalfPlanePoissonIntegral_volume_restrict_Icc_zero_one`).
+* _A Dirac mass._ For $`\nu = \delta_0`, $`P[\delta_0](z) = \operatorname{Im} z / (\pi |z|^2) \to 0`
+  as $`z \to x` for every $`x \ne 0`, without restriction on the approach, in particular
+  nontangentially
+  ({forward (full := TauCeti.Examples.Fatou.tendsto_upperHalfPlanePoissonIntegral_dirac)}`tendsto_upperHalfPlanePoissonIntegral_dirac`,
+  {forward (full := TauCeti.Examples.Fatou.tendsto_nontangentialFilter_upperHalfPlanePoissonIntegral_dirac)}`tendsto_nontangentialFilter_upperHalfPlanePoissonIntegral_dirac`),
+  and the density $`w` of the absolutely continuous part of $`\delta_0` vanishes
+  ({forward (full := TauCeti.Examples.Fatou.rnDeriv_dirac_ae_eq_zero)}`rnDeriv_dirac_ae_eq_zero`).
+* _An indicator._ For $`h = 1_{[0, 1]}`, read as the measure
+  {lean}`MeasureTheory.volume.restrict (Set.Icc (0 : ℝ) 1)`,
+  $`P[h](x + iy) = (\operatorname{arctan}((1 - x) / y) + \operatorname{arctan}(x / y)) / \pi`
+  ({forward (full := TauCeti.Examples.Fatou.upperHalfPlanePoissonIntegral_volume_restrict_Icc_zero_one)}`upperHalfPlanePoissonIntegral_volume_restrict_Icc_zero_one`).
+  As $`z \to x` through the upper half-plane, $`P[h](z) \to 1` for $`0 < x < 1` and $`P[h](z) \to 0`
+  for $`x < 0` and for $`x > 1`
+  ({forward (full := TauCeti.Examples.Fatou.tendsto_upperHalfPlanePoissonIntegral_volume_restrict_Icc_zero_one_of_mem_Ioo)}`tendsto_upperHalfPlanePoissonIntegral_volume_restrict_Icc_zero_one_of_mem_Ioo`,
+  {forward (full := TauCeti.Examples.Fatou.tendsto_upperHalfPlanePoissonIntegral_volume_restrict_Icc_zero_one_of_neg)}`tendsto_upperHalfPlanePoissonIntegral_volume_restrict_Icc_zero_one_of_neg`,
+  {forward (full := TauCeti.Examples.Fatou.tendsto_upperHalfPlanePoissonIntegral_volume_restrict_Icc_zero_one_of_one_lt)}`tendsto_upperHalfPlanePoissonIntegral_volume_restrict_Icc_zero_one_of_one_lt`).
+  At the jump $`x = 0`, $`P[h](ct + it) \to 1/2 + \operatorname{arctan}(c) / \pi` as $`t \to 0^+`
+  ({forward (full := TauCeti.Examples.Fatou.tendsto_upperHalfPlanePoissonIntegral_volume_restrict_Icc_zero_one_ray)}`tendsto_upperHalfPlanePoissonIntegral_volume_restrict_Icc_zero_one_ray`),
+  in particular $`P[h](it) \to 1/2`
+  ({forward (full := TauCeti.Examples.Fatou.tendsto_upperHalfPlanePoissonIntegral_volume_restrict_Icc_zero_one_vertical)}`tendsto_upperHalfPlanePoissonIntegral_volume_restrict_Icc_zero_one_vertical`).
+  The rays with $`|c| < \alpha` are nontangential, so there is no nontangential limit at $`0` for
+  any aperture $`\alpha > 0`
+  ({forward (full := TauCeti.Examples.Fatou.not_tendsto_nontangentialFilter_upperHalfPlanePoissonIntegral_volume_restrict_Icc_zero_one)}`not_tendsto_nontangentialFilter_upperHalfPlanePoissonIntegral_volume_restrict_Icc_zero_one`).
 -/
 
 public section
@@ -49,9 +57,9 @@ open _root_.UpperHalfPlane (upperHalfPlaneSet)
 
 open scoped Real
 
-/-! ### A Dirac mass -/
+/-! ## A Dirac mass -/
 
-/-- **`P[δ₀](z) → 0` as `z → x ≠ 0`**, from any direction. -/
+/-- *$`P[\delta_0](z) \to 0` as $`z \to x \ne 0`*, from any direction. -/
 theorem tendsto_upperHalfPlanePoissonIntegral_dirac {x : ℝ} (hx : x ≠ 0) :
     Tendsto (upperHalfPlanePoissonIntegral (Measure.dirac 0)) (𝓝 (x : ℂ)) (𝓝 0) := by
   have hden : π * (((0 : ℝ) - (x : ℂ).re) ^ 2 + (x : ℂ).im ^ 2) ≠ 0 := by
@@ -64,7 +72,7 @@ theorem tendsto_upperHalfPlanePoissonIntegral_dirac {x : ℝ} (hx : x ≠ 0) :
   refine this.congr fun z => ?_
   rw [upperHalfPlanePoissonIntegral_dirac, upperHalfPlanePoissonKernel_eq, normSq_ofReal_sub]
 
-/-- In particular `P[δ₀]` has nontangential limit `0` at every `x ≠ 0`. -/
+/-- In particular $`P[\delta_0]` has nontangential limit $`0` at every $`x \ne 0`. -/
 theorem tendsto_nontangentialFilter_upperHalfPlanePoissonIntegral_dirac {x : ℝ} (hx : x ≠ 0)
     (α : ℝ) :
     Tendsto (upperHalfPlanePoissonIntegral (Measure.dirac 0)) (nontangentialFilter α x)
@@ -73,23 +81,24 @@ theorem tendsto_nontangentialFilter_upperHalfPlanePoissonIntegral_dirac {x : ℝ
     rw [nontangentialFilter_def]
     exact nhdsWithin_le_nhds)
 
-/-- The absolutely continuous part of `δ₀` has density `w = 0`. -/
+/-- The absolutely continuous part of $`\delta_0` has density $`w = 0`. -/
 theorem rnDeriv_dirac_ae_eq_zero :
     (Measure.dirac (0 : ℝ)).rnDeriv volume =ᵐ[volume] 0 :=
   (Measure.rnDeriv_eq_zero _ _).2 (mutuallySingular_dirac 0 volume)
 
-/-! ### The indicator of `[0, 1]` -/
+/-! ### The indicator of $`[0, 1]` -/
 
-/-- **The Poisson integral of `1_{[0, 1]}`**:
-`P[1_{[0,1]}](z) = (arctan ((1 - Re z) / Im z) + arctan (Re z / Im z)) / π`. -/
+/-- *The Poisson integral of $`1_{[0, 1]}`*:
+$`P[1_{[0,1]}](z) = (\operatorname{arctan}((1 - \operatorname{Re} z) / \operatorname{Im} z) + \operatorname{arctan}(\operatorname{Re} z / \operatorname{Im} z)) / \pi`.
+-/
 theorem upperHalfPlanePoissonIntegral_volume_restrict_Icc_zero_one (z : ℂ) :
     upperHalfPlanePoissonIntegral (volume.restrict (Icc 0 1)) z =
       (Real.arctan ((1 - z.re) / z.im) + Real.arctan (z.re / z.im)) / π := by
   rw [upperHalfPlanePoissonIntegral_volume_restrict_Icc zero_le_one, zero_sub, neg_div,
     Real.arctan_neg, sub_neg_eq_add]
 
-/-- **Inside the interval the boundary limit is `1`**: for `0 < x < 1`, `P[1_{[0,1]}](z) → 1` as
-`z → x` through the upper half-plane. -/
+/-- *Inside the interval the boundary limit is $`1`*: for $`0 < x < 1`, $`P[1_{[0,1]}](z) \to 1` as
+$`z \to x` through the upper half-plane. -/
 theorem tendsto_upperHalfPlanePoissonIntegral_volume_restrict_Icc_zero_one_of_mem_Ioo {x : ℝ}
     (hx : x ∈ Ioo 0 1) :
     Tendsto (upperHalfPlanePoissonIntegral (volume.restrict (Icc 0 1)))
@@ -97,7 +106,7 @@ theorem tendsto_upperHalfPlanePoissonIntegral_volume_restrict_Icc_zero_one_of_me
   simpa [Real.sign_of_pos (sub_pos.2 hx.2), Real.sign_of_neg (neg_neg_of_pos hx.1)] using
     tendsto_upperHalfPlanePoissonIntegral_volume_restrict_Icc zero_le_one hx.1.ne' hx.2.ne
 
-/-- **Left of the interval the boundary limit is `0`.** -/
+/-- *Left of the interval the boundary limit is $`0`.* -/
 theorem tendsto_upperHalfPlanePoissonIntegral_volume_restrict_Icc_zero_one_of_neg {x : ℝ}
     (hx : x < 0) :
     Tendsto (upperHalfPlanePoissonIntegral (volume.restrict (Icc 0 1)))
@@ -105,7 +114,7 @@ theorem tendsto_upperHalfPlanePoissonIntegral_volume_restrict_Icc_zero_one_of_ne
   simpa [Real.sign_of_pos (by linarith : (0 : ℝ) < 1 - x), Real.sign_of_pos (neg_pos.2 hx)] using
     tendsto_upperHalfPlanePoissonIntegral_volume_restrict_Icc zero_le_one hx.ne (by linarith)
 
-/-- **Right of the interval the boundary limit is `0`.** -/
+/-- *Right of the interval the boundary limit is $`0`.* -/
 theorem tendsto_upperHalfPlanePoissonIntegral_volume_restrict_Icc_zero_one_of_one_lt {x : ℝ}
     (hx : 1 < x) :
     Tendsto (upperHalfPlanePoissonIntegral (volume.restrict (Icc 0 1)))
@@ -113,8 +122,8 @@ theorem tendsto_upperHalfPlanePoissonIntegral_volume_restrict_Icc_zero_one_of_on
   simpa [Real.sign_of_neg (sub_neg.2 hx), Real.sign_of_neg (by linarith : -x < 0)] using
     tendsto_upperHalfPlanePoissonIntegral_volume_restrict_Icc zero_le_one (by linarith) hx.ne'
 
-/-- **Limits at the jump along rays**: `P[1_{[0,1]}](ct + it) → 1/2 + arctan c / π` as
-`t → 0⁺`. -/
+/-- *Limits at the jump along rays*:
+$`P[1_{[0,1]}](ct + it) \to 1/2 + \operatorname{arctan}(c) / \pi` as $`t \to 0^+`. -/
 theorem tendsto_upperHalfPlanePoissonIntegral_volume_restrict_Icc_zero_one_ray (c : ℝ) :
     Tendsto (fun t : ℝ => upperHalfPlanePoissonIntegral (volume.restrict (Icc 0 1))
       (((c * t : ℝ) : ℂ) + t * I)) (𝓝[>] 0) (𝓝 (1 / 2 + Real.arctan c / π)) := by
@@ -132,15 +141,15 @@ theorem tendsto_upperHalfPlanePoissonIntegral_volume_restrict_Icc_zero_one_ray (
   rw [upperHalfPlanePoissonIntegral_volume_restrict_Icc_zero_one]
   simp [mul_div_cancel_right₀ c ht.ne']
 
-/-- **The vertical limit at the jump**: `P[1_{[0,1]}](it) → 1/2` as `t → 0⁺`. -/
+/-- *The vertical limit at the jump*: $`P[1_{[0,1]}](it) \to 1/2` as $`t \to 0^+`. -/
 theorem tendsto_upperHalfPlanePoissonIntegral_volume_restrict_Icc_zero_one_vertical :
     Tendsto (fun t : ℝ => upperHalfPlanePoissonIntegral (volume.restrict (Icc 0 1)) (t * I))
       (𝓝[>] 0) (𝓝 (1 / 2)) := by
   simpa using tendsto_upperHalfPlanePoissonIntegral_volume_restrict_Icc_zero_one_ray 0
 
-/-- **At the jump `x = 0` there is no nontangential limit**, for any aperture `α > 0`: the rays
-`ct + it` with `|c| < α` approach `0` nontangentially, and along them `P[1_{[0,1]}]` tends to the
-different values `1/2 + arctan c / π`. -/
+/-- *At the jump $`x = 0` there is no nontangential limit*, for any aperture $`\alpha > 0`: the rays
+$`ct + it` with $`|c| < \alpha` approach $`0` nontangentially, and along them $`P[1_{[0,1]}]` tends
+to the different values {forward_lean}`1/2 + arctan c / π`. -/
 theorem not_tendsto_nontangentialFilter_upperHalfPlanePoissonIntegral_volume_restrict_Icc_zero_one
     {α : ℝ} (hα : 0 < α) (L : ℝ) :
     ¬Tendsto (upperHalfPlanePoissonIntegral (volume.restrict (Icc 0 1)))

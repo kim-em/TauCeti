@@ -9,30 +9,35 @@ public import Mathlib.Analysis.Complex.Harmonic.MeanValue
 public import Mathlib.Analysis.InnerProductSpace.Laplacian
 import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
 import TauCeti.Analysis.InnerProductSpace.Laplacian.Projection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Circle averages of `x² - y²` and of `x²`
+# Circle averages of $`x^2 - y^2` and of $`x^2`
 
-On the plane `ℂ = ℝ²`, write `z = x + i y`. The quadratic `u = x² - y²` is the real part of the
-holomorphic function `z²`, hence harmonic, and the mean value property of harmonic functions
-(`InnerProductSpace.HarmonicOnNhd.circleAverage_eq`) gives its average over every circle: the
-average of `u` over the circle of radius `R` about `c = a + i b` is `a² - b²`
-(`TauCeti.Examples.MeanValueQuadratic.circleAverage_re_sq_sub_im_sq`).
+On the plane $`\mathbb{C} = \mathbb{R}^2`, write $`z = x + i y`. The quadratic $`u = x^2 - y^2` is
+the real part of the holomorphic function $`z^2`, hence harmonic, and the mean value property of
+harmonic functions ({name}`InnerProductSpace.HarmonicOnNhd.circleAverage_eq`) gives its average over
+every circle: the average of $`u` over the circle of radius $`R` about $`c = a + i b` is
+$`a^2 - b^2` ({forward}`TauCeti.Examples.MeanValueQuadratic.circleAverage_re_sq_sub_im_sq`).
 
-The quadratic `v = x²` behaves differently. Its average over the same circle is `a² + R² / 2`
-(`TauCeti.Examples.MeanValueQuadratic.circleAverage_re_sq`), which differs from `v(c) = a²` for
-every `R ≠ 0`. So `v` has the mean value property on no circle of positive radius, and it is
-harmonic at no point (`TauCeti.Examples.MeanValueQuadratic.not_harmonicAt_re_sq`), in agreement
-with its Laplacian `Δv = 2` (`TauCeti.Examples.MeanValueQuadratic.laplacian_re_sq`).
+The quadratic $`v = x^2` behaves differently. Its average over the same circle is $`a^2 + R^2 / 2`
+({forward}`TauCeti.Examples.MeanValueQuadratic.circleAverage_re_sq`), which differs from
+$`v(c) = a^2` for every $`R \ne 0`. So $`v` has the mean value property on no circle of positive
+radius, and it is harmonic at no point
+({forward}`TauCeti.Examples.MeanValueQuadratic.not_harmonicAt_re_sq`), in agreement with its
+Laplacian $`\Delta v = 2` ({forward}`TauCeti.Examples.MeanValueQuadratic.laplacian_re_sq`).
 
-The average of `v` is computed without integrating. On the circle `|z - c| = R`,
-`x² = ½ (x² - y²) + ½ |z|²` and `|z|² = R² + 2 (a x + b y) - |c|²`, so `v` agrees there with
-the real part of the polynomial `z² / 2 + conj c · z + (R² - |c|²) / 2`, which is harmonic. Its
-value at the centre is `a² + R² / 2`.
+The average of $`v` is computed without integrating. On the circle $`|z - c| = R`,
+$`x^2 = \frac{1}{2} (x^2 - y^2) + \frac{1}{2} |z|^2` and $`|z|^2 = R^2 + 2 (a x + b y) - |c|^2`, so
+$`v` agrees there with the real part of the polynomial
+$`z^2 / 2 + \overline{c} \cdot z + (R^2 - |c|^2) / 2`, which is harmonic. Its value at the centre is
+$`a^2 + R^2 / 2`.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §2.2.2 (mean-value formulas).
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §2.2.2 (mean-value formulas).
 -/
 
 public section
@@ -44,7 +49,7 @@ namespace TauCeti.Examples.MeanValueQuadratic
 open Complex InnerProductSpace Metric Real
 open scoped ComplexConjugate Laplacian
 
-/-- The quadratic `x² - y²` is harmonic on the plane: it is the real part of `z²`. -/
+/-- The quadratic $`x^2 - y^2` is harmonic on the plane: it is the real part of $`z^2`. -/
 theorem harmonicAt_re_sq_sub_im_sq (z : ℂ) :
     HarmonicAt (fun w : ℂ ↦ w.re ^ 2 - w.im ^ 2) z := by
   have h : (fun w : ℂ ↦ w.re ^ 2 - w.im ^ 2) = fun w ↦ (w ^ 2).re := by
@@ -53,14 +58,14 @@ theorem harmonicAt_re_sq_sub_im_sq (z : ℂ) :
   rw [h]
   exact AnalyticAt.harmonicAt_re ((by fun_prop : Differentiable ℂ fun w : ℂ ↦ w ^ 2).analyticAt z)
 
-/-- **The mean value property for `x² - y²`.** The average of `x² - y²` over the circle of radius
-`R` about `c = a + i b` is its value `a² - b²` at the centre. -/
+/-- *The mean value property for $`x^2 - y^2`.* The average of $`x^2 - y^2` over the circle of
+radius {lean}`R` about $`c = a + i b` is its value $`a^2 - b^2` at the centre. -/
 theorem circleAverage_re_sq_sub_im_sq (c : ℂ) (R : ℝ) :
     circleAverage (fun z : ℂ ↦ z.re ^ 2 - z.im ^ 2) c R = c.re ^ 2 - c.im ^ 2 :=
   InnerProductSpace.HarmonicOnNhd.circleAverage_eq fun z _ ↦ harmonicAt_re_sq_sub_im_sq z
 
-/-- On the circle of radius `R` about `c`, the quadratic `x²` agrees with the real part of the
-polynomial `z² / 2 + conj c · z + (R² - |c|²) / 2`. -/
+/-- On the circle of radius {lean}`R` about {lean}`c`, the quadratic $`x^2` agrees with the real
+part of the polynomial $`z^2 / 2 + \overline{c} \cdot z + (R^2 - |c|^2) / 2`. -/
 private theorem re_sq_eq_re_of_mem_sphere {c z : ℂ} {R : ℝ} (hz : z ∈ sphere c |R|) :
     z.re ^ 2 = (z ^ 2 / 2 + conj c * z + ((R ^ 2 - ‖c‖ ^ 2) / 2 : ℝ)).re := by
   have hR : (z.re - c.re) ^ 2 + (z.im - c.im) ^ 2 = R ^ 2 := by
@@ -70,8 +75,10 @@ private theorem re_sq_eq_re_of_mem_sphere {c z : ℂ} {R : ℝ} (hz : z ∈ sphe
   rw [norm_mul_self_eq_normSq, normSq_apply]
   nlinarith [hR]
 
-/-- **The circle averages of `x²`.** The average of `x²` over the circle of radius `R` about
-`c = a + i b` is `a² + R² / 2`, which exceeds the value `a²` at the centre whenever `R ≠ 0`. -/
+/-- *The circle averages of $`x^2`.* The average of $`x^2` over the circle of radius {lean}`R` about
+$`c = a + i b` is $`a^2 + R^2 / 2`, which exceeds the value $`a^2` at the centre whenever
+$`R \ne 0`.
+-/
 theorem circleAverage_re_sq (c : ℂ) (R : ℝ) :
     circleAverage (fun z : ℂ ↦ z.re ^ 2) c R = c.re ^ 2 + R ^ 2 / 2 := by
   set p : ℂ → ℂ := fun z ↦ z ^ 2 / 2 + conj c * z + ((R ^ 2 - ‖c‖ ^ 2) / 2 : ℝ)
@@ -83,7 +90,7 @@ theorem circleAverage_re_sq (c : ℂ) (R : ℝ) :
   rw [norm_mul_self_eq_normSq, normSq_apply]
   ring
 
-/-- **The quadratic `x²` is harmonic nowhere**: it is harmonic at no point of the plane. -/
+/-- *The quadratic $`x^2` is harmonic nowhere*: it is harmonic at no point of the plane. -/
 theorem not_harmonicAt_re_sq (z : ℂ) : ¬HarmonicAt (fun w : ℂ ↦ w.re ^ 2) z := by
   -- Harmonicity at `z` would give the mean value property on a small circle about `z`, whose
   -- average `z.re² + R² / 2` differs from the value `z.re²` at the centre.
@@ -95,7 +102,7 @@ theorem not_harmonicAt_re_sq (z : ℂ) : ¬HarmonicAt (fun w : ℂ ↦ w.re ^ 2)
   rw [circleAverage_re_sq] at hmv
   nlinarith
 
-/-- **The Laplacian of `x²`** is the constant `2`. -/
+/-- *The Laplacian of $`x^2`* is the constant $`2`. -/
 theorem laplacian_re_sq : Δ (fun w : ℂ ↦ w.re ^ 2) = fun _ ↦ 2 := by
   funext z
   have h : (fun w : ℂ ↦ w.re ^ 2) = fun w ↦ ⟪(1 : ℂ), w⟫_ℝ ^ 2 := by

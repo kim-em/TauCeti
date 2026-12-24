@@ -11,30 +11,32 @@ import Mathlib.Algebra.Polynomial.Degree.Domain
 import TauCeti.Algebra.Category.FrobeniusModuleCat.SemilinearEquiv
 import TauCeti.Algebra.Category.FrobeniusModuleCat.Subcategory
 
+set_option doc.verso true
+
 /-!
 # Checks for linearized Frobenius modules
 
-These examples test the conventions of `TauCeti.FrobeniusModuleCat` on small rings. A linearized
-Frobenius module over `(S, σ)` is an `S`-module `M` with an isomorphism
-`L : S ⊗_{S,σ} M ≅ M`, and its Frobenius is `F m = L (1 ⊗ m)`.
+These examples test the conventions of {name}`TauCeti.FrobeniusModuleCat` on small rings. A
+linearized Frobenius module over $`(S, \sigma)` is an $`S`-module $`M` with an isomorphism
+$`L : S \otimes_{S,\sigma} M \cong M`, and its Frobenius is $`F m = L (1 \otimes m)`.
 
 * The linearization and the Frobenius are different maps. The balancing relation
-  `s σ(a) ⊗ m = s ⊗ a m` gives `L (s σ(a) ⊗ m) = L (s ⊗ a m)` and the semilinearity
-  `F (a m) = σ(a) F m`. On the unit module over `𝔽₃[U]` with `σ(U) = U ^ 3`, this gives
-  `L (1 ⊗ U) = U ^ 3`, while `L (U ⊗ 1) = U`.
-* For `σ = id` on a field `K`, a linearized Frobenius module on a `K`-vector space `V` is the
-  same datum as a `K`-linear automorphism of `V`: the Frobenius is `K`-linear and bijective, every
-  such automorphism arises, and the module is recovered from its Frobenius. The tensor unit is `K`
-  with the identity.
-* Over `𝔽_p[U]` with `σ(U) = U ^ p`, the unit module `S` with Frobenius `σ` has an invertible
-  linearization although `σ` is not surjective: `U` is not a `p`-th power.
+  $`s \sigma(a) \otimes m = s \otimes a m` gives $`L(s \sigma(a) \otimes m) = L(s \otimes a m)` and
+  the semilinearity $`F(a m) = \sigma(a) F(m)`. On the unit module over $`\mathbb{F}_3[U]` with
+  $`\sigma(U) = U^3`, this gives $`L (1 \otimes U) = U^3`, while $`L (U \otimes 1) = U`.
+* For $`\sigma = id` on a field $`K`, a linearized Frobenius module on a $`K`-vector space $`V` is
+  the same datum as a $`K`-linear automorphism of $`V`: the Frobenius is $`K`-linear and bijective,
+  every such automorphism arises, and the module is recovered from its Frobenius. The tensor unit is
+  $`K` with the identity.
+* Over $`\mathbb{F}_p[U]` with $`\sigma(U) = U^p`, the unit module $`S` with Frobenius $`\sigma` has
+  an invertible linearization although $`\sigma` is not surjective: $`U` is not a $`p`-th power.
 * The zero semilinear map on a nonzero module does not have an invertible linearization, because
   the image of a Frobenius spans the module. On the zero module it does, and a linearized
   Frobenius module on the zero module is finite projective of rank zero.
 
 ## References
 
-* K. S. Kedlaya and R. Liu, *Relative p-adic Hodge theory: foundations*, Astérisque 371 (2015),
+* K. S. Kedlaya and R. Liu, _Relative p-adic Hodge theory: foundations_, Astérisque 371 (2015),
   Convention 1.5.1.
 -/
 

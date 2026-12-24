@@ -8,18 +8,21 @@ module
 public import TauCeti.Analysis.Meromorphic.ZeroFree
 import TauCeti.Analysis.Meromorphic.Order
 
+set_option doc.verso true
+
 /-!
 # Examples for the zero abscissa of a family
 
-Worked values of `TauCeti.zeroAbscissa`, computed from its characterizing lemmas:
+Worked values of {name}`TauCeti.zeroAbscissa`, computed from its characterizing lemmas:
 
-* the empty family has zero abscissa `1 / 2`;
-* the family `{s - 3 / 4}` has zero abscissa `3 / 4`, while `{s - 1 / 4}` has `1 / 2`: a zero left
-  of the critical line is not counted;
-* the family `{s - 3 / 4, 1 / (s - 1)}` has zero abscissa `3 / 4`: the pole at `1` is not a zero;
-* the family `{s - 2}`, which is not zero-free right of `1`, has zero abscissa `2`;
-* the family consisting of the zero function has the junk value `0`, below `1 / 2`, which is why
-  the lower bound `TauCeti.one_half_le_zeroAbscissa` assumes a common zero-free half-plane.
+* the empty family has zero abscissa $`1 / 2`;
+* the family $`\{s - 3 / 4\}` has zero abscissa $`3 / 4`, while $`\{s - 1 / 4\}` has $`1 / 2`: a
+  zero left of the critical line is not counted;
+* the family $`\{s - 3 / 4, 1 / (s - 1)\}` has zero abscissa $`3 / 4`: the pole at $`1` is not a
+  zero;
+* the family $`\{s - 2\}`, which is not zero-free right of $`1`, has zero abscissa $`2`;
+* the family consisting of the zero function has the junk value $`0`, below $`1 / 2`, which is why
+  the lower bound {name}`TauCeti.one_half_le_zeroAbscissa` assumes a common zero-free half-plane.
 -/
 
 public section

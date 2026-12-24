@@ -9,14 +9,16 @@ import TauCeti.Algebra.Category.FiniteIsocrystal.InternalHom
 import TauCeti.Algebra.Category.FiniteIsocrystal.StandardBlock
 import Mathlib.Tactic.NormNum
 
+set_option doc.verso true
+
 /-!
 # Internal Hom slope conventions
 
 These examples compute the internal Homs of standard blocks with negative slopes. From the
-slope-zero line to the slope-minus-one line the difference is `-1`, while reversing the two
-lines gives `1`. The internal endomorphism isocrystal of the rank-two block of slope `-1/2`
-has rank four and slope zero. The computations use the coefficient field `ℚ`, its identity
-automorphism and the parameter `π = 2`. The general slope theorem imposes no restriction on the
+slope-zero line to the slope-minus-one line the difference is $`-1`, while reversing the two
+lines gives $`1`. The internal endomorphism isocrystal of the rank-two block of slope $`-1/2`
+has rank four and slope zero. The computations use the coefficient field $`\mathbb{Q}`, its identity
+automorphism and the parameter $`\pi = 2`. The general slope theorem imposes no restriction on the
 residue characteristic.
 -/
 

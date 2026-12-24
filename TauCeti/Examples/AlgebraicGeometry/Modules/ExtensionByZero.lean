@@ -8,15 +8,17 @@ module
 import TauCeti.AlgebraicGeometry.Modules.Restriction.ProjectionFormula
 import Mathlib.Algebra.Homology.Additive
 
+set_option doc.verso true
+
 /-!
 # Checks for extension by zero and its projection formula
 
-Restricting an extension by zero recovers the original module sheaf; this is checked on the
-empty and full opens. On the distinguished open `D(2)` of `Spec ℤ`, the projection formula also
-gives the comparison for a structure sheaf placed in degree `-3`, after applying extension by zero
-degreewise. This tests the ordinary formula on single complexes; the projection formula for total
-tensor products of complexes is checked in
-`TauCeti/Examples/AlgebraicGeometry/Modules/KFlatRestriction.lean`.
+Restricting an extension by zero recovers the original module sheaf; this is checked on the empty
+and full opens. On the distinguished open $`D(2)` of $`\operatorname{Spec} \mathbb{Z}`, the
+projection formula also gives the comparison for a structure sheaf placed in degree $`-3`, after
+applying extension by zero degreewise. This tests the ordinary formula on single complexes; the
+projection formula for total tensor products of complexes is checked in
+{module -checked}`TauCeti.Examples.AlgebraicGeometry.Modules.KFlatRestriction`.
 -/
 
 noncomputable section

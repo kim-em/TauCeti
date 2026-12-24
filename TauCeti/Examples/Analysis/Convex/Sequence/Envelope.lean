@@ -10,35 +10,41 @@ public import TauCeti.Analysis.Convex.Sequence.Asymptotic
 public import TauCeti.Analysis.Convex.Sequence.Face
 public import TauCeti.Analysis.Convex.Sequence.Interpolation
 public import TauCeti.Analysis.Convex.Sequence.SlopeData.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Worked lower convex envelopes
 
-Four explicit height sequences on `ℕ` exercise the degenerate and infinite behaviour of
-`TauCeti.lowerConvexEnvelope`.
+Four explicit height sequences on $`\mathbb{N}` exercise the degenerate and infinite behaviour of
+{name}`TauCeti.lowerConvexEnvelope`.
 
-* **Squares.** The heights `n ↦ n ^ 2` are convex, hence their own envelope, with a finite unit
-  edge at every index and unit slopes `2 * n + 1`. The piecewise-affine interpolation of these
-  heights and `x ↦ x ^ 2` are two different convex functions on `[0, ∞)` taking the same values
-  at the natural numbers, so a convex extension of integer heights is not unique.
-* **Negative squares.** The heights `n ↦ -n ^ 2` have no real affine lower bound: the sequence is
-  vertical. It has no lower convex envelope at all, its lower linear growth is `⊥`, and the total
-  function `lowerConvexEnvelope` takes the all-infinite fallback, which is not an envelope of it.
-* **Alternating heights.** The heights `0, 1, 0, 1, …` are not convex, and their envelope is the
-  horizontal ray of height `0`. It meets the points at every even index, so a terminal ray may
+* *Squares.* The heights $`n \mapsto n^2` are convex, hence their own envelope, with a finite unit
+  edge at every index and unit slopes $`2 \cdot n + 1`. The piecewise-affine interpolation of these
+  heights and $`x \mapsto x^2` are two different convex functions on $`[0, \infty)` taking the same
+  values at the natural numbers, so a convex extension of integer heights is not unique.
+* *Negative squares.* The heights $`n \mapsto -n^2` have no real affine lower bound: the sequence is
+  vertical. It has no lower convex envelope at all, its lower linear growth is {lean}`(⊥ : EReal)`,
+  and the total function
+  {forward_lean (ns := TauCeti.LowerConvexEnvelopeExample)}`lowerConvexEnvelope` takes the
+  all-infinite fallback, which is not an envelope of it.
+* *Alternating heights.* The heights $`0, 1, 0, 1, \ldots` are not convex, and their envelope is the
+  horizontal ray of height $`0`. It meets the points at every even index, so a terminal ray may
   contact the points infinitely often.
-* **Rounded lines.** For a real slope `m`, the integer heights `n ↦ ⌈m * n⌉` have the full line
-  `n ↦ m * n` as envelope: a single straight ray with no finite face of slope `m`. For `m = √2`
-  this ray has irrational slope although every point has integer height, the points touch it only
-  at index `0`, and it admits no rational infinite slope presentation. This contrasts with
-  `TauCeti.FiniteSlopeData.existsUnique_rat_heights_eq_iff`, which gives rational presentations
-  for envelopes with finite domain and rational heights.
+* *Rounded lines.* For a real slope $`m`, the integer heights $`n \mapsto \lceil m \cdot n\rceil`
+  have the full line $`n \mapsto m \cdot n` as envelope: a single straight ray with no finite face
+  of slope $`m`. For $`m = \sqrt{2}` this ray has irrational slope although every point has integer
+  height, the points touch it only at index $`0`, and it admits no rational infinite slope
+  presentation. This contrasts with
+  {name (scope := "TauCeti.Analysis.Convex.Sequence.SlopeData.Rational")}`TauCeti.FiniteSlopeData.existsUnique_rat_heights_eq_iff`,
+  which gives rational presentations for envelopes with finite domain and rational heights.
 
 ## References
 
-* N. Koblitz, *p-adic Numbers, p-adic Analysis, and Zeta-Functions*, second edition,
+* N. Koblitz, _p-adic Numbers, p-adic Analysis, and Zeta-Functions_, second edition,
   Graduate Texts in Mathematics 58, Springer, 1984, Chapter IV §3.
-* M. Lazard, *Les zéros d'une fonction analytique d'une variable sur un corps valué complet*,
+* M. Lazard, _Les zéros d'une fonction analytique d'une variable sur un corps valué complet_,
   Publications Mathématiques de l'IHÉS 14 (1962), §1.
 -/
 
@@ -50,7 +56,7 @@ namespace TauCeti.LowerConvexEnvelopeExample
 
 /-! ### Squares -/
 
-/-- The heights `n ↦ n ^ 2`. -/
+/-- The heights $`n \mapsto n^2`. -/
 noncomputable def sqHeights (n : ℕ) : WithTop ℝ :=
   (((n : ℝ) ^ 2 : ℝ) : WithTop ℝ)
 
@@ -69,7 +75,7 @@ theorem sqHeights_def (n : ℕ) : sqHeights n = (((n : ℝ) ^ 2 : ℝ) : WithTop
   ext n
   simp
 
-/-- The unit slope of the square heights at `n` is `2 * n + 1`. -/
+/-- The unit slope of the square heights at {lean}`n` is $`2 \cdot n + 1`. -/
 @[simp] theorem unitSlope_sqHeights (n : ℕ) : unitSlope sqHeights n = 2 * n + 1 := by
   rw [unitSlope_def, untop₀_sqHeights, untop₀_sqHeights]
   push_cast
@@ -85,24 +91,25 @@ theorem isConvexSeq_sqHeights : IsConvexSeq sqHeights :=
 @[simp] theorem lowerConvexEnvelope_sqHeights : lowerConvexEnvelope sqHeights = sqHeights :=
   isConvexSeq_sqHeights.lowerConvexEnvelope_eq
 
-/-- The piecewise-affine interpolation of the integer squares is convex on `[0, ∞)`. -/
+/-- The piecewise-affine interpolation of the integer squares is convex on $`[0, \infty)`. -/
 theorem convexOn_linearInterpolate_sq :
     ConvexOn ℝ (Ici 0) (linearInterpolate fun n : ℕ => (n : ℝ) ^ 2) := by
   have h := isConvexSeq_sqHeights.convexOn_linearInterpolate
   rwa [interpolationDomain_eq_Ici (l := 0) (by simp), Nat.cast_zero,
     funext untop₀_sqHeights] at h
 
-/-- The piecewise-affine interpolation of the integer squares takes the value `1 / 2` at `1 / 2`,
-the midpoint of the chord from `(0, 0)` to `(1, 1)`. -/
+/-- The piecewise-affine interpolation of the integer squares takes the value $`1 / 2` at $`1 / 2`,
+the midpoint of the chord from $`(0, 0)` to $`(1, 1)`. -/
 theorem linearInterpolate_sq_one_half :
     linearInterpolate (fun n : ℕ => (n : ℝ) ^ 2) (1 / 2) = 1 / 2 := by
   have hfloor : ⌊(1 / 2 : ℝ)⌋₊ = 0 := Nat.floor_eq_zero.mpr (by norm_num)
   rw [linearInterpolate_def, hfloor]
   norm_num
 
-/-- The piecewise-affine interpolation of the integer squares and `x ↦ x ^ 2` are different
-functions on `[0, ∞)`, although both are convex there (`convexOn_linearInterpolate_sq` and
-`convexOn_pow`) and they agree at every natural number (`linearInterpolate_natCast`). -/
+/-- The piecewise-affine interpolation of the integer squares and $`x \mapsto x^2` are different
+functions on $`[0, \infty)`, although both are convex there ({name}`convexOn_linearInterpolate_sq`
+and {name (scope := "Mathlib.Analysis.Convex.Mul")}`convexOn_pow`) and they agree at every natural
+number ({name}`linearInterpolate_natCast`). -/
 theorem not_eqOn_linearInterpolate_sq :
     ¬EqOn (linearInterpolate fun n : ℕ => (n : ℝ) ^ 2) (fun x => x ^ 2) (Ici 0) := by
   intro h
@@ -112,7 +119,7 @@ theorem not_eqOn_linearInterpolate_sq :
 
 /-! ### Negative squares -/
 
-/-- The heights `n ↦ -n ^ 2`. -/
+/-- The heights $`n \mapsto -n^2`. -/
 noncomputable def negSqHeights (n : ℕ) : WithTop ℝ :=
   ((-(n : ℝ) ^ 2 : ℝ) : WithTop ℝ)
 
@@ -136,7 +143,7 @@ theorem not_isAdmissible_negSqHeights : ¬IsAdmissible negSqHeights := by
   nlinarith [neg_abs_le c, neg_abs_le m, abs_nonneg c, abs_nonneg m]
 
 /-- The negative square heights have no lower convex envelope. In particular the all-infinite
-fallback `lowerConvexEnvelope negSqHeights` is not an envelope of them. -/
+fallback {lean}`lowerConvexEnvelope negSqHeights` is not an envelope of them. -/
 theorem not_isLowerConvexEnvelope_negSqHeights (h : ℕ → WithTop ℝ) :
     ¬IsLowerConvexEnvelope negSqHeights h :=
   fun hh => not_isAdmissible_negSqHeights hh.isAdmissible
@@ -145,7 +152,7 @@ theorem not_isLowerConvexEnvelope_negSqHeights (h : ℕ → WithTop ℝ) :
 @[simp] theorem lowerConvexEnvelope_negSqHeights : lowerConvexEnvelope negSqHeights = ⊤ :=
   lowerConvexEnvelope_of_not_isAdmissible not_isAdmissible_negSqHeights
 
-/-- The negative square heights have lower linear growth `⊥`. -/
+/-- The negative square heights have lower linear growth {lean}`(⊥ : EReal)`. -/
 theorem linearGrowthInf_negSqHeights :
     linearGrowthInf (fun n => (negSqHeights n).toEReal) = ⊥ := by
   rw [← not_bot_lt_iff, ← isAdmissible_iff_bot_lt_linearGrowthInf]
@@ -153,7 +160,7 @@ theorem linearGrowthInf_negSqHeights :
 
 /-! ### Alternating heights -/
 
-/-- The heights `0, 1, 0, 1, …`: zero at even and one at odd indices. -/
+/-- The heights $`0, 1, 0, 1, \ldots`: zero at even and one at odd indices. -/
 noncomputable def alternatingHeights (n : ℕ) : WithTop ℝ :=
   if Even n then 0 else 1
 
@@ -177,7 +184,7 @@ theorem not_isConvexSeq_alternatingHeights : ¬IsConvexSeq alternatingHeights :=
     simpa [alternatingHeights_def] using h.le_max (i := 0) (j := 1) (k := 2) zero_le_one one_le_two
   exact absurd h1 (not_le.mpr zero_lt_one)
 
-/-- The lower convex envelope of the alternating heights is the horizontal ray of height `0`. -/
+/-- The lower convex envelope of the alternating heights is the horizontal ray of height $`0`. -/
 @[simp] theorem lowerConvexEnvelope_alternatingHeights :
     lowerConvexEnvelope alternatingHeights = 0 := by
   refine (IsLowerConvexEnvelope.eq_lowerConvexEnvelope ⟨?_, alternatingHeights_nonneg, ?_⟩).symm
@@ -198,14 +205,15 @@ theorem lowerConvexEnvelope_alternatingHeights_eq_iff {n : ℕ} :
   rw [lowerConvexEnvelope_alternatingHeights, Pi.zero_apply, eq_comm,
     alternatingHeights_eq_zero_iff]
 
-/-- Every unit slope of the envelope of the alternating heights is `0`. -/
+/-- Every unit slope of the envelope of the alternating heights is $`0`. -/
 theorem unitSlope_lowerConvexEnvelope_alternatingHeights (n : ℕ) :
     unitSlope (lowerConvexEnvelope alternatingHeights) n = 0 := by
   simp [unitSlope_def]
 
 /-! ### Rounded lines and an irrational terminal ray -/
 
-/-- The integer heights `n ↦ ⌈m * n⌉`, rounding the line of slope `m` up. -/
+/-- The integer heights $`n \mapsto \lceil m \cdot n\rceil`, rounding the line of slope {lean}`m`
+up. -/
 noncomputable def ceilHeights (m : ℝ) (n : ℕ) : WithTop ℝ :=
   (((⌈m * n⌉ : ℤ) : ℝ) : WithTop ℝ)
 
@@ -213,12 +221,12 @@ noncomputable def ceilHeights (m : ℝ) (n : ℕ) : WithTop ℝ :=
 theorem ceilHeights_def (m : ℝ) (n : ℕ) :
     ceilHeights m n = (((⌈m * n⌉ : ℤ) : ℝ) : WithTop ℝ) := (rfl)
 
-/-- The rounded heights start at height `0`. -/
+/-- The rounded heights start at height $`0`. -/
 @[simp] theorem ceilHeights_zero (m : ℝ) : ceilHeights m 0 = 0 := by
   simp [ceilHeights_def]
 
-/-- A convex minorant of the rounded heights lies below the line of slope `m` through the origin.
-The chord from index `0` to a far index `k` has slope at most `m + 1 / k`. -/
+/-- A convex minorant of the rounded heights lies below the line of slope {lean}`m` through the
+origin. The chord from index $`0` to a far index $`k` has slope at most $`m + 1 / k`. -/
 private theorem le_mul_of_isConvexSeq_le_ceilHeights {m : ℝ} {g : ℕ → WithTop ℝ}
     (hg : IsConvexSeq g) (hga : g ≤ ceilHeights m) (n : ℕ) :
     g n ≤ ((m * n : ℝ) : WithTop ℝ) := by
@@ -242,7 +250,8 @@ private theorem le_mul_of_isConvexSeq_le_ceilHeights {m : ℝ} {g : ℕ → With
   nlinarith [mul_le_mul_of_nonneg_left h0 (sub_nonneg.mpr hKn),
     mul_le_mul_of_nonneg_left hK.le (Nat.cast_nonneg (α := ℝ) n)]
 
-/-- The lower convex envelope of the rounded heights `n ↦ ⌈m * n⌉` is the line `n ↦ m * n`. -/
+/-- The lower convex envelope of the rounded heights $`n \mapsto \lceil m \cdot n\rceil` is the line
+$`n \mapsto m \cdot n`. -/
 theorem lowerConvexEnvelope_ceilHeights (m : ℝ) :
     lowerConvexEnvelope (ceilHeights m) = fun n : ℕ => ((m * n : ℝ) : WithTop ℝ) := by
   refine (IsLowerConvexEnvelope.eq_lowerConvexEnvelope ⟨?_, fun n => ?_,
@@ -258,16 +267,16 @@ theorem lowerConvexEnvelope_ceilHeights (m : ℝ) :
   simp only [mem_finiteEdges, lowerConvexEnvelope_ceilHeights, ne_eq, WithTop.coe_ne_top,
     not_false_eq_true, and_self, mem_univ]
 
-/-- Every unit slope of the envelope of the rounded heights is `m`: the envelope is one straight
-ray. -/
+/-- Every unit slope of the envelope of the rounded heights is {lean}`m`: the envelope is one
+straight ray. -/
 @[simp] theorem unitSlope_lowerConvexEnvelope_ceilHeights (m : ℝ) (n : ℕ) :
     unitSlope (lowerConvexEnvelope (ceilHeights m)) n = m := by
   simp only [unitSlope_def, lowerConvexEnvelope_ceilHeights, WithTop.untop₀_coe]
   push_cast
   ring
 
-/-- The envelope of the rounded heights has no finite face of slope `m`: the line of slope `m`
-through any point of the envelope contains the whole ray. -/
+/-- The envelope of the rounded heights has no finite face of slope {lean}`m`: the line of slope
+{lean}`m` through any point of the envelope contains the whole ray. -/
 theorem not_isFiniteFace_lowerConvexEnvelope_ceilHeights (m : ℝ) (l u : ℕ) :
     ¬IsFiniteFace (lowerConvexEnvelope (ceilHeights m)) m l u := by
   intro hf
@@ -282,14 +291,15 @@ theorem not_isFiniteFace_lowerConvexEnvelope_ceilHeights (m : ℝ) (l u : ℕ) :
   rw [hface] at hu
   exact absurd hu.2 (Nat.not_succ_le_self u)
 
-/-- The unit slopes of the envelope of the integer heights `n ↦ ⌈√2 * n⌉` are irrational. -/
+/-- The unit slopes of the envelope of the integer heights $`n \mapsto \lceil\sqrt{2} \cdot n\rceil`
+are irrational. -/
 theorem irrational_unitSlope_lowerConvexEnvelope_ceilHeights_sqrt_two (n : ℕ) :
     Irrational (unitSlope (lowerConvexEnvelope (ceilHeights √2)) n) := by
   rw [unitSlope_lowerConvexEnvelope_ceilHeights]
   exact irrational_sqrt_two
 
-/-- The integer heights `n ↦ ⌈√2 * n⌉` touch the line of slope `√2` through the origin only at
-index `0`. -/
+/-- The integer heights $`n \mapsto \lceil\sqrt{2} \cdot n\rceil` touch the line of slope
+$`\sqrt{2}` through the origin only at index $`0`. -/
 theorem supportingFace_ceilHeights_sqrt_two : supportingFace (ceilHeights √2) √2 0 = {0} := by
   ext n
   rcases eq_or_ne n 0 with rfl | hn
@@ -298,15 +308,15 @@ theorem supportingFace_ceilHeights_sqrt_two : supportingFace (ceilHeights √2) 
       mem_singleton_iff, hn, iff_false]
     exact fun h => (irrational_sqrt_two.mul_natCast hn).ne_int _ h.symm
 
-/-- The envelope of the integer heights `n ↦ ⌈√2 * n⌉` lies on the line of slope `√2` through
-the origin at every index. -/
+/-- The envelope of the integer heights $`n \mapsto \lceil\sqrt{2} \cdot n\rceil` lies on the line
+of slope $`\sqrt{2}` through the origin at every index. -/
 theorem supportingFace_lowerConvexEnvelope_ceilHeights_sqrt_two :
     supportingFace (lowerConvexEnvelope (ceilHeights √2)) √2 0 = univ := by
   ext n
   simp [lowerConvexEnvelope_ceilHeights]
 
-/-- The envelope of the integer heights `n ↦ ⌈√2 * n⌉` has no rational infinite slope
-presentation. -/
+/-- The envelope of the integer heights $`n \mapsto \lceil\sqrt{2} \cdot n\rceil` has no rational
+infinite slope presentation. -/
 theorem not_exists_rat_heights_eq_lowerConvexEnvelope_ceilHeights_sqrt_two :
     ¬∃ d : InfiniteSlopeData ℚ, (fun n => WithTop.map ((↑) : ℚ → ℝ) (d.heights n)) =
       lowerConvexEnvelope (ceilHeights √2) := by

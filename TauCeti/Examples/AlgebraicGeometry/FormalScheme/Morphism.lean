@@ -7,19 +7,27 @@ module
 
 public import TauCeti.AlgebraicGeometry.FormalScheme.Morphism
 public import TauCeti.RingTheory.AdicRing.Padic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Examples and counterexamples for morphisms into `Spf A`
+# Examples and counterexamples for morphisms into $`\operatorname{Spf}(A)`
 
-We exercise `TauCeti.FormalScheme.homSpfEquiv`, `TauCeti.FormalScheme.ContinuousOnAffines`,
-`TauCeti.FormalScheme.sectionsTopology`, and `IsAdic.continuous_iff_exists_pos_pow_map_le` across
-five regimes:
-1. Ordinary schemes (`ofScheme.obj X`) and discrete target rings `A`.
-2. Empty formal schemes (`IsEmpty X` and `ofSpf (ZMod 1)`).
-3. Non-exponent-1 ideals of definition (`I = (p)`, `J = (p)²` on `ℤ_[p]`) for
-   `IsAdic.continuous_iff_exists_pos_pow_map_le`.
-4. Subsingleton carrier with nondiscrete global `sectionsTopology` (`ofSpf ℤ_[p]`).
-5. Failure of `ContinuousOnAffines` and nonexistence of morphisms `Spec ℚ_[p] ⟶ Spf ℤ_[p]`.
+We exercise {name}`TauCeti.FormalScheme.homSpfEquiv`,
+{name}`TauCeti.FormalScheme.ContinuousOnAffines`, {name}`TauCeti.FormalScheme.sectionsTopology`, and
+{name}`IsAdic.continuous_iff_exists_pos_pow_map_le` across five regimes:
+1. Ordinary schemes ({forward_lean (ns := TauCeti.FormalScheme)}`ofScheme.obj X`) and discrete
+   target rings $`A`.
+2. Empty formal schemes ({forward_lean}`IsEmpty X` and $`\operatorname{ofSpf}(\mathbb{Z}/1)`).
+3. Non-exponent-1 ideals of definition ($`I = (p)`, $`J = (p)^2` on $`\mathbb{Z}_p`) for
+   {name}`IsAdic.continuous_iff_exists_pos_pow_map_le`.
+4. Subsingleton carrier with nondiscrete global
+   {name (full := TauCeti.FormalScheme.sectionsTopology)}`sectionsTopology`
+   ($`\operatorname{ofSpf}(\mathbb{Z}_p)`).
+5. Failure of {name (full := TauCeti.FormalScheme.ContinuousOnAffines)}`ContinuousOnAffines` and
+   nonexistence of morphisms
+   $`\operatorname{Spec}(\mathbb{Q}_p) \to \operatorname{Spf}(\mathbb{Z}_p)`.
 -/
 
 public section
@@ -28,7 +36,7 @@ open TauCeti TauCeti.FormalScheme
 universe u
 noncomputable section
 namespace TauCeti.Examples.FormalScheme.Morphism
-/-! ### 1. Ordinary schemes and discrete target rings -/
+/-! ## 1. Ordinary schemes and discrete target rings -/
 
 /-- Every affine open of an ordinary scheme `X` has discrete `sectionsTopology`. -/
 example (X : Scheme.{u}) (U : Opens X) (hU : IsAffineOpen U) :
@@ -53,7 +61,7 @@ example (A : Type) [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsAd
   nonempty_unique_hom_of_isEmpty (ofSpf (ZMod 1))
     ⟨fun x ↦ x.val.isPrime.ne_top (Subsingleton.elim _ _)⟩ A
 
-/-! ### 3–5. `p`-adic checks (`ℤ_[p]` and `ℚ_[p]`) -/
+/-! ### 3–5. $`p`-adic checks ($`\mathbb{Z}_p` and $`\mathbb{Q}_p`) -/
 
 section Padic
 variable (p : ℕ) [Fact p.Prime]
@@ -62,8 +70,10 @@ variable (p : ℕ) [Fact p.Prime]
 example (a : ℤ_[p]) : (Spf.topSectionsIso ℤ_[p]).hom (sectionsHom (𝟙 (ofSpf ℤ_[p])) a) = a :=
   sectionsHom_id ℤ_[p] ▸ ConcreteCategory.congr_hom (Spf.topSectionsIso ℤ_[p]).inv_hom_id a
 
-/-- With ideals `I = (p)` and `J = (p)²` on `ℤ_[p]`, `(I ^ n).map id ≤ J` holds for some `n > 0`
-(`IsAdic.continuous_iff_exists_pos_pow_map_le`), whereas `¬ I.map id ≤ J` since `p ∉ (p)²`. -/
+/-- With ideals $`I = (p)` and $`J = (p)^2` on $`\mathbb{Z}_p`,
+$`\operatorname{map}(\operatorname{id}, I^n) \le J` holds for some $`n > 0`
+({name}`IsAdic.continuous_iff_exists_pos_pow_map_le`), whereas
+$`\neg (\operatorname{map}(\operatorname{id}, I) \le J)` since $`p \notin (p)^2`. -/
 theorem padicInt_exists_pos_pow_map_le_and_not_map_le :
     (∃ n > 0, (IsLocalRing.maximalIdeal ℤ_[p] ^ n).map
           (Spf.homEquiv (𝟙 (Spf ℤ_[p])) : ℤ_[p] →+* ℤ_[p]) ≤
@@ -86,7 +96,8 @@ theorem padicInt_exists_pos_pow_map_le_and_not_map_le :
   exact (IsLocalRing.maximalIdeal.isMaximal ℤ_[p]).ne_top <| (Ideal.eq_top_iff_one _).mpr <|
     hpc ▸ I.mul_mem_right c hpI
 
-/-- `ofSpf ℤ_[p]` has at most one point, yet its global `sectionsTopology` is nondiscrete. -/
+/-- {lean}`ofSpf ℤ_[p]` has at most one point, yet its global {name}`sectionsTopology` is
+nondiscrete. -/
 theorem subsingleton_and_not_discrete_sectionsTopology_padicInt :
     Subsingleton (ofSpf ℤ_[p]) ∧
       ¬ @DiscreteTopology _ ((ofSpf ℤ_[p]).sectionsTopology ⊤ (isAffineOpen_top_ofSpf ℤ_[p])) := by
@@ -102,8 +113,8 @@ theorem subsingleton_and_not_discrete_sectionsTopology_padicInt :
   rw [nhds_discrete, Filter.tendsto_pure] at hnil; obtain ⟨n, hn⟩ := hnil.exists
   exact pow_ne_zero n (Nat.cast_ne_zero.mpr (Fact.out : p.Prime).ne_zero) hn
 
-/-- No ring hom `ℤ_[p] →+* Γ(Spec ℚ_[p], ⊤)` satisfies `ContinuousOnAffines`, since `p ∈ (p)` maps
-to the unit `(p : ℚ_[p])`. -/
+/-- No ring hom {lean}`ℤ_[p] →+* Γ(Spec (CommRingCat.of ℚ_[p]), ⊤)` satisfies
+{name}`ContinuousOnAffines`, since $`p \in (p)` maps to the unit $`(p : \mathbb{Q}_p)`. -/
 theorem not_continuousOnAffines_spec_padic
     (φ : ℤ_[p] →+* (ofScheme.obj (Spec (CommRingCat.of ℚ_[p]))).presheaf.obj (op ⊤)) :
     ¬ ContinuousOnAffines (ofScheme.obj (Spec (CommRingCat.of ℚ_[p]))) ℤ_[p] φ := fun hφ ↦ by
@@ -122,7 +133,8 @@ example :
       ((Scheme.ΓSpecIso (CommRingCat.of ℚ_[p])).inv.hom.comp (algebraMap ℤ_[p] ℚ_[p])) :=
   not_continuousOnAffines_spec_padic p _
 
-/-- There is no morphism of formal schemes `Spec ℚ_[p] ⟶ Spf ℤ_[p]`. -/
+/-- There is no morphism of formal schemes
+$`\operatorname{Spec}(\mathbb{Q}_p) \to \operatorname{Spf}(\mathbb{Z}_p)`. -/
 theorem isEmpty_hom_spec_padic_to_ofSpf_padicInt :
     IsEmpty (ofScheme.obj (Spec (CommRingCat.of ℚ_[p])) ⟶ ofSpf ℤ_[p]) :=
   ⟨fun f ↦ not_continuousOnAffines_spec_padic p (sectionsHom f) (continuousOnAffines_sectionsHom f)⟩

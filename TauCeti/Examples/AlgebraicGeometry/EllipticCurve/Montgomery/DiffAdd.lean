@@ -9,16 +9,20 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.Montgomery.DiffAdd
 import Mathlib.Algebra.Field.ZMod
 import TauCeti.Examples.AlgebraicGeometry.EllipticCurve.Montgomery.CurveX3AddX
 
+set_option doc.verso true
+
 /-!
 # Examples of Montgomery differential addition
 
-On `y² = x³ + x` over `𝔽₇` (`A = 0`, `B = 1`), the points `P = (3, 3)` and `Q = (1, 3)` have
-`P - Q = (5, 5)` and `P + Q = (3, 4)`; differential addition of `(3, 1)`, `(1, 1)` and `(5, 1)`
-gives `(2, 3)`, which represents `x(P + Q) = 3`. For `(1, 3)` and `(1, 4) = (1, 3) + (0, 0)` the
-difference is the distinguished point of order two, and the output is `(0, 0)`. Over `𝔽₅` the
-point `T = (2, 0)` has order two but is not the distinguished one, and adding infinity to it with
-difference `T` gives a nonzero representative of `T`, as `diffAdd_coordinates_some_ne_zero`
-predicts for every affine point with nonzero `x`-coordinate. Modulo `35` the formula is applied to
+On $`y^2 = x^3 + x` over $`\mathbb{F}_7` ($`A = 0`, $`B = 1`), the points $`P = (3, 3)` and
+$`Q = (1, 3)` have $`P - Q = (5, 5)` and $`P + Q = (3, 4)`; differential addition of $`(3, 1)`,
+$`(1, 1)` and $`(5, 1)` gives $`(2, 3)`, which represents $`x(P + Q) = 3`. For $`(1, 3)` and
+$`(1, 4) = (1, 3) + (0, 0)` the difference is the distinguished point of order two, and the output
+is $`(0, 0)`. Over $`\mathbb{F}_5` the point $`T = (2, 0)` has order two but is not the
+distinguished one, and adding infinity to it with difference $`T` gives a nonzero representative of
+$`T`, as
+{name (full := TauCeti.Montgomery.diffAdd_coordinates_some_ne_zero)}`diffAdd_coordinates_some_ne_zero`
+predicts for every affine point with nonzero $`x`-coordinate. Modulo $`35` the formula is applied to
 pairs over a composite modulus.
 -/
 

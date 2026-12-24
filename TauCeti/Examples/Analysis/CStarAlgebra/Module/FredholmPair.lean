@@ -10,14 +10,17 @@ public import TauCeti.Algebra.Star.Grading.Clifford
 public import TauCeti.Analysis.CStarAlgebra.Module.Adjointable.Complex
 public import TauCeti.Analysis.CStarAlgebra.Module.FredholmPair
 
-/-!
-# The degenerate graded Fredholm pair on `ℂ^(1|1)`
+set_option doc.verso true
 
-For `A = ℂ`, the Hilbert space `ℂ²` graded by `diag(1, -1)` is the graded module `ℂ^(1|1)`. The
-swap `F = [[0, 1], [1, 0]]` is odd, self-adjoint and squares to `1`, so `(ℂ^(1|1), F)` is a
-degenerate graded Fredholm pair; `F` is injective, so both its kernels, on the even and on the
-odd summand, vanish. The matrices are `TauCeti.Clifford₂.gradingOp` and `TauCeti.Clifford₂.e₁`,
-acting on `EuclideanSpace ℂ (Fin 2)` through `Matrix.toEuclideanCLM`.
+/-!
+# The degenerate graded Fredholm pair on $`\mathbb{C}^{1|1}`
+
+For $`A = \mathbb{C}`, the Hilbert space $`\mathbb{C}^2` graded by $`\operatorname{diag}(1, -1)` is
+the graded module $`\mathbb{C}^{1|1}`. The swap $`F = [[0, 1], [1, 0]]` is odd, self-adjoint and
+squares to $`1`, so $`(\mathbb{C}^{1|1}, F)` is a degenerate graded Fredholm pair; $`F` is
+injective, so both its kernels, on the even and on the odd summand, vanish. The matrices are
+{name}`TauCeti.Clifford₂.gradingOp` and {name}`TauCeti.Clifford₂.e₁`, acting on
+{lean}`EuclideanSpace ℂ (Fin 2)` through {name}`Matrix.toEuclideanCLM`.
 -/
 
 public section
@@ -27,13 +30,15 @@ open scoped ComplexOrder WithCStarModule
 
 namespace TauCeti.FredholmPairExample
 
-/-- `2 × 2` complex matrices as adjointable operators on the Hilbert `ℂ`-module `ℂ²`. -/
+/-- $`2 \times 2` complex matrices as adjointable operators on the Hilbert $`\mathbb{C}`-module
+$`\mathbb{C}^2`. -/
 noncomputable def toAdjointable :
     Matrix (Fin 2) (Fin 2) ℂ ≃⋆ₐ[ℂ]
       AdjointableMap ℂ (EuclideanSpace ℂ (Fin 2)) (EuclideanSpace ℂ (Fin 2)) :=
   Matrix.toEuclideanCLM.trans AdjointableMap.starAlgEquivContinuousLinearMapComplex.symm
 
-/-- The grading operator `diag(1, -1)` of `ℂ^(1|1)`, a self-adjoint unitary. -/
+/-- The grading operator $`\operatorname{diag}(1, -1)` of $`\mathbb{C}^{1|1}`, a self-adjoint
+unitary. -/
 noncomputable def gradingUnitary :
     unitary (AdjointableMap ℂ (EuclideanSpace ℂ (Fin 2)) (EuclideanSpace ℂ (Fin 2))) :=
   ⟨toAdjointable gradingOp, Unitary.map_mem toAdjointable gradingOp_mem_unitary⟩
@@ -43,7 +48,7 @@ theorem isSelfAdjoint_gradingUnitary :
       (EuclideanSpace ℂ (Fin 2))) :=
   isSelfAdjoint_gradingOp.map toAdjointable
 
-/-- The grading of `ℂ^(1|1)`. -/
+/-- The grading of $`\mathbb{C}^{1|1}`. -/
 noncomputable def grading :
     CStarModuleGrading (StarGrading.trivial ℂ) (EuclideanSpace ℂ (Fin 2)) :=
   CStarModuleGrading.ofSelfAdjointUnitary gradingUnitary isSelfAdjoint_gradingUnitary
@@ -56,7 +61,7 @@ theorem toAdjointable_e₁_mem_odd : toAdjointable e₁ ∈ grading.operatorGrad
   simp only [gradingUnitary]
   rw [← map_mul, ← map_mul, ← map_neg, h]
 
-/-- The degenerate graded Fredholm pair `(ℂ^(1|1), F)` with `F = [[0, 1], [1, 0]]`. -/
+/-- The degenerate graded Fredholm pair $`(\mathbb{C}^{1|1}, F)` with $`F = [[0, 1], [1, 0]]`. -/
 noncomputable def swapPair :
     GradedFredholmPair (StarGrading.trivial ℂ) (EuclideanSpace ℂ (Fin 2)) :=
   .ofDegenerate grading (toAdjointable e₁) isCountablyGenerated_of_separableSpace

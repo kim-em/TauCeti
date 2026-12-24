@@ -12,43 +12,48 @@ import TauCeti.AlgebraicGeometry.Morphisms.CodimensionOne.AdjoinRoot
 import TauCeti.RingTheory.DiscreteValuationRing.Basic
 import TauCeti.RingTheory.DiscreteValuationRing.Eisenstein
 import TauCeti.RingTheory.Etale.AdjoinRoot
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Test: the Artin–Schreier cover of the punctured line is wildly ramified
 
-Let `k` be a field of characteristic `p` and `t` the coordinate of the affine line `𝔸¹_k`. The
-Artin–Schreier equation `y ^ p - y = 1 / t` defines a finite étale cover of `D(t) = 𝔸¹_k ∖ {0}`:
-the polynomial `Y ^ p - Y - 1 / t` is monic with derivative `-1`. This file checks that the cover
-is not tamely ramified over `𝔸¹_k` in codimension one, in the sense of Stacks, Section 58.31
-(`AlgebraicGeometry.Scheme.Hom.IsTamelyRamifiedInCodimOne`). It is the standard example of a
+Let $`k` be a field of characteristic $`p` and $`t` the coordinate of the affine line
+$`\mathbb{A}^1_k`. The Artin–Schreier equation $`y^p - y = 1 / t` defines a finite étale cover of
+$`D(t) = \mathbb{A}^1_k \setminus \{0\}`: the polynomial $`Y^p - Y - 1 / t` is monic with derivative
+$`-1`. This file checks that the cover is not tamely ramified over $`\mathbb{A}^1_k` in codimension
+one, in the sense of Stacks, Section 58.31
+({name}`AlgebraicGeometry.Scheme.Hom.IsTamelyRamifiedInCodimOne`). It is the standard example of a
 wildly ramified cover, the kind of cover that Abhyankar's lemma excludes by assuming tameness.
 
-The cover is presented by an integral model over `k[t]`. The element `y` is not integral over
-`k[t]`, as `y ^ p` has a pole along `t = 0`, but its inverse `u = 1 / y` is: multiplying
-`y ^ p - y - 1 / t = 0` by `-t u ^ p` gives `u ^ p + t u ^ (p - 1) - t = 0`. So the cover is the
-restriction to `D(t)` of `Spec S → Spec k[t]` with `S = k[t][u] / (u ^ p + t u ^ (p - 1) - t)`, and
-after inverting `t` the two presentations agree:
-`S[1 / t] ≅ k[t, 1 / t][y] / (y ^ p - y - 1 / t)`, with `u y = 1`.
+The cover is presented by an integral model over $`k[t]`. The element $`y` is not integral over
+$`k[t]`, as $`y^p` has a pole along $`t = 0`, but its inverse $`u = 1 / y` is: multiplying
+$`y^p - y - 1 / t = 0` by $`-t u^p` gives $`u^p + t u^{p - 1} - t = 0`. So the cover is the
+restriction to $`D(t)` of $`\operatorname{Spec} S \to \operatorname{Spec} k[t]` with
+$`S = k[t][u] / (u^p + t u^{p - 1} - t)`, and after inverting $`t` the two presentations agree:
+$`S[1 / t] \cong k[t, 1 / t][y] / (y^p - y - 1 / t)`, with $`u y = 1`.
 
-At the codimension-one point `t = 0`, the local ring `k[t]_(t)` is a discrete valuation ring with
-uniformizer `t`, and `u ^ p + t u ^ (p - 1) - t` is Eisenstein over it. So the residue field of the
-generic point of the cover is generated over `k(t)` by a root of an Eisenstein polynomial of
-degree `p` (`TauCeti.AlgebraicGeometry.residueField_adjoinRoot_induction`). The integral closure
-of `k[t]_(t)` in it is a discrete valuation ring with ramification index `p`, and `p` vanishes in
-the residue field `k` of `k[t]_(t)`: the cover is wildly ramified along `t = 0`
-(`Polynomial.IsEisensteinAt.isTamelyRamifiedWRT_iff`). This residue-field computation follows the
-one for standard tame covers in
-`TauCeti.AlgebraicGeometry.Morphisms.CodimensionOne.StandardTameCover`, with the Eisenstein
-polynomial `u ^ p + t u ^ (p - 1) - t` in place of `X ^ e - f`.
+At the codimension-one point $`t = 0`, the local ring $`k[t]_t` is a discrete valuation ring with
+uniformizer $`t`, and $`u^p + t u^{p - 1} - t` is Eisenstein over it. So the residue field of the
+generic point of the cover is generated over $`k(t)` by a root of an Eisenstein polynomial of degree
+$`p` ({name}`TauCeti.AlgebraicGeometry.residueField_adjoinRoot_induction`). The integral closure of
+$`k[t]_t` in it is a discrete valuation ring with ramification index $`p`, and $`p` vanishes in the
+residue field $`k` of $`k[t]_t`: the cover is wildly ramified along $`t = 0`
+({name}`Polynomial.IsEisensteinAt.isTamelyRamifiedWRT_iff`). This residue-field computation follows
+the one for standard tame covers in
+{module -checked}`TauCeti.AlgebraicGeometry.Morphisms.CodimensionOne.StandardTameCover`, with the
+Eisenstein polynomial $`u^p + t u^{p - 1} - t` in place of $`X^e - f`.
 
-The algebraic steps hold over any Noetherian ring `A` of characteristic `p` and any nonunit
-nonzerodivisor `t ∈ A` with `A ⧸ (t)` reduced; the test specializes them to `A = 𝔽_p[t]`.
+The algebraic steps hold over any Noetherian ring $`A` of characteristic $`p` and any nonunit
+nonzerodivisor $`t \in A` with $`A / (t)` reduced; the test specializes them to
+$`A = \mathbb{F}_p[t]`.
 
 ## Main results
 
-* `TauCeti.Examples.CodimensionOne.test_artin_schreier_wild`: over `𝔽_p[t]`, the cover of `D(t)`
-  given by `u ^ p + t u ^ (p - 1) - t = 0`, that is `y ^ p - y = 1 / t`, is finite étale and not
-  tamely ramified over `𝔸¹_{𝔽_p}` in codimension one.
+* {forward}`TauCeti.Examples.CodimensionOne.test_artin_schreier_wild`: over $`\mathbb{F}_p[t]`, the
+  cover of $`D(t)` given by $`u^p + t u^{p - 1} - t = 0`, that is $`y^p - y = 1 / t`, is finite
+  étale and not tamely ramified over $`\mathbb{A}^1_{\mathbb{F}_p}` in codimension one.
 
 ## References
 
@@ -67,25 +72,25 @@ section Polynomial
 
 variable {T : Type*} [CommRing T] (a : T) {p : ℕ}
 
-/-- The lower terms `a X ^ (p - 1) - a` of the model polynomial have degree less than `p`. -/
+/-- The lower terms $`a X^{p - 1} - a` of the model polynomial have degree less than {lean}`p`. -/
 private theorem degree_lt (hp : 1 ≤ p) : (C a * X ^ (p - 1) - C a : T[X]).degree < p :=
   (degree_sub_le _ _).trans_lt (max_lt
     ((degree_C_mul_X_pow_le _ _).trans_lt (by exact_mod_cast (by omega : p - 1 < p)))
     (degree_C_le.trans_lt (by exact_mod_cast (by omega : 0 < p))))
 
-/-- The polynomial `X ^ p + a X ^ (p - 1) - a` is monic, for `p ≥ 1`. -/
+/-- The polynomial $`X^p + a X^{p - 1} - a` is monic, for $`p \ge 1`. -/
 private theorem monic_model (hp : 1 ≤ p) : (X ^ p + C a * X ^ (p - 1) - C a : T[X]).Monic := by
   rw [add_sub_assoc]
   exact monic_X_pow_add (degree_lt a hp)
 
-/-- The polynomial `X ^ p + a X ^ (p - 1) - a` has degree `p`, for `p ≥ 1`. -/
+/-- The polynomial $`X^p + a X^{p - 1} - a` has degree {lean}`p`, for $`p \ge 1`. -/
 private theorem natDegree_model [Nontrivial T] (hp : 1 ≤ p) :
     (X ^ p + C a * X ^ (p - 1) - C a : T[X]).natDegree = p := by
   rw [add_sub_assoc, natDegree_add_eq_left_of_degree_lt
     (by rw [degree_X_pow]; exact degree_lt a hp), natDegree_X_pow]
 
-/-- Over a discrete valuation ring with uniformizer `π`, the polynomial `X ^ p + π X ^ (p - 1) - π`
-is Eisenstein, for `p ≥ 2`. -/
+/-- Over a discrete valuation ring with uniformizer {lean}`π`, the polynomial
+$`X^p + \pi X^{p - 1} - \pi` is Eisenstein, for $`p \ge 2`. -/
 private theorem isEisensteinAt_of_irreducible [IsDomain T] [IsDiscreteValuationRing T] {π : T}
     (hπ : Irreducible π) (hp : 2 ≤ p) :
     (X ^ p + C π * X ^ (p - 1) - C π).IsEisensteinAt (maximalIdeal T) := by
@@ -109,22 +114,22 @@ end Polynomial
 
 section Localization
 
-/-! Throughout, `A` is a commutative ring, `t ∈ A`, `S = A[u] / (u ^ p + t u ^ (p - 1) - t)` and
-`h = Y ^ p - Y - 1 / t` over `A[1 / t]`. -/
+/-! Throughout, $`A` is a commutative ring, $`t \in A`, $`S = A[u] / (u^p + t u^{p - 1} - t)` and
+$`h = Y^p - Y - 1 / t` over $`A[1 / t]`. -/
 
 variable {A : Type u} [CommRing A] (t : A) (p : ℕ)
 
-/-- The integral model `A[u] / (u ^ p + t u ^ (p - 1) - t)` of the Artin–Schreier cover. -/
+/-- The integral model $`A[u] / (u^p + t u^{p - 1} - t)` of the Artin–Schreier cover. -/
 private abbrev Model : Type _ := AdjoinRoot (X ^ p + C t * X ^ (p - 1) - C t : A[X])
 
-/-- The Artin–Schreier polynomial `Y ^ p - Y - 1 / t` over `A[1 / t]`. -/
+/-- The Artin–Schreier polynomial $`Y^p - Y - 1 / t` over $`A[1 / t]`. -/
 private noncomputable abbrev awayPoly : (Localization.Away t)[X] :=
   X ^ p - X - C (IsLocalization.Away.invSelf t)
 
 variable {t p}
 
-/-- In `S[1 / t]`, the image `u` of the root of the model has the inverse
-`y = u ^ (p - 2) (u + t) / t`, and `y ^ p - y = 1 / t`. -/
+/-- In $`S[1 / t]`, the image $`u` of the root of the model has the inverse
+$`y = u^{p - 2} (u + t) / t`, and $`y^p - y = 1 / t`. -/
 private theorem mul_eq_one_and_eval₂_eq_zero (hp : 2 ≤ p) :
     let i := Localization.awayMap (algebraMap A (Model t p)) t
     let u := algebraMap (Model t p) (Localization.Away (algebraMap A (Model t p) t))
@@ -160,8 +165,8 @@ private theorem mul_eq_one_and_eval₂_eq_zero (hp : 2 ≤ p) :
   simp only [awayPoly, eval₂_sub, eval₂_X_pow, eval₂_X, eval₂_C]
   exact hu.mul_right_eq_zero.mp h2
 
-/-- In `A[1 / t][Y] / (Y ^ p - Y - 1 / t)`, the root `y` has the inverse `u = t (y ^ (p - 1) - 1)`,
-and `u ^ p + t u ^ (p - 1) - t = 0`. -/
+/-- In $`A[1 / t][Y] / (Y^p - Y - 1 / t)`, the root $`y` has the inverse $`u = t (y^{p - 1} - 1)`,
+and $`u^p + t u^{p - 1} - t = 0`. -/
 private theorem mul_eq_one_and_eval₂_eq_zero_awayPoly (hp : 2 ≤ p) :
     let y := AdjoinRoot.root (awayPoly t p)
     let u := algebraMap A (AdjoinRoot (awayPoly t p)) t * (y ^ (p - 1) - 1)
@@ -192,8 +197,8 @@ private theorem mul_eq_one_and_eval₂_eq_zero_awayPoly (hp : 2 ≤ p) :
   simp only [eval₂_sub, eval₂_add, eval₂_mul, eval₂_X_pow, eval₂_C, hq]
   exact hy.mul_right_eq_zero.mp h2
 
-/-- The map `A[1 / t] → A[1 / t][y] / (y ^ p - y - 1 / t)` extends to `S[1 / t]`, sending `u` to
-`t (y ^ (p - 1) - 1) = 1 / y`. -/
+/-- The map $`A[1 / t] \to A[1 / t][y] / (y^p - y - 1 / t)` extends to $`S[1 / t]`, sending $`u` to
+$`t (y^{p - 1} - 1) = 1 / y`. -/
 private theorem exists_ringHom_away (hp : 2 ≤ p) :
     ∃ φ : Localization.Away (algebraMap A (Model t p) t) →+* AdjoinRoot (awayPoly t p),
       φ.comp (Localization.awayMap (algebraMap A (Model t p)) t) = AdjoinRoot.of _ ∧
@@ -220,9 +225,9 @@ private theorem exists_ringHom_away (hp : 2 ≤ p) :
     rw [IsScalarTower.algebraMap_apply A (Localization.Away t), AdjoinRoot.algebraMap_eq]
   · rw [hφ, AdjoinRoot.lift_root]
 
-/-- **The Artin–Schreier presentation away from `t`.** After inverting `t`, the model
-`A[u] / (u ^ p + t u ^ (p - 1) - t)` is `A[1 / t][y] / (y ^ p - y - 1 / t)`, by a ring isomorphism
-over `A[1 / t]` under which `u y = 1`. -/
+/-- *The Artin–Schreier presentation away from {lean}`t`.* After inverting {lean}`t`, the model
+$`A[u] / (u^p + t u^{p - 1} - t)` is $`A[1 / t][y] / (y^p - y - 1 / t)`, by a ring isomorphism
+over $`A[1 / t]` under which $`u y = 1`. -/
 private theorem exists_ringEquiv_awayPoly (hp : 2 ≤ p) :
     ∃ e : AdjoinRoot (awayPoly t p) ≃+* Localization.Away (algebraMap A (Model t p) t),
       e.toRingHom.comp (AdjoinRoot.of _) = Localization.awayMap (algebraMap A (Model t p)) t ∧
@@ -258,7 +263,8 @@ private theorem exists_ringEquiv_awayPoly (hp : 2 ≤ p) :
   refine ⟨RingEquiv.ofRingHom ψ φ h₁ h₂, AdjoinRoot.lift_comp_of hy, ?_⟩
   exact (congrArg (_ * ·) (AdjoinRoot.lift_root hy)).trans hyu
 
-/-- In characteristic `p ≥ 2`, the restriction to `D(t)` of `Spec S → Spec A` is finite étale. -/
+/-- In characteristic $`p \ge 2`, the restriction to $`D(t)` of
+$`\operatorname{Spec} S \to \operatorname{Spec} A` is finite étale. -/
 private theorem isFinite_and_etale (hp : 2 ≤ p) (hchar : (p : A) = 0) :
     IsFinite (Spec.map (CommRingCat.ofHom (algebraMap A (Model t p))) ∣_
         PrimeSpectrum.basicOpen t) ∧
@@ -300,9 +306,10 @@ open TauCeti.AlgebraicGeometry
 
 variable {A : Type u} [CommRing A] {t : A} {p : ℕ}
 
-/-- If `t` is a nonunit nonzerodivisor of a Noetherian ring `A` with `A ⧸ (t)` reduced, and
-`p ≥ 2` vanishes in `A`, then the restriction to `D(t)` of `Spec S → Spec A` is not tamely ramified
-over `Spec A` in codimension one. -/
+/-- If {lean}`t` is a nonunit nonzerodivisor of a Noetherian ring {lean}`A` with $`A / (t)` reduced,
+and $`p \ge 2` vanishes in {lean}`A`, then the restriction to $`D(t)` of
+$`\operatorname{Spec} S \to \operatorname{Spec} A` is not tamely ramified over
+$`\operatorname{Spec} A` in codimension one. -/
 private theorem not_isTamelyRamifiedInCodimOne [IsNoetherianRing A] (ht : t ∈ nonZeroDivisors A)
     (htu : ¬IsUnit t) [IsReduced (A ⧸ Ideal.span {t})] (hp : 2 ≤ p) (hchar : (p : A) = 0) :
     ¬ (Spec.map (CommRingCat.ofHom (algebraMap A (Model t p))) ∣_
@@ -331,9 +338,10 @@ private theorem not_isTamelyRamifiedInCodimOne [IsNoetherianRing A] (ht : t ∈ 
 
 end Ramification
 
-/-- Over a field `k` of characteristic `p`, the cover of `D(t) ⊆ 𝔸¹_k` given by
-`u ^ p + t u ^ (p - 1) - t = 0` is finite étale, it is `y ^ p - y = 1 / t` with `u y = 1`, and it is
-not tamely ramified over `𝔸¹_k` in codimension one. -/
+/-- Over a field {lean}`k` of characteristic {lean}`p`, the cover of
+$`D(t) \subseteq \mathbb{A}^1_k` given by $`u^p + t u^{p - 1} - t = 0` is finite étale, it is
+$`y^p - y = 1 / t` with $`u y = 1`, and it is not tamely ramified over $`\mathbb{A}^1_k` in
+codimension one. -/
 private theorem artinSchreier_wild (k : Type u) [Field k] (p : ℕ) [Fact p.Prime] [CharP k p] :
     (IsFinite (Spec.map (CommRingCat.ofHom (algebraMap k[X] (Model (X : k[X]) p))) ∣_
         PrimeSpectrum.basicOpen X) ∧
@@ -357,12 +365,14 @@ private theorem artinSchreier_wild (k : Type u) [Field k] (p : ℕ) [Fact p.Prim
   exact ⟨isFinite_and_etale hp hchar, exists_ringEquiv_awayPoly hp,
     not_isTamelyRamifiedInCodimOne X_mem_nonZeroDivisors not_isUnit_X hp hchar⟩
 
-/-- *test_artin_schreier_wild*: over `𝔽_p[t]`, the Artin–Schreier equation `y ^ p - y = 1 / t`
-defines a finite étale cover of `D(t)` that is not tamely ramified over `𝔸¹_{𝔽_p}` in codimension
-one, at `t = 0`. The cover is the restriction to `D(t)` of `Spec S → Spec 𝔽_p[t]` for the integral
-model `S = 𝔽_p[t][u] / (u ^ p + t u ^ (p - 1) - t)`, where `u = 1 / y`: after inverting `t`, the
-ring `S[1 / t]` is `𝔽_p[t, 1 / t][y] / (y ^ p - y - 1 / t)`, by an isomorphism over `𝔽_p[t, 1 / t]`
-under which `u y = 1`. -/
+/-- {forward}`TauCeti.Examples.CodimensionOne.test_artin_schreier_wild`: over
+$`\mathbb{F}_p[t]`, the Artin–Schreier equation $`y^p - y = 1 / t` defines a finite étale cover of
+$`D(t)` that is not tamely ramified over $`\mathbb{A}^1_{\mathbb{F}_p}` in codimension one, at
+$`t = 0`. The cover is the restriction to $`D(t)` of
+$`\operatorname{Spec} S \to \operatorname{Spec} \mathbb{F}_p[t]` for the integral model
+$`S = \mathbb{F}_p[t][u] / (u^p + t u^{p - 1} - t)`, where $`u = 1 / y`: after inverting $`t`, the
+ring $`S[1 / t]` is $`\mathbb{F}_p[t, 1 / t][y] / (y^p - y - 1 / t)`, by an isomorphism over
+$`\mathbb{F}_p[t, 1 / t]` under which $`u y = 1`. -/
 theorem test_artin_schreier_wild (p : ℕ) [Fact p.Prime] :
     (IsFinite (Spec.map (CommRingCat.ofHom (algebraMap (ZMod p)[X]
         (AdjoinRoot (X ^ p + C X * X ^ (p - 1) - C X : (ZMod p)[X][X])))) ∣_

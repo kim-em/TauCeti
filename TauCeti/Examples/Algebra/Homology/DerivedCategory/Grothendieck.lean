@@ -9,14 +9,17 @@ import TauCeti.Algebra.Homology.DerivedCategory.Grothendieck
 import Mathlib.AlgebraicGeometry.Sites.AffineEtale
 import Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.SheafOfModules
 import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.HasExt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Universes of derived morphisms for modules and sheaves
 
 These examples check that the small-Hom derived category has actual morphism types in
-`Type u`, for modules, module sheaves on a small ringed site, and étale module sheaves on a
-scheme in universe `u`. The last category has larger morphism types before deriving, so
-the bound is stronger than simply retaining the original morphism universe.
+{forward_lean}`Type u`, for modules, module sheaves on a small ringed site, and étale module sheaves
+on a scheme in universe $`u`. The last category has larger morphism types before deriving, so the
+bound is stronger than simply retaining the original morphism universe.
 
 The Ext comparison uses Mathlib's existing equivalence with derived morphisms. A separate
 example retains the standard larger derived category and checks that its morphism types

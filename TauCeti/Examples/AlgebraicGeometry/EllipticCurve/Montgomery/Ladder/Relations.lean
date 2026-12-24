@@ -9,14 +9,15 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.Montgomery.Ladder.Relations
 import Mathlib.Algebra.Field.ZMod
 import TauCeti.Examples.AlgebraicGeometry.EllipticCurve.Montgomery.CurveX3AddX
 
+set_option doc.verso true
+
 /-!
 # Examples of the binary Montgomery-ladder invariant
 
-Three true bits starting from `(3, 1)` on `y² = x³ + x` over `𝔽₇` give representatives
-of `[7]P` and `[8]P`. The invariant certifies that the second is infinity without
-assuming the order of `P`. Leading zero bits are also allowed. A distinguished
-two-torsion input gives a zero pair after one true bit, illustrating why it is excluded
-from the nonvanishing theorem.
+Three true bits starting from $`(3, 1)` on $`y^2 = x^3 + x` over $`\mathbb{F}_7` give
+representatives of $`[7]P` and $`[8]P`. The invariant certifies that the second is infinity without
+assuming the order of $`P`. Leading zero bits are also allowed. A distinguished two-torsion input
+gives a zero pair after one true bit, illustrating why it is excluded from the nonvanishing theorem.
 -/
 
 public section

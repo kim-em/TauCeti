@@ -8,13 +8,15 @@ module
 public import TauCeti.Analysis.Complex.Pompeiu.Sobolev.Comparison
 public import Mathlib.Tactic.NormNum
 
+set_option doc.verso true
+
 /-!
 # A nonzero square-root cone in the Sobolev Cauchy graph
 
-The compactly supported datum `‖z‖^(1/2) χ(z)` is continuous and Hölder of order one half.
-Its Cauchy integral gains one derivative: it is `C¹`, and its derivative is one-half Hölder.
-The graph operator constructed from `Lᵖ` data has this same derivative almost everywhere.
-This tests the rough order-zero Hölder gain on a nonzero datum without a `C¹` input assumption.
+The compactly supported datum $`\|z\|^{1/2} \chi(z)` is continuous and Hölder of order one half.
+Its Cauchy integral gains one derivative: it is $`C^1`, and its derivative is one-half Hölder.
+The graph operator constructed from $`L^p` data has this same derivative almost everywhere.
+This tests the rough order-zero Hölder gain on a nonzero datum without a $`C^1` input assumption.
 -/
 
 public noncomputable section
@@ -61,7 +63,7 @@ theorem cone_nonzero : cone (1 / 4) ≠ 0 := by
 theorem cone_memLp (p : ℝ≥0∞) : MemLp cone p (volume : Measure ℂ) :=
   cone_continuous.memLp_of_hasCompactSupport cone_compact
 
-/-- Its Cauchy integral is globally `C¹`. -/
+/-- Its Cauchy integral is globally $`C^1`. -/
 theorem cone_cauchy_contDiff : ContDiff ℝ 1 (cauchyTransform cone) := by
   apply contDiff_iff_contDiffAt.2
   intro z

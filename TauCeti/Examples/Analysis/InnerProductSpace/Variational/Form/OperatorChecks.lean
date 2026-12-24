@@ -7,20 +7,27 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.Variational.Form.Operator
 public import TauCeti.Examples.Analysis.InnerProductSpace.LaxMilgram
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for the operator of a shifted coercive form
 
-On `V = H = ℝ` with `J = id`, the form `Q(u, v) = q u v` represents multiplication by `q`. These
-checks compute the solution operator `S` of a shift `B = Q + c ⟪J·, J·⟫` and the form operator
-`A = S⁻¹ - c` in two scalar models, which pin down the conventions:
+On $`V = H = \mathbb{R}` with $`J = \operatorname{id}`, the form $`Q(u, v) = q u v` represents
+multiplication by $`q`. These checks compute the solution operator $`S` of a shift
+$`B = Q + c \langle J\cdot, J\cdot \rangle` and the form operator $`A = S^{-1} - c` in two scalar
+models, which pin down the conventions:
 
-* `Q(u, v) = 2 u v`, `c = 0`: the solution map sends `h` to `h / 2`, so `S = ½ Id` and `A = 2 Id`,
-  the multiplication `Q` represents. Exchanging the two entries of the graph would give `½ Id`
+* $`Q(u, v) = 2 u v`, $`c = 0`: the solution map sends $`h` to $`h / 2`, so
+  $`S = \tfrac{1}{2} \operatorname{Id}` and $`A = 2 \operatorname{Id}`, the multiplication $`Q`
+  represents. Exchanging the two entries of the graph would give $`\tfrac{1}{2} \operatorname{Id}`
   instead.
-* `Q(u, v) = -u v`: the shift `c = 1` gives `B = 0`, which is not coercive; `c = 2` gives
-  `B(u, v) = u v`, `S = Id` and `A = S⁻¹ - 2 = -Id`; `c = 3` gives `S = ½ Id` and the same
-  `A = 2 - 3 = -Id`. The sign error `S⁻¹ + c` would give `3 Id` for `c = 2` and `5 Id` for `c = 3`.
+* $`Q(u, v) = -u v`: the shift $`c = 1` gives $`B = 0`, which is not coercive; $`c = 2` gives
+  $`B(u, v) = u v`, {forward_lean}`S = Id` and $`A = S^{-1} - 2 = -\operatorname{Id}`; $`c = 3`
+  gives $`S = \tfrac{1}{2} \operatorname{Id}` and the same $`A = 2 - 3 = -\operatorname{Id}`. The
+  sign error $`S^{-1} + c` would give $`3 \operatorname{Id}` for $`c = 2` and $`5 \operatorname{Id}`
+  for $`c = 3`.
 -/
 
 public section
@@ -54,7 +61,7 @@ namespace TauCeti.Examples.FormOperatorChecks
 
 open LaxMilgram
 
-/-! ### `Q(u, v) = 2 u v`, `c = 0` -/
+/-! ## $`Q(u, v) = 2 u v`, $`c = 0` -/
 
 /-- For `Q(u, v) = 2 u v` and `c = 0`, the solution operator is `S = ½ Id`. -/
 example (h : ℝ) :
@@ -64,13 +71,14 @@ example (h : ℝ) :
       (J := ContinuousLinearMap.id ℝ ℝ) (u := h) (κ := 2) (by norm_num)
       (fun v ↦ by simp [twoMul, RCLike.inner_apply]; ring)
 
-/-- For `Q(u, v) = 2 u v` and `c = 0`, the form operator is `A = 2 Id` on all of `ℝ`. -/
+/-- For $`Q(u, v) = 2 u v` and $`c = 0`, the form operator is $`A = 2 \operatorname{Id}` on all of
+$`\mathbb{R}`. -/
 theorem formOperator_twoMul_zero :
     isCoercive_twoMul.formOperator (ContinuousLinearMap.id ℝ ℝ) 0 =
       ((2 : ℝ) • (LinearMap.id : ℝ →ₗ[ℝ] ℝ)).toPMap ⊤ :=
   IsCoercive.formOperator_eq_of_mul _ (fun u v ↦ by simp [twoMul])
 
-/-! ### `Q(u, v) = -u v`, `c = 1, 2, 3` -/
+/-! ### $`Q(u, v) = -u v`, $`c = 1, 2, 3` -/
 
 /-- The shift `c = 1` of `Q(u, v) = -u v` is not coercive. -/
 example {B : ℝ →L[ℝ] ℝ →L[ℝ] ℝ}

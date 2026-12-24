@@ -11,6 +11,8 @@ import TauCeti.LinearAlgebra.RootSystem.FiniteType.Dynkin
 import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Tactic.FinCases
 
+set_option doc.verso true
+
 /-!
 # Examples of the Dynkin classification of mutation classes
 
@@ -70,7 +72,7 @@ private theorem exists_isFiniteType_cartanCompanion_matrixMutationWord_zero_fin_
   rw [matrixMutationWord_nil]
   exact (h.isFiniteType_cartanCompanion_iff_of_card_le_two (by simp)).mpr fun _ _ _ ↦ by simp
 
-/-- The `2 × 2` zero matrix has Dynkin-type multiset `{A₁, A₁}`. -/
+/-- The $`2 \times 2` zero matrix has Dynkin-type multiset $`\{A_1, A_1\}`. -/
 theorem dynkinTypeMultiset_zero_fin_two :
     ∃ (h : (0 : Matrix (Fin 2) (Fin 2) ℤ).IsSkewSymmetrizer (fun _ ↦ 1))
       (hft : ∃ w : List (Fin 2), TauCeti.IsFiniteType

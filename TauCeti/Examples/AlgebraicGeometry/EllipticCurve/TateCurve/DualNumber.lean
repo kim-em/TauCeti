@@ -11,15 +11,19 @@ import TauCeti.RingTheory.MvPowerSeries.Basic
 import TauCeti.RingTheory.MvPowerSeries.DualNumber
 import TauCeti.RingTheory.PowerSeries.Basic
 
+set_option doc.verso true
+
 /-!
 # The Tate discriminant over the dual numbers
 
-The discriminant of the Tate curve over `ℚ⟦q⟧` pulls back coefficientwise to the discriminant
-over `ℚ[ε]⟦q⟧`. Multiplying the latter by `1 + ε` gives a series that no longer descends to `ℚ`,
-although its reduction modulo `ε` agrees with the original series. Their difference over `ℚ[ε]`
-squares to zero. The theorems `TauCeti.coeff_one_tateCurve_Δ` and `TauCeti.coeff_two_tateCurve_Δ`
-give the coefficients in degrees one and two. The first coefficient of the deformed discriminant
-is `1 + ε`, which witnesses the failure of descent.
+The discriminant of the Tate curve over $`\mathbb{Q}[[q]]` pulls back coefficientwise to the
+discriminant over $`\mathbb{Q}[\varepsilon][[q]]`. Multiplying the latter by $`1 + \varepsilon`
+gives a series that no longer descends to $`\mathbb{Q}`, although its reduction modulo
+$`\varepsilon` agrees with the original series. Their difference over $`\mathbb{Q}[\varepsilon]`
+squares to zero. The theorems {name}`TauCeti.coeff_one_tateCurve_Δ` and
+{name}`TauCeti.coeff_two_tateCurve_Δ` give the coefficients in degrees one and two. The first
+coefficient of the deformed discriminant is $`1 + \varepsilon`, which witnesses the failure of
+descent.
 -/
 
 open scoped DualNumber

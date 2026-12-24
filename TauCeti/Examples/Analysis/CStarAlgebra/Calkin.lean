@@ -10,18 +10,26 @@ public import TauCeti.Analysis.CStarAlgebra.Calkin
 import Mathlib.RingTheory.SimpleRing.Congr
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 import TauCeti.RingTheory.Semisimple.EndAlgebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sanity checks for compact-operator ideals and the Calkin algebra
 
 This file collects concrete typeclass synthesis and specialization checks for
-`TauCeti.compactOperatorIdeal` and `TauCeti.CalkinAlgebra`:
-* `↥(compactOperatorIdeal ℂ H)` synthesizes `NonUnitalCStarAlgebra` and `CalkinAlgebra ℂ H`
-  synthesizes `CStarAlgebra`.
-* On `EuclideanSpace ℂ (Fin d)`, `compactOperatorIdeal` is `⊤`, on `EuclideanSpace ℂ (Fin 2)` the
-  endomorphism algebra has only `⊥` and `⊤` as two-sided ideals, and for finite `n` the Calkin
-  algebra `CalkinAlgebra ℂ (EuclideanSpace ℂ n)` is a subsingleton.
-* On `ℓ²(ℕ, ℂ)`, `CalkinAlgebra ℂ ℓ²(ℕ, ℂ)` synthesizes `IsSimpleRing` with zero hypotheses.
+{name}`TauCeti.compactOperatorIdeal` and {name}`TauCeti.CalkinAlgebra`:
+* $`\operatorname{compactOperatorIdeal}(\mathbb{C}, H)` synthesizes {name}`NonUnitalCStarAlgebra`
+  and $`\operatorname{CalkinAlgebra}(\mathbb{C}, H)` synthesizes {name}`CStarAlgebra`.
+* On {forward_lean}`EuclideanSpace ℂ (Fin d)`,
+  {name (full := TauCeti.compactOperatorIdeal)}`compactOperatorIdeal` is $`\top`, on
+  {lean}`EuclideanSpace ℂ (Fin 2)` the endomorphism algebra has only $`\bot` and $`\top` as
+  two-sided ideals, and for finite $`n` the Calkin algebra
+  $`\operatorname{CalkinAlgebra}(\mathbb{C}, \operatorname{EuclideanSpace}(\mathbb{C}, n))` is a
+  subsingleton.
+* On $`\mathcal{l}^2(\mathbb{N}, \mathbb{C})`,
+  $`\operatorname{CalkinAlgebra}(\mathbb{C}, \ell^2(\mathbb{N}, \mathbb{C}))` synthesizes
+  {name}`IsSimpleRing` with zero hypotheses.
 -/
 
 public noncomputable section

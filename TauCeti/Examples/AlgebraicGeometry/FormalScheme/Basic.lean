@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicGeometry.FormalScheme.Basic
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.Topology.Instances.ZMod
 
+set_option doc.verso true
+
 /-!
 # Checks for the formal-scheme carrier
 

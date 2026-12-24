@@ -7,15 +7,19 @@ module
 
 public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Invariant.Quotient
 
+set_option doc.verso true
+
 /-!
 # Tests: the orbit space of the adic spectrum
 
-Throughout, a finite group `G` acts by continuous ring automorphisms on a Tate ring `A`, and in the
-statements about `Spa(A, A⁺)` it preserves `A⁺`, so that it acts on `Spa(A, A⁺)`. If moreover the
-action fixes every element of `A`, the induced action on `Spv A` is trivial, so the orbits in
-`Spa(A, A⁺)` are points and restriction to the invariants is injective, hence a homeomorphism
-`Spa(A, A⁺) ≅ Spa(Aᴳ, A^{+G})`. Without that extra hypothesis, two points in one orbit still have
-the same image in the orbit space and in `Spa(Aᴳ, A^{+G})`.
+Throughout, a finite group $`G` acts by continuous ring automorphisms on a Tate ring $`A`, and in
+the statements about $`\operatorname{Spa}(A, A^+)` it preserves $`A^+`, so that it acts on
+$`\operatorname{Spa}(A, A^+)`. If moreover the action fixes every element of $`A`, the induced
+action on $`\operatorname{Spv}(A)` is trivial, so the orbits in $`\operatorname{Spa}(A, A^+)` are
+points and restriction to the invariants is injective, hence a homeomorphism
+$`\operatorname{Spa}(A, A^+) \cong \operatorname{Spa}(A^G, A^{+G})`. Without that extra hypothesis,
+two points in one orbit still have the same image in the orbit space and in
+$`\operatorname{Spa}(A^G, A^{+G})`.
 -/
 
 public section
@@ -26,7 +30,7 @@ namespace TauCeti.Examples.SpaInvariant
 
 variable {A G : Type*} [CommRing A] [Group G] [MulSemiringAction G A]
 
-/-- For an action fixing every element, `G` acts trivially on `Spv A`. -/
+/-- For an action fixing every element, {lean}`G` acts trivially on {lean}`Spv A`. -/
 theorem smul_eq_self (h : ∀ (g : G) (a : A), g • a = a) (g : G) (v : Spv A) :
     g • v = v := by
   have hg : MulSemiringAction.toRingHom G A g⁻¹ = RingHom.id A := RingHom.ext (h g⁻¹)

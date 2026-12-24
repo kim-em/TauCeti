@@ -13,26 +13,35 @@ import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import Mathlib.Analysis.Calculus.FDeriv.Norm
 import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
 import Mathlib.MeasureTheory.Integral.Gamma
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for the weighted coarea formula
 
-* **The norm on the Gaussian plane.** For `f(x) = ‖x‖` on `ℝ²`, `g = 1` and the Gaussian weight,
-  the left side of the Lipschitz weighted coarea formula is `∫ ‖∇f‖ dγ = 1`
-  (`lintegral_enorm_fderiv_norm_gaussianWeight`), since `‖∇f‖ = 1` off the origin, and the right
-  side is computed independently: the level set `{‖x‖ = t}` is the circle of radius `t`, of length
-  `2πt`, on which `e^{−W} = (2π)^{−1} e^{−t²/2}`, so it is
-  `∫_0^∞ (2π)^{−1} e^{−t²/2} 2πt dt = 1` (`lintegral_setLIntegral_norm_preimage_gaussianWeight`).
-* **Indicators.** For `u = 1_U` the superlevel set `{u > t}` is the whole space for `t < 0`, `U`
-  for `0 ≤ t < 1` and empty for `t ≥ 1`, so for a `C¹` weight
-  `∫_ℝ P_μ({1_U > t}; Ω) dt = ∫_0^1 P_μ(U; Ω) dt = P_μ(U; Ω)`
-  (`lintegral_weightedPerimeter_setOf_lt_indicator`), as the weighted coarea formula requires of
-  `V_μ(1_U; Ω) = P_μ(U; Ω)` (`weightedPerimeter_eq_lintegral_weightedPerimeter_setOf_lt_indicator`).
-* **The identity on the Gaussian line.** For `u(t) = t` on `ℝ` with the Gaussian weight, the
-  superlevel sets are the half-lines `(s, ∞)`, of Gaussian perimeter `φ(s)`
-  (`gaussianPerimeter_Ioi`), so `∫_ℝ P_γ((s, ∞)) ds = ∫ φ = 1`
-  (`lintegral_gaussianPerimeter_Ioi`) and the weighted coarea formula gives `V_γ(id; ℝ) = 1`
-  (`weightedVariation_gaussianWeight_id`).
+* *The norm on the Gaussian plane.* For $`f(x) = \|x\|` on $`\mathbb{R}^2`, $`g = 1` and the
+  Gaussian weight, the left side of the Lipschitz weighted coarea formula is
+  $`\int \|\nabla f\| \, d\gamma = 1`
+  ({forward (full := TauCeti.Examples.WeightedCoarea.lintegral_enorm_fderiv_norm_gaussianWeight)}`lintegral_enorm_fderiv_norm_gaussianWeight`),
+  since $`\|\nabla f\| = 1` off the origin, and the right side is computed independently: the level
+  set $`\{\|x\| = t\}` is the circle of radius $`t`, of length $`2\pi t`, on which
+  $`e^{-W} = (2\pi)^{-1} e^{-t^2/2}`, so it is
+  $`\int_0^\infty (2\pi)^{-1} e^{-t^2/2} \, 2\pi t \, dt = 1`
+  ({forward (full := TauCeti.Examples.WeightedCoarea.lintegral_setLIntegral_norm_preimage_gaussianWeight)}`lintegral_setLIntegral_norm_preimage_gaussianWeight`).
+* *Indicators.* For $`u = 1_U` the superlevel set $`\{u > t\}` is the whole space for $`t < 0`, $`U`
+  for $`0 \le t < 1` and empty for $`t \ge 1`, so for a $`C^1` weight
+  $`\int_{\mathbb{R}} P_\mu(\{1_U > t\}; \Omega) \, dt = \int_0^1 P_\mu(U; \Omega) \, dt = P_\mu(U; \Omega)`
+  ({forward (full := TauCeti.Examples.WeightedCoarea.lintegral_weightedPerimeter_setOf_lt_indicator)}`lintegral_weightedPerimeter_setOf_lt_indicator`),
+  as the weighted coarea formula requires of $`V_\mu(1_U; \Omega) = P_\mu(U; \Omega)`
+  ({forward (full := TauCeti.Examples.WeightedCoarea.weightedPerimeter_eq_lintegral_weightedPerimeter_setOf_lt_indicator)}`weightedPerimeter_eq_lintegral_weightedPerimeter_setOf_lt_indicator`).
+* *The identity on the Gaussian line.* For $`u(t) = t` on $`\mathbb{R}` with the Gaussian weight,
+  the superlevel sets are the half-lines $`(s, \infty)`, of Gaussian perimeter $`\varphi(s)`
+  ({forward (full := TauCeti.Examples.WeightedCoarea.gaussianPerimeter_Ioi)}`gaussianPerimeter_Ioi`),
+  so $`\int_{\mathbb{R}} P_\gamma((s, \infty)) \, ds = \int \varphi = 1`
+  ({forward (full := TauCeti.Examples.WeightedCoarea.lintegral_gaussianPerimeter_Ioi)}`lintegral_gaussianPerimeter_Ioi`)
+  and the weighted coarea formula gives $`V_\gamma(\operatorname{id}; \mathbb{R}) = 1`
+  ({forward (full := TauCeti.Examples.WeightedCoarea.weightedVariation_gaussianWeight_id)}`weightedVariation_gaussianWeight_id`).
 -/
 
 open MeasureTheory ProbabilityTheory Set TopologicalSpace Metric
@@ -46,7 +55,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E] {W : E → ℝ} {Ω : Opens E}
 
 /-- The weighted perimeters of the superlevel sets of an indicator integrate to the weighted
-perimeter of the set: `∫_ℝ P_μ({1_U > t}; Ω) dt = P_μ(U; Ω)`. -/
+perimeter of the set: $`\int_{\mathbb{R}} P_\mu(\{1_U > t\}; \Omega) \, dt = P_\mu(U; \Omega)`. -/
 theorem lintegral_weightedPerimeter_setOf_lt_indicator (hW : ContDiff ℝ 1 W) (U : Set E) :
     ∫⁻ t, weightedPerimeter W Ω {x | t < U.indicator (1 : E → ℝ) x} = weightedPerimeter W Ω U := by
   have h : (fun t : ℝ => weightedPerimeter W Ω {x | t < U.indicator (1 : E → ℝ) x}) =
@@ -68,7 +77,8 @@ theorem lintegral_weightedPerimeter_setOf_lt_indicator (hW : ContDiff ℝ 1 W) (
   rw [h, lintegral_indicator_const measurableSet_Ico, Real.volume_Ico, sub_zero,
     ENNReal.ofReal_one, mul_one]
 
-/-- The weighted coarea formula for an indicator is the identity `P_μ(U; Ω) = P_μ(U; Ω)`. -/
+/-- The weighted coarea formula for an indicator is the identity
+$`P_\mu(U; \Omega) = P_\mu(U; \Omega)`. -/
 theorem weightedPerimeter_eq_lintegral_weightedPerimeter_setOf_lt_indicator (hW : ContDiff ℝ 1 W)
     {U : Set E} (hU : MeasurableSet U) :
     weightedPerimeter W Ω U = ∫⁻ t, weightedPerimeter W Ω {x | t < U.indicator (1 : E → ℝ) x} := by
@@ -76,7 +86,7 @@ theorem weightedPerimeter_eq_lintegral_weightedPerimeter_setOf_lt_indicator (hW 
   exact weightedVariation_eq_lintegral_weightedPerimeter hW
     (locallyIntegrableOn_indicator_const hU.nullMeasurableSet (1 : ℝ))
 
-/-- The Gaussian perimeter of the half-line `(s, ∞)` is `φ(s)`. -/
+/-- The Gaussian perimeter of the half-line $`(s, \infty)` is $`\varphi(s)`. -/
 theorem gaussianPerimeter_Ioi (s : ℝ) :
     gaussianPerimeter (Ioi s) = ENNReal.ofReal (gaussianPDFReal 0 1 s) := by
   have h : Ioi s =ᵐ[volume.restrict ((⊤ : Opens ℝ) : Set ℝ)] {x : ℝ | ⟪x, (1 : ℝ)⟫ < s}ᶜ := by
@@ -88,12 +98,13 @@ theorem gaussianPerimeter_Ioi (s : ℝ) :
     weightedPerimeter_compl contDiff_gaussianWeight, ← gaussianPerimeter_def,
     gaussianPerimeter_setOf_inner_lt (by simp) s]
 
-/-- `∫_ℝ P_γ((s, ∞)) ds = ∫ φ = 1`. -/
+/-- $`\int_{\mathbb{R}} P_\gamma((s, \infty)) \, ds = \int \varphi = 1`. -/
 theorem lintegral_gaussianPerimeter_Ioi : ∫⁻ s : ℝ, gaussianPerimeter (Ioi s) = 1 := by
   simp_rw [gaussianPerimeter_Ioi]
   exact lintegral_gaussianPDFReal_eq_one 0 one_ne_zero
 
-/-- **The weighted coarea formula on the Gaussian line**: `V_γ(id; ℝ) = ∫_ℝ P_γ((s, ∞)) ds = 1`. -/
+/-- *The weighted coarea formula on the Gaussian line*:
+$`V_\gamma(\operatorname{id}; \mathbb{R}) = \int_{\mathbb{R}} P_\gamma((s, \infty)) \, ds = 1`. -/
 theorem weightedVariation_gaussianWeight_id :
     weightedVariation (gaussianWeight ℝ) ⊤ id = 1 := by
   rw [weightedVariation_eq_lintegral_weightedPerimeter contDiff_gaussianWeight
@@ -101,10 +112,10 @@ theorem weightedVariation_gaussianWeight_id :
   -- The superlevel set `{x | t < id x}` is the half-line `Ioi t`.
   simp_rw [gaussianPerimeter_def, id_eq, ← Set.Ioi_def]
 
-/-! ### The norm on the Gaussian plane -/
+/-! ## The norm on the Gaussian plane -/
 
-/-- The `{‖x‖ = t}` fibre integral of the Gaussian density on `ℝ²` for `t > 0`: the density is
-`(2π)^{−1} e^{−t²/2}` on the circle of radius `t`, of length `2πt`. -/
+/-- The $`\{\|x\| = t\}` fibre integral of the Gaussian density on $`\mathbb{R}^2` for $`t > 0`: the
+density is $`(2\pi)^{-1} e^{-t^2/2}` on the circle of radius {lean}`t`, of length $`2\pi t`. -/
 theorem setLIntegral_norm_preimage_gaussianWeight {t : ℝ} (ht : 0 < t) :
     ∫⁻ x in (fun x : EuclideanSpace ℝ (Fin 2) => ‖x‖) ⁻¹' {t},
         ENNReal.ofReal (Real.exp (-gaussianWeight (EuclideanSpace ℝ (Fin 2)) x))
@@ -125,8 +136,9 @@ theorem setLIntegral_norm_preimage_gaussianWeight {t : ℝ} (ht : 0 < t) :
   norm_num [Real.rpow_neg_one, Real.Gamma_one]
   field_simp
 
-/-- **The right side for `‖x‖` on the Gaussian plane**:
-`∫_ℝ ∫_{‖x‖ = t} e^{−W} dμHE[1] dt = ∫_0^∞ (2π)^{−1} e^{−t²/2} 2πt dt = 1`. -/
+/-- *The right side for $`\|x\|` on the Gaussian plane*:
+$`\int_{\mathbb{R}} \int_{\{\|x\| = t\}} e^{-W} \, d\mu_{HE}[1] \, dt = \int_0^\infty (2\pi)^{-1} e^{-t^2/2} \, 2\pi t \, dt = 1`.
+-/
 theorem lintegral_setLIntegral_norm_preimage_gaussianWeight :
     ∫⁻ t, ∫⁻ x in (fun x : EuclideanSpace ℝ (Fin 2) => ‖x‖) ⁻¹' {t},
         ENNReal.ofReal (Real.exp (-gaussianWeight (EuclideanSpace ℝ (Fin 2)) x))
@@ -159,8 +171,8 @@ theorem lintegral_setLIntegral_norm_preimage_gaussianWeight :
   filter_upwards [ae_restrict_mem measurableSet_Ioi] with t ht
   exact mul_nonneg (Real.rpow_nonneg (le_of_lt ht) _) (Real.exp_pos _).le
 
-/-- **The left side for `‖x‖` on the Gaussian plane**: `∫ ‖∇‖x‖‖ dγ = 1`, since the gradient of
-the norm has norm `1` off the origin, a Gaussian-null set. -/
+/-- *The left side for $`\|x\|` on the Gaussian plane*: $`\int \|\nabla \|x\|\| \, d\gamma = 1`,
+since the gradient of the norm has norm $`1` off the origin, a Gaussian-null set. -/
 theorem lintegral_enorm_fderiv_norm_gaussianWeight :
     ∫⁻ x, ‖fderiv ℝ (fun x : EuclideanSpace ℝ (Fin 2) => ‖x‖) x‖ₑ
       ∂weightedMeasure (gaussianWeight (EuclideanSpace ℝ (Fin 2))) = 1 := by

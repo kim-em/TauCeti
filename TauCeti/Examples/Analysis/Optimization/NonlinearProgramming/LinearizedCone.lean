@@ -12,28 +12,33 @@ import Mathlib.Analysis.Calculus.FDeriv.Pow
 import Mathlib.Analysis.Calculus.TangentCone.Deriv
 import TauCeti.Analysis.Optimization.NonlinearProgramming.LinearizedCone
 
+set_option doc.verso true
+
 /-!
 # Examples of tangent and linearized cones
 
 Two feasible sets on which the tangent cone is strictly smaller than the linearized cone.
 
-* The one-point set `{x : ℝ | x ^ 2 ≤ 0} = {0}`: at `0` its tangent cone is `{0}`, while the
-  derivative of `x ^ 2` vanishes at `0`, so the linearized cone is all of `ℝ`.
-* The cusp `{x : ℝ × ℝ | x.2 ≤ x.1 ^ 3, x.1 ^ 5 ≤ x.2, 0 ≤ x.2}` of Andréasson, Evgrafov and
-  Patriksson (*An Introduction to Optimization*, Example 5.6, p. 120): at `0` the gradients of the
-  three active constraints are `(0, 1)`, `(0, -1)` and `(0, -1)`, so the linearized cone is the
-  line `{d | d.2 = 0}`, while the tangent cone is the half-line `{d | 0 ≤ d.1 ∧ d.2 = 0}`.
+* The one-point set {lean}`{x : ℝ | x ^ 2 ≤ 0} = {0}`: at $`0` its tangent cone is
+  {lean}`({0} : Set ℝ)`, while the derivative of $`x^2` vanishes at $`0`, so the linearized cone is
+  all of $`\mathbb{R}`.
+* The cusp {lean}`{x : ℝ × ℝ | x.2 ≤ x.1 ^ 3 ∧ x.1 ^ 5 ≤ x.2 ∧ 0 ≤ x.2}` of Andréasson, Evgrafov and
+  Patriksson (_An Introduction to Optimization_, Example 5.6, p. 120): at $`0` the gradients of the
+  three active constraints are $`(0, 1)`, $`(0, -1)` and $`(0, -1)`, so the linearized cone is the
+  line {lean}`{d : ℝ × ℝ | d.2 = 0}`, while the tangent cone is the half-line
+  {lean}`{d : ℝ × ℝ | 0 ≤ d.1 ∧ d.2 = 0}`.
 
-In both cases the inclusion `posTangentConeAt (feasibleSet g h) x ⊆ linearizedCone g h x` also
-supplies the upper bound on the tangent cone. For `{x ^ 2 ≤ 0}` it is applied to the equality
-constraint `x = 0`, which cuts out the same set. For the cusp it is applied to the original
-constraints, giving `d.2 = 0`, and to the single constraint `-x.1 ≤ 0`, which cuts out a larger
-set, giving `0 ≤ d.1`.
+In both cases the inclusion
+$`\operatorname{posTangentConeAt}(\operatorname{feasibleSet}(g, h), x) \subseteq \operatorname{linearizedCone}(g, h, x)`
+also supplies the upper bound on the tangent cone. For {lean}`{x : ℝ | x ^ 2 ≤ 0}` it is applied to
+the equality constraint $`x = 0`, which cuts out the same set. For the cusp it is applied to the
+original constraints, giving $`d_2 = 0`, and to the single constraint $`-x_1 \le 0`, which cuts out
+a larger set, giving $`0 \le d_1`.
 -/
 
 open Set Filter Topology TauCeti.NonlinearProgramming
 
-/-! ### The one-point set `{x ^ 2 ≤ 0}` -/
+/-! ## The one-point set {lean}`{x : ℝ | x ^ 2 ≤ 0}` -/
 
 /-- The feasible set `{x : ℝ | x ^ 2 ≤ 0}` is `{0}`. -/
 example : feasibleSet (fun _ : Unit ↦ fun x : ℝ ↦ x ^ 2) (Empty.elim : Empty → ℝ → ℝ) = {0} := by

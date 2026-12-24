@@ -11,57 +11,61 @@ public import TauCeti.AlgebraicTopology.Sphere.HomotopyGroup
 public import TauCeti.AlgebraicTopology.UniversalCover.Torus.EilenbergMacLane
 public import TauCeti.Geometry.Sphere.Connected
 
+set_option doc.verso true
+
 /-!
 # Checks of the DG direct map of the constant loops on spheres and tori
 
-Let `Q` be a path-connected space with a point `x`, `𝓛₀Q` its contractible free loops,
-`i_Q : Q → 𝓛₀Q` the constant loops and `⋆ = i_Q x`. For the DG local system `𝓕 = C_*(Ω𝓛₀Q)` of
-the inclusion of `⋆` into `𝓛₀Q`, Barraud, Damian, Humilière and Oancea detect the higher homotopy
-of `Q` in the kernel of the direct map `i_{Q*} : H(Q; i_Q^* 𝓕) → H(𝓛₀Q; 𝓕)` (their
-Proposition 5.11). Here `i_{Q*}` is the direct map of DG local systems computed by Brown models
-(`TauCeti.RowFiniteContinuationCocycle.directMap`): it needs Brown models `M` of `Q` at `x` and `N`
-of `𝓛₀Q` at `⋆`, and a continuation cocycle `ν` lifting `i_Q` up to a homotopy `k`. This file
-checks the general results of
-`TauCeti.AlgebraicTopology.DGLocalSystem.Path.BrownModel.ConstantLoop` on spheres and tori, for
-this DG direct map itself rather than for the map of path spaces that computes it (the checks of
-`TauCeti.Examples.AlgebraicTopology.Homotopy.ConstantLoopKernel`).
+Let $`Q` be a path-connected space with a point $`x`, $`\mathcal{L}_0Q` its contractible free loops,
+$`i_Q : Q \to \mathcal{L}_0Q` the constant loops and $`\star = i_Q(x)`. For the DG local system
+$`\mathcal{F} = C_*(\Omega\mathcal{L}_0Q)` of the inclusion of $`\star` into $`\mathcal{L}_0Q`,
+Barraud, Damian, Humilière and Oancea detect the higher homotopy of $`Q` in the kernel of the direct
+map $`i_{Q^*} : H(Q; i_Q^* \mathcal{F}) \to H(\mathcal{L}_0Q; \mathcal{F})` (their Proposition
+5.11). Here $`i_{Q^*}` is the direct map of DG local systems computed by Brown models
+({name}`TauCeti.RowFiniteContinuationCocycle.directMap`): it needs Brown models $`M` of $`Q` at $`x`
+and $`N` of $`\mathcal{L}_0Q` at $`\star`, and a continuation cocycle $`\nu` lifting $`i_Q` up to a
+homotopy $`k`. This file checks the general results of
+{module}`TauCeti.AlgebraicTopology.DGLocalSystem.Path.BrownModel.ConstantLoop` on spheres and tori,
+for this DG direct map itself rather than for the map of path spaces that computes it (the checks of
+{module -checked}`TauCeti.Examples.AlgebraicTopology.Homotopy.ConstantLoopKernel`).
 
-* **The data exist.** Every path-connected `Q : Type` has Brown models at every point
-  (`TauCeti.nonempty_brownModel`), and a continuation cocycle with its homotopy lifting `i_Q`
-  between any two of them (`TauCeti.BrownModel.exists_rowFiniteContinuationCocycle_map_homotopy`).
-  So none of the statements below is vacuous.
-* **Spheres of dimension at least three.** For the unit sphere `Sⁿ⁺³` of an `(n + 4)`-dimensional
-  real normed space, `πⱼ(Sⁿ⁺³)` vanishes for `j < n + 3`, so the kernel of `i_{Q*}` in degree
-  `-(n + 1)` is `πₙ₊₃(Sⁿ⁺³) ≅ ℤ`
-  (`TauCeti.BrownModel.kernelHomologyMapDirectMapConstContractibleLoopAddEquiv`,
-  `TauCeti.homotopyGroupSphereAddEquivOfFinrankEq`). For `S³` this is the kernel in degree `-1`,
-  the group `H₁(Ω²S³) = π₃(S³) = ℤ`. Since `ℤ` has no `2`-torsion, the homotopy groups of `S³`
-  detect the degree `2`, and some class of the kernel is not killed by `2`: this is the third
-  case of Proposition 5.11 for `d = 2`
-  (`TauCeti.BrownModel.exists_smul_ne_zero_homologyMap_directMap_constContractibleLoop`).
-* **The two-sphere.** `π₂(S²) ≅ ℤ` is nontrivial, so the kernel of `i_{S²*}` in degree `0`
-  contains a copy of `ℤ` (the case `k = 2` of Proposition 5.11,
-  `TauCeti.BrownModel.exists_injective_homologyMap_directMap_constContractibleLoop_zero`), and
-  `i_{S²*}` is not injective in degree `0`.
-* **Tori.** A torus `T^r = Fin r → Circle` is aspherical (`Circle.isAspherical_pi`), so `i_{T^r*}`
-  is a quasi-isomorphism for every DG local system on `𝓛₀T^r`
-  (`TauCeti.BrownModel.quasiIso_directMap_constContractibleLoop`), and in particular injective in
-  every degree with coefficients in `𝓕`: on a torus no class of the kernel feeds the cotangent
-  criterion.
-* **The choice of coefficients matters.** With coefficients in the DG local system `C_*(F')` of
-  the identity of `𝓛₀Q`, whose fibre `F'` is the contractible space of Moore paths ending at `⋆`,
-  the direct map `i_{Q*}` is injective in every degree for every path-connected `Q`, so on `S²`
-  and `S³` as well. Brown's theorem reads it as the map of total spaces
-  `Q ×_{𝓛₀Q} E' → 𝓛₀Q`, `(y, (e, γ)) ↦ e`, from the base change along `i_Q` of the Moore-path
-  replacement `E'` of the identity
-  (`TauCeti.BrownModel.homologyMap_directMap_fibrationHomologyIso_hom`), and this map is injective
-  on homology exactly when `i_Q` is
-  (`TauCeti.MooreReplacement.injective_homologyMap_proj_comp_pullbackSnd_iff`): moving
-  `e` along `γ` is a homotopy to `i_Q ∘ fst`
-  (`TauCeti.MooreReplacement.homotopic_proj_comp_pullbackSnd`), evaluation at the base point is a
-  left inverse of `i_Q`, and `fst : Q ×_{𝓛₀Q} E' → Q` is a homotopy equivalence
-  (`TauCeti.MooreReplacement.pullbackIdHomotopyEquiv`). A form of Proposition 5.11 for unspecified
-  coefficients would therefore be false.
+* *The data exist.* Every path-connected $`Q` of type {lean}`Type` has Brown models at every point
+  ({name}`TauCeti.nonempty_brownModel`), and a continuation cocycle with its homotopy lifting $`i_Q`
+  between any two of them
+  ({name}`TauCeti.BrownModel.exists_rowFiniteContinuationCocycle_map_homotopy`). So none of the
+  statements below is vacuous.
+* *Spheres of dimension at least three.* For the unit sphere $`S^{n+3}` of an $`(n + 4)`-dimensional
+  real normed space, $`\pi_j(S^{n+3})` vanishes for $`j < n + 3`, so the kernel of $`i_{Q^*}` in
+  degree $`-(n + 1)` is $`\pi_{n+3}(S^{n+3}) \cong \mathbb{Z}`
+  ({name}`TauCeti.BrownModel.kernelHomologyMapDirectMapConstContractibleLoopAddEquiv`,
+  {name}`TauCeti.homotopyGroupSphereAddEquivOfFinrankEq`). For $`S^3` this is the kernel in degree
+  $`-1`, the group $`H_1(\Omega^2S^3) = \pi_3(S^3) = \mathbb{Z}`. Since $`\mathbb{Z}` has no
+  $`2`-torsion, the homotopy groups of $`S^3` detect the degree $`2`, and some class of the kernel
+  is not killed by $`2`: this is the third case of Proposition 5.11 for $`d = 2`
+  ({name}`TauCeti.BrownModel.exists_smul_ne_zero_homologyMap_directMap_constContractibleLoop`).
+* *The two-sphere.* $`\pi_2(S^2) \cong \mathbb{Z}` is nontrivial, so the kernel of $`i_{S^2*}` in
+  degree $`0` contains a copy of $`\mathbb{Z}` (the case $`k = 2` of Proposition 5.11,
+  {name}`TauCeti.BrownModel.exists_injective_homologyMap_directMap_constContractibleLoop_zero`), and
+  $`i_{S^2*}` is not injective in degree $`0`.
+* *Tori.* A torus $`T^r =` {forward_lean (ns := TauCeti)}`Fin r → Circle` is aspherical
+  ({name}`Circle.isAspherical_pi`), so $`i_{T^r*}` is a quasi-isomorphism for every DG local system
+  on $`\mathcal{L}_0T^r` ({name}`TauCeti.BrownModel.quasiIso_directMap_constContractibleLoop`), and
+  in particular injective in every degree with coefficients in $`\mathcal{F}`: on a torus no class
+  of the kernel feeds the cotangent criterion.
+* *The choice of coefficients matters.* With coefficients in the DG local system $`C_*(F')` of the
+  identity of $`\mathcal{L}_0Q`, whose fibre $`F'` is the contractible space of Moore paths ending
+  at $`\star`, the direct map $`i_{Q^*}` is injective in every degree for every path-connected $`Q`,
+  so on $`S^2` and $`S^3` as well. Brown's theorem reads it as the map of total spaces
+  $`Q \times_{\mathcal{L}_0Q} E' \to \mathcal{L}_0Q`, $`(y, (e, \gamma)) \mapsto e`, from the base
+  change along $`i_Q` of the Moore-path replacement $`E'` of the identity
+  ({name}`TauCeti.BrownModel.homologyMap_directMap_fibrationHomologyIso_hom`), and this map is
+  injective on homology exactly when $`i_Q` is
+  ({name}`TauCeti.MooreReplacement.injective_homologyMap_proj_comp_pullbackSnd_iff`): moving $`e`
+  along $`\gamma` is a homotopy to $`i_Q \circ \operatorname{fst}`
+  ({name}`TauCeti.MooreReplacement.homotopic_proj_comp_pullbackSnd`), evaluation at the base point
+  is a left inverse of $`i_Q`, and $`\operatorname{fst} : Q \times_{\mathcal{L}_0Q} E' \to Q` is a
+  homotopy equivalence ({name}`TauCeti.MooreReplacement.pullbackIdHomotopyEquiv`). A form of
+  Proposition 5.11 for unspecified coefficients would therefore be false.
 
 ## References
 
@@ -80,7 +84,7 @@ namespace TauCeti
 
 /-! ### The data exist -/
 
-/-- **The data of the direct map of the constant loops exist.** For a path-connected space `Q` and
+/-- *The data of the direct map of the constant loops exist.* For a path-connected space `Q` and
 a point `x`, there are Brown models `M` of `Q` at `x` and `N` of `𝓛₀Q` at the constant loop `⋆`,
 a continuation cocycle `ν` from the image of the cocycle of `M` under the constant loops to the
 cocycle of `N`, and a homotopy `k` along which `ν` lifts the comparison of `M`. These are the data
@@ -142,7 +146,7 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] (x : sphere (0 : 
 
 include hk_mem hk
 
-/-- **On `Sⁿ⁺³` the kernel of `i_{Q*}` in degree `-(n + 1)` is `ℤ`.** For the unit sphere `Sⁿ⁺³`
+/-- *On `Sⁿ⁺³` the kernel of `i_{Q*}` in degree `-(n + 1)` is `ℤ`.* For the unit sphere `Sⁿ⁺³`
 of an `(n + 4)`-dimensional real normed space, the kernel of the direct map of the constant loops
 with coefficients in `𝓕 = C_*(Ω𝓛₀Sⁿ⁺³)`, in degree `-(n + 1)`, is isomorphic to
 `πₙ₊₃(Sⁿ⁺³) ≅ ℤ`, since `πⱼ(Sⁿ⁺³)` vanishes for `j < n + 3`. For `n = 0` this is
@@ -157,7 +161,7 @@ example {n : ℕ} (hE : finrank ℝ E = n + 4) :
       fun j hj ↦ subsingleton_homotopyGroup_sphere_of_lt (n := n + 3) hE
         (by simp only [Nat.card_eq_fintype_card, Fintype.card_fin]; omega) x)⟩
 
-/-- **On `S³` the kernel of `i_{Q*}` is not `2`-torsion**: some class of `H(S³; i_Q^* 𝓕)` killed
+/-- *On `S³` the kernel of `i_{Q*}` is not `2`-torsion*: some class of `H(S³; i_Q^* 𝓕)` killed
 by the direct map of the constant loops is not killed by `2`. The homotopy groups of `S³` detect
 the degree `2`, since no power `2 ^ m` kills the generator of `π₃(S³) ≅ ℤ`. -/
 example (hE : finrank ℝ E = 4) :
@@ -173,7 +177,7 @@ example (hE : finrank ℝ E = 4) :
   exact BrownModel.exists_smul_ne_zero_homologyMap_directMap_constContractibleLoop _ _ hd M N ν
     hk_mem hk
 
-/-- **On `S²` the kernel of `i_{Q*}` contains `ℤ` in degree `0`**: since `π₂(S²) ≅ ℤ` is
+/-- *On `S²` the kernel of `i_{Q*}` contains `ℤ` in degree `0`*: since `π₂(S²) ≅ ℤ` is
 nontrivial, there is an injective additive map from `ℤ` into `H⁰(S²; i_Q^* 𝓕)` whose image the
 direct map of the constant loops kills. -/
 example (hE : finrank ℝ E = 3) :
@@ -187,7 +191,7 @@ example (hE : finrank ℝ E = 3) :
       hk_mem hk
   exact ⟨f.toAddMonoidHom, hf, hf0⟩
 
-/-- **On `S²` the direct map of the constant loops is not injective in degree `0`**, with
+/-- *On `S²` the direct map of the constant loops is not injective in degree `0`*, with
 coefficients in `𝓕 = C_*(Ω𝓛₀S²)`. -/
 example (hE : finrank ℝ E = 3) :
     ¬Function.Injective (homologyMap (ν.directMap (fibrationLocalSystem ℤ
@@ -231,14 +235,14 @@ variable {r : ℕ} {H : Type*} {R : Type} [CommRing R] {P S : Type} {ind : P →
 
 include hk_mem hk
 
-/-- **On a torus the direct map of the constant loops is a quasi-isomorphism** for every DG local
+/-- *On a torus the direct map of the constant loops is a quasi-isomorphism* for every DG local
 system `𝓖` on `𝓛₀T^r`, since `T^r` is aspherical. -/
 example (𝓖 : DGLocalSystem (contractibleLoops (Fin r → Circle)) (constContractibleLoop 1) R) :
     QuasiIso (ν.directMap 𝓖) :=
   BrownModel.quasiIso_directMap_constContractibleLoop _ _ M N (Circle.isAspherical_pi 1) ν
     hk_mem hk 𝓖
 
-/-- **On a torus the kernel of `i_{Q*}` vanishes**: with coefficients in `𝓕 = C_*(Ω𝓛₀T^r)`, the
+/-- *On a torus the kernel of `i_{Q*}` vanishes*: with coefficients in `𝓕 = C_*(Ω𝓛₀T^r)`, the
 direct map of the constant loops is injective in every degree. -/
 example (n : ℤ) :
     Function.Injective (homologyMap (ν.directMap (fibrationLocalSystem R
@@ -278,7 +282,7 @@ variable {Q : Type} [TopologicalSpace Q] [PathConnectedSpace Q] (x : Q) {H : Typ
 
 include hk_mem hk
 
-/-- **With the coefficients of the identity of `𝓛₀Q`, `i_{Q*}` is injective for every `Q`.** The
+/-- *With the coefficients of the identity of `𝓛₀Q`, `i_{Q*}` is injective for every `Q`.* The
 DG local system `C_*(F')` of the identity of `𝓛₀Q` has a contractible fibre `F'`, the Moore paths
 ending at `⋆`, and Brown's theorem identifies the homology with these coefficients with the
 homology of the total spaces. The direct map of the constant loops is then injective in every

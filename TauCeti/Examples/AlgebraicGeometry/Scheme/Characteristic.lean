@@ -8,11 +8,13 @@ module
 public import TauCeti.AlgebraicGeometry.Scheme.Characteristic
 public import Mathlib.Algebra.DualNumber
 
+set_option doc.verso true
+
 /-!
 # Checks for intrinsic scheme characteristic
 
 The examples include nonreduced schemes, empty opens and the empty scheme, and distinguish
-characteristic `p` from the weaker assertion that all residue fields have characteristic `p`.
+characteristic $`p` from the weaker assertion that all residue fields have characteristic $`p`.
 They also use the intrinsic hypothesis with the existing absolute Frobenius and prime-field
 structure morphism, without unfolding the new predicate.
 -/

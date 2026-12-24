@@ -8,57 +8,65 @@ module
 public import TauCeti.AlgebraicTopology.Cohomology.AddCircle.AngularCocycle
 public import TauCeti.AlgebraicTopology.Cohomology.Cap.Values
 public import TauCeti.Geometry.Manifold.PontryaginThom.Torus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Hatcher's direct computation of `[T²] ⌢ β = -a` on the torus
+# Hatcher's direct computation of $`[T^2] \frown \beta = -a` on the torus
 
-Let `T² = ℝ/ℤ × ℝ/ℤ` with coordinates `(x, y)`, let `a = [S¹ × pt]` be the class of the circle
-`x ↦ (x, 0)` (`TauCeti.torusCore 0`), and let `β = pr₂^* θ` be the pull-back of the angular class
-`θ ∈ H¹(ℝ/ℤ; ℤ)` along the second projection, the class dual to `b = [pt × S¹]`. Hatcher computes
-`[T²] ⌢ β = -a` by hand (Example 3.31): cut the unit square along its diagonal, so that
+Let $`T^2 = \mathbb{R}/\mathbb{Z} \times \mathbb{R}/\mathbb{Z}` with coordinates $`(x, y)`, let
+$`a = [S^1 \times pt]` be the class of the circle $`x \mapsto (x, 0)` ({lean}`TauCeti.torusCore 0`),
+and let $`\beta = \operatorname{pr}_2^* \theta` be the pull-back of the angular class
+$`\theta \in H^1(\mathbb{R}/\mathbb{Z}; \mathbb{Z})` along the second projection, the class dual to
+$`b = [pt \times S^1]`. Hatcher computes $`[T^2] \frown \beta = -a` by hand (Example 3.31): cut the
+unit square along its diagonal, so that
 
-`[T²] = [v₀₀, v₁₀, v₁₁] - [v₀₀, v₀₁, v₁₁]`,
+$`[T^2] = [v_{00}, v_{10}, v_{11}] - [v_{00}, v_{01}, v_{11}]`,
 
-and represent `β` by the cocycle `Δy` on edges. The cap product of a `2`-simplex with a
-`1`-cocycle is the value of the cocycle on its front edge times its back edge. The front edge
-`[v₀₀, v₁₀]` of the first triangle is horizontal, so `Δy = 0` there, while the front edge
-`[v₀₀, v₀₁]` of the second triangle is vertical, with `Δy = 1`. So only the second simplex
-contributes, and its back edge `[v₀₁, v₁₁]` is a copy of `a`, with the sign of that simplex.
+and represent $`\beta` by the cocycle $`\Delta y` on edges. The cap product of a $`2`-simplex with a
+$`1`-cocycle is the value of the cocycle on its front edge times its back edge. The front edge
+$`[v_{00}, v_{10}]` of the first triangle is horizontal, so $`\Delta y = 0` there, while the front
+edge $`[v_{00}, v_{01}]` of the second triangle is vertical, with $`\Delta y = 1`. So only the
+second simplex contributes, and its back edge $`[v_{01}, v_{11}]` is a copy of $`a`, with the sign
+of that simplex.
 
 This file carries out that computation on singular chains. The fundamental class of the torus is
-represented by the shuffle product of the circuit simplex of `ℝ/ℤ` with itself
-(`TauCeti.addCircleProdFundamentalClass_eq_homologyπ`), which is exactly the difference of the two
-triangles above (`TopCat.shuffleChainOneOne`). The cocycle `Δy` is the pull-back along the second
-projection of the angular cocycle of `ℝ/ℤ` (`AddCircle.angularCocycle`), whose value on a singular
-edge is the signed number of times a lift of its `y`-coordinate crosses `ℤ`; it represents `β`
-(`AddCircle.homologyπ_angularCocycle`). On chains the cap product of the two triangles with it is
-minus the back edge of the second triangle, which is the singular simplex of the circle
-`x ↦ (x, 0)` (`TauCeti.capChain_shuffleChainOneOne_torusAngularCocycle`). In homology this is
-Hatcher's
+represented by the shuffle product of the circuit simplex of $`\mathbb{R}/\mathbb{Z}` with itself
+({name}`TauCeti.addCircleProdFundamentalClass_eq_homologyπ`), which is exactly the difference of the
+two triangles above ({name}`TopCat.shuffleChainOneOne`). The cocycle $`\Delta y` is the pull-back
+along the second projection of the angular cocycle of $`\mathbb{R}/\mathbb{Z}`
+({name}`AddCircle.angularCocycle`), whose value on a singular edge is the signed number of times a
+lift of its $`y`-coordinate crosses $`\mathbb{Z}`; it represents $`\beta`
+({name}`AddCircle.homologyπ_angularCocycle`). On chains the cap product of the two triangles with it
+is minus the back edge of the second triangle, which is the singular simplex of the circle
+$`x \mapsto (x, 0)` ({forward}`TauCeti.capChain_shuffleChainOneOne_torusAngularCocycle`). In
+homology this is Hatcher's
 
-`[T²] ⌢ β = -a`
+$`[T^2] \frown \beta = -a`
 
-(`TauCeti.singularCap_addCircleProdFundamentalClass_singularCohomologyMap_snd_angularClass`), the
-same sign as the Pontryagin–Thom cap formula `[T²] ⌢ c^* u = -i_*[S¹]` for the collapse `c` onto
-the circle `S¹ × {0}` framed by `∂_y` (`TauCeti.singularCap_pontryaginThomCollapse_torusTube`),
-which is the sign `(-1)^(n k)` with `n = k = 1` of the general formula.
+({forward}`TauCeti.singularCap_addCircleProdFundamentalClass_singularCohomologyMap_snd_angularClass`),
+the same sign as the Pontryagin–Thom cap formula $`[T^2] \frown c^* u = -i_*[S^1]` for the collapse
+$`c` onto the circle $`S^1 \times \{0\}` framed by $`\partial_y`
+({name}`TauCeti.singularCap_pontryaginThomCollapse_torusTube`), which is the sign $`(-1)^{n k}` with
+$`n = k = 1` of the general formula.
 
 ## Main definitions
 
-* `TauCeti.torusAngularCocycle`: the cocycle `Δy`, the pull-back of the angular cocycle of the
-  second circle. Its value on a singular edge is the angular value of the edge's `y`-coordinate
-  (`TauCeti.cochainValuesEquiv_torusAngularCocycle`).
+* {forward}`TauCeti.torusAngularCocycle`: the cocycle $`\Delta y`, the pull-back of the angular
+  cocycle of the second circle. Its value on a singular edge is the angular value of the edge's
+  $`y`-coordinate ({forward}`TauCeti.cochainValuesEquiv_torusAngularCocycle`).
 
 ## Main results
 
-* `TauCeti.capChain_shuffleChainOneOne_torusAngularCocycle`: on chains, the two triangles capped
-  with `Δy` give minus the edge `x ↦ (x, 0)`.
-* `TauCeti.singularCap_addCircleProdFundamentalClass_singularCohomologyMap_snd_angularClass`:
-  `[T²] ⌢ β = -a` in homology.
+* {forward}`TauCeti.capChain_shuffleChainOneOne_torusAngularCocycle`: on chains, the two triangles
+  capped with $`\Delta y` give minus the edge $`x \mapsto (x, 0)`.
+* {forward}`TauCeti.singularCap_addCircleProdFundamentalClass_singularCohomologyMap_snd_angularClass`:
+  $`[T^2] \frown \beta = -a` in homology.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.3, Example 3.31 (the cap product on the torus).
 -/
 
@@ -81,16 +89,17 @@ local notation "𝕋" => AddCircle (1 : ℝ)
 /-- The projection `T² → S¹` onto the second circle, the coordinate `y`. -/
 local notation "torusSnd" => TopCat.ofHom (ContinuousMap.snd : C(𝕋 × 𝕋, 𝕋))
 
-/-- **Hatcher's cocycle `Δy` on the torus**: the pull-back along the second projection of the
-angular cocycle of `ℝ/ℤ`. Its value on a singular edge is the signed number of times a lift of its
-`y`-coordinate to `ℝ` crosses `ℤ`. -/
+/-- *Hatcher's cocycle $`\Delta y` on the torus*: the pull-back along the second projection of the
+angular cocycle of $`\mathbb{R}/\mathbb{Z}`. Its value on a singular edge is the signed number of
+times a lift of its $`y`-coordinate to $`\mathbb{R}` crosses $`\mathbb{Z}`. -/
 def torusAngularCocycle :
     ((TopCat.of (𝕋 × 𝕋)).singularCochainComplex (𝟙_ (ModuleCat.{0} ℤ)) ℤ
       (𝟙_ (ModuleCat.{0} ℤ))).cycles 1 :=
   HomologicalComplex.cyclesMap (TopCat.singularCochainComplexMap torusSnd) 1
     (AddCircle.angularCocycle 1)
 
-/-- The class of `Δy` is `β = pr₂^* θ`, the pull-back of the angular class of the second circle. -/
+/-- The class of $`\Delta y` is $`\beta = \operatorname{pr}_2^* \theta`, the pull-back of the
+angular class of the second circle. -/
 theorem homologyπ_torusAngularCocycle :
     ((TopCat.of (𝕋 × 𝕋)).singularCochainComplex (𝟙_ (ModuleCat.{0} ℤ)) ℤ
       (𝟙_ (ModuleCat.{0} ℤ))).homologyπ 1 torusAngularCocycle =
@@ -98,7 +107,9 @@ theorem homologyπ_torusAngularCocycle :
   rw [← AddCircle.homologyπ_angularCocycle, torusAngularCocycle, ← ModuleCat.comp_apply,
     ← HomologicalComplex.homologyπ_naturality, ModuleCat.comp_apply]
 
-/-- The value of `Δy` on a singular edge of the torus is the angular value of its `y`-coordinate. -/
+/-- The value of $`\Delta y` on a singular edge of the torus is the angular value of its
+$`y`-coordinate.
+-/
 -- Not a simp lemma: `TauCeti.cochainValuesEquiv_apply` rewrites the left-hand side first, so the
 -- `simpNF` linter rejects it.
 theorem cochainValuesEquiv_torusAngularCocycle
@@ -119,9 +130,9 @@ theorem cochainValuesEquiv_torusAngularCocycle
 local notation "torusCore₀" =>
   TopCat.ofHom (ContinuousMap.mk (torusCore 0) (IsFramedTube.continuous (isFramedTube_torusTube 0)))
 
-/-- A face of the product `(s_j x, s_k y)` of two degenerate edges of `ℝ/ℤ`: at a point `w` of the
-standard simplex, its two coordinates are `x` and `y` at the images of `w` under the composites
-`s_j ∘ d_i` and `s_k ∘ d_i` on vertices. -/
+/-- A face of the product $`(s_j x, s_k y)` of two degenerate edges of $`\mathbb{R}/\mathbb{Z}`: at
+a point {lean}`w` of the standard simplex, its two coordinates are {lean}`x` and {lean}`y` at the
+images of {lean}`w` under the composites $`s_j \circ d_i` and $`s_k \circ d_i` on vertices. -/
 private theorem toSSetObjEquiv_δ_μ_σ_σ (i : Fin 3) (j k : Fin 2)
     (x y : (TopCat.toSSet.obj (TopCat.of 𝕋)) _⦋1⦌) (w : StdSimplex ℝ (Fin 2)) :
     (TopCat.of (𝕋 × 𝕋)).toSSetObjEquiv _ ((TopCat.toSSet.obj (TopCat.of (𝕋 × 𝕋))).δ i
@@ -136,8 +147,8 @@ private theorem toSSetObjEquiv_δ_μ_σ_σ (i : Fin 3) (j k : Fin 2)
   rw [TopCat.toSSetObjEquiv_σ_apply, TopCat.toSSetObjEquiv_σ_apply, StdSimplex.map_map,
     StdSimplex.map_map]
 
-/-- The `y`-coordinate of the front edge `[v₀₀, v₁₀]` of the first triangle `(s₁ x, s₀ y)` is
-constant. -/
+/-- The {lean}`y`-coordinate of the front edge $`[v_{00}, v_{10}]` of the first triangle
+$`(s_1 x, s_0 y)` is constant. -/
 private theorem toSSetObjEquiv_snd_δ_two_μ_σ_one_σ_zero
     (x y : (TopCat.toSSet.obj (TopCat.of 𝕋)) _⦋1⦌) (w : StdSimplex ℝ (Fin 2)) :
     (TopCat.of 𝕋).toSSetObjEquiv _ ((TopCat.toSSet.map torusSnd).app _
@@ -152,8 +163,8 @@ private theorem toSSetObjEquiv_snd_δ_two_μ_σ_one_σ_zero
     StdSimplex.map_const]
   simp
 
-/-- The `y`-coordinate of the front edge `[v₀₀, v₀₁]` of the second triangle `(s₀ x, s₁ y)` is the
-edge `y`. -/
+/-- The {lean}`y`-coordinate of the front edge $`[v_{00}, v_{01}]` of the second triangle
+$`(s_0 x, s_1 y)` is the edge {lean}`y`. -/
 private theorem toSSet_map_snd_δ_two_μ_σ_zero_σ_one
     (x y : (TopCat.toSSet.obj (TopCat.of 𝕋)) _⦋1⦌) :
     (TopCat.toSSet.map torusSnd).app _
@@ -167,8 +178,9 @@ private theorem toSSet_map_snd_δ_two_μ_σ_zero_σ_one
     StdSimplex.map_id]
   simp
 
-/-- The back edge `[v₀₁, v₁₁]` of the second triangle `(s₀ x, s₁ x)` of the torus, for the circuit
-simplex `x` of `ℝ/ℤ`, is the edge `x ↦ (x, 0)`: a copy of `a`. -/
+/-- The back edge $`[v_{01}, v_{11}]` of the second triangle $`(s_0 x, s_1 x)` of the torus, for the
+circuit simplex $`x` of $`\mathbb{R}/\mathbb{Z}`, is the edge $`x \mapsto (x, 0)`: a copy of $`a`.
+-/
 private theorem δ_zero_μ_σ_zero_σ_one_circuitSimplex :
     (TopCat.toSSet.obj (TopCat.of (𝕋 × 𝕋))).δ 0
         ((Functor.LaxMonoidal.μ TopCat.toSSet (TopCat.of 𝕋) (TopCat.of 𝕋)).app _
@@ -185,13 +197,14 @@ private theorem δ_zero_μ_σ_zero_σ_one_circuitSimplex :
     AddCircle.toSSetObjEquiv_circuitSimplex_apply 1 (.single 1), StdSimplex.homeomorphI_single_one]
   simp [torusCore_apply]
 
-/-- **Hatcher's computation of `[T²] ⌢ β` on chains** (Example 3.31). The fundamental cycle of the
-torus is the difference of the two triangles `[v₀₀, v₁₀, v₁₁]` and `[v₀₀, v₀₁, v₁₁]` of the unit
-square (`TopCat.shuffleChainOneOne` of the circuit simplex with itself). Capping a triangle with
-the cocycle `Δy` multiplies its back edge by the value of `Δy` on its front edge: `0` on the
-horizontal front edge of the first triangle and `1` on the vertical front edge of the second.
-So the cap product is minus the back edge `[v₀₁, v₁₁]` of the second triangle, the singular
-simplex of the circle `x ↦ (x, 0)`. -/
+/-- *Hatcher's computation of $`[T^2] \frown \beta` on chains* (Example 3.31). The fundamental cycle
+of the torus is the difference of the two triangles $`[v_{00}, v_{10}, v_{11}]` and
+$`[v_{00}, v_{01}, v_{11}]` of the unit square ({name}`TopCat.shuffleChainOneOne` of the circuit
+simplex with itself). Capping a triangle with the cocycle $`\Delta y` multiplies its back edge by
+the value of $`\Delta y` on its front edge: $`0` on the horizontal front edge of the first triangle
+and $`1` on the vertical front edge of the second. So the cap product is minus the back edge
+$`[v_{01}, v_{11}]` of the second triangle, the singular simplex of the circle $`x \mapsto (x, 0)`.
+-/
 theorem capChain_shuffleChainOneOne_torusAngularCocycle :
     (TauCeti.ChainComplex.capChain ℤ
         ((TopCat.of (𝕋 × 𝕋)).alexanderWhitneyDiagonal (λ_ (𝟙_ (ModuleCat.{0} ℤ))).inv)
@@ -219,9 +232,10 @@ theorem capChain_shuffleChainOneOne_torusAngularCocycle :
   -- monoidal unit `𝟙_ (ModuleCat ℤ)` by definition.
   rfl
 
-/-- **Hatcher's `[T²] ⌢ β = -a`** (Example 3.31), read in homology from the computation on chains
-`TauCeti.capChain_shuffleChainOneOne_torusAngularCocycle`: capping the fundamental class
-`[S¹] × [S¹]` of the torus with `β = pr₂^* θ` gives minus the class of the circle `x ↦ (x, 0)`. -/
+/-- *Hatcher's $`[T^2] \frown \beta = -a`* (Example 3.31), read in homology from the computation on
+chains {name}`TauCeti.capChain_shuffleChainOneOne_torusAngularCocycle`: capping the fundamental
+class $`[S^1] \times [S^1]` of the torus with $`\beta = \operatorname{pr}_2^* \theta` gives minus
+the class of the circle $`x \mapsto (x, 0)`. -/
 theorem singularCap_addCircleProdFundamentalClass_singularCohomologyMap_snd_angularClass :
     (TopCat.of (𝕋 × 𝕋)).singularCap ℤ (λ_ (𝟙_ (ModuleCat.{0} ℤ))).inv
         (λ_ (𝟙_ (ModuleCat.{0} ℤ))).hom 1 1 2 rfl

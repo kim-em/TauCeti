@@ -10,13 +10,15 @@ public import Mathlib.Data.ZMod.Basic
 public import TauCeti.Algebra.Lie.GeneralLinear.QuantumMinor.Vector
 import Mathlib.Tactic.FinCases
 
+set_option doc.verso true
+
 /-!
 # A quantum cofactor contraction in characteristic two
 
 The upper-left matrix units in a three-dimensional matrix algebra act on the extra bottom
-row by the vector commutator law. At spectral parameter `0`, the left signed cofactor
-contraction with a one-entry row tuple is the nonzero matrix unit at `(2, 1)` over `ZMod 2`.
-The proof moves the vector to the right with `Matrix.sum_vector_mul_quantumMinor_eq`, which
+row by the vector commutator law. At spectral parameter $`0`, the left signed cofactor
+contraction with a one-entry row tuple is the nonzero matrix unit at $`(2, 1)` over {lean}`ZMod 2`.
+The proof moves the vector to the right with {name}`Matrix.sum_vector_mul_quantumMinor_eq`, which
 applies in characteristic two because it needs no torsion-free hypothesis.
 -/
 
@@ -26,7 +28,7 @@ namespace TauCeti.Examples
 
 open Matrix
 
-/-- The first-row cofactor contraction at parameter zero gives the matrix unit at `(2, 1)`. -/
+/-- The first-row cofactor contraction at parameter zero gives the matrix unit at $`(2, 1)`. -/
 theorem quantumCofactor_eq_single_mod_two :
     let E : Matrix (Fin 2) (Fin 2) (Matrix (Fin 3) (Fin 3) (ZMod 2)) :=
       of fun i j ↦ single i.castSucc j.castSucc 1

@@ -10,16 +10,19 @@ public import TauCeti.Analysis.CStarAlgebra.CompletelyPositiveMap.Nuclear.Commut
 public import TauCeti.Analysis.CStarAlgebra.MinTensor.Exact.Nuclear
 public import Mathlib.Topology.UnitInterval
 
+set_option doc.verso true
+
 /-!
 # Checks for nuclear completely positive maps
 
-The full matrix algebras `M_n(ℂ)`, over any finite index type, and `ℂ` itself are nuclear
-C⋆-algebras: the identity factors exactly through a matrix algebra. So is the finite direct sum
-`M_1(ℂ) ⊕ M_2(ℂ) ⊕ M_3(ℂ)`, through its block-diagonal embedding in `M_6(ℂ)` and the compression
-back to the diagonal blocks. The zero map between any two C⋆-algebras is a nuclear contraction,
-through the zero matrix algebra `M_0`, and multiples `c • φ` with `c ≤ 1` of nuclear contractions
-are nuclear contractions. The commutative C⋆-algebra `C[0,1]` is nuclear, and so is every
-commutative C⋆-algebra without a unit, which is therefore exact.
+The full matrix algebras $`M_n(\mathbb{C})`, over any finite index type, and $`\mathbb{C}` itself
+are nuclear C⋆-algebras: the identity factors exactly through a matrix algebra. So is the finite
+direct sum $`M_1(\mathbb{C}) \oplus M_2(\mathbb{C}) \oplus M_3(\mathbb{C})`, through its
+block-diagonal embedding in $`M_6(\mathbb{C})` and the compression back to the diagonal blocks. The
+zero map between any two C⋆-algebras is a nuclear contraction, through the zero matrix algebra
+$`M_0`, and multiples $`c \cdot \varphi` with $`c \le 1` of nuclear contractions are nuclear
+contractions. The commutative C⋆-algebra $`C[0,1]` is nuclear, and so is every commutative
+C⋆-algebra without a unit, which is therefore exact.
 -/
 
 public section

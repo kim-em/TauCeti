@@ -8,19 +8,23 @@ module
 public import TauCeti.Analysis.Normed.Ring.BerkovichSpectrum.Analytification
 public import TauCeti.Analysis.Normed.Ring.BerkovichSpectrum.Int
 
+set_option doc.verso true
+
 /-!
 # Checks for the analytification of affine schemes
 
-Concrete instances of `TauCeti.AffineAnalytification` from
-`TauCeti.Analysis.Normed.Ring.BerkovichSpectrum.Analytification`:
+Concrete instances of {name}`TauCeti.AffineAnalytification` from
+{module}`TauCeti.Analysis.Normed.Ring.BerkovichSpectrum.Analytification`:
 
-* the analytification of `Spec ℤ` over `ℤ` is `M(ℤ)`, so each of its points lies on the
-  archimedean branch or on a `p`-adic branch;
-* the analytification of `Spec ℚ` over `ℚ`, with its usual absolute value, is a single point;
-* for every prime `p` and every radius `r > 0`, the analytification of the affine line `𝔸¹_ℤ`
-  contains a Gauss point over the `p`-adic absolute value, giving the coordinate the value `r`.
-  Its kernel is zero, so it lies over the generic point of `𝔸¹_ℤ`, which is not a closed point:
-  the analytification is not the set of closed points.
+* the analytification of $`\operatorname{Spec} \mathbb{Z}` over $`\mathbb{Z}` is $`M(\mathbb{Z})`,
+  so each of its points lies on the archimedean branch or on a $`p`-adic branch;
+* the analytification of $`\operatorname{Spec} \mathbb{Q}` over $`\mathbb{Q}`, with its usual
+  absolute value, is a single point;
+* for every prime $`p` and every radius $`r > 0`, the analytification of the affine line
+  $`\mathbb{A}^1_{\mathbb{Z}}` contains a Gauss point over the $`p`-adic absolute value, giving the
+  coordinate the value $`r`. Its kernel is zero, so it lies over the generic point of
+  $`\mathbb{A}^1_{\mathbb{Z}}`, which is not a closed point: the analytification is not the set of
+  closed points.
 -/
 
 public section

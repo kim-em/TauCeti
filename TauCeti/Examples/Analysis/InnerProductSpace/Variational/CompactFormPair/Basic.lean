@@ -10,28 +10,36 @@ import TauCeti.Examples.Analysis.InnerProductSpace.Variational.DiagForm
 public import Mathlib.Analysis.InnerProductSpace.l2Space
 import TauCeti.Analysis.InnerProductSpace.HilbertBasis.Dimension
 import Mathlib.Analysis.Normed.Operator.Compact.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for compact form pairs and the restricted Euler–Lagrange equation
 
-* **The pairs `(id, a)` on `𝕜²`.** For a Hermitian form `a` on `𝕜²` with
-  `‖u‖² ≤ re a(u, u) + ω ‖u‖²`, `TauCeti.CompactFormPairExamples.idPair` is the compact form pair
-  with `V = H = 𝕜²` and `j = id`; it is shared with the checks of
-  `TauCeti.Examples.Analysis.InnerProductSpace.Variational.Form.Kernel`.
-* **Non-examples of compact form pairs.** The identity of `ℓ²(ℕ, 𝕜)` is not compact
-  (`TauCeti.CompactFormPairExamples.not_isCompactOperator_id`), the zero map into a nontrivial space
-  does not have dense range (`TauCeti.CompactFormPairExamples.not_denseRange_zero`), and neither
-  does the inclusion `a ↦ a e₀` of the first coordinate line into `ℓ²`, which is
-  `ContinuousLinearMap.toSpanSingleton 𝕜 e₀`
-  (`TauCeti.CompactFormPairExamples.not_denseRange_toSpanSingleton_single`).
-* **The pair `(id, diag(1, 2))` on `𝕜²`**, with energy `q(u) = |u₀|² + 2 |u₁|²`. On the unit sphere
-  `S_H` the minimum `1` is attained at `e₀`
-  (`TauCeti.CompactFormPairExamples.isMinOn_energy_e_zero`), which satisfies the
-  Euler–Lagrange equation `a(e₀, v) = q(e₀) ⟪e₀, v⟫` for every `v`
-  (`TauCeti.CompactFormPairExamples.form_diagOneTwoPair_e_zero_eq_mul_inner`). The unit vector
-  `u = (1, 1)/√2` (`TauCeti.CompactFormPairExamples.invSqrtTwoVec`) has `q(u) = 3/2`, is not a
-  minimizer, and fails the equation at `e₁`: `a(u, e₁) = 2/√2 ≠ (3/2) ⟪u, e₁⟫ = 3/(2√2)`
-  (`TauCeti.CompactFormPairExamples.form_diagOneTwoPair_invSqrtTwoVec_e_one_ne_mul_inner`).
+* *The pairs $`(\operatorname{id}, a)` on $`\mathbb{k}^2`.* For a Hermitian form $`a` on
+  $`\mathbb{k}^2` with $`\|u\|^2 \le \operatorname{re} a(u, u) + \omega \|u\|^2`,
+  {forward}`TauCeti.CompactFormPairExamples.idPair` is the compact form pair with
+  $`V = H = \mathbb{k}^2` and $`j = \operatorname{id}`; it is shared with the checks of
+  {module -checked}`TauCeti.Examples.Analysis.InnerProductSpace.Variational.Form.Kernel`.
+* *Non-examples of compact form pairs.* The identity of $`\mathcal{l}^2(\mathbb{N}, \mathbb{k})` is
+  not compact ({forward}`TauCeti.CompactFormPairExamples.not_isCompactOperator_id`), the zero map
+  into a nontrivial space does not have dense range
+  ({forward}`TauCeti.CompactFormPairExamples.not_denseRange_zero`), and neither does the inclusion
+  $`a \mapsto a e_0` of the first coordinate line into $`\mathcal{l}^2`, which is
+  {name}`ContinuousLinearMap.toSpanSingleton` applied to $`e_0`
+  ({forward}`TauCeti.CompactFormPairExamples.not_denseRange_toSpanSingleton_single`).
+* *The pair $`(\operatorname{id}, \operatorname{diag}(1, 2))` on $`\mathbb{k}^2`*, with energy
+  $`q(u) = |u_0|^2 + 2 |u_1|^2`. On the unit sphere $`S_H` the minimum $`1` is attained at
+  {forward (full := TauCeti.CompactFormPairExamples.e₀)}`e₀`
+  ({forward}`TauCeti.CompactFormPairExamples.isMinOn_energy_e_zero`), which satisfies the
+  Euler–Lagrange equation $`a(e_0, v) = q(e_0) \langle e_0, v \rangle` for every $`v`
+  ({forward}`TauCeti.CompactFormPairExamples.form_diagOneTwoPair_e_zero_eq_mul_inner`). The unit
+  vector $`u = (1, 1)/\sqrt{2}` ({forward}`TauCeti.CompactFormPairExamples.invSqrtTwoVec`) has
+  $`q(u) = 3/2`, is not a minimizer, and fails the equation at
+  {forward (full := TauCeti.CompactFormPairExamples.e₁)}`e₁`:
+  $`a(u, e_1) = 2/\sqrt{2} \ne (3/2) \langle u, e_1 \rangle = 3/(2\sqrt{2})`
+  ({forward}`TauCeti.CompactFormPairExamples.form_diagOneTwoPair_invSqrtTwoVec_e_one_ne_mul_inner`).
 -/
 
 public section
@@ -47,10 +55,10 @@ open VariationalExamples
 
 variable {𝕜 : Type*} [RCLike 𝕜]
 
-/-! ### The pairs `(id, a)` on `𝕜²` -/
+/-! ## The pairs $`(\operatorname{id}, a)` on $`\mathbb{k}^2` -/
 
-/-- The compact form pair on `𝕜²` with `j = id`, for a Hermitian form `a` with
-`‖u‖² ≤ re a(u, u) + ω ‖u‖²`. -/
+/-- The compact form pair on $`\mathbb{k}^2` with $`j = \operatorname{id}`, for a Hermitian form
+{lean}`a` with $`\|u\|^2 \le \operatorname{re} a(u, u) + \omega \|u\|^2`. -/
 def idPair (a : EuclideanSpace 𝕜 (Fin 2) →L⋆[𝕜] EuclideanSpace 𝕜 (Fin 2) →L[𝕜] 𝕜)
     (ha : ∀ u v, a u v = star (a v u)) (ω : ℝ)
     (hω : ∀ u, ‖u‖ ^ 2 ≤ re (a u u) + ω * ‖u‖ ^ 2) :
@@ -68,12 +76,12 @@ section idPair
 variable (a : EuclideanSpace 𝕜 (Fin 2) →L⋆[𝕜] EuclideanSpace 𝕜 (Fin 2) →L[𝕜] 𝕜)
   (ha : ∀ u v, a u v = star (a v u)) (ω : ℝ) (hω : ∀ u, ‖u‖ ^ 2 ≤ re (a u u) + ω * ‖u‖ ^ 2)
 
-/-- The inclusion of `idPair` is the identity. -/
+/-- The inclusion of {name}`idPair` is the identity. -/
 @[simp]
 theorem idPair_inclusion : (idPair a ha ω hω).inclusion = ContinuousLinearMap.id 𝕜 _ :=
   (rfl)
 
-/-- The form of `idPair a` is `a`. -/
+/-- The form of {lean}`idPair a` is {lean}`a`. -/
 @[simp]
 theorem idPair_form : (idPair a ha ω hω).form = a :=
   (rfl)
@@ -82,8 +90,8 @@ end idPair
 
 /-! ### Non-examples -/
 
-/-- The identity of `ℓ²(ℕ, 𝕜)` is not a compact operator, since `ℓ²(ℕ, 𝕜)` is infinite
-dimensional. -/
+/-- The identity of $`\mathcal{l}^2(\mathbb{N}, \mathbb{k})` is not a compact operator, since
+$`\mathcal{l}^2(\mathbb{N}, \mathbb{k})` is infinite dimensional. -/
 theorem not_isCompactOperator_id : ¬ IsCompactOperator (ContinuousLinearMap.id 𝕜 ℓ^2(ℕ, 𝕜)) :=
   fun h ↦ (HilbertBasis.ofRepr (LinearIsometryEquiv.refl 𝕜 ℓ^2(ℕ, 𝕜))
     ).infinite_iff_not_finiteDimensional.1 inferInstance (.of_isCompactOperator_id h)
@@ -101,8 +109,9 @@ theorem not_denseRange_zero {V H : Type*} [NormedAddCommGroup V] [NormedSpace �
   rw [hrange, closure_singleton] at hx'
   exact hx hx'
 
-/-- The inclusion `a ↦ a e₀ = toSpanSingleton 𝕜 e₀ a` of the first coordinate line into `ℓ²` does
-not have dense range: its range is a closed line missing `e₁`. -/
+/-- The inclusion $`a \mapsto a e_0 = \operatorname{toSpanSingleton}(\mathbb{k}, e_0, a)` of the
+first coordinate line into $`\mathcal{l}^2` does not have dense range: its range is a closed line
+missing {forward}`e₁`. -/
 theorem not_denseRange_toSpanSingleton_single :
     ¬ DenseRange (ContinuousLinearMap.toSpanSingleton 𝕜 (lp.single 2 0 (1 : 𝕜) : ℓ^2(ℕ, 𝕜))) := by
   intro h
@@ -118,33 +127,35 @@ theorem not_denseRange_toSpanSingleton_single :
   have h1 := congrArg (fun g : ℓ^2(ℕ, 𝕜) ↦ g 1) ha
   simp [f] at h1
 
-/-! ### The pair `(id, diag(1, 2))` on `𝕜²` -/
+/-! ### The pair $`(\operatorname{id}, \operatorname{diag}(1, 2))` on $`\mathbb{k}^2` -/
 
-/-- The compact form pair `(id, diag(1, 2))` on `𝕜²`, with shift `ω = 0`. -/
+/-- The compact form pair $`(\operatorname{id}, \operatorname{diag}(1, 2))` on $`\mathbb{k}^2`, with
+shift $`\omega = 0`. -/
 def diagOneTwoPair : CompactFormPair 𝕜 (EuclideanSpace 𝕜 (Fin 2)) (EuclideanSpace 𝕜 (Fin 2)) :=
   idPair (diagForm ![1, 2]) (diagForm_hermitian _) 0 fun u ↦ by
     rw [re_diagForm_self, EuclideanSpace.norm_sq_eq, Fin.sum_univ_two]
     simp only [Matrix.cons_val_zero, Matrix.cons_val_one]
     nlinarith [sq_nonneg ‖u 0‖, sq_nonneg ‖u 1‖]
 
-/-- The energy of `diag(1, 2)` is `|u₀|² + 2 |u₁|²`. -/
+/-- The energy of $`\operatorname{diag}(1, 2)` is $`|u_0|^2 + 2 |u_1|^2`. -/
 theorem energy_diagOneTwoPair (u : EuclideanSpace 𝕜 (Fin 2)) :
     diagOneTwoPair.energy u = ‖u 0‖ ^ 2 + 2 * ‖u 1‖ ^ 2 := by
   rw [CompactFormPair.energy_def, diagOneTwoPair, idPair_form, re_diagForm_self]
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one, one_mul]
 
-/-- The coordinate vector `e₀` of `𝕜²`. -/
+/-- The coordinate vector {name}`e₀` of $`\mathbb{k}^2`. -/
 abbrev e₀ : EuclideanSpace 𝕜 (Fin 2) := EuclideanSpace.single 0 1
 
-/-- The coordinate vector `e₁` of `𝕜²`. -/
+/-- The coordinate vector {name}`e₁` of $`\mathbb{k}^2`. -/
 abbrev e₁ : EuclideanSpace 𝕜 (Fin 2) := EuclideanSpace.single 1 1
 
-/-- `e₀` lies on the unit sphere `S_H`. -/
+/-- {name}`e₀` lies on the unit sphere $`S_H`. -/
 theorem e_zero_mem_unitConstraint : (e₀ : EuclideanSpace 𝕜 (Fin 2)) ∈
     (diagOneTwoPair (𝕜 := 𝕜)).unitConstraint ⊤ := by
   simp [diagOneTwoPair]
 
-/-- **`e₀` minimizes the energy on `S_H`**: `q(u) = |u₀|² + 2 |u₁|² ≥ ‖u‖² = 1 = q(e₀)`. -/
+/-- *{name}`e₀` minimizes the energy on $`S_H`*:
+$`q(u) = |u_0|^2 + 2 |u_1|^2 \ge \|u\|^2 = 1 = q(e_0)`. -/
 theorem isMinOn_energy_e_zero :
     IsMinOn (diagOneTwoPair (𝕜 := 𝕜)).energy ((diagOneTwoPair (𝕜 := 𝕜)).unitConstraint ⊤) e₀ := by
   refine isMinOn_iff.2 fun u hu ↦ ?_
@@ -156,36 +167,37 @@ theorem isMinOn_energy_e_zero :
   rw [he₀, energy_diagOneTwoPair]
   nlinarith [sq_nonneg ‖u 1‖]
 
-/-- **The Euler–Lagrange equation at `e₀`**: `a(e₀, v) = q(e₀) ⟪e₀, v⟫` for every `v`, including
-the phase-rotated test vectors `I v` used over `ℂ`. -/
+/-- *The Euler–Lagrange equation at {name}`e₀`*: $`a(e_0, v) = q(e_0) \langle e_0, v \rangle` for
+every {lean}`v`, including the phase-rotated test vectors {lean}`(I : 𝕜) • v` used over
+$`\mathbb{C}`. -/
 theorem form_diagOneTwoPair_e_zero_eq_mul_inner (v : EuclideanSpace 𝕜 (Fin 2)) :
     diagOneTwoPair.form e₀ v = ((diagOneTwoPair (𝕜 := 𝕜)).energy e₀ : 𝕜) *
       ⟪diagOneTwoPair.inclusion e₀, diagOneTwoPair.inclusion v⟫_𝕜 :=
   diagOneTwoPair.form_apply_eq_mul_inner_of_isMinOn e_zero_mem_unitConstraint
     isMinOn_energy_e_zero Submodule.mem_top
 
-/-- The unit vector `(1, 1)/√2` of `𝕜²`. -/
+/-- The unit vector $`(1, 1)/\sqrt{2}` of $`\mathbb{k}^2`. -/
 def invSqrtTwoVec : EuclideanSpace 𝕜 (Fin 2) :=
   !₂[((√2)⁻¹ : ℝ), ((√2)⁻¹ : ℝ)]
 
-/-- Both coordinates of `(1, 1)/√2` are `1/√2`. -/
+/-- Both coordinates of $`(1, 1)/\sqrt{2}` are $`1/\sqrt{2}`. -/
 @[simp]
 theorem invSqrtTwoVec_apply (i : Fin 2) :
     (invSqrtTwoVec : EuclideanSpace 𝕜 (Fin 2)) i = ((√2)⁻¹ : ℝ) := by
   fin_cases i <;> simp [invSqrtTwoVec]
 
-/-- Both coordinates of `(1, 1)/√2` have `|1/√2|² = 1/2`. -/
+/-- Both coordinates of $`(1, 1)/\sqrt{2}` have $`|1/\sqrt{2}|^2 = 1/2`. -/
 theorem norm_invSqrtTwoVec_apply_sq (i : Fin 2) :
     ‖(invSqrtTwoVec : EuclideanSpace 𝕜 (Fin 2)) i‖ ^ 2 = 1 / 2 := by
   rw [invSqrtTwoVec_apply, RCLike.norm_ofReal, sq_abs, inv_pow, Real.sq_sqrt zero_le_two,
     one_div]
 
-/-- `(1, 1)/√2` has energy `q = 3/2`. -/
+/-- $`(1, 1)/\sqrt{2}` has energy $`q = 3/2`. -/
 theorem energy_invSqrtTwoVec : (diagOneTwoPair (𝕜 := 𝕜)).energy invSqrtTwoVec = 3 / 2 := by
   rw [energy_diagOneTwoPair, norm_invSqrtTwoVec_apply_sq, norm_invSqrtTwoVec_apply_sq]
   norm_num
 
-/-- `(1, 1)/√2` lies on the unit sphere `S_H`. -/
+/-- $`(1, 1)/\sqrt{2}` lies on the unit sphere $`S_H`. -/
 theorem invSqrtTwoVec_mem_unitConstraint : (invSqrtTwoVec : EuclideanSpace 𝕜 (Fin 2)) ∈
     (diagOneTwoPair (𝕜 := 𝕜)).unitConstraint ⊤ := by
   refine CompactFormPair.mem_unitConstraint.2 ⟨Submodule.mem_top, ?_⟩
@@ -195,7 +207,8 @@ theorem invSqrtTwoVec_mem_unitConstraint : (invSqrtTwoVec : EuclideanSpace 𝕜 
     norm_invSqrtTwoVec_apply_sq]
   norm_num
 
-/-- `(1, 1)/√2` does not minimize the energy on `S_H`: `q(e₀) = 1 < 3/2 = q((1, 1)/√2)`. -/
+/-- $`(1, 1)/\sqrt{2}` does not minimize the energy on $`S_H`:
+$`q(e_0) = 1 < 3/2 = q((1, 1)/\sqrt{2})`. -/
 theorem not_isMinOn_energy_invSqrtTwoVec :
     ¬ IsMinOn (diagOneTwoPair (𝕜 := 𝕜)).energy ((diagOneTwoPair (𝕜 := 𝕜)).unitConstraint ⊤)
       invSqrtTwoVec := by
@@ -206,8 +219,9 @@ theorem not_isMinOn_energy_invSqrtTwoVec :
   rw [energy_invSqrtTwoVec, energy_diagOneTwoPair] at h1
   norm_num at h1
 
-/-- **`(1, 1)/√2` fails the Euler–Lagrange equation at `e₁`**:
-`a((1, 1)/√2, e₁) = 2/√2`, while `q((1, 1)/√2) ⟪(1, 1)/√2, e₁⟫ = 3/(2√2)`. -/
+/-- *$`(1, 1)/\sqrt{2}` fails the Euler–Lagrange equation at {name}`e₁`*:
+$`a((1, 1)/\sqrt{2}, e_1) = 2/\sqrt{2}`, while
+$`q((1, 1)/\sqrt{2}) \langle (1, 1)/\sqrt{2}, e_1 \rangle = 3/(2\sqrt{2})`. -/
 theorem form_diagOneTwoPair_invSqrtTwoVec_e_one_ne_mul_inner :
     (diagOneTwoPair (𝕜 := 𝕜)).form invSqrtTwoVec e₁ ≠
       ((diagOneTwoPair (𝕜 := 𝕜)).energy invSqrtTwoVec : 𝕜) *

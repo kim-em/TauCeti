@@ -11,11 +11,13 @@ import Mathlib.Data.Fintype.CardEmbedding
 import TauCeti.AlgebraicGeometry.IdealSheaf.OfIdealTop
 import TauCeti.RingTheory.MvPolynomial.Ideal
 
+set_option doc.verso true
+
 /-!
 # Ordered branch tuples of the two coordinate axes
 
-For the divisor `V(xy) ⊂ 𝔸²_K` the two orderings of the coordinate axes give two points over
-the origin. The transposition exchanges them.
+For the divisor $`V(xy) \subset \mathbb{A}^2_K` the two orderings of the coordinate axes give two
+points over the origin. The transposition exchanges them.
 -/
 
 public section
@@ -55,8 +57,8 @@ private noncomputable def originIsoStratum (c : Fin 2 ↪ (modelSNCData K 2 2 le
     huniv ▸ (ker_Spec_map_constantCoeff K).symm
   exact haveI := IsClosedImmersion.isIso_lift _ f hker; asIso (IsClosedImmersion.lift _ f hker.le)
 
-/-- For `V(xy) ⊂ 𝔸²_K`, the ordered `2`-branch tuple scheme `\tilde{D}_2` consists of two points
-(the two orderings `(L_x, L_y)` and `(L_y, L_x)` over the origin). -/
+/-- For $`V(xy) \subset \mathbb{A}^2_K`, the ordered $`2`-branch tuple scheme $`\tilde{D}_2`
+consists of two points (the two orderings $`(L_x, L_y)` and $`(L_y, L_x)` over the origin). -/
 theorem natCard_branchTuple_modelSNCData_two_two :
     Nat.card ((modelSNCData K 2 2 le_rfl).branchTuple (Fin 2)) = 2 := by
   let C := modelSNCData K 2 2 le_rfl
@@ -71,7 +73,8 @@ theorem natCard_branchTuple_modelSNCData_two_two :
   simp only [h1, Finset.sum_const, smul_eq_mul, mul_one, Finset.card_univ]
   rw [Fintype.card_embedding_eq]; simp [C]
 
-/-- The transposition `Equiv.swap 0 1` acts freely on points of `\tilde{D}_2` for `V(xy) ⊂ 𝔸²_K`. -/
+/-- The transposition {lean}`Equiv.swap 0 1` acts freely on points of $`\tilde{D}_2` for
+$`V(xy) \subset \mathbb{A}^2_K`. -/
 theorem distinctFiberProductPermIso_swap_ne_self_modelSNCData_two_two
     (x : (modelSNCData K 2 2 le_rfl).branchTuple (Fin 2)) :
     (distinctFiberProductPermIso (modelSNCData K 2 2 le_rfl).componentUnionToBase

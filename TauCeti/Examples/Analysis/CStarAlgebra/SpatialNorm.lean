@@ -13,25 +13,32 @@ public import Mathlib.RingTheory.TensorProduct.Basic
 public import TauCeti.Analysis.CStarAlgebra.SpatialNorm
 import TauCeti.Analysis.CStarAlgebra.Basic
 
+set_option doc.verso true
+
 /-!
-# The spatial norm on `M₂(ℂ) ⊙ M₂(ℂ)`
+# The spatial norm on $`M_2(\mathbb{C}) \odot M_2(\mathbb{C})`
 
-Two checks on the spatial C*-norm `NonUnitalStarSubalgebra.spatialNorm`. Let `b₁, b₂` be an
-orthonormal pair in a complex Hilbert space `H` (for instance the standard basis of `ℂ²`), with
-matrix units `eᵢⱼ = |bᵢ⟩⟨bⱼ|` in the algebra `B(H)` (`TauCeti.SpatialNormExample.e`), so that for
-`H = ℂ²` they span `M₂(ℂ)`.
+Two checks on the spatial $`C^*`-norm {name}`NonUnitalStarSubalgebra.spatialNorm`. Let
+$`b_1, b_2` be an orthonormal pair in a complex Hilbert space $`H` (for instance the standard
+basis of $`\mathbb{C}^2`), with matrix units $`e_{ij} = |b_i\rangle\langle b_j|` in the algebra
+$`B(H)` ({forward}`TauCeti.SpatialNormExample.e`), so that for $`H = \mathbb{C}^2` they span
+$`M_2(\mathbb{C})`.
 
-1. **The spatial norm of a sum is not the sum of cross norms.** The element
-   `u = e₁₂ ⊗ e₁₂ + e₂₁ ⊗ e₂₁` exchanges `b₁ ⊗ b₁` and `b₂ ⊗ b₂` and kills `b₁ ⊗ b₂`, `b₂ ⊗ b₁`:
-   `u⋆ u = e₂₂ ⊗ e₂₂ + e₁₁ ⊗ e₁₁` is a nonzero projection, so `‖u‖_min = 1`
-   (`TauCeti.SpatialNormExample.spatialNorm_u`), whereas the cross norms of its two elementary
-   tensors add up to `2` (`TauCeti.SpatialNormExample.spatialNorm_tmul_add_spatialNorm_tmul`).
-2. **The spatial norm of `1 ⊗ 1`.** `‖1 ⊗ 1‖_min = ‖1‖ ‖1‖ = 1` for `H ≠ 0`
-   (`TauCeti.SpatialNormExample.spatialNorm_one_tmul_one`), an instance of the cross-norm identity
-   `NonUnitalStarSubalgebra.spatialNorm_tmul`.
+1. *The spatial norm of a sum is not the sum of cross norms.* The element
+   $`u = e_{12} \otimes e_{12} + e_{21} \otimes e_{21}` exchanges $`b_1 \otimes b_1` and
+   $`b_2 \otimes b_2` and kills $`b_1 \otimes b_2`, $`b_2 \otimes b_1`:
+   $`u^\star u = e_{22} \otimes e_{22} + e_{11} \otimes e_{11}` is a nonzero projection, so
+   $`\|u\|_{\min} = 1` ({forward}`TauCeti.SpatialNormExample.spatialNorm_u`), whereas the cross
+   norms of its two elementary tensors add up to $`2`
+   ({forward}`TauCeti.SpatialNormExample.spatialNorm_tmul_add_spatialNorm_tmul`).
+2. *The spatial norm of $`1 \otimes 1`.* $`\|1 \otimes 1\|_{\min} = \|1\| \, \|1\| = 1` for
+   $`H \ne 0` ({forward}`TauCeti.SpatialNormExample.spatialNorm_one_tmul_one`), an instance of the
+   cross-norm identity {name}`NonUnitalStarSubalgebra.spatialNorm_tmul`.
 
-Both are then specialized to the standard basis of `ℂ² = EuclideanSpace ℂ (Fin 2)`. Indices are
-`0` and `1` in Lean, so `e₁₂` is `e b 0 1`.
+Both are then specialized to the standard basis of $`\mathbb{C}^2` =
+{lean}`EuclideanSpace ℂ (Fin 2)`. Indices are {lean}`(0 : Fin 2)` and {lean}`(1 : Fin 2)` in Lean,
+so $`e_{12}` is
+{forward_lean (ns := TauCeti.SpatialNormExample)}`e (b : Fin 2 → EuclideanSpace ℂ (Fin 2)) 0 1`.
 -/
 
 public section
@@ -44,59 +51,59 @@ namespace TauCeti.SpatialNormExample
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
-/-- The algebra `B(H)` of all operators on `H`, as a concrete operator algebra. -/
+/-- The algebra $`B(H)` of all operators on {lean}`H`, as a concrete operator algebra. -/
 abbrev BH (H : Type*) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] :
     NonUnitalStarSubalgebra ℂ (H →L[ℂ] H) :=
   ⊤
 
-/-- The matrix unit `eᵢⱼ = |bᵢ⟩⟨bⱼ|` of an orthonormal pair `b`. -/
+/-- The matrix unit $`e_{ij} = |b_i\rangle\langle b_j|` of an orthonormal pair {lean}`b`. -/
 def e (b : Fin 2 → H) (i j : Fin 2) : BH H :=
   ⟨rankOne ℂ (b i) (b j), trivial⟩
 
-/-- A shortcut instance: `simp` times out finding the distributivity of multiplication on
-`B(H) ⊗[ℂ] B(H)` by itself. -/
+/-- A shortcut instance: {tactic}`simp` times out finding the distributivity of multiplication on
+$`B(H) \otimes_{\mathbb{C}} B(H)` by itself. -/
 local instance instDistribBHTensor : Distrib (BH H ⊗[ℂ] BH H) :=
   inferInstance
 
 variable {b : Fin 2 → H}
 
-/-- Matrix units multiply as `eᵢⱼ eⱼₗ = eᵢₗ`. -/
+/-- Matrix units multiply as $`e_{ij} e_{jl} = e_{il}`. -/
 theorem e_mul_e (hb : Orthonormal ℂ b) (i j l : Fin 2) : e b i j * e b j l = e b i l :=
   Subtype.ext <| by
     simp [e, ContinuousLinearMap.mul_def, rankOne_comp_rankOne, hb.norm_eq_one]
 
-/-- Matrix units multiply as `eᵢⱼ eₖₗ = 0` for `j ≠ k`. -/
+/-- Matrix units multiply as $`e_{ij} e_{kl} = 0` for $`j \ne k`. -/
 theorem e_mul_e_of_ne (hb : Orthonormal ℂ b) (i : Fin 2) {j k : Fin 2} (l : Fin 2) (h : j ≠ k) :
     e b i j * e b k l = 0 :=
   Subtype.ext <| by
     simp [e, ContinuousLinearMap.mul_def, rankOne_comp_rankOne, hb.inner_eq_zero h]
 
-/-- The adjoint of `eᵢⱼ` is `eⱼᵢ`. -/
+/-- The adjoint of $`e_{ij}` is $`e_{ji}`. -/
 theorem star_e (i j : Fin 2) : star (e b i j) = e b j i :=
   Subtype.ext <| by
     simp [e, ContinuousLinearMap.star_eq_adjoint]
 
-/-- Matrix units have norm `1`. -/
+/-- Matrix units have norm $`1`. -/
 theorem norm_e (hb : Orthonormal ℂ b) (i j : Fin 2) : ‖e b i j‖ = 1 := by
   rw [AddSubgroupClass.coe_norm, e, norm_rankOne, hb.norm_eq_one, hb.norm_eq_one, one_mul]
 
-/-- The element `u = e₁₂ ⊗ e₁₂ + e₂₁ ⊗ e₂₁` of `B(H) ⊙ B(H)`. -/
+/-- The element $`u = e_{12} \otimes e_{12} + e_{21} \otimes e_{21}` of $`B(H) \odot B(H)`. -/
 def u (b : Fin 2 → H) : BH H ⊗[ℂ] BH H :=
   e b 0 1 ⊗ₜ e b 0 1 + e b 1 0 ⊗ₜ e b 1 0
 
-/-- `u⋆ u = e₂₂ ⊗ e₂₂ + e₁₁ ⊗ e₁₁`. -/
+/-- $`u^\star u = e_{22} \otimes e_{22} + e_{11} \otimes e_{11}`. -/
 theorem star_u_mul_u (hb : Orthonormal ℂ b) :
     star (u b) * u b = e b 1 1 ⊗ₜ e b 1 1 + e b 0 0 ⊗ₜ e b 0 0 := by
   simp [u, star_e, add_mul, mul_add, e_mul_e hb, e_mul_e_of_ne hb]
 
-/-- `e₂₂ ⊗ e₂₂ + e₁₁ ⊗ e₁₁` is a projection. -/
+/-- $`e_{22} \otimes e_{22} + e_{11} \otimes e_{11}` is a projection. -/
 theorem isStarProjection_star_u_mul_u (hb : Orthonormal ℂ b) :
     IsStarProjection (star (u b) * u b) := by
   refine ⟨?_, IsSelfAdjoint.star_mul_self (u b)⟩
   rw [IsIdempotentElem, star_u_mul_u hb]
   simp [add_mul, mul_add, e_mul_e hb, e_mul_e_of_ne hb]
 
-/-- The operator of `u⋆ u` is nonzero: it fixes `b₁ ⊗ b₁`. -/
+/-- The operator of $`u^\star u` is nonzero: it fixes $`b_1 \otimes b_1`. -/
 theorem spatialTensorHom_star_u_mul_u_ne_zero (hb : Orthonormal ℂ b) :
     NonUnitalStarSubalgebra.spatialTensorHom (BH H) (BH H) (star (u b) * u b) ≠ 0 := by
   intro h
@@ -106,7 +113,7 @@ theorem spatialTensorHom_star_u_mul_u_ne_zero (hb : Orthonormal ℂ b) :
     _root_.add_apply, mapLCompletion_tmul, _root_.zero_apply, norm_zero] at hv
   simp [e, hb.inner_eq_zero one_ne_zero, hb.norm_eq_one] at hv
 
-/-- **`‖u‖_min = 1`**: the spatial norm of `e₁₂ ⊗ e₁₂ + e₂₁ ⊗ e₂₁`. -/
+/-- *$`\|u\|_{\min} = 1`*: the spatial norm of $`e_{12} \otimes e_{12} + e_{21} \otimes e_{21}`. -/
 theorem spatialNorm_u (hb : Orthonormal ℂ b) :
     NonUnitalStarSubalgebra.spatialNorm (BH H) (BH H) (u b) = 1 := by
   have hP := (isStarProjection_star_u_mul_u hb).map
@@ -119,28 +126,28 @@ theorem spatialNorm_u (hb : Orthonormal ℂ b) :
   rw [NonUnitalStarSubalgebra.spatialNorm_star_mul_self] at hp
   nlinarith [NonUnitalStarSubalgebra.spatialNorm_nonneg (BH H) (BH H) (u b)]
 
-/-- **The cross norms of the two elementary tensors of `u` add up to `2`**, so the spatial norm of a
-sum is not the sum of the cross norms. -/
+/-- *The cross norms of the two elementary tensors of {name}`u` add up to $`2`*, so the spatial norm
+of a sum is not the sum of the cross norms. -/
 theorem spatialNorm_tmul_add_spatialNorm_tmul (hb : Orthonormal ℂ b) :
     NonUnitalStarSubalgebra.spatialNorm (BH H) (BH H) (e b 0 1 ⊗ₜ e b 0 1) +
       NonUnitalStarSubalgebra.spatialNorm (BH H) (BH H) (e b 1 0 ⊗ₜ e b 1 0) = 2 := by
   simp only [NonUnitalStarSubalgebra.spatialNorm_tmul, norm_e hb]
   norm_num
 
-/-- The identity operator, as an element of `B(H)`. -/
+/-- The identity operator, as an element of $`B(H)`. -/
 def one (H : Type*) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] : BH H :=
   ⟨1, trivial⟩
 
-/-- **`‖1 ⊗ 1‖_min = 1`** for `H ≠ 0`, an instance of the cross-norm identity
-`NonUnitalStarSubalgebra.spatialNorm_tmul`. -/
+/-- *$`\|1 \otimes 1\|_{\min} = 1`* for $`H \ne 0`, an instance of the cross-norm identity
+{name}`NonUnitalStarSubalgebra.spatialNorm_tmul`. -/
 theorem spatialNorm_one_tmul_one [Nontrivial H] :
     NonUnitalStarSubalgebra.spatialNorm (BH H) (BH H) (one H ⊗ₜ one H) = 1 := by
   rw [NonUnitalStarSubalgebra.spatialNorm_tmul, AddSubgroupClass.coe_norm, one, norm_one,
     one_mul]
 
-/-! ### The standard basis of `ℂ²` -/
+/-! ## The standard basis of $`\mathbb{C}^2` -/
 
-/-- The standard basis of `ℂ² = EuclideanSpace ℂ (Fin 2)`. -/
+/-- The standard basis of $`\mathbb{C}^2` = {lean}`EuclideanSpace ℂ (Fin 2)`. -/
 abbrev std : Fin 2 → EuclideanSpace ℂ (Fin 2) :=
   EuclideanSpace.basisFun (Fin 2) ℂ
 

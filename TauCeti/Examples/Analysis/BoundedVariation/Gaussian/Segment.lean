@@ -14,16 +14,22 @@ import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import TauCeti.Analysis.Convex.Topology
 import TauCeti.Geometry.Euclidean.Volume.Measure
 import TauCeti.Probability.Distributions.Gaussian.Cdf
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A closed segment: the Gaussian frontier bound needs an open set
 
-The closed segment `S = [0, 1] × {0}` of `ℝ²` is convex and Lebesgue-null, so its Gaussian
-perimeter is `P_γ(S) = 0` (`gaussianPerimeter_closedSeg`). Its interior is empty, so its frontier
-is the segment itself (`frontier_closedSeg`), whose Gaussian length is
-`∫₀¹ (2π)⁻¹ e^{−t²/2} dt = φ(0) (Φ(1) − 1/2)` (`setLIntegral_frontier_closedSeg`), which is
-positive. So the identity `P_μ(C) = μ^{n−1}(∂C)` for open convex sets `C` fails for this closed
-convex set: openness, or a nonempty interior, is needed.
+The closed segment $`S = [0, 1] \times \{0\}` of $`\mathbb{R}^2` is convex and Lebesgue-null, so its
+Gaussian perimeter is $`P_{\gamma}(S) = 0`
+({forward (full := TauCeti.Examples.GaussianSegment.gaussianPerimeter_closedSeg)}`gaussianPerimeter_closedSeg`).
+Its interior is empty, so its frontier is the segment itself
+({forward (full := TauCeti.Examples.GaussianSegment.frontier_closedSeg)}`frontier_closedSeg`), whose
+Gaussian length is $`\int_0^1 (2\pi)^{-1} e^{-t^2/2} \, dt = \varphi(0) (\Phi(1) - 1/2)`
+({forward (full := TauCeti.Examples.GaussianSegment.setLIntegral_frontier_closedSeg)}`setLIntegral_frontier_closedSeg`),
+which is positive. So the identity $`P_{\mu}(C) = \mu^{n-1}(\partial C)` for open convex sets $`C`
+fails for this closed convex set: openness, or a nonempty interior, is needed.
 -/
 
 open MeasureTheory ProbabilityTheory Set Module
@@ -33,21 +39,21 @@ public noncomputable section
 
 namespace TauCeti.Examples.GaussianSegment
 
-/-- The first coordinate vector `e₁` of `ℝ²`. -/
+/-- The first coordinate vector $`e_1` of $`\mathbb{R}^2`. -/
 def unitX : EuclideanSpace ℝ (Fin 2) := EuclideanSpace.single 0 1
 
-/-- The closed segment from `0` to `e₁` in `ℝ²`. -/
+/-- The closed segment from $`0` to $`e_1` in $`\mathbb{R}^2`. -/
 def closedSeg : Set (EuclideanSpace ℝ (Fin 2)) := segment ℝ 0 unitX
 
-/-- The segment is the image of `[0, 1]` under `t ↦ t e₁`. -/
+/-- The segment is the image of $`[0, 1]` under $`t \mapsto t e_1`. -/
 private theorem closedSeg_eq_image : closedSeg = (fun t : ℝ => t • unitX) '' Icc 0 1 := by
   simp [closedSeg, segment_eq_image']
 
-/-- The norm of `t e₁` is `|t|`. -/
+/-- The norm of $`t e_1` is $`|t|`. -/
 private theorem norm_smul_unitX (t : ℝ) : ‖t • unitX‖ = |t| := by
   rw [norm_smul, unitX, PiLp.norm_single, norm_one, mul_one, Real.norm_eq_abs]
 
-/-- The parametrization `t ↦ t e₁` of the first axis is an isometry. -/
+/-- The parametrization $`t \mapsto t e_1` of the first axis is an isometry. -/
 private theorem isometry_smul_unitX : Isometry fun t : ℝ => t • unitX :=
   (LinearIsometry.toSpanSingleton ℝ _ (by simpa using norm_smul_unitX 1)).isometry
 
@@ -55,7 +61,7 @@ private theorem isometry_smul_unitX : Isometry fun t : ℝ => t • unitX :=
 private theorem isClosed_closedSeg : IsClosed closedSeg :=
   (TauCeti.isCompact_segment ℝ 0 unitX).isClosed
 
-/-- The segment is Lebesgue-null: it lies in the line `ℝ e₁`. -/
+/-- The segment is Lebesgue-null: it lies in the line $`\mathbb{R} e_1`. -/
 theorem volume_closedSeg : volume closedSeg = 0 := by
   have hne : (ℝ ∙ unitX) ≠ ⊤ := by
     intro h
@@ -67,7 +73,7 @@ theorem volume_closedSeg : volume closedSeg = 0 := by
   obtain ⟨t, -, rfl⟩ := hx
   exact Submodule.smul_mem _ t (Submodule.mem_span_singleton_self unitX)
 
-/-- **The Gaussian perimeter of the segment vanishes**: the segment is a null set. -/
+/-- *The Gaussian perimeter of the segment vanishes*: the segment is a null set. -/
 theorem gaussianPerimeter_closedSeg : gaussianPerimeter closedSeg = 0 := by
   rw [gaussianPerimeter_congr_ae (ae_eq_empty.2 volume_closedSeg), gaussianPerimeter_empty]
 
@@ -76,7 +82,7 @@ theorem frontier_closedSeg : frontier closedSeg = closedSeg := by
   rw [frontier, isClosed_closedSeg.closure_eq, Measure.interior_eq_empty_of_null volume_closedSeg,
     sdiff_empty]
 
-/-- The Gaussian density at `t e₁` is `φ(0) φ(t)`. -/
+/-- The Gaussian density at $`t e_1` is $`\varphi(0) \varphi(t)`. -/
 private theorem exp_neg_gaussianWeight_smul_unitX (t : ℝ) :
     Real.exp (-gaussianWeight (EuclideanSpace ℝ (Fin 2)) (t • unitX)) =
       gaussianPDFReal 0 1 0 * gaussianPDFReal 0 1 t := by
@@ -88,7 +94,7 @@ private theorem exp_neg_gaussianWeight_smul_unitX (t : ℝ) :
     zero_pow two_ne_zero, zero_div, neg_zero, Real.exp_zero]
   ring
 
-/-- The integral `∫₀¹ φ(0) φ(t) dt` equals `φ(0) (Φ(1) − 1/2)`. -/
+/-- The integral $`\int_0^1 \varphi(0) \varphi(t) \, dt` equals $`\varphi(0) (\Phi(1) - 1/2)`. -/
 private theorem setLIntegral_Icc_gaussianPDFReal :
     ∫⁻ t in Icc (0 : ℝ) 1, ENNReal.ofReal (gaussianPDFReal 0 1 0 * gaussianPDFReal 0 1 t) =
       ENNReal.ofReal (gaussianPDFReal 0 1 0 * (cdf (gaussianReal 0 1) 1 - 1 / 2)) := by
@@ -100,7 +106,7 @@ private theorem setLIntegral_Icc_gaussianPDFReal :
   rw [lintegral_const_mul _ (measurable_gaussianPDFReal 0 1).ennreal_ofReal,
     setLIntegral_congr Ioc_ae_eq_Icc]
 
-/-- **The Gaussian length of the segment** is `φ(0) (Φ(1) − 1/2)`. -/
+/-- *The Gaussian length of the segment* is $`\varphi(0) (\Phi(1) - 1/2)`. -/
 theorem setLIntegral_frontier_closedSeg :
     ∫⁻ x in frontier closedSeg,
         ENNReal.ofReal (Real.exp (-gaussianWeight (EuclideanSpace ℝ (Fin 2)) x)) ∂μHE[1] =
@@ -116,7 +122,7 @@ theorem setLIntegral_frontier_closedSeg :
   simp only [exp_neg_gaussianWeight_smul_unitX]
   exact setLIntegral_Icc_gaussianPDFReal
 
-/-- **The frontier bound is strict for the segment.** The Gaussian perimeter `0` of the closed
+/-- *The frontier bound is strict for the segment.* The Gaussian perimeter $`0` of the closed
 segment is strictly smaller than the Gaussian length of its frontier. -/
 theorem gaussianPerimeter_closedSeg_lt :
     gaussianPerimeter closedSeg <

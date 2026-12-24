@@ -7,43 +7,73 @@ module
 
 public import TauCeti.Analysis.CStarAlgebra.Matrix.CompletelyPositive
 public import TauCeti.Analysis.CStarAlgebra.State.AmenableTrace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Concrete examples and counterexamples for tracial states and trace kernels
 
-This file illustrates `PositiveContinuousLinearMap.IsTracialState`, `TauCeti.tracialStates`,
-`PositiveContinuousLinearMap.IsFaithfulTrace`, and `PositiveContinuousLinearMap.traceKernel` on two
-low-dimensional C⋆-algebras:
+This file illustrates {name}`PositiveContinuousLinearMap.IsTracialState`,
+{name}`TauCeti.tracialStates`, {name}`PositiveContinuousLinearMap.IsFaithfulTrace`, and
+{name}`PositiveContinuousLinearMap.traceKernel` on two low-dimensional C⋆-algebras:
 
-1. **The commutative two-point C⋆-algebra `Fin 2 → ℂ`:**
-   * Coordinate evaluations `evalState i` are tracial states (`isTracialState_evalState`), but are
-     not faithful (`not_isFaithfulTrace_evalState`): their trace kernels are the coordinate
-     hyperplanes `{x | x i = 0}` (`mem_traceKernel_evalState_iff`).
-   * The equal-weight average `midpointState` (`x ↦ (x 0 + x 1) / 2`) is a faithful tracial state
-     with trivial trace kernel (`isFaithfulTrace_midpointState`, `traceKernel_midpointState`).
+1. *The commutative two-point C⋆-algebra {lean}`Fin 2 → ℂ`:*
+   * Coordinate evaluations {forward_lean (ns := TauCeti.TracialStateExample)}`evalState i` are
+     tracial states
+     ({forward (full := TauCeti.TracialStateExample.isTracialState_evalState)}`isTracialState_evalState`),
+     but are not faithful
+     ({forward (full := TauCeti.TracialStateExample.not_isFaithfulTrace_evalState)}`not_isFaithfulTrace_evalState`):
+     their trace kernels are the coordinate hyperplanes $`\{x \mid x(i) = 0\}`
+     ({forward (full := TauCeti.TracialStateExample.mem_traceKernel_evalState_iff)}`mem_traceKernel_evalState_iff`).
+   * The equal-weight average
+     {forward (full := TauCeti.TracialStateExample.midpointState)}`midpointState`
+     ($`x \mapsto (x 0 + x 1) / 2`) is a faithful tracial state with trivial trace kernel
+     ({forward (full := TauCeti.TracialStateExample.isFaithfulTrace_midpointState)}`isFaithfulTrace_midpointState`,
+     {forward (full := TauCeti.TracialStateExample.traceKernel_midpointState)}`traceKernel_midpointState`).
 
-2. **The noncommutative `2 × 2` matrix C⋆-algebra `CStarMatrix (Fin 2) (Fin 2) ℂ`:**
-   * The top-left entry functional `cornerState` (`M ↦ M 0 0`) is a state of operator norm `1`
-     (`opNorm_cornerState`) that is not tracial (`not_isTracialState_cornerState`), separating
-     `tracialStates` from `stateSpace` (`tracialStates_ne_stateSpace`). Moreover, the matrix
-     unit `e01` satisfies `cornerState (star e01 * e01) = 0` while `e01 * e10 = e00` has
-     `cornerState (star (e01 * e10) * (e01 * e10)) = 1` (`not_right_ideal_null_cornerState`),
-     showing that `{a | φ (star a * a) = 0}` need not be a right ideal without traciality.
-   * The unnormalized matrix trace `rawTrace₂` (`M ↦ M 0 0 + M 1 1`) is positive and tracial
-     (`rawTrace₂_mul_comm`), yet is not a tracial state because `rawTrace₂ 1 = 2`
-     (`not_isTracialState_rawTrace₂`).
-   * The normalized matrix trace `CStarMatrix.normalizedTrace (n := Fin 2)` is a faithful tracial
-     state (`CStarMatrix.isTracialState_normalizedTrace`,
-     `CStarMatrix.isFaithfulTrace_normalizedTrace`). Its trace kernel is `⊥`
-     (`traceKernel_normalizedTrace_fin2`), whereas the linear kernel
-     `LinearMap.ker (CStarMatrix.normalizedTrace (n := Fin 2)).toLinearMap` is not closed under
-     multiplication: it contains `e01` and `e10` but not `e01 * e10`
-     (`ker_normalizedTrace_fin2_not_mul_closed`).
-   * Pulling `CStarMatrix.normalizedTrace (n := Fin 2)` back along the nonunital corner embedding
-     `cornerHom : ℂ →⋆ₙₐ[ℂ] CStarMatrix (Fin 2) (Fin 2) ℂ` (`z ↦ z • e00`) breaks the state
-     normalization (`not_isTracialState_comp_cornerHom`), whereas pulling it back along the unital
-     scalar inclusion `scalarHom : ℂ →⋆ₐ[ℂ] CStarMatrix (Fin 2) (Fin 2) ℂ` preserves tracial states
-     (`isTracialState_comp_scalarHom`).
+2. *The noncommutative $`2 \times 2` matrix C⋆-algebra {lean}`CStarMatrix (Fin 2) (Fin 2) ℂ`:*
+   * The top-left entry functional
+     {forward (full := TauCeti.TracialStateExample.cornerState)}`cornerState` ($`M \mapsto M 0 0`)
+     is a state of operator norm $`1`
+     ({forward (full := TauCeti.TracialStateExample.opNorm_cornerState)}`opNorm_cornerState`) that
+     is not tracial
+     ({forward (full := TauCeti.TracialStateExample.not_isTracialState_cornerState)}`not_isTracialState_cornerState`),
+     separating {forward_lean (ns := TauCeti.TracialStateExample)}`tracialStates` from
+     {forward_lean (ns := TauCeti.TracialStateExample)}`stateSpace`
+     ({forward (full := TauCeti.TracialStateExample.tracialStates_ne_stateSpace)}`tracialStates_ne_stateSpace`).
+     Moreover, the matrix unit {forward (full := TauCeti.TracialStateExample.e01)}`e01` satisfies
+     {forward_lean (ns := TauCeti.TracialStateExample)}`cornerState (star e01 * e01) = 0` while
+     $`e_{01} \cdot e_{10} = e_{00}` has
+     {forward_lean (ns := TauCeti.TracialStateExample)}`cornerState (star (e01 * e10) * (e01 * e10)) = 1`
+     ({forward (full := TauCeti.TracialStateExample.not_right_ideal_null_cornerState)}`not_right_ideal_null_cornerState`),
+     showing that $`\{a \mid \varphi(a^* a) = 0\}` need not be a right ideal without traciality.
+   * The unnormalized matrix trace
+     {forward (full := TauCeti.TracialStateExample.rawTrace₂)}`rawTrace₂`
+     ($`M \mapsto M 0 0 + M 1 1`) is positive and tracial
+     ({forward (full := TauCeti.TracialStateExample.rawTrace₂_mul_comm)}`rawTrace₂_mul_comm`), yet
+     is not a tracial state because
+     {forward_lean (ns := TauCeti.TracialStateExample)}`rawTrace₂ 1 = 2`
+     ({forward (full := TauCeti.TracialStateExample.not_isTracialState_rawTrace₂)}`not_isTracialState_rawTrace₂`).
+   * The normalized matrix trace {lean}`CStarMatrix.normalizedTrace (n := Fin 2)` is a faithful
+     tracial state ({name}`CStarMatrix.isTracialState_normalizedTrace`,
+     {name}`CStarMatrix.isFaithfulTrace_normalizedTrace`). Its trace kernel is $`\bot`
+     ({forward (full := TauCeti.TracialStateExample.traceKernel_normalizedTrace_fin2)}`traceKernel_normalizedTrace_fin2`),
+     whereas the linear kernel
+     {lean}`LinearMap.ker (CStarMatrix.normalizedTrace (n := Fin 2) : CStarMatrix (Fin 2) (Fin 2) ℂ →ₗ[ℂ] ℂ)`
+     is not closed under
+     multiplication: it contains {forward (full := TauCeti.TracialStateExample.e01)}`e01` and
+     {forward (full := TauCeti.TracialStateExample.e10)}`e10` but not $`e_{01} \cdot e_{10}`
+     ({forward (full := TauCeti.TracialStateExample.ker_normalizedTrace_fin2_not_mul_closed)}`ker_normalizedTrace_fin2_not_mul_closed`).
+   * Pulling {lean}`CStarMatrix.normalizedTrace (n := Fin 2)` back along the nonunital corner
+     embedding
+     {forward_lean (ns := TauCeti.TracialStateExample)}`(cornerHom : ℂ →⋆ₙₐ[ℂ] CStarMatrix (Fin 2) (Fin 2) ℂ)`
+     ($`z \mapsto z \cdot e_{00}`) breaks the state normalization
+     ({forward (full := TauCeti.TracialStateExample.not_isTracialState_comp_cornerHom)}`not_isTracialState_comp_cornerHom`),
+     whereas pulling it back along the unital scalar inclusion
+     {forward_lean (ns := TauCeti.TracialStateExample)}`(scalarHom : ℂ →⋆ₐ[ℂ] CStarMatrix (Fin 2) (Fin 2) ℂ)`
+     preserves tracial states
+     ({forward (full := TauCeti.TracialStateExample.isTracialState_comp_scalarHom)}`isTracialState_comp_scalarHom`).
 -/
 
 public section
@@ -54,31 +84,31 @@ open scoped CStarAlgebra ComplexOrder
 
 namespace TauCeti.TracialStateExample
 
-/-! ### Commutative two-point algebra `Fin 2 → ℂ` -/
+/-! ## Commutative two-point algebra {lean}`Fin 2 → ℂ` -/
 
-/-- Evaluation at coordinate `i : Fin 2` as a positive continuous linear functional on
-`Fin 2 → ℂ`. -/
+/-- Evaluation at coordinate {lean}`i : Fin 2` as a positive continuous linear functional on
+{lean}`Fin 2 → ℂ`. -/
 def evalState (i : Fin 2) : (Fin 2 → ℂ) →P[ℂ] ℂ :=
   let L : (Fin 2 → ℂ) →ₗ[ℂ] ℂ := LinearMap.proj i
   .ofClass <| PositiveLinearMap.mk₀ L fun _ hx => by simpa [L] using Pi.le_def.mp hx i
 
-/-- Coordinate evaluation acts by `evalState i x = x i`. -/
+/-- Coordinate evaluation acts by {lean}`evalState i x = x i`. -/
 @[simp]
 theorem evalState_apply (i : Fin 2) (x : Fin 2 → ℂ) : evalState i x = x i :=
   (rfl)
 
-/-- Every coordinate evaluation on `Fin 2 → ℂ` is a tracial state. -/
+/-- Every coordinate evaluation on {lean}`Fin 2 → ℂ` is a tracial state. -/
 theorem isTracialState_evalState (i : Fin 2) : (evalState i).IsTracialState := by
   rw [PositiveContinuousLinearMap.isTracialState_iff_map_one]
   exact ⟨by simp, fun a b => by rw [mul_comm]⟩
 
-/-- The trace kernel of `evalState i` is the coordinate hyperplane `{x | x i = 0}`. -/
+/-- The trace kernel of {lean}`evalState i` is the coordinate hyperplane $`\{x \mid x(i) = 0\}`. -/
 theorem mem_traceKernel_evalState_iff (i : Fin 2) (x : Fin 2 → ℂ) :
     x ∈ (evalState i).traceKernel (isTracialState_evalState i).map_mul_comm ↔ x i = 0 := by
   simp
 
-/-- Coordinate evaluations on `Fin 2 → ℂ` are not faithful: a vector supported on the other
-coordinate has zero `star x * x` mass under `evalState i`. -/
+/-- Coordinate evaluations on {lean}`Fin 2 → ℂ` are not faithful: a vector supported on the other
+coordinate has zero $`\operatorname{star}(x) \cdot x` mass under {lean}`evalState i`. -/
 theorem not_isFaithfulTrace_evalState (i : Fin 2) : ¬ (evalState i).IsFaithfulTrace := by
   rw [PositiveContinuousLinearMap.isFaithfulTrace_iff]
   intro hf
@@ -88,7 +118,7 @@ theorem not_isFaithfulTrace_evalState (i : Fin 2) : ¬ (evalState i).IsFaithfulT
   have h1 := congrFun h0 (i + 1)
   simp at h1
 
-/-- The equal-weight average `x ↦ (x 0 + x 1) / 2` on `Fin 2 → ℂ`. -/
+/-- The equal-weight average $`x \mapsto (x 0 + x 1) / 2` on {lean}`Fin 2 → ℂ`. -/
 def midpointState : (Fin 2 → ℂ) →P[ℂ] ℂ :=
   let L : (Fin 2 → ℂ) →ₗ[ℂ] ℂ :=
     { toFun := fun x => (x 0 + x 1) / 2
@@ -101,17 +131,17 @@ def midpointState : (Fin 2 → ℂ) →P[ℂ] ℂ :=
       norm_num
     simpa [L, div_eq_mul_inv] using mul_nonneg hsum hhalf
 
-/-- `midpointState` evaluates as `(x 0 + x 1) / 2`. -/
+/-- {name}`midpointState` evaluates as {lean}`(x 0 + x 1) / 2`. -/
 @[simp]
 theorem midpointState_apply (x : Fin 2 → ℂ) : midpointState x = (x 0 + x 1) / 2 :=
   (rfl)
 
-/-- `midpointState` is a tracial state on `Fin 2 → ℂ`. -/
+/-- {name}`midpointState` is a tracial state on {lean}`Fin 2 → ℂ`. -/
 theorem isTracialState_midpointState : midpointState.IsTracialState := by
   rw [PositiveContinuousLinearMap.isTracialState_iff_map_one]
   exact ⟨by norm_num [midpointState_apply], fun a b => by rw [mul_comm]⟩
 
-/-- `midpointState` is faithful on `Fin 2 → ℂ`. -/
+/-- {name}`midpointState` is faithful on {lean}`Fin 2 → ℂ`. -/
 theorem isFaithfulTrace_midpointState : midpointState.IsFaithfulTrace := by
   rw [PositiveContinuousLinearMap.isFaithfulTrace_iff]
   intro x hx
@@ -122,28 +152,31 @@ theorem isFaithfulTrace_midpointState : midpointState.IsFaithfulTrace := by
   ext i
   fin_cases i <;> exact star_mul_self_eq_zero.mp ‹_›
 
-/-- The trace kernel of `midpointState` is `⊥`. -/
+/-- The trace kernel of {name}`midpointState` is $`\bot`. -/
 @[simp]
 theorem traceKernel_midpointState :
     midpointState.traceKernel isTracialState_midpointState.map_mul_comm = ⊥ :=
   (midpointState.isFaithfulTrace_iff_traceKernel_eq_bot _).mp isFaithfulTrace_midpointState
 
-/-! ### Noncommutative `2 × 2` matrix algebra `CStarMatrix (Fin 2) (Fin 2) ℂ` -/
+/-! ### Noncommutative $`2 \times 2` matrix algebra {lean}`CStarMatrix (Fin 2) (Fin 2) ℂ` -/
 
-/-- Matrix unit `e₀₀ = [[1, 0], [0, 0]]` in `CStarMatrix (Fin 2) (Fin 2) ℂ`. -/
+/-- Matrix unit $`e_{00} = [[1, 0], [0, 0]]` in {lean}`CStarMatrix (Fin 2) (Fin 2) ℂ`. -/
 abbrev e00 : CStarMatrix (Fin 2) (Fin 2) ℂ := CStarMatrix.matrixUnit 0 0
 
-/-- Off-diagonal matrix unit `e₀₁ = [[0, 1], [0, 0]]` in `CStarMatrix (Fin 2) (Fin 2) ℂ`. -/
+/-- Off-diagonal matrix unit $`e_{01} = [[0, 1], [0, 0]]` in {lean}`CStarMatrix (Fin 2) (Fin 2) ℂ`.
+-/
 abbrev e01 : CStarMatrix (Fin 2) (Fin 2) ℂ := CStarMatrix.matrixUnit 0 1
 
-/-- Off-diagonal matrix unit `e₁₀ = [[0, 0], [1, 0]]` in `CStarMatrix (Fin 2) (Fin 2) ℂ`. -/
+/-- Off-diagonal matrix unit $`e_{10} = [[0, 0], [1, 0]]` in {lean}`CStarMatrix (Fin 2) (Fin 2) ℂ`.
+-/
 abbrev e10 : CStarMatrix (Fin 2) (Fin 2) ℂ := CStarMatrix.matrixUnit 1 0
 
-/-- The top-left corner state `M ↦ M 0 0` on `CStarMatrix (Fin 2) (Fin 2) ℂ`. -/
+/-- The top-left corner state $`M \mapsto M 0 0` on {lean}`CStarMatrix (Fin 2) (Fin 2) ℂ`. -/
 abbrev cornerState : CStarMatrix (Fin 2) (Fin 2) ℂ →P[ℂ] ℂ :=
   PositiveContinuousLinearMap.ofClass (CStarMatrix.diagEntry 0)
 
-/-- `cornerState` has operator norm `1`, hence defines a state on `CStarMatrix (Fin 2) (Fin 2) ℂ`.
+/-- {name}`cornerState` has operator norm $`1`, hence defines a state on
+{lean}`CStarMatrix (Fin 2) (Fin 2) ℂ`.
 -/
 @[simp]
 theorem opNorm_cornerState :
@@ -152,21 +185,23 @@ theorem opNorm_cornerState :
   rw [cornerState.ofReal_opNorm_eq_map_one]
   simp
 
-/-- `cornerState` belongs to `stateSpace (CStarMatrix (Fin 2) (Fin 2) ℂ)`. -/
+/-- {name}`cornerState` belongs to {lean}`stateSpace (CStarMatrix (Fin 2) (Fin 2) ℂ)`. -/
 theorem cornerState_mem_stateSpace :
     StrongDual.toWeakDual (cornerState : CStarMatrix (Fin 2) (Fin 2) ℂ →L[ℂ] ℂ) ∈
       stateSpace (CStarMatrix (Fin 2) (Fin 2) ℂ) := by
   rw [PositiveContinuousLinearMap.toWeakDual_mem_stateSpace_iff]
   exact opNorm_cornerState
 
-/-- `cornerState` is not tracial: `cornerState (e01 * e10) = 1 ≠ 0 = cornerState (e10 * e01)`. -/
+/-- {name}`cornerState` is not tracial: {lean}`cornerState (e01 * e10) = 1` while
+{lean}`cornerState (e10 * e01) = 0`.
+-/
 theorem not_isTracialState_cornerState : ¬ cornerState.IsTracialState := by
   intro h
   have hcomm := h.map_mul_comm e01 e10
   simp at hcomm
 
-/-- On `CStarMatrix (Fin 2) (Fin 2) ℂ`, the tracial state space is a strict subset of the state
-space. -/
+/-- On {lean}`CStarMatrix (Fin 2) (Fin 2) ℂ`, the tracial state space is a strict subset of the
+state space. -/
 theorem tracialStates_ne_stateSpace :
     tracialStates (CStarMatrix (Fin 2) (Fin 2) ℂ) ≠
       stateSpace (CStarMatrix (Fin 2) (Fin 2) ℂ) := by
@@ -177,36 +212,39 @@ theorem tracialStates_ne_stateSpace :
     h ▸ cornerState_mem_stateSpace
   exact not_isTracialState_cornerState (toWeakDual_mem_tracialStates_iff.mp hmem)
 
-/-- Without traciality, the GNS null space `{M | cornerState (star M * M) = 0}` fails to absorb
-right multiplication: `e01` lies in it, while `e01 * e10 = e00` does not. -/
+/-- Without traciality, the GNS null space {lean}`{M | cornerState (star M * M) = 0}` fails to
+absorb right multiplication: {name}`e01` lies in it, while $`e_{01} \cdot e_{10} = e_{00}` does not.
+-/
 theorem not_right_ideal_null_cornerState :
     cornerState (star e01 * e01) = 0 ∧ cornerState (star (e01 * e10) * (e01 * e10)) ≠ 0 := by
   simp
 
-/-- The unnormalized matrix trace `M ↦ M 0 0 + M 1 1` on `CStarMatrix (Fin 2) (Fin 2) ℂ`. -/
+/-- The unnormalized matrix trace $`M \mapsto M 0 0 + M 1 1` on
+{lean}`CStarMatrix (Fin 2) (Fin 2) ℂ`. -/
 def rawTrace₂ : CStarMatrix (Fin 2) (Fin 2) ℂ →P[ℂ] ℂ :=
   PositiveContinuousLinearMap.ofClass (CStarMatrix.diagEntry 0) +
     PositiveContinuousLinearMap.ofClass (CStarMatrix.diagEntry 1)
 
-/-- `rawTrace₂` evaluates as `M 0 0 + M 1 1`. -/
+/-- {name}`rawTrace₂` evaluates as {lean}`M 0 0 + M 1 1`. -/
 @[simp]
 theorem rawTrace₂_apply (M : CStarMatrix (Fin 2) (Fin 2) ℂ) : rawTrace₂ M = M 0 0 + M 1 1 := by
   simp [rawTrace₂]
 
-/-- `rawTrace₂` satisfies the trace identity `rawTrace₂ (M * N) = rawTrace₂ (N * M)`. -/
+/-- {name}`rawTrace₂` satisfies the trace identity {lean}`rawTrace₂ (M * N) = rawTrace₂ (N * M)`. -/
 theorem rawTrace₂_mul_comm (M N : CStarMatrix (Fin 2) (Fin 2) ℂ) :
     rawTrace₂ (M * N) = rawTrace₂ (N * M) := by
   simp only [rawTrace₂_apply, CStarMatrix.mul_apply, Fin.sum_univ_two]
   ring
 
-/-- `rawTrace₂` is positive and tracial, yet is not a tracial state because `rawTrace₂ 1 = 2 ≠ 1`.
+/-- {name}`rawTrace₂` is positive and tracial, yet is not a tracial state because
+{lean}`rawTrace₂ 1 = 2`, and $`2 \ne 1`.
 -/
 theorem not_isTracialState_rawTrace₂ : ¬ rawTrace₂.IsTracialState := by
   intro h
   have h1 := h.map_one
   norm_num [rawTrace₂_apply, CStarMatrix.one_apply] at h1
 
-/-- The trace kernel of `CStarMatrix.normalizedTrace (n := Fin 2)` is `⊥`. -/
+/-- The trace kernel of {lean}`CStarMatrix.normalizedTrace (n := Fin 2)` is $`\bot`. -/
 @[simp]
 theorem traceKernel_normalizedTrace_fin2 :
     (CStarMatrix.normalizedTrace (n := Fin 2)).traceKernel
@@ -214,18 +252,18 @@ theorem traceKernel_normalizedTrace_fin2 :
   ((CStarMatrix.normalizedTrace (n := Fin 2)).isFaithfulTrace_iff_traceKernel_eq_bot _).mp
     CStarMatrix.isFaithfulTrace_normalizedTrace
 
-/-- Unlike `(CStarMatrix.normalizedTrace (n := Fin 2)).traceKernel _ = ⊥`, the linear kernel
-`LinearMap.ker (CStarMatrix.normalizedTrace (n := Fin 2)).toLinearMap` contains the off-diagonal
-units `e01` and `e10` yet does not contain `e01 * e10`, so `LinearMap.ker` is not closed under
-multiplication. -/
+/-- Unlike {lean}`(CStarMatrix.normalizedTrace (n := Fin 2)).traceKernel _ = ⊥`, the linear kernel
+{lean}`LinearMap.ker (CStarMatrix.normalizedTrace (n := Fin 2)).toLinearMap` contains the
+off-diagonal units {name}`e01` and {name}`e10` yet does not contain $`e_{01} \cdot e_{10}`, so
+{name}`LinearMap.ker` is not closed under multiplication. -/
 theorem ker_normalizedTrace_fin2_not_mul_closed :
     e01 ∈ LinearMap.ker (CStarMatrix.normalizedTrace (n := Fin 2)).toLinearMap ∧
       e10 ∈ LinearMap.ker (CStarMatrix.normalizedTrace (n := Fin 2)).toLinearMap ∧
       e01 * e10 ∉ LinearMap.ker (CStarMatrix.normalizedTrace (n := Fin 2)).toLinearMap := by
   simp
 
-/-- Nonunital corner `⋆`-homomorphism `z ↦ z • e₀₀` from `ℂ` into
-`CStarMatrix (Fin 2) (Fin 2) ℂ`. -/
+/-- Nonunital corner $`\star`-homomorphism $`z \mapsto z \cdot e_{00}` from $`\mathbb{C}` into
+{lean}`CStarMatrix (Fin 2) (Fin 2) ℂ`. -/
 def cornerHom : ℂ →⋆ₙₐ[ℂ] CStarMatrix (Fin 2) (Fin 2) ℂ where
   toFun z := z • e00
   map_smul' c z := by simp [mul_smul]
@@ -234,9 +272,9 @@ def cornerHom : ℂ →⋆ₙₐ[ℂ] CStarMatrix (Fin 2) (Fin 2) ℂ where
   map_mul' z w := by simp [smul_smul, mul_comm]
   map_star' z := by simp [star_smul]
 
-/-- Pulling `CStarMatrix.normalizedTrace (n := Fin 2)` back along the nonunital corner embedding
-`cornerHom` yields the half-norm functional `z ↦ z / 2`, which is tracial and positive but not a
-state. -/
+/-- Pulling {lean}`CStarMatrix.normalizedTrace (n := Fin 2)` back along the nonunital corner
+embedding {name}`cornerHom` yields the half-norm functional $`z \mapsto z / 2`, which is tracial and
+positive but not a state. -/
 theorem not_isTracialState_comp_cornerHom :
     ¬ ((CStarMatrix.normalizedTrace (n := Fin 2)).comp (.ofClass cornerHom)).IsTracialState := by
   intro h
@@ -247,14 +285,15 @@ theorem not_isTracialState_comp_cornerHom :
   rw [heval] at h1
   norm_num at h1
 
-/-- Unital scalar `⋆`-homomorphism `z ↦ algebraMap ℂ _ z` into `CStarMatrix (Fin 2) (Fin 2) ℂ`. -/
+/-- Unital scalar $`\star`-homomorphism $`z \mapsto \operatorname{algebraMap}(z)` into
+{lean}`CStarMatrix (Fin 2) (Fin 2) ℂ`. -/
 def scalarHom : ℂ →⋆ₐ[ℂ] CStarMatrix (Fin 2) (Fin 2) ℂ :=
   { Algebra.ofId ℂ (CStarMatrix (Fin 2) (Fin 2) ℂ) with
     map_star' := fun z => by
       simp [Algebra.algebraMap_eq_smul_one] }
 
-/-- Pulling `CStarMatrix.normalizedTrace (n := Fin 2)` back along the unital scalar embedding
-`scalarHom` yields the unique tracial state on `ℂ`. -/
+/-- Pulling {lean}`CStarMatrix.normalizedTrace (n := Fin 2)` back along the unital scalar embedding
+{name}`scalarHom` yields the unique tracial state on $`\mathbb{C}`. -/
 theorem isTracialState_comp_scalarHom :
     ((CStarMatrix.normalizedTrace (n := Fin 2)).comp (.ofClass scalarHom)).IsTracialState :=
   CStarMatrix.isTracialState_normalizedTrace.comp scalarHom

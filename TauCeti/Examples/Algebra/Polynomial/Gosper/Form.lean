@@ -10,19 +10,21 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import TauCeti.Algebra.Polynomial.Gosper.Form
 
+set_option doc.verso true
+
 /-!
 # Examples of Gosper forms
 
-The rational function `(X + 3) / (X (X + 1))` of Petkovšek–Wilf–Zeilberger, Example 5.3.2, has
-the Gosper–Petkovšek form `a = 1`, `b = X`, `c = (X + 1) (X + 2)`, so this is the `c` of least
-degree among its Gosper forms. The triple `a = X + 3`, `b = X (X + 1)`, `c = 1` satisfies the
-identity `q b c = p a c(X + 1)` but is not a Gosper form: `a` and `b(X + 2) = (X + 2) (X + 3)`
-share the factor `X + 3`. A rational function `q / 0` has no Gosper–Petkovšek form unless
-`q = 0`.
+The rational function $`(X + 3) / (X(X + 1))` of Petkovšek–Wilf–Zeilberger, Example 5.3.2, has the
+Gosper–Petkovšek form $`a = 1`, $`b = X`, $`c = (X + 1)(X + 2)`, so this is the $`c` of least degree
+among its Gosper forms. The triple $`a = X + 3`, $`b = X(X + 1)`, $`c = 1` satisfies the identity
+$`q \, b \, c = p \, a \, c(X + 1)` but is not a Gosper form: $`a` and $`b(X + 2) = (X + 2)(X + 3)`
+share the factor $`X + 3`. A rational function $`q / 0` has no Gosper–Petkovšek form unless
+$`q = 0`.
 
 ## References
 
-* M. Petkovšek, H. S. Wilf, D. Zeilberger, *A = B*, A K Peters, 1996, Example 5.3.2, p. 85.
+* M. Petkovšek, H. S. Wilf, D. Zeilberger, _A = B_, A K Peters, 1996, Example 5.3.2, p. 85.
 -/
 
 open Polynomial TauCeti

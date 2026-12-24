@@ -7,19 +7,25 @@ module
 
 public import TauCeti.Analysis.ODE.DiracSystem.RealPotential
 public import TauCeti.Analysis.ODE.DiracSystem.Symmetry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Checks for the conjugation of the Dirac system by `Ω`
+# Checks for the conjugation of the Dirac system by $`\Omega`
 
-* **A real constant potential.** For `q = c` real at `z = 0`, conjugating
-  `M_c(t, 0) = diag(e^{ct}, e^{-ct})` by `Ω` gives `diag(e^{-ct}, e^{ct})`, which is the matrix of
-  the potential `-c` (`TauCeti.Examples.DiracSystem.diracFundamentalMatrix_neg_const_zero`), in
-  agreement with `TauCeti.diracFundamentalMatrix_ofReal_const_spectralParam_zero` at `-c`.
-* **The free case.** For `q = 0` the fundamental matrix is a rotation and commutes with `Ω`, as
-  `-0 = 0` requires (`TauCeti.Examples.DiracSystem.commute_diracFundamentalMatrix_zero_potential`).
-  Reading the sign change as `M_{-q} = M_q⁻¹` would give the inverse rotation
-  `[[cos tz, sin tz], [-sin tz, cos tz]]` at `q = 0`, which is a different matrix whenever
-  `sin tz ≠ 0` (`TauCeti.Examples.DiracSystem.diracFundamentalMatrix_neg_zero_ne_inverse`).
+* *A real constant potential.* For $`q = c` real at $`z = 0`, conjugating
+  $`M_c(t, 0) = \operatorname{diag}(e^{ct}, e^{-ct})` by $`\Omega` gives
+  $`\operatorname{diag}(e^{-ct}, e^{ct})`, which is the matrix of the potential $`-c`
+  ({forward}`TauCeti.Examples.DiracSystem.diracFundamentalMatrix_neg_const_zero`), in agreement with
+  {name}`TauCeti.diracFundamentalMatrix_ofReal_const_spectralParam_zero` at $`-c`.
+* *The free case.* For $`q = 0` the fundamental matrix is a rotation and commutes with $`\Omega`, as
+  $`-0 = 0` requires
+  ({forward}`TauCeti.Examples.DiracSystem.commute_diracFundamentalMatrix_zero_potential`). Reading
+  the sign change as $`M_{-q} = M_q^{-1}` would give the inverse rotation
+  $`\begin{pmatrix} \cos tz & \sin tz \\ -\sin tz & \cos tz \end{pmatrix}` at $`q = 0`, which is a
+  different matrix whenever $`\sin tz \ne 0`
+  ({forward}`TauCeti.Examples.DiracSystem.diracFundamentalMatrix_neg_zero_ne_inverse`).
 -/
 
 public section
@@ -28,8 +34,10 @@ open MeasureTheory Set Matrix Complex
 
 namespace TauCeti.Examples.DiracSystem
 
-/-- **Conjugation by `Ω` for a real constant potential.** At `z = 0`, the fundamental matrix of
-the potential `-c` is `Ω diag(e^{ct}, e^{-ct}) Ω⁻¹ = diag(e^{-ct}, e^{ct})`. -/
+/-- *Conjugation by $`\Omega` for a real constant potential.* At $`z = 0`, the fundamental matrix of
+the potential $`-c` is
+$`\Omega \operatorname{diag}(e^{ct}, e^{-ct}) \Omega^{-1} = \operatorname{diag}(e^{-ct}, e^{ct})`.
+-/
 theorem diracFundamentalMatrix_neg_const_zero (c : ℝ) {t : ℝ} (ht : 0 ≤ t) :
     diracFundamentalMatrix (-fun _ ↦ (c : ℂ)) t 0 =
       !![(Real.exp (-(c * t)) : ℂ), 0; 0, (Real.exp (c * t) : ℂ)] := by
@@ -48,16 +56,17 @@ example (c : ℝ) {t : ℝ} (ht : 0 ≤ t) :
     diracFundamentalMatrix_ofReal_const_spectralParam_zero]
   simp
 
-/-- **The free fundamental matrix commutes with `Ω`.** For the zero potential, `-0 = 0`, so the
-sign-of-the-potential symmetry says that `M_0(t, z)` commutes with `Ω`. -/
+/-- *The free fundamental matrix commutes with $`\Omega`.* For the zero potential, $`-0 = 0`, so the
+sign-of-the-potential symmetry says that $`M_0(t, z)` commutes with $`\Omega`. -/
 theorem commute_diracFundamentalMatrix_zero_potential {t : ℝ} (ht : 0 ≤ t) (z : ℂ) :
     Commute !![0, 1; -1, 0] (diracFundamentalMatrix 0 t z) := by
   have h := mul_diracFundamentalMatrix_neg_potential
     (continuousOn_const.locallyIntegrableOn measurableSet_Ici) ht z (q := 0)
   rwa [neg_zero] at h
 
-/-- **The sign change is not inversion.** At `q = 0`, `M_{-q}(t, z)` is the rotation
-`M_0(t, z)`, not its inverse `[[cos tz, sin tz], [-sin tz, cos tz]]`, as soon as `sin tz ≠ 0`. -/
+/-- *The sign change is not inversion.* At $`q = 0`, $`M_{-q}(t, z)` is the rotation $`M_0(t, z)`,
+not its inverse $`\begin{pmatrix} \cos tz & \sin tz \\ -\sin tz & \cos tz \end{pmatrix}`, as soon as
+$`\sin tz \ne 0`. -/
 theorem diracFundamentalMatrix_neg_zero_ne_inverse {t : ℝ} (z : ℂ) (hs : sin (t * z) ≠ 0) :
     diracFundamentalMatrix (-0) t z ≠
       !![cos (t * z), sin (t * z); -sin (t * z), cos (t * z)] := by

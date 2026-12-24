@@ -13,38 +13,53 @@ public import Mathlib.Analysis.SpecialFunctions.Sqrt
 import TauCeti.Analysis.Calculus.FDeriv.Pi.Basic
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import TauCeti.Analysis.Calculus.LineDeriv.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks: structural constants of the Hessian and the pure quotient pairs
 
-The structural condition with constant `γ` asks `∏_j ∂_j f ≥ γ` on the cone
-(`TauCeti.HasStructuralConstant`). These examples test it on the Hessian pair and on the pure
-quotient pairs, with and without an added multiple of `σ₁`.
+The structural condition with constant $`\gamma` asks $`\prod_j \partial_j f \ge \gamma` on the cone
+({name}`TauCeti.HasStructuralConstant`). These examples test it on the Hessian pair and on the pure
+quotient pairs, with and without an added multiple of $`\sigma_1`.
 
-* The Hessian pair `(σ₂^{1/2}, Γ₂)` in `ℝ³`: at `e = (1, 1, 1)` every partial derivative of
-  `σ₂^{1/2}` is `3^{-1/2}` (`fderiv_sqrtEsymmTwo_one_single`), which is
-  `binom(3, 2)^{1/2} / 3` (`sqrt_choose_div_three`), as the general formula
-  `TauCeti.fderiv_esymm_rpow_one_single` gives (`fderiv_esymm_two_rpow_one_single`).
-* The Hessian constant `(binom(n, k)^{1/k} / n)ⁿ` is `1` at `k = 1`, the Laplace constant
-  (`choose_one_rpow_div_pow_eq_one`), and `n^{-n}` at `k = n`, the Monge–Ampère constant
-  (`choose_self_rpow_div_pow_eq_inv_pow`).
-* The pure quotient `σ₂/σ₁` in `ℝ²`: `∏_j ∂_j f = λ₁²λ₂²/(λ₁ + λ₂)⁴`
-  (`prod_fderiv_quotTwo_single`), which is `1/16` at `e` (`prod_fderiv_quotTwo_one_single`) and
-  `ε²/(1 + ε)⁴` at `(ε, 1)`, so no positive structural constant holds on `Γ₂`
-  (`not_hasStructuralConstant_quotTwo`).
-* The pure quotient `σ₂/σ₁` in `ℝ³` at `(M, 1, 1)`: `∂₁ f = 3/(M + 2)²` and
-  `∂₂ f = ∂₃ f = (M² + M + 1)/(M + 2)²` (`fderiv_quotThree_pointM_single_zero`,
-  `fderiv_quotThree_pointM_single_of_ne_zero`), so the product
-  `3(M² + M + 1)²/(M + 2)⁶` is at most `3/(M + 2)²` and no positive structural constant holds on
-  `Γ₂` (`not_hasStructuralConstant_quotThree`). Adding `c σ₁` raises every partial derivative by
-  `c` and restores the bound `c³` at these points
-  (`pow_three_le_prod_fderiv_quotThree_add_pointM_single`).
+* The Hessian pair $`(\sigma_2^{1/2}, \Gamma_2)` in $`\mathbb{R}^3`: at $`e = (1, 1, 1)` every
+  partial derivative of $`\sigma_2^{1/2}` is $`3^{-1/2}`
+  ({forward (full := TauCeti.Examples.StructuralConstant.fderiv_sqrtEsymmTwo_one_single)}`fderiv_sqrtEsymmTwo_one_single`),
+  which is $`\binom{3}{2}^{1/2} / 3`
+  ({forward (full := TauCeti.Examples.StructuralConstant.sqrt_choose_div_three)}`sqrt_choose_div_three`),
+  as the general formula {name}`TauCeti.fderiv_esymm_rpow_one_single` gives
+  ({forward (full := TauCeti.Examples.StructuralConstant.fderiv_esymm_two_rpow_one_single)}`fderiv_esymm_two_rpow_one_single`).
+* The Hessian constant $`\left(\binom{n}{k}^{1/k} / n\right)^n` is $`1` at $`k = 1`, the Laplace
+  constant
+  ({forward (full := TauCeti.Examples.StructuralConstant.choose_one_rpow_div_pow_eq_one)}`choose_one_rpow_div_pow_eq_one`),
+  and $`n^{-n}` at $`k = n`, the Monge–Ampère constant
+  ({forward (full := TauCeti.Examples.StructuralConstant.choose_self_rpow_div_pow_eq_inv_pow)}`choose_self_rpow_div_pow_eq_inv_pow`).
+* The pure quotient $`\sigma_2/\sigma_1` in $`\mathbb{R}^2`:
+  $`\prod_j \partial_j f = \lambda_1^2\lambda_2^2/(\lambda_1 + \lambda_2)^4`
+  ({forward (full := TauCeti.Examples.StructuralConstant.prod_fderiv_quotTwo_single)}`prod_fderiv_quotTwo_single`),
+  which is $`1/16` at $`e`
+  ({forward (full := TauCeti.Examples.StructuralConstant.prod_fderiv_quotTwo_one_single)}`prod_fderiv_quotTwo_one_single`)
+  and $`\varepsilon^2/(1 + \varepsilon)^4` at $`(\varepsilon, 1)`, so no positive structural
+  constant holds on $`\Gamma_2`
+  ({forward (full := TauCeti.Examples.StructuralConstant.not_hasStructuralConstant_quotTwo)}`not_hasStructuralConstant_quotTwo`).
+* The pure quotient $`\sigma_2/\sigma_1` in $`\mathbb{R}^3` at $`(M, 1, 1)`:
+  $`\partial_1 f = 3/(M + 2)^2` and $`\partial_2 f = \partial_3 f = (M^2 + M + 1)/(M + 2)^2`
+  ({forward (full := TauCeti.Examples.StructuralConstant.fderiv_quotThree_pointM_single_zero)}`fderiv_quotThree_pointM_single_zero`,
+  {forward (full := TauCeti.Examples.StructuralConstant.fderiv_quotThree_pointM_single_of_ne_zero)}`fderiv_quotThree_pointM_single_of_ne_zero`),
+  so the product $`3(M^2 + M + 1)^2/(M + 2)^6` is at most $`3/(M + 2)^2` and no positive structural
+  constant holds on $`\Gamma_2`
+  ({forward (full := TauCeti.Examples.StructuralConstant.not_hasStructuralConstant_quotThree)}`not_hasStructuralConstant_quotThree`).
+  Adding $`c \sigma_1` raises every partial derivative by $`c` and restores the bound $`c^3` at
+  these points
+  ({forward (full := TauCeti.Examples.StructuralConstant.pow_three_le_prod_fderiv_quotThree_add_pointM_single)}`pow_three_le_prod_fderiv_quotThree_add_pointM_single`).
 
 ## References
 
-* B. Guo, D. H. Phong and F. Tong, *On L∞ estimates for complex Monge–Ampère equations*,
+* B. Guo, D. H. Phong and F. Tong, _On L∞ estimates for complex Monge–Ampère equations_,
   Ann. of Math. 198 (2023), §1.
-* B. Guo and D. H. Phong, *On L∞ estimates for fully nonlinear partial differential equations*,
+* B. Guo and D. H. Phong, _On L∞ estimates for fully nonlinear partial differential equations_,
   Ann. of Math. 200 (2024), arXiv:2204.12549, the examples after (1.2).
 -/
 
@@ -56,12 +71,12 @@ open Finset MvPolynomial
 
 namespace TauCeti.Examples.StructuralConstant
 
-/-! ### The Hessian pair `(σ₂^{1/2}, Γ₂)` in `ℝ³` at `e` -/
+/-! ### The Hessian pair $`(\sigma_2^{1/2}, \Gamma_2)` in $`\mathbb{R}^3` at $`e` -/
 
-/-- `σ₂^{1/2}` in three variables. -/
+/-- $`\sigma_2^{1/2}` in three variables. -/
 def sqrtEsymmTwo (μ : Fin 3 → ℝ) : ℝ := √(μ 0 * μ 1 + μ 0 * μ 2 + μ 1 * μ 2)
 
-/-- **The partial derivatives of `σ₂^{1/2}` at `e = (1, 1, 1)` are `3^{-1/2}`.** -/
+/-- *The partial derivatives of $`\sigma_2^{1/2}` at $`e = (1, 1, 1)` are $`3^{-1/2}`.* -/
 theorem fderiv_sqrtEsymmTwo_one_single (j : Fin 3) :
     fderiv ℝ sqrtEsymmTwo 1 (Pi.single j 1) = (√3)⁻¹ := by
   have hd : DifferentiableAt ℝ sqrtEsymmTwo 1 := by
@@ -75,16 +90,16 @@ theorem fderiv_sqrtEsymmTwo_one_single (j : Fin 3) :
   rw [show (3 : ℝ) + 2 * 0 = 3 by norm_num]
   field_simp
 
-/-- `binom(3, 2)^{1/2} / 3`, the value of each partial derivative of `σ₂^{1/2}` at `e`, is
-`3^{-1/2}`; the Hessian constant `(binom(n, k)^{1/k} / n)^n` is its cube. -/
+/-- $`\binom{3}{2}^{1/2} / 3`, the value of each partial derivative of $`\sigma_2^{1/2}` at $`e`, is
+$`3^{-1/2}`; the Hessian constant $`\left(\binom{n}{k}^{1/k} / n\right)^n` is its cube. -/
 theorem sqrt_choose_div_three : √(Nat.choose 3 2 : ℝ) / 3 = (√3)⁻¹ := by
   have h3 : (√3 : ℝ) ≠ 0 := by positivity
   rw [show (Nat.choose 3 2 : ℝ) = 3 by norm_num [Nat.choose]]
   field_simp
   rw [Real.sq_sqrt (by norm_num)]
 
-/-- The general formula `∂_j σ_k^{1/k}(e) = binom(n, k)^{1/k} / n` at `n = 3`, `k = 2` agrees
-with the direct computation `fderiv_sqrtEsymmTwo_one_single`. -/
+/-- The general formula $`\partial_j \sigma_k^{1/k}(e) = \binom{n}{k}^{1/k} / n` at $`n = 3`,
+$`k = 2` agrees with the direct computation {name}`fderiv_sqrtEsymmTwo_one_single`. -/
 theorem fderiv_esymm_two_rpow_one_single (j : Fin 3) :
     fderiv ℝ (fun μ ↦ eval μ (esymm (Fin 3) ℝ 2) ^ ((2 : ℕ) : ℝ)⁻¹) 1 (Pi.single j 1) =
       (√3)⁻¹ := by
@@ -92,30 +107,31 @@ theorem fderiv_esymm_two_rpow_one_single (j : Fin 3) :
     Real.sqrt_eq_rpow, one_div]
   norm_num
 
-/-- The Hessian constant at `k = 1` is the Laplace constant `1`. -/
+/-- The Hessian constant at $`k = 1` is the Laplace constant $`1`. -/
 theorem choose_one_rpow_div_pow_eq_one (n : ℕ) :
     ((n.choose 1 : ℝ) ^ ((1 : ℕ) : ℝ)⁻¹ / n) ^ n = 1 := by
   rcases Nat.eq_zero_or_pos n with rfl | hn
   · simp
   · simp [hn.ne']
 
-/-- The Hessian constant at `k = n` is the Monge–Ampère constant `n^{-n}`. -/
+/-- The Hessian constant at $`k = n` is the Monge–Ampère constant $`n^{-n}`. -/
 theorem choose_self_rpow_div_pow_eq_inv_pow (n : ℕ) :
     ((n.choose n : ℝ) ^ (n : ℝ)⁻¹ / n) ^ n = ((n : ℝ) ^ n)⁻¹ := by
   simp
 
-/-! ### The pure quotient `σ₂/σ₁` in `ℝ²` -/
+/-! ### The pure quotient $`\sigma_2/\sigma_1` in $`\mathbb{R}^2` -/
 
-/-- The pure quotient `σ₂/σ₁ = λ₁λ₂/(λ₁ + λ₂)` in two variables. -/
+/-- The pure quotient $`\sigma_2/\sigma_1 = \lambda_1\lambda_2/(\lambda_1 + \lambda_2)` in two
+variables. -/
 def quotTwo (μ : Fin 2 → ℝ) : ℝ := μ 0 * μ 1 / (μ 0 + μ 1)
 
-/-- `σ₂/σ₁` is differentiable where `σ₁ ≠ 0`. -/
+/-- $`\sigma_2/\sigma_1` is differentiable where $`\sigma_1 \ne 0`. -/
 theorem differentiableAt_quotTwo {μ : Fin 2 → ℝ} (hμ : μ 0 + μ 1 ≠ 0) :
     DifferentiableAt ℝ quotTwo μ := by
   unfold quotTwo
   fun_prop (disch := exact hμ)
 
-/-- `∂₁(σ₂/σ₁) = λ₂²/(λ₁ + λ₂)²`. -/
+/-- $`\partial_1(\sigma_2/\sigma_1) = \lambda_2^2/(\lambda_1 + \lambda_2)^2`. -/
 theorem fderiv_quotTwo_single_zero {μ : Fin 2 → ℝ} (hμ : μ 0 + μ 1 ≠ 0) :
     fderiv ℝ quotTwo μ (Pi.single 0 1) = μ 1 ^ 2 / (μ 0 + μ 1) ^ 2 := by
   -- On the line `μ + t e₁`, `σ₂/σ₁ = s λ₂/(s + λ₂)` with `s = λ₁ + t`.
@@ -126,7 +142,7 @@ theorem fderiv_quotTwo_single_zero {μ : Fin 2 → ℝ} (hμ : μ 0 + μ 1 ≠ 0
   field_simp
   ring
 
-/-- `∂₂(σ₂/σ₁) = λ₁²/(λ₁ + λ₂)²`. -/
+/-- $`\partial_2(\sigma_2/\sigma_1) = \lambda_1^2/(\lambda_1 + \lambda_2)^2`. -/
 theorem fderiv_quotTwo_single_one {μ : Fin 2 → ℝ} (hμ : μ 0 + μ 1 ≠ 0) :
     fderiv ℝ quotTwo μ (Pi.single 1 1) = μ 0 ^ 2 / (μ 0 + μ 1) ^ 2 := by
   -- On the line `μ + t e₂`, `σ₂/σ₁ = λ₁ s/(λ₁ + s)` with `s = λ₂ + t`.
@@ -137,20 +153,22 @@ theorem fderiv_quotTwo_single_one {μ : Fin 2 → ℝ} (hμ : μ 0 + μ 1 ≠ 0)
   field_simp
   ring
 
-/-- **The structural product of `σ₂/σ₁` in `ℝ²`**: `∏_j ∂_j f = λ₁²λ₂²/(λ₁ + λ₂)⁴`. -/
+/-- *The structural product of $`\sigma_2/\sigma_1` in $`\mathbb{R}^2`*:
+$`\prod_j \partial_j f = \lambda_1^2\lambda_2^2/(\lambda_1 + \lambda_2)^4`. -/
 theorem prod_fderiv_quotTwo_single {μ : Fin 2 → ℝ} (hμ : μ 0 + μ 1 ≠ 0) :
     ∏ j, fderiv ℝ quotTwo μ (Pi.single j 1) = μ 0 ^ 2 * μ 1 ^ 2 / (μ 0 + μ 1) ^ 4 := by
   rw [Fin.prod_univ_two, fderiv_quotTwo_single_zero hμ, fderiv_quotTwo_single_one hμ]
   field_simp
 
-/-- At `e = (1, 1)` the structural product of `σ₂/σ₁` is `1/16`. -/
+/-- At $`e = (1, 1)` the structural product of $`\sigma_2/\sigma_1` is $`1/16`. -/
 theorem prod_fderiv_quotTwo_one_single :
     ∏ j, fderiv ℝ quotTwo 1 (Pi.single j 1) = 1 / 16 := by
   rw [prod_fderiv_quotTwo_single (by norm_num)]
   norm_num
 
-/-- **The pure quotient `σ₂/σ₁` has no positive structural constant on `Γ₂ ⊂ ℝ²`**: at `(ε, 1)`
-its structural product is `ε²/(1 + ε)⁴ ≤ ε²`. -/
+/-- *The pure quotient $`\sigma_2/\sigma_1` has no positive structural constant on
+$`\Gamma_2 \subset \mathbb{R}^2`*: at $`(\varepsilon, 1)` its structural product is
+$`\varepsilon^2/(1 + \varepsilon)^4 \le \varepsilon^2`. -/
 theorem not_hasStructuralConstant_quotTwo {γ : ℝ} (hγ : 0 < γ) :
     ¬ HasStructuralConstant (gardingCone (esymm (Fin 2) ℝ 2) 1) quotTwo γ := by
   rintro ⟨h⟩
@@ -175,22 +193,22 @@ theorem not_hasStructuralConstant_quotTwo {γ : ℝ} (hγ : 0 < γ) :
     nlinarith
   linarith
 
-/-! ### The pure quotient `σ₂/σ₁` in `ℝ³` at `(M, 1, 1)` -/
+/-! ### The pure quotient $`\sigma_2/\sigma_1` in $`\mathbb{R}^3` at $`(M, 1, 1)` -/
 
-/-- The pure quotient `σ₂/σ₁` in three variables. -/
+/-- The pure quotient $`\sigma_2/\sigma_1` in three variables. -/
 def quotThree (μ : Fin 3 → ℝ) : ℝ :=
   (μ 0 * μ 1 + μ 0 * μ 2 + μ 1 * μ 2) / (μ 0 + μ 1 + μ 2)
 
-/-- `σ₂/σ₁` is differentiable where `σ₁ ≠ 0`. -/
+/-- $`\sigma_2/\sigma_1` is differentiable where $`\sigma_1 \ne 0`. -/
 theorem differentiableAt_quotThree {μ : Fin 3 → ℝ} (hμ : μ 0 + μ 1 + μ 2 ≠ 0) :
     DifferentiableAt ℝ quotThree μ := by
   unfold quotThree
   fun_prop (disch := exact hμ)
 
-/-- The point `(M, 1, 1)`. -/
+/-- The point $`(M, 1, 1)`. -/
 abbrev pointM (M : ℝ) : Fin 3 → ℝ := ![M, 1, 1]
 
-/-- `∂₁(σ₂/σ₁)(M, 1, 1) = 3/(M + 2)²`. -/
+/-- $`\partial_1(\sigma_2/\sigma_1)(M, 1, 1) = 3/(M + 2)^2`. -/
 theorem fderiv_quotThree_pointM_single_zero {M : ℝ} (hM : 0 < M) :
     fderiv ℝ quotThree (pointM M) (Pi.single 0 1) = 3 / (M + 2) ^ 2 := by
   have hM2 : M + 2 ≠ 0 := by linarith
@@ -202,7 +220,8 @@ theorem fderiv_quotThree_pointM_single_zero {M : ℝ} (hM : 0 < M) :
   field_simp
   ring
 
-/-- `∂₂(σ₂/σ₁)(M, 1, 1) = ∂₃(σ₂/σ₁)(M, 1, 1) = (M² + M + 1)/(M + 2)²`. -/
+/-- $`\partial_2(\sigma_2/\sigma_1)(M, 1, 1)` and $`\partial_3(\sigma_2/\sigma_1)(M, 1, 1)`
+both equal $`(M^2 + M + 1)/(M + 2)^2`. -/
 theorem fderiv_quotThree_pointM_single_of_ne_zero {M : ℝ} (hM : 0 < M) {j : Fin 3}
     (hj : j ≠ 0) :
     fderiv ℝ quotThree (pointM M) (Pi.single j 1) = (M ^ 2 + M + 1) / (M + 2) ^ 2 := by
@@ -219,7 +238,8 @@ theorem fderiv_quotThree_pointM_single_of_ne_zero {M : ℝ} (hM : 0 < M) {j : Fi
     · exact absurd rfl hj
     all_goals simp [quotThree]; ring_nf
 
-/-- The structural product of `σ₂/σ₁` at `(M, 1, 1)` is `3(M² + M + 1)²/(M + 2)⁶`. -/
+/-- The structural product of $`\sigma_2/\sigma_1` at $`(M, 1, 1)` is $`3(M^2 + M + 1)^2/(M + 2)^6`.
+-/
 theorem prod_fderiv_quotThree_pointM_single {M : ℝ} (hM : 0 < M) :
     ∏ j, fderiv ℝ quotThree (pointM M) (Pi.single j 1) =
       3 * (M ^ 2 + M + 1) ^ 2 / (M + 2) ^ 6 := by
@@ -229,7 +249,7 @@ theorem prod_fderiv_quotThree_pointM_single {M : ℝ} (hM : 0 < M) :
   have hM2 : M + 2 ≠ 0 := by linarith
   field_simp
 
-/-- The structural product of `σ₂/σ₁` at `(M, 1, 1)` is at most `3/(M + 2)²`. -/
+/-- The structural product of $`\sigma_2/\sigma_1` at $`(M, 1, 1)` is at most $`3/(M + 2)^2`. -/
 theorem prod_fderiv_quotThree_pointM_single_le {M : ℝ} (hM : 0 < M) :
     ∏ j, fderiv ℝ quotThree (pointM M) (Pi.single j 1) ≤ 3 / (M + 2) ^ 2 := by
   rw [prod_fderiv_quotThree_pointM_single hM, div_le_div_iff₀ (by positivity) (by positivity)]
@@ -237,8 +257,9 @@ theorem prod_fderiv_quotThree_pointM_single_le {M : ℝ} (hM : 0 < M) :
   have h' : (M ^ 2 + M + 1) ^ 2 ≤ ((M + 2) ^ 2) ^ 2 := pow_le_pow_left₀ (by positivity) h 2
   nlinarith [pow_pos (show (0 : ℝ) < M + 2 by linarith) 2]
 
-/-- **The pure quotient `σ₂/σ₁` has no positive structural constant on `Γ₂ ⊂ ℝ³`**: its
-structural product at `(M, 1, 1) ∈ Γ₃ ⊆ Γ₂` is at most `3/(M + 2)²`. -/
+/-- *The pure quotient $`\sigma_2/\sigma_1` has no positive structural constant on
+$`\Gamma_2 \subset \mathbb{R}^3`*: its structural product at
+$`(M, 1, 1) \in \Gamma_3 \subseteq \Gamma_2` is at most $`3/(M + 2)^2`. -/
 theorem not_hasStructuralConstant_quotThree {γ : ℝ} (hγ : 0 < γ) :
     ¬ HasStructuralConstant (gardingCone (esymm (Fin 3) ℝ 2) 1) quotThree γ := by
   rintro ⟨h⟩
@@ -258,8 +279,9 @@ theorem not_hasStructuralConstant_quotThree {γ : ℝ} (hγ : 0 < γ) :
     nlinarith
   linarith
 
-/-- **Adding `c σ₁` restores the bound `c³` at `(M, 1, 1)`**: every partial derivative of
-`σ₂/σ₁ + c σ₁` is that of `σ₂/σ₁`, which is positive there, plus `c`. -/
+/-- *Adding $`c \sigma_1` restores the bound $`c^3` at $`(M, 1, 1)`*: every partial derivative of
+$`\sigma_2/\sigma_1 + c \sigma_1` is that of $`\sigma_2/\sigma_1`, which is positive there, plus
+{lean}`c`. -/
 theorem pow_three_le_prod_fderiv_quotThree_add_pointM_single {M c : ℝ} (hM : 0 < M)
     (hc : 0 ≤ c) :
     c ^ 3 ≤ ∏ j, fderiv ℝ (fun μ ↦ quotThree μ + c * ∑ i, μ i) (pointM M) (Pi.single j 1) := by

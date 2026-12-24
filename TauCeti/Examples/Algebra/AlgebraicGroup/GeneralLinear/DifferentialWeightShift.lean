@@ -9,19 +9,22 @@ public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.StandardComodule.Diff
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.StandardComodule.Weight
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.RootSpace.Differential
 
+set_option doc.verso true
+
 /-!
-# The weight shift for the standard representation of `GL_n`
+# The weight shift for the standard representation of $`\operatorname{GL}_n`
 
-This file checks `Derivation.differential_mem_weightSpace_mul` on the standard representation
-`kⁿ` of `GL_n` with its diagonal torus. By the library results used here, the basis vector `e_l`
-has the weight `e_l` (`TauCeti.GeneralLinear.single_mem_weightSpace_diagonalTorus`), and the
-matrix unit `E_ij`, a vector of the adjoint weight space of `e_i - e_j`, acts by
-`E_ij e_l = δ_jl e_i` (`TauCeti.GeneralLinear.differential_matrixUnitTangent_single`), so that it
-moves the weight `e_j` to `e_j + (e_i - e_j) = e_i`.
+This file checks {name}`Derivation.differential_mem_weightSpace_mul` on the standard representation
+$`k^n` of $`\operatorname{GL}_n` with its diagonal torus. By the library results used here, the
+basis vector $`e_l` has the weight $`e_l`
+({name}`TauCeti.GeneralLinear.single_mem_weightSpace_diagonalTorus`), and the matrix unit $`E_{ij}`,
+a vector of the adjoint weight space of $`e_i - e_j`, acts by $`E_{ij} e_l = \delta_{jl} e_i`
+({name}`TauCeti.GeneralLinear.differential_matrixUnitTangent_single`), so that it moves the weight
+$`e_j` to $`e_j + (e_i - e_j) = e_i`.
 
-For `GL₂`, the matrix unit `E₁₂` carries the weight space of `(0, 1)` into that of `(1, 0)`,
-sends `e₂` to `e₁` and kills `e₁`; the diagonal matrix unit `E₁₁`, of trivial weight, preserves
-every weight space.
+For $`\operatorname{GL}_2`, the matrix unit $`E_{12}` carries the weight space of $`(0, 1)` into
+that of $`(1, 0)`, sends $`e_2` to $`e_1` and kills $`e_1`; the diagonal matrix unit $`E_{11}`, of
+trivial weight, preserves every weight space.
 -/
 
 public section
@@ -34,9 +37,9 @@ variable {k : Type u} [CommRing k]
 
 attribute [local instance] standardComodule
 
-/-- **`E₁₂` raises the weight `(0, 1)` to `(1, 0)`.** For the standard representation of `GL₂`
-and its diagonal torus, every vector of weight `(0, 1)` is sent by the matrix unit `E₁₂` to a
-vector of weight `(1, 0)`. -/
+/-- *$`E_{12}` raises the weight $`(0, 1)` to $`(1, 0)`.* For the standard representation of
+$`\operatorname{GL}_2` and its diagonal torus, every vector of weight $`(0, 1)` is sent by the
+matrix unit $`E_{12}` to a vector of weight $`(1, 0)`. -/
 theorem differential_matrixUnitTangent_zero_one_mem_weightSpace {v : Fin 2 → k}
     (hv : v ∈ DiagonalizableGroup.weightSpace (Fin 2 → k)
       (diagonalTorusCoordinateMap (R := k) (N := 2)).hom.toCoalgHom

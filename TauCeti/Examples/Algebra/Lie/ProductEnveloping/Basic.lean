@@ -10,18 +10,21 @@ public import TauCeti.Algebra.Lie.Sl2.Center
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Product.Center
 public import Mathlib.LinearAlgebra.SymmetricAlgebra.Basis
 
+set_option doc.verso true
+
 /-!
 # Checks for the enveloping algebra of a product with an abelian factor
 
-Checks for `TauCeti.UniversalEnvelopingAlgebra.productEnveloping` and
-`TauCeti.UniversalEnvelopingAlgebra.productCenterEquiv`, with abelian factors given by
-`TauCeti.AbelianLieAlgebra`:
+Checks for {name}`TauCeti.UniversalEnvelopingAlgebra.productEnveloping` and
+{name}`TauCeti.UniversalEnvelopingAlgebra.productCenterEquiv`, with abelian factors given by
+{name}`TauCeti.AbelianLieAlgebra`:
 
-* for `Z = S = 0`, every element of `U(Z × S)` is a scalar, and `1` maps to `1 ⊗ 1`;
-* for `Z = K` and `S = 0`, the degree-one generator `t` maps to `t ⊗ 1`, which is nonzero;
-* for `Z = K` and `S = sl₂` over a field of characteristic zero, `t` maps to `t ⊗ 1`, the element
-  `Ω = h² + 2h + 4fe` of the second factor maps to `1 ⊗ Ω`, and the centre is `K[t] ⊗ K[Ω]`, with
-  `X ⊗ 1 ↦ t` and `1 ⊗ X ↦ Ω`.
+* for $`Z = S = 0`, every element of $`U(Z \times S)` is a scalar, and $`1` maps to $`1 \otimes 1`;
+* for $`Z = K` and $`S = 0`, the degree-one generator $`t` maps to $`t \otimes 1`, which is nonzero;
+* for $`Z = K` and $`S = sl_2` over a field of characteristic zero, $`t` maps to $`t \otimes 1`, the
+  element $`\Omega = h^2 + 2h + 4fe` of the second factor maps to $`1 \otimes \Omega`, and the
+  centre is $`K[t] \otimes K[\Omega]`, with $`X \otimes 1 \mapsto t` and
+  $`1 \otimes X \mapsto \Omega`.
 -/
 
 public section
@@ -42,7 +45,7 @@ local notation "sl₂" => LieAlgebra.SpecialLinear.sl (Fin 2) K
 -- The coordinate `t` on the abelian Lie algebra `K`.
 local notation "t" => (LinearEquiv.symm (AbelianLieAlgebra.equiv K K) 1 : ZK)
 
-/-! ### `Z = S = 0` -/
+/-! ## $`Z = S = 0` -/
 
 example : productEnveloping K Z0 Z0 1 = 1 ⊗ₜ[K] 1 := map_one _
 
@@ -56,7 +59,7 @@ example (x : UniversalEnvelopingAlgebra K (Z0 × Z0)) : ∃ c : K, x = algebraMa
   have hx : x ∈ (⊥ : Subalgebra K _) := h ▸ Algebra.mem_top
   exact (Algebra.mem_bot.1 hx).imp fun _ h ↦ h.symm
 
-/-! ### `Z = K`, `S = 0` -/
+/-! ### $`Z = K`, $`S = 0` -/
 
 example : productEnveloping K ZK Z0 (UniversalEnvelopingAlgebra.ι K (t, 0)) =
     SymmetricAlgebra.ι K ZK t ⊗ₜ[K] 1 := by
@@ -77,7 +80,7 @@ example : SymmetricAlgebra.ι K ZK t ⊗ₜ[K] (1 : UniversalEnvelopingAlgebra K
   rw [hb, h', map_zero] at this
   exact MvPolynomial.X_ne_zero _ this.symm
 
-/-! ### `Z = K`, `S = sl₂` -/
+/-! ### $`Z = K`, $`S = sl_2` -/
 
 example : productEnveloping K ZK sl₂ (UniversalEnvelopingAlgebra.ι K (t, 0)) =
     SymmetricAlgebra.ι K ZK t ⊗ₜ[K] 1 := by
@@ -88,9 +91,10 @@ example : productEnveloping K ZK sl₂ (map K (LieHom.inr K ZK sl₂) (slTwoOmeg
     1 ⊗ₜ[K] slTwoOmega K :=
   productEnveloping_map_inr K ZK sl₂ _
 
-/-- Over a field of characteristic zero, the centre of `U(K × sl₂)` is `K[t] ⊗ K[Ω]`: an algebra
-isomorphism from `K[X] ⊗ K[X]` sending `X ⊗ 1` to the central generator `t` and `1 ⊗ X` to
-`Ω = h² + 2h + 4fe` in the second factor. -/
+/-- Over a field of characteristic zero, the centre of $`U(K \times sl_2)` is
+$`K[t] \otimes K[\Omega]`: an algebra isomorphism from $`K[X] \otimes K[X]` sending $`X \otimes 1`
+to the central generator $`t` and $`1 \otimes X` to $`\Omega = h^2 + 2h + 4fe` in the second factor.
+-/
 theorem exists_algEquiv_center_prod_slTwo [CharZero K] : ∃ e : K[X] ⊗[K] K[X] ≃ₐ[K]
       Subalgebra.center K (UniversalEnvelopingAlgebra K (ZK × sl₂)),
     (e (X ⊗ₜ[K] 1) : UniversalEnvelopingAlgebra K (ZK × sl₂)) =

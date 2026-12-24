@@ -10,23 +10,27 @@ public import TauCeti.Analysis.ODE.RungeKutta.Embedded
 public import TauCeti.Analysis.ODE.RungeKutta.Implicit.Euler
 import Mathlib.Tactic.LinearCombination
 import TauCeti.Analysis.ODE.RungeKutta.ExplicitEuler
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for Butcher tableaux and their stage equations
 
-These examples test the conventions of `TauCeti.ButcherTableau`: the orientation of the matrix
-`A`, the stage times `t + c i * h`, and the junk value `0` of `TauCeti.ButcherTableau.stages`
-when the stage equations have no solution or several.
+These examples test the conventions of {name}`TauCeti.ButcherTableau`: the orientation of the matrix
+$`A`, the stage times $`t + c(i) \cdot h`, and the junk value $`0` of
+{name}`TauCeti.ButcherTableau.stages` when the stage equations have no solution or several.
 
-* A tableau with no stages is explicit, its stage vector is empty and its increment is `0`.
-* The one-stage tableau `TauCeti.explicitEuler` has increment `f t y`.
-* The supplier of `heunEulerPair` has stages `f t y` and `f (t + h) (y + h • f t y)`; the
-  transpose of its matrix is not strictly lower triangular.
-* The implicit Euler tableau `TauCeti.implicitEuler`, `A = (1)`, `b = (1)`, `c = (1)`, on
-  `f t u = λ u` over `ℝ` has the stage `λ y / (1 - h λ)` when `h λ ≠ 1`. When `h λ = 1` the stage
-  equation has no solution for `y ≠ 0` and every number is a solution for `y = 0`, so the stage
-  vector is `0` in both cases.
-* A tableau with `A 0 0 = 1/2` is not explicit.
+* A tableau with no stages is explicit, its stage vector is empty and its increment is $`0`.
+* The one-stage tableau {name}`TauCeti.explicitEuler` has increment $`f(t, y)`.
+* The supplier of {forward_lean (ns := TauCeti.Examples.ButcherTableau)}`heunEulerPair` has stages
+  $`f(t, y)` and $`f (t + h) (y + h \cdot f t y)`; the transpose of its matrix is not strictly lower
+  triangular.
+* The implicit Euler tableau {name}`TauCeti.implicitEuler`, $`A = (1)`, $`b = (1)`, $`c = (1)`, on
+  $`f(t, u) = \lambda u` over $`\mathbb{R}` has the stage $`\lambda y / (1 - h \lambda)` when
+  $`h \lambda \ne 1`. When $`h \lambda = 1` the stage equation has no solution for $`y \ne 0` and
+  every number is a solution for $`y = 0`, so the stage vector is $`0` in both cases.
+* A tableau with $`A(0, 0) = 1/2` is not explicit.
 -/
 
 public section
@@ -38,13 +42,13 @@ open scoped Matrix
 
 variable {E : Type*} [AddCommGroup E] [Module ℝ E]
 
-/-! ### No stages -/
+/-! ## No stages -/
 
 /-- Every tableau with no stages is explicit. -/
 theorem isExplicit_of_zero (T : ButcherTableau 0) : T.IsExplicit :=
   isExplicit_iff.mpr fun i ↦ i.elim0
 
-/-- With no stages the increment function is `0`, so the numerical solution is constant. -/
+/-- With no stages the increment function is $`0`, so the numerical solution is constant. -/
 theorem increment_of_zero (T : ButcherTableau 0) (f : ℝ → E → E) (t : ℝ) (y : E) (h : ℝ) :
     T.increment f t y h = 0 := by
   simp [increment_def]
@@ -74,7 +78,8 @@ example (t y h : ℝ) :
     smul_eq_mul]
   ring
 
-/-- Transposing the stage matrix of the `heunEulerPair` supplier gives a non-explicit tableau. -/
+/-- Transposing the stage matrix of the {name}`heunEulerPair` supplier gives a non-explicit tableau.
+-/
 theorem not_isExplicit_transpose :
     ¬{ heunEulerPair.supplier with A := heunEulerPair.supplier.Aᵀ }.IsExplicit := fun h ↦ by
   have h₀₁ := isExplicit_iff.mp h 0 1 (by decide)
@@ -82,12 +87,14 @@ theorem not_isExplicit_transpose :
 
 /-! ### The implicit Euler tableau on a linear field -/
 
-/-- On `f t u = λ u`, the stage equation of `implicitEuler` reads `k = λ (y + h k)`. -/
+/-- On $`f(t, u) = \lambda u`, the stage equation of {name}`implicitEuler` reads
+$`k = \lambda (y + h k)`. -/
 theorem implicitEuler_isStage_linear_iff (lam t y h : ℝ) (k : Fin 1 → ℝ) :
     implicitEuler.IsStage (fun _ u ↦ lam * u) t y h k ↔ k 0 = lam * (y + h * k 0) := by
   rw [TauCeti.implicitEuler_isStage_iff, smul_eq_mul]
 
-/-- For `h λ ≠ 1` the stage of `implicitEuler` on `f t u = λ u` is `λ y / (1 - h λ)`. -/
+/-- For $`h \lambda \ne 1` the stage of {name}`implicitEuler` on $`f(t, u) = \lambda u` is
+$`\lambda y / (1 - h \lambda)`. -/
 theorem implicitEuler_stages_linear (lam t y h : ℝ) (hhl : h * lam ≠ 1) :
     implicitEuler.stages (fun _ u ↦ lam * u) t y h = ![lam * y / (1 - h * lam)] := by
   have hne : 1 - h * lam ≠ 0 := sub_ne_zero.mpr (Ne.symm hhl)
@@ -102,22 +109,22 @@ theorem implicitEuler_stages_linear (lam t y h : ℝ) (hhl : h * lam ≠ 1) :
     rw [eq_div_iff hne]
     linear_combination hk
 
-/-- For `h λ = 1` and `y ≠ 0` the stage equation of `implicitEuler` on `f t u = λ u` has no
-solution. -/
+/-- For $`h \lambda = 1` and $`y \ne 0` the stage equation of {name}`implicitEuler` on
+$`f(t, u) = \lambda u` has no solution. -/
 theorem implicitEuler_not_isStage_linear (lam t y h : ℝ) (hhl : h * lam = 1) (hy : y ≠ 0)
     (k : Fin 1 → ℝ) : ¬implicitEuler.IsStage (fun _ u ↦ lam * u) t y h k := fun hk ↦ by
   have hk := (implicitEuler_isStage_linear_iff ..).mp hk
   have hlam : lam ≠ 0 := by rintro rfl; simp at hhl
   exact mul_ne_zero hlam hy (by linear_combination -hk - k 0 * hhl)
 
-/-- For `h λ = 1` and `y = 0` every vector solves the stage equation of `implicitEuler` on
-`f t u = λ u`. -/
+/-- For $`h \lambda = 1` and $`y = 0` every vector solves the stage equation of
+{name}`implicitEuler` on $`f(t, u) = \lambda u`. -/
 theorem implicitEuler_isStage_linear_of_zero (lam t h : ℝ) (hhl : h * lam = 1) (k : Fin 1 → ℝ) :
     implicitEuler.IsStage (fun _ u ↦ lam * u) t 0 h k :=
   (implicitEuler_isStage_linear_iff ..).mpr (by linear_combination -(k 0) * hhl)
 
-/-- For `h λ = 1` the stage vector of `implicitEuler` on `f t u = λ u` is the junk value `0`,
-whether there is no stage vector (`y ≠ 0`) or every vector is one (`y = 0`). -/
+/-- For $`h \lambda = 1` the stage vector of {name}`implicitEuler` on $`f(t, u) = \lambda u` is the
+junk value $`0`, whether there is no stage vector ($`y \ne 0`) or every vector is one ($`y = 0`). -/
 theorem implicitEuler_stages_linear_of_mul_eq_one (lam t y h : ℝ) (hhl : h * lam = 1) :
     implicitEuler.stages (fun _ u ↦ lam * u) t y h = 0 := by
   refine stages_of_not_existsUnique fun ⟨k, hk, huniq⟩ ↦ ?_
@@ -131,7 +138,7 @@ theorem implicitEuler_stages_linear_of_mul_eq_one (lam t y h : ℝ) (hhl : h * l
 
 /-! ### A diagonal entry -/
 
-/-- A tableau with `A 0 0 = 1/2` is not explicit. -/
+/-- A tableau with $`A(0, 0) = 1/2` is not explicit. -/
 theorem not_isExplicit_of_A_self {s : ℕ} (T : ButcherTableau (s + 1)) (hA : T.A 0 0 = 1 / 2) :
     ¬T.IsExplicit := fun h ↦ by
   have := isExplicit_iff.mp h 0 0 le_rfl

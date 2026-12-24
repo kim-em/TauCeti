@@ -14,6 +14,8 @@ public import TauCeti.Algebra.AlgebraicGroup.RootsOfUnity.Smooth
 public import TauCeti.Algebra.DualNumber.Basic
 public import TauCeti.RingTheory.RootsOfUnity.Basic
 
+set_option doc.verso true
+
 /-!
 # Group schemes that are not abelian schemes
 
@@ -21,10 +23,11 @@ An abelian scheme is a smooth proper group scheme with geometrically connected f
 checks exhibit group schemes over a field that have all but one of these properties, and a
 noncommutative group scheme.
 
-* The constant group `(ℤ/2)_K` is proper and smooth but not geometrically connected.
-* `μ_p = D(ℤ/p)` over `𝔽_p` is not smooth. Its only point over a field of characteristic `p` is
-  the identity, but `1 + ε` is a nonidentity point over `𝔽_p[ε]/(ε²)`, so testing points only
-  over fields misses part of the group.
+* The constant group $`(\mathbb{Z}/2)_K` is proper and smooth but not geometrically connected.
+* $`\mu_p = D(\mathbb{Z}/p)` over $`\mathbb{F}_p` is not smooth. Its only point over a field of
+  characteristic $`p` is the identity, but $`1 + \varepsilon` is a nonidentity point over
+  $`\mathbb{F}_p[\varepsilon]/(\varepsilon^2)`, so testing points only over fields misses part of
+  the group.
 * The constant group of the symmetric group on three letters is not commutative.
 -/
 

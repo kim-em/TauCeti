@@ -9,15 +9,18 @@ import Mathlib.Analysis.Normed.Lp.lpSpace
 import Mathlib.NumberTheory.Padics.PadicNumbers
 import TauCeti.Analysis.Normed.Operator.GeneralizedInverse.Operators
 
+set_option doc.verso true
+
 /-!
 # Checks for operators with a generalized inverse
 
-* Every linear map `ℝᵐ → ℝⁿ` has a generalized inverse.
-* So does every continuous linear map from `ℝᵐ` into the infinite-dimensional space `ℓ²(ℕ, ℝ)`,
-  by `ContinuousLinearMap.hasGeneralizedInverse_of_finiteDimensional_range`.
-* Over the `p`-adic numbers, which are neither `ℝ` nor `ℂ`, every continuous linear map from a
-  normed space into `ℚ_[p]ⁿ` has one, by
-  `ContinuousLinearMap.hasGeneralizedInverse_of_finiteDimensional_codomain`.
+* Every linear map $`\mathbb{R}^m \to \mathbb{R}^n` has a generalized inverse.
+* So does every continuous linear map from $`\mathbb{R}^m` into the infinite-dimensional space
+  $`\mathcal{l}^2(\mathbb{N}, \mathbb{R})`, by
+  {name}`ContinuousLinearMap.hasGeneralizedInverse_of_finiteDimensional_range`.
+* Over the $`p`-adic numbers, which are neither $`\mathbb{R}` nor $`\mathbb{C}`, every continuous
+  linear map from a normed space into $`\mathbb{Q}_p^n` has one, by
+  {name}`ContinuousLinearMap.hasGeneralizedInverse_of_finiteDimensional_codomain`.
 -/
 
 open ContinuousLinearMap

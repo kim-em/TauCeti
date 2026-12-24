@@ -10,21 +10,26 @@ public import TauCeti.AlgebraicGeometry.Modules.Perfect.LocalRing
 import TauCeti.Algebra.Homology.ModuleCat.Perfect.Semisimple
 public import TauCeti.Examples.AlgebraicGeometry.Modules.StrictlyPerfect
 import TauCeti.AlgebraicGeometry.Modules.Unit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples of perfect complexes on schemes
 
-The zero complex and the structure sheaf `𝒪_X` in degree zero are perfect.
+The zero complex and the structure sheaf $`\mathcal{O}_X` in degree zero are perfect.
 
-The identity cone of `nonposStructureComplex X`, the complex with `𝒪_X` in every nonpositive
-degree and zero differentials, is contractible, hence zero in `D(𝒪_X)` and perfect. On a nonempty
-scheme, for instance the spectrum of a field, it is unbounded, so it is not strictly perfect:
-perfectness, unlike strict perfectness, is invariant under quasi-isomorphism.
+The identity cone of
+{forward_lean (ns := AlgebraicGeometry.Scheme.Modules)}`nonposStructureComplex X`, the complex with
+$`\mathcal{O}_X` in every nonpositive degree and zero differentials, is contractible, hence zero in
+$`D(\mathcal{O}_X)` and perfect. On a nonempty scheme, for instance the spectrum of a field, it is
+unbounded, so it is not strictly perfect: perfectness, unlike strict perfectness, is invariant under
+quasi-isomorphism.
 
 On the empty scheme every complex and every object of the derived category is perfect.
 
-On the spectrum of a field `K`, the perfect objects are the derived tildes of the objects of
-`D(K)` with finite-dimensional total cohomology. So the countable sum of copies of `K` in degree
+On the spectrum of a field $`K`, the perfect objects are the derived tildes of the objects of
+$`D(K)` with finite-dimensional total cohomology. So the countable sum of copies of $`K` in degree
 zero is not perfect, as its cohomology in degree zero is infinite-dimensional.
 -/
 
@@ -45,8 +50,8 @@ example (X : Scheme.{u}) [HasDerivedCategory.{w} X.Modules] :
     isPerfect X ((singleFunctor X.Modules 0).obj (𝟙_ X.Modules)) :=
   isPerfect_singleFunctor_obj (isFiniteLocallyFree X).prop_unit 0
 
-/-- The identity cone of `nonposStructureComplex X` is perfect: it is contractible, so its image
-in `D(𝒪_X)` is zero. -/
+/-- The identity cone of {lean}`nonposStructureComplex X` is perfect: it is contractible, so its
+image in $`D(\mathcal{O}_X)` is zero. -/
 public theorem isPerfectComplex_mappingCone_id_nonposStructureComplex (X : Scheme.{u}) :
     isPerfectComplex X (CochainComplex.mappingCone (𝟙 (nonposStructureComplex X))) := by
   let := HasDerivedCategory.standard X.Modules

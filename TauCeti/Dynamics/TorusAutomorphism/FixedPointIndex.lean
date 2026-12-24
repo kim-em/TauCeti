@@ -18,10 +18,10 @@ set_option doc.verso true
 /-!
 # The fixed-point index of a linear map of a torus
 
-Let $`p > 0` and let an integer matrix $`A` act on the torus `Tⁿ = ι → AddCircle p` by
-$`x \mapsto A \cdot x` ({name}`Matrix.smulVecHom`). This file computes Dold's fixed-point index
-{name}`ContinuousMap.globalFixedPointIndex` of this map and of its iterates, degenerate ones
-included.
+Let $`p > 0` and let an integer matrix $`A` act on the torus $`T^n`, that is
+{forward_lean}`ι → AddCircle p` by $`x \mapsto A \cdot x` ({name}`Matrix.smulVecHom`). This file
+computes Dold's fixed-point index {name}`ContinuousMap.globalFixedPointIndex` of this map and of its
+iterates, degenerate ones included.
 
 *Degenerate maps.* If $`\det (1 - A) = 0`, the map induced by $`1 - A` is not surjective
 ({name}`Matrix.smulVecHom_addCircle_surjective_iff`); for a point $`c` outside its image, the affine
@@ -40,22 +40,23 @@ are $`|\det (1 - A)|` of them, so the index, which is then the signed count of t
 So for every $`A \in \operatorname{GL}(\iota, \mathbb{Z})` the index of $`x \mapsto A \cdot x` is
 $`\det (1 - A)` ({forward}`AddCircle.globalFixedPointIndex_generalLinearGroup_smul`), which is its
 Lefschetz number ({name}`Matrix.lefschetzNumber_smulVecHom`), as the Lefschetz–Hopf theorem for
-compact Euclidean neighbourhood retracts (`ContinuousMap.`
-`intCast_globalFixedPointIndex_eq_lefschetzNumber_of_isEuclideanNeighborhoodRetract`) also shows.
-Applied to the iterates, the map of $`A^n`, the fixed-point index zeta function
-`exp (∑ₙ i(fⁿ) tⁿ / n)` of $`x \mapsto A \cdot x` is its Lefschetz zeta function
-`exp (∑ₙ det (1 - Aⁿ) tⁿ / n)` (`ContinuousMap.fixedPointIndexZeta_eq_lefschetzZeta`). Since the
-fixed-point index zeta function is a homotopy invariant
+compact Euclidean neighbourhood retracts (in the namespace {name}`ContinuousMap`:
+{name (scope := "TauCeti.AlgebraicTopology.Singular.LefschetzNumber.Hopf") (full := ContinuousMap.intCast_globalFixedPointIndex_eq_lefschetzNumber_of_isEuclideanNeighborhoodRetract)}`intCast_globalFixedPointIndex_eq_lefschetzNumber_of_isEuclideanNeighborhoodRetract`)
+also shows. Applied to the iterates, the map of $`A^n`, the fixed-point index zeta function
+$`\exp\left(\sum_n i(f^n) t^n / n\right)` of $`x \mapsto A \cdot x` is its Lefschetz zeta function
+$`\exp\left(\sum_n \det(1 - A^n) t^n / n\right)`
+({name (scope := "TauCeti.AlgebraicTopology.Singular.LefschetzNumber.Hopf")}`ContinuousMap.fixedPointIndexZeta_eq_lefschetzZeta`).
+Since the fixed-point index zeta function is a homotopy invariant
 ({name}`ContinuousMap.fixedPointIndexZeta_eq_of_homotopic`), the same holds for every continuous
 self-map of the torus homotopic to $`x \mapsto A \cdot x`. For the identity of a torus of positive
 dimension, all of whose points are degenerate fixed points, it is $`1`
 ({forward}`AddCircle.fixedPointIndexZeta_id`).
 
-Through the comparison of the orbit zeta function of a perturbation with the fixed-point index
-zeta function
-(`TauCeti.SmoothMappingTorus.mapRingHom_orbitZeta_eq_ofPowerSeries_fixedPointIndexZeta`),
-this computes the specialized orbit zeta function of the mapping torus of every diffeomorphism of
-a torus with nondegenerate periodic points which is homotopic to a linear map, such as a generic
+Through the comparison of the orbit zeta function of a perturbation with the fixed-point index zeta
+function
+({name (scope := "TauCeti.Geometry.Manifold.Instances.MappingTorus.ClosedOrbit.FixedPointIndex")}`TauCeti.SmoothMappingTorus.mapRingHom_orbitZeta_eq_ofPowerSeries_fixedPointIndexZeta`),
+this computes the specialized orbit zeta function of the mapping torus of every diffeomorphism of a
+torus with nondegenerate periodic points which is homotopic to a linear map, such as a generic
 Hamiltonian perturbation of the identity of the two-torus, for which it is $`1`.
 
 ## Main results

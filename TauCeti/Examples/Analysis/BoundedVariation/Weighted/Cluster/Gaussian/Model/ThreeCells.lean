@@ -9,19 +9,24 @@ public import TauCeti.Analysis.BoundedVariation.Weighted.Cluster.Gaussian.Model.
 import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
 import TauCeti.Analysis.SpecialFunctions.Gaussian.DecimalBounds
 import TauCeti.Geometry.Euclidean.Volume.Measure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks: model interface areas for three cells at the origin
 
-For `q = 3` the tangent space `simplexTangent (Fin 3)` is a plane, and for pairwise distinct
-labels `i`, `j`, `k` the closed face `Σ^m_ij` of the model cluster with apex `0` is the ray from
-the origin in the direction `−η_{ij,k} = (e_i + e_j − 2e_k)/√6`, the opposite of the conormal
-`η_{ij,k}` (`TauCeti.modelInterfaceConormal i j k`). On a ray the one-dimensional Hausdorff
-measure is arclength, and the Gaussian weight of the plane is `e^{−W(z)} = (2π)^{−1} e^{−‖z‖²/2}`,
-so
-`A^m_ij(0) = ∫_0^∞ (2π)^{−1} e^{−s²/2} ds = 1/(2√(2π))`, between `0.199471` and `0.199472`,
-and the Gaussian perimeter of the model cluster is `P_γ(Ω^m) = 3/(2√(2π))`, between `0.598413`
-and `0.598414`.
+For $`q = 3` the tangent space
+{forward_lean (ns := TauCeti.Examples.GaussianModelThreeCells)}`simplexTangent (Fin 3)` is a plane,
+and for pairwise distinct labels $`i`, $`j`, $`k` the closed face $`\Sigma^m_{ij}` of the model
+cluster with apex $`0` is the ray from the origin in the direction
+$`-\eta_{ij,k} = (e_i + e_j - 2e_k)/\sqrt{6}`, the opposite of the conormal $`\eta_{ij,k}`
+({forward_lean}`TauCeti.modelInterfaceConormal i j k`). On a ray the one-dimensional Hausdorff
+measure is arclength, and the Gaussian weight of the plane is
+$`e^{-W(z)} = (2\pi)^{-1} e^{-\|z\|^2/2}`, so
+$`A^m_{ij}(0) = \int_0^{\infty} (2\pi)^{-1} e^{-s^2/2} ds = 1/(2\sqrt{2\pi})`, between $`0.199471`
+and $`0.199472`, and the Gaussian perimeter of the model cluster is
+$`P_{\gamma}(\Omega^m) = 3/(2\sqrt{2\pi})`, between $`0.598413` and $`0.598414`.
 -/
 
 public section
@@ -33,8 +38,8 @@ open scoped ENNReal Pointwise RealInnerProductSpace
 
 namespace TauCeti.Examples.GaussianModelThreeCells
 
-/-- For `q = 3` and pairwise distinct labels, the closed face `Σ^m_ij` is the ray
-`{t • (−η_{ij,k}) | t ≥ 0}`. -/
+/-- For $`q = 3` and pairwise distinct labels, the closed face $`\Sigma^m_{ij}` is the ray
+$`\{t \cdot (-\eta_{ij,k}) \mid t \ge 0\}`. -/
 theorem modelInterface_three_eq_image {i j k : Fin 3} (hij : i ≠ j) (hik : i ≠ k)
     (hjk : j ≠ k) :
     modelInterface 3 i j = (fun t : ℝ => t • -modelInterfaceConormal i j k) '' Ici 0 := by
@@ -78,7 +83,7 @@ theorem modelInterface_three_eq_image {i j k : Fin 3} (hij : i ≠ j) (hik : i �
       have : 0 ≤ t * (Real.sqrt 6)⁻¹ := by positivity
       nlinarith
 
-/-- `∫_0^∞ (2π)^{−1} e^{−s²/2} ds = 1/(2√(2π))`. -/
+/-- $`\int_0^{\infty} (2\pi)^{-1} e^{-s^2/2} ds = 1/(2\sqrt{2\pi})`. -/
 theorem integral_Ici_gaussian_two :
     ∫ s in Ici (0 : ℝ), (2 * Real.pi)⁻¹ * Real.exp (-(1 / 2) * s ^ 2) =
       1 / (2 * Real.sqrt (2 * Real.pi)) := by
@@ -90,7 +95,7 @@ theorem integral_Ici_gaussian_two :
   field_simp
   rw [hs]
 
-/-- **`A^m_ij(0) = 1/(2√(2π))` for `q = 3`.** -/
+/-- *$`A^m_{ij}(0) = 1/(2\sqrt{2\pi})` for $`q = 3`.* -/
 theorem modelInterfaceArea_three_zero {i j : Fin 3} (hij : i ≠ j) :
     modelInterfaceArea 3 i j 0 = ENNReal.ofReal (1 / (2 * Real.sqrt (2 * Real.pi))) := by
   obtain ⟨k, hik, hjk⟩ : ∃ k : Fin 3, i ≠ k ∧ j ≠ k := by
@@ -125,7 +130,7 @@ theorem modelInterfaceArea_three_zero {i j : Fin 3} (hij : i ≠ j) :
   rw [show -((2 : ℕ) : ℝ) / 2 = -1 by norm_num, Real.rpow_neg_one]
   ring_nf
 
-/-- `0.199471 < 1/(2√(2π)) < 0.199472`. -/
+/-- $`0.199471 < 1/(2\sqrt{2\pi}) < 0.199472`. -/
 theorem one_div_two_mul_sqrt_two_pi_mem :
     1 / (2 * Real.sqrt (2 * Real.pi)) ∈ Ioo 0.199471 0.199472 := by
   have hlo := Real.inv_sqrt_two_mul_pi_gt_d8
@@ -133,8 +138,8 @@ theorem one_div_two_mul_sqrt_two_pi_mem :
   rw [show 1 / (2 * Real.sqrt (2 * Real.pi)) = (Real.sqrt (2 * Real.pi))⁻¹ / 2 by ring]
   constructor <;> linarith
 
-/-- **The Gaussian perimeter of the model cluster with three cells** is
-`P_γ(Ω^m) = 3/(2√(2π))`. -/
+/-- *The Gaussian perimeter of the model cluster with three cells* is
+$`P_{\gamma}(\Omega^m) = 3/(2\sqrt{2\pi})`. -/
 theorem modelCluster_three_perimeter :
     (modelCluster (q := 3) (by norm_num) 0).perimeter =
       ENNReal.ofReal (3 / (2 * Real.sqrt (2 * Real.pi))) := by

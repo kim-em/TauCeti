@@ -9,39 +9,46 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.Montgomery.Suyama.Point
 import Mathlib.FieldTheory.Finite.GaloisField
 import Mathlib.FieldTheory.RatFunc.AsPolynomial
 
+set_option doc.verso true
+
 /-!
 # Examples of Suyama's parametrization and ellipticity criteria
 
 Rational parameters separate the elliptic regime from each mode of degeneration:
-* `σ = 6` over `ℚ` has `u = 31`, `v = 24`, scaled doubling relation `4N = (A + 2)D`, every
-  exceptional factor nonzero, an elliptic model, and a native point `suyamaPoint` represented by
-  `(31³, 24³)`.
-* `σ = 5` over `ℚ` has `u = v = 20` and nonzero denominator `4 u³ v = 640000`, yet `x = 1`,
-  `A = -2`, and `B = 0`, detected by the factor `σ² - 25 = 0`.
-* `σ = 3` over `ℚ` has `A = 2` and `B ≠ 0`: the model is singular, yet `suyamaPoint` still exists
-  as a nonsingular native point with projective `x`-coordinate `(4³ : 12³)`.
-* `σ = 0` over `ℚ` has `A = -2` and `B = 0` while all five polynomial factors of
-  `isElliptic_model_suyama_iff` are nonzero, witnessing necessity of the hypothesis `σ ≠ 0`.
+* $`\sigma = 6` over $`\mathbb{Q}` has $`u = 31`, $`v = 24`, scaled doubling relation
+  $`4N = (A + 2)D`, every exceptional factor nonzero, an elliptic model, and a native point
+  {name (full := TauCeti.Montgomery.suyamaPoint)}`suyamaPoint` represented by $`(31^3, 24^3)`.
+* $`\sigma = 5` over $`\mathbb{Q}` has $`u = v = 20` and nonzero denominator $`4 u^3 v = 640000`,
+  yet $`x = 1`, $`A = -2`, and $`B = 0`, detected by the factor $`\sigma^2 - 25 = 0`.
+* $`\sigma = 3` over $`\mathbb{Q}` has $`A = 2` and $`B \ne 0`: the model is singular, yet
+  {name (full := TauCeti.Montgomery.suyamaPoint)}`suyamaPoint` still exists as a nonsingular native
+  point with projective $`x`-coordinate $`(4^3 : 12^3)`.
+* $`\sigma = 0` over $`\mathbb{Q}` has $`A = -2` and $`B = 0` while all five polynomial factors of
+  {name (full := TauCeti.Montgomery.isElliptic_model_suyama_iff)}`isElliptic_model_suyama_iff` are
+  nonzero, witnessing necessity of the hypothesis $`\sigma \ne 0`.
 
 Over prime fields:
-* Modulo `7`, `σ = 2` has `u = 6`, `v = 1`, a unit denominator, `B = 0`, and `A² = 4` because
-  `σ² - 25 = 0`; moreover, every `σ : ZMod 7` gives a singular model since `{1, 9, 25}` exhausts
-  the nonzero squares modulo `7`.
-* Modulo `11`, `σ = 2` has `σ² ≠ 25` and `B = 9 ≠ 0`, yet `9σ² - 25 = 0` forces `A² = 4` and
-  refutes any criterion omitting `9σ² - 25`; meanwhile `σ = 4` satisfies `σ² = 5` (`u = 0`) with
-  all five factors of `isElliptic_model_suyama_iff` nonzero, witnessing necessity of `σ² ≠ 5`.
-* Every parameter in `ZMod 2`, `ZMod 3`, `ZMod 5`, `ZMod 7`, and `ZMod 11` is exceptional, whereas
-  `σ = 2` over `ZMod 13` yields an elliptic Suyama curve, making `13` the smallest prime whose
-  prime field admits one.
+* Modulo $`7`, $`\sigma = 2` has $`u = 6`, $`v = 1`, a unit denominator, $`B = 0`, and $`A^2 = 4`
+  because $`\sigma^2 - 25 = 0`; moreover, every $`\sigma` in {lean}`ZMod 7` gives a singular model
+  since $`\{1, 9, 25\}` exhausts the nonzero squares modulo $`7`.
+* Modulo $`11`, $`\sigma = 2` has $`\sigma^2 \ne 25` and $`B = 9 \ne 0`, yet $`9\sigma^2 - 25 = 0`
+  forces $`A^2 = 4` and refutes any criterion omitting $`9\sigma^2 - 25`; meanwhile $`\sigma = 4`
+  satisfies $`\sigma^2 = 5` ($`u = 0`) with all five factors of
+  {name (full := TauCeti.Montgomery.isElliptic_model_suyama_iff)}`isElliptic_model_suyama_iff`
+  nonzero, witnessing necessity of $`\sigma^2 \ne 5`.
+* Every parameter in {lean}`ZMod 2`, {lean}`ZMod 3`, {lean}`ZMod 5`, {lean}`ZMod 7`, and
+  {lean}`ZMod 11` is exceptional, whereas $`\sigma = 2` over {lean}`ZMod 13` yields an elliptic
+  Suyama curve, making $`13` the smallest prime whose prime field admits one.
 
-In characteristic three, `9σ² - 25 = -1` and `σ² - 9 = σ²`, reducing ellipticity to
-`σ ≠ 0 ∧ σ⁴ ≠ 1` (and to `suyamaB σ ≠ 0`). Although every `σ : ZMod 3` is exceptional, both the
-rational function field `RatFunc (ZMod 3)` at `RatFunc.X` and the nine-element finite field
-`GaloisField 3 2` admit elliptic Suyama models.
+In characteristic three, $`9\sigma^2 - 25 = -1` and $`\sigma^2 - 9 = \sigma^2`, reducing ellipticity
+to $`\sigma \ne 0 \land \sigma^4 \ne 1` (and to $`\operatorname{suyamaB}(\sigma) \ne 0`). Although
+every $`\sigma` in {lean}`ZMod 3` is exceptional, both the rational function field
+{lean}`RatFunc (ZMod 3)` at {name}`RatFunc.X` and the nine-element finite field
+{lean}`GaloisField 3 2` admit elliptic Suyama models.
 
 ## References
 
-* P. Zimmermann, *20 years of ECM*, ANTS VII (2006), author's submitted version, §1, p. 3.
+* P. Zimmermann, _20 years of ECM_, ANTS VII (2006), author's submitted version, §1, p. 3.
 -/
 
 namespace TauCeti.Montgomery
@@ -125,7 +132,7 @@ example : ((0 : ℚ) ^ 2 - 1) * ((0 : ℚ) ^ 2 - 9) * ((0 : ℚ) ^ 2 - 25) *
   rw [isElliptic_model_iff_ne_zero, hA, hB]
   norm_num
 
-/-! ### Prime fields: exceptionality up to `11`, and ellipticity modulo `13` -/
+/-! ### Prime fields: exceptionality up to $`11`, and ellipticity modulo $`13` -/
 
 section Seven
 

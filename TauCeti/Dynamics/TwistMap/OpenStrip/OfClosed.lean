@@ -8,20 +8,25 @@ module
 public import TauCeti.Dynamics.TwistMap.OpenStrip.Basic
 public import TauCeti.Dynamics.TwistMap.TwistLift
 import Mathlib.Topology.Order.ProjIcc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Twist lifts of the closed strip restrict to the open strip
 
-Let `F'` be a positive twist lift with period `ℓ > 0` of the closed strip `ℝ × [a, b]`, `a < b`
-(`TauCeti.IsTwistLift`), and let `F` be a homeomorphism of the open strip `ℝ × (a, b)` (an open
-partial homeomorphism of the plane with source and target `univ ×ˢ Ioo a b`) which agrees with `F'`
-there. Then `F` is a positive twist lift of the open strip
-(`TauCeti.IsTwistLift.isOpenStripTwistLift`, for `TauCeti.IsOpenStripTwistLift`). The only point
-is that `F` preserves both ends of the strip uniformly in `x`: `F'` maps each boundary line into
-itself, so by continuity and compactness of a period `[0, ℓ]` the points close to the lower line
-are mapped below any given height `c > a` (`TauCeti.IsTwistLift.exists_forall_snd_lt`), and
-symmetrically near the upper line (`TauCeti.IsTwistLift.exists_forall_lt_snd`); periodicity
-gives every `x` (`TauCeti.eventually_forall_snd_apply_mem_of_apply_add`).
+Let $`F'` be a positive twist lift with period $`\mathcal{l} > 0` of the closed strip
+$`\mathbb{R} \times [a, b]`, $`a < b` ({name}`TauCeti.IsTwistLift`), and let $`F` be a homeomorphism
+of the open strip $`\mathbb{R} \times (a, b)` (an open partial homeomorphism of the plane with
+source and target {forward_lean (ns := TauCeti)}`(Set.univ ×ˢ Set.Ioo a b : Set (ℝ × ℝ))`) which
+agrees with $`F'` there. Then $`F` is a positive twist lift of the open strip
+({forward}`TauCeti.IsTwistLift.isOpenStripTwistLift`, for {name}`TauCeti.IsOpenStripTwistLift`). The
+only point is that $`F` preserves both ends of the strip uniformly in $`x`: $`F'` maps each boundary
+line into itself, so by continuity and compactness of a period $`[0, \mathcal{l}]` the points close
+to the lower line are mapped below any given height $`c > a`
+({forward}`TauCeti.IsTwistLift.exists_forall_snd_lt`), and symmetrically near the upper line
+({forward}`TauCeti.IsTwistLift.exists_forall_lt_snd`); periodicity gives every $`x`
+({name}`TauCeti.eventually_forall_snd_apply_mem_of_apply_add`).
 
 This is how a twist map of the closed annulus, such as the billiard ball map extended to the
 closed cylinder, is read as a twist map of the open annulus (Katok–Hasselblatt, *Introduction to
@@ -38,9 +43,9 @@ namespace IsTwistLift
 
 variable {ℓ a b : ℝ} {F' : ℝ × Icc a b ≃ₜ ℝ × Icc a b}
 
-/-- **Uniform behaviour at the lower line.** For a twist lift of the closed strip `ℝ × [a, b]`
-with a positive period and every height `c > a`, there is `d > a` such that every point of height
-less than `d` is mapped below `c`. -/
+/-- *Uniform behaviour at the lower line.* For a twist lift of the closed strip
+$`\mathbb{R} \times [a, b]` with a positive period and every height $`c > a`, there is $`d > a` such
+that every point of height less than $`d` is mapped below {lean}`c`. -/
 theorem exists_forall_snd_lt (hF' : IsTwistLift ℓ F') (hℓ : 0 < ℓ) (hab : a ≤ b) {c : ℝ}
     (hc : a < c) : ∃ d, a < d ∧ ∀ p : ℝ × Icc a b, (p.2 : ℝ) < d → ((F' p).2 : ℝ) < c := by
   have hev := (continuous_projIcc.tendsto a).eventually
@@ -52,9 +57,9 @@ theorem exists_forall_snd_lt (hF' : IsTwistLift ℓ F') (hℓ : 0 < ℓ) (hab : 
   refine ⟨d, hd, fun ⟨x, y⟩ hy => ?_⟩
   simpa using hsub ⟨y.property.1, hy⟩ x
 
-/-- **Uniform behaviour at the upper line.** For a twist lift of the closed strip `ℝ × [a, b]`
-with a positive period and every height `c < b`, there is `d < b` such that every point of height
-greater than `d` is mapped above `c`. -/
+/-- *Uniform behaviour at the upper line.* For a twist lift of the closed strip
+$`\mathbb{R} \times [a, b]` with a positive period and every height $`c < b`, there is $`d < b` such
+that every point of height greater than $`d` is mapped above {lean}`c`. -/
 theorem exists_forall_lt_snd (hF' : IsTwistLift ℓ F') (hℓ : 0 < ℓ) (hab : a ≤ b) {c : ℝ}
     (hc : c < b) : ∃ d, d < b ∧ ∀ p : ℝ × Icc a b, d < (p.2 : ℝ) → c < ((F' p).2 : ℝ) := by
   have hev := (continuous_projIcc.tendsto b).eventually
@@ -66,11 +71,12 @@ theorem exists_forall_lt_snd (hF' : IsTwistLift ℓ F') (hℓ : 0 < ℓ) (hab : 
   refine ⟨d, hd, fun ⟨x, y⟩ hy => ?_⟩
   simpa using hsub ⟨hy, y.property.2⟩ x
 
-/-- **A twist lift of the closed strip restricts to the open strip.** Let `F'` be a positive
-twist lift with period `ℓ > 0` of the closed strip `ℝ × [a, b]`, `a < b`, and let `F` be an open
-partial homeomorphism of the plane with source and target the open strip `ℝ × (a, b)`, agreeing
-with `F'` there. Then `F` is a positive twist lift of the open strip: it preserves both ends
-uniformly in `x` because `F'` maps each boundary line into itself. -/
+/-- *A twist lift of the closed strip restricts to the open strip.* Let {lean}`F'` be a positive
+twist lift with period $`\mathcal{l} > 0` of the closed strip $`\mathbb{R} \times [a, b]`, $`a < b`,
+and let {lean}`F` be an open partial homeomorphism of the plane with source and target the open
+strip $`\mathbb{R} \times (a, b)`, agreeing with {lean}`F'` there. Then {lean}`F` is a positive
+twist lift of the open strip: it preserves both ends uniformly in $`x` because {lean}`F'` maps each
+boundary line into itself. -/
 theorem isOpenStripTwistLift (hF' : IsTwistLift ℓ F') (hℓ : 0 < ℓ) (hab : a < b)
     {F : OpenPartialHomeomorph (ℝ × ℝ) (ℝ × ℝ)} (hs : F.source = univ ×ˢ Ioo a b)
     (ht : F.target = univ ×ˢ Ioo a b)

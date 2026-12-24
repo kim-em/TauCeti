@@ -7,21 +7,24 @@ module
 
 public import TauCeti.Algebra.Homology.SpectralObject.Quadrant
 
+set_option doc.verso true
+
 /-!
 # Convergence of quadrant spectral objects: checks
 
-For a first-quadrant spectral object `X`, the groups `H^m(⊥ ≤ i)` vanish for `i ≤ 0`, and the two
-outer terms of the exact sequence `H^{n-1}(j ≤ ⊤) ⟶ H^n(⊥ ≤ j) ⟶ H^n(⊥ ≤ ⊤) ⟶ H^n(j ≤ ⊤)` vanish
-for `j ≥ n + 1`; so `X` has convergence bounds `0, 1` in degree `0`, and its abutment vanishes in
-degree `-1`. A third-quadrant spectral object has convergence bounds `-2, 1` in cohomological
-degree `-2`.
+For a first-quadrant spectral object $`X`, the groups $`H^m(\bot \le i)` vanish for $`i \le 0`, and
+the two outer terms of the exact sequence
+$`H^{n-1}(j \le \top) \longrightarrow H^n(\bot \le j) \longrightarrow H^n(\bot \le \top) \longrightarrow H^n(j \le \top)`
+vanish for $`j \ge n + 1`; so $`X` has convergence bounds $`0, 1` in degree $`0`, and its abutment
+vanishes in degree $`-1`. A third-quadrant spectral object has convergence bounds $`-2, 1` in
+cohomological degree $`-2`.
 
-In total degree `0` the only position of the first-quadrant spectral sequence on `ℕ × ℕ` is
-`(0, 0)`, which stabilises from page `2`, so its second page there is the graded piece
-`gr^0 H^0`. In cohomological degree `-2` the positions of the homological spectral sequence of a
-third-quadrant spectral object are the `(p, 2 - p)` with `0 ≤ p ≤ 2`, of filtration degrees
-`-2, -1, 0`: the graded pieces `gr^1 H^{-2}` and `gr^{-3} H^{-2}`, which no position reaches,
-vanish.
+In total degree $`0` the only position of the first-quadrant spectral sequence on
+$`\mathbb{N} \times \mathbb{N}` is $`(0, 0)`, which stabilises from page $`2`, so its second page
+there is the graded piece $`gr^0 H^0`. In cohomological degree $`-2` the positions of the
+homological spectral sequence of a third-quadrant spectral object are the $`(p, 2 - p)` with
+$`0 \le p \le 2`, of filtration degrees $`-2, -1, 0`: the graded pieces $`gr^1 H^{-2}` and
+$`gr^{-3} H^{-2}`, which no position reaches, vanish.
 -/
 
 namespace TauCeti.Examples.SpectralObjectQuadrant

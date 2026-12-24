@@ -8,15 +8,17 @@ module
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
 public import TauCeti.AlgebraicGeometry.Stack.Classifying
 
-/-!
-# `BH ⟶ BG` is not a relative gerbe for a proper subgroup `H` of `G`
+set_option doc.verso true
 
-Over an algebraically closed field and for a proper subgroup `H` of a finite group `G`, the morphism
-`BH ⟶ BG` of classifying stacks of constant groups is locally essentially surjective but not a
-relative gerbe. So local liftability of isomorphisms, the second condition in the definition of a
-relative gerbe, does not follow from the first. The general statement, for topological groups over a
-nonempty scheme, is
-`AlgebraicGeometry.Scheme.not_isRelativeGerbe_classifying_map_subgroupSubtype`.
+/-!
+# $`BH \to BG` is not a relative gerbe for a proper subgroup $`H` of $`G`
+
+Over an algebraically closed field and for a proper subgroup $`H` of a finite group $`G`, the
+morphism $`BH \to BG` of classifying stacks of constant groups is locally essentially surjective but
+not a relative gerbe. So local liftability of isomorphisms, the second condition in the definition
+of a relative gerbe, does not follow from the first. The general statement, for topological groups
+over a nonempty scheme, is
+{name}`AlgebraicGeometry.Scheme.not_isRelativeGerbe_classifying_map_subgroupSubtype`.
 
 ## References
 

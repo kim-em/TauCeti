@@ -10,22 +10,25 @@ public import TauCeti.Algebra.AlgebraicGroup.AdditiveGroup.Unipotent
 public import TauCeti.Algebra.AlgebraicGroup.RootsOfUnity.Scheme
 public import TauCeti.Algebra.AlgebraicGroup.Unipotent.Comodule
 
+set_option doc.verso true
+
 /-!
 # Checks for the comodule definition of unipotence
 
 Examples and non-examples of unipotent affine groups under the comodule definition.
 
-* `𝔾ₐ` is unipotent over every field
-  (`TauCeti.AdditiveGroup.unipotentCommHopfAlgProperty_coordinateHopfAlgebra`).
-* A diagonalizable group `D(A)` with nontrivial character group `A` is not unipotent: a character
-  `a ≠ 1` is a group-like element of `k[A]` different from `1`.
-* In particular `μₙ` for `n ≠ 1` is not unipotent, in every characteristic. For `n = p` in
-  characteristic `p` this holds although `μₚ` has only the trivial point over an algebraic
+* $`\mathbb{G}_a` is unipotent over every field
+  ({name}`TauCeti.AdditiveGroup.unipotentCommHopfAlgProperty_coordinateHopfAlgebra`).
+* A diagonalizable group $`D(A)` with nontrivial character group $`A` is not unipotent: a character
+  $`a \ne 1` is a group-like element of $`k[A]` different from $`1`.
+* In particular $`\mu_n` for $`n \ne 1` is not unipotent, in every characteristic. For $`n = p` in
+  characteristic $`p` this holds although $`\mu_p` has only the trivial point over an algebraic
   closure: the comodule definition sees the nonreduced structure that the geometric-point
-  criterion misses. The multiplicative group `𝔾ₘ = μ₀` is not unipotent either.
-* In characteristic `p`, the Frobenius kernel `αₚ` is unipotent
-  (`TauCeti.AlphaP.unipotentCommHopfAlgProperty_coordinateRing`) and not smooth, its coordinate
-  ring `k[x] / (xᵖ)` being nonreduced (`TauCeti.AlphaP.coordinateRing_not_isReduced`).
+  criterion misses. The multiplicative group $`\mathbb{G}_m = \mu_0` is not unipotent either.
+* In characteristic $`p`, the Frobenius kernel $`\alpha_p` is unipotent
+  ({name}`TauCeti.AlphaP.unipotentCommHopfAlgProperty_coordinateRing`) and not smooth, its
+  coordinate ring $`k[x] / (x^p)` being nonreduced
+  ({name}`TauCeti.AlphaP.coordinateRing_not_isReduced`).
 -/
 
 public section
@@ -47,15 +50,15 @@ theorem not_unipotent_diagonalizable (A : FGCommGrpCat.{u}) [Nontrivial A] :
   rw [MonoidAlgebra.one_def] at h
   exact MonoidAlgebra.single_left_injective one_ne_zero h
 
-/-- `μₙ` is not unipotent for `n ≠ 1`, in every characteristic, including `n = p` in
-characteristic `p`, where its only point over an algebraic closure is trivial. -/
+/-- $`\mu_n` is not unipotent for $`n \ne 1`, in every characteristic, including $`n = p` in
+characteristic $`p`, where its only point over an algebraic closure is trivial. -/
 theorem not_unipotent_rootsOfUnity (n : ℕ) (hn : n ≠ 1) :
     ¬ unipotentCommHopfAlgProperty k
       (DiagonalizableGroup.coordinateRing k (RootsOfUnityGroup.characterGroup.{u} n)).obj :=
   have : Nontrivial (ZMod n) := ZMod.nontrivial_iff.mpr hn
   not_unipotent_diagonalizable k _
 
-/-- The multiplicative group `𝔾ₘ = μ₀` is not unipotent. -/
+/-- The multiplicative group $`\mathbb{G}_m = \mu_0` is not unipotent. -/
 theorem not_unipotent_multiplicativeGroup :
     ¬ unipotentCommHopfAlgProperty k
       (DiagonalizableGroup.coordinateRing k (RootsOfUnityGroup.characterGroup.{u} 0)).obj :=

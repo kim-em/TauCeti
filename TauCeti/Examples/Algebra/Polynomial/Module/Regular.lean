@@ -11,15 +11,17 @@ import Mathlib.Data.ZMod.Basic
 import TauCeti.Algebra.Polynomial.Module.Regular
 import TauCeti.RingTheory.Polynomial.Cyclotomic.Factorial
 
+set_option doc.verso true
+
 /-!
 # Polynomials acting injectively on polynomial modules: checks
 
-Over `ℤ`, the module `ℤ/2` is killed by `2`. On its polynomial module the constant `2` is not
-injective, while `C 2 * X + C 1`, whose leading coefficient `2` kills `ℤ/2`, is injective by McCoy's
-criterion, through its constant coefficient `1`. The factorial polynomial `P_N`, whose leading
-coefficient is a unit, is injective on the polynomial module of `ℤ/2`. On the polynomial module of a
-zero module every polynomial is injective.
-For `M = R`, McCoy's criterion is Mathlib's McCoy theorem for `R[X]`.
+Over $`\mathbb{Z}`, the module $`\mathbb{Z}/2` is killed by $`2`. On its polynomial module the
+constant $`2` is not injective, while $`C(2) \cdot X + C(1)`, whose leading coefficient $`2` kills
+$`\mathbb{Z}/2`, is injective by McCoy's criterion, through its constant coefficient $`1`. The
+factorial polynomial $`P_N`, whose leading coefficient is a unit, is injective on the polynomial
+module of $`\mathbb{Z}/2`. On the polynomial module of a zero module every polynomial is injective.
+For $`M = R`, McCoy's criterion is Mathlib's McCoy theorem for $`R[X]`.
 -/
 
 public section

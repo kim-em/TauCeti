@@ -10,18 +10,20 @@ public import TauCeti.Analysis.CStarAlgebra.CStarMatrix
 public import TauCeti.Analysis.Matrix.PosSemidef.FinTwo
 public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Order
 
+set_option doc.verso true
+
 /-!
 # Two-dimensional examples of the spectral order
 
-For the self-adjoint flip matrix `a = [[0,1],[1,0]]`, its positive part is the
-rank-one averaging projection `q = [[1/2,1/2],[1/2,1/2]]`. Exact parameter regions
-for diagonal matrices above `a` and `q` exhibit the failure of operator monotonicity
+For the self-adjoint flip matrix $`a = [[0,1],[1,0]]`, its positive part is the
+rank-one averaging projection $`q = [[1/2,1/2],[1/2,1/2]]`. Exact parameter regions
+for diagonal matrices above $`a` and $`q` exhibit the failure of operator monotonicity
 of the positive part and of squaring. Square roots remain operator monotone.
 
-All matrices here live in `CStarMatrix (Fin 2) (Fin 2) ℂ`, with its C⋆-norm and
+All matrices here live in {lean}`CStarMatrix (Fin 2) (Fin 2) ℂ`, with its C⋆-norm and
 spectral order, rather than the entrywise order or norm.
 
-The positive-part calculation uses Mathlib's `CFC.posPart_negPart_unique`;
+The positive-part calculation uses Mathlib's {name}`CFC.posPart_negPart_unique`;
 the parameter regions use the eigenvalue criterion for positive semidefiniteness.
 -/
 
@@ -33,10 +35,10 @@ open scoped ComplexOrder
 
 namespace TauCeti.MatrixOrderExample
 
-/-- The self-adjoint flip matrix, with eigenvalues `1` and `-1`. -/
+/-- The self-adjoint flip matrix, with eigenvalues $`1` and $`-1`. -/
 def flip : CStarMatrix (Fin 2) (Fin 2) ℂ := CStarMatrix.ofMatrix !![0, 1; 1, 0]
 
-/-- The orthogonal projection onto the line spanned by `(1,1)`. -/
+/-- The orthogonal projection onto the line spanned by $`(1,1)`. -/
 def averagingProjection : CStarMatrix (Fin 2) (Fin 2) ℂ :=
   CStarMatrix.ofMatrix !![1 / 2, 1 / 2; 1 / 2, 1 / 2]
 

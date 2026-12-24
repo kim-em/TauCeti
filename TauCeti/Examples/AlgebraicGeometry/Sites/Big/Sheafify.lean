@@ -8,14 +8,21 @@ module
 import TauCeti.AlgebraicGeometry.Sites.Big.Sheafify
 import TauCeti.CategoryTheory.Sites.Descent.ChangeBand.Hom
 import TauCeti.CategoryTheory.Sites.Descent.Stackification.Prestackification
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for sheafification on the big étale and fppf sites
 
-On the slices of the big étale and fppf sites `Over S` of a scheme `S : Scheme.{u}`, presheaves with
-values in `Type u` have a sheafification that inverts exactly the locally bijective morphisms.
-Therefore the Hom-sheafification of a pseudofunctor on `Over S` with values in `Cat.{u, u + 1}`, and
-the extended Hom torsors for the change of band of a gerbe, exist without further hypotheses.
+On the slices of the big étale and fppf sites
+{forward_lean (ns := AlgebraicGeometry)}`CategoryTheory.Over (S : Scheme.{u})` of a scheme
+{forward_lean (ns := AlgebraicGeometry)}`(S : AlgebraicGeometry.Scheme.{u})`, presheaves with values
+in {forward_lean}`Type u` have a sheafification that inverts exactly the locally bijective
+morphisms. Therefore the Hom-sheafification of a pseudofunctor on
+{forward_lean (ns := AlgebraicGeometry)}`CategoryTheory.Over (S : Scheme.{u})` with values in
+{forward_lean (ns := CategoryTheory)}`CategoryTheory.Cat.{u, u + 1}`, and the extended Hom torsors
+for the change of band of a gerbe, exist without further hypotheses.
 -/
 
 open CategoryTheory Bicategory Opposite AlgebraicGeometry AlgebraicGeometry.Scheme

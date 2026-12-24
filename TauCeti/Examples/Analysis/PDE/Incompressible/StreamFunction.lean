@@ -14,21 +14,29 @@ import TauCeti.Analysis.InnerProductSpace.HilbertSchmidt.Isometry
 import TauCeti.Analysis.InnerProductSpace.Laplacian.HessianEnergy
 import TauCeti.Analysis.Sobolev.WeakDeriv.Divergence.Linear
 import TauCeti.Analysis.Sobolev.WeakDeriv.GelfandTriple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stream functions and the solenoidal Sobolev space of the plane
 
-Let `E` be an oriented plane, `J` its rotation by a right angle and `ψ` a compactly supported `C²`
-function. The field `u = ∇^⊥ψ = J ∇ψ` with stream function `ψ` belongs to `W^{1,p}_σ(E)` for every
-`1 ≤ p ≤ ∞`, and its weak derivative is `J ∘ D²ψ`
-(`exists_solenoidalW1p_rightAngleRotation_gradient`). Its scalar vorticity is `Δψ`
-(`Orientation.scalarVorticity_rightAngleRotation_gradient`), and since `J` is an isometry,
-`‖∇u‖₂ = ‖D²ψ‖₂ = ‖Δψ‖₂`, with pointwise Hilbert–Schmidt norms
-(`integral_sq_hilbertSchmidtNorm_rightAngleRotation_comp_hessianOperator_eq_integral_laplacian_sq`).
-In particular `H¹_σ(E)` is not the zero space (`nontrivial_solenoidalW1p_two`).
+Let $`E` be an oriented plane, $`J` its rotation by a right angle and $`\psi` a compactly supported
+$`C^2` function. The field $`u = \nabla^{\perp}\psi = J \nabla\psi` with stream function $`\psi`
+belongs to $`W^{1,p}_{\sigma}(E)` for every $`1 \le p \le \infty`, and its weak derivative is
+$`J \circ D^2\psi`
+({forward (full := TauCeti.Examples.StreamFunction.exists_solenoidalW1p_rightAngleRotation_gradient)}`exists_solenoidalW1p_rightAngleRotation_gradient`).
+Its scalar vorticity is $`\Delta\psi`
+({name (scope := "TauCeti.Analysis.PDE.Incompressible.Vorticity.Basic")}`Orientation.scalarVorticity_rightAngleRotation_gradient`),
+and since $`J` is an isometry, $`\|\nabla u\|_2 = \|D^2\psi\|_2 = \|\Delta\psi\|_2`, with pointwise
+Hilbert–Schmidt norms
+({forward (full := TauCeti.Examples.StreamFunction.integral_sq_hilbertSchmidtNorm_rightAngleRotation_comp_hessianOperator_eq_integral_laplacian_sq)}`integral_sq_hilbertSchmidtNorm_rightAngleRotation_comp_hessianOperator_eq_integral_laplacian_sq`).
+In particular $`H^1_{\sigma}(E)` is not the zero space
+({forward (full := TauCeti.Examples.StreamFunction.nontrivial_solenoidalW1p_two)}`nontrivial_solenoidalW1p_two`).
 
 The last example applies the energy identity for Gelfand triples to
-`H¹_σ(E) ↪ L²_σ(E) ↪ (H¹_σ(E))*`, in every dimension.
+$`H^1_{\sigma}(E) \hookrightarrow L^2_{\sigma}(E) \hookrightarrow (H^1_{\sigma}(E))^*`, in every
+dimension.
 -/
 
 public section
@@ -46,8 +54,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 local notation "J" => (o.rightAngleRotation : E →L[ℝ] E)
 
-/-- **Stream functions.** For a compactly supported `C²` function `ψ` on an oriented plane, the
-field `J ∇ψ` belongs to `W^{1,p}_σ` for every `1 ≤ p ≤ ∞`, with weak derivative `J ∘ D²ψ`. -/
+/-- *Stream functions.* For a compactly supported $`C^2` function {lean}`ψ` on an oriented plane,
+the field $`J \nabla\psi` belongs to $`W^{1,p}_{\sigma}` for every $`1 \le p \le \infty`, with weak
+derivative $`J \circ D^2\psi`. -/
 theorem exists_solenoidalW1p_rightAngleRotation_gradient (p : ℝ≥0∞) [Fact (1 ≤ p)]
     (hψ : ContDiff ℝ 2 ψ) (hc : HasCompactSupport ψ) :
     ∃ u : SolenoidalW1p E p μ,
@@ -82,9 +91,9 @@ private theorem hilbertSchmidtNorm_rightAngleRotation_comp (A : E →L[ℝ] E) :
     (J ∘L A).hilbertSchmidtNorm = A.hilbertSchmidtNorm :=
   hilbertSchmidtNorm_isometry_comp _ (by simp) _
 
-/-- **The gradient energy of a stream-function field.** For a compactly supported `C²` function
-`ψ` on an oriented plane, the derivative `J ∘ D²ψ` of `u = J ∇ψ` satisfies
-`‖∇u‖²_{L²} = ‖Δψ‖²_{L²}`, with pointwise Hilbert–Schmidt norms. -/
+/-- *The gradient energy of a stream-function field.* For a compactly supported $`C^2` function
+{lean}`ψ` on an oriented plane, the derivative $`J \circ D^2\psi` of $`u = J \nabla\psi` satisfies
+$`\|\nabla u\|^2_{L^2} = \|\Delta\psi\|^2_{L^2}`, with pointwise Hilbert–Schmidt norms. -/
 theorem
     integral_sq_hilbertSchmidtNorm_rightAngleRotation_comp_hessianOperator_eq_integral_laplacian_sq
     (hψ : ContDiff ℝ 2 ψ) (hc : HasCompactSupport ψ) :
@@ -93,8 +102,8 @@ theorem
   exact hψ.integral_sq_hilbertSchmidtNorm_hessianOperator_eq_integral_laplacian_sq hc
 
 include o in
-/-- The space `H¹_σ` of an oriented plane contains a nonzero field: `J ∇ψ` for a smooth bump
-function `ψ`. -/
+/-- The space $`H^1_{\sigma}` of an oriented plane contains a nonzero field: $`J \nabla\psi` for a
+smooth bump function $`\psi`. -/
 theorem nontrivial_solenoidalW1p_two : Nontrivial (SolenoidalW1p E 2 μ) := by
   have : Nontrivial E := Module.nontrivial_of_finrank_pos (R := ℝ) (by
     rw [(Fact.out : Module.finrank ℝ E = 2)]; norm_num)

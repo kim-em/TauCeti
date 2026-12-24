@@ -12,20 +12,25 @@ public import TauCeti.RingTheory.CohenMacaulay.Localization
 public import TauCeti.RingTheory.KrullDimension.Module
 public import TauCeti.RingTheory.MvPolynomial.Ideal
 
+set_option doc.verso true
+
 /-!
 # Tests for Cohen–Macaulay schemes
 
 The spectrum of a field and the affine plane over a field are Cohen–Macaulay, being regular. The
-spectrum of an Artinian ring, such as the non-reduced and hence non-regular `k[ε] = k[X] ⧸ (X²)`,
-is Cohen–Macaulay because its local rings have dimension zero. The affine plane over such a ring
-is smooth over it, so it is again Cohen–Macaulay without being regular.
+spectrum of an Artinian ring, such as the non-reduced and hence non-regular
+$`k[\varepsilon] = k[X] / (X^2)`, is Cohen–Macaulay because its local rings have dimension zero. The
+affine plane over such a ring is smooth over it, so it is again Cohen–Macaulay without being
+regular.
 
-On the plane `Spec k[x, y]`, the coherent module of `k[x, y] ⧸ (x, y)` is Cohen–Macaulay: its
-support is the origin, of dimension `0`. The coherent module of `k[x, y] ⧸ (x², xy)` is not: its
-support is the line `x = 0`, of dimension `1`, but the origin is an embedded point, so the stalk
-there has depth `0`. Finally, the union `Spec k[x, y, z] ⧸ (xz, yz)` of a plane and a line meeting
-at the origin is not Cohen–Macaulay: at the origin, the dimension formula
-`ht P + ht (Q / P) = ht Q` of a Cohen–Macaulay local ring fails for the line `P`, as `0 + 1 < 2`.
+On the plane $`\operatorname{Spec} k[x, y]`, the coherent module of $`k[x, y] / (x, y)` is
+Cohen–Macaulay: its support is the origin, of dimension $`0`. The coherent module of
+$`k[x, y] / (x^2, xy)` is not: its support is the line $`x = 0`, of dimension $`1`, but the origin
+is an embedded point, so the stalk there has depth $`0`. Finally, the union
+$`\operatorname{Spec} k[x, y, z] / (xz, yz)` of a plane and a line meeting at the origin is not
+Cohen–Macaulay: at the origin, the dimension formula
+$`\operatorname{ht}(P) + \operatorname{ht}(Q / P) = \operatorname{ht}(Q)` of a Cohen–Macaulay local
+ring fails for the line $`P`, as $`0 + 1 < 2`.
 -/
 
 public section
@@ -34,11 +39,11 @@ namespace AlgebraicGeometry.Scheme
 
 universe u
 
-/-- *test_field*: the spectrum of a field is Cohen–Macaulay. -/
+/-- _test_field_: the spectrum of a field is Cohen–Macaulay. -/
 example (k : Type u) [Field k] : (Spec (CommRingCat.of k)).IsCohenMacaulay :=
   inferInstance
 
-/-- *test_affinePlane*: the affine plane `Spec k[x, y]` over a field is Cohen–Macaulay. -/
+/-- _test_affinePlane_: the affine plane `Spec k[x, y]` over a field is Cohen–Macaulay. -/
 example (k : Type u) [Field k] :
     (Spec (CommRingCat.of (MvPolynomial (Fin 2) k))).IsCohenMacaulay :=
   inferInstance
@@ -65,8 +70,8 @@ open MvPolynomial
 
 variable {k : Type u} [Field k]
 
-/-- On the plane `Spec k[x, y]`, the coherent module of `k[x, y] ⧸ (x, y)` is Cohen–Macaulay, of
-depth `0` with support a point. -/
+/-- On the plane $`\operatorname{Spec} k[x, y]`, the coherent module of $`k[x, y] / (x, y)` is
+Cohen–Macaulay, of depth $`0` with support a point. -/
 private theorem isCohenMacaulay_tilde_quotient_origin :
     (tilde (ModuleCat.of (CommRingCat.of (MvPolynomial (Fin 2) k))
       (MvPolynomial (Fin 2) k ⧸
@@ -91,9 +96,9 @@ private theorem isCohenMacaulay_tilde_quotient_origin :
       exact hp
     exact Module.isCohenMacaulay_of_subsingleton
 
-/-- On the plane `Spec k[x, y]`, the coherent module of `k[x, y] ⧸ (x², xy)` is not
-Cohen–Macaulay. Its stalk at the origin has depth `0`, since the origin is the annihilator of the
-class of `x`, but its support contains the line `x = 0`. -/
+/-- On the plane $`\operatorname{Spec} k[x, y]`, the coherent module of $`k[x, y] / (x^2, xy)` is
+not Cohen–Macaulay. Its stalk at the origin has depth $`0`, since the origin is the annihilator of
+the class of $`x`, but its support contains the line $`x = 0`. -/
 private theorem not_isCohenMacaulay_tilde_quotient_embedded :
     ¬ (tilde (ModuleCat.of (CommRingCat.of (MvPolynomial (Fin 2) k))
       (MvPolynomial (Fin 2) k ⧸
@@ -148,8 +153,9 @@ private theorem not_isCohenMacaulay_tilde_quotient_embedded :
     exact hsupp (hcm ▸ le_rfl)
 
 variable (k) in
-/-- *Scheme.Modules.IsCohenMacaulay.test_point_on_plane*: on the plane `Spec k[x, y]`, the coherent
-module of `k[x, y] ⧸ (x, y)` is Cohen–Macaulay, while that of `k[x, y] ⧸ (x², xy)` is not. -/
+/-- {forward}`AlgebraicGeometry.Scheme.Modules.IsCohenMacaulay.test_point_on_plane`: on the plane
+$`\operatorname{Spec} k[x, y]`, the coherent module of $`k[x, y] / (x, y)` is Cohen–Macaulay, while
+that of $`k[x, y] / (x^2, xy)` is not. -/
 theorem Modules.IsCohenMacaulay.test_point_on_plane :
     (tilde (ModuleCat.of (CommRingCat.of (MvPolynomial (Fin 2) k))
       (MvPolynomial (Fin 2) k ⧸
@@ -167,16 +173,16 @@ open MvPolynomial
 
 variable (k : Type u) [Field k]
 
-/-- The ring `k[x, y, z] ⧸ (xz, yz)` of a plane and a line meeting at a point. -/
+/-- The ring $`k[x, y, z] / (xz, yz)` of a plane and a line meeting at a point. -/
 private abbrev Cone :=
   MvPolynomial (Fin 3) k ⧸ Ideal.span {(X 0 * X 2 : MvPolynomial (Fin 3) k), X 1 * X 2}
 
-/-- The coordinate functions `x`, `y`, `z` on `k[x, y, z] ⧸ (xz, yz)`. -/
+/-- The coordinate functions $`x`, $`y`, $`z` on $`k[x, y, z] / (xz, yz)`. -/
 private noncomputable abbrev coneX (i : Fin 3) : Cone k := Ideal.Quotient.mk _ (X i)
 
 variable {k}
 
-/-- Evaluation of `k[x, y, z] ⧸ (xz, yz)` at a point `v` with `v₀ v₂ = v₁ v₂ = 0`. -/
+/-- Evaluation of $`k[x, y, z] / (xz, yz)` at a point {lean}`v` with $`v_0 v_2 = v_1 v_2 = 0`. -/
 private noncomputable def coneEval {S : Type u} [CommRing S] [Algebra k S] (v : Fin 3 → S)
     (h₀ : v 0 * v 2 = 0) (h₁ : v 1 * v 2 = 0) : Cone k →ₐ[k] S :=
   Ideal.Quotient.liftₐ _ (aeval v) fun a ha ↦ by
@@ -186,35 +192,38 @@ private noncomputable def coneEval {S : Type u} [CommRing S] [Algebra k S] (v : 
       simp [h₀, h₁]
     exact this ha
 
-/-- The evaluation at `v` sends the coordinate functions to the coordinates of `v`. -/
+/-- The evaluation at {lean}`v` sends the coordinate functions to the coordinates of {lean}`v`. -/
 private theorem coneEval_coneX {S : Type u} [CommRing S] [Algebra k S] (v : Fin 3 → S)
     (h₀ : v 0 * v 2 = 0) (h₁ : v 1 * v 2 = 0) (i : Fin 3) :
     coneEval v h₀ h₁ (coneX k i) = v i :=
   aeval_X v i
 
-/-- Two `k`-algebra maps out of `k[x, y, z] ⧸ (xz, yz)` agree when they agree on `x`, `y`, `z`. -/
+/-- Two {lean}`k`-algebra maps out of $`k[x, y, z] / (xz, yz)` agree when they agree on $`x`, $`y`,
+$`z`. -/
 private theorem cone_algHom_ext {S : Type u} [Semiring S] [Algebra k S] {f g : Cone k →ₐ[k] S}
     (h : ∀ i, f (coneX k i) = g (coneX k i)) : f = g :=
   Ideal.Quotient.algHom_ext _ (MvPolynomial.algHom_ext h)
 
-/-- If `h` factors as `g ∘ f`, then the kernel of `f` lies in the kernel of `h`. -/
+/-- If {lean}`h` factors as $`g \circ f`, then the kernel of {lean}`f` lies in the kernel of
+{lean}`h`. -/
 private theorem ker_le_ker_of_eq_comp {A S T : Type*} [CommRing A] [Semiring S] [Semiring T]
     [Algebra k A] [Algebra k S] [Algebra k T] {f : A →ₐ[k] S} {g : S →ₐ[k] T} {h : A →ₐ[k] T}
     (hgf : h = g.comp f) : RingHom.ker (f : A →+* S) ≤ RingHom.ker (h : A →+* T) :=
   hgf ▸ Ideal.ker_le_comap (K := RingHom.ker (g : S →+* T)) (f : A →+* S)
 
-/-- In `k[x, y, z] ⧸ (xz, yz)`, both `x` and `y` kill `z`. -/
+/-- In $`k[x, y, z] / (xz, yz)`, both $`x` and $`y` kill $`z`. -/
 private theorem coneX_mul_coneX_two {i : Fin 3} (hi : i = 0 ∨ i = 1) :
     coneX k i * coneX k 2 = 0 := by
   rw [← map_mul, Ideal.Quotient.eq_zero_iff_mem]
   rcases hi with rfl | rfl <;> exact Ideal.subset_span (by simp)
 
 variable (k) in
-/-- Evaluation of `k[x, y, z] ⧸ (xz, yz)` along the line `x = y = 0`. -/
+/-- Evaluation of $`k[x, y, z] / (xz, yz)` along the line $`x = y = 0`. -/
 private noncomputable abbrev coneLine : Cone k →ₐ[k] Polynomial k :=
   coneEval ![0, 0, Polynomial.X] (by simp) (by simp)
 
-/-- The line `P = (x, y)` is a minimal prime of `k[x, y, z] ⧸ (xz, yz)`: it kills `z ∉ P`. -/
+/-- The line $`P = (x, y)` is a minimal prime of $`k[x, y, z] / (xz, yz)`: it kills $`z \notin P`.
+-/
 private theorem height_ker_coneLine :
     (RingHom.ker (coneLine k : Cone k →+* Polynomial k)).height = 0 := by
   have : (RingHom.ker (coneLine k : Cone k →+* Polynomial k)).IsPrime := RingHom.ker_isPrime _
@@ -242,7 +251,7 @@ private theorem height_ker_coneLine :
     ⟨⟨inferInstance, bot_le⟩, fun q ⟨hq, _⟩ hqP a ha ↦
       (hq.mem_or_mem (hPz a ha ▸ q.zero_mem)).resolve_right fun hz ↦ hzP (hqP hz)⟩
 
-/-- A prime above the line `P` has height at most `dim k[z] = 1` in the quotient by `P`. -/
+/-- A prime above the line $`P` has height at most $`\dim k[z] = 1` in the quotient by $`P`. -/
 private theorem height_map_ker_coneLine_le_one (Q : Ideal (Cone k)) [Q.IsPrime]
     (hPQ : RingHom.ker (coneLine k : Cone k →+* Polynomial k) ≤ Q) :
     Ideal.height (R := Cone k ⧸ RingHom.ker (coneLine k : Cone k →+* Polynomial k))
@@ -259,7 +268,7 @@ private theorem height_map_ker_coneLine_le_one (Q : Ideal (Cone k)) [Q.IsPrime]
     Polynomial.ringKrullDim_of_isNoetherianRing, ringKrullDim_eq_zero_of_field, zero_add] at h
   exact_mod_cast h
 
-/-- *test_cone*: the union `Spec k[x, y, z] ⧸ (xz, yz)` of a plane and a line meeting at the
+/-- _test_cone_: the union `Spec k[x, y, z] ⧸ (xz, yz)` of a plane and a line meeting at the
 origin is not Cohen–Macaulay. In the Cohen–Macaulay local ring at the origin `Q`, the dimension
 formula would give `ht P + ht (Q / P) = ht Q` for the line `P = (x, y)`; but `P` is a minimal
 prime, `Q / P` is the origin of the line `k[z]`, of height at most `1`, and the chain

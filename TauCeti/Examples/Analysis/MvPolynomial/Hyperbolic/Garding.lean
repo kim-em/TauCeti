@@ -8,12 +8,14 @@ module
 public import TauCeti.Analysis.MvPolynomial.Hyperbolic.Garding
 public import TauCeti.Examples.Analysis.MvPolynomial.Hyperbolic
 
+set_option doc.verso true
+
 /-!
 # Checks for Gårding's theorem on the directions of hyperbolicity
 
-* `xy` on `ℝ²` is hyperbolic in the direction `(1, 2)`, a point of its cone `Γ(xy, (1, 1))`, and
-  its cone in that direction is again the open quadrant.
-* The open quadrant, the cone of `xy`, is convex.
+* $`xy` on $`\mathbb{R}^2` is hyperbolic in the direction $`(1, 2)`, a point of its cone
+  $`\Gamma(xy, (1, 1))`, and its cone in that direction is again the open quadrant.
+* The open quadrant, the cone of $`xy`, is convex.
 -/
 
 public section
@@ -22,7 +24,7 @@ open MvPolynomial Set
 
 namespace TauCeti.HyperbolicExamples
 
-/-- `(1, 2)` lies in the Gårding cone of `xy` in the direction `(1, 1)`. -/
+/-- $`(1, 2)` lies in the Gårding cone of $`xy` in the direction $`(1, 1)`. -/
 theorem one_two_mem_gardingCone_X_mul_X :
     ![(1 : ℝ), 2] ∈ gardingCone (X 0 * X 1 : MvPolynomial (Fin 2) ℝ) 1 := by
   rw [gardingCone_X_mul_X]

@@ -9,48 +9,57 @@ public import TauCeti.Algebra.AlgebraicGroup.DeligneTorus.MumfordTate.Comodule
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.StandardComodule
 public import TauCeti.Algebra.AlgebraicGroup.Representation.VectorStabilizer
 public import TauCeti.Algebra.Coalgebra.Comodule.Product
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Mumford–Tate group of the mixed-weight Hodge structure `ℚ(0) ⊕ ℚ(1)`
+# The Mumford–Tate group of the mixed-weight Hodge structure $`\mathbb{Q}(0) \oplus \mathbb{Q}(1)`
 
-The direct sum `ℚ(0) ⊕ ℚ(1)` of the trivial Hodge structure, of weight `0`, and the Tate
-structure, of weight `-2`, is not pure. In the basis `(e₀, e₁)` of the two summands, a real point
-`z ∈ ℂˣ` of the Deligne torus `S` acts by `diag(1, |z|²)`, so its Mumford–Tate group is the torus
-`{diag(1, t)} ≅ 𝔾ₘ` of `GL₂`. This file checks the parts of that description that the scalar
-clause of the Mumford–Tate API needs:
+The direct sum $`\mathbb{Q}(0) \oplus \mathbb{Q}(1)` of the trivial Hodge structure, of weight $`0`,
+and the Tate structure, of weight $`-2`, is not pure. In the basis $`(e_0, e_1)` of the two
+summands, a real point $`z \in \mathbb{C}^x` of the Deligne torus $`S` acts by
+$`\operatorname{diag}(1, |z|^2)`, so its Mumford–Tate group is the torus
+$`\{\operatorname{diag}(1, t)\} \cong \mathbb{G}_m` of $`\operatorname{GL}_2`. This file checks the
+parts of that description that the scalar clause of the Mumford–Tate API needs:
 
-* the Mumford–Tate group lies in `{diag(1, t)}`: the functions `X₀₁`, `X₁₀` and `X₀₀ - 1` on
-  `GL₂` lie in its ideal. The off-diagonal entries come from the endomorphism `diag(1, 0)` of the
-  representation; `X₀₀ - 1` comes from the vector `e₀`, which `S` fixes, so `MT` lies in the
-  stabilizer of `e₀`;
-* it is not trivial: `X₁₁ - 1` is not in its ideal, because `X₁₁` takes the value `|z|²` on the
-  points of `S`;
-* it contains no scalar matrix other than `1`: a point of `MT` with values in any commutative
-  `ℚ`-algebra that is a scalar matrix `t • 1` has `t = 1`.
+* the Mumford–Tate group lies in $`\{\operatorname{diag}(1, t)\}`: the functions $`X_{01}`,
+  $`X_{10}` and $`X_{00} - 1` on $`\operatorname{GL}_2` lie in its ideal. The off-diagonal entries
+  come from the endomorphism $`\operatorname{diag}(1, 0)` of the representation; $`X_{00} - 1` comes
+  from the vector $`e_0`, which $`S` fixes, so $`\operatorname{MT}` lies in the stabilizer of
+  $`e_0`;
+* it is not trivial: $`X_{11} - 1` is not in its ideal, because $`X_{11}` takes the value $`|z|^2`
+  on the points of $`S`;
+* it contains no scalar matrix other than $`1`: a point of $`\operatorname{MT}` with values in any
+  commutative $`\mathbb{Q}`-algebra that is a scalar matrix $`t \cdot 1` has $`t = 1`.
 
-So the scalar clause, that `MT(V)` contains the scalars `𝔾ₘ ⊆ GL(V)` when `V ≠ 0` is pure of
-weight `n ≠ 0`, needs purity: `ℚ(0) ⊕ ℚ(1)` has a summand of nonzero weight but is not pure, and
-its Mumford–Tate group meets the scalars only in `1`. Compare `MT(ℚ(1)) = 𝔾ₘ`,
-`TauCeti.DeligneTorus.mumfordTateHopfIdeal_tateComodule_eq_bot`.
+So the scalar clause, that $`\operatorname{MT}(V)` contains the scalars
+$`\mathbb{G}_m \subseteq \operatorname{GL}(V)` when $`V \ne 0` is pure of weight $`n \ne 0`, needs
+purity: $`\mathbb{Q}(0) \oplus \mathbb{Q}(1)` has a summand of nonzero weight but is not pure, and
+its Mumford–Tate group meets the scalars only in $`1`. Compare
+$`\operatorname{MT}(\mathbb{Q}(1)) = \mathbb{G}_m`,
+{name}`TauCeti.DeligneTorus.mumfordTateHopfIdeal_tateComodule_eq_bot`.
 
 ## Main declarations
 
-* `TauCeti.DeligneTorus.mixedTateComodule`: the representation `ℝ(0) × ℝ(1)` of `S`.
-* `TauCeti.DeligneTorus.coefficientMatrix_mixedTateComodule`: its coefficient matrix
-  `diag(1, Nm)`.
-* `TauCeti.DeligneTorus.genericMatrix_mem_mumfordTateHopfIdeal_mixedTateComodule_of_ne`,
-  `genericMatrix_zero_one_mem_mumfordTateHopfIdeal_mixedTateComodule`,
-  `genericMatrix_one_zero_mem_mumfordTateHopfIdeal_mixedTateComodule`,
-  `genericMatrix_zero_zero_sub_one_mem_mumfordTateHopfIdeal_mixedTateComodule`:
-  `MT ⊆ {diag(1, t)}`.
-* `genericMatrix_one_one_sub_one_notMem_mumfordTateHopfIdeal_mixedTateComodule`,
-  `mumfordTateHopfIdeal_mixedTateComodule_ne_augmentation`: `MT` is not trivial.
-* `TauCeti.DeligneTorus.eq_one_of_pointToGeneralLinear_eq_scalar_mixedTateComodule`: the only
-  scalar point of `MT` is `1`.
+* {forward}`TauCeti.DeligneTorus.mixedTateComodule`: the representation
+  $`\mathbb{R}(0) \times \mathbb{R}(1)` of $`S`.
+* {forward}`TauCeti.DeligneTorus.coefficientMatrix_mixedTateComodule`: its coefficient matrix
+  $`\operatorname{diag}(1, \operatorname{Nm})`.
+* {forward}`TauCeti.DeligneTorus.genericMatrix_mem_mumfordTateHopfIdeal_mixedTateComodule_of_ne`,
+  {forward (full := TauCeti.DeligneTorus.genericMatrix_zero_one_mem_mumfordTateHopfIdeal_mixedTateComodule)}`genericMatrix_zero_one_mem_mumfordTateHopfIdeal_mixedTateComodule`,
+  {forward (full := TauCeti.DeligneTorus.genericMatrix_one_zero_mem_mumfordTateHopfIdeal_mixedTateComodule)}`genericMatrix_one_zero_mem_mumfordTateHopfIdeal_mixedTateComodule`,
+  {forward (full := TauCeti.DeligneTorus.genericMatrix_zero_zero_sub_one_mem_mumfordTateHopfIdeal_mixedTateComodule)}`genericMatrix_zero_zero_sub_one_mem_mumfordTateHopfIdeal_mixedTateComodule`:
+  $`\operatorname{MT} \subseteq \{\operatorname{diag}(1, t)\}`.
+* {forward (full := TauCeti.DeligneTorus.genericMatrix_one_one_sub_one_notMem_mumfordTateHopfIdeal_mixedTateComodule)}`genericMatrix_one_one_sub_one_notMem_mumfordTateHopfIdeal_mixedTateComodule`,
+  {forward (full := TauCeti.DeligneTorus.mumfordTateHopfIdeal_mixedTateComodule_ne_augmentation)}`mumfordTateHopfIdeal_mixedTateComodule_ne_augmentation`:
+  $`\operatorname{MT}` is not trivial.
+* {forward}`TauCeti.DeligneTorus.eq_one_of_pointToGeneralLinear_eq_scalar_mixedTateComodule`: the
+  only scalar point of $`\operatorname{MT}` is $`1`.
 
 ## References
 
-* J. S. Milne, *Introduction to Shimura varieties*, §2, p. 31 (the aside after Definition 2.16).
+* J. S. Milne, _Introduction to Shimura varieties_, §2, p. 31 (the aside after Definition 2.16).
 -/
 
 public section
@@ -60,19 +69,20 @@ open scoped TensorProduct
 
 namespace TauCeti.DeligneTorus
 
-/-- `O(S)` as a `ℚ`-algebra through `ℝ`, the target of the rational coordinate maps. -/
+/-- $`O(S)` as a $`\mathbb{Q}`-algebra through $`\mathbb{R}`, the target of the rational coordinate
+maps. -/
 private noncomputable local instance : Algebra ℚ S := Algebra.compHom S (algebraMap ℚ ℝ)
 
-/-- **The representation `ℝ(0) × ℝ(1)` of the Deligne torus**, the real form of the mixed Hodge
-structure `ℚ(0) ⊕ ℚ(1)`: the product of the Tate comodules `ℝ(0)` (trivial) and `ℝ(1)` (on
-which a point acts by its norm). -/
+/-- *The representation $`\mathbb{R}(0) \times \mathbb{R}(1)` of the Deligne torus*, the real form
+of the mixed Hodge structure $`\mathbb{Q}(0) \oplus \mathbb{Q}(1)`: the product of the Tate
+comodules $`\mathbb{R}(0)` (trivial) and $`\mathbb{R}(1)` (on which a point acts by its norm). -/
 noncomputable abbrev mixedTateComodule : Comodule ℝ S (ℝ × ℝ) :=
   @Comodule.Prod ℝ _ S _ _ _ ℝ ℝ _ _ (tateComodule ℝ 0) _ _ (tateComodule ℝ 1)
 
 attribute [local instance] mixedTateComodule
 
-/-- **The coefficient matrix of `ℝ(0) × ℝ(1)`** in the basis of the two factors is
-`diag(1, Nm)`. -/
+/-- *The coefficient matrix of $`\mathbb{R}(0) \times \mathbb{R}(1)`* in the basis of the two
+factors is $`\operatorname{diag}(1, \operatorname{Nm})`. -/
 theorem coefficientMatrix_mixedTateComodule :
     Comodule.coefficientMatrix (C := S) (Module.Basis.finTwoProd ℝ) =
       !![1, 0; 0, ((normGroupLike : GroupLike ℝ S) : S)] := by
@@ -82,15 +92,17 @@ theorem coefficientMatrix_mixedTateComodule :
 
 local notation "h₀" => comoduleDeligneHom (M := ℝ × ℝ) (Module.Basis.finTwoProd ℝ)
 
-/-- The rational coordinate map of `ℝ(0) × ℝ(1)` sends the generic matrix to `diag(1, Nm)`. -/
+/-- The rational coordinate map of $`\mathbb{R}(0) \times \mathbb{R}(1)` sends the generic matrix to
+$`\operatorname{diag}(1, \operatorname{Nm})`. -/
 theorem rationalCoordinateMap_genericMatrix_mixedTateComodule (i j : Fin 2) :
     rationalCoordinateMap h₀ (genericMatrix ℚ 2 i j) =
       !![1, 0; 0, ((normGroupLike : GroupLike ℝ S) : S)] i j := by
   rw [rationalCoordinateMap_comoduleDeligneHom_genericMatrix, coefficientMatrix_mixedTateComodule]
 
-/-- **`MT(ℚ(0) ⊕ ℚ(1))` lies in the centralizer of `diag(1, 0)`**, because the projection onto the
-first summand is an endomorphism of the representation. So the off-diagonal entries lie in the
-Mumford–Tate ideal (`genericMatrix_mem_mumfordTateHopfIdeal_mixedTateComodule_of_ne`). -/
+/-- *$`\operatorname{MT}(\mathbb{Q}(0) \oplus \mathbb{Q}(1))` lies in the centralizer of
+$`\operatorname{diag}(1, 0)`*, because the projection onto the first summand is an endomorphism of
+the representation. So the off-diagonal entries lie in the Mumford–Tate ideal
+({forward}`genericMatrix_mem_mumfordTateHopfIdeal_mixedTateComodule_of_ne`). -/
 theorem centralizerHopfIdeal_le_mumfordTateHopfIdeal_mixedTateComodule :
     centralizerHopfIdeal (coordinateHopfAlgebra ℚ 2)
         ((cotangentDualMatrixEquiv (k := ℚ) (n := 2)).symm !![1, 0; 0, 0]) ≤
@@ -101,8 +113,9 @@ theorem centralizerHopfIdeal_le_mumfordTateHopfIdeal_mixedTateComodule :
   · ext i j
     fin_cases i <;> fin_cases j <;> simp [LinearMap.toMatrix_apply]
 
-/-- **The off-diagonal entries lie in the Mumford–Tate ideal of `ℚ(0) ⊕ ℚ(1)`**: for `i ≠ j`,
-the `(i, j)` entry of the commutator of the generic matrix with `diag(1, 0)` is `±Xᵢⱼ`. -/
+/-- *The off-diagonal entries lie in the Mumford–Tate ideal of
+$`\mathbb{Q}(0) \oplus \mathbb{Q}(1)`*: for $`i \ne j`, the $`(i, j)` entry of the commutator of the
+generic matrix with $`\operatorname{diag}(1, 0)` is $`\pm X_{ij}`. -/
 theorem genericMatrix_mem_mumfordTateHopfIdeal_mixedTateComodule_of_ne {i j : Fin 2}
     (hij : i ≠ j) : genericMatrix ℚ 2 i j ∈ mumfordTateHopfIdeal h₀ := by
   refine centralizerHopfIdeal_le_mumfordTateHopfIdeal_mixedTateComodule ?_
@@ -113,19 +126,19 @@ theorem genericMatrix_mem_mumfordTateHopfIdeal_mixedTateComodule_of_ne {i j : Fi
     (Matrix.commutator_entry_mem_centralizerIdeal (!![1, 0; 0, 0] : Matrix (Fin 2) (Fin 2) ℚ) i j)
   fin_cases i <;> fin_cases j <;> simp_all [Matrix.mul_apply]
 
-/-- **`X₀₁` lies in the Mumford–Tate ideal of `ℚ(0) ⊕ ℚ(1)`.** -/
+/-- *$`X_{01}` lies in the Mumford–Tate ideal of $`\mathbb{Q}(0) \oplus \mathbb{Q}(1)`.* -/
 theorem genericMatrix_zero_one_mem_mumfordTateHopfIdeal_mixedTateComodule :
     genericMatrix ℚ 2 0 1 ∈ mumfordTateHopfIdeal h₀ :=
   genericMatrix_mem_mumfordTateHopfIdeal_mixedTateComodule_of_ne zero_ne_one
 
-/-- **`X₁₀` lies in the Mumford–Tate ideal of `ℚ(0) ⊕ ℚ(1)`.** -/
+/-- *$`X_{10}` lies in the Mumford–Tate ideal of $`\mathbb{Q}(0) \oplus \mathbb{Q}(1)`.* -/
 theorem genericMatrix_one_zero_mem_mumfordTateHopfIdeal_mixedTateComodule :
     genericMatrix ℚ 2 1 0 ∈ mumfordTateHopfIdeal h₀ :=
   genericMatrix_mem_mumfordTateHopfIdeal_mixedTateComodule_of_ne one_ne_zero
 
-/-- **`MT(ℚ(0) ⊕ ℚ(1))` fixes the first basis vector**: the stabilizer of `e₀` in the standard
-representation of `GL₂` contains the Mumford–Tate group, because `S` acts trivially on the summand
-`ℚ(0)`. -/
+/-- *$`\operatorname{MT}(\mathbb{Q}(0) \oplus \mathbb{Q}(1))` fixes the first basis vector*: the
+stabilizer of $`e_0` in the standard representation of $`\operatorname{GL}_2` contains the
+Mumford–Tate group, because {name}`S` acts trivially on the summand $`\mathbb{Q}(0)`. -/
 theorem stabilizerHopfIdeal_le_mumfordTateHopfIdeal_mixedTateComodule :
     letI := standardComodule ℚ 2
     Comodule.stabilizerHopfIdeal ℚ (coordinateHopfAlgebra ℚ 2) (Pi.single 0 1 : Fin 2 → ℚ) ≤
@@ -133,9 +146,9 @@ theorem stabilizerHopfIdeal_le_mumfordTateHopfIdeal_mixedTateComodule :
   stabilizerHopfIdeal_le_mumfordTateHopfIdeal_comoduleDeligneHom _ _ <| by
     simp [Module.Basis.equivFun_symm_apply, Fin.sum_univ_two]
 
-/-- **`X₀₀ - 1` lies in the Mumford–Tate ideal of `ℚ(0) ⊕ ℚ(1)`.** With
-`genericMatrix_mem_mumfordTateHopfIdeal_mixedTateComodule_of_ne`, this puts the Mumford–Tate
-group inside `{diag(1, t)}`. -/
+/-- *$`X_{00} - 1` lies in the Mumford–Tate ideal of $`\mathbb{Q}(0) \oplus \mathbb{Q}(1)`.* With
+{name}`genericMatrix_mem_mumfordTateHopfIdeal_mixedTateComodule_of_ne`, this puts the Mumford–Tate
+group inside $`\{\operatorname{diag}(1, t)\}`. -/
 theorem genericMatrix_zero_zero_sub_one_mem_mumfordTateHopfIdeal_mixedTateComodule :
     genericMatrix ℚ 2 0 0 - 1 ∈ mumfordTateHopfIdeal h₀ := by
   let := standardComodule ℚ 2
@@ -145,8 +158,8 @@ theorem genericMatrix_zero_zero_sub_one_mem_mumfordTateHopfIdeal_mixedTateComodu
   rw [← Comodule.coefficientMatrix_apply, coefficientMatrix_basisFun] at this
   simpa using this
 
-/-- **`X₁₁ - 1` is not in the Mumford–Tate ideal of `ℚ(0) ⊕ ℚ(1)`**: it takes the value
-`Nm - 1 ≠ 0` on `S`. -/
+/-- *$`X_{11} - 1` is not in the Mumford–Tate ideal of $`\mathbb{Q}(0) \oplus \mathbb{Q}(1)`*: it
+takes the value $`\operatorname{Nm} - 1 \ne 0` on {name}`S`. -/
 theorem genericMatrix_one_one_sub_one_notMem_mumfordTateHopfIdeal_mixedTateComodule :
     genericMatrix ℚ 2 1 1 - 1 ∉ mumfordTateHopfIdeal h₀ := by
   intro hx
@@ -155,17 +168,17 @@ theorem genericMatrix_one_one_sub_one_notMem_mumfordTateHopfIdeal_mixedTateComod
     rationalCoordinateMap_genericMatrix_mixedTateComodule, sub_eq_zero] at this
   exact val_normGroupLike_ne_one (by simpa using this)
 
-/-- **The Mumford–Tate group of `ℚ(0) ⊕ ℚ(1)` is not trivial.** -/
+/-- *The Mumford–Tate group of $`\mathbb{Q}(0) \oplus \mathbb{Q}(1)` is not trivial.* -/
 theorem mumfordTateHopfIdeal_mixedTateComodule_ne_augmentation :
     mumfordTateHopfIdeal h₀ ≠ HopfIdeal.augmentation ℚ (coordinateHopfAlgebra ℚ 2) := by
   intro h
   refine genericMatrix_one_one_sub_one_notMem_mumfordTateHopfIdeal_mixedTateComodule ?_
   simp [h, HopfIdeal.mem_augmentation]
 
-/-- **The Mumford–Tate group of `ℚ(0) ⊕ ℚ(1)` meets the scalars only in `1`.** A point of `GL₂`
-with values in a commutative `ℚ`-algebra `A` that lies in the Mumford–Tate group and is a scalar
-matrix `t • 1` has `t = 1`. So the scalar clause for pure Hodge structures of nonzero weight
-fails for this mixed one. -/
+/-- *The Mumford–Tate group of $`\mathbb{Q}(0) \oplus \mathbb{Q}(1)` meets the scalars only in
+$`1`.* A point of $`\operatorname{GL}_2` with values in a commutative $`\mathbb{Q}`-algebra
+{lean}`A` that lies in the Mumford–Tate group and is a scalar matrix $`t \cdot 1` has $`t = 1`. So
+the scalar clause for pure Hodge structures of nonzero weight fails for this mixed one. -/
 theorem eq_one_of_pointToGeneralLinear_eq_scalar_mixedTateComodule {A : Type*} [CommRing A]
     [Algebra ℚ A] (g : WithConv (coordinateHopfAlgebra ℚ 2 →ₐ[ℚ] A))
     (hg : (mumfordTateHopfIdeal h₀).toIdeal ≤ RingHom.ker (g.ofConv : _ →+* A)) {t : A}

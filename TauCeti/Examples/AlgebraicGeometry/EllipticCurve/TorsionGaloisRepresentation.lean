@@ -13,27 +13,34 @@ import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
 import TauCeti.Algebra.Module.Torsion.Basic
 import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.TwoTorsion
 import TauCeti.FieldTheory.GaloisGroups.Cubic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Examples of the mod `n` Galois representation of an elliptic curve
+# Examples of the mod $`n` Galois representation of an elliptic curve
 
-Checks of `WeierstrassCurve.torsionGaloisRepresentation` over the algebraic closure `Qbar` of `ℚ`,
-on the curve `E : y² = x³ - 2`.
+Checks of {name}`WeierstrassCurve.torsionGaloisRepresentation` over the algebraic closure
+$`\mathrm{Qbar}` of $`\mathbb{Q}`, on the curve $`E : y^2 = x^3 - 2`.
 
-* The `1`-torsion is zero, the `0`-torsion is every point, and the `2`-torsion has four points and
-  rank two over `ZMod 2`.
-* On `E[2]` the module structure reads integers modulo `2`: `(3 : ZMod 2)` acts as the identity.
-* Fix a cube root `α` of `2` and a primitive cube root of unity `ζ`, and put `Pᵢ = (ζⁱ α, 0)`,
-  the three points of order two. There are automorphisms `σ, τ` of `Qbar` with `σ α = ζ α`,
-  `σ ζ = ζ`, `τ α = α` and `τ ζ = ζ²`. Then `σ P₀ = P₁ ≠ P₀` and `τ P₁ = P₂ ≠ P₁`, so the action is
-  nontrivial, and `(σ τ) P₀ = P₁` while `(τ σ) P₀ = P₂`: the representation is a monoid
-  homomorphism for the composition `σ τ = σ ∘ τ`, and reversing it gives a different answer.
+* The $`1`-torsion is zero, the $`0`-torsion is every point, and the $`2`-torsion has four points
+  and rank two over {lean}`ZMod 2`.
+* On $`E[2]` the module structure reads integers modulo $`2`: {lean}`(3 : ZMod 2)` acts as the
+  identity.
+* Fix a cube root $`\alpha` of $`2` and a primitive cube root of unity $`\zeta`, and put
+  $`P_i = (\zeta^i \alpha, 0)`, the three points of order two. There are automorphisms
+  $`\sigma, \tau` of $`\mathrm{Qbar}` with $`\sigma \alpha = \zeta \alpha`, $`\sigma \zeta = \zeta`,
+  $`\tau \alpha = \alpha` and $`\tau \zeta = \zeta^2`. Then $`\sigma P_0 = P_1 \ne P_0` and
+  $`\tau P_1 = P_2 \ne P_1`, so the action is nontrivial, and $`(\sigma \tau) P_0 = P_1` while
+  $`(\tau \sigma) P_0 = P_2`: the representation is a monoid homomorphism for the composition
+  $`\sigma \tau = \sigma \circ \tau`, and reversing it gives a different answer.
 
 ## Implementation notes
 
-The automorphisms are found without computing the degree of the splitting field: `τ` is any
-automorphism with `τ ζ = ζ²`, and `α` is chosen to be the cube root of `2` that `τ` fixes; `σ` is
-an automorphism with `σ α = ζ α`, composed with `τ` when it moves `ζ`.
+The automorphisms are found without computing the degree of the splitting field: $`\tau` is any
+automorphism with $`\tau \zeta = \zeta^2`, and $`\alpha` is chosen to be the cube root of $`2` that
+$`\tau` fixes; $`\sigma` is an automorphism with $`\sigma \alpha = \zeta \alpha`, composed with
+$`\tau` when it moves $`\zeta`.
 -/
 
 public section
@@ -47,10 +54,10 @@ namespace TauCeti.Examples.TorsionGaloisRepresentation
 /-- The algebraic closure of `ℚ`. -/
 local notation "Qbar" => AlgebraicClosure ℚ
 
-/-- The curve `y² = x³ - 2` over `ℚ`. -/
+/-- The curve $`y^2 = x^3 - 2` over $`\mathbb{Q}`. -/
 abbrev E : WeierstrassCurve ℚ := ⟨0, 0, 0, 0, -2⟩
 
-/-- The discriminant of `y² = x³ - 2` is `-1728`. -/
+/-- The discriminant of $`y^2 = x^3 - 2` is $`-1728`. -/
 theorem Δ_E : E.Δ = -1728 := by
   simp [Δ, b₂, b₄, b₆, b₈]
   norm_num
@@ -59,14 +66,16 @@ instance : E.IsElliptic := by
   rw [isElliptic_iff, Δ_E]
   exact IsUnit.mk0 _ (by norm_num)
 
-/-! ### Automorphisms of `Qbar` acting on the cube roots of `2` and of unity -/
+/-! ### Automorphisms of {lean}`Qbar` acting on the cube roots of $`2` and of unity -/
 
-/-- An automorphism of `Qbar` permutes the cube roots of `2`. -/
+/-- An automorphism of {lean}`Qbar` permutes the cube roots of $`2`. -/
 theorem map_pow_three_eq_two (σ : Gal(Qbar/ℚ)) {β : Qbar} (hβ : β ^ 3 = 2) : σ β ^ 3 = 2 := by
   rw [← map_pow, hβ, map_ofNat]
 
-/-- **The automorphisms of the check.** There are a cube root `α` of `2`, a primitive cube root of
-unity `ζ`, and automorphisms `σ, τ` of `Qbar` with `σ α = ζ α`, `σ ζ = ζ`, `τ α = α`, `τ ζ = ζ²`. -/
+/-- *The automorphisms of the check.* There are a cube root $`\alpha` of $`2`, a primitive cube root
+of unity $`\zeta`, and automorphisms $`\sigma, \tau` of {lean}`Qbar` with
+$`\sigma \alpha = \zeta \alpha`, $`\sigma \zeta = \zeta`, $`\tau \alpha = \alpha`,
+$`\tau \zeta = \zeta^2`. -/
 theorem exists_galois_data : ∃ (α ζ : Qbar) (σ τ : Gal(Qbar/ℚ)), α ^ 3 = 2 ∧ IsPrimitiveRoot ζ 3 ∧
     σ α = ζ * α ∧ σ ζ = ζ ∧ τ α = α ∧ τ ζ = ζ ^ 2 := by
   obtain ⟨ζ, hζ⟩ := HasEnoughRootsOfUnity.exists_isPrimitiveRoot Qbar 3
@@ -102,9 +111,9 @@ theorem exists_galois_data : ∃ (α ζ : Qbar) (σ τ : Gal(Qbar/ℚ)), α ^ 3 
     · simp only [AlgEquiv.mul_apply, hτζ, map_pow, ← hσj]
       linear_combination ζ * hζ3
 
-/-! ### The points of `E` -/
+/-! ### The points of {forward}`E` -/
 
-/-- A cube root `β` of `2` gives a nonsingular point `(β, 0)` of `E`. -/
+/-- A cube root {lean}`β` of $`2` gives a nonsingular point $`(\beta, 0)` of {name}`E`. -/
 theorem nonsingular {β : Qbar} (hβ : β ^ 3 = 2) : (E⁄Qbar).toAffine.Nonsingular β 0 := by
   rw [Affine.nonsingular_iff']
   refine ⟨?_, Or.inl ?_⟩
@@ -116,14 +125,14 @@ section Points
 
 variable [DecidableEq Qbar]
 
-/-- The `n`-torsion of `E` over `Qbar`. -/
+/-- The {lean}`n`-torsion of {name}`E` over {lean}`Qbar`. -/
 abbrev Tors (n : ℕ) : AddSubgroup (E⁄Qbar).toAffine.Point :=
   AddSubgroup.torsionBy (E⁄Qbar).toAffine.Point (n : ℤ)
 
-/-- The mod `n` representation of `E` over `Qbar`. -/
+/-- The mod {lean}`n` representation of {name}`E` over {lean}`Qbar`. -/
 abbrev ρ (n : ℕ) := E.torsionGaloisRepresentation Qbar n
 
-/-! ### Torsion at `n = 0, 1, 2` -/
+/-! ### Torsion at $`n = 0, 1, 2` -/
 
 /-- The `1`-torsion is zero. -/
 example (P : Tors 1) : P = 0 :=
@@ -148,17 +157,17 @@ example (n : ℕ) (a : ℤ) (P : Tors n) : (a : ZMod n) • P = a • P :=
 
 /-! ### The points of order two -/
 
-/-- The point `(β, 0)` of order two attached to a cube root `β` of `2`. -/
+/-- The point $`(\beta, 0)` of order two attached to a cube root {lean}`β` of $`2`. -/
 def pt {β : Qbar} (hβ : β ^ 3 = 2) : Tors 2 :=
   ⟨.some β 0 (nonsingular hβ), Affine.Point.some_mem_torsionBy_two _ (by
     rw [Affine.evalEval_polynomialY]
     simp)⟩
 
-/-- Distinct cube roots of `2` give distinct points of order two. -/
+/-- Distinct cube roots of $`2` give distinct points of order two. -/
 theorem pt_inj {β β' : Qbar} (hβ : β ^ 3 = 2) (hβ' : β' ^ 3 = 2) : pt hβ = pt hβ' ↔ β = β' := by
   simp [pt, Subtype.ext_iff]
 
-/-- The representation applies `σ` to the abscissa of `(β, 0)`. -/
+/-- The representation applies {lean}`σ` to the abscissa of $`(\beta, 0)`. -/
 theorem ρ_pt (σ : Gal(Qbar/ℚ)) {β : Qbar} (hβ : β ^ 3 = 2) :
     ρ 2 σ (pt hβ) = pt (map_pow_three_eq_two σ hβ) :=
   Subtype.ext <| by
@@ -167,8 +176,9 @@ theorem ρ_pt (σ : Gal(Qbar/ℚ)) {β : Qbar} (hβ : β ^ 3 = 2) :
 
 /-! ### The action on the points of order two -/
 
-/-- **Nontrivial action, and composition order.** With `Pᵢ = (ζⁱ α, 0)`: `σ P₀ = P₁ ≠ P₀`,
-`τ P₁ = P₂ ≠ P₁`, `(σ τ) P₀ = P₁` and `(τ σ) P₀ = P₂ ≠ P₁`. -/
+/-- *Nontrivial action, and composition order.* With $`P_i = (\zeta^i \alpha, 0)`:
+$`\sigma P_0 = P_1 \ne P_0`, $`\tau P_1 = P_2 \ne P_1`, $`(\sigma \tau) P_0 = P_1` and
+$`(\tau \sigma) P_0 = P_2 \ne P_1`. -/
 theorem action_on_two_torsion : ∃ (α ζ : Qbar) (hα : α ^ 3 = 2) (hα₁ : (ζ * α) ^ 3 = 2)
     (hα₂ : (ζ ^ 2 * α) ^ 3 = 2) (σ τ : Gal(Qbar/ℚ)),
     ρ 2 σ (pt hα) = pt hα₁ ∧ pt hα₁ ≠ pt hα ∧

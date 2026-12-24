@@ -11,31 +11,40 @@ public import Mathlib.Algebra.Field.ZMod
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 import Mathlib.Analysis.Complex.IsIntegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for normality under separably generated base change of the ground field
 
-`TauCeti.AlgebraicGeometry.isNormalScheme_pullback_of_isSeparablyGenerated` applies to every
-finite extension of `ℚ`, such as `ℚ(i)`, where the base change of `Spec ℚ(i)` is two reduced points,
-and to the purely transcendental extension `k(s)` of every field `k`, perfect or not, which is not
-algebraic, so that `Algebra.IsSeparable k k(s)` fails: the hypothesis is separable generation, not
-separability. Over `ℚ` the separable-generation hypothesis is found by instance search from the
-perfectness of the ground field; for `k(s)` it comes from the separating transcendence basis `{s}`
-(`TauCeti.instIsSeparablyGeneratedFractionRingPolynomial`). In particular, for the imperfect field
-`k = 𝔽_p(t)` and `W = Spec k[y]`, the base change `W_{k(s)} = Spec k(s)[y]` is normal.
+{name}`TauCeti.AlgebraicGeometry.isNormalScheme_pullback_of_isSeparablyGenerated` applies to every
+finite extension of $`\mathbb{Q}`, such as $`\mathbb{Q}(i)`, where the base change of
+$`\operatorname{Spec} \mathbb{Q}(i)` is two reduced points, and to the purely transcendental
+extension $`k(s)` of every field $`k`, perfect or not, which is not algebraic, so that
+{name}`Algebra.IsSeparable` $`k` $`k(s)` fails: the hypothesis is separable generation, not
+separability. Over $`\mathbb{Q}` the separable-generation hypothesis is found by instance search
+from the perfectness of the ground field; for $`k(s)` it comes from the separating transcendence
+basis $`\{s\}` ({name}`TauCeti.instIsSeparablyGeneratedFractionRingPolynomial`). In particular, for
+the imperfect field $`k = \mathbb{F}_p(t)` and $`W = \operatorname{Spec} k[y]`, the base change
+$`W_{k(s)} = \operatorname{Spec} k(s)[y]` is normal.
 
 The conclusion concerns the local rings and cannot be strengthened, nor the hypothesis dropped:
 
-* For `k'/k` containing an element `a ∉ k` with `a * a ∈ k`, such as `i` with `i² = -1`, the ring
-  `k' ⊗[k] k'` is not a domain (`(a ⊗ 1 - 1 ⊗ a)(a ⊗ 1 + 1 ⊗ a) = 0`), so the base change of
-  `Spec k'` along `k'` is not integral (`not_isIntegral_pullback_of_mul_self_mem_range`). For
-  `k' = ℚ(i)` it is normal but not integral (`isNormalScheme_pullback_rat_adjoin_I`,
-  `not_isIntegral_pullback_rat_adjoin_I`).
-* For `k` of characteristic `p` and `k'/k` containing an element `a ∉ k` with `a ^ p ∈ k` (such as
-  `k(t ^ (1 / p))` over `𝔽_p(t)`), `a ⊗ 1 - 1 ⊗ a` is a nonzero nilpotent of `k' ⊗[k] k'`, so the
-  base change of the normal scheme `Spec k'` along the inseparable `k'/k` is not reduced
-  (`not_isReduced_pullback_of_pow_char_mem_range`), hence not normal: separability cannot be
-  dropped.
+* For $`k'/k` containing an element $`a \notin k` with $`a \cdot a \in k`, such as $`i` with
+  $`i^2 = -1`, the ring $`k' \otimes_{k} k'` is not a domain
+  ($`(a \otimes 1 - 1 \otimes a)(a \otimes 1 + 1 \otimes a) = 0`), so the base change of
+  $`\operatorname{Spec} k'` along $`k'` is not integral
+  ({name (full := TauCeti.AlgebraicGeometry.not_isIntegral_pullback_of_mul_self_mem_range)}`not_isIntegral_pullback_of_mul_self_mem_range`).
+  For $`k' = \mathbb{Q}(i)` it is normal but not integral
+  ({forward (full := TauCeti.NormalBaseChangeExample.isNormalScheme_pullback_rat_adjoin_I)}`isNormalScheme_pullback_rat_adjoin_I`,
+  {forward (full := TauCeti.NormalBaseChangeExample.not_isIntegral_pullback_rat_adjoin_I)}`not_isIntegral_pullback_rat_adjoin_I`).
+* For $`k` of characteristic $`p` and $`k'/k` containing an element $`a \notin k` with $`a^p \in k`
+  (such as $`k(t^{1 / p})` over $`\mathbb{F}_p(t)`), $`a \otimes 1 - 1 \otimes a` is a nonzero
+  nilpotent of $`k' \otimes_{k} k'`, so the base change of the normal scheme
+  $`\operatorname{Spec} k'` along the inseparable $`k'/k` is not reduced
+  ({name (full := TauCeti.AlgebraicGeometry.not_isReduced_pullback_of_pow_char_mem_range)}`not_isReduced_pullback_of_pow_char_mem_range`),
+  hence not normal: separability cannot be dropped.
 -/
 
 public section
@@ -79,26 +88,28 @@ section GaussianRationals
 
 open IntermediateField
 
-/-- `ℚ(i)` is a finite extension of `ℚ`. -/
+/-- $`\mathbb{Q}(i)` is a finite extension of $`\mathbb{Q}`. -/
 instance instFiniteDimensionalRatAdjoinI : FiniteDimensional ℚ ℚ⟮Complex.I⟯ :=
   adjoin.finiteDimensional (Complex.isIntegral_I ℚ)
 
-/-- The generator `i` of `ℚ(i)` is not rational. -/
+/-- The generator $`i` of $`\mathbb{Q}(i)` is not rational. -/
 theorem gen_rat_adjoin_I_notMem_range_algebraMap :
     (AdjoinSimple.gen ℚ Complex.I) ∉ Set.range (algebraMap ℚ ℚ⟮Complex.I⟯) := by
   rintro ⟨q, hq⟩
   have := congrArg (fun x : ℚ⟮Complex.I⟯ ↦ ((x : ℂ)).im) hq
   simp at this
 
-/-- **Check.** Base change of `Spec ℚ(i)` along `ℚ(i) / ℚ` is normal. -/
+/-- *Check.* Base change of $`\operatorname{Spec} \mathbb{Q}(i)` along $`\mathbb{Q}(i) / \mathbb{Q}`
+is normal. -/
 theorem isNormalScheme_pullback_rat_adjoin_I :
     IsNormalScheme (pullback (Spec.map (CommRingCat.ofHom (algebraMap ℚ ℚ⟮Complex.I⟯)))
       (Spec.map (CommRingCat.ofHom (algebraMap ℚ ℚ⟮Complex.I⟯)))) :=
   isNormalScheme_pullback_of_isSeparablyGenerated _
 
-/-- **Check.** Base change of `Spec ℚ(i)` along `ℚ(i) / ℚ`, which is `Spec (ℚ(i) × ℚ(i))`, is not
-integral: the conclusion of `isNormalScheme_pullback_of_isSeparablyGenerated` concerns the local
-rings and cannot be strengthened to integrality. -/
+/-- *Check.* Base change of $`\operatorname{Spec} \mathbb{Q}(i)` along
+$`\mathbb{Q}(i) / \mathbb{Q}`, which is $`\operatorname{Spec} (\mathbb{Q}(i) \times \mathbb{Q}(i))`,
+is not integral: the conclusion of {name}`isNormalScheme_pullback_of_isSeparablyGenerated` concerns
+the local rings and cannot be strengthened to integrality. -/
 theorem not_isIntegral_pullback_rat_adjoin_I :
     ¬ IsIntegral (pullback (Spec.map (CommRingCat.ofHom (algebraMap ℚ ℚ⟮Complex.I⟯)))
       (Spec.map (CommRingCat.ofHom (algebraMap ℚ ℚ⟮Complex.I⟯)))) :=

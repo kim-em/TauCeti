@@ -6,26 +6,36 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Matrix.Polar.FinTwo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Examples of the closed-form polar decomposition of `SL(2, 𝕜)`
+# Examples of the closed-form polar decomposition of $`\operatorname{SL}(2, \mathbb{k})`
 
-Two computations with the explicit polar factors of `TauCeti.Analysis.Matrix.Polar.FinTwo`, where
-`√(g gᴴ) = (g gᴴ + 1) / √(tr (g gᴴ) + 2)` and the unitary factor is
-`U = (g + (g⁻¹)ᴴ) / √(tr (g gᴴ) + 2)`.
+Two computations with the explicit polar factors of {module}`TauCeti.Analysis.Matrix.Polar.FinTwo`,
+where $`\sqrt{g g^H} = (g g^H + 1) / \sqrt{\operatorname{tr}(g g^H) + 2}` and the unitary factor is
+$`U = (g + (g^{-1})^H) / \sqrt{\operatorname{tr}(g g^H) + 2}`.
 
-* **A positive diagonal matrix (`sqrt_mul_star_diagTwoHalf`, `coe_polarRetraction_diagTwoHalf`).**
-  For `g = diag(2, 1/2)`, `g gᴴ = diag(4, 1/4)` has trace `17/4`, so `√(tr (g gᴴ) + 2) = 5/2`, and
-  `√(g gᴴ) = (diag(4, 1/4) + 1) / (5/2) = diag(2, 1/2) = g`, with `(√(g gᴴ)) ^ 2 = g gᴴ` and
-  `det √(g gᴴ) = 1`. Accordingly `g + (g⁻¹)ᴴ = diag(5/2, 5/2)` and the unitary factor is `1`.
-* **A shear (`coe_polarRetraction_shear`).** For `g = [[1, 1], [0, 1]]`, the trace of `g gᴴ` is `3`
-  and `g + (g⁻¹)ᴴ = [[2, 1], [-1, 2]]`, so the unitary factor is the rotation
-  `[[2, 1], [-1, 2]] / √5`, not the identity, although `g` is unipotent.
-* **The identity and `-g = (-U) P`.** At `g = 1`, `P = (1 + 1) / √(tr 1 + 2) = 1`, and the
-  normalized-segment deformation `Matrix.SpecialLinearGroup.polarSegmentHomotopy` fixes `1` at
-  every time. The unitary factor changes sign with `g`, so `-g = (-U) P`.
-* **The right positive factor of `diag(2, 1/2)`.** `H = gᴴ g = diag(4, 1/4)`, so
-  `P = √H = diag(2, 1/2)`, with `P² = H` and `det P = 1`.
+* *A positive diagonal matrix*
+  ({forward (full := TauCeti.PolarFinTwoExample.sqrt_mul_star_diagTwoHalf)}`sqrt_mul_star_diagTwoHalf`,
+  {forward (full := TauCeti.PolarFinTwoExample.coe_polarRetraction_diagTwoHalf)}`coe_polarRetraction_diagTwoHalf`).
+  For $`g = \operatorname{diag}(2, 1/2)`, $`g g^H = \operatorname{diag}(4, 1/4)` has trace $`17/4`,
+  so $`\sqrt{\operatorname{tr}(g g^H) + 2} = 5/2`, and
+  $`\sqrt{g g^H} = (\operatorname{diag}(4, 1/4) + 1) / (5/2) = \operatorname{diag}(2, 1/2) = g`,
+  with $`(\sqrt{g g^H})^2 = g g^H` and $`\det \sqrt{g g^H} = 1`. Accordingly
+  $`g + (g^{-1})^H = \operatorname{diag}(5/2, 5/2)` and the unitary factor is $`1`.
+* *A shear*
+  ({forward (full := TauCeti.PolarFinTwoExample.coe_polarRetraction_shear)}`coe_polarRetraction_shear`).
+  For $`g = [[1, 1], [0, 1]]`, the trace of $`g g^H` is $`3` and
+  $`g + (g^{-1})^H = [[2, 1], [-1, 2]]`, so the unitary factor is the rotation
+  $`[[2, 1], [-1, 2]] / \sqrt{5}`, not the identity, although $`g` is unipotent.
+* *The identity and $`-g = (-U) P`.* At $`g = 1`, $`P = (1 + 1) / \sqrt{tr 1 + 2} = 1`, and the
+  normalized-segment deformation {name}`Matrix.SpecialLinearGroup.polarSegmentHomotopy` fixes $`1`
+  at every time. The unitary factor changes sign with $`g`, so $`-g = (-U) P`.
+* *The right positive factor of $`\operatorname{diag}(2, 1/2)`.*
+  $`H = g^H g = \operatorname{diag}(4, 1/4)`, so $`P = \sqrt{H} = \operatorname{diag}(2, 1/2)`, with
+  $`P^2 = H` and $`\det P = 1`.
 -/
 
 public section
@@ -40,7 +50,8 @@ namespace TauCeti.PolarFinTwoExample
 variable {𝕜 : Type*} [RCLike 𝕜]
 
 variable (𝕜) in
-/-- The positive diagonal matrix `diag(2, 1/2)` of `SL(2, 𝕜)`. -/
+/-- The positive diagonal matrix $`\operatorname{diag}(2, 1/2)` of
+$`\operatorname{SL}(2, \mathbb{k})`. -/
 def diagTwoHalf : SpecialLinearGroup (Fin 2) 𝕜 :=
   ⟨!![2, 0; 0, 1 / 2], by simp [det_fin_two_of]⟩
 
@@ -50,7 +61,7 @@ theorem coe_diagTwoHalf :
   (rfl)
 
 variable (𝕜) in
-/-- The shear `[[1, 1], [0, 1]]` of `SL(2, 𝕜)`. -/
+/-- The shear $`[[1, 1], [0, 1]]` of $`\operatorname{SL}(2, \mathbb{k})`. -/
 def shear : SpecialLinearGroup (Fin 2) 𝕜 :=
   ⟨!![1, 1; 0, 1], by simp [det_fin_two_of]⟩
 
@@ -58,7 +69,8 @@ def shear : SpecialLinearGroup (Fin 2) 𝕜 :=
 theorem coe_shear : (shear 𝕜 : Matrix (Fin 2) (Fin 2) 𝕜) = !![1, 1; 0, 1] :=
   (rfl)
 
-/-- `diag(2, 1/2)` times its conjugate transpose is `diag(4, 1/4)`. -/
+/-- $`\operatorname{diag}(2, 1/2)` times its conjugate transpose is $`\operatorname{diag}(4, 1/4)`.
+-/
 theorem diagTwoHalf_mul_star :
     (diagTwoHalf 𝕜 : Matrix (Fin 2) (Fin 2) 𝕜) * star (diagTwoHalf 𝕜 : Matrix (Fin 2) (Fin 2) 𝕜) =
       !![4, 0; 0, 1 / 4] := by
@@ -67,7 +79,7 @@ theorem diagTwoHalf_mul_star :
   rw [Matrix.mul_apply, Fin.sum_univ_two]
   fin_cases i <;> fin_cases j <;> norm_num
 
-/-- `√(tr (g gᴴ) + 2) = 5/2` for `g = diag(2, 1/2)`. -/
+/-- $`\sqrt{\operatorname{tr}(g g^H) + 2} = 5/2` for $`g = \operatorname{diag}(2, 1/2)`. -/
 theorem sqrt_trace_diagTwoHalf_add_two :
     √(RCLike.re ((diagTwoHalf 𝕜 : Matrix (Fin 2) (Fin 2) 𝕜) *
       star (diagTwoHalf 𝕜 : Matrix (Fin 2) (Fin 2) 𝕜)).trace + 2) = 5 / 2 := by
@@ -77,7 +89,8 @@ theorem sqrt_trace_diagTwoHalf_add_two :
     (by norm_num)]
   norm_num
 
-/-- **The positive factor of `diag(2, 1/2)`** is the matrix itself: `√(g gᴴ) = g`. -/
+/-- *The positive factor of $`\operatorname{diag}(2, 1/2)`* is the matrix itself:
+$`\sqrt{g g^H} = g`. -/
 theorem sqrt_mul_star_diagTwoHalf :
     CFC.sqrt ((diagTwoHalf 𝕜 : Matrix (Fin 2) (Fin 2) 𝕜) *
       star (diagTwoHalf 𝕜 : Matrix (Fin 2) (Fin 2) 𝕜)) = !![2, 0; 0, 1 / 2] := by
@@ -87,8 +100,8 @@ theorem sqrt_mul_star_diagTwoHalf :
   fin_cases i <;> fin_cases j <;> norm_num [RCLike.real_smul_eq_coe_mul,
     RCLike.algebraMap_eq_ofReal, RCLike.ofReal_ofNat]
 
-/-- **The unitary factor of `diag(2, 1/2)`** is `1`, computed from the explicit formula:
-`(g + (g⁻¹)ᴴ) / (5/2) = diag(5/2, 5/2) / (5/2)`. -/
+/-- *The unitary factor of $`\operatorname{diag}(2, 1/2)`* is $`1`, computed from the explicit
+formula: $`(g + (g^{-1})^H) / (5/2) = \operatorname{diag}(5/2, 5/2) / (5/2)`. -/
 theorem coe_polarRetraction_diagTwoHalf :
     (SpecialLinearGroup.polarRetraction (Fin 2) 𝕜 (diagTwoHalf 𝕜) :
       Matrix (Fin 2) (Fin 2) 𝕜) = 1 := by
@@ -98,7 +111,7 @@ theorem coe_polarRetraction_diagTwoHalf :
   fin_cases i <;> fin_cases j <;> norm_num [RCLike.real_smul_eq_coe_mul,
     RCLike.algebraMap_eq_ofReal, RCLike.ofReal_ofNat]
 
-/-- The shear `[[1, 1], [0, 1]]` times its conjugate transpose is `[[2, 1], [1, 1]]`. -/
+/-- The shear $`[[1, 1], [0, 1]]` times its conjugate transpose is $`[[2, 1], [1, 1]]`. -/
 theorem shear_mul_star :
     (shear 𝕜 : Matrix (Fin 2) (Fin 2) 𝕜) * star (shear 𝕜 : Matrix (Fin 2) (Fin 2) 𝕜) =
       !![2, 1; 1, 1] := by
@@ -107,14 +120,15 @@ theorem shear_mul_star :
   rw [Matrix.mul_apply, Fin.sum_univ_two]
   fin_cases i <;> fin_cases j <;> norm_num
 
-/-- `tr (g gᴴ) + 2 = 5` for the shear `g = [[1, 1], [0, 1]]`. -/
+/-- $`\operatorname{tr}(g g^H) + 2 = 5` for the shear $`g = [[1, 1], [0, 1]]`. -/
 theorem trace_shear_mul_star :
     RCLike.re ((shear 𝕜 : Matrix (Fin 2) (Fin 2) 𝕜) *
       star (shear 𝕜 : Matrix (Fin 2) (Fin 2) 𝕜)).trace + 2 = 5 := by
   rw [shear_mul_star, trace_fin_two_of]
   norm_num
 
-/-- **The unitary factor of the shear** `[[1, 1], [0, 1]]` is the rotation `[[2, 1], [-1, 2]] / √5`.
+/-- *The unitary factor of the shear* $`[[1, 1], [0, 1]]` is the rotation
+$`[[2, 1], [-1, 2]] / \sqrt{5}`.
 -/
 theorem coe_polarRetraction_shear :
     (SpecialLinearGroup.polarRetraction (Fin 2) 𝕜 (shear 𝕜) : Matrix (Fin 2) (Fin 2) 𝕜) =
@@ -125,7 +139,7 @@ theorem coe_polarRetraction_shear :
   ext i j
   fin_cases i <;> fin_cases j <;> norm_num
 
-/-! ### The identity and `-g = (-U) P` -/
+/-! ## The identity and $`-g = (-U) P` -/
 
 example : (√(RCLike.re (1 : Matrix (Fin 2) (Fin 2) ℂ).trace + 2))⁻¹ •
     ((1 : Matrix (Fin 2) (Fin 2) ℂ) + 1) = 1 := by
@@ -141,9 +155,9 @@ example (g : SpecialLinearGroup (Fin 2) ℂ) :
       -(SpecialLinearGroup.polarRetraction (Fin 2) ℂ g : Matrix (Fin 2) (Fin 2) ℂ) :=
   SpecialLinearGroup.coe_polarRetraction_neg g
 
-/-! ### The right positive factor of `diag(2, 1/2)` -/
+/-! ### The right positive factor of $`\operatorname{diag}(2, 1/2)` -/
 
-/-- For `g = diag(2, 1/2)`, `H = gᴴ g = diag(4, 1/4)`. -/
+/-- For $`g = \operatorname{diag}(2, 1/2)`, $`H = g^H g = \operatorname{diag}(4, 1/4)`. -/
 theorem star_mul_diagTwoHalf :
     star (diagTwoHalf 𝕜 : Matrix (Fin 2) (Fin 2) 𝕜) * (diagTwoHalf 𝕜 : Matrix (Fin 2) (Fin 2) 𝕜) =
       !![4, 0; 0, 1 / 4] := by
@@ -152,7 +166,8 @@ theorem star_mul_diagTwoHalf :
   rw [Matrix.mul_apply, Fin.sum_univ_two]
   fin_cases i <;> fin_cases j <;> norm_num
 
-/-- **The right positive factor of `diag(2, 1/2)`**: `P = √(gᴴ g) = diag(2, 1/2)`. -/
+/-- *The right positive factor of $`\operatorname{diag}(2, 1/2)`*:
+$`P = \sqrt{g^H g} = \operatorname{diag}(2, 1/2)`. -/
 theorem sqrt_star_mul_diagTwoHalf :
     CFC.sqrt (star (diagTwoHalf 𝕜 : Matrix (Fin 2) (Fin 2) 𝕜) *
       (diagTwoHalf 𝕜 : Matrix (Fin 2) (Fin 2) 𝕜)) = !![2, 0; 0, 1 / 2] := by

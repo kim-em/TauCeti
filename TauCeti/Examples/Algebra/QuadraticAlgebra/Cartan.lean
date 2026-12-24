@@ -11,21 +11,26 @@ import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Card
 import Mathlib.NumberTheory.Padics.PadicIntegers
 import TauCeti.LinearAlgebra.Matrix.Commute
 import TauCeti.Algebra.QuadraticAlgebra.Split
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orders and normalizers of Cartan subgroups over small rings
 
-Over `𝔽₅`, the split algebra `ω² = ω`, the ramified algebra `ω² = 0` and the field `ω² = 2` give
-Cartan subgroups of orders `16`, `20` and `24`, strictly increasing: `(p - 1)² < p(p - 1) < p² - 1`.
-Over `𝔽₂` the same three algebras (with `ω² = 1 + ω` for the field) give orders `1`, `2` and `3`.
-In characteristic two the involution `!![1, b; 0, -1]` is still not the identity when `b = 1`:
-the extended split Cartan subgroup over `𝔽₂` has order `2` although the Cartan subgroup is
-trivial, and the extended Cartan subgroup of the field `𝔽₄` over `𝔽₂` is all of `GL₂(𝔽₂)`.
+Over $`\mathbb{F}_5`, the split algebra $`\omega^2 = \omega`, the ramified algebra $`\omega^2 = 0`
+and the field $`\omega^2 = 2` give Cartan subgroups of orders $`16`, $`20` and $`24`, strictly
+increasing: $`(p - 1)^2 < p(p - 1) < p^2 - 1`. Over $`\mathbb{F}_2` the same three algebras (with
+$`\omega^2 = 1 + \omega` for the field) give orders $`1`, $`2` and $`3`. In characteristic two the
+involution {forward_lean}`!![1, b; 0, -1]` is still not the identity when $`b = 1`: the extended
+split Cartan subgroup over $`\mathbb{F}_2` has order $`2` although the Cartan subgroup is trivial,
+and the extended Cartan subgroup of the field $`\mathbb{F}_4` over $`\mathbb{F}_2` is all of
+$`\operatorname{GL}_2(\mathbb{F}_2)`.
 
-The normalizer of the split Cartan subgroup is the extended Cartan subgroup over `ℤ₂`, a local
-domain, although over its residue field `𝔽₂` the split Cartan subgroup is trivial and normalized by
-everything. Over `ℤ/4`, which is not a domain, the involution `!![3, 2; 2, 3]` centralizes the split
-Cartan subgroup without lying in the extended one.
+The normalizer of the split Cartan subgroup is the extended Cartan subgroup over $`\mathbb{Z}_2`, a
+local domain, although over its residue field $`\mathbb{F}_2` the split Cartan subgroup is trivial
+and normalized by everything. Over $`\mathbb{Z}/4`, which is not a domain, the involution
+{lean}`!![3, 2; 2, 3]` centralizes the split Cartan subgroup without lying in the extended one.
 -/
 
 public noncomputable section
@@ -93,7 +98,7 @@ example : Subgroup.normalizer (cartan (0 : ZMod 2) 1 : Set (GL (Fin 2) (ZMod 2))
   rw [h, Subgroup.normalizer_eq_top_iff]
   exact Subgroup.normal_bot
 
-/-- The involution `!![3, 2; 2, 3]` of `GL₂(ℤ/4)`. -/
+/-- The involution {lean}`!![3, 2; 2, 3]` of $`\operatorname{GL}_2(\mathbb{Z}/4)`. -/
 private def involutionZModFour : GL (Fin 2) (ZMod 4) :=
   ⟨!![3, 2; 2, 3], !![3, 2; 2, 3], by decide, by decide⟩
 
@@ -131,12 +136,13 @@ example :
     revert h1
     decide
 
-/-! Over `ℤ/pʳ` the order is read off from the reduction modulo `p`. Modulo `25`, the algebra
-`ω² = 2`, whose reduction modulo `5` is the field `𝔽₂₅`, the split algebra `ω² = ω` and the
-ramified algebra `ω² = 0` give Cartan subgroups of orders `25 · 24 = 600`, `φ(25)² = 400` and
-`φ(25) · 25 = 500`; over `ℤ/8` the algebra `ω² = 1 + ω`, unramified at `2`, gives `2⁴ · 3 = 48`.
-The extended non-split Cartan subgroup of `GL₂(𝔽₁₃)` has order `2 · (13² - 1) = 336`, and so
-index `26208 / 336 = 78`. -/
+/-! Over $`\mathbb{Z}/p^r` the order is read off from the reduction modulo $`p`. Modulo $`25`, the
+algebra $`\omega^2 = 2`, whose reduction modulo $`5` is the field $`\mathbb{F}_{25}`, the split
+algebra $`\omega^2 = \omega` and the ramified algebra $`\omega^2 = 0` give Cartan subgroups of
+orders $`25 \cdot 24 = 600`, $`\varphi(25)^2 = 400` and $`\varphi(25) \cdot 25 = 500`; over
+$`\mathbb{Z}/8` the algebra $`\omega^2 = 1 + \omega`, unramified at $`2`, gives $`2^4 \cdot 3 = 48`.
+The extended non-split Cartan subgroup of $`\operatorname{GL}_2(\mathbb{F}_{13})` has order
+$`2 \cdot (13^2 - 1) = 336`, and so index $`26208 / 336 = 78`. -/
 
 example : Nat.card (cartan (2 : ZMod (5 ^ 2)) 0) = 600 :=
   natCard_cartan_zmod_prime_pow_of_no_root two_ne_zero (by simp only [map_ofNat, map_zero]; decide)

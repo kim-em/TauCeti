@@ -9,21 +9,25 @@ public import Mathlib.Analysis.SpecialFunctions.Exp
 public import TauCeti.Analysis.ODE.OneStep.Consistency
 import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
 
+set_option doc.verso true
+
 /-!
 # Checks for consistency implies convergence
 
-These examples test the hypotheses of `TauCeti.exists_forall_norm_sub_oneStepSeq_le_of_consistent`.
+These examples test the hypotheses of
+{name}`TauCeti.exists_forall_norm_sub_oneStepSeq_le_of_consistent`.
 
-* For a jointly continuous field `f` that is Lipschitz in the state, the increment
-  `Φ t u s = f t u + s • v` with a fixed vector `v` is consistent, so its numerical solutions
-  converge.
-* Consistency is needed: on `ℝ`, the increment `Φ t u s = 2 u` is jointly continuous and
-  `2`-Lipschitz in `u`, and `y = exp` solves `y' = y`, but `Φ t u 0 = 2 u ≠ u`. On the uniform mesh
-  of `[0, 1]` with `N` steps the numerical solution started at `1` ends at `(1 + 2 / N) ^ N`, which
-  tends to `e²` and not to `e`, so the error at the last node stays above `1`.
-* Continuity in the step is needed: `Φ t u s = u` for `s = 0` and `2 u` for `s ≠ 0` is consistent
-  with `y' = y` and `2`-Lipschitz in `u`, and on meshes with positive steps its numerical solution
-  is that of the previous check.
+* For a jointly continuous field $`f` that is Lipschitz in the state, the increment
+  $`\Phi t u s = f t u + s \cdot v` with a fixed vector $`v` is consistent, so its numerical
+  solutions converge.
+* Consistency is needed: on $`\mathbb{R}`, the increment $`\Phi t u s = 2 u` is jointly continuous
+  and $`2`-Lipschitz in $`u`, and $`y = \exp` solves $`y' = y`, but $`\Phi t u 0 = 2 u \ne u`. On
+  the uniform mesh of $`[0, 1]` with $`N` steps the numerical solution started at $`1` ends at
+  $`(1 + 2 / N)^N`, which tends to $`e^2` and not to $`e`, so the error at the last node stays above
+  $`1`.
+* Continuity in the step is needed: $`\Phi t u s = u` for $`s = 0` and $`2 u` for $`s \ne 0` is
+  consistent with $`y' = y` and $`2`-Lipschitz in $`u`, and on meshes with positive steps its
+  numerical solution is that of the previous check.
 -/
 
 public section
@@ -33,11 +37,11 @@ namespace TauCeti.Examples.OneStep
 open TauCeti Filter Real Set Topology
 open scoped NNReal
 
-/-! ### A consistent perturbation of the Euler method -/
+/-! ## A consistent perturbation of the Euler method -/
 
-/-- For a jointly continuous field `f` that is `L`-Lipschitz in the state, the one-step method with
-increment `f t u + s • v`, for a fixed vector `v`, converges along every solution `y` on
-`[a, b]`. -/
+/-- For a jointly continuous field {lean}`f` that is {lean}`L`-Lipschitz in the state, the one-step
+method with increment $`f t u + s \cdot v`, for a fixed vector {lean}`v`, converges along every
+solution {lean}`y` on $`[a, b]`. -/
 theorem exists_forall_norm_sub_oneStepSeq_add_smul_le {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {f : ℝ → E → E} {y : ℝ → E} {a b : ℝ} {L : ℝ≥0} (v : E)
     (hf : Continuous fun q : ℝ × E ↦ f q.1 q.2) (hL : ∀ t, LipschitzWith L (f t))
@@ -63,8 +67,9 @@ example : IsIntegralCurveOn exp (fun _ u ↦ u) (Icc 0 1) :=
 example : LipschitzWith 2 fun u : ℝ ↦ 2 * u := by
   simpa [smul_eq_mul] using lipschitzWith_smul (β := ℝ) (2 : ℝ)
 
-/-- If a method multiplies by `1 + 2 / N` at each step of the uniform mesh of `[0, 1]` with `N`
-steps, it does not converge along `exp`: no step size makes its error at the nodes at most `1`. -/
+/-- If a method multiplies by $`1 + 2 / N` at each step of the uniform mesh of $`[0, 1]` with $`N`
+steps, it does not converge along {name}`exp`: no step size makes its error at the nodes at most
+$`1`. -/
 private theorem not_exists_forall_norm_exp_sub_oneStepSeq_le {Φ : ℝ → ℝ → ℝ → ℝ}
     (hΦ : ∀ N : ℕ, 0 < N → oneStepSeq Φ 0 (fun _ ↦ 1 / N) 1 N = (1 + 2 / N) ^ N) :
     ¬∃ δ > 0, ∀ (h : ℕ → ℝ) (N : ℕ), (∀ n < N, 0 ≤ h n ∧ h n ≤ δ) → meshNode 0 h N ≤ 1 →
@@ -88,9 +93,9 @@ private theorem not_exists_forall_norm_exp_sub_oneStepSeq_le {Φ : ℝ → ℝ �
   have := (abs_le.1 herr).1
   nlinarith
 
-/-- **Consistency is needed.** The increment `Φ t u s = 2 u` is jointly continuous and
-`2`-Lipschitz in `u` but not consistent with `y' = y`: its numerical solution started at `exp 0`
-does not converge to `exp` on `[0, 1]`. -/
+/-- *Consistency is needed.* The increment $`\Phi t u s = 2 u` is jointly continuous and
+$`2`-Lipschitz in $`u` but not consistent with $`y' = y`: its numerical solution started at
+{lean}`exp 0` does not converge to {name}`exp` on $`[0, 1]`. -/
 theorem not_exists_forall_norm_exp_sub_oneStepSeq_two_mul_le :
     ¬∃ δ > 0, ∀ (h : ℕ → ℝ) (N : ℕ), (∀ n < N, 0 ≤ h n ∧ h n ≤ δ) → meshNode 0 h N ≤ 1 →
       ∀ n ≤ N, ‖exp (meshNode 0 h n) - oneStepSeq (fun _ u _ ↦ 2 * u) 0 h (exp 0) n‖ ≤ 1 := by
@@ -104,9 +109,9 @@ theorem not_exists_forall_norm_exp_sub_oneStepSeq_two_mul_le :
     rw [oneStepSeq_succ, ih, smul_eq_mul, pow_succ]
     ring
 
-/-- **Continuity in the step is needed.** The increment `Φ t u s = u` for `s = 0` and `2 u` for
-`s ≠ 0` is consistent with `y' = y` and `2`-Lipschitz in `u`, but not continuous in `s`: its
-numerical solution started at `exp 0` does not converge to `exp` on `[0, 1]`. -/
+/-- *Continuity in the step is needed.* The increment $`\Phi t u s = u` for $`s = 0` and $`2 u` for
+$`s \ne 0` is consistent with $`y' = y` and $`2`-Lipschitz in $`u`, but not continuous in $`s`: its
+numerical solution started at {lean}`exp 0` does not converge to {name}`exp` on $`[0, 1]`. -/
 theorem not_exists_forall_norm_exp_sub_oneStepSeq_ite_le :
     ¬∃ δ > 0, ∀ (h : ℕ → ℝ) (N : ℕ), (∀ n < N, 0 ≤ h n ∧ h n ≤ δ) → meshNode 0 h N ≤ 1 →
       ∀ n ≤ N, ‖exp (meshNode 0 h n) -

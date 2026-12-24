@@ -9,39 +9,47 @@ public import TauCeti.Analysis.PDE.FullyNonlinear.AdmissiblePair
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import TauCeti.Analysis.Normed.Group.Basic
 import TauCeti.Examples.Analysis.Matrix.SpectralGradient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for admissible pairs
 
-Three pairs `(f, Γ)` that test the definition of an admissible pair
-(`TauCeti.IsAdmissiblePair`).
+Three pairs $`(f, \Gamma)` that test the definition of an admissible pair
+({name}`TauCeti.IsAdmissiblePair`).
 
-* The Monge–Ampère pair `((∏_i μ_i)^{1/n}, Γ_n)` has `∂_j f(μ) = n⁻¹ (∏_i μ_i)^{1/n} / μ_j`
-  (`TauCeti.fderiv_prod_rpow_apply_single`), so the product of its partial derivatives is `n⁻ⁿ`
-  identically, not only bounded below by it. For
-  `n = 2` the partials at `(4, 1)` are `1/4` and `1`
-  (`TauCeti.SpectralGradientExamples.fderiv_geomMean_four_one`), with product `1/4 = 2⁻²`.
-* `f(λ) = σ_1(λ) − ε|λ|` on `Γ_1`, with `|ε| < 1` and the Euclidean norm `|λ|`, is an admissible
-  pair, since `∂_j f = 1 − ε λ_j / |λ| > 0`. For `0 < δ < ε < 1` its value at
-  `(1, −1 + δ) ∈ Γ_1` is negative, so an admissible pair need not be positive off `Γ_n`.
-* `f(λ) = max_j λ_j` is symmetric and positively homogeneous of degree one, but in dimension at
-  least two it is not differentiable at `e = (1, …, 1)`, so it is no admissible pair on `Γ_n`.
+* The Monge–Ampère pair $`((\prod_i \mu_i)^{1/n}, \Gamma_n)` has
+  $`\partial_j f(\mu) = n^{-1} (\prod_i \mu_i)^{1/n} / \mu_j`
+  ({name}`TauCeti.fderiv_prod_rpow_apply_single`), so the product of its partial derivatives is
+  $`n^{-n}` identically, not only bounded below by it. For $`n = 2` the partials at $`(4, 1)` are
+  $`1/4` and $`1` ({name}`TauCeti.SpectralGradientExamples.fderiv_geomMean_four_one`), with product
+  $`1/4 = 2^{-2}`.
+* $`f(\lambda) = \sigma_1(\lambda) - \varepsilon|\lambda|` on $`\Gamma_1`, with $`|\varepsilon| < 1`
+  and the Euclidean norm $`|\lambda|`, is an admissible pair, since
+  $`\partial_j f = 1 - \varepsilon \lambda_j / |\lambda| > 0`. For $`0 < \delta < \varepsilon < 1`
+  its value at $`(1, -1 + \delta) \in \Gamma_1` is negative, so an admissible pair need not be
+  positive off $`\Gamma_n`.
+* $`f(\lambda) = \max_j \lambda_j` is symmetric and positively homogeneous of degree one, but in
+  dimension at least two it is not differentiable at $`e = (1, \ldots, 1)`, so it is no admissible
+  pair on $`\Gamma_n`.
 
 ## Main declarations
 
-* `TauCeti.Examples.AdmissiblePair.prod_fderiv_prod_rpow_apply_single`: the product of the
-  partial derivatives of the Monge–Ampère function is `n⁻ⁿ` on `Γ_n`.
-* `TauCeti.Examples.AdmissiblePair.isAdmissiblePair_sumSubMulSqrt`: the pair
-  `(σ_1 − ε|λ|, Γ_1)`.
-* `TauCeti.Examples.AdmissiblePair.sumSubMulSqrt_neg`: its negative value at `(1, −1 + δ)`.
-* `TauCeti.Examples.AdmissiblePair.not_isAdmissiblePair_sup'`: `max_j λ_j` is not an admissible
-  pair on `Γ_n`.
+* {forward}`TauCeti.Examples.AdmissiblePair.prod_fderiv_prod_rpow_apply_single`: the product of the
+  partial derivatives of the Monge–Ampère function is $`n^{-n}` on $`\Gamma_n`.
+* {forward}`TauCeti.Examples.AdmissiblePair.isAdmissiblePair_sumSubMulSqrt`: the pair
+  $`(\sigma_1 - \varepsilon|\lambda|, \Gamma_1)`.
+* {forward}`TauCeti.Examples.AdmissiblePair.sumSubMulSqrt_neg`: its negative value at
+  $`(1, -1 + \delta)`.
+* {forward}`TauCeti.Examples.AdmissiblePair.not_isAdmissiblePair_sup'`: $`\max_j \lambda_j` is not
+  an admissible pair on $`\Gamma_n`.
 
 ## References
 
-* B. Guo, D. H. Phong and F. Tong, *On L∞ estimates for complex Monge–Ampère equations*,
-  Ann. of Math. 198 (2023), §1, for the Monge–Ampère pair and its structural constant `n⁻ⁿ`.
-* G. Székelyhidi, *Fully non-linear elliptic equations on compact Hermitian manifolds*,
+* B. Guo, D. H. Phong and F. Tong, _On L∞ estimates for complex Monge–Ampère equations_,
+  Ann. of Math. 198 (2023), §1, for the Monge–Ampère pair and its structural constant $`n^{-n}`.
+* G. Székelyhidi, _Fully non-linear elliptic equations on compact Hermitian manifolds_,
   J. Differential Geom. 109 (2018), §2, for admissible cones and pairs.
 -/
 
@@ -61,8 +69,8 @@ variable [DecidableEq ι]
 
 /-! ### The Monge–Ampère pair -/
 
-/-- The product of the partial derivatives of the Monge–Ampère function is `n⁻ⁿ` at every point
-of `Γ_n`, so `n⁻ⁿ` is its best structural constant. -/
+/-- The product of the partial derivatives of the Monge–Ampère function is $`n^{-n}` at every point
+of $`\Gamma_n`, so $`n^{-n}` is its best structural constant. -/
 theorem prod_fderiv_prod_rpow_apply_single {μ : ι → ℝ} (hμ : ∀ i, 0 < μ i) :
     ∏ j, fderiv ℝ (fun ν : ι → ℝ ↦ (∏ i, ν i) ^ (Fintype.card ι : ℝ)⁻¹) μ (Pi.single j 1) =
       (Fintype.card ι : ℝ)⁻¹ ^ Fintype.card ι := by
@@ -74,9 +82,10 @@ theorem prod_fderiv_prod_rpow_apply_single {μ : ι → ℝ} (hμ : ∀ i, 0 < �
   rw [Real.rpow_inv_natCast_pow hP.le Fintype.card_ne_zero, mul_assoc, mul_inv_cancel₀ hP.ne',
     mul_one]
 
-/-! ### The pair `σ_1 − ε|λ|` on `Γ_1` -/
+/-! ### The pair $`\sigma_1 - \varepsilon|\lambda|` on $`\Gamma_1` -/
 
-/-- `σ_1(μ) − ε|μ|`, with the Euclidean norm `|μ| = √(Σ_i μ_i²)`. -/
+/-- $`\sigma_1(\mu) - \varepsilon|\mu|`, with the Euclidean norm $`|\mu| = \sqrt{\Sigma_i \mu_i^2}`.
+-/
 def sumSubMulSqrt (ε : ℝ) (μ : ι → ℝ) : ℝ :=
   ∑ i, μ i - ε * √(∑ i, μ i ^ 2)
 
@@ -85,7 +94,8 @@ theorem sumSubMulSqrt_def (ε : ℝ) (μ : ι → ℝ) :
     sumSubMulSqrt ε μ = ∑ i, μ i - ε * √(∑ i, μ i ^ 2) :=
   (rfl)
 
-/-- The partial derivatives `∂_j (σ_1 − ε|μ|) = 1 − ε μ_j / |μ|` away from `0`. -/
+/-- The partial derivatives
+$`\partial_j (\sigma_1 - \varepsilon|\mu|) = 1 - \varepsilon \mu_j / |\mu|` away from $`0`. -/
 theorem fderiv_sumSubMulSqrt_apply_single (ε : ℝ) {μ : ι → ℝ} (hμ : μ ≠ 0) (j : ι) :
     fderiv ℝ (sumSubMulSqrt ε) μ (Pi.single j 1) = 1 - ε * (μ j / √(∑ i, μ i ^ 2)) := by
   have hpos : 0 < ∑ i, μ i ^ 2 := by simpa using TauCeti.sum_norm_sq_pos hμ
@@ -99,8 +109,9 @@ theorem fderiv_sumSubMulSqrt_apply_single (ε : ℝ) {μ : ι → ℝ} (hμ : μ
   rw [hf.fderiv]
   simp [Pi.single_apply, field]
 
-/-- For `|ε| < 1`, the pair `(σ_1 − ε|λ|, Γ_1)` is an admissible pair: the partial derivatives
-`1 − ε λ_j / |λ|` are positive since `|λ_j| ≤ |λ|`. -/
+/-- For $`|\varepsilon| < 1`, the pair $`(\sigma_1 - \varepsilon|\lambda|, \Gamma_1)` is an
+admissible pair: the partial derivatives $`1 - \varepsilon \lambda_j / |\lambda|` are positive since
+$`|\lambda_j| \le |\lambda|`. -/
 theorem isAdmissiblePair_sumSubMulSqrt [Nonempty ι] {ε : ℝ} (hε : |ε| < 1) :
     IsAdmissiblePair {μ : ι → ℝ | 0 < ∑ i, μ i} (sumSubMulSqrt ε) where
   isAdmissibleCone := isAdmissibleCone_setOf_sum_pos
@@ -139,9 +150,10 @@ theorem isAdmissiblePair_sumSubMulSqrt [Nonempty ι] {ε : ℝ} (hε : |ε| < 1)
         _ < 1 := by rwa [mul_one]
     linarith
 
-/-- The point `(1, −1 + δ)` lies in `Γ_1 ⊂ ℝ²` for `δ > 0`, and for `0 < δ < ε` the function
-`σ_1 − ε|λ|` is negative there: `δ − ε √(1 + (1 − δ)²) < 0`. When also `ε < 1`, it is an admissible
-pair on `Γ_1` (`isAdmissiblePair_sumSubMulSqrt`). -/
+/-- The point $`(1, -1 + \delta)` lies in $`\Gamma_1 \subset \mathbb{R}^2` for $`\delta > 0`, and
+for $`0 < \delta < \varepsilon` the function $`\sigma_1 - \varepsilon|\lambda|` is negative there:
+$`\delta - \varepsilon \sqrt{1 + (1 - \delta)^2} < 0`. When also $`\varepsilon < 1`, it is an
+admissible pair on $`\Gamma_1` ({name}`isAdmissiblePair_sumSubMulSqrt`). -/
 theorem sumSubMulSqrt_neg {ε δ : ℝ} (hδ : 0 < δ) (hδε : δ < ε) :
     (![1, -1 + δ] : Fin 2 → ℝ) ∈ {μ : Fin 2 → ℝ | 0 < ∑ i, μ i} ∧
       sumSubMulSqrt ε (![1, -1 + δ] : Fin 2 → ℝ) < 0 := by
@@ -154,21 +166,21 @@ theorem sumSubMulSqrt_neg {ε δ : ℝ} (hδ : 0 < δ) (hδε : δ < ε) :
 
 end DecidableEq
 
-/-! ### `max_j λ_j` is not an admissible pair -/
+/-! ### $`\max_j \lambda_j` is not an admissible pair -/
 
-/-- `max_j λ_j` is invariant under permutations of the coordinates. -/
+/-- $`\max_j \lambda_j` is invariant under permutations of the coordinates. -/
 theorem sup'_comp_perm [Nonempty ι] (σ : Equiv.Perm ι) (μ : ι → ℝ) :
     univ.sup' univ_nonempty (μ ∘ σ) = univ.sup' univ_nonempty μ :=
   le_antisymm (sup'_le _ _ fun i _ ↦ le_sup' μ (mem_univ (σ i)))
     (sup'_le _ _ fun i _ ↦ le_sup'_of_le (μ ∘ σ) (mem_univ (σ.symm i)) (by simp))
 
-/-- `max_j λ_j` is positively homogeneous of degree one. -/
+/-- $`\max_j \lambda_j` is positively homogeneous of degree one. -/
 theorem sup'_smul [Nonempty ι] {t : ℝ} (ht : 0 ≤ t) (μ : ι → ℝ) :
     univ.sup' univ_nonempty (t • μ) = t * univ.sup' univ_nonempty μ :=
   (mul₀_sup' ht μ univ univ_nonempty).symm
 
-/-- In dimension at least two, `max_j λ_j` is not differentiable at `e = (1, …, 1)`: along the
-line `e + t e_a` it is `1 + max(t, 0)`. -/
+/-- In dimension at least two, $`\max_j \lambda_j` is not differentiable at $`e = (1, \ldots, 1)`:
+along the line $`e + t e_a` it is $`1 + \max(t, 0)`. -/
 theorem not_differentiableAt_sup' [Nontrivial ι] :
     ¬ DifferentiableAt ℝ (fun μ : ι → ℝ ↦ univ.sup' univ_nonempty μ) fun _ ↦ 1 := by
   classical
@@ -192,9 +204,9 @@ theorem not_differentiableAt_sup' [Nontrivial ι] :
       (by simpa [L] using h) hdL
   simpa only [hL] using hcomp
 
-/-- In dimension at least two, `(max_j λ_j, Γ_n)` is not an admissible pair, although
-`max_j λ_j` is symmetric (`sup'_comp_perm`) and positively homogeneous (`sup'_smul`): it is not
-differentiable at `e ∈ Γ_n`. -/
+/-- In dimension at least two, $`(\max_j \lambda_j, \Gamma_n)` is not an admissible pair, although
+$`\max_j \lambda_j` is symmetric ({name}`sup'_comp_perm`) and positively homogeneous
+({name}`sup'_smul`): it is not differentiable at $`e \in \Gamma_n`. -/
 theorem not_isAdmissiblePair_sup' [DecidableEq ι] [Nontrivial ι] :
     ¬ IsAdmissiblePair {μ : ι → ℝ | ∀ i, 0 < μ i} fun μ ↦ univ.sup' univ_nonempty μ :=
   fun h ↦ not_differentiableAt_sup' (h.differentiableAt (μ := fun _ ↦ 1) fun _ ↦ one_pos)

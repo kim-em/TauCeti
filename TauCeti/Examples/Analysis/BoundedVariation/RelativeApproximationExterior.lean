@@ -9,24 +9,32 @@ public import TauCeti.Analysis.BoundedVariation.Ball
 public import TauCeti.Analysis.BoundedVariation.RelativeSmoothApproximation
 public import TauCeti.Analysis.BoundedVariation.Space
 import TauCeti.MeasureTheory.Group.Measure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The exterior of a ball: finite perimeter without bounded variation
 
-Let `E` be a nontrivial finite-dimensional real inner product space with an additive Haar measure
-`μ`, of dimension `n`, and let `s = (closedBall c r)ᶜ` with `r > 0`. This example shows that the
-relative smooth approximation handles a set of infinite volume and finite perimeter:
+Let $`E` be a nontrivial finite-dimensional real inner product space with an additive Haar measure
+$`\mu`, of dimension $`n`, and let $`s = \overline{B}(c, r)^c` with $`r > 0`. This example shows
+that the relative smooth approximation handles a set of infinite volume and finite perimeter:
 
-* `s` has infinite volume
-  (`MeasureTheory.Measure.measure_compl_eq_top_of_isCompact_closure_of_isAddLeftInvariant`) and,
-  like the ball (`TauCeti.perimeter_compl`, `TauCeti.perimeter_closedBall`), perimeter
-  `n r^{n-1} μ(B(0, 1))`, which is `n ω_n` for the unit ball when `μ` is Lebesgue measure;
-* its indicator is not in `BV(E)` (`not_memBV_indicator_compl_closedBall`), so a definition of
-  finite perimeter as membership of the indicator in `BV` would exclude it;
+* $`s` has infinite volume
+  ({name}`MeasureTheory.Measure.measure_compl_eq_top_of_isCompact_closure_of_isAddLeftInvariant`)
+  and, like the ball ({name}`TauCeti.perimeter_compl`, {name}`TauCeti.perimeter_closedBall`),
+  perimeter $`n r^{n-1} \mu(B(0, 1))`, which is $`n \omega_n` for the unit ball when $`\mu` is
+  Lebesgue measure;
+* its indicator is not in $`\operatorname{BV}(E)`
+  ({forward (full := TauCeti.Examples.RelativeApproximationExterior.not_memBV_indicator_compl_closedBall)}`not_memBV_indicator_compl_closedBall`),
+  so a definition of finite perimeter as membership of the indicator in {name}`TauCeti.BV` would
+  exclude it;
 * the relative smooth approximation
-  `MeasureTheory.NullMeasurableSet.exists_contDiffOn_perimeter_approximation` covers it, with
-  perimeters converging to that finite value (`exists_perimeter_approximation`), while the
-  whole-space approximation `MeasureTheory.NullMeasurableSet.exists_smooth_perimeter_approximation`
+  {name}`MeasureTheory.NullMeasurableSet.exists_contDiffOn_perimeter_approximation` covers it, with
+  perimeters converging to that finite value
+  ({forward (full := TauCeti.Examples.RelativeApproximationExterior.exists_perimeter_approximation)}`exists_perimeter_approximation`),
+  while the whole-space approximation
+  {name (scope := "TauCeti.Analysis.BoundedVariation.SmoothApproximation")}`MeasureTheory.NullMeasurableSet.exists_smooth_perimeter_approximation`
   needs finite volume.
 -/
 
@@ -41,8 +49,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
   {c : E} {r : ℝ}
 
-/-- The indicator of the exterior of a closed ball is not of bounded variation on `E`: it is not
-integrable. -/
+/-- The indicator of the exterior of a closed ball is not of bounded variation on {lean}`E`: it is
+not integrable. -/
 theorem not_memBV_indicator_compl_closedBall [Nontrivial E] :
     ¬ MemBV μ ⊤ ((closedBall c r)ᶜ.indicator 1) := by
   rw [memBV_iff]
@@ -53,9 +61,9 @@ theorem not_memBV_indicator_compl_closedBall [Nontrivial E] :
   simp [μ.measure_compl_eq_top_of_isCompact_closure_of_isAddLeftInvariant
     isBounded_closedBall.isCompact_closure] at h
 
-/-- **The relative approximation covers the exterior of a ball.** There are functions smooth on
-`E` with regular levels in `(0, 1)` whose superlevel sets converge to the exterior of the ball in
-measure and whose perimeters converge to its finite perimeter. -/
+/-- *The relative approximation covers the exterior of a ball.* There are functions smooth on
+{lean}`E` with regular levels in $`(0, 1)` whose superlevel sets converge to the exterior of the
+ball in measure and whose perimeters converge to its finite perimeter. -/
 theorem exists_perimeter_approximation (hr : 0 < r) :
     ∃ (u : ℕ → E → ℝ) (t : ℕ → ℝ),
       (∀ n, ContDiffOn ℝ ∞ (u n) (⊤ : Opens E) ∧ t n ∈ Ioo 0 1 ∧

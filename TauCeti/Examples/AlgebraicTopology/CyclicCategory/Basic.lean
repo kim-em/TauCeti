@@ -8,17 +8,19 @@ module
 public import TauCeti.AlgebraicTopology.CyclicCategory.Factorization
 public import Mathlib.SetTheory.Cardinal.Finite
 
+set_option doc.verso true
+
 /-!
 # Checks for Connes' cyclic category
 
-Checks for `TauCeti.CyclicCategory`:
+Checks for {name}`TauCeti.CyclicCategory`:
 
-* the cyclic operator `τ_n` of `[n]` has order `n + 1`; for `n = 0` it is the identity;
-* in the paracyclic category `τ_n` has infinite order;
-* the constant simplicial object at `c`, with `t_n = id`, is the underlying simplicial object of
-  the constant cyclic object at `c`;
-* unique factorisation: `τ_n` is `τ_n ^ 1 ≫ 𝟙` in `Λ_∞`, `Λ([0], [0])` is trivial, and
-  `|Λ([m], [n])| = (m + 1) |Δ([m], [n])|`.
+* the cyclic operator $`\tau_n` of $`[n]` has order $`n + 1`; for $`n = 0` it is the identity;
+* in the paracyclic category $`\tau_n` has infinite order;
+* the constant simplicial object at $`c`, with $`t_n = id`, is the underlying simplicial object of
+  the constant cyclic object at $`c`;
+* unique factorisation: $`\tau_n` is $`\tau_n^1 \gg 𝟙` in $`\Lambda_{\infty}`, $`\Lambda([0], [0])`
+  is trivial, and $`|\Lambda([m], [n])| = (m + 1) |\Delta([m], [n])|`.
 -/
 
 public section

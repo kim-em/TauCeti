@@ -9,19 +9,24 @@ public import TauCeti.Analysis.CStarAlgebra.FiniteDimensional.MultiplicityMatrix
 import TauCeti.Algebra.Star.Pi
 import TauCeti.Analysis.CStarAlgebra.FiniteDimensional.MultiplicityMatrix.Classification
 
+set_option doc.verso true
+
 /-!
-# Concrete examples of multiplicity matrices of finite-dimensional `⋆`-homomorphisms
+# Concrete examples of multiplicity matrices of finite-dimensional $`\star`-homomorphisms
 
 Low-dimensional calculations illustrating the multiplicity-matrix classification of unital and
-non-unital `⋆`-homomorphisms between finite direct sums of complex matrix C⋆-algebras:
+non-unital $`\star`-homomorphisms between finite direct sums of complex matrix C⋆-algebras:
 
-* **Embeddings `M₂(ℂ) × M₃(ℂ) → M₇(ℂ)`**: injective unital `⋆`-homomorphisms realize a unique
-  multiplicity vector `(2, 1)` (since `2 m₂ + 3 m₃ = 7` with `m₂, m₃ ≥ 1`), whereas injective
-  non-unital `⋆`-homomorphisms realize both `(1, 1)` and `(2, 1)`.
-* **Unital obstruction vs. non-unital embedding `M₂(ℂ) → M₃(ℂ)`**: no unital `⋆`-homomorphism
-  exists because `2 ∤ 3`, whereas an injective non-unital `⋆`-homomorphism does exist.
-* **Corner embeddings `ℂ ≅ M₁(ℂ) → M₂(ℂ)`**: the upper-left and lower-right rank-one corner
-  embeddings both have multiplicity `1`, and are therefore unitarily conjugate in `M₂(ℂ)`.
+* *Embeddings $`M_2(\mathbb{C}) \times M_3(\mathbb{C}) \to M_7(\mathbb{C})`*: injective unital
+  $`\star`-homomorphisms realize a unique multiplicity vector $`(2, 1)` (since $`2 m_2 + 3 m_3 = 7`
+  with $`m_2, m_3 \ge 1`), whereas injective non-unital $`\star`-homomorphisms realize both
+  $`(1, 1)` and $`(2, 1)`.
+* *Unital obstruction vs. non-unital embedding $`M_2(\mathbb{C}) \to M_3(\mathbb{C})`*: no unital
+  $`\star`-homomorphism exists because $`2 \nmid 3`, whereas an injective non-unital
+  $`\star`-homomorphism does exist.
+* *Corner embeddings $`\mathbb{C} \cong M_1(\mathbb{C}) \to M_2(\mathbb{C})`*: the upper-left and
+  lower-right rank-one corner embeddings both have multiplicity $`1`, and are therefore unitarily
+  conjugate in $`M_2(\mathbb{C})`.
 -/
 
 public section
@@ -30,11 +35,13 @@ noncomputable section
 
 namespace TauCeti.MultiplicityMatrixExample
 
-/-- The direct-sum block sizes `n false = Fin 2` and `n true = Fin 3` for `M₂(ℂ) × M₃(ℂ)`. -/
+/-- The direct-sum block sizes $`n(\mathrm{false}) = \operatorname{Fin}(2)` and
+$`n(\mathrm{true}) = \operatorname{Fin}(3)` for $`M_2(\mathbb{C}) \times M_3(\mathbb{C})`. -/
 abbrev twoThreeSize (b : Bool) : Type := Fin (if b then 3 else 2)
 
-/-- An injective unital `⋆`-homomorphism `M₂(ℂ) × M₃(ℂ) → M₇(ℂ)` realizes multiplicities
-`(m₂, m₃)` if and only if `(m₂, m₃) = (2, 1)`. -/
+/-- An injective unital $`\star`-homomorphism
+$`M_2(\mathbb{C}) \times M_3(\mathbb{C}) \to M_7(\mathbb{C})` realizes multiplicities $`(m_2, m_3)`
+if and only if $`(m_2, m_3) = (2, 1)`. -/
 theorem exists_injective_starAlgHom_two_three_seven_iff (m₂ m₃ : ℕ) :
     (∃ φ : (∀ b : Bool, CStarMatrix (twoThreeSize b) (twoThreeSize b) ℂ) →⋆ₐ[ℂ]
         (Unit → CStarMatrix (Fin 7) (Fin 7) ℂ),
@@ -56,8 +63,9 @@ theorem exists_injective_starAlgHom_two_three_seven_iff (m₂ m₃ : ℕ) :
       |>.injective_iff_forall_nonempty_exists_multiplicityMatrix_ne_zero).mpr
       fun b _ ↦ ⟨(), by cases b <;> simp [hM]⟩, hM⟩
 
-/-- An injective non-unital `⋆`-homomorphism `M₂(ℂ) × M₃(ℂ) → M₇(ℂ)` realizes multiplicities
-`(m₂, m₃)` if and only if `(m₂, m₃) = (1, 1)` or `(m₂, m₃) = (2, 1)`. -/
+/-- An injective non-unital $`\star`-homomorphism
+$`M_2(\mathbb{C}) \times M_3(\mathbb{C}) \to M_7(\mathbb{C})` realizes multiplicities $`(m_2, m_3)`
+if and only if $`(m_2, m_3) = (1, 1)` or $`(m_2, m_3) = (2, 1)`. -/
 theorem exists_injective_nonUnitalStarAlgHom_two_three_seven_iff (m₂ m₃ : ℕ) :
     (∃ φ : (∀ b : Bool, CStarMatrix (twoThreeSize b) (twoThreeSize b) ℂ) →⋆ₙₐ[ℂ]
         (Unit → CStarMatrix (Fin 7) (Fin 7) ℂ),
@@ -76,8 +84,8 @@ theorem exists_injective_nonUnitalStarAlgHom_two_three_seven_iff (m₂ m₃ : �
     exact ⟨φ, φ.injective_iff_forall_nonempty_exists_multiplicityMatrix_ne_zero.mpr
       fun b _ ↦ ⟨(), by cases b <;> simp [hM] <;> omega⟩, hM⟩
 
-/-- No unital `⋆`-homomorphism `M₂(ℂ) → M₃(ℂ)` exists, whereas an injective non-unital
-`⋆`-homomorphism `M₂(ℂ) → M₃(ℂ)` does exist. -/
+/-- No unital $`\star`-homomorphism $`M_2(\mathbb{C}) \to M_3(\mathbb{C})` exists, whereas an
+injective non-unital $`\star`-homomorphism $`M_2(\mathbb{C}) \to M_3(\mathbb{C})` does exist. -/
 theorem isEmpty_starAlgHom_two_three_and_exists_injective_nonUnitalStarAlgHom :
     IsEmpty (CStarMatrix (Fin 2) (Fin 2) ℂ →⋆ₐ[ℂ] CStarMatrix (Fin 3) (Fin 3) ℂ) ∧
       ∃ φ : CStarMatrix (Fin 2) (Fin 2) ℂ →⋆ₙₐ[ℂ] CStarMatrix (Fin 3) (Fin 3) ℂ,
@@ -101,14 +109,14 @@ private theorem cornerIndexEmbedding_apply (c : Fin 2)
     cornerIndexEmbedding c a = c :=
   rfl
 
-/-- The upper-left and lower-right rank-one corner embeddings `M₁(ℂ) → M₂(ℂ)`, indexed by
-`c : Fin 2`. -/
+/-- The upper-left and lower-right rank-one corner embeddings
+$`M_1(\mathbb{C}) \to M_2(\mathbb{C})`, indexed by {lean}`c : Fin 2`. -/
 def cornerEmbedding (c : Fin 2) :
     (Unit → CStarMatrix (Fin 1) (Fin 1) ℂ) →⋆ₙₐ[ℂ] (Unit → CStarMatrix (Fin 2) (Fin 2) ℂ) :=
   TauCeti.cstarMatrixPiBlockHom (Matrix.of fun _ _ ↦ 1) fun ⟨⟩ ↦ cornerIndexEmbedding c
 
-/-- Entrywise action of `cornerEmbedding c`: it places the single entry `x () 0 0` at the diagonal
-corner `(c, c)` and zeros elsewhere. -/
+/-- Entrywise action of {lean}`cornerEmbedding c`: it places the single entry {lean}`x () 0 0` at
+the diagonal corner $`(c, c)` and zeros elsewhere. -/
 @[simp]
 theorem cornerEmbedding_apply (c : Fin 2) (x : Unit → CStarMatrix (Fin 1) (Fin 1) ℂ)
     (i j : Fin 2) :
@@ -131,7 +139,7 @@ theorem cornerEmbedding_apply (c : Fin 2) (x : Unit → CStarMatrix (Fin 1) (Fin
     rw [TauCeti.cstarMatrixBlockHom_apply_of_notMem_range_left _ _ _ hi']
     simp [Ne.symm hi]
 
-/-- Both corner embeddings have multiplicity matrix `1`. -/
+/-- Both corner embeddings have multiplicity matrix $`1`. -/
 @[simp]
 theorem multiplicityMatrix_cornerEmbedding (c : Fin 2) :
     (cornerEmbedding c).multiplicityMatrix = 1 := by
@@ -139,8 +147,8 @@ theorem multiplicityMatrix_cornerEmbedding (c : Fin 2) :
   ext ⟨⟩ ⟨⟩
   simp
 
-/-- The upper-left (`c = 0`) and lower-right (`c = 1`) corner embeddings `M₁(ℂ) → M₂(ℂ)` are
-unitarily conjugate in `M₂(ℂ)`. -/
+/-- The upper-left ($`c = 0`) and lower-right ($`c = 1`) corner embeddings
+$`M_1(\mathbb{C}) \to M_2(\mathbb{C})` are unitarily conjugate in $`M_2(\mathbb{C})`. -/
 theorem exists_unitary_conj_cornerEmbedding :
     ∃ u : unitary (Unit → CStarMatrix (Fin 2) (Fin 2) ℂ), ∀ x,
       (u : Unit → CStarMatrix (Fin 2) (Fin 2) ℂ) * cornerEmbedding 0 x *

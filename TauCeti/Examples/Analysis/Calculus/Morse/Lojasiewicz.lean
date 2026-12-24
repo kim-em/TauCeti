@@ -10,44 +10,50 @@ public import TauCeti.Analysis.Calculus.Morse.Lojasiewicz
 public import TauCeti.Examples.Analysis.Calculus.Morse.PowFour
 import Mathlib.Analysis.Calculus.FDeriv.Pow
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.DistLEIntegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Łojasiewicz exponent of `x⁴`
+# The Łojasiewicz exponent of $`x^4`
 
 The finite-length theorem for gradient trajectories
-(`IsIntegralCurveOn.integral_Ioi_norm_gradient_le_of_lojasiewicz`) allows any exponent `θ < 1` in
-the Łojasiewicz inequality `‖∇f‖ ≥ c (f - b) ^ θ`. This file tests it on the degenerate critical
-point `0` of `f(x) = x⁴` on `ℝ`, where the exponent `1 / 2` of a nondegenerate critical point is
-not available, and shows that its length bound is attained there.
+({name}`IsIntegralCurveOn.integral_Ioi_norm_gradient_le_of_lojasiewicz`) allows any exponent
+$`\theta < 1` in the Łojasiewicz inequality $`\|\nabla f\| \ge c (f - b)^{\theta}`. This file tests
+it on the degenerate critical point $`0` of $`f(x) = x^4` on $`\mathbb{R}`, where the exponent
+$`1 / 2` of a nondegenerate critical point is not available, and shows that its length bound is
+attained there.
 
-* **The exponent.** The gradient is `∇f(x) = 4 x³` (`TauCeti.gradient_pow_four`), so
-  `|∇f| = 4 |x|³ = 4 |f| ^ (3 / 4)` (`TauCeti.norm_gradient_pow_four`): the inequality holds with
-  `c = 4` and `θ = 3 / 4`, with equality everywhere. Near `0` an inequality
-  `c (x⁴) ^ θ ≤ |∇f(x)|` with `c > 0` holds exactly when `3 / 4 ≤ θ`
-  (`TauCeti.exists_pos_eventually_mul_rpow_le_norm_gradient_pow_four_iff`). In particular the
-  quadratic Morse estimate `|∇f| ≥ c |f| ^ (1 / 2)` fails on every neighbourhood of `0`, so the
-  exponent `3 / 4` cannot be replaced by `1 / 2`.
-* **The length.** For `c = 4` and `θ = 3 / 4`, the length bound
-  `(f(x₀) - 0) ^ (1 - θ) / (c (1 - θ))` of a trajectory starting at `x₀` is
-  `(x₀⁴) ^ (1 / 4) / 1 = |x₀|`. Every forward negative gradient trajectory converges to the
-  critical point `0` (`IsIntegralCurveOn.tendsto_atTop_nhds_zero_of_neg_gradient_pow_four`), so
-  it moves by `|x₀|`, and its length is at least that displacement. Hence its length is exactly
-  `|x₀|` (`IsIntegralCurveOn.integral_Ioi_norm_gradient_pow_four`): the length bound, and with it
-  the tail bound of `IsIntegralCurveOn.exists_tendsto_atTop_of_lojasiewicz`, is attained. At
-  `x₀ = 0` both sides vanish.
-* **The trajectories.** The negative gradient equation `x' = -4 x³` is solved by
-  `x₀ (1 + 8 x₀² t) ^ (-1 / 2)` (`TauCeti.hasDerivAt_mul_rpow_neg_gradient_pow_four`), so
-  through every `x₀` there is a forward trajectory, and its length is `|x₀|`
-  (`TauCeti.integral_Ioi_norm_gradient_pow_four_mul_rpow`). For `x₀ ≠ 0` its distance to `0`
-  decays like `t ^ (-1 / 2)`, not exponentially as near a nondegenerate critical point
-  (`TauCeti.not_exists_riemannianEDist_le_mul_exp_maximalIntegralCurve_neg_mgradient_pow_four`
-  in `TauCeti.Geometry.Manifold.Morse.Examples.ExponentialConvergence`).
+* *The exponent.* The gradient is $`\nabla f(x) = 4 x^3` ({name}`TauCeti.gradient_pow_four`), so
+  $`|\nabla f| = 4 |x|^3 = 4 |f|^{3 / 4}` ({forward}`TauCeti.norm_gradient_pow_four`): the
+  inequality holds with $`c = 4` and $`\theta = 3 / 4`, with equality everywhere. Near $`0` an
+  inequality $`c (x^4)^{\theta} \le |\nabla f(x)|` with $`c > 0` holds exactly when
+  $`3 / 4 \le \theta`
+  ({forward}`TauCeti.exists_pos_eventually_mul_rpow_le_norm_gradient_pow_four_iff`). In particular
+  the quadratic Morse estimate $`|\nabla f| \ge c |f|^{1 / 2}` fails on every neighbourhood of $`0`,
+  so the exponent $`3 / 4` cannot be replaced by $`1 / 2`.
+* *The length.* For $`c = 4` and $`\theta = 3 / 4`, the length bound
+  $`(f(x_0) - 0)^{1 - \theta} / (c (1 - \theta))` of a trajectory starting at $`x_0` is
+  $`(x_0^4)^{1 / 4} / 1 = |x_0|`. Every forward negative gradient trajectory converges to the
+  critical point $`0`
+  ({forward}`IsIntegralCurveOn.tendsto_atTop_nhds_zero_of_neg_gradient_pow_four`), so it moves by
+  $`|x_0|`, and its length is at least that displacement. Hence its length is exactly $`|x_0|`
+  ({forward}`IsIntegralCurveOn.integral_Ioi_norm_gradient_pow_four`): the length bound, and with it
+  the tail bound of {name}`IsIntegralCurveOn.exists_tendsto_atTop_of_lojasiewicz`, is attained. At
+  $`x_0 = 0` both sides vanish.
+* *The trajectories.* The negative gradient equation $`x' = -4 x^3` is solved by
+  $`x_0 (1 + 8 x_0^2 t)^{-1 / 2}` ({name}`TauCeti.hasDerivAt_mul_rpow_neg_gradient_pow_four`), so
+  through every $`x_0` there is a forward trajectory, and its length is $`|x_0|`
+  ({forward}`TauCeti.integral_Ioi_norm_gradient_pow_four_mul_rpow`). For $`x_0 \ne 0` its distance
+  to $`0` decays like $`t^{-1 / 2}`, not exponentially as near a nondegenerate critical point
+  ({name (scope := "TauCeti.Geometry.Manifold.Morse.Examples.ExponentialConvergence")}`TauCeti.not_exists_riemannianEDist_le_mul_exp_maximalIntegralCurve_neg_mgradient_pow_four`
+  in {module -checked}`TauCeti.Geometry.Manifold.Morse.Examples.ExponentialConvergence`).
 
 ## References
 
-* S. Łojasiewicz, *Une propriété topologique des sous-ensembles analytiques réels*, Les Équations
+* S. Łojasiewicz, _Une propriété topologique des sous-ensembles analytiques réels_, Les Équations
   aux Dérivées Partielles, CNRS, Paris, 1963, 87–89.
-* E. Lerman, *Gradient flow of the norm squared of a moment map*, Enseign. Math. 51 (2005),
+* E. Lerman, _Gradient flow of the norm squared of a moment map_, Enseign. Math. 51 (2005),
   117–127, arXiv:math/0410568.
 -/
 
@@ -60,17 +66,17 @@ open scoped Gradient
 
 namespace TauCeti
 
-/-- **The Łojasiewicz inequality of `x⁴` holds with equality**: `|∇f(x)| = 4 |f(x)| ^ (3 / 4)` for
-`f(x) = x⁴`. -/
+/-- *The Łojasiewicz inequality of $`x^4` holds with equality*: $`|\nabla f(x)| = 4 |f(x)|^{3 / 4}`
+for $`f(x) = x^4`. -/
 theorem norm_gradient_pow_four (x : ℝ) :
     ‖∇ (fun y : ℝ ↦ y ^ 4) x‖ = 4 * (x ^ 4) ^ (3 / 4 : ℝ) := by
   rw [gradient_pow_four, ← Even.pow_abs (by decide : Even 4), ← Real.rpow_natCast_mul
     (abs_nonneg x), Real.norm_eq_abs, abs_mul, abs_pow]
   norm_num
 
-/-- **The Łojasiewicz exponents of `x⁴` at `0`**: there are `c > 0` and a neighbourhood of `0` on
-which `c (x⁴) ^ θ ≤ |∇(x⁴)|` exactly when `3 / 4 ≤ θ`. In particular the exponent `1 / 2` of a
-nondegenerate critical point is not available. -/
+/-- *The Łojasiewicz exponents of $`x^4` at $`0`*: there are $`c > 0` and a neighbourhood of $`0` on
+which $`c (x^4)^{\theta} \le |\nabla(x^4)|` exactly when $`3 / 4 \le \theta`. In particular the
+exponent $`1 / 2` of a nondegenerate critical point is not available. -/
 theorem exists_pos_eventually_mul_rpow_le_norm_gradient_pow_four_iff (θ : ℝ) :
     (∃ c > 0, ∀ᶠ x in 𝓝 (0 : ℝ), c * (x ^ 4) ^ θ ≤ ‖∇ (fun y : ℝ ↦ y ^ 4) x‖) ↔
       3 / 4 ≤ θ := by
@@ -103,16 +109,17 @@ theorem exists_pos_eventually_mul_rpow_le_norm_gradient_pow_four_iff (θ : ℝ) 
     exact Real.rpow_le_rpow_of_exponent_ge' (abs_nonneg x) hx.le (by norm_num)
       (by push_cast; linarith)
 
-/-- For the constant `c = 4` and the exponent `θ = 3 / 4` of `x⁴`, the Łojasiewicz length bound
-`(f(x) - 0) ^ (1 - θ) / (c (1 - θ))` of a trajectory starting at `x` is `|x|`. -/
+/-- For the constant $`c = 4` and the exponent $`\theta = 3 / 4` of $`x^4`, the Łojasiewicz length
+bound $`(f(x) - 0)^{1 - \theta} / (c (1 - \theta))` of a trajectory starting at {lean}`x` is $`|x|`.
+-/
 private theorem lojasiewiczBound_pow_four (x : ℝ) :
     (x ^ 4 - 0) ^ (1 - 3 / 4 : ℝ) / (4 * (1 - 3 / 4)) = |x| := by
   rw [sub_zero, ← Even.pow_abs (by decide : Even 4), ← Real.rpow_natCast, ← Real.rpow_mul
     (abs_nonneg x)]
   norm_num
 
-/-- The hypotheses of the Łojasiewicz length bound, with `b = 0`, `c = 4` and `θ = 3 / 4`, along a
-curve, for `x⁴`. -/
+/-- The hypotheses of the Łojasiewicz length bound, with $`b = 0`, $`c = 4` and $`\theta = 3 / 4`,
+along a curve, for $`x^4`. -/
 private theorem lojasiewicz_hypotheses_pow_four (γ : ℝ → ℝ) (s : Set ℝ) :
     (∀ t ∈ s, DifferentiableAt ℝ (fun y : ℝ ↦ y ^ 4) (γ t)) ∧ (∀ t ∈ s, (0 : ℝ) ≤ γ t ^ 4) ∧
       ∀ t ∈ s, 4 * (γ t ^ 4 - 0) ^ (3 / 4 : ℝ) ≤ ‖∇ (fun y : ℝ ↦ y ^ 4) (γ t)‖ :=
@@ -129,7 +136,7 @@ open TauCeti
 
 variable {γ : ℝ → ℝ} {t₀ : ℝ}
 
-/-- **Every forward negative gradient trajectory of `x⁴` converges to the critical point `0`.** -/
+/-- *Every forward negative gradient trajectory of $`x^4` converges to the critical point $`0`.* -/
 theorem tendsto_atTop_nhds_zero_of_neg_gradient_pow_four
     (hγ : IsIntegralCurveOn γ (fun _ x ↦ -∇ (fun y : ℝ ↦ y ^ 4) x) (Ici t₀)) :
     Tendsto γ atTop (𝓝 0) := by
@@ -141,10 +148,11 @@ theorem tendsto_atTop_nhds_zero_of_neg_gradient_pow_four
   rw [gradient_pow_four, mul_eq_zero, pow_eq_zero_iff three_ne_zero] at hcrit
   rwa [hcrit.resolve_left four_ne_zero] at hp
 
-/-- **The Łojasiewicz length bound is attained by `x⁴`.** A forward negative gradient trajectory
-`γ` of `x⁴` on `[t₀, ∞)` has length exactly `|γ t₀|`. This is the bound
-`(γ t₀ ^ 4 - 0) ^ (1 - θ) / (c (1 - θ))` of
-`IsIntegralCurveOn.integral_Ioi_norm_gradient_le_of_lojasiewicz` for `c = 4` and `θ = 3 / 4`. -/
+/-- *The Łojasiewicz length bound is attained by $`x^4`.* A forward negative gradient trajectory
+{lean}`γ` of $`x^4` on $`[t_0, \infty)` has length exactly {lean}`|γ t₀|`. This is the bound
+$`(\gamma t_0^4 - 0)^{1 - \theta} / (c (1 - \theta))` of
+{name}`IsIntegralCurveOn.integral_Ioi_norm_gradient_le_of_lojasiewicz` for $`c = 4` and
+$`\theta = 3 / 4`. -/
 theorem integral_Ioi_norm_gradient_pow_four
     (hγ : IsIntegralCurveOn γ (fun _ x ↦ -∇ (fun y : ℝ ↦ y ^ 4) x) (Ici t₀)) :
     ∫ t in Ioi t₀, ‖∇ (fun y : ℝ ↦ y ^ 4) (γ t)‖ = |γ t₀| := by
@@ -176,9 +184,9 @@ end IsIntegralCurveOn
 
 namespace TauCeti
 
-/-- **The forward trajectory of `x⁴` through `x₀` has length `|x₀|`**, the Łojasiewicz length
-bound: `t ↦ x₀ (1 + 8 x₀² t) ^ (-1 / 2)` solves `x' = -4 x³` for `t ≥ 0`
-(`TauCeti.hasDerivAt_mul_rpow_neg_gradient_pow_four`). -/
+/-- *The forward trajectory of $`x^4` through {lean}`x₀` has length $`|x_0|`*, the Łojasiewicz
+length bound: $`t \mapsto x_0 (1 + 8 x_0^2 t)^{-1 / 2}` solves $`x' = -4 x^3` for $`t \ge 0`
+({name}`TauCeti.hasDerivAt_mul_rpow_neg_gradient_pow_four`). -/
 theorem integral_Ioi_norm_gradient_pow_four_mul_rpow (x₀ : ℝ) :
     ∫ t in Ioi 0,
         ‖∇ (fun y : ℝ ↦ y ^ 4) (x₀ * (1 + 8 * x₀ ^ 2 * t) ^ (-(1 / 2 : ℝ)))‖ = |x₀| := by

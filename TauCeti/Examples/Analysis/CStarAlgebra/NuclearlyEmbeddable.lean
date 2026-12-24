@@ -7,12 +7,14 @@ module
 
 public import TauCeti.Analysis.CStarAlgebra.NuclearlyEmbeddable
 
+set_option doc.verso true
+
 /-!
 # Checks for nuclearly embeddable C⋆-algebras
 
-The complex numbers and the full matrix algebras `M_m(ℂ)` are nuclear, hence nuclearly
-embeddable, and nuclear embeddability passes along the injective star homomorphism `ℂ → M_2(ℂ)`
-onto the scalar matrices.
+The complex numbers and the full matrix algebras $`M_m(\mathbb{C})` are nuclear, hence nuclearly
+embeddable, and nuclear embeddability passes along the injective star homomorphism
+$`\mathbb{C} \to M_2(\mathbb{C})` onto the scalar matrices.
 -/
 
 public section

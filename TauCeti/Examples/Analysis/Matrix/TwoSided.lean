@@ -10,27 +10,29 @@ public import TauCeti.Analysis.Matrix.DiagonalIntertwining
 public import TauCeti.Analysis.Normed.Operator.RowCompact
 public import TauCeti.RingTheory.PowerSeries.Entire.Basic
 
+set_option doc.verso true
+
 /-!
 # An entire minor series without row compactness
 
-For a scalar `ϖ` with `0 < ‖ϖ‖ < 1`, the matrix `A i j = ϖ ^ (2 * i - j)`
-(natural subtraction) acts boundedly on `C₀(ℕ, K)`. Every row contains an entry equal to one,
-so its operator is not row compact. Its transpose does not act on `C₀` at all: the zeroth
+For a scalar $`\varpi` with $`0 < \|\varpi\| < 1`, the matrix $`A i j = \varpi^{2 \cdot i - j}`
+(natural subtraction) acts boundedly on $`C_0(\mathbb{N}, K)`. Every row contains an entry equal to
+one, so its operator is not row compact. Its transpose does not act on $`C_0` at all: the zeroth
 column of the transpose is the constant family one.
 
-Nevertheless the two-sided estimate with weights `w i = 2 * i`, `w' j = j` makes all its
+Nevertheless the two-sided estimate with weights $`w(i) = 2 \cdot i`, $`w'(j) = j` makes all its
 principal-minor sums convergent and its minor series entire. The matrix
-`B i j = ϖ ^ max i (j - i)` gives a row-compact realization of the same series. Indeed,
-`A i j * ϖ ^ j = ϖ ^ i * B i j`, so diagonal cancellation identifies all principal minors.
-This comparison does not claim bounded conjugacy or equality of operator spectra.
+$`B(i, j) = \varpi^{\max(i, j - i)}` gives a row-compact realization of the same series. Indeed,
+$`A(i, j) \cdot \varpi^j = \varpi^i \cdot B(i, j)`, so diagonal cancellation identifies all
+principal minors. This comparison does not claim bounded conjugacy or equality of operator spectra.
 
-These examples distinguish the hypotheses for a convergent matrix minor series, an operator
-on `C₀`, and a row-compact operator. They apply in particular to `ϖ = p` over `ℚ_p`.
+These examples distinguish the hypotheses for a convergent matrix minor series, an operator on
+$`C_0`, and a row-compact operator. They apply in particular to $`\varpi = p` over $`\mathbb{Q}_p`.
 
 ## References
 
-* J.-P. Serre, *Endomorphismes complètement continus des espaces de Banach p-adiques*,
-  Publ. Math. IHÉS **12** (1962), 69–85, §§3–5, for the row criterion and minor series.
+* J.-P. Serre, _Endomorphismes complètement continus des espaces de Banach p-adiques_,
+  Publ. Math. IHÉS *12* (1962), 69–85, §§3–5, for the row criterion and minor series.
 -/
 
 public section
@@ -43,10 +45,11 @@ namespace TauCeti.TwoSidedExample
 variable {K : Type*} [NormedField K]
 
 /-- For a topologically nilpotent scalar, a bounded matrix with null columns but non-null
-uniform row norms. Natural subtraction implements the exponent `max (2i - j) 0`. -/
+uniform row norms. Natural subtraction implements the exponent $`\max(2i - j, 0)`. -/
 def matrix (ϖ : K) : Matrix ℕ ℕ K := fun i j ↦ ϖ ^ (2 * i - j)
 
-/-- The matrix diagonally intertwined with `matrix ϖ`, with decaying rows when `‖ϖ‖ < 1`. -/
+/-- The matrix diagonally intertwined with {lean}`matrix ϖ`, with decaying rows when
+$`\|\varpi\| < 1`. -/
 def compactMatrix (ϖ : K) : Matrix ℕ ℕ K := fun i j ↦ ϖ ^ max i (j - i)
 
 @[simp]
@@ -73,7 +76,7 @@ theorem tendsto_matrix_column {ϖ : K} (hϖ : ‖ϖ‖ < 1) (j : ℕ) :
 
 variable [IsUltrametricDist K] [CompleteSpace K]
 
-/-- The matrix `ϖ ^ max(2i-j,0)` as a bounded operator on `c₀`. -/
+/-- The matrix $`\varpi^{\max(2i-j,0)}` as a bounded operator on $`c_0`. -/
 noncomputable def operator (ϖ : K) (hϖ : ‖ϖ‖ < 1) : C₀(ℕ, K) →L[K] C₀(ℕ, K) :=
   (matrix ϖ).toZeroAtInftyCLM (tendsto_matrix_column hϖ)
     ⟨1, norm_matrix_le_one hϖ.le⟩
@@ -105,7 +108,7 @@ theorem not_isRowCompact_operator (ϖ : K) (hϖ : ‖ϖ‖ < 1) :
   exact one_ne_zero (tendsto_nhds_unique tendsto_const_nhds hlim)
 
 omit [CompleteSpace K] in
-/-- The transpose has no continuous linear realization on `c₀`, since its zeroth column
+/-- The transpose has no continuous linear realization on $`c_0`, since its zeroth column
 is the constant family one. -/
 theorem not_exists_matrixCoeff_transpose (ϖ : K) :
     ¬∃ v : C₀(ℕ, K) →L[K] C₀(ℕ, K), v.matrixCoeff = (matrix ϖ)ᵀ := by
@@ -115,7 +118,7 @@ theorem not_exists_matrixCoeff_transpose (ϖ : K) :
   exact one_ne_zero (tendsto_nhds_unique tendsto_const_nhds hlim)
 
 omit [IsUltrametricDist K] [CompleteSpace K] in
-/-- The entries satisfy the two-sided estimate with weight difference `2i - j`. -/
+/-- The entries satisfy the two-sided estimate with weight difference $`2i - j`. -/
 theorem norm_matrix_le_zpow {ϖ : K} (hϖ₀ : ϖ ≠ 0) (hϖ₁ : ‖ϖ‖ ≤ 1) (i j : ℕ) :
     ‖matrix ϖ i j‖ ≤ ‖ϖ‖ ^ ((2 * i : ℤ) - j) := by
   rw [matrix_apply, norm_pow, ← zpow_natCast]
@@ -175,7 +178,7 @@ theorem isRowCompact_compactOperator (ϖ : K) (hϖ : ‖ϖ‖ < 1) :
   · simpa using norm_compactMatrix_le hϖ.le
 
 omit [IsUltrametricDist K] [CompleteSpace K] in
-/-- The intertwining diagonal is `d i = ϖ ^ i`; no inverse bound is asserted. -/
+/-- The intertwining diagonal is $`d i = \varpi^i`; no inverse bound is asserted. -/
 theorem diagonal_intertwining (ϖ : K) (i j : ℕ) :
     matrix ϖ i j * ϖ ^ j = ϖ ^ i * compactMatrix ϖ i j := by
   simp only [matrix_apply, compactMatrix_apply, ← pow_add]

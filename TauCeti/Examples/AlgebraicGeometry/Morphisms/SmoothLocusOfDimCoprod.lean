@@ -9,13 +9,17 @@ public import TauCeti.AlgebraicGeometry.Morphisms.Smooth.Locus.OfDim
 public import TauCeti.AlgebraicGeometry.Restrict
 public import Mathlib.AlgebraicGeometry.AffineSpace
 
+set_option doc.verso true
+
 /-!
 # Check: the smooth locus of a scheme that is not pure-dimensional
 
-For a field `k`, the disjoint union `X = 𝔸²_k ⊔ 𝔸¹_k` is smooth over `k`, so its smooth locus is
-all of `X`, and in particular dense. But `X` is not pure-dimensional, and the smooth locus of
-dimension `2` misses the line: a point of `𝔸¹_k` lies in `X_sm` but not in `X_sm^{(2)}`. So the
-equality `X_sm = X_sm^{(d)}` of the setting of Nash blowups needs `X` to be pure of dimension `d`.
+For a field $`k`, the disjoint union $`X = \mathbb{A}^2_k \sqcup \mathbb{A}^1_k` is smooth over
+$`k`, so its smooth locus is all of $`X`, and in particular dense. But $`X` is not pure-dimensional,
+and the smooth locus of dimension $`2` misses the line: a point of $`\mathbb{A}^1_k` lies in
+$`X_{\mathrm{sm}}` but not in $`X_{\mathrm{sm}}^{(2)}`. So the equality
+$`X_{\mathrm{sm}} = X_{\mathrm{sm}}^{(d)}` of the setting of Nash blowups needs $`X` to be pure of
+dimension $`d`.
 -/
 
 public section
@@ -30,24 +34,25 @@ noncomputable section
 
 variable (k : Type u) [Field k]
 
-/-- The plane `𝔸²_k`. -/
+/-- The plane $`\mathbb{A}^2_k`. -/
 abbrev plane : Scheme.{u} := 𝔸(ULift.{u} (Fin 2); Spec (.of k))
 
-/-- The line `𝔸¹_k`. -/
+/-- The line $`\mathbb{A}^1_k`. -/
 abbrev line : Scheme.{u} := 𝔸(ULift.{u} (Fin 1); Spec (.of k))
 
-/-- The disjoint union `𝔸²_k ⊔ 𝔸¹_k`. -/
+/-- The disjoint union $`\mathbb{A}^2_k \sqcup \mathbb{A}^1_k`. -/
 abbrev planeLine : Scheme.{u} := plane k ⨿ line k
 
-/-- `𝔸²_k ⊔ 𝔸¹_k` lies over `Spec k` through the structure morphisms of its two components. -/
+/-- $`\mathbb{A}^2_k \sqcup \mathbb{A}^1_k` lies over $`\operatorname{Spec} k` through the structure
+morphisms of its two components. -/
 instance overPlaneLine : (planeLine k).Over (Spec (.of k)) :=
   ⟨coprod.desc (plane k ↘ Spec (.of k)) (line k ↘ Spec (.of k))⟩
 
-/-- The inclusion of the line is a morphism over `Spec k`. -/
+/-- The inclusion of the line is a morphism over $`\operatorname{Spec} k`. -/
 instance isOver_inr : (coprod.inr : line k ⟶ planeLine k).IsOver (Spec (.of k)) :=
   ⟨coprod.inr_desc _ _⟩
 
-/-- `𝔸²_k ⊔ 𝔸¹_k` is smooth over `Spec k`. -/
+/-- $`\mathbb{A}^2_k \sqcup \mathbb{A}^1_k` is smooth over $`\operatorname{Spec} k`. -/
 instance smooth_planeLine : Smooth (planeLine k ↘ Spec (.of k)) :=
   have := HasRingHomProperty.instIsZariskiLocalAtSource (P := @Smooth)
   IsZariskiLocalAtSource.coprodDesc inferInstance inferInstance
@@ -56,7 +61,7 @@ instance smooth_planeLine : Smooth (planeLine k ↘ Spec (.of k)) :=
 example : (planeLine k ↘ Spec (.of k)).smoothLocus = ⊤ :=
   Scheme.Hom.smoothLocus_eq_top _
 
-/-- The image of a point of the line lies outside the smooth locus of dimension `2`. -/
+/-- The image of a point of the line lies outside the smooth locus of dimension $`2`. -/
 theorem inr_notMem_smoothLocusOfDim_two (p : line k) :
     (coprod.inr : line k ⟶ planeLine k) p ∉ smoothLocusOfDim k (planeLine k) 2 := by
   rw [← Scheme.Hom.mem_preimage, preimage_smoothLocusOfDim_eq]

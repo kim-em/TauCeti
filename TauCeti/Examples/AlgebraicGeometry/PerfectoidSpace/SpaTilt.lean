@@ -13,20 +13,29 @@ public import TauCeti.RingTheory.Perfectoid.Padic
 public import TauCeti.RingTheory.Valuation.Continuous.Valued
 public import TauCeti.NumberTheory.Padics.Complex.Basic
 
+set_option doc.verso true
+
 /-!
 # Checks for the tilting map on adic spectra
 
-We exercise `TauCeti.PerfectoidSpace.spaTilt` on `ℂ_p`, products `ℂ_p × ℂ_p`, perfect
-characteristic-`p` rings, and the zero ring:
+We exercise {name}`TauCeti.PerfectoidSpace.spaTilt` on $`\mathbb{C}_p`, products
+$`\mathbb{C}_p \times \mathbb{C}_p`, perfect characteristic-$`p` rings, and the zero ring:
 
-* On `ℂ_p`, every point of `Spa (ℂ_p, ℂ_p°)` tilts to the valuation comparing elements of `ℂ_p♭`
-  by the norm of their zeroth coordinate, and no ring homomorphism `ℂ_p♭ →+* ℂ_p` exists that could
-  realise `spaTilt` as a `comap`.
-* On `ℂ_p × ℂ_p`, tilting commutes with the pullbacks along both projections, and the compatible
-  idempotent `(1, 0)` remains separated by the supports of the tilted projection pullbacks.
-* For a perfect ring of characteristic `p`, `spaTilt` agrees with pullback along
-  `Pair.tiltPairHomOfCharP` (`uniformTilt.equivOfCharP`) and is mutually inverse to pullback along
-  `Pair.tiltPairHomOfCharPSymm`, while over a zero ring both domain and codomain are empty.
+* On $`\mathbb{C}_p`, every point of $`\operatorname{Spa}(\mathbb{C}_p, \mathbb{C}_p^\circ)` tilts
+  to the valuation comparing elements of $`\mathbb{C}_p^\flat` by the norm of their zeroth
+  coordinate, and no ring homomorphism from $`\mathbb{C}_p^\flat` to $`\mathbb{C}_p` exists that
+  could realise {name (full := TauCeti.PerfectoidSpace.spaTilt)}`spaTilt` as a pullback along a ring
+  homomorphism.
+* On $`\mathbb{C}_p \times \mathbb{C}_p`, tilting commutes with the pullbacks along both
+  projections, and the compatible idempotent $`(1, 0)` remains separated by the supports of the
+  tilted projection pullbacks.
+* For a perfect ring of characteristic $`p`,
+  {name (full := TauCeti.PerfectoidSpace.spaTilt)}`spaTilt` agrees with pullback along
+  {name (full := TauCeti.Huber.Pair.tiltPairHomOfCharP)}`Pair.tiltPairHomOfCharP`
+  ({name (full := TauCeti.Perfectoid.uniformTilt.equivOfCharP)}`uniformTilt.equivOfCharP`) and is
+  mutually inverse to pullback along
+  {name (full := TauCeti.Huber.Pair.tiltPairHomOfCharPSymm)}`Pair.tiltPairHomOfCharPSymm`, while
+  over a zero ring both domain and codomain are empty.
 -/
 
 public section
@@ -45,7 +54,8 @@ local instance : IsTateRing (uniformTilt p ℂ_[p]) :=
 
 section PadicComplex
 
-/-- The canonical valuation of `ℂ_p` defines a point of `Spa (ℂ_p, ℂ_p°)`. -/
+/-- The canonical valuation of $`\mathbb{C}_p` defines a point of
+$`\operatorname{Spa}(\mathbb{C}_p, \mathbb{C}_p^\circ)`. -/
 private noncomputable def padicComplexNormPoint : spa (Pair.powerBounded ℂ_[p]).plus :=
   ⟨ofValuation (Valued.v : Valuation ℂ_[p] NNReal), (mem_spa_iff _ _).mpr ⟨by
     rw [isContinuous_ofValuation_iff]
@@ -100,7 +110,8 @@ local instance : Fact (IsTopologicallyNilpotent (p : ℂ_[p] × ℂ_[p])) :=
 local instance : IsTateRing (uniformTilt p (ℂ_[p] × ℂ_[p])) :=
   (RingHom.id (ℂ_[p] × ℂ_[p])).isTateRing_uniformTilt (p := p) continuous_id
 
-/-- The first projection `ℂ_p × ℂ_p → ℂ_p` as a morphism of Huber pairs. -/
+/-- The first projection $`\mathbb{C}_p \times \mathbb{C}_p \to \mathbb{C}_p` as a morphism of Huber
+pairs. -/
 private noncomputable def fstPair : Pair.Hom (Pair.powerBounded (ℂ_[p] × ℂ_[p]))
     (Pair.powerBounded ℂ_[p]) where
   toRingHom := RingHom.fst _ _
@@ -109,7 +120,8 @@ private noncomputable def fstPair : Pair.Hom (Pair.powerBounded (ℂ_[p] × ℂ_
     rw [Pair.powerBounded_plus, mem_powerBoundedSubring] at hx ⊢
     exact (isPowerBounded_prod_iff.mp hx).1
 
-/-- The second projection `ℂ_p × ℂ_p → ℂ_p` as a morphism of Huber pairs. -/
+/-- The second projection $`\mathbb{C}_p \times \mathbb{C}_p \to \mathbb{C}_p` as a morphism of
+Huber pairs. -/
 private noncomputable def sndPair : Pair.Hom (Pair.powerBounded (ℂ_[p] × ℂ_[p]))
     (Pair.powerBounded ℂ_[p]) where
   toRingHom := RingHom.snd _ _

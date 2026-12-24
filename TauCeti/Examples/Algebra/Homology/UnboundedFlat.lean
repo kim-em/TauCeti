@@ -11,15 +11,17 @@ public import TauCeti.Algebra.Homology.TotallyAcyclic.Basic
 public import Mathlib.Algebra.Algebra.ZMod
 import Mathlib.RingTheory.Flat.Basic
 
+set_option doc.verso true
+
 /-!
 # An unbounded acyclic free complex which is not K-flat
 
-The complex with `ℤ/4` in every integer degree and differential multiplication by `2`
-is acyclic. Nevertheless, tensoring it with the discrete module `ℤ/2` produces a complex
-with `ℤ/2` in every degree and zero differential. Thus even an acyclic complex of finite
+The complex with $`\mathbb{Z}/4` in every integer degree and differential multiplication by $`2`
+is acyclic. Nevertheless, tensoring it with the discrete module $`\mathbb{Z}/2` produces a complex
+with $`\mathbb{Z}/2` in every degree and zero differential. Thus even an acyclic complex of finite
 free modules need not be K-flat when it is unbounded.
 
-We use `TauCeti.alternatingMulRightComplex` for the complex, and the existing single-row
+We use {name}`TauCeti.alternatingMulRightComplex` for the complex, and the existing single-row
 tensor comparison to calculate its tensor with the discrete residue module. K-flat
 resolutions and Koszul symmetry show that an acyclic K-flat model would give an acyclic
 tensor instead.
@@ -27,7 +29,7 @@ tensor instead.
 ## References
 
 * The Stacks Project, More on Algebra, Section 15.60 (Tag 06XZ), K-flat complexes.
-* N. Spaltenstein, *Resolutions of unbounded complexes*, Compositio Math. 65 (1988).
+* N. Spaltenstein, _Resolutions of unbounded complexes_, Compositio Math. 65 (1988).
 -/
 
 public section
@@ -38,14 +40,15 @@ open CategoryTheory Limits MonoidalCategory HomologicalComplex
 
 namespace TauCeti.UnboundedFlat
 
-/-- Reduction modulo `2` makes `ℤ/2` an algebra over `ℤ/4`. -/
+/-- Reduction modulo $`2` makes $`\mathbb{Z}/2` an algebra over $`\mathbb{Z}/4`. -/
 local instance residueAlgebra : Algebra (ZMod 4) (ZMod 2) :=
   ZMod.algebra' (ZMod 2) 2 (by decide)
 
-/-- The residue module `ℤ/2` over `ℤ/4`, with the reduction scalar action. -/
+/-- The residue module $`\mathbb{Z}/2` over $`\mathbb{Z}/4`, with the reduction scalar action. -/
 abbrev residue : ModuleCat (ZMod 4) := ModuleCat.of (ZMod 4) (ZMod 2)
 
-/-- The unbounded complex `⋯ → ℤ/4 → ℤ/4 → ⋯` with every differential equal to `2`. -/
+/-- The unbounded complex $`\cdots \to \mathbb{Z}/4 \to \mathbb{Z}/4 \to \cdots` with every
+differential equal to $`2`. -/
 abbrev complex : CochainComplex (ModuleCat (ZMod 4)) ℤ :=
   alternatingMulRightComplex (2 : ZMod 4) 2 (by decide) (by decide)
 
@@ -56,7 +59,7 @@ example (i : ℤ) : Module.Finite (ZMod 4) (complex.X i) := inferInstance
 
 example (i : ℤ) : Module.Flat (ZMod 4) (complex.X i) := inferInstance
 
-/-- The complex is acyclic: in `ℤ/4`, the annihilator and the image of `2` coincide. -/
+/-- The complex is acyclic: in $`\mathbb{Z}/4`, the annihilator and the image of $`2` coincide. -/
 theorem acyclic_complex : complex.Acyclic := by
   have h : ∀ x : ZMod 4, x * 2 = 0 ↔ ∃ y, y * 2 = x := by decide
   exact (isTotallyAcyclic_alternatingMulRightComplex

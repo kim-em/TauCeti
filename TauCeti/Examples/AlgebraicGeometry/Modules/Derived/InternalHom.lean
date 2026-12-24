@@ -7,31 +7,37 @@ module
 
 public import TauCeti.AlgebraicGeometry.Modules.Derived.InternalHom
 
+set_option doc.verso true
+
 /-!
-# The derived internal Hom of `𝒪_X`-modules
+# The derived internal Hom of $`\mathcal{O}_X`-modules
 
-For a scheme `X`, the category `X.Modules` of `𝒪_X`-modules is closed monoidal and additive in
-each variable (`AlgebraicGeometry.Scheme.Modules.instMonoidalClosed`,
-`AlgebraicGeometry.Scheme.Modules.instMonoidalPreadditive`), has all products, and is
+For a scheme $`X`, the category {name (full := AlgebraicGeometry.Scheme.Modules)}`Scheme.Modules`
+of $`\mathcal{O}_X`-modules is closed monoidal and additive in each variable
+({name}`AlgebraicGeometry.Scheme.Modules.instMonoidalClosed`,
+{name}`AlgebraicGeometry.Scheme.Modules.instMonoidalPreadditive`), has all products, and is
 Grothendieck abelian, so every unbounded complex has a K-injective replacement
-(`TauCeti.hasKInjectiveResolutions_of_isGrothendieckAbelian`). Hence the general constructions
-apply to `𝒪_X`-modules:
+({name}`TauCeti.hasKInjectiveResolutions_of_isGrothendieckAbelian`). Hence the general constructions
+apply to $`\mathcal{O}_X`-modules:
 
-* the derived internal Hom bifunctor on `D(𝒪_X)`, the internal Hom complex `𝓗om^•(I, J)` between
-  K-injective replacements `I` of `K` and `J` of `L`, and its identification with `R𝓗om(K, L)`
-  below;
-* the internal Hom complex out of the structure sheaf in degree `0` is the target,
-  `𝓗om^•(𝒪_X[0], L) ≅ L`, and so is the derived internal Hom, `R𝓗om(𝒪_X[0], L) ≅ L`;
-* the global sections `Hom(𝒪_X, -)` of the internal Hom complex representing `R𝓗om(K, L)` have
-  cohomology `Hom_{D(𝒪_X)}(K, L[n])` in degree `n`.
+* the derived internal Hom bifunctor on $`D(\mathcal{O}_X)`, the internal Hom complex
+  $`\mathcal{H}om^\bullet(I, J)` between K-injective replacements $`I` of $`K` and $`J` of $`L`, and
+  its identification with $`R\mathcal{H}om(K, L)` below;
+* the internal Hom complex out of the structure sheaf in degree $`0` is the target,
+  $`\mathcal{H}om^\bullet(\mathcal{O}_X[0], L) \cong L`, and so is the derived internal Hom,
+  $`R\mathcal{H}om(\mathcal{O}_X[0], L) \cong L`;
+* the global sections $`\operatorname{Hom}(\mathcal{O}_X, -)` of the internal Hom complex
+  representing $`R\mathcal{H}om(K, L)` have cohomology
+  $`\operatorname{Hom}_{D(\mathcal{O}_X)}(K, L[n])` in degree $`n`.
 
-The internal Hom complex `𝓗om^•(K, J)` from `K` itself into `J` is `R𝓗om(K, L)` of
-[Stacks, Section 20.42 (08DH)]. `TauCeti.derivedInternalHomQObjObjIso` identifies it with the
-bifunctor above, given a separating family of objects `G` for which `- ⊗ G` preserves acyclic
-complexes. For `𝒪_X`-modules the extensions by zero `j_! 𝒪_U` of the structure sheaf form such a
-family: they separate (`SheafOfModules.isSeparating_freeYonedaFunctor`) and are flat, so tensoring
-with them preserves acyclic complexes
-(`TauCeti.AlgebraicGeometry.Coherent.acyclic_tensorRight_of_ofObj_freeYonedaFunctor_obj`).
+The internal Hom complex $`\mathcal{H}om^\bullet(K, J)` from $`K` itself into $`J` is
+$`R\mathcal{H}om(K, L)` of \[Stacks, Section 20.42 (08DH)\].
+{name}`TauCeti.derivedInternalHomQObjObjIso` identifies it with the bifunctor above, given a
+separating family of objects $`G` for which $`- \otimes G` preserves acyclic complexes. For
+$`\mathcal{O}_X`-modules the extensions by zero $`j_! \mathcal{O}_U` of the structure sheaf form
+such a family: they separate ({name}`SheafOfModules.isSeparating_freeYonedaFunctor`) and are flat,
+so tensoring with them preserves acyclic complexes
+({name}`TauCeti.AlgebraicGeometry.Coherent.acyclic_tensorRight_of_ofObj_freeYonedaFunctor_obj`).
 
 ## References
 

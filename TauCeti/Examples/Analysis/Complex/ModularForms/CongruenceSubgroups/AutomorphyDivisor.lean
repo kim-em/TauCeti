@@ -11,34 +11,40 @@ import TauCeti.Analysis.Complex.RiemannSurface.Differential.Residue.Duality
 import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.Cusp.Count
 import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.Elliptic.Gamma.Zero
 import TauCeti.NumberTheory.ModularForms.LevelOne.DimensionFormula
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for the even-weight automorphy divisor at level one
 
-The level-one modular curve `X(1)` has genus `0`, one elliptic point of each order `2` and `3`, and
-one cusp. The weight-`k` divisor of the automorphy sheaf of `SL(2, ℤ)` therefore has degree
-`k (0 - 1) + ⌊k / 4⌋ + ⌊k / 3⌋ + k / 2` for even `k`
-(`Subgroup.degree_automorphyDivisor_map_sl2zToPSL2R`).
+The level-one modular curve $`X(1)` has genus $`0`, one elliptic point of each order $`2` and $`3`,
+and one cusp. The weight-$`k` divisor of the automorphy sheaf of $`\operatorname{SL}(2, \mathbb{Z})`
+therefore has degree $`k (0 - 1) + \lfloor k / 4\rfloor + \lfloor k / 3\rfloor + k / 2` for even
+$`k` ({name}`Subgroup.degree_automorphyDivisor_map_sl2zToPSL2R`).
 
-* `automorphySections_two_eq_bot`: in weight `2` the degree is `-2 + 0 + 0 + 1 = -1`, so there are
-  no modular forms of weight `2` and level one. Without the floors the degree would be
-  `-2 + 1 / 2 + 2 / 3 + 1 = 1 / 6`.
-* `exists_meromorphic_weight_two`: weight-`2` automorphic functions of level one that are
-  meromorphic on `ℍ` and not identically zero do exist, such as the coefficient `f` of
-  `π^* ω = f dτ` for a meromorphic `1`-form `ω` on `X(1)`. No condition at the cusp is asserted;
-  the vanishing above concerns forms holomorphic on `ℍ` and at the cusp.
-* `automorphySections_three_eq_bot`: in weight `3` the element `-I ∈ SL(2, ℤ)` acts by the
-  scalar `(-1) ^ 3 = -1`, so every section vanishes.
-* `finrank_automorphySections_four`: in weight `4`, where `-I` acts by `+1`, the degree is
-  `-4 + 1 + 1 + 2 = 0` and Riemann–Roch on the genus-`0` curve gives a line of forms.
-* Mathlib's modular forms of weight `4` and level one, also a line
-  (`ModularForm.levelOne_weight_four_rank_one`), are spanned by the Eisenstein series `E₄`
-  (`ModularForm.span_singleton_E₄_eq_top`). Identifying them with the sections above is not
+* {forward (full := TauCeti.Examples.AutomorphyDivisor.automorphySections_two_eq_bot)}`automorphySections_two_eq_bot`:
+  in weight $`2` the degree is $`-2 + 0 + 0 + 1 = -1`, so there are no modular forms of weight $`2`
+  and level one. Without the floors the degree would be $`-2 + 1 / 2 + 2 / 3 + 1 = 1 / 6`.
+* {forward (full := TauCeti.Examples.AutomorphyDivisor.exists_meromorphic_weight_two)}`exists_meromorphic_weight_two`:
+  weight-$`2` automorphic functions of level one that are meromorphic on $`\mathbb{H}` and not
+  identically zero do exist, such as the coefficient $`f` of $`\pi^* \omega = f \, d\tau` for a
+  meromorphic $`1`-form $`\omega` on $`X(1)`. No condition at the cusp is asserted; the vanishing
+  above concerns forms holomorphic on $`\mathbb{H}` and at the cusp.
+* {forward (full := TauCeti.Examples.AutomorphyDivisor.automorphySections_three_eq_bot)}`automorphySections_three_eq_bot`:
+  in weight $`3` the element $`-I \in \operatorname{SL}(2, \mathbb{Z})` acts by the scalar
+  $`(-1)^3 = -1`, so every section vanishes.
+* {forward (full := TauCeti.Examples.AutomorphyDivisor.finrank_automorphySections_four)}`finrank_automorphySections_four`:
+  in weight $`4`, where $`-I` acts by $`+1`, the degree is $`-4 + 1 + 1 + 2 = 0` and Riemann–Roch on
+  the genus-$`0` curve gives a line of forms.
+* Mathlib's modular forms of weight $`4` and level one, also a line
+  ({name}`ModularForm.levelOne_weight_four_rank_one`), are spanned by the Eisenstein series $`E_4`
+  ({name}`ModularForm.span_singleton_E₄_eq_top`). Identifying them with the sections above is not
   shown here.
 
 ## References
 
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005], §3.5.
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_], §3.5.
 -/
 
 public section
@@ -50,7 +56,7 @@ open scoped MatrixGroups
 
 namespace TauCeti.Examples.AutomorphyDivisor
 
-/-- `X(1)` has one elliptic point of order `2`, the orbit of `i`. -/
+/-- $`X(1)` has one elliptic point of order $`2`, the orbit of $`i`. -/
 theorem card_cardStabilizerOnOrbit_eq_two :
     Nat.card {q : orbitRel.Quotient ((⊤ : Subgroup SL(2, ℤ)).map sl2zToPSL2R) ℍ //
       cardStabilizerOnOrbit q = 2} = 1 := by
@@ -58,7 +64,7 @@ theorem card_cardStabilizerOnOrbit_eq_two :
   rw [Gamma0_one_top, Nat.card_eq_fintype_card (α := {x : ZMod 1 // x ^ 2 + 1 = 0})] at h
   exact h.trans (by decide)
 
-/-- `X(1)` has one elliptic point of order `3`, the orbit of `ρ`. -/
+/-- $`X(1)` has one elliptic point of order $`3`, the orbit of {name}`ρ`. -/
 theorem card_cardStabilizerOnOrbit_eq_three :
     Nat.card {q : orbitRel.Quotient ((⊤ : Subgroup SL(2, ℤ)).map sl2zToPSL2R) ℍ //
       cardStabilizerOnOrbit q = 3} = 1 := by
@@ -66,13 +72,13 @@ theorem card_cardStabilizerOnOrbit_eq_three :
   rw [Gamma0_one_top, Nat.card_eq_fintype_card (α := {x : ZMod 1 // x ^ 2 - x + 1 = 0})] at h
   exact h.trans (by decide)
 
-/-- `X(1)` has one cusp. -/
+/-- $`X(1)` has one cusp. -/
 theorem card_cuspOrbit : Nat.card ((⊤ : Subgroup SL(2, ℤ)).map sl2zToPSL2R).CuspOrbit = 1 := by
   have h := card_cuspOrbit_Gamma0 1
   rw [Gamma0_one_top] at h
   exact h.trans (by decide)
 
-/-- `X(1)` has genus `0`: `12 g + 3 + 4 + 6 = 12 + 1`. -/
+/-- $`X(1)` has genus $`0`: $`12 g + 3 + 4 + 6 = 12 + 1`. -/
 theorem genus_compactifiedQuotient :
     genus ((⊤ : Subgroup SL(2, ℤ)).map sl2zToPSL2R).CompactifiedQuotient = 0 := by
   have h := (⊤ : Subgroup SL(2, ℤ)).twelve_mul_genus_compactifiedQuotient_map_sl2zToPSL2R_add
@@ -80,7 +86,8 @@ theorem genus_compactifiedQuotient :
     Subgroup.withCenter_def, top_sup_eq, Subgroup.index_top] at h
   omega
 
-/-- The degree of the weight-`2 n` divisor of `X(1)`: `-2 n + ⌊n / 2⌋ + ⌊2 n / 3⌋ + n`. -/
+/-- The degree of the weight-$`2 n` divisor of $`X(1)`:
+$`-2 n + \lfloor n / 2\rfloor + \lfloor2 n / 3\rfloor + n`. -/
 theorem degree_automorphyDivisor
     {ω : OneForm ((⊤ : Subgroup SL(2, ℤ)).map sl2zToPSL2R).CompactifiedQuotient}
     (hω : ∀ x, ω.MeromorphicAt x) (hω₀ : ∀ x, ω.order x ≠ ⊤) (n : ℕ) :
@@ -91,15 +98,16 @@ theorem degree_automorphyDivisor
   push_cast
   ring
 
-/-- The lift of `SL(2, ℤ)` to `SL(2, ℝ)` has image the level-one group in `PSL(2, ℝ)`. -/
+/-- The lift of $`\operatorname{SL}(2, \mathbb{Z})` to $`\operatorname{SL}(2, \mathbb{R})` has image
+the level-one group in $`\operatorname{PSL}(2, \mathbb{R})`. -/
 theorem map_mk'_map_top :
     ((⊤ : Subgroup SL(2, ℤ)).map (Matrix.SpecialLinearGroup.map (Int.castRingHom ℝ))).map
         (QuotientGroup.mk' (Subgroup.center SL(2, ℝ))) =
       (⊤ : Subgroup SL(2, ℤ)).map sl2zToPSL2R :=
   (⊤ : Subgroup SL(2, ℤ)).map_mk'_map_specialLinearGroupMap
 
-/-- **There are no modular forms of weight `2` and level one**: the weight-`2` divisor of `X(1)`
-has degree `-1`. -/
+/-- *There are no modular forms of weight $`2` and level one*: the weight-$`2` divisor of $`X(1)`
+has degree $`-1`. -/
 theorem automorphySections_two_eq_bot :
     automorphySections
         ((⊤ : Subgroup SL(2, ℤ)).map (Matrix.SpecialLinearGroup.map (Int.castRingHom ℝ))) 2
@@ -117,12 +125,12 @@ theorem automorphySections_two_eq_bot :
   norm_num only at this
   exact Submodule.eq_bot_of_subsingleton
 
-/-- **Weight-`2` automorphic functions of level one that are meromorphic on `ℍ` exist**: for a
-meromorphic `1`-form `ω` on `X(1)` that is not identically zero, the coefficient `f` of the
-pullback `π^* ω = f dτ` satisfies the weight-`2` transformation law of the automorphy sections, is
-meromorphic on `ℍ`, and is not identically zero near any point of `ℍ`. No condition at the cusp
-is asserted. The forms of weight `2` that are holomorphic on `ℍ` and at the cusp vanish
-(`automorphySections_two_eq_bot`). -/
+/-- *Weight-$`2` automorphic functions of level one that are meromorphic on $`\mathbb{H}` exist*:
+for a meromorphic $`1`-form $`\omega` on $`X(1)` that is not identically zero, the coefficient $`f`
+of the pullback $`\pi^* \omega = f \, d\tau` satisfies the weight-$`2` transformation law of the
+automorphy sections, is meromorphic on $`\mathbb{H}`, and is not identically zero near any point of
+$`\mathbb{H}`. No condition at the cusp is asserted. The forms of weight $`2` that are holomorphic
+on $`\mathbb{H}` and at the cusp vanish ({name}`automorphySections_two_eq_bot`). -/
 theorem exists_meromorphic_weight_two :
     ∃ f : ℍ → ℂ,
       (∀ g ∈ (⊤ : Subgroup SL(2, ℤ)).map (Matrix.SpecialLinearGroup.map (Int.castRingHom ℝ)),
@@ -136,7 +144,7 @@ theorem exists_meromorphic_weight_two :
   rw [← map_mk'_map_top]
   exact Subgroup.mem_map_of_mem _ hg
 
-/-- **In weight `3` the element `-I` forces every section to vanish.** -/
+/-- *In weight $`3` the element $`-I` forces every section to vanish.* -/
 theorem automorphySections_three_eq_bot :
     automorphySections
         ((⊤ : Subgroup SL(2, ℤ)).map (Matrix.SpecialLinearGroup.map (Int.castRingHom ℝ))) 3
@@ -144,8 +152,8 @@ theorem automorphySections_three_eq_bot :
   (Submodule.eq_bot_iff _).mpr fun _ hF ↦ (mem_automorphySections_iff.mp hF).eq_zero_of_neg_one_mem
     (Subgroup.mem_map.mpr ⟨-1, Subgroup.mem_top _, by ext i j; simp⟩) (by decide)
 
-/-- **In weight `4` the forms of level one form a line**: the weight-`4` divisor of `X(1)` has
-degree `0`, and Riemann–Roch on the genus-`0` curve gives `0 + 1 - 0 = 1`. -/
+/-- *In weight $`4` the forms of level one form a line*: the weight-$`4` divisor of $`X(1)` has
+degree $`0`, and Riemann–Roch on the genus-$`0` curve gives $`0 + 1 - 0 = 1`. -/
 theorem finrank_automorphySections_four :
     Module.finrank ℂ (automorphySections
         ((⊤ : Subgroup SL(2, ℤ)).map (Matrix.SpecialLinearGroup.map (Int.castRingHom ℝ))) 4

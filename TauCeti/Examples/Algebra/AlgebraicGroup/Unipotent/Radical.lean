@@ -13,23 +13,28 @@ public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Reductive.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Symplectic.Reductive.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Unipotent.Radical.Characteristic
 
+set_option doc.verso true
+
 /-!
 # Checks for unipotent radicals
 
-The defining Hopf ideal of the unipotent radical `R_u(G)` cuts out `R_u(G)` as a closed subgroup
-of `G`, so larger ideals give smaller subgroups: the zero ideal gives `R_u(G) = G` and the
-augmentation ideal gives `R_u(G) = 1`. Over any field `k`:
+The defining Hopf ideal of the unipotent radical $`R_u(G)` cuts out $`R_u(G)` as a closed subgroup
+of $`G`, so larger ideals give smaller subgroups: the zero ideal gives $`R_u(G) = G` and the
+augmentation ideal gives $`R_u(G) = 1`. Over any field $`k`:
 
-* the radical ideal of `𝔾_a` is zero, so `R_u(𝔾_a) = 𝔾_a`;
-* the radical ideal of `GL_n` is the augmentation ideal, so `R_u(GL_n) = 1`;
-* the radical ideal of `SL_n` is the augmentation ideal, so `R_u(SL_n) = 1`; for `n = 2` this
-  holds in every characteristic although `SL₂` contains the non-normal one-dimensional unipotent
-  subgroup `U₂`: maximality is among normal subgroups;
-* the radical ideal of `Sp₂ₘ` is the augmentation ideal, so `R_u(Sp₂ₘ) = 1`.
+* the radical ideal of $`\mathbb{G}_a` is zero, so $`R_u(\mathbb{G}_a) = \mathbb{G}_a`;
+* the radical ideal of $`\operatorname{GL}_n` is the augmentation ideal, so
+  $`R_u(\operatorname{GL}_n) = 1`;
+* the radical ideal of $`\operatorname{SL}_n` is the augmentation ideal, so
+  $`R_u(\operatorname{SL}_n) = 1`; for $`n = 2` this holds in every characteristic although
+  $`\operatorname{SL}_2` contains the non-normal one-dimensional unipotent subgroup $`U_2`:
+  maximality is among normal subgroups;
+* the radical ideal of $`\operatorname{Sp}_{2m}` is the augmentation ideal, so
+  $`R_u(\operatorname{Sp}_{2m}) = 1`.
 
 The last three are the pseudo-reductivity of reductive groups,
-`TauCeti.reductiveCommHopfAlgProperty.pseudoReductive`, applied to the reductivity of `GL_n`,
-`SL_n` and `Sp₂ₘ` over every field.
+{name}`TauCeti.reductiveCommHopfAlgProperty.pseudoReductive`, applied to the reductivity of
+$`\operatorname{GL}_n`, $`\operatorname{SL}_n` and $`\operatorname{Sp}_{2m}` over every field.
 -/
 
 public section

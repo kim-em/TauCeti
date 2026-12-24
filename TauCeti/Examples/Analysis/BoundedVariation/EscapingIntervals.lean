@@ -9,16 +9,19 @@ public import TauCeti.Analysis.BoundedVariation.Weighted.Basic
 public import TauCeti.Analysis.BoundedVariation.Real
 import Mathlib.Algebra.Order.Interval.Set.Group
 
-/-!
-# Escaping intervals: compactness in `L¹(μ)` needs finite mass
+set_option doc.verso true
 
-For the weight `0` on `ℝ`, whose measure `e^{-0} · volume` is Lebesgue measure, of infinite
-mass, the intervals `U_k = (k, k + 1)` all have perimeter `2`. Their indicators converge to `0` in
-`L¹_loc`: every compact set meets `U_k` in a null set, in fact the empty set, for large `k`. They
-do not converge to `0` in `L¹`, since each `U_k` has measure `1`, and no subsequence converges in
-`L¹` to the indicator of any set, since `U_j` and `U_k` are disjoint for `j ≠ k`, so the distance
-between their indicators is `2`. So compactness in `L¹(μ)` of sets with bounded weighted perimeter
-needs the finite total mass `μ(E) < ∞`.
+/-!
+# Escaping intervals: compactness in $`L^1(\mu)` needs finite mass
+
+For the weight $`0` on $`\mathbb{R}`, whose measure $`e^{-0} \cdot \operatorname{volume}` is
+Lebesgue measure, of infinite mass, the intervals $`U_k = (k, k + 1)` all have perimeter $`2`. Their
+indicators converge to $`0` in $`L^1_{\mathrm{loc}}`: every compact set meets $`U_k` in a null set,
+in fact the empty set, for large $`k`. They do not converge to $`0` in $`L^1`, since each $`U_k` has
+measure $`1`, and no subsequence converges in $`L^1` to the indicator of any set, since $`U_j` and
+$`U_k` are disjoint for $`j \ne k`, so the distance between their indicators is $`2`. So compactness
+in $`L^1(\mu)` of sets with bounded weighted perimeter needs the finite total mass
+$`\mu(E) < \infty`.
 -/
 
 open Filter MeasureTheory Set TopologicalSpace

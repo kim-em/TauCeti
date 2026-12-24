@@ -8,14 +8,16 @@ module
 import TauCeti.Analysis.InnerProductSpace.Polar.Frobenius
 import TauCeti.Analysis.InnerProductSpace.Polar.Isometry
 
+set_option doc.verso true
+
 /-!
 # Checks: scaling, singular values and isometries of the canonical polar factor
 
-Over `ℂ`, scaling the identity by `i` leaves the modulus `1` and multiplies the polar factor by
-the phase `i`. The map `2 e₀ e₁ᵀ`, which sends `e₁` to `2 e₀`, has polar factor `e₀ e₁ᵀ` with
-singular values `1, 0`, nuclear seminorm and squared Frobenius seminorm `1`, its rank. The zero
-map has polar factor `0`, which is not an isometric embedding of a nonzero space, while every
-isometry agrees with it on `(ker 0)ᗮ = ⊥`.
+Over $`\mathbb{C}`, scaling the identity by $`i` leaves the modulus $`1` and multiplies the polar
+factor by the phase $`i`. The map $`2 e_0 e_1^T`, which sends $`e_1` to $`2 e_0`, has polar factor
+$`e_0 e_1^T` with singular values $`1, 0`, nuclear seminorm and squared Frobenius seminorm $`1`, its
+rank. The zero map has polar factor $`0`, which is not an isometric embedding of a nonzero space,
+while every isometry agrees with it on $`(\ker 0)^{\perp} = \bot`.
 -/
 
 open LinearMap Module TauCeti.UnitarilyInvariantSeminorm

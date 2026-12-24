@@ -8,22 +8,28 @@ module
 public import TauCeti.Algebra.Lie.Orthogonal.Cartan
 public import TauCeti.Algebra.Lie.Orthogonal.SlTwo
 import TauCeti.Algebra.Lie.Orthogonal.Killing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Cartan decomposition of `𝔰𝔬(2, 1)`
+# The Cartan decomposition of $`\mathfrak{so}(2, 1)`
 
-On `𝔰𝔬(2, 1) = LieAlgebra.Orthogonal.so' (Fin 2) (Fin 1) ℝ`, the matrix Cartan involution
-`θ X = -Xᵀ` (`LieAlgebra.Orthogonal.isCartanInvolution_restrictNegConjTranspose_so'`) has:
+On $`\mathfrak{so}(2, 1)` = {lean}`LieAlgebra.Orthogonal.so' (Fin 2) (Fin 1) ℝ`, the matrix Cartan
+involution $`\theta X = -X^T`
+({name}`LieAlgebra.Orthogonal.isCartanInvolution_restrictNegConjTranspose_so'`) has:
 
-* Killing form `B(X, Y) = tr(XY)`, the case `p + q - 2 = 1` of `TauCeti.killingForm_so'_apply`;
-* fixed subalgebra `𝔨 = 𝔰𝔬(2)`, the block matrices `[[A, 0], [0, 0]]` with `A` skew-symmetric of
-  size two, of dimension one;
-* `-1`-eigenspace `𝔭` of dimension two.
+* Killing form $`B(X, Y) = \operatorname{tr}(XY)`, the case $`p + q - 2 = 1` of
+  {name}`TauCeti.killingForm_so'_apply`;
+* fixed subalgebra $`\mathfrak{k} = \mathfrak{so}(2)`, the block matrices $`[[A, 0], [0, 0]]` with
+  $`A` skew-symmetric of size two, of dimension one;
+* $`-1`-eigenspace $`\mathfrak{p}` of dimension two.
 
-In the coordinates `TauCeti.soTwoOneMatrix x y z` of `𝔰𝔬(2, 1)` (the image of
-`[[x, y], [z, -x]] ∈ 𝔰𝔩₂(ℝ)` under `TauCeti.slTwoLieEquivSoTwoOne`), `𝔨` is `x = 0, z = -y` and
-`𝔭` is `y = z`, the images of the skew-symmetric and of the symmetric trace-zero matrices; the
-isomorphism intertwines the two Cartan involutions by `TauCeti.slTwoLieEquivSoTwoOne_neg_transpose`.
+In the coordinates {forward_lean}`TauCeti.soTwoOneMatrix x y z` of $`\mathfrak{so}(2, 1)` (the image
+of $`[[x, y], [z, -x]] \in \mathfrak{sl}_2(\mathbb{R})` under
+{name}`TauCeti.slTwoLieEquivSoTwoOne`), $`\mathfrak{k}` is $`x = 0, z = -y` and $`\mathfrak{p}` is
+$`y = z`, the images of the skew-symmetric and of the symmetric trace-zero matrices; the isomorphism
+intertwines the two Cartan involutions by {name}`TauCeti.slTwoLieEquivSoTwoOne_neg_transpose`.
 -/
 
 public section
@@ -34,18 +40,18 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 
 namespace TauCeti
 
-/-- The Killing form of `𝔰𝔬(2, 1)` is `B(X, Y) = tr(XY)`. -/
+/-- The Killing form of $`\mathfrak{so}(2, 1)` is $`B(X, Y) = \operatorname{tr}(XY)`. -/
 theorem killingForm_soTwoOne_apply (X Y : so' (Fin 2) (Fin 1) ℝ) :
     killingForm ℝ (so' (Fin 2) (Fin 1) ℝ) X Y =
       ((X : Matrix (Fin 2 ⊕ Fin 1) (Fin 2 ⊕ Fin 1) ℝ) * Y).trace := by
   rw [killingForm_so'_apply]
   norm_num
 
-/-- The Cartan involution `X ↦ -Xᵀ` of `𝔰𝔬(2, 1)`. -/
+/-- The Cartan involution $`X \mapsto -X^T` of $`\mathfrak{so}(2, 1)`. -/
 noncomputable def soTwoOneCartanInvolution : so' (Fin 2) (Fin 1) ℝ ≃ₗ⁅ℝ⁆ so' (Fin 2) (Fin 1) ℝ :=
   (so' (Fin 2) (Fin 1) ℝ).restrictNegConjTranspose fun _ ↦ conjTranspose_mem_so'
 
-/-- `soTwoOneCartanInvolution` sends `X` to `-Xᵀ`. -/
+/-- {name}`soTwoOneCartanInvolution` sends {lean}`X` to $`-X^T`. -/
 @[simp]
 theorem coe_soTwoOneCartanInvolution_apply (X : so' (Fin 2) (Fin 1) ℝ) :
     (soTwoOneCartanInvolution X : Matrix (Fin 2 ⊕ Fin 1) (Fin 2 ⊕ Fin 1) ℝ) =
@@ -53,19 +59,21 @@ theorem coe_soTwoOneCartanInvolution_apply (X : so' (Fin 2) (Fin 1) ℝ) :
   rw [soTwoOneCartanInvolution, LieSubalgebra.coe_restrictNegConjTranspose_apply,
     conjTranspose_eq_transpose_of_trivial]
 
-/-- `X ↦ -Xᵀ` is a Cartan involution of `𝔰𝔬(2, 1)`. -/
+/-- $`X \mapsto -X^T` is a Cartan involution of $`\mathfrak{so}(2, 1)`. -/
 theorem isCartanInvolution_soTwoOneCartanInvolution :
     soTwoOneCartanInvolution.IsCartanInvolution :=
   isCartanInvolution_restrictNegConjTranspose_so' (by simp)
 
-/-- `X ↦ -Xᵀ` sends `TauCeti.soTwoOneMatrix x y z` to `TauCeti.soTwoOneMatrix (-x) (-z) (-y)`. -/
+/-- $`X \mapsto -X^T` sends {lean}`TauCeti.soTwoOneMatrix x y z` to
+{lean}`TauCeti.soTwoOneMatrix (-x) (-z) (-y)`. -/
 theorem coe_soTwoOneCartanInvolution_apply_of_coe_eq {X : so' (Fin 2) (Fin 1) ℝ} {x y z : ℝ}
     (hX : (X : Matrix (Fin 2 ⊕ Fin 1) (Fin 2 ⊕ Fin 1) ℝ) = soTwoOneMatrix x y z) :
     (soTwoOneCartanInvolution X : Matrix (Fin 2 ⊕ Fin 1) (Fin 2 ⊕ Fin 1) ℝ) =
       soTwoOneMatrix (-x) (-z) (-y) := by
   rw [coe_soTwoOneCartanInvolution_apply, hX, soTwoOneMatrix_transpose, soTwoOneMatrix_neg]
 
-/-- The fixed subalgebra `𝔨` of `X ↦ -Xᵀ` on `𝔰𝔬(2, 1)` in coordinates: `x = 0` and `z = -y`. -/
+/-- The fixed subalgebra $`\mathfrak{k}` of $`X \mapsto -X^T` on $`\mathfrak{so}(2, 1)` in
+coordinates: $`x = 0` and $`z = -y`. -/
 theorem mem_fixedSubalgebra_soTwoOneCartanInvolution_iff {X : so' (Fin 2) (Fin 1) ℝ} :
     X ∈ soTwoOneCartanInvolution.toLieHom.fixedSubalgebra ↔
       ∃ y, (X : Matrix (Fin 2 ⊕ Fin 1) (Fin 2 ⊕ Fin 1) ℝ) = soTwoOneMatrix 0 y (-y) := by
@@ -80,7 +88,8 @@ theorem mem_fixedSubalgebra_soTwoOneCartanInvolution_iff {X : so' (Fin 2) (Fin 1
     obtain ⟨rfl, rfl, rfl⟩ := soTwoOneMatrix_inj.mp h
     simp
 
-/-- The `-1`-eigenspace `𝔭` of `X ↦ -Xᵀ` on `𝔰𝔬(2, 1)` in coordinates: `y = z`. -/
+/-- The $`-1`-eigenspace $`\mathfrak{p}` of $`X \mapsto -X^T` on $`\mathfrak{so}(2, 1)` in
+coordinates: $`y = z`. -/
 theorem mem_cartanP_soTwoOneCartanInvolution_iff {X : so' (Fin 2) (Fin 1) ℝ} :
     X ∈ soTwoOneCartanInvolution.cartanP ↔
       ∃ x y, (X : Matrix (Fin 2 ⊕ Fin 1) (Fin 2 ⊕ Fin 1) ℝ) = soTwoOneMatrix x y y := by
@@ -95,15 +104,16 @@ theorem mem_cartanP_soTwoOneCartanInvolution_iff {X : so' (Fin 2) (Fin 1) ℝ} :
     obtain ⟨rfl, rfl, rfl⟩ := soTwoOneMatrix_inj.mp h
     rfl
 
-/-- The coordinates `x = 0`, `z = -y` give the block matrix `[[A, 0], [0, 0]]` with
-`A = [[0, 2y], [-2y, 0]]`. -/
+/-- The coordinates $`x = 0`, $`z = -y` give the block matrix $`[[A, 0], [0, 0]]` with
+$`A = [[0, 2y], [-2y, 0]]`. -/
 private theorem soTwoOneMatrix_zero_neg (y : ℝ) :
     soTwoOneMatrix 0 y (-y) = fromBlocks !![0, 2 * y; -(2 * y), 0] 0 0 0 := by
   rw [soTwoOneMatrix_def]
   congr 1 <;> ext i j <;> fin_cases i <;> fin_cases j <;> simp <;> ring
 
-/-- `𝔨 = 𝔰𝔬(2)`: the fixed subalgebra of `X ↦ -Xᵀ` on `𝔰𝔬(2, 1)` consists of the block matrices
-`[[A, 0], [0, 0]]` with `A` skew-symmetric of size two. -/
+/-- $`\mathfrak{k} = \mathfrak{so}(2)`: the fixed subalgebra of $`X \mapsto -X^T` on
+$`\mathfrak{so}(2, 1)` consists of the block matrices $`[[A, 0], [0, 0]]` with $`A` skew-symmetric
+of size two. -/
 theorem mem_fixedSubalgebra_soTwoOneCartanInvolution_iff_fromBlocks
     {X : so' (Fin 2) (Fin 1) ℝ} :
     X ∈ soTwoOneCartanInvolution.toLieHom.fixedSubalgebra ↔
@@ -125,7 +135,7 @@ theorem mem_fixedSubalgebra_soTwoOneCartanInvolution_iff_fromBlocks
     have hji := congrFun (congrFun hA' j) i
     fin_cases i <;> fin_cases j <;> simp at hij hji ⊢ <;> linarith
 
-/-- The linear map `y ↦ TauCeti.soTwoOneMatrix 0 y (-y)` onto `𝔨`. -/
+/-- The linear map {lean}`fun y : ℝ => TauCeti.soTwoOneMatrix 0 y (-y)` onto $`\mathfrak{k}`. -/
 private noncomputable def soTwoOneK : ℝ →ₗ[ℝ] so' (Fin 2) (Fin 1) ℝ where
   toFun y := ⟨soTwoOneMatrix 0 y (-y), soTwoOneMatrix_mem_so' _ _ _⟩
   map_add' y y' := Subtype.ext <| by
@@ -133,12 +143,13 @@ private noncomputable def soTwoOneK : ℝ →ₗ[ℝ] so' (Fin 2) (Fin 1) ℝ wh
   map_smul' r y := Subtype.ext <| by
     simp [← soTwoOneMatrix_smul]
 
-/-- The coercion of `soTwoOneK y` is `TauCeti.soTwoOneMatrix 0 y (-y)`. -/
+/-- The coercion of {lean}`soTwoOneK y` is {lean}`TauCeti.soTwoOneMatrix 0 y (-y)`. -/
 private theorem coe_soTwoOneK_apply (y : ℝ) :
     (soTwoOneK y : Matrix (Fin 2 ⊕ Fin 1) (Fin 2 ⊕ Fin 1) ℝ) = soTwoOneMatrix 0 y (-y) :=
   rfl
 
-/-- The linear map `(x, y) ↦ TauCeti.soTwoOneMatrix x y y` onto `𝔭`. -/
+/-- The linear map {lean}`fun ((x, y) : ℝ × ℝ) => TauCeti.soTwoOneMatrix x y y` onto
+$`\mathfrak{p}`. -/
 private noncomputable def soTwoOneP : ℝ × ℝ →ₗ[ℝ] so' (Fin 2) (Fin 1) ℝ where
   toFun v := ⟨soTwoOneMatrix v.1 v.2 v.2, soTwoOneMatrix_mem_so' _ _ _⟩
   map_add' v w := Subtype.ext <| by
@@ -146,12 +157,12 @@ private noncomputable def soTwoOneP : ℝ × ℝ →ₗ[ℝ] so' (Fin 2) (Fin 1)
   map_smul' r v := Subtype.ext <| by
     simp [soTwoOneMatrix_smul]
 
-/-- The coercion of `soTwoOneP v` is `TauCeti.soTwoOneMatrix v.1 v.2 v.2`. -/
+/-- The coercion of {lean}`soTwoOneP v` is {lean}`TauCeti.soTwoOneMatrix v.1 v.2 v.2`. -/
 private theorem coe_soTwoOneP_apply (v : ℝ × ℝ) :
     (soTwoOneP v : Matrix (Fin 2 ⊕ Fin 1) (Fin 2 ⊕ Fin 1) ℝ) = soTwoOneMatrix v.1 v.2 v.2 :=
   rfl
 
-/-- `𝔨 = 𝔰𝔬(2)` is one-dimensional. -/
+/-- $`\mathfrak{k} = \mathfrak{so}(2)` is one-dimensional. -/
 theorem finrank_fixedSubalgebra_soTwoOneCartanInvolution :
     finrank ℝ soTwoOneCartanInvolution.toLieHom.fixedSubalgebra = 1 := by
   have hinj : Function.Injective soTwoOneK := fun y y' h ↦ by
@@ -171,7 +182,7 @@ theorem finrank_fixedSubalgebra_soTwoOneCartanInvolution :
   rw [hrange, finrank_self] at this
   exact this
 
-/-- `𝔭` is two-dimensional. -/
+/-- $`\mathfrak{p}` is two-dimensional. -/
 theorem finrank_cartanP_soTwoOneCartanInvolution :
     finrank ℝ soTwoOneCartanInvolution.cartanP = 2 := by
   have hinj : Function.Injective soTwoOneP := fun v w h ↦ by

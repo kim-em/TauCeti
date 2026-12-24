@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootCollection.Basic
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.B.RankTwo
 
+set_option doc.verso true
+
 /-!
 # A short–long B₂ collection calculation
 
@@ -16,8 +18,8 @@ short-root divided power of degree two past the long-root vector. The last term 
 multiplied by both bracket signs. The reversed product checks the minus sign and
 reversed middle factors in the opposite double-chain formula.
 
-The root and coroot numbering is that of `TauCeti.DynkinType.b2Index`, following
-Bourbaki, *Lie Groups and Lie Algebras*, Chapters 4–6, Plate II.
+The root and coroot numbering is that of {name}`TauCeti.DynkinType.b2Index`, following
+Bourbaki, _Lie Groups and Lie Algebras_, Chapters 4–6, Plate II.
 -/
 
 public section
@@ -61,7 +63,8 @@ local notation "e" => (fun k : Fin 8 ↦ _root_.UniversalEnvelopingAlgebra.ι �
   ((1 : ℚ) ⊗ₜ[ℤ] root c (b2Index k)))
 
 /-- The short–long B₂ calculation: the final root vector carries the product of
-`sign N_(short,long)` and `sign N_(short,short+long)`. -/
+$`\operatorname{sign} N_{(\mathrm{short},\mathrm{long})}` and
+$`\operatorname{sign} N_{(\mathrm{short},\mathrm{short}+\mathrm{long})}`. -/
 theorem short_two_mul_long :
     dividedPower 2 (e 1) * e 0 = e 0 * dividedPower 2 (e 1) +
       c.structConst (b2Index 1) (b2Index 0) • (e 2 * e 1) +

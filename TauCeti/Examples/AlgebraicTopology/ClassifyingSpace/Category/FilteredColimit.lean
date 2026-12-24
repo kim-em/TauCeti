@@ -9,24 +9,27 @@ public import TauCeti.Algebra.Category.ModuleCat.AB
 public import TauCeti.Algebra.Category.ModuleCat.FilteredColimits
 public import TauCeti.AlgebraicTopology.ClassifyingSpace.Category.FilteredColimit
 
+set_option doc.verso true
+
 /-!
 # Checks: homology of classifying spaces with module coefficients and filtered colimits
 
-`TauCeti.CategoryTheory.classifyingSpace_filteredColimit_homology` says that for a filtered
-diagram `D` of small categories, `colim_j Hₙ(B (D j); R) ⟶ Hₙ(B (colim D); R)` is an isomorphism
-whenever colimits of the shape of `D` are exact in the coefficients. These checks apply it with
-coefficients in a module `M` over a ring `A` whose universe is unrelated to that of the
+{name}`TauCeti.CategoryTheory.classifyingSpace_filteredColimit_homology` says that for a filtered
+diagram $`D` of small categories,
+$`\operatorname{colim}_j H_n(B(D(j)); R) \to H_n(B(\operatorname{colim} D); R)` is an isomorphism
+whenever colimits of the shape of $`D` are exact in the coefficients. These checks apply it with
+coefficients in a module $`M` over a ring $`A` whose universe is unrelated to that of the
 categories, the case of a fixed left module over any unital ring:
 
 * the comparison map is an isomorphism;
-* `𝒞 ↦ Hₙ(B𝒞; M)` preserves all small filtered colimits;
-* for any colimit cocone `c` over `D`, every class of `Hₙ(B c.pt; M)` comes from some
-  `Hₙ(B (D j); M)`, and a class of `Hₙ(B (D j); M)` that vanishes in `Hₙ(B c.pt; M)` already
-  vanishes in some later `Hₙ(B (D k); M)`.
+* $`\mathcal{C} \mapsto H_n(B\mathcal{C}; M)` preserves all small filtered colimits;
+* for any colimit cocone $`c` over $`D`, every class of $`H_n(B(c_{\mathrm{pt}}); M)` comes from
+  some $`H_n(B(D(j)); M)`, and a class of $`H_n(B(D(j)); M)` that vanishes in
+  $`H_n(B(c_{\mathrm{pt}}); M)` already vanishes in some later $`H_n(B(D(k)); M)`.
 
 ## References
 
-* D. Quillen, *Higher algebraic K-theory: I*, in *Algebraic K-theory I*, Lecture Notes in Math.
+* D. Quillen, _Higher algebraic K-theory: I_, in _Algebraic K-theory I_, Lecture Notes in Math.
   341, Springer, 1973, §1, Proposition 3, p. 92.
 -/
 

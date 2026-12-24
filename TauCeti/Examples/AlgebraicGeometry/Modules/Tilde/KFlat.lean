@@ -8,13 +8,15 @@ module
 public import TauCeti.AlgebraicGeometry.Modules.Tilde.KFlat
 import TauCeti.CategoryTheory.Abelian.GrothendieckAxioms.Colim
 
+set_option doc.verso true
+
 /-!
 # Unbounded affine K-flat resolution checks
 
 These examples exercise the native free cellular resolution and its natural augmentation on
 arbitrary unbounded complexes. The degreewise associated sheaf of a complex of free modules with
-zero differentials is K-flat, and the complex with one copy of `ℤ` in every integer degree gives
-an example unbounded in both directions.
+zero differentials is K-flat, and the complex with one copy of $`\mathbb{Z}` in every integer degree
+gives an example unbounded in both directions.
 -/
 
 noncomputable section

@@ -8,12 +8,15 @@ module
 public import TauCeti.Analysis.BoundedVariation.Weighted.Cluster.Gaussian.Model.CellTail
 import TauCeti.Probability.Distributions.Gaussian.Cdf
 
+set_option doc.verso true
+
 /-!
 # Checks: Gaussian tail bound for the model cells
 
-* At the apex `0` the tail bound reads `γ(Ω^m_i) ≤ 1 − Φ(0) = 1/2`, for every `q ≥ 2`.
-* Moving the apex along the cell ray, `x_t = t (q e_i − (1, …, 1))`, the `i`-th coordinate
-  `t (q − 1)` tends to `∞`, and the measure of the cell `x_t + Ω^m_i` tends to `0`.
+* At the apex $`0` the tail bound reads $`\gamma(\Omega^m_i) \le 1 - \Phi(0) = 1/2`, for every
+  $`q \ge 2`.
+* Moving the apex along the cell ray, $`x_t = t (q e_i - (1, \ldots, 1))`, the $`i`-th coordinate
+  $`t (q - 1)` tends to $`\infty`, and the measure of the cell $`x_t + \Omega^m_i` tends to $`0`.
 -/
 
 public section

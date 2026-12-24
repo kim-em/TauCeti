@@ -8,15 +8,17 @@ module
 import TauCeti.AlgebraicGeometry.EllipticCurve.Montgomery.Double
 import Mathlib.Algebra.Field.ZMod
 
+set_option doc.verso true
+
 /-!
 # Examples of Montgomery doubling
 
-These computations distinguish the `(A + 2)/4` convention from `(A - 2)/4`, exhibit
-factor-detecting arithmetic over a composite residue ring, and show why correctness is stated
-on nonsingular native points rather than arbitrary pairs. The final examples use the
-correctness theorem on singular models and in characteristics three and two. In characteristic
-two, the scaled relation with nonzero `D` forces `A = 0`, so only that degenerate model is covered.
-They also show that the hypothesis `D ≠ 0` is needed: with `D = 0` every pair doubles to `(0, 0)`.
+These computations distinguish the $`(A + 2)/4` convention from $`(A - 2)/4`, exhibit
+factor-detecting arithmetic over a composite residue ring, and show why correctness is stated on
+nonsingular native points rather than arbitrary pairs. The final examples use the correctness
+theorem on singular models and in characteristics three and two. In characteristic two, the scaled
+relation with nonzero $`D` forces $`A = 0`, so only that degenerate model is covered. They also show
+that the hypothesis $`D \ne 0` is needed: with $`D = 0` every pair doubles to $`(0, 0)`.
 -/
 
 namespace TauCeti.Montgomery

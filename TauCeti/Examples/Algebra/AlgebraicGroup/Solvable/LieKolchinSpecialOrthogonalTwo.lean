@@ -10,19 +10,23 @@ public import TauCeti.Algebra.AlgebraicGroup.SpecialOrthogonal.Connected
 public import TauCeti.Algebra.AlgebraicGroup.SpecialOrthogonal.StandardComodule
 public import TauCeti.Algebra.Coalgebra.Comodule.Weight.Vector
 public import TauCeti.LinearAlgebra.Matrix.SpecialOrthogonalGroup.Center
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `SO₂` over `ℝ`: Lie–Kolchin needs an algebraically closed field
+# $`\operatorname{SO}_2` over $`\mathbb{R}`: Lie–Kolchin needs an algebraically closed field
 
-The special orthogonal group `SO₂` over `ℝ` is geometrically connected
-(`TauCeti.SpecialOrthogonal.geometricallyConnectedCommHopfAlgProperty_coordinateHopfAlgebra_two`)
+The special orthogonal group $`\operatorname{SO}_2` over $`\mathbb{R}` is geometrically connected
+({name}`TauCeti.SpecialOrthogonal.geometricallyConnectedCommHopfAlgProperty_coordinateHopfAlgebra_two`)
 and commutative on points over every commutative ring
-(`Matrix.SpecialOrthogonalGroup.mul_comm_of_le_two`), but its standard comodule `ℝ²` has
-no nonzero weight vector
-(`TauCeti.Examples.LieKolchinSpecialOrthogonalTwo.not_hasNonzeroWeightVector`): the rational point
-rotation by `90°` (`TauCeti.Matrix.SpecialOrthogonalGroup.coordinateRotation 0 1`) would
-act on a weight vector by a real scalar, and it has no real eigenvector.
-So the conclusion of the Lie–Kolchin theorem fails over the non-algebraically-closed field `ℝ`.
+({name}`Matrix.SpecialOrthogonalGroup.mul_comm_of_le_two`), but its standard comodule
+$`\mathbb{R}^2` has no nonzero weight vector
+({forward}`TauCeti.Examples.LieKolchinSpecialOrthogonalTwo.not_hasNonzeroWeightVector`): the
+rational point rotation by $`90^\circ`
+({name}`TauCeti.Matrix.SpecialOrthogonalGroup.coordinateRotation` with indices $`0` and $`1`) would
+act on a weight vector by a real scalar, and it has no real eigenvector. So the conclusion of the
+Lie–Kolchin theorem fails over the non-algebraically-closed field $`\mathbb{R}`.
 -/
 
 public section
@@ -41,12 +45,13 @@ example :
     geometricallyConnectedCommHopfAlgProperty ℝ (SpecialOrthogonal.coordinateHopfAlgebra ℝ 2) :=
   SpecialOrthogonal.geometricallyConnectedCommHopfAlgProperty_coordinateHopfAlgebra_two ℝ
 
-/-- **`SO₂` is commutative**: special orthogonal `2 × 2` matrices over a commutative ring
+/-- *`SO₂` is commutative*: special orthogonal `2 × 2` matrices over a commutative ring
 commute. -/
 example {R : Type*} [CommRing R] (g h : specialOrthogonalGroup (Fin 2) R) : g * h = h * g :=
   SpecialOrthogonalGroup.mul_comm_of_le_two le_rfl g h
 
-/-- Rotation by `90°`, the coordinate rotation `!![0, -1; 1, 0]`, has no real eigenvector. -/
+/-- Rotation by $`90^\circ`, the coordinate rotation {lean}`!![0, -1; 1, 0]`, has no real
+eigenvector. -/
 theorem eq_zero_of_coordinateRotation_mulVec_eq_smul {a : ℝ} {v : Fin 2 → ℝ}
     (h : (Matrix.SpecialOrthogonalGroup.coordinateRotation (R := ℝ) (0 : Fin 2) 1 (by decide) :
       Matrix (Fin 2) (Fin 2) ℝ) *ᵥ v = a • v) :
@@ -60,9 +65,9 @@ theorem eq_zero_of_coordinateRotation_mulVec_eq_smul {a : ℝ} {v : Fin 2 → �
   fin_cases i
   exacts [hv0, hv1]
 
-/-- **The standard comodule of `SO₂` over `ℝ` has no nonzero weight vector**, so the conclusion
-of the Lie–Kolchin theorem fails for the connected commutative group `SO₂` over the
-non-algebraically-closed field `ℝ`. -/
+/-- *The standard comodule of $`\operatorname{SO}_2` over $`\mathbb{R}` has no nonzero weight
+vector*, so the conclusion of the Lie–Kolchin theorem fails for the connected commutative group
+$`\operatorname{SO}_2` over the non-algebraically-closed field $`\mathbb{R}`. -/
 theorem not_hasNonzeroWeightVector :
     letI := SpecialOrthogonal.standardComodule ℝ 2
     ¬Comodule.HasNonzeroWeightVector ℝ (SpecialOrthogonal.coordinateHopfAlgebra ℝ 2)

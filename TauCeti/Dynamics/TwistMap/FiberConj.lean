@@ -13,28 +13,35 @@ import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Topology.Order.IntermediateValue
 import TauCeti.Analysis.Calculus.FDeriv.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changing the height coordinate of a twist map of the open strip
 
-Let `φ` be an open partial homeomorphism of `ℝ` from an interval `J` onto an interval `J'`
-(`φ.source = J`, `φ.target = J'`), strictly increasing on `J`. The fibre map
-`Φ(x, y) = (x, φ(y))` carries the strip `ℝ × J` onto the strip `ℝ × J'`, and the conjugate
-`Φ ∘ F ∘ Φ⁻¹` (`TauCeti.openStripFiberConj φ F`) of a map `F` of `ℝ × J` is
+Let $`\varphi` be an open partial homeomorphism of $`\mathbb{R}` from an interval $`J` onto an
+interval $`J'` ({forward_lean}`∀ (φ : OpenPartialHomeomorph ℝ ℝ) (J : Set ℝ), φ.source = J → True`,
+the target of $`\varphi` is $`J'`), strictly increasing on $`J`. The fibre map
+$`\Phi(x, y) = (x, \varphi(y))` carries the strip $`\mathbb{R} \times J` onto the strip
+$`\mathbb{R} \times J'`, and the conjugate $`\Phi \circ F \circ \Phi^{-1}`
+({forward_lean}`TauCeti.openStripFiberConj φ F`) of a map $`F` of $`\mathbb{R} \times J` is
 
-`(x, y') ↦ (F₁(x, φ⁻¹(y')), φ(F₂(x, φ⁻¹(y'))))`.
+$`(x, y') \mapsto (F_1(x, \varphi^{-1}(y')), \varphi(F_2(x, \varphi^{-1}(y'))))`.
 
-* `TauCeti.IsOpenStripTwistLift.openStripFiberConj`: if `F` is a positive twist lift of the open
-  strip `ℝ × J`, its conjugate is a positive twist lift of `ℝ × J'`: the deck translation only
-  moves `x`, an increasing change of height keeps `y ↦ F₁(x, y)` increasing, and it carries the
-  ends of `J` to the ends of `J'`.
-* `TauCeti.IsMonotoneTwistMap.openStripFiberConj`: if moreover `F` is a monotone twist map and `φ`
-  is `C¹` with positive derivative on `J` (so `φ` is strictly increasing and `φ⁻¹` is `C¹`), the
-  conjugate is a monotone twist map: its twist is `∂F₁/∂y · (φ⁻¹)'(y') > 0`.
+* {forward}`TauCeti.IsOpenStripTwistLift.openStripFiberConj`: if $`F` is a positive twist lift of
+  the open strip $`\mathbb{R} \times J`, its conjugate is a positive twist lift of
+  $`\mathbb{R} \times J'`: the deck translation only moves $`x`, an increasing change of height
+  keeps $`y \mapsto F_1(x, y)` increasing, and it carries the ends of $`J` to the ends of $`J'`.
+* {forward}`TauCeti.IsMonotoneTwistMap.openStripFiberConj`: if moreover $`F` is a monotone twist map
+  and $`\varphi` is $`C^1` with positive derivative on $`J` (so $`\varphi` is strictly increasing
+  and $`\varphi^{-1}` is $`C^1`), the conjugate is a monotone twist map: its twist is
+  $`\partial F_1/\partial y \cdot (\varphi^{-1})'(y') > 0`.
 
 A decreasing change of height reverses the twist instead (Katok–Hasselblatt, *Introduction to the
 Modern Theory of Dynamical Systems*, Section 9.2, for twist maps of the annulus); for the closed
-strip this is `TauCeti.isTwistLift_stripFiberConj_iff`.
+strip this is
+{name (scope := "TauCeti.Dynamics.TwistMap.TwistLift")}`TauCeti.isTwistLift_stripFiberConj_iff`.
 -/
 
 public section
@@ -45,9 +52,10 @@ open Set Filter Topology
 
 namespace TauCeti
 
-/-- The conjugate `Φ ∘ F ∘ Φ⁻¹` of a map `F` of the plane by the fibre map `Φ(x, y) = (x, φ(y))`,
-for an open partial homeomorphism `φ` of `ℝ`: on the strip `ℝ × φ.target` it is
-`(x, y') ↦ (F₁(x, φ⁻¹(y')), φ(F₂(x, φ⁻¹(y'))))`. -/
+/-- The conjugate $`\Phi \circ F \circ \Phi^{-1}` of a map {lean}`F` of the plane by the fibre map
+$`\Phi(x, y) = (x, \varphi(y))`, for an open partial homeomorphism {lean}`φ` of $`\mathbb{R}`: on
+the strip {lean}`ℝ × φ.target` it is
+$`(x, y') \mapsto (F_1(x, \varphi^{-1}(y')), \varphi(F_2(x, \varphi^{-1}(y'))))`. -/
 def openStripFiberConj (φ : OpenPartialHomeomorph ℝ ℝ)
     (F : OpenPartialHomeomorph (ℝ × ℝ) (ℝ × ℝ)) : OpenPartialHomeomorph (ℝ × ℝ) (ℝ × ℝ) :=
   ((OpenPartialHomeomorph.refl ℝ).prod φ).symm.trans
@@ -67,8 +75,8 @@ theorem openStripFiberConj_symm :
   simp only [openStripFiberConj, OpenPartialHomeomorph.trans_symm_eq_symm_trans_symm,
     OpenPartialHomeomorph.symm_symm, OpenPartialHomeomorph.trans_assoc]
 
-/-- If `F` maps the strip `ℝ × φ.source` onto itself, the conjugate is defined on the strip
-`ℝ × φ.target`. -/
+/-- If {lean}`F` maps the strip {lean}`ℝ × φ.source` onto itself, the conjugate is defined on the
+strip {lean}`ℝ × φ.target`. -/
 theorem openStripFiberConj_source (hs : F.source = univ ×ˢ φ.source)
     (ht : F.target = univ ×ˢ φ.source) :
     (openStripFiberConj φ F).source = univ ×ˢ φ.target := by
@@ -78,8 +86,8 @@ theorem openStripFiberConj_source (hs : F.source = univ ×ˢ φ.source)
   simpa [openStripFiberConj, hs] using fun hy : y ∈ φ.target =>
     ⟨φ.map_target hy, (hm ⟨mem_univ x, φ.map_target hy⟩).2⟩
 
-/-- If `F` maps the strip `ℝ × φ.source` onto itself, the conjugate maps the strip
-`ℝ × φ.target` onto itself. -/
+/-- If {lean}`F` maps the strip {lean}`ℝ × φ.source` onto itself, the conjugate maps the strip
+{lean}`ℝ × φ.target` onto itself. -/
 theorem openStripFiberConj_target (hs : F.source = univ ×ˢ φ.source)
     (ht : F.target = univ ×ˢ φ.source) :
     (openStripFiberConj φ F).target = univ ×ˢ φ.target := by
@@ -88,9 +96,10 @@ theorem openStripFiberConj_target (hs : F.source = univ ×ˢ φ.source)
 
 namespace IsOpenStripTwistLift
 
-/-- **An increasing change of height keeps a twist lift.** If `F` is a positive twist lift of the
-open strip `ℝ × J`, `J = φ.source`, and `φ` is strictly increasing on `J`, then the conjugate of
-`F` by `(x, y) ↦ (x, φ(y))` is a positive twist lift of the open strip `ℝ × φ.target`. -/
+/-- *An increasing change of height keeps a twist lift.* If {lean}`F` is a positive twist lift of
+the open strip $`\mathbb{R} \times J`, $`J` = {lean}`φ.source`, and {lean}`φ` is strictly increasing
+on $`J`, then the conjugate of {lean}`F` by $`(x, y) \mapsto (x, \varphi(y))` is a positive twist
+lift of the open strip {lean}`ℝ × φ.target`. -/
 theorem openStripFiberConj (hF : IsOpenStripTwistLift ℓ φ.source F)
     (hφ : StrictMonoOn φ φ.source) :
     IsOpenStripTwistLift ℓ φ.target (TauCeti.openStripFiberConj φ F) := by
@@ -134,10 +143,12 @@ end IsOpenStripTwistLift
 
 namespace IsMonotoneTwistMap
 
-/-- **An increasing `C¹` change of height keeps a monotone twist map.** If `F` is a monotone twist
-map of the open strip `ℝ × J`, `J = φ.source`, and `φ` is `C¹` with `φ' > 0` on `J`, then the
-conjugate of `F` by `(x, y) ↦ (x, φ(y))` is a monotone twist map of the open strip
-`ℝ × φ.target`, with twist `∂F₁/∂y · (φ⁻¹)' = ∂F₁/∂y / φ'(φ⁻¹)`. -/
+/-- *An increasing $`C^1` change of height keeps a monotone twist map.* If {lean}`F` is a monotone
+twist map of the open strip $`\mathbb{R} \times J`, $`J` = {lean}`φ.source`, and {lean}`φ` is $`C^1`
+with $`\varphi' > 0` on $`J`, then the conjugate of {lean}`F` by $`(x, y) \mapsto (x, \varphi(y))`
+is a monotone twist map of the open strip {lean}`ℝ × φ.target`, with twist
+$`\partial F_1/\partial y \cdot (\varphi^{-1})' = \partial F_1/\partial y / \varphi'(\varphi^{-1})`.
+-/
 theorem openStripFiberConj (hF : IsMonotoneTwistMap ℓ φ.source F)
     (hφd : ContDiffOn ℝ 1 φ φ.source) (hderiv : ∀ y ∈ φ.source, 0 < deriv φ y) :
     IsMonotoneTwistMap ℓ φ.target (TauCeti.openStripFiberConj φ F) := by

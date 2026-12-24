@@ -8,14 +8,17 @@ module
 public import TauCeti.Algebra.Category.ModuleCat.Tower.MittagLeffler.Tower
 public import TauCeti.Algebra.Category.ModuleCat.Tower.Padic
 
-/-!
-# The tower `×p` on `ℤ` is not Mittag–Leffler in the categorical sense
+set_option doc.verso true
 
-In the tower `ℤ ← ℤ ← ⋯` with transitions multiplication by a prime `p`, the images `p^(k - n) ℤ`
-of the composite transitions into the `n`-th term decrease strictly with `k`. Through the
-comparison `TauCeti.ModuleTower.isMittagLeffler_iff_isMittagLefflerTower`, the statement that it
-is not Mittag–Leffler for modules (its `lim¹ ≅ ℤ_[p] ⧸ ℤ` does not vanish) gives the same for image
-subobjects.
+/-!
+# The tower $`\times p` on $`\mathbb{Z}` is not Mittag–Leffler in the categorical sense
+
+In the tower $`\mathbb{Z} \leftarrow \mathbb{Z} \leftarrow \cdots` with transitions multiplication
+by a prime $`p`, the images $`p^{k - n} \mathbb{Z}` of the composite transitions into the $`n`-th
+term decrease strictly with $`k`. Through the comparison
+{name}`TauCeti.ModuleTower.isMittagLeffler_iff_isMittagLefflerTower`, the statement that it is not
+Mittag–Leffler for modules (its $`\lim^1 \cong \mathbb{Z}_p / \mathbb{Z}` does not vanish) gives the
+same for image subobjects.
 -/
 
 public section

@@ -7,21 +7,25 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.Harmonic.Decay
 import TauCeti.Analysis.InnerProductSpace.Harmonic.Linear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A linear function is harmonic and unbounded
 
-Liouville's theorem (`InnerProductSpace.HarmonicOnNhd.exists_const_forall_eq_of_bounded`) says
-that a bounded harmonic function on a finite-dimensional real inner product space is constant.
-This file checks that its boundedness hypothesis is load-bearing. For `v ≠ 0` the linear function
-`u = ⟪v, ·⟫`, which on `ℝⁿ` with `v = e₁` is the coordinate `x₁`, is harmonic on the whole space,
-like every continuous linear map (`ContinuousLinearMap.harmonicOnNhd`), and it is not constant, as
-`u 0 = 0` while `u v = ‖v‖²`. Liouville's theorem therefore forces its range to be unbounded
-(`TauCeti.Examples.Liouville.not_isBounded_range_inner`).
+Liouville's theorem ({name}`InnerProductSpace.HarmonicOnNhd.exists_const_forall_eq_of_bounded`) says
+that a bounded harmonic function on a finite-dimensional real inner product space is constant. This
+file checks that its boundedness hypothesis is load-bearing. For $`v \ne 0` the linear function
+$`u = \langle v, \cdot \rangle`, which on $`\mathbb{R}^n` with $`v = e_1` is the coordinate $`x_1`,
+is harmonic on the whole space, like every continuous linear map
+({name}`ContinuousLinearMap.harmonicOnNhd`), and it is not constant, as $`u(0) = 0` while
+$`u(v) = \|v\|^2`. Liouville's theorem therefore forces its range to be unbounded
+({forward}`TauCeti.Examples.Liouville.not_isBounded_range_inner`).
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §2.2.3, Theorem 8 (Liouville's
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §2.2.3, Theorem 8 (Liouville's
   theorem).
 -/
 
@@ -34,8 +38,9 @@ open scoped RealInnerProductSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- **The boundedness hypothesis of Liouville's theorem is needed.** For `v ≠ 0` the harmonic
-function `x ↦ ⟪v, x⟫` is not constant, so by Liouville's theorem its range is unbounded. -/
+/-- *The boundedness hypothesis of Liouville's theorem is needed.* For $`v \ne 0` the harmonic
+function {lean}`fun x : E ↦ ⟪v, x⟫` is not constant, so by Liouville's theorem its range is
+unbounded. -/
 theorem not_isBounded_range_inner {v : E} (hv : v ≠ 0) :
     ¬Bornology.IsBounded (range fun x : E ↦ ⟪v, x⟫) := fun hb ↦ by
   obtain ⟨c, hc⟩ := ((innerSL ℝ v).harmonicOnNhd univ).exists_const_forall_eq_of_bounded

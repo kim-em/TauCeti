@@ -13,29 +13,34 @@ import TauCeti.Analysis.Calculus.Gradient
 import TauCeti.Analysis.InnerProductSpace.TwoDim
 import TauCeti.Analysis.Sobolev.WeakDeriv.Hyperplane
 import TauCeti.MeasureTheory.Measure.Haar.Disintegration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Solenoidal fields in the plane
 
-This file checks the weak divergence of `TauCeti.HasWeakDivergenceOn` on explicit vector fields
-on `ℝ² = EuclideanSpace ℝ (Fin 2)`, with coordinates `x = (x 0, x 1)`.
+This file checks the weak divergence of {name}`TauCeti.HasWeakDivergenceOn` on explicit vector
+fields on $`\mathbb{R}^2` = {lean}`EuclideanSpace ℝ (Fin 2)`, with coordinates $`x = (x(0), x(1))`.
 
-* **Stream functions.** For `ψ` of class `C²`, the field `∇^⊥ψ = (-∂₂ψ, ∂₁ψ)` is solenoidal
-  (`ContDiff.isSolenoidalOn_perp_gradient`).
-* **Linear fields.** The rotation `(-x₂, x₁)` and the strain `(-x₁, x₂)` are solenoidal
-  (`isSolenoidalOn_rotation`, `isSolenoidalOn_strain`), being `∇^⊥` of `‖x‖² / 2` and of
-  `x₁ x₂`, while the identity field `x ↦ x` has divergence `2`, an instance of
-  `TauCeti.hasWeakDivergenceOn_id`.
-* **Shears.** The shear `(g(x₂), 0)` is solenoidal for every locally integrable `g`
-  (`MeasureTheory.LocallyIntegrable.isSolenoidalOn_shear`). For the Heaviside function
-  `g = 1_{(0, ∞)}` the shear has no weak Fréchet derivative on the plane
-  (`not_hasWeakFDerivOn_heavisideShear`): its first component jumps across the line `x₂ = 0`.
-  So solenoidality, a condition on the single scalar `div u`, does not require a weak Fréchet
-  derivative of `u`.
+* *Stream functions.* For $`\psi` of class $`C^2`, the field
+  $`\nabla^\perp \psi = (-\partial_2 \psi, \partial_1 \psi)` is solenoidal
+  ({forward}`ContDiff.isSolenoidalOn_perp_gradient`).
+* *Linear fields.* The rotation $`(-x_2, x_1)` and the strain $`(-x_1, x_2)` are solenoidal
+  ({forward (full := TauCeti.isSolenoidalOn_rotation)}`isSolenoidalOn_rotation`,
+  {forward (full := TauCeti.isSolenoidalOn_strain)}`isSolenoidalOn_strain`), being $`\nabla^\perp`
+  of $`\|x\|^2 / 2` and of $`x_1 x_2`, while the identity field $`x \mapsto x` has divergence $`2`,
+  an instance of {name}`TauCeti.hasWeakDivergenceOn_id`.
+* *Shears.* The shear $`(g(x_2), 0)` is solenoidal for every locally integrable $`g`
+  ({forward}`MeasureTheory.LocallyIntegrable.isSolenoidalOn_shear`). For the Heaviside function
+  $`g = 1_{(0, \infty)}` the shear has no weak Fréchet derivative on the plane
+  ({forward (full := TauCeti.not_hasWeakFDerivOn_heavisideShear)}`not_hasWeakFDerivOn_heavisideShear`):
+  its first component jumps across the line $`x_2 = 0`. So solenoidality, a condition on the single
+  scalar $`\operatorname{div}(u)`, does not require a weak Fréchet derivative of $`u`.
 
 ## References
 
-* A. J. Majda and A. L. Bertozzi, *Vorticity and Incompressible Flow*, Cambridge University
+* A. J. Majda and A. L. Bertozzi, _Vorticity and Incompressible Flow_, Cambridge University
   Press, 2002, §1.2 (the elementary planar flows) and §2.1 (stream functions).
 -/
 
@@ -46,8 +51,8 @@ namespace TauCeti
 open MeasureTheory Set TopologicalSpace
 open scoped EuclideanSpace Gradient InnerProductSpace
 
-/-- **Stream functions.** For a `C²` function `ψ` on the plane, the field
-`∇^⊥ψ = (-∂₂ψ, ∂₁ψ)` is solenoidal. -/
+/-- *Stream functions.* For a $`C^2` function {lean}`ψ` on the plane, the field
+$`\nabla^\perp \psi = (-\partial_2 \psi, \partial_1 \psi)` is solenoidal. -/
 theorem _root_.ContDiff.isSolenoidalOn_perp_gradient {ψ : EuclideanSpace ℝ (Fin 2) → ℝ}
     (hψ : ContDiff ℝ 2 ψ) :
     IsSolenoidalOn volume ⊤ (fun x ↦ !₂[-(∇ ψ x) 1, (∇ ψ x) 0]) := by
@@ -61,14 +66,14 @@ theorem _root_.ContDiff.isSolenoidalOn_perp_gradient {ψ : EuclideanSpace ℝ (F
   simpa only [hJ] using b.toBasis.orientation.isSolenoidalOn_rightAngleRotation_gradient
     (μ := volume) (Ω := ⊤) hψ.contDiffOn
 
-/-- The rotation `(-x₂, x₁)` is solenoidal: it is `∇^⊥` of `‖x‖² / 2`. -/
+/-- The rotation $`(-x_2, x_1)` is solenoidal: it is $`\nabla^\perp` of $`\|x\|^2 / 2`. -/
 theorem isSolenoidalOn_rotation :
     IsSolenoidalOn volume ⊤ (fun x : EuclideanSpace ℝ (Fin 2) ↦ !₂[-x 1, x 0]) := by
   have hψ : ContDiff ℝ 2 (fun y : EuclideanSpace ℝ (Fin 2) ↦ 1 / 2 * ‖y‖ ^ 2 + 0) :=
     (contDiff_const.mul (contDiff_norm_sq ℝ)).add contDiff_const
   simpa only [gradient_mul_norm_sq_add, one_smul] using hψ.isSolenoidalOn_perp_gradient
 
-/-- The strain `(-x₁, x₂)` is solenoidal: it is `∇^⊥` of `x₁ x₂`. -/
+/-- The strain $`(-x_1, x_2)` is solenoidal: it is $`\nabla^\perp` of $`x_1 x_2`. -/
 theorem isSolenoidalOn_strain :
     IsSolenoidalOn volume ⊤ (fun x : EuclideanSpace ℝ (Fin 2) ↦ !₂[-x 0, x 1]) := by
   have hcoord (i : Fin 2) {n : WithTop ℕ∞} :
@@ -92,8 +97,8 @@ example :
   simpa using hasWeakDivergenceOn_id (μ := (volume : Measure (EuclideanSpace ℝ (Fin 2))))
     (Ω := ⊤)
 
-/-- **Shears.** For every locally integrable `g : ℝ → ℝ`, the shear `(g(x₂), 0)` is solenoidal:
-local integrability suffices, even when `g` is discontinuous. -/
+/-- *Shears.* For every locally integrable $`g : \mathbb{R} \to \mathbb{R}`, the shear
+$`(g(x_2), 0)` is solenoidal: local integrability suffices, even when {lean}`g` is discontinuous. -/
 theorem _root_.MeasureTheory.LocallyIntegrable.isSolenoidalOn_shear {g : ℝ → ℝ}
     (hg : LocallyIntegrable g) :
     IsSolenoidalOn volume ⊤ (fun x : EuclideanSpace ℝ (Fin 2) ↦ !₂[g (x 1), 0]) := by
@@ -112,9 +117,9 @@ theorem _root_.MeasureTheory.LocallyIntegrable.isSolenoidalOn_shear {g : ℝ →
   exact hgA.isSolenoidalOn_smul_const_of_forall_eventuallyEq_add_smul fun x _ ↦
     Filter.Eventually.of_forall fun t ↦ by simp
 
-/-- The Heaviside shear `(1_{(0, ∞)}(x₂), 0)`, solenoidal by
-`MeasureTheory.LocallyIntegrable.isSolenoidalOn_shear`, has no weak Fréchet derivative on the
-plane: its first component jumps across the line `x₂ = 0`. -/
+/-- The Heaviside shear $`(1_{(0, \infty)}(x_2), 0)`, solenoidal by
+{name}`MeasureTheory.LocallyIntegrable.isSolenoidalOn_shear`, has no weak Fréchet derivative on the
+plane: its first component jumps across the line $`x_2 = 0`. -/
 theorem not_hasWeakFDerivOn_heavisideShear
     (U : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2) →L[ℝ] EuclideanSpace ℝ (Fin 2)) :
     ¬ HasWeakFDerivOn volume ⊤

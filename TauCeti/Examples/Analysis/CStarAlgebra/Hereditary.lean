@@ -7,18 +7,23 @@ module
 
 public import Mathlib.Analysis.CStarAlgebra.CStarMatrix
 public import TauCeti.Analysis.CStarAlgebra.Hereditary.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrix counterexamples for hereditary C⋆-subalgebras and strict positivity
 
-Two `2 × 2` matrix examples in `CStarMatrix (Fin 2) (Fin 2) ℂ` separate the notions developed in
-`TauCeti.Analysis.CStarAlgebra.Hereditary.Basic` and
-`TauCeti.Analysis.CStarAlgebra.Hereditary.Ideal`:
+Two $`2 \times 2` matrix examples in {lean}`CStarMatrix (Fin 2) (Fin 2) ℂ` separate the notions
+developed in {module}`TauCeti.Analysis.CStarAlgebra.Hereditary.Basic` and
+{module}`TauCeti.Analysis.CStarAlgebra.Hereditary.Ideal`:
 
-* `TauCeti.CStarAlgebra.exists_isClosed_not_isHereditary_matrix`: `CStarMatrix (Fin 2) (Fin 2) ℂ`
-  contains a norm-closed `⋆`-subalgebra that is not hereditary.
-* `TauCeti.CStarAlgebra.exists_isFull_and_not_isStrictlyPositive_matrix`:
-  `CStarMatrix (Fin 2) (Fin 2) ℂ` contains a positive full element that is not strictly positive.
+* {forward}`TauCeti.CStarAlgebra.exists_isClosed_not_isHereditary_matrix`:
+  {lean}`CStarMatrix (Fin 2) (Fin 2) ℂ` contains a norm-closed $`\star`-subalgebra that is not
+  hereditary.
+* {forward}`TauCeti.CStarAlgebra.exists_isFull_and_not_isStrictlyPositive_matrix`:
+  {lean}`CStarMatrix (Fin 2) (Fin 2) ℂ` contains a positive full element that is not strictly
+  positive.
 -/
 
 public section
@@ -27,7 +32,8 @@ open scoped CStarAlgebra ComplexOrder
 
 namespace TauCeti.CStarAlgebra
 
-/-- `CStarMatrix (Fin 2) (Fin 2) ℂ` contains a norm-closed `⋆`-subalgebra that is not hereditary. -/
+/-- {lean}`CStarMatrix (Fin 2) (Fin 2) ℂ` contains a norm-closed $`\star`-subalgebra that is not
+hereditary. -/
 theorem exists_isClosed_not_isHereditary_matrix :
     ∃ B : NonUnitalStarSubalgebra ℂ (CStarMatrix (Fin 2) (Fin 2) ℂ),
       IsClosed (B : Set (CStarMatrix (Fin 2) (Fin 2) ℂ)) ∧ ¬IsHereditary B := by
@@ -57,7 +63,7 @@ theorem exists_isClosed_not_isHereditary_matrix :
     simp [b₁, b₂, a, CStarMatrix.mul_apply, Fin.sum_univ_two]
   exact one_ne_zero (h01 ▸ hmem.1)
 
-/-- `CStarMatrix (Fin 2) (Fin 2) ℂ` contains a positive full element that is not strictly
+/-- {lean}`CStarMatrix (Fin 2) (Fin 2) ℂ` contains a positive full element that is not strictly
 positive. -/
 theorem exists_isFull_and_not_isStrictlyPositive_matrix :
     ∃ e : CStarMatrix (Fin 2) (Fin 2) ℂ,

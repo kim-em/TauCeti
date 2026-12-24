@@ -10,23 +10,25 @@ import Mathlib.Analysis.Calculus.FDeriv.Pow
 import Mathlib.Analysis.Calculus.FDeriv.Prod
 import TauCeti.Analysis.Optimization.NonlinearProgramming.Gauvin
 
+set_option doc.verso true
+
 /-!
 # Examples of Gauvin's theorem and of uniqueness of the multiplier under LICQ
 
-* The disc `(x.1 - 1) ^ 2 + x.2 ^ 2 ≤ 1` together with the half-plane `-x.1 ≤ 0`, of Andréasson,
-  Evgrafov and Patriksson (*An Introduction to Optimization*, Example 5.4, p. 120), with the
-  objective `x.1`, minimized at `0`. The Mangasarian–Fromovitz condition holds, so the multiplier
-  set is compact. It contains `(1, 0)` and `(0, 1 / 2)`, so it is not a single point, and LICQ
+* The disc $`(x_1 - 1)^2 + x_2^2 \le 1` together with the half-plane $`-x_1 \le 0`, of Andréasson,
+  Evgrafov and Patriksson (_An Introduction to Optimization_, Example 5.4, p. 120), with the
+  objective $`x_1`, minimized at $`0`. The Mangasarian–Fromovitz condition holds, so the multiplier
+  set is compact. It contains $`(1, 0)` and $`(0, 1 / 2)`, so it is not a single point, and LICQ
   fails.
-* The redundant equality constraints `x.2 = 0` and `2 * x.2 = 0`, with the objective
-  `x.1 ^ 2 + x.2`. The multiplier `ν = (-1, 0)` exists, but the gradients of the constraints are
+* The redundant equality constraints $`x_2 = 0` and $`2 x_2 = 0`, with the objective
+  $`x_1^2 + x_2`. The multiplier $`\nu = (-1, 0)` exists, but the gradients of the constraints are
   linearly dependent, so the Mangasarian–Fromovitz condition fails and the multiplier set is
   unbounded.
 -/
 
 open Set TauCeti.NonlinearProgramming
 
-/-! ### The disc and the half-plane -/
+/-! ## The disc and the half-plane -/
 
 /-- On the disc `(x.1 - 1) ^ 2 + x.2 ^ 2 ≤ 1` intersected with the half-plane `-x.1 ≤ 0`, the
 objective `x.1` has a compact multiplier set at `0` with more than one point, so LICQ fails. -/

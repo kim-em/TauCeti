@@ -9,21 +9,26 @@ public import TauCeti.AlgebraicGeometry.Neron.BaseChange
 public import TauCeti.AlgebraicGeometry.SpecialFiber.Basic
 public import TauCeti.CategoryTheory.Comma.Over.Pullback
 
+set_option doc.verso true
+
 /-!
 # Examples for the smooth base change of Néron models
 
-These are examples checking `TauCeti.AlgebraicGeometry.Neron.NeronModel.baseChange`:
+These are examples checking {name}`TauCeti.AlgebraicGeometry.Neron.NeronModel.baseChange`:
 
-* **Base change along the identity.** For `S' = S`, the canonical isomorphism
-  `M.model ×_S S ≅ M.model` identifies the base change of a Néron model `M` with `M`: it is
-  compatible with the generic isomorphisms, up to the identification `A ×_η η ≅ A`.
-* **Fibres of the base change.** For a point `s' ⟶ S'` lying over a point `s ⟶ S` through
-  `t : s' ⟶ s`, the fibre of the base-changed model at `s'` is the base change along `t` of the
-  fibre of the model at `s` (`CategoryTheory.Over.pullbackPullbackIsoOfComm`). For an extension
-  `R → R'` of discrete valuation rings with `Spec R' ⟶ Spec R` étale, this says that the special
-  fibre of the base-changed model is the base change of the special fibre along the extension
-  `κ(R) → κ(R')` of residue fields; the statement below needs only a local homomorphism of local
-  rings whose `Spec` map is smooth.
+* *Base change along the identity.* For $`S' = S`, the canonical isomorphism
+  $`M_{\operatorname{model}} \times_S S \cong M_{\operatorname{model}}` (with
+  $`M_{\operatorname{model}}` the model of $`M`) identifies the base change of a Néron model $`M`
+  with $`M`: it is compatible with the generic isomorphisms, up to the identification
+  $`A \times_\eta \eta \cong A`.
+* *Fibres of the base change.* For a point $`s' \longrightarrow S'` lying over a point
+  $`s \longrightarrow S` through $`t : s' \longrightarrow s`, the fibre of the base-changed model at
+  $`s'` is the base change along $`t` of the fibre of the model at $`s`
+  ({name}`CategoryTheory.Over.pullbackPullbackIsoOfComm`). For an extension $`R \to R'` of discrete
+  valuation rings with $`\operatorname{Spec} R' \longrightarrow \operatorname{Spec} R` étale, this
+  says that the special fibre of the base-changed model is the base change of the special fibre
+  along the extension $`\kappa(R) \to \kappa(R')` of residue fields; the statement below needs only
+  a local homomorphism of local rings whose $`\operatorname{Spec}` map is smooth.
 -/
 
 public section
@@ -40,7 +45,7 @@ section Identity
 
 variable {η S : Scheme.{u}} {j : η ⟶ S} {A : Over η}
 
-/-- **Base change along the identity.** The canonical isomorphism
+/-- *Base change along the identity.* The canonical isomorphism
 `Over.pullbackId.app M.model : M.model ×_S S ≅ M.model` from the base change of `M` along `𝟙 S`
 to `M` is compatible with the generic isomorphisms, through `Over.pullbackId.app A`. -/
 example (M : NeronModel j A) :
@@ -67,7 +72,7 @@ section Fibre
 variable {η S η' S' s s' : Scheme.{u}} {j : η ⟶ S} {g : S' ⟶ S} {j' : η' ⟶ S'} {g' : η' ⟶ η}
   {A : Over η}
 
-/-- **Fibres of the base change of a Néron model.** The fibre at `i'` of the base change of a
+/-- *Fibres of the base change of a Néron model.* The fibre at `i'` of the base change of a
 Néron model `M` along a smooth `g : S' ⟶ S` is the base change along `t` of the fibre of `M` at
 `i`. -/
 example [Smooth g] (sq : IsPullback j' g' g j) (M : NeronModel j A) {i : s ⟶ S} {i' : s' ⟶ S'}
@@ -84,7 +89,7 @@ variable {η η' : Scheme.{u}} {R R' : Type u} [CommRing R] [CommRing R'] [IsLoc
   [IsLocalRing R'] (φ : R →+* R') [IsLocalHom φ]
   {j : η ⟶ Spec (.of R)} {j' : η' ⟶ Spec (.of R')} {g' : η' ⟶ η} {A : Over η}
 
-/-- **Special fibre of the base change.** For a local homomorphism `R → R'` of local rings with
+/-- *Special fibre of the base change.* For a local homomorphism `R → R'` of local rings with
 smooth `Spec R' ⟶ Spec R` (for instance an extension of discrete valuation rings with étale `Spec`
 map), the
 special fibre of the base change of a Néron model `M` over `Spec R` is the base change of the

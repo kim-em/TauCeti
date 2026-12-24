@@ -9,52 +9,59 @@ public import TauCeti.Analysis.Distribution.TemperedDistribution.FourierMultipli
 public import TauCeti.Analysis.Distribution.TemperedDistribution.PlaneWave
 
 import TauCeti.Topology.Algebra.Module.Spaces.PointwiseConvergenceCLM
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for the Littlewood–Paley reconstruction with enlarged cutoffs
 
-Let `χ` be the bump function on `ℝ` with `χ = 1` on `|ξ| ≤ 1` and `χ = 0` on `|ξ| ≥ 2`
-(`TauCeti.ReconstructionMultiplierExample.bump`), and `ψ₀ = χ`,
-`ψₖ(ξ) = χ(2^{-k} ξ) - χ(2^{1-k} ξ)` for `k ≥ 1` its inhomogeneous Littlewood–Paley partition,
-with blocks `Δₖ` (`TemperedDistribution.littlewoodPaleyBlock`). An operator `T` is estimated on
-Besov spaces through the analysis/synthesis identity
+Let $`\chi` be the bump function on $`\mathbb{R}` with $`\chi = 1` on $`|\xi| \le 1` and $`\chi = 0`
+on $`|\xi| \ge 2` ({forward}`TauCeti.ReconstructionMultiplierExample.bump`), and $`\psi_0 = \chi`,
+$`\psi_k(\xi) = \chi(2^{-k} \xi) - \chi(2^{1-k} \xi)` for $`k \ge 1` its inhomogeneous
+Littlewood–Paley partition, with blocks $`\Delta_k`
+({name}`TemperedDistribution.littlewoodPaleyBlock`). An operator $`T` is estimated on Besov spaces
+through the analysis/synthesis identity
 
-`Δⱼ (T u) = ∑ₖ (Δⱼ T Θₖ) (Δₖ u)`,
+$`\Delta_j (T u) = \sum_k (\Delta_j T \Theta_k) (\Delta_k u)`,
 
-where `Θₖ` are the Fourier multipliers by *enlarged cutoffs* `θₖ`, smooth functions with
-`θₖ ψₖ = ψₖ`, so that `Θₖ Δₖ = Δₖ`
-(`TauCeti.ReconstructionMultiplierExample.enlargedBlock_littlewoodPaleyBlock`). The enlarged
-cutoffs need not sum to `1`. This file computes the identity for `T = Id` on the plane wave
-`u(x) = exp(6πi x)`, the tempered distribution `𝓕⁻ δ₃`, whose blocks are `Δₖ u = ψₖ(3) u`.
+where $`\Theta_k` are the Fourier multipliers by _enlarged cutoffs_ $`\theta_k`, smooth functions
+with $`\theta_k \psi_k = \psi_k`, so that $`\Theta_k \Delta_k = \Delta_k`
+({forward}`TauCeti.ReconstructionMultiplierExample.enlargedBlock_littlewoodPaleyBlock`). The
+enlarged cutoffs need not sum to $`1`. This file computes the identity for {forward_lean}`T = Id` on
+the plane wave $`u(x) = \exp(6\pi i x)`, the tempered distribution $`\mathcal{F}^- \delta_3`, whose
+blocks are $`\Delta_k u = \psi_k(3) u`.
 
-* **The pieces at `ξ = 3`.** Only `ψ₁` and `ψ₂` are nonzero at `3`: with `c = χ(3/2)`,
-  `ψ₁(3) = c` and `ψ₂(3) = 1 - c`
-  (`TauCeti.ReconstructionMultiplierExample.inhomogeneousLittlewoodPaley_three`), and
-  `0 < c ≤ 1` (`TauCeti.ReconstructionMultiplierExample.bump_three_halves_pos`,
-  `ContDiffBump.le_one`). For a cutoff with `χ(3/2) = 1/2`, both pieces are `1/2`. The values of
-  `χ` strictly between radii `1` and `2` are not determined by Mathlib's construction of bump
-  functions, so the statements below are given in terms of `c`.
-* **Enlarged cutoffs.** The cutoffs `θ₀`, equal to `1` on `|ξ| ≤ 2` and `0` on `|ξ| ≥ 3`, and
-  `θₖ`, `k ≥ 1`, equal to `1` on `2^{k-1} ≤ |ξ| ≤ 2^{k+1}` and `0` on `|ξ| ≤ 3 · 2^{k-3}` and on
-  `|ξ| ≥ 2^{k+2}` (`TauCeti.ReconstructionMultiplierExample.enlargedCutoff`), satisfy
-  `θₖ ψₖ = ψₖ`
-  (`TauCeti.ReconstructionMultiplierExample.enlargedCutoff_mul_inhomogeneousLittlewoodPaley`).
-  At `3` only `θ₁` and `θ₂` are nonzero, both equal to `1`
-  (`TauCeti.ReconstructionMultiplierExample.enlargedCutoff_three`), so the enlarged cutoffs sum to
-  `2` there (`TauCeti.ReconstructionMultiplierExample.hasSum_enlargedCutoff_three`).
-* **The reconstruction multiplier.** The `j = 1` reconstruction multiplier at `3` is
-  `ψ₁(3) (θ₁(3) ψ₁(3) + θ₂(3) ψ₂(3)) = c (c + (1 - c)) = c`, which is `1/2` when `c = 1/2`, and
-  `∑ₖ Δ₁ Θₖ Δₖ u = c u = Δ₁ u`
-  (`hasSum_littlewoodPaleyBlock_enlargedBlock_littlewoodPaleyBlock` in the namespace
-  `TauCeti.ReconstructionMultiplierExample`).
-  Omitting `Δₖ u` gives instead `∑ₖ Δ₁ Θₖ u = 2 c u`, which is `u` when `c = 1/2`, and differs
-  from `Δ₁ u`
-  (`TauCeti.ReconstructionMultiplierExample.hasSum_littlewoodPaleyBlock_enlargedBlock`,
-  `TauCeti.ReconstructionMultiplierExample.littlewoodPaleyBlock_ne_two_mul_smul`).
+* *The pieces at $`\xi = 3`.* Only $`\psi_1` and $`\psi_2` are nonzero at $`3`: with
+  $`c = \chi(3/2)`, $`\psi_1(3) = c` and $`\psi_2(3) = 1 - c`
+  ({forward}`TauCeti.ReconstructionMultiplierExample.inhomogeneousLittlewoodPaley_three`), and
+  $`0 < c \le 1` ({forward}`TauCeti.ReconstructionMultiplierExample.bump_three_halves_pos`,
+  {name}`ContDiffBump.le_one`). For a cutoff with $`\chi(3/2) = 1/2`, both pieces are $`1/2`. The
+  values of $`\chi` strictly between radii $`1` and $`2` are not determined by Mathlib's
+  construction of bump functions, so the statements below are given in terms of $`c`.
+* *Enlarged cutoffs.* The cutoffs $`\theta_0`, equal to $`1` on $`|\xi| \le 2` and $`0` on
+  $`|\xi| \ge 3`, and $`\theta_k`, $`k \ge 1`, equal to $`1` on $`2^{k-1} \le |\xi| \le 2^{k+1}` and
+  $`0` on $`|\xi| \le 3 \cdot 2^{k-3}` and on $`|\xi| \ge 2^{k+2}`
+  ({forward}`TauCeti.ReconstructionMultiplierExample.enlargedCutoff`), satisfy
+  $`\theta_k \psi_k = \psi_k`
+  ({forward}`TauCeti.ReconstructionMultiplierExample.enlargedCutoff_mul_inhomogeneousLittlewoodPaley`).
+  At $`3` only $`\theta_1` and $`\theta_2` are nonzero, both equal to $`1`
+  ({forward}`TauCeti.ReconstructionMultiplierExample.enlargedCutoff_three`), so the enlarged cutoffs
+  sum to $`2` there
+  ({forward}`TauCeti.ReconstructionMultiplierExample.hasSum_enlargedCutoff_three`).
+* *The reconstruction multiplier.* The $`j = 1` reconstruction multiplier at $`3` is
+  $`\psi_1(3) (\theta_1(3) \psi_1(3) + \theta_2(3) \psi_2(3)) = c (c + (1 - c)) = c`, which is
+  $`1/2` when $`c = 1/2`, and $`\sum_k \Delta_1 \Theta_k \Delta_k u = c u = \Delta_1 u`
+  ({forward (full := TauCeti.ReconstructionMultiplierExample.hasSum_littlewoodPaleyBlock_enlargedBlock_littlewoodPaleyBlock)}`hasSum_littlewoodPaleyBlock_enlargedBlock_littlewoodPaleyBlock`
+  in the namespace TauCeti.ReconstructionMultiplierExample). Omitting $`\Delta_k u` gives instead
+  $`\sum_k \Delta_1 \Theta_k u = 2 c u`, which is $`u` when $`c = 1/2`, and differs from
+  $`\Delta_1 u`
+  ({forward}`TauCeti.ReconstructionMultiplierExample.hasSum_littlewoodPaleyBlock_enlargedBlock`,
+  {forward}`TauCeti.ReconstructionMultiplierExample.littlewoodPaleyBlock_ne_two_mul_smul`).
 
 ## References
 
-* J. Bergh and J. Löfström, *Interpolation Spaces: An Introduction*, Springer, 1976, §6.4,
+* J. Bergh and J. Löfström, _Interpolation Spaces: An Introduction_, Springer, 1976, §6.4,
   equations (1)–(2) (the decomposition of an operator through enlarged Littlewood–Paley
   cutoffs).
 -/
@@ -68,10 +75,11 @@ open scoped SchwartzMap FourierTransform ContDiff
 
 namespace TauCeti.ReconstructionMultiplierExample
 
-/-! ### The Littlewood–Paley pieces at `ξ = 3` -/
+/-! ### The Littlewood–Paley pieces at $`\xi = 3` -/
 
-/-- The bump function on `ℝ` with `rIn = 1` and `rOut = 2`: it is `1` on `|ξ| ≤ 1` and `0` on
-`|ξ| ≥ 2`. -/
+/-- The bump function on $`\mathbb{R}` with {name (full := ContDiffBump.rIn)}`rIn` $`= 1` and
+{name (full := ContDiffBump.rOut)}`rOut` $`= 2`: it is $`1` on $`|\xi| \le 1` and $`0` on
+$`|\xi| \ge 2`. -/
 def bump : ContDiffBump (0 : ℝ) :=
   ⟨1, 2, one_pos, one_lt_two⟩
 
@@ -83,12 +91,12 @@ theorem rIn_bump : bump.rIn = 1 :=
 theorem rOut_bump : bump.rOut = 2 :=
   (rfl)
 
-/-- The value `c = χ(3/2)` is positive. -/
+/-- The value $`c = \chi(3/2)` is positive. -/
 theorem bump_three_halves_pos : 0 < bump (3 / 2) :=
   bump.pos_of_mem_ball (by rw [mem_ball, Real.dist_eq, rOut_bump]; norm_num [abs_of_pos])
 
-/-- **The Littlewood–Paley pieces at `3`.** With `c = χ(3/2)`, `ψ₁(3) = c`, `ψ₂(3) = 1 - c`, and all
-other pieces vanish at `3`. -/
+/-- *The Littlewood–Paley pieces at $`3`.* With $`c = \chi(3/2)`, $`\psi_1(3) = c`,
+$`\psi_2(3) = 1 - c`, and all other pieces vanish at $`3`. -/
 theorem inhomogeneousLittlewoodPaley_three (k : ℕ) :
     bump.inhomogeneousLittlewoodPaley k 3 =
       if k = 1 then bump (3 / 2) else if k = 2 then 1 - bump (3 / 2) else 0 := by
@@ -115,17 +123,18 @@ theorem inhomogeneousLittlewoodPaley_three (k : ℕ) :
 
 /-! ### Enlarged cutoffs -/
 
-/-- The low-frequency enlarged cutoff, equal to `1` on `|ξ| ≤ 2` and `0` on `|ξ| ≥ 3`. -/
+/-- The low-frequency enlarged cutoff, equal to $`1` on $`|\xi| \le 2` and $`0` on $`|\xi| \ge 3`.
+-/
 def lowBump : ContDiffBump (0 : ℝ) :=
   ⟨2, 3, two_pos, by norm_num⟩
 
-/-- The outer bump of the enlarged cutoff of index `k + 1`, equal to `1` on `|ξ| ≤ 2^{k+2}` and `0`
-on `|ξ| ≥ 2^{k+3}`. -/
+/-- The outer bump of the enlarged cutoff of index $`k + 1`, equal to $`1` on $`|\xi| \le 2^{k+2}`
+and $`0` on $`|\xi| \ge 2^{k+3}`. -/
 def outerBump (k : ℕ) : ContDiffBump (0 : ℝ) :=
   ⟨2 ^ (k + 2), 2 ^ (k + 3), by positivity, pow_lt_pow_right₀ one_lt_two (by omega)⟩
 
-/-- The inner bump of the enlarged cutoff of index `k + 1`, equal to `1` on `|ξ| ≤ 3 · 2^k / 4`
-and `0` on `|ξ| ≥ 2^k`. -/
+/-- The inner bump of the enlarged cutoff of index $`k + 1`, equal to $`1` on
+$`|\xi| \le 3 \cdot 2^k / 4` and $`0` on $`|\xi| \ge 2^k`. -/
 def innerBump (k : ℕ) : ContDiffBump (0 : ℝ) :=
   ⟨3 * 2 ^ k / 4, 2 ^ k, by positivity, by linarith [show (0 : ℝ) < 2 ^ k by positivity]⟩
 
@@ -153,8 +162,9 @@ theorem rIn_innerBump (k : ℕ) : (innerBump k).rIn = 3 * 2 ^ k / 4 :=
 theorem rOut_innerBump (k : ℕ) : (innerBump k).rOut = 2 ^ k :=
   (rfl)
 
-/-- The **enlarged cutoffs** `θₖ`: `θ₀` is `1` on `|ξ| ≤ 2` and `0` on `|ξ| ≥ 3`, and for `k ≥ 1`,
-`θₖ` is `1` on `2^{k-1} ≤ |ξ| ≤ 2^{k+1}` and `0` on `|ξ| ≤ 3 · 2^{k-3}` and on `|ξ| ≥ 2^{k+2}`. -/
+/-- The *enlarged cutoffs* $`\theta_k`: $`\theta_0` is $`1` on $`|\xi| \le 2` and $`0` on
+$`|\xi| \ge 3`, and for $`k \ge 1`, $`\theta_k` is $`1` on $`2^{k-1} \le |\xi| \le 2^{k+1}` and $`0`
+on $`|\xi| \le 3 \cdot 2^{k-3}` and on $`|\xi| \ge 2^{k+2}`. -/
 def enlargedCutoff : ℕ → ℝ → ℝ
   | 0 => lowBump
   | k + 1 => fun ξ ↦ outerBump k ξ - innerBump k ξ
@@ -185,8 +195,8 @@ theorem hasTemperateGrowth_ofReal_enlargedCutoff (k : ℕ) :
   Complex.hasTemperateGrowth_ofReal.comp
     ((hasCompactSupport_enlargedCutoff k).hasTemperateGrowth (contDiff_enlargedCutoff k))
 
-/-- **The enlarged cutoffs enlarge the pieces**: `θₖ ψₖ = ψₖ`, since `θₖ = 1` on the support of
-`ψₖ`. -/
+/-- *The enlarged cutoffs enlarge the pieces*: $`\theta_k \psi_k = \psi_k`, since $`\theta_k = 1` on
+the support of $`\psi_k`. -/
 theorem enlargedCutoff_mul_inhomogeneousLittlewoodPaley (k : ℕ) (ξ : ℝ) :
     enlargedCutoff k ξ * bump.inhomogeneousLittlewoodPaley k ξ =
       bump.inhomogeneousLittlewoodPaley k ξ := by
@@ -206,7 +216,8 @@ theorem enlargedCutoff_mul_inhomogeneousLittlewoodPaley (k : ℕ) (ξ : ℝ) :
     rw [enlargedCutoff_succ, (outerBump k).one_of_mem_closedBall (mem_closedBall_zero_iff.2 h'),
       (innerBump k).zero_of_le_dist (by rwa [dist_zero_right]), sub_zero, one_mul]
 
-/-- **The enlarged cutoffs at `3`.** Only `θ₁` and `θ₂` are nonzero at `3`, and both are `1`. -/
+/-- *The enlarged cutoffs at $`3`.* Only $`\theta_1` and $`\theta_2` are nonzero at $`3`, and both
+are $`1`. -/
 theorem enlargedCutoff_three (k : ℕ) : enlargedCutoff k 3 = if k = 1 ∨ k = 2 then 1 else 0 := by
   have h3 : ‖(3 : ℝ)‖ = 3 := by norm_num [Real.norm_eq_abs]
   rcases k with _ | k
@@ -229,7 +240,7 @@ theorem enlargedCutoff_three (k : ℕ) : enlargedCutoff k 3 = if k = 1 ∨ k = 2
         rwa [mem_closedBall_zero_iff, h3, rIn_innerBump]]
       simp
 
-/-- **The enlarged cutoffs do not sum to `1`**: at `3` their sum is `2`. -/
+/-- *The enlarged cutoffs do not sum to $`1`*: at $`3` their sum is $`2`. -/
 theorem hasSum_enlargedCutoff_three : HasSum (fun k ↦ enlargedCutoff k 3) 2 := by
   rw [show (2 : ℝ) = ∑ k ∈ ({1, 2} : Finset ℕ), enlargedCutoff k 3 by
     rw [Finset.sum_pair (by norm_num), enlargedCutoff_three, enlargedCutoff_three]
@@ -239,9 +250,9 @@ theorem hasSum_enlargedCutoff_three : HasSum (fun k ↦ enlargedCutoff k 3) 2 :=
     simp only [Finset.mem_insert, Finset.mem_singleton] at hk
     exact fun h ↦ absurd h hk
 
-/-! ### The reconstruction on the plane wave `exp(6πi x)` -/
+/-! ### The reconstruction on the plane wave $`\exp(6\pi i x)` -/
 
-/-- The enlarged block `Θₖ`, the Fourier multiplier by the enlarged cutoff `θₖ`. -/
+/-- The enlarged block $`\Theta_k`, the Fourier multiplier by the enlarged cutoff $`\theta_k`. -/
 def enlargedBlock (k : ℕ) : 𝓢'(ℝ, ℂ) →L[ℂ] 𝓢'(ℝ, ℂ) :=
   fourierMultiplierCLM ℂ fun ξ ↦ (enlargedCutoff k ξ : ℂ)
 
@@ -249,7 +260,8 @@ theorem enlargedBlock_apply (k : ℕ) (u : 𝓢'(ℝ, ℂ)) :
     enlargedBlock k u = fourierMultiplierCLM ℂ (fun ξ ↦ (enlargedCutoff k ξ : ℂ)) u :=
   (rfl)
 
-/-- **The enlarged block fixes the block**: `Θₖ Δₖ = Δₖ`, since `θₖ ψₖ = ψₖ`. -/
+/-- *The enlarged block fixes the block*: $`\Theta_k \Delta_k = \Delta_k`, since
+$`\theta_k \psi_k = \psi_k`. -/
 @[simp]
 theorem enlargedBlock_littlewoodPaleyBlock (k : ℕ) (v : 𝓢'(ℝ, ℂ)) :
     enlargedBlock k (littlewoodPaleyBlock ℂ bump k v) = littlewoodPaleyBlock ℂ bump k v := by
@@ -262,22 +274,24 @@ theorem enlargedBlock_littlewoodPaleyBlock (k : ℕ) (v : 𝓢'(ℝ, ℂ)) :
   rw [Pi.mul_apply, ← Complex.ofReal_mul, mul_comm,
     enlargedCutoff_mul_inhomogeneousLittlewoodPaley]
 
-/-- The enlarged block multiplies the plane wave `𝓕⁻ δ₃` by `θₖ(3)`. -/
+/-- The enlarged block multiplies the plane wave $`\mathcal{F}^- \delta_3` by $`\theta_k(3)`. -/
 @[simp]
 theorem enlargedBlock_fourierInv_delta (k : ℕ) :
     enlargedBlock k (𝓕⁻ (delta (3 : ℝ))) = (enlargedCutoff k 3 : ℂ) • 𝓕⁻ (delta (3 : ℝ)) :=
   fourierMultiplierCLM_fourierInv_delta (hasTemperateGrowth_ofReal_enlargedCutoff k) 3
 
-/-- The block `Δ₁` of the plane wave `𝓕⁻ δ₃` is `c 𝓕⁻ δ₃`, with `c = χ(3/2)`. -/
+/-- The block $`\Delta_1` of the plane wave $`\mathcal{F}^- \delta_3` is
+$`c \mathcal{F}^- \delta_3`, with $`c = \chi(3/2)`. -/
 theorem littlewoodPaleyBlock_one_fourierInv_delta :
     littlewoodPaleyBlock ℂ bump 1 (𝓕⁻ (delta (3 : ℝ))) =
       (bump (3 / 2) : ℂ) • 𝓕⁻ (delta (3 : ℝ)) := by
   rw [littlewoodPaleyBlock_fourierInv_delta, inhomogeneousLittlewoodPaley_three]
   simp
 
-/-- **The reconstruction recovers `Δ₁ u`.** For the plane wave `u = 𝓕⁻ δ₃`, the series
-`∑ₖ Δ₁ Θₖ Δₖ u` of the analysis/synthesis identity with `T = Id` has sum `Δ₁ u = c u`: its terms
-are `ψ₁(3) θₖ(3) ψₖ(3) u`, and only `k = 1, 2` contribute `c (c + (1 - c)) u = c u`. -/
+/-- *The reconstruction recovers $`\Delta_1 u`.* For the plane wave $`u = \mathcal{F}^- \delta_3`,
+the series $`\sum_k \Delta_1 \Theta_k \Delta_k u` of the analysis/synthesis identity with
+{forward_lean}`T = Id` has sum $`\Delta_1 u = c u`: its terms are
+$`\psi_1(3) \theta_k(3) \psi_k(3) u`, and only $`k = 1, 2` contribute $`c (c + (1 - c)) u = c u`. -/
 theorem hasSum_littlewoodPaleyBlock_enlargedBlock_littlewoodPaleyBlock :
     HasSum (fun k ↦ littlewoodPaleyBlock ℂ bump 1
         (enlargedBlock k (littlewoodPaleyBlock ℂ bump k (𝓕⁻ (delta (3 : ℝ))))))
@@ -290,8 +304,8 @@ theorem hasSum_littlewoodPaleyBlock_enlargedBlock_littlewoodPaleyBlock :
       (bump.inhomogeneousLittlewoodPaley 1 3))).smul_const (𝓕⁻ (delta (3 : ℝ)))
   rwa [one_mul] at h
 
-/-- **Omitting `Δₖ u`.** For the plane wave `u = 𝓕⁻ δ₃`, the series `∑ₖ Δ₁ Θₖ u` has sum `2 c u`:
-the enlarged cutoffs sum to `2` at `3`. -/
+/-- *Omitting $`\Delta_k u`.* For the plane wave $`u = \mathcal{F}^- \delta_3`, the series
+$`\sum_k \Delta_1 \Theta_k u` has sum $`2 c u`: the enlarged cutoffs sum to $`2` at $`3`. -/
 theorem hasSum_littlewoodPaleyBlock_enlargedBlock :
     HasSum (fun k ↦ littlewoodPaleyBlock ℂ bump 1 (enlargedBlock k (𝓕⁻ (delta (3 : ℝ)))))
       (((2 * bump (3 / 2) : ℝ) : ℂ) • 𝓕⁻ (delta (3 : ℝ))) := by
@@ -301,8 +315,8 @@ theorem hasSum_littlewoodPaleyBlock_enlargedBlock :
   exact (Complex.hasSum_ofReal.2 (hasSum_enlargedCutoff_three.mul_right (bump (3 / 2)))).smul_const
     (𝓕⁻ (delta (3 : ℝ)))
 
-/-- **Omitting `Δₖ u` gives the wrong block.** The sum `2 c u` of `∑ₖ Δ₁ Θₖ u` differs from
-`Δ₁ u = c u`, since `c > 0` and `u ≠ 0`. -/
+/-- *Omitting $`\Delta_k u` gives the wrong block.* The sum $`2 c u` of
+$`\sum_k \Delta_1 \Theta_k u` differs from $`\Delta_1 u = c u`, since $`c > 0` and $`u \ne 0`. -/
 theorem littlewoodPaleyBlock_ne_two_mul_smul :
     littlewoodPaleyBlock ℂ bump 1 (𝓕⁻ (delta (3 : ℝ))) ≠
       ((2 * bump (3 / 2) : ℝ) : ℂ) • 𝓕⁻ (delta (3 : ℝ)) := by

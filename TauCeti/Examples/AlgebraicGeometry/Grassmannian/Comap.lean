@@ -9,14 +9,16 @@ public import TauCeti.AlgebraicGeometry.Grassmannian.Comap
 
 import TauCeti.Algebra.DualNumber.Basic
 
+set_option doc.verso true
+
 /-!
 # Checks for quotient incidence embeddings
 
-In quotient rank zero the incidence embedding is an isomorphism, including zero modules and
-the zero ring. For a nilpotent Jordan block on a free module of rank two, the stable line
-spanned by `e₁ + ε e₂` over the dual numbers reduces to the line of `e₁`, but is outside every
-quotient incidence image whose kernels must contain `e₁`. This is the infinitesimal check for
-the first coefficient-window inclusion: `e₁` is the top degree and `e₂` the bottom degree.
+In quotient rank zero the incidence embedding is an isomorphism, including zero modules and the zero
+ring. For a nilpotent Jordan block on a free module of rank two, the stable line spanned by
+$`e_1 + \varepsilon e_2` over the dual numbers reduces to the line of $`e_1`, but is outside every
+quotient incidence image whose kernels must contain $`e_1`. This is the infinitesimal check for the
+first coefficient-window inclusion: $`e_1` is the top degree and $`e_2` the bottom degree.
 -/
 
 public section

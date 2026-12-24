@@ -11,16 +11,19 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Geometry.Manifold.Instances.Real
 import Mathlib.Geometry.Euclidean.Volume.Measure
 
+set_option doc.verso true
+
 /-!
 # The Gaussian perimeter of the open quadrant
 
-The open quadrant `C = {x₁ > 0, x₂ > 0}` in `ℝ²` is convex and unbounded, so its Gaussian
-perimeter is the Gaussian length of its frontier
-(`Convex.gaussianPerimeter_eq_setLIntegral_frontier`). The frontier is the union of the two
-boundary half-lines, which meet only at the corner, a point of zero length. The symmetry `x ↦ −x`
-shows that each boundary half-line carries half of the Gaussian length `φ(0)` of the line
-`{x₁ = 0}` (`TauCeti.gaussianPerimeter_setOf_inner_lt`), and the coordinate swap exchanges the two
-half-lines, so `P_γ(C) = φ(0)`, the standard normal density at `0`.
+The open quadrant $`C = \{x_1 > 0, x_2 > 0\}` in $`\mathbb{R}^2` is convex and unbounded, so its
+Gaussian perimeter is the Gaussian length of its frontier
+({name}`Convex.gaussianPerimeter_eq_setLIntegral_frontier`). The frontier is the union of the two
+boundary half-lines, which meet only at the corner, a point of zero length. The symmetry
+$`x \mapsto -x` shows that each boundary half-line carries half of the Gaussian length $`\varphi(0)`
+of the line $`\{x_1 = 0\}` ({name}`TauCeti.gaussianPerimeter_setOf_inner_lt`), and the coordinate
+swap exchanges the two half-lines, so $`P_{\gamma}(C) = \varphi(0)`, the standard normal density at
+$`0`.
 -/
 
 open MeasureTheory ProbabilityTheory Set Module
@@ -30,16 +33,17 @@ public noncomputable section
 
 namespace TauCeti.Examples.GaussianQuadrant
 
-/-- The open quadrant `{x₁ > 0, x₂ > 0}` of `ℝ²`. -/
+/-- The open quadrant $`\{x_1 > 0, x_2 > 0\}` of $`\mathbb{R}^2`. -/
 def quadrant : Set (EuclideanSpace ℝ (Fin 2)) :=
   {x | 0 < x 0 ∧ 0 < x 1}
 
-/-- The Gaussian density `e^{−W}` of `ℝ²`, with values in `ℝ≥0∞`. -/
+/-- The Gaussian density $`e^{-W}` of $`\mathbb{R}^2`, with values in $`\mathbb{R}\ge0\infty`. -/
 private def density (x : EuclideanSpace ℝ (Fin 2)) : ℝ≥0∞ :=
   ENNReal.ofReal (Real.exp (-gaussianWeight (EuclideanSpace ℝ (Fin 2)) x))
 
-/-- The Gaussian length is invariant under linear isometries: the `μHE[1]`-integral of the
-Gaussian density over `e⁻¹(s)` equals that over `s`. -/
+/-- The Gaussian length is invariant under linear isometries: the
+{lean}`(μHE[1] : Measure (EuclideanSpace ℝ (Fin 2)))`-integral of the Gaussian density over
+$`e^{-1}(s)` equals that over {lean}`s`. -/
 private theorem setLIntegral_density_preimage
     (e : EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 2)) (s : Set _) :
     ∫⁻ x in e ⁻¹' s, density x ∂μHE[1] = ∫⁻ x in s, density x ∂μHE[1] := by
@@ -49,7 +53,8 @@ private theorem setLIntegral_density_preimage
   refine lintegral_congr fun x => ?_
   simp [density, e.gaussianWeight_apply]
 
-/-- Two sets of `ℝ²` meeting at most at the origin have intersection of zero `μHE[1]`-measure. -/
+/-- Two sets of $`\mathbb{R}^2` meeting at most at the origin have intersection of zero
+{lean}`(μHE[1] : Measure (EuclideanSpace ℝ (Fin 2)))`-measure. -/
 private theorem euclideanHausdorffMeasure_inter_eq_zero {s t : Set (EuclideanSpace ℝ (Fin 2))}
     (h : s ∩ t ⊆ {0}) : μHE[1] (s ∩ t) = 0 := by
   have := Measure.nullSingletonClass_hausdorff (EuclideanSpace ℝ (Fin 2))
@@ -88,7 +93,7 @@ theorem frontier_quadrant :
   simp only [mem_ofPred_eq, mem_union, Fin.forall_fin_two, Fin.exists_fin_two]
   grind
 
-/-- The Gaussian length of the line `{x₁ = 0}` is `φ(0)`. -/
+/-- The Gaussian length of the line $`\{x_1 = 0\}` is $`\varphi(0)`. -/
 private theorem setLIntegral_density_line :
     ∫⁻ x in {x : EuclideanSpace ℝ (Fin 2) | x 0 = 0}, density x ∂μHE[1] =
       ENNReal.ofReal (gaussianPDFReal 0 1 0) := by
@@ -98,14 +103,14 @@ private theorem setLIntegral_density_line :
     weightedPerimeter_setOf_inner_lt contDiff_gaussianWeight hν 0 ⊤] at h
   simpa [density, finrank_euclideanSpace_fin, EuclideanSpace.inner_single_right] using h
 
-/-- A point of `ℝ²` with both coordinates zero is the origin. -/
+/-- A point of $`\mathbb{R}^2` with both coordinates zero is the origin. -/
 private theorem eq_zero_of_apply_eq_zero {x : EuclideanSpace ℝ (Fin 2)} (h0 : x 0 = 0)
     (h1 : x 1 = 0) : x = 0 := by
   ext i
   fin_cases i <;> simp [h0, h1]
 
-/-- The upper half-line `{x₁ = 0, x₂ ≥ 0}` has Gaussian length `φ(0)/2`: twice its Gaussian
-length is `φ(0)`. -/
+/-- The upper half-line $`\{x_1 = 0, x_2 \ge 0\}` has Gaussian length $`\varphi(0)/2`: twice its
+Gaussian length is $`\varphi(0)`. -/
 private theorem setLIntegral_density_halfLine_add_self :
     ∫⁻ x in {x : EuclideanSpace ℝ (Fin 2) | x 0 = 0 ∧ 0 ≤ x 1}, density x ∂μHE[1] +
         ∫⁻ x in {x : EuclideanSpace ℝ (Fin 2) | x 0 = 0 ∧ 0 ≤ x 1}, density x ∂μHE[1] =
@@ -138,8 +143,8 @@ private theorem setLIntegral_density_halfLine_add_self :
       hA'm.nullMeasurableSet,
     lintegral_add_measure, hA']
 
-/-- **The Gaussian perimeter of the open quadrant** of `ℝ²` is `φ(0)`, the standard normal
-density at `0`: each of the two boundary half-lines has Gaussian length `φ(0)/2`. -/
+/-- *The Gaussian perimeter of the open quadrant* of $`\mathbb{R}^2` is $`\varphi(0)`, the standard
+normal density at $`0`: each of the two boundary half-lines has Gaussian length $`\varphi(0)/2`. -/
 theorem gaussianPerimeter_quadrant :
     gaussianPerimeter quadrant = ENNReal.ofReal (gaussianPDFReal 0 1 0) := by
   have hn : 2 ≤ finrank ℝ (EuclideanSpace ℝ (Fin 2)) := by simp

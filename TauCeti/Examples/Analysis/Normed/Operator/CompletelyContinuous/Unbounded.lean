@@ -8,17 +8,23 @@ module
 public import Mathlib.Analysis.Normed.Ring.WithAbs
 public import TauCeti.Analysis.Normed.Operator.CompletelyContinuous
 import TauCeti.LinearAlgebra.Finsupp.Supported
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous maps of ring-scalar operator norm zero
 
-On finitely supported sequences over trivially normed integers, the vector `eₙ` has weight `2⁻ⁿ`.
-The shift `u(eₙ) = e_(n / 2)` and its complement `1 - u` are continuous but have no uniform bound.
-Their ring-scalar operator norms are zero because both sets of uniform bounds are empty.
-`exists_add_eq_id_ringOpNorm_eq_zero` shows that neither summand is completely continuous:
-uniform finite-rank approximation cannot be replaced by approximation in the ring-scalar norm.
-`one_le_ringOpNorm_id_sub` gives a lower bound of one on the ring-scalar operator distance
-from the identity to every continuous finite-rank map.
+On finitely supported sequences over trivially normed integers, the vector $`e_n` has weight
+$`2^{-n}`. The shift $`u(e_n) = e_{n / 2}` and its complement $`1 - u` are continuous but have no
+uniform bound. Their ring-scalar operator norms are zero because both sets of uniform bounds are
+empty.
+{forward (full := TauCeti.Examples.TrivialNorm.exists_add_eq_id_ringOpNorm_eq_zero)}`exists_add_eq_id_ringOpNorm_eq_zero`
+shows that neither summand is completely continuous: uniform finite-rank approximation cannot be
+replaced by approximation in the ring-scalar norm.
+{forward (full := TauCeti.Examples.TrivialNorm.one_le_ringOpNorm_id_sub)}`one_le_ringOpNorm_id_sub`
+gives a lower bound of one on the ring-scalar operator distance from the identity to every
+continuous finite-rank map.
 -/
 
 public section
@@ -34,7 +40,7 @@ abbrev R := WithAbs (AbsoluteValue.trivial : AbsoluteValue ℤ ℝ)
 /-- Finitely supported integer sequences used for the weighted norm example. -/
 abbrev E := ℕ →₀ R
 
-/-- The dyadic weight of the coordinate vector at index `n`. -/
+/-- The dyadic weight of the coordinate vector at index {lean}`n`. -/
 noncomputable abbrev weight (n : ℕ) : ℝ≥0 := (2⁻¹ : ℝ≥0) ^ n
 
 /-- The real dyadic power formula for the weight, independent of the coercion implementation. -/

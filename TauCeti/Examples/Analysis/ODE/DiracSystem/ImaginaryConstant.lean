@@ -8,28 +8,35 @@ module
 public import TauCeti.Analysis.ODE.DiracSystem.HermiteBiehler.Basic
 public import TauCeti.Examples.Analysis.ODE.DiracSystem.Norm
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Check: the reflection in the equation of `E`, for a purely imaginary constant potential
+# Check: the reflection in the equation of $`E`, for a purely imaginary constant potential
 
-For the constant potential `q = ic` with `c` real, at the spectral parameter `z = 0`, the
+For the constant potential $`q = ic` with $`c` real, at the spectral parameter $`z = 0`, the
 fundamental matrix of the Dirac system is
-`M(t, 0) = [[cosh ct, -sinh ct], [-sinh ct, cosh ct]]`
-(`TauCeti.Examples.DiracSystem.diracFundamentalMatrix_I_mul_const_zero`), so
-the Hermite–Biehler function is `E(t, 0) = A - iC = cosh ct + i sinh ct`
-(`diracHermiteBiehler_I_mul_const_zero`).
+$`M(t, 0) = \begin{pmatrix} \cosh ct & -\sinh ct \\ -\sinh ct & \cosh ct \end{pmatrix}`
+({name}`TauCeti.Examples.DiracSystem.diracFundamentalMatrix_I_mul_const_zero`), so the
+Hermite–Biehler function is $`E(t, 0) = A - iC = \cosh ct + i \sinh ct`
+({forward (full := TauCeti.Examples.DiracSystem.diracHermiteBiehler_I_mul_const_zero)}`diracHermiteBiehler_I_mul_const_zero`).
 
-It solves `E(t, 0) = 1 + ∫₀ᵗ q E#(s, 0) ds`, where at `z = 0` the reflection is
-`E#(s, 0) = conj E(s, 0) = A + iC` (`diracHermiteBiehler_I_mul_const_zero_eq_one_add_integral`).
-The reflection is needed: the equation `∂ₜE = -izE + qE` without `#` is solved at `z = 0` by
-`e^{ict}` (`exp_I_mul_eq_one_add_integral`), which is not `E(t, 0)` for `ct ≠ 0`
-(`diracHermiteBiehler_I_mul_const_zero_ne_exp`: `|e^{ict}| = 1` while
-`|cosh ct + i sinh ct|² = cosh² ct + sinh² ct > 1`), and `E(·, 0)` does not solve it for `c ≠ 0`
-(`not_forall_diracHermiteBiehler_I_mul_const_zero_eq_one_add_integral`).
+It solves $`E(t, 0) = 1 + \int_0^t q E^{\#}(s, 0)\, ds`, where at $`z = 0` the reflection is
+$`E^{\#}(s, 0) = \operatorname{conj}(E(s, 0)) = A + iC`
+({forward (full := TauCeti.Examples.DiracSystem.diracHermiteBiehler_I_mul_const_zero_eq_one_add_integral)}`diracHermiteBiehler_I_mul_const_zero_eq_one_add_integral`).
+The reflection is needed: the equation $`\partial_t E = -izE + qE` without $`\#` is solved at
+$`z = 0` by $`e^{ict}`
+({forward (full := TauCeti.Examples.DiracSystem.exp_I_mul_eq_one_add_integral)}`exp_I_mul_eq_one_add_integral`),
+which is not $`E(t, 0)` for $`ct \ne 0`
+({forward (full := TauCeti.Examples.DiracSystem.diracHermiteBiehler_I_mul_const_zero_ne_exp)}`diracHermiteBiehler_I_mul_const_zero_ne_exp`:
+$`|e^{ict}| = 1` while $`|\cosh ct + i \sinh ct|^2 = \cosh^2 ct + \sinh^2 ct > 1`), and
+$`E(\cdot, 0)` does not solve it for $`c \ne 0`
+({forward (full := TauCeti.Examples.DiracSystem.not_forall_diracHermiteBiehler_I_mul_const_zero_eq_one_add_integral)}`not_forall_diracHermiteBiehler_I_mul_const_zero_eq_one_add_integral`).
 
 ## References
 
-* A. Poltoratski, *Pointwise convergence of the non-linear Fourier transform*, Ann. of Math. (2)
+* A. Poltoratski, _Pointwise convergence of the non-linear Fourier transform_, Ann. of Math. (2)
   199 (2024), 741–793, §2.
 -/
 
@@ -39,13 +46,13 @@ open MeasureTheory Set Matrix Complex intervalIntegral ComplexConjugate
 
 namespace TauCeti.Examples.DiracSystem
 
-/-- **`E` for `q = ic` at `z = 0`.** `E(t, 0) = cosh ct + i sinh ct`. -/
+/-- *$`E` for $`q = ic` at $`z = 0`.* $`E(t, 0) = \cosh ct + i \sinh ct`. -/
 theorem diracHermiteBiehler_I_mul_const_zero (c t : ℝ) :
     diracHermiteBiehler (fun _ ↦ I * c) t 0 = Real.cosh (c * t) + I * Real.sinh (c * t) := by
   simp [diracHermiteBiehler_def, diracFundamentalMatrix_I_mul_const_zero]
 
-/-- At `z = 0` the reflection `E#(t, 0) = conj E(t, 0)` is the second factor `A + iC` of the
-integral equation of `E`. -/
+/-- At $`z = 0` the reflection $`E^{\#}(t, 0) = \operatorname{conj}(E(t, 0))` is the second factor
+$`A + iC` of the integral equation of $`E`. -/
 theorem conj_diracHermiteBiehler_I_mul_const_zero (c t : ℝ) :
     conj (diracHermiteBiehler (fun _ ↦ I * c) t 0) =
       diracFundamentalMatrix (fun _ ↦ I * c) t 0 0 0 +
@@ -53,8 +60,9 @@ theorem conj_diracHermiteBiehler_I_mul_const_zero (c t : ℝ) :
   simp [diracHermiteBiehler_I_mul_const_zero, diracFundamentalMatrix_I_mul_const_zero,
     -ofReal_cosh, -ofReal_sinh]
 
-/-- **The equation with the reflection.** `E(t, 0) = 1 + ∫₀ᵗ ic conj E(s, 0) ds`, the equation
-`∂ₜE = -izE + qE#` at `z = 0`. -/
+/-- *The equation with the reflection.*
+$`E(t, 0) = 1 + \int_0^t ic \operatorname{conj}(E(s, 0))\, ds`, the equation
+$`\partial_t E = -izE + qE^{\#}` at $`z = 0`. -/
 theorem diracHermiteBiehler_I_mul_const_zero_eq_one_add_integral (c t : ℝ) :
     diracHermiteBiehler (fun _ ↦ I * c) t 0 =
       1 + ∫ s in (0 : ℝ)..t, I * c * conj (diracHermiteBiehler (fun _ ↦ I * c) s 0) := by
@@ -63,8 +71,8 @@ theorem diracHermiteBiehler_I_mul_const_zero_eq_one_add_integral (c t : ℝ) :
   refine integral_congr fun s _ ↦ ?_
   simp only [mul_zero, zero_mul, zero_add, conj_diracHermiteBiehler_I_mul_const_zero]
 
-/-- **The equation without the reflection.** `y(t) = e^{ict}` solves `y(t) = 1 + ∫₀ᵗ ic y(s) ds`,
-the equation `∂ₜE = -izE + qE` at `z = 0`. -/
+/-- *The equation without the reflection.* $`y(t) = e^{ict}` solves
+$`y(t) = 1 + \int_0^t ic\, y(s)\, ds`, the equation $`\partial_t E = -izE + qE` at $`z = 0`. -/
 theorem exp_I_mul_eq_one_add_integral (c t : ℝ) :
     exp (I * c * t) = 1 + ∫ s in (0 : ℝ)..t, I * c * exp (I * c * s) := by
   rcases eq_or_ne c 0 with rfl | hc
@@ -73,8 +81,8 @@ theorem exp_I_mul_eq_one_add_integral (c t : ℝ) :
   rw [intervalIntegral.integral_const_mul, integral_exp_mul_complex hIc, mul_div_cancel₀ _ hIc]
   simp
 
-/-- **The two equations differ.** For `ct ≠ 0`, `E(t, 0) = cosh ct + i sinh ct` is not
-`e^{ict}`. -/
+/-- *The two equations differ.* For $`ct \ne 0`, $`E(t, 0) = \cosh ct + i \sinh ct` is not
+$`e^{ict}`. -/
 theorem diracHermiteBiehler_I_mul_const_zero_ne_exp {c t : ℝ} (hct : c * t ≠ 0) :
     diracHermiteBiehler (fun _ ↦ I * c) t 0 ≠ exp (I * c * t) := by
   intro h
@@ -87,8 +95,8 @@ theorem diracHermiteBiehler_I_mul_const_zero_ne_exp {c t : ℝ} (hct : c * t ≠
   rw [h, normSq_eq_norm_sq, h1, Real.cosh_sq] at h2
   nlinarith [sq_pos_of_ne_zero hsinh]
 
-/-- **`E` does not solve the equation without the reflection.** For `c ≠ 0`, `E(·, 0)` does not
-satisfy `E(t, 0) = 1 + ∫₀ᵗ ic E(s, 0) ds` for every `t`. -/
+/-- *$`E` does not solve the equation without the reflection.* For $`c \ne 0`, $`E(\cdot, 0)` does
+not satisfy $`E(t, 0) = 1 + \int_0^t ic\, E(s, 0)\, ds` for every $`t`. -/
 theorem not_forall_diracHermiteBiehler_I_mul_const_zero_eq_one_add_integral {c : ℝ} (hc : c ≠ 0) :
     ¬ ∀ t : ℝ, diracHermiteBiehler (fun _ ↦ I * c) t 0 =
       1 + ∫ s in (0 : ℝ)..t, I * c * diracHermiteBiehler (fun _ ↦ I * c) s 0 := by

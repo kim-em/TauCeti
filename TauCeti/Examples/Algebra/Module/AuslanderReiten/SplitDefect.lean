@@ -7,11 +7,14 @@ module
 
 import TauCeti.Algebra.Module.AuslanderReiten.Defect.Basic
 
+set_option doc.verso true
+
 /-!
 # Tests: the defects of a split short exact sequence vanish
 
-For the split sequence `0 → M → M × N → N → 0` of `A`-modules, given by `inl` and `snd`, the
-contravariant defect `δ^*(X)` and the covariant defect `δ_*(Y)` vanish at every `X` and `Y`.
+For the split sequence $`0 \to M \to M \times N \to N \to 0` of $`A`-modules, given by
+{name (full := LinearMap.inl)}`inl` and {name (full := LinearMap.snd)}`snd`, the contravariant
+defect $`\delta^*(X)` and the covariant defect $`\delta_*(Y)` vanish at every $`X` and $`Y`.
 -/
 
 namespace TauCeti

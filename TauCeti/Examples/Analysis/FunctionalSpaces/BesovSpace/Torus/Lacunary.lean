@@ -8,38 +8,54 @@ module
 public import TauCeti.Analysis.FunctionalSpaces.BesovSpace.Torus.Lacunary
 import TauCeti.Analysis.InnerProductSpace.Euclidean.IntegerPoints
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for the periodic little Besov spaces
 
-Two lacunary series along a coordinate axis of the torus `𝕋ᵈ` calibrate the periodic little Besov
-space `b^1_{p,∞}(𝕋ᵈ)`, the closure of the trigonometric polynomials in `B^1_{p,∞}(𝕋ᵈ)`. The
-Littlewood–Paley partition is that of the bump function `dyadicBump` with `rIn = 1` and `rOut = 2`,
-whose `j`-th piece is `1` at the frequency `2^j eᵢ` and `0` at the other dyadic frequencies, so the
-`j`-th block of a lacunary series is its `j`-th monomial. Everything holds for every
-`1 ≤ p ≤ ∞`, in particular for `p = 2`.
+Two lacunary series along a coordinate axis of the torus $`\mathbb{T}^d` calibrate the periodic
+little Besov space $`b^1_{p,\infty}(\mathbb{T}^d)`, the closure of the trigonometric polynomials in
+$`B^1_{p,\infty}(\mathbb{T}^d)`. The Littlewood–Paley partition is that of the bump function
+{forward (full := TauCeti.LacunaryBesovExample.dyadicBump)}`dyadicBump` with
+{name}`ContDiffBump.rIn` $`= 1` and {name}`ContDiffBump.rOut` $`= 2`, whose $`j`-th piece is $`1` at
+the frequency $`2^j e_i` and $`0` at the other dyadic frequencies, so the $`j`-th block of a
+lacunary series is its $`j`-th monomial. Everything holds for every $`1 \le p \le \infty`, in
+particular for $`p = 2`.
 
-* **Unit weighted blocks.** For `u = ∑_{j ≥ 1} 2^{-j} e_{2^j eᵢ}` each weighted block
-  `2^j ‖Δⱼ u‖_p`, `j ≥ 1`, equals `1` (`rpow_mul_norm_littlewoodPaleyBlockLp_unitSeries`). The
-  partial sum through `N` has `B^1_{p,∞}` error exactly `1`
-  (`norm_unitSeries_sub_partialSum_unitCoeff`), every element `v` of the little space, in
-  particular every trigonometric polynomial, has `‖u - v‖ ≥ 1` (`one_le_norm_unitSeries_sub`),
-  and `u` is not in the little space (`unitSeries_notMem_littleBesov`). The weighted blocks of `u`
-  have infinite `ℓ^q` norm for `q < ∞`, so `u ∉ B^1_{p,q}(𝕋ᵈ)` (`not_memBesov_unitSeries`). So
-  bounded weighted blocks do not suffice for the little space, and the trigonometric polynomials
-  are not dense in `B^1_{p,∞}(𝕋ᵈ)`, even at `p = 2`.
-* **Decaying weighted blocks.** For `w = ∑_{j ≥ 1} 2^{-2j} e_{2^j eᵢ}` the weighted blocks are
-  `2^{-j}` (`rpow_mul_norm_littlewoodPaleyBlockLp_decaySeries`). The `B^1_{p,∞}` error after `N`
-  terms is `2^{-N-1}` (`norm_decaySeries_sub_partialSum_decayCoeff`), which tends to `0`, and `w`
-  lies in the little space (`decaySeries_mem_littleBesov`). For `1 ≤ q < ∞` the `B^1_{p,q}`
-  error, the `ℓ^q` norm of the weighted tail, is `2^{-N-1} / (1 - 2^{-q})^{1/q}`
-  (`norm_decaySeries_sub_partialSum_decayCoeff_of_ne_top`); at `q = 2` and `N = 0` it is `1 / √3`
-  (`norm_decaySeries_sub_partialSum_decayCoeff_two_zero`).
+* *Unit weighted blocks.* For $`u = \sum_{j \ge 1} 2^{-j} e_{2^j e_i}` each weighted block
+  $`2^j \|\Delta_j u\|_p`, $`j \ge 1`, equals $`1`
+  ({forward (full := TauCeti.LacunaryBesovExample.rpow_mul_norm_littlewoodPaleyBlockLp_unitSeries)}`rpow_mul_norm_littlewoodPaleyBlockLp_unitSeries`).
+  The partial sum through $`N` has $`B^1_{p,\infty}` error exactly $`1`
+  ({forward (full := TauCeti.LacunaryBesovExample.norm_unitSeries_sub_partialSum_unitCoeff)}`norm_unitSeries_sub_partialSum_unitCoeff`),
+  every element $`v` of the little space, in particular every trigonometric polynomial, has
+  $`\|u - v\| \ge 1`
+  ({forward (full := TauCeti.LacunaryBesovExample.one_le_norm_unitSeries_sub)}`one_le_norm_unitSeries_sub`),
+  and $`u` is not in the little space
+  ({forward (full := TauCeti.LacunaryBesovExample.unitSeries_notMem_littleBesov)}`unitSeries_notMem_littleBesov`).
+  The weighted blocks of $`u` have infinite $`\mathcal{l}^q` norm for $`q < \infty`, so
+  $`u \notin B^1_{p,q}(\mathbb{T}^d)`
+  ({forward (full := TauCeti.LacunaryBesovExample.not_memBesov_unitSeries)}`not_memBesov_unitSeries`).
+  So bounded weighted blocks do not suffice for the little space, and the trigonometric polynomials
+  are not dense in $`B^1_{p,\infty}(\mathbb{T}^d)`, even at $`p = 2`.
+* *Decaying weighted blocks.* For $`w = \sum_{j \ge 1} 2^{-2j} e_{2^j e_i}` the weighted blocks are
+  $`2^{-j}`
+  ({forward (full := TauCeti.LacunaryBesovExample.rpow_mul_norm_littlewoodPaleyBlockLp_decaySeries)}`rpow_mul_norm_littlewoodPaleyBlockLp_decaySeries`).
+  The $`B^1_{p,\infty}` error after $`N` terms is $`2^{-N-1}`
+  ({forward (full := TauCeti.LacunaryBesovExample.norm_decaySeries_sub_partialSum_decayCoeff)}`norm_decaySeries_sub_partialSum_decayCoeff`),
+  which tends to $`0`, and $`w` lies in the little space
+  ({forward (full := TauCeti.LacunaryBesovExample.decaySeries_mem_littleBesov)}`decaySeries_mem_littleBesov`).
+  For $`1 \le q < \infty` the $`B^1_{p,q}` error, the $`\mathcal{l}^q` norm of the weighted tail, is
+  $`2^{-N-1} / (1 - 2^{-q})^{1/q}`
+  ({forward (full := TauCeti.LacunaryBesovExample.norm_decaySeries_sub_partialSum_decayCoeff_of_ne_top)}`norm_decaySeries_sub_partialSum_decayCoeff_of_ne_top`);
+  at $`q = 2` and $`N = 0` it is $`1 / \sqrt{3}`
+  ({forward (full := TauCeti.LacunaryBesovExample.norm_decaySeries_sub_partialSum_decayCoeff_two_zero)}`norm_decaySeries_sub_partialSum_decayCoeff_two_zero`).
 
 ## References
 
-* H. Triebel, *Theory of Function Spaces*, Section 2.3.3 (the closure of the smooth functions in
-  `B^s_{p,∞}`) and Chapter 9 (periodic spaces).
+* H. Triebel, _Theory of Function Spaces_, Section 2.3.3 (the closure of the smooth functions in
+  $`B^s_{p,\infty}`) and Chapter 9 (periodic spaces).
 -/
 
 public section
@@ -63,22 +79,23 @@ attribute [local instance 2000] instMeasureSpaceUnitAddCircle
 /-! ### Lacunary series along a coordinate axis -/
 
 variable (d) in
-/-- The bump function with `rIn = 1` and `rOut = 2`. Its Littlewood–Paley piece `ψⱼ` is `1` at the
-frequencies of norm `2^j` and `0` at those of norm `2^k`, `k ≠ j`. -/
+/-- The bump function with {name}`ContDiffBump.rIn` $`= 1` and {name}`ContDiffBump.rOut` $`= 2`. Its
+Littlewood–Paley piece $`\psi_j` is $`1` at the frequencies of norm $`2^j` and $`0` at those of norm
+$`2^k`, $`k \ne j`. -/
 def dyadicBump : ContDiffBump (0 : EuclideanSpace ℝ d) :=
   ⟨1, 2, one_pos, one_lt_two⟩
 
 variable [DecidableEq d] (i : d)
 
-/-- The dyadic frequency `2^j eᵢ` along the `i`-th coordinate axis. -/
+/-- The dyadic frequency $`2^j e_i` along the {lean}`i`-th coordinate axis. -/
 def frequency (j : ℕ) : d → ℤ :=
   Pi.single i (2 ^ j)
 
-/-- The frequency `2^j eᵢ` has norm `2^j`. -/
+/-- The frequency $`2^j e_i` has norm $`2^j`. -/
 theorem norm_latticePoint_frequency (j : ℕ) : ‖latticePoint (frequency i j)‖ = 2 ^ j := by
   simp [frequency, PiLp.norm_single]
 
-/-- The formal lacunary series `∑ⱼ aⱼ e_{2^j eᵢ}`. -/
+/-- The formal lacunary series $`\sum_j a_j e_{2^j e_i}`. -/
 def series (a : ℕ → ℂ) : (d → ℤ) → ℂ :=
   Function.extend (frequency i) a 0
 
@@ -88,7 +105,7 @@ theorem injective_frequency : Function.Injective (frequency i) := fun j k h ↦
   Nat.pow_right_injective le_rfl (by exact_mod_cast Pi.single_injective i h)
 
 omit [Fintype d] in
-/-- The coefficient of `∑ⱼ aⱼ e_{2^j eᵢ}` at the frequency `2^j eᵢ` is `aⱼ`. -/
+/-- The coefficient of $`\sum_j a_j e_{2^j e_i}` at the frequency $`2^j e_i` is $`a_j`. -/
 @[simp]
 theorem series_frequency (a : ℕ → ℂ) (j : ℕ) : series i a (frequency i j) = a j :=
   (injective_frequency i).extend_apply _ _ _
@@ -117,34 +134,34 @@ theorem rpow_mul_norm_littlewoodPaleyBlockLp_series (a : ℕ → ℂ) (j : ℕ) 
   rw [norm_littlewoodPaleyBlockLp_eq_norm_apply le_rfl le_rfl (norm_latticePoint_frequency i)
     (support_series_subset i a), series_frequency]
 
-/-- The truncation `(a₀, …, a_N, 0, 0, …)` of a coefficient sequence. -/
+/-- The truncation $`(a_0, \ldots, a_N, 0, 0, \ldots)` of a coefficient sequence. -/
 def truncate (N : ℕ) (a : ℕ → ℂ) (j : ℕ) : ℂ :=
   if j ≤ N then a j else 0
 
-/-- Removing the truncation through `N` leaves the tail beyond `N`. -/
+/-- Removing the truncation through {lean}`N` leaves the tail beyond {lean}`N`. -/
 theorem sub_truncate (N : ℕ) (a : ℕ → ℂ) :
     a - truncate N a = fun j ↦ if j ≤ N then 0 else a j := by
   funext j
   by_cases hj : j ≤ N <;> simp [truncate, hj]
 
 variable (s p q) in
-/-- The partial sum `∑_{j ≤ N} aⱼ e_{2^j eᵢ}`, a trigonometric polynomial, as an element of
-`B^s_{p,q}(𝕋ᵈ)`. -/
+/-- The partial sum $`\sum_{j \le N} a_j e_{2^j e_i}`, a trigonometric polynomial, as an element of
+$`B^s_{p,q}(\mathbb{T}^d)`. -/
 def partialSum (N : ℕ) (a : ℕ → ℂ) : BesovSpace (dyadicBump d) s p q :=
   ⟨series i (truncate N a), memBesov_of_finite_support <| ((Set.finite_Iic N).subset fun j hj ↦ by
     by_contra hjN
     exact hj (by simp [truncate, Set.mem_Iic.not.1 hjN])).image (frequency i) |>.subset
       Function.support_extend_zero_subset⟩
 
-/-- The coefficients of `u - ∑_{j ≤ N} aⱼ e_{2^j eᵢ}`, for `u = ∑ⱼ aⱼ e_{2^j eᵢ}`, are the tail of
-`a` beyond `N`. -/
+/-- The coefficients of $`u - \sum_{j \le N} a_j e_{2^j e_i}`, for $`u = \sum_j a_j e_{2^j e_i}`,
+are the tail of {lean}`a` beyond {lean}`N`. -/
 theorem coeff_sub_partialSum {a : ℕ → ℂ} {u : BesovSpace (dyadicBump d) s p q}
     (hu : u.coeff = series i a) (N : ℕ) :
     (u - partialSum i s p q N a).coeff = series i fun j ↦ if j ≤ N then 0 else a j := by
   rw [BesovSpace.coeff_sub, hu, partialSum, ← series_sub, sub_truncate]
 
-/-- The `B^s_{p,∞}` error of a partial sum of a lacunary series is the supremum of the weighted
-coefficients beyond `N`. -/
+/-- The $`B^s_{p,\infty}` error of a partial sum of a lacunary series is the supremum of the
+weighted coefficients beyond {lean}`N`. -/
 theorem norm_sub_partialSum_eq_ciSup {a : ℕ → ℂ} {u : BesovSpace (dyadicBump d) s p ∞}
     (hu : u.coeff = series i a) (N : ℕ) :
     ‖u - partialSum i s p ∞ N a‖ =
@@ -154,8 +171,8 @@ theorem norm_sub_partialSum_eq_ciSup {a : ℕ → ℂ} {u : BesovSpace (dyadicBu
     (norm_latticePoint_frequency i) (hcoeff ▸ support_series_subset i _), hcoeff]
   simp only [series_frequency]
 
-/-- The `B^s_{p,q}` error, `q < ∞`, of a partial sum of a lacunary series is the `ℓ^q` norm of the
-weighted coefficients beyond `N`. -/
+/-- The $`B^s_{p,q}` error, $`q < \infty`, of a partial sum of a lacunary series is the
+$`\mathcal{l}^q` norm of the weighted coefficients beyond {lean}`N`. -/
 theorem norm_sub_partialSum_eq_tsum_rpow [Fact (1 ≤ q)] (hq : q ≠ ∞) {a : ℕ → ℂ}
     {u : BesovSpace (dyadicBump d) s p q} (hu : u.coeff = series i a) (N : ℕ) :
     ‖u - partialSum i s p q N a‖ =
@@ -167,11 +184,11 @@ theorem norm_sub_partialSum_eq_tsum_rpow [Fact (1 ≤ q)] (hq : q ≠ ∞) {a : 
 
 /-! ### Unit weighted blocks -/
 
-/-- The coefficients `0, 2^{-1}, 2^{-2}, …` of `∑_{j ≥ 1} 2^{-j} e_{2^j eᵢ}`. -/
+/-- The coefficients $`0, 2^{-1}, 2^{-2}, \ldots` of $`\sum_{j \ge 1} 2^{-j} e_{2^j e_i}`. -/
 def unitCoeff (j : ℕ) : ℂ :=
   if j = 0 then 0 else ((2 : ℂ) ^ j)⁻¹
 
-/-- At `s = 1` the weighted coefficients of `unitCoeff` are `1`, except the first. -/
+/-- At $`s = 1` the weighted coefficients of {name}`unitCoeff` are $`1`, except the first. -/
 theorem rpow_mul_norm_unitCoeff (j : ℕ) :
     (2 : ℝ) ^ (1 * (j : ℝ)) * ‖unitCoeff j‖ = if j = 0 then 0 else 1 := by
   by_cases hj : j = 0
@@ -179,7 +196,8 @@ theorem rpow_mul_norm_unitCoeff (j : ℕ) :
   · simp [unitCoeff, hj, Real.rpow_natCast]
 
 variable (p) in
-/-- The lacunary series `u = ∑_{j ≥ 1} 2^{-j} e_{2^j eᵢ}` as an element of `B^1_{p,∞}(𝕋ᵈ)`. -/
+/-- The lacunary series $`u = \sum_{j \ge 1} 2^{-j} e_{2^j e_i}` as an element of
+$`B^1_{p,\infty}(\mathbb{T}^d)`. -/
 def unitSeries : BesovSpace (dyadicBump d) 1 p ∞ :=
   ⟨series i unitCoeff, (memBesov_extend_iff le_rfl le_rfl (norm_latticePoint_frequency i)).2 <|
     memℓp_infty ⟨1, by
@@ -188,13 +206,15 @@ def unitSeries : BesovSpace (dyadicBump d) 1 p ∞ :=
       rw [Real.norm_of_nonneg (by positivity), rpow_mul_norm_unitCoeff]
       split_ifs <;> norm_num⟩⟩
 
-/-- **Check.** Every weighted block `2^j ‖Δⱼ u‖_p`, `j ≥ 1`, of the unit series equals `1`. -/
+/-- *Check.* Every weighted block $`2^j \|\Delta_j u\|_p`, $`j \ge 1`, of the unit series equals
+$`1`. -/
 theorem rpow_mul_norm_littlewoodPaleyBlockLp_unitSeries {j : ℕ} (hj : j ≠ 0) :
     2 ^ (1 * (j : ℝ)) * ‖littlewoodPaleyBlockLp (dyadicBump d) p j (unitSeries i p).coeff‖ = 1 := by
   rw [unitSeries, rpow_mul_norm_littlewoodPaleyBlockLp_series, rpow_mul_norm_unitCoeff]
   simp [hj]
 
-/-- **Check.** The partial sum of the unit series through `N` has `B^1_{p,∞}` error exactly `1`. -/
+/-- *Check.* The partial sum of the unit series through {lean}`N` has $`B^1_{p,\infty}` error
+exactly $`1`. -/
 theorem norm_unitSeries_sub_partialSum_unitCoeff (N : ℕ) :
     ‖unitSeries i p - partialSum i 1 p ∞ N unitCoeff‖ = 1 := by
   rw [norm_sub_partialSum_eq_ciSup i rfl]
@@ -210,21 +230,21 @@ theorem norm_unitSeries_sub_partialSum_unitCoeff (N : ℕ) :
   dsimp only
   split_ifs <;> norm_num
 
-/-- **Check.** Every element `v` of the little space `b^1_{p,∞}(𝕋ᵈ)`, in particular every
-trigonometric polynomial, is at distance at least `1` from the unit series. -/
+/-- *Check.* Every element {lean}`v` of the little space $`b^1_{p,\infty}(\mathbb{T}^d)`, in
+particular every trigonometric polynomial, is at distance at least $`1` from the unit series. -/
 theorem one_le_norm_unitSeries_sub {v : BesovSpace (dyadicBump d) 1 p ∞}
     (hv : v ∈ BesovSpace.littleBesov (dyadicBump d) 1 p) : 1 ≤ ‖unitSeries i p - v‖ :=
   BesovSpace.le_norm_sub_of_frequently_le hv <| (eventually_ne_atTop 0).frequently.mono
     fun _ hj ↦ (rpow_mul_norm_littlewoodPaleyBlockLp_unitSeries i hj).ge
 
-/-- **Check.** The unit series is not in the little space: bounded weighted blocks do not
+/-- *Check.* The unit series is not in the little space: bounded weighted blocks do not
 suffice. -/
 theorem unitSeries_notMem_littleBesov :
     unitSeries i p ∉ BesovSpace.littleBesov (dyadicBump d) 1 p :=
   fun h ↦ absurd (one_le_norm_unitSeries_sub i h) (by simp)
 
-/-- **Check.** For `q < ∞` the weighted blocks of the unit series have infinite `ℓ^q` norm, so the
-series is not in `B^1_{p,q}(𝕋ᵈ)`. -/
+/-- *Check.* For $`q < \infty` the weighted blocks of the unit series have infinite $`\mathcal{l}^q`
+norm, so the series is not in $`B^1_{p,q}(\mathbb{T}^d)`. -/
 theorem not_memBesov_unitSeries (hq : q ≠ ∞) :
     ¬MemBesov (dyadicBump d) 1 p q (series i unitCoeff) := by
   intro h
@@ -243,18 +263,18 @@ theorem not_memBesov_unitSeries (hq : q ≠ ∞) :
 
 /-! ### Decaying weighted blocks -/
 
-/-- The coefficients `0, 2^{-2}, 2^{-4}, …` of `∑_{j ≥ 1} 2^{-2j} e_{2^j eᵢ}`. -/
+/-- The coefficients $`0, 2^{-2}, 2^{-4}, \ldots` of $`\sum_{j \ge 1} 2^{-2j} e_{2^j e_i}`. -/
 def decayCoeff (j : ℕ) : ℂ :=
   if j = 0 then 0 else ((2 : ℂ) ^ (2 * j))⁻¹
 
-/-- At `s = 1` the weighted coefficients of `decayCoeff` are `2^{-j}`, except the first. -/
+/-- At $`s = 1` the weighted coefficients of {name}`decayCoeff` are $`2^{-j}`, except the first. -/
 theorem rpow_mul_norm_decayCoeff (j : ℕ) :
     (2 : ℝ) ^ (1 * (j : ℝ)) * ‖decayCoeff j‖ = if j = 0 then 0 else ((2 : ℝ) ^ j)⁻¹ := by
   by_cases hj : j = 0
   · simp [decayCoeff, hj]
   · simp [decayCoeff, hj, Real.rpow_natCast, two_mul, pow_add]
 
-/-- The weighted coefficients `2^{-j}` of `decayCoeff` are summable. -/
+/-- The weighted coefficients $`2^{-j}` of {name}`decayCoeff` are summable. -/
 private theorem memℓp_one_rpow_mul_norm_decayCoeff :
     Memℓp (fun j : ℕ ↦ (2 : ℝ) ^ (1 * (j : ℝ)) * ‖decayCoeff j‖) 1 := by
   refine memℓp_gen (summable_geometric_two.of_nonneg_of_le (fun j ↦ by positivity) fun j ↦ ?_)
@@ -265,20 +285,22 @@ private theorem memℓp_one_rpow_mul_norm_decayCoeff :
   · rw [one_div, inv_pow]
 
 variable (p q) in
-/-- The lacunary series `w = ∑_{j ≥ 1} 2^{-2j} e_{2^j eᵢ}` as an element of `B^1_{p,q}(𝕋ᵈ)`, for
-every `1 ≤ q ≤ ∞`: its weighted coefficients `2^{-j}` are summable. -/
+/-- The lacunary series $`w = \sum_{j \ge 1} 2^{-2j} e_{2^j e_i}` as an element of
+$`B^1_{p,q}(\mathbb{T}^d)`, for every $`1 \le q \le \infty`: its weighted coefficients $`2^{-j}` are
+summable. -/
 def decaySeries [Fact (1 ≤ q)] : BesovSpace (dyadicBump d) 1 p q :=
   ⟨series i decayCoeff, (memBesov_extend_iff le_rfl le_rfl (norm_latticePoint_frequency i)).2 <|
     memℓp_one_rpow_mul_norm_decayCoeff.of_exponent_ge Fact.out⟩
 
-/-- **Check.** The weighted blocks `2^j ‖Δⱼ w‖_p`, `j ≥ 1`, of the decaying series are `2^{-j}`. -/
+/-- *Check.* The weighted blocks $`2^j \|\Delta_j w\|_p`, $`j \ge 1`, of the decaying series are
+$`2^{-j}`. -/
 theorem rpow_mul_norm_littlewoodPaleyBlockLp_decaySeries [Fact (1 ≤ q)] {j : ℕ} (hj : j ≠ 0) :
     2 ^ (1 * (j : ℝ)) * ‖littlewoodPaleyBlockLp (dyadicBump d) p j (decaySeries i p q).coeff‖ =
       ((2 : ℝ) ^ j)⁻¹ := by
   rw [decaySeries, rpow_mul_norm_littlewoodPaleyBlockLp_series, rpow_mul_norm_decayCoeff]
   simp [hj]
 
-/-- The weighted coefficients of the tail of the decaying series beyond `N`. -/
+/-- The weighted coefficients of the tail of the decaying series beyond {lean}`N`. -/
 private theorem rpow_mul_norm_tail_decayCoeff (N j : ℕ) :
     (2 : ℝ) ^ (1 * (j : ℝ)) * ‖if j ≤ N then 0 else decayCoeff j‖ =
       if j ≤ N then 0 else ((2 : ℝ) ^ j)⁻¹ := by
@@ -286,8 +308,8 @@ private theorem rpow_mul_norm_tail_decayCoeff (N j : ℕ) :
   · simp [hj]
   · simp only [hj, ↓reduceIte, rpow_mul_norm_decayCoeff, show j ≠ 0 by omega]
 
-/-- **Check.** The partial sum of the decaying series through `N` has `B^1_{p,∞}` error
-`2^{-N-1}`. -/
+/-- *Check.* The partial sum of the decaying series through {lean}`N` has $`B^1_{p,\infty}` error
+$`2^{-N-1}`. -/
 theorem norm_decaySeries_sub_partialSum_decayCoeff (N : ℕ) :
     ‖decaySeries i p ∞ - partialSum i 1 p ∞ N decayCoeff‖ = ((2 : ℝ) ^ (N + 1))⁻¹ := by
   rw [norm_sub_partialSum_eq_ciSup i rfl]
@@ -301,8 +323,8 @@ theorem norm_decaySeries_sub_partialSum_decayCoeff (N : ℕ) :
   rintro _ ⟨j, rfl⟩
   exact hle j
 
-/-- **Check.** The decaying series lies in the little space: its weighted blocks `2^{-j}` tend
-to `0`. -/
+/-- *Check.* The decaying series lies in the little space: its weighted blocks $`2^{-j}` tend
+to $`0`. -/
 theorem decaySeries_mem_littleBesov :
     decaySeries i p ∞ ∈ BesovSpace.littleBesov (dyadicBump d) 1 p := by
   rw [BesovSpace.mem_littleBesov_iff_tendsto]
@@ -310,8 +332,9 @@ theorem decaySeries_mem_littleBesov :
   filter_upwards [eventually_ne_atTop 0] with j hj
   rw [rpow_mul_norm_littlewoodPaleyBlockLp_decaySeries i hj, Function.comp_apply]
 
-/-- **Check.** For `1 ≤ q < ∞`, the partial sum of the decaying series through `N` has
-`B^1_{p,q}` error `2^{-N-1} / (1 - 2^{-q})^{1/q}`, the `ℓ^q` norm of the weighted tail. -/
+/-- *Check.* For $`1 \le q < \infty`, the partial sum of the decaying series through {lean}`N` has
+$`B^1_{p,q}` error $`2^{-N-1} / (1 - 2^{-q})^{1/q}`, the $`\mathcal{l}^q` norm of the weighted tail.
+-/
 theorem norm_decaySeries_sub_partialSum_decayCoeff_of_ne_top [Fact (1 ≤ q)] (hq : q ≠ ∞)
     (N : ℕ) :
     ‖decaySeries i p q - partialSum i 1 p q N decayCoeff‖ =
@@ -341,8 +364,8 @@ theorem norm_decaySeries_sub_partialSum_decayCoeff_of_ne_top [Fact (1 ≤ q)] (h
   rw [← Real.inv_pow_rpow zero_le_two, ← Real.rpow_mul (by positivity), mul_one_div_cancel hr.ne',
     Real.rpow_one]
 
-/-- **Check.** At `q = 2` and `N = 0` the `B^1_{p,2}` error of the first partial sum of the
-decaying series is `2^{-1} / (1 - 2^{-2})^{1/2} = 1 / √3`. -/
+/-- *Check.* At $`q = 2` and $`N = 0` the $`B^1_{p,2}` error of the first partial sum of the
+decaying series is $`2^{-1} / (1 - 2^{-2})^{1/2} = 1 / \sqrt{3}`. -/
 theorem norm_decaySeries_sub_partialSum_decayCoeff_two_zero :
     ‖decaySeries i p 2 - partialSum i 1 p 2 0 decayCoeff‖ = (√3)⁻¹ := by
   rw [norm_decaySeries_sub_partialSum_decayCoeff_of_ne_top i ENNReal.ofNat_ne_top 0,

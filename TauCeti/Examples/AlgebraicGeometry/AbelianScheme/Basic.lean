@@ -10,18 +10,26 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.AbelianVariety
 public import TauCeti.AlgebraicGeometry.GroupScheme.BaseChange
 public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ProjectiveLine.Basic
 
+set_option doc.verso true
+
 /-!
 # Tests for abelian schemes
 
-* An elliptic curve `E` over a field `K`, made an abelian scheme over `Spec K` by
-  `AbelianScheme.ofAbelianVariety` and turned back by `AbelianScheme.toAbelianVariety`, is
-  `E.toAbelianVariety` again. Its group scheme is the projective model of `E`, with the zero
-  section `[0 : 1 : 0]` as unit and the addition morphism as multiplication.
-* For `S = ℙ¹_K` and the constant elliptic scheme `E × S`, the base change of the abelian variety
-  of `E` along `ℙ¹_K ⟶ Spec K`, the point groups of its restrictions to the two standard affine
-  charts `Spec K[X] ⟶ ℙ¹_K` and to their intersection are the point groups of `E × S` over the same
-  test schemes viewed over `S`, by `TauCeti.GroupScheme.baseChangePointMulEquiv`. The comparison
-  uses the carrier `Over S` although `S` is not affine.
+* An elliptic curve $`E` over a field $`K`, made an abelian scheme over $`\operatorname{Spec} K` by
+  {name (full := TauCeti.AlgebraicGeometry.AbelianScheme.ofAbelianVariety)}`AbelianScheme.ofAbelianVariety`
+  and turned back by
+  {name (full := TauCeti.AlgebraicGeometry.AbelianScheme.toAbelianVariety)}`AbelianScheme.toAbelianVariety`,
+  is
+  {name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.AbelianVariety")}`WeierstrassCurve.toAbelianVariety`
+  of $`E` again. Its group scheme is the projective model of $`E`, with the zero section
+  $`[0 : 1 : 0]` as unit and the addition morphism as multiplication.
+* For $`S = \mathbb{P}^1_K` and the constant elliptic scheme $`E \times S`, the base change of the
+  abelian variety of $`E` along $`\mathbb{P}^1_K \longrightarrow \operatorname{Spec} K`, the point
+  groups of its restrictions to the two standard affine charts
+  $`\operatorname{Spec} K[X] \longrightarrow \mathbb{P}^1_K` and to their intersection are the point
+  groups of $`E \times S` over the same test schemes viewed over $`S`, by
+  {name}`TauCeti.GroupScheme.baseChangePointMulEquiv`. The comparison uses the carrier
+  {name}`CategoryTheory.Over` $`S` although $`S` is not affine.
 -/
 
 public section
@@ -35,7 +43,9 @@ namespace TauCeti.Examples.AbelianScheme
 
 variable {K : Type u} [Field K] (W : WeierstrassCurve K) [W.IsElliptic]
 
-/-! ### An elliptic curve through `ofAbelianVariety` and `toAbelianVariety` -/
+/-! ## An elliptic curve through
+{name (full := TauCeti.AlgebraicGeometry.AbelianScheme.ofAbelianVariety)}`ofAbelianVariety` and
+{name (full := TauCeti.AlgebraicGeometry.AbelianScheme.toAbelianVariety)}`toAbelianVariety` -/
 
 /-- `ofAbelianVariety` followed by `toAbelianVariety` returns the abelian variety of `E`. -/
 example :
@@ -62,15 +72,15 @@ example : (μ[(AbelianScheme.ofAbelianVariety W.toAbelianVariety).toOver] ≫
   rw [Over.comp_left]
   exact h
 
-/-! ### The constant elliptic scheme over `ℙ¹` -/
+/-! ### The constant elliptic scheme over $`\mathbb{P}^1` -/
 
-/-- The constant elliptic scheme `E × ℙ¹_K` over `ℙ¹_K`. -/
+/-- The constant elliptic scheme $`E \times \mathbb{P}^1_K` over $`\mathbb{P}^1_K`. -/
 noncomputable abbrev constantOverProjectiveLine :
     TauCeti.AlgebraicGeometry.AbelianScheme (projectiveLine K) :=
   (AbelianScheme.ofAbelianVariety W.toAbelianVariety).baseChange
     (projectiveLine K ↘ Spec (.of K))
 
-/-- The inclusion of the intersection of the two standard affine charts of `ℙ¹_K`. -/
+/-- The inclusion of the intersection of the two standard affine charts of $`\mathbb{P}^1_K`. -/
 noncomputable abbrev chartIntersectionι :
     pullback (projectiveLine.polynomialChartι K 0) (projectiveLine.polynomialChartι K 1) ⟶
       projectiveLine K :=

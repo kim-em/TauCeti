@@ -9,27 +9,31 @@ public import TauCeti.Analysis.BoundedVariation.Ball
 public import TauCeti.Analysis.Normed.Module.Ball.Punctured
 public import TauCeti.Geometry.Euclidean.Volume.Sphere
 public import TauCeti.MeasureTheory.Covering.EssentialBoundary.Ball
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for Federer's theorem: the perimeter sees the essential boundary, not the frontier
 
-In `ℝⁿ`, `n ≥ 1`, let `s` be the unit ball together with the points of rational coordinates
-(`TauCeti.EuclideanSpace.rationalPoints`), a null dense set. Then:
+In $`\mathbb{R}^n`, $`n \ge 1`, let $`s` be the unit ball together with the points of rational
+coordinates ({name}`TauCeti.EuclideanSpace.rationalPoints`), a null dense set. Then:
 
-* its perimeter is that of the ball, `P(s) = n ω_n` with `ω_n` the volume of the unit ball
-  (`TauCeti.Examples.EssentialBoundaryBall.perimeter_ballUnionRational`);
-* its essential boundary is the unit sphere (`TauCeti.essentialBoundary_ball_union_rational`),
-  with `Hⁿ⁻¹ = n ω_n`, in accordance with `P(s) = Hⁿ⁻¹(∂ᵉs)`
-  (`euclideanHausdorffMeasure_essentialBoundary_ballUnionRational`);
+* its perimeter is that of the ball, $`P(s) = n \omega_n` with $`\omega_n` the volume of the unit
+  ball ({forward}`TauCeti.Examples.EssentialBoundaryBall.perimeter_ballUnionRational`);
+* its essential boundary is the unit sphere ({name}`TauCeti.essentialBoundary_ball_union_rational`),
+  with $`H^{n-1} = n \omega_n`, in accordance with $`P(s) = H^{n-1}(\partial^e s)`
+  ({forward (full := TauCeti.Examples.EssentialBoundaryBall.euclideanHausdorffMeasure_essentialBoundary_ballUnionRational)}`euclideanHausdorffMeasure_essentialBoundary_ballUnionRational`);
 * its frontier is the complement of the open ball
-  (`TauCeti.Examples.EssentialBoundaryBall.frontier_ballUnionRational`), of infinite `Hⁿ⁻¹`
-  measure (`euclideanHausdorffMeasure_frontier_ballUnionRational`):
+  ({forward}`TauCeti.Examples.EssentialBoundaryBall.frontier_ballUnionRational`), of infinite
+  $`H^{n-1}` measure
+  ({forward (full := TauCeti.Examples.EssentialBoundaryBall.euclideanHausdorffMeasure_frontier_ballUnionRational)}`euclideanHausdorffMeasure_frontier_ballUnionRational`):
   the bound of the perimeter by the measure of the frontier holds and is far from equality.
 
-Likewise the punctured ball has perimeter `n ω_n`
-(`TauCeti.Examples.EssentialBoundaryBall.perimeter_ball_sdiff_singleton`), essential boundary the
-sphere, and frontier the sphere with one extra point, its centre
-(`TauCeti.frontier_ball_sdiff_singleton`).
+Likewise the punctured ball has perimeter $`n \omega_n`
+({forward}`TauCeti.Examples.EssentialBoundaryBall.perimeter_ball_sdiff_singleton`), essential
+boundary the sphere, and frontier the sphere with one extra point, its centre
+({name}`TauCeti.frontier_ball_sdiff_singleton`).
 -/
 
 public section
@@ -47,7 +51,7 @@ variable {n : ℕ}
 abbrev ballUnionRational (n : ℕ) : Set (EuclideanSpace ℝ (Fin n)) :=
   ball 0 1 ∪ EuclideanSpace.rationalPoints n
 
-/-- **The perimeter of the ball with the rational points** is that of the ball, `n ω_n`. -/
+/-- *The perimeter of the ball with the rational points* is that of the ball, $`n \omega_n`. -/
 theorem perimeter_ballUnionRational [NeZero n] :
     perimeter volume ⊤ (ballUnionRational n) =
       n * volume (ball (0 : EuclideanSpace ℝ (Fin n)) 1) := by
@@ -56,7 +60,7 @@ theorem perimeter_ballUnionRational [NeZero n] :
   simp
 
 /-- The essential boundary of the ball with the rational points is the unit sphere, of
-`(n - 1)`-dimensional measure `n ω_n`, the perimeter. -/
+$`(n - 1)`-dimensional measure $`n \omega_n`, the perimeter. -/
 theorem euclideanHausdorffMeasure_essentialBoundary_ballUnionRational [NeZero n] :
     μHE[n - 1] (essentialBoundary volume (ballUnionRational n)) =
       n * volume (ball (0 : EuclideanSpace ℝ (Fin n)) 1) := by
@@ -71,14 +75,14 @@ theorem interior_ballUnionRational [NeZero n] : interior (ballUnionRational n) =
         (interior_closedBall 0 one_ne_zero))).antisymm
     (isOpen_ball.subset_interior_iff.2 subset_union_left)
 
-/-- **The frontier of the ball with the rational points** is the complement of the open ball. -/
+/-- *The frontier of the ball with the rational points* is the complement of the open ball. -/
 theorem frontier_ballUnionRational [NeZero n] : frontier (ballUnionRational n) = (ball 0 1)ᶜ := by
   rw [frontier, interior_ballUnionRational,
     (EuclideanSpace.dense_rationalPoints.mono subset_union_right).closure_eq,
     ← compl_eq_univ_sdiff]
 
-/-- **The frontier of the ball with the rational points has infinite `Hⁿ⁻¹` measure**: it contains
-the disjoint spheres of radii `1, 2, 3, …`, each of measure at least `n ω_n`. -/
+/-- *The frontier of the ball with the rational points has infinite $`H^{n-1}` measure*: it contains
+the disjoint spheres of radii $`1, 2, 3, \ldots`, each of measure at least $`n \omega_n`. -/
 theorem euclideanHausdorffMeasure_frontier_ballUnionRational [NeZero n] :
     μHE[n - 1] (frontier (ballUnionRational n)) = ∞ := by
   rw [frontier_ballUnionRational]
@@ -105,7 +109,7 @@ theorem euclideanHausdorffMeasure_frontier_ballUnionRational [NeZero n] :
   rw [← ENNReal.ofReal_one]
   exact ENNReal.ofReal_le_ofReal (by linarith [k.cast_nonneg (α := ℝ)])
 
-/-- The punctured ball has perimeter `n ω_n`, that of the ball. -/
+/-- The punctured ball has perimeter $`n \omega_n`, that of the ball. -/
 theorem perimeter_ball_sdiff_singleton [NeZero n] :
     perimeter volume ⊤ (ball (0 : EuclideanSpace ℝ (Fin n)) 1 \ {0}) =
       n * volume (ball (0 : EuclideanSpace ℝ (Fin n)) 1) := by

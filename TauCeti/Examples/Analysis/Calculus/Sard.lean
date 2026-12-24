@@ -8,41 +8,46 @@ module
 public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 public import TauCeti.Analysis.Calculus.Sard.OutermostStratum
 import Mathlib.Analysis.Calculus.ContDiff.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks of the sharp Sard theorem
 
-The Morse–Sard theorem `TauCeti.addHaar_image_criticalPoints_eq_zero` says that for a `C^k` map
-`f` from an `m`-dimensional to an `n`-dimensional real normed space, with `k > max (m - n, 0)`, the
-values taken at the points where the derivative of `f` is not surjective form a null set. Its
-hypothesis is written `m - n + 1 ≤ k` in natural-number subtraction. This file tests the statement
-on the boundary cases of its hypotheses, where a wrong threshold, a wrong notion of critical point
-or a dependence on values outside the domain would show.
+The Morse–Sard theorem {name}`TauCeti.addHaar_image_criticalPoints_eq_zero` says that for a $`C^k`
+map $`f` from an $`m`-dimensional to an $`n`-dimensional real normed space, with
+$`k > \max (m - n, 0)`, the values taken at the points where the derivative of $`f` is not
+surjective form a null set. Its hypothesis is written $`m - n + 1 \le k` in natural-number
+subtraction. This file tests the statement on the boundary cases of its hypotheses, where a wrong
+threshold, a wrong notion of critical point or a dependence on values outside the domain would show.
 
-* **The threshold is sharp in the dimensions, not in their square.** For a constant map
-  `ℝ³ → ℝ`, every point is critical and the critical image is a single point. The theorem applies
-  at `k = 3`, since `m - n = 2 < 3`, and exactly from `k = 3` on
-  (`TauCeti.SardExample.sard_hypothesis_euclideanSpace_three_real_iff`); a bound `k ≥ m² + 1` from
-  a cruder rank stratification would demand `k ≥ 10`.
-* **Critical means non-surjective, not rank-deficient.** For the line `t ↦ (t, 0)` of the plane,
-  the derivative at every point has rank `1 = min (1, 2)`, the largest possible, and is still not
-  onto (`TauCeti.SardExample.finrank_range_fderiv_line`,
-  `TauCeti.SardExample.not_surjective_fderiv_line`). So every value is critical, the critical
-  image is the whole line, and the theorem at `k = 1` says that it has area zero. Counting only
-  derivatives of rank below `min (m, n)` would find no critical points at all.
-* **Dimension zero.** For a map `ℝ⁰ → ℝ⁰` the unique derivative is surjective, so the critical
-  image is empty (`TauCeti.SardExample.image_criticalPoints_euclideanSpace_zero`). For a map
-  `ℝ⁰ → ℝ` the unique derivative is zero, so the critical image is the single value of the map
-  (`TauCeti.SardExample.image_criticalPoints_euclideanSpace_zero_real`), which is null.
-* **Only the domain matters.** The identity of `ℝ` has no critical points
-  (`TauCeti.SardExample.criticalPoints_id`), and the theorem applies to it at `k = 1`. On the
-  empty domain `U = ∅` the critical image is empty whatever `f` does elsewhere, and the theorem
-  holds for every `f : ℝ → ℝ` without any regularity assumption.
+* *The threshold is sharp in the dimensions, not in their square.* For a constant map
+  $`\mathbb{R}^3 \to \mathbb{R}`, every point is critical and the critical image is a single point.
+  The theorem applies at $`k = 3`, since $`m - n = 2 < 3`, and exactly from $`k = 3` on
+  ({forward}`TauCeti.SardExample.sard_hypothesis_euclideanSpace_three_real_iff`); a bound
+  $`k \ge m^2 + 1` from a cruder rank stratification would demand $`k \ge 10`.
+* *Critical means non-surjective, not rank-deficient.* For the line $`t \mapsto (t, 0)` of the
+  plane, the derivative at every point has rank {lean}`1 = min (1, 2)`, the largest possible, and is
+  still not onto ({forward}`TauCeti.SardExample.finrank_range_fderiv_line`,
+  {forward}`TauCeti.SardExample.not_surjective_fderiv_line`). So every value is critical, the
+  critical image is the whole line, and the theorem at $`k = 1` says that it has area zero. Counting
+  only derivatives of rank below $`\min (m, n)` would find no critical points at all.
+* *Dimension zero.* For a map $`\mathbb{R}^0 \to \mathbb{R}^0` the unique derivative is surjective,
+  so the critical image is empty
+  ({forward}`TauCeti.SardExample.image_criticalPoints_euclideanSpace_zero`). For a map
+  $`\mathbb{R}^0 \to \mathbb{R}` the unique derivative is zero, so the critical image is the single
+  value of the map ({forward}`TauCeti.SardExample.image_criticalPoints_euclideanSpace_zero_real`),
+  which is null.
+* *Only the domain matters.* The identity of $`\mathbb{R}` has no critical points
+  ({forward}`TauCeti.SardExample.criticalPoints_id`), and the theorem applies to it at $`k = 1`. On
+  the empty domain $`U = \emptyset` the critical image is empty whatever $`f` does elsewhere, and
+  the theorem holds for every $`f : \mathbb{R} \to \mathbb{R}` without any regularity assumption.
 
 ## References
 
-* A. Sard, *The measure of the critical values of differentiable maps*, Bull. Amer. Math. Soc.
-  **48** (1942), 883–890.
+* A. Sard, _The measure of the critical values of differentiable maps_, Bull. Amer. Math. Soc.
+  *48* (1942), 883–890.
 -/
 
 public section
@@ -52,10 +57,10 @@ open scoped ContDiff
 
 namespace TauCeti.SardExample
 
-/-! ### A constant map `ℝ³ → ℝ` -/
+/-! ### A constant map $`\mathbb{R}^3 \to \mathbb{R}` -/
 
-/-- A constant map `ℝ³ → ℝ` has no regular points: its derivative is zero, which is not onto
-`ℝ`. Its critical image is the single value `c`. -/
+/-- A constant map $`\mathbb{R}^3 \to \mathbb{R}` has no regular points: its derivative is zero,
+which is not onto $`\mathbb{R}`. Its critical image is the single value {lean}`c`. -/
 theorem image_criticalPoints_const (c : ℝ) :
     (fun _ : EuclideanSpace ℝ (Fin 3) ↦ c) ''
         {x | ¬ Surjective (fderiv ℝ (fun _ : EuclideanSpace ℝ (Fin 3) ↦ c) x)} = {c} := by
@@ -65,8 +70,8 @@ theorem image_criticalPoints_const (c : ℝ) :
     simp at hv
   rw [hcrit, image_univ, range_const]
 
-/-- For maps `ℝ³ → ℝ` the hypothesis `m - n + 1 ≤ k` of the sharp Sard theorem reads `3 ≤ k`:
-here `m - n = 2`. -/
+/-- For maps $`\mathbb{R}^3 \to \mathbb{R}` the hypothesis $`m - n + 1 \le k` of the sharp Sard
+theorem reads $`3 \le k`: here $`m - n = 2`. -/
 theorem sard_hypothesis_euclideanSpace_three_real_iff {k : ℕ∞ω} :
     ((finrank ℝ (EuclideanSpace ℝ (Fin 3)) - finrank ℝ ℝ + 1 : ℕ) : ℕ∞ω) ≤ k ↔ 3 ≤ k := by
   simp only [finrank_euclideanSpace_fin, finrank_self]
@@ -91,9 +96,10 @@ example : finrank ℝ (EuclideanSpace ℝ (Fin 3)) - finrank ℝ ℝ + 1 <
     finrank ℝ (EuclideanSpace ℝ (Fin 3)) ^ 2 + 1 := by
   simp
 
-/-! ### The line `t ↦ (t, 0)` in the plane -/
+/-! ### The line $`t \mapsto (t, 0)` in the plane -/
 
-/-- No derivative of the line `t ↦ (t, 0)` is onto the plane: `(0, 1)` is not in its range. -/
+/-- No derivative of the line $`t \mapsto (t, 0)` is onto the plane: $`(0, 1)` is not in its range.
+-/
 theorem not_surjective_fderiv_line (t : ℝ) :
     ¬ Surjective (fderiv ℝ (fun s : ℝ ↦ (s, (0 : ℝ))) t) := by
   rw [(hasFDerivAt_prodMk_left t (0 : ℝ)).fderiv]
@@ -101,9 +107,9 @@ theorem not_surjective_fderiv_line (t : ℝ) :
   obtain ⟨s, hs⟩ := hsurj (0, 1)
   simp at hs
 
-/-- The derivative of the line `t ↦ (t, 0)` has rank `1 = min (1, 2)` at every point: it is
-injective. The critical points of a map in the sense of Sard are those with non-surjective
-derivative, not those of rank below `min (m, n)`. -/
+/-- The derivative of the line $`t \mapsto (t, 0)` has rank {lean}`1 = min (1, 2)` at every point:
+it is injective. The critical points of a map in the sense of Sard are those with non-surjective
+derivative, not those of rank below $`\min (m, n)`. -/
 theorem finrank_range_fderiv_line (t : ℝ) :
     finrank ℝ (LinearMap.range (fderiv ℝ (fun s : ℝ ↦ (s, (0 : ℝ))) t : ℝ →ₗ[ℝ] ℝ × ℝ)) =
       min (finrank ℝ ℝ) (finrank ℝ (ℝ × ℝ)) := by
@@ -111,8 +117,8 @@ theorem finrank_range_fderiv_line (t : ℝ) :
     LinearMap.finrank_range_of_inj fun a b h ↦ by simpa using h]
   simp
 
-/-- Every point of the line `t ↦ (t, 0)` is critical, so its critical image is the whole line
-`ℝ × {0}`. -/
+/-- Every point of the line $`t \mapsto (t, 0)` is critical, so its critical image is the whole line
+$`\mathbb{R} \times \{0\}`. -/
 theorem image_criticalPoints_line :
     (fun s : ℝ ↦ (s, (0 : ℝ))) '' {t | ¬ Surjective (fderiv ℝ (fun s : ℝ ↦ (s, (0 : ℝ))) t)} =
       univ ×ˢ {0} := by
@@ -131,8 +137,8 @@ example : volume (univ ×ˢ {0} : Set (ℝ × ℝ)) = 0 := by
 
 /-! ### Dimension zero -/
 
-/-- A map `ℝ⁰ → ℝ⁰` has surjective derivatives, since its target has one point, so its critical
-image is empty. -/
+/-- A map $`\mathbb{R}^0 \to \mathbb{R}^0` has surjective derivatives, since its target has one
+point, so its critical image is empty. -/
 theorem image_criticalPoints_euclideanSpace_zero
     (f : EuclideanSpace ℝ (Fin 0) → EuclideanSpace ℝ (Fin 0)) :
     f '' {x | ¬ Surjective (fderiv ℝ f x)} = ∅ :=
@@ -146,8 +152,8 @@ example (f : EuclideanSpace ℝ (Fin 0) → EuclideanSpace ℝ (Fin 0)) :
   subst hf
   exact (contDiff_const (n := 1)).addHaar_image_criticalPoints_eq_zero volume (by simp)
 
-/-- A map `ℝ⁰ → ℝ` has zero derivative, which is not onto `ℝ`, so its critical image is its single
-value. -/
+/-- A map $`\mathbb{R}^0 \to \mathbb{R}` has zero derivative, which is not onto $`\mathbb{R}`, so
+its critical image is its single value. -/
 theorem image_criticalPoints_euclideanSpace_zero_real (f : EuclideanSpace ℝ (Fin 0) → ℝ) :
     f '' {x | ¬ Surjective (fderiv ℝ f x)} = {f 0} := by
   have hcrit : {x | ¬ Surjective (fderiv ℝ f x)} = univ := by
@@ -170,7 +176,7 @@ example (f : EuclideanSpace ℝ (Fin 0) → ℝ) :
 
 /-! ### The identity and the empty domain -/
 
-/-- The identity of `ℝ` has no critical points. -/
+/-- The identity of $`\mathbb{R}` has no critical points. -/
 theorem criticalPoints_id : {x : ℝ | ¬ Surjective (fderiv ℝ id x)} = ∅ := by
   simp only [fderiv_id]
   exact eq_empty_of_forall_notMem fun _ h ↦ h surjective_id

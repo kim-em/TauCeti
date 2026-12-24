@@ -8,21 +8,28 @@ module
 public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootCollection.G2
 public import TauCeti.LinearAlgebra.RootSystem.Finite.G2.RootString
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.Assembly
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # G₂ collection calculations
 
 For a supplied integral Chevalley table of the pinned G₂ root datum, collect the triple string in
 degrees three and two and the short pair in degrees one and two. Both results contain the highest
-root vector, so both detect its sign. The roots are numbered as in `TauCeti.DynkinType.g2Root`,
-following Bourbaki, *Lie Groups and Lie Algebras*, Chapters 4–6, Plate IX: the entries `0` to `5`
-are `α`, `β`, `α + β`, `2α + β`, `3α + β` and `3α + 2β`, with `α` short and `β` long.
+root vector, so both detect its sign. The roots are numbered as in
+{name}`TauCeti.DynkinType.g2Root`, following Bourbaki, _Lie Groups and Lie Algebras_, Chapters 4–6,
+Plate IX: the entries $`0` to $`5` are $`\alpha`, $`\beta`, $`\alpha + \beta`, $`2\alpha + \beta`,
+$`3\alpha + \beta` and $`3\alpha + 2\beta`, with $`\alpha` short and $`\beta` long.
 
 The last two examples apply the collection formulas to the distinguished roots of an embedded G₂
 in an arbitrary finite integral root pairing.
 
-The pinned calculations `short_three_mul_long_two` and `short_mul_short_two` and the two embedded
-examples are adapted from the examples of Tau Ceti pull request
+The pinned calculations
+{forward (full := TauCeti.Examples.KostantRootCollection.short_three_mul_long_two)}`short_three_mul_long_two`
+and
+{forward (full := TauCeti.Examples.KostantRootCollection.short_mul_short_two)}`short_mul_short_two`
+and the two embedded examples are adapted from the examples of Tau Ceti pull request
 [#47453](https://github.com/TauCetiProject/TauCeti/pull/47453).
 -/
 
@@ -45,7 +52,7 @@ local notation "e" => (fun k : Fin 6 ↦ _root_.UniversalEnvelopingAlgebra.ι �
 local notation "N" => (fun i j : Fin 6 ↦ c.structConst (r i) (r j))
 
 /-- The triple-string calculation in degrees three and two. The coefficient of the highest root
-vector uses the sign of the bracket of `2α + β` with `α + β`. -/
+vector uses the sign of the bracket of $`2\alpha + \beta` with $`\alpha + \beta`. -/
 theorem short_three_mul_long_two :
     dividedPower 3 (e 0) * dividedPower 2 (e 1) =
       dividedPower 2 (e 1) * dividedPower 3 (e 0) +
@@ -68,8 +75,8 @@ theorem short_three_mul_long_two :
     dividedPower_zero, dividedPower_one, one_mul, mul_one, add_assoc, mul_assoc, pow_two]
   module
 
-/-- The short-pair calculation for `α` and `α + β` in degrees one and two. The coefficient of the
-highest root vector is three times the product of two bracket signs. -/
+/-- The short-pair calculation for $`\alpha` and $`\alpha + \beta` in degrees one and two. The
+coefficient of the highest root vector is three times the product of two bracket signs. -/
 theorem short_mul_short_two :
     e 0 * dividedPower 2 (e 2) =
       dividedPower 2 (e 2) * e 0 + (2 * (N 0 2).sign) • (e 2 * e 3) +

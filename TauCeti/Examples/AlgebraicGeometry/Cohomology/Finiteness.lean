@@ -15,29 +15,34 @@ import TauCeti.AlgebraicGeometry.Modules.Tilde.Pushforward
 import TauCeti.AlgebraicGeometry.Morphisms.Proper
 import TauCeti.RingTheory.Flat.NonZeroDivisors
 
+set_option doc.verso true
+
 /-!
 # Tests for the hypotheses of finiteness of coherent cohomology
 
-The coherence of the higher direct images `R^q f_* F` of a coherent sheaf `F` along a proper
-morphism `f` to a locally Noetherian scheme needs no flatness of `f` or of `F`, but it does need
+The coherence of the higher direct images $`R^q f_* F` of a coherent sheaf $`F` along a proper
+morphism $`f` to a locally Noetherian scheme needs no flatness of $`f` or of $`F`, but it does need
 properness. These examples test both boundaries, on affine schemes and on the projective line.
 
-* **Properness is used.** For a nonzero ring `R`, the affine line `Spec R[t] ⟶ Spec R` is not
-  proper, and the zeroth cohomology `H⁰(Spec R[t], 𝒪) = R[t]` of its structure sheaf is not a
-  finite `R`-module.
-* **Flatness is not used.** For an element `t` of a ring `A`, the closed immersion
-  `i : Spec (A ⧸ (t)) ⟶ Spec A` is finite, hence proper. Its direct image `i_* 𝒪` is the sheaf
-  associated with the `A`-module `A ⧸ (t)`, and its positive higher direct images vanish, so
-  every `R^q i_* 𝒪` is coherent when `A` is Noetherian. The zeroth cohomology
-  `H⁰(Spec (A ⧸ (t)), 𝒪) = A ⧸ (t)` is a finite `A`-module killed by `t`. When `t` is a
-  nonzerodivisor and not a unit, as `t` is in the power series ring `k⟦t⟧` over a field, neither
-  `i` nor `H⁰` is flat over `A`.
-* **A flat proper morphism can carry non-flat cohomology.** For `A = k⟦t⟧`, the projective line
-  `ℙ¹_A` is proper and flat over `A`, and the special fibre `ℙ¹_{A/(t)}` is a closed subscheme.
-  The direct image `F` of its structure sheaf to `ℙ¹_A` has `H⁰(ℙ¹_A, F) = A ⧸ (t)`, which is not
-  flat over `A`, and `Hⁿ(ℙ¹_A, F) = 0` for `n ≥ 1`. The sheaf `F` is nonzero and killed by `t`, so
-  it is not flat over the discrete valuation ring `A` either; the examples check only the
-  statements about its cohomology.
+* *Properness is used.* For a nonzero ring $`R`, the affine line
+  $`\operatorname{Spec} R[t] \longrightarrow \operatorname{Spec} R` is not proper, and the zeroth
+  cohomology $`H^0(\operatorname{Spec} R[t], \mathcal{O}) = R[t]` of its structure sheaf is not a
+  finite $`R`-module.
+* *Flatness is not used.* For an element $`t` of a ring $`A`, the closed immersion
+  $`i : \operatorname{Spec} (A / (t)) \longrightarrow \operatorname{Spec} A` is finite, hence
+  proper. Its direct image $`i_* \mathcal{O}` is the sheaf associated with the $`A`-module
+  $`A / (t)`, and its positive higher direct images vanish, so every $`R^q i_* \mathcal{O}` is
+  coherent when $`A` is Noetherian. The zeroth cohomology
+  $`H^0(\operatorname{Spec} (A / (t)), \mathcal{O}) = A / (t)` is a finite $`A`-module killed by
+  $`t`. When $`t` is a nonzerodivisor and not a unit, as $`t` is in the power series ring
+  $`k[\![t]\!]` over a field, neither $`i` nor $`H^0` is flat over $`A`.
+* *A flat proper morphism can carry non-flat cohomology.* For $`A = k[\![t]\!]`, the projective line
+  $`\mathbb{P}^1_A` is proper and flat over $`A`, and the special fibre $`\mathbb{P}^1_{A/(t)}` is a
+  closed subscheme. The direct image $`F` of its structure sheaf to $`\mathbb{P}^1_A` has
+  $`H^0(\mathbb{P}^1_A, F) = A / (t)`, which is not flat over $`A`, and
+  $`H^n(\mathbb{P}^1_A, F) = 0` for $`n \ge 1`. The sheaf $`F` is nonzero and killed by $`t`, so it
+  is not flat over the discrete valuation ring $`A` either; the examples check only the statements
+  about its cohomology.
 -/
 
 open CategoryTheory Limits AlgebraicGeometry PowerSeries

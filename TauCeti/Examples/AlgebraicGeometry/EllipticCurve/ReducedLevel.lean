@@ -9,30 +9,35 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.ReducedLevel
 import Mathlib.Tactic.Simproc.Factors
 import Mathlib.Data.Nat.Squarefree
 
+set_option doc.verso true
+
 /-!
-# Examples of the reduced level `M₀`
+# Examples of the reduced level $`M_0`
 
-The arithmetic reduced level `M₀ = M / ∏ q`, over the primes `q ∥ M` with `ℓ ∣ v_q(Δ)`, on the
-data of Bennett–Siksek, equation (3):
+The arithmetic reduced level $`M_0 = M / \prod q`, over the primes $`q \parallel M` with
+$`\mathcal{l} \mid v_q(\Delta)`, on the data of Bennett–Siksek, equation (3):
 
-* `M = 33`, `v_3(Δ) = 6`, `v_11(Δ) = 2` and `ℓ = 3` give `M₀ = 11`: the prime `3 = ℓ` is removed;
-* `M = 141 = 3 · 47`, `v_3(Δ) = 7`, `v_47(Δ) = 1` and `ℓ = 3` give `M₀ = 141`, while `ℓ = 7`
-  gives `M₀ = 47`;
-* `M = 3² · 5`, `v_3(Δ) = v_5(Δ) = 7` and `ℓ = 7` give `M₀ = 9`: the exponent two at `3` is kept;
-* `M = 1` gives `M₀ = 1`, and the sign of `Δ` does not matter.
+* $`M = 33`, $`v_3(\Delta) = 6`, $`v_{11}(\Delta) = 2` and $`\mathcal{l} = 3` give $`M_0 = 11`: the
+  prime $`3 = \mathcal{l}` is removed;
+* $`M = 141 = 3 \cdot 47`, $`v_3(\Delta) = 7`, $`v_{47}(\Delta) = 1` and $`\mathcal{l} = 3` give
+  $`M_0 = 141`, while $`\mathcal{l} = 7` gives $`M_0 = 47`;
+* $`M = 3^2 \cdot 5`, $`v_3(\Delta) = v_5(\Delta) = 7` and $`\mathcal{l} = 7` give $`M_0 = 9`: the
+  exponent two at $`3` is kept;
+* $`M = 1` gives $`M_0 = 1`, and the sign of $`\Delta` does not matter.
 
-The elliptic curve `141a1`, `y² + y = x³ + x² - 12 x + 2`, has discriminant `3⁷ · 47` and
-`c₄ = 2⁴ · 37`. These are coprime, so the equation is globally minimal and the curve is
-semistable of conductor `141`. Its reduced level is `141` at `ℓ = 3` and `47` at `ℓ = 7`. At
-`ℓ = 3` Ribet–Stein (§1.4) record the Serre conductor `N(E[3]) = 47`, which is not computed here:
-the reduced level is a weight-two level and need not be the Serre conductor.
+The elliptic curve $`141a_1`, $`y^2 + y = x^3 + x^2 - 12 x + 2`, has discriminant $`3^7 \cdot 47`
+and $`c_4 = 2^4 \cdot 37`. These are coprime, so the equation is globally minimal and the curve is
+semistable of conductor $`141`. Its reduced level is $`141` at $`\mathcal{l} = 3` and $`47` at
+$`\mathcal{l} = 7`. At $`\mathcal{l} = 3` Ribet–Stein (§1.4) record the Serre conductor
+$`N(E[3]) = 47`, which is not computed here: the reduced level is a weight-two level and need not be
+the Serre conductor.
 
 ## References
 
 * M. A. Bennett and S. Siksek, *A conjecture of Erdős, supersingular primes and short character
   sums*, Ann. of Math. 191 (2020), 355–392, equation (3).
-* K. A. Ribet and W. A. Stein, *Lectures on Serre's conjectures*, §1.4.
-* J. E. Cremona, *Algorithms for Modular Elliptic Curves*, 2nd ed., the tables, curve 141A1.
+* K. A. Ribet and W. A. Stein, _Lectures on Serre's conjectures_, §1.4.
+* J. E. Cremona, _Algorithms for Modular Elliptic Curves_, 2nd ed., the tables, curve 141A1.
 -/
 
 public section
@@ -41,14 +46,14 @@ namespace TauCeti.Examples.ReducedLevel
 
 open Nat WeierstrassCurve
 
-/-- The prime factors of `n` as the underlying set of its list of prime factors, a form that the
-`Nat.primeFactorsList` simproc evaluates on numerals. -/
+/-- The prime factors of {lean}`n` as the underlying set of its list of prime factors, a form that
+the {name}`Nat.primeFactorsList` simproc evaluates on numerals. -/
 private theorem primeFactors_eq_toFinset (n : ℕ) : n.primeFactors = n.primeFactorsList.toFinset :=
   (Nat.toFinset_factors n).symm
 
-/-- The level-lowering primes in terms of lists of prime factors, so that `norm_num` evaluates
-them on numerals: at a prime `q`, the exponent of `q` in `n` is the number of times `q` occurs
-in the list of prime factors of `n`. -/
+/-- The level-lowering primes in terms of lists of prime factors, so that {name}`norm_num` evaluates
+them on numerals: at a prime $`q`, the exponent of $`q` in $`n` is the number of times $`q` occurs
+in the list of prime factors of $`n`. -/
 private theorem levelLoweringPrimes_eq_count (M : ℕ) (Δ : ℤ) (ℓ : ℕ) :
     levelLoweringPrimes M Δ ℓ = M.primeFactorsList.toFinset.filter fun q ↦
       M.primeFactorsList.count q = 1 ∧ ℓ ∣ Δ.natAbs.primeFactorsList.count q := by
@@ -97,34 +102,35 @@ example : reducedEllipticLevel 141 (-(3 ^ 7 * 47)) 7 = 47 := by
 
 /-! ### The curve 141a1 -/
 
-/-- The curve 141a1, `y² + y = x³ + x² - 12 x + 2`, as an integral Weierstrass model. -/
+/-- The curve 141a1, $`y^2 + y = x^3 + x^2 - 12 x + 2`, as an integral Weierstrass model. -/
 abbrev curve141a1 : WeierstrassCurve ℤ := ⟨0, 1, 1, -12, 2⟩
 
-/-- The discriminant of `y² + y = x³ + x² - 12 x + 2` is `3⁷ · 47`. -/
+/-- The discriminant of $`y^2 + y = x^3 + x^2 - 12 x + 2` is $`3^7 \cdot 47`. -/
 theorem Δ_curve141a1 : curve141a1.Δ = 3 ^ 7 * 47 := by
   simp [Δ, b₂, b₄, b₆, b₈]
 
-/-- The invariant `c₄` of `y² + y = x³ + x² - 12 x + 2` is `592 = 2⁴ · 37`. -/
+/-- The invariant {name}`c₄` of $`y^2 + y = x^3 + x^2 - 12 x + 2` is $`592 = 2^4 \cdot 37`. -/
 theorem c₄_curve141a1 : curve141a1.c₄ = 592 := by
   simp [c₄, b₂, b₄]
 
-/-- 141a1 is an elliptic curve over `ℚ`. -/
+/-- 141a1 is an elliptic curve over $`\mathbb{Q}`. -/
 instance : (curve141a1.baseChange ℚ).IsElliptic := by
   rw [isElliptic_iff, ← algebraMap_Δ_of_baseChange_eq rfl, Δ_curve141a1]
   exact IsUnit.mk0 _ (by norm_num)
 
-/-- The discriminant `3⁷ · 47` and `c₄ = 2⁴ · 37` of 141a1 are coprime. -/
+/-- The discriminant $`3^7 \cdot 47` and $`c_4 = 2^4 \cdot 37` of 141a1 are coprime. -/
 theorem isCoprime_Δ_c₄_curve141a1 : IsCoprime curve141a1.Δ curve141a1.c₄ := by
   rw [Δ_curve141a1, c₄_curve141a1, Int.isCoprime_iff_gcd_eq_one]
   norm_num
 
-/-- `y² + y = x³ + x² - 12 x + 2` is globally minimal: its discriminant and `c₄` are coprime. -/
+/-- $`y^2 + y = x^3 + x^2 - 12 x + 2` is globally minimal: its discriminant and {name}`c₄` are
+coprime. -/
 theorem isGlobalMinimal_curve141a1 : IsGlobalMinimal ℤ (curve141a1.baseChange ℚ) :=
   isGlobalMinimal_baseChange_of_isCoprime curve141a1 isCoprime_Δ_c₄_curve141a1
 
-/-- **The conductor of 141a1 is `141`.** The primes of bad reduction are the primes `3` and `47`
+/-- *The conductor of 141a1 is $`141`.* The primes of bad reduction are the primes $`3` and $`47`
 dividing the discriminant, and the reduction is multiplicative at both, since they do not divide
-`c₄`. -/
+{name}`c₄`. -/
 theorem absNorm_algorithmicConductor_curve141a1 :
     Ideal.absNorm (algorithmicConductor ℤ (curve141a1.baseChange ℚ)) = 141 := by
   set N := Ideal.absNorm (algorithmicConductor ℤ (curve141a1.baseChange ℚ))
@@ -143,15 +149,15 @@ theorem absNorm_algorithmicConductor_curve141a1 :
   rw [← Nat.prod_primeFactors_of_squarefree hsq, hpf]
   norm_num [primeFactors_eq_toFinset]
 
-/-- **At `ℓ = 3` the reduced level of 141a1 is its conductor `141`**: the valuations
-`v_3(Δ) = 7` and `v_47(Δ) = 1` are prime to `3`, so no prime is removed. -/
+/-- *At $`\mathcal{l} = 3` the reduced level of 141a1 is its conductor $`141`*: the valuations
+$`v_3(\Delta) = 7` and $`v_{47}(\Delta) = 1` are prime to $`3`, so no prime is removed. -/
 theorem reducedLevel_curve141a1_three : (curve141a1.baseChange ℚ).reducedLevel 3 = 141 := by
   rw [isGlobalMinimal_curve141a1.reducedLevel_eq 3 rfl, absNorm_algorithmicConductor_curve141a1,
     Δ_curve141a1, reducedEllipticLevel_def, levelLoweringPrimes_eq_count]
   norm_num [Finset.filter_insert, Finset.filter_singleton]
 
-/-- **At `ℓ = 7` the reduced level of 141a1 is `47`**: since `7 ∣ v_3(Δ) = 7`, the prime `3` is
-removed. -/
+/-- *At $`\mathcal{l} = 7` the reduced level of 141a1 is $`47`*: since $`7 \mid v_3(\Delta) = 7`,
+the prime $`3` is removed. -/
 theorem reducedLevel_curve141a1_seven : (curve141a1.baseChange ℚ).reducedLevel 7 = 47 := by
   rw [isGlobalMinimal_curve141a1.reducedLevel_eq 7 rfl, absNorm_algorithmicConductor_curve141a1,
     Δ_curve141a1, reducedEllipticLevel_def, levelLoweringPrimes_eq_count]

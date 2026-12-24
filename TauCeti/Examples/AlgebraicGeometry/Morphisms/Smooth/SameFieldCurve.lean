@@ -9,40 +9,48 @@ public import Mathlib.AlgebraicGeometry.Geometrically.Integral
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import TauCeti.AlgebraicGeometry.Geometrically.FunctionField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for the same-field curve: no curve through the vertex of an anisotropic cone
 
-Let `k` be a field and `a ∈ k` a non-square. The cone `Y = Spec k[x, w] / (x² - a w²)` has the
-`k`-rational vertex `x = w = 0`, and the punctured cone `U = D(x) ∪ D(w)`, the complement of the
-vertex, is dense in `Y`. Over `k(√a)` the equation factors as `(x - √a w)(x + √a w)`, but
-neither factor is defined over `k`, so a geometrically integral `k`-curve mapping to `Y` cannot
-follow either line. In fact every `k`-morphism `g : C ⟶ Y` from a geometrically
-integral `k`-scheme `C` maps all of `C` to the vertex, so `g⁻¹(U)` is empty.
+Let $`k` be a field and $`a \in k` a non-square. The cone
+$`Y = \operatorname{Spec} k[x, w] / (x^2 - a w^2)` has the $`k`-rational vertex $`x = w = 0`, and
+the punctured cone $`U = D(x) \cup D(w)`, the complement of the vertex, is dense in $`Y`. Over
+$`k(\sqrt{a})` the equation factors as $`(x - \sqrt{a} w)(x + \sqrt{a} w)`, but neither factor is
+defined over $`k`, so a geometrically integral $`k`-curve mapping to $`Y` cannot follow either line.
+In fact every $`k`-morphism $`g : C \longrightarrow Y` from a geometrically integral $`k`-scheme
+$`C` maps all of $`C` to the vertex, so $`g^{-1}(U)` is empty.
 
 This shows that smoothness at the rational point cannot be dropped from
-`AlgebraicGeometry.Scheme.Hom.exists_same_field_curve`: the cone is singular at its vertex, and
-no geometrically integral curve over `k` through the vertex meets the dense open `U`. The only
-`k`-point of the cone is the vertex, since `a` is not a square.
+{name (scope := "TauCeti.AlgebraicGeometry.Morphisms.Smooth.SameFieldCurve")}`AlgebraicGeometry.Scheme.Hom.exists_same_field_curve`:
+the cone is singular at its vertex, and no geometrically integral curve over $`k` through the vertex
+meets the dense open $`U`. The only $`k`-point of the cone is the vertex, since $`a` is not a
+square.
 
-The argument works with global functions. If `g : C ⟶ Spec R` is a morphism over `k` and
-`x, w ∈ R` satisfy `x² = a w²`, their pullbacks `u, v` to `C` satisfy `u² = a v²`. On a
-geometrically integral `C`, the field `k` is algebraically closed in the function field of `C`
-(`TauCeti.AlgebraicGeometry.isIntegrallyClosedIn_functionField_of_geometricallyIntegral`), so
-`u / v` cannot be a square root of `a` there, which forces `u = v = 0`
-(`TauCeti.AlgebraicGeometry.eq_zero_and_eq_zero_of_sq_eq_baseRingToGlobalSections_mul_sq`).
-Hence `g` maps `C` into the zero locus of `x` and `w`
-(`AlgebraicGeometry.Scheme.Hom.range_subset_zeroLocus_of_sq_eq_algebraMap_mul_sq`). The density
-of `U` holds for every `a`: the ring map `x ↦ √a T`, `w ↦ T` to the polynomial ring over an
-algebraic closure of `k` gives a point of `U` which specializes to every point outside `U`.
+The argument works with global functions. If $`g : C \longrightarrow \operatorname{Spec} R` is a
+morphism over $`k` and $`x, w \in R` satisfy $`x^2 = a w^2`, their pullbacks $`u, v` to $`C` satisfy
+$`u^2 = a v^2`. On a geometrically integral $`C`, the field $`k` is algebraically closed in the
+function field of $`C`
+({name}`TauCeti.AlgebraicGeometry.isIntegrallyClosedIn_functionField_of_geometricallyIntegral`), so
+$`u / v` cannot be a square root of $`a` there, which forces $`u = v = 0`
+({name}`TauCeti.AlgebraicGeometry.eq_zero_and_eq_zero_of_sq_eq_baseRingToGlobalSections_mul_sq`).
+Hence $`g` maps $`C` into the zero locus of $`x` and $`w`
+({name}`AlgebraicGeometry.Scheme.Hom.range_subset_zeroLocus_of_sq_eq_algebraMap_mul_sq`). The
+density of $`U` holds for every $`a`: the ring map $`x \mapsto \sqrt{a} T`, $`w \mapsto T` to the
+polynomial ring over an algebraic closure of $`k` gives a point of $`U` which specializes to every
+point outside $`U`.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.dense_basicOpen_sup_basicOpen_quotient_span_sq_sub`: the punctured
-  cone `D(x) ∪ D(w)` is dense in `Spec k[x, w] / (x² - a w²)`, for every `a`.
-* `TauCeti.AlgebraicGeometry.preimage_basicOpen_sup_basicOpen_eq_bot_of_not_isSquare`: for a
-  non-square `a`, the preimage of the punctured cone under a `k`-morphism from a geometrically
-  integral `k`-scheme is empty.
+* {forward}`TauCeti.AlgebraicGeometry.dense_basicOpen_sup_basicOpen_quotient_span_sq_sub`: the
+  punctured cone $`D(x) \cup D(w)` is dense in $`\operatorname{Spec} k[x, w] / (x^2 - a w^2)`, for
+  every $`a`.
+* {forward}`TauCeti.AlgebraicGeometry.preimage_basicOpen_sup_basicOpen_eq_bot_of_not_isSquare`: for
+  a non-square $`a`, the preimage of the punctured cone under a $`k`-morphism from a geometrically
+  integral $`k`-scheme is empty.
 
 ## References
 
@@ -63,8 +71,8 @@ open _root_.AlgebraicGeometry
 
 variable {k : Type u} [Field k]
 
-/-- The **punctured cone** `D(x) ∪ D(w)`, the complement of the vertex, is dense in the cone
-`Spec k[x, w] / (x² - a w²)`, for every `a ∈ k`. -/
+/-- The *punctured cone* $`D(x) \cup D(w)`, the complement of the vertex, is dense in the cone
+$`\operatorname{Spec} k[x, w] / (x^2 - a w^2)`, for every $`a \in k`. -/
 theorem dense_basicOpen_sup_basicOpen_quotient_span_sq_sub (a : k) :
     Dense (SetLike.coe (PrimeSpectrum.basicOpen (Ideal.Quotient.mk _ (X 0)) ⊔
       PrimeSpectrum.basicOpen (Ideal.Quotient.mk _ (X 1)) :
@@ -113,13 +121,15 @@ theorem dense_basicOpen_sup_basicOpen_quotient_span_sq_sub (a : k) :
   exact closure_mono (Set.singleton_subset_iff.mpr (Or.inr hη))
     (specializes_iff_mem_closure.mp ((PrimeSpectrum.le_iff_specializes η p).mp hle))
 
-/-- **No geometrically integral curve through the vertex meets the punctured cone.** Let `a` be a
-non-square in `k`. Every `k`-morphism `g : Z ⟶ Spec k[x, w] / (x² - a w²)` from a scheme `Z`
-geometrically integral over `k` maps `Z` to the vertex, so the preimage of the dense punctured cone
-`D(x) ∪ D(w)` (`TauCeti.AlgebraicGeometry.dense_basicOpen_sup_basicOpen_quotient_span_sq_sub`) is
-empty. Since the cone is singular at its vertex, this is why
-`AlgebraicGeometry.Scheme.Hom.exists_same_field_curve` asks for a smooth neighbourhood of the
-rational point. -/
+/-- *No geometrically integral curve through the vertex meets the punctured cone.* Let {lean}`a` be
+a non-square in {lean}`k`. Every {lean}`k`-morphism
+$`g : Z \longrightarrow \operatorname{Spec} k[x, w] / (x^2 - a w^2)` from a scheme {lean}`Z`
+geometrically integral over {lean}`k` maps {lean}`Z` to the vertex, so the preimage of the dense
+punctured cone $`D(x) \cup D(w)`
+({name}`TauCeti.AlgebraicGeometry.dense_basicOpen_sup_basicOpen_quotient_span_sq_sub`) is empty.
+Since the cone is singular at its vertex, this is why
+{name (scope := "TauCeti.AlgebraicGeometry.Morphisms.Smooth.SameFieldCurve")}`AlgebraicGeometry.Scheme.Hom.exists_same_field_curve`
+asks for a smooth neighbourhood of the rational point. -/
 theorem preimage_basicOpen_sup_basicOpen_eq_bot_of_not_isSquare {a : k} (ha : ¬IsSquare a)
     {Z : Scheme.{u}} (sZ : Z ⟶ Spec (.of k)) [GeometricallyIntegral sZ]
     (g : Z ⟶ Spec (.of (MvPolynomial (Fin 2) k ⧸

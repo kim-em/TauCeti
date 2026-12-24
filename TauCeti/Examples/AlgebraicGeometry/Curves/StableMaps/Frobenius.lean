@@ -12,19 +12,24 @@ public import TauCeti.AlgebraicGeometry.Curves.StableMaps.ProjectiveLine
 public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ProjectiveLine.FrobeniusEndomorphism
 public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ProjectiveLine.Translation
 public import TauCeti.Examples.AlgebraicGeometry.Curves.StableMaps.ProjectiveLine
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The relative Frobenius of the projective line: stable, rigid, with infinitesimal automorphisms
 
-Let `k` be a field of prime characteristic `p`. The relative Frobenius `ℙ¹_k → ℙ¹_k`,
-`[x₀ : x₁] ↦ [x₀ ^ p : x₁ ^ p]` (in the affine coordinate, `t ↦ t ^ p`), with no markings, is a
-stable map: it is not constant, so it contracts no component. Its automorphism group is trivial:
-an automorphism `σ` of `ℙ¹_k` with `F ∘ σ = F` is the identity
-(`TauCeti.AlgebraicGeometry.projectiveLine.eq_id_of_comp_coordinatePower_eq`). But it is not
+Let $`k` be a field of prime characteristic $`p`. The relative Frobenius
+$`\mathbb{P}^1_k \to \mathbb{P}^1_k`, $`[x_0 : x_1] \mapsto [x_0^p : x_1^p]` (in the affine
+coordinate, $`t \mapsto t^p`), with no markings, is a stable map: it is not constant, so it
+contracts no component. Its automorphism group is trivial: an automorphism $`\sigma` of
+$`\mathbb{P}^1_k` with $`F \circ \sigma = F` is the identity
+({name}`TauCeti.AlgebraicGeometry.projectiveLine.eq_id_of_comp_coordinatePower_eq`). But it is not
 generically separable, and it has a nonzero infinitesimal automorphism. On the trivial first-order
-deformation `ℙ¹_{k[ε]}` of the source, the translation `t ↦ t + ε`, the first-order flow of the
-vector field `∂/∂t`, reduces to the identity modulo `ε`, is not the identity, and commutes with the
-Frobenius, since `(t + ε) ^ p = t ^ p + ε ^ p = t ^ p`. So without generic separability, a stable
+deformation $`\mathbb{P}^1_{k[\varepsilon]}` of the source, the translation
+$`t \mapsto t + \varepsilon`, the first-order flow of the vector field $`\partial/\partial t`,
+reduces to the identity modulo $`\varepsilon`, is not the identity, and commutes with the Frobenius,
+since $`(t + \varepsilon)^p = t^p + \varepsilon^p = t^p`. So without generic separability, a stable
 map with finite automorphism group can have nonzero infinitesimal automorphisms.
 -/
 
@@ -42,16 +47,16 @@ universe u
 
 variable (k : Type u) [Field k]
 
-/-- The coordinate power `t ↦ t ^ p` of the projective line over a field, with no markings, as a
-prestable map to `ℙ¹_k` over `Spec k`. When `p` is the characteristic of `k`, this is the relative
-Frobenius. -/
+/-- The coordinate power $`t \mapsto t^p` of the projective line over a field, with no markings, as
+a prestable map to $`\mathbb{P}^1_k` over $`\operatorname{Spec} k`. When {lean}`p` is the
+characteristic of {lean}`k`, this is the relative Frobenius. -/
 def coordinatePowerMap (p : ℕ) : PrestableMap (projectiveLine k ↘ Spec (.of k)) 0 where
   curve := projectiveLinePointedPrestableFamily k
   map := coordinatePower k p
   w := comp_over (coordinatePower k p) (Spec (.of k))
 
-/-- **For `p > 0`, the coordinate power `t ↦ t ^ p` is a stable map**: it fixes `[1 : 0]` and
-`[0 : 1]`, so it is not constant and contracts no component. -/
+/-- *For $`p > 0`, the coordinate power $`t \mapsto t^p` is a stable map*: it fixes $`[1 : 0]` and
+$`[0 : 1]`, so it is not constant and contracts no component. -/
 theorem isStableMap_coordinatePowerMap {p : ℕ} (hp : 0 < p) :
     (coordinatePowerMap k p).IsStableMap := by
   refine PrestableMap.isStableMap_of_iso_projectiveLine_of_not_subsingleton _ (Iso.refl _)
@@ -65,12 +70,13 @@ theorem isStableMap_coordinatePowerMap {p : ℕ} (hp : 0 < p) :
   exact infinitySection_notMem_range_polynomialChartι k z
     (h' ▸ polynomialPoint_mem_range_polynomialChartι k _ 0 _ z)
 
-/-- The structure morphism `Spec k[ε] ⟶ Spec k`. -/
+/-- The structure morphism
+$`\operatorname{Spec} k[\varepsilon] \longrightarrow \operatorname{Spec} k`. -/
 abbrev dualNumberBase : Spec (.of (DualNumber k)) ⟶ Spec (.of k) :=
   Spec.map (CommRingCat.ofHom (algebraMap k (DualNumber k)))
 
-/-- The identification of the source of the trivial first-order deformation of `ℙ¹_k` with
-`ℙ¹_{k[ε]}`. -/
+/-- The identification of the source of the trivial first-order deformation of $`\mathbb{P}^1_k`
+with $`\mathbb{P}^1_{k[\varepsilon]}`. -/
 def deformationIso :
     ((projectiveLinePointedPrestableFamily k).pullback (dualNumberBase k)).total ≅
       projectiveLine (DualNumber k) :=
@@ -90,8 +96,8 @@ theorem deformationIso_hom_comp :
       ((projectiveLinePointedPrestableFamily k).pullback (dualNumberBase k)).toBase :=
   PointedPrestableFamily.pullbackIsoProjectiveLine_hom_comp ..
 
-/-- The automorphism `t ↦ t + ε` of the trivial first-order deformation of `ℙ¹_k`, the
-first-order flow of the vector field `∂/∂t`. -/
+/-- The automorphism $`t \mapsto t + \varepsilon` of the trivial first-order deformation of
+$`\mathbb{P}^1_k`, the first-order flow of the vector field $`\partial/\partial t`. -/
 def translationAut : Aut ((projectiveLinePointedPrestableFamily k).pullback (dualNumberBase k)) :=
   .of <| PointedPrestableFamily.isoMk
     (deformationIso k ≪≫ translationBy (DualNumber k) DualNumber.eps ≪≫ (deformationIso k).symm)
@@ -109,7 +115,7 @@ theorem translationAut_asIso_hom_hom :
       (translationBy (DualNumber k) DualNumber.eps).hom ≫ (deformationIso k).inv := by
   simp [translationAut]
 
-/-- The translation automorphism reduces to the identity modulo `ε`. -/
+/-- The translation automorphism reduces to the identity modulo $`\varepsilon`. -/
 theorem dualNumberDeformationι_translationAut :
     dualNumberDeformationι (projectiveLinePointedPrestableFamily k).toBase ≫
         (translationAut k).asIso.hom.hom =
@@ -141,8 +147,8 @@ theorem translationAut_ne_one : translationAut k ≠ 1 := by
 
 variable (p : ℕ) [Fact p.Prime] [CharP k p]
 
-/-- **The translation `t ↦ t + ε` commutes with the relative Frobenius**, since
-`(t + ε) ^ p = t ^ p + ε ^ p = t ^ p`. -/
+/-- *The translation $`t \mapsto t + \varepsilon` commutes with the relative Frobenius*, since
+$`(t + \varepsilon)^p = t^p + \varepsilon^p = t^p`. -/
 theorem translationAut_comp_map :
     (translationAut k).asIso.hom.hom ≫ ((coordinatePowerMap k p).pullback (dualNumberBase k)).map =
       ((coordinatePowerMap k p).pullback (dualNumberBase k)).map := by
@@ -172,8 +178,8 @@ theorem translationAut_comp_map :
       translationBy_hom_comp_coordinatePower_assoc _ p hε]
   · rw [Category.assoc, hsnd, PointedPrestableFamily.Hom.hom_comp_toBase]
 
-/-- The automorphism `t ↦ t + ε` of the base change of the relative Frobenius
-`coordinatePowerMap k p` to `k[ε]`. -/
+/-- The automorphism $`t \mapsto t + \varepsilon` of the base change of the relative Frobenius
+{lean}`coordinatePowerMap k p` to $`k[\varepsilon]`. -/
 def coordinatePowerMapTranslationAut : Aut ((coordinatePowerMap k p).pullback (dualNumberBase k)) :=
   .of <| PrestableMap.isoMk (translationAut k).asIso (translationAut_comp_map k p)
 
@@ -182,9 +188,9 @@ theorem coordinatePowerMapTranslationAut_asIso_hom_curve :
   simp only [coordinatePowerMapTranslationAut]
   exact PrestableMap.isoMk_hom_curve _ _
 
-/-- **The translation `t ↦ t + ε` is an infinitesimal automorphism of the relative Frobenius**:
-it comes from the vector field `∂/∂t`, which is killed by precomposition with the Frobenius. It is
-nontrivial by `coordinatePowerMapTranslationAut_ne_one`. -/
+/-- *The translation $`t \mapsto t + \varepsilon` is an infinitesimal automorphism of the relative
+Frobenius*: it comes from the vector field $`\partial/\partial t`, which is killed by precomposition
+with the Frobenius. It is nontrivial by {forward}`coordinatePowerMapTranslationAut_ne_one`. -/
 theorem coordinatePowerMapTranslationAut_mem_infinitesimalAut :
     coordinatePowerMapTranslationAut k p ∈ (coordinatePowerMap k p).infinitesimalAut := by
   rw [PrestableMap.mem_infinitesimalAut_iff, PrestableMap.pullbackSectionι_fstHom_specSplitEpi,
@@ -197,8 +203,8 @@ theorem coordinatePowerMapTranslationAut_ne_one : coordinatePowerMapTranslationA
   rw [coordinatePowerMapTranslationAut_asIso_hom_curve] at h'
   exact translationAut_ne_one k (Aut.ext (Iso.ext h'))
 
-/-- **The relative Frobenius of `ℙ¹_k` has trivial automorphism group**: an automorphism `σ` of
-the source with `F ∘ σ = F` is the identity. -/
+/-- *The relative Frobenius of $`\mathbb{P}^1_k` has trivial automorphism group*: an automorphism
+$`\sigma` of the source with $`F \circ \sigma = F` is the identity. -/
 theorem subsingleton_aut_coordinatePowerMap : Subsingleton (Aut (coordinatePowerMap k p)) := by
   have : ExpChar k p := ExpChar.prime Fact.out
   -- Every automorphism of `F` is the identity on the source curve.
@@ -207,8 +213,8 @@ theorem subsingleton_aut_coordinatePowerMap : Subsingleton (Aut (coordinatePower
   exact ⟨fun e e' ↦ Aut.ext <| Iso.ext <| PrestableMap.hom_ext <|
     PointedPrestableFamily.hom_ext <| (h e).trans (h e').symm⟩
 
-/-- **The relative Frobenius of `ℙ¹_k` is stable with trivial automorphism group, but has
-nontrivial infinitesimal automorphisms.** It is not generically separable, so the vanishing of
+/-- *The relative Frobenius of `ℙ¹_k` is stable with trivial automorphism group, but has
+nontrivial infinitesimal automorphisms.* It is not generically separable, so the vanishing of
 infinitesimal automorphisms of stable maps needs generic separability. -/
 example : (coordinatePowerMap k p).IsStableMap ∧ Subsingleton (Aut (coordinatePowerMap k p)) ∧
     Nontrivial (coordinatePowerMap k p).infinitesimalAut :=

@@ -12,13 +12,17 @@ import TauCeti.Algebra.Lie.Sl2.Killing
 import TauCeti.Algebra.Lie.SpecialLinear.ConjTranspose
 import TauCeti.LinearAlgebra.Matrix.Trace.Positive
 
-/-!
-# The Cartan involution `X ↦ -X*` of `𝔰𝔩₂(ℂ)` viewed as real
+set_option doc.verso true
 
-On `𝔰𝔩₂(ℂ)`, viewed as a real Lie algebra, `θ(X) = -X*` (minus the conjugate transpose) is a
-conjugate-linear involutive automorphism with `Re B_ℂ(X, θ X) = -4 tr(X X*) < 0` for `X ≠ 0`, so
-it is a Cartan involution. Its fixed subalgebra `𝔨` is `𝔰𝔲(2)`, the skew-Hermitian trace-zero
-matrices, and its `-1`-eigenspace `𝔭 = i 𝔰𝔲(2)` is the Hermitian trace-zero matrices.
+/-!
+# The Cartan involution $`X \mapsto -X^*` of $`\mathfrak{sl}_2(\mathbb{C})` viewed as real
+
+On $`\mathfrak{sl}_2(\mathbb{C})`, viewed as a real Lie algebra, $`\theta(X) = -X^*` (minus the
+conjugate transpose) is a conjugate-linear involutive automorphism with
+$`\operatorname{Re} B_{\mathbb{C}}(X, \theta X) = -4 tr(X X^*) < 0` for $`X \ne 0`, so it is a
+Cartan involution. Its fixed subalgebra $`\mathfrak{k}` is $`\mathfrak{su}(2)`, the skew-Hermitian
+trace-zero matrices, and its $`-1`-eigenspace $`\mathfrak{p} = i\,\mathfrak{su}(2)` is the Hermitian
+trace-zero matrices.
 -/
 
 public section
@@ -30,7 +34,8 @@ namespace TauCeti
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-/-- The involution `X ↦ -X*` of `𝔰𝔩₂(ℂ)`, as an automorphism of real Lie algebras. -/
+/-- The involution $`X \mapsto -X^*` of $`\mathfrak{sl}_2(\mathbb{C})`, as an automorphism of real
+Lie algebras. -/
 noncomputable def slFinTwoNegConjTranspose :
     SpecialLinear.sl (Fin 2) ℂ ≃ₗ⁅ℝ⁆ SpecialLinear.sl (Fin 2) ℂ where
   toFun X := ⟨-(X : Matrix (Fin 2) (Fin 2) ℂ)ᴴ,
@@ -43,18 +48,19 @@ noncomputable def slFinTwoNegConjTranspose :
   left_inv X := Subtype.ext (by simp)
   right_inv X := Subtype.ext (by simp)
 
-/-- `slFinTwoNegConjTranspose` sends `X` to `-X*`. -/
+/-- {name}`slFinTwoNegConjTranspose` sends {lean}`X` to $`-X^*`. -/
 @[simp]
 theorem coe_slFinTwoNegConjTranspose_apply (X : SpecialLinear.sl (Fin 2) ℂ) :
     (slFinTwoNegConjTranspose X : Matrix (Fin 2) (Fin 2) ℂ) = -(X : Matrix (Fin 2) (Fin 2) ℂ)ᴴ :=
   (rfl)
 
-/-- `X ↦ -X*` is conjugate-linear. -/
+/-- $`X \mapsto -X^*` is conjugate-linear. -/
 theorem slFinTwoNegConjTranspose_smul (c : ℂ) (X : SpecialLinear.sl (Fin 2) ℂ) :
     slFinTwoNegConjTranspose (c • X) = (starRingEnd ℂ) c • slFinTwoNegConjTranspose X :=
   Subtype.ext (by simp [conjTranspose_smul])
 
-/-- `X ↦ -X*` is a Cartan involution of `𝔰𝔩₂(ℂ)` viewed as a real Lie algebra. -/
+/-- $`X \mapsto -X^*` is a Cartan involution of $`\mathfrak{sl}_2(\mathbb{C})` viewed as a real Lie
+algebra. -/
 theorem isCartanInvolution_slFinTwoNegConjTranspose :
     slFinTwoNegConjTranspose.IsCartanInvolution := by
   refine LieEquiv.isCartanInvolution_of_re_killingForm_neg
@@ -64,14 +70,15 @@ theorem isCartanInvolution_slFinTwoNegConjTranspose :
     show (4 : ℂ) = ((4 : ℝ) : ℂ) by norm_num, re_ofReal_mul, neg_re]
   linarith [(pos_iff.1 hpos).1]
 
-/-- The fixed subalgebra of `X ↦ -X*` is `𝔰𝔲(2)`: the skew-Hermitian matrices. -/
+/-- The fixed subalgebra of $`X \mapsto -X^*` is $`\mathfrak{su}(2)`: the skew-Hermitian matrices.
+-/
 theorem mem_fixedSubalgebra_slFinTwoNegConjTranspose_iff {X : SpecialLinear.sl (Fin 2) ℂ} :
     X ∈ slFinTwoNegConjTranspose.toLieHom.fixedSubalgebra ↔
       (X : Matrix (Fin 2) (Fin 2) ℂ)ᴴ = -(X : Matrix (Fin 2) (Fin 2) ℂ) := by
   rw [LieHom.mem_fixedSubalgebra, LieEquiv.coe_toLieHom, ← Subtype.coe_inj,
     coe_slFinTwoNegConjTranspose_apply, neg_eq_iff_eq_neg]
 
-/-- The `-1`-eigenspace of `X ↦ -X*` is `i 𝔰𝔲(2)`: the Hermitian matrices. -/
+/-- The $`-1`-eigenspace of $`X \mapsto -X^*` is $`i\,\mathfrak{su}(2)`: the Hermitian matrices. -/
 theorem mem_cartanP_slFinTwoNegConjTranspose_iff {X : SpecialLinear.sl (Fin 2) ℂ} :
     X ∈ slFinTwoNegConjTranspose.cartanP ↔
       (X : Matrix (Fin 2) (Fin 2) ℂ)ᴴ = (X : Matrix (Fin 2) (Fin 2) ℂ) := by

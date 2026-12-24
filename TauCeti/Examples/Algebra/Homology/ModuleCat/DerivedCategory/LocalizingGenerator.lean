@@ -11,10 +11,12 @@ import Mathlib.CategoryTheory.Triangulated.Orthogonal
 import TauCeti.Algebra.Homology.ModuleCat.DerivedCategory.LocalizingGenerator
 import TauCeti.CategoryTheory.ObjectProperty.Orthogonal
 
+set_option doc.verso true
+
 /-!
 # Checks for generation of the unbounded derived category by the regular module
 
-The regular module in degrees `1` and `-1`, and the rational module over the integers in degree
+The regular module in degrees $`1` and $`-1`, and the rational module over the integers in degree
 zero, all lie in the localizing closure. Orthogonality to all shifts of the regular module
 forces an object to be zero.
 -/

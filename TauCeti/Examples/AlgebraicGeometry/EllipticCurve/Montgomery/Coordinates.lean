@@ -12,43 +12,46 @@ public import Mathlib.Data.Set.Card
 import TauCeti.Data.Int.Round
 import TauCeti.Examples.AlgebraicGeometry.EllipticCurve.Montgomery.CurveX3AddX
 
+set_option doc.verso true
+
 /-!
-# Examples of coordinate pairs and of the image and fibres of the projective `x`-coordinate
+# Examples of coordinate pairs and of the image and fibres of the projective $`x`-coordinate
 
-On the curve `y² = x³ + x` over `𝔽₇`, the model with `(A, B) = (0, 1)`, the coordinate pair of
-infinity is `(1, 0)`, that of the distinguished point of order two `(0, 0)` is `(0, 1)`, and the
-points `(1, 3)` and `(1, 4) = -(1, 3)` both have coordinate pair `(1, 1)`. On `model 0 2`, the
-monic model of `2 y² = x³ + x`, the point `(2, 4)` has coordinate pair `(2, B) = (2, 2)`, which
-represents its Montgomery coordinate `x = 2 / 2 = 1`; the pair `(2, 1)` would represent the
-Weierstrass coordinate `2` instead.
+On the curve $`y^2 = x^3 + x` over $`\mathbb{F}_7`, the model with $`(A, B) = (0, 1)`, the
+coordinate pair of infinity is $`(1, 0)`, that of the distinguished point of order two $`(0, 0)` is
+$`(0, 1)`, and the points $`(1, 3)` and $`(1, 4) = -(1, 3)` both have coordinate pair $`(1, 1)`. On
+$`\operatorname{model}(0, 2)`, the monic model of $`2 y^2 = x^3 + x`, the point $`(2, 4)` has
+coordinate pair $`(2, B) = (2, 2)`, which represents its Montgomery coordinate $`x = 2 / 2 = 1`; the
+pair $`(2, 1)` would represent the Weierstrass coordinate $`2` instead.
 
-On the curve `y² = x³ + x` over `𝔽₇`, the model with `(A, B) = (0, 1)`, the point `(1 : 1)` of
-the projective line is the projective `x`-coordinate of a native point, since `1³ + 1 = 2 = 3²`,
-while `(2 : 1)` is not, since `2³ + 2 = 3` is not a square modulo `7`: the projective
-`x`-coordinate is not surjective.
+On the curve $`y^2 = x^3 + x` over $`\mathbb{F}_7`, the model with $`(A, B) = (0, 1)`, the point
+$`(1 : 1)` of the projective line is the projective $`x`-coordinate of a native point, since
+$`1^3 + 1 = 2 = 3^2`, while $`(2 : 1)` is not, since $`2^3 + 2 = 3` is not a square modulo $`7`: the
+projective $`x`-coordinate is not surjective.
 
-The image consists of `(1 : 0)`, `(0 : 1)`, `(1 : 1)`, `(3 : 1)` and `(5 : 1)`.
-Only infinity and the distinguished point `(0, 0)` have singleton fibres. Each of the other
+The image consists of $`(1 : 0)`, $`(0 : 1)`, $`(1 : 1)`, $`(3 : 1)` and $`(5 : 1)`.
+Only infinity and the distinguished point $`(0, 0)` have singleton fibres. Each of the other
 three fibres has two native points, exchanged by negation.
 
-On the same curve, `Q = (3, 3)` has additive order `8`, with `[1..8]Q` having `x`-coordinates
-`3, 1, 5, 0, 5, 1, 3, ∞`. Comparing `[5]Q` and `[3]Q` gives vanishing cross difference because
-`[5 + 3]Q = [8]Q = 0`, whereas `[3]Q` and `[1]Q` have distinct `x`-coordinates `5` and `3` and
-neither `[2]Q` nor `[4]Q` vanishes; the same equivalences hold on arbitrary nonzero scaled
-representatives. With giant-step width `w = 6`, `q = 8 = 6 + 2` makes the cross difference of
-`[6]Q = (1, 3)` and `[2]Q = (1, 4)` vanish while `q = 7 = 6 + 1` satisfies `[7]Q = -Q ≠ 0`, and
-the nearest-multiple bound `2 j ≤ w` covers `13 = 2 · 6 + 1`, `17 = 3 · 6 - 1`, and the midpoint
-`15 = 2 · 6 + 3` that a strict inequality `2 j < w` would miss, and has `j = 0` only when
-`6 ∣ q`. Over any field, `m = n = 0` compares infinity with itself.
-Nearest-multiple decompositions for `w = 6` also illustrate the divisibility test
-`Int.abs_sub_mul_eq_zero_iff_dvd_of_lt` and the midpoint obstruction characterized by
-`Int.exists_two_mul_abs_sub_mul_lt_iff`. The finite arithmetic is verified by kernel reduction.
+On the same curve, $`Q = (3, 3)` has additive order $`8`, with $`[1..8]Q` having $`x`-coordinates
+$`3, 1, 5, 0, 5, 1, 3, \infty`. Comparing $`[5]Q` and $`[3]Q` gives vanishing cross difference
+because $`[5 + 3]Q = [8]Q = 0`, whereas $`[3]Q` and $`[1]Q` have distinct $`x`-coordinates $`5` and
+$`3` and neither $`[2]Q` nor $`[4]Q` vanishes; the same equivalences hold on arbitrary nonzero
+scaled representatives. With giant-step width $`w = 6`, $`q = 8 = 6 + 2` makes the cross difference
+of $`[6]Q = (1, 3)` and $`[2]Q = (1, 4)` vanish while $`q = 7 = 6 + 1` satisfies $`[7]Q = -Q \ne 0`,
+and the nearest-multiple bound $`2 j \le w` covers $`13 = 2 \cdot 6 + 1`, $`17 = 3 \cdot 6 - 1`, and
+the midpoint $`15 = 2 \cdot 6 + 3` that a strict inequality $`2 j < w` would miss, and has $`j = 0`
+only when $`6 \mid q`. Over any field, $`m = n = 0` compares infinity with itself. Nearest-multiple
+decompositions for $`w = 6` also illustrate the divisibility test
+{name}`Int.abs_sub_mul_eq_zero_iff_dvd_of_lt` and the midpoint obstruction characterized by
+{name}`Int.exists_two_mul_abs_sub_mul_lt_iff`. The finite arithmetic is verified by kernel
+reduction.
 
 ## References
 
-* P. L. Montgomery, *Speeding the Pollard and elliptic curve methods of factorization*,
+* P. L. Montgomery, _Speeding the Pollard and elliptic curve methods of factorization_,
   Math. Comp. 48 (1987), 243–264, §10.3.1.
-* P. Zimmermann, *20 years of ECM*, ANTS VII, Lecture Notes in Computer Science 4076 (2006),
+* P. Zimmermann, _20 years of ECM_, ANTS VII, Lecture Notes in Computer Science 4076 (2006),
   §1.
 -/
 
@@ -92,7 +95,7 @@ example : coordinates (0 : ZMod 7) 2 (.some 2 4 nonsingular_two_four) = ⟨2, 2�
   simp only [coordinates_some, Pair.cross_def, true_and]
   decide
 
-/-! ### The image of the projective `x`-coordinate -/
+/-! ### The image of the projective $`x`-coordinate -/
 
 -- `(1 : 1)` lifts: `1³ + 0 · 1² + 1 = 2 = 3 · 3` in `𝔽₇`.
 example : Pair.toProj ⟨(1 : ZMod 7), 1⟩ (Pair.ne_zero_iff.mpr (.inr one_ne_zero)) ∈
@@ -338,7 +341,7 @@ example :
   rintro ⟨i, j, h, hj₀, hj₃⟩
   omega
 
-/-! ### Nearest multiples for step `w = 6` -/
+/-! ### Nearest multiples for step $`w = 6` -/
 
 -- `13 = 2 · 6 + 1`, `17 = 3 · 6 - 1` and `12 = 2 · 6 + 0`: the baby-step index `|q - i · 6|`
 -- vanishes if and only if `6 ∣ q`.
